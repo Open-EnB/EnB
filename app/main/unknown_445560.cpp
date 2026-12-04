@@ -35,14 +35,14 @@ static char Unknown_BDBF10[128];						// 0xBDBF10  // NAME 1 [Unknown_BDBF10]: n
 static char Unknown_BDBF90[128];						// 0xBDBF90  // NAME 1 [Unknown_BDBF90]: neutral (D10)
 
 // 0x445560
-const char *Get_Build_Time()
+const char *Get_Build_Time()	// NAME 5 thunk confirmed; was Unknown_445560: the header's
 {
 	LoadString(ProgramInstance, 1, Unknown_BDBE90, sizeof(Unknown_BDBE90));
 	return Unknown_BDBE90;
 }
 
 // 0x445590
-const char *Get_Build_Date()
+const char *Get_Build_Date()	// NAME 5 thunk confirmed; was Unknown_445590: the header's
 {
 	LoadString(ProgramInstance, 2, Unknown_BDBF10, sizeof(Unknown_BDBF10));
 	return Unknown_BDBF10;
@@ -64,7 +64,7 @@ const char *Get_Build_Platform()	// NAME 5 thunk confirmed; was Get_Platform_Str
 char *Build_Type = "Release";						// 0xB704A0  // NAME 3 agree qwen+sonnet; was Unknown_B704A0: neutral (D10)
 
 // 0x445610
-const char *Get_Build_Type()
+const char *Get_Build_Type()	// NAME 5 thunk confirmed; was Unknown_445610: the header's
 {
 	return Build_Type;
 }

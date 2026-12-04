@@ -140,7 +140,7 @@ void EmoteDataClass::Unknown_7E6860()
 		PositionalStateClass *state = Peek_Client_Object()->PositionalState;
 		PositionalStateClass *inner = state->Unknown_28();
 		if (inner != 0) {
-			base = inner->Unknown_08(Peek_Client()->CurrentTime);
+			base = inner->Get_Current_Transform(Peek_Client()->CurrentTime);
 		}
 		Matrix3D result = base * tm;
 		((Unknown718D70Class *)state)->Unknown_30(Peek_Client()->CurrentTime, result);
@@ -286,7 +286,7 @@ void EmoteDataClass::Unknown_7E7780()
 			case 9:
 			case 10:
 			case 11:
-				tm = state->Unknown_08(Peek_Client()->CurrentTime);
+				tm = state->Get_Current_Transform(Peek_Client()->CurrentTime);
 				break;
 			default: G_ASSERT(0);
 				return;

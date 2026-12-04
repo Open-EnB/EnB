@@ -221,7 +221,7 @@ bool AvatarPipClass::Update_Avatar(const char *name, unsigned id, AvatarClass *a
 				FAIL_IF(!npc_id) return(false);
 				avatar_id = npc_id->Value;
 			}
-			RefCountPtr<AvatarClass> object = Create_NEW((AvatarClass *)Client->Get_Avatar_Object(avatar_id));
+			RefCountPtr<AvatarClass> object = Create_NEW((AvatarClass *)Client->Get_Avatar_Object(avatar_id));	// NAME 2 builder: holds Get_Avatar_Object's avatar
 			if (object) {
 				Unknown_Set_Avatar(this, object);
 				changed = true;

@@ -590,7 +590,7 @@ void StarmapInterface::Unknown_7C8C20(int mode)
 	}
 	StarmapHowToWindow->Deactivate();
 	GalaxyMapHowToWindow->Deactivate();
-	bool active = CurrentPip ? CurrentPip->Is_Active() : false;
+	bool active = CurrentPip ? CurrentPip->Is_Active() : false;	// NAME 2 builder: holds Is_Active()
 	if (active) {
 		Unknown_7C94C0(false);
 	}

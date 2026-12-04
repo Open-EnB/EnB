@@ -350,7 +350,7 @@ void BridgeInterface::Do_Frame(CameraClass *camera)
 	camera->Set_Transform(view);
 
 	// the bridge leans with the ship's turn (not while the PDA is open)
-	Vector3 turn = pship->PositionalState->Unknown_14(Client->CurrentTime);
+	Vector3 turn = pship->PositionalState->Get_Current_Rotation_Rate(Client->CurrentTime);	// NAME 2 builder: the rotation rate now
 	if (View == VIEW_MAIN) {
 		turn *= 50.0f;
 	} else {

@@ -1558,27 +1558,27 @@
  },
  {
   "address": "0x6F2D40",
-  "symbol": "?Unknown_18@PositionalStateClass@@UAE?AVVector3@@H@Z",
-  "evidence": "co.h's positional state renamed from emote_data.cpp's FAIL_IF texts 0xBA147C / 0xBA1404 ('PositionalState', 'Get_Type() != PositionalStateClass::CLIENT_SIDE_PROCEDURAL'; S9A 2026-11-15)",
-  "replaces": "?Unknown_18@Unknown98Class@@UAE?AVVector3@@H@Z"
+  "symbol": "?Unknown_18@PositionalStateClass@@UAE?AVVector3@@I@Z",
+  "evidence": "thunk order (AP2, run 2026-12-04): PositionalStateClass's virtuals Get_Current_Transform / _Position / _Velocity / _Rotation_Rate, Predict_Position, Predict_Transform, each taking an unsigned int time: nine slots of ConstantPositionalStateClass, ShipPositionalStateClass and the base hit only so (the six names together < 1e-9)",
+  "replaces": "?Unknown_18@PositionalStateClass@@UAE?AVVector3@@H@Z"
  },
  {
   "address": "0x6F2D70",
-  "symbol": "?Unknown_1C@PositionalStateClass@@UAE?AVVector3@@H@Z",
-  "evidence": "co.h's positional state renamed from emote_data.cpp's FAIL_IF texts 0xBA147C / 0xBA1404 ('PositionalState', 'Get_Type() != PositionalStateClass::CLIENT_SIDE_PROCEDURAL'; S9A 2026-11-15)",
-  "replaces": "?Unknown_1C@Unknown98Class@@UAE?AVVector3@@H@Z"
+  "symbol": "?Predict_Position@PositionalStateClass@@UAE?AVVector3@@I@Z",
+  "evidence": "thunk order (AP2, run 2026-12-04): PositionalStateClass's virtuals Get_Current_Transform / _Position / _Velocity / _Rotation_Rate, Predict_Position, Predict_Transform, each taking an unsigned int time: nine slots of ConstantPositionalStateClass, ShipPositionalStateClass and the base hit only so (the six names together < 1e-9)",
+  "replaces": "?Unknown_1C@PositionalStateClass@@UAE?AVVector3@@H@Z"
  },
  {
   "address": "0x6F2DA0",
-  "symbol": "?Unknown_20@PositionalStateClass@@UAE?AVMatrix3D@@H@Z",
-  "evidence": "co.h's positional state renamed from emote_data.cpp's FAIL_IF texts 0xBA147C / 0xBA1404 ('PositionalState', 'Get_Type() != PositionalStateClass::CLIENT_SIDE_PROCEDURAL'; S9A 2026-11-15)",
-  "replaces": "?Unknown_20@Unknown98Class@@UAE?AVMatrix3D@@H@Z"
+  "symbol": "?Predict_Transform@PositionalStateClass@@UAE?AVMatrix3D@@I@Z",
+  "evidence": "thunk order (AP2, run 2026-12-04): PositionalStateClass's virtuals Get_Current_Transform / _Position / _Velocity / _Rotation_Rate, Predict_Position, Predict_Transform, each taking an unsigned int time: nine slots of ConstantPositionalStateClass, ShipPositionalStateClass and the base hit only so (the six names together < 1e-9)",
+  "replaces": "?Unknown_20@PositionalStateClass@@UAE?AVMatrix3D@@H@Z"
  },
  {
   "address": "0x6F2DD0",
-  "symbol": "?Unknown_24@PositionalStateClass@@UAEXPAV1@@Z",
-  "evidence": "co.h's positional state renamed from emote_data.cpp's FAIL_IF texts 0xBA147C / 0xBA1404 ('PositionalState', 'Get_Type() != PositionalStateClass::CLIENT_SIDE_PROCEDURAL'; S9A 2026-11-15)",
-  "replaces": "?Unknown_24@Unknown98Class@@UAEXPAV1@@Z"
+  "symbol": "?Set_Old_State@PositionalStateClass@@UAEXPAV1@@Z",
+  "evidence": "thunk order (AP2, run 2026-12-04): 1 hit of 28 names tried, chance 0.0034",
+  "replaces": "?Unknown_24@PositionalStateClass@@UAEXPAV1@@Z"
  },
  {
   "address": "0x6F2DF0",
@@ -1588,9 +1588,9 @@
  },
  {
   "address": "0x6F2E10",
-  "symbol": "?Unknown_2C@PositionalStateClass@@UAE_NXZ",
-  "evidence": "co.h's positional state renamed from emote_data.cpp's FAIL_IF texts 0xBA147C / 0xBA1404 ('PositionalState', 'Get_Type() != PositionalStateClass::CLIENT_SIDE_PROCEDURAL'; S9A 2026-11-15)",
-  "replaces": "?Unknown_2C@Unknown98Class@@UAE_NXZ"
+  "symbol": "?Is_Client_Side@PositionalStateClass@@UAE_NXZ",
+  "evidence": "thunk order (AP2, run 2026-12-04): 1 hit of 25 names tried, chance 0.008",
+  "replaces": "?Unknown_2C@PositionalStateClass@@UAE_NXZ"
  },
  {
   "address": "0x6F2E30",
@@ -1672,9 +1672,9 @@
  },
  {
   "address": "0x7182C0",
-  "symbol": "?Unknown_24@Unknown718160Class@@UAEXPAVPositionalStateClass@@@Z",
-  "evidence": "co.h's positional state renamed from emote_data.cpp's FAIL_IF texts 0xBA147C / 0xBA1404 ('PositionalState', 'Get_Type() != PositionalStateClass::CLIENT_SIDE_PROCEDURAL'; S9A 2026-11-15)",
-  "replaces": "?Unknown_24@Unknown718160Class@@UAEXPAVUnknown98Class@@@Z"
+  "symbol": "?Set_Old_State@Unknown718160Class@@UAEXPAVPositionalStateClass@@@Z",
+  "evidence": "override of PositionalStateClass::Set_Old_State 0x6F2DD0 (thunk order, AP2, run 2026-12-04)",
+  "replaces": "?Unknown_24@Unknown718160Class@@UAEXPAVPositionalStateClass@@@Z"
  },
  {
   "address": "0x718350",
@@ -1720,9 +1720,9 @@
  },
  {
   "address": "0x718E80",
-  "symbol": "?Unknown_24@Unknown718D70Class@@UAEXPAVPositionalStateClass@@@Z",
-  "evidence": "co.h's positional state renamed from emote_data.cpp's FAIL_IF texts 0xBA147C / 0xBA1404 ('PositionalState', 'Get_Type() != PositionalStateClass::CLIENT_SIDE_PROCEDURAL'; S9A 2026-11-15)",
-  "replaces": "?Unknown_24@Unknown718D70Class@@UAEXPAVUnknown98Class@@@Z"
+  "symbol": "?Set_Old_State@Unknown718D70Class@@UAEXPAVPositionalStateClass@@@Z",
+  "evidence": "override of PositionalStateClass::Set_Old_State 0x6F2DD0 (thunk order, AP2, run 2026-12-04)",
+  "replaces": "?Unknown_24@Unknown718D70Class@@UAEXPAVPositionalStateClass@@@Z"
  },
  {
   "address": "0x718F10",
@@ -10520,9 +10520,9 @@
  },
  {
   "address": "0x70F100",
-  "symbol": "?Get_Velocity@StateNode@@UAE?AVVector3@@H@Z",
-  "evidence": "the virtual family renamed from n2m1 singles (thunk order probable, D290 (b) checks passed); R6 2026-11-28, symbols_named replaces row for the source rename",
-  "replaces": "?Unknown_0C@StateNode@@UAE?AVVector3@@H@Z",
+  "symbol": "?Get_Velocity@StateNode@@UAE?AVVector3@@I@Z",
+  "evidence": "thunk order (AP2, run 2026-12-04): StateNode's virtuals take an unsigned int time: Get_Position 0x70F040, Get_Orientation 0x70F090, Get_Speed 0x70F150 and Get_Rotation_Rate 0x70F180 hit their slots only so (joint chance ~2e-11), Set_Motion is on the order with it; Get_State: FormationNode's 0x714410 hits (chance 0.011)",
+  "replaces": "?Get_Velocity@StateNode@@UAE?AVVector3@@H@Z",
   "kind": "function"
  },
  {
@@ -14741,15 +14741,15 @@
  },
  {
   "address": "0x70F3A0",
-  "symbol": "?Unknown_1C@SimpleNodeClass@@UAEXHPAVVector3@@PAVQuaternion@@0PAM0_N@Z",
-  "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was Unknown70F250Class::Unknown_1C",
-  "replaces": "?Unknown_1C@Unknown70F250Class@@UAEXHPAVVector3@@PAVQuaternion@@0PAM0_N@Z"
+  "symbol": "?Get_State@SimpleNodeClass@@UAEXIPAVVector3@@PAVQuaternion@@0PAM0_N@Z",
+  "evidence": "thunk order (AP2, run 2026-12-04): StateNode's virtuals take an unsigned int time: Get_Position 0x70F040, Get_Orientation 0x70F090, Get_Speed 0x70F150 and Get_Rotation_Rate 0x70F180 hit their slots only so (joint chance ~2e-11), Set_Motion is on the order with it; Get_State: FormationNode's 0x714410 hits (chance 0.011)",
+  "replaces": "?Unknown_1C@SimpleNodeClass@@UAEXHPAVVector3@@PAVQuaternion@@0PAM0_N@Z"
  },
  {
   "address": "0x70F4C0",
-  "symbol": "?Unknown_18@SimpleNodeClass@@UAE?AVVector3@@H@Z",
-  "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was Unknown70F250Class::Unknown_18",
-  "replaces": "?Unknown_18@Unknown70F250Class@@UAE?AVVector3@@H@Z"
+  "symbol": "?Unknown_18@SimpleNodeClass@@UAE?AVVector3@@I@Z",
+  "evidence": "thunk order (AP2, run 2026-12-04): StateNode's virtuals take an unsigned int time: Get_Position 0x70F040, Get_Orientation 0x70F090, Get_Speed 0x70F150 and Get_Rotation_Rate 0x70F180 hit their slots only so (joint chance ~2e-11), Set_Motion is on the order with it; Get_State: FormationNode's 0x714410 hits (chance 0.011)",
+  "replaces": "?Unknown_18@SimpleNodeClass@@UAE?AVVector3@@H@Z"
  },
  {
   "address": "0x710110",
@@ -14789,9 +14789,9 @@
  },
  {
   "address": "0x710410",
-  "symbol": "?End_Tilt@AdvancedNodeClass@@UAEXHM@Z",
-  "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was Unknown710110Class::End_Tilt",
-  "replaces": "?End_Tilt@Unknown710110Class@@UAEXHM@Z"
+  "symbol": "?End_Tilt@AdvancedNodeClass@@UAEXIM@Z",
+  "evidence": "thunk order (AP2, run 2026-12-04): StateNode's virtuals take an unsigned int time: Get_Position 0x70F040, Get_Orientation 0x70F090, Get_Speed 0x70F150 and Get_Rotation_Rate 0x70F180 hit their slots only so (joint chance ~2e-11), Set_Motion is on the order with it; Get_State: FormationNode's 0x714410 hits (chance 0.011)",
+  "replaces": "?End_Tilt@AdvancedNodeClass@@UAEXHM@Z"
  },
  {
   "address": "0x7104A0",
@@ -14891,21 +14891,21 @@
  },
  {
   "address": "0x711D10",
-  "symbol": "?Unknown_28@HermiteBlendNodeClass@@UAEPAVStateNode@@H@Z",
-  "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was Unknown7119B0Class::Unknown_28",
-  "replaces": "?Unknown_28@Unknown7119B0Class@@UAEPAVStateNode@@H@Z"
+  "symbol": "?Unknown_28@HermiteBlendNodeClass@@UAEPAVStateNode@@I@Z",
+  "evidence": "thunk order (AP2, run 2026-12-04): StateNode's virtuals take an unsigned int time: Get_Position 0x70F040, Get_Orientation 0x70F090, Get_Speed 0x70F150 and Get_Rotation_Rate 0x70F180 hit their slots only so (joint chance ~2e-11), Set_Motion is on the order with it; Get_State: FormationNode's 0x714410 hits (chance 0.011)",
+  "replaces": "?Unknown_28@HermiteBlendNodeClass@@UAEPAVStateNode@@H@Z"
  },
  {
   "address": "0x711D60",
-  "symbol": "?Unknown_1C@HermiteBlendNodeClass@@UAEXHPAVVector3@@PAVQuaternion@@0PAM0_N@Z",
-  "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was Unknown7119B0Class::Unknown_1C",
-  "replaces": "?Unknown_1C@Unknown7119B0Class@@UAEXHPAVVector3@@PAVQuaternion@@0PAM0_N@Z"
+  "symbol": "?Get_State@HermiteBlendNodeClass@@UAEXIPAVVector3@@PAVQuaternion@@0PAM0_N@Z",
+  "evidence": "thunk order (AP2, run 2026-12-04): StateNode's virtuals take an unsigned int time: Get_Position 0x70F040, Get_Orientation 0x70F090, Get_Speed 0x70F150 and Get_Rotation_Rate 0x70F180 hit their slots only so (joint chance ~2e-11), Set_Motion is on the order with it; Get_State: FormationNode's 0x714410 hits (chance 0.011)",
+  "replaces": "?Unknown_1C@HermiteBlendNodeClass@@UAEXHPAVVector3@@PAVQuaternion@@0PAM0_N@Z"
  },
  {
   "address": "0x7120A0",
-  "symbol": "?Unknown_18@HermiteBlendNodeClass@@UAE?AVVector3@@H@Z",
-  "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was Unknown7119B0Class::Unknown_18",
-  "replaces": "?Unknown_18@Unknown7119B0Class@@UAE?AVVector3@@H@Z"
+  "symbol": "?Unknown_18@HermiteBlendNodeClass@@UAE?AVVector3@@I@Z",
+  "evidence": "thunk order (AP2, run 2026-12-04): StateNode's virtuals take an unsigned int time: Get_Position 0x70F040, Get_Orientation 0x70F090, Get_Speed 0x70F150 and Get_Rotation_Rate 0x70F180 hit their slots only so (joint chance ~2e-11), Set_Motion is on the order with it; Get_State: FormationNode's 0x714410 hits (chance 0.011)",
+  "replaces": "?Unknown_18@HermiteBlendNodeClass@@UAE?AVVector3@@H@Z"
  },
  {
   "address": "0x7120F0",
@@ -14945,15 +14945,15 @@
  },
  {
   "address": "0x712FA0",
-  "symbol": "?Unknown_1C@CachedBlendNodeClass@@UAEXHPAVVector3@@PAVQuaternion@@0PAM0_N@Z",
-  "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was Unknown712DB0Class::Unknown_1C",
-  "replaces": "?Unknown_1C@Unknown712DB0Class@@UAEXHPAVVector3@@PAVQuaternion@@0PAM0_N@Z"
+  "symbol": "?Get_State@CachedBlendNodeClass@@UAEXIPAVVector3@@PAVQuaternion@@0PAM0_N@Z",
+  "evidence": "thunk order (AP2, run 2026-12-04): StateNode's virtuals take an unsigned int time: Get_Position 0x70F040, Get_Orientation 0x70F090, Get_Speed 0x70F150 and Get_Rotation_Rate 0x70F180 hit their slots only so (joint chance ~2e-11), Set_Motion is on the order with it; Get_State: FormationNode's 0x714410 hits (chance 0.011)",
+  "replaces": "?Unknown_1C@CachedBlendNodeClass@@UAEXHPAVVector3@@PAVQuaternion@@0PAM0_N@Z"
  },
  {
   "address": "0x7132A0",
-  "symbol": "?Unknown_18@CachedBlendNodeClass@@UAE?AVVector3@@H@Z",
-  "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was Unknown712DB0Class::Unknown_18",
-  "replaces": "?Unknown_18@Unknown712DB0Class@@UAE?AVVector3@@H@Z"
+  "symbol": "?Unknown_18@CachedBlendNodeClass@@UAE?AVVector3@@I@Z",
+  "evidence": "thunk order (AP2, run 2026-12-04): StateNode's virtuals take an unsigned int time: Get_Position 0x70F040, Get_Orientation 0x70F090, Get_Speed 0x70F150 and Get_Rotation_Rate 0x70F180 hit their slots only so (joint chance ~2e-11), Set_Motion is on the order with it; Get_State: FormationNode's 0x714410 hits (chance 0.011)",
+  "replaces": "?Unknown_18@CachedBlendNodeClass@@UAE?AVVector3@@H@Z"
  },
  {
   "address": "0x7132F0",
@@ -14969,9 +14969,9 @@
  },
  {
   "address": "0x713450",
-  "symbol": "?End_Tilt@CachedBlendNodeClass@@UAEXHM@Z",
-  "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was Unknown712DB0Class::End_Tilt",
-  "replaces": "?End_Tilt@Unknown712DB0Class@@UAEXHM@Z"
+  "symbol": "?End_Tilt@CachedBlendNodeClass@@UAEXIM@Z",
+  "evidence": "thunk order (AP2, run 2026-12-04): StateNode's virtuals take an unsigned int time: Get_Position 0x70F040, Get_Orientation 0x70F090, Get_Speed 0x70F150 and Get_Rotation_Rate 0x70F180 hit their slots only so (joint chance ~2e-11), Set_Motion is on the order with it; Get_State: FormationNode's 0x714410 hits (chance 0.011)",
+  "replaces": "?End_Tilt@CachedBlendNodeClass@@UAEXHM@Z"
  },
  {
   "address": "0x713520",
@@ -14999,9 +14999,9 @@
  },
  {
   "address": "0x713670",
-  "symbol": "?Unknown_1C@PlanetOrbitNodeClass@@UAEXHPAVVector3@@PAVQuaternion@@0PAM0_N@Z",
-  "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was Unknown713520Class::Unknown_1C",
-  "replaces": "?Unknown_1C@Unknown713520Class@@UAEXHPAVVector3@@PAVQuaternion@@0PAM0_N@Z"
+  "symbol": "?Get_State@PlanetOrbitNodeClass@@UAEXIPAVVector3@@PAVQuaternion@@0PAM0_N@Z",
+  "evidence": "thunk order (AP2, run 2026-12-04): StateNode's virtuals take an unsigned int time: Get_Position 0x70F040, Get_Orientation 0x70F090, Get_Speed 0x70F150 and Get_Rotation_Rate 0x70F180 hit their slots only so (joint chance ~2e-11), Set_Motion is on the order with it; Get_State: FormationNode's 0x714410 hits (chance 0.011)",
+  "replaces": "?Unknown_1C@PlanetOrbitNodeClass@@UAEXHPAVVector3@@PAVQuaternion@@0PAM0_N@Z"
  },
  {
   "address": "0x713ED0",
@@ -15725,27 +15725,27 @@
  },
  {
   "address": "0x714A10",
-  "symbol": "?Unknown_08@ForwardingPositionalStateClass@@UAE?AVMatrix3D@@H@Z",
-  "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was UnknownB026ECClass::Unknown_08",
-  "replaces": "?Unknown_08@UnknownB026ECClass@@UAE?AVMatrix3D@@H@Z"
+  "symbol": "?Get_Current_Transform@ForwardingPositionalStateClass@@UAE?AVMatrix3D@@I@Z",
+  "evidence": "thunk order (AP2, run 2026-12-04): PositionalStateClass's virtuals Get_Current_Transform / _Position / _Velocity / _Rotation_Rate, Predict_Position, Predict_Transform, each taking an unsigned int time: nine slots of ConstantPositionalStateClass, ShipPositionalStateClass and the base hit only so (the six names together < 1e-9)",
+  "replaces": "?Unknown_08@ForwardingPositionalStateClass@@UAE?AVMatrix3D@@H@Z"
  },
  {
   "address": "0x714A60",
-  "symbol": "?Unknown_0C@ForwardingPositionalStateClass@@UAE?AVVector3@@H@Z",
-  "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was UnknownB026ECClass::Unknown_0C",
-  "replaces": "?Unknown_0C@UnknownB026ECClass@@UAE?AVVector3@@H@Z"
+  "symbol": "?Get_Current_Position@ForwardingPositionalStateClass@@UAE?AVVector3@@I@Z",
+  "evidence": "thunk order (AP2, run 2026-12-04): PositionalStateClass's virtuals Get_Current_Transform / _Position / _Velocity / _Rotation_Rate, Predict_Position, Predict_Transform, each taking an unsigned int time: nine slots of ConstantPositionalStateClass, ShipPositionalStateClass and the base hit only so (the six names together < 1e-9)",
+  "replaces": "?Unknown_0C@ForwardingPositionalStateClass@@UAE?AVVector3@@H@Z"
  },
  {
   "address": "0x714AB0",
-  "symbol": "?Unknown_10@ForwardingPositionalStateClass@@UAE?AVVector3@@H@Z",
-  "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was UnknownB026ECClass::Unknown_10",
-  "replaces": "?Unknown_10@UnknownB026ECClass@@UAE?AVVector3@@H@Z"
+  "symbol": "?Get_Current_Velocity@ForwardingPositionalStateClass@@UAE?AVVector3@@I@Z",
+  "evidence": "thunk order (AP2, run 2026-12-04): PositionalStateClass's virtuals Get_Current_Transform / _Position / _Velocity / _Rotation_Rate, Predict_Position, Predict_Transform, each taking an unsigned int time: nine slots of ConstantPositionalStateClass, ShipPositionalStateClass and the base hit only so (the six names together < 1e-9)",
+  "replaces": "?Unknown_10@ForwardingPositionalStateClass@@UAE?AVVector3@@H@Z"
  },
  {
   "address": "0x714B00",
-  "symbol": "?Unknown_14@ForwardingPositionalStateClass@@UAE?AVVector3@@H@Z",
-  "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was UnknownB026ECClass::Unknown_14",
-  "replaces": "?Unknown_14@UnknownB026ECClass@@UAE?AVVector3@@H@Z"
+  "symbol": "?Get_Current_Rotation_Rate@ForwardingPositionalStateClass@@UAE?AVVector3@@I@Z",
+  "evidence": "thunk order (AP2, run 2026-12-04): PositionalStateClass's virtuals Get_Current_Transform / _Position / _Velocity / _Rotation_Rate, Predict_Position, Predict_Transform, each taking an unsigned int time: nine slots of ConstantPositionalStateClass, ShipPositionalStateClass and the base hit only so (the six names together < 1e-9)",
+  "replaces": "?Unknown_14@ForwardingPositionalStateClass@@UAE?AVVector3@@H@Z"
  },
  {
   "address": "0x714E10",
@@ -15815,27 +15815,27 @@
  },
  {
   "address": "0x715390",
-  "symbol": "?Unknown_0C@RelativePositionalStateClass@@UAE?AVVector3@@H@Z",
-  "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was Unknown715270Class::Unknown_0C",
-  "replaces": "?Unknown_0C@Unknown715270Class@@UAE?AVVector3@@H@Z"
+  "symbol": "?Get_Current_Position@RelativePositionalStateClass@@UAE?AVVector3@@I@Z",
+  "evidence": "thunk order (AP2, run 2026-12-04): PositionalStateClass's virtuals Get_Current_Transform / _Position / _Velocity / _Rotation_Rate, Predict_Position, Predict_Transform, each taking an unsigned int time: nine slots of ConstantPositionalStateClass, ShipPositionalStateClass and the base hit only so (the six names together < 1e-9)",
+  "replaces": "?Unknown_0C@RelativePositionalStateClass@@UAE?AVVector3@@H@Z"
  },
  {
   "address": "0x715450",
-  "symbol": "?Unknown_08@RelativePositionalStateClass@@UAE?AVMatrix3D@@H@Z",
-  "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was Unknown715270Class::Unknown_08",
-  "replaces": "?Unknown_08@Unknown715270Class@@UAE?AVMatrix3D@@H@Z"
+  "symbol": "?Get_Current_Transform@RelativePositionalStateClass@@UAE?AVMatrix3D@@I@Z",
+  "evidence": "thunk order (AP2, run 2026-12-04): PositionalStateClass's virtuals Get_Current_Transform / _Position / _Velocity / _Rotation_Rate, Predict_Position, Predict_Transform, each taking an unsigned int time: nine slots of ConstantPositionalStateClass, ShipPositionalStateClass and the base hit only so (the six names together < 1e-9)",
+  "replaces": "?Unknown_08@RelativePositionalStateClass@@UAE?AVMatrix3D@@H@Z"
  },
  {
   "address": "0x715510",
-  "symbol": "?Unknown_10@RelativePositionalStateClass@@UAE?AVVector3@@H@Z",
-  "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was Unknown715270Class::Unknown_10",
-  "replaces": "?Unknown_10@Unknown715270Class@@UAE?AVVector3@@H@Z"
+  "symbol": "?Get_Current_Velocity@RelativePositionalStateClass@@UAE?AVVector3@@I@Z",
+  "evidence": "thunk order (AP2, run 2026-12-04): PositionalStateClass's virtuals Get_Current_Transform / _Position / _Velocity / _Rotation_Rate, Predict_Position, Predict_Transform, each taking an unsigned int time: nine slots of ConstantPositionalStateClass, ShipPositionalStateClass and the base hit only so (the six names together < 1e-9)",
+  "replaces": "?Unknown_10@RelativePositionalStateClass@@UAE?AVVector3@@H@Z"
  },
  {
   "address": "0x715580",
-  "symbol": "?Unknown_1C@RelativePositionalStateClass@@UAE?AVVector3@@H@Z",
-  "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was Unknown715270Class::Unknown_1C",
-  "replaces": "?Unknown_1C@Unknown715270Class@@UAE?AVVector3@@H@Z"
+  "symbol": "?Predict_Position@RelativePositionalStateClass@@UAE?AVVector3@@I@Z",
+  "evidence": "thunk order (AP2, run 2026-12-04): PositionalStateClass's virtuals Get_Current_Transform / _Position / _Velocity / _Rotation_Rate, Predict_Position, Predict_Transform, each taking an unsigned int time: nine slots of ConstantPositionalStateClass, ShipPositionalStateClass and the base hit only so (the six names together < 1e-9)",
+  "replaces": "?Unknown_1C@RelativePositionalStateClass@@UAE?AVVector3@@H@Z"
  },
  {
   "address": "0x715AB0",
@@ -15965,15 +15965,15 @@
  },
  {
   "address": "0x718670",
-  "symbol": "?Unknown_24@SplinePositionalStateClass@@UAEXPAVPositionalStateClass@@@Z",
-  "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was Unknown718510Class::Unknown_24",
-  "replaces": "?Unknown_24@Unknown718510Class@@UAEXPAVPositionalStateClass@@@Z"
+  "symbol": "?Set_Old_State@SplinePositionalStateClass@@UAEXPAVPositionalStateClass@@@Z",
+  "evidence": "override of PositionalStateClass::Set_Old_State 0x6F2DD0 (thunk order, AP2, run 2026-12-04)",
+  "replaces": "?Unknown_24@SplinePositionalStateClass@@UAEXPAVPositionalStateClass@@@Z"
  },
  {
   "address": "0x718690",
-  "symbol": "?Unknown_2C@SplinePositionalStateClass@@UAE_NXZ",
-  "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was Unknown718510Class::Unknown_2C",
-  "replaces": "?Unknown_2C@Unknown718510Class@@UAE_NXZ"
+  "symbol": "?Is_Client_Side@SplinePositionalStateClass@@UAE_NXZ",
+  "evidence": "override of PositionalStateClass::Is_Client_Side 0x6F2E10 (thunk order, AP2, run 2026-12-04)",
+  "replaces": "?Unknown_2C@SplinePositionalStateClass@@UAE_NXZ"
  },
  {
   "address": "0x7186B0",
@@ -16001,27 +16001,27 @@
  },
  {
   "address": "0x718830",
-  "symbol": "?Unknown_08@SplinePositionalStateClass@@UAE?AVMatrix3D@@H@Z",
-  "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was Unknown718510Class::Unknown_08",
-  "replaces": "?Unknown_08@Unknown718510Class@@UAE?AVMatrix3D@@H@Z"
+  "symbol": "?Get_Current_Transform@SplinePositionalStateClass@@UAE?AVMatrix3D@@I@Z",
+  "evidence": "thunk order (AP2, run 2026-12-04): PositionalStateClass's virtuals Get_Current_Transform / _Position / _Velocity / _Rotation_Rate, Predict_Position, Predict_Transform, each taking an unsigned int time: nine slots of ConstantPositionalStateClass, ShipPositionalStateClass and the base hit only so (the six names together < 1e-9)",
+  "replaces": "?Unknown_08@SplinePositionalStateClass@@UAE?AVMatrix3D@@H@Z"
  },
  {
   "address": "0x718C40",
-  "symbol": "?Unknown_0C@SplinePositionalStateClass@@UAE?AVVector3@@H@Z",
-  "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was Unknown718510Class::Unknown_0C",
-  "replaces": "?Unknown_0C@Unknown718510Class@@UAE?AVVector3@@H@Z"
+  "symbol": "?Get_Current_Position@SplinePositionalStateClass@@UAE?AVVector3@@I@Z",
+  "evidence": "thunk order (AP2, run 2026-12-04): PositionalStateClass's virtuals Get_Current_Transform / _Position / _Velocity / _Rotation_Rate, Predict_Position, Predict_Transform, each taking an unsigned int time: nine slots of ConstantPositionalStateClass, ShipPositionalStateClass and the base hit only so (the six names together < 1e-9)",
+  "replaces": "?Unknown_0C@SplinePositionalStateClass@@UAE?AVVector3@@H@Z"
  },
  {
   "address": "0x718CC0",
-  "symbol": "?Unknown_10@SplinePositionalStateClass@@UAE?AVVector3@@H@Z",
-  "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was Unknown718510Class::Unknown_10",
-  "replaces": "?Unknown_10@Unknown718510Class@@UAE?AVVector3@@H@Z"
+  "symbol": "?Get_Current_Velocity@SplinePositionalStateClass@@UAE?AVVector3@@I@Z",
+  "evidence": "thunk order (AP2, run 2026-12-04): PositionalStateClass's virtuals Get_Current_Transform / _Position / _Velocity / _Rotation_Rate, Predict_Position, Predict_Transform, each taking an unsigned int time: nine slots of ConstantPositionalStateClass, ShipPositionalStateClass and the base hit only so (the six names together < 1e-9)",
+  "replaces": "?Unknown_10@SplinePositionalStateClass@@UAE?AVVector3@@H@Z"
  },
  {
   "address": "0x718D40",
-  "symbol": "?Unknown_14@SplinePositionalStateClass@@UAE?AVVector3@@H@Z",
-  "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was Unknown718510Class::Unknown_14",
-  "replaces": "?Unknown_14@Unknown718510Class@@UAE?AVVector3@@H@Z"
+  "symbol": "?Get_Current_Rotation_Rate@SplinePositionalStateClass@@UAE?AVVector3@@I@Z",
+  "evidence": "thunk order (AP2, run 2026-12-04): PositionalStateClass's virtuals Get_Current_Transform / _Position / _Velocity / _Rotation_Rate, Predict_Position, Predict_Transform, each taking an unsigned int time: nine slots of ConstantPositionalStateClass, ShipPositionalStateClass and the base hit only so (the six names together < 1e-9)",
+  "replaces": "?Unknown_14@SplinePositionalStateClass@@UAE?AVVector3@@H@Z"
  },
  {
   "address": "0x7192A0",
@@ -16031,9 +16031,9 @@
  },
  {
   "address": "0x719380",
-  "symbol": "?Unknown_2C@BonePositionalStateClass@@UAE_NXZ",
-  "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was Unknown7192A0Class::Unknown_2C",
-  "replaces": "?Unknown_2C@Unknown7192A0Class@@UAE_NXZ"
+  "symbol": "?Is_Client_Side@BonePositionalStateClass@@UAE_NXZ",
+  "evidence": "override of PositionalStateClass::Is_Client_Side 0x6F2E10 (thunk order, AP2, run 2026-12-04)",
+  "replaces": "?Unknown_2C@BonePositionalStateClass@@UAE_NXZ"
  },
  {
   "address": "0x7193A0",
@@ -16055,27 +16055,27 @@
  },
  {
   "address": "0x719410",
-  "symbol": "?Unknown_08@BonePositionalStateClass@@UAE?AVMatrix3D@@H@Z",
-  "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was Unknown7192A0Class::Unknown_08",
-  "replaces": "?Unknown_08@Unknown7192A0Class@@UAE?AVMatrix3D@@H@Z"
+  "symbol": "?Get_Current_Transform@BonePositionalStateClass@@UAE?AVMatrix3D@@I@Z",
+  "evidence": "thunk order (AP2, run 2026-12-04): PositionalStateClass's virtuals Get_Current_Transform / _Position / _Velocity / _Rotation_Rate, Predict_Position, Predict_Transform, each taking an unsigned int time: nine slots of ConstantPositionalStateClass, ShipPositionalStateClass and the base hit only so (the six names together < 1e-9)",
+  "replaces": "?Unknown_08@BonePositionalStateClass@@UAE?AVMatrix3D@@H@Z"
  },
  {
   "address": "0x719550",
-  "symbol": "?Unknown_0C@BonePositionalStateClass@@UAE?AVVector3@@H@Z",
-  "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was Unknown7192A0Class::Unknown_0C",
-  "replaces": "?Unknown_0C@Unknown7192A0Class@@UAE?AVVector3@@H@Z"
+  "symbol": "?Get_Current_Position@BonePositionalStateClass@@UAE?AVVector3@@I@Z",
+  "evidence": "thunk order (AP2, run 2026-12-04): PositionalStateClass's virtuals Get_Current_Transform / _Position / _Velocity / _Rotation_Rate, Predict_Position, Predict_Transform, each taking an unsigned int time: nine slots of ConstantPositionalStateClass, ShipPositionalStateClass and the base hit only so (the six names together < 1e-9)",
+  "replaces": "?Unknown_0C@BonePositionalStateClass@@UAE?AVVector3@@H@Z"
  },
  {
   "address": "0x7195E0",
-  "symbol": "?Unknown_10@BonePositionalStateClass@@UAE?AVVector3@@H@Z",
-  "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was Unknown7192A0Class::Unknown_10",
-  "replaces": "?Unknown_10@Unknown7192A0Class@@UAE?AVVector3@@H@Z"
+  "symbol": "?Get_Current_Velocity@BonePositionalStateClass@@UAE?AVVector3@@I@Z",
+  "evidence": "thunk order (AP2, run 2026-12-04): PositionalStateClass's virtuals Get_Current_Transform / _Position / _Velocity / _Rotation_Rate, Predict_Position, Predict_Transform, each taking an unsigned int time: nine slots of ConstantPositionalStateClass, ShipPositionalStateClass and the base hit only so (the six names together < 1e-9)",
+  "replaces": "?Unknown_10@BonePositionalStateClass@@UAE?AVVector3@@H@Z"
  },
  {
   "address": "0x719610",
-  "symbol": "?Unknown_14@BonePositionalStateClass@@UAE?AVVector3@@H@Z",
-  "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was Unknown7192A0Class::Unknown_14",
-  "replaces": "?Unknown_14@Unknown7192A0Class@@UAE?AVVector3@@H@Z"
+  "symbol": "?Get_Current_Rotation_Rate@BonePositionalStateClass@@UAE?AVVector3@@I@Z",
+  "evidence": "thunk order (AP2, run 2026-12-04): PositionalStateClass's virtuals Get_Current_Transform / _Position / _Velocity / _Rotation_Rate, Predict_Position, Predict_Transform, each taking an unsigned int time: nine slots of ConstantPositionalStateClass, ShipPositionalStateClass and the base hit only so (the six names together < 1e-9)",
+  "replaces": "?Unknown_14@BonePositionalStateClass@@UAE?AVVector3@@H@Z"
  },
  {
   "address": "0x755CE0",
@@ -22678,5 +22678,287 @@
   "symbol": "?Get_Size@SplineDatabaseClass@@SAHHPAPAVSplineEntryClass@@@Z",
   "evidence": "thunk order (SL / AP2, run 2026-12-04): chance 0.0058, only with an int count",
   "replaces": "?Get_Packed_Size@SplineDatabaseClass@@SAHIPAPAVSplineEntryClass@@@Z"
+ },
+ {
+  "address": "0x70F040",
+  "symbol": "?Get_Position@StateNode@@UAE?AVVector3@@I@Z",
+  "evidence": "thunk order (AP2, run 2026-12-04): StateNode's virtuals take an unsigned int time: Get_Position 0x70F040, Get_Orientation 0x70F090, Get_Speed 0x70F150 and Get_Rotation_Rate 0x70F180 hit their slots only so (joint chance ~2e-11), Set_Motion is on the order with it; Get_State: FormationNode's 0x714410 hits (chance 0.011)",
+  "replaces": "?Unknown_04@StateNode@@UAE?AVVector3@@H@Z"
+ },
+ {
+  "address": "0x70F090",
+  "symbol": "?Get_Orientation@StateNode@@UAE?AVQuaternion@@I@Z",
+  "evidence": "thunk order (AP2, run 2026-12-04): StateNode's virtuals take an unsigned int time: Get_Position 0x70F040, Get_Orientation 0x70F090, Get_Speed 0x70F150 and Get_Rotation_Rate 0x70F180 hit their slots only so (joint chance ~2e-11), Set_Motion is on the order with it; Get_State: FormationNode's 0x714410 hits (chance 0.011)",
+  "replaces": "?Unknown_08@StateNode@@UAE?AVQuaternion@@H@Z"
+ },
+ {
+  "address": "0x70F150",
+  "symbol": "?Get_Speed@StateNode@@UAEMI@Z",
+  "evidence": "thunk order (AP2, run 2026-12-04): StateNode's virtuals take an unsigned int time: Get_Position 0x70F040, Get_Orientation 0x70F090, Get_Speed 0x70F150 and Get_Rotation_Rate 0x70F180 hit their slots only so (joint chance ~2e-11), Set_Motion is on the order with it; Get_State: FormationNode's 0x714410 hits (chance 0.011)",
+  "replaces": "?Unknown_10@StateNode@@UAEMH@Z"
+ },
+ {
+  "address": "0x70F180",
+  "symbol": "?Get_Rotation_Rate@StateNode@@UAE?AVVector3@@I@Z",
+  "evidence": "thunk order (AP2, run 2026-12-04): StateNode's virtuals take an unsigned int time: Get_Position 0x70F040, Get_Orientation 0x70F090, Get_Speed 0x70F150 and Get_Rotation_Rate 0x70F180 hit their slots only so (joint chance ~2e-11), Set_Motion is on the order with it; Get_State: FormationNode's 0x714410 hits (chance 0.011)",
+  "replaces": "?Unknown_14@StateNode@@UAE?AVVector3@@H@Z"
+ },
+ {
+  "address": "0x70F210",
+  "symbol": "?End_Tilt@StateNode@@UAEXIM@Z",
+  "evidence": "thunk order (AP2, run 2026-12-04): StateNode's virtuals take an unsigned int time: Get_Position 0x70F040, Get_Orientation 0x70F090, Get_Speed 0x70F150 and Get_Rotation_Rate 0x70F180 hit their slots only so (joint chance ~2e-11), Set_Motion is on the order with it; Get_State: FormationNode's 0x714410 hits (chance 0.011)",
+  "replaces": "?End_Tilt@StateNode@@UAEXHM@Z"
+ },
+ {
+  "address": "0x70F2D0",
+  "symbol": "?Unknown_18@StateNode@@UAE?AVVector3@@I@Z",
+  "evidence": "thunk order (AP2, run 2026-12-04): StateNode's virtuals take an unsigned int time: Get_Position 0x70F040, Get_Orientation 0x70F090, Get_Speed 0x70F150 and Get_Rotation_Rate 0x70F180 hit their slots only so (joint chance ~2e-11), Set_Motion is on the order with it; Get_State: FormationNode's 0x714410 hits (chance 0.011)",
+  "replaces": "?Unknown_18@StateNode@@UAE?AVVector3@@H@Z"
+ },
+ {
+  "address": "0x70F300",
+  "symbol": "?Unknown_28@StateNode@@UAEPAV1@I@Z",
+  "evidence": "thunk order (AP2, run 2026-12-04): StateNode's virtuals take an unsigned int time: Get_Position 0x70F040, Get_Orientation 0x70F090, Get_Speed 0x70F150 and Get_Rotation_Rate 0x70F180 hit their slots only so (joint chance ~2e-11), Set_Motion is on the order with it; Get_State: FormationNode's 0x714410 hits (chance 0.011)",
+  "replaces": "?Unknown_28@StateNode@@UAEPAV1@H@Z"
+ },
+ {
+  "address": "0x70F630",
+  "symbol": "?Get_State@Unknown70F4F0Class@@UAEXIPAVVector3@@PAVQuaternion@@0PAM0_N@Z",
+  "evidence": "thunk order (AP2, run 2026-12-04): StateNode's virtuals take an unsigned int time: Get_Position 0x70F040, Get_Orientation 0x70F090, Get_Speed 0x70F150 and Get_Rotation_Rate 0x70F180 hit their slots only so (joint chance ~2e-11), Set_Motion is on the order with it; Get_State: FormationNode's 0x714410 hits (chance 0.011)",
+  "replaces": "?Unknown_1C@Unknown70F4F0Class@@UAEXHPAVVector3@@PAVQuaternion@@0PAM0_N@Z"
+ },
+ {
+  "address": "0x70FFE0",
+  "symbol": "?Unknown_18@Unknown70F4F0Class@@UAE?AVVector3@@I@Z",
+  "evidence": "thunk order (AP2, run 2026-12-04): StateNode's virtuals take an unsigned int time: Get_Position 0x70F040, Get_Orientation 0x70F090, Get_Speed 0x70F150 and Get_Rotation_Rate 0x70F180 hit their slots only so (joint chance ~2e-11), Set_Motion is on the order with it; Get_State: FormationNode's 0x714410 hits (chance 0.011)",
+  "replaces": "?Unknown_18@Unknown70F4F0Class@@UAE?AVVector3@@H@Z"
+ },
+ {
+  "address": "0x712780",
+  "symbol": "?Get_State@Unknown7125F0Class@@UAEXIPAVVector3@@PAVQuaternion@@0PAM0_N@Z",
+  "evidence": "thunk order (AP2, run 2026-12-04): StateNode's virtuals take an unsigned int time: Get_Position 0x70F040, Get_Orientation 0x70F090, Get_Speed 0x70F150 and Get_Rotation_Rate 0x70F180 hit their slots only so (joint chance ~2e-11), Set_Motion is on the order with it; Get_State: FormationNode's 0x714410 hits (chance 0.011)",
+  "replaces": "?Unknown_1C@Unknown7125F0Class@@UAEXHPAVVector3@@PAVQuaternion@@0PAM0_N@Z"
+ },
+ {
+  "address": "0x712C10",
+  "symbol": "?Unknown_18@Unknown7125F0Class@@UAE?AVVector3@@I@Z",
+  "evidence": "thunk order (AP2, run 2026-12-04): StateNode's virtuals take an unsigned int time: Get_Position 0x70F040, Get_Orientation 0x70F090, Get_Speed 0x70F150 and Get_Rotation_Rate 0x70F180 hit their slots only so (joint chance ~2e-11), Set_Motion is on the order with it; Get_State: FormationNode's 0x714410 hits (chance 0.011)",
+  "replaces": "?Unknown_18@Unknown7125F0Class@@UAE?AVVector3@@H@Z"
+ },
+ {
+  "address": "0x712CF0",
+  "symbol": "?End_Tilt@Unknown7125F0Class@@UAEXIM@Z",
+  "evidence": "thunk order (AP2, run 2026-12-04): StateNode's virtuals take an unsigned int time: Get_Position 0x70F040, Get_Orientation 0x70F090, Get_Speed 0x70F150 and Get_Rotation_Rate 0x70F180 hit their slots only so (joint chance ~2e-11), Set_Motion is on the order with it; Get_State: FormationNode's 0x714410 hits (chance 0.011)",
+  "replaces": "?End_Tilt@Unknown7125F0Class@@UAEXHM@Z"
+ },
+ {
+  "address": "0x712D60",
+  "symbol": "?Unknown_28@Unknown7125F0Class@@UAEPAVStateNode@@I@Z",
+  "evidence": "thunk order (AP2, run 2026-12-04): StateNode's virtuals take an unsigned int time: Get_Position 0x70F040, Get_Orientation 0x70F090, Get_Speed 0x70F150 and Get_Rotation_Rate 0x70F180 hit their slots only so (joint chance ~2e-11), Set_Motion is on the order with it; Get_State: FormationNode's 0x714410 hits (chance 0.011)",
+  "replaces": "?Unknown_28@Unknown7125F0Class@@UAEPAVStateNode@@H@Z"
+ },
+ {
+  "address": "0x713C30",
+  "symbol": "?Get_State@Unknown713B00Class@@UAEXIPAVVector3@@PAVQuaternion@@0PAM0_N@Z",
+  "evidence": "thunk order (AP2, run 2026-12-04): StateNode's virtuals take an unsigned int time: Get_Position 0x70F040, Get_Orientation 0x70F090, Get_Speed 0x70F150 and Get_Rotation_Rate 0x70F180 hit their slots only so (joint chance ~2e-11), Set_Motion is on the order with it; Get_State: FormationNode's 0x714410 hits (chance 0.011)",
+  "replaces": "?Unknown_1C@Unknown713B00Class@@UAEXHPAVVector3@@PAVQuaternion@@0PAM0_N@Z"
+ },
+ {
+  "address": "0x714410",
+  "symbol": "?Get_State@FormationNode@@UAEXIPAVVector3@@PAVQuaternion@@0PAM0_N@Z",
+  "evidence": "thunk order (AP2, run 2026-12-04): StateNode's virtuals take an unsigned int time: Get_Position 0x70F040, Get_Orientation 0x70F090, Get_Speed 0x70F150 and Get_Rotation_Rate 0x70F180 hit their slots only so (joint chance ~2e-11), Set_Motion is on the order with it; Get_State: FormationNode's 0x714410 hits (chance 0.011)",
+  "replaces": "?Unknown_1C@FormationNode@@UAEXHPAVVector3@@PAVQuaternion@@0PAM0_N@Z"
+ },
+ {
+  "address": "0x7147D0",
+  "symbol": "?End_Tilt@FormationNode@@UAEXIM@Z",
+  "evidence": "thunk order (AP2, run 2026-12-04): StateNode's virtuals take an unsigned int time: Get_Position 0x70F040, Get_Orientation 0x70F090, Get_Speed 0x70F150 and Get_Rotation_Rate 0x70F180 hit their slots only so (joint chance ~2e-11), Set_Motion is on the order with it; Get_State: FormationNode's 0x714410 hits (chance 0.011)",
+  "replaces": "?End_Tilt@FormationNode@@UAEXHM@Z"
+ },
+ {
+  "address": "0x6F2E50",
+  "symbol": "?Get_Current_Transform@UnknownB006B8Class@@UAE?AVMatrix3D@@I@Z",
+  "evidence": "thunk order (AP2, run 2026-12-04): PositionalStateClass's virtuals Get_Current_Transform / _Position / _Velocity / _Rotation_Rate, Predict_Position, Predict_Transform, each taking an unsigned int time: nine slots of ConstantPositionalStateClass, ShipPositionalStateClass and the base hit only so (the six names together < 1e-9)",
+  "replaces": "?Unknown_08@UnknownB006B8Class@@UAE?AVMatrix3D@@H@Z"
+ },
+ {
+  "address": "0x6F2EA0",
+  "symbol": "?Get_Current_Position@UnknownB006B8Class@@UAE?AVVector3@@I@Z",
+  "evidence": "thunk order (AP2, run 2026-12-04): PositionalStateClass's virtuals Get_Current_Transform / _Position / _Velocity / _Rotation_Rate, Predict_Position, Predict_Transform, each taking an unsigned int time: nine slots of ConstantPositionalStateClass, ShipPositionalStateClass and the base hit only so (the six names together < 1e-9)",
+  "replaces": "?Unknown_0C@UnknownB006B8Class@@UAE?AVVector3@@H@Z"
+ },
+ {
+  "address": "0x6F2ED0",
+  "symbol": "?Get_Current_Velocity@UnknownB006B8Class@@UAE?AVVector3@@I@Z",
+  "evidence": "thunk order (AP2, run 2026-12-04): PositionalStateClass's virtuals Get_Current_Transform / _Position / _Velocity / _Rotation_Rate, Predict_Position, Predict_Transform, each taking an unsigned int time: nine slots of ConstantPositionalStateClass, ShipPositionalStateClass and the base hit only so (the six names together < 1e-9)",
+  "replaces": "?Unknown_10@UnknownB006B8Class@@UAE?AVVector3@@H@Z"
+ },
+ {
+  "address": "0x6F2F00",
+  "symbol": "?Get_Current_Rotation_Rate@UnknownB006B8Class@@UAE?AVVector3@@I@Z",
+  "evidence": "thunk order (AP2, run 2026-12-04): PositionalStateClass's virtuals Get_Current_Transform / _Position / _Velocity / _Rotation_Rate, Predict_Position, Predict_Transform, each taking an unsigned int time: nine slots of ConstantPositionalStateClass, ShipPositionalStateClass and the base hit only so (the six names together < 1e-9)",
+  "replaces": "?Unknown_14@UnknownB006B8Class@@UAE?AVVector3@@H@Z"
+ },
+ {
+  "address": "0x714C00",
+  "symbol": "?Get_Current_Transform@ConstantPositionalStateClass@@UAE?AVMatrix3D@@I@Z",
+  "evidence": "thunk order (AP2, run 2026-12-04): PositionalStateClass's virtuals Get_Current_Transform / _Position / _Velocity / _Rotation_Rate, Predict_Position, Predict_Transform, each taking an unsigned int time: nine slots of ConstantPositionalStateClass, ShipPositionalStateClass and the base hit only so (the six names together < 1e-9)",
+  "replaces": "?Unknown_08@ConstantPositionalStateClass@@UAE?AVMatrix3D@@H@Z"
+ },
+ {
+  "address": "0x714C70",
+  "symbol": "?Get_Current_Position@ConstantPositionalStateClass@@UAE?AVVector3@@I@Z",
+  "evidence": "thunk order (AP2, run 2026-12-04): PositionalStateClass's virtuals Get_Current_Transform / _Position / _Velocity / _Rotation_Rate, Predict_Position, Predict_Transform, each taking an unsigned int time: nine slots of ConstantPositionalStateClass, ShipPositionalStateClass and the base hit only so (the six names together < 1e-9)",
+  "replaces": "?Unknown_0C@ConstantPositionalStateClass@@UAE?AVVector3@@H@Z"
+ },
+ {
+  "address": "0x714CA0",
+  "symbol": "?Get_Current_Velocity@ConstantPositionalStateClass@@UAE?AVVector3@@I@Z",
+  "evidence": "thunk order (AP2, run 2026-12-04): PositionalStateClass's virtuals Get_Current_Transform / _Position / _Velocity / _Rotation_Rate, Predict_Position, Predict_Transform, each taking an unsigned int time: nine slots of ConstantPositionalStateClass, ShipPositionalStateClass and the base hit only so (the six names together < 1e-9)",
+  "replaces": "?Unknown_10@ConstantPositionalStateClass@@UAE?AVVector3@@H@Z"
+ },
+ {
+  "address": "0x714CD0",
+  "symbol": "?Get_Current_Rotation_Rate@ConstantPositionalStateClass@@UAE?AVVector3@@I@Z",
+  "evidence": "thunk order (AP2, run 2026-12-04): PositionalStateClass's virtuals Get_Current_Transform / _Position / _Velocity / _Rotation_Rate, Predict_Position, Predict_Transform, each taking an unsigned int time: nine slots of ConstantPositionalStateClass, ShipPositionalStateClass and the base hit only so (the six names together < 1e-9)",
+  "replaces": "?Unknown_14@ConstantPositionalStateClass@@UAE?AVVector3@@H@Z"
+ },
+ {
+  "address": "0x7156F0",
+  "symbol": "?Get_Current_Transform@UnknownB027A0Class@@UAE?AVMatrix3D@@I@Z",
+  "evidence": "thunk order (AP2, run 2026-12-04): PositionalStateClass's virtuals Get_Current_Transform / _Position / _Velocity / _Rotation_Rate, Predict_Position, Predict_Transform, each taking an unsigned int time: nine slots of ConstantPositionalStateClass, ShipPositionalStateClass and the base hit only so (the six names together < 1e-9)",
+  "replaces": "?Unknown_08@UnknownB027A0Class@@UAE?AVMatrix3D@@H@Z"
+ },
+ {
+  "address": "0x715800",
+  "symbol": "?Get_Current_Position@UnknownB027A0Class@@UAE?AVVector3@@I@Z",
+  "evidence": "thunk order (AP2, run 2026-12-04): PositionalStateClass's virtuals Get_Current_Transform / _Position / _Velocity / _Rotation_Rate, Predict_Position, Predict_Transform, each taking an unsigned int time: nine slots of ConstantPositionalStateClass, ShipPositionalStateClass and the base hit only so (the six names together < 1e-9)",
+  "replaces": "?Unknown_0C@UnknownB027A0Class@@UAE?AVVector3@@H@Z"
+ },
+ {
+  "address": "0x715850",
+  "symbol": "?Get_Current_Velocity@UnknownB027A0Class@@UAE?AVVector3@@I@Z",
+  "evidence": "thunk order (AP2, run 2026-12-04): PositionalStateClass's virtuals Get_Current_Transform / _Position / _Velocity / _Rotation_Rate, Predict_Position, Predict_Transform, each taking an unsigned int time: nine slots of ConstantPositionalStateClass, ShipPositionalStateClass and the base hit only so (the six names together < 1e-9)",
+  "replaces": "?Unknown_10@UnknownB027A0Class@@UAE?AVVector3@@H@Z"
+ },
+ {
+  "address": "0x7158A0",
+  "symbol": "?Get_Current_Rotation_Rate@UnknownB027A0Class@@UAE?AVVector3@@I@Z",
+  "evidence": "thunk order (AP2, run 2026-12-04): PositionalStateClass's virtuals Get_Current_Transform / _Position / _Velocity / _Rotation_Rate, Predict_Position, Predict_Transform, each taking an unsigned int time: nine slots of ConstantPositionalStateClass, ShipPositionalStateClass and the base hit only so (the six names together < 1e-9)",
+  "replaces": "?Unknown_14@UnknownB027A0Class@@UAE?AVVector3@@H@Z"
+ },
+ {
+  "address": "0x7158F0",
+  "symbol": "?Unknown_18@UnknownB027A0Class@@UAE?AVVector3@@I@Z",
+  "evidence": "thunk order (AP2, run 2026-12-04): PositionalStateClass's virtuals Get_Current_Transform / _Position / _Velocity / _Rotation_Rate, Predict_Position, Predict_Transform, each taking an unsigned int time: nine slots of ConstantPositionalStateClass, ShipPositionalStateClass and the base hit only so (the six names together < 1e-9)",
+  "replaces": "?Unknown_18@UnknownB027A0Class@@UAE?AVVector3@@H@Z"
+ },
+ {
+  "address": "0x715930",
+  "symbol": "?Predict_Position@UnknownB027A0Class@@UAE?AVVector3@@I@Z",
+  "evidence": "thunk order (AP2, run 2026-12-04): PositionalStateClass's virtuals Get_Current_Transform / _Position / _Velocity / _Rotation_Rate, Predict_Position, Predict_Transform, each taking an unsigned int time: nine slots of ConstantPositionalStateClass, ShipPositionalStateClass and the base hit only so (the six names together < 1e-9)",
+  "replaces": "?Unknown_1C@UnknownB027A0Class@@UAE?AVVector3@@H@Z"
+ },
+ {
+  "address": "0x7159C0",
+  "symbol": "?Predict_Transform@UnknownB027A0Class@@UAE?AVMatrix3D@@I@Z",
+  "evidence": "thunk order (AP2, run 2026-12-04): PositionalStateClass's virtuals Get_Current_Transform / _Position / _Velocity / _Rotation_Rate, Predict_Position, Predict_Transform, each taking an unsigned int time: nine slots of ConstantPositionalStateClass, ShipPositionalStateClass and the base hit only so (the six names together < 1e-9)",
+  "replaces": "?Unknown_20@UnknownB027A0Class@@UAE?AVMatrix3D@@H@Z"
+ },
+ {
+  "address": "0x716B50",
+  "symbol": "?Get_Current_Position@ShipPositionalStateClass@@UAE?AVVector3@@I@Z",
+  "evidence": "thunk order (AP2, run 2026-12-04): PositionalStateClass's virtuals Get_Current_Transform / _Position / _Velocity / _Rotation_Rate, Predict_Position, Predict_Transform, each taking an unsigned int time: nine slots of ConstantPositionalStateClass, ShipPositionalStateClass and the base hit only so (the six names together < 1e-9)",
+  "replaces": "?Unknown_0C@ShipPositionalStateClass@@UAE?AVVector3@@H@Z"
+ },
+ {
+  "address": "0x716BC0",
+  "symbol": "?Get_Current_Velocity@ShipPositionalStateClass@@UAE?AVVector3@@I@Z",
+  "evidence": "thunk order (AP2, run 2026-12-04): PositionalStateClass's virtuals Get_Current_Transform / _Position / _Velocity / _Rotation_Rate, Predict_Position, Predict_Transform, each taking an unsigned int time: nine slots of ConstantPositionalStateClass, ShipPositionalStateClass and the base hit only so (the six names together < 1e-9)",
+  "replaces": "?Unknown_10@ShipPositionalStateClass@@UAE?AVVector3@@H@Z"
+ },
+ {
+  "address": "0x716C30",
+  "symbol": "?Get_Current_Rotation_Rate@ShipPositionalStateClass@@UAE?AVVector3@@I@Z",
+  "evidence": "thunk order (AP2, run 2026-12-04): PositionalStateClass's virtuals Get_Current_Transform / _Position / _Velocity / _Rotation_Rate, Predict_Position, Predict_Transform, each taking an unsigned int time: nine slots of ConstantPositionalStateClass, ShipPositionalStateClass and the base hit only so (the six names together < 1e-9)",
+  "replaces": "?Unknown_14@ShipPositionalStateClass@@UAE?AVVector3@@H@Z"
+ },
+ {
+  "address": "0x716CA0",
+  "symbol": "?Get_Current_Transform@ShipPositionalStateClass@@UAE?AVMatrix3D@@I@Z",
+  "evidence": "thunk order (AP2, run 2026-12-04): PositionalStateClass's virtuals Get_Current_Transform / _Position / _Velocity / _Rotation_Rate, Predict_Position, Predict_Transform, each taking an unsigned int time: nine slots of ConstantPositionalStateClass, ShipPositionalStateClass and the base hit only so (the six names together < 1e-9)",
+  "replaces": "?Unknown_08@ShipPositionalStateClass@@UAE?AVMatrix3D@@H@Z"
+ },
+ {
+  "address": "0x716DC0",
+  "symbol": "?Predict_Position@ShipPositionalStateClass@@UAE?AVVector3@@I@Z",
+  "evidence": "thunk order (AP2, run 2026-12-04): PositionalStateClass's virtuals Get_Current_Transform / _Position / _Velocity / _Rotation_Rate, Predict_Position, Predict_Transform, each taking an unsigned int time: nine slots of ConstantPositionalStateClass, ShipPositionalStateClass and the base hit only so (the six names together < 1e-9)",
+  "replaces": "?Unknown_1C@ShipPositionalStateClass@@UAE?AVVector3@@H@Z"
+ },
+ {
+  "address": "0x716E60",
+  "symbol": "?Predict_Transform@ShipPositionalStateClass@@UAE?AVMatrix3D@@I@Z",
+  "evidence": "thunk order (AP2, run 2026-12-04): PositionalStateClass's virtuals Get_Current_Transform / _Position / _Velocity / _Rotation_Rate, Predict_Position, Predict_Transform, each taking an unsigned int time: nine slots of ConstantPositionalStateClass, ShipPositionalStateClass and the base hit only so (the six names together < 1e-9)",
+  "replaces": "?Unknown_20@ShipPositionalStateClass@@UAE?AVMatrix3D@@H@Z"
+ },
+ {
+  "address": "0x718370",
+  "symbol": "?Get_Current_Transform@Unknown718160Class@@UAE?AVMatrix3D@@I@Z",
+  "evidence": "thunk order (AP2, run 2026-12-04): PositionalStateClass's virtuals Get_Current_Transform / _Position / _Velocity / _Rotation_Rate, Predict_Position, Predict_Transform, each taking an unsigned int time: nine slots of ConstantPositionalStateClass, ShipPositionalStateClass and the base hit only so (the six names together < 1e-9)",
+  "replaces": "?Unknown_08@Unknown718160Class@@UAE?AVMatrix3D@@H@Z"
+ },
+ {
+  "address": "0x718410",
+  "symbol": "?Get_Current_Position@Unknown718160Class@@UAE?AVVector3@@I@Z",
+  "evidence": "thunk order (AP2, run 2026-12-04): PositionalStateClass's virtuals Get_Current_Transform / _Position / _Velocity / _Rotation_Rate, Predict_Position, Predict_Transform, each taking an unsigned int time: nine slots of ConstantPositionalStateClass, ShipPositionalStateClass and the base hit only so (the six names together < 1e-9)",
+  "replaces": "?Unknown_0C@Unknown718160Class@@UAE?AVVector3@@H@Z"
+ },
+ {
+  "address": "0x7184A0",
+  "symbol": "?Get_Current_Velocity@Unknown718160Class@@UAE?AVVector3@@I@Z",
+  "evidence": "thunk order (AP2, run 2026-12-04): PositionalStateClass's virtuals Get_Current_Transform / _Position / _Velocity / _Rotation_Rate, Predict_Position, Predict_Transform, each taking an unsigned int time: nine slots of ConstantPositionalStateClass, ShipPositionalStateClass and the base hit only so (the six names together < 1e-9)",
+  "replaces": "?Unknown_10@Unknown718160Class@@UAE?AVVector3@@H@Z"
+ },
+ {
+  "address": "0x7184E0",
+  "symbol": "?Get_Current_Rotation_Rate@Unknown718160Class@@UAE?AVVector3@@I@Z",
+  "evidence": "thunk order (AP2, run 2026-12-04): PositionalStateClass's virtuals Get_Current_Transform / _Position / _Velocity / _Rotation_Rate, Predict_Position, Predict_Transform, each taking an unsigned int time: nine slots of ConstantPositionalStateClass, ShipPositionalStateClass and the base hit only so (the six names together < 1e-9)",
+  "replaces": "?Unknown_14@Unknown718160Class@@UAE?AVVector3@@H@Z"
+ },
+ {
+  "address": "0x718F30",
+  "symbol": "?Get_Current_Transform@Unknown718D70Class@@UAE?AVMatrix3D@@I@Z",
+  "evidence": "thunk order (AP2, run 2026-12-04): PositionalStateClass's virtuals Get_Current_Transform / _Position / _Velocity / _Rotation_Rate, Predict_Position, Predict_Transform, each taking an unsigned int time: nine slots of ConstantPositionalStateClass, ShipPositionalStateClass and the base hit only so (the six names together < 1e-9)",
+  "replaces": "?Unknown_08@Unknown718D70Class@@UAE?AVMatrix3D@@H@Z"
+ },
+ {
+  "address": "0x718FA0",
+  "symbol": "?Get_Current_Position@Unknown718D70Class@@UAE?AVVector3@@I@Z",
+  "evidence": "thunk order (AP2, run 2026-12-04): PositionalStateClass's virtuals Get_Current_Transform / _Position / _Velocity / _Rotation_Rate, Predict_Position, Predict_Transform, each taking an unsigned int time: nine slots of ConstantPositionalStateClass, ShipPositionalStateClass and the base hit only so (the six names together < 1e-9)",
+  "replaces": "?Unknown_0C@Unknown718D70Class@@UAE?AVVector3@@H@Z"
+ },
+ {
+  "address": "0x718FD0",
+  "symbol": "?Get_Current_Velocity@Unknown718D70Class@@UAE?AVVector3@@I@Z",
+  "evidence": "thunk order (AP2, run 2026-12-04): PositionalStateClass's virtuals Get_Current_Transform / _Position / _Velocity / _Rotation_Rate, Predict_Position, Predict_Transform, each taking an unsigned int time: nine slots of ConstantPositionalStateClass, ShipPositionalStateClass and the base hit only so (the six names together < 1e-9)",
+  "replaces": "?Unknown_10@Unknown718D70Class@@UAE?AVVector3@@H@Z"
+ },
+ {
+  "address": "0x7190E0",
+  "symbol": "?Get_Current_Rotation_Rate@Unknown718D70Class@@UAE?AVVector3@@I@Z",
+  "evidence": "thunk order (AP2, run 2026-12-04): PositionalStateClass's virtuals Get_Current_Transform / _Position / _Velocity / _Rotation_Rate, Predict_Position, Predict_Transform, each taking an unsigned int time: nine slots of ConstantPositionalStateClass, ShipPositionalStateClass and the base hit only so (the six names together < 1e-9)",
+  "replaces": "?Unknown_14@Unknown718D70Class@@UAE?AVVector3@@H@Z"
+ },
+ {
+  "address": "0x7182E0",
+  "symbol": "?Is_Client_Side@Unknown718160Class@@UAE_NXZ",
+  "evidence": "override of PositionalStateClass::Is_Client_Side 0x6F2E10 (thunk order, AP2, run 2026-12-04)",
+  "replaces": "?Unknown_2C@Unknown718160Class@@UAE_NXZ"
+ },
+ {
+  "address": "0x718EA0",
+  "symbol": "?Is_Client_Side@Unknown718D70Class@@UAE_NXZ",
+  "evidence": "override of PositionalStateClass::Is_Client_Side 0x6F2E10 (thunk order, AP2, run 2026-12-04)",
+  "replaces": "?Unknown_2C@Unknown718D70Class@@UAE_NXZ"
  }
 ]

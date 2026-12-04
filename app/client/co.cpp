@@ -367,7 +367,7 @@ void ClientObjectClass::Unknown_6F3BF0(bool hidden)
 // 0x6F3ED0
 float ClientObjectClass::Unknown_6F3ED0()
 {
-	Vector3 v = PositionalState->Unknown_14(Client->CurrentTime);
+	Vector3 v = PositionalState->Get_Current_Rotation_Rate(Client->CurrentTime);	// NAME 1 neutral
 	float x = v.Z * -500.0f;
 	float k;
 	if (Unknown_6F5A40()) {
@@ -484,7 +484,7 @@ static inline bool Clamp_Changed(float &value, float min, float max)
 // 0x6F4610
 Matrix3D ClientObjectClass::Unknown_28(bool thrust)
 {
-	Matrix3D tm = PositionalState->Unknown_08(Client->CurrentTime);
+	Matrix3D tm = PositionalState->Get_Current_Transform(Client->CurrentTime);	// NAME 2 builder: the transform now
 	if (thrust) {
 		Unknown_6F3FA0(tm);
 		float turn = Unknown144;
@@ -738,7 +738,7 @@ void ClientObjectClass::Unknown_6F3FA0(Matrix3D &tm)
 // 0x6F4C20
 Vector3 ClientObjectClass::Unknown_24()
 {
-	Vector3 pos = PositionalState->Unknown_0C(Client->CurrentTime);
+	Vector3 pos = PositionalState->Get_Current_Position(Client->CurrentTime);	// NAME 2 builder: the position now
 	if (Type == 1) {
 		if (PositionalState->Get_Type() != 12 && PositionalState->Get_Type() != 13 && PositionalState->Get_Type() != PositionalStateClass::CLIENT_SIDE_PROCEDURAL) {
 			Clamp_In_Place(pos.Z, Client->ZBand.X, Client->ZBand.Y);
@@ -786,7 +786,7 @@ bool ClientObjectClass::Unknown_6F4F30(Vector3 &pos)
 // 0x6F5050 (defined where the client has it, as 0x6F5120 before 0x6F5140: 0x6F51D0 then its atexit stub 0x6F5830 end the run)
 Vector3 ClientObjectClass::Unknown_2C()	// NAME 1 neutral: virtual slot +0x2C, the state's Unknown_10 at the current time (a position?), use not shown
 {
-	return(PositionalState->Unknown_10(Client->CurrentTime));
+	return(PositionalState->Get_Current_Velocity(Client->CurrentTime));
 }
 
 // 0x6F5090 the +0x8C object, made on first use (0x73FDB0 asks for it)
@@ -808,10 +808,10 @@ float ClientObjectClass::Unknown_6F4290()
 	Vector3 facing = PositionalState->Unknown_18(id);
 	float heading = facing.Z;
 	if (facing.Z < 0.0f) heading = facing.Z + 6.28318548f;
-	Vector3 rotation = PositionalState->Unknown_14(id);
+	Vector3 rotation = PositionalState->Get_Current_Rotation_Rate(id);	// NAME 2 builder: the rotation rate
 	float turn = rotation.Z;
 	if (rotation.Z == 0.0f) return(0.0f);
-	Vector3 axis = PositionalState->Unknown_08(id).Get_X_Vector();
+	Vector3 axis = PositionalState->Get_Current_Transform(id).Get_X_Vector();	// NAME 2 builder: the transform's X axis
 	Vector2 dir(axis.X, axis.Y);
 	dir.Normalize();
 	if (dir.X * dir.X + dir.Y * dir.Y < 0.0001f) {

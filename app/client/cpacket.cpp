@@ -423,13 +423,13 @@ bool AdvancedPositionalUpdatePacketClass::Process_Packet(void *instance)
 			}
 			if (object->PositionalState && Positional_State(object->PositionalState)->Get_Type() == 4) {
 				PlayerPositionalStateClass *motion = (PlayerPositionalStateClass *)object->PositionalState; motion->Unknown_717290(this, sclient->CurrentTime);
-			} else if (object->PositionalState && Positional_State(object->PositionalState)->Unknown_2C()) {
+			} else if (object->PositionalState && Positional_State(object->PositionalState)->Is_Client_Side()) {
 				PositionalStateClass *state = object->PositionalState->Unknown_28();
 				if (state && state->Get_Type() == 4) {
 					((PlayerPositionalStateClass *)state)->Unknown_717290(this, sclient->CurrentTime);
 				} else {
 					delete state;
-					object->PositionalState->Unknown_24(new PlayerPositionalStateClass(sclient->CurrentTime, this));
+					object->PositionalState->Set_Old_State(new PlayerPositionalStateClass(sclient->CurrentTime, this));
 				}
 			} else {
 				delete object->PositionalState;
@@ -438,13 +438,13 @@ bool AdvancedPositionalUpdatePacketClass::Process_Packet(void *instance)
 		} else {
 			if (object->PositionalState && object->PositionalState->Get_Type() == 8) {
 				ShipPositionalStateClass *ship = (ShipPositionalStateClass *)object->PositionalState; ship->Unknown_716140(sclient->CurrentTime, this);
-			} else if (object->PositionalState && object->PositionalState->Unknown_2C()) {
+			} else if (object->PositionalState && object->PositionalState->Is_Client_Side()) {
 				PositionalStateClass *state = object->PositionalState->Unknown_28();
 				if (state && state->Get_Type() == 8) {
 					((ShipPositionalStateClass *)state)->Unknown_716140(sclient->CurrentTime, this);
 				} else {
 					delete state;
-					object->PositionalState->Unknown_24(new ShipPositionalStateClass(sclient->CurrentTime, this));
+					object->PositionalState->Set_Old_State(new ShipPositionalStateClass(sclient->CurrentTime, this));
 				}
 			} else {
 				delete object->PositionalState;
@@ -1155,13 +1155,13 @@ bool FormationPositionalUpdatePacketClass::Process_Packet(void *instance)
 			}
 			if (object->PositionalState && object->PositionalState->Get_Type() == 4) {
 				((PlayerPositionalStateClass *)object->PositionalState)->Unknown_717400(this, sclient);
-			} else if (object->PositionalState && object->PositionalState->Unknown_2C()) {
+			} else if (object->PositionalState && object->PositionalState->Is_Client_Side()) {
 				PositionalStateClass *state = object->PositionalState->Unknown_28();
 				if (state && state->Get_Type() == 4) {
 					((PlayerPositionalStateClass *)state)->Unknown_717400(this, sclient);
 				} else {
 					delete state;
-					object->PositionalState->Unknown_24(new PlayerPositionalStateClass(sclient, this));
+					object->PositionalState->Set_Old_State(new PlayerPositionalStateClass(sclient, this));
 				}
 			} else {
 				delete object->PositionalState;
@@ -1170,13 +1170,13 @@ bool FormationPositionalUpdatePacketClass::Process_Packet(void *instance)
 		} else {
 			if (object->PositionalState && object->PositionalState->Get_Type() == 8) {
 				((ShipPositionalStateClass *)object->PositionalState)->Unknown_716220(sclient, this);
-			} else if (object->PositionalState && object->PositionalState->Unknown_2C()) {
+			} else if (object->PositionalState && object->PositionalState->Is_Client_Side()) {
 				PositionalStateClass *state = object->PositionalState->Unknown_28();
 				if (state && state->Get_Type() == 8) {
 					((ShipPositionalStateClass *)state)->Unknown_716220(sclient, this);
 				} else {
 					delete state;
-					object->PositionalState->Unknown_24(new ShipPositionalStateClass(sclient, this));
+					object->PositionalState->Set_Old_State(new ShipPositionalStateClass(sclient, this));
 				}
 			} else {
 				delete object->PositionalState;

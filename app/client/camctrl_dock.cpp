@@ -110,7 +110,7 @@ void DockCameraControllerClass::Stop()
 		return;
 	}
 	PositionalStateClass *state = ship->PositionalState;
-	if (state && state->Unknown_2C()) {
+	if (state && state->Is_Client_Side()) {
 		ship->PositionalState = state->Unknown_28();
 		delete state;
 	}
