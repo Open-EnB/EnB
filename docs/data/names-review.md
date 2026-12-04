@@ -10,8 +10,8 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 5 | the client names it (a string, RTTI, an assert, `__FILE__`, the thunk order) | 2977 | 645 |
 | 4 | unused | 0 | 0 |
 | 3 | two models agree, and the name follows the conventions | 6274 | 0 |
-| 2 | one namer's description of what it is or does | 8664 | 3078 |
-| 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 18123 | 5009 |
+| 2 | one namer's description of what it is or does | 8664 | 3077 |
+| 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 18124 | 5009 |
 
 ## For review (score 3 and below)
 
@@ -16034,6 +16034,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown04` | `app/packets/pkfindmember.cpp:15` | untagged neutral name |
 | 1 | `Unknown08` | `app/packets/pkfindmember.cpp:16` | untagged neutral name |
 | 1 | `Unknown0C` | `app/packets/pkfindmember.cpp:17` | untagged neutral name |
+| 1 | `for` | `app/packets/pkfindmember.cpp:40` | neutral: the loop's iterator |
 | 1 | `FindMemberStruct` | `app/packets/pkfindmember.h:22` | neutral (D10): what it holds |
 | 1 | `Unknown04` | `app/packets/pkfindmember.h:25` | neutral (D10) |
 | 1 | `Unknown08` | `app/packets/pkfindmember.h:26` | neutral (D10) |
@@ -21473,6 +21474,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `name` | `app/client/ui_buff.cpp:188` | builder: parameter of Find_Changed_Aux_Field |
 | 2 | `buff_element_count` | `app/client/ui_buff.cpp:196` | builder |
 | 2 | `element` | `app/client/ui_buff.cpp:199` | builder |
+| 2 | `magnitude` | `app/client/ui_buff.cpp:202` | builder: the element's Magnitude field |
 | 2 | `ui` | `app/client/ui_buff.cpp:216` | builder: parameter of Add_New_Buff |
 | 2 | `buff` | `app/client/ui_buff.cpp:216` | builder: parameter of Add_New_Buff |
 | 2 | `type` | `app/client/ui_buff.cpp:216` | builder: parameter of Add_New_Buff |
@@ -21837,7 +21839,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `JobInfo` | `app/client/ui_jobs.h:96` | builder: the FAIL_IF's |
 | 2 | `LineDisplayInterface::LineDisplayInterface` | `app/client/ui_line_display.cpp:160` | builder: the class's constructor |
 | 2 | `client` | `app/client/ui_line_display.cpp:160` | builder: parameter of LineDisplayInterface::LineDisplayInterface |
-| 2 | `Push_Line` | `app/client/ui_line_display.cpp:312` | what it does; the dead size() read spends the inline budget the client spends (workflow.md §3.3, the find-if-set wrapper's reads) |
 | 2 | `sclient` | `app/client/ui_line_display.cpp:408` | builder: the client as its SpaceClientClass |
 | 2 | `panel` | `app/client/ui_line_display.cpp:409` | builder: the client's chat panel and its chat window (what the texts are moved by) |
 | 2 | `panel` | `app/client/ui_line_display.cpp:409` | builder: parameter of panel |
