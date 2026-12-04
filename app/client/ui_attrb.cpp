@@ -98,12 +98,12 @@
 
 
 #include "..\common\chartemplate.h"
-template<class C> inline C *Unknown_If_Set(C *t) { if (t && t->Is_Valid()) return(t); return(NULL); }	// NAME 2 builder [t 2 builder]: t when it is set (+0x70), else NULL
-template<class C> inline C *Unknown_Find_Set(DeltaContainer *root, const char *name) { AuxDataName aux_name(name); return(Unknown_If_Set<C>(Unknown_Find_Field<C>(root, aux_name))); }	// device (D302): inline-helper, holds 0x547C20 0x547FD0	// NAME 2 builder [root 2 builder, name 2 builder, aux_name 2 builder]: the set field named name; the check one inline level below the find keeps the null merge unthreaded (0x547C20, 0x547FD0)
-template<class C> inline C *Unknown_Find_Set_Layer(DeltaContainer *root, const char *name) { return(Unknown_Find_Set<C>(root, name)); }	// NAME 1 neutral [root 2, name 2]: neutral (D10): one more inline layer over the set find (0x547FD0: its Cast goes out of line first, the changed find's stays inline as the client's)	// device (D302): inline-layer, holds 0x547FD0
-// auxdata.h's find, set (+0x70) or changed since (+0x70 above 1), else NULL
 
-template<class C> inline C *Unknown_Find_Changed(DeltaContainer *root, const char *name) { AuxDataName n(name); C *t = Unknown_Find_Field<C>(root, n); if (t && t->Is_Changed()) return(t); return(NULL); }	// NAME 1 neutral [n 1, t 1]: neutral (D10), as ui_avatar_cust.cpp's
+
+
+
+
+
 
 
 
@@ -313,6 +313,19 @@ void AttributesPanelClass::Update_Levels(bool all)
 }
 
 
+// The set Money field under aux (0x547C20's valid branch): the find's null result merges one inline level above the shared
+// set find's, so it stays unthreaded (xor eax, eax; test eax, eax) as the client's
+inline DeltaTemplate<MoneyType> *AttributesPanelClass::Find_Money(DeltaContainer *aux)	// NAME 2 builder [aux 2 builder]: the space client's aux data root, as the caller's
+{
+	return(Unknown_Find_Set_Field<DeltaTemplate<MoneyType> >(aux, "Money"));
+}
+
+// The set XPDebt field under aux (0x547FD0's valid branch), as Find_Money
+inline DeltaTemplate<int> *AttributesPanelClass::Find_XP_Debt(DeltaContainer *aux)	// NAME 2 builder [aux 2 builder]: the space client's aux data root, as the caller's
+{
+	return(Unknown_Find_Set_Field<DeltaTemplate<int> >(aux, "XPDebt"));
+}
+
 // @0x547C20
 void AttributesPanelClass::Update_Credits(bool all)
 {
@@ -320,9 +333,9 @@ void AttributesPanelClass::Update_Credits(bool all)
 	MoneyType money;	// NAME 2 builder
 	DeltaTemplate<MoneyType> *field;	// NAME 2 builder
 	if (all) {
-		field = Unknown_Find_Set<DeltaTemplate<MoneyType> >(aux, "Money");
+		field = Find_Money(aux);
 	} else {
-		field = Unknown_Find_Changed<DeltaTemplate<MoneyType> >(aux, "Money");
+		field = Unknown_Find_Changed_Field_By_Name<DeltaTemplate<MoneyType> >(aux, "Money");
 		if (!field) return;
 	}
 	if (field) {
@@ -332,19 +345,6 @@ void AttributesPanelClass::Update_Credits(bool all)
 	_snprintf(text, sizeof(text), "Credits: %s", money.Amount_As_Text(true).c_str());
 	CreditsFont->Change_Text(text, 0);
 }
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 
 
@@ -399,20 +399,20 @@ void AttributesPanelClass::Update_XP_Debt(bool all)
 	DeltaContainer *aux = (DeltaContainer *)Get_Client()->As_Space_Client()->AuxData;	// NAME 2 builder: the space client's aux data root
 	DeltaTemplate<int> *debt;  // NAME 2 builder
 	if (all) {
-		debt = Unknown_Find_Set_Layer<DeltaTemplate<int> >(aux, "XPDebt");
+		debt = Find_XP_Debt(aux);
 	} else {
-		debt = Unknown_Find_Changed<DeltaTemplate<int> >(aux, "XPDebt");
+		debt = Unknown_Find_Changed_Field_By_Name<DeltaTemplate<int> >(aux, "XPDebt");
 		if (!debt) return;
 	}
 	char text[64];
-	if (debt && debt->Value > 0) {
-		_snprintf(text, sizeof(text), "XP Debt: %d", debt->Value);
+	int value = debt ? debt->Get_Value() : 0;	// NAME 2 builder: the debt's value (0 without the field)
+	if (value > 0) {
+		_snprintf(text, sizeof(text), "XP Debt: %d", value);
 	} else {
 		_snprintf(text, sizeof(text), " ");
 	}
-	UnknownA4->Change_Text(text, 0); UnknownA4.Peek();	// device (D302): dead-read, holds 0x547FD0 (with the Set layer, it sends only the valid branch's Cast out of line, as the client; without it or the layer, or with Get_Client() alone, the changed branch's goes too)
+	UnknownA4->Change_Text(text, 0);
 }
-
 
 /*
 **	Notes (AT2, 2026-11-06)
@@ -429,7 +429,7 @@ void AttributesPanelClass::Update_XP_Debt(bool all)
 **	AuxDataName), plain roots elsewhere; 0x547570 reads the id through ClientClass::Get_Avatar_ID(); 0x5477C0 takes the
 **	experience display's +0x04 into a local before the compare (the inline getter costs the third find's inlining);
 **	auto_inline(off) around 0x547E40 keeps it out of 0x5472F0 / 0x5473F0 as the client has it (0x547FD0 stays out of line there through its Get_Client() read, D1). 0x547C20
-**	and 0x547FD0 find their valid field through Unknown_Find_Set (NX3, 2026-11-30). PS (run 2026-11-18): the object ends at 0x54825F (CRT
+**	and 0x547FD0 find their valid field through the members Find_Money / Find_XP_Debt (B3b, 2026-12-03). PS (run 2026-11-18): the object ends at 0x54825F (CRT
 **	entries 223-225: permstr.h's static, <string>'s initialiser 0x548190, the numbering 0x548210); permstr.h's static
 **	0x548260 opens the next object, so the skill panel below now lives in ui_attrb_skill_panel.cpp. Then the skill panel at ui_attrb_skills.cpp's
 **	+0xFC (SkillPanelClass): the constructor 0x5482B0, the deleting destructor 0x548410, the destructor 0x548440, slots

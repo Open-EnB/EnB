@@ -11,7 +11,7 @@ class RenderObjClass;
 class AvatarPipClass;		// avatar_pip.h's (+0xA8)
 class ExperienceBarsClass;	// ui_experience.h's experience bars (+0x8C)
 class FontSys;
-template<class T> class DeltaTemplate;
+template<class T> class DeltaTemplate; class DeltaContainer; class MoneyType;
 
 // The attributes panel (0xB0 bytes, tables 0xAEF26C / 0xAEF260 / 0xAEF254; ui_attrb_skills.cpp's 0x549AA0 makes it with
 // the tab's mesh and keeps it at +0xC0): a 'TSI12A' mesh on the tab mesh's bone 'CHAR_ATTRIB', the strings of
@@ -34,7 +34,7 @@ public:
 	void Update_Credits(bool all);						// 0x547C20 ('Credits: %s')  // NAME 3 agree qwen+sonnet [all 3 agree]; was Unknown_547C20: neutral
 	void Update_Rank(bool all);						// 0x547E40 (the rank; G_ASSERT 'avatar' line 382)  // NAME 3 agree qwen+sonnet [all 3 agree]; was Unknown_547E40: neutral
 	void Update_XP_Debt(bool all);						// 0x547FD0 ('XP Debt: %d')  // NAME 3 agree qwen+sonnet [all 3 agree]; was Unknown_547FD0: neutral
-
+	DeltaTemplate<MoneyType> *Find_Money(DeltaContainer *aux); DeltaTemplate<int> *Find_XP_Debt(DeltaContainer *aux);	// (inline, ui_attrb.cpp: the set Money / XPDebt field, 0x547C20 / 0x547FD0's valid branches)  // NAME 2 builder [Find_Money 2 builder, aux 2 builder, Find_XP_Debt 2 builder, aux 2 builder]: what they return
 	RefCountPtr<RenderObjClass> TabMesh;				// +0x84 (the tab's mesh: the constructor's)	// NAME 3 agree qwen+sonnet; was Unknown84
 	RefCountPtr<RenderObjClass> InterfaceMesh;			// +0x88 ('TSI12A')  // NAME 3 agree qwen+sonnet: as pdaint.h's
 	ExperienceBarsClass *Experience;						// +0x8C (0x58C450, 0x28 bytes)  // NAME 3 agree qwen+sonnet: as pdaint.h's
