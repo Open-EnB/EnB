@@ -580,7 +580,7 @@ void MFDInterface::Update_Line(InfoLineStruct &line, bool force)
 	line.Font->Change_Text(str.c_str(), 0);
 }
 
-// NOT EXACT: 0x5BD540, order only: case 2's inlined Set_Turn_To schedules fmul before add eax, -180 (2 rows; the client adds first). Case 12 calls Set_SP_Percent through its inline one-argument overload, so the nested 0x5BE120 is called as the client does (49 -> 2)
+// NOT EXACT: 0x5BD540, order only: case 2's inlined Set_Turn_To schedules fmul before add eax, -180 (2 rows; the client adds first). Case 12 calls Set_SP_Percent through its inline one-argument overload, so the nested 0x5BE120 is called as the client does (49 -> 2) The empty cases 7-9 (Set_Level, Set_Prof, Set_Race: no code, so the bytes do not fix their place) come after the shield cases 10 / 11: there their three inline calls follow the function's last lookup (case 11's) and keep its set find 0x5BF210 out of line as the client's, where two dead Set_Level calls stood (trybatch mfd9 / mfd10)
 void MFDInterface::Get_Value(int type, UIMFDValueStruct &value)
 {
 	value.Flags = 0;
@@ -614,6 +614,12 @@ void MFDInterface::Get_Value(int type, UIMFDValueStruct &value)
 		case 6:
 			Set_Same_Dir(value);
 			break;
+		case 10:
+			Set_SP_Cur(value);
+			break;
+		case 11:
+			Set_SP_Max(value);
+			break;
 		case 7:
 			Set_Level(value);
 			break;
@@ -622,12 +628,6 @@ void MFDInterface::Get_Value(int type, UIMFDValueStruct &value)
 			break;
 		case 9:
 			Set_Race(value);
-			break;
-		case 10:
-			Set_SP_Cur(value);
-			break;
-		case 11:
-			Set_SP_Max(value); Set_Level(value); Set_Level(value);	// device (D302): dead-call, holds 0x5BF210; two dead Set_Level calls (D130; not the client's; four before Set_SP_Max read through Get_Value()): spend the inline budget so the find 0x5BF210 stays out of line (1: inline, trybatch mfd7)
 			break;
 		case 12:
 			Set_SP_Percent(value);
