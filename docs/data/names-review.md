@@ -7,10 +7,10 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 
 | Score | Meaning | Names | Of them in the old form |
 |---|---|---|---|
-| 5 | the client names it (a string, RTTI, an assert, `__FILE__`, the thunk order) | 2995 | 645 |
+| 5 | the client names it (a string, RTTI, an assert, `__FILE__`, the thunk order) | 3009 | 645 |
 | 4 | unused | 0 | 0 |
-| 3 | two models agree, and the name follows the conventions | 6290 | 0 |
-| 2 | one namer's description of what it is or does | 8667 | 3075 |
+| 3 | two models agree, and the name follows the conventions | 6283 | 0 |
+| 2 | one namer's description of what it is or does | 8672 | 3072 |
 | 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 18145 | 5005 |
 
 ## For review (score 3 and below)
@@ -18183,7 +18183,8 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `Add_Looping_Sound` | `app/audio/ambientsoundmanager.h:71` | what it does |
 | 2 | `Add_Random_Sound` | `app/audio/ambientsoundmanager.h:72` | what it does |
 | 2 | `Add_Random_Sound` | `app/audio/ambientsoundmanager.h:73` | what it does |
-| 2 | `Update` | `app/audio/ambientsoundmanager.h:75` | what it does |
+| 2 | `time` | `app/audio/ambientsoundmanager.h:75` | builder: parameter of Update |
+| 2 | `tm` | `app/audio/ambientsoundmanager.h:75` | builder: parameter of Update |
 | 2 | `Update` | `app/audio/ambientsoundmanager.h:76` | what it does |
 | 2 | `Update_Playing_Sounds` | `app/audio/ambientsoundmanager.h:77` | what it does |
 | 2 | `Set_Pending_Channel` | `app/audio/ambientsoundmanager.h:78` | what it does |
@@ -18204,11 +18205,11 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `musiclist.h` | `app/audio/musiclist.h:5` | musiclist.cpp is the client's; header name assumed |
 | 2 | `ThemeType` | `app/audio/musiclist.h:22` | what it holds |
 | 2 | `Update` | `app/audio/musiclist.h:27` | what it does |
-| 2 | `Stop` | `app/audio/musiclist.h:29` | what it does |
 | 2 | `Get_Current_Name` | `app/audio/musiclist.h:33` | what it returns |
 | 2 | `Themes` | `app/audio/musiclist.h:35` | what it holds |
 | 2 | `Looping` | `app/audio/musiclist.h:41` | what it does |
 | 2 | `musicmanager.h` | `app/audio/musicmanager.h:5` | musicmanager.cpp is the client's; header name assumed |
+| 2 | `type` | `app/audio/musicmanager.h:35` | builder: parameter of in |
 | 2 | `Stop` | `app/audio/musicmanager.h:36` | what it does |
 | 2 | `Get_Current_Name` | `app/audio/musicmanager.h:39` | what it returns |
 | 2 | `Race_From_Name` | `app/audio/musicmanager.h:41` | what it does |
@@ -18490,6 +18491,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `AnimName` | `app/client/bridge_int.cpp:37` | builder: the FAIL_IF's '!anim.AnimName' |
 | 2 | `env_maps` | `app/client/bridge_int.cpp:232` | builder: holds Peek_Client()->As_Space_Client()->EnvironmentMapManager |
 | 2 | `turn` | `app/client/bridge_int.cpp:353` | builder: the rotation rate now |
+| 2 | `client` | `app/client/bridge_int.h:34` | builder: parameter of BridgeInterface |
 | 2 | `camera` | `app/client/bridge_int.h:39` | builder: the FAIL_IF's |
 | 2 | `Lose_Control` | `app/client/bridge_int.h:67` | the tag's |
 | 2 | `event` | `app/client/bridge_int.h:73` | builder: parameter of On_Gadget_Flash |
@@ -23853,6 +23855,8 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `Slot` | `app/packets/pkfire.h:37` | gen: the client's Print text 'Slot=' |
 | 2 | `pkflag.h` | `app/packets/pkflag.h:17` | builder: after the client's pkflag.cpp (D57) |
 | 2 | `FlagPacketClass` | `app/packets/pkflag.h:24` | d24: after the client's file pkflag.cpp (D24) |
+| 2 | `raw` | `app/packets/pkflag.h:29` | builder: parameter of bytes |
+| 2 | `flags` | `app/packets/pkflag.h:29` | builder: parameter of bytes |
 | 2 | `Read_Flags` | `app/packets/pkflag.h:30` | what it does |
 | 2 | `writes` | `app/packets/pkflag.h:31` | what it returns |
 | 2 | `Add_Flagged` | `app/packets/pkflag.h:34` | what it does |
@@ -25090,6 +25094,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `Detach_Mod` | `app/shared/attrib_dir.h:282` | as the other Detach_Mod |
 | 2 | `Get_All_Mods` | `app/shared/attrib_dir.h:283` | what it returns |
 | 2 | `Get_Mods` | `app/shared/attrib_dir.h:284` | what it returns |
+| 2 | `name` | `app/shared/attrib_dir.h:287` | builder: parameter of x4D5F10 |
 | 2 | `Make_Key` | `app/shared/attrib_dir.h:289` | what it does |
 | 2 | `std` | `app/shared/attrib_dir_collective.cpp:7` | builder: VC6 <vector>'s own names |
 | 2 | `_N` | `app/shared/attrib_dir_collective.cpp:7` | builder: parameter of std |
@@ -25946,6 +25951,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `Release_Height_Texture` | `app/shared/landdmap.h:36` | (0x467780; inlined in the dtor) |
 | 2 | `Read_Registry` | `app/shared/landdmap.h:37` | reads the DMap key's four values (0x468120) |
 | 2 | `Check_Hardware` | `app/shared/landdmap.h:46` | keeps Enabled only on a Matrox (0x102B) with pixel shader 1.3 (0x4680D0; inlined in the ctor) |
+| 2 | `table` | `app/shared/lookup_table.cpp:294` | what it holds |
 | 2 | `lookup_table.h` | `app/shared/lookup_table.h:23` | d24: header name assumed from the client's lookup_table.cpp |
 | 2 | `slot` | `app/shared/lookup_table.h:38` | what it does (the self-test's floor->Lookup(index)) |
 | 2 | `Create` | `app/shared/lookup_table.h:40` | what it does |
@@ -25953,7 +25959,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `LookupSampleStruct` | `app/shared/lookup_table.h:57` | what it holds (8 bytes) |
 | 2 | `SampledLookupTableClass` | `app/shared/lookup_table.h:66` | what it holds |
 | 2 | `Find_Samples` | `app/shared/lookup_table.h:73` | what it does |
-| 2 | `Create` | `app/shared/lookup_table.h:105` | what it does |
+| 2 | `section` | `app/shared/lookup_table.h:105` | builder: parameter of Create |
 | 2 | `Create` | `app/shared/lookup_table.h:115` | what it does |
 | 2 | `x4ED0B0` | `app/shared/lookup_table.h:125` | what it does |
 | 2 | `Get` | `app/shared/lookup_table.h:126` | what it does |
@@ -26076,7 +26082,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `ProjectorReceiverListClass` | `app/shared/proj_man.h:120` | as TexProjListClass |
 | 2 | `ReceiverAABTreeCullSystemClass` | `app/shared/proj_man.h:121` | interim, the static objects' system |
 | 2 | `ReceiverGridCullSystemClass` | `app/shared/proj_man.h:122` | interim, the dynamic objects' system |
-| 2 | `Release_Projector_Resources` | `app/shared/proj_man.h:133` | Renegade's PhysicsSceneClass method |
 | 2 | `Enable_Static_Projectors` | `app/shared/proj_man.h:138` | Renegade's |
 | 2 | `Are_Static_Projectors_Enabled` | `app/shared/proj_man.h:139` | Renegade's |
 | 2 | `Enable_Dynamic_Projectors` | `app/shared/proj_man.h:140` | Renegade's |
@@ -26860,7 +26865,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 3 | `MUSIC_TYPE_STARGATE` | `app/audio/musicmanager.h:28` | agree qwen+sonnet; was MUSIC_THEME_STARGATE: the ini's STARGATE (4) |
 | 3 | `MusicManagerClass` | `app/audio/musicmanager.h:32` | agree qwen+sonnet |
 | 3 | `Load_Themes` | `app/audio/musicmanager.h:34` | agree qwen+sonnet; was Load_INI: what it does / what the themes' Race is compared with |
-| 3 | `Set_Music_Type` | `app/audio/musicmanager.h:35` | agree qwen+sonnet: what it does |
 | 3 | `Fade_Out` | `app/audio/musicmanager.h:37` | agree qwen+sonnet: what it does |
 | 3 | `Update` | `app/audio/musicmanager.h:38` | agree qwen+sonnet: what it does / what LevelAvailable, Load_INI and 0x43B1C0 get |
 | 3 | `Queue_Themes` | `app/audio/musicmanager.h:40` | agree qwen+sonnet: what it does |
@@ -27005,7 +27009,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 3 | `HeightScale` | `app/client/bar3d.h:55` | agree qwen+sonnet: what it is |
 | 3 | `WidthScale` | `app/client/bar3d.h:56` | agree qwen+sonnet: what it is |
 | 3 | `Percent` | `app/client/bar3d.h:58` | agree qwen+sonnet: what it holds |
-| 3 | `client` | `app/client/bridge_int.h:34` | agree qwen+sonnet: the member's |
 | 3 | `ANIM_LOSE_CONTROL` | `app/client/bridge_int.h:44` | agree qwen+sonnet: the tag's |
 | 3 | `ANIM_STOP_HARD` | `app/client/bridge_int.h:45` | agree qwen+sonnet: the tag's |
 | 3 | `ANIM_START_WARP` | `app/client/bridge_int.h:46` | agree qwen+sonnet: the tag's |
@@ -27079,7 +27082,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 3 | `AngleSpread` | `app/client/camctrl_tractor.cpp:14` | agree qwen+sonnet; was Unknown_B05198: neutral (D10): the angle's spread (degrees) |
 | 3 | `TractorCameraControllerClass` | `app/client/camctrl_tractor.h:11` | agree qwen+sonnet; was CameraController08Class: neutral (D10) |
 | 3 | `Update_Phase` | `app/client/camctrl_tractor.h:19` | agree qwen+sonnet; was Unknown_797570 |
-| 3 | `Restart` | `app/client/camctrl_tractor.h:20` | agree qwen+sonnet; was Unknown_797740 |
 | 3 | `Place_Module` | `app/client/camctrl_tractor.h:21` | agree qwen+sonnet; was Unknown_797770 |
 | 3 | `TargetID` | `app/client/camctrl_tractor.h:26` | agree qwen+sonnet; was Unknown18 |
 | 3 | `Phase` | `app/client/camctrl_tractor.h:27` | agree qwen+sonnet; was Unknown1C |
@@ -31846,7 +31848,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 3 | `GameID` | `app/packets/pkfire.h:36` | agree qwen+sonnet: (2 gen) / the client's Print text 'GameID=' |
 | 3 | `FireEquippedPacketClass` | `app/packets/pkfire.h:41` | agree qwen+sonnet: the client's Get_Name 'FireEquipped' |
 | 3 | `Get_Flag_Count` | `app/packets/pkflag.h:27` | agree qwen+sonnet: what pkflag.cpp's asserts call it (flag_max) |
-| 3 | `Write_Flags` | `app/packets/pkflag.h:29` | agree qwen+sonnet: what it does |
 | 3 | `Is_Flag_Set` | `app/packets/pkflag.h:38` | agree qwen+sonnet: what it returns |
 | 3 | `AvatarID` | `app/packets/pkgadget.h:54` | agree qwen+sonnet; was Unknown18 |
 | 3 | `Channel` | `app/packets/pkgalaxymap.h:38` | agree qwen+sonnet: (2 gen) / the client's Print text 'Channel(PlayerID)=' |
@@ -32160,7 +32161,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 3 | `Offset` | `app/packets/pkupdate.h:101` | agree qwen+sonnet: (2 gen) / the client's Print text 'Offset=' |
 | 3 | `Get_Flags` | `app/packets/pkupdate.h:123` | agree qwen+sonnet: what it returns |
 | 3 | `Has_Current_Speed` | `app/packets/pkupdate.h:124` | agree qwen+sonnet: what it tests |
-| 3 | `Has_Set_Speed` | `app/packets/pkupdate.h:125` | agree qwen+sonnet: what it tests |
 | 3 | `Has_Acceleration` | `app/packets/pkupdate.h:126` | agree qwen+sonnet: what it tests |
 | 3 | `Has_Update_Period` | `app/packets/pkupdate.h:132` | agree qwen+sonnet: what it tests |
 | 3 | `Clone` | `app/packets/pkupdate.h:134` | agree qwen+sonnet: what it does |
@@ -32218,7 +32218,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 3 | `ModCur` | `app/shared/attrib_dir.h:226` | agree qwen+sonnet: as MapCur |
 | 3 | `ModEnd` | `app/shared/attrib_dir.h:227` | agree qwen+sonnet: as MapEnd |
 | 3 | `Iterator` | `app/shared/attrib_dir.h:246` | agree qwen+sonnet: what it holds |
-| 3 | `Find_Info` | `app/shared/attrib_dir.h:287` | agree qwen+sonnet: what it does |
 | 3 | `Find_Info` | `app/shared/attrib_dir.h:288` | agree qwen+sonnet: what it does |
 | 3 | `Attributes` | `app/shared/attrib_dir.h:291` | agree qwen+sonnet: what it holds |
 | 3 | `AverageValueFunctionClass` | `app/shared/attrib_dir_collective.h:39` | agree qwen+sonnet; was AttribAverageFunctionClass: what it computes |
@@ -32951,7 +32950,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 3 | `Create_Linear` | `app/shared/spln_db.h:131` | agree qwen+sonnet |
 | 3 | `Create_Blend` | `app/shared/spln_db.h:137` | agree qwen+sonnet |
 | 3 | `Add_Key_Name` | `app/shared/spln_db.h:140` | agree qwen+sonnet |
-| 3 | `Get_First_Name` | `app/shared/spln_db.h:145` | agree qwen+sonnet |
 | 3 | `Get_Curve` | `app/shared/spln_db.h:152` | agree qwen+sonnet |
 | 3 | `Get_Keys` | `app/shared/spln_db.h:154` | agree qwen+sonnet |
 | 3 | `Clear_Entries` | `app/shared/spln_db.h:167` | agree qwen+sonnet; was Free_Splines |
@@ -33133,11 +33131,11 @@ The thunk order: retail's decorated name hashes into its slot of LINK's thunk ta
 | rtti | 2 |
 | string | 284 |
 | thunk | 34 |
-| thunk A | 394 |
+| thunk A | 393 |
 | thunk B | 4 |
 | thunk C | 29 |
-| thunk confirmed | 1142 |
-| thunk probable | 359 |
+| thunk confirmed | 1143 |
+| thunk probable | 373 |
 | thunk probable (ClientClass 0x728300 hits too) | 1 |
 | thunk probable (slot 0x40EE67, bucket 8133, 5 candidates tried) | 1 |
 
@@ -33273,6 +33271,7 @@ The thunk order: retail's decorated name hashes into its slot of LINK's thunk ta
 | probable | `Clear_Projectors` | `app/shared/land.h:176` |
 | probable | `Connect` | `app/client/client.h:141` |
 | probable | `Connect` | `app/client/client.h:142` |
+| probable | `Create` | `app/shared/lookup_table.h:105` |
 | probable | `Create_Definition` | `app/shared/definition_manager.h:102` |
 | probable | `Create_Definition` | `app/shared/ini_manager.h:35` |
 | probable | `Create_Land` | `app/shared/land.h:147` |
@@ -33326,6 +33325,7 @@ The thunk order: retail's decorated name hashes into its slot of LINK's thunk ta
 | probable | `Get_Encoded_Size` | `app/shared/shipcust_desc.h:88` |
 | probable | `Get_Encoded_Size` | `app/shared/unknown_login_data.h:43` |
 | probable | `Get_Encoded_Size` | `app/shared/unknown_login_data.h:72` |
+| probable | `Get_First_Name` | `app/shared/spln_db.h:145` |
 | probable | `Get_Flags` | `app/shared/rs_track.h:46` |
 | probable | `Get_Focus_Task` | `app/kernel/kernel.h:106` |
 | probable | `Get_Guild_Name` | `app/client/client.h:148` |
@@ -33342,6 +33342,7 @@ The thunk order: retail's decorated name hashes into its slot of LINK's thunk ta
 | probable | `Get_Message` | `app/shared/rs_track.h:44` |
 | probable | `Get_Milliseconds` | `app/shared/auxdata/unknown_root_time.h:9` |
 | probable | `Get_Next` | `app/shared/rs_track.h:42` |
+| probable | `Get_Next_Name` | `app/shared/spln_db.h:146` |
 | probable | `Get_Orbital_Clip_Planes` | `app/client/sclient.h:559` |
 | probable | `Get_Orbital_Clip_Planes` | `app/client/sclient.h:773` |
 | probable | `Get_Render_State` | `app/shared/rs_track.h:50` |
@@ -33370,6 +33371,8 @@ The thunk order: retail's decorated name hashes into its slot of LINK's thunk ta
 | probable | `Has_Imparted_Motion` | `app/packets/pkupdate.h:131` |
 | probable | `Has_Rot_Y` | `app/packets/pkupdate.h:127` |
 | probable | `Has_Rot_Z` | `app/packets/pkupdate.h:129` |
+| probable | `Has_Set_Speed` | `app/packets/pkupdate.h:125` |
+| probable | `Has_Token` | `app/shared/expr/expr_lexer_impl.h:31` |
 | probable | `IAEXXZ` | `app/client/ui_scut_gadgets.h:55` |
 | probable | `IAEXXZ` | `app/kernel/kernel.h:110` |
 | probable | `Intersect_Sphere_Quick` | `app/shared/rs_track.h:253` |
@@ -33525,6 +33528,7 @@ The thunk order: retail's decorated name hashes into its slot of LINK's thunk ta
 | probable | `ShipCustSettingsClass::Add_Pairs` | `app/shared/shipcust_desc.cpp:181` |
 | probable | `ShipCustomizationDesc::Add_Pairs` | `app/shared/shipcust_desc.cpp:149` |
 | probable | `Show_Message_Button` | `app/client/ui_chat_panel.h:95` |
+| probable | `SlotDataShortcutGadget` | `app/client/gd_slot_data.h:76` |
 | probable | `Start` | `app/client/camctrl_dock.h:16` |
 | probable | `Start_Flashing` | `app/client/gadget.h:106` |
 | probable | `Stop` | `app/client/mv3dview.h:36` |
@@ -33541,6 +33545,7 @@ The thunk order: retail's decorated name hashes into its slot of LINK's thunk ta
 | probable | `Turn_Left` | `app/client/avatar.h:126` |
 | probable | `Turn_Off_Fog` | `app/client/sclient.h:798` |
 | probable | `Turn_Right` | `app/client/avatar.h:125` |
+| probable | `Update` | `app/audio/ambientsoundmanager.h:75` |
 | probable | `Update` | `app/client/gd_text_editor.h:46` |
 | probable | `Update` | `app/client/postate.h:58` |
 | probable | `Update` | `app/client/postate.h:103` |
@@ -33567,7 +33572,14 @@ The thunk order: retail's decorated name hashes into its slot of LINK's thunk ta
 | probable | `ValueAccessor` | `app/shared/auxdata/delta_interpolator.cpp:180` |
 | probable | `Wrap_Text` | `app/client/textgadg.h:88` |
 | probable | `Zoom` | `app/client/galaxy_map_focal_point.h:37` |
+| probable | `bytes` | `app/packets/pkflag.h:29` |
+| probable | `in` | `app/audio/musicmanager.h:35` |
 | probable | `module` | `app/client/camctrl_emote.h:19` |
+| probable | `released` | `app/audio/musiclist.h:29` |
 | probable | `s` | `app/kernel/kernel.h:107` |
+| probable | `update` | `app/client/camctrl_tractor.h:20` |
+| probable | `x492200` | `app/shared/proj_man.h:133` |
+| probable | `x4D5F10` | `app/shared/attrib_dir.h:287` |
+| probable | `x6E0AC0` | `app/client/linebox.h:45` |
 | probable (ClientClass 0x728300 hits too) | `Is_Guilded` | `app/client/co.h:182` |
 | probable (slot 0x40EE67, bucket 8133, 5 candidates tried) | `Switch_Font` | `app/client/fontsys.h:97` |
