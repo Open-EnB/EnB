@@ -3423,7 +3423,7 @@ bool RecustomizeShipStartPacketClass::Process_Packet(void *instance)
 	StarbaseShipCustomizeInterface *ship_ui = sclient->StarbaseView->ShipUI.Peek();	// NAME 2 builder: what it holds
 
 	FAIL_IF(!ship_ui) return(true);
-	ship_ui->Unknown_61F250(&Desc, &Cost, Unknown1A4, Unknown1A8, Unknown1AC, Unknown1B0);
+	ship_ui->Start_Recustomize(&Desc, &Cost, Unknown1A4, Unknown1A8, Unknown1AC, Unknown1B0);
 	return(true);
 }
 

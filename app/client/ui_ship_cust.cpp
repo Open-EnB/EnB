@@ -2142,13 +2142,13 @@ void StarbaseShipCustomizeInterface::Unknown_61F1D0()
 
 // NOT EXACT: register-only (residue 5: the first style loop's esi / edi swapped; the environment map's client read through Unknown65B810ViewClass::Get_Client() spends the one unit after the second copy that sends its ShipCustPartClass::operator= 0x619320 out of line, as D6's removed dead read did; IB 2026-12-04)
 // @0x61F250
-void StarbaseShipCustomizeInterface::Unknown_61F250(ShipCustomizationDesc *desc, ShipRecustomizationCostClass *cost, int a, int b, int c, int d)	// NAME 1 neutral
+void StarbaseShipCustomizeInterface::Start_Recustomize(ShipCustomizationDesc *desc, ShipRecustomizationCostClass *cost, int hull, int wing, int profession, int engine)
 {
-	HullVariant = a;
+	HullVariant = hull;
 	Unknown334 = true;
-	WingVariant = b;
-	ProfessionVariant = c;
-	EngineVariant = d;
+	WingVariant = wing;
+	ProfessionVariant = profession;
+	EngineVariant = engine;
 	OriginalDesc = *desc;
 	Desc = *desc;
 	if (Desc.Selected_Decal != 0x7FFFFFF) {
