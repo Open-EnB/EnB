@@ -10,8 +10,8 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 5 | the client names it (a string, RTTI, an assert, `__FILE__`, the thunk order) | 1818 | 661 |
 | 4 | unused | 0 | 0 |
 | 3 | two models agree, and the name follows the conventions | 6313 | 0 |
-| 2 | one namer's description of what it is or does | 6980 | 3222 |
-| 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 18644 | 5182 |
+| 2 | one namer's description of what it is or does | 6986 | 3222 |
+| 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 18640 | 5182 |
 
 ## For review (score 3 and below)
 
@@ -9690,13 +9690,9 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_597820` | `app/client/ui_group.cpp:1177` | untagged neutral name |
 | 1 | `next` | `app/client/ui_group.cpp:1201` | neutral: placeholder or filler name, not examined in the class rename |
 | 1 | `Unknown_597D10` | `app/client/ui_group.cpp:1204` | untagged neutral name |
-| 1 | `n` | `app/client/ui_group.cpp:1254` | neutral: parameter of Unknown_Find_Aux_Field |
-| 1 | `r` | `app/client/ui_group.cpp:1254` | neutral: parameter of Unknown_Find_Aux_Field |
-| 1 | `g` | `app/client/ui_group.cpp:1254` | neutral: parameter of Unknown_Find_Aux_Field |
-| 1 | `i` | `app/client/ui_group.cpp:1254` | neutral: parameter of Unknown_Find_Aux_Field |
-| 1 | `Unknown_Find_Field` | `app/client/ui_group.cpp:1254` | untagged neutral name |
-| 1 | `t` | `app/client/ui_group.cpp:1269` | neutral: the field the aux lookup found (named by its type) |
-| 1 | `t` | `app/client/ui_group.cpp:1272` | neutral: the field the aux lookup found (named by its type) |
+| 1 | `g` | `app/client/ui_group.cpp:1254` | neutral: parameter of Get_Group_Member |
+| 1 | `i` | `app/client/ui_group.cpp:1254` | neutral: parameter of Get_Group_Member |
+| 1 | `Unknown_Find_Changed_Field_By_Name` | `app/client/ui_group.cpp:1272` | untagged neutral name |
 | 1 | `Unknown_597B70` | `app/client/ui_group.cpp:1299` | untagged neutral name |
 | 1 | `Unknown_596E20` | `app/client/ui_group.cpp:1367` | untagged neutral name |
 | 1 | `Unknown_597000` | `app/client/ui_group.cpp:1421` | untagged neutral name |
@@ -19230,6 +19226,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `New` | `app/client/client_object_events.h:20` | what it holds |
 | 2 | `changed` | `app/client/co.cpp:553` | builder: whether the X / Y clamp moved the position |
 | 2 | `co.cpp` | `app/client/co.cpp:841` | the class id the handlers test |
+| 2 | `sclient` | `app/client/co.cpp:873` | builder: the client as its space client, NULL without one |
 | 2 | `ini` | `app/client/co.cpp:887` | builder: basset.ini's sections |
 | 2 | `type` | `app/client/co.cpp:1215` | builder: parameter of ClientObjectClass::Unknown_Create_Aux_Root |
 | 2 | `player` | `app/client/co.cpp:1476` | builder: the object is the player's own ship (type 1, the client's avatar id) |
@@ -19246,6 +19243,12 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `Items` | `app/client/co.cpp:1730` | builder: parameter of Unknown_Get_Item |
 | 2 | `co.cpp` | `app/client/co.cpp:1732` | builder: the FAIL_IF's name |
 | 2 | `sclient` | `app/client/co.cpp:1751` | builder: the client as its SpaceClientClass |
+| 2 | `hsv` | `app/client/co.cpp:1756` | builder: the hue shift (none), cpacket.cpp's HSV |
+| 2 | `hsv` | `app/client/co.cpp:1757` | builder: the hue shift (none), cpacket.cpp's HSV |
+| 2 | `hsv` | `app/client/co.cpp:1758` | builder: the hue shift (none), cpacket.cpp's HSV |
+| 2 | `hsv` | `app/client/co.cpp:1759` | builder: the hue shift (none), cpacket.cpp's HSV |
+| 2 | `hsv` | `app/client/co.cpp:1760` | builder: the hue shift (none), cpacket.cpp's HSV |
+| 2 | `hsv` | `app/client/co.cpp:1761` | builder: the hue shift (none), cpacket.cpp's HSV |
 | 2 | `arrays` | `app/client/co.cpp:1800` | builder |
 | 2 | `for` | `app/client/co.cpp:1807` | builder |
 | 2 | `for` | `app/client/co.cpp:1817` | builder |
@@ -21838,16 +21841,15 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `it` | `app/client/ui_group.cpp:1137` | builder |
 | 2 | `member` | `app/client/ui_group.cpp:1164` | builder |
 | 2 | `it` | `app/client/ui_group.cpp:1214` | builder |
-| 2 | `root` | `app/client/ui_group.cpp:1254` | builder: parameter of Unknown_Find_Aux_Field |
-| 2 | `name` | `app/client/ui_group.cpp:1254` | builder: parameter of Unknown_Find_Aux_Field |
-| 2 | `Find_Aux` | `app/client/ui_group.cpp:1254` | builder: parameter of Unknown_Find_Aux_Field |
-| 2 | `Get_Group_Member` | `app/client/ui_group.cpp:1254` | builder: parameter of Unknown_Find_Aux_Field |
-| 2 | `root` | `app/client/ui_group.cpp:1254` | builder: parameter of Unknown_Find_Aux_Field |
-| 2 | `name` | `app/client/ui_group.cpp:1254` | builder: parameter of Unknown_Find_Aux_Field |
+| 2 | `Get_Group_Member` | `app/client/ui_group.cpp:1254` | builder: parameter of Get_Group_Member |
 | 2 | `sclient` | `app/client/ui_group.cpp:1261` | builder: the space client (As_Space_Client) |
 | 2 | `aux` | `app/client/ui_group.cpp:1264` | builder: the space client's AuxData, the player root |
 | 2 | `group` | `app/client/ui_group.cpp:1267` | builder |
+| 2 | `old_count` | `app/client/ui_group.cpp:1276` | builder: the members before the update |
 | 2 | `it` | `app/client/ui_group.cpp:1277` | builder |
+| 2 | `name` | `app/client/ui_group.cpp:1294` | builder: the field it reads |
+| 2 | `position` | `app/client/ui_group.cpp:1295` | builder: the field it reads |
+| 2 | `formation` | `app/client/ui_group.cpp:1296` | builder: the field it reads |
 | 2 | `count` | `app/client/ui_group.cpp:1308` | builder: the member count after the update (old_count before it) |
 | 2 | `avatar` | `app/client/ui_group.cpp:1387` | builder: holds Client->Get_Avatar() |
 | 2 | `d_name` | `app/client/ui_group.cpp:1390` | builder: the set Owner field |
@@ -28482,7 +28484,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 3 | `model` | `app/client/ui_group.cpp:651` | agree qwen+sonnet |
 | 3 | `object` | `app/client/ui_group.cpp:1086` | agree qwen+sonnet |
 | 3 | `id` | `app/client/ui_group.cpp:1199` | agree qwen+sonnet |
-| 3 | `Unknown_Find_Aux_Field` | `app/client/ui_group.cpp:1254` | agree qwen+sonnet; was Unknown_Find_Aux: neutral (D10): auxdata.h's find through two inline layers (ui_manu.cpp's form): out of line as the client in both branches; Get_Group_Member: the group's i-th member through one inline layer (0x596770's second loop: the client's inline cut, no dead read) |
+| 3 | `Get_Group_Member` | `app/client/ui_group.cpp:1254` | agree qwen+sonnet |
 | 3 | `client` | `app/client/ui_group.cpp:1259` | agree qwen+sonnet |
 | 3 | `id` | `app/client/ui_group.cpp:1293` | agree qwen+sonnet |
 | 3 | `id` | `app/client/ui_group.cpp:1399` | agree qwen+sonnet |
