@@ -9,9 +9,9 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 |---|---|---|---|
 | 5 | the client names it (a string, RTTI, an assert, `__FILE__`, the thunk order) | 1815 | 661 |
 | 4 | unused | 0 | 0 |
-| 3 | two models agree, and the name follows the conventions | 6320 | 0 |
-| 2 | one namer's description of what it is or does | 6973 | 3222 |
-| 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 18734 | 5206 |
+| 3 | two models agree, and the name follows the conventions | 6319 | 0 |
+| 2 | one namer's description of what it is or does | 6979 | 3222 |
+| 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 18733 | 5205 |
 
 ## For review (score 3 and below)
 
@@ -9878,7 +9878,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_60` | `app/client/ui_groupopt.cpp:184` | untagged neutral name |
 | 1 | `Unknown_Find_Changed_Field_By_Name` | `app/client/ui_groupopt.cpp:188` | untagged neutral name |
 | 1 | `Unknown34` | `app/client/ui_groupopt.cpp:199` | untagged neutral name |
-| 1 | `game_id` | `app/client/ui_groupopt.cpp:208` | neutral (D10) |
 | 1 | `Unknown_59B910` | `app/client/ui_groupopt.cpp:284` | untagged neutral name |
 | 1 | `Unknown_59BBC0` | `app/client/ui_groupopt.cpp:305` | untagged neutral name |
 | 1 | `Unknown_59BC00` | `app/client/ui_groupopt.cpp:307` | untagged neutral name |
@@ -21979,6 +21978,8 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `Process_Input` | `app/client/ui_groupfind.h:52` | d24: InterfaceClass's / override of the NAME 5 virtual |
 | 2 | `PlayersInfo` | `app/client/ui_groupfind.h:69` | builder: the assert's |
 | 2 | `group` | `app/client/ui_groupopt.cpp:188` | builder: the GroupInfo field when it changed |
+| 2 | `checked` | `app/client/ui_groupopt.cpp:254` | builder: the box's state |
+| 2 | `checked` | `app/client/ui_groupopt.cpp:263` | builder: the box's state |
 | 2 | `group` | `app/client/ui_groupopt.cpp:415` | builder: the GroupInfo field when set |
 | 2 | `Activate` | `app/client/ui_groupopt.h:22` | d24: override of the NAME 5 virtual |
 | 2 | `Process_Input` | `app/client/ui_groupopt.h:25` | d24: override of the NAME 5 virtual |
@@ -21999,6 +22000,9 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `Offset` | `app/client/ui_hdamg.h:36` | what it holds |
 | 2 | `Last` | `app/client/ui_hdamg.h:37` | what it holds |
 | 2 | `all` | `app/client/ui_hdamg.h:45` | what it does |
+| 2 | `Set_Quadrant_Damage` | `app/client/ui_hdamg.h:47` | builder: what it does |
+| 2 | `index` | `app/client/ui_hdamg.h:47` | builder: parameter of Set_Quadrant_Damage |
+| 2 | `damage` | `app/client/ui_hdamg.h:47` | builder: parameter of Set_Quadrant_Damage |
 | 2 | `client` | `app/client/ui_hot_keys.cpp:24` | builder: parameter of Unknown_Avatar_ID |
 | 2 | `Process_Input` | `app/client/ui_hot_keys.h:19` | d24: InterfaceClass's / override of the NAME 5 virtual |
 | 2 | `Millisecond` | `app/client/ui_interrupt.cpp:17` | builder: the assert's |
@@ -23007,6 +23011,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `callback` | `app/client/unknown_7cef30.h:249` | builder: parameter of Apply_Pricing_Selection |
 | 2 | `callback` | `app/client/unknown_7dfed0.cpp:120` | builder: parameter of Sub14CImplClass::Slot13 |
 | 2 | `callback` | `app/client/unknown_7dfed0.h:28` | builder: parameter of Slot13 |
+| 2 | `Is_Checked` | `app/client/unknown_7e7e00.h:32` | builder: what it tells |
 | 2 | `Checked` | `app/client/unknown_7e7e00.h:33` | what 0x7E8030 sets |
 | 2 | `ThreadInformation` | `app/client/unknown_8b5450.cpp:10` | net7: EA matchbot wlib/threadfac.cpp |
 | 2 | `Result` | `app/client/unknown_authlogin.h:27` | the assert's kr; tested >= 0 |
@@ -28634,7 +28639,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 3 | `Buttons` | `app/client/ui_groupfind.h:66` | agree qwen+sonnet; was Unknown0A8 |
 | 3 | `RowButtons` | `app/client/ui_groupfind.h:67` | agree qwen+sonnet; was Unknown0B8 |
 | 3 | `RowTexts` | `app/client/ui_groupfind.h:68` | agree qwen+sonnet; was Unknown0D8 |
-| 3 | `Is_Checked` | `app/client/ui_groupopt.cpp:30` | agree qwen+sonnet; was Unknown_Group_Checked: neutral (D10) |
 | 3 | `Check_Button_Texts` | `app/client/ui_groupopt.cpp:36` | agree qwen+sonnet; was Unknown_B7FD94: neutral (D10) |
 | 3 | `Looking_Button_Texts` | `app/client/ui_groupopt.cpp:38` | agree qwen+sonnet; was Unknown_B7FDAC: neutral (D10) |
 | 3 | `Find_Button_Texts` | `app/client/ui_groupopt.cpp:39` | agree qwen+sonnet; was Unknown_B7FDB8: neutral (D10) |
