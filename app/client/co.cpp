@@ -1445,18 +1445,18 @@ AuxDataClass *ClientObjectClass::Unknown_Create_Aux_Root(int type, int unknown)	
 
 
 
-template<class C> static inline C *Unknown_Find_Inner(DeltaContainer *root, const AuxDataName &name) {	// device (D302): inline-helper, holds 0x6FBEF0	// NAME 1 neutral [root 2, name 2]: an invented layer over the find (D10)
-	DeltaContainer *r = root; C *t = Unknown_Find_Field<C>(r, name); if (!t) return(NULL); return(t);
-}
-static inline bool Unknown_Read_Changed_2L(ClientObjectClass *o, const AuxDataName &name, int &out) {	// device (D302): inline-helper, holds 0x6FBEF0	// NAME 1 neutral [o 1, name 2, out 2]: an invented layer, o the object (D10)
-	DeltaContainer *r = (DeltaContainer *)o->AuxData; DeltaTemplate<int> *t = Unknown_Find_Inner<DeltaTemplate<int> >(r, name); if (!t || !t->Is_Changed()) return(false); out = t->Value; return(true);	// NAME 2 builder [r 1, t 1]
-}
-static inline bool Unknown_Check_Global_2L(ClientObjectClass *o, const AuxDataName &name) {	// device (D302): inline-helper, holds 0x6FBEF0	// NAME 1 neutral [o 1, name 2]: an invented layer, o the object (D10)
-	DeltaContainer *r = (DeltaContainer *)o->AuxData; DeltaTemplate<int> *t = Unknown_Find_Inner<DeltaTemplate<int> >(r, name); if (!t || !t->Is_Changed()) return(false); if (o->Unknown128) return(false); o->WarpState = t->Value; return(true);	// NAME 2 builder [r 1, t 1]
-}
-template<class C> static inline C *Unknown_Find_Valid_2L(ClientObjectClass *o, const AuxDataName &name) {	// device (D302): inline-helper, holds 0x6FBEF0	// NAME 1 neutral [o 1, name 2]: an invented layer, o the object (D10)
-	DeltaContainer *r = (DeltaContainer *)o->AuxData; C *t = Unknown_Find_Inner<C>(r, name); if (!t || !t->Is_Valid()) return(NULL); return(t);	// NAME 2 builder [r 1, t 1]
-}
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
@@ -1473,49 +1473,49 @@ template<class C> static inline C *Unknown_Find_Valid_2L(ClientObjectClass *o, c
 // 0x6FBEF0 (the warp state: PrivateWarpState's messages, then GlobalWarpState's sounds, effects and camera modes)
 void ClientObjectClass::Unknown_6FBEF0()
 {
-	bool player = (Unknown_6F5A40() && GameID == Client->AvatarID);
+	bool player = (Unknown_6F5A40() && GameID == Get_Client()->AvatarID);
 	{
-		AuxDataName name("PrivateWarpState");
-		if (Unknown_Read_Changed_2L(this, name, WarpState)) {
-
+		DeltaTemplate<int> *t = Unknown_Find_Changed_Field_By_Name<DeltaTemplate<int> >((DeltaContainer *)AuxData, "PrivateWarpState");	// NAME 1 neutral [t 1]: the changed field
+		if (t) {
+			WarpState = t->Value;
 
 			switch (WarpState) {
 				case 5:
-					((SpaceClientClass *)Client->As_Space_Client())->Unknown_74D990(0x11, "Engine unavailable. Please wait.", 0);
+					((SpaceClientClass *)Get_Client()->As_Space_Client())->Unknown_74D990(0x11, "Engine unavailable. Please wait.", 0);
 					SoundLibrary::Play_2D_Sound("On_Fail", 2);
 					break;
 				case 6:
 					if (Type == 1) {
 						SoundLibrary::Play_2D_Sound("On_Fail", 2);
-						((SpaceClientClass *)Client->As_Space_Client())->Unknown_74D990(0x11, "Warp failed - local gravity interference.", 0);
+						((SpaceClientClass *)Get_Client()->As_Space_Client())->Unknown_74D990(0x11, "Warp failed - local gravity interference.", 0);
 					}
 					break;
 				case 7:
-					((SpaceClientClass *)Client->As_Space_Client())->Unknown_74D990(0x11, "Warp target lost.", 0);
+					((SpaceClientClass *)Get_Client()->As_Space_Client())->Unknown_74D990(0x11, "Warp target lost.", 0);
 					break;
 				case 8:
-					((SpaceClientClass *)Client->As_Space_Client())->Unknown_74D990(0, "Warp target reached.", 0);
+					((SpaceClientClass *)Get_Client()->As_Space_Client())->Unknown_74D990(0, "Warp target reached.", 0);
 					break;
 				case 9:
-					((SpaceClientClass *)Client->As_Space_Client())->Unknown_74D990(0x11, "Warp followers disrupted.", 0);
+					((SpaceClientClass *)Get_Client()->As_Space_Client())->Unknown_74D990(0x11, "Warp followers disrupted.", 0);
 					break;
 				case 11:
-					((SpaceClientClass *)Client->As_Space_Client())->Unknown_74D990(0x11, "Warp interrupted - out of energy.", 0);
+					((SpaceClientClass *)Get_Client()->As_Space_Client())->Unknown_74D990(0x11, "Warp interrupted - out of energy.", 0);
 					break;
 			}
 		}
 	}
-	{ AuxDataName name("GlobalWarpState"); if (!Unknown_Check_Global_2L(this, name)) return; }
+	DeltaTemplate<int> *t = Unknown_Find_Changed_Field_By_Name<DeltaTemplate<int> >((DeltaContainer *)AuxData, "GlobalWarpState");	// NAME 1 neutral [t 1]: the changed field
+	if (!t || Unknown128) {
+		return;
+	}
+	WarpState = t->Value;
 
 
 
 
+	DeltaStatsContainer *stats = Unknown_Find_Set_Field<DeltaStatsContainer>((DeltaContainer *)AuxData, "CurrentStats");	// NAME 2 builder
 
-
-
-
-	DeltaStatsContainer *stats;	// NAME 2 builder
-	{ AuxDataName stats_name("CurrentStats"); stats = Unknown_Find_Valid_2L<DeltaStatsContainer>(this, stats_name); }	// NAME 2 builder
 
 	int level = 1;
 	if (stats) {
@@ -1531,8 +1531,8 @@ void ClientObjectClass::Unknown_6FBEF0()
 	EffectClass *effect;
 	switch (WarpState) {
 		case 1: {
-			AuxDataName trail_name("EngineTrailType");
-			DeltaTemplate<int> *trail = Unknown_Find_Valid_2L<DeltaTemplate<int> >(this, trail_name);  // NAME 2 builder
+			DeltaTemplate<int> *trail = Unknown_Find_Set_Field<DeltaTemplate<int> >((DeltaContainer *)AuxData, "EngineTrailType");  // NAME 2 builder
+
 			int trail_id = 22; if (trail) trail_id = trail->Value + 22;
 			_snprintf(loop, sizeof(loop), "engine_loop_%d", trail_id);
 			_snprintf(sound, sizeof(sound), "warp_start_%d", level);
@@ -1560,13 +1560,13 @@ void ClientObjectClass::Unknown_6FBEF0()
 				Unknown11C->Attach_To_Object(RenderObject, -1);
 			}
 			if (player) {
-				((SpaceClientClass *)Client)->CameraManager->Unknown_79B2B0(2);
+				((SpaceClientClass *)Get_Client())->CameraManager->Unknown_79B2B0(2);
 			}
 			if (Unknown_6F5A40() && Unknown184) {
 				Play_State_Animation(RenderObject, 1, 0);
 				Unknown184 = false;
 			}
-			Unknown14C = Client->Next_Local_ID();
+			Unknown14C = Get_Client()->Next_Local_ID();
 			effect = Unknown_6E9490(0x1BB, Unknown14C, -1, Client->CurrentTime, Client, 1.0f, Vector3(0.0f, 0.0f, 0.0f), 1.0f, -1, 0);
 			if (!effect) {
 				return;
@@ -1577,7 +1577,7 @@ void ClientObjectClass::Unknown_6FBEF0()
 			} else {
 				G_ASSERT(0);
 			}
-			MainViewClass *view = ((SpaceClientClass *)Client->As_Space_Client())->MainView;
+			MainViewClass *view = ((SpaceClientClass *)Get_Client()->As_Space_Client())->MainView;
 			Client->Add_Effect(effect, view->Unknown_64(), view->Unknown_7C());
 			break;
 		}
@@ -1590,7 +1590,7 @@ void ClientObjectClass::Unknown_6FBEF0()
 		case 2: {
 			_snprintf(sound, sizeof(sound), "warp_enter_%d", level);
 			if (player) {
-				((SpaceClientClass *)Client)->CameraManager->Unknown_79B2B0(3);
+				((SpaceClientClass *)Get_Client())->CameraManager->Unknown_79B2B0(3);
 				SoundLibrary::Play_2D_Sound(sound, 2);
 			} else {
 				SoundLibrary::Play_3D_Sound(sound, Unknown_28(true), 2, 1.0f);
@@ -1604,11 +1604,11 @@ void ClientObjectClass::Unknown_6FBEF0()
 			if (!Unknown14C) {
 				return;
 			}
-			EffectClass *old = Client->Get_Effect(Unknown14C);
+			EffectClass *old = Get_Client()->Get_Effect(Unknown14C);
 			if (old) {
 				old->Unknown_6E6E30();
 			}
-			Unknown14C = Client->Next_Local_ID();
+			Unknown14C = Get_Client()->Next_Local_ID();
 			effect = Unknown_6E9490(0x2C6, Unknown14C, -1, Client->CurrentTime, Client, 1.0f, Vector3(0.0f, 0.0f, 0.0f), 1.0f, -1, 0);
 			if (!effect) {
 				return;
@@ -1619,14 +1619,14 @@ void ClientObjectClass::Unknown_6FBEF0()
 			} else {
 				G_ASSERT(0);
 			}
-			MainViewClass *view = ((SpaceClientClass *)Client->As_Space_Client())->MainView;
+			MainViewClass *view = ((SpaceClientClass *)Get_Client()->As_Space_Client())->MainView;
 			Client->Add_Effect(effect, view->Unknown_64(), view->Unknown_7C());
 			break;
 		}
 		case 3: case 7: case 8: case 9: case 11:	// (the lines after l.1620 are short: 0x6FC880 follows)
 			_snprintf(sound, sizeof(sound), "warp_exit_%d", level);
 			if (player) {
-				((SpaceClientClass *)Client)->CameraManager->Unknown_79B2B0(4); SoundLibrary::Play_2D_Sound(sound, 2);
+				((SpaceClientClass *)Get_Client())->CameraManager->Unknown_79B2B0(4); SoundLibrary::Play_2D_Sound(sound, 2);
 			} else {
 				SoundLibrary::Play_3D_Sound(sound, Unknown_28(true), 2, 1.0f);
 			}
