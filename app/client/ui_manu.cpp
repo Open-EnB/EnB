@@ -1031,7 +1031,7 @@ void UIManuClass::Unknown_5B3850()
 {
 	int pick = Unknown0B80[3];
 	if (pick >= 0) {
-		const UIManuListClass *list; if (Unknown0BAD) { list = Find_Valid<UIManuListClass>(Get_Target_Aux_Data(), "PreviousAttempts"); } else { list = Find_Valid<UIManuListClass>(Get_Target_Aux_Data(), "KnownFormula"); }	// NAME 2 builder: the list shown, when set
+		const UIManuListClass *list; if (Unknown0BAD) { list = Find_Valid<UIManuListClass>(TargetAuxData, "PreviousAttempts"); } else { list = Find_Valid<UIManuListClass>(Get_Target_Aux_Data(), "KnownFormula"); }	// NAME 2 builder: the list shown, when set
 		if (list) {
 			Unknown_5B39B0(((KnownFormulaData *)list->Items[pick])->ItemID.Get_Value());
 		}

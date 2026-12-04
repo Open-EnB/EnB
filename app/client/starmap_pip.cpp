@@ -1280,7 +1280,7 @@ bool StarmapPIPClass::Is_Grouped(ClientObjectClass *co)
 			const DeltaGroupContainer *group = Get_Group_Info(aux);  // NAME 2 builder
 			if (group) {
 				unsigned id = co->Get_Game_ID(); for (int i = 0; i < 5; i++) {	// NAME 2 builder [id, i]: the object's game id, the member slot
-					DeltaGroupMember *member = (DeltaGroupMember *)group->Members.Items[i]; if (id == member->GameID.Get_Value()) {	// NAME 2 builder: the group member in slot i
+					DeltaGroupMember *member = group->Members.Get_Item(i); if (id == member->GameID.Get_Value()) {	// NAME 2 builder: the group member in slot i
 						return(true);
 					}
 				}
