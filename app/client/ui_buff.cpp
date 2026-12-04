@@ -185,25 +185,25 @@ void BuffInterface::Remove_Buff(int slot)
 #include "..\input\input.h"
 
 enum { MAX_BUFF_ELEMENTS = 5 };	// NAME 2 builder: the assert's (the ship's BuffArray.N.Elements count)
-template<class C> inline C *Unknown_Find_Aux_Field(ClientObjectClass *object, const char *name) { AuxDataName n(name); DeltaContainer *r = (DeltaContainer *)object->AuxData; return(Unknown_Find_Field<C>(r, n)); } template<class C> inline C *Find_Aux(ClientObjectClass *object, const char *name) { return(Unknown_Find_Aux_Field<C>(object, name)); }	// device (D302): inline-helper x2, holds 0x561030 0x561C40 0x561D00 0x561D30	// NAME 3 agree qwen+sonnet [object 2, name 2, n 1, r 1, Find_Aux 2, object 2, name 2]; was Unknown_Find_Aux: neutral (D10): two inline layers (as ui_analyze.cpp's): the client's find 0x561C40 out of line in 0x561030
+template<class C> inline const C *Find_Changed_Aux_Field(ClientObjectClass *object, const AuxDataName &name) { return(Find_Changed<C>(object->AuxData, name)); }	// one template level over auxdata.h's changed find. Evidence: the client's two id initialisers 0x561D00 / 0x561D30 are separate functions, which this file compiles only with an even number of template levels over the Cast (the changed find called direct, three: one merged initialiser, both pairs lost; the find direct, two: 0x561030 res 26; the changed find by string, four: res 2); 0x561030 then calls the find 0x561C40 out of line as the client. What the level is in the client is not attested  // device (D302): inline-helper, holds 0x561030 0x561D00 0x561D30  // NAME 2 builder [object 2, name 2]; was Unknown_Find_Aux_Field under Find_Aux
 // 0x5615C0: the ship's DeltaBuffClass to a BuffDataClass (static: called directly)
-// (the removal time a named local, its own slot as the client's; three dead Children.size() reads on the empty path: D272)
+// (the removal time a named local, its own slot as the client's; three dead Items.size() reads on the empty path: D272)
 static void Unknown_5615C0(BuffDataClass &info, DeltaBuffClass *buff)	// NAME 1 [Unknown_5615C0, info, buff]: neutral (D10)
 {
 	info.Set_Scrub_Type_Name(std::string(buff->ScrubTypeName.Get()));
 	info.Set_Is_Permanent(buff->IsPermanent.Value);
 	DurationClass removal_time(buff->BuffRemovalTime.Value); info.Set_Buff_Removal_Time(removal_time);	// NAME 1 [removal_time]: neutral (D10)
-	unsigned int buff_element_count = buff->Elements.Children.size();
+	unsigned int buff_element_count = buff->Elements.Items.size();	// NAME 2 builder
 	G_ASSERT(buff_element_count == MAX_BUFF_ELEMENTS);
 	for (unsigned int i = 0; i < buff_element_count; i++) {
-		DeltaBuffElementContainer *element = (DeltaBuffElementContainer *)buff->Elements.Children[i];  // NAME 2 builder
+		DeltaBuffElementContainer *element = (DeltaBuffElementContainer *)buff->Elements.Items[i];  // NAME 2 builder
 		std::string source_entity(element->SourceEntity.Get());
 		std::string source_object(element->SourceObject.Get());
 		int magnitude = element->Magnitude.Value;
 
 
 		G_ASSERT(source_object.empty() == (magnitude == 0));
-		if (source_object.empty()) { buff->Elements.Children.size(); buff->Elements.Children.size(); buff->Elements.Children.size(); continue; }
+		if (source_object.empty()) { buff->Elements.Items.size(); buff->Elements.Items.size(); buff->Elements.Items.size(); continue; }
 		BuffElementStruct element_info(source_entity, source_object, magnitude, element->ExpirationTime.Value, element->IsActive.Value);	// NAME 1 [element_info]: neutral (D10)
 		info.Add_Element(element_info);
 	}
@@ -213,26 +213,26 @@ static void Unknown_5615C0(BuffDataClass &info, DeltaBuffClass *buff)	// NAME 1 
 
 // 0x561030: the ship's BuffArray to the slots (a new buff made, a changed one updated, an emptied one taken off), then
 // each gadget's state, and the mesh's 'frame' hidden without buffs (slot +0x60)
-static inline const char *Type_Of(BuffInfoClass *d) { return d->Type; } static inline void Add_New_Buff(BuffInterface *ui, DeltaBuffClass *buff, const char *type, int slot) { BuffDataClass info; Unknown_5615C0(info, buff); ui->Add_Buff(type, info, slot); }	// NAME 1: neutral (D10)
+static inline void Add_New_Buff(BuffInterface *ui, DeltaBuffClass *buff, const char *type, int slot) { BuffDataClass info; Unknown_5615C0(info, buff); ui->Add_Buff(type, info, slot); }	// device (D302): inline-helper, holds 0x561030 (written out in the else branch: res 104, the second ~vector inline and the first loop's registers off; F3 d4)  // NAME 1 neutral [ui 2, buff 2, type 2, slot 2, info 2]: neutral (D10)
 void BuffInterface::Update_Buffs()
 {
 	ClientObjectClass *avatar = Client->Get_Avatar();	// NAME 2 builder: holds Client->Get_Avatar()
 	if (avatar && avatar->AuxData) {
 		float x, y;
 		Unknown_42ECF0(&x, &y);
-		DeltaBuffsClass *field = Find_Aux<DeltaBuffsClass>(avatar, "BuffArray");
-		DeltaBuffsClass *buffs = (field && field->Is_Changed()) ? field : NULL;	// NAME 2 builder [buffs 2]
+		const DeltaBuffsClass *buffs = Find_Changed_Aux_Field<DeltaBuffsClass>(avatar, "BuffArray");	// NAME 2 builder: the ship's 'BuffArray', when changed
+
 
 
 		bool shown = false;
 		if (buffs) {
 			for (int slot = 0; slot < MAX_BUFFS; slot++) {
-				DeltaBuffClass *buff = (DeltaBuffClass *)buffs->Children[slot];
+				DeltaBuffClass *buff = (DeltaBuffClass *)buffs->Items[slot];	// NAME 2 builder
 				if (buff->Is_Changed()) {
 					const char *type = buff->BuffType.Get();
 					if (strcmp(type, "") == 0) {
 						Remove_Buff(slot);
-					} else if (BuffTable[slot] && BuffTable[slot]->BuffInfo && strcmp(Type_Of(BuffTable[slot]->BuffInfo), type) == 0) {
+					} else if (BuffTable[slot] && BuffTable[slot]->BuffInfo && strcmp(BuffTable[slot]->BuffInfo->Get_Type(), type) == 0) {
 						BuffDataClass info;
 						Unknown_5615C0(info, buff);
 						Unknown_560BC0(info, slot);

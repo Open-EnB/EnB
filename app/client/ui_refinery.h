@@ -42,7 +42,7 @@ public:
 	void Send_Item_ID(int item_id);					// 0x5ED530: REFINERY_ITEM_ID sent  // NAME 3 agree qwen+sonnet [item_id 3 agree]; was Unknown_5ED530: the packet's ItemID
 	void Unknown_5ED5F0();								// 0x5ED5F0: MANUFACTURE_ACTION 126 of 2 sent (refine)
 	void Refine_Stack();								// 0x5ED800: MANUFACTURE_ACTION 126 of 3 sent (refine the stack)	// NAME 3 agree qwen+sonnet; was Unknown_5ED800
-	void Unknown_5EDA10(UIManuListClass *list);			// 0x5EDA10: the list filled from a formula list  // NAME 1 [list]: neutral
+	void Unknown_5EDA10(const UIManuListClass *list);			// 0x5EDA10: the list filled from a formula list  // NAME 1 neutral [list 1]: (D10); not testable against the thunk order
 	void Unknown_5EDCC0();								// 0x5EDCC0: the credits and cost texts (0x5ECBB0 inlined twice)
 	void Unknown_5EDFD0();								// 0x5EDFD0: the target's texts and the failure message
 
@@ -58,7 +58,7 @@ public:
 	int FirstRow;									// +0xAE0 the first row shown	// NAME 3 agree qwen+sonnet; was Unknown0AE0
 	int EntryCount;									// +0xAE4 the entries in the list	// NAME 3 agree qwen+sonnet; was Unknown0AE4
 	int State;											// +0xAE8 (UI_CLOSED when shut)  // NAME 2 builder: the assert's
-	DeltaContainer *TargetAuxData;					// +0xAEC: the target item's aux data	// NAME 3 agree qwen+sonnet; was Unknown0AEC
+	AuxDataClass *TargetAuxData;					// +0xAEC: the target item's aux data	// NAME 3 agree qwen+sonnet; was Unknown0AEC
 	int Unknown0AF0;									// +0xAF0: what is pending (1 an item id, 2 a refresh, 3 an attempt)
 	float Unknown0AF4;									// +0xAF4 (counted down by slot +0x60)
 	int SelectedRow;									// +0xAF8 the pick (-1 for none)	// NAME 3 agree qwen+sonnet; was Unknown0AF8

@@ -174,7 +174,7 @@ void UpdateCollectorClass::Visit(DeltaItem *delta)  // NAME 2 builder [delta 2]
 
 bool RecordCodecClass::Decode(DeltaContainer *root, LinearBuffer &buf, const DurationClass &base)
 {
-	LookupClass *lookup = root->Get_Lookup();
+	DeltaLookup *lookup = root->Get_Lookup();	// NAME 2 builder
 	int updated = 0;
 	if (buf.Read(&updated, 4) != 4) {
 		return false;
@@ -381,7 +381,7 @@ void TreeCodecClass::Visit(DeltaItem *delta)  // NAME 2 builder [delta 2]
 // The client's form (0x4A9400): early returns; the mode chosen inside "any state"
 void TreeCodecClass::Visit(DeltaContainer *delta)
 {
-	int count = delta->Children.size();
+	int count = delta->Items.size();	// NAME 2 builder
 	bool whole;
 	bool updated;
 	bool defaulted;
@@ -436,7 +436,7 @@ void TreeCodecClass::Visit(DeltaContainer *delta)
 			} else {
 				Mode = 2;
 			}
-			delta->Children[i]->Accept(*this);
+			delta->Items[i]->Accept(*this);
 		}
 		if (Failed) {
 			return;
@@ -558,7 +558,7 @@ LinearBuffer *RecordTableClass::Write_All(LinearBuffer *buf)
 
 
 // 0x4A9C30: the first record's first count through DeltaContainer::Get_Size() (encode.h) and two dead
-// Children.size() reads (D272) send that one size() (0x4A58C0) out of line as the client; the walk's
+// Items.size() reads (D272) send that one size() (0x4A58C0) out of line as the client; the walk's
 // parent is loaded before its bit
 void RecordTableClass::Add(DeltaListClass *list, int kind)	// NAME 1: which of the three lists (0 updated, 1 defaulted, 2 cleared); the client's asserts name the record index id
 {
@@ -579,7 +579,7 @@ void RecordTableClass::Add(DeltaListClass *list, int kind)	// NAME 1: which of t
 					record->Cleared.Set_All();
 					break;
 			}
-			Records[id] = record; record->Compound->Children.size(); record->Compound->Children.size();
+			Records[id] = record; record->Compound->Items.size(); record->Compound->Items.size();
 		} else {
 			Records[id] = new LeafRecordClass(delta, kind == 0);
 		}
@@ -742,7 +742,7 @@ void DeltaListClass::Add(DeltaItem * const &delta)  // NAME 2 builder [delta]
 **	client.exe 0x4A8FD0-0x4AA8C3. The decoders (milestones.md 2.3):
 **	* RecordCodecClass::Decode 0x4A8FD0 (vtable 0xAEB29C, the global 0xBE3AB4 made by 0x4A9190):
 **	  updated ids (each field's Unknown_10 reads its value), defaulted ids (Validate), cleared
-**	  ids (Invalidate), the ids resolved through the root's LookupClass.
+**	  ids (Invalidate), the ids resolved through the root's DeltaLookup.
 **	* TreeCodecClass 0x4A9350-0x4A9800 (vtables 0xAEB2AC and, for the DeltaVisitorClass base,
 **	  0xAEB2A0; 0x18 bytes, made by TreeCodecHolderClass 0x4A99E0 at start-up, 0x4A9970). Decode
 **	  sets Buffer/Base, clears Error and has the root Accept the codec; it returns Error (the record

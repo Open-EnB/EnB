@@ -4,7 +4,7 @@
 **	Original location: unknown; delta_money.cpp's (e:\build\beta\G\app\shared\auxdata\) is assumed.
 **	// NAME 1 [delta_money.h]: provisional file name (the specialisation's members are delta_money.cpp's)
 **
-**	The money field: delta_template.h's DeltaTemplate, specialised for MoneyType. Every member
+**	The money field: DeltaMoney, a class of its own on DeltaItem (its name by the thunk order). Every member
 **	is delta_money.cpp's, out of line: the roots call the constructor (0x4A7080) and the destructor
 **	(0x4A7100) and their EH states count the destructor as one that can throw (Player's destructor
 **	0x7551D0 stores state 0 before its call; the Item / EquipItem destructors 0x6FA4C0 / 0x702750 call
@@ -21,20 +21,20 @@
 #include "delta_template.h"
 #include "..\money.h"
 
-template<> class DeltaTemplate<MoneyType> : public DeltaItem  // NAME 5 thunk A: binary.md 5.11
+class DeltaMoney : public DeltaItem  // NAME 5 thunk: thunk order 2026-12-03 (money_names.py), constructor, destructor, Set, operator=, Find and safe_cast on their slots as DeltaMoney's (6 of 6; 0 of 6 as DeltaTemplate<MoneyType>'s); was DeltaTemplate<MoneyType>
 {
 public:
-	DeltaTemplate(const char *name, const MoneyType &value = MoneyType());	// 0x4A7080	// NAME 2 builder [name 2, value 2]
-	virtual ~DeltaTemplate();											// 0x4A7100  // NAME 5 thunk A
+	DeltaMoney(const char *name, const MoneyType &value = MoneyType());	// 0x4A7080	// NAME 2 builder [name 2, value 2]
+	virtual ~DeltaMoney();											// 0x4A7100  // NAME 5 thunk A
 
 	virtual void Unknown_00(KVEncoderClass *visitor);					// +0x00
 	virtual bool Read(LinearBuffer &buf, const DurationClass &base);	// +0x2C 0x4A7470
 	virtual bool Write(LinearBuffer &buf);				// +0x30 0x4A74F0
 
-	void Assign(const MoneyType &value);	// 0x4A7120 (no caller; DeltaString::Assign's form)  // NAME 2 builder [value 2]: describes what it does
+	void Set(const MoneyType &value);	// 0x4A7120 (no caller; DeltaString::Assign's form)  // NAME 5 thunk [value 2]: thunk order 2026-12-03 (money_names.py), `?Set@DeltaMoney@@QAEXABVMoneyType@@@Z`; was Assign
 	void Set_Value(const MoneyType &value);	// 0x4A7150  // NAME 2 builder [value 2]: describes what it does
-	DeltaTemplate &operator=(const DeltaTemplate &that);	// 0x4A71A0 (no caller)  // NAME 2 builder [that 2]
-
+	DeltaMoney &operator=(const DeltaMoney &that);	// 0x4A71A0 (no caller)  // NAME 2 builder [that 2]
+	const MoneyType &Get_Value() const { return(Value); }	// (inline, as the primary template's and the time field's 0x60ECD0)  // NAME 2 builder: what it returns
 	MoneyType Value;	// +0x88 (8-aligned)  // NAME 2: describes what it does
 
 	static int UnknownGlobal;	// 0xBE3A94

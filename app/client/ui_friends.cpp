@@ -659,18 +659,18 @@ void UIFriendsClass::Add_Target_As_Friend()
 #include "..\shared\auxdata\auxdata.h"
 #include "aux_group.h"				// (after auxdata.h: its Type_Name(int) for kv_pair.h, C2665 without)
 
-// 0x591C30's lookup through auxdata.h's Unknown_Find_Set_Field and its id through client.h's Get_Unknown1138() (BD1: the client's inline cuts, the find 0x5927E0 out of line,
+// 0x591C30's lookup through auxdata.h's Find_Valid and its id through client.h's Get_Unknown1138() (BD1: the client's inline cuts, the find 0x5927E0 out of line,
 // without the invented one-level find and its dead read); the member's name read through delta_string.h's inline Get() keeps the name's _Eos out of line as in the client (NX7: it stands for the dead PlayersInfo.size() the loop held it with, D272)
 
 // 0x591C30
 void UIFriendsClass::Unknown_591C30()
 {
-	DeltaContainer *aux = (DeltaContainer *)Client->As_Space_Client()->AuxData;	// NAME 2 builder: the space client's AuxData, the player root
-	AuxDataName field("GroupInfo");
-	DeltaGroupContainer *group = Unknown_Find_Set_Field<DeltaGroupContainer>(aux, field);	// NAME 2 builder: the player's GroupInfo aux field, when set
+	AuxDataClass *aux = (AuxDataClass *)Client->As_Space_Client()->AuxData;	// NAME 2 builder: the space client's AuxData, the player root
+
+	const DeltaGroupContainer *group = Find_Valid<DeltaGroupContainer>(aux, "GroupInfo");	// NAME 2 builder: the player's GroupInfo aux field, when set
 	if (group) {
 		for (int i = 0; i < 5; i++) {
-			DeltaGroupMember *member = (DeltaGroupMember *)group->Members.Children[i];
+			DeltaGroupMember *member = (DeltaGroupMember *)group->Members.Items[i];	// NAME 2 builder
 			std::string name(member->Name.Get());	// NAME 2 builder: the group member's name
 
 			if (name.length()) {

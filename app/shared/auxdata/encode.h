@@ -121,8 +121,8 @@ public:
 	CompoundRecordClass(DeltaContainer *compound, bool whole) :
 		Compound(compound),
 		Updated(compound->Get_Size()),		// 0x4A9C30 calls this one size() out of line in its first record: one layer deeper than the other two
-		Defaulted(compound->Children.size()),
-		Cleared(compound->Children.size()),
+		Defaulted(compound->Items.size()),
+		Cleared(compound->Items.size()),
 		Whole(whole)
 	{
 	}

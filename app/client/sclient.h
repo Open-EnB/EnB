@@ -972,7 +972,7 @@ public:
 	void Unknown_74E580(const char *text, const char *type, const char *value);	// 0x74E580 (the guild confirmations 0x73E720 / 0x73EEF0)  // NAME 1 [text, type, value]: what it does with them
 	void Unknown_74DFF0(int color, const char *text, int message_type, int arg);	// 0x74DFF0 (cpacket.cpp: GUILD_MESSAGE 208 passes 8, the substituted text, MessageType, 0)  // NAME 1 [color, text, message_type, arg]: what the handler passes
 	bool Unknown_750B60();								// 0x750B60 (camera_manager.cpp 0x7992F0 / 0x7993E0): the avatar is incapacitated (its aux data IsIncapacitated)
-
+	AvatarDescriptionClass *Get_Avatar_Description();		// (inline: the avatar's description from Unknown1394, else NULL; 0x74BFB0 its music race)  // NAME 2 builder: what it returns
 	bool IsInitializing;									// +0x1198 (true)	// NAME 3 agree qwen+sonnet; was Unknown1198
 	std::string Unknown119C;							// +0x119C
 	std::deque<int> Unknown11AC[2];						// +0x11AC (0x30 bytes each: the elements' constructor 0x740AE0, destructor 0x755A10)
@@ -1002,7 +1002,7 @@ public:
 	VectorClass<SClientUnknown12C4Class *> PlayerVarAuxData;	// +0x12C4 vtable 0xB032BC, one entry (NULL; 0x7518A0 sets it to a new HullPreviewAuxDataClass)  // NAME 2 builder: 0x7518A0's assert '!PlayerVarAuxData[lp]'
 	int Unknown12D4;									// +0x12D4
 	TicketClass Ticket;									// +0x12D8 NAME 1: ClientTaskClass::Init copies the ticket here
-	bool Unknown1320;									// +0x1320 (true)
+	bool Unknown1320;	bool Get_Unknown1320() { return(Unknown1320); }	// +0x1320 (true); the getter: 0x6F5140's three inline copies in 0x6FCB70 and mainview 0x5137F0's argument slot read the flag through it  // NAME 1 neutral [Unknown1320 1 neutral, Get_Unknown1320 1 neutral]: placeholders kept: the flag turns WW3D's overbright modify on at a model's load (0x6F5140) and goes to Create_Land and the environment maps
 	int Unknown1324;									// +0x1324
 	int Unknown1328;									// +0x1328 (the constructor leaves it)
 	MusicManagerClass *MusicManager;					// +0x132C Init  // NAME 2 d24: its file's

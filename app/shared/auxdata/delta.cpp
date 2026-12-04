@@ -146,9 +146,9 @@ void DeltaContainer::Set_Parent(DeltaItem *parent, int slot, int &index)  // NAM
 {
 	int start = index;
 	DeltaItem::Set_Parent(parent, slot, index);
-	int count = Children.size();
+	int count = Items.size();	// NAME 2 builder
 	for (int i = 0; i < count; i++) {
-		Children[i]->Set_Parent(this, i, index);
+		Items[i]->Set_Parent(this, i, index);
 	}
 	Unknown98 = index - start;
 }
@@ -159,9 +159,9 @@ bool DeltaContainer::Unknown_0C(LinearBuffer &buf)
 	if (!DeltaItem::Unknown_0C(buf)) {
 		return false;
 	}
-	int count = Children.size();
+	int count = Items.size();	// NAME 2 builder
 	for (int i = 0; i < count; i++) {
-		if (!Children[i]->Unknown_0C(buf)) {
+		if (!Items[i]->Unknown_0C(buf)) {
 			return false;
 		}
 	}
@@ -174,9 +174,9 @@ bool DeltaContainer::Peek_Inv_Data(LinearBuffer &buf, const DurationClass &base)
 	if (!DeltaItem::Peek_Inv_Data(buf, base)) {
 		return false;
 	}
-	int count = Children.size();
+	int count = Items.size();	// NAME 2 builder
 	for (int i = 0; i < count; i++) {
-		if (!Children[i]->Peek_Inv_Data(buf, base)) {
+		if (!Items[i]->Peek_Inv_Data(buf, base)) {
 			return false;
 		}
 	}
@@ -187,9 +187,9 @@ bool DeltaContainer::Peek_Inv_Data(LinearBuffer &buf, const DurationClass &base)
 void DeltaContainer::Unknown_20()
 {
 	if (Is_Changed()) {
-		int count = Children.size();
+		int count = Items.size();	// NAME 2 builder
 		for (int i = 0; i < count; i++) {
-			Children[i]->Unknown_20();
+			Items[i]->Unknown_20();
 		}
 	}
 	DeltaItem::Unknown_20();
@@ -199,9 +199,9 @@ void DeltaContainer::Unknown_20()
 void DeltaContainer::Validate()
 {
 	if (!Is_Valid()) {
-		int count = Children.size();
+		int count = Items.size();	// NAME 2 builder
 		for (int i = 0; i < count; i++) {
-			Children[i]->Validate();
+			Items[i]->Validate();
 		}
 	}
 	DeltaItem::Validate();
@@ -211,19 +211,19 @@ void DeltaContainer::Validate()
 void DeltaContainer::Invalidate()
 {
 	if (Is_Valid()) {
-		int count = Children.size();
+		int count = Items.size();	// NAME 2 builder
 		for (int i = 0; i < count; i++) {
-			Children[i]->Invalidate();
+			Items[i]->Invalidate();
 		}
 	}
 	DeltaItem::Invalidate();
 }
 
 
-LookupClass *DeltaContainer::Get_Lookup()
+DeltaLookup *DeltaContainer::Get_Lookup()
 {
 	if (Lookup == 0) {
-		Lookup = new LookupClass(this);
+		Lookup = new DeltaLookup(this);
 		G_ASSERT(Lookup);
 	}
 	return Lookup;
@@ -232,9 +232,9 @@ LookupClass *DeltaContainer::Get_Lookup()
 
 void DeltaContainer::Unknown_00(KVEncoderClass *visitor)
 {
-	int count = Children.size();
+	int count = Items.size();	// NAME 2 builder
 	for (int i = 0; i < count; i++) {
-		visitor->Add_Child(EncoderMask, Name.Get_String(), Children[i]);
+		visitor->Add_Child(EncoderMask, Name.Get_String(), Items[i]);
 	}
 }
 
@@ -247,8 +247,8 @@ void DeltaContainer::Accept(DeltaVisitorClass &visitor)
 
 void DeltaContainer::Add(DeltaItem *child)  // NAME 2 builder [child]
 {
-	int index = Children.size();
-	Children.push_back(child);
+	int index = Items.size();	// NAME 2 builder
+	Items.push_back(child);
 }
 
 
@@ -267,7 +267,7 @@ void DeltaContainer::Add(DeltaItem *child)  // NAME 2 builder [child]
 **	DeltaContainer::Add (0x4A5670): the unused `index` is what makes it exact. Its inlined
 **	size() is dead code, but it spends VC6's inline budget, so the last size() of the inlined
 **	insert is called out of line (0x4A58C0) as in the client; without it VC6 inlines that one too
-**	(D40; `Children.capacity();` or a dead `if` on size() do the same, `end()`/`begin()` don't).
+**	(D40; `Items.capacity();` or a dead `if` on size() do the same, `end()`/`begin()` don't).
 **
 **	The per-class globals are numbered at start-up from the counter DeltaTypeCounter (0xBE3B44): the
 **	client's CRT table lists this object's initialisers 0x4A4CE0 (DeltaUnknownGlobal 0xBE3A78) and 0x4A4D10

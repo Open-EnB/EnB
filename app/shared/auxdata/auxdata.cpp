@@ -116,9 +116,9 @@ LinearBuffer *UnknownSendRootClass::Encode_Changes(unsigned int time)
 // 0x4B0860: in another object (0x4AF.../0x4B0..., not attributed either); here until it has a file
 void DeltaVisitorClass::Visit_Children(DeltaContainer *delta)
 {
-	int count = delta->Children.size();
+	int count = delta->Items.size();	// NAME 2 builder
 	for (int i = 0; i < count; i++) {
-		delta->Children[i]->Accept(*this);
+		delta->Items[i]->Accept(*this);
 	}
 }
 

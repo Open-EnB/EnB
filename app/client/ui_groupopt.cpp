@@ -27,7 +27,7 @@
 
 
 
-static inline bool Is_Checked(const CheckBoxGadgetClass *button) { return(button->Checked); }	// NAME 3 agree qwen+sonnet; was Unknown_Group_Checked: neutral (D10)
+
 static const char *Unknown_B7FD34[] = { "exit", "looking", "find", "leave", "disband", NULL };	// NAME 1: neutral (D10)
 static const char *Unknown_B7FD4C[] = { NULL, "LOOKING_opt00", "FIND_opt00", "LEAVE_opt00", "DISBAND_opt00", NULL };	// NAME 1: neutral (D10)
 static const char *Unknown_B7FD64[] = { "EXIT", "LOOK_FOR_GROUP", "AVAILABLE_RECRUITS", "LEAVE_GROUP", "DISBAND_GROUP", NULL };	// NAME 1: neutral (D10)
@@ -185,15 +185,15 @@ void UIGroupOptClass::Unknown_60()
 {
 	SpaceClientClass *sclient = Client->As_Space_Client();
 	FAIL_IF(!sclient) return;
-	AuxDataName name("GroupInfo"); DeltaGroupContainer *group = (DeltaGroupContainer *)Unknown_Find_Changed_Field_By_Name<DeltaContainer>((DeltaContainer *)sclient->AuxData, name);	// NAME 2 builder [name 2, group 2]: the aux-data name GroupInfo and its field
+	const DeltaGroupContainer *group = Find_Changed<DeltaGroupContainer>((AuxDataClass *)sclient->AuxData, "GroupInfo");	// NAME 2 builder: the GroupInfo field when it changed
 	if (group) {
 		Update_Button_States();
 		Update_From_Group_Info();
 	}
 	ClientObjectClass *avatar = sclient->Get_Avatar();
-	if (avatar && LastAvatarID != avatar->GameID) {
+	if (avatar && LastAvatarID != avatar->Get_Game_ID()) {
 		GroupFindWindow->Deactivate();
-		LastAvatarID = avatar->GameID;
+		LastAvatarID = avatar->Get_Game_ID();
 	}
 	if (!GroupFindWindow->Is_Active()) {
 		((RenderObjGadgetClass *)Buttons[2])->Unknown34->Change_Text(Find_Button_Texts[0], 0);
@@ -205,7 +205,7 @@ void UIGroupOptClass::Unknown_60()
 // 0x59B380
 bool UIGroupOptClass::Process_Input(int key)
 {
-	int game_id; switch (key) {	// NAME 1 [game_id]: neutral (D10)
+	switch (key) {
 		case 1:
 			SoundLibrary::Play_2D_Sound("Roll_Select02b.wav", 2);
 			Deactivate();
@@ -214,7 +214,7 @@ bool UIGroupOptClass::Process_Input(int key)
 		case 2:
 			SoundLibrary::Play_2D_Sound("Roll_Select02b.wav", 2);
 			Unknown0A0 = !Unknown0A0;
-			Client->Send_Packet(&OptionPacketClass(game_id = Client->AvatarID, 0, Unknown0A0));
+			Client->Send_Packet(&OptionPacketClass(Client->Get_Avatar_ID(), 0, Unknown0A0));
 			((RenderObjGadgetClass *)Buttons[1])->Unknown34->Change_Text(Looking_Button_Texts[Unknown0A0], 0);
 			if (Unknown0A0) {
 				GadgetClass::Set_Tooltip(Buttons[1], "UI_FIND_LEAVE", "STOP_LOOKING");
@@ -243,16 +243,16 @@ bool UIGroupOptClass::Process_Input(int key)
 			return(true);
 		case 7:
 			SoundLibrary::Play_2D_Sound("fontclick.wav", 2);
-			Client->Send_Packet(&OptionPacketClass(game_id = Client->AvatarID, 1, Is_Checked(CheckButtons[0])));
+			Client->Send_Packet(&OptionPacketClass(Client->Get_Avatar_ID(), 1, CheckButtons[0]->Is_Checked()));
 			return(true);
 		case 8:
 			SoundLibrary::Play_2D_Sound("fontclick.wav", 2);
-			Client->Send_Packet(&OptionPacketClass(game_id = Client->AvatarID, 3, Is_Checked(CheckButtons[1])));
+			Client->Send_Packet(&OptionPacketClass(Client->Get_Avatar_ID(), 3, CheckButtons[1]->Is_Checked()));
 			return(true);
 		case 9: {
 			SoundLibrary::Play_2D_Sound("fontclick.wav", 2);
-			bool checked = Is_Checked(CheckButtons[2]);
-			Client->Send_Packet(&OptionPacketClass(game_id = Client->AvatarID, 4, checked));
+			bool checked = CheckButtons[2]->Is_Checked();	// NAME 2 builder: the box's state
+			Client->Send_Packet(&OptionPacketClass(Client->Get_Avatar_ID(), 4, checked));
 			if (checked) {
 				CheckButtons[3]->Set_Checked(false);
 			}
@@ -260,8 +260,8 @@ bool UIGroupOptClass::Process_Input(int key)
 		}
 		case 10: {
 			SoundLibrary::Play_2D_Sound("fontclick.wav", 2);
-			bool checked = Is_Checked(CheckButtons[3]);
-			Client->Send_Packet(&OptionPacketClass(game_id = Client->AvatarID, 5, checked));
+			bool checked = CheckButtons[3]->Is_Checked();	// NAME 2 builder: the box's state
+			Client->Send_Packet(&OptionPacketClass(Client->Get_Avatar_ID(), 5, checked));
 			if (checked) {
 				CheckButtons[2]->Set_Checked(false);
 			}
@@ -405,21 +405,21 @@ bool UIGroupOptClass::Unknown_59BC00()
 }
 
 
-#pragma inline_depth(2)	// read at the file end, so for every function here: depth 2 keeps the ctor / dtor's RefCountPtr -> Release_Ref inline and puts rtti.h's Cast 0x598D80 (depth 3 through auxdata.h's set-field find) out of line in 0x59BC40 as the client (a code-generation lever, D130; inline_depth(1) lost the ctor / dtor)
+
 // 0x59BC40
 void UIGroupOptClass::Update_From_Group_Info()
 {
 	SpaceClientClass *sclient = Client->As_Space_Client();
 	FAIL_IF(!sclient) return;
 	FAIL_IF(!sclient->AuxData) return;
-	AuxDataName name("GroupInfo"); DeltaGroupContainer *group = (DeltaGroupContainer *)Unknown_Find_Set_Field<DeltaContainer>((DeltaContainer *)sclient->AuxData, name);	// NAME 2 builder [name 2, group 2]: the aux-data name GroupInfo and its field, when set
+	const DeltaGroupContainer *group = Find_Valid<DeltaGroupContainer>((AuxDataClass *)sclient->AuxData, "GroupInfo");	// NAME 2 builder: the GroupInfo field when set
 	if (group) {
-		Unknown0A0 = group->LookingForGroup.Value;
+		Unknown0A0 = group->LookingForGroup.Get_Value();
 		((RenderObjGadgetClass *)Buttons[1])->Unknown34->Change_Text(Looking_Button_Texts[Unknown0A0], 0);
-		CheckButtons[0]->Set_Checked(group->AllowGroupInvite.Value);
-		CheckButtons[1]->Set_Checked(group->ForceAutoSplit.Value);
-		CheckButtons[2]->Set_Checked(group->RestrictedLootingRights.Value);
-		CheckButtons[3]->Set_Checked(group->AutoReleaseLootingRestrictions.Value);
+		CheckButtons[0]->Set_Checked(group->AllowGroupInvite.Get_Value());
+		CheckButtons[1]->Set_Checked(group->ForceAutoSplit.Get_Value());
+		CheckButtons[2]->Set_Checked(group->RestrictedLootingRights.Get_Value());
+		CheckButtons[3]->Set_Checked(group->AutoReleaseLootingRestrictions.Get_Value());
 	}
 }
 
@@ -433,5 +433,5 @@ void UIGroupOptClass::Update_From_Group_Info()
 ** client's data shows (0xB7FD34-0xB7FDC0).
 */
 
-// 0x59B380 is exact: assign the avatar ID at existing OptionPacket arguments and read checkbox state
-// through an inline getter. ActionPacket expressions, callback order and packet temporary lifetimes stay intact.
+// 0x59B380 is exact: the option packets take the avatar's id through ClientClass::Get_Avatar_ID() and the check boxes'
+// state through CheckBoxGadgetClass::Is_Checked(); the action packets read Client->AvatarID directly, as before.

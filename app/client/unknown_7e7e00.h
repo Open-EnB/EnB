@@ -29,7 +29,7 @@ public:
 	virtual bool Unknown_2C(KernelEventClass *event, float x, float y, unsigned int mask);	// +0x2C 0x7E7FC0  // NAME 1 [event, x, y, mask]: the base's
 	void Set_Checked(bool checked);						// 0x7E8030 (Checked set, then 0x7E8050)  // NAME 3 agree qwen+sonnet [checked 3 agree]; was Unknown_7E8030: neutral
 	void Update_Texture();								// 0x7E8050 (the model's texture: 'if_check_on.tga' or 'if_check_off.tga')	// NAME 3 agree qwen+sonnet; was Unknown_7E8050
-
+	bool Is_Checked() const { return(Checked); }		// (inline: ui_groupopt.cpp's 0x59B380 reads the box through it)  // NAME 2 builder: what it tells
 	bool Checked;										// +0x64  // NAME 2: what 0x7E8030 sets
 };
 

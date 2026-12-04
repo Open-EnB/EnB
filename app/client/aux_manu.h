@@ -100,8 +100,8 @@ public:
 	DeltaItemArrayClass<DeltaItemContainer> ManufactureTarget;	// +0x348  // NAME 5 string: the aux tree's field name
 	DeltaItemArrayClass<DeltaItemContainer> ManufactureComponents;	// +0x3E4  // NAME 5 string: the aux tree's field name
 	DeltaItemArrayClass<DeltaItemContainer> ManufactureOverride;	// +0x480  // NAME 5 string: the aux tree's field name
-	DeltaTemplate<MoneyType> NegotiatedCost;	// +0x520  // NAME 5 string: the aux tree's field name
-	DeltaTemplate<MoneyType> BaseCost;	// +0x5B0  // NAME 5 string: the aux tree's field name
+	DeltaMoney NegotiatedCost;	// +0x520  // NAME 5 string: the aux tree's field name
+	DeltaMoney BaseCost;	// +0x5B0  // NAME 5 string: the aux tree's field name
 	DeltaItemArrayClass<DeltaPrimaryCategoryClass> PrimaryCategories;	// +0x640  // NAME 5 string: the aux tree's field name
 	DeltaItemArrayClass<KnownFormulaData> KnownFormula;	// +0x6DC  // NAME 5 string: the aux tree's field name
 	DeltaItemArrayClass<KnownFormulaData> PreviousAttempts;	// +0x778  // NAME 5 string: the aux tree's field name

@@ -1387,7 +1387,7 @@ void MainViewClass::Render_Sea_Tint(Vector3 &arg)
 
 
 
-template<class C> inline C *Unknown_Find_Field_Layer(DeltaContainer *root, const AuxDataName &name) { return(Unknown_Find_Field<C>(root, name)); }  // device (D302): inline-helper, holds 0x512400	// NAME 1 [root 2, name 2]: neutral (D10): 0x512400's set lookup layer (the client calls Unknown_Find_Field out of line there, the other four through Unknown_Find_Set_Field)
+
 
 
 
@@ -1405,7 +1405,7 @@ void MainViewClass::Set_Camera(CameraClass *camera)
 }
 
 
-// 0x512400 (exact: the names in blocks give the client's slots, set and threat sharing esp+0x48; the set through one inline layer over Unknown_Find_Field, out of line with no ChangeState != 0 test as the client; Find_Object through the client local and the no-target scanner through a local (the client's registers); nine dead ChatPanel.Peek() at the end spend the budget as the client, D272)
+// 0x512400 (exact: every lookup one call through auxdata.h's finds with the field's name as a literal; the TargetGameID changed test through its changed find, as the client's [+0x70] above 1; Find_Object through the client local; the found fields read through DeltaTemplate's Get_Value(); both tails through 0x513630 inlined, its scanner through a local (the client's register at the no-target tail))
 void MainViewClass::Unknown_512400()
 {
 	if (!Cpit || !Cpit->Scan) return;
@@ -1415,26 +1415,26 @@ void MainViewClass::Unknown_512400()
 	if (!client) return;
 	ClientObjectClass *avatar = client->Get_Avatar();
 	if (!avatar || !avatar->AuxData) return;
-	AuxDataName target_name("TargetGameID");
-	DeltaTemplate<int> *target = Unknown_Find_Set_Field<DeltaTemplate<int> >((DeltaContainer *)avatar->AuxData, target_name);  // NAME 2 builder
+
+	const DeltaTemplate<int> *target = Find_Valid<DeltaTemplate<int> >(avatar->AuxData, "TargetGameID");  // NAME 2 builder
 	if (!target) return;
-	{AuxDataName set_name("TargetGameID");
-	DeltaTemplate<int> *set = Unknown_Find_Field_Layer<DeltaTemplate<int> >((DeltaContainer *)avatar->AuxData, set_name);  // NAME 2 builder
-	if (set && set->Is_Changed() && Client) {
+
+	const DeltaTemplate<int> *set = Find_Changed<DeltaTemplate<int> >(avatar->AuxData, "TargetGameID");  // NAME 2 builder: the changed TargetGameID field (a local: the client keeps its slot, frame 0x108)
+	if (set && Client) {
 		TargetSelectClass *targeting = Client->Targeting;
 		if (targeting) {
 			targeting->Unknown10 = false;
 		} else {
 			G_ASSERT(targeting);
 		}
-	}}
-	if (current_id == (unsigned)target->Value) return;
-	DeltaString *threat_data_assessment; {AuxDataName threat_name("TargetThreat");
-	threat_data_assessment = Unknown_Find_Set_Field<DeltaString>((DeltaContainer *)avatar->AuxData, threat_name);}
-	DeltaString *threat_data_sound; {AuxDataName sound_name("TargetThreatSound");
-	threat_data_sound = Unknown_Find_Set_Field<DeltaString>((DeltaContainer *)avatar->AuxData, sound_name);}
-	DeltaTemplate<int> *threat_mob_level; {AuxDataName level_name("TargetThreatLevel");  // NAME 2 builder [threat_mob_level, level_name]
-	threat_mob_level = Unknown_Find_Set_Field<DeltaTemplate<int> >((DeltaContainer *)avatar->AuxData, level_name);}
+	}
+	if (current_id == (unsigned)target->Get_Value()) return;
+	const DeltaString *threat_data_assessment = Find_Valid<DeltaString>(avatar->AuxData, "TargetThreat");	// NAME 2 builder
+	const DeltaString *threat_data_sound = Find_Valid<DeltaString>(avatar->AuxData, "TargetThreatSound");	// NAME 2 builder
+	const DeltaTemplate<int> *threat_mob_level = Find_Valid<DeltaTemplate<int> >(avatar->AuxData, "TargetThreatLevel");	// NAME 2 builder
+
+
+
 
 
 
@@ -1449,12 +1449,12 @@ void MainViewClass::Unknown_512400()
 	int level = -1;
 	if (threat_data_assessment) assessment = threat_data_assessment->Get();
 	if (threat_data_sound) sound = threat_data_sound->Get();
-	if (threat_mob_level) level = threat_mob_level->Value;
-	ClientObjectClass *co = client->Find_Object(target->Value);
+	if (threat_mob_level) level = threat_mob_level->Get_Value();
+	ClientObjectClass *co = client->Find_Object(target->Get_Value());	// NAME 2 builder: the targeted object
 	if (!co) {
 		client->ChatPanel->Unknown_563910(0, false);
-		if (Radar) Radar->Set_Target(NULL);
-		if (Cpit) { ScannerInterface *scan = Cpit->Scan; scan->Unknown_60E540(NULL, assessment, sound, -1); }
+		Unknown_513630(NULL, assessment, sound, -1);
+
 		return;
 	}
 	if (co != Get_Target_Object() && client->ChatPanel.Peek()) {
@@ -1464,8 +1464,8 @@ void MainViewClass::Unknown_512400()
 			client->ChatPanel->Unknown_563910(0, false);
 		}
 	}
-	if (Radar) Radar->Set_Target(co);
-	if (Cpit) Cpit->Scan->Unknown_60E540(co, assessment, sound, level); client->ChatPanel.Peek(); client->ChatPanel.Peek(); client->ChatPanel.Peek(); client->ChatPanel.Peek(); client->ChatPanel.Peek(); client->ChatPanel.Peek(); client->ChatPanel.Peek(); client->ChatPanel.Peek(); client->ChatPanel.Peek();
+	Unknown_513630(co, assessment, sound, level);
+	// (both tails are 0x513630, the radar's and the scanner's target, inlined: the two calls after the finds' sites that put them out of line, as the client's)
 }
 
 
@@ -1911,8 +1911,8 @@ void MainViewClass::Unknown_513540(int base_asset)
 			base_asset = 1141;
 		}
 	}
-	float hsv[3] = { 0.0f, 0.0f, 0.0f };
-	RenderObjClass *model = ClientObjectClass::Unknown_6F5140(base_asset, Client, 1.0f, hsv);
+
+	RenderObjClass *model = ClientObjectClass::Unknown_6F5140(base_asset, Client, 1.0f, Vector3(0.0f, 0.0f, 0.0f));	// NAME 2 builder [model 2]: the backdrop's model
 	BackInterface->Unknown_88(model);
 	model->Release_Ref();
 }
@@ -1922,7 +1922,7 @@ void MainViewClass::Unknown_513600(RenderObjClass *skybox) { BackInterface->Unkn
 void MainViewClass::Unknown_513630(ClientObjectClass *target, const std::string &assessment, const std::string &sound, int level)
 {
 	if (Radar) Radar->Set_Target(target);
-	if (Cpit) Cpit->Scan->Unknown_60E540(target, assessment, sound, level);
+	if (Cpit) { ScannerInterface *scan = Cpit->Scan; scan->Unknown_60E540(target, assessment, sound, level); }	// NAME 2 builder: the cockpit's scanner (a local: the client's register at 0x512400's no-object tail)
 }
 
 ScannerInterface *MainViewClass::Unknown_5136A0()
@@ -1979,7 +1979,7 @@ void MainViewClass::Unknown_5137F0(unsigned sector)
 	SpaceClientClass *sclient = Client->As_Space_Client();	// NAME 2 builder: the space client (As_Space_Client)
 
 	FAIL_IF(!sclient) {return;}
-	bool flag = sclient->Unknown1320; Land = LandClass::Create_Land(filename, flag);	// the flag through a local, as the client (one line: the FAIL_IFs)
+	Land = LandClass::Create_Land(filename, sclient->Get_Unknown1320());	// (the flag through SpaceClientClass's inline accessor: its result takes the frame slot the client has, 0x9C)
 	FAIL_IF(NULL==Land) {return;}
 	Scene->Add_Render_Object(Land);
 	INIClass ini(filename);

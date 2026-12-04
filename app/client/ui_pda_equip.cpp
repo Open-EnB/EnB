@@ -36,7 +36,7 @@ static Vector2i Unknown_BE5D28(0x100, 0x100);	// 0xBE5D28 (0x5D10A0), as starmap
 
 
 
-// (the set-field find by an AuxDataName: auxdata.h's Unknown_Find_Set_Field; BD3, was this file's copy Unknown_Find_Valid)
+// (the set-field find by an AuxDataName: auxdata.h's Find_Valid; BD3, was this file's copy Unknown_Find_Valid)
 #include "..\shared\auxdata\delta_numbering.h"	// 0x5D32D0 numbers the int field's and the slot array's globals
 // @0x5D10C0
 UIPdaEquipClass::UIPdaEquipClass(SpaceClientClass *client) :
@@ -355,15 +355,15 @@ void UIPdaEquipClass::Unknown_B0()
 
 	ClientObjectClass *ship = Client->Get_Ship();	// NAME 2 builder
 	if (!ship) return;
-	DeltaContainer *aux = (DeltaContainer *)ship->AuxData;
+	AuxDataClass *aux = ship->AuxData;	// NAME 2 builder
 	if (!aux) return;
-	AuxDataName weapons_name("Inventory.FutureWeapons");
-	DeltaTemplate<int> *future_weapons = Unknown_Find_Set_Field<DeltaTemplate<int> >(aux, weapons_name);	// NAME 2 builder
+
+	const DeltaTemplate<int> *future_weapons = Find_Valid<DeltaTemplate<int> >(aux, "Inventory.FutureWeapons");	// NAME 2 builder
 
 	FAIL_IF(!future_weapons) return;
 	int future_weapon_count = future_weapons->Value;
-	AuxDataName devices_name("Inventory.FutureDevices");
-	DeltaTemplate<int> *future_devices = Unknown_Find_Set_Field<DeltaTemplate<int> >(aux, devices_name);	// NAME 2 builder
+
+	const DeltaTemplate<int> *future_devices = Find_Valid<DeltaTemplate<int> >(aux, "Inventory.FutureDevices");	// NAME 2 builder
 	FAIL_IF(!future_devices) return;
 	int future_device_count = future_devices->Value;
 
@@ -451,14 +451,13 @@ void UIPdaEquipClass::Load_Mounts()
 	FAIL_IF(!Get_Client()) return;
 	ClientObjectClass *ship = Client->Get_Ship();	// NAME 2 builder
 	if (!ship || !ship->RenderObject) return;
-	DeltaContainer *aux = (DeltaContainer *)ship->AuxData;
+	AuxDataClass *aux = ship->AuxData;	// NAME 2 builder
 	if (!aux) return;
-	AuxDataName mounts_name("Inventory.Mounts");
-	DeltaArray<InvSlotStruct> *mounts = Unknown_Find_Set_Field<DeltaArray<InvSlotStruct> >(aux, mounts_name);	// NAME 2 builder
+	const DeltaArray<InvSlotStruct> *mounts = Find_Valid<DeltaArray<InvSlotStruct> >(aux, "Inventory.Mounts");	// NAME 2 builder
 	if (!mounts) return;
-	int count = mounts->Children.size();
+	int count = mounts->Items.size();	// NAME 2 builder
 	for (int i = 0; i < count; i++) {
-		InvSlotStruct &value = mounts->Get_Value(i);
+		const InvSlotStruct &value = mounts->Get_Value(i);	// NAME 2 builder
 		UnknownMountSlotStruct *mount = new UnknownMountSlotStruct;
 		mount->Type = value.I00;
 		mount->Unknown04 = value.I08;

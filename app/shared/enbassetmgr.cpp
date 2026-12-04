@@ -145,19 +145,19 @@ RenderObjClass *ENBAssetManager::Create_Render_Obj(const char *name, float Scale
 	if (hsv_shift) {
 		switch (rendobj->Class_ID()) {
 			case RenderObjClass::CLASSID_MESH:
-				Recolor_Mesh(rendobj, (float *)&HSV_shift);
+				Recolor_Mesh(rendobj, HSV_shift);
 				break;
 			case RenderObjClass::CLASSID_HLOD:
-				Recolor_HLOD(rendobj, (float *)&HSV_shift);
+				Recolor_HLOD(rendobj, HSV_shift);
 				break;
 			case RenderObjClass::CLASSID_PARTICLEEMITTER:
-				Recolor_ParticleEmitter(rendobj, (float *)&HSV_shift);
+				Recolor_ParticleEmitter(rendobj, HSV_shift);
 				break;
 			case RenderObjClass::CLASSID_SPHERE:
-				Recolor_Sphere(rendobj, (float *)&HSV_shift);
+				Recolor_Sphere(rendobj, HSV_shift);
 				break;
 			case RenderObjClass::CLASSID_RING:
-				Recolor_Ring(rendobj, (float *)&HSV_shift);
+				Recolor_Ring(rendobj, HSV_shift);
 				break;
 		}
 	}
@@ -252,7 +252,7 @@ void ENBAssetManager::Make_Unique(RenderObjClass *robj, bool geometry, bool colo
 }
 
 // @0x48BF20
-void ENBAssetManager::Recolor_Vertex_Material(VertexMaterialClass *vmat, Vector3 &hsv_shift)	// NAME 5: EA hueshift enbassetmgr.h
+void ENBAssetManager::Recolor_Vertex_Material(VertexMaterialClass *vmat, const Vector3 &hsv_shift)
 {
 	Vector3 rgb;
 
@@ -274,7 +274,7 @@ void ENBAssetManager::Recolor_Vertex_Material(VertexMaterialClass *vmat, Vector3
 }
 
 // DX8Wrapper::Convert_Color_Clamp's inline assembly is the client's (dx8wrapper.h, D70)
-void ENBAssetManager::Recolor_Vertices(unsigned int *color, int count, Vector3 &hsv_shift)	// NAME 5: EA hueshift enbassetmgr.h
+void ENBAssetManager::Recolor_Vertices(unsigned int *color, int count, const Vector3 &hsv_shift)
 {
 	int i;
 	Vector4 rgba;
@@ -287,16 +287,16 @@ void ENBAssetManager::Recolor_Vertices(unsigned int *color, int count, Vector3 &
 }
 
 // @0x48B7B0
-TextureClass *ENBAssetManager::Recolor_Texture(const char *name, float *hsv, MipCountType mip)	// the named texture with an HSV shift: the cached copy, else the plain texture (loaded and hashed when new) recoloured
+TextureClass *ENBAssetManager::Recolor_Texture(const char *name, const Vector3 &hsv_shift, MipCountType mip)	// the named texture with an HSV shift: the cached copy, else the plain texture (loaded and hashed when new) recoloured
 {
 	WWPROFILE("ENBAssetManager::Get_Texture with HSV shift");
-	if ((WWMath::Fabs(hsv[0] - ident_HSV.X) > 1.0f) ||
-	    (WWMath::Fabs(hsv[1] - ident_HSV.Y) > 0.01f) ||
-	    (WWMath::Fabs(hsv[2] - ident_HSV.Z) > 0.01f)) {
+	if ((WWMath::Fabs(hsv_shift.X - ident_HSV.X) > 1.0f) ||
+	    (WWMath::Fabs(hsv_shift.Y - ident_HSV.Y) > 0.01f) ||
+	    (WWMath::Fabs(hsv_shift.Z - ident_HSV.Z) > 0.01f)) {
 		if ((name == NULL) || (strlen(name) == 0)) {
 			return(NULL);
 		}
-		TextureClass *newtex = Unknown_48CF90(name, hsv);
+		TextureClass *newtex = Find_Texture(name, hsv_shift);	// NAME 2 builder: the recoloured texture (EA's local name in W3DAssetManager.cpp)
 		if (newtex == NULL) {
 			char lower_case_name[256];
 			strcpy(lower_case_name, name);
@@ -306,7 +306,7 @@ TextureClass *ENBAssetManager::Recolor_Texture(const char *name, float *hsv, Mip
 				tex = W3DNEW TextureClass(lower_case_name, NULL, mip);
 				TextureHash.Insert(tex->Get_Texture_Name(), tex);
 			}
-			newtex = Recolor_Texture(tex, hsv);
+			newtex = Recolor_Texture_One_Time(tex, hsv_shift);
 			if (newtex == NULL) {
 				tex->Add_Ref();
 				newtex = tex;
@@ -318,13 +318,13 @@ TextureClass *ENBAssetManager::Recolor_Texture(const char *name, float *hsv, Mip
 }
 
 // @0x48CF90
-TextureClass *ENBAssetManager::Unknown_48CF90(const char *name, float *hsv)
+TextureClass *ENBAssetManager::Find_Texture(const char *name, const Vector3 &hsv_shift)
 {
 	char lower_case_name[256];
 	char newname[512];
 	strcpy(lower_case_name, name);
 	_strlwr(lower_case_name);
-	sprintf(newname, "#%s!H%gS%gV%g", lower_case_name, hsv[0], hsv[1], hsv[2]);
+	sprintf(newname, "#%s!H%gS%gV%g", lower_case_name, hsv_shift.X, hsv_shift.Y, hsv_shift.Z);
 	TextureClass *newtex = TextureHash.Get(newname);
 	if (newtex) newtex->Add_Ref();
 	return(newtex);
@@ -333,7 +333,7 @@ TextureClass *ENBAssetManager::Unknown_48CF90(const char *name, float *hsv)
 // @0x48CB40
 // The mip count is read from the public member MipLevelCount, not through Get_Mip_Level_Count: the client loads it
 // after pushing the format, as a plain member read is scheduled (the inline accessor's load is hoisted)
-TextureClass *ENBAssetManager::Recolor_Texture(TextureClass *texture, float *hsv)	// NAME 5: EA hueshift enbassetmgr.h
+TextureClass *ENBAssetManager::Recolor_Texture_One_Time(TextureClass *texture, const Vector3 &hsv_shift)
 {
 	WWPROFILE("Recolor_Texture()");
 	if (texture == NULL) return(NULL);
@@ -346,7 +346,7 @@ TextureClass *ENBAssetManager::Recolor_Texture(TextureClass *texture, float *hsv
 	char newname[512];
 	strcpy(lower_case_name, name);
 	_strlwr(lower_case_name);
-	sprintf(newname, "#%s!H%gS%gV%g", lower_case_name, hsv[0], hsv[1], hsv[2]);
+	sprintf(newname, "#%s!H%gS%gV%g", lower_case_name, hsv_shift.X, hsv_shift.Y, hsv_shift.Z);
 
 	// a new texture under the same file, shifted when it loads
 	TextureClass *newtex = W3DNEW TextureClass(name, NULL, texture->MipLevelCount,
@@ -356,7 +356,7 @@ TextureClass *ENBAssetManager::Recolor_Texture(TextureClass *texture, float *hsv
 	newtex->Set_Mip_Mapping(texture->Get_Mip_Mapping());
 	newtex->Set_U_Addr_Mode(texture->Get_U_Addr_Mode());
 	newtex->Set_V_Addr_Mode(texture->Get_V_Addr_Mode());
-	newtex->Set_HSV_Shift(*(Vector3 *)hsv);
+	newtex->Set_HSV_Shift(hsv_shift);
 
 	TextureHash.Insert(newname, newtex);
 	newtex->Add_Ref();
@@ -364,17 +364,17 @@ TextureClass *ENBAssetManager::Recolor_Texture(TextureClass *texture, float *hsv
 }
 
 // @0x48CAF0
-TextureClass *ENBAssetManager::Unknown_48CAF0(TextureClass *texture, float *hsv)	// the cached copy under the HSV name, else a new one (inlined into the Recolor_ helpers; the out-of-line copy is uncalled)
+TextureClass *ENBAssetManager::Recolor_Texture(TextureClass *texture, const Vector3 &hsv_shift)	// the cached copy under the HSV name, else a new one (inlined into the Recolor_ helpers; the out-of-line copy is uncalled)
 {
 	if (texture == NULL) return(NULL);
-	TextureClass *newtex = Unknown_48CF90(texture->Get_Texture_Name(), hsv);
+	TextureClass *newtex = Find_Texture(texture->Get_Texture_Name(), hsv_shift);	// NAME 2 builder: the recoloured texture (EA's local name in W3DAssetManager.cpp)
 	if (newtex) return(newtex);
-	return(Recolor_Texture(texture, hsv));
+	return(Recolor_Texture_One_Time(texture, hsv_shift));
 }
 // @0x48D1F0
-void ENBAssetManager::Recolor_Mesh(RenderObjClass *robj, float *hsv)	// NAME 5: EA hueshift enbassetmgr.h
+void ENBAssetManager::Recolor_Mesh(RenderObjClass *robj, const Vector3 &hsv_shift)
 {
-	Vector3 &hsv_shift = *(Vector3 *)hsv;
+
 	int i;
 
 	MeshClass *mesh = (MeshClass *)robj;
@@ -398,7 +398,7 @@ void ENBAssetManager::Recolor_Mesh(RenderObjClass *robj, float *hsv)	// NAME 5: 
 	for (i = 0; i < material->Texture_Count(); i++) {
 		oldtex = material->Peek_Texture(i);
 		if (oldtex) {
-			newtex = Unknown_48CAF0(oldtex, hsv);
+			newtex = Recolor_Texture(oldtex, hsv_shift);
 			if (newtex) {
 				model->Replace_Texture(oldtex, newtex);
 				material->Replace_Texture(i, newtex);
@@ -412,26 +412,26 @@ void ENBAssetManager::Recolor_Mesh(RenderObjClass *robj, float *hsv)	// NAME 5: 
 }
 
 // @0x48D710
-void ENBAssetManager::Recolor_HLOD(RenderObjClass *robj, float *hsv)	// NAME 5: EA hueshift enbassetmgr.h
+void ENBAssetManager::Recolor_HLOD(RenderObjClass *robj, const Vector3 &hsv_shift)
 {
 	int count = robj->Get_Num_Sub_Objects();
 	for (int i = 0; i < count; ++i) {
 		RenderObjClass *sub = robj->Get_Sub_Object(i);
 		switch (sub->Class_ID()) {
 			case RenderObjClass::CLASSID_MESH:
-				Recolor_Mesh(sub, hsv);
+				Recolor_Mesh(sub, hsv_shift);
 				break;
 			case RenderObjClass::CLASSID_HLOD:
-				Recolor_HLOD(sub, hsv);
+				Recolor_HLOD(sub, hsv_shift);
 				break;
 			case RenderObjClass::CLASSID_PARTICLEEMITTER:
-				Recolor_ParticleEmitter(sub, hsv);
+				Recolor_ParticleEmitter(sub, hsv_shift);
 				break;
 			case RenderObjClass::CLASSID_SPHERE:
-				Recolor_Sphere(sub, hsv);
+				Recolor_Sphere(sub, hsv_shift);
 				break;
 			case RenderObjClass::CLASSID_RING:
-				Recolor_Ring(sub, hsv);
+				Recolor_Ring(sub, hsv_shift);
 				break;
 		}
 		if (sub != NULL) {
@@ -441,17 +441,17 @@ void ENBAssetManager::Recolor_HLOD(RenderObjClass *robj, float *hsv)	// NAME 5: 
 }
 
 // @0x48D850
-void ENBAssetManager::Recolor_ParticleEmitter(RenderObjClass *robj, float *hsv)	// NAME 5: EA hueshift enbassetmgr.h
+void ENBAssetManager::Recolor_ParticleEmitter(RenderObjClass *robj, const Vector3 &hsv_shift)
 {
 	unsigned int i;
 	ParticleEmitterClass *emit = (ParticleEmitterClass *)robj;
 	ParticlePropertyStruct<Vector3> colors;
 
 	emit->Get_Color_Key_Frames(colors);
-	Recolor(colors.Start, *(const Vector3 *)hsv);
-	Recolor(colors.Rand, *(const Vector3 *)hsv);
+	Recolor(colors.Start, hsv_shift);
+	Recolor(colors.Rand, hsv_shift);
 	for (i = 0; i < colors.NumKeyFrames; i++) {
-		Recolor(colors.Values[i], *(const Vector3 *)hsv);
+		Recolor(colors.Values[i], hsv_shift);
 	}
 	emit->Reset_Colors(colors);
 
@@ -464,7 +464,7 @@ void ENBAssetManager::Recolor_ParticleEmitter(RenderObjClass *robj, float *hsv)	
 
 	TextureClass *tex = emit->Get_Texture();
 	if (tex != NULL) {
-		TextureClass *newtex = Unknown_48CAF0(tex, hsv);
+		TextureClass *newtex = Recolor_Texture(tex, hsv_shift);	// NAME 2 builder: the recoloured texture (EA's local name in W3DAssetManager.cpp)
 		if (newtex != NULL) {
 			emit->Set_Texture(newtex);
 			newtex->Release_Ref();
@@ -474,7 +474,7 @@ void ENBAssetManager::Recolor_ParticleEmitter(RenderObjClass *robj, float *hsv)	
 }
 
 // @0x48DD00
-void ENBAssetManager::Recolor_Sphere(RenderObjClass *robj, float *hsv)	// NAME 3 agree qwen+sonnet: EA hueshift style for CLASSID_SPHERE
+void ENBAssetManager::Recolor_Sphere(RenderObjClass *robj, const Vector3 &hsv_shift)
 {
 	SphereRenderObjClass *sphere = (SphereRenderObjClass *)robj;
 	SphereColorChannelClass &channel = sphere->Get_Color_Channel();
@@ -483,17 +483,17 @@ void ENBAssetManager::Recolor_Sphere(RenderObjClass *robj, float *hsv)	// NAME 3
 		for (int i = 0; i < count; ++i) {
 			SphereColorChannelClass::KeyClass key = channel.Get_Key(i);
 			Vector3 color = key.Get_Value();
-			Recolor(color, *(const Vector3 *)hsv);
+			Recolor(color, hsv_shift);
 			channel.Set_Key_Value(i, color);
 		}
 	} else {
 		Vector3 color = sphere->Get_Color();
-		Recolor(color, *(const Vector3 *)hsv);
+		Recolor(color, hsv_shift);
 		sphere->Set_Color(color);
 	}
 	TextureClass *tex = sphere->Peek_Texture();
 	if (tex != NULL) {
-		TextureClass *newtex = Unknown_48CAF0(tex, hsv);
+		TextureClass *newtex = Recolor_Texture(tex, hsv_shift);	// NAME 2 builder: the recoloured texture (EA's local name in W3DAssetManager.cpp)
 		if (newtex != NULL) {
 			sphere->Set_Texture(newtex);
 			newtex->Release_Ref();
@@ -502,7 +502,7 @@ void ENBAssetManager::Recolor_Sphere(RenderObjClass *robj, float *hsv)	// NAME 3
 }
 
 // @0x48E0F0
-void ENBAssetManager::Recolor_Ring(RenderObjClass *robj, float *hsv)	// NAME 3 agree qwen+sonnet: EA hueshift style for CLASSID_RING
+void ENBAssetManager::Recolor_Ring(RenderObjClass *robj, const Vector3 &hsv_shift)
 {
 	RingRenderObjClass *ring = (RingRenderObjClass *)robj;
 	RingColorChannelClass &channel = ring->Get_Color_Channel();
@@ -511,17 +511,17 @@ void ENBAssetManager::Recolor_Ring(RenderObjClass *robj, float *hsv)	// NAME 3 a
 		for (int i = 0; i < count; ++i) {
 			RingColorChannelClass::KeyClass key = channel.Get_Key(i);
 			Vector3 color = key.Get_Value();
-			Recolor(color, *(const Vector3 *)hsv);
+			Recolor(color, hsv_shift);
 			channel.Set_Key_Value(i, color);
 		}
 	} else {
 		Vector3 color = ring->Get_Color();
-		Recolor(color, *(const Vector3 *)hsv);
+		Recolor(color, hsv_shift);
 		ring->Set_Color(color);
 	}
 	TextureClass *tex = ring->Peek_Texture();
 	if (tex != NULL) {
-		TextureClass *newtex = Unknown_48CAF0(tex, hsv);
+		TextureClass *newtex = Recolor_Texture(tex, hsv_shift);	// NAME 2 builder: the recoloured texture (EA's local name in W3DAssetManager.cpp)
 		if (newtex != NULL) {
 			ring->Set_Texture(newtex);
 			newtex->Release_Ref();
@@ -530,18 +530,18 @@ void ENBAssetManager::Recolor_Ring(RenderObjClass *robj, float *hsv)	// NAME 3 a
 }
 
 // @0x48E4E0
-void ENBAssetManager::Recolor_Asset(RenderObjClass *robj, float *hsv)	// NAME 5: EA hueshift enbassetmgr.h
+void ENBAssetManager::Recolor_Asset(RenderObjClass *robj, const Vector3 &hsv_shift)
 {
 	switch (robj->Class_ID()) {
 		case RenderObjClass::CLASSID_MESH:
-			Recolor_Mesh(robj, hsv);
+			Recolor_Mesh(robj, hsv_shift);
 			break;
 		case RenderObjClass::CLASSID_HLOD:
 		{
 			int count = robj->Get_Num_Sub_Objects();
 			for (int i = 0; i < count; ++i) {
 				RenderObjClass *sub = robj->Get_Sub_Object(i);
-				Recolor_Asset(sub, hsv);
+				Recolor_Asset(sub, hsv_shift);
 				if (sub != NULL) {
 					sub->Release_Ref();
 				}
@@ -549,13 +549,13 @@ void ENBAssetManager::Recolor_Asset(RenderObjClass *robj, float *hsv)	// NAME 5:
 			break;
 		}
 		case RenderObjClass::CLASSID_PARTICLEEMITTER:
-			Recolor_ParticleEmitter(robj, hsv);
+			Recolor_ParticleEmitter(robj, hsv_shift);
 			break;
 		case RenderObjClass::CLASSID_SPHERE:
-			Recolor_Sphere(robj, hsv);
+			Recolor_Sphere(robj, hsv_shift);
 			break;
 		case RenderObjClass::CLASSID_RING:
-			Recolor_Ring(robj, hsv);
+			Recolor_Ring(robj, hsv_shift);
 			break;
 	}
 }

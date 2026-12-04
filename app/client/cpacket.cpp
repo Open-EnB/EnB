@@ -218,7 +218,7 @@ bool CreatePacketClass::Process_Packet(void *instance)
 
 	RenderObjClass *robj;
 	if (Type != 8) {
-		robj = ClientObjectClass::Unknown_6F5140(BaseAsset, sclient, Scale, &HSV.X);
+		robj = ClientObjectClass::Unknown_6F5140(BaseAsset, sclient, Scale, HSV);
 	} else {
 		robj = new LightClass(LightClass::POINT);
 	}
@@ -905,7 +905,7 @@ bool AuxDataPacketClass::Process_Packet(void *instance)
 	}
 	ClientObjectClass *object = sclient->Find_Object(GameID);
 	if (object) {
-		((DeltaContainer *)object->AuxData)->Decode(LinearBuffer(Data, Size, 0x400, false), DurationClass(sclient->ServerTimeOffset));
+		object->AuxData->Decode(LinearBuffer(Data, Size, 0x400, false), DurationClass(sclient->ServerTimeOffset));
 	}
 	return(true);
 }
@@ -1246,7 +1246,7 @@ bool ChangeBaseAssetPacketClass::Process_Packet(void *instance)
 	SpaceClientClass *sclient = (SpaceClientClass *)instance;
 	ClientObjectClass *object = sclient->Find_Object(GameID);
 	if (object) {
-		RenderObjClass *robj = ClientObjectClass::Unknown_6F5140(BaseAsset, sclient, Scale, &HSVShift.X);
+		RenderObjClass *robj = ClientObjectClass::Unknown_6F5140(BaseAsset, sclient, Scale, HSVShift);	// NAME 1 neutral [robj 1]: a filler kept (the new model)
 		object->Set_Render_Object(robj, BaseAsset, Scale);
 		robj->Release_Ref();
 		if (object->Unknown_6F5A40() && sclient->Is_In_Space()) {

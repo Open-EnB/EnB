@@ -14,9 +14,9 @@ public:
 // @0x4B0680
 void DeltaQueueVisitorClass::Visit_Breadth_First(DeltaContainer *delta)
 {
-	int count = delta->Children.size();
+	int count = delta->Items.size();	// NAME 2 builder
 	for (int i = 0; i < count; i++) {
-		DeltaItem *child = delta->Children[i];  // NAME 2 builder [child]
+		DeltaItem *child = delta->Items[i];  // NAME 2 builder [child]
 		Queue.push(child);
 	}
 	while (!Queue.empty()) {

@@ -38,8 +38,8 @@ public:
 
 template<class T> DeltaItemArrayClass<T>::~DeltaItemArrayClass()
 {
-	for (unsigned int i = 0; i < Children.size(); i++) {
-		delete Children[i];
+	for (unsigned int i = 0; i < Items.size(); i++) {	// NAME 1 neutral: a filler name
+		delete Items[i];
 	}
 }
 

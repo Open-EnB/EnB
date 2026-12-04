@@ -6,7 +6,7 @@
 #include "..\..\shared\auxdata\auxdata.h"
 #include "..\..\shared\auxdata\delta_item_array.h"
 #include "..\..\shared\auth_product.h"
-// (the set-field find by an AuxDataName: auxdata.h's Unknown_Find_Set_Field; BD3, was this file's copy Unknown_Find_Valid)
+// (the set-field find by an AuxDataName: auxdata.h's Find_Valid; BD3, was this file's copy Unknown_Find_Valid)
 
 
 
@@ -88,16 +88,16 @@ std::vector<ClientItemPropertySpecialLineStruct> ClientItemPropertySpecialSkillR
 // D272: the three dead Skill.max_size() reads after the Find are not the client's: they spend the inline budget so Cast 0x52F990 is called out of line as in the client
 bool ClientItemPropertySpecialSkillRequirementClass::Is_Usable()
 {
-	DeltaContainer *aux_data = (DeltaContainer *)SpaceClient->AuxData;
+	AuxDataClass *aux_data = (AuxDataClass *)SpaceClient->AuxData;	// NAME 2 builder
 	FAIL_IF(!aux_data) return(false);
-	AuxDataName name("RPGInfo.Skills");
-	DeltaItemArrayClass<DeltaSkill> *skills_aux_data = Unknown_Find_Set_Field<DeltaItemArrayClass<DeltaSkill> >(aux_data, name); Skill.max_size(); Skill.max_size(); Skill.max_size();	// dead reads (D272)  // NAME 2 builder
+
+	const DeltaItemArrayClass<DeltaSkill> *skills_aux_data = Find_Valid<DeltaItemArrayClass<DeltaSkill> >(aux_data, "RPGInfo.Skills"); Skill.max_size(); Skill.max_size(); Skill.max_size();	// dead reads (D272)  // NAME 2 builder
 	FAIL_IF(!skills_aux_data) return(false);
 
 	int skill_index = SkillNamesDatabase::Find_Skill(Skill.c_str());
 	FAIL_IF(skill_index < 0) return(false);
 	FAIL_IF(skill_index >= (int)skills_aux_data->Get_Size()) return(false);
-	DeltaSkill *skill = (DeltaSkill *)skills_aux_data->Children[skill_index];
+	DeltaSkill *skill = (DeltaSkill *)skills_aux_data->Items[skill_index];	// NAME 2 builder
 	if (skill->Level.Value >= Level) return(true); return(false);
 }
 
@@ -111,5 +111,5 @@ bool ClientItemPropertySpecialSkillRequirementClass::Is_Usable()
 **	entry has Level or more; the client's FAIL_IF reads 'skill_index >= (int)skills_aux_data->Get_Size()',
 **	DeltaItemArrayClass's accessor in delta_item_array.h, D236), and what the compiler emits for them: Create_NEW 0x52F190, the vector's
 **	insert(iterator, const T &) 0x52F1F0 and its helpers 0x52F450-0x52F710, and
-**	UnknownRTTIClass<DeltaItemArrayClass<DeltaSkill> >::Cast 0x52F990.
+**	safe_cast<DeltaItemArrayClass<DeltaSkill> > 0x52F990.
 */

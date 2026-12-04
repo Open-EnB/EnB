@@ -180,10 +180,10 @@ void ScanVisitorClass::Visit(DeltaContainer *delta)
 	ChangeEntryClass *entry = Entry;
 	if (entry->Stamp != delta->ChangeState) {
 		Entry = Entry->FirstChild;
-		int count = delta->Children.size();
+		int count = delta->Items.size();	// NAME 2 builder
 		for (int i = 0; i < count; i++) {
 			if (Entry->Included) {
-				delta->Children[i]->Accept(*this);
+				delta->Items[i]->Accept(*this);
 				entry->Dirty = true;
 			}
 			Entry = Entry->Next;

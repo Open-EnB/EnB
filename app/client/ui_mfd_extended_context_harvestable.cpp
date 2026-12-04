@@ -11,7 +11,7 @@
 #include "..\shared\auxdata\delta_item_array.h"
 #include "ui_mfd_extended_context_harvestable.h"
 #include "..\shared\auth_product.h"
-// (the set-field find by an AuxDataName: auxdata.h's Unknown_Find_Set_Field; BD3, was this file's copy Unknown_Find_Valid)
+// (the set-field find by an AuxDataName: auxdata.h's Find_Valid; BD3, was this file's copy Unknown_Find_Valid)
 #include "skillnam.h"
 
 static const char *HarvestableName = "HarvestableResources";	// 0xB82294  // NAME 2: what it holds
@@ -57,22 +57,22 @@ RefCountPtr<UIMFDExtendedContextClass> Unknown_5BF790(ClientObjectClass *self, C
 	PlayerAuxDataClass *avatar_aux_data = player->AuxData;  // NAME 2 builder
 	FAIL_IF(0 == avatar_aux_data)
 		return(NULL);
-	{ AuxDataName name("RPGInfo.Skills"); DeltaItemArrayClass<DeltaSkill> *skills = Unknown_Find_Set_Field<DeltaItemArrayClass<DeltaSkill> >(avatar_aux_data, name);	// NAME 2 builder [name, skills]
+	const DeltaItemArrayClass<DeltaSkill> *skills = Find_Valid<DeltaItemArrayClass<DeltaSkill> >(avatar_aux_data, "RPGInfo.Skills");	// NAME 2 builder [skills]
 
 
 	FAIL_IF(0 == skills)
 		return(NULL);
-	DeltaSkill *skill = (DeltaSkill *)skills->Children[prospect_skill_index];
+	DeltaSkill *skill = (DeltaSkill *)skills->Items[prospect_skill_index];	// NAME 2 builder
 	if (skill->Level.Value == 0)
 		return(NULL);
-	}
+
 
 
 
 	FAIL_IF(0 == co->AuxData)
 		return(NULL);
-	DeltaItemArrayClass<DeltaItemContainer> *harvestable_aux_data;  // NAME 2 builder
-	{ AuxDataName name(HarvestableName); harvestable_aux_data = Unknown_Find_Field<DeltaItemArrayClass<DeltaItemContainer> >((DeltaContainer *)co->AuxData, name); }  // NAME 2 builder
+	const DeltaItemArrayClass<DeltaItemContainer> *harvestable_aux_data = Find<DeltaItemArrayClass<DeltaItemContainer> >(co->AuxData, HarvestableName);  // NAME 2 builder
+
 
 
 
@@ -92,7 +92,7 @@ UIMFDExtendedContextHarvestableClass::UIMFDExtendedContextHarvestableClass(Clien
 	Peek(co->Get_Client(), "HarvestableResources", false),
 	UnknownB4(false)
 {
-	Peek.Attach((DeltaContainer *)co->AuxData);
+	Peek.Attach(co->AuxData);
 	Create_Fonts();
 	Unknown_Clear(Slots);
 	unsigned int count = Peek.SlotCount;

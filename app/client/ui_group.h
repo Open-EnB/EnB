@@ -9,7 +9,7 @@
 
 class GadgetClass;			// gadget.cpp's
 class ButtonGadgetClass;	// gd_uimesh.h's (the formation buttons at +0xC0, the members' buttons; deleted through gadget.h's 0x65EED0)
-class GroupInterface;
+class GroupInterface; class DeltaGroupContainer;
 
 // (The interface base, Unknown5BB320Class, is in unknown_5bb250.h, which sclient.h includes: D137)
 class UIPowerClass;
@@ -123,7 +123,7 @@ public:
 	void Unknown_5981B0();								// 0x5981B0 (cpacket.cpp: CTA_RESPONSE 189's request type 14, when the player doesn't lead the group)
 	void Unknown_598200(bool on);						// 0x598200 (CTA_RESPONSE 189's type 15 passes true)  // NAME 3 agree qwen+sonnet [on]: what the handler passes
 	void Unknown_5982A0(int avatar_id);					// 0x5982A0 (CTA_RESPONSE 189's type 17)  // NAME 3 agree qwen+sonnet [avatar_id]: the packet's AvatarID
-
+	const DeltaGroupContainer *Get_Group_Info();						// (inline, ui_group.cpp: the space client's set GroupInfo field, 0x597E40's four lookups)  // NAME 2 builder: what it returns
 	RefCountPtr<UISymbolChatClass> SymbolChatUI;			// +0xAC (FAIL_IF '!SymbolChatUI'; 0x594040 makes it, 0xAC bytes, 0x64A480)  // NAME 2 builder: the FAIL_IF's
 	std::vector<GroupMemberInfoClass *> Members;			// +0xB0 (constructed with a count of 0)  // NAME 2 builder [Members]: the asserts'
 	ButtonGadgetClass *FormationButtons[9];							// +0xC0 the formation buttons (0x594040)	// NAME 3 agree qwen+sonnet; was Unknown0C0

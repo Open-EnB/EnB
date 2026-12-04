@@ -1553,8 +1553,8 @@ bool ScriptedMovieViewClass::Create_Skybox(ScriptedMovieLineClass *params)
 
 	G_ASSERT(ClientInterface);
 	ClientClass *client = Get_Client();
-	float hsv[3] = { 0.0f, 0.0f, 0.0f };
-	RenderObjClass *model = ClientObjectClass::Unknown_6F5140(skybox, client, 1.0f, hsv);
+
+	RenderObjClass *model = ClientObjectClass::Unknown_6F5140(skybox, client, 1.0f, Vector3(0.0f, 0.0f, 0.0f));	// NAME 2 builder [model 2]: the sky box's model
 	BackInterface->Unknown_88(model);
 	model->Release_Ref();
 	Unknown140->Unknown_760770(skybox, true);

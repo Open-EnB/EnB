@@ -35,7 +35,7 @@ public:
 	void Update_Attachment(unsigned int aux_data_index);			// 0x732880: the client's assert 'aux_data_index >= ...'  // NAME 3 agree qwen+sonnet: what it does
 
 	ClientObjectClass *Object;										// +0xA0: the constructor's client_object  // NAME 2: what it holds
-	DeltaLegoClass *AuxData;										// +0xA4: the object's 'Legos' (the client's asserts)
+	const DeltaLegoClass *AuxData;										// +0xA4: the object's 'Legos' (the client's asserts)  // NAME 5 assert: client_lego_root.cpp's `!AuxData->Is_Valid()` (0xB95268)
 	std::vector<LegoIdentifierClass> AttachmentIDs;					// +0xA8: one per attachment  // NAME 3 agree qwen+sonnet; was Identifiers: what it holds
 };
 

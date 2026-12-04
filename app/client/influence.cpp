@@ -122,7 +122,7 @@ void UnknownObjectInfluenceClass::Update_Sphere()
 }
 
 
-// NOT EXACT 0x7E87C0 (0.99, attempts.py 0x7E87C0): every slot matches (one i, one count, red / green / blue reused); left: the FogColorR pushes in sky_color (r61, 4 rows): VC6 schedules the last block in 80-instruction pieces; the Room fog colour's (float) casts are 3 of the 4 pre-schedule units the client has more (X1: one unreferenced label more makes it exact, a diagnostic, not the source)
+// NOT EXACT 0x7E87C0 (0.99, attempts.py 0x7E87C0): every slot matches (one i, one count, red / green / blue reused); left: the base's Sphere.Init call (r2, 2 rows: lea ecx after push edx where the client has it before; there since the sky box's hue shift is 0x6F5140's Vector3 temporary, the same schedule-unit count as r61: the float-array form had 4 rows in all) and the FogColorR pushes in sky_color (r61, 4 rows): VC6 schedules the last block in 80-instruction pieces; the Room fog colour's (float) casts are 3 of the 4 pre-schedule units the client has more (X1: one unreferenced label more makes it exact, a diagnostic, not the source)
 NebulaInfluenceClass::NebulaInfluenceClass(ClientClass *client, unsigned id, RenderObjClass *model) :
 	UnknownObjectInfluenceClass(client, id),
 	CurrentRoom(NULL),
@@ -280,8 +280,8 @@ NebulaInfluenceClass::NebulaInfluenceClass(ClientClass *client, unsigned id, Ren
 
 		G_ASSERT(0);
 	}
-	{ float hsv[3] = { 0.0f, 0.0f, 0.0f };
-	SkyBox = ClientObjectClass::Unknown_6F5140(0x137, client, 1.0f, hsv); }
+
+	SkyBox = ClientObjectClass::Unknown_6F5140(0x137, client, 1.0f, Vector3(0.0f, 0.0f, 0.0f));
 	INIClass ini;
 	ini.Load("nebula.ini");
 	int red = ini.Get_Int("Room", "FogColorR", 0);

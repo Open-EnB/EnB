@@ -3,7 +3,7 @@
 **	The Delta templates' per-class globals, numbered at start-up from DeltaTypeCounter (0xBE3B44):
 **	DeltaTemplate<T>, DeltaArray<T>, DeltaItemArrayClass<T> (float: 0xC416F0, float array: 0xC415DC,
 **	the item array: 0xC41624). Only the objects that include this header define (and number) them, as the
-**	client's do: mainview, ui_mount, cameraeffects ... look fields up through UnknownRTTIClass<T>::Cast, which
+**	client's do: mainview, ui_mount, cameraeffects ... look fields up through safe_cast<T>, which
 **	reads the global, yet their CRT entries number nothing (their guarded <string> initialisers 0x514F60,
 **	0x5C8750, 0x6E4720 hold no numbering), while skill_data 0x6A5210, ui_group 0x598D00 ... number the types
 **	their constructors build (workflow.md 3.4). The aux_<family>.h headers include it first.

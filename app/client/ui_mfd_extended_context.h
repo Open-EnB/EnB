@@ -34,7 +34,7 @@ RefCountPtr<UIMFDExtendedContextClass> Unknown_5BF790(ClientObjectClass *self, C
 class UIMFDExtendedContextWatchClass : public UIMFDExtendedContextClass	// NAME 3 agree qwen+sonnet: neutral (D10)
 {
 public:
-	UIMFDExtendedContextWatchClass(DeltaContainer *field, ClientObjectClass *self, ClientObjectClass *co, MFDInterface *owner) :
+	UIMFDExtendedContextWatchClass(const DeltaContainer *field, ClientObjectClass *self, ClientObjectClass *co, MFDInterface *owner) :	// NAME 2 builder [field 2, self 2, co 2, owner 2]
 		UIMFDExtendedContextClass(owner),
 		Self(self),
 		CO(co),
@@ -46,7 +46,7 @@ public:
 
 
 	// 0x5C0B70
-	static RefCountPtr<UIMFDExtendedContextWatchClass> Create(DeltaContainer *field, ClientObjectClass *self, ClientObjectClass *co, MFDInterface *owner);	// NAME 2 [field]: what it holds
+	static RefCountPtr<UIMFDExtendedContextWatchClass> Create(const DeltaContainer *field, ClientObjectClass *self, ClientObjectClass *co, MFDInterface *owner);	// NAME 2 builder [field 2, self 2, co 2, owner 2]: what it holds
 
 	virtual void Unknown_08();							// 0x5C0C80
 	virtual void Unknown_0C();							// 0x5C0CB0
@@ -55,12 +55,12 @@ public:
 
 	ClientObjectClass *Self;							// +0x0C  // NAME 1: neutral (D10)
 	ClientObjectClass *CO;								// +0x10  // NAME 2: what it holds
-	DeltaContainer *Field;							// +0x14  // NAME 2: what it holds
+	const DeltaContainer *Field;							// +0x14  // NAME 2: what it holds
 	RefCountPtr<UIMFDExtendedContextClass> ExtendedContext;	// +0x18  // NAME 5: the client's assert
 	bool Shown;											// +0x1C  // NAME 2: what it holds
 };
 
-inline RefCountPtr<UIMFDExtendedContextWatchClass> UIMFDExtendedContextWatchClass::Create(DeltaContainer *field, ClientObjectClass *self, ClientObjectClass *co, MFDInterface *owner)
+inline RefCountPtr<UIMFDExtendedContextWatchClass> UIMFDExtendedContextWatchClass::Create(const DeltaContainer *field, ClientObjectClass *self, ClientObjectClass *co, MFDInterface *owner)
 {
 	FAIL_IF(0 == co) {
 		return(NULL);

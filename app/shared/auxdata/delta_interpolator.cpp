@@ -26,7 +26,7 @@ float DeltaInterpolator::Get_Change() const
 	return ChangePerTick.Value;
 }
 
-float DeltaInterpolator::Update(const DurationClass &time)
+float DeltaInterpolator::Update(const DurationClass &time) const
 {
 	float change = ChangePerTick.Value;
 	DurationClass end;

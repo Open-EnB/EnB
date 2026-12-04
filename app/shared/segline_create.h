@@ -19,7 +19,6 @@ public:
 	~SegmentedLineCreatorClass();													// 0x498320
 	void Set_Line(const RefCountPtr<SegmentedLineClass> &line);		// 0x498350 (no caller)  // NAME 3 agree qwen+sonnet; was Unknown_498350: neutral (D10)
 	void Load_From_INI(INIClass *ini, const char *section, float scale, const Vector3 &hsv_shift);	// 0x4983A0  // NAME 3 agree qwen+sonnet [hsv_shift 1 neutral]; was Unknown_4983A0: EA's Recolor argument
-	void Load_From_INI(INIClass *ini, const char *section, float scale, float *hsv) { Load_From_INI(ini, section, scale, *(Vector3 *)hsv); }	// co.cpp's form	// NAME 3 agree qwen+sonnet; was Unknown_4983A0
 
 	bool operator!() const { return(!Line); }
 	RefCountPtr<SegmentedLineClass> Line;									// +0x00  // NAME 2 builder [Line]: the FAIL_IF '!Line'

@@ -261,7 +261,7 @@ static const char *UIAvatarCustRaces[3] = { "T", "J", "P" };	// 0xB7A46C: the mo
 
 
 
-// (the set-field find: auxdata.h's Unknown_Find_Set_Field through an AuxDataName temporary; BD3, was this file's char * copy Unknown_Find_Valid)
+// (the set-field find: auxdata.h's Find_Valid through an AuxDataName temporary; BD3, was this file's char * copy Unknown_Find_Valid)
 
 
 
@@ -1406,11 +1406,11 @@ void StarbaseAvatarCreationInterface::Unknown_550970(int value)
 	Unknown_551BF0();
 }
 
-// (each model through Peek_Render_Obj(): the argument gets its own register and the frame time's second global stays out of ebp; block 3 is the same if / else as blocks 1 and 2)
+// (each model through Peek_Render_Obj(): the argument gets its own register and the frame time's second global stays out of ebp; block 3 is the same if / else as blocks 1 and 2, reached through the header's Turn_Metal: one level down its two Rotate_Y sites stay out of line as the client's, matrix3d.h's copy 0x551270)
 // 0x550A10
 void StarbaseAvatarCreationInterface::Unknown_550A10()
 {
-	Unknown_Find_Field<DeltaTemplate<float> >(NULL, *(AuxDataName *)this); Unknown_Find_Field<DeltaTemplate<float> >(NULL, *(AuxDataName *)this);	// device (D302): dead-read x2 (finds), holds 0x550A10 (free under trybatch --file-check, lost under the full verify); dead finds (not the client's): they spend VC6's inline budget, so block 3's two Rotate_Y sites stay out of line as the client's (matrix3d.h's copy 0x551270). Exact with 1, 2 or 3 of them; six were needed while the models came as Unknown240[k]->RObj and the translation went through three operator [] stores (attempts.py show 0x550A10)
+
 	if (Unknown0B0 != 2) {
 		return;
 	}
@@ -1456,11 +1456,11 @@ void StarbaseAvatarCreationInterface::Unknown_550A10()
 	model = Unknown_497300(Unknown240[10]->Peek_Render_Obj());
 	if (model) {
 		Matrix3D tm = model->Get_Transform();
-		if (MetalIndex == 2) {
-			Unknown26C[2].Rotate_Y(fast);
-		} else {
-			Unknown26C[2].Rotate_Y(slow);
-		}
+		Turn_Metal(2, fast, slow);
+
+
+
+
 		int bone = InterfaceMesh->Peek_Object()->Get_Bone_Index(UIAvatarCustParts[39].Button);
 		InterfaceMesh->Peek_Object()->Capture_Bone(bone);
 		InterfaceMesh->Peek_Object()->Control_Bone(bone, Unknown26C[2]);
@@ -2235,12 +2235,12 @@ void StarbaseAvatarCreationInterface::Unknown_5513E0(const char *name)
 // 0x551520
 void StarbaseAvatarCreationInterface::Unknown_551520(bool any)
 {
-	DeltaContainer *aux = (DeltaContainer *)Client->As_Space_Client()->AuxData;
-	DeltaTemplate<MoneyType> *money;	// NAME 2 builder
+	AuxDataClass *aux = (AuxDataClass *)Client->As_Space_Client()->AuxData;	// NAME 2 builder
+	const DeltaMoney *money;	// NAME 2 builder
 	if (any) {
-		money = Unknown_Find_Set_Field<DeltaTemplate<MoneyType> >(aux, "Money");
+		money = Find_Valid<DeltaMoney>(aux, "Money");
 	} else {
-		money = Unknown_Find_Changed_Field_By_String<DeltaTemplate<MoneyType> >(aux, "Money");
+		money = Find_Changed<DeltaMoney>(aux, "Money");
 	}
 	if (money) {
 		Credits = money->Value;

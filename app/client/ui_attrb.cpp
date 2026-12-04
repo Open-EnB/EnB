@@ -98,16 +98,16 @@
 
 
 #include "..\common\chartemplate.h"
-template<class C> inline C *Unknown_If_Set(C *t) { if (t && t->Is_Valid()) return(t); return(NULL); }	// NAME 2 builder [t 2 builder]: t when it is set (+0x70), else NULL
-template<class C> inline C *Unknown_Find_Set(DeltaContainer *root, const char *name) { AuxDataName aux_name(name); return(Unknown_If_Set<C>(Unknown_Find_Field<C>(root, aux_name))); }	// device (D302): inline-helper, holds 0x547C20 0x547FD0	// NAME 2 builder [root 2 builder, name 2 builder, aux_name 2 builder]: the set field named name; the check one inline level below the find keeps the null merge unthreaded (0x547C20, 0x547FD0)
-template<class C> inline C *Unknown_Find_Set_Layer(DeltaContainer *root, const char *name) { return(Unknown_Find_Set<C>(root, name)); }	// NAME 1 neutral [root 2, name 2]: neutral (D10): one more inline layer over the set find (0x547FD0: its Cast goes out of line first, the changed find's stays inline as the client's)	// device (D302): inline-layer, holds 0x547FD0
-// auxdata.h's find, set (+0x70) or changed since (+0x70 above 1), else NULL
-template<class C> inline C *Unknown_Find_Valid(DeltaContainer *root, const char *name) { AuxDataName n(name); C *t = Unknown_Find_Field<C>(root, n); return((t && t->Is_Valid()) ? t : NULL); }	// device (D302): inline-helper, holds 0x5477C0	// NAME 1 neutral [n 1, t 1]: neutral (D10), as ui_avatar_cust.cpp's; the member's test as one conditional (the if form with Is_Valid loses 0x5477C0)
-template<class C> inline C *Unknown_Find_Changed(DeltaContainer *root, const char *name) { AuxDataName n(name); C *t = Unknown_Find_Field<C>(root, n); if (t && t->Is_Changed()) return(t); return(NULL); }	// NAME 1 neutral [n 1, t 1]: neutral (D10), as ui_avatar_cust.cpp's
-template<class C> inline C *Unknown_Find(DeltaContainer *root, const char *name, bool all) { return(all ? Unknown_Find_Valid<C>(root, name) : Unknown_Find_Changed<C>(root, name)); }	// NAME 1 neutral [all 3 agree]: neutral (D10)
-template<class C> inline C *Unknown_Find_ValidR(DeltaContainer *const &root, const char *name) { AuxDataName n(name); C *t = Unknown_Find_Field<C>(root, n); if (t && t->Is_Valid()) return(t); return(NULL); }	// device (D302): inline-helper, holds 0x547E40	// NAME 1 neutral [root 2, name 2, n 1, t 1]: neutral (D10): the root by reference: the root by reference (0x547E40 reads it again after the AuxDataName)
-template<class C> inline C *Unknown_Find_ChangedR(DeltaContainer *const &root, const char *name) { AuxDataName n(name); C *t = Unknown_Find_Field<C>(root, n); if (t && t->Is_Changed()) return(t); return(NULL); }	// device (D302): inline-helper, holds 0x547E40	// NAME 1 neutral [root 2, name 2, n 1, t 1]: neutral (D10): the root by reference: the root by reference (0x547E40 reads it again after the AuxDataName)
-template<class C> inline C *Unknown_FindR(DeltaContainer *const &root, const char *name, bool all) { return(all ? Unknown_Find_ValidR<C>(root, name) : Unknown_Find_ChangedR<C>(root, name)); }	// NAME 1 neutral [all 3 agree]: neutral (D10): the root by reference
+
+
+
+
+
+
+
+
+
+
 
 // @0x546A80
 AttributesPanelClass::AttributesPanelClass(SpaceClientClass *client, RefCountPtr<RenderObjClass> &mesh) :
@@ -253,7 +253,7 @@ void AttributesPanelClass::Unknown_547570()
 }
 
 // @0x547730
-int AttributesPanelClass::Set_Level_Text(DeltaTemplate<int> *field, const char *style)
+int AttributesPanelClass::Set_Level_Text(const DeltaTemplate<int> *field, const char *style)
 {
 	int value = field ? field->Value : -1;
 	char text[256];
@@ -266,65 +266,78 @@ int AttributesPanelClass::Set_Level_Text(DeltaTemplate<int> *field, const char *
 // @0x5477C0
 void AttributesPanelClass::Update_Levels(bool all)
 {
-	DeltaContainer *aux = (DeltaContainer *)Client->As_Space_Client()->AuxData;
+	AuxDataClass *aux = (AuxDataClass *)Get_Client()->As_Space_Client()->AuxData;	// NAME 2 builder: the space client's aux data root
 	bool changed = false;
-	DeltaTemplate<int> *field;  // NAME 2 builder
+	const DeltaTemplate<int> *field;  // NAME 2 builder
 	if (all) {
-		field = Unknown_Find_Valid<DeltaTemplate<int> >(aux, "RPGInfo.CombatLevel");
+		field = Find_Valid<DeltaTemplate<int> >(aux, "RPGInfo.CombatLevel");
 	} else {
-		field = Unknown_Find_Changed<DeltaTemplate<int> >(aux, "RPGInfo.CombatLevel");
+		field = Find_Changed<DeltaTemplate<int> >(aux, "RPGInfo.CombatLevel");
 	}
 	if (field || all) {
 		Set_Level_Text(field, "Combat_val");
 		changed = true;
 	}
 	if (all) {
-		field = Unknown_Find_Valid<DeltaTemplate<int> >(aux, "RPGInfo.TradeLevel");
+		field = Find_Valid<DeltaTemplate<int> >(aux, "RPGInfo.TradeLevel");
 	} else {
-		field = Unknown_Find_Changed<DeltaTemplate<int> >(aux, "RPGInfo.TradeLevel");
+		field = Find_Changed<DeltaTemplate<int> >(aux, "RPGInfo.TradeLevel");
 	}
 	if (field || all) {
 		Set_Level_Text(field, "Trade_val");
 		changed = true;
 	}
 	if (all) {
-		field = Unknown_Find_Valid<DeltaTemplate<int> >(aux, "RPGInfo.ExploreLevel");
+		field = Find_Valid<DeltaTemplate<int> >(aux, "RPGInfo.ExploreLevel");
 	} else {
-		field = Unknown_Find_Changed<DeltaTemplate<int> >(aux, "RPGInfo.ExploreLevel");
+		field = Find_Changed<DeltaTemplate<int> >(aux, "RPGInfo.ExploreLevel");
 	}
 	if (field || all) {
 		Set_Level_Text(field, "Exploration_val");
 		changed = true;
 	}
 	if (changed || all) {
-		int level = Unknown_Find_Valid<DeltaTemplate<int> >(aux, "RPGInfo.CombatLevel")->Value;  // NAME 2 builder
-		level += Unknown_Find_Valid<DeltaTemplate<int> >(aux, "RPGInfo.TradeLevel")->Value;
+		int level = Find_Valid<DeltaTemplate<int> >(aux, "RPGInfo.CombatLevel")->Value;  // NAME 2 builder
+		level += Find_Valid<DeltaTemplate<int> >(aux, "RPGInfo.TradeLevel")->Value;
 		char text[32];
-		_snprintf(text, sizeof(text), "Level: %d", Unknown_Find_Valid<DeltaTemplate<int> >(aux, "RPGInfo.ExploreLevel")->Value + level);
+		_snprintf(text, sizeof(text), "Level: %d", Find_Valid<DeltaTemplate<int> >(aux, "RPGInfo.ExploreLevel")->Value + level);
 		LevelFont->Change_Text(text, 0);
 	}
 	if (Experience) {
 		int value = (int)Experience->Object;
-		if (value != (int)Client->Get_Avatar()) {
-			Experience->Unknown_08(Client->Get_Avatar());
+		if (value != (int)Get_Client()->Get_Avatar()) {
+			Experience->Unknown_08(Get_Client()->Get_Avatar());
 		}
 		Experience->Unknown_10();
 	}
 }
 
 
+
+
+
+
+
+
+
+
+
+
+
+
+
 // @0x547C20
 void AttributesPanelClass::Update_Credits(bool all)
 {
-	DeltaContainer *aux = (DeltaContainer *)Client->As_Space_Client()->AuxData;
+	AuxDataClass *aux = (AuxDataClass *)Client->As_Space_Client()->AuxData;	// NAME 2 builder
 	MoneyType money;	// NAME 2 builder
-	DeltaTemplate<MoneyType> *field;	// NAME 2 builder
+	const DeltaMoney *field;	// NAME 2 builder
 	if (all) {
-		field = Unknown_Find_Set<DeltaTemplate<MoneyType> >(aux, "Money");
+		field = Find_Valid<DeltaMoney>(aux, "Money");
 	} else {
-		field = Unknown_Find_Changed<DeltaTemplate<MoneyType> >(aux, "Money");
-		if (!field) return;
+		field = Find_Changed<DeltaMoney>(aux, "Money");
 	}
+	if (!all && !field) return;
 	if (field) {
 		money = field->Value;
 	}
@@ -362,28 +375,15 @@ void AttributesPanelClass::Update_Credits(bool all)
 
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-#pragma auto_inline(off)	// device (D302): auto-inline, holds 0x5472F0 0x5473F0 (0x547E40 out of line in them, as the client calls it)
 // @0x547E40
 void AttributesPanelClass::Update_Rank(bool all)
 {
 	ClientObjectClass *avatar = Client->Get_Avatar();
 	G_ASSERT(avatar);
 	if (avatar && avatar->AuxData) {
-		DeltaString *rank = Unknown_FindR<DeltaString>(*(DeltaContainer **)&avatar->AuxData, "Rank", all);
+		const DeltaString *rank = all ? Find_Valid<DeltaString>(avatar->AuxData, "Rank") : Find_Changed<DeltaString>(avatar->AuxData, "Rank");	// NAME 2 builder: the avatar's Rank field (set, or changed)
 		if (rank) {
-			RankFont->Change_Text(rank->String, 0);
+			RankFont->Change_Text(rank->Get(), 0);
 			return;
 		}
 	}
@@ -391,28 +391,28 @@ void AttributesPanelClass::Update_Rank(bool all)
 		RankFont->Change_Text("", 0);
 	}
 }
-#pragma auto_inline(on)
+
 
 // @0x547FD0
 void AttributesPanelClass::Update_XP_Debt(bool all)
 {
-	DeltaContainer *aux = (DeltaContainer *)Get_Client()->As_Space_Client()->AuxData;	// NAME 2 builder: the space client's aux data root
-	DeltaTemplate<int> *debt;  // NAME 2 builder
+	AuxDataClass *aux = (AuxDataClass *)Get_Client()->As_Space_Client()->AuxData;	// NAME 2 builder: the space client's aux data root
+	const DeltaTemplate<int> *debt;  // NAME 2 builder
 	if (all) {
-		debt = Unknown_Find_Set_Layer<DeltaTemplate<int> >(aux, "XPDebt");
+		debt = Unknown_Get_Set_Field<DeltaTemplate<int> >(aux, "XPDebt");
 	} else {
-		debt = Unknown_Find_Changed<DeltaTemplate<int> >(aux, "XPDebt");
+		debt = Find_Changed<DeltaTemplate<int> >(aux, "XPDebt");
 		if (!debt) return;
 	}
 	char text[64];
-	if (debt && debt->Value > 0) {
-		_snprintf(text, sizeof(text), "XP Debt: %d", debt->Value);
+	int value = debt ? debt->Get_Value() : 0;	// NAME 2 builder: the debt's value (0 without the field)
+	if (value > 0) {
+		_snprintf(text, sizeof(text), "XP Debt: %d", value);
 	} else {
 		_snprintf(text, sizeof(text), " ");
 	}
-	UnknownA4->Change_Text(text, 0); UnknownA4.Peek();	// device (D302): dead-read, holds 0x547FD0 (with the Set layer, it sends only the valid branch's Cast out of line, as the client; without it or the layer, or with Get_Client() alone, the changed branch's goes too)
+	UnknownA4->Change_Text(text, 0);
 }
-
 
 /*
 **	Notes (AT2, 2026-11-06)
@@ -428,8 +428,8 @@ void AttributesPanelClass::Update_XP_Debt(bool all)
 **	them. The forms that matter: the root by reference for 0x547E40 (it reads the avatar's +0x88 again after each
 **	AuxDataName), plain roots elsewhere; 0x547570 reads the id through ClientClass::Get_Avatar_ID(); 0x5477C0 takes the
 **	experience display's +0x04 into a local before the compare (the inline getter costs the third find's inlining);
-**	auto_inline(off) around 0x547E40 keeps it out of 0x5472F0 / 0x5473F0 as the client has it (0x547FD0 stays out of line there through its Get_Client() read, D1). 0x547C20
-**	and 0x547FD0 find their valid field through Unknown_Find_Set (NX3, 2026-11-30). PS (run 2026-11-18): the object ends at 0x54825F (CRT
+**	auto_inline(off) around 0x547E40 keeps it out of 0x5472F0 / 0x5473F0 as the client has it (0x547FD0 stays out of line there through its Get_Client() read, D1). 0x547FD0
+**	finds its valid field through auxdata.h's marked level over the set find (a device: Unknown_Get_Set_Field); 0x547C20 takes the set find direct, its early return after the if / else as ui_pda_cargo 0x5D0A50's (C29: Find converts its root, one inline unit). PS (run 2026-11-18): the object ends at 0x54825F (CRT
 **	entries 223-225: permstr.h's static, <string>'s initialiser 0x548190, the numbering 0x548210); permstr.h's static
 **	0x548260 opens the next object, so the skill panel below now lives in ui_attrb_skill_panel.cpp. Then the skill panel at ui_attrb_skills.cpp's
 **	+0xFC (SkillPanelClass): the constructor 0x5482B0, the deleting destructor 0x548410, the destructor 0x548440, slots

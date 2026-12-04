@@ -43,7 +43,7 @@ public:
 			On_Change(this);
 		}
 	}
-
+	const T &Get_Value() const { return(Value); }	// (inline; the time field's copy is out of line: 0x60ECD0, from ui_scan.cpp 0x60E6A0)  // NAME 2 builder: what it returns, as the time field's
 	T Value;			// +0x84, or +0x88 for an 8-aligned T (MoneyType)  // NAME 3 agree qwen+sonnet: describes what it does
 
 	static int UnknownGlobal;	// the per-class global at +0x04 (float: 0xC416F0, time: 0xBE3AA4)

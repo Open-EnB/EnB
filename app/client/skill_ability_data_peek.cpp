@@ -35,12 +35,12 @@ void SkillAbilityDataPeekClass::Attach(DeltaContainer *root)
 	Count = 0;
 	if (root && Name.Get_String()[0]) {
 		const AuxDataName &name = Name;
-		LookupClass *lookup = root->Get_Lookup();
+		DeltaLookup *lookup = root->Get_Lookup();	// NAME 2 builder
 		DeltaItem *d = lookup->Find(name);  // NAME 1 neutral [d]
 		if (d) {
 			List = d->As_Container();
 			if (List) {
-				Count = List->Children.size();
+				Count = List->Items.size();
 			}
 		}
 	}
@@ -152,7 +152,7 @@ DeltaContainer *SkillAbilityDataPeekClass::Get_Ability(int ability)
 	Status = 2;
 	if (!List) return(0);
 	if ((unsigned int)ability >= Count) return(0);
-	DeltaItem *dskill = List->Children[ability];  // NAME 2 builder [dskill]
+	DeltaItem *dskill = List->Items[ability];  // NAME 2 builder [dskill]
 
 
 
@@ -178,7 +178,7 @@ DeltaItem *SkillAbilityDataPeekClass::Get_Field(int ability, int field)  // NAME
 	if (!dcont) {
 		return(0);
 	}
-	DeltaItem *dskill = dcont->Children[index];  // NAME 2 builder [dskill]
+	DeltaItem *dskill = dcont->Items[index];  // NAME 2 builder [dskill]
 
 
 	FAIL_IF(!dskill) {
@@ -206,16 +206,16 @@ void SkillAbilityDataPeekClass::Update_Fields()
 {
 	for (int f = 0; f < 7; f++) Fields[f] = -1;
 	if (List) {
-		DeltaItem *dskill = List->Children[0];  // NAME 2 builder [dskill]
+		DeltaItem *dskill = List->Items[0];  // NAME 2 builder [dskill]
 
 
 		FAIL_IF(!dskill) return;
 		DeltaContainer *dcont = dskill->As_Container();
 
 		FAIL_IF(!dcont) return;
-		int count = dcont->Children.size();
+		int count = dcont->Items.size();	// NAME 2 builder
 		for (int i = 0; i < count; i++) {
-			dskill = dcont->Children[i];
+			dskill = dcont->Items[i];
 
 
 			FAIL_IF(!dskill) continue;

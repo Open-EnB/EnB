@@ -66,6 +66,7 @@ public:
 	void Unknown_550970(int value);						// 0x550970  // NAME 1 [value]: neutral
 	void Unknown_551BF0();								// 0x551BF0 (the cost of the changes: recustomization_cost.cpp's 0x8493F0)
 	void Unknown_550A10();								// 0x550A10 (the three metal models turn, the mesh's bones follow)
+	void Turn_Metal(int metal, float fast, float slow) { if (MetalIndex == metal) { Unknown26C[metal].Rotate_Y(fast); } else { Unknown26C[metal].Rotate_Y(slow); } }	// (inline, no client address) a metal's frame turns, fast when it is the chosen metal: 0x550A10's third block only (blocks 1 and 2 hold the same statements written out: with them through it too the function is lost)  // device (D302): inline-helper, holds 0x550A10 (one call anywhere is its only evidence; it replaced two dead finds)  // NAME 2 builder [metal 2, fast 2, slow 2]
 	void Unknown_54EC30();								// 0x54EC30 (0x551A80, on the confirmation's first button)
 	void Unknown_5513E0(const char *name);				// 0x5513E0 (the texture of that name onto the mesh's COLOR_PALETTE)  // NAME 1 [name]: neutral
 	void Unknown_551520(bool any);						// 0x551520 (the credits and cost texts)  // NAME 1 [any]: neutral

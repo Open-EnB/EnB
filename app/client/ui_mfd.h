@@ -55,6 +55,7 @@ struct UIMFDValueStruct	// NAME 1: neutral (D10)
 			unsigned int IsFloat : 1;					// 8  // NAME 5: the client's assert 'per.IsFloat'
 		};
 	};
+	bool Is_Set() const { return(Flags != 0); }		// (inline: the file's five `Flags != 0` tests; no client copy)	// NAME 2 builder: a value was stored (any flag)
 };
 
 // The multi-function display (0x188 bytes, tables 0xAF3544 / 0xAF3538 / 0xAF352C / 0xAF3518; constructor 0x5BB720, destructor

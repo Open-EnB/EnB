@@ -61,7 +61,7 @@ public:
 	char *Get_Text();													// 0x6AA6C0 (a copy, deleted by the caller)  // NAME 3 agree qwen+sonnet: what it does
 	char *Get_Hidden_Text();											// 0x6AA6F0 (a copy of the stars)  // NAME 2: what it does
 	void Set_Has_Text(bool on) { TextChanged = on; }					// (the petition boxes: one load of the gadget per call, 0x5D4890 / 0x5D6BC0)  // NAME 3 agree qwen+sonnet [on 3 agree]; was Set_Unknown3B: neutral (D10)
-
+	bool Has_Text() { return(TextChanged); }							// (inline: the petition box's 0x5D6EE0 tests it before appending)  // NAME 2 builder: Set_Has_Text's flag
 	StringEditClass *Edit;													// +0x30 (the text)  // NAME 2: what it holds
 	StringEditClass *PasswordEdit;												// +0x34 (the password's stars, 0x6AA5F0)  // NAME 3 agree qwen+sonnet; was Hidden: what it holds
 	bool Dirty;														// +0x38 (0x6AAD10 redraws and clears it)  // NAME 3 agree qwen+sonnet; was Changed: what 0x6AAD10 does with it

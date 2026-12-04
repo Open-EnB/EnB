@@ -108,7 +108,7 @@ class PlayerAuxDataClass : public UnknownSendRootClass
 public:
 	PlayerAuxDataClass();
 
-	DeltaTemplate<MoneyType> Money;	// +0xB0  // NAME 5 string: the aux tree's field name
+	DeltaMoney Money;	// +0xB0  // NAME 5 string: the aux tree's field name
 	DeltaTemplate<int> XPDebt;	// +0x140  // NAME 5 string: the aux tree's field name
 	DeltaItemArrayClass<DeltaItemContainer> SecureInventory;	// +0x1C8  // NAME 5 string: the aux tree's field name
 	DeltaItemArrayClass<DeltaItemContainer> VendorInventory;	// +0x264  // NAME 5 string: the aux tree's field name

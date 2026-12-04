@@ -3,6 +3,7 @@
 #include <stdio.h>
 #include "ui_power.h"
 #include "gd_gauge.h"
+#include "wwmath.h"
 #include "sclient.h"
 #include "client.h"
 #include "co.h"
@@ -30,7 +31,7 @@ public:
 
 
 
-// @0x5DBFC0  (Parent through the plain base first; GenericNode() out of line by the inline_depth at the file's end)
+// @0x5DBFC0  (Parent through the plain base first; the gauges' flag and the parent's view and gadgets through their inline accessors: GenericNode() goes out of line as the client's)
 UIPowerClass::UIPowerClass(RenderObjClass *mesh, LayerClass *layer, InterfaceClass *parent, int arg) :
 	UnknownPowerParentClass(parent),
 	EnergyGauge(NULL),
@@ -41,22 +42,22 @@ UIPowerClass::UIPowerClass(RenderObjClass *mesh, LayerClass *layer, InterfaceCla
 	EnergyGauge->Unknown_28(layer);
 	GadgetClass::Set_Tooltip(EnergyGauge, "UI_POWER", "ENERGY", 0, 0);
 	EnergyGauge->Set_Sort_Order(arg);
-	if (EnergyGauge->Exists) {
-		Parent->Unknown64.Unknown_6870E0(EnergyGauge, 0, Parent->Get_View(), true, true);
+	if (EnergyGauge->Does_Exist()) {
+		Parent->Get_Unknown64().Unknown_6870E0(EnergyGauge, 0, Parent->Get_View(), true, true);
 	}
 	ShieldGauge = new UIPowerGaugeClass(mesh, "shield_bar%d", "SHIELD");
 	ShieldGauge->Unknown_28(layer);
 	GadgetClass::Set_Tooltip(ShieldGauge, "UI_POWER", "SHIELDS", 0, 0);
 	ShieldGauge->Set_Sort_Order(arg);
-	if (ShieldGauge->Exists) {
-		Parent->Unknown64.Unknown_6870E0(ShieldGauge, 0, Parent->View, true, true);
+	if (ShieldGauge->Does_Exist()) {
+		Parent->Get_Unknown64().Unknown_6870E0(ShieldGauge, 0, Parent->Get_View(), true, true);
 	}
 	HullGauge = new UIPowerGaugeClass(mesh, "hull_bar%d", "SHIELD");
 	HullGauge->Unknown_28(layer);
 	GadgetClass::Set_Tooltip(HullGauge, "UI_POWER", "HULL", 0, 0);
 	HullGauge->Set_Sort_Order(arg);
-	if (HullGauge->Exists) {
-		Parent->Unknown64.Unknown_6870E0(HullGauge, 0, Parent->View, true, true);
+	if (HullGauge->Does_Exist()) {
+		Parent->Get_Unknown64().Unknown_6870E0(HullGauge, 0, Parent->Get_View(), true, true);
 	}
 }
 
@@ -71,15 +72,15 @@ UIPowerClass::~UIPowerClass()
 // @0x5DC390
 void UIPowerClass::Unknown_5DC390()
 {
-	if (ShieldGauge->Exists) {
+	if (ShieldGauge->Does_Exist()) {
 		ShieldGauge->Force_Value(0.0f);
 		GadgetClass::Set_Tooltip(ShieldGauge, "UI_POWER", "NO_SHIELDS");
 	}
-	if (EnergyGauge->Exists) {
+	if (EnergyGauge->Does_Exist()) {
 		EnergyGauge->Force_Value(0.0f);
 		GadgetClass::Set_Tooltip(EnergyGauge, "UI_POWER", "NO_ENERGY");
 	}
-	if (HullGauge->Exists) {
+	if (HullGauge->Does_Exist()) {
 		HullGauge->Force_Value(0.0f);
 		GadgetClass::Set_Tooltip(HullGauge, "UI_POWER", "NO_HULL");
 	}
@@ -102,59 +103,47 @@ void UIPowerClass::Unknown_08(ClientObjectClass *object)
 void UIPowerClass::Unknown_10()
 {
 	if (!Object) return;
-	DeltaContainer *aux = (DeltaContainer *)Object->AuxData;
+	AuxDataClass *aux = Object->AuxData;	// NAME 2 builder
 	DurationClass time(Object->Client->CurrentTime);  // NAME 2 builder
-	if (EnergyGauge->Exists) {
-		DeltaInterpolator *percent = Unknown_Find_Set_Field_By_String<DeltaInterpolator>(aux, "EnergyPercent");	// NAME 2 builder
+	if (EnergyGauge->Does_Exist()) {
+		const DeltaInterpolator *percent = Find_Valid<DeltaInterpolator>(aux, "EnergyPercent");	// NAME 2 builder
 		float value = percent ? percent->Get_Value(time) : 0.0f;	// NAME 3 agree qwen+sonnet
 		EnergyGauge->Set_Value(value);
 		if (EnergyGauge->Is_Unknown2C_08()) {
-			DeltaTemplate<float> *field = Unknown_Find_Set_Field_By_String<DeltaTemplate<float> >(aux, "MaxEnergyPower");	// NAME 2 builder
-			float max = field ? field->Value : 0.0;
+			const DeltaTemplate<float> *field = Find_Valid<DeltaTemplate<float> >(aux, "MaxEnergyPower");	// NAME 2 builder
+			float max = field ? field->Get_Value() : 0.0;	// NAME 2 builder: the maximum the percent scales
 			float cur = max * value;
-			if (cur < 0.0f) {
-				cur = 0.0f;
-			} else if (cur > max) {
-				cur = max;
-			}
+			cur = WWMath::Clamp(cur, 0.0f, max);
 			GadgetClass::Set_Tooltip(EnergyGauge, "UI_POWER", "ENERGY", (int)cur, (int)max);
 		}
 	}
-	if (ShieldGauge->Exists) {
-		DeltaInterpolator *percent = Unknown_Find_Set_Field_By_String<DeltaInterpolator>(aux, "ShieldPercent");	// NAME 2 builder
+	if (ShieldGauge->Does_Exist()) {
+		const DeltaInterpolator *percent = Find_Valid<DeltaInterpolator>(aux, "ShieldPercent");	// NAME 2 builder
 		float value = percent ? percent->Get_Value(time) : 0.0f;	// NAME 3 agree qwen+sonnet
 		ShieldGauge->Set_Value(value);
 		if (ShieldGauge->Is_Unknown2C_08()) {
-			AuxDataName name("MaxShieldPower"); DeltaTemplate<float> *field = Unknown_Find_Set_Field<DeltaTemplate<float> >(aux, name);	// NAME 2 builder [name, field]
-			float max; if (field && (max = field->Value) > 0.0f) {
+			const DeltaTemplate<float> *field = Find_Valid<DeltaTemplate<float> >(aux, "MaxShieldPower");	// NAME 2 builder
+			float max; if (field && (max = field->Get_Value()) > 0.0f) {	// NAME 2 builder: the maximum the percent scales
 
 				float cur = max * value;
-				if (cur < 0.0f) {
-					cur = 0.0f;
-				} else if (cur > max) {
-					cur = max;
-				}
+				cur = WWMath::Clamp(cur, 0.0f, max);
 				GadgetClass::Set_Tooltip(ShieldGauge, "UI_POWER", "SHIELDS", (int)cur, (int)max);
 			} else {
 				GadgetClass::Set_Tooltip(ShieldGauge, "UI_POWER", "NO_SHIELDS");
 			}
 		}
 	}
-	if (HullGauge->Exists) {
-		AuxDataName max_name("MaxHullPoints"); DeltaTemplate<float> *max_field = Unknown_Find_Set_Field<DeltaTemplate<float> >(aux, max_name);	// NAME 2 builder [max_name, max_field]
-		AuxDataName name("HullPoints"); DeltaTemplate<float> *field = Unknown_Find_Set_Field<DeltaTemplate<float> >(aux, name);	// NAME 2 builder [name, field]
-		float max = max_field ? max_field->Value : 0.0f;
-		float cur = field ? field->Value : 0.0f;
+	if (HullGauge->Does_Exist()) {
+		const DeltaTemplate<float> *max_field = Find_Valid<DeltaTemplate<float> >(aux, "MaxHullPoints");	// NAME 2 builder
+		const DeltaTemplate<float> *field = Find_Valid<DeltaTemplate<float> >(aux, "HullPoints");	// NAME 2 builder
+		float max = max_field ? max_field->Get_Value() : 0.0f;	// NAME 2 builder: the hull's maximum
+		float cur = field ? field->Get_Value() : 0.0f;	// NAME 2 builder: the hull's current points
 		if (max < 1.0f) {
 			max = 0.0f;
 			cur = 0.0f;
 			HullGauge->Set_Value(0.0f);
 		} else {
-			if (cur < 0.0f) {
-				cur = 0.0f;
-			} else if (cur > max) {
-				cur = max;
-			}
+			cur = WWMath::Clamp(cur, 0.0f, max);
 			HullGauge->Set_Value(cur / max);
 		}
 		if (HullGauge->Is_Unknown2C_08()) {
@@ -166,9 +155,9 @@ void UIPowerClass::Unknown_10()
 // @0x5DCAE0
 void UIPowerClass::Unknown_5DCAE0()
 {
-	if (EnergyGauge->Exists) Parent->Unknown64.Remove_Gadget(EnergyGauge);
-	if (ShieldGauge->Exists) Parent->Unknown64.Remove_Gadget(ShieldGauge);
-	if (HullGauge->Exists) Parent->Unknown64.Remove_Gadget(HullGauge);
+	if (EnergyGauge->Does_Exist()) Parent->Get_Unknown64().Remove_Gadget(EnergyGauge);
+	if (ShieldGauge->Does_Exist()) Parent->Get_Unknown64().Remove_Gadget(ShieldGauge);
+	if (HullGauge->Does_Exist()) Parent->Get_Unknown64().Remove_Gadget(HullGauge);
 }
 
 // @0x5DCB50
@@ -206,7 +195,6 @@ bool UIPowerGaugeClass::Set_Value(float value)
 **	UIProcessClass's 0x5DCCE0 follows. No __FILE__ of its own (only the headers' asserts: delta_interpolator.h l.54,
 **	auxdata.h l.155): the file name is NAME 1, from the tooltips' section UI_POWER and the link order. Its twin is
 **	ui_experience.cpp (the same watcher shape, the same three-bar constructor).
-**	0x5DC4A0 is exact: the percents and MaxEnergyPower through auxdata.h's set find by string (the find at depth
-**	3, out of line), the later fields by named names; the shield maximum captured once at its comparison, as retail.
+**	0x5DC4A0 is exact without inline_depth: six set finds in the one call form, the values through Get_Value(), the gauges'
+**	flag through Does_Exist(), the three clamps as WWMath::Clamp; the shield maximum captured once at its comparison, as retail.
 */
-#pragma inline_depth(2)	// templates take the file end's inline state: the watcher's DataNode<> calls GenericNode() 0x48A060 out of line in 0x5DBFC0, as the client; without it (or at 3 / 4) the file also loses 0x5DBFC0, 0x57DBA0, 0x5DC4A0 and a Cast copy (KD, measured): it holds four exact functions, the original form unknown	// device (D302): inline_depth pragma, holds 0x5DBFC0, 0x5DC4A0, 0x57DBA0, 0x48A060 (removed or 3: all four lost, D2)

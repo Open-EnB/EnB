@@ -175,30 +175,30 @@ void AttributeSkillsInterface::Unknown_54()
 
 #include "..\shared\auxdata\auxdata.h"
 #include "aux_skill.h"				// (after auxdata.h, as ui_buff.cpp)
-// The set and changed fields through auxdata.h's finds by string (Unknown_Find_Set_Field_By_String, Unknown_Find_Changed_Field_By_String): the find is called out of line in both branches, as the client's
+// The set and changed fields through auxdata.h's finds, the name a temporary; the value through Get_Value() and the panel's flag through Is_Active(): the find is called out of line in both branches, as the client's
 
-// (was this file's Unknown_Find_Changed_Field over Unknown_Find_Changed_Field_Inner: auxdata.h's changed find by string has the same layers)
+
 // 0x54A640
 // The text and the font in the found block (if (points) { ... }): the client's frame (0x54) shares one AuxDataName slot between the finds and puts the font in arg's slot
 void AttributeSkillsInterface::Update_Skill_Points(bool arg)
 {
-	DeltaContainer *aux_data = (DeltaContainer *)Client->As_Space_Client()->AuxData;
-	DeltaTemplate<int> *points;  // NAME 2 builder
+	AuxDataClass *aux_data = (AuxDataClass *)Client->As_Space_Client()->AuxData;	// NAME 2 builder
+	const DeltaTemplate<int> *points;  // NAME 2 builder
 	if (arg) {
-		points = Unknown_Find_Set_Field_By_String<DeltaTemplate<int> >(aux_data, "RPGInfo.SkillPoints");
+		points = Find_Valid<DeltaTemplate<int> >(aux_data, "RPGInfo.SkillPoints");
 	} else {
-		points = Unknown_Find_Changed_Field_By_String<DeltaTemplate<int> >(aux_data, "RPGInfo.SkillPoints");
+		points = Find_Changed<DeltaTemplate<int> >(aux_data, "RPGInfo.SkillPoints");
 	}
 	if (points) {
 
-		SkillPoints = points->Value;
+		SkillPoints = points->Get_Value();
 		char text[32];
 		_snprintf(text, 32, "%d", SkillPoints);
 		RefCountPtr<FontSys> font = Create_Peek(TheFontManager->Get_Style("SKILL_VAL_ATT", InterfaceMesh.Peek()));
 		if (font) {
 			font->Change_Text(text, 0);
 		}
-		if (UnknownFC->Active && SelectedSkill >= 0) {
+		if (UnknownFC->Is_Active() && SelectedSkill >= 0) {
 			Unknown_54B400();
 
 
@@ -390,21 +390,21 @@ void AttributeSkillsInterface::Unknown_54A900()
 
 
 
-#pragma auto_inline(off)		// (+0x60 calls it out of line: VC6 would inline it)
-// 0x54AB20
+
+// 0x54AB20 (+0x60 calls it out of line. VC6 inlines the plain form: the function's own weight keeps it out, and of some 110 spellings measured only this family does it with the function's own bytes kept: the list's test in a bool local, both loop tests as breaks, the call in the FAIL_IF's else. No client evidence picks the spelling; it stands where the auto_inline pragma stood: F1 s1..s7, attempts.py show 0x54AB20)
 void AttributeSkillsInterface::Unknown_54AB20()
 {
-	if (Get_Skill_Data()->Skills.Unknown_6A5440()) {
+	bool changed = Get_Skill_Data()->Skills.Unknown_6A5440(); if (changed) {	// NAME 2 builder: the list's ChangeState above 1
 		int index = UnknownE8;
 		int count = UnknownC4.size();
-		for (int i = 0; i < UnknownF0 && index < count; i++, index++) {
+		for (int i = 0; ; i++, index++) { if (i >= UnknownF0) break; if (index >= count) break;	// NAME 1 neutral [i]: the loop's counter
 			AttributeSkillsGadget *gadget = UnknownC4[index];
 			FAIL_IF(!gadget) continue;
-			gadget->Unknown_A4(false);
+			else gadget->Unknown_A4(false);
 		}
 	}
 }
-#pragma auto_inline(on)
+
 
 
 

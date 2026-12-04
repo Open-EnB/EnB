@@ -194,23 +194,23 @@ bool Unknown_70B790(SpaceClientClass *client, ClientObjectClass *object, GutterC
 
 
 
-// A field under root that is set (+0x70), else NULL: a wrapper over auxdata.h's lookup; the four dead size() reads spend the inline budget so rtti.h's cast stays out of line (0x598D80), as the client's (three are too few, six push the lookup out too)
-template<class C> inline C *Unknown_Relationship_Find_Set_Field(DeltaContainer *root, const AuxDataName &name)	// NAME 1: neutral (D10)
-{
-	root->Children.size(); root->Children.size(); root->Children.size(); root->Children.size(); C *t = Unknown_Find_Field<C>(root, name);
-	return((t && t->Is_Valid()) ? t : NULL);
-}
+
+// 0x70BAC0: GroupInfo through auxdata.h's set find typed DeltaGroupContainer (its Cast is 0x598D80, out of line), the ids read through Get_Value() / Get_Game_ID()
+
+
+
+
 bool Unknown_70BAC0(SpaceClientClass *client, ClientObjectClass *object)	// NAME 1 [Unknown_70BAC0]: the object is a player in the client's group (GroupInfo.Members' game ids)
 {
 	if (object->Type == 1) {
-		DeltaContainer *aux_data = (DeltaContainer *)client->AuxData;	// NAME 5 assert: 0x70BAC0's FAIL_IF '!aux_data'
+		AuxDataClass *aux_data = (AuxDataClass *)client->AuxData;	// NAME 5 assert: 0x70BAC0's FAIL_IF '!aux_data'
 		FAIL_IF(!aux_data) return(false);
-		DeltaGroupContainer *group_data = (DeltaGroupContainer *)Unknown_Relationship_Find_Set_Field<DeltaContainer>(aux_data, "GroupInfo");  // NAME 2 builder
+		const DeltaGroupContainer *group_data = Find_Valid<DeltaGroupContainer>(aux_data, "GroupInfo");  // NAME 2 builder
 
 		FAIL_IF(!group_data) return(false);
-		int count = group_data->Members.Children.size();
+		int count = group_data->Members.Items.size();	// NAME 2 builder
 		for (int i = 0; i < count; i++) {
-			if (((DeltaGroupMember *)group_data->Members.Children[i])->GameID.Value == object->GameID) return(true);
+			if (((DeltaGroupMember *)group_data->Members.Items[i])->GameID.Get_Value() == object->Get_Game_ID()) return(true);
 		}
 	}
 	return(false);
@@ -350,7 +350,7 @@ void Unknown_70CD50(SpaceClientClass *sclient, PlayerObjectIsAttackingUpdatePack
 **	(0x70A010 / 0x70A2E0, the loader 0x70A7E0 sclient.cpp calls, the lookup 0x70ADF0); the dispatcher 0x70B0A0
 **	(radar_data.cpp's callers) over the checks Neutral (NOT EXACT 0x70B450), Attacking 0x70B790, Group 0x70BC30
 **	(through 0x70BAC0, the GroupInfo aux-data test with asserts on lines 207 / 210 on SpaceClientClass's AuxData
-**	+0x12C0; rtti.h's DeltaContainer cast 0x598D80 out of line), PVPAttackable 0x70BF90 (through 0x70BF60),
+**	+0x12C0; rtti.h's DeltaGroupContainer cast 0x598D80 out of line), PVPAttackable 0x70BF90 (through 0x70BF60),
 **	Player 0x70C2A0 and the reaction colours 0x70C5D0;
 **	the three packet handlers cpacket.cpp calls (0x70CC40, 0x70CC90, 0x70CD50) and the table's out-of-line
 **	helpers (0x70CDF0-0x70DBC0); Neutral's type test 0x70B3D0 out of line (0x7C4940 calls it). Not counted: GutterColorsClass's operator= 0x70CAF0 (the client's window

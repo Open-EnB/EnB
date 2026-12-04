@@ -255,7 +255,7 @@ void UIManuClass::Activate()
 		Unknown5BB320Class::Activate();
 		ClientObjectClass *target = Client->As_Space_Client()->Unknown_74BF80();
 		if (target) {
-			TargetAuxData = (DeltaContainer *)target->AuxData;
+			TargetAuxData = target->AuxData;
 		}
 		Unknown_5B4B10();
 		Unknown_5B3E00();
@@ -390,8 +390,8 @@ public:
 
 
 static const char *Unknown_B81880[] = { "Manufacturing Target", "Attempt Succeeded", "N/A", " " };	// NAME 1: neutral (D10)
-// (the set-field find by an AuxDataName: auxdata.h's Unknown_Find_Set_Field; BD3, was this file's copy Unknown_Find_Valid)
-template<class C> inline C *Unknown_Find_Valid_Field(DeltaContainer *const &root, const char *name) { AuxDataName n(name); DeltaContainer *r = root; C *t = Unknown_Find_Field<C>(r, n); return((t && t->Is_Valid()) ? t : NULL); } template<class C> inline C *Unknown_Find_Valid(DeltaContainer *const &root, const char *name) { return(Unknown_Find_Valid_Field<C>(root, name)); }	// device (D302): inline-helper x2, holds 0x5B4680 0x5B4B10	// NAME 1 neutral [n 1, r 1, t 1, Unknown_Find_Valid 1]: neutral (D10): as ui_analyze.cpp's (two inline layers: the client's finds 0x546780 / 0x5467F0 out of line in 0x5B4680); Is_Valid as one conditional (the if form loses 0x5B4B10)
+// (the set-field find by an AuxDataName: auxdata.h's Find_Valid; BD3, was this file's copy Unknown_Find_Valid)
+template<class C> inline const C *Find_Set_Target_Field(AuxDataClass *root, const AuxDataName &name) { return(Find_Valid<C>(root, name)); }	// one template level over auxdata.h's set find, for 0x5B4B10's ExpectedQuality find alone: the client calls that find (0x4138E0) out of line although the MinimumQuality / MaximumQuality finds right before it are inline, which this file compiles only with the fourth find one level deeper (direct: res 56; one diagnostic read more after it: res 16). What the level is in the client is not attested  // device (D302): inline-helper, holds 0x5B4B10  // NAME 2 builder [root 2, name 2]; was Unknown_Find_Valid over Unknown_Find_Valid_Field (two levels, the name built inside)
 // 0x5AFFC0
 void UIManuClass::Unknown_54()
 {
@@ -475,7 +475,7 @@ void UIManuClass::Unknown_54()
 	Initialize();
 }
 
-// NOT EXACT: inline budget (0x5B3640's two dead finds are called out of line in its inlined copy here; without them only registers differ) (0x5B1230)
+// NOT EXACT: inline budget (in its inlined 0x5B3640 the client calls the first 'PreviousAttempts' set find 0x5B6DB0 out of line, ours that find's 0x5B70C0 with the set test inline; two register pairs before it) (0x5B1230)
 void UIManuClass::Unknown_60()
 {
 	Unknown_5B5320();
@@ -489,8 +489,8 @@ void UIManuClass::Unknown_60()
 	} else if (Unknown0BA4 != 0) {
 		bool done = false;
 		if (Unknown0BA4 == 1) {
-			AuxDataName name("ManufactureComponents");
-			UIManuComponentsClass *components = Unknown_Find_Changed_Field_By_Name<UIManuComponentsClass>((DeltaContainer *)TargetAuxData, name);	// NAME 2 builder
+
+			const UIManuComponentsClass *components = Find_Changed<UIManuComponentsClass>(TargetAuxData, "ManufactureComponents");	// NAME 2 builder: the changed ManufactureComponents field
 			if (components) {
 				Unknown0BA4 = 0;
 				done = true;
@@ -507,9 +507,9 @@ void UIManuClass::Unknown_60()
 			}
 		}
 		if (Unknown0BA4 == 2) {
-			DeltaTemplate<UnknownB01394Enum> *validity;	// the name's scope ends before 0x5B3640: the client's frame 0x3C (its inlined 0x5B3580 name shares this block slot)  // NAME 2 builder
-			{ AuxDataName name("Validity"); validity = Unknown_Find_Set_Field<DeltaTemplate<UnknownB01394Enum> >((DeltaContainer *)TargetAuxData, name); }	// NAME 2 builder
-			if (Is_Validity_Attempt(validity->Value)) {
+			const DeltaTemplate<UnknownB01394Enum> *validity = Find_Valid<DeltaTemplate<UnknownB01394Enum> >(TargetAuxData, "Validity");	// NAME 2 builder
+
+			if (Is_Validity_Attempt(validity->Get_Value())) {
 				Unknown0BA4 = 0;
 				Unknown_5B1AF0(4, true, Unknown_B81880[1]);
 				SoundLibrary::Play_2D_Sound("success_1.wav", 2);
@@ -542,7 +542,7 @@ slider:
 	}
 }
 
-// NOT EXACT: inline budget (in the inlined 0x5B1ED0 the client calls both finds out of line, 0x5B70C0) (0x5B16C0)
+// NOT EXACT: inline budget (in its inlined 0x5B3640 the client calls the first 'PreviousAttempts' set find 0x5B6DB0 and the second site's 0x5B3580 out of line, ours inlines one level more at each; the inlined 0x5B1ED0 before it is the client's) (0x5B16C0)
 bool UIManuClass::Process_Input(int key)
 {
 	if (Unknown0BA8 != 0.0f) {
@@ -641,7 +641,7 @@ bool UIManuClass::Process_Input(int key)
 
 
 
-template<class C> inline C *Unknown_Manu_Raw_Field(DeltaContainer *const &root, const char *name) { AuxDataName n(name); DeltaContainer *r = root; return(Unknown_Find_Field<C>(r, n)); }	// device (D302): inline-helper, holds 0x5B2480 0x5B2BD0 0x5B5320 0x4A58C0	// NAME 1 neutral [root 2, name 2, n 1, r 1]: auxdata.h's find through one inline layer (the second, Unknown_Manu_Raw, was invented: removed, identical code, as ui_refinery.cpp); root the aux data root, name the field's name, n / r their copies: out of line as the client in 0x5B5320 (0x5465C0 / 0x5466A0 / 0x546710 / 0x5B7130 / 0x5B6DB0), 0x5B4B10 (0x5466A0) and 0x5B2480 (0x5465C0)
+
 
 
 // 0x5B1AF0
@@ -673,8 +673,8 @@ void UIManuClass::Unknown_5B1C20(int level)
 		for (int i = 0; i < 10; i++) {
 			RowNameTexts[i]->Unknown4E4 = true;
 		}
-		AuxDataName name("KnownFormula");
-		UIManuListClass *list = Unknown_Find_Set_Field<UIManuListClass>((DeltaContainer *)TargetAuxData, name);	// NAME 2 builder
+
+		const UIManuListClass *list = Find_Valid<UIManuListClass>(TargetAuxData, "KnownFormula");	// NAME 2 builder: the target's 'KnownFormula' list, when set
 
 
 
@@ -689,17 +689,17 @@ void UIManuClass::Unknown_5B1C20(int level)
 	Unknown_5B4850();
 }
 
-inline UIManuListClass *UIManuClass::Unknown_Find_List(const char *field) { AuxDataName name(field); return(Unknown_Find_Field<UIManuListClass>((DeltaContainer *)TargetAuxData, name)); }
-template<class C> inline C *Unknown_Find_Set_List(DeltaContainer *root, const AuxDataName &name) { C *t = Unknown_Find_Field<C>(root, name); return((t && t->Is_Valid()) ? t : NULL); }	// NAME 1 neutral [root 2, name 2, t 1]: neutral (D10): the set test as one conditional expression (0x5B3850's jumps go straight to the end; the if form loses 0x5B3640, 0x5B1ED0, 0x5B3850); out of line as the client's 0x5B6DB0
-inline UIManuListClass *UIManuClass::Unknown_Find_Valid_List(const char *field) { AuxDataName name(field); return(Unknown_Find_Set_List<UIManuListClass>((DeltaContainer *)TargetAuxData, name)); }	// the 'PreviousAttempts' list: one layer deeper than Get_Current_List's 'KnownFormula' find, so 0x5B3850 calls only its Cast out of line (0x5B7260), as the client	device (D302): inline-helper, holds 0x5B1ED0  // NAME 1 neutral [field 2, name 2]: neutral (D10)
 
-inline UIManuListClass *UIManuClass::Get_Current_List()
-{
-	if (Unknown0BAD) {
-		return(Unknown_Find_Valid_List("PreviousAttempts"));
-	} else {
-		AuxDataName name("KnownFormula"); return(Unknown_Find_Set_List<UIManuListClass>((DeltaContainer *)TargetAuxData, name)); }	// NAME 2 builder [name 2]
-}
+
+
+
+
+
+
+
+
+
+
 
 // 0x5B1ED0
 void UIManuClass::Unknown_5B1ED0(int row)
@@ -782,7 +782,7 @@ void UIManuClass::Unknown_5B2230()
 	}
 }
 
-// The 'Validity' find out of line as the client (0x5465C0) through two inline layers; both branches end in Unknown0CC[1]'s slot +0x40 (0x5B271A) // device (D302): inline-layer x2, holds 0x5B2480
+// The 'Validity' set find (auxdata.h's), its find out of line as the client (0x5465C0); both branches end in Unknown0CC[1]'s slot +0x40 (0x5B271A)
 void UIManuClass::Update_Buttons()
 {
 	RefCountPtr<FontSys> go;
@@ -798,8 +798,8 @@ void UIManuClass::Update_Buttons()
 	}
 	go = Create_Peek(TheFontManager->Get_Style(Unknown_B81868[0], InterfaceMesh->Peek_Mesh_Object()));
 
-	DeltaTemplate<UnknownB01394Enum> *validity = Unknown_Manu_Raw_Field<DeltaTemplate<UnknownB01394Enum> >(TargetAuxData, "Validity");	// NAME 2 builder: the 'Validity' field
-	bool valid = (validity && validity->Is_Valid() && validity->Value == 13) ? true : false;	// NAME 2 builder [valid 2]
+	const DeltaTemplate<UnknownB01394Enum> *validity = Find_Valid<DeltaTemplate<UnknownB01394Enum> >(TargetAuxData, "Validity");	// NAME 2 builder: the 'Validity' field, when set
+	bool valid = (validity && validity->Get_Value() == 13) ? true : false;	// NAME 2 builder [valid 2]
 	if (Unknown0BA4 == 0 && valid) {
 		Unknown0CC[6]->Enable(true);
 		go->Set_Alpha(1.0f);
@@ -819,9 +819,9 @@ void UIManuClass::Unknown_5B2820()
 	Update_Filter_Buttons();
 
 
-	for (int j = 0; j < 4; j++) {
-		Unknown0B80[j] = -1;
-	}
+	Clear_All_Picks();
+
+
 	ListSlider->Set_Range(0, 10.0f, true);
 	Update_Scroll_Position();
 }
@@ -886,13 +886,13 @@ void UIManuClass::Clear_List()
 	Update_Scroll_Position();
 }
 
-// The find out of line as the client (0x5467F0) through two inline layers; the B98 test a switch (sub / dec); the dead size reads (D302 devices) send 0x5B2950 and the inlined checks' sizes out of line (five: one at case 0's end, four at case 1's; with Is_Valid / Is_Changed in the test none after Clear_List, KD: no other count or place of the 20 swept is exact)
+// The set find out of line as the client (0x5467F0); the B98 test a switch (sub / dec); the dead size reads (D302 devices) send 0x5B2950 and the inlined checks' sizes out of line (five: one at case 0's end, four at case 1's; with Is_Valid / Is_Changed in the test none after Clear_List, KD: no other count or place of the 20 swept is exact)
 void UIManuClass::Unknown_5B2BD0(bool force)
 {
 	if (!Unknown0BAD && CurrentLevel != 3) {
-		UIManuCategoriesClass *categories = Unknown_Manu_Raw_Field<UIManuCategoriesClass>(TargetAuxData, "PrimaryCategories");	// NAME 2 builder: the 'PrimaryCategories' field
+		const UIManuCategoriesClass *categories = Find_Valid<UIManuCategoriesClass>(TargetAuxData, "PrimaryCategories");	// NAME 2 builder: the 'PrimaryCategories' field, when set
 		unsigned int i;
-		if (categories && categories->Is_Valid() && (force || categories->Is_Changed())) {
+		if (categories && (force || categories->Is_Changed())) {
 			UIManuNodeClass *tree = (UIManuNodeClass *)categories;
 			Clear_List();
 			unsigned int count;
@@ -924,15 +924,15 @@ void UIManuClass::Unknown_5B2BD0(bool force)
 	}
 }
 
-// 0x5B2F20: the changed test nested under the list test (the flat && form, or != NULL, is inlined into 0x5B5320, whose only call the client makes out of line; D1)
+// 0x5B2F20: the 'KnownFormula' list through auxdata.h's changed find (inlined into 0x5B5320, whose only call the client makes out of line)
 void UIManuClass::Unknown_5B2F20()
 {
 	if (!Unknown0BAD && CurrentLevel == 3) {
-		AuxDataName name("KnownFormula");
-		UIManuListClass *list = Unknown_Find_Field<UIManuListClass>((DeltaContainer *)TargetAuxData, name);
-		if (list) { if (list->Is_Changed()) {
+
+		const UIManuListClass *list = Find_Changed<UIManuListClass>(TargetAuxData, "KnownFormula");	// NAME 2 builder
+		if (list) {
 			Unknown_5B3260(list);
-		} }
+		}
 	}
 }
 
@@ -943,8 +943,8 @@ void UIManuClass::Unknown_5B2FE0()
 		int a = Unknown0B80[0];
 		int b = Unknown0B80[1];
 		int c = Unknown0B80[2];
-		AuxDataName name("PrimaryCategories");
-		UIManuCategoriesClass *categories = Unknown_Find_Set_List<UIManuCategoriesClass>((DeltaContainer *)TargetAuxData, name);
+
+		const UIManuCategoriesClass *categories = Find_Valid<UIManuCategoriesClass>(TargetAuxData, "PrimaryCategories");	// NAME 2 builder
 		if (categories) {
 			int id = ((UIManuNodeClass *)categories)->Unknown084[a]->Unknown1A8[b]->Unknown230[c]->Unknown1A8;
 			int player = Client->As_Space_Client()->PlayerID; ((ClientClass *)Client)->Send_Packet(&ManufactureSetItemCategoryPacketClass(player, id));
@@ -956,14 +956,14 @@ void UIManuClass::Unknown_5B2FE0()
 }
 
 // 0x5B3260
-void UIManuClass::Unknown_5B3260(UIManuListClass *list)
+void UIManuClass::Unknown_5B3260(const UIManuListClass *list)
 {
 	int i = 0;
 	int pick = -1;
 	if (list) {
-		ListCount = list->Children.size();
+		ListCount = list->Items.size();
 		for (i = 0; i < ListCount; i++) {
-			FormulaEntryClass *entry = (FormulaEntryClass *)list->Children[i];
+			FormulaEntryClass *entry = (FormulaEntryClass *)list->Items[i];	// NAME 2 builder
 			const char *name = entry->Unknown120;
 			if (strcmp(name, "") == 0) {
 				ListCount = i;
@@ -994,36 +994,36 @@ void UIManuClass::Unknown_5B3260(UIManuListClass *list)
 void UIManuClass::Update_Previous_Attempts(bool force)
 {
 	if (Unknown0BAD) {
-		AuxDataName name("PreviousAttempts");
-		UIManuListClass *list = Unknown_Find_Set_List<UIManuListClass>((DeltaContainer *)TargetAuxData, name);
+		const UIManuListClass *list = Find_Valid<UIManuListClass>(TargetAuxData, "PreviousAttempts");	// NAME 2 builder: the 'PreviousAttempts' list, when set
+
 		if (list && (force || list->Is_Changed())) {
 			Unknown_5B3260(list);
 		}
 	}
 }
 
-// 0x5B3640 both finds are 0x5B3580(true) inlined (the first's Unknown0BAD test folds after the store); one dead find at the end (root NULL: no code, a D302 device; two before 0x5B3580 read Is_Changed, KD: 0 or 2 not exact) sends both Casts out of line as the client's 0x5B7260
+// 0x5B3640 the first 'PreviousAttempts' find written out (no force nor Unknown0BAD test in the client's code either way), the second 0x5B3580(true) inlined; both Casts out of line as the client's 0x5B7260 with one inline call between the finds (Clear_All_Picks, 0x5B2820's loop) and one after the second (Update_Buttons_And_Go_Button, a marked device): F3 b3-b6, no other count is exact. In its copies in 0x5B1230 / 0x5B16C0 the client cuts one level more (the set find 0x5B6DB0 called)
 void UIManuClass::Show_Previous_Attempts(bool all)
 {
 	if (!Unknown0BAD) {
 		PendingItemId = -1;
 	}
 	Unknown0BAD = true;
-	Update_Previous_Attempts(true);
-
-
-
+	const UIManuListClass *list = Find_Valid<UIManuListClass>(TargetAuxData, "PreviousAttempts");	// NAME 2 builder: the 'PreviousAttempts' list, when set
+	if (list) {
+		Unknown_5B3260(list);
+	}
 	Update_Filter_Buttons();
 	if (all) {
-		for (int i = 0; i < 4; i++) {
-			Unknown0B80[i] = -1;
-		}
+		Clear_All_Picks();
+
+
 	} else {
 		Unknown0B80[3] = -1;
 	}
 	Update_Previous_Attempts(true);
-	Update_Buttons();
-	Unknown_5B4850(); Unknown_Find_Field<UIManuListClass>(NULL, *(AuxDataName *)this);	// device (D302): dead find, holds 0x5B3640 (nested / != NULL tests in the inlined 0x5B3580 do not replace it, D1)
+	Update_Buttons_And_Go_Button();
+
 }
 
 // 0x5B3850
@@ -1031,9 +1031,9 @@ void UIManuClass::Unknown_5B3850()
 {
 	int pick = Unknown0B80[3];
 	if (pick >= 0) {
-		UIManuListClass *list = Get_Current_List();
+		const UIManuListClass *list; if (Unknown0BAD) { list = Find_Valid<UIManuListClass>(Get_Target_Aux_Data(), "PreviousAttempts"); } else { list = Find_Valid<UIManuListClass>(Get_Target_Aux_Data(), "KnownFormula"); }	// NAME 2 builder: the list shown, when set
 		if (list) {
-			Unknown_5B39B0(((FormulaEntryClass *)list->Children[pick])->Unknown1A8);
+			Unknown_5B39B0(((KnownFormulaData *)list->Items[pick])->ItemID.Get_Value());
 		}
 	}
 }
@@ -1112,12 +1112,12 @@ bool UIManuClass::Unknown_5B3D70(UIManuNodeClass *tree, int a, int b, int c)
 	return(true);
 }
 
-// NOT EXACT: inline budget (the find out of line as the client's, 0x5467F0, through two inline layers; the first two passes are 0x5B3B90 / 0x5B3CA0 inlined, calling 0x5B3CA0 / 0x5B3D70 as the client; left: the third pass's inlined 0x5B3D70, whose vector size the client calls out of line) (0x5B3E00)
+// NOT EXACT: inline budget (the find out of line as the client's, 0x5467F0; the first two passes are 0x5B3B90 / 0x5B3CA0 inlined, calling 0x5B3CA0 / 0x5B3D70 as the client; left: the third pass's inlined 0x5B3D70, whose vector size the client calls out of line) (0x5B3E00)
 void UIManuClass::Unknown_5B3E00()
 {
 
-	UIManuCategoriesClass *categories = Unknown_Manu_Raw_Field<UIManuCategoriesClass>(TargetAuxData, "PrimaryCategories");	// NAME 2 builder: the 'PrimaryCategories' field
-	if (!categories || !categories->Is_Valid()) {
+	const UIManuCategoriesClass *categories = Find_Valid<UIManuCategoriesClass>(TargetAuxData, "PrimaryCategories");	// NAME 2 builder: the 'PrimaryCategories' field, when set
+	if (!categories) {
 		return;
 	}
 	UIManuNodeClass *tree = (UIManuNodeClass *)categories;
@@ -1249,12 +1249,12 @@ void UIManuClass::Update_Category_Icon(int level)
 	}
 }
 
-// The finds through Unknown_Find_Valid (two inline layers, above): out of line as the client's (0x5B4680) // device (D302): inline-layer x2, holds 0x5B4680
+// The set finds (auxdata.h's), out of line as the client's; the picks and the three icons through UIManuClass's inline Set_Selection and Update_Category_Icons, as ui_analyze's sister screen 0x545E40 (0x5B4680)
 void UIManuClass::Unknown_5B4680()
 {
-	UIManuCurrentCategoryClass *current = Unknown_Find_Valid<UIManuCurrentCategoryClass>(TargetAuxData, "CurrentItemCategory");
+	const UIManuCurrentCategoryClass *current = Find_Valid<UIManuCurrentCategoryClass>(TargetAuxData, "CurrentItemCategory");	// NAME 2 builder: the 'CurrentItemCategory' field, when set
 	if (current) {
-		UIManuCategoriesClass *categories = Unknown_Find_Valid<UIManuCategoriesClass>(TargetAuxData, "PrimaryCategories");
+		const UIManuCategoriesClass *categories = Find_Valid<UIManuCategoriesClass>(TargetAuxData, "PrimaryCategories");	// NAME 2 builder: the 'PrimaryCategories' field, when set
 		if (categories) {
 			UIManuNodeClass *tree = (UIManuNodeClass *)categories;
 			for (unsigned int a = 0; a < tree->Unknown084.size(); a++) {
@@ -1262,13 +1262,13 @@ void UIManuClass::Unknown_5B4680()
 				for (unsigned int b = 0; b < level1->Unknown1A8.size(); b++) {
 					UIManuLevel2Class *level2 = level1->Unknown1A8[b];
 					for (unsigned int c = 0; c < level2->Unknown230.size(); c++) {
-						if (current->Value == level2->Unknown230[c]->Unknown1A8) {
-							Unknown0B80[0] = a;
-							Unknown0B80[1] = b;
-							Unknown0B80[2] = c;
-							Update_Category_Icon(0);
-							Update_Category_Icon(1);
-							Update_Category_Icon(2);
+						if (current->Get_Value() == level2->Unknown230[c]->Unknown1A8) {
+							Set_Selection(a, b, c);
+							Update_Category_Icons();
+
+
+
+
 							return;
 						}
 					}
@@ -1448,19 +1448,19 @@ inline bool UIManuClass::Unknown_All_Levels_Checked()
 
 
 
-// 0x5B4B10 the names of the Min / Max / filter finds block-scoped locals (the client re-addresses them with lea after Get_Lookup; a temporary's ctor result would stay in esi); two dead size reads after the ExpectedQuality site (D302 device)
+// 0x5B4B10 the five fields on auxdata.h's set find with the literal (the client's three name slots {NegotiatedCost, MinimumQuality} {MaximumQuality} {ExpectedQuality, TechLevelFilterBitfield} are those of five function-level temporaries), the values through Get_Value(); the client calls the first and the fourth find out of line (0x4138E0): the first by its place, the fourth through Find_Set_Target_Field (a marked device). F3 c1-c4
 void UIManuClass::Unknown_5B4B10()
 {
 	MoneyType cost;	// NAME 2 builder
-	DeltaTemplate<MoneyType> *negotiated = Unknown_Find_Valid<DeltaTemplate<MoneyType> >(TargetAuxData, "NegotiatedCost");	// NAME 2 builder
+	const DeltaMoney *negotiated = Find_Valid<DeltaMoney>(TargetAuxData, "NegotiatedCost");	// NAME 2 builder
 	if (negotiated) {
-		cost = negotiated->Value;
+		cost = negotiated->Get_Value();
 	}
 	Unknown_5B1AF0(1, true, cost.Amount_As_Text(false).c_str());
 
-	DeltaTemplate<float> *min; { AuxDataName name("MinimumQuality"); min = Unknown_Find_Set_Field<DeltaTemplate<float> >((DeltaContainer *)TargetAuxData, name); }	// NAME 2 builder [min, name]
-	DeltaTemplate<float> *max; { AuxDataName name("MaximumQuality"); max = Unknown_Find_Set_Field<DeltaTemplate<float> >((DeltaContainer *)TargetAuxData, name); }	// NAME 2 builder [max, name]
-	DeltaTemplate<float> *expected = Unknown_Find_Valid<DeltaTemplate<float> >(TargetAuxData, "ExpectedQuality"); ((DeltaContainer *)TargetAuxData)->Children.size(); ((DeltaContainer *)TargetAuxData)->Children.size();	// device (D302): dead-read x2, holds 0x5B4B10 (!= NULL tests or a named-name Set_Field find do not replace them, D1): two dead size reads after this site: this find goes out of line as the client's 0x546710 and the filter's Cast alone out of line (with NegotiatedCost through Unknown_Find_Valid and the set test in auxdata.h's flat form; 0-1 or 3-5 not exact, KD)  // NAME 2 builder
+	const DeltaTemplate<float> *min = Find_Valid<DeltaTemplate<float> >(TargetAuxData, "MinimumQuality");	// NAME 2 builder
+	const DeltaTemplate<float> *max = Find_Valid<DeltaTemplate<float> >(TargetAuxData, "MaximumQuality");	// NAME 2 builder
+	const DeltaTemplate<float> *expected = Find_Set_Target_Field<DeltaTemplate<float> >(TargetAuxData, "ExpectedQuality");	// NAME 2 builder
 
 
 
@@ -1468,7 +1468,7 @@ void UIManuClass::Unknown_5B4B10()
 
 	char text[64];
 	if (min && max) {
-		float min_quality = min->Value; float max_quality = max->Value;
+		float min_quality = min->Get_Value(); float max_quality = max->Get_Value();	// NAME 2 builder [min_quality, max_quality]
 		if (min_quality != -1.0f && max_quality != -1.0f) {
 		FAIL_IF(min_quality < 0.0f) min_quality = 0.0f;
 		FAIL_IF(max_quality > 3.0f) max_quality = 3.0f;
@@ -1484,7 +1484,7 @@ void UIManuClass::Unknown_5B4B10()
 	Unknown_5B1AF0(2, true, text);
 
 	if (expected) {
-		float expected_quality = expected->Value;
+		float expected_quality = expected->Get_Value();	// NAME 2 builder
 		if (expected_quality == -1.0f) {
 			sprintf(text, Unknown_B81880[2]);
 		} else {
@@ -1500,29 +1500,29 @@ void UIManuClass::Unknown_5B4B10()
 	}
 	Unknown_5B1AF0(3, true, text);
 
-	UIManuTechLevelFilterClass *filter; { AuxDataName name("TechLevelFilterBitfield"); filter = Unknown_Find_Set_Field<UIManuTechLevelFilterClass>((DeltaContainer *)TargetAuxData, name); }	// a named, block-scoped name: the client re-addresses it (lea) after Get_Lookup, a temporary's ctor result would be kept in esi  // NAME 2 builder [filter, name]
-	if (filter) { unsigned int bits = filter->Value;
+	const UIManuTechLevelFilterClass *filter = Find_Valid<UIManuTechLevelFilterClass>(TargetAuxData, "TechLevelFilterBitfield");	// NAME 2 builder
+	if (filter) { unsigned int bits = filter->Get_Value();	// NAME 2 builder
 		for (int i = 1; i < 10; i++) {
 			Set_Tech_Level_Filter(i, (bits & (1 << (i - 1))) != 0, 1);
 		}
 	}
-	// (the dead member sum B9 kept here is not needed with the block-scoped names: with it res 19)
+
 }
 
 #include "..\common\item_template.h"
 // 0x5B5CD0
-static std::string Get_Manufacture_Target_Name(DeltaContainer *auxdata, ClientClass *client)	// NAME 3 agree qwen+sonnet [auxdata 2 builder, client 2 builder]; was Unknown_5B5CD0: neutral (D10) / the FAIL_IFs'
+static std::string Get_Manufacture_Target_Name(AuxDataClass *auxdata, ClientClass *client)	// NAME 3 agree qwen+sonnet [auxdata 2 builder, client 2 builder]; was Unknown_5B5CD0: neutral (D10) / the FAIL_IFs'
 {
 	static std::string unknown_item("Unknown Item");
 	FAIL_IF(!auxdata) return(unknown_item);
 	FAIL_IF(!client) return(unknown_item);
-	AuxDataName name("ManufactureTarget");
-	UIManuComponentsClass *target_item_auxdata_set = Unknown_Find_Set_Field<UIManuComponentsClass>(auxdata, name);	// NAME 2 builder
+
+	const UIManuComponentsClass *target_item_auxdata_set = Find_Valid<UIManuComponentsClass>(auxdata, "ManufactureTarget");	// NAME 2 builder
 	FAIL_IF(!target_item_auxdata_set) return(unknown_item);
-	target_item_auxdata_set->Children.begin();	// device (D302): dead-read x1, holds 0x5B5CD0 0x5B5320 (removing it loses both under verify, N1; front() / *begin() give removal's code, D10 on 0x5EE460); not the client's: a dead read (D130 / D272) spends the inline budget the client spent (the find out of line, 0x5B7050; begin() costs one expansion, Get_Size two: with Get_Size the '!item_template' copy's _Tidy stays a call)
 
 
-	int item_template_id = ((DeltaItemContainer *)target_item_auxdata_set->Children[0])->ItemTemplateID.Value;  // NAME 2 builder
+
+	int item_template_id = ((DeltaItemContainer *)target_item_auxdata_set->Items[0])->ItemTemplateID.Get_Value();  // NAME 2 builder
 	FAIL_IF(item_template_id == -1) return(unknown_item);
 
 	ItemTemplateClass *item_template = Find_Item_Template(item_template_id, (ClientClass *)client);
@@ -1561,36 +1561,36 @@ static std::string Get_Validity_Message(int validity)	// NAME 3 agree qwen+sonne
 
 // @0x5B5320
 void UIManuClass::Unknown_5B5320()
-{		DeltaTemplate<UnknownB01394Enum> *validity = Unknown_Manu_Raw_Field<DeltaTemplate<UnknownB01394Enum> >(TargetAuxData, "Validity");	// NAME 2 builder: the 'Validity' field
-	if (validity && validity->Is_Changed()) {
-		int value = validity->Value; std::string reason = Get_Validity_Message(value);
+{	const DeltaTemplate<UnknownB01394Enum> *validity = Find_Changed<DeltaTemplate<UnknownB01394Enum> >(TargetAuxData, "Validity");	// NAME 2 builder: the 'Validity' field, when changed
+	if (validity) {
+		int value = validity->Get_Value(); std::string reason = Get_Validity_Message(value);	// NAME 2 builder [value, reason]
 		if (reason.length() && !Unknown0BB4) {
-			ClientClass *client = Client; std::string item = Get_Manufacture_Target_Name((DeltaContainer *)TargetAuxData, client);	// NAME 2 builder [client, item]
+			ClientClass *client = Client; std::string item = Get_Manufacture_Target_Name((AuxDataClass *)TargetAuxData, client);	// NAME 2 builder [client, item]
 			std::string message = "Unable to create " + item + std::string(". ") + reason + ".";
 			((SpaceClientClass *)((ClientClass *)Client)->As_Space_Client())->Unknown_74D990(0x11, (char *)message.c_str(), 0);
 		}
 	}
 
-	MoneyType cost;		DeltaTemplate<MoneyType> *negotiated = Unknown_Manu_Raw_Field<DeltaTemplate<MoneyType> >(TargetAuxData, "NegotiatedCost");	// NAME 2 builder [negotiated 2]
-	if (negotiated && negotiated->Is_Changed()) {
-		cost = negotiated->Value;
+	MoneyType cost;	const DeltaMoney *negotiated = Find_Changed<DeltaMoney>(TargetAuxData, "NegotiatedCost");	// NAME 2 builder [negotiated 2]
+	if (negotiated) {
+		cost = negotiated->Get_Value();
 		Unknown_5B1AF0(1, true, cost.Amount_As_Text(false).c_str());
 	}
-		DeltaTemplate<float> *minimum_field = Unknown_Manu_Raw_Field<DeltaTemplate<float> >(TargetAuxData, "MinimumQuality");	// NAME 2 builder; was min_f
-	DeltaTemplate<float> *min = (minimum_field && minimum_field->Is_Changed()) ? minimum_field : NULL;	// NAME 2 builder [min 2]
+	const DeltaTemplate<float> *min = Find_Changed<DeltaTemplate<float> >(TargetAuxData, "MinimumQuality");	// NAME 2 builder [min 2]
 
-		DeltaTemplate<float> *maximum_field = Unknown_Manu_Raw_Field<DeltaTemplate<float> >(TargetAuxData, "MaximumQuality");	// NAME 2 builder; was max_f
-	DeltaTemplate<float> *max = (maximum_field && maximum_field->Is_Changed()) ? maximum_field : NULL;	// NAME 2 builder [max 2]
 
-		DeltaTemplate<float> *expected_field = Unknown_Manu_Raw_Field<DeltaTemplate<float> >(TargetAuxData, "ExpectedQuality");	// NAME 2 builder; was expected_f
-	DeltaTemplate<float> *expected = (expected_field && expected_field->Is_Changed()) ? expected_field : NULL;	// NAME 2 builder [expected 2]
+	const DeltaTemplate<float> *max = Find_Changed<DeltaTemplate<float> >(TargetAuxData, "MaximumQuality");	// NAME 2 builder [max 2]
+
+
+	const DeltaTemplate<float> *expected = Find_Changed<DeltaTemplate<float> >(TargetAuxData, "ExpectedQuality");	// NAME 2 builder [expected 2]
+
 
 
 
 	char text[32];
 	if (min && max) {
-		float min_quality = min->Value;
-		float max_quality = max->Value;
+		float min_quality = min->Get_Value();	// NAME 5 assert ('min_quality < 0.0f', 0x5B4B10's FAIL_IF text)
+		float max_quality = max->Get_Value();	// NAME 5 assert ('max_quality > 3.0f', 0x5B4B10's FAIL_IF text)
 		if (min_quality != -1.0f && max_quality != -1.0f) {
 
 
@@ -1637,7 +1637,7 @@ void UIManuClass::Unknown_5B5320()
 	}
 
 	if (expected) {
-		float expected_quality = expected->Value;
+		float expected_quality = expected->Get_Value();	// NAME 5 assert ('expected_quality < 0.0f', the FAIL_IF below)
 		if (expected_quality == -1.0f) {
 			strcpy(text, Unknown_B81880[2]);
 		} else {
@@ -1648,9 +1648,9 @@ void UIManuClass::Unknown_5B5320()
 		}
 		Unknown_5B1AF0(3, true, text);
 	}
-		UIManuTechLevelFilterClass *filter = Unknown_Manu_Raw_Field<UIManuTechLevelFilterClass>(TargetAuxData, "TechLevelFilterBitfield");	// NAME 2 builder: the 'TechLevelFilterBitfield' field
-	if (filter && filter->Is_Changed()) {
-		int bits = filter->Value; for (int i = 1; i < 10; i++) {
+	const UIManuTechLevelFilterClass *filter = Find_Changed<UIManuTechLevelFilterClass>(TargetAuxData, "TechLevelFilterBitfield");	// NAME 2 builder: the 'TechLevelFilterBitfield' field, when changed
+	if (filter) {
+		int bits = filter->Get_Value(); for (int i = 1; i < 10; i++) {	// NAME 2 builder [bits, i]
 			Set_Tech_Level_Filter(i, (bits & (1 << (i - 1))) != 0, 1);
 		}
 	}
@@ -1857,9 +1857,9 @@ void UIManuClass::Unknown_5B6D30()
 **	statements or a chained assignment keep -1 in a register across the rows' loop, memset goes through a pointer),
 **	while the constructor's are a memset. The tree checks 0x5B3B90 / 0x5B3CA0 call the next level's check (inlined: the
 **	level pointer hoisted, the vector indexed again on every pass). 0x5B1AF0 reads the name into a local before the
-**	mesh. The formula lists are found through one inline helper holding the AuxDataName (one stack slot for both
-**	names, as co.cpp's Find_Aux); 0x5B3640's two finds are 0x5B3580(true) inlined (the client's out-of-line
-**	copy of the local Unknown_Find_Valid template is 0x5B6DB0). The player id the packets carry is the space client's
+**	mesh. The formula lists are found through auxdata.h's set find (its UIManuListClass copy out of line is
+**	0x5B6DB0); 0x5B3640's first find is written out, its second is 0x5B3580(true) inlined; 0x5B3850 picks the
+**	list in an if / else of its own. The player id the packets carry is the space client's
 **	+0x1138 (ClientClass::PlayerID).
 **
 **	The target's texts 0x5B4B10 (lines 1473-1495) and 0x5B5320 (1625-1646) read the money and float fields through
@@ -1871,9 +1871,9 @@ void UIManuClass::Unknown_5B6D30()
 **	EXACT notes; most are the client's inline budget: it calls finds, casts or the tree checks out of line where this
 **	compile inlines them). The static __int64 0x5AF9D0 initialises is the filter request interval.
 */
-template UIManuListClass *Unknown_Find_Field<UIManuListClass>(DeltaContainer *root, const AuxDataName &name);	// D164: not the client's form; emits auxdata.h's find for the lists out of line (0x5B70C0, which the client's 0x5B16C0 calls) now that 0x5B5320's 'PreviousAttempts' find is 0x5B3580's set find (0x5B6DB0)
-template UIManuComponentsClass *Unknown_Find_Field<UIManuComponentsClass>(DeltaContainer *root, const AuxDataName &name);	// D164: not the client's form; emits auxdata.h's 'ManufactureTarget' find out of line (0x5B7050, which the client's 0x5B5CD0 calls)
-template class UnknownRTTIClass<UIManuTechLevelFilterClass>;	// D164: emits the filter Cast out of line (0x5B7300, which the client's 0x5B4B10 calls)
+template UIManuListClass *Find<UIManuListClass>(DeltaContainer *root, const AuxDataName &name);	// D164: not the client's form; emits auxdata.h's find for the lists out of line (0x5B70C0, which the client's 0x5B16C0 calls) now that 0x5B5320's 'PreviousAttempts' find is 0x5B3580's set find (0x5B6DB0)
+template UIManuComponentsClass *Find<UIManuComponentsClass>(DeltaContainer *root, const AuxDataName &name);	// D164: not the client's form; emits auxdata.h's 'ManufactureTarget' find out of line (0x5B7050, which the client's 0x5B5CD0 calls)
+template UIManuTechLevelFilterClass *safe_cast<UIManuTechLevelFilterClass>(DeltaItem *);	// D164: emits the filter Cast out of line (0x5B7300, which the client's 0x5B4B10 calls)
 
 // 0x5B0BB0 is exact: retain a 256-byte label buffer, assign the player ID at its packet argument,
 // name the font-manager mesh input and copy sort values before their setters. All original callbacks

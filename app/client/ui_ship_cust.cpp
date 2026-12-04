@@ -105,8 +105,8 @@ static const char *WingStyleNames[3] = { "WING00_buy_ship01", "WING01_buy_ship01
 
 
 
-// (the set-field find: auxdata.h's Unknown_Find_Set_Field; BD1, was this file's UIShipCust_Find_Valid)
-// (the changed-field find: auxdata.h's Unknown_Find_Changed_Field_By_Name, the name built here as for the set find; was this file's UIShipCust_Find_Changed)
+// (the set-field find: auxdata.h's Find_Valid; BD1, was this file's UIShipCust_Find_Valid)
+// (the changed-field find: auxdata.h's Find_Changed, the name built here as for the set find; was this file's UIShipCust_Find_Changed)
 // 0xBB9654 is WW3D::ThumbnailEnabled (ww3d.cpp, initial true): WW3D::Set_Thumbnail_Enabled (the constructor clears it, the destructor sets it)
 
 // The pages' font styles and string files (0xB894A0)
@@ -2043,15 +2043,15 @@ void StarbaseShipCustomizeInterface::Unknown_61E8B0() {
 // @0x61E8E0
 void StarbaseShipCustomizeInterface::Unknown_61E8E0(bool any)
 {
-	DeltaContainer *aux = (DeltaContainer *)Client->As_Space_Client()->AuxData;
-	DeltaTemplate<MoneyType> *money;	// NAME 2 builder
+	AuxDataClass *aux = (AuxDataClass *)Client->As_Space_Client()->AuxData;	// NAME 2 builder
+	const DeltaMoney *money;	// NAME 2 builder
 	if (any) {
-		money = Unknown_Find_Set_Field<DeltaTemplate<MoneyType> >(aux, "Money");
+		money = Find_Valid<DeltaMoney>(aux, "Money");
 	} else {
-		money = Unknown_Find_Changed_Field_By_Name<DeltaTemplate<MoneyType> >(aux, "Money");
+		money = Find_Changed<DeltaMoney>(aux, "Money");
 	}
 	if (money) {
-		Unknown320 = money->Value;
+		Unknown320 = money->Get_Value();
 		FontSys *text = NULL;
 		switch (Page) {
 			case 0: text = TheFontManager->Get_Style("credits_buy_ship01", InterfaceMesh->Peek_Object()); break;

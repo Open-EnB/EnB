@@ -300,7 +300,7 @@ void UIPetitionPlayerNameClass::Unknown_60()
 	NameEditor->Update();
 }
 
-template<> inline DeltaString *Unknown_Find_Set_Field<DeltaString>(DeltaContainer *root, const AuxDataName &name) { DeltaString *t = Unknown_Find_Field<DeltaString>(root, name); root->Children.size(); root->Children.size(); root->Children.size(); root->Children.size(); root->Children.size(); root->Children.size(); if (t) { if (t->Is_Valid()) { return(t); } } return(NULL); }	// auxdata.h's Find_Set_Field instance spelled out: its six dead reads (D272, provisional) send rtti.h's Cast 0x5469C0 out of line at both lookups of 0x5D6EE0 (five or seven: not exact)	// NAME 2 builder [t 1]
+
 // 0x5D6EE0
 bool UIPetitionPlayerNameClass::Process_Input(int key)
 {
@@ -317,19 +317,17 @@ bool UIPetitionPlayerNameClass::Process_Input(int key)
 				ClientObjectClass *target = sclient->Get_Target();	// NAME 3 agree qwen+sonnet: neutral (D10)
 				if (target && target->Type == 1) {
 					SoundLibrary::Play_2D_Sound("fontclick.wav", 2);
-					AuxDataName owner("Owner");
-					DeltaString *t = Unknown_Find_Set_Field<DeltaString>((DeltaContainer *)target->AuxData, owner);	// NAME 1: neutral (D10)
+					const DeltaString *t = Find_Valid<DeltaString>(target->AuxData, "Owner");	// NAME 1: neutral (D10)
 					if (!t) {
-						AuxDataName field("Name");
-						t = Unknown_Find_Set_Field<DeltaString>((DeltaContainer *)target->AuxData, field);
+						t = Find_Valid<DeltaString>(target->AuxData, "Name");
 					}
-					const char *name = t ? t->String : "Unknown";	// NAME 3 agree qwen+sonnet: neutral (D10)
-					bool append = NameEditor->TextChanged;	// NAME 3 agree qwen+sonnet: neutral (D10)
+					const char *name = t ? t->Get() : "Unknown";	// NAME 3 agree qwen+sonnet: neutral (D10)
+					bool append = NameEditor->Has_Text();	// NAME 3 agree qwen+sonnet: neutral (D10)
 					if (append) {
 						NameEditor->Set_Text("; ", true);
 					}
 					NameEditor->Set_Text(name, append);
-					NameEditor->TextChanged = true;
+					NameEditor->Set_Has_Text(true);
 					return(true);
 				}
 				sclient->Unknown_74D990(0x13, "Player target must be selected!", 0);

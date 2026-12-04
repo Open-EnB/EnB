@@ -54,8 +54,8 @@ LegoModelInfoStruct Unknown_729770(ClientClass *client, int base_asset, float sc
 	}
 	LegoModelInfoStruct model;
 	model.AssetId = base_asset;
-	float hsv[3] = {0.0f, 0.0f, 0.0f};
-	model.Model = Create_Get(ClientObjectClass::Unknown_6F5140(base_asset, client, scale, hsv));
+
+	model.Model = Create_Get(ClientObjectClass::Unknown_6F5140(base_asset, client, scale, Vector3(0.0f, 0.0f, 0.0f)));
 	if (model.Model == NULL) {
 		return(_null);
 	}

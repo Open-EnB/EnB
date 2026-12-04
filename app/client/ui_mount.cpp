@@ -270,17 +270,17 @@ void UIMountClass::Build_Mount_Points()
 
 	FAIL_IF(!cobj) return;
 
-	DeltaContainer *auxdata = (DeltaContainer *)cobj->AuxData;
+	AuxDataClass *auxdata = cobj->AuxData;	// NAME 2 builder
 	FAIL_IF(!auxdata) return;
-	DeltaString *model_name;
-	{ AuxDataName model_field("Inventory.EquipMountModel"); model_name = Unknown_Find_Set_Field<DeltaString>(auxdata, model_field); }
+	const DeltaString *model_name = Find_Valid<DeltaString>(auxdata, "Inventory.EquipMountModel");	// NAME 2 builder
+
 	if (!model_name) return;
 	const char *model_file = model_name->Get();
-	DeltaArray<InvSlotStruct> *mounts;  // NAME 2 builder
-	{ AuxDataName mounts_field("Inventory.Mounts"); mounts = Unknown_Find_Set_Field<DeltaArray<InvSlotStruct> >(auxdata, mounts_field); }  // NAME 2 builder
+	const DeltaArray<InvSlotStruct> *mounts = Find_Valid<DeltaArray<InvSlotStruct> >(auxdata, "Inventory.Mounts");  // NAME 2 builder
+
 	if (!mounts) return;
-	DeltaItemArrayClass<DeltaString> *bone_names;
-	{ AuxDataName bones_field("Inventory.MountBoneNames"); bone_names = Unknown_Find_Set_Field<DeltaItemArrayClass<DeltaString> >(auxdata, bones_field); }
+	const DeltaItemArrayClass<DeltaString> *bone_names = Find_Valid<DeltaItemArrayClass<DeltaString> >(auxdata, "Inventory.MountBoneNames");	// NAME 2 builder
+
 	if (!bone_names) return;
 
 	Model = AssetManager->Create_Render_Obj(model_file);
@@ -318,7 +318,7 @@ void UIMountClass::Build_Mount_Points()
 		}
 	}
 
-	int count = mounts->Children.size();
+	int count = mounts->Items.size();	// NAME 2 builder
 	Vector2 button_size(-1.0f, -1.0f);	// NAME 1 [button_size, min_v, max_v]: neutral
 	float &button_w = button_size.X; float &button_h = button_size.Y;
 	ViewportClass vp = Camera->Get_Viewport();
@@ -382,9 +382,9 @@ void UIMountClass::Build_Mount_Points()
 
 
 	for (int i = 0; i < count; i++) {
-		InvSlotStruct *mount = &mounts->Get_Value(i);
+		const InvSlotStruct *mount = &mounts->Get_Value(i);	// NAME 2 builder
 		if (!mount->I00) continue;
-		DeltaString *ds = (DeltaString *)bone_names->Children[i]; const char *bone_name = ds->Get();
+		DeltaString *ds = (DeltaString *)bone_names->Items[i]; const char *bone_name = ds->Get();	// NAME 2 builder [ds 1, bone_name]
 		if (!bone_name) continue;
 		int boneidx = Model->Get_Bone_Index(bone_name);
 		if (strlen(bone_name) != 0) {

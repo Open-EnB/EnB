@@ -220,14 +220,14 @@ bool FactionInterface::Process_Input(int key)
 #include "..\shared\auxdata\auxdata.h"
 #include "aux_player.h"				// (after auxdata.h, as ui_buff.cpp)
 
-// A field under root that is set (+0x70), else NULL (auxdata.h's Unknown_Find_Set_Field); and one changed since (+0x70 above 1): auxdata.h's Unknown_Find_Changed_Field_By_Name
+// A field under root that is set (+0x70), else NULL (auxdata.h's Find_Valid); and one changed since (+0x70 above 1): auxdata.h's Find_Changed
 
 
 
 
 
 // 0x58DC20
-// NOT EXACT: masked 154 (50 with two dead Faction.Children.size() at the end, removed under D302; attempts.py 0x58DC20); register (the client keeps the reputation in esi and its frame slot after the order's, +0x28; this keeps it in ebx, at +0x14; the rest is the client's, including the tail call made a jump)
+// NOT EXACT: masked 154 (50 with two dead Faction.Items.size() at the end, removed under D302; attempts.py 0x58DC20); register (the client keeps the reputation in esi and its frame slot after the order's, +0x28; this keeps it in ebx, at +0x14; the rest is the client's, including the tail call made a jump)
 void FactionInterface::Unknown_58DC20(bool arg)
 {
 	FAIL_IF(!Get_Client()) return;
@@ -237,16 +237,16 @@ void FactionInterface::Unknown_58DC20(bool arg)
 	PlayerAuxDataClass *aux_data = sclient->AuxData;  // NAME 2 builder
 	FAIL_IF(!aux_data) return;
 
-	DeltaReputationContainer *reputation;  // NAME 2 builder
+	const DeltaReputationContainer *reputation;  // NAME 2 builder
 	if (arg) {
-		reputation = Unknown_Find_Set_Field<DeltaReputationContainer>((DeltaContainer *)aux_data, "Reputation");
+		reputation = Find_Valid<DeltaReputationContainer>((AuxDataClass *)aux_data, "Reputation");
 	} else {
-		reputation = Unknown_Find_Changed_Field_By_Name<DeltaReputationContainer>((DeltaContainer *)aux_data, "Reputation");
+		reputation = Find_Changed<DeltaReputationContainer>((AuxDataClass *)aux_data, "Reputation");
 	}
 	if (!reputation) return;
 
 	const char *affiliation = reputation->Affiliation.Get(); AffiliationFont->Change_Text(affiliation, 0);	// NAME 2 [affiliation]: what it holds
-	int count = reputation->Faction.Children.size();
+	int count = reputation->Faction.Items.size();	// NAME 2 builder
 	int shown = 0;
 	int listed = 0;
 	int order = 0;
@@ -255,7 +255,7 @@ void FactionInterface::Unknown_58DC20(bool arg)
 		while (index < 0) {
 			if (order >= 22) break;
 			for (int j = 0; j < count; j++) {
-				if (((DeltaFaction *)reputation->Faction.Children[j])->Order.Value == order) {
+				if (((DeltaFaction *)reputation->Faction.Items[j])->Order.Value == order) {
 					index = j;
 					break;
 				}
@@ -263,11 +263,11 @@ void FactionInterface::Unknown_58DC20(bool arg)
 			order++;
 		}
 		if (index < 0) break;
-		const char *name = ((DeltaFaction *)reputation->Faction.Children[index])->Name.Get();
+		const char *name = ((DeltaFaction *)reputation->Faction.Items[index])->Name.Get();	// NAME 2 builder
 		if (name && *name) {
 			listed++;
 			if (i >= UnknownC0 && shown < 6) {
-				float reaction = ((DeltaFaction *)reputation->Faction.Children[index])->Reaction.Value;
+				float reaction = ((DeltaFaction *)reputation->Faction.Items[index])->Reaction.Value;	// NAME 2 builder
 				FactionButtons[shown]->Set_Faction(name, reaction);
 				FactionButtons[shown]->Enable(true);
 				char text[32];

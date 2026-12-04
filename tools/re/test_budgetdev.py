@@ -530,6 +530,28 @@ class CheckTest(unittest.TestCase):
                 f.write('ours\tretail\tverdict\nOldName\tNewName\tkeep\nWeak\tOther\tweak\n')
             self.assertEqual(B.class_renames(td), {'OldName': 'NewName'})
             self.assertEqual(B.main(['check', '--since', 'HEAD', '--repo', td]), 0)
+            # a member renamed across the tree (MEMBER_RENAMES): the dead read that names it is not new
+            old = '// 0x401000\nvoid A::f()\n{\n\tGo(); root->Children.size();\n}\n'
+            with open(p, 'w', newline='\n') as f:
+                f.write(old)
+            run('commit', '-qam', 'm')
+            with open(p, 'w', newline='\n') as f:
+                f.write(old.replace('Children', 'Items'))
+            self.assertEqual(B.main(['check', '--since', 'HEAD', '--repo', td]), 0)
+            # a function with no address renamed in place keeps its device (C29: LookupClass::Is_Set -> DeltaLookup::Is_Valid)
+            old = 'bool OldClass::Is_Set(int i)\n{\n\tGo(); List.size();\n\treturn(true);\n}\n'
+            with open(p, 'w', newline='\n') as f:
+                f.write(old)
+            run('commit', '-qam', 'c')
+            with open(p, 'w', newline='\n') as f:
+                f.write(old.replace('OldClass::Is_Set', 'NewClass::Is_Valid'))
+            self.assertEqual(B.main(['check', '--since', 'HEAD', '--repo', td]), 0)
+            with open(p, 'w', newline='\n') as f:       # renamed and one read more: added
+                f.write(old.replace('OldClass::Is_Set', 'NewClass::Is_Valid').replace('List.size();', 'List.size(); List.size();'))
+            self.assertEqual(B.main(['check', '--since', 'HEAD', '--repo', td]), 1)
+            with open(p, 'w', newline='\n') as f:       # a dead find under auxdata.h's client names is a dead read
+                f.write(old.replace('Go();', 'Go(); Find_Valid<DeltaTemplate<int> >(root, "Name");'))
+            self.assertEqual(B.main(['check', '--since', 'HEAD', '--repo', td]), 1)
         finally:
             B._CTX.clear()
             B._CTX.update(saved)

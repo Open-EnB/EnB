@@ -283,6 +283,7 @@ Landing and bring-over (the lander does the landing; these are what you see arou
   warn when the linked client has no movie library).
 - **Stacked builders (`--base wt/P`) pay a rebase with its own verify** after P lands, and conflict when another landed
   branch touched the same file (a shared header's users): prefer landing P first when the lock is free.
+- **`wt.py rebase` of a worktree stacked on a branch that was itself rebased before it landed refuses for good** (the parent's commits differ from the landed ones): make a fresh worktree on the run head and re-apply the stacked commits by script. (Without the refusal it replays the parent's dropped commits: stack only for measuring.)
 - **A `wt.py rebase` record goes stale when another branch lands after it** (the next bring-over refuses the branch
   for the newly landed functions, "lost outright"): rebase immediately before the landing, and only a branch that
   needs it (a conflict, a landed parent); bring-over cherry-picks unrebased branches itself. Read the whole rebase
@@ -432,7 +433,7 @@ Stop times, launchers and POC checks:
   Bash set `MSYS_NO_PATHCONV=1` (also for `agy -p /usage`); agy runs its commands in PowerShell whatever the brief
   says; the stream's `usage` is per turn: sum the lines for a running item. `tools/agy/launch.sh` wants `RUN_DIR`
   relative to the repo.
-- **The preflight budget gate (2026-12-03, T1, C11, C62):** `wt.py bring-over` / `--preflight-only` runs `budgetdev.py check --since <base>` from the *target's* tree and refuses new or more dead reads (`--skip-budget UNIT` waives it). A branch that carries its own EVIDENCE row for client code (F4's 0x6CA0C0 Get_Length calls) is refused by the target's older table: land it with `--skip-budget UNIT` and name the row in the log. A `check --since` from a stale base counts others' devices: use the base commit.
+- **The preflight budget gate (2026-12-03, T1, C11, C62):** `wt.py bring-over` / `--preflight-only` runs `budgetdev.py check --since <base>` from the *target's* tree and refuses new or more dead reads (`--skip-budget UNIT` waives it). A branch that carries its own EVIDENCE row for client code (F4's 0x6CA0C0 Get_Length calls) is refused by the target's older table: land it with `--skip-budget UNIT` and name the row in the log. A `check --since` from a stale base counts others' devices: use the base commit. Run the preflight from the main tree: a worktree runs its own budgetdev.py, (the target's is the one that counts).
 - **`wt.py rebase` after a landing by cherry-pick keeps a ledger-only copy plus a cancelling record commit (PH6):** read `git log run..wt/X` and squash before landing.
 - **`run_branch.py release BUILDER` releases every claim the builder holds** (F3: all four, including the three it had worked and landed); `release UNIT` is the form for one claim.
 - **Builders' `declcensus --changed run/<date>` counts others' landed lines once the run head moved** (D10 reported 52 untagged in 33 files, the head had 0): run it at the builder's base commit; at the drain check it on the run head.
