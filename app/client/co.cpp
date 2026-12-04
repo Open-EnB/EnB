@@ -560,7 +560,7 @@ done:
 	}
 	return(tm);
 }
-// 0x6F3ED0 is out of line through auto_inline(off) at its definition, as the client; one Set_Target call per branch (the client pushes each argument and loads &Unknown134 per path), Current read through AccelClass::Get_Current (rate stored at once, the turn +0x140 first, 0x6F45E0 out of line in the inlined 0x6F4590 as the client) and Rotate_X through a Matrix3D reference (its x87 operand order)
+// 0x6F3ED0 is out of line through auto_inline(off) at its definition, as the client; one Set_Target call per branch (the client pushes each argument and loads &Unknown134 per path), Current read through AccelClass::Get_Current (rate stored at once, the turn +0x140 first, 0x6F45E0 out of line in the inlined 0x6F4590 as the client) and Rotate_X on tm itself (the x87 operand order follows Is_Organic's Get_Value(), its one inline call)
 // 0x6F3FA0 (slot +0x28's tilt: the turn +0x144 steered toward 0x6F3ED0's angle through +0x134, then the roll)
 void ClientObjectClass::Unknown_6F3FA0(Matrix3D &tm)
 {
@@ -592,7 +592,7 @@ void ClientObjectClass::Unknown_6F3FA0(Matrix3D &tm)
 		Unknown134.Update((float)WW3D::Get_Frame_Time());
 	}
 	Unknown144 = Unknown134.Get_Current() + Unknown144;
-	Matrix3D &m = tm; m.Rotate_X(Unknown144);
+	tm.Rotate_X(Unknown144);
 }
 
 
@@ -1173,10 +1173,10 @@ int ClientObjectClass::Unknown_6F5E20() { return(Type == 38); }
 // 0x6F5E40
 bool ClientObjectClass::Is_Organic()
 {
-	AuxDataName name("IsOrganic");
-	DeltaTemplate<bool> *t = Unknown_Find_Set_Field<DeltaTemplate<bool> >((DeltaContainer *)AuxData, name);	// NAME 1 neutral [t 1]: the found field
-	if (t) return(t->Value);
+	DeltaTemplate<bool> *t = Unknown_Find_Set_Field<DeltaTemplate<bool> >((DeltaContainer *)AuxData, "IsOrganic");	// NAME 1 neutral [t 1]: the found field
+	if (t) return(t->Get_Value());
 	return(false);
+
 }
 
 // 0x6F5ED0
@@ -2208,7 +2208,7 @@ void ClientObjectClass::Unknown_6FE1E0()
 // The levels as one chained assignment: VC6 then keeps the 1 in ebx for the levels, the hull level, the +0x104 stores and the Type <= 1 compare (the client's)
 // 0x6FEAC0 (unreferenced in the client) the damage state back to level 1: the model's levels and +0x104
 void ClientObjectClass::Unknown_6FEAC0()
-{	Unknown_Find_Field<DeltaTemplate<int> >(NULL, *(AuxDataName *)this); 	// device (D302): dead-read x1, holds 0x6FEAC0 (and the bool Cast 0x584FF0 out of line)
+{
 	Unknown_Damage_Reset();
 
 
@@ -2681,7 +2681,7 @@ template class UnknownRTTIClass<DeltaStatsContainer>;	// the CurrentStats find's
 **	FPU need an inline getter or setter (LightClass's setters in 0x6FC9A0, SphereClass::Init).
 **	0x6FFFF0 under D165's FAIL_IF (the && form): exact with no dead read since run 2026-12-02 (KD). The
 **	dead-code devices still in this file carry a 'device (D302)' mark on their line (D16, 2026-12-03:
-**	0x6FCB70, 0x6FEAC0, 0x6FFC80, 0x6F3ED0's auto_inline pair, 0x6FBEF0's two-level find helpers).
+**	0x6FCB70, 0x6FFC80, 0x6F3ED0's auto_inline pair; 0x6FEAC0's dead find went with Is_Organic's Get_Value(), run 2026-12-03 eve).
 */
 // VC6 symbol pad (not the client's code): the aux-data constructors (the roots' block above) match only when the
 // count of the declarations this file sees falls in a window of a cycle of 64 (tools/vc6/auxpad.py set N)
