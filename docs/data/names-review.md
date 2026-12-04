@@ -9,9 +9,9 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 |---|---|---|---|
 | 5 | the client names it (a string, RTTI, an assert, `__FILE__`, the thunk order) | 1818 | 661 |
 | 4 | unused | 0 | 0 |
-| 3 | two models agree, and the name follows the conventions | 6312 | 0 |
-| 2 | one namer's description of what it is or does | 7111 | 3218 |
-| 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 18624 | 5169 |
+| 3 | two models agree, and the name follows the conventions | 6311 | 0 |
+| 2 | one namer's description of what it is or does | 7120 | 3218 |
+| 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 18616 | 5168 |
 
 ## For review (score 3 and below)
 
@@ -1538,12 +1538,11 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `t` | `app/client/co.cpp:1185` | neutral: parameter of t |
 | 1 | `Unknown_6F58B0` | `app/client/co.cpp:1192` | untagged neutral name |
 | 1 | `Unknown_6F5F60` | `app/client/co.cpp:1201` | untagged neutral name |
-| 1 | `Unknown_Is_Field_Changed` | `app/client/co.cpp:1203` | untagged neutral name |
+| 1 | `Unknown_Find_Changed_Field_By_Name` | `app/client/co.cpp:1203` | untagged neutral name |
 | 1 | `ClientObjectClass::Unknown_Create_Aux_Root` | `app/client/co.cpp:1215` | neutral: neutral (D10) |
 | 1 | `unknown` | `app/client/co.cpp:1215` | neutral: parameter of ClientObjectClass::Unknown_Create_Aux_Root |
 | 1 | `t` | `app/client/co.cpp:1478` | neutral: the changed field |
 | 1 | `t` | `app/client/co.cpp:1478` | neutral: parameter of t |
-| 1 | `Unknown_Find_Changed_Field_By_Name` | `app/client/co.cpp:1478` | untagged neutral name |
 | 1 | `Unknown_74D990` | `app/client/co.cpp:1484` | untagged neutral name |
 | 1 | `t` | `app/client/co.cpp:1508` | neutral: the changed field |
 | 1 | `t` | `app/client/co.cpp:1508` | neutral: parameter of t |
@@ -3137,7 +3136,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_7A5890` | `app/client/galaxy_map_pip.cpp:155` | untagged neutral name |
 | 1 | `Unknown_7A72C0` | `app/client/galaxy_map_pip.cpp:160` | untagged neutral name |
 | 1 | `Unknown_7A7450` | `app/client/galaxy_map_pip.cpp:162` | untagged neutral name |
-| 1 | `Unknown_Is_Field_Changed` | `app/client/galaxy_map_pip.cpp:167` | untagged neutral name |
+| 1 | `Unknown_Find_Changed_Field_By_Name` | `app/client/galaxy_map_pip.cpp:166` | untagged neutral name |
 | 1 | `Unknown_53FCA0` | `app/client/galaxy_map_pip.cpp:174` | untagged neutral name |
 | 1 | `Unknown_53FD10` | `app/client/galaxy_map_pip.cpp:183` | untagged neutral name |
 | 1 | `Unknown_7A5980` | `app/client/galaxy_map_pip.cpp:186` | untagged neutral name |
@@ -8608,15 +8607,13 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown64` | `app/client/ui_buff.cpp:146` | untagged neutral name |
 | 1 | `Unknown_6870E0` | `app/client/ui_buff.cpp:146` | untagged neutral name |
 | 1 | `Unknown_5BB4F0` | `app/client/ui_buff.cpp:147` | untagged neutral name |
-| 1 | `n` | `app/client/ui_buff.cpp:188` | neutral: parameter of Unknown_Find_Aux_Field |
-| 1 | `r` | `app/client/ui_buff.cpp:188` | neutral: parameter of Unknown_Find_Aux_Field |
-| 1 | `Unknown_Find_Field` | `app/client/ui_buff.cpp:188` | untagged neutral name |
+| 1 | `Unknown_Find_Changed_Field_By_Name` | `app/client/ui_buff.cpp:188` | untagged neutral name |
 | 1 | `Unknown_5615C0` | `app/client/ui_buff.cpp:191` | neutral (D10) |
 | 1 | `info` | `app/client/ui_buff.cpp:191` | neutral (D10) |
 | 1 | `buff` | `app/client/ui_buff.cpp:191` | neutral (D10) |
 | 1 | `removal_time` | `app/client/ui_buff.cpp:195` | neutral (D10) |
 | 1 | `element_info` | `app/client/ui_buff.cpp:207` | neutral (D10) |
-| 1 | `Type_Of` | `app/client/ui_buff.cpp:216` | neutral (D10) |
+| 1 | `Add_New_Buff` | `app/client/ui_buff.cpp:216` | neutral: neutral (D10) |
 | 1 | `Unknown_42ECF0` | `app/client/ui_buff.cpp:222` | untagged neutral name |
 | 1 | `Unknown_666470` | `app/client/ui_buff.cpp:250` | untagged neutral name |
 | 1 | `Unknown_6664E0` | `app/client/ui_buff.cpp:254` | untagged neutral name |
@@ -9324,7 +9321,8 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `t` | `app/client/ui_cpit.cpp:1463` | neutral: parameter of t |
 | 1 | `Unknown_7BD980` | `app/client/ui_cpit.cpp:1616` | untagged neutral name |
 | 1 | `Unknown_79B2B0` | `app/client/ui_cpit.cpp:1630` | untagged neutral name |
-| 1 | `Unknown_Is_Field_Changed` | `app/client/ui_cpit.cpp:1744` | untagged neutral name |
+| 1 | `t` | `app/client/ui_cpit.cpp:1743` | neutral: the IsAutoFollowing field, a filler |
+| 1 | `t` | `app/client/ui_cpit.cpp:1743` | neutral: parameter of t |
 | 1 | `Unknown_6740E0` | `app/client/ui_cpit.cpp:1793` | untagged neutral name |
 | 1 | `Unknown_583DA0` | `app/client/ui_cpit.cpp:1861` | untagged neutral name |
 | 1 | `Unknown_583DC0` | `app/client/ui_cpit.cpp:1867` | untagged neutral name |
@@ -9799,7 +9797,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_54` | `app/client/ui_groupopt.cpp:62` | untagged neutral name |
 | 1 | `Unknown_7C` | `app/client/ui_groupopt.cpp:66` | untagged neutral name |
 | 1 | `Unknown_60` | `app/client/ui_groupopt.cpp:184` | untagged neutral name |
-| 1 | `Unknown_Is_Field_Changed` | `app/client/ui_groupopt.cpp:189` | untagged neutral name |
+| 1 | `Unknown_Find_Changed_Field_By_Name` | `app/client/ui_groupopt.cpp:188` | untagged neutral name |
 | 1 | `Unknown34` | `app/client/ui_groupopt.cpp:199` | untagged neutral name |
 | 1 | `Unknown_59B910` | `app/client/ui_groupopt.cpp:284` | untagged neutral name |
 | 1 | `Unknown_59BBC0` | `app/client/ui_groupopt.cpp:305` | untagged neutral name |
@@ -10404,12 +10402,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `UIManuCurrentCategoryClass` | `app/client/ui_manu.cpp:378` | neutral (D10): 'CurrentItemCategory' (an item id) |
 | 1 | `UnknownB0122CEnum` | `app/client/ui_manu.cpp:378` | untagged neutral name |
 | 1 | `Unknown_B81880` | `app/client/ui_manu.cpp:392` | neutral (D10) |
-| 1 | `Unknown_Find_Valid_Field` | `app/client/ui_manu.cpp:394` | neutral: neutral (D10): as ui_analyze.cpp's (two inline layers: the client's finds 0x546780 / 0x5467F0 out of line in 0x5B4680); Is_Valid as one conditional (the if form loses 0x5B4B10) |
-| 1 | `n` | `app/client/ui_manu.cpp:394` | neutral: parameter of Unknown_Find_Valid_Field |
-| 1 | `r` | `app/client/ui_manu.cpp:394` | neutral: parameter of Unknown_Find_Valid_Field |
-| 1 | `t` | `app/client/ui_manu.cpp:394` | neutral: parameter of Unknown_Find_Valid_Field |
-| 1 | `Unknown_Find_Valid` | `app/client/ui_manu.cpp:394` | neutral: parameter of Unknown_Find_Valid_Field |
-| 1 | `Unknown_Find_Field` | `app/client/ui_manu.cpp:394` | untagged neutral name |
+| 1 | `Unknown_Find_Set_Field` | `app/client/ui_manu.cpp:394` | untagged neutral name |
 | 1 | `Unknown_54` | `app/client/ui_manu.cpp:396` | untagged neutral name |
 | 1 | `Unknown_496AE0` | `app/client/ui_manu.cpp:401` | untagged neutral name |
 | 1 | `Unknown64` | `app/client/ui_manu.cpp:403` | untagged neutral name |
@@ -10425,7 +10418,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_5B4680` | `app/client/ui_manu.cpp:498` | untagged neutral name |
 | 1 | `Unknown_5B8DF0` | `app/client/ui_manu.cpp:501` | untagged neutral name |
 | 1 | `UnknownB01394Enum` | `app/client/ui_manu.cpp:510` | untagged neutral name |
-| 1 | `Unknown_Find_Set_Field` | `app/client/ui_manu.cpp:510` | untagged neutral name |
 | 1 | `Unknown_5B39B0` | `app/client/ui_manu.cpp:519` | untagged neutral name |
 | 1 | `Unknown_5B7880` | `app/client/ui_manu.cpp:534` | untagged neutral name |
 | 1 | `Unknown_69F440` | `app/client/ui_manu.cpp:555` | untagged neutral name |
@@ -10452,6 +10444,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `validity` | `app/client/ui_manu.cpp:1534` | neutral: parameter of Get_Validity_Message |
 | 1 | `Unknown_74D990` | `app/client/ui_manu.cpp:1570` | untagged neutral name |
 | 1 | `Unknown_5B6D30` | `app/client/ui_manu.cpp:1763` | untagged neutral name |
+| 1 | `Unknown_Find_Field` | `app/client/ui_manu.cpp:1874` | untagged neutral name |
 | 1 | `UnknownRTTIClass` | `app/client/ui_manu.cpp:1876` | untagged neutral name |
 | 1 | `ui_manu.h` | `app/client/ui_manu.h:4` | provisional header name for ui_manu.cpp |
 | 1 | `UIManuRowStruct` | `app/client/ui_manu.h:24` | neutral (D10) |
@@ -11647,7 +11640,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_5E3210` | `app/client/ui_ptrade.cpp:389` | untagged neutral name |
 | 1 | `t` | `app/client/ui_ptrade.cpp:406` | neutral |
 | 1 | `Unknown_Find_Set_Field` | `app/client/ui_ptrade.cpp:406` | untagged neutral name |
-| 1 | `Unknown_Is_Field_Changed` | `app/client/ui_ptrade.cpp:446` | untagged neutral name |
+| 1 | `Unknown_Find_Changed_Field_By_Name` | `app/client/ui_ptrade.cpp:446` | untagged neutral name |
 | 1 | `Unknown_64A220` | `app/client/ui_ptrade.cpp:458` | untagged neutral name |
 | 1 | `Unknown_64A240` | `app/client/ui_ptrade.cpp:461` | untagged neutral name |
 | 1 | `t` | `app/client/ui_ptrade.cpp:464` | neutral |
@@ -11904,7 +11897,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_695A00` | `app/client/ui_refinery.cpp:198` | untagged neutral name |
 | 1 | `Unknown_60` | `app/client/ui_refinery.cpp:238` | untagged neutral name |
 | 1 | `Unknown_5EDFD0` | `app/client/ui_refinery.cpp:241` | untagged neutral name |
-| 1 | `Unknown_Is_Field_Changed` | `app/client/ui_refinery.cpp:253` | untagged neutral name |
+| 1 | `Unknown_Find_Changed_Field_By_Name` | `app/client/ui_refinery.cpp:252` | untagged neutral name |
 | 1 | `Unknown_5B8DF0` | `app/client/ui_refinery.cpp:257` | untagged neutral name |
 | 1 | `UnknownB01394Enum` | `app/client/ui_refinery.cpp:264` | untagged neutral name |
 | 1 | `Unknown_Find_Set_Field` | `app/client/ui_refinery.cpp:264` | untagged neutral name |
@@ -11918,7 +11911,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_5EDA10` | `app/client/ui_refinery.cpp:585` | untagged neutral name |
 | 1 | `Unknown120` | `app/client/ui_refinery.cpp:593` | untagged neutral name |
 | 1 | `index` | `app/client/ui_refinery.cpp:625` | neutral (D10) |
-| 1 | `Unknown_Find_Changed_Field_By_Name` | `app/client/ui_refinery.cpp:640` | untagged neutral name |
 | 1 | `Unknown_74D990` | `app/client/ui_refinery.cpp:649` | untagged neutral name |
 | 1 | `Unknown_5EE7F0` | `app/client/ui_refinery.cpp:708` | neutral (D10) |
 | 1 | `validity` | `app/client/ui_refinery.cpp:708` | the 'Validity' value |
@@ -18970,11 +18962,12 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `event` | `app/client/bridge_int.h:73` | builder: parameter of On_Gadget_Flash |
 | 2 | `Client` | `app/client/bridge_int.h:82` | builder: the FAIL_IF's 'Client == NULL' (l.404) |
 | 2 | `buff_database.h` | `app/client/buff_database.h:18` | d24: header name assumed from the client's buff_database.cpp |
-| 2 | `Type` | `app/client/buff_database.h:30` | the ini key |
-| 2 | `IsGoodBuff` | `app/client/buff_database.h:34` | the ini key |
-| 2 | `Set_Instance` | `app/client/buff_database.h:43` | describes what it does |
-| 2 | `Find` | `app/client/buff_database.h:44` | describes what it does |
-| 2 | `Instance` | `app/client/buff_database.h:46` | describes what it holds |
+| 2 | `Get_Type` | `app/client/buff_database.h:29` | builder |
+| 2 | `Type` | `app/client/buff_database.h:31` | the ini key |
+| 2 | `IsGoodBuff` | `app/client/buff_database.h:35` | the ini key |
+| 2 | `Set_Instance` | `app/client/buff_database.h:44` | describes what it does |
+| 2 | `Find` | `app/client/buff_database.h:45` | describes what it does |
+| 2 | `Instance` | `app/client/buff_database.h:47` | describes what it holds |
 | 2 | `CamCtlGadgetClass` | `app/client/camctl.h:20` | d24: class-from-file (D24) for app\Client\camctl.cpp |
 | 2 | `outer` | `app/client/camctl.h:23` | builder: the asserts' |
 | 2 | `inner` | `app/client/camctl.h:23` | builder: the asserts' |
@@ -19293,6 +19286,8 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `client` | `app/client/co.h:266` | builder: parameter of Unknown_6F5140 |
 | 2 | `scale` | `app/client/co.h:266` | builder: parameter of Unknown_6F5140 |
 | 2 | `hsv` | `app/client/co.h:266` | builder: parameter of Unknown_6F5140 |
+| 2 | `Is_String_Field_Changed` | `app/client/co.h:268` | builder: the named DeltaString aux field changed (co.cpp, inline: the bool-only changed tests of string fields, 0x6FFC80, 0x700400's two) |
+| 2 | `name` | `app/client/co.h:268` | builder: parameter of Is_String_Field_Changed |
 | 2 | `Node` | `app/client/co.h:269` | what it is |
 | 2 | `Client` | `app/client/co.h:270` | what it holds |
 | 2 | `AuxData` | `app/client/co.h:272` | builder: the FAIL_IF's name |
@@ -19927,6 +19922,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `operator ==` | `app/client/galaxy_map_focal_point.h:40` | what it compares |
 | 2 | `that` | `app/client/galaxy_map_focal_point.h:40` | what it compares |
 | 2 | `aux` | `app/client/galaxy_map_pip.cpp:164` | builder: the space client's AuxData |
+| 2 | `sector` | `app/client/galaxy_map_pip.cpp:166` | builder |
 | 2 | `aux` | `app/client/galaxy_map_pip.cpp:412` | builder: the space client's AuxData |
 | 2 | `sector` | `app/client/galaxy_map_pip.cpp:414` | builder |
 | 2 | `v` | `app/client/galaxy_map_pip.cpp:419` | builder: the home bounds |
@@ -21750,15 +21746,17 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `Process_Input` | `app/client/ui_bio.h:23` | d24: InterfaceClass's / override of the NAME 5 virtual |
 | 2 | `now` | `app/client/ui_buff.cpp:119` | builder: built from ((unsigned int)Client->CurrentTime) |
 | 2 | `MAX_BUFF_ELEMENTS` | `app/client/ui_buff.cpp:187` | builder: the assert's (the ship's BuffArray.N.Elements count) |
-| 2 | `object` | `app/client/ui_buff.cpp:188` | builder: parameter of Unknown_Find_Aux_Field |
-| 2 | `name` | `app/client/ui_buff.cpp:188` | builder: parameter of Unknown_Find_Aux_Field |
-| 2 | `Find_Aux` | `app/client/ui_buff.cpp:188` | builder: parameter of Unknown_Find_Aux_Field |
-| 2 | `object` | `app/client/ui_buff.cpp:188` | builder: parameter of Unknown_Find_Aux_Field |
-| 2 | `name` | `app/client/ui_buff.cpp:188` | builder: parameter of Unknown_Find_Aux_Field |
+| 2 | `Find_Changed_Aux_Field` | `app/client/ui_buff.cpp:188` | builder; was Unknown_Find_Aux_Field under Find_Aux |
+| 2 | `object` | `app/client/ui_buff.cpp:188` | builder: parameter of Find_Changed_Aux_Field |
+| 2 | `name` | `app/client/ui_buff.cpp:188` | builder: parameter of Find_Changed_Aux_Field |
 | 2 | `element` | `app/client/ui_buff.cpp:199` | builder |
+| 2 | `ui` | `app/client/ui_buff.cpp:216` | builder: parameter of Add_New_Buff |
+| 2 | `buff` | `app/client/ui_buff.cpp:216` | builder: parameter of Add_New_Buff |
+| 2 | `type` | `app/client/ui_buff.cpp:216` | builder: parameter of Add_New_Buff |
+| 2 | `slot` | `app/client/ui_buff.cpp:216` | builder: parameter of Add_New_Buff |
+| 2 | `info` | `app/client/ui_buff.cpp:216` | builder: parameter of Add_New_Buff |
 | 2 | `avatar` | `app/client/ui_buff.cpp:219` | builder: holds Client->Get_Avatar() |
-| 2 | `buffs` | `app/client/ui_buff.cpp:224` | builder |
-| 2 | `buffs` | `app/client/ui_buff.cpp:224` | builder: parameter of buffs |
+| 2 | `buffs` | `app/client/ui_buff.cpp:223` | builder: the ship's 'BuffArray', when changed |
 | 2 | `slot` | `app/client/ui_buff.h:25` | builder: the asserts' 'BuffTable[slot]' |
 | 2 | `slot` | `app/client/ui_buff.h:26` | builder: parameter of Add_Buff |
 | 2 | `slot` | `app/client/ui_buff.h:27` | builder: the asserts' |
@@ -22004,6 +22002,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `Activate` | `app/client/ui_groupfind.h:49` | d24: override of the NAME 5 virtual |
 | 2 | `Process_Input` | `app/client/ui_groupfind.h:52` | d24: InterfaceClass's / override of the NAME 5 virtual |
 | 2 | `PlayersInfo` | `app/client/ui_groupfind.h:69` | builder: the assert's |
+| 2 | `group` | `app/client/ui_groupopt.cpp:188` | builder: the GroupInfo field when it changed |
 | 2 | `checked` | `app/client/ui_groupopt.cpp:254` | builder: the box's state |
 | 2 | `checked` | `app/client/ui_groupopt.cpp:263` | builder: the box's state |
 | 2 | `group` | `app/client/ui_groupopt.cpp:415` | builder: the GroupInfo field when set |
@@ -22157,7 +22156,10 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `key` | `app/client/ui_login.h:26` | builder: parameter of Process_Input |
 | 2 | `AccountMenu` | `app/client/ui_login.h:41` | builder: the G_ASSERT's |
 | 2 | `tech_level` | `app/client/ui_manu.cpp:316` | builder: the FAIL_IF's |
-| 2 | `components` | `app/client/ui_manu.cpp:493` | builder: the changed ManufactureComponents field (the find, not auxdata.h's Unknown_Is_Field_Changed: through it Cast<UIManuComponentsClass> 0x5B7210 moves its COMDAT) |
+| 2 | `Find_Set_Target_Field` | `app/client/ui_manu.cpp:394` | builder; was Unknown_Find_Valid over Unknown_Find_Valid_Field (two levels, the name built inside) |
+| 2 | `root` | `app/client/ui_manu.cpp:394` | builder: parameter of Find_Set_Target_Field |
+| 2 | `name` | `app/client/ui_manu.cpp:394` | builder: parameter of Find_Set_Target_Field |
+| 2 | `components` | `app/client/ui_manu.cpp:493` | builder: the changed ManufactureComponents field |
 | 2 | `validity` | `app/client/ui_manu.cpp:510` | builder |
 | 2 | `list` | `app/client/ui_manu.cpp:677` | builder: the target's 'KnownFormula' list, when set |
 | 2 | `validity` | `app/client/ui_manu.cpp:801` | builder: the 'Validity' field, when set |
@@ -22175,12 +22177,13 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `cost` | `app/client/ui_manu.cpp:1454` | builder |
 | 2 | `negotiated` | `app/client/ui_manu.cpp:1455` | builder |
 | 2 | `min` | `app/client/ui_manu.cpp:1461` | builder |
-| 2 | `name` | `app/client/ui_manu.cpp:1461` | builder |
 | 2 | `max` | `app/client/ui_manu.cpp:1462` | builder |
-| 2 | `name` | `app/client/ui_manu.cpp:1462` | builder |
 | 2 | `expected` | `app/client/ui_manu.cpp:1463` | builder |
+| 2 | `min_quality` | `app/client/ui_manu.cpp:1471` | builder |
+| 2 | `max_quality` | `app/client/ui_manu.cpp:1471` | builder |
+| 2 | `expected_quality` | `app/client/ui_manu.cpp:1487` | builder |
 | 2 | `filter` | `app/client/ui_manu.cpp:1503` | builder |
-| 2 | `name` | `app/client/ui_manu.cpp:1503` | builder |
+| 2 | `if` | `app/client/ui_manu.cpp:1504` | builder |
 | 2 | `auxdata` | `app/client/ui_manu.cpp:1514` | builder: parameter of Get_Manufacture_Target_Name |
 | 2 | `client` | `app/client/ui_manu.cpp:1514` | builder: parameter of Get_Manufacture_Target_Name |
 | 2 | `target_item_auxdata_set` | `app/client/ui_manu.cpp:1520` | builder |
@@ -22515,6 +22518,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `Process_Input` | `app/client/ui_radio_list.h:25` | d24: override of the NAME 5 virtual |
 | 2 | `Activate` | `app/client/ui_radio_main.h:18` | d24: override of the NAME 5 virtual |
 | 2 | `Process_Input` | `app/client/ui_radio_main.h:20` | d24: override of the NAME 5 virtual |
+| 2 | `components` | `app/client/ui_refinery.cpp:252` | builder |
 | 2 | `validity` | `app/client/ui_refinery.cpp:264` | builder |
 | 2 | `value` | `app/client/ui_refinery.cpp:265` | builder |
 | 2 | `validity` | `app/client/ui_refinery.cpp:441` | builder |
@@ -24329,12 +24333,9 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `Changes` | `app/shared/auxdata/auxdata.h:64` | describes what it does |
 | 2 | `root` | `app/shared/auxdata/auxdata.h:171` | builder: parameter of Unknown_Find_Changed_Field_By_Name |
 | 2 | `name` | `app/shared/auxdata/auxdata.h:171` | builder: parameter of Unknown_Find_Changed_Field_By_Name |
-| 2 | `Unknown_Is_Field_Changed` | `app/shared/auxdata/auxdata.h:185` | builder: whether the named field changed |
-| 2 | `root` | `app/shared/auxdata/auxdata.h:185` | builder: parameter of Unknown_Is_Field_Changed |
-| 2 | `name` | `app/shared/auxdata/auxdata.h:185` | builder: parameter of Unknown_Is_Field_Changed |
-| 2 | `Unknown_Get_Set_Field` | `app/shared/auxdata/auxdata.h:199` | builder: the set find's result, one inline level up |
-| 2 | `root` | `app/shared/auxdata/auxdata.h:199` | builder: parameter of Unknown_Get_Set_Field |
-| 2 | `name` | `app/shared/auxdata/auxdata.h:199` | builder: parameter of Unknown_Get_Set_Field |
+| 2 | `Unknown_Get_Set_Field` | `app/shared/auxdata/auxdata.h:193` | builder: the set find's result, one inline level up |
+| 2 | `root` | `app/shared/auxdata/auxdata.h:193` | builder: parameter of Unknown_Get_Set_Field |
+| 2 | `name` | `app/shared/auxdata/auxdata.h:193` | builder: parameter of Unknown_Get_Set_Field |
 | 2 | `bitset.h` | `app/shared/auxdata/bitset.h:16` | d24: header name assumed from the client's bitset.cpp |
 | 2 | `Swap` | `app/shared/auxdata/bitset.h:26` | describes what it does |
 | 2 | `Is_Set` | `app/shared/auxdata/bitset.h:30` | describes what it does |
@@ -25963,12 +25964,12 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 3 | `Looking` | `app/client/bridge_int.h:96` | agree qwen+sonnet: what it holds |
 | 3 | `Animation` | `app/client/bridge_int.h:98` | agree qwen+sonnet: what it holds |
 | 3 | `Sounds` | `app/client/bridge_int.h:99` | agree qwen+sonnet: what it is |
-| 3 | `Asset` | `app/client/buff_database.h:31` | agree qwen+sonnet: the ini key |
-| 3 | `ToolTip` | `app/client/buff_database.h:32` | agree qwen+sonnet: the ini key |
-| 3 | `AltToolTip` | `app/client/buff_database.h:33` | agree qwen+sonnet: the ini key |
-| 3 | `BuffDatabaseClass` | `app/client/buff_database.h:37` | agree qwen+sonnet: (2 d24) / by convention (D24) from the client's file buff_database.cpp ('Buff Database' in its messages) |
-| 3 | `BuffDatabaseClass` | `app/client/buff_database.h:40` | agree qwen+sonnet |
-| 3 | `BuffMap` | `app/client/buff_database.h:49` | agree qwen+sonnet; was Buffs: describes what it holds |
+| 3 | `Asset` | `app/client/buff_database.h:32` | agree qwen+sonnet: the ini key |
+| 3 | `ToolTip` | `app/client/buff_database.h:33` | agree qwen+sonnet: the ini key |
+| 3 | `AltToolTip` | `app/client/buff_database.h:34` | agree qwen+sonnet: the ini key |
+| 3 | `BuffDatabaseClass` | `app/client/buff_database.h:38` | agree qwen+sonnet: (2 d24) / by convention (D24) from the client's file buff_database.cpp ('Buff Database' in its messages) |
+| 3 | `BuffDatabaseClass` | `app/client/buff_database.h:41` | agree qwen+sonnet |
+| 3 | `BuffMap` | `app/client/buff_database.h:50` | agree qwen+sonnet; was Buffs: describes what it holds |
 | 3 | `Control` | `app/client/camctl.h:28` | agree qwen+sonnet: what it holds |
 | 3 | `OuterRect` | `app/client/camctl.h:30` | agree qwen+sonnet; was Outer: the asserts' outer |
 | 3 | `InnerRect` | `app/client/camctl.h:31` | agree qwen+sonnet; was Inner: the asserts' inner |
@@ -28350,7 +28351,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 3 | `client` | `app/client/ui_bio.h:17` | agree qwen+sonnet: what the base's 0x5BB320 takes |
 | 3 | `key` | `app/client/ui_bio.h:23` | agree: parameter of Process_Input |
 | 3 | `Slider` | `app/client/ui_bio.h:25` | agree qwen+sonnet; was UnknownAC |
-| 3 | `Unknown_Find_Aux_Field` | `app/client/ui_buff.cpp:188` | agree qwen+sonnet; was Unknown_Find_Aux: neutral (D10): two inline layers (as ui_analyze.cpp's): the client's find 0x561C40 out of line in 0x561030 |
 | 3 | `MAX_BUFFS` | `app/client/ui_buff.h:17` | agree qwen+sonnet: the ship's BuffArray's count (the loops' 15) |
 | 3 | `Add_Buff` | `app/client/ui_buff.h:26` | agree qwen+sonnet; was Unknown_560D20: neutral / the asserts' |
 | 3 | `Play_Buff_Sound` | `app/client/ui_buff.h:28` | agree qwen+sonnet; was Unknown_561B40: what it tells (BuffInfoClass::IsGoodBuff) |
