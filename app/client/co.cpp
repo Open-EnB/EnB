@@ -1182,8 +1182,8 @@ bool ClientObjectClass::Is_Organic()
 // 0x6F5ED0
 bool ClientObjectClass::Is_In_PVP()
 {
-	AuxDataName name("IsInPVP");
-	DeltaTemplate<bool> *t = Unknown_Find_Set_Field<DeltaTemplate<bool> >((DeltaContainer *)AuxData, name);	// NAME 1 neutral [t 1]: the found field
+	DeltaTemplate<bool> *t = Unknown_Find_Set_Field<DeltaTemplate<bool> >((DeltaContainer *)AuxData, "IsInPVP");	// NAME 1 neutral [t 1]: the found field
+
 	if (t) return(t->Value);
 	return(false);
 }
@@ -1200,10 +1200,10 @@ bool ClientObjectClass::Unknown_6F58B0()
 // 0x6F5F60
 bool ClientObjectClass::Unknown_6F5F60()
 {
-	AuxDataName name("IsInPVP");
-	DeltaTemplate<bool> *t = Unknown_Find_Field<DeltaTemplate<bool> >((DeltaContainer *)AuxData, name);  // NAME 1 neutral: the field the aux lookup found (named by its type)
-	// the valid test as one ternary inside the compare: the client's ja over the NULL store and the duplicated setne tail
-	return((t && t->Is_Changed() ? t : NULL) != NULL);
+	return(Unknown_Find_Changed_Field_By_Name<DeltaTemplate<bool> >((DeltaContainer *)AuxData, "IsInPVP") != NULL);
+
+
+
 }
 
 
@@ -1799,8 +1799,8 @@ void ClientObjectClass::Unknown_6FD310()
 	bool blotch_changed[5];
 	DeltaArray<ProjectedDecalClass> *arrays[NUM_DAMAGE_POOLS];  // NAME 2 builder
 	{
-		AuxDataName name("DamageSpot");
-		DeltaArray<ProjectedDecalClass> *t = Unknown_Find_Changed_Field_By_Name<DeltaArray<ProjectedDecalClass> >((DeltaContainer *)AuxData, name);	// NAME 1 neutral [t 1]: the changed array, if any
+		DeltaArray<ProjectedDecalClass> *t = Unknown_Find_Changed_Field_By_Name<DeltaArray<ProjectedDecalClass> >((DeltaContainer *)AuxData, "DamageSpot");	// NAME 1 neutral [t 1]: the changed array, if any
+
 
 		arrays[0] = t;
 		if (t) {
@@ -1810,8 +1810,8 @@ void ClientObjectClass::Unknown_6FD310()
 		}
 	}
 	{
-		AuxDataName name("DamageLine");
-		DeltaArray<ProjectedDecalClass> *t = Unknown_Find_Changed_Field_By_Name<DeltaArray<ProjectedDecalClass> >((DeltaContainer *)AuxData, name);	// NAME 1 neutral [t 1]: the changed array, if any
+		DeltaArray<ProjectedDecalClass> *t = Unknown_Find_Changed_Field_By_Name<DeltaArray<ProjectedDecalClass> >((DeltaContainer *)AuxData, "DamageLine");	// NAME 1 neutral [t 1]: the changed array, if any
+
 		arrays[1] = t;
 		if (t) {
 			for (int i = 0; i < 10; i++) line_changed[i] = t->Children[i]->Is_Changed();	// NAME 2 builder [i 1]
@@ -1821,8 +1821,8 @@ void ClientObjectClass::Unknown_6FD310()
 
 	}
 	{
-		AuxDataName name("DamageBlotch");
-		DeltaArray<ProjectedDecalClass> *t = Unknown_Find_Changed_Field_By_Name<DeltaArray<ProjectedDecalClass> >((DeltaContainer *)AuxData, name);	// NAME 1 neutral [t 1]: the changed array, if any
+		DeltaArray<ProjectedDecalClass> *t = Unknown_Find_Changed_Field_By_Name<DeltaArray<ProjectedDecalClass> >((DeltaContainer *)AuxData, "DamageBlotch");	// NAME 1 neutral [t 1]: the changed array, if any
+
 
 		arrays[2] = t;
 		if (t) {
@@ -1933,9 +1933,9 @@ void ClientObjectClass::Unknown_6FD7A0(RenderObjClass *robj)
 
 
 
-// (0x6FDBD0's changed find: auxdata.h's Unknown_Find_Changed_Field_By_Name, the name built in the caller)
-// (was a second layer over it, invented)
-// (0x6FDBD0's set find: auxdata.h's Unknown_Find_Set_Field)
+// (0x6FDBD0's finds: auxdata.h's Unknown_Find_Changed_Field_By_Name and Unknown_Find_Set_Field, one call each, the field name a literal)
+
+
 
 
 // 0x6FDBD0 (the engine sounds: the engine and thrust loops when EngineTrailType changed, then EngineThrustState)
@@ -1946,7 +1946,7 @@ void ClientObjectClass::Unknown_6FDBD0()
 		return;
 	}
 	{
-		DeltaTemplate<int> *t; { AuxDataName n("EngineTrailType"); t = Unknown_Find_Changed_Field_By_Name<DeltaTemplate<int> >((DeltaContainer *)AuxData, n); }	// NAME 1 neutral [t 1, n 1]: t the changed EngineTrailType field, n its name (fillers)
+		DeltaTemplate<int> *t = Unknown_Find_Changed_Field_By_Name<DeltaTemplate<int> >((DeltaContainer *)AuxData, "EngineTrailType");	// NAME 1 neutral [t 1]: the changed EngineTrailType field
 		if (t) {
 			if (Type == 1 && ((SpaceClientClass *)Client->As_Space_Client())->ViewMode == 1) {
 				Unknown_6FD7A0(RenderObject);
@@ -1992,7 +1992,7 @@ void ClientObjectClass::Unknown_6FDBD0()
 		}
 	}
 
-	DeltaTemplate<int> *t; { AuxDataName n("EngineThrustState"); t = Unknown_Find_Set_Field<DeltaTemplate<int> >((DeltaContainer *)AuxData, n); }	// NAME 1 neutral [t 1, n 1]: t the set EngineThrustState field, n its name (fillers)
+	DeltaTemplate<int> *t = Unknown_Find_Set_Field<DeltaTemplate<int> >((DeltaContainer *)AuxData, "EngineThrustState");	// NAME 1 neutral [t 1]: the set EngineThrustState field
 	if (!t) {
 		return;
 	}
@@ -2137,18 +2137,18 @@ void ClientObjectClass::Unknown_6FE1E0()
 	}
 	float hull = 0.0f;
 	if (Is_Organic()) {
-		AuxDataName name("ShieldPercent");
-		DeltaInterpolator *t = Unknown_Find_Set_Field<DeltaInterpolator>((DeltaContainer *)AuxData, name);	// NAME 1 neutral [t 1]: the found field
+		DeltaInterpolator *t = Unknown_Find_Set_Field<DeltaInterpolator>((DeltaContainer *)AuxData, "ShieldPercent");	// NAME 1 neutral [t 1]: the found field
+
 		float shield;
 		if (t) shield = t->Get_Value(DurationClass((unsigned)Client->CurrentTime));
 		else shield = 1.0f;
 		hull = WWMath::Clamp(1.0f - shield, 0.0f, 1.0f);
 	} else {
 
-		AuxDataName hp_name("HullPoints");
-		DeltaTemplate<float> *points = Unknown_Find_Set_Field<DeltaTemplate<float> >((DeltaContainer *)AuxData, hp_name);	// NAME 2 builder [points 2]: the hit points field
-		AuxDataName max_name("MaxHullPoints");
-		DeltaTemplate<float> *max = Unknown_Find_Set_Field<DeltaTemplate<float> >((DeltaContainer *)AuxData, max_name);	// NAME 2 builder [max 2]: the maximum hit points field
+		DeltaTemplate<float> *points = Unknown_Find_Set_Field<DeltaTemplate<float> >((DeltaContainer *)AuxData, "HullPoints");	// NAME 2 builder [points 2]: the hit points field
+
+		DeltaTemplate<float> *max = Unknown_Find_Set_Field<DeltaTemplate<float> >((DeltaContainer *)AuxData, "MaxHullPoints");	// NAME 2 builder [max 2]: the maximum hit points field
+
 
 		if (points && max && max->Value != 0.0f) {
 			hull = 1.0f - WWMath::Clamp(points->Value / max->Value, 0.0f, 1.0f);
@@ -2156,8 +2156,8 @@ void ClientObjectClass::Unknown_6FE1E0()
 	}
 	float quadrant[4];
 	{
-		AuxDataName name("VisibleQuadrantDamagePercent");
-		DeltaArray<float> *t = Unknown_Find_Set_Field<DeltaArray<float> >((DeltaContainer *)AuxData, name);	// NAME 1 neutral [t 1]: the found field
+		DeltaArray<float> *t = Unknown_Find_Set_Field<DeltaArray<float> >((DeltaContainer *)AuxData, "VisibleQuadrantDamagePercent");	// NAME 1 neutral [t 1]: the found field
+
 
 		if (t) {
 			for (int i = 0; i < 4; i++) {
@@ -2322,7 +2322,7 @@ void ClientObjectClass::Unknown_6FEF70(SubPartsPacket *packet)
 
 // (the set finds: auxdata.h's Unknown_Find_Set_Field, out of line as the client's 0x705450; was this file's __forceinline Unknown_Valid_F, the same code)
 static inline DeltaString *Unknown_Name_Sel(ClientObjectClass *o) { DeltaString *t; switch (o->Type) { default: { AuxDataName n1("Name"); t = Unknown_Find_Set_Field<DeltaString>((DeltaContainer *)o->AuxData, n1); if (!t) { AuxDataName o1("Owner"); t = Unknown_Find_Set_Field<DeltaString>((DeltaContainer *)o->AuxData, o1); } } break; case 1: { AuxDataName o2("Owner"); t = Unknown_Find_Set_Field<DeltaString>((DeltaContainer *)o->AuxData, o2); if (!t) { AuxDataName n2("Name"); t = Unknown_Find_Set_Field<DeltaString>((DeltaContainer *)o->AuxData, n2); } } break; } return(t); }	// NAME 1 neutral [o 1, t 1, n1 1, o1 1, o2 1, n2 1]: neutral (D10): the Name / Owner pick, o the object, t the set field, n / o the two names per arm
-// (Unknown_Field_Changed's test is DeltaItem::Is_Changed (delta.h); this line held a free Is_Field_Changed(DeltaItem *) before the member)
+
 // 0x6FF4B0 the Name / Owner pick of 0x6FF7A0 (Unknown_Name_Sel: the client's four unshared AuxDataName slots, frame 0xD0, its Casts out of line in the default arm)  // NOT EXACT: inline-budget (the client also calls rtti.h's cast 0x5469C0 at the type-1 arm's two lookups and the assign's max_size / _Eos; ours inlines them; a dead read after the assign sends the assign's out but Name's whole Find_Field with them)
 void ClientObjectClass::Get_Name(std::string &name)
 {
@@ -2345,21 +2345,21 @@ void ClientObjectClass::Get_Name(std::string &name)
 
 }
 
-// A field of the aux data holds a new value not yet taken up (ChangeState above DELTA_APPLIED)
-template<class C> inline bool Unknown_Field_Changed(C *, ClientObjectClass *object, const char *field)  // NAME 1: neutral (D10)
-{
-	AuxDataName name(field);
-	C *t = Unknown_Find_Field<C>((DeltaContainer *)object->AuxData, name);
-	return(t && t->Is_Changed());
-}
+
+
+
+
+
+
+
 
 // 0x6FFC80 (Owner's Cast out of line, the other three inline, as the client's)
 bool ClientObjectClass::Unknown_6FFC80(std::string &text)
 {
-	Unknown_6F5A40(); Unknown_6F5A40(); if (Unknown_Field_Changed((DeltaString *)NULL, this, "Owner")	// device (D302): dead-read x2, holds 0x6FFC80
-		|| Unknown_Field_Changed((DeltaString *)NULL, this, "Name")
-		|| Unknown_Field_Changed((DeltaString *)NULL, this, "Rank")
-		|| Unknown_Field_Changed((DeltaString *)NULL, this, "Title")) {
+	Unknown_6F5A40(); Unknown_6F5A40(); if (Unknown_Find_Changed_Field_By_Name<DeltaString>((DeltaContainer *)AuxData, "Owner")	// device (D302): dead-read x2, holds 0x6FFC80
+		|| Unknown_Find_Changed_Field_By_Name<DeltaString>((DeltaContainer *)AuxData, "Name")
+		|| Unknown_Find_Changed_Field_By_Name<DeltaString>((DeltaContainer *)AuxData, "Rank")
+		|| Unknown_Find_Changed_Field_By_Name<DeltaString>((DeltaContainer *)AuxData, "Title")) {
 		Get_Display_Name(text);
 		return(true);
 	}
@@ -2369,11 +2369,11 @@ bool ClientObjectClass::Unknown_6FFC80(std::string &text)
 // 0x700400
 bool ClientObjectClass::Unknown_700400()
 {
-	if (Unknown_Field_Changed((DeltaString *)NULL, this, "GuildName")
-		|| Unknown_Field_Changed((DeltaTemplate<GuildRankType> *)NULL, this, "GuildRank")
-		|| Unknown_Field_Changed((DeltaString *)NULL, this, "GuildRankName")
-		|| Unknown_Field_Changed((DeltaTemplate<Vector3> *)NULL, this, "SameGuildTagColor")
-		|| Unknown_Field_Changed((DeltaTemplate<Vector3> *)NULL, this, "OtherGuildTagColor")) return(true);
+	if (Unknown_Find_Changed_Field_By_Name<DeltaString>((DeltaContainer *)AuxData, "GuildName")
+		|| Unknown_Find_Changed_Field_By_Name<DeltaTemplate<GuildRankType> >((DeltaContainer *)AuxData, "GuildRank")
+		|| Unknown_Find_Changed_Field_By_Name<DeltaString>((DeltaContainer *)AuxData, "GuildRankName")
+		|| Unknown_Find_Changed_Field_By_Name<DeltaTemplate<Vector3> >((DeltaContainer *)AuxData, "SameGuildTagColor")
+		|| Unknown_Find_Changed_Field_By_Name<DeltaTemplate<Vector3> >((DeltaContainer *)AuxData, "OtherGuildTagColor")) return(true);
 	return(false);
 }
 
@@ -2395,9 +2395,9 @@ bool ClientObjectClass::Unknown_700400()
 void ClientObjectClass::Unknown_6FF1D0()
 {
 	if (Type == 38 && RenderObject && RenderObject->Class_ID() == RSTRACK_CLASSID && AuxData) {
-		AuxDataName name("PercentFull");
-		DeltaTemplate<float> *t = Unknown_Find_Field<DeltaTemplate<float> >((DeltaContainer *)AuxData, name);  // NAME 1 neutral: the field the aux lookup found (named by its type)
-		if (t && t->Is_Changed()) {
+		DeltaTemplate<float> *t = Unknown_Find_Changed_Field_By_Name<DeltaTemplate<float> >((DeltaContainer *)AuxData, "PercentFull");	// NAME 1 neutral [t 1]: the changed field
+		if (t) {
+
 			float percent = t->Value;
 			int state;
 			if (percent < 0.0001f) state = 3;
@@ -2416,8 +2416,8 @@ void ClientObjectClass::Unknown_6FF1D0()
 void ClientObjectClass::Get_Combat_Level(std::string &text)
 {
 	int level = 0;
-	AuxDataName name("CombatLevel");
-	DeltaTemplate<int> *t = Unknown_Find_Set_Field<DeltaTemplate<int> >((DeltaContainer *)AuxData, name);	// NAME 1 neutral [t 1]: the found field
+	DeltaTemplate<int> *t = Unknown_Find_Set_Field<DeltaTemplate<int> >((DeltaContainer *)AuxData, "CombatLevel");	// NAME 1 neutral [t 1]: the found field
+
 	if (t) level = t->Value;
 	char buf[64];
 	_snprintf(buf, sizeof(buf), " (%d)", level);
