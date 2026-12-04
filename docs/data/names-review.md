@@ -24334,8 +24334,8 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `buffer` | `app/packets/pkmessageline.cpp:85` | builder: parameter of ClearMessageLinePacketClass::Get_Debug_String |
 | 2 | `buffer` | `app/packets/pkmessageline.cpp:119` | builder: parameter of SuperLinePacketClass::Get_Debug_String |
 | 2 | `MessageLinePacketClass` | `app/packets/pkmessageline.h:24` | d24: by convention from its derived classes PriorityMessageLinePacketClass, QueueMessageLinePacketClass, PushMessageLinePacketClass |
-| 2 | `buffer` | `app/packets/pkmessageline.h:32` | builder: parameter of x89DAF0 |
-| 2 | `len` | `app/packets/pkmessageline.h:32` | builder: parameter of x89DAF0 |
+| 2 | `buffer` | `app/packets/pkmessageline.h:32` | builder: parameter of Get_Debug_String |
+| 2 | `len` | `app/packets/pkmessageline.h:32` | builder: parameter of Get_Debug_String |
 | 2 | `Get_Type` | `app/packets/pkmessageline.h:35` | what the derived classes' return (their opcode) |
 | 2 | `Get_Name` | `app/packets/pkmessageline.h:36` | what the derived classes' return (a name) |
 | 2 | `Get_String` | `app/packets/pkmessageline.h:37` | what it returns |
