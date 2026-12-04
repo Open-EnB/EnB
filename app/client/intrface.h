@@ -90,7 +90,7 @@ public:
 	virtual void Change_View(UIViewClass *view, bool arg);									// 0x5412F0 (onto the view, off the old one; the views' slot +0x10 passes NULL, 0)  // NAME 5 thunk confirmed [view 1, arg 1]; was Unknown_7C: 8 of 9 hierarchy slots land, chance 3.6e-15 (FS 2026-12-04)
 	virtual void Partial_Deactivate();																// 0x541550 (FAIL_IF 'PartialDeactivatedGadget', '!Active')	// NAME 3 agree qwen+sonnet; was Unknown_80
 	virtual void Unknown_84();																// 0x541690 (FAIL_IF '!PartialDeactivatedGadget', '!Active')  // NAME 1 neutral
-	InterfaceStaticSortListClass *Get_Static_Sort_List();											// 0x541800 (the view's scene's +0x9C, the asserts' 'ssl'; local_interface_sort.cpp's 0x6E0E80 calls it)	// NAME 3 agree qwen+sonnet; was Unknown_541800
+	InterfaceStaticSortListClass *Find_Static_Sort_List();											// 0x541800 (the view's scene's +0x9C, the asserts' 'ssl'; local_interface_sort.cpp's 0x6E0E80 calls it)	// NAME 5 thunk probable; was Unknown_541800
 	void Set_Parent(InterfaceMemberClass *parent);											// 0x5417D0 (+0x78: the parent's, or this)  // NAME 3 agree qwen+sonnet [parent 1 neutral]; was Unknown_5417D0: neutral
 	InterfaceMemberClass(ClientClass *client);											// 0x540D30 (+0x40 the client; no view)  // NAME 3 agree qwen+sonnet [client]: the member's
 	void On_Keys_Saved(KeysSavedEvent *event, ControlKeysManager *key_manager);	// (not a slot: ControlKeysManager's KeysSavedEvent callback, FAIL_IF '!key_manager')  // NAME 3 agree qwen+sonnet [key_manager 2 builder, event 1 neutral]; was Unknown_541830: the FAIL_IF's / neutral

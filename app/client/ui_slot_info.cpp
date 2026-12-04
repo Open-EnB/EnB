@@ -26,7 +26,7 @@ SlotInfoInterface::SlotInfoInterface(ClientClass *client, const char *name) :	//
 	DynamicWindowInterface(client, name, 8),
 	UnknownAC(0)
 {
-	Get_Main_Gadget()->Set_Sort_Order(-1);
+	Peek_Main_Gadget()->Set_Sort_Order(-1);
 }
 
 

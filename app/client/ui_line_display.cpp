@@ -412,7 +412,7 @@ void LineDisplayInterface::Update_Render()
 			text->Set_Position(offset);
 		}
 	}
-	LocalInterfaceSort sort(Get_Static_Sort_List(), 1);
+	LocalInterfaceSort sort(Find_Static_Sort_List(), 1);	// NAME 2 builder
 	text->Add(Scene);
 }
 

@@ -1099,7 +1099,7 @@ void CockpitInterface::Update_Render()
 		Unknown13F = false;
 	}
 	if (IncapacitanceDialogPending && !IncapacitanceDialog->Is_Active()) {
-		int choice = IncapacitanceDialog->Get_Answer();
+		int choice = IncapacitanceDialog->Get_Response();	// NAME 2 builder
 		IncapacitanceDialogPending = false;
 		if (choice != -1) {
 			switch (choice) {

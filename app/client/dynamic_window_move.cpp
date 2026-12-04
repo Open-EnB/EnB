@@ -31,7 +31,7 @@ GadgetClass *Unknown_51A9C0(DynamicWindowInterface *window)  // NAME 1 neutral
 {
 	RefCountPtr<RenderObjClass> robj = window->Get_Render_Object();
 	RefCountPtr<Unknown_AFB794Class> move = DynamicWindowMoveTargetClass::Create(window);
-	GadgetClass *gadget = window->Get_Main_Gadget();	// NAME 3 agree qwen+sonnet
+	GadgetClass *gadget = window->Peek_Main_Gadget();	// NAME 5 thunk probable
 
 
 

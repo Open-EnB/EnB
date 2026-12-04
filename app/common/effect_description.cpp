@@ -26,13 +26,13 @@ EffectDescription::EffectDescription(const std::string &unknown, const std::stri
 }
 
 // 0x832310
-void EffectDescription::Add_Name_Value(float value)  // NAME 2 builder [value 2]
+void EffectDescription::Push_Name_Value(float value)  // NAME 2 builder [value 2]
 {
 	NameValues.push_back(value);
 }
 
 // 0x832530
-void EffectDescription::Add_Description_Value(float value)  // NAME 2 builder [value 2]
+void EffectDescription::Push_Description_Value(float value)  // NAME 2 builder [value 2]
 {
 	DescriptionValues.push_back(value);
 }

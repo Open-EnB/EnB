@@ -378,7 +378,7 @@ void AvatarDialogInterface::Set_Replies(std::vector<std::string> lines)
 }
 
 // 0x553A40
-int AvatarDialogInterface::Get_Answer()
+int AvatarDialogInterface::Get_Response()
 {
 	return(Answer);
 }

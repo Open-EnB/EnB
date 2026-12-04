@@ -46,7 +46,7 @@ bool PetitionStuckInterface::Unknown_A0()
 	FAIL_IF(!Get_Client()) return(false);
 	std::string subject;
 	std::string details;
-	Get_Text(subject, details);
+	Get_Message(subject, details);
 	int ship_id; (Get_Client())->Send_Packet(&PetitionPacketClass(ship_id = (Get_Client())->ShipID, Unknown0B4, subject.c_str(), details.c_str(), 0)); // NAME 3 agree qwen+sonnet: neutral (D10)
 	return(true);
 }

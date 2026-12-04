@@ -45,7 +45,7 @@ public:
 	void Set_Text(std::string text);				// 0x553370 (the text wrapped over 'TALK00''s width)  // NAME 3 agree qwen+sonnet [text 3 agree]; was Unknown_553370: neutral
 	void Set_Answers(std::vector<std::string> lines);	// 0x553500 (FAIL_IF 'num > NUM_ANSWERS' l.352: the answers)  // NAME 3 agree qwen+sonnet [lines 1 neutral]; was Unknown_553500: neutral
 	void Set_Replies(std::vector<std::string> lines);	// 0x5537A0 (FAIL_IF 'num > NUM_ANSWERS' l.371: the replies)  // NAME 3 agree qwen+sonnet [lines 1 neutral]; was Unknown_5537A0: neutral
-	int Get_Answer();								// 0x553A40: the answer once it closes (-1 none; ui_cpit.cpp's slot +0x60: 0 Packet_008FClass, 1 the distress beacon)	// NAME 3 agree qwen+sonnet; was Unknown_553A40
+	int Get_Response();								// 0x553A40: the answer once it closes (-1 none; ui_cpit.cpp's slot +0x60: 0 Packet_008FClass, 1 the distress beacon)	// NAME 5 thunk probable; was Unknown_553A40
 
 	ButtonGadgetClass *Buttons[10];						// +0xAC (ids 1-9; [0] unused)  // NAME 3 agree qwen+sonnet: what they are
 	AvatarPipClass *Pip;								// +0xD4 (the avatar's picture-in-picture)  // NAME 2: what it holds

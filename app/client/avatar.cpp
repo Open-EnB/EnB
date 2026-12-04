@@ -1525,7 +1525,7 @@ void AvatarClass::Init_NLP()
 		return;
 	}
 	PlayerNLP = new NLPClass();
-	PlayerNLP->Initialize(Desc.Personality, Desc.NLP);
+	PlayerNLP->Init(Desc.Personality, Desc.NLP);
 }
 
 // 0x781760

@@ -33,8 +33,8 @@ class EffectDescription  // NAME 5 thunk confirmed; was EffectDescriptionClass: 
 public:
 	EffectDescription();																			// 0x8320D0  // NAME 5 thunk confirmed
 	EffectDescription(const std::string &unknown, const std::string &name, const std::string &description);	// 0x832200  // NAME 5 thunk confirmed [unknown 2, name 2, description 2]
-	void Add_Name_Value(float value);																	// 0x832310  // NAME 3 agree qwen+sonnet: what it does
-	void Add_Description_Value(float value);															// 0x832530  // NAME 3 agree qwen+sonnet: what it does
+	void Push_Name_Value(float value);																	// 0x832310  // NAME 5 thunk probable: what it does
+	void Push_Description_Value(float value);															// 0x832530  // NAME 5 thunk probable: what it does
 	void Get_Name_Values(std::vector<float> &values) const;												// 0x832750  // NAME 2: what it does
 	void Get_Description_Values(std::vector<float> &values) const;										// 0x832930  // NAME 3 agree qwen+sonnet: what it does
 	int Get_Size();																						// 0x832B10 (its bytes in a message)  // NAME 2: as the packets'

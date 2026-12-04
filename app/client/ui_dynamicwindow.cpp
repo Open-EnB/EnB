@@ -89,7 +89,7 @@ bool DynamicWindowInterface::Process_Input(int key)
 void DynamicWindowInterface::Update_Render()
 {
 	if (UnknownA8) {
-		if ((bool)Get_Main_Gadget()->Unknown2C_02) {
+		if ((bool)Peek_Main_Gadget()->Unknown2C_02) {
 			UnknownA4 = 0;
 			return;
 		}
@@ -293,7 +293,7 @@ void DynamicWindowInterface::Remove_Element(const RefCountPtr<DynamicWindowEleme
 
 
 // 0x58AA40
-GadgetClass *DynamicWindowInterface::Get_Main_Gadget()
+GadgetClass *DynamicWindowInterface::Peek_Main_Gadget()
 {
 	return(MainGadget);
 }

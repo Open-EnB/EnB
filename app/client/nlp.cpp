@@ -201,7 +201,7 @@ NLPClass::~NLPClass()
 }
 
 // 0x78EC00
-bool NLPClass::Initialize(int personality, int nlp)
+bool NLPClass::Init(int personality, int nlp)  // NAME 5 thunk probable [personality 1 neutral, nlp 1 neutral]
 {
 	Shutdown();
 	Personality = ThePersonalityManager->Get_Personality(personality);

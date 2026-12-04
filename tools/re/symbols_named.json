@@ -34414,5 +34414,71 @@
   "symbol": "??0DebrisInt@@QAE@PAVUIViewClass@@PAVSceneClass@@AAVINIClass@@@Z",
   "evidence": "ctor takes SceneClass *: thunk slot 0x40F867, one hier edit, chance per slot 0.011 (sigpass probable); the old body cast it to SceneClass * for the base",
   "replaces": "??0DebrisInt@@QAE@PAVUIViewClass@@PAVSimpleSceneClass@@AAVINIClass@@@Z"
+ },
+ {
+  "address": "0x541800",
+  "symbol": "?Find_Static_Sort_List@InterfaceMemberClass@@QAEPAVInterfaceStaticSortListClass@@XZ",
+  "evidence": "a probable single from MH (hash of the one-synonym variant of our name lands in the thunk slot's bucket window, ~0.19 false per hit); the code fits: it looks the static sort list up in the view scene",
+  "replaces": "?Get_Static_Sort_List@InterfaceMemberClass@@QAEPAVInterfaceStaticSortListClass@@XZ"
+ },
+ {
+  "address": "0x58AA40",
+  "symbol": "?Peek_Main_Gadget@DynamicWindowInterface@@UAEPAVGadgetClass@@XZ",
+  "evidence": "a probable single from MH (hash of the one-synonym variant of our name lands in the thunk slot's bucket window, ~0.19 false per hit); the code fits: a non-owning getter of the +0x8C gadget (base pure virtual and its one override)",
+  "replaces": "?Get_Main_Gadget@DynamicWindowInterface@@UAEPAVGadgetClass@@XZ"
+ },
+ {
+  "address": "0x553A40",
+  "symbol": "?Get_Response@AvatarDialogInterface@@QAEHXZ",
+  "evidence": "a probable single from MH (hash of the one-synonym variant of our name lands in the thunk slot's bucket window, ~0.19 false per hit); the code fits: the dialog's answer is its response",
+  "replaces": "?Get_Answer@AvatarDialogInterface@@QAEHXZ"
+ },
+ {
+  "address": "0x81EEA0",
+  "symbol": "?Set_Slots@GuildListInterface@@QAEXV?$vector@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$allocator@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@@std@@@Z",
+  "evidence": "a probable single from MH (hash of the one-synonym variant of our name lands in the thunk slot's bucket window, ~0.19 false per hit); the code fits: replaces the list rows and refreshes the slots, as GuildInterface::Update_Slots",
+  "replaces": "?Set_Lines@GuildListInterface@@QAEXV?$vector@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$allocator@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@@std@@@Z"
+ },
+ {
+  "address": "0x832310",
+  "symbol": "?Push_Name_Value@EffectDescription@@QAEXM@Z",
+  "evidence": "a probable single from MH (hash of the one-synonym variant of our name lands in the thunk slot's bucket window, ~0.19 false per hit); the code fits: a push_back onto NameValues",
+  "replaces": "?Add_Name_Value@EffectDescription@@QAEXM@Z"
+ },
+ {
+  "address": "0x832530",
+  "symbol": "?Push_Description_Value@EffectDescription@@QAEXM@Z",
+  "evidence": "a probable single from MH (hash of the one-synonym variant of our name lands in the thunk slot's bucket window, ~0.19 false per hit); the code fits: a push_back onto DescriptionValues",
+  "replaces": "?Add_Description_Value@EffectDescription@@QAEXM@Z"
+ },
+ {
+  "address": "0x81C930",
+  "symbol": "?Find_Rank_Number@GuildInterface@@QAEHV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z",
+  "evidence": "a probable single from MH (hash of the one-synonym variant of our name lands in the thunk slot's bucket window, ~0.19 false per hit); the code fits: it searches the rank names for the rank and answers its number",
+  "replaces": "?Get_Rank_Number@GuildInterface@@QAEHV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z"
+ },
+ {
+  "address": "0x5B3580",
+  "symbol": "?Redraw_Previous_Attempts@ManufacturingInterface@@QAEX_N@Z",
+  "evidence": "a probable single from MH (hash of the one-synonym variant of our name lands in the thunk slot's bucket window, ~0.19 false per hit); the code fits: it redraws the previous attempts list",
+  "replaces": "?Update_Previous_Attempts@ManufacturingInterface@@QAEX_N@Z"
+ },
+ {
+  "address": "0x62C9E0",
+  "symbol": "?Peek_Skill_Data@SkillInfoInterface@@QAEPAVSkillDataClass@@XZ",
+  "evidence": "a probable single from MH (hash of the one-synonym variant of our name lands in the thunk slot's bucket window, ~0.19 false per hit); the code fits: a non-owning getter of the skill data (SkillRenderClass::Peek_Skill_Data is on order)",
+  "replaces": "?Get_Skill_Data@SkillInfoInterface@@QAEPAVSkillDataClass@@XZ"
+ },
+ {
+  "address": "0x78EC00",
+  "symbol": "?Init@NLPClass@@UAE_NHH@Z",
+  "evidence": "a probable single from MH (hash of the one-synonym variant of our name lands in the thunk slot's bucket window, ~0.19 false per hit); the code fits: NLPClass has no override; the virtual's one declaration and its caller change",
+  "replaces": "?Initialize@NLPClass@@UAE_NHH@Z"
+ },
+ {
+  "address": "0x5D5200",
+  "symbol": "?Get_Message@PetitionEntryInterface@@QAEXAAV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@0@Z",
+  "evidence": "a probable single from MH (hash of the one-synonym variant of our name lands in the thunk slot's bucket window, ~0.19 false per hit); the code fits: it answers the petition's subject and details, the message",
+  "replaces": "?Get_Text@PetitionEntryInterface@@QAEXAAV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@0@Z"
  }
 ]

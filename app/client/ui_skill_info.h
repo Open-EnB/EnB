@@ -27,7 +27,7 @@ public:
 	virtual SlotDataClass *Peek_Slot_Data();													// +0x90 0x62C500 (SkillData)  // NAME 2 d24: override of the NAME 5 virtual
 	virtual bool Unknown_94();																// +0x94 0x62BC40 (the abilities' rows rebuilt: FAIL_IF '!SkillRender', '!SkillData', '!font_group')  // NAME 1: neutral (D10)
 
-	SkillDataClass *Get_Skill_Data();														// 0x62C9E0 (no caller; FAIL_IF '!SkillData', its slot +0x14)  // NAME 3 agree qwen+sonnet; was Unknown_62C9E0: neutral (D10)
+	SkillDataClass *Peek_Skill_Data();														// 0x62C9E0 (no caller; FAIL_IF '!SkillData', its slot +0x14)  // NAME 5 thunk probable; was Unknown_62C9E0: neutral (D10)
 	bool Set_Gadget(SlotDataGadget *gadget);										// 0x62CA20 (the gadget's skill render taken: FAIL_IF '!SkillRender'; NULL lets it go)  // NAME 3 agree qwen+sonnet [gadget 3 agree]; was Unknown_62CA20: what 0x62D540 passes
 	void Clear_Abilities();																	// 0x62CBB0 (no caller: the rows removed)  // NAME 3 agree qwen+sonnet; was Unknown_62CBB0: neutral (D10)
 

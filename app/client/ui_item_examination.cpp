@@ -78,7 +78,7 @@ ItemExaminationInterface::ItemExaminationInterface(SpaceClientClass *client, con
 	Unknown_BE67BC->Load("FA_IEI00.INI");
 	RefCountPtr<VerticalDynamicWindow> left = Create_NEW(new VerticalDynamicWindow(6));	// NAME 1 [left, right]: neutral
 	RefCountPtr<VerticalDynamicWindow> right = Create_NEW(new VerticalDynamicWindow(6));
-	GadgetClass *main_gadget = Get_Main_Gadget();
+	GadgetClass *main_gadget = Peek_Main_Gadget();	// NAME 2 builder
 	FAIL_IF(!main_gadget) return;
 
 	Title = Create_NEW(new ItemExaminationTitleClass());

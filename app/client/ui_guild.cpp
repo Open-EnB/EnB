@@ -548,7 +548,7 @@ void GuildInterface::Update_Buttons(bool on)
 		Update_Slots();
 		return;
 	}
-	int rank = Get_Rank_Number(SortedMembers[Selection]->Location);
+	int rank = Find_Rank_Number(SortedMembers[Selection]->Location);	// NAME 2 builder
 	int own = Client->As_Space_Client()->Get_Guild_Rank();	// NAME 2 builder: the player's own guild rank
 	Buttons[3]->Enable(rank < PromoteLimit && rank < own);
 	Buttons[2]->Enable(rank <= RemoveLimit && rank <= own);
@@ -584,7 +584,7 @@ void GuildInterface::Set_List_Lines(std::vector<std::string> lines)
 	if (!GuildListWindow->Is_Active()) {
 		GuildListWindow->Activate();
 	}
-	GuildListWindow->Set_Lines(lines);
+	GuildListWindow->Set_Slots(lines);
 }
 
 // 0x81AE10's ++it and plain delete (no helper layer) leave the inlined copy here the nested budget for the member's
@@ -622,7 +622,7 @@ void GuildInterface::Set_Rank_Names(std::vector<GuildRankNameStruct> &ranks)
 }
 
 // 0x81C930
-int GuildInterface::Get_Rank_Number(std::string rank)
+int GuildInterface::Find_Rank_Number(std::string rank)
 {
 	if (RankNames.size() == 0) {
 		return(0);

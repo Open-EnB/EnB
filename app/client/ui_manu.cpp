@@ -991,7 +991,7 @@ void ManufacturingInterface::Unknown_5B3260(const UIManuListClass *list)
 }
 
 // 0x5B3580
-void ManufacturingInterface::Update_Previous_Attempts(bool force)
+void ManufacturingInterface::Redraw_Previous_Attempts(bool force)
 {
 	if (Unknown0BAD) {
 		const UIManuListClass *list = Find_Valid<UIManuListClass>(TargetAuxData, "PreviousAttempts");	// NAME 2 builder: the 'PreviousAttempts' list, when set
@@ -1021,7 +1021,7 @@ void ManufacturingInterface::Show_Previous_Attempts(bool all)
 	} else {
 		Unknown0B80[3] = -1;
 	}
-	Update_Previous_Attempts(true);
+	Redraw_Previous_Attempts(true);
 	Update_Buttons_And_Go_Button();
 
 }
@@ -1655,7 +1655,7 @@ void ManufacturingInterface::Unknown_5B5320()
 		}
 	}
 
-	if (Unknown0BAD) {				Update_Previous_Attempts(false);
+	if (Unknown0BAD) {				Redraw_Previous_Attempts(false);
 
 
 

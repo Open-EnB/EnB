@@ -103,7 +103,7 @@ public:
 	void Update_Category_Icon(int level);						// 0x5B42F0: the icon of a category column  // NAME 3 agree qwen+sonnet [level 1 neutral]; was Unknown_5B42F0: neutral
 	void Unknown_5B2F20();								// 0x5B2F20: the known formulas listed (level 3)  // NAME 1 neutral
 	void Unknown_5B3260(const UIManuListClass *list);			// 0x5B3260: the list filled from a formula list  // NAME 1 neutral [list 1]: (D10); not testable against the thunk order (the class has no anchor)
-	void Update_Previous_Attempts(bool force);					// 0x5B3580: the previous attempts listed  // NAME 3 agree qwen+sonnet [force 1 neutral]; was Unknown_5B3580: neutral
+	void Redraw_Previous_Attempts(bool force);					// 0x5B3580: the previous attempts listed  // NAME 5 thunk probable [force 1 neutral]; was Unknown_5B3580: neutral
 	void Show_Previous_Attempts(bool all);						// 0x5B3640: to the previous attempts  // NAME 3 agree qwen+sonnet [all 1 neutral]; was Unknown_5B3640: neutral
 	void Unknown_5B3850();								// 0x5B3850: the level 3 pick's item id asked for  // NAME 1 neutral
 	void Unknown_5B5320();								// 0x5B5320: the target's texts (lines 1517-1646)  // NAME 1 neutral

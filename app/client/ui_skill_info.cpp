@@ -229,7 +229,7 @@ void SkillInfoInterface::Update_Render()
 
 
 // 0x62C9E0
-SkillDataClass *SkillInfoInterface::Get_Skill_Data()
+SkillDataClass *SkillInfoInterface::Peek_Skill_Data()
 {
 	FAIL_IF(!SkillData) return NULL;
 	return(SkillData->Unknown_14());

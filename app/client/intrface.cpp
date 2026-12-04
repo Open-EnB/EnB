@@ -350,7 +350,7 @@ void InterfaceMemberClass::Set_Parent(InterfaceMemberClass *parent)
 	Unknown78 = this;
 }
 
-InterfaceStaticSortListClass *InterfaceMemberClass::Get_Static_Sort_List()
+InterfaceStaticSortListClass *InterfaceMemberClass::Find_Static_Sort_List()
 {
 	if (!View) {
 		return(NULL);

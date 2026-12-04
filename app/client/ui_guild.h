@@ -42,7 +42,7 @@ public:
 	void Unknown_81B610(int key);						// 0x81B610 (the selected member's /gc remove, promote, demote, contributions)  // NAME 3 agree qwen+sonnet [key]: slot +0x68's
 	void Update_Buttons(bool on);						// 0x81BA60 (the buttons' slot +0x40 and tooltips by the rank's rights)  // NAME 3 agree qwen+sonnet [on 1 neutral]; was Unknown_81BA60: neutral
 	void Request_Member_List(); void Unknown_81C380(std::vector<std::string> lines); void Set_Rank_Names(std::vector<GuildRankNameStruct> &ranks);	// 0x81BF40 ('/gc list all'); 0x81C380 (sclient.cpp 0x74DFF0, message type 3: the members rebuilt from the lines); 0x81C630 (sclient.cpp 0x751850: Unknown180 = ranks, then 0x81BA60(true); not rebuilt)  // NAME 3 agree qwen+sonnet [lines, Request_Member_List, Unknown_81C380, Set_Rank_Names, ranks 1 neutral]: as 0x81C060's; what it copies
-	int Get_Rank_Number(std::string rank);				// 0x81C930 (a rank name's number: the rank names' vector)  // NAME 3 agree qwen+sonnet [rank 1 neutral]; was Unknown_81C930: neutral
+	int Find_Rank_Number(std::string rank);				// 0x81C930 (a rank name's number: the rank names' vector)  // NAME 5 thunk probable [rank 1 neutral]; was Unknown_81C930: neutral
 	void Request_Rank_Names();								// 0x81BFD0 (the rank names requested)	// NAME 3 agree qwen+sonnet; was Unknown_81BFD0
 	void Add_List_Lines(std::vector<std::string> lines);	// 0x81C060 (sclient.cpp 0x74DFF0: lines added to the list window while it is active)  // NAME 3 agree qwen+sonnet [lines 3 agree]; was Unknown_81C060: neutral
 	void Set_List_Lines(std::vector<std::string> lines);	// 0x81C1F0 (the list window activated, its lines replaced)  // NAME 3 agree qwen+sonnet [lines 3 agree]; was Unknown_81C1F0: neutral

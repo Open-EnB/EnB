@@ -51,7 +51,7 @@ class NLPClass	// NAME 3 agree qwen+sonnet; was PlayerNLPClass: the client's ass
 public:
 	NLPClass();								// 0x78EB50 (out of line: avatar.cpp's 0x77B870 / 0x781680 call it)
 	~NLPClass();								// 0x78EB80 (out of line: avatar.cpp's 0x77C080 calls it)
-	virtual bool Initialize(int personality, int nlp);	// +0x00 0x78EC00: the personality's data, nlp\lexicon%02d.ini  // NAME 3 agree qwen+sonnet; was Unknown_78EC00: neutral (D10)
+	virtual bool Init(int personality, int nlp);	// +0x00 0x78EC00: the personality's data, nlp\lexicon%02d.ini  // NAME 5 thunk probable [personality 1 neutral, nlp 1 neutral]; was Unknown_78EC00: neutral (D10)
 	virtual void Parse_Text(const char *text, int len, int *mood, ChatEditStream *stream);	// +0x04 0x78F690: parses text into the stream  // NAME 3 agree qwen+sonnet [text 2, len 2, mood 2, stream 2]; was Unknown_78F690: neutral (D10)
 	virtual void Shutdown();					// +0x08 0x78ECC0: deletes the lexicon  // NAME 3 agree qwen+sonnet; was Unknown_78ECC0: neutral (D10)
 	virtual const char *Unknown_78ED30(const char *text, const char *end);	// +0x0C 0x78ED30: the next word (NULL: none)  // NAME 1: neutral (D10)

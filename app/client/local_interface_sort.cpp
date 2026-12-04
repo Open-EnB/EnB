@@ -61,7 +61,7 @@ static void Peek_End(RefCountPtr<InterfaceMemberClass> &dest, InterfaceStaticSor
 	FAIL_IF(!ui) return;
 	ui = ui->Unknown78;
 	FAIL_IF(!ui) return;
-	SortList = ui->Get_Static_Sort_List();
+	SortList = ui->Find_Static_Sort_List();
 	if (!SortList) return;
 	switch (ui->SortMode) {
 		default:

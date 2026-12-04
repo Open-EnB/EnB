@@ -30,7 +30,7 @@ public:
 	void Clear_Lines();								// 0x81EB90 (the lines emptied)	// NAME 3 agree qwen+sonnet; was Unknown_81EB90
 	void Unknown_81EC50(bool on);						// 0x81EC50 (the buttons' slot +0x40)  // NAME 1 [on]: neutral
 	void Add_Lines(std::vector<std::string> lines);	// 0x81EC90 (the guild window's 0x81C060: lines added)  // NAME 3 agree qwen+sonnet [lines 3 agree]; was Unknown_81EC90: neutral
-	void Set_Lines(std::vector<std::string> lines);	// 0x81EEA0 (the guild window's 0x81C1F0: the lines replaced, the buttons on)  // NAME 3 agree qwen+sonnet [lines 3 agree]; was Unknown_81EEA0: neutral
+	void Set_Slots(std::vector<std::string> lines);	// 0x81EEA0 (the guild window's 0x81C1F0: the lines replaced, the buttons on)  // NAME 5 thunk probable [lines 3 agree]; was Unknown_81EEA0: neutral
 
 	GadgetSlider *Slider;								// +0xA0  // NAME 3 agree qwen+sonnet: as ui_friends.h's
 	int Top;											// +0xA4 (the first row's index: the slider's value)  // NAME 3 agree qwen+sonnet: as ui_friends.h's

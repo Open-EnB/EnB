@@ -176,7 +176,7 @@ void GuildListInterface::Add_Lines(std::vector<std::string> lines)
 }
 
 // 0x81EEA0
-void GuildListInterface::Set_Lines(std::vector<std::string> lines)
+void GuildListInterface::Set_Slots(std::vector<std::string> lines)
 {
 	Lines.clear();
 	std::vector<std::string>::iterator it;
