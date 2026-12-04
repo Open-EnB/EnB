@@ -1,0 +1,486 @@
+{
+  "format": "claim440-source-replay-v1",
+  "base_revision": "eba8afe9dc3b6b8e803e09034b8973fab1617a53",
+  "address": "0x8B4A90",
+  "toolchain": "Visual C++ 6.0 SP4, canonical wlib flags /nologo /c /MT /W3 /O2 /Ob2 /GX",
+  "replay": "Apply each record independently to the base revision. Replace edits at zero-based text offsets in descending start order, verifying the old text and the input SHA-256. Source encoding is UTF-8 with LF line endings.",
+  "comparison": "explain.py reports one row even for the exact form. Its COFF operand carries _Padding with addend -64. All five data operands agree on the 72-byte padding at 0xBB709C. Three relative calls resolve through retail import stubs to WS2_32.dll ordinals 8 and 14. The resolved 910-byte body and the following two alignment bytes are identical.",
+  "records": [
+    {
+      "name": "baseline",
+      "classification": "unchanged baseline control",
+      "hypothesis": "Fresh canonical control at the recorded base revision.",
+      "inputs": [
+        {
+          "path": "libs/wwonline/wlib/unknown_8b45b0.cpp",
+          "base_sha256": "871810cd68712f7239ff65bd8fa39b760179b998352b41473ae7ec51c02f61a2",
+          "input_sha256": "871810cd68712f7239ff65bd8fa39b760179b998352b41473ae7ec51c02f61a2",
+          "edits": []
+        }
+      ],
+      "response_sha256": "9e548bef92a940bb0e3be57889e9502a25766d912bb2f1e9de2b750e1c668b64",
+      "measurement": {
+        "ours": 283,
+        "client": 283,
+        "residue": 7,
+        "residue_raw": 7,
+        "masked_sha256": "3703ef5beadb06d0d68f717b57da74d08c2fa45889f7b0d04b20d5b567be62de",
+        "code_sha256": "156a126e0e9950a6454333fce4e843b1d373d8859f5f8fd6b87dcbef99992517"
+      }
+    },
+    {
+      "name": "natural",
+      "classification": "reproduction of previously reported changed-source control",
+      "hypothesis": "Reproduce the retained natural state-before-cursor control on this baseline and separate the true byte discrepancies.",
+      "inputs": [
+        {
+          "path": "libs/wwonline/wlib/unknown_8b45b0.cpp",
+          "base_sha256": "871810cd68712f7239ff65bd8fa39b760179b998352b41473ae7ec51c02f61a2",
+          "input_sha256": "3f26c0d9c5a6851edbe397b63ee9169e2fae9fdc5937872f7a78cf5dc93abb36",
+          "edits": [
+            {
+              "start": 5255,
+              "end": 5305,
+              "old": "\t\tt = 0;\n\t\twp = w;\n\t\tunsigned long e = digest[4];\n",
+              "text": ""
+            },
+            {
+              "start": 5429,
+              "end": 5429,
+              "old": "",
+              "text": "\t\tunsigned long e = digest[4];\n"
+            },
+            {
+              "start": 5430,
+              "end": 5460,
+              "old": "\t\tfor (; t < 80; t++, wp++) {\n",
+              "text": "\t\tfor (t = 0, wp = w; t < 80; t++, wp++) {\n"
+            }
+          ]
+        }
+      ],
+      "response_sha256": "9e548bef92a940bb0e3be57889e9502a25766d912bb2f1e9de2b750e1c668b64",
+      "measurement": {
+        "ours": 284,
+        "client": 283,
+        "residue": 20,
+        "residue_raw": 33,
+        "masked_sha256": "5631d48a05194c0ab3a110614fd1683f7f11d2f50b3ae1bf14d9894bb45be232",
+        "code_sha256": "44db12dd20d7b8239501ea3bf993b4549f73baa7c675c68e4436d3955a609c13"
+      }
+    },
+    {
+      "name": "state_array",
+      "classification": "changed-source hypothesis",
+      "hypothesis": "Test five scalar replacements from the natural five-word array working copy, suggested by SHAEngine::Process_Block; aggregate initialization leaves the compiler free to scalarize.",
+      "inputs": [
+        {
+          "path": "libs/wwonline/wlib/unknown_8b45b0.cpp",
+          "base_sha256": "871810cd68712f7239ff65bd8fa39b760179b998352b41473ae7ec51c02f61a2",
+          "input_sha256": "7ecb061e221a1e465b50aa5f58f8b330e74c5891d44a68f17c6f7fd9af148369",
+          "edits": [
+            {
+              "start": 5255,
+              "end": 5429,
+              "old": "\t\tt = 0;\n\t\twp = w;\n\t\tunsigned long e = digest[4];\n\t\tunsigned long a = digest[0];\n\t\tunsigned long b = digest[1];\n\t\tunsigned long c = digest[2];\n\t\tunsigned long d = digest[3];\n",
+              "text": "\t\tunsigned int state[5] = { digest[0], digest[1], digest[2], digest[3], digest[4] };\n"
+            },
+            {
+              "start": 5430,
+              "end": 5521,
+              "old": "\t\tfor (; t < 80; t++, wp++) {\n\t\t\tunsigned long hi = a << 5;\n\t\t\tunsigned long lo = a >> 27;\n",
+              "text": "\t\tfor (t = 0, wp = w; t < 80; t++, wp++) {\n\t\t\tunsigned long hi = state[0] << 5;\n\t\t\tunsigned long lo = state[0] >> 27;\n"
+            },
+            {
+              "start": 5561,
+              "end": 5589,
+              "old": "\t\t\t\tf = (b & c) | (~b & d);\n",
+              "text": "\t\t\t\tf = (state[1] & state[2]) | (~state[1] & state[3]);\n"
+            },
+            {
+              "start": 5613,
+              "end": 5632,
+              "old": "\t\t\t\tf = b ^ c ^ d;\n",
+              "text": "\t\t\t\tf = state[1] ^ state[2] ^ state[3];\n"
+            },
+            {
+              "start": 5656,
+              "end": 5689,
+              "old": "\t\t\t\tf = (b & c) | ((b | c) & d);\n",
+              "text": "\t\t\t\tf = (state[1] & state[2]) | ((state[1] | state[2]) & state[3]);\n"
+            },
+            {
+              "start": 5701,
+              "end": 5720,
+              "old": "\t\t\t\tf = b ^ c ^ d;\n",
+              "text": "\t\t\t\tf = state[1] ^ state[2] ^ state[3];\n"
+            },
+            {
+              "start": 5887,
+              "end": 6003,
+              "old": "\t\t\tunsigned long temp = (lo | hi) + k + f + e + *wp;\n\t\t\te = d;\n\t\t\td = c;\n\t\t\tc = ROTL(30, b);\n\t\t\tb = a;\n\t\t\ta = temp;\n",
+              "text": "\t\t\tunsigned long temp = (lo | hi) + k + f + state[4] + *wp;\n\t\t\tstate[4] = state[3];\n\t\t\tstate[3] = state[2];\n\t\t\tstate[2] = ROTL(30, state[1]);\n\t\t\tstate[1] = state[0];\n\t\t\tstate[0] = temp;\n"
+            },
+            {
+              "start": 6008,
+              "end": 6098,
+              "old": "\t\tdigest[0] += a;\n\t\tdigest[1] += b;\n\t\tdigest[2] += c;\n\t\tdigest[3] += d;\n\t\tdigest[4] += e;\n",
+              "text": "\t\tdigest[0] += state[0];\n\t\tdigest[1] += state[1];\n\t\tdigest[2] += state[2];\n\t\tdigest[3] += state[3];\n\t\tdigest[4] += state[4];\n"
+            }
+          ]
+        }
+      ],
+      "response_sha256": "9e548bef92a940bb0e3be57889e9502a25766d912bb2f1e9de2b750e1c668b64",
+      "measurement": {
+        "ours": 284,
+        "client": 283,
+        "residue": 21,
+        "residue_raw": 57,
+        "masked_sha256": "1a4ab361508821b85bf09c8f7731b7a13eade55f883beac47f45467ec22b6bfd",
+        "code_sha256": "a08c5ec9d732ef1fe60dfc606f4a834a68fba9ea9975b60f9e09cc660e24c88f"
+      }
+    },
+    {
+      "name": "state_copy",
+      "classification": "changed-source hypothesis",
+      "hypothesis": "Same related working copy, expressed as the exact 20-byte representation copy used with a raw digest.",
+      "inputs": [
+        {
+          "path": "libs/wwonline/wlib/unknown_8b45b0.cpp",
+          "base_sha256": "871810cd68712f7239ff65bd8fa39b760179b998352b41473ae7ec51c02f61a2",
+          "input_sha256": "a0490fe044149840a20ba227938fdd46311a7e762fd2ed52a54f5d316243012d",
+          "edits": [
+            {
+              "start": 5255,
+              "end": 5429,
+              "old": "\t\tt = 0;\n\t\twp = w;\n\t\tunsigned long e = digest[4];\n\t\tunsigned long a = digest[0];\n\t\tunsigned long b = digest[1];\n\t\tunsigned long c = digest[2];\n\t\tunsigned long d = digest[3];\n",
+              "text": "\t\tunsigned int state[5];\n\t\tmemcpy(state, digest, sizeof(state));\n"
+            },
+            {
+              "start": 5430,
+              "end": 5521,
+              "old": "\t\tfor (; t < 80; t++, wp++) {\n\t\t\tunsigned long hi = a << 5;\n\t\t\tunsigned long lo = a >> 27;\n",
+              "text": "\t\tfor (t = 0, wp = w; t < 80; t++, wp++) {\n\t\t\tunsigned long hi = state[0] << 5;\n\t\t\tunsigned long lo = state[0] >> 27;\n"
+            },
+            {
+              "start": 5561,
+              "end": 5589,
+              "old": "\t\t\t\tf = (b & c) | (~b & d);\n",
+              "text": "\t\t\t\tf = (state[1] & state[2]) | (~state[1] & state[3]);\n"
+            },
+            {
+              "start": 5613,
+              "end": 5632,
+              "old": "\t\t\t\tf = b ^ c ^ d;\n",
+              "text": "\t\t\t\tf = state[1] ^ state[2] ^ state[3];\n"
+            },
+            {
+              "start": 5656,
+              "end": 5689,
+              "old": "\t\t\t\tf = (b & c) | ((b | c) & d);\n",
+              "text": "\t\t\t\tf = (state[1] & state[2]) | ((state[1] | state[2]) & state[3]);\n"
+            },
+            {
+              "start": 5701,
+              "end": 5720,
+              "old": "\t\t\t\tf = b ^ c ^ d;\n",
+              "text": "\t\t\t\tf = state[1] ^ state[2] ^ state[3];\n"
+            },
+            {
+              "start": 5887,
+              "end": 6003,
+              "old": "\t\t\tunsigned long temp = (lo | hi) + k + f + e + *wp;\n\t\t\te = d;\n\t\t\td = c;\n\t\t\tc = ROTL(30, b);\n\t\t\tb = a;\n\t\t\ta = temp;\n",
+              "text": "\t\t\tunsigned long temp = (lo | hi) + k + f + state[4] + *wp;\n\t\t\tstate[4] = state[3];\n\t\t\tstate[3] = state[2];\n\t\t\tstate[2] = ROTL(30, state[1]);\n\t\t\tstate[1] = state[0];\n\t\t\tstate[0] = temp;\n"
+            },
+            {
+              "start": 6008,
+              "end": 6098,
+              "old": "\t\tdigest[0] += a;\n\t\tdigest[1] += b;\n\t\tdigest[2] += c;\n\t\tdigest[3] += d;\n\t\tdigest[4] += e;\n",
+              "text": "\t\tdigest[0] += state[0];\n\t\tdigest[1] += state[1];\n\t\tdigest[2] += state[2];\n\t\tdigest[3] += state[3];\n\t\tdigest[4] += state[4];\n"
+            }
+          ]
+        }
+      ],
+      "response_sha256": "9e548bef92a940bb0e3be57889e9502a25766d912bb2f1e9de2b750e1c668b64",
+      "measurement": {
+        "ours": 284,
+        "client": 283,
+        "residue": 82,
+        "residue_raw": 114,
+        "masked_sha256": "20fa18fb9a090968bdd14e9f99ba0ec06235e87093f5841921bd9a73e8b75e62",
+        "code_sha256": "43be00967517925ac2a55fbd78fc9cbfe3147b7ad67cca9d2546c2307648afcc"
+      }
+    },
+    {
+      "name": "round_helper",
+      "classification": "changed-source hypothesis",
+      "hypothesis": "Pass schedule base as a formal value to the SHA compression loop. Tests whether the call-site binding changes the ordering of the schedule operand independently of working state initialization.",
+      "inputs": [
+        {
+          "path": "libs/wwonline/wlib/unknown_8b45b0.cpp",
+          "base_sha256": "871810cd68712f7239ff65bd8fa39b760179b998352b41473ae7ec51c02f61a2",
+          "input_sha256": "c0bdab60d5d0b7ebd23913a4d9a46767ecb04e605b59c7e3b14cbeeb7f850b48",
+          "edits": [
+            {
+              "start": 3440,
+              "end": 3440,
+              "old": "",
+              "text": "static inline void SHA_Compress(unsigned long *w, unsigned int *digest)\n{\n\tunsigned t;\n\tunsigned long *wp;\n\tunsigned long a = digest[0];\n\tunsigned long b = digest[1];\n\tunsigned long c = digest[2];\n\tunsigned long d = digest[3];\n\tunsigned long e = digest[4];\n\n\tfor (t = 0, wp = w; t < 80; t++, wp++) {\n\t\tunsigned long hi = a << 5;\n\t\tunsigned long lo = a >> 27;\n\t\tunsigned long f, k;\n\t\tif (t < 20) {\n\t\t\tf = (b & c) | (~b & d);\n\t\t} else if (t < 40) {\n\t\t\tf = b ^ c ^ d;\n\t\t} else if (t < 60) {\n\t\t\tf = (b & c) | ((b | c) & d);\n\t\t} else {\n\t\t\tf = b ^ c ^ d;\n\t\t}\n\t\tif (t < 20) {\n\t\t\tk = 0x5A827999;\n\t\t} else if (t < 40) {\n\t\t\tk = 0x6ED9EBA1;\n\t\t} else if (t < 60) {\n\t\t\tk = 0x8F1BBCDC;\n\t\t} else {\n\t\t\tk = 0xCA62C1D6;\n\t\t}\n\t\tunsigned long temp = (lo | hi) + k + f + e + *wp;\n\t\te = d;\n\t\td = c;\n\t\tc = ROTL(30, b);\n\t\tb = a;\n\t\ta = temp;\n\t}\n\n\tdigest[0] += a;\n\tdigest[1] += b;\n\tdigest[2] += c;\n\tdigest[3] += d;\n\tdigest[4] += e;\n}\n\n"
+            },
+            {
+              "start": 3872,
+              "end": 3892,
+              "old": "\tunsigned long *wp;\n",
+              "text": ""
+            },
+            {
+              "start": 5255,
+              "end": 6098,
+              "old": "\t\tt = 0;\n\t\twp = w;\n\t\tunsigned long e = digest[4];\n\t\tunsigned long a = digest[0];\n\t\tunsigned long b = digest[1];\n\t\tunsigned long c = digest[2];\n\t\tunsigned long d = digest[3];\n\n\t\tfor (; t < 80; t++, wp++) {\n\t\t\tunsigned long hi = a << 5;\n\t\t\tunsigned long lo = a >> 27;\n\t\t\tunsigned long f, k;\n\t\t\tif (t < 20) {\n\t\t\t\tf = (b & c) | (~b & d);\n\t\t\t} else if (t < 40) {\n\t\t\t\tf = b ^ c ^ d;\n\t\t\t} else if (t < 60) {\n\t\t\t\tf = (b & c) | ((b | c) & d);\n\t\t\t} else {\n\t\t\t\tf = b ^ c ^ d;\n\t\t\t}\n\t\t\tif (t < 20) {\n\t\t\t\tk = 0x5A827999;\n\t\t\t} else if (t < 40) {\n\t\t\t\tk = 0x6ED9EBA1;\n\t\t\t} else if (t < 60) {\n\t\t\t\tk = 0x8F1BBCDC;\n\t\t\t} else {\n\t\t\t\tk = 0xCA62C1D6;\n\t\t\t}\n\t\t\tunsigned long temp = (lo | hi) + k + f + e + *wp;\n\t\t\te = d;\n\t\t\td = c;\n\t\t\tc = ROTL(30, b);\n\t\t\tb = a;\n\t\t\ta = temp;\n\t\t}\n\n\t\tdigest[0] += a;\n\t\tdigest[1] += b;\n\t\tdigest[2] += c;\n\t\tdigest[3] += d;\n\t\tdigest[4] += e;\n",
+              "text": "\t\tSHA_Compress(w, digest);\n"
+            }
+          ]
+        }
+      ],
+      "response_sha256": "9e548bef92a940bb0e3be57889e9502a25766d912bb2f1e9de2b750e1c668b64",
+      "measurement": {
+        "ours": 283,
+        "client": 283,
+        "residue": 1,
+        "residue_raw": 1,
+        "masked_sha256": "5e914d5d6122d3f4b897c637f7e28f1ba0dd3a66e5e8efa22089b5f7dd33b037",
+        "code_sha256": "3117b060245f645ee80781b1f1ffcb0a9659cbff6332586a48ebb63470d40205"
+      },
+      "proof": {
+        "new_pair": "0x8B4A90",
+        "existing_pairs": 11,
+        "lost_pairs": 0,
+        "body_bytes": 910,
+        "matching_alignment_bytes": 2,
+        "branches": 27,
+        "calls": 3,
+        "relocations": 8,
+        "padding_bytes": 72,
+        "body_sha256": "f238c922fb23def9bda1b46b2d77da7d03c252c09301e530035d7385a1f71fae"
+      }
+    },
+    {
+      "name": "block_helper",
+      "classification": "changed-source hypothesis",
+      "hypothesis": "The related SHAEngine::Process_Block groups expansion, state copy and feed-forward. Test actual VC6 inline behavior for this boundary.",
+      "inputs": [
+        {
+          "path": "libs/wwonline/wlib/unknown_8b45b0.cpp",
+          "base_sha256": "871810cd68712f7239ff65bd8fa39b760179b998352b41473ae7ec51c02f61a2",
+          "input_sha256": "17a4e4dd05bf3c4a5fac1d44d7b75f7377cac64152af3054b0b80daec7dd66f8",
+          "edits": [
+            {
+              "start": 3440,
+              "end": 3440,
+              "old": "",
+              "text": "static inline void SHA_Process_Block(const unsigned long *src, unsigned int *digest)\n{\n\tunsigned long w[80];\n\tunsigned t;\n\tunsigned long *wp;\n\tfor (t = 0; t < 16; t++) {\n\t\tw[t] = ntohl(src[t]);\n\t}\n\tfor (t = 16; t < 80; t++) {\n\t\tunsigned long x = w[t - 3] ^ w[t - 8] ^ w[t - 14] ^ w[t - 16];\n\t\tw[t] = ROTL(1, x);\n\t}\n\n\tunsigned long a = digest[0];\n\tunsigned long b = digest[1];\n\tunsigned long c = digest[2];\n\tunsigned long d = digest[3];\n\tunsigned long e = digest[4];\n\n\tfor (t = 0, wp = w; t < 80; t++, wp++) {\n\t\tunsigned long hi = a << 5;\n\t\tunsigned long lo = a >> 27;\n\t\tunsigned long f, k;\n\t\tif (t < 20) {\n\t\t\tf = (b & c) | (~b & d);\n\t\t} else if (t < 40) {\n\t\t\tf = b ^ c ^ d;\n\t\t} else if (t < 60) {\n\t\t\tf = (b & c) | ((b | c) & d);\n\t\t} else {\n\t\t\tf = b ^ c ^ d;\n\t\t}\n\t\tif (t < 20) {\n\t\t\tk = 0x5A827999;\n\t\t} else if (t < 40) {\n\t\t\tk = 0x6ED9EBA1;\n\t\t} else if (t < 60) {\n\t\t\tk = 0x8F1BBCDC;\n\t\t} else {\n\t\t\tk = 0xCA62C1D6;\n\t\t}\n\t\tunsigned long temp = (lo | hi) + k + f + e + *wp;\n\t\te = d;\n\t\td = c;\n\t\tc = ROTL(30, b);\n\t\tb = a;\n\t\ta = temp;\n\t}\n\n\tdigest[0] += a;\n\tdigest[1] += b;\n\tdigest[2] += c;\n\tdigest[3] += d;\n\tdigest[4] += e;\n}\n\n"
+            },
+            {
+              "start": 3773,
+              "end": 3795,
+              "old": "\tunsigned long w[80];\n",
+              "text": ""
+            },
+            {
+              "start": 3859,
+              "end": 3892,
+              "old": "\tunsigned t;\n\tunsigned long *wp;\n",
+              "text": ""
+            },
+            {
+              "start": 5074,
+              "end": 6098,
+              "old": "\t\tfor (t = 0; t < 16; t++) {\n\t\t\tw[t] = ntohl(src[t]);\n\t\t}\n\t\tfor (t = 16; t < 80; t++) {\n\t\t\tunsigned long x = w[t - 3] ^ w[t - 8] ^ w[t - 14] ^ w[t - 16];\n\t\t\tw[t] = ROTL(1, x);\n\t\t}\n\n\t\tt = 0;\n\t\twp = w;\n\t\tunsigned long e = digest[4];\n\t\tunsigned long a = digest[0];\n\t\tunsigned long b = digest[1];\n\t\tunsigned long c = digest[2];\n\t\tunsigned long d = digest[3];\n\n\t\tfor (; t < 80; t++, wp++) {\n\t\t\tunsigned long hi = a << 5;\n\t\t\tunsigned long lo = a >> 27;\n\t\t\tunsigned long f, k;\n\t\t\tif (t < 20) {\n\t\t\t\tf = (b & c) | (~b & d);\n\t\t\t} else if (t < 40) {\n\t\t\t\tf = b ^ c ^ d;\n\t\t\t} else if (t < 60) {\n\t\t\t\tf = (b & c) | ((b | c) & d);\n\t\t\t} else {\n\t\t\t\tf = b ^ c ^ d;\n\t\t\t}\n\t\t\tif (t < 20) {\n\t\t\t\tk = 0x5A827999;\n\t\t\t} else if (t < 40) {\n\t\t\t\tk = 0x6ED9EBA1;\n\t\t\t} else if (t < 60) {\n\t\t\t\tk = 0x8F1BBCDC;\n\t\t\t} else {\n\t\t\t\tk = 0xCA62C1D6;\n\t\t\t}\n\t\t\tunsigned long temp = (lo | hi) + k + f + e + *wp;\n\t\t\te = d;\n\t\t\td = c;\n\t\t\tc = ROTL(30, b);\n\t\t\tb = a;\n\t\t\ta = temp;\n\t\t}\n\n\t\tdigest[0] += a;\n\t\tdigest[1] += b;\n\t\tdigest[2] += c;\n\t\tdigest[3] += d;\n\t\tdigest[4] += e;\n",
+              "text": "\t\tSHA_Process_Block(src, digest);\n"
+            }
+          ]
+        }
+      ],
+      "response_sha256": "9e548bef92a940bb0e3be57889e9502a25766d912bb2f1e9de2b750e1c668b64",
+      "measurement": {
+        "ours": 284,
+        "client": 283,
+        "residue": 20,
+        "residue_raw": 33,
+        "masked_sha256": "5631d48a05194c0ab3a110614fd1683f7f11d2f50b3ae1bf14d9894bb45be232",
+        "code_sha256": "44db12dd20d7b8239501ea3bf993b4549f73baa7c675c68e4436d3955a609c13"
+      }
+    },
+    {
+      "name": "source_cursor",
+      "classification": "changed-source hypothesis",
+      "hypothesis": "The block source and schedule source are both sequential read-only DWORD streams. This tests an existing pointer with prior real uses and a later redefinition.",
+      "inputs": [
+        {
+          "path": "libs/wwonline/wlib/unknown_8b45b0.cpp",
+          "base_sha256": "871810cd68712f7239ff65bd8fa39b760179b998352b41473ae7ec51c02f61a2",
+          "input_sha256": "37bb82d161e6cbbb5b31a5fbc417141a65b5f60bbc0f57c34b27a131715d3cab",
+          "edits": [
+            {
+              "start": 3872,
+              "end": 3892,
+              "old": "\tunsigned long *wp;\n",
+              "text": ""
+            },
+            {
+              "start": 5255,
+              "end": 5305,
+              "old": "\t\tt = 0;\n\t\twp = w;\n\t\tunsigned long e = digest[4];\n",
+              "text": ""
+            },
+            {
+              "start": 5429,
+              "end": 5429,
+              "old": "",
+              "text": "\t\tunsigned long e = digest[4];\n"
+            },
+            {
+              "start": 5430,
+              "end": 5460,
+              "old": "\t\tfor (; t < 80; t++, wp++) {\n",
+              "text": "\t\tfor (t = 0, src = w; t < 80; t++, src++) {\n"
+            },
+            {
+              "start": 5887,
+              "end": 5940,
+              "old": "\t\t\tunsigned long temp = (lo | hi) + k + f + e + *wp;\n",
+              "text": "\t\t\tunsigned long temp = (lo | hi) + k + f + e + *src;\n"
+            }
+          ]
+        }
+      ],
+      "response_sha256": "9e548bef92a940bb0e3be57889e9502a25766d912bb2f1e9de2b750e1c668b64",
+      "measurement": {
+        "ours": 284,
+        "client": 283,
+        "residue": 20,
+        "residue_raw": 33,
+        "masked_sha256": "5631d48a05194c0ab3a110614fd1683f7f11d2f50b3ae1bf14d9894bb45be232",
+        "code_sha256": "44db12dd20d7b8239501ea3bf993b4549f73baa7c675c68e4436d3955a609c13"
+      }
+    },
+    {
+      "name": "final_const",
+      "classification": "const-correct source and final comment control",
+      "hypothesis": "Mark the schedule input read-only in the verified helper, remove the solved marker, and update the local evidence comments; compare against the original exact control.",
+      "inputs": [
+        {
+          "path": "libs/wwonline/wlib/unknown_8b45b0.cpp",
+          "base_sha256": "871810cd68712f7239ff65bd8fa39b760179b998352b41473ae7ec51c02f61a2",
+          "input_sha256": "b5e1099e4107001cbcaf5b67304f5097acd5bb692bfd648285a7a9d53bf19032",
+          "edits": [
+            {
+              "start": 373,
+              "end": 434,
+              "old": "#include <winsock.h>\t// htonl, ntohl (wsock32's, by ordinal)\n",
+              "text": "#include <winsock.h>\t// htonl, ntohl (WS2_32 ordinals 8 and 14)\n"
+            },
+            {
+              "start": 3440,
+              "end": 3666,
+              "old": "// NOT EXACT: residue 7 of 283 rows, all in the round loop's preheader: the client reads e into ecx and a into\n// eax before it stores either, and stores a before t and the w pointer; every other row, register and slot is its\n",
+              "text": "static inline void SHA_Compress(const unsigned long *w, unsigned int *digest)\t// NAME 2: the 80 SHA-1 rounds and digest update\n{\n\tunsigned t;\n\tconst unsigned long *wp;\n\tunsigned long a = digest[0];\n\tunsigned long b = digest[1];\n\tunsigned long c = digest[2];\n\tunsigned long d = digest[3];\n\tunsigned long e = digest[4];\n\n\tfor (t = 0, wp = w; t < 80; t++, wp++) {\n\t\tunsigned long hi = a << 5;\n\t\tunsigned long lo = a >> 27;\n\t\tunsigned long f, k;\n\t\tif (t < 20) {\n\t\t\tf = (b & c) | (~b & d);\n\t\t} else if (t < 40) {\n\t\t\tf = b ^ c ^ d;\n\t\t} else if (t < 60) {\n\t\t\tf = (b & c) | ((b | c) & d);\n\t\t} else {\n\t\t\tf = b ^ c ^ d;\n\t\t}\n\t\tif (t < 20) {\n\t\t\tk = 0x5A827999;\n\t\t} else if (t < 40) {\n\t\t\tk = 0x6ED9EBA1;\n\t\t} else if (t < 60) {\n\t\t\tk = 0x8F1BBCDC;\n\t\t} else {\n\t\t\tk = 0xCA62C1D6;\n\t\t}\n\t\tunsigned long temp = (lo | hi) + k + f + e + *wp;\n\t\te = d;\n\t\td = c;\n\t\tc = ROTL(30, b);\n\t\tb = a;\n\t\ta = temp;\n\t}\n\n\tdigest[0] += a;\n\tdigest[1] += b;\n\tdigest[2] += c;\n\tdigest[3] += d;\n\tdigest[4] += e;\n}\n\n\n\n"
+            },
+            {
+              "start": 3872,
+              "end": 3892,
+              "old": "\tunsigned long *wp;\n",
+              "text": ""
+            },
+            {
+              "start": 5255,
+              "end": 6098,
+              "old": "\t\tt = 0;\n\t\twp = w;\n\t\tunsigned long e = digest[4];\n\t\tunsigned long a = digest[0];\n\t\tunsigned long b = digest[1];\n\t\tunsigned long c = digest[2];\n\t\tunsigned long d = digest[3];\n\n\t\tfor (; t < 80; t++, wp++) {\n\t\t\tunsigned long hi = a << 5;\n\t\t\tunsigned long lo = a >> 27;\n\t\t\tunsigned long f, k;\n\t\t\tif (t < 20) {\n\t\t\t\tf = (b & c) | (~b & d);\n\t\t\t} else if (t < 40) {\n\t\t\t\tf = b ^ c ^ d;\n\t\t\t} else if (t < 60) {\n\t\t\t\tf = (b & c) | ((b | c) & d);\n\t\t\t} else {\n\t\t\t\tf = b ^ c ^ d;\n\t\t\t}\n\t\t\tif (t < 20) {\n\t\t\t\tk = 0x5A827999;\n\t\t\t} else if (t < 40) {\n\t\t\t\tk = 0x6ED9EBA1;\n\t\t\t} else if (t < 60) {\n\t\t\t\tk = 0x8F1BBCDC;\n\t\t\t} else {\n\t\t\t\tk = 0xCA62C1D6;\n\t\t\t}\n\t\t\tunsigned long temp = (lo | hi) + k + f + e + *wp;\n\t\t\te = d;\n\t\t\td = c;\n\t\t\tc = ROTL(30, b);\n\t\t\tb = a;\n\t\t\ta = temp;\n\t\t}\n\n\t\tdigest[0] += a;\n\t\tdigest[1] += b;\n\t\tdigest[2] += c;\n\t\tdigest[3] += d;\n\t\tdigest[4] += e;\n",
+              "text": "\t\tSHA_Compress(w, digest);\n"
+            },
+            {
+              "start": 7579,
+              "end": 7793,
+              "old": "**   client stores it after them). w is walked by a pointer set before the five words are read: only then is\n**   its word the sum's last operand (with w[t], or the pointer set after the reads, VC6 adds it first).\n",
+              "text": "**   client stores it after them). The inlined compression loop takes the expanded\n**   schedule as an argument. VC6 then loads the five working words before initializing the round counter and cursor,\n**   and adds the schedule word last, as the client does.\n"
+            }
+          ]
+        }
+      ],
+      "response_sha256": "9e548bef92a940bb0e3be57889e9502a25766d912bb2f1e9de2b750e1c668b64",
+      "measurement": {
+        "ours": 283,
+        "client": 283,
+        "residue": 1,
+        "residue_raw": 1,
+        "masked_sha256": "5e914d5d6122d3f4b897c637f7e28f1ba0dd3a66e5e8efa22089b5f7dd33b037",
+        "code_sha256": "3117b060245f645ee80781b1f1ffcb0a9659cbff6332586a48ebb63470d40205"
+      },
+      "proof": {
+        "new_pair": "0x8B4A90",
+        "existing_pairs": 11,
+        "lost_pairs": 0,
+        "body_bytes": 910,
+        "matching_alignment_bytes": 2,
+        "branches": 27,
+        "calls": 3,
+        "relocations": 8,
+        "padding_bytes": 72,
+        "body_sha256": "f238c922fb23def9bda1b46b2d77da7d03c252c09301e530035d7385a1f71fae"
+      }
+    },
+    {
+      "name": "final_cursor",
+      "classification": "parameter cursor simplification",
+      "hypothesis": "Advance the read-only schedule parameter directly, eliminating the second cursor name and initialization if native code and the entire unit still match.",
+      "inputs": [
+        {
+          "path": "libs/wwonline/wlib/unknown_8b45b0.cpp",
+          "base_sha256": "871810cd68712f7239ff65bd8fa39b760179b998352b41473ae7ec51c02f61a2",
+          "input_sha256": "dae93468610c37c2bbc24b2d3d8f9871ca05e29b2f5c43de1ca09f5b350ac4e0",
+          "edits": [
+            {
+              "start": 373,
+              "end": 434,
+              "old": "#include <winsock.h>\t// htonl, ntohl (wsock32's, by ordinal)\n",
+              "text": "#include <winsock.h>\t// htonl, ntohl (WS2_32 ordinals 8 and 14)\n"
+            },
+            {
+              "start": 3440,
+              "end": 3666,
+              "old": "// NOT EXACT: residue 7 of 283 rows, all in the round loop's preheader: the client reads e into ecx and a into\n// eax before it stores either, and stores a before t and the w pointer; every other row, register and slot is its\n",
+              "text": "static inline void SHA_Compress(const unsigned long *wp, unsigned int *digest)\t// NAME 2: the 80 SHA-1 rounds and digest update\n{\n\tunsigned t;\n\tunsigned long a = digest[0];\n\tunsigned long b = digest[1];\n\tunsigned long c = digest[2];\n\tunsigned long d = digest[3];\n\tunsigned long e = digest[4];\n\n\tfor (t = 0; t < 80; t++, wp++) {\n\t\tunsigned long hi = a << 5;\n\t\tunsigned long lo = a >> 27;\n\t\tunsigned long f, k;\n\t\tif (t < 20) {\n\t\t\tf = (b & c) | (~b & d);\n\t\t} else if (t < 40) {\n\t\t\tf = b ^ c ^ d;\n\t\t} else if (t < 60) {\n\t\t\tf = (b & c) | ((b | c) & d);\n\t\t} else {\n\t\t\tf = b ^ c ^ d;\n\t\t}\n\t\tif (t < 20) {\n\t\t\tk = 0x5A827999;\n\t\t} else if (t < 40) {\n\t\t\tk = 0x6ED9EBA1;\n\t\t} else if (t < 60) {\n\t\t\tk = 0x8F1BBCDC;\n\t\t} else {\n\t\t\tk = 0xCA62C1D6;\n\t\t}\n\t\tunsigned long temp = (lo | hi) + k + f + e + *wp;\n\t\te = d;\n\t\td = c;\n\t\tc = ROTL(30, b);\n\t\tb = a;\n\t\ta = temp;\n\t}\n\n\tdigest[0] += a;\n\tdigest[1] += b;\n\tdigest[2] += c;\n\tdigest[3] += d;\n\tdigest[4] += e;\n}\n\n\n\n"
+            },
+            {
+              "start": 3872,
+              "end": 3892,
+              "old": "\tunsigned long *wp;\n",
+              "text": ""
+            },
+            {
+              "start": 5255,
+              "end": 6098,
+              "old": "\t\tt = 0;\n\t\twp = w;\n\t\tunsigned long e = digest[4];\n\t\tunsigned long a = digest[0];\n\t\tunsigned long b = digest[1];\n\t\tunsigned long c = digest[2];\n\t\tunsigned long d = digest[3];\n\n\t\tfor (; t < 80; t++, wp++) {\n\t\t\tunsigned long hi = a << 5;\n\t\t\tunsigned long lo = a >> 27;\n\t\t\tunsigned long f, k;\n\t\t\tif (t < 20) {\n\t\t\t\tf = (b & c) | (~b & d);\n\t\t\t} else if (t < 40) {\n\t\t\t\tf = b ^ c ^ d;\n\t\t\t} else if (t < 60) {\n\t\t\t\tf = (b & c) | ((b | c) & d);\n\t\t\t} else {\n\t\t\t\tf = b ^ c ^ d;\n\t\t\t}\n\t\t\tif (t < 20) {\n\t\t\t\tk = 0x5A827999;\n\t\t\t} else if (t < 40) {\n\t\t\t\tk = 0x6ED9EBA1;\n\t\t\t} else if (t < 60) {\n\t\t\t\tk = 0x8F1BBCDC;\n\t\t\t} else {\n\t\t\t\tk = 0xCA62C1D6;\n\t\t\t}\n\t\t\tunsigned long temp = (lo | hi) + k + f + e + *wp;\n\t\t\te = d;\n\t\t\td = c;\n\t\t\tc = ROTL(30, b);\n\t\t\tb = a;\n\t\t\ta = temp;\n\t\t}\n\n\t\tdigest[0] += a;\n\t\tdigest[1] += b;\n\t\tdigest[2] += c;\n\t\tdigest[3] += d;\n\t\tdigest[4] += e;\n",
+              "text": "\t\tSHA_Compress(w, digest);\n"
+            },
+            {
+              "start": 7579,
+              "end": 7793,
+              "old": "**   client stores it after them). w is walked by a pointer set before the five words are read: only then is\n**   its word the sum's last operand (with w[t], or the pointer set after the reads, VC6 adds it first).\n",
+              "text": "**   client stores it after them). The inlined compression loop takes the expanded\n**   schedule as an argument. VC6 then loads the five working words before initializing the round counter and cursor,\n**   and adds the schedule word last, as the client does.\n"
+            }
+          ]
+        }
+      ],
+      "response_sha256": "9e548bef92a940bb0e3be57889e9502a25766d912bb2f1e9de2b750e1c668b64",
+      "measurement": {
+        "ours": 284,
+        "client": 283,
+        "residue": 29,
+        "residue_raw": 39,
+        "masked_sha256": "3df1340cba5c9243ef4ce720fa02f8cdd31fb320c2f86af3cdbb55a4393cf150",
+        "code_sha256": "16774c0b63ccfd99ba5e15a21273052a858126d63195a9f589cd36c321c1271d"
+      }
+    }
+  ]
+}
