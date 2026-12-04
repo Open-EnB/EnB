@@ -26,7 +26,7 @@ void Unknown_75B7B0(RenderObjClass *obj, float phase)
 	}
 }
 
-// NOT EXACT: functional (D64), 0.83: the x87 order of the cross product's length and the dot product (WE5)
+// NOT EXACT: shape (explain.py, masked residue 4): the cosine goes through a float slot where the client keeps it on the x87 stack across the sign test. The sums are the client's (FN 2026-12-04, a behaviour fix): the length (Z2 + Y2) + X2 and the dot (Y + X) + Z, where Length() / Dot_Product gave (Y2 + X2) + Z2 and (Z + Y) + X (another rounding); the statement sums give the association, operator[] the inline weight that keeps StringClass's code out of line
 // @0x75B8F0
 void Update_Planet_Phase_From_Sun(RenderObjClass *obj, const Vector3 &sun, const Vector3 &camera)
 {
@@ -38,8 +38,8 @@ void Update_Planet_Phase_From_Sun(RenderObjClass *obj, const Vector3 &sun, const
 			dir.Normalize();
 			Vector3 cross;
 			Vector3::Cross_Product(dir, sun, &cross);
-			float sine = cross.Length();
-			float cosine = Vector3::Dot_Product(dir, sun);
+			float sine = cross.Z * cross.Z; sine += cross.Y * cross.Y; sine += cross.X * cross.X; sine = WWMath::Sqrt(sine);	// NAME 2 builder: the sine of the sun angle, the cross product's length
+			float cosine = dir[1] * sun[1]; cosine += dir[0] * sun[0]; cosine += dir[2] * sun[2];	// NAME 2 builder: the cosine, the dot product
 			if (cross.Z < 0.0f) {
 				sine = -sine;
 			}

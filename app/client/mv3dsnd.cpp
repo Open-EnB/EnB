@@ -139,7 +139,7 @@
 
 
 
-// NOT EXACT 0x7EDCB0: functional (M1): 16 masked rows (attempts.py show 0x7EDCB0): the lookup through 0x7EE830 (inlined: defined later in the file) and twelve dead Num_Records() reads at the token loop's end (D272) give the client's calls (GenericList, Find, the node's constructor, Add(node), Unlink out of line); left: the missing-Name assert inline (the client's sits after the loop), the Loop default's bool
+// NOT EXACT 0x7EDCB0: register-only (explain.py; behaviour the client's, FN 2026-12-04): 16 masked rows (attempts.py show 0x7EDCB0): the lookup through 0x7EE830 (inlined: defined later in the file) and twelve dead Num_Records() reads at the token loop's end (D272) give the client's calls (GenericList, Find, the node's constructor, Add(node), Unlink out of line); left: the missing-Name assert inline (the client's sits after the loop), the Loop default's bool
 
 // 0x7EDCB0
 Movie3DSoundClass::Movie3DSoundClass(INIClass &ini, const char *section)

@@ -2140,7 +2140,7 @@ void StarbaseShipCustomizeInterface::Unknown_61F1D0()
 	client->Send_Packet(&StarbaseReqPacketClass(id, 11, 0));
 }
 
-// NOT EXACT: functional (D64; residue 101, 0.59, since its dead read went (D302); with it 0.78: the second copy's ShipCustPartClass::operator= 0x619320 out of line)
+// NOT EXACT: inline-budget (explain.py's field-offset row is the copy's stores in another order; behaviour the client's, FN 2026-12-04; residue 101, 0.59, since its dead read went (D302); with it 0.78: the second copy's ShipCustPartClass::operator= 0x619320 out of line)
 // @0x61F250
 void StarbaseShipCustomizeInterface::Unknown_61F250(ShipCustomizationDesc *desc, ShipRecustomizationCostClass *cost, int a, int b, int c, int d)	// NAME 1 neutral
 {

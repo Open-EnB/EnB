@@ -64,7 +64,7 @@ ShortcutRangeGauge::~ShortcutRangeGauge()
 	Stop_Sound();
 }
 
-// NOT EXACT: functional from the pseudocode (D64); the turn's product takes 1 - distance / range before the frame time (6 rows)
+// NOT EXACT: order-only (explain.py: the same 224 instructions; the product's two factors commute, behaviour the client's, FN 2026-12-04); the turn's product takes 1 - distance / range before the frame time (6 rows)
 // 0x6A4020
 void ShortcutRangeGauge::Update(float distance, float range, int state, bool arg)
 {

@@ -675,7 +675,7 @@ static const char *Unknown_B8ABBC[4][10] = {	// NAME 1: neutral (D10)
 };
 void Unknown_496DB0(RenderObjClass *robj);	// 0x496DB0 (ro_funcs.cpp, cdecl), as avatar.cpp's; StarbaseViewClass::Get_Unknown80 / SpaceClientClass::Peek_Environment_Map_Manager: the starbase view's +0x80 layer and the space client's map manager through inlines (0x634140's three NPC buttons and its NPC avatars take the client's registers so)  // NAME 1 neutral [Unknown_496DB0, robj]: avatar.cpp's; the layer helper and ro_funcs.cpp's function not named here
 inline UIStarbaseUnknownCCClass::UIStarbaseUnknownCCClass() : Unknown00(0), Avatar(NULL), AmbientAvatar(NULL), NameTag(NULL), Unknown10(NULL), Unknown14(0), Unknown18(0), Unknown1C(0), Unknown20(0), Unknown24(""), Unknown34(-1) {}	// device (D302): inline-helper, holds 0x63CA50 0x47CE60 (the class's constructor, inlined at the client's only new; out of line it loses both, D3)  // NAME 1 neutral: the placeholder class's constructor
-// NOT EXACT: 0x634140, functional from the pseudocode (D64; SU1): the window's set-up (slot +0x54): the full-screen
+// NOT EXACT: 0x634140, shape (explain.py, 22 masked rows; behaviour the client's, from the pseudocode, SU1): the window's set-up (slot +0x54): the full-screen
 // gadget, the +0x1F8 interface, the player's avatar entry with its name and guild texts, the 14 NPC slots, the four
 // terminals, the four doors with their signs, the ship on the hangar's extents, the bar and table models and the
 // '%s_%dmd' animated models (PT3: client bytes read as source, masked residue 1444 -> 20, frame and slots exact; the three NPC buttons' layer and the NPC avatars' map manager through the inlines Get_Unknown80 / Peek_Environment_Map_Manager give the client's registers there; the ambient avatar is assigned as the client does it, Unknown13C[i] read again after Create_NEW (0x634634; masked residue 22, two rows more than through a slot local read before the call); the dead Get_Info() reads (D272) send the first entry's string constructor out of line and keep the signs' _Eos out; left: register choices in the NPC loop, i in ebx and npc in edi in the client)
@@ -1869,7 +1869,7 @@ void StarbaseInterface::Unknown_6390A0()
 
 
 static inline bool Unknown_Is_Shown(GadgetClass *gadget) { return(gadget->Is_Mouse_Over() ? gadget->Unknown2C_04 : false); }	// (Unknown_Is_Shown: inline in 0x63A100 and 0x639630, bit 2 tested, bit 4 returned as the value: and eax, 1; test al, al)  // NAME 1 neutral [gadget 2]: (D10)
-// NOT EXACT: 0x639630, functional (register: the lit loop's last Unknown_40(false) through ebp where the client loads ecx; frame 0x28 as the client; O4, UB)
+// NOT EXACT: 0x639630, shape, mostly register (explain.py: 3 masked rows, 1 with registers masked; behaviour the client's; the lit loop's last Unknown_40(false) through ebp where the client loads ecx; frame 0x28 as the client; O4, UB)
 // 0x639630 (0x638390's frame: the doors', exit's, terminals', NPCs' and avatars' gadgets lit and their tooltips and
 // cursors while the own avatar stands within reach of them; all unlit while it cannot act)
 void StarbaseInterface::Unknown_639630()
@@ -2959,7 +2959,7 @@ void StarbaseInterface::Unknown_63DCD0(int facility)
 }
 
 
-// NOT EXACT: 0x63DFE0, functional (frame: 0x50 against the client's 0x54, its three early-out blocks kept in place with their own epilogues where ours merges two at the end; O4; case 3 before case 4: the client's EH states number case 3's packet temporary 0; D4 2026-11-24: every differing region codegen; BD4: over SGI's hash_map ours inlines both const_iterator conversions the client calls (0x6439B0), find called as the client's)
+// NOT EXACT: 0x63DFE0, inline-budget (explain.py: 16 calls against 18; behaviour the client's; frame: 0x50 against the client's 0x54, its three early-out blocks kept in place with their own epilogues where ours merges two at the end; O4; case 3 before case 4: the client's EH states number case 3's packet temporary 0; D4 2026-11-24: every differing region codegen; BD4: over SGI's hash_map ours inlines both const_iterator conversions the client calls (0x6439B0), find called as the client's)
 // 0x63DFE0 (0x638390's frame: the symbol chat menu's chosen option for the avatar UnknownC0.C: 2 a chat to it, 3 a trade
 // (ACTION 20), 4 ACTION 10)
 void StarbaseInterface::Unknown_63DFE0()
@@ -3859,7 +3859,7 @@ void StarbaseInterface::Unknown_6417D0()
 
 
 static inline UIStarbaseUnknownD4Map::const_iterator Find_Entry(UIStarbaseUnknownD4Map &map, unsigned int id) { return map.find(id); }	// a layer (N2, run 2026-12-02): the find 0x643E60 and a const_iterator conversion 0x6439B0 out of line, as the client calls them in 0x63E770 (residue 20 -> 8, 0x6439B0 credited); a lever, not the client's source: there the conversion is end()'s, here find's (notes before 0x63E770)  // NAME 2 builder [map 2, id 2]
-// NOT EXACT: 0x63E770, functional (inline budget: the client calls find 0x643E60 and end()'s const_iterator conversion 0x6439B0 out of line, with find's const_iterator written in place; through Find_Entry ours calls find and the conversion of find's result out of line, end() inlined (frame 0x1C against 0x24, 8 masked rows); N2 2026-12-02: a const find (layer or const reference), an iterator-returning layer, the end() in its own layer or a test layer, 1-16 dead size() reads: all inline everything; BD4: iterator / const_iterator / last-first forms all give the same code; with the hand table order-only (SB1, O4))
+// NOT EXACT: 0x63E770, inline-budget (explain.py: frame 0x1C against 0x24; behaviour the client's; the client calls find 0x643E60 and end()'s const_iterator conversion 0x6439B0 out of line, with find's const_iterator written in place; through Find_Entry ours calls find and the conversion of find's result out of line, end() inlined (frame 0x1C against 0x24, 8 masked rows); N2 2026-12-02: a const find (layer or const reference), an iterator-returning layer, the end() in its own layer or a test layer, 1-16 dead size() reads: all inline everything; BD4: iterator / const_iterator / last-first forms all give the same code; with the hand table order-only (SB1, O4))
 // 0x63E770
 void StarbaseInterface::Unknown_63E770()
 {

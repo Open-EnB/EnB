@@ -457,7 +457,7 @@ int NLPClass::Unknown_78EEF0(const char *text, int len)
 
 // 0x78F050: the text into the stream's blocks: punctuation ends a phrase (1, its talk animation),
 // '/name' is a body animation (2) or a mood (0, *mood set), a lexicon phrase gets its context's gesture
-// NOT EXACT: functional for POC (D64), shape (masked residue 60: the client lays the mood loop before the gesture arm; attempts.py show 0x78F050)
+// NOT EXACT: shape (explain.py, masked residue 60; behaviour the client's, FN 2026-12-04: the client lays the mood loop before the gesture arm; attempts.py show 0x78F050)
 void NLPClass::Unknown_78F050(const char *text, int len, NLPLexiconClass *lexicon, int *mood, ChatEditStream *stream)  // NAME 2 builder [text 2, len 2, lexicon 2, mood 2, stream 2]
 {
 	if (text == NULL) {

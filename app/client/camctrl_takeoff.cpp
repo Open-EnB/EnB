@@ -207,7 +207,7 @@ bool TakeoffCameraControllerClass::Unknown_14()
 	return(Client->CurrentTime - Unknown10 > 2000);
 }
 // @0x796920
-// NOT EXACT: order-only (masked 0, raw 4): the retry body is the client's since the pitch's random product carries a (float) cast (one more instruction before VC6's scheduler pieces); left: the tail's lookat * Vector3(0, c, s) row 0 takes the c term first, the client the s term (0x797020); functional
+// NOT EXACT: order-only (masked 0, raw 4): the retry body is the client's since the pitch's random product carries a (float) cast (one more instruction before VC6's scheduler pieces); left: the tail's lookat * Vector3(0, c, s) row 0 takes the c term first, the client the s term (0x797020): two products summed alone before the translation, the same value; explain.py's relocation row is Vector3::Vector3 through its incremental thunk 0x402B85 (behaviour the client's, FN 2026-12-04)
 void TakeoffCameraControllerClass::Unknown_796920()
 {
 	ClientObjectClass *ship = Client->Get_Avatar();

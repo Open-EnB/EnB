@@ -146,7 +146,7 @@ ShipStatsDisplayClass::~ShipStatsDisplayClass()
 
 
 
-// NOT EXACT: functional from the pseudocode (D64); the arrow's texture pick takes eax / ecx the other way round
+// NOT EXACT: shape, mostly registers (explain.py: 23 masked rows, 6 with registers masked; behaviour the client's, FN 2026-12-04); the arrow's texture pick takes eax / ecx the other way round
 // 0x6A34E0
 void ShipStatsDisplayClass::Unknown_6A34E0(bool on)
 {

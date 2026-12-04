@@ -514,7 +514,7 @@ bool CordCon::close(bool now)
 
 
 
-// 0x850C70 NOT EXACT (D64, functional, the file's notes): the message in 200-byte records, one sequence number each.
+// 0x850C70 NOT EXACT: frame (explain.py, 0x38 against 0x3C; behaviour the client's, FN 2026-12-04): the message in 200-byte records, one sequence number each.
 bool CordCon::write(int channel, unsigned int len, const void *data, int priority)
 {
 	WWPROFILE("CordCon::write");
@@ -968,7 +968,7 @@ bool CordCon::examinePacket(unsigned char *data, int datalen)
 
 
 static inline int Read_Byte(const unsigned char *in, unsigned char *value) { *value = *in; return 1; }	// NAME 3 agree qwen+sonnet; was Cord_Get_Byte: what it does, as Cord_Get_Small (inlined only: the client has no copy and no name)
-// 0x851AE0 NOT EXACT (D64, functional, the file's notes)
+// 0x851AE0 NOT EXACT: register (residue 19, attempts.py show 0x851AE0; explain.py's relocation row is flush through its thunk 0x406B54; behaviour the client's, the file's notes)
 bool CordCon::handlePacket(unsigned char *data, int datalen)
 {
 	WWPROFILE("CordCon::handlePacket");
@@ -2087,7 +2087,7 @@ void CordCon::Queue_Empty_Message()
 	QueuedMessageCount++;
 }
 
-// 0x8551F0 NOT EXACT (D64, functional, the file's notes): the datagram header and the ack list (at most 8 acks and 32 resend requests). Masked residue 49, register-only (a dead Active_.size() after the ToAck removeHead site gave 25, the client's out-of-line get 0x401654 in its inlined remove(node, 0); removed under D302); left: the ack loop's registers (the client holds the sequence in edi and tests 'any' in al)
+// 0x8551F0 NOT EXACT: inline-budget (explain.py: ArrayList::get called where ours inlines it; behaviour the client's, FN 2026-12-04): the datagram header and the ack list (at most 8 acks and 32 resend requests). Masked residue 49, register-only (a dead Active_.size() after the ToAck removeHead site gave 25, the client's out-of-line get 0x401654 in its inlined remove(node, 0); removed under D302); left: the ack loop's registers (the client holds the sequence in edi and tests 'any' in al)
 bool CordCon::buildHeader(unsigned char *out, int *len, unsigned short *counter)
 {
 	WWPROFILE("CordCon::buildHeader");

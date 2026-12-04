@@ -229,7 +229,7 @@ void Unknown620D20Class::Unknown_6211D0(EnvMapManagerClass *environmentmapmanage
 
 
 
-// NOT EXACT: functional (D64)
+// NOT EXACT: register-only (explain.py, the same 77 instructions; behaviour the client's, FN 2026-12-04)
 // @0x621390
 void Unknown620D20Class::Unknown_621390(int decal, DecalLibraryClass *decalmaterialmanager)
 {
