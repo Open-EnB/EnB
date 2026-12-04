@@ -7,10 +7,10 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 
 | Score | Meaning | Names | Of them in the old form |
 |---|---|---|---|
-| 5 | the client names it (a string, RTTI, an assert, `__FILE__`, the thunk order) | 3463 | 644 |
+| 5 | the client names it (a string, RTTI, an assert, `__FILE__`, the thunk order) | 3474 | 644 |
 | 4 | unused | 0 | 0 |
-| 3 | two models agree, and the name follows the conventions | 6223 | 0 |
-| 2 | one namer's description of what it is or does | 9032 | 3052 |
+| 3 | two models agree, and the name follows the conventions | 6212 | 0 |
+| 2 | one namer's description of what it is or does | 9035 | 3052 |
 | 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 17574 | 4797 |
 
 ## For review (score 3 and below)
@@ -9226,11 +9226,11 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_5913E0` | `app/client/ui_friends.h:48` | untagged neutral name |
 | 1 | `name` | `app/client/ui_friends.h:49` | neutral: parameter of Add_Friend |
 | 1 | `location` | `app/client/ui_friends.h:49` | neutral: parameter of Add_Friend |
-| 1 | `name` | `app/client/ui_friends.h:50` | neutral: parameter of Remove_Friend |
+| 1 | `name` | `app/client/ui_friends.h:50` | neutral: parameter of Remove_Player |
 | 1 | `Unknown_592090` | `app/client/ui_friends.h:52` | neutral |
 | 1 | `view` | `app/client/ui_friends.h:55` | neutral: parameter of Change_View |
 | 1 | `arg` | `app/client/ui_friends.h:55` | neutral: parameter of Change_View |
-| 1 | `count` | `app/client/ui_friends.h:56` | neutral: parameter of Set_Slider_Range |
+| 1 | `count` | `app/client/ui_friends.h:56` | neutral: parameter of it |
 | 1 | `Unknown_590500` | `app/client/ui_friends.h:57` | neutral |
 | 1 | `Unknown_590C70` | `app/client/ui_friends.h:59` | neutral |
 | 1 | `index` | `app/client/ui_friends.h:60` | neutral |
@@ -19882,6 +19882,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `Name` | `app/client/option.h:86` | the ini's OptionName |
 | 2 | `Value` | `app/client/option.h:87` | the ini's OptionValue |
 | 2 | `Default` | `app/client/option.h:88` | what it holds |
+| 2 | `Get_Instance` | `app/client/option.h:98` | builder: what it returns, the getter of Set_Instance |
 | 2 | `Free_Options` | `app/client/option.h:99` | what it does |
 | 2 | `Set_Defaults` | `app/client/option.h:100` | what it does |
 | 2 | `Load` | `app/client/option.h:101` | what it does |
@@ -21823,6 +21824,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `Process_Input` | `app/client/ui_option_quit.h:18` | d24: InterfaceMemberClass's / override of the NAME 5 virtual |
 | 2 | `Activate` | `app/client/ui_option_slider.h:21` | d24: override of the NAME 5 virtual |
 | 2 | `Process_Input` | `app/client/ui_option_slider.h:24` | d24: InterfaceMemberClass's / override of the NAME 5 virtual |
+| 2 | `options` | `app/client/ui_pda_cargo.cpp:79` | builder: what it holds |
 | 2 | `aux` | `app/client/ui_pda_cargo.cpp:297` | builder |
 | 2 | `money` | `app/client/ui_pda_cargo.cpp:298` | builder |
 | 2 | `field` | `app/client/ui_pda_cargo.cpp:299` | builder |
@@ -22368,6 +22370,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `UITreeMClass` | `app/client/ui_treem.h:52` | d24: class-from-file (D24) for app\Client\ui_treem.cpp |
 | 2 | `Activate` | `app/client/ui_treem.h:58` | d24: override of the NAME 5 virtual |
 | 2 | `Process_Input` | `app/client/ui_treem.h:61` | d24: override of the NAME 5 virtual |
+| 2 | `options` | `app/client/ui_vault.cpp:71` | builder: what it holds |
 | 2 | `Activate` | `app/client/ui_vault.h:26` | d24: override of the NAME 5 virtual |
 | 2 | `Process_Input` | `app/client/ui_vault.h:29` | d24: InterfaceMemberClass's / override of the NAME 5 virtual |
 | 2 | `InterfaceMesh` | `app/client/ui_vault.h:33` | builder: the FAIL_IF's |
@@ -29343,11 +29346,9 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 3 | `TheOpenComboBox` | `app/client/ui_combobox.h:113` | agree qwen+sonnet; was Unknown_BE5BC4: neutral (D10) |
 | 3 | `Command` | `app/client/ui_commands.h:21` | agree qwen+sonnet: the ini key |
 | 3 | `Load_Commands` | `app/client/ui_commands.h:38` | agree qwen+sonnet; was Unknown_57C480 |
-| 3 | `Set_Slider_Range` | `app/client/ui_commands.h:39` | agree qwen+sonnet; was Unknown_57C8B0: what 0x57C080 passes |
-| 3 | `count` | `app/client/ui_commands.h:39` | agree: parameter of Set_Slider_Range |
+| 3 | `count` | `app/client/ui_commands.h:39` | agree: parameter of x57C080 |
 | 3 | `Update_Top_Row` | `app/client/ui_commands.h:40` | agree qwen+sonnet; was Unknown_57C980 |
 | 3 | `Update_Selection_Highlight` | `app/client/ui_commands.h:41` | agree qwen+sonnet; was Unknown_57CA20 |
-| 3 | `Update_Row_Texts` | `app/client/ui_commands.h:42` | agree qwen+sonnet; was Unknown_57CAA0 |
 | 3 | `row` | `app/client/ui_commands.h:44` | agree qwen+sonnet: neutral |
 | 3 | `Slider` | `app/client/ui_commands.h:46` | agree qwen+sonnet: what it is |
 | 3 | `Selected` | `app/client/ui_commands.h:48` | agree qwen+sonnet: what it holds |
@@ -29430,12 +29431,9 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 3 | `Set_Buttons_Enabled` | `app/client/ui_friends.h:43` | agree qwen+sonnet; was Unknown_591030: neutral |
 | 3 | `Request_Friend_List` | `app/client/ui_friends.h:47` | agree qwen+sonnet; was Unknown_591350 |
 | 3 | `Add_Friend` | `app/client/ui_friends.h:49` | agree qwen+sonnet; was Unknown_5916B0: the members they set |
-| 3 | `Remove_Friend` | `app/client/ui_friends.h:50` | agree qwen+sonnet; was Unknown_591880: what it compares |
 | 3 | `Add_Target_As_Friend` | `app/client/ui_friends.h:51` | agree qwen+sonnet; was Unknown_591A30 |
 | 3 | `Get_Target_Player` | `app/client/ui_friends.h:53` | agree qwen+sonnet; was Unknown_592150 |
 | 3 | `Remove_Selected_Friend` | `app/client/ui_friends.h:54` | agree qwen+sonnet; was Unknown_5910D0 |
-| 3 | `Set_Slider_Range` | `app/client/ui_friends.h:56` | agree qwen+sonnet; was Unknown_590480: neutral |
-| 3 | `Refresh_Rows` | `app/client/ui_friends.h:58` | agree qwen+sonnet; was Unknown_590550 |
 | 3 | `Chat_With_Selected` | `app/client/ui_friends.h:62` | agree qwen+sonnet; was Unknown_591EE0 |
 | 3 | `Slider` | `app/client/ui_friends.h:64` | agree qwen+sonnet: neutral |
 | 3 | `Top` | `app/client/ui_friends.h:65` | agree qwen+sonnet: neutral |
@@ -29533,7 +29531,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 3 | `client` | `app/client/ui_guild.h:26` | agree: parameter of GuildInterface |
 | 3 | `key` | `app/client/ui_guild.h:32` | agree: parameter of Process_Input |
 | 3 | `count` | `app/client/ui_guild.h:34` | agree qwen+sonnet: neutral |
-| 3 | `Refresh_Rows` | `app/client/ui_guild.h:36` | agree qwen+sonnet; was Unknown_81ABA0 |
 | 3 | `Select_Row` | `app/client/ui_guild.h:41` | agree qwen+sonnet; was Unknown_81B3F0: neutral |
 | 3 | `index` | `app/client/ui_guild.h:41` | agree: parameter of Select_Row |
 | 3 | `key` | `app/client/ui_guild.h:42` | agree qwen+sonnet: slot +0x68's |
@@ -29667,12 +29664,9 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 3 | `column` | `app/client/ui_jobs.h:63` | agree: parameter of Compare_Jobs |
 | 3 | `Highlight_Row` | `app/client/ui_jobs.h:65` | agree qwen+sonnet; was Unknown_5A2FB0: neutral |
 | 3 | `row` | `app/client/ui_jobs.h:65` | agree: parameter of Highlight_Row |
-| 3 | `Refresh_Rows` | `app/client/ui_jobs.h:66` | agree qwen+sonnet; was Unknown_5A3090 |
-| 3 | `Set_Slider_Range` | `app/client/ui_jobs.h:69` | agree qwen+sonnet; was Unknown_5A3390: neutral |
 | 3 | `count` | `app/client/ui_jobs.h:69` | agree: parameter of Set_Slider_Range |
 | 3 | `Update_Scroll_Position` | `app/client/ui_jobs.h:70` | agree qwen+sonnet; was Unknown_5A3400 |
 | 3 | `category` | `app/client/ui_jobs.h:71` | agree qwen+sonnet: neutral |
-| 3 | `Accept_Job` | `app/client/ui_jobs.h:72` | agree qwen+sonnet; was Unknown_5A36F0 |
 | 3 | `Clear_Job_Info` | `app/client/ui_jobs.h:73` | agree qwen+sonnet; was Unknown_5A37D0 |
 | 3 | `packet` | `app/client/ui_jobs.h:77` | agree qwen+sonnet: the handler's packet |
 | 3 | `On_Job_Description` | `app/client/ui_jobs.h:78` | agree qwen+sonnet; was Unknown_5A3F10: the handler's packet |
@@ -30203,15 +30197,13 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 3 | `id` | `app/client/ui_radio_admin.cpp:331` | agree qwen+sonnet: neutral (D10) |
 | 3 | `other` | `app/client/ui_radio_admin.cpp:361` | agree qwen+sonnet: neutral (D10) |
 | 3 | `Update_Top` | `app/client/ui_radio_admin.h:27` | agree qwen+sonnet; was Unknown_5E4CD0 |
-| 3 | `Refresh_Rows` | `app/client/ui_radio_admin.h:28` | agree qwen+sonnet; was Unknown_5E4D10 |
 | 3 | `Clear_Names` | `app/client/ui_radio_admin.h:29` | agree qwen+sonnet; was Unknown_5E4DB0 |
 | 3 | `Rebuild_Sorted_Names` | `app/client/ui_radio_admin.h:31` | agree qwen+sonnet; was Unknown_5E4F10 |
 | 3 | `index` | `app/client/ui_radio_admin.h:33` | agree qwen+sonnet: neutral |
 | 3 | `Set_Member_List` | `app/client/ui_radio_admin.h:37` | agree qwen+sonnet; was Unknown_5E5D70: as cpacket.cpp's |
 | 3 | `Add_Member` | `app/client/ui_radio_admin.h:38` | agree qwen+sonnet; was Unknown_5E5EF0: as cpacket.cpp's |
 | 3 | `name` | `app/client/ui_radio_admin.h:38` | agree: parameter of Add_Member |
-| 3 | `Remove_Member` | `app/client/ui_radio_admin.h:39` | agree qwen+sonnet; was Unknown_5E6030: as cpacket.cpp's |
-| 3 | `name` | `app/client/ui_radio_admin.h:39` | agree: parameter of Remove_Member |
+| 3 | `name` | `app/client/ui_radio_admin.h:39` | agree: parameter of Remove_Player |
 | 3 | `Buttons` | `app/client/ui_radio_admin.h:46` | agree qwen+sonnet: what they are |
 | 3 | `gadget` | `app/client/ui_radio_entry.cpp:49` | agree qwen+sonnet: neutral (D10); a local as the client's registers (0x5E63C0 exact) |
 | 3 | `sort` | `app/client/ui_radio_entry.cpp:70` | agree qwen+sonnet: neutral (D10) |
@@ -32863,10 +32855,10 @@ The thunk order: retail's decorated name hashes into its slot of LINK's thunk ta
 | thunk A | 393 |
 | thunk B | 4 |
 | thunk C | 29 |
-| thunk confirmed | 1545 |
+| thunk confirmed | 1550 |
 | thunk confirmed agree qwen+sonnet | 1 |
 | thunk confirmed builder | 3 |
-| thunk probable | 412 |
+| thunk probable | 418 |
 | thunk probable (ClientClass 0x728300 hits too) | 1 |
 | thunk probable (slot 0x40EE67, bucket 8133, 5 candidates tried) | 1 |
 | thunk probable agree qwen+sonnet | 9 |
@@ -33219,7 +33211,9 @@ The thunk order: retail's decorated name hashes into its slot of LINK's thunk ta
 | probable | `Remove_Layer` | `app/client/gd_uimesh.h:49` |
 | probable | `Remove_Narrator` | `app/client/charview.h:117` |
 | probable | `Remove_PIP_Scene` | `app/client/sclient.h:276` |
+| probable | `Remove_Player` | `app/client/ui_friends.h:50` |
 | probable | `Remove_Player` | `app/client/ui_playeropt.h:45` |
+| probable | `Remove_Player` | `app/client/ui_radio_admin.h:39` |
 | probable | `Remove_Sub_Object` | `app/client/slot_data_render.h:67` |
 | probable | `Remove_Sub_Object` | `app/shared/rs_track.h:296` |
 | probable | `Render` | `app/client/sclient.h:891` |
@@ -33277,6 +33271,7 @@ The thunk order: retail's decorated name hashes into its slot of LINK's thunk ta
 | probable | `Set_Proxied_Object` | `app/shared/ro_proxy.h:72` |
 | probable | `Set_Range` | `app/client/gd_slider.h:39` |
 | probable | `Set_Scene` | `app/client/eff_o.h:59` |
+| probable | `Set_Slider_Range` | `app/client/ui_jobs.h:69` |
 | probable | `Set_Sort_Order` | `app/client/gadget.h:102` |
 | probable | `Set_Sound` | `app/shared/rs_sound.h:26` |
 | probable | `Set_Source_Filename` | `app/shared/rs.h:56` |
@@ -33293,6 +33288,7 @@ The thunk order: retail's decorated name hashes into its slot of LINK's thunk ta
 | probable | `ShortcutRangeGauge` | `app/client/shortcut_range_gauge.h:21` |
 | probable | `Show_Message_Button` | `app/client/ui_chat_panel.h:95` |
 | probable | `SlotDataShortcutGadget` | `app/client/gd_slot_data.h:76` |
+| probable | `StarbaseReqPacketClass` | `app/client/ui_jobs.h:72` |
 | probable | `Start` | `app/client/camctrl_dock.h:16` |
 | probable | `Start_Flashing` | `app/client/gadget.h:106` |
 | probable | `Stop` | `app/client/mv3dview.h:36` |
@@ -33340,6 +33336,7 @@ The thunk order: retail's decorated name hashes into its slot of LINK's thunk ta
 | probable | `client` | `app/client/postate.h:163` |
 | probable | `client` | `app/client/postate.h:191` |
 | probable | `in` | `app/audio/musicmanager.h:35` |
+| probable | `it` | `app/client/ui_friends.h:56` |
 | probable | `manager` | `app/client/dynamic_window_toggle.h:50` |
 | probable | `module` | `app/client/camctrl_emote.h:19` |
 | probable | `packet` | `app/client/postate.h:163` |
@@ -33352,6 +33349,7 @@ The thunk order: retail's decorated name hashes into its slot of LINK's thunk ta
 | probable | `update` | `app/client/camctrl_tractor.h:20` |
 | probable | `x492200` | `app/shared/proj_man.h:133` |
 | probable | `x4D5F10` | `app/shared/attrib_dir.h:287` |
+| probable | `x57C080` | `app/client/ui_commands.h:39` |
 | probable | `x668EC0` | `app/client/gd_galaxy_map.h:28` |
 | probable | `x66ADA0` | `app/client/gd_pip_scene.h:31` |
 | probable | `x6E0AC0` | `app/client/linebox.h:45` |
