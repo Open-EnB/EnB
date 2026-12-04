@@ -7,11 +7,11 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 
 | Score | Meaning | Names | Of them in the old form |
 |---|---|---|---|
-| 5 | the client names it (a string, RTTI, an assert, `__FILE__`, the thunk order) | 2977 | 645 |
+| 5 | the client names it (a string, RTTI, an assert, `__FILE__`, the thunk order) | 2995 | 645 |
 | 4 | unused | 0 | 0 |
-| 3 | two models agree, and the name follows the conventions | 6274 | 0 |
-| 2 | one namer's description of what it is or does | 8667 | 3077 |
-| 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 18124 | 5009 |
+| 3 | two models agree, and the name follows the conventions | 6290 | 0 |
+| 2 | one namer's description of what it is or does | 8667 | 3075 |
+| 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 18145 | 5005 |
 
 ## For review (score 3 and below)
 
@@ -2223,6 +2223,8 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_08` | `app/client/eff_attach.cpp:35` | untagged neutral name |
 | 1 | `Unknown_18` | `app/client/eff_attach.cpp:41` | untagged neutral name |
 | 1 | `Unknown_20` | `app/client/eff_attach.cpp:56` | untagged neutral name |
+| 1 | `robj` | `app/client/eff_attach.h:28` | neutral: parameter of AttachEffectClass |
+| 1 | `bone_prefix` | `app/client/eff_attach.h:28` | neutral: parameter of AttachEffectClass |
 | 1 | `position` | `app/client/eff_attach.h:30` | the base's |
 | 1 | `Unknown_08` | `app/client/eff_attach.h:30` | untagged neutral name |
 | 1 | `Unknown_18` | `app/client/eff_attach.h:31` | untagged neutral name |
@@ -2311,7 +2313,10 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_6EC7D0` | `app/client/eff_o.cpp:1655` | neutral: a placeholder kept (eff_o.h's declaration scores the parameters) |
 | 1 | `Unknown_6EC950` | `app/client/eff_o.cpp:1691` | neutral: a placeholder kept (eff_o.h's declaration scores the parameters) |
 | 1 | `UnknownAF0DD0Class` | `app/client/eff_o.h:44` | untagged neutral name |
-| 1 | `client .. cycle_time` | `app/client/eff_o.h:47` | the members they set |
+| 1 | `client` | `app/client/eff_o.h:47` | neutral: parameter of x6E6710 |
+| 1 | `start_time` | `app/client/eff_o.h:47` | neutral: parameter of x6E6710 |
+| 1 | `duration` | `app/client/eff_o.h:47` | neutral: parameter of x6E6710 |
+| 1 | `cycle_time` | `app/client/eff_o.h:47` | neutral: parameter of x6E6710 |
 | 1 | `arg` | `app/client/eff_o.h:49` | unused |
 | 1 | `Unknown_04` | `app/client/eff_o.h:49` | untagged neutral name |
 | 1 | `position` | `app/client/eff_o.h:50` | what 0x6E6AD0 passes |
@@ -2353,7 +2358,10 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown15` | `app/client/eff_o.h:124` | untagged neutral name |
 | 1 | `Unknown17` | `app/client/eff_o.h:126` | untagged neutral name |
 | 1 | `Unknown18` | `app/client/eff_o.h:127` | untagged neutral name |
-| 1 | `client .. cycle_time` | `app/client/eff_o.h:142` | the base's |
+| 1 | `client` | `app/client/eff_o.h:142` | neutral: parameter of x6E7540 |
+| 1 | `start_time` | `app/client/eff_o.h:142` | neutral: parameter of x6E7540 |
+| 1 | `duration` | `app/client/eff_o.h:142` | neutral: parameter of x6E7540 |
+| 1 | `cycle_time` | `app/client/eff_o.h:142` | neutral: parameter of x6E7540 |
 | 1 | `arg` | `app/client/eff_o.h:143` | the base's |
 | 1 | `next` | `app/client/eff_o.h:147` | 0x6E6AD0 passes 1 for NextLink |
 | 1 | `game_id` | `app/client/eff_o.h:148` | OBJECT_EFFECT 9's GameID |
@@ -2361,7 +2369,10 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `lego` | `app/client/eff_o.h:151` | what it sets |
 | 1 | `Unknown_6E7810` | `app/client/eff_o.h:151` | untagged neutral name |
 | 1 | `Unknown_6E7AA0` | `app/client/eff_o.h:152` | untagged neutral name |
-| 1 | `client .. cycle_time` | `app/client/eff_o.h:166` | the base's |
+| 1 | `client` | `app/client/eff_o.h:166` | neutral: parameter of x6E7D70 |
+| 1 | `start_time` | `app/client/eff_o.h:166` | neutral: parameter of x6E7D70 |
+| 1 | `duration` | `app/client/eff_o.h:166` | neutral: parameter of x6E7D70 |
+| 1 | `cycle_time` | `app/client/eff_o.h:166` | neutral: parameter of x6E7D70 |
 | 1 | `arg` | `app/client/eff_o.h:167` | the base's |
 | 1 | `next` | `app/client/eff_o.h:171` | 0x6E6AD0 passes 1 for NextLink |
 | 1 | `game_id` | `app/client/eff_o.h:172` | the packets' SourceGameID |
@@ -2418,6 +2429,9 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `UnknownB007A4Class` | `app/client/eff_pass.cpp:89` | untagged neutral name |
 | 1 | `Unknown_1C` | `app/client/eff_pass.cpp:193` | untagged neutral name |
 | 1 | `Unknown_20` | `app/client/eff_pass.cpp:271` | untagged neutral name |
+| 1 | `pass` | `app/client/eff_pass.h:35` | neutral: parameter of PassEffectClass |
+| 1 | `projection0` | `app/client/eff_pass.h:35` | neutral: parameter of PassEffectClass |
+| 1 | `projection1` | `app/client/eff_pass.h:35` | neutral: parameter of PassEffectClass |
 | 1 | `Unknown_08` | `app/client/eff_pass.h:36` | untagged neutral name |
 | 1 | `Unknown_18` | `app/client/eff_pass.h:37` | untagged neutral name |
 | 1 | `Unknown_1C` | `app/client/eff_pass.h:38` | untagged neutral name |
@@ -2429,7 +2443,12 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown6EF4C0EffectClass` | `app/client/eff_robj.cpp:125` | untagged neutral name |
 | 1 | `Unknown_3C` | `app/client/eff_robj.cpp:229` | untagged neutral name |
 | 1 | `Unknown_24` | `app/client/eff_robj.cpp:287` | untagged neutral name |
-| 1 | `client .. cycle_time` | `app/client/eff_robj.h:28` | the base's; robj: the member |
+| 1 | `RObjEffectClass` | `app/client/eff_robj.h:28` | neutral: the base's; robj: the member; id: int, thunk confirmed (5 of 16 effect ctor slots, family chance 5.4e-12) |
+| 1 | `client` | `app/client/eff_robj.h:28` | neutral: parameter of RObjEffectClass |
+| 1 | `start_time` | `app/client/eff_robj.h:28` | neutral: parameter of RObjEffectClass |
+| 1 | `duration` | `app/client/eff_robj.h:28` | neutral: parameter of RObjEffectClass |
+| 1 | `cycle_time` | `app/client/eff_robj.h:28` | neutral: parameter of RObjEffectClass |
+| 1 | `robj` | `app/client/eff_robj.h:28` | neutral: parameter of RObjEffectClass |
 | 1 | `position` | `app/client/eff_robj.h:30` | the base's |
 | 1 | `Unknown_08` | `app/client/eff_robj.h:30` | untagged neutral name |
 | 1 | `Unknown_18` | `app/client/eff_robj.h:31` | untagged neutral name |
@@ -2442,6 +2461,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `unary` | `app/client/eff_robj.h:62` | the base's |
 | 1 | `next` | `app/client/eff_robj.h:62` | the base's |
 | 1 | `Unknown_3C` | `app/client/eff_robj.h:62` | untagged neutral name |
+| 1 | `robj` | `app/client/eff_robj.h:74` | neutral: parameter of RObjLookAtEffectClass |
 | 1 | `position` | `app/client/eff_robj.h:75` | the base's |
 | 1 | `game_id` | `app/client/eff_robj.h:77` | the base's |
 | 1 | `game_id` | `app/client/eff_robj.h:78` | the base's |
@@ -2481,6 +2501,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_6E6E30` | `app/client/eff_warp.cpp:36` | untagged neutral name |
 | 1 | `Unknown_496110` | `app/client/eff_warp.cpp:45` | untagged neutral name |
 | 1 | `eff_warp.h` | `app/client/eff_warp.h:15` | PLACEMENT: provisional (D137): the object has no __FILE__; its name sorts after eff_seek |
+| 1 | `robj` | `app/client/eff_warp.h:25` | neutral: parameter of WarpEffectClass |
 | 1 | `Unknown_1C` | `app/client/eff_warp.h:26` | untagged neutral name |
 | 1 | `UnknownDC` | `app/client/eff_warp.h:28` | untagged neutral name |
 | 1 | `WaveAngle` | `app/client/emote_data.cpp:19` | neutral (D10): client .rdata 0xB075A8 / 0xB075AC, after SpinTime 0xB075A4 (fmul by the named 2.0, not fadd) |
@@ -26136,8 +26157,8 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `PxAccurateActiveStruct` | `app/shared/px_callback_accurate.h:39` | Active's element (8 bytes; the FAIL_IF 'it->Object != object') |
 | 2 | `object` | `app/shared/px_callback_accurate.h:56` | what it stores |
 | 2 | `callback` | `app/shared/px_callback_accurate.h:56` | what it stores |
-| 2 | `object` | `app/shared/px_callback_accurate.h:57` | as the boxes' |
-| 2 | `src` | `app/shared/px_callback_accurate.h:57` | as the boxes' |
+| 2 | `object` | `app/shared/px_callback_accurate.h:57` | builder: parameter of copied |
+| 2 | `src` | `app/shared/px_callback_accurate.h:57` | builder: parameter of copied |
 | 2 | `Test` | `app/shared/px_callback_accurate.h:61` | what Process asks |
 | 2 | `Exit` | `app/shared/px_callback_accurate.h:63` | as above |
 | 2 | `Object` | `app/shared/px_callback_accurate.h:73` | the constructor's argument |
@@ -27448,7 +27469,11 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 3 | `LayoutPosition` | `app/client/dynamic_window_vertical.h:66` | agree qwen+sonnet: Layout's |
 | 3 | `Scene` | `app/client/dynamic_window_vertical.h:69` | agree qwen+sonnet: Peek_Scene's |
 | 3 | `AttachEffectClass` | `app/client/eff_attach.h:25` | agree qwen+sonnet: effect.ini's EffectClass 'AttachEffect' (0xB92EB8), which the helper 0x6EC570 makes |
-| 3 | `client .. cycle_time 1 neutral 3 agree qwen+sonnet` | `app/client/eff_attach.h:28` | agree qwen+sonnet: the base's; robj, bone_prefix: the members |
+| 3 | `AttachEffectClass` | `app/client/eff_attach.h:28` | agree qwen+sonnet: the base's; robj, bone_prefix: the members; id: int, thunk confirmed (5 of 16 effect ctor slots, family chance 5.4e-12) |
+| 3 | `client` | `app/client/eff_attach.h:28` | agree: parameter of AttachEffectClass |
+| 3 | `start_time` | `app/client/eff_attach.h:28` | agree: parameter of AttachEffectClass |
+| 3 | `duration` | `app/client/eff_attach.h:28` | agree: parameter of AttachEffectClass |
+| 3 | `cycle_time` | `app/client/eff_attach.h:28` | agree: parameter of AttachEffectClass |
 | 3 | `Attach_To_Bones` | `app/client/eff_attach.h:34` | agree qwen+sonnet; was Unknown_6E4D00: the FAIL_IF's |
 | 3 | `BoneNamePrefix` | `app/client/eff_attach.h:38` | agree qwen+sonnet; was BonePrefix: effect.ini's 'BoneNamePrefix' |
 | 3 | `BoneNamePrefixLength` | `app/client/eff_attach.h:39` | agree qwen+sonnet; was BonePrefixLength: what it holds |
@@ -27500,7 +27525,11 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 3 | `MaxLifetime` | `app/client/eff_particlejet.h:35` | agree qwen+sonnet; was Lifetime: ParticleEmitterClass::Get_Lifetime's |
 | 3 | `MinLifetime` | `app/client/eff_particlejet.h:36` | agree qwen+sonnet: effect.ini's 'MinLifetime' |
 | 3 | `PassEffectClass` | `app/client/eff_pass.h:32` | agree qwen+sonnet: effect.ini's EffectClass 'PassEffect' (0xB92E30's list), and the helper 0x6EB9B0's "for PassEffect %d" |
-| 3 | `client .. cycle_time 1 neutral 3 agree qwen+sonnet` | `app/client/eff_pass.h:35` | agree qwen+sonnet: the base's; pass: the member; projection0, projection1: effect.ini's Projection0Axis / Projection1Axis present |
+| 3 | `PassEffectClass` | `app/client/eff_pass.h:35` | agree qwen+sonnet: the base's; pass: the member; projection0, projection1: effect.ini's Projection0Axis / Projection1Axis present; id: int, thunk confirmed (5 of 16 effect ctor slots, family chance 5.4e-12) |
+| 3 | `client` | `app/client/eff_pass.h:35` | agree: parameter of PassEffectClass |
+| 3 | `start_time` | `app/client/eff_pass.h:35` | agree: parameter of PassEffectClass |
+| 3 | `duration` | `app/client/eff_pass.h:35` | agree: parameter of PassEffectClass |
+| 3 | `cycle_time` | `app/client/eff_pass.h:35` | agree: parameter of PassEffectClass |
 | 3 | `position` | `app/client/eff_pass.h:36` | agree qwen+sonnet: the base's |
 | 3 | `Set_Projection_Scale` | `app/client/eff_pass.h:41` | agree qwen+sonnet; was Unknown_6EDBB0: what it sets; stage: the FAIL_IF's |
 | 3 | `scale` | `app/client/eff_pass.h:41` | agree: parameter of Set_Projection_Scale |
@@ -27510,7 +27539,11 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 3 | `RadiusOffset` | `app/client/eff_robj.h:49` | agree qwen+sonnet; was UnknownE4 |
 | 3 | `RenderObjEffectClass` | `app/client/eff_robj.h:55` | agree qwen+sonnet; was Unknown6EF910EffectClass: neutral (D10) |
 | 3 | `RObjLookAtEffectClass` | `app/client/eff_robj.h:71` | agree qwen+sonnet: effect.ini's EffectClass 'RObjLookAtEffect' (0xB92F7C), which the helper 0x6EA5E0 makes |
-| 3 | `client .. robj 1 neutral 3 agree qwen+sonnet` | `app/client/eff_robj.h:74` | agree qwen+sonnet: the base's |
+| 3 | `RObjLookAtEffectClass` | `app/client/eff_robj.h:74` | agree qwen+sonnet: the base's; id: int, thunk confirmed (5 of 16 effect ctor slots, family chance 5.4e-12) |
+| 3 | `client` | `app/client/eff_robj.h:74` | agree: parameter of RObjLookAtEffectClass |
+| 3 | `start_time` | `app/client/eff_robj.h:74` | agree: parameter of RObjLookAtEffectClass |
+| 3 | `duration` | `app/client/eff_robj.h:74` | agree: parameter of RObjLookAtEffectClass |
+| 3 | `cycle_time` | `app/client/eff_robj.h:74` | agree: parameter of RObjLookAtEffectClass |
 | 3 | `RenderStateEffectClass` | `app/client/eff_rs.h:21` | agree qwen+sonnet: effect.ini's EffectClass 'RenderStateEffect' (0xB92EA0), which the helper 0x6EC7D0 makes |
 | 3 | `client .. cycle_time 1 neutral 3 agree qwen+sonnet` | `app/client/eff_rs.h:24` | agree qwen+sonnet: the base's; render_state .. action_time: effect.ini's RenderStateID, ActionType, ActionTime (ms) |
 | 3 | `position` | `app/client/eff_rs.h:25` | agree qwen+sonnet: the base's |
@@ -27532,7 +27565,11 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 3 | `client .. robj 1 neutral 3 agree qwen+sonnet` | `app/client/eff_seek.h:84` | agree qwen+sonnet: the base's; change_time .. max_error_dist: the members |
 | 3 | `TimeToChange` | `app/client/eff_seek.h:91` | agree qwen+sonnet: the constructor's FAIL_IF 'TimeToChange < 100' |
 | 3 | `WarpEffectClass` | `app/client/eff_warp.h:22` | agree qwen+sonnet: effect.ini's EffectClass 'WarpEffect' (0xB92F5C), which the helper 0x6EAA40 makes |
-| 3 | `client .. robj 1 neutral 3 agree qwen+sonnet` | `app/client/eff_warp.h:25` | agree qwen+sonnet: the base's |
+| 3 | `WarpEffectClass` | `app/client/eff_warp.h:25` | agree qwen+sonnet: the base's; id: int, thunk confirmed (5 of 16 effect ctor slots, family chance 5.4e-12) |
+| 3 | `client` | `app/client/eff_warp.h:25` | agree: parameter of WarpEffectClass |
+| 3 | `start_time` | `app/client/eff_warp.h:25` | agree: parameter of WarpEffectClass |
+| 3 | `duration` | `app/client/eff_warp.h:25` | agree: parameter of WarpEffectClass |
+| 3 | `cycle_time` | `app/client/eff_warp.h:25` | agree: parameter of WarpEffectClass |
 | 3 | `t` | `app/client/emote_data.cpp:112` | agree qwen+sonnet |
 | 3 | `Queue_Emote` | `app/client/emote_data.h:30` | agree qwen+sonnet; was Unknown_7E6650: the packet's Emote |
 | 3 | `emote` | `app/client/emote_data.h:30` | agree: parameter of Queue_Emote |
@@ -33099,7 +33136,7 @@ The thunk order: retail's decorated name hashes into its slot of LINK's thunk ta
 | thunk A | 394 |
 | thunk B | 4 |
 | thunk C | 29 |
-| thunk confirmed | 1124 |
+| thunk confirmed | 1142 |
 | thunk probable | 359 |
 | thunk probable (ClientClass 0x728300 hits too) | 1 |
 | thunk probable (slot 0x40EE67, bucket 8133, 5 candidates tried) | 1 |
