@@ -2614,7 +2614,7 @@ void ClientObjectClass::Get_Display_Name(std::string &text)
 		default: t = Unknown_Find_Set_Field<DeltaString>((DeltaContainer *)AuxData, "Name"); if (!t) t = Unknown_Find_Set_Field<DeltaString>((DeltaContainer *)AuxData, "Owner"); break;
 		case 1: t = Unknown_Find_Set_Field<DeltaString>((DeltaContainer *)AuxData, "Owner"); if (!t) t = Unknown_Find_Set_Field<DeltaString>((DeltaContainer *)AuxData, "Name"); break;
 	}
-	const char *name = t ? t->Get() : "Unknown";
+	const char *name = t ? t->Get() : "Unknown";	// NAME 2 builder: the picked Name / Owner text
 	if (Type == 0) {
 		text = std::string(name);
 	} else {
