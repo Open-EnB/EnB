@@ -55,7 +55,7 @@ public:
 	ButtonGadgetClass *Buttons[7];					// +0x0E0 (+0xE8..+0xF0: the category columns)	// NAME 3 agree qwen+sonnet; was Unknown0E0
 	RefCountPtr<RenderObjClass> CategoryIcons[3];			// +0x0FC the category columns' icons	// NAME 3 agree qwen+sonnet; was Unknown0FC
 	int State;											// +0x108 (UI_CLOSED when shut)  // NAME 3 agree qwen+sonnet: the destructor's G_ASSERT 'State == UI_CLOSED'
-	DeltaContainer *TargetAuxData;						// +0x10C: the item's aux data	// NAME 2 builder: as ui_manu.h's TargetAuxData, the same root of the same screen pair (C12); was Unknown10C
+	AuxDataClass *TargetAuxData;						// +0x10C: the item's aux data	// NAME 2 builder: as ui_manu.h's TargetAuxData, the same root of the same screen pair (C12); was Unknown10C
 	bool IsAnalyzing;									// +0x110	// NAME 3 agree qwen+sonnet; was Unknown110
 	float Unknown114;									// +0x114 (0x546090: 2.0f)
 	bool Unknown118;									// +0x118

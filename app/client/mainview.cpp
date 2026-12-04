@@ -1416,10 +1416,10 @@ void MainViewClass::Unknown_512400()
 	ClientObjectClass *avatar = client->Get_Avatar();
 	if (!avatar || !avatar->AuxData) return;
 
-	DeltaTemplate<int> *target = Unknown_Find_Set_Field<DeltaTemplate<int> >((DeltaContainer *)avatar->AuxData, "TargetGameID");  // NAME 2 builder
+	const DeltaTemplate<int> *target = Find_Valid<DeltaTemplate<int> >((AuxDataClass *)avatar->AuxData, "TargetGameID");  // NAME 2 builder
 	if (!target) return;
 
-	DeltaTemplate<int> *set = Unknown_Find_Changed_Field_By_Name<DeltaTemplate<int> >((DeltaContainer *)avatar->AuxData, "TargetGameID");  // NAME 2 builder: the changed TargetGameID field (a local: the client keeps its slot, frame 0x108)
+	const DeltaTemplate<int> *set = Find_Changed<DeltaTemplate<int> >((AuxDataClass *)avatar->AuxData, "TargetGameID");  // NAME 2 builder: the changed TargetGameID field (a local: the client keeps its slot, frame 0x108)
 	if (set && Client) {
 		TargetSelectClass *targeting = Client->Targeting;
 		if (targeting) {
@@ -1429,9 +1429,9 @@ void MainViewClass::Unknown_512400()
 		}
 	}
 	if (current_id == (unsigned)target->Get_Value()) return;
-	DeltaString *threat_data_assessment = Unknown_Find_Set_Field<DeltaString>((DeltaContainer *)avatar->AuxData, "TargetThreat");	// NAME 2 builder
-	DeltaString *threat_data_sound = Unknown_Find_Set_Field<DeltaString>((DeltaContainer *)avatar->AuxData, "TargetThreatSound");	// NAME 2 builder
-	DeltaTemplate<int> *threat_mob_level = Unknown_Find_Set_Field<DeltaTemplate<int> >((DeltaContainer *)avatar->AuxData, "TargetThreatLevel");	// NAME 2 builder
+	const DeltaString *threat_data_assessment = Find_Valid<DeltaString>((AuxDataClass *)avatar->AuxData, "TargetThreat");	// NAME 2 builder
+	const DeltaString *threat_data_sound = Find_Valid<DeltaString>((AuxDataClass *)avatar->AuxData, "TargetThreatSound");	// NAME 2 builder
+	const DeltaTemplate<int> *threat_mob_level = Find_Valid<DeltaTemplate<int> >((AuxDataClass *)avatar->AuxData, "TargetThreatLevel");	// NAME 2 builder
 
 
 

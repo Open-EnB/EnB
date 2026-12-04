@@ -29,7 +29,7 @@ public:
 	DeltaArray(const char *name, int count, const T &value = T());  // NAME 5 thunk A [name 2, count 2, value 2]
 	~DeltaArray();  // NAME 5 thunk A
 
-	T &Get_Value(unsigned int index);	// (inline: inv_data_peek.cpp 0x68AB80)  // NAME 2: describes what it does
+	const T &Get_Value(unsigned int index) const;	// (inline: inv_data_peek.cpp 0x68AB80)  // NAME 2 builder [index 2]: describes what it does
 
 
 	static int UnknownGlobal;	// the per-class global at +0x04 (float: 0xC415DC)
@@ -87,9 +87,9 @@ template<class T> DeltaArray<T>::DeltaArray(const char *name, int count, const T
 
 
 
-template<class T> inline T &DeltaArray<T>::Get_Value(unsigned int index)  // NAME 2 builder [index 2]
+template<class T> inline const T &DeltaArray<T>::Get_Value(unsigned int index) const  // NAME 2 builder [index 2]
 {
-	std::vector<DeltaItem *> &Items = Children;  // NAME 2 builder [Items]
+	const std::vector<DeltaItem *> &Items = Children;  // NAME 2 builder [Items]
 	G_ASSERT(index < Items.size());
 	return(((DeltaTemplate<T> *)Items[index])->Value);
 }

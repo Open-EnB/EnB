@@ -29,7 +29,7 @@ public:
 	virtual void Unknown_60();							// +0x60 0x5473F0 (every frame: the picture, the changed texts)
 	virtual bool Process_Input(int key);					// +0x68 0x547550 (false)  // NAME 1 [key]: InterfaceClass's  // NAME 2 d24: override of the NAME 5 virtual
 	void Unknown_547570();								// 0x547570 (the name and the class; G_ASSERT 'avatar' line 237)
-	int Set_Level_Text(DeltaTemplate<int> *field, const char *style);	// 0x547730 (the field's value, or -1, into the style; 0x5477C0 inlines it)  // NAME 3 agree qwen+sonnet [field 1 neutral, style 1 neutral]; was Unknown_547730: neutral
+	int Set_Level_Text(const DeltaTemplate<int> *field, const char *style);	// 0x547730 (the field's value, or -1, into the style; 0x5477C0 inlines it)  // NAME 3 agree qwen+sonnet [field 1 neutral, style 1 neutral]; was Unknown_547730: neutral
 	void Update_Levels(bool all);						// 0x5477C0 (the three levels and their sum; then the experience display)  // NAME 3 agree qwen+sonnet [all 3 agree]; was Unknown_5477C0: neutral (true: every set field, false: the changed ones)
 	void Update_Credits(bool all);						// 0x547C20 ('Credits: %s')  // NAME 3 agree qwen+sonnet [all 3 agree]; was Unknown_547C20: neutral
 	void Update_Rank(bool all);						// 0x547E40 (the rank; G_ASSERT 'avatar' line 382)  // NAME 3 agree qwen+sonnet [all 3 agree]; was Unknown_547E40: neutral

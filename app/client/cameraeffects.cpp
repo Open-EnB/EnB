@@ -94,23 +94,23 @@ void CameraEffectsClass::Unknown_34()
 	}
 	SpaceClientClass *client = Client->As_Space_Client();	// NAME 2 builder: the space client (As_Space_Client)
 	if (client && client->Get_Ship()) {
-		DeltaContainer *aux = (DeltaContainer *)client->Get_Ship()->AuxData;
+		AuxDataClass *aux = (AuxDataClass *)client->Get_Ship()->AuxData;	// NAME 2 builder
 		if (aux) {
-			DeltaTemplate<float> *field = Unknown_Find_Changed_Field_By_Name<DeltaTemplate<float> >(aux, "Shake.ForceX");	// NAME 2 builder: the Shake.Force* / Shake.Damage field (auxdata.h's finds, the name a literal)
+			const DeltaTemplate<float> *field = Find_Changed<DeltaTemplate<float> >(aux, "Shake.ForceX");	// NAME 2 builder: the Shake.Force* / Shake.Damage field (auxdata.h's finds, the name a literal)
 			if (field) {
 				Vector3 force;
 				force.X = field->Value;
 				force.Y = 0.0f;
 				force.Z = 0.0f;
-				field = Unknown_Find_Set_Field<DeltaTemplate<float> >(aux, "Shake.ForceY");
+				field = Find_Valid<DeltaTemplate<float> >(aux, "Shake.ForceY");
 				if (field) force.Y = field->Value;
-				field = Unknown_Find_Set_Field<DeltaTemplate<float> >(aux, "Shake.ForceZ");
+				field = Find_Valid<DeltaTemplate<float> >(aux, "Shake.ForceZ");
 				if (field) force.Z = field->Value;
 				if (force.Y + force.X + force.Z != 0.0) {
 					new UnknownAFFE64Class(this, force);
 				}
 			}
-			field = Unknown_Find_Changed_Field_By_Name<DeltaTemplate<float> >(aux, "Shake.Damage");
+			field = Find_Changed<DeltaTemplate<float> >(aux, "Shake.Damage");
 			if (field) {
 				float damage = field->Value;
 				new UnknownAFFE84Class(this, damage);
@@ -295,14 +295,14 @@ UnknownAFFE84Class::UnknownAFFE84Class(CameraEffectsClass *owner, float damage) 
 	if (self == NULL) {
 		return;
 	}
-	DeltaContainer *aux = (DeltaContainer *)self->Get_Ship()->AuxData;
+	AuxDataClass *aux = (AuxDataClass *)self->Get_Ship()->AuxData;	// NAME 2 builder
 	if (aux == NULL) {
 		return;
 	}
 
-	DeltaTemplate<float> *max_power = Unknown_Find_Set_Field<DeltaTemplate<float> >(aux, "MaxShieldPower");	// NAME 2 builder: the 'MaxShieldPower' field
+	const DeltaTemplate<float> *max_power = Find_Valid<DeltaTemplate<float> >(aux, "MaxShieldPower");	// NAME 2 builder: the 'MaxShieldPower' field
 
-	DeltaInterpolator *percent = Unknown_Find_Set_Field<DeltaInterpolator>(aux, "ShieldPercent");	// NAME 2 builder: the 'ShieldPercent' field
+	const DeltaInterpolator *percent = Find_Valid<DeltaInterpolator>(aux, "ShieldPercent");	// NAME 2 builder: the 'ShieldPercent' field
 	float power;
 	if (max_power) power = max_power->Get_Value();
 	else power = damage * 4.0f;

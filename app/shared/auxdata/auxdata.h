@@ -144,22 +144,22 @@ public:
 
 // The field named name under root, as a C (a delta class: DeltaTemplate<T>, DeltaString);
 // NULL when there is no root, no such field, or (asserting) a field of another type (rtti.h's test).
-template<class C> C *Unknown_Find_Field(DeltaContainer *root, const AuxDataName &name)  // NAME 1: neutral (D10)
+template<class C> const C *Find(AuxDataClass *root, const AuxDataName &name)  // NAME 5 thunk [root 2, name 2]: T1's order test 2026-12-03, `?Find@@YAPBV<T>@@PAVAuxDataClass@@ABVAuxDataName@@@Z` at 9 of its 10 copies (a free function, a const result, an AuxDataClass * root); was Unknown_Find_Field
 {
 	if (!root) return(NULL);
-	LookupClass *lookup = root->Get_Lookup();
+	DeltaLookup *lookup = root->Get_Lookup();	// NAME 2 builder
 	DeltaItem *d = lookup->Find(name);  // NAME 1 neutral [d]
 	if (!d) return(NULL);
 	// early returns: the client's out-of-line copies 0x514B60 / 0x7079B0 (IB1)
-	C *t = UnknownRTTIClass<C>::Cast(d);
+	C *t = safe_cast<C>(d);	// NAME 5 assert: the client's assert text `t` (auxdata.h line 155, 0xB767D8)
 	G_ASSERT(t);
 	return(t);
 }
 
 // A field under root that is set (+0x70), else NULL. The flat if: the nested ifs with Is_Valid() send ui_manu 0x5B4B10's filter find out of line (KD); ui_experience.cpp keeps Is_Valid() at depth 2 under its inline_depth(2) through the set find by string below.
-template<class C> inline C *Unknown_Find_Set_Field(DeltaContainer *root, const AuxDataName &name)	// NAME 1: neutral (D10)
+template<class C> inline const C *Find_Valid(AuxDataClass *root, const AuxDataName &name)	// NAME 5 thunk [root 2, name 2]: T1's order test 2026-12-03, `?Find_Valid@@YAPBV<T>@@PAVAuxDataClass@@ABVAuxDataName@@@Z` at 3 of its 3 copies; was Unknown_Find_Set_Field
 {
-	C *t = Unknown_Find_Field<C>(root, name);
+	const C *t = Find<C>(root, name);	// NAME 1 neutral: a filler name
 	if (t && t->Is_Valid()) {
 		return(t);
 	}
@@ -168,9 +168,9 @@ template<class C> inline C *Unknown_Find_Set_Field(DeltaContainer *root, const A
 
 // A field under root that changed (+0x70 above 1), else NULL: the set find's twin (the name built by the caller; ui_ship_cust 0x61E8E0's
 // changed branch as its set branch, co.cpp's decal pools 0x6FD310, sclient 0x74BFB0's MusicID).
-template<class C> inline C *Unknown_Find_Changed_Field_By_Name(DeltaContainer *root, const AuxDataName &name)	// NAME 1 neutral [root 2, name 2]: neutral (D10), the changed find
+template<class C> inline const C *Find_Changed(AuxDataClass *root, const AuxDataName &name)	// NAME 2 builder [root 2, name 2]: Find_Valid's twin for the changed state, named in its family; its one copy 0x5EEBA0 cannot be tested in the thunk order (its type has no retail name); was Unknown_Find_Changed_Field_By_Name
 {
-	C *t = Unknown_Find_Field<C>(root, name);	// NAME 1 neutral [t 1]
+	const C *t = Find<C>(root, name);	// NAME 1 neutral [t 1]
 	if (t && t->Is_Changed()) {
 		return(t);
 	}
@@ -183,16 +183,16 @@ template<class C> inline C *Unknown_Find_Changed_Field_By_Name(DeltaContainer *r
 
 // One more inline level over the set find, the name built by the caller (the literal at the call). PROVISIONAL, a device:
 // what the client's code is at its three sites is not known. client.exe shows the level only through the inline count: at
-// ui_pda_cargo 0x5D0A50 (Money), ui_attrb 0x547C20 (Money) and 0x547FD0 (XPDebt), the three Update_*(bool all) functions,
-// the set find sits one level deeper than the changed find beside it (direct: 0x5D0A50 res 37, 0x547C20 res 61). The
+// ui_pda_cargo 0x5D0A50 (Money) and ui_attrb 0x547FD0 (XPDebt), two of the three Update_*(bool all) functions,
+// the set find sits one level deeper than the changed find beside it (direct: 0x5D0A50 res 37, 0x547FD0 res 49; the third, ui_attrb 0x547C20, takes the set find direct since Find converts its root, C29). The
 // unthreaded NULL merge they show (xor eax, eax; test eax, eax) is no evidence for a layer by itself: it is at 6 of
 // the client's 123 set tests and comes from the result being stored or joined (ui_scan 0x60F8C5 has it with the direct
 // find). In place of the three _By_String twins (not the client's: none of its 25 out-of-line copies takes a string;
 // removed 2026-12-03) and of ui_attrb.cpp's two class-local getters. Open: what real code the level is (not a money
 // setter: MoneyType::Set closes ui_ptrade 0x5E3340 but none of these; the lead is the idiom, a set / changed pair picked by `all`).
-template<class C> inline C *Unknown_Get_Set_Field(DeltaContainer *root, const AuxDataName &name)	// device (D302): inline-helper, holds 0x5D0A50 0x547C20 0x547FD0 (provisional: one more inline level over the set find; client.exe shows the level only through the count)	// NAME 2 builder [root 2, name 2]: the set find's result, one inline level up
+template<class C> inline const C *Unknown_Get_Set_Field(AuxDataClass *root, const AuxDataName &name)	// device (D302): inline-helper, holds 0x5D0A50 0x547FD0 (provisional: one more inline level over the set find; client.exe shows the level only through the count)	// NAME 2 builder [root 2, name 2]: the set find's result, one inline level up
 {
-	return(Unknown_Find_Set_Field<C>(root, name));
+	return(Find_Valid<C>(root, name));
 }
 
 #endif //__AUXDATA_H

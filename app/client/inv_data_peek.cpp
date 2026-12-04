@@ -82,14 +82,14 @@ InvDataPeekClass::~InvDataPeekClass()
 
 
 // 0x689AF0
-void InvDataPeekClass::Attach(DeltaContainer *root)
+void InvDataPeekClass::Attach(AuxDataClass *root)
 {
 	List = 0;
 	SlotCount = 0;
 	Mounts = 0;
 	if (root && Name.Get_String()[0]) {
 		const AuxDataName &name = Name;
-		LookupClass *lookup = root->Get_Lookup();
+		DeltaLookup *lookup = root->Get_Lookup();	// NAME 2 builder
 		DeltaItem *d = lookup->Find(name);  // NAME 1 neutral [d]
 		if (d) {
 			List = d->As_Container();
@@ -98,7 +98,7 @@ void InvDataPeekClass::Attach(DeltaContainer *root)
 			}
 		}
 		if (HasMounts) {
-			Mounts = Unknown_Find_Set_Field<DeltaArray<InvSlotStruct> >(root, "Inventory.Mounts");
+			Mounts = Find_Valid<DeltaArray<InvSlotStruct> >(root, "Inventory.Mounts");
 
 
 			G_ASSERT(Mounts);
@@ -156,7 +156,7 @@ float InvDataPeekClass::Get_Quality(int slot) { return(Get_Field_Value(slot, 8, 
 // 0x68A090
 std::string InvDataPeekClass::Get_Instance_Info(int slot)
 {
-	DeltaString *encoded_info_delta_string = UnknownRTTIClass<DeltaString>::Cast(Get_Field(slot, 9));
+	DeltaString *encoded_info_delta_string = safe_cast<DeltaString>(Get_Field(slot, 9));	// NAME 2 builder
 	FAIL_IF(!encoded_info_delta_string) { std::allocator<char>().max_size(); return(NULL); }	// device (D302): dead-read, holds 0x68A090
 	return(encoded_info_delta_string->Get());
 }
@@ -164,7 +164,7 @@ std::string InvDataPeekClass::Get_Instance_Info(int slot)
 // 0x68A270
 std::string InvDataPeekClass::Get_Activated_Effect_Info(int slot)
 {
-	DeltaString *encoded_effect_values_string = UnknownRTTIClass<DeltaString>::Cast(Get_Field(slot, 10));
+	DeltaString *encoded_effect_values_string = safe_cast<DeltaString>(Get_Field(slot, 10));	// NAME 2 builder
 	FAIL_IF(!encoded_effect_values_string) { std::allocator<char>().max_size(); return(NULL); }	// device (D302): dead-read, holds 0x68A270
 	return(encoded_effect_values_string->Get());
 }
@@ -172,7 +172,7 @@ std::string InvDataPeekClass::Get_Activated_Effect_Info(int slot)
 // 0x68A450
 std::string InvDataPeekClass::Get_Equip_Effect_Info(int slot)
 {
-	DeltaString *encoded_effect_values_string = UnknownRTTIClass<DeltaString>::Cast(Get_Field(slot, 11));
+	DeltaString *encoded_effect_values_string = safe_cast<DeltaString>(Get_Field(slot, 11));	// NAME 2 builder
 	FAIL_IF(!encoded_effect_values_string) { std::allocator<char>().max_size(); return(NULL); }	// device (D302): dead-read, holds 0x68A450
 	return(encoded_effect_values_string->Get());
 }
@@ -262,7 +262,7 @@ ItemStateEnum InvDataPeekClass::Get_Item_State(int slot) { return(Get_Field_Valu
 // 0x68A8C0
 std::string InvDataPeekClass::Get_Builder_Name(int slot)
 {
-	DeltaString *encoded_info_delta_string = UnknownRTTIClass<DeltaString>::Cast(Get_Field(slot, 12));
+	DeltaString *encoded_info_delta_string = safe_cast<DeltaString>(Get_Field(slot, 12));	// NAME 2 builder
 	FAIL_IF(!encoded_info_delta_string) { std::allocator<char>().max_size(); return(NULL); }	// device (D302): dead-read, holds 0x68A8C0
 	return(encoded_info_delta_string->Get());
 }
@@ -292,12 +292,12 @@ ItemTemplateClass *InvDataPeekClass::Get_Item(int slot, bool flag)	// NAME 2 bui
 }
 
 // 0x68AB80
-InvSlotStruct *InvDataPeekClass::Get_Mount(int slot)
+const InvSlotStruct *InvDataPeekClass::Get_Mount(int slot)
 {
 	Status = 2;
 	if ((unsigned int)slot < SlotCount) {
 		if (Mounts) {
-			InvSlotStruct *m = &Mounts->Get_Value(slot);
+			const InvSlotStruct *m = &Mounts->Get_Value(slot);	// NAME 1 neutral: a filler name
 			Status = (Mounts->Children[slot]->Is_Changed()) ? 0 : 1;
 			return(m);
 		}
@@ -309,7 +309,7 @@ InvSlotStruct *InvDataPeekClass::Get_Mount(int slot)
 // 0x68AC50
 int InvDataPeekClass::Get_Mount_Type(int slot)
 {
-	InvSlotStruct *m = Get_Mount(slot);
+	const InvSlotStruct *m = Get_Mount(slot);	// NAME 1 neutral: a filler name
 	if (m) return(m->I00);
 	if (Get_Field_Value(slot, 0, -2) == -2) return(0);
 	return(-1);
@@ -318,7 +318,7 @@ int InvDataPeekClass::Get_Mount_Type(int slot)
 // 0x68AD80
 int InvDataPeekClass::Get_Mount_I08(int slot)
 {
-	InvSlotStruct *m = Get_Mount(slot);
+	const InvSlotStruct *m = Get_Mount(slot);	// NAME 1 neutral: a filler name
 	if (m) return(m->I08);
 	return(-1);
 }
@@ -326,7 +326,7 @@ int InvDataPeekClass::Get_Mount_I08(int slot)
 // 0x68AE50
 int InvDataPeekClass::Get_Mount_I04(int slot)
 {
-	InvSlotStruct *m = Get_Mount(slot);
+	const InvSlotStruct *m = Get_Mount(slot);	// NAME 1 neutral: a filler name
 	if (m) return(m->I04);
 	return(-1);
 }

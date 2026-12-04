@@ -21,7 +21,7 @@ public:
 	virtual ~InvDataClass();							// +0x00 0x6886D0 (deleting 0x6886A0)
 	virtual InvDataClass *Unknown_10() { return(this); }	// +0x10 0x688680
 	virtual bool Unknown_18();							// +0x18 0x688B50 (either list changed)
-	virtual DeltaContainer *Unknown_1C();			// +0x1C 0x6889F0 (the inventory's aux root, both lists attached to it)
+	virtual AuxDataClass *Unknown_1C();			// +0x1C 0x6889F0 (the inventory's aux root, both lists attached to it)  // NAME 1 neutral: returns the aux root the slot data's lists hang on; Get_Aux_Data, Peek_Aux_Data and Get_Root miss the thunk order at SkillDataClass's 0x6A4EE0
 	virtual bool Unknown_20();							// +0x20 0x688B90 (the shown slots rebuilt when the used slots changed)
 	virtual void Clear_Data();							// +0x24 0x688EF0 (both lists attached again, then the base's)	// NAME 5 thunk confirmed; was Unknown_24: override of the slot the rows name (0x404A6B, 0x406636)
 

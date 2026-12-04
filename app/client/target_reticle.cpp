@@ -265,11 +265,11 @@ void TargetReticleClass::Update(const Vector3 &pos, float size)
 		FAIL_IF(!gdata) return;
 
 		float shield = -1.0f;
-		DeltaContainer *aux = (DeltaContainer *)ClientObject->AuxData;
+		AuxDataClass *aux = (AuxDataClass *)ClientObject->AuxData;	// NAME 2 builder
 		if (aux != NULL) {
 
 
-			DeltaInterpolator *percent = Unknown_Find_Set_Field<DeltaInterpolator>(aux, "ShieldPercent");	// NAME 2 builder: the set ShieldPercent field (auxdata.h's set find: the find out of line, 0x5BF2B0, as the client)
+			const DeltaInterpolator *percent = Find_Valid<DeltaInterpolator>(aux, "ShieldPercent");	// NAME 2 builder: the set ShieldPercent field (auxdata.h's set find: the find out of line, 0x5BF2B0, as the client)
 			if (percent != NULL) {
 				SpaceClientClass *c = Client; shield = percent->Get_Value(DurationClass(c->CurrentTime));  // NAME 1 neutral: a one-letter alias of Client
 			}

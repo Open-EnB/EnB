@@ -13,7 +13,7 @@
 #include "fontdatabase.h"	// FontStringFilesClass at 0xBE67BC: the constructor / destructor load and unload fc_line_display.ini
 
 #include "fontmanager.h"	// FontSys, the text objects
-#include "..\shared\auxdata\auxdata.h"	// Unknown_Find_Field: 0x5A8350's 'Missions' (its copy 0x5AA9D0 sits in this object)
+#include "..\shared\auxdata\auxdata.h"	// Find: 0x5A8350's 'Missions' (its copy 0x5AA9D0 sits in this object)
 #include "aux_mission.h"			// the mission classes before the skill's: 0x5AA540 numbers T<bool> first, 0x5AADA0 I<MissionStage>
 #include "aux_player.h"				// PlayerAuxDataClass, DeltaMissionClass, DeltaMissionStageClass (0x5A8350)
 #include "..\audio\soundlib.h"		// SoundLibraryClass::Play_2D_Sound (0x5A8350's mission sounds)
@@ -661,7 +661,7 @@ void LineDisplayInterface::Update_Mission_Messages()
 	FAIL_IF(!ad_player) return;
 
 
-	DeltaItemArrayClass<DeltaMission> *missions = Unknown_Find_Set_Field<DeltaItemArrayClass<DeltaMission> >((DeltaContainer *)ad_player, "Missions");	// NAME 2 builder
+	const DeltaItemArrayClass<DeltaMission> *missions = Find_Valid<DeltaItemArrayClass<DeltaMission> >((AuxDataClass *)ad_player, "Missions");	// NAME 2 builder
 	if (missions && missions->Is_Changed()) {
 		if (MissionsInitialized) {
 			for (int i = 0; i < 12; i++) {

@@ -402,15 +402,15 @@ void PlayerTradeInterface::Unknown_5E3210(const char *name, bool visible, const 
 void PlayerTradeInterface::Unknown_5E3340()
 {
 	MoneyType money;	// NAME 2 builder
-	DeltaContainer *aux = (DeltaContainer *)Client->As_Space_Client()->AuxData;
-	DeltaTemplate<MoneyType> *t = Unknown_Find_Set_Field<DeltaTemplate<MoneyType> >(aux, "Money");	// NAME 1 neutral
+	AuxDataClass *aux = (AuxDataClass *)Client->As_Space_Client()->AuxData;	// NAME 2 builder
+	const DeltaTemplate<MoneyType> *t = Find_Valid<DeltaTemplate<MoneyType> >(aux, "Money");	// NAME 1 neutral: a filler name
 	if (t) money.Set(t->Get_Value());
 	Unknown_5E3210("CREDITS_TRADE00", true, money.Amount_As_Text(false).c_str());
 	Unknown_5E3210("CRED1_TRADE00", true, Unknown0E0.Amount_As_Text(false).c_str());
 	if (Client->Find_Object(Client->TradePartnerID)) {
 		money = MoneyType();
-		DeltaContainer *other = (DeltaContainer *)Client->Find_Object(Client->TradePartnerID)->AuxData;	// NAME 2 builder: holds (DeltaContainer *)Client->Find_Object(Client->TradePartnerID)->AuxData
-		t = Unknown_Find_Set_Field<DeltaTemplate<MoneyType> >(other, "TradeMoney");
+		AuxDataClass *other = (AuxDataClass *)Client->Find_Object(Client->TradePartnerID)->AuxData;	// NAME 2 builder: holds (AuxDataClass *)Client->Find_Object(Client->TradePartnerID)->AuxData
+		t = Find_Valid<DeltaTemplate<MoneyType> >(other, "TradeMoney");
 		if (t) money.Set(t->Get_Value());
 		Unknown_5E3210("CRED2_TRADE00", true, money.Amount_As_Text(false).c_str());
 	}
@@ -438,12 +438,12 @@ void PlayerTradeInterface::Unknown_5E37F0()
 	ClientClass *sclient = Client->As_Space_Client();
 	ClientObjectClass *avatar = sclient->Get_Avatar();
 	if (avatar && avatar->AuxData) {
-		if (((DeltaContainer *)avatar->AuxData)->Get_Lookup()->Is_Changed("Inventory.PlayerTrade") || ((DeltaContainer *)avatar->AuxData)->Get_Lookup()->Is_Changed("TradeMoney")) {
+		if (((AuxDataClass *)avatar->AuxData)->Get_Lookup()->Is_Changed("Inventory.PlayerTrade") || ((AuxDataClass *)avatar->AuxData)->Get_Lookup()->Is_Changed("TradeMoney")) {
 			int id = Client->TradePartnerID; sclient->Send_Packet(&ActionPacketClass(sclient->AvatarID, 0x17, id, 0));	// NAME 2 builder: the client's TradePartnerID
 			Unknown_5E3340();
 		} else if (Client->Find_Object(Client->TradePartnerID)) {
-			DeltaContainer *other = (DeltaContainer *)Client->Find_Object(Client->TradePartnerID)->AuxData;	// NAME 2 builder: as Unknown_5E3340
-			if (Unknown_Find_Changed_Field_By_Name<DeltaTemplate<MoneyType> >(other, "TradeMoney")) {
+			AuxDataClass *other = (AuxDataClass *)Client->Find_Object(Client->TradePartnerID)->AuxData;	// NAME 2 builder: as Unknown_5E3340
+			if (Find_Changed<DeltaTemplate<MoneyType> >(other, "TradeMoney")) {
 				Unknown_5E3340();
 			}
 		}
@@ -460,8 +460,8 @@ void PlayerTradeInterface::Unknown_5E39F0()
 			if (result == 2) {
 				int amount = atoi(CreditsEntry->Unknown_64A240());
 				MoneyType money;	// NAME 2 builder
-				DeltaContainer *aux = (DeltaContainer *)Client->As_Space_Client()->AuxData;
-				DeltaTemplate<MoneyType> *t = Unknown_Find_Set_Field<DeltaTemplate<MoneyType> >(aux, "Money");	// NAME 1 neutral
+				AuxDataClass *aux = (AuxDataClass *)Client->As_Space_Client()->AuxData;	// NAME 2 builder
+				const DeltaTemplate<MoneyType> *t = Find_Valid<DeltaTemplate<MoneyType> >(aux, "Money");	// NAME 1 neutral: a filler name
 				if (t) money = t->Get_Value();
 				if (money + Unknown0E0 >= MoneyType(amount)) {
 					Unknown0E0.Amount = amount;

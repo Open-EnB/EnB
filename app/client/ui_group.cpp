@@ -227,7 +227,7 @@ void UIGroupUnknownE8Class::Unknown_592BB0()
 void UIGroupUnknownE8Class::Build_Formation_Model()
 {
 	Unknown_592BB0();
-	DeltaContainer *aux = (DeltaContainer *)((Owner->Client)->As_Space_Client())->AuxData;	// NAME 2 builder: holds ((Owner->Client)->As_Space_Client())->AuxData
+	AuxDataClass *aux = (AuxDataClass *)((Owner->Client)->As_Space_Client())->AuxData;	// NAME 2 builder: holds ((Owner->Client)->As_Space_Client())->AuxData
 
 	if (!aux) {
 		FormationModel = Create_NEW(WW3DAssetManager::Get_Instance()->Create_Render_Obj("tsi03a_form0"));
@@ -235,7 +235,7 @@ void UIGroupUnknownE8Class::Build_Formation_Model()
 		FormationModel->Set_Hidden(1);
 		return;
 	}
-	DeltaGroupContainer *group = Unknown_Find_Set_Field<DeltaGroupContainer>(aux, "GroupInfo");	// NAME 2 builder: the set GroupInfo field (auxdata.h's set find: the find out of line, 0x5927E0, as the client)
+	const DeltaGroupContainer *group = Find_Valid<DeltaGroupContainer>(aux, "GroupInfo");	// NAME 2 builder: the set GroupInfo field (auxdata.h's set find: the find out of line, 0x5927E0, as the client)
 	if (group) { int formation = 0;	// NAME 2 builder [formation 2]
 		if (group->Formation.Value) {
 			const char *name = group->FormationName.String;
@@ -1251,7 +1251,7 @@ void GroupInterface::Unknown_5966A0()
 
 
 
-static inline DeltaGroupMember *Get_Group_Member(DeltaGroupContainer *g, int i) { return((DeltaGroupMember *)g->Members.Children[i]); }	// device (D302): inline-helper, holds 0x596770 0x598920 (the group's i-th member through one inline layer at 0x596770's five sites: with the element read in place six of the function's inline decisions are wrong, whatever its own weight; F1 g9)	// NAME 3 agree qwen+sonnet [Get_Group_Member 2, g 1, i 1]
+static inline DeltaGroupMember *Get_Group_Member(const DeltaGroupContainer *g, int i) { return((DeltaGroupMember *)g->Members.Children[i]); }	// device (D302): inline-helper, holds 0x596770 0x598920 (the group's i-th member through one inline layer at 0x596770's five sites: with the element read in place six of the function's inline decisions are wrong, whatever its own weight; F1 g9)	// NAME 3 agree qwen+sonnet [Get_Group_Member 2, g 1, i 1]
 // 0x596770
 // exact: auxdata.h's set / changed find with the literal, the fields through Get() / Get_Value(), the client through Get_Client() and both counts const; both loops read the group's i-th member through Get_Group_Member (the first loop's compare and the second loop's head are the client's). The function's own weight decides the two std::string temporaries' inline cut (Add_Member's assign inline, Remove_Member's size called): exact from 2 to 6 nodes above the plain accessor form, here Get_Client() 1 + const old_count 1 (F1 g7 / g8); attempts.py show 0x596770
 void GroupInterface::Unknown_596770(bool arg)
@@ -1261,15 +1261,15 @@ void GroupInterface::Unknown_596770(bool arg)
 	SpaceClientClass *sclient = client->As_Space_Client();	// NAME 2 builder: the space client (As_Space_Client)
 
 	FAIL_IF(!sclient) return;
-	DeltaContainer *aux = (DeltaContainer *)sclient->AuxData;	// NAME 2 builder: the space client's AuxData, the player root
+	AuxDataClass *aux = (AuxDataClass *)sclient->AuxData;	// NAME 2 builder: the space client's AuxData, the player root
 
 	FAIL_IF(!aux) return;
-	DeltaGroupContainer *group;  // NAME 2 builder
+	const DeltaGroupContainer *group;  // NAME 2 builder
 	if (arg) {
-		group = Unknown_Find_Set_Field<DeltaGroupContainer>(aux, "GroupInfo");
+		group = Find_Valid<DeltaGroupContainer>(aux, "GroupInfo");
 
 	} else {
-		group = Unknown_Find_Changed_Field_By_Name<DeltaGroupContainer>(aux, "GroupInfo");
+		group = Find_Changed<DeltaGroupContainer>(aux, "GroupInfo");
 
 	}
 	if (group) {
@@ -1387,7 +1387,7 @@ void GroupInterface::Unknown_596E20(const char *text, bool leader)
 		ClientObjectClass *avatar = Client->Get_Avatar();	// NAME 2 builder: holds Client->Get_Avatar()
 		FAIL_IF(!avatar) return;
 
-		DeltaString *d_name = Unknown_Find_Set_Field<DeltaString>((DeltaContainer *)avatar->AuxData, "Owner");	// NAME 2 builder: the set Owner field
+		const DeltaString *d_name = Find_Valid<DeltaString>((AuxDataClass *)avatar->AuxData, "Owner");	// NAME 2 builder: the set Owner field
 		FAIL_IF(!d_name) return;
 		const char *name = d_name->String;
 		const char *space = strchr(name, ' ');
@@ -1607,9 +1607,9 @@ void GroupInterface::Emit_Group_Event(unsigned int id, bool value)
 bool GroupInterface::Unknown_5979A0()
 {
 	SpaceClientClass *sclient = Client->As_Space_Client();	// NAME 2 builder: the space client (As_Space_Client)
-	DeltaContainer *aux = (DeltaContainer *)sclient->AuxData;	// NAME 2 builder: the space client's AuxData, the player root
+	AuxDataClass *aux = (AuxDataClass *)sclient->AuxData;	// NAME 2 builder: the space client's AuxData, the player root
 	if (aux) {
-		DeltaGroupContainer *group = Unknown_Find_Set_Field<DeltaGroupContainer>(aux, "GroupInfo");	// NAME 2 builder: the set GroupInfo field
+		const DeltaGroupContainer *group = Find_Valid<DeltaGroupContainer>(aux, "GroupInfo");	// NAME 2 builder: the set GroupInfo field
 		if (group) {
 			if (stricmp(group->FormationName.String, "")) return(true); else return(false);
 		}
@@ -1625,9 +1625,9 @@ bool GroupInterface::Unknown_5979A0()
 bool GroupInterface::Unknown_597A60()
 {
 	SpaceClientClass *sclient = Client->As_Space_Client();	// NAME 2 builder: the space client (As_Space_Client)
-	DeltaContainer *aux = (DeltaContainer *)sclient->AuxData;	// NAME 2 builder: the space client's AuxData, the player root
+	AuxDataClass *aux = (AuxDataClass *)sclient->AuxData;	// NAME 2 builder: the space client's AuxData, the player root
 	if (aux) {
-		DeltaGroupContainer *group = Unknown_Find_Set_Field<DeltaGroupContainer>(aux, "GroupInfo");	// NAME 2 builder: the set GroupInfo field
+		const DeltaGroupContainer *group = Find_Valid<DeltaGroupContainer>(aux, "GroupInfo");	// NAME 2 builder: the set GroupInfo field
 		if (group) {
 			if (group->Formation.Value) return(true); else return(false);
 		}
@@ -1737,11 +1737,11 @@ void GroupInterface::Unknown_597D10()
 
 // the space client's GroupInfo field when it is set, else NULL: 0x597E40 walks Client, the space client, its AuxData and
 // the set find four times over (inline: with it the first two sites call the find out of line, the last two the cast, as the client)
-inline DeltaGroupContainer *GroupInterface::Get_Group_Info()
+inline const DeltaGroupContainer *GroupInterface::Get_Group_Info()
 {
-	DeltaContainer *aux = (DeltaContainer *)Get_Client()->As_Space_Client()->AuxData;	// NAME 2 builder: the space client's AuxData
+	AuxDataClass *aux = (AuxDataClass *)Get_Client()->As_Space_Client()->AuxData;	// NAME 2 builder: the space client's AuxData
 	if (!aux) return(NULL);
-	return(Unknown_Find_Set_Field<DeltaGroupContainer>(aux, "GroupInfo"));
+	return(Find_Valid<DeltaGroupContainer>(aux, "GroupInfo"));
 }
 
 
@@ -1766,7 +1766,7 @@ void GroupInterface::Set_Formation_Buttons_Visible(bool value)
 	if (sclient->Is_Group_Leader()) {
 		FormationButtons[3]->Enable(false);
 		FormationButtons[4]->Enable(false);
-		DeltaGroupContainer *group = Get_Group_Info();  // NAME 2 builder
+		const DeltaGroupContainer *group = Get_Group_Info();  // NAME 2 builder
 		if (group && group->Formation.Get_Value()) return;
 		FormationButtons[5]->Enable(false);
 		return;
@@ -1775,7 +1775,7 @@ void GroupInterface::Set_Formation_Buttons_Visible(bool value)
 	FormationButtons[6]->Enable(false);
 	FormationButtons[8]->Enable(false);
 	FormationButtons[7]->Enable(false);
-	DeltaGroupContainer *group = Get_Group_Info();  // NAME 2 builder
+	const DeltaGroupContainer *group = Get_Group_Info();  // NAME 2 builder
 	if (!group || !group->Formation.Get_Value()) {
 		FormationButtons[4]->Enable(false);
 	}
@@ -1858,7 +1858,7 @@ void GroupInterface::Unknown_5982A0(int avatar_id)
 
 
 // 0x598370
-// (its lookup through auxdata.h's Unknown_Find_Set_Field: rtti.h's cast 0x598D80 out of line, as the client's; D302 (d): the wrapper with one dead size() read it had held nothing)
+// (its lookup through auxdata.h's Find_Valid: rtti.h's cast 0x598D80 out of line, as the client's; D302 (d): the wrapper with one dead size() read it had held nothing)
 void GroupInterface::Update_Formation_Display()
 {
 	if (!Unknown0F1) {
@@ -1870,9 +1870,9 @@ void GroupInterface::Update_Formation_Display()
 			FormationButtons[0]->Set_Render_Obj(Unknown0E8->Get_Formation_Model().Peek());
 		}
 		SpaceClientClass *sclient = Client->As_Space_Client();	// NAME 2 builder: the space client (As_Space_Client)
-		DeltaContainer *aux = (DeltaContainer *)sclient->AuxData;	// NAME 2 builder: the space client's AuxData, the player root
+		AuxDataClass *aux = (AuxDataClass *)sclient->AuxData;	// NAME 2 builder: the space client's AuxData, the player root
 		if (aux) {
-			DeltaGroupContainer *group = Unknown_Find_Set_Field<DeltaGroupContainer>(aux, "GroupInfo");	// NAME 2 builder: the GroupInfo field (set)
+			const DeltaGroupContainer *group = Find_Valid<DeltaGroupContainer>(aux, "GroupInfo");	// NAME 2 builder: the GroupInfo field (set)
 			if (group) {
 				for (unsigned int i = 0; i < Members.size(); i++) {
 					Members[i]->Unknown18 = ((DeltaGroupMember *)group->Members.Children[i])->Position.Value;
@@ -1928,7 +1928,7 @@ void GroupInterface::Remove_Control_Keys(ControlKeysManager *manager)
 **	  0x596770 (1260-1266; not exact), 0x596DB0, 0x596E20 (1388, 1391; not exact), 0x597000, 0x597080, 0x597200, 0x597310 (not exact),
 **	  0x5975D0, 0x597650 (not exact), the ClientGroupEvent emitters 0x597820 / 0x5978A0 / 0x597920 (1594),
 **	  the GroupInfo tests 0x5979A0 / 0x597A60, 0x597B00 (1652, 1655), 0x597B70 (1665, 1668),
-**	  0x597BF0, 0x597D10 (1714), 0x597E40 (1753, 1756; not exact, D130), 0x5981B0, 0x598200, 0x5982A0, 0x598370 (its find through auxdata.h's Unknown_Find_Set_Field), the control keys
+**	  0x597BF0, 0x597D10 (1714), 0x597E40 (1753, 1756; not exact, D130), 0x5981B0, 0x598200, 0x5982A0, 0x598370 (its find through auxdata.h's Find_Valid), the control keys
 **	  0x5985A0 (1891) / 0x598720 (1902).
 **	All of the window's functions are written; 0x5927E0 is auxdata.h's find out of line (a COMDAT
 **	this file's 0x592C50, 0x596770 and 0x597E40 call, and the object before it, 0x591C30).

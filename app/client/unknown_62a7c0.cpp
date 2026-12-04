@@ -10,7 +10,7 @@
 #include "..\shared\auxdata\auxdata.h"
 #include "..\shared\auxdata\delta_interpolator.h"
 
-// (the set-field find by an AuxDataName: auxdata.h's Unknown_Find_Set_Field; BD3, was this file's copy Unknown_Find_Valid)
+// (the set-field find by an AuxDataName: auxdata.h's Find_Valid; BD3, was this file's copy Unknown_Find_Valid)
 
 // @0x62A7C0
 ShieldGadgetClass::ShieldGadgetClass(RenderObjClass *robj) :
@@ -54,10 +54,10 @@ void ShieldGadgetClass::Unknown_00()
 {
 	ClientObjectClass *object = Object;	// NAME 3 agree qwen+sonnet; was co
 	if (object != NULL) {
-		DeltaContainer *aux = (DeltaContainer *)object->AuxData;
+		AuxDataClass *aux = (AuxDataClass *)object->AuxData;	// NAME 2 builder
 		if (aux != NULL) {
 			DurationClass now(object->Client->CurrentTime);  // NAME 2 builder
-			DeltaInterpolator *percent = Unknown_Find_Set_Field<DeltaInterpolator>(aux, "ShieldPercent");	// NAME 3 agree qwen+sonnet
+			const DeltaInterpolator *percent = Find_Valid<DeltaInterpolator>(aux, "ShieldPercent");	// NAME 3 agree qwen+sonnet
 			if (percent) {
 				Unknown_62ADE0(percent->Get_Value(now));
 			}

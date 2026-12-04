@@ -19,7 +19,7 @@
 #include "wwmath.h"
 #include "aux_player.h"	// the player's constructors (0x7E49C0 / 0x7E4A30 number them)
 #include "..\shared\ro_funcs.h"
-// (the set-field find by an AuxDataName: auxdata.h's Unknown_Find_Set_Field; BD3, was this file's copy Unknown_Find_Valid)
+// (the set-field find by an AuxDataName: auxdata.h's Find_Valid; BD3, was this file's copy Unknown_Find_Valid)
 #include "..\shared\auth_product.h"
 // 0x7E3A20's avatar set-up (as 0x7E43E0, through a named conversion; expanded only there)
 static inline void Unknown_Set_Avatar(AvatarPipClass *pip, const RefCountPtr<AvatarClass> &avatar)	// NAME 1 neutral [avatar 3 agree]: neutral (D10)
@@ -213,7 +213,7 @@ bool AvatarPipClass::Update_Avatar(const char *name, unsigned id, AvatarClass *a
 			if (id) {
 				avatar_id = id;
 			} else {
-				DeltaTemplate<int> *npc_id = Unknown_Find_Set_Field<DeltaTemplate<int> >((DeltaContainer *)aux, "PIPAvatarID");	// NAME 2 builder: the 'PIPAvatarID' field
+				const DeltaTemplate<int> *npc_id = Find_Valid<DeltaTemplate<int> >((AuxDataClass *)aux, "PIPAvatarID");	// NAME 2 builder: the 'PIPAvatarID' field
 
 
 

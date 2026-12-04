@@ -564,7 +564,7 @@ void Unknown5C3030Class::Unknown_10()
 {
 	ClientObjectClass *object = Owner->Unknown_5BD520();
 	if (object != NULL) {
-		if (((DeltaContainer *)object->AuxData)->Get_Lookup()->Is_Changed("Inventory.Hull")) {
+		if (((AuxDataClass *)object->AuxData)->Get_Lookup()->Is_Changed("Inventory.Hull")) {
 			Unknown_0C();
 			Unknown_08();
 		}

@@ -3,7 +3,7 @@
 #include "..\aux_skill.h"
 #include "..\..\shared\auxdata\auxdata.h"
 #include "..\..\shared\auth_product.h"
-// (the set-field find by an AuxDataName: auxdata.h's Unknown_Find_Set_Field; BD3, was this file's copy Unknown_Find_Valid)
+// (the set-field find by an AuxDataName: auxdata.h's Find_Valid; BD3, was this file's copy Unknown_Find_Valid)
 
 
 
@@ -102,10 +102,10 @@ std::vector<ClientItemPropertySpecialLineStruct> ClientItemPropertySpecialProfes
 // 0x52D900
 bool ClientItemPropertySpecialProfessionRequirementClass::Is_Usable()
 {
-	DeltaContainer *aux_data = (DeltaContainer *)SpaceClient->AuxData;
+	AuxDataClass *aux_data = (AuxDataClass *)SpaceClient->AuxData;	// NAME 2 builder
 	FAIL_IF(!aux_data) return(false);
 
-	DeltaTemplate<ProfessionType> *profession_aux_data = Unknown_Find_Set_Field<DeltaTemplate<ProfessionType> >(aux_data, "RPGInfo.Profession");	// NAME 2 builder
+	const DeltaTemplate<ProfessionType> *profession_aux_data = Find_Valid<DeltaTemplate<ProfessionType> >(aux_data, "RPGInfo.Profession");	// NAME 2 builder
 	FAIL_IF(!profession_aux_data) return(false);
 	if (Professions & (1 << profession_aux_data->Value)) { return(false); } return(true);
 }

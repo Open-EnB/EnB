@@ -182,12 +182,12 @@ void AttributeSkillsInterface::Unknown_54()
 // The text and the font in the found block (if (points) { ... }): the client's frame (0x54) shares one AuxDataName slot between the finds and puts the font in arg's slot
 void AttributeSkillsInterface::Update_Skill_Points(bool arg)
 {
-	DeltaContainer *aux_data = (DeltaContainer *)Client->As_Space_Client()->AuxData;
-	DeltaTemplate<int> *points;  // NAME 2 builder
+	AuxDataClass *aux_data = (AuxDataClass *)Client->As_Space_Client()->AuxData;	// NAME 2 builder
+	const DeltaTemplate<int> *points;  // NAME 2 builder
 	if (arg) {
-		points = Unknown_Find_Set_Field<DeltaTemplate<int> >(aux_data, "RPGInfo.SkillPoints");
+		points = Find_Valid<DeltaTemplate<int> >(aux_data, "RPGInfo.SkillPoints");
 	} else {
-		points = Unknown_Find_Changed_Field_By_Name<DeltaTemplate<int> >(aux_data, "RPGInfo.SkillPoints");
+		points = Find_Changed<DeltaTemplate<int> >(aux_data, "RPGInfo.SkillPoints");
 	}
 	if (points) {
 

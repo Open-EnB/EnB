@@ -1270,14 +1270,14 @@ void Unknown_7C3220Class::Set_Name(std::string name)
 #include "aux_group.h"					// DeltaGroupContainer (0x7C2850)
 // The set GroupInfo field: a layer of its own (with the find in Is_Grouped itself, Is_Grouped's id and member locals stop its expansion in 0x7C2850, whose Find_Set_Field 0x7C30E0 is out of line); Is_Grouped's Get_Game_ID() and Get_Value() send Cast out of line in 0x7C2760, as the client's.
 
-static DeltaGroupContainer *Get_Group_Info(DeltaContainer *aux) { return((DeltaGroupContainer *)Unknown_Find_Set_Field<DeltaContainer>(aux, "GroupInfo")); }	// NAME 3 agree qwen+sonnet [aux 2]; was Find_Group: describes what it does
+static const DeltaGroupContainer *Get_Group_Info(AuxDataClass *aux) { return(Find_Valid<DeltaGroupContainer>(aux, "GroupInfo")); }	// NAME 3 agree qwen+sonnet [aux 2]; was Find_Group: describes what it does
 // @0x7C2760
 bool StarmapPIPClass::Is_Grouped(ClientObjectClass *co)
 {
 	if (co->Unknown_6F5A40()) {
-		DeltaContainer *aux = (DeltaContainer *)((SpaceClientClass *)Client->As_Space_Client())->AuxData;	// NAME 2 builder: the space client's AuxData, the player root
+		AuxDataClass *aux = (AuxDataClass *)((SpaceClientClass *)Client->As_Space_Client())->AuxData;	// NAME 2 builder: the space client's AuxData, the player root
 		if (aux) {
-			DeltaGroupContainer *group = Get_Group_Info(aux);  // NAME 2 builder
+			const DeltaGroupContainer *group = Get_Group_Info(aux);  // NAME 2 builder
 			if (group) {
 				unsigned id = co->Get_Game_ID(); for (int i = 0; i < 5; i++) {	// NAME 2 builder [id, i]: the object's game id, the member slot
 					DeltaGroupMember *member = (DeltaGroupMember *)group->Members.Children[i]; if (id == member->GameID.Get_Value()) {	// NAME 2 builder: the group member in slot i

@@ -330,7 +330,7 @@ static char Fake_Player_Var_Root[0x10];	// SpaceClientClass +0x12C4's entry 0 (I
 static void *Aux_Table[256];
 static void Aux_Age_Slot() { Trace("aux data +0x20 (the age step)"); }
 static void __stdcall Aux_Delete_Slot(unsigned) { Trace("aux data deleted (slot +0x04)"); }
-// slot +0x08, DeltaItem::Accept (the real LookupClass constructor, 0x4AC3B0's walk, calls it with the visitor, one argument popped): the fake has no fields to visit
+// slot +0x08, DeltaItem::Accept (the real DeltaLookup constructor, 0x4AC3B0's walk, calls it with the visitor, one argument popped): the fake has no fields to visit
 static void __stdcall Aux_Accept_Slot(void *) {}
 const char *Aux_Root_Name(const void *root)
 {

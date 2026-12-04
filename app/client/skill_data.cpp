@@ -6,7 +6,7 @@
 #include "skillnam.h"	// SkillNamesDatabase
 // (a line in place of the removed local declaration: the asserts below keep the client's __LINE__ values)
 // as co.cpp's
-// (the set-field find by an AuxDataName: auxdata.h's Unknown_Find_Set_Field; BD3, was this file's copy Unknown_Find_Valid)
+// (the set-field find by an AuxDataName: auxdata.h's Find_Valid; BD3, was this file's copy Unknown_Find_Valid)
 // (+0x10BC of the client: the time, ClientClass::CurrentTime in client.h; skill_render.cpp reads it the same way)
 // (a line in place of the removed local declaration UnknownClientTime, 2026-12-02: the asserts below keep the client's __LINE__ values)
 
@@ -16,8 +16,8 @@ SkillDataClass::SkillDataClass(SpaceClientClass *client) :
 	Skills(client),
 	SkillAbilities(client)
 {
-	Skills.Attach((DeltaContainer *)Client->AuxData);
-	SkillAbilities.Attach((DeltaContainer *)Client->AuxData);
+	Skills.Attach((AuxDataClass *)Client->AuxData);
+	SkillAbilities.Attach((AuxDataClass *)Client->AuxData);
 }
 
 // 0x6A4710
@@ -61,7 +61,7 @@ int SkillDataClass::Get_Skill_Points()
 
 	FAIL_IF(!Peek_Aux_Data()) return(0);
 
-	DeltaTemplate<int> *int_ptr = Unknown_Find_Set_Field<DeltaTemplate<int> >(Peek_Aux_Data(), "RPGInfo.SkillPoints");	// NAME 1 neutral: restates the type
+	const DeltaTemplate<int> *int_ptr = Find_Valid<DeltaTemplate<int> >(Peek_Aux_Data(), "RPGInfo.SkillPoints");	// NAME 1 neutral: restates the type
 	FAIL_IF(!int_ptr) return(0);
 	return(int_ptr->Value);
 }
@@ -70,7 +70,7 @@ int SkillDataClass::Get_Skill_Points()
 int SkillDataClass::Get_Skill_Powerup_Start()
 {
 	FAIL_IF(!Peek_Aux_Data()) return(0);
-	DeltaTemplate<DurationClass> *time_ptr = Unknown_Find_Set_Field<DeltaTemplate<DurationClass> >(Peek_Aux_Data(), "RPGInfo.SkillPowerupStart");	// NAME 2 builder [time_ptr]
+	const DeltaTemplate<DurationClass> *time_ptr = Find_Valid<DeltaTemplate<DurationClass> >(Peek_Aux_Data(), "RPGInfo.SkillPowerupStart");	// NAME 2 builder [time_ptr]
 	FAIL_IF(!time_ptr) return(0);
 	return(time_ptr->Value.Get());
 }
@@ -78,7 +78,7 @@ int SkillDataClass::Get_Skill_Powerup_Start()
 int SkillDataClass::Get_Skill_Powerup_End()
 {
 	FAIL_IF(!Peek_Aux_Data()) return(0);
-	DeltaTemplate<DurationClass> *time_ptr = Unknown_Find_Set_Field<DeltaTemplate<DurationClass> >(Peek_Aux_Data(), "RPGInfo.SkillPowerupEnd");	// NAME 2 builder [time_ptr]
+	const DeltaTemplate<DurationClass> *time_ptr = Find_Valid<DeltaTemplate<DurationClass> >(Peek_Aux_Data(), "RPGInfo.SkillPowerupEnd");	// NAME 2 builder [time_ptr]
 	FAIL_IF(!time_ptr) return(0);
 	return(time_ptr->Value.Get());
 }
@@ -88,11 +88,11 @@ int SkillDataClass::Get_Skill_Powerup_Ability_Number()
 {
 	FAIL_IF(!Peek_Aux_Data()) return(0);
 
-	DeltaTemplate<int> *int_ptr = Unknown_Find_Set_Field<DeltaTemplate<int> >(Peek_Aux_Data(), "RPGInfo.SkillPowerupAbilityNumber");	// NAME 1 neutral: restates the type
+	const DeltaTemplate<int> *int_ptr = Find_Valid<DeltaTemplate<int> >(Peek_Aux_Data(), "RPGInfo.SkillPowerupAbilityNumber");	// NAME 1 neutral: restates the type
 	FAIL_IF(!int_ptr) return(0);
 	return(int_ptr->Value);
 }
-// The client calls 0x610290 (Unknown_Find_Field) out of line in its two inlined reads: an inline call after them spends the budget of their nested finds
+// The client calls 0x610290 (Find) out of line in its two inlined reads: an inline call after them spends the budget of their nested finds
 // 0x6A4C20
 float SkillDataClass::Unknown_6A4C20()
 {
@@ -116,9 +116,9 @@ void SkillDataClass::Clear_Data()
 
 
 // 0x6A4EE0
-DeltaContainer *SkillDataClass::Unknown_1C()
+AuxDataClass *SkillDataClass::Unknown_1C()
 {
-	return((DeltaContainer *)Client->AuxData);
+	return((AuxDataClass *)Client->AuxData);
 }
 
 

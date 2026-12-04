@@ -220,7 +220,7 @@ bool FactionInterface::Process_Input(int key)
 #include "..\shared\auxdata\auxdata.h"
 #include "aux_player.h"				// (after auxdata.h, as ui_buff.cpp)
 
-// A field under root that is set (+0x70), else NULL (auxdata.h's Unknown_Find_Set_Field); and one changed since (+0x70 above 1): auxdata.h's Unknown_Find_Changed_Field_By_Name
+// A field under root that is set (+0x70), else NULL (auxdata.h's Find_Valid); and one changed since (+0x70 above 1): auxdata.h's Find_Changed
 
 
 
@@ -237,11 +237,11 @@ void FactionInterface::Unknown_58DC20(bool arg)
 	PlayerAuxDataClass *aux_data = sclient->AuxData;  // NAME 2 builder
 	FAIL_IF(!aux_data) return;
 
-	DeltaReputationContainer *reputation;  // NAME 2 builder
+	const DeltaReputationContainer *reputation;  // NAME 2 builder
 	if (arg) {
-		reputation = Unknown_Find_Set_Field<DeltaReputationContainer>((DeltaContainer *)aux_data, "Reputation");
+		reputation = Find_Valid<DeltaReputationContainer>((AuxDataClass *)aux_data, "Reputation");
 	} else {
-		reputation = Unknown_Find_Changed_Field_By_Name<DeltaReputationContainer>((DeltaContainer *)aux_data, "Reputation");
+		reputation = Find_Changed<DeltaReputationContainer>((AuxDataClass *)aux_data, "Reputation");
 	}
 	if (!reputation) return;
 

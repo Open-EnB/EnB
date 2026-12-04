@@ -3113,10 +3113,10 @@ void StarbaseInterface::Unknown_641C00()
 bool StarbaseInterface::Unknown_641EB0(UIStarbaseUnknownCCClass *savatar)
 {
 	if (savatar && Client->As_Space_Client()->Is_In_Group()) {
-		DeltaContainer *aux_data = (DeltaContainer *)Client->As_Space_Client()->AuxData;	// NAME 1 neutral: restates the type
+		AuxDataClass *aux_data = (AuxDataClass *)Client->As_Space_Client()->AuxData;	// NAME 1 neutral: restates the type
 		if (aux_data) {
 
-			DeltaGroupContainer *group = (DeltaGroupContainer *)Unknown_Find_Set_Field<DeltaContainer>(aux_data, "GroupInfo");	// NAME 2 builder: the set GroupInfo field
+			const DeltaGroupContainer *group = Find_Valid<DeltaGroupContainer>(aux_data, "GroupInfo");	// NAME 2 builder: the set GroupInfo field
 			if (group) {
 				for (int i = 0; i < 5; i++) {
 					if (savatar->Unknown00 == ((DeltaGroupMember *)group->Members.Children[i])->GameID.Value) {

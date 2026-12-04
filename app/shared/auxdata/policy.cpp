@@ -219,7 +219,7 @@ PolicyRuleClass **CompiledPolicyClass::Compile_Rules(const std::vector<PolicyRul
 	for (int i = 0; i < count; i++) {
 		result[i] = 0;
 	}
-	LookupClass *lookup = c->Get_Lookup();
+	DeltaLookup *lookup = c->Get_Lookup();	// NAME 2 builder
 	for (int id = count - 1; id >= 0; id--) {
 		DeltaItem *delta = lookup->Get_Delta(id);  // NAME 2 builder [delta]
 		result[id] = Merge_Rules(result[id], Find_Rule(rules, delta->FullName));

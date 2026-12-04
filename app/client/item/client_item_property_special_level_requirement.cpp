@@ -4,7 +4,7 @@
 #include "..\aux_skill.h"
 #include "..\..\shared\auxdata\auxdata.h"
 #include "..\..\shared\auth_product.h"
-// (the set-field find by an AuxDataName: auxdata.h's Unknown_Find_Set_Field; BD3, was this file's copy Unknown_Find_Valid)
+// (the set-field find by an AuxDataName: auxdata.h's Find_Valid; BD3, was this file's copy Unknown_Find_Valid)
 
 
 
@@ -91,18 +91,18 @@ std::vector<ClientItemPropertySpecialLineStruct> ClientItemPropertySpecialLevelR
 // 0x531080 (the dead aux_data->Children.size() in the failure branch spends the inline budget: the Cast 0x531590 called out of line, as the client's; D272)
 bool ClientItemPropertySpecialLevelRequirementClass::Is_Usable()
 {
-	DeltaContainer *aux_data = (DeltaContainer *)SpaceClient->AuxData;
+	AuxDataClass *aux_data = (AuxDataClass *)SpaceClient->AuxData;	// NAME 2 builder
 	FAIL_IF(!aux_data) return(false);
 
 	if (Kind == KIND_TOTAL) {
 
-		DeltaRPGContainer *rpg_aux_data = Unknown_Find_Set_Field<DeltaRPGContainer>(aux_data, "RPGInfo");	// NAME 2 builder
+		const DeltaRPGContainer *rpg_aux_data = Find_Valid<DeltaRPGContainer>(aux_data, "RPGInfo");	// NAME 2 builder
 
 		FAIL_IF(!rpg_aux_data) return(false);
 	} else {
 		std::string field = std::string("RPGInfo.") + Kind_Name(Kind) + "Level";
 		AuxDataName name(field.c_str());
-		DeltaTemplate<int> *level_aux_data = Unknown_Find_Set_Field<DeltaTemplate<int> >(aux_data, name);	// NAME 2 builder
+		const DeltaTemplate<int> *level_aux_data = Find_Valid<DeltaTemplate<int> >(aux_data, name);	// NAME 2 builder
 
 
 
@@ -125,6 +125,6 @@ bool ClientItemPropertySpecialLevelRequirementClass::Is_Usable()
 **	0x530820 (static, called directly; G_ASSERT(0) at line 43 for another kind), the constructor 0x530A00, the
 **	destructors 0x530A80 / 0x530A50, the table's slots 0x530AA0 (Get_Lines) and 0x531080 (Is_Usable: FAIL_IFs at
 **	lines 95, 101 and 113; for the total level only RPGInfo is looked for), and what the compiler emits for them:
-**	Create_NEW<ClientItemPropertySpecialLevelRequirementClass> 0x531430, auxdata.h's Unknown_Find_Field 0x5314D0 and
-**	UnknownRTTIClass<DeltaTemplate<int> >::Cast 0x531590 out of line. NAME 1 [Kind_Name]: what it returns.
+**	Create_NEW<ClientItemPropertySpecialLevelRequirementClass> 0x531430, auxdata.h's Find 0x5314D0 and
+**	safe_cast<DeltaTemplate<int> > 0x531590 out of line. NAME 1 [Kind_Name]: what it returns.
 */

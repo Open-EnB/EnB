@@ -33,7 +33,7 @@ class InvDataPeekClass  // NAME 3 agree qwen+sonnet: (2 d24) / by convention (D2
 public:
 	InvDataPeekClass(ClientClass *client, const char *name, bool mounts);	// 0x689A80  // NAME 3 agree qwen+sonnet [client 2 builder, name 2 builder, mounts 2 builder]: what it does with them
 	~InvDataPeekClass();														// 0x689AD0
-	void Attach(DeltaContainer *root);								// 0x689AF0  // NAME 2: describes what it does
+	void Attach(AuxDataClass *root);								// 0x689AF0  // NAME 2 builder [root 2]: describes what it does
 
 	bool Changed();															// 0x689C30  // NAME 2: what it returns
 	bool Slot_Changed(int slot);											// 0x689C60  // NAME 2: what it returns
@@ -57,7 +57,7 @@ public:
 	std::string Get_Builder_Name(int slot);								// 0x68A8C0  // NAME 2: the client's field name (0xB8FEB4)
 	ItemTemplateClass *Get_Item(int slot, bool flag);			// 0x68AAA0 (the item template, 0x8318B0's)  // NAME 2 builder [slot 2, flag 1]: what it returns; flag lets the Null Item (-1) through
 
-	InvSlotStruct *Get_Mount(int slot);								// 0x68AB80  // NAME 2: the field Inventory.Mounts
+	const InvSlotStruct *Get_Mount(int slot);								// 0x68AB80  // NAME 2 builder [slot 2]: the field Inventory.Mounts
 	int Get_Mount_Type(int slot);											// 0x68AC50  // NAME 3 agree qwen+sonnet; was Get_Mount_I00: neutral (D10), as InvSlotStruct's member
 	int Get_Mount_I08(int slot);											// 0x68AD80  // NAME 1: neutral (D10), as InvSlotStruct's member
 	int Get_Mount_I04(int slot);											// 0x68AE50  // NAME 1: neutral (D10), as InvSlotStruct's member
@@ -217,7 +217,7 @@ public:	// ui_mfd_extended_context_harvestable.cpp reads Count
 	AuxDataName Name;										// +0x04 the list's name  // NAME 2: describes what it does
 	DeltaContainer *List;							// +0x38 what Name finds under Attach's root  // NAME 2: describes what it does
 	bool HasMounts;										// +0x3C Attach looks up Inventory.Mounts  // NAME 3 agree qwen+sonnet: describes what it does
-	DeltaArray<InvSlotStruct> *Mounts;	// +0x40 'Inventory.Mounts'  // NAME 3 agree qwen+sonnet: the field's name
+	const DeltaArray<InvSlotStruct> *Mounts;	// +0x40 'Inventory.Mounts'  // NAME 3 agree qwen+sonnet: the field's name
 	unsigned int SlotCount;									// +0x44 List's children  // NAME 3 agree qwen+sonnet; was Count: describes what it does
 	int FieldIndex[14];										// +0x48 each field's position in a slot, -1 if it has none  // NAME 3 agree qwen+sonnet; was Fields: describes what it does
 	int Status;												// +0x80 2 after a failed read, else the field's ChangeState < 2  // NAME 2: describes what it does

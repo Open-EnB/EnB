@@ -917,8 +917,8 @@ void PlayerPositionalStateClass::Unknown_717400(FormationPositionalUpdatePacketC
 
 
 
-// 0x717430 (the found fields read through DeltaTemplate's inline Get_Value(); the acceleration counted by `if (speed && acceleration)` after the speed block: the client tests speed twice (lea edx / lea ebx / test edx at 0x7176CC) and rereads acceleration at the join 0x717746; the flag at +0x20 through its inline setter)
-void PlayerPositionalStateClass::Unknown_717430(Vector2 *zband, DeltaContainer *aux_data, int time, float *turn, float *tilt, int *move_direction, bool fixed_speed)
+// 0x717430 (the found fields read through DeltaTemplate's inline Get_Value(); the acceleration counted by `if (speed && acceleration)` after the speed block: the client tests speed twice (lea edx / lea ebx / test edx at 0x7176CC) and rereads acceleration at the join 0x717746; the flag at +0x20 stored direct: with its inline setter the function is one inline unit too heavy under Find(AuxDataClass *), whose root converts for Get_Lookup(), and inlines one safe_cast where the client has two)
+void PlayerPositionalStateClass::Unknown_717430(Vector2 *zband, AuxDataClass *aux_data, int time, float *turn, float *tilt, int *move_direction, bool fixed_speed)
 {
 	int count = 0;
 	float turn_rate_value = 0.0f;
@@ -931,7 +931,7 @@ void PlayerPositionalStateClass::Unknown_717430(Vector2 *zband, DeltaContainer *
 	float *acceleration = 0;
 	if (turn) {
 
-		DeltaTemplate<float> *t = Unknown_Find_Set_Field<DeltaTemplate<float> >(aux_data, "MaxTurnRate");  // NAME 1 neutral: the field the aux lookup found (named by its type)
+		const DeltaTemplate<float> *t = Find_Valid<DeltaTemplate<float> >(aux_data, "MaxTurnRate");  // NAME 1 neutral: the field the aux lookup found (named by its type)
 		if (t) {
 			turn_rate_value = -(t->Get_Value() * *turn); turn_rate_value *= 0.001f;
 			turn_rate = &turn_rate_value;
@@ -940,7 +940,7 @@ void PlayerPositionalStateClass::Unknown_717430(Vector2 *zband, DeltaContainer *
 	}
 	if (tilt) {
 
-		DeltaTemplate<float> *t = Unknown_Find_Set_Field<DeltaTemplate<float> >(aux_data, "MaxTiltRate");  // NAME 1 neutral: the field the aux lookup found (named by its type)
+		const DeltaTemplate<float> *t = Find_Valid<DeltaTemplate<float> >(aux_data, "MaxTiltRate");  // NAME 1 neutral: the field the aux lookup found (named by its type)
 		if (t) {
 			tilt_rate_value = -(t->Get_Value() * *tilt); tilt_rate_value *= 0.001f;
 			tilt_rate = &tilt_rate_value;
@@ -954,7 +954,7 @@ void PlayerPositionalStateClass::Unknown_717430(Vector2 *zband, DeltaContainer *
 				speed_value = 10.0f; speed = &speed_value;
 			} else {
 
-				DeltaTemplate<float> *t = Unknown_Find_Set_Field<DeltaTemplate<float> >(aux_data, "MaxSpeed");  // NAME 1 neutral: the field the aux lookup found (named by its type)
+				const DeltaTemplate<float> *t = Find_Valid<DeltaTemplate<float> >(aux_data, "MaxSpeed");  // NAME 1 neutral: the field the aux lookup found (named by its type)
 				if (t) {
 					speed_value = t->Get_Value() * 0.001f; speed = &speed_value;
 				} else {
@@ -966,7 +966,7 @@ void PlayerPositionalStateClass::Unknown_717430(Vector2 *zband, DeltaContainer *
 				speed_value = -10.0f; speed = &speed_value;
 			} else {
 
-				DeltaTemplate<float> *t = Unknown_Find_Set_Field<DeltaTemplate<float> >(aux_data, "MinSpeed");  // NAME 1 neutral: the field the aux lookup found (named by its type)
+				const DeltaTemplate<float> *t = Find_Valid<DeltaTemplate<float> >(aux_data, "MinSpeed");  // NAME 1 neutral: the field the aux lookup found (named by its type)
 				if (t) {
 					speed_value = t->Get_Value() * 0.001f; speed = &speed_value;
 				} else {
@@ -980,7 +980,7 @@ void PlayerPositionalStateClass::Unknown_717430(Vector2 *zband, DeltaContainer *
 		if (speed) {
 			
 
-			DeltaTemplate<float> *t = Unknown_Find_Set_Field<DeltaTemplate<float> >(aux_data, "Acceleration");  // NAME 1 neutral: the field the aux lookup found (named by its type)
+			const DeltaTemplate<float> *t = Find_Valid<DeltaTemplate<float> >(aux_data, "Acceleration");  // NAME 1 neutral: the field the aux lookup found (named by its type)
 			if (t) {
 				acceleration_value = t->Get_Value() * 0.000001f;
 				acceleration = &acceleration_value;
@@ -1005,21 +1005,21 @@ void PlayerPositionalStateClass::Unknown_717430(Vector2 *zband, DeltaContainer *
 	} else {
 		Extrap->Set_Motion(time, speed, acceleration, turn_rate, tilt_rate);
 	}
-	Set_Input_Pending(true);
+	InputPending = true;
 	MovementID += count;
 }
 
 // 0x7179A0 (the found fields read through Get_Value(); the one inline call after the lookups that puts the AutoLevel find's Cast 0x584FF0 out of line, as the client's, is the flag's setter at the function's last store: exactly one, measured; a second one, or none, loses it)
-void PlayerPositionalStateClass::Unknown_7179A0(Vector2 *zband, DeltaContainer *aux_data, int time, bool level, bool auto_level)
+void PlayerPositionalStateClass::Unknown_7179A0(Vector2 *zband, AuxDataClass *aux_data, int time, bool level, bool auto_level)
 {
 	float zero = 0.0f;
 	float tilt_rate = 0.0f;
 	if (auto_level) {
 
-		DeltaTemplate<bool> *t = Unknown_Find_Set_Field<DeltaTemplate<bool> >(aux_data, "AutoLevel");  // NAME 1 neutral: the field the aux lookup found (named by its type)
+		const DeltaTemplate<bool> *t = Find_Valid<DeltaTemplate<bool> >(aux_data, "AutoLevel");  // NAME 1 neutral: the field the aux lookup found (named by its type)
 		if (t && t->Get_Value()) {
 
-			DeltaTemplate<float> *r = Unknown_Find_Set_Field<DeltaTemplate<float> >(aux_data, "MaxTiltRate");  // NAME 1 neutral: the rate field the aux lookup found
+			const DeltaTemplate<float> *r = Find_Valid<DeltaTemplate<float> >(aux_data, "MaxTiltRate");  // NAME 1 neutral: the rate field the aux lookup found
 			if (r) {
 				tilt_rate = r->Get_Value() * 0.001f;
 			}

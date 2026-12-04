@@ -548,8 +548,8 @@ static inline DurationClass Scan_Clock(ClientClass *client) { return(DurationCla
 #include "..\shared\ro_funcs.h"	// Unknown_496AE0, Unknown_496730 (ro_funcs.cpp)
 
 
-template DeltaTemplate<DurationClass> *Unknown_Find_Field<DeltaTemplate<DurationClass> >(DeltaContainer *root, const AuxDataName &name);	// (instantiated here, under auto_inline(off): the client calls it out of line, 0x610290)
-template DeltaString *Unknown_Find_Field<DeltaString>(DeltaContainer *root, const AuxDataName &name);	// (instantiated here, under auto_inline(off): the client calls it out of line, 0x514BD0)
+template DeltaTemplate<DurationClass> *Find<DeltaTemplate<DurationClass> >(DeltaContainer *root, const AuxDataName &name);	// (instantiated here, under auto_inline(off): the client calls it out of line, 0x610290)
+template DeltaString *Find<DeltaString>(DeltaContainer *root, const AuxDataName &name);	// (instantiated here, under auto_inline(off): the client calls it out of line, 0x514BD0)
 // The interrupt display: the 'tsi08c' model on the scanner's 'BONE_INTER' bone, its progress display (+0x2C) and
 // the ability's name on 'MFD_INTERRUPT'; the faction line hidden meanwhile
 // Exact (W3e 2026-11-29): the clock through Scan_Clock (its return slot gives the client's mov eax, esp before the +0x10BC load), the
@@ -586,7 +586,7 @@ void ScannerInterface::Unknown_60E6A0(ClientObjectClass *object)
 		if (!target || !target->AuxData) return;
 		InterruptInfo->ProgressDisplay->Unknown_59E600();
 		{ ClientClass *client = Client; InterruptInfo->ProgressDisplay->Set_Start_Time(Scan_Clock(client)); }	// NAME 2 builder: the client
-		DeltaTemplate<DurationClass> *time = Unknown_Find_Set_Field<DeltaTemplate<DurationClass> >((DeltaContainer *)target->AuxData, "InterruptibleActivationTime");  // NAME 2 builder
+		const DeltaTemplate<DurationClass> *time = Find_Valid<DeltaTemplate<DurationClass> >((AuxDataClass *)target->AuxData, "InterruptibleActivationTime");  // NAME 2 builder
 		if (time) {
 			InterruptInfo->ProgressDisplay->Set_Activation_Time(time->Get_Value());
 		}
@@ -610,7 +610,7 @@ void ScannerInterface::Unknown_60E6A0(ClientObjectClass *object)
 
 
 		G_ASSERT(robj);
-		DeltaString *name = Unknown_Find_Set_Field<DeltaString>((DeltaContainer *)object->AuxData, "InterruptibleAbilityName");  // NAME 2 builder: the set InterruptibleAbilityName field
+		const DeltaString *name = Find_Valid<DeltaString>((AuxDataClass *)object->AuxData, "InterruptibleAbilityName");  // NAME 2 builder: the set InterruptibleAbilityName field
 		if (name) {
 			InterruptInfo->AbilityName = name->Get();
 		} else {
@@ -753,7 +753,7 @@ void ScannerInterface::Unknown_60F1A0(bool arg)
 	ClientObjectClass *object = Object;
 	if (!object || !object->AuxData) return;
 	bool expired = false;
-	DeltaTemplate<InterruptStateType> *state = Unknown_Find_Set_Field<DeltaTemplate<InterruptStateType> >((DeltaContainer *)object->AuxData, "InterruptState");  // NAME 2 builder
+	const DeltaTemplate<InterruptStateType> *state = Find_Valid<DeltaTemplate<InterruptStateType> >((AuxDataClass *)object->AuxData, "InterruptState");  // NAME 2 builder
 	if (state) {
 		switch (state->Value) {
 			case 0:
@@ -815,7 +815,7 @@ void ScannerInterface::Unknown_60F1A0(bool arg)
 			expired = true;
 		}
 		if (InterruptInfo->ProgressDisplay) {
-			DeltaTemplate<float> *progress = Unknown_Find_Set_Field<DeltaTemplate<float> >((DeltaContainer *)object->AuxData, "InterruptProgress");  // NAME 2 builder
+			const DeltaTemplate<float> *progress = Find_Valid<DeltaTemplate<float> >((AuxDataClass *)object->AuxData, "InterruptProgress");  // NAME 2 builder
 			InterruptInfo->ProgressDisplay->Unknown40 = progress ? progress->Value : 0.0f;
 			InterruptInfo->Update();
 
@@ -825,7 +825,7 @@ void ScannerInterface::Unknown_60F1A0(bool arg)
 		}
 	}
 
-	DeltaString *faction = Unknown_Find_Set_Field<DeltaString>((DeltaContainer *)object->AuxData, "FactionIdentifier");
+	const DeltaString *faction = Find_Valid<DeltaString>((AuxDataClass *)object->AuxData, "FactionIdentifier");	// NAME 2 builder
 	if (faction) {
 
 
@@ -837,9 +837,9 @@ void ScannerInterface::Unknown_60F1A0(bool arg)
 		PlayerAuxDataClass *aux_data = sclient->AuxData;  // NAME 2 builder
 		FAIL_IF(!aux_data) return;
 
-		DeltaReputationContainer *reputation = (!arg && !expired) ?  // NAME 2 builder
-			Unknown_Find_Changed_Field_By_Name<DeltaReputationContainer>((DeltaContainer *)aux_data, "Reputation") :
-			Unknown_Find_Set_Field<DeltaReputationContainer>((DeltaContainer *)aux_data, "Reputation");
+		const DeltaReputationContainer *reputation = (!arg && !expired) ?  // NAME 2 builder
+			Find_Changed<DeltaReputationContainer>((AuxDataClass *)aux_data, "Reputation") :
+			Find_Valid<DeltaReputationContainer>((AuxDataClass *)aux_data, "Reputation");
 
 
 		if (reputation) {
@@ -866,9 +866,9 @@ void ScannerInterface::Unknown_60F1A0(bool arg)
 		}
 	}
 
-	DeltaTemplate<int> *tech = (!arg && !expired) ?  // NAME 2 builder
-		Unknown_Find_Changed_Field_By_Name<DeltaTemplate<int> >((DeltaContainer *)object->AuxData, "TechLevel") :
-		Unknown_Find_Set_Field<DeltaTemplate<int> >((DeltaContainer *)object->AuxData, "TechLevel");
+	const DeltaTemplate<int> *tech = (!arg && !expired) ?  // NAME 2 builder
+		Find_Changed<DeltaTemplate<int> >((AuxDataClass *)object->AuxData, "TechLevel") :
+		Find_Valid<DeltaTemplate<int> >((AuxDataClass *)object->AuxData, "TechLevel");
 
 
 	if (tech && tech->Value) {

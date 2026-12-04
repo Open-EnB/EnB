@@ -5,13 +5,13 @@
 
 // (the client's file has no assert before line 67)
 
-// Fills a LookupClass from a tree (vtable 0xAEB318; a local of the constructor): every field in
+// Fills a DeltaLookup from a tree (vtable 0xAEB318; a local of the constructor): every field in
 // visiting order, so a field's index is its position in the walk, and each by its name below the
 // root (AuxDataName::Get_Rest of its FullName). The name is a guess (D10).
 class LookupBuilderClass : public DeltaVisitorClass  // NAME 2: describes what it does
 {
 public:
-	LookupBuilderClass(LookupClass *lookup, std::map<const char *, DeltaItem *> &map) :  // NAME 2 builder [lookup 2, map 2]
+	LookupBuilderClass(DeltaLookup *lookup, std::map<const char *, DeltaItem *> &map) :  // NAME 2 builder [lookup 2, map 2]
 		Lookup(lookup),
 		Map(&map)
 	{
@@ -19,11 +19,11 @@ public:
 	virtual void Visit(DeltaContainer *delta);		// 0x4AC560
 	virtual void Visit(DeltaItem *delta);					// 0x4AC3B0  // NAME 2 builder [delta 2]
 
-	LookupClass *Lookup;										// +0x04  // NAME 2: describes what it does
+	DeltaLookup *Lookup;										// +0x04  // NAME 2: describes what it does
 	std::map<const char *, DeltaItem *> *Map;			// +0x08  // NAME 2 [Map]: describes what it does
 };
 
-LookupClass::LookupClass(DeltaContainer *owner)
+DeltaLookup::DeltaLookup(DeltaContainer *owner)
 {
 	LookupBuilderClass builder(this, Unknown10);
 	owner->Accept(builder);
@@ -62,7 +62,7 @@ void LookupBuilderClass::Visit(DeltaContainer *delta)
 
 
 
-DeltaItem *LookupClass::Get_Delta(int index) const  // NAME 2 builder [index]
+DeltaItem *DeltaLookup::Get_Delta(int index) const  // NAME 2 builder [index]
 {
 	G_ASSERT(Is_Valid_Index(index));
 	if (!Is_Valid_Index(index)) {
@@ -73,7 +73,7 @@ DeltaItem *LookupClass::Get_Delta(int index) const  // NAME 2 builder [index]
 
 
 
-bool LookupClass::Is_Set(int index) const
+bool DeltaLookup::Is_Valid(int index) const
 {
 	G_ASSERT(Is_Valid_Index(index));
 	if (!Is_Valid_Index(index)) {
@@ -85,7 +85,7 @@ bool LookupClass::Is_Set(int index) const
 
 
 
-bool LookupClass::Is_Changed(int index) const
+bool DeltaLookup::Is_Changed(int index) const
 {
 	G_ASSERT(Is_Valid_Index(index));
 	if (!Is_Valid_Index(index)) {
@@ -99,14 +99,14 @@ bool LookupClass::Is_Changed(int index) const
 
 
 
-DeltaItem *LookupClass::Find(const AuxDataName &name)  // NAME 2 builder [name]
+DeltaItem *DeltaLookup::Find(const AuxDataName &name)  // NAME 2 builder [name]
 {
 	G_ASSERT(!name.Is_Wildcard());
 	std::map<const char *, DeltaItem *>::iterator i = Unknown10.find(name.Get_String());  // NAME 1 neutral [i]
 	if (i == Unknown10.end()) return 0;
 	return (*i).second;
 }
-bool LookupClass::Is_Set(const AuxDataName &name) const
+bool DeltaLookup::Is_Valid(const AuxDataName &name) const
 {
 	G_ASSERT(!name.Is_Wildcard());
 	const DeltaItem *d = Find_Entry(name.Get_String()); Unknown10.size();	// a dead size() (D272, notes)  // NAME 2 builder [d]
@@ -115,7 +115,7 @@ bool LookupClass::Is_Set(const AuxDataName &name) const
 	}
 	return d->Is_Valid();
 }
-bool LookupClass::Is_Changed(const AuxDataName &name) const
+bool DeltaLookup::Is_Changed(const AuxDataName &name) const
 {
 	G_ASSERT(!name.Is_Wildcard());
 	const DeltaItem *d = Find_Entry(name.Get_String()); Unknown10.size();	// a dead size() (D272, notes)  // NAME 2 builder [d]
@@ -130,7 +130,7 @@ bool LookupClass::Is_Changed(const AuxDataName &name) const
 /*
 **	Reconstruction notes
 **
-**	client.exe: LookupClass's index accessors 0x4AC850, 0x4AC8D0 and 0x4AC960, asserts on the
+**	client.exe: DeltaLookup's index accessors 0x4AC850, 0x4AC8D0 and 0x4AC960, asserts on the
 **	client's lines 67, 78 and 90 (D25). The constructor 0x4AC250 walks the tree with a local
 **	LookupBuilderClass (vtable 0xAEB318: Visit(leaf) 0x4AC3B0, Visit(compound) 0x4AC560, which
 **	adds the compound itself before its children: DeltaVisitorClass::Visit_Children 0x4B0860);

@@ -103,14 +103,14 @@ void UIPowerClass::Unknown_08(ClientObjectClass *object)
 void UIPowerClass::Unknown_10()
 {
 	if (!Object) return;
-	DeltaContainer *aux = (DeltaContainer *)Object->AuxData;
+	AuxDataClass *aux = (AuxDataClass *)Object->AuxData;	// NAME 2 builder
 	DurationClass time(Object->Client->CurrentTime);  // NAME 2 builder
 	if (EnergyGauge->Does_Exist()) {
-		DeltaInterpolator *percent = Unknown_Find_Set_Field<DeltaInterpolator>(aux, "EnergyPercent");	// NAME 2 builder
+		const DeltaInterpolator *percent = Find_Valid<DeltaInterpolator>(aux, "EnergyPercent");	// NAME 2 builder
 		float value = percent ? percent->Get_Value(time) : 0.0f;	// NAME 3 agree qwen+sonnet
 		EnergyGauge->Set_Value(value);
 		if (EnergyGauge->Is_Unknown2C_08()) {
-			DeltaTemplate<float> *field = Unknown_Find_Set_Field<DeltaTemplate<float> >(aux, "MaxEnergyPower");	// NAME 2 builder
+			const DeltaTemplate<float> *field = Find_Valid<DeltaTemplate<float> >(aux, "MaxEnergyPower");	// NAME 2 builder
 			float max = field ? field->Get_Value() : 0.0;	// NAME 2 builder: the maximum the percent scales
 			float cur = max * value;
 			cur = WWMath::Clamp(cur, 0.0f, max);
@@ -118,11 +118,11 @@ void UIPowerClass::Unknown_10()
 		}
 	}
 	if (ShieldGauge->Does_Exist()) {
-		DeltaInterpolator *percent = Unknown_Find_Set_Field<DeltaInterpolator>(aux, "ShieldPercent");	// NAME 2 builder
+		const DeltaInterpolator *percent = Find_Valid<DeltaInterpolator>(aux, "ShieldPercent");	// NAME 2 builder
 		float value = percent ? percent->Get_Value(time) : 0.0f;	// NAME 3 agree qwen+sonnet
 		ShieldGauge->Set_Value(value);
 		if (ShieldGauge->Is_Unknown2C_08()) {
-			DeltaTemplate<float> *field = Unknown_Find_Set_Field<DeltaTemplate<float> >(aux, "MaxShieldPower");	// NAME 2 builder
+			const DeltaTemplate<float> *field = Find_Valid<DeltaTemplate<float> >(aux, "MaxShieldPower");	// NAME 2 builder
 			float max; if (field && (max = field->Get_Value()) > 0.0f) {	// NAME 2 builder: the maximum the percent scales
 
 				float cur = max * value;
@@ -134,8 +134,8 @@ void UIPowerClass::Unknown_10()
 		}
 	}
 	if (HullGauge->Does_Exist()) {
-		DeltaTemplate<float> *max_field = Unknown_Find_Set_Field<DeltaTemplate<float> >(aux, "MaxHullPoints");	// NAME 2 builder
-		DeltaTemplate<float> *field = Unknown_Find_Set_Field<DeltaTemplate<float> >(aux, "HullPoints");	// NAME 2 builder
+		const DeltaTemplate<float> *max_field = Find_Valid<DeltaTemplate<float> >(aux, "MaxHullPoints");	// NAME 2 builder
+		const DeltaTemplate<float> *field = Find_Valid<DeltaTemplate<float> >(aux, "HullPoints");	// NAME 2 builder
 		float max = max_field ? max_field->Get_Value() : 0.0f;	// NAME 2 builder: the hull's maximum
 		float cur = field ? field->Get_Value() : 0.0f;	// NAME 2 builder: the hull's current points
 		if (max < 1.0f) {

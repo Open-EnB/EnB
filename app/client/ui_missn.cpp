@@ -179,7 +179,7 @@ void MissionInterface::Unknown_54()
 }
 
 // auxdata.h's find through a wrapper whose three dead size() reads (no code) spend the inline budget: 0x5C4C90 then calls the find out of line (0x5AA9D0), as the client does
-template<class C> inline C *Find_Field_Outlined(DeltaContainer *root, const AuxDataName &name) { root->Children.size(); root->Children.size(); root->Children.size(); return(Unknown_Find_Field<C>(root, name)); }	// NAME 3 agree qwen+sonnet [root 2, name 2]; was Unknown_Find_Field_Outlined: neutral (D10)	// device (D302): dead-read x3, holds 0x5C4C90 0x5AA9D0 (with Is_Active() at the talk-tree test; 0-2 lose both, D1)
+template<class C> inline const C *Find_Field_Outlined(AuxDataClass *root, const AuxDataName &name) { root->Children.size(); root->Children.size(); root->Children.size(); return(Find<C>(root, name)); }	// NAME 3 agree qwen+sonnet [root 2, name 2]; was Unknown_Find_Field_Outlined: neutral (D10)	// device (D302): dead-read x3, holds 0x5C4C90 0x5AA9D0 (with Is_Active() at the talk-tree test; 0-2 lose both, D1)
 
 
 
@@ -217,7 +217,7 @@ void MissionInterface::Unknown_60()
 	FAIL_IF(!ad_player) return;
 
 	AuxDataName name("Missions");
-	DeltaItemArrayClass<DeltaMission> *missions = Find_Field_Outlined<DeltaItemArrayClass<DeltaMission> >((DeltaContainer *)ad_player, name);	// NAME 3 agree qwen+sonnet
+	const DeltaItemArrayClass<DeltaMission> *missions = Find_Field_Outlined<DeltaItemArrayClass<DeltaMission> >((AuxDataClass *)ad_player, name);	// NAME 3 agree qwen+sonnet
 	if (missions && missions->Is_Changed()) {
 		Unknown_5C5330(false);
 	} else {
@@ -315,7 +315,7 @@ void MissionInterface::Unknown_5C4FC0(std::vector<DeltaMission *> &missions)
 	PlayerAuxDataClass *ad_player = sclient->AuxData;  // NAME 2 builder
 	FAIL_IF(!ad_player) return;
 
-	DeltaItemArrayClass<DeltaMission> *ad_missions = Unknown_Find_Set_Field<DeltaItemArrayClass<DeltaMission> >((DeltaContainer *)ad_player, "Missions");
+	const DeltaItemArrayClass<DeltaMission> *ad_missions = Find_Valid<DeltaItemArrayClass<DeltaMission> >((AuxDataClass *)ad_player, "Missions");	// NAME 2 builder
 	FAIL_IF(!ad_missions) return;
 
 	missions.reserve(12);

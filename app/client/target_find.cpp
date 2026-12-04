@@ -180,7 +180,7 @@ ClientObjectClass *TargetFindClass::Select_Group_Member(unsigned idx)
 
 	FAIL_IF(idx >= MAX_VISIBLE_GROUP_MEMBERS) return(NULL);
 
-	DeltaGroupContainer *group = (DeltaGroupContainer *)Unknown_Find_Set_Field<DeltaContainer>((DeltaContainer *)Client->AuxData, "GroupInfo");	// NAME 2 builder: the set GroupInfo field
+	const DeltaGroupContainer *group = Find_Valid<DeltaGroupContainer>((AuxDataClass *)Client->AuxData, "GroupInfo");	// NAME 2 builder: the set GroupInfo field
 	if (group) {
 		int id = ((DeltaGroupMember *)group->Members.Children[idx])->GameID.Value;
 		if (id) {

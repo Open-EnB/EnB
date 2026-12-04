@@ -175,7 +175,7 @@ void UIRefineryClass::Activate()
 		Unknown_5EDCC0();
 		ClientObjectClass *target = Client->As_Space_Client()->Unknown_74BF80();
 		if (target) {
-			TargetAuxData = (DeltaContainer *)target->AuxData;
+			TargetAuxData = (AuxDataClass *)target->AuxData;
 		}
 		Request_Refresh();
 		Update_Buttons();
@@ -230,7 +230,7 @@ void UIRefineryClass::Deactivate()
 
 // (ui_manu.cpp's aux data classes, as this file reads them: each per-class global is its aux data type's)
 
-// (the set-field find: auxdata.h's Unknown_Find_Set_Field; BD1, was this file's copy Unknown_Find_Valid)
+// (the set-field find: auxdata.h's Find_Valid; BD1, was this file's copy Unknown_Find_Valid)
 
 
 
@@ -249,7 +249,7 @@ void UIRefineryClass::Unknown_60()
 	} else if (Unknown0AF0 != 0) {
 		if (Unknown0AF0 == 1) {
 
-			UIManuComponentsClass *components = Unknown_Find_Changed_Field_By_Name<UIManuComponentsClass>(TargetAuxData, "ManufactureComponents");	// NAME 2 builder
+			const UIManuComponentsClass *components = Find_Changed<UIManuComponentsClass>(TargetAuxData, "ManufactureComponents");	// NAME 2 builder
 			if (components) {
 				Unknown0AF0 = 0;
 				Update_Buttons();
@@ -261,7 +261,7 @@ void UIRefineryClass::Unknown_60()
 		}
 		if (Unknown0AF0 == 3) {
 
-			DeltaTemplate<UnknownB01394Enum> *validity = Unknown_Find_Set_Field<DeltaTemplate<UnknownB01394Enum> >(TargetAuxData, "Validity");	// NAME 2 builder
+			const DeltaTemplate<UnknownB01394Enum> *validity = Find_Valid<DeltaTemplate<UnknownB01394Enum> >(TargetAuxData, "Validity");	// NAME 2 builder
 			int value = validity->Get_Value();	// NAME 2 builder
 			if (Is_Validity_Attempt((UnknownB01394Enum)value)) {
 				Unknown0AF0 = 0;
@@ -438,9 +438,9 @@ void UIRefineryClass::Update_Buttons()
 	RefCountPtr<FontSys> go;
 	go = Create_Peek(TheFontManager->Get_Style(Unknown_B85C48[1], InterfaceMesh->Peek_Mesh_Object()));
 	RefCountPtr<FontSys> stack = Create_Peek(TheFontManager->Get_Style(Unknown_B85C48[2], InterfaceMesh->Peek_Mesh_Object()));
-	DeltaTemplate<UnknownB01394Enum> *validity = Unknown_Find_Set_Field<DeltaTemplate<UnknownB01394Enum> >(TargetAuxData, "Validity");	// NAME 2 builder
+	const DeltaTemplate<UnknownB01394Enum> *validity = Find_Valid<DeltaTemplate<UnknownB01394Enum> >(TargetAuxData, "Validity");	// NAME 2 builder
 
-	UIManuTechLevelFilterClass *iterations = Unknown_Find_Set_Field<UIManuTechLevelFilterClass>(TargetAuxData, "AdditionalIterations");	// NAME 2 builder
+	const UIManuTechLevelFilterClass *iterations = Find_Valid<UIManuTechLevelFilterClass>(TargetAuxData, "AdditionalIterations");	// NAME 2 builder
 
 	bool can_go;
 	bool can_stack;
@@ -530,7 +530,7 @@ void UIRefineryClass::Unknown_5ED470()
 	int pick = SelectedRow;
 	if (pick >= 0) {
 
-		UIManuListClass *list = Unknown_Find_Set_Field<UIManuListClass>(TargetAuxData, "KnownFormula");	// NAME 2 builder: the target's KnownFormula list, when set
+		const UIManuListClass *list = Find_Valid<UIManuListClass>(TargetAuxData, "KnownFormula");	// NAME 2 builder: the target's KnownFormula list, when set
 		if (list) {
 			Send_Item_ID(((FormulaEntryClass *)list->Children[pick])->Unknown1A8);
 		}
@@ -582,7 +582,7 @@ void UIRefineryClass::Refine_Stack()
 }
 
 // @0x5EDA10
-void UIRefineryClass::Unknown_5EDA10(UIManuListClass *list)
+void UIRefineryClass::Unknown_5EDA10(const UIManuListClass *list)
 {
 	int i = 0;
 	int pick = -1;
@@ -618,13 +618,13 @@ void UIRefineryClass::Unknown_5EDA10(UIManuListClass *list)
 void UIRefineryClass::Unknown_5EDCC0()
 {
 	MoneyType credits;	// NAME 2 builder
-	DeltaContainer *aux = (DeltaContainer *)Client->As_Space_Client()->AuxData; DeltaTemplate<MoneyType> *money = Unknown_Find_Set_Field<DeltaTemplate<MoneyType> >(aux, "Money");	// NAME 2 builder [aux, money]
+	AuxDataClass *aux = (AuxDataClass *)Client->As_Space_Client()->AuxData; const DeltaTemplate<MoneyType> *money = Find_Valid<DeltaTemplate<MoneyType> >(aux, "Money");	// NAME 2 builder [aux, money]
 	if (money) {
 		credits = money->Get_Value();
 	}
 	int index; Set_Text(index = 0, true, credits.Amount_As_Text(false).c_str()); // NAME 1 [index]: neutral (D10)
 	MoneyType cost;	// NAME 2 builder
-	DeltaTemplate<MoneyType> *negotiated = Unknown_Find_Set_Field<DeltaTemplate<MoneyType> >(TargetAuxData, "NegotiatedCost");	// NAME 2 builder
+	const DeltaTemplate<MoneyType> *negotiated = Find_Valid<DeltaTemplate<MoneyType> >(TargetAuxData, "NegotiatedCost");	// NAME 2 builder
 	if (negotiated) {
 		cost = negotiated->Get_Value();
 	}
@@ -632,12 +632,12 @@ void UIRefineryClass::Unknown_5EDCC0()
 }
 
 static std::string Unknown_5EE7F0(int validity);
-static std::string Get_Target_Item_Name(DeltaContainer *auxdata, ClientClass *client);	// NAME 3 agree qwen+sonnet; was Unknown_5EE460
+static std::string Get_Target_Item_Name(AuxDataClass *auxdata, ClientClass *client);	// NAME 3 agree qwen+sonnet; was Unknown_5EE460
 
 
 void UIRefineryClass::Unknown_5EDFD0()
 {
-	DeltaTemplate<UnknownB01394Enum> *validity = Unknown_Find_Changed_Field_By_Name<DeltaTemplate<UnknownB01394Enum> >(TargetAuxData, "Validity");	// NAME 2 builder
+	const DeltaTemplate<UnknownB01394Enum> *validity = Find_Changed<DeltaTemplate<UnknownB01394Enum> >(TargetAuxData, "Validity");	// NAME 2 builder
 	if (validity) {
 		int value; std::string reason = Unknown_5EE7F0(value = validity->Get_Value());	// NAME 2 builder [value, reason]
 		if (reason.length()) {
@@ -652,18 +652,18 @@ void UIRefineryClass::Unknown_5EDFD0()
 	}
 
 	MoneyType credits;	// NAME 2 builder
-	DeltaContainer *aux = (DeltaContainer *)Client->As_Space_Client()->AuxData; DeltaTemplate<MoneyType> *money = Unknown_Find_Changed_Field_By_Name<DeltaTemplate<MoneyType> >(aux, "Money");	// NAME 2 builder [aux, money 2]
+	AuxDataClass *aux = (AuxDataClass *)Client->As_Space_Client()->AuxData; const DeltaTemplate<MoneyType> *money = Find_Changed<DeltaTemplate<MoneyType> >(aux, "Money");	// NAME 2 builder [aux, money 2]
 	if (money) {
 		credits = money->Get_Value();
 		Set_Text(0, true, credits.Amount_As_Text(false).c_str());
 	}
 	MoneyType cost;	// NAME 2 builder
-	DeltaTemplate<MoneyType> *negotiated = Unknown_Find_Changed_Field_By_Name<DeltaTemplate<MoneyType> >(TargetAuxData, "NegotiatedCost");	// NAME 2 builder
+	const DeltaTemplate<MoneyType> *negotiated = Find_Changed<DeltaTemplate<MoneyType> >(TargetAuxData, "NegotiatedCost");	// NAME 2 builder
 	if (negotiated) {
 		cost = negotiated->Get_Value();
 		Set_Text(3, true, cost.Amount_As_Text(false).c_str());
 	}
-	UIManuListClass *list = Unknown_Find_Changed_Field_By_Name<UIManuListClass>(TargetAuxData, "KnownFormula");	// NAME 2 builder
+	const UIManuListClass *list = Find_Changed<UIManuListClass>(TargetAuxData, "KnownFormula");	// NAME 2 builder
 	if (list) {
 		Unknown_5EDA10(list);
 		Unknown_5ECE20();
@@ -685,13 +685,13 @@ void UIRefineryClass::Unknown_5EDFD0()
 
 
 // 0x5EE460
-static std::string Get_Target_Item_Name(DeltaContainer *auxdata, ClientClass *client)	// NAME 3 agree qwen+sonnet [auxdata 2 builder, client 2 builder]; was Unknown_5EE460: neutral (D10) / the FAIL_IFs'
+static std::string Get_Target_Item_Name(AuxDataClass *auxdata, ClientClass *client)	// NAME 3 agree qwen+sonnet [auxdata 2 builder, client 2 builder]; was Unknown_5EE460: neutral (D10) / the FAIL_IFs'
 {
 	static std::string unknown_item("Unknown Item");	// NAME 3 agree qwen+sonnet
 	FAIL_IF(!auxdata) return(unknown_item);
 	FAIL_IF(!client) return(unknown_item);
 
-	UIManuComponentsClass *target_item_auxdata_set = Unknown_Find_Set_Field<UIManuComponentsClass>(auxdata, "ManufactureTarget");	// NAME 2 builder: the target's ManufactureTarget component set, when set
+	const UIManuComponentsClass *target_item_auxdata_set = Find_Valid<UIManuComponentsClass>(auxdata, "ManufactureTarget");	// NAME 2 builder: the target's ManufactureTarget component set, when set
 	FAIL_IF(!target_item_auxdata_set) return(unknown_item);
 
 

@@ -270,16 +270,16 @@ void UIMountClass::Build_Mount_Points()
 
 	FAIL_IF(!cobj) return;
 
-	DeltaContainer *auxdata = (DeltaContainer *)cobj->AuxData;
+	AuxDataClass *auxdata = (AuxDataClass *)cobj->AuxData;	// NAME 2 builder
 	FAIL_IF(!auxdata) return;
-	DeltaString *model_name = Unknown_Find_Set_Field<DeltaString>(auxdata, "Inventory.EquipMountModel");	// NAME 2 builder
+	const DeltaString *model_name = Find_Valid<DeltaString>(auxdata, "Inventory.EquipMountModel");	// NAME 2 builder
 
 	if (!model_name) return;
 	const char *model_file = model_name->Get();
-	DeltaArray<InvSlotStruct> *mounts = Unknown_Find_Set_Field<DeltaArray<InvSlotStruct> >(auxdata, "Inventory.Mounts");  // NAME 2 builder
+	const DeltaArray<InvSlotStruct> *mounts = Find_Valid<DeltaArray<InvSlotStruct> >(auxdata, "Inventory.Mounts");  // NAME 2 builder
 
 	if (!mounts) return;
-	DeltaItemArrayClass<DeltaString> *bone_names = Unknown_Find_Set_Field<DeltaItemArrayClass<DeltaString> >(auxdata, "Inventory.MountBoneNames");	// NAME 2 builder
+	const DeltaItemArrayClass<DeltaString> *bone_names = Find_Valid<DeltaItemArrayClass<DeltaString> >(auxdata, "Inventory.MountBoneNames");	// NAME 2 builder
 
 	if (!bone_names) return;
 
@@ -382,7 +382,7 @@ void UIMountClass::Build_Mount_Points()
 
 
 	for (int i = 0; i < count; i++) {
-		InvSlotStruct *mount = &mounts->Get_Value(i);
+		const InvSlotStruct *mount = &mounts->Get_Value(i);	// NAME 2 builder
 		if (!mount->I00) continue;
 		DeltaString *ds = (DeltaString *)bone_names->Children[i]; const char *bone_name = ds->Get();
 		if (!bone_name) continue;

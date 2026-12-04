@@ -102,8 +102,8 @@ void HullDamageDisplayClass::Update()
 	frame++;
 	if (Object) {
 		// (the root is read before the name is built, as the client: +0x88 first, then the AuxDataName call)
-		DeltaContainer *aux = (DeltaContainer *)Object->AuxData;
-		DeltaArray<float> *damage = Unknown_Find_Set_Field<DeltaArray<float> >(aux, "VisibleQuadrantDamagePercent");	// NAME 2 builder: the quadrants' damage
+		AuxDataClass *aux = (AuxDataClass *)Object->AuxData;	// NAME 2 builder
+		const DeltaArray<float> *damage = Find_Valid<DeltaArray<float> >(aux, "VisibleQuadrantDamagePercent");	// NAME 2 builder: the quadrants' damage
 		if (damage) {
 			for (int i = 0; i < 4; i++) {
 				float value = WWMath::Clamp(damage->Get_Value(i), 0.0f, 1.0f);
@@ -190,7 +190,7 @@ void UIHullDamageQuadrantClass::Set(float damage, bool immediate)
 **	client's line 111 in 0x59C190, G_ASSERT 'false' on line 161 in 0x59C430).
 **
 **	- The object: the constructor 0x59BF30 opens it (0x59BF20 is int3 padding after the previous object), the out-of-line
-**	  UnknownRTTIClass<DeltaArray<float> >::Cast 0x59C670 (rtti.h's COMDAT) and the guarded ctype initialiser
+**	  safe_cast<DeltaArray<float> > 0x59C670 (rtti.h's COMDAT) and the guarded ctype initialiser
 **	  0x59C640 close it; 0x59C6F0 (an InterfaceClass constructor's caller, tables 0xAF20B8..0xAF20D0) is the next object.
 **	- No client function calls the constructor, the destructor, Set_Object or the table 0xAF2028 (one slot, 0x59C190):
 **	  the class is compiled but unused in the retail client. The names are from what the code does (NAME 2).
@@ -201,7 +201,7 @@ void UIHullDamageQuadrantClass::Set(float damage, bool immediate)
 **	- The client calls Find_Mapper and Set from every site: Set's nested else-if and its current-offset local (its own
 **	  code unchanged) keep both out of line in their callers;
 **	  Init has no caller and is inlined into the constructor.
-**	- Update's 'VisibleQuadrantDamagePercent' lookup is auxdata.h's Unknown_Find_Set_Field in one statement. The client's Cast is
+**	- Update's 'VisibleQuadrantDamagePercent' lookup is auxdata.h's Find_Valid in one statement. The client's Cast is
 **	  out of line (0x59C670): its budget holds exactly one more inline call after the find than the bare lookup (measured:
 **	  1..6 extra reads exact, 0 and 8 not). That call is the quadrant's setter reached through an inline of the display
 **	  (Set_Quadrant_Damage; an inline one-argument Set of the quadrant gives the same bytes: which of the two the client has

@@ -73,7 +73,7 @@ void UIMountHullClass::Unknown_60()
 {
 	ClientObjectClass *ship = Client->Get_Ship();	// NAME 2 builder: holds Client->Get_Ship()
 	if (ship) {
-		DeltaContainer *auxdata = (DeltaContainer *)ship->AuxData;
+		AuxDataClass *auxdata = (AuxDataClass *)ship->AuxData;	// NAME 2 builder
 		if (auxdata->Get_Lookup()->Is_Changed("Inventory.Hull")) {
 			bool shown = Shown;
 			Deactivate();
@@ -164,7 +164,7 @@ void UIMountHullClass::Toggle()
 **	viewport in screen units (640 x 480) and a view plane of a quarter pi per unit; 'ship' (slot +0x70) takes the
 **	texture RObj2Texture renders of the ship's model (Proxy's Proxied, 256 x 256, turned a quarter turn about Z when
 **	Unknown402 is set), the ship's own model hidden meanwhile (ClientObjectClass 0x6FCB20). The client's Get_Ship
-**	(ClientClass slot +0x30) and its auxdata's Inventory.Hull (LookupClass 0x4ACB20) drive the rebuild.
+**	(ClientClass slot +0x30) and its auxdata's Inventory.Hull (DeltaLookup 0x4ACB20) drive the rebuild.
 **
 **	Forms that matter: the base gets layer.Camera read directly (no Peek_Camera call); 0x58B850 copies the bones'
 **	translations into Vector3 locals (only X, Y used: the frame is the client's 0x20); WWMATH_PI / 4.0 makes the

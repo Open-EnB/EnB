@@ -38,7 +38,7 @@ void SkillDataPeekClass::Attach(DeltaContainer *root)
 	Count = 0;
 	if (root && Name.Get_String()[0]) {
 		const AuxDataName &name = Name;
-		LookupClass *lookup = root->Get_Lookup();
+		DeltaLookup *lookup = root->Get_Lookup();	// NAME 2 builder
 		DeltaItem *d = lookup->Find(name);  // NAME 1 neutral [d]
 		if (d) {
 			List = d->As_Container();

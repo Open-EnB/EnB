@@ -174,7 +174,7 @@ void UpdateCollectorClass::Visit(DeltaItem *delta)  // NAME 2 builder [delta 2]
 
 bool RecordCodecClass::Decode(DeltaContainer *root, LinearBuffer &buf, const DurationClass &base)
 {
-	LookupClass *lookup = root->Get_Lookup();
+	DeltaLookup *lookup = root->Get_Lookup();	// NAME 2 builder
 	int updated = 0;
 	if (buf.Read(&updated, 4) != 4) {
 		return false;
@@ -742,7 +742,7 @@ void DeltaListClass::Add(DeltaItem * const &delta)  // NAME 2 builder [delta]
 **	client.exe 0x4A8FD0-0x4AA8C3. The decoders (milestones.md 2.3):
 **	* RecordCodecClass::Decode 0x4A8FD0 (vtable 0xAEB29C, the global 0xBE3AB4 made by 0x4A9190):
 **	  updated ids (each field's Unknown_10 reads its value), defaulted ids (Validate), cleared
-**	  ids (Invalidate), the ids resolved through the root's LookupClass.
+**	  ids (Invalidate), the ids resolved through the root's DeltaLookup.
 **	* TreeCodecClass 0x4A9350-0x4A9800 (vtables 0xAEB2AC and, for the DeltaVisitorClass base,
 **	  0xAEB2A0; 0x18 bytes, made by TreeCodecHolderClass 0x4A99E0 at start-up, 0x4A9970). Decode
 **	  sets Buffer/Base, clears Error and has the root Accept the codec; it returns Error (the record

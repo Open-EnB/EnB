@@ -220,10 +220,10 @@ void DeltaContainer::Invalidate()
 }
 
 
-LookupClass *DeltaContainer::Get_Lookup()
+DeltaLookup *DeltaContainer::Get_Lookup()
 {
 	if (Lookup == 0) {
-		Lookup = new LookupClass(this);
+		Lookup = new DeltaLookup(this);
 		G_ASSERT(Lookup);
 	}
 	return Lookup;

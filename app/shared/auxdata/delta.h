@@ -29,7 +29,7 @@ class DeltaItem;
 class DeltaInterfaceClass;
 class Vector3;
 class DeltaContainer;
-class LookupClass;
+class DeltaLookup;
 class KVEncoderClass;
 
 // Double dispatch (DeltaItem::Accept 0x4A4FE0 calls slot 0, DeltaContainer::Accept 0x4A5650
@@ -100,7 +100,7 @@ protected:
 	virtual void On_Invalidate(DeltaItem *delta);									// +0x44 0x4A4F80 (Invalidate: ChangeState = DELTA_UNSET)  // NAME 5 thunk probable [delta 2]; was Unknown_44: protected (MAE)
 public:
 	bool Is_Valid() const { return ChangeState != DELTA_UNSET; }		// a value is set (not DELTA_UNSET); inline everywhere: the client has no out-of-line copy  // NAME 5 assert: the client's !AuxData->Is_Valid() (client_lego_root.cpp, 0xB95268)
-	bool Is_Changed() const { return ChangeState > DELTA_APPLIED; }	// a new value not yet taken up (above DELTA_APPLIED); inline everywhere, no thunk to test  // NAME 2 builder: as LookupClass::Is_Changed and the slot Clear_Changed (thunk probable on DeltaItem's +0x20); Is_Dirty untestable
+	bool Is_Changed() const { return ChangeState > DELTA_APPLIED; }	// a new value not yet taken up (above DELTA_APPLIED); inline everywhere, no thunk to test  // NAME 2 builder: as DeltaLookup::Is_Changed and the slot Clear_Changed (thunk probable on DeltaItem's +0x20); Is_Dirty untestable
 
 	int Unknown04;					// +0x04 the class's global (see above)
 	AuxDataName Name;					// +0x08 the constructor's name  // NAME 2: describes what it does
@@ -134,7 +134,7 @@ public:
 	virtual void Initialize();															// +0x48 0x4A5170  // NAME 5: thunk order probable, binary.md 5.11
 
 	void Add(DeltaItem *child);														// 0x4A5670  // NAME 2 builder [child 2]: describes what it does
-	LookupClass *Get_Lookup();															// 0x4A5510  // NAME 3 agree qwen+sonnet: after the asserts' Lookup
+	DeltaLookup *Get_Lookup();															// 0x4A5510  // NAME 3 agree qwen+sonnet: after the asserts' Lookup
 	// 0x4A3FA0: one byte picks the decoder (0 the record form, else the tree form, encode.cpp).
 	// Defined in the root's object 0x4A3B40-0x4A4780 (auxdata.cpp, AuxDataClass's, derived
 	// from this one); which class the client declared it in isn't known
@@ -142,7 +142,7 @@ public:
 	unsigned int Get_Size() const { return Children.size(); }	// the client's FAIL_IF texts 0xB784AC, 0xB95290 (on item arrays)
 
 	std::vector<DeltaItem *> Children;		// +0x84  // NAME 3 agree qwen+sonnet: describes what it does
-	LookupClass *Lookup;							// +0x94 (assert name), made on first use
+	DeltaLookup *Lookup;							// +0x94 (assert name), made on first use  // NAME 5 assert: delta.cpp's `Lookup`
 	int Unknown98;								// +0x98 the number of indices Set_Parent gave the subtree
 };
 

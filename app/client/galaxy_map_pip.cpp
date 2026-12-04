@@ -163,7 +163,7 @@ void GalaxyMapPIPClass::Unknown_53F9E0()
 	}
 	PlayerAuxDataClass *aux = Client->As_Space_Client()->AuxData;	// NAME 2 builder: the space client's AuxData
 	if (aux) {
-		DeltaTemplate<int> *sector = Unknown_Find_Changed_Field_By_Name<DeltaTemplate<int> >((DeltaContainer *)aux, "SectorNum");  // NAME 2 builder
+		const DeltaTemplate<int> *sector = Find_Changed<DeltaTemplate<int> >((AuxDataClass *)aux, "SectorNum");  // NAME 2 builder
 		if (sector) {
 			Unknown_5404E0(false);
 		}
@@ -411,7 +411,7 @@ void GalaxyMapPIPClass::Unknown_5404E0(bool arg)
 	Get_Renderer()->Unknown_7A7070(false);
 	PlayerAuxDataClass *aux = Client->As_Space_Client()->AuxData;	// NAME 2 builder: the space client's AuxData
 	if (aux) {
-		DeltaTemplate<int> *sector = Unknown_Find_Set_Field<DeltaTemplate<int> >((DeltaContainer *)aux, "SectorNum");  // NAME 2 builder
+		const DeltaTemplate<int> *sector = Find_Valid<DeltaTemplate<int> >((AuxDataClass *)aux, "SectorNum");  // NAME 2 builder
 		if (sector) {
 			Get_Renderer()->Set_Home_Sector(sector->Get_Value());
 		}

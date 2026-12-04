@@ -203,9 +203,9 @@ bool Unknown_70B790(SpaceClientClass *client, ClientObjectClass *object, GutterC
 bool Unknown_70BAC0(SpaceClientClass *client, ClientObjectClass *object)	// NAME 1 [Unknown_70BAC0]: the object is a player in the client's group (GroupInfo.Members' game ids)
 {
 	if (object->Type == 1) {
-		DeltaContainer *aux_data = (DeltaContainer *)client->AuxData;	// NAME 5 assert: 0x70BAC0's FAIL_IF '!aux_data'
+		AuxDataClass *aux_data = (AuxDataClass *)client->AuxData;	// NAME 5 assert: 0x70BAC0's FAIL_IF '!aux_data'
 		FAIL_IF(!aux_data) return(false);
-		DeltaGroupContainer *group_data = Unknown_Find_Set_Field<DeltaGroupContainer>(aux_data, "GroupInfo");  // NAME 2 builder
+		const DeltaGroupContainer *group_data = Find_Valid<DeltaGroupContainer>(aux_data, "GroupInfo");  // NAME 2 builder
 
 		FAIL_IF(!group_data) return(false);
 		int count = group_data->Members.Children.size();

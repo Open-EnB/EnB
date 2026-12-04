@@ -905,7 +905,7 @@ bool AuxDataPacketClass::Process_Packet(void *instance)
 	}
 	ClientObjectClass *object = sclient->Find_Object(GameID);
 	if (object) {
-		((DeltaContainer *)object->AuxData)->Decode(LinearBuffer(Data, Size, 0x400, false), DurationClass(sclient->ServerTimeOffset));
+		((AuxDataClass *)object->AuxData)->Decode(LinearBuffer(Data, Size, 0x400, false), DurationClass(sclient->ServerTimeOffset));
 	}
 	return(true);
 }

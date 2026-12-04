@@ -92,23 +92,23 @@ void InvDataClass::Set_Filter(unsigned int mask, const std::hash_set<int> *ids)
 
 
 // 0x6889F0
-DeltaContainer *InvDataClass::Unknown_1C()
+AuxDataClass *InvDataClass::Unknown_1C()
 {
 	G_ASSERT(!Peek_Object());
-	DeltaContainer *root = NULL;
+	AuxDataClass *root = NULL;	// NAME 2 builder
 	ClientObjectClass *object = NULL;
 	switch (InvType) {
 		case 3:
 		case 19:
 		case 20:
-			root = (DeltaContainer *)Get_Client()->AuxData;
+			root = (AuxDataClass *)Get_Client()->AuxData;
 			break;
 		case 1:
 		case 2:
 			object = Get_Client()->Get_Ship();
 			break;
 		case 4:
-			root = (DeltaContainer *)Get_Client()->AuxData;
+			root = (AuxDataClass *)Get_Client()->AuxData;
 			break;
 		case 5:
 		case 6:
@@ -143,7 +143,7 @@ DeltaContainer *InvDataClass::Unknown_1C()
 			G_ASSERT(false);
 			return(NULL);
 	}
-	if (object != NULL && (root = (DeltaContainer *)object->AuxData) != NULL) {
+	if (object != NULL && (root = (AuxDataClass *)object->AuxData) != NULL) {
 		Unknown_08(object);
 	}
 	Items.Attach(root);
@@ -211,7 +211,7 @@ void InvDataClass::Clear_Data()
 {
 	ItemTypes = 0;
 	SlotUsed.clear();
-	DeltaContainer *root = Peek_Aux_Data();
+	AuxDataClass *root = Peek_Aux_Data();	// NAME 2 builder
 	Items.Attach(root);
 	Ammo.Attach(root);
 	SlotDataClass::Clear_Data();

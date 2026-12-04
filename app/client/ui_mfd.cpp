@@ -712,7 +712,7 @@ void MFDInterface::Set_Same_Dir(UIMFDValueStruct &value)
 	}
 }
 
-// 0x5BDED0 exact: both finds through auxdata.h's Unknown_Find_Set_Field (the names temporaries), the target's client through ClientObjectClass::Get_Client(): the ShieldPercent find out of line as the client's (0x5BF2B0), Set_SP_Max's Cast<float> out of line. The two tests of this function go through the value's inline Is_Set() (as the file's three other `Flags != 0` tests): those calls follow the last lookup and send the Cast out; Set_SP_Max reads ->Value (with Get_Value() beside the two calls its find goes out of line too, 0x546710). No setter: at this function's product store one gives `mov ecx, [eax+0xC]; or ecx, 8; fstp; mov [eax+0xC], ecx` where the client has `or dword ptr [eax+0xC], 8; fstp` (four bodies tried, F4 m2 / m4)
+// 0x5BDED0 exact: both finds through auxdata.h's Find_Valid (the names temporaries), the target's client through ClientObjectClass::Get_Client(): the ShieldPercent find out of line as the client's (0x5BF2B0), Set_SP_Max's Cast<float> out of line. The two tests of this function go through the value's inline Is_Set() (as the file's three other `Flags != 0` tests): those calls follow the last lookup and send the Cast out; Set_SP_Max reads ->Value (with Get_Value() beside the two calls its find goes out of line too, 0x546710). No setter: at this function's product store one gives `mov ecx, [eax+0xC]; or ecx, 8; fstp; mov [eax+0xC], ecx` where the client has `or dword ptr [eax+0xC], 8; fstp` (four bodies tried, F4 m2 / m4)
 void MFDInterface::Set_SP_Cur(UIMFDValueStruct &value)
 {
 	UIMFDValueStruct max = value;
@@ -884,10 +884,10 @@ void MFDInterface::Set_SP_Cur(UIMFDValueStruct &value)
 }
 void MFDInterface::Set_SP_Percent(UIMFDValueStruct &value, bool as_float)
 {
-	DeltaContainer *aux = (DeltaContainer *)value.Target->AuxData;
+	AuxDataClass *aux = (AuxDataClass *)value.Target->AuxData;	// NAME 2 builder
 	if (aux != NULL) {
 
-		DeltaInterpolator *percent = Unknown_Find_Set_Field<DeltaInterpolator>(aux, "ShieldPercent");	// NAME 2 builder: the ShieldPercent field
+		const DeltaInterpolator *percent = Find_Valid<DeltaInterpolator>(aux, "ShieldPercent");	// NAME 2 builder: the ShieldPercent field
 		if (percent != NULL) {
 			DurationClass time(value.Target->Get_Client()->CurrentTime);	// NAME 2 builder: the target's client time
 
@@ -904,9 +904,9 @@ void MFDInterface::Set_SP_Percent(UIMFDValueStruct &value, bool as_float)
 
 void MFDInterface::Set_SP_Max(UIMFDValueStruct &value)
 {
-	DeltaContainer *aux = (DeltaContainer *)value.Target->AuxData;
+	AuxDataClass *aux = (AuxDataClass *)value.Target->AuxData;	// NAME 2 builder
 	if (aux != NULL) {
-		DeltaTemplate<float> *max = Unknown_Find_Set_Field<DeltaTemplate<float> >(aux, "MaxShieldPower");	// NAME 2 [max 2]: what it holds
+		const DeltaTemplate<float> *max = Find_Valid<DeltaTemplate<float> >(aux, "MaxShieldPower");	// NAME 2 [max 2]: what it holds
 		if (max != NULL) {
 			value.Int = (int)max->Value;
 			value.Flags |= 4;

@@ -1227,18 +1227,18 @@ void SpaceClientClass::Process_AI()	// NAME 5 string: WWPROFILE "SClient::Proces
 	}
 }
 
-#include "..\shared\auxdata\auxdata.h"			// Unknown_Find_Field: 0x74BFB0 (l.4183), 0x744560
+#include "..\shared\auxdata\auxdata.h"			// Find: 0x74BFB0 (l.4183), 0x744560
 
 #include "aux_ship_player.h"			// (after auxdata.h: its Type_Name(int) for kv_pair.h, C2665 without)
 
-#include "..\packets\pkuitrigger.h"						// UiTriggerPacketClass (UI_TRIGGER 101): 0x744560 (defined here, after auxdata.h: Unknown_Find_Field)
-// 0x744560: the client calls UnknownRTTIClass<DeltaTemplate<int> >::Cast out of line in auxdata.h's Unknown_Find_Field, reached through its set find Unknown_Find_Set_Field: one to three inline calls after the find hold it there, and nothing in the bytes says which the client's is (the packet's constructor 0x8AB800 has this one caller; a by-reference Send_Packet does it too but loses seven functions as the tree's send form: attempts.py show 0x744560)
+#include "..\packets\pkuitrigger.h"						// UiTriggerPacketClass (UI_TRIGGER 101): 0x744560 (defined here, after auxdata.h: Find)
+// 0x744560: the client calls safe_cast<DeltaTemplate<int> > out of line in auxdata.h's Find, reached through its set find Find_Valid: one to three inline calls after the find hold it there, and nothing in the bytes says which the client's is (the packet's constructor 0x8AB800 has this one caller; a by-reference Send_Packet does it too but loses seven functions as the tree's send form: attempts.py show 0x744560)
 // 0x744560 (ui_cpit.cpp: 11 when the hulk is let in, 12 when it goes): a UI_TRIGGER packet with the avatar's id
 // when the player's ClientSendUITriggers field is set and positive
 void SpaceClientClass::Unknown_744560(int arg)	// NAME 1 neutral: a placeholder kept (sclient.h's; moved to the client's order only)
 {
 
-	DeltaTemplate<int> *t = Unknown_Find_Set_Field<DeltaTemplate<int> >(AuxData, "ClientSendUITriggers");	// NAME 1 neutral: the ClientSendUITriggers field (a filler name)
+	const DeltaTemplate<int> *t = Find_Valid<DeltaTemplate<int> >(AuxData, "ClientSendUITriggers");	// NAME 1 neutral: the ClientSendUITriggers field (a filler name)
 	if (t && t->Is_Valid() && t->Get_Value() > 0) {	// device (D302): dead-read (the doubled Is_Valid() test: the set find has made it), holds 0x744560 (without it Cast is inline: residue 7)
 		Send_Packet(&UITriggerPacketClass(Get_Avatar_ID(), arg));
 	}
@@ -2365,7 +2365,7 @@ void SpaceClientClass::Unknown_745AA0(float *turn, float *tilt, int *move_direct
 {
 	ClientObjectClass *avatar = Get_Avatar();	// NAME 2 builder
 	if (avatar && avatar->PositionalState->Get_Type() == 4) {
-		PlayerPositionalStateClass *state = (PlayerPositionalStateClass *)avatar->PositionalState; state->Unknown_717430(&ZBand, (DeltaContainer *)avatar->AuxData, CurrentTime, turn, tilt, move_direction, fixed_speed);	// NAME 2 builder [state]
+		PlayerPositionalStateClass *state = (PlayerPositionalStateClass *)avatar->PositionalState; state->Unknown_717430(&ZBand, (AuxDataClass *)avatar->AuxData, CurrentTime, turn, tilt, move_direction, fixed_speed);	// NAME 2 builder [state]
 	}
 }
 
@@ -2374,7 +2374,7 @@ void SpaceClientClass::Unknown_745B20(bool level, bool auto_level)	// NAME 1 neu
 {
 	ClientObjectClass *avatar = Get_Avatar();	// NAME 2 builder
 	if (avatar && avatar->PositionalState->Get_Type() == 4) {
-		PlayerPositionalStateClass *state = (PlayerPositionalStateClass *)avatar->PositionalState; state->Unknown_7179A0(&ZBand, (DeltaContainer *)avatar->AuxData, CurrentTime, level, auto_level);	// NAME 2 builder [state]
+		PlayerPositionalStateClass *state = (PlayerPositionalStateClass *)avatar->PositionalState; state->Unknown_7179A0(&ZBand, (AuxDataClass *)avatar->AuxData, CurrentTime, level, auto_level);	// NAME 2 builder [state]
 	}
 }
 
@@ -2403,7 +2403,7 @@ void SpaceClientClass::Unknown_745D50(float turn, float tilt)	// NAME 1 neutral:
 {
 	ClientObjectClass *avatar = Get_Avatar();	// NAME 2 builder
 	if (avatar && avatar->PositionalState->Get_Type() == 4) {
-		((PlayerPositionalStateClass *)avatar->PositionalState)->Unknown_717430(&ZBand, (DeltaContainer *)avatar->AuxData, CurrentTime, &turn, &tilt, NULL, false);
+		((PlayerPositionalStateClass *)avatar->PositionalState)->Unknown_717430(&ZBand, (AuxDataClass *)avatar->AuxData, CurrentTime, &turn, &tilt, NULL, false);
 	}
 }
 
@@ -2412,7 +2412,7 @@ void SpaceClientClass::Unknown_745DD0()	// NAME 1 neutral: a placeholder kept (s
 {
 	ClientObjectClass *avatar = Get_Avatar();	// NAME 2 builder
 	if (avatar && avatar->PositionalState->Get_Type() == 4) {
-		((PlayerPositionalStateClass *)avatar->PositionalState)->Unknown_7179A0(&ZBand, (DeltaContainer *)avatar->AuxData, CurrentTime, true, true);
+		((PlayerPositionalStateClass *)avatar->PositionalState)->Unknown_7179A0(&ZBand, (AuxDataClass *)avatar->AuxData, CurrentTime, true, true);
 	}
 }
 
@@ -4146,8 +4146,8 @@ ClientObjectClass *SpaceClientClass::Unknown_74BF80()	// NAME 1 neutral: a place
 
 #include "sbaseview.h"	// UIStarbaseClass, SBaseViewClass (0x74BFB0's Info, '/starbase reset', 0x74D950, the chat-event colour)
 #include "sbase_info.h"	// StarbaseInfoClass: the starbase view's Info (0x74BFB0)
-// (the set find: auxdata.h's Unknown_Find_Set_Field; was this file's Unknown_Find_Valid, the same code, under 0x74BFB0's level layer)
-// (the changed find: auxdata.h's Unknown_Find_Changed_Field_By_Name; was this file's Unknown_Find_Changed, the same code)
+// (the set find: auxdata.h's Find_Valid; was this file's Unknown_Find_Valid, the same code, under 0x74BFB0's level layer)
+// (the changed find: auxdata.h's Find_Changed; was this file's Unknown_Find_Changed, the same code)
 // 0x74BFB0: the music type written out in the body, the three levels through auxdata.h's set find with the literal and Get_Value() (the first find out of line, 0x514B60, as the client's), the avatar's description through the inline Get_Avatar_Description(): the one inline level that puts the table's two const_iterator conversions 0x409D4F out of line, as the client's (the lookup written in the body inlines them, res 67)
 // 0x74BFB0 (0x744690, after the listener: every frame): MusicManagerClass::Update's type, level, race and theme race, then the aux data's MusicID
 inline AvatarDescriptionClass *SpaceClientClass::Get_Avatar_Description()	// NAME 2 builder: what it returns (provisional)
@@ -4181,11 +4181,11 @@ void SpaceClientClass::Unknown_74BFB0()
 	if (!desc) return;
 	int race = desc->Race;
 	G_ASSERT(AuxData);
-	int level = Unknown_Find_Set_Field<DeltaTemplate<int> >((DeltaContainer *)AuxData, "RPGInfo.CombatLevel")->Get_Value();	// NAME 2 builder: the three levels summed
-	level += Unknown_Find_Set_Field<DeltaTemplate<int> >((DeltaContainer *)AuxData, "RPGInfo.TradeLevel")->Get_Value();
-	level += Unknown_Find_Set_Field<DeltaTemplate<int> >((DeltaContainer *)AuxData, "RPGInfo.ExploreLevel")->Get_Value();
+	int level = Find_Valid<DeltaTemplate<int> >((AuxDataClass *)AuxData, "RPGInfo.CombatLevel")->Get_Value();	// NAME 2 builder: the three levels summed
+	level += Find_Valid<DeltaTemplate<int> >((AuxDataClass *)AuxData, "RPGInfo.TradeLevel")->Get_Value();
+	level += Find_Valid<DeltaTemplate<int> >((AuxDataClass *)AuxData, "RPGInfo.ExploreLevel")->Get_Value();
 	MusicManager->Update(type, level, race, theme_race);
-	DeltaTemplate<int> *music = Unknown_Find_Changed_Field_By_Name<DeltaTemplate<int> >((DeltaContainer *)AuxData, "MusicID");	// NAME 2 builder
+	const DeltaTemplate<int> *music = Find_Changed<DeltaTemplate<int> >((AuxDataClass *)AuxData, "MusicID");	// NAME 2 builder
 	if (music) {
 		MusicManager->Play_Music(music->Get_Value());
 	}
@@ -4476,7 +4476,7 @@ void Unknown_74CA90(const char *filename)
 // 0x74D570 (the player is in a group: one of GroupInfo.Members' first five has a name)
 bool SpaceClientClass::Is_In_Group()
 {
-	DeltaGroupContainer *group = (DeltaGroupContainer *)Unknown_Find_Set_Field<DeltaContainer>(AuxData, "GroupInfo");	// NAME 2 builder: the set GroupInfo field
+	const DeltaGroupContainer *group = Find_Valid<DeltaGroupContainer>(AuxData, "GroupInfo");	// NAME 2 builder: the set GroupInfo field
 	if (group) {
 		for (int i = 0; i < 5; i++) {
 			const char *name = ((DeltaGroupMember *)group->Members.Children[i])->Name.String;
@@ -4489,7 +4489,7 @@ bool SpaceClientClass::Is_In_Group()
 // 0x74D690 (the player leads its group: GroupInfo.IsGroupLeader)
 bool SpaceClientClass::Is_Group_Leader()
 {
-	DeltaGroupContainer *group = (DeltaGroupContainer *)Unknown_Find_Set_Field<DeltaContainer>(AuxData, "GroupInfo");	// NAME 2 builder: the set GroupInfo field
+	const DeltaGroupContainer *group = Find_Valid<DeltaGroupContainer>(AuxData, "GroupInfo");	// NAME 2 builder: the set GroupInfo field
 	return(group && group->IsGroupLeader.Value);
 }
 
@@ -5233,7 +5233,7 @@ bool SpaceClientClass::Unknown_750B60()
 {
 	ClientObjectClass *avatar = Get_Avatar();
 	if (avatar && avatar->AuxData) {
-		DeltaTemplate<bool> *t = Unknown_Find_Set_Field<DeltaTemplate<bool> >((DeltaContainer *)avatar->AuxData, "IsIncapacitated");	// NAME 2 builder: the set IsIncapacitated field
+		const DeltaTemplate<bool> *t = Find_Valid<DeltaTemplate<bool> >((AuxDataClass *)avatar->AuxData, "IsIncapacitated");	// NAME 2 builder: the set IsIncapacitated field
 		if (t) return(t->Value);
 	}
 	return(false);

@@ -269,7 +269,7 @@ public:
 	HashNodeClass<ClientObjectClass *> Node;			// +0x60 ClientClass::ObjectList's node  // NAME 2: what it is
 	ClientClass *Client;								// +0x7C the constructor's first argument (CREATE passes its SpaceClientClass; co_data.cpp calls its slot +0x18)  // NAME 2: what it holds
 	char Unknown80[0x88 - 0x80];						// +0x80
-	DeltaContainer *AuxData;								// +0x88 (co.cpp's FAIL_IF '!aux_data', l.2461; the root Unknown_Create_Aux_Root makes, held as the finds take it)  // NAME 2 builder: the FAIL_IF's name
+	AuxDataClass *AuxData;								// +0x88 (co.cpp's FAIL_IF '!aux_data', l.2461; the root Unknown_Create_Aux_Root makes, held as the finds take it)  // NAME 2 builder: the FAIL_IF's name
 	Unknown8CClass *Unknown8C;							// +0x8C (the destructor deletes it)
 	unsigned GameID;									// +0x90  // NAME 2 builder: Get_Game_ID's
 	char Type;											// +0x94 the constructor's second argument, CREATE's object type (the factory 0x6F6000 switches on it)  // NAME 2: what it holds

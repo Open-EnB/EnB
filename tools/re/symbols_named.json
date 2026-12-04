@@ -21133,5 +21133,389 @@
   "symbol": "?Reset_Damage_State@ClientObjectClass@@QAEXXZ",
   "evidence": "renamed in the source (F5 run 2026-12-03, coordinator's call): a builder's name (NAME 2) for the damage state back to level 1; no thunk slot",
   "replaces": "?Unknown_6FEAC0@ClientObjectClass@@QAEXXZ"
+ },
+ {
+  "address": "0x4A5510",
+  "symbol": "?Get_Lookup@DeltaContainer@@QAEPAVDeltaLookup@@XZ",
+  "evidence": "C29 (run 2026-12-03 eve): auxdata.h's finds, rtti.h's cast and the lookup class under the client's names and signatures (T1's thunk order test: Find / Find_Valid return const T * from an AuxDataClass * root, safe_cast a free template, DeltaLookup::Is_Valid); the source's name of the same function",
+  "replaces": "?Get_Lookup@DeltaContainer@@QAEPAVLookupClass@@XZ"
+ },
+ {
+  "address": "0x4A6380",
+  "symbol": "?Update@DeltaInterpolator@@QBEMABVDurationClass@@@Z",
+  "evidence": "C29 (run 2026-12-03 eve): auxdata.h's finds, rtti.h's cast and the lookup class under the client's names and signatures (T1's thunk order test: Find / Find_Valid return const T * from an AuxDataClass * root, safe_cast a free template, DeltaLookup::Is_Valid); the source's name of the same function",
+  "replaces": "?Update@DeltaInterpolator@@QAEMABVDurationClass@@@Z"
+ },
+ {
+  "address": "0x4AC250",
+  "symbol": "??0DeltaLookup@@QAE@PAVDeltaContainer@@@Z",
+  "evidence": "C29 (run 2026-12-03 eve): auxdata.h's finds, rtti.h's cast and the lookup class under the client's names and signatures (T1's thunk order test: Find / Find_Valid return const T * from an AuxDataClass * root, safe_cast a free template, DeltaLookup::Is_Valid); the source's name of the same function",
+  "replaces": "??0LookupClass@@QAE@PAVDeltaContainer@@@Z"
+ },
+ {
+  "address": "0x4AC850",
+  "symbol": "?Get_Delta@DeltaLookup@@QBEPAVDeltaItem@@H@Z",
+  "evidence": "C29 (run 2026-12-03 eve): auxdata.h's finds, rtti.h's cast and the lookup class under the client's names and signatures (T1's thunk order test: Find / Find_Valid return const T * from an AuxDataClass * root, safe_cast a free template, DeltaLookup::Is_Valid); the source's name of the same function",
+  "replaces": "?Get_Delta@LookupClass@@QBEPAVDeltaItem@@H@Z"
+ },
+ {
+  "address": "0x4AC8D0",
+  "symbol": "?Is_Valid@DeltaLookup@@QBE_NH@Z",
+  "evidence": "C29 (run 2026-12-03 eve): auxdata.h's finds, rtti.h's cast and the lookup class under the client's names and signatures (T1's thunk order test: Find / Find_Valid return const T * from an AuxDataClass * root, safe_cast a free template, DeltaLookup::Is_Valid); the source's name of the same function",
+  "replaces": "?Is_Set@LookupClass@@QBE_NH@Z"
+ },
+ {
+  "address": "0x4AC960",
+  "symbol": "?Is_Changed@DeltaLookup@@QBE_NH@Z",
+  "evidence": "C29 (run 2026-12-03 eve): auxdata.h's finds, rtti.h's cast and the lookup class under the client's names and signatures (T1's thunk order test: Find / Find_Valid return const T * from an AuxDataClass * root, safe_cast a free template, DeltaLookup::Is_Valid); the source's name of the same function",
+  "replaces": "?Is_Changed@LookupClass@@QBE_NH@Z"
+ },
+ {
+  "address": "0x4AC9F0",
+  "symbol": "?Find@DeltaLookup@@QAEPAVDeltaItem@@ABVAuxDataName@@@Z",
+  "evidence": "C29 (run 2026-12-03 eve): auxdata.h's finds, rtti.h's cast and the lookup class under the client's names and signatures (T1's thunk order test: Find / Find_Valid return const T * from an AuxDataClass * root, safe_cast a free template, DeltaLookup::Is_Valid); the source's name of the same function",
+  "replaces": "?Find@LookupClass@@QAEPAVDeltaItem@@ABVAuxDataName@@@Z"
+ },
+ {
+  "address": "0x4ACA90",
+  "symbol": "?Is_Valid@DeltaLookup@@QBE_NABVAuxDataName@@@Z",
+  "evidence": "C29 (run 2026-12-03 eve): auxdata.h's finds, rtti.h's cast and the lookup class under the client's names and signatures (T1's thunk order test: Find / Find_Valid return const T * from an AuxDataClass * root, safe_cast a free template, DeltaLookup::Is_Valid); the source's name of the same function",
+  "replaces": "?Is_Set@LookupClass@@QBE_NABVAuxDataName@@@Z"
+ },
+ {
+  "address": "0x4ACB20",
+  "symbol": "?Is_Changed@DeltaLookup@@QBE_NABVAuxDataName@@@Z",
+  "evidence": "C29 (run 2026-12-03 eve): auxdata.h's finds, rtti.h's cast and the lookup class under the client's names and signatures (T1's thunk order test: Find / Find_Valid return const T * from an AuxDataClass * root, safe_cast a free template, DeltaLookup::Is_Valid); the source's name of the same function",
+  "replaces": "?Is_Changed@LookupClass@@QBE_NABVAuxDataName@@@Z"
+ },
+ {
+  "address": "0x514B60",
+  "symbol": "?Find@@YAPBV?$DeltaTemplate@H@@PAVAuxDataClass@@ABVAuxDataName@@@Z",
+  "evidence": "C29 (run 2026-12-03 eve): auxdata.h's finds, rtti.h's cast and the lookup class under the client's names and signatures (T1's thunk order test: Find / Find_Valid return const T * from an AuxDataClass * root, safe_cast a free template, DeltaLookup::Is_Valid); the source's name of the same function",
+  "replaces": "?Unknown_Find_Field@@YAPAV?$DeltaTemplate@H@@PAVDeltaContainer@@ABVAuxDataName@@@Z"
+ },
+ {
+  "address": "0x514BD0",
+  "symbol": "?Find@@YAPBVDeltaString@@PAVAuxDataClass@@ABVAuxDataName@@@Z",
+  "evidence": "C29 (run 2026-12-03 eve): auxdata.h's finds, rtti.h's cast and the lookup class under the client's names and signatures (T1's thunk order test: Find / Find_Valid return const T * from an AuxDataClass * root, safe_cast a free template, DeltaLookup::Is_Valid); the source's name of the same function",
+  "replaces": "?Unknown_Find_Field@@YAPAVDeltaString@@PAVDeltaContainer@@ABVAuxDataName@@@Z"
+ },
+ {
+  "address": "0x52F990",
+  "symbol": "?safe_cast@@YAPAV?$DeltaItemArrayClass@VDeltaSkill@@@@PAVDeltaItem@@@Z",
+  "evidence": "C29 (run 2026-12-03 eve): auxdata.h's finds, rtti.h's cast and the lookup class under the client's names and signatures (T1's thunk order test: Find / Find_Valid return const T * from an AuxDataClass * root, safe_cast a free template, DeltaLookup::Is_Valid); the source's name of the same function",
+  "replaces": "?Cast@?$UnknownRTTIClass@V?$DeltaItemArrayClass@VDeltaSkill@@@@@@SAPAV?$DeltaItemArrayClass@VDeltaSkill@@@@PAVDeltaItem@@@Z"
+ },
+ {
+  "address": "0x5314D0",
+  "symbol": "?Find@@YAPBVDeltaRPGContainer@@PAVAuxDataClass@@ABVAuxDataName@@@Z",
+  "evidence": "C29 (run 2026-12-03 eve): auxdata.h's finds, rtti.h's cast and the lookup class under the client's names and signatures (T1's thunk order test: Find / Find_Valid return const T * from an AuxDataClass * root, safe_cast a free template, DeltaLookup::Is_Valid); the source's name of the same function",
+  "replaces": "?Unknown_Find_Field@@YAPAVDeltaRPGContainer@@PAVDeltaContainer@@ABVAuxDataName@@@Z"
+ },
+ {
+  "address": "0x531590",
+  "symbol": "?safe_cast@@YAPAV?$DeltaTemplate@H@@PAVDeltaItem@@@Z",
+  "evidence": "C29 (run 2026-12-03 eve): auxdata.h's finds, rtti.h's cast and the lookup class under the client's names and signatures (T1's thunk order test: Find / Find_Valid return const T * from an AuxDataClass * root, safe_cast a free template, DeltaLookup::Is_Valid); the source's name of the same function",
+  "replaces": "?Cast@?$UnknownRTTIClass@V?$DeltaTemplate@H@@@@SAPAV?$DeltaTemplate@H@@PAVDeltaItem@@@Z"
+ },
+ {
+  "address": "0x5465C0",
+  "symbol": "?Find@@YAPBV?$DeltaTemplate@W4UnknownB01394Enum@@@@PAVAuxDataClass@@ABVAuxDataName@@@Z",
+  "evidence": "C29 (run 2026-12-03 eve): auxdata.h's finds, rtti.h's cast and the lookup class under the client's names and signatures (T1's thunk order test: Find / Find_Valid return const T * from an AuxDataClass * root, safe_cast a free template, DeltaLookup::Is_Valid); the source's name of the same function",
+  "replaces": "?Unknown_Find_Field@@YAPAV?$DeltaTemplate@W4UnknownB01394Enum@@@@PAVDeltaContainer@@ABVAuxDataName@@@Z"
+ },
+ {
+  "address": "0x546630",
+  "symbol": "?Find@@YAPBV?$DeltaTemplate@W4UnknownB013ECEnum@@@@PAVAuxDataClass@@ABVAuxDataName@@@Z",
+  "evidence": "C29 (run 2026-12-03 eve): auxdata.h's finds, rtti.h's cast and the lookup class under the client's names and signatures (T1's thunk order test: Find / Find_Valid return const T * from an AuxDataClass * root, safe_cast a free template, DeltaLookup::Is_Valid); the source's name of the same function",
+  "replaces": "?Unknown_Find_Field@@YAPAV?$DeltaTemplate@W4UnknownB013ECEnum@@@@PAVDeltaContainer@@ABVAuxDataName@@@Z"
+ },
+ {
+  "address": "0x546710",
+  "symbol": "?Find@@YAPBV?$DeltaTemplate@M@@PAVAuxDataClass@@ABVAuxDataName@@@Z",
+  "evidence": "C29 (run 2026-12-03 eve): auxdata.h's finds, rtti.h's cast and the lookup class under the client's names and signatures (T1's thunk order test: Find / Find_Valid return const T * from an AuxDataClass * root, safe_cast a free template, DeltaLookup::Is_Valid); the source's name of the same function",
+  "replaces": "?Unknown_Find_Field@@YAPAV?$DeltaTemplate@M@@PAVDeltaContainer@@ABVAuxDataName@@@Z"
+ },
+ {
+  "address": "0x546780",
+  "symbol": "?Find@@YAPBV?$DeltaTemplate@W4UnknownB0122CEnum@@@@PAVAuxDataClass@@ABVAuxDataName@@@Z",
+  "evidence": "C29 (run 2026-12-03 eve): auxdata.h's finds, rtti.h's cast and the lookup class under the client's names and signatures (T1's thunk order test: Find / Find_Valid return const T * from an AuxDataClass * root, safe_cast a free template, DeltaLookup::Is_Valid); the source's name of the same function",
+  "replaces": "?Unknown_Find_Field@@YAPAV?$DeltaTemplate@W4UnknownB0122CEnum@@@@PAVDeltaContainer@@ABVAuxDataName@@@Z"
+ },
+ {
+  "address": "0x5467F0",
+  "symbol": "?Find@@YAPBV?$DeltaItemArrayClass@VDeltaPrimaryCategoryClass@@@@PAVAuxDataClass@@ABVAuxDataName@@@Z",
+  "evidence": "C29 (run 2026-12-03 eve): auxdata.h's finds, rtti.h's cast and the lookup class under the client's names and signatures (T1's thunk order test: Find / Find_Valid return const T * from an AuxDataClass * root, safe_cast a free template, DeltaLookup::Is_Valid); the source's name of the same function",
+  "replaces": "?Unknown_Find_Field@@YAPAV?$DeltaItemArrayClass@VDeltaPrimaryCategoryClass@@@@PAVDeltaContainer@@ABVAuxDataName@@@Z"
+ },
+ {
+  "address": "0x5468D0",
+  "symbol": "?safe_cast@@YAPAV?$DeltaTemplate@W4UnknownB01394Enum@@@@PAVDeltaItem@@@Z",
+  "evidence": "C29 (run 2026-12-03 eve): auxdata.h's finds, rtti.h's cast and the lookup class under the client's names and signatures (T1's thunk order test: Find / Find_Valid return const T * from an AuxDataClass * root, safe_cast a free template, DeltaLookup::Is_Valid); the source's name of the same function",
+  "replaces": "?Cast@?$UnknownRTTIClass@V?$DeltaTemplate@W4UnknownB01394Enum@@@@@@SAPAV?$DeltaTemplate@W4UnknownB01394Enum@@@@PAVDeltaItem@@@Z"
+ },
+ {
+  "address": "0x546920",
+  "symbol": "?safe_cast@@YAPAV?$DeltaTemplate@W4UnknownB013ECEnum@@@@PAVDeltaItem@@@Z",
+  "evidence": "C29 (run 2026-12-03 eve): auxdata.h's finds, rtti.h's cast and the lookup class under the client's names and signatures (T1's thunk order test: Find / Find_Valid return const T * from an AuxDataClass * root, safe_cast a free template, DeltaLookup::Is_Valid); the source's name of the same function",
+  "replaces": "?Cast@?$UnknownRTTIClass@V?$DeltaTemplate@W4UnknownB013ECEnum@@@@@@SAPAV?$DeltaTemplate@W4UnknownB013ECEnum@@@@PAVDeltaItem@@@Z"
+ },
+ {
+  "address": "0x546970",
+  "symbol": "?safe_cast@@YAPAV?$DeltaTemplate@M@@PAVDeltaItem@@@Z",
+  "evidence": "C29 (run 2026-12-03 eve): auxdata.h's finds, rtti.h's cast and the lookup class under the client's names and signatures (T1's thunk order test: Find / Find_Valid return const T * from an AuxDataClass * root, safe_cast a free template, DeltaLookup::Is_Valid); the source's name of the same function",
+  "replaces": "?Cast@?$UnknownRTTIClass@V?$DeltaTemplate@M@@@@SAPAV?$DeltaTemplate@M@@PAVDeltaItem@@@Z"
+ },
+ {
+  "address": "0x5469C0",
+  "symbol": "?safe_cast@@YAPAVDeltaString@@PAVDeltaItem@@@Z",
+  "evidence": "C29 (run 2026-12-03 eve): auxdata.h's finds, rtti.h's cast and the lookup class under the client's names and signatures (T1's thunk order test: Find / Find_Valid return const T * from an AuxDataClass * root, safe_cast a free template, DeltaLookup::Is_Valid); the source's name of the same function",
+  "replaces": "?Cast@?$UnknownRTTIClass@VDeltaString@@@@SAPAVDeltaString@@PAVDeltaItem@@@Z"
+ },
+ {
+  "address": "0x547730",
+  "symbol": "?Set_Level_Text@AttributesPanelClass@@QAEHPBV?$DeltaTemplate@H@@PBD@Z",
+  "evidence": "C29 (run 2026-12-03 eve): auxdata.h's finds, rtti.h's cast and the lookup class under the client's names and signatures (T1's thunk order test: Find / Find_Valid return const T * from an AuxDataClass * root, safe_cast a free template, DeltaLookup::Is_Valid); the source's name of the same function",
+  "replaces": "?Set_Level_Text@AttributesPanelClass@@QAEHPAV?$DeltaTemplate@H@@PBD@Z"
+ },
+ {
+  "address": "0x561C40",
+  "symbol": "?Find@@YAPBV?$DeltaDerivedItemArrayClass@VDeltaBuffClass@@@@PAVAuxDataClass@@ABVAuxDataName@@@Z",
+  "evidence": "C29 (run 2026-12-03 eve): auxdata.h's finds, rtti.h's cast and the lookup class under the client's names and signatures (T1's thunk order test: Find / Find_Valid return const T * from an AuxDataClass * root, safe_cast a free template, DeltaLookup::Is_Valid); the source's name of the same function",
+  "replaces": "?Unknown_Find_Field@@YAPAV?$DeltaDerivedItemArrayClass@VDeltaBuffClass@@@@PAVDeltaContainer@@ABVAuxDataName@@@Z"
+ },
+ {
+  "address": "0x584FF0",
+  "symbol": "?safe_cast@@YAPAV?$DeltaTemplate@_N@@PAVDeltaItem@@@Z",
+  "evidence": "C29 (run 2026-12-03 eve): auxdata.h's finds, rtti.h's cast and the lookup class under the client's names and signatures (T1's thunk order test: Find / Find_Valid return const T * from an AuxDataClass * root, safe_cast a free template, DeltaLookup::Is_Valid); the source's name of the same function",
+  "replaces": "?Cast@?$UnknownRTTIClass@V?$DeltaTemplate@_N@@@@SAPAV?$DeltaTemplate@_N@@PAVDeltaItem@@@Z"
+ },
+ {
+  "address": "0x585040",
+  "symbol": "?safe_cast@@YAPAV?$DeltaTemplate@VDurationClass@@@@PAVDeltaItem@@@Z",
+  "evidence": "C29 (run 2026-12-03 eve): auxdata.h's finds, rtti.h's cast and the lookup class under the client's names and signatures (T1's thunk order test: Find / Find_Valid return const T * from an AuxDataClass * root, safe_cast a free template, DeltaLookup::Is_Valid); the source's name of the same function",
+  "replaces": "?Cast@?$UnknownRTTIClass@V?$DeltaTemplate@VDurationClass@@@@@@SAPAV?$DeltaTemplate@VDurationClass@@@@PAVDeltaItem@@@Z"
+ },
+ {
+  "address": "0x58EAE0",
+  "symbol": "?safe_cast@@YAPAVDeltaReputationContainer@@PAVDeltaItem@@@Z",
+  "evidence": "C29 (run 2026-12-03 eve): auxdata.h's finds, rtti.h's cast and the lookup class under the client's names and signatures (T1's thunk order test: Find / Find_Valid return const T * from an AuxDataClass * root, safe_cast a free template, DeltaLookup::Is_Valid); the source's name of the same function",
+  "replaces": "?Cast@?$UnknownRTTIClass@VDeltaReputationContainer@@@@SAPAVDeltaReputationContainer@@PAVDeltaItem@@@Z"
+ },
+ {
+  "address": "0x5927E0",
+  "symbol": "?Find@@YAPBVDeltaGroupContainer@@PAVAuxDataClass@@ABVAuxDataName@@@Z",
+  "evidence": "C29 (run 2026-12-03 eve): auxdata.h's finds, rtti.h's cast and the lookup class under the client's names and signatures (T1's thunk order test: Find / Find_Valid return const T * from an AuxDataClass * root, safe_cast a free template, DeltaLookup::Is_Valid); the source's name of the same function",
+  "replaces": "?Unknown_Find_Field@@YAPAVDeltaGroupContainer@@PAVDeltaContainer@@ABVAuxDataName@@@Z"
+ },
+ {
+  "address": "0x598D80",
+  "symbol": "?safe_cast@@YAPAVDeltaGroupContainer@@PAVDeltaItem@@@Z",
+  "evidence": "C29 (run 2026-12-03 eve): auxdata.h's finds, rtti.h's cast and the lookup class under the client's names and signatures (T1's thunk order test: Find / Find_Valid return const T * from an AuxDataClass * root, safe_cast a free template, DeltaLookup::Is_Valid); the source's name of the same function",
+  "replaces": "?Cast@?$UnknownRTTIClass@VDeltaContainer@@@@SAPAVDeltaContainer@@PAVDeltaItem@@@Z"
+ },
+ {
+  "address": "0x59C670",
+  "symbol": "?safe_cast@@YAPAV?$DeltaArray@M@@PAVDeltaItem@@@Z",
+  "evidence": "C29 (run 2026-12-03 eve): auxdata.h's finds, rtti.h's cast and the lookup class under the client's names and signatures (T1's thunk order test: Find / Find_Valid return const T * from an AuxDataClass * root, safe_cast a free template, DeltaLookup::Is_Valid); the source's name of the same function",
+  "replaces": "?Cast@?$UnknownRTTIClass@V?$DeltaArray@M@@@@SAPAV?$DeltaArray@M@@PAVDeltaItem@@@Z"
+ },
+ {
+  "address": "0x5AA9D0",
+  "symbol": "?Find@@YAPBV?$DeltaItemArrayClass@VDeltaMission@@@@PAVAuxDataClass@@ABVAuxDataName@@@Z",
+  "evidence": "C29 (run 2026-12-03 eve): auxdata.h's finds, rtti.h's cast and the lookup class under the client's names and signatures (T1's thunk order test: Find / Find_Valid return const T * from an AuxDataClass * root, safe_cast a free template, DeltaLookup::Is_Valid); the source's name of the same function",
+  "replaces": "?Unknown_Find_Field@@YAPAV?$DeltaItemArrayClass@VDeltaMission@@@@PAVDeltaContainer@@ABVAuxDataName@@@Z"
+ },
+ {
+  "address": "0x5B3260",
+  "symbol": "?Unknown_5B3260@UIManuClass@@QAEXPBVUIManuListClass@@@Z",
+  "evidence": "C29 (run 2026-12-03 eve): auxdata.h's finds, rtti.h's cast and the lookup class under the client's names and signatures (T1's thunk order test: Find / Find_Valid return const T * from an AuxDataClass * root, safe_cast a free template, DeltaLookup::Is_Valid); the source's name of the same function",
+  "replaces": "?Unknown_5B3260@UIManuClass@@QAEXPAVUIManuListClass@@@Z"
+ },
+ {
+  "address": "0x5B7050",
+  "symbol": "?Find@@YAPBVUIManuComponentsClass@@PAVAuxDataClass@@ABVAuxDataName@@@Z",
+  "evidence": "C29 (run 2026-12-03 eve): auxdata.h's finds, rtti.h's cast and the lookup class under the client's names and signatures (T1's thunk order test: Find / Find_Valid return const T * from an AuxDataClass * root, safe_cast a free template, DeltaLookup::Is_Valid); the source's name of the same function",
+  "replaces": "?Unknown_Find_Field@@YAPAVUIManuComponentsClass@@PAVDeltaContainer@@ABVAuxDataName@@@Z"
+ },
+ {
+  "address": "0x5B70C0",
+  "symbol": "?Find@@YAPBVUIManuListClass@@PAVAuxDataClass@@ABVAuxDataName@@@Z",
+  "evidence": "C29 (run 2026-12-03 eve): auxdata.h's finds, rtti.h's cast and the lookup class under the client's names and signatures (T1's thunk order test: Find / Find_Valid return const T * from an AuxDataClass * root, safe_cast a free template, DeltaLookup::Is_Valid); the source's name of the same function",
+  "replaces": "?Unknown_Find_Field@@YAPAVUIManuListClass@@PAVDeltaContainer@@ABVAuxDataName@@@Z"
+ },
+ {
+  "address": "0x5B7130",
+  "symbol": "?Find@@YAPBVUIManuTechLevelFilterClass@@PAVAuxDataClass@@ABVAuxDataName@@@Z",
+  "evidence": "C29 (run 2026-12-03 eve): auxdata.h's finds, rtti.h's cast and the lookup class under the client's names and signatures (T1's thunk order test: Find / Find_Valid return const T * from an AuxDataClass * root, safe_cast a free template, DeltaLookup::Is_Valid); the source's name of the same function",
+  "replaces": "?Unknown_Find_Field@@YAPAVUIManuTechLevelFilterClass@@PAVDeltaContainer@@ABVAuxDataName@@@Z"
+ },
+ {
+  "address": "0x5B7210",
+  "symbol": "?safe_cast@@YAPAVUIManuComponentsClass@@PAVDeltaItem@@@Z",
+  "evidence": "C29 (run 2026-12-03 eve): auxdata.h's finds, rtti.h's cast and the lookup class under the client's names and signatures (T1's thunk order test: Find / Find_Valid return const T * from an AuxDataClass * root, safe_cast a free template, DeltaLookup::Is_Valid); the source's name of the same function",
+  "replaces": "?Cast@?$UnknownRTTIClass@VUIManuComponentsClass@@@@SAPAVUIManuComponentsClass@@PAVDeltaItem@@@Z"
+ },
+ {
+  "address": "0x5B7260",
+  "symbol": "?safe_cast@@YAPAVUIManuListClass@@PAVDeltaItem@@@Z",
+  "evidence": "C29 (run 2026-12-03 eve): auxdata.h's finds, rtti.h's cast and the lookup class under the client's names and signatures (T1's thunk order test: Find / Find_Valid return const T * from an AuxDataClass * root, safe_cast a free template, DeltaLookup::Is_Valid); the source's name of the same function",
+  "replaces": "?Cast@?$UnknownRTTIClass@VUIManuListClass@@@@SAPAVUIManuListClass@@PAVDeltaItem@@@Z"
+ },
+ {
+  "address": "0x5B72B0",
+  "symbol": "?safe_cast@@YAPAVUIManuCategoriesClass@@PAVDeltaItem@@@Z",
+  "evidence": "C29 (run 2026-12-03 eve): auxdata.h's finds, rtti.h's cast and the lookup class under the client's names and signatures (T1's thunk order test: Find / Find_Valid return const T * from an AuxDataClass * root, safe_cast a free template, DeltaLookup::Is_Valid); the source's name of the same function",
+  "replaces": "?Cast@?$UnknownRTTIClass@VUIManuCategoriesClass@@@@SAPAVUIManuCategoriesClass@@PAVDeltaItem@@@Z"
+ },
+ {
+  "address": "0x5B7300",
+  "symbol": "?safe_cast@@YAPAVUIManuTechLevelFilterClass@@PAVDeltaItem@@@Z",
+  "evidence": "C29 (run 2026-12-03 eve): auxdata.h's finds, rtti.h's cast and the lookup class under the client's names and signatures (T1's thunk order test: Find / Find_Valid return const T * from an AuxDataClass * root, safe_cast a free template, DeltaLookup::Is_Valid); the source's name of the same function",
+  "replaces": "?Cast@?$UnknownRTTIClass@VUIManuTechLevelFilterClass@@@@SAPAVUIManuTechLevelFilterClass@@PAVDeltaItem@@@Z"
+ },
+ {
+  "address": "0x5BF2B0",
+  "symbol": "?Find@@YAPBVDeltaInterpolator@@PAVAuxDataClass@@ABVAuxDataName@@@Z",
+  "evidence": "C29 (run 2026-12-03 eve): auxdata.h's finds, rtti.h's cast and the lookup class under the client's names and signatures (T1's thunk order test: Find / Find_Valid return const T * from an AuxDataClass * root, safe_cast a free template, DeltaLookup::Is_Valid); the source's name of the same function",
+  "replaces": "?Unknown_Find_Field@@YAPAVDeltaInterpolator@@PAVDeltaContainer@@ABVAuxDataName@@@Z"
+ },
+ {
+  "address": "0x5BF350",
+  "symbol": "?safe_cast@@YAPAVDeltaInterpolator@@PAVDeltaItem@@@Z",
+  "evidence": "C29 (run 2026-12-03 eve): auxdata.h's finds, rtti.h's cast and the lookup class under the client's names and signatures (T1's thunk order test: Find / Find_Valid return const T * from an AuxDataClass * root, safe_cast a free template, DeltaLookup::Is_Valid); the source's name of the same function",
+  "replaces": "?Cast@?$UnknownRTTIClass@VDeltaInterpolator@@@@SAPAVDeltaInterpolator@@PAVDeltaItem@@@Z"
+ },
+ {
+  "address": "0x5C0B70",
+  "symbol": "?Create@UIMFDExtendedContextWatchClass@@SA?AV?$RefCountPtr@VUIMFDExtendedContextWatchClass@@@@PBVDeltaContainer@@PAVClientObjectClass@@1PAVMFDInterface@@@Z",
+  "evidence": "C29 (run 2026-12-03 eve): auxdata.h's finds, rtti.h's cast and the lookup class under the client's names and signatures (T1's thunk order test: Find / Find_Valid return const T * from an AuxDataClass * root, safe_cast a free template, DeltaLookup::Is_Valid); the source's name of the same function",
+  "replaces": "?Create@UIMFDExtendedContextWatchClass@@SA?AV?$RefCountPtr@VUIMFDExtendedContextWatchClass@@@@PAVDeltaContainer@@PAVClientObjectClass@@1PAVMFDInterface@@@Z"
+ },
+ {
+  "address": "0x5C7000",
+  "symbol": "?safe_cast@@YAPAV?$DeltaItemArrayClass@VDeltaMission@@@@PAVDeltaItem@@@Z",
+  "evidence": "C29 (run 2026-12-03 eve): auxdata.h's finds, rtti.h's cast and the lookup class under the client's names and signatures (T1's thunk order test: Find / Find_Valid return const T * from an AuxDataClass * root, safe_cast a free template, DeltaLookup::Is_Valid); the source's name of the same function",
+  "replaces": "?Cast@?$UnknownRTTIClass@V?$DeltaItemArrayClass@VDeltaMission@@@@@@SAPAV?$DeltaItemArrayClass@VDeltaMission@@@@PAVDeltaItem@@@Z"
+ },
+ {
+  "address": "0x5C8780",
+  "symbol": "?safe_cast@@YAPAV?$DeltaArray@UInvSlotStruct@@@@PAVDeltaItem@@@Z",
+  "evidence": "C29 (run 2026-12-03 eve): auxdata.h's finds, rtti.h's cast and the lookup class under the client's names and signatures (T1's thunk order test: Find / Find_Valid return const T * from an AuxDataClass * root, safe_cast a free template, DeltaLookup::Is_Valid); the source's name of the same function",
+  "replaces": "?Cast@?$UnknownRTTIClass@V?$DeltaArray@UInvSlotStruct@@@@@@SAPAV?$DeltaArray@UInvSlotStruct@@@@PAVDeltaItem@@@Z"
+ },
+ {
+  "address": "0x5C87D0",
+  "symbol": "?safe_cast@@YAPAV?$DeltaItemArrayClass@VDeltaString@@@@PAVDeltaItem@@@Z",
+  "evidence": "C29 (run 2026-12-03 eve): auxdata.h's finds, rtti.h's cast and the lookup class under the client's names and signatures (T1's thunk order test: Find / Find_Valid return const T * from an AuxDataClass * root, safe_cast a free template, DeltaLookup::Is_Valid); the source's name of the same function",
+  "replaces": "?Cast@?$UnknownRTTIClass@V?$DeltaItemArrayClass@VDeltaString@@@@@@SAPAV?$DeltaItemArrayClass@VDeltaString@@@@PAVDeltaItem@@@Z"
+ },
+ {
+  "address": "0x5EDA10",
+  "symbol": "?Unknown_5EDA10@UIRefineryClass@@QAEXPBVUIManuListClass@@@Z",
+  "evidence": "C29 (run 2026-12-03 eve): auxdata.h's finds, rtti.h's cast and the lookup class under the client's names and signatures (T1's thunk order test: Find / Find_Valid return const T * from an AuxDataClass * root, safe_cast a free template, DeltaLookup::Is_Valid); the source's name of the same function",
+  "replaces": "?Unknown_5EDA10@UIRefineryClass@@QAEXPAVUIManuListClass@@@Z"
+ },
+ {
+  "address": "0x610290",
+  "symbol": "?Find@@YAPBV?$DeltaTemplate@VDurationClass@@@@PAVAuxDataClass@@ABVAuxDataName@@@Z",
+  "evidence": "C29 (run 2026-12-03 eve): auxdata.h's finds, rtti.h's cast and the lookup class under the client's names and signatures (T1's thunk order test: Find / Find_Valid return const T * from an AuxDataClass * root, safe_cast a free template, DeltaLookup::Is_Valid); the source's name of the same function",
+  "replaces": "?Unknown_Find_Field@@YAPAV?$DeltaTemplate@VDurationClass@@@@PAVDeltaContainer@@ABVAuxDataName@@@Z"
+ },
+ {
+  "address": "0x610300",
+  "symbol": "?Find@@YAPBV?$DeltaTemplate@W4InterruptStateType@@@@PAVAuxDataClass@@ABVAuxDataName@@@Z",
+  "evidence": "C29 (run 2026-12-03 eve): auxdata.h's finds, rtti.h's cast and the lookup class under the client's names and signatures (T1's thunk order test: Find / Find_Valid return const T * from an AuxDataClass * root, safe_cast a free template, DeltaLookup::Is_Valid); the source's name of the same function",
+  "replaces": "?Unknown_Find_Field@@YAPAV?$DeltaTemplate@W4InterruptStateType@@@@PAVDeltaContainer@@ABVAuxDataName@@@Z"
+ },
+ {
+  "address": "0x610370",
+  "symbol": "?Find@@YAPBVDeltaReputationContainer@@PAVAuxDataClass@@ABVAuxDataName@@@Z",
+  "evidence": "C29 (run 2026-12-03 eve): auxdata.h's finds, rtti.h's cast and the lookup class under the client's names and signatures (T1's thunk order test: Find / Find_Valid return const T * from an AuxDataClass * root, safe_cast a free template, DeltaLookup::Is_Valid); the source's name of the same function",
+  "replaces": "?Unknown_Find_Field@@YAPAVDeltaReputationContainer@@PAVDeltaContainer@@ABVAuxDataName@@@Z"
+ },
+ {
+  "address": "0x6889F0",
+  "symbol": "?Unknown_1C@InvDataClass@@UAEPAVAuxDataClass@@XZ",
+  "evidence": "C29 (run 2026-12-03 eve): auxdata.h's finds, rtti.h's cast and the lookup class under the client's names and signatures (T1's thunk order test: Find / Find_Valid return const T * from an AuxDataClass * root, safe_cast a free template, DeltaLookup::Is_Valid); the source's name of the same function",
+  "replaces": "?Unknown_1C@InvDataClass@@UAEPAVDeltaContainer@@XZ"
+ },
+ {
+  "address": "0x689AF0",
+  "symbol": "?Attach@InvDataPeekClass@@QAEXPAVAuxDataClass@@@Z",
+  "evidence": "C29 (run 2026-12-03 eve): auxdata.h's finds, rtti.h's cast and the lookup class under the client's names and signatures (T1's thunk order test: Find / Find_Valid return const T * from an AuxDataClass * root, safe_cast a free template, DeltaLookup::Is_Valid); the source's name of the same function",
+  "replaces": "?Attach@InvDataPeekClass@@QAEXPAVDeltaContainer@@@Z"
+ },
+ {
+  "address": "0x68AB80",
+  "symbol": "?Get_Mount@InvDataPeekClass@@QAEPBUInvSlotStruct@@H@Z",
+  "evidence": "C29 (run 2026-12-03 eve): auxdata.h's finds, rtti.h's cast and the lookup class under the client's names and signatures (T1's thunk order test: Find / Find_Valid return const T * from an AuxDataClass * root, safe_cast a free template, DeltaLookup::Is_Valid); the source's name of the same function",
+  "replaces": "?Get_Mount@InvDataPeekClass@@QAEPAUInvSlotStruct@@H@Z"
+ },
+ {
+  "address": "0x6A4EE0",
+  "symbol": "?Unknown_1C@SkillDataClass@@UAEPAVAuxDataClass@@XZ",
+  "evidence": "C29 (run 2026-12-03 eve): auxdata.h's finds, rtti.h's cast and the lookup class under the client's names and signatures (T1's thunk order test: Find / Find_Valid return const T * from an AuxDataClass * root, safe_cast a free template, DeltaLookup::Is_Valid); the source's name of the same function",
+  "replaces": "?Unknown_1C@SkillDataClass@@UAEPAVDeltaContainer@@XZ"
+ },
+ {
+  "address": "0x7079B0",
+  "symbol": "?Find@@YAPBV?$DeltaTemplate@_N@@PAVAuxDataClass@@ABVAuxDataName@@@Z",
+  "evidence": "C29 (run 2026-12-03 eve): auxdata.h's finds, rtti.h's cast and the lookup class under the client's names and signatures (T1's thunk order test: Find / Find_Valid return const T * from an AuxDataClass * root, safe_cast a free template, DeltaLookup::Is_Valid); the source's name of the same function",
+  "replaces": "?Unknown_Find_Field@@YAPAV?$DeltaTemplate@_N@@PAVDeltaContainer@@ABVAuxDataName@@@Z"
+ },
+ {
+  "address": "0x7099F0",
+  "symbol": "?safe_cast@@YAPAVDeltaStatsContainer@@PAVDeltaItem@@@Z",
+  "evidence": "C29 (run 2026-12-03 eve): auxdata.h's finds, rtti.h's cast and the lookup class under the client's names and signatures (T1's thunk order test: Find / Find_Valid return const T * from an AuxDataClass * root, safe_cast a free template, DeltaLookup::Is_Valid); the source's name of the same function",
+  "replaces": "?Cast@?$UnknownRTTIClass@VDeltaStatsContainer@@@@SAPAVDeltaStatsContainer@@PAVDeltaItem@@@Z"
+ },
+ {
+  "address": "0x709A40",
+  "symbol": "?safe_cast@@YAPAV?$DeltaArray@UProjectedDecalClass@@@@PAVDeltaItem@@@Z",
+  "evidence": "C29 (run 2026-12-03 eve): auxdata.h's finds, rtti.h's cast and the lookup class under the client's names and signatures (T1's thunk order test: Find / Find_Valid return const T * from an AuxDataClass * root, safe_cast a free template, DeltaLookup::Is_Valid); the source's name of the same function",
+  "replaces": "?Cast@?$UnknownRTTIClass@V?$DeltaArray@UProjectedDecalClass@@@@@@SAPAV?$DeltaArray@UProjectedDecalClass@@@@PAVDeltaItem@@@Z"
+ },
+ {
+  "address": "0x709B30",
+  "symbol": "?safe_cast@@YAPAV?$DeltaTemplate@W4GuildRankType@@@@PAVDeltaItem@@@Z",
+  "evidence": "C29 (run 2026-12-03 eve): auxdata.h's finds, rtti.h's cast and the lookup class under the client's names and signatures (T1's thunk order test: Find / Find_Valid return const T * from an AuxDataClass * root, safe_cast a free template, DeltaLookup::Is_Valid); the source's name of the same function",
+  "replaces": "?Cast@?$UnknownRTTIClass@V?$DeltaTemplate@W4GuildRankType@@@@@@SAPAV?$DeltaTemplate@W4GuildRankType@@@@PAVDeltaItem@@@Z"
+ },
+ {
+  "address": "0x7179A0",
+  "symbol": "?Unknown_7179A0@PlayerPositionalStateClass@@QAEXPAVVector2@@PAVAuxDataClass@@H_N2@Z",
+  "evidence": "C29 (run 2026-12-03 eve): auxdata.h's finds, rtti.h's cast and the lookup class under the client's names and signatures (T1's thunk order test: Find / Find_Valid return const T * from an AuxDataClass * root, safe_cast a free template, DeltaLookup::Is_Valid); the source's name of the same function",
+  "replaces": "?Unknown_7179A0@PlayerPositionalStateClass@@QAEXPAVVector2@@PAVDeltaContainer@@H_N2@Z"
+ },
+ {
+  "address": "0x7C30E0",
+  "symbol": "?Find_Valid@@YAPBVDeltaGroupContainer@@PAVAuxDataClass@@ABVAuxDataName@@@Z",
+  "evidence": "C29 (run 2026-12-03 eve): auxdata.h's finds, rtti.h's cast and the lookup class under the client's names and signatures (T1's thunk order test: Find / Find_Valid return const T * from an AuxDataClass * root, safe_cast a free template, DeltaLookup::Is_Valid); the source's name of the same function",
+  "replaces": "?Unknown_Find_Set_Field@@YAPAVDeltaContainer@@PAV1@ABVAuxDataName@@@Z"
+ },
+ {
+  "address": "0x5466A0",
+  "symbol": "?Find@@YAPBV?$DeltaTemplate@VMoneyType@@@@PAVAuxDataClass@@ABVAuxDataName@@@Z",
+  "evidence": "C29 (run 2026-12-03 eve): auxdata.h's finds, rtti.h's cast and the lookup class under the client's names and signatures (T1's thunk order test: Find / Find_Valid return const T * from an AuxDataClass * root, safe_cast a free template, DeltaLookup::Is_Valid); the source's name of the same function",
+  "replaces": "?Unknown_Find_Field@@YAPAV?$DeltaTemplate@VMoneyType@@@@PAVDeltaContainer@@ABVAuxDataName@@@Z"
+ },
+ {
+  "address": "0x5481C0",
+  "symbol": "?safe_cast@@YAPAV?$DeltaTemplate@VMoneyType@@@@PAVDeltaItem@@@Z",
+  "evidence": "C29 (run 2026-12-03 eve): auxdata.h's finds, rtti.h's cast and the lookup class under the client's names and signatures (T1's thunk order test: Find / Find_Valid return const T * from an AuxDataClass * root, safe_cast a free template, DeltaLookup::Is_Valid); the source's name of the same function",
+  "replaces": "?Cast@?$UnknownRTTIClass@V?$DeltaTemplate@VMoneyType@@@@@@SAPAV?$DeltaTemplate@VMoneyType@@@@PAVDeltaItem@@@Z"
+ },
+ {
+  "address": "0x717430",
+  "symbol": "?Unknown_717430@PlayerPositionalStateClass@@QAEXPAVVector2@@PAVAuxDataClass@@HPAM2PAH_N@Z",
+  "evidence": "C29 (run 2026-12-03 eve): auxdata.h's finds, rtti.h's cast and the lookup class under the client's names and signatures (T1's thunk order test: Find / Find_Valid return const T * from an AuxDataClass * root, safe_cast a free template, DeltaLookup::Is_Valid); the source's name of the same function",
+  "replaces": "?Unknown_717430@PlayerPositionalStateClass@@QAEXPAVVector2@@PAVDeltaContainer@@HPAM2PAH_N@Z"
+ },
+ {
+  "address": "0x546000",
+  "symbol": "?Hide_Categories@UIAnalyzeClass@@QAEXXZ",
+  "evidence": "F4's naming pass (run 2026-12-03 eve, 3c475352c): the source's name of the same function, its bytes unchanged",
+  "replaces": "?Unknown_546000@UIAnalyzeClass@@QAEXXZ"
  }
 ]
