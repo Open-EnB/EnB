@@ -1252,9 +1252,9 @@ void UIManuClass::Update_Category_Icon(int level)
 // The set finds (auxdata.h's), out of line as the client's; the picks and the three icons through UIManuClass's inline Set_Selection and Update_Category_Icons, as ui_analyze's sister screen 0x545E40 (0x5B4680)
 void UIManuClass::Unknown_5B4680()
 {
-	UIManuCurrentCategoryClass *current = Unknown_Find_Set_Field<UIManuCurrentCategoryClass>(TargetAuxData, "CurrentItemCategory");
+	UIManuCurrentCategoryClass *current = Unknown_Find_Set_Field<UIManuCurrentCategoryClass>(TargetAuxData, "CurrentItemCategory");	// NAME 2 builder: the 'CurrentItemCategory' field, when set
 	if (current) {
-		UIManuCategoriesClass *categories = Unknown_Find_Set_Field<UIManuCategoriesClass>(TargetAuxData, "PrimaryCategories");
+		UIManuCategoriesClass *categories = Unknown_Find_Set_Field<UIManuCategoriesClass>(TargetAuxData, "PrimaryCategories");	// NAME 2 builder: the 'PrimaryCategories' field, when set
 		if (categories) {
 			UIManuNodeClass *tree = (UIManuNodeClass *)categories;
 			for (unsigned int a = 0; a < tree->Unknown084.size(); a++) {
