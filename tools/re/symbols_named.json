@@ -1668,7 +1668,7 @@
   "address": "0x7182A0",
   "symbol": "?Get_Old_State@ClientSideLinearPositionalStateClass@@UAEPAVPositionalStateClass@@XZ",
   "evidence": "thunk order (AP2, run 2026-12-04): Get_Old_State lands in its slots' near parts (memtest.py; the declaration's tag has the figures) Earlier: co.h's positional state renamed from emote_data.cpp's FAIL_IF texts 0xBA147C / 0xBA1404 ('PositionalState', 'Get_Type() != PositionalStateClass::CLIENT_SIDE_PROCEDURAL'; S9A 2026-11-15)",
-  "replaces": "?Unknown_28@ClientSideLinearPositionalStateClass@@UAEPAVPositionalStateClass@@XZ"
+  "replaces": "?Unknown_28@Unknown718160Class@@UAEPAVPositionalStateClass@@XZ"
  },
  {
   "address": "0x7182C0",
@@ -1716,7 +1716,7 @@
   "address": "0x718E60",
   "symbol": "?Get_Old_State@ClientSideProceduralPositionalStateClass@@UAEPAVPositionalStateClass@@XZ",
   "evidence": "thunk order (AP2, run 2026-12-04): Get_Old_State lands in its slots' near parts (memtest.py; the declaration's tag has the figures) Earlier: co.h's positional state renamed from emote_data.cpp's FAIL_IF texts 0xBA147C / 0xBA1404 ('PositionalState', 'Get_Type() != PositionalStateClass::CLIENT_SIDE_PROCEDURAL'; S9A 2026-11-15)",
-  "replaces": "?Unknown_28@ClientSideProceduralPositionalStateClass@@UAEPAVPositionalStateClass@@XZ"
+  "replaces": "?Unknown_28@Unknown718D70Class@@UAEPAVPositionalStateClass@@XZ"
  },
  {
   "address": "0x718E80",
@@ -14815,7 +14815,7 @@
   "address": "0x710A20",
   "symbol": "?Tick@ShipState@@UAEXXZ",
   "evidence": "thunk order (AP2, run 2026-12-04): Tick lands in its slots' near parts (memtest.py; the declaration's tag has the figures) Earlier: agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was Unknown710530Class::Unknown_08",
-  "replaces": "?Unknown_08@ShipState@@UAEXXZ"
+  "replaces": "?Unknown_08@AdvancedMotionClass@@UAEXXZ"
  },
  {
   "address": "0x711050",
@@ -14833,43 +14833,43 @@
   "address": "0x711520",
   "symbol": "?Update@ShipState@@UAEXI@Z",
   "evidence": "thunk order (AP2, run 2026-12-04): Update lands in its slots' near parts (memtest.py; the declaration's tag has the figures) Earlier: agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was Unknown710530Class::Unknown_04",
-  "replaces": "?Unknown_04@ShipState@@UAEXI@Z"
+  "replaces": "?Unknown_04@AdvancedMotionClass@@UAEXI@Z"
  },
  {
   "address": "0x7115F0",
   "symbol": "?Clone@ShipState@@UAEPAVSimState@@XZ",
   "evidence": "thunk order (AP2, run 2026-12-04): Clone lands in its slots' near parts (memtest.py; the declaration's tag has the figures) Earlier: agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was Unknown710530Class::Unknown_0C",
-  "replaces": "?Unknown_0C@ShipState@@UAEPAVSimState@@XZ"
+  "replaces": "?Unknown_0C@AdvancedMotionClass@@UAEPAVUnknown710030Class@@XZ"
  },
  {
   "address": "0x7117A0",
   "symbol": "?Get_Matrix@ShipState@@UAEAAVMatrix3D@@XZ",
   "evidence": "thunk order (AP2, run 2026-12-04): Get_Matrix lands in its slots' near parts (memtest.py; the declaration's tag has the figures) Earlier: agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was Unknown710530Class::Unknown_10",
-  "replaces": "?Unknown_10@ShipState@@UAEPAVMatrix3D@@XZ"
+  "replaces": "?Unknown_10@AdvancedMotionClass@@UAEPAVMatrix3D@@XZ"
  },
  {
   "address": "0x7117D0",
   "symbol": "?Get_Velocity@ShipState@@UAE?AVVector3@@XZ",
   "evidence": "thunk order (AP2, run 2026-12-04): Get_Velocity lands in its slots' near parts (memtest.py; the declaration's tag has the figures) Earlier: agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was Unknown710530Class::Unknown_14",
-  "replaces": "?Unknown_14@ShipState@@UAE?AVVector3@@XZ"
+  "replaces": "?Unknown_14@AdvancedMotionClass@@UAE?AVVector3@@XZ"
  },
  {
   "address": "0x711930",
   "symbol": "?Get_Speed@ShipState@@UAEMXZ",
   "evidence": "thunk order (AP2, run 2026-12-04): Get_Speed lands in its slots' near parts (memtest.py; the declaration's tag has the figures) Earlier: agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was Unknown710530Class::Unknown_18",
-  "replaces": "?Unknown_18@ShipState@@UAEMXZ"
+  "replaces": "?Unknown_18@AdvancedMotionClass@@UAEMXZ"
  },
  {
   "address": "0x711950",
   "symbol": "?Get_Rotation_Rate@ShipState@@UAE?AVVector3@@XZ",
   "evidence": "thunk order (AP2, run 2026-12-04): Get_Rotation_Rate lands in its slots' near parts (memtest.py; the declaration's tag has the figures) Earlier: agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was Unknown710530Class::Unknown_1C",
-  "replaces": "?Unknown_1C@ShipState@@UAE?AVVector3@@XZ"
+  "replaces": "?Unknown_1C@AdvancedMotionClass@@UAE?AVVector3@@XZ"
  },
  {
   "address": "0x711980",
   "symbol": "?Get_Desired_Rotation@ShipState@@UBE?AVVector3@@XZ",
   "evidence": "thunk order (AP2, run 2026-12-04): Get_Desired_Rotation lands in its slots' near parts (memtest.py; the declaration's tag has the figures) Earlier: agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was Unknown710530Class::Unknown_20",
-  "replaces": "?Unknown_20@ShipState@@UAE?AVVector3@@XZ"
+  "replaces": "?Unknown_20@AdvancedMotionClass@@UAE?AVVector3@@XZ"
  },
  {
   "address": "0x7119B0",
@@ -15007,7 +15007,7 @@
   "address": "0x713ED0",
   "symbol": "?Get_Rotation_Rate@ComponentState@@UAE?AVVector3@@XZ",
   "evidence": "thunk order (AP2, run 2026-12-04): Get_Rotation_Rate lands in its slots' near parts (memtest.py; the declaration's tag has the figures) Earlier: agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was Unknown713D70Class::Unknown_1C",
-  "replaces": "?Unknown_1C@ComponentState@@UAE?AVVector3@@XZ"
+  "replaces": "?Unknown_1C@ComponentMotionClass@@UAE?AVVector3@@XZ"
  },
  {
   "address": "0x713F00",
@@ -15031,31 +15031,31 @@
   "address": "0x714010",
   "symbol": "?Clone@ComponentState@@UAEPAVSimState@@XZ",
   "evidence": "thunk order (AP2, run 2026-12-04): Clone lands in its slots' near parts (memtest.py; the declaration's tag has the figures) Earlier: agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was Unknown713D70Class::Unknown_0C",
-  "replaces": "?Unknown_0C@ComponentState@@UAEPAVSimState@@XZ"
+  "replaces": "?Unknown_0C@ComponentMotionClass@@UAEPAVUnknown710030Class@@XZ"
  },
  {
   "address": "0x7141D0",
   "symbol": "?Tick@ComponentState@@UAEXXZ",
   "evidence": "thunk order (AP2, run 2026-12-04): Tick lands in its slots' near parts (memtest.py; the declaration's tag has the figures) Earlier: agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was Unknown713D70Class::Unknown_08",
-  "replaces": "?Unknown_08@ComponentState@@UAEXXZ"
+  "replaces": "?Unknown_08@ComponentMotionClass@@UAEXXZ"
  },
  {
   "address": "0x714250",
   "symbol": "?Get_Matrix@ComponentState@@UAEAAVMatrix3D@@XZ",
   "evidence": "thunk order (AP2, run 2026-12-04): Get_Matrix lands in its slots' near parts (memtest.py; the declaration's tag has the figures) Earlier: agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was Unknown713D70Class::Unknown_10",
-  "replaces": "?Unknown_10@ComponentState@@UAEPAVMatrix3D@@XZ"
+  "replaces": "?Unknown_10@ComponentMotionClass@@UAEPAVMatrix3D@@XZ"
  },
  {
   "address": "0x714270",
   "symbol": "?Get_Speed@ComponentState@@UAEMXZ",
   "evidence": "thunk order (AP2, run 2026-12-04): Get_Speed lands in its slots' near parts (memtest.py; the declaration's tag has the figures) Earlier: agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was Unknown713D70Class::Unknown_18",
-  "replaces": "?Unknown_18@ComponentState@@UAEMXZ"
+  "replaces": "?Unknown_18@ComponentMotionClass@@UAEMXZ"
  },
  {
   "address": "0x7142C0",
   "symbol": "?Get_Velocity@ComponentState@@UAE?AVVector3@@XZ",
   "evidence": "thunk order (AP2, run 2026-12-04): Get_Velocity lands in its slots' near parts (memtest.py; the declaration's tag has the figures) Earlier: agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was Unknown713D70Class::Unknown_14",
-  "replaces": "?Unknown_14@ComponentState@@UAE?AVVector3@@XZ"
+  "replaces": "?Unknown_14@ComponentMotionClass@@UAE?AVVector3@@XZ"
  },
  {
   "address": "0x75F750",
@@ -15955,13 +15955,13 @@
   "address": "0x718510",
   "symbol": "??0ClientSideHermitePositionalStateClass@@QAE@IIVVector3@@0PAVPositionalStateClass@@@Z",
   "evidence": "thunk order (AP2, run 2026-12-04): the constructor hits its slot under the class's retail name only with unsigned times (int misses by 2917 buckets)",
-  "replaces": "??0ClientSideHermitePositionalStateClass@@QAE@HHVVector3@@0PAVPositionalStateClass@@@Z"
+  "replaces": "??0SplinePositionalStateClass@@QAE@HHVVector3@@0PAVPositionalStateClass@@@Z"
  },
  {
   "address": "0x718650",
   "symbol": "?Get_Old_State@ClientSideHermitePositionalStateClass@@UAEPAVPositionalStateClass@@XZ",
   "evidence": "thunk order (AP2, run 2026-12-04): Get_Old_State lands in its slots' near parts (memtest.py; the declaration's tag has the figures)",
-  "replaces": "?Unknown_28@ClientSideHermitePositionalStateClass@@UAEPAVPositionalStateClass@@XZ"
+  "replaces": "?Unknown_28@SplinePositionalStateClass@@UAEPAVPositionalStateClass@@XZ"
  },
  {
   "address": "0x718670",
@@ -15979,7 +15979,7 @@
   "address": "0x7186B0",
   "symbol": "?Get_Spline@ClientSideHermitePositionalStateClass@@UAEPAVHermiteSpline3DClass@@XZ",
   "evidence": "thunk order (AP2, run 2026-12-04): Get_Spline lands in its slots' near parts (memtest.py; the declaration's tag has the figures) Earlier: agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was Unknown718510Class::Unknown_30",
-  "replaces": "?Unknown_30@ClientSideHermitePositionalStateClass@@UAEPAVHermiteSpline3DClass@@XZ"
+  "replaces": "?Unknown_30@SplinePositionalStateClass@@UAEPAVHermiteSpline3DClass@@XZ"
  },
  {
   "address": "0x718770",
@@ -23031,13 +23031,13 @@
   "address": "0x710050",
   "symbol": "?Get_Desired_Rotation@SimState@@UBE?AVVector3@@XZ",
   "evidence": "thunk order (AP2, run 2026-12-04): Get_Desired_Rotation lands in its slots' near parts (memtest.py; the declaration's tag has the figures)",
-  "replaces": "?Unknown_20@SimState@@UAE?AVVector3@@XZ"
+  "replaces": "?Unknown_20@Unknown710030Class@@UAE?AVVector3@@XZ"
  },
  {
   "address": "0x7100E0",
   "symbol": "?Update@SimState@@UAEXI@Z",
   "evidence": "thunk order (AP2, run 2026-12-04): Update lands in its slots' near parts (memtest.py; the declaration's tag has the figures)",
-  "replaces": "?Unknown_04@SimState@@UAEXI@Z"
+  "replaces": "?Unknown_04@Unknown710030Class@@UAEXI@Z"
  },
  {
   "address": "0x712C60",
