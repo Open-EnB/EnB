@@ -10,8 +10,8 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 5 | the client names it (a string, RTTI, an assert, `__FILE__`, the thunk order) | 1818 | 661 |
 | 4 | unused | 0 | 0 |
 | 3 | two models agree, and the name follows the conventions | 6313 | 0 |
-| 2 | one namer's description of what it is or does | 6957 | 3222 |
-| 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 18669 | 5193 |
+| 2 | one namer's description of what it is or does | 6965 | 3222 |
+| 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 18653 | 5184 |
 
 ## For review (score 3 and below)
 
@@ -7775,20 +7775,9 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_B7967C` | `app/client/ui_analyze.cpp:47` | neutral (D10) |
 | 1 | `Unknown_B796A8` | `app/client/ui_analyze.cpp:49` | neutral (D10) |
 | 1 | `Unknown_AEF0EC` | `app/client/ui_analyze.cpp:50` | neutral (D10): what 0x546090 stores (read from .rdata) |
-| 1 | `Unknown_Find_Valid_Field` | `app/client/ui_analyze.cpp:70` | neutral (D10) |
-| 1 | `root` | `app/client/ui_analyze.cpp:70` | neutral |
-| 1 | `name` | `app/client/ui_analyze.cpp:70` | neutral |
-| 1 | `n` | `app/client/ui_analyze.cpp:70` | neutral |
-| 1 | `r` | `app/client/ui_analyze.cpp:70` | neutral |
-| 1 | `t` | `app/client/ui_analyze.cpp:70` | neutral |
-| 1 | `Unknown_Find_Field` | `app/client/ui_analyze.cpp:70` | untagged neutral name |
-| 1 | `Unknown_Find_Valid` | `app/client/ui_analyze.cpp:71` | neutral (D10) |
-| 1 | `root` | `app/client/ui_analyze.cpp:71` | neutral |
-| 1 | `name` | `app/client/ui_analyze.cpp:71` | neutral |
 | 1 | `Unknown5BB320Class` | `app/client/ui_analyze.cpp:83` | untagged neutral name |
 | 1 | `Unknown0AC` | `app/client/ui_analyze.cpp:84` | untagged neutral name |
 | 1 | `Unknown0D0` | `app/client/ui_analyze.cpp:85` | untagged neutral name |
-| 1 | `Unknown10C` | `app/client/ui_analyze.cpp:87` | untagged neutral name |
 | 1 | `Unknown114` | `app/client/ui_analyze.cpp:89` | untagged neutral name |
 | 1 | `Unknown118` | `app/client/ui_analyze.cpp:90` | untagged neutral name |
 | 1 | `Unknown_BE67BC` | `app/client/ui_analyze.cpp:94` | untagged neutral name |
@@ -7814,15 +7803,16 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_Find_Set_Field` | `app/client/ui_analyze.cpp:333` | untagged neutral name |
 | 1 | `UnknownB013ECEnum` | `app/client/ui_analyze.cpp:348` | untagged neutral name |
 | 1 | `Unknown_545E40` | `app/client/ui_analyze.cpp:388` | untagged neutral name |
+| 1 | `Unknown_Find_Field` | `app/client/ui_analyze.cpp:395` | untagged neutral name |
 | 1 | `Unknown_69F440` | `app/client/ui_analyze.cpp:410` | untagged neutral name |
 | 1 | `Unknown_545D30` | `app/client/ui_analyze.cpp:418` | untagged neutral name |
 | 1 | `Unknown_Find_Changed_Field_By_Name` | `app/client/ui_analyze.cpp:520` | untagged neutral name |
 | 1 | `Unknown_74D990` | `app/client/ui_analyze.cpp:563` | untagged neutral name |
 | 1 | `Unknown_8C` | `app/client/ui_analyze.cpp:574` | untagged neutral name |
 | 1 | `UnknownB0122CEnum` | `app/client/ui_analyze.cpp:660` | untagged neutral name |
-| 1 | `Unknown_5461C0` | `app/client/ui_analyze.cpp:670` | untagged neutral name |
-| 1 | `Unknown2C_06` | `app/client/ui_analyze.cpp:735` | untagged neutral name |
-| 1 | `Unknown_495FD0` | `app/client/ui_analyze.cpp:744` | untagged neutral name |
+| 1 | `Unknown_5461C0` | `app/client/ui_analyze.cpp:715` | untagged neutral name |
+| 1 | `Unknown2C_06` | `app/client/ui_analyze.cpp:733` | untagged neutral name |
+| 1 | `Unknown_495FD0` | `app/client/ui_analyze.cpp:742` | untagged neutral name |
 | 1 | `ui_analyze.h` | `app/client/ui_analyze.h:3` | provisional header name for ui_analyze.cpp |
 | 1 | `UI_OPEN` | `app/client/ui_analyze.h:20` | neutral (D10) |
 | 1 | `Unknown5BB320Class` | `app/client/ui_analyze.h:26` | untagged neutral name |
@@ -7842,22 +7832,16 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_545D30` | `app/client/ui_analyze.h:42` | untagged neutral name |
 | 1 | `Unknown_545E40` | `app/client/ui_analyze.h:43` | untagged neutral name |
 | 1 | `Unknown_546000` | `app/client/ui_analyze.h:44` | untagged neutral name |
-| 1 | `level` | `app/client/ui_analyze.h:46` | neutral |
-| 1 | `a` | `app/client/ui_analyze.h:46` | neutral |
-| 1 | `b` | `app/client/ui_analyze.h:46` | neutral |
-| 1 | `c` | `app/client/ui_analyze.h:46` | neutral |
 | 1 | `Unknown_5461C0` | `app/client/ui_analyze.h:46` | untagged neutral name |
-| 1 | `Unknown0AC` | `app/client/ui_analyze.h:48` | untagged neutral name |
-| 1 | `Unknown0D0` | `app/client/ui_analyze.h:49` | untagged neutral name |
-| 1 | `Unknown0D4` | `app/client/ui_analyze.h:50` | untagged neutral name |
-| 1 | `Unknown10C` | `app/client/ui_analyze.h:56` | untagged neutral name |
-| 1 | `Unknown114` | `app/client/ui_analyze.h:58` | untagged neutral name |
-| 1 | `Unknown118` | `app/client/ui_analyze.h:59` | untagged neutral name |
-| 1 | `Unknown_Find_Field` | `app/client/ui_attrb.cpp:102` | untagged neutral name |
-| 1 | `Unknown_Find_Set_Layer` | `app/client/ui_attrb.cpp:103` | neutral: neutral (D10): one more inline layer over the set find (0x547FD0: its Cast goes out of line first, the changed find's stays inline as the client's)	// device (D302): inline-layer, holds 0x547FD0 |
-| 1 | `Unknown_Find_Changed` | `app/client/ui_attrb.cpp:106` | neutral: neutral (D10), as ui_avatar_cust.cpp's |
-| 1 | `n` | `app/client/ui_attrb.cpp:106` | neutral: parameter of Unknown_Find_Changed |
-| 1 | `t` | `app/client/ui_attrb.cpp:106` | neutral: parameter of Unknown_Find_Changed |
+| 1 | `level` | `app/client/ui_analyze.h:47` | neutral |
+| 1 | `a` | `app/client/ui_analyze.h:47` | neutral |
+| 1 | `b` | `app/client/ui_analyze.h:47` | neutral |
+| 1 | `c` | `app/client/ui_analyze.h:47` | neutral |
+| 1 | `Unknown0AC` | `app/client/ui_analyze.h:49` | untagged neutral name |
+| 1 | `Unknown0D0` | `app/client/ui_analyze.h:50` | untagged neutral name |
+| 1 | `Unknown0D4` | `app/client/ui_analyze.h:51` | untagged neutral name |
+| 1 | `Unknown114` | `app/client/ui_analyze.h:59` | untagged neutral name |
+| 1 | `Unknown118` | `app/client/ui_analyze.h:60` | untagged neutral name |
 | 1 | `UnknownAC` | `app/client/ui_attrb.cpp:118` | untagged neutral name |
 | 1 | `Unknown_7E4350` | `app/client/ui_attrb.cpp:127` | untagged neutral name |
 | 1 | `Unknown_BE67BC` | `app/client/ui_attrb.cpp:140` | untagged neutral name |
@@ -21553,30 +21537,38 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `analyze` | `app/client/ui_analyze.cpp:588` | builder: whether the item's Mode is analysis (2) |
 | 2 | `mode` | `app/client/ui_analyze.cpp:625` | builder |
 | 2 | `current` | `app/client/ui_analyze.cpp:660` | builder |
+| 2 | `categories` | `app/client/ui_analyze.cpp:662` | builder: the PrimaryCategories field |
 | 2 | `category` | `app/client/ui_analyze.cpp:667` | builder |
-| 2 | `failure` | `app/client/ui_analyze.cpp:701` | builder: the FailureMessage field |
+| 2 | `failure` | `app/client/ui_analyze.cpp:699` | builder: the FailureMessage field |
 | 2 | `UI_CLOSED` | `app/client/ui_analyze.h:19` | builder: the assert's |
 | 2 | `Activate` | `app/client/ui_analyze.h:32` | d24: override of the NAME 5 virtual |
 | 2 | `Process_Input` | `app/client/ui_analyze.h:35` | d24: InterfaceClass's / override of the NAME 5 virtual |
-| 2 | `Unknown_If_Set` | `app/client/ui_attrb.cpp:101` | builder: t when it is set (+0x70), else NULL |
-| 2 | `t` | `app/client/ui_attrb.cpp:101` | builder: parameter of Unknown_If_Set |
-| 2 | `Unknown_Find_Set` | `app/client/ui_attrb.cpp:102` | builder: the set field named name; the check one inline level below the find keeps the null merge unthreaded (0x547C20, 0x547FD0) |
-| 2 | `root` | `app/client/ui_attrb.cpp:102` | builder: parameter of Unknown_Find_Set |
-| 2 | `name` | `app/client/ui_attrb.cpp:102` | builder: parameter of Unknown_Find_Set |
-| 2 | `aux_name` | `app/client/ui_attrb.cpp:102` | builder: parameter of Unknown_Find_Set |
-| 2 | `root` | `app/client/ui_attrb.cpp:103` | builder: parameter of Unknown_Find_Set_Layer |
-| 2 | `name` | `app/client/ui_attrb.cpp:103` | builder: parameter of Unknown_Find_Set_Layer |
+| 2 | `Update_Category_Icons` | `app/client/ui_analyze.h:46` | builder: the three columns' icons for the pick (as ui_manu.cpp's Update_Category_Icon per level) |
+| 2 | `a` | `app/client/ui_analyze.h:46` | builder: parameter of Update_Category_Icons |
+| 2 | `b` | `app/client/ui_analyze.h:46` | builder: parameter of Update_Category_Icons |
+| 2 | `c` | `app/client/ui_analyze.h:46` | builder: parameter of Update_Category_Icons |
+| 2 | `TargetAuxData` | `app/client/ui_analyze.h:57` | builder: as ui_manu.h's TargetAuxData, the same root of the same screen pair (C12); was Unknown10C |
 | 2 | `avatar` | `app/client/ui_attrb.cpp:227` | builder: holds Client->As_Space_Client()->Unknown_74C840(Client->Get_Avatar_ID()) |
 | 2 | `aux` | `app/client/ui_attrb.cpp:269` | builder: the space client's aux data root |
 | 2 | `field` | `app/client/ui_attrb.cpp:271` | builder |
 | 2 | `level` | `app/client/ui_attrb.cpp:300` | builder |
-| 2 | `money` | `app/client/ui_attrb.cpp:320` | builder |
-| 2 | `field` | `app/client/ui_attrb.cpp:321` | builder |
+| 2 | `AttributesPanelClass::Find_Money` | `app/client/ui_attrb.cpp:318` | builder: the space client's aux data root, as the caller's |
+| 2 | `aux` | `app/client/ui_attrb.cpp:318` | builder: parameter of AttributesPanelClass::Find_Money |
+| 2 | `AttributesPanelClass::Find_XP_Debt` | `app/client/ui_attrb.cpp:324` | builder: the space client's aux data root, as the caller's |
+| 2 | `aux` | `app/client/ui_attrb.cpp:324` | builder: parameter of AttributesPanelClass::Find_XP_Debt |
+| 2 | `money` | `app/client/ui_attrb.cpp:333` | builder |
+| 2 | `field` | `app/client/ui_attrb.cpp:334` | builder |
 | 2 | `rank` | `app/client/ui_attrb.cpp:384` | builder: the avatar's Rank field (set, or changed) |
 | 2 | `aux` | `app/client/ui_attrb.cpp:399` | builder: the space client's aux data root |
 | 2 | `debt` | `app/client/ui_attrb.cpp:400` | builder |
+| 2 | `value` | `app/client/ui_attrb.cpp:408` | builder: the debt's value (0 without the field) |
 | 2 | `Activate` | `app/client/ui_attrb.h:26` | d24: override of the NAME 5 virtual |
 | 2 | `Process_Input` | `app/client/ui_attrb.h:30` | d24: override of the NAME 5 virtual |
+| 2 | `Find_Money` | `app/client/ui_attrb.h:37` | builder: what they return |
+| 2 | `Find_Money` | `app/client/ui_attrb.h:37` | builder: parameter of Find_Money |
+| 2 | `aux` | `app/client/ui_attrb.h:37` | builder: parameter of Find_Money |
+| 2 | `Find_XP_Debt` | `app/client/ui_attrb.h:37` | builder: parameter of Find_Money |
+| 2 | `aux` | `app/client/ui_attrb.h:37` | builder: parameter of Find_Money |
 | 2 | `Process_Input` | `app/client/ui_attrb.h:64` | d24: override of the NAME 5 virtual |
 | 2 | `id` | `app/client/ui_attrb_skill_panel.cpp:139` | builder: the client's AvatarID |
 | 2 | `info` | `app/client/ui_attrb_skill_panel.cpp:160` | builder: what it holds |
@@ -28142,12 +28134,12 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 3 | `Update_Changed_Texts` | `app/client/ui_analyze.h:38` | agree qwen+sonnet; was Unknown_545190 |
 | 3 | `Start_Analysis` | `app/client/ui_analyze.h:40` | agree qwen+sonnet; was Unknown_5458B0 |
 | 3 | `Show_Failure_Message` | `app/client/ui_analyze.h:45` | agree qwen+sonnet; was Unknown_546090 |
-| 3 | `ResultStrip` | `app/client/ui_analyze.h:51` | agree qwen+sonnet; was Unknown0D8 |
-| 3 | `OverStrip` | `app/client/ui_analyze.h:52` | agree qwen+sonnet; was Unknown0DC |
-| 3 | `Buttons` | `app/client/ui_analyze.h:53` | agree qwen+sonnet; was Unknown0E0 |
-| 3 | `CategoryIcons` | `app/client/ui_analyze.h:54` | agree qwen+sonnet; was Unknown0FC |
-| 3 | `State` | `app/client/ui_analyze.h:55` | agree qwen+sonnet: the destructor's G_ASSERT 'State == UI_CLOSED' |
-| 3 | `IsAnalyzing` | `app/client/ui_analyze.h:57` | agree qwen+sonnet; was Unknown110 |
+| 3 | `ResultStrip` | `app/client/ui_analyze.h:52` | agree qwen+sonnet; was Unknown0D8 |
+| 3 | `OverStrip` | `app/client/ui_analyze.h:53` | agree qwen+sonnet; was Unknown0DC |
+| 3 | `Buttons` | `app/client/ui_analyze.h:54` | agree qwen+sonnet; was Unknown0E0 |
+| 3 | `CategoryIcons` | `app/client/ui_analyze.h:55` | agree qwen+sonnet; was Unknown0FC |
+| 3 | `State` | `app/client/ui_analyze.h:56` | agree qwen+sonnet: the destructor's G_ASSERT 'State == UI_CLOSED' |
+| 3 | `IsAnalyzing` | `app/client/ui_analyze.h:58` | agree qwen+sonnet; was Unknown110 |
 | 3 | `AttributesPanelClass` | `app/client/ui_attrb.h:19` | agree qwen+sonnet; was Unknown546A80Class: neutral (D10), as ui_attrb_skills.cpp's |
 | 3 | `Set_Level_Text` | `app/client/ui_attrb.h:32` | agree qwen+sonnet; was Unknown_547730: neutral |
 | 3 | `Update_Levels` | `app/client/ui_attrb.h:33` | agree qwen+sonnet; was Unknown_5477C0: neutral (true: every set field, false: the changed ones) |
