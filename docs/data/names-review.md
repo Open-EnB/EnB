@@ -10,8 +10,8 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 5 | the client names it (a string, RTTI, an assert, `__FILE__`, the thunk order) | 1818 | 661 |
 | 4 | unused | 0 | 0 |
 | 3 | two models agree, and the name follows the conventions | 6313 | 0 |
-| 2 | one namer's description of what it is or does | 6955 | 3222 |
-| 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 18671 | 5193 |
+| 2 | one namer's description of what it is or does | 6957 | 3222 |
+| 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 18669 | 5193 |
 
 ## For review (score 3 and below)
 
@@ -11339,11 +11339,9 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown64` | `app/client/ui_petition_player_entry.cpp:291` | untagged neutral name |
 | 1 | `Unknown_6870E0` | `app/client/ui_petition_player_entry.cpp:291` | untagged neutral name |
 | 1 | `Unknown_4BE9D0` | `app/client/ui_petition_player_entry.cpp:299` | untagged neutral name |
-| 1 | `t` | `app/client/ui_petition_player_entry.cpp:303` | neutral: parameter of t |
-| 1 | `Unknown_Find_Set_Field` | `app/client/ui_petition_player_entry.cpp:303` | untagged neutral name |
-| 1 | `Unknown_Find_Field` | `app/client/ui_petition_player_entry.cpp:303` | untagged neutral name |
 | 1 | `Unknown_74` | `app/client/ui_petition_player_entry.cpp:310` | untagged neutral name |
 | 1 | `t` | `app/client/ui_petition_player_entry.cpp:320` | neutral (D10) |
+| 1 | `Unknown_Find_Set_Field` | `app/client/ui_petition_player_entry.cpp:320` | untagged neutral name |
 | 1 | `Unknown_74D990` | `app/client/ui_petition_player_entry.cpp:333` | untagged neutral name |
 | 1 | `ui_petition_player_entry.h` | `app/client/ui_petition_player_entry.h:4` | provisional header name for ui_petition_player_entry.cpp |
 | 1 | `UIPetitionPlayerNameClass` | `app/client/ui_petition_player_entry.h:12` | neutral, after its member NameEditor |
@@ -19846,11 +19844,13 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `sector` | `app/client/galaxy_map_pip.cpp:166` | builder |
 | 2 | `aux` | `app/client/galaxy_map_pip.cpp:412` | builder: the space client's AuxData |
 | 2 | `sector` | `app/client/galaxy_map_pip.cpp:414` | builder |
+| 2 | `v` | `app/client/galaxy_map_pip.cpp:419` | builder: the home bounds |
 | 2 | `galaxy_map_pip.h` | `app/client/galaxy_map_pip.h:16` | d24: header name assumed from the client's galaxy_map_pip.cpp |
 | 2 | `modified` | `app/client/galaxy_map_pip.h:53` | builder: parameter of Unknown_1C |
 | 2 | `modified` | `app/client/galaxy_map_pip.h:54` | builder: parameter of Unknown_20 |
 | 2 | `modified` | `app/client/galaxy_map_pip.h:55` | builder: parameter of Unknown_24 |
 | 2 | `sphere` | `app/client/galaxy_map_pip.h:65` | Center, then Radius / tan(fov / 2) |
+| 2 | `Get_Renderer` | `app/client/galaxy_map_pip.h:66` | builder: what it returns |
 | 2 | `Debug` | `app/client/galaxy_map_pip.h:67` | the command line's |
 | 2 | `FocalPoint` | `app/client/galaxy_map_pip.h:69` | what it holds |
 | 2 | `Target` | `app/client/galaxy_map_pip.h:70` | what it holds |
@@ -21496,6 +21496,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `prompt` | `app/client/textgadg.h:57` | builder: the asserts' |
 | 2 | `Get_Text_Length` | `app/client/textgadg.h:60` | what it does |
 | 2 | `Get_Hidden_Text` | `app/client/textgadg.h:62` | what it does |
+| 2 | `Has_Text` | `app/client/textgadg.h:64` | builder: Set_Has_Text's flag |
 | 2 | `Edit` | `app/client/textgadg.h:65` | what it holds |
 | 2 | `Active` | `app/client/textgadg.h:71` | what slot +0x74 sets |
 | 2 | `Next` | `app/client/textgadg.h:72` | what slot +0x2C does with it |
@@ -22326,7 +22327,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `Process_Input` | `app/client/ui_petition_player.h:24` | d24: InterfaceClass's / override of the NAME 5 virtual |
 | 2 | `Page` | `app/client/ui_petition_player.h:29` | what it holds |
 | 2 | `choice` | `app/client/ui_petition_player_entry.cpp:179` | builder: the assert's |
-| 2 | `t` | `app/client/ui_petition_player_entry.cpp:303` | builder |
 | 2 | `sclient` | `app/client/ui_petition_player_entry.cpp:315` | builder: the FAIL_IF's |
 | 2 | `Process_Input` | `app/client/ui_petition_player_entry.h:19` | d24: override of the NAME 5 virtual |
 | 2 | `NameEditor` | `app/client/ui_petition_player_entry.h:23` | builder: the FAIL_IF '!NameEditor' |
