@@ -33,7 +33,7 @@ public:
 	void Unknown_5E8580(int index);						// 0x5E8580 (a row clicked: BUTTON01 on)  // NAME 1 [index]: neutral
 	void Unknown_5E85F0(int key);						// 0x5E85F0 (the buttons per state: join the selected channel, private, OK)  // NAME 1 [key]: what 0x5E7E60 passes
 	void Unknown_5E8860(bool on);						// 0x5E8860 (the buttons and rows' slot +0x40)  // NAME 1 [on]: GadgetClass's
-	void Request_List();								// 0x5E8930 (chat request 25 or 27 per state)	// NAME 3 agree qwen+sonnet; was Unknown_5E8930
+	private: void Request_List(); public:								// 0x5E8930 (chat request 25 or 27 per state)	// NAME 5 thunk probable agree qwen+sonnet; was Unknown_5E8930: one access edit on the class, chance per slot in sigpass (probable)
 	void Unknown_5E8C20();								// 0x5E8C20 (the title and the buttons' texts per state)  // NAME 1 neutral
 	void Set_Channel_List(int state, std::vector<std::string> names);	// 0x5E8E30 (cpacket.cpp: CLIENT_CHAT_LIST 164, the list for state)  // NAME 3 agree qwen+sonnet [state 1 neutral, names 1 neutral]; was Unknown_5E8E30: neutral
 	void Unknown_5E8FF0(int state, std::string name);	// 0x5E8FF0 (cpacket.cpp: CLIENT_CHAT_EVENT 165, one added)  // NAME 3 agree qwen+sonnet [name, state 1 neutral]: neutral

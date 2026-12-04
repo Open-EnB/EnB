@@ -39,7 +39,7 @@ public:
 	bool Update_Categories();								// 0x651EC0 (the categories from the inventory's item types; inline in 0x651C30 / 0x651D10)	// NAME 3 agree qwen+sonnet; was Unknown_651EC0
 	void Select_Category(int index);						// 0x651F60 (the category: clamped to the shown ones, -2 none)  // NAME 3 agree qwen+sonnet [index 1 neutral]; was Unknown_651F60: neutral
 	void Show_Buy_Back();								// 0x652030 (the buy-back category -3: every item the three inventories hold)	// NAME 3 agree qwen+sonnet; was Unknown_652030
-	void Update_Category_Buttons();								// 0x652360 (FAIL_IFs '!bttn' l.674, '!font' l.680: the six category buttons)	// NAME 3 agree qwen+sonnet; was Unknown_652360
+	private: void Update_Category_Buttons(); public:								// 0x652360 (FAIL_IFs '!bttn' l.674, '!font' l.680: the six category buttons)	// NAME 5 thunk probable agree qwen+sonnet; was Unknown_652360: one access edit on the class, chance per slot in sigpass (probable)
 	void Update_Credits(bool force);					// 0x652450 (FAIL_IF '!font' l.699: the credits text)  // NAME 3 agree qwen+sonnet [force 3 agree]; was Unknown_652450: neutral
 	void Unknown_652670();								// 0x652670 (+0x150's three inventories, made once: types 1, 2, 3)  // NAME 1 neutral
 	void Unknown_652890();								// 0x652890 (FAIL_IFs '!bttn' l.729, '!sd_render' l.732, '!trade_render' l.735: the purchase asked, +0x174 1)  // NAME 1 neutral

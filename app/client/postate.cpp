@@ -324,7 +324,7 @@ ShipPositionalStateClass::ShipPositionalStateClass(unsigned int time, AdvancedPo
 	Extrap = new ShipNode(packet);
 }
 
-ShipPositionalStateClass::ShipPositionalStateClass(SpaceClientClass *client, FormationPositionalUpdatePacketClass *packet) :
+ShipPositionalStateClass::ShipPositionalStateClass(ClientClass *client, FormationPositionalUpdatePacketClass *packet) :
 	UpdatePeriodLerp(0, 0, 0, 0),
 	IsPlayer(false)
 {
@@ -538,7 +538,7 @@ AvatarPositionalStateClass::AvatarPositionalStateClass(unsigned int time, Advanc
 	IsPlayer = true;
 }
 
-AvatarPositionalStateClass::AvatarPositionalStateClass(SpaceClientClass *client, FormationPositionalUpdatePacketClass *packet) :
+AvatarPositionalStateClass::AvatarPositionalStateClass(ClientClass *client, FormationPositionalUpdatePacketClass *packet) :
 	ShipPositionalStateClass(client, packet),
 	MovementID(0),
 	InputPending(false),

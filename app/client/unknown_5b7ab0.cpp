@@ -7,7 +7,7 @@
 #include "unknown_5b7ab0.h"
 #include "..\shared\auth_product.h"
 // 0x5B7AB0
-MenuInterfaceClass::MenuInterfaceClass(UIViewClass *view, const LayerClass &layer) :
+MenuInterfaceClass::MenuInterfaceClass(UIViewClass *view, LayerClass &layer) :	// NAME 5 thunk probable [view 2 builder, layer 2 builder]: non-const LayerClass &
 	MeshInterfaceClass(NULL, view, layer)
 {
 	InterfaceMesh = new UIMeshClass("mu01", 2);

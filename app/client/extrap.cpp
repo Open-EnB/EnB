@@ -1905,8 +1905,8 @@ Vector3 ComponentState::Get_Velocity()
 }
 
 
-FormationNode::FormationNode(SpaceClientClass *client, FormationPositionalUpdatePacketClass *packet) :
-	Client(client),
+FormationNode::FormationNode(ClientClass *client, FormationPositionalUpdatePacketClass *packet) :
+	Client((SpaceClientClass *)client),
 	LeaderID(packet->LeaderID),
 	Offset(packet->Offset),
 	Unknown18(true)

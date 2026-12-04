@@ -160,7 +160,7 @@ class ShipPositionalStateClass : public UnknownB027A0Class  // NAME 5: thunk ord
 {
 public:
 	ShipPositionalStateClass(unsigned int time, AdvancedPositionalUpdatePacketClass *packet);	// 0x715EF0  // NAME 5 thunk confirmed [time 2 builder, packet 1 neutral]: the unsigned time: the constructor is on the thunk order only so (bucket 4134 between 4132 and 4138; int gives 8121); what the handler passes
-	ShipPositionalStateClass(SpaceClientClass *client, FormationPositionalUpdatePacketClass *packet);	// 0x716080  // NAME 1 [client, packet]: what the handler passes
+	ShipPositionalStateClass(ClientClass *client, FormationPositionalUpdatePacketClass *packet);	// 0x716080  // NAME 5 thunk probable [client, packet]: what the handler passes: ctors take ClientClass *, 3 of 70 slots, chance 9.6e-7 (S2)
 	void Update(unsigned int time, AdvancedPositionalUpdatePacketClass *packet);	// 0x716140  // NAME 5 thunk probable [time 2 builder, packet 1 neutral]; was Unknown_716140: hits with the unsigned time (2 forms tried, chance 0.0007; AP2, run 2026-12-04); what the handler passes
 	void Unknown_716220(SpaceClientClass *client, FormationPositionalUpdatePacketClass *packet);	// 0x716220  // NAME 1 [client, packet]: what the handler passes
 	bool Unknown_716390(AdvancedPositionalUpdatePacketClass *packet, StateNode *extrap, unsigned int time, unsigned int other_time);	// 0x716390  // NAME 1 neutral [packet 1 neutral, extrap 1 neutral, time 2 builder, other_time 2 builder]: neutral
@@ -188,7 +188,7 @@ class AvatarPositionalStateClass : public ShipPositionalStateClass	// NAME 5 thu
 {
 public:
 	AvatarPositionalStateClass(unsigned int time, AdvancedPositionalUpdatePacketClass *packet);	// 0x717010  // NAME 2 builder [time 2 builder, packet 1 neutral]: what the handler passes
-	AvatarPositionalStateClass(SpaceClientClass *client, FormationPositionalUpdatePacketClass *packet);	// 0x7171C0  // NAME 1 [client, packet]: what the handler passes
+	AvatarPositionalStateClass(ClientClass *client, FormationPositionalUpdatePacketClass *packet);	// 0x7171C0  // NAME 5 thunk probable [client, packet]: what the handler passes: ctors take ClientClass *, 3 of 70 slots, chance 9.6e-7 (S2)
 	void Unknown_717290(AdvancedPositionalUpdatePacketClass *packet, unsigned int time);	// 0x717290  // NAME 1 neutral [packet 1 neutral, time 2 builder]: what the handler passes
 	void Unknown_717400(FormationPositionalUpdatePacketClass *packet, SpaceClientClass *client);	// 0x717400  // NAME 1 neutral [packet 1, client 1]: what the handler passes
 	void Unknown_717430(Vector2 *zband, AuxDataClass *aux_data, unsigned int time, float *turn, float *tilt, int *move_direction, bool fixed_speed);	// 0x717430 (sclient.cpp's input; '*move_direction == 0' on line 977)  // NAME 1 neutral [zband 2, aux_data 1, time 1, turn 1, tilt 1, move_direction 5 assert, fixed_speed 1]: sclient.cpp passes &ZBand (unread); '*move_direction == 0' is the client's assert

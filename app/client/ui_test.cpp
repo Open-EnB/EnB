@@ -13,7 +13,7 @@
 
 
 // 0x64F790
-TestInterfaceClass::TestInterfaceClass(UIViewClass *view, const LayerClass &layer) :  // NAME 5 thunk confirmed
+TestInterfaceClass::TestInterfaceClass(UIViewClass *view, LayerClass &layer) :  // NAME 5 thunk confirmed
 	InterfaceMemberClass(view, layer.Scene),
 	Windows(5),
 	Files(3),

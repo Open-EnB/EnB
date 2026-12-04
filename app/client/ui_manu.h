@@ -77,7 +77,7 @@ enum
 class ManufacturingInterface : public MeshInterfaceClass  // NAME 5 thunk confirmed; was UIManuClass: 6 of 21 slots land, chance 2.6e-10 (FS 2026-12-04)
 {
 public:
-	ManufacturingInterface(StarbaseViewClass *view, const LayerClass &layer);	// 0x5AFA00 (0xBC8 bytes: 0x69F8F0's new)  // NAME 5 thunk confirmed [view 2, layer 2]
+	ManufacturingInterface(StarbaseViewClass *view, LayerClass &layer);	// 0x5AFA00 (0xBC8 bytes: 0x69F8F0's new)  // NAME 5 thunk confirmed [view 2, layer 2]
 	virtual ~ManufacturingInterface();								// 0x5AFCD0 (slot 0x5AFCA0)  // NAME 5 thunk confirmed
 	virtual void One_Time();							// 0x5AFFC0  // NAME 5 thunk confirmed; was Unknown_54: 6 of 8 hierarchy slots land, chance 4.6e-9 (FS 2026-12-04); hash-identical to Use_Time: the code (the base calls the set-up slot +0x10, MFDInterface's is a set-up body) chooses
 	virtual void Activate();							// 0x5B0BB0  // NAME 2 d24: override of the NAME 5 virtual
@@ -99,7 +99,7 @@ public:
 	void Clear_List();								// 0x5B2B40: the list emptied	// NAME 3 agree qwen+sonnet; was Unknown_5B2B40
 	void Unknown_5B2BD0(bool arg);						// 0x5B2BD0 ('PrimaryCategories')  // NAME 1 [arg]: what 0x5B2060 passes
 	void Unknown_5B2FE0();								// 0x5B2FE0 ('PrimaryCategories')  // NAME 1 neutral
-	void Update_Buttons();								// 0x5B2480: the category columns and the go button by the item's 'Validity' (0x5B1AF0 inlined twice)	// NAME 3 agree qwen+sonnet; was Unknown_5B2480
+	protected: void Update_Buttons(); public:								// 0x5B2480: the category columns and the go button by the item's 'Validity' (0x5B1AF0 inlined twice)	// NAME 5 thunk probable agree qwen+sonnet; was Unknown_5B2480: one access edit on the class, chance per slot in sigpass (probable)
 	void Update_Category_Icon(int level);						// 0x5B42F0: the icon of a category column  // NAME 3 agree qwen+sonnet [level 1 neutral]; was Unknown_5B42F0: neutral
 	void Unknown_5B2F20();								// 0x5B2F20: the known formulas listed (level 3)  // NAME 1 neutral
 	void Unknown_5B3260(const UIManuListClass *list);			// 0x5B3260: the list filled from a formula list  // NAME 1 neutral [list 1]: (D10); not testable against the thunk order (the class has no anchor)

@@ -16,7 +16,7 @@
 class MenuInterfaceClass : public MeshInterfaceClass	// NAME 3 agree qwen+sonnet; was Unknown5B7AB0Class: neutral (D10)
 {
 public:
-	MenuInterfaceClass(UIViewClass *view, const LayerClass &layer);	// 0x5B7AB0 (0x514E70 passes its view and a layer of the base's +0x1C / +0x20; the mesh made after the base)  // NAME 1 [view, layer]: what 0x514E70 passes
+	MenuInterfaceClass(UIViewClass *view, LayerClass &layer);	// 0x5B7AB0 (0x514E70 passes its view and a layer of the base's +0x1C / +0x20; the mesh made after the base)  // NAME 5 thunk probable [view 2 builder, layer 2 builder]: what 0x514E70 passes: ctors take a non-const LayerClass &, 7 of 21 slots, chance 9.0e-21 (sigpass family)
 	virtual ~MenuInterfaceClass();						// +0x00 0x5B7BA0 (deletes the mesh first; the deleting destructor 0x5B7B70)
 	virtual void One_Time();							// +0x54 0x5B7C40 (the five option buttons, then slot +0x10)  // NAME 5 thunk confirmed; was Unknown_54: 6 of 8 hierarchy slots land, chance 4.6e-9 (FS 2026-12-04); hash-identical to Use_Time: the code (the base calls the set-up slot +0x10, MFDInterface's is a set-up body) chooses
 	virtual void Activate();							// +0x58 0x5B7EE0 (the base's under a sort scope, then the idle and on animations)  // NAME 2 d24: override of the NAME 5 virtual

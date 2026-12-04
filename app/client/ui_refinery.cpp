@@ -57,7 +57,7 @@ static const char *Unknown_B85C48[] = { "Credits_TSM03a", "Go_TSM03a", "Stack_TS
 static const char *Unknown_B85C60[] = { "Refining Resource", "Attempt Succeeded" };	// NAME 1: neutral (D10)
 
 // @0x5EB810
-RefineryInterface::RefineryInterface(StarbaseViewClass *view, const LayerClass &layer) :  // NAME 5 thunk confirmed
+RefineryInterface::RefineryInterface(StarbaseViewClass *view, LayerClass &layer) :  // NAME 5 thunk confirmed
 	MeshInterfaceClass(new UIMeshClass("TSM03A", true), (UIViewClass *)view, layer),
 	StarbaseView(view),
 	Unknown0B0(NULL),

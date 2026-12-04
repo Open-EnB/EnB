@@ -6,7 +6,7 @@
 #include "..\shared\ro_funcs.h"	// Unknown_495FD0
 
 
-CheckGadgetClass::CheckGadgetClass(RenderObjClass *robj, const LayerClass &layer, unsigned int flags) :
+CheckGadgetClass::CheckGadgetClass(RenderObjClass *robj, LayerClass &layer, unsigned int flags) :
 	ButtonGadgetClass(robj, layer, 0x11, flags),
 	Checked(false)
 {

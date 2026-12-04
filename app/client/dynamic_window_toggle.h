@@ -47,8 +47,8 @@ public:
 	GadgetClass *Get_Gadget() const { return(Gadget); }											// (inline: the item examination rows)  // NAME 1 [Get_Gadget]
 
 protected:
-	static RefCountPtr<RenderObjClass> Create_Render_Object(const std::string &texture_name, const Vector2 &size);	// 0x51E2C0 (the texture through the asset manager)  // NAME 1 [Create_Render_Object]
-	static RefCountPtr<RenderObjClass> Create_Render_Object(const RefCountPtr<TextureClass> &texture, const Vector2 &size);	// 0x51E3D0 (FAIL_IF '!texture': a two-triangle quad of size)  // NAME 1 [Create_Render_Object]
+	private: static RefCountPtr<RenderObjClass> Create_Render_Object(const std::string &texture_name, const Vector2 &size); public:	// 0x51E2C0 (the texture through the asset manager)  // NAME 5 thunk probable [texture_name 2 builder, size 2 builder]: ToggleButtonDynamicWindow::Create_Render_Object private static, class family 2 of 2, chance 0.004 (S2)
+	private: static RefCountPtr<RenderObjClass> Create_Render_Object(const RefCountPtr<TextureClass> &texture, const Vector2 &size); public:	// 0x51E3D0 (FAIL_IF '!texture': a two-triangle quad of size)  // NAME 5 thunk probable [texture 2 builder, size 2 builder]: ToggleButtonDynamicWindow::Create_Render_Object private static, class family 2 of 2, chance 0.004 (S2)
 	void On_Gadget_Event(GadgetEvent *gadget_event, GadgetCollectionInterface *collection);	// 0x51E730 (FAIL_IF '!gadget_event': the next state, ToggleButtonStateEvent)  // NAME 1 [On_Gadget_Event, collection]; NAME 2 [gadget_event]: the FAIL_IF's
 
 	Vector2 ButtonSize;																			// +0x4C  // NAME 3 agree qwen+sonnet: what it holds

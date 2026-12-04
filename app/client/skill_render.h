@@ -42,7 +42,7 @@ public:
 	void Unknown_6A72E0(int ability, bool update);						// 0x6A72E0 (gd_attrb_skills.cpp's)  // NAME 1 [ability, update]: neutral
 	int Get_34() { return(Ability); }									// (gd_attrb_skills.cpp's registers)  // NAME 1: neutral (D10)
 	SkillDataClass *Peek_Skill_Data() const;								// 0x6A7310 (the slot data's skill; asserts 'sd', 'skill')  // NAME 5: thunk order probable, binary.md 5.11
-	void Set_Indicator(bool on, const RefCountPtr<RenderObjClass> &robj);	// 0x6A73C0 (onto or off the container)  // NAME 3 agree qwen+sonnet [on 1 neutral, robj 1 neutral]; was Unknown_6A73C0: neutral
+	protected: void Set_Indicator(bool on, const RefCountPtr<RenderObjClass> &robj); public:	// 0x6A73C0 (onto or off the container)  // NAME 5 thunk probable agree qwen+sonnet [on 1 neutral, robj 1 neutral]; was Unknown_6A73C0: neutral: one access edit on the class, chance per slot in sigpass (probable)
 
 	RefCountPtr<RenderObjClass> ActiveIndicator;								// +0x2C ('itemon01')	// NAME 3 agree qwen+sonnet; was Unknown2C
 	GaugeGadget *Unknown30;										// +0x30 (the 'REACTOR_BAR1' gauge)  // NAME 2 builder

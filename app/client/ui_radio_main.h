@@ -24,7 +24,7 @@ public:
 	void Set_Buttons_Enabled(bool on);						// 0x5EA260 (the buttons' slot +0x40; 'BUTTON01' / 'BUTTON03' hidden when unused)  // NAME 3 agree qwen+sonnet [on 1 neutral]; was Unknown_5EA260: GadgetClass's
 	void Unknown_5EA370();								// 0x5EA370 (chat request 4: a new channel)  // NAME 1 neutral
 	void Unknown_5EA550();								// 0x5EA550 (chat request 21 with 'none' and the channel)  // NAME 1 neutral
-	void Leave_Channel();								// 0x5EA7F0 (chat request 7: the channel left)	// NAME 3 agree qwen+sonnet; was Unknown_5EA7F0
+	private: void Leave_Channel(); public:								// 0x5EA7F0 (chat request 7: the channel left)	// NAME 5 thunk probable agree qwen+sonnet; was Unknown_5EA7F0: one access edit on the class, chance per slot in sigpass (probable)
 
 	int State;											// +0xA0 (0 the channel or none, 1 join, 2 none to join, 3 created)  // NAME 1: neutral (D10)
 	std::string Channel;								// +0xA4  // NAME 3 agree qwen+sonnet: what 0x5E9BB0 prints with it

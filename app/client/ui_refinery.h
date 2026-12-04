@@ -20,7 +20,7 @@ class UIManuListClass;			// ui_manu.cpp's formula list ('KnownFormula')
 class RefineryInterface : public MeshInterfaceClass  // NAME 5 thunk confirmed; was UIRefineryClass: 8 of 17 slots land, chance 1.9e-16 (FS 2026-12-04)
 {
 public:
-	RefineryInterface(StarbaseViewClass *view, const LayerClass &layer);	// 0x5EB810 (0xB08 bytes: 0x69F8F0's new)  // NAME 5 thunk confirmed [view 2, layer 2]
+	RefineryInterface(StarbaseViewClass *view, LayerClass &layer);	// 0x5EB810 (0xB08 bytes: 0x69F8F0's new)  // NAME 5 thunk confirmed [view 2, layer 2]
 	virtual ~RefineryInterface();							// 0x5EBA50 (G_ASSERT 'State == UI_CLOSED', l.94; deleting 0x5EBA20)  // NAME 5 thunk confirmed
 	virtual void One_Time();							// 0x5EBC30  // NAME 5 thunk confirmed; was Unknown_54: 6 of 8 hierarchy slots land, chance 4.6e-9 (FS 2026-12-04); hash-identical to Use_Time: the code (the base calls the set-up slot +0x10, MFDInterface's is a set-up body) chooses
 	virtual void Activate();							// 0x5EC270  // NAME 2 d24: override of the NAME 5 virtual
@@ -32,7 +32,7 @@ public:
 	void Select_Row(int row);						// 0x5ECCE0: row picked, its item id asked for  // NAME 3 agree qwen+sonnet [row 3 agree]; was Unknown_5ECCE0: neutral
 	void Unknown_5ECDD0(int row);						// 0x5ECDD0: the row's text highlighted when it is the pick  // NAME 3 agree qwen+sonnet [row]: neutral
 	void Unknown_5ECE20();								// 0x5ECE20: the rows refilled  // NAME 1 neutral
-	void Update_Buttons();								// 0x5ECEF0: the go and stack buttons by the item's 'Validity' and 'AdditionalIterations'	// NAME 3 agree qwen+sonnet; was Unknown_5ECEF0
+	protected: void Update_Buttons(); public:								// 0x5ECEF0: the go and stack buttons by the item's 'Validity' and 'AdditionalIterations'	// NAME 5 thunk probable agree qwen+sonnet; was Unknown_5ECEF0: one access edit on the class, chance per slot in sigpass (probable)
 	void Reset_Selection();								// 0x5ED230: no pick, the slider to the top	// NAME 3 agree qwen+sonnet; was Unknown_5ED230
 	void Set_Slider_Top(int top);						// 0x5ED2A0: the slider to row top  // NAME 3 agree qwen+sonnet [top 3 agree]; was Unknown_5ED2A0: neutral
 	void Unknown_5ED310();								// 0x5ED310: the first row from the slider (the rows refilled when it moved)  // NAME 1 neutral

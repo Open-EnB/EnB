@@ -19,7 +19,7 @@ class MeshInterfaceClass;	// unknown_5bb250.h (the mesh windows' interface base)
 class TestInterfaceClass : public InterfaceMemberClass  // NAME 5 thunk confirmed; was UITestClass: 7 of 8 slots land, chance 4.2e-16 (FS 2026-12-04)
 {
 public:
-	TestInterfaceClass(UIViewClass *view, const LayerClass &layer);	// 0x64F790 (the view and the layer's scene to 0x540A90, the layer copied)  // NAME 5 thunk confirmed [view 2, layer 2]
+	TestInterfaceClass(UIViewClass *view, LayerClass &layer);	// 0x64F790 (the view and the layer's scene to 0x540A90, the layer copied)  // NAME 5 thunk confirmed [view 2, layer 2]
 	virtual ~TestInterfaceClass();							// +0x00 0x64F990 (the deleting destructor 0x64F920)  // NAME 5 thunk confirmed
 	virtual void One_Time();						// +0x54 0x64FB10 (nothing)  // NAME 5 thunk confirmed; was Unknown_54: 6 of 8 hierarchy slots land, chance 4.6e-9 (FS 2026-12-04); hash-identical to Use_Time: the code (the base calls the set-up slot +0x10, MFDInterface's is a set-up body) chooses
 	virtual void Activate();						// +0x58 0x64FB30 (activates: the ini, the string files, the mesh windows)  // NAME 2 d24: override of the NAME 5 virtual

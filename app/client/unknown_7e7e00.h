@@ -23,7 +23,7 @@
 class CheckGadgetClass : public ButtonGadgetClass  // NAME 5 thunk probable; was CheckBoxGadgetClass: 4 of 6 slots land, chance 1.8e-05 (FS 2026-12-04)
 {
 public:
-	CheckGadgetClass(RenderObjClass *robj, const LayerClass &layer, unsigned int flags);	// 0x7E7E70 (ButtonGadgetClass 0x675240 with mask 0x11; ui_manu.cpp's 0x5B6410 passes 0, or 0x55)  // NAME 3 agree qwen+sonnet [robj 1 neutral, layer 1 neutral, flags 1 neutral]: the base's
+	CheckGadgetClass(RenderObjClass *robj, LayerClass &layer, unsigned int flags);	// 0x7E7E70 (ButtonGadgetClass 0x675240 with mask 0x11; ui_manu.cpp's 0x5B6410 passes 0, or 0x55)  // NAME 5 thunk probable agree qwen+sonnet [robj 1 neutral, layer 1 neutral, flags 1 neutral]: the base's: ctors take a non-const LayerClass &, 7 of 21 slots, chance 9.0e-21 (sigpass family)
 	CheckGadgetClass(RenderObjClass *robj, unsigned int flags);	// 0x7E7F20 (ButtonGadgetClass 0x675310; ui_chat_panel_base.cpp's 0x56D6F0)  // NAME 1 [robj, flags]: the base's
 	protected: virtual ~CheckGadgetClass(); public:						// +0x00 0x7E7FA0 (deleting 0x7E7EF0)  // NAME 5 thunk probable
 	virtual bool Unknown_2C(KernelEventClass *event, float x, float y, unsigned int mask);	// +0x2C 0x7E7FC0  // NAME 1 [event, x, y, mask]: the base's

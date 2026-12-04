@@ -34198,5 +34198,125 @@
   "symbol": "??1SafePtrBase@@IAE@XZ",
   "evidence": "thunk order (AE from S2 / sigpass, run 2026-12-04): protected ctor / dtor family (S2) 8 of 800 slots, chance 1.1e-10 (proven)",
   "replaces": "??1SafePtrBase@@QAE@XZ"
+ },
+ {
+  "address": "0x5AFA00",
+  "symbol": "??0ManufacturingInterface@@QAE@PAVStarbaseViewClass@@AAVLayerClass@@@Z",
+  "evidence": "thunk order (AE from S2 / sigpass, run 2026-12-04): ctors take a non-const LayerClass &, 7 of 21 slots, chance 9.0e-21 (sigpass family) (probable)",
+  "replaces": "??0ManufacturingInterface@@QAE@PAVStarbaseViewClass@@ABVLayerClass@@@Z"
+ },
+ {
+  "address": "0x5EB810",
+  "symbol": "??0RefineryInterface@@QAE@PAVStarbaseViewClass@@AAVLayerClass@@@Z",
+  "evidence": "thunk order (AE from S2 / sigpass, run 2026-12-04): ctors take a non-const LayerClass &, 7 of 21 slots, chance 9.0e-21 (sigpass family) (probable)",
+  "replaces": "??0RefineryInterface@@QAE@PAVStarbaseViewClass@@ABVLayerClass@@@Z"
+ },
+ {
+  "address": "0x64F790",
+  "symbol": "??0TestInterfaceClass@@QAE@PAVUIViewClass@@AAVLayerClass@@@Z",
+  "evidence": "thunk order (AE from S2 / sigpass, run 2026-12-04): ctors take a non-const LayerClass &, 7 of 21 slots, chance 9.0e-21 (sigpass family) (probable)",
+  "replaces": "??0TestInterfaceClass@@QAE@PAVUIViewClass@@ABVLayerClass@@@Z"
+ },
+ {
+  "address": "0x5B7AB0",
+  "symbol": "??0MenuInterfaceClass@@QAE@PAVUIViewClass@@AAVLayerClass@@@Z",
+  "evidence": "thunk order (AE from S2 / sigpass, run 2026-12-04): ctors take a non-const LayerClass &, 7 of 21 slots, chance 9.0e-21 (sigpass family) (probable)",
+  "replaces": "??0MenuInterfaceClass@@QAE@PAVUIViewClass@@ABVLayerClass@@@Z"
+ },
+ {
+  "address": "0x7E7E70",
+  "symbol": "??0CheckGadgetClass@@QAE@PAVRenderObjClass@@AAVLayerClass@@I@Z",
+  "evidence": "thunk order (AE from S2 / sigpass, run 2026-12-04): ctors take a non-const LayerClass &, 7 of 21 slots, chance 9.0e-21 (sigpass family) (probable)",
+  "replaces": "??0CheckGadgetClass@@QAE@PAVRenderObjClass@@ABVLayerClass@@I@Z"
+ },
+ {
+  "address": "0x716080",
+  "symbol": "??0ShipPositionalStateClass@@QAE@PAVClientClass@@PAVFormationPositionalUpdatePacketClass@@@Z",
+  "evidence": "thunk order (AE from S2 / sigpass, run 2026-12-04): ctors take ClientClass *, 3 of 70 slots, chance 9.6e-7 (S2) (probable)",
+  "replaces": "??0ShipPositionalStateClass@@QAE@PAVSpaceClientClass@@PAVFormationPositionalUpdatePacketClass@@@Z"
+ },
+ {
+  "address": "0x7171C0",
+  "symbol": "??0AvatarPositionalStateClass@@QAE@PAVClientClass@@PAVFormationPositionalUpdatePacketClass@@@Z",
+  "evidence": "thunk order (AE from S2 / sigpass, run 2026-12-04): ctors take ClientClass *, 3 of 70 slots, chance 9.6e-7 (S2) (probable)",
+  "replaces": "??0AvatarPositionalStateClass@@QAE@PAVSpaceClientClass@@PAVFormationPositionalUpdatePacketClass@@@Z"
+ },
+ {
+  "address": "0x6A73C0",
+  "symbol": "?Set_Indicator@SkillRenderClass@@IAEX_NABV?$RefCountPtr@VRenderObjClass@@@@@Z",
+  "evidence": "thunk order (AE from S2 / sigpass, run 2026-12-04): one access edit on the class, chance per slot in sigpass (probable) (probable)",
+  "replaces": "?Set_Indicator@SkillRenderClass@@QAEX_NABV?$RefCountPtr@VRenderObjClass@@@@@Z"
+ },
+ {
+  "address": "0x710230",
+  "symbol": "??0ShipNode@@AAE@XZ",
+  "evidence": "thunk order (AE from S2 / sigpass, run 2026-12-04): one access edit on the class, chance per slot in sigpass (probable) (probable)",
+  "replaces": "??0ShipNode@@QAE@XZ"
+ },
+ {
+  "address": "0x7C2760",
+  "symbol": "?Is_Group_Member@StarmapPIPClass@@AAE_NPAVClientObjectClass@@@Z",
+  "evidence": "thunk order (AE from S2 / sigpass, run 2026-12-04): one access edit on the class, chance per slot in sigpass (probable) (probable)",
+  "replaces": "?Is_Group_Member@StarmapPIPClass@@QAE_NPAVClientObjectClass@@@Z"
+ },
+ {
+  "address": "0x547E40",
+  "symbol": "?Update_Rank@AttributesInterface@@AAEX_N@Z",
+  "evidence": "thunk order (AE from S2 / sigpass, run 2026-12-04): one access edit on the class, chance per slot in sigpass (probable) (probable)",
+  "replaces": "?Update_Rank@AttributesInterface@@QAEX_N@Z"
+ },
+ {
+  "address": "0x81AC90",
+  "symbol": "?Clear_Members@GuildInterface@@AAEXXZ",
+  "evidence": "thunk order (AE from S2 / sigpass, run 2026-12-04): one access edit on the class, chance per slot in sigpass (probable) (probable)",
+  "replaces": "?Clear_Members@GuildInterface@@QAEXXZ"
+ },
+ {
+  "address": "0x5B2480",
+  "symbol": "?Update_Buttons@ManufacturingInterface@@IAEXXZ",
+  "evidence": "thunk order (AE from S2 / sigpass, run 2026-12-04): one access edit on the class, chance per slot in sigpass (probable) (probable)",
+  "replaces": "?Update_Buttons@ManufacturingInterface@@QAEXXZ"
+ },
+ {
+  "address": "0x5ECEF0",
+  "symbol": "?Update_Buttons@RefineryInterface@@IAEXXZ",
+  "evidence": "thunk order (AE from S2 / sigpass, run 2026-12-04): one access edit on the class, chance per slot in sigpass (probable) (probable)",
+  "replaces": "?Update_Buttons@RefineryInterface@@QAEXXZ"
+ },
+ {
+  "address": "0x5E8930",
+  "symbol": "?Request_List@RadioListInterface@@AAEXXZ",
+  "evidence": "thunk order (AE from S2 / sigpass, run 2026-12-04): one access edit on the class, chance per slot in sigpass (probable) (probable)",
+  "replaces": "?Request_List@RadioListInterface@@QAEXXZ"
+ },
+ {
+  "address": "0x5EA7F0",
+  "symbol": "?Leave_Channel@RadioMainInterface@@AAEXXZ",
+  "evidence": "thunk order (AE from S2 / sigpass, run 2026-12-04): one access edit on the class, chance per slot in sigpass (probable) (probable)",
+  "replaces": "?Leave_Channel@RadioMainInterface@@QAEXXZ"
+ },
+ {
+  "address": "0x652360",
+  "symbol": "?Update_Category_Buttons@TradeInterface@@AAEXXZ",
+  "evidence": "thunk order (AE from S2 / sigpass, run 2026-12-04): one access edit on the class, chance per slot in sigpass (probable) (probable)",
+  "replaces": "?Update_Category_Buttons@TradeInterface@@QAEXXZ"
+ },
+ {
+  "address": "0x51E2C0",
+  "symbol": "?Create_Render_Object@ToggleButtonDynamicWindow@@CA?AV?$RefCountPtr@VRenderObjClass@@@@ABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@ABVVector2@@@Z",
+  "evidence": "thunk order (AE from S2 / sigpass, run 2026-12-04): ToggleButtonDynamicWindow::Create_Render_Object private static, class family 2 of 2, chance 0.004 (S2) (probable)",
+  "replaces": "?Create_Render_Object@ToggleButtonDynamicWindow@@KA?AV?$RefCountPtr@VRenderObjClass@@@@ABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@ABVVector2@@@Z"
+ },
+ {
+  "address": "0x51E3D0",
+  "symbol": "?Create_Render_Object@ToggleButtonDynamicWindow@@CA?AV?$RefCountPtr@VRenderObjClass@@@@ABV?$RefCountPtr@VTextureClass@@@@ABVVector2@@@Z",
+  "evidence": "thunk order (AE from S2 / sigpass, run 2026-12-04): ToggleButtonDynamicWindow::Create_Render_Object private static, class family 2 of 2, chance 0.004 (S2) (probable)",
+  "replaces": "?Create_Render_Object@ToggleButtonDynamicWindow@@KA?AV?$RefCountPtr@VRenderObjClass@@@@ABV?$RefCountPtr@VTextureClass@@@@ABVVector2@@@Z"
+ },
+ {
+  "address": "0x714340",
+  "symbol": "??0FormationNode@@QAE@PAVClientClass@@PAVFormationPositionalUpdatePacketClass@@@Z",
+  "evidence": "thunk order (AE from S2, run 2026-12-04): ctors take ClientClass *, 3 of 70 slots, chance 9.6e-7 (S2); the member stays a SpaceClientClass *, so the init casts (probable)",
+  "replaces": "??0FormationNode@@QAE@PAVSpaceClientClass@@PAVFormationPositionalUpdatePacketClass@@@Z"
  }
 ]

@@ -165,7 +165,7 @@ public:
 class ShipNode : public SimulationNode	// NAME 5 thunk A; was AdvancedNodeClass: its constructors, destructors and attested virtuals land in their thunk slots under this name, 5 of 7 slots (classtest.py, AP2, run 2026-12-04)
 {
 public:
-	ShipNode();	// 0x710230 (inlined in 0x710260)  // NAME 5 thunk A: the class's name
+	private: ShipNode(); public:	// 0x710230 (inlined in 0x710260)  // NAME 5 thunk A: the class's name
 	ShipNode(AdvancedPositionalUpdatePacketClass *packet);	// 0x710110  // NAME 5 thunk A [packet 1]: the class's name; what postate's state passes
 	virtual void Set_Motion(unsigned int time, float *speed, float *acceleration, float *turn_rate, float *tilt_rate);	// +0x20 0x7102B0  // NAME 5 assert [time 2, speed 2, acceleration 2, turn_rate 2, tilt_rate 2]: as the base's
 	virtual void End_Tilt(unsigned int time, float rate);	// +0x24 0x710410  // NAME 5 assert [time 2 builder, rate 2 builder]: as the base's
@@ -285,7 +285,7 @@ public:
 class FormationNode : public StateNode  // NAME 5: thunk order A, binary.md 5.11
 {
 public:
-	FormationNode(SpaceClientClass *client, FormationPositionalUpdatePacketClass *packet);	// 0x714340  // NAME 1 [client, packet]: what postate's state passes
+	FormationNode(ClientClass *client, FormationPositionalUpdatePacketClass *packet);	// 0x714340  // NAME 5 thunk probable [client 2 builder, packet 1 neutral]: what postate's state passes; ctors take ClientClass *, 3 of 70 slots, chance 9.6e-7 (S2); the member stays a SpaceClientClass *, so the init casts
 	virtual void Get_State(unsigned int time, Vector3 *position, Quaternion *orientation, Vector3 *velocity, float *speed, Vector3 *rotrate, bool predict);	// +0x1C 0x714410  // NAME 5 thunk probable [time 2 builder, position 5 assert, orientation 5 assert, velocity 5 assert, speed 5 assert, rotrate 5 assert, predict 2 builder]; was Unknown_1C: as the base's
 	virtual void Set_Motion(unsigned int time, float *speed, float *acceleration, float *turn_rate, float *tilt_rate) {}	// +0x20 0x7147B0  // NAME 2: as the base's  // NAME 5: thunk order probable, binary.md 5.11
 	virtual void End_Tilt(unsigned int time, float rate) {}	// +0x24 0x7147D0  // NAME 5 assert [time 2 builder, rate 2 builder]: as the base's

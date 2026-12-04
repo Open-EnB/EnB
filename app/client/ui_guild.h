@@ -34,7 +34,7 @@ public:
 	void Unknown_81AAD0(int count);						// 0x81AAD0 (the slider over count rows, 7 shown)  // NAME 3 agree qwen+sonnet [count]: neutral
 	void Unknown_81AB50();								// 0x81AB50 (Top from the slider's value; the rows refreshed when it moved)  // NAME 1 neutral
 	void Refresh_Rows();								// 0x81ABA0 (the rows from Top)	// NAME 3 agree qwen+sonnet; was Unknown_81ABA0
-	void Clear_Members();								// 0x81AC90 (the members deleted, the vector emptied)	// NAME 3 agree qwen+sonnet; was Unknown_81AC90
+	private: void Clear_Members(); public:								// 0x81AC90 (the members deleted, the vector emptied)	// NAME 5 thunk probable agree qwen+sonnet; was Unknown_81AC90: one access edit on the class, chance per slot in sigpass (probable)
 	void Unknown_81AE10();								// 0x81AE10 (the list's members deleted, the list emptied)  // NAME 1 neutral
 	void Unknown_81AEB0();								// 0x81AEB0 (the vector rebuilt from the list, '(offline)' last, by name; the selection kept by name)  // NAME 1 neutral
 	void Unknown_81B350();								// 0x81B350 (the rows under the pointer or selected lit)  // NAME 1 neutral

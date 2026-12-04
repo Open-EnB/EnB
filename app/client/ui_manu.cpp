@@ -91,7 +91,7 @@ static unsigned int MaxFilterRequests = 9;					// NAME 3 agree qwen+sonnet; was 
 static const float Unknown_AF2D18 = 1.0f;				// NAME 1: neutral (D10): what 0x5B3A70 stores (read from .rdata)
 
 
-ManufacturingInterface::ManufacturingInterface(StarbaseViewClass *view, const LayerClass &layer) :  // NAME 5 thunk confirmed
+ManufacturingInterface::ManufacturingInterface(StarbaseViewClass *view, LayerClass &layer) :  // NAME 5 thunk confirmed
 	MeshInterfaceClass(new UIMeshClass("TSM01A", true), (UIViewClass *)view, layer),
 	StarbaseView(view),
 	ListSlider(NULL),

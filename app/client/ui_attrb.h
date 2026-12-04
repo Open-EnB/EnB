@@ -32,7 +32,7 @@ public:
 	int Set_Level_Text(const DeltaTemplate<int> *field, const char *style);	// 0x547730 (the field's value, or -1, into the style; 0x5477C0 inlines it)  // NAME 3 agree qwen+sonnet [field 1 neutral, style 1 neutral]; was Unknown_547730: neutral
 	void Update_Levels(bool all);						// 0x5477C0 (the three levels and their sum; then the experience display)  // NAME 3 agree qwen+sonnet [all 3 agree]; was Unknown_5477C0: neutral (true: every set field, false: the changed ones)
 	void Update_Credits(bool all);						// 0x547C20 ('Credits: %s')  // NAME 3 agree qwen+sonnet [all 3 agree]; was Unknown_547C20: neutral
-	void Update_Rank(bool all);						// 0x547E40 (the rank; G_ASSERT 'avatar' line 382)  // NAME 3 agree qwen+sonnet [all 3 agree]; was Unknown_547E40: neutral
+	private: void Update_Rank(bool all); public:						// 0x547E40 (the rank; G_ASSERT 'avatar' line 382)  // NAME 5 thunk probable agree qwen+sonnet [all 3 agree]; was Unknown_547E40: neutral: one access edit on the class, chance per slot in sigpass (probable)
 	void Update_XP_Debt(bool all);						// 0x547FD0 ('XP Debt: %d')  // NAME 3 agree qwen+sonnet [all 3 agree]; was Unknown_547FD0: neutral
 	RefCountPtr<RenderObjClass> TabMesh;				// +0x84 (the tab's mesh: the constructor's)	// NAME 3 agree qwen+sonnet; was Unknown84
 	RefCountPtr<RenderObjClass> InterfaceMesh;			// +0x88 ('TSI12A')  // NAME 3 agree qwen+sonnet: as pdaint.h's
