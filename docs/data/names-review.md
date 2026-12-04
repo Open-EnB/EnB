@@ -7,11 +7,11 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 
 | Score | Meaning | Names | Of them in the old form |
 |---|---|---|---|
-| 5 | the client names it (a string, RTTI, an assert, `__FILE__`, the thunk order) | 3419 | 644 |
+| 5 | the client names it (a string, RTTI, an assert, `__FILE__`, the thunk order) | 3430 | 644 |
 | 4 | unused | 0 | 0 |
-| 3 | two models agree, and the name follows the conventions | 6236 | 0 |
-| 2 | one namer's description of what it is or does | 8983 | 3053 |
-| 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 17589 | 4813 |
+| 3 | two models agree, and the name follows the conventions | 6233 | 0 |
+| 2 | one namer's description of what it is or does | 9016 | 3052 |
+| 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 17588 | 4812 |
 
 ## For review (score 3 and below)
 
@@ -14482,7 +14482,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `name_values` | `app/common/effect_description.cpp:337` | what they hold |
 | 1 | `description_values` | `app/common/effect_description.cpp:337` | what they hold |
 | 1 | `effect_description.h` | `app/common/effect_description.h:16` | header name assumed from the client's effect_description.cpp |
-| 1 | `unknown` | `app/common/effect_description.h:35` | neutral |
 | 1 | `Unknown00` | `app/common/effect_description.h:49` | neutral |
 | 1 | `ItemEffectFlagsStruct` | `app/common/effect_description.h:57` | what it is |
 | 1 | `Unknown0` | `app/common/effect_description.h:59` | neutral |
@@ -19126,6 +19125,11 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `buffinfo` | `app/client/gd_buffgadg.h:66` | builder: parameter of BuffGadgetClass |
 | 2 | `robj` | `app/client/gd_buffgadg.h:66` | builder: parameter of BuffGadgetClass |
 | 2 | `BuffCount` | `app/client/gd_buffgadg.h:80` | builder: the assert's |
+| 2 | `DynamicWindowElementGadgetClass::Is_Over` | `app/client/gd_dynamicelement.cpp:11` | builder |
+| 2 | `x` | `app/client/gd_dynamicelement.cpp:11` | builder: parameter of DynamicWindowElementGadgetClass::Is_Over |
+| 2 | `y` | `app/client/gd_dynamicelement.cpp:11` | builder: parameter of DynamicWindowElementGadgetClass::Is_Over |
+| 2 | `DynamicWindowElementGadgetClass::Get_Bounding_Box` | `app/client/gd_dynamicelement.cpp:24` | builder |
+| 2 | `box` | `app/client/gd_dynamicelement.cpp:24` | builder: parameter of DynamicWindowElementGadgetClass::Get_Bounding_Box |
 | 2 | `Is_Over` | `app/client/gd_dynamicelement.h:30` | d24: override of the NAME 5 virtual |
 | 2 | `Get_Bounding_Box` | `app/client/gd_dynamicelement.h:31` | d24: override of the NAME 5 virtual |
 | 2 | `gd_dynamicwindow.h` | `app/client/gd_dynamicwindow.h:16` | d24: header name assumed from the client's gd_dynamicwindow.cpp |
@@ -22724,7 +22728,27 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `packet` | `app/common/dbgconn.h:108` | builder: parameter of Send_Packet |
 | 2 | `Packet_Stats` | `app/common/dbgconn.h:111` | what it holds |
 | 2 | `distance_calc.h` | `app/common/distance_calc.h:17` | after distance_calc_client.cpp (PROVISIONAL, D137) |
-| 2 | `EffectDescriptionClass` | `app/common/effect_description.h:31` | the client's file effect_description.cpp |
+| 2 | `name` | `app/common/effect_description.cpp:21` | builder: parameter of EffectDescription::EffectDescription |
+| 2 | `description` | `app/common/effect_description.cpp:21` | builder: parameter of EffectDescription::EffectDescription |
+| 2 | `EffectDescription::Add_Name_Value` | `app/common/effect_description.cpp:29` | builder |
+| 2 | `value` | `app/common/effect_description.cpp:29` | builder: parameter of EffectDescription::Add_Name_Value |
+| 2 | `EffectDescription::Add_Description_Value` | `app/common/effect_description.cpp:35` | builder |
+| 2 | `value` | `app/common/effect_description.cpp:35` | builder: parameter of EffectDescription::Add_Description_Value |
+| 2 | `EffectDescription::Get_Name_Values` | `app/common/effect_description.cpp:41` | builder |
+| 2 | `values` | `app/common/effect_description.cpp:41` | builder: parameter of EffectDescription::Get_Name_Values |
+| 2 | `EffectDescription::Get_Description_Values` | `app/common/effect_description.cpp:47` | builder |
+| 2 | `values` | `app/common/effect_description.cpp:47` | builder: parameter of EffectDescription::Get_Description_Values |
+| 2 | `EffectDescription::Write` | `app/common/effect_description.cpp:64` | builder |
+| 2 | `raw` | `app/common/effect_description.cpp:64` | builder: parameter of EffectDescription::Write |
+| 2 | `EffectDescription::Read` | `app/common/effect_description.cpp:85` | builder |
+| 2 | `raw` | `app/common/effect_description.cpp:85` | builder: parameter of EffectDescription::Read |
+| 2 | `EffectDescription::Set_Name` | `app/common/effect_description.cpp:120` | builder |
+| 2 | `name` | `app/common/effect_description.cpp:120` | builder: parameter of EffectDescription::Set_Name |
+| 2 | `EffectDescription::Set_Summary` | `app/common/effect_description.cpp:332` | builder |
+| 2 | `summary` | `app/common/effect_description.cpp:332` | builder: parameter of EffectDescription::Set_Summary |
+| 2 | `unknown` | `app/common/effect_description.h:35` | builder: parameter of EffectDescription |
+| 2 | `name` | `app/common/effect_description.h:35` | builder: parameter of EffectDescription |
+| 2 | `description` | `app/common/effect_description.h:35` | builder: parameter of EffectDescription |
 | 2 | `Get_Name_Values` | `app/common/effect_description.h:38` | what it does |
 | 2 | `Get_Size` | `app/common/effect_description.h:40` | as the packets' |
 | 2 | `Write` | `app/common/effect_description.h:41` | as the packets' |
@@ -22803,6 +22827,9 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `First` | `app/common/galaxy_map.h:350` | what it does |
 | 2 | `Reset` | `app/common/galaxy_map.h:351` | what it does |
 | 2 | `Map` | `app/common/galaxy_map.h:353` | what it walks |
+| 2 | `other` | `app/common/game_action_validity.cpp:24` | builder |
+| 2 | `other` | `app/common/game_action_validity.cpp:24` | builder: parameter of other |
+| 2 | `b` | `app/common/game_action_validity.cpp:37` | builder |
 | 2 | `flag` | `app/common/game_action_validity.cpp:61` | what they hold |
 | 2 | `name` | `app/common/game_action_validity.cpp:61` | what they hold |
 | 2 | `Flag` | `app/common/game_action_validity.cpp:63` | what it holds |
@@ -22813,6 +22840,9 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `Value_To_String` | `app/common/game_action_validity.h:12` | builder: as strconv_lib.h's overloads |
 | 2 | `buf` | `app/common/game_action_validity.h:12` | builder: parameter of Value_To_String |
 | 2 | `size` | `app/common/game_action_validity.h:12` | builder: parameter of Value_To_String |
+| 2 | `x83CA30` | `app/common/game_action_validity.h:25` | builder |
+| 2 | `other` | `app/common/game_action_validity.h:25` | builder: parameter of x83CA30 |
+| 2 | `x83CC00` | `app/common/game_action_validity.h:31` | builder |
 | 2 | `group_common.h` | `app/common/group_common.h:15` | d24: the header of group_common.cpp |
 | 2 | `GroupAccessType` | `app/common/group_common.h:18` | what its names describe |
 | 2 | `Value_To_String` | `app/common/group_common.h:25` | as strconv_lib's |
@@ -25872,6 +25902,8 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `owner` | `app/shared/px.h:49` | stored at +0x08 |
 | 2 | `owner` | `app/shared/px.h:50` | as above |
 | 2 | `src` | `app/shared/px.h:50` | as above |
+| 2 | `low` | `app/shared/px.h:56` | builder: parameter of Get_Corners |
+| 2 | `high` | `app/shared/px.h:56` | builder: parameter of Get_Corners |
 | 2 | `Remove` | `app/shared/px.h:57` | what it does |
 | 2 | `Set_Self` | `app/shared/px.h:58` | builder: the dump's "Self" |
 | 2 | `Set_Test_Mask` | `app/shared/px.h:61` | builder: as above |
@@ -27714,9 +27746,8 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 3 | `Info` | `app/client/gd_buffgadg.h:77` | agree qwen+sonnet: its type |
 | 3 | `TooltipText` | `app/client/gd_buffgadg.h:81` | agree qwen+sonnet; was Create_Slots |
 | 3 | `Client` | `app/client/gd_buffgadg.h:82` | agree qwen+sonnet: its type |
-| 3 | `DynamicElementGadgetClass` | `app/client/gd_dynamicelement.h:25` | agree qwen+sonnet: what it is (no RTTI, no string) |
-| 3 | `DynamicElementGadgetClass` | `app/client/gd_dynamicelement.h:28` | agree qwen+sonnet: what it holds |
-| 3 | `element` | `app/client/gd_dynamicelement.h:28` | agree: parameter of DynamicElementGadgetClass |
+| 3 | `DynamicWindowElementGadgetClass` | `app/client/gd_dynamicelement.h:28` | agree qwen+sonnet: what it holds |
+| 3 | `element` | `app/client/gd_dynamicelement.h:28` | agree: parameter of DynamicWindowElementGadgetClass |
 | 3 | `Element` | `app/client/gd_dynamicelement.h:34` | agree qwen+sonnet: what it holds |
 | 3 | `DynamicWindowGadgetClass` | `app/client/gd_dynamicwindow.h:24` | agree qwen+sonnet: class-from-file (D24) for app\Client\gd_dynamicwindow.cpp |
 | 3 | `DynamicWindowGadgetClass` | `app/client/gd_dynamicwindow.h:27` | agree qwen+sonnet: the base's and what it does |
@@ -31158,8 +31189,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 3 | `GalaxyMapGateIteratorClass` | `app/common/galaxy_map.h:334` | agree qwen+sonnet: what it walks |
 | 3 | `GalaxyMapStarbaseIteratorClass` | `app/common/galaxy_map.h:345` | agree qwen+sonnet: an iterator over GalaxyMapClass's Starbases |
 | 3 | `GalaxyMapStarbaseIteratorClass` | `app/common/galaxy_map.h:348` | agree qwen+sonnet: what it walks |
-| 3 | `GameActionValidityClass` | `app/common/game_action_validity.h:16` | agree qwen+sonnet: the client's 'GameActionValidityBitFlag' (Type_Name 0x83D270), whose bits Flags holds |
-| 3 | `GameActionValidityClass` | `app/common/game_action_validity.h:19` | agree qwen+sonnet |
+| 3 | `GameActionValidity` | `app/common/game_action_validity.h:19` | agree qwen+sonnet |
 | 3 | `GROUP_ACCESS_GROUP` | `app/common/group_common.h:20` | agree qwen+sonnet: its string |
 | 3 | `GROUP_ACCESS_RESTRICTED` | `app/common/group_common.h:21` | agree qwen+sonnet: its string |
 | 3 | `GROUP_ACCESS_PUBLIC` | `app/common/group_common.h:22` | agree qwen+sonnet: its string |
@@ -32443,7 +32473,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 3 | `NotifiedList` | `app/shared/px.cpp:629` | agree qwen+sonnet; was PxBoxVector: the boxes a corner change has already reported; the wrapper's name too (notes) |
 | 3 | `PxBox` | `app/shared/px.h:19` | agree qwen+sonnet |
 | 3 | `EndType` | `app/shared/px.h:28` | agree qwen+sonnet: PxList's dump prints "LOW" / "HIGH" for it |
-| 3 | `Get_Bounds` | `app/shared/px.h:56` | agree qwen+sonnet; was Get_Corners: what it does |
 | 3 | `Set_Test` | `app/shared/px.h:59` | agree qwen+sonnet: the dump's "Test" |
 | 3 | `Set_Mask` | `app/shared/px.h:60` | agree qwen+sonnet: the dump's "Mask" |
 | 3 | `PxBoxList` | `app/shared/px_box_list.h:24` | agree qwen+sonnet: px_box_list.cpp's class with the 'Boxes' asserts |
@@ -32842,8 +32871,8 @@ The thunk order: retail's decorated name hashes into its slot of LINK's thunk ta
 | thunk A | 393 |
 | thunk B | 4 |
 | thunk C | 29 |
-| thunk confirmed | 1528 |
-| thunk probable | 398 |
+| thunk confirmed | 1534 |
+| thunk probable | 403 |
 | thunk probable (ClientClass 0x728300 hits too) | 1 |
 | thunk probable (slot 0x40EE67, bucket 8133, 5 candidates tried) | 1 |
 
@@ -33010,6 +33039,8 @@ The thunk order: retail's decorated name hashes into its slot of LINK's thunk ta
 | probable | `Disable_Buttons` | `app/client/ui_avsel.h:36` |
 | probable | `Disable_Buttons` | `app/client/ui_login.h:31` |
 | probable | `Disable_Buttons` | `app/client/ui_shard.h:35` |
+| probable | `DynamicWindowElementGadgetClass` | `app/client/gd_dynamicelement.h:25` |
+| probable | `DynamicWindowElementGadgetClass` | `app/client/gd_dynamicelement.h:29` |
 | probable | `Emit_Group_Event` | `app/client/ui_group.h:117` |
 | probable | `Enable_Buttons` | `app/client/sclient.h:461` |
 | probable | `Enable_Buttons` | `app/client/ui_avsel.h:35` |
@@ -33028,6 +33059,9 @@ The thunk order: retail's decorated name hashes into its slot of LINK's thunk ta
 | probable | `GalaxyMapGadgetClass` | `app/client/gd_galaxy_map.h:27` |
 | probable | `GalaxyMapGadgetClass` | `app/client/gd_galaxy_map.h:28` |
 | probable | `GalaxyMapGadgetClass::GalaxyMapGadgetClass` | `app/client/gd_galaxy_map.cpp:57` |
+| probable | `GameActionValidity` | `app/common/game_action_validity.h:16` |
+| probable | `GameActionValidity` | `app/common/game_action_validity.h:21` |
+| probable | `GameActionValidity::~GameActionValidity` | `app/common/game_action_validity.cpp:51` |
 | probable | `Get_Avatar_Object` | `app/client/sclient.h:944` |
 | probable | `Get_Bone_Transform` | `app/client/ui_mesh.h:46` |
 | probable | `Get_Bone_Transform` | `app/client/ui_mesh.h:47` |
