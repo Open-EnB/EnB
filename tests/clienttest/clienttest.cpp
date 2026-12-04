@@ -364,9 +364,9 @@ AuxDataClass *ClientObjectClass::Unknown_Create_Aux_Root(int type, int)
 class ENBAssetManager : public WW3DAssetManager	// as co.cpp declares it
 {
 public:
-	virtual RenderObjClass *Unknown_78(const char *name, float scale, float *hsv);	// +0x78
+	virtual RenderObjClass *Unknown_78(const char *name, float scale, const Vector3 &hsv);	// +0x78
 };
-RenderObjClass *ENBAssetManager::Unknown_78(const char *, float, float *) { return(0); }	// (the fake's overrides it)
+RenderObjClass *ENBAssetManager::Unknown_78(const char *, float, const Vector3 &) { return(0); }	// (the fake's overrides it)
 extern ENBAssetManager *AssetManager;	// 0xBDADC0 (kernel.cpp's, app.lib; main sets it)
 
 static int Models_Made = 0;
@@ -459,7 +459,7 @@ public:
 		return(model);
 	}
 	// +0x78: a model of a loaded file's (FILE is NAME.w3d in clienttest's basset.ini)
-	virtual RenderObjClass *Unknown_78(const char *name, float scale, float *hsv)
+	virtual RenderObjClass *Unknown_78(const char *name, float scale, const Vector3 &hsv)
 	{
 		std::string file = std::string(name) + ".w3d";
 		for (size_t i = 0; i < Files.size(); i++) {
@@ -470,7 +470,7 @@ public:
 			}
 			if (stricmp(Files[i].c_str(), file.c_str()) == 0) {
 				FakeModelClass *model = new FakeModelClass(name);
-				Trace("asset manager +0x78 '%s' scale %g hsv (%g %g %g) -> model %d", name, scale, hsv[0], hsv[1], hsv[2], model->Number);
+				Trace("asset manager +0x78 '%s' scale %g hsv (%g %g %g) -> model %d", name, scale, hsv.X, hsv.Y, hsv.Z, model->Number);
 				return(model);
 			}
 		}

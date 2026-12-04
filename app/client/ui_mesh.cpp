@@ -38,7 +38,7 @@ UIMeshClass::UIMeshClass(const char *name, ClientClass *client) : ObserverSubjec
 	G_ASSERT(client);
 	RenderStateListClass *list = client->RSLRegistry->Unknown_764060(name);
 	G_ASSERT(list);
-	RsTrackClass *track = new RsTrackClass(list, 1.0f, (float *)&Vector3(0.0f, 0.0f, 0.0f));
+	RsTrackClass *track = new RsTrackClass(list, 1.0f, Vector3(0.0f, 0.0f, 0.0f));	// NAME 2 builder: the track model made of the render-state list
 
 	track->Activate_Render_State(0);
 	InterfaceMesh = track;

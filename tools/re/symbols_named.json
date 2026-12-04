@@ -21025,5 +21025,113 @@
   "symbol": "?Unknown_20@Unknown65B810ViewClass@@UAEPAV1@XZ",
   "evidence": "Unknown65B810ViewClass's slot +0x20 returns this (vtable proof, was ?Unknown_20@Unknown65B810ViewClass@@UAEPAVUIViewClass@@XZ); retyped with ViewClass's, run 2026-12-02",
   "replaces": "?Unknown_20@Unknown65B810ViewClass@@UAEPAVUIViewClass@@XZ"
+ },
+ {
+  "address": "0x48BF20",
+  "symbol": "?Recolor_Vertex_Material@ENBAssetManager@@AAEXPAVVertexMaterialClass@@ABVVector3@@@Z",
+  "evidence": "the thunk order (binary.md 5.11): this decorated name hashes into its slot's near window, the float * / public form does not (.work/run-2026-12-03-eve/F5/sigtest.py, F5 run 2026-12-03, C39); EA's W3DAssetManager.h has the member with const Vector3 &hsv_shift, private",
+  "replaces": "?Recolor_Vertex_Material@ENBAssetManager@@QAEXPAVVertexMaterialClass@@AAVVector3@@@Z"
+ },
+ {
+  "address": "0x48C590",
+  "symbol": "?Recolor_Vertices@ENBAssetManager@@AAEXPAIHABVVector3@@@Z",
+  "evidence": "the thunk order (binary.md 5.11): this decorated name hashes into its slot's near window, the float * / public form does not (.work/run-2026-12-03-eve/F5/sigtest.py, F5 run 2026-12-03, C39); EA's W3DAssetManager.h has the member with const Vector3 &hsv_shift, private",
+  "replaces": "?Recolor_Vertices@ENBAssetManager@@QAEXPAIHAAVVector3@@@Z"
+ },
+ {
+  "address": "0x48D1F0",
+  "symbol": "?Recolor_Mesh@ENBAssetManager@@AAEXPAVRenderObjClass@@ABVVector3@@@Z",
+  "evidence": "the thunk order (binary.md 5.11): this decorated name hashes into its slot's near window, the float * / public form does not (.work/run-2026-12-03-eve/F5/sigtest.py, F5 run 2026-12-03, C39); EA's W3DAssetManager.h has the member with const Vector3 &hsv_shift, private",
+  "replaces": "?Recolor_Mesh@ENBAssetManager@@QAEXPAVRenderObjClass@@PAM@Z"
+ },
+ {
+  "address": "0x48D710",
+  "symbol": "?Recolor_HLOD@ENBAssetManager@@AAEXPAVRenderObjClass@@ABVVector3@@@Z",
+  "evidence": "the thunk order (binary.md 5.11): this decorated name hashes into its slot's near window, the float * / public form does not (.work/run-2026-12-03-eve/F5/sigtest.py, F5 run 2026-12-03, C39); EA's W3DAssetManager.h has the member with const Vector3 &hsv_shift, private",
+  "replaces": "?Recolor_HLOD@ENBAssetManager@@QAEXPAVRenderObjClass@@PAM@Z"
+ },
+ {
+  "address": "0x48D850",
+  "symbol": "?Recolor_ParticleEmitter@ENBAssetManager@@AAEXPAVRenderObjClass@@ABVVector3@@@Z",
+  "evidence": "the thunk order (binary.md 5.11): this decorated name hashes into its slot's near window, the float * / public form does not (.work/run-2026-12-03-eve/F5/sigtest.py, F5 run 2026-12-03, C39); EA's W3DAssetManager.h has the member with const Vector3 &hsv_shift, private",
+  "replaces": "?Recolor_ParticleEmitter@ENBAssetManager@@QAEXPAVRenderObjClass@@PAM@Z"
+ },
+ {
+  "address": "0x48DD00",
+  "symbol": "?Recolor_Sphere@ENBAssetManager@@AAEXPAVRenderObjClass@@ABVVector3@@@Z",
+  "evidence": "the thunk order (binary.md 5.11): this decorated name hashes into its slot's near window, the float * / public form does not (.work/run-2026-12-03-eve/F5/sigtest.py, F5 run 2026-12-03, C39); E&B's own member (CLASSID_SPHERE), in the style of EA's Recolor_ members",
+  "replaces": "?Recolor_Sphere@ENBAssetManager@@QAEXPAVRenderObjClass@@PAM@Z"
+ },
+ {
+  "address": "0x48E0F0",
+  "symbol": "?Recolor_Ring@ENBAssetManager@@AAEXPAVRenderObjClass@@ABVVector3@@@Z",
+  "evidence": "the thunk order (binary.md 5.11): this decorated name hashes into its slot's near window, the float * / public form does not (.work/run-2026-12-03-eve/F5/sigtest.py, F5 run 2026-12-03, C39); E&B's own member (CLASSID_RING), in the style of EA's Recolor_ members",
+  "replaces": "?Recolor_Ring@ENBAssetManager@@QAEXPAVRenderObjClass@@PAM@Z"
+ },
+ {
+  "address": "0x48E4E0",
+  "symbol": "?Recolor_Asset@ENBAssetManager@@AAEXPAVRenderObjClass@@ABVVector3@@@Z",
+  "evidence": "the thunk order (binary.md 5.11): this decorated name hashes into its slot's near window, the float * / public form does not (.work/run-2026-12-03-eve/F5/sigtest.py, F5 run 2026-12-03, C39); EA's W3DAssetManager.h has the member with const Vector3 &hsv_shift, private",
+  "replaces": "?Recolor_Asset@ENBAssetManager@@QAEXPAVRenderObjClass@@PAM@Z"
+ },
+ {
+  "address": "0x48CB40",
+  "symbol": "?Recolor_Texture_One_Time@ENBAssetManager@@AAEPAVTextureClass@@PAV2@ABVVector3@@@Z",
+  "evidence": "the thunk order (binary.md 5.11): this decorated name hashes into its slot's near window, the float * / public form does not (.work/run-2026-12-03-eve/F5/sigtest.py, F5 run 2026-12-03, C39); EA's W3DAssetManager.h: Recolor_Texture_One_Time(TextureClass *texture, const Vector3 &hsv_shift), private (the copy made and hashed)",
+  "replaces": "?Recolor_Texture@ENBAssetManager@@QAEPAVTextureClass@@PAV2@PAM@Z"
+ },
+ {
+  "address": "0x48CF90",
+  "symbol": "?Find_Texture@ENBAssetManager@@AAEPAVTextureClass@@PBDABVVector3@@@Z",
+  "evidence": "the thunk order (binary.md 5.11): this decorated name hashes into its slot's near window, the float * / public form does not (.work/run-2026-12-03-eve/F5/sigtest.py, F5 run 2026-12-03, C39); EA's W3DAssetManager.h: Find_Texture(const char *name, const Vector3 &hsv_shift), private (the cached copy under the HSV name)",
+  "replaces": "?Unknown_48CF90@ENBAssetManager@@QAEPAVTextureClass@@PBDPAM@Z"
+ },
+ {
+  "address": "0x48CAF0",
+  "symbol": "?Recolor_Texture@ENBAssetManager@@AAEPAVTextureClass@@PAV2@ABVVector3@@@Z",
+  "evidence": "EA's W3DAssetManager.h: Recolor_Texture(TextureClass *texture, const Vector3 &hsv_shift) is Find_Texture, else Recolor_Texture_One_Time, which is this body; the thunk order puts the name in the slot's wide window only (no hit): a builder's name (NAME 2), retyped with the HSV chain (F5 run 2026-12-03, C39: the shift is a const Vector3 & from 0x6F5140 down to the asset manager's thunk-proven members); same address",
+  "replaces": "?Unknown_48CAF0@ENBAssetManager@@QAEPAVTextureClass@@PAV2@PAM@Z"
+ },
+ {
+  "address": "0x48B7B0",
+  "symbol": "?Recolor_Texture@ENBAssetManager@@QAEPAVTextureClass@@PBDABVVector3@@W4MipCountType@@@Z",
+  "evidence": "retyped with the HSV chain (F5 run 2026-12-03, C39: the shift is a const Vector3 & from 0x6F5140 down to the asset manager's thunk-proven members); same address; the name is a builder's (the thunk order misses Recolor_Texture, Get_Texture and Get_Texture_With_HSV_Shift with this signature)",
+  "replaces": "?Recolor_Texture@ENBAssetManager@@QAEPAVTextureClass@@PBDPAMW4MipCountType@@@Z"
+ },
+ {
+  "address": "0x4586B0",
+  "symbol": "?Unknown_40@RenderStateClass@@UAEXMABVVector3@@@Z",
+  "evidence": "retyped with the HSV chain (F5 run 2026-12-03, C39: the shift is a const Vector3 & from 0x6F5140 down to the asset manager's thunk-proven members); same address (the empty slot +0x40)",
+  "replaces": "?Unknown_40@RenderStateClass@@UAEXMPAM@Z"
+ },
+ {
+  "address": "0x45C990",
+  "symbol": "?Unknown_04@RenderStateListClass@@UAEXMABVVector3@@@Z",
+  "evidence": "retyped with the HSV chain (F5 run 2026-12-03, C39: the shift is a const Vector3 & from 0x6F5140 down to the asset manager's thunk-proven members); same address",
+  "replaces": "?Unknown_04@RenderStateListClass@@UAEXMPAM@Z"
+ },
+ {
+  "address": "0x45F280",
+  "symbol": "?Unknown_40@RenderStateRenderObjClass@@UAEXMABVVector3@@@Z",
+  "evidence": "retyped with the HSV chain (F5 run 2026-12-03, C39: the shift is a const Vector3 & from 0x6F5140 down to the asset manager's thunk-proven members); same address (it hands the shift to Create_Render_Obj 0x48B220)",
+  "replaces": "?Unknown_40@RenderStateRenderObjClass@@UAEXMPAM@Z"
+ },
+ {
+  "address": "0x45FFB0",
+  "symbol": "??0RsTrackClass@@QAE@PAVRenderStateListClass@@MABVVector3@@@Z",
+  "evidence": "retyped with the HSV chain (F5 run 2026-12-03, C39: the shift is a const Vector3 & from 0x6F5140 down to the asset manager's thunk-proven members); same address (not on the thunk order in either form)",
+  "replaces": "??0RsTrackClass@@QAE@PAVRenderStateListClass@@MPAM@Z"
+ },
+ {
+  "address": "0x82F000",
+  "symbol": "?Load_Recolored_Texture_From_INI@@YAPAVTextureClass@@AAVINIClass@@PBDABVVector3@@@Z",
+  "evidence": "retyped with the HSV chain (F5 run 2026-12-03, C39: the shift is a const Vector3 & from 0x6F5140 down to the asset manager's thunk-proven members); same address",
+  "replaces": "?Load_Recolored_Texture_From_INI@@YAPAVTextureClass@@AAVINIClass@@PBDPAM@Z"
+ },
+ {
+  "address": "0x6FEAC0",
+  "symbol": "?Reset_Damage_State@ClientObjectClass@@QAEXXZ",
+  "evidence": "renamed in the source (F5 run 2026-12-03, coordinator's call): a builder's name (NAME 2) for the damage state back to level 1; no thunk slot",
+  "replaces": "?Unknown_6FEAC0@ClientObjectClass@@QAEXXZ"
  }
 ]

@@ -883,7 +883,7 @@ RenderObjClass *ClientObjectClass::Unknown_6F5140(int base_asset, ClientClass *c
 // (basset.ini: 0x6F51D0's guarded static, its guard 0xBE6D02 tested at 0x6F51DE)
 // 0x6F51D0
 static RenderObjClass *Unknown_6F51D0(int base_asset, ClientClass *client, float scale, const Vector3 &hsv_shift)	// NAME 1 neutral: a placeholder kept (the prototype above scores the parameters)
-{ float *hsv = (float *)&hsv_shift.X;	// NAME 2 builder: the hue shift as the float triple the render-state, asset-manager and segmented-line loaders below still take (interim: their parameters are float * until that chain is retyped)
+{
 	static INIClass ini; if (!ini.Is_Loaded()) { ini.Load("basset.ini"); }	// NAME 2 builder: basset.ini's sections
 	
 	
@@ -907,7 +907,7 @@ static RenderObjClass *Unknown_6F51D0(int base_asset, ClientClass *client, float
 		if (rslid == -1 || client == NULL) {
 			return(AssetManager->Create_Render_Obj("missing"));
 		}
-		RenderStateListClass *list = (RenderStateListClass *)client->RSLRegistry->Unknown_764030(rslid);	RsTrackClass *track = new RsTrackClass(list, scale, hsv);
+		RenderStateListClass *list = (RenderStateListClass *)client->RSLRegistry->Unknown_764030(rslid);	RsTrackClass *track = new RsTrackClass(list, scale, hsv_shift);	// NAME 2 builder [list, track]: the render-state list of the RSLID section and the track model made of it
 		int link_id = ini.Get_Int(section, "LINKID", -1);
 		int rs_id = ini.Get_Int(section, "RSID", -1);
 		if (link_id == -1) {
@@ -923,12 +923,12 @@ static RenderObjClass *Unknown_6F51D0(int base_asset, ClientClass *client, float
 		char file[256];
 		ini.Get_String(section, "FILE", "", file, 255);
 		ini.Get_String(section, "NAME", "", name, 255);
-		RenderObjClass *robj = AssetManager->Unknown_78(name, scale, hsv);
+		RenderObjClass *robj = AssetManager->Create_Render_Obj(name, scale, hsv_shift);	// NAME 1 neutral: a filler kept (the model the asset manager made)
 		if (robj) {
 			return(robj);
 		}
 		AssetManager->Load_3D_Assets(file);
-		robj = AssetManager->Unknown_78(name, scale, hsv);
+		robj = AssetManager->Create_Render_Obj(name, scale, hsv_shift);
 		if (robj) {
 			return(robj);
 		}
@@ -942,7 +942,7 @@ static RenderObjClass *Unknown_6F51D0(int base_asset, ClientClass *client, float
 	}
 	if (ini.Is_Present(section, "Width")) {
 		SegmentedLineCreatorClass segline(true);
-		segline.Load_From_INI(&ini, section, scale, hsv);
+		segline.Load_From_INI(&ini, section, scale, hsv_shift);
 		RenderObjClass *line = segline.Line.Peek();
 		FAIL_IF(!segline) return(NULL);
 		line->Add_Ref();
@@ -1745,7 +1745,7 @@ template<class T> static inline DeltaTemplate<T> *Unknown_Get_Item(DeltaArray<T>
 // then for an organic type 0 or 1 that isn't IsOrganic the six bone models (+0x158) from base assets 0x618 / 0x617 / 0x73F, hidden
 void ClientObjectClass::Unknown_6FCB70()
 {
-	Unknown_6FEAC0();
+	Reset_Damage_State();
 	Unknown_6FED30();
 	if (!Colorization.empty() && RenderObject) Apply_Ship_Colorization(RenderObject, Colorization);
 	SpaceClientClass *sclient = (SpaceClientClass *)Get_Client()->As_Space_Client(); if (sclient && sclient->Get_Avatar_ID() == Get_Game_ID()) sclient->Unknown_74D950();	// NAME 2 builder: the client as its SpaceClientClass
@@ -2207,7 +2207,7 @@ void ClientObjectClass::Unknown_6FE1E0()
 
 // The levels as one chained assignment: VC6 then keeps the 1 in ebx for the levels, the hull level, the +0x104 stores and the Type <= 1 compare (the client's)
 // 0x6FEAC0 (no caller in the client: 0x6FCB70 inlines it, with 0x6F58B0 / 0x6F5880 called there) the damage state back to level 1: the model's levels and +0x104
-void ClientObjectClass::Unknown_6FEAC0()
+void ClientObjectClass::Reset_Damage_State()
 {
 	if ((Unknown_6F58B0() || Unknown_6F5880()) && RenderObject) {
 		int levels[4]; levels[3] = levels[2] = levels[1] = levels[0] = 1;	// NAME 2 builder [levels 2]: the four quadrants' damage levels

@@ -410,9 +410,9 @@ bool RenderStateRenderObjClass::Unknown_10()
 
 
 // 0x45F280: the model made again at a scale and HSV shift
-void RenderStateRenderObjClass::Unknown_40(float scale, float *hsv)
+void RenderStateRenderObjClass::Unknown_40(float scale, const Vector3 &hsv)
 {
-	RenderObjClass *newrobj = ((ENBAssetManager *)WW3DAssetManager::Get_Instance())->Create_Render_Obj(RenderObjName, scale, *(Vector3 *)hsv);
+	RenderObjClass *newrobj = ((ENBAssetManager *)WW3DAssetManager::Get_Instance())->Create_Render_Obj(RenderObjName, scale, hsv);	// NAME 2 builder: the model made again at the scale and shift
 	FAIL_IF(!newrobj) {
 		newrobj = new Null3DObjClass("NULL");
 	}

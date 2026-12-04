@@ -31,7 +31,7 @@ RsTrackClass::RsTrackClass(RenderStateListClass *list) :
 }
 
 // 0x45FFB0
-RsTrackClass::RsTrackClass(RenderStateListClass *list, float scale, float *hsv) :
+RsTrackClass::RsTrackClass(RenderStateListClass *list, float scale, const Vector3 &hsv) :
 	Flags(0),
 	RenderStateList(list),
 	StateChanged(false),

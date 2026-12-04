@@ -49,7 +49,7 @@ TextureClass *Unknown_82EF70(INIClass &ini, const char *section)
 }
 
 // 0x82F000
-TextureClass *Load_Recolored_Texture_From_INI(INIClass &ini, const char *section, float *hsv)
+TextureClass *Load_Recolored_Texture_From_INI(INIClass &ini, const char *section, const Vector3 &hsv)	// NAME 3 agree qwen+sonnet [ini 2, section 2, hsv 2]: the score of the header line
 {
 	char name[50];
 	ini.Get_String(section, "File", "default.tga", name, sizeof(name));

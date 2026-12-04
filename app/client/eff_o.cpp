@@ -1503,10 +1503,10 @@ EffectClass *Unknown_6EB9B0(INIClass *ini, const char *section, unsigned id, uns
 	if (swatch[0] != '\0') {
 		char filename[256];
 		sprintf(filename, "%s.w3d", swatch);
-		RenderObjClass *robj = AssetManager->Unknown_78(swatch, 1.0f, (float *)&hsv.X);	// NAME 1 neutral [robj 1]: a filler kept (the swatch model); the cast is interim, until the asset manager takes the Vector3
+		RenderObjClass *robj = AssetManager->Create_Render_Obj(swatch, 1.0f, hsv);	// NAME 1 neutral [robj 1]: a filler kept (the swatch model)
 		if (robj == NULL) {
 			AssetManager->Load_3D_Assets(filename);
-			robj = AssetManager->Unknown_78(swatch, 1.0f, (float *)&hsv.X);
+			robj = AssetManager->Create_Render_Obj(swatch, 1.0f, hsv);
 		}
 		if (robj) {
 			if (robj->Class_ID() == RenderObjClass::CLASSID_MESH) {

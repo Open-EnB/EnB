@@ -24,26 +24,24 @@ public:
 	virtual void Release_Unused_Textures(void);									// +0x38
 	virtual RenderObjClass *Create_Render_Obj(const char *name, float scale, const Vector3 &hsv_shift);	// +0x78  // NAME 5: thunk order probable, binary.md 5.11
 
-	RenderObjClass *Create_Render_Obj(const char *name, float scale, float *hsv) { return Create_Render_Obj(name, scale, *(Vector3 *)hsv); }
-	RenderObjClass *Unknown_78(const char *name, float scale, float *hsv) { return Create_Render_Obj(name, scale, *(Vector3 *)hsv); }	// NAME 1 [Unknown_78]: compatibility alias for Create_Render_Obj
 
 	private: void Post_Process(RenderObjClass *robj);										// NAME 3 agree qwen+sonnet: its profile string
 	void Make_Mesh_Unique(RenderObjClass *robj, bool geometry, bool colors);	// NAME 5: EA hueshift enbassetmgr.h
 	void Make_HLOD_Unique(RenderObjClass *robj, bool geometry, bool colors);	// NAME 5: EA hueshift enbassetmgr.h
 	void Make_Unique(RenderObjClass *robj, bool geometry, bool colors);			// NAME 5: EA hueshift enbassetmgr.h
-	public: void Recolor_Vertex_Material(VertexMaterialClass *vmat, Vector3 &hsv_shift);	// NAME 5: EA hueshift enbassetmgr.h
-	void Recolor_Vertices(unsigned int *color, int count, Vector3 &hsv_shift);		// NAME 5: EA hueshift enbassetmgr.h
-	TextureClass *Recolor_Texture(TextureClass *texture, float *hsv);				// NAME 5: EA hueshift enbassetmgr.h
-	TextureClass *Recolor_Texture(const char *name, float *hsv, MipCountType mip);	// 0x48B7B0 (the client's symbol; mip goes to Get_Texture)  // NAME 1 [name, mip]: what it passes on
-	TextureClass *Unknown_48CF90(const char *name, float *hsv);						// NAME 1 [Unknown_48CF90, name, hsv]: neutral (D10)
-	TextureClass *Unknown_48CAF0(TextureClass *texture, float *hsv);				// 0x48CAF0: the cached copy (0x48CF90), else Recolor_Texture  // NAME 1 [Unknown_48CAF0, texture, hsv]: neutral (D10)
-	void Recolor_Mesh(RenderObjClass *robj, float *hsv);							// NAME 5: EA hueshift enbassetmgr.h
-	void Recolor_HLOD(RenderObjClass *robj, float *hsv);							// NAME 5: EA hueshift enbassetmgr.h
-	void Recolor_ParticleEmitter(RenderObjClass *robj, float *hsv);					// NAME 5: EA hueshift enbassetmgr.h
-	void Recolor_Sphere(RenderObjClass *robj, float *hsv);							// NAME 3 agree qwen+sonnet: EA hueshift style for CLASSID_SPHERE
-	void Recolor_Ring(RenderObjClass *robj, float *hsv);							// NAME 3 agree qwen+sonnet: EA hueshift style for CLASSID_RING
-	void Recolor_Asset(RenderObjClass *robj, float *hsv);							// NAME 5: EA hueshift enbassetmgr.h
-	void Unknown_48ECA0(TextureClass **textures, unsigned count);					// NAME 1 [Unknown_48ECA0, textures, count]: neutral (D10)
+	void Recolor_Vertex_Material(VertexMaterialClass *vmat, const Vector3 &hsv_shift);	// NAME 5 thunk probable [vmat 2, hsv_shift 2]: EA's hueshift name; private and const Vector3 & by the thunk order (the float * / public form is off order)
+	void Recolor_Vertices(unsigned int *color, int count, const Vector3 &hsv_shift);		// NAME 5 thunk probable [color 2, count 2, hsv_shift 2]: EA's hueshift name; private and const Vector3 & by the thunk order (the float * / public form is off order)
+	TextureClass *Recolor_Texture_One_Time(TextureClass *texture, const Vector3 &hsv_shift);	// 0x48CB40: a recoloured copy made and hashed  // NAME 5 thunk probable [texture 2, hsv_shift 2]; was Recolor_Texture: EA's WW3DAssetManager name, private, by the thunk order
+	public: TextureClass *Recolor_Texture(const char *name, const Vector3 &hsv_shift, MipCountType mip);	// 0x48B7B0 (mip goes to Get_Texture)  // NAME 2 builder [name 2, hsv_shift 2, mip 2]: what it does; the thunk order misses with this signature (Recolor_Texture / Get_Texture, with and without mip): the name or the last parameter is not the client's
+	private: TextureClass *Find_Texture(const char *name, const Vector3 &hsv_shift);	// 0x48CF90: the cached recoloured copy of the named texture, else NULL  // NAME 5 thunk probable [name 2, hsv_shift 2]; was Unknown_48CF90
+	TextureClass *Recolor_Texture(TextureClass *texture, const Vector3 &hsv_shift);	// 0x48CAF0: the cached copy (Find_Texture), else Recolor_Texture_One_Time  // NAME 2 builder [texture 2, hsv_shift 2]; was Unknown_48CAF0: EA's WW3DAssetManager member with this job; the thunk order: in the slot's wide window only
+	void Recolor_Mesh(RenderObjClass *robj, const Vector3 &hsv_shift);	// NAME 5 thunk probable [robj 2, hsv_shift 2]: EA's hueshift name; private and const Vector3 & by the thunk order (the float * / public form is off order)
+	void Recolor_HLOD(RenderObjClass *robj, const Vector3 &hsv_shift);	// NAME 5 thunk probable [robj 2, hsv_shift 2]: EA's hueshift name; private and const Vector3 & by the thunk order (the float * / public form is off order)
+	void Recolor_ParticleEmitter(RenderObjClass *robj, const Vector3 &hsv_shift);	// NAME 5 thunk probable [robj 2, hsv_shift 2]: EA's hueshift name; private and const Vector3 & by the thunk order (the float * / public form is off order)
+	void Recolor_Sphere(RenderObjClass *robj, const Vector3 &hsv_shift);	// NAME 5 thunk probable [robj 2, hsv_shift 2]: private and const Vector3 & by the thunk order (a 3 by two models before)
+	void Recolor_Ring(RenderObjClass *robj, const Vector3 &hsv_shift);	// NAME 5 thunk probable [robj 2, hsv_shift 2]: private and const Vector3 & by the thunk order (a 3 by two models before)
+	void Recolor_Asset(RenderObjClass *robj, const Vector3 &hsv_shift);	// NAME 5 thunk probable [robj 2, hsv_shift 2]: EA's hueshift name; private and const Vector3 & by the thunk order (the float * / public form is off order)
+	public: void Unknown_48ECA0(TextureClass **textures, unsigned count);					// NAME 1 [Unknown_48ECA0, textures, count]: neutral (D10)
 };
 extern ENBAssetManager *AssetManager;	// NAME 2 builder [AssetManager]: 0xBDADC0, scriptedmovie.cpp's G_ASSERT 'AssetManager' (0x802D30)
 

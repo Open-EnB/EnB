@@ -30,7 +30,7 @@ public:
 	RenderStateListClass(RenderStateListClass *source);				// 0x45C1B0  // NAME 1 [source]: neutral
 	RenderStateListClass();											// 0x45C270
 	virtual ~RenderStateListClass();								// +0x00 0x45C310 (deleting 0x45C0B0)
-	virtual void Unknown_04(float scale, float *hsv);				// +0x04 0x45C990  // NAME 1 [scale, hsv]: what 0x45FFB0 passes
+	virtual void Unknown_04(float scale, const Vector3 &hsv);		// +0x04 0x45C990  // NAME 1 neutral [scale 2, hsv 2]: a placeholder kept; the parameters are what 0x45FFB0 passes
 	// the INI readers (this unused; 0x45A2D0-0x45A6F0, inlined into their callers too)
 	int Get_ID(INIClass &ini, const char *section);		// 0x45A2D0 ('ID', -1)	// NAME 5 thunk probable [ini 1, section 1]; was Unknown_45A2D0
 	int Unknown_45A300(INIClass &ini, const char *section, char *buffer);	// 0x45A300 ('FILE')  // NAME 3 agree qwen+sonnet [buffer]: neutral
@@ -106,7 +106,7 @@ public:
 	virtual RenderObjClass *Peek_Render_Object() const;					// +0x20 0x45EDC0  // NAME 5: thunk order probable, binary.md 5.11
 	virtual void Set_User_Data(void *value, bool recursive);			// +0x24 0x45EC90	// NAME 5 thunk confirmed; was Unknown_24
 	virtual void Unknown_30(RsTrackClass *owner, float seconds);	// +0x30 0x45ECD0
-	virtual void Unknown_40(float scale, float *hsv);				// +0x40 0x45F280
+	virtual void Unknown_40(float scale, const Vector3 &hsv);		// +0x40 0x45F280  // NAME 1 neutral [scale 2, hsv 2]: a placeholder kept (rs.h's slot)
 	protected: RenderStateClass *Get_Next_Render_State(); public:						// 0x45ED70 (no caller; inlined into 0x45ECD0)  // NAME 5: thunk order confirmed, binary.md 5.11
 
 	char *RenderObjName;											// +0x2C (nstrdup'd name)  // NAME 2: the asserts' text
@@ -205,7 +205,7 @@ class RsTrackClass : public RenderObjClass	// NAME 2 d24: class-from-file (D24) 
 {
 public:
 	RsTrackClass(RenderStateListClass *list);						// 0x45FDA0  // NAME 1 [list]: neutral
-	RsTrackClass(RenderStateListClass *list, float scale, float *hsv);	// 0x45FFB0 (list: ClientClass +0x18's 0x764030)  // NAME 1 [list, scale, hsv]: what 0x6F51D0 passes
+	RsTrackClass(RenderStateListClass *list, float scale, const Vector3 &hsv);	// 0x45FFB0 (list: ClientClass +0x18's 0x764030)  // NAME 2 builder [list 2, scale 2, hsv 2]: the parameters are what 0x6F51D0 passes
 	virtual ~RsTrackClass();										// 0x460CB0
 
 	virtual RenderObjClass *Clone(void) const;						// 0x4601D0

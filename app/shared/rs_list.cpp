@@ -835,7 +835,7 @@ void RenderStateListClass::Unknown_45C950(int id)
 }
 
 // 0x45C990
-void RenderStateListClass::Unknown_04(float scale, float *hsv)
+void RenderStateListClass::Unknown_04(float scale, const Vector3 &hsv)
 {
 	if (Source != NULL) {
 		for (RenderStateClass *source = Source->Head; source != NULL; source = source->Next) {
