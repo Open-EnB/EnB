@@ -9,9 +9,9 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 |---|---|---|---|
 | 5 | the client names it (a string, RTTI, an assert, `__FILE__`, the thunk order) | 1818 | 661 |
 | 4 | unused | 0 | 0 |
-| 3 | two models agree, and the name follows the conventions | 6316 | 0 |
-| 2 | one namer's description of what it is or does | 6971 | 3222 |
-| 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 18716 | 5202 |
+| 3 | two models agree, and the name follows the conventions | 6315 | 0 |
+| 2 | one namer's description of what it is or does | 6968 | 3222 |
+| 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 18700 | 5197 |
 
 ## For review (score 3 and below)
 
@@ -7779,26 +7779,16 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_B7967C` | `app/client/ui_analyze.cpp:47` | neutral (D10) |
 | 1 | `Unknown_B796A8` | `app/client/ui_analyze.cpp:49` | neutral (D10) |
 | 1 | `Unknown_AEF0EC` | `app/client/ui_analyze.cpp:50` | neutral (D10): what 0x546090 stores (read from .rdata) |
-| 1 | `root` | `app/client/ui_analyze.cpp:68` | neutral: parameter of Find_Root_Field |
-| 1 | `name` | `app/client/ui_analyze.cpp:68` | neutral: parameter of Find_Root_Field |
-| 1 | `t` | `app/client/ui_analyze.cpp:68` | neutral: parameter of Find_Root_Field |
-| 1 | `Unknown_Find_Field` | `app/client/ui_analyze.cpp:68` | untagged neutral name |
 | 1 | `Unknown_Find_Valid_Field` | `app/client/ui_analyze.cpp:70` | neutral (D10) |
 | 1 | `root` | `app/client/ui_analyze.cpp:70` | neutral |
 | 1 | `name` | `app/client/ui_analyze.cpp:70` | neutral |
 | 1 | `n` | `app/client/ui_analyze.cpp:70` | neutral |
 | 1 | `r` | `app/client/ui_analyze.cpp:70` | neutral |
 | 1 | `t` | `app/client/ui_analyze.cpp:70` | neutral |
+| 1 | `Unknown_Find_Field` | `app/client/ui_analyze.cpp:70` | untagged neutral name |
 | 1 | `Unknown_Find_Valid` | `app/client/ui_analyze.cpp:71` | neutral (D10) |
 | 1 | `root` | `app/client/ui_analyze.cpp:71` | neutral |
 | 1 | `name` | `app/client/ui_analyze.cpp:71` | neutral |
-| 1 | `Unknown_Find_Changed_Field` | `app/client/ui_analyze.cpp:74` | neutral: neutral (D10): Unknown_Find_Valid's two layers with the changed test (> 1): the client's out-of-line finds in 0x545190 |
-| 1 | `Unknown_Find_Changed` | `app/client/ui_analyze.cpp:74` | neutral: parameter of Unknown_Find_Changed_Field |
-| 1 | `root` | `app/client/ui_analyze.cpp:74` | neutral |
-| 1 | `name` | `app/client/ui_analyze.cpp:74` | neutral |
-| 1 | `n` | `app/client/ui_analyze.cpp:74` | neutral |
-| 1 | `r` | `app/client/ui_analyze.cpp:74` | neutral |
-| 1 | `t` | `app/client/ui_analyze.cpp:74` | neutral |
 | 1 | `Unknown5BB320Class` | `app/client/ui_analyze.cpp:83` | untagged neutral name |
 | 1 | `Unknown0AC` | `app/client/ui_analyze.cpp:84` | untagged neutral name |
 | 1 | `Unknown0D0` | `app/client/ui_analyze.cpp:85` | untagged neutral name |
@@ -7825,18 +7815,18 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_60` | `app/client/ui_analyze.cpp:316` | untagged neutral name |
 | 1 | `Unknown_544C50` | `app/client/ui_analyze.cpp:323` | untagged neutral name |
 | 1 | `UnknownB01394Enum` | `app/client/ui_analyze.cpp:333` | untagged neutral name |
+| 1 | `Unknown_Find_Set_Field` | `app/client/ui_analyze.cpp:333` | untagged neutral name |
 | 1 | `UnknownB013ECEnum` | `app/client/ui_analyze.cpp:348` | untagged neutral name |
 | 1 | `Unknown_545E40` | `app/client/ui_analyze.cpp:388` | untagged neutral name |
 | 1 | `Unknown_69F440` | `app/client/ui_analyze.cpp:410` | untagged neutral name |
 | 1 | `Unknown_545D30` | `app/client/ui_analyze.cpp:418` | untagged neutral name |
-| 1 | `Unknown_Find_Set_Field` | `app/client/ui_analyze.cpp:493` | untagged neutral name |
+| 1 | `Unknown_Find_Changed_Field_By_Name` | `app/client/ui_analyze.cpp:520` | untagged neutral name |
 | 1 | `Unknown_74D990` | `app/client/ui_analyze.cpp:563` | untagged neutral name |
 | 1 | `Unknown_8C` | `app/client/ui_analyze.cpp:574` | untagged neutral name |
-| 1 | `UnknownB0122CEnum` | `app/client/ui_analyze.cpp:662` | untagged neutral name |
-| 1 | `Unknown_5461C0` | `app/client/ui_analyze.cpp:672` | untagged neutral name |
-| 1 | `Unknown2C_06` | `app/client/ui_analyze.cpp:738` | untagged neutral name |
-| 1 | `Unknown_495FD0` | `app/client/ui_analyze.cpp:747` | untagged neutral name |
-| 1 | `UnknownRTTIClass` | `app/client/ui_analyze.cpp:774` | untagged neutral name |
+| 1 | `UnknownB0122CEnum` | `app/client/ui_analyze.cpp:660` | untagged neutral name |
+| 1 | `Unknown_5461C0` | `app/client/ui_analyze.cpp:670` | untagged neutral name |
+| 1 | `Unknown2C_06` | `app/client/ui_analyze.cpp:735` | untagged neutral name |
+| 1 | `Unknown_495FD0` | `app/client/ui_analyze.cpp:744` | untagged neutral name |
 | 1 | `ui_analyze.h` | `app/client/ui_analyze.h:3` | provisional header name for ui_analyze.cpp |
 | 1 | `UI_OPEN` | `app/client/ui_analyze.h:20` | neutral (D10) |
 | 1 | `Unknown5BB320Class` | `app/client/ui_analyze.h:26` | untagged neutral name |
@@ -10766,17 +10756,11 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_7E6060` | `app/client/ui_mfd.cpp:672` | untagged neutral name |
 | 1 | `Unknown_2C` | `app/client/ui_mfd.cpp:691` | untagged neutral name |
 | 1 | `Unknown_28` | `app/client/ui_mfd.cpp:699` | untagged neutral name |
-| 1 | `Unknown_MFD_Field` | `app/client/ui_mfd.cpp:885` | neutral: neutral (D10): two inline layers (ui_analyze.cpp's form): the find 0x5BF2B0 out of line in 0x5BDED0 as the client; Is_Valid as one conditional (the if form loses 0x5BDED0 / 0x5BF2B0) |
-| 1 | `n` | `app/client/ui_mfd.cpp:885` | neutral: parameter of Unknown_MFD_Field |
-| 1 | `r` | `app/client/ui_mfd.cpp:885` | neutral: parameter of Unknown_MFD_Field |
-| 1 | `t` | `app/client/ui_mfd.cpp:885` | neutral: parameter of Unknown_MFD_Field |
-| 1 | `Unknown_MFD_Find` | `app/client/ui_mfd.cpp:885` | neutral: parameter of Unknown_MFD_Field |
-| 1 | `Unknown_Find_Field` | `app/client/ui_mfd.cpp:885` | untagged neutral name |
-| 1 | `Unknown_Find_Set_Field` | `app/client/ui_mfd.cpp:911` | untagged neutral name |
-| 1 | `Unknown5BE4F0Class` | `app/client/ui_mfd.cpp:942` | untagged neutral name |
-| 1 | `Unknown5C3030Class` | `app/client/ui_mfd.cpp:950` | untagged neutral name |
-| 1 | `Unknown5BE980Class` | `app/client/ui_mfd.cpp:969` | untagged neutral name |
-| 1 | `Unknown5C2CD0Class` | `app/client/ui_mfd.cpp:977` | untagged neutral name |
+| 1 | `Unknown_Find_Set_Field` | `app/client/ui_mfd.cpp:890` | untagged neutral name |
+| 1 | `Unknown5BE4F0Class` | `app/client/ui_mfd.cpp:940` | untagged neutral name |
+| 1 | `Unknown5C3030Class` | `app/client/ui_mfd.cpp:948` | untagged neutral name |
+| 1 | `Unknown5BE980Class` | `app/client/ui_mfd.cpp:967` | untagged neutral name |
+| 1 | `Unknown5C2CD0Class` | `app/client/ui_mfd.cpp:975` | untagged neutral name |
 | 1 | `ui_mfd.h` | `app/client/ui_mfd.h:4` | provisional header name for ui_mfd.cpp |
 | 1 | `UIMFDItemClass` | `app/client/ui_mfd.h:17` | neutral (D10) |
 | 1 | `Unknown_04` | `app/client/ui_mfd.h:22` | untagged neutral name |
@@ -10841,7 +10825,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_5BF790` | `app/client/ui_mfd_extended_context_harvestable.cpp:41` | untagged neutral name |
 | 1 | `Unknown_6F5E20` | `app/client/ui_mfd_extended_context_harvestable.cpp:47` | untagged neutral name |
 | 1 | `Unknown_Find_Set_Field` | `app/client/ui_mfd_extended_context_harvestable.cpp:60` | untagged neutral name |
-| 1 | `Unknown_Find_Field` | `app/client/ui_mfd_extended_context_harvestable.cpp:75` | untagged neutral name |
+| 1 | `Unknown_Find_Field` | `app/client/ui_mfd_extended_context_harvestable.cpp:74` | untagged neutral name |
 | 1 | `UnknownB4` | `app/client/ui_mfd_extended_context_harvestable.cpp:93` | untagged neutral name |
 | 1 | `Unknown_08` | `app/client/ui_mfd_extended_context_harvestable.cpp:115` | untagged neutral name |
 | 1 | `Unknown_0C` | `app/client/ui_mfd_extended_context_harvestable.cpp:121` | untagged neutral name |
@@ -10874,8 +10858,8 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_5BD500` | `app/client/ui_mfdm.cpp:344` | untagged neutral name |
 | 1 | `Unknown5C3030Class` | `app/client/ui_mfdm.cpp:357` | untagged neutral name |
 | 1 | `Unknown_6FCB20` | `app/client/ui_mfdm.cpp:391` | untagged neutral name |
-| 1 | `Unknown30` | `app/client/ui_mfdm.cpp:638` | untagged neutral name |
-| 1 | `Unknown_24` | `app/client/ui_mfdm.cpp:702` | untagged neutral name |
+| 1 | `Unknown30` | `app/client/ui_mfdm.cpp:637` | untagged neutral name |
+| 1 | `Unknown_24` | `app/client/ui_mfdm.cpp:701` | untagged neutral name |
 | 1 | `ui_mfdm.h` | `app/client/ui_mfdm.h:3` | provisional header name for ui_mfdm.cpp |
 | 1 | `UIMFDPIPItemClass` | `app/client/ui_mfdm.h:22` | neutral (D10) |
 | 1 | `Unknown_08` | `app/client/ui_mfdm.h:27` | untagged neutral name |
@@ -14182,8 +14166,8 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_54` | `app/client/unknown_58b680.cpp:53` | untagged neutral name |
 | 1 | `Unknown_58B850` | `app/client/unknown_58b680.cpp:55` | untagged neutral name |
 | 1 | `Unknown_60` | `app/client/unknown_58b680.cpp:72` | untagged neutral name |
-| 1 | `Unknown_6FCB20` | `app/client/unknown_58b680.cpp:131` | untagged neutral name |
-| 1 | `Unknown_495FD0` | `app/client/unknown_58b680.cpp:139` | untagged neutral name |
+| 1 | `Unknown_6FCB20` | `app/client/unknown_58b680.cpp:130` | untagged neutral name |
+| 1 | `Unknown_495FD0` | `app/client/unknown_58b680.cpp:138` | untagged neutral name |
 | 1 | `unknown_58b680.h` | `app/client/unknown_58b680.h:6` | interim header name (D137) |
 | 1 | `UIMountHullClass` | `app/client/unknown_58b680.h:18` | neutral, after its base and the field 'Inventory.Hull' it watches |
 | 1 | `client` | `app/client/unknown_58b680.h:21` | what it does with them |
@@ -21581,7 +21565,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `validity` | `app/client/ui_analyze.cpp:343` | builder |
 | 2 | `mode_name` | `app/client/ui_analyze.cpp:348` | builder |
 | 2 | `mode` | `app/client/ui_analyze.cpp:348` | builder |
-| 2 | `name` | `app/client/ui_analyze.cpp:395` | builder |
+| 2 | `analyze` | `app/client/ui_analyze.cpp:350` | builder: whether the item's Mode is analysis (2) |
 | 2 | `validity` | `app/client/ui_analyze.cpp:395` | builder |
 | 2 | `cost` | `app/client/ui_analyze.cpp:492` | builder |
 | 2 | `negotiated` | `app/client/ui_analyze.cpp:493` | builder |
@@ -21592,11 +21576,13 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `success_probability` | `app/client/ui_analyze.cpp:526` | builder |
 | 2 | `critical_probability` | `app/client/ui_analyze.cpp:531` | builder |
 | 2 | `validity` | `app/client/ui_analyze.cpp:536` | builder |
-| 2 | `validity` | `app/client/ui_analyze.cpp:581` | builder |
-| 2 | `mode` | `app/client/ui_analyze.cpp:589` | builder |
-| 2 | `mode` | `app/client/ui_analyze.cpp:627` | builder |
-| 2 | `current` | `app/client/ui_analyze.cpp:662` | builder |
-| 2 | `category` | `app/client/ui_analyze.cpp:669` | builder |
+| 2 | `validity` | `app/client/ui_analyze.cpp:580` | builder |
+| 2 | `mode` | `app/client/ui_analyze.cpp:587` | builder // device (D302): dead-read x1, holds 0x545610 (the Mode Cast 0x546920 out of line; by string under D29's header too) |
+| 2 | `analyze` | `app/client/ui_analyze.cpp:588` | builder: whether the item's Mode is analysis (2) |
+| 2 | `mode` | `app/client/ui_analyze.cpp:625` | builder |
+| 2 | `current` | `app/client/ui_analyze.cpp:660` | builder |
+| 2 | `category` | `app/client/ui_analyze.cpp:667` | builder |
+| 2 | `failure` | `app/client/ui_analyze.cpp:701` | builder: the FailureMessage field |
 | 2 | `UI_CLOSED` | `app/client/ui_analyze.h:19` | builder: the assert's |
 | 2 | `Activate` | `app/client/ui_analyze.h:32` | d24: override of the NAME 5 virtual |
 | 2 | `Process_Input` | `app/client/ui_analyze.h:35` | d24: InterfaceClass's / override of the NAME 5 virtual |
@@ -22188,13 +22174,10 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `i` | `app/client/ui_mfd.cpp:239` | builder: i: one counter for both loops (the client's unwind funclet reads its ObjectWatchClass temporary at [ebp-0x68], one slot nearer) |
 | 2 | `m` | `app/client/ui_mfd.cpp:708` | builder: what it holds |
 | 2 | `dir` | `app/client/ui_mfd.cpp:708` | builder: what it holds (as Set_Dir's heading) |
-| 2 | `root` | `app/client/ui_mfd.cpp:885` | builder: parameter of Unknown_MFD_Field |
-| 2 | `name` | `app/client/ui_mfd.cpp:885` | builder: parameter of Unknown_MFD_Field |
-| 2 | `root` | `app/client/ui_mfd.cpp:885` | builder: parameter of Unknown_MFD_Field |
-| 2 | `name` | `app/client/ui_mfd.cpp:885` | builder: parameter of Unknown_MFD_Field |
-| 2 | `time` | `app/client/ui_mfd.cpp:893` | builder: the target's client time |
-| 2 | `max` | `app/client/ui_mfd.cpp:911` | what they hold |
-| 2 | `max` | `app/client/ui_mfd.cpp:911` | builder: parameter of max |
+| 2 | `percent` | `app/client/ui_mfd.cpp:890` | builder: the ShieldPercent field |
+| 2 | `time` | `app/client/ui_mfd.cpp:892` | builder: the target's client time |
+| 2 | `max` | `app/client/ui_mfd.cpp:909` | what it holds |
+| 2 | `max` | `app/client/ui_mfd.cpp:909` | builder: parameter of max |
 | 2 | `object` | `app/client/ui_mfd.h:22` | what 0x5BC9E0 passes |
 | 2 | `Owner` | `app/client/ui_mfd.h:34` | what it holds |
 | 2 | `Self` | `app/client/ui_mfd.h:43` | what it holds |
@@ -22243,10 +22226,8 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `HarvestableName` | `app/client/ui_mfd_extended_context_harvestable.cpp:17` | what it holds |
 | 2 | `player` | `app/client/ui_mfd_extended_context_harvestable.cpp:54` | builder: holds self->Client->As_Space_Client() |
 | 2 | `avatar_aux_data` | `app/client/ui_mfd_extended_context_harvestable.cpp:57` | builder |
-| 2 | `name` | `app/client/ui_mfd_extended_context_harvestable.cpp:60` | builder |
 | 2 | `skills` | `app/client/ui_mfd_extended_context_harvestable.cpp:60` | builder |
 | 2 | `harvestable_aux_data` | `app/client/ui_mfd_extended_context_harvestable.cpp:74` | builder |
-| 2 | `name` | `app/client/ui_mfd_extended_context_harvestable.cpp:75` | builder |
 | 2 | `item` | `app/client/ui_mfd_extended_context_harvestable.cpp:206` | builder: the slot's item template |
 | 2 | `item` | `app/client/ui_mfd_extended_context_harvestable.cpp:232` | builder: the slot's item template |
 | 2 | `Has_Contents` | `app/client/ui_mfd_extended_context_harvestable.h:27` | what it returns |
@@ -22861,8 +22842,8 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `Activate` | `app/client/unknown_586240.h:25` | d24: override of the NAME 5 virtual |
 | 2 | `Process_Input` | `app/client/unknown_586240.h:28` | d24: InterfaceClass's / override of the NAME 5 virtual |
 | 2 | `ship` | `app/client/unknown_58b680.cpp:74` | builder: holds Client->Get_Ship() |
-| 2 | `ship` | `app/client/unknown_58b680.cpp:96` | builder: holds Client->Get_Ship() |
-| 2 | `ship` | `app/client/unknown_58b680.cpp:128` | builder: holds Client->Get_Ship() |
+| 2 | `ship` | `app/client/unknown_58b680.cpp:95` | builder: holds Client->Get_Ship() |
+| 2 | `ship` | `app/client/unknown_58b680.cpp:127` | builder: holds Client->Get_Ship() |
 | 2 | `Activate` | `app/client/unknown_58b680.h:24` | d24: override of the NAME 5 virtual |
 | 2 | `Process_Input` | `app/client/unknown_59dea0.h:17` | d24: override of the NAME 5 virtual |
 | 2 | `Activate` | `app/client/unknown_5b7ab0.h:22` | d24: override of the NAME 5 virtual |
@@ -28197,7 +28178,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 3 | `TheTutorialManager` | `app/client/tutorial_manager.h:69` | agree qwen+sonnet; was Instance: describes what it holds |
 | 3 | `Steps` | `app/client/tutorial_manager.h:72` | agree qwen+sonnet: describes what it holds |
 | 3 | `CurrentStep` | `app/client/tutorial_manager.h:74` | agree qwen+sonnet: describes what it holds |
-| 3 | `Find_Root_Field` | `app/client/ui_analyze.cpp:68` | agree qwen+sonnet; was Unknown_Find_Root_Field: neutral (D10): the find with its own root test (0x546090 calls the Cast out of line inside it, as the client) / neutral |
 | 3 | `UIAnalyzeClass` | `app/client/ui_analyze.h:26` | agree qwen+sonnet: (2 d24) / class-from-file (D24) for app\client\ui_analyze.cpp |
 | 3 | `UIAnalyzeClass` | `app/client/ui_analyze.h:29` | agree qwen+sonnet: as ui_manu.cpp's |
 | 3 | `key` | `app/client/ui_analyze.h:35` | agree: parameter of Process_Input |
