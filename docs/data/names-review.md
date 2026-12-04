@@ -10,8 +10,8 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 5 | the client names it (a string, RTTI, an assert, `__FILE__`, the thunk order) | 1818 | 661 |
 | 4 | unused | 0 | 0 |
 | 3 | two models agree, and the name follows the conventions | 6313 | 0 |
-| 2 | one namer's description of what it is or does | 6973 | 3222 |
-| 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 18653 | 5184 |
+| 2 | one namer's description of what it is or does | 6979 | 3222 |
+| 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 18647 | 5183 |
 
 ## For review (score 3 and below)
 
@@ -4775,7 +4775,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_Find_Changed_Field_By_Name` | `app/client/mainview.cpp:1422` | untagged neutral name |
 | 1 | `Unknown10` | `app/client/mainview.cpp:1426` | untagged neutral name |
 | 1 | `Unknown_563910` | `app/client/mainview.cpp:1455` | untagged neutral name |
-| 1 | `Unknown_60E540` | `app/client/mainview.cpp:1457` | untagged neutral name |
+| 1 | `Unknown_513630` | `app/client/mainview.cpp:1456` | untagged neutral name |
 | 1 | `Unknown_6F5A40` | `app/client/mainview.cpp:1461` | untagged neutral name |
 | 1 | `Unknown_34` | `app/client/mainview.cpp:1604` | untagged neutral name |
 | 1 | `Unknown_7BCA70` | `app/client/mainview.cpp:1614` | untagged neutral name |
@@ -4788,7 +4788,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_88` | `app/client/mainview.cpp:1916` | untagged neutral name |
 | 1 | `Unknown_513600` | `app/client/mainview.cpp:1920` | untagged neutral name |
 | 1 | `Unknown_8C` | `app/client/mainview.cpp:1920` | untagged neutral name |
-| 1 | `Unknown_513630` | `app/client/mainview.cpp:1922` | untagged neutral name |
+| 1 | `Unknown_60E540` | `app/client/mainview.cpp:1925` | untagged neutral name |
 | 1 | `Unknown_5136A0` | `app/client/mainview.cpp:1928` | untagged neutral name |
 | 1 | `Unknown_513700` | `app/client/mainview.cpp:1956` | untagged neutral name |
 | 1 | `Unknown_4F3310` | `app/client/mainview.cpp:1960` | untagged neutral name |
@@ -6045,14 +6045,8 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `SpaceClientClass::Unknown_74BF00` | `app/client/sclient.cpp:4124` | neutral: a placeholder kept (sclient.h's; moved to the client's order only) |
 | 1 | `SpaceClientClass::Unknown_74BF80` | `app/client/sclient.cpp:4137` | neutral: a placeholder kept (sclient.h's; moved to the client's order only) |
 | 1 | `Unknown1328` | `app/client/sclient.cpp:4139` | untagged neutral name |
-| 1 | `Unknown_Find_Valid` | `app/client/sclient.cpp:4149` | neutral: neutral (D10) |
-| 1 | `t` | `app/client/sclient.cpp:4149` | neutral: parameter of Unknown_Find_Valid |
-| 1 | `Unknown_Find_Field` | `app/client/sclient.cpp:4149` | untagged neutral name |
-| 1 | `Unknown_Field_Value` | `app/client/sclient.cpp:4153` | neutral: neutral (D10)	// device (D302): invented layer, holds 0x74BFB0 (the valid / set find at the sites: res 33, 59 without the dead reads, D2) |
-| 1 | `Unknown_Music_Type` | `app/client/sclient.cpp:4155` | neutral: neutral (D10)	// device (D302): invented layer, holds 0x74BFB0 (the tests in the body: res 24, D2) |
-| 1 | `Unknown_79B630` | `app/client/sclient.cpp:4159` | untagged neutral name |
-| 1 | `Unknown_79B650` | `app/client/sclient.cpp:4160` | untagged neutral name |
-| 1 | `Unknown_Avatar_Desc` | `app/client/sclient.cpp:4166` | neutral (D10) |
+| 1 | `Unknown_79B630` | `app/client/sclient.cpp:4173` | untagged neutral name |
+| 1 | `Unknown_79B650` | `app/client/sclient.cpp:4174` | untagged neutral name |
 | 1 | `Unknown_Find_Changed_Field_By_Name` | `app/client/sclient.cpp:4188` | untagged neutral name |
 | 1 | `Unknown_74C370` | `app/client/sclient.cpp:4245` | untagged neutral name |
 | 1 | `Unknown_74C3B0` | `app/client/sclient.cpp:4257` | untagged neutral name |
@@ -7462,7 +7456,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Select_Nearest_200` | `app/client/target_find.h:63` | neutral (D10) |
 | 1 | `Unknown_BE67BC` | `app/client/target_reticle.cpp:36` | untagged neutral name |
 | 1 | `Unknown_496AE0` | `app/client/target_reticle.cpp:88` | untagged neutral name |
-| 1 | `Unknown_Find_Set_Field_By_String` | `app/client/target_reticle.cpp:272` | untagged neutral name |
+| 1 | `Unknown_Find_Set_Field` | `app/client/target_reticle.cpp:272` | untagged neutral name |
 | 1 | `c` | `app/client/target_reticle.cpp:274` | neutral: a one-letter alias of Client |
 | 1 | `Unknown_7E6060` | `app/client/target_reticle.cpp:283` | untagged neutral name |
 | 1 | `Unknown_6D5B10` | `app/client/target_reticle.cpp:307` | untagged neutral name |
@@ -19748,11 +19742,14 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `Append_Ellipsis` | `app/client/fontsys.h:68` | builder: what it does |
 | 2 | `text` | `app/client/fontsys.h:68` | builder: parameter of Append_Ellipsis |
 | 2 | `Update_Text` | `app/client/fontsys.h:69` | builder: the client's label |
+| 2 | `Is_Shown` | `app/client/fontsys.h:72` | builder: what it tells |
 | 2 | `Change_Text` | `app/client/fontsys.h:75` | builder: the client's label |
 | 2 | `vertical` | `app/client/fontsys.h:85` | 1 / 2 and 3 / 4 |
 | 2 | `horizontal` | `app/client/fontsys.h:85` | 1 / 2 and 3 / 4 |
 | 2 | `width` | `app/client/fontsys.h:96` | builder: parameter of Unknown_6D5B10 |
 | 2 | `height` | `app/client/fontsys.h:96` | builder: parameter of Unknown_6D5B10 |
+| 2 | `Get_Justify` | `app/client/fontsys.h:100` | builder: Set_Justify's pair, one at a time |
+| 2 | `i` | `app/client/fontsys.h:100` | builder: Set_Justify's pair, one at a time |
 | 2 | `Info` | `app/client/fontsys.h:101` | what it holds |
 | 2 | `Colors` | `app/client/fontsys.h:102` | what 0x6D5170 stores |
 | 2 | `Object` | `app/client/fontsys.h:104` | what the constructors pass |
@@ -20413,6 +20410,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `threat_mob_level` | `app/client/mainview.cpp:1434` | builder |
 | 2 | `co` | `app/client/mainview.cpp:1453` | builder: the targeted object |
 | 2 | `sclient` | `app/client/mainview.cpp:1611` | builder: the space client (As_Space_Client) |
+| 2 | `if` | `app/client/mainview.cpp:1925` | builder: the cockpit's scanner (a local: the client's register at 0x512400's no-object tail) |
 | 2 | `sclient` | `app/client/mainview.cpp:1979` | builder: the space client (As_Space_Client) |
 | 2 | `View` | `app/client/mainview_orbital_callback.h:21` | what it holds |
 | 2 | `map_pip.h` | `app/client/map_pip.h:15` | d24: header name assumed from the client's map_pip.cpp |
@@ -20946,14 +20944,12 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `radar` | `app/client/sclient.cpp:3558` | builder |
 | 2 | `id` | `app/client/sclient.cpp:3616` | builder |
 | 2 | `id` | `app/client/sclient.cpp:3641` | builder |
-| 2 | `root` | `app/client/sclient.cpp:4153` | builder: parameter of Unknown_Field_Value |
-| 2 | `name` | `app/client/sclient.cpp:4153` | builder: parameter of Unknown_Field_Value |
-| 2 | `client` | `app/client/sclient.cpp:4155` | builder: parameter of Unknown_Music_Type |
-| 2 | `type` | `app/client/sclient.cpp:4155` | builder: parameter of Unknown_Music_Type |
-| 2 | `theme_race` | `app/client/sclient.cpp:4155` | builder: parameter of Unknown_Music_Type |
-| 2 | `type` | `app/client/sclient.cpp:4162` | builder: what it holds |
-| 2 | `id` | `app/client/sclient.cpp:4168` | builder |
-| 2 | `it` | `app/client/sclient.cpp:4168` | builder |
+| 2 | `SpaceClientClass::Get_Avatar_Description` | `app/client/sclient.cpp:4153` | builder: what it returns (provisional) |
+| 2 | `id` | `app/client/sclient.cpp:4155` | builder: the avatar's game id, its table entry |
+| 2 | `it` | `app/client/sclient.cpp:4155` | builder: the avatar's game id, its table entry |
+| 2 | `type` | `app/client/sclient.cpp:4171` | builder: MusicManagerClass::Update's type |
+| 2 | `type` | `app/client/sclient.cpp:4176` | builder: what it holds |
+| 2 | `desc` | `app/client/sclient.cpp:4180` | builder: what it holds |
 | 2 | `level` | `app/client/sclient.cpp:4184` | builder: the three levels summed |
 | 2 | `music` | `app/client/sclient.cpp:4188` | builder |
 | 2 | `TestEffectStruct` | `app/client/sclient.cpp:4363` | testeffects.ini's record |
@@ -21166,6 +21162,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `filename` | `app/client/sclient.h:941` | builder: parameter of Unknown_74BD90 |
 | 2 | `reset` | `app/client/sclient.h:970` | true sets every sample name to NONE |
 | 2 | `elevation` | `app/client/sclient.h:971` | what SectorSoundClass::Update compares with the ini's MaxElevation |
+| 2 | `Get_Avatar_Description` | `app/client/sclient.h:975` | builder: what it returns |
 | 2 | `GadgetList` | `app/client/sclient.h:983` | builder: the current view's gadget list manager (gadget_list_manager.cpp's class); was Unknown1278 |
 | 2 | `ChatPanel` | `app/client/sclient.h:984` | d24: its file's |
 | 2 | `LineDisplay` | `app/client/sclient.h:985` | d24: its file's |
@@ -21443,7 +21440,10 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `Select_Player` | `app/client/target_find.h:67` | what it does |
 | 2 | `Build_List` | `app/client/target_find.h:72` | what it does |
 | 2 | `Filter` | `app/client/target_find.h:76` | what it holds |
-| 2 | `percent` | `app/client/target_reticle.cpp:272` | builder: the set ShieldPercent field (auxdata.h's set find by string: the find out of line, 0x5BF2B0, as the client) |
+| 2 | `percent` | `app/client/target_reticle.cpp:272` | builder: the set ShieldPercent field (auxdata.h's set find: the find out of line, 0x5BF2B0, as the client) |
+| 2 | `shown` | `app/client/target_reticle.cpp:302` | builder: the label shown |
+| 2 | `j0` | `app/client/target_reticle.cpp:304` | builder: the label's two justify values |
+| 2 | `j1` | `app/client/target_reticle.cpp:304` | builder: the label's two justify values |
 | 2 | `target_reticle.h` | `app/client/target_reticle.h:15` | d24: header name assumed from the client's target_reticle.cpp |
 | 2 | `CORNER_COUNT` | `app/client/target_reticle.h:32` | UL, UR, BR, BL |
 | 2 | `sort_level` | `app/client/target_reticle.h:34` | builder: parameter of TargetReticleClass |
