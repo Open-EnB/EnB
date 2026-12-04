@@ -2236,11 +2236,11 @@ void StarbaseAvatarCreationInterface::Unknown_5513E0(const char *name)
 void StarbaseAvatarCreationInterface::Unknown_551520(bool any)
 {
 	AuxDataClass *aux = (AuxDataClass *)Client->As_Space_Client()->AuxData;	// NAME 2 builder
-	const DeltaTemplate<MoneyType> *money;	// NAME 2 builder
+	const DeltaMoney *money;	// NAME 2 builder
 	if (any) {
-		money = Find_Valid<DeltaTemplate<MoneyType> >(aux, "Money");
+		money = Find_Valid<DeltaMoney>(aux, "Money");
 	} else {
-		money = Find_Changed<DeltaTemplate<MoneyType> >(aux, "Money");
+		money = Find_Changed<DeltaMoney>(aux, "Money");
 	}
 	if (money) {
 		Credits = money->Value;

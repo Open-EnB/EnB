@@ -23,7 +23,7 @@ public:
 
 	DeltaTemplate<int> ItemTemplateID;	// +0x9C  // NAME 5 string: the aux tree's field name
 	DeltaTemplate<int> StackCount;	// +0x124  // NAME 5 string: the aux tree's field name
-	DeltaTemplate<MoneyType> Price;	// +0x1B0  // NAME 5 string: the aux tree's field name
+	DeltaMoney Price;	// +0x1B0  // NAME 5 string: the aux tree's field name
 	DeltaTemplate<float> AveCost;	// +0x240  // NAME 5 string: the aux tree's field name
 	DeltaTemplate<float> Structure;	// +0x2C8  // NAME 5 string: the aux tree's field name
 	DeltaTemplate<float> Quality;	// +0x350  // NAME 5 string: the aux tree's field name

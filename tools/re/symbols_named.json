@@ -21517,5 +21517,78 @@
   "symbol": "?Hide_Categories@UIAnalyzeClass@@QAEXXZ",
   "evidence": "F4's naming pass (run 2026-12-03 eve, 3c475352c): the source's name of the same function, its bytes unchanged",
   "replaces": "?Unknown_546000@UIAnalyzeClass@@QAEXXZ"
+ },
+ {
+  "address": "0x4A7080",
+  "symbol": "??0DeltaMoney@@QAE@PBDABVMoneyType@@@Z",
+  "evidence": "C34 (run 2026-12-03 eve): the money field is the class DeltaMoney (AH's thunk order test: its constructor, destructor, Set, operator= and the Find / safe_cast copies of it sit on their slots, 6 of 6; none as DeltaTemplate<MoneyType>); the source's name of the same function",
+  "replaces": "??0?$DeltaTemplate@VMoneyType@@@@QAE@PBDABVMoneyType@@@Z"
+ },
+ {
+  "address": "0x4A70D0",
+  "symbol": "??_GDeltaMoney@@UAEPAXI@Z",
+  "evidence": "C34 (run 2026-12-03 eve): the money field is the class DeltaMoney (AH's thunk order test: its constructor, destructor, Set, operator= and the Find / safe_cast copies of it sit on their slots, 6 of 6; none as DeltaTemplate<MoneyType>); the source's name of the same function",
+  "replaces": "??_G?$DeltaTemplate@VMoneyType@@@@UAEPAXI@Z"
+ },
+ {
+  "address": "0x4A7100",
+  "symbol": "??1DeltaMoney@@UAE@XZ",
+  "evidence": "C34 (run 2026-12-03 eve): the money field is the class DeltaMoney (AH's thunk order test: its constructor, destructor, Set, operator= and the Find / safe_cast copies of it sit on their slots, 6 of 6; none as DeltaTemplate<MoneyType>); the source's name of the same function",
+  "replaces": "??1?$DeltaTemplate@VMoneyType@@@@UAE@XZ"
+ },
+ {
+  "address": "0x4A7120",
+  "symbol": "?Set@DeltaMoney@@QAEXABVMoneyType@@@Z",
+  "evidence": "C34 (run 2026-12-03 eve): the money field is the class DeltaMoney (AH's thunk order test: its constructor, destructor, Set, operator= and the Find / safe_cast copies of it sit on their slots, 6 of 6; none as DeltaTemplate<MoneyType>); the source's name of the same function",
+  "replaces": "?Assign@?$DeltaTemplate@VMoneyType@@@@QAEXABVMoneyType@@@Z"
+ },
+ {
+  "address": "0x4A7150",
+  "symbol": "?Set_Value@DeltaMoney@@QAEXABVMoneyType@@@Z",
+  "evidence": "C34 (run 2026-12-03 eve): the money field is the class DeltaMoney (AH's thunk order test: its constructor, destructor, Set, operator= and the Find / safe_cast copies of it sit on their slots, 6 of 6; none as DeltaTemplate<MoneyType>); the source's name of the same function",
+  "replaces": "?Set_Value@?$DeltaTemplate@VMoneyType@@@@QAEXABVMoneyType@@@Z"
+ },
+ {
+  "address": "0x4A71A0",
+  "symbol": "??4DeltaMoney@@QAEAAV0@ABV0@@Z",
+  "evidence": "C34 (run 2026-12-03 eve): the money field is the class DeltaMoney (AH's thunk order test: its constructor, destructor, Set, operator= and the Find / safe_cast copies of it sit on their slots, 6 of 6; none as DeltaTemplate<MoneyType>); the source's name of the same function",
+  "replaces": "??4?$DeltaTemplate@VMoneyType@@@@QAEAAV0@ABV0@@Z"
+ },
+ {
+  "address": "0x4A71E0",
+  "symbol": "?Unknown_00@DeltaMoney@@UAEXPAVKVEncoderClass@@@Z",
+  "evidence": "C34 (run 2026-12-03 eve): the money field is the class DeltaMoney (AH's thunk order test: its constructor, destructor, Set, operator= and the Find / safe_cast copies of it sit on their slots, 6 of 6; none as DeltaTemplate<MoneyType>); the source's name of the same function",
+  "replaces": "?Unknown_00@?$DeltaTemplate@VMoneyType@@@@UAEXPAVKVEncoderClass@@@Z"
+ },
+ {
+  "address": "0x4A7470",
+  "symbol": "?Read@DeltaMoney@@UAE_NAAVLinearBuffer@@ABVDurationClass@@@Z",
+  "evidence": "C34 (run 2026-12-03 eve): the money field is the class DeltaMoney (AH's thunk order test: its constructor, destructor, Set, operator= and the Find / safe_cast copies of it sit on their slots, 6 of 6; none as DeltaTemplate<MoneyType>); the source's name of the same function",
+  "replaces": "?Read@?$DeltaTemplate@VMoneyType@@@@UAE_NAAVLinearBuffer@@ABVDurationClass@@@Z"
+ },
+ {
+  "address": "0x4A74F0",
+  "symbol": "?Write@DeltaMoney@@UAE_NAAVLinearBuffer@@@Z",
+  "evidence": "C34 (run 2026-12-03 eve): the money field is the class DeltaMoney (AH's thunk order test: its constructor, destructor, Set, operator= and the Find / safe_cast copies of it sit on their slots, 6 of 6; none as DeltaTemplate<MoneyType>); the source's name of the same function",
+  "replaces": "?Write@?$DeltaTemplate@VMoneyType@@@@UAE_NAAVLinearBuffer@@@Z"
+ },
+ {
+  "address": "0xAEAFB8",
+  "symbol": "??_7DeltaMoney@@6B@",
+  "evidence": "C34 (run 2026-12-03 eve): the money field is the class DeltaMoney (AH's thunk order test: its constructor, destructor, Set, operator= and the Find / safe_cast copies of it sit on their slots, 6 of 6; none as DeltaTemplate<MoneyType>); the source's name of the same function",
+  "kind": "vtable",
+  "replaces": "??_7?$DeltaTemplate@VMoneyType@@@@6B@"
+ },
+ {
+  "address": "0x5466A0",
+  "symbol": "?Find@@YAPBVDeltaMoney@@PAVAuxDataClass@@ABVAuxDataName@@@Z",
+  "evidence": "C34 (run 2026-12-03 eve): the money field is the class DeltaMoney (AH's thunk order test: its constructor, destructor, Set, operator= and the Find / safe_cast copies of it sit on their slots, 6 of 6; none as DeltaTemplate<MoneyType>); the source's name of the same function",
+  "replaces": "?Find@@YAPBV?$DeltaTemplate@VMoneyType@@@@PAVAuxDataClass@@ABVAuxDataName@@@Z"
+ },
+ {
+  "address": "0x5481C0",
+  "symbol": "?safe_cast@@YAPAVDeltaMoney@@PAVDeltaItem@@@Z",
+  "evidence": "C34 (run 2026-12-03 eve): the money field is the class DeltaMoney (AH's thunk order test: its constructor, destructor, Set, operator= and the Find / safe_cast copies of it sit on their slots, 6 of 6; none as DeltaTemplate<MoneyType>); the source's name of the same function",
+  "replaces": "?safe_cast@@YAPAV?$DeltaTemplate@VMoneyType@@@@PAVDeltaItem@@@Z"
  }
 ]

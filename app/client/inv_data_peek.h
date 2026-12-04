@@ -197,13 +197,13 @@ protected:
 		Status = 2;
 		return(def);
 	}
-	// the money field's (DeltaTemplate<MoneyType>: its value at +0x88), out of line
+	// the money field's (DeltaMoney: its value at +0x88), out of line
 	template<class T> T Peek_Object(int slot, int field, T def)  // NAME 2: describes what it does
 	{
 		DeltaItem *d = Get_Field(slot, field);  // NAME 1 neutral [d]
 		if (d) {
-			if (d->Unknown04 == DeltaTemplate<T>::UnknownGlobal) {
-				return(((DeltaTemplate<T> *)d)->Value);
+			if (d->Unknown04 == DeltaMoney::UnknownGlobal) {
+				return(((DeltaMoney *)d)->Value);
 			}
 			const bool find = false;  // NAME 1: neutral (D10): the assert's text
 			G_ASSERT(find);

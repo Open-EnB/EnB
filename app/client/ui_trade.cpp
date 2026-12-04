@@ -690,7 +690,7 @@ void TradeInterfaceClass::Update_Category_Buttons()
 void TradeInterfaceClass::Update_Credits(bool force)
 {
 	AuxDataClass *aux = (AuxDataClass *)Client->As_Space_Client()->AuxData;	// NAME 2 builder
-	const DeltaTemplate<MoneyType> *t = Find_Valid<DeltaTemplate<MoneyType> >(aux, "Money");	// NAME 1 neutral: auxdata.h's set find (the client calls the Cast out of line)
+	const DeltaMoney *t = Find_Valid<DeltaMoney>(aux, "Money");	// NAME 1 neutral: auxdata.h's set find (the client calls the Cast out of line)
 	if (t) {
 		MoneyType money = t->Value;	// NAME 2 builder
 		if (operator!=(Money, money) || force) {

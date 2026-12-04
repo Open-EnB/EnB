@@ -490,7 +490,7 @@ void UIAnalyzeClass::Unknown_544C50(int index, bool show, const char *text)
 void UIAnalyzeClass::Unknown_544D80()
 {
 	MoneyType cost;	// NAME 2 builder
-	const DeltaTemplate<MoneyType> *negotiated = Find_Valid<DeltaTemplate<MoneyType> >(TargetAuxData, "NegotiatedCost");	// NAME 2 builder
+	const DeltaMoney *negotiated = Find_Valid<DeltaMoney>(TargetAuxData, "NegotiatedCost");	// NAME 2 builder
 	if (negotiated) {
 		cost = negotiated->Get_Value();
 	}
@@ -517,7 +517,7 @@ void UIAnalyzeClass::Unknown_544D80()
 void UIAnalyzeClass::Update_Changed_Texts()
 {
 	MoneyType cost;	// NAME 2 builder
-	const DeltaTemplate<MoneyType> *negotiated = Find_Changed<DeltaTemplate<MoneyType> >(TargetAuxData, "NegotiatedCost");	// NAME 2 builder
+	const DeltaMoney *negotiated = Find_Changed<DeltaMoney>(TargetAuxData, "NegotiatedCost");	// NAME 2 builder
 	if (negotiated) {
 		cost = negotiated->Get_Value();
 		Unknown_544C50(3, true, cost.Amount_As_Text(false).c_str());

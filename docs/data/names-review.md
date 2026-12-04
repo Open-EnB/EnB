@@ -7,10 +7,10 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 
 | Score | Meaning | Names | Of them in the old form |
 |---|---|---|---|
-| 5 | the client names it (a string, RTTI, an assert, `__FILE__`, the thunk order) | 1825 | 647 |
+| 5 | the client names it (a string, RTTI, an assert, `__FILE__`, the thunk order) | 1826 | 647 |
 | 4 | unused | 0 | 0 |
 | 3 | two models agree, and the name follows the conventions | 6305 | 0 |
-| 2 | one namer's description of what it is or does | 7237 | 3213 |
+| 2 | one namer's description of what it is or does | 7236 | 3213 |
 | 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 18515 | 5148 |
 
 ## For review (score 3 and below)
@@ -17113,9 +17113,9 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `UnknownGlobal` | `app/shared/auxdata/delta_item_array.h:31` | untagged neutral name |
 | 1 | `Unknown04` | `app/shared/auxdata/delta_item_array.h:52` | untagged neutral name |
 | 1 | `DeltaDerivedItemArrayClass` | `app/shared/auxdata/delta_item_array.h:72` | neutral (no client name) |
-| 1 | `UnknownGlobal` | `app/shared/auxdata/delta_money.cpp:24` | neutral |
+| 1 | `DeltaMoney::UnknownGlobal` | `app/shared/auxdata/delta_money.cpp:24` | neutral |
 | 1 | `Unknown04` | `app/shared/auxdata/delta_money.cpp:30` | untagged neutral name |
-| 1 | `Unknown_00` | `app/shared/auxdata/delta_money.cpp:52` | neutral |
+| 1 | `DeltaMoney::Unknown_00` | `app/shared/auxdata/delta_money.cpp:52` | neutral |
 | 1 | `delta_money.h` | `app/shared/auxdata/delta_money.h:5` | provisional file name (the specialisation's members are delta_money.cpp's) |
 | 1 | `Unknown_00` | `app/shared/auxdata/delta_money.h:30` | untagged neutral name |
 | 1 | `UnknownGlobal` | `app/shared/auxdata/delta_money.h:40` | untagged neutral name |
@@ -24384,32 +24384,31 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `Set` | `app/shared/auxdata/delta_interpolator.h:34` | describes what it does |
 | 2 | `time` | `app/shared/auxdata/delta_interpolator.h:39` | builder: parameter of Get_Value |
 | 2 | `LastTime` | `app/shared/auxdata/delta_interpolator.h:64` | builder: the time Update last ran for (mutable: provisional, C29's const finds read the value) |
-| 2 | `DeltaTemplate` | `app/shared/auxdata/delta_money.cpp:26` | builder |
-| 2 | `name` | `app/shared/auxdata/delta_money.cpp:26` | builder: parameter of DeltaTemplate |
-| 2 | `value` | `app/shared/auxdata/delta_money.cpp:26` | builder: parameter of DeltaTemplate |
-| 2 | `DeltaTemplate` | `app/shared/auxdata/delta_money.cpp:33` | builder |
-| 2 | `Assign` | `app/shared/auxdata/delta_money.cpp:34` | builder |
-| 2 | `value` | `app/shared/auxdata/delta_money.cpp:34` | builder: parameter of Assign |
-| 2 | `Set_Value` | `app/shared/auxdata/delta_money.cpp:35` | builder |
-| 2 | `value` | `app/shared/auxdata/delta_money.cpp:35` | builder: parameter of Set_Value |
-| 2 | `this` | `app/shared/auxdata/delta_money.cpp:36` | builder |
-| 2 | `that` | `app/shared/auxdata/delta_money.cpp:36` | builder: parameter of this |
+| 2 | `DeltaMoney::DeltaMoney` | `app/shared/auxdata/delta_money.cpp:26` | builder |
+| 2 | `name` | `app/shared/auxdata/delta_money.cpp:26` | builder: parameter of DeltaMoney::DeltaMoney |
+| 2 | `value` | `app/shared/auxdata/delta_money.cpp:26` | builder: parameter of DeltaMoney::DeltaMoney |
+| 2 | `DeltaMoney::~DeltaMoney` | `app/shared/auxdata/delta_money.cpp:33` | builder |
+| 2 | `DeltaMoney::Set` | `app/shared/auxdata/delta_money.cpp:34` | builder |
+| 2 | `value` | `app/shared/auxdata/delta_money.cpp:34` | builder: parameter of DeltaMoney::Set |
+| 2 | `DeltaMoney::Set_Value` | `app/shared/auxdata/delta_money.cpp:35` | builder |
+| 2 | `value` | `app/shared/auxdata/delta_money.cpp:35` | builder: parameter of DeltaMoney::Set_Value |
+| 2 | `DeltaMoney::operator` | `app/shared/auxdata/delta_money.cpp:36` | builder |
+| 2 | `that` | `app/shared/auxdata/delta_money.cpp:36` | builder: parameter of DeltaMoney::operator |
 | 2 | `DeltaValueAccessorClass` | `app/shared/auxdata/delta_money.cpp:44` | builder |
 | 2 | `owner` | `app/shared/auxdata/delta_money.cpp:44` | builder: parameter of DeltaValueAccessorClass |
 | 2 | `Get` | `app/shared/auxdata/delta_money.cpp:45` | builder: KVAccessorClass's slot, the owner's value |
 | 2 | `Set` | `app/shared/auxdata/delta_money.cpp:46` | builder: KVAccessorClass's slot |
 | 2 | `value` | `app/shared/auxdata/delta_money.cpp:46` | builder: parameter of Set |
 | 2 | `Clone` | `app/shared/auxdata/delta_money.cpp:47` | builder: KVAccessorClass's slot |
-| 2 | `visitor` | `app/shared/auxdata/delta_money.cpp:52` | builder: parameter of Unknown_00 |
-| 2 | `Read` | `app/shared/auxdata/delta_money.cpp:65` | builder |
-| 2 | `buf` | `app/shared/auxdata/delta_money.cpp:65` | builder: parameter of Read |
-| 2 | `Write` | `app/shared/auxdata/delta_money.cpp:83` | builder |
-| 2 | `buf` | `app/shared/auxdata/delta_money.cpp:83` | builder: parameter of Write |
-| 2 | `DeltaTemplate` | `app/shared/auxdata/delta_money.h:27` | builder |
-| 2 | `name` | `app/shared/auxdata/delta_money.h:27` | builder: parameter of DeltaTemplate |
-| 2 | `value` | `app/shared/auxdata/delta_money.h:27` | builder: parameter of DeltaTemplate |
-| 2 | `Assign` | `app/shared/auxdata/delta_money.h:34` | builder: describes what it does |
-| 2 | `value` | `app/shared/auxdata/delta_money.h:34` | builder: parameter of Assign |
+| 2 | `visitor` | `app/shared/auxdata/delta_money.cpp:52` | builder: parameter of DeltaMoney::Unknown_00 |
+| 2 | `DeltaMoney::Read` | `app/shared/auxdata/delta_money.cpp:65` | builder |
+| 2 | `buf` | `app/shared/auxdata/delta_money.cpp:65` | builder: parameter of DeltaMoney::Read |
+| 2 | `DeltaMoney::Write` | `app/shared/auxdata/delta_money.cpp:83` | builder |
+| 2 | `buf` | `app/shared/auxdata/delta_money.cpp:83` | builder: parameter of DeltaMoney::Write |
+| 2 | `DeltaMoney` | `app/shared/auxdata/delta_money.h:27` | builder |
+| 2 | `name` | `app/shared/auxdata/delta_money.h:27` | builder: parameter of DeltaMoney |
+| 2 | `value` | `app/shared/auxdata/delta_money.h:27` | builder: parameter of DeltaMoney |
+| 2 | `value` | `app/shared/auxdata/delta_money.h:34` | builder: parameter of Set |
 | 2 | `Set_Value` | `app/shared/auxdata/delta_money.h:35` | builder: describes what it does |
 | 2 | `value` | `app/shared/auxdata/delta_money.h:35` | builder: parameter of Set_Value |
 | 2 | `caller` | `app/shared/auxdata/delta_money.h:36` | builder |
@@ -32087,8 +32086,8 @@ The thunk order: retail's decorated name hashes into its slot of LINK's thunk ta
 | kind not stated (old form) | 647 |
 | rtti | 2 |
 | string | 284 |
-| thunk | 32 |
-| thunk A | 362 |
+| thunk | 34 |
+| thunk A | 361 |
 | thunk B | 4 |
 | thunk C | 29 |
 | thunk confirmed | 201 |
@@ -32104,6 +32103,7 @@ The thunk order: retail's decorated name hashes into its slot of LINK's thunk ta
 |  | `Add_To_Scene` | `app/client/slot_data_render.h:60` |
 |  | `DeltaLookup` | `app/shared/auxdata/lookup.h:30` |
 |  | `DeltaLookup` | `app/shared/auxdata/lookup.h:33` |
+|  | `DeltaMoney` | `app/shared/auxdata/delta_money.h:24` |
 |  | `Enable` | `app/client/gd_resize.h:31` |
 |  | `Find` | `app/shared/auxdata/auxdata.h:147` |
 |  | `Find_Valid` | `app/shared/auxdata/auxdata.h:160` |
@@ -32117,6 +32117,7 @@ The thunk order: retail's decorated name hashes into its slot of LINK's thunk ta
 |  | `Process_Packet` | `app/client/ui_talkt_space.h:18` |
 |  | `Remove_Data` | `app/client/galaxy_map_client.h:37` |
 |  | `RenderStateSoundClass` | `app/shared/rs_sound.h:17` |
+|  | `Set` | `app/shared/auxdata/delta_money.h:34` |
 |  | `Set_Client_Object` | `app/client/ui_verb.h:49` |
 |  | `Set_Destination_Text` | `app/client/ui_chat_window.h:61` |
 |  | `Set_Position` | `app/client/slot_data_render.h:62` |

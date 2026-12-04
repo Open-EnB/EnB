@@ -296,11 +296,11 @@ void PDACargoInterface::Update_Credits(bool all)
 {
 	AuxDataClass *aux = (AuxDataClass *)Client->As_Space_Client()->AuxData;	// NAME 2 builder
 	MoneyType money;	// NAME 2 builder
-	const DeltaTemplate<MoneyType> *field;	// NAME 2 builder
+	const DeltaMoney *field;	// NAME 2 builder
 	if (all) {
-		field = Unknown_Get_Set_Field<DeltaTemplate<MoneyType> >(aux, "Money");
+		field = Unknown_Get_Set_Field<DeltaMoney>(aux, "Money");
 	} else {
-		field = Find_Changed<DeltaTemplate<MoneyType> >(aux, "Money");
+		field = Find_Changed<DeltaMoney>(aux, "Money");
 	}
 	if (!all && !field) return;
 	if (field) money = field->Value;

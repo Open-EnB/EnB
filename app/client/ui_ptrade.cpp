@@ -403,14 +403,14 @@ void PlayerTradeInterface::Unknown_5E3340()
 {
 	MoneyType money;	// NAME 2 builder
 	AuxDataClass *aux = (AuxDataClass *)Client->As_Space_Client()->AuxData;	// NAME 2 builder
-	const DeltaTemplate<MoneyType> *t = Find_Valid<DeltaTemplate<MoneyType> >(aux, "Money");	// NAME 1 neutral: a filler name
+	const DeltaMoney *t = Find_Valid<DeltaMoney>(aux, "Money");	// NAME 1 neutral: a filler name
 	if (t) money.Set(t->Get_Value());
 	Unknown_5E3210("CREDITS_TRADE00", true, money.Amount_As_Text(false).c_str());
 	Unknown_5E3210("CRED1_TRADE00", true, Unknown0E0.Amount_As_Text(false).c_str());
 	if (Client->Find_Object(Client->TradePartnerID)) {
 		money = MoneyType();
 		AuxDataClass *other = (AuxDataClass *)Client->Find_Object(Client->TradePartnerID)->AuxData;	// NAME 2 builder: holds (AuxDataClass *)Client->Find_Object(Client->TradePartnerID)->AuxData
-		t = Find_Valid<DeltaTemplate<MoneyType> >(other, "TradeMoney");
+		t = Find_Valid<DeltaMoney>(other, "TradeMoney");
 		if (t) money.Set(t->Get_Value());
 		Unknown_5E3210("CRED2_TRADE00", true, money.Amount_As_Text(false).c_str());
 	}
@@ -443,7 +443,7 @@ void PlayerTradeInterface::Unknown_5E37F0()
 			Unknown_5E3340();
 		} else if (Client->Find_Object(Client->TradePartnerID)) {
 			AuxDataClass *other = (AuxDataClass *)Client->Find_Object(Client->TradePartnerID)->AuxData;	// NAME 2 builder: as Unknown_5E3340
-			if (Find_Changed<DeltaTemplate<MoneyType> >(other, "TradeMoney")) {
+			if (Find_Changed<DeltaMoney>(other, "TradeMoney")) {
 				Unknown_5E3340();
 			}
 		}
@@ -461,7 +461,7 @@ void PlayerTradeInterface::Unknown_5E39F0()
 				int amount = atoi(CreditsEntry->Unknown_64A240());
 				MoneyType money;	// NAME 2 builder
 				AuxDataClass *aux = (AuxDataClass *)Client->As_Space_Client()->AuxData;	// NAME 2 builder
-				const DeltaTemplate<MoneyType> *t = Find_Valid<DeltaTemplate<MoneyType> >(aux, "Money");	// NAME 1 neutral: a filler name
+				const DeltaMoney *t = Find_Valid<DeltaMoney>(aux, "Money");	// NAME 1 neutral: a filler name
 				if (t) money = t->Get_Value();
 				if (money + Unknown0E0 >= MoneyType(amount)) {
 					Unknown0E0.Amount = amount;

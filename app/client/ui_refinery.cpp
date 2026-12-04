@@ -618,13 +618,13 @@ void UIRefineryClass::Unknown_5EDA10(const UIManuListClass *list)
 void UIRefineryClass::Unknown_5EDCC0()
 {
 	MoneyType credits;	// NAME 2 builder
-	AuxDataClass *aux = (AuxDataClass *)Client->As_Space_Client()->AuxData; const DeltaTemplate<MoneyType> *money = Find_Valid<DeltaTemplate<MoneyType> >(aux, "Money");	// NAME 2 builder [aux, money]
+	AuxDataClass *aux = (AuxDataClass *)Client->As_Space_Client()->AuxData; const DeltaMoney *money = Find_Valid<DeltaMoney>(aux, "Money");	// NAME 2 builder [aux, money]
 	if (money) {
 		credits = money->Get_Value();
 	}
 	int index; Set_Text(index = 0, true, credits.Amount_As_Text(false).c_str()); // NAME 1 [index]: neutral (D10)
 	MoneyType cost;	// NAME 2 builder
-	const DeltaTemplate<MoneyType> *negotiated = Find_Valid<DeltaTemplate<MoneyType> >(TargetAuxData, "NegotiatedCost");	// NAME 2 builder
+	const DeltaMoney *negotiated = Find_Valid<DeltaMoney>(TargetAuxData, "NegotiatedCost");	// NAME 2 builder
 	if (negotiated) {
 		cost = negotiated->Get_Value();
 	}
@@ -652,13 +652,13 @@ void UIRefineryClass::Unknown_5EDFD0()
 	}
 
 	MoneyType credits;	// NAME 2 builder
-	AuxDataClass *aux = (AuxDataClass *)Client->As_Space_Client()->AuxData; const DeltaTemplate<MoneyType> *money = Find_Changed<DeltaTemplate<MoneyType> >(aux, "Money");	// NAME 2 builder [aux, money 2]
+	AuxDataClass *aux = (AuxDataClass *)Client->As_Space_Client()->AuxData; const DeltaMoney *money = Find_Changed<DeltaMoney>(aux, "Money");	// NAME 2 builder [aux, money 2]
 	if (money) {
 		credits = money->Get_Value();
 		Set_Text(0, true, credits.Amount_As_Text(false).c_str());
 	}
 	MoneyType cost;	// NAME 2 builder
-	const DeltaTemplate<MoneyType> *negotiated = Find_Changed<DeltaTemplate<MoneyType> >(TargetAuxData, "NegotiatedCost");	// NAME 2 builder
+	const DeltaMoney *negotiated = Find_Changed<DeltaMoney>(TargetAuxData, "NegotiatedCost");	// NAME 2 builder
 	if (negotiated) {
 		cost = negotiated->Get_Value();
 		Set_Text(3, true, cost.Amount_As_Text(false).c_str());

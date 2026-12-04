@@ -1452,7 +1452,7 @@ inline bool UIManuClass::Unknown_All_Levels_Checked()
 void UIManuClass::Unknown_5B4B10()
 {
 	MoneyType cost;	// NAME 2 builder
-	const DeltaTemplate<MoneyType> *negotiated = Find_Valid<DeltaTemplate<MoneyType> >(TargetAuxData, "NegotiatedCost");	// NAME 2 builder
+	const DeltaMoney *negotiated = Find_Valid<DeltaMoney>(TargetAuxData, "NegotiatedCost");	// NAME 2 builder
 	if (negotiated) {
 		cost = negotiated->Get_Value();
 	}
@@ -1571,7 +1571,7 @@ void UIManuClass::Unknown_5B5320()
 		}
 	}
 
-	MoneyType cost;	const DeltaTemplate<MoneyType> *negotiated = Find_Changed<DeltaTemplate<MoneyType> >(TargetAuxData, "NegotiatedCost");	// NAME 2 builder [negotiated 2]
+	MoneyType cost;	const DeltaMoney *negotiated = Find_Changed<DeltaMoney>(TargetAuxData, "NegotiatedCost");	// NAME 2 builder [negotiated 2]
 	if (negotiated) {
 		cost = negotiated->Get_Value();
 		Unknown_5B1AF0(1, true, cost.Amount_As_Text(false).c_str());

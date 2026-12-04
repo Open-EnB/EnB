@@ -158,7 +158,7 @@ public:
 	DeltaTemplate<DurationClass> WarpTriggerTime;	// +0x1640  // NAME 5 string: the aux tree's field name
 	DeltaShakeContainer Shake;	// +0x16D0  // NAME 5 string: the aux tree's field name
 	DeltaShipInvClass Inventory;	// +0x1990  // NAME 5 string: the aux tree's field name
-	DeltaTemplate<MoneyType> TradeMoney;	// +0x2090  // NAME 5 string: the aux tree's field name
+	DeltaMoney TradeMoney;	// +0x2090  // NAME 5 string: the aux tree's field name
 	DeltaArray<float> VisibleQuadrantDamagePercent;	// +0x2120  // NAME 5 string: the aux tree's field name
 	DeltaArray<ProjectedDecalClass> DamageSpot;	// +0x21BC  // NAME 5 string: the aux tree's field name
 	DeltaArray<ProjectedDecalClass> DamageLine;	// +0x2258  // NAME 5 string: the aux tree's field name
