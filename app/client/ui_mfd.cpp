@@ -441,7 +441,7 @@ void MFDInterface::Next_Type(InfoLineStruct &line)
 	int type = line.Type + 1;
 	UIMFDValueStruct value;
 	Get_Value(type, value);
-	while (value.Flags == 0) {
+	while (!value.Is_Set()) {
 		if (type >= 15) {
 			type = -1;
 		}
@@ -456,7 +456,7 @@ void MFDInterface::Previous_Type(InfoLineStruct &line)
 	int type = line.Type - 1;
 	UIMFDValueStruct value;
 	Get_Value(type, value);
-	while (value.Flags == 0) {
+	while (!value.Is_Set()) {
 		if (type < 0) {
 			type = 15;
 		}
@@ -483,7 +483,7 @@ bool MFDInterface::Has_Value(int type)
 {
 	UIMFDValueStruct value;
 	Get_Value(type, value);
-	return(value.Flags != 0);
+	return(value.Is_Set());
 }
 
 ClientObjectClass *MFDInterface::Unknown_5BD500()
@@ -580,7 +580,7 @@ void MFDInterface::Update_Line(InfoLineStruct &line, bool force)
 	line.Font->Change_Text(str.c_str(), 0);
 }
 
-// NOT EXACT: 0x5BD540, order only: case 2's inlined Set_Turn_To schedules fmul before add eax, -180 (2 rows; the client adds first). Case 12 calls Set_SP_Percent through its inline one-argument overload, so the nested 0x5BE120 is called as the client does (49 -> 2) The empty cases 7-9 (Set_Level, Set_Prof, Set_Race: no code, so the bytes do not fix their place) come after the shield cases 10 / 11: there their three inline calls follow the function's last lookup (case 11's) and keep its set find 0x5BF210 out of line as the client's, where two dead Set_Level calls stood (trybatch mfd9 / mfd10)
+// NOT EXACT: 0x5BD540, order only: case 2's inlined Set_Turn_To schedules fmul before add eax, -180 (2 rows; the client adds first). Case 12 calls Set_SP_Percent through its inline one-argument overload, so the nested 0x5BE120 is called as the client does (49 -> 2). The cases without code (7-9: Set_Level, Set_Prof, Set_Race; 14: Set_Rel_Vel) leave no bytes, so the client's jump table does not fix their place among the ten with code (1 2 3 4 13 5 6 10 11 12): 14 stands beside 13 and 7-9 after the shield cases 10-12. Of the 22 placements (7-9 as a block at each of 11 slots x 14 after 13 or at the end) only this one and 7-9 between 11 and 12 with 14 at the end keep the function at its two rows and the file's set find 0x5BF210 out of line as the client's; this one keeps the shield cases together (F4 m3 / m5)
 void MFDInterface::Get_Value(int type, UIMFDValueStruct &value)
 {
 	value.Flags = 0;
@@ -608,6 +608,9 @@ void MFDInterface::Get_Value(int type, UIMFDValueStruct &value)
 		case 13:
 			Set_Vel(value);
 			break;
+		case 14:
+			Set_Rel_Vel(value);
+			break;
 		case 5:
 			Set_Dir(value);
 			break;
@@ -620,6 +623,9 @@ void MFDInterface::Get_Value(int type, UIMFDValueStruct &value)
 		case 11:
 			Set_SP_Max(value);
 			break;
+		case 12:
+			Set_SP_Percent(value);
+			break;
 		case 7:
 			Set_Level(value);
 			break;
@@ -628,12 +634,6 @@ void MFDInterface::Get_Value(int type, UIMFDValueStruct &value)
 			break;
 		case 9:
 			Set_Race(value);
-			break;
-		case 12:
-			Set_SP_Percent(value);
-			break;
-		case 14:
-			Set_Rel_Vel(value);
 			break;
 	}
 }
@@ -712,14 +712,14 @@ void MFDInterface::Set_Same_Dir(UIMFDValueStruct &value)
 	}
 }
 
-// 0x5BDED0 exact: both finds through auxdata.h's Unknown_Find_Set_Field (the names temporaries), the target's client through ClientObjectClass::Get_Client() and Set_SP_Max's value through Get_Value(): the ShieldPercent find out of line as the client's (0x5BF2B0), Set_SP_Max's Cast<float> out of line; Set_SP_Max's store through UIMFDValueStruct::Set_Int (provisional, C26: one inline call after its find, the count the only evidence; Set_SP_Percent's and Set_Vel's stores take the setters too, Set_Dir's and this function's own product store do not: a struct inline first used in Set_Dir, before this function, spoils it)
+// 0x5BDED0 exact: both finds through auxdata.h's Unknown_Find_Set_Field (the names temporaries), the target's client through ClientObjectClass::Get_Client(): the ShieldPercent find out of line as the client's (0x5BF2B0), Set_SP_Max's Cast<float> out of line. The two tests of this function go through the value's inline Is_Set() (as the file's three other `Flags != 0` tests): those calls follow the last lookup and send the Cast out; Set_SP_Max reads ->Value (with Get_Value() beside the two calls its find goes out of line too, 0x546710). No setter: at this function's product store one gives `mov ecx, [eax+0xC]; or ecx, 8; fstp; mov [eax+0xC], ecx` where the client has `or dword ptr [eax+0xC], 8; fstp` (four bodies tried, F4 m2 / m4)
 void MFDInterface::Set_SP_Cur(UIMFDValueStruct &value)
 {
 	UIMFDValueStruct max = value;
 	UIMFDValueStruct per = value;
 	Set_SP_Percent(per, true);
 	Set_SP_Max(max);
-	if (max.Flags != 0 && per.Flags != 0) {
+	if (max.Is_Set() && per.Is_Set()) {
 
 
 
@@ -892,9 +892,11 @@ void MFDInterface::Set_SP_Percent(UIMFDValueStruct &value, bool as_float)
 			DurationClass time(value.Target->Get_Client()->CurrentTime);	// NAME 2 builder: the target's client time
 
 			if (as_float) {
-				value.Set_Float(percent->Get_Value(time));
+				value.Float = percent->Get_Value(time);
+				value.Flags |= 8;
 			} else {
-				value.Set_Int((int)(percent->Get_Value(time) * 100.0f));
+				value.Int = (int)(percent->Get_Value(time) * 100.0f);
+				value.Flags |= 4;
 			}
 		}
 	}
@@ -906,7 +908,8 @@ void MFDInterface::Set_SP_Max(UIMFDValueStruct &value)
 	if (aux != NULL) {
 		DeltaTemplate<float> *max = Unknown_Find_Set_Field<DeltaTemplate<float> >(aux, "MaxShieldPower");	// NAME 2 [max 2]: what it holds
 		if (max != NULL) {
-			value.Set_Int((int)max->Get_Value());
+			value.Int = (int)max->Value;
+			value.Flags |= 4;
 		}
 	}
 }
@@ -926,7 +929,8 @@ void MFDInterface::Set_Race(UIMFDValueStruct &value)
 void MFDInterface::Set_Vel(UIMFDValueStruct &value)
 {
 	Vector3 velocity = value.Target->Unknown_2C();
-	value.Set_Int((int)(velocity.Length() * 1000.0f));
+	value.Int = (int)(velocity.Length() * 1000.0f);
+	value.Flags |= 4;
 }
 
 void MFDInterface::Set_Rel_Vel(UIMFDValueStruct &value)
