@@ -311,7 +311,7 @@ void UIAnalyzeClass::Deactivate()
 
 
 
-// 0x5443F0: a named packet with its id read first (the client's lea [esp+S] argument; 0x545D30's local). The Unknown110 branch before the refresh and the cases 17..14 in the client's order (its blocks, its jump table); 'Validity' / 'Mode' through Find_Root_Field with named AuxDataName locals (the Casts 0x5468D0 / 0x546920 out of line), the last find's name in its own block; every pointer test written != NULL (the result block's 0x544C50 copies as the client's with no dead read: any one test back to the bare form loses 0x5443F0, D1) (0x5443F0)
+// 0x5443F0: a named packet with its id read first (the client's lea [esp+S] argument; 0x545D30's local). The Unknown110 branch before the refresh and the cases 17..14 in the client's order (its blocks, its jump table); 'Validity' / 'Mode' through Find_Root_Field with named AuxDataName locals (the Casts 0x5468D0 / 0x546920 out of line), the last find (Unknown_Find_Field, the name a temporary, and the open Is_Changed: the client inlines its Cast) in its own block; every pointer test written != NULL (the result block's 0x544C50 copies as the client's with no dead read: any one test back to the bare form loses 0x5443F0, D1) (0x5443F0)
 // @0x5443F0
 void UIAnalyzeClass::Unknown_60()
 {
@@ -392,7 +392,7 @@ void UIAnalyzeClass::Unknown_60()
 			}
 		}
 	} else if (Unknown10C->Is_Changed()) { Unknown_545610(); }
-	{ AuxDataName name("Validity"); DeltaTemplate<UnknownB01394Enum> *validity = Unknown_Find_Field<DeltaTemplate<UnknownB01394Enum> >(Unknown10C, name);  // NAME 2 builder [name, validity]
+	{ DeltaTemplate<UnknownB01394Enum> *validity = Unknown_Find_Field<DeltaTemplate<UnknownB01394Enum> >(Unknown10C, "Validity");  // NAME 2 builder [validity]
 	if (validity != NULL && validity->Is_Changed()) {
 		Unknown_545610();
 		Show_Failure_Message();
@@ -565,7 +565,7 @@ void UIAnalyzeClass::Update_Changed_Texts()
 	} InterfaceMesh->Peek_Mesh_Object();
 }
 
-// 0x545610: Unknown_Find_Set_Field on both finds, early !validity return, hoisted go = NULL, bool analyze = (mode && mode->Value == 2), five dead reads of 0x544C50's accessor (D272) send both Casts (0x5468D0 / 0x546920) out of line
+// 0x545610: Unknown_Find_Set_Field on both finds (the names temporaries), early !validity return, hoisted go = NULL, bool analyze = (mode && mode->Value == 2), five dead reads of 0x544C50's accessor (D272) send both Casts (0x5468D0 / 0x546920) out of line
 // @0x545610
 void UIAnalyzeClass::Unknown_545610()
 {
@@ -577,16 +577,14 @@ void UIAnalyzeClass::Unknown_545610()
 	CategoryIcons[0]->Set_Hidden(true);
 	CategoryIcons[1]->Set_Hidden(true);
 	CategoryIcons[2]->Set_Hidden(true);
-	AuxDataName name("Validity");
-	DeltaTemplate<UnknownB01394Enum> *validity = Unknown_Find_Set_Field<DeltaTemplate<UnknownB01394Enum> >(Unknown10C, name);  // NAME 2 builder
+	DeltaTemplate<UnknownB01394Enum> *validity = Unknown_Find_Set_Field<DeltaTemplate<UnknownB01394Enum> >(Unknown10C, "Validity");  // NAME 2 builder
 	if (!validity) {
 		Buttons[5]->Enable(false);
 		Unknown_544C50(1, true, "");
 		return;
 	}
 	const char *go = NULL;
-	AuxDataName mode_name("Mode");
-	DeltaTemplate<UnknownB013ECEnum> *mode = Unknown_Find_Set_Field<DeltaTemplate<UnknownB013ECEnum> >(Unknown10C, mode_name); InterfaceMesh->Peek_Mesh_Object(); InterfaceMesh->Peek_Mesh_Object(); InterfaceMesh->Peek_Mesh_Object(); InterfaceMesh->Peek_Mesh_Object(); InterfaceMesh->Peek_Mesh_Object();  // NAME 2 builder
+	DeltaTemplate<UnknownB013ECEnum> *mode = Unknown_Find_Set_Field<DeltaTemplate<UnknownB013ECEnum> >(Unknown10C, "Mode"); InterfaceMesh->Peek_Mesh_Object(); InterfaceMesh->Peek_Mesh_Object(); InterfaceMesh->Peek_Mesh_Object(); InterfaceMesh->Peek_Mesh_Object(); InterfaceMesh->Peek_Mesh_Object();  // NAME 2 builder	// device (D302): dead-read x5, holds 0x545610 (the Mode Cast 0x546920 out of line; by string under D29's header too)
 	bool analyze = (mode && mode->Value == 2);
 	if (analyze) {
 		Unknown_544C50(8, true, Unknown_B796A8[11]);
@@ -696,13 +694,12 @@ void UIAnalyzeClass::Unknown_546000()
 }
 #pragma auto_inline(on)
 
-// 0x546090 finds through Find_Root_Field (the file's top): the client's Cast out of line inside the inlined find
+// 0x546090: auxdata.h's Unknown_Find_Set_Field (the name a temporary): the client's Cast out of line inside the inlined find
 // @0x546090
 void UIAnalyzeClass::Show_Failure_Message()
 {
-	AuxDataName name("FailureMessage");
-	DeltaString *failure = Find_Root_Field<DeltaString>(Unknown10C, name);
-	if (failure && failure->Is_Valid()) {
+	DeltaString *failure = Unknown_Find_Set_Field<DeltaString>(Unknown10C, "FailureMessage");
+	if (failure) {
 		if (strcmp(failure->Get(), "") != 0) {
 			Unknown_544C50(7, true, failure->Get());
 			Unknown114 = Unknown_AEF0EC;
