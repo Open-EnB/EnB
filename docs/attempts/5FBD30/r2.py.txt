@@ -1,0 +1,22 @@
+HYPOTHESIS = ("IB r2 (0x5FBD30): r1 continued. cc_2 (two dead units after case 0xC's 5th text) 318 -> 225. Case 4's 2nd text "
+              "with 1-2 units after it, both sites together; judged by p1_calls too")
+FILE = 'app/client/ui_registration.cpp'
+SYMBOL = 'RegistrationInterface::Unknown_5FBD30'
+ADDRESS = 0x5FBD30
+P = "case 4:\n\t\t{\n\t\t\tchar *username = UnknownF8[10].Gadget->Get_Text();\n"
+C4 = P + "\t\t\tchar *password = UnknownF8[0xB].Gadget->Get_Text();\n\t\t\tUnknown1D8 = username;"
+CC = "\t\t\tchar *city = UnknownF8[0x1E].Gadget->Get_Text();\n\t\t\tchar *state = UnknownF8[0x1F].Gadget->Get_Text();\n\t\t\tchar *zip"
+R = " UnknownD8.begin();"
+def c4(k):
+    return (C4, P + "\t\t\tchar *password = UnknownF8[0xB].Gadget->Get_Text();" + R * k + "\n\t\t\tUnknown1D8 = username;")
+def cc(k):
+    return (CC, "\t\t\tchar *city = UnknownF8[0x1E].Gadget->Get_Text();" + R * k +
+            "\n\t\t\tchar *state = UnknownF8[0x1F].Gadget->Get_Text();\n\t\t\tchar *zip")
+FORMS = {
+    'cc_2': [cc(2)],
+    'c4_1': [c4(1)],
+    'c4_2': [c4(2)],
+    'both_1_2': [c4(1), cc(2)],
+    'both_2_2': [c4(2), cc(2)],
+    'both_1_1': [c4(1), cc(1)],
+}
