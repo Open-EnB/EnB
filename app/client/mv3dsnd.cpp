@@ -94,52 +94,7 @@
 
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-// NOT EXACT 0x7EDCB0: register-only (explain.py; behaviour the client's, FN 2026-12-04): 16 masked rows (attempts.py show 0x7EDCB0): the lookup through 0x7EE830 (inlined: defined later in the file) and the sound's ten settings through MeshSoundClass's inline setters (statement-level inline units at the token loop's end, in place of twelve dead Num_Records() reads: SB 2026-12-04) give the client's calls (GenericList, Find, the node's constructor, Add(node), Unlink out of line); left: the missing-Name assert inline (the client's sits after the loop); the Loop default as time != 0 ? false : true (the client's jne / xor al / mov al, 1: SB, 16 -> 13)
+// The missing-Name test is if / else with the success arm first: the client's je reaches the assert after the token loop's back edge (0x7EE1B7, OH 2026-12-04)
 
 // 0x7EDCB0
 Movie3DSoundClass::Movie3DSoundClass(INIClass &ini, const char *section)
@@ -156,53 +111,53 @@ Movie3DSoundClass::Movie3DSoundClass(INIClass &ini, const char *section)
 		strcpy(entry_section, section);
 		strcat(entry_section, "\\");
 		strcat(entry_section, entry);
-		if (!ini.Get_String(entry_section, "Name", "", entry, 255)) {
-			G_ASSERT(false);
-		} else {
-		char bone[256];
-		ini.Get_String(entry_section, "Bone", "", bone, 255);
-		fps = ini.Get_Float(entry_section, "FPS", 15.0f);
-		float time = ini.Get_Float(entry_section, "Time", 0.0f);
-		float duration = ini.Get_Float(entry_section, "Duration", -1.0f);
-		float drop_off_radius = ini.Get_Float(entry_section, "DropOffRadius", -1.0f);
-		float volume = ini.Get_Float(entry_section, "Volume", -1.0f);
-		float priority = ini.Get_Float(entry_section, "Priority", -1.0f);
-		float pitch_speed = ini.Get_Float(entry_section, "PitchSpeed", -1.0f);
-		float pitch_change = ini.Get_Float(entry_section, "PitchChange", 1.0f);
-		int playback_rate = ini.Get_Int(entry_section, "PlaybackRate", 0);
-		bool loop = ini.Get_Bool(entry_section, "Loop", time != 0.0f ? false : true);	// NAME 5 string: the ini key "Loop"
-		bool mono = ini.Get_Bool(entry_section, "Mono", false);
-		char anims[256];
-		ini.Get_String(entry_section, "Anim", "1", anims, 255);
-		for (char *token = strtok(anims, ", 	"); token != NULL; token = strtok(NULL, ", 	")) {
-			int id = atoi(token);
-			MeshSoundListClass *list = Get_Sound_List(id);
+		if (ini.Get_String(entry_section, "Name", "", entry, 255)) {
+			char bone[256];
+			ini.Get_String(entry_section, "Bone", "", bone, 255);
+			fps = ini.Get_Float(entry_section, "FPS", 15.0f);
+			float time = ini.Get_Float(entry_section, "Time", 0.0f);
+			float duration = ini.Get_Float(entry_section, "Duration", -1.0f);
+			float drop_off_radius = ini.Get_Float(entry_section, "DropOffRadius", -1.0f);
+			float volume = ini.Get_Float(entry_section, "Volume", -1.0f);
+			float priority = ini.Get_Float(entry_section, "Priority", -1.0f);
+			float pitch_speed = ini.Get_Float(entry_section, "PitchSpeed", -1.0f);
+			float pitch_change = ini.Get_Float(entry_section, "PitchChange", 1.0f);
+			int playback_rate = ini.Get_Int(entry_section, "PlaybackRate", 0);
+			bool loop = ini.Get_Bool(entry_section, "Loop", time != 0.0f ? false : true);	// NAME 5 string: the ini key "Loop"
+			bool mono = ini.Get_Bool(entry_section, "Mono", false);
+			char anims[256];
+			ini.Get_String(entry_section, "Anim", "1", anims, 255);
+			for (char *token = strtok(anims, ", 	"); token != NULL; token = strtok(NULL, ", 	")) {
+				int id = atoi(token);
+				MeshSoundListClass *list = Get_Sound_List(id);
 
-			if (list == NULL) {
-				list = new MeshSoundListClass;
-				Add(list, id);
+				if (list == NULL) {
+					list = new MeshSoundListClass;
+					Add(list, id);
+				}
+				char key[256];
+				sprintf(key, "Time%d", id);
+				int start = ini.Get_Float(entry_section, key, time) * fps;
+				sprintf(key, "Duration%d", id);
+				float length = ini.Get_Float(entry_section, key, duration);
+				int end = (length > 0.0) ? length * fps + start : -1.0f;
+				MeshSoundClass *sound = new MeshSoundClass(entry, bone);
+				list->Sounds.Add_Head(&sound->Node);
+				sound->Set_Start_Frame(start);
+				if (end > 0.0f) {
+					sound->Set_End_Frame(end);
+				}
+				sound->Set_Volume(volume);
+				sound->Set_Priority(priority);
+				sound->Set_DropOff_Radius(drop_off_radius);
+				sound->Set_Loop(loop);
+				sound->Set_Pitch_Speed(pitch_speed);
+				sound->Set_Pitch_Change(pitch_change);
+				sound->Set_Playback_Rate(playback_rate);
+				sound->Set_Mono(mono);
 			}
-			char key[256];
-			sprintf(key, "Time%d", id);
-			int start = ini.Get_Float(entry_section, key, time) * fps;
-			sprintf(key, "Duration%d", id);
-			float length = ini.Get_Float(entry_section, key, duration);
-			int end = (length > 0.0) ? length * fps + start : -1.0f;
-			MeshSoundClass *sound = new MeshSoundClass(entry, bone);
-			list->Sounds.Add_Head(&sound->Node);
-			sound->Set_Start_Frame(start);
-			if (end > 0.0f) {
-				sound->Set_End_Frame(end);
-			}
-			sound->Set_Volume(volume);
-			sound->Set_Priority(priority);
-			sound->Set_DropOff_Radius(drop_off_radius);
-			sound->Set_Loop(loop);
-			sound->Set_Pitch_Speed(pitch_speed);
-			sound->Set_Pitch_Change(pitch_change);
-			sound->Set_Playback_Rate(playback_rate);
-			sound->Set_Mono(mono);
-		}
+		} else {
+			G_ASSERT(false);
 		}
 	}
 }
@@ -278,8 +233,8 @@ MeshSoundListClass *Movie3DSoundClass::Get_Sound_List(int id)
 **	file is mv3dview.cpp's 0x7EEF90: no function here names the file.
 **
 **	The constructor's lookup goes through 0x7EE830, which VC6 inlines there (a later definition in the file), and
-**	twelve dead Num_Records() reads after its last site cut the client's nested expansions (B10 2026-11-28, D272;
-**	it replaced an inline_depth(0) device). 0x7EE5C0 / 0x7EEAD0 (the two List destructors), their deleting 0x7EEAA0 / 0x7EEBA0 and the node's
+**	the sound's settings through MeshSoundClass's inline setters give the client's nested expansions (SB 2026-12-04;
+**	they replaced B10's dead reads and its inline_depth(0) device). 0x7EE5C0 / 0x7EEAD0 (the two List destructors), their deleting 0x7EEAA0 / 0x7EEBA0 and the node's
 **	0x7EED80 / 0x7EEDB0 are compiled byte-identical and tie with other files' copies (objmatch 'multiple'): they are
 **	credited by their symbols_named.json rows (the unwind funclets of 0x7EE340 / 0x7EE8A0 and the tables, O5
 **	2026-11-12). 0x7EED40 and 0x7EEE00 come with 0x7EDCB0's Add(record, key).
