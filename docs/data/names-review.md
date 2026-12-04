@@ -11,7 +11,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 4 | unused | 0 | 0 |
 | 3 | two models agree, and the name follows the conventions | 6236 | 0 |
 | 2 | one namer's description of what it is or does | 8983 | 3053 |
-| 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 17588 | 4812 |
+| 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 17589 | 4813 |
 
 ## For review (score 3 and below)
 
@@ -4911,6 +4911,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_10` | `app/client/pdaint.cpp:152` | untagged neutral name |
 | 1 | `PDA_Window_Active` | `app/client/pdaint.cpp:198` | neutral: neutral (D10) |
 | 1 | `PDA_Close_Window` | `app/client/pdaint.cpp:201` | neutral (D10) |
+| 1 | `window` | `app/client/pdaint.cpp:201` | neutral (D10) |
 | 1 | `pdaint.cpp` | `app/client/pdaint.cpp:204` | neutral (D10) |
 | 1 | `Unknown_694AA0` | `app/client/pdaint.cpp:204` | untagged neutral name |
 | 1 | `Unknown_695C50` | `app/client/pdaint.cpp:219` | untagged neutral name |
