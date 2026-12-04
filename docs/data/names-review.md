@@ -10,7 +10,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 5 | the client names it (a string, RTTI, an assert, `__FILE__`, the thunk order) | 3419 | 644 |
 | 4 | unused | 0 | 0 |
 | 3 | two models agree, and the name follows the conventions | 6236 | 0 |
-| 2 | one namer's description of what it is or does | 8982 | 3053 |
+| 2 | one namer's description of what it is or does | 8983 | 3053 |
 | 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 17588 | 4812 |
 
 ## For review (score 3 and below)
@@ -19788,6 +19788,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `path` | `app/client/nav_list_builder.h:33` | what it does |
 | 2 | `Delete_Nodes` | `app/client/nav_list_builder.h:34` | what it does |
 | 2 | `Client` | `app/client/nav_list_builder.h:36` | what the constructor stores |
+| 2 | `count` | `app/client/nav_list_line_draw.cpp:139` | builder: the path's object count |
 | 2 | `nav_list_line_draw.h` | `app/client/nav_list_line_draw.h:17` | d24: header name assumed from the client's nav_list_line_draw.cpp |
 | 2 | `List` | `app/client/nav_list_line_draw.h:43` | what it holds |
 | 2 | `CurLine` | `app/client/nav_list_line_draw.h:45` | builder: 0x7B9DC0's G_ASSERT 'lines_drawn < CurLine' |
