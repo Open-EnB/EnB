@@ -10,8 +10,8 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 5 | the client names it (a string, RTTI, an assert, `__FILE__`, the thunk order) | 3591 | 644 |
 | 4 | unused | 0 | 0 |
 | 3 | two models agree, and the name follows the conventions | 6169 | 0 |
-| 2 | one namer's description of what it is or does | 9067 | 3052 |
-| 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 17508 | 4788 |
+| 2 | one namer's description of what it is or does | 9074 | 3052 |
+| 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 17499 | 4788 |
 
 ## For review (score 3 and below)
 
@@ -2014,7 +2014,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_751850` | `app/client/cpacket.cpp:3345` | untagged neutral name |
 | 1 | `Unknown6B2460Class` | `app/client/cpacket.cpp:3374` | untagged neutral name |
 | 1 | `Unknown_751460` | `app/client/cpacket.cpp:3413` | untagged neutral name |
-| 1 | `Unknown_61F250` | `app/client/cpacket.cpp:3426` | untagged neutral name |
 | 1 | `Unknown1A4` | `app/client/cpacket.cpp:3426` | untagged neutral name |
 | 1 | `Unknown1A8` | `app/client/cpacket.cpp:3426` | untagged neutral name |
 | 1 | `Unknown1AC` | `app/client/cpacket.cpp:3426` | untagged neutral name |
@@ -12029,7 +12028,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_588A70` | `app/client/ui_ship_cust.cpp:2096` | untagged neutral name |
 | 1 | `Unknown_5890B0` | `app/client/ui_ship_cust.cpp:2110` | untagged neutral name |
 | 1 | `Unknown_849AC0` | `app/client/ui_ship_cust.cpp:2131` | untagged neutral name |
-| 1 | `StarbaseShipCustomizeInterface::Unknown_61F250` | `app/client/ui_ship_cust.cpp:2145` | neutral |
 | 1 | `Unknown_61E860` | `app/client/ui_ship_cust.cpp:2181` | untagged neutral name |
 | 1 | `Unknown_61E880` | `app/client/ui_ship_cust.cpp:2186` | untagged neutral name |
 | 1 | `ui_ship_cust.h` | `app/client/ui_ship_cust.h:3` | provisional header name for ui_ship_cust.cpp |
@@ -12071,13 +12069,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_61F180` | `app/client/ui_ship_cust.h:84` | untagged neutral name |
 | 1 | `Unknown_61F690` | `app/client/ui_ship_cust.h:85` | untagged neutral name |
 | 1 | `Unknown_61F1D0` | `app/client/ui_ship_cust.h:86` | untagged neutral name |
-| 1 | `Unknown_61F250` | `app/client/ui_ship_cust.h:87` | neutral: the packet's fields |
-| 1 | `desc` | `app/client/ui_ship_cust.h:87` | neutral: parameter of Unknown_61F250 |
-| 1 | `cost` | `app/client/ui_ship_cust.h:87` | neutral: parameter of Unknown_61F250 |
-| 1 | `a` | `app/client/ui_ship_cust.h:87` | neutral: parameter of Unknown_61F250 |
-| 1 | `b` | `app/client/ui_ship_cust.h:87` | neutral: parameter of Unknown_61F250 |
-| 1 | `c` | `app/client/ui_ship_cust.h:87` | neutral: parameter of Unknown_61F250 |
-| 1 | `d` | `app/client/ui_ship_cust.h:87` | neutral: parameter of Unknown_61F250 |
 | 1 | `Unknown_61E730` | `app/client/ui_ship_cust.h:88` | untagged neutral name |
 | 1 | `Unknown_61E860` | `app/client/ui_ship_cust.h:89` | neutral mesh wrappers (D10); name follows the called API. 0x61E860 / 0x61E880 |
 | 1 | `Unknown_61E880` | `app/client/ui_ship_cust.h:89` | untagged neutral name |
@@ -22081,6 +22072,13 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `money` | `app/client/ui_ship_cust.cpp:2047` | builder |
 | 2 | `StarbaseShipCustomizeInterface` | `app/client/ui_ship_cust.h:47` | builder: the client's RTTI (0xB89BB0, among this file's strings: SignalBaseClass::MemberCallback<GadgetClass,StarbaseShipCustomizeInterface,...>, the FlashingGadgetEvent handler's) |
 | 2 | `Process_Input` | `app/client/ui_ship_cust.h:54` | d24: InterfaceMemberClass's / override of the NAME 5 virtual |
+| 2 | `Start_Recustomize` | `app/client/ui_ship_cust.h:87` | builder; was Unknown_61F250: RECUSTOMIZE_SHIP_START's handler opens the window on the ship's description, the cost table and the four variants |
+| 2 | `desc` | `app/client/ui_ship_cust.h:87` | builder: parameter of Start_Recustomize |
+| 2 | `cost` | `app/client/ui_ship_cust.h:87` | builder: parameter of Start_Recustomize |
+| 2 | `hull` | `app/client/ui_ship_cust.h:87` | builder: parameter of Start_Recustomize |
+| 2 | `wing` | `app/client/ui_ship_cust.h:87` | builder: parameter of Start_Recustomize |
+| 2 | `profession` | `app/client/ui_ship_cust.h:87` | builder: parameter of Start_Recustomize |
+| 2 | `engine` | `app/client/ui_ship_cust.h:87` | builder: parameter of Start_Recustomize |
 | 2 | `event` | `app/client/ui_ship_cust.h:88` | builder: the FAIL_IFs' |
 | 2 | `gadget` | `app/client/ui_ship_cust.h:88` | builder: the FAIL_IFs' |
 | 2 | `ColorSliderTexture` | `app/client/ui_ship_cust.h:109` | builder: 0x61B760's G_ASSERT (l.1108) |
