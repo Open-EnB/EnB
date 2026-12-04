@@ -4869,6 +4869,9 @@
 "_fprintf": [
 "0xA284C7"
 ],
+"_htonl@4": [
+"0x8C1B76"
+],
 "_isalpha": [
 "0xA26285"
 ],
@@ -4889,6 +4892,9 @@
 ],
 "_mktime": [
 "0xA2A48F"
+],
+"_ntohl@4": [
+"0x8C1B7C"
 ],
 "_select@20": [
 "0x8C1BCA"

@@ -7,7 +7,7 @@
 #include <stdio.h>
 #include <iostream.h>
 
-#include <winsock.h>	// htonl, ntohl (wsock32's, by ordinal)
+#include <winsock.h>	// htonl, ntohl (WS2_32 ordinals 8 and 14)
 
 
 // app\shared\unknown_8b4560.cpp (0x8B44E0, the code just before this object)
@@ -185,8 +185,55 @@ static unsigned char Padding[72] = { 0x80 };
 
 #define ROTL(n, x)	(((x) << (n)) | ((x) >> (32 - (n))))
 
-// NOT EXACT: residue 7 of 283 rows, all in the round loop's preheader: the client reads e into ecx and a into
-// eax before it stores either, and stores a before t and the w pointer; every other row, register and slot is its
+static inline void SHA_Compress(const unsigned long *w, unsigned int *digest)	// NAME 2: the 80 SHA-1 rounds and digest update
+{
+	unsigned t;
+	const unsigned long *wp;
+	unsigned long a = digest[0];
+	unsigned long b = digest[1];
+	unsigned long c = digest[2];
+	unsigned long d = digest[3];
+	unsigned long e = digest[4];
+
+	for (t = 0, wp = w; t < 80; t++, wp++) {
+		unsigned long hi = a << 5;
+		unsigned long lo = a >> 27;
+		unsigned long f, k;
+		if (t < 20) {
+			f = (b & c) | (~b & d);
+		} else if (t < 40) {
+			f = b ^ c ^ d;
+		} else if (t < 60) {
+			f = (b & c) | ((b | c) & d);
+		} else {
+			f = b ^ c ^ d;
+		}
+		if (t < 20) {
+			k = 0x5A827999;
+		} else if (t < 40) {
+			k = 0x6ED9EBA1;
+		} else if (t < 60) {
+			k = 0x8F1BBCDC;
+		} else {
+			k = 0xCA62C1D6;
+		}
+		unsigned long temp = (lo | hi) + k + f + e + *wp;
+		e = d;
+		d = c;
+		c = ROTL(30, b);
+		b = a;
+		a = temp;
+	}
+
+	digest[0] += a;
+	digest[1] += b;
+	digest[2] += c;
+	digest[3] += d;
+	digest[4] += e;
+}
+
+
+
 // @0x8B4A90
 bool Cord_SHA(const void *data, int len, unsigned int *digest)
 {
@@ -197,7 +244,6 @@ bool Cord_SHA(const void *data, int len, unsigned int *digest)
 	unsigned nblocks;
 	unsigned i;
 	unsigned t;
-	unsigned long *wp;
 
 	memset(block[0], 0, sizeof(block[0]));
 	memset(block[1], 0, sizeof(block[1]));
@@ -247,49 +293,7 @@ bool Cord_SHA(const void *data, int len, unsigned int *digest)
 			w[t] = ROTL(1, x);
 		}
 
-		t = 0;
-		wp = w;
-		unsigned long e = digest[4];
-		unsigned long a = digest[0];
-		unsigned long b = digest[1];
-		unsigned long c = digest[2];
-		unsigned long d = digest[3];
-
-		for (; t < 80; t++, wp++) {
-			unsigned long hi = a << 5;
-			unsigned long lo = a >> 27;
-			unsigned long f, k;
-			if (t < 20) {
-				f = (b & c) | (~b & d);
-			} else if (t < 40) {
-				f = b ^ c ^ d;
-			} else if (t < 60) {
-				f = (b & c) | ((b | c) & d);
-			} else {
-				f = b ^ c ^ d;
-			}
-			if (t < 20) {
-				k = 0x5A827999;
-			} else if (t < 40) {
-				k = 0x6ED9EBA1;
-			} else if (t < 60) {
-				k = 0x8F1BBCDC;
-			} else {
-				k = 0xCA62C1D6;
-			}
-			unsigned long temp = (lo | hi) + k + f + e + *wp;
-			e = d;
-			d = c;
-			c = ROTL(30, b);
-			b = a;
-			a = temp;
-		}
-
-		digest[0] += a;
-		digest[1] += b;
-		digest[2] += c;
-		digest[3] += d;
-		digest[4] += e;
+		SHA_Compress(w, digest);
 	}
 
 	for (i = 0; i < 5; i++) {
@@ -320,8 +324,9 @@ ostream &operator << (ostream &os, __int64 value)
 ** - f has FIPS 180-1's four ranges (t < 20, < 40, < 60, else): VC6 merges the two parity arms into the client's
 **   jb / jae pair, and the two extra reads of b, c, d outweigh t, which gives the client's registers (digest ebx,
 **   b / c / d edx / esi / edi, t in ebp with a slot). The block count is made after the digest's start values (the
-**   client stores it after them). w is walked by a pointer set before the five words are read: only then is
-**   its word the sum's last operand (with w[t], or the pointer set after the reads, VC6 adds it first).
+**   client stores it after them). The inlined compression loop takes the expanded
+**   schedule as an argument. VC6 then loads the five working words before initializing the round counter and cursor,
+**   and adds the schedule word last, as the client does.
 ** - The code just before (0x8B44C0-0x8B4560: app\shared\unknown_8b4560.cpp's _atoi64 / _i64toa wrappers
 **   and 64-bit byte swaps) is likely the same object: 0x8B4F10 calls 0x8B44E0.
 */
