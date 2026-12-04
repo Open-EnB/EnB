@@ -95,7 +95,7 @@ public:
 	virtual Vector3 Get_Rotation_Rate();	// +0x1C 0x711950  // NAME 5 thunk confirmed; was Unknown_1C: the base's note
 	virtual Vector3 Get_Desired_Rotation() const;	// +0x20 0x711980  // NAME 5 thunk confirmed; was Unknown_20: the base's note
 	bool Unknown_711490();	// 0x711490 (inlined in 0x7104A0 and 0x711520)  // NAME 1 neutral
-	void Unknown_711050();	// 0x711050 (one step back: 0x711520 when Time is past the time asked)  // NAME 1 neutral
+	void Reverse_Tick();	// 0x711050 (one step back: 0x711520 when Time is past the time asked)  // NAME 5 thunk probable; was Unknown_711050: hits its slot (23 names x 2 forms, chance 0.014; the const form hits too: the tail does not tell; AP2, run 2026-12-04), beside Tick
 
 	Matrix3D Transform;		// +0x08 (Build_Matrix3D of the packet's Orientation, at its Position)  // NAME 2: what it holds
 	float Speed;			// +0x38 (the packet's CurrentSpeed * 100)  // NAME 2: what Get_Speed returns

@@ -7,11 +7,11 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 
 | Score | Meaning | Names | Of them in the old form |
 |---|---|---|---|
-| 5 | the client names it (a string, RTTI, an assert, `__FILE__`, the thunk order) | 2354 | 645 |
+| 5 | the client names it (a string, RTTI, an assert, `__FILE__`, the thunk order) | 2355 | 645 |
 | 4 | unused | 0 | 0 |
 | 3 | two models agree, and the name follows the conventions | 6280 | 0 |
 | 2 | one namer's description of what it is or does | 7629 | 3085 |
-| 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 18157 | 5023 |
+| 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 18155 | 5023 |
 
 ## For review (score 3 and below)
 
@@ -2561,7 +2561,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown94` | `app/client/extrap.cpp:871` | untagged neutral name |
 | 1 | `Unknown9C` | `app/client/extrap.cpp:872` | untagged neutral name |
 | 1 | `Unknown4C` | `app/client/extrap.cpp:888` | untagged neutral name |
-| 1 | `Unknown_711050` | `app/client/extrap.cpp:975` | untagged neutral name |
 | 1 | `Unknown14` | `app/client/extrap.cpp:1202` | untagged neutral name |
 | 1 | `Unknown28` | `app/client/extrap.cpp:1208` | untagged neutral name |
 | 1 | `Unknown34` | `app/client/extrap.cpp:1208` | untagged neutral name |
@@ -2576,7 +2575,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `packet` | `app/client/extrap.h:55` | neutral: parameter of LinearNode |
 | 1 | `packet` | `app/client/extrap.h:88` | neutral: parameter of ShipState |
 | 1 | `Unknown_711490` | `app/client/extrap.h:97` | neutral |
-| 1 | `Unknown_711050` | `app/client/extrap.h:98` | neutral |
 | 1 | `Unknown3C` | `app/client/extrap.h:102` | untagged neutral name |
 | 1 | `Unknown40` | `app/client/extrap.h:103` | untagged neutral name |
 | 1 | `Unknown44` | `app/client/extrap.h:104` | untagged neutral name |
@@ -32101,7 +32099,7 @@ The thunk order: retail's decorated name hashes into its slot of LINK's thunk ta
 | thunk B | 4 |
 | thunk C | 29 |
 | thunk confirmed | 554 |
-| thunk probable | 306 |
+| thunk probable | 307 |
 | thunk probable (ClientClass 0x728300 hits too) | 1 |
 | thunk probable (slot 0x40EE67, bucket 8133, 5 candidates tried) | 1 |
 
@@ -32395,6 +32393,7 @@ The thunk order: retail's decorated name hashes into its slot of LINK's thunk ta
 | probable | `Render_Main_Scene` | `app/client/sclient.h:564` |
 | probable | `Render_Stars` | `app/client/sclient.h:563` |
 | probable | `Restore_Shortcuts` | `app/client/ui_scut_gadgets.h:51` |
+| probable | `Reverse_Tick` | `app/client/extrap.h:98` |
 | probable | `Scroll_Down` | `app/client/ui_chat_window.h:64` |
 | probable | `Scroll_Up` | `app/client/ui_chat_window.h:63` |
 | probable | `Scroll_Up` | `app/client/ui_shard.h:32` |

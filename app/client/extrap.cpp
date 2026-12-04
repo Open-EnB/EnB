@@ -972,7 +972,7 @@ void ShipState::Tick()
 }
 
 
-void ShipState::Unknown_711050()
+void ShipState::Reverse_Tick()
 {
 	Time -= 100;
 	if (Unknown58) {
@@ -1025,7 +1025,7 @@ void ShipState::Update(unsigned int time)
 		}
 	} else if (Unknown_711490()) {
 		while (Time > time) {
-			Unknown_711050();
+			Reverse_Tick();
 		}
 	}
 }

@@ -14819,9 +14819,9 @@
  },
  {
   "address": "0x711050",
-  "symbol": "?Unknown_711050@ShipState@@QAEXXZ",
-  "evidence": "thunk order (AP2, run 2026-12-04): the class's retail name: its constructors, destructors and attested virtuals land in their slots' near parts under it (classtest.py: 3 to 9 slots per class, one candidate of 1,409 to 4,446; chance < 1e-6 per class) Earlier: agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was Unknown710530Class::Unknown_711050",
-  "replaces": "?Unknown_711050@AdvancedMotionClass@@QAEXXZ"
+  "symbol": "?Reverse_Tick@ShipState@@QAEXXZ",
+  "evidence": "thunk order (AP2, run 2026-12-04): Reverse_Tick lands in the slot's near part (23 names x 2 forms, chance 0.014): thunk probable Earlier: agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was Unknown710530Class::Unknown_711050",
+  "replaces": "?Unknown_711050@ShipState@@QAEXXZ"
  },
  {
   "address": "0x711490",
