@@ -7,10 +7,10 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 
 | Score | Meaning | Names | Of them in the old form |
 |---|---|---|---|
-| 5 | the client names it (a string, RTTI, an assert, `__FILE__`, the thunk order) | 3744 | 644 |
+| 5 | the client names it (a string, RTTI, an assert, `__FILE__`, the thunk order) | 3754 | 644 |
 | 4 | unused | 0 | 0 |
 | 3 | two models agree, and the name follows the conventions | 6141 | 0 |
-| 2 | one namer's description of what it is or does | 9221 | 3047 |
+| 2 | one namer's description of what it is or does | 9231 | 3047 |
 | 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 17414 | 4752 |
 
 ## For review (score 3 and below)
@@ -19614,6 +19614,15 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `Mouse` | `app/client/mouse_targeting.h:41` | what it holds |
 | 2 | `TargetPriority` | `app/client/mouse_targeting.h:43` | what it holds |
 | 2 | `entry_section` | `app/client/mv3dsnd.cpp:110` | builder: the section name built as section "\\" entry; 248 bytes from the client frame (slots 0x4C / 0x144) |
+| 2 | `anims` | `app/client/mv3dsnd.cpp:128` | builder: the "Anim" key's list of animation ids |
+| 2 | `for` | `app/client/mv3dsnd.cpp:130` | builder |
+| 2 | `id` | `app/client/mv3dsnd.cpp:131` | builder: the animation id |
+| 2 | `list` | `app/client/mv3dsnd.cpp:132` | builder |
+| 2 | `key` | `app/client/mv3dsnd.cpp:138` | builder: the per-id key ("Time%d", "Duration%d") |
+| 2 | `start` | `app/client/mv3dsnd.cpp:140` | builder: the start frame |
+| 2 | `length` | `app/client/mv3dsnd.cpp:142` | builder: the "Duration%d" seconds |
+| 2 | `end` | `app/client/mv3dsnd.cpp:143` | builder: the end frame |
+| 2 | `sound` | `app/client/mv3dsnd.cpp:144` | builder |
 | 2 | `MeshSoundClass` | `app/client/mv3dview.h:30` | d24: class-from-file (D24) for meshsnd.cpp |
 | 2 | `mesh` | `app/client/mv3dview.h:35` | builder: parameter of Start |
 | 2 | `Set_Start_Frame` | `app/client/mv3dview.h:39` | builder: StartFrame's setter |
@@ -20967,6 +20976,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `metal` | `app/client/ui_avatr.h:81` | builder: parameter of UIAvatrPartSel |
 | 2 | `chars` | `app/client/ui_avsel.cpp:780` | builder |
 | 2 | `chars` | `app/client/ui_avsel.cpp:1042` | builder |
+| 2 | `race` | `app/client/ui_avsel.cpp:1048` | builder: the avatar description's Race |
 | 2 | `AvatarSelectionInterface` | `app/client/ui_avsel.h:21` | builder: the client's RTTI (0xB7C068: SignalBaseClass::MemberCallback<GadgetClass,AvatarSelectionInterface,...>) |
 | 2 | `Process_Input` | `app/client/ui_avsel.h:27` | d24: override of the NAME 5 virtual |
 | 2 | `BuddyReferralUI` | `app/client/ui_avsel.h:69` | builder: the assert's |
@@ -32805,7 +32815,7 @@ The thunk order: retail's decorated name hashes into its slot of LINK's thunk ta
 | assert | 101 |
 | kind not stated (old form) | 644 |
 | rtti | 2 |
-| string | 285 |
+| string | 295 |
 | thunk | 34 |
 | thunk A | 393 |
 | thunk B | 4 |
