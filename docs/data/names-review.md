@@ -10,8 +10,8 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 5 | the client names it (a string, RTTI, an assert, `__FILE__`, the thunk order) | 1815 | 661 |
 | 4 | unused | 0 | 0 |
 | 3 | two models agree, and the name follows the conventions | 6320 | 0 |
-| 2 | one namer's description of what it is or does | 6979 | 3222 |
-| 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 18749 | 5207 |
+| 2 | one namer's description of what it is or does | 6973 | 3222 |
+| 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 18734 | 5206 |
 
 ## For review (score 3 and below)
 
@@ -1535,28 +1535,18 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_6F5E20` | `app/client/co.cpp:1170` | untagged neutral name |
 | 1 | `t` | `app/client/co.cpp:1177` | neutral: the found field |
 | 1 | `t` | `app/client/co.cpp:1177` | neutral: parameter of t |
-| 1 | `t` | `app/client/co.cpp:1186` | neutral: the found field |
-| 1 | `t` | `app/client/co.cpp:1186` | neutral: parameter of t |
+| 1 | `t` | `app/client/co.cpp:1185` | neutral: the found field |
+| 1 | `t` | `app/client/co.cpp:1185` | neutral: parameter of t |
 | 1 | `Unknown_6F58B0` | `app/client/co.cpp:1192` | untagged neutral name |
 | 1 | `Unknown_6F5F60` | `app/client/co.cpp:1201` | untagged neutral name |
-| 1 | `t` | `app/client/co.cpp:1204` | neutral: the field the aux lookup found (named by its type) |
-| 1 | `Unknown_Find_Field` | `app/client/co.cpp:1204` | untagged neutral name |
+| 1 | `Unknown_Find_Changed_Field_By_Name` | `app/client/co.cpp:1203` | untagged neutral name |
 | 1 | `ClientObjectClass::Unknown_Create_Aux_Root` | `app/client/co.cpp:1215` | neutral: neutral (D10) |
 | 1 | `unknown` | `app/client/co.cpp:1215` | neutral: parameter of ClientObjectClass::Unknown_Create_Aux_Root |
-| 1 | `Unknown_Find_Inner` | `app/client/co.cpp:1448` | neutral: an invented layer over the find (D10) |
-| 1 | `Unknown_Read_Changed_2L` | `app/client/co.cpp:1451` | neutral: an invented layer, o the object (D10) |
-| 1 | `o` | `app/client/co.cpp:1451` | neutral: parameter of Unknown_Read_Changed_2L |
-| 1 | `r` | `app/client/co.cpp:1452` | neutral: parameter of r |
-| 1 | `t` | `app/client/co.cpp:1452` | neutral: parameter of r |
-| 1 | `Unknown_Check_Global_2L` | `app/client/co.cpp:1454` | neutral: an invented layer, o the object (D10) |
-| 1 | `o` | `app/client/co.cpp:1454` | neutral: parameter of Unknown_Check_Global_2L |
-| 1 | `r` | `app/client/co.cpp:1455` | neutral: parameter of r |
-| 1 | `t` | `app/client/co.cpp:1455` | neutral: parameter of r |
-| 1 | `Unknown_Find_Valid_2L` | `app/client/co.cpp:1457` | neutral: an invented layer, o the object (D10) |
-| 1 | `o` | `app/client/co.cpp:1457` | neutral: parameter of Unknown_Find_Valid_2L |
-| 1 | `r` | `app/client/co.cpp:1458` | neutral: parameter of r |
-| 1 | `t` | `app/client/co.cpp:1458` | neutral: parameter of r |
+| 1 | `t` | `app/client/co.cpp:1478` | neutral: the changed field |
+| 1 | `t` | `app/client/co.cpp:1478` | neutral: parameter of t |
 | 1 | `Unknown_74D990` | `app/client/co.cpp:1484` | untagged neutral name |
+| 1 | `t` | `app/client/co.cpp:1508` | neutral: the changed field |
+| 1 | `t` | `app/client/co.cpp:1508` | neutral: parameter of t |
 | 1 | `Unknown_6E9490` | `app/client/co.cpp:1570` | untagged neutral name |
 | 1 | `Unknown_64` | `app/client/co.cpp:1581` | untagged neutral name |
 | 1 | `Unknown_7C` | `app/client/co.cpp:1581` | untagged neutral name |
@@ -1569,59 +1559,52 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_6FD310` | `app/client/co.cpp:1780` | untagged neutral name |
 | 1 | `Unknown_6FDBD0` | `app/client/co.cpp:1781` | untagged neutral name |
 | 1 | `Unknown_6FE1E0` | `app/client/co.cpp:1782` | untagged neutral name |
-| 1 | `t` | `app/client/co.cpp:1803` | neutral: the changed array, if any |
-| 1 | `t` | `app/client/co.cpp:1803` | neutral: parameter of t |
-| 1 | `Unknown_Find_Changed_Field_By_Name` | `app/client/co.cpp:1803` | untagged neutral name |
+| 1 | `t` | `app/client/co.cpp:1802` | neutral: the changed array, if any |
+| 1 | `t` | `app/client/co.cpp:1802` | neutral: parameter of t |
 | 1 | `i` | `app/client/co.cpp:1807` | neutral: parameter of for |
-| 1 | `t` | `app/client/co.cpp:1814` | neutral: the changed array, if any |
-| 1 | `t` | `app/client/co.cpp:1814` | neutral: parameter of t |
+| 1 | `t` | `app/client/co.cpp:1813` | neutral: the changed array, if any |
+| 1 | `t` | `app/client/co.cpp:1813` | neutral: parameter of t |
 | 1 | `i` | `app/client/co.cpp:1817` | neutral: parameter of for |
-| 1 | `t` | `app/client/co.cpp:1825` | neutral: the changed array, if any |
-| 1 | `t` | `app/client/co.cpp:1825` | neutral: parameter of t |
+| 1 | `t` | `app/client/co.cpp:1824` | neutral: the changed array, if any |
+| 1 | `t` | `app/client/co.cpp:1824` | neutral: parameter of t |
 | 1 | `i` | `app/client/co.cpp:1829` | neutral: parameter of for |
 | 1 | `Unknown_7633E0` | `app/client/co.cpp:1859` | untagged neutral name |
 | 1 | `Unknown_6FD7A0` | `app/client/co.cpp:1891` | untagged neutral name |
-| 1 | `t` | `app/client/co.cpp:1949` | neutral: t the changed EngineTrailType field, n its name (fillers) |
+| 1 | `t` | `app/client/co.cpp:1949` | neutral: the changed EngineTrailType field |
 | 1 | `t` | `app/client/co.cpp:1949` | neutral: parameter of t |
-| 1 | `n` | `app/client/co.cpp:1949` | neutral: parameter of t |
-| 1 | `t` | `app/client/co.cpp:1995` | neutral: t the set EngineThrustState field, n its name (fillers) |
+| 1 | `t` | `app/client/co.cpp:1995` | neutral: the set EngineThrustState field |
 | 1 | `t` | `app/client/co.cpp:1995` | neutral: parameter of t |
-| 1 | `n` | `app/client/co.cpp:1995` | neutral: parameter of t |
 | 1 | `Unknown_7E7A70` | `app/client/co.cpp:2003` | untagged neutral name |
 | 1 | `Unknown_79B690` | `app/client/co.cpp:2005` | untagged neutral name |
 | 1 | `damage` | `app/client/co.cpp:2114` | what it is |
 | 1 | `Unknown_Damage_Level` | `app/client/co.cpp:2114` | untagged neutral name |
-| 1 | `t` | `app/client/co.cpp:2141` | neutral: the found field |
-| 1 | `t` | `app/client/co.cpp:2141` | neutral: parameter of t |
-| 1 | `t` | `app/client/co.cpp:2160` | neutral: the found field |
-| 1 | `t` | `app/client/co.cpp:2160` | neutral: parameter of t |
+| 1 | `t` | `app/client/co.cpp:2140` | neutral: the found field |
+| 1 | `t` | `app/client/co.cpp:2140` | neutral: parameter of t |
+| 1 | `t` | `app/client/co.cpp:2159` | neutral: the found field |
+| 1 | `t` | `app/client/co.cpp:2159` | neutral: parameter of t |
 | 1 | `Unknown_6FEAC0` | `app/client/co.cpp:2210` | untagged neutral name |
+| 1 | `Unknown_Find_Field` | `app/client/co.cpp:2211` | untagged neutral name |
 | 1 | `Unknown_6FED80` | `app/client/co.cpp:2251` | untagged neutral name |
 | 1 | `Unknown_6FEEE0` | `app/client/co.cpp:2263` | untagged neutral name |
 | 1 | `Unknown_4F7EF0` | `app/client/co.cpp:2267` | untagged neutral name |
 | 1 | `Unknown_6FEF70` | `app/client/co.cpp:2274` | untagged neutral name |
 | 1 | `Unknown_7294D0` | `app/client/co.cpp:2291` | untagged neutral name |
-| 1 | `Unknown_Name_Sel` | `app/client/co.cpp:2324` | neutral: neutral (D10): the Name / Owner pick, o the object, t the set field, n / o the two names per arm |
-| 1 | `o` | `app/client/co.cpp:2324` | neutral: parameter of Unknown_Name_Sel |
-| 1 | `t` | `app/client/co.cpp:2324` | neutral: parameter of Unknown_Name_Sel |
-| 1 | `n1` | `app/client/co.cpp:2324` | neutral: parameter of Unknown_Name_Sel |
-| 1 | `o1` | `app/client/co.cpp:2324` | neutral: parameter of Unknown_Name_Sel |
-| 1 | `o2` | `app/client/co.cpp:2324` | neutral: parameter of Unknown_Name_Sel |
-| 1 | `n2` | `app/client/co.cpp:2324` | neutral: parameter of Unknown_Name_Sel |
-| 1 | `Unknown_Field_Changed` | `app/client/co.cpp:2349` | neutral (D10) |
+| 1 | `t` | `app/client/co.cpp:2329` | neutral: the set field |
+| 1 | `t` | `app/client/co.cpp:2329` | neutral: parameter of t |
 | 1 | `Unknown_6FFC80` | `app/client/co.cpp:2357` | untagged neutral name |
 | 1 | `Unknown_700400` | `app/client/co.cpp:2370` | untagged neutral name |
-| 1 | `t` | `app/client/co.cpp:2399` | neutral: the field the aux lookup found (named by its type) |
-| 1 | `t` | `app/client/co.cpp:2420` | neutral: the found field |
-| 1 | `t` | `app/client/co.cpp:2420` | neutral: parameter of t |
+| 1 | `t` | `app/client/co.cpp:2398` | neutral: the changed field |
+| 1 | `t` | `app/client/co.cpp:2398` | neutral: parameter of t |
+| 1 | `t` | `app/client/co.cpp:2419` | neutral: the found field |
+| 1 | `t` | `app/client/co.cpp:2419` | neutral: parameter of t |
 | 1 | `Unknown_6FFFF0` | `app/client/co.cpp:2466` | untagged neutral name |
 | 1 | `Unknown_7008B0` | `app/client/co.cpp:2491` | untagged neutral name |
 | 1 | `Unknown_700670` | `app/client/co.cpp:2508` | untagged neutral name |
 | 1 | `Unknown_700800` | `app/client/co.cpp:2567` | untagged neutral name |
 | 1 | `Unknown_700820` | `app/client/co.cpp:2571` | untagged neutral name |
 | 1 | `Unknown_7009A0` | `app/client/co.cpp:2595` | untagged neutral name |
-| 1 | `ti` | `app/client/co.cpp:2617` | neutral: parameter of title |
-| 1 | `ra` | `app/client/co.cpp:2621` | neutral: parameter of rank |
+| 1 | `t` | `app/client/co.cpp:2612` | neutral: the set field |
+| 1 | `t` | `app/client/co.cpp:2612` | neutral: parameter of t |
 | 1 | `UnknownRTTIClass` | `app/client/co.cpp:2648` | untagged neutral name |
 | 1 | `CoSymbolPadType` | `app/client/co.cpp:2688` | a build aid (HX1) |
 | 1 | `Unknown70E2E0Class` | `app/client/co.h:47` | untagged neutral name |
@@ -1817,6 +1800,8 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_70B450` | `app/client/co_player_relationship.cpp:150` | 'Neutral' unless the object's type is one of seven |
 | 1 | `Unknown_70B790` | `app/client/co_player_relationship.cpp:161` | 'Attacking' while the relationship says so |
 | 1 | `Unknown_Relationship_Find_Set_Field` | `app/client/co_player_relationship.cpp:198` | neutral (D10) |
+| 1 | `size` | `app/client/co_player_relationship.cpp:200` | neutral: the found field |
+| 1 | `t` | `app/client/co_player_relationship.cpp:200` | neutral: parameter of size |
 | 1 | `Unknown_Find_Field` | `app/client/co_player_relationship.cpp:200` | untagged neutral name |
 | 1 | `Unknown_70BAC0` | `app/client/co_player_relationship.cpp:203` | the object is a player in the client's group (GroupInfo.Members' game ids) |
 | 1 | `Unknown_70BC30` | `app/client/co_player_relationship.cpp:218` | 'Group' for a member of the client's group |
@@ -19335,18 +19320,12 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `co.cpp` | `app/client/co.cpp:841` | the class id the handlers test |
 | 2 | `ini` | `app/client/co.cpp:887` | builder: basset.ini's sections |
 | 2 | `type` | `app/client/co.cpp:1215` | builder: parameter of ClientObjectClass::Unknown_Create_Aux_Root |
-| 2 | `root` | `app/client/co.cpp:1448` | builder: parameter of Unknown_Find_Inner |
-| 2 | `name` | `app/client/co.cpp:1448` | builder: parameter of Unknown_Find_Inner |
-| 2 | `name` | `app/client/co.cpp:1451` | builder: parameter of Unknown_Read_Changed_2L |
-| 2 | `out` | `app/client/co.cpp:1451` | builder: parameter of Unknown_Read_Changed_2L |
-| 2 | `r` | `app/client/co.cpp:1452` | builder |
-| 2 | `name` | `app/client/co.cpp:1454` | builder: parameter of Unknown_Check_Global_2L |
-| 2 | `r` | `app/client/co.cpp:1455` | builder |
-| 2 | `name` | `app/client/co.cpp:1457` | builder: parameter of Unknown_Find_Valid_2L |
-| 2 | `r` | `app/client/co.cpp:1458` | builder |
+| 2 | `player` | `app/client/co.cpp:1476` | builder: the object is the player's own ship (type 1, the client's avatar id) |
 | 2 | `stats` | `app/client/co.cpp:1517` | builder |
-| 2 | `stats_name` | `app/client/co.cpp:1518` | builder |
-| 2 | `trail` | `app/client/co.cpp:1535` | builder |
+| 2 | `trail` | `app/client/co.cpp:1534` | builder |
+| 2 | `view` | `app/client/co.cpp:1580` | builder |
+| 2 | `old` | `app/client/co.cpp:1607` | builder: the previous warp effect |
+| 2 | `view` | `app/client/co.cpp:1622` | builder |
 | 2 | `aux` | `app/client/co.cpp:1683` | builder: a light's aux root (CREATE type 8) |
 | 2 | `light` | `app/client/co.cpp:1684` | builder: its model, a ww3d2 light (+0x98 Intensity ... +0xC8 FarAttenStart) |
 | 2 | `Unknown_Get_Item` | `app/client/co.cpp:1730` | builder: what it does; the client's name is unknown (D198) |
@@ -19360,19 +19339,19 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `for` | `app/client/co.cpp:1817` | builder |
 | 2 | `for` | `app/client/co.cpp:1829` | builder |
 | 2 | `array` | `app/client/co.cpp:1848` | builder |
-| 2 | `points` | `app/client/co.cpp:2149` | builder: the hit points field |
-| 2 | `points` | `app/client/co.cpp:2149` | builder: parameter of points |
-| 2 | `max` | `app/client/co.cpp:2151` | builder: the maximum hit points field |
-| 2 | `max` | `app/client/co.cpp:2151` | builder: parameter of max |
+| 2 | `points` | `app/client/co.cpp:2148` | builder: the hit points field |
+| 2 | `points` | `app/client/co.cpp:2148` | builder: parameter of points |
+| 2 | `max` | `app/client/co.cpp:2150` | builder: the maximum hit points field |
+| 2 | `max` | `app/client/co.cpp:2150` | builder: parameter of max |
 | 2 | `client` | `app/client/co.cpp:2283` | builder: the object's client |
 | 2 | `guild` | `app/client/co.cpp:2469` | builder: the ship's guild name |
 | 2 | `own` | `app/client/co.cpp:2470` | builder: the player's own guild name |
 | 2 | `guild` | `app/client/co.cpp:2513` | builder: the ship's guild name |
 | 2 | `own_guild` | `app/client/co.cpp:2514` | builder: the player's own guild name |
-| 2 | `title` | `app/client/co.cpp:2617` | builder: the title text; ti the field name |
-| 2 | `title` | `app/client/co.cpp:2617` | builder: parameter of title |
-| 2 | `rank` | `app/client/co.cpp:2621` | builder: the rank text; ra the field name |
-| 2 | `rank` | `app/client/co.cpp:2621` | builder: parameter of rank |
+| 2 | `title` | `app/client/co.cpp:2621` | builder: the title text |
+| 2 | `title` | `app/client/co.cpp:2621` | builder: parameter of title |
+| 2 | `rank` | `app/client/co.cpp:2625` | builder: the rank text |
+| 2 | `rank` | `app/client/co.cpp:2625` | builder: parameter of rank |
 | 2 | `co.h` | `app/client/co.h:23` | d24: header name assumed from the client's co.cpp |
 | 2 | `owner` | `app/client/co.h:115` | builder: parameter of UnknownB02C90Class |
 | 2 | `base_asset` | `app/client/co.h:117` | what CREATE passes |
