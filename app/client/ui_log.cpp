@@ -103,7 +103,7 @@ UILogClass::~UILogClass()
 
 // NOT EXACT: register (the loop by id to < 6, the page entry through textgadg.h's setter and the first view through Get_View() as 0x5D4890; left: the entry Create_Get's vtable / return-slot registers, the flags' registers, the reload before Set_Tooltip; GV4)
 // 0x5AB030
-void UILogClass::Unknown_54()
+void UILogClass::One_Time()
 {
 	if (Load_Interface_Mesh("log00a", "fa_log00a.ini")) {
 		InterfaceSortScopeClass sort(this);
@@ -143,7 +143,7 @@ void UILogClass::Activate()
 }
 
 // 0x5AB510
-void UILogClass::Unknown_60()
+void UILogClass::Update_Render()
 {
 	Editor->Update();
 	PageEntry->Update();

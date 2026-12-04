@@ -61,7 +61,7 @@ void RenderObjGadgetClass::Set_Render_Obj(RenderObjClass *robj)
 			Unknown_66C360();
 		}
 		if (inscene) {
-			Unknown_78();
+			Remove_Layer();
 		}
 		if (visible) {
 			Unknown_8C(false);
@@ -78,7 +78,7 @@ void RenderObjGadgetClass::Set_Render_Obj(RenderObjClass *robj)
 			Unknown_66C2D0();
 		}
 		if (inscene) {
-			Unknown_74();
+			Add_Layer();
 		}
 		if (visible) {
 			Unknown_8C(true);
@@ -188,15 +188,15 @@ void RenderObjGadgetClass::Unknown_28(LayerClass *layer)
 {
 	bool inscene = InScene;
 	if (inscene) {
-		Unknown_78();
+		Remove_Layer();
 	}
 	Layer.Set(*layer);
 	if (inscene) {
-		Unknown_74();
+		Add_Layer();
 	}
 }
 
-void RenderObjGadgetClass::Unknown_74()
+void RenderObjGadgetClass::Add_Layer()
 {
 	if (RObj) {
 		InScene = true;
@@ -204,7 +204,7 @@ void RenderObjGadgetClass::Unknown_74()
 	}
 }
 
-void RenderObjGadgetClass::Unknown_78()
+void RenderObjGadgetClass::Remove_Layer()
 {
 	Stop_Flashing();
 	if (RObj) {
@@ -215,13 +215,13 @@ void RenderObjGadgetClass::Unknown_78()
 
 void RenderObjGadgetClass::Unknown_54(GadgetListManagerClass *manager, InterfaceMemberClass *iface)
 {
-	Unknown_74();
+	Add_Layer();
 	GadgetClass::Unknown_54(manager, iface);
 }
 
 void RenderObjGadgetClass::Unknown_58(GadgetListManagerClass *manager)
 {
-	Unknown_78();
+	Remove_Layer();
 	GadgetClass::Unknown_58(manager);
 }
 

@@ -20,12 +20,12 @@ class GMInventoryWindowClass : public ChatPanelUIBase	// NAME 3 agree qwen+sonne
 public:
 	GMInventoryWindowClass(SpaceClientClass *client);				// 0x6AF220  // NAME 3 agree qwen+sonnet [client]: ChatPanelUIBase's
 	virtual ~GMInventoryWindowClass();						// 0x6AF810 (deleting 0x6AF6A0)
-	virtual void Unknown_54();							// +0x54 0x6AFB10 ('tsi27a', 'fa_tsi27a.ini': the four buttons, the seven rows, the title, the slider)
+	virtual void One_Time();							// +0x54 0x6AFB10 ('tsi27a', 'fa_tsi27a.ini': the four buttons, the seven rows, the title, the slider)  // NAME 5 thunk confirmed; was Unknown_54: 6 of 8 hierarchy slots land, chance 4.6e-9 (FS 2026-12-04); hash-identical to Use_Time: the code (the base calls the set-up slot +0x10, MFDInterface's is a set-up body) chooses
 	virtual void Activate();							// +0x58 0x6AFDE0 (activated: the list emptied, the buttons on)  // NAME 2 d24: override of the NAME 5 virtual
 	virtual void Deactivate();							// +0x5C 0x6AFF60 (deactivated: the buttons off, the list emptied)	// NAME 5 thunk confirmed; was Unknown_5C: override of the slot the rows name (0x40182F, 0x403D5A, 0x40508D)
-	virtual void Unknown_60();							// +0x60 0x6B0040 (every frame: the slider, the rows lit)
+	virtual void Update_Render();							// +0x60 0x6B0040 (every frame: the slider, the rows lit)  // NAME 5 thunk confirmed; was Unknown_60: 19 of 25 hierarchy slots land, chance 3.7e-20 (FS 2026-12-04); hash-identical to Kill_Clear_Gadget: the code (a per-frame update) chooses
 	virtual bool Process_Input(int key);					// +0x68 0x6B0090 (1 exit; 2 'Remove'; 3 'Remove All'; 6-12 the rows)  // NAME 2 d24 [key 3 agree]: InterfaceMemberClass's / override of the NAME 5 virtual
-	virtual void Unknown_7C(UIViewClass *view, bool arg);	// +0x7C 0x6B0290  // NAME 1 neutral [view 1, arg 1]: InterfaceMemberClass's
+	virtual void Change_View(UIViewClass *view, bool arg);	// +0x7C 0x6B0290  // NAME 5 thunk confirmed [view 1, arg 1]; was Unknown_7C: 8 of 9 hierarchy slots land, chance 3.6e-15 (FS 2026-12-04)
 	void Set_Slider_Range(int count);						// 0x6B02C0 (the slider over count rows, 7 shown; every caller expands it)  // NAME 3 agree qwen+sonnet [count 1 neutral]; was Unknown_6B02C0: neutral
 	void Update_Scroll();								// 0x6B0340 (Top from the slider's value; the rows refreshed when it moved)	// NAME 3 agree qwen+sonnet; was Unknown_6B0340
 	bool Is_Heading(unsigned int index);			// 0x6B0390 (no caller, expanded: the item at index is one of Names' keys, a heading)  // NAME 3 agree qwen+sonnet [index 1 neutral]; was Unknown_6B0390: neutral

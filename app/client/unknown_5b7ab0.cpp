@@ -23,7 +23,7 @@ MenuInterfaceClass::~MenuInterfaceClass()
 }
 
 // 0x5B7C40
-void MenuInterfaceClass::Unknown_54()
+void MenuInterfaceClass::One_Time()
 {
 	ButtonGadgetClass *button = new ButtonGadgetClass(InterfaceMesh, "MU01A.OPTION1", Layer, 5, 3);
 	Unknown64.Unknown_6870E0(button, 1, View, 1, 0);
@@ -85,9 +85,9 @@ bool MenuInterfaceClass::Process_Input(int key)
 }
 
 // 0x5B80B0
-void MenuInterfaceClass::Unknown_60()
+void MenuInterfaceClass::Update_Render()
 {
-	MeshInterfaceClass::Unknown_60();
+	MeshInterfaceClass::Update_Render();
 }
 
 

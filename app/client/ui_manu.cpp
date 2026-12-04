@@ -195,17 +195,17 @@ static int Unknown_B818A8[] = { 18, 23, 28 };			// NAME 1: neutral (D10): the co
 
 
 // 0x5B0B40
-void ManufacturingInterface::Unknown_7C(UIViewClass *view, bool arg)  // NAME 1 neutral
+void ManufacturingInterface::Change_View(UIViewClass *view, bool arg)  // NAME 1 neutral
 {
-	InterfaceMemberClass::Unknown_7C(view, arg);
+	InterfaceMemberClass::Change_View(view, arg);
 	if (Unknown0B4) {
-		Unknown0B4->Unknown_7C(view, arg);
+		Unknown0B4->Change_View(view, arg);
 	}
 	if (ResultStrip) {
-		ResultStrip->Unknown_7C(view, arg);
+		ResultStrip->Change_View(view, arg);
 	}
 	if (OverStrip) {
-		OverStrip->Unknown_7C(view, arg);
+		OverStrip->Change_View(view, arg);
 	}
 }
 
@@ -393,7 +393,7 @@ static const char *Unknown_B81880[] = { "Manufacturing Target", "Attempt Succeed
 // (the set-field find by an AuxDataName: auxdata.h's Find_Valid; BD3, was this file's copy Unknown_Find_Valid)
 template<class C> inline const C *Find_Set_Target_Field(AuxDataClass *root, const AuxDataName &name) { return(Find_Valid<C>(root, name)); }	// one template level over auxdata.h's set find, for 0x5B4B10's ExpectedQuality find alone: the client calls that find (0x4138E0) out of line although the MinimumQuality / MaximumQuality finds right before it are inline, which this file compiles only with the fourth find one level deeper (direct: res 56; one diagnostic read more after it: res 16). What the level is in the client is not attested  // device (D302): inline-helper, holds 0x5B4B10  // NAME 2 builder [root 2, name 2]; was Unknown_Find_Valid over Unknown_Find_Valid_Field (two levels, the name built inside)
 // 0x5AFFC0
-void ManufacturingInterface::Unknown_54()
+void ManufacturingInterface::One_Time()
 {
 	for (int id = 1; id < 7; id++) { ButtonGadgetClass *&button = Unknown0CC[id];
 		RefCountPtr<RenderObjClass> robj = Create_Get(InterfaceMesh->Peek_Object()->Get_Sub_Object_By_Name(Unknown_B81850[id - 1]));
@@ -438,8 +438,8 @@ void ManufacturingInterface::Unknown_54()
 	Unknown64.Unknown_6870E0(ListSlider, 0x35, View, 1, 0);
 	SpaceClientClass *sclient = Client->As_Space_Client();
 	Unknown0B4 = Create_Get(new UIInvRobjStripClass(sclient, InterfaceMesh->Peek_Object(), 6, "TSM01A.E%02d", 12));
-	Unknown0B4->Unknown_54();
-	Unknown0B4->Unknown_7C(View, 0);
+	Unknown0B4->One_Time();
+	Unknown0B4->Change_View(View, 0);
 	ResultStrip = Create_Get(new UIInvRobjStripClass(sclient, InterfaceMesh->Peek_Object(), 1, "TSM01A.RESULT", 13));
 	char buffer[64];
 	for (int k = 0; k < 3; k++) {
@@ -463,11 +463,11 @@ void ManufacturingInterface::Unknown_54()
 		ColumnIcons[k] = Create_Get(InterfaceMesh->Peek_Object()->Get_Sub_Object_By_Name(buffer));
 		ColumnIcons[k]->Set_Hidden(true);
 	}
-	ResultStrip->Unknown_54();
-	ResultStrip->Unknown_7C(View, 0);
+	ResultStrip->One_Time();
+	ResultStrip->Change_View(View, 0);
 	OverStrip = Create_Get(new UIInvRobjStripClass(sclient, InterfaceMesh->Peek_Object(), 1, "TSM01A.OVER", 14));
-	OverStrip->Unknown_54();
-	OverStrip->Unknown_7C(View, 0);
+	OverStrip->One_Time();
+	OverStrip->Change_View(View, 0);
 	RefCountPtr<RenderObjClass> tutorial = Create_Get(InterfaceMesh->Peek_Object()->Get_Sub_Object_By_Name("tutorial"));
 	if (tutorial) {
 		tutorial->Set_Hidden(true);
@@ -476,7 +476,7 @@ void ManufacturingInterface::Unknown_54()
 }
 
 // NOT EXACT: inline budget (in its inlined 0x5B3640 the client calls the first 'PreviousAttempts' set find 0x5B6DB0 out of line, ours that find's 0x5B70C0 with the set test inline; two register pairs before it) (0x5B1230)
-void ManufacturingInterface::Unknown_60()
+void ManufacturingInterface::Update_Render()
 {
 	Unknown_5B5320();
 	if (Unknown0BA8 != 0.0f) {
@@ -529,7 +529,7 @@ refresh:
 	Update_Buttons();
 slider:
 	Update_Scroll_Position();
-	MeshInterfaceClass::Unknown_60();
+	MeshInterfaceClass::Update_Render();
 	for (int i = 0; i < 3; i++) {
 		CategoryColumns[i]->Unknown_5B7880();
 	}

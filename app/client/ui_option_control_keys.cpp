@@ -77,7 +77,7 @@ OptionControlKeysInterface::~OptionControlKeysInterface()
 }
 
 // 0x5CA330
-void OptionControlKeysInterface::Unknown_54()
+void OptionControlKeysInterface::One_Time()
 {
 	if (Load_Interface_Mesh("tsi31a", "tsi31a.ini")) {
 		KeyList.Add(KernelEventClass(0x1B), (void *)1);
@@ -113,7 +113,7 @@ void OptionControlKeysInterface::Unknown_54()
 		KeyPress = new KeyPressGadget;
 		Unknown64.Unknown_6870E0(KeyPress, 14, View, true, false);
 		Add_Back_Gadget(0, Vector3(0.0f, 0.0f, 0.0f));
-		InterfaceMemberClass::Unknown_54();
+		InterfaceMemberClass::One_Time();
 		Set_Context(0);
 	}
 }
@@ -317,7 +317,7 @@ bool OptionControlKeysInterface::Process_Input(int key)
 
 
 // 0x5CB000
-void OptionControlKeysInterface::Unknown_60()
+void OptionControlKeysInterface::Update_Render()
 {
 	if (EditKey && !DialogBoxUI && !KeyPress->Is_Enabled()) {
 		ControlKeysManager *key_manager = ControlKeysManager::Get(Client->As_Space_Client());	// NAME 2 builder: holds ControlKeysManager::Get(Client->As_Space_Client())

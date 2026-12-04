@@ -42,7 +42,7 @@ BioInterface::~BioInterface()
 }
 
 // 0x560740
-void BioInterface::Unknown_54()
+void BioInterface::One_Time()
 {
 	Initialize();
 }
@@ -66,9 +66,9 @@ void BioInterface::Deactivate()
 }
 
 // 0x5607E0
-void BioInterface::Unknown_60()
+void BioInterface::Update_Render()
 {
-	MeshInterfaceClass::Unknown_60();
+	MeshInterfaceClass::Update_Render();
 }
 
 // 0x560800

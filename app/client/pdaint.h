@@ -49,14 +49,14 @@ public:
 	enum { NUM_BUTTONS = 4 };							// NAME 3 agree qwen+sonnet: the set-up's loop over 0xB90A38
 	PDAInterface(SpaceClientClass *client);					// 0x693140  // NAME 3 agree qwen+sonnet [client]: neutral
 	virtual ~PDAInterface();						// 0x693950 (deleting 0x693200)
-	virtual void Unknown_54();							// +0x54 0x693230 (the mesh, the windows, the buttons)
+	virtual void One_Time();							// +0x54 0x693230 (the mesh, the windows, the buttons)  // NAME 5 thunk confirmed; was Unknown_54: 6 of 8 hierarchy slots land, chance 4.6e-9 (FS 2026-12-04); hash-identical to Use_Time: the code (the base calls the set-up slot +0x10, MFDInterface's is a set-up body) chooses
 	virtual void Activate();							// +0x58 0x694AD0 (the base's)	// NAME 5 thunk probable: override of the NAME 5 virtual
 	virtual void Deactivate();							// +0x5C 0x694AF0 (the base's when Active)	// NAME 5 thunk confirmed; was Unknown_5C: override of the slot the rows name (0x40182F, 0x403D5A, 0x40508D)
-	virtual void Unknown_60();							// +0x60 0x693CA0 (every frame: the experience, the window asked for)
+	virtual void Update_Render();							// +0x60 0x693CA0 (every frame: the experience, the window asked for)  // NAME 5 thunk confirmed; was Unknown_60: 19 of 25 hierarchy slots land, chance 3.7e-20 (FS 2026-12-04); hash-identical to Kill_Clear_Gadget: the code (a per-frame update) chooses
 	virtual bool Process_Input(int key);					// +0x68 0x693E70 (buttons 1..4, keys 6..13)  // NAME 5 thunk [key 3 agree]: InterfaceMemberClass's / thunk order probable, binary.md 5.11
 	virtual void Add_Keys(ControlKeysManager *manager);	// +0x70 0x694BE0 (FAIL_IF '!manager')  // NAME 3 agree qwen+sonnet [manager 2 builder]; was Unknown_70: the FAIL_IF's
 	virtual void Remove_Control_Keys(ControlKeysManager *manager);	// +0x74 0x695110 (FAIL_IF '!manager')	// NAME 5 thunk confirmed [manager 2]; was Set_Control_Keys: override of the slot the rows name (0x405862, 0x40816B, 0x40B0F5); thunk order probable, binary.md 5.11
-	virtual void Unknown_7C(UIViewClass *view, bool arg);	// +0x7C 0x694B10 (the windows onto the view)  // NAME 1 neutral [view 1, arg 1]: InterfaceMemberClass's
+	virtual void Change_View(UIViewClass *view, bool arg);	// +0x7C 0x694B10 (the windows onto the view)  // NAME 5 thunk confirmed [view 1, arg 1]; was Unknown_7C: 8 of 9 hierarchy slots land, chance 3.6e-15 (FS 2026-12-04)
 	RefCountPtr<InventoryInterface> Unknown_695630();	// 0x695630 (the cargo window when Active; the base type: ui_trade.cpp destroys it with RefCountPtr<InventoryInterface>'s 0x653C00, not the cargo type's 0x6960D0)  // provisional (F1)  // NAME 1 neutral
 	RefCountPtr<InventoryInterface> Unknown_695680();	// 0x695680 (the cargo window)  // NAME 1 neutral
 	RefCountPtr<InterfaceMemberClass> Unknown_6956C0(int index);	// 0x6956C0 (G_ASSERT 'false' past 4)  // NAME 1 neutral [index 1]: neutral
@@ -69,7 +69,7 @@ public:
 	void Unknown_695E10(int type, int *num_items, int *num_slots);	// 0x695E10 (the three inventories' sums)  // NAME 2 builder [num_items, num_slots]: the FAIL_IFs'; NAME 1 [type]: neutral
 	void Unknown_695F40();								// 0x695F40 (SpaceClientClass 0x742530, ui_chat_panel.cpp, on every change of view: all closed)
 	void Unknown_695FE0(bool on);						// 0x695FE0 (+0xBC; the starbase view's 0x69CDE0 passes true)  // NAME 3 agree qwen+sonnet [on]: neutral
-	RefCountPtr<CharacterInfoInterface> Get_Character();	// 0x6384D0 (inline in ui_starbase.cpp, out of line after StarbaseInterface::Unknown_60)  // NAME 3 agree qwen+sonnet: its member's
+	RefCountPtr<CharacterInfoInterface> Get_Character();	// 0x6384D0 (inline in ui_starbase.cpp, out of line after StarbaseInterface::Update_Render)  // NAME 3 agree qwen+sonnet: its member's
 	// (Get_Client: InterfaceMemberClass's inline; the FAIL_IFs '!Get_Client()')
 
 	ButtonGadgetClass *Buttons[NUM_BUTTONS];			// +0x84 ('MAP_BUT', 'CHARACTER_BUT', 'SHIP_BUT', 'OPTIONS_BUT': gadgets 1..4)  // NAME 3 agree qwen+sonnet: neutral

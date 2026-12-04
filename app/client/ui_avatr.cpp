@@ -646,7 +646,7 @@ AvatarCreationInterface::~AvatarCreationInterface()
 }
 
 // 0x554D60
-void AvatarCreationInterface::Unknown_60()
+void AvatarCreationInterface::Update_Render()
 {
 	Unknown_556F80();
 	if (Unknown08C->Unknown_67B2B0()) {

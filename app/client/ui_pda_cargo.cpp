@@ -111,9 +111,9 @@ PDACargoInterface::~PDACargoInterface()	// NAME 5 thunk C
 
 // the button id written i + N at each use (no id local): the client's induction order (slot, name, id)
 // 0x5CFE40
-void PDACargoInterface::Unknown_54()	// NAME 1 neutral
+void PDACargoInterface::One_Time()	// NAME 1 neutral
 {
-	InventoryInterface::Unknown_54();
+	InventoryInterface::One_Time();
 	InterfaceMesh = Create_Get(WW3DAssetManager::Get_Instance()->Create_Render_Obj("TSI04A"));
 	FAIL_IF(!InterfaceMesh) return;
 	TheFontManager->Add(InterfaceMesh.Peek());
@@ -150,7 +150,7 @@ void PDACargoInterface::Unknown_54()	// NAME 1 neutral
 
 	Filter = Create_NEW(new UIComboBoxClass(this, Client->As_Space_Client(), InterfaceMesh.Peek(), "filter", 0x15, 0x14, 0x19, 0xC, "Combo01"));
 	Filter->Set_Parent(this);
-	Filter->Unknown_54();
+	Filter->One_Time();
 	Filter->Add_Items(CargoFilterNames);
 	Filter->Select_By_Text(FilterName.c_str());
 	Filter->Hide_Arrow(true);
@@ -264,21 +264,21 @@ bool PDACargoInterface::Process_Input(int key)
 
 
 // 0x5D09B0
-void PDACargoInterface::Unknown_60()	// NAME 1 neutral
+void PDACargoInterface::Update_Render()	// NAME 1 neutral
 {
 	Update_Credits(false);
-	Filter->Unknown_60();
-	InventoryInterface::Unknown_60();
+	Filter->Update_Render();
+	InventoryInterface::Update_Render();
 }
 
 
 // 0x5D09E0
-void PDACargoInterface::Unknown_7C(UIViewClass *view, bool arg)	// NAME 1 neutral
+void PDACargoInterface::Change_View(UIViewClass *view, bool arg)	// NAME 1 neutral
 {
 	if (View != view) {
-		InventoryInterface::Unknown_7C(view, arg);
+		InventoryInterface::Change_View(view, arg);
 		if (Filter) {
-			Filter->Unknown_7C(view, arg);
+			Filter->Change_View(view, arg);
 		}
 	}
 }

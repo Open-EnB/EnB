@@ -57,7 +57,7 @@ public:
 	virtual ~DebrisInt();					// 0x53D840 (deleting 0x53D7D0)  // NAME 5 thunk confirmed
 	virtual void Activate();							// +0x58 0x53D960: the shown field into the scene, then the base's  // NAME 2 d24: override of the NAME 5 virtual
 	virtual void Deactivate();							// +0x5C 0x53D9A0: the base's, then the shown field out	// NAME 5 thunk confirmed; was Unknown_5C: override of the slot the rows name (0x40182F, 0x403D5A, 0x40508D)
-	virtual void Unknown_60();							// +0x60 0x53D9D0 (empty)  // NAME 1 neutral
+	virtual void Update_Render();							// +0x60 0x53D9D0 (empty)  // NAME 5 thunk confirmed; was Unknown_60: 19 of 25 hierarchy slots land, chance 3.7e-20 (FS 2026-12-04); hash-identical to Kill_Clear_Gadget: the code (a per-frame update) chooses
 	virtual bool Process_Input(int key);					// +0x68 0x53D9F0: the debug keys 0-11 (G_ASSERTs on lines 198 / 223 / 246)  // NAME 2 d24 [key 3 agree]: InterfaceMemberClass's / override of the NAME 5 virtual
 	virtual void Unknown_6C(INIClass &ini);				// +0x6C 0x53DDE0: the fields back into Debris%02d  // NAME 3 agree qwen+sonnet [ini 2]: InterfaceMemberClass's
 

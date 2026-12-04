@@ -32,8 +32,8 @@ public:
 	UIMeshGadgetClass(UIMeshClass *mesh, const char *name, unsigned int mask);	// 0x675090  // NAME 1 [mesh, name, mask]: the base's and what it does
 	UIMeshGadgetClass(RenderObjClass *robj, unsigned int mask);		// 0x675120 (RenderObjGadgetClass 0x66BEC0)  // NAME 1 [robj, mask]: the base's
 	protected: virtual ~UIMeshGadgetClass(); public:										// +0x00 0x675150 (deleting 0x675020)  // NAME 5: thunk order confirmed, binary.md 5.11
-	virtual void Unknown_74() {}										// +0x74 0x51ADC0 (no scene to enter)
-	virtual void Unknown_78() { Stop_Flashing(); }						// +0x78 0x51ADE0 (only the flash stopped)
+	virtual void Add_Layer() {}										// +0x74 0x51ADC0 (no scene to enter)  // NAME 5 thunk probable; was Unknown_74: 4 of 4 hierarchy slots land, chance 5.4e-5 (FS 2026-12-04)
+	virtual void Remove_Layer() { Stop_Flashing(); }						// +0x78 0x51ADE0 (only the flash stopped)  // NAME 5 thunk probable; was Unknown_78: 3 of 3 hierarchy slots land, ~4e-9 as Add_Layer's pair (FS 2026-12-04)
 };
 
 // The button gadget: the gadget with modes without a scene (0x64 bytes; its slots +0x74 / +0x78 the inline 0x58E5B0 / 0x58E5D0)
@@ -45,8 +45,8 @@ public:
 	ButtonGadgetClass(UIMeshClass *mesh, const char *name, unsigned int mask, unsigned int flags);	// 0x675280  // NAME 1 [mesh, name, mask, flags]: the base's and what it does
 	ButtonGadgetClass(RenderObjClass *robj, unsigned int mask, unsigned int flags);	// 0x675310 (ui_group.cpp's icons)  // NAME 1 [robj, mask, flags]: the base's
 	virtual ~ButtonGadgetClass();										// +0x00 0x675350 (deleting 0x675210)
-	virtual void Unknown_74() {}										// +0x74 0x58E5B0 (no scene to enter)
-	virtual void Unknown_78() { Stop_Flashing(); }						// +0x78 0x58E5D0 (only the flash stopped)
+	virtual void Add_Layer() {}										// +0x74 0x58E5B0 (no scene to enter)  // NAME 5 thunk probable; was Unknown_74: 4 of 4 hierarchy slots land, chance 5.4e-5 (FS 2026-12-04)
+	virtual void Remove_Layer() { Stop_Flashing(); }						// +0x78 0x58E5D0 (only the flash stopped)  // NAME 5 thunk probable; was Unknown_78: 3 of 3 hierarchy slots land, ~4e-9 as Add_Layer's pair (FS 2026-12-04)
 };
 
 #endif

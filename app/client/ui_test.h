@@ -21,10 +21,10 @@ class TestInterfaceClass : public InterfaceMemberClass  // NAME 5 thunk confirme
 public:
 	TestInterfaceClass(UIViewClass *view, const LayerClass &layer);	// 0x64F790 (the view and the layer's scene to 0x540A90, the layer copied)  // NAME 5 thunk confirmed [view 2, layer 2]
 	virtual ~TestInterfaceClass();							// +0x00 0x64F990 (the deleting destructor 0x64F920)  // NAME 5 thunk confirmed
-	virtual void Unknown_54();						// +0x54 0x64FB10 (nothing)  // NAME 1 neutral
+	virtual void One_Time();						// +0x54 0x64FB10 (nothing)  // NAME 5 thunk confirmed; was Unknown_54: 6 of 8 hierarchy slots land, chance 4.6e-9 (FS 2026-12-04); hash-identical to Use_Time: the code (the base calls the set-up slot +0x10, MFDInterface's is a set-up body) chooses
 	virtual void Activate();						// +0x58 0x64FB30 (activates: the ini, the string files, the mesh windows)  // NAME 2 d24: override of the NAME 5 virtual
 	virtual void Deactivate();						// +0x5C 0x64FF10 (deactivates: the ini cleared, the windows and string files released)	// NAME 5 thunk confirmed; was Unknown_5C: override of the slot the rows name (0x40182F, 0x403D5A, 0x40508D)
-	virtual void Unknown_60();						// +0x60 0x650040 (every frame: each window's +0x60)  // NAME 1 neutral
+	virtual void Update_Render();						// +0x60 0x650040 (every frame: each window's +0x60)  // NAME 5 thunk confirmed; was Unknown_60: 19 of 25 hierarchy slots land, chance 3.7e-20 (FS 2026-12-04); hash-identical to Kill_Clear_Gadget: the code (a per-frame update) chooses
 	virtual bool Process_Input(int key);				// +0x68 0x650080 (false)  // NAME 1 [key]: InterfaceMemberClass's  // NAME 2 d24: override of the NAME 5 virtual
 
 	DynamicVectorClass<MeshInterfaceClass *> Windows;	// +0x84 (tables 0xAF8E98 / 0xAF8EB4: this object's instances)  // NAME 1: what it holds

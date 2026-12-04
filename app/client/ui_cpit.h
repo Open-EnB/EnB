@@ -88,14 +88,14 @@ class CockpitInterface : public MeshInterfaceClass  // NAME 5: thunk order A, bi
 public:
 	CockpitInterface(MainViewClass *view, const LayerClass &layer);	// 0x57D830 (0x178 bytes; the main view's 0x50C690)  // NAME 1 [view, layer]: what 0x50C690 passes
 	virtual ~CockpitInterface();								// 0x57EB80 (slot 0x57DC50)
-	virtual void Unknown_54();							// 0x57DD20 (G_ASSERT 'View->As_Main_View()' l.289; the main view calls it after construction)
+	virtual void One_Time();							// 0x57DD20 (G_ASSERT 'View->As_Main_View()' l.289; the main view calls it after construction)  // NAME 5 thunk confirmed; was Unknown_54: 6 of 8 hierarchy slots land, chance 4.6e-9 (FS 2026-12-04); hash-identical to Use_Time: the code (the base calls the set-up slot +0x10, MFDInterface's is a set-up body) chooses
 	virtual void Activate();							// 0x57F080 (the main view's 0x5141A0)  // NAME 5: thunk order probable, binary.md 5.11
 	virtual void Deactivate();							// 0x57F1B0 (the main view's 0x5141E0 / 0x514220)	// NAME 5 thunk confirmed; was Unknown_5C
-	virtual void Unknown_60();							// 0x581670
+	virtual void Update_Render();							// 0x581670  // NAME 5 thunk confirmed; was Unknown_60: 19 of 25 hierarchy slots land, chance 3.7e-20 (FS 2026-12-04); hash-identical to Kill_Clear_Gadget: the code (a per-frame update) chooses
 	virtual bool Process_Input(int key);					// 0x5806E0  // NAME 2 d24 [key 3 agree]: the base's / override of the NAME 5 virtual
 	virtual void Add_Keys(ControlKeysManager *manager);	// 0x57F240 (FAIL_IF '!manager' l.623)  // NAME 3 agree qwen+sonnet [manager 2 builder]; was Unknown_70: the FAIL_IF's
 	virtual void Remove_Control_Keys(ControlKeysManager *manager);	// 0x57FCC0 (FAIL_IF '!manager' l.647)	// NAME 5 thunk confirmed [manager 2]; was Set_Control_Keys: override of the NAME 5 virtual
-	virtual void Unknown_7C(UIViewClass *view, bool arg);	// 0x57F010  // NAME 1 [view, arg]: the base's
+	virtual void Change_View(UIViewClass *view, bool arg);	// 0x57F010  // NAME 5 thunk confirmed [view 1, arg 1]; was Unknown_7C: 8 of 9 hierarchy slots land, chance 3.6e-15 (FS 2026-12-04)
 	void Unknown_581CE0(InterfaceMemberClass *ui);			// 0x581CE0 (FAIL_IF '!current_harvestable' l.1169, G_ASSERT 'false' l.1177)  // NAME 3 agree qwen+sonnet [ui 2]: what it compares
 	void Unknown_581E60();								// 0x581E60 (FAIL_IF '!current_target' l.1188)
 	void Unknown_581F90(ClientObjectClass *hulk);		// 0x581F90 (cpacket.cpp: LOOT_HULK_PERMISSION 140; FAIL_IFs l.1194 / 1197, G_ASSERT 'HulkUI' l.1208)  // NAME 2 builder [hulk]: the FAIL_IF's

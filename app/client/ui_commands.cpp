@@ -41,7 +41,7 @@ CommandsInterface::~CommandsInterface()
 }
 
 // @0x57BE50
-void CommandsInterface::Unknown_54()
+void CommandsInterface::One_Time()
 {
 	if (Load_Interface_Mesh("tsi29a", "fa_tsi29a.ini")) {
 		int i;
@@ -88,7 +88,7 @@ void CommandsInterface::Deactivate()
 }
 
 // @0x57C210
-void CommandsInterface::Unknown_60()
+void CommandsInterface::Update_Render()
 {
 	Update_Top_Row();
 	Update_Selection_Highlight();
@@ -119,10 +119,10 @@ bool CommandsInterface::Process_Input(int key)
 }
 
 // @0x57C450
-void CommandsInterface::Unknown_7C(UIViewClass *view, bool arg)  // NAME 1 neutral
+void CommandsInterface::Change_View(UIViewClass *view, bool arg)  // NAME 1 neutral
 {
 	if (View != view) {
-		InterfaceMemberClass::Unknown_7C(view, arg);
+		InterfaceMemberClass::Change_View(view, arg);
 	}
 }
 

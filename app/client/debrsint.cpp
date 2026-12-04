@@ -95,7 +95,7 @@ void DebrisInt::Deactivate()
 }
 
 // 0x53D9D0
-void DebrisInt::Unknown_60()
+void DebrisInt::Update_Render()
 {
 }
 

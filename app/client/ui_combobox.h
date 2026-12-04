@@ -55,9 +55,9 @@ public:
 	virtual ~UIComboBoxClass();							// +0x00 0x578D50 (deleting 0x5789B0)
 	virtual void Activate();							// +0x58 0x579D80 (the base's)  // NAME 2 d24: override of the NAME 5 virtual
 	virtual void Deactivate();							// +0x5C 0x579DA0 (the base's)	// NAME 5 thunk confirmed; was Unknown_5C: override of the slot the rows name (0x40182F, 0x403D5A, 0x40508D)
-	virtual void Unknown_60();							// +0x60 0x579DC0 (every frame: the drop-down, and a click outside the box when the arrow is hidden)
+	virtual void Update_Render();							// +0x60 0x579DC0 (every frame: the drop-down, and a click outside the box when the arrow is hidden)  // NAME 5 thunk confirmed; was Unknown_60: 19 of 25 hierarchy slots land, chance 3.7e-20 (FS 2026-12-04); hash-identical to Kill_Clear_Gadget: the code (a per-frame update) chooses
 	virtual bool Process_Input(int key);					// +0x68 0x57A060 (1 the arrow, 2 the slider, 3.. a row)  // NAME 1 [key]: InterfaceMemberClass's  // NAME 2 d24: override of the NAME 5 virtual
-	virtual void Unknown_7C(UIViewClass *view, bool arg);	// +0x7C 0x57A030 (the base's)  // NAME 1 neutral [view 1, arg 1]: InterfaceMemberClass's
+	virtual void Change_View(UIViewClass *view, bool arg);	// +0x7C 0x57A030 (the base's)  // NAME 5 thunk confirmed [view 1, arg 1]; was Unknown_7C: 8 of 9 hierarchy slots land, chance 3.6e-15 (FS 2026-12-04)
 
 	void Init(SpaceClientClass *client);							// 0x5790C0 (the mesh, the animations, the rows, the arrow, the text field, the slider; client NULL: the gadgets on Layer)  // NAME 2: describes what it does; NAME 1 [client]: what the second constructor passes (its client, 0x578C6A: [esp+0x28], not its owner)
 	void Unknown_57A310();								// 0x57A310 (empty, no caller)

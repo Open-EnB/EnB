@@ -18,12 +18,12 @@ class GuildListInterface : public ChatPanelUIBase  // NAME 5 thunk confirmed; wa
 public:
 	GuildListInterface(SpaceClientClass *client);					// 0x81E030  // NAME 3 agree qwen+sonnet [client 3 agree]: ChatPanelUIBase's
 	virtual ~GuildListInterface();						// 0x81E1E0 (deleting 0x81E1B0)  // NAME 5 thunk confirmed
-	virtual void Unknown_54();							// +0x54 0x81E3E0 ('tsi36a', 'fa_tsi36a.ini': the two buttons, the nine rows, the slider)  // NAME 1 neutral
+	virtual void One_Time();							// +0x54 0x81E3E0 ('tsi36a', 'fa_tsi36a.ini': the two buttons, the nine rows, the slider)  // NAME 5 thunk confirmed; was Unknown_54: 6 of 8 hierarchy slots land, chance 4.6e-9 (FS 2026-12-04); hash-identical to Use_Time: the code (the base calls the set-up slot +0x10, MFDInterface's is a set-up body) chooses
 	virtual void Activate();							// +0x58 0x81E5C0 (activated: the lines emptied, the buttons on)  // NAME 2 d24: override of the NAME 5 virtual
 	virtual void Deactivate();							// +0x5C 0x81E770 (deactivated: the buttons off, the lines emptied)	// NAME 5 thunk confirmed; was Unknown_5C: override of the slot the rows name (0x40182F, 0x403D5A, 0x40508D)
-	virtual void Unknown_60();							// +0x60 0x81E860 (every frame: the slider)  // NAME 1 neutral
+	virtual void Update_Render();							// +0x60 0x81E860 (every frame: the slider)  // NAME 5 thunk confirmed; was Unknown_60: 19 of 25 hierarchy slots land, chance 3.7e-20 (FS 2026-12-04); hash-identical to Kill_Clear_Gadget: the code (a per-frame update) chooses
 	virtual bool Process_Input(int key);					// +0x68 0x81E920 (the buttons 1-2: Unknown0A8 set)  // NAME 1 [key]: InterfaceMemberClass's  // NAME 2 d24: override of the NAME 5 virtual
-	virtual void Unknown_7C(UIViewClass *view, bool arg);	// +0x7C 0x81E970  // NAME 1 neutral [view 1, arg 1]: InterfaceMemberClass's
+	virtual void Change_View(UIViewClass *view, bool arg);	// +0x7C 0x81E970  // NAME 5 thunk confirmed [view 1, arg 1]; was Unknown_7C: 8 of 9 hierarchy slots land, chance 3.6e-15 (FS 2026-12-04)
 	void Unknown_81E9A0(int count);						// 0x81E9A0 (the slider over count lines, 9 shown)  // NAME 3 agree qwen+sonnet [count]: neutral
 	void Unknown_81EA70();								// 0x81EA70 (Top from the slider's value; the rows refreshed when it moved)  // NAME 1 neutral
 	void Refresh_Rows();								// 0x81EB10 (the rows from Top)	// NAME 3 agree qwen+sonnet; was Unknown_81EB10

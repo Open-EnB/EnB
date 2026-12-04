@@ -38,7 +38,7 @@ RadioMainInterface::~RadioMainInterface()
 }
 
 // 0x5E96F0
-void RadioMainInterface::Unknown_54()
+void RadioMainInterface::One_Time()
 {
 	if (Load_Interface_Mesh("cht01", "cht01.ini")) {
 		for (int i = 0; i < 4; i++) {

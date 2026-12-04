@@ -114,7 +114,7 @@ ChatWindowInterface::~ChatWindowInterface()
 
 
 // 0x56F780
-void ChatWindowInterface::Unknown_54()
+void ChatWindowInterface::One_Time()
 {
 	FAIL_IF(!Interface_Mesh()) return;
 	UnknownB8 = Create_NEW(new FontSys("Chat_Line", 0, NULL));
@@ -244,16 +244,16 @@ void ChatWindowInterface::Deactivate()
 }
 
 // 0x570260
-void ChatWindowInterface::Unknown_7C(UIViewClass *view, bool arg)
+void ChatWindowInterface::Change_View(UIViewClass *view, bool arg)
 {
-	InterfaceMemberClass::Unknown_7C(view, arg);
+	InterfaceMemberClass::Change_View(view, arg);
 	for (std::vector<ChatWinStruct *>::iterator it = ChatWindows.begin(); it != ChatWindows.end(); it++) {
 		ChatWinStruct *chat_win = *it; SceneClass * const &scene = Scene; chat_win->ChatWindow->Change_Scene(Create_Peek(scene));	// NAME 1 neutral [chat_win, scene]: neutral (D10)
 	}
 }
 
 // 0x570340
-void ChatWindowInterface::Unknown_60()
+void ChatWindowInterface::Update_Render()
 {
 	Unknown_571470(false);
 	for (std::vector<ChatWinStruct *>::iterator it = ChatWindows.begin(); it != ChatWindows.end(); it++) {

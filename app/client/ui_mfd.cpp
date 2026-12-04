@@ -188,7 +188,7 @@ void MFDInterface::Set_RObj(RenderObjClass *robj)
 	}
 }
 
-void MFDInterface::Unknown_54()
+void MFDInterface::One_Time()
 {
 
 	G_ASSERT(RObj);
@@ -356,7 +356,7 @@ bool MFDInterface::Process_Input(int key)
 	return(false);
 }
 
-void MFDInterface::Unknown_60()
+void MFDInterface::Update_Render()
 {
 	if (UnknownDC) {
 		Items[CurrentItemIndex]->Unknown_0C();
@@ -942,9 +942,9 @@ Unknown5BE4F0Class::Unknown5BE4F0Class(UIViewClass *view, RenderObjClass *robj, 
 {
 }
 
-void Unknown5BE4F0Class::Unknown_54()
+void Unknown5BE4F0Class::One_Time()
 {
-	MFDInterface::Unknown_54();
+	MFDInterface::One_Time();
 	Items.push_back(new Unknown5C3030Class(this));
 	Items.push_back(new UIMFDPositionItemClass(this));
 }
@@ -969,9 +969,9 @@ Unknown5BE980Class::Unknown5BE980Class(UIViewClass *view, RenderObjClass *robj, 
 {
 }
 
-void Unknown5BE980Class::Unknown_54()
+void Unknown5BE980Class::One_Time()
 {
-	MFDInterface::Unknown_54();
+	MFDInterface::One_Time();
 	Items.push_back(new Unknown5C2CD0Class(this));
 	Items.push_back(new UIMFDExtendedContextItemClass(this));
 }

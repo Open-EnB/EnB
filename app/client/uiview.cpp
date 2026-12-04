@@ -41,7 +41,7 @@ void UIViewClass::Init()
 	Unknown_40();
 	ToolTip = new ToolTipClass(this);
 	Unknown34 = new ViewUnknown34Class(this, LayerClass(Unknown1C, Unknown20.Peek()));
-	Unknown34->Unknown_54();
+	Unknown34->One_Time();
 	Unknown_6B4940(Unknown34);
 }
 

@@ -108,9 +108,9 @@ VaultInterface::~VaultInterface()	// NAME 5 thunk C
 
 // the button id written i + N at each use (no id local): the client's induction order (slot, name, id)
 // 0x657430
-void VaultInterface::Unknown_54()	// NAME 1 neutral
+void VaultInterface::One_Time()	// NAME 1 neutral
 {
-	InventoryInterface::Unknown_54();
+	InventoryInterface::One_Time();
 	InterfaceMesh = Create_Get(WW3DAssetManager::Get_Instance()->Create_Render_Obj("VAULT00"));
 	FAIL_IF(!InterfaceMesh) return;
 	TheFontManager->Add(InterfaceMesh.Peek());
@@ -146,7 +146,7 @@ void VaultInterface::Unknown_54()	// NAME 1 neutral
 	}
 	Filter = Create_NEW(new UIComboBoxClass(this, Client->As_Space_Client(), InterfaceMesh.Peek(), "filter", 0x2B, 0x2A, 0x19, 0xC, "Combo01"));
 	Filter->Set_Parent(this);
-	Filter->Unknown_54();
+	Filter->One_Time();
 	Filter->Add_Items(VaultFilterNames);
 	Filter->Select_By_Text(FilterName.c_str());
 	Filter->Hide_Arrow(true);
@@ -194,19 +194,19 @@ void VaultInterface::Deactivate()
 }
 
 // 0x657A30
-void VaultInterface::Unknown_60()	// NAME 1 neutral
+void VaultInterface::Update_Render()	// NAME 1 neutral
 {
-	Filter->Unknown_60();
-	InventoryInterface::Unknown_60();
+	Filter->Update_Render();
+	InventoryInterface::Update_Render();
 }
 
 // 0x657A60
-void VaultInterface::Unknown_7C(UIViewClass *view, bool arg)	// NAME 1 neutral
+void VaultInterface::Change_View(UIViewClass *view, bool arg)	// NAME 1 neutral
 {
 	if (View != view) {
-		InventoryInterface::Unknown_7C(view, arg);
+		InventoryInterface::Change_View(view, arg);
 		if (Filter) {
-			Filter->Unknown_7C(view, arg);
+			Filter->Change_View(view, arg);
 		}
 	}
 }

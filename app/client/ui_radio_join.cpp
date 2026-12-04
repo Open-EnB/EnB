@@ -41,7 +41,7 @@ UIRadioJoinClass::~UIRadioJoinClass()
 }
 
 // 0x5EAC50
-void UIRadioJoinClass::Unknown_54()
+void UIRadioJoinClass::One_Time()
 {
 	if (Load_Interface_Mesh("cht03", "cht03.ini")) {
 		for (int i = 0; i < 4; i++) {
@@ -79,7 +79,7 @@ void UIRadioJoinClass::Deactivate()
 }
 
 // 0x5EAEC0
-void UIRadioJoinClass::Unknown_60()
+void UIRadioJoinClass::Update_Render()
 {
 	if (Entry) {
 		Entry->Update();

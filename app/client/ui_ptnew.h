@@ -38,10 +38,10 @@ class UIPTNewClass : public InterfaceMemberClass	// NAME 2 d24: class-from-file 
 public:
 	UIPTNewClass(UIViewClass *view, LayerClass *layer);	// 0x5DF970  // NAME 1 [view, layer]: as LoginInterface's
 	virtual ~UIPTNewClass();							// 0x5DFBB0 (deleting 0x5DFB80)
-	virtual void Unknown_54();							// 0x5DFDC0 (the slot +0x10, as the base's)
+	virtual void One_Time();							// 0x5DFDC0 (the slot +0x10, as the base's)  // NAME 5 thunk confirmed; was Unknown_54: 6 of 8 hierarchy slots land, chance 4.6e-9 (FS 2026-12-04); hash-identical to Use_Time: the code (the base calls the set-up slot +0x10, MFDInterface's is a set-up body) chooses
 	virtual void Activate();							// 0x5DFDE0 (opens: the rows' styles and the buttons)  // NAME 2 d24: override of the NAME 5 virtual
 	virtual void Deactivate();							// 0x5E0180 (closes)	// NAME 5 thunk confirmed; was Unknown_5C: override of the slot the rows name (0x40182F, 0x403D5A, 0x40508D)
-	virtual void Unknown_60();							// 0x5E0260 (empty)
+	virtual void Update_Render();							// 0x5E0260 (empty)  // NAME 5 thunk confirmed; was Unknown_60: 19 of 25 hierarchy slots land, chance 3.7e-20 (FS 2026-12-04); hash-identical to Kill_Clear_Gadget: the code (a per-frame update) chooses
 	virtual bool Process_Input(int key);					// 0x5E0280 (the buttons: 1 the list, 5.. a row)  // NAME 2 d24: override of the NAME 5 virtual
 	void Select_Item(int index);						// 0x5E03A0: an item selected  // NAME 3 agree qwen+sonnet [index 3 agree]; was Unknown_5E03A0: neutral
 	void Unknown_5E0470();								// 0x5E0470: the rows filled from the list

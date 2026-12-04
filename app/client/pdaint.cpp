@@ -64,24 +64,24 @@ PDAInterface::PDAInterface(SpaceClientClass *client) :
 }
 
 // 0x693230
-void PDAInterface::Unknown_54()
+void PDAInterface::One_Time()
 {
 	InterfaceMesh = Create_Get(WW3DAssetManager::Get_Instance()->Create_Render_Obj("TSI14A"));
 	Unknown58.Add_Render_Object(InterfaceMesh.Peek(), NULL);
 
 	SpaceClientClass *client = Get_Client()->As_Space_Client();	// NAME 3 agree qwen+sonnet
 	Equipment = Create_NEW(new UIPdaEquipClass(client));
-	Equipment->Unknown_54();
+	Equipment->One_Time();
 	Cargo = Create_NEW(new PDACargoInterface(client, this));
-	Cargo->Unknown_54();
+	Cargo->One_Time();
 	Vault = Create_NEW(new VaultInterface(Get_Client()->As_Space_Client()));
-	Vault->Unknown_54();
+	Vault->One_Time();
 	Character = Create_NEW(new CharacterInfoInterface(client));
-	Character->Unknown_54();
+	Character->One_Time();
 	Ping = Create_NEW(new PingInterface((ClientClass *)Get_Client()->As_Space_Client()));
-	Ping->Unknown_54();
+	Ping->One_Time();
 	Starmap = Create_NEW(new StarmapInterface(client));
-	Starmap->Unknown_54();
+	Starmap->One_Time();
 
 	for (int i = 0; i < NUM_BUTTONS; i++) {
 		RenderObjClass *robj = InterfaceMesh->Get_Sub_Object_By_Name(PDAButtonNames[i]);
@@ -140,7 +140,7 @@ PDAInterface::~PDAInterface()
 
 
 // 0x693CA0
-void PDAInterface::Unknown_60()
+void PDAInterface::Update_Render()
 {
 	if (Active) {
 		FAIL_IF(!Get_Client()) return;
@@ -375,17 +375,17 @@ void PDAInterface::Deactivate()
 }
 
 // 0x694B10
-void PDAInterface::Unknown_7C(UIViewClass *view, bool arg)
+void PDAInterface::Change_View(UIViewClass *view, bool arg)
 {
 	if (View != view) {
-		Equipment->Unknown_7C(view, false);
-		Cargo->Unknown_7C(view, false);
-		Vault->Unknown_7C(view, false);
-		Character->Unknown_7C(view, false);
-		Ping->Unknown_7C(view, false);
-		Starmap->Unknown_7C(view, false);
+		Equipment->Change_View(view, false);
+		Cargo->Change_View(view, false);
+		Vault->Change_View(view, false);
+		Character->Change_View(view, false);
+		Ping->Change_View(view, false);
+		Starmap->Change_View(view, false);
 		OpenedCargoInterface = NULL;
-		InterfaceMemberClass::Unknown_7C(view, arg);
+		InterfaceMemberClass::Change_View(view, arg);
 	}
 }
 

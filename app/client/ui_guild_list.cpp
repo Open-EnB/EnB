@@ -45,7 +45,7 @@ GuildListInterface::~GuildListInterface()
 }
 
 // 0x81E3E0
-void GuildListInterface::Unknown_54()
+void GuildListInterface::One_Time()
 {
 	if (Load_Interface_Mesh("tsi36a", "fa_tsi36a.ini")) {
 		int i;
@@ -93,7 +93,7 @@ void GuildListInterface::Deactivate()
 }
 
 // 0x81E860
-void GuildListInterface::Unknown_60()
+void GuildListInterface::Update_Render()
 {
 	Unknown_81EA70();
 	Slider->Unknown_66FD80(false);
@@ -111,10 +111,10 @@ bool GuildListInterface::Process_Input(int key)
 }
 
 // 0x81E970
-void GuildListInterface::Unknown_7C(UIViewClass *view, bool arg)  // NAME 1 neutral
+void GuildListInterface::Change_View(UIViewClass *view, bool arg)  // NAME 1 neutral
 {
 	if (View != view) {
-		InterfaceMemberClass::Unknown_7C(view, arg);
+		InterfaceMemberClass::Change_View(view, arg);
 	}
 }
 

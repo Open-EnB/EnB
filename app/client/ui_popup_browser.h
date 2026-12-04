@@ -14,10 +14,10 @@ public:
 	PopupBrowserInterface(SpaceClientClass *client, int browser_id, const char *title, const char *url = NULL);	// 0x5DAE90  // NAME 1 [client, browser_id, title, url]: neutral
 	virtual ~PopupBrowserInterface();						// 0x5DB170 (deleting 0x5DB140; adjustors 0x5DB650 / 0x5DB660)
 
-	virtual void Unknown_54();							// +0x54 0x5DB2D0 ('JWEB01': the exit button, the title 'TITLE_JWEB01', the back gadget; FAIL_IF '!font')
+	virtual void One_Time();							// +0x54 0x5DB2D0 ('JWEB01': the exit button, the title 'TITLE_JWEB01', the back gadget; FAIL_IF '!font')  // NAME 5 thunk confirmed; was Unknown_54: 6 of 8 hierarchy slots land, chance 4.6e-9 (FS 2026-12-04); hash-identical to Use_Time: the code (the base calls the set-up slot +0x10, MFDInterface's is a set-up body) chooses
 	virtual void Activate();							// +0x58 0x5DB4A0 (activated: the base's, the software mouse hidden)	// NAME 5 thunk probable: override of the NAME 5 virtual
 	virtual void Deactivate();							// +0x5C 0x5DB4E0 (deactivated: the browser closed, the mouse shown)	// NAME 5 thunk confirmed; was Unknown_5C
-	virtual void Unknown_60();							// +0x60 0x5DB580 (every frame: the browser opened on the count's last frame)
+	virtual void Update_Render();							// +0x60 0x5DB580 (every frame: the browser opened on the count's last frame)  // NAME 5 thunk confirmed; was Unknown_60: 19 of 25 hierarchy slots land, chance 3.7e-20 (FS 2026-12-04); hash-identical to Kill_Clear_Gadget: the code (a per-frame update) chooses
 	virtual bool Process_Input(int id);					// +0x68 0x5DB530 (a button: 1 closes the panel)  // NAME 1 [id]: neutral  // NAME 2 d24: override of the NAME 5 virtual
 
 	GadgetClass *ExitButton;							// +0xA0 'exit_button' (Unknown_54)  // NAME 3 agree qwen+sonnet: its model's name

@@ -29,12 +29,12 @@ class CommandsInterface : public ChatPanelUIBase  // NAME 5 thunk confirmed; was
 public:
 	CommandsInterface(SpaceClientClass *client);					// 0x57BAD0 (deleting 0x57BBB0)  // NAME 5 thunk confirmed [client 2]
 	virtual ~CommandsInterface();							// 0x57BBE0  // NAME 5 thunk confirmed
-	virtual void Unknown_54();							// +0x54 0x57BE50 ('tsi29a': the buttons 'exit', 'add', the rows 'name00'-'name06', the slider, the list)  // NAME 1 neutral
+	virtual void One_Time();							// +0x54 0x57BE50 ('tsi29a': the buttons 'exit', 'add', the rows 'name00'-'name06', the slider, the list)  // NAME 5 thunk confirmed; was Unknown_54: 6 of 8 hierarchy slots land, chance 4.6e-9 (FS 2026-12-04); hash-identical to Use_Time: the code (the base calls the set-up slot +0x10, MFDInterface's is a set-up body) chooses
 	virtual void Activate();							// +0x58 0x57C080 (when not Active: the base's, the rows from the top, the buttons on)  // NAME 2 d24: override of the NAME 5 virtual
 	virtual void Deactivate();							// +0x5C 0x57C1C0 (when Active: the buttons off, InterfaceMemberClass's)	// NAME 5 thunk confirmed; was Unknown_5C: override of the slot the rows name (0x40182F, 0x403D5A, 0x40508D)
-	virtual void Unknown_60();							// +0x60 0x57C210 (every frame: the rows from the slider, the selected one lit)  // NAME 1 neutral
+	virtual void Update_Render();							// +0x60 0x57C210 (every frame: the rows from the slider, the selected one lit)  // NAME 5 thunk confirmed; was Unknown_60: 19 of 25 hierarchy slots land, chance 3.7e-20 (FS 2026-12-04); hash-identical to Kill_Clear_Gadget: the code (a per-frame update) chooses
 	virtual bool Process_Input(int key);					// +0x68 0x57C320 (1 exit, 2 add: close; 4-10 the rows: select)  // NAME 1 [key]: InterfaceMemberClass's  // NAME 2 d24: override of the NAME 5 virtual
-	virtual void Unknown_7C(UIViewClass *view, bool arg);	// +0x7C 0x57C450 (InterfaceMemberClass's unless already on the view)  // NAME 1 neutral [view 1, arg 1]: InterfaceMemberClass's
+	virtual void Change_View(UIViewClass *view, bool arg);	// +0x7C 0x57C450 (InterfaceMemberClass's unless already on the view)  // NAME 5 thunk confirmed [view 1, arg 1]; was Unknown_7C: 8 of 9 hierarchy slots land, chance 3.6e-15 (FS 2026-12-04)
 	void Load_Commands();								// 0x57C480 (the list from slash_commands.ini, 'SLASH-000' on until a section is missing)	// NAME 3 agree qwen+sonnet; was Unknown_57C480
 	void Set_Slider_Range(int count);						// 0x57C8B0 (the slider's range, then 0x57C980; inlined into 0x57C080)  // NAME 3 agree qwen+sonnet [count 3 agree]; was Unknown_57C8B0: what 0x57C080 passes
 	void Update_Top_Row();								// 0x57C980 (the top row from the slider, then the rows' texts; inlined)	// NAME 3 agree qwen+sonnet; was Unknown_57C980

@@ -44,14 +44,14 @@ class ChatWindowInterface : public ChatPanelUIBase	// NAME 5: the client's RTTI 
 public:
 	ChatWindowInterface(SpaceClientClass *client, ChatHistoryManager *history, ChatGadgetClass *edit);	// 0x56F420  // NAME 2 builder [history 2, client 2, edit 2]: the asserts' ChatHistory
 	virtual ~ChatWindowInterface();						// 0x56F560 (deleting 0x56F530)
-	virtual void Unknown_54();							// +0x54 0x56F780 (G_ASSERT '!Interface_Mesh()' l.119: the set-up)
+	virtual void One_Time();							// +0x54 0x56F780 (G_ASSERT '!Interface_Mesh()' l.119: the set-up)  // NAME 5 thunk confirmed; was Unknown_54: 6 of 8 hierarchy slots land, chance 4.6e-9 (FS 2026-12-04); hash-identical to Use_Time: the code (the base calls the set-up slot +0x10, MFDInterface's is a set-up body) chooses
 	virtual void Activate();							// +0x58 0x5701C0 (activated)	// NAME 5 thunk probable: override of the NAME 5 virtual
 	virtual void Deactivate();							// +0x5C 0x570210 (deactivated)	// NAME 5 thunk confirmed; was Unknown_5C
-	virtual void Unknown_60();							// +0x60 0x570340 (every frame)
+	virtual void Update_Render();							// +0x60 0x570340 (every frame)  // NAME 5 thunk confirmed; was Unknown_60: 19 of 25 hierarchy slots land, chance 3.7e-20 (FS 2026-12-04); hash-identical to Kill_Clear_Gadget: the code (a per-frame update) chooses
 	virtual bool Process_Input(int key);					// +0x68 0x570390 (the keys 1-6 and the sliders 8 on)  // NAME 2 d24 [key 3 agree]: override of the NAME 5 virtual
 	virtual void Add_Keys(ControlKeysManager *manager);	// +0x70 0x570510 (FAIL_IF '!manager' l.331)  // NAME 3 agree qwen+sonnet [manager 2 builder]; was Unknown_70: the FAIL_IF's
 	virtual void Remove_Control_Keys(ControlKeysManager *manager);	// +0x74 0x5708F0 (FAIL_IF '!manager' l.343)	// NAME 5 thunk confirmed [manager 2]; was Set_Control_Keys: override of the NAME 5 virtual
-	virtual void Unknown_7C(UIViewClass *view, bool arg);	// +0x7C 0x570260 (onto the view: the windows into its scene)  // NAME 1 [view, arg]: intrface.h's
+	virtual void Change_View(UIViewClass *view, bool arg);	// +0x7C 0x570260 (onto the view: the windows into its scene)  // NAME 5 thunk confirmed [view 1, arg 1]; was Unknown_7C: 8 of 9 hierarchy slots land, chance 3.6e-15 (FS 2026-12-04)
 	virtual bool Load_Interface_Mesh(const char *name, const char *ini);	// +0x98 0x56F9F0 (G_ASSERT 'false' l.163: the model's parts)	// NAME 5 thunk confirmed [name 1, ini 1]; was Unknown_98
 	virtual void Create_Windows(unsigned int count);		// +0xA0 0x56FD30 (the chat windows made, the ring's lines put in them)	// NAME 5 thunk probable [count 3 agree]; was Unknown_A0
 	virtual void Unknown_A4();							// +0xA4 0x570CD0 (the viewports from the bones)

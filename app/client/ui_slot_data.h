@@ -32,13 +32,13 @@ public:
 	SlotDataInterface(SpaceClientClass *client);					// 0x62DE80  // NAME 1 [client]: neutral
 	SlotDataInterface(UIViewClass *view, SceneClass *scene);	// 0x62DD20 (no caller found)  // NAME 1 neutral [view 1, scene 2]: InterfaceMemberClass's (scene was int unknown)
 	virtual ~SlotDataInterface();						// 0x62E320
-	virtual void Unknown_54();							// 0x62DF90 (FAIL_IF '!SlotData' l.149, G_ASSERT 'SelectedHilight' l.160)
+	virtual void One_Time();							// 0x62DF90 (FAIL_IF '!SlotData' l.149, G_ASSERT 'SelectedHilight' l.160)  // NAME 5 thunk confirmed; was Unknown_54: 6 of 8 hierarchy slots land, chance 4.6e-9 (FS 2026-12-04); hash-identical to Use_Time: the code (the base calls the set-up slot +0x10, MFDInterface's is a set-up body) chooses
 	virtual void Activate();							// 0x62E7C0  // NAME 2 d24: override of the NAME 5 virtual
 	virtual void Deactivate();							// 0x62E800	// NAME 5 thunk confirmed; was Unknown_5C: override of the slot the rows name (0x40182F, 0x403D5A, 0x40508D)
-	virtual void Unknown_60();							// 0x62E870
+	virtual void Update_Render();							// 0x62E870  // NAME 5 thunk confirmed; was Unknown_60: 19 of 25 hierarchy slots land, chance 3.7e-20 (FS 2026-12-04); hash-identical to Kill_Clear_Gadget: the code (a per-frame update) chooses
 	virtual void Unknown_64();							// 0x62E890
 	virtual bool Process_Input(int key);					// 0x62E850 (true)  // NAME 1 [key]: InterfaceMemberClass's  // NAME 2 d24: override of the NAME 5 virtual
-	virtual void Unknown_7C(UIViewClass *view, bool arg);	// 0x62E660  // NAME 1 neutral [view 1, arg 1]: InterfaceMemberClass's
+	virtual void Change_View(UIViewClass *view, bool arg);	// 0x62E660  // NAME 5 thunk confirmed [view 1, arg 1]; was Unknown_7C: 8 of 9 hierarchy slots land, chance 3.6e-15 (FS 2026-12-04)
 	virtual SlotDataClass *Unknown_88() = 0;			// +0x88 (ui_inv.cpp's 0x59FA00: a new InvDataClass; ui_skills.cpp's 0x62D270)
 	virtual InterfaceMemberClass *Unknown_8C() { return(this); }	// +0x8C 0x549760 (inline)  // NAME 1 neutral
 	virtual InterfaceMemberClass *Unknown_90() { return(NULL); }	// +0x90 0x549780 (inline: the inventory windows' answer, slot_data_render.cpp's factory)  // NAME 1 neutral

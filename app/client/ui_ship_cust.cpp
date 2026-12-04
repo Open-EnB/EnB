@@ -187,7 +187,7 @@ StarbaseShipCustomizeInterface::~StarbaseShipCustomizeInterface()
 
 
 // @0x618CA0
-void StarbaseShipCustomizeInterface::Unknown_54()
+void StarbaseShipCustomizeInterface::One_Time()
 {
 	SBaseView->Unknown_69DC40();
 	InterfaceSortScopeClass sort(this);
@@ -206,7 +206,7 @@ void StarbaseShipCustomizeInterface::Unknown_54()
 	DecalLibrary->Load("decal_textures.ini", "decal_swatches.ini", "secret_decal_textures.ini");
 	KeyList.Add(KernelEventClass(0x1B), (void *)0x1B);
 	Initialize();
-	Unknown_7C((UIViewClass *)SBaseView, true);
+	Change_View((UIViewClass *)SBaseView, true);
 	Unknown_61BD80(Page);
 	Unknown_61E8E0(1);
 	TheDX8MeshRenderer.Invalidate();
@@ -218,7 +218,7 @@ void StarbaseShipCustomizeInterface::Unknown_54()
 }
 
 // @0x6193A0
-void StarbaseShipCustomizeInterface::Unknown_60()
+void StarbaseShipCustomizeInterface::Update_Render()
 {
 	if (NameGadget) {
 		bool changed = NameGadget->Dirty;
@@ -237,7 +237,7 @@ void StarbaseShipCustomizeInterface::Unknown_60()
 	Unknown_61DF80();
 	Unknown_61B170();
 	Unknown_61E8E0(0);
-	MeshInterfaceClass::Unknown_60();
+	MeshInterfaceClass::Update_Render();
 }
 
 

@@ -84,7 +84,7 @@ inline void StarmapInterface::Show_How_To(const RefCountPtr<DynamicWindowInterfa
 	window->Set_Position(Vector2(0.0f, 0.0f));
 	Vector2 size = window->MainWindow->Get_Size();
 	window->Set_Position(Vector2(position.X, size.Y * 0.5f + position.Y + 10.0f));
-	window->Unknown_7C(View, true);
+	window->Change_View(View, true);
 }
 
 // @0x7C63D0
@@ -155,7 +155,7 @@ StarmapInterface::~StarmapInterface()
 }
 
 // @0x7C6BF0
-void StarmapInterface::Unknown_54()
+void StarmapInterface::One_Time()
 {
 	Initialize();
 	InterfaceMesh = Create_Get(WW3DAssetManager::Get_Instance()->Create_Render_Obj("tsi26a"));
@@ -260,7 +260,7 @@ void StarmapInterface::Unknown_54()
 	StarmapHowToWindow->Add_Text("STARMAP_HOW_TO", 5, 0x10, "   -Left drag on map to pan map around");
 	StarmapHowToWindow->Add_Text("STARMAP_HOW_TO", 6, 0x10, "   -Right drag on map to zoom in and out");
 	StarmapHowToWindow->UnknownA8 = false;
-	StarmapHowToWindow->Unknown_7C(View, false);
+	StarmapHowToWindow->Change_View(View, false);
 	GalaxyMapHowToWindow = Create_Get(new DynamicWindowInterface(Client, "STARMAP_HOW_TO", 2));
 	GalaxyMapHowToWindow->Add_Text("STARMAP_HOW_TO", 0, 0x10, "Galaxy Map Click Controls:");
 	GalaxyMapHowToWindow->Add_Text("STARMAP_HOW_TO", 1, 0x10, "   -Left click anywhere to zoom to a location");
@@ -271,7 +271,7 @@ void StarmapInterface::Unknown_54()
 	GalaxyMapHowToWindow->Add_Text("STARMAP_HOW_TO", 6, 0x10, "   -Right drag on map to zoom in and out");
 	GalaxyMapHowToWindow->Add_Text("STARMAP_HOW_TO", 7, 0x10, "   -Left drag with CTRL button to rotate map");
 	GalaxyMapHowToWindow->UnknownA8 = false;
-	GalaxyMapHowToWindow->Unknown_7C(View, false);
+	GalaxyMapHowToWindow->Change_View(View, false);
 }
 
 // @0x7C7B40
@@ -434,7 +434,7 @@ bool StarmapInterface::Process_Input(int key)
 }
 
 // @0x7C8980
-void StarmapInterface::Unknown_60()
+void StarmapInterface::Update_Render()
 {
 	Unknown_7C8E50(false);
 	if (CurrentPip == GalaxyMapPip) {

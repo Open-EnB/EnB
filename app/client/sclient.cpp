@@ -425,13 +425,13 @@ void SpaceClientClass::Init()
 	Mouse = new LoginUnknown18Class(this);
 	Mouse->Set_Cursor(2);
 	ChatPanel = Create_NEW(new ChatPanelInterface(this));
-	ChatPanel->Unknown_54();
+	ChatPanel->One_Time();
 	LineDisplay = new LineDisplayInterface((ClientClass *)this);
-	LineDisplay->Unknown_54();
+	LineDisplay->One_Time();
 	GalaxyMap = new GalaxyMapClient;
 	Targeting = new TargetSelectClass(this);
 	PDAWindow = new PDAInterface(this);
-	PDAWindow->Unknown_54();
+	PDAWindow->One_Time();
 	Bridge = new BridgeInterface(this);
 	HotKeys = new HotKeysInterface(this);
 	MainView = new MainViewClass(Task);
@@ -444,8 +444,8 @@ void SpaceClientClass::Init()
 	Unknown1358->Init();
 	Unknown1358->Init_Interface();
 	Unknown129C = Create_NEW(new SpaceTalkTreeInterface(this));
-	Unknown129C->Unknown_54();
-	Unknown129C->Unknown_7C(MainView, 0);
+	Unknown129C->One_Time();
+	Unknown129C->Change_View(MainView, 0);
 	Set_Current_Talk_Tree(Unknown129C); Unknown129C.Peek(); Unknown129C.Peek(); Unknown129C.Peek(); Unknown129C.Peek();	// device (D302): dead-read x4, holds 0x741180 (the site's nested budget, so the converting operator= 0x758970 stays out of line in 0x74C9D0's else branch as the client's call at 0x74165B; the getters Peek_Environment_Map_Manager() and Get_Player_Chase_Camera_Module() above spend the rest, was nine reads)
 
 
@@ -639,8 +639,8 @@ UIViewClass *SpaceClientClass::Unknown_742530(UIViewClass *view)
 		Mouse->Set_Scene(view->Unknown_3C());
 		CurrentView->Unknown_18(true);
 		if (CurrentView == MainView || CurrentView == StarbaseView) {
-			PDAWindow->Unknown_7C(inner, 1);
-			ChatPanel->Unknown_7C(inner, 1);
+			PDAWindow->Change_View(inner, 1);
+			ChatPanel->Change_View(inner, 1);
 			if (MainView) MainView->Unknown34->Deactivate();
 			if (StarbaseView) StarbaseView->Unknown34->Deactivate();
 			Unknown1388 = false; Unknown1298->Unknown_64EED0();
@@ -648,14 +648,14 @@ UIViewClass *SpaceClientClass::Unknown_742530(UIViewClass *view)
 			if (StarbaseView && StarbaseView->PTrade.Peek() && StarbaseView->PTrade.Peek()->Active) StarbaseView->PTrade.Peek()->Deactivate();
 			if (MainView && MainView->Cpit) MainView->Cpit->Unknown_584A20();
 		} else {
-			PDAWindow->Unknown_7C(NULL, 0); ChatPanel->Unknown_7C(NULL, 0);
+			PDAWindow->Change_View(NULL, 0); ChatPanel->Change_View(NULL, 0);
 		}
-		HotKeys->Unknown_7C(CurrentView->Unknown_1C(), 1);
+		HotKeys->Change_View(CurrentView->Unknown_1C(), 1);
 	} else {
 		Mouse->Set_Scene(NULL);
-		PDAWindow->Unknown_7C(NULL, 0); ChatPanel->Unknown_7C(NULL, 0); HotKeys->Unknown_7C(NULL, 0);
+		PDAWindow->Change_View(NULL, 0); ChatPanel->Change_View(NULL, 0); HotKeys->Change_View(NULL, 0);
 	}
-	LineDisplay->Unknown_7C(inner, 1);
+	LineDisplay->Change_View(inner, 1);
 	Unknown14F0 = true;
 	return(old);
 }

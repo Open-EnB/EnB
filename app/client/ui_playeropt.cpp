@@ -61,7 +61,7 @@ PlayerOptionsInterface::~PlayerOptionsInterface()
 }
 
 // 0x5D9100
-void PlayerOptionsInterface::Unknown_54()
+void PlayerOptionsInterface::One_Time()
 {
 	if (Load_Interface_Mesh("tsi27a", "fa_tsi27a.ini")) {
 		int i;
@@ -80,7 +80,7 @@ void PlayerOptionsInterface::Unknown_54()
 		Slider = Add_Slider(0xE, 0);
 		Slider->Attach(InterfaceMesh, 0, 0);
 		IgnoreEntry = Create_Get(new StringEntryInterface(Client->As_Space_Client(), 1, 0x14));
-		IgnoreEntry->Unknown_54();
+		IgnoreEntry->One_Time();
 		IgnoreEntry->ConvertText = true;
 		IgnoreEntry->Unknown_64A270("Ignore Player");
 		Add_Back_Gadget(1, Vector3(0.0f, 0.0f, 0.0f));
@@ -117,7 +117,7 @@ void PlayerOptionsInterface::Deactivate()
 }
 
 // 0x5D9730
-void PlayerOptionsInterface::Unknown_60()
+void PlayerOptionsInterface::Update_Render()
 {
 	Unknown_5D9AC0();
 	Update_Highlights();
@@ -162,13 +162,13 @@ bool PlayerOptionsInterface::Process_Input(int key)
 }
 
 // 0x5D99F0
-void PlayerOptionsInterface::Unknown_7C(UIViewClass *view, bool arg)
+void PlayerOptionsInterface::Change_View(UIViewClass *view, bool arg)
 {
 	if (View != view) {
 		if (IgnoreEntry) {
-			IgnoreEntry->Unknown_7C(view, false);
+			IgnoreEntry->Change_View(view, false);
 		}
-		InterfaceMemberClass::Unknown_7C(view, arg);
+		InterfaceMemberClass::Change_View(view, arg);
 	}
 }
 

@@ -37,7 +37,7 @@ void HeightGaugeInterfaceClass::Deactivate()
 }
 
 // @0x515980
-void HeightGaugeInterfaceClass::Unknown_60()
+void HeightGaugeInterfaceClass::Update_Render()
 {
 	ClientObjectClass *avatar = Client->Get_Avatar();	// NAME 2 builder: holds Client->Get_Avatar()
 	if (Gauge != NULL && avatar != NULL) {

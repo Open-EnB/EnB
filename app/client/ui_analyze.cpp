@@ -125,7 +125,7 @@ UIAnalyzeClass::~UIAnalyzeClass()
 
 // 0x5439F0: the 1-based button table 0xB79660 ([0] 'not used', matching client .data) gives Unknown_B79660[id] and the client's loop-init order
 // @0x5439F0
-void UIAnalyzeClass::Unknown_54()
+void UIAnalyzeClass::One_Time()
 {
 	for (int id = 1; id < 7; id++) {
 		RefCountPtr<RenderObjClass> robj = Create_Get(InterfaceMesh->Peek_Object()->Get_Sub_Object_By_Name(Unknown_B79660[id]));
@@ -139,14 +139,14 @@ void UIAnalyzeClass::Unknown_54()
 	KeyList.Add(KernelEventClass(0x1B), (void *)1);
 	SpaceClientClass *sclient = Client->As_Space_Client();
 	Unknown0D4 = Create_Get(new UIInvRobjStripClass(sclient, InterfaceMesh->Peek_Object(), 6, "TSM02A.E%02d", 12));
-	Unknown0D4->Unknown_54();
-	Unknown0D4->Unknown_7C(View, 0);
+	Unknown0D4->One_Time();
+	Unknown0D4->Change_View(View, 0);
 	ResultStrip = Create_Get(new UIInvRobjStripClass(sclient, InterfaceMesh->Peek_Object(), 1, "TSM02A.RESULT", 13));
-	ResultStrip->Unknown_54();
-	ResultStrip->Unknown_7C(View, 0);
+	ResultStrip->One_Time();
+	ResultStrip->Change_View(View, 0);
 	OverStrip = Create_Get(new UIInvRobjStripClass(sclient, InterfaceMesh->Peek_Object(), 1, "TSM02A.OVER", 14));
-	OverStrip->Unknown_54();
-	OverStrip->Unknown_7C(View, 0);
+	OverStrip->One_Time();
+	OverStrip->Change_View(View, 0);
 	char name[64];
 	for (int i = 0; i < 3; i++) {
 		sprintf(name, "%sf", Unknown_B79660[i + 2]);
@@ -163,17 +163,17 @@ void UIAnalyzeClass::Unknown_54()
 // (the player id through client.h's Get_Unknown1138(), the accessor 0x74EDB0 reads; BD3, was an inline helper of this file)
 
 // @0x544020
-void UIAnalyzeClass::Unknown_7C(UIViewClass *view, bool arg)
+void UIAnalyzeClass::Change_View(UIViewClass *view, bool arg)
 {
-	InterfaceMemberClass::Unknown_7C(view, arg);
+	InterfaceMemberClass::Change_View(view, arg);
 	if (Unknown0D4) {
-		Unknown0D4->Unknown_7C(view, arg);
+		Unknown0D4->Change_View(view, arg);
 	}
 	if (ResultStrip) {
-		ResultStrip->Unknown_7C(view, arg);
+		ResultStrip->Change_View(view, arg);
 	}
 	if (OverStrip) {
-		OverStrip->Unknown_7C(view, arg);
+		OverStrip->Change_View(view, arg);
 	}
 }
 
@@ -313,7 +313,7 @@ void UIAnalyzeClass::Deactivate()
 
 // 0x5443F0: a named packet with its id read first (the client's lea [esp+S] argument; 0x545D30's local). The Unknown110 branch before the refresh and the cases 17..14 in the client's order (its blocks, its jump table); the three set finds through auxdata.h's Find_Valid (the names temporaries, the Casts 0x5468D0 / 0x546920 out of line), the values through Get_Value() and the packet's player id through ClientClass::Get_Unknown1138() (the client reads +0x1138 of Client itself, no As_Space_Client); the last find (Find and the open Is_Changed: the client inlines its Cast and calls the name's destructor, which the changed find inlines) in its own block; every pointer test written != NULL (the result block's 0x544C50 copies as the client's with no dead read: any one test back to the bare form loses 0x5443F0, D1) (0x5443F0)
 // @0x5443F0
-void UIAnalyzeClass::Unknown_60()
+void UIAnalyzeClass::Update_Render()
 {
 	Update_Changed_Texts();
 	if (Unknown114 != 0.0f) {
@@ -397,7 +397,7 @@ void UIAnalyzeClass::Unknown_60()
 		Unknown_545610();
 		Show_Failure_Message();
 	} }
-	MeshInterfaceClass::Unknown_60();	// (the two dead Peek_Mesh_Object() reads that stood here went when the four ChangeState tests became Is_Valid / Is_Changed: the member calls spend that budget; 1-3 here lose 0x5443F0, KD)
+	MeshInterfaceClass::Update_Render();	// (the two dead Peek_Mesh_Object() reads that stood here went when the four ChangeState tests became Is_Valid / Is_Changed: the member calls spend that budget; 1-3 here lose 0x5443F0, KD)
 }
 
 // @0x544BB0

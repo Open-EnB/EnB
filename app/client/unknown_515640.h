@@ -21,7 +21,7 @@ public:
 	virtual ~HeightGaugeInterfaceClass();										// 0x5157A0 (scalar deleting 0x515770; thunks 0x515A40 / 0x515A50)
 	virtual void Activate();											// +0x58 0x515840: the gauge made, then InterfaceMemberClass's  // NAME 2 d24: override of the NAME 5 virtual
 	virtual void Deactivate();											// +0x5C 0x515930: the gauge deleted, then InterfaceMemberClass's	// NAME 5 thunk confirmed; was Unknown_5C: override of the slot the rows name (0x40182F, 0x403D5A, 0x40508D)
-	virtual void Unknown_60();											// +0x60 0x515980: the gauge set to the avatar's height within the client's bounds
+	virtual void Update_Render();											// +0x60 0x515980: the gauge set to the avatar's height within the client's bounds  // NAME 5 thunk confirmed; was Unknown_60: 19 of 25 hierarchy slots land, chance 3.7e-20 (FS 2026-12-04); hash-identical to Kill_Clear_Gadget: the code (a per-frame update) chooses
 
 	GaugeClass *Gauge;										// +0x84	// NAME 3 agree qwen+sonnet; was Unknown84
 };

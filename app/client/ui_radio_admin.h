@@ -18,10 +18,10 @@ class RadioAdminInterface : public ChatPanelUIBase  // NAME 5 thunk confirmed; w
 public:
 	RadioAdminInterface(SpaceClientClass *client);					// 0x5E4160 (deleting 0x5E42D0)  // NAME 5 thunk confirmed [client 2]
 	virtual ~RadioAdminInterface();						// 0x5E4300  // NAME 5 thunk confirmed
-	virtual void Unknown_54();							// +0x54 0x5E4500 ('cht05': the buttons 'EXIT', 'BUTTON01'-'BUTTON06', the rows 'NAME00'-'NAME06')  // NAME 1 neutral
+	virtual void One_Time();							// +0x54 0x5E4500 ('cht05': the buttons 'EXIT', 'BUTTON01'-'BUTTON06', the rows 'NAME00'-'NAME06')  // NAME 5 thunk confirmed; was Unknown_54: 6 of 8 hierarchy slots land, chance 4.6e-9 (FS 2026-12-04); hash-identical to Use_Time: the code (the base calls the set-up slot +0x10, MFDInterface's is a set-up body) chooses
 	virtual void Activate();							// +0x58 0x5E4720 (activated: the lists emptied, the members requested)  // NAME 2 d24: override of the NAME 5 virtual
 	virtual void Deactivate();							// +0x5C 0x5E49A0	// NAME 5 thunk confirmed; was Unknown_5C: override of the slot the rows name (0x40182F, 0x403D5A, 0x40508D)
-	virtual void Unknown_60();							// +0x60 0x5E4AC0 (every frame: the slider, the rows under the pointer or selected lit)  // NAME 1 neutral
+	virtual void Update_Render();							// +0x60 0x5E4AC0 (every frame: the slider, the rows under the pointer or selected lit)  // NAME 5 thunk confirmed; was Unknown_60: 19 of 25 hierarchy slots land, chance 3.7e-20 (FS 2026-12-04); hash-identical to Kill_Clear_Gadget: the code (a per-frame update) chooses
 	virtual bool Process_Input(int key);					// +0x68 0x5E4B80 (1, 7 exit; 2-6 the requests: 0x5E5360; 9-15 the rows: 0x5E5290)  // NAME 1 [key]: InterfaceMemberClass's  // NAME 2 d24: override of the NAME 5 virtual
 	void Unknown_5E4C60(int count);						// 0x5E4C60 (the slider over count rows, 7 shown)  // NAME 1 [count]: neutral
 	void Update_Top();								// 0x5E4CD0 (Top from the slider's value; the rows refreshed when it moved)	// NAME 3 agree qwen+sonnet; was Unknown_5E4CD0

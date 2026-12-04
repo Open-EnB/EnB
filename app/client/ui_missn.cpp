@@ -83,18 +83,18 @@ MissionInterface::~MissionInterface()
 }
 
 // 0x5C4490
-void MissionInterface::Unknown_7C(UIViewClass *view, bool arg)
+void MissionInterface::Change_View(UIViewClass *view, bool arg)
 {
 	if (UnknownC4) {
-		UnknownC4->Unknown_7C(NULL, false);
+		UnknownC4->Change_View(NULL, false);
 		REF_PTR_RELEASE(UnknownC4);
 	}
-	MeshInterfaceClass::Unknown_7C(view, arg);
+	MeshInterfaceClass::Change_View(view, arg);
 	if (View) {
 		LayerClass layer((SceneClass *)View->Unknown_50(), (CameraClass *)View->Unknown_54());
 		UnknownC4 = new ViewUnknown34Class(View, layer);
-		UnknownC4->Unknown_54();
-		UnknownC4->Unknown_7C(View, false);
+		UnknownC4->One_Time();
+		UnknownC4->Change_View(View, false);
 	}
 }
 
@@ -117,7 +117,7 @@ void MissionInterface::Unknown_7C(UIViewClass *view, bool arg)
 
 
 // 0x5C4610
-void MissionInterface::Unknown_54()
+void MissionInterface::One_Time()
 {
 	DescriptionPanel = WW3DAssetManager::Get_Instance()->Create_Render_Obj("tsi23a");
 	FAIL_IF(!DescriptionPanel) return;
@@ -208,7 +208,7 @@ void MissionInterface::Deactivate()
 }
 
 // 0x5C4C90
-void MissionInterface::Unknown_60()
+void MissionInterface::Update_Render()
 {
 	SpaceClientClass *sclient = Client->As_Space_Client();
 	FAIL_IF(!sclient) return;
@@ -253,7 +253,7 @@ void MissionInterface::Unknown_60()
 		}
 	}
 	Unknown_5C6610();
-	MeshInterfaceClass::Unknown_60();
+	MeshInterfaceClass::Update_Render();
 }
 
 // 0x5C4EA0

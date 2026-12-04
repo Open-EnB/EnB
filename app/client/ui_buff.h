@@ -20,7 +20,7 @@ public:
 	virtual ~BuffInterface();								// 0x560A10
 	virtual void Activate();							// 0x560B30 (the base's, once: Unknown_AC)	// NAME 5 thunk probable: override of the NAME 5 virtual
 	virtual void Deactivate();							// 0x560B60 (the base's, once)	// NAME 5 thunk confirmed; was Unknown_5C
-	virtual void Unknown_60();							// 0x560B90 (0x561030, then the base's)
+	virtual void Update_Render();							// 0x560B90 (0x561030, then the base's)  // NAME 5 thunk confirmed; was Unknown_60: 19 of 25 hierarchy slots land, chance 3.7e-20 (FS 2026-12-04); hash-identical to Kill_Clear_Gadget: the code (a per-frame update) chooses
 
 	void Unknown_560BC0(const BuffDataClass &info, int slot);	// 0x560BC0 (the slot's gadget updated)  // NAME 1 [info]: neutral; NAME 2 builder [slot]: the asserts' 'BuffTable[slot]'
 	void Add_Buff(const char *type, const BuffDataClass &info, int slot);	// 0x560D20 (the slot's gadget made: 'buff%02d')  // NAME 3 agree qwen+sonnet [type 1 neutral, info 1 neutral, slot 2 builder]; was Unknown_560D20: neutral / the asserts'

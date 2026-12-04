@@ -43,12 +43,12 @@ public:
 	enum { LAST_WEAPON_SLOT = 5, FIRST_SYSTEM_SLOT = 6, LAST_SYSTEM_SLOT = 11, SHIELD_SLOT = 12, POWER_SLOT = 13, ENGINE_SLOT = 14 };	// NAME 2 builder: the asserts' (the last three: 0x5D2850's names)
 	UIPdaEquipClass(SpaceClientClass *client);					// 0x5D10C0 (the kind 11; deleting 0x5D1220)  // NAME 3 agree qwen+sonnet [client 3 agree]: what the PDA passes
 	virtual ~UIPdaEquipClass();							// 0x5D1A00
-	virtual void Unknown_54();							// +0x54 0x5D1250 (FAIL_IF '!InterfaceMesh' l.110)
+	virtual void One_Time();							// +0x54 0x5D1250 (FAIL_IF '!InterfaceMesh' l.110)  // NAME 5 thunk confirmed; was Unknown_54: 6 of 8 hierarchy slots land, chance 4.6e-9 (FS 2026-12-04); hash-identical to Use_Time: the code (the base calls the set-up slot +0x10, MFDInterface's is a set-up body) chooses
 	virtual void Activate();							// +0x58 0x5D1CA0 (FAIL_IF '!InterfaceMesh' l.221, G_ASSERT 'attach' l.235)  // NAME 2 d24: override of the NAME 5 virtual
 	virtual void Deactivate();							// +0x5C 0x5D20E0 (FAIL_IF '!InterfaceMesh' l.260)	// NAME 5 thunk confirmed; was Unknown_5C: override of the slot the rows name (0x40182F, 0x403D5A, 0x40508D)
-	virtual void Unknown_60();							// +0x60 0x5D2150 (every frame)
+	virtual void Update_Render();							// +0x60 0x5D2150 (every frame)  // NAME 5 thunk confirmed; was Unknown_60: 19 of 25 hierarchy slots land, chance 3.7e-20 (FS 2026-12-04); hash-identical to Kill_Clear_Gadget: the code (a per-frame update) chooses
 	virtual bool Process_Input(int key);					// +0x68 0x5D2180 (FAIL_IF '!InterfaceMesh' l.277: 16 the stats, 17 exit)  // NAME 2 d24 [key 3 agree]: InterfaceMemberClass's / override of the NAME 5 virtual
-	virtual void Unknown_7C(UIViewClass *view, bool arg);	// +0x7C 0x5D1C60 (the base's, the ship's attach point)  // NAME 1 neutral [view 1, arg 1]: InterfaceMemberClass's
+	virtual void Change_View(UIViewClass *view, bool arg);	// +0x7C 0x5D1C60 (the base's, the ship's attach point)  // NAME 5 thunk confirmed [view 1, arg 1]; was Unknown_7C: 8 of 9 hierarchy slots land, chance 3.6e-15 (FS 2026-12-04)
 	virtual void Unknown_A4(std::string &name, int index, int bttn_idx);	// +0xA4 0x5D2850 (G_ASSERT l.417: 'WEAPON_SLOT', 'SYSTEM_SLOT' and '_%d', 'ENGINE_SLOT', 'POWER_SLOT', 'SHIELD_SLOT')  // NAME 2 builder [bttn_idx]: the assert's; NAME 1 [name, index]: the base's
 	virtual void Unknown_B0();							// +0xB0 0x5D2210 (FAIL_IFs l.298, 340, 344, 363, 367, 373, 386: the mounts onto the buttons, the future slots)
 	void Unknown_5D2B90();								// 0x5D2B90 (the ship's model into the PIP)

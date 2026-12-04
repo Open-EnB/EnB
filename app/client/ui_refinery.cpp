@@ -101,7 +101,7 @@ RefineryInterface::~RefineryInterface()
 }
 
 // @0x5EBC30
-void RefineryInterface::Unknown_54()
+void RefineryInterface::One_Time()
 {
 	for (int id = 1; id < 4; id++) {
 		RefCountPtr<RenderObjClass> robj = Create_Get(InterfaceMesh->Peek_Object()->Get_Sub_Object_By_Name(Unknown_B85C38[id]));	// NAME 3 agree qwen+sonnet
@@ -127,11 +127,11 @@ void RefineryInterface::Unknown_54()
 	Unknown64.Unknown_6870E0(Unknown0B0, 15, View, 1, 0);
 	Unknown_5BB4F0(Unknown0B0);
 	Unknown0B4 = Create_Get(new UIInvRobjStripClass(Client->As_Space_Client(), InterfaceMesh->Peek_Object(), 6, "TSM03A.E%02d", 12));
-	Unknown0B4->Unknown_54();
-	Unknown0B4->Unknown_7C(View, 0);
+	Unknown0B4->One_Time();
+	Unknown0B4->Change_View(View, 0);
 	ResultStrip = Create_Get(new UIInvRobjStripClass(Client->As_Space_Client(), InterfaceMesh->Peek_Object(), 1, "TSM03A.RESULT", 13));
-	ResultStrip->Unknown_54();
-	ResultStrip->Unknown_7C(View, 0);
+	ResultStrip->One_Time();
+	ResultStrip->Change_View(View, 0);
 	RefCountPtr<RenderObjClass> tutorial = Create_Get(InterfaceMesh->Peek_Object()->Get_Sub_Object_By_Name("tutorial"));
 	if (tutorial) {
 		tutorial->Set_Hidden(true);
@@ -140,11 +140,11 @@ void RefineryInterface::Unknown_54()
 }
 
 // @0x5EC220
-void RefineryInterface::Unknown_7C(UIViewClass *view, bool arg)  // NAME 1 neutral
+void RefineryInterface::Change_View(UIViewClass *view, bool arg)  // NAME 1 neutral
 {
-	InterfaceMemberClass::Unknown_7C(view, arg);
-	Unknown0B4->Unknown_7C(view, arg);
-	ResultStrip->Unknown_7C(view, arg);
+	InterfaceMemberClass::Change_View(view, arg);
+	Unknown0B4->Change_View(view, arg);
+	ResultStrip->Change_View(view, arg);
 }
 
 // (the player id through client.h's Get_Unknown1138(), the accessor 0x74EDB0 reads; BD1, was an inline helper of this file)
@@ -235,7 +235,7 @@ void RefineryInterface::Deactivate()
 
 
 // @0x5EC6D0
-void RefineryInterface::Unknown_60()
+void RefineryInterface::Update_Render()
 {
 
 	Unknown_5EDFD0();
@@ -279,7 +279,7 @@ refresh:
 	Update_Buttons();
 slider:
 	Unknown_5ED310();
-	MeshInterfaceClass::Unknown_60();
+	MeshInterfaceClass::Update_Render();
 }
 
 // @0x5EC990: an unhandled key goes to the base's inline Process_Input (InterfaceMemberClass's 0x5156D0: false); the client spends that inline call, without it the inlined Select_Row's 0x5ED470 inlines the Cast the client calls (0x5B7260)

@@ -509,7 +509,7 @@ bool GadgetSlider::Unknown_2C(KernelEventClass *event, float x, float y, unsigne
 	return(false);
 }
 // @0x66F850
-void GadgetSlider::Unknown_74()
+void GadgetSlider::Add_Layer()
 {
 	if (MinArrow != NULL) {
 		MinArrow->Add(Layer.Peek_Scene());
@@ -517,12 +517,12 @@ void GadgetSlider::Unknown_74()
 	if (MaxArrow != NULL) {
 		MaxArrow->Add(Layer.Peek_Scene());
 	}
-	RenderObjGadgetClass::Unknown_74();
+	RenderObjGadgetClass::Add_Layer();
 }
 // @0x66F8A0
-void GadgetSlider::Unknown_78()
+void GadgetSlider::Remove_Layer()
 {
-	RenderObjGadgetClass::Unknown_78();
+	RenderObjGadgetClass::Remove_Layer();
 	if (MinArrow != NULL) {
 		MinArrow->Remove();
 	}

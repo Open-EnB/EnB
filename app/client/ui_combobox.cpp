@@ -301,7 +301,7 @@ void UIComboBoxClass::Deactivate()
 
 
 // 0x579DC0
-void UIComboBoxClass::Unknown_60() {
+void UIComboBoxClass::Update_Render() {
 	Update_Drop_Down();
 	if (ArrowHidden && State == 3) {
 		if (!Is_Pointer_Over()) {
@@ -314,9 +314,9 @@ void UIComboBoxClass::Unknown_60() {
 }
 
 // 0x57A030
-void UIComboBoxClass::Unknown_7C(UIViewClass *view, bool arg)
+void UIComboBoxClass::Change_View(UIViewClass *view, bool arg)
 {
-	InterfaceMemberClass::Unknown_7C(view, arg);
+	InterfaceMemberClass::Change_View(view, arg);
 }
 
 // NOT EXACT: register (9 rows: the client computes Select's index in edx and copies it to edi for Get_Item_Text; ours uses edi throughout); one dead Items.size() (D272) after the second Toggle_Drop_Down calls Scroll_To_Selected 0x57B2F0 and size() as the client

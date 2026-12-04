@@ -112,10 +112,10 @@ ChatWindowSplitInterface::~ChatWindowSplitInterface()
 
 
 // 0x5723B0
-void ChatWindowSplitInterface::Unknown_54()
+void ChatWindowSplitInterface::One_Time()
 {
 	if (!Load_Interface_Mesh(ModelNames[Kind], NULL)) return;
-	ChatWindowInterface::Unknown_54();
+	ChatWindowInterface::One_Time();
 
 	UnknownEC = new HAnimComboClass;
 	SplitHandle.AnimData = new HAnimComboDataClass(true);
@@ -202,7 +202,7 @@ void ChatWindowSplitInterface::Deactivate()
 }
 
 // 0x572E20
-void ChatWindowSplitInterface::Unknown_60()
+void ChatWindowSplitInterface::Update_Render()
 {
 	if (SizeHandle.Gadget->Unknown88) {
 		Unknown_5732A0((int)SizeHandle.Gadget->Unknown68.Y, SplitHandle.Unknown08);
@@ -219,7 +219,7 @@ void ChatWindowSplitInterface::Unknown_60()
 			}
 		}
 	}
-	ChatWindowInterface::Unknown_60();
+	ChatWindowInterface::Update_Render();
 }
 
 // 0x572EE0

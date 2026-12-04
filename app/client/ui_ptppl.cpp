@@ -95,7 +95,7 @@ UIPTPplClass::~UIPTPplClass()
 }
 
 // 0x5E0DE0
-void UIPTPplClass::Unknown_54()
+void UIPTPplClass::One_Time()
 {
 	Initialize();
 }
@@ -178,7 +178,7 @@ void UIPTPplClass::Deactivate()
 }
 
 // 0x5E12F0
-void UIPTPplClass::Unknown_60()
+void UIPTPplClass::Update_Render()
 {
 }
 

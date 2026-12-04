@@ -123,7 +123,7 @@ OptionFontInterface::~OptionFontInterface()
 
 // The Escape_Text event is a named local: the client keeps its slot apart from the loops' buffers (frame 0xD4)
 // 0x5CC9D0
-void OptionFontInterface::Unknown_54()
+void OptionFontInterface::One_Time()
 {
 	if (Load_Interface_Mesh("opt04a", "fc_option_font.ini")) {
 		KernelEventClass escape(0x1B);	KeyList.Add(escape, (void *)1);	// NAME 3 agree qwen+sonnet: neutral (D10)
@@ -170,11 +170,11 @@ void OptionFontInterface::Unknown_54()
 			Sliders[k]->Attach(InterfaceMesh, true, k);
 			char track_name[32];						// NAME 3 agree qwen+sonnet: neutral (D10)
 			_snprintf(track_name, sizeof(track_name), "track%02d", k);
-			SliderTracks[k] = Create_Get(InterfaceMesh->Get_Sub_Object_By_Name(track_name)); if (0) { RefCountPtr<RenderObjClass> track = Create_Get(InterfaceMesh->Get_Sub_Object_By_Name(track_name)); track->Set_Hidden(true); }	// NAME 2 builder: track: a stand-in for the compiled-out block (the client's unwind map, FuncInfo of 0x5CC9D0, keeps its object's NULL-action state 4 -> 0; OptionSliderInterface::Unknown_54 hides a track this way)
+			SliderTracks[k] = Create_Get(InterfaceMesh->Get_Sub_Object_By_Name(track_name)); if (0) { RefCountPtr<RenderObjClass> track = Create_Get(InterfaceMesh->Get_Sub_Object_By_Name(track_name)); track->Set_Hidden(true); }	// NAME 2 builder: track: a stand-in for the compiled-out block (the client's unwind map, FuncInfo of 0x5CC9D0, keeps its object's NULL-action state 4 -> 0; OptionSliderInterface::One_Time hides a track this way)
 			Update_Slider(k, true);
 		}
 		Add_Back_Gadget(1, Vector3(0.0f, 0.0f, 0.0f));
-		InterfaceMemberClass::Unknown_54();
+		InterfaceMemberClass::One_Time();
 	}
 }
 
@@ -296,7 +296,7 @@ bool OptionFontInterface::Process_Input(int key)
 }
 
 // 0x5CD720
-void OptionFontInterface::Unknown_60()
+void OptionFontInterface::Update_Render()
 {
 }
 

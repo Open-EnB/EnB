@@ -16,13 +16,13 @@ class PetitionPlayerInterface : public UIPetitionAvatarPipClass  // NAME 5 thunk
 public:
 	PetitionPlayerInterface(SpaceClientClass *client);				// 0x5D5740 (deleting 0x5D57B0)  // NAME 3 agree qwen+sonnet [client 3 agree]: ChatPanelUIBase's
 	virtual ~PetitionPlayerInterface();					// 0x5D57E0  // NAME 5 thunk confirmed
-	virtual void Unknown_54();							// +0x54 0x5D5880 ('hsi04a': the buttons, the back gadget at 'frame04', the PIP)  // NAME 1 neutral
+	virtual void One_Time();							// +0x54 0x5D5880 ('hsi04a': the buttons, the back gadget at 'frame04', the PIP)  // NAME 5 thunk confirmed; was Unknown_54: 6 of 8 hierarchy slots land, chance 4.6e-9 (FS 2026-12-04); hash-identical to Use_Time: the code (the base calls the set-up slot +0x10, MFDInterface's is a set-up body) chooses
 	virtual void Activate();							// +0x58 0x5D5A50 (the base's)  // NAME 2 d24: override of the NAME 5 virtual
 	virtual void Deactivate();							// +0x5C 0x5D5A70 (the base's)	// NAME 5 thunk confirmed; was Unknown_5C: override of the slot the rows name (0x40182F, 0x403D5A, 0x40508D)
-	virtual void Unknown_60();							// +0x60 0x5D5A90 (a closed page released, then the PIP's)  // NAME 1 neutral
+	virtual void Update_Render();							// +0x60 0x5D5A90 (a closed page released, then the PIP's)  // NAME 5 thunk confirmed; was Unknown_60: 19 of 25 hierarchy slots land, chance 3.7e-20 (FS 2026-12-04); hash-identical to Kill_Clear_Gadget: the code (a per-frame update) chooses
 	virtual void Unknown_64();							// +0x64 0x5D5B50 (empty)  // NAME 1 neutral
 	virtual bool Process_Input(int key);					// +0x68 0x5D5B70 (1 exit, 2-6 the players page)  // NAME 2 d24 [key 3 agree]: InterfaceMemberClass's / override of the NAME 5 virtual
-	virtual void Unknown_7C(UIViewClass *view, bool arg);	// +0x7C 0x5D5EC0 (InterfaceMemberClass's, then the page's)  // NAME 1 neutral [view 1, arg 1]: intrface.h's
+	virtual void Change_View(UIViewClass *view, bool arg);	// +0x7C 0x5D5EC0 (InterfaceMemberClass's, then the page's)  // NAME 5 thunk confirmed [view 1, arg 1]; was Unknown_7C: 8 of 9 hierarchy slots land, chance 3.6e-15 (FS 2026-12-04)
 	void Unknown_5D5F00(int key);						// 0x5D5F00 (buttons 2-6 on but key's; inlined into 0x5D5B70)  // NAME 3 agree qwen+sonnet [key]: Unknown_68's
 	void Unknown_5D5F40();								// 0x5D5F40 (buttons 2-6 on; inlined into 0x5D5A90)  // NAME 1 neutral
 

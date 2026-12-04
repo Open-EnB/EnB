@@ -48,7 +48,7 @@ GMInventoryWindowClass::~GMInventoryWindowClass()
 }
 
 // 0x6AFB10
-void GMInventoryWindowClass::Unknown_54()
+void GMInventoryWindowClass::One_Time()
 {
 	if (Load_Interface_Mesh("tsi27a", "fa_tsi27a.ini")) {
 		char name[0x40];
@@ -115,7 +115,7 @@ void GMInventoryWindowClass::Deactivate()
 }
 
 // 0x6B0040
-void GMInventoryWindowClass::Unknown_60()
+void GMInventoryWindowClass::Update_Render()
 {
 	Update_Scroll();
 	Update_Highlights();
@@ -154,10 +154,10 @@ bool GMInventoryWindowClass::Process_Input(int key)
 }
 
 // 0x6B0290
-void GMInventoryWindowClass::Unknown_7C(UIViewClass *view, bool arg)
+void GMInventoryWindowClass::Change_View(UIViewClass *view, bool arg)
 {
 	if (View != view) {
-		InterfaceMemberClass::Unknown_7C(view, arg);
+		InterfaceMemberClass::Change_View(view, arg);
 	}
 }
 

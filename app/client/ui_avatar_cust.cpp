@@ -466,7 +466,7 @@ StarbaseAvatarCreationInterface::~StarbaseAvatarCreationInterface()
 // the buttons, the turn arrows hidden, the ShipPip, both palettes (four dead Peek() after the second, D272: their
 // ~RefCountPtr out of line as the client's 0x4740B0), the callback, the title and STARBASE_REQUEST (0x551C80 inline)
 // 0x54BD30
-void StarbaseAvatarCreationInterface::Unknown_54()
+void StarbaseAvatarCreationInterface::One_Time()
 {
 	int i;
 	StarbaseView->Unknown_69DC40();
@@ -531,7 +531,7 @@ void StarbaseAvatarCreationInterface::Unknown_54()
 		ShipPip->Enable(true);
 	}
 	Initialize();
-	Unknown_7C(Get_View(), true);
+	Change_View(Get_View(), true);
 	Unknown_54DFE0(2);
 	void (StarbaseAvatarCreationInterface::*function)(FlashingGadgetEvent *, GadgetClass *) = &StarbaseAvatarCreationInterface::Unknown_551320;
 	SignalMap *notifier = &GadgetClass::Get_Signal_Map();
@@ -545,7 +545,7 @@ void StarbaseAvatarCreationInterface::Unknown_54()
 }
 
 // 0x54CAE0
-void StarbaseAvatarCreationInterface::Unknown_60()
+void StarbaseAvatarCreationInterface::Update_Render()
 {
 	Unknown_54E610();
 	Unknown_551A80();
@@ -557,7 +557,7 @@ void StarbaseAvatarCreationInterface::Unknown_60()
 	Unknown_550A10();
 	ShipPip->Unknown_78();
 	((AvatarClass *)ShipPip->Unknown054.Peek())->Unknown_1C4();
-	MeshInterfaceClass::Unknown_60();
+	MeshInterfaceClass::Update_Render();
 }
 
 // The cases in the client's body order (jump table 0x54D430 by address: 1, 2, 0xD, 0xE, 3, 8, 0x10 .. 0x1B,

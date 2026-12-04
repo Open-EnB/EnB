@@ -495,10 +495,10 @@ void StarbaseInterface::Unknown_640F30(int index, float range)
 }
 
 // 0x638FF0
-void StarbaseInterface::Unknown_7C(UIViewClass *view, bool arg)
+void StarbaseInterface::Change_View(UIViewClass *view, bool arg)
 {
-	InterfaceMemberClass::Unknown_7C(view, arg);
-	Unknown1F8->Unknown_7C(view, false);
+	InterfaceMemberClass::Change_View(view, arg);
+	Unknown1F8->Change_View(view, false);
 }
 
 // 0x639030
@@ -680,7 +680,7 @@ inline UIStarbaseUnknownCCClass::UIStarbaseUnknownCCClass() : Unknown00(0), Avat
 // terminals, the four doors with their signs, the ship on the hangar's extents, the bar and table models and the
 // '%s_%dmd' animated models (PT3: client bytes read as source, masked residue 1444 -> 20, frame and slots exact; the three NPC buttons' layer and the NPC avatars' map manager through the inlines Get_Unknown80 / Peek_Environment_Map_Manager give the client's registers there; the ambient avatar is assigned as the client does it, Unknown13C[i] read again after Create_NEW (0x634634; masked residue 22, two rows more than through a slot local read before the call); the dead Get_Info() reads (D272) send the first entry's string constructor out of line and keep the signs' _Eos out; left: register choices in the NPC loop, i in ebx and npc in edi in the client)
 // 0x634140
-void StarbaseInterface::Unknown_54()
+void StarbaseInterface::One_Time()
 {
 	RefCountPtr<RenderObjClass> robj;
 	int column = Get_Info()->Style;
@@ -693,7 +693,7 @@ void StarbaseInterface::Unknown_54()
 		Unknown_5BB4F0(UnknownB8);
 		Unknown_Model()->Set_Ignore_LOD_Cost(true);
 		Unknown1F8 = Create_NEW(new UIStarbaseUnknown1F8Class(Client->As_Space_Client()));
-		Unknown1F8->Unknown_54();
+		Unknown1F8->One_Time();
 		WW3D::Enable_Overbright_Modify_On_Load(true);
 		UnknownC0.D = new UIStarbaseUnknownCCClass;
 		UnknownB0->Unknown_6A1880(UnknownC0.D->NameTag, 0);
@@ -1440,7 +1440,7 @@ inline RefCountPtr<CharacterInfoInterface> PDAInterface::Get_Character() { retur
 // @0x00638390
 // 0x638390 (slot +0x60, every frame: the arrival countdown, the room's updates, the base's frame, then the PDA's
 // attributes window when it is shown)
-void StarbaseInterface::Unknown_60()
+void StarbaseInterface::Update_Render()
 {
 	if (!Room && Unknown1AC > 0 && --Unknown1AC == 0) {
 		Unknown_6415B0();
@@ -1456,7 +1456,7 @@ void StarbaseInterface::Unknown_60()
 	Unknown_63B310();
 	Unknown_63AC60();
 	Unknown_63C590();
-	MeshInterfaceClass::Unknown_60();
+	MeshInterfaceClass::Update_Render();
 	Unknown_6390A0();
 	Unknown_63FCB0();
 	SpaceClientClass *sclient = Client->As_Space_Client();	// NAME 2 builder
@@ -1623,7 +1623,7 @@ void StarbaseInterface::Activate()
 {
 	InterfaceSortScopeClass scope(this);
 	MeshInterfaceClass::Activate();
-	Unknown1F8->Unknown_7C(Get_View(), false);
+	Unknown1F8->Change_View(Get_View(), false);
 	int column = Get_Info()->Style;
 	EnvMapManagerClass *env = Client->As_Space_Client()->EnvironmentMapManager; env->Unknown_760770(100000, true);	// NAME 1 neutral: restates EnvMapManagerClass
 	UnknownB0->Unknown_69DBA0(1, Create_Get(InterfaceMesh->Get_Object()));

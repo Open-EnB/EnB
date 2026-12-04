@@ -24,7 +24,7 @@ public:
 	virtual ~Unknown5DD960Class();						// 0x5DDAE0 (deleting 0x5DDAB0)
 	virtual void Activate();							// 0x5DDB20  // NAME 2 d24: override of the NAME 5 virtual
 	virtual void Deactivate();							// 0x5DDB40	// NAME 5 thunk confirmed; was Unknown_5C: override of the slot the rows name (0x40182F, 0x403D5A, 0x40508D)
-	virtual void Unknown_60();							// 0x5DDC20
+	virtual void Update_Render();							// 0x5DDC20  // NAME 5 thunk confirmed; was Unknown_60: 19 of 25 hierarchy slots land, chance 3.7e-20 (FS 2026-12-04); hash-identical to Kill_Clear_Gadget: the code (a per-frame update) chooses
 	virtual bool Process_Input(int key);					// 0x5DDB60 (ids 6 / 7 / 8: facing, tracking, orient)  // NAME 2 [key]: InterfaceMemberClass's  // NAME 2 d24: override of the NAME 5 virtual
 	virtual int Unknown_8C() { return(10); }			// +0x8C 0x5DDA90
 

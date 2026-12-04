@@ -20,7 +20,7 @@ MenuViewClass::~MenuViewClass()
 void MenuViewClass::Init_Interface()
 {
 	Unknown4C = new MenuInterfaceClass(this, LayerClass(Unknown1C, Unknown20.Peek()));
-	Unknown4C->Unknown_54();
+	Unknown4C->One_Time();
 	Unknown_6B4940(Unknown4C);
 }
 

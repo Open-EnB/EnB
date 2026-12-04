@@ -59,11 +59,11 @@ GroupOptionsInterface::~GroupOptionsInterface()
 }
 
 // 0x59AFF0
-void GroupOptionsInterface::Unknown_54()
+void GroupOptionsInterface::One_Time()
 {
 	if (Load_Interface_Mesh("tsi24a", "fa_tsi24a.ini")) {
-		GroupFindWindow->Unknown_54();
-		GroupFindWindow->Unknown_7C(View, true);
+		GroupFindWindow->One_Time();
+		GroupFindWindow->Change_View(View, true);
 		int i;
 		for (i = 0; i < 5; i++) {
 			Buttons[i] = Add_Button(i + 1, Unknown_B7FD34[i], Unknown_B7FD4C[i]);
@@ -181,7 +181,7 @@ void GroupOptionsInterface::Deactivate()
 
 
 // 0x59B220
-void GroupOptionsInterface::Unknown_60()
+void GroupOptionsInterface::Update_Render()
 {
 	SpaceClientClass *sclient = Client->As_Space_Client();
 	FAIL_IF(!sclient) return;
@@ -272,11 +272,11 @@ bool GroupOptionsInterface::Process_Input(int key)
 }
 
 // 0x59B8D0
-void GroupOptionsInterface::Unknown_7C(UIViewClass *view, bool arg)  // NAME 1 neutral
+void GroupOptionsInterface::Change_View(UIViewClass *view, bool arg)  // NAME 1 neutral
 {
 	if (View != view) {
-		InterfaceMemberClass::Unknown_7C(view, arg);
-		GroupFindWindow->Unknown_7C(view, false);
+		InterfaceMemberClass::Change_View(view, arg);
+		GroupFindWindow->Change_View(view, false);
 	}
 }
 

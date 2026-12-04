@@ -44,7 +44,7 @@ Unknown6B2460Class::~Unknown6B2460Class()
 }
 
 // 0x6B27E0
-void Unknown6B2460Class::Unknown_54()
+void Unknown6B2460Class::One_Time()
 {
 	if (Load_Interface_Mesh("tsi27a", "fa_tsi27a.ini")) {
 		char name[0x40];
@@ -111,7 +111,7 @@ void Unknown6B2460Class::Deactivate()
 }
 
 // 0x6B2D10
-void Unknown6B2460Class::Unknown_60()
+void Unknown6B2460Class::Update_Render()
 {
 	Unknown_6B2FE0();
 	Unknown_6B31A0();
@@ -149,10 +149,10 @@ bool Unknown6B2460Class::Process_Input(int key)
 }
 
 // 0x6B2F30
-void Unknown6B2460Class::Unknown_7C(UIViewClass *view, bool arg)
+void Unknown6B2460Class::Change_View(UIViewClass *view, bool arg)
 {
 	if (View != view) {
-		InterfaceMemberClass::Unknown_7C(view, arg);
+		InterfaceMemberClass::Change_View(view, arg);
 	}
 }
 

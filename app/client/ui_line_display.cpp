@@ -199,7 +199,7 @@ LineDisplayInterface::~LineDisplayInterface()
 }
 
 
-void LineDisplayInterface::Unknown_54()
+void LineDisplayInterface::One_Time()
 {
 	char section[64];
 	INIClass ini("ephemeral.ini");
@@ -314,7 +314,7 @@ void LineDisplayInterface::Remove_Control_Keys(ControlKeysManager *manager)
 
 
 // 0x5A69B0: the chat test reads the client through Get_Client() (the inline accessor's budget keeps insert(P, x) 0x5A8DD0 out of line, as the client)
-void LineDisplayInterface::Unknown_60()
+void LineDisplayInterface::Update_Render()
 {
 	Update_Mission_Messages();
 	if (!Scene) {
@@ -588,7 +588,7 @@ void LineDisplayInterface::Flush_Lines()
 
 
 // The iterator declared before the loop (registers as the client); the called string in a named local (the client loads it before the argument)
-void LineDisplayInterface::Unknown_7C(UIViewClass *view, bool unknown2)
+void LineDisplayInterface::Change_View(UIViewClass *view, bool arg)
 {
 	Clear();
 	SpaceClientClass *sclient = Client ? Client->As_Space_Client() : 0;	// NAME 2 builder: the client as its SpaceClientClass
@@ -612,7 +612,7 @@ void LineDisplayInterface::Unknown_7C(UIViewClass *view, bool unknown2)
 		LineDisplayStringStruct *string = (*s).second;
 		string->Get_Text()->Set_Position(offset);
 	}
-	InterfaceMemberClass::Unknown_7C(view, unknown2);
+	InterfaceMemberClass::Change_View(view, arg);
 }
 
 

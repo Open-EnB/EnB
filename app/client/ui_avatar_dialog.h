@@ -34,10 +34,10 @@ public:
 
 	AvatarDialogInterface(SpaceClientClass *client);				// 0x551FB0 (deleting 0x5522B0)  // NAME 5 thunk confirmed [client 2]
 	virtual ~AvatarDialogInterface();						// 0x552310 (G_ASSERT 'State == UI_CLOSED' l.85)  // NAME 5 thunk confirmed
-	virtual void Unknown_54();							// +0x54 0x5524F0 (G_ASSERT 'font' l.117: the buttons, the six text lines, the back gadget, the PIP)  // NAME 1 neutral
+	virtual void One_Time();							// +0x54 0x5524F0 (G_ASSERT 'font' l.117: the buttons, the six text lines, the back gadget, the PIP)  // NAME 5 thunk confirmed; was Unknown_54: 6 of 8 hierarchy slots land, chance 4.6e-9 (FS 2026-12-04); hash-identical to Use_Time: the code (the base calls the set-up slot +0x10, MFDInterface's is a set-up body) chooses
 	virtual void Activate();							// +0x58 0x552980 (opens: the answers shown, the avatar in the PIP over 'PICTURE', 'message_1.wav')  // NAME 2 d24: override of the NAME 5 virtual
 	virtual void Deactivate();							// +0x5C 0x552C20 (closes; the PIP's model off)	// NAME 5 thunk confirmed; was Unknown_5C: override of the slot the rows name (0x40182F, 0x403D5A, 0x40508D)
-	virtual void Unknown_60();							// +0x60 0x552C60 (the PIP every frame; closes once the answered avatar is done)  // NAME 1 neutral
+	virtual void Update_Render();							// +0x60 0x552C60 (the PIP every frame; closes once the answered avatar is done)  // NAME 5 thunk confirmed; was Unknown_60: 19 of 25 hierarchy slots land, chance 3.7e-20 (FS 2026-12-04); hash-identical to Kill_Clear_Gadget: the code (a per-frame update) chooses
 	virtual bool Process_Input(int key);					// +0x68 0x552CD0 (1 / 4 close, 5-9 the answers)  // NAME 2 d24 [key 3 agree]: InterfaceMemberClass's / override of the NAME 5 virtual
 
 	void Select_Answer(int answer);					// 0x552D90 (an answer chosen: its reply said, or closed)  // NAME 3 agree qwen+sonnet [answer 3 agree]; was Unknown_552D90: what it holds

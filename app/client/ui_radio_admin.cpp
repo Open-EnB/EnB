@@ -48,7 +48,7 @@ RadioAdminInterface::~RadioAdminInterface()
 }
 
 // 0x5E4500
-void RadioAdminInterface::Unknown_54()
+void RadioAdminInterface::One_Time()
 {
 	if (Load_Interface_Mesh("cht05", "cht05.ini")) {
 		int i;
@@ -100,7 +100,7 @@ void RadioAdminInterface::Deactivate()
 }
 
 // 0x5E4AC0
-void RadioAdminInterface::Unknown_60()
+void RadioAdminInterface::Update_Render()
 {
 	Update_Top();
 	Unknown_5E5200();

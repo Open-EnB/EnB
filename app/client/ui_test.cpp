@@ -31,7 +31,7 @@ TestInterfaceClass::~TestInterfaceClass()
 }
 
 // 0x64FB10
-void TestInterfaceClass::Unknown_54()
+void TestInterfaceClass::One_Time()
 {
 }
 
@@ -70,7 +70,7 @@ void TestInterfaceClass::Activate()
 			}
 			UIMeshClass *mesh = new UIMeshClass(value, 1);
 			Windows.Add(new MeshInterfaceClass(mesh, View, Layer));
-			Windows[i]->Unknown_54();
+			Windows[i]->One_Time();
 			Windows[i]->Activate();
 			View->Unknown_6B4940(Windows[i]);
 			TheFontManager->Add(mesh->InterfaceMesh);
@@ -84,7 +84,7 @@ void TestInterfaceClass::Deactivate()
 {
 	Ini.Clear();
 	while (Windows.Count()) {
-		Windows[0]->Unknown_7C(NULL, false);
+		Windows[0]->Change_View(NULL, false);
 		TheFontManager->Remove(Windows[0]->InterfaceMesh->InterfaceMesh);
 		REF_PTR_RELEASE(Windows[0]);
 	}
@@ -96,10 +96,10 @@ void TestInterfaceClass::Deactivate()
 }
 
 // 0x650040
-void TestInterfaceClass::Unknown_60()
+void TestInterfaceClass::Update_Render()
 {
 	for (int i = 0; i < Windows.Count(); i++) {
-		Windows[i]->Unknown_60();
+		Windows[i]->Update_Render();
 	}
 }
 

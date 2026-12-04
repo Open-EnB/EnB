@@ -90,7 +90,7 @@ PingInterface::~PingInterface()
 }
 
 // 0x5D7D60
-void PingInterface::Unknown_54()
+void PingInterface::One_Time()
 {
 	Mesh = Create_Get(WW3DAssetManager::Get_Instance()->Create_Render_Obj("TSI05C"));
 	Unknown58.Add_Render_Object(Mesh.Peek(), NULL);
@@ -149,7 +149,7 @@ void PingInterface::Deactivate()
 }
 
 // 0x5D84A0
-void PingInterface::Unknown_60()
+void PingInterface::Update_Render()
 {
 	if (Active) {
 		Timer += WW3D::Get_Frame_Time() * 0.001f;

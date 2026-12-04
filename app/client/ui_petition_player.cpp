@@ -29,7 +29,7 @@ PetitionPlayerInterface::~PetitionPlayerInterface()
 }
 
 // 0x5D5880
-void PetitionPlayerInterface::Unknown_54()
+void PetitionPlayerInterface::One_Time()
 {
 	if (Load_Interface_Mesh("hsi04a", "fa_hsi04a.ini")) {
 		for (int i = 1; i < 7; i++) {
@@ -47,7 +47,7 @@ void PetitionPlayerInterface::Unknown_54()
 			offset = frame->Get_Transform().Get_Translation();
 		}
 		Add_Back_Gadget(1, offset);
-		UIPetitionAvatarPipClass::Unknown_54();
+		UIPetitionAvatarPipClass::One_Time();
 	}
 }
 
@@ -64,10 +64,10 @@ void PetitionPlayerInterface::Deactivate()
 }
 
 // 0x5D5A90
-void PetitionPlayerInterface::Unknown_60()
+void PetitionPlayerInterface::Update_Render()
 {
 	if (Page && Page->Closed) {
-		Page->Unknown_7C(NULL, 0);
+		Page->Change_View(NULL, 0);
 		if (Page->Closed == 2) {
 			Deactivate();
 			Closed = 2;
@@ -75,7 +75,7 @@ void PetitionPlayerInterface::Unknown_60()
 		Page = NULL;
 		Unknown_5D5F40();
 	}
-	UIPetitionAvatarPipClass::Unknown_60();
+	UIPetitionAvatarPipClass::Update_Render();
 }
 
 // 0x5D5B50
@@ -132,19 +132,19 @@ bool PetitionPlayerInterface::Process_Input(int key)
 	}
 	Page = Create_Get(new PetitionPlayerEntryInterface(Client->As_Space_Client(), type));
 	Page->Set_Parent(this);
-	Page->Unknown_54();
+	Page->One_Time();
 	Page->Unknown_88(InterfaceMesh, "TRANS_BONE");
-	Page->Unknown_7C(View, 1);
+	Page->Change_View(View, 1);
 	Unknown_5D5F00(key);
 	return(true);
 }
 
 // 0x5D5EC0
-void PetitionPlayerInterface::Unknown_7C(UIViewClass *view, bool arg)  // NAME 1 neutral
+void PetitionPlayerInterface::Change_View(UIViewClass *view, bool arg)  // NAME 1 neutral
 {
-	InterfaceMemberClass::Unknown_7C(view, arg);
+	InterfaceMemberClass::Change_View(view, arg);
 	if (Page) {
-		Page->Unknown_7C(view, arg);
+		Page->Change_View(view, arg);
 	}
 }
 

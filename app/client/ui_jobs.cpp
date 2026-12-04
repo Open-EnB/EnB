@@ -105,7 +105,7 @@ JobsInterface::~JobsInterface()
 }
 
 // @0x5A1760
-void JobsInterface::Unknown_54()
+void JobsInterface::One_Time()
 {
 	for (int id = 1; id < 11; id++) {
 		RefCountPtr<RenderObjClass> robj = Create_Get(InterfaceMesh->Peek_Object()->Get_Sub_Object_By_Name(Unknown_B8077C[id]));
@@ -142,7 +142,7 @@ void JobsInterface::Unknown_54()
 	Unknown64.Unknown_6870E0(ListSlider, 0x16, View, 1, 0);
 	Unknown_5BB4F0(ListSlider);
 	Unknown0B0 = Create_Get(new UIInvRobjStripClass(Client->As_Space_Client(), InterfaceMesh->Peek_Object(), 1, "JNEWS00.C00", 0x12));
-	Unknown0B0->Unknown_54();
+	Unknown0B0->One_Time();
 	KeyList.Add(KernelEventClass(0x1B), (void *)2);
 	RefCountPtr<RenderObjClass> tutorial = Create_Get(InterfaceMesh->Peek_Object()->Get_Sub_Object_By_Name("tutorial"));
 	if (tutorial) {
@@ -152,11 +152,11 @@ void JobsInterface::Unknown_54()
 }
 
 // @0x5A2010
-void JobsInterface::Unknown_7C(UIViewClass *view, bool arg)  // NAME 1 neutral
+void JobsInterface::Change_View(UIViewClass *view, bool arg)  // NAME 1 neutral
 {
-	MeshInterfaceClass::Unknown_7C(view, arg);
+	MeshInterfaceClass::Change_View(view, arg);
 	if (Unknown0B0) {
-		Unknown0B0->Unknown_7C(view, false);
+		Unknown0B0->Change_View(view, false);
 	}
 }
 
@@ -174,7 +174,7 @@ void JobsInterface::Activate()
 		CurrentCategory = -1;
 		SortReversed = false;
 		Unknown_5A32B0();
-		Unknown0B0->Unknown_7C(View, true);
+		Unknown0B0->Change_View(View, true);
 		if (sclient->StarbaseView) {
 			sclient->StarbaseView->Unknown_69DC40();
 		}
@@ -204,10 +204,10 @@ void JobsInterface::Deactivate()
 }
 
 // @0x5A2560
-void JobsInterface::Unknown_60()
+void JobsInterface::Update_Render()
 {
 	Update_Scroll_Position();
-	MeshInterfaceClass::Unknown_60();
+	MeshInterfaceClass::Update_Render();
 }
 
 // @0x5A25B0

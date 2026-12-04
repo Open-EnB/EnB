@@ -394,7 +394,7 @@ AvatarSelectionInterface::~AvatarSelectionInterface()
 }
 
 // 0x55CEA0
-void AvatarSelectionInterface::Unknown_60()
+void AvatarSelectionInterface::Update_Render()
 {
 	Update_Highlight();
 	Unknown_55D9C0();

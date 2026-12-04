@@ -36,8 +36,8 @@ public:
 	StarbaseAvatarCreationInterface(UIViewClass *view, LayerClass &layer);	// 0x54B7B0 (0x3D0 bytes; the starbase view's 0x69F8F0 passes itself and its +0x7C)  // NAME 1 [view, layer]: what 0x69F8F0 passes  // NAME 5: thunk order probable, binary.md 5.11
 	~StarbaseAvatarCreationInterface();					// 0x54BAB0 (table 0xAEF6AC; the deleting one 0x54BA80)
 	void Unknown_551320(FlashingGadgetEvent *event, GadgetClass *gadget);	// 0x551320 (FAIL_IFs '!event', '!gadget': the FlashingGadgetEvent handler)  // NAME 2 [event, gadget]: the FAIL_IFs'
-	virtual void Unknown_54();							// +0x54 0x54BD30 (InterfaceMemberClass's: Init calls it after construction)  // NAME 1 neutral
-	virtual void Unknown_60();							// +0x60 0x54CAE0 (every frame)
+	virtual void One_Time();							// +0x54 0x54BD30 (InterfaceMemberClass's: Init calls it after construction)  // NAME 5 thunk confirmed; was Unknown_54: 6 of 8 hierarchy slots land, chance 4.6e-9 (FS 2026-12-04); hash-identical to Use_Time: the code (the base calls the set-up slot +0x10, MFDInterface's is a set-up body) chooses
+	virtual void Update_Render();							// +0x60 0x54CAE0 (every frame)  // NAME 5 thunk confirmed; was Unknown_60: 19 of 25 hierarchy slots land, chance 3.7e-20 (FS 2026-12-04); hash-identical to Kill_Clear_Gadget: the code (a per-frame update) chooses
 	virtual bool Process_Input(int key);					// +0x68 0x54CBC0 (the events: the gadgets' ids)  // NAME 1 [key]: InterfaceMemberClass's  // NAME 2 d24: override of the NAME 5 virtual
 	void Set_Unknown30C(float u, float v) { Unknown30C.X = u; Unknown30C.Y = v; }	// NAME 1: neutral (D10): inline (0x54F390 computes v first)  // NAME 1 [u, v]: neutral
 	void Update_Head_Pull(int arg);						// 0x54F390 (0x54CAE0 in mode 1: 1; the head pull dragged: its point +0x30C)  // NAME 3 agree qwen+sonnet [arg 1 neutral]; was Unknown_54F390: neutral

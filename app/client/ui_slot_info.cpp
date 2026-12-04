@@ -137,12 +137,12 @@ bool SlotInfoInterface::Show_Slot_Info(UIViewClass *view, int slot, bool a, bool
 {
 	if (Active) {
 		if (UnknownAC == slot) {
-			Unknown_7C(NULL, false);
+			Change_View(NULL, false);
 			return(false);
 		}
 		a = true;
 	}
-	Unknown_7C(NULL, false);
+	Change_View(NULL, false);
 	UnknownAC = slot;
 	if (slot == -1) return(false);
 	if (!Unknown_94()) return(false);
@@ -170,7 +170,7 @@ bool SlotInfoInterface::Show_Slot_Info(UIViewClass *view, int slot, bool a, bool
 		Get_Center(position);
 	}
 	Set_Position(position);
-	Unknown_7C(view, a);
+	Change_View(view, a);
 	return(true);
 }
 

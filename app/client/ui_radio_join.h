@@ -16,10 +16,10 @@ class UIRadioJoinClass : public ChatPanelUIBase	// NAME 3 agree qwen+sonnet: neu
 public:
 	UIRadioJoinClass(SpaceClientClass *client, int state);		// 0x5EAB40 (deleting 0x5EAB90)  // NAME 3 agree qwen+sonnet [client 1 neutral, state 1 neutral]: what the members hold
 	virtual ~UIRadioJoinClass();						// 0x5EABC0
-	virtual void Unknown_54();							// +0x54 0x5EAC50 ('cht03': the buttons 'EXIT', 'TEXT_FIELD', 'BUTTON01', 'BUTTON03', the text box 'TEXTFIELD_Cht03')
+	virtual void One_Time();							// +0x54 0x5EAC50 ('cht03': the buttons 'EXIT', 'TEXT_FIELD', 'BUTTON01', 'BUTTON03', the text box 'TEXTFIELD_Cht03')  // NAME 5 thunk confirmed; was Unknown_54: 6 of 8 hierarchy slots land, chance 4.6e-9 (FS 2026-12-04); hash-identical to Use_Time: the code (the base calls the set-up slot +0x10, MFDInterface's is a set-up body) chooses
 	virtual void Activate();							// +0x58 0x5EADD0  // NAME 2 d24: override of the NAME 5 virtual
 	virtual void Deactivate();							// +0x5C 0x5EAEA0	// NAME 5 thunk confirmed; was Unknown_5C: override of the slot the rows name (0x40182F, 0x403D5A, 0x40508D)
-	virtual void Unknown_60();							// +0x60 0x5EAEC0 (every frame: the text box; enter joins)
+	virtual void Update_Render();							// +0x60 0x5EAEC0 (every frame: the text box; enter joins)  // NAME 5 thunk confirmed; was Unknown_60: 19 of 25 hierarchy slots land, chance 3.7e-20 (FS 2026-12-04); hash-identical to Kill_Clear_Gadget: the code (a per-frame update) chooses
 	virtual bool Process_Input(int button_id);					// +0x68 0x5EAF30 (1 exit; 2 the text box; 3 cancel; 4 join)  // NAME 2 d24 [button_id 3 agree]: InterfaceMemberClass's / override of the NAME 5 virtual
 	void Set_Font_Text(RefCountPtr<FontSys> font, const char *text);	// 0x5EB0B0  // NAME 3 agree qwen+sonnet [font 3 agree, text 1 neutral]; was Unknown_5EB0B0: neutral
 	void Unknown_5EB140();								// 0x5EB140 (the title and the message per state)

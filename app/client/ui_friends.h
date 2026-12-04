@@ -34,7 +34,7 @@ class FriendsInterface : public ChatPanelUIBase  // NAME 5 thunk confirmed; was 
 public:
 	FriendsInterface(SpaceClientClass *client);					// 0x58F210  // NAME 3 agree qwen+sonnet [client 1 neutral]: ChatPanelUIBase's
 	virtual ~FriendsInterface();							// 0x58F450 (deleting 0x58F420)  // NAME 5 thunk confirmed
-	virtual void Unknown_54();							// +0x54 0x58F6B0 ('tsi28a', 'fa_tsi28a.ini': the buttons, the rows, the check buttons, the slider, the 'Friend Player' entry)  // NAME 1 neutral
+	virtual void One_Time();							// +0x54 0x58F6B0 ('tsi28a', 'fa_tsi28a.ini': the buttons, the rows, the check buttons, the slider, the 'Friend Player' entry)  // NAME 5 thunk confirmed; was Unknown_54: 6 of 8 hierarchy slots land, chance 4.6e-9 (FS 2026-12-04); hash-identical to Use_Time: the code (the base calls the set-up slot +0x10, MFDInterface's is a set-up body) chooses
 	virtual bool Process_Input(int key);					// +0x68 0x590020 (the buttons 1-5, the sort 6 / 7, 8, the check buttons 10 / 11, the rows 13-19)  // NAME 2 d24 [key 3 agree]: InterfaceMemberClass's / override of the NAME 5 virtual
 	void Unknown_591C30();								// 0x591C30 (key 8)  // NAME 1 neutral
 	void Unknown_5908B0();								// 0x5908B0: PlayersInfo rebuilt from +0xC4, sorted (by name, or by location with 'offline' last)  // NAME 1 neutral
@@ -43,7 +43,7 @@ public:
 	void Set_Buttons_Enabled(bool on);						// 0x591030: the buttons and rows' slot +0x40; [2] / [4] off while nothing is selected  // NAME 3 agree qwen+sonnet [on 1 neutral]; was Unknown_591030: neutral
 	virtual void Activate();							// +0x58 0x58FBA0 (activated: both lists emptied, request 0x18 sent, the buttons on)  // NAME 2 d24: override of the NAME 5 virtual
 	virtual void Deactivate();							// +0x5C 0x58FDD0 (deactivated: the buttons off, both lists emptied)	// NAME 5 thunk confirmed; was Unknown_5C: override of the slot the rows name (0x40182F, 0x403D5A, 0x40508D)
-	virtual void Unknown_60();							// +0x60 0x58FF00 (every frame: the slider, the rows, the symbol chat; [3] with a target, [7] in a group)  // NAME 1 neutral
+	virtual void Update_Render();							// +0x60 0x58FF00 (every frame: the slider, the rows, the symbol chat; [3] with a target, [7] in a group)  // NAME 5 thunk confirmed; was Unknown_60: 19 of 25 hierarchy slots land, chance 3.7e-20 (FS 2026-12-04); hash-identical to Kill_Clear_Gadget: the code (a per-frame update) chooses
 	void Request_Friend_List();								// 0x591350 (slot +0x60 once +0xAE is set, slot +0x58: request 0x18 sent)	// NAME 3 agree qwen+sonnet; was Unknown_591350
 	void Unknown_5913E0(std::vector<std::string> names, std::vector<std::string> locations);	// 0x5913E0 (cpacket.cpp: CLIENT_CHAT_LIST 164 type 0; FAIL_IF 'player_list_size != location_list_size', line 610)  // NAME 1 [names, locations]: the assert's
 	void Add_Friend(std::string name, std::string location);	// 0x5916B0 (cpacket.cpp: CLIENT_CHAT_EVENT 165, event 21 'is now friends with')  // NAME 3 agree qwen+sonnet [name 1 neutral, location 1 neutral]; was Unknown_5916B0: the members they set
@@ -52,7 +52,7 @@ public:
 	void Unknown_592090();								// 0x592090 (no caller: slot +0x60's last part, [3] with a player target, [7] in a group)  // NAME 1 neutral
 	ClientObjectClass *Get_Target_Player();				// 0x592150 (no caller: the main view's target when it is a player, else NULL)	// NAME 3 agree qwen+sonnet; was Unknown_592150
 	void Remove_Selected_Friend();								// 0x5910D0 (FAIL_IF 'Selection < 0 || Selection >= list_size', line 586: request 9 with the selected player's name)	// NAME 3 agree qwen+sonnet; was Unknown_5910D0
-	virtual void Unknown_7C(UIViewClass *view, bool arg);	// +0x7C 0x590430 (the symbol chat moved too; +0xAE set)  // NAME 1 neutral [view 1, arg 1]: InterfaceMemberClass's
+	virtual void Change_View(UIViewClass *view, bool arg);	// +0x7C 0x590430 (the symbol chat moved too; +0xAE set)  // NAME 5 thunk confirmed [view 1, arg 1]; was Unknown_7C: 8 of 9 hierarchy slots land, chance 3.6e-15 (FS 2026-12-04)
 	void Set_Slider_Range(int count);						// 0x590480 (the slider over count rows, 7 shown; 0x5908B0 expands it)  // NAME 3 agree qwen+sonnet [count 1 neutral]; was Unknown_590480: neutral
 	void Unknown_590500();								// 0x590500 (Top from the slider's value; the rows refreshed when it moved)  // NAME 1 neutral
 	void Refresh_Rows();								// 0x590550 (0x5908B0: the rows from the slider's position)	// NAME 3 agree qwen+sonnet; was Unknown_590550

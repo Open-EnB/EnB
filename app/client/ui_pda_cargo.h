@@ -24,12 +24,12 @@ public:
 	enum { NUM_BUTTONS = 5 };							// NAME 3 agree qwen+sonnet: the set-up's loop over 0xB83820 (gadgets 13..17)
 	PDACargoInterface(SpaceClientClass *client, PDAInterface *pda);	// 0x5CF9B0 (the kind 10; deleting 0x5CFCB0)  // NAME 5 thunk C [client 1, pda 1]: what the PDA passes
 	virtual ~PDACargoInterface();							// 0x5CFCE0	// NAME 5 thunk C
-	virtual void Unknown_54();							// +0x54 0x5CFE40 (FAIL_IFs '!InterfaceMesh' l.118, '!first_bttn' l.129; G_ASSERT 'font' l.167)
+	virtual void One_Time();							// +0x54 0x5CFE40 (FAIL_IFs '!InterfaceMesh' l.118, '!first_bttn' l.129; G_ASSERT 'font' l.167)  // NAME 5 thunk confirmed; was Unknown_54: 6 of 8 hierarchy slots land, chance 4.6e-9 (FS 2026-12-04); hash-identical to Use_Time: the code (the base calls the set-up slot +0x10, MFDInterface's is a set-up body) chooses
 	virtual void Activate();							// +0x58 0x5D03E0 (FAIL_IFs '!InterfaceMesh' l.184, '!Get_Client()' l.185, '!sc' l.187)  // NAME 2 d24: override of the NAME 5 virtual
 	virtual void Deactivate();							// +0x5C 0x5D05E0 (the options saved, the combo's, the base's)	// NAME 5 thunk confirmed; was Unknown_5C: override of the slot the rows name (0x40182F, 0x403D5A, 0x40508D)
-	virtual void Unknown_60();							// +0x60 0x5D09B0 (every frame: the credits when changed, the combo's, the base's)
+	virtual void Update_Render();							// +0x60 0x5D09B0 (every frame: the credits when changed, the combo's, the base's)  // NAME 5 thunk confirmed; was Unknown_60: 19 of 25 hierarchy slots land, chance 3.7e-20 (FS 2026-12-04); hash-identical to Kill_Clear_Gadget: the code (a per-frame update) chooses
 	virtual bool Process_Input(int key);					// +0x68 0x5D0620 (the buttons 13..17, the filter 20 / 21)  // NAME 2 d24 [key 3 agree]: InterfaceMemberClass's / override of the NAME 5 virtual
-	virtual void Unknown_7C(UIViewClass *view, bool arg);	// +0x7C 0x5D09E0 (the base's and the combo's onto a new view)  // NAME 1 [view, arg]: InterfaceMemberClass's
+	virtual void Change_View(UIViewClass *view, bool arg);	// +0x7C 0x5D09E0 (the base's and the combo's onto a new view)  // NAME 5 thunk confirmed [view 1, arg 1]; was Unknown_7C: 8 of 9 hierarchy slots land, chance 3.6e-15 (FS 2026-12-04)
 	void Unknown_5D0A20(bool on);						// 0x5D0A20 (0x695DC0: the base's +0xB8 bit 0)  // NAME 1 [on]: neutral
 	void Update_Credits(bool all);						// 0x5D0A50 (the 'Credits' text; all: whatever changed)  // NAME 3 agree qwen+sonnet [all 3 agree]; was Unknown_5D0A50: as ui_attrb.cpp's 0x547C20
 	// (Get_Client: InterfaceMemberClass's inline; the FAIL_IF '!Get_Client()')

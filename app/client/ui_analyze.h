@@ -28,12 +28,12 @@ class UIAnalyzeClass : public MeshInterfaceClass	// NAME 3 agree qwen+sonnet: (2
 public:
 	UIAnalyzeClass(StarbaseViewClass *view, const LayerClass &layer);	// 0x5435D0 (0x11C bytes: sbaseview.cpp's 0x69F8F0 case 6)  // NAME 3 agree qwen+sonnet [view 1 neutral, layer 1 neutral]: as ui_manu.cpp's
 	virtual ~UIAnalyzeClass();							// 0x5437C0 (G_ASSERT 'State == UI_CLOSED', l.116; deleting 0x543790)
-	virtual void Unknown_54();							// 0x5439F0 (the buttons, the three sub-windows, the icons)
+	virtual void One_Time();							// 0x5439F0 (the buttons, the three sub-windows, the icons)  // NAME 5 thunk confirmed; was Unknown_54: 6 of 8 hierarchy slots land, chance 4.6e-9 (FS 2026-12-04); hash-identical to Use_Time: the code (the base calls the set-up slot +0x10, MFDInterface's is a set-up body) chooses
 	virtual void Activate();							// 0x544090  // NAME 2 d24: override of the NAME 5 virtual
 	virtual void Deactivate();							// 0x544270	// NAME 5 thunk confirmed; was Unknown_5C: override of the slot the rows name (0x40182F, 0x403D5A, 0x40508D)
-	virtual void Unknown_60();							// 0x5443F0 (the result shown when the attempt ends)
+	virtual void Update_Render();							// 0x5443F0 (the result shown when the attempt ends)  // NAME 5 thunk confirmed; was Unknown_60: 19 of 25 hierarchy slots land, chance 3.7e-20 (FS 2026-12-04); hash-identical to Kill_Clear_Gadget: the code (a per-frame update) chooses
 	virtual bool Process_Input(int key);					// 0x544BB0  // NAME 2 d24 [key 3 agree]: InterfaceMemberClass's / override of the NAME 5 virtual
-	virtual void Unknown_7C(UIViewClass *view, bool arg);	// 0x544020 (InterfaceMemberClass's, then the three sub-windows')  // NAME 1 neutral [view 1, arg 1]: InterfaceMemberClass's
+	virtual void Change_View(UIViewClass *view, bool arg);	// 0x544020 (InterfaceMemberClass's, then the three sub-windows')  // NAME 5 thunk confirmed [view 1, arg 1]; was Unknown_7C: 8 of 9 hierarchy slots land, chance 3.6e-15 (FS 2026-12-04)
 	void Unknown_544D80();								// 0x544D80: the cost and probability texts
 	void Update_Changed_Texts();								// 0x545190: the cost and probability texts as they change, the 'Validity' message	// NAME 3 agree qwen+sonnet; was Unknown_545190
 	void Unknown_545610();								// 0x545610 ('Validity', 'Mode')

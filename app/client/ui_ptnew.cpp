@@ -108,7 +108,7 @@ UIPTNewClass::~UIPTNewClass()
 }
 
 // 0x5DFDC0
-void UIPTNewClass::Unknown_54()
+void UIPTNewClass::One_Time()
 {
 	Initialize();
 }
@@ -188,7 +188,7 @@ void UIPTNewClass::Deactivate()
 }
 
 // 0x5E0260
-void UIPTNewClass::Unknown_60()
+void UIPTNewClass::Update_Render()
 {
 }
 

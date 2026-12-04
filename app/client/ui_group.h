@@ -86,12 +86,12 @@ class GroupInterface : public MeshInterfaceClass  // NAME 5: thunk order A, bina
 public:
 	GroupInterface(SpaceClientClass *client);						// 0x593BD0 (0xF4 bytes; the main view's 0x50C690)  // NAME 3 agree qwen+sonnet [client]: what 0x50C690 passes
 	virtual ~GroupInterface();							// 0x593D70 (slot 0x593D40)
-	virtual void Unknown_54();							// 0x594040 (0x50C690 calls it after construction)
-	virtual void Unknown_60();							// 0x5944D0
+	virtual void One_Time();							// 0x594040 (0x50C690 calls it after construction)  // NAME 5 thunk confirmed; was Unknown_54: 6 of 8 hierarchy slots land, chance 4.6e-9 (FS 2026-12-04); hash-identical to Use_Time: the code (the base calls the set-up slot +0x10, MFDInterface's is a set-up body) chooses
+	virtual void Update_Render();							// 0x5944D0  // NAME 5 thunk confirmed; was Unknown_60: 19 of 25 hierarchy slots land, chance 3.7e-20 (FS 2026-12-04); hash-identical to Kill_Clear_Gadget: the code (a per-frame update) chooses
 	virtual bool Process_Input(int key);					// 0x5946D0  // NAME 2 d24: override of the NAME 5 virtual
 	virtual void Add_Keys(ControlKeysManager *manager);	// 0x5985A0 (FAIL_IF '!manager')  // NAME 3 agree qwen+sonnet [manager 2 builder]; was Unknown_70: the FAIL_IF's
 	virtual void Remove_Control_Keys(ControlKeysManager *manager);	// 0x598720 (FAIL_IF '!manager')	// NAME 5 thunk confirmed [manager 2]; was Set_Control_Keys: override of the NAME 5 virtual
-	virtual void Unknown_7C(UIViewClass *view, bool arg);	// 0x595480 (0x50C690: the view, 0)  // NAME 3 agree qwen+sonnet [arg, view 1 neutral]: what 0x50C690 passes
+	virtual void Change_View(UIViewClass *view, bool arg);	// 0x595480 (0x50C690: the view, 0)  // NAME 5 thunk confirmed [view 1, arg 2]; was Unknown_7C: 8 of 9 hierarchy slots land, chance 3.6e-15 (FS 2026-12-04)
 	void Unknown_5954C0();								// 0x5954C0 (the destructor expands it: the NAMEnn_TSI03A styles hidden)
 	std::vector<GroupMemberInfoClass *>::iterator Get_Member(const std::string &name);	// 0x596090 (the asserts' 'Get_Member(name) != Members.end()')  // NAME 2 builder [name 2]: the asserts'
 	void Unknown_5966A0();								// 0x5966A0: 0x595530 when a member's presence changed, then every member's timers

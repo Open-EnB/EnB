@@ -112,7 +112,7 @@ public:
 
 
 // 0x5E1FA0
-void PlayerTradeInterface::Unknown_54()
+void PlayerTradeInterface::One_Time()
 {
 	for (int id = 1; id < 5; id++) {
 		RefCountPtr<RenderObjClass> robj = Create_NEW(InterfaceMesh->Peek_Object()->Get_Sub_Object_By_Name(Unknown_B850AC[id]));	// NAME 2 builder [robj 2]: the button's sub-object
@@ -133,12 +133,12 @@ void PlayerTradeInterface::Unknown_54()
 	SpaceClientClass *sclient = Client->As_Space_Client();
 	Unknown0AC = Create_Get(new UIInvRobjStripClass(sclient, InterfaceMesh->Peek_Object(), 6, "TRADE00A.C%02d", 15));
 	Unknown0AC->Set_Parent(this);
-	Unknown0AC->Unknown_54();
+	Unknown0AC->One_Time();
 	Unknown0B0 = Create_Get(new UIInvRobjStripClass(sclient, InterfaceMesh->Peek_Object(), 6, "TRADE00A.X%02d", 16));
 	Unknown0B0->Set_Parent(this);
-	Unknown0B0->Unknown_54();
+	Unknown0B0->One_Time();
 	CreditsEntry = Create_Get(new StringEntryInterface(sclient, 0, 9));
-	CreditsEntry->Unknown_54();
+	CreditsEntry->One_Time();
 	CreditsEntry->Unknown_64A270("Enter Amount of Credits");
 	GadgetClass *credits = new UIPTradeCreditsGadgetClass(Create_Peek(InterfaceMesh->Unknown_5E26D0()), CreditsEntry);
 	Unknown64.Unknown_6870E0(credits, 6, View, 1, 0);
@@ -218,14 +218,14 @@ void PlayerTradeInterface::Deactivate()
 }
 
 // 0x5E2BF0
-void PlayerTradeInterface::Unknown_60()
+void PlayerTradeInterface::Update_Render()
 {
 	Unknown_5E3C90();
 	Unknown_5E39F0();
 	Unknown_5E37F0();
 	PlayerPIP->Update_Avatar(0, Client->AvatarID, 0);
 	OtherPIP->Update_Avatar(0, Client->TradePartnerID, 0);
-	MeshInterfaceClass::Unknown_60();
+	MeshInterfaceClass::Update_Render();
 	if (CloseTimer > 0.0f) {
 		CloseTimer -= WW3D::Get_Frame_Time() * 0.001f;
 		if (CloseTimer < 0.0f) {
@@ -269,12 +269,12 @@ bool PlayerTradeInterface::Process_Input(int key)
 }
 
 // 0x5E2F00
-void PlayerTradeInterface::Unknown_7C(UIViewClass *view, bool arg)
+void PlayerTradeInterface::Change_View(UIViewClass *view, bool arg)
 {
-	if (CreditsEntry) CreditsEntry->Unknown_7C(view, false);
-	if (Unknown0AC) Unknown0AC->Unknown_7C(view, arg);
-	if (Unknown0B0) Unknown0B0->Unknown_7C(view, arg);
-	MeshInterfaceClass::Unknown_7C(view, arg);
+	if (CreditsEntry) CreditsEntry->Change_View(view, false);
+	if (Unknown0AC) Unknown0AC->Change_View(view, arg);
+	if (Unknown0B0) Unknown0B0->Change_View(view, arg);
+	MeshInterfaceClass::Change_View(view, arg);
 }
 
 // 0x5E3050

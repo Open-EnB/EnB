@@ -54,27 +54,27 @@ UIPTermClass::~UIPTermClass()
 }
 
 // 0x5DE030
-void UIPTermClass::Unknown_54()
+void UIPTermClass::One_Time()
 {
-	InterfaceMemberClass::Unknown_54();
+	InterfaceMemberClass::One_Time();
 	NewsPage = new UIPTNewClass(View, &Layer);
-	NewsPage->Unknown_54();
+	NewsPage->One_Time();
 	View->Unknown_6B4940(NewsPage);
 	MissionsPage = new UIPTMisClass(View, &Layer);
-	MissionsPage->Unknown_54();
+	MissionsPage->One_Time();
 	View->Unknown_6B4940(MissionsPage);
 	PeoplePage = new UIPTPplClass(View, &Layer);
-	PeoplePage->Unknown_54();
+	PeoplePage->One_Time();
 	View->Unknown_6B4940(PeoplePage);
 }
 
 // 0x5DE1C0
-void UIPTermClass::Unknown_7C(UIViewClass *view, bool arg)
+void UIPTermClass::Change_View(UIViewClass *view, bool arg)
 {
-	InterfaceMemberClass::Unknown_7C(view, arg);
-	NewsPage->Unknown_7C(view, false);
-	MissionsPage->Unknown_7C(view, false);
-	PeoplePage->Unknown_7C(view, false);
+	InterfaceMemberClass::Change_View(view, arg);
+	NewsPage->Change_View(view, false);
+	MissionsPage->Change_View(view, false);
+	PeoplePage->Change_View(view, false);
 }
 
 // 0x5DE230
@@ -111,7 +111,7 @@ void UIPTermClass::Deactivate()
 }
 
 // 0x5DE410
-void UIPTermClass::Unknown_60()
+void UIPTermClass::Update_Render()
 {
 	OpenAnimation->Update();
 	if (CurrentPage == 0) {
@@ -120,7 +120,7 @@ void UIPTermClass::Unknown_60()
 		InterfaceMemberClass::Deactivate();
 		MeshInterfaceClass::Activate();
 	}
-	MeshInterfaceClass::Unknown_60();
+	MeshInterfaceClass::Update_Render();
 }
 
 // 0x5DE480

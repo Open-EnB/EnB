@@ -3372,8 +3372,8 @@ bool GMViewMissionLogPacketClass::Process_Packet(void *instance)
 	SpaceClientClass *sclient = (SpaceClientClass *)instance;
 	FAIL_IF(sclient == 0) return(true);
 	Unknown6B2460Class *ui = new Unknown6B2460Class(sclient);
-	ui->Unknown_54();
-	if (sclient->Is_In_Space()) ui->Unknown_7C(sclient->StarbaseView, 1); else ui->Unknown_7C(sclient->MainView, 1);
+	ui->One_Time();
+	if (sclient->Is_In_Space()) ui->Change_View(sclient->StarbaseView, 1); else ui->Change_View(sclient->MainView, 1);
 	ui->Set_Mission_List(Unknown0C, &Strings);
 	return(true);
 }
@@ -3392,8 +3392,8 @@ bool GMEditPlayerInventoryPacketClass::Process_Packet(void *instance)
 	SpaceClientClass *sclient = (SpaceClientClass *)instance;
 	FAIL_IF(sclient == 0) return(true);
 	GMInventoryWindowClass *ui = new GMInventoryWindowClass(sclient);
-	ui->Unknown_54();
-	if (sclient->Is_In_Space()) ui->Unknown_7C(sclient->StarbaseView, 1); else ui->Unknown_7C(sclient->MainView, 1);
+	ui->One_Time();
+	if (sclient->Is_In_Space()) ui->Change_View(sclient->StarbaseView, 1); else ui->Change_View(sclient->MainView, 1);
 	ui->Set_Inventory(Unknown0C, &Strings);
 	return(true);
 }

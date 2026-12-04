@@ -111,7 +111,7 @@ VerbInterface::VerbInterface(UIViewClass *view, const LayerClass &layer, UIMeshC
 VerbInterface::~VerbInterface() { Set_Client_Object(NULL); }
 
 
-void VerbInterface::Unknown_54() { Initialize(); }
+void VerbInterface::One_Time() { Initialize(); }
 
 
 void VerbInterface::Activate()
@@ -130,7 +130,7 @@ void VerbInterface::Deactivate()
 }
 
 
-void VerbInterface::Unknown_60() {}
+void VerbInterface::Update_Render() {}
 
 
 bool VerbInterface::Process_Input(int event)

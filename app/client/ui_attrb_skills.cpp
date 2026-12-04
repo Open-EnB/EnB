@@ -115,7 +115,7 @@ AttributeSkillsInterface::~AttributeSkillsInterface()
 
 
 // 0x549AA0
-void AttributeSkillsInterface::Unknown_54()
+void AttributeSkillsInterface::One_Time()
 {
 	InterfaceMesh = Create_NEW(WW3DAssetManager::Get_Instance()->Create_Render_Obj("TSI12B"));
 	FAIL_IF(!InterfaceMesh) return;
@@ -126,11 +126,11 @@ void AttributeSkillsInterface::Unknown_54()
 
 	UnknownC0 = Create_NEW(new AttributesInterface(Client->As_Space_Client(), InterfaceMesh));
 	UnknownC0->Set_Parent(this);
-	UnknownC0->Unknown_54();
+	UnknownC0->One_Time();
 
 	UnknownFC = Create_NEW(new SkillPanelClass(Client->As_Space_Client()));
 	UnknownFC->Set_Parent(this);
-	UnknownFC->Unknown_54();
+	UnknownFC->One_Time();
 
 	UnknownD4 = new GadgetSlider(false);
 	UnknownD4->Attach(Create_Peek(InterfaceMesh.Peek()), false, 1);
@@ -159,7 +159,7 @@ void AttributeSkillsInterface::Unknown_54()
 
 	RefCountPtr<RenderObjClass> frame = Create_Get(InterfaceMesh->Get_Sub_Object_By_Name("new_frame"));
 	Unknown_62F4D0(frame, 0x138C);
-	SkillsInterface::Unknown_54();
+	SkillsInterface::One_Time();
 }
 
 
@@ -606,9 +606,9 @@ void AttributeSkillsInterface::Deactivate()
 }
 
 // 0x54A400
-void AttributeSkillsInterface::Unknown_60()
+void AttributeSkillsInterface::Update_Render()
 {
-	SkillsInterface::Unknown_60();
+	SkillsInterface::Update_Render();
 	Unknown_54B140();
 	Unknown_54ABE0();	// inlined: the same body as 0x54ABE0
 
@@ -620,7 +620,7 @@ void AttributeSkillsInterface::Unknown_60()
 }
 
 // 0x54A5B0
-void AttributeSkillsInterface::Unknown_7C(UIViewClass *view, bool arg)
+void AttributeSkillsInterface::Change_View(UIViewClass *view, bool arg)
 {
 	if (view) {
 		Layer.Set_Scene((SceneClass *)view->Unknown_50());
@@ -629,9 +629,9 @@ void AttributeSkillsInterface::Unknown_7C(UIViewClass *view, bool arg)
 		Layer.Set_Scene(NULL);
 		Layer.Set_Camera(NULL);
 	}
-	UnknownFC->Unknown_7C(view, false);
-	UnknownC0->Unknown_7C(view, false);
-	SkillsInterface::Unknown_7C(view, arg);
+	UnknownFC->Change_View(view, false);
+	UnknownC0->Change_View(view, false);
+	SkillsInterface::Change_View(view, arg);
 }
 
 // 0x54ABE0

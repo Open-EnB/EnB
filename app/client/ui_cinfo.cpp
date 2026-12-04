@@ -81,31 +81,31 @@ CharacterInfoInterface::~CharacterInfoInterface()
 }
 
 // 0x5738B0
-void CharacterInfoInterface::Unknown_54()
+void CharacterInfoInterface::One_Time()
 {
-	InterfaceMemberClass::Unknown_54();
+	InterfaceMemberClass::One_Time();
 	AttributesTab = Create_NEW(new AttributeSkillsInterface(Client->As_Space_Client()));
 	AttributesTab->Set_Parent(this);
-	AttributesTab->Unknown_54();
+	AttributesTab->One_Time();
 	MissionTab = Create_NEW(new MissionInterface(Client->As_Space_Client()));
 	MissionTab->Set_Parent(this);
-	MissionTab->Unknown_54();
+	MissionTab->One_Time();
 	FactionTab = Create_NEW(new FactionInterface(Client->As_Space_Client()));
 	FactionTab->Set_Parent(this);
-	FactionTab->Unknown_54();
+	FactionTab->One_Time();
 	UnknownC0 = Create_NEW(new BioInterface(Client->As_Space_Client()));
 	UnknownC0->Set_Parent(this);
-	UnknownC0->Unknown_54();
+	UnknownC0->One_Time();
 }
 
 // 0x573C70
-void CharacterInfoInterface::Unknown_7C(UIViewClass *view, bool arg)
+void CharacterInfoInterface::Change_View(UIViewClass *view, bool arg)
 {
-	MeshInterfaceClass::Unknown_7C(view, arg);
-	AttributesTab->Unknown_7C(view, false);
-	MissionTab->Unknown_7C(view, false);
-	FactionTab->Unknown_7C(view, false);
-	UnknownC0->Unknown_7C(view, false);
+	MeshInterfaceClass::Change_View(view, arg);
+	AttributesTab->Change_View(view, false);
+	MissionTab->Change_View(view, false);
+	FactionTab->Change_View(view, false);
+	UnknownC0->Change_View(view, false);
 }
 
 // 0x573CE0
@@ -131,9 +131,9 @@ void CharacterInfoInterface::Deactivate()
 }
 
 // 0x573DA0
-void CharacterInfoInterface::Unknown_60()
+void CharacterInfoInterface::Update_Render()
 {
-	MeshInterfaceClass::Unknown_60();
+	MeshInterfaceClass::Update_Render();
 }
 
 // 0x573DC0

@@ -25,10 +25,10 @@ class PetitionEntryInterface : public ChatPanelUIBase  // NAME 5 thunk confirmed
 public:
 	PetitionEntryInterface(SpaceClientClass *client);				// 0x5D46E0 (deleting 0x5D4770)  // NAME 3 agree qwen+sonnet [client 3 agree]: ChatPanelUIBase's
 	virtual ~PetitionEntryInterface();					// 0x5D47A0  // NAME 5 thunk confirmed
-	virtual void Unknown_54();							// +0x54 0x5D4890 ('hsi02a': the buttons, the slider, the details editor, the subject line)  // NAME 1 neutral
+	virtual void One_Time();							// +0x54 0x5D4890 ('hsi02a': the buttons, the slider, the details editor, the subject line)  // NAME 5 thunk confirmed; was Unknown_54: 6 of 8 hierarchy slots land, chance 4.6e-9 (FS 2026-12-04); hash-identical to Use_Time: the code (the base calls the set-up slot +0x10, MFDInterface's is a set-up body) chooses
 	virtual void Activate();							// +0x58 0x5D4C20 (Pending cleared; the base's)  // NAME 2 d24: override of the NAME 5 virtual
 	virtual void Deactivate();							// +0x5C 0x5D4C40 (InterfaceMemberClass's)	// NAME 5 thunk confirmed; was Unknown_5C: override of the slot the rows name (0x40182F, 0x403D5A, 0x40508D)
-	virtual void Unknown_60();							// +0x60 0x5D4C60 (FAIL_IF '!SubjectEditor'; the editors' frame, the dialog's answer)  // NAME 1 neutral
+	virtual void Update_Render();							// +0x60 0x5D4C60 (FAIL_IF '!SubjectEditor'; the editors' frame, the dialog's answer)  // NAME 5 thunk confirmed; was Unknown_60: 19 of 25 hierarchy slots land, chance 3.7e-20 (FS 2026-12-04); hash-identical to Kill_Clear_Gadget: the code (a per-frame update) chooses
 	virtual void Unknown_64();							// +0x64 0x5D4DC0 (empty)  // NAME 1 neutral
 	virtual bool Process_Input(int key);					// +0x68 0x5D4DE0 (1 exit, 2 back, 3 submit, 4 / 6 the subject's focus, 7 the slider)  // NAME 1 [key]: InterfaceMemberClass's  // NAME 2 d24: override of the NAME 5 virtual
 	virtual void Unknown_94();							// +0x94 0x5D4F60 (exit: asks first when text was typed)  // NAME 1 neutral

@@ -105,7 +105,7 @@ void StringListInterfaceClass::Clear()
 }
 
 
-void StringListInterfaceClass::Unknown_54()
+void StringListInterfaceClass::One_Time()
 {
 }
 
@@ -154,7 +154,7 @@ void StringListInterfaceClass::Deactivate()
 }
 
 
-void StringListInterfaceClass::Unknown_60()
+void StringListInterfaceClass::Update_Render()
 {
 	Refresh();
 }

@@ -38,7 +38,7 @@ RadioEntryInterface::~RadioEntryInterface()
 }
 
 // 0x5E63C0
-void RadioEntryInterface::Unknown_54()
+void RadioEntryInterface::One_Time()
 {
 	if (Load_Interface_Mesh("cht04", "cht04.ini")) {
 		for (int i = 0; i < 5; i++) {
@@ -89,7 +89,7 @@ void RadioEntryInterface::Deactivate()
 }
 
 // 0x5E6700
-void RadioEntryInterface::Unknown_60()
+void RadioEntryInterface::Update_Render()
 {
 	if (PasswordGadget) {
 		PasswordGadget->Update();

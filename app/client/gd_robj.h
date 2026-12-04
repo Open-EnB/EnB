@@ -39,8 +39,8 @@ public:
 	virtual void Unknown_54(GadgetListManagerClass *manager, InterfaceMemberClass *iface);	// +0x54 0x66C660 (slot +0x74, then the base's)  // NAME 1 neutral [manager 1, iface 1]
 	virtual void Unknown_58(GadgetListManagerClass *manager);			// +0x58 0x66C690 (slot +0x78, then the base's)
 	virtual void Get_Bounding_Box(AABoxClass &box) const;							// +0x64 0x66C7D0 (G_ASSERT 'RObj' l.250: the model's bounding box)  // NAME 5: thunk order probable, binary.md 5.11
-	virtual void Unknown_74();											// +0x74 0x66C5F0 (the model into the layer's scene)
-	virtual void Unknown_78();											// +0x78 0x66C630 (the flash stopped, the model out of its scene)
+	virtual void Add_Layer();											// +0x74 0x66C5F0 (the model into the layer's scene)  // NAME 5 thunk probable; was Unknown_74: 4 of 4 hierarchy slots land, chance 5.4e-5 (FS 2026-12-04)
+	virtual void Remove_Layer();											// +0x78 0x66C630 (the flash stopped, the model out of its scene)  // NAME 5 thunk probable; was Unknown_78: 3 of 3 hierarchy slots land, ~4e-9 as Add_Layer's pair (FS 2026-12-04)
 	virtual void Unknown_7C(int arg) {}									// +0x7C 0x51AD40 (ui_scut.cpp's 0x611BD0 passes the shortcut bar the gadget goes onto)  // NAME 1 [arg]: neutral
 	virtual void Unknown_80(int arg) {}									// +0x80 0x51AD60 (0x611BD0: the bar it comes off)  // NAME 1 [arg]: neutral
 	virtual void Unknown_84(GadgetClass *scut_gadg) {}						// +0x84 0x51AD80 (the shortcut bar's proxy button showing the gadget passes itself, every frame: 0x66CB50)  // NAME 1 neutral [scut_gadg 5 assert]: 0x671150's FAIL_IF '!scut_gadg' (was int arg)

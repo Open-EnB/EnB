@@ -27,10 +27,10 @@ public:
 
 	InventoryInterface(SpaceClientClass *client, int kind);				// 0x59F3D0 (the kind into +0xBC: the trade window passes 7)  // NAME 5 thunk confirmed [client 2, kind 2]
 	virtual ~InventoryInterface();								// 0x59F940 (deleting 0x59F440)  // NAME 5 thunk confirmed
-	virtual void Unknown_54();							// 0x59F470 (InvType and the flags by the kind; G_ASSERT 'InvType != INV_NONE' l.306)  // NAME 1 neutral
+	virtual void One_Time();							// 0x59F470 (InvType and the flags by the kind; G_ASSERT 'InvType != INV_NONE' l.306)  // NAME 5 thunk confirmed; was Unknown_54: 6 of 8 hierarchy slots land, chance 4.6e-9 (FS 2026-12-04); hash-identical to Use_Time: the code (the base calls the set-up slot +0x10, MFDInterface's is a set-up body) chooses
 	virtual void Deactivate();							// 0x59FD70 (the transaction cancelled, then the base's)	// NAME 5 thunk confirmed; was Unknown_5C: override of the slot the rows name (0x40182F, 0x403D5A, 0x40508D)
-	virtual void Unknown_60();							// 0x59FDA0 (the transaction's steps)  // NAME 1 neutral
-	virtual void Unknown_7C(UIViewClass *view, bool arg);	// 0x59FD00 (FAIL_IF '!InvTransaction' l.383)  // NAME 1 neutral [view 1, arg 1]: InterfaceMemberClass's
+	virtual void Update_Render();							// 0x59FDA0 (the transaction's steps)  // NAME 5 thunk confirmed; was Unknown_60: 19 of 25 hierarchy slots land, chance 3.7e-20 (FS 2026-12-04); hash-identical to Kill_Clear_Gadget: the code (a per-frame update) chooses
+	virtual void Change_View(UIViewClass *view, bool arg);	// 0x59FD00 (FAIL_IF '!InvTransaction' l.383)  // NAME 5 thunk confirmed [view 1, arg 1]; was Unknown_7C: 8 of 9 hierarchy slots land, chance 3.6e-15 (FS 2026-12-04)
 	virtual SlotDataClass *Unknown_88();				// 0x59FA00 (a new InvDataClass of InvType)  // NAME 1 neutral
 	virtual InterfaceMemberClass *Unknown_90() { return(this); }	// +0x90 0x5851A0 (inline)  // NAME 1 neutral
 	virtual bool Unknown_98(SlotDataGadget *slot_gadget, KernelEventClass *event, unsigned int mask);	// 0x59FE30 (FAIL_IF '!gadget->As_SlotDataShortcutGadget()' l.486)  // NAME 1 [slot_gadget, event, mask]: gd_slot_data.h's
@@ -66,7 +66,7 @@ public:
 
 
 	UIInvStripClass(SpaceClientClass *client, int kind) : InventoryInterface(client, kind) {}	// (inline: 0x59EA30, 0x59EDC0)  // NAME 1 neutral [client 1, kind 2]: neutral
-	virtual void Unknown_54();							// 0x59F2C0 (InventoryInterface's, then a button for each of SlotObjects through slot +0xAC, and SlotObjects emptied)  // NAME 1 neutral
+	virtual void One_Time();							// 0x59F2C0 (InventoryInterface's, then a button for each of SlotObjects through slot +0xAC, and SlotObjects emptied)  // NAME 5 thunk confirmed; was Unknown_54: 6 of 8 hierarchy slots land, chance 4.6e-9 (FS 2026-12-04); hash-identical to Use_Time: the code (the base calls the set-up slot +0x10, MFDInterface's is a set-up body) chooses
 	void Add(RenderObjClass *robj);						// 0x59F060 (FAIL_IF '!robj' l.108; no caller left: inline in the constructors)  // NAME 2: what it does; NAME 2 builder [robj]: the FAIL_IF's
 
 	std::vector<RenderObjClass *> SlotObjects;				// +0xD0 (the slots' sub-objects, a reference each, until the set-up)  // NAME 3 agree qwen+sonnet; was Robjs: the FAIL_IF's 'robj', plural

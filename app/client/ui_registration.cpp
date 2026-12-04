@@ -411,7 +411,7 @@ void RegistrationInterface::Unknown_5F1660()
 }
 
 // @0x5F1730 (the uncalled 0x5F1940 and 0x5FB030 inlined as the client's layers)
-void RegistrationInterface::Unknown_60()
+void RegistrationInterface::Update_Render()
 {
 	Unknown_5F2280();
 	for (std::map<int, RegistrationTextStruct>::iterator text = UnknownF8.begin(); text != UnknownF8.end(); text++) {
@@ -419,7 +419,7 @@ void RegistrationInterface::Unknown_60()
 	}
 	std::map<int, RegistrationComboStruct>::iterator combo = Unknown108.begin();
 	while (combo != Unknown108.end()) {
-		(*combo).second.Combo->Unknown_60();
+		(*combo).second.Combo->Update_Render();
 		combo++;
 	}
 	Unknown_5F1940();
@@ -956,7 +956,7 @@ void RegistrationInterface::Unknown_5F3110()
 	}
 	for (std::map<int, RegistrationComboStruct>::iterator combo = Unknown108.begin(); combo != Unknown108.end(); combo = Unknown108.begin()) {
 		UIComboBoxClass *box = (*combo).second.Combo;
-		box->Unknown_7C(NULL, false);
+		box->Change_View(NULL, false);
 		if (box) {
 			box->Release_Ref();
 		}

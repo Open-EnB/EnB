@@ -14,8 +14,8 @@ class UIPetitionPlayerNameClass : public ChatPanelUIBase	// NAME 1: neutral, aft
 public:
 	UIPetitionPlayerNameClass(SpaceClientClass *client);			// 0x5D6AA0 (deleting 0x5D6AF0; inlined in 0x5D61E0)  // NAME 1 [client]: ChatPanelUIBase's
 	virtual ~UIPetitionPlayerNameClass();				// 0x5D6B20
-	virtual void Unknown_54();							// +0x54 0x5D6BC0 ('hsi03a': 'exit_Import', 'Entry_Field01', the name box)
-	virtual void Unknown_60();							// +0x60 0x5D6DC0 (FAIL_IF '!NameEditor': the name box's text through 0x4BE9D0 while it has the focus)
+	virtual void One_Time();							// +0x54 0x5D6BC0 ('hsi03a': 'exit_Import', 'Entry_Field01', the name box)  // NAME 5 thunk confirmed; was Unknown_54: 6 of 8 hierarchy slots land, chance 4.6e-9 (FS 2026-12-04); hash-identical to Use_Time: the code (the base calls the set-up slot +0x10, MFDInterface's is a set-up body) chooses
+	virtual void Update_Render();							// +0x60 0x5D6DC0 (FAIL_IF '!NameEditor': the name box's text through 0x4BE9D0 while it has the focus)  // NAME 5 thunk confirmed; was Unknown_60: 19 of 25 hierarchy slots land, chance 3.7e-20 (FS 2026-12-04); hash-identical to Kill_Clear_Gadget: the code (a per-frame update) chooses
 	virtual bool Process_Input(int key);					// +0x68 0x5D6EE0 (FAIL_IF '!NameEditor', '!sclient': 1 the target's name imported, 2 the focus)  // NAME 1 [key]: InterfaceMemberClass's  // NAME 2 d24: override of the NAME 5 virtual
 
 	bool Get_Names(std::string &names);					// 0x5D7150 (the names typed, when more than 2 printable characters; inlined at 0x5D6550 / 0x5D6890)  // NAME 3 agree qwen+sonnet [names, Get_Names 1 neutral]: what it does
@@ -30,12 +30,12 @@ class PetitionPlayerEntryInterface : public PetitionEntryInterface  // NAME 5 th
 public:
 	PetitionPlayerEntryInterface(SpaceClientClass *client, int unknown0B8);	// 0x5D6080 (deleting 0x5D60D0)  // NAME 5 thunk confirmed [client 2, unknown0B8 2]
 	virtual ~PetitionPlayerEntryInterface();				// 0x5D6100  // NAME 5 thunk confirmed
-	virtual void Unknown_54();							// +0x54 0x5D61E0 (the entry window's, then the name box over it)  // NAME 1 neutral
+	virtual void One_Time();							// +0x54 0x5D61E0 (the entry window's, then the name box over it)  // NAME 5 thunk confirmed; was Unknown_54: 6 of 8 hierarchy slots land, chance 4.6e-9 (FS 2026-12-04); hash-identical to Use_Time: the code (the base calls the set-up slot +0x10, MFDInterface's is a set-up body) chooses
 	virtual void Activate();							// +0x58 0x5D6440 (with the name box)  // NAME 2 d24: override of the NAME 5 virtual
 	virtual void Deactivate();							// +0x5C 0x5D6480 (with the name box)	// NAME 5 thunk confirmed; was Unknown_5C: override of the slot the rows name (0x40182F, 0x403D5A, 0x40508D)
-	virtual void Unknown_60();							// +0x60 0x5D64C0 (the dialog's answer: G_ASSERT 'choice == USER_SELECT_OK')  // NAME 1 neutral
+	virtual void Update_Render();							// +0x60 0x5D64C0 (the dialog's answer: G_ASSERT 'choice == USER_SELECT_OK')  // NAME 5 thunk confirmed; was Unknown_60: 19 of 25 hierarchy slots land, chance 3.7e-20 (FS 2026-12-04); hash-identical to Kill_Clear_Gadget: the code (a per-frame update) chooses
 	virtual void Unknown_64();							// +0x64 0x5D6530 (the entry window's)  // NAME 1 neutral
-	virtual void Unknown_7C(UIViewClass *view, bool arg);	// +0x7C 0x5D6400 (the name box off the view first)  // NAME 1 [view, arg]: intrface.h's
+	virtual void Change_View(UIViewClass *view, bool arg);	// +0x7C 0x5D6400 (the name box off the view first)  // NAME 5 thunk confirmed [view 1, arg 1]; was Unknown_7C: 8 of 9 hierarchy slots land, chance 3.6e-15 (FS 2026-12-04)
 	virtual void Unknown_88(const RefCountPtr<RenderObjClass> &robj, const char *bone_name);	// +0x88 0x5D6370 (the name box first)  // NAME 1 neutral [robj 1, bone_name 1]
 	virtual void Unknown_8C(const RefCountPtr<RenderObjClass> &robj);	// +0x8C 0x5D63C0 (the name box first)  // NAME 1 neutral [robj 1]
 	virtual bool Unknown_A0();							// +0xA0 0x5D6550 (FAIL_IF '!Get_Client()': the petition sent with the names)  // NAME 1 neutral

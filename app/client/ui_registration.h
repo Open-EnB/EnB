@@ -80,7 +80,7 @@ class RegistrationInterface : public InterfaceMemberClass, public RegistrationCa
 public:
 	RegistrationInterface(UIViewClass *view, LayerClass *layer, int mode);	// 0x5EF0B0 (charview.cpp's modes 9-12 pass 3, 20, 3, 0)  // NAME 1 [mode]: neutral
 	virtual ~RegistrationInterface();	// 0x5F0F10 (deleting 0x5F06C0)
-	virtual void Unknown_60();			// 0x5F1730
+	virtual void Update_Render();			// 0x5F1730  // NAME 5 thunk confirmed; was Unknown_60: 19 of 25 hierarchy slots land, chance 3.7e-20 (FS 2026-12-04); hash-identical to Kill_Clear_Gadget: the code (a per-frame update) chooses
 	virtual bool Process_Input(int key);	// 0x5F1A10  // NAME 2 d24: override of the NAME 5 virtual
 	virtual void On_Complete();	// 0x600000 (RegistrationCallbackClass's slot +0x04: the server's reply, by StatusIndex)	// NAME 3 agree qwen+sonnet; was Unknown_5F00C0
 	virtual void Unknown_5F00E0();	// 0x5FB950 (RegistrationCallbackClass's slot +0x08)

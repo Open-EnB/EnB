@@ -50,7 +50,7 @@ StringEntryInterface::~StringEntryInterface()
 }
 
 // 0x649AA0
-void StringEntryInterface::Unknown_54()
+void StringEntryInterface::One_Time()
 {
 	for (int i = 0; i < 4; i++) {
 		RefCountPtr<RenderObjClass> robj = Create_Get(InterfaceMesh->Peek_Mesh_Object()->Get_Sub_Object_By_Name(Unknown_B8BA54[i]));	// NAME 3 agree qwen+sonnet
@@ -106,7 +106,7 @@ void StringEntryInterface::Deactivate()
 }
 
 // 0x649FE0
-void StringEntryInterface::Unknown_60()
+void StringEntryInterface::Update_Render()
 {
 	if (Entry) {
 		if (ConvertText) {
@@ -118,7 +118,7 @@ void StringEntryInterface::Unknown_60()
 	if (Unknown0CC && !Entry->Active && Result == 0) {
 		Result = 2;
 	}
-	MeshInterfaceClass::Unknown_60();
+	MeshInterfaceClass::Update_Render();
 }
 
 // 0x64A110

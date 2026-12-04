@@ -26,7 +26,7 @@ class ClassSelectInterface : public InterfaceMemberClass	// NAME 5: the client's
 public:
 	ClassSelectInterface(UIViewClass *view, LayerClass *layer);	// 0x574710 (charview.cpp's 0x679160, step 3)  // NAME 1 [view, layer]: neutral
 	virtual ~ClassSelectInterface();				// 0x575220 (0x5751F0 the deleting one)
-	virtual void Unknown_60();						// +0x60 0x5754E0 (every frame)
+	virtual void Update_Render();						// +0x60 0x5754E0 (every frame)  // NAME 5 thunk confirmed; was Unknown_60: 19 of 25 hierarchy slots land, chance 3.7e-20 (FS 2026-12-04); hash-identical to Kill_Clear_Gadget: the code (a per-frame update) chooses
 	virtual bool Process_Input(int key);				// +0x68 0x575660 (the events)  // NAME 2 d24 [key 3 agree]: InterfaceMemberClass's / override of the NAME 5 virtual
 
 	void Unknown_577B80();							// 0x577B80

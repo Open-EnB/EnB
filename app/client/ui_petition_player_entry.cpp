@@ -30,12 +30,12 @@ PetitionPlayerEntryInterface::~PetitionPlayerEntryInterface()
 }
 
 // 0x5D61E0
-void PetitionPlayerEntryInterface::Unknown_54()
+void PetitionPlayerEntryInterface::One_Time()
 {
-	PetitionEntryInterface::Unknown_54();
+	PetitionEntryInterface::One_Time();
 	PlayerName = Create_NEW(new UIPetitionPlayerNameClass(Client->As_Space_Client()));
 	PlayerName->Set_Parent(this);
-	PlayerName->Unknown_54();
+	PlayerName->One_Time();
 	PlayerName->NameEditor->Next = SubjectEditor;
 	if (View) {
 		View->Unknown_6B4940(PlayerName.Peek());
@@ -57,10 +57,10 @@ void PetitionPlayerEntryInterface::Unknown_8C(const RefCountPtr<RenderObjClass> 
 }
 
 // 0x5D6400
-void PetitionPlayerEntryInterface::Unknown_7C(UIViewClass *view, bool arg)  // NAME 1 neutral
+void PetitionPlayerEntryInterface::Change_View(UIViewClass *view, bool arg)  // NAME 1 neutral
 {
-	PlayerName->Unknown_7C(view, 0);
-	InterfaceMemberClass::Unknown_7C(view, arg);
+	PlayerName->Change_View(view, 0);
+	InterfaceMemberClass::Change_View(view, arg);
 }
 
 // 0x5D6440
@@ -173,7 +173,7 @@ void PetitionPlayerEntryInterface::Deactivate()
 
 
 // 0x5D64C0
-void PetitionPlayerEntryInterface::Unknown_60()
+void PetitionPlayerEntryInterface::Update_Render()
 {
 	if (Confirm) {
 		int choice = Confirm->Unknown_5890B0("PETITION_PLAYER_ENTRY_NO_DATA");	// NAME 2 builder: the assert's
@@ -182,7 +182,7 @@ void PetitionPlayerEntryInterface::Unknown_60()
 			Close_Dialog();
 		}
 	}
-	PetitionEntryInterface::Unknown_60();
+	PetitionEntryInterface::Update_Render();
 }
 
 
@@ -274,7 +274,7 @@ UIPetitionPlayerNameClass::~UIPetitionPlayerNameClass()
 
 // (the name box's +0x3B / +0x58 / +0x38 through textgadg.h's setters: +0x58 and +0x38 through one load, as the client)
 // 0x5D6BC0
-void UIPetitionPlayerNameClass::Unknown_54()
+void UIPetitionPlayerNameClass::One_Time()
 {
 	if (Load_Interface_Mesh("hsi03a", "fa_hsi03a.ini")) {
 		GadgetClass *button = Add_Button(1, "exit_Import", NULL);	// NAME 3 agree qwen+sonnet: neutral (D10)
@@ -293,7 +293,7 @@ void UIPetitionPlayerNameClass::Unknown_54()
 }
 
 // 0x5D6DC0
-void UIPetitionPlayerNameClass::Unknown_60()
+void UIPetitionPlayerNameClass::Update_Render()
 {
 	FAIL_IF(!NameEditor) return;
 	if (NameEditor->Active) NameEditor->Set_Text(Unknown_4BE9D0(NameEditor->Get_Text()).c_str(), 0);

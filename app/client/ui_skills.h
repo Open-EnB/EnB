@@ -16,7 +16,7 @@ class SkillsInterface : public SlotDataInterface  // NAME 5 thunk confirmed; was
 public:
 	SkillsInterface(SpaceClientClass *client);						// 0x62D1F0  // NAME 5 thunk confirmed [client 2]
 	virtual ~SkillsInterface();							// 0x62D300 (deleting 0x62D240)  // NAME 5 thunk confirmed
-	virtual void Unknown_54();							// 0x62D330 (the base's, then the shortcut bar)  // NAME 1 neutral
+	virtual void One_Time();							// 0x62D330 (the base's, then the shortcut bar)  // NAME 5 thunk confirmed; was Unknown_54: 6 of 8 hierarchy slots land, chance 4.6e-9 (FS 2026-12-04); hash-identical to Use_Time: the code (the base calls the set-up slot +0x10, MFDInterface's is a set-up body) chooses
 	virtual SlotDataClass *Unknown_88();				// +0x88 0x62D270 (a new SkillDataClass)  // NAME 1 neutral
 	virtual InterfaceMemberClass *Unknown_94() { return(this); }	// +0x94 0x5497A0 (inline: emitted with the attributes tab's table)  // NAME 1 neutral
 	virtual bool Unknown_98(SlotDataGadget *gadget, KernelEventClass *event, unsigned int mask);	// +0x98 0x62D360 ('TextClick03.wav'; FAIL_IFs l.224 / 227 through 0x62D960)  // NAME 3 agree qwen+sonnet [gadget, event 1 neutral, mask 1 neutral]: the base's

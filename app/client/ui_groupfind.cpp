@@ -68,7 +68,7 @@ UIGroupFindClass::~UIGroupFindClass()
 }
 
 // 0x599260
-void UIGroupFindClass::Unknown_54()
+void UIGroupFindClass::One_Time()
 {
 	if (Load_Interface_Mesh("tsi25a", "fa_tsi25a.ini")) {
 		int i;
@@ -149,7 +149,7 @@ void UIGroupFindClass::Deactivate()
 }
 
 // 0x5999F0
-void UIGroupFindClass::Unknown_60()
+void UIGroupFindClass::Update_Render()
 {
 	Unknown_59A1D0();
 	Unknown_599B80();

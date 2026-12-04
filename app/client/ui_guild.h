@@ -25,12 +25,12 @@ class GuildInterface : public ChatPanelUIBase  // NAME 5 thunk confirmed; was UI
 public:
 	GuildInterface(SpaceClientClass *client);						// 0x819420  // NAME 3 agree qwen+sonnet [client 3 agree]: ChatPanelUIBase's
 	virtual ~GuildInterface();							// 0x8196D0 (deleting 0x8196A0)  // NAME 5 thunk confirmed
-	virtual void Unknown_54();							// +0x54 0x8199F0 ('tsi35a', 'fa_tsi35a.ini': the buttons, the rows, the list window and the two entries, the slider)  // NAME 1 neutral
+	virtual void One_Time();							// +0x54 0x8199F0 ('tsi35a', 'fa_tsi35a.ini': the buttons, the rows, the list window and the two entries, the slider)  // NAME 5 thunk confirmed; was Unknown_54: 6 of 8 hierarchy slots land, chance 4.6e-9 (FS 2026-12-04); hash-identical to Use_Time: the code (the base calls the set-up slot +0x10, MFDInterface's is a set-up body) chooses
 	virtual void Activate();							// +0x58 0x819FB0 (activated: the lists emptied; the rank names and the list requested, or 'Create a new Guild')  // NAME 2 d24: override of the NAME 5 virtual
 	virtual void Deactivate();							// +0x5C 0x81A200 (deactivated: the buttons off, the lists emptied)	// NAME 5 thunk confirmed; was Unknown_5C: override of the slot the rows name (0x40182F, 0x403D5A, 0x40508D)
-	virtual void Unknown_60();							// +0x60 0x81A330 (every frame: the slider, the rows, the entries; closed when out of a guild)  // NAME 1 neutral
+	virtual void Update_Render();							// +0x60 0x81A330 (every frame: the slider, the rows, the entries; closed when out of a guild)  // NAME 5 thunk confirmed; was Unknown_60: 19 of 25 hierarchy slots land, chance 3.7e-20 (FS 2026-12-04); hash-identical to Kill_Clear_Gadget: the code (a per-frame update) chooses
 	virtual bool Process_Input(int key);					// +0x68 0x81A420 (the buttons 1-13, the rows 15-21)  // NAME 2 d24 [key 3 agree]: InterfaceMemberClass's / override of the NAME 5 virtual
-	virtual void Unknown_7C(UIViewClass *view, bool arg);	// +0x7C 0x81AA50 (the three entries moved too)  // NAME 1 neutral [view 1, arg 1]: InterfaceMemberClass's
+	virtual void Change_View(UIViewClass *view, bool arg);	// +0x7C 0x81AA50 (the three entries moved too)  // NAME 5 thunk confirmed [view 1, arg 1]; was Unknown_7C: 8 of 9 hierarchy slots land, chance 3.6e-15 (FS 2026-12-04)
 	void Unknown_81AAD0(int count);						// 0x81AAD0 (the slider over count rows, 7 shown)  // NAME 3 agree qwen+sonnet [count]: neutral
 	void Unknown_81AB50();								// 0x81AB50 (Top from the slider's value; the rows refreshed when it moved)  // NAME 1 neutral
 	void Refresh_Rows();								// 0x81ABA0 (the rows from Top)	// NAME 3 agree qwen+sonnet; was Unknown_81ABA0

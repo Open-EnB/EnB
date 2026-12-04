@@ -104,7 +104,7 @@ AvatarDialogInterface::~AvatarDialogInterface()
 
 
 // 0x5524F0
-void AvatarDialogInterface::Unknown_54()
+void AvatarDialogInterface::One_Time()
 {
 	for (int id = 1; id < 10; id++) {
 		RefCountPtr<RenderObjClass> robj = Create_Get(InterfaceMesh->Peek_Object()->Get_Sub_Object_By_Name(Unknown_B7AD28[id]));	// NAME 3 agree qwen+sonnet
@@ -182,13 +182,13 @@ void AvatarDialogInterface::Deactivate()
 }
 
 // 0x552C60
-void AvatarDialogInterface::Unknown_60()
+void AvatarDialogInterface::Update_Render()
 {
 	Pip->Update_Avatar(NULL, 0, AvatarRObj.Peek());
 	if (Unknown0E0 && Pip->Avatar->Unknown220) {
 		Deactivate();
 	}
-	MeshInterfaceClass::Unknown_60();
+	MeshInterfaceClass::Update_Render();
 }
 
 // 0x552CD0

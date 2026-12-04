@@ -447,7 +447,7 @@ ChatPanelInterface::~ChatPanelInterface()
 // The loop runs i = 1..6 over the tables at [i - 1] (the client's three induction variables); the lag light reset through the client's 0x56BA40 (its body, inlined) and one dead Unknown1F4.size() read send string::assign 0x562D8E out of line (device D302)
 // @0x5629E0
 // 0x5629E0
-void ChatPanelInterface::Unknown_54()
+void ChatPanelInterface::One_Time()
 {
 	static const char *buttons[6] = { "RESIZE_MAX00", "RESIZE_MIN00", "GIZMO_EXPAND", "B05", "AVATAR_THEM", "FRAME_DETAIL_MI" };	// 0xB7C284
 	static const char *texts[6] = { NULL, NULL, NULL, "message_TSI05B", NULL, NULL };	// 0xB7C268
@@ -482,7 +482,7 @@ void ChatPanelInterface::Unknown_54()
 	}
 	Show_Message_Button(false, NULL);
 	ReplyList = Create_Get((InterfaceMemberClass *)new ChatReplyInterface(Client->As_Space_Client()));
-	ReplyList->Unknown_54();
+	ReplyList->One_Time();
 	AvatarPip = new AvatarPipClass;
 	Show_Avatar_Name(false);
 	ChatHistory = new ChatHistoryManager(200);
@@ -507,7 +507,7 @@ void ChatPanelInterface::Activate()
 	ChatInt->Activate();
 	ChatPanelUIBase::Activate();
 	UIViewClass *view = View;
-	ReplyList->Unknown_7C(view, 0);
+	ReplyList->Change_View(view, 0);
 }
 
 // 0x563060
@@ -520,7 +520,7 @@ void ChatPanelInterface::Deactivate()
 
 
 // 0x5630B0
-void ChatPanelInterface::Unknown_60()
+void ChatPanelInterface::Update_Render()
 {
 	Unknown_566AF0();
 	Unknown_565F80();
@@ -528,7 +528,7 @@ void ChatPanelInterface::Unknown_60()
 	Unknown_563C50();
 	if (ChatInt->Closed) Unknown_56C0C0();
 	for (int i = 0; i < NUM_COMBO; i++) {
-		Combos[i]->Unknown_60();
+		Combos[i]->Update_Render();
 	}
 	if (!ChatRequestsSent) {
 		Send_Chat_Requests();
@@ -593,8 +593,8 @@ bool ChatPanelInterface::Process_Input(int key)
 			if (!Unknown_7CA2D0()->Get_Unknown34()) {
 				Unknown_5685C0();
 				UnknownF8 = Create_Get((ChatPanelUIBase *)new PopupBrowserInterface(Client->As_Space_Client(), 6, "Online Manual", 0));
-				UnknownF8->Unknown_54();
-				UnknownF8->Unknown_7C(View, 1);
+				UnknownF8->One_Time();
+				UnknownF8->Change_View(View, 1);
 				UnknownEC = UnknownF8.Peek();
 			}
 			return(true);
@@ -614,20 +614,20 @@ bool ChatPanelInterface::Process_Input(int key)
 	return(false);
 }
 // 0x563620
-void ChatPanelInterface::Unknown_7C(UIViewClass *view, bool arg)
+void ChatPanelInterface::Change_View(UIViewClass *view, bool arg)
 {
 	if (View != view) {
 		InterfaceSortScopeClass sort(this);
-		InterfaceMemberClass::Unknown_7C(view, arg);
-		if (UnknownF0) UnknownF0->Unknown_7C(view, 0);
-		if (ChatInt) ChatInt->Unknown_7C(view, 1);
-		if (UnknownF8) UnknownF8->Unknown_7C(view, 0);
-		if (OptionsWindow) OptionsWindow->Unknown_7C(view, 0);
-		if (ReplyList) ReplyList->Unknown_7C(view, 0);
+		InterfaceMemberClass::Change_View(view, arg);
+		if (UnknownF0) UnknownF0->Change_View(view, 0);
+		if (ChatInt) ChatInt->Change_View(view, 1);
+		if (UnknownF8) UnknownF8->Change_View(view, 0);
+		if (OptionsWindow) OptionsWindow->Change_View(view, 0);
+		if (ReplyList) ReplyList->Change_View(view, 0);
 		Unknown_5689D0(4);
 		for (int i = 0; i < NUM_COMBO; i++) {
 			Combos[i]->Close_Drop_Down();
-			Combos[i]->Unknown_7C(view, 1);
+			Combos[i]->Change_View(view, 1);
 		}
 	}
 }
@@ -1100,7 +1100,7 @@ void ChatPanelInterface::Set_Window(int window)
 void ChatPanelInterface::Unknown_565F80()
 {
 	if (OptionsWindow && OptionsWindow->Closed) {
-		OptionsWindow->Unknown_7C(NULL, 0);
+		OptionsWindow->Change_View(NULL, 0);
 		OptionsWindow = NULL;
 	}
 	if (OptionsWindow) return;
@@ -1152,8 +1152,8 @@ void ChatPanelInterface::Unknown_565F80()
 			return;
 	}
 	if (OptionsWindow) {
-		OptionsWindow->Unknown_54();
-		OptionsWindow->Unknown_7C(View, 1);
+		OptionsWindow->One_Time();
+		OptionsWindow->Change_View(View, 1);
 		SpaceClientClass *sclient = Client->As_Space_Client();
 		if (sclient->PDAWindow) sclient->PDAWindow->Unknown_695F40();
 	}
@@ -1200,8 +1200,8 @@ void ChatPanelInterface::Unknown_566AF0()
 			break;
 	}
 	if (UnknownF8) {
-		UnknownF8->Unknown_54();
-		UnknownF8->Unknown_7C(View, 1);
+		UnknownF8->One_Time();
+		UnknownF8->Change_View(View, 1);
 	}
 	UnknownFC = 0;
 }
@@ -1374,7 +1374,7 @@ void ChatPanelInterface::Unknown_5685C0()
 			InterfaceMemberClass::Get_Signal_Map().Remove((OptionFontInterface *)UnknownF8.Peek(), this, &ChatPanelInterface::Unknown_56C7B0, OptionFontInterfaceEvent());
 			Unknown10D = false;
 		}
-		UnknownF8->Unknown_7C(NULL, 0);
+		UnknownF8->Change_View(NULL, 0);
 		UnknownF8 = NULL;
 		UnknownD8 = NULL;
 		UnknownDC = NULL;
@@ -1390,7 +1390,7 @@ void ChatPanelInterface::Unknown_5685C0()
 void ChatPanelInterface::Unknown_568690()
 {
 	if (OptionsWindow) {
-		OptionsWindow->Unknown_7C(NULL, 0);
+		OptionsWindow->Change_View(NULL, 0);
 		OptionsWindow = NULL;
 		UnknownEC = NULL;
 	}
@@ -1439,7 +1439,7 @@ void ChatPanelInterface::Unknown_5689D0(int index)
 			} else {
 				Combos[0] = Create_Get(new UIComboBoxClass(this, sclient, InterfaceMesh.Peek(), "b00", 15, 8, 20, 32, "Combo01"));
 				Combos[0]->Set_Parent(this);
-				Combos[0]->Unknown_54();
+				Combos[0]->One_Time();
 			}
 			Combos[0]->Add_Items(ChatComboItems);
 			Combos[0]->Set_Hover_Only(0, Unknown_5688E0(ChatComboItems));
@@ -1505,7 +1505,7 @@ void ChatPanelInterface::Unknown_5689D0(int index)
 				StringOptionStruct *label = OptionManagerClass::Instance->Find_String("Channel_Label");
 				if (label) label->Value = Unknown1F4.c_str();
 			}
-			Combos[0]->Unknown_7C(Get_View(), 1);
+			Combos[0]->Change_View(Get_View(), 1);
 			break;
 		}
 		case 1:
@@ -1513,7 +1513,7 @@ void ChatPanelInterface::Unknown_5689D0(int index)
 				int count = Unknown_5688E0(GroupMenuItems);	// NAME 2 builder: the list's count
 				Combos[1] = Create_Get(new UIComboBoxClass(this, sclient, InterfaceMesh.Peek(), "b01", 15, 9, 18, Unknown_5688E0(GroupMenuItems), "Combo01"));
 				Combos[1]->Set_Parent(this);
-				Combos[1]->Unknown_54();
+				Combos[1]->One_Time();
 				Combos[1]->Add_Items(GroupMenuItems);
 				Combos[1]->Set_Hover_Only(0, count);
 				Combos[1]->Hide_Arrow(true);
@@ -1525,7 +1525,7 @@ void ChatPanelInterface::Unknown_5689D0(int index)
 				int count = Unknown_5688E0(OptionsMenuItems);	// NAME 2 builder: the list's count
 				Combos[2] = Create_Get(new UIComboBoxClass(this, sclient, InterfaceMesh.Peek(), "b02", 15, 10, 18, Unknown_5688E0(OptionsMenuItems), "Combo01"));
 				Combos[2]->Set_Parent(this);
-				Combos[2]->Unknown_54();
+				Combos[2]->One_Time();
 				Combos[2]->Add_Items(OptionsMenuItems);
 				Combos[2]->Set_Hover_Only(0, count);
 				Combos[2]->Hide_Arrow(true);
@@ -1537,7 +1537,7 @@ void ChatPanelInterface::Unknown_5689D0(int index)
 				int count = Unknown_5688E0(HelpMenuItems);	// NAME 2 builder: the list's count
 				Combos[3] = Create_Get(new UIComboBoxClass(this, sclient, InterfaceMesh.Peek(), "b03", 15, 11, 18, Unknown_5688E0(HelpMenuItems), "Combo01"));
 				Combos[3]->Set_Parent(this);
-				Combos[3]->Unknown_54();
+				Combos[3]->One_Time();
 				Combos[3]->Add_Items(HelpMenuItems);
 				Combos[3]->Set_Hover_Only(0, count);
 				Combos[3]->Hide_Arrow(true);
@@ -1552,7 +1552,7 @@ void ChatPanelInterface::Unknown_5689D0(int index)
 			} else {
 				Combos[4] = Create_Get(new UIComboBoxClass(this, sclient, InterfaceMesh.Peek(), "b04", 15, 12, 18, 33, "Combo01"));
 				Combos[4]->Set_Parent(this);
-				Combos[4]->Unknown_54();
+				Combos[4]->One_Time();
 			}
 			int count;
 			if (sclient->Is_In_Space()) {
@@ -1996,22 +1996,22 @@ void ChatPanelInterface::Unknown_569A00()
 	if (!strcmp(text.c_str(), "Set Channels")) {
 		Unknown_5685C0();
 		UnknownF8 = Create_Get((ChatPanelUIBase *)new OptionChannelInterface(Client->As_Space_Client(), 1));
-		UnknownF8->Unknown_54();
-		UnknownF8->Unknown_7C(View, 1);
+		UnknownF8->One_Time();
+		UnknownF8->Change_View(View, 1);
 		return;
 	}
 	if (!strcmp(text.c_str(), "Set Messages")) {
 		Unknown_5685C0();
 		UnknownF8 = Create_Get((ChatPanelUIBase *)new OptionCheckInterface(Client->As_Space_Client(), 0, 1));
-		UnknownF8->Unknown_54();
-		UnknownF8->Unknown_7C(View, 1);
+		UnknownF8->One_Time();
+		UnknownF8->Change_View(View, 1);
 		return;
 	}
 	if (!strcmp(text.c_str(), "Ignore List")) {
 		Unknown_5685C0();
 		UnknownF8 = Create_Get((ChatPanelUIBase *)new PlayerOptionsInterface(Client->As_Space_Client()));
-		UnknownF8->Unknown_54();
-		UnknownF8->Unknown_7C(View, 1);
+		UnknownF8->One_Time();
+		UnknownF8->Change_View(View, 1);
 		UnknownD8 = (PlayerOptionsInterface *)UnknownF8.Peek();
 		return;
 	}
@@ -2022,8 +2022,8 @@ void ChatPanelInterface::Unknown_569A00()
 	if (!strcmp(text.c_str(), "Private Channel")) {
 		Unknown_5685C0();
 		UnknownF8 = Create_Get((ChatPanelUIBase *)new RadioMainInterface(Client->As_Space_Client(), 0, PrivateChannelName));
-		UnknownF8->Unknown_54();
-		UnknownF8->Unknown_7C(View, 1);
+		UnknownF8->One_Time();
+		UnknownF8->Change_View(View, 1);
 		return;
 	}
 	if (!strcmp(text.c_str(), "Font Size")) {
@@ -2031,56 +2031,56 @@ void ChatPanelInterface::Unknown_569A00()
 	} else if (!strcmp(text.c_str(), "Find / Leave")) {
 		Unknown_5685C0();
 		UnknownF8 = Create_Get((ChatPanelUIBase *)new GroupOptionsInterface(Client->As_Space_Client()));
-		UnknownF8->Unknown_54();
-		UnknownF8->Unknown_7C(View, 1);
+		UnknownF8->One_Time();
+		UnknownF8->Change_View(View, 1);
 		return;
 	} else if (!strcmp(text.c_str(), "Friends List")) {
 		Unknown_5685C0();
 		UnknownF8 = Create_Get((ChatPanelUIBase *)new FriendsInterface(Client->As_Space_Client()));
-		UnknownF8->Unknown_54();
-		UnknownF8->Unknown_7C(View, 1);
+		UnknownF8->One_Time();
+		UnknownF8->Change_View(View, 1);
 		UnknownDC = (FriendsInterface *)UnknownF8.Peek();
 		return;
 	} else if (!strcmp(text.c_str(), "Guild Info")) {
 		Unknown_5685C0();
 		UnknownF8 = Create_Get((ChatPanelUIBase *)new GuildInterface(Client->As_Space_Client()));
-		UnknownF8->Unknown_54();
-		UnknownF8->Unknown_7C(View, 1);
+		UnknownF8->One_Time();
+		UnknownF8->Change_View(View, 1);
 		UnknownE0 = (GuildInterface *)UnknownF8.Peek();
 		return;
 	} else if (!strcmp(text.c_str(), "Camera")) {
 		Unknown_5685C0();
 		UnknownF8 = Create_Get((ChatPanelUIBase *)new OptionCheckInterface(Client->As_Space_Client(), 1, 1));
-		UnknownF8->Unknown_54();
-		UnknownF8->Unknown_7C(View, 1);
+		UnknownF8->One_Time();
+		UnknownF8->Change_View(View, 1);
 		return;
 	} else if (!strcmp(text.c_str(), "Control")) {
 		Unknown_5685C0();
 		Unknown10C = false;
 		UnknownF8 = Create_Get((ChatPanelUIBase *)new OptionControlKeysInterface(Client->As_Space_Client(), 1));
-		UnknownF8->Unknown_54();
-		UnknownF8->Unknown_7C(View, 1);
+		UnknownF8->One_Time();
+		UnknownF8->Change_View(View, 1);
 		return;
 	} else if (!strcmp(text.c_str(), "Interface")) {
 		Unknown_5685C0();
 		Unknown10C = false;
 		UnknownF8 = Create_Get((ChatPanelUIBase *)new OptionSliderInterface(Client->As_Space_Client(), 2, 1));
-		UnknownF8->Unknown_54();
-		UnknownF8->Unknown_7C(View, 1);
+		UnknownF8->One_Time();
+		UnknownF8->Change_View(View, 1);
 		return;
 	} else if (!strcmp(text.c_str(), "Graphics")) {
 		Unknown_5685C0();
 		Unknown10C = false;
 		UnknownF8 = Create_Get((ChatPanelUIBase *)new OptionSliderInterface(Client->As_Space_Client(), 0, 1));
-		UnknownF8->Unknown_54();
-		UnknownF8->Unknown_7C(View, 1);
+		UnknownF8->One_Time();
+		UnknownF8->Change_View(View, 1);
 		return;
 	} else if (!strcmp(text.c_str(), "Sound")) {
 		Unknown_5685C0();
 		Unknown10C = false;
 		UnknownF8 = Create_Get((ChatPanelUIBase *)new OptionSliderInterface(Client->As_Space_Client(), 1, 1));
-		UnknownF8->Unknown_54();
-		UnknownF8->Unknown_7C(View, 1);
+		UnknownF8->One_Time();
+		UnknownF8->Change_View(View, 1);
 		return;
 	} else if (!strcmp(text.c_str(), "Chat Font")) {
 		Unknown_56C7E0();
@@ -2089,8 +2089,8 @@ void ChatPanelInterface::Unknown_569A00()
 		if (!Unknown_7CA2D0()->Get_Unknown34()) {
 			Unknown_5685C0();
 			UnknownF8 = Create_Get((ChatPanelUIBase *)new PopupBrowserInterface(Client->As_Space_Client(), 5, "Credits", 0));
-			UnknownF8->Unknown_54();
-			UnknownF8->Unknown_7C(View, 1);
+			UnknownF8->One_Time();
+			UnknownF8->Change_View(View, 1);
 			UnknownEC = UnknownF8.Peek();
 		}
 		return;
@@ -2098,28 +2098,28 @@ void ChatPanelInterface::Unknown_569A00()
 		if (!Unknown_7CA2D0()->Get_Unknown34()) {
 			Unknown_5685C0();
 			UnknownF8 = Create_Get((ChatPanelUIBase *)new PopupBrowserInterface(Client->As_Space_Client(), 0, "Knowledgebase", 0));
-			UnknownF8->Unknown_54();
-			UnknownF8->Unknown_7C(View, 1);
+			UnknownF8->One_Time();
+			UnknownF8->Change_View(View, 1);
 			UnknownEC = UnknownF8.Peek();
 		}
 		return;
 	} else if (!strcmp(text.c_str(), "Commands")) {
 		Unknown_5685C0();
 		UnknownF8 = Create_Get((ChatPanelUIBase *)new CommandsInterface(Client->As_Space_Client()));
-		UnknownF8->Unknown_54();
-		UnknownF8->Unknown_7C(View, 1);
+		UnknownF8->One_Time();
+		UnknownF8->Change_View(View, 1);
 		return;
 	} else if (!strcmp(text.c_str(), "Get Help")) {
 		Unknown_5685C0();
 		UnknownF8 = Create_Get((ChatPanelUIBase *)new PetitionInterface(Client->As_Space_Client()));
-		UnknownF8->Unknown_54();
-		UnknownF8->Unknown_7C(View, 1);
+		UnknownF8->One_Time();
+		UnknownF8->Change_View(View, 1);
 		return;
 	} else if (!strcmp(text.c_str(), "Captain's Log")) {
 		Unknown_5685C0();
 		UnknownF8 = Create_Get((ChatPanelUIBase *)new UILogClass(Client->As_Space_Client()));
-		UnknownF8->Unknown_54();
-		UnknownF8->Unknown_7C(View, 1);
+		UnknownF8->One_Time();
+		UnknownF8->Change_View(View, 1);
 		return;
 	}
 	int i;
@@ -2409,8 +2409,8 @@ void ChatPanelInterface::Set_Chat_Window(int window)
 
 		InterfaceMemberClass::Get_Signal_Map().Add(ChatInt.Peek(), this, &ChatPanelInterface::Unknown_56C730);
 		ChatInt->Set_Parent(this);
-		ChatInt->Unknown_54();
-		ChatInt->Unknown_7C(View, active);
+		ChatInt->One_Time();
+		ChatInt->Change_View(View, active);
 		Set_Channel(Unknown148);
 	}
 
@@ -2429,7 +2429,7 @@ void ChatPanelInterface::Unknown_56C6A0()
 {
 	if (ChatInt) {
 		InterfaceMemberClass::Get_Signal_Map().Remove(ChatInt.Peek(), this, &ChatPanelInterface::Unknown_56C730, ChatWindowInterfaceEvent());
-		ChatInt->Unknown_7C(NULL, 0);
+		ChatInt->Change_View(NULL, 0);
 		ChatInt = NULL;
 	}
 }
@@ -2466,8 +2466,8 @@ void ChatPanelInterface::Unknown_56C7E0()
 	} else {
 		UnknownF8 = Create_Get((ChatPanelUIBase *)new OptionFontInterface(Client->As_Space_Client(), split_names, split_labels, std::string("Chat Font Settings")));
 	}
-	UnknownF8->Unknown_54();
-	UnknownF8->Unknown_7C(View, 1);
+	UnknownF8->One_Time();
+	UnknownF8->Change_View(View, 1);
 	Unknown10D = true;
 	InterfaceMemberClass::Get_Signal_Map().Add((OptionFontInterface *)UnknownF8.Peek(), this, &ChatPanelInterface::Unknown_56C7B0);
 }

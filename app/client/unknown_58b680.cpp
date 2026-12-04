@@ -50,10 +50,10 @@ UIMountHullClass::~UIMountHullClass()
 }
 
 // 0x58B820
-void UIMountHullClass::Unknown_54()
+void UIMountHullClass::One_Time()
 {
 	Unknown_58B850();
-	UIMountClass::Unknown_54();
+	UIMountClass::One_Time();
 }
 
 // 0x58B850
@@ -69,7 +69,7 @@ void UIMountHullClass::Unknown_58B850()
 }
 
 // 0x58BA70
-void UIMountHullClass::Unknown_60()
+void UIMountHullClass::Update_Render()
 {
 	ClientObjectClass *ship = Client->Get_Ship();	// NAME 2 builder: holds Client->Get_Ship()
 	if (ship) {
@@ -84,7 +84,7 @@ void UIMountHullClass::Unknown_60()
 			}
 		}
 	}
-	UIMountClass::Unknown_60();
+	UIMountClass::Update_Render();
 }
 
 // 0x58BB10

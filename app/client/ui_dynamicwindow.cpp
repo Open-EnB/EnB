@@ -86,7 +86,7 @@ bool DynamicWindowInterface::Process_Input(int key)
 }
 
 // 0x58A4B0
-void DynamicWindowInterface::Unknown_60()
+void DynamicWindowInterface::Update_Render()
 {
 	if (UnknownA8) {
 		if ((bool)Get_Main_Gadget()->Unknown2C_02) {

@@ -14,7 +14,7 @@ class RadioMainInterface : public ChatPanelUIBase  // NAME 5 thunk confirmed; wa
 public:
 	RadioMainInterface(SpaceClientClass *client, int state, std::string channel);	// 0x5E9410 (deleting 0x5E95D0)  // NAME 5 thunk confirmed [client 2, state 2, channel 2]
 	virtual ~RadioMainInterface();						// 0x5E9600  // NAME 5 thunk confirmed
-	virtual void Unknown_54();							// +0x54 0x5E96F0 ('cht01': the buttons 'EXIT', 'BUTTON01'-'BUTTON03', then the texts)  // NAME 1 neutral
+	virtual void One_Time();							// +0x54 0x5E96F0 ('cht01': the buttons 'EXIT', 'BUTTON01'-'BUTTON03', then the texts)  // NAME 5 thunk confirmed; was Unknown_54: 6 of 8 hierarchy slots land, chance 4.6e-9 (FS 2026-12-04); hash-identical to Use_Time: the code (the base calls the set-up slot +0x10, MFDInterface's is a set-up body) chooses
 	virtual void Activate();							// +0x58 0x5E97C0  // NAME 2 d24: override of the NAME 5 virtual
 	virtual void Deactivate();							// +0x5C 0x5E9860	// NAME 5 thunk confirmed; was Unknown_5C: override of the slot the rows name (0x40182F, 0x403D5A, 0x40508D)
 	virtual bool Process_Input(int key);					// +0x68 0x5E9890 (1 exit; 2-4 the buttons: 0x5E9910)  // NAME 1 [key]: InterfaceMemberClass's  // NAME 2 d24: override of the NAME 5 virtual

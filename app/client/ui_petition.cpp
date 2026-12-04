@@ -36,7 +36,7 @@ PetitionInterface::~PetitionInterface()
 }
 
 // 0x5D34F0
-void PetitionInterface::Unknown_54()
+void PetitionInterface::One_Time()
 {
 	if (Load_Interface_Mesh("hsi01a", "fa_hsi01a.ini")) {
 		for (int i = 1; i < 8; i++) {
@@ -57,24 +57,24 @@ void PetitionInterface::Unknown_54()
 			offset = frame->Get_Transform().Get_Translation();
 		}
 		Add_Back_Gadget(1, offset);
-		UIPetitionAvatarPipClass::Unknown_54();
+		UIPetitionAvatarPipClass::One_Time();
 	}
 }
 
 // 0x5D36D0
-void PetitionInterface::Unknown_7C(UIViewClass *view, bool arg)  // NAME 1 neutral
+void PetitionInterface::Change_View(UIViewClass *view, bool arg)  // NAME 1 neutral
 {
-	InterfaceMemberClass::Unknown_7C(view, arg);
+	InterfaceMemberClass::Change_View(view, arg);
 	if (Page) {
-		Page->Unknown_7C(view, arg);
+		Page->Change_View(view, arg);
 	}
 }
 
 // 0x5D3710
-void PetitionInterface::Unknown_60()
+void PetitionInterface::Update_Render()
 {
 	Unknown_5D3F80();
-	UIPetitionAvatarPipClass::Unknown_60();
+	UIPetitionAvatarPipClass::Update_Render();
 }
 
 // 0x5D3800
@@ -100,8 +100,8 @@ bool PetitionInterface::Process_Input(int key)
 			if (!Page) {
 				Deactivate();
 				Page = Create_Get(new PopupBrowserInterface(Client->As_Space_Client(), 0, "Knowledgebase", NULL));
-				Page->Unknown_54();
-				Page->Unknown_7C(View, 1);
+				Page->One_Time();
+				Page->Change_View(View, 1);
 				SoundLibrary::Play_2D_Sound("Roll_Select02b.wav", 2);
 			}
 			break;
@@ -109,8 +109,8 @@ bool PetitionInterface::Process_Input(int key)
 			if (!Page) {
 				Deactivate();
 				Page = Create_Get(new PopupBrowserInterface(Client->As_Space_Client(), 2, "Bug Submission", NULL));
-				Page->Unknown_54();
-				Page->Unknown_7C(View, 1);
+				Page->One_Time();
+				Page->Change_View(View, 1);
 				SoundLibrary::Play_2D_Sound("Roll_Select02b.wav", 2);
 			}
 			break;
@@ -118,8 +118,8 @@ bool PetitionInterface::Process_Input(int key)
 			if (!Page) {
 				Deactivate();
 				Page = Create_Get(new PopupBrowserInterface(Client->As_Space_Client(), 1, "Tech Support", NULL));
-				Page->Unknown_54();
-				Page->Unknown_7C(View, 1);
+				Page->One_Time();
+				Page->Change_View(View, 1);
 				SoundLibrary::Play_2D_Sound("Roll_Select02b.wav", 2);
 			}
 			break;
@@ -133,9 +133,9 @@ bool PetitionInterface::Process_Input(int key)
 			}
 			Page = Create_Get(new PetitionStuckInterface(Client->As_Space_Client(), (key == 6) ? 2 : 1));
 			Page->Set_Parent(this);
-			Page->Unknown_54();
+			Page->One_Time();
 			Page->Unknown_88(InterfaceMesh, "TRANS_BONE");
-			Page->Unknown_7C(View, 1);
+			Page->Change_View(View, 1);
 			SoundLibrary::Play_2D_Sound("Roll_Select02b.wav", 2);
 			Unknown_5D4070(key);
 			return(true);
@@ -146,8 +146,8 @@ bool PetitionInterface::Process_Input(int key)
 			Deactivate();
 			Page = Create_Get(new PetitionPlayerInterface(Client->As_Space_Client()));
 			Page->Set_Parent(this);
-			Page->Unknown_54();
-			Page->Unknown_7C(View, 1);
+			Page->One_Time();
+			Page->Change_View(View, 1);
 			SoundLibrary::Play_2D_Sound("Roll_Select02b.wav", 2);
 			break;
 		default:
@@ -160,7 +160,7 @@ bool PetitionInterface::Process_Input(int key)
 void PetitionInterface::Unknown_5D3F80()
 {
 	if (Page && Page->Closed) {
-		Page->Unknown_7C(NULL, 0);
+		Page->Change_View(NULL, 0);
 		if (Page->Closed == 2) {
 			Deactivate();
 			Closed = 2;

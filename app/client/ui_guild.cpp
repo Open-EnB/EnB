@@ -158,7 +158,7 @@ GuildInterface::~GuildInterface()
 }
 
 // 0x8199F0
-void GuildInterface::Unknown_54()
+void GuildInterface::One_Time()
 {
 	if (Load_Interface_Mesh("tsi35a", "fa_tsi35a.ini")) {
 		int i;
@@ -175,12 +175,12 @@ void GuildInterface::Unknown_54()
 			LocationFonts[i] = Create_Peek(TheFontManager->Get_Style(Format_String("LOCATION%02d_TSI35a", i).c_str(), Interface_Mesh()));
 		}
 		GuildListWindow = Create_Get(new GuildListInterface(Client->As_Space_Client()));
-		GuildListWindow->Unknown_54();
+		GuildListWindow->One_Time();
 		LongEntry = Create_Get(new StringEntryInterface(Client->As_Space_Client(), 2, 0xFE));
-		LongEntry->Unknown_54();
+		LongEntry->One_Time();
 		LongEntry->ConvertText = false;
 		ShortEntry = Create_Get(new StringEntryInterface(Client->As_Space_Client(), 1, 0x14));
-		ShortEntry->Unknown_54();
+		ShortEntry->One_Time();
 		ShortEntry->ConvertText = true;
 		Slider = Add_Slider(0x17, 0);
 		Slider->Attach(InterfaceMesh, 0, 0);
@@ -234,7 +234,7 @@ void GuildInterface::Deactivate()
 }
 
 // 0x81A330
-void GuildInterface::Unknown_60()
+void GuildInterface::Update_Render()
 {
 	Unknown_81AB50();
 	Unknown_81B350();
@@ -332,19 +332,19 @@ bool GuildInterface::Process_Input(int key)
 }
 
 // 0x81AA50
-void GuildInterface::Unknown_7C(UIViewClass *view, bool arg)  // NAME 1 neutral
+void GuildInterface::Change_View(UIViewClass *view, bool arg)  // NAME 1 neutral
 {
 	if (View != view) {
 		if (GuildListWindow) {
-			GuildListWindow->Unknown_7C(view, false);
+			GuildListWindow->Change_View(view, false);
 		}
 		if (LongEntry) {
-			LongEntry->Unknown_7C(view, false);
+			LongEntry->Change_View(view, false);
 		}
 		if (ShortEntry) {
-			ShortEntry->Unknown_7C(view, false);
+			ShortEntry->Change_View(view, false);
 		}
-		InterfaceMemberClass::Unknown_7C(view, arg);
+		InterfaceMemberClass::Change_View(view, arg);
 	}
 }
 

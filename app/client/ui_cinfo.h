@@ -18,12 +18,12 @@ public:
 	enum { MAX_BUTTONS = 5 };							// NAME 3 agree qwen+sonnet: the constructor's loop (buttons 1..4)
 	CharacterInfoInterface(SpaceClientClass *client);						// 0x5734D0 (0xD8 bytes; deleting 0x573740)  // NAME 3 agree qwen+sonnet [client]: what the base's 0x5BB320 takes
 	virtual ~CharacterInfoInterface();							// 0x573770 ('fa_cinfo.ini' unloaded)
-	virtual void Unknown_54();							// 0x5738B0 (the four tabs made, parented and initialised)
+	virtual void One_Time();							// 0x5738B0 (the four tabs made, parented and initialised)  // NAME 5 thunk confirmed; was Unknown_54: 6 of 8 hierarchy slots land, chance 4.6e-9 (FS 2026-12-04); hash-identical to Use_Time: the code (the base calls the set-up slot +0x10, MFDInterface's is a set-up body) chooses
 	virtual void Activate();							// 0x573CE0 (activated: the mesh's fonts, the tab +0xB0 shown, the exit button on)	// NAME 5 thunk probable: override of the NAME 5 virtual
 	virtual void Deactivate();							// 0x573D50 (deactivated: the shown tab kept in +0xB0)	// NAME 5 thunk confirmed; was Unknown_5C
-	virtual void Unknown_60();							// 0x573DA0 (the base's)
+	virtual void Update_Render();							// 0x573DA0 (the base's)  // NAME 5 thunk confirmed; was Unknown_60: 19 of 25 hierarchy slots land, chance 3.7e-20 (FS 2026-12-04); hash-identical to Kill_Clear_Gadget: the code (a per-frame update) chooses
 	virtual bool Process_Input(int key);					// 0x573DC0 (keys 1..3 the tabs, 4 the PDA, 6 taken)  // NAME 2 d24 [key 3 agree]: InterfaceMemberClass's / override of the NAME 5 virtual
-	virtual void Unknown_7C(UIViewClass *view, bool arg);	// 0x573C70 (the base's, then each tab's with false)  // NAME 1 neutral [view 1, arg 1]: InterfaceMemberClass's
+	virtual void Change_View(UIViewClass *view, bool arg);	// 0x573C70 (the base's, then each tab's with false)  // NAME 5 thunk confirmed [view 1, arg 1]; was Unknown_7C: 8 of 9 hierarchy slots land, chance 3.6e-15 (FS 2026-12-04)
 	void Unknown_573E80(int tab);						// 0x573E80 (the shown tab, 1..3 or 0: the old one off, the new one on)  // NAME 3 agree qwen+sonnet [tab]: neutral
 	void Update_Menu_Fonts();								// 0x5741A0 (the menu fonts: the shown tab's lit)	// NAME 3 agree qwen+sonnet; was Unknown_5741A0
 	bool Unknown_574220(int index);						// 0x574220 (index 0..2: that tab shown, or kept to show; G_ASSERT 'false' otherwise)  // NAME 3 agree qwen+sonnet [index]: neutral

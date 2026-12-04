@@ -126,10 +126,10 @@ SlotDataClass *ItemExaminationInterface::Peek_Slot_Data()
 	return(Item.Peek());
 }
 
-void ItemExaminationInterface::Unknown_54()
+void ItemExaminationInterface::One_Time()
 {
 	Keys.Add(KernelEventClass(0x1B, 0), (void *)1);
-	InterfaceMemberClass::Unknown_54();
+	InterfaceMemberClass::One_Time();
 }
 
 void ItemExaminationInterface::Activate()
@@ -179,9 +179,9 @@ void ItemExaminationInterface::Deactivate()
 	}
 }
 
-void ItemExaminationInterface::Unknown_60()
+void ItemExaminationInterface::Update_Render()
 {
-	SlotInfoInterface::Unknown_60();
+	SlotInfoInterface::Update_Render();
 }
 
 bool ItemExaminationInterface::Process_Input(int key)
@@ -194,9 +194,9 @@ bool ItemExaminationInterface::Process_Input(int key)
 	return(SlotInfoInterface::Process_Input(key));
 }
 
-void ItemExaminationInterface::Unknown_7C(UIViewClass *view, bool arg)
+void ItemExaminationInterface::Change_View(UIViewClass *view, bool arg)
 {
-	InterfaceMemberClass::Unknown_7C(view, arg);
+	InterfaceMemberClass::Change_View(view, arg);
 }
 class SpaceClientClass;	// The callees of Unknown_94 from files the tree does not have yet (interim here, D137)
 

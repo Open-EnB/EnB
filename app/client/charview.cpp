@@ -293,7 +293,7 @@ void CharacterViewClass::Init_Interface()
 			CurrentInterface = new RegistrationInterface(this, Unknown074, 3);
 			break;
 	}
-	CurrentInterface->Unknown_54();
+	CurrentInterface->One_Time();
 	Unknown_6B4940(CurrentInterface);
 	(Unknown14->As_Login_Task())->Mouse->Unknown_515400();
 	LoginTaskClass *task = Unknown14->As_Login_Task(); task->Mouse->Set_Cursor(2);	// NAME 2 builder: the login task (KernelTaskClass slot +0x08)
@@ -487,7 +487,7 @@ void CharacterViewClass::Unknown_67A300()
 {
 	if (CurrentInterface) {
 		Unknown_18(false);
-		CurrentInterface->Unknown_7C(NULL, 0);
+		CurrentInterface->Change_View(NULL, 0);
 		REF_PTR_RELEASE(CurrentInterface);
 	}
 }

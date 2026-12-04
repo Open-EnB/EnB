@@ -31,12 +31,12 @@ public:
 
 	UIPTermClass(UIViewClass *view, LayerClass *layer);	// 0x5DDCA0  // NAME 3 agree qwen+sonnet [view 1 neutral, layer 1 neutral]: as its pages'
 	virtual ~UIPTermClass();							// 0x5DDEF0 (deleting 0x5DDEC0)
-	virtual void Unknown_54();							// 0x5DE030 (makes the three pages)
+	virtual void One_Time();							// 0x5DE030 (makes the three pages)  // NAME 5 thunk confirmed; was Unknown_54: 6 of 8 hierarchy slots land, chance 4.6e-9 (FS 2026-12-04); hash-identical to Use_Time: the code (the base calls the set-up slot +0x10, MFDInterface's is a set-up body) chooses
 	virtual void Activate();							// 0x5DE230 (opens: the 'icl01a' animation, the missions page)  // NAME 2 d24: override of the NAME 5 virtual
 	virtual void Deactivate();							// 0x5DE350 (closes)	// NAME 5 thunk confirmed; was Unknown_5C: override of the slot the rows name (0x40182F, 0x403D5A, 0x40508D)
-	virtual void Unknown_60();							// 0x5DE410 (every frame)
+	virtual void Update_Render();							// 0x5DE410 (every frame)  // NAME 5 thunk confirmed; was Unknown_60: 19 of 25 hierarchy slots land, chance 3.7e-20 (FS 2026-12-04); hash-identical to Kill_Clear_Gadget: the code (a per-frame update) chooses
 	virtual bool Process_Input(int key);					// 0x5DE480 (the buttons: 1..3 a page, 4 exit)  // NAME 2 d24: override of the NAME 5 virtual
-	virtual void Unknown_7C(UIViewClass *view, bool arg);	// 0x5DE1C0 (InterfaceMemberClass's, then the pages')  // NAME 1 neutral [view 1, arg 1]: InterfaceMemberClass's
+	virtual void Change_View(UIViewClass *view, bool arg);	// 0x5DE1C0 (InterfaceMemberClass's, then the pages')  // NAME 5 thunk confirmed [view 1, arg 1]; was Unknown_7C: 8 of 9 hierarchy slots land, chance 3.6e-15 (FS 2026-12-04)
 	void Show_Page(int page);						// 0x5DE500: a page shown ('MISSIONS_PTERM', 'NEWS_PTERM', 'PEOPLE_PTERM')  // NAME 3 agree qwen+sonnet [page 3 agree]; was Unknown_5DE500: neutral
 
 	int CurrentPage;										// +0xAC (the page shown: 0 none, 1 missions, 2 news, 3 people)	// NAME 3 agree qwen+sonnet; was Unknown0AC

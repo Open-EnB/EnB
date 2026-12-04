@@ -22,12 +22,12 @@ class PlayerOptionsInterface : public ChatPanelUIBase  // NAME 5: thunk order A,
 public:
 	PlayerOptionsInterface(SpaceClientClass *client);					// 0x5D8C40  // NAME 3 agree qwen+sonnet [client]: ChatPanelUIBase's
 	virtual ~PlayerOptionsInterface();						// 0x5D8E90 (deleting 0x5D8E60)
-	virtual void Unknown_54();							// +0x54 0x5D9100 ('tsi27a', 'fa_tsi27a.ini': the buttons, the rows, the slider, the 'Ignore Player' entry)
+	virtual void One_Time();							// +0x54 0x5D9100 ('tsi27a', 'fa_tsi27a.ini': the buttons, the rows, the slider, the 'Ignore Player' entry)  // NAME 5 thunk confirmed; was Unknown_54: 6 of 8 hierarchy slots land, chance 4.6e-9 (FS 2026-12-04); hash-identical to Use_Time: the code (the base calls the set-up slot +0x10, MFDInterface's is a set-up body) chooses
 	virtual void Activate();							// +0x58 0x5D9410 (activated: both lists emptied, request 0x17 sent, the buttons on)  // NAME 5: thunk order probable, binary.md 5.11
 	virtual void Deactivate();							// +0x5C 0x5D9610 (deactivated: the buttons off, both lists emptied)	// NAME 5 thunk confirmed; was Unknown_5C
-	virtual void Unknown_60();							// +0x60 0x5D9730 (every frame)
+	virtual void Update_Render();							// +0x60 0x5D9730 (every frame)  // NAME 5 thunk confirmed; was Unknown_60: 19 of 25 hierarchy slots land, chance 3.7e-20 (FS 2026-12-04); hash-identical to Kill_Clear_Gadget: the code (a per-frame update) chooses
 	virtual bool Process_Input(int key);					// +0x68 0x5D9870 (the buttons 1-4, the rows 6-12)  // NAME 2 d24 [key 3 agree]: InterfaceMemberClass's / override of the NAME 5 virtual
-	virtual void Unknown_7C(UIViewClass *view, bool arg);	// +0x7C 0x5D99F0 (the entry moved too)  // NAME 1 neutral [view 1, arg 1]: InterfaceMemberClass's
+	virtual void Change_View(UIViewClass *view, bool arg);	// +0x7C 0x5D99F0 (the entry moved too)  // NAME 5 thunk confirmed [view 1, arg 1]; was Unknown_7C: 8 of 9 hierarchy slots land, chance 3.6e-15 (FS 2026-12-04)
 	void Unknown_5D9A40(int count);						// 0x5D9A40 (the slider over count rows, 7 shown)  // NAME 3 agree qwen+sonnet [count]: neutral
 	void Unknown_5D9AC0();								// 0x5D9AC0 (Top from the slider's value; the rows refreshed when it moved)
 	void Unknown_5D9B10();								// 0x5D9B10 (the rows from Top)

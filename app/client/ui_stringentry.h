@@ -12,10 +12,10 @@ class StringEntryInterface : public MeshInterfaceClass  // NAME 5 thunk confirme
 public:
 	StringEntryInterface(SpaceClientClass *client, int a, int b);	// 0x649890 (the set-up passes the client, 0, 9)  // NAME 5 thunk confirmed [client 2, a 2, b 2]
 	~StringEntryInterface();							// 0x649A00 (table 0xAF88BC; slot 0x6499D0)  // NAME 5 thunk confirmed
-	virtual void Unknown_54();							// +0x54 0x649AA0 (the buttons, the entry, the back)  // NAME 1 neutral
+	virtual void One_Time();							// +0x54 0x649AA0 (the buttons, the entry, the back)  // NAME 5 thunk confirmed; was Unknown_54: 6 of 8 hierarchy slots land, chance 4.6e-9 (FS 2026-12-04); hash-identical to Use_Time: the code (the base calls the set-up slot +0x10, MFDInterface's is a set-up body) chooses
 	virtual void Activate();							// +0x58 0x649E90 (activated: the entry focused and emptied)  // NAME 2 d24: override of the NAME 5 virtual
 	virtual void Deactivate();							// +0x5C 0x649F70 (deactivated)	// NAME 5 thunk confirmed; was Unknown_5C: override of the slot the rows name (0x40182F, 0x403D5A, 0x40508D)
-	virtual void Unknown_60();							// +0x60 0x649FE0 (every frame: the entry redrawn; closed with no button: accepted)  // NAME 1 neutral
+	virtual void Update_Render();							// +0x60 0x649FE0 (every frame: the entry redrawn; closed with no button: accepted)  // NAME 5 thunk confirmed; was Unknown_60: 19 of 25 hierarchy slots land, chance 3.7e-20 (FS 2026-12-04); hash-identical to Kill_Clear_Gadget: the code (a per-frame update) chooses
 	virtual bool Process_Input(int key);					// +0x68 0x64A110 (the buttons: 1, 2 cancel, 3 confirm, 4 the entry again)  // NAME 1 [key]: InterfaceMemberClass's  // NAME 2 d24: override of the NAME 5 virtual
 	int Unknown_64A220();								// 0x64A220: its +0xC0 (0x5E39F0: 0 still open, 2 accepted)  // NAME 1 neutral
 	const char *Unknown_64A240();						// 0x64A240 (0x5E39F0: the amount typed, to atoi)  // NAME 1 neutral

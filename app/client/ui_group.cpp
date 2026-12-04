@@ -641,10 +641,10 @@ GroupInterface::~GroupInterface()
 
 // 0x594040
 // (the view through InterfaceMemberClass::Get_View(): the client's registers for 0x6870E0 / 0x5BB4F0's arguments)
-void GroupInterface::Unknown_54()
+void GroupInterface::One_Time()
 {
 	SymbolChatUI = Create_NEW(new SymbolChatInterface(Client->As_Space_Client()));
-	SymbolChatUI->Unknown_54();
+	SymbolChatUI->One_Time();
 	SymbolChatUI->Unknown_64B2C0();
 	Unknown0E8 = new UIGroupUnknownE8Class(this);
 	for (int i = 0; i < 9; i++) {
@@ -687,7 +687,7 @@ RefCountPtr<RenderObjClass> UIGroupUnknownE8Class::Get_Formation_Model()
 
 // 0x5944D0
 
-void GroupInterface::Unknown_60()
+void GroupInterface::Update_Render()
 {
 	Unknown_596770(false);
 	Unknown0E8->Update_Highlight();
@@ -701,12 +701,12 @@ void GroupInterface::Unknown_60()
 			ButtonGadgetClass **buttons = FormationButtons;
 			(*buttons)->IsSelected = false;
 			(*buttons)->Stop_Flashing();
-			MeshInterfaceClass::Unknown_60();
+			MeshInterfaceClass::Update_Render();
 			return;
 		}
 		FormationButtons[0]->Start_Flashing(0, NULL);
 	}
-	MeshInterfaceClass::Unknown_60();
+	MeshInterfaceClass::Update_Render();
 }
 
 
@@ -998,11 +998,11 @@ bool GroupInterface::Process_Input(int key)
 
 
 // 0x595480
-void GroupInterface::Unknown_7C(UIViewClass *view, bool arg)
+void GroupInterface::Change_View(UIViewClass *view, bool arg)
 {
 	if (View != view) {
-		MeshInterfaceClass::Unknown_7C(view, arg);
-		SymbolChatUI->Unknown_7C(view, 0);
+		MeshInterfaceClass::Change_View(view, arg);
+		SymbolChatUI->Change_View(view, 0);
 	}
 }
 

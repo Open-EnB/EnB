@@ -28,7 +28,7 @@ public:
 	virtual ~DynamicWindowInterface();														// 0x58A0B0 (slot 0x58A080)  // NAME 5 thunk confirmed
 	virtual void Activate();																// 0x58A2C0 (activates: MainWindow laid out and into the view's scene)  // NAME 2 d24: override of the NAME 5 virtual
 	virtual void Deactivate();																// 0x58A390 (MainWindow out of the scene)	// NAME 5 thunk confirmed; was Unknown_5C: override of the slot the rows name (0x40182F, 0x403D5A, 0x40508D); (D10)
-	virtual void Unknown_60();																// 0x58A4B0 (UnknownA8: deactivates 1000 ms after the pointer leaves +0x8C)  // NAME 1: neutral (D10)
+	virtual void Update_Render();																// 0x58A4B0 (UnknownA8: deactivates 1000 ms after the pointer leaves +0x8C)  // NAME 5 thunk confirmed; was Unknown_60: 19 of 25 hierarchy slots land, chance 3.7e-20 (FS 2026-12-04); hash-identical to Kill_Clear_Gadget: the code (a per-frame update) chooses
 	virtual bool Process_Input(int key);														// 0x58A3C0 (a GadgetEvent with the id; 0xFFFFFF: Unknown_5C when UnknownA9)  // NAME 2 d24 [key 3 agree]: InterfaceMemberClass's / override of the NAME 5 virtual
 	virtual GadgetClass *Get_Main_Gadget();														// 0x58AA40  // NAME 3 agree qwen+sonnet; was Unknown84_04: neutral (D10)
 	virtual void Add_Gadget(GadgetClass *gadget, int arg1, int arg2);						// 0x58AA60  // NAME 3 agree qwen+sonnet; was Unknown84_08: neutral (D10)

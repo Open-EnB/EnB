@@ -16,10 +16,10 @@ class WebInterface : public MeshInterfaceClass  // NAME 5 thunk confirmed; was U
 public:
 	WebInterface(SpaceClientClass *client);				// 0x65A020 (the starbase view's 0x69F8F0, case 9)  // NAME 5 thunk confirmed [client 2]
 	virtual ~WebInterface();						// 0x65A160 (slot +0x5C's body inline; deleting 0x65A130)  // NAME 5 thunk confirmed
-	virtual void Unknown_54();							// 0x65A250 (the buttons 'exit' / 'exit_button', Escape_Text, the back 'Box01')  // NAME 1 neutral
+	virtual void One_Time();							// 0x65A250 (the buttons 'exit' / 'exit_button', Escape_Text, the back 'Box01')  // NAME 5 thunk confirmed; was Unknown_54: 6 of 8 hierarchy slots land, chance 4.6e-9 (FS 2026-12-04); hash-identical to Use_Time: the code (the base calls the set-up slot +0x10, MFDInterface's is a set-up body) chooses
 	virtual void Activate();							// 0x65A4A0 (the browser opened 20 frames on)  // NAME 2 d24: override of the NAME 5 virtual
 	virtual void Deactivate();							// 0x65A4E0 (the browser shut)	// NAME 5 thunk confirmed; was Unknown_5C: override of the slot the rows name (0x40182F, 0x403D5A, 0x40508D)
-	virtual void Unknown_60();							// 0x65A530 (the countdown: the browser opened over 'BROWSER')  // NAME 1 neutral
+	virtual void Update_Render();							// 0x65A530 (the countdown: the browser opened over 'BROWSER')  // NAME 5 thunk confirmed; was Unknown_60: 19 of 25 hierarchy slots land, chance 3.7e-20 (FS 2026-12-04); hash-identical to Kill_Clear_Gadget: the code (a per-frame update) chooses
 	virtual bool Process_Input(int key);					// 0x65A620 (1, 2: back to the starbase view, 0x69F440)  // NAME 1 [key]: InterfaceMemberClass's  // NAME 2 d24: override of the NAME 5 virtual
 
 	ButtonGadgetClass *Unknown0AC[2];					// +0x0AC slot +0x54's buttons ('exit', 'exit_button')

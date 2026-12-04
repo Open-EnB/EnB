@@ -48,7 +48,7 @@ static const char *Unknown_B7EB9C[7] = { "exit", "save", "light00", "light01", "
 static const char *Unknown_B7EBBC[7] = { NULL, "save_light01a", "key_light01a", "rev_key_light01a", "camera_light01a", "rev_camera_light01a", "ambient_light01a" };	// NAME 1: neutral (D10)
 
 // 0x5863D0
-void UISpaceLightsClass::Unknown_54()
+void UISpaceLightsClass::One_Time()
 {
 	if (Load_Interface_Mesh("light01a", "fa_light01a.ini")) {
 		Set_Defaults();
@@ -102,7 +102,7 @@ void UISpaceLightsClass::Deactivate()
 }
 
 // 0x5867D0
-void UISpaceLightsClass::Unknown_60()
+void UISpaceLightsClass::Update_Render()
 {
 	Update_Sliders();
 	Update_Color_Pad();

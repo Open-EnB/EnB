@@ -27,10 +27,10 @@ class TradeInterface : public InventoryInterface  // NAME 5 thunk confirmed; was
 public:
 	TradeInterface(SpaceClientClass *client);						// 0x650560 (G_ASSERT 'PDA' l.106)  // NAME 5 thunk confirmed [client 2]
 	virtual ~TradeInterface();							// 0x6507C0 (deleting 0x650790)  // NAME 5 thunk confirmed
-	virtual void Unknown_54();							// +0x54 0x650A40 (FAIL_IFs l.137-199: the model, the highlights, the buttons, the slider)  // NAME 1 neutral
+	virtual void One_Time();							// +0x54 0x650A40 (FAIL_IFs l.137-199: the model, the highlights, the buttons, the slider)  // NAME 5 thunk confirmed; was Unknown_54: 6 of 8 hierarchy slots land, chance 4.6e-9 (FS 2026-12-04); hash-identical to Use_Time: the code (the base calls the set-up slot +0x10, MFDInterface's is a set-up body) chooses
 	virtual void Activate();							// +0x58 0x651390 (FAIL_IF '!PDA' l.247: the cargo window opened with it)  // NAME 2 d24: override of the NAME 5 virtual
 	virtual void Deactivate();							// +0x5C 0x651470 (the box closed, the cargo window closed, the shown slots emptied)	// NAME 5 thunk confirmed; was Unknown_5C: override of the slot the rows name (0x40182F, 0x403D5A, 0x40508D)
-	virtual void Unknown_60();							// +0x60 0x651510 (every frame: the credits, the box's answer, the buttons)  // NAME 1 neutral
+	virtual void Update_Render();							// +0x60 0x651510 (every frame: the credits, the box's answer, the buttons)  // NAME 5 thunk confirmed; was Unknown_60: 19 of 25 hierarchy slots land, chance 3.7e-20 (FS 2026-12-04); hash-identical to Kill_Clear_Gadget: the code (a per-frame update) chooses
 	virtual bool Process_Input(int key);					// +0x68 0x651830 (G_ASSERT 'false' l.466: the buttons' keys)  // NAME 2 d24 [key 3 agree]: InterfaceMemberClass's / override of the NAME 5 virtual
 	virtual void Unknown_B0();							// +0xB0 0x6538E0 (every button's slot from UnknownA8 on, through +0x17C)  // NAME 1 neutral
 	virtual void Unknown_C8();							// +0xC8 0x651DB0 (the selection's highlight: +0x108's textures)  // NAME 1 neutral

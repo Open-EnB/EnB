@@ -23,7 +23,7 @@ class AvatarSelectionInterface : public InterfaceMemberClass	// NAME 2 builder: 
 public:
 	AvatarSelectionInterface(UIViewClass *view, LayerClass &layer);	// 0x55C650 (charview.cpp's 0x679160, step 2)  // NAME 1 [view, layer]: neutral  // NAME 5: thunk order probable, binary.md 5.11
 	virtual ~AvatarSelectionInterface();				// 0x55CCC0 (0x55CC90 the deleting one)
-	virtual void Unknown_60();							// +0x60 0x55CEA0 (every frame)
+	virtual void Update_Render();							// +0x60 0x55CEA0 (every frame)  // NAME 5 thunk confirmed; was Unknown_60: 19 of 25 hierarchy slots land, chance 3.7e-20 (FS 2026-12-04); hash-identical to Kill_Clear_Gadget: the code (a per-frame update) chooses
 	virtual bool Process_Input(int key);					// +0x68 0x55D060 (the events: the buttons 1-17, the referral dialog's)  // NAME 1 [key]: InterfaceMemberClass's  // NAME 2 d24: override of the NAME 5 virtual
 	virtual void Unknown_88();							// +0x88 0x55EBD0
 	virtual void Unknown_8C();							// +0x8C 0x55ECB0

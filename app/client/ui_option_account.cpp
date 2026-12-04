@@ -44,7 +44,7 @@ OptionAccountInterface::~OptionAccountInterface()
 }
 
 // 0x5C8980
-void OptionAccountInterface::Unknown_54()
+void OptionAccountInterface::One_Time()
 {
 	if (Load_Interface_Mesh("opt05a", "fa_opt05a.ini")) {
 		for (int i = 0; i < 2; i++) {

@@ -52,10 +52,10 @@ class ScannerInterface : public Unknown5BE980Class	// NAME 5: the client's RTTI 
 public:
 	ScannerInterface(UIViewClass *view, LayerClass *layer);	// 0x60D800 (the cockpit's set-up passes the main view and its layer)  // NAME 1 [view, layer]: what 0x57DD20 passes
 	virtual ~ScannerInterface();								// 0x60DF90 (deleting 0x60D8A0)
-	virtual void Unknown_54();							// 0x60D8D0
+	virtual void One_Time();							// 0x60D8D0  // NAME 5 thunk confirmed; was Unknown_54: 6 of 8 hierarchy slots land, chance 4.6e-9 (FS 2026-12-04); hash-identical to Use_Time: the code (the base calls the set-up slot +0x10, MFDInterface's is a set-up body) chooses
 	virtual void Activate();							// 0x60E1E0	// NAME 5 thunk probable: override of the NAME 5 virtual
 	virtual void Deactivate();							// 0x60E2C0	// NAME 5 thunk confirmed; was Unknown_5C
-	virtual void Unknown_60();							// 0x60E480
+	virtual void Update_Render();							// 0x60E480  // NAME 5 thunk confirmed; was Unknown_60: 19 of 25 hierarchy slots land, chance 3.7e-20 (FS 2026-12-04); hash-identical to Kill_Clear_Gadget: the code (a per-frame update) chooses
 	virtual bool Process_Input(int key);					// 0x60E300 (ids 6 / 7: the previous / next target)  // NAME 2 [key]: InterfaceMemberClass's  // NAME 2 d24: override of the NAME 5 virtual
 	virtual void Unknown_88(ClientObjectClass *object);	// +0x88 0x60E580  // NAME 2 [object]: MFDInterface's
 	virtual void Unknown_Watch_0C() { Unknown_88(0); }	// second base's +0x0C

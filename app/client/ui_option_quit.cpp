@@ -46,7 +46,7 @@ OptionQuitInterface::~OptionQuitInterface()
 }
 
 // 0x5CE830
-void OptionQuitInterface::Unknown_54()
+void OptionQuitInterface::One_Time()
 {
 	if (Load_Interface_Mesh("opt02a", "fa_opt02a.ini")) {
 		for (int i = 0; i < 5; i++) {
@@ -123,10 +123,10 @@ bool OptionQuitInterface::Process_Input(int key)
 }
 
 // 0x5CEC30
-void OptionQuitInterface::Unknown_7C(UIViewClass *view, bool arg)  // NAME 1 neutral
+void OptionQuitInterface::Change_View(UIViewClass *view, bool arg)  // NAME 1 neutral
 {
 	if (View != view) {
-		InterfaceMemberClass::Unknown_7C(view, arg);
+		InterfaceMemberClass::Change_View(view, arg);
 		Update_Note_Visibility();
 	}
 }

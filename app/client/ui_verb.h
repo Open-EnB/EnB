@@ -41,10 +41,10 @@ class VerbInterface : public InterfaceMemberClass, public ObjectWatchClass  // N
 public:
 	VerbInterface(UIViewClass *view, const LayerClass &layer, UIMeshClass *mesh, int arg);	// 0x6580B0  // NAME 1 [view, layer, mesh, arg]: what it does with them
 	virtual ~VerbInterface();								// 0x658280 (deleting 0x658250)
-	virtual void Unknown_54();							// 0x6583B0
+	virtual void One_Time();							// 0x6583B0  // NAME 5 thunk confirmed; was Unknown_54: 6 of 8 hierarchy slots land, chance 4.6e-9 (FS 2026-12-04); hash-identical to Use_Time: the code (the base calls the set-up slot +0x10, MFDInterface's is a set-up body) chooses
 	virtual void Activate();							// 0x6583D0 (only when not active)	// NAME 5 thunk probable: override of the NAME 5 virtual
 	virtual void Deactivate();							// 0x6583F0 (only when active)	// NAME 5 thunk confirmed; was Unknown_5C
-	virtual void Unknown_60();							// 0x658410
+	virtual void Update_Render();							// 0x658410  // NAME 5 thunk confirmed; was Unknown_60: 19 of 25 hierarchy slots land, chance 3.7e-20 (FS 2026-12-04); hash-identical to Kill_Clear_Gadget: the code (a per-frame update) chooses
 	virtual bool Process_Input(int event);					// 0x658430 (a button's event: the verb's packet)  // NAME 5 [event]: the client's assert  // NAME 2 d24: override of the NAME 5 virtual
 	virtual void Set_Client_Object(ClientObjectClass *set_target);	// +0x88 0x658C90 (the target; slot +0x0C of the second base calls it with 0)  // NAME 5 thunk [set_target 3 agree]: what it holds / thunk order probable, binary.md 5.11
 	virtual void Unknown_Watch_0C() { Set_Client_Object(NULL); }	// second base's +0x0C 0x658220

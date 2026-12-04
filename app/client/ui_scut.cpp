@@ -152,7 +152,7 @@ ShortcutInterface::~ShortcutInterface()
 }
 
 
-void ShortcutInterface::Unknown_54()
+void ShortcutInterface::One_Time()
 {
 	Initialize();
 	for (int lp = 0; lp < NUM_SHORTCUT_BARS; lp++) {
@@ -161,7 +161,7 @@ void ShortcutInterface::Unknown_54()
 }
 
 
-void ShortcutInterface::Unknown_60()
+void ShortcutInterface::Update_Render()
 {
 	for (int lp = 0; lp < NUM_SHORTCUT_BARS; lp++) {
 		Bars[lp]->Unknown_612430();
@@ -179,7 +179,7 @@ void ShortcutInterface::Unknown_60()
 			}
 		}
 	}
-	MeshInterfaceClass::Unknown_60();
+	MeshInterfaceClass::Update_Render();
 }
 
 

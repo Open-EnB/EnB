@@ -23,7 +23,7 @@ BackgroundInt::~BackgroundInt()
 }
 
 // 0x53AB80
-void BackgroundInt::Unknown_54()
+void BackgroundInt::One_Time()
 {
 	Backdrop = new Null3DObjClass("NULL");
 }
@@ -120,7 +120,7 @@ void BackgroundInt::Unknown_8C(RenderObjClass *robj)  // NAME 1 neutral
 
 
 // 0x53AE30
-void BackgroundInt::Unknown_60()
+void BackgroundInt::Update_Render()
 {
 	FAIL_IF(!Get_View()) return;
 	CameraClass *camera = Get_View()->Unknown_58();

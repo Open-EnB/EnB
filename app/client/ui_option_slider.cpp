@@ -65,7 +65,7 @@ OptionSliderInterface::~OptionSliderInterface()
 }
 
 // 0x5CEFB0
-void OptionSliderInterface::Unknown_54()
+void OptionSliderInterface::One_Time()
 {
 	if (Load_Interface_Mesh("opt04a", Unknown_B836B0[Page])) {
 		int i;
@@ -117,7 +117,7 @@ void OptionSliderInterface::Deactivate()
 }
 
 // 0x5CF2E0
-void OptionSliderInterface::Unknown_60()
+void OptionSliderInterface::Update_Render()
 {
 	if (!Closed) {
 		Apply_Sound_Options(false);

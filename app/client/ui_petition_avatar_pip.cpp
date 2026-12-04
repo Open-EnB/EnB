@@ -65,7 +65,7 @@ void UIPetitionAvatarPipClass::Deactivate()
 
 
 // 0x5D4310
-void UIPetitionAvatarPipClass::Unknown_54()
+void UIPetitionAvatarPipClass::One_Time()
 {
 	Initialize();
 	FAIL_IF(!Interface_Mesh()) return;
@@ -93,7 +93,7 @@ void UIPetitionAvatarPipClass::Activate()
 }
 
 // 0x5D4660
-void UIPetitionAvatarPipClass::Unknown_60()
+void UIPetitionAvatarPipClass::Update_Render()
 {
 	if (Pip) {
 		Pip->Update_Avatar(NULL, 0, Avatar.Peek());

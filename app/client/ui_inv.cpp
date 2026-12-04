@@ -111,9 +111,9 @@ void UIInvStripClass::Add(RenderObjClass *robj)
 }
 
 // 0x59F2C0
-void UIInvStripClass::Unknown_54()
+void UIInvStripClass::One_Time()
 {
-	InventoryInterface::Unknown_54();
+	InventoryInterface::One_Time();
 	int count = SlotObjects.size();
 	for (int i = 0; i < count; i++) {
 		Unknown_496AE0(SlotObjects[i], true);
@@ -171,7 +171,7 @@ InventoryInterface::InventoryInterface(SpaceClientClass *client, int kind) :  //
 
 
 // 0x59F470
-void InventoryInterface::Unknown_54()
+void InventoryInterface::One_Time()
 {
 	Unknown_BE67BC->Load("fc_inv.ini");
 	switch (Kind) {
@@ -304,7 +304,7 @@ void InventoryInterface::Unknown_54()
 			break;
 	}
 	G_ASSERT(InvType != INV_NONE);
-	SlotDataInterface::Unknown_54();
+	SlotDataInterface::One_Time();
 	if (UnknownC8) {
 		Create_Shortcut_UI();
 	}
@@ -377,9 +377,9 @@ void InventoryInterface::Unknown_A4(std::string &name, int index, int arg)  // N
 
 
 // 0x59FD00
-void InventoryInterface::Unknown_7C(UIViewClass *view, bool arg)  // NAME 1 neutral
+void InventoryInterface::Change_View(UIViewClass *view, bool arg)  // NAME 1 neutral
 {
-	SlotDataInterface::Unknown_7C(view, arg);
+	SlotDataInterface::Change_View(view, arg);
 	FAIL_IF(!InvTransaction) return;
 	InvTransaction->Unknown_6908E0(view);
 }
@@ -392,9 +392,9 @@ void InventoryInterface::Deactivate()
 }
 
 // 0x59FDA0
-void InventoryInterface::Unknown_60()
+void InventoryInterface::Update_Render()
 {
-	SlotDataInterface::Unknown_60();
+	SlotDataInterface::Update_Render();
 	if (Is_Busy()) {
 		InvTransaction->Unknown_690D20();
 		if (!Is_Busy()) {

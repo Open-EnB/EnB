@@ -21,10 +21,10 @@ class UISpaceLightsClass : public ChatPanelUIBase	// NAME 3 agree qwen+sonnet: n
 public:
 	UISpaceLightsClass(SpaceClientClass *client);				// 0x586240 (deleting 0x5862E0)  // NAME 3 agree qwen+sonnet [client 3 agree]: the base's
 	virtual ~UISpaceLightsClass();						// 0x586310
-	virtual void Unknown_54();							// +0x54 0x5863D0 ('light01a': seven buttons, four sliders, the pad; Escape_Text)
+	virtual void One_Time();							// +0x54 0x5863D0 ('light01a': seven buttons, four sliders, the pad; Escape_Text)  // NAME 5 thunk confirmed; was Unknown_54: 6 of 8 hierarchy slots land, chance 4.6e-9 (FS 2026-12-04); hash-identical to Use_Time: the code (the base calls the set-up slot +0x10, MFDInterface's is a set-up body) chooses
 	virtual void Activate();							// +0x58 0x586720 (activated: the lights read, light 0)  // NAME 2 d24: override of the NAME 5 virtual
 	virtual void Deactivate();							// +0x5C 0x5867B0 (InterfaceMemberClass's when Active)	// NAME 5 thunk confirmed; was Unknown_5C: override of the slot the rows name (0x40182F, 0x403D5A, 0x40508D)
-	virtual void Unknown_60();							// +0x60 0x5867D0 (every frame: the sliders, the pad)
+	virtual void Update_Render();							// +0x60 0x5867D0 (every frame: the sliders, the pad)  // NAME 5 thunk confirmed; was Unknown_60: 19 of 25 hierarchy slots land, chance 3.7e-20 (FS 2026-12-04); hash-identical to Kill_Clear_Gadget: the code (a per-frame update) chooses
 	virtual bool Process_Input(int key);					// +0x68 0x586800 (1 exit: the lights put back; 2 save; 3-7 a light chosen)  // NAME 2 d24 [key 3 agree]: InterfaceMemberClass's / override of the NAME 5 virtual
 	void Set_Defaults();								// 0x5868D0 (the defaults: 0.5, the offsets 0.95)	// NAME 3 agree qwen+sonnet; was Unknown_5868D0
 	void Unknown_586940();								// 0x586940 (the lights read from the main view's OrbitalManagerClass)  // NAME 1 neutral

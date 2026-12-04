@@ -96,9 +96,9 @@ SpaceTalkTreeInterface::~SpaceTalkTreeInterface()
 
 
 // 0x64F430
-void SpaceTalkTreeInterface::Unknown_54()
+void SpaceTalkTreeInterface::One_Time()
 {
-	TalkTreeInterface::Unknown_54();
+	TalkTreeInterface::One_Time();
 	FAIL_IF(AvatarPIP) return;
 	AvatarPIP = new AvatarPipClass;
 }
@@ -120,9 +120,9 @@ void SpaceTalkTreeInterface::Process_Packet(TalkTreePacketClass *packet)
 }
 
 // 0x64F600
-void SpaceTalkTreeInterface::Unknown_60()
+void SpaceTalkTreeInterface::Update_Render()
 {
-	TalkTreeInterface::Unknown_60();
+	TalkTreeInterface::Update_Render();
 	if (Active) {
 		Update_Avatar();
 	}

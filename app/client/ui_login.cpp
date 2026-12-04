@@ -402,7 +402,7 @@ LoginInterface::~LoginInterface()
 
 
 // 0x5AD540
-void LoginInterface::Unknown_60()
+void LoginInterface::Update_Render()
 {
 	bool tab = false;
 	Unknown_5ADA50();

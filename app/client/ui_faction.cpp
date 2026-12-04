@@ -80,10 +80,10 @@ FactionInterface::~FactionInterface()
 }
 
 // 0x58D3C0
-void FactionInterface::Unknown_7C(UIViewClass *view, bool arg)
+void FactionInterface::Change_View(UIViewClass *view, bool arg)
 {
-	FactionPanel->Unknown_7C(view, false);
-	MeshInterfaceClass::Unknown_7C(view, arg);
+	FactionPanel->Change_View(view, false);
+	MeshInterfaceClass::Change_View(view, arg);
 }
 
 
@@ -113,14 +113,14 @@ void FactionInterface::Unknown_7C(UIViewClass *view, bool arg)
 
 
 // 0x58D400
-void FactionInterface::Unknown_54()
+void FactionInterface::One_Time()
 {
 	FAIL_IF(!InterfaceMesh) return;
 	RefCountPtr<RenderObjClass> mesh = Create_Peek(InterfaceMesh->Peek_Mesh_Object());
 	FAIL_IF(!mesh) return;
 
 	FactionPanel = Create_NEW(new FactionPanelInterface(Client->As_Space_Client()));
-	FactionPanel->Unknown_54();
+	FactionPanel->One_Time();
 
 	TheFontManager->Add(InterfaceMesh->Peek_Mesh_Object());
 	AffiliationFont = Create_Peek(TheFontManager->Get_Style("AFFILIATED_TSI30A", InterfaceMesh->Peek_Mesh_Object()));
@@ -176,7 +176,7 @@ void FactionInterface::Deactivate()
 }
 
 // 0x58DAB0
-void FactionInterface::Unknown_60()
+void FactionInterface::Update_Render()
 {
 	SpaceClientClass *sclient = Client->As_Space_Client();
 	FAIL_IF(!sclient) return;
@@ -185,7 +185,7 @@ void FactionInterface::Unknown_60()
 	FAIL_IF(!ad_player) return;
 
 	Unknown_58DC20(false);
-	MeshInterfaceClass::Unknown_60();
+	MeshInterfaceClass::Update_Render();
 }
 
 // 0x58DB30

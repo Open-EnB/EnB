@@ -77,17 +77,17 @@ public:
 	InterfaceMemberClass(UIViewClass *view, SceneClass *scene);										// 0x540A90 (+0x48 the view, +0x44 the scene, referenced)  // NAME 3 agree qwen+sonnet [view 2 builder, scene 2 builder]: the member's; scene was int unknown, 14 callers pass a layer's Peek_Scene() assert '!View' / neutral
 	virtual ~InterfaceMemberClass();																// 0x540E90 (slot 0x540D00; G_ASSERT '!View')  // NAME 5 thunk confirmed
 	static SignalMap &Get_Signal_Map();													// 0x540A20: the function-local static 0xBE5AF0 (the chat panel's, chat window's and font option's events)  // NAME 2: as GadgetClass's and ControlKeysManager's
-	virtual void Unknown_54() { Initialize(); }												// 0x515690 (the slot +0x10; inline: emitted next to smouse.cpp); Init calls it after construction
+	virtual void One_Time() { Initialize(); }												// 0x515690 (the slot +0x10; inline: emitted next to smouse.cpp); Init calls it after construction  // NAME 5 thunk confirmed; was Unknown_54: 6 of 8 hierarchy slots land, chance 4.6e-9 (FS 2026-12-04); hash-identical to Use_Time: the code (the base calls the set-up slot +0x10, MFDInterface's is a set-up body) chooses
 	virtual void Activate();																// 0x541010 (activates: G_ASSERT '!PartialDeactivatedGadget')  // NAME 2 d24: override of the NAME 5 virtual
 	virtual void Deactivate();																// 0x541210 (deactivates when Active)	// NAME 5 thunk confirmed; was Unknown_5C: override of the slot the rows name (0x40182F, 0x403D5A, 0x40508D)
-	virtual void Unknown_60();																// 0x540C70 (the views' slot +0x14 under a sort object when Active)  // NAME 1 neutral
+	virtual void Update_Render();																// 0x540C70 (the views' slot +0x14 under a sort object when Active)  // NAME 5 thunk confirmed; was Unknown_60: 19 of 25 hierarchy slots land, chance 3.7e-20 (FS 2026-12-04); hash-identical to Kill_Clear_Gadget: the code (a per-frame update) chooses
 	virtual void Unknown_64() {}															// 0x5156B0 (the views' slot +0x14 otherwise)
 	virtual bool Process_Input(int key) { return(false); }										// 0x5156D0  // NAME 2 d24: override of the NAME 5 virtual
 	virtual void Unknown_6C(INIClass &ini) {}												// 0x5156F0 (the views' 0x6B4900: SpaceClientClass 0x745080 saves settings.ini through it)  // NAME 3 agree qwen+sonnet [ini]: what 0x745080 passes
 	virtual void Add_Keys(ControlKeysManager *manager) {}							// 0x515710	// NAME 3 agree qwen+sonnet; was Unknown_70
 	virtual void Remove_Control_Keys(ControlKeysManager *manager) {}							// 0x515730	// NAME 5 thunk confirmed; was Set_Control_Keys: override of the slot the rows name (0x405862, 0x40816B, 0x40B0F5); override of the NAME 5 virtual
 	virtual bool Unknown_78(GlobalErrorPacketClass *packet) { return(false); }									// 0x515750 ( tsk_login.h's screens: the global error packet)  // NAME 1 [packet 2]: LoginTaskClass::Handle_Global_Error 0x76B000, the only caller, passes its packet
-	virtual void Unknown_7C(UIViewClass *view, bool arg);									// 0x5412F0 (onto the view, off the old one; the views' slot +0x10 passes NULL, 0)  // NAME 1 [view, arg]: what the callers pass
+	virtual void Change_View(UIViewClass *view, bool arg);									// 0x5412F0 (onto the view, off the old one; the views' slot +0x10 passes NULL, 0)  // NAME 5 thunk confirmed [view 1, arg 1]; was Unknown_7C: 8 of 9 hierarchy slots land, chance 3.6e-15 (FS 2026-12-04)
 	virtual void Partial_Deactivate();																// 0x541550 (FAIL_IF 'PartialDeactivatedGadget', '!Active')	// NAME 3 agree qwen+sonnet; was Unknown_80
 	virtual void Unknown_84();																// 0x541690 (FAIL_IF '!PartialDeactivatedGadget', '!Active')  // NAME 1 neutral
 	InterfaceStaticSortListClass *Get_Static_Sort_List();											// 0x541800 (the view's scene's +0x9C, the asserts' 'ssl'; local_interface_sort.cpp's 0x6E0E80 calls it)	// NAME 3 agree qwen+sonnet; was Unknown_541800

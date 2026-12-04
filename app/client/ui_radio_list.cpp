@@ -50,7 +50,7 @@ RadioListInterface::~RadioListInterface()
 }
 
 // 0x5E78B0
-void RadioListInterface::Unknown_54()
+void RadioListInterface::One_Time()
 {
 	if (Load_Interface_Mesh("cht02", "cht02.ini")) {
 		int i;
@@ -103,7 +103,7 @@ void RadioListInterface::Deactivate()
 }
 
 // 0x5E7DA0
-void RadioListInterface::Unknown_60()
+void RadioListInterface::Update_Render()
 {
 	Update_Top();
 	Unknown_5E84F0();

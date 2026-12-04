@@ -79,12 +79,12 @@ class ManufacturingInterface : public MeshInterfaceClass  // NAME 5 thunk confir
 public:
 	ManufacturingInterface(StarbaseViewClass *view, const LayerClass &layer);	// 0x5AFA00 (0xBC8 bytes: 0x69F8F0's new)  // NAME 5 thunk confirmed [view 2, layer 2]
 	virtual ~ManufacturingInterface();								// 0x5AFCD0 (slot 0x5AFCA0)  // NAME 5 thunk confirmed
-	virtual void Unknown_54();							// 0x5AFFC0  // NAME 1 neutral
+	virtual void One_Time();							// 0x5AFFC0  // NAME 5 thunk confirmed; was Unknown_54: 6 of 8 hierarchy slots land, chance 4.6e-9 (FS 2026-12-04); hash-identical to Use_Time: the code (the base calls the set-up slot +0x10, MFDInterface's is a set-up body) chooses
 	virtual void Activate();							// 0x5B0BB0  // NAME 2 d24: override of the NAME 5 virtual
 	virtual void Deactivate();							// 0x5B10A0	// NAME 5 thunk confirmed; was Unknown_5C: override of the slot the rows name (0x40182F, 0x403D5A, 0x40508D)
-	virtual void Unknown_60();							// 0x5B1230  // NAME 1 neutral
+	virtual void Update_Render();							// 0x5B1230  // NAME 5 thunk confirmed; was Unknown_60: 19 of 25 hierarchy slots land, chance 3.7e-20 (FS 2026-12-04); hash-identical to Kill_Clear_Gadget: the code (a per-frame update) chooses
 	virtual bool Process_Input(int key);					// 0x5B16C0  // NAME 1 [key]: InterfaceMemberClass's  // NAME 2 d24: override of the NAME 5 virtual
-	virtual void Unknown_7C(UIViewClass *view, bool arg);	// 0x5B0B40 (InterfaceMemberClass's, then the three sub-windows')  // NAME 1 neutral [view 1, arg 1]: InterfaceMemberClass's
+	virtual void Change_View(UIViewClass *view, bool arg);	// 0x5B0B40 (InterfaceMemberClass's, then the three sub-windows')  // NAME 5 thunk confirmed [view 1, arg 1]; was Unknown_7C: 8 of 9 hierarchy slots land, chance 3.6e-15 (FS 2026-12-04)
 	void Unknown_5B1AF0(int index, bool show, const char *text);	// 0x5B1AF0 (FAIL_IF '!font', l.651): a text of Unknown_B81868 set and shown  // NAME 1 [index, show, text]: neutral
 	void Unknown_5B1C20(int level);						// 0x5B1C20: level picked again: the known formulas (G_ASSERT 'list', l.685)  // NAME 1 [level]: neutral; NAME 2 builder [list]: the assert's
 	void Unknown_5B1ED0(int row);						// 0x5B1ED0: row picked on level 3, its item id asked for  // NAME 1 [row]: neutral

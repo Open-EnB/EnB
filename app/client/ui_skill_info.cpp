@@ -217,12 +217,12 @@ bool SkillInfoInterface::Process_Input(int key)
 }
 
 // 0x62C9B0
-void SkillInfoInterface::Unknown_60()
+void SkillInfoInterface::Update_Render()
 {
 	if (UnknownB0) {
 		UnknownA8 = !UnknownB0->Unknown2C_02;
 	}
-	SlotInfoInterface::Unknown_60();
+	SlotInfoInterface::Update_Render();
 }
 
 

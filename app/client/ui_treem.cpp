@@ -102,7 +102,7 @@ UITreeMClass::UITreeMClass(UIMeshClass &mesh, UIViewClass *view, LayerClass *lay
 }
 
 
-void UITreeMClass::Unknown_54()
+void UITreeMClass::One_Time()
 {
 }
 
@@ -181,7 +181,7 @@ void UITreeMClass::Deactivate()
 }
 
 
-void UITreeMClass::Unknown_60()
+void UITreeMClass::Update_Render()
 {
 	Refresh();
 }

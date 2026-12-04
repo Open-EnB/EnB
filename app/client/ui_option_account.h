@@ -12,7 +12,7 @@ class OptionAccountInterface : public ChatPanelUIBase  // NAME 5 thunk confirmed
 public:
 	OptionAccountInterface(SpaceClientClass *client, int mode);	// 0x5C8870 (deleting 0x5C88C0)  // NAME 5 thunk confirmed [client 2, mode 2]
 	virtual ~OptionAccountInterface();					// 0x5C88F0  // NAME 5 thunk confirmed
-	virtual void Unknown_54();							// +0x54 0x5C8980 ('opt05a': the buttons 'exit' and 'ok', the texts, Escape_Text)  // NAME 1 neutral
+	virtual void One_Time();							// +0x54 0x5C8980 ('opt05a': the buttons 'exit' and 'ok', the texts, Escape_Text)  // NAME 5 thunk confirmed; was Unknown_54: 6 of 8 hierarchy slots land, chance 4.6e-9 (FS 2026-12-04); hash-identical to Use_Time: the code (the base calls the set-up slot +0x10, MFDInterface's is a set-up body) chooses
 	virtual void Activate();							// +0x58 0x5C8A90 (the base's when not Active)  // NAME 2 d24: override of the NAME 5 virtual
 	virtual void Deactivate();							// +0x5C 0x5C8AB0 (InterfaceMemberClass's when Active)	// NAME 5 thunk confirmed; was Unknown_5C: override of the slot the rows name (0x40182F, 0x403D5A, 0x40508D)
 	virtual bool Process_Input(int key);					// +0x68 0x5C8AD0 (1 exit; 2 ok: the chat panel's page 5 in mode 1, else 1)  // NAME 2 d24 [key 3 agree]: InterfaceMemberClass's / override of the NAME 5 virtual

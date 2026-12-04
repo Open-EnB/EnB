@@ -23,10 +23,10 @@ class OptionControlKeysInterface : public ChatPanelUIBase  // NAME 5 thunk confi
 public:
 	OptionControlKeysInterface(SpaceClientClass *client, bool mode);	// 0x5CA010 (deleting 0x5CA180)  // NAME 3 agree qwen+sonnet [client 1 neutral, mode 1 neutral]: what it does with them
 	virtual ~OptionControlKeysInterface();				// 0x5CA1B0  // NAME 5 thunk confirmed
-	virtual void Unknown_54();							// +0x54 0x5CA330 ('tsi31a': the buttons, the rows, the slider, the key-press gadget, Escape_Text)  // NAME 1 neutral
+	virtual void One_Time();							// +0x54 0x5CA330 ('tsi31a': the buttons, the rows, the slider, the key-press gadget, Escape_Text)  // NAME 5 thunk confirmed; was Unknown_54: 6 of 8 hierarchy slots land, chance 4.6e-9 (FS 2026-12-04); hash-identical to Use_Time: the code (the base calls the set-up slot +0x10, MFDInterface's is a set-up body) chooses
 	virtual void Activate();							// +0x58 0x5CA910 (FAIL_IF '!key_manager'; the base's when not Active)  // NAME 2 d24: override of the NAME 5 virtual
 	virtual void Deactivate();							// +0x5C 0x5CA980 (the dialog box closed; InterfaceMemberClass's when Active)	// NAME 5 thunk confirmed; was Unknown_5C: override of the slot the rows name (0x40182F, 0x403D5A, 0x40508D)
-	virtual void Unknown_60();							// +0x60 0x5CB000 (the key taken, checked and set; the dialog box's answer)  // NAME 1 neutral
+	virtual void Update_Render();							// +0x60 0x5CB000 (the key taken, checked and set; the dialog box's answer)  // NAME 5 thunk confirmed; was Unknown_60: 19 of 25 hierarchy slots land, chance 3.7e-20 (FS 2026-12-04); hash-identical to Kill_Clear_Gadget: the code (a per-frame update) chooses
 	virtual bool Process_Input(int key);					// +0x68 0x5CA9F0 (1 exit, 2 cancel, 3 ok; 4 / 5 the default sets; 6-11 the sets; 13 the slider; 15-36 the keys)  // NAME 2 d24 [key 3 agree]: InterfaceMemberClass's / override of the NAME 5 virtual
 
 	void Set_Context(int context);						// 0x5CB8F0 (FAIL_IF '!key_manager': the mappings of one set, the slider reset)  // NAME 3 agree qwen+sonnet [context, Set_Context 1 neutral]: ControlKeyDefStruct's

@@ -94,9 +94,9 @@ void CockpitInventoryInterface::Deactivate()
 }
 
 // @0x585500
-void CockpitInventoryInterface::Unknown_54()
+void CockpitInventoryInterface::One_Time()
 {
-	InventoryInterface::Unknown_54();
+	InventoryInterface::One_Time();
 	Mesh = new UIMeshClass("PSI09A", 1);
 	RefCountPtr<RenderObjClass> robj = Create_Peek(Mesh->Peek_Object());
 	FAIL_IF(!robj) return;
@@ -127,7 +127,7 @@ bool CockpitInventoryInterface::Process_Input(int key)
 }
 
 // @0x5857C0
-void CockpitInventoryInterface::Unknown_60()
+void CockpitInventoryInterface::Update_Render()
 {
 	Mesh->Process();
 	if (Unknown0E1) {
@@ -136,7 +136,7 @@ void CockpitInventoryInterface::Unknown_60()
 			Unknown0E1 = false;
 		}
 	}
-	InventoryInterface::Unknown_60();
+	InventoryInterface::Update_Render();
 }
 
 // @0x585840

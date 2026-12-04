@@ -46,9 +46,9 @@ UIMountClass::UIMountClass(SpaceClientClass *client, CameraClass *camera, int ki
 }
 
 // 0x5C74A0
-void UIMountClass::Unknown_54()
+void UIMountClass::One_Time()
 {
-	InventoryInterface::Unknown_54();
+	InventoryInterface::One_Time();
 	Build_Mount_Points();
 }
 

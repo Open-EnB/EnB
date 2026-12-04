@@ -22,12 +22,12 @@ class RefineryInterface : public MeshInterfaceClass  // NAME 5 thunk confirmed; 
 public:
 	RefineryInterface(StarbaseViewClass *view, const LayerClass &layer);	// 0x5EB810 (0xB08 bytes: 0x69F8F0's new)  // NAME 5 thunk confirmed [view 2, layer 2]
 	virtual ~RefineryInterface();							// 0x5EBA50 (G_ASSERT 'State == UI_CLOSED', l.94; deleting 0x5EBA20)  // NAME 5 thunk confirmed
-	virtual void Unknown_54();							// 0x5EBC30  // NAME 1 neutral
+	virtual void One_Time();							// 0x5EBC30  // NAME 5 thunk confirmed; was Unknown_54: 6 of 8 hierarchy slots land, chance 4.6e-9 (FS 2026-12-04); hash-identical to Use_Time: the code (the base calls the set-up slot +0x10, MFDInterface's is a set-up body) chooses
 	virtual void Activate();							// 0x5EC270  // NAME 2 d24: override of the NAME 5 virtual
 	virtual void Deactivate();							// 0x5EC570	// NAME 5 thunk confirmed; was Unknown_5C: override of the slot the rows name (0x40182F, 0x403D5A, 0x40508D)
-	virtual void Unknown_60();							// 0x5EC6D0  // NAME 1 neutral
+	virtual void Update_Render();							// 0x5EC6D0  // NAME 5 thunk confirmed; was Unknown_60: 19 of 25 hierarchy slots land, chance 3.7e-20 (FS 2026-12-04); hash-identical to Kill_Clear_Gadget: the code (a per-frame update) chooses
 	virtual bool Process_Input(int key);					// 0x5EC990  // NAME 2 d24 [key 3 agree]: InterfaceMemberClass's / override of the NAME 5 virtual
-	virtual void Unknown_7C(UIViewClass *view, bool arg);	// 0x5EC220 (InterfaceMemberClass's, then the two sub-windows')  // NAME 1 neutral [view 1, arg 1]: InterfaceMemberClass's
+	virtual void Change_View(UIViewClass *view, bool arg);	// 0x5EC220 (InterfaceMemberClass's, then the two sub-windows')  // NAME 5 thunk confirmed [view 1, arg 1]; was Unknown_7C: 8 of 9 hierarchy slots land, chance 3.6e-15 (FS 2026-12-04)
 	void Set_Text(int index, bool show, const char *text);	// 0x5ECBB0 (FAIL_IF '!font', l.390): a text of Unknown_B85C48 set and shown  // NAME 3 agree qwen+sonnet [index 1 neutral, show 1 neutral, text 1 neutral]; was Unknown_5ECBB0: as ui_manu.h's 0x5B1AF0
 	void Select_Row(int row);						// 0x5ECCE0: row picked, its item id asked for  // NAME 3 agree qwen+sonnet [row 3 agree]; was Unknown_5ECCE0: neutral
 	void Unknown_5ECDD0(int row);						// 0x5ECDD0: the row's text highlighted when it is the pick  // NAME 3 agree qwen+sonnet [row]: neutral

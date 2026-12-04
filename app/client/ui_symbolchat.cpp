@@ -240,15 +240,15 @@ bool SymbolChatInterface::Process_Input(int key)
 }
 
 // 0x64B200
-void SymbolChatInterface::Unknown_7C(UIViewClass *view, bool arg)  // NAME 1 neutral
+void SymbolChatInterface::Change_View(UIViewClass *view, bool arg)  // NAME 1 neutral
 {
 	if (View != view) {
-		InterfaceMemberClass::Unknown_7C(view, arg);
+		InterfaceMemberClass::Change_View(view, arg);
 	}
 }
 
 // 0x64B230
-void SymbolChatInterface::Unknown_60()
+void SymbolChatInterface::Update_Render()
 {
 	if (Active) {
 		float x;

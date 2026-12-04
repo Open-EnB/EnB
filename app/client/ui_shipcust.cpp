@@ -647,7 +647,7 @@ ShipCustomizeInterface::~ShipCustomizeInterface()
 
 
 // @0x622FC0
-void ShipCustomizeInterface::Unknown_60()
+void ShipCustomizeInterface::Update_Render()
 {
 	if (NameGadget) {
 		bool changed = NameGadget->Dirty;

@@ -14,7 +14,7 @@ class OptionCheckInterface : public ChatPanelUIBase  // NAME 5 thunk confirmed; 
 public:
 	OptionCheckInterface(SpaceClientClass *client, int page, bool mode);	// 0x5C9910 (deleting 0x5C9990)  // NAME 3 agree qwen+sonnet [client 1 neutral, page 1 neutral, mode 1 neutral]: what it does with them
 	virtual ~OptionCheckInterface();						// 0x5C99C0  // NAME 5 thunk confirmed
-	virtual void Unknown_54();							// +0x54 0x5C9A50 ('opt03a': the buttons 'exit', 'ok', 'cancel', the 12 checks, Escape_Text)  // NAME 1 neutral
+	virtual void One_Time();							// +0x54 0x5C9A50 ('opt03a': the buttons 'exit', 'ok', 'cancel', the 12 checks, Escape_Text)  // NAME 5 thunk confirmed; was Unknown_54: 6 of 8 hierarchy slots land, chance 4.6e-9 (FS 2026-12-04); hash-identical to Use_Time: the code (the base calls the set-up slot +0x10, MFDInterface's is a set-up body) chooses
 	virtual void Activate();							// +0x58 0x5C9C00 (the checks from the options, then the base's, when not Active)  // NAME 2 d24: override of the NAME 5 virtual
 	virtual void Deactivate();							// +0x5C 0x5C9CE0 (InterfaceMemberClass's when Active)	// NAME 5 thunk confirmed; was Unknown_5C: override of the slot the rows name (0x40182F, 0x403D5A, 0x40508D)
 	virtual bool Process_Input(int key);					// +0x68 0x5C9D00 (1 exit; 2 ok: 0x5C9F20; 3 cancel; 5-16 the checks)  // NAME 2 d24 [key 3 agree]: InterfaceMemberClass's / override of the NAME 5 virtual

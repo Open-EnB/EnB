@@ -87,7 +87,7 @@ UIPTMisClass::~UIPTMisClass()
 }
 
 // 0x5DECF0
-void UIPTMisClass::Unknown_54()
+void UIPTMisClass::One_Time()
 {
 	Initialize();
 }
@@ -167,7 +167,7 @@ void UIPTMisClass::Deactivate()
 }
 
 // 0x5DF200
-void UIPTMisClass::Unknown_60()
+void UIPTMisClass::Update_Render()
 {
 }
 

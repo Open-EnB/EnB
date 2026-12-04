@@ -28,7 +28,7 @@ FoundersWindowClass::~FoundersWindowClass()
 }
 
 // @0x59DFA0
-void FoundersWindowClass::Unknown_54()
+void FoundersWindowClass::One_Time()
 {
 	if (Load_Interface_Mesh("founders00a", "fa_founders00a.ini")) {
 		for (int i = 0; i < 2; i++) {

@@ -90,9 +90,9 @@ SkillsInterface::~SkillsInterface()
 }
 
 // 0x62D330
-void SkillsInterface::Unknown_54()
+void SkillsInterface::One_Time()
 {
-	SlotDataInterface::Unknown_54();
+	SlotDataInterface::One_Time();
 	Create_Shortcut_UI();
 }
 

@@ -47,7 +47,7 @@ WebInterface::~WebInterface()
 }
 
 // @0x65A250
-void WebInterface::Unknown_54()
+void WebInterface::One_Time()
 {
 	for (int id = 0; id < 2; id++) {
 		RefCountPtr<RenderObjClass> robj = Create_Get(InterfaceMesh->Peek_Object()->Get_Sub_Object_By_Name(Unknown_B8C58C[id]));
@@ -83,13 +83,13 @@ void WebInterface::Deactivate()
 }
 
 // @0x65A530
-void WebInterface::Unknown_60()
+void WebInterface::Update_Render()
 {
 	if (Unknown0B4 && --Unknown0B4 == 0) {
 		RefCountPtr<RenderObjClass> browser = Create_Get(InterfaceMesh->Peek_Object()->Get_Sub_Object_By_Name("BROWSER"));
 		Unknown_7CA2D0()->Open_Browser(BROWSER_PIT, browser.Peek(), NULL);
 	}
-	MeshInterfaceClass::Unknown_60();
+	MeshInterfaceClass::Update_Render();
 }
 
 // @0x65A620

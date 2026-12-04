@@ -76,7 +76,7 @@ const char *ExitButtonText[1];	// NAME 3 agree qwen+sonnet; was Unknown_BE5D70: 
 
 
 // @0x5DB2D0
-void PopupBrowserInterface::Unknown_54()
+void PopupBrowserInterface::One_Time()
 {
 	if (Load_Interface_Mesh("JWEB01", "fc_jweb01.ini")) {
 		ExitButton = Add_Button(1, ExitButtonName[0], ExitButtonText[0]);
@@ -126,7 +126,7 @@ bool PopupBrowserInterface::Process_Input(int id)
 }
 
 // @0x5DB580
-void PopupBrowserInterface::Unknown_60()
+void PopupBrowserInterface::Update_Render()
 {
 	if (UnknownA4 && --UnknownA4 == 0) {
 		RenderObjClass *browser = InterfaceMesh->Get_Sub_Object_By_Name("BROWSER");

@@ -72,7 +72,7 @@ void ViewClass::Shutdown()
 		objects.push_back(Create_Peek(node->Data()));
 	}
 	for (std::vector<RefCountPtr<InterfaceMemberClass> >::iterator i = objects.begin(); i != objects.end(); i++) {  // NAME 2 builder
-		(*i)->Unknown_7C(NULL, 0);
+		(*i)->Change_View(NULL, 0);
 	}
 	node = InterfaceObjects.Head();
 	G_ASSERT(!node);
@@ -85,7 +85,7 @@ void ViewClass::Process()
 		InterfaceMemberClass *inter = node->Data();  // NAME 2 builder
 		if (inter->Active) {
 			InterfaceSortScopeClass sort(inter);
-			inter->Unknown_60();
+			inter->Update_Render();
 		} else {
 			inter->Unknown_64();
 		}

@@ -102,10 +102,10 @@ UIPdaEquipClass::UIPdaEquipClass(SpaceClientClass *client) :
 
 
 // @0x5D1250
-void UIPdaEquipClass::Unknown_54()
+void UIPdaEquipClass::One_Time()
 {
 	InterfaceSortScopeClass scope(this);
-	InventoryInterface::Unknown_54();
+	InventoryInterface::One_Time();
 	InterfaceMesh = Create_Get(WW3DAssetManager::Get_Instance()->Create_Render_Obj("tsi07a"));
 	FAIL_IF(!InterfaceMesh) return;
 	bool failed = false;
@@ -185,9 +185,9 @@ UIPdaEquipClass::~UIPdaEquipClass()
 
 
 // @0x5D1C60
-void UIPdaEquipClass::Unknown_7C(UIViewClass *view, bool arg)
+void UIPdaEquipClass::Change_View(UIViewClass *view, bool arg)
 {
-	InventoryInterface::Unknown_7C(view, arg);
+	InventoryInterface::Change_View(view, arg);
 	InterfaceMesh->Get_Sub_Object_By_Name("ship");
 }
 
@@ -263,9 +263,9 @@ void UIPdaEquipClass::Deactivate()
 
 
 // @0x5D2150
-void UIPdaEquipClass::Unknown_60()
+void UIPdaEquipClass::Update_Render()
 {
-	InventoryInterface::Unknown_60();
+	InventoryInterface::Update_Render();
 	StatsDisplay->Unknown_6A34E0(false);
 	Unknown_5D2B90();
 }

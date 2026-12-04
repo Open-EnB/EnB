@@ -308,14 +308,14 @@ void TextEditorGadget::Unknown_6C()
 }
 
 // @0x672740
-void TextEditorGadget::Unknown_74()
+void TextEditorGadget::Add_Layer()
 {
 	RefCountPtr<SceneClass> scene = Create_Peek(Layer.Peek_Scene());
 	Cursor->Set_Scene(scene);
 }
 
 // @0x6727E0
-void TextEditorGadget::Unknown_78()
+void TextEditorGadget::Remove_Layer()
 {
 	Cursor->Set_Scene(NULL);
 }

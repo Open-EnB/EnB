@@ -289,7 +289,7 @@ ClassSelectInterface::~ClassSelectInterface()
 
 
 // @0x5754E0
-void ClassSelectInterface::Unknown_60()
+void ClassSelectInterface::Update_Render()
 {
 	Update_Planet_Rotation();
 	Unknown_577D30();

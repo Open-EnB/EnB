@@ -73,7 +73,7 @@ FactionPanelInterface::~FactionPanelInterface()  // NAME 5 thunk C: binary.md 5.
 
 
 
-void FactionPanelInterface::Unknown_54()  // NAME 1 neutral: placeholder or filler name, not examined in the class rename
+void FactionPanelInterface::One_Time()  // NAME 1 neutral: placeholder or filler name, not examined in the class rename
 {
 	ExitButton = new ButtonGadgetClass(InterfaceMesh, "EXIT01", 0x55, 3);
 	Unknown64.Unknown_6870E0(ExitButton, 1, View, 1, 0);

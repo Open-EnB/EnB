@@ -87,7 +87,7 @@ OptionChannelInterface::~OptionChannelInterface()
 }
 
 // 0x5C8EF0
-void OptionChannelInterface::Unknown_54()
+void OptionChannelInterface::One_Time()
 {
 	if (Load_Interface_Mesh("opt06a", "fa_opt06a.ini")) {
 		int i;

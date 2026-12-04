@@ -94,7 +94,7 @@ InterfaceMemberClass::InterfaceMemberClass(UIViewClass *view, SceneClass *scene)
 	GadgetClass::Get_Signal_Map().Add((void *)this, this, &InterfaceMemberClass::On_Gadget_Group_To_Front);
 }
 
-void InterfaceMemberClass::Unknown_60()
+void InterfaceMemberClass::Update_Render()
 {
 }
 
@@ -264,7 +264,7 @@ void InterfaceMemberClass::Deactivate()
 
 
 // (arg is a bool: the client tests it as a byte; intrface.h and its eight overriders say so, P-UI-3)
-void InterfaceMemberClass::Unknown_7C(UIViewClass *view, bool arg)  // NAME 1 neutral
+void InterfaceMemberClass::Change_View(UIViewClass *view, bool arg)  // NAME 1 neutral
 {
 	if (view == View) {
 		if (View && arg) {

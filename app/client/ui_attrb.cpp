@@ -141,7 +141,7 @@ AttributesInterface::~AttributesInterface()
 }
 
 // @0x546DD0
-void AttributesInterface::Unknown_54()
+void AttributesInterface::One_Time()
 {
 	InterfaceMesh = Create_NEW(WW3DAssetManager::Get_Instance()->Create_Render_Obj("TSI12A"));
 	Unknown_BE67BC->Load("fa_att.ini");
@@ -161,9 +161,9 @@ void AttributesInterface::Unknown_54()
 }
 
 // @0x5472C0
-void AttributesInterface::Unknown_7C(UIViewClass *view, bool arg)  // NAME 1 neutral
+void AttributesInterface::Change_View(UIViewClass *view, bool arg)  // NAME 1 neutral
 {
-	InterfaceMemberClass::Unknown_7C(view, arg);
+	InterfaceMemberClass::Change_View(view, arg);
 }
 
 // @0x5472F0
@@ -199,7 +199,7 @@ void AttributesInterface::Unknown_5473B0()
 }
 
 // @0x5473F0
-void AttributesInterface::Unknown_60()
+void AttributesInterface::Update_Render()
 {
 	if (UnknownAC) {
 		UnknownAC = false;

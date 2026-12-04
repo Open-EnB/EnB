@@ -166,7 +166,7 @@ ShardInterface::~ShardInterface()
 
 // (0x616220: exact once 0x617660 names its robj local, 2026-11-28)
 // @0x616220
-void ShardInterface::Unknown_60()
+void ShardInterface::Update_Render()
 {
 	if (!UnknownD0 && !QuitBoxUp && !NarratorIntroRunning && !NarratorOutroRunning && !UnknownD4 && !UnknownD5 && !UnknownE8) {
 		if (Buttons[8]->Is_Enabled()) {

@@ -27,7 +27,7 @@ MeshInterfaceClass::~MeshInterfaceClass()
 }
 
 // 0x5BB470
-void MeshInterfaceClass::Unknown_7C(UIViewClass *view, bool arg)  // NAME 1 neutral
+void MeshInterfaceClass::Change_View(UIViewClass *view, bool arg)  // NAME 1 neutral
 {
 	if (view) {
 		Layer.Set_Scene((SceneClass *)view->Unknown_50());
@@ -36,7 +36,7 @@ void MeshInterfaceClass::Unknown_7C(UIViewClass *view, bool arg)  // NAME 1 neut
 		Layer.Set_Scene(NULL);
 		Layer.Set_Camera(NULL);
 	}
-	InterfaceMemberClass::Unknown_7C(view, arg);
+	InterfaceMemberClass::Change_View(view, arg);
 }
 
 // 0x5BB4F0
@@ -70,7 +70,7 @@ void MeshInterfaceClass::Deactivate()
 }
 
 // 0x5BB660
-void MeshInterfaceClass::Unknown_60()
+void MeshInterfaceClass::Update_Render()
 {
 	InterfaceMesh->Process();
 }

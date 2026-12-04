@@ -41,7 +41,7 @@ OptionMainInterface::~OptionMainInterface()
 }
 
 // 0x5CE350
-void OptionMainInterface::Unknown_54()
+void OptionMainInterface::One_Time()
 {
 	if (Load_Interface_Mesh("opt01a", "fa_opt01a.ini")) {
 		for (int i = 0; i < 8; i++) {

@@ -129,19 +129,19 @@ Unknown5DB670InterfaceClass::~Unknown5DB670InterfaceClass()
 }
 
 // 0x5DBB00
-void Unknown5DB670InterfaceClass::Unknown_7C(UIViewClass *view, bool arg)
+void Unknown5DB670InterfaceClass::Change_View(UIViewClass *view, bool arg)
 {
 	if (View) {
 		Model->Remove();
 	}
-	InterfaceMemberClass::Unknown_7C(view, arg);
+	InterfaceMemberClass::Change_View(view, arg);
 	if (View) {
 		Model->Add(Layer.Peek_Scene());
 	}
 }
 
 // 0x5DBB70
-void Unknown5DB670InterfaceClass::Unknown_60()
+void Unknown5DB670InterfaceClass::Update_Render()
 {
 	float elapsed = WW3D::Get_Frame_Time() * 0.001f;
 	if (Unknown0B4 < 0.0f) {

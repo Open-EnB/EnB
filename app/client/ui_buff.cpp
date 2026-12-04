@@ -77,10 +77,10 @@ void BuffInterface::Deactivate()
 }
 
 // 0x560B90
-void BuffInterface::Unknown_60()
+void BuffInterface::Update_Render()
 {
 	Update_Buffs();
-	MeshInterfaceClass::Unknown_60();
+	MeshInterfaceClass::Update_Render();
 }
 
 // 0x560BC0

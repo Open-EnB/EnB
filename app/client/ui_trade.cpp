@@ -130,9 +130,9 @@ TradeInterface::~TradeInterface()
 
 // Exact with the sort button's set-up written in place (bool and FontSys locals, if / else), not a call of the inline 0x653A80 (F2, 2026-11-22)
 // @0x650A40
-void TradeInterface::Unknown_54()
+void TradeInterface::One_Time()
 {
-	InventoryInterface::Unknown_54();
+	InventoryInterface::One_Time();
 	InterfaceMesh = Create_NEW(WW3DAssetManager::Get_Instance()->Create_Render_Obj("ce02a"));
 	FAIL_IF(!InterfaceMesh) return;
 
@@ -264,7 +264,7 @@ void TradeInterface::Deactivate()
 }
 
 // @0x651510
-void TradeInterface::Unknown_60()
+void TradeInterface::Update_Render()
 {
 	Update_Credits(false);
 	Unknown_652FF0();
@@ -321,7 +321,7 @@ void TradeInterface::Unknown_60()
 	if (Unknown0D4[6]->Is_Enabled() != can_buy) Unknown0D4[6]->Enable(can_buy);
 	if (Unknown0D4[7]->Is_Enabled() != can_buy_stack) Unknown0D4[7]->Enable(can_buy_stack);
 	if (!PDA->Unknown_695CE0()) Deactivate();
-	InventoryInterface::Unknown_60();
+	InventoryInterface::Update_Render();
 }
 
 

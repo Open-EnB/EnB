@@ -51,12 +51,12 @@ class JobsInterface : public MeshInterfaceClass  // NAME 5 thunk confirmed; was 
 public:
 	JobsInterface(SpaceClientClass *client);						// 0x5A1170 (the starbase view's 0x69F8F0, case 8)  // NAME 3 agree qwen+sonnet [client 3 agree]: what 0x69F8F0 passes
 	virtual ~JobsInterface();								// 0x5A1540 (G_ASSERT 'State == UI_CLOSED', l.98; deleting 0x5A1510)  // NAME 5 thunk confirmed
-	virtual void Unknown_54();							// 0x5A1760  // NAME 1 neutral
+	virtual void One_Time();							// 0x5A1760  // NAME 5 thunk confirmed; was Unknown_54: 6 of 8 hierarchy slots land, chance 4.6e-9 (FS 2026-12-04); hash-identical to Use_Time: the code (the base calls the set-up slot +0x10, MFDInterface's is a set-up body) chooses
 	virtual void Activate();							// 0x5A2050  // NAME 2 d24: override of the NAME 5 virtual
 	virtual void Deactivate();							// 0x5A2480	// NAME 5 thunk confirmed; was Unknown_5C: override of the slot the rows name (0x40182F, 0x403D5A, 0x40508D)
-	virtual void Unknown_60();							// 0x5A2560  // NAME 1 neutral
+	virtual void Update_Render();							// 0x5A2560  // NAME 5 thunk confirmed; was Unknown_60: 19 of 25 hierarchy slots land, chance 3.7e-20 (FS 2026-12-04); hash-identical to Kill_Clear_Gadget: the code (a per-frame update) chooses
 	virtual bool Process_Input(int key);					// 0x5A25B0  // NAME 2 d24 [key 3 agree]: InterfaceMemberClass's / override of the NAME 5 virtual
-	virtual void Unknown_7C(UIViewClass *view, bool arg);	// 0x5A2010  // NAME 1 neutral [view 1, arg 1]: InterfaceMemberClass's
+	virtual void Change_View(UIViewClass *view, bool arg);	// 0x5A2010  // NAME 5 thunk confirmed [view 1, arg 1]; was Unknown_7C: 8 of 9 hierarchy slots land, chance 3.6e-15 (FS 2026-12-04)
 	void Select_Row(int row);						// 0x5A2730: row picked (FAIL_IFs l.358 / l.359), its description asked for  // NAME 3 agree qwen+sonnet [row 3 agree]; was Unknown_5A2730: neutral
 	void Set_Description_Text(int index, bool show, const char *text);	// 0x5A2900 (FAIL_IF '!font', l.380; no caller)  // NAME 3 agree qwen+sonnet [index 1 neutral, show 1 neutral, text 1 neutral]; was Unknown_5A2900: as ui_manu.cpp's 0x5B1AF0
 	void Set_Sort_Column(int column);					// 0x5A2A30: the sort column picked (again: the order turned round)  // NAME 3 agree qwen+sonnet [column 3 agree]; was Unknown_5A2A30: neutral

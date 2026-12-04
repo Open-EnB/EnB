@@ -66,7 +66,7 @@ OptionCheckInterface::~OptionCheckInterface()
 }
 
 // 0x5C9A50
-void OptionCheckInterface::Unknown_54()
+void OptionCheckInterface::One_Time()
 {
 	if (Load_Interface_Mesh("opt03a", Unknown_B82D78[Page])) {
 		int i;

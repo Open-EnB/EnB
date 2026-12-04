@@ -21,12 +21,12 @@ class AttributesInterface : public InterfaceMemberClass  // NAME 5 thunk confirm
 public:
 	AttributesInterface(SpaceClientClass *client, RefCountPtr<RenderObjClass> &mesh);	// 0x546A80 (the client to 0x540D30)  // NAME 5 thunk confirmed [client 2, mesh 2]
 	virtual ~AttributesInterface();						// 0x546B50 (deleting 0x546B20)  // NAME 5 thunk confirmed
-	virtual void Unknown_54();							// +0x54 0x546DD0 (the mesh, the experience display, the picture, the styles)  // NAME 1 neutral
-	virtual void Unknown_7C(UIViewClass *view, bool arg);	// +0x7C 0x5472C0 (the base's)  // NAME 1 neutral [view 1, arg 1]: InterfaceMemberClass's
+	virtual void One_Time();							// +0x54 0x546DD0 (the mesh, the experience display, the picture, the styles)  // NAME 5 thunk confirmed; was Unknown_54: 6 of 8 hierarchy slots land, chance 4.6e-9 (FS 2026-12-04); hash-identical to Use_Time: the code (the base calls the set-up slot +0x10, MFDInterface's is a set-up body) chooses
+	virtual void Change_View(UIViewClass *view, bool arg);	// +0x7C 0x5472C0 (the base's)  // NAME 5 thunk confirmed [view 1, arg 1]; was Unknown_7C: 8 of 9 hierarchy slots land, chance 3.6e-15 (FS 2026-12-04)
 	virtual void Activate();							// +0x58 0x5472F0 (onto the tab mesh, every text set)  // NAME 2 d24: override of the NAME 5 virtual
 	virtual void Deactivate();							// +0x5C 0x547370	// NAME 5 thunk confirmed; was Unknown_5C: override of the slot the rows name (0x40182F, 0x403D5A, 0x40508D)
-	void Unknown_5473B0();								// 0x5473B0 (the picture's avatar unless +0xAC; StarbaseInterface::Unknown_60 calls it)  // NAME 1 neutral
-	virtual void Unknown_60();							// +0x60 0x5473F0 (every frame: the picture, the changed texts)  // NAME 1 neutral
+	void Unknown_5473B0();								// 0x5473B0 (the picture's avatar unless +0xAC; StarbaseInterface::Update_Render calls it)  // NAME 1 neutral
+	virtual void Update_Render();							// +0x60 0x5473F0 (every frame: the picture, the changed texts)  // NAME 5 thunk confirmed; was Unknown_60: 19 of 25 hierarchy slots land, chance 3.7e-20 (FS 2026-12-04); hash-identical to Kill_Clear_Gadget: the code (a per-frame update) chooses
 	virtual bool Process_Input(int key);					// +0x68 0x547550 (false)  // NAME 1 [key]: InterfaceMemberClass's  // NAME 2 d24: override of the NAME 5 virtual
 	void Unknown_547570();								// 0x547570 (the name and the class; G_ASSERT 'avatar' line 237)  // NAME 1 neutral
 	int Set_Level_Text(const DeltaTemplate<int> *field, const char *style);	// 0x547730 (the field's value, or -1, into the style; 0x5477C0 inlines it)  // NAME 3 agree qwen+sonnet [field 1 neutral, style 1 neutral]; was Unknown_547730: neutral
@@ -59,7 +59,7 @@ class SkillPanelClass : public MeshInterfaceClass	// NAME 3 agree qwen+sonnet; w
 public:
 	SkillPanelClass(SpaceClientClass *client);				// 0x5482B0 (0xDC bytes)  // NAME 1 [client]: as BioInterface's
 	virtual ~SkillPanelClass();						// 0x548440 (deleting 0x548410)
-	virtual void Unknown_54();							// 0x548610 (the buttons, the styles, the gadget)
+	virtual void One_Time();							// 0x548610 (the buttons, the styles, the gadget)  // NAME 5 thunk confirmed; was Unknown_54: 6 of 8 hierarchy slots land, chance 4.6e-9 (FS 2026-12-04); hash-identical to Use_Time: the code (the base calls the set-up slot +0x10, MFDInterface's is a set-up body) chooses
 	virtual bool Process_Input(int key);					// 0x548C50 (key 1 closes, key 2 sends SkillPacketClass)  // NAME 1 [key]: InterfaceMemberClass's  // NAME 2 d24: override of the NAME 5 virtual
 	void Unknown_548D60(class SkillDataClass *list, int skill, int index);	// 0x548D60: the selected skill's texts (ui_attrb_skills.cpp calls it)  // NAME 3 agree qwen+sonnet [skill, list 1 neutral, index 1 neutral]: as ui_attrb_skills.cpp's
 	void Set_Upgrade_Enabled(bool on);						// 0x5494E0 ('UPGRADE' on, its style shown and the requirement hidden; or the other way)  // NAME 3 agree qwen+sonnet [on 3 agree]; was Unknown_5494E0: neutral

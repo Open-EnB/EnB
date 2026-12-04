@@ -19,10 +19,10 @@ class BackgroundInt : public InterfaceMemberClass  // NAME 5 thunk confirmed; wa
 public:
 	BackgroundInt(UIViewClass *view, SimpleSceneClass *scene);	// 0x53AA30  // NAME 5 thunk confirmed [view 2, scene 2]
 	virtual ~BackgroundInt();										// 0x53AAB0 (deleting 0x53AA80)  // NAME 5 thunk confirmed
-	virtual void Unknown_54();											// 0x53AB80: the backdrop's NULL object  // NAME 1 neutral
+	virtual void One_Time();											// 0x53AB80: the backdrop's NULL object  // NAME 5 thunk confirmed; was Unknown_54: 6 of 8 hierarchy slots land, chance 4.6e-9 (FS 2026-12-04); hash-identical to Use_Time: the code (the base calls the set-up slot +0x10, MFDInterface's is a set-up body) chooses
 	virtual void Activate();											// 0x53AC00: the shown model into the scene, after the base's  // NAME 2 d24: override of the NAME 5 virtual
 	virtual void Deactivate();											// 0x53AC40: the shown model out, then the base's	// NAME 5 thunk confirmed; was Unknown_5C: override of the slot the rows name (0x40182F, 0x403D5A, 0x40508D)
-	virtual void Unknown_60();											// 0x53AE30: the shown model to the camera's position  // NAME 1 neutral
+	virtual void Update_Render();											// 0x53AE30: the shown model to the camera's position  // NAME 5 thunk confirmed; was Unknown_60: 19 of 25 hierarchy slots land, chance 3.7e-20 (FS 2026-12-04); hash-identical to Kill_Clear_Gadget: the code (a per-frame update) chooses
 	virtual void Unknown_88(RenderObjClass *robj);						// 0x53AC80: the backdrop model (G_ASSERT 'robj')  // NAME 3 agree qwen+sonnet [robj]: the assert's
 	virtual void Unknown_8C(RenderObjClass *robj);						// 0x53AD40: the override model (NULL: back to the backdrop)  // NAME 3 agree qwen+sonnet [robj]: as +0x88's
 	RenderObjClass *Backdrop;											// +0x84  // NAME 3 agree qwen+sonnet: what 0x513540 hands it

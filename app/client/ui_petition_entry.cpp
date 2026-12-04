@@ -43,7 +43,7 @@ PetitionEntryInterface::~PetitionEntryInterface()
 
 // NOT EXACT: register (the two UnknownTextGadgetClass setters give the client's one load per call; left: the Entry_Field00 Create_Get's vtable / result registers, the UnknownTextGadgetClass constructor's flags / model registers, the first Unknown_6870E0's view in eax (client edx); GV3)
 // 0x5D4890
-void PetitionEntryInterface::Unknown_54()
+void PetitionEntryInterface::One_Time()
 {
 	if (Load_Interface_Mesh("hsi02a", "fa_hsi02a.ini")) {
 		for (int i = 1; i < 5; i++) {
@@ -151,7 +151,7 @@ void PetitionEntryInterface::Deactivate()
 
 
 // 0x5D4C60
-void PetitionEntryInterface::Unknown_60()
+void PetitionEntryInterface::Update_Render()
 {
 	FAIL_IF(!SubjectEditor) return;
 	DetailsEditor->Update();
@@ -282,7 +282,7 @@ bool PetitionEntryInterface::Show_Dialog(const char *type)
 	if (Confirm) return(false);
 	LayerClass layer((SceneClass *)View->Unknown_50(), (CameraClass *)View->Unknown_54());
 	Confirm = Create_NEW(new ViewUnknown34Class(View, layer));
-	Confirm->Unknown_54();
+	Confirm->One_Time();
 	View->Unknown_6B4940(Confirm.Peek());
 	Confirm->Unknown_588A70(type, false, NULL, 0, false, false);
 	DetailsEditor->Enable(false);
@@ -330,7 +330,7 @@ bool PetitionEntryInterface::Show_Dialog(const char *type)
 bool PetitionEntryInterface::Close_Dialog()
 {
 	FAIL_IF(!Confirm) return(false);
-	Confirm->Unknown_7C(NULL, 0);
+	Confirm->Change_View(NULL, 0);
 	Confirm = NULL;
 	DetailsEditor->Enable(true);
 	return(true);

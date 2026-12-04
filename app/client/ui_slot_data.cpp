@@ -143,9 +143,9 @@ static inline void Unknown_Destroy_Buttons(SlotDataInterface *window)	// device 
 
 
 // 0x62DF90
-void SlotDataInterface::Unknown_54()
+void SlotDataInterface::One_Time()
 {
-	InterfaceMemberClass::Unknown_54();
+	InterfaceMemberClass::One_Time();
 	G_ASSERT(!SlotData);
 	SlotData = Unknown_88();
 	SlotDataRenderClass *render = Unknown_6A90A0(2, this, NULL);	// NAME 2 builder
@@ -159,7 +159,7 @@ void SlotDataInterface::Unknown_54()
 
 	G_ASSERT(SelectedHilight);
 	SlotInfo = Create_Slot_Info(Client->As_Space_Client(), SlotData);
-	SlotInfo->Unknown_54();
+	SlotInfo->One_Time();
 	SlotDataClass::Get_Signal_Map().connect(SlotData, this, &SlotDataInterface::Slot_Data_Changed);
 }
 
@@ -178,7 +178,7 @@ void SlotDataInterface::Create_Shortcut_UI()
 
 SlotDataInterface::~SlotDataInterface()
 {
-	SlotDataInterface::Unknown_7C(NULL, false);
+	SlotDataInterface::Change_View(NULL, false);
 	if (ShortcutUI) {
 		delete ShortcutUI;
 		ShortcutUI = NULL;
@@ -246,16 +246,16 @@ void SlotDataInterface::Slot_Data_Changed(SlotDataEventDataChange *event, SlotDa
 }
 
 // 0x62E660
-void SlotDataInterface::Unknown_7C(UIViewClass *view, bool arg)
+void SlotDataInterface::Change_View(UIViewClass *view, bool arg)
 {
 	if (View != view) {
 		MainViewClass *main_view = Client->As_Space_Client()->MainView;
 		if (ShortcutUI) {
 			ShortcutUI->Clear_UI();
 		}
-		InterfaceMemberClass::Unknown_7C(view, arg);
+		InterfaceMemberClass::Change_View(view, arg);
 		if (SlotInfo) {
-			SlotInfo->Unknown_7C(NULL, false);
+			SlotInfo->Change_View(NULL, false);
 		}
 		if (ShortcutUI) {
 			if (!view) return;
@@ -267,7 +267,7 @@ void SlotDataInterface::Unknown_7C(UIViewClass *view, bool arg)
 			SlotData->Unknown_6A7860();
 		}
 	} else {
-		InterfaceMemberClass::Unknown_7C(view, arg);
+		InterfaceMemberClass::Change_View(view, arg);
 	}
 }
 
@@ -297,7 +297,7 @@ bool SlotDataInterface::Process_Input(int key)
 }
 
 // 0x62E870
-void SlotDataInterface::Unknown_60()
+void SlotDataInterface::Update_Render()
 {
 	SlotData->Unknown_6A7730();
 }

@@ -104,7 +104,7 @@ FriendsInterface::~FriendsInterface()
 }
 
 // 0x58F6B0
-void FriendsInterface::Unknown_54()
+void FriendsInterface::One_Time()
 {
 	if (Load_Interface_Mesh("tsi28a", "fa_tsi28a.ini")) {
 		int i;
@@ -131,7 +131,7 @@ void FriendsInterface::Unknown_54()
 		Slider = Add_Slider(0x15, 0);
 		Slider->Attach(InterfaceMesh, 0, 0);
 		Unknown0B0 = Create_Get(new StringEntryInterface(Client->As_Space_Client(), 1, 0x14));
-		Unknown0B0->Unknown_54();
+		Unknown0B0->One_Time();
 		Unknown0B0->ConvertText = true;
 		Unknown0B0->Unknown_64A270("Friend Player");
 		GadgetClass::Set_Tooltip(Buttons[1], "UI_FRIEND", "ADD_PLAYER");
@@ -180,7 +180,7 @@ void FriendsInterface::Deactivate()
 }
 
 // 0x58FF00
-void FriendsInterface::Unknown_60()
+void FriendsInterface::Update_Render()
 {
 	if (Unknown0AE) {
 		Unknown0AE = false;
@@ -279,14 +279,14 @@ bool FriendsInterface::Process_Input(int key)
 }
 
 // 0x590430
-void FriendsInterface::Unknown_7C(UIViewClass *view, bool arg)  // NAME 1 neutral
+void FriendsInterface::Change_View(UIViewClass *view, bool arg)  // NAME 1 neutral
 {
 	if (View != view) {
 		if (Unknown0B0) {
-			Unknown0B0->Unknown_7C(view, false);
+			Unknown0B0->Change_View(view, false);
 		}
 		Unknown0AE = true;
-		InterfaceMemberClass::Unknown_7C(view, arg);
+		InterfaceMemberClass::Change_View(view, arg);
 	}
 }
 

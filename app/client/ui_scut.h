@@ -76,8 +76,8 @@ public:
 	ControlKeyListClass *Get_Key_List() { return(&KeyList); }	// (inline: the bars' 0x611300 / 0x611710 pass the key list through it, the owner in ecx / edx and its + 0x4C in the same register)  // NAME 2 builder: what it returns, after the member
 	ShortcutInterface(UIViewClass *view, LayerClass *layer);	// 0x610570 (0x57DD20 passes the view and the cockpit's layer)  // NAME 1 [view, layer]: what 0x57DD20 passes
 	virtual ~ShortcutInterface();								// 0x610800 (slot 0x610750)
-	virtual void Unknown_54();							// 0x610940
-	virtual void Unknown_60();							// 0x610980
+	virtual void One_Time();							// 0x610940  // NAME 5 thunk confirmed; was Unknown_54: 6 of 8 hierarchy slots land, chance 4.6e-9 (FS 2026-12-04); hash-identical to Use_Time: the code (the base calls the set-up slot +0x10, MFDInterface's is a set-up body) chooses
+	virtual void Update_Render();							// 0x610980  // NAME 5 thunk confirmed; was Unknown_60: 19 of 25 hierarchy slots land, chance 3.7e-20 (FS 2026-12-04); hash-identical to Kill_Clear_Gadget: the code (a per-frame update) chooses
 	virtual bool Process_Input(int key);					// 0x610A40  // NAME 1 [key]: the base's  // NAME 2 d24: override of the NAME 5 virtual
 	virtual void Add_Keys(ControlKeysManager *manager);	// 0x610780  // NAME 3 agree qwen+sonnet [manager 1 neutral]; was Unknown_70: the base's
 	virtual void Remove_Control_Keys(ControlKeysManager *manager);	// 0x6107C0	// NAME 5 thunk confirmed [manager 1]; was Set_Control_Keys: override of the NAME 5 virtual

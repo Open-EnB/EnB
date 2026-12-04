@@ -106,7 +106,7 @@ SkillPanelClass::~SkillPanelClass()
 }
 
 // @0x548610
-void SkillPanelClass::Unknown_54()
+void SkillPanelClass::One_Time()
 {
 	ExitButton = new ButtonGadgetClass(InterfaceMesh, "EXIT", 0x55, 3);
 	Unknown64.Unknown_6870E0(ExitButton, 1, View, 1, 0);

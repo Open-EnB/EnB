@@ -62,9 +62,9 @@ bool Unknown5DD960Class::Process_Input(int key)
 }
 
 // @0x5DDC20
-void Unknown5DD960Class::Unknown_60()
+void Unknown5DD960Class::Update_Render()
 {
-	MFDInterface::Unknown_60();
+	MFDInterface::Update_Render();
 }
 
 /*

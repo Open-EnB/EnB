@@ -106,7 +106,7 @@ TalkTreeInterface::~TalkTreeInterface()
 }
 
 // 0x64BCA0
-void TalkTreeInterface::Unknown_54()
+void TalkTreeInterface::One_Time()
 {
 	char name[32];
 	sprintf(name, "fa_%s.ini", Mesh_Names[Mode]);
@@ -344,13 +344,13 @@ void TalkTreeInterface::Deactivate()
 }
 
 // 0x64CC40
-void TalkTreeInterface::Unknown_7C(UIViewClass *view, bool arg)
+void TalkTreeInterface::Change_View(UIViewClass *view, bool arg)
 {
 	if (View != view) {
 		if (TradeWindow) {
-			TradeWindow->Unknown_7C(view, false);
+			TradeWindow->Change_View(view, false);
 		}
-		MeshInterfaceClass::Unknown_7C(view, arg);
+		MeshInterfaceClass::Change_View(view, arg);
 	}
 }
 
@@ -616,9 +616,9 @@ bool TalkTreeInterface::Process_Input(int event_id)
 }
 
 // 0x64D770; D272: the two dead NpcSoundFileName.max_size() reads before the erase are not the client's: a budget device, with them the erase's nested _Grow calls max_size out of line as the client does (one read changes nothing, four send more out)
-void TalkTreeInterface::Unknown_60()
+void TalkTreeInterface::Update_Render()
 {
-	MeshInterfaceClass::Unknown_60();
+	MeshInterfaceClass::Update_Render();
 	if (Unknown150) {
 		int response = SelectedResponse;
 		Unknown150 = false;
@@ -813,7 +813,7 @@ void TalkTreeInterface::Unknown_64E370(const RefCountPtr<InterfaceMemberClass> &
 	ActiveUI = ui;
 	Unknown164 = quit;
 	Deactivate();
-	ActiveUI->Unknown_7C(View, true);
+	ActiveUI->Change_View(View, true);
 }
 
 // 0x64E430
@@ -821,7 +821,7 @@ void TalkTreeInterface::Unknown_64E430(bool quit)
 {
 	if (!TradeWindow) {
 		TradeWindow = Create_NEW(new TradeInterface(Client->As_Space_Client()));
-		TradeWindow->Unknown_54();
+		TradeWindow->One_Time();
 	}
 	Unknown_64E370(TradeWindow, quit);
 }

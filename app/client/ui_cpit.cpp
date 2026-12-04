@@ -264,7 +264,7 @@ CockpitInterface::CockpitInterface(MainViewClass *view, const LayerClass &layer)
 
 // 0x57DD20: the cockpit's gutter opacity, gadgets, windows and lights
 // (the view read through intrface.h's inline Get_View() after the gutter loop spends the inline budget so the name's _Tidy(true) is called out of line, as the client's; NX7: it stands for the dead Unknown0B0.Peek() that held it, D272)
-void CockpitInterface::Unknown_54()
+void CockpitInterface::One_Time()
 {
 	Unknown13C = OptionManagerClass::Instance->Get_Bool("Cpit_ThrottleClickLocks");
 	float opacity = OptionManagerClass::Instance->Get_Float("Radar_Gutter_Opacity");
@@ -299,22 +299,22 @@ void CockpitInterface::Unknown_54()
 	Unknown64.Unknown_6870E0(gadget, 0x4D, View, 1, 0);
 	SpaceClientClass *sclient = Client->As_Space_Client();	// NAME 2 builder: the space client (As_Space_Client)
 	HulkUI = new CockpitInventoryInterface(this, sclient, 2);
-	HulkUI->Unknown_54();
-	HulkUI->Unknown_7C(View, 0);
+	HulkUI->One_Time();
+	HulkUI->Change_View(View, 0);
 	HarvestUI = new CockpitInventoryInterface(this, sclient, 4);
-	HarvestUI->Unknown_54();
-	HarvestUI->Unknown_7C(View, 0);
+	HarvestUI->One_Time();
+	HarvestUI->Change_View(View, 0);
 	Scan = new ScannerInterface(View->As_Main_View(), &Layer);
-	Scan->Unknown_54();
+	Scan->One_Time();
 	View->Unknown_6B4940(Scan);
 	Unknown0D0 = new UIPowerClass(InterfaceMesh->Peek_Object(), &Layer, this, -1);
 	UnknownDC = new ShortcutInterface(view, &Layer);
 	UnknownDC->Set_Parent(this);
-	UnknownDC->Unknown_54();
+	UnknownDC->One_Time();
 	View->Unknown_6B4940(UnknownDC);
 	IncapacitanceDialog = Create_NEW(new AvatarDialogInterface(sclient));
-	IncapacitanceDialog->Unknown_54();
-	IncapacitanceDialog->Unknown_7C(View, 0);
+	IncapacitanceDialog->One_Time();
+	IncapacitanceDialog->Change_View(View, 0);
 
 	RenderObjClass *object = InterfaceMesh->Get_Sub_Object_By_Name("WARP");
 	RenderObjClass *uv = InterfaceMesh->Get_Sub_Object_By_Name("WARP_BAR");
@@ -427,13 +427,13 @@ CockpitInterface::~CockpitInterface()
 }
 
 // 0x57F010
-void CockpitInterface::Unknown_7C(UIViewClass *view, bool arg)
+void CockpitInterface::Change_View(UIViewClass *view, bool arg)
 {
-	MeshInterfaceClass::Unknown_7C(view, arg);
-	HulkUI->Unknown_7C(view, 0);
-	HarvestUI->Unknown_7C(view, 0);
-	UnknownDC->Unknown_7C(view, arg);
-	Scan->Unknown_7C(view, arg);
+	MeshInterfaceClass::Change_View(view, arg);
+	HulkUI->Change_View(view, 0);
+	HarvestUI->Change_View(view, 0);
+	UnknownDC->Change_View(view, arg);
+	Scan->Change_View(view, arg);
 }
 
 // 0x57F080
@@ -1048,7 +1048,7 @@ bool CockpitInterface::Process_Input(int key)
 
 
 // 0x581670: every frame (the base's slot +0x60 last)
-void CockpitInterface::Unknown_60()
+void CockpitInterface::Update_Render()
 {
 	if (HulkWatch && HulkWatch != Scan->Object) Unknown_582070();
 	ClientObjectClass *current_harvestable = CurrentHarvestable;
@@ -1121,7 +1121,7 @@ void CockpitInterface::Unknown_60()
 		}
 	}
 	Unknown_584110();
-	MeshInterfaceClass::Unknown_60();
+	MeshInterfaceClass::Update_Render();
 }
 
 

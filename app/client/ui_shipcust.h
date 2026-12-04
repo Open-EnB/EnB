@@ -75,7 +75,7 @@ class ShipCustomizeInterface : public InterfaceMemberClass, public Unknown620D20
 public:
 	ShipCustomizeInterface(UIViewClass *view, LayerClass *layer, int unknown, bool unknown2);	// 0x622180 (charview.cpp's 0x679160: the mode before was 5, 0; unknown2 a bool: the client tests it as a byte, mov al,[esp+0x50]; test al,al)  // NAME 1 [view, layer, unknown, unknown2]: as charview.cpp's
 	virtual ~ShipCustomizeInterface();				// 0x622B90 (0x622A30 the deleting one)
-	virtual void Unknown_60();						// +0x60 0x622FC0 (every frame)
+	virtual void Update_Render();						// +0x60 0x622FC0 (every frame)  // NAME 5 thunk confirmed; was Unknown_60: 19 of 25 hierarchy slots land, chance 3.7e-20 (FS 2026-12-04); hash-identical to Kill_Clear_Gadget: the code (a per-frame update) chooses
 	virtual bool Process_Input(int key);				// +0x68 0x623080 (the events)  // NAME 2 d24 [key 3 agree]: InterfaceMemberClass's / override of the NAME 5 virtual
 	virtual bool Unknown_78(GlobalErrorPacketClass *packet);				// +0x78 0x6288C0 (the global error packet: 'BAD SHIP NAME')  // NAME 1 [packet 2]: a GlobalErrorPacketClass *, LoginTaskClass::Handle_Global_Error 0x76B000 passes it
 
