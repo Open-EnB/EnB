@@ -1,0 +1,38 @@
+HYPOTHESIS = "SB2 a4: 0x73B150 greedy step two on c22f + L37_from (case 1 sender through Unknown24.c_str(): 172): one more argument per snprintf line through its member c_str()"
+FILE = 'app/client/cpacket.cpp'
+SYMBOL = 'ClientChatEventPacketClass::Process_Packet'
+ADDRESS = 0x73B150
+import re
+
+_src = open(FILE, encoding='utf-8').read()
+_lo = _src.index('bool ClientChatEventPacketClass::Process_Packet(void *instance)')
+_hi = _src.index('// 0x73CC30 (out of line')
+_old = _src[_lo:_hi]
+
+C22F = ('"%s is no longer friends with %s.", from,', '"%s is no longer friends with %s.", Unknown24.c_str(),')
+_b = _old.replace(*C22F)
+assert _b != _old
+MEM = {'from': 'Unknown24.c_str()', 'text': 'Unknown54.c_str()', 'name': 'Unknown14.c_str()', 'target': 'Unknown34.c_str()'}
+
+_lines = _b.split('\n')
+BASE_EXTRA = [(37, 'from')]
+for _k in BASE_EXTRA:
+    _i, _v = _k
+    _h, _s, _a = _lines[_i].rpartition('",')
+    _lines[_i] = _h + _s + re.sub(r'\b%s\b' % _v, MEM[_v], _a)
+_b = '\n'.join(_lines)
+FORMS = {'base_form': [(FILE, _old, _b)]}
+for i, l in enumerate(_lines):
+    if '_snprintf(buffer' not in l:
+        continue
+    m = re.search(r'"\);?$', l)
+    head, sep, args = l.rpartition('",')
+    if not sep:
+        continue
+    for var, mem in MEM.items():
+        if re.search(r'\b%s\b' % var, args):
+            na = re.sub(r'\b%s\b' % var, mem, args)
+            nl = _lines[:]
+            nl[i] = head + sep + na
+            key = 'L%d_%s' % (i, var)
+            FORMS[key] = [(FILE, _old, '\n'.join(nl))]
