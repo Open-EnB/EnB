@@ -9,13 +9,13 @@
 
 // A Dictionary of value stacks: each key keeps an ArrayList<Wstring> whose last entry is its current
 // value. 0x38 bytes (the Dictionary alone); htmlview's view keeps two (+0x28, +0x60).
-class HtmlAttributeClass  // NAME 3 agree qwen+sonnet; was HtmlAttributeStackClass: htmlview's tag handlers set / push / pop per key ('Font.Bold', 'p.%s', 'Anchor.HREF')
+class TagSet  // NAME 5 thunk probable; was HtmlAttributeClass: 4 of 9 slots land, chance 7.4e-5 (FS 2026-12-04)
 {
 public:
-	HtmlAttributeClass(void);  // 0x779260
-	~HtmlAttributeClass(void);  // 0x779320
+	TagSet(void);  // 0x779260  // NAME 5 thunk probable
+	~TagSet(void);  // 0x779320  // NAME 5 thunk probable
 
-	void Add_All(HtmlAttributeClass &other);  // 0x779520  // NAME 2: every key of other, added here (no result, not an operator=)
+	void Add_All(TagSet &other);  // 0x779520  // NAME 2 builder [other 2]: every key of other, added here (no result, not an operator=)
 	void Set(char *key, char *value, int length = -1);  // 0x779860  // NAME 2: the key's stack becomes value alone
 	char *Get(char *key);  // 0x779B70  // NAME 2: the top of the key's stack, or NULL
 	void Push(char *key, char *value, int length = -1);  // 0x779CA0  // NAME 2: value added on top of the key's stack

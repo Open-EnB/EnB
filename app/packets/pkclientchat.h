@@ -54,7 +54,7 @@ public:
 	virtual int Get_Data_Size();	// +0x0C 0x878EE0
 	virtual int Get_Debug_String(char *buffer, int len);	// +0x10 0x878F30 (the class name: 'ClientChatRequestPacketClass')  // NAME 5 thunk confirmed [buffer 2, len 2]; was Print
 
-	void Unknown_878D90(class ChatStreamClass *stream);	// 0x878D90 (chatgadg.cpp's 0x65CCD0 passes the avatar's chat stream: Unknown44 / Unknown48 from its bytes)  // NAME 1 [stream]: what 0x65CCD0 passes
+	void Unknown_878D90(class ChatEditStream *stream);	// 0x878D90 (chatgadg.cpp's 0x65CCD0 passes the avatar's chat stream: Unknown44 / Unknown48 from its bytes)  // NAME 1 neutral [stream 1]: what 0x65CCD0 passes
 
 
 	int Unknown0C;	// +0x0C

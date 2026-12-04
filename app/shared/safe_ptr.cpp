@@ -12,18 +12,18 @@ SafePtrTargetClass::~SafePtrTargetClass(void)
 }
 
 
-SafePtrBaseClass::SafePtrBaseClass(void) : m_next(NULL), m_prev(NULL), m_target(NULL)
+SafePtrBase::SafePtrBase(void) : m_next(NULL), m_prev(NULL), m_target(NULL)  // NAME 5 thunk probable
 {
 }
 
 
-SafePtrBaseClass::~SafePtrBaseClass(void)
+SafePtrBase::~SafePtrBase(void)  // NAME 5 thunk probable
 {
 	Set(NULL);
 }
 
 
-void SafePtrBaseClass::Set(SafePtrTargetClass *target)
+void SafePtrBase::Set(SafePtrTargetClass *target)  // NAME 2 builder [target 2]
 {
 	if (m_target != NULL) {
 

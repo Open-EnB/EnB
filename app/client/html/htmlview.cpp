@@ -181,7 +181,7 @@ void HTMLViewer::Layout(void)
 		if (!Links.getPointer(&link, i))
 			link = NULL;
 		if (strcmp(link->Name, Url) == 0) {
-			HtmlAttributeClass attributes;
+			TagSet attributes;  // NAME 2 builder
 			char buffer[64];
 			sprintf(buffer, "%d", 10);
 			attributes.Set("Horizontal_Padding", buffer);
@@ -477,8 +477,8 @@ int HTMLViewer::Parse(HtmlLinkStruct *link, HtmlBlockClass *block, int offset)
 	ArrayList<HtmlBlockClass *> rowcells;
 	ArrayList<int> colwidths;
 	int column = 0;
-	HtmlAttributeClass tableattrs;
-	HtmlAttributeClass rowattrs;
+	TagSet tableattrs;  // NAME 2 builder
+	TagSet rowattrs;  // NAME 2 builder
 	char buffer[128];
 
 
@@ -757,7 +757,7 @@ int HTMLViewer::Parse(HtmlLinkStruct *link, HtmlBlockClass *block, int offset)
 				rowattrs.Clear();
 			} else if (strcmp(name.get(), "td") == 0) {
 				CellDepth++;
-				HtmlAttributeClass cellattrs;
+				TagSet cellattrs;  // NAME 2 builder
 				Wstring key;
 				Wstring value; char *end;
 				while (true) { if ((pos = tag.getToken(pos, " =\t\r\n", key)) == -1) break; if ((pos = Get_Value(pos, tag, value)) == -1) break;
@@ -796,7 +796,7 @@ int HTMLViewer::Parse(HtmlLinkStruct *link, HtmlBlockClass *block, int offset)
 					cellattrs.Set("Border", buffer);
 					border = 1;
 				}
-				HtmlAttributeClass attributes;
+				TagSet attributes;  // NAME 2 builder
 				attributes.Add_All(tableattrs);
 				attributes.Add_All(rowattrs);
 				attributes.Add_All(cellattrs);

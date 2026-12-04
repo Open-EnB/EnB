@@ -6,7 +6,7 @@
 
 // 0x4C4360
 
-ChatStreamClass::ChatStreamClass(const void *data, int size)
+ChatEditStream::ChatEditStream(const void *data, int size)  // NAME 5 thunk probable [data 2]
 {
 	Unknown04 = NULL;
 	Size = 0;
@@ -14,32 +14,32 @@ ChatStreamClass::ChatStreamClass(const void *data, int size)
 }
 
 // 0x4C43D0
-char *ChatStreamClass::Unknown_00()
+char *ChatEditStream::Unknown_00()
 {
 	return((char *)Unknown04);
 }
 
 // 0x4C43F0
-int ChatStreamClass::Get_Size()
+int ChatEditStream::Get_Size()
 {
 	return(Size);
 }
 
 // 0x4C4410
-void *ChatStreamClass::Unknown_4C4410()
+void *ChatEditStream::Unknown_4C4410()
 {
 	return(Add_Block(8, 0, NULL, 0));
 }
 
 // 0x4C4430
-ChatStreamClass::ChatStreamClass()
+ChatEditStream::ChatEditStream()  // NAME 5 thunk probable
 {
 	Unknown04 = NULL;
 	Size = 0;
 }
 
 // 0x4C4460
-ChatStreamClass::~ChatStreamClass()
+ChatEditStream::~ChatEditStream()  // NAME 5 thunk probable
 {
 	if (Unknown04) {
 		free(Unknown04);
@@ -49,7 +49,7 @@ ChatStreamClass::~ChatStreamClass()
 }
 
 // 0x4C44A0
-void ChatStreamClass::Unknown_4C44A0()
+void ChatEditStream::Unknown_4C44A0()
 {
 	if (Unknown04) {
 		free(Unknown04);
@@ -59,7 +59,7 @@ void ChatStreamClass::Unknown_4C44A0()
 }
 
 // 0x4C44E0
-void ChatStreamClass::Unknown_4C44E0(const void *data, int size)
+void ChatEditStream::Unknown_4C44E0(const void *data, int size)  // NAME 1 neutral
 {
 	Unknown_4C44A0();
 	Unknown04 = malloc(size);
@@ -68,7 +68,7 @@ void ChatStreamClass::Unknown_4C44E0(const void *data, int size)
 }
 
 // 0x4C4530
-void *ChatStreamClass::Unknown_4C4530(int size)
+void *ChatEditStream::Unknown_4C4530(int size)  // NAME 1 neutral
 {
 	int old = Get_Size();
 	if (Unknown04 == NULL) {
@@ -89,7 +89,7 @@ void *ChatStreamClass::Unknown_4C4530(int size)
 
 
 // 0x4C45B0
-void *ChatStreamClass::Add_Block(char type, unsigned char value, const char *text, short len)
+void *ChatEditStream::Add_Block(char type, unsigned char value, const char *text, short len)  // NAME 2 builder [type 2]
 {
 	G_ASSERT(type <= HIGHWATER);
 	int offset = Get_Size();
@@ -112,7 +112,7 @@ void *ChatStreamClass::Add_Block(char type, unsigned char value, const char *tex
 }
 
 // 0x4C46E0
-void *ChatStreamClass::Unknown_4C46E0(const void *block)
+void *ChatEditStream::Unknown_4C46E0(const void *block)  // NAME 1 neutral
 {
 	if (block == NULL) {
 		return(Unknown04);
@@ -125,7 +125,7 @@ void *ChatStreamClass::Unknown_4C46E0(const void *block)
 }
 
 // 0x4C47B0
-void *ChatStreamClass::Unknown_4C47B0(ChatStreamClass *stream, bool skip_end)
+void *ChatEditStream::Unknown_4C47B0(ChatEditStream *stream, bool skip_end)  // NAME 1 neutral
 {
 	if (stream == NULL) {
 		return(Unknown04);
@@ -149,12 +149,12 @@ void *ChatStreamClass::Unknown_4C47B0(ChatStreamClass *stream, bool skip_end)
 }
 
 // 0x4C4830
-void ChatStreamClass::Unknown_4C4830()
+void ChatEditStream::Unknown_4C4830()
 {
 }
 
 // 0x4C4850
-void *ChatStreamClass::Unknown_4C4850(const void *blocks, bool skip_end)
+void *ChatEditStream::Unknown_4C4850(const void *blocks, bool skip_end)  // NAME 1 neutral
 {
 	if (blocks == NULL) {
 		return(Unknown04);
@@ -176,7 +176,7 @@ void *ChatStreamClass::Unknown_4C4850(const void *blocks, bool skip_end)
 }
 
 // 0x4C48C0
-void ChatStreamClass::Get_Text(char *text)
+void ChatEditStream::Get_Text(char *text)  // NAME 2 builder [text 2]
 {
 	const Unknown_ChatBlockStruct *block = (const Unknown_ChatBlockStruct *)Unknown_00();
 	if (block == NULL) {
@@ -195,7 +195,7 @@ void ChatStreamClass::Get_Text(char *text)
 }
 
 // 0x4C4940
-bool ChatStreamClass::Has_Text()
+bool ChatEditStream::Has_Text()
 {
 	const Unknown_ChatBlockStruct *block = (const Unknown_ChatBlockStruct *)Unknown_00();
 	if (block == NULL) {

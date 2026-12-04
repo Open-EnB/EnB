@@ -4,7 +4,7 @@
 #include <string.h>
 #include <ctype.h>
 
-HtmlBlockClass::HtmlBlockClass(void *owner, int width, int height, HtmlAttributeClass *attributes, HtmlAttributeClass *styles) :
+HtmlBlockClass::HtmlBlockClass(void *owner, int width, int height, TagSet *attributes, TagSet *styles) :  // NAME 2 builder [owner 2, width 2, height 2, attributes 2, styles 2]
 	HPadding(0),
 	VPadding(0),
 	Owner(owner),

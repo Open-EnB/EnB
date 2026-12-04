@@ -3,8 +3,8 @@
 #ifndef CHAT_FILTER_UTIL_H
 #define CHAT_FILTER_UTIL_H
 
-class ChatFilterClass;
+class ChatFilter;
 
-ChatFilterClass *Create_Chat_Filter();	// 0x4E42C0 (never called)  // NAME 2: builds the word list, asserts '!filter'
+ChatFilter *Create_Chat_Filter();	// 0x4E42C0 (never called)  // NAME 2: builds the word list, asserts '!filter'
 
 #endif // CHAT_FILTER_UTIL_H

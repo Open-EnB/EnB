@@ -330,7 +330,7 @@ void ChatGadgetClass::Unknown_65CCD0()
 								avatar->Unknown_781760(text);
 								ClientChatRequestPacketClass packet(1, Client->Get_Unknown1138());
 								packet.Unknown14 = std::string(chatpanel->Unknown_565BA0());
-								packet.Unknown_878D90((ChatStreamClass *)avatar->Get_Chat_Stream());
+								packet.Unknown_878D90((ChatEditStream *)avatar->Get_Chat_Stream());
 								packet.Unknown34 = std::string(text);
 								Client->Send_Packet(&packet);
 							} else {
@@ -350,7 +350,7 @@ void ChatGadgetClass::Unknown_65CCD0()
 							if (avatar != NULL) {
 								((AvatarClass *)avatar)->Unknown_781760(text);
 								
-								Client->Send_Packet(&ChatstreamPacketClass(Client->Get_Avatar_ID(), (ChatStreamClass *)avatar->Get_Chat_Stream(), 1, NULL));
+								Client->Send_Packet(&ChatstreamPacketClass(Client->Get_Avatar_ID(), (ChatEditStream *)avatar->Get_Chat_Stream(), 1, NULL));
 								if (avatar->Get_Chat_Stream()->Has_Text()) {
 									char line[512] = "";
 									avatar->Get_Chat_Stream()->Get_Text(line);
@@ -369,7 +369,7 @@ void ChatGadgetClass::Unknown_65CCD0()
 							if (avatar != NULL) {
 								((AvatarClass *)avatar)->Unknown_781760(text);
 								
-								Client->Send_Packet(&ChatstreamPacketClass(Client->Get_Avatar_ID(), (ChatStreamClass *)avatar->Get_Chat_Stream(), 1, NULL));
+								Client->Send_Packet(&ChatstreamPacketClass(Client->Get_Avatar_ID(), (ChatEditStream *)avatar->Get_Chat_Stream(), 1, NULL));
 								if (avatar->Get_Chat_Stream()->Has_Text()) {
 									char line[512] = "";
 									avatar->Get_Chat_Stream()->Get_Text(line);

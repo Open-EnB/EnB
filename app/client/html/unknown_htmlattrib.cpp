@@ -13,15 +13,15 @@ char *Get_Mime_Type(char *filename)
 	return("text/html");
 }
 
-HtmlAttributeClass::HtmlAttributeClass(void) : Attributes(Wstring_Hash)
+TagSet::TagSet(void) : Attributes(Wstring_Hash)  // NAME 5 thunk probable
 {
 }
 
-HtmlAttributeClass::~HtmlAttributeClass(void)
+TagSet::~TagSet(void)  // NAME 5 thunk probable
 {
 }
 
-void HtmlAttributeClass::Add_All(HtmlAttributeClass &other)
+void TagSet::Add_All(TagSet &other)  // NAME 2 builder [other 2]
 {
 	int index = 0;
 	int offset = 0;
@@ -32,7 +32,7 @@ void HtmlAttributeClass::Add_All(HtmlAttributeClass &other)
 		Attributes.add(key, value);
 }
 
-void HtmlAttributeClass::Set(char *key, char *value, int length)
+void TagSet::Set(char *key, char *value, int length)  // NAME 2 builder [key 2, value 2, length 2]
 {
 	Wstring k;
 	Wstring v;
@@ -49,7 +49,7 @@ void HtmlAttributeClass::Set(char *key, char *value, int length)
 	Attributes.add(k, list);
 }
 
-char *HtmlAttributeClass::Get(char *key)
+char *TagSet::Get(char *key)  // NAME 2 builder [key 2]
 {
 	Wstring k;
 	k.set(key);
@@ -63,7 +63,7 @@ char *HtmlAttributeClass::Get(char *key)
 	return(NULL);
 }
 
-void HtmlAttributeClass::Push(char *key, char *value, int length)
+void TagSet::Push(char *key, char *value, int length)  // NAME 2 builder [key 2, value 2, length 2]
 {
 	Wstring k;
 	Wstring v;
@@ -83,7 +83,7 @@ void HtmlAttributeClass::Push(char *key, char *value, int length)
 	list->addTail(v);
 }
 
-bit8 HtmlAttributeClass::Pop(char *key, char *value, int length)
+bit8 TagSet::Pop(char *key, char *value, int length)  // NAME 2 builder [key 2, value 2, length 2]
 {
 	Wstring k;
 	Wstring v;
@@ -120,14 +120,14 @@ bit8 HtmlAttributeClass::Pop(char *key, char *value, int length)
 	return(FALSE);
 }
 
-bool HtmlAttributeClass::Remove(char *key)
+bool TagSet::Remove(char *key)  // NAME 2 builder [key 2]
 {
 	Wstring k;
 	k.set(key);
 	return(Attributes.remove(k));
 }
 
-void HtmlAttributeClass::Clear(void)
+void TagSet::Clear(void)
 {
 	Attributes.clear();
 }

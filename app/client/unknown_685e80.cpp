@@ -6,7 +6,7 @@
 #include "..\..\ww3d2\texture.h"
 
 // @0x685E80
-Unknown_685E80Class::Unknown_685E80Class(int id, INIClass &ini, const char *section)
+IconClass::IconClass(int id, INIClass &ini, const char *section)  // NAME 5 thunk confirmed
 {
 	char texture_name[256];
 
@@ -18,7 +18,7 @@ Unknown_685E80Class::Unknown_685E80Class(int id, INIClass &ini, const char *sect
 }
 
 // @0x685F90
-Unknown_685E80Class::~Unknown_685E80Class()
+IconClass::~IconClass()  // NAME 5 thunk confirmed
 {
 	if (ToolTip) {
 		free(ToolTip);
@@ -27,14 +27,14 @@ Unknown_685E80Class::~Unknown_685E80Class()
 }
 
 // @0x685FD0
-TextureClass *Unknown_685E80Class::Get_Texture()
+TextureClass *IconClass::Get_Texture()
 {
 	Texture->Add_Ref();
 	return Texture;
 }
 
 // @0x685FF0
-TextureClass *Unknown_685E80Class::Peek_Texture()
+TextureClass *IconClass::Peek_Texture()
 {
 	return Texture;
 }

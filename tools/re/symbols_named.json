@@ -2678,8 +2678,9 @@
  },
  {
   "address": "0x4E2250",
-  "symbol": "??1ChatFilterClass@@UAE@XZ",
-  "evidence": "ChatTreeFilterClass::~ChatTreeFilterClass 0x4E22D0 (also 0x4E42C0) (chat_filter.cpp; not exact: paired by its whole unwind map, 2 states, found at no other client function): unwind funclet 0xAA8BC0 'mov ecx, dword ptr [ebp - 0x1c]; jmp' reaches it, the same state's funclet in the object jumps to this symbol, and its body matches at 0x4E2250 (short: no pair until D188 takes funclet evidence); FD2 2026-11-15 (C37)"
+  "symbol": "??1ChatFilter@@UAE@XZ",
+  "evidence": "thunk order (FS, run 2026-12-04): 3 of 3 slots land under the name, chance 3.4e-8 (proven)",
+  "replaces": "??1ChatFilterClass@@UAE@XZ"
  },
  {
   "address": "0x65BBC0",
@@ -13568,9 +13569,9 @@
  },
  {
   "address": "0x4C43D0",
-  "symbol": "?Unknown_00@ChatStreamClass@@UAEPADXZ",
-  "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was Unknown_ChatStreamClass::Unknown_00",
-  "replaces": "?Unknown_00@Unknown_ChatStreamClass@@UAEPADXZ"
+  "symbol": "?Unknown_00@ChatEditStream@@UAEPADXZ",
+  "evidence": "thunk order (FS, run 2026-12-04): the class name lands in its slots (probable, FS hits.tsv)",
+  "replaces": "?Unknown_00@ChatStreamClass@@UAEPADXZ"
  },
  {
   "address": "0x4C43F0",
@@ -13580,33 +13581,33 @@
  },
  {
   "address": "0x4C4410",
-  "symbol": "?Unknown_4C4410@ChatStreamClass@@UAEPAXXZ",
-  "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was Unknown_ChatStreamClass::Unknown_4C4410",
-  "replaces": "?Unknown_4C4410@Unknown_ChatStreamClass@@UAEPAXXZ"
+  "symbol": "?Unknown_4C4410@ChatEditStream@@UAEPAXXZ",
+  "evidence": "thunk order (FS, run 2026-12-04): the class name lands in its slots (probable, FS hits.tsv)",
+  "replaces": "?Unknown_4C4410@ChatStreamClass@@UAEPAXXZ"
  },
  {
   "address": "0x4C4460",
-  "symbol": "??1ChatStreamClass@@QAE@XZ",
-  "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was Unknown_ChatStreamClass::~Unknown_ChatStreamClass",
-  "replaces": "??1Unknown_ChatStreamClass@@QAE@XZ"
+  "symbol": "??1ChatEditStream@@QAE@XZ",
+  "evidence": "thunk order (FS, run 2026-12-04): the class name lands in its slots (probable, FS hits.tsv)",
+  "replaces": "??1ChatStreamClass@@QAE@XZ"
  },
  {
   "address": "0x4C44A0",
-  "symbol": "?Unknown_4C44A0@ChatStreamClass@@UAEXXZ",
-  "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was Unknown_ChatStreamClass::Unknown_4C44A0",
-  "replaces": "?Unknown_4C44A0@Unknown_ChatStreamClass@@UAEXXZ"
+  "symbol": "?Unknown_4C44A0@ChatEditStream@@UAEXXZ",
+  "evidence": "thunk order (FS, run 2026-12-04): the class name lands in its slots (probable, FS hits.tsv)",
+  "replaces": "?Unknown_4C44A0@ChatStreamClass@@UAEXXZ"
  },
  {
   "address": "0x4C44E0",
-  "symbol": "?Unknown_4C44E0@ChatStreamClass@@QAEXPBXH@Z",
-  "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was Unknown_ChatStreamClass::Unknown_4C44E0",
-  "replaces": "?Unknown_4C44E0@Unknown_ChatStreamClass@@QAEXPBXH@Z"
+  "symbol": "?Unknown_4C44E0@ChatEditStream@@QAEXPBXH@Z",
+  "evidence": "thunk order (FS, run 2026-12-04): the class name lands in its slots (probable, FS hits.tsv)",
+  "replaces": "?Unknown_4C44E0@ChatStreamClass@@QAEXPBXH@Z"
  },
  {
   "address": "0x4C4530",
-  "symbol": "?Unknown_4C4530@ChatStreamClass@@QAEPAXH@Z",
-  "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was Unknown_ChatStreamClass::Unknown_4C4530",
-  "replaces": "?Unknown_4C4530@Unknown_ChatStreamClass@@QAEPAXH@Z"
+  "symbol": "?Unknown_4C4530@ChatEditStream@@QAEPAXH@Z",
+  "evidence": "thunk order (FS, run 2026-12-04): the class name lands in its slots (probable, FS hits.tsv)",
+  "replaces": "?Unknown_4C4530@ChatStreamClass@@QAEPAXH@Z"
  },
  {
   "address": "0x4C45B0",
@@ -13616,39 +13617,39 @@
  },
  {
   "address": "0x4C46E0",
-  "symbol": "?Unknown_4C46E0@ChatStreamClass@@UAEPAXPBX@Z",
-  "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was Unknown_ChatStreamClass::Unknown_4C46E0",
-  "replaces": "?Unknown_4C46E0@Unknown_ChatStreamClass@@UAEPAXPBX@Z"
+  "symbol": "?Unknown_4C46E0@ChatEditStream@@UAEPAXPBX@Z",
+  "evidence": "thunk order (FS, run 2026-12-04): the class name lands in its slots (probable, FS hits.tsv)",
+  "replaces": "?Unknown_4C46E0@ChatStreamClass@@UAEPAXPBX@Z"
  },
  {
   "address": "0x4C47B0",
-  "symbol": "?Unknown_4C47B0@ChatStreamClass@@UAEPAXPAV1@_N@Z",
-  "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was Unknown_ChatStreamClass::Unknown_4C47B0",
-  "replaces": "?Unknown_4C47B0@Unknown_ChatStreamClass@@UAEPAXPAV1@_N@Z"
+  "symbol": "?Unknown_4C47B0@ChatEditStream@@UAEPAXPAV1@_N@Z",
+  "evidence": "thunk order (FS, run 2026-12-04): the class name lands in its slots (probable, FS hits.tsv)",
+  "replaces": "?Unknown_4C47B0@ChatStreamClass@@UAEPAXPAV1@_N@Z"
  },
  {
   "address": "0x4C4830",
-  "symbol": "?Unknown_4C4830@ChatStreamClass@@UAEXXZ",
-  "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was Unknown_ChatStreamClass::Unknown_4C4830",
-  "replaces": "?Unknown_4C4830@Unknown_ChatStreamClass@@UAEXXZ"
+  "symbol": "?Unknown_4C4830@ChatEditStream@@UAEXXZ",
+  "evidence": "thunk order (FS, run 2026-12-04): the class name lands in its slots (probable, FS hits.tsv)",
+  "replaces": "?Unknown_4C4830@ChatStreamClass@@UAEXXZ"
  },
  {
   "address": "0x4C4850",
-  "symbol": "?Unknown_4C4850@ChatStreamClass@@UAEPAXPBX_N@Z",
-  "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was Unknown_ChatStreamClass::Unknown_4C4850",
-  "replaces": "?Unknown_4C4850@Unknown_ChatStreamClass@@UAEPAXPBX_N@Z"
+  "symbol": "?Unknown_4C4850@ChatEditStream@@UAEPAXPBX_N@Z",
+  "evidence": "thunk order (FS, run 2026-12-04): the class name lands in its slots (probable, FS hits.tsv)",
+  "replaces": "?Unknown_4C4850@ChatStreamClass@@UAEPAXPBX_N@Z"
  },
  {
   "address": "0x4C48C0",
-  "symbol": "?Get_Text@ChatStreamClass@@UAEXPAD@Z",
-  "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was Unknown_ChatStreamClass::Unknown_4C48C0",
-  "replaces": "?Unknown_4C48C0@Unknown_ChatStreamClass@@UAEXPAD@Z"
+  "symbol": "?Get_Text@ChatEditStream@@UAEXPAD@Z",
+  "evidence": "thunk order (FS, run 2026-12-04): the class name lands in its slots (probable, FS hits.tsv)",
+  "replaces": "?Get_Text@ChatStreamClass@@UAEXPAD@Z"
  },
  {
   "address": "0x4C4940",
-  "symbol": "?Has_Text@ChatStreamClass@@UAE_NXZ",
-  "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was Unknown_ChatStreamClass::Unknown_4C4940",
-  "replaces": "?Unknown_4C4940@Unknown_ChatStreamClass@@UAE_NXZ"
+  "symbol": "?Has_Text@ChatEditStream@@UAE_NXZ",
+  "evidence": "thunk order (FS, run 2026-12-04): the class name lands in its slots (probable, FS hits.tsv)",
+  "replaces": "?Has_Text@ChatStreamClass@@UAE_NXZ"
  },
  {
   "address": "0x50A850",
@@ -13928,9 +13929,9 @@
  },
  {
   "address": "0x781800",
-  "symbol": "?Unknown_781800@AvatarClass@@QAEXPAVChatStreamClass@@@Z",
-  "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was AvatarClass::Unknown_781800",
-  "replaces": "?Unknown_781800@AvatarClass@@QAEXPAVUnknown_ChatStreamClass@@@Z"
+  "symbol": "?Unknown_781800@AvatarClass@@QAEXPAVChatEditStream@@@Z",
+  "evidence": "thunk order (FS, run 2026-12-04): the class name lands in its slots (probable, FS hits.tsv)",
+  "replaces": "?Unknown_781800@AvatarClass@@QAEXPAVChatStreamClass@@@Z"
  },
  {
   "address": "0x78F690",
@@ -14162,15 +14163,15 @@
  },
  {
   "address": "0x87DEC0",
-  "symbol": "??0ChatstreamPacketClass@@QAE@HPAVChatStreamClass@@DPAD@Z",
-  "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was ChatstreamPacketClass::ChatstreamPacketClass",
-  "replaces": "??0ChatstreamPacketClass@@QAE@HPAVUnknown_ChatStreamClass@@DPAD@Z"
+  "symbol": "??0ChatstreamPacketClass@@QAE@HPAVChatEditStream@@DPAD@Z",
+  "evidence": "thunk order (FS, run 2026-12-04): the class name lands in its slots (probable, FS hits.tsv)",
+  "replaces": "??0ChatstreamPacketClass@@QAE@HPAVChatStreamClass@@DPAD@Z"
  },
  {
   "address": "0xAEBAA8",
-  "symbol": "??_7ChatStreamClass@@6B@",
-  "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was ??_7Unknown_ChatStreamClass@@6B@",
-  "replaces": "??_7Unknown_ChatStreamClass@@6B@",
+  "symbol": "??_7ChatEditStream@@6B@",
+  "evidence": "thunk order (FS, run 2026-12-04): the class name lands in its slots (probable, FS hits.tsv)",
+  "replaces": "??_7ChatStreamClass@@6B@",
   "kind": "vtable"
  },
  {
@@ -15685,9 +15686,9 @@
  },
  {
   "address": "0x4C45B0",
-  "symbol": "?Add_Block@ChatStreamClass@@UAEPAXDEPBDF@Z",
-  "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was ChatStreamClass::Unknown_4C45B0",
-  "replaces": "?Unknown_4C45B0@ChatStreamClass@@UAEPAXDEPBDF@Z"
+  "symbol": "?Add_Block@ChatEditStream@@UAEPAXDEPBDF@Z",
+  "evidence": "thunk order (FS, run 2026-12-04): the class name lands in its slots (probable, FS hits.tsv)",
+  "replaces": "?Add_Block@ChatStreamClass@@UAEPAXDEPBDF@Z"
  },
  {
   "address": "0x4F34C0",
@@ -16141,9 +16142,9 @@
  },
  {
   "address": "0x78F690",
-  "symbol": "?Parse_Text@NLPClass@@UAEXPBDHPAHPAVChatStreamClass@@@Z",
-  "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was PlayerNLPClass::Unknown_78F690",
-  "replaces": "?Unknown_78F690@PlayerNLPClass@@UAEXPBDHPAHPAVChatStreamClass@@@Z"
+  "symbol": "?Parse_Text@NLPClass@@UAEXPBDHPAHPAVChatEditStream@@@Z",
+  "evidence": "thunk order (FS, run 2026-12-04): the class name lands in its slots (probable, FS hits.tsv)",
+  "replaces": "?Parse_Text@NLPClass@@UAEXPBDHPAHPAVChatStreamClass@@@Z"
  },
  {
   "address": "0x790D00",
@@ -17632,15 +17633,15 @@
  },
  {
   "address": "0x790260",
-  "symbol": "??0PersonalityEntryClass@@QAE@PBD@Z",
-  "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was Unknown_790260Class::Unknown_790260Class",
-  "replaces": "??0Unknown_790260Class@@QAE@PBD@Z"
+  "symbol": "??0PersonalityEntry@@QAE@PBD@Z",
+  "evidence": "thunk order (FS, run 2026-12-04): the class name lands in its slots (probable, FS hits.tsv)",
+  "replaces": "??0PersonalityEntryClass@@QAE@PBD@Z"
  },
  {
   "address": "0x790320",
-  "symbol": "??1PersonalityEntryClass@@QAE@XZ",
-  "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was Unknown_790260Class::~Unknown_790260Class",
-  "replaces": "??1Unknown_790260Class@@QAE@XZ"
+  "symbol": "??1PersonalityEntry@@QAE@XZ",
+  "evidence": "thunk order (FS, run 2026-12-04): the class name lands in its slots (probable, FS hits.tsv)",
+  "replaces": "??1PersonalityEntryClass@@QAE@XZ"
  },
  {
   "address": "0x790D00",
@@ -17668,21 +17669,21 @@
  },
  {
   "address": "0x7911D0",
-  "symbol": "??1?$vector@PAVPersonalityEntryClass@@V?$allocator@PAVPersonalityEntryClass@@@std@@@std@@QAE@XZ",
-  "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was ??1?$vector@PAVUnknown_790260Class@@V?$allocator@PAVUnknown_790260Class@@@std@@@std@@QAE@XZ",
-  "replaces": "??1?$vector@PAVUnknown_790260Class@@V?$allocator@PAVUnknown_790260Class@@@std@@@std@@QAE@XZ"
+  "symbol": "??1?$vector@PAVPersonalityEntry@@V?$allocator@PAVPersonalityEntry@@@std@@@std@@QAE@XZ",
+  "evidence": "thunk order (FS, run 2026-12-04): the class name lands in its slots (probable, FS hits.tsv)",
+  "replaces": "??1?$vector@PAVPersonalityEntryClass@@V?$allocator@PAVPersonalityEntryClass@@@std@@@std@@QAE@XZ"
  },
  {
   "address": "0x791210",
-  "symbol": "?size@?$vector@PAVPersonalityEntryClass@@V?$allocator@PAVPersonalityEntryClass@@@std@@@std@@QBEIXZ",
-  "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was ?size@?$vector@PAVUnknown_790260Class@@V?$allocator@PAVUnknown_790260Class@@@std@@@std@@QBEIXZ",
-  "replaces": "?size@?$vector@PAVUnknown_790260Class@@V?$allocator@PAVUnknown_790260Class@@@std@@@std@@QBEIXZ"
+  "symbol": "?size@?$vector@PAVPersonalityEntry@@V?$allocator@PAVPersonalityEntry@@@std@@@std@@QBEIXZ",
+  "evidence": "thunk order (FS, run 2026-12-04): the class name lands in its slots (probable, FS hits.tsv)",
+  "replaces": "?size@?$vector@PAVPersonalityEntryClass@@V?$allocator@PAVPersonalityEntryClass@@@std@@@std@@QBEIXZ"
  },
  {
   "address": "0x791240",
-  "symbol": "?_Destroy@?$vector@PAVPersonalityEntryClass@@V?$allocator@PAVPersonalityEntryClass@@@std@@@std@@IAEXPAPAVPersonalityEntryClass@@0@Z",
-  "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was ?_Destroy@?$vector@PAVUnknown_790260Class@@V?$allocator@PAVUnknown_790260Class@@@std@@@std@@IAEXPAPAVUnknown_790260Class@@0@Z",
-  "replaces": "?_Destroy@?$vector@PAVUnknown_790260Class@@V?$allocator@PAVUnknown_790260Class@@@std@@@std@@IAEXPAPAVUnknown_790260Class@@0@Z"
+  "symbol": "?_Destroy@?$vector@PAVPersonalityEntry@@V?$allocator@PAVPersonalityEntry@@@std@@@std@@IAEXPAPAVPersonalityEntry@@0@Z",
+  "evidence": "thunk order (FS, run 2026-12-04): the class name lands in its slots (probable, FS hits.tsv)",
+  "replaces": "?_Destroy@?$vector@PAVPersonalityEntryClass@@V?$allocator@PAVPersonalityEntryClass@@@std@@@std@@IAEXPAPAVPersonalityEntryClass@@0@Z"
  },
  {
   "address": "0x7913B0",
@@ -17845,63 +17846,63 @@
  },
  {
   "address": "0x76F0F0",
-  "symbol": "??0HtmlBlockClass@@QAE@PAXHHPAVHtmlAttributeClass@@1@Z",
-  "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was HtmlBlockClass::HtmlBlockClass",
-  "replaces": "??0HtmlBlockClass@@QAE@PAXHHPAVHtmlAttributeStackClass@@1@Z"
+  "symbol": "??0HtmlBlockClass@@QAE@PAXHHPAVTagSet@@1@Z",
+  "evidence": "thunk order (FS, run 2026-12-04): the class name lands in its slots (probable, FS hits.tsv)",
+  "replaces": "??0HtmlBlockClass@@QAE@PAXHHPAVHtmlAttributeClass@@1@Z"
  },
  {
   "address": "0x779260",
-  "symbol": "??0HtmlAttributeClass@@QAE@XZ",
-  "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was HtmlAttributeStackClass::HtmlAttributeStackClass",
-  "replaces": "??0HtmlAttributeStackClass@@QAE@XZ"
+  "symbol": "??0TagSet@@QAE@XZ",
+  "evidence": "thunk order (FS, run 2026-12-04): the class name lands in its slots (probable, FS hits.tsv)",
+  "replaces": "??0HtmlAttributeClass@@QAE@XZ"
  },
  {
   "address": "0x779320",
-  "symbol": "??1HtmlAttributeClass@@QAE@XZ",
-  "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was HtmlAttributeStackClass::~HtmlAttributeStackClass",
-  "replaces": "??1HtmlAttributeStackClass@@QAE@XZ"
+  "symbol": "??1TagSet@@QAE@XZ",
+  "evidence": "thunk order (FS, run 2026-12-04): the class name lands in its slots (probable, FS hits.tsv)",
+  "replaces": "??1HtmlAttributeClass@@QAE@XZ"
  },
  {
   "address": "0x779520",
-  "symbol": "?Add_All@HtmlAttributeClass@@QAEXAAV1@@Z",
-  "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was HtmlAttributeStackClass::Add_All",
-  "replaces": "?Add_All@HtmlAttributeStackClass@@QAEXAAV1@@Z"
+  "symbol": "?Add_All@TagSet@@QAEXAAV1@@Z",
+  "evidence": "thunk order (FS, run 2026-12-04): the class name lands in its slots (probable, FS hits.tsv)",
+  "replaces": "?Add_All@HtmlAttributeClass@@QAEXAAV1@@Z"
  },
  {
   "address": "0x779860",
-  "symbol": "?Set@HtmlAttributeClass@@QAEXPAD0H@Z",
-  "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was HtmlAttributeStackClass::Set",
-  "replaces": "?Set@HtmlAttributeStackClass@@QAEXPAD0H@Z"
+  "symbol": "?Set@TagSet@@QAEXPAD0H@Z",
+  "evidence": "thunk order (FS, run 2026-12-04): the class name lands in its slots (probable, FS hits.tsv)",
+  "replaces": "?Set@HtmlAttributeClass@@QAEXPAD0H@Z"
  },
  {
   "address": "0x779B70",
-  "symbol": "?Get@HtmlAttributeClass@@QAEPADPAD@Z",
-  "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was HtmlAttributeStackClass::Get",
-  "replaces": "?Get@HtmlAttributeStackClass@@QAEPADPAD@Z"
+  "symbol": "?Get@TagSet@@QAEPADPAD@Z",
+  "evidence": "thunk order (FS, run 2026-12-04): the class name lands in its slots (probable, FS hits.tsv)",
+  "replaces": "?Get@HtmlAttributeClass@@QAEPADPAD@Z"
  },
  {
   "address": "0x779CA0",
-  "symbol": "?Push@HtmlAttributeClass@@QAEXPAD0H@Z",
-  "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was HtmlAttributeStackClass::Push",
-  "replaces": "?Push@HtmlAttributeStackClass@@QAEXPAD0H@Z"
+  "symbol": "?Push@TagSet@@QAEXPAD0H@Z",
+  "evidence": "thunk order (FS, run 2026-12-04): the class name lands in its slots (probable, FS hits.tsv)",
+  "replaces": "?Push@HtmlAttributeClass@@QAEXPAD0H@Z"
  },
  {
   "address": "0x779F90",
-  "symbol": "?Pop@HtmlAttributeClass@@QAEDPAD0H@Z",
-  "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was HtmlAttributeStackClass::Pop",
-  "replaces": "?Pop@HtmlAttributeStackClass@@QAEDPAD0H@Z"
+  "symbol": "?Pop@TagSet@@QAEDPAD0H@Z",
+  "evidence": "thunk order (FS, run 2026-12-04): the class name lands in its slots (probable, FS hits.tsv)",
+  "replaces": "?Pop@HtmlAttributeClass@@QAEDPAD0H@Z"
  },
  {
   "address": "0x77A300",
-  "symbol": "?Remove@HtmlAttributeClass@@QAE_NPAD@Z",
-  "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was HtmlAttributeStackClass::Remove",
-  "replaces": "?Remove@HtmlAttributeStackClass@@QAE_NPAD@Z"
+  "symbol": "?Remove@TagSet@@QAE_NPAD@Z",
+  "evidence": "thunk order (FS, run 2026-12-04): the class name lands in its slots (probable, FS hits.tsv)",
+  "replaces": "?Remove@HtmlAttributeClass@@QAE_NPAD@Z"
  },
  {
   "address": "0x77A5B0",
-  "symbol": "?Clear@HtmlAttributeClass@@QAEXXZ",
-  "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was HtmlAttributeStackClass::Clear",
-  "replaces": "?Clear@HtmlAttributeStackClass@@QAEXXZ"
+  "symbol": "?Clear@TagSet@@QAEXXZ",
+  "evidence": "thunk order (FS, run 2026-12-04): the class name lands in its slots (probable, FS hits.tsv)",
+  "replaces": "?Clear@HtmlAttributeClass@@QAEXXZ"
  },
  {
   "address": "0x5379B0",
@@ -18001,9 +18002,9 @@
  },
  {
   "address": "0x4C43F0",
-  "symbol": "?Get_Size@ChatStreamClass@@UAEHXZ",
-  "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was ChatStreamClass::Unknown_04",
-  "replaces": "?Unknown_04@ChatStreamClass@@UAEHXZ"
+  "symbol": "?Get_Size@ChatEditStream@@UAEHXZ",
+  "evidence": "thunk order (FS, run 2026-12-04): the class name lands in its slots (probable, FS hits.tsv)",
+  "replaces": "?Get_Size@ChatStreamClass@@UAEHXZ"
  },
  {
   "address": "0x861760",
@@ -20360,15 +20361,15 @@
  },
  {
   "address": "0x790D00",
-  "symbol": "?Get_Entry@PersonalityManagerClass@@QAEPAVPersonalityEntryClass@@H@Z",
-  "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was Unknown_790560Class::Get_Entry",
-  "replaces": "?Get_Entry@Unknown_790560Class@@QAEPAVPersonalityEntryClass@@H@Z"
+  "symbol": "?Get_Entry@PersonalityManagerClass@@QAEPAVPersonalityEntry@@H@Z",
+  "evidence": "thunk order (FS, run 2026-12-04): the class name lands in its slots (probable, FS hits.tsv)",
+  "replaces": "?Get_Entry@PersonalityManagerClass@@QAEPAVPersonalityEntryClass@@H@Z"
  },
  {
   "address": "0x790DE0",
-  "symbol": "?Unknown_790DE0@PersonalityManagerClass@@QAEPAVPersonalityEntryClass@@H@Z",
-  "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was Unknown_790560Class::Unknown_790DE0",
-  "replaces": "?Unknown_790DE0@Unknown_790560Class@@QAEPAVPersonalityEntryClass@@H@Z"
+  "symbol": "?Unknown_790DE0@PersonalityManagerClass@@QAEPAVPersonalityEntry@@H@Z",
+  "evidence": "thunk order (FS, run 2026-12-04): the class name lands in its slots (probable, FS hits.tsv)",
+  "replaces": "?Unknown_790DE0@PersonalityManagerClass@@QAEPAVPersonalityEntryClass@@H@Z"
  },
  {
   "address": "0x790E70",
@@ -24963,5 +24964,151 @@
   "symbol": "?Get_Debug_String@MessageLinePacketClass@@UAEHPADH@Z",
   "evidence": "thunk-order name Get_Debug_String(char *, int) (binary.md 5.11), the family of 249 of 271 packet slots (run 2026-12-04 PK); public: the UAE form lands, the MAE form (the 2026-11-25 single-slot access correction of Print) does not; was MessageLinePacketClass::Print",
   "replaces": "?Print@MessageLinePacketClass@@MAEHPADH@Z"
+ },
+ {
+  "address": "0x4C4360",
+  "symbol": "??0ChatEditStream@@QAE@PBXH@Z",
+  "evidence": "thunk order (FS, run 2026-12-04): the class name lands in its slots (probable, FS hits.tsv)",
+  "replaces": "??0ChatStreamClass@@QAE@PBXH@Z"
+ },
+ {
+  "address": "0x4C4430",
+  "symbol": "??0ChatEditStream@@QAE@XZ",
+  "evidence": "thunk order (FS, run 2026-12-04): the class name lands in its slots (probable, FS hits.tsv)",
+  "replaces": "??0ChatStreamClass@@QAE@XZ"
+ },
+ {
+  "address": "0x4E0840",
+  "symbol": "?Filter@ChatFilter@@QAE?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@ABV23@@Z",
+  "evidence": "thunk order (FS, run 2026-12-04): 3 of 3 slots land under the name, chance 3.4e-8 (proven)",
+  "replaces": "?Filter@ChatFilterClass@@QAE?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@ABV23@@Z"
+ },
+ {
+  "address": "0x4E2270",
+  "symbol": "??_GChatFilter@@UAEPAXI@Z",
+  "evidence": "thunk order (FS, run 2026-12-04): 3 of 3 slots land under the name, chance 3.4e-8 (proven)",
+  "replaces": "??_GChatFilterClass@@UAEPAXI@Z"
+ },
+ {
+  "address": "0x4E42C0",
+  "symbol": "?Create_Chat_Filter@@YAPAVChatFilter@@XZ",
+  "evidence": "thunk order (FS, run 2026-12-04): 3 of 3 slots land under the name, chance 3.4e-8 (proven)",
+  "replaces": "?Create_Chat_Filter@@YAPAVChatFilterClass@@XZ"
+ },
+ {
+  "address": "0x4F5E90",
+  "symbol": "??0SafePtrBase@@QAE@XZ",
+  "evidence": "thunk order (FS, run 2026-12-04): the class name lands in its slots (probable, FS hits.tsv)",
+  "replaces": "??0SafePtrBaseClass@@QAE@XZ"
+ },
+ {
+  "address": "0x4F5EB0",
+  "symbol": "??1SafePtrBase@@QAE@XZ",
+  "evidence": "thunk order (FS, run 2026-12-04): the class name lands in its slots (probable, FS hits.tsv)",
+  "replaces": "??1SafePtrBaseClass@@QAE@XZ"
+ },
+ {
+  "address": "0x4F5ED0",
+  "symbol": "?Set@SafePtrBase@@QAEXPAVSafePtrTargetClass@@@Z",
+  "evidence": "thunk order (FS, run 2026-12-04): the class name lands in its slots (probable, FS hits.tsv)",
+  "replaces": "?Set@SafePtrBaseClass@@QAEXPAVSafePtrTargetClass@@@Z"
+ },
+ {
+  "address": "0x685E80",
+  "symbol": "??0IconClass@@QAE@HAAVINIClass@@PBD@Z",
+  "evidence": "thunk order (FS, run 2026-12-04): 5 of 5 slots land under the name, chance 6.6e-10 (proven)",
+  "replaces": "??0Unknown_685E80Class@@QAE@HAAVINIClass@@PBD@Z"
+ },
+ {
+  "address": "0x685F40",
+  "symbol": "??_GIconClass@@UAEPAXI@Z",
+  "evidence": "thunk order (FS, run 2026-12-04): 5 of 5 slots land under the name, chance 6.6e-10 (proven)",
+  "replaces": "??_GUnknown_685E80Class@@UAEPAXI@Z"
+ },
+ {
+  "address": "0x685F90",
+  "symbol": "??1IconClass@@UAE@XZ",
+  "evidence": "thunk order (FS, run 2026-12-04): 5 of 5 slots land under the name, chance 6.6e-10 (proven)",
+  "replaces": "??1Unknown_685E80Class@@UAE@XZ"
+ },
+ {
+  "address": "0x685FD0",
+  "symbol": "?Get_Texture@IconClass@@QAEPAVTextureClass@@XZ",
+  "evidence": "thunk order (FS, run 2026-12-04): 5 of 5 slots land under the name, chance 6.6e-10 (proven)",
+  "replaces": "?Get_Texture@Unknown_685E80Class@@QAEPAVTextureClass@@XZ"
+ },
+ {
+  "address": "0x685FF0",
+  "symbol": "?Peek_Texture@IconClass@@QAEPAVTextureClass@@XZ",
+  "evidence": "thunk order (FS, run 2026-12-04): 5 of 5 slots land under the name, chance 6.6e-10 (proven)",
+  "replaces": "?Peek_Texture@Unknown_685E80Class@@QAEPAVTextureClass@@XZ"
+ },
+ {
+  "address": "0x691170",
+  "symbol": "??0ItemTimerGauge@@QAE@PAVRenderObjClass@@@Z",
+  "evidence": "thunk order (FS, run 2026-12-04): the class name lands in its slots (probable, FS hits.tsv)",
+  "replaces": "??0ItemTimerGaugeClass@@QAE@PAVRenderObjClass@@@Z"
+ },
+ {
+  "address": "0x6912A0",
+  "symbol": "??1ItemTimerGauge@@QAE@XZ",
+  "evidence": "thunk order (FS, run 2026-12-04): the class name lands in its slots (probable, FS hits.tsv)",
+  "replaces": "??1ItemTimerGaugeClass@@QAE@XZ"
+ },
+ {
+  "address": "0x691320",
+  "symbol": "?Update@ItemTimerGauge@@QAEXI@Z",
+  "evidence": "thunk order (FS, run 2026-12-04): the class name lands in its slots (probable, FS hits.tsv)",
+  "replaces": "?Update@ItemTimerGaugeClass@@QAEXI@Z"
+ },
+ {
+  "address": "0x7817E0",
+  "symbol": "?Get_Chat_Stream@AvatarClass@@QAEPAVChatEditStream@@XZ",
+  "evidence": "thunk order (FS, run 2026-12-04): the class name lands in its slots (probable, FS hits.tsv)",
+  "replaces": "?Get_Chat_Stream@AvatarClass@@QAEPAVChatStreamClass@@XZ"
+ },
+ {
+  "address": "0x790360",
+  "symbol": "?Get_Data@PersonalityEntry@@QAEPAVPersonalityClass@@XZ",
+  "evidence": "thunk order (FS, run 2026-12-04): the class name lands in its slots (probable, FS hits.tsv)",
+  "replaces": "?Get_Data@PersonalityEntryClass@@QAEPAVPersonalityClass@@XZ"
+ },
+ {
+  "address": "0x791260",
+  "symbol": "?_Ucopy@?$vector@PAVPersonalityEntry@@V?$allocator@PAVPersonalityEntry@@@std@@@std@@IAEPAPAVPersonalityEntry@@PBQAV3@0PAPAV3@@Z",
+  "evidence": "thunk order (FS, run 2026-12-04): the class name lands in its slots (probable, FS hits.tsv)",
+  "replaces": "?_Ucopy@?$vector@PAVPersonalityEntryClass@@V?$allocator@PAVPersonalityEntryClass@@@std@@@std@@IAEPAPAVPersonalityEntryClass@@PBQAV3@0PAPAV3@@Z"
+ },
+ {
+  "address": "0x7912A0",
+  "symbol": "?_Ufill@?$vector@PAVPersonalityEntry@@V?$allocator@PAVPersonalityEntry@@@std@@@std@@IAEXPAPAVPersonalityEntry@@IABQAV3@@Z",
+  "evidence": "thunk order (FS, run 2026-12-04): the class name lands in its slots (probable, FS hits.tsv)",
+  "replaces": "?_Ufill@?$vector@PAVPersonalityEntryClass@@V?$allocator@PAVPersonalityEntryClass@@@std@@@std@@IAEXPAPAVPersonalityEntryClass@@IABQAV3@@Z"
+ },
+ {
+  "address": "0x7912E0",
+  "symbol": "?_Construct@std@@YAXPAPAVPersonalityEntry@@ABQAV2@@Z",
+  "evidence": "thunk order (FS, run 2026-12-04): the class name lands in its slots (probable, FS hits.tsv)",
+  "replaces": "?_Construct@std@@YAXPAPAVPersonalityEntryClass@@ABQAV2@@Z"
+ },
+ {
+  "address": "0x878D90",
+  "symbol": "?Unknown_878D90@ClientChatRequestPacketClass@@QAEXPAVChatEditStream@@@Z",
+  "evidence": "thunk order (FS, run 2026-12-04): the class name lands in its slots (probable, FS hits.tsv)",
+  "replaces": "?Unknown_878D90@ClientChatRequestPacketClass@@QAEXPAVChatStreamClass@@@Z"
+ },
+ {
+  "address": "0xAEC4A8",
+  "symbol": "??_7ChatFilter@@6B@",
+  "evidence": "thunk order (FS, run 2026-12-04): 3 of 3 slots land under the name, chance 3.4e-8 (proven)",
+  "kind": "vtable",
+  "replaces": "??_7ChatFilterClass@@6B@"
+ },
+ {
+  "address": "0xAFC788",
+  "symbol": "??_7IconClass@@6B@",
+  "evidence": "thunk order (FS, run 2026-12-04): 5 of 5 slots land under the name, chance 6.6e-10 (proven)",
+  "kind": "vtable",
+  "replaces": "??_7Unknown_685E80Class@@6B@"
  }
 ]

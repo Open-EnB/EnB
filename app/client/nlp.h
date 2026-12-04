@@ -16,7 +16,7 @@
 #include <string.h>
 #include "personality.h"
 
-class ChatStreamClass;
+class ChatEditStream;
 
 void Unknown_78E2F0(const char *format, ...);	// 0x78E2F0: the NLP's debug text (formatted, then dropped)  // NAME 1: neutral (D10)
 
@@ -52,12 +52,12 @@ public:
 	NLPClass();								// 0x78EB50 (out of line: avatar.cpp's 0x77B870 / 0x781680 call it)
 	~NLPClass();								// 0x78EB80 (out of line: avatar.cpp's 0x77C080 calls it)
 	virtual bool Initialize(int personality, int nlp);	// +0x00 0x78EC00: the personality's data, nlp\lexicon%02d.ini  // NAME 3 agree qwen+sonnet; was Unknown_78EC00: neutral (D10)
-	virtual void Parse_Text(const char *text, int len, int *mood, ChatStreamClass *stream);	// +0x04 0x78F690: parses text into the stream  // NAME 3 agree qwen+sonnet; was Unknown_78F690: neutral (D10)
+	virtual void Parse_Text(const char *text, int len, int *mood, ChatEditStream *stream);	// +0x04 0x78F690: parses text into the stream  // NAME 3 agree qwen+sonnet [text 2, len 2, mood 2, stream 2]; was Unknown_78F690: neutral (D10)
 	virtual void Shutdown();					// +0x08 0x78ECC0: deletes the lexicon  // NAME 3 agree qwen+sonnet; was Unknown_78ECC0: neutral (D10)
 	virtual const char *Unknown_78ED30(const char *text, const char *end);	// +0x0C 0x78ED30: the next word (NULL: none)  // NAME 1: neutral (D10)
 	int Unknown_78EE00(int value, bool sitting);	// 0x78EE00: a talk animation's number  // NAME 1: neutral (D10)
 	int Unknown_78EEF0(const char *text, int len);	// 0x78EEF0: the talk animation for a phrase  // NAME 1: neutral (D10)
-	void Unknown_78F050(const char *text, int len, NLPLexiconClass *lexicon, int *mood, ChatStreamClass *stream);	// 0x78F050  // NAME 1: neutral (D10)
+	void Unknown_78F050(const char *text, int len, NLPLexiconClass *lexicon, int *mood, ChatEditStream *stream);	// 0x78F050  // NAME 1 neutral [text 2, len 2, lexicon 2, mood 2, stream 2]: neutral (D10)
 	int Unknown_78F640(const char *tag);			// 0x78F640: the body animation number by tag  // NAME 1: neutral (D10)
 
 	bool Initialized;								// +0x04  // NAME 2: 'NLP not intialized!'

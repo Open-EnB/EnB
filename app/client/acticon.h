@@ -40,7 +40,7 @@ public:
 /*
 **	One 'Action%04d' section of action.ini (table 0xAFBC48: the deleting destructor 0x676690), 0x18 bytes.
 */
-class ActionClass : public Unknown_685E80Class  // NAME 2: action.ini's 'Action%04d' sections
+class ActionClass : public IconClass  // NAME 2: action.ini's 'Action%04d' sections
 {
 public:
 	ActionClass(int id, INIClass &ini, const char *section);	// 0x6765D0 (acticon.cpp line 15's assert)  // NAME 1 [id, ini, section]: the base's

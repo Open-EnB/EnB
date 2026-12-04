@@ -129,7 +129,7 @@ ClientChatRequestPacketClass::~ClientChatRequestPacketClass()
 	}
 }
 
-void ClientChatRequestPacketClass::Unknown_878D90(ChatStreamClass *stream)
+void ClientChatRequestPacketClass::Unknown_878D90(ChatEditStream *stream)  // NAME 1 neutral
 {
 	Unknown48 = stream->Get_Size();
 	Unknown44 = (char *)stream->Unknown04;

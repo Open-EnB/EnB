@@ -45,7 +45,7 @@ int MessageChatstreamPacketClass::Get_Data_Size()
 
 int MessageChatstreamPacketClass::Get_Debug_String(char *buffer, int)  // NAME 5 thunk confirmed [buffer 2]; was Print
 {
-	ChatStreamClass stream(ChatString, Chatsize);
+	ChatEditStream stream(ChatString, Chatsize);  // NAME 2 builder
 	char text[512] = "";
 	stream.Get_Text(text);
 	return(sprintf(buffer, "%s {Chatsize=%hd ChatString=%s ShipID=%d Color=%d}", "Message_String", Chatsize, text, ShipID, Color));

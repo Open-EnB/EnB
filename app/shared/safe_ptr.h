@@ -12,18 +12,18 @@ class SafePtrTargetClass;
 **	A pointer that unlinks itself when its target is destroyed: every pointer to a target sits in the
 **	target's list (m_next, and m_prev pointing at the slot that points to it).
 */
-class SafePtrBaseClass // NAME 1: file safe_ptr.cpp, assert 'm_prev' in 0x4F5ED0; the base of the pointer
+class SafePtrBase  // NAME 5 thunk probable; was SafePtrBaseClass: 2 of 3 slots land, chance 8.2e-5 (FS 2026-12-04)
 {
 public:
-	SafePtrBaseClass(void);
-	~SafePtrBaseClass(void);
+	SafePtrBase(void);  // NAME 5 thunk probable
+	~SafePtrBase(void);  // NAME 5 thunk probable
 
 	void Set(SafePtrTargetClass *target); // NAME 3 agree qwen+sonnet: 0x4F5ED0 unlinks the old target, links the new one
 	SafePtrTargetClass *Get(void) const { return(m_target); } // NAME 1
 
 protected:
-	SafePtrBaseClass *m_next; // NAME 3 agree qwen+sonnet: beside the client's m_prev
-	SafePtrBaseClass **m_prev;
+	SafePtrBase *m_next; // NAME 3 agree qwen+sonnet: beside the client's m_prev
+	SafePtrBase **m_prev;  // NAME 2 builder
 	SafePtrTargetClass *m_target; // NAME 1
 };
 
@@ -38,8 +38,8 @@ public:
 	virtual ~SafePtrTargetClass(void);
 
 private:
-	friend class SafePtrBaseClass;
-	SafePtrBaseClass *m_head; // NAME 1
+	friend class SafePtrBase;
+	SafePtrBase *m_head;  // NAME 2 builder
 };
 
 #endif

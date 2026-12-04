@@ -55,7 +55,7 @@
 
 
 // 0x691170
-ItemTimerGaugeClass::ItemTimerGaugeClass(RenderObjClass *attach) :
+ItemTimerGauge::ItemTimerGauge(RenderObjClass *attach) :
 	RObj(NULL),
 	TimerRObj(NULL),
 	TimerBone(0)
@@ -79,7 +79,7 @@ ItemTimerGaugeClass::ItemTimerGaugeClass(RenderObjClass *attach) :
 }
 
 // 0x6912A0
-ItemTimerGaugeClass::~ItemTimerGaugeClass()
+ItemTimerGauge::~ItemTimerGauge()  // NAME 5 thunk probable
 {
 	if (RObj) {
 		RObj->Release_Bone(TimerBone);
@@ -90,7 +90,7 @@ ItemTimerGaugeClass::~ItemTimerGaugeClass()
 }
 
 // 0x691320
-void ItemTimerGaugeClass::Update(unsigned int time)
+void ItemTimerGauge::Update(unsigned int time)  // NAME 2 builder [time 2]
 {
 	if (!TimerRObj) return;
 	if (!time) {

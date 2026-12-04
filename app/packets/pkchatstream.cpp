@@ -3,7 +3,7 @@
 #include <stdio.h>
 #include <string.h>
 
-ChatstreamPacketClass::ChatstreamPacketClass(int game_id, ChatStreamClass *stream, char type, char *target_name) :
+ChatstreamPacketClass::ChatstreamPacketClass(int game_id, ChatEditStream *stream, char type, char *target_name) :  // NAME 2 builder [game_id 2, stream 2, type 2, target_name 2]
 	GameID(game_id),
 	Type(type),
 	ChatString(NULL),
@@ -71,7 +71,7 @@ int ChatstreamPacketClass::Get_Data_Size()
 
 int ChatstreamPacketClass::Get_Debug_String(char *buffer, int)  // NAME 5 thunk confirmed [buffer 2]; was Print
 {
-	ChatStreamClass stream(ChatString, ChatSize);
+	ChatEditStream stream(ChatString, ChatSize);  // NAME 2 builder
 	char text[512] = "";
 	stream.Get_Text(text);
 	return(sprintf(buffer, "%s {GameID=%d Type=%d ChatSize=%hd ChatString=%s TargetName=%d }", "Chatstream", GameID, Type, ChatSize, text, TargetName));

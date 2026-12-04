@@ -10,7 +10,7 @@
 #include <stdio.h>
 #include "ini.h"
 
-ActionClass::ActionClass(int id, INIClass &ini, const char *section) : Unknown_685E80Class(id, ini, section)
+ActionClass::ActionClass(int id, INIClass &ini, const char *section) : IconClass(id, ini, section)  // NAME 2 builder
 {
 	int group = ini.Get_Int(section, "Group", 0); G_ASSERT((group >= 0) && (group < 256));
 	Group = (unsigned char)group;
