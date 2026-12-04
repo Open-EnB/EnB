@@ -8,7 +8,7 @@
 
 struct KernelHarness : public KernelClass {
 	static bool Cycle(KernelClass *k) { return (k->*(&KernelHarness::Run_One_Cycle))(); }
-	static bool Input(KernelClass *k) { return (k->*(&KernelHarness::Process_Input))(); }
+	static bool Input(KernelClass *k) { return (k->*(&KernelHarness::Process_Input))(); }	static void Next(KernelClass *k) { (k->*(&KernelHarness::Change_Focus))(); }
 };
 
 #endif // KERNEL_HARNESS_H

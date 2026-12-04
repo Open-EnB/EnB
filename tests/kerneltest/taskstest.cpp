@@ -278,7 +278,7 @@ bool MovieClientClass::Is_Done() { return Runs >= 2; }
 
 static const char *Focus_Name(KernelClass *kernel, KernelTaskClass *movie, KernelTaskClass *smovie, KernelTaskClass *menu)
 {
-	KernelTaskClass *f = kernel->Get_Focus();
+	KernelTaskClass *f = kernel->Get_Focus_Task();
 	return f == NULL ? "none" : f == movie ? "movie" : f == smovie ? "smovie" : f == menu ? "menu"
 		: f == Login && Login != NULL ? "login" : "other";
 }

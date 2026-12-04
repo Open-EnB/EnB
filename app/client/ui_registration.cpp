@@ -351,7 +351,7 @@ RegistrationInterface::RegistrationInterface(UIViewClass *view, LayerClass *laye
 		Unknown11D = false;
 	}
 	UnknownBC = Get_View()->Unknown_28();
-	UnknownC0 = UnknownBC->Unknown14->Unknown_08();
+	UnknownC0 = UnknownBC->Unknown14->As_Login_Task();
 	InterfaceSortScopeClass scope(this);
 	UnknownBC->Unknown_67AB20(3, "comp00a");
 	UnknownBC->Unknown_67AB20(4, "FE_NAR_AGG");

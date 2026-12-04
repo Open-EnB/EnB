@@ -515,7 +515,7 @@ AvatarCreationInterface::AvatarCreationInterface(UIViewClass *view, LayerClass *
 
 	}
 	Unknown08C = View->Unknown_28();
-	Unknown090 = Unknown08C->Unknown14->Unknown_08();
+	Unknown090 = Unknown08C->Unknown14->As_Login_Task();
 	InterfaceSortScopeClass sort(this);
 	Unknown08C->Unknown_67A250();
 	Unknown08C->Unknown_67ACE0(0);

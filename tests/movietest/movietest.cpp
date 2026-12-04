@@ -251,7 +251,7 @@ static int Run(HINSTANCE instance)
 	movie->Add_Movie(movie_file, 0x8000);
 	kernel->Add_Task(movie);
 	kernel->Set_Focus(movie);
-	Movie_Log("focus: %s\n", kernel->Get_Focus() == movie ? "the movie task" : "other");
+	Movie_Log("focus: %s\n", kernel->Get_Focus_Task() == movie ? "the movie task" : "other");
 	if (!kernel->Contains_Task(movie) || movie->Movies.size() != 1) {
 		Result = 14;
 	}

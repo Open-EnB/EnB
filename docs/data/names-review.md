@@ -7,11 +7,11 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 
 | Score | Meaning | Names | Of them in the old form |
 |---|---|---|---|
-| 5 | the client names it (a string, RTTI, an assert, `__FILE__`, the thunk order) | 1836 | 647 |
+| 5 | the client names it (a string, RTTI, an assert, `__FILE__`, the thunk order) | 1845 | 647 |
 | 4 | unused | 0 | 0 |
 | 3 | two models agree, and the name follows the conventions | 6302 | 0 |
-| 2 | one namer's description of what it is or does | 7279 | 3206 |
-| 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 18519 | 5148 |
+| 2 | one namer's description of what it is or does | 7277 | 3203 |
+| 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 18501 | 5148 |
 
 ## For review (score 3 and below)
 
@@ -1038,7 +1038,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_54` | `app/client/charview.cpp:296` | untagged neutral name |
 | 1 | `Unknown_6B4940` | `app/client/charview.cpp:297` | untagged neutral name |
 | 1 | `Unknown14` | `app/client/charview.cpp:298` | untagged neutral name |
-| 1 | `Unknown_08` | `app/client/charview.cpp:298` | untagged neutral name |
 | 1 | `Unknown_515400` | `app/client/charview.cpp:298` | untagged neutral name |
 | 1 | `Unknown_67ACE0` | `app/client/charview.cpp:308` | untagged neutral name |
 | 1 | `Unknown_67A9B0` | `app/client/charview.cpp:309` | untagged neutral name |
@@ -6854,7 +6853,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_68` | `app/client/ship_pip.cpp:580` | untagged neutral name |
 | 1 | `Unknown_77D9F0` | `app/client/ship_pip.cpp:626` | untagged neutral name |
 | 1 | `Unknown14` | `app/client/ship_pip.cpp:686` | untagged neutral name |
-| 1 | `Unknown_08` | `app/client/ship_pip.cpp:686` | untagged neutral name |
 | 1 | `Unknown_30` | `app/client/ship_pip.cpp:689` | untagged neutral name |
 | 1 | `LoginUnknown18Class` | `app/client/ship_pip.h:33` | untagged neutral name |
 | 1 | `event` | `app/client/ship_pip.h:41` | GadgetClass's |
@@ -7460,7 +7458,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `UnknownPacketBaseClass` | `app/client/tasks/tsk_game.cpp:213` | untagged neutral name |
 | 1 | `Unknown_7CB6F0` | `app/client/tasks/tsk_game.cpp:267` | untagged neutral name |
 | 1 | `Unknown_64` | `app/client/tasks/tsk_game.cpp:290` | untagged neutral name |
-| 1 | `Unknown_0C` | `app/client/tasks/tsk_game.h:41` | neutral: returns this (what the slot is for is not shown) |
 | 1 | `Init` | `app/client/tasks/tsk_game.h:50` | what they are |
 | 1 | `login_key` | `app/client/tasks/tsk_game.h:50` | what they are |
 | 1 | `address` | `app/client/tasks/tsk_game.h:50` | what they are |
@@ -7568,6 +7565,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_78` | `app/client/tasks/tsk_login.cpp:1225` | untagged neutral name |
 | 1 | `Unknown_00` | `app/client/tasks/tsk_login.h:46` | untagged neutral name |
 | 1 | `Unknown_04` | `app/client/tasks/tsk_login.h:47` | untagged neutral name |
+| 1 | `Unknown_08` | `app/client/tasks/tsk_login.h:48` | untagged neutral name |
 | 1 | `Unknown_0C` | `app/client/tasks/tsk_login.h:49` | untagged neutral name |
 | 1 | `Unknown_10` | `app/client/tasks/tsk_login.h:50` | untagged neutral name |
 | 1 | `Unknown_14` | `app/client/tasks/tsk_login.h:51` | untagged neutral name |
@@ -7596,7 +7594,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown004` | `app/client/tasks/tsk_login.h:74` | untagged neutral name |
 | 1 | `Unknown07C` | `app/client/tasks/tsk_login.h:75` | untagged neutral name |
 | 1 | `Unknown07D` | `app/client/tasks/tsk_login.h:76` | untagged neutral name |
-| 1 | `Unknown_08` | `app/client/tasks/tsk_login.h:97` | neutral: returns this (what the slot is for is not shown) |
 | 1 | `Unknown_48` | `app/client/tasks/tsk_login.h:105` | neutral |
 | 1 | `a` | `app/client/tasks/tsk_login.h:105` | neutral: parameter of Unknown_48 |
 | 1 | `b` | `app/client/tasks/tsk_login.h:105` | neutral: parameter of Unknown_48 |
@@ -7629,7 +7626,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_42E8A0` | `app/client/tasks/tsk_movie.cpp:116` | untagged neutral name |
 | 1 | `Unknown_42EA80` | `app/client/tasks/tsk_smovie.cpp:327` | untagged neutral name |
 | 1 | `Unknown_42E8A0` | `app/client/tasks/tsk_smovie.cpp:328` | untagged neutral name |
-| 1 | `Unknown_18` | `app/client/tasks/tsk_smovie.h:30` | neutral: returns this (what the slot is for is not shown) |
 | 1 | `Unknown_0C` | `app/client/tasks/unknown_7c96f0.cpp:9` | untagged neutral name |
 | 1 | `Unknown_7CA2D0` | `app/client/tasks/unknown_7c96f0.cpp:11` | untagged neutral name |
 | 1 | `Unknown_RefCountPtr_Scene_Size` | `app/client/textgadg.cpp:29` | not the client's: instantiates RefCountPtr<SceneClass> so its friend Create_Peek (0x514960) is visible (VC6 injects a template's friends on instantiation, as sclient.cpp) |
@@ -8223,7 +8219,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown184` | `app/client/ui_avatr.cpp:514` | untagged neutral name |
 | 1 | `Unknown_28` | `app/client/ui_avatr.cpp:517` | untagged neutral name |
 | 1 | `Unknown14` | `app/client/ui_avatr.cpp:518` | untagged neutral name |
-| 1 | `Unknown_08` | `app/client/ui_avatr.cpp:518` | untagged neutral name |
 | 1 | `Unknown_67A250` | `app/client/ui_avatr.cpp:520` | untagged neutral name |
 | 1 | `Unknown_67ACE0` | `app/client/ui_avatr.cpp:521` | untagged neutral name |
 | 1 | `Unknown_67AB20` | `app/client/ui_avatr.cpp:522` | untagged neutral name |
@@ -8459,7 +8454,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown09C` | `app/client/ui_avsel.cpp:303` | untagged neutral name |
 | 1 | `Unknown_28` | `app/client/ui_avsel.cpp:314` | untagged neutral name |
 | 1 | `Unknown14` | `app/client/ui_avsel.cpp:315` | untagged neutral name |
-| 1 | `Unknown_08` | `app/client/ui_avsel.cpp:315` | untagged neutral name |
 | 1 | `Unknown_67A250` | `app/client/ui_avsel.cpp:316` | untagged neutral name |
 | 1 | `Unknown_67ACE0` | `app/client/ui_avsel.cpp:317` | untagged neutral name |
 | 1 | `Unknown_67AB20` | `app/client/ui_avsel.cpp:318` | untagged neutral name |
@@ -9031,7 +9025,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_Dialog` | `app/client/ui_class.cpp:154` | untagged neutral name |
 | 1 | `Unknown_28` | `app/client/ui_class.cpp:186` | untagged neutral name |
 | 1 | `Unknown14` | `app/client/ui_class.cpp:187` | untagged neutral name |
-| 1 | `Unknown_08` | `app/client/ui_class.cpp:187` | untagged neutral name |
 | 1 | `Unknown_67A250` | `app/client/ui_class.cpp:188` | untagged neutral name |
 | 1 | `Unknown_67ACE0` | `app/client/ui_class.cpp:189` | untagged neutral name |
 | 1 | `Unknown_67AB20` | `app/client/ui_class.cpp:191` | untagged neutral name |
@@ -10233,7 +10226,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_7CA2D0` | `app/client/ui_login.cpp:318` | untagged neutral name |
 | 1 | `Unknown_28` | `app/client/ui_login.cpp:319` | untagged neutral name |
 | 1 | `Unknown14` | `app/client/ui_login.cpp:320` | untagged neutral name |
-| 1 | `Unknown_08` | `app/client/ui_login.cpp:320` | untagged neutral name |
 | 1 | `Unknown_64` | `app/client/ui_login.cpp:322` | untagged neutral name |
 | 1 | `Unknown_67A250` | `app/client/ui_login.cpp:324` | untagged neutral name |
 | 1 | `Unknown_67AB20` | `app/client/ui_login.cpp:325` | untagged neutral name |
@@ -11371,7 +11363,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown0B4` | `app/client/ui_popupmsg.cpp:100` | untagged neutral name |
 | 1 | `Unknown_28` | `app/client/ui_popupmsg.cpp:103` | untagged neutral name |
 | 1 | `Unknown14` | `app/client/ui_popupmsg.cpp:104` | untagged neutral name |
-| 1 | `Unknown_08` | `app/client/ui_popupmsg.cpp:104` | untagged neutral name |
 | 1 | `Unknown_67A250` | `app/client/ui_popupmsg.cpp:105` | untagged neutral name |
 | 1 | `Unknown_BE67BC` | `app/client/ui_popupmsg.cpp:108` | untagged neutral name |
 | 1 | `Unknown_496AE0` | `app/client/ui_popupmsg.cpp:113` | untagged neutral name |
@@ -11973,7 +11964,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown11C` | `app/client/ui_registration.cpp:350` | untagged neutral name |
 | 1 | `Unknown_28` | `app/client/ui_registration.cpp:353` | untagged neutral name |
 | 1 | `Unknown14` | `app/client/ui_registration.cpp:354` | untagged neutral name |
-| 1 | `Unknown_08` | `app/client/ui_registration.cpp:354` | untagged neutral name |
 | 1 | `Unknown_67AB20` | `app/client/ui_registration.cpp:356` | untagged neutral name |
 | 1 | `Unknown_5F8FD0` | `app/client/ui_registration.cpp:361` | untagged neutral name |
 | 1 | `Unknown1B8` | `app/client/ui_registration.cpp:363` | untagged neutral name |
@@ -12512,7 +12502,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `UnknownE8` | `app/client/ui_shard.cpp:78` | untagged neutral name |
 | 1 | `Unknown_28` | `app/client/ui_shard.cpp:86` | untagged neutral name |
 | 1 | `Unknown14` | `app/client/ui_shard.cpp:87` | untagged neutral name |
-| 1 | `Unknown_08` | `app/client/ui_shard.cpp:87` | untagged neutral name |
 | 1 | `Unknown_67A250` | `app/client/ui_shard.cpp:89` | untagged neutral name |
 | 1 | `Unknown_67AB20` | `app/client/ui_shard.cpp:90` | untagged neutral name |
 | 1 | `Unknown_67C440` | `app/client/ui_shard.cpp:96` | untagged neutral name |
@@ -12784,7 +12773,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown264` | `app/client/ui_shipcust.cpp:553` | untagged neutral name |
 | 1 | `Unknown_28` | `app/client/ui_shipcust.cpp:559` | untagged neutral name |
 | 1 | `Unknown14` | `app/client/ui_shipcust.cpp:560` | untagged neutral name |
-| 1 | `Unknown_08` | `app/client/ui_shipcust.cpp:560` | untagged neutral name |
 | 1 | `Desc` | `app/client/ui_shipcust.cpp:562` | neutral |
 | 1 | `Unknown088` | `app/client/ui_shipcust.cpp:565` | untagged neutral name |
 | 1 | `Unknown_760770` | `app/client/ui_shipcust.cpp:577` | untagged neutral name |
@@ -15893,11 +15881,8 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_Restore_Device` | `app/kernel/kernel.cpp:317` | untagged neutral name |
 | 1 | `Unknown_42EA80` | `app/kernel/kernel.cpp:491` | untagged neutral name |
 | 1 | `Unknown_42E8A0` | `app/kernel/kernel.cpp:492` | untagged neutral name |
-| 1 | `Unknown_08` | `app/kernel/kernel.cpp:535` | untagged neutral name |
-| 1 | `Unknown_0C` | `app/kernel/kernel.cpp:536` | untagged neutral name |
 | 1 | `Unknown_10` | `app/kernel/kernel.cpp:537` | untagged neutral name |
 | 1 | `Unknown_14` | `app/kernel/kernel.cpp:538` | untagged neutral name |
-| 1 | `Unknown_18` | `app/kernel/kernel.cpp:539` | untagged neutral name |
 | 1 | `Unknown_1C` | `app/kernel/kernel.cpp:540` | untagged neutral name |
 | 1 | `Unknown_20` | `app/kernel/kernel.cpp:541` | untagged neutral name |
 | 1 | `Unknown_24` | `app/kernel/kernel.cpp:542` | untagged neutral name |
@@ -15909,11 +15894,8 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown02_00` | `app/kernel/kernel.h:34` | untagged neutral name |
 | 1 | `Unknown02_0B` | `app/kernel/kernel.h:38` | untagged neutral name |
 | 1 | `Unknown02_0D` | `app/kernel/kernel.h:40` | untagged neutral name |
-| 1 | `Unknown_08` | `app/kernel/kernel.h:60` | neutral: 0 here; LoginTaskClass returns itself |
-| 1 | `Unknown_0C` | `app/kernel/kernel.h:61` | neutral: 0 here; ClientTaskClass returns itself |
 | 1 | `Unknown_10` | `app/kernel/kernel.h:62` | untagged neutral name |
 | 1 | `Unknown_14` | `app/kernel/kernel.h:63` | untagged neutral name |
-| 1 | `Unknown_18` | `app/kernel/kernel.h:64` | neutral: 0 here; ScriptedMovieTaskClass returns itself |
 | 1 | `Unknown_1C` | `app/kernel/kernel.h:65` | untagged neutral name |
 | 1 | `Unknown_20` | `app/kernel/kernel.h:66` | untagged neutral name |
 | 1 | `Unknown_24` | `app/kernel/kernel.h:67` | untagged neutral name |
@@ -23516,9 +23498,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `Handle_Key` | `app/kernel/kernel.h:96` | what it does |
 | 2 | `Get_Instance` | `app/kernel/kernel.h:98` | returns the instance (assert 'Instance == NULL') |
 | 2 | `Run` | `app/kernel/kernel.h:104` | what it does |
-| 2 | `Is_Focus` | `app/kernel/kernel.h:105` | what it does |
-| 2 | `Get_Focus` | `app/kernel/kernel.h:106` | what it does |
-| 2 | `Next_Focus` | `app/kernel/kernel.h:107` | what it does |
+| 2 | `task` | `app/kernel/kernel.h:105` | builder: parameter of Is_Focused_Task |
 | 2 | `order` | `app/kernel/kernel.h:109` | what it does |
 | 2 | `main.h` | `app/main/main.h:4` | builder: named after main.cpp, the file that defines these |
 | 2 | `VersionStruct` | `app/main/unknown_445560.h:9` | builder: parameter of major |
@@ -32134,8 +32114,8 @@ The thunk order: retail's decorated name hashes into its slot of LINK's thunk ta
 | thunk A | 361 |
 | thunk B | 4 |
 | thunk C | 29 |
-| thunk confirmed | 204 |
-| thunk probable | 231 |
+| thunk confirmed | 210 |
+| thunk probable | 234 |
 | thunk probable (ClientClass 0x728300 hits too) | 1 |
 | thunk probable (slot 0x40EE67, bucket 8133, 5 candidates tried) | 1 |
 
@@ -32288,6 +32268,7 @@ The thunk order: retail's decorated name hashes into its slot of LINK's thunk ta
 | probable | `Get_Encoded_Size` | `app/shared/unknown_login_data.h:43` |
 | probable | `Get_Encoded_Size` | `app/shared/unknown_login_data.h:72` |
 | probable | `Get_Flags` | `app/shared/rs_track.h:45` |
+| probable | `Get_Focus_Task` | `app/kernel/kernel.h:106` |
 | probable | `Get_Guild_Name` | `app/client/client.h:148` |
 | probable | `Get_Guild_Name` | `app/client/co.h:183` |
 | probable | `Get_Guild_Rank` | `app/client/client.h:149` |
@@ -32317,6 +32298,7 @@ The thunk order: retail's decorated name hashes into its slot of LINK's thunk ta
 | probable | `Is_Double_Clicked` | `app/client/gadget.h:109` |
 | probable | `Is_Error` | `app/shared/expr/expr_lexer_impl.h:32` |
 | probable | `Is_Error` | `app/shared/expr/expr_math_lexer.h:42` |
+| probable | `Is_Focused_Task` | `app/kernel/kernel.h:105` |
 | probable | `Is_Group_Leader` | `app/client/sclient.h:935` |
 | probable | `Is_Group_Leader` | `app/client/ui_group.h:118` |
 | probable | `Is_Guilded` | `app/client/client.h:147` |
@@ -32439,5 +32421,6 @@ The thunk order: retail's decorated name hashes into its slot of LINK's thunk ta
 | probable | `Wrap_Text` | `app/client/textgadg.h:88` |
 | probable | `Zoom` | `app/client/galaxy_map_focal_point.h:37` |
 | probable | `module` | `app/client/camctrl_emote.h:19` |
+| probable | `s` | `app/kernel/kernel.h:107` |
 | probable (ClientClass 0x728300 hits too) | `Is_Guilded` | `app/client/co.h:182` |
 | probable (slot 0x40EE67, bucket 8133, 5 candidates tried) | `Switch_Font` | `app/client/fontsys.h:97` |

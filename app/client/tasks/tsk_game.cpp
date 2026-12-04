@@ -125,7 +125,7 @@ void ClientTaskClass::Run()
 			if (time(NULL) > Timeout || pending == 0) {
 				KernelClass *kernel = Kernel;
 				kernel->Remove_Task(this);
-				if (kernel->Get_Focus() == NULL) {
+				if (kernel->Get_Focus_Task() == NULL) {
 					if (Unknown_5FADE0()) {
 						LoginTaskClass *task = new LoginTaskClass(7);
 						task->Set_Step(0, false);

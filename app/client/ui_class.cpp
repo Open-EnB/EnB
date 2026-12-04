@@ -184,7 +184,7 @@ ClassSelectInterface::ClassSelectInterface(UIViewClass *view, LayerClass *layer)
 		Models[i] = NULL;
 	}
 	CharacterView = View->Unknown_28();
-	LoginTask = CharacterView->Unknown14->Unknown_08();
+	LoginTask = CharacterView->Unknown14->As_Login_Task();
 	CharacterView->Unknown_67A250();
 	CharacterView->Unknown_67ACE0(0);
 	CharacterView->Unknown_67ACE0(1);

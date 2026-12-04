@@ -295,8 +295,8 @@ void CharacterViewClass::Init_Interface()
 	}
 	CurrentInterface->Unknown_54();
 	Unknown_6B4940(CurrentInterface);
-	(Unknown14->Unknown_08())->Mouse->Unknown_515400();
-	LoginTaskClass *task = Unknown14->Unknown_08(); task->Mouse->Set_Cursor(2);	// NAME 2 builder: the login task (KernelTaskClass slot +0x08)
+	(Unknown14->As_Login_Task())->Mouse->Unknown_515400();
+	LoginTaskClass *task = Unknown14->As_Login_Task(); task->Mouse->Set_Cursor(2);	// NAME 2 builder: the login task (KernelTaskClass slot +0x08)
 }
 
 // 0x679510: Shutdown, as calls to the file's own helpers (inlined; the client calls the deque's pop_front
@@ -874,7 +874,7 @@ bool CharacterViewClass::Unknown_67B2B0()
 		int button = Unknown34->Unknown_5890B0("YES_NO");
 		if (button == 1) {
 			Unknown34->Deactivate();
-			(Unknown14->Unknown_08())->Quit();
+			(Unknown14->As_Login_Task())->Quit();
 		} else if (button > 1) {
 			Unknown34->Deactivate();
 			Unknown228 = false;

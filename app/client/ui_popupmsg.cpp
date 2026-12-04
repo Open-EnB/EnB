@@ -101,7 +101,7 @@ Unknown5DB670InterfaceClass::Unknown5DB670InterfaceClass(UIViewClass *view, Laye
 {
 	InterfaceSortScopeClass scope(this);
 	CharacterView = View->Unknown_28();
-	Task = CharacterView->Unknown14->Unknown_08();
+	Task = CharacterView->Unknown14->As_Login_Task();
 	CharacterView->Unknown_67A250();
 	Model = Create_Get(WW3DAssetManager::Get_Instance()->Create_Render_Obj("end_screen00"));
 	Model->Add(Layer.Peek_Scene());

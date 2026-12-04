@@ -557,7 +557,7 @@ ShipCustomizeInterface::ShipCustomizeInterface(UIViewClass *view, LayerClass *la
 
 
 	CharacterView = Get_View()->Unknown_28();
-	LoginTask = CharacterView->Unknown14->Unknown_08();
+	LoginTask = CharacterView->Unknown14->As_Login_Task();
 	InterfaceSortScopeClass sort(this);
 	Desc = CharacterView->ShipDesc; ShipCustomizationDesc *d = &Desc;	// NAME 1 neutral
 	if (unknown == 0) {
