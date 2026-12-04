@@ -390,21 +390,21 @@ void AttributeSkillsInterface::Unknown_54A900()
 
 
 
-#pragma auto_inline(off)		// (+0x60 calls it out of line: VC6 would inline it)
-// 0x54AB20
+
+// 0x54AB20 (+0x60 calls it out of line. VC6 inlines the plain form: the function's own weight keeps it out, and of some 110 spellings measured only this family does it with the function's own bytes kept: the list's test in a bool local, both loop tests as breaks, the call in the FAIL_IF's else. No client evidence picks the spelling; it stands where the auto_inline pragma stood: F1 s1..s7, attempts.py show 0x54AB20)
 void AttributeSkillsInterface::Unknown_54AB20()
 {
-	if (Get_Skill_Data()->Skills.Unknown_6A5440()) {
+	bool changed = Get_Skill_Data()->Skills.Unknown_6A5440(); if (changed) {	// NAME 2 builder: the list's ChangeState above 1
 		int index = UnknownE8;
 		int count = UnknownC4.size();
-		for (int i = 0; i < UnknownF0 && index < count; i++, index++) {
+		for (int i = 0; ; i++, index++) { if (i >= UnknownF0) break; if (index >= count) break;	// NAME 1 neutral [i]: the loop's counter
 			AttributeSkillsGadget *gadget = UnknownC4[index];
 			FAIL_IF(!gadget) continue;
-			gadget->Unknown_A4(false);
+			else gadget->Unknown_A4(false);
 		}
 	}
 }
-#pragma auto_inline(on)
+
 
 
 
