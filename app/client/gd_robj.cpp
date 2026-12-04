@@ -24,7 +24,7 @@ RenderObjGadgetClass::RenderObjGadgetClass(RenderObjClass *robj, const LayerClas
 	Hidden(false),
 	Unknown5C_03(true)
 {
-	Set_Render_Obj(robj);
+	Change_Render_Obj(robj);
 }
 
 RenderObjGadgetClass::RenderObjGadgetClass(RenderObjClass *robj, unsigned int mask) :
@@ -36,19 +36,19 @@ RenderObjGadgetClass::RenderObjGadgetClass(RenderObjClass *robj, unsigned int ma
 	Hidden(false),
 	Unknown5C_03(true)
 {
-	Set_Render_Obj(robj);
+	Change_Render_Obj(robj);
 }
 
 RenderObjGadgetClass::~RenderObjGadgetClass()
 {
-	Set_Render_Obj(NULL);
+	Change_Render_Obj(NULL);
 	if (Unknown34) {
 		Unknown34->Release_Ref();
 	}
 	Unknown34 = NULL;
 }
 
-void RenderObjGadgetClass::Set_Render_Obj(RenderObjClass *robj)
+void RenderObjGadgetClass::Change_Render_Obj(RenderObjClass *robj)  // NAME 5 thunk confirmed [robj 2]; was Set_Render_Obj
 {
 	if (robj == RObj) {
 		return;

@@ -75,7 +75,7 @@ GadgetSlider::~GadgetSlider()
 // @0x66E3A0
 void GadgetSlider::Unknown_66E3A0()
 {
-	Set_Render_Obj(NULL);
+	Change_Render_Obj(NULL);
 	SliderObject = NULL;
 	MaxArrow = NULL;
 	MinArrow = NULL;
@@ -195,7 +195,7 @@ void GadgetSlider::Attach(const RefCountPtr<RenderObjClass> &object, bool is_hor
 	}
 
 	SliderObject = object;
-	Set_Render_Obj(Thumb.Peek());
+	Change_Render_Obj(Thumb.Peek());
 	Unknown_66FD80(true);
 }
 

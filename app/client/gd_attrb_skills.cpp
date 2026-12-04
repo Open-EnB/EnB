@@ -103,13 +103,13 @@ AttributeSkillsGadget::AttributeSkillsGadget() :
 
 		G_ASSERT(AbilityIcons[lp]);
 	}
-	RenderObjGadgetClass::Set_Render_Obj(SmallBttn.Peek());
+	RenderObjGadgetClass::Change_Render_Obj(SmallBttn.Peek());
 }
 
 // 0x6636E0
 AttributeSkillsGadget::~AttributeSkillsGadget()
 {
-	RenderObjGadgetClass::Set_Render_Obj(NULL);
+	RenderObjGadgetClass::Change_Render_Obj(NULL);
 	Unknown100->Remove();
 }
 
@@ -364,7 +364,7 @@ int AttributeSkillsGadget::Unknown_6645A0(int level, bool arg)
 	IsLarge = Unknown110 && arg;
 	LargeBttn->Set_Hidden(!IsLarge);
 	SmallBttn->Set_Hidden(IsLarge);
-	Set_Render_Obj(IsLarge ? LargeBttn.Peek() : SmallBttn.Peek());
+	Change_Render_Obj(IsLarge ? LargeBttn.Peek() : SmallBttn.Peek());
 	LargeDarken->Set_Hidden(true);
 	SmallDarken->Set_Hidden(true);
 	Unknown_664890(false);

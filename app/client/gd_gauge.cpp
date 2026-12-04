@@ -68,7 +68,7 @@ GaugeGadget::GaugeGadget(RenderObjClass *mesh, const char *format) :  // NAME 5 
 			mesh->Add_Ref();
 		}
 		if (mesh) {
-			Set_Render_Obj(mesh);
+			Change_Render_Obj(mesh);
 			mesh->Release_Ref();
 		}
 	}
@@ -92,16 +92,16 @@ RenderObjClass *GaugeGadget::Unknown_24(Vector3 *position, float *frame, bool in
 
 
 
-void GaugeGadget::Set_Render_Obj(RenderObjClass *robj)  // NAME 2 builder
+void GaugeGadget::Change_Render_Obj(RenderObjClass *robj)  // NAME 2 builder
 {
-	UIMeshGadgetClass::Set_Render_Obj(robj);
+	UIMeshGadgetClass::Change_Render_Obj(robj);
 	if (robj) {
 		Unknown_496AE0(robj, true);
 		Exists = true;
 		G_ASSERT(!Current.Gauge);
 		delete Current.Gauge;
 		Current.Gauge = new UVControllerClass(robj, 0, 0);
-		Set_Value(0.0f);
+		Update_Render(0.0f);
 	} else {
 		Exists = false;
 		delete Current.Gauge;
@@ -110,7 +110,7 @@ void GaugeGadget::Set_Render_Obj(RenderObjClass *robj)  // NAME 2 builder
 }
 
 
-bool GaugeGadget::Set_Value(float value)
+bool GaugeGadget::Update_Render(float value)  // NAME 5 thunk confirmed [value 2]; was Set_Value
 {
 	if (!Exists) {
 		return(false);
@@ -162,7 +162,7 @@ DelayGaugeGadget::DelayGaugeGadget(RenderObjClass *mesh, const char *format) :
 			robj->Release_Ref();
 			TrailAccel.Set(0.0f, 0.0f, GAUGE_TRAIL_ACCEL);
 		}
-		Set_Value(0.0f);
+		Update_Render(0.0f);
 	}
 }
 
@@ -174,9 +174,9 @@ DelayGaugeGadget::~DelayGaugeGadget()  // NAME 5 thunk confirmed
 }
 
 
-bool DelayGaugeGadget::Set_Value(float value)  // NAME 2 builder
+bool DelayGaugeGadget::Update_Render(float value)  // NAME 2 builder
 {
-	bool changed = GaugeGadget::Set_Value(value);  // NAME 2 builder
+	bool changed = GaugeGadget::Update_Render(value);  // NAME 2 builder
 	float current = Get_Value();
 	if (changed) {
 		if (current > Trail.Value) {

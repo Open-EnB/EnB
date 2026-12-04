@@ -1863,11 +1863,11 @@ void GroupInterface::Update_Formation_Display()
 {
 	if (!Unknown0F1) {
 		if (FormationButtons[0]) {
-			FormationButtons[0]->Set_Render_Obj(NULL);
+			FormationButtons[0]->Change_Render_Obj(NULL);
 			InterfaceMesh->Peek_Object()->Remove_Sub_Objects_From_Bone("formation_bone");
 			Unknown0E8->Build_Formation_Model();
 			InterfaceMesh->Peek_Object()->Add_Sub_Object_To_Bone(Unknown0E8->Get_Formation_Model().Peek(), "formation_bone");
-			FormationButtons[0]->Set_Render_Obj(Unknown0E8->Get_Formation_Model().Peek());
+			FormationButtons[0]->Change_Render_Obj(Unknown0E8->Get_Formation_Model().Peek());
 		}
 		SpaceClientClass *sclient = Client->As_Space_Client();	// NAME 2 builder: the space client (As_Space_Client)
 		AuxDataClass *aux = (AuxDataClass *)sclient->AuxData;	// NAME 2 builder: the space client's AuxData, the player root

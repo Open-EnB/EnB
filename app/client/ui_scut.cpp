@@ -970,7 +970,7 @@ UIScutBankGadgetClass::UIScutBankGadgetClass(int bar, UIMeshClass *mesh, LayerCl
 	char name[32];
 	sprintf(name, "bank_%d", bar);
 	RenderObjClass *object = mesh->Get_Sub_Object_By_Name(name);
-	Set_Render_Obj(object);
+	Change_Render_Obj(object);
 	object->Release_Ref();
 	for (lp = 0; lp < NUM_GROUPS; lp++) {
 		sprintf(name, "bank_%d_%d", bar, lp);

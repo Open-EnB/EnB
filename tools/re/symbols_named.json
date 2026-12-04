@@ -30773,17 +30773,17 @@
  },
  {
   "address": "0x669790",
-  "symbol": "?Set_Render_Obj@GaugeGadget@@UAEXPAVRenderObjClass@@@Z",
-  "evidence": "thunk order (FS, run 2026-12-04): class GaugeGadget (was GaugeGadgetClass) lands in 3 of 6 slots, chance 6e-07 (proven)",
+  "symbol": "?Change_Render_Obj@GaugeGadget@@UAEXPAVRenderObjClass@@@Z",
+  "evidence": "thunk order (FS, run 2026-12-04): class GaugeGadget (was GaugeGadgetClass) lands in 3 of 6 slots, chance 6e-07 (proven); thunk order (NS2, run 2026-12-04): the +0x94 family RenderObjGadgetClass / GaugeGadget / TextEditorGadget, 3 of 3 members land, chance 3.9e-10",
   "kind": "function",
-  "replaces": "?Set_Render_Obj@GaugeGadgetClass@@UAEXPAVRenderObjClass@@@Z"
+  "replaces": "?Set_Render_Obj@GaugeGadget@@UAEXPAVRenderObjClass@@@Z"
  },
  {
   "address": "0x6698C0",
-  "symbol": "?Set_Value@GaugeGadget@@UAE_NM@Z",
-  "evidence": "thunk order (FS, run 2026-12-04): class GaugeGadget (was GaugeGadgetClass) lands in 3 of 6 slots, chance 6e-07 (proven)",
+  "symbol": "?Update_Render@GaugeGadget@@UAE_NM@Z",
+  "evidence": "thunk order (FS, run 2026-12-04): class GaugeGadget (was GaugeGadgetClass) lands in 3 of 6 slots, chance 6e-07 (proven); thunk order (NS2, run 2026-12-04): the +0xA4 family GaugeGadget / DelayGaugeGadget / PowerGaugeClass, 3 of 3 members land, chance ~1.4e-7",
   "kind": "function",
-  "replaces": "?Set_Value@GaugeGadgetClass@@UAE_NM@Z"
+  "replaces": "?Set_Value@GaugeGadget@@UAE_NM@Z"
  },
  {
   "address": "0x669990",
@@ -37053,10 +37053,10 @@
  },
  {
   "address": "0x5DCBE0",
-  "symbol": "?Set_Value@PowerGaugeClass@@UAE_NM@Z",
-  "evidence": "thunk order (NS2, run 2026-12-04): class PowerGaugeClass (was UIPowerGaugeClass) lands in 2 of 4 slots, chance 6.8e-5 over 7 names, 2.7e-7 with the family slot (proven)",
+  "symbol": "?Update_Render@PowerGaugeClass@@UAE_NM@Z",
+  "evidence": "thunk order (NS2, run 2026-12-04): class PowerGaugeClass (was UIPowerGaugeClass) lands in 2 of 4 slots, chance 6.8e-5 over 7 names, 2.7e-7 with the family slot (proven); thunk order (NS2, run 2026-12-04): the +0xA4 family GaugeGadget / DelayGaugeGadget / PowerGaugeClass, 3 of 3 members land, chance ~1.4e-7",
   "kind": "function",
-  "replaces": "?Set_Value@UIPowerGaugeClass@@UAE_NM@Z"
+  "replaces": "?Set_Value@PowerGaugeClass@@UAE_NM@Z"
  },
  {
   "address": "0x669A30",
@@ -37081,10 +37081,10 @@
  },
  {
   "address": "0x669C70",
-  "symbol": "?Set_Value@DelayGaugeGadget@@UAE_NM@Z",
-  "evidence": "thunk order (NS2, run 2026-12-04): class DelayGaugeGadget (was TrailGaugeGadgetClass) lands in 3 of 5 slots, chance 2e-8 over 6 names (proven)",
+  "symbol": "?Update_Render@DelayGaugeGadget@@UAE_NM@Z",
+  "evidence": "thunk order (NS2, run 2026-12-04): class DelayGaugeGadget (was TrailGaugeGadgetClass) lands in 3 of 5 slots, chance 2e-8 over 6 names (proven); thunk order (NS2, run 2026-12-04): the +0xA4 family GaugeGadget / DelayGaugeGadget / PowerGaugeClass, 3 of 3 members land, chance ~1.4e-7",
   "kind": "function",
-  "replaces": "?Set_Value@TrailGaugeGadgetClass@@UAE_NM@Z"
+  "replaces": "?Set_Value@DelayGaugeGadget@@UAE_NM@Z"
  },
  {
   "address": "0x669E70",
@@ -37120,5 +37120,19 @@
   "evidence": "thunk order (NS2, run 2026-12-04): class DelayGaugeGadget (was TrailGaugeGadgetClass) lands in 3 of 5 slots, chance 2e-8 over 6 names (proven)",
   "kind": "vtable",
   "replaces": "??_7TrailGaugeGadgetClass@@6B@"
+ },
+ {
+  "address": "0x66C000",
+  "symbol": "?Change_Render_Obj@RenderObjGadgetClass@@UAEXPAVRenderObjClass@@@Z",
+  "evidence": "thunk order (NS2, run 2026-12-04): the +0x94 family RenderObjGadgetClass / GaugeGadget / TextEditorGadget, 3 of 3 members land, chance 3.9e-10",
+  "kind": "function",
+  "replaces": "?Set_Render_Obj@RenderObjGadgetClass@@UAEXPAVRenderObjClass@@@Z"
+ },
+ {
+  "address": "0x671CB0",
+  "symbol": "?Change_Render_Obj@TextEditorGadget@@UAEXPAVRenderObjClass@@@Z",
+  "evidence": "thunk order (NS2, run 2026-12-04): the +0x94 family RenderObjGadgetClass / GaugeGadget / TextEditorGadget, 3 of 3 members land, chance 3.9e-10",
+  "kind": "function",
+  "replaces": "?Set_Render_Obj@TextEditorGadget@@UAEXPAVRenderObjClass@@@Z"
  }
 ]

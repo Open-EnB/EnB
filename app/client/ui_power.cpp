@@ -22,7 +22,7 @@ class PowerGaugeClass : public DelayGaugeGadget  // NAME 5 thunk confirmed; was 
 public:
 	PowerGaugeClass(RenderObjClass *mesh, const char *format, const char *sound);	// 0x5DCB50 (inlined into 0x5DBFC0)  // NAME 5 thunk confirmed [mesh 2, format 2, sound 2]
 	protected: virtual ~PowerGaugeClass(); public:						// +0x00 0x5DCBC0 (deleting 0x5DCB90)  // NAME 5 thunk confirmed
-	virtual bool Set_Value(float value);				// +0xA4 0x5DCBE0 (the base's; 'TALK_%s_ENERGY_LOW_1.wav' when it drops under 2)  // NAME 3 agree qwen+sonnet [value]: the base's
+	virtual bool Update_Render(float value);				// +0xA4 0x5DCBE0 (the base's; 'TALK_%s_ENERGY_LOW_1.wav' when it drops under 2)  // NAME 5 thunk confirmed [value 2]; was Set_Value: NS2 2026-12-04: +0xA4 family GaugeGadget / DelayGaugeGadget / PowerGaugeClass, 3 of 3 members land, chance ~1.4e-7
 
 	const char *SoundName;									// +0x88 ('PROPULSION', 'SHIELD')  // NAME 3 agree qwen+sonnet; was Sound: what the warning's name takes
 };
@@ -108,7 +108,7 @@ void UIPowerClass::Unknown_10()
 	if (EnergyGauge->Does_Exist()) {
 		const DeltaInterpolator *percent = Find_Valid<DeltaInterpolator>(aux, "EnergyPercent");	// NAME 2 builder
 		float value = percent ? percent->Get_Value(time) : 0.0f;	// NAME 3 agree qwen+sonnet
-		EnergyGauge->Set_Value(value);
+		EnergyGauge->Update_Render(value);
 		if (EnergyGauge->Is_Unknown2C_08()) {
 			const DeltaTemplate<float> *field = Find_Valid<DeltaTemplate<float> >(aux, "MaxEnergyPower");	// NAME 2 builder
 			float max = field ? field->Get_Value() : 0.0;	// NAME 2 builder: the maximum the percent scales
@@ -120,7 +120,7 @@ void UIPowerClass::Unknown_10()
 	if (ShieldGauge->Does_Exist()) {
 		const DeltaInterpolator *percent = Find_Valid<DeltaInterpolator>(aux, "ShieldPercent");	// NAME 2 builder
 		float value = percent ? percent->Get_Value(time) : 0.0f;	// NAME 3 agree qwen+sonnet
-		ShieldGauge->Set_Value(value);
+		ShieldGauge->Update_Render(value);
 		if (ShieldGauge->Is_Unknown2C_08()) {
 			const DeltaTemplate<float> *field = Find_Valid<DeltaTemplate<float> >(aux, "MaxShieldPower");	// NAME 2 builder
 			float max; if (field && (max = field->Get_Value()) > 0.0f) {	// NAME 2 builder: the maximum the percent scales
@@ -141,10 +141,10 @@ void UIPowerClass::Unknown_10()
 		if (max < 1.0f) {
 			max = 0.0f;
 			cur = 0.0f;
-			HullGauge->Set_Value(0.0f);
+			HullGauge->Update_Render(0.0f);
 		} else {
 			cur = WWMath::Clamp(cur, 0.0f, max);
-			HullGauge->Set_Value(cur / max);
+			HullGauge->Update_Render(cur / max);
 		}
 		if (HullGauge->Is_Unknown2C_08()) {
 			GadgetClass::Set_Tooltip(HullGauge, "UI_POWER", "HULL", (int)cur, (int)max);
@@ -173,10 +173,10 @@ PowerGaugeClass::~PowerGaugeClass()  // NAME 5 thunk confirmed
 }
 
 // @0x5DCBE0
-bool PowerGaugeClass::Set_Value(float value)  // NAME 2 builder
+bool PowerGaugeClass::Update_Render(float value)  // NAME 2 builder
 {
 	float old = Get_Value();
-	if (DelayGaugeGadget::Set_Value(value)) {
+	if (DelayGaugeGadget::Update_Render(value)) {
 		if (Current.Value < 2.0f && old >= 2.0f) {
 			char name[256];
 			sprintf(name, "TALK_%s_ENERGY_LOW_1.wav", SoundName);

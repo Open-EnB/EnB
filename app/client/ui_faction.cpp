@@ -341,7 +341,7 @@ Unknown58E210Class::Unknown58E210Class(UIMeshClass *uimesh, int index) :
 
 	RefCountPtr<RenderObjClass> sobj = Create_Get(robj->Get_Sub_Object_By_Name(name));
 	FAIL_IF(!sobj) return;
-	Set_Render_Obj(sobj.Peek());
+	Change_Render_Obj(sobj.Peek());
 
 	sprintf(name, "LOVE_BAR%02d", index);
 	LoveBar = new GaugeGadget(robj.Peek(), name);

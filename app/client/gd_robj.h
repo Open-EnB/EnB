@@ -47,7 +47,7 @@ public:
 	virtual bool Is_On_Shortcut_Bar() { return(false); }						// +0x88 0x51ADA0	// NAME 5 thunk confirmed; was Unknown_88
 	virtual void Unknown_8C(bool hidden);									// +0x8C 0x66C3F0 (the model and the style hidden)  // NAME 3 agree qwen+sonnet [hidden]; was on: neutral
 	virtual void Set_Texture(class TextureClass *texture);									// +0x90 0x66C470 (ro_funcs.cpp's 0x495FD0 on the model, index 0)  // NAME 5 thunk [texture 3 agree]: ro_funcs.cpp's parameter (ui_chat_panel.cpp passes a texture) / thunk order confirmed, binary.md 5.11
-	virtual void Set_Render_Obj(RenderObjClass *robj);					// +0x94 0x66C000 (the flags carried over to the new model)  // NAME 2: as Peek_Render_Obj; NAME 1 [robj]: neutral
+	virtual void Change_Render_Obj(RenderObjClass *robj);					// +0x94 0x66C000 (the flags carried over to the new model)  // NAME 5 thunk confirmed [robj 2]; was Set_Render_Obj: NS2 2026-12-04: +0x94 family RenderObjGadgetClass / GaugeGadget / TextEditorGadget, 3 of 3 members land, chance 3.9e-10
 	virtual void Set_Font_Style(FontSys *style);						// +0x98 0x66C1E0 (+0x34, referenced)  // NAME 3 agree qwen+sonnet [style 1 neutral]; was Unknown_98: its type
 	virtual Vector3 Unknown_9C();										// +0x9C 0x66C860 (0.35 grey: the highlight's colour)
 	virtual Vector3 Unknown_A0();										// +0xA0 0x66C890 (white: the colour without it)

@@ -37,7 +37,7 @@ public:
 	virtual void Unknown_6C();							// +0x6C 0x672680 (released: off, the cursor hidden)
 	virtual void Add_Layer();							// +0x74 0x672740 (the cursor into the layer's scene)  // NAME 5 thunk probable; was Unknown_74: 4 of 4 hierarchy slots land, chance 5.4e-5 (FS 2026-12-04)
 	virtual void Remove_Layer();							// +0x78 0x6727E0 (the cursor out of it)  // NAME 5 thunk probable; was Unknown_78: 3 of 3 hierarchy slots land, ~4e-9 as Add_Layer's pair (FS 2026-12-04)
-	virtual void Set_Render_Obj(RenderObjClass *robj);	// +0x94 0x671CB0 (the lines made to fill the model)  // NAME 2: the base's
+	virtual void Change_Render_Obj(RenderObjClass *robj);	// +0x94 0x671CB0 (the lines made to fill the model)  // NAME 5 thunk confirmed [robj 2]; was Set_Render_Obj: NS2 2026-12-04: +0x94 family RenderObjGadgetClass / GaugeGadget / TextEditorGadget, 3 of 3 members land, chance 3.9e-10
 
 	std::string Get_Text();								// 0x672870  // NAME 3 agree qwen+sonnet: what it answers
 	void Set_Text(std::string &text);				// 0x6729B0 (the slider back to the top)  // NAME 2: what it does; NAME 1 [text]: neutral  // NAME 5: thunk order confirmed, binary.md 5.11

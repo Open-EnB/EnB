@@ -157,7 +157,7 @@ void SkillRenderClass::Update_Render(bool force)
 					Unknown_496730(ActiveIndicator.Peek(), robj->Get_Sort_Level() - 1, 0);
 				}
 			}
-			Unknown30->Set_Value(skills->Unknown_6A4C20());
+			Unknown30->Update_Render(skills->Unknown_6A4C20());
 		} else {
 			if (ActiveIndicator->Get_Container()) {
 				ActiveIndicator->Remove();

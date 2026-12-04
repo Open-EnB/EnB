@@ -86,7 +86,7 @@ UIExperienceBarClass::UIExperienceBarClass(RenderObjClass *mesh, const char *nam
 	Unknown_496AE0(robj.Peek(), true);
 	Exists = true;
 	Controller.Gauge = new UVControllerClass(robj.Peek(), 0, 0);
-	Set_Render_Obj(robj.Peek());
+	Change_Render_Obj(robj.Peek());
 	Set_Value(0.0f);
 }
 

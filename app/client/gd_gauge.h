@@ -80,12 +80,12 @@ public:
 	GaugeGadget(RenderObjClass *mesh, const char *format);	// 0x669570 (the sub-object sprintf(format, 0), or the mesh itself without a format)  // NAME 5 thunk confirmed [mesh 2, format 2]
 	protected: virtual ~GaugeGadget(); public:						// +0x00 0x6696E0 (deleting 0x6696B0)  // NAME 5 thunk confirmed
 	virtual RenderObjClass *Unknown_24(Vector3 *position, float *frame, bool indicator);	// +0x24 0x669760 (the base's, only with the indicator)  // NAME 1 [position, frame, indicator]: the base's
-	virtual void Set_Render_Obj(RenderObjClass *robj);	// +0x94 0x669790 (G_ASSERT '!Current.Gauge' l.101: the bar's UV controller made, the value 0)  // NAME 3 agree qwen+sonnet [robj]: the base's
-	virtual bool Set_Value(float value);				// +0xA4 0x6698C0 (clamped to 0..1; false without a bar or when it is the value already)  // NAME 2: what it does; NAME 1 [value]: what it stores
+	virtual void Change_Render_Obj(RenderObjClass *robj);	// +0x94 0x669790 (G_ASSERT '!Current.Gauge' l.101: the bar's UV controller made, the value 0)  // NAME 5 thunk confirmed [robj 2]; was Set_Render_Obj: NS2 2026-12-04: +0x94 family RenderObjGadgetClass / GaugeGadget / TextEditorGadget, 3 of 3 members land, chance 3.9e-10
+	virtual bool Update_Render(float value);				// +0xA4 0x6698C0 (clamped to 0..1; false without a bar or when it is the value already)  // NAME 5 thunk confirmed [value 2]; was Set_Value: NS2 2026-12-04: +0xA4 family GaugeGadget / DelayGaugeGadget / PowerGaugeClass, 3 of 3 members land, chance ~1.4e-7
 	virtual float Force_Value(float value);				// +0xA8 0x669990 (clamped to 0..1 and stored, shown or not; returns it)  // NAME 2: what it does; NAME 1 [value]: what it stores
 	float Get_Value() { return(Current.Value); }		// (inline: ui_power.cpp's 0x5DCBE0 loads it through the FPU)  // NAME 3 agree qwen+sonnet: what it returns
 	bool Does_Exist() const { return(Exists); }		// (inline: ui_power.cpp reads the flag through it; 0x5DBFC0 / 0x5DC4A0 are exact without inline_depth so)  // NAME 2 builder: what it tells
-	bool Exists;										// +0x60 (the sub-object found: Set_Render_Obj sets it, the slots test it)  // NAME 2: as ui_experience.cpp's bars'
+	bool Exists;										// +0x60 (the sub-object found: Change_Render_Obj sets it, the slots test it)  // NAME 2: as ui_experience.cpp's bars'
 	GaugeBarStruct Current;								// +0x64 (G_ASSERT '!Current.Gauge')  // NAME 2 builder: the assert's
 };
 
@@ -95,7 +95,7 @@ class DelayGaugeGadget : public GaugeGadget  // NAME 5 thunk confirmed; was Trai
 public:
 	DelayGaugeGadget(RenderObjClass *mesh, const char *format);	// 0x669A30 (G_ASSERT '!obj_name[size]' l.157: the sub-object sprintf(format, 1))  // NAME 3 agree qwen+sonnet [mesh 1 neutral, format 1 neutral]: the base's
 	protected: virtual ~DelayGaugeGadget(); public:					// +0x00 0x669BD0 (deleting 0x669BA0)  // NAME 5 thunk confirmed
-	virtual bool Set_Value(float value);				// +0xA4 0x669C70 (the base's, then the second bar a step after it: every frame)  // NAME 1 [value]: the base's
+	virtual bool Update_Render(float value);				// +0xA4 0x669C70 (the base's, then the second bar a step after it: every frame)  // NAME 5 thunk confirmed [value 2]; was Set_Value: NS2 2026-12-04: +0xA4 family GaugeGadget / DelayGaugeGadget / PowerGaugeClass, 3 of 3 members land, chance ~1.4e-7
 	virtual float Force_Value(float value);				// +0xA8 0x669E70 (both bars at once; ui_power.cpp's 0x5DC390 passes 0)  // NAME 1 [value]: the base's
 
 	GaugeBarStruct Trail;								// +0x6C (the second bar)  // NAME 3 agree qwen+sonnet: neutral (D10): what it does

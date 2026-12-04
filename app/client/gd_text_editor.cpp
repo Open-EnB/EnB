@@ -146,12 +146,12 @@ TextEditorGadget::TextEditorGadget(InterfaceMemberClass *iface, const RefCountPt
 	Split->Set_Escaped_New_Lines(false);
 	Split->Set_Trim_Last(false);
 	Split->Set_Trim_Lines(false);
-	Set_Render_Obj(model.Peek());
+	Change_Render_Obj(model.Peek());
 }
 // @0x671B30
 TextEditorGadget::~TextEditorGadget()
 {
-	Set_Render_Obj(NULL);
+	Change_Render_Obj(NULL);
 	delete Edit;
 	Edit = NULL;
 	delete Split;
@@ -162,14 +162,14 @@ TextEditorGadget::~TextEditorGadget()
 // Both lines are push_back: the client calls insert(P, X) 0x6736A0 for the first and, in the loop, push_back's
 // insert(P, X) inlined with insert(P, n, X) out of line; the offsets through FontSys::Set_Offset (one load of first)
 // @0x671CB0
-void TextEditorGadget::Set_Render_Obj(RenderObjClass *robj)
+void TextEditorGadget::Change_Render_Obj(RenderObjClass *robj)  // NAME 5 thunk confirmed [robj 2]; was Set_Render_Obj
 {
 	for (std::vector<RefCountPtr<FontSys> >::iterator it = Lines.begin(); it != Lines.end(); it++) {
 		RefCountPtr<FontSys> line = *it;
 		line->Remove();
 	}
 	Lines.clear();
-	RenderObjGadgetClass::Set_Render_Obj(robj);
+	RenderObjGadgetClass::Change_Render_Obj(robj);
 	RenderObjClass *object = RObj;
 	if (object) {
 		RenderObjClass *top = object->Get_Container();

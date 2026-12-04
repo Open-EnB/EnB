@@ -117,7 +117,7 @@ void Unknown59E2C0Class::Unknown_10()
 {
 	if (Object) {
 		DurationClass now(Object->Client->CurrentTime);  // NAME 2 builder
-		InterruptBar->Set_Value(WWMath::Clamp(Unknown40, 0.0f, 1.0f));
+		InterruptBar->Update_Render(WWMath::Clamp(Unknown40, 0.0f, 1.0f));
 		if (InterruptBar->Is_Unknown2C_08()) {
 			GadgetClass::Set_Tooltip(InterruptBar, "UI_INTERRUPT", "INT_PROGRESS", (int)(Unknown40 * 100.0f));
 		}
@@ -125,7 +125,7 @@ void Unknown59E2C0Class::Unknown_10()
 			G_ASSERT((ActivationTime - StartTime) > Millisecond(0));
 			SkillProgress = WWMath::Clamp((float)((double)(now - StartTime).Time / (double)(ActivationTime - StartTime).Time), 0.0f, 1.0f);
 		}
-		SkillBar->Set_Value(SkillProgress);
+		SkillBar->Update_Render(SkillProgress);
 		if (SkillBar->Is_Unknown2C_08()) {
 			GadgetClass::Set_Tooltip(SkillBar, "UI_INTERRUPT", "SKILL_PROGRESS", (int)(SkillProgress * 100.0f));
 		}
