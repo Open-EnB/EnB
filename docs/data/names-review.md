@@ -10,7 +10,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 5 | the client names it (a string, RTTI, an assert, `__FILE__`, the thunk order) | 1818 | 661 |
 | 4 | unused | 0 | 0 |
 | 3 | two models agree, and the name follows the conventions | 6313 | 0 |
-| 2 | one namer's description of what it is or does | 6966 | 3222 |
+| 2 | one namer's description of what it is or does | 6973 | 3222 |
 | 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 18653 | 5184 |
 
 ## For review (score 3 and below)
@@ -10529,6 +10529,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_5B5320` | `app/client/ui_manu.h:109` | untagged neutral name |
 | 1 | `Unknown_5B4680` | `app/client/ui_manu.h:110` | untagged neutral name |
 | 1 | `Unknown_5B4850` | `app/client/ui_manu.h:111` | untagged neutral name |
+| 1 | `Unknown0B80` | `app/client/ui_manu.h:112` | untagged neutral name |
 | 1 | `Unknown_Find_Valid_List` | `app/client/ui_manu.h:113` | neutral (D10) |
 | 1 | `Unknown_5B39B0` | `app/client/ui_manu.h:115` | untagged neutral name |
 | 1 | `Unknown_5B3E00` | `app/client/ui_manu.h:116` | untagged neutral name |
@@ -10554,7 +10555,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown0B4` | `app/client/ui_manu.h:131` | untagged neutral name |
 | 1 | `Unknown0CC` | `app/client/ui_manu.h:135` | untagged neutral name |
 | 1 | `Unknown98C` | `app/client/ui_manu.h:142` | untagged neutral name |
-| 1 | `Unknown0B80` | `app/client/ui_manu.h:143` | untagged neutral name |
 | 1 | `Unknown0BA4` | `app/client/ui_manu.h:149` | untagged neutral name |
 | 1 | `Unknown0BA8` | `app/client/ui_manu.h:150` | untagged neutral name |
 | 1 | `Unknown0BAD` | `app/client/ui_manu.h:152` | untagged neutral name |
@@ -22066,6 +22066,8 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `list` | `app/client/ui_manu.cpp:932` | builder |
 | 2 | `categories` | `app/client/ui_manu.cpp:947` | builder |
 | 2 | `categories` | `app/client/ui_manu.cpp:1119` | builder: the 'PrimaryCategories' field, when set |
+| 2 | `current` | `app/client/ui_manu.cpp:1255` | builder: the 'CurrentItemCategory' field, when set |
+| 2 | `categories` | `app/client/ui_manu.cpp:1257` | builder: the 'PrimaryCategories' field, when set |
 | 2 | `cost` | `app/client/ui_manu.cpp:1454` | builder |
 | 2 | `negotiated` | `app/client/ui_manu.cpp:1455` | builder |
 | 2 | `min` | `app/client/ui_manu.cpp:1461` | builder |
@@ -22101,9 +22103,14 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `Activate` | `app/client/ui_manu.h:83` | d24: override of the NAME 5 virtual |
 | 2 | `Process_Input` | `app/client/ui_manu.h:86` | d24: override of the NAME 5 virtual |
 | 2 | `list` | `app/client/ui_manu.h:89` | builder: the assert's |
+| 2 | `Set_Selection` | `app/client/ui_manu.h:112` | builder: what it sets |
+| 2 | `level1` | `app/client/ui_manu.h:112` | builder: parameter of Set_Selection |
+| 2 | `level2` | `app/client/ui_manu.h:112` | builder: parameter of Set_Selection |
+| 2 | `level3` | `app/client/ui_manu.h:112` | builder: parameter of Set_Selection |
 | 2 | `item_id` | `app/client/ui_manu.h:117` | the packet's ItemID |
 | 2 | `bttn_name` | `app/client/ui_manu.h:122` | builder: parameter of Create_Tech_Level_Button |
 | 2 | `tech_level` | `app/client/ui_manu.h:124` | builder: parameter of Set_Tech_Level_Filter |
+| 2 | `Update_Category_Icons` | `app/client/ui_manu.h:128` | builder: what it does |
 | 2 | `primary` | `app/client/ui_manu_util.h:19` | builder: the asserts' |
 | 2 | `category` | `app/client/ui_manu_util.h:19` | builder: the asserts' |
 | 2 | `IDs` | `app/client/ui_manu_util.h:24` | what it holds |
