@@ -101,17 +101,17 @@ void HullDamageDisplayClass::Update()
 
 	frame++;
 	if (Object) {
+		// (the root is read before the name is built, as the client: +0x88 first, then the AuxDataName call)
 		DeltaContainer *aux = (DeltaContainer *)Object->AuxData;
-		AuxDataName name("VisibleQuadrantDamagePercent");
-		DeltaArray<float> *damage = Unknown_Find_Set_Field<DeltaArray<float> >(aux, name);	// NAME 2 builder: the quadrants' damage
-		if (damage) {
+		DeltaArray<float> *damage = Unknown_Find_Set_Field<DeltaArray<float> >(aux, "VisibleQuadrantDamagePercent");	// NAME 2 builder: the quadrants' damage
+		if (damage && damage->Is_Valid()) {
 			for (int i = 0; i < 4; i++) {
 				float value = WWMath::Clamp(damage->Get_Value(i), 0.0f, 1.0f);
 				Quadrants[i].Set(value, false);
 				Message_Stat("", "HullDamage", __FILE__, __LINE__, (frame & 1) ? 0 : 30, i, "%2.2f -- %2.2f", value, damage->Get_Value(i));
 			}
 		}
-	} return; Unknown_Find_Set_Field<DeltaArray<float> >(NULL, *(AuxDataName *)this); Unknown_Find_Set_Field<DeltaArray<float> >(NULL, *(AuxDataName *)this); Unknown_Find_Set_Field<DeltaArray<float> >(NULL, *(AuxDataName *)this);	// device (D302): dead-read x3, holds 0x59C190 0x59C670
+	}
 }
 
 // 0x59C3B0
@@ -201,7 +201,8 @@ void UIHullDamageQuadrantClass::Set(float damage, bool immediate)
 **	- The client calls Find_Mapper and Set from every site: Set's nested else-if and its current-offset local (its own
 **	  code unchanged) keep both out of line in their callers;
 **	  Init has no caller and is inlined into the constructor.
-**	- Update's 'VisibleQuadrantDamagePercent' lookup is auxdata.h's Unknown_Find_Set_Field; 3 dead finds after the return (root NULL:
-**	  no code) are a D302 device: they spend the nested budget so rtti.h's Cast goes out of line (0x59C670). Without them
-**	  both are lost; the set find by string (one layer more) keeps Cast out of line but not Update's assert exit (D14).
+**	- Update's 'VisibleQuadrantDamagePercent' lookup is auxdata.h's Unknown_Find_Set_Field in one statement, and Update tests
+**	  the array's Is_Valid() itself after it (same code: the set find's test folds with it). The client's Cast is out of line
+**	  (0x59C670): its budget holds exactly one more inline call after the find than the bare lookup (measured: 1..6 extra reads
+**	  exact, 0 and 8 not; the root through an accessor before the find, the plain find with Is_Valid(): not exact).
 */

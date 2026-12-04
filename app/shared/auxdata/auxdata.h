@@ -177,10 +177,10 @@ template<class C> inline C *Unknown_Find_Changed_Field_By_Name(DeltaContainer *r
 	return(NULL);
 }
 
-// The find and the set find by the field's name as a string (own names: an overload would take the call sites that pass a string
-// for the AuxDataName today, 18 in other files), the name built here, one inline level more over the find. Under
-// inline_depth(2) (ui_experience.cpp, ui_power.cpp) the find called this way is at depth 3 and out of line
-// (0x546710 / 0x5BF2B0 at 0x58CB50's and 0x5DC4A0's first sites) while Is_Valid() stays inline, as the client.
+// The find, the set find and the changed find by the field's name as a string, the name built here, one inline level more
+// over the find. Not the client's: none of its 25 out-of-line copies takes a string; this layer stood for a find the client
+// calls out of line at a function's earliest sites (0x58CB50 and 0x5DC4A0 are exact without it: the finds above called with
+// the literal, the values read through Get_Value()). No new callers; each goes when its last caller is reworked that way.
 template<class C> inline C *Unknown_Find_Field_By_String(DeltaContainer *root, const char *string)	// NAME 1 neutral [root 2, string 2]: neutral (D10), the find by string
 {
 	AuxDataName name(string);	// NAME 2 builder
