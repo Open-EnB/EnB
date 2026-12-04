@@ -14,7 +14,7 @@
 #include <string.h>
 
 // 0x6E4750
-AttachEffectClass::AttachEffectClass(ClientClass *client, unsigned id, unsigned start_time, unsigned duration, unsigned cycle_time, const RefCountPtr<RenderObjClass> &robj, const char *bone_prefix) :
+AttachEffectClass::AttachEffectClass(ClientClass *client, int id, unsigned start_time, unsigned duration, unsigned cycle_time, const RefCountPtr<RenderObjClass> &robj, const char *bone_prefix) :
 	UnaryEffectClass(client, id, start_time, duration, cycle_time),
 	RObj(robj),
 	BoneNamePrefix(NULL),

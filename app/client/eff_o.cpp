@@ -51,7 +51,7 @@ static char *Effect_Class_Names[] = {"RObjLookAtEffect", "RObjEffect", "WarpEffe
 static inline int Unknown_Time(const ClientClass *client) { return(client->CurrentTime); }	// NAME 1 [Unknown_Time]: neutral (D10): the client clock as the link calls read it (evaluated before the other arguments)
 
 // 0x6E6710
-EffectClass::EffectClass(ClientClass *client, unsigned id, unsigned start_time, unsigned duration, unsigned cycle_time) :
+EffectClass::EffectClass(ClientClass *client, int id, unsigned start_time, unsigned duration, unsigned cycle_time) :
 	Client(client),
 	StartTime(start_time),
 	CycleTime(cycle_time),
@@ -363,7 +363,7 @@ void EffectClass::Set_Scene(SceneClass *scene)
 }
 
 // 0x6E7540
-UnaryEffectClass::UnaryEffectClass(ClientClass *client, unsigned id, unsigned start_time, unsigned duration, unsigned cycle_time) :
+UnaryEffectClass::UnaryEffectClass(ClientClass *client, int id, unsigned start_time, unsigned duration, unsigned cycle_time) :
 	EffectClass(client, id, start_time, duration, cycle_time),
 	SourceObject(NULL),
 	SourceNode(NULL),
@@ -572,7 +572,7 @@ void UnaryEffectClass::Unknown_6E7AA0()
 }
 
 // 0x6E7D70
-BinaryEffectClass::BinaryEffectClass(ClientClass *client, unsigned id, unsigned start_time, unsigned duration, unsigned cycle_time) :
+BinaryEffectClass::BinaryEffectClass(ClientClass *client, int id, unsigned start_time, unsigned duration, unsigned cycle_time) :
 	EffectClass(client, id, start_time, duration, cycle_time),
 	SourceObject(NULL),
 	TargetObject(NULL),

@@ -44,7 +44,7 @@ class BinaryEffectClass;
 class EffectClass : public UnknownAF0DD0Class  // NAME 5: thunk order A, binary.md 5.11
 {
 public:
-	EffectClass(ClientClass *client, unsigned id, unsigned start_time, unsigned duration, unsigned cycle_time);	// 0x6E6710  // NAME 1 [client .. cycle_time]: the members they set
+	protected: EffectClass(ClientClass *client, int id, unsigned start_time, unsigned duration, unsigned cycle_time); public:	// 0x6E6710  // NAME 5 thunk confirmed [client 1 neutral, id 5 thunk confirmed, start_time 1 neutral, duration 1 neutral, cycle_time 1 neutral]: protected, int id: thunk confirmed (bases of the effect ctors; pair key 4 hits / 0.05 expected, 6.4e-4 over 1,935 keys)
 	virtual ~EffectClass();						// +0x00 0x6E6930
 	virtual void Unknown_04(int arg);					// +0x04 0x6E6850 (empty)  // NAME 1 [arg]: unused
 	virtual Vector3 Unknown_08(const Vector3 &position);	// +0x08 0x6E6870 (zero; the sound's position from the camera's)  // NAME 1 [position]: what 0x6E6AD0 passes
@@ -139,7 +139,7 @@ public:
 class UnaryEffectClass : public EffectClass  // NAME 5: thunk order A, binary.md 5.11
 {
 public:
-	UnaryEffectClass(ClientClass *client, unsigned id, unsigned start_time, unsigned duration, unsigned cycle_time);	// 0x6E7540  // NAME 1 [client .. cycle_time]: the base's
+	protected: UnaryEffectClass(ClientClass *client, int id, unsigned start_time, unsigned duration, unsigned cycle_time); public:	// 0x6E7540  // NAME 5 thunk confirmed [client 1 neutral, id 5 thunk confirmed, start_time 1 neutral, duration 1 neutral, cycle_time 1 neutral]: protected, int id: thunk confirmed (bases of the effect ctors; pair key 4 hits / 0.05 expected, 6.4e-4 over 1,935 keys)
 	virtual void Unknown_04(int arg);					// +0x04 0x6E7690 (arg the node that goes: the source's, then flag 0x100 ends it)  // NAME 1 [arg]: the base's
 	virtual UnaryEffectClass *As_Unary_Effect() { return(this); }	// +0x10 0x6E4880	// NAME 5 thunk confirmed; was Unknown_10
 	virtual void Unknown_18();							// +0x18 0x6E7850
@@ -163,7 +163,7 @@ public:
 class BinaryEffectClass : public EffectClass  // NAME 5: thunk order A, binary.md 5.11
 {
 public:
-	BinaryEffectClass(ClientClass *client, unsigned id, unsigned start_time, unsigned duration, unsigned cycle_time);	// 0x6E7D70  // NAME 1 [client .. cycle_time]: the base's
+	protected: BinaryEffectClass(ClientClass *client, int id, unsigned start_time, unsigned duration, unsigned cycle_time); public:	// 0x6E7D70  // NAME 5 thunk confirmed [client 1 neutral, id 5 thunk confirmed, start_time 1 neutral, duration 1 neutral, cycle_time 1 neutral]: protected, int id: thunk confirmed (bases of the effect ctors; pair key 4 hits / 0.05 expected, 6.4e-4 over 1,935 keys)
 	virtual void Unknown_04(int arg);					// +0x04 0x6E7ED0 (the source's or the target's node goes: flags 0x200 / 0x400 end it)  // NAME 1 [arg]: the base's
 	virtual BinaryEffectClass *As_Binary_Effect() { return(this); }	// +0x14 0x6E5440	// NAME 5 thunk confirmed; was Unknown_14
 	virtual void Unknown_18();							// +0x18 0x6E8800

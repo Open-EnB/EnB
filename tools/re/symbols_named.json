@@ -25110,5 +25110,89 @@
   "evidence": "thunk order (FS, run 2026-12-04): 5 of 5 slots land under the name, chance 6.6e-10 (proven)",
   "kind": "vtable",
   "replaces": "??_7Unknown_685E80Class@@6B@"
+ },
+ {
+  "address": "0x6E4750",
+  "symbol": "??0AttachEffectClass@@QAE@PAVClientClass@@HIIIABV?$RefCountPtr@VRenderObjClass@@@@PBD@Z",
+  "evidence": "thunk order (AS from S2, run 2026-12-04): effect ctors' 2nd parameter int id, 5 of 16 ctor slots, family chance 5.4e-12 (proven)",
+  "replaces": "??0AttachEffectClass@@QAE@PAVClientClass@@IIIIABV?$RefCountPtr@VRenderObjClass@@@@PBD@Z"
+ },
+ {
+  "address": "0x6ED6C0",
+  "symbol": "??0PassEffectClass@@QAE@PAVClientClass@@HIIIABV?$RefCountPtr@VMaterialPassClass@@@@_N2@Z",
+  "evidence": "thunk order (AS from S2, run 2026-12-04): effect ctors' 2nd parameter int id, 5 of 16 ctor slots, family chance 5.4e-12 (proven)",
+  "replaces": "??0PassEffectClass@@QAE@PAVClientClass@@IIIIABV?$RefCountPtr@VMaterialPassClass@@@@_N2@Z"
+ },
+ {
+  "address": "0x6EEEA0",
+  "symbol": "??0RObjEffectClass@@QAE@PAVClientClass@@HIIIPAVRenderObjClass@@@Z",
+  "evidence": "thunk order (AS from S2, run 2026-12-04): effect ctors' 2nd parameter int id, 5 of 16 ctor slots, family chance 5.4e-12 (proven)",
+  "replaces": "??0RObjEffectClass@@QAE@PAVClientClass@@IIIIPAVRenderObjClass@@@Z"
+ },
+ {
+  "address": "0x6EFC70",
+  "symbol": "??0RObjLookAtEffectClass@@QAE@PAVClientClass@@HIIIPAVRenderObjClass@@@Z",
+  "evidence": "thunk order (AS from S2, run 2026-12-04): effect ctors' 2nd parameter int id, 5 of 16 ctor slots, family chance 5.4e-12 (proven)",
+  "replaces": "??0RObjLookAtEffectClass@@QAE@PAVClientClass@@IIIIPAVRenderObjClass@@@Z"
+ },
+ {
+  "address": "0x6F25A0",
+  "symbol": "??0WarpEffectClass@@QAE@PAVClientClass@@HIIIPAVRenderObjClass@@@Z",
+  "evidence": "thunk order (AS from S2, run 2026-12-04): effect ctors' 2nd parameter int id, 5 of 16 ctor slots, family chance 5.4e-12 (proven)",
+  "replaces": "??0WarpEffectClass@@QAE@PAVClientClass@@IIIIPAVRenderObjClass@@@Z"
+ },
+ {
+  "address": "0x6E6710",
+  "symbol": "??0EffectClass@@IAE@PAVClientClass@@HIII@Z",
+  "evidence": "thunk order (AS from S2, run 2026-12-04): EffectClass / UnaryEffectClass / BinaryEffectClass ctors protected with int id, pair key 4 hits / 0.05 expected, 6.4e-4 over 1,935 keys",
+  "replaces": "??0EffectClass@@QAE@PAVClientClass@@IIII@Z"
+ },
+ {
+  "address": "0x6E7540",
+  "symbol": "??0UnaryEffectClass@@IAE@PAVClientClass@@HIII@Z",
+  "evidence": "thunk order (AS from S2, run 2026-12-04): EffectClass / UnaryEffectClass / BinaryEffectClass ctors protected with int id, pair key 4 hits / 0.05 expected, 6.4e-4 over 1,935 keys",
+  "replaces": "??0UnaryEffectClass@@QAE@PAVClientClass@@IIII@Z"
+ },
+ {
+  "address": "0x6E7D70",
+  "symbol": "??0BinaryEffectClass@@IAE@PAVClientClass@@HIII@Z",
+  "evidence": "thunk order (AS from S2, run 2026-12-04): EffectClass / UnaryEffectClass / BinaryEffectClass ctors protected with int id, pair key 4 hits / 0.05 expected, 6.4e-4 over 1,935 keys",
+  "replaces": "??0BinaryEffectClass@@QAE@PAVClientClass@@IIII@Z"
+ },
+ {
+  "address": "0x6E5600",
+  "symbol": "??1LineEffectClass@@MAE@XZ",
+  "evidence": "thunk order (AS from S2, run 2026-12-04): protected virtual destructor, 12 of 985 virtual dtor / scalar-deleting slots, family chance 2.5e-16 (proven)",
+  "replaces": "??1LineEffectClass@@UAE@XZ"
+ },
+ {
+  "address": "0x6E54E0",
+  "symbol": "??_GLineEffectClass@@MAEPAXI@Z",
+  "evidence": "thunk order (AS from S2, run 2026-12-04): protected virtual destructor, 12 of 985 virtual dtor / scalar-deleting slots, family chance 2.5e-16 (proven)",
+  "replaces": "??_GLineEffectClass@@UAEPAXI@Z"
+ },
+ {
+  "address": "0x6ECED0",
+  "symbol": "??1ParticleJetEffectClass@@MAE@XZ",
+  "evidence": "thunk order (AS from S2, run 2026-12-04): protected virtual destructor, 12 of 985 virtual dtor / scalar-deleting slots, family chance 2.5e-16 (proven)",
+  "replaces": "??1ParticleJetEffectClass@@UAE@XZ"
+ },
+ {
+  "address": "0x6ECEA0",
+  "symbol": "??_GParticleJetEffectClass@@MAEPAXI@Z",
+  "evidence": "thunk order (AS from S2, run 2026-12-04): protected virtual destructor, 12 of 985 virtual dtor / scalar-deleting slots, family chance 2.5e-16 (proven)",
+  "replaces": "??_GParticleJetEffectClass@@UAEPAXI@Z"
+ },
+ {
+  "address": "0x6EF040",
+  "symbol": "??1RObjEffectClass@@MAE@XZ",
+  "evidence": "thunk order (AS from S2, run 2026-12-04): protected virtual destructor, 12 of 985 virtual dtor / scalar-deleting slots, family chance 2.5e-16 (proven)",
+  "replaces": "??1RObjEffectClass@@UAE@XZ"
+ },
+ {
+  "address": "0x6EF010",
+  "symbol": "??_GRObjEffectClass@@MAEPAXI@Z",
+  "evidence": "thunk order (AS from S2, run 2026-12-04): protected virtual destructor, 12 of 985 virtual dtor / scalar-deleting slots, family chance 2.5e-16 (proven)",
+  "replaces": "??_GRObjEffectClass@@UAEPAXI@Z"
  }
 ]

@@ -25,8 +25,8 @@
 class RObjEffectClass : public UnaryEffectClass	// NAME 2 builder: effect.ini's EffectClass 'RObjEffect' (0xB92F6C), which the helper 0x6EA830 makes
 {
 public:
-	RObjEffectClass(ClientClass *client, unsigned id, unsigned start_time, unsigned duration, unsigned cycle_time, RenderObjClass *robj);	// 0x6EEEA0 (FAIL_IF '!RObj' l.40)  // NAME 1 [client .. cycle_time]: the base's; robj: the member
-	virtual ~RObjEffectClass();							// +0x00 0x6EF040 (scalar deleting 0x6EF010)
+	RObjEffectClass(ClientClass *client, int id, unsigned start_time, unsigned duration, unsigned cycle_time, RenderObjClass *robj);	// 0x6EEEA0 (FAIL_IF '!RObj' l.40)  // NAME 1 neutral [client 1 neutral, id 5 thunk confirmed, start_time 1 neutral, duration 1 neutral, cycle_time 1 neutral, robj 1 neutral]: the base's; robj: the member; id: int, thunk confirmed (5 of 16 effect ctor slots, family chance 5.4e-12)
+	protected: virtual ~RObjEffectClass(); public:							// +0x00 0x6EF040 (scalar deleting 0x6EF010)	// NAME 5 thunk confirmed: protected virtual destructor (MAE; its scalar deleting destructor with it), 12 of 985 slots, chance 2.5e-16
 	virtual Vector3 Unknown_08(const Vector3 &position);	// +0x08 0x6EF120 (Transform's translation)  // NAME 1 [position]: the base's
 	virtual void Unknown_18();							// +0x18 0x6EF200 (the model into the scene)
 	virtual void Unknown_1C();							// +0x1C 0x6EF250 (FAIL_IF '!Camera' l.94)
@@ -71,7 +71,7 @@ public:
 class RObjLookAtEffectClass : public RenderObjEffectClass	// NAME 3 agree qwen+sonnet: effect.ini's EffectClass 'RObjLookAtEffect' (0xB92F7C), which the helper 0x6EA5E0 makes
 {
 public:
-	RObjLookAtEffectClass(ClientClass *client, unsigned id, unsigned start_time, unsigned duration, unsigned cycle_time, RenderObjClass *robj);	// 0x6EFC70 (flags 0x80 / 0x100 set)  // NAME 3 agree qwen+sonnet [client .. robj 1 neutral 3 agree qwen+sonnet]: the base's
+	RObjLookAtEffectClass(ClientClass *client, int id, unsigned start_time, unsigned duration, unsigned cycle_time, RenderObjClass *robj);	// 0x6EFC70 (flags 0x80 / 0x100 set)  // NAME 3 agree qwen+sonnet [client 3 agree, id 5 thunk confirmed, start_time 3 agree, duration 3 agree, cycle_time 3 agree, robj 1 neutral]: the base's; id: int, thunk confirmed (5 of 16 effect ctor slots, family chance 5.4e-12)
 	virtual Vector3 Unknown_08(const Vector3 &position);	// +0x08 0x6EFF20  // NAME 1 [position]: the base's
 	virtual void Unknown_1C();							// +0x1C 0x6F0130
 	virtual void Set_Source_Object_ID(int game_id);		// +0x28 0x6EFF90  // NAME 1 [game_id]: the base's
