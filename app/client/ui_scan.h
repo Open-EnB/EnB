@@ -32,7 +32,7 @@ public:
 	void Clear();								// 0x60FDC0 (out of line, no caller; inline in 0x60E6A0, and 0x60FEE0's after its assert: the progress display deleted, the state and name cleared)  // NAME 3 agree qwen+sonnet; was Unknown_Clear: neutral (D10)
 	void Set_Sort_Level(int sort_level);		// 0x610010 (out of line, no caller; inline in 0x60E6A0: ro_funcs' 0x496730 on +0x30, dec_if_match 1)  // NAME 3 agree qwen+sonnet [sort_level 1 neutral]; was Unknown_Set_Sort_Level: 0x496730's
 	void Unknown_Refresh();								// 0x60FD50 (out of line, no caller; inline in 0x60DF90 and 0x60F1A0: 0x60FEE0 between the owner's hide and show)  // NAME 1: neutral (D10)
-
+	RefCountPtr<FontSys> &Get_Interrupt_Font() { return(InterruptFont); }	// (inline: ScannerInterface 0x60E6A0 reads the font through it at its three reads after the name find: with them that find is called out of line, 0x514BD0, as the client)  // NAME 2 builder: the interrupt line's font
 	ScannerInterface *Owner;									// +0x00  // NAME 2: what it holds
 	std::string AbilityName;							// +0x04 (the constructor's ''; 0x60E6A0: the target's InterruptibleAbilityName or 'Unknown Skill', shown on +0x14)  // NAME 3 agree qwen+sonnet: what it holds
 	RefCountPtr<FontSys> InterruptFont;						// +0x14 (the destructor's 0x51C630; 0x60F1A0's 'Interrupted!' and the rest, 0x60FEE0's hide)	// NAME 3 agree qwen+sonnet; was Unknown14

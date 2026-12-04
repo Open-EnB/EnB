@@ -539,7 +539,7 @@ UIScanThreatClass::~UIScanThreatClass()
 #include "cfaction_database.h"
 #include <stdio.h>
 #include "co_player_relationship.h"
-template<class C> inline C *Unknown_Scan_Find_Field(char *const &root, const char *name) { AuxDataName n(name); DeltaContainer *r = (DeltaContainer *)root; C *t = Unknown_Find_Field<C>(r, n); if (t && t->Is_Valid()) return(t); return(NULL); } template<class C> inline C *Unknown_Scan_Find(char *const &root, const char *name) { return(Unknown_Scan_Find_Field<C>(root, name)); }	// device (D302): inline-helper x2, holds 0x60E6A0 (without them 0x60E6A0 res 50)  // NAME 1 neutral [root 2, name 2, n 1, r 1, t 1, Unknown_Scan_Find 1, root 2, name 2]: neutral (D10): two inline layers (ui_analyze.cpp's form) send the finds out of line as the client (0x60E6A0, the char * root: 0x610290 / 0x514BD0); 0x60F1A0's reputation pick: auxdata.h's Unknown_Find_Set_Field and Unknown_Find_Changed_Field_By_Name (C28; were this line's AuxDataName overloads, the same code)
+
 
 static inline DurationClass Scan_Clock(ClientClass *client) { return(DurationClass(client->CurrentTime)); }	// not the client's name: the client clock as a value-returning one-line layer (0x60E6A0 takes the argument slot's address, its return slot, before the +0x10BC load)  device (D302): inline-helper, holds 0x60E6A0 (without it res 5)  // NAME 1 neutral [client 2 builder]: a filler layer name (D10)
 
@@ -586,7 +586,7 @@ void ScannerInterface::Unknown_60E6A0(ClientObjectClass *object)
 		if (!target || !target->AuxData) return;
 		InterruptInfo->ProgressDisplay->Unknown_59E600();
 		{ ClientClass *client = Client; InterruptInfo->ProgressDisplay->Set_Start_Time(Scan_Clock(client)); }	// NAME 2 builder: the client
-		DeltaTemplate<DurationClass> *time = Unknown_Scan_Find<DeltaTemplate<DurationClass> >(target->AuxData, "InterruptibleActivationTime");  // NAME 2 builder
+		DeltaTemplate<DurationClass> *time = Unknown_Find_Set_Field<DeltaTemplate<DurationClass> >((DeltaContainer *)target->AuxData, "InterruptibleActivationTime");  // NAME 2 builder
 		if (time) {
 			InterruptInfo->ProgressDisplay->Set_Activation_Time(time->Get_Value());
 		}
@@ -610,18 +610,18 @@ void ScannerInterface::Unknown_60E6A0(ClientObjectClass *object)
 
 
 		G_ASSERT(robj);
-		DeltaString *name = Unknown_Scan_Find<DeltaString>(object->AuxData, "InterruptibleAbilityName");
+		DeltaString *name = Unknown_Find_Set_Field<DeltaString>((DeltaContainer *)object->AuxData, "InterruptibleAbilityName");  // NAME 2 builder: the set InterruptibleAbilityName field
 		if (name) {
-			InterruptInfo->AbilityName = name->String;
+			InterruptInfo->AbilityName = name->Get();
 		} else {
 			{ std::string &text = InterruptInfo->AbilityName; text.assign("Unknown Skill", strlen("Unknown Skill")); }
 		}
 		if (!InterruptInfo->InterruptFont) {
 			InterruptInfo->InterruptFont = Create_Get(new FontSys("MFD_INTERRUPT", robj, NULL));
-			InterruptInfo->InterruptFont->Set_Sort_Level(8);
+			InterruptInfo->Get_Interrupt_Font()->Set_Sort_Level(8);
 		}
-		InterruptInfo->InterruptFont->Change_Text(InterruptInfo->AbilityName.c_str(), 0);
-		InterruptInfo->InterruptFont->Set_Hidden(0);
+		InterruptInfo->Get_Interrupt_Font()->Change_Text(InterruptInfo->AbilityName.c_str(), 0);
+		InterruptInfo->Get_Interrupt_Font()->Set_Hidden(0);
 		FactionFont->Set_Hidden(1);
 	}
 	Unknown_84();
