@@ -530,6 +530,14 @@ class CheckTest(unittest.TestCase):
                 f.write('ours\tretail\tverdict\nOldName\tNewName\tkeep\nWeak\tOther\tweak\n')
             self.assertEqual(B.class_renames(td), {'OldName': 'NewName'})
             self.assertEqual(B.main(['check', '--since', 'HEAD', '--repo', td]), 0)
+            # a member renamed across the tree (MEMBER_RENAMES): the dead read that names it is not new
+            old = '// 0x401000\nvoid A::f()\n{\n\tGo(); root->Children.size();\n}\n'
+            with open(p, 'w', newline='\n') as f:
+                f.write(old)
+            run('commit', '-qam', 'm')
+            with open(p, 'w', newline='\n') as f:
+                f.write(old.replace('Children', 'Items'))
+            self.assertEqual(B.main(['check', '--since', 'HEAD', '--repo', td]), 0)
             # a function with no address renamed in place keeps its device (C29: LookupClass::Is_Set -> DeltaLookup::Is_Valid)
             old = 'bool OldClass::Is_Set(int i)\n{\n\tGo(); List.size();\n\treturn(true);\n}\n'
             with open(p, 'w', newline='\n') as f:

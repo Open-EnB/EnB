@@ -1096,6 +1096,12 @@ def class_renames(repo, rev=None):
             if r.get('verdict') == 'keep' and r.get('ours') and r.get('retail') and r['ours'] != r['retail']}
 
 
+MEMBER_RENAMES = {   # a member renamed across the tree by the client's evidence: a device whose text names it is the same
+    # device on both sides of a check (as a class-renames.tsv keep row is for a class)
+    'Children': 'Items',     # DeltaContainer's vector: the client's assert text 'index < Items.size()' (delta_array.h line 93; run 2026-12-03 eve)
+}
+
+
 def rename_ids(text, mapping):
     """text with each whole identifier in mapping replaced (no line added or removed)."""
     if not mapping:
@@ -1137,7 +1143,7 @@ def cmd_check(a):
     files = [f for f in out.split() if f.lower().endswith(('.cpp', '.h', '.inl'))]
     known, sizes, _, _, _ = context(classes=False)
     fails, notes, evident = [], [], []
-    renames = class_renames(repo, a.to)
+    renames = dict(MEMBER_RENAMES, **class_renames(repo, a.to))
     for rel in files:
         old, rc = git(repo, 'show', f'{a.since}:{rel}', ok=(0, 128))
         old = old if rc == 0 else ''
