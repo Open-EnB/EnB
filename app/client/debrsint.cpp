@@ -8,8 +8,8 @@
 #include "..\shared\g_assert.h"
 #include "..\shared\auth_product.h"
 // 0x53D250
-DebrisInt::DebrisInt(UIViewClass *view, SimpleSceneClass *scene, INIClass &ini) :
-	InterfaceMemberClass(view, (SceneClass *)scene),
+DebrisInt::DebrisInt(UIViewClass *view, SceneClass *scene, INIClass &ini) :
+	InterfaceMemberClass(view, scene),
 	Mode(0)
 {
 	char section[256];

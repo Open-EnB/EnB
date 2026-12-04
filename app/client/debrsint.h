@@ -11,7 +11,7 @@
 #include "rendobj.h"
 
 class INIClass;
-class SimpleSceneClass;
+class SceneClass;
 class TextureClass;
 #include "vector3.h"
 
@@ -53,7 +53,7 @@ class TextureClass;
 class DebrisInt : public InterfaceMemberClass  // NAME 5 thunk confirmed; was DebrisInterfaceClass: 17 of 25 slots land, chance 1.5e-40 (FS 2026-12-04)
 {
 public:
-	DebrisInt(UIViewClass *view, SimpleSceneClass *scene, INIClass &ini);	// 0x53D250  // NAME 3 agree qwen+sonnet [view 1 neutral, scene 1 neutral, ini 3 agree]: what 0x50C690 passes
+	DebrisInt(UIViewClass *view, SceneClass *scene, INIClass &ini);	// 0x53D250  // NAME 5 thunk probable [view 1 neutral, scene 2, ini 3 agree]: what 0x50C690 passes
 	virtual ~DebrisInt();					// 0x53D840 (deleting 0x53D7D0)  // NAME 5 thunk confirmed
 	virtual void Activate();							// +0x58 0x53D960: the shown field into the scene, then the base's  // NAME 2 d24: override of the NAME 5 virtual
 	virtual void Deactivate();							// +0x5C 0x53D9A0: the base's, then the shown field out	// NAME 5 thunk confirmed; was Unknown_5C: override of the slot the rows name (0x40182F, 0x403D5A, 0x40508D)

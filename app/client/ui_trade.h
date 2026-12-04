@@ -37,7 +37,7 @@ public:
 	virtual void Unknown_CC();							// +0xCC 0x651C30 (the categories again, then the base's)  // NAME 1 neutral
 	virtual void Unknown_D0();							// +0xD0 0x651D10 (the categories again, then the base's +0xCC)  // NAME 1 neutral
 	bool Update_Categories();								// 0x651EC0 (the categories from the inventory's item types; inline in 0x651C30 / 0x651D10)	// NAME 3 agree qwen+sonnet; was Unknown_651EC0
-	void Select_Category(int index);						// 0x651F60 (the category: clamped to the shown ones, -2 none)  // NAME 3 agree qwen+sonnet [index 1 neutral]; was Unknown_651F60: neutral
+	private: void Select_Category(int index); public:						// 0x651F60 (the category: clamped to the shown ones, -2 none)  // NAME 5 thunk probable [index 1 neutral]; was Unknown_651F60: neutral
 	void Show_Buy_Back();								// 0x652030 (the buy-back category -3: every item the three inventories hold)	// NAME 3 agree qwen+sonnet; was Unknown_652030
 	private: void Update_Category_Buttons(); public:								// 0x652360 (FAIL_IFs '!bttn' l.674, '!font' l.680: the six category buttons)	// NAME 5 thunk probable agree qwen+sonnet; was Unknown_652360: one access edit on the class, chance per slot in sigpass (probable)
 	void Update_Credits(bool force);					// 0x652450 (FAIL_IF '!font' l.699: the credits text)  // NAME 3 agree qwen+sonnet [force 3 agree]; was Unknown_652450: neutral

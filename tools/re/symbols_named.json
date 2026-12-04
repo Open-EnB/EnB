@@ -34396,5 +34396,23 @@
   "symbol": "??0LoginPacketClass@@QAE@AAVCharacterTicketClass@@PBDH@Z",
   "evidence": "ctor takes a non-const CharacterTicketClass &: thunk slot 0x416289, one ptrcv edit, chance per slot 0.0061 (sigpass probable)",
   "replaces": "??0LoginPacketClass@@QAE@ABVCharacterTicketClass@@PBDH@Z"
+ },
+ {
+  "address": "0x651F60",
+  "symbol": "?Select_Category@TradeInterface@@AAEXH@Z",
+  "evidence": "private: thunk slot 0x402310 in the AAE window of ?Select_Category@TradeInterface, one access edit, chance per slot 0.0066 (sigpass probable, tail open); every caller is a TradeInterface member",
+  "replaces": "?Select_Category@TradeInterface@@QAEXH@Z"
+ },
+ {
+  "address": "0x53AA30",
+  "symbol": "??0BackgroundInt@@QAE@PAVUIViewClass@@PAVSceneClass@@@Z",
+  "evidence": "ctor takes SceneClass *: thunk slot 0x417B75 in the PAVSceneClass window, one hier edit, chance per slot 0.0084 (sigpass probable); DebrisInt already cast it to SceneClass *",
+  "replaces": "??0BackgroundInt@@QAE@PAVUIViewClass@@PAVSimpleSceneClass@@@Z"
+ },
+ {
+  "address": "0x53D250",
+  "symbol": "??0DebrisInt@@QAE@PAVUIViewClass@@PAVSceneClass@@AAVINIClass@@@Z",
+  "evidence": "ctor takes SceneClass *: thunk slot 0x40F867, one hier edit, chance per slot 0.011 (sigpass probable); the old body cast it to SceneClass * for the base",
+  "replaces": "??0DebrisInt@@QAE@PAVUIViewClass@@PAVSimpleSceneClass@@AAVINIClass@@@Z"
  }
 ]

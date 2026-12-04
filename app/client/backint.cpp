@@ -8,7 +8,7 @@
 #include "..\..\ww3d2\scene.h"
 #include "..\shared\auth_product.h"
 // 0x53AA30
-BackgroundInt::BackgroundInt(UIViewClass *view, SimpleSceneClass *scene) :  // NAME 5 thunk confirmed
+BackgroundInt::BackgroundInt(UIViewClass *view, SceneClass *scene) :  // NAME 5 thunk confirmed
 	InterfaceMemberClass(view, scene),
 	Backdrop(NULL),
 	Override(NULL)
