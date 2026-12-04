@@ -674,7 +674,7 @@ void UIManuClass::Unknown_5B1C20(int level)
 			RowNameTexts[i]->Unknown4E4 = true;
 		}
 
-		UIManuListClass *list = Unknown_Find_Set_Field<UIManuListClass>(TargetAuxData, "KnownFormula");	// NAME 2 builder
+		UIManuListClass *list = Get_Known_Formulas();	// NAME 2 builder
 
 
 
@@ -690,15 +690,15 @@ void UIManuClass::Unknown_5B1C20(int level)
 }
 
 
-template<class C> inline C *Unknown_Find_Set_List(DeltaContainer *root, const AuxDataName &name) { C *t = Unknown_Find_Field<C>(root, name); return((t && t->Is_Valid()) ? t : NULL); }	// NAME 1 neutral [root 2, name 2, t 1]: neutral (D10): the set test as one conditional expression (0x5B3850's jumps go straight to the end; auxdata.h's if form here loses 0x5B3640, 0x5B1ED0, 0x5B3850, and auxdata.h's find spelled this way loses 0x5B4680 and 0x5B4B10: both shapes are the client's, B4d l2/l3); out of line as the client's 0x5B6DB0
-inline UIManuListClass *UIManuClass::Get_Previous_Attempts() { return(Unknown_Find_Set_List<UIManuListClass>(TargetAuxData, "PreviousAttempts")); }	// one inline level over Get_Current_List's 'KnownFormula' find, so 0x5B3850 calls only its Cast out of line (0x5B7260), as the client; was the device Unknown_Find_Valid_List(field) (B4d, identical code)
-
+template<class C> inline C *Find_Manufacture_List(DeltaContainer *root, const AuxDataName &name) { C *t = Unknown_Find_Field<C>(root, name); return((t && t->Is_Valid()) ? t : NULL); }	// NAME 2 builder [root 2, name 2, t 1]: the manufacture screen's formula list named name, when set; every list site of the file (the other fields take auxdata.h's if-form find): the set test one conditional expression (0x5B3850's jumps go straight to the end; the if form here loses 0x5B3640, 0x5B1ED0, 0x5B3850, and auxdata.h's find spelled this way loses 0x5B4680, 0x5B4B10, B4d l2/l3); out of line as the client's 0x5B6DB0 (its three callers each build the name)
+inline UIManuListClass *UIManuClass::Get_Previous_Attempts() { return(Find_Manufacture_List<UIManuListClass>(TargetAuxData, "PreviousAttempts")); }	// one inline level over Get_Current_List's 'KnownFormula' find, so 0x5B3850 calls only its Cast out of line (0x5B7260), as the client; was the device Unknown_Find_Valid_List(field) (B4d, identical code)
+inline UIManuListClass *UIManuClass::Get_Known_Formulas() { return(Find_Manufacture_List<UIManuListClass>(TargetAuxData, "KnownFormula")); }
 inline UIManuListClass *UIManuClass::Get_Current_List()
 {
 	if (Unknown0BAD) {
 		return(Get_Previous_Attempts());
 	} else {
-		return(Unknown_Find_Set_List<UIManuListClass>(TargetAuxData, "KnownFormula")); }
+		return(Find_Manufacture_List<UIManuListClass>(TargetAuxData, "KnownFormula")); }
 }
 
 // 0x5B1ED0
@@ -994,7 +994,7 @@ void UIManuClass::Unknown_5B3260(UIManuListClass *list)
 void UIManuClass::Update_Previous_Attempts(bool force)
 {
 	if (Unknown0BAD) {
-		UIManuListClass *list = Unknown_Find_Set_List<UIManuListClass>(TargetAuxData, "PreviousAttempts");	// NAME 2 builder: the 'PreviousAttempts' list, when set
+		UIManuListClass *list = Find_Manufacture_List<UIManuListClass>(TargetAuxData, "PreviousAttempts");	// NAME 2 builder: the 'PreviousAttempts' list, when set
 
 		if (list && (force || list->Is_Changed())) {
 			Unknown_5B3260(list);

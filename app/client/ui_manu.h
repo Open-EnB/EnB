@@ -110,7 +110,8 @@ public:
 	void Unknown_5B4680();								// 0x5B4680: the picks set to the item's 'CurrentItemCategory'
 	void Unknown_5B4850();								// 0x5B4850: MANUFACTURE_ACTION 126 of 0 sent, the go button dimmed (0x5B1AF0 inlined twice)
 	void Set_Selection(int level1, int level2, int level3) { Unknown0B80[0] = level1; Unknown0B80[1] = level2; Unknown0B80[2] = level3; }	// (inline in 0x5B4680) the pick on each of the three levels  // NAME 2 builder [level1 2, level2 2, level3 2]: what it sets
-	UIManuListClass *Get_Previous_Attempts();	// (inline) the previous attempts list of the target, when set  // NAME 2 builder
+	UIManuListClass *Get_Previous_Attempts();	// (inline) the target's 'PreviousAttempts' list, when set  // NAME 2 builder
+	UIManuListClass *Get_Known_Formulas();	// (inline) the target's 'KnownFormula' list, when set  // NAME 2 builder
 	UIManuListClass *Get_Current_List();				// (inline in 0x5B1ED0 / 0x5B3850) the previous attempts, else the known formulas  // NAME 3 agree qwen+sonnet; was Unknown_Get_List: neutral (D10)
 	void Unknown_5B39B0(int item_id);	// NAME 3 agree qwen+sonnet [item_id]
 	void Unknown_5B3E00();								// 0x5B3E00 ('PrimaryCategories')
