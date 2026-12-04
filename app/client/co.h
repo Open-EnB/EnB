@@ -45,7 +45,7 @@ class AudibleSoundClass;
 // co.cpp's +0xB4 object is the client's lego root (client_lego_root.h; 0x731FA0 makes it)
 // The +0xB4 object's source (cdecl; co.cpp's constructor assigns its result)
 class ClientObjectClass; class Unknown70E2E0Class;	// co_subtypes.h's (slot +0x44 returns it)
-class AuxDataClass;
+class AuxDataClass; class DeltaContainer;
 RefCountPtr<ClientLegoRootClass> Unknown_731FA0(ClientObjectClass *object);	// 0x731FA0  // NAME 1 [object]: neutral
 
 
@@ -269,7 +269,7 @@ public:
 	HashNodeClass<ClientObjectClass *> Node;			// +0x60 ClientClass::ObjectList's node  // NAME 2: what it is
 	ClientClass *Client;								// +0x7C the constructor's first argument (CREATE passes its SpaceClientClass; co_data.cpp calls its slot +0x18)  // NAME 2: what it holds
 	char Unknown80[0x88 - 0x80];						// +0x80
-	char *AuxData;										// +0x88 (co.cpp's FAIL_IF '!aux_data', l.2461)  // NAME 2 builder: the FAIL_IF's name
+	DeltaContainer *AuxData;								// +0x88 (co.cpp's FAIL_IF '!aux_data', l.2461; the root Unknown_Create_Aux_Root makes, held as the finds take it)  // NAME 2 builder: the FAIL_IF's name
 	Unknown8CClass *Unknown8C;							// +0x8C (the destructor deletes it)
 	unsigned GameID;									// +0x90  // NAME 2 builder: Get_Game_ID's
 	char Type;											// +0x94 the constructor's second argument, CREATE's object type (the factory 0x6F6000 switches on it)  // NAME 2: what it holds

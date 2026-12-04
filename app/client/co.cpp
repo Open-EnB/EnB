@@ -114,7 +114,7 @@ ClientObjectClass::ClientObjectClass(ClientClass *client, int type, int id) :
 	MaskedColor(0.0f, 0.0f, 0.0f),
 	Unknown184(true)
 {
-	AuxData = (char *)Unknown_Create_Aux_Root(type, id);
+	AuxData = Unknown_Create_Aux_Root(type, id);
 	PositionalState = new UnknownB006B8Class;
 	Node.Set(this);
 	UnknownB4 = Unknown_731FA0(this);
