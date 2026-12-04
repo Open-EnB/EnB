@@ -33,7 +33,7 @@ public:
 
 	bool Unknown0A0;									// +0xA0 GroupInfo.LookingForGroup (key 2 toggles it)
 	unsigned LastAvatarID;								// +0xA4 the avatar's game id last seen (slot +0x60)	// NAME 3 agree qwen+sonnet; was Unknown0A4
-	RefCountPtr<UIGroupFindClass> GroupFindWindow;				// +0xA8 the list of players looking for a group (0x154 bytes, 0x598DF0)  // NAME 3 agree qwen+sonnet; was FindUI: what it holds
+	RefCountPtr<FindMembersInterface> GroupFindWindow;				// +0xA8 the list of players looking for a group (0x154 bytes, 0x598DF0)  // NAME 3 agree qwen+sonnet; was FindUI: what it holds
 	GadgetClass *Buttons[5];							// +0xAC the buttons 'exit', 'looking', 'find', 'leave', 'disband' (ids 1-5)	// NAME 3 agree qwen+sonnet; was Unknown0AC
 	CheckGadgetClass *CheckButtons[5];					// +0xC0 the check buttons 'invites_check' .. 'looting_check' (ids 7-11)	// NAME 3 agree qwen+sonnet; was Unknown0C0
 };

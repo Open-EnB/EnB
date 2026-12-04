@@ -2478,7 +2478,7 @@ bool NoteListPacketClass::Process_Packet(void *instance)
 #include "..\packets\pkmessagechatstream.h"
 #include "..\packets\pktrade.h"
 // The chat panel's +0xF8 window FIND_MEMBER 83 reaches through slot +0x90: ui_groupopt.cpp's (0x59AE90 returns it), whose GroupFindWindow is ui_groupfind.cpp's list
-#include "ui_groupopt.h"	// GroupOptionsInterface (ui_chat_panel.cpp's 0x569A00 opens it for 'Find / Leave'); ui_groupfind.h's UIGroupFindClass (its 0x59A400 while it is active)
+#include "ui_groupopt.h"	// GroupOptionsInterface (ui_chat_panel.cpp's 0x569A00 opens it for 'Find / Leave'); ui_groupfind.h's FindMembersInterface (its 0x59A400 while it is active)
 
 
 

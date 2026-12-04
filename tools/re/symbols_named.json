@@ -33095,17 +33095,17 @@
  },
  {
   "address": "0x599260",
-  "symbol": "?One_Time@UIGroupFindClass@@UAEXXZ",
-  "evidence": "thunk order (FS, run 2026-12-04): the InterfaceMemberClass slot One_Time (was Unknown_54): 6 of 8 hierarchy slots land, chance 4.6e-9 (FS 2026-12-04); hash-identical to Use_Time: the code (the base calls the set-up slot +0x10, MFDInterface's is a set-up body) chooses",
+  "symbol": "?One_Time@FindMembersInterface@@UAEXXZ",
+  "evidence": "thunk order (FS, run 2026-12-04): the InterfaceMemberClass slot One_Time (was Unknown_54): 6 of 8 hierarchy slots land, chance 4.6e-9 (FS 2026-12-04); hash-identical to Use_Time: the code (the base calls the set-up slot +0x10, MFDInterface's is a set-up body) chooses; thunk order (LX, run 2026-12-04): class FindMembersInterface (was UIGroupFindClass) lands in 5 of 5 slots, chance 1.8e-8 over 1.92M candidates; 12 of 23 own slots near vs 0.005 (proven)",
   "kind": "function",
-  "replaces": "?Unknown_54@UIGroupFindClass@@UAEXXZ"
+  "replaces": "?One_Time@UIGroupFindClass@@UAEXXZ"
  },
  {
   "address": "0x5999F0",
-  "symbol": "?Update_Render@UIGroupFindClass@@UAEXXZ",
-  "evidence": "thunk order (FS, run 2026-12-04): the InterfaceMemberClass slot Update_Render (was Unknown_60): 19 of 25 hierarchy slots land, chance 3.7e-20 (FS 2026-12-04); hash-identical to Kill_Clear_Gadget: the code (a per-frame update) chooses",
+  "symbol": "?Update_Render@FindMembersInterface@@UAEXXZ",
+  "evidence": "thunk order (FS, run 2026-12-04): the InterfaceMemberClass slot Update_Render (was Unknown_60): 19 of 25 hierarchy slots land, chance 3.7e-20 (FS 2026-12-04); hash-identical to Kill_Clear_Gadget: the code (a per-frame update) chooses; thunk order (LX, run 2026-12-04): class FindMembersInterface (was UIGroupFindClass) lands in 5 of 5 slots, chance 1.8e-8 over 1.92M candidates; 12 of 23 own slots near vs 0.005 (proven)",
   "kind": "function",
-  "replaces": "?Unknown_60@UIGroupFindClass@@UAEXXZ"
+  "replaces": "?Update_Render@UIGroupFindClass@@UAEXXZ"
  },
  {
   "address": "0x59DFA0",
@@ -34480,5 +34480,189 @@
   "symbol": "?Get_Message@PetitionEntryInterface@@QAEXAAV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@0@Z",
   "evidence": "a probable single from MH (hash of the one-synonym variant of our name lands in the thunk slot's bucket window, ~0.19 false per hit); the code fits: it answers the petition's subject and details, the message",
   "replaces": "?Get_Text@PetitionEntryInterface@@QAEXAAV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@0@Z"
+ },
+ {
+  "address": "0x598DF0",
+  "symbol": "??0FindMembersInterface@@QAE@PAVSpaceClientClass@@@Z",
+  "evidence": "thunk order (LX, run 2026-12-04): class FindMembersInterface (was UIGroupFindClass) lands in 5 of 5 slots, chance 1.8e-8 over 1.92M candidates; 12 of 23 own slots near vs 0.005 (proven)",
+  "kind": "function",
+  "replaces": "??0UIGroupFindClass@@QAE@PAVSpaceClientClass@@@Z"
+ },
+ {
+  "address": "0x599050",
+  "symbol": "??_GFindMembersInterface@@UAEPAXI@Z",
+  "evidence": "thunk order (LX, run 2026-12-04): class FindMembersInterface (was UIGroupFindClass) lands in 5 of 5 slots, chance 1.8e-8 over 1.92M candidates; 12 of 23 own slots near vs 0.005 (proven)",
+  "kind": "function",
+  "replaces": "??_GUIGroupFindClass@@UAEPAXI@Z"
+ },
+ {
+  "address": "0x599080",
+  "symbol": "??1FindMembersInterface@@UAE@XZ",
+  "evidence": "thunk order (LX, run 2026-12-04): class FindMembersInterface (was UIGroupFindClass) lands in 5 of 5 slots, chance 1.8e-8 over 1.92M candidates; 12 of 23 own slots near vs 0.005 (proven)",
+  "kind": "function",
+  "replaces": "??1UIGroupFindClass@@UAE@XZ"
+ },
+ {
+  "address": "0x599660",
+  "symbol": "?Activate@FindMembersInterface@@UAEXXZ",
+  "evidence": "thunk order (LX, run 2026-12-04): class FindMembersInterface (was UIGroupFindClass) lands in 5 of 5 slots, chance 1.8e-8 over 1.92M candidates; 12 of 23 own slots near vs 0.005 (proven)",
+  "kind": "function",
+  "replaces": "?Activate@UIGroupFindClass@@UAEXXZ"
+ },
+ {
+  "address": "0x599880",
+  "symbol": "?Deactivate@FindMembersInterface@@UAEXXZ",
+  "evidence": "thunk order (LX, run 2026-12-04): class FindMembersInterface (was UIGroupFindClass) lands in 5 of 5 slots, chance 1.8e-8 over 1.92M candidates; 12 of 23 own slots near vs 0.005 (proven)",
+  "kind": "function",
+  "replaces": "?Deactivate@UIGroupFindClass@@UAEXXZ"
+ },
+ {
+  "address": "0x599A30",
+  "symbol": "?Process_Input@FindMembersInterface@@UAE_NH@Z",
+  "evidence": "thunk order (LX, run 2026-12-04): class FindMembersInterface (was UIGroupFindClass) lands in 5 of 5 slots, chance 1.8e-8 over 1.92M candidates; 12 of 23 own slots near vs 0.005 (proven)",
+  "kind": "function",
+  "replaces": "?Process_Input@UIGroupFindClass@@UAE_NH@Z"
+ },
+ {
+  "address": "0x599B10",
+  "symbol": "?Set_Slider_Range@FindMembersInterface@@QAEXH@Z",
+  "evidence": "thunk order (LX, run 2026-12-04): class FindMembersInterface (was UIGroupFindClass) lands in 5 of 5 slots, chance 1.8e-8 over 1.92M candidates; 12 of 23 own slots near vs 0.005 (proven)",
+  "kind": "function",
+  "replaces": "?Set_Slider_Range@UIGroupFindClass@@QAEXH@Z"
+ },
+ {
+  "address": "0x599B80",
+  "symbol": "?Unknown_599B80@FindMembersInterface@@QAEXXZ",
+  "evidence": "thunk order (LX, run 2026-12-04): class FindMembersInterface (was UIGroupFindClass) lands in 5 of 5 slots, chance 1.8e-8 over 1.92M candidates; 12 of 23 own slots near vs 0.005 (proven)",
+  "kind": "function",
+  "replaces": "?Unknown_599B80@UIGroupFindClass@@QAEXXZ"
+ },
+ {
+  "address": "0x599BC0",
+  "symbol": "?Refresh_Rows@FindMembersInterface@@QAEXXZ",
+  "evidence": "thunk order (LX, run 2026-12-04): class FindMembersInterface (was UIGroupFindClass) lands in 5 of 5 slots, chance 1.8e-8 over 1.92M candidates; 12 of 23 own slots near vs 0.005 (proven)",
+  "kind": "function",
+  "replaces": "?Refresh_Rows@UIGroupFindClass@@QAEXXZ"
+ },
+ {
+  "address": "0x599D00",
+  "symbol": "?Clear_Players_Info@FindMembersInterface@@QAEXXZ",
+  "evidence": "thunk order (LX, run 2026-12-04): class FindMembersInterface (was UIGroupFindClass) lands in 5 of 5 slots, chance 1.8e-8 over 1.92M candidates; 12 of 23 own slots near vs 0.005 (proven)",
+  "kind": "function",
+  "replaces": "?Clear_Players_Info@UIGroupFindClass@@QAEXXZ"
+ },
+ {
+  "address": "0x599E60",
+  "symbol": "?Unknown_599E60@FindMembersInterface@@QAEXXZ",
+  "evidence": "thunk order (LX, run 2026-12-04): class FindMembersInterface (was UIGroupFindClass) lands in 5 of 5 slots, chance 1.8e-8 over 1.92M candidates; 12 of 23 own slots near vs 0.005 (proven)",
+  "kind": "function",
+  "replaces": "?Unknown_599E60@UIGroupFindClass@@QAEXXZ"
+ },
+ {
+  "address": "0x599F30",
+  "symbol": "?Sort_Players@FindMembersInterface@@QAEXH@Z",
+  "evidence": "thunk order (LX, run 2026-12-04): class FindMembersInterface (was UIGroupFindClass) lands in 5 of 5 slots, chance 1.8e-8 over 1.92M candidates; 12 of 23 own slots near vs 0.005 (proven)",
+  "kind": "function",
+  "replaces": "?Sort_Players@UIGroupFindClass@@QAEXH@Z"
+ },
+ {
+  "address": "0x59A1D0",
+  "symbol": "?Unknown_59A1D0@FindMembersInterface@@QAEXXZ",
+  "evidence": "thunk order (LX, run 2026-12-04): class FindMembersInterface (was UIGroupFindClass) lands in 5 of 5 slots, chance 1.8e-8 over 1.92M candidates; 12 of 23 own slots near vs 0.005 (proven)",
+  "kind": "function",
+  "replaces": "?Unknown_59A1D0@UIGroupFindClass@@QAEXXZ"
+ },
+ {
+  "address": "0x59A290",
+  "symbol": "?Unknown_59A290@FindMembersInterface@@QAEXH@Z",
+  "evidence": "thunk order (LX, run 2026-12-04): class FindMembersInterface (was UIGroupFindClass) lands in 5 of 5 slots, chance 1.8e-8 over 1.92M candidates; 12 of 23 own slots near vs 0.005 (proven)",
+  "kind": "function",
+  "replaces": "?Unknown_59A290@UIGroupFindClass@@QAEXH@Z"
+ },
+ {
+  "address": "0x59A3D0",
+  "symbol": "?Unknown_59A3D0@FindMembersInterface@@QAEHHH@Z",
+  "evidence": "thunk order (LX, run 2026-12-04): class FindMembersInterface (was UIGroupFindClass) lands in 5 of 5 slots, chance 1.8e-8 over 1.92M candidates; 12 of 23 own slots near vs 0.005 (proven)",
+  "kind": "function",
+  "replaces": "?Unknown_59A3D0@UIGroupFindClass@@QAEHHH@Z"
+ },
+ {
+  "address": "0x59A400",
+  "symbol": "?Unknown_59A400@FindMembersInterface@@QAEXPAVFindMemberPacketClass@@@Z",
+  "evidence": "thunk order (LX, run 2026-12-04): class FindMembersInterface (was UIGroupFindClass) lands in 5 of 5 slots, chance 1.8e-8 over 1.92M candidates; 12 of 23 own slots near vs 0.005 (proven)",
+  "kind": "function",
+  "replaces": "?Unknown_59A400@UIGroupFindClass@@QAEXPAVFindMemberPacketClass@@@Z"
+ },
+ {
+  "address": "0x59ACA0",
+  "symbol": "??_EFindMembersInterface@@W3AEPAXI@Z",
+  "evidence": "thunk order (LX, run 2026-12-04): class FindMembersInterface (was UIGroupFindClass) lands in 5 of 5 slots, chance 1.8e-8 over 1.92M candidates; 12 of 23 own slots near vs 0.005 (proven)",
+  "kind": "function",
+  "replaces": "??_EUIGroupFindClass@@W3AEPAXI@Z"
+ },
+ {
+  "address": "0x59ACB0",
+  "symbol": "??_EFindMembersInterface@@WDI@AEPAXI@Z",
+  "evidence": "thunk order (LX, run 2026-12-04): class FindMembersInterface (was UIGroupFindClass) lands in 5 of 5 slots, chance 1.8e-8 over 1.92M candidates; 12 of 23 own slots near vs 0.005 (proven)",
+  "kind": "function",
+  "replaces": "??_EUIGroupFindClass@@WDI@AEPAXI@Z"
+ },
+ {
+  "address": "0x59BDD0",
+  "symbol": "?Create_NEW@@YA?AV?$RefCountPtr@VFindMembersInterface@@@@PAVFindMembersInterface@@@Z",
+  "evidence": "thunk order (LX, run 2026-12-04): class FindMembersInterface (was UIGroupFindClass) lands in 5 of 5 slots, chance 1.8e-8 over 1.92M candidates; 12 of 23 own slots near vs 0.005 (proven)",
+  "kind": "function",
+  "replaces": "?Create_NEW@@YA?AV?$RefCountPtr@VUIGroupFindClass@@@@PAVUIGroupFindClass@@@Z"
+ },
+ {
+  "address": "0x59BE00",
+  "symbol": "??1?$RefCountPtr@VFindMembersInterface@@@@QAE@XZ",
+  "evidence": "thunk order (LX, run 2026-12-04): class FindMembersInterface (was UIGroupFindClass) lands in 5 of 5 slots, chance 1.8e-8 over 1.92M candidates; 12 of 23 own slots near vs 0.005 (proven)",
+  "kind": "function",
+  "replaces": "??1?$RefCountPtr@VUIGroupFindClass@@@@QAE@XZ"
+ },
+ {
+  "address": "0xAF1D68",
+  "symbol": "??_7FindMembersInterface@@6B@",
+  "evidence": "thunk order (LX, run 2026-12-04): class FindMembersInterface (was UIGroupFindClass) lands in 5 of 5 slots, chance 1.8e-8 over 1.92M candidates; 12 of 23 own slots near vs 0.005 (proven)",
+  "kind": "vtable",
+  "replaces": "??_7UIGroupFindClass@@6B@"
+ },
+ {
+  "address": "0xAF1D80",
+  "symbol": "??_7FindMembersInterface@@6BUnknownGadgetBase00Class@@@",
+  "evidence": "thunk order (LX, run 2026-12-04): class FindMembersInterface (was UIGroupFindClass) lands in 5 of 5 slots, chance 1.8e-8 over 1.92M candidates; 12 of 23 own slots near vs 0.005 (proven)",
+  "kind": "vtable",
+  "replaces": "??_7UIGroupFindClass@@6BUnknownGadgetBase00Class@@@"
+ },
+ {
+  "address": "0x599B10",
+  "symbol": "?Setup_List_Slider@FindMembersInterface@@AAEXH@Z",
+  "evidence": "thunk order (LX, run 2026-12-04): FindMembersInterface::Setup_List_Slider lands in the thunk window, 8 of 10 role slots land, chance 1.1e-18 (proven); was Set_Slider_Range; hash-tied with Refresh_Scroller_Limit: the code pairs it with Update_List_Slider",
+  "replaces": "?Set_Slider_Range@FindMembersInterface@@QAEXH@Z"
+ },
+ {
+  "address": "0x599B80",
+  "symbol": "?Update_List_Slider@FindMembersInterface@@AAEXXZ",
+  "evidence": "thunk order (LX, run 2026-12-04): FindMembersInterface::Update_List_Slider lands in the thunk window, 7 of 9 role slots land, chance 1.2e-16 (proven); was Unknown_599B80",
+  "replaces": "?Unknown_599B80@FindMembersInterface@@QAEXXZ"
+ },
+ {
+  "address": "0x599BC0",
+  "symbol": "?Update_Slots@FindMembersInterface@@AAEXXZ",
+  "evidence": "thunk order (LX, run 2026-12-04): FindMembersInterface::Update_Slots lands in the thunk window, 5 of 8 role slots land, chance 6.6e-12 (proven); was Refresh_Rows",
+  "replaces": "?Refresh_Rows@FindMembersInterface@@QAEXXZ"
+ },
+ {
+  "address": "0x599D00",
+  "symbol": "?Clear_Players@FindMembersInterface@@AAEXXZ",
+  "evidence": "thunk order (LX, run 2026-12-04): FindMembersInterface::Clear_Players lands in the thunk window, 2 of 2 role slots land, chance 3.3e-5 (proven); was Clear_Players_Info",
+  "replaces": "?Clear_Players_Info@FindMembersInterface@@QAEXXZ"
+ },
+ {
+  "address": "0x59A290",
+  "symbol": "?Process_Selection@FindMembersInterface@@AAEXH@Z",
+  "evidence": "thunk order (LX, run 2026-12-04): FindMembersInterface::Process_Selection lands in the thunk window, 5 of 11 role slots land, chance 6.6e-11 (proven); was Unknown_59A290",
+  "replaces": "?Unknown_59A290@FindMembersInterface@@QAEXH@Z"
  }
 ]

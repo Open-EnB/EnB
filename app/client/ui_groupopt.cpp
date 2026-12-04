@@ -46,7 +46,7 @@ GroupOptionsInterface::GroupOptionsInterface(SpaceClientClass *client) :
 {
 	memset(Buttons, 0, sizeof(Buttons));
 	memset(CheckButtons, 0, sizeof(CheckButtons));
-	GroupFindWindow = Create_NEW(new UIGroupFindClass(client));
+	GroupFindWindow = Create_NEW(new FindMembersInterface(client));
 }
 
 // 0x59AEE0
@@ -429,7 +429,7 @@ void GroupOptionsInterface::Update_From_Group_Info()
 ** 0x59BBC0 / 0x59BC00's l.394 / 403 (0x59B990 expands both), 0x59BC40's l.413 / 414. The object runs from the
 ** constructor 0x59AD10 to its guarded <string> initialiser 0x59BE70 and the adjustor thunks 0x59BEC0 / 0x59BED0.
 ** The class name follows the file (D24). 0x59B8B0 (~OptionPacketClass), 0x59BDD0 (Create_NEW) and 0x59BE00
-** (~RefCountPtr<UIGroupFindClass>) are the compiler's copies. The button tables are NULL-terminated as the
+** (~RefCountPtr<FindMembersInterface>) are the compiler's copies. The button tables are NULL-terminated as the
 ** client's data shows (0xB7FD34-0xB7FDC0).
 */
 
