@@ -2333,11 +2333,11 @@ void StarbaseInterface::Unknown_63AC60()
 				savatar->NameTag->Set_Color(Vector3(0.66f, 0.0f, 0.66f));
 			} else {
 				savatar->NameTag->Set_Color(Vector3(0.33f, 0.33f, 0.99f));
-			} savatar->NameTag.Peek(); savatar->NameTag.Peek(); 	// device (D302): dead-read, holds 0x63AC60 (two, swept from four, BD1, BD4 over SGI's hash_map; the client calls the first Unknown24 = "" assign out of line; one Set_Color of a ?: or of a colour local does not, D3)
+			}
 
 		}
 
-		ClientObjectClass *object = Client->As_Space_Client()->Find_Object(savatar->Unknown00);	// NAME 1 neutral: restates the type
+		ClientObjectClass *object = Get_Client()->As_Space_Client()->Find_Object(savatar->Unknown00);	// NAME 1 neutral: restates the type (Client through intrface.h's inline Get_Client(), and assign("") below: with them the first Unknown24 = "" assign is out of line as the client's, no dead read, DV2)
 		if (object && object->Get_Guild_Rank() != savatar->Unknown34) {
 			if (object->Is_Guilded()) {
 				object->Unknown_6FFFF0(savatar->Unknown24);
@@ -2351,7 +2351,7 @@ void StarbaseInterface::Unknown_63AC60()
 				savatar->Unknown10->Set_Color(color);
 				savatar->Unknown34 = object->Get_Guild_Rank();
 			} else {
-				savatar->Unknown24 = "";
+				savatar->Unknown24.assign("");
 				savatar->Unknown34 = -1;
 			}
 			savatar->Unknown10->Change_Text(savatar->Unknown24.c_str(), 0);
