@@ -115,8 +115,8 @@ bool UIRadioListClass::Process_Input(int key)
 	switch (key) {
 		case 1:
 			SoundLibrary::Play_2D_Sound("Roll_Select02b.wav", 2);
-			Deactivate();
-			Closed = 1;
+			Close();
+
 			return(true);
 		case 2:
 		case 3:
@@ -240,17 +240,17 @@ void UIRadioListClass::Unknown_5E85F0(int key)
 	switch (State) {
 		case 0:
 			if (key == 2) {
-				Deactivate();
-				Closed = 1;
+				Close();
+
 				if (Selection >= 0) {
 					int player_id = Client->PlayerID;	// NAME 3 agree qwen+sonnet; was id: neutral (D10)
 					ClientChatRequestPacketClass packet(6, player_id);
-					packet.Unknown24 = Names[Selection]; Names.size(); Names.size();
+					packet.Unknown24 = Names[Selection];
 					Client->Send_Packet(&packet);
 				}
 			} else if (key == 3) {
-				Deactivate();
-				Closed = 1;
+				Close();
+
 				if (chat_panel) {
 					chat_panel->Set_Window(2);
 				}
@@ -258,8 +258,8 @@ void UIRadioListClass::Unknown_5E85F0(int key)
 			break;
 		case 1:
 			if (key == 2) {
-				Deactivate();
-				Closed = 1;
+				Close();
+
 				if (chat_panel) {
 					chat_panel->Set_Window(1);
 				}

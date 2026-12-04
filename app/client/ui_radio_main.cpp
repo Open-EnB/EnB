@@ -246,10 +246,10 @@ void UIRadioMainClass::Unknown_5EA370()
 	}
 	int id = Client->PlayerID;	// NAME 1: neutral (D10)
 	ClientChatRequestPacketClass packet(4, id);
-	packet.Unknown24 == "";	// a dead comparison (D130; not the client's): it spends VC6's inline budget, so the assignment's assign and the temporary's _Eos stay out of line as the client's
+
 	packet.Unknown24 = std::string("");
 	Client->Send_Packet(&packet);
-	chat->RequestPending = true;
+	chat->Set_Request_Pending(true);
 }
 
 // 0x5EA550

@@ -45,6 +45,7 @@ public:
 	RenderObjClass *Interface_Mesh() { return(InterfaceMesh.Peek()); }	// NAME 2 builder: ui_chat_window.cpp's assert '!Interface_Mesh()' (0x56F780)
 	std::string FontIniName;								// +0x88 (the font string file 0x56DB20 loads; the destructor unloads it)  // NAME 3 agree qwen+sonnet; was IniName: what 0x56DB20 stores
 	int Closed;											// +0x98 (set by a window that closes itself, an exit button or a finished request; the chat panel's 0x5630B0 / 0x565F80 then release it; activation clears it)  // NAME 2: what the windows set it for
+	void Close() { Deactivate(); Closed = 1; }		// (inline: ui_radio_list.cpp's 0x5E85F0 spends one unit at each exit after its assign, the client's inline decisions without a dead read; pdaint.cpp's PDA_Close_Window is the same pair)  // NAME 2 builder: what it does, after Closed
 	MovableUIBackGadget *MovableBackGadget;				// +0x9C (0x56D970's movable back gadget)  // NAME 3 agree qwen+sonnet: the FAIL_IF 'MovableBackGadget' (0x56D970)
 };
 

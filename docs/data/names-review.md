@@ -10,7 +10,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 5 | the client names it (a string, RTTI, an assert, `__FILE__`, the thunk order) | 2977 | 645 |
 | 4 | unused | 0 | 0 |
 | 3 | two models agree, and the name follows the conventions | 6274 | 0 |
-| 2 | one namer's description of what it is or does | 8664 | 3077 |
+| 2 | one namer's description of what it is or does | 8667 | 3077 |
 | 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 18124 | 5009 |
 
 ## For review (score 3 and below)
@@ -8671,25 +8671,25 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown1F4` | `app/client/ui_chat_panel.h:145` | untagged neutral name |
 | 1 | `Unknown204` | `app/client/ui_chat_panel.h:146` | untagged neutral name |
 | 1 | `Unknown224` | `app/client/ui_chat_panel.h:148` | untagged neutral name |
-| 1 | `Unknown226` | `app/client/ui_chat_panel.h:151` | untagged neutral name |
-| 1 | `Unknown248` | `app/client/ui_chat_panel.h:155` | untagged neutral name |
-| 1 | `Unknown260` | `app/client/ui_chat_panel.h:158` | untagged neutral name |
-| 1 | `Unknown265` | `app/client/ui_chat_panel.h:161` | untagged neutral name |
-| 1 | `Unknown266` | `app/client/ui_chat_panel.h:162` | untagged neutral name |
-| 1 | `Unknown267` | `app/client/ui_chat_panel.h:163` | untagged neutral name |
-| 1 | `Unknown_BA8C20` | `app/client/ui_chat_panel.h:166` | neutral (D10) |
-| 1 | `Unknown_BA8C24` | `app/client/ui_chat_panel.h:167` | neutral (D10) |
-| 1 | `Unknown_BA8C28` | `app/client/ui_chat_panel.h:168` | neutral (D10) |
-| 1 | `Unknown_BA8C2C` | `app/client/ui_chat_panel.h:169` | neutral (D10) |
-| 1 | `Unknown_BA8C30` | `app/client/ui_chat_panel.h:170` | neutral (D10) |
-| 1 | `Unknown_BA8C34` | `app/client/ui_chat_panel.h:171` | neutral (D10) |
-| 1 | `Unknown_BA8C38` | `app/client/ui_chat_panel.h:172` | neutral (D10) |
-| 1 | `Unknown_BA8C3C` | `app/client/ui_chat_panel.h:173` | neutral (D10) |
-| 1 | `Unknown_BA8C40` | `app/client/ui_chat_panel.h:174` | neutral (D10) |
-| 1 | `Unknown_BA8C44` | `app/client/ui_chat_panel.h:175` | neutral (D10) |
-| 1 | `Unknown_BA8C48` | `app/client/ui_chat_panel.h:176` | neutral (D10) |
-| 1 | `Unknown_BA8C4C` | `app/client/ui_chat_panel.h:177` | neutral (D10) |
-| 1 | `Unknown_BA8C50` | `app/client/ui_chat_panel.h:178` | neutral (D10) |
+| 1 | `Unknown226` | `app/client/ui_chat_panel.h:152` | untagged neutral name |
+| 1 | `Unknown248` | `app/client/ui_chat_panel.h:156` | untagged neutral name |
+| 1 | `Unknown260` | `app/client/ui_chat_panel.h:159` | untagged neutral name |
+| 1 | `Unknown265` | `app/client/ui_chat_panel.h:162` | untagged neutral name |
+| 1 | `Unknown266` | `app/client/ui_chat_panel.h:163` | untagged neutral name |
+| 1 | `Unknown267` | `app/client/ui_chat_panel.h:164` | untagged neutral name |
+| 1 | `Unknown_BA8C20` | `app/client/ui_chat_panel.h:167` | neutral (D10) |
+| 1 | `Unknown_BA8C24` | `app/client/ui_chat_panel.h:168` | neutral (D10) |
+| 1 | `Unknown_BA8C28` | `app/client/ui_chat_panel.h:169` | neutral (D10) |
+| 1 | `Unknown_BA8C2C` | `app/client/ui_chat_panel.h:170` | neutral (D10) |
+| 1 | `Unknown_BA8C30` | `app/client/ui_chat_panel.h:171` | neutral (D10) |
+| 1 | `Unknown_BA8C34` | `app/client/ui_chat_panel.h:172` | neutral (D10) |
+| 1 | `Unknown_BA8C38` | `app/client/ui_chat_panel.h:173` | neutral (D10) |
+| 1 | `Unknown_BA8C3C` | `app/client/ui_chat_panel.h:174` | neutral (D10) |
+| 1 | `Unknown_BA8C40` | `app/client/ui_chat_panel.h:175` | neutral (D10) |
+| 1 | `Unknown_BA8C44` | `app/client/ui_chat_panel.h:176` | neutral (D10) |
+| 1 | `Unknown_BA8C48` | `app/client/ui_chat_panel.h:177` | neutral (D10) |
+| 1 | `Unknown_BA8C4C` | `app/client/ui_chat_panel.h:178` | neutral (D10) |
+| 1 | `Unknown_BA8C50` | `app/client/ui_chat_panel.h:179` | neutral (D10) |
 | 1 | `Unknown_BE67BC` | `app/client/ui_chat_panel_base.cpp:42` | untagged neutral name |
 | 1 | `Unknown_496AE0` | `app/client/ui_chat_panel_base.cpp:98` | untagged neutral name |
 | 1 | `Unknown64` | `app/client/ui_chat_panel_base.cpp:100` | untagged neutral name |
@@ -11600,7 +11600,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `chat` | `app/client/ui_radio_main.cpp:242` | neutral (D10) |
 | 1 | `Unknown_74D990` | `app/client/ui_radio_main.cpp:244` | untagged neutral name |
 | 1 | `id` | `app/client/ui_radio_main.cpp:247` | neutral (D10) |
-| 1 | `Unknown24` | `app/client/ui_radio_main.cpp:249` | untagged neutral name |
+| 1 | `Unknown24` | `app/client/ui_radio_main.cpp:250` | untagged neutral name |
 | 1 | `sclient` | `app/client/ui_radio_main.cpp:258` | neutral (D10) |
 | 1 | `chat` | `app/client/ui_radio_main.cpp:259` | neutral (D10) |
 | 1 | `id` | `app/client/ui_radio_main.cpp:260` | neutral (D10) |
@@ -21513,7 +21513,9 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `chat_int` | `app/client/ui_chat_panel.h:101` | builder: the FAIL_IF's |
 | 2 | `ChatInt` | `app/client/ui_chat_panel.h:131` | builder: the assert's 'ChatInt.Peek()' |
 | 2 | `Is_Request_Pending` | `app/client/ui_chat_panel.h:149` | builder: what it returns (the file-static helpers' agreed name) |
-| 2 | `Is_Message_Button_Showing` | `app/client/ui_chat_panel.h:160` | builder: the FAIL_IF's |
+| 2 | `Set_Request_Pending` | `app/client/ui_chat_panel.h:150` | builder: what it sets, after Is_Request_Pending |
+| 2 | `on` | `app/client/ui_chat_panel.h:150` | builder: parameter of Set_Request_Pending |
+| 2 | `Is_Message_Button_Showing` | `app/client/ui_chat_panel.h:161` | builder: the FAIL_IF's |
 | 2 | `bttn_name` | `app/client/ui_chat_panel_base.h:38` | builder: parameter of Add_Button |
 | 2 | `Add_Check_Button` | `app/client/ui_chat_panel_base.h:39` | what it does |
 | 2 | `bttn_name` | `app/client/ui_chat_panel_base.h:39` | builder: the FAIL_IF's |
@@ -21521,6 +21523,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `InterfaceMesh` | `app/client/ui_chat_panel_base.h:44` | builder: the FAIL_IF 'robj.Peek() != InterfaceMesh->Get_Container()' (0x56DE60) |
 | 2 | `Interface_Mesh` | `app/client/ui_chat_panel_base.h:45` | builder: ui_chat_window.cpp's assert '!Interface_Mesh()' (0x56F780) |
 | 2 | `Closed` | `app/client/ui_chat_panel_base.h:47` | what the windows set it for |
+| 2 | `Close` | `app/client/ui_chat_panel_base.h:48` | builder: what it does, after Closed |
 | 2 | `chat_win` | `app/client/ui_chat_window.cpp:433` | builder |
 | 2 | `Set` | `app/client/ui_chat_window.cpp:611` | builder |
 | 2 | `TLBone` | `app/client/ui_chat_window.h:28` | builder: the assert's 'chat_win->TLBone' |
@@ -29428,19 +29431,19 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 3 | `ReplyList` | `app/client/ui_chat_panel.h:142` | agree qwen+sonnet; was Unknown1E8 |
 | 3 | `ReplyListMode` | `app/client/ui_chat_panel.h:143` | agree qwen+sonnet; was Unknown1EC |
 | 3 | `PrivateChannelName` | `app/client/ui_chat_panel.h:147` | agree qwen+sonnet; was Unknown214 |
-| 3 | `RequestPending` | `app/client/ui_chat_panel.h:150` | agree qwen+sonnet; was Unknown225 |
-| 3 | `ChatRequestsSent` | `app/client/ui_chat_panel.h:152` | agree qwen+sonnet; was Unknown227 |
-| 3 | `ChannelList` | `app/client/ui_chat_panel.h:153` | agree qwen+sonnet; was Unknown228 |
-| 3 | `CurrentChannelName` | `app/client/ui_chat_panel.h:154` | agree qwen+sonnet; was Unknown238 |
-| 3 | `LagLight` | `app/client/ui_chat_panel.h:156` | agree qwen+sonnet; was Unknown258 |
-| 3 | `LagFlag` | `app/client/ui_chat_panel.h:157` | agree qwen+sonnet; was Unknown25C |
-| 3 | `MessageShown` | `app/client/ui_chat_panel.h:159` | agree qwen+sonnet; was MessageButtonShowing: its getter's |
+| 3 | `RequestPending` | `app/client/ui_chat_panel.h:151` | agree qwen+sonnet; was Unknown225 |
+| 3 | `ChatRequestsSent` | `app/client/ui_chat_panel.h:153` | agree qwen+sonnet; was Unknown227 |
+| 3 | `ChannelList` | `app/client/ui_chat_panel.h:154` | agree qwen+sonnet; was Unknown228 |
+| 3 | `CurrentChannelName` | `app/client/ui_chat_panel.h:155` | agree qwen+sonnet; was Unknown238 |
+| 3 | `LagLight` | `app/client/ui_chat_panel.h:157` | agree qwen+sonnet; was Unknown258 |
+| 3 | `LagFlag` | `app/client/ui_chat_panel.h:158` | agree qwen+sonnet; was Unknown25C |
+| 3 | `MessageShown` | `app/client/ui_chat_panel.h:160` | agree qwen+sonnet; was MessageButtonShowing: its getter's |
 | 3 | `client` | `app/client/ui_chat_panel_base.h:28` | agree qwen+sonnet: what 0x561DD0 passes |
 | 3 | `Add_Button` | `app/client/ui_chat_panel_base.h:38` | agree qwen+sonnet: what it does / what 0x646360 passes / the FAIL_IF's |
 | 3 | `Add_Back_Gadget` | `app/client/ui_chat_panel_base.h:41` | agree qwen+sonnet: what it does / what it does with them |
 | 3 | `On_Back_Gadget_Moved` | `app/client/ui_chat_panel_base.h:42` | agree qwen+sonnet: what it handles / what the signal passes |
 | 3 | `FontIniName` | `app/client/ui_chat_panel_base.h:46` | agree qwen+sonnet; was IniName: what 0x56DB20 stores |
-| 3 | `MovableBackGadget` | `app/client/ui_chat_panel_base.h:48` | agree qwen+sonnet: the FAIL_IF 'MovableBackGadget' (0x56D970) |
+| 3 | `MovableBackGadget` | `app/client/ui_chat_panel_base.h:49` | agree qwen+sonnet: the FAIL_IF 'MovableBackGadget' (0x56D970) |
 | 3 | `text` | `app/client/ui_chat_window.cpp:499` | agree qwen+sonnet |
 | 3 | `ChatWindow` | `app/client/ui_chat_window.h:37` | agree qwen+sonnet: the assert's 'window->ChatWindow' |
 | 3 | `key` | `app/client/ui_chat_window.h:51` | agree: parameter of Process_Input |

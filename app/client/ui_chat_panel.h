@@ -147,6 +147,7 @@ public:
 	std::string PrivateChannelName;								// +0x214	// NAME 3 agree qwen+sonnet; was Unknown214
 	bool Unknown224;									// +0x224
 	bool Is_Request_Pending() { return(RequestPending); }	// (inline: ui_radio_join.cpp's and ui_radio_main.cpp's tests)  // NAME 2 builder: what it returns (the file-static helpers' agreed name)
+	void Set_Request_Pending(bool on) { RequestPending = on; }	// (inline: ui_radio_main.cpp's 0x5EA370 spends one unit at its closing store, the client's inline decisions without a dead comparison; the setter of Is_Request_Pending)  // NAME 2 builder [on 2]: what it sets, after Is_Request_Pending
 	bool RequestPending;									// +0x225	// NAME 3 agree qwen+sonnet; was Unknown225
 	bool Unknown226;									// +0x226
 	bool ChatRequestsSent;									// +0x227	// NAME 3 agree qwen+sonnet; was Unknown227
