@@ -145,7 +145,7 @@ float GaugeGadget::Force_Value(float value)
 
 
 
-TrailGaugeGadgetClass::TrailGaugeGadgetClass(RenderObjClass *mesh, const char *format) :
+DelayGaugeGadget::DelayGaugeGadget(RenderObjClass *mesh, const char *format) :
 	GaugeGadget(mesh, format),
 	TrailOffset(0.0f)
 {
@@ -167,14 +167,14 @@ TrailGaugeGadgetClass::TrailGaugeGadgetClass(RenderObjClass *mesh, const char *f
 }
 
 
-TrailGaugeGadgetClass::~TrailGaugeGadgetClass()
+DelayGaugeGadget::~DelayGaugeGadget()  // NAME 5 thunk confirmed
 {
 	delete Trail.Gauge;
 	Trail.Gauge = NULL;
 }
 
 
-bool TrailGaugeGadgetClass::Set_Value(float value)
+bool DelayGaugeGadget::Set_Value(float value)  // NAME 2 builder
 {
 	bool changed = GaugeGadget::Set_Value(value);  // NAME 2 builder
 	float current = Get_Value();
@@ -201,7 +201,7 @@ bool TrailGaugeGadgetClass::Set_Value(float value)
 }
 
 
-float TrailGaugeGadgetClass::Force_Value(float value)
+float DelayGaugeGadget::Force_Value(float value)  // NAME 2 builder
 {
 	value = GaugeGadget::Force_Value(value);
 	if (Trail.Gauge) {
@@ -218,6 +218,6 @@ float TrailGaugeGadgetClass::Force_Value(float value)
 **	'!obj_name[size]' l.65 / l.157 and '!Current.Gauge' l.101)
 **
 **	The gauge gadgets (gd_gauge.h): 0x669570-0x669FA0, tables 0xAFA1AC (GaugeGadget) and 0xAFA280
-**	(TrailGaugeGadgetClass). 0x669680 between the first constructor and its destructor is gd_gauge.h's
+**	(DelayGaugeGadget). 0x669680 between the first constructor and its destructor is gd_gauge.h's
 **	~GaugeBarStruct (the assert '!Gauge', gd_gauge.h l.69), emitted here for the constructors' unwinding.
 */

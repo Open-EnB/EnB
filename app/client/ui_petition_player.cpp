@@ -16,7 +16,7 @@ static const char *Unknown_B84134[7] = { "EXIT", "NAME", "HARASS", "GAME", "SPAM
 
 // 0x5D5740
 PetitionPlayerInterface::PetitionPlayerInterface(SpaceClientClass *client) :
-	UIPetitionAvatarPipClass(client)
+	PetitionAvatarPIPInterface(client)
 {
 	memset(Buttons, 0, sizeof(Buttons));
 
@@ -47,20 +47,20 @@ void PetitionPlayerInterface::One_Time()
 			offset = frame->Get_Transform().Get_Translation();
 		}
 		Add_Back_Gadget(1, offset);
-		UIPetitionAvatarPipClass::One_Time();
+		PetitionAvatarPIPInterface::One_Time();
 	}
 }
 
 // 0x5D5A50
 void PetitionPlayerInterface::Activate()
 {
-	UIPetitionAvatarPipClass::Activate();
+	PetitionAvatarPIPInterface::Activate();
 }
 
 // 0x5D5A70
 void PetitionPlayerInterface::Deactivate()
 {
-	UIPetitionAvatarPipClass::Deactivate();
+	PetitionAvatarPIPInterface::Deactivate();
 }
 
 // 0x5D5A90
@@ -75,7 +75,7 @@ void PetitionPlayerInterface::Update_Render()
 		Page = NULL;
 		Unknown_5D5F40();
 	}
-	UIPetitionAvatarPipClass::Update_Render();
+	PetitionAvatarPIPInterface::Update_Render();
 }
 
 // 0x5D5B50

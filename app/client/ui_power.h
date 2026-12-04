@@ -11,7 +11,7 @@ class RenderObjClass;
 class LayerClass;
 class InterfaceMemberClass;
 class ClientObjectClass;
-class UIPowerGaugeClass;	// ui_power.cpp's (over gd_gauge.h's gauge)
+class PowerGaugeClass;	// ui_power.cpp's (over gd_gauge.h's gauge)
 
 // The energy, shield and hull gauges of a mesh (0x28 bytes, table 0xAF5D70): a watcher of a ship whose slot +0x10 fills
 // them from its EnergyPercent / ShieldPercent / HullPoints every frame
@@ -31,9 +31,9 @@ public:
 	void operator = (ClientObjectClass *object) { Unknown_08(object); }	// (the base's: the implicit copy assignment hides it; ui_cpit.cpp sets +0xD0's object so)	// NAME 3 agree qwen+sonnet [object]
 
 	// +0x18 Parent (UnknownPowerParentClass's)  // NAME 1: what its callers pass
-	UIPowerGaugeClass *EnergyGauge;						// +0x1C ('reactor_bar%d', tooltip ENERGY)  // NAME 3 agree qwen+sonnet: its tooltip
-	UIPowerGaugeClass *ShieldGauge;						// +0x20 ('shield_bar%d', tooltip SHIELDS)  // NAME 3 agree qwen+sonnet: its tooltip
-	UIPowerGaugeClass *HullGauge;						// +0x24 ('hull_bar%d', tooltip HULL)  // NAME 3 agree qwen+sonnet: its tooltip
+	PowerGaugeClass *EnergyGauge;						// +0x1C ('reactor_bar%d', tooltip ENERGY)  // NAME 3 agree qwen+sonnet: its tooltip
+	PowerGaugeClass *ShieldGauge;						// +0x20 ('shield_bar%d', tooltip SHIELDS)  // NAME 3 agree qwen+sonnet: its tooltip
+	PowerGaugeClass *HullGauge;						// +0x24 ('hull_bar%d', tooltip HULL)  // NAME 3 agree qwen+sonnet: its tooltip
 };
 
 #endif

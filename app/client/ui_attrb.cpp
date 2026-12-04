@@ -432,7 +432,7 @@ void AttributesInterface::Update_XP_Debt(bool all)
 **	finds its valid field through auxdata.h's marked level over the set find (a device: Unknown_Get_Set_Field); 0x547C20 takes the set find direct, its early return after the if / else as ui_pda_cargo 0x5D0A50's (C29: Find converts its root, one inline unit). PS (run 2026-11-18): the object ends at 0x54825F (CRT
 **	entries 223-225: permstr.h's static, <string>'s initialiser 0x548190, the numbering 0x548210); permstr.h's static
 **	0x548260 opens the next object, so the skill panel below now lives in ui_attrb_skill_panel.cpp. Then the skill panel at ui_attrb_skills.cpp's
-**	+0xFC (SkillPanelClass): the constructor 0x5482B0, the deleting destructor 0x548410, the destructor 0x548440, slots
+**	+0xFC (SkillInfoPanelInterface): the constructor 0x5482B0, the deleting destructor 0x548410, the destructor 0x548440, slots
 **	+0x54 0x548610 and +0x68 0x548C50, 0x5494E0 exact (written as if / else, 0x548D60 calls it out of line); 0x548D60
 **	(the selected skill's texts, called by ui_attrb_skills.cpp) exact (ui_attrb_skill_panel.cpp's ledger row; tried for the title's colour stores: Vector3
 **	assignment, Set, a FontSys pointer helper, a reference to +0x494, a local pointer, memcpy, a chained Set returning the

@@ -11,14 +11,14 @@
 #include "..\shared\g_assert.h"
 #include "..\shared\auth_product.h"
 // 0x5D4150
-UIPetitionAvatarPipClass::UIPetitionAvatarPipClass(SpaceClientClass *client) :
+PetitionAvatarPIPInterface::PetitionAvatarPIPInterface(SpaceClientClass *client) :
 	ChatPanelUIBase(client),
 	Pip(NULL)
 {
 }
 
 // 0x5D41D0
-UIPetitionAvatarPipClass::~UIPetitionAvatarPipClass()
+PetitionAvatarPIPInterface::~PetitionAvatarPIPInterface()  // NAME 5 thunk confirmed
 {
 	if (Pip) {
 		Pip->Unknown_7E4350();
@@ -29,7 +29,7 @@ UIPetitionAvatarPipClass::~UIPetitionAvatarPipClass()
 }
 
 // 0x5D42E0
-void UIPetitionAvatarPipClass::Deactivate()
+void PetitionAvatarPIPInterface::Deactivate()
 {
 	InterfaceMemberClass::Deactivate();
 	if (Pip) {
@@ -65,7 +65,7 @@ void UIPetitionAvatarPipClass::Deactivate()
 
 
 // 0x5D4310
-void UIPetitionAvatarPipClass::One_Time()
+void PetitionAvatarPIPInterface::One_Time()
 {
 	Initialize();
 	FAIL_IF(!Interface_Mesh()) return;
@@ -83,7 +83,7 @@ void UIPetitionAvatarPipClass::One_Time()
 	}
 }
 // 0x5D45D0
-void UIPetitionAvatarPipClass::Activate()
+void PetitionAvatarPIPInterface::Activate()
 {
 	InterfaceSortScopeClass scope(this);
 	ChatPanelUIBase::Activate();
@@ -93,7 +93,7 @@ void UIPetitionAvatarPipClass::Activate()
 }
 
 // 0x5D4660
-void UIPetitionAvatarPipClass::Update_Render()
+void PetitionAvatarPIPInterface::Update_Render()
 {
 	if (Pip) {
 		Pip->Update_Avatar(NULL, 0, Avatar.Peek());

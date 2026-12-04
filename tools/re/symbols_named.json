@@ -16297,51 +16297,51 @@
  },
  {
   "address": "0x5482B0",
-  "symbol": "??0SkillPanelClass@@QAE@PAVSpaceClientClass@@@Z",
-  "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was Unknown548D60Class::Unknown548D60Class",
-  "replaces": "??0Unknown548D60Class@@QAE@PAVSpaceClientClass@@@Z"
+  "symbol": "??0SkillInfoPanelInterface@@QAE@PAVSpaceClientClass@@@Z",
+  "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was Unknown548D60Class::Unknown548D60Class; thunk order (NS2, run 2026-12-04): class SkillInfoPanelInterface (was SkillPanelClass) lands in 6 of 7 slots, chance 7.5e-11 over 27,000,000 (x42 classes 3.2e-9) (proven)",
+  "replaces": "??0SkillPanelClass@@QAE@PAVSpaceClientClass@@@Z"
  },
  {
   "address": "0x548410",
-  "symbol": "??_GSkillPanelClass@@UAEPAXI@Z",
-  "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was Unknown548D60Class::scalar deleting dtor",
-  "replaces": "??_GUnknown548D60Class@@UAEPAXI@Z"
+  "symbol": "??_GSkillInfoPanelInterface@@UAEPAXI@Z",
+  "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was Unknown548D60Class::scalar deleting dtor; thunk order (NS2, run 2026-12-04): class SkillInfoPanelInterface (was SkillPanelClass) lands in 6 of 7 slots, chance 7.5e-11 over 27,000,000 (x42 classes 3.2e-9) (proven)",
+  "replaces": "??_GSkillPanelClass@@UAEPAXI@Z"
  },
  {
   "address": "0x548440",
-  "symbol": "??1SkillPanelClass@@UAE@XZ",
-  "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was Unknown548D60Class::~Unknown548D60Class",
-  "replaces": "??1Unknown548D60Class@@UAE@XZ"
+  "symbol": "??1SkillInfoPanelInterface@@UAE@XZ",
+  "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was Unknown548D60Class::~Unknown548D60Class; thunk order (NS2, run 2026-12-04): class SkillInfoPanelInterface (was SkillPanelClass) lands in 6 of 7 slots, chance 7.5e-11 over 27,000,000 (x42 classes 3.2e-9) (proven)",
+  "replaces": "??1SkillPanelClass@@UAE@XZ"
  },
  {
   "address": "0x548610",
-  "symbol": "?One_Time@SkillPanelClass@@UAEXXZ",
-  "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was Unknown548D60Class::Unknown_54; thunk order (FS, run 2026-12-04): the InterfaceMemberClass slot One_Time (was Unknown_54): 6 of 8 hierarchy slots land, chance 4.6e-9 (FS 2026-12-04); hash-identical to Use_Time: the code (the base calls the set-up slot +0x10, MFDInterface's is a set-up body) chooses",
-  "replaces": "?Unknown_54@SkillPanelClass@@UAEXXZ"
+  "symbol": "?One_Time@SkillInfoPanelInterface@@UAEXXZ",
+  "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was Unknown548D60Class::Unknown_54; thunk order (FS, run 2026-12-04): the InterfaceMemberClass slot One_Time (was Unknown_54): 6 of 8 hierarchy slots land, chance 4.6e-9 (FS 2026-12-04); hash-identical to Use_Time: the code (the base calls the set-up slot +0x10, MFDInterface's is a set-up body) chooses; thunk order (NS2, run 2026-12-04): class SkillInfoPanelInterface (was SkillPanelClass) lands in 6 of 7 slots, chance 7.5e-11 over 27,000,000 (x42 classes 3.2e-9) (proven)",
+  "replaces": "?One_Time@SkillPanelClass@@UAEXXZ"
  },
  {
   "address": "0x548C50",
-  "symbol": "?Process_Input@SkillPanelClass@@UAE_NH@Z",
-  "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was Unknown548D60Class::Process_Input",
-  "replaces": "?Process_Input@Unknown548D60Class@@UAE_NH@Z"
+  "symbol": "?Process_Input@SkillInfoPanelInterface@@UAE_NH@Z",
+  "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was Unknown548D60Class::Process_Input; thunk order (NS2, run 2026-12-04): class SkillInfoPanelInterface (was SkillPanelClass) lands in 6 of 7 slots, chance 7.5e-11 over 27,000,000 (x42 classes 3.2e-9) (proven)",
+  "replaces": "?Process_Input@SkillPanelClass@@UAE_NH@Z"
  },
  {
   "address": "0x5494E0",
-  "symbol": "?Set_Upgrade_Enabled@SkillPanelClass@@QAEX_N@Z",
-  "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was Unknown548D60Class::Unknown_5494E0",
-  "replaces": "?Unknown_5494E0@Unknown548D60Class@@QAEX_N@Z"
+  "symbol": "?Set_Upgrade_Enabled@SkillInfoPanelInterface@@QAEX_N@Z",
+  "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was Unknown548D60Class::Unknown_5494E0; thunk order (NS2, run 2026-12-04): class SkillInfoPanelInterface (was SkillPanelClass) lands in 6 of 7 slots, chance 7.5e-11 over 27,000,000 (x42 classes 3.2e-9) (proven)",
+  "replaces": "?Set_Upgrade_Enabled@SkillPanelClass@@QAEX_N@Z"
  },
  {
   "address": "0x5495D0",
-  "symbol": "??_ESkillPanelClass@@W3AEPAXI@Z",
-  "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was Unknown548D60Class::vector deleting dtor",
-  "replaces": "??_EUnknown548D60Class@@W3AEPAXI@Z"
+  "symbol": "??_ESkillInfoPanelInterface@@W3AEPAXI@Z",
+  "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was Unknown548D60Class::vector deleting dtor; thunk order (NS2, run 2026-12-04): class SkillInfoPanelInterface (was SkillPanelClass) lands in 6 of 7 slots, chance 7.5e-11 over 27,000,000 (x42 classes 3.2e-9) (proven)",
+  "replaces": "??_ESkillPanelClass@@W3AEPAXI@Z"
  },
  {
   "address": "0x5495E0",
-  "symbol": "??_ESkillPanelClass@@WDI@AEPAXI@Z",
-  "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was Unknown548D60Class::vector deleting dtor",
-  "replaces": "??_EUnknown548D60Class@@WDI@AEPAXI@Z"
+  "symbol": "??_ESkillInfoPanelInterface@@WDI@AEPAXI@Z",
+  "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was Unknown548D60Class::vector deleting dtor; thunk order (NS2, run 2026-12-04): class SkillInfoPanelInterface (was SkillPanelClass) lands in 6 of 7 slots, chance 7.5e-11 over 27,000,000 (x42 classes 3.2e-9) (proven)",
+  "replaces": "??_ESkillPanelClass@@WDI@AEPAXI@Z"
  },
  {
   "address": "0x54B4C0",
@@ -16615,16 +16615,16 @@
  },
  {
   "address": "0xAEF398",
-  "symbol": "??_7SkillPanelClass@@6B@",
-  "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was ??_7Unknown548D60Class@@6B@",
-  "replaces": "??_7Unknown548D60Class@@6B@",
+  "symbol": "??_7SkillInfoPanelInterface@@6B@",
+  "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was ??_7Unknown548D60Class@@6B@; thunk order (NS2, run 2026-12-04): class SkillInfoPanelInterface (was SkillPanelClass) lands in 6 of 7 slots, chance 7.5e-11 over 27,000,000 (x42 classes 3.2e-9) (proven)",
+  "replaces": "??_7SkillPanelClass@@6B@",
   "kind": "vtable"
  },
  {
   "address": "0xAEF3B0",
-  "symbol": "??_7SkillPanelClass@@6BUnknownGadgetBase00Class@@@",
-  "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was ??_7Unknown548D60Class@@6BUnknownGadgetBase00Class@@@",
-  "replaces": "??_7Unknown548D60Class@@6BUnknownGadgetBase00Class@@@",
+  "symbol": "??_7SkillInfoPanelInterface@@6BUnknownGadgetBase00Class@@@",
+  "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was ??_7Unknown548D60Class@@6BUnknownGadgetBase00Class@@@; thunk order (NS2, run 2026-12-04): class SkillInfoPanelInterface (was SkillPanelClass) lands in 6 of 7 slots, chance 7.5e-11 over 27,000,000 (x42 classes 3.2e-9) (proven)",
+  "replaces": "??_7SkillPanelClass@@6BUnknownGadgetBase00Class@@@",
   "kind": "vtable"
  },
  {
@@ -33293,17 +33293,17 @@
  },
  {
   "address": "0x5D4310",
-  "symbol": "?One_Time@UIPetitionAvatarPipClass@@UAEXXZ",
-  "evidence": "thunk order (FS, run 2026-12-04): the InterfaceMemberClass slot One_Time (was Unknown_54): 6 of 8 hierarchy slots land, chance 4.6e-9 (FS 2026-12-04); hash-identical to Use_Time: the code (the base calls the set-up slot +0x10, MFDInterface's is a set-up body) chooses",
+  "symbol": "?One_Time@PetitionAvatarPIPInterface@@UAEXXZ",
+  "evidence": "thunk order (FS, run 2026-12-04): the InterfaceMemberClass slot One_Time (was Unknown_54): 6 of 8 hierarchy slots land, chance 4.6e-9 (FS 2026-12-04); hash-identical to Use_Time: the code (the base calls the set-up slot +0x10, MFDInterface's is a set-up body) chooses; thunk order (NS2, run 2026-12-04): class PetitionAvatarPIPInterface (was UIPetitionAvatarPipClass) lands in 8 of 8 slots, chance 5.0e-18 over 27,000,000 (x42 2.1e-16) (proven)",
   "kind": "function",
-  "replaces": "?Unknown_54@UIPetitionAvatarPipClass@@UAEXXZ"
+  "replaces": "?One_Time@UIPetitionAvatarPipClass@@UAEXXZ"
  },
  {
   "address": "0x5D4660",
-  "symbol": "?Update_Render@UIPetitionAvatarPipClass@@UAEXXZ",
-  "evidence": "thunk order (FS, run 2026-12-04): the InterfaceMemberClass slot Update_Render (was Unknown_60): 19 of 25 hierarchy slots land, chance 3.7e-20 (FS 2026-12-04); hash-identical to Kill_Clear_Gadget: the code (a per-frame update) chooses",
+  "symbol": "?Update_Render@PetitionAvatarPIPInterface@@UAEXXZ",
+  "evidence": "thunk order (FS, run 2026-12-04): the InterfaceMemberClass slot Update_Render (was Unknown_60): 19 of 25 hierarchy slots land, chance 3.7e-20 (FS 2026-12-04); hash-identical to Kill_Clear_Gadget: the code (a per-frame update) chooses; thunk order (NS2, run 2026-12-04): class PetitionAvatarPIPInterface (was UIPetitionAvatarPipClass) lands in 8 of 8 slots, chance 5.0e-18 over 27,000,000 (x42 2.1e-16) (proven)",
   "kind": "function",
-  "replaces": "?Unknown_60@UIPetitionAvatarPipClass@@UAEXXZ"
+  "replaces": "?Update_Render@UIPetitionAvatarPipClass@@UAEXXZ"
  },
  {
   "address": "0x5D6BC0",
@@ -36973,5 +36973,152 @@
   "evidence": "thunk order (NS, run 2026-12-04): class StarClass (was StarLayerClass) lands in 3 of 4 slots, chance 8.9e-6 over 11,270 (x59: 5.3e-4) (probable)",
   "kind": "function",
   "replaces": "?_Construct@std@@YAXPAPAVStarLayerClass@@ABQAV2@@Z"
+ },
+ {
+  "address": "0x548D60",
+  "symbol": "?Unknown_548D60@SkillInfoPanelInterface@@QAEXPAVSkillDataClass@@HH@Z",
+  "evidence": "thunk order (NS2, run 2026-12-04): class SkillInfoPanelInterface (was SkillPanelClass) lands in 6 of 7 slots, chance 7.5e-11 over 27,000,000 (x42 classes 3.2e-9) (proven)",
+  "kind": "function",
+  "replaces": "?Unknown_548D60@SkillPanelClass@@QAEXPAVSkillDataClass@@HH@Z"
+ },
+ {
+  "address": "0x5D4150",
+  "symbol": "??0PetitionAvatarPIPInterface@@QAE@PAVSpaceClientClass@@@Z",
+  "evidence": "thunk order (NS2, run 2026-12-04): class PetitionAvatarPIPInterface (was UIPetitionAvatarPipClass) lands in 8 of 8 slots, chance 5.0e-18 over 27,000,000 (x42 2.1e-16) (proven)",
+  "kind": "function",
+  "replaces": "??0UIPetitionAvatarPipClass@@QAE@PAVSpaceClientClass@@@Z"
+ },
+ {
+  "address": "0x5D41A0",
+  "symbol": "??_GPetitionAvatarPIPInterface@@UAEPAXI@Z",
+  "evidence": "thunk order (NS2, run 2026-12-04): class PetitionAvatarPIPInterface (was UIPetitionAvatarPipClass) lands in 8 of 8 slots, chance 5.0e-18 over 27,000,000 (x42 2.1e-16) (proven)",
+  "kind": "function",
+  "replaces": "??_GUIPetitionAvatarPipClass@@UAEPAXI@Z"
+ },
+ {
+  "address": "0x5D41D0",
+  "symbol": "??1PetitionAvatarPIPInterface@@UAE@XZ",
+  "evidence": "thunk order (NS2, run 2026-12-04): class PetitionAvatarPIPInterface (was UIPetitionAvatarPipClass) lands in 8 of 8 slots, chance 5.0e-18 over 27,000,000 (x42 2.1e-16) (proven)",
+  "kind": "function",
+  "replaces": "??1UIPetitionAvatarPipClass@@UAE@XZ"
+ },
+ {
+  "address": "0x5D42E0",
+  "symbol": "?Deactivate@PetitionAvatarPIPInterface@@UAEXXZ",
+  "evidence": "thunk order (NS2, run 2026-12-04): class PetitionAvatarPIPInterface (was UIPetitionAvatarPipClass) lands in 8 of 8 slots, chance 5.0e-18 over 27,000,000 (x42 2.1e-16) (proven)",
+  "kind": "function",
+  "replaces": "?Deactivate@UIPetitionAvatarPipClass@@UAEXXZ"
+ },
+ {
+  "address": "0x5D45D0",
+  "symbol": "?Activate@PetitionAvatarPIPInterface@@UAEXXZ",
+  "evidence": "thunk order (NS2, run 2026-12-04): class PetitionAvatarPIPInterface (was UIPetitionAvatarPipClass) lands in 8 of 8 slots, chance 5.0e-18 over 27,000,000 (x42 2.1e-16) (proven)",
+  "kind": "function",
+  "replaces": "?Activate@UIPetitionAvatarPipClass@@UAEXXZ"
+ },
+ {
+  "address": "0x5D46C0",
+  "symbol": "??_EPetitionAvatarPIPInterface@@W3AEPAXI@Z",
+  "evidence": "thunk order (NS2, run 2026-12-04): class PetitionAvatarPIPInterface (was UIPetitionAvatarPipClass) lands in 8 of 8 slots, chance 5.0e-18 over 27,000,000 (x42 2.1e-16) (proven)",
+  "kind": "function",
+  "replaces": "??_EUIPetitionAvatarPipClass@@W3AEPAXI@Z"
+ },
+ {
+  "address": "0x5D46D0",
+  "symbol": "??_EPetitionAvatarPIPInterface@@WDI@AEPAXI@Z",
+  "evidence": "thunk order (NS2, run 2026-12-04): class PetitionAvatarPIPInterface (was UIPetitionAvatarPipClass) lands in 8 of 8 slots, chance 5.0e-18 over 27,000,000 (x42 2.1e-16) (proven)",
+  "kind": "function",
+  "replaces": "??_EUIPetitionAvatarPipClass@@WDI@AEPAXI@Z"
+ },
+ {
+  "address": "0x5DCB50",
+  "symbol": "??0PowerGaugeClass@@QAE@PAVRenderObjClass@@PBD1@Z",
+  "evidence": "thunk order (NS2, run 2026-12-04): class PowerGaugeClass (was UIPowerGaugeClass) lands in 2 of 4 slots, chance 6.8e-5 over 7 names, 2.7e-7 with the family slot (proven)",
+  "kind": "function",
+  "replaces": "??0UIPowerGaugeClass@@QAE@PAVRenderObjClass@@PBD1@Z"
+ },
+ {
+  "address": "0x5DCB90",
+  "symbol": "??_GPowerGaugeClass@@MAEPAXI@Z",
+  "evidence": "thunk order (NS2, run 2026-12-04): class PowerGaugeClass (was UIPowerGaugeClass) lands in 2 of 4 slots, chance 6.8e-5 over 7 names, 2.7e-7 with the family slot (proven)",
+  "kind": "function",
+  "replaces": "??_GUIPowerGaugeClass@@UAEPAXI@Z"
+ },
+ {
+  "address": "0x5DCBC0",
+  "symbol": "??1PowerGaugeClass@@MAE@XZ",
+  "evidence": "thunk order (NS2, run 2026-12-04): class PowerGaugeClass (was UIPowerGaugeClass) lands in 2 of 4 slots, chance 6.8e-5 over 7 names, 2.7e-7 with the family slot (proven)",
+  "kind": "function",
+  "replaces": "??1UIPowerGaugeClass@@UAE@XZ"
+ },
+ {
+  "address": "0x5DCBE0",
+  "symbol": "?Set_Value@PowerGaugeClass@@UAE_NM@Z",
+  "evidence": "thunk order (NS2, run 2026-12-04): class PowerGaugeClass (was UIPowerGaugeClass) lands in 2 of 4 slots, chance 6.8e-5 over 7 names, 2.7e-7 with the family slot (proven)",
+  "kind": "function",
+  "replaces": "?Set_Value@UIPowerGaugeClass@@UAE_NM@Z"
+ },
+ {
+  "address": "0x669A30",
+  "symbol": "??0DelayGaugeGadget@@QAE@PAVRenderObjClass@@PBD@Z",
+  "evidence": "thunk order (NS2, run 2026-12-04): class DelayGaugeGadget (was TrailGaugeGadgetClass) lands in 3 of 5 slots, chance 2e-8 over 6 names (proven)",
+  "kind": "function",
+  "replaces": "??0TrailGaugeGadgetClass@@QAE@PAVRenderObjClass@@PBD@Z"
+ },
+ {
+  "address": "0x669BA0",
+  "symbol": "??_GDelayGaugeGadget@@MAEPAXI@Z",
+  "evidence": "thunk order (NS2, run 2026-12-04): class DelayGaugeGadget (was TrailGaugeGadgetClass) lands in 3 of 5 slots, chance 2e-8 over 6 names (proven)",
+  "kind": "function",
+  "replaces": "??_GTrailGaugeGadgetClass@@UAEPAXI@Z"
+ },
+ {
+  "address": "0x669BD0",
+  "symbol": "??1DelayGaugeGadget@@MAE@XZ",
+  "evidence": "thunk order (NS2, run 2026-12-04): class DelayGaugeGadget (was TrailGaugeGadgetClass) lands in 3 of 5 slots, chance 2e-8 over 6 names (proven)",
+  "kind": "function",
+  "replaces": "??1TrailGaugeGadgetClass@@UAE@XZ"
+ },
+ {
+  "address": "0x669C70",
+  "symbol": "?Set_Value@DelayGaugeGadget@@UAE_NM@Z",
+  "evidence": "thunk order (NS2, run 2026-12-04): class DelayGaugeGadget (was TrailGaugeGadgetClass) lands in 3 of 5 slots, chance 2e-8 over 6 names (proven)",
+  "kind": "function",
+  "replaces": "?Set_Value@TrailGaugeGadgetClass@@UAE_NM@Z"
+ },
+ {
+  "address": "0x669E70",
+  "symbol": "?Force_Value@DelayGaugeGadget@@UAEMM@Z",
+  "evidence": "thunk order (NS2, run 2026-12-04): class DelayGaugeGadget (was TrailGaugeGadgetClass) lands in 3 of 5 slots, chance 2e-8 over 6 names (proven)",
+  "kind": "function",
+  "replaces": "?Force_Value@TrailGaugeGadgetClass@@UAEMM@Z"
+ },
+ {
+  "address": "0xAF4F5C",
+  "symbol": "??_7PetitionAvatarPIPInterface@@6B@",
+  "evidence": "thunk order (NS2, run 2026-12-04): class PetitionAvatarPIPInterface (was UIPetitionAvatarPipClass) lands in 8 of 8 slots, chance 5.0e-18 over 27,000,000 (x42 2.1e-16) (proven)",
+  "kind": "vtable",
+  "replaces": "??_7UIPetitionAvatarPipClass@@6B@"
+ },
+ {
+  "address": "0xAF4F74",
+  "symbol": "??_7PetitionAvatarPIPInterface@@6BUnknownGadgetBase00Class@@@",
+  "evidence": "thunk order (NS2, run 2026-12-04): class PetitionAvatarPIPInterface (was UIPetitionAvatarPipClass) lands in 8 of 8 slots, chance 5.0e-18 over 27,000,000 (x42 2.1e-16) (proven)",
+  "kind": "vtable",
+  "replaces": "??_7UIPetitionAvatarPipClass@@6BUnknownGadgetBase00Class@@@"
+ },
+ {
+  "address": "0xAF5CA0",
+  "symbol": "??_7PowerGaugeClass@@6B@",
+  "evidence": "thunk order (NS2, run 2026-12-04): class PowerGaugeClass (was UIPowerGaugeClass) lands in 2 of 4 slots, chance 6.8e-5 over 7 names, 2.7e-7 with the family slot (proven)",
+  "kind": "vtable",
+  "replaces": "??_7UIPowerGaugeClass@@6B@"
+ },
+ {
+  "address": "0xAFA280",
+  "symbol": "??_7DelayGaugeGadget@@6B@",
+  "evidence": "thunk order (NS2, run 2026-12-04): class DelayGaugeGadget (was TrailGaugeGadgetClass) lands in 3 of 5 slots, chance 2e-8 over 6 names (proven)",
+  "kind": "vtable",
+  "replaces": "??_7TrailGaugeGadgetClass@@6B@"
  }
 ]

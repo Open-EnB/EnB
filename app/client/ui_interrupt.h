@@ -12,7 +12,7 @@ class ScannerInterface;
 class RenderObjClass;
 class LayerClass;
 class ClientObjectClass;
-class TrailGaugeGadgetClass;
+class DelayGaugeGadget;
 
 // The threat's +0x2C (0x48 bytes, constructor 0x59E2C0, table 0xAF235C; ui_scan.cpp's 0x60E6A0 makes it when an interrupt
 // starts, 0x60FEE0 / 0x60E6A0 call 0x59E970 and delete it): a watcher of the target with its two bars, 'inter_bar%d' (the
@@ -40,8 +40,8 @@ public:
 	void Set_Start_Time(DurationClass time);			// 0x60EC70 (ui_scan.cpp's, after 0x60E6A0: the client clock)  // NAME 3 agree qwen+sonnet [time 3 agree]; was Unknown_60EC70: neutral
 	void Set_Activation_Time(DurationClass time);			// 0x60ECA0 (ui_scan.cpp's, after 0x60E6A0: the target's InterruptibleActivationTime)  // NAME 3 agree qwen+sonnet [time 3 agree]; was Unknown_60ECA0: neutral
 
-	TrailGaugeGadgetClass *InterruptBar;					// +0x1C ('inter_bar%d': the interrupt's progress)	// NAME 3 agree qwen+sonnet; was Unknown1C
-	TrailGaugeGadgetClass *SkillBar;					// +0x20 ('inter2_bar%d': the skill's progress)	// NAME 3 agree qwen+sonnet; was Unknown20
+	DelayGaugeGadget *InterruptBar;					// +0x1C ('inter_bar%d': the interrupt's progress)	// NAME 3 agree qwen+sonnet; was Unknown1C
+	DelayGaugeGadget *SkillBar;					// +0x20 ('inter2_bar%d': the skill's progress)	// NAME 3 agree qwen+sonnet; was Unknown20
 	int Unknown24;										// +0x24 (the constructor leaves it)
 	DurationClass StartTime;							// +0x28 (0x60EC70; G_ASSERT '(ActivationTime - StartTime) > Millisecond(0)')  // NAME 3 agree qwen+sonnet: the assert's
 	DurationClass ActivationTime;						// +0x30 (0x60ECA0)  // NAME 2 builder: the assert's

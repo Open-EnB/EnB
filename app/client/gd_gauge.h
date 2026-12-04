@@ -7,7 +7,7 @@
 **	The gauge gadgets: a bar of a screen's model whose texture is scrolled to a value of 0..1.
 **	GaugeGadget (table 0xAFA1AC, 43 slots, 0x6C bytes, constructor 0x669570): the model gadget without a scene
 **	(gd_uimesh.h) over the mesh's sub-object named by sprintf(format, 0), with slots +0xA4 / +0xA8 that set the
-**	value. TrailGaugeGadgetClass (table 0xAFA280, 0x88 bytes, constructor 0x669A30) adds the sub-object
+**	value. DelayGaugeGadget (table 0xAFA280, 0x88 bytes, constructor 0x669A30) adds the sub-object
 **	sprintf(format, 1): a second bar that runs after the first one's value (an AccelClass).
 */
 
@@ -90,11 +90,11 @@ public:
 };
 
 // A gauge with a second bar that follows the value (0x88 bytes, table 0xAFA280): ui_power.cpp's three
-class TrailGaugeGadgetClass : public GaugeGadget	// NAME 3 agree qwen+sonnet: neutral (D10): what the second bar does
+class DelayGaugeGadget : public GaugeGadget  // NAME 5 thunk confirmed; was TrailGaugeGadgetClass: 3 of 5 slots land, chance 2e-8 over 6 names (NS2 2026-12-04)
 {
 public:
-	TrailGaugeGadgetClass(RenderObjClass *mesh, const char *format);	// 0x669A30 (G_ASSERT '!obj_name[size]' l.157: the sub-object sprintf(format, 1))  // NAME 3 agree qwen+sonnet [mesh 1 neutral, format 1 neutral]: the base's
-	virtual ~TrailGaugeGadgetClass();					// +0x00 0x669BD0 (deleting 0x669BA0)
+	DelayGaugeGadget(RenderObjClass *mesh, const char *format);	// 0x669A30 (G_ASSERT '!obj_name[size]' l.157: the sub-object sprintf(format, 1))  // NAME 3 agree qwen+sonnet [mesh 1 neutral, format 1 neutral]: the base's
+	protected: virtual ~DelayGaugeGadget(); public:					// +0x00 0x669BD0 (deleting 0x669BA0)  // NAME 5 thunk confirmed
 	virtual bool Set_Value(float value);				// +0xA4 0x669C70 (the base's, then the second bar a step after it: every frame)  // NAME 1 [value]: the base's
 	virtual float Force_Value(float value);				// +0xA8 0x669E70 (both bars at once; ui_power.cpp's 0x5DC390 passes 0)  // NAME 1 [value]: the base's
 

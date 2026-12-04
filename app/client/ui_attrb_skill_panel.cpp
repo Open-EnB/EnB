@@ -86,7 +86,7 @@
 // The level names (0xB79F04)
 static const char *Unknown_B79F04[] = { "", "", "Improved", "Advanced", "Expert", "Super", "Ultra", "Master", "Extreme", "Awesome" };	// NAME 1: neutral (D10)
 // @0x5482B0
-SkillPanelClass::SkillPanelClass(SpaceClientClass *client) :
+SkillInfoPanelInterface::SkillInfoPanelInterface(SpaceClientClass *client) :
 	MeshInterfaceClass(new UIMeshClass("TSI12C", 1), client),
 	UnknownAC(0),
 	UnknownB0(0),
@@ -99,14 +99,14 @@ SkillPanelClass::SkillPanelClass(SpaceClientClass *client) :
 }
 
 // @0x548440
-SkillPanelClass::~SkillPanelClass()
+SkillInfoPanelInterface::~SkillInfoPanelInterface()  // NAME 5 thunk confirmed
 {
 	TheFontManager->Remove(InterfaceMesh->Peek_Mesh_Object());
 	Unknown_BE67BC->Unload("fa_tsi12c.ini");
 }
 
 // @0x548610
-void SkillPanelClass::One_Time()
+void SkillInfoPanelInterface::One_Time()
 {
 	ExitButton = new ButtonGadgetClass(InterfaceMesh, "EXIT", 0x55, 3);
 	Unknown64.Unknown_6870E0(ExitButton, 1, View, 1, 0);
@@ -126,7 +126,7 @@ void SkillPanelClass::One_Time()
 }
 
 // @0x548C50
-bool SkillPanelClass::Process_Input(int key)
+bool SkillInfoPanelInterface::Process_Input(int key)
 {
 	switch (key) {
 		case 1:
@@ -154,7 +154,7 @@ public:
 // 0x548D60 (exact; FontSys color stores take &CurrentColor after storing X so eax/ecx match)
 //
 // @0x548D60
-void SkillPanelClass::Unknown_548D60(SkillDataClass *list, int skill, int index)
+void SkillInfoPanelInterface::Unknown_548D60(SkillDataClass *list, int skill, int index)  // NAME 1 neutral
 {
 	UnknownAC = skill;
 	SkillLevelAvailabilityStruct *info = &list->Skills.Get_Availability(skill);  // NAME 2 builder: what it holds
@@ -236,7 +236,7 @@ void SkillPanelClass::Unknown_548D60(SkillDataClass *list, int skill, int index)
 
 
 // @0x5494E0
-void SkillPanelClass::Set_Upgrade_Enabled(bool on)
+void SkillInfoPanelInterface::Set_Upgrade_Enabled(bool on)
 {
 	if (on) {
 		UpgradeButton->Enable(true);
@@ -261,7 +261,7 @@ void SkillPanelClass::Set_Upgrade_Enabled(bool on)
 **	are 223-225 (permstr.h's static 0x546A30, <string>'s initialiser 0x548190, the Delta numbering 0x548210); entries
 **	226-227 open and close this one: permstr.h's PermStringInit static 0x548260 (atexit 0x548290, the static
 **	0xBE5B2C) and <string>'s guarded initialiser 0x5495A0; ui_attrb_skills.cpp's static 0x5495F0 follows. The panel
-**	(SkillPanelClass, AT2's notes in ui_attrb.cpp): the constructor 0x5482B0, the deleting destructor 0x548410, the
+**	(SkillInfoPanelInterface, AT2's notes in ui_attrb.cpp): the constructor 0x5482B0, the deleting destructor 0x548410, the
 **	destructor 0x548440, slots +0x54 0x548610 and +0x68 0x548C50, pkskill.h's inline ~SkillPacketClass 0x548D40, 0x548D60,
 **	0x5494E0 (if / else: 0x548D60 calls it out of line, no pragma needed) and the
 **	adjustor thunks 0x5495D0 / 0x5495E0. The level names 0xB79F04 are this object's (0x548D60 alone reads them).

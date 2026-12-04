@@ -28,12 +28,12 @@ Unknown59E2C0Class::Unknown59E2C0Class(RenderObjClass *robj, LayerClass *layer, 
 	SkillProgress(0),
 	Unknown40(0)
 {
-	InterruptBar = new TrailGaugeGadgetClass(robj, "inter_bar%d");
+	InterruptBar = new DelayGaugeGadget(robj, "inter_bar%d");
 	InterruptBar->Unknown_28(layer);
 	GadgetClass::Set_Tooltip(InterruptBar, "UI_INTERRUPT", "INT_PROGRESS", 0);
 	InterruptBar->Set_Sort_Order(unknown);
 	Owner->Unknown64.Unknown_6870E0(InterruptBar, 0, Owner->Get_View(), true, true);
-	SkillBar = new TrailGaugeGadgetClass(robj, "inter2_bar%d");
+	SkillBar = new DelayGaugeGadget(robj, "inter2_bar%d");
 	SkillBar->Unknown_28(layer);
 	GadgetClass::Set_Tooltip(SkillBar, "UI_INTERRUPT", "SKILL_PROGRESS", 0);
 	SkillBar->Set_Sort_Order(unknown);

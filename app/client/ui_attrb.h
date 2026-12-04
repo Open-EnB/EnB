@@ -54,11 +54,11 @@ class FontSys;				// fontmanager.h's (+0xC0..+0xD8)
 // The skill panel (0xDC bytes, tables 0xAEF3B0 / 0xAEF3A4 / 0xAEF398; ui_attrb_skills.cpp's 0x549AA0 makes it and
 // keeps it at +0xFC): a 'TSI12C' mesh, the strings of 'fa_tsi12c.ini', the buttons 'EXIT' (gadget 1) and 'UPGRADE' (2)
 // and a 0x674260 gadget (3)
-class SkillPanelClass : public MeshInterfaceClass	// NAME 3 agree qwen+sonnet; was Unknown548D60Class: neutral (D10), as ui_attrb_skills.cpp's
+class SkillInfoPanelInterface : public MeshInterfaceClass  // NAME 5 thunk confirmed; was SkillPanelClass: 6 of 7 slots land, chance 7.5e-11 over 27,000,000 (x42 classes 3.2e-9) (NS2 2026-12-04)
 {
 public:
-	SkillPanelClass(SpaceClientClass *client);				// 0x5482B0 (0xDC bytes)  // NAME 1 [client]: as BioInterface's
-	virtual ~SkillPanelClass();						// 0x548440 (deleting 0x548410)
+	SkillInfoPanelInterface(SpaceClientClass *client);				// 0x5482B0 (0xDC bytes)  // NAME 1 [client]: as BioInterface's
+	virtual ~SkillInfoPanelInterface();						// 0x548440 (deleting 0x548410)  // NAME 5 thunk confirmed
 	virtual void One_Time();							// 0x548610 (the buttons, the styles, the gadget)  // NAME 5 thunk confirmed; was Unknown_54: 6 of 8 hierarchy slots land, chance 4.6e-9 (FS 2026-12-04); hash-identical to Use_Time: the code (the base calls the set-up slot +0x10, MFDInterface's is a set-up body) chooses
 	virtual bool Process_Input(int key);					// 0x548C50 (key 1 closes, key 2 sends SkillPacketClass)  // NAME 1 [key]: InterfaceMemberClass's  // NAME 2 d24: override of the NAME 5 virtual
 	void Unknown_548D60(class SkillDataClass *list, int skill, int index);	// 0x548D60: the selected skill's texts (ui_attrb_skills.cpp calls it)  // NAME 3 agree qwen+sonnet [skill, list 1 neutral, index 1 neutral]: as ui_attrb_skills.cpp's

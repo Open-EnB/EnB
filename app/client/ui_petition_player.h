@@ -11,7 +11,7 @@ class PetitionPlayerEntryInterface;
 // The players window (0xC8 bytes, tables 0xAF5248 / 0xAF523C / 0xAF5230): the GM avatar's picture-in-picture and six
 // buttons (1 exit, 2 bad name, 3 chat harassment, 4 game harassment, 5 spam, 6 cheating); 2-6 open the players page
 // (ui_petition_player_entry.cpp, type 3-7) and keep it in Page until it closes. ui_petition.cpp's button 7 makes it.
-class PetitionPlayerInterface : public UIPetitionAvatarPipClass  // NAME 5 thunk confirmed; was UIPetitionPlayerClass: 8 of 8 slots land, chance 5.8e-21 (FS 2026-12-04)
+class PetitionPlayerInterface : public PetitionAvatarPIPInterface  // NAME 5 thunk confirmed; was UIPetitionPlayerClass: 8 of 8 slots land, chance 5.8e-21 (FS 2026-12-04)
 {
 public:
 	PetitionPlayerInterface(SpaceClientClass *client);				// 0x5D5740 (deleting 0x5D57B0)  // NAME 3 agree qwen+sonnet [client 3 agree]: ChatPanelUIBase's

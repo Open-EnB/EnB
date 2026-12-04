@@ -9,7 +9,7 @@
 // The petition window (0xCC bytes, tables 0xAF4E14 / 0xAF4E08 / 0xAF4DFC): the GM avatar's picture-in-picture and
 // seven buttons (1 exit, 2 knowledge base, 3 bug, 4 billing, 5 gameplay, 6 stuck, 7 player); 2-4 open a pop-up browser,
 // 5 / 6 the stuck page, 7 the players window, each kept in Page until it closes. The chat panel makes it (0x569A00).
-class PetitionInterface : public UIPetitionAvatarPipClass  // NAME 5 thunk confirmed; was UIPetitionClass: 6 of 6 slots land, chance 5e-15 (FS 2026-12-04)
+class PetitionInterface : public PetitionAvatarPIPInterface  // NAME 5 thunk confirmed; was UIPetitionClass: 6 of 6 slots land, chance 5e-15 (FS 2026-12-04)
 {
 public:
 	PetitionInterface(SpaceClientClass *client);					// 0x5D33B0 (deleting 0x5D3420)  // NAME 3 agree qwen+sonnet [client 3 agree]: ChatPanelUIBase's

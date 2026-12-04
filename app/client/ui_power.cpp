@@ -17,11 +17,11 @@
 #include "..\shared\g_assert.h"
 #include "..\shared\auth_product.h"
 // One gauge of the three (0x8C bytes, table 0xAF5CA0): gd_gauge.cpp's with the sound name of its low warning
-class UIPowerGaugeClass : public TrailGaugeGadgetClass	// NAME 1: neutral (D10)
+class PowerGaugeClass : public DelayGaugeGadget  // NAME 5 thunk confirmed; was UIPowerGaugeClass: 2 of 4 slots land, chance 6.8e-5 over 7 names, 2.7e-7 with the family slot (NS2 2026-12-04)
 {
 public:
-	UIPowerGaugeClass(RenderObjClass *mesh, const char *format, const char *sound);	// 0x5DCB50 (inlined into 0x5DBFC0)  // NAME 1 [mesh, format, sound]: what 0x5DBFC0 passes
-	virtual ~UIPowerGaugeClass();						// +0x00 0x5DCBC0 (deleting 0x5DCB90)
+	PowerGaugeClass(RenderObjClass *mesh, const char *format, const char *sound);	// 0x5DCB50 (inlined into 0x5DBFC0)  // NAME 5 thunk confirmed [mesh 2, format 2, sound 2]
+	protected: virtual ~PowerGaugeClass(); public:						// +0x00 0x5DCBC0 (deleting 0x5DCB90)  // NAME 5 thunk confirmed
 	virtual bool Set_Value(float value);				// +0xA4 0x5DCBE0 (the base's; 'TALK_%s_ENERGY_LOW_1.wav' when it drops under 2)  // NAME 3 agree qwen+sonnet [value]: the base's
 
 	const char *SoundName;									// +0x88 ('PROPULSION', 'SHIELD')  // NAME 3 agree qwen+sonnet; was Sound: what the warning's name takes
@@ -38,21 +38,21 @@ UIPowerClass::UIPowerClass(RenderObjClass *mesh, LayerClass *layer, InterfaceMem
 	ShieldGauge(NULL),
 	HullGauge(NULL)
 {
-	EnergyGauge = new UIPowerGaugeClass(mesh, "reactor_bar%d", "PROPULSION");
+	EnergyGauge = new PowerGaugeClass(mesh, "reactor_bar%d", "PROPULSION");
 	EnergyGauge->Unknown_28(layer);
 	GadgetClass::Set_Tooltip(EnergyGauge, "UI_POWER", "ENERGY", 0, 0);
 	EnergyGauge->Set_Sort_Order(arg);
 	if (EnergyGauge->Does_Exist()) {
 		Parent->Get_Unknown64().Unknown_6870E0(EnergyGauge, 0, Parent->Get_View(), true, true);
 	}
-	ShieldGauge = new UIPowerGaugeClass(mesh, "shield_bar%d", "SHIELD");
+	ShieldGauge = new PowerGaugeClass(mesh, "shield_bar%d", "SHIELD");
 	ShieldGauge->Unknown_28(layer);
 	GadgetClass::Set_Tooltip(ShieldGauge, "UI_POWER", "SHIELDS", 0, 0);
 	ShieldGauge->Set_Sort_Order(arg);
 	if (ShieldGauge->Does_Exist()) {
 		Parent->Get_Unknown64().Unknown_6870E0(ShieldGauge, 0, Parent->Get_View(), true, true);
 	}
-	HullGauge = new UIPowerGaugeClass(mesh, "hull_bar%d", "SHIELD");
+	HullGauge = new PowerGaugeClass(mesh, "hull_bar%d", "SHIELD");
 	HullGauge->Unknown_28(layer);
 	GadgetClass::Set_Tooltip(HullGauge, "UI_POWER", "HULL", 0, 0);
 	HullGauge->Set_Sort_Order(arg);
@@ -161,22 +161,22 @@ void UIPowerClass::Unknown_5DCAE0()
 }
 
 // @0x5DCB50
-UIPowerGaugeClass::UIPowerGaugeClass(RenderObjClass *mesh, const char *format, const char *sound) :
-	TrailGaugeGadgetClass(mesh, format),
+PowerGaugeClass::PowerGaugeClass(RenderObjClass *mesh, const char *format, const char *sound) :  // NAME 5 thunk confirmed
+	DelayGaugeGadget(mesh, format),
 	SoundName(sound)
 {
 }
 
 // @0x5DCBC0
-UIPowerGaugeClass::~UIPowerGaugeClass()
+PowerGaugeClass::~PowerGaugeClass()  // NAME 5 thunk confirmed
 {
 }
 
 // @0x5DCBE0
-bool UIPowerGaugeClass::Set_Value(float value)
+bool PowerGaugeClass::Set_Value(float value)  // NAME 2 builder
 {
 	float old = Get_Value();
-	if (TrailGaugeGadgetClass::Set_Value(value)) {
+	if (DelayGaugeGadget::Set_Value(value)) {
 		if (Current.Value < 2.0f && old >= 2.0f) {
 			char name[256];
 			sprintf(name, "TALK_%s_ENERGY_LOW_1.wav", SoundName);

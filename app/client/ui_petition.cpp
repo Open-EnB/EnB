@@ -23,7 +23,7 @@ static const Vector3 *Button_Colors[8] = { NULL, &GreenColor, &YellowColor, &Yel
 
 // 0x5D33B0
 PetitionInterface::PetitionInterface(SpaceClientClass *client) :
-	UIPetitionAvatarPipClass(client)
+	PetitionAvatarPIPInterface(client)
 {
 	memset(Buttons, 0, sizeof(Buttons));
 
@@ -57,7 +57,7 @@ void PetitionInterface::One_Time()
 			offset = frame->Get_Transform().Get_Translation();
 		}
 		Add_Back_Gadget(1, offset);
-		UIPetitionAvatarPipClass::One_Time();
+		PetitionAvatarPIPInterface::One_Time();
 	}
 }
 
@@ -74,7 +74,7 @@ void PetitionInterface::Change_View(UIViewClass *view, bool arg)  // NAME 1 neut
 void PetitionInterface::Update_Render()
 {
 	Unknown_5D3F80();
-	UIPetitionAvatarPipClass::Update_Render();
+	PetitionAvatarPIPInterface::Update_Render();
 }
 
 // 0x5D3800
