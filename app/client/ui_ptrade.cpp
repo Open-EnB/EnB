@@ -394,7 +394,7 @@ void PlayerTradeInterface::Unknown_5E3210(const char *name, bool visible, const 
 	font->Set_Hidden(!visible);
 }
 
-// The money lookups: auxdata.h's set find; 0x5E3340's TradeMoney site still by string (on the implicit name ours inlines that second find where the client calls 0x5466A0 out of line: res 56)
+// The money lookups: auxdata.h's set find; 0x5E3340's partner money assigned through a MoneyType temporary (the inline call it spends after that find: assigned straight, ours inlines the find the client calls, 0x5466A0)
 
 
 
@@ -410,8 +410,8 @@ void PlayerTradeInterface::Unknown_5E3340()
 	if (Client->Find_Object(Client->TradePartnerID)) {
 		money = MoneyType();
 		DeltaContainer *other = (DeltaContainer *)Client->Find_Object(Client->TradePartnerID)->AuxData;	// NAME 2 builder: holds (DeltaContainer *)Client->Find_Object(Client->TradePartnerID)->AuxData
-		t = Unknown_Find_Set_Field_By_String<DeltaTemplate<MoneyType> >(other, "TradeMoney");
-		if (t) money = t->Get_Value();
+		t = Unknown_Find_Set_Field<DeltaTemplate<MoneyType> >(other, "TradeMoney");
+		if (t) money = MoneyType(t->Get_Value());
 		Unknown_5E3210("CRED2_TRADE00", true, money.Amount_As_Text(false).c_str());
 	}
 }
