@@ -63,7 +63,9 @@ KEYWORDS = set('''return if else while for do switch case default break continue
     operator typedef static const volatile mutable virtual inline extern friend public private protected class struct
     union enum template typename using namespace throw try catch unsigned signed int char short long float double void
     bool true false NULL register auto'''.split())
-ACC_BODY = re.compile(r'^\s*return\s*\(?\s*(?:this\s*->\s*)?([A-Za-z_]\w*)\s*\)?\s*;\s*$')
+# kinds: '' returns M, '&' returns &M (a member object's address), 'Peek' returns M.Peek()
+ACC_BODY = re.compile(r'^\s*return\s*\(?\s*(&?)\s*(?:this\s*->\s*)?([A-Za-z_]\w*)\s*(\.\s*Peek\s*\(\s*\))?\s*\)?\s*;\s*$')
+KIND_TAG = {'': '', '&': ' [&]', 'Peek': ' [Peek]'}
 LVALUE_AFTER = re.compile(r'\s*(?:=(?!=)|\+\+|--|[-+*/%&|^]=|<<=|>>=|\()')
 
 
@@ -380,8 +382,9 @@ class Index(object):
                     return True
         return False
 
-    def accessors(self, cname, mname, path):
-        """Non-virtual inline accessors in cname's chain returning member mname (declared in that chain)."""
+    def accessors(self, cname, mname, path, kinds=('',)):
+        """Non-virtual inline accessors in cname's chain returning member mname (declared in that chain); kinds: '' = M,
+        '&' = &M, 'Peek' = M.Peek(). Each entry ends with its kind."""
         out = []
         dk, _ = self.member(cname, mname)
         if dk is None:
@@ -392,7 +395,8 @@ class Index(object):
                     if body is None or npar or static:
                         continue
                     bm = ACC_BODY.match(body)
-                    if not bm or bm.group(1) != mname:
+                    kind = 'Peek' if bm and bm.group(3) else (bm.group(1) if bm else None)
+                    if not bm or bm.group(2) != mname or kind not in kinds or (kind == '&' and bm.group(3)):
                         continue
                     # the member it names must be the one the read reaches (not a same-named member of a derived class)
                     mk, _ = self.member(k.name, mname)
@@ -402,7 +406,7 @@ class Index(object):
                         continue
                     if not (mpath.endswith('.h') or mpath == path):
                         continue
-                    out.append((k.name, an, ret, mpath, line))
+                    out.append((k.name, an, ret, mpath, line, kind))
         return out
 
 
@@ -619,6 +623,22 @@ def expr_before(s, i):
     return 0
 
 
+def after_full(s, i):
+    return s[i:i + 12]
+
+
+def site_ctx(pre, after):
+    """The accessor kinds a read can be replaced with: `&x->M` takes a '&' accessor, `x->M.Peek(` a 'Peek' one, `x->M.f` /
+    `x->M[` either the plain accessor or a '&' one (`x->Get()->f`), a plain read the plain accessor."""
+    if pre.endswith('&') and not pre.endswith('&&'):
+        return ('&',)
+    if re.match(r'\s*\.\s*Peek\s*\(', after):
+        return ('Peek',)
+    if re.match(r'\s*(\.|\[)', after):
+        return ('', '&')
+    return ('',)
+
+
 def reads(ix, path, ftext, s, sig_start, body_open, body_close, cls):
     """[(offset, expression, class, member, how, accessors, object?)] of the function's direct member reads."""
     out = []
@@ -637,9 +657,9 @@ def reads(ix, path, ftext, s, sig_start, body_open, body_close, cls):
         if not e.strip():
             continue
         pre = s[max(0, st - 3):st].rstrip()
-        if pre.endswith('&') and not pre.endswith('&&') or pre.endswith('++') or pre.endswith('--'):
+        if pre.endswith('++') or pre.endswith('--'):
             continue
-        out.append((a, st, e.strip(), name))
+        out.append((a, st, e.strip(), name, site_ctx(pre, after_full(s, body_open + m.end()))))
     if cls:
         for m in re.finditer(r'(?<![\w.>:~])([A-Za-z_]\w*)\b', body):
             name = m.group(1)
@@ -657,11 +677,11 @@ def reads(ix, path, ftext, s, sig_start, body_open, body_close, cls):
             if local_type(s[sig_start:body_close], name, a - sig_start):
                 continue
             pre = s[max(0, a - 3):a].rstrip()
-            if pre.endswith('&') and not pre.endswith('&&') or pre.endswith('++') or pre.endswith('--'):
+            if pre.endswith('++') or pre.endswith('--'):
                 continue
-            out.append((a, a, 'this', name))
+            out.append((a, a, 'this', name, site_ctx(pre, after_full(s, body_open + m.end()))))
     res = []
-    for (a, st, e, name) in out:
+    for (a, st, e, name, ctx) in out:
         if e == 'this' and st == a:
             base, how = cls, 'this'
         else:
@@ -669,7 +689,7 @@ def reads(ix, path, ftext, s, sig_start, body_open, body_close, cls):
         accs = []
         objv = False
         if base:
-            accs = ix.accessors(base, name, path)
+            accs = ix.accessors(base, name, path, ctx)
             _, mt = ix.member(base, name)
             if mt:
                 b, p, _ = norm_type(mt[0])
@@ -682,7 +702,7 @@ def reads(ix, path, ftext, s, sig_start, body_open, body_close, cls):
             for cn in sorted(decl):
                 for k in ix.classes[cn]:
                     if name in k.members:
-                        for acc in ix.accessors(cn, name, path):
+                        for acc in ix.accessors(cn, name, path, ctx):
                             if acc not in accs:
                                 accs.append(acc)
                         break
@@ -873,13 +893,13 @@ def function_mode(ix, root, targets, json_out=None):
             print('== %s %s:%d %s: %d sites' % (tgt, path, s.count('\n', 0, d[0]) + 1, name, len(sites)))
             for (off, e, base, member, how, accs, objv) in sites:
                 ln = s.count('\n', 0, off) + 1
-                acc = ', '.join('%s::%s() uses %d' % (x[0], x[1], ix.calls[x[1]]) for x in accs)
+                acc = ', '.join('%s::%s()%s uses %d' % (x[0], x[1], KIND_TAG[x[5]], ix.calls[x[1]]) for x in accs)
                 print('   %5d  %-40s %s::%s -> %s  (%s%s)' % (ln, (e + '->' + member)[-40:], base or '?', member, acc, how,
                                                            ', object' if objv else ''))
                 res.append({'target': tgt, 'file': path, 'function': name, 'line': ln, 'expression': e, 'class': base,
                             'member': member, 'how': how, 'object': objv,
-                            'accessors': [{'class': c, 'name': n, 'returns': rt, 'file': f, 'line': l, 'uses': ix.calls[n]}
-                                          for (c, n, rt, f, l) in accs]})
+                            'accessors': [{'class': c, 'name': n, 'returns': rt, 'file': f, 'line': l, 'kind': kd, 'uses': ix.calls[n]}
+                                          for (c, n, rt, f, l, kd) in accs]})
     if json_out:
         json.dump(res, open(json_out, 'w'), indent=1)
     print('%d functions located, %d accessor sites in %d functions' % (nfun, len(res), len(set((r['file'], r['function']) for r in res))))
@@ -927,8 +947,8 @@ def main(argv=None):
                 for an, ms in sorted(k.methods.items()):
                     for (ret, virt, static, npar, body, line, mpath) in ms:
                         bm = ACC_BODY.match(body or '')
-                        if bm and not npar and ix.member(cn, bm.group(1))[1]:
-                            print('%-32s %-24s %-28s %s%s:%d uses %d' % (cn, bm.group(1), an + '()', 'virtual ' if ix.is_virtual(cn, an) else '',
+                        if bm and not npar and ix.member(cn, bm.group(2))[1]:
+                            print('%-32s %-24s %-28s %s%s:%d uses %d' % (cn, bm.group(2), an + '()' + KIND_TAG['Peek' if bm.group(3) else bm.group(1)], 'virtual ' if ix.is_virtual(cn, an) else '',
                                                                        mpath, line, ix.calls[an]))
                             n += 1
         print(n, 'accessors')
@@ -994,8 +1014,8 @@ def main(argv=None):
                         'exact': rs[0]['exact'], 'status': sorted(set(row_status(r) for r in rs)),
                         'devices': live, 'expression': e, 'class': base,
                         'member': member, 'how': how, 'object': objv, 'fenced': fenced,
-                        'accessors': [{'class': c, 'name': n, 'returns': rt, 'file': f, 'line': l, 'uses': ix.calls[n]}
-                                      for (c, n, rt, f, l) in accs]})
+                        'accessors': [{'class': c, 'name': n, 'returns': rt, 'file': f, 'line': l, 'kind': kd, 'uses': ix.calls[n]}
+                                      for (c, n, rt, f, l, kd) in accs]})
     if a.json:
         json.dump(out, open(a.json, 'w'), indent=1)
     last = None
@@ -1006,7 +1026,7 @@ def main(argv=None):
             print('== %s %s %s [%s] %s, %d dead reads in the function%s' % (' '.join(c['addresses']), c['file'], c['function'],
                   'exact' if c['exact'] else 'not exact', '/'.join(c['status']), c['devices'], '  FENCED' if c['fenced'] else ''))
             last = key
-        acc = ', '.join('%s::%s() uses %d' % (x['class'], x['name'], x['uses']) for x in c['accessors'])
+        acc = ', '.join('%s::%s()%s uses %d' % (x['class'], x['name'], KIND_TAG[x.get('kind', '')], x['uses']) for x in c['accessors'])
         print('   %5d  %-40s %s::%s -> %s  (%s%s)' % (c['line'], (c['expression'] + '->' + c['member'])[-40:],
               c['class'] or '?', c['member'], acc, c['how'], ', object' if c['object'] else ''))
         if c['fenced']:

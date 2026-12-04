@@ -443,7 +443,7 @@ void PDAEquipInterface::Unknown_5D2B90()  // NAME 1 neutral
 void PDAEquipInterface::Load_Mounts()
 {
 	if (Mounts.size()) {
-		Clear_Mounts(); Mounts.size();	// (the size() read dead, D272: it spends 0x5D2C50's nested budget, so erase 0x5D2F90 is called out of line under the inlined clear)
+		Clear_Mounts(); Mounts.size();	// (the size() read dead, D272: it spends 0x5D2C50's nested budget; measured site (AR): only after the loop's push_back, so erase 0x5D2F90 is called out of line under the inlined clear)
 	}
 
 
