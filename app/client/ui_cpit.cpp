@@ -135,13 +135,13 @@ void Get_Lock_States(SpaceClientClass *sclient, bool *lock_speed, bool *lock_ori
 	ClientObjectClass *avatar = sclient->Get_Avatar();	// NAME 3 agree qwen+sonnet
 	if (avatar && avatar->AuxData) {
 		{
-			AuxDataName name("LockSpeed");
-			DeltaTemplate<bool> *t = Unknown_Find_Set_Field<DeltaTemplate<bool> >((DeltaContainer *)avatar->AuxData, name);  // NAME 1 neutral: the field the aux lookup found (named by its type)
+
+			DeltaTemplate<bool> *t = Unknown_Find_Set_Field<DeltaTemplate<bool> >((DeltaContainer *)avatar->AuxData, "LockSpeed");  // NAME 1 neutral: the field the aux lookup found (named by its type)
 			if (t) *lock_speed = t->Value; ((DeltaContainer *)avatar->AuxData)->Children.size(); ((DeltaContainer *)avatar->AuxData)->Children.size(); ((DeltaContainer *)avatar->AuxData)->Children.size(); ((DeltaContainer *)avatar->AuxData)->Children.size(); ((DeltaContainer *)avatar->AuxData)->Children.size();	// device (D302): dead-read x5, holds 0x57D6C0 0x5806E0
 		}
 		{
-			AuxDataName name("LockOrient");
-			DeltaTemplate<bool> *t = Unknown_Find_Set_Field<DeltaTemplate<bool> >((DeltaContainer *)avatar->AuxData, name);  // NAME 1 neutral: the field the aux lookup found (named by its type)
+
+			DeltaTemplate<bool> *t = Unknown_Find_Set_Field<DeltaTemplate<bool> >((DeltaContainer *)avatar->AuxData, "LockOrient");  // NAME 1 neutral: the field the aux lookup found (named by its type)
 			if (t) *lock_orient = t->Value;
 		}
 	}
@@ -1248,7 +1248,7 @@ void CockpitInterface::Unknown_582190(ClientObjectClass *object, int arg)
 
 
 // 0x5821C0's inline copy of 0x584000 with one dead Unknown16C.Peek() after the set-field find so 0x546710 stays out of line (+0x70 test inline) and 0x5806E0 keeps Unknown_584000
-inline bool Unknown_Cpit_Engine(CockpitInterface *cpit) { SpaceClientClass *sclient = (SpaceClientClass *)cpit->Client; ClientObjectClass *avatar = sclient->Get_Avatar(); if (!avatar) return(false); if (!avatar->AuxData) return(false); AuxDataName name("MaxSpeed"); DeltaTemplate<float> *t = Unknown_Cpit_Find_Set_Field<DeltaTemplate<float> >((DeltaContainer *)avatar->AuxData, name); cpit->Unknown16C.Peek(); bool ok = (t && t->Value != 0.0f); if (!ok) { sclient->Unknown_74D990(17, "Engine unavailable. Please wait.", 0); return(false); } return(true); }	// device (D302): inline-helper (a copy of 0x584000) + dead-read x1, holds 0x5821C0  // NAME 3 agree qwen+sonnet [cpit 2 builder, avatar, Unknown_Cpit_Engine 1 neutral, sclient 1 neutral, name 1 neutral, t 1 neutral, ok 1 neutral]: neutral (D10)
+inline bool Unknown_Cpit_Engine(CockpitInterface *cpit) { SpaceClientClass *sclient = (SpaceClientClass *)cpit->Client; ClientObjectClass *avatar = sclient->Get_Avatar(); if (!avatar) return(false); if (!avatar->AuxData) return(false); DeltaTemplate<float> *t = Unknown_Find_Set_Field<DeltaTemplate<float> >((DeltaContainer *)avatar->AuxData, "MaxSpeed"); cpit->Unknown16C.Peek(); bool ok = (t && t->Value != 0.0f); if (!ok) { sclient->Unknown_74D990(17, "Engine unavailable. Please wait.", 0); return(false); } return(true); }	// device (D302): inline-helper (a copy of 0x584000) + dead-read x1, holds 0x5821C0  // NAME 3 agree qwen+sonnet [cpit 2 builder, avatar, Unknown_Cpit_Engine 1 neutral, sclient 1 neutral, name 1 neutral, t 1 neutral, ok 1 neutral]: neutral (D10)
 // auxdata.h's find with the AuxDataName built here: set (+0x70), or changed since (+0x70
 // above 1), else NULL. 0x5821C0's copies call the Casts out of line as the client's (0x546970, 0x584FF0, 0x531590, 0x585040)
 template<class C> inline C *Unknown_Find_Valid(DeltaContainer *root, const char *name)	// device (D302): inline-layer, holds 0x5821C0  // NAME 1: neutral (D10), as ui_attrb.cpp's
@@ -1921,8 +1921,8 @@ bool CockpitInterface::Unknown_584000(bool report)
 	ClientObjectClass *avatar = sclient->Get_Avatar();	// NAME 3 agree qwen+sonnet
 	if (!avatar) return(false);
 	if (!avatar->AuxData) return(false);
-	AuxDataName name("MaxSpeed");
-	DeltaTemplate<float> *t = Unknown_Cpit_Find_Set_Field<DeltaTemplate<float> >((DeltaContainer *)avatar->AuxData, name);  // NAME 1 neutral: the field the aux lookup found (named by its type)
+
+	DeltaTemplate<float> *t = Unknown_Find_Set_Field<DeltaTemplate<float> >((DeltaContainer *)avatar->AuxData, "MaxSpeed");  // NAME 1 neutral: the field the aux lookup found (named by its type)
 	bool ok = (t && t->Value != 0.0f);
 	if (!ok) {
 		if (report) sclient->Unknown_74D990(17, "Engine unavailable. Please wait.", 0);

@@ -1386,8 +1386,8 @@ void GroupInterface::Unknown_596E20(const char *text, bool leader)
 	if (!Unknown0F1) {
 		ClientObjectClass *avatar = Client->Get_Avatar();	// NAME 2 builder: holds Client->Get_Avatar()
 		FAIL_IF(!avatar) return;
-		AuxDataName owner("Owner");	// NAME 2 builder: the Owner field's name
-		DeltaString *d_name = Unknown_Find_Set_Field<DeltaString>((DeltaContainer *)avatar->AuxData, owner);	// NAME 2 builder: the set Owner field
+
+		DeltaString *d_name = Unknown_Find_Set_Field<DeltaString>((DeltaContainer *)avatar->AuxData, "Owner");	// NAME 2 builder: the set Owner field
 		FAIL_IF(!d_name) return;
 		const char *name = d_name->String;
 		const char *space = strchr(name, ' ');
