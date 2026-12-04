@@ -10,7 +10,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 5 | the client names it (a string, RTTI, an assert, `__FILE__`, the thunk order) | 2355 | 645 |
 | 4 | unused | 0 | 0 |
 | 3 | two models agree, and the name follows the conventions | 6280 | 0 |
-| 2 | one namer's description of what it is or does | 7629 | 3085 |
+| 2 | one namer's description of what it is or does | 7630 | 3085 |
 | 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 18155 | 5023 |
 
 ## For review (score 3 and below)
@@ -21607,6 +21607,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `reputation` | `app/client/ui_faction.cpp:240` | builder |
 | 2 | `affiliation` | `app/client/ui_faction.cpp:248` | what it holds |
 | 2 | `count` | `app/client/ui_faction.cpp:249` | builder |
+| 2 | `shown` | `app/client/ui_faction.cpp:251` | builder: the buttons filled so far |
 | 2 | `name` | `app/client/ui_faction.cpp:266` | builder |
 | 2 | `reaction` | `app/client/ui_faction.cpp:270` | builder |
 | 2 | `Process_Input` | `app/client/ui_faction.h:25` | d24: InterfaceClass's / override of the NAME 5 virtual |
