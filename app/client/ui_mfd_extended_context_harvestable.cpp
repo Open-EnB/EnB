@@ -57,7 +57,7 @@ RefCountPtr<UIMFDExtendedContextClass> Unknown_5BF790(ClientObjectClass *self, C
 	PlayerAuxDataClass *avatar_aux_data = player->AuxData;  // NAME 2 builder
 	FAIL_IF(0 == avatar_aux_data)
 		return(NULL);
-	{ AuxDataName name("RPGInfo.Skills"); DeltaItemArrayClass<DeltaSkill> *skills = Unknown_Find_Set_Field<DeltaItemArrayClass<DeltaSkill> >(avatar_aux_data, name);	// NAME 2 builder [name, skills]
+	DeltaItemArrayClass<DeltaSkill> *skills = Unknown_Find_Set_Field<DeltaItemArrayClass<DeltaSkill> >(avatar_aux_data, "RPGInfo.Skills");	// NAME 2 builder [skills]
 
 
 	FAIL_IF(0 == skills)
@@ -65,14 +65,14 @@ RefCountPtr<UIMFDExtendedContextClass> Unknown_5BF790(ClientObjectClass *self, C
 	DeltaSkill *skill = (DeltaSkill *)skills->Children[prospect_skill_index];
 	if (skill->Level.Value == 0)
 		return(NULL);
-	}
+
 
 
 
 	FAIL_IF(0 == co->AuxData)
 		return(NULL);
-	DeltaItemArrayClass<DeltaItemContainer> *harvestable_aux_data;  // NAME 2 builder
-	{ AuxDataName name(HarvestableName); harvestable_aux_data = Unknown_Find_Field<DeltaItemArrayClass<DeltaItemContainer> >((DeltaContainer *)co->AuxData, name); }  // NAME 2 builder
+	DeltaItemArrayClass<DeltaItemContainer> *harvestable_aux_data = Unknown_Find_Field<DeltaItemArrayClass<DeltaItemContainer> >((DeltaContainer *)co->AuxData, HarvestableName);  // NAME 2 builder
+
 
 
 

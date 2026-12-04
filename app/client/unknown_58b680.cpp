@@ -74,8 +74,7 @@ void UIMountHullClass::Unknown_60()
 	ClientObjectClass *ship = Client->Get_Ship();	// NAME 2 builder: holds Client->Get_Ship()
 	if (ship) {
 		DeltaContainer *auxdata = (DeltaContainer *)ship->AuxData;
-		AuxDataName hull("Inventory.Hull");
-		if (auxdata->Get_Lookup()->Is_Changed(hull)) {
+		if (auxdata->Get_Lookup()->Is_Changed("Inventory.Hull")) {
 			bool shown = Shown;
 			Deactivate();
 			Clear();
