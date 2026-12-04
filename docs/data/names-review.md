@@ -7,11 +7,11 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 
 | Score | Meaning | Names | Of them in the old form |
 |---|---|---|---|
-| 5 | the client names it (a string, RTTI, an assert, `__FILE__`, the thunk order) | 1984 | 647 |
+| 5 | the client names it (a string, RTTI, an assert, `__FILE__`, the thunk order) | 2122 | 646 |
 | 4 | unused | 0 | 0 |
-| 3 | two models agree, and the name follows the conventions | 6299 | 0 |
-| 2 | one namer's description of what it is or does | 7351 | 3187 |
-| 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 18345 | 5143 |
+| 3 | two models agree, and the name follows the conventions | 6289 | 0 |
+| 2 | one namer's description of what it is or does | 7516 | 3184 |
+| 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 18323 | 5099 |
 
 ## For review (score 3 and below)
 
@@ -2491,12 +2491,11 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `game_id` | `app/client/eff_robj.h:78` | the base's |
 | 1 | `Unknown_08` | `app/client/eff_rs.cpp:28` | untagged neutral name |
 | 1 | `Unknown_18` | `app/client/eff_rs.cpp:34` | untagged neutral name |
-| 1 | `Unknown_460810` | `app/client/eff_rs.cpp:44` | untagged neutral name |
 | 1 | `Unknown_4605A0` | `app/client/eff_rs.cpp:53` | untagged neutral name |
 | 1 | `Unknown_4605E0` | `app/client/eff_rs.cpp:59` | untagged neutral name |
 | 1 | `eff_rs.h` | `app/client/eff_rs.h:14` | PLACEMENT: provisional (D137): the object has no __FILE__; its name sorts between eff_robj and eff_seek |
 | 1 | `Unknown_08` | `app/client/eff_rs.h:25` | untagged neutral name |
-| 1 | `Unknown_18` | `app/client/eff_rs.h:26` | untagged neutral name |
+| 1 | `Unknown_18` | `app/client/eff_rs.h:26` | neutral |
 | 1 | `Unknown6F0580EffectClass` | `app/client/eff_seek.cpp:36` | untagged neutral name |
 | 1 | `Unknown_08` | `app/client/eff_seek.cpp:46` | untagged neutral name |
 | 1 | `Unknown_0C` | `app/client/eff_seek.cpp:54` | untagged neutral name |
@@ -17719,14 +17718,12 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_457E90` | `app/shared/rs.cpp:57` | untagged neutral name |
 | 1 | `Unknown_457E10` | `app/shared/rs.cpp:70` | untagged neutral name |
 | 1 | `Unknown_458010` | `app/shared/rs.cpp:104` | untagged neutral name |
-| 1 | `Unknown_45A750` | `app/shared/rs.cpp:107` | untagged neutral name |
 | 1 | `Unknown_458040` | `app/shared/rs.cpp:112` | untagged neutral name |
 | 1 | `Unknown_4580D0` | `app/shared/rs.cpp:128` | untagged neutral name |
 | 1 | `Unknown_10` | `app/shared/rs.cpp:147` | untagged neutral name |
 | 1 | `Unknown_Flag13` | `app/shared/rs.cpp:149` | untagged neutral name |
 | 1 | `Unknown_4581E0` | `app/shared/rs.cpp:156` | as main_client.cpp |
 | 1 | `Unknown_458250` | `app/shared/rs.cpp:169` | as main_client.cpp |
-| 1 | `Unknown_18` | `app/shared/rs.cpp:188` | untagged neutral name |
 | 1 | `Unknown_1C` | `app/shared/rs.cpp:194` | untagged neutral name |
 | 1 | `Unknown_30` | `app/shared/rs.cpp:199` | untagged neutral name |
 | 1 | `Unknown_458370` | `app/shared/rs.cpp:255` | untagged neutral name |
@@ -17734,7 +17731,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_458410` | `app/shared/rs.cpp:271` | untagged neutral name |
 | 1 | `Unknown_458460` | `app/shared/rs.cpp:279` | untagged neutral name |
 | 1 | `Unknown_4584B0` | `app/shared/rs.cpp:286` | untagged neutral name |
-| 1 | `Unknown_460710` | `app/shared/rs.cpp:292` | untagged neutral name |
 | 1 | `Unknown_34` | `app/shared/rs.cpp:300` | untagged neutral name |
 | 1 | `Unknown_458540` | `app/shared/rs.cpp:307` | untagged neutral name |
 | 1 | `rs.h` | `app/shared/rs.h:13` | provisional header name for rs.cpp |
@@ -17742,20 +17738,14 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `link_id` | `app/shared/rs.h:33` | neutral: parameter of RenderStateClass |
 | 1 | `flags` | `app/shared/rs.h:33` | neutral: parameter of RenderStateClass |
 | 1 | `source` | `app/shared/rs.h:34` | neutral: parameter of list |
-| 1 | `Unknown_04` | `app/shared/rs.h:36` | untagged neutral name |
-| 1 | `link_id` | `app/shared/rs.h:37` | neutral: parameter of owner |
-| 1 | `Unknown_08` | `app/shared/rs.h:37` | untagged neutral name |
+| 1 | `link_id` | `app/shared/rs.h:37` | neutral: parameter of Set_Link |
 | 1 | `Unknown_10` | `app/shared/rs.h:39` | neutral (D10) |
-| 1 | `Unknown_14` | `app/shared/rs.h:40` | untagged neutral name |
-| 1 | `Unknown_18` | `app/shared/rs.h:41` | untagged neutral name |
-| 1 | `Unknown_1C` | `app/shared/rs.h:42` | untagged neutral name |
+| 1 | `Unknown_1C` | `app/shared/rs.h:42` | neutral: neutral |
 | 1 | `value` | `app/shared/rs.h:44` | neutral: parameter of Set_User_Data |
 | 1 | `recursive` | `app/shared/rs.h:44` | neutral: parameter of Set_User_Data |
-| 1 | `Unknown_28` | `app/shared/rs.h:45` | neutral: what rs_list.cpp's 0x45A8F0 passes (were int a, b) |
-| 1 | `Unknown_2C` | `app/shared/rs.h:46` | neutral: what rs_list.cpp's 0x45A970 passes (were int a, b) |
-| 1 | `Unknown_30` | `app/shared/rs.h:47` | untagged neutral name |
+| 1 | `Unknown_30` | `app/shared/rs.h:47` | neutral: Unknown_45A870's |
 | 1 | `Unknown_34` | `app/shared/rs.h:48` | untagged neutral name |
-| 1 | `Unknown_38` | `app/shared/rs.h:49` | untagged neutral name |
+| 1 | `Unknown_38` | `app/shared/rs.h:49` | neutral: neutral |
 | 1 | `Unknown_3C` | `app/shared/rs.h:50` | neutral (D10) |
 | 1 | `Unknown_40` | `app/shared/rs.h:51` | neutral: a placeholder kept; the parameters are what the asset manager's Create_Render_Obj takes |
 | 1 | `Unknown_44` | `app/shared/rs.h:52` | untagged neutral name |
@@ -17769,107 +17759,73 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_4583C0` | `app/shared/rs.h:62` | untagged neutral name |
 | 1 | `Unknown_458410` | `app/shared/rs.h:63` | untagged neutral name |
 | 1 | `Unknown_458460` | `app/shared/rs.h:64` | untagged neutral name |
-| 1 | `next` | `app/shared/rs.h:65` | neutral: parameter of owner |
-| 1 | `Unknown_4584B0` | `app/shared/rs.h:65` | untagged neutral name |
+| 1 | `Unknown_4584B0` | `app/shared/rs.h:65` | neutral: neutral; 0x45ECD0 passes the time left over |
+| 1 | `next` | `app/shared/rs.h:65` | neutral: parameter of Unknown_4584B0 |
 | 1 | `Unknown_458540` | `app/shared/rs.h:66` | untagged neutral name |
 | 1 | `Unknown_Flag10` | `app/shared/rs.h:69` | neutral (D10) |
 | 1 | `Unknown_Flag13` | `app/shared/rs.h:71` | neutral (D10) |
 | 1 | `Unknown_Flag16` | `app/shared/rs.h:72` | neutral (D10) |
 | 1 | `Unknown_4581E0` | `app/shared/rs.h:86` | neutral (D10) |
 | 1 | `Unknown_458250` | `app/shared/rs.h:87` | neutral (D10) |
-| 1 | `Unknown_04` | `app/shared/rs_eff_p.cpp:59` | untagged neutral name |
-| 1 | `Unknown_14` | `app/shared/rs_eff_p.cpp:65` | untagged neutral name |
 | 1 | `Unknown_457E10` | `app/shared/rs_eff_p.cpp:67` | untagged neutral name |
-| 1 | `Unknown_18` | `app/shared/rs_eff_p.cpp:72` | untagged neutral name |
 | 1 | `Unknown_457E90` | `app/shared/rs_eff_p.cpp:74` | untagged neutral name |
-| 1 | `RenderStateEffectPassClass::Unknown_28` | `app/shared/rs_eff_p.cpp:78` | neutral: the header's |
-| 1 | `RenderStateEffectPassClass::Unknown_2C` | `app/shared/rs_eff_p.cpp:88` | neutral: the header's |
-| 1 | `Unknown_459120` | `app/shared/rs_eff_p.cpp:96` | untagged neutral name |
-| 1 | `Unknown_459170` | `app/shared/rs_eff_p.cpp:102` | untagged neutral name |
+| 1 | `RenderStateEffectPassClass::Pre_Render` | `app/shared/rs_eff_p.cpp:78` | neutral: the header's |
+| 1 | `RenderStateEffectPassClass::Post_Render` | `app/shared/rs_eff_p.cpp:88` | neutral: the header's |
 | 1 | `Unknown_30` | `app/shared/rs_eff_p.cpp:259` | untagged neutral name |
 | 1 | `Unknown_4584B0` | `app/shared/rs_eff_p.cpp:264` | untagged neutral name |
 | 1 | `Unknown_4C` | `app/shared/rs_eff_p.cpp:276` | untagged neutral name |
 | 1 | `Unknown_34` | `app/shared/rs_eff_p.cpp:280` | untagged neutral name |
 | 1 | `Unknown_3C` | `app/shared/rs_eff_p.cpp:286` | untagged neutral name |
 | 1 | `Unknown58` | `app/shared/rs_hanim.cpp:40` | untagged neutral name |
-| 1 | `Unknown_04` | `app/shared/rs_hanim.cpp:63` | untagged neutral name |
 | 1 | `Unknown_44` | `app/shared/rs_hanim.cpp:90` | untagged neutral name |
 | 1 | `Unknown_48` | `app/shared/rs_hanim.cpp:101` | untagged neutral name |
 | 1 | `Unknown_30` | `app/shared/rs_hanim.cpp:112` | untagged neutral name |
-| 1 | `Unknown_460710` | `app/shared/rs_hanim.cpp:126` | untagged neutral name |
 | 1 | `Unknown_4584B0` | `app/shared/rs_hanim.cpp:138` | untagged neutral name |
 | 1 | `Unknown_34` | `app/shared/rs_hanim.cpp:150` | untagged neutral name |
-| 1 | `Unknown_14` | `app/shared/rs_hanim.cpp:193` | untagged neutral name |
 | 1 | `Unknown_457E10` | `app/shared/rs_hanim.cpp:195` | untagged neutral name |
-| 1 | `Unknown_18` | `app/shared/rs_hanim.cpp:234` | untagged neutral name |
 | 1 | `Unknown_457E90` | `app/shared/rs_hanim.cpp:236` | untagged neutral name |
 | 1 | `Unknown_38` | `app/shared/rs_hanim.cpp:242` | untagged neutral name |
 | 1 | `Unknown_3C` | `app/shared/rs_hanim.cpp:249` | untagged neutral name |
-| 1 | `suffix` | `app/shared/rs_hanim.h:20` | neutral: parameter of hAnimName |
-| 1 | `next_id` | `app/shared/rs_hanim.h:20` | neutral: parameter of hAnimName |
-| 1 | `combo` | `app/shared/rs_hanim.h:20` | neutral: parameter of hAnimName |
-| 1 | `Unknown_04` | `app/shared/rs_hanim.h:23` | untagged neutral name |
-| 1 | `Unknown_14` | `app/shared/rs_hanim.h:24` | untagged neutral name |
-| 1 | `Unknown_18` | `app/shared/rs_hanim.h:25` | untagged neutral name |
-| 1 | `Unknown_30` | `app/shared/rs_hanim.h:26` | untagged neutral name |
+| 1 | `id` | `app/shared/rs_hanim.h:20` | neutral: parameter of RenderStateHAnimClass |
+| 1 | `link_id` | `app/shared/rs_hanim.h:20` | neutral: parameter of RenderStateHAnimClass |
+| 1 | `flags` | `app/shared/rs_hanim.h:20` | neutral: parameter of RenderStateHAnimClass |
+| 1 | `suffix` | `app/shared/rs_hanim.h:20` | neutral: parameter of RenderStateHAnimClass |
+| 1 | `next_id` | `app/shared/rs_hanim.h:20` | neutral: parameter of RenderStateHAnimClass |
+| 1 | `combo` | `app/shared/rs_hanim.h:20` | neutral: parameter of RenderStateHAnimClass |
+| 1 | `Unknown_30` | `app/shared/rs_hanim.h:26` | neutral |
 | 1 | `Unknown_34` | `app/shared/rs_hanim.h:27` | untagged neutral name |
-| 1 | `Unknown_38` | `app/shared/rs_hanim.h:28` | untagged neutral name |
+| 1 | `Unknown_38` | `app/shared/rs_hanim.h:28` | neutral |
 | 1 | `Unknown_3C` | `app/shared/rs_hanim.h:29` | untagged neutral name |
 | 1 | `Unknown_44` | `app/shared/rs_hanim.h:30` | untagged neutral name |
 | 1 | `Unknown_48` | `app/shared/rs_hanim.h:31` | untagged neutral name |
 | 1 | `Unknown58` | `app/shared/rs_hanim.h:42` | neutral (D10) |
 | 1 | `Unknown45C430Class` | `app/shared/rs_list.cpp:19` | untagged neutral name |
-| 1 | `Unknown_45A300` | `app/shared/rs_list.cpp:28` | untagged neutral name |
 | 1 | `Unknown_45A340` | `app/shared/rs_list.cpp:34` | untagged neutral name |
-| 1 | `Unknown_45A370` | `app/shared/rs_list.cpp:40` | untagged neutral name |
-| 1 | `Unknown_45A3B0` | `app/shared/rs_list.cpp:46` | untagged neutral name |
-| 1 | `Unknown_45A430` | `app/shared/rs_list.cpp:54` | untagged neutral name |
-| 1 | `Unknown_45A4D0` | `app/shared/rs_list.cpp:72` | untagged neutral name |
-| 1 | `Unknown_45A720` | `app/shared/rs_list.cpp:111` | untagged neutral name |
-| 1 | `Unknown_45A750` | `app/shared/rs_list.cpp:122` | untagged neutral name |
 | 1 | `Unknown_10` | `app/shared/rs_list.cpp:132` | untagged neutral name |
-| 1 | `Unknown_04` | `app/shared/rs_list.cpp:133` | untagged neutral name |
 | 1 | `Unknown_45A870` | `app/shared/rs_list.cpp:195` | untagged neutral name |
 | 1 | `Unknown_30` | `app/shared/rs_list.cpp:199` | untagged neutral name |
-| 1 | `Unknown_45A8F0` | `app/shared/rs_list.cpp:212` | untagged neutral name |
-| 1 | `Unknown_28` | `app/shared/rs_list.cpp:216` | untagged neutral name |
-| 1 | `Unknown_45A970` | `app/shared/rs_list.cpp:223` | untagged neutral name |
-| 1 | `Unknown_2C` | `app/shared/rs_list.cpp:227` | untagged neutral name |
 | 1 | `Unknown_45A9F0` | `app/shared/rs_list.cpp:232` | untagged neutral name |
 | 1 | `Unknown_38` | `app/shared/rs_list.cpp:235` | untagged neutral name |
 | 1 | `Unknown_45AA40` | `app/shared/rs_list.cpp:240` | untagged neutral name |
-| 1 | `Unknown_45AA80` | `app/shared/rs_list.cpp:248` | untagged neutral name |
-| 1 | `Unknown_45AB20` | `app/shared/rs_list.cpp:257` | untagged neutral name |
 | 1 | `Unknown_458540` | `app/shared/rs_list.cpp:276` | untagged neutral name |
-| 1 | `Unknown_45ACD0` | `app/shared/rs_list.cpp:285` | untagged neutral name |
-| 1 | `Unknown_45AD90` | `app/shared/rs_list.cpp:293` | untagged neutral name |
-| 1 | `Unknown_45B1E0` | `app/shared/rs_list.cpp:330` | untagged neutral name |
-| 1 | `Unknown_45B280` | `app/shared/rs_list.cpp:338` | untagged neutral name |
-| 1 | `Unknown_45B300` | `app/shared/rs_list.cpp:347` | untagged neutral name |
-| 1 | `Unknown_45B390` | `app/shared/rs_list.cpp:355` | untagged neutral name |
-| 1 | `Unknown_45B3E0` | `app/shared/rs_list.cpp:363` | untagged neutral name |
-| 1 | `Unknown_45B480` | `app/shared/rs_list.cpp:371` | untagged neutral name |
 | 1 | `Unknown_Debug_Print` | `app/shared/rs_list.cpp:593` | untagged neutral name |
-| 1 | `Unknown_459120` | `app/shared/rs_list.cpp:600` | untagged neutral name |
-| 1 | `Unknown_45B990` | `app/shared/rs_list.cpp:643` | untagged neutral name |
-| 1 | `Unknown_45BAB0` | `app/shared/rs_list.cpp:661` | untagged neutral name |
-| 1 | `Unknown_45BB70` | `app/shared/rs_list.cpp:669` | untagged neutral name |
-| 1 | `Unknown_45BC30` | `app/shared/rs_list.cpp:677` | untagged neutral name |
 | 1 | `Unknown_00` | `app/shared/rs_list.cpp:737` | untagged neutral name |
 | 1 | `Unknown_45C8B0` | `app/shared/rs_list.cpp:804` | untagged neutral name |
 | 1 | `Unknown_45C8E0` | `app/shared/rs_list.cpp:812` | untagged neutral name |
 | 1 | `Unknown_45C920` | `app/shared/rs_list.cpp:821` | untagged neutral name |
 | 1 | `Unknown_45C950` | `app/shared/rs_list.cpp:829` | untagged neutral name |
+| 1 | `Unknown_04` | `app/shared/rs_list.cpp:838` | untagged neutral name |
 | 1 | `Unknown_40` | `app/shared/rs_list.cpp:844` | untagged neutral name |
 | 1 | `Unknown45DC80Class` | `app/shared/rs_proj_sup.cpp:44` | untagged neutral name |
 | 1 | `Unknown_45DFC0` | `app/shared/rs_proj_sup.cpp:69` | untagged neutral name |
 | 1 | `Unknown_45E030` | `app/shared/rs_proj_sup.cpp:80` | untagged neutral name |
 | 1 | `rs_proj_sup.h` | `app/shared/rs_proj_sup.h:14` | provisional header name for rs_proj_sup.cpp |
-| 1 | `owner` | `app/shared/rs_proj_sup.h:28` | neutral |
+| 1 | `owner` | `app/shared/rs_proj_sup.h:28` | neutral: parameter of ProjectionCasterClass |
 | 1 | `Unknown45DC80Class` | `app/shared/rs_proj_sup.h:36` | neutral (D10) |
-| 1 | `owner` | `app/shared/rs_proj_sup.h:39` | neutral |
-| 1 | `cull` | `app/shared/rs_proj_sup.h:39` | neutral |
-| 1 | `a` | `app/shared/rs_proj_sup.h:39` | neutral |
+| 1 | `Unknown45DC80Class` | `app/shared/rs_proj_sup.h:39` | neutral: neutral |
+| 1 | `owner` | `app/shared/rs_proj_sup.h:39` | neutral: parameter of Unknown45DC80Class |
+| 1 | `cull` | `app/shared/rs_proj_sup.h:39` | neutral: parameter of Unknown45DC80Class |
+| 1 | `a` | `app/shared/rs_proj_sup.h:39` | neutral: parameter of Unknown45DC80Class |
 | 1 | `rinfo` | `app/shared/rs_proj_sup.h:46` | the Render argument |
 | 1 | `Unknown_45DFC0` | `app/shared/rs_proj_sup.h:46` | untagged neutral name |
 | 1 | `rinfo` | `app/shared/rs_proj_sup.h:47` | the Render argument |
@@ -17879,195 +17835,228 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_45E550` | `app/shared/rs_robj.cpp:32` | neutral (D10) |
 | 1 | `robj` | `app/shared/rs_robj.cpp:32` | neutral (D10) |
 | 1 | `Unknown_1C4` | `app/shared/rs_robj.cpp:95` | untagged neutral name |
-| 1 | `Unknown_04` | `app/shared/rs_robj.cpp:222` | untagged neutral name |
 | 1 | `Unknown_30` | `app/shared/rs_robj.cpp:247` | untagged neutral name |
 | 1 | `Unknown_4584B0` | `app/shared/rs_robj.cpp:253` | untagged neutral name |
 | 1 | `Unknown_10` | `app/shared/rs_robj.cpp:279` | untagged neutral name |
 | 1 | `Unknown_458370` | `app/shared/rs_robj.cpp:288` | untagged neutral name |
-| 1 | `Unknown_14` | `app/shared/rs_robj.cpp:294` | untagged neutral name |
 | 1 | `Unknown_457E10` | `app/shared/rs_robj.cpp:296` | untagged neutral name |
 | 1 | `Unknown_460BC0` | `app/shared/rs_robj.cpp:303` | untagged neutral name |
-| 1 | `Unknown_18` | `app/shared/rs_robj.cpp:308` | untagged neutral name |
 | 1 | `Unknown_457E90` | `app/shared/rs_robj.cpp:310` | untagged neutral name |
 | 1 | `Unknown_4583C0` | `app/shared/rs_robj.cpp:359` | untagged neutral name |
 | 1 | `Unknown_40` | `app/shared/rs_robj.cpp:413` | untagged neutral name |
 | 1 | `Unknown38` | `app/shared/rs_sound.cpp:10` | untagged neutral name |
-| 1 | `Unknown_04` | `app/shared/rs_sound.cpp:32` | untagged neutral name |
 | 1 | `Unknown_45FA30` | `app/shared/rs_sound.cpp:39` | untagged neutral name |
-| 1 | `Unknown_14` | `app/shared/rs_sound.cpp:47` | untagged neutral name |
 | 1 | `Unknown_457E10` | `app/shared/rs_sound.cpp:49` | untagged neutral name |
 | 1 | `Unknown_45FB40` | `app/shared/rs_sound.cpp:50` | untagged neutral name |
 | 1 | `Unknown_1D4` | `app/shared/rs_sound.cpp:51` | untagged neutral name |
-| 1 | `Unknown_18` | `app/shared/rs_sound.cpp:54` | untagged neutral name |
 | 1 | `Unknown_10` | `app/shared/rs_sound.cpp:106` | untagged neutral name |
 | 1 | `Unknown_30` | `app/shared/rs_sound.cpp:133` | untagged neutral name |
 | 1 | `Unknown_4584B0` | `app/shared/rs_sound.cpp:144` | untagged neutral name |
 | 1 | `Unknown_457E90` | `app/shared/rs_sound.cpp:147` | untagged neutral name |
-| 1 | `Unknown_04` | `app/shared/rs_sound.h:20` | untagged neutral name |
 | 1 | `Unknown_10` | `app/shared/rs_sound.h:22` | untagged neutral name |
-| 1 | `Unknown_14` | `app/shared/rs_sound.h:23` | untagged neutral name |
-| 1 | `Unknown_18` | `app/shared/rs_sound.h:24` | untagged neutral name |
-| 1 | `Unknown_30` | `app/shared/rs_sound.h:25` | untagged neutral name |
+| 1 | `Unknown_30` | `app/shared/rs_sound.h:25` | neutral |
 | 1 | `Unknown_45FA30` | `app/shared/rs_sound.h:28` | neutral (D10) |
 | 1 | `Unknown_45FB40` | `app/shared/rs_sound.h:29` | neutral (D10) |
 | 1 | `Unknown38` | `app/shared/rs_sound.h:33` | neutral (D10) |
 | 1 | `UnknownC8` | `app/shared/rs_track.cpp:16` | untagged neutral name |
 | 1 | `Unknown_Flag16` | `app/shared/rs_track.cpp:27` | untagged neutral name |
 | 1 | `Unknown_04` | `app/shared/rs_track.cpp:46` | untagged neutral name |
-| 1 | `Unknown_14` | `app/shared/rs_track.cpp:192` | untagged neutral name |
 | 1 | `Unknown_458010` | `app/shared/rs_track.cpp:198` | untagged neutral name |
-| 1 | `Unknown_45A750` | `app/shared/rs_track.cpp:239` | untagged neutral name |
 | 1 | `Unknown_4605A0` | `app/shared/rs_track.cpp:248` | untagged neutral name |
-| 1 | `Unknown_45A720` | `app/shared/rs_track.cpp:251` | untagged neutral name |
 | 1 | `Unknown_44` | `app/shared/rs_track.cpp:253` | untagged neutral name |
 | 1 | `Unknown_4605E0` | `app/shared/rs_track.cpp:259` | untagged neutral name |
 | 1 | `Unknown_48` | `app/shared/rs_track.cpp:265` | untagged neutral name |
-| 1 | `Unknown_460710` | `app/shared/rs_track.cpp:285` | untagged neutral name |
-| 1 | `Unknown_18` | `app/shared/rs_track.cpp:291` | untagged neutral name |
-| 1 | `Unknown_460810` | `app/shared/rs_track.cpp:310` | untagged neutral name |
 | 1 | `Unknown_3C` | `app/shared/rs_track.cpp:326` | untagged neutral name |
 | 1 | `Unknown_460880` | `app/shared/rs_track.cpp:331` | untagged neutral name |
-| 1 | `Unknown_08` | `app/shared/rs_track.cpp:340` | untagged neutral name |
 | 1 | `Unknown_1C` | `app/shared/rs_track.cpp:358` | untagged neutral name |
-| 1 | `RsTrackClass::Unknown_1D0` | `app/shared/rs_track.cpp:400` | neutral: the header's |
-| 1 | `arg2` | `app/shared/rs_track.cpp:400` | neutral: parameter of RsTrackClass::Unknown_1D0 |
-| 1 | `RsTrackClass::Unknown_1D8` | `app/shared/rs_track.cpp:446` | neutral: the header's |
+| 1 | `RenderStateTrackerClass::Unknown_1D0` | `app/shared/rs_track.cpp:400` | neutral: the header's |
+| 1 | `arg2` | `app/shared/rs_track.cpp:400` | neutral: parameter of RenderStateTrackerClass::Unknown_1D0 |
+| 1 | `RenderStateTrackerClass::Unknown_1D8` | `app/shared/rs_track.cpp:446` | neutral: the header's |
 | 1 | `Unknown_460BC0` | `app/shared/rs_track.cpp:451` | untagged neutral name |
 | 1 | `Unknown_Flag10` | `app/shared/rs_track.cpp:461` | untagged neutral name |
 | 1 | `Unknown_45A870` | `app/shared/rs_track.cpp:516` | untagged neutral name |
 | 1 | `Unknown_45A9F0` | `app/shared/rs_track.cpp:521` | untagged neutral name |
-| 1 | `Unknown_45A8F0` | `app/shared/rs_track.cpp:543` | untagged neutral name |
 | 1 | `Unknown_45DFC0` | `app/shared/rs_track.cpp:545` | untagged neutral name |
 | 1 | `Unknown_45E030` | `app/shared/rs_track.cpp:549` | untagged neutral name |
-| 1 | `Unknown_45A970` | `app/shared/rs_track.cpp:551` | untagged neutral name |
 | 1 | `Unknown_45AA40` | `app/shared/rs_track.cpp:685` | untagged neutral name |
-| 1 | `Unknown_461D60` | `app/shared/rs_track.cpp:1055` | untagged neutral name |
-| 1 | `RsTrackClass::Unknown_1D4` | `app/shared/rs_track.cpp:1140` | neutral: the header's |
+| 1 | `RenderStateTrackerClass::Unknown_1D4` | `app/shared/rs_track.cpp:1140` | neutral: the header's |
 | 1 | `Unknown_462530` | `app/shared/rs_track.cpp:1280` | untagged neutral name |
 | 1 | `Unknown45DC80Class` | `app/shared/rs_track.cpp:1287` | untagged neutral name |
 | 1 | `Unknown462690Class` | `app/shared/rs_track.cpp:1306` | neutral (D10) |
-| 1 | `owner` | `app/shared/rs_track.cpp:1309` | neutral |
+| 1 | `Unknown462690Class` | `app/shared/rs_track.cpp:1309` | neutral: the class is a placeholder |
 | 1 | `ini` | `app/shared/rs_track.h:29` | neutral |
 | 1 | `section` | `app/shared/rs_track.h:29` | neutral |
 | 1 | `factory` | `app/shared/rs_track.h:29` | neutral |
-| 1 | `source` | `app/shared/rs_track.h:30` | neutral |
+| 1 | `source` | `app/shared/rs_track.h:30` | neutral: parameter of RenderStateListClass |
 | 1 | `Unknown_04` | `app/shared/rs_track.h:33` | neutral: a placeholder kept; the parameters are what 0x45FFB0 passes |
-| 1 | `ini` | `app/shared/rs_track.h:35` | neutral: parameter of Get_ID |
-| 1 | `section` | `app/shared/rs_track.h:35` | neutral: parameter of Get_ID |
-| 1 | `Unknown_45A300` | `app/shared/rs_track.h:36` | untagged neutral name |
-| 1 | `Unknown_45A340` | `app/shared/rs_track.h:37` | untagged neutral name |
-| 1 | `Unknown_45A370` | `app/shared/rs_track.h:38` | untagged neutral name |
-| 1 | `anim` | `app/shared/rs_track.h:39` | the keys |
-| 1 | `suffix` | `app/shared/rs_track.h:39` | the keys |
-| 1 | `Unknown_45A3B0` | `app/shared/rs_track.h:39` | untagged neutral name |
-| 1 | `Unknown_45A430` | `app/shared/rs_track.h:40` | untagged neutral name |
-| 1 | `Unknown_45A4D0` | `app/shared/rs_track.h:43` | untagged neutral name |
-| 1 | `id` | `app/shared/rs_track.h:47` | neutral |
-| 1 | `Unknown_45A720` | `app/shared/rs_track.h:47` | untagged neutral name |
-| 1 | `id` | `app/shared/rs_track.h:48` | neutral |
-| 1 | `Unknown_45A750` | `app/shared/rs_track.h:48` | untagged neutral name |
-| 1 | `id` | `app/shared/rs_track.h:49` | neutral: parameter of Get_Render_State |
-| 1 | `owner` | `app/shared/rs_track.h:50` | neutral; WW3D's frame time in s |
-| 1 | `seconds` | `app/shared/rs_track.h:50` | neutral; WW3D's frame time in s |
-| 1 | `Unknown_45A870` | `app/shared/rs_track.h:50` | untagged neutral name |
-| 1 | `owner` | `app/shared/rs_track.h:51` | neutral |
-| 1 | `rinfo` | `app/shared/rs_track.h:51` | neutral |
-| 1 | `Unknown_45A8F0` | `app/shared/rs_track.h:51` | untagged neutral name |
-| 1 | `owner` | `app/shared/rs_track.h:52` | neutral |
-| 1 | `rinfo` | `app/shared/rs_track.h:52` | neutral |
-| 1 | `Unknown_45A970` | `app/shared/rs_track.h:52` | untagged neutral name |
-| 1 | `owner` | `app/shared/rs_track.h:53` | neutral |
-| 1 | `Unknown_45A9F0` | `app/shared/rs_track.h:53` | untagged neutral name |
-| 1 | `value` | `app/shared/rs_track.h:54` | Set_User_Data's |
-| 1 | `recursive` | `app/shared/rs_track.h:54` | Set_User_Data's |
-| 1 | `Unknown_45AA40` | `app/shared/rs_track.h:54` | untagged neutral name |
-| 1 | `Unknown_45AA80` | `app/shared/rs_track.h:56` | untagged neutral name |
-| 1 | `Unknown_45AB20` | `app/shared/rs_track.h:57` | untagged neutral name |
-| 1 | `anim` | `app/shared/rs_track.h:58` | the keys |
-| 1 | `suffix` | `app/shared/rs_track.h:58` | the keys |
-| 1 | `combo` | `app/shared/rs_track.h:58` | the keys |
-| 1 | `Unknown_45ACD0` | `app/shared/rs_track.h:58` | untagged neutral name |
-| 1 | `Unknown_45AD90` | `app/shared/rs_track.h:59` | untagged neutral name |
-| 1 | `message` | `app/shared/rs_track.h:60` | the key |
-| 1 | `Unknown_45B1E0` | `app/shared/rs_track.h:60` | untagged neutral name |
-| 1 | `Unknown_45B280` | `app/shared/rs_track.h:61` | untagged neutral name |
-| 1 | `Unknown_45B300` | `app/shared/rs_track.h:62` | untagged neutral name |
-| 1 | `Unknown_45B390` | `app/shared/rs_track.h:63` | untagged neutral name |
-| 1 | `sound` | `app/shared/rs_track.h:64` | the key |
-| 1 | `Unknown_45B3E0` | `app/shared/rs_track.h:64` | untagged neutral name |
-| 1 | `Unknown_45B480` | `app/shared/rs_track.h:65` | untagged neutral name |
-| 1 | `Unknown_45B990` | `app/shared/rs_track.h:67` | untagged neutral name |
-| 1 | `Unknown_45BAB0` | `app/shared/rs_track.h:68` | untagged neutral name |
-| 1 | `Unknown_45BB70` | `app/shared/rs_track.h:69` | untagged neutral name |
-| 1 | `Unknown_45BC30` | `app/shared/rs_track.h:70` | untagged neutral name |
-| 1 | `Unknown_45C8B0` | `app/shared/rs_track.h:71` | neutral (D10) |
-| 1 | `Unknown_45C8E0` | `app/shared/rs_track.h:72` | untagged neutral name |
-| 1 | `Unknown_45C920` | `app/shared/rs_track.h:73` | untagged neutral name |
-| 1 | `Unknown_45C950` | `app/shared/rs_track.h:74` | untagged neutral name |
-| 1 | `Unknown45C430Class` | `app/shared/rs_track.h:84` | neutral (D10) |
-| 1 | `list` | `app/shared/rs_track.h:87` | neutral |
-| 1 | `ini` | `app/shared/rs_track.h:87` | neutral |
-| 1 | `section` | `app/shared/rs_track.h:87` | neutral |
-| 1 | `type` | `app/shared/rs_track.h:87` | neutral |
-| 1 | `index` | `app/shared/rs_track.h:87` | neutral |
-| 1 | `Unknown_00` | `app/shared/rs_track.h:87` | untagged neutral name |
-| 1 | `name` | `app/shared/rs_track.h:97` | the members they set |
-| 1 | `next_id` | `app/shared/rs_track.h:97` | the members they set |
-| 1 | `duration` | `app/shared/rs_track.h:97` | the members they set |
-| 1 | `Unknown_10` | `app/shared/rs_track.h:103` | neutral (D10) |
-| 1 | `Unknown_14` | `app/shared/rs_track.h:104` | untagged neutral name |
-| 1 | `Unknown_18` | `app/shared/rs_track.h:105` | untagged neutral name |
-| 1 | `Unknown_30` | `app/shared/rs_track.h:108` | untagged neutral name |
-| 1 | `Unknown_40` | `app/shared/rs_track.h:109` | neutral: a placeholder kept (rs.h's slot) |
-| 1 | `NextID` | `app/shared/rs_track.h:116` | after NextRenderState |
-| 1 | `bone_path` | `app/shared/rs_track.h:125` | what 0x458B20 passes on |
-| 1 | `arg` | `app/shared/rs_track.h:125` | what 0x458B20 passes on |
-| 1 | `Unknown_1C` | `app/shared/rs_track.h:132` | untagged neutral name |
-| 1 | `bone_path` | `app/shared/rs_track.h:133` | neutral |
-| 1 | `Unknown48` | `app/shared/rs_track.h:136` | neutral (D10) |
-| 1 | `two_sided` | `app/shared/rs_track.h:147` | rs_list.cpp's keys |
-| 1 | `hidden` | `app/shared/rs_track.h:147` | rs_list.cpp's keys |
-| 1 | `texture` | `app/shared/rs_track.h:147` | rs_list.cpp's keys |
-| 1 | `a` | `app/shared/rs_track.h:147` | rs_list.cpp's keys |
-| 1 | `b` | `app/shared/rs_track.h:147` | rs_list.cpp's keys |
-| 1 | `shader` | `app/shared/rs_track.h:147` | rs_list.cpp's keys |
-| 1 | `Unknown_28` | `app/shared/rs_track.h:153` | neutral: RenderStateClass's |
-| 1 | `Unknown_2C` | `app/shared/rs_track.h:154` | neutral: RenderStateClass's |
-| 1 | `Unknown_459120` | `app/shared/rs_track.h:155` | untagged neutral name |
-| 1 | `Unknown_459170` | `app/shared/rs_track.h:156` | untagged neutral name |
-| 1 | `Unknown_34` | `app/shared/rs_track.h:171` | untagged neutral name |
-| 1 | `Unknown_3C` | `app/shared/rs_track.h:172` | untagged neutral name |
-| 1 | `Unknown_4C` | `app/shared/rs_track.h:173` | untagged neutral name |
-| 1 | `message` | `app/shared/rs_track.h:190` | the key |
-| 1 | `list` | `app/shared/rs_track.h:207` | neutral |
-| 1 | `arg` | `app/shared/rs_track.h:275` | neutral |
-| 1 | `Unknown_1C4` | `app/shared/rs_track.h:275` | untagged neutral name |
-| 1 | `state` | `app/shared/rs_track.h:277` | neutral: parameter of Set_Current_State |
-| 1 | `robj` | `app/shared/rs_track.h:277` | neutral: parameter of Set_Current_State |
-| 1 | `Unknown_1D0` | `app/shared/rs_track.h:278` | neutral: unknown_458710.cpp passes the bone state, this (state was int arg) |
-| 1 | `arg2` | `app/shared/rs_track.h:278` | neutral: parameter of Unknown_1D0 |
-| 1 | `Unknown_1D4` | `app/shared/rs_track.h:279` | neutral: what rs_sound.cpp passes (this, Message, Sound; were int a, b, c) |
-| 1 | `Unknown_1D8` | `app/shared/rs_track.h:280` | neutral: what unknown_45d840.cpp passes (this, Message; were int a, b) |
-| 1 | `robj` | `app/shared/rs_track.h:282` | neutral: parameter of Set_Render_Object |
-| 1 | `state` | `app/shared/rs_track.h:284` | neutral: parameter of Activate_State_Chain |
-| 1 | `depth` | `app/shared/rs_track.h:284` | neutral: parameter of Activate_State_Chain |
-| 1 | `seconds` | `app/shared/rs_track.h:286` | neutral |
-| 1 | `Unknown_4605A0` | `app/shared/rs_track.h:286` | untagged neutral name |
-| 1 | `seconds` | `app/shared/rs_track.h:287` | neutral |
-| 1 | `Unknown_4605E0` | `app/shared/rs_track.h:287` | untagged neutral name |
-| 1 | `state` | `app/shared/rs_track.h:288` | neutral |
-| 1 | `depth` | `app/shared/rs_track.h:288` | neutral |
-| 1 | `Unknown_460710` | `app/shared/rs_track.h:288` | untagged neutral name |
-| 1 | `Unknown_460810` | `app/shared/rs_track.h:290` | neutral (D10) |
-| 1 | `Unknown_460880` | `app/shared/rs_track.h:292` | untagged neutral name |
-| 1 | `Unknown_460BC0` | `app/shared/rs_track.h:293` | neutral (D10) |
-| 1 | `robj` | `app/shared/rs_track.h:294` | neutral |
-| 1 | `bone_path` | `app/shared/rs_track.h:294` | neutral |
-| 1 | `Unknown_461D60` | `app/shared/rs_track.h:294` | untagged neutral name |
-| 1 | `a` | `app/shared/rs_track.h:297` | neutral |
-| 1 | `Unknown_462530` | `app/shared/rs_track.h:297` | untagged neutral name |
-| 1 | `UnknownC8` | `app/shared/rs_track.h:312` | neutral (D10) |
-| 1 | `Unknown45DC80Class` | `app/shared/rs_track.h:313` | untagged neutral name |
+| 1 | `Unknown_45A340` | `app/shared/rs_track.h:35` | untagged neutral name |
+| 1 | `ini` | `app/shared/rs_track.h:37` | neutral: parameter of Get_ID |
+| 1 | `section` | `app/shared/rs_track.h:37` | neutral: parameter of Get_ID |
+| 1 | `ini` | `app/shared/rs_track.h:38` | neutral: parameter of Get_File |
+| 1 | `section` | `app/shared/rs_track.h:38` | neutral: parameter of Get_File |
+| 1 | `ini` | `app/shared/rs_track.h:39` | neutral: parameter of Get_Object |
+| 1 | `section` | `app/shared/rs_track.h:39` | neutral: parameter of Get_Object |
+| 1 | `ini` | `app/shared/rs_track.h:40` | neutral: parameter of Get_Anim |
+| 1 | `section` | `app/shared/rs_track.h:40` | neutral: parameter of Get_Anim |
+| 1 | `anim` | `app/shared/rs_track.h:40` | neutral: parameter of Get_Anim |
+| 1 | `suffix` | `app/shared/rs_track.h:40` | neutral: parameter of Get_Anim |
+| 1 | `ini` | `app/shared/rs_track.h:41` | neutral: parameter of Get_Bone |
+| 1 | `section` | `app/shared/rs_track.h:41` | neutral: parameter of Get_Bone |
+| 1 | `ini` | `app/shared/rs_track.h:44` | neutral: parameter of Get_Message |
+| 1 | `section` | `app/shared/rs_track.h:44` | neutral: parameter of Get_Message |
+| 1 | `ini` | `app/shared/rs_track.h:45` | neutral: parameter of Get_Duration |
+| 1 | `section` | `app/shared/rs_track.h:45` | neutral: parameter of Get_Duration |
+| 1 | `Unknown_45A870` | `app/shared/rs_track.h:52` | neutral: neutral; WW3D's frame time in s |
+| 1 | `owner` | `app/shared/rs_track.h:52` | neutral: parameter of Unknown_45A870 |
+| 1 | `seconds` | `app/shared/rs_track.h:52` | neutral: parameter of Unknown_45A870 |
+| 1 | `Unknown_45A9F0` | `app/shared/rs_track.h:55` | neutral: neutral |
+| 1 | `owner` | `app/shared/rs_track.h:55` | neutral: parameter of Unknown_45A9F0 |
+| 1 | `value` | `app/shared/rs_track.h:56` | Set_User_Data's |
+| 1 | `recursive` | `app/shared/rs_track.h:56` | Set_User_Data's |
+| 1 | `Unknown_45AA40` | `app/shared/rs_track.h:56` | untagged neutral name |
+| 1 | `id` | `app/shared/rs_track.h:58` | neutral: parameter of Add_Render_State_Render_Obj |
+| 1 | `link_id` | `app/shared/rs_track.h:58` | neutral: parameter of Add_Render_State_Render_Obj |
+| 1 | `flags` | `app/shared/rs_track.h:58` | neutral: parameter of Add_Render_State_Render_Obj |
+| 1 | `name` | `app/shared/rs_track.h:58` | neutral: parameter of Add_Render_State_Render_Obj |
+| 1 | `next_id` | `app/shared/rs_track.h:58` | neutral: parameter of Add_Render_State_Render_Obj |
+| 1 | `duration` | `app/shared/rs_track.h:58` | neutral: parameter of Add_Render_State_Render_Obj |
+| 1 | `ini` | `app/shared/rs_track.h:59` | neutral: parameter of Add_Render_State_Render_Obj |
+| 1 | `section` | `app/shared/rs_track.h:59` | neutral: parameter of Add_Render_State_Render_Obj |
+| 1 | `id` | `app/shared/rs_track.h:59` | neutral: parameter of Add_Render_State_Render_Obj |
+| 1 | `id` | `app/shared/rs_track.h:60` | neutral: parameter of Add_Render_State_HAnim |
+| 1 | `link_id` | `app/shared/rs_track.h:60` | neutral: parameter of Add_Render_State_HAnim |
+| 1 | `flags` | `app/shared/rs_track.h:60` | neutral: parameter of Add_Render_State_HAnim |
+| 1 | `anim` | `app/shared/rs_track.h:60` | neutral: parameter of Add_Render_State_HAnim |
+| 1 | `suffix` | `app/shared/rs_track.h:60` | neutral: parameter of Add_Render_State_HAnim |
+| 1 | `next_id` | `app/shared/rs_track.h:60` | neutral: parameter of Add_Render_State_HAnim |
+| 1 | `combo` | `app/shared/rs_track.h:60` | neutral: parameter of Add_Render_State_HAnim |
+| 1 | `ini` | `app/shared/rs_track.h:61` | neutral: parameter of Add_Render_State_HAnim |
+| 1 | `section` | `app/shared/rs_track.h:61` | neutral: parameter of Add_Render_State_HAnim |
+| 1 | `id` | `app/shared/rs_track.h:61` | neutral: parameter of Add_Render_State_HAnim |
+| 1 | `id` | `app/shared/rs_track.h:62` | neutral: parameter of Add_Render_State_Message |
+| 1 | `link_id` | `app/shared/rs_track.h:62` | neutral: parameter of Add_Render_State_Message |
+| 1 | `flags` | `app/shared/rs_track.h:62` | neutral: parameter of Add_Render_State_Message |
+| 1 | `message` | `app/shared/rs_track.h:62` | neutral: parameter of Add_Render_State_Message |
+| 1 | `ini` | `app/shared/rs_track.h:63` | neutral: parameter of Add_Render_State_Message |
+| 1 | `section` | `app/shared/rs_track.h:63` | neutral: parameter of Add_Render_State_Message |
+| 1 | `id` | `app/shared/rs_track.h:63` | neutral: parameter of Add_Render_State_Message |
+| 1 | `id` | `app/shared/rs_track.h:64` | neutral: parameter of Add_Render_State_Link |
+| 1 | `link_id` | `app/shared/rs_track.h:64` | neutral: parameter of Add_Render_State_Link |
+| 1 | `flags` | `app/shared/rs_track.h:64` | neutral: parameter of Add_Render_State_Link |
+| 1 | `ini` | `app/shared/rs_track.h:65` | neutral: parameter of Add_Render_State_Link |
+| 1 | `section` | `app/shared/rs_track.h:65` | neutral: parameter of Add_Render_State_Link |
+| 1 | `id` | `app/shared/rs_track.h:65` | neutral: parameter of Add_Render_State_Link |
+| 1 | `id` | `app/shared/rs_track.h:66` | neutral: parameter of Add_Render_State_Sound |
+| 1 | `link_id` | `app/shared/rs_track.h:66` | neutral: parameter of Add_Render_State_Sound |
+| 1 | `flags` | `app/shared/rs_track.h:66` | neutral: parameter of Add_Render_State_Sound |
+| 1 | `message` | `app/shared/rs_track.h:66` | neutral: parameter of Add_Render_State_Sound |
+| 1 | `sound` | `app/shared/rs_track.h:66` | neutral: parameter of Add_Render_State_Sound |
+| 1 | `ini` | `app/shared/rs_track.h:67` | neutral: parameter of Add_Render_State_Sound |
+| 1 | `section` | `app/shared/rs_track.h:67` | neutral: parameter of Add_Render_State_Sound |
+| 1 | `id` | `app/shared/rs_track.h:67` | neutral: parameter of Add_Render_State_Sound |
+| 1 | `ini` | `app/shared/rs_track.h:69` | neutral: parameter of Add_Render_State_Effect_Pass |
+| 1 | `section` | `app/shared/rs_track.h:69` | neutral: parameter of Add_Render_State_Effect_Pass |
+| 1 | `id` | `app/shared/rs_track.h:69` | neutral: parameter of Add_Render_State_Effect_Pass |
+| 1 | `id` | `app/shared/rs_track.h:70` | neutral: parameter of Add_Render_State_Bone |
+| 1 | `link_id` | `app/shared/rs_track.h:70` | neutral: parameter of Add_Render_State_Bone |
+| 1 | `flags` | `app/shared/rs_track.h:70` | neutral: parameter of Add_Render_State_Bone |
+| 1 | `name` | `app/shared/rs_track.h:70` | neutral: parameter of Add_Render_State_Bone |
+| 1 | `next_id` | `app/shared/rs_track.h:70` | neutral: parameter of Add_Render_State_Bone |
+| 1 | `duration` | `app/shared/rs_track.h:70` | neutral: parameter of Add_Render_State_Bone |
+| 1 | `bone` | `app/shared/rs_track.h:70` | neutral: parameter of Add_Render_State_Bone |
+| 1 | `message` | `app/shared/rs_track.h:70` | neutral: parameter of Add_Render_State_Bone |
+| 1 | `id` | `app/shared/rs_track.h:71` | neutral: parameter of Add_Render_State_Bone |
+| 1 | `link_id` | `app/shared/rs_track.h:71` | neutral: parameter of Add_Render_State_Bone |
+| 1 | `flags` | `app/shared/rs_track.h:71` | neutral: parameter of Add_Render_State_Bone |
+| 1 | `robj` | `app/shared/rs_track.h:71` | neutral: parameter of Add_Render_State_Bone |
+| 1 | `next_id` | `app/shared/rs_track.h:71` | neutral: parameter of Add_Render_State_Bone |
+| 1 | `duration` | `app/shared/rs_track.h:71` | neutral: parameter of Add_Render_State_Bone |
+| 1 | `bone` | `app/shared/rs_track.h:71` | neutral: parameter of Add_Render_State_Bone |
+| 1 | `message` | `app/shared/rs_track.h:71` | neutral: parameter of Add_Render_State_Bone |
+| 1 | `ini` | `app/shared/rs_track.h:72` | neutral: parameter of Add_Render_State_Bone |
+| 1 | `section` | `app/shared/rs_track.h:72` | neutral: parameter of Add_Render_State_Bone |
+| 1 | `id` | `app/shared/rs_track.h:72` | neutral: parameter of Add_Render_State_Bone |
+| 1 | `Unknown_45C8B0` | `app/shared/rs_track.h:73` | neutral (D10) |
+| 1 | `Unknown_45C8E0` | `app/shared/rs_track.h:74` | untagged neutral name |
+| 1 | `Unknown_45C920` | `app/shared/rs_track.h:75` | untagged neutral name |
+| 1 | `Unknown_45C950` | `app/shared/rs_track.h:76` | untagged neutral name |
+| 1 | `Unknown45C430Class` | `app/shared/rs_track.h:86` | neutral (D10) |
+| 1 | `list` | `app/shared/rs_track.h:89` | neutral |
+| 1 | `ini` | `app/shared/rs_track.h:89` | neutral |
+| 1 | `section` | `app/shared/rs_track.h:89` | neutral |
+| 1 | `type` | `app/shared/rs_track.h:89` | neutral |
+| 1 | `index` | `app/shared/rs_track.h:89` | neutral |
+| 1 | `Unknown_00` | `app/shared/rs_track.h:89` | untagged neutral name |
+| 1 | `id` | `app/shared/rs_track.h:99` | neutral: parameter of RenderStateRenderObjClass |
+| 1 | `link_id` | `app/shared/rs_track.h:99` | neutral: parameter of RenderStateRenderObjClass |
+| 1 | `flags` | `app/shared/rs_track.h:99` | neutral: parameter of RenderStateRenderObjClass |
+| 1 | `name` | `app/shared/rs_track.h:99` | neutral: parameter of RenderStateRenderObjClass |
+| 1 | `next_id` | `app/shared/rs_track.h:99` | neutral: parameter of RenderStateRenderObjClass |
+| 1 | `duration` | `app/shared/rs_track.h:99` | neutral: parameter of RenderStateRenderObjClass |
+| 1 | `Unknown_10` | `app/shared/rs_track.h:105` | neutral (D10) |
+| 1 | `Unknown_30` | `app/shared/rs_track.h:110` | neutral |
+| 1 | `Unknown_40` | `app/shared/rs_track.h:111` | neutral: a placeholder kept (rs.h's slot) |
+| 1 | `NextID` | `app/shared/rs_track.h:118` | after NextRenderState |
+| 1 | `id` | `app/shared/rs_track.h:127` | neutral: parameter of RenderStateBoneClass |
+| 1 | `link_id` | `app/shared/rs_track.h:127` | neutral: parameter of RenderStateBoneClass |
+| 1 | `flags` | `app/shared/rs_track.h:127` | neutral: parameter of RenderStateBoneClass |
+| 1 | `name` | `app/shared/rs_track.h:127` | neutral: parameter of RenderStateBoneClass |
+| 1 | `next_id` | `app/shared/rs_track.h:127` | neutral: parameter of RenderStateBoneClass |
+| 1 | `duration` | `app/shared/rs_track.h:127` | neutral: parameter of RenderStateBoneClass |
+| 1 | `bone_path` | `app/shared/rs_track.h:127` | neutral: parameter of RenderStateBoneClass |
+| 1 | `arg` | `app/shared/rs_track.h:127` | neutral: parameter of RenderStateBoneClass |
+| 1 | `id` | `app/shared/rs_track.h:128` | neutral: parameter of RenderStateBoneClass |
+| 1 | `link_id` | `app/shared/rs_track.h:128` | neutral: parameter of RenderStateBoneClass |
+| 1 | `flags` | `app/shared/rs_track.h:128` | neutral: parameter of RenderStateBoneClass |
+| 1 | `robj` | `app/shared/rs_track.h:128` | neutral: parameter of RenderStateBoneClass |
+| 1 | `next_id` | `app/shared/rs_track.h:128` | neutral: parameter of RenderStateBoneClass |
+| 1 | `duration` | `app/shared/rs_track.h:128` | neutral: parameter of RenderStateBoneClass |
+| 1 | `bone_path` | `app/shared/rs_track.h:128` | neutral: parameter of RenderStateBoneClass |
+| 1 | `arg` | `app/shared/rs_track.h:128` | neutral: parameter of RenderStateBoneClass |
+| 1 | `Unknown_1C` | `app/shared/rs_track.h:134` | neutral |
+| 1 | `bone_path` | `app/shared/rs_track.h:135` | neutral |
+| 1 | `Unknown48` | `app/shared/rs_track.h:138` | neutral (D10) |
+| 1 | `id` | `app/shared/rs_track.h:149` | neutral: parameter of RenderStateEffectPassClass |
+| 1 | `link_id` | `app/shared/rs_track.h:149` | neutral: parameter of RenderStateEffectPassClass |
+| 1 | `flags` | `app/shared/rs_track.h:149` | neutral: parameter of RenderStateEffectPassClass |
+| 1 | `two_sided` | `app/shared/rs_track.h:149` | neutral: parameter of RenderStateEffectPassClass |
+| 1 | `hidden` | `app/shared/rs_track.h:149` | neutral: parameter of RenderStateEffectPassClass |
+| 1 | `texture` | `app/shared/rs_track.h:149` | neutral: parameter of RenderStateEffectPassClass |
+| 1 | `a` | `app/shared/rs_track.h:149` | neutral: parameter of RenderStateEffectPassClass |
+| 1 | `b` | `app/shared/rs_track.h:149` | neutral: parameter of RenderStateEffectPassClass |
+| 1 | `shader` | `app/shared/rs_track.h:149` | neutral: parameter of RenderStateEffectPassClass |
+| 1 | `source` | `app/shared/rs_track.h:150` | neutral: parameter of RenderStateEffectPassClass |
+| 1 | `RenderStateScrollingEffectPassClass` | `app/shared/rs_track.h:168` | neutral: the class name is a vote (the constructor misses the order under it); texture is char * as the base constructor takes it |
+| 1 | `id` | `app/shared/rs_track.h:168` | neutral: parameter of RenderStateScrollingEffectPassClass |
+| 1 | `link_id` | `app/shared/rs_track.h:168` | neutral: parameter of RenderStateScrollingEffectPassClass |
+| 1 | `flags` | `app/shared/rs_track.h:168` | neutral: parameter of RenderStateScrollingEffectPassClass |
+| 1 | `next_id` | `app/shared/rs_track.h:168` | neutral: parameter of RenderStateScrollingEffectPassClass |
+| 1 | `a` | `app/shared/rs_track.h:168` | neutral: parameter of RenderStateScrollingEffectPassClass |
+| 1 | `b` | `app/shared/rs_track.h:168` | neutral: parameter of RenderStateScrollingEffectPassClass |
+| 1 | `Unknown_30` | `app/shared/rs_track.h:172` | neutral |
+| 1 | `Unknown_34` | `app/shared/rs_track.h:173` | untagged neutral name |
+| 1 | `Unknown_3C` | `app/shared/rs_track.h:174` | untagged neutral name |
+| 1 | `Unknown_4C` | `app/shared/rs_track.h:175` | untagged neutral name |
+| 1 | `message` | `app/shared/rs_track.h:192` | the key |
+| 1 | `arg` | `app/shared/rs_track.h:277` | neutral |
+| 1 | `Unknown_1C4` | `app/shared/rs_track.h:277` | untagged neutral name |
+| 1 | `state` | `app/shared/rs_track.h:279` | neutral: parameter of Set_Current_State |
+| 1 | `robj` | `app/shared/rs_track.h:279` | neutral: parameter of Set_Current_State |
+| 1 | `Unknown_1D0` | `app/shared/rs_track.h:280` | neutral: unknown_458710.cpp passes the bone state, this (state was int arg) |
+| 1 | `arg2` | `app/shared/rs_track.h:280` | neutral: parameter of Unknown_1D0 |
+| 1 | `Unknown_1D4` | `app/shared/rs_track.h:281` | neutral: what rs_sound.cpp passes (this, Message, Sound; were int a, b, c) |
+| 1 | `Unknown_1D8` | `app/shared/rs_track.h:282` | neutral: what unknown_45d840.cpp passes (this, Message; were int a, b) |
+| 1 | `robj` | `app/shared/rs_track.h:284` | neutral: parameter of Set_Render_Object |
+| 1 | `Unknown_4605A0` | `app/shared/rs_track.h:288` | neutral: neutral |
+| 1 | `seconds` | `app/shared/rs_track.h:288` | neutral: parameter of Unknown_4605A0 |
+| 1 | `Unknown_4605E0` | `app/shared/rs_track.h:289` | neutral: neutral |
+| 1 | `seconds` | `app/shared/rs_track.h:289` | neutral: parameter of Unknown_4605E0 |
+| 1 | `Unknown_460880` | `app/shared/rs_track.h:294` | neutral |
+| 1 | `Unknown_460BC0` | `app/shared/rs_track.h:295` | neutral (D10) |
+| 1 | `Unknown_462530` | `app/shared/rs_track.h:299` | neutral: neutral |
+| 1 | `a` | `app/shared/rs_track.h:299` | neutral: parameter of Unknown_462530 |
+| 1 | `UnknownC8` | `app/shared/rs_track.h:314` | neutral (D10) |
+| 1 | `Unknown45DC80Class` | `app/shared/rs_track.h:315` | untagged neutral name |
 | 1 | `SafePtrBaseClass` | `app/shared/safe_ptr.h:15` | file safe_ptr.cpp, assert 'm_prev' in 0x4F5ED0; the base of the pointer |
 | 1 | `hsv_shift` | `app/shared/segline_create.h:21` | neutral: parameter of Load_From_INI |
 | 1 | `Unknown_BE56D8` | `app/shared/shipcust_desc.cpp:15` | 0xBE56D8, each race's two default settings (filled at run time) |
@@ -18174,27 +18163,16 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `CosPitch` | `app/shared/unknown_445740.h:84` | as above |
 | 1 | `CosLevel` | `app/shared/unknown_445740.h:85` | as above |
 | 1 | `Unknown48` | `app/shared/unknown_458710.cpp:22` | untagged neutral name |
-| 1 | `Unknown_04` | `app/shared/unknown_458710.cpp:56` | untagged neutral name |
-| 1 | `Unknown_14` | `app/shared/unknown_458710.cpp:80` | untagged neutral name |
 | 1 | `Unknown_457E10` | `app/shared/unknown_458710.cpp:82` | untagged neutral name |
 | 1 | `Unknown_1D0` | `app/shared/unknown_458710.cpp:87` | untagged neutral name |
-| 1 | `Unknown_18` | `app/shared/unknown_458710.cpp:91` | untagged neutral name |
 | 1 | `Unknown_457E90` | `app/shared/unknown_458710.cpp:93` | untagged neutral name |
-| 1 | `Unknown_461D60` | `app/shared/unknown_458710.cpp:97` | untagged neutral name |
 | 1 | `Unknown_1C` | `app/shared/unknown_458710.cpp:102` | untagged neutral name |
-| 1 | `Unknown_04` | `app/shared/unknown_45a090.cpp:13` | untagged neutral name |
-| 1 | `Unknown_08` | `app/shared/unknown_45a090.cpp:22` | untagged neutral name |
-| 1 | `Unknown_18` | `app/shared/unknown_45a090.cpp:26` | untagged neutral name |
 | 1 | `Unknown_458010` | `app/shared/unknown_45a090.cpp:30` | untagged neutral name |
-| 1 | `Unknown_14` | `app/shared/unknown_45a090.cpp:34` | untagged neutral name |
 | 1 | `Unknown_457E10` | `app/shared/unknown_45a090.cpp:53` | untagged neutral name |
-| 1 | `list` | `app/shared/unknown_45a090.h:17` | neutral |
-| 1 | `source` | `app/shared/unknown_45a090.h:17` | neutral |
-| 1 | `Unknown_04` | `app/shared/unknown_45a090.h:19` | untagged neutral name |
-| 1 | `Unknown_08` | `app/shared/unknown_45a090.h:20` | untagged neutral name |
-| 1 | `Unknown_14` | `app/shared/unknown_45a090.h:21` | untagged neutral name |
-| 1 | `Unknown_04` | `app/shared/unknown_45d840.cpp:20` | untagged neutral name |
-| 1 | `Unknown_14` | `app/shared/unknown_45d840.cpp:31` | untagged neutral name |
+| 1 | `id` | `app/shared/unknown_45a090.h:16` | neutral: parameter of RenderStateLinkClass |
+| 1 | `link_id` | `app/shared/unknown_45a090.h:16` | neutral: parameter of RenderStateLinkClass |
+| 1 | `flags` | `app/shared/unknown_45a090.h:16` | neutral: parameter of RenderStateLinkClass |
+| 1 | `source` | `app/shared/unknown_45a090.h:17` | neutral: parameter of RenderStateLinkClass |
 | 1 | `Unknown_1D8` | `app/shared/unknown_45d840.cpp:33` | untagged neutral name |
 | 1 | `Unknown45E3F0OwnedClass` | `app/shared/unknown_45e3f0.cpp:16` | neutral (D10) |
 | 1 | `Unknown45E3F0Class` | `app/shared/unknown_45e3f0.cpp:22` | neutral (D10) |
@@ -19095,6 +19073,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `Register_Key` | `app/client/control_keys_manager.h:164` | describes what it does |
 | 2 | `Reset_Keys` | `app/client/control_keys_manager.h:166` | describes what it does |
 | 2 | `cpacket.cpp` | `app/client/cpacket.cpp:75` | the class id the handlers test |
+| 2 | `track` | `app/client/cpacket.cpp:1288` | builder |
 | 2 | `client_sent` | `app/client/cpacket.cpp:1348` | builder: the packet's ClientSent (+0xC) widened |
 | 2 | `debug` | `app/client/cpacket.cpp:1358` | builder: the client's DebugMode read into a local |
 | 2 | `gadget` | `app/client/cpacket.cpp:1850` | builder |
@@ -19341,6 +19320,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `RObjEffectClass` | `app/client/eff_robj.h:25` | builder: effect.ini's EffectClass 'RObjEffect' (0xB92F6C), which the helper 0x6EA830 makes |
 | 2 | `RObj` | `app/client/eff_robj.h:36` | builder: the constructor's FAIL_IF '!RObj' |
 | 2 | `RObj` | `app/client/eff_robj.h:64` | builder: the destructor's G_ASSERT 'RObj->Get_Scene() == NULL' |
+| 2 | `track` | `app/client/eff_rs.cpp:41` | builder |
 | 2 | `RenderStateID` | `app/client/eff_rs.h:28` | builder: effect.ini's 'RenderStateID' |
 | 2 | `ActionType` | `app/client/eff_rs.h:29` | builder: effect.ini's 'ActionType' |
 | 2 | `eff_seek.h` | `app/client/eff_seek.h:17` | d24: header name assumed from the client's eff_seek.cpp |
@@ -19356,6 +19336,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `Sound` | `app/client/emote_data.h:46` | what it holds |
 | 2 | `_Instances` | `app/client/enbdazzle.cpp:18` | builder: the FAIL_IF's |
 | 2 | `Compute_Dazzle_Visibility` | `app/client/enbdazzle.h:24` | builder: the base's |
+| 2 | `robj` | `app/client/enbscene.cpp:53` | builder |
 | 2 | `dynamic_it` | `app/client/enbscene.cpp:178` | builder |
 | 2 | `static_it` | `app/client/enbscene.cpp:185` | builder |
 | 2 | `env_map_manager.h` | `app/client/env_map_manager.h:17` | builder: beside the client's env_map_manager.cpp |
@@ -25145,7 +25126,12 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `Generate_Static_Shadow_Projectors` | `app/shared/proj_man.h:159` | Renegade's |
 | 2 | `Get_Shadow_Light_Direction` | `app/shared/proj_man.h:161` | set_vector; the sun (mainview passes minus its direction) |
 | 2 | `Set_Shadow_Light_Direction` | `app/shared/proj_man.h:162` | as the getter |
+| 2 | `track` | `app/shared/projscen.cpp:33` | builder |
+| 2 | `track` | `app/shared/projscen.cpp:107` | builder |
+| 2 | `track` | `app/shared/projscen.cpp:176` | builder |
+| 2 | `track` | `app/shared/projscen.cpp:297` | builder |
 | 2 | `receiver` | `app/shared/projscen.cpp:307` | builder |
+| 2 | `track` | `app/shared/projscen.cpp:316` | builder |
 | 2 | `receiver` | `app/shared/projscen.cpp:326` | builder |
 | 2 | `Apply_Projectors` | `app/shared/projscen.h:32` | what it calls |
 | 2 | `Create_Projector_Manager` | `app/shared/projscen.h:34` | what it does |
@@ -25306,10 +25292,11 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `RS_MUTABLE_FLAG_MASK` | `app/shared/rs.h:25` | builder: the asserts' text |
 | 2 | `RS_THREAD_FLAG_MASK` | `app/shared/rs.h:26` | builder: the asserts' text (the loader thread's bits 12 / 13) |
 | 2 | `RS_DATA_PRESENT` | `app/shared/rs.h:27` | builder: rs_robj.cpp's assert text (Test_Flag(RS_DATA_PRESENT): bit 9, 0x200, set with the model) |
-| 2 | `owner` | `app/shared/rs.h:45` | builder: parameter of Unknown_28 |
-| 2 | `rinfo` | `app/shared/rs.h:45` | builder: parameter of Unknown_28 |
-| 2 | `owner` | `app/shared/rs.h:46` | builder: parameter of Unknown_2C |
-| 2 | `rinfo` | `app/shared/rs.h:46` | builder: parameter of Unknown_2C |
+| 2 | `list` | `app/shared/rs.h:36` | builder: parameter of Clone |
+| 2 | `owner` | `app/shared/rs.h:45` | builder: parameter of Pre_Render |
+| 2 | `rinfo` | `app/shared/rs.h:45` | builder: parameter of Pre_Render |
+| 2 | `owner` | `app/shared/rs.h:46` | builder: parameter of Post_Render |
+| 2 | `rinfo` | `app/shared/rs.h:46` | builder: parameter of Post_Render |
 | 2 | `scale` | `app/shared/rs.h:51` | builder: parameter of Unknown_40 |
 | 2 | `hsv` | `app/shared/rs.h:51` | builder: parameter of Unknown_40 |
 | 2 | `Is_Enabled` | `app/shared/rs.h:68` | rs_list.cpp's assert 'state->Is_Enabled()' (lines 198, 215, 226) |
@@ -25319,62 +25306,212 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `List` | `app/shared/rs.h:77` | Get_Render_State_List() |
 | 2 | `ID` | `app/shared/rs.h:79` | the render state id the packets name |
 | 2 | `Link` | `app/shared/rs.h:81` | the next state of the chain |
-| 2 | `owner` | `app/shared/rs_eff_p.cpp:78` | builder: parameter of RenderStateEffectPassClass::Unknown_28 |
-| 2 | `rinfo` | `app/shared/rs_eff_p.cpp:78` | builder: parameter of RenderStateEffectPassClass::Unknown_28 |
-| 2 | `owner` | `app/shared/rs_eff_p.cpp:88` | builder: parameter of RenderStateEffectPassClass::Unknown_2C |
-| 2 | `rinfo` | `app/shared/rs_eff_p.cpp:88` | builder: parameter of RenderStateEffectPassClass::Unknown_2C |
+| 2 | `owner` | `app/shared/rs_eff_p.cpp:78` | builder: parameter of RenderStateEffectPassClass::Pre_Render |
+| 2 | `rinfo` | `app/shared/rs_eff_p.cpp:78` | builder: parameter of RenderStateEffectPassClass::Pre_Render |
+| 2 | `owner` | `app/shared/rs_eff_p.cpp:88` | builder: parameter of RenderStateEffectPassClass::Post_Render |
+| 2 | `rinfo` | `app/shared/rs_eff_p.cpp:88` | builder: parameter of RenderStateEffectPassClass::Post_Render |
+| 2 | `list` | `app/shared/rs_hanim.h:20` | builder: parameter of RenderStateHAnimClass |
+| 2 | `list` | `app/shared/rs_hanim.h:23` | builder: parameter of Clone |
+| 2 | `owner` | `app/shared/rs_hanim.h:24` | builder: parameter of Set_Render_State |
+| 2 | `owner` | `app/shared/rs_hanim.h:25` | builder: parameter of Reset_Render_State |
+| 2 | `owner` | `app/shared/rs_hanim.h:26` | builder: parameter of Unknown_30 |
+| 2 | `seconds` | `app/shared/rs_hanim.h:26` | builder: parameter of Unknown_30 |
+| 2 | `owner` | `app/shared/rs_hanim.h:28` | builder: parameter of Unknown_38 |
 | 2 | `NextRenderState` | `app/shared/rs_hanim.h:38` | the assert's text |
 | 2 | `HAnimSuffix` | `app/shared/rs_hanim.h:40` | the assert's text |
-| 2 | `def` | `app/shared/rs_proj_sup.h:28` | the base's |
-| 2 | `manager` | `app/shared/rs_proj_sup.h:28` | the base's |
+| 2 | `state` | `app/shared/rs_list.cpp:125` | builder |
+| 2 | `state` | `app/shared/rs_list.cpp:147` | builder |
+| 2 | `filename` | `app/shared/rs_list.cpp:263` | builder: the FILE key, NULL when absent |
+| 2 | `state` | `app/shared/rs_list.cpp:271` | builder |
+| 2 | `len` | `app/shared/rs_list.cpp:296` | builder: the FILE key's length |
+| 2 | `message` | `app/shared/rs_list.cpp:340` | builder: the MESSAGE key |
+| 2 | `message` | `app/shared/rs_list.cpp:373` | builder: the MESSAGE key |
+| 2 | `bone_path` | `app/shared/rs_list.cpp:681` | builder: the BONE key, NULL when absent |
+| 2 | `name_len` | `app/shared/rs_list.cpp:684` | builder: the OBJECT key's length |
+| 2 | `message` | `app/shared/rs_list.cpp:685` | builder: the MESSAGE key |
+| 2 | `state` | `app/shared/rs_list.cpp:704` | builder |
+| 2 | `state` | `app/shared/rs_list.cpp:814` | builder |
+| 2 | `state` | `app/shared/rs_list.cpp:831` | builder |
+| 2 | `state` | `app/shared/rs_list.cpp:843` | builder: the source state's copy in this list |
+| 2 | `ProjectionCasterClass` | `app/shared/rs_proj_sup.h:28` | builder: neutral |
+| 2 | `def` | `app/shared/rs_proj_sup.h:28` | builder: parameter of ProjectionCasterClass |
+| 2 | `manager` | `app/shared/rs_proj_sup.h:28` | builder: parameter of ProjectionCasterClass |
 | 2 | `Owner` | `app/shared/rs_proj_sup.h:34` | what it points at |
 | 2 | `Owner` | `app/shared/rs_proj_sup.h:50` | what it points at |
-| 2 | `rs_robj.cpp` | `app/shared/rs_robj.cpp:19` | RsTrackClass::Class_ID |
+| 2 | `rs_robj.cpp` | `app/shared/rs_robj.cpp:19` | RenderStateTrackerClass::Class_ID |
+| 2 | `list` | `app/shared/rs_robj.cpp:262` | builder |
+| 2 | `list` | `app/shared/rs_robj.cpp:353` | builder |
+| 2 | `state` | `app/shared/rs_robj.cpp:355` | builder: the source list's state of this ID |
 | 2 | `newrobj` | `app/shared/rs_robj.cpp:415` | builder: the model made again at the scale and shift |
+| 2 | `list` | `app/shared/rs_sound.h:20` | builder: parameter of Clone |
+| 2 | `owner` | `app/shared/rs_sound.h:23` | builder: parameter of Set_Render_State |
+| 2 | `owner` | `app/shared/rs_sound.h:24` | builder: parameter of Reset_Render_State |
+| 2 | `owner` | `app/shared/rs_sound.h:25` | builder: parameter of Unknown_30 |
+| 2 | `seconds` | `app/shared/rs_sound.h:25` | builder: parameter of Unknown_30 |
 | 2 | `flags` | `app/shared/rs_track.cpp:23` | source state flags |
+| 2 | `for` | `app/shared/rs_track.cpp:26` | builder |
 | 2 | `flags` | `app/shared/rs_track.cpp:47` | destination state flags |
-| 2 | `state` | `app/shared/rs_track.cpp:400` | builder: parameter of RsTrackClass::Unknown_1D0 |
-| 2 | `bone_path` | `app/shared/rs_track.cpp:400` | builder: parameter of RsTrackClass::Unknown_1D0 |
-| 2 | `obj` | `app/shared/rs_track.cpp:400` | builder: parameter of RsTrackClass::Unknown_1D0 |
-| 2 | `state` | `app/shared/rs_track.cpp:446` | builder: parameter of RsTrackClass::Unknown_1D8 |
-| 2 | `message` | `app/shared/rs_track.cpp:446` | builder: parameter of RsTrackClass::Unknown_1D8 |
+| 2 | `for` | `app/shared/rs_track.cpp:50` | builder |
+| 2 | `state` | `app/shared/rs_track.cpp:239` | builder |
+| 2 | `state` | `app/shared/rs_track.cpp:251` | builder |
+| 2 | `state` | `app/shared/rs_track.cpp:262` | builder |
+| 2 | `state` | `app/shared/rs_track.cpp:301` | builder |
+| 2 | `state` | `app/shared/rs_track.cpp:313` | builder |
+| 2 | `state` | `app/shared/rs_track.cpp:324` | builder |
+| 2 | `state` | `app/shared/rs_track.cpp:333` | builder |
+| 2 | `state` | `app/shared/rs_track.cpp:400` | builder: parameter of RenderStateTrackerClass::Unknown_1D0 |
+| 2 | `bone_path` | `app/shared/rs_track.cpp:400` | builder: parameter of RenderStateTrackerClass::Unknown_1D0 |
+| 2 | `obj` | `app/shared/rs_track.cpp:400` | builder: parameter of RenderStateTrackerClass::Unknown_1D0 |
+| 2 | `state` | `app/shared/rs_track.cpp:446` | builder: parameter of RenderStateTrackerClass::Unknown_1D8 |
+| 2 | `message` | `app/shared/rs_track.cpp:446` | builder: parameter of RenderStateTrackerClass::Unknown_1D8 |
 | 2 | `current` | `app/shared/rs_track.cpp:480` | builder: current: the list's current state (a named local: the client's unwind funclet for PersistClass reads its temporary at [ebp-0x30], three slots past ours without the three) |
 | 2 | `current` | `app/shared/rs_track.cpp:486` | builder: current: the list's current state, a named local as the walk's |
 | 2 | `anim` | `app/shared/rs_track.cpp:489` | builder: anim: the combo deleted, a named local as the walk's current |
-| 2 | `state` | `app/shared/rs_track.cpp:1140` | builder: parameter of RsTrackClass::Unknown_1D4 |
-| 2 | `message` | `app/shared/rs_track.cpp:1140` | builder: parameter of RsTrackClass::Unknown_1D4 |
-| 2 | `sound` | `app/shared/rs_track.cpp:1140` | builder: parameter of RsTrackClass::Unknown_1D4 |
+| 2 | `state` | `app/shared/rs_track.cpp:1140` | builder: parameter of RenderStateTrackerClass::Unknown_1D4 |
+| 2 | `message` | `app/shared/rs_track.cpp:1140` | builder: parameter of RenderStateTrackerClass::Unknown_1D4 |
+| 2 | `sound` | `app/shared/rs_track.cpp:1140` | builder: parameter of RenderStateTrackerClass::Unknown_1D4 |
+| 2 | `owner` | `app/shared/rs_track.cpp:1309` | builder: parameter of Unknown462690Class |
 | 2 | `RenderStateListClass` | `app/shared/rs_track.h:26` | the member RenderStateList of rs_track.cpp's assert |
 | 2 | `scale` | `app/shared/rs_track.h:33` | builder: parameter of Unknown_04 |
 | 2 | `hsv` | `app/shared/rs_track.h:33` | builder: parameter of Unknown_04 |
-| 2 | `Head` | `app/shared/rs_track.h:76` | the list walk |
-| 2 | `Current` | `app/shared/rs_track.h:78` | Peek_Render_Object's state |
-| 2 | `Source` | `app/shared/rs_track.h:79` | what Clone passes on |
-| 2 | `scale` | `app/shared/rs_track.h:109` | builder: parameter of Unknown_40 |
-| 2 | `hsv` | `app/shared/rs_track.h:109` | builder: parameter of Unknown_40 |
-| 2 | `RenderObjName` | `app/shared/rs_track.h:112` | the asserts' text |
-| 2 | `RenderObj` | `app/shared/rs_track.h:113` | the asserts' text |
-| 2 | `NextRenderState` | `app/shared/rs_track.h:117` | the assert's text |
-| 2 | `owner` | `app/shared/rs_track.h:153` | builder: parameter of Unknown_28 |
-| 2 | `rinfo` | `app/shared/rs_track.h:153` | builder: parameter of Unknown_28 |
-| 2 | `owner` | `app/shared/rs_track.h:154` | builder: parameter of Unknown_2C |
-| 2 | `rinfo` | `app/shared/rs_track.h:154` | builder: parameter of Unknown_2C |
-| 2 | `RsTrackClass` | `app/shared/rs_track.h:204` | d24: class-from-file (D24) for app\shared\rs_track.cpp |
-| 2 | `RsTrackClass` | `app/shared/rs_track.h:208` | builder: the parameters are what 0x6F51D0 passes |
-| 2 | `list` | `app/shared/rs_track.h:208` | builder: parameter of RsTrackClass |
-| 2 | `scale` | `app/shared/rs_track.h:208` | builder: parameter of RsTrackClass |
-| 2 | `hsv` | `app/shared/rs_track.h:208` | builder: parameter of RsTrackClass |
-| 2 | `state` | `app/shared/rs_track.h:278` | builder: parameter of Unknown_1D0 |
-| 2 | `bone_path` | `app/shared/rs_track.h:278` | builder: parameter of Unknown_1D0 |
-| 2 | `robj` | `app/shared/rs_track.h:278` | builder: parameter of Unknown_1D0 |
-| 2 | `state` | `app/shared/rs_track.h:279` | builder: parameter of Unknown_1D4 |
-| 2 | `message` | `app/shared/rs_track.h:279` | builder: parameter of Unknown_1D4 |
-| 2 | `sound` | `app/shared/rs_track.h:279` | builder: parameter of Unknown_1D4 |
-| 2 | `state` | `app/shared/rs_track.h:280` | builder: parameter of Unknown_1D8 |
-| 2 | `message` | `app/shared/rs_track.h:280` | builder: parameter of Unknown_1D8 |
-| 2 | `def` | `app/shared/rs_track.h:296` | builder: parameter of Create_Projection_Source |
-| 2 | `manager` | `app/shared/rs_track.h:296` | builder: parameter of Create_Projection_Source |
-| 2 | `Remove_Culling_Object` | `app/shared/rs_track.h:301` | builder |
+| 2 | `buffer` | `app/shared/rs_track.h:38` | builder: parameter of Get_File |
+| 2 | `buffer` | `app/shared/rs_track.h:39` | builder: parameter of Get_Object |
+| 2 | `buffer` | `app/shared/rs_track.h:41` | builder: parameter of Get_Bone |
+| 2 | `id` | `app/shared/rs_track.h:49` | builder: parameter of Peek_Render_State |
+| 2 | `id` | `app/shared/rs_track.h:50` | builder: parameter of Get_Render_State |
+| 2 | `id` | `app/shared/rs_track.h:51` | builder: parameter of Get_Render_State |
+| 2 | `owner` | `app/shared/rs_track.h:53` | builder: parameter of Pre_Render |
+| 2 | `rinfo` | `app/shared/rs_track.h:53` | builder: parameter of Pre_Render |
+| 2 | `owner` | `app/shared/rs_track.h:54` | builder: parameter of Post_Render |
+| 2 | `rinfo` | `app/shared/rs_track.h:54` | builder: parameter of Post_Render |
+| 2 | `Head` | `app/shared/rs_track.h:78` | the list walk |
+| 2 | `Current` | `app/shared/rs_track.h:80` | Peek_Render_Object's state |
+| 2 | `Source` | `app/shared/rs_track.h:81` | builder: the list this one was copied from (the copy constructor takes it by const reference; the states are cloned from it on demand) |
+| 2 | `list` | `app/shared/rs_track.h:99` | builder: parameter of RenderStateRenderObjClass |
+| 2 | `list` | `app/shared/rs_track.h:103` | builder: parameter of Clone |
+| 2 | `owner` | `app/shared/rs_track.h:106` | builder: parameter of Set_Render_State |
+| 2 | `owner` | `app/shared/rs_track.h:107` | builder: parameter of Reset_Render_State |
+| 2 | `owner` | `app/shared/rs_track.h:110` | builder: parameter of Unknown_30 |
+| 2 | `seconds` | `app/shared/rs_track.h:110` | builder: parameter of Unknown_30 |
+| 2 | `scale` | `app/shared/rs_track.h:111` | builder: parameter of Unknown_40 |
+| 2 | `hsv` | `app/shared/rs_track.h:111` | builder: parameter of Unknown_40 |
+| 2 | `RenderObjName` | `app/shared/rs_track.h:114` | the asserts' text |
+| 2 | `RenderObj` | `app/shared/rs_track.h:115` | the asserts' text |
+| 2 | `NextRenderState` | `app/shared/rs_track.h:119` | the assert's text |
+| 2 | `list` | `app/shared/rs_track.h:127` | builder: parameter of RenderStateBoneClass |
+| 2 | `list` | `app/shared/rs_track.h:128` | builder: parameter of RenderStateBoneClass |
+| 2 | `list` | `app/shared/rs_track.h:131` | builder: parameter of Clone |
+| 2 | `owner` | `app/shared/rs_track.h:132` | builder: parameter of Set_Render_State |
+| 2 | `owner` | `app/shared/rs_track.h:133` | builder: parameter of Reset_Render_State |
+| 2 | `owner` | `app/shared/rs_track.h:134` | builder: parameter of Unknown_1C |
+| 2 | `list` | `app/shared/rs_track.h:149` | builder: parameter of RenderStateEffectPassClass |
+| 2 | `list` | `app/shared/rs_track.h:150` | builder: parameter of RenderStateEffectPassClass |
+| 2 | `list` | `app/shared/rs_track.h:152` | builder: parameter of Clone |
+| 2 | `owner` | `app/shared/rs_track.h:153` | builder: parameter of Set_Render_State |
+| 2 | `owner` | `app/shared/rs_track.h:154` | builder: parameter of Reset_Render_State |
+| 2 | `owner` | `app/shared/rs_track.h:155` | builder: parameter of Pre_Render |
+| 2 | `rinfo` | `app/shared/rs_track.h:155` | builder: parameter of Pre_Render |
+| 2 | `owner` | `app/shared/rs_track.h:156` | builder: parameter of Post_Render |
+| 2 | `rinfo` | `app/shared/rs_track.h:156` | builder: parameter of Post_Render |
+| 2 | `mapper` | `app/shared/rs_track.h:157` | builder: parameter of Set_Mapper |
+| 2 | `list` | `app/shared/rs_track.h:168` | builder: parameter of RenderStateScrollingEffectPassClass |
+| 2 | `two_sided` | `app/shared/rs_track.h:168` | builder: parameter of RenderStateScrollingEffectPassClass |
+| 2 | `hidden` | `app/shared/rs_track.h:168` | builder: parameter of RenderStateScrollingEffectPassClass |
+| 2 | `texture` | `app/shared/rs_track.h:168` | builder: parameter of RenderStateScrollingEffectPassClass |
+| 2 | `shader` | `app/shared/rs_track.h:168` | builder: parameter of RenderStateScrollingEffectPassClass |
+| 2 | `cycle_time` | `app/shared/rs_track.h:168` | builder: parameter of RenderStateScrollingEffectPassClass |
+| 2 | `start_v` | `app/shared/rs_track.h:168` | builder: parameter of RenderStateScrollingEffectPassClass |
+| 2 | `end_v` | `app/shared/rs_track.h:168` | builder: parameter of RenderStateScrollingEffectPassClass |
+| 2 | `owner` | `app/shared/rs_track.h:171` | builder: parameter of Reset_Render_State |
+| 2 | `owner` | `app/shared/rs_track.h:172` | builder: parameter of Unknown_30 |
+| 2 | `seconds` | `app/shared/rs_track.h:172` | builder: parameter of Unknown_30 |
+| 2 | `list` | `app/shared/rs_track.h:195` | builder: parameter of Clone |
+| 2 | `owner` | `app/shared/rs_track.h:196` | builder: parameter of Set_Render_State |
+| 2 | `list` | `app/shared/rs_track.h:209` | builder: parameter of RenderStateTrackerClass |
+| 2 | `list` | `app/shared/rs_track.h:210` | builder: parameter of RenderStateTrackerClass |
+| 2 | `scale` | `app/shared/rs_track.h:210` | builder: parameter of RenderStateTrackerClass |
+| 2 | `hsv` | `app/shared/rs_track.h:210` | builder: parameter of RenderStateTrackerClass |
+| 2 | `rinfo` | `app/shared/rs_track.h:218` | builder: parameter of Render |
+| 2 | `m` | `app/shared/rs_track.h:221` | builder: parameter of Set_Transform |
+| 2 | `v` | `app/shared/rs_track.h:222` | builder: parameter of Set_Position |
+| 2 | `scene` | `app/shared/rs_track.h:223` | builder: parameter of Notify_Added |
+| 2 | `scene` | `app/shared/rs_track.h:224` | builder: parameter of Notify_Removed |
+| 2 | `index` | `app/shared/rs_track.h:226` | builder: parameter of Get_Sub_Object |
+| 2 | `subobj` | `app/shared/rs_track.h:227` | builder: parameter of Add_Sub_Object |
+| 2 | `robj` | `app/shared/rs_track.h:228` | builder: parameter of Remove_Sub_Object |
+| 2 | `name` | `app/shared/rs_track.h:229` | builder: parameter of Get_Sub_Object_By_Name |
+| 2 | `boneindex` | `app/shared/rs_track.h:230` | builder: parameter of Get_Num_Sub_Objects_On_Bone |
+| 2 | `index` | `app/shared/rs_track.h:231` | builder: parameter of Get_Sub_Object_On_Bone |
+| 2 | `boneindex` | `app/shared/rs_track.h:231` | builder: parameter of Get_Sub_Object_On_Bone |
+| 2 | `subobj` | `app/shared/rs_track.h:232` | builder: parameter of Get_Sub_Object_Bone_Index |
+| 2 | `subobj` | `app/shared/rs_track.h:233` | builder: parameter of Add_Sub_Object_To_Bone |
+| 2 | `bone_index` | `app/shared/rs_track.h:233` | builder: parameter of Add_Sub_Object_To_Bone |
+| 2 | `bname` | `app/shared/rs_track.h:234` | builder: parameter of Remove_Sub_Objects_From_Bone |
+| 2 | `motion` | `app/shared/rs_track.h:236` | builder: parameter of Set_Animation |
+| 2 | `frame` | `app/shared/rs_track.h:236` | builder: parameter of Set_Animation |
+| 2 | `anim_mode` | `app/shared/rs_track.h:236` | builder: parameter of Set_Animation |
+| 2 | `bone_index` | `app/shared/rs_track.h:238` | builder: parameter of Get_Bone_Name |
+| 2 | `bonename` | `app/shared/rs_track.h:239` | builder: parameter of Get_Bone_Index |
+| 2 | `bonename` | `app/shared/rs_track.h:240` | builder: parameter of Get_Bone_Transform |
+| 2 | `boneindex` | `app/shared/rs_track.h:241` | builder: parameter of Get_Bone_Transform |
+| 2 | `bindex` | `app/shared/rs_track.h:242` | builder: parameter of Capture_Bone |
+| 2 | `bindex` | `app/shared/rs_track.h:243` | builder: parameter of Release_Bone |
+| 2 | `bindex` | `app/shared/rs_track.h:244` | builder: parameter of Is_Bone_Captured |
+| 2 | `bindex` | `app/shared/rs_track.h:245` | builder: parameter of Control_Bone |
+| 2 | `objtm` | `app/shared/rs_track.h:245` | builder: parameter of Control_Bone |
+| 2 | `world_space_translation` | `app/shared/rs_track.h:245` | builder: parameter of Control_Bone |
+| 2 | `raytest` | `app/shared/rs_track.h:246` | builder: parameter of Cast_Ray |
+| 2 | `boxtest` | `app/shared/rs_track.h:247` | builder: parameter of Cast_AABox |
+| 2 | `boxtest` | `app/shared/rs_track.h:248` | builder: parameter of Cast_OBBox |
+| 2 | `boxtest` | `app/shared/rs_track.h:249` | builder: parameter of Intersect_AABox |
+| 2 | `boxtest` | `app/shared/rs_track.h:250` | builder: parameter of Intersect_OBBox |
+| 2 | `Intersection` | `app/shared/rs_track.h:251` | builder: parameter of Intersect |
+| 2 | `Final_Result` | `app/shared/rs_track.h:251` | builder: parameter of Intersect |
+| 2 | `Intersection` | `app/shared/rs_track.h:252` | builder: parameter of Intersect_Sphere |
+| 2 | `Final_Result` | `app/shared/rs_track.h:252` | builder: parameter of Intersect_Sphere |
+| 2 | `Intersection` | `app/shared/rs_track.h:253` | builder: parameter of Intersect_Sphere_Quick |
+| 2 | `Final_Result` | `app/shared/rs_track.h:253` | builder: parameter of Intersect_Sphere_Quick |
+| 2 | `sphere` | `app/shared/rs_track.h:255` | builder: parameter of Get_Obj_Space_Bounding_Sphere |
+| 2 | `box` | `app/shared/rs_track.h:256` | builder: parameter of Get_Obj_Space_Bounding_Box |
+| 2 | `camera` | `app/shared/rs_track.h:258` | builder: parameter of Prepare_LOD |
+| 2 | `lod` | `app/shared/rs_track.h:265` | builder: parameter of Set_LOD_Level |
+| 2 | `bias` | `app/shared/rs_track.h:268` | builder: parameter of Set_LOD_Bias |
+| 2 | `screen_area` | `app/shared/rs_track.h:269` | builder: parameter of Calculate_Cost_Value_Arrays |
+| 2 | `values` | `app/shared/rs_track.h:269` | builder: parameter of Calculate_Cost_Value_Arrays |
+| 2 | `costs` | `app/shared/rs_track.h:269` | builder: parameter of Calculate_Cost_Value_Arrays |
+| 2 | `generator` | `app/shared/rs_track.h:270` | builder: parameter of Create_Decal |
+| 2 | `decal_id` | `app/shared/rs_track.h:271` | builder: parameter of Delete_Decal |
+| 2 | `value` | `app/shared/rs_track.h:272` | builder: parameter of Set_User_Data |
+| 2 | `recursive` | `app/shared/rs_track.h:272` | builder: parameter of Set_User_Data |
+| 2 | `scale` | `app/shared/rs_track.h:273` | builder: parameter of Scale |
+| 2 | `scalex` | `app/shared/rs_track.h:274` | builder: parameter of Scale |
+| 2 | `scaley` | `app/shared/rs_track.h:274` | builder: parameter of Scale |
+| 2 | `scalez` | `app/shared/rs_track.h:274` | builder: parameter of Scale |
+| 2 | `state` | `app/shared/rs_track.h:280` | builder: parameter of Unknown_1D0 |
+| 2 | `bone_path` | `app/shared/rs_track.h:280` | builder: parameter of Unknown_1D0 |
+| 2 | `robj` | `app/shared/rs_track.h:280` | builder: parameter of Unknown_1D0 |
+| 2 | `state` | `app/shared/rs_track.h:281` | builder: parameter of Unknown_1D4 |
+| 2 | `message` | `app/shared/rs_track.h:281` | builder: parameter of Unknown_1D4 |
+| 2 | `sound` | `app/shared/rs_track.h:281` | builder: parameter of Unknown_1D4 |
+| 2 | `state` | `app/shared/rs_track.h:282` | builder: parameter of Unknown_1D8 |
+| 2 | `message` | `app/shared/rs_track.h:282` | builder: parameter of Unknown_1D8 |
+| 2 | `state` | `app/shared/rs_track.h:286` | builder: parameter of Activate_Render_State |
+| 2 | `depth` | `app/shared/rs_track.h:286` | builder: parameter of Activate_Render_State |
+| 2 | `render_state_id` | `app/shared/rs_track.h:287` | builder: parameter of Activate_Render_State |
+| 2 | `render_state_id` | `app/shared/rs_track.h:288` | builder: parameter of Unknown_4605A0 |
+| 2 | `render_state_id` | `app/shared/rs_track.h:289` | builder: parameter of Unknown_4605E0 |
+| 2 | `state` | `app/shared/rs_track.h:290` | builder: parameter of Deactivate_Render_State |
+| 2 | `depth` | `app/shared/rs_track.h:290` | builder: parameter of Deactivate_Render_State |
+| 2 | `render_state_id` | `app/shared/rs_track.h:291` | builder: parameter of Deactivate_Render_State |
+| 2 | `render_state_id` | `app/shared/rs_track.h:292` | builder: parameter of Is_Render_State_Activated |
+| 2 | `render_state_id` | `app/shared/rs_track.h:293` | builder: parameter of Activate_Next_Render_State |
+| 2 | `render_state_id` | `app/shared/rs_track.h:294` | builder: parameter of Unknown_460880 |
+| 2 | `link_id` | `app/shared/rs_track.h:294` | builder: parameter of Unknown_460880 |
+| 2 | `obj` | `app/shared/rs_track.h:296` | builder: parameter of Remove_Sub_Object |
+| 2 | `bone_path` | `app/shared/rs_track.h:296` | builder: parameter of Remove_Sub_Object |
+| 2 | `def` | `app/shared/rs_track.h:298` | builder: parameter of Create_Projection_Source |
+| 2 | `manager` | `app/shared/rs_track.h:298` | builder: parameter of Create_Projection_Source |
+| 2 | `Remove_Culling_Object` | `app/shared/rs_track.h:303` | builder |
 | 2 | `Line` | `app/shared/segline_create.h:24` | builder: the FAIL_IF '!Line' |
 | 2 | `Random` | `app/shared/selector.cpp:9` | the generator every selector rolls (0xBE3538, its initialiser 0x49FA80) |
 | 2 | `selector.h` | `app/shared/selector.h:4` | builder: provisional header name for selector.cpp |
@@ -25529,6 +25666,12 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `Get_Identifier` | `app/shared/unique_design_id_lookup.h:34` | describes what it does |
 | 2 | `dist` | `app/shared/unknown_445740.cpp:253` | builder: what it holds |
 | 2 | `result` | `app/shared/unknown_445740.cpp:362` | builder: what it holds |
+| 2 | `list` | `app/shared/unknown_45a090.h:16` | builder: parameter of RenderStateLinkClass |
+| 2 | `list` | `app/shared/unknown_45a090.h:17` | builder: parameter of RenderStateLinkClass |
+| 2 | `list` | `app/shared/unknown_45a090.h:19` | builder: parameter of Clone |
+| 2 | `owner` | `app/shared/unknown_45a090.h:20` | builder: parameter of Set_Link |
+| 2 | `link_id` | `app/shared/unknown_45a090.h:20` | builder: parameter of Set_Link |
+| 2 | `owner` | `app/shared/unknown_45a090.h:21` | builder: parameter of Set_Render_State |
 | 2 | `name` | `app/shared/unknown_45e3f0.cpp:25` | the base's / Get_Name's |
 | 2 | `proto` | `app/shared/unknown_45e3f0.cpp:25` | the base's / Get_Name's |
 | 2 | `Name` | `app/shared/unknown_45e3f0.cpp:30` | Get_Name's |
@@ -31706,15 +31849,14 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 3 | `RenderStateClass` | `app/shared/rs.h:33` | agree qwen+sonnet: the members they set |
 | 3 | `list` | `app/shared/rs.h:33` | agree: parameter of RenderStateClass |
 | 3 | `list` | `app/shared/rs.h:34` | agree qwen+sonnet: neutral |
-| 3 | `list` | `app/shared/rs.h:36` | agree qwen+sonnet: neutral |
-| 3 | `owner` | `app/shared/rs.h:37` | agree qwen+sonnet: neutral; what 0x460880 passes |
-| 3 | `owner` | `app/shared/rs.h:40` | agree qwen+sonnet: neutral |
-| 3 | `owner` | `app/shared/rs.h:41` | agree qwen+sonnet: neutral |
-| 3 | `owner` | `app/shared/rs.h:42` | agree qwen+sonnet: neutral |
-| 3 | `owner` | `app/shared/rs.h:47` | agree qwen+sonnet: Unknown_45A870's |
-| 3 | `seconds` | `app/shared/rs.h:47` | agree qwen+sonnet: Unknown_45A870's |
+| 3 | `owner` | `app/shared/rs.h:37` | agree qwen+sonnet: parameter of Set_Link |
+| 3 | `owner` | `app/shared/rs.h:40` | agree qwen+sonnet: parameter of Set_Render_State |
+| 3 | `owner` | `app/shared/rs.h:41` | agree qwen+sonnet: parameter of Reset_Render_State |
+| 3 | `owner` | `app/shared/rs.h:42` | agree qwen+sonnet: parameter of Unknown_1C |
+| 3 | `owner` | `app/shared/rs.h:47` | agree qwen+sonnet: parameter of Unknown_30 |
+| 3 | `seconds` | `app/shared/rs.h:47` | agree qwen+sonnet: parameter of Unknown_30 |
 | 3 | `seconds` | `app/shared/rs.h:48` | agree qwen+sonnet: neutral |
-| 3 | `owner` | `app/shared/rs.h:49` | agree qwen+sonnet: neutral |
+| 3 | `owner` | `app/shared/rs.h:49` | agree qwen+sonnet: parameter of Unknown_38 |
 | 3 | `seconds` | `app/shared/rs.h:52` | agree qwen+sonnet: neutral |
 | 3 | `seconds` | `app/shared/rs.h:53` | agree qwen+sonnet: neutral |
 | 3 | `text` | `app/shared/rs.h:56` | agree: parameter of Set_Source_Filename |
@@ -31723,8 +31865,8 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 3 | `flag` | `app/shared/rs.h:62` | agree qwen+sonnet: the asserts' text |
 | 3 | `flag` | `app/shared/rs.h:63` | agree qwen+sonnet: the asserts' text |
 | 3 | `flag` | `app/shared/rs.h:64` | agree qwen+sonnet: the asserts' text |
-| 3 | `owner` | `app/shared/rs.h:65` | agree qwen+sonnet: neutral; 0x45ECD0 passes the time left over |
-| 3 | `seconds` | `app/shared/rs.h:65` | agree qwen+sonnet: neutral; 0x45ECD0 passes the time left over |
+| 3 | `owner` | `app/shared/rs.h:65` | agree qwen+sonnet: parameter of Unknown_4584B0 |
+| 3 | `seconds` | `app/shared/rs.h:65` | agree qwen+sonnet: parameter of Unknown_4584B0 |
 | 3 | `text` | `app/shared/rs.h:66` | agree qwen+sonnet: neutral |
 | 3 | `Is_Loading` | `app/shared/rs.h:70` | agree qwen+sonnet; was Unknown_Flag12: neutral (D10) |
 | 3 | `flag` | `app/shared/rs.h:73` | agree: parameter of Test_Flag |
@@ -31732,7 +31874,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 3 | `LinkID` | `app/shared/rs.h:80` | agree qwen+sonnet: -1 ends the chain (INIT_RENDER_STATE's LinkID) |
 | 3 | `UserData` | `app/shared/rs.h:82` | agree qwen+sonnet; was Unknown24: neutral (D10) |
 | 3 | `Flags` | `app/shared/rs.h:83` | agree qwen+sonnet: bit tests |
-| 3 | `hAnimName` | `app/shared/rs_hanim.h:20` | agree qwen+sonnet: the assert's text / rs_list.cpp's keys |
 | 3 | `Get_HAnim_Name` | `app/shared/rs_hanim.h:32` | agree qwen+sonnet: after HAnimName |
 | 3 | `Get_HAnim_Suffix` | `app/shared/rs_hanim.h:33` | agree qwen+sonnet: after HAnimSuffix |
 | 3 | `Combo` | `app/shared/rs_hanim.h:36` | agree qwen+sonnet: neutral |
@@ -31751,48 +31892,40 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 3 | `Sound` | `app/shared/rs_sound.h:32` | agree qwen+sonnet: Play_3D_Sound's |
 | 3 | `Owner` | `app/shared/rs_track.cpp:1310` | agree qwen+sonnet: neutral (D10) |
 | 3 | `Flags` | `app/shared/rs_track.cpp:1311` | agree qwen+sonnet; was Unknown2C: neutral (D10) |
-| 3 | `buffer` | `app/shared/rs_track.h:36` | agree qwen+sonnet: neutral |
-| 3 | `filename` | `app/shared/rs_track.h:37` | agree qwen+sonnet: neutral |
-| 3 | `buffer` | `app/shared/rs_track.h:38` | agree qwen+sonnet |
-| 3 | `buffer` | `app/shared/rs_track.h:40` | agree qwen+sonnet |
-| 3 | `Get_Init_String` | `app/shared/rs_track.h:46` | agree qwen+sonnet; was Unknown_45A6F0 |
-| 3 | `Get_Render_State` | `app/shared/rs_track.h:49` | agree qwen+sonnet; was Unknown_45A7E0: neutral |
-| 3 | `Create_Effect_Pass_State` | `app/shared/rs_track.h:66` | agree qwen+sonnet; was Unknown_45B550: the key |
-| 3 | `filename` | `app/shared/rs_track.h:66` | agree: parameter of Create_Effect_Pass_State |
-| 3 | `ActiveStates` | `app/shared/rs_track.h:77` | agree qwen+sonnet; was Unknown08: neutral (D10) |
-| 3 | `Flags` | `app/shared/rs_track.h:80` | agree qwen+sonnet; was Unknown2C: neutral (D10) |
-| 3 | `TheRenderStateFactory` | `app/shared/rs_track.h:89` | agree qwen+sonnet; was Unknown_BDC0A0 |
-| 3 | `Duration` | `app/shared/rs_track.h:114` | agree qwen+sonnet; was Unknown34: neutral (D10) |
-| 3 | `ActiveTime` | `app/shared/rs_track.h:115` | agree qwen+sonnet; was Unknown38: neutral (D10) |
-| 3 | `BonePath` | `app/shared/rs_track.h:135` | agree qwen+sonnet; was Unknown44: neutral (D10) |
-| 3 | `RenderStateEffectPassClass` | `app/shared/rs_track.h:144` | agree qwen+sonnet; was Unknown458C10Class: neutral (D10); rs.ini TYPE 'effect_pass' (rs_eff_p.cpp, 0x34 bytes; the client's debug text names it RenderStateEffectPassClass) |
-| 3 | `mapper` | `app/shared/rs_track.h:155` | agree qwen+sonnet: what rs_list.cpp hands it |
-| 3 | `RenderStateScrollingEffectPassClass` | `app/shared/rs_track.h:163` | agree qwen+sonnet; was Unknown4591A0Class: neutral (D10); rs_eff_p.cpp |
-| 3 | `Get_Next_Render_State` | `app/shared/rs_track.h:175` | agree qwen+sonnet; was Unknown_459630 |
-| 3 | `EffectPassTypeNames` | `app/shared/rs_track.h:184` | agree qwen+sonnet; was Unknown_B70E40: neutral (D10) |
-| 3 | `RenderStateMessageClass` | `app/shared/rs_track.h:187` | agree qwen+sonnet; was Unknown45D840Class: neutral (D10); rs.ini TYPE 'message' |
-| 3 | `Message` | `app/shared/rs_track.h:197` | agree qwen+sonnet: rs.ini's MESSAGE |
-| 3 | `Update_Animation` | `app/shared/rs_track.h:276` | agree qwen+sonnet; was Unknown_1C8: neutral (D10) |
-| 3 | `Set_Current_State` | `app/shared/rs_track.h:277` | agree qwen+sonnet; was Unknown_1CC: neutral |
-| 3 | `Set_Render_Object` | `app/shared/rs_track.h:282` | agree qwen+sonnet; was Unknown_460260: neutral |
-| 3 | `Clone_Render_Object` | `app/shared/rs_track.h:283` | agree qwen+sonnet; was Unknown_460410: neutral (D10) |
-| 3 | `Activate_State_Chain` | `app/shared/rs_track.h:284` | agree qwen+sonnet; was Unknown_460440: neutral |
-| 3 | `Activate_Render_State` | `app/shared/rs_track.h:285` | agree qwen+sonnet; was Unknown_4604D0 |
-| 3 | `Deactivate_Render_State` | `app/shared/rs_track.h:289` | agree qwen+sonnet; was Unknown_460780 |
-| 3 | `Activate_Next_Render_State` | `app/shared/rs_track.h:291` | agree qwen+sonnet; was Unknown_460850 |
-| 3 | `Add_Anim_Combo_Data` | `app/shared/rs_track.h:295` | agree qwen+sonnet; was Unknown_462180: neutral |
-| 3 | `data` | `app/shared/rs_track.h:295` | agree: parameter of Add_Anim_Combo_Data |
-| 3 | `Create_Projection_Source` | `app/shared/rs_track.h:296` | agree qwen+sonnet; was Unknown_462470: the caster's |
-| 3 | `Remove_Projection_Source` | `app/shared/rs_track.h:298` | agree qwen+sonnet; was Unknown_462610: neutral (D10) |
-| 3 | `Remove_Projection_Target` | `app/shared/rs_track.h:299` | agree qwen+sonnet; was Unknown_462650: neutral (D10) |
-| 3 | `Create_Culling_Object` | `app/shared/rs_track.h:300` | agree qwen+sonnet; was Unknown_462690: neutral (D10) |
-| 3 | `Flags` | `app/shared/rs_track.h:308` | agree qwen+sonnet; was Unknown8C: neutral (D10) |
-| 3 | `StateChanged` | `app/shared/rs_track.h:310` | agree qwen+sonnet; was UnknownC0: neutral (D10) |
-| 3 | `AnimCombo` | `app/shared/rs_track.h:311` | agree qwen+sonnet; was UnknownC4: neutral (D10) |
-| 3 | `ProjectionTarget` | `app/shared/rs_track.h:313` | agree qwen+sonnet; was UnknownCC: neutral (D10) |
-| 3 | `TransformDirty` | `app/shared/rs_track.h:315` | agree qwen+sonnet; was UnknownD4: neutral (D10) |
-| 3 | `ObjSpaceBoundingSphere` | `app/shared/rs_track.h:316` | agree qwen+sonnet; was UnknownD8: neutral (D10) |
-| 3 | `ObjSpaceBoundingBox` | `app/shared/rs_track.h:317` | agree qwen+sonnet; was UnknownE8: neutral (D10) |
+| 3 | `filename` | `app/shared/rs_track.h:35` | agree qwen+sonnet: neutral |
+| 3 | `Get_Init_String` | `app/shared/rs_track.h:47` | agree qwen+sonnet; was Unknown_45A6F0 |
+| 3 | `Create_Effect_Pass_State` | `app/shared/rs_track.h:68` | agree qwen+sonnet; was Unknown_45B550: the key |
+| 3 | `filename` | `app/shared/rs_track.h:68` | agree: parameter of Create_Effect_Pass_State |
+| 3 | `ActiveStates` | `app/shared/rs_track.h:79` | agree qwen+sonnet; was Unknown08: neutral (D10) |
+| 3 | `Flags` | `app/shared/rs_track.h:82` | agree qwen+sonnet; was Unknown2C: neutral (D10) |
+| 3 | `TheRenderStateFactory` | `app/shared/rs_track.h:91` | agree qwen+sonnet; was Unknown_BDC0A0 |
+| 3 | `Duration` | `app/shared/rs_track.h:116` | agree qwen+sonnet; was Unknown34: neutral (D10) |
+| 3 | `ActiveTime` | `app/shared/rs_track.h:117` | agree qwen+sonnet; was Unknown38: neutral (D10) |
+| 3 | `BonePath` | `app/shared/rs_track.h:137` | agree qwen+sonnet; was Unknown44: neutral (D10) |
+| 3 | `RenderStateEffectPassClass` | `app/shared/rs_track.h:146` | agree qwen+sonnet; was Unknown458C10Class: neutral (D10); rs.ini TYPE 'effect_pass' (rs_eff_p.cpp, 0x34 bytes; the client's debug text names it RenderStateEffectPassClass) |
+| 3 | `RenderStateScrollingEffectPassClass` | `app/shared/rs_track.h:165` | agree qwen+sonnet; was Unknown4591A0Class: neutral (D10); rs_eff_p.cpp |
+| 3 | `Get_Next_Render_State` | `app/shared/rs_track.h:177` | agree qwen+sonnet; was Unknown_459630 |
+| 3 | `EffectPassTypeNames` | `app/shared/rs_track.h:186` | agree qwen+sonnet; was Unknown_B70E40: neutral (D10) |
+| 3 | `RenderStateMessageClass` | `app/shared/rs_track.h:189` | agree qwen+sonnet; was Unknown45D840Class: neutral (D10); rs.ini TYPE 'message' |
+| 3 | `Message` | `app/shared/rs_track.h:199` | agree qwen+sonnet: rs.ini's MESSAGE |
+| 3 | `Update_Animation` | `app/shared/rs_track.h:278` | agree qwen+sonnet; was Unknown_1C8: neutral (D10) |
+| 3 | `Set_Current_State` | `app/shared/rs_track.h:279` | agree qwen+sonnet; was Unknown_1CC: neutral |
+| 3 | `Set_Render_Object` | `app/shared/rs_track.h:284` | agree qwen+sonnet; was Unknown_460260: neutral |
+| 3 | `Clone_Render_Object` | `app/shared/rs_track.h:285` | agree qwen+sonnet; was Unknown_460410: neutral (D10) |
+| 3 | `Activate_Next_Render_State` | `app/shared/rs_track.h:293` | agree qwen+sonnet; was Unknown_460850 |
+| 3 | `Add_Anim_Combo_Data` | `app/shared/rs_track.h:297` | agree qwen+sonnet; was Unknown_462180: neutral |
+| 3 | `data` | `app/shared/rs_track.h:297` | agree: parameter of Add_Anim_Combo_Data |
+| 3 | `Create_Projection_Source` | `app/shared/rs_track.h:298` | agree qwen+sonnet; was Unknown_462470: the caster's |
+| 3 | `Remove_Projection_Source` | `app/shared/rs_track.h:300` | agree qwen+sonnet; was Unknown_462610: neutral (D10) |
+| 3 | `Remove_Projection_Target` | `app/shared/rs_track.h:301` | agree qwen+sonnet; was Unknown_462650: neutral (D10) |
+| 3 | `Create_Culling_Object` | `app/shared/rs_track.h:302` | agree qwen+sonnet; was Unknown_462690: neutral (D10) |
+| 3 | `Flags` | `app/shared/rs_track.h:310` | agree qwen+sonnet; was Unknown8C: neutral (D10) |
+| 3 | `StateChanged` | `app/shared/rs_track.h:312` | agree qwen+sonnet; was UnknownC0: neutral (D10) |
+| 3 | `AnimCombo` | `app/shared/rs_track.h:313` | agree qwen+sonnet; was UnknownC4: neutral (D10) |
+| 3 | `ProjectionTarget` | `app/shared/rs_track.h:315` | agree qwen+sonnet; was UnknownCC: neutral (D10) |
+| 3 | `TransformDirty` | `app/shared/rs_track.h:317` | agree qwen+sonnet; was UnknownD4: neutral (D10) |
+| 3 | `ObjSpaceBoundingSphere` | `app/shared/rs_track.h:318` | agree qwen+sonnet; was UnknownD8: neutral (D10) |
+| 3 | `ObjSpaceBoundingBox` | `app/shared/rs_track.h:319` | agree qwen+sonnet; was UnknownE8: neutral (D10) |
 | 3 | `Set` | `app/shared/safe_ptr.h:21` | agree qwen+sonnet: 0x4F5ED0 unlinks the old target, links the new one |
 | 3 | `m_next` | `app/shared/safe_ptr.h:25` | agree qwen+sonnet: beside the client's m_prev |
 | 3 | `SafePtrTargetClass` | `app/shared/safe_ptr.h:34` | agree qwen+sonnet: vtable 0xAEC890, the head of the pointers' list at +4 |
@@ -32021,16 +32154,16 @@ The thunk order: retail's decorated name hashes into its slot of LINK's thunk ta
 
 | Evidence | Names |
 |---|---|
-| assert | 38 |
-| kind not stated (old form) | 647 |
+| assert | 40 |
+| kind not stated (old form) | 646 |
 | rtti | 2 |
 | string | 284 |
 | thunk | 34 |
 | thunk A | 361 |
 | thunk B | 4 |
 | thunk C | 29 |
-| thunk confirmed | 339 |
-| thunk probable | 244 |
+| thunk confirmed | 450 |
+| thunk probable | 270 |
 | thunk probable (ClientClass 0x728300 hits too) | 1 |
 | thunk probable (slot 0x40EE67, bucket 8133, 5 candidates tried) | 1 |
 
@@ -32122,6 +32255,8 @@ The thunk order: retail's decorated name hashes into its slot of LINK's thunk ta
 | probable | `Activate` | `app/client/ui_starbase_light.cpp:175` |
 | probable | `Activate` | `app/client/ui_starmap.h:38` |
 | probable | `Activate` | `app/client/ui_verb.h:45` |
+| probable | `Activate_Render_State` | `app/shared/rs_track.h:286` |
+| probable | `Activate_Render_State` | `app/shared/rs_track.h:287` |
 | probable | `Add_Accessor` | `app/shared/kv_encoder_base.h:76` |
 | probable | `Add_Gadget` | `app/client/ui_mesh.h:57` |
 | probable | `Add_PIP_Scene` | `app/client/sclient.h:275` |
@@ -32147,6 +32282,8 @@ The thunk order: retail's decorated name hashes into its slot of LINK's thunk ta
 | probable | `Create_Shortcut_Gadget` | `app/client/ui_scut_gadgets.h:45` |
 | probable | `Create_Shortcut_Gadget` | `app/client/ui_slot_scut.h:29` |
 | probable | `Create_Windows` | `app/client/ui_chat_window.h:56` |
+| probable | `Deactivate_Render_State` | `app/shared/rs_track.h:290` |
+| probable | `Deactivate_Render_State` | `app/shared/rs_track.h:291` |
 | probable | `DeltaItem::On_Change` | `app/shared/auxdata/delta.cpp:69` |
 | probable | `DeltaItem::On_Invalidate` | `app/shared/auxdata/delta.cpp:96` |
 | probable | `DeltaItem::On_Validate` | `app/shared/auxdata/delta.cpp:87` |
@@ -32171,6 +32308,7 @@ The thunk order: retail's decorated name hashes into its slot of LINK's thunk ta
 | probable | `Get_Bone_Transform` | `app/client/ui_mesh.h:47` |
 | probable | `Get_Build_Date` | `app/main/unknown_445560.h:16` |
 | probable | `Get_Description` | `app/client/personality.h:43` |
+| probable | `Get_Duration` | `app/shared/rs_track.h:45` |
 | probable | `Get_Elasticity` | `app/shared/dynamic_obj.h:69` |
 | probable | `Get_Encoded_Size` | `app/client/avatar_file.h:34` |
 | probable | `Get_Encoded_Size` | `app/common/recustomization_cost.h:46` |
@@ -32182,7 +32320,7 @@ The thunk order: retail's decorated name hashes into its slot of LINK's thunk ta
 | probable | `Get_Encoded_Size` | `app/shared/shipcust_desc.h:88` |
 | probable | `Get_Encoded_Size` | `app/shared/unknown_login_data.h:43` |
 | probable | `Get_Encoded_Size` | `app/shared/unknown_login_data.h:72` |
-| probable | `Get_Flags` | `app/shared/rs_track.h:45` |
+| probable | `Get_Flags` | `app/shared/rs_track.h:46` |
 | probable | `Get_Focus_Task` | `app/kernel/kernel.h:106` |
 | probable | `Get_Guild_Name` | `app/client/client.h:148` |
 | probable | `Get_Guild_Name` | `app/client/co.h:183` |
@@ -32190,15 +32328,20 @@ The thunk order: retail's decorated name hashes into its slot of LINK's thunk ta
 | probable | `Get_Guild_Rank` | `app/client/co.h:184` |
 | probable | `Get_Guild_Rank_Name` | `app/client/client.h:150` |
 | probable | `Get_Guild_Rank_Name` | `app/client/co.h:242` |
-| probable | `Get_ID` | `app/shared/rs_track.h:35` |
-| probable | `Get_Link` | `app/shared/rs_track.h:42` |
+| probable | `Get_ID` | `app/shared/rs_track.h:37` |
+| probable | `Get_Link` | `app/shared/rs_track.h:43` |
 | probable | `Get_Main_Sort_Level` | `app/client/ui_group.h:109` |
+| probable | `Get_Mapper` | `app/shared/rs_track.h:158` |
 | probable | `Get_Member_Slot` | `app/client/ui_group.h:107` |
+| probable | `Get_Message` | `app/shared/rs_track.h:44` |
 | probable | `Get_Milliseconds` | `app/shared/auxdata/unknown_root_time.h:9` |
-| probable | `Get_Next` | `app/shared/rs_track.h:41` |
+| probable | `Get_Next` | `app/shared/rs_track.h:42` |
 | probable | `Get_Orbital_Clip_Planes` | `app/client/sclient.h:559` |
 | probable | `Get_Orbital_Clip_Planes` | `app/client/sclient.h:773` |
+| probable | `Get_Render_State` | `app/shared/rs_track.h:50` |
+| probable | `Get_Render_State` | `app/shared/rs_track.h:51` |
 | probable | `Get_Ship` | `app/client/client.h:124` |
+| probable | `Get_Sub_Object` | `app/shared/rs_track.h:226` |
 | probable | `Get_Target` | `app/shared/gclass.h:82` |
 | probable | `Get_Target_Object` | `app/client/sclient.h:546` |
 | probable | `Get_Type` | `app/client/co_subtypes.h:35` |
@@ -32211,6 +32354,7 @@ The thunk order: retail's decorated name hashes into its slot of LINK's thunk ta
 | probable | `Has_Rot_Z` | `app/packets/pkupdate.h:129` |
 | probable | `IAEXXZ` | `app/client/ui_scut_gadgets.h:55` |
 | probable | `IAEXXZ` | `app/kernel/kernel.h:110` |
+| probable | `Intersect_Sphere_Quick` | `app/shared/rs_track.h:253` |
 | probable | `Is_Double_Clicked` | `app/client/gadget.h:109` |
 | probable | `Is_Error` | `app/shared/expr/expr_lexer_impl.h:32` |
 | probable | `Is_Error` | `app/shared/expr/expr_math_lexer.h:42` |
@@ -32224,6 +32368,7 @@ The thunk order: retail's decorated name hashes into its slot of LINK's thunk ta
 | probable | `Is_In_Group` | `app/client/sclient.h:934` |
 | probable | `Is_In_PVP` | `app/client/co.h:205` |
 | probable | `Is_PVP_Attackable` | `app/client/sclient.h:936` |
+| probable | `Is_Render_State_Activated` | `app/shared/rs_track.h:292` |
 | probable | `Is_Ship` | `app/client/co.h:211` |
 | probable | `Is_Targetable` | `app/client/co.h:210` |
 | probable | `Load_Default_Palette` | `app/client/deffont.h:29` |
@@ -32243,6 +32388,7 @@ The thunk order: retail's decorated name hashes into its slot of LINK's thunk ta
 | probable | `Peek_Packet` | `app/common/connect.h:112` |
 | probable | `Peek_Packet` | `app/common/connect.h:174` |
 | probable | `Peek_Render_Object` | `app/shared/unknown_45a090.h:22` |
+| probable | `Peek_Render_State` | `app/shared/rs_track.h:49` |
 | probable | `Play_Body_Animation` | `app/client/avatar.h:152` |
 | probable | `Play_Footstep_Sound` | `app/client/avatar.h:93` |
 | probable | `Play_Music` | `app/client/charview.h:129` |
@@ -32273,7 +32419,17 @@ The thunk order: retail's decorated name hashes into its slot of LINK's thunk ta
 | probable | `Remove_PIP_Scene` | `app/client/sclient.h:276` |
 | probable | `Remove_Player` | `app/client/ui_playeropt.h:45` |
 | probable | `Remove_Sub_Object` | `app/client/slot_data_render.h:67` |
+| probable | `Remove_Sub_Object` | `app/shared/rs_track.h:296` |
 | probable | `Render` | `app/client/sclient.h:891` |
+| probable | `RenderStateBoneClass` | `app/shared/rs_track.h:127` |
+| probable | `RenderStateBoneClass` | `app/shared/rs_track.h:128` |
+| probable | `RenderStateEffectPassClass` | `app/shared/rs_track.h:149` |
+| probable | `RenderStateEffectPassClass` | `app/shared/rs_track.h:150` |
+| probable | `RenderStateHAnimClass` | `app/shared/rs_hanim.h:20` |
+| probable | `RenderStateLinkClass` | `app/shared/unknown_45a090.h:16` |
+| probable | `RenderStateLinkClass` | `app/shared/unknown_45a090.h:17` |
+| probable | `RenderStateListClass` | `app/shared/rs_track.h:30` |
+| probable | `RenderStateRenderObjClass` | `app/shared/rs_track.h:99` |
 | probable | `Render_Main_Scene` | `app/client/sclient.h:564` |
 | probable | `Render_Stars` | `app/client/sclient.h:563` |
 | probable | `Restore_Shortcuts` | `app/client/ui_scut_gadgets.h:51` |
@@ -32299,6 +32455,9 @@ The thunk order: retail's decorated name hashes into its slot of LINK's thunk ta
 | probable | `Set_Last_Name` | `app/client/avatar.h:79` |
 | probable | `Set_Last_Name` | `app/shared/avatar_desc.h:52` |
 | probable | `Set_Level` | `app/client/inv_render.h:42` |
+| probable | `Set_Link` | `app/shared/rs.h:37` |
+| probable | `Set_Link` | `app/shared/unknown_45a090.h:20` |
+| probable | `Set_Mapper` | `app/shared/rs_track.h:157` |
 | probable | `Set_Mask` | `app/client/slot_data_render.h:58` |
 | probable | `Set_Opacity` | `app/client/gd_robj.h:58` |
 | probable | `Set_Proxied_Object` | `app/shared/ro_proxy.h:72` |
