@@ -49,7 +49,7 @@ public:
 	virtual bool Process_Packet(void *client);	// +0x08 0x868640 (clientstub.cpp)
 	virtual int Get_Data_Size();	// +0x0C 0x887EA0
 	virtual int Get_Type() { return(104); }	// +0x28 0x887D40  // NAME 2: as GadgetPacketClass's
-	virtual const char *Get_Name() { return("Request Gadget Control"); }	// +0x2C 0x887D60  // NAME 2: as GadgetPacketClass's
+	protected: virtual const char *Get_Name() { return("Request Gadget Control"); }	// +0x2C 0x887D60  // NAME 5 thunk confirmed: protected lands (MAE bucket 5881), the public form does not; 2 of 9 Get_Name packet slots land protected, 0.03 expected
 
 	int AvatarID;	// +0x18 (4 bytes as they are)	// NAME 3 agree qwen+sonnet; was Unknown18
 };

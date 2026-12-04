@@ -7021,7 +7021,7 @@ SYMBOLS = [
     (0x00409A25, 'j__Unknown_54_StarbaseShipCustomizeInterface__UAEXXZ', 'thunk'),
     (0x00409A2A, 'j__Set_Translucent_RenderObjClass__UAEXH_Z', 'thunk'),
     (0x00409A2F, 'j__Encode_Packet_7532Class__UAEPAVPacketClass__XZ', 'thunk'),
-    (0x00409A34, 'j__Get_Name_RequestGadgetPacketClass__UAEPBDXZ', 'thunk'),
+    (0x00409A34, 'j__Get_Name_RequestGadgetPacketClass__MAEPBDXZ', 'thunk'),
     (0x00409A39, 'j__getStats_CordCon__QAEXPAH00000PAI1110_Z', 'thunk'),
     (0x00409A3E, 'j___Construct_std__YAXPAPAU____hashtable_node_U__pair_QAVClientObjectClass__PAVNavigationDataClass___std___1_ABQAU21__Z', 'thunk'),
     (0x00409A43, 'j__Get_Base_AttributeInfo__QAEMXZ', 'thunk'),

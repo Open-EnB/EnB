@@ -24836,9 +24836,9 @@
  },
  {
   "address": "0x887D60",
-  "symbol": "?Get_Name@RequestGadgetPacketClass@@UAEPBDXZ",
-  "evidence": "thunk-order class name RequestGadgetPacketClass (was Packet_0068Class): class-renames.tsv keep: 6 of 6 slots, chance 4.1e-18 (t1d)",
-  "replaces": "?Get_Name@Packet_0068Class@@UAEPBDXZ"
+  "symbol": "?Get_Name@RequestGadgetPacketClass@@MAEPBDXZ",
+  "evidence": "thunk-order: protected form lands (bucket 5881, window 5880-5881), public does not; 2 of 9 Get_Name packet slots land, 0.03 expected (IM 2026-12-04)",
+  "replaces": "?Get_Name@RequestGadgetPacketClass@@UAEPBDXZ"
  },
  {
   "address": "0x887D80",
