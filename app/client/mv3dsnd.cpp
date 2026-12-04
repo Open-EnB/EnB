@@ -139,7 +139,7 @@
 
 
 
-// NOT EXACT 0x7EDCB0: register-only (explain.py; behaviour the client's, FN 2026-12-04): 16 masked rows (attempts.py show 0x7EDCB0): the lookup through 0x7EE830 (inlined: defined later in the file) and twelve dead Num_Records() reads at the token loop's end (D272) give the client's calls (GenericList, Find, the node's constructor, Add(node), Unlink out of line); left: the missing-Name assert inline (the client's sits after the loop), the Loop default's bool
+// NOT EXACT 0x7EDCB0: register-only (explain.py; behaviour the client's, FN 2026-12-04): 16 masked rows (attempts.py show 0x7EDCB0): the lookup through 0x7EE830 (inlined: defined later in the file) and the sound's ten settings through MeshSoundClass's inline setters (statement-level inline units at the token loop's end, in place of twelve dead Num_Records() reads: SB 2026-12-04) give the client's calls (GenericList, Find, the node's constructor, Add(node), Unlink out of line); left: the missing-Name assert inline (the client's sits after the loop), the Loop default's bool
 
 // 0x7EDCB0
 Movie3DSoundClass::Movie3DSoundClass(INIClass &ini, const char *section)
@@ -190,18 +190,18 @@ Movie3DSoundClass::Movie3DSoundClass(INIClass &ini, const char *section)
 			int end = (length > 0.0) ? length * fps + start : -1.0f;
 			MeshSoundClass *sound = new MeshSoundClass(entry, bone);
 			list->Sounds.Add_Head(&sound->Node);
-			sound->StartFrame = start;
+			sound->Set_Start_Frame(start);
 			if (end > 0.0f) {
-				sound->EndFrame = end;
+				sound->Set_End_Frame(end);
 			}
-			sound->Volume = volume;
-			sound->Priority = priority;
-			sound->DropOffRadius = drop_off_radius;
-			sound->Loop = loop;
-			sound->PitchSpeed = pitch_speed;
-			sound->PitchChange = pitch_change;
-			sound->PlaybackRate = playback_rate;
-			sound->Mono = mono; Num_Records(); Num_Records(); Num_Records(); Num_Records(); Num_Records(); Num_Records(); Num_Records(); Num_Records(); Num_Records(); Num_Records(); Num_Records(); Num_Records();	// device (D302): dead-read x12, holds 0x7EED40 0x726850 0x7EEBD0 (without them 0x7EDCB0's residue 16 -> 244)
+			sound->Set_Volume(volume);
+			sound->Set_Priority(priority);
+			sound->Set_DropOff_Radius(drop_off_radius);
+			sound->Set_Loop(loop);
+			sound->Set_Pitch_Speed(pitch_speed);
+			sound->Set_Pitch_Change(pitch_change);
+			sound->Set_Playback_Rate(playback_rate);
+			sound->Set_Mono(mono);
 		}
 		}
 	}
