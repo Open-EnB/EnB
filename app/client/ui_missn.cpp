@@ -92,7 +92,7 @@ void MissionInterface::Change_View(UIViewClass *view, bool arg)
 	MeshInterfaceClass::Change_View(view, arg);
 	if (View) {
 		LayerClass layer((SceneClass *)View->Unknown_50(), (CameraClass *)View->Unknown_54());
-		UnknownC4 = new ViewUnknown34Class(View, layer);
+		UnknownC4 = new DialogBoxInterface(View, layer);
 		UnknownC4->One_Time();
 		UnknownC4->Change_View(View, false);
 	}

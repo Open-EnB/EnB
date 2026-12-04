@@ -53,7 +53,7 @@
 
 
 
-GadgetStarmapClass::GadgetStarmapClass(StarmapPIPClass *pip) :
+StarmapGadgetClass::StarmapGadgetClass(StarmapPIPClass *pip) :  // NAME 5 thunk confirmed
 	PIPSceneGadget(pip),
 	StarmapPIP(pip)
 {
@@ -61,7 +61,7 @@ GadgetStarmapClass::GadgetStarmapClass(StarmapPIPClass *pip) :
 }
 
 
-GadgetStarmapClass::~GadgetStarmapClass()
+StarmapGadgetClass::~StarmapGadgetClass()  // NAME 5 thunk confirmed
 {
 	StarmapPIP = NULL;
 }
@@ -70,7 +70,7 @@ GadgetStarmapClass::~GadgetStarmapClass()
 
 
 
-bool GadgetStarmapClass::Unknown_2C(KernelEventClass *event, float x, float y, unsigned int mask)
+bool StarmapGadgetClass::Unknown_2C(KernelEventClass *event, float x, float y, unsigned int mask)  // NAME 1 neutral
 {
 	FAIL_IF(!StarmapPIP) return(false);
 	if (Is_Enabled()) {
@@ -148,7 +148,7 @@ bool GadgetStarmapClass::Unknown_2C(KernelEventClass *event, float x, float y, u
 
 
 
-void GadgetStarmapClass::Unknown_7B4BD0()
+void StarmapGadgetClass::Unknown_7B4BD0()  // NAME 1 neutral
 {
 	FAIL_IF(!StarmapPIP) return;
 	Vector2 pos = StarmapPIP->Screen_To_Map(Position);
@@ -157,7 +157,7 @@ void GadgetStarmapClass::Unknown_7B4BD0()
 }
 
 
-void GadgetStarmapClass::Unknown_7B4C50()
+void StarmapGadgetClass::Unknown_7B4C50()  // NAME 1 neutral
 {
 	Vector2 delta = WrapPosition - Position;
 	if (delta.X != 0.0f || delta.Y != 0.0f) {
@@ -188,7 +188,7 @@ void GadgetStarmapClass::Unknown_7B4C50()
 
 
 
-void GadgetStarmapClass::Unknown_7B4D80()
+void StarmapGadgetClass::Unknown_7B4D80()  // NAME 1 neutral
 {
 	FAIL_IF(!StarmapPIP) return;
 	Vector2 delta = WrapPosition - Position;

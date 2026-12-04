@@ -70,7 +70,7 @@ void PDAInterface::One_Time()
 	Unknown58.Add_Render_Object(InterfaceMesh.Peek(), NULL);
 
 	SpaceClientClass *client = Get_Client()->As_Space_Client();	// NAME 3 agree qwen+sonnet
-	Equipment = Create_NEW(new UIPdaEquipClass(client));
+	Equipment = Create_NEW(new PDAEquipInterface(client));
 	Equipment->One_Time();
 	Cargo = Create_NEW(new PDACargoInterface(client, this));
 	Cargo->One_Time();

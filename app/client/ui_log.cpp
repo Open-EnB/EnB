@@ -74,7 +74,7 @@ static const char *Unknown_B80F58[] = { "exit2", "previous", "next", "date_stamp
 static const char *Unknown_B80F74[] = { NULL, "PREV_log00a", "NEXT_log00a", "DATESTAMP_log00a", NULL };	// NAME 1: neutral (D10)
 
 // 0x5AAE40
-UILogClass::UILogClass(SpaceClientClass *client) :
+LogEntryInterface::LogEntryInterface(SpaceClientClass *client) :
 	ChatPanelUIBase(client),
 	Slider(NULL),
 	Editor(NULL),
@@ -90,7 +90,7 @@ UILogClass::UILogClass(SpaceClientClass *client) :
 }
 
 // 0x5AAF60
-UILogClass::~UILogClass()
+LogEntryInterface::~LogEntryInterface()
 {
 	Save_Page();
 	GadgetClass::Destroy(Editor);
@@ -103,7 +103,7 @@ UILogClass::~UILogClass()
 
 // NOT EXACT: register (the loop by id to < 6, the page entry through textgadg.h's setter and the first view through Get_View() as 0x5D4890; left: the entry Create_Get's vtable / return-slot registers, the flags' registers, the reload before Set_Tooltip; GV4)
 // 0x5AB030
-void UILogClass::One_Time()
+void LogEntryInterface::One_Time()
 {
 	if (Load_Interface_Mesh("log00a", "fa_log00a.ini")) {
 		InterfaceSortScopeClass sort(this);
@@ -133,7 +133,7 @@ void UILogClass::One_Time()
 }
 
 // 0x5AB3F0
-void UILogClass::Activate()
+void LogEntryInterface::Activate()
 {
 	Page = OptionManagerClass::Instance->Get_Int("Current_Log_Page");
 	Page = (Page >= 999) ? 999 : ((Page < 1) ? 1 : Page);
@@ -143,7 +143,7 @@ void UILogClass::Activate()
 }
 
 // 0x5AB510
-void UILogClass::Update_Render()
+void LogEntryInterface::Update_Render()
 {
 	Editor->Update();
 	PageEntry->Update();
@@ -174,7 +174,7 @@ void UILogClass::Update_Render()
 }
 
 // 0x5AB720
-bool UILogClass::Process_Input(int key)
+bool LogEntryInterface::Process_Input(int key)
 {
 	switch (key) {
 		case 1:
@@ -220,7 +220,7 @@ bool UILogClass::Process_Input(int key)
 }
 
 // 0x5AB8B0
-void UILogClass::Next_Page()
+void LogEntryInterface::Next_Page()
 {
 	if (PageEntry->Active) {
 		PageEntry->Unknown_74(false);
@@ -235,7 +235,7 @@ void UILogClass::Next_Page()
 }
 
 // 0x5AB9E0
-void UILogClass::Previous_Page()
+void LogEntryInterface::Previous_Page()
 {
 	if (PageEntry->Active) {
 		PageEntry->Unknown_74(false);
@@ -251,7 +251,7 @@ void UILogClass::Previous_Page()
 
 
 // 0x5ABB10
-void UILogClass::Insert_Date_Stamp() {
+void LogEntryInterface::Insert_Date_Stamp() {
 	bool active = PageEntry->Active;
 	if (active) {
 		PageEntry->Unknown_74(false);
@@ -267,7 +267,7 @@ void UILogClass::Insert_Date_Stamp() {
 }
 
 // 0x5ABCC0
-void UILogClass::Load_Page()
+void LogEntryInterface::Load_Page()
 {
 	std::string text("<blank>");
 	Editor->Set_First_Text(true);
@@ -297,7 +297,7 @@ void UILogClass::Load_Page()
 }
 
 // 0x5AC0D0
-void UILogClass::Save_Page()
+void LogEntryInterface::Save_Page()
 {
 	std::string blank("<blank>");
 	std::string text = Editor->Get_Text();
@@ -340,7 +340,7 @@ void UILogClass::Save_Page()
 }
 
 // 0x5AC580
-std::string UILogClass::Escape_Text(const std::string &text)
+std::string LogEntryInterface::Escape_Text(const std::string &text)
 {
 	std::string result(text);
 	int pos;
@@ -351,7 +351,7 @@ std::string UILogClass::Escape_Text(const std::string &text)
 }
 
 // 0x5AC750
-std::string UILogClass::Unescape_Text(const std::string &text)
+std::string LogEntryInterface::Unescape_Text(const std::string &text)
 {
 	std::string result(text);
 	int pos;

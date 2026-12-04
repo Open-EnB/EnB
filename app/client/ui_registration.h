@@ -30,7 +30,7 @@ bool Unknown_5FAE70();
 
 // ui_registration.cpp's classes (provisional place, D137: only that file sees them)
 #include "unknown_7cef30.h"
-#include "ui_combobox.h"	// UIComboBoxClass (RegistrationComboStruct::Combo)
+#include "ui_combobox.h"	// ComboboxInterface (RegistrationComboStruct::Combo)
 #include "unknown_7dfed0.h"
 
 class RegistrationInterface;  // NAME 1 [RegistrationInterface]: provisional (D137)
@@ -38,7 +38,7 @@ class RegistrationInterface;  // NAME 1 [RegistrationInterface]: provisional (D1
 // The combo boxes' map value (12 bytes: operator[] copies three dwords; the first is what 0x57B000 / 0x57B3C0 run on)
 struct RegistrationComboStruct  // NAME 1 [RegistrationComboStruct]: neutral (D10)
 {
-	UIComboBoxClass *Combo;	// +0x00  // NAME 1 [Combo]: what it points to (ui_combobox.cpp's 0x57B000 / 0x57B3C0)
+	ComboboxInterface *Combo;	// +0x00  // NAME 1 [Combo]: what it points to (ui_combobox.cpp's 0x57B000 / 0x57B3C0)
 	int Unknown04;
 	int Unknown08;
 };
@@ -176,7 +176,7 @@ public:
 	void Unknown_5F1940();
 	void Unknown_5F2280();
 	private: void Enable_Buttons(bool on); public:	// NAME 1 [on]: the gadgets' slot +0x40	// NAME 5 thunk confirmed [on]; was Unknown_5F2990: Enable_Buttons 4 of 6 role slots land, chance 2.8e-9 (LX 2026-12-04)
-	void Unknown_5F2A80(bool on, UIComboBoxClass *except);  // NAME 1 [on, except]: neutral
+	void Unknown_5F2A80(bool on, ComboboxInterface *except);  // NAME 1 neutral [on 1, except 1, Unknown_5F2A80 1]: neutral
 	void Unknown_5F2B20(int id, const char *name, const char *style, unsigned short key, unsigned short group, bool in_frame);  // NAME 1 [id, name, style, key, group, in_frame]: neutral
 	void Unknown_5F2D30(int id, const char *name, const char *style, int length, const char *text, int next, bool password, unsigned int flags, const char *chars);  // NAME 1 [id, name, style, length, text, next, password, flags, chars]: neutral
 	void Unknown_5F2F90(int id, const char *name, int a, int b);  // NAME 1 [id, name, a, b]: neutral

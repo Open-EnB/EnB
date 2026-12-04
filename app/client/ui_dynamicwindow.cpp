@@ -387,7 +387,7 @@ void DynamicWindowInterface::Add_Text(const char *font_name, int row_index, unsi
 /*
 **	Reconstruction notes (ui_dynamicwindow.cpp, client 0x589D30-0x58B62F)
 **
-**	The object: the constructor 0x589D30 opens it (ViewUnknown34Class's adjustor thunks 0x589D10 / 0x589D20 close the
+**	The object: the constructor 0x589D30 opens it (DialogBoxInterface's adjustor thunks 0x589D10 / 0x589D20 close the
 **	message box's object before it); GadgetCollectionInterface's inline destructor 0x58A030 / 0x58A050, the destructor
 **	0x58A080 / 0x58A0B0, the members in source order, the template instances 0x58B420-0x58B5A0 (the two Create_Peek,
 **	vector<GadgetClass *>'s destructor and helpers, std::copy, _Construct), the guarded <string> initialiser 0x58B5D0

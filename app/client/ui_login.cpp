@@ -908,7 +908,7 @@ void LoginInterface::Unknown_5AEA60()
 					}
 					_snprintf(text, 1024, "Your Trial of Earth & Beyond will expire %s. If you like Earth & Beyond and wish to continue your adventures, you can buy an Earth & Beyond Upgrade Registration Code at www.eabuddystore.com <http://www.eabuddystore.com>. Enter your new Registration Code by using the \"Account Management\" menu on the login screen and you'll be back in the galaxy in just minutes.\n\nThank you for playing Earth & Beyond!", when);
 				}
-				ViewUnknown34Class *box = CharacterView->Unknown34;
+				DialogBoxInterface *box = CharacterView->Unknown34;  // NAME 2 builder [box 2]
 				box->Unknown_588A70("OK_SMALL", 0, text, 320, 0, 0);
 			}
 		}

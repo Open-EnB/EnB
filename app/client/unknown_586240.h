@@ -16,11 +16,11 @@ class UIAvatrPullClass;		// unknown_585920.cpp's pull (0x10 bytes)
 // 0x646170). Five lights, as OrbitalManagerClass's [LIGHTS]: key, reverse key, camera, reverse camera, ambient (its buttons'
 // texts 'key_light01a' .. 'ambient_light01a'). The pad's colour and point and the four sliders go straight into the
 // main view's OrbitalManagerClass; 'save' writes light_sector%04d.ini, 'exit' puts back what was read.
-class UISpaceLightsClass : public ChatPanelUIBase	// NAME 3 agree qwen+sonnet: neutral, after its model's 'light01a' names and the starbase's lights panel
+class DebugLightInterface : public ChatPanelUIBase  // NAME 5 thunk confirmed; was UISpaceLightsClass: 9 of 16 slots land, chance 2.4e-18 over 1.29M (NS 2026-12-04)
 {
 public:
-	UISpaceLightsClass(SpaceClientClass *client);				// 0x586240 (deleting 0x5862E0)  // NAME 3 agree qwen+sonnet [client 3 agree]: the base's
-	virtual ~UISpaceLightsClass();						// 0x586310
+	DebugLightInterface(SpaceClientClass *client);				// 0x586240 (deleting 0x5862E0)  // NAME 3 agree qwen+sonnet [client 3 agree]: the base's
+	virtual ~DebugLightInterface();						// 0x586310  // NAME 5 thunk confirmed
 	virtual void One_Time();							// +0x54 0x5863D0 ('light01a': seven buttons, four sliders, the pad; Escape_Text)  // NAME 5 thunk confirmed; was Unknown_54: 6 of 8 hierarchy slots land, chance 4.6e-9 (FS 2026-12-04); hash-identical to Use_Time: the code (the base calls the set-up slot +0x10, MFDInterface's is a set-up body) chooses
 	virtual void Activate();							// +0x58 0x586720 (activated: the lights read, light 0)  // NAME 2 d24: override of the NAME 5 virtual
 	virtual void Deactivate();							// +0x5C 0x5867B0 (InterfaceMemberClass's when Active)	// NAME 5 thunk confirmed; was Unknown_5C: override of the slot the rows name (0x40182F, 0x403D5A, 0x40508D)

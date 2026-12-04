@@ -148,7 +148,7 @@ void PDACargoInterface::One_Time()	// NAME 1 neutral
 		Unknown64.Unknown_6870E0(Buttons5[i], i + 13, View, 1, 0);
 	}
 
-	Filter = Create_NEW(new UIComboBoxClass(this, Client->As_Space_Client(), InterfaceMesh.Peek(), "filter", 0x15, 0x14, 0x19, 0xC, "Combo01"));
+	Filter = Create_NEW(new ComboboxInterface(this, Client->As_Space_Client(), InterfaceMesh.Peek(), "filter", 0x15, 0x14, 0x19, 0xC, "Combo01"));
 	Filter->Set_Parent(this);
 	Filter->One_Time();
 	Filter->Add_Items(CargoFilterNames);

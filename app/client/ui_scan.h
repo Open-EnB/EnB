@@ -45,9 +45,9 @@ public:
 };
 
 // The scanner (0x1B0 bytes, tables 0xAF724C / 0xAF7240 / 0xAF7234 / 0xAF7220; constructor 0x60D800, destructor 0x60DF90,
-// deleting 0x60D8A0): the cockpit's +0xD4, the display Unknown5BE980Class over the 'TSI08A' mesh, its two target buttons,
+// deleting 0x60D8A0): the cockpit's +0xD4, the display TargetMFDInterface over the 'TSI08A' mesh, its two target buttons,
 // the verb window and the con / faction labels
-class ScannerInterface : public Unknown5BE980Class	// NAME 5: the client's RTTI (the receiver of the callback 0xAF7300: MemberCallback<ClientObjectClass, ScannerInterface, ...>)
+class ScannerInterface : public TargetMFDInterface	// NAME 5: the client's RTTI (the receiver of the callback 0xAF7300: MemberCallback<ClientObjectClass, ScannerInterface, ...>)
 {
 public:
 	ScannerInterface(UIViewClass *view, LayerClass *layer);	// 0x60D800 (the cockpit's set-up passes the main view and its layer)  // NAME 1 [view, layer]: what 0x57DD20 passes

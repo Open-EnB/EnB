@@ -20,7 +20,7 @@ class GuildInterface;			// ui_guild.cpp's (+0xE0)
 class RadioListInterface;		// ui_radio_list.h's (+0xE4)
 class RadioAdminInterface;		// ui_radio_admin.h's (+0xE8)
 
-#include "ui_combobox.h"	// UIComboBoxClass: the panel's combos (Combo[]; was UIChatComboClass, P-TG4-1)
+#include "ui_combobox.h"	// ComboboxInterface: the panel's combos (Combo[]; was UIChatComboClass, P-TG4-1)
 
 
 class OptionFontInterfaceEvent;	class OptionFontInterface;	// ui_option_font.h's (0x56C7B0's sender)
@@ -103,8 +103,8 @@ public:
 
 	RefCountPtr<RenderObjClass> UnknownA0;										// +0xA0
 	ButtonGadgetClass *Buttons[7];						// +0xA4 (the constructor clears all seven)	// NAME 3 agree qwen+sonnet; was UnknownA4
-	RefCountPtr<UIComboBoxClass> Combos[NUM_COMBO];				// +0xC0 (NUM_COMBO, the assert's)  // NAME 3 agree qwen+sonnet; was Combo: the assert's NUM_COMBO
-	RefCountPtr<UIComboBoxClass> ActiveCombo;				// +0xD4: the combo shown (0x5698F0)	// NAME 3 agree qwen+sonnet; was UnknownD4
+	RefCountPtr<ComboboxInterface> Combos[NUM_COMBO];				// +0xC0 (NUM_COMBO, the assert's)  // NAME 3 agree qwen+sonnet; was Combo: the assert's NUM_COMBO
+	RefCountPtr<ComboboxInterface> ActiveCombo;				// +0xD4: the combo shown (0x5698F0)	// NAME 3 agree qwen+sonnet; was UnknownD4
 	PlayerOptionsInterface *UnknownD8;									// +0xD8 (the +0xF8 window's parts: 0x5685C0 clears +0xD8..+0xEC)
 	FriendsInterface *UnknownDC;									// +0xDC  // NAME 2 builder
 	GuildInterface *UnknownE0;									// +0xE0  // NAME 2 builder

@@ -8,11 +8,11 @@
 class GadgetClass;
 
 // The founders window (0xA8 bytes, tables 0xAF2214 / 0xAF2208 / 0xAF21FC): 'yes' sends '/founder enable', 'no' closes it
-class FoundersWindowClass : public ChatPanelUIBase	// NAME 3 agree qwen+sonnet; was Unknown59DEA0Class: neutral (D10)
+class IconChangeInterface : public ChatPanelUIBase  // NAME 5 thunk confirmed; was FoundersWindowClass: 6 of 6 slots land, chance 9.9e-13 over 1.87M (NS 2026-12-04)
 {
 public:
-	FoundersWindowClass(SpaceClientClass *client);				// 0x59DEA0 (deleting 0x59DEF0)  // NAME 3 agree qwen+sonnet [client]: the base's
-	virtual ~FoundersWindowClass();						// 0x59DF20
+	IconChangeInterface(SpaceClientClass *client);				// 0x59DEA0 (deleting 0x59DEF0)  // NAME 5 thunk confirmed [client 2]
+	virtual ~IconChangeInterface();						// 0x59DF20  // NAME 5 thunk confirmed
 	virtual void One_Time();							// +0x54 0x59DFA0 ('founders00a': the two buttons)  // NAME 5 thunk confirmed; was Unknown_54: 6 of 8 hierarchy slots land, chance 4.6e-9 (FS 2026-12-04); hash-identical to Use_Time: the code (the base calls the set-up slot +0x10, MFDInterface's is a set-up body) chooses
 	virtual bool Process_Input(int key);					// +0x68 0x59E110 (1 'yes': '/founder enable'; 2 'no')  // NAME 1 [key]: InterfaceMemberClass's  // NAME 2 d24: override of the NAME 5 virtual
 

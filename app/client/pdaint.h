@@ -10,7 +10,7 @@
 #include "intrface.h"
 #include "ui_inv.h"			// InventoryInterface, the base of the cargo, equipment and vault windows
 #include "ui_pda_cargo.h"	// PDACargoInterface, the cargo window (window 0)
-#include "ui_pda_equip.h"	// UIPdaEquipClass, the equipment window (window 1)
+#include "ui_pda_equip.h"	// PDAEquipInterface, the equipment window (window 1)
 #include "ui_vault.h"		// VaultInterface, the vault window (window 3)
 #include "..\..\wwlib\ref_ptr.h"
 
@@ -74,7 +74,7 @@ public:
 
 	ButtonGadgetClass *Buttons[NUM_BUTTONS];			// +0x84 ('MAP_BUT', 'CHARACTER_BUT', 'SHIP_BUT', 'OPTIONS_BUT': gadgets 1..4)  // NAME 3 agree qwen+sonnet: neutral
 	RefCountPtr<RenderObjClass> InterfaceMesh;			// +0x94 ('TSI14A')  // NAME 3 agree qwen+sonnet: as ui_starmap.h's
-	RefCountPtr<UIPdaEquipClass> Equipment;			// +0x98 (window 1)  // NAME 3 agree qwen+sonnet: its key's
+	RefCountPtr<PDAEquipInterface> Equipment;			// +0x98 (window 1)  // NAME 3 agree qwen+sonnet: its key's
 	RefCountPtr<PDACargoInterface> Cargo;				// +0x9C (window 0)  // NAME 3 agree qwen+sonnet: its key's
 	RefCountPtr<VaultInterface> Vault;				// +0xA0 (window 3)  // NAME 3 agree qwen+sonnet: its key's
 	RefCountPtr<CharacterInfoInterface> Character;				// +0xA4 (window 2)  // NAME 3 agree qwen+sonnet: its key's

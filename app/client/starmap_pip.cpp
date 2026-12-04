@@ -101,7 +101,7 @@ StarmapPIPClass::~StarmapPIPClass()
 // @0x7C01C0
 GadgetClass *StarmapPIPClass::Unknown_18()
 {
-	return(new GadgetStarmapClass(this));
+	return(new StarmapGadgetClass(this));
 }
 
 // @0x7C0240

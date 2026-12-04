@@ -116,7 +116,7 @@
 
 
 
-// (UIStarbaseUnknown1F8Class: sbaseview.h, for the starbase interface's RefCountPtr at +0x1F8; these lines kept blank)
+// (StarbaseActionInterface: sbaseview.h, for the starbase interface's RefCountPtr at +0x1F8; these lines kept blank)
 
 
 

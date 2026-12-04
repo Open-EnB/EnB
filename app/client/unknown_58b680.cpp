@@ -32,7 +32,7 @@
 
 // 0x58B680
 UIMountHullClass::UIMountHullClass(SpaceClientClass *client, const LayerClass &layer, RenderObjClass *model, int kind) :
-	UIMountClass(client, layer.Camera, kind, 0),
+	MountEquipInterface(client, layer.Camera, kind, 0),
 	Layer(layer),
 	Model(model)
 {
@@ -53,7 +53,7 @@ UIMountHullClass::~UIMountHullClass()
 void UIMountHullClass::One_Time()
 {
 	Unknown_58B850();
-	UIMountClass::One_Time();
+	MountEquipInterface::One_Time();
 }
 
 // 0x58B850
@@ -84,14 +84,14 @@ void UIMountHullClass::Update_Render()
 			}
 		}
 	}
-	UIMountClass::Update_Render();
+	MountEquipInterface::Update_Render();
 }
 
 // 0x58BB10
 void UIMountHullClass::Activate()
 {
 	InterfaceSortScopeClass scope(this);
-	UIMountClass::Activate();
+	MountEquipInterface::Activate();
 	ClientObjectClass *ship = Client->Get_Ship();	// NAME 2 builder: holds Client->Get_Ship()
 	if (ship) {
 		RenderObjClass *robj = ship->RenderObject;
@@ -102,7 +102,7 @@ void UIMountHullClass::Activate()
 // 0x58BBB0
 void UIMountHullClass::Deactivate()
 {
-	UIMountClass::Deactivate();
+	MountEquipInterface::Deactivate();
 	if (Proxy->Peek_Scene()) {
 		Proxy->Remove();
 	}
@@ -111,7 +111,7 @@ void UIMountHullClass::Deactivate()
 // 0x58BBF0
 void UIMountHullClass::Toggle()
 {
-	UIMountClass::Toggle();
+	MountEquipInterface::Toggle();
 	if (Shown) {
 		RenderObjClass *robj = Proxy->Proxied;
 		if (robj) {

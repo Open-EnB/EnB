@@ -23,7 +23,7 @@
 #include "unknown_585920.h"	// UIAvatrPullClass
 
 // 0x586240
-UISpaceLightsClass::UISpaceLightsClass(SpaceClientClass *client) :
+DebugLightInterface::DebugLightInterface(SpaceClientClass *client) :
 	ChatPanelUIBase(client),
 	Pull(NULL),
 	Current(-1)
@@ -34,7 +34,7 @@ UISpaceLightsClass::UISpaceLightsClass(SpaceClientClass *client) :
 }
 
 // 0x586310
-UISpaceLightsClass::~UISpaceLightsClass()
+DebugLightInterface::~DebugLightInterface()  // NAME 5 thunk confirmed
 {
 	delete Pull;
 	Pull = NULL;
@@ -48,7 +48,7 @@ static const char *Unknown_B7EB9C[7] = { "exit", "save", "light00", "light01", "
 static const char *Unknown_B7EBBC[7] = { NULL, "save_light01a", "key_light01a", "rev_key_light01a", "camera_light01a", "rev_camera_light01a", "ambient_light01a" };	// NAME 1: neutral (D10)
 
 // 0x5863D0
-void UISpaceLightsClass::One_Time()
+void DebugLightInterface::One_Time()
 {
 	if (Load_Interface_Mesh("light01a", "fa_light01a.ini")) {
 		Set_Defaults();
@@ -83,7 +83,7 @@ void UISpaceLightsClass::One_Time()
 }
 
 // 0x586720
-void UISpaceLightsClass::Activate()
+void DebugLightInterface::Activate()
 {
 	if (!Active) {
 		InterfaceSortScopeClass scope(this);
@@ -94,7 +94,7 @@ void UISpaceLightsClass::Activate()
 }
 
 // 0x5867B0
-void UISpaceLightsClass::Deactivate()
+void DebugLightInterface::Deactivate()
 {
 	if (Active) {
 		InterfaceMemberClass::Deactivate();
@@ -102,14 +102,14 @@ void UISpaceLightsClass::Deactivate()
 }
 
 // 0x5867D0
-void UISpaceLightsClass::Update_Render()
+void DebugLightInterface::Update_Render()
 {
 	Update_Sliders();
 	Update_Color_Pad();
 }
 
 // 0x586800
-bool UISpaceLightsClass::Process_Input(int key)
+bool DebugLightInterface::Process_Input(int key)
 {
 	Client->As_Space_Client();
 	SoundLibrary::Play_2D_Sound("Roll_Select02b.wav", 2);
@@ -134,7 +134,7 @@ bool UISpaceLightsClass::Process_Input(int key)
 }
 
 // 0x5868D0
-void UISpaceLightsClass::Set_Defaults()
+void DebugLightInterface::Set_Defaults()
 {
 	for (int i = 0; i < 5; i++) {
 		Intensity[i] = 0.5f;
@@ -151,7 +151,7 @@ void UISpaceLightsClass::Set_Defaults()
 }
 
 // 0x586940
-void UISpaceLightsClass::Unknown_586940()
+void DebugLightInterface::Unknown_586940()
 {
 	MainViewClass *main_view = (MainViewClass *)View->As_Main_View();
 	if (main_view && main_view->Orbitals->Load_Lights(NULL)) {
@@ -171,7 +171,7 @@ void UISpaceLightsClass::Unknown_586940()
 }
 
 // 0x586A70
-void UISpaceLightsClass::Save_Lights()
+void DebugLightInterface::Save_Lights()
 {
 	MainViewClass *main_view = (MainViewClass *)View->As_Main_View();
 	if (main_view) {
@@ -180,7 +180,7 @@ void UISpaceLightsClass::Save_Lights()
 }
 
 // 0x586AA0
-void UISpaceLightsClass::Restore_Lights()
+void DebugLightInterface::Restore_Lights()
 {
 	Set_Defaults();
 	Unknown_586940();
@@ -195,7 +195,7 @@ void UISpaceLightsClass::Restore_Lights()
 }
 
 // 0x586B90
-void UISpaceLightsClass::Update_Sliders()
+void DebugLightInterface::Update_Sliders()
 {
 	bool changed = false;
 	int i;
@@ -223,7 +223,7 @@ void UISpaceLightsClass::Update_Sliders()
 }
 
 // 0x586D90
-void UISpaceLightsClass::Select_Light(int key)
+void DebugLightInterface::Select_Light(int key)
 {
 	int index = key - 3;
 	if (Current != index) {
@@ -253,7 +253,7 @@ void UISpaceLightsClass::Select_Light(int key)
 
 
 // 0x586F60
-void UISpaceLightsClass::Update_Color_Pad()
+void DebugLightInterface::Update_Color_Pad()
 {
 	if (Pull->Gadget->Unknown64) {
 		Pull->Unknown08 = true;
@@ -297,7 +297,7 @@ void UISpaceLightsClass::Update_Color_Pad()
 }
 
 // 0x587310
-void UISpaceLightsClass::Set_Pull_Position(Vector3 point)
+void DebugLightInterface::Set_Pull_Position(Vector3 point)
 {
 	AABoxClass box;
 	Pull->Gadget->Get_Bounding_Box(box);

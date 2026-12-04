@@ -560,7 +560,7 @@ bool RegistrationInterface::Process_Input(int key)
 			break;
 		case 0x30:
 			{
-				UIComboBoxClass *open = TheOpenComboBox;
+				ComboboxInterface *open = TheOpenComboBox;  // NAME 2 builder [open 2]
 				if (open == NULL) {
 					Enable_Buttons(true);
 					Unknown_5F2A80(true, NULL);
@@ -758,7 +758,7 @@ void RegistrationInterface::Enable_Buttons(bool on)	// NAME 5 thunk confirmed; w
 }
 
 // @0x5F2A80
-void RegistrationInterface::Unknown_5F2A80(bool on, UIComboBoxClass *except)
+void RegistrationInterface::Unknown_5F2A80(bool on, ComboboxInterface *except)  // NAME 1 neutral
 {
 	std::map<int, RegistrationComboStruct>::iterator combo = Unknown108.begin();
 	while (combo != Unknown108.end()) {
@@ -938,7 +938,7 @@ void RegistrationInterface::Unknown_5F2F90(int id, const char *name, int a, int 
 	RegistrationComboStruct value;
 	value.Unknown04 = id;
 	value.Unknown08 = (int)name;
-	value.Combo = new UIComboBoxClass(this, Layer, DialogRenderObj.Peek(), name, id, 0x30, a, b, 0);
+	value.Combo = new ComboboxInterface(this, Layer, DialogRenderObj.Peek(), name, id, 0x30, a, b, 0);
 	Unknown108.insert(std::pair<int, RegistrationComboStruct>(id, value));
 }
 
@@ -955,7 +955,7 @@ void RegistrationInterface::Unknown_5F3110()
 		UnknownF8.erase(UnknownF8.begin());
 	}
 	for (std::map<int, RegistrationComboStruct>::iterator combo = Unknown108.begin(); combo != Unknown108.end(); combo = Unknown108.begin()) {
-		UIComboBoxClass *box = (*combo).second.Combo;
+		ComboboxInterface *box = (*combo).second.Combo;  // NAME 2 builder [box 2]
 		box->Change_View(NULL, false);
 		if (box) {
 			box->Release_Ref();
@@ -2077,19 +2077,19 @@ void RegistrationInterface::Unknown_5F8FD0()
 	}
 }
 
-static inline int Selected_Number(UIComboBoxClass *box) { return((box->Selected < box->Items.size()) ? atoi(box->Items[box->Selected].c_str()) : 0); }	// device (D302): inline-layer, holds 0x5F9460 (no client address; used by 0x5FBD30 too; written out at the site, even through the client's Get_Selected(), 0x5F9460 loses: residue 63-121)  // NAME 2 builder [box 2]: what it returns: the selected item read as a number (the day and year combos); was Selected_Year
+static inline int Selected_Number(ComboboxInterface *box) { return((box->Selected < box->Items.size()) ? atoi(box->Items[box->Selected].c_str()) : 0); }	// device (D302): inline-layer, holds 0x5F9460 (no client address; used by 0x5FBD30 too; written out at the site, even through the client's Get_Selected(), 0x5F9460 loses: residue 63-121)  // NAME 2 builder [box 2]: what it returns: the selected item read as a number (the day and year combos); was Selected_Year
 // @0x5F9460
 void RegistrationInterface::Unknown_5F9460()
 {
 	int month = Unknown108[0x14].Combo->Get_Selected();	// NAME 2 builder: the month combo's selected index (0-based, DaysInMonth's)
 	int day = Unknown108[0x15].Combo->Get_Selected();	// NAME 2 builder: the day combo's selected index
 	int days = DaysInMonth[month];
-	UIComboBoxClass *years = Unknown108[0x16].Combo;
+	ComboboxInterface *years = Unknown108[0x16].Combo;  // NAME 2 builder [years 2]
 	int year = Selected_Number(years);	// (NX6: with the month / day read through Get_Selected(), the extra item-count read that left the first two operator[]'s pair ctor out of line went)  // NAME 2 builder: the selected year (Selected_Number)
 	if (month == 1 && Unknown_5F8EA0(2, 29, year)) {
 		days = 29;
 	}
-	UIComboBoxClass *days_box = Unknown108[0x15].Combo;
+	ComboboxInterface *days_box = Unknown108[0x15].Combo;  // NAME 2 builder [days_box 2]
 	days_box->Clear_Items();
 	char text[5];
 	for (int i = 1; i <= days; i++) {
@@ -2968,7 +2968,7 @@ void RegistrationInterface::On_Error()
 
 
 // NOT EXACT: inline-budget (behaviour the client's, FN 2026-12-04; explain.py's field-offset row is a misalignment past string assigns ours inlines; group loops through 0x5F33E0, pushes through 0x5F87D0, back-outs through 0x5F8560, server boxes through 0x5FB890,
-// email checks through 0x5F8F60, case 6 switch(Unknown26C), cases 0x11 / 0x14 / 0x12 written out; combo boxes' Selected through UIComboBoxClass::Get_Selected
+// email checks through 0x5F8F60, case 6 switch(Unknown26C), cases 0x11 / 0x14 / 0x12 written out; combo boxes' Selected through ComboboxInterface::Get_Selected
 // (0x5FFFE0, out of line at cases 0xB / 0xE; the three month reads go through it), the days / years through Selected_Number (the client's combo cuts in case 0xC); the wait texts of cases 7 / 8 / 1 / 4 through 0x5FAFF0 as cases 0x11 / 0x14, where the client calls it: its only out-of-line callers 0x5FEDE4 / 0x5FEF2B sit after the point the inliner stops (P1); left: two map::insert the client calls (case 4's 2nd text 0x5FC9CD, case 0xC's text 5 0x5FD982) and the stop point, five string stores of case 0xD early (0x5FEA70); case 8 ends in return as its siblings: the back-out block in line at 0x5FC0D6 as the client's (F6); masked residue 318, 189 with the three calls written out and eight insert sites off)
 // @0x5FBD30
 void RegistrationInterface::Unknown_5FBD30()
@@ -4409,7 +4409,7 @@ void RegistrationInterface::Unknown_603B20()
 **	  pop_back's copy / _Destroy out of line (as the map inserts 0x5F9700 / 0x5F98C0 / 0x5F9EB0 call begin and
 **	  pair's constructor 0x6074E0), and destroys the reply under one EH state with only its first string's
 **	  _Tidy inlined; ours inlines all of them. An empty ~RegistrationErrorStruct and a named local were tried.
-**	- The map at +0x108: 12-byte values whose first dword is a UIComboBoxClass * (0x5FBD30 reads its Selected
+**	- The map at +0x108: 12-byte values whose first dword is a ComboboxInterface * (0x5FBD30 reads its Selected
 **	  through the out-of-line getter 0x5FFFE0, 'mov eax, [ecx + 0xE0]'). 0x5FFFC0 is UIViewClass::Get_Unknown34
 **	  emitted out of line for 0x5FBD30; 0x600000 is slot +0x04 of 0xAF6FF4 (the reply handler): all three belong
 **	  to this object (triage's run 0x5FFFC0-0x603660).

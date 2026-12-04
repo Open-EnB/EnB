@@ -148,7 +148,7 @@ static const char *AvatarEmoteTable[][3] = { { "Agree", "Agree", "/agree" }, { "
 #include "ui_option_account.h"	// OptionAccountInterface (0x5C8870, 0xAC bytes: requests 9, 10)
 
 #include "ui_radio_main.h"	// RadioMainInterface (0x5E9410, 0xC4 bytes: 0x566AF0's requests 1, 2, 5, 8: a state and a channel)
-#include "ui_radio_join.h"	// UIRadioJoinClass (0x5EAB40, 0xBC bytes: requests 3, 4)
+#include "ui_radio_join.h"	// RadioSelectInterface (0x5EAB40, 0xBC bytes: requests 3, 4)
 #include "ui_radio_entry.h"	// RadioEntryInterface (0x5E6290, 0xC4 bytes: requests 6, 7, 9)
 #include "ui_radio_admin.h"	// RadioAdminInterface (0x5E4160, 0x11C bytes: request 10, kept at +0xE8 too)
 
@@ -254,7 +254,7 @@ ChatPanelInterface::ChatPanelInterface(SpaceClientClass *client) :
 #include "ui_guild.h"	// GuildInterface (0x819420, 0x190 bytes: 'Guild Info', kept at +0xE0)
 #include "ui_commands.h"	// CommandsInterface (0x57BAD0, 0xFC bytes: 'Commands')
 #include "ui_petition.h"	// PetitionInterface (0x5D33B0, 0xCC bytes: 'Get Help')
-#include "ui_log.h"	// UILogClass: ui_log.cpp's log book (0x5AAE40, 0xCC bytes: 'Captain's Log')
+#include "ui_log.h"	// LogEntryInterface: ui_log.cpp's log book (0x5AAE40, 0xCC bytes: 'Captain's Log')
 #include "..\packets\pkchatstream.h"	// AvatarEmotePacketClass (0x87DEC0: the avatar's emotes)
 #include "camera_manager.h"	// CameraManagerClass (SClient +0x12A8; 0x79B600 before the ship's emotes)
 // (_Eos out of line as the client; the combo through 0x568910 and the chat window through 0x56C6A0 inlined give 0x56CC30, Remove 0x56CE40 and ChatInt=NULL 0x56CD50 out of line; the deletes' own null tests)
@@ -1174,10 +1174,10 @@ void ChatPanelInterface::Unknown_566AF0()
 			UnknownF8 = Create_Get((ChatPanelUIBase *)new RadioMainInterface(Client->As_Space_Client(), 1, ""));
 			break;
 		case 3:
-			UnknownF8 = Create_Get((ChatPanelUIBase *)new UIRadioJoinClass(Client->As_Space_Client(), 0));
+			UnknownF8 = Create_Get((ChatPanelUIBase *)new RadioSelectInterface(Client->As_Space_Client(), 0));
 			break;
 		case 4:
-			UnknownF8 = Create_Get((ChatPanelUIBase *)new UIRadioJoinClass(Client->As_Space_Client(), 1));
+			UnknownF8 = Create_Get((ChatPanelUIBase *)new RadioSelectInterface(Client->As_Space_Client(), 1));
 			break;
 		case 5:
 			UnknownF8 = Create_Get((ChatPanelUIBase *)new RadioMainInterface(Client->As_Space_Client(), 2, ""));
@@ -1437,7 +1437,7 @@ void ChatPanelInterface::Unknown_5689D0(int index)
 				Combos[0]->Deactivate();
 				Combos[0]->Clear_Items();
 			} else {
-				Combos[0] = Create_Get(new UIComboBoxClass(this, sclient, InterfaceMesh.Peek(), "b00", 15, 8, 20, 32, "Combo01"));
+				Combos[0] = Create_Get(new ComboboxInterface(this, sclient, InterfaceMesh.Peek(), "b00", 15, 8, 20, 32, "Combo01"));
 				Combos[0]->Set_Parent(this);
 				Combos[0]->One_Time();
 			}
@@ -1511,7 +1511,7 @@ void ChatPanelInterface::Unknown_5689D0(int index)
 		case 1:
 			if (!Combos[1]) {
 				int count = Unknown_5688E0(GroupMenuItems);	// NAME 2 builder: the list's count
-				Combos[1] = Create_Get(new UIComboBoxClass(this, sclient, InterfaceMesh.Peek(), "b01", 15, 9, 18, Unknown_5688E0(GroupMenuItems), "Combo01"));
+				Combos[1] = Create_Get(new ComboboxInterface(this, sclient, InterfaceMesh.Peek(), "b01", 15, 9, 18, Unknown_5688E0(GroupMenuItems), "Combo01"));
 				Combos[1]->Set_Parent(this);
 				Combos[1]->One_Time();
 				Combos[1]->Add_Items(GroupMenuItems);
@@ -1523,7 +1523,7 @@ void ChatPanelInterface::Unknown_5689D0(int index)
 		case 2:
 			if (!Combos[2]) {
 				int count = Unknown_5688E0(OptionsMenuItems);	// NAME 2 builder: the list's count
-				Combos[2] = Create_Get(new UIComboBoxClass(this, sclient, InterfaceMesh.Peek(), "b02", 15, 10, 18, Unknown_5688E0(OptionsMenuItems), "Combo01"));
+				Combos[2] = Create_Get(new ComboboxInterface(this, sclient, InterfaceMesh.Peek(), "b02", 15, 10, 18, Unknown_5688E0(OptionsMenuItems), "Combo01"));
 				Combos[2]->Set_Parent(this);
 				Combos[2]->One_Time();
 				Combos[2]->Add_Items(OptionsMenuItems);
@@ -1535,7 +1535,7 @@ void ChatPanelInterface::Unknown_5689D0(int index)
 		case 3:
 			if (!Combos[3]) {
 				int count = Unknown_5688E0(HelpMenuItems);	// NAME 2 builder: the list's count
-				Combos[3] = Create_Get(new UIComboBoxClass(this, sclient, InterfaceMesh.Peek(), "b03", 15, 11, 18, Unknown_5688E0(HelpMenuItems), "Combo01"));
+				Combos[3] = Create_Get(new ComboboxInterface(this, sclient, InterfaceMesh.Peek(), "b03", 15, 11, 18, Unknown_5688E0(HelpMenuItems), "Combo01"));
 				Combos[3]->Set_Parent(this);
 				Combos[3]->One_Time();
 				Combos[3]->Add_Items(HelpMenuItems);
@@ -1550,7 +1550,7 @@ void ChatPanelInterface::Unknown_5689D0(int index)
 				Combos[4]->Deactivate();
 				Combos[4]->Clear_Items();
 			} else {
-				Combos[4] = Create_Get(new UIComboBoxClass(this, sclient, InterfaceMesh.Peek(), "b04", 15, 12, 18, 33, "Combo01"));
+				Combos[4] = Create_Get(new ComboboxInterface(this, sclient, InterfaceMesh.Peek(), "b04", 15, 12, 18, 33, "Combo01"));
 				Combos[4]->Set_Parent(this);
 				Combos[4]->One_Time();
 			}
@@ -2117,7 +2117,7 @@ void ChatPanelInterface::Unknown_569A00()
 		return;
 	} else if (!strcmp(text.c_str(), "Captain's Log")) {
 		Unknown_5685C0();
-		UnknownF8 = Create_Get((ChatPanelUIBase *)new UILogClass(Client->As_Space_Client()));
+		UnknownF8 = Create_Get((ChatPanelUIBase *)new LogEntryInterface(Client->As_Space_Client()));
 		UnknownF8->One_Time();
 		UnknownF8->Change_View(View, 1);
 		return;

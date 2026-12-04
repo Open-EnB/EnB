@@ -14,7 +14,7 @@ class GadgetClass;
 class ButtonGadgetClass;
 class TextureClass;
 class RenderObjClass;
-class ViewUnknown34Class;
+class DialogBoxInterface;
 // The missions tab (0xEC bytes, tables 0xAF3C9C / 0xAF3C90 / 0xAF3C84; 0x5738B0 makes it, the second of the character
 // info window's tabs): a 'TSI22A' mesh, the strings of 'fa_TSI22A.ini', a slider, a description panel, a dialog box and the current
 // missions (three a page)
@@ -47,7 +47,7 @@ public:
 	GadgetSlider *Slider;							// +0xB8 (the destructor takes its model off)	// NAME 3 agree qwen+sonnet; was UnknownB8
 	int UnknownBC;										// +0xBC (the slider's value, as an int; 0 on activation)
 	bool UnknownC0;										// +0xC0
-	ViewUnknown34Class *UnknownC4;						// +0xC4 (a dialog box over the view: made again by +0x7C, 'UI_MISSN')
+	DialogBoxInterface *UnknownC4;						// +0xC4 (a dialog box over the view: made again by +0x7C, 'UI_MISSN')  // NAME 2 builder [UnknownC4 1]
 	int CurrentMission;									// +0xC8 (NO_CURRENT_MISSION, else 0..2)  // NAME 2 builder: the G_ASSERT's (l.688)
 	DeltaMission *CurrentMissions[MISSIONS_PER_PAGE];			// +0xCC  // NAME 2 builder: the G_ASSERT's (l.689)
 	ButtonGadgetClass *UnknownD8[MAX_GADGETS];				// +0xD8 (1..3: 'HIGHLIGHT%02d', gadgets 1..3; 4 (+0xE8): the forfeit button, 'FORFEIT')

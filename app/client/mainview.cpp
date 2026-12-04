@@ -2190,22 +2190,22 @@ void MainViewClass::On_View_Mode_Changed(int oldmode, int newmode)
 void MainViewClass::Unknown_5141A0()
 {
 	Cpit->Activate();
-	((ViewUnknown34Class *)Unknown1D4)->Activate();
-	((ViewUnknown34Class *)Group)->Activate();
+	((DialogBoxInterface *)Unknown1D4)->Activate();
+	((DialogBoxInterface *)Group)->Activate();
 }
 
 void MainViewClass::Unknown_5141E0()
 {
 	Cpit->Deactivate();
-	((ViewUnknown34Class *)Unknown1D4)->Deactivate();
-	((ViewUnknown34Class *)Group)->Deactivate();
+	((DialogBoxInterface *)Unknown1D4)->Deactivate();
+	((DialogBoxInterface *)Group)->Deactivate();
 }
 
 void MainViewClass::Unknown_514220()
 {
 	Cpit->Deactivate();
-	((ViewUnknown34Class *)Unknown1D4)->Deactivate();
-	((ViewUnknown34Class *)Group)->Deactivate();
+	((DialogBoxInterface *)Unknown1D4)->Deactivate();
+	((DialogBoxInterface *)Group)->Deactivate();
 	Unknown1E4->Deactivate();
 }
 

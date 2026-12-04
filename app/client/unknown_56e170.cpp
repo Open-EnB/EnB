@@ -186,7 +186,7 @@ int ChatReplyInterface::Get_Selected_Index()
 **	0x56EFE0-0x56F070 (first linked here, shared), and the options' vector members 0x56F0A0 (destructor),
 **	0x56F0E0 (clear) and 0x56F130 (insert).
 **
-**	The class is the twin of ui_starbase.cpp's symbol chat menu (UIStarbaseUnknown1F8Class, 0x644F80): the same
+**	The class is the twin of ui_starbase.cpp's symbol chat menu (StarbaseActionInterface, 0x644F80): the same
 **	34-slot table, layout and resources ('fc_symbolchat.ini', SYMBOL_CHAT_WINDOW / _SECTION / _OPTION), its rows
 **	made from a list of names instead of four fixed options. Forms the client's bytes settle: the gadgets are
 **	made over the window's raw pointer (Window.Peek(): the RefCountPtr overload costs a temporary and a frame

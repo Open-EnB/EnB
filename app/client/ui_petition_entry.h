@@ -10,9 +10,9 @@
 class GadgetSlider;
 class UnknownTextGadgetClass;
 class TextEditorGadget;
-class ViewUnknown34Class;
+class DialogBoxInterface;
 
-// The dialog's answers (ViewUnknown34Class::Unknown_5890B0; 0 none yet): the asserts 'choice == USER_SELECT_NO' (0x5D4CDA
+// The dialog's answers (DialogBoxInterface::Unknown_5890B0; 0 none yet): the asserts 'choice == USER_SELECT_NO' (0x5D4CDA
 // compares 2) and 'choice == USER_SELECT_OK' (0x5D64C0 compares 1). inv_transaction.cpp's drop dialog gives NO 1.
 enum { USER_SELECT_YES = 1, USER_SELECT_OK = 1, USER_SELECT_NO = 2 };	// NAME 2 builder [USER_SELECT_NO, USER_SELECT_OK]: the asserts'; NAME 1 [USER_SELECT_YES]: neutral
 
@@ -33,7 +33,7 @@ public:
 	virtual bool Process_Input(int key);					// +0x68 0x5D4DE0 (1 exit, 2 back, 3 submit, 4 / 6 the subject's focus, 7 the slider)  // NAME 1 [key]: InterfaceMemberClass's  // NAME 2 d24: override of the NAME 5 virtual
 	virtual void Unknown_94();							// +0x94 0x5D4F60 (exit: asks first when text was typed)  // NAME 1 neutral
 	virtual bool Unknown_A0() { return(true); }			// +0xA0 0x5D4750 (submit: the pages send the petition; ui_petition_stuck.cpp's 0x5D7420)
-	virtual bool Show_Dialog(const char *type);			// +0xA4 0x5D53E0 (Confirm made over the view with the dialog type; the editors off)  // NAME 1 [Show_Dialog, type]: what it does; ViewUnknown34Class's
+	virtual bool Show_Dialog(const char *type);			// +0xA4 0x5D53E0 (Confirm made over the view with the dialog type; the editors off)  // NAME 1 [Show_Dialog, type]: what it does; DialogBoxInterface's
 	virtual bool Close_Dialog();						// +0xA8 0x5D55E0 (FAIL_IF '!Confirm': Confirm released, the details editor on)  // NAME 3 agree qwen+sonnet: what it does
 	virtual bool Has_Text(bool warn);					// +0xAC 0x5D4FD0 (subject and details typed, more than 3 printable characters each; else 'PETITION_ENTRY_NO_DATA' when warn)  // NAME 1 [Has_Text, warn]: what it does
 
@@ -44,7 +44,7 @@ public:
 	GadgetSlider *Slider;								// +0xA0 (the details' slider, id 7)  // NAME 3 agree qwen+sonnet: what it is
 	UnknownTextGadgetClass *SubjectEditor;						// +0xA4 'Entry_Field00' (id 8, 'SUBJECT_EDIT_hsi02a')  // NAME 2 builder: the FAIL_IF '!SubjectEditor'
 	TextEditorGadget *DetailsEditor;				// +0xA8 'message' (id 6, the tooltip 'DETAILS')  // NAME 3 agree qwen+sonnet: its tooltip
-	RefCountPtr<ViewUnknown34Class> Confirm;			// +0xAC (the dialog Show_Dialog opens)  // NAME 2 builder: the FAIL_IF '!Confirm'
+	RefCountPtr<DialogBoxInterface> Confirm;			// +0xAC (the dialog Show_Dialog opens)  // NAME 2 builder: the FAIL_IF '!Confirm'
 	int Pending;										// +0xB0 (what Closed becomes when the cancel dialog says yes)  // NAME 2: what it holds
 };
 

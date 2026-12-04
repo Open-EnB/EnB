@@ -15,7 +15,7 @@ class ProxyRenderObjClass;			// ro_proxy.h's
 // 0xAF142C / 0xAF1420; no caller of the constructor in the client). The mount points window's buttons over Model,
 // whose bones 'vp_tl' / 'vp_br' give the camera's viewport; shown, the ship's model (through Proxy) is rendered into
 // a texture on Model's 'ship'; the window is rebuilt when the ship's Inventory.Hull changes.
-class UIMountHullClass : public UIMountClass	// NAME 1: neutral, after its base and the field 'Inventory.Hull' it watches
+class UIMountHullClass : public MountEquipInterface	// NAME 1: neutral, after its base and the field 'Inventory.Hull' it watches
 {
 public:
 	UIMountHullClass(SpaceClientClass *client, const LayerClass &layer, RenderObjClass *model, int kind);	// 0x58B680 (deleting 0x58B7F0; the base gets the layer's camera and 0 last)  // NAME 1 [client, layer, model, kind]: what it does with them

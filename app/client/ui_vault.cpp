@@ -144,7 +144,7 @@ void VaultInterface::One_Time()	// NAME 1 neutral
 		robj->Release_Ref();
 		Unknown64.Unknown_6870E0(Buttons3[i], i + 37, View, 1, 0);
 	}
-	Filter = Create_NEW(new UIComboBoxClass(this, Client->As_Space_Client(), InterfaceMesh.Peek(), "filter", 0x2B, 0x2A, 0x19, 0xC, "Combo01"));
+	Filter = Create_NEW(new ComboboxInterface(this, Client->As_Space_Client(), InterfaceMesh.Peek(), "filter", 0x2B, 0x2A, 0x19, 0xC, "Combo01"));
 	Filter->Set_Parent(this);
 	Filter->One_Time();
 	Filter->Add_Items(VaultFilterNames);

@@ -11,7 +11,7 @@
 class SpaceClientClass;
 class RenderObjClass;
 class ButtonGadgetClass;		// gd_uimesh.h's buttons
-class UIComboBoxClass;			// ui_combobox.h's combo box (the filter)
+class ComboboxInterface;			// ui_combobox.h's combo box (the filter)
 
 // The vault window (0xFC bytes, tables 0xAF92F0 (53 slots) / 0xAF92E4 / 0xAF92D8; pdaint.cpp's set-up 0x693230 makes it:
 // the key 'Vault', the PDA's window 3): the 'VAULT00' mesh, 36 slots 'VAULT00.C%02d', three buttons, the filter combo
@@ -32,7 +32,7 @@ public:
 
 	RefCountPtr<RenderObjClass> InterfaceMesh;			// +0xD0 ('VAULT00'; FAIL_IF '!InterfaceMesh')  // NAME 2 builder: the FAIL_IF's
 	ButtonGadgetClass *Buttons3[NUM_BUTTONS];			// +0xD4 ('EXIT', 'BUTTON01' sort, 'BUTTON01' reverse)  // NAME 1: neutral (the base has Buttons)
-	RefCountPtr<UIComboBoxClass> Filter;				// +0xE0 ('filter', 'Combo01'; the items 0xB8C2F8)  // NAME 2: its sub-object's name
+	RefCountPtr<ComboboxInterface> Filter;				// +0xE0 ('filter', 'Combo01'; the items 0xB8C2F8)  // NAME 2: its sub-object's name
 	int SortIndex;										// +0xE4 (0..2: 'Inv_Sort_%d_Name'; the option 'Inv_Sort_Vault')  // NAME 2: what it holds
 	bool SortReverse;									// +0xE8 (the option 'Inv_Sort_Vault_Reverse')  // NAME 3 agree qwen+sonnet: the option's
 	std::string FilterName;								// +0xEC (the option 'Inv_Filter_Vault')  // NAME 2: the option's

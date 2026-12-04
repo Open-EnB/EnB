@@ -36,13 +36,13 @@ struct UnknownMountSlotStruct	// NAME 1: neutral (D10)
 // The equipment window (0x154 bytes, tables 0xAF4C74 / 0xAF4C68 / 0xAF4C5C; pdaint.cpp's set-up 0x693230 makes it: the key
 // 'Equipment', the PDA's window 1): the 'tsi07a' mesh, six weapon, six device and three component slots, the stats panel,
 // the ship's PIP and its name
-class UIPdaEquipClass : public InventoryInterface	// NAME 3 agree qwen+sonnet: (2 d24) / class-from-file (D24) for app\Client\ui_pda_equip.cpp
+class PDAEquipInterface : public InventoryInterface  // NAME 5 thunk confirmed; was UIPdaEquipClass: 9 of 12 slots land, chance 1.6e-21 over 58,690 (NS 2026-12-04)
 {
 public:
 	enum { NUM_WEAPONS = 6, NUM_DEVICES = 6, NUM_COMPONENTS = 3, NUM_FRAMES = 15 };	// NAME 3 agree qwen+sonnet [NUM_FRAMES, NUM_WEAPONS 1 neutral, NUM_DEVICES 1 neutral, NUM_COMPONENTS 1 neutral]: the set-up's loops ('w%02d', 's%02d', 'c%02d')
 	enum { LAST_WEAPON_SLOT = 5, FIRST_SYSTEM_SLOT = 6, LAST_SYSTEM_SLOT = 11, SHIELD_SLOT = 12, POWER_SLOT = 13, ENGINE_SLOT = 14 };	// NAME 2 builder: the asserts' (the last three: 0x5D2850's names)
-	UIPdaEquipClass(SpaceClientClass *client);					// 0x5D10C0 (the kind 11; deleting 0x5D1220)  // NAME 3 agree qwen+sonnet [client 3 agree]: what the PDA passes
-	virtual ~UIPdaEquipClass();							// 0x5D1A00
+	PDAEquipInterface(SpaceClientClass *client);					// 0x5D10C0 (the kind 11; deleting 0x5D1220)  // NAME 3 agree qwen+sonnet [client 3 agree]: what the PDA passes
+	virtual ~PDAEquipInterface();							// 0x5D1A00  // NAME 5 thunk confirmed
 	virtual void One_Time();							// +0x54 0x5D1250 (FAIL_IF '!InterfaceMesh' l.110)  // NAME 5 thunk confirmed; was Unknown_54: 6 of 8 hierarchy slots land, chance 4.6e-9 (FS 2026-12-04); hash-identical to Use_Time: the code (the base calls the set-up slot +0x10, MFDInterface's is a set-up body) chooses
 	virtual void Activate();							// +0x58 0x5D1CA0 (FAIL_IF '!InterfaceMesh' l.221, G_ASSERT 'attach' l.235)  // NAME 2 d24: override of the NAME 5 virtual
 	virtual void Deactivate();							// +0x5C 0x5D20E0 (FAIL_IF '!InterfaceMesh' l.260)	// NAME 5 thunk confirmed; was Unknown_5C: override of the slot the rows name (0x40182F, 0x403D5A, 0x40508D)

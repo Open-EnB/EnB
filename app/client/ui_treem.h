@@ -49,11 +49,11 @@ struct UITreeMLineStruct  // NAME 1: neutral (D10)
 };
 
 // The tree (0xF8 bytes, tables 0xAF9110 / 0xAF9104 / 0xAF90F8)
-class UITreeMClass : public InterfaceMemberClass	// NAME 2 d24: class-from-file (D24) for app\Client\ui_treem.cpp
+class TreeMenuInterface : public InterfaceMemberClass  // NAME 5 thunk confirmed; was UITreeMClass: 7 of 22 slots land, chance 3.7e-11 over 1.29M (NS 2026-12-04)
 {
 public:
-	UITreeMClass(UIMeshClass &mesh, UIViewClass *view, LayerClass *layer, const char *format, bool owns_strings);	// 0x654860 (ret 0x14)  // NAME 1 [view, layer, format, owns_strings]: what it does with them; [mesh] the assert's
-	virtual ~UITreeMClass();							// 0x654E50 (deleting 0x654D80)
+	TreeMenuInterface(UIMeshClass &mesh, UIViewClass *view, LayerClass *layer, const char *format, bool owns_strings);	// 0x654860 (ret 0x14)  // NAME 5 thunk confirmed [view 2, layer 2, format 2, owns_strings 2, mesh 2]
+	virtual ~TreeMenuInterface();							// 0x654E50 (deleting 0x654D80)  // NAME 5 thunk confirmed
 	virtual void One_Time();							// 0x654E30 (empty)  // NAME 5 thunk confirmed; was Unknown_54: 6 of 8 hierarchy slots land, chance 4.6e-9 (FS 2026-12-04); hash-identical to Use_Time: the code (the base calls the set-up slot +0x10, MFDInterface's is a set-up body) chooses
 	virtual void Activate();							// 0x655330 (opens: the lines shown, the scroll bar set)  // NAME 2 d24: override of the NAME 5 virtual
 	virtual void Deactivate();							// 0x655420 (closes when active)	// NAME 5 thunk confirmed; was Unknown_5C: override of the slot the rows name (0x40182F, 0x403D5A, 0x40508D)

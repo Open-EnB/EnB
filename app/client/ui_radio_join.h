@@ -11,11 +11,11 @@
 class UnknownTextGadgetClass;
 
 // The private channel's join window (0xBC bytes, tables 0xAF6C5C / 0xAF6C50 / 0xAF6C44)
-class UIRadioJoinClass : public ChatPanelUIBase	// NAME 3 agree qwen+sonnet: neutral, after its title 'Join Private Channel'
+class RadioSelectInterface : public ChatPanelUIBase  // NAME 5 thunk confirmed; was UIRadioJoinClass: 8 of 10 slots land, chance 3.3e-19 over 28,300 (NS 2026-12-04)
 {
 public:
-	UIRadioJoinClass(SpaceClientClass *client, int state);		// 0x5EAB40 (deleting 0x5EAB90)  // NAME 3 agree qwen+sonnet [client 1 neutral, state 1 neutral]: what the members hold
-	virtual ~UIRadioJoinClass();						// 0x5EABC0
+	RadioSelectInterface(SpaceClientClass *client, int state);		// 0x5EAB40 (deleting 0x5EAB90)  // NAME 3 agree qwen+sonnet [client 1 neutral, state 1 neutral]: what the members hold
+	virtual ~RadioSelectInterface();						// 0x5EABC0  // NAME 5 thunk confirmed
 	virtual void One_Time();							// +0x54 0x5EAC50 ('cht03': the buttons 'EXIT', 'TEXT_FIELD', 'BUTTON01', 'BUTTON03', the text box 'TEXTFIELD_Cht03')  // NAME 5 thunk confirmed; was Unknown_54: 6 of 8 hierarchy slots land, chance 4.6e-9 (FS 2026-12-04); hash-identical to Use_Time: the code (the base calls the set-up slot +0x10, MFDInterface's is a set-up body) chooses
 	virtual void Activate();							// +0x58 0x5EADD0  // NAME 2 d24: override of the NAME 5 virtual
 	virtual void Deactivate();							// +0x5C 0x5EAEA0	// NAME 5 thunk confirmed; was Unknown_5C: override of the slot the rows name (0x40182F, 0x403D5A, 0x40508D)

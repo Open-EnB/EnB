@@ -161,11 +161,11 @@ struct ViewUnknown34MessageStruct	// NAME 1: neutral (D10): a box queued while o
 	bool HideOnKey;										// +0x09  // NAME 1: 0x588A20 hides the box instead of keeping the key
 	int Width;											// +0x0C  // NAME 1: the text's split width (0x588DC0)
 };
-class ViewUnknown34Class : public InterfaceMemberClass	// NAME 1: neutral (D10)
+class DialogBoxInterface : public InterfaceMemberClass  // NAME 5 thunk confirmed; was ViewUnknown34Class: 7 of 12 slots land, chance 3.9e-14 over 1.29M (NS 2026-12-04)
 {
 public:
-	ViewUnknown34Class(UIViewClass *view, const LayerClass &layer);	// 0x5875C0 (0x1F8 bytes; UIViewClass's Init 0x65A820 makes it over a layer of its +0x1C scene and +0x20 camera)  // NAME 1 [view, layer]: what 0x65A820 passes
-	virtual ~ViewUnknown34Class();						// 0x587A10 (deleting 0x587900)
+	DialogBoxInterface(UIViewClass *view, const LayerClass &layer);	// 0x5875C0 (0x1F8 bytes; UIViewClass's Init 0x65A820 makes it over a layer of its +0x1C scene and +0x20 camera)  // NAME 5 thunk confirmed [view 2, layer 2]
+	virtual ~DialogBoxInterface();						// 0x587A10 (deleting 0x587900)  // NAME 5 thunk confirmed
 	bool Unknown_5898F0(float x, float y);				// 0x5898F0 (gd_text_editor.cpp's 0x6735A0: the point on one of its gadgets)  // NAME 1 [x, y]: slot +0x30's
 	void Update_Browser();								// 0x588870 (UIViewClass's +0x14 0x65B470: the HTML box's browser)	// NAME 3 agree qwen+sonnet; was Unknown_588870
 	void Unknown_588A70(const char *type, bool follow_mouse, const char *text, int width, bool hide_on_key, bool flush);	// 0x588A70 (102 callers; GROUP 30, DIALOG 98: "GROUP_INVITE", "OK", "YES_NO", "OK_CANCEL", "server_message")  // NAME 1 [type, follow_mouse, text, width, hide_on_key, flush]: what the function does with them
@@ -274,7 +274,7 @@ public:
 	void Unknown_65B6C0(const Vector2 &coords, Vector2 *norm);	// 0x65B6C0 (FAIL_IF '!norm', 'width == 0.0f', 'height == 0.0f': the view plane to 0..1)  // NAME 2 [norm]: the FAIL_IF's; NAME 1 [coords]: its counterpart in 0x65B650
 	bool Add_PIP_Scene(const RefCountPtr<SimpleSceneClass> &scene, const RefCountPtr<CameraClass> &camera, float poly_budget, unsigned int sort_level);	// 0x65B7A0 (+0x1C's Add_PIP_Scene 0x6DA6F0)	// NAME 5 thunk probable [scene 1, camera 1, poly_budget 1, sort_level 1]; was Unknown_65B7A0
 	bool Remove_PIP_Scene(const RefCountPtr<SimpleSceneClass> &scene);	// 0x65B7E0 (+0x1C's Remove_PIP_Scene 0x6DA730)	// NAME 5 thunk probable [scene 1]; was Unknown_65B7E0
-	ViewUnknown34Class *Get_Unknown34() { return(Unknown34); }	// inline (GROUP 30 and DIALOG 98 read it into eax first)  // NAME 1: neutral (D10): the member it returns
+	DialogBoxInterface *Get_Unknown34() { return(Unknown34); }	// inline (GROUP 30 and DIALOG 98 read it into eax first)  // NAME 1: neutral (D10): the member it returns
 
 	ClientTaskClass *Unknown14;							// +0x14 (the constructor's task)
 	int Unknown18;										// +0x18 (the constructor's arg: the view's kind, 0..6, that 0x65AB10 sets the cameras by)
@@ -284,7 +284,7 @@ public:
 	CameraClass *Unknown28;								// +0x28 (slot +0x4C)
 	GadgetListManagerClass *Unknown2C;					// +0x2C (Init 0x65A820 makes it, 0x4C bytes; the destructor deletes it)
 	ToolTipClass *ToolTip;					// +0x30 (Init makes it, 0x70 bytes; Shutdown deletes it)	// NAME 3 agree qwen+sonnet; was Unknown30
-	ViewUnknown34Class *Unknown34;						// +0x34 (uiview.cpp's constructors 0x65A6C0 / 0x65B810 set it; cpacket.cpp's GROUP 30 and DIALOG 98 call it)
+	DialogBoxInterface *Unknown34;						// +0x34 (uiview.cpp's constructors 0x65A6C0 / 0x65B810 set it; cpacket.cpp's GROUP 30 and DIALOG 98 call it)  // NAME 2 builder [Unknown34 1]
 	Vector2 ViewPlaneMin;									// +0x38 the view plane's min (0x65B570: the camera's, scaled by its z)	// NAME 3 agree qwen+sonnet; was Unknown38
 	Vector2 ViewPlaneMax;									// +0x40 the view plane's max	// NAME 3 agree qwen+sonnet; was Unknown40
 	CameraEffectsClass *CameraEffects;					// +0x48 (the constructors clear it; the main view's constructor makes it)  // NAME 2 builder: the scripted movie's G_ASSERT 'CameraEffects' (0x808220)

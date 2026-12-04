@@ -30,7 +30,7 @@
 // 0xBF92D0 is Matrix3D::RotateZ90 (matrix3d.obj's 8th initialiser 0x8C2380 fills it with 0 -1 0 / 1 0 0 / 0 0 1; P3, run 2026-11-24-night)
 
 // 0x5C73B0
-UIMountClass::UIMountClass(SpaceClientClass *client, CameraClass *camera, int kind, int unused) :
+MountEquipInterface::MountEquipInterface(SpaceClientClass *client, CameraClass *camera, int kind, int unused) :
 	InventoryInterface(client, kind),
 	Camera(camera),
 	Model(0),
@@ -46,14 +46,14 @@ UIMountClass::UIMountClass(SpaceClientClass *client, CameraClass *camera, int ki
 }
 
 // 0x5C74A0
-void UIMountClass::One_Time()
+void MountEquipInterface::One_Time()
 {
 	InventoryInterface::One_Time();
 	Build_Mount_Points();
 }
 
 // 0x5C74D0
-UIMountClass::~UIMountClass()
+MountEquipInterface::~MountEquipInterface()  // NAME 5 thunk confirmed
 {
 	Clear();
 	Camera->Release_Ref();
@@ -61,7 +61,7 @@ UIMountClass::~UIMountClass()
 }
 
 // 0x5C7570
-void UIMountClass::Activate()
+void MountEquipInterface::Activate()
 {
 	InterfaceSortScopeClass scope(this);
 	Build_Mount_Points();
@@ -72,7 +72,7 @@ void UIMountClass::Activate()
 }
 
 // 0x5C7600
-void UIMountClass::Deactivate()
+void MountEquipInterface::Deactivate()
 {
 	Hide();
 	InventoryInterface::Deactivate();
@@ -192,7 +192,7 @@ void UIMountClass::Deactivate()
 
 
 // 0x5C7630
-void UIMountClass::Toggle()
+void MountEquipInterface::Toggle()
 {
 	int i;
 	if (!Shown) {
@@ -261,7 +261,7 @@ void UIMountClass::Toggle()
 
 
 // 0x5C77A0
-void UIMountClass::Build_Mount_Points()
+void MountEquipInterface::Build_Mount_Points()
 {
 	if (Built) return;
 	Clear();
@@ -478,7 +478,7 @@ void UIMountClass::Build_Mount_Points()
 }
 
 // 0x5C85D0
-void UIMountClass::Clear()
+void MountEquipInterface::Clear()
 {
 	Hide();
 	for (int i = 0; i < (int)Buttons.size(); i++) {

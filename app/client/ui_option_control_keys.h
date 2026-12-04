@@ -9,7 +9,7 @@
 
 class FontSys;
 class GadgetSlider;
-class ViewUnknown34Class;
+class DialogBoxInterface;
 class KeyPressGadget;			// gd_key_press.h's (0x66A700, 0x48 bytes: the key pressed while it is on)
 struct KeyMappingStruct;		// control_keys_manager.h's
 
@@ -47,7 +47,7 @@ public:
 	KeyPressGadget *KeyPress;							// +0x16C (id 14)  // NAME 2: its class
 	KeyMappingStruct *EditKey;							// +0x170 (the mapping whose key the gadget takes)  // NAME 2: what it holds
 	bool EditPrimary;									// +0x174 (true: its first key; false: its second)  // NAME 2: what it holds
-	RefCountPtr<ViewUnknown34Class> DialogBoxUI;		// +0x178  // NAME 2 builder: the FAIL_IF '!DialogBoxUI'
+	RefCountPtr<DialogBoxInterface> DialogBoxUI;		// +0x178  // NAME 2 builder: the FAIL_IF '!DialogBoxUI'
 	const char *DialogBoxID;							// +0x17C  // NAME 2 builder: the FAIL_IF '!DialogBoxID'
 	bool Mode;											// +0x180 (the constructor's; false: ok and cancel go back to the chat panel's page 1)  // NAME 3 agree qwen+sonnet: as OptionCheckInterface's
 	GadgetClass *Buttons[CONTROL_KEYS_ROWS];			// +0x184 'exit', 'BUTTON03', 'BUTTON00'-'BUTTON02', 'TOP_BUTTON00'-'05' (ids 1-11)  // NAME 2: what they are

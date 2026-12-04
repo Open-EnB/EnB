@@ -626,7 +626,7 @@ static const char *Unknown_B8A8D8[10] = { "terren_space_ship_undock_1.wav", "jen
 
 
 
-// (UIStarbaseUnknown1F8Class: sbaseview.h, for the starbase interface's RefCountPtr at +0x1F8; these lines kept blank)
+// (StarbaseActionInterface: sbaseview.h, for the starbase interface's RefCountPtr at +0x1F8; these lines kept blank)
 
 
 
@@ -692,7 +692,7 @@ void StarbaseInterface::One_Time()
 		Unknown64.Unknown_6870E0(UnknownB8, 0x2D, View, true, false);
 		Unknown_5BB4F0(UnknownB8);
 		Unknown_Model()->Set_Ignore_LOD_Cost(true);
-		Unknown1F8 = Create_NEW(new UIStarbaseUnknown1F8Class(Client->As_Space_Client()));
+		Unknown1F8 = Create_NEW(new StarbaseActionInterface(Client->As_Space_Client()));
 		Unknown1F8->One_Time();
 		WW3D::Enable_Overbright_Modify_On_Load(true);
 		UnknownC0.D = new UIStarbaseUnknownCCClass;

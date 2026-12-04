@@ -638,7 +638,7 @@ void OptionControlKeysInterface::Set_Key_Text(GadgetClass *bttn, const std::stri
 /*
 **	Notes.
 **	Object 0x5CA010-0x5CC34F: the constructor 0x5CA010 opens it, after ui_option_check.cpp's adjustor thunks; the
-**	template instances 0x5CC250 (the vector's _Tidy), 0x5CC290 / 0x5CC2C0 (RefCountPtr<ViewUnknown34Class>'s Create_Peek
+**	template instances 0x5CC250 (the vector's _Tidy), 0x5CC290 / 0x5CC2C0 (RefCountPtr<DialogBoxInterface>'s Create_Peek
 **	and destructor) and this page's adjustor thunks 0x5CC330 / 0x5CC340 close it; ui_option_font.cpp's 0x5CC350 follows.
 **	The chat panel's request 8 makes it (the options' main page's 'Control' button). Set_Context is inlined into
 **	Unknown_54 and Unknown_68, Key_To_Context into Unknown_68; Context_To_Key has no caller.

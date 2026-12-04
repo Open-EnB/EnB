@@ -281,7 +281,7 @@ bool PetitionEntryInterface::Show_Dialog(const char *type)
 {
 	if (Confirm) return(false);
 	LayerClass layer((SceneClass *)View->Unknown_50(), (CameraClass *)View->Unknown_54());
-	Confirm = Create_NEW(new ViewUnknown34Class(View, layer));
+	Confirm = Create_NEW(new DialogBoxInterface(View, layer));
 	Confirm->One_Time();
 	View->Unknown_6B4940(Confirm.Peek());
 	Confirm->Unknown_588A70(type, false, NULL, 0, false, false);
@@ -349,11 +349,11 @@ bool PetitionEntryInterface::Has_Printable(const char *text, unsigned int count)
 
 /*
 **	Notes.
-**	Object 0x5D46E0-0x5D573F: 0x5D56C0 is Create_NEW<ViewUnknown34Class> (out of line, Show_Dialog's), 0x5D5720 /
+**	Object 0x5D46E0-0x5D573F: 0x5D56C0 is Create_NEW<DialogBoxInterface> (out of line, Show_Dialog's), 0x5D5720 /
 **	0x5D5730 the adjustor thunks of the second and third tables; ui_petition_player.cpp's 0x5D5740 follows. The
 **	ui_option_main.cpp pattern (ChatPanelUIBase), the window's parts as ui_log.cpp's (the slider, the editor over
 **	'message', a text gadget over 'Entry_Field00').
-**	The dialog's answers (ViewUnknown34Class::Unknown_5890B0): 0 none yet, 1 yes, 2 no (the assert 'choice ==
+**	The dialog's answers (DialogBoxInterface::Unknown_5890B0): 0 none yet, 1 yes, 2 no (the assert 'choice ==
 **	USER_SELECT_NO' takes the default case past 0 and 1, the client compares 2; inv_transaction.cpp's enum gives 1 for
 **	its drop dialog).
 **	The button table names 'EXIT_BUTTON' with the font style 'BACK_hsi02a' and 'Entry_Field00' as button 4 (the

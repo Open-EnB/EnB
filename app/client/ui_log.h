@@ -13,11 +13,11 @@ class GadgetSlider;
 class TextEditorGadget;
 class UnknownTextGadgetClass;
 
-class UILogClass : public ChatPanelUIBase	// NAME 1: neutral, after its tooltip section 'UI_LOG'
+class LogEntryInterface : public ChatPanelUIBase  // NAME 5 thunk confirmed; was UILogClass: 9 of 15 slots land, chance 3.4e-21 over 13,844 (NS 2026-12-04)
 {
 public:
-	UILogClass(SpaceClientClass *client);						// 0x5AAE40  // NAME 3 agree qwen+sonnet [client, UILogClass 2 builder]: ChatPanelUIBase's
-	virtual ~UILogClass();								// 0x5AAF60 (deleting 0x5AAF30)	// NAME 2 builder
+	LogEntryInterface(SpaceClientClass *client);						// 0x5AAE40  // NAME 3 agree qwen+sonnet [client, LogEntryInterface 2 builder]: ChatPanelUIBase's
+	virtual ~LogEntryInterface();								// 0x5AAF60 (deleting 0x5AAF30)	// NAME 2 builder
 	virtual void One_Time();							// +0x54 0x5AB030 ('log00a', 'fa_log00a.ini': the buttons, the slider, the editor, the page entry)  // NAME 5 thunk confirmed; was Unknown_54: 6 of 8 hierarchy slots land, chance 4.6e-9 (FS 2026-12-04); hash-identical to Use_Time: the code (the base calls the set-up slot +0x10, MFDInterface's is a set-up body) chooses
 	virtual void Activate();							// +0x58 0x5AB3F0 (activated: the page from the options, loaded)  // NAME 2 d24: override of the NAME 5 virtual
 	virtual void Update_Render();							// +0x60 0x5AB510 (every frame)  // NAME 5 thunk confirmed; was Unknown_60: 19 of 25 hierarchy slots land, chance 3.7e-20 (FS 2026-12-04); hash-identical to Kill_Clear_Gadget: the code (a per-frame update) chooses

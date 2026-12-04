@@ -750,7 +750,7 @@ void SpaceClientClass::Unknown_7429B0()
 		UIViewClass *ui_view = CurrentView->Unknown_1C();
 
 		FAIL_IF(!ui_view) return;
-		ViewUnknown34Class *dialog = ui_view->Get_Unknown34();
+		DialogBoxInterface *dialog = ui_view->Get_Unknown34();  // NAME 2 builder [dialog 2]
 
 		FAIL_IF(!dialog) return;
 		int button = dialog->Unknown_5890B0("YES_NO");
@@ -3486,7 +3486,7 @@ bool SpaceClientClass::Handle_Command(const char *text)
 	if (stricmp(text, "/resetship") == 0) {
 		if (CurrentView && Unknown1378 == 0) {
 			UIViewClass *ui_view = CurrentView->Unknown_1C();	// NAME 2 builder
-			ViewUnknown34Class *dialog;	// NAME 2 builder
+			DialogBoxInterface *dialog;	// NAME 2 builder
 			if (ui_view && (dialog = ui_view->Get_Unknown34()) != NULL) {
 				Unknown1378 = 1;
 				dialog->Unknown_588A70("YES_NO", 0, "This will reset all ship systems, leaving you vulnerable to attack.  Are you sure you want to continue?", 0x140, 0, 0);
@@ -4742,7 +4742,7 @@ void SpaceClientClass::Unknown_74E580(const char *text, const char *type, const 
 	UIViewClass *ui_view = CurrentView->Unknown_1C();
 
 	FAIL_IF(!ui_view) return;
-	ViewUnknown34Class *dialog = ui_view->Get_Unknown34();
+	DialogBoxInterface *dialog = ui_view->Get_Unknown34();  // NAME 2 builder [dialog 2]
 
 	FAIL_IF(!dialog) return;
 	dialog->Unknown_588A70(type, 0, text, 0x140, 0, 0);
@@ -4762,7 +4762,7 @@ void SpaceClientClass::Unknown_74E710(const std::string &message, int id, int ty
 	switch (type) {
 		case 0:
 		{
-			ViewUnknown34Class *dialog = ui_view->Get_Unknown34();
+			DialogBoxInterface *dialog = ui_view->Get_Unknown34();  // NAME 2 builder [dialog 2]
 
 
 			FAIL_IF(!dialog) return;
@@ -4805,7 +4805,7 @@ void SpaceClientClass::Unknown_74EDB0()
 	UIViewClass *ui_view = CurrentView->Unknown_1C();
 
 	FAIL_IF(!ui_view) return;
-	ViewUnknown34Class *dialog = ui_view->Get_Unknown34();
+	DialogBoxInterface *dialog = ui_view->Get_Unknown34();  // NAME 2 builder [dialog 2]
 
 	FAIL_IF(!dialog) return;
 	bool changed = false;
@@ -4979,7 +4979,7 @@ void SpaceClientClass::Unknown_74F5C0()
 	UIViewClass *ui_view = CurrentView->Unknown_1C();
 
 	FAIL_IF(!ui_view) return;
-	ViewUnknown34Class *dialog = ui_view->Get_Unknown34();
+	DialogBoxInterface *dialog = ui_view->Get_Unknown34();  // NAME 2 builder [dialog 2]
 
 	FAIL_IF(!dialog) return;
 	if (strcmp(dialog->Type, "CONFIRMED_ACTION_DIALOG") == 0) {
@@ -5029,7 +5029,7 @@ void SpaceClientClass::Unknown_74FA30()
 	UIViewClass *ui_view = CurrentView->Unknown_1C();
 
 	FAIL_IF(!ui_view) return;
-	ViewUnknown34Class *dialog = ui_view->Get_Unknown34();
+	DialogBoxInterface *dialog = ui_view->Get_Unknown34();  // NAME 2 builder [dialog 2]
 
 	FAIL_IF(!dialog) return;
 	std::deque<int> &confirmedlist = Unknown11AC[0]; std::deque<int> &timedlist = Unknown120C[0];	// NAME 2 builder [confirmedlist]: the FAIL_IF's  // NAME 1 [timedlist]: 0x74EB00's queue
@@ -5364,7 +5364,7 @@ void SpaceClientClass::Unknown_751460(int points_total, int points_spent)
 	UIViewClass *ui_view = CurrentView->Unknown_1C();
 
 	FAIL_IF(!ui_view) return;
-	ViewUnknown34Class *dialog = ui_view->Get_Unknown34();
+	DialogBoxInterface *dialog = ui_view->Get_Unknown34();  // NAME 2 builder [dialog 2]
 
 	FAIL_IF(!dialog) return;
 	Unknown14F4 = points_total - points_spent;
@@ -5408,7 +5408,7 @@ void SpaceClientClass::Unknown_751660()
 	UIViewClass *ui_view = CurrentView->Unknown_1C();
 
 	FAIL_IF(!ui_view) return;
-	ViewUnknown34Class *dialog = ui_view->Get_Unknown34();
+	DialogBoxInterface *dialog = ui_view->Get_Unknown34();  // NAME 2 builder [dialog 2]
 
 	FAIL_IF(!dialog) return;
 	int button = dialog->Unknown_5890B0("SPEND_BUDDY_POINTS");

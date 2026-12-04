@@ -37,7 +37,7 @@ static const char *UIScanButtonNames[] = {	// NAME 2: what it holds
 
 // @0x60D800
 ScannerInterface::ScannerInterface(UIViewClass *view, LayerClass *layer) :
-	Unknown5BE980Class(view, NULL, *layer),
+	TargetMFDInterface(view, NULL, *layer),
 	UIMesh(NULL),
 	Unknown198(-1),
 	Verb(NULL),
@@ -237,7 +237,7 @@ void ScannerInterface::One_Time()
 		ConFont->Set_Sort_Level(sort);
 		FactionFont->Set_Sort_Level(sort);
 	}
-	Unknown5BE980Class::One_Time();
+	TargetMFDInterface::One_Time();
 }
 
 // @0x60DEA0 (out of line, no caller; inline in 0x60D8D0): the 'TSI08A' mesh, placed at the screen's lower right, as the display's model

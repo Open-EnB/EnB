@@ -14,8 +14,8 @@ static const char *Unknown5DD960ButtonNames[] = {	// NAME 2: what it holds
 
 
 // @0x5DD960
-Unknown5DD960Class::Unknown5DD960Class(UIViewClass *view, UIMeshClass *mesh, const LayerClass &layer) :
-	Unknown5BE4F0Class(view, mesh->Peek_Object(), layer)
+PlayerShipInterface::PlayerShipInterface(UIViewClass *view, UIMeshClass *mesh, const LayerClass &layer) :  // NAME 5 thunk confirmed
+	PlayerMFDInterface(view, mesh->Peek_Object(), layer)
 {
 	for (int i = 1; i < 4; i++) {
 		GadgetClass *&gadget = Buttons[i]; gadget = new ButtonGadgetClass(mesh, Unknown5DD960ButtonNames[i], layer, 0x55, 3);	// NAME 2 builder [gadget 2]: the button slot
@@ -24,24 +24,24 @@ Unknown5DD960Class::Unknown5DD960Class(UIViewClass *view, UIMeshClass *mesh, con
 }
 
 // @0x5DDAE0
-Unknown5DD960Class::~Unknown5DD960Class()
+PlayerShipInterface::~PlayerShipInterface()  // NAME 5 thunk confirmed
 {
 }
 
 // @0x5DDB20
-void Unknown5DD960Class::Activate()
+void PlayerShipInterface::Activate()
 {
 	MFDInterface::Activate();
 }
 
 // @0x5DDB40
-void Unknown5DD960Class::Deactivate()
+void PlayerShipInterface::Deactivate()
 {
 	MFDInterface::Deactivate();
 }
 
 // @0x5DDB60
-bool Unknown5DD960Class::Process_Input(int key)
+bool PlayerShipInterface::Process_Input(int key)
 {
 	SpaceClientClass *sclient = (SpaceClientClass *)Client;
 	switch (key - 5) {
@@ -62,7 +62,7 @@ bool Unknown5DD960Class::Process_Input(int key)
 }
 
 // @0x5DDC20
-void Unknown5DD960Class::Update_Render()
+void PlayerShipInterface::Update_Render()
 {
 	MFDInterface::Update_Render();
 }
@@ -81,5 +81,5 @@ void Unknown5DD960Class::Update_Render()
 **   0x5DDC90).
 ** - Unknown_68's switch is on key - 5 (cases 1 to 3): the client's lea eax, [edx - 5] before the decrements; on the
 **   key itself (cases 6 to 8) VC6 subtracts 6 at once.
-** - Unknown_58 / 5C / 60 only call MFDInterface's (Unknown5BE4F0Class has none of its own); VC6 makes each a jmp.
+** - Unknown_58 / 5C / 60 only call MFDInterface's (PlayerMFDInterface has none of its own); VC6 makes each a jmp.
 */

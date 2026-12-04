@@ -40,7 +40,7 @@ void UIViewClass::Init()
 	Unknown20 = Create_NEW(new CameraClass);
 	Unknown_40();
 	ToolTip = new ToolTipClass(this);
-	Unknown34 = new ViewUnknown34Class(this, LayerClass(Unknown1C, Unknown20.Peek()));
+	Unknown34 = new DialogBoxInterface(this, LayerClass(Unknown1C, Unknown20.Peek()));
 	Unknown34->One_Time();
 	Unknown_6B4940(Unknown34);
 }

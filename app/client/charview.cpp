@@ -110,7 +110,7 @@ inline void CharacterViewClass::Unknown_Inline_Platform()
 
 
 
-#include "ui_combobox.h"	// (ui_registration.h's members use UIComboBoxClass)
+#include "ui_combobox.h"	// (ui_registration.h's members use ComboboxInterface)
 #include "textgadg.h"
 #include "gd_uimesh.h"
 

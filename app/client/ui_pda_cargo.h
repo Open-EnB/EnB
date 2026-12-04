@@ -11,7 +11,7 @@
 class SpaceClientClass;
 class RenderObjClass;
 class ButtonGadgetClass;		// gd_uimesh.h's buttons
-class UIComboBoxClass;			// ui_combobox.h's combo box (the filter)
+class ComboboxInterface;			// ui_combobox.h's combo box (the filter)
 class GadgetInvSlider;		// gd_inv_slider.h's inventory slider
 class PDAInterface;		// pdaint.h's PDA
 
@@ -38,7 +38,7 @@ public:
 	PDAInterface *PDA;								// +0xD0 (the constructor's)  // NAME 2: what it is
 	RefCountPtr<RenderObjClass> InterfaceMesh;			// +0xD4 ('TSI04A'; FAIL_IF '!InterfaceMesh')  // NAME 2 builder: the FAIL_IF's
 	ButtonGadgetClass *Buttons5[NUM_BUTTONS];			// +0xD8 ('BUTTON01' vault, 'BUTTON02' equipment, 'BUTTON03' sort / reverse, 'EXIT')  // NAME 1: neutral (the base has Buttons)
-	RefCountPtr<UIComboBoxClass> Filter;				// +0xEC ('filter', 'Combo01'; the items 0xB83834)  // NAME 3 agree qwen+sonnet: its sub-object's name
+	RefCountPtr<ComboboxInterface> Filter;				// +0xEC ('filter', 'Combo01'; the items 0xB83834)  // NAME 3 agree qwen+sonnet: its sub-object's name
 	GadgetInvSlider *Slider;							// +0xF0 (gadget 19)  // NAME 3 agree qwen+sonnet: its type's file
 	int SortIndex;										// +0xF4 (0..2: 'Inv_Sort%d_Name'; the option 'Inv_Sort_Cargo')  // NAME 3 agree qwen+sonnet: what it holds
 	bool SortReverse;									// +0xF8 (the option 'Inv_Sort_Cargo_Reverse')  // NAME 3 agree qwen+sonnet: the option's

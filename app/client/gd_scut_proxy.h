@@ -4,7 +4,7 @@
 **	Original location: unknown (PROVISIONAL, D137: the client holds no string of this file; notes in gd_scut_proxy.cpp)
 **
 **	Two gadget classes of the run 0x66C8F0-0x66CBF0, between gd_robj.cpp and gd_selct.cpp:
-**	  FullScreenGadgetClass   table 0xAFAB64, constructor 0x66C8F0, 0x40 bytes: a rectangle gadget over the whole
+**	  ScreenGadget   table 0xAFAB64, constructor 0x66C8F0, 0x40 bytes: a rectangle gadget over the whole
 **	                          640 x 480 screen in the last sort group (no caller in the client)
 **	  UIScutProxyGadgetClass  table 0xAFAC78, constructor 0x66C9C0, 0x80 bytes: the shortcut bar's proxy button
 **	                          (ui_scut.cpp makes one a button, 'bttn_%d_%02d'), over gd_proxy.h's RObjProxyGadgetClass:
@@ -23,11 +23,11 @@
 class UIScutBarClass;
 
 // A gadget over the whole screen, sorted last (0x40 bytes, table 0xAFAB64)
-class FullScreenGadgetClass : public RectangleGadgetClass  // NAME 2: what it covers
+class ScreenGadget : public RectangleGadgetClass  // NAME 5 thunk confirmed; was FullScreenGadgetClass: 3 of 3 slots land, chance 5.0e-7 over 560 (NS 2026-12-04)
 {
 public:
-	FullScreenGadgetClass(int arg);										// 0x66C8F0 (0, 0, 640, 480 and the argument to the base 0x660D30, then Set_Last_Sort_Group)  // NAME 1 [arg]: the base's fifth
-	virtual ~FullScreenGadgetClass();									// +0x00 0x66C9A0 (deleting 0x66C970)
+	ScreenGadget(int arg);										// 0x66C8F0 (0, 0, 640, 480 and the argument to the base 0x660D30, then Set_Last_Sort_Group)  // NAME 5 thunk confirmed [arg 2]
+	protected: virtual ~ScreenGadget(); public:					// +0x00 0x66C9A0 (deleting 0x66C970)  // NAME 5 thunk confirmed: protected virtual destructor (MAE; its scalar deleting destructor with it), NS-7 slots 3 of 3
 };
 
 // The shortcut bar's proxy button: shows the shortcut (an RenderObjGadgetClass) at its place on the bar (0x80 bytes, table 0xAFAC78)

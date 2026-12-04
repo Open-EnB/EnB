@@ -246,7 +246,7 @@ static void __stdcall Scene10C_Add_Slot(RenderObjClass *obj) { Trace("mainview s
 static void Scene10C_Remove_All_Slot() { Trace("mainview scene Remove_All_Render_Objects"); }	// slot 24 (0x514010)
 // The view slot +0x1C gives (UIViewClass 0x50B720 returns the view itself): Do_Frame's dialog helpers 0x7429B0, 0x74EDB0,
 // 0x751660 and 0x74F5C0 read its +0x34 dialog and the dialog's type at +0x18C. A zeroed dialog: no type matches
-static int Fake_Dialog_Storage[0x1F8 / sizeof(int)];	// sclient.h's ViewUnknown34Class (0x1F8 bytes): its functions are real (unknown_msgbox.cpp), its slots are Dialog_Table's zero slots
+static int Fake_Dialog_Storage[0x1F8 / sizeof(int)];	// sclient.h's DialogBoxInterface (0x1F8 bytes): its functions are real (unknown_msgbox.cpp), its slots are Dialog_Table's zero slots
 static void *Dialog_Table[64];
 static struct FakeUIViewStruct { char Unknown00[0x34]; void *Dialog; } Fake_UI_View = { { 0 }, Fake_Dialog_Storage };
 // SpaceClientClass::Unknown_742530 (the view switch, real since 2026-10-31) calls slot +0x7C (two arguments) of the PDA, the chat panel,
@@ -256,7 +256,7 @@ static void __stdcall Switch_7C_Slot(void *, int) {}
 static void __stdcall Switch_5C_Slot() {}
 static void *Switch_Pda[0xC0 / 4];			// SpaceClientClass +0x1284 (Test_Path puts the +0xA8 object in it)
 static void *Switch_Hot_Keys[0x84 / 4];		// SpaceClientClass +0x1290
-static void *Switch_Main_34[0x1F8 / 4];	// the main view's +0x34 object: sclient.h's ViewUnknown34Class (0x1F8 bytes; its 0x5890B0 is real: +0xB0, the button, stays 0)
+static void *Switch_Main_34[0x1F8 / 4];	// the main view's +0x34 object: sclient.h's DialogBoxInterface (0x1F8 bytes; its 0x5890B0 is real: +0xB0, the button, stays 0)
 // LocalInterfaceSort (local_interface_sort.cpp, real now) takes the view's slot +0x50 scene's sort list at +0x9C: a zeroed scene whose list
 // is a zeroed InterfaceStaticSortListClass (no current, front or back interface), so Set_Current_Front / Back swap nothing
 static char Fake_Sort_List[0x100];

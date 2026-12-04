@@ -15,20 +15,20 @@
 static const char *Unknown_B802A0[2] = { "yes", "no" };	// NAME 1: neutral (D10)
 
 // @0x59DEA0
-FoundersWindowClass::FoundersWindowClass(SpaceClientClass *client) :
+IconChangeInterface::IconChangeInterface(SpaceClientClass *client) :  // NAME 5 thunk confirmed
 	ChatPanelUIBase(client)
 {
 	memset(Buttons, 0, sizeof(Buttons));
 }
 
 // @0x59DF20
-FoundersWindowClass::~FoundersWindowClass()
+IconChangeInterface::~IconChangeInterface()  // NAME 5 thunk confirmed
 {
 	InterfaceMemberClass::Deactivate();
 }
 
 // @0x59DFA0
-void FoundersWindowClass::One_Time()
+void IconChangeInterface::One_Time()
 {
 	if (Load_Interface_Mesh("founders00a", "fa_founders00a.ini")) {
 		for (int i = 0; i < 2; i++) {
@@ -44,7 +44,7 @@ void FoundersWindowClass::One_Time()
 }
 
 // @0x59E110
-bool FoundersWindowClass::Process_Input(int key)
+bool IconChangeInterface::Process_Input(int key)
 {
 	switch (key) {
 		case 1:

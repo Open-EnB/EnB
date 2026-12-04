@@ -3,7 +3,7 @@
 **	This file is a reconstruction from the retail client.exe (SHA-256 249f8524...51c4).
 **	Original location: unknown (PROVISIONAL, D137: a neutral name; notes in unknown_5dd960.cpp)
 **
-**	A display over Unknown5BE4F0Class (ui_mfd.h) with three buttons 'face_button', 'target_button' and
+**	A display over PlayerMFDInterface (ui_mfd.h) with three buttons 'face_button', 'target_button' and
 **	'orient_button' (ids 6 / 7 / 8), each of which only says it is not implemented. Tables 0xAF5E60 / 0xAF5E54 /
 **	0xAF5E48 / 0xAF5E34; nothing in the client makes one.
 */
@@ -17,11 +17,11 @@ class UIMeshClass;
 class LayerClass;
 class GadgetClass;
 
-class Unknown5DD960Class : public Unknown5BE4F0Class	// NAME 1: neutral (D10)
+class PlayerShipInterface : public PlayerMFDInterface  // NAME 5 thunk confirmed; was Unknown5DD960Class: 7 of 8 slots land, chance 2.9e-15 over 1.29M (NS 2026-12-04)
 {
 public:
-	Unknown5DD960Class(UIViewClass *view, UIMeshClass *mesh, const LayerClass &layer);	// 0x5DD960  // NAME 1 [view, mesh, layer]: what it does with them
-	virtual ~Unknown5DD960Class();						// 0x5DDAE0 (deleting 0x5DDAB0)
+	PlayerShipInterface(UIViewClass *view, UIMeshClass *mesh, const LayerClass &layer);	// 0x5DD960  // NAME 5 thunk confirmed [view 2, mesh 2, layer 2]
+	virtual ~PlayerShipInterface();						// 0x5DDAE0 (deleting 0x5DDAB0)  // NAME 5 thunk confirmed
 	virtual void Activate();							// 0x5DDB20  // NAME 2 d24: override of the NAME 5 virtual
 	virtual void Deactivate();							// 0x5DDB40	// NAME 5 thunk confirmed; was Unknown_5C: override of the slot the rows name (0x40182F, 0x403D5A, 0x40508D)
 	virtual void Update_Render();							// 0x5DDC20  // NAME 5 thunk confirmed; was Unknown_60: 19 of 25 hierarchy slots land, chance 3.7e-20 (FS 2026-12-04); hash-identical to Kill_Clear_Gadget: the code (a per-frame update) chooses

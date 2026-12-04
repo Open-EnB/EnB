@@ -2086,8 +2086,9 @@
  },
  {
   "address": "0x696060",
-  "symbol": "??1?$RefCountPtr@VUIPdaEquipClass@@@@QAE@XZ",
-  "evidence": "PDAInterfaceClass::Unknown_54 0x693230 (also 0x693950) (pdaint.cpp): unwind funclet 0xABFDF3 'lea ecx, [ebp - 0x10]; jmp' reaches it, the same state's funclet in the object jumps to this symbol, and its body matches at 0x696060 (funclet-only callers, objmatch's tie-break never proposes it); FD 2026-11-15"
+  "symbol": "??1?$RefCountPtr@VPDAEquipInterface@@@@QAE@XZ",
+  "evidence": "PDAInterfaceClass::Unknown_54 0x693230 (also 0x693950) (pdaint.cpp): unwind funclet 0xABFDF3 'lea ecx, [ebp - 0x10]; jmp' reaches it, the same state's funclet in the object jumps to this symbol, and its body matches at 0x696060 (funclet-only callers, objmatch's tie-break never proposes it); FD 2026-11-15; thunk order (NS, run 2026-12-04): class PDAEquipInterface (was UIPdaEquipClass) lands in 9 of 12 slots, chance 1.6e-21 over 58,690 (proven)",
+  "replaces": "??1?$RefCountPtr@VUIPdaEquipClass@@@@QAE@XZ"
  },
  {
   "address": "0x6960D0",
@@ -2730,8 +2731,9 @@
  },
  {
   "address": "0x56CC70",
-  "symbol": "??1?$RefCountPtr@VUIComboBoxClass@@@@QAE@XZ",
-  "evidence": "ChatPanelInterface::Unknown_5689D0 0x5689D0 (also 0x5689D0, 0x5689D0, 0x5689D0, 0x5689D0, 0x5CF9B0, 0x5CFCE0, 0x656FF0, 0x6572F0) (ui_chat_panel.cpp; not exact: paired by its whole unwind map, 12 states, found at no other client function): unwind funclet 0xAB06B3 'lea ecx, [ebp - 0x7c]; jmp' reaches it, the same state's funclet in the object jumps to this symbol, and its body matches at 0x56CC70; FD2 2026-11-15 (C37)"
+  "symbol": "??1?$RefCountPtr@VComboboxInterface@@@@QAE@XZ",
+  "evidence": "ChatPanelInterface::Unknown_5689D0 0x5689D0 (also 0x5689D0, 0x5689D0, 0x5689D0, 0x5689D0, 0x5CF9B0, 0x5CFCE0, 0x656FF0, 0x6572F0) (ui_chat_panel.cpp; not exact: paired by its whole unwind map, 12 states, found at no other client function): unwind funclet 0xAB06B3 'lea ecx, [ebp - 0x7c]; jmp' reaches it, the same state's funclet in the object jumps to this symbol, and its body matches at 0x56CC70; FD2 2026-11-15 (C37); thunk order (NS, run 2026-12-04): class ComboboxInterface (was UIComboBoxClass) lands in 11 of 27 slots, chance 3.3e-24 over 7,682 (proven)",
+  "replaces": "??1?$RefCountPtr@VUIComboBoxClass@@@@QAE@XZ"
  },
  {
   "address": "0x58A030",
@@ -3731,9 +3733,9 @@
  },
  {
   "address": "0x5F2A80",
-  "symbol": "?Unknown_5F2A80@RegistrationInterface@@QAEX_NPAVUIComboBoxClass@@@Z",
-  "evidence": "byte-exact here in the tree's objects (verify 2026-11-17); the exact name it replaces matches no object since the source's retype (stale-name scan .work/sn/stale_scan.py, SN, 2026-11-17)",
-  "replaces": "?Unknown_5F2A80@RegistrationInterface@@QAEXHPAVUIComboBoxClass@@@Z"
+  "symbol": "?Unknown_5F2A80@RegistrationInterface@@QAEX_NPAVComboboxInterface@@@Z",
+  "evidence": "byte-exact here in the tree's objects (verify 2026-11-17); the exact name it replaces matches no object since the source's retype (stale-name scan .work/sn/stale_scan.py, SN, 2026-11-17); thunk order (NS, run 2026-12-04): class ComboboxInterface (was UIComboBoxClass) lands in 11 of 27 slots, chance 3.3e-24 over 7,682 (proven)",
+  "replaces": "?Unknown_5F2A80@RegistrationInterface@@QAEX_NPAVUIComboBoxClass@@@Z"
  },
  {
   "address": "0x5F33E0",
@@ -3809,9 +3811,9 @@
  },
  {
   "address": "0x696030",
-  "symbol": "?Create_NEW@@YA?AV?$RefCountPtr@VUIPdaEquipClass@@@@PAVUIPdaEquipClass@@@Z",
-  "evidence": "byte-exact here in the tree's objects (verify 2026-11-17); the exact name it replaces matches no object since the source's retype (stale-name scan .work/sn/stale_scan.py, SN, 2026-11-17)",
-  "replaces": "?Create_NEW@@YA?AV?$RefCountPtr@VUnknown5D10C0Class@@@@PAVUnknown5D10C0Class@@@Z"
+  "symbol": "?Create_NEW@@YA?AV?$RefCountPtr@VPDAEquipInterface@@@@PAVPDAEquipInterface@@@Z",
+  "evidence": "byte-exact here in the tree's objects (verify 2026-11-17); the exact name it replaces matches no object since the source's retype (stale-name scan .work/sn/stale_scan.py, SN, 2026-11-17); thunk order (NS, run 2026-12-04): class PDAEquipInterface (was UIPdaEquipClass) lands in 9 of 12 slots, chance 1.6e-21 over 58,690 (proven)",
+  "replaces": "?Create_NEW@@YA?AV?$RefCountPtr@VUIPdaEquipClass@@@@PAVUIPdaEquipClass@@@Z"
  },
  {
   "address": "0x6960A0",
@@ -4625,57 +4627,57 @@
  },
  {
   "address": "0x57A330",
-  "symbol": "?Update_Drop_Down@UIComboBoxClass@@QAEXXZ",
-  "evidence": "byte-exact here in the tree's objects (verify 2026-11-17); the exact name it replaces matches no object since the source's rename (stale-name scan .work/sn/stale_scan.py, SN, 2026-11-17)",
-  "replaces": "?Unknown_57A330@UIComboBoxClass@@QAEXXZ"
+  "symbol": "?Update_Drop_Down@ComboboxInterface@@QAEXXZ",
+  "evidence": "byte-exact here in the tree's objects (verify 2026-11-17); the exact name it replaces matches no object since the source's rename (stale-name scan .work/sn/stale_scan.py, SN, 2026-11-17); thunk order (NS, run 2026-12-04): class ComboboxInterface (was UIComboBoxClass) lands in 11 of 27 slots, chance 3.3e-24 over 7,682 (proven)",
+  "replaces": "?Update_Drop_Down@UIComboBoxClass@@QAEXXZ"
  },
  {
   "address": "0x57AAB0",
-  "symbol": "?Update_Rows@UIComboBoxClass@@QAEXXZ",
-  "evidence": "byte-exact here in the tree's objects (verify 2026-11-17); the exact name it replaces matches no object since the source's rename (stale-name scan .work/sn/stale_scan.py, SN, 2026-11-17)",
-  "replaces": "?Unknown_57AAB0@UIComboBoxClass@@QAEXXZ"
+  "symbol": "?Update_Rows@ComboboxInterface@@QAEXXZ",
+  "evidence": "byte-exact here in the tree's objects (verify 2026-11-17); the exact name it replaces matches no object since the source's rename (stale-name scan .work/sn/stale_scan.py, SN, 2026-11-17); thunk order (NS, run 2026-12-04): class ComboboxInterface (was UIComboBoxClass) lands in 11 of 27 slots, chance 3.3e-24 over 7,682 (proven)",
+  "replaces": "?Update_Rows@UIComboBoxClass@@QAEXXZ"
  },
  {
   "address": "0x57AC70",
-  "symbol": "?Select@UIComboBoxClass@@QAEXH@Z",
-  "evidence": "byte-exact here in the tree's objects (verify 2026-11-17); the exact name it replaces matches no object since the source's rename (stale-name scan .work/sn/stale_scan.py, SN, 2026-11-17)",
-  "replaces": "?Unknown_57AC70@UIComboBoxClass@@QAEXH@Z"
+  "symbol": "?Select@ComboboxInterface@@QAEXH@Z",
+  "evidence": "byte-exact here in the tree's objects (verify 2026-11-17); the exact name it replaces matches no object since the source's rename (stale-name scan .work/sn/stale_scan.py, SN, 2026-11-17); thunk order (NS, run 2026-12-04): class ComboboxInterface (was UIComboBoxClass) lands in 11 of 27 slots, chance 3.3e-24 over 7,682 (proven)",
+  "replaces": "?Select@UIComboBoxClass@@QAEXH@Z"
  },
  {
   "address": "0x57AD50",
-  "symbol": "?Select_Text@UIComboBoxClass@@QAEXPBD@Z",
-  "evidence": "byte-exact here in the tree's objects (verify 2026-11-17); the exact name it replaces matches no object since the source's rename (stale-name scan .work/sn/stale_scan.py, SN, 2026-11-17)",
+  "symbol": "?Select_Text@ComboboxInterface@@QAEXPBD@Z",
+  "evidence": "byte-exact here in the tree's objects (verify 2026-11-17); the exact name it replaces matches no object since the source's rename (stale-name scan .work/sn/stale_scan.py, SN, 2026-11-17); thunk order (NS, run 2026-12-04): class ComboboxInterface (was UIComboBoxClass) lands in 11 of 27 slots, chance 3.3e-24 over 7,682 (proven)",
   "replaces": "?Unknown_57AD50@UIComboBoxClass@@QAEXPBD@Z"
  },
  {
   "address": "0x57B1D0",
-  "symbol": "?Add_Items@UIComboBoxClass@@QAEXPAPBD@Z",
-  "evidence": "byte-exact here in the tree's objects (verify 2026-11-17); the exact name it replaces matches no object since the source's rename (stale-name scan .work/sn/stale_scan.py, SN, 2026-11-17)",
-  "replaces": "?Unknown_57B1D0@UIComboBoxClass@@QAEXPAPBD@Z"
+  "symbol": "?Add_Items@ComboboxInterface@@QAEXPAPBD@Z",
+  "evidence": "byte-exact here in the tree's objects (verify 2026-11-17); the exact name it replaces matches no object since the source's rename (stale-name scan .work/sn/stale_scan.py, SN, 2026-11-17); thunk order (NS, run 2026-12-04): class ComboboxInterface (was UIComboBoxClass) lands in 11 of 27 slots, chance 3.3e-24 over 7,682 (proven)",
+  "replaces": "?Add_Items@UIComboBoxClass@@QAEXPAPBD@Z"
  },
  {
   "address": "0x57B210",
-  "symbol": "?Clear_Items@UIComboBoxClass@@QAEXXZ",
-  "evidence": "byte-exact here in the tree's objects (verify 2026-11-17); the exact name it replaces matches no object since the source's rename (stale-name scan .work/sn/stale_scan.py, SN, 2026-11-17)",
-  "replaces": "?Unknown_57B210@UIComboBoxClass@@QAEXXZ"
+  "symbol": "?Clear_Items@ComboboxInterface@@QAEXXZ",
+  "evidence": "byte-exact here in the tree's objects (verify 2026-11-17); the exact name it replaces matches no object since the source's rename (stale-name scan .work/sn/stale_scan.py, SN, 2026-11-17); thunk order (NS, run 2026-12-04): class ComboboxInterface (was UIComboBoxClass) lands in 11 of 27 slots, chance 3.3e-24 over 7,682 (proven)",
+  "replaces": "?Clear_Items@UIComboBoxClass@@QAEXXZ"
  },
  {
   "address": "0x57B440",
-  "symbol": "?Close_Drop_Down@UIComboBoxClass@@QAEXXZ",
-  "evidence": "byte-exact here in the tree's objects (verify 2026-11-17); the exact name it replaces matches no object since the source's rename (stale-name scan .work/sn/stale_scan.py, SN, 2026-11-17)",
-  "replaces": "?Unknown_57B440@UIComboBoxClass@@QAEXXZ"
+  "symbol": "?Close_Drop_Down@ComboboxInterface@@QAEXXZ",
+  "evidence": "byte-exact here in the tree's objects (verify 2026-11-17); the exact name it replaces matches no object since the source's rename (stale-name scan .work/sn/stale_scan.py, SN, 2026-11-17); thunk order (NS, run 2026-12-04): class ComboboxInterface (was UIComboBoxClass) lands in 11 of 27 slots, chance 3.3e-24 over 7,682 (proven)",
+  "replaces": "?Close_Drop_Down@UIComboBoxClass@@QAEXXZ"
  },
  {
   "address": "0x57B570",
-  "symbol": "?Hide_Arrow@UIComboBoxClass@@QAEX_N@Z",
-  "evidence": "byte-exact here in the tree's objects (verify 2026-11-17); the exact name it replaces matches no object since the source's rename (stale-name scan .work/sn/stale_scan.py, SN, 2026-11-17)",
-  "replaces": "?Unknown_57B570@UIComboBoxClass@@QAEX_N@Z"
+  "symbol": "?Hide_Arrow@ComboboxInterface@@QAEX_N@Z",
+  "evidence": "byte-exact here in the tree's objects (verify 2026-11-17); the exact name it replaces matches no object since the source's rename (stale-name scan .work/sn/stale_scan.py, SN, 2026-11-17); thunk order (NS, run 2026-12-04): class ComboboxInterface (was UIComboBoxClass) lands in 11 of 27 slots, chance 3.3e-24 over 7,682 (proven)",
+  "replaces": "?Hide_Arrow@UIComboBoxClass@@QAEX_N@Z"
  },
  {
   "address": "0x57B5C0",
-  "symbol": "?Set_Hover_Only@UIComboBoxClass@@QAEXHH@Z",
-  "evidence": "byte-exact here in the tree's objects (verify 2026-11-17); the exact name it replaces matches no object since the source's rename (stale-name scan .work/sn/stale_scan.py, SN, 2026-11-17)",
-  "replaces": "?Unknown_57B5C0@UIComboBoxClass@@QAEXHH@Z"
+  "symbol": "?Set_Hover_Only@ComboboxInterface@@QAEXHH@Z",
+  "evidence": "byte-exact here in the tree's objects (verify 2026-11-17); the exact name it replaces matches no object since the source's rename (stale-name scan .work/sn/stale_scan.py, SN, 2026-11-17); thunk order (NS, run 2026-12-04): class ComboboxInterface (was UIComboBoxClass) lands in 11 of 27 slots, chance 3.3e-24 over 7,682 (proven)",
+  "replaces": "?Set_Hover_Only@UIComboBoxClass@@QAEXHH@Z"
  },
  {
   "address": "0x5B8B40",
@@ -10614,16 +10616,16 @@
  },
  {
   "address": "0x588480",
-  "symbol": "?Activate@ViewUnknown34Class@@UAEXXZ",
-  "evidence": "the virtual family renamed from n2m1 singles (thunk order probable, D290 (b) checks passed); R6 2026-11-28, symbols_named replaces row for the source rename",
-  "replaces": "?Unknown_58@ViewUnknown34Class@@UAEXXZ",
+  "symbol": "?Activate@DialogBoxInterface@@UAEXXZ",
+  "evidence": "the virtual family renamed from n2m1 singles (thunk order probable, D290 (b) checks passed); R6 2026-11-28, symbols_named replaces row for the source rename; thunk order (NS, run 2026-12-04): class DialogBoxInterface (was ViewUnknown34Class) lands in 7 of 12 slots, chance 3.9e-14 over 1.29M (proven)",
+  "replaces": "?Activate@ViewUnknown34Class@@UAEXXZ",
   "kind": "function"
  },
  {
   "address": "0x4042DC",
-  "symbol": "j_?Activate@ViewUnknown34Class@@UAEXXZ",
-  "evidence": "the virtual family renamed from n2m1 singles (thunk order probable, D290 (b) checks passed); R6 2026-11-28, symbols_named replaces row for the source rename",
-  "replaces": "j_?Unknown_58@ViewUnknown34Class@@UAEXXZ",
+  "symbol": "j_?Activate@DialogBoxInterface@@UAEXXZ",
+  "evidence": "the virtual family renamed from n2m1 singles (thunk order probable, D290 (b) checks passed); R6 2026-11-28, symbols_named replaces row for the source rename; thunk order (NS, run 2026-12-04): class DialogBoxInterface (was ViewUnknown34Class) lands in 7 of 12 slots, chance 3.9e-14 over 1.29M (proven)",
+  "replaces": "j_?Activate@ViewUnknown34Class@@UAEXXZ",
   "kind": "thunk"
  },
  {
@@ -11804,16 +11806,16 @@
  },
  {
   "address": "0x588A20",
-  "symbol": "?Process_Input@ViewUnknown34Class@@UAE_NH@Z",
-  "evidence": "the virtual family renamed from n2m1 singles (thunk order probable, D290 (b) checks passed); R6 2026-11-28, symbols_named replaces row for the source rename",
-  "replaces": "?Unknown_68@ViewUnknown34Class@@UAE_NH@Z",
+  "symbol": "?Process_Input@DialogBoxInterface@@UAE_NH@Z",
+  "evidence": "the virtual family renamed from n2m1 singles (thunk order probable, D290 (b) checks passed); R6 2026-11-28, symbols_named replaces row for the source rename; thunk order (NS, run 2026-12-04): class DialogBoxInterface (was ViewUnknown34Class) lands in 7 of 12 slots, chance 3.9e-14 over 1.29M (proven)",
+  "replaces": "?Process_Input@ViewUnknown34Class@@UAE_NH@Z",
   "kind": "function"
  },
  {
   "address": "0x417FBC",
-  "symbol": "j_?Process_Input@ViewUnknown34Class@@UAE_NH@Z",
-  "evidence": "the virtual family renamed from n2m1 singles (thunk order probable, D290 (b) checks passed); R6 2026-11-28, symbols_named replaces row for the source rename",
-  "replaces": "j_?Unknown_68@ViewUnknown34Class@@UAE_NH@Z",
+  "symbol": "j_?Process_Input@DialogBoxInterface@@UAE_NH@Z",
+  "evidence": "the virtual family renamed from n2m1 singles (thunk order probable, D290 (b) checks passed); R6 2026-11-28, symbols_named replaces row for the source rename; thunk order (NS, run 2026-12-04): class DialogBoxInterface (was ViewUnknown34Class) lands in 7 of 12 slots, chance 3.9e-14 over 1.29M (proven)",
+  "replaces": "j_?Process_Input@ViewUnknown34Class@@UAE_NH@Z",
   "kind": "thunk"
  },
  {
@@ -12490,9 +12492,9 @@
  },
  {
   "address": "0x588640",
-  "symbol": "?Deactivate@ViewUnknown34Class@@UAEXXZ",
-  "evidence": "thunk-order name (binary.md 5.11): the 2026-11-29 name census hash hit, run 2026-11-29 BB2; was ViewUnknown34Class::Unknown_5C",
-  "replaces": "?Unknown_5C@ViewUnknown34Class@@UAEXXZ"
+  "symbol": "?Deactivate@DialogBoxInterface@@UAEXXZ",
+  "evidence": "thunk-order name (binary.md 5.11): the 2026-11-29 name census hash hit, run 2026-11-29 BB2; was ViewUnknown34Class::Unknown_5C; thunk order (NS, run 2026-12-04): class DialogBoxInterface (was ViewUnknown34Class) lands in 7 of 12 slots, chance 3.9e-14 over 1.29M (proven)",
+  "replaces": "?Deactivate@ViewUnknown34Class@@UAEXXZ"
  },
  {
   "address": "0x58DA80",
@@ -16691,9 +16693,9 @@
  },
  {
   "address": "0x57AD50",
-  "symbol": "?Select_By_Text@UIComboBoxClass@@QAEXPBD@Z",
-  "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was UIComboBoxClass::Select_Text",
-  "replaces": "?Select_Text@UIComboBoxClass@@QAEXPBD@Z"
+  "symbol": "?Select_By_Text@ComboboxInterface@@QAEXPBD@Z",
+  "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was UIComboBoxClass::Select_Text; thunk order (NS, run 2026-12-04): class ComboboxInterface (was UIComboBoxClass) lands in 11 of 27 slots, chance 3.3e-24 over 7,682 (proven)",
+  "replaces": "?Select_By_Text@UIComboBoxClass@@QAEXPBD@Z"
  },
  {
   "address": "0x58AA40",
@@ -20515,27 +20517,27 @@
  },
  {
   "address": "0x588870",
-  "symbol": "?Update_Browser@ViewUnknown34Class@@QAEXXZ",
-  "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was ViewUnknown34Class::Unknown_588870",
-  "replaces": "?Unknown_588870@ViewUnknown34Class@@QAEXXZ"
+  "symbol": "?Update_Browser@DialogBoxInterface@@QAEXXZ",
+  "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was ViewUnknown34Class::Unknown_588870; thunk order (NS, run 2026-12-04): class DialogBoxInterface (was ViewUnknown34Class) lands in 7 of 12 slots, chance 3.9e-14 over 1.29M (proven)",
+  "replaces": "?Update_Browser@ViewUnknown34Class@@QAEXXZ"
  },
  {
   "address": "0x588DC0",
-  "symbol": "?Set_Message_Text@ViewUnknown34Class@@QAEXPBDH@Z",
-  "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was ViewUnknown34Class::Unknown_588DC0",
-  "replaces": "?Unknown_588DC0@ViewUnknown34Class@@QAEXPBDH@Z"
+  "symbol": "?Set_Message_Text@DialogBoxInterface@@QAEXPBDH@Z",
+  "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was ViewUnknown34Class::Unknown_588DC0; thunk order (NS, run 2026-12-04): class DialogBoxInterface (was ViewUnknown34Class) lands in 7 of 12 slots, chance 3.9e-14 over 1.29M (proven)",
+  "replaces": "?Set_Message_Text@ViewUnknown34Class@@QAEXPBDH@Z"
  },
  {
   "address": "0x589140",
-  "symbol": "?Queue_Message@ViewUnknown34Class@@QAEXPBD_N0H1@Z",
-  "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was ViewUnknown34Class::Unknown_589140",
-  "replaces": "?Unknown_589140@ViewUnknown34Class@@QAEXPBD_N0H1@Z"
+  "symbol": "?Queue_Message@DialogBoxInterface@@QAEXPBD_N0H1@Z",
+  "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was ViewUnknown34Class::Unknown_589140; thunk order (NS, run 2026-12-04): class DialogBoxInterface (was ViewUnknown34Class) lands in 7 of 12 slots, chance 3.9e-14 over 1.29M (proven)",
+  "replaces": "?Queue_Message@ViewUnknown34Class@@QAEXPBD_N0H1@Z"
  },
  {
   "address": "0x589740",
-  "symbol": "?Get_Font_Name@ViewUnknown34Class@@QAEPBDAAVINIClass@@@Z",
-  "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was ViewUnknown34Class::Unknown_589740",
-  "replaces": "?Unknown_589740@ViewUnknown34Class@@QAEPBDAAVINIClass@@@Z"
+  "symbol": "?Get_Font_Name@DialogBoxInterface@@QAEPBDAAVINIClass@@@Z",
+  "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was ViewUnknown34Class::Unknown_589740; thunk order (NS, run 2026-12-04): class DialogBoxInterface (was ViewUnknown34Class) lands in 7 of 12 slots, chance 3.9e-14 over 1.29M (proven)",
+  "replaces": "?Get_Font_Name@ViewUnknown34Class@@QAEPBDAAVINIClass@@@Z"
  },
  {
   "address": "0x5E3F40",
@@ -26305,17 +26307,17 @@
  },
  {
   "address": "0x5786C0",
-  "symbol": "??0UIComboBoxClass@@QAE@PAVInterfaceMemberClass@@PAVLayerClass@@PAVRenderObjClass@@PBDHHHH3@Z",
-  "evidence": "thunk order (FS, run 2026-12-04): class InterfaceMemberClass (was InterfaceClass) lands in 11 of 18 slots, chance 6.2e-20 (proven)",
+  "symbol": "??0ComboboxInterface@@QAE@PAVInterfaceMemberClass@@PAVLayerClass@@PAVRenderObjClass@@PBDHHHH3@Z",
+  "evidence": "thunk order (FS, run 2026-12-04): class InterfaceMemberClass (was InterfaceClass) lands in 11 of 18 slots, chance 6.2e-20 (proven); thunk order (NS, run 2026-12-04): class ComboboxInterface (was UIComboBoxClass) lands in 11 of 27 slots, chance 3.3e-24 over 7,682 (proven)",
   "kind": "function",
-  "replaces": "??0UIComboBoxClass@@QAE@PAVInterfaceClass@@PAVLayerClass@@PAVRenderObjClass@@PBDHHHH3@Z"
+  "replaces": "??0UIComboBoxClass@@QAE@PAVInterfaceMemberClass@@PAVLayerClass@@PAVRenderObjClass@@PBDHHHH3@Z"
  },
  {
   "address": "0x5789E0",
-  "symbol": "??0UIComboBoxClass@@QAE@PAVInterfaceMemberClass@@PAVSpaceClientClass@@PAVRenderObjClass@@PBDHHHH3@Z",
-  "evidence": "thunk order (FS, run 2026-12-04): class InterfaceMemberClass (was InterfaceClass) lands in 11 of 18 slots, chance 6.2e-20 (proven)",
+  "symbol": "??0ComboboxInterface@@QAE@PAVInterfaceMemberClass@@PAVSpaceClientClass@@PAVRenderObjClass@@PBDHHHH3@Z",
+  "evidence": "thunk order (FS, run 2026-12-04): class InterfaceMemberClass (was InterfaceClass) lands in 11 of 18 slots, chance 6.2e-20 (proven); thunk order (NS, run 2026-12-04): class ComboboxInterface (was UIComboBoxClass) lands in 11 of 27 slots, chance 3.3e-24 over 7,682 (proven)",
   "kind": "function",
-  "replaces": "??0UIComboBoxClass@@QAE@PAVInterfaceClass@@PAVSpaceClientClass@@PAVRenderObjClass@@PBDHHHH3@Z"
+  "replaces": "??0UIComboBoxClass@@QAE@PAVInterfaceMemberClass@@PAVSpaceClientClass@@PAVRenderObjClass@@PBDHHHH3@Z"
  },
  {
   "address": "0x57BAD0",
@@ -32969,17 +32971,17 @@
  },
  {
   "address": "0x579DC0",
-  "symbol": "?Update_Render@UIComboBoxClass@@UAEXXZ",
-  "evidence": "thunk order (FS, run 2026-12-04): the InterfaceMemberClass slot Update_Render (was Unknown_60): 19 of 25 hierarchy slots land, chance 3.7e-20 (FS 2026-12-04); hash-identical to Kill_Clear_Gadget: the code (a per-frame update) chooses",
+  "symbol": "?Update_Render@ComboboxInterface@@UAEXXZ",
+  "evidence": "thunk order (FS, run 2026-12-04): the InterfaceMemberClass slot Update_Render (was Unknown_60): 19 of 25 hierarchy slots land, chance 3.7e-20 (FS 2026-12-04); hash-identical to Kill_Clear_Gadget: the code (a per-frame update) chooses; thunk order (NS, run 2026-12-04): class ComboboxInterface (was UIComboBoxClass) lands in 11 of 27 slots, chance 3.3e-24 over 7,682 (proven)",
   "kind": "function",
-  "replaces": "?Unknown_60@UIComboBoxClass@@UAEXXZ"
+  "replaces": "?Update_Render@UIComboBoxClass@@UAEXXZ"
  },
  {
   "address": "0x57A030",
-  "symbol": "?Change_View@UIComboBoxClass@@UAEXPAVUIViewClass@@_N@Z",
-  "evidence": "thunk order (FS, run 2026-12-04): the InterfaceMemberClass slot Change_View (was Unknown_7C): 8 of 9 hierarchy slots land, chance 3.6e-15 (FS 2026-12-04)",
+  "symbol": "?Change_View@ComboboxInterface@@UAEXPAVUIViewClass@@_N@Z",
+  "evidence": "thunk order (FS, run 2026-12-04): the InterfaceMemberClass slot Change_View (was Unknown_7C): 8 of 9 hierarchy slots land, chance 3.6e-15 (FS 2026-12-04); thunk order (NS, run 2026-12-04): class ComboboxInterface (was UIComboBoxClass) lands in 11 of 27 slots, chance 3.3e-24 over 7,682 (proven)",
   "kind": "function",
-  "replaces": "?Unknown_7C@UIComboBoxClass@@UAEXPAVUIViewClass@@_N@Z"
+  "replaces": "?Change_View@UIComboBoxClass@@UAEXPAVUIViewClass@@_N@Z"
  },
  {
   "address": "0x57DD20",
@@ -33004,17 +33006,17 @@
  },
  {
   "address": "0x5863D0",
-  "symbol": "?One_Time@UISpaceLightsClass@@UAEXXZ",
-  "evidence": "thunk order (FS, run 2026-12-04): the InterfaceMemberClass slot One_Time (was Unknown_54): 6 of 8 hierarchy slots land, chance 4.6e-9 (FS 2026-12-04); hash-identical to Use_Time: the code (the base calls the set-up slot +0x10, MFDInterface's is a set-up body) chooses",
+  "symbol": "?One_Time@DebugLightInterface@@UAEXXZ",
+  "evidence": "thunk order (FS, run 2026-12-04): the InterfaceMemberClass slot One_Time (was Unknown_54): 6 of 8 hierarchy slots land, chance 4.6e-9 (FS 2026-12-04); hash-identical to Use_Time: the code (the base calls the set-up slot +0x10, MFDInterface's is a set-up body) chooses; thunk order (NS, run 2026-12-04): class DebugLightInterface (was UISpaceLightsClass) lands in 9 of 16 slots, chance 2.4e-18 over 1.29M (proven)",
   "kind": "function",
-  "replaces": "?Unknown_54@UISpaceLightsClass@@UAEXXZ"
+  "replaces": "?One_Time@UISpaceLightsClass@@UAEXXZ"
  },
  {
   "address": "0x5867D0",
-  "symbol": "?Update_Render@UISpaceLightsClass@@UAEXXZ",
-  "evidence": "thunk order (FS, run 2026-12-04): the InterfaceMemberClass slot Update_Render (was Unknown_60): 19 of 25 hierarchy slots land, chance 3.7e-20 (FS 2026-12-04); hash-identical to Kill_Clear_Gadget: the code (a per-frame update) chooses",
+  "symbol": "?Update_Render@DebugLightInterface@@UAEXXZ",
+  "evidence": "thunk order (FS, run 2026-12-04): the InterfaceMemberClass slot Update_Render (was Unknown_60): 19 of 25 hierarchy slots land, chance 3.7e-20 (FS 2026-12-04); hash-identical to Kill_Clear_Gadget: the code (a per-frame update) chooses; thunk order (NS, run 2026-12-04): class DebugLightInterface (was UISpaceLightsClass) lands in 9 of 16 slots, chance 2.4e-18 over 1.29M (proven)",
   "kind": "function",
-  "replaces": "?Unknown_60@UISpaceLightsClass@@UAEXXZ"
+  "replaces": "?Update_Render@UISpaceLightsClass@@UAEXXZ"
  },
  {
   "address": "0x58B820",
@@ -33109,10 +33111,10 @@
  },
  {
   "address": "0x59DFA0",
-  "symbol": "?One_Time@FoundersWindowClass@@UAEXXZ",
-  "evidence": "thunk order (FS, run 2026-12-04): the InterfaceMemberClass slot One_Time (was Unknown_54): 6 of 8 hierarchy slots land, chance 4.6e-9 (FS 2026-12-04); hash-identical to Use_Time: the code (the base calls the set-up slot +0x10, MFDInterface's is a set-up body) chooses",
+  "symbol": "?One_Time@IconChangeInterface@@UAEXXZ",
+  "evidence": "thunk order (FS, run 2026-12-04): the InterfaceMemberClass slot One_Time (was Unknown_54): 6 of 8 hierarchy slots land, chance 4.6e-9 (FS 2026-12-04); hash-identical to Use_Time: the code (the base calls the set-up slot +0x10, MFDInterface's is a set-up body) chooses; thunk order (NS, run 2026-12-04): class IconChangeInterface (was FoundersWindowClass) lands in 6 of 6 slots, chance 9.9e-13 over 1.87M (proven)",
   "kind": "function",
-  "replaces": "?Unknown_54@FoundersWindowClass@@UAEXXZ"
+  "replaces": "?One_Time@FoundersWindowClass@@UAEXXZ"
  },
  {
   "address": "0x59F2C0",
@@ -33144,17 +33146,17 @@
  },
  {
   "address": "0x5AB030",
-  "symbol": "?One_Time@UILogClass@@UAEXXZ",
-  "evidence": "thunk order (FS, run 2026-12-04): the InterfaceMemberClass slot One_Time (was Unknown_54): 6 of 8 hierarchy slots land, chance 4.6e-9 (FS 2026-12-04); hash-identical to Use_Time: the code (the base calls the set-up slot +0x10, MFDInterface's is a set-up body) chooses",
+  "symbol": "?One_Time@LogEntryInterface@@UAEXXZ",
+  "evidence": "thunk order (FS, run 2026-12-04): the InterfaceMemberClass slot One_Time (was Unknown_54): 6 of 8 hierarchy slots land, chance 4.6e-9 (FS 2026-12-04); hash-identical to Use_Time: the code (the base calls the set-up slot +0x10, MFDInterface's is a set-up body) chooses; thunk order (NS, run 2026-12-04): class LogEntryInterface (was UILogClass) lands in 9 of 15 slots, chance 3.4e-21 over 13,844 (proven)",
   "kind": "function",
-  "replaces": "?Unknown_54@UILogClass@@UAEXXZ"
+  "replaces": "?One_Time@UILogClass@@UAEXXZ"
  },
  {
   "address": "0x5AB510",
-  "symbol": "?Update_Render@UILogClass@@UAEXXZ",
-  "evidence": "thunk order (FS, run 2026-12-04): the InterfaceMemberClass slot Update_Render (was Unknown_60): 19 of 25 hierarchy slots land, chance 3.7e-20 (FS 2026-12-04); hash-identical to Kill_Clear_Gadget: the code (a per-frame update) chooses",
+  "symbol": "?Update_Render@LogEntryInterface@@UAEXXZ",
+  "evidence": "thunk order (FS, run 2026-12-04): the InterfaceMemberClass slot Update_Render (was Unknown_60): 19 of 25 hierarchy slots land, chance 3.7e-20 (FS 2026-12-04); hash-identical to Kill_Clear_Gadget: the code (a per-frame update) chooses; thunk order (NS, run 2026-12-04): class LogEntryInterface (was UILogClass) lands in 9 of 15 slots, chance 3.4e-21 over 13,844 (proven)",
   "kind": "function",
-  "replaces": "?Unknown_60@UILogClass@@UAEXXZ"
+  "replaces": "?Update_Render@UILogClass@@UAEXXZ"
  },
  {
   "address": "0x5AD540",
@@ -33193,17 +33195,17 @@
  },
  {
   "address": "0x5BE570",
-  "symbol": "?One_Time@Unknown5BE4F0Class@@UAEXXZ",
-  "evidence": "thunk order (FS, run 2026-12-04): the InterfaceMemberClass slot One_Time (was Unknown_54): 6 of 8 hierarchy slots land, chance 4.6e-9 (FS 2026-12-04); hash-identical to Use_Time: the code (the base calls the set-up slot +0x10, MFDInterface's is a set-up body) chooses",
+  "symbol": "?One_Time@PlayerMFDInterface@@UAEXXZ",
+  "evidence": "thunk order (FS, run 2026-12-04): the InterfaceMemberClass slot One_Time (was Unknown_54): 6 of 8 hierarchy slots land, chance 4.6e-9 (FS 2026-12-04); hash-identical to Use_Time: the code (the base calls the set-up slot +0x10, MFDInterface's is a set-up body) chooses; thunk order (NS, run 2026-12-04): class PlayerMFDInterface (was Unknown5BE4F0Class) lands in 4 of 5 slots, chance 8.4e-6 over 1.87M, twin pair ~2e-7 (proven)",
   "kind": "function",
-  "replaces": "?Unknown_54@Unknown5BE4F0Class@@UAEXXZ"
+  "replaces": "?One_Time@Unknown5BE4F0Class@@UAEXXZ"
  },
  {
   "address": "0x5BEA00",
-  "symbol": "?One_Time@Unknown5BE980Class@@UAEXXZ",
-  "evidence": "thunk order (FS, run 2026-12-04): the InterfaceMemberClass slot One_Time (was Unknown_54): 6 of 8 hierarchy slots land, chance 4.6e-9 (FS 2026-12-04); hash-identical to Use_Time: the code (the base calls the set-up slot +0x10, MFDInterface's is a set-up body) chooses",
+  "symbol": "?One_Time@TargetMFDInterface@@UAEXXZ",
+  "evidence": "thunk order (FS, run 2026-12-04): the InterfaceMemberClass slot One_Time (was Unknown_54): 6 of 8 hierarchy slots land, chance 4.6e-9 (FS 2026-12-04); hash-identical to Use_Time: the code (the base calls the set-up slot +0x10, MFDInterface's is a set-up body) chooses; thunk order (NS, run 2026-12-04): class TargetMFDInterface (was Unknown5BE980Class) lands in 4 of 5 slots, chance 1.1e-5 over 1.87M, twin pair ~2e-7 (proven)",
   "kind": "function",
-  "replaces": "?Unknown_54@Unknown5BE980Class@@UAEXXZ"
+  "replaces": "?One_Time@Unknown5BE980Class@@UAEXXZ"
  },
  {
   "address": "0x5C4490",
@@ -33228,10 +33230,10 @@
  },
  {
   "address": "0x5C74A0",
-  "symbol": "?One_Time@UIMountClass@@UAEXXZ",
-  "evidence": "thunk order (FS, run 2026-12-04): the InterfaceMemberClass slot One_Time (was Unknown_54): 6 of 8 hierarchy slots land, chance 4.6e-9 (FS 2026-12-04); hash-identical to Use_Time: the code (the base calls the set-up slot +0x10, MFDInterface's is a set-up body) chooses",
+  "symbol": "?One_Time@MountEquipInterface@@UAEXXZ",
+  "evidence": "thunk order (FS, run 2026-12-04): the InterfaceMemberClass slot One_Time (was Unknown_54): 6 of 8 hierarchy slots land, chance 4.6e-9 (FS 2026-12-04); hash-identical to Use_Time: the code (the base calls the set-up slot +0x10, MFDInterface's is a set-up body) chooses; thunk order (NS, run 2026-12-04): class MountEquipInterface (was UIMountClass) lands in 6 of 13 slots, chance 3.4e-11 over 22,164 (proven)",
   "kind": "function",
-  "replaces": "?Unknown_54@UIMountClass@@UAEXXZ"
+  "replaces": "?One_Time@UIMountClass@@UAEXXZ"
  },
  {
   "address": "0x5CC9D0",
@@ -33270,24 +33272,24 @@
  },
  {
   "address": "0x5D1250",
-  "symbol": "?One_Time@UIPdaEquipClass@@UAEXXZ",
-  "evidence": "thunk order (FS, run 2026-12-04): the InterfaceMemberClass slot One_Time (was Unknown_54): 6 of 8 hierarchy slots land, chance 4.6e-9 (FS 2026-12-04); hash-identical to Use_Time: the code (the base calls the set-up slot +0x10, MFDInterface's is a set-up body) chooses",
+  "symbol": "?One_Time@PDAEquipInterface@@UAEXXZ",
+  "evidence": "thunk order (FS, run 2026-12-04): the InterfaceMemberClass slot One_Time (was Unknown_54): 6 of 8 hierarchy slots land, chance 4.6e-9 (FS 2026-12-04); hash-identical to Use_Time: the code (the base calls the set-up slot +0x10, MFDInterface's is a set-up body) chooses; thunk order (NS, run 2026-12-04): class PDAEquipInterface (was UIPdaEquipClass) lands in 9 of 12 slots, chance 1.6e-21 over 58,690 (proven)",
   "kind": "function",
-  "replaces": "?Unknown_54@UIPdaEquipClass@@UAEXXZ"
+  "replaces": "?One_Time@UIPdaEquipClass@@UAEXXZ"
  },
  {
   "address": "0x5D1C60",
-  "symbol": "?Change_View@UIPdaEquipClass@@UAEXPAVUIViewClass@@_N@Z",
-  "evidence": "thunk order (FS, run 2026-12-04): the InterfaceMemberClass slot Change_View (was Unknown_7C): 8 of 9 hierarchy slots land, chance 3.6e-15 (FS 2026-12-04)",
+  "symbol": "?Change_View@PDAEquipInterface@@UAEXPAVUIViewClass@@_N@Z",
+  "evidence": "thunk order (FS, run 2026-12-04): the InterfaceMemberClass slot Change_View (was Unknown_7C): 8 of 9 hierarchy slots land, chance 3.6e-15 (FS 2026-12-04); thunk order (NS, run 2026-12-04): class PDAEquipInterface (was UIPdaEquipClass) lands in 9 of 12 slots, chance 1.6e-21 over 58,690 (proven)",
   "kind": "function",
-  "replaces": "?Unknown_7C@UIPdaEquipClass@@UAEXPAVUIViewClass@@_N@Z"
+  "replaces": "?Change_View@UIPdaEquipClass@@UAEXPAVUIViewClass@@_N@Z"
  },
  {
   "address": "0x5D2150",
-  "symbol": "?Update_Render@UIPdaEquipClass@@UAEXXZ",
-  "evidence": "thunk order (FS, run 2026-12-04): the InterfaceMemberClass slot Update_Render (was Unknown_60): 19 of 25 hierarchy slots land, chance 3.7e-20 (FS 2026-12-04); hash-identical to Kill_Clear_Gadget: the code (a per-frame update) chooses",
+  "symbol": "?Update_Render@PDAEquipInterface@@UAEXXZ",
+  "evidence": "thunk order (FS, run 2026-12-04): the InterfaceMemberClass slot Update_Render (was Unknown_60): 19 of 25 hierarchy slots land, chance 3.7e-20 (FS 2026-12-04); hash-identical to Kill_Clear_Gadget: the code (a per-frame update) chooses; thunk order (NS, run 2026-12-04): class PDAEquipInterface (was UIPdaEquipClass) lands in 9 of 12 slots, chance 1.6e-21 over 58,690 (proven)",
   "kind": "function",
-  "replaces": "?Unknown_60@UIPdaEquipClass@@UAEXXZ"
+  "replaces": "?Update_Render@UIPdaEquipClass@@UAEXXZ"
  },
  {
   "address": "0x5D4310",
@@ -33382,10 +33384,10 @@
  },
  {
   "address": "0x5DDC20",
-  "symbol": "?Update_Render@Unknown5DD960Class@@UAEXXZ",
-  "evidence": "thunk order (FS, run 2026-12-04): the InterfaceMemberClass slot Update_Render (was Unknown_60): 19 of 25 hierarchy slots land, chance 3.7e-20 (FS 2026-12-04); hash-identical to Kill_Clear_Gadget: the code (a per-frame update) chooses",
+  "symbol": "?Update_Render@PlayerShipInterface@@UAEXXZ",
+  "evidence": "thunk order (FS, run 2026-12-04): the InterfaceMemberClass slot Update_Render (was Unknown_60): 19 of 25 hierarchy slots land, chance 3.7e-20 (FS 2026-12-04); hash-identical to Kill_Clear_Gadget: the code (a per-frame update) chooses; thunk order (NS, run 2026-12-04): class PlayerShipInterface (was Unknown5DD960Class) lands in 7 of 8 slots, chance 2.9e-15 over 1.29M (proven)",
   "kind": "function",
-  "replaces": "?Unknown_60@Unknown5DD960Class@@UAEXXZ"
+  "replaces": "?Update_Render@Unknown5DD960Class@@UAEXXZ"
  },
  {
   "address": "0x5DE030",
@@ -33473,17 +33475,17 @@
  },
  {
   "address": "0x5EAC50",
-  "symbol": "?One_Time@UIRadioJoinClass@@UAEXXZ",
-  "evidence": "thunk order (FS, run 2026-12-04): the InterfaceMemberClass slot One_Time (was Unknown_54): 6 of 8 hierarchy slots land, chance 4.6e-9 (FS 2026-12-04); hash-identical to Use_Time: the code (the base calls the set-up slot +0x10, MFDInterface's is a set-up body) chooses",
+  "symbol": "?One_Time@RadioSelectInterface@@UAEXXZ",
+  "evidence": "thunk order (FS, run 2026-12-04): the InterfaceMemberClass slot One_Time (was Unknown_54): 6 of 8 hierarchy slots land, chance 4.6e-9 (FS 2026-12-04); hash-identical to Use_Time: the code (the base calls the set-up slot +0x10, MFDInterface's is a set-up body) chooses; thunk order (NS, run 2026-12-04): class RadioSelectInterface (was UIRadioJoinClass) lands in 8 of 10 slots, chance 3.3e-19 over 28,300 (proven)",
   "kind": "function",
-  "replaces": "?Unknown_54@UIRadioJoinClass@@UAEXXZ"
+  "replaces": "?One_Time@UIRadioJoinClass@@UAEXXZ"
  },
  {
   "address": "0x5EAEC0",
-  "symbol": "?Update_Render@UIRadioJoinClass@@UAEXXZ",
-  "evidence": "thunk order (FS, run 2026-12-04): the InterfaceMemberClass slot Update_Render (was Unknown_60): 19 of 25 hierarchy slots land, chance 3.7e-20 (FS 2026-12-04); hash-identical to Kill_Clear_Gadget: the code (a per-frame update) chooses",
+  "symbol": "?Update_Render@RadioSelectInterface@@UAEXXZ",
+  "evidence": "thunk order (FS, run 2026-12-04): the InterfaceMemberClass slot Update_Render (was Unknown_60): 19 of 25 hierarchy slots land, chance 3.7e-20 (FS 2026-12-04); hash-identical to Kill_Clear_Gadget: the code (a per-frame update) chooses; thunk order (NS, run 2026-12-04): class RadioSelectInterface (was UIRadioJoinClass) lands in 8 of 10 slots, chance 3.3e-19 over 28,300 (proven)",
   "kind": "function",
-  "replaces": "?Unknown_60@UIRadioJoinClass@@UAEXXZ"
+  "replaces": "?Update_Render@UIRadioJoinClass@@UAEXXZ"
  },
  {
   "address": "0x5F1730",
@@ -33627,17 +33629,17 @@
  },
  {
   "address": "0x654E30",
-  "symbol": "?One_Time@UITreeMClass@@UAEXXZ",
-  "evidence": "thunk order (FS, run 2026-12-04): the InterfaceMemberClass slot One_Time (was Unknown_54): 6 of 8 hierarchy slots land, chance 4.6e-9 (FS 2026-12-04); hash-identical to Use_Time: the code (the base calls the set-up slot +0x10, MFDInterface's is a set-up body) chooses",
+  "symbol": "?One_Time@TreeMenuInterface@@UAEXXZ",
+  "evidence": "thunk order (FS, run 2026-12-04): the InterfaceMemberClass slot One_Time (was Unknown_54): 6 of 8 hierarchy slots land, chance 4.6e-9 (FS 2026-12-04); hash-identical to Use_Time: the code (the base calls the set-up slot +0x10, MFDInterface's is a set-up body) chooses; thunk order (NS, run 2026-12-04): class TreeMenuInterface (was UITreeMClass) lands in 7 of 22 slots, chance 3.7e-11 over 1.29M (proven)",
   "kind": "function",
-  "replaces": "?Unknown_54@UITreeMClass@@UAEXXZ"
+  "replaces": "?One_Time@UITreeMClass@@UAEXXZ"
  },
  {
   "address": "0x655440",
-  "symbol": "?Update_Render@UITreeMClass@@UAEXXZ",
-  "evidence": "thunk order (FS, run 2026-12-04): the InterfaceMemberClass slot Update_Render (was Unknown_60): 19 of 25 hierarchy slots land, chance 3.7e-20 (FS 2026-12-04); hash-identical to Kill_Clear_Gadget: the code (a per-frame update) chooses",
+  "symbol": "?Update_Render@TreeMenuInterface@@UAEXXZ",
+  "evidence": "thunk order (FS, run 2026-12-04): the InterfaceMemberClass slot Update_Render (was Unknown_60): 19 of 25 hierarchy slots land, chance 3.7e-20 (FS 2026-12-04); hash-identical to Kill_Clear_Gadget: the code (a per-frame update) chooses; thunk order (NS, run 2026-12-04): class TreeMenuInterface (was UITreeMClass) lands in 7 of 22 slots, chance 3.7e-11 over 1.29M (proven)",
   "kind": "function",
-  "replaces": "?Unknown_60@UITreeMClass@@UAEXXZ"
+  "replaces": "?Update_Render@UITreeMClass@@UAEXXZ"
  },
  {
   "address": "0x657430",
@@ -35344,5 +35346,1475 @@
   "symbol": "?Remove_All@GMViewMissionsInterfaceClass@@AAEXXZ",
   "evidence": "thunk order (GW, run 2026-12-04): GMViewMissionsInterfaceClass::Remove_All lands in the thunk window, GW: 2 of 2 twin slots land at L0, chance 9.3e-4 (probable); was Reset_All_Missions",
   "replaces": "?Reset_All_Missions@GMViewMissionsInterfaceClass@@QAEXXZ"
+ },
+ {
+  "address": "0x56CBE0",
+  "symbol": "?Create_Get@@YA?AV?$RefCountPtr@VComboboxInterface@@@@PAVComboboxInterface@@@Z",
+  "evidence": "thunk order (NS, run 2026-12-04): class ComboboxInterface (was UIComboBoxClass) lands in 11 of 27 slots, chance 3.3e-24 over 7,682 (proven)",
+  "kind": "function",
+  "replaces": "?Create_Get@@YA?AV?$RefCountPtr@VUIComboBoxClass@@@@PAVUIComboBoxClass@@@Z"
+ },
+ {
+  "address": "0x56CC10",
+  "symbol": "??0?$RefCountPtr@VComboboxInterface@@@@QAE@XZ",
+  "evidence": "thunk order (NS, run 2026-12-04): class ComboboxInterface (was UIComboBoxClass) lands in 11 of 27 slots, chance 3.3e-24 over 7,682 (proven)",
+  "kind": "function",
+  "replaces": "??0?$RefCountPtr@VUIComboBoxClass@@@@QAE@XZ"
+ },
+ {
+  "address": "0x56CC30",
+  "symbol": "??4?$RefCountPtr@VComboboxInterface@@@@QAEABV0@PAVDummyPtrType@@@Z",
+  "evidence": "thunk order (NS, run 2026-12-04): class ComboboxInterface (was UIComboBoxClass) lands in 11 of 27 slots, chance 3.3e-24 over 7,682 (proven)",
+  "kind": "function",
+  "replaces": "??4?$RefCountPtr@VUIComboBoxClass@@@@QAEABV0@PAVDummyPtrType@@@Z"
+ },
+ {
+  "address": "0x5789B0",
+  "symbol": "??_GComboboxInterface@@UAEPAXI@Z",
+  "evidence": "thunk order (NS, run 2026-12-04): class ComboboxInterface (was UIComboBoxClass) lands in 11 of 27 slots, chance 3.3e-24 over 7,682 (proven)",
+  "kind": "function",
+  "replaces": "??_GUIComboBoxClass@@UAEPAXI@Z"
+ },
+ {
+  "address": "0x578D50",
+  "symbol": "??1ComboboxInterface@@UAE@XZ",
+  "evidence": "thunk order (NS, run 2026-12-04): class ComboboxInterface (was UIComboBoxClass) lands in 11 of 27 slots, chance 3.3e-24 over 7,682 (proven)",
+  "kind": "function",
+  "replaces": "??1UIComboBoxClass@@UAE@XZ"
+ },
+ {
+  "address": "0x5790C0",
+  "symbol": "?Init@ComboboxInterface@@QAEXPAVSpaceClientClass@@@Z",
+  "evidence": "thunk order (NS, run 2026-12-04): class ComboboxInterface (was UIComboBoxClass) lands in 11 of 27 slots, chance 3.3e-24 over 7,682 (proven)",
+  "kind": "function",
+  "replaces": "?Init@UIComboBoxClass@@QAEXPAVSpaceClientClass@@@Z"
+ },
+ {
+  "address": "0x579D80",
+  "symbol": "?Activate@ComboboxInterface@@UAEXXZ",
+  "evidence": "thunk order (NS, run 2026-12-04): class ComboboxInterface (was UIComboBoxClass) lands in 11 of 27 slots, chance 3.3e-24 over 7,682 (proven)",
+  "kind": "function",
+  "replaces": "?Activate@UIComboBoxClass@@UAEXXZ"
+ },
+ {
+  "address": "0x579DA0",
+  "symbol": "?Deactivate@ComboboxInterface@@UAEXXZ",
+  "evidence": "thunk order (NS, run 2026-12-04): class ComboboxInterface (was UIComboBoxClass) lands in 11 of 27 slots, chance 3.3e-24 over 7,682 (proven)",
+  "kind": "function",
+  "replaces": "?Deactivate@UIComboBoxClass@@UAEXXZ"
+ },
+ {
+  "address": "0x57A060",
+  "symbol": "?Process_Input@ComboboxInterface@@UAE_NH@Z",
+  "evidence": "thunk order (NS, run 2026-12-04): class ComboboxInterface (was UIComboBoxClass) lands in 11 of 27 slots, chance 3.3e-24 over 7,682 (proven)",
+  "kind": "function",
+  "replaces": "?Process_Input@UIComboBoxClass@@UAE_NH@Z"
+ },
+ {
+  "address": "0x57AE70",
+  "symbol": "?Toggle_Drop_Down@ComboboxInterface@@QAEXXZ",
+  "evidence": "thunk order (NS, run 2026-12-04): class ComboboxInterface (was UIComboBoxClass) lands in 11 of 27 slots, chance 3.3e-24 over 7,682 (proven)",
+  "kind": "function",
+  "replaces": "?Toggle_Drop_Down@UIComboBoxClass@@QAEXXZ"
+ },
+ {
+  "address": "0x57B000",
+  "symbol": "?Add_Item@ComboboxInterface@@QAEXPBD@Z",
+  "evidence": "thunk order (NS, run 2026-12-04): class ComboboxInterface (was UIComboBoxClass) lands in 11 of 27 slots, chance 3.3e-24 over 7,682 (proven)",
+  "kind": "function",
+  "replaces": "?Add_Item@UIComboBoxClass@@QAEXPBD@Z"
+ },
+ {
+  "address": "0x57B2F0",
+  "symbol": "?Scroll_To_Selected@ComboboxInterface@@QAEXXZ",
+  "evidence": "thunk order (NS, run 2026-12-04): class ComboboxInterface (was UIComboBoxClass) lands in 11 of 27 slots, chance 3.3e-24 over 7,682 (proven)",
+  "kind": "function",
+  "replaces": "?Scroll_To_Selected@UIComboBoxClass@@QAEXXZ"
+ },
+ {
+  "address": "0x57B3C0",
+  "symbol": "?Enable@ComboboxInterface@@QAEX_N@Z",
+  "evidence": "thunk order (NS, run 2026-12-04): class ComboboxInterface (was UIComboBoxClass) lands in 11 of 27 slots, chance 3.3e-24 over 7,682 (proven)",
+  "kind": "function",
+  "replaces": "?Enable@UIComboBoxClass@@QAEX_N@Z"
+ },
+ {
+  "address": "0x57B480",
+  "symbol": "?Set_Label@ComboboxInterface@@QAEXPBD@Z",
+  "evidence": "thunk order (NS, run 2026-12-04): class ComboboxInterface (was UIComboBoxClass) lands in 11 of 27 slots, chance 3.3e-24 over 7,682 (proven)",
+  "kind": "function",
+  "replaces": "?Set_Label@UIComboBoxClass@@QAEXPBD@Z"
+ },
+ {
+  "address": "0x57B550",
+  "symbol": "?Has_Label@ComboboxInterface@@QAE_NXZ",
+  "evidence": "thunk order (NS, run 2026-12-04): class ComboboxInterface (was UIComboBoxClass) lands in 11 of 27 slots, chance 3.3e-24 over 7,682 (proven)",
+  "kind": "function",
+  "replaces": "?Has_Label@UIComboBoxClass@@QAE_NXZ"
+ },
+ {
+  "address": "0x57B610",
+  "symbol": "?Is_Pointer_Over@ComboboxInterface@@QAE_NXZ",
+  "evidence": "thunk order (NS, run 2026-12-04): class ComboboxInterface (was UIComboBoxClass) lands in 11 of 27 slots, chance 3.3e-24 over 7,682 (proven)",
+  "kind": "function",
+  "replaces": "?Is_Pointer_Over@UIComboBoxClass@@QAE_NXZ"
+ },
+ {
+  "address": "0x57BAB0",
+  "symbol": "??_EComboboxInterface@@W3AEPAXI@Z",
+  "evidence": "thunk order (NS, run 2026-12-04): class ComboboxInterface (was UIComboBoxClass) lands in 11 of 27 slots, chance 3.3e-24 over 7,682 (proven)",
+  "kind": "function",
+  "replaces": "??_EUIComboBoxClass@@W3AEPAXI@Z"
+ },
+ {
+  "address": "0x57BAC0",
+  "symbol": "??_EComboboxInterface@@WDI@AEPAXI@Z",
+  "evidence": "thunk order (NS, run 2026-12-04): class ComboboxInterface (was UIComboBoxClass) lands in 11 of 27 slots, chance 3.3e-24 over 7,682 (proven)",
+  "kind": "function",
+  "replaces": "??_EUIComboBoxClass@@WDI@AEPAXI@Z"
+ },
+ {
+  "address": "0x586240",
+  "symbol": "??0DebugLightInterface@@QAE@PAVSpaceClientClass@@@Z",
+  "evidence": "thunk order (NS, run 2026-12-04): class DebugLightInterface (was UISpaceLightsClass) lands in 9 of 16 slots, chance 2.4e-18 over 1.29M (proven)",
+  "kind": "function",
+  "replaces": "??0UISpaceLightsClass@@QAE@PAVSpaceClientClass@@@Z"
+ },
+ {
+  "address": "0x5862E0",
+  "symbol": "??_GDebugLightInterface@@UAEPAXI@Z",
+  "evidence": "thunk order (NS, run 2026-12-04): class DebugLightInterface (was UISpaceLightsClass) lands in 9 of 16 slots, chance 2.4e-18 over 1.29M (proven)",
+  "kind": "function",
+  "replaces": "??_GUISpaceLightsClass@@UAEPAXI@Z"
+ },
+ {
+  "address": "0x586310",
+  "symbol": "??1DebugLightInterface@@UAE@XZ",
+  "evidence": "thunk order (NS, run 2026-12-04): class DebugLightInterface (was UISpaceLightsClass) lands in 9 of 16 slots, chance 2.4e-18 over 1.29M (proven)",
+  "kind": "function",
+  "replaces": "??1UISpaceLightsClass@@UAE@XZ"
+ },
+ {
+  "address": "0x586720",
+  "symbol": "?Activate@DebugLightInterface@@UAEXXZ",
+  "evidence": "thunk order (NS, run 2026-12-04): class DebugLightInterface (was UISpaceLightsClass) lands in 9 of 16 slots, chance 2.4e-18 over 1.29M (proven)",
+  "kind": "function",
+  "replaces": "?Activate@UISpaceLightsClass@@UAEXXZ"
+ },
+ {
+  "address": "0x5867B0",
+  "symbol": "?Deactivate@DebugLightInterface@@UAEXXZ",
+  "evidence": "thunk order (NS, run 2026-12-04): class DebugLightInterface (was UISpaceLightsClass) lands in 9 of 16 slots, chance 2.4e-18 over 1.29M (proven)",
+  "kind": "function",
+  "replaces": "?Deactivate@UISpaceLightsClass@@UAEXXZ"
+ },
+ {
+  "address": "0x586800",
+  "symbol": "?Process_Input@DebugLightInterface@@UAE_NH@Z",
+  "evidence": "thunk order (NS, run 2026-12-04): class DebugLightInterface (was UISpaceLightsClass) lands in 9 of 16 slots, chance 2.4e-18 over 1.29M (proven)",
+  "kind": "function",
+  "replaces": "?Process_Input@UISpaceLightsClass@@UAE_NH@Z"
+ },
+ {
+  "address": "0x5868D0",
+  "symbol": "?Set_Defaults@DebugLightInterface@@QAEXXZ",
+  "evidence": "thunk order (NS, run 2026-12-04): class DebugLightInterface (was UISpaceLightsClass) lands in 9 of 16 slots, chance 2.4e-18 over 1.29M (proven)",
+  "kind": "function",
+  "replaces": "?Set_Defaults@UISpaceLightsClass@@QAEXXZ"
+ },
+ {
+  "address": "0x586940",
+  "symbol": "?Unknown_586940@DebugLightInterface@@QAEXXZ",
+  "evidence": "thunk order (NS, run 2026-12-04): class DebugLightInterface (was UISpaceLightsClass) lands in 9 of 16 slots, chance 2.4e-18 over 1.29M (proven)",
+  "kind": "function",
+  "replaces": "?Unknown_586940@UISpaceLightsClass@@QAEXXZ"
+ },
+ {
+  "address": "0x586A70",
+  "symbol": "?Save_Lights@DebugLightInterface@@QAEXXZ",
+  "evidence": "thunk order (NS, run 2026-12-04): class DebugLightInterface (was UISpaceLightsClass) lands in 9 of 16 slots, chance 2.4e-18 over 1.29M (proven)",
+  "kind": "function",
+  "replaces": "?Save_Lights@UISpaceLightsClass@@QAEXXZ"
+ },
+ {
+  "address": "0x586AA0",
+  "symbol": "?Restore_Lights@DebugLightInterface@@QAEXXZ",
+  "evidence": "thunk order (NS, run 2026-12-04): class DebugLightInterface (was UISpaceLightsClass) lands in 9 of 16 slots, chance 2.4e-18 over 1.29M (proven)",
+  "kind": "function",
+  "replaces": "?Restore_Lights@UISpaceLightsClass@@QAEXXZ"
+ },
+ {
+  "address": "0x586B90",
+  "symbol": "?Update_Sliders@DebugLightInterface@@QAEXXZ",
+  "evidence": "thunk order (NS, run 2026-12-04): class DebugLightInterface (was UISpaceLightsClass) lands in 9 of 16 slots, chance 2.4e-18 over 1.29M (proven)",
+  "kind": "function",
+  "replaces": "?Update_Sliders@UISpaceLightsClass@@QAEXXZ"
+ },
+ {
+  "address": "0x586D90",
+  "symbol": "?Select_Light@DebugLightInterface@@QAEXH@Z",
+  "evidence": "thunk order (NS, run 2026-12-04): class DebugLightInterface (was UISpaceLightsClass) lands in 9 of 16 slots, chance 2.4e-18 over 1.29M (proven)",
+  "kind": "function",
+  "replaces": "?Select_Light@UISpaceLightsClass@@QAEXH@Z"
+ },
+ {
+  "address": "0x586F60",
+  "symbol": "?Update_Color_Pad@DebugLightInterface@@QAEXXZ",
+  "evidence": "thunk order (NS, run 2026-12-04): class DebugLightInterface (was UISpaceLightsClass) lands in 9 of 16 slots, chance 2.4e-18 over 1.29M (proven)",
+  "kind": "function",
+  "replaces": "?Update_Color_Pad@UISpaceLightsClass@@QAEXXZ"
+ },
+ {
+  "address": "0x587310",
+  "symbol": "?Set_Pull_Position@DebugLightInterface@@QAEXVVector3@@@Z",
+  "evidence": "thunk order (NS, run 2026-12-04): class DebugLightInterface (was UISpaceLightsClass) lands in 9 of 16 slots, chance 2.4e-18 over 1.29M (proven)",
+  "kind": "function",
+  "replaces": "?Set_Pull_Position@UISpaceLightsClass@@QAEXVVector3@@@Z"
+ },
+ {
+  "address": "0x587520",
+  "symbol": "??_EDebugLightInterface@@W3AEPAXI@Z",
+  "evidence": "thunk order (NS, run 2026-12-04): class DebugLightInterface (was UISpaceLightsClass) lands in 9 of 16 slots, chance 2.4e-18 over 1.29M (proven)",
+  "kind": "function",
+  "replaces": "??_EUISpaceLightsClass@@W3AEPAXI@Z"
+ },
+ {
+  "address": "0x587530",
+  "symbol": "??_EDebugLightInterface@@WDI@AEPAXI@Z",
+  "evidence": "thunk order (NS, run 2026-12-04): class DebugLightInterface (was UISpaceLightsClass) lands in 9 of 16 slots, chance 2.4e-18 over 1.29M (proven)",
+  "kind": "function",
+  "replaces": "??_EUISpaceLightsClass@@WDI@AEPAXI@Z"
+ },
+ {
+  "address": "0x5875C0",
+  "symbol": "??0DialogBoxInterface@@QAE@PAVUIViewClass@@ABVLayerClass@@@Z",
+  "evidence": "thunk order (NS, run 2026-12-04): class DialogBoxInterface (was ViewUnknown34Class) lands in 7 of 12 slots, chance 3.9e-14 over 1.29M (proven)",
+  "kind": "function",
+  "replaces": "??0ViewUnknown34Class@@QAE@PAVUIViewClass@@ABVLayerClass@@@Z"
+ },
+ {
+  "address": "0x587900",
+  "symbol": "??_GDialogBoxInterface@@UAEPAXI@Z",
+  "evidence": "thunk order (NS, run 2026-12-04): class DialogBoxInterface (was ViewUnknown34Class) lands in 7 of 12 slots, chance 3.9e-14 over 1.29M (proven)",
+  "kind": "function",
+  "replaces": "??_GViewUnknown34Class@@UAEPAXI@Z"
+ },
+ {
+  "address": "0x587A10",
+  "symbol": "??1DialogBoxInterface@@UAE@XZ",
+  "evidence": "thunk order (NS, run 2026-12-04): class DialogBoxInterface (was ViewUnknown34Class) lands in 7 of 12 slots, chance 3.9e-14 over 1.29M (proven)",
+  "kind": "function",
+  "replaces": "??1ViewUnknown34Class@@UAE@XZ"
+ },
+ {
+  "address": "0x587D50",
+  "symbol": "?Unknown_587D50@DialogBoxInterface@@QAEXXZ",
+  "evidence": "thunk order (NS, run 2026-12-04): class DialogBoxInterface (was ViewUnknown34Class) lands in 7 of 12 slots, chance 3.9e-14 over 1.29M (proven)",
+  "kind": "function",
+  "replaces": "?Unknown_587D50@ViewUnknown34Class@@QAEXXZ"
+ },
+ {
+  "address": "0x588340",
+  "symbol": "?Unknown_588340@DialogBoxInterface@@QAEXXZ",
+  "evidence": "thunk order (NS, run 2026-12-04): class DialogBoxInterface (was ViewUnknown34Class) lands in 7 of 12 slots, chance 3.9e-14 over 1.29M (proven)",
+  "kind": "function",
+  "replaces": "?Unknown_588340@ViewUnknown34Class@@QAEXXZ"
+ },
+ {
+  "address": "0x588A70",
+  "symbol": "?Unknown_588A70@DialogBoxInterface@@QAEXPBD_N0H11@Z",
+  "evidence": "thunk order (NS, run 2026-12-04): class DialogBoxInterface (was ViewUnknown34Class) lands in 7 of 12 slots, chance 3.9e-14 over 1.29M (proven)",
+  "kind": "function",
+  "replaces": "?Unknown_588A70@ViewUnknown34Class@@QAEXPBD_N0H11@Z"
+ },
+ {
+  "address": "0x5890B0",
+  "symbol": "?Unknown_5890B0@DialogBoxInterface@@QAEHPBD@Z",
+  "evidence": "thunk order (NS, run 2026-12-04): class DialogBoxInterface (was ViewUnknown34Class) lands in 7 of 12 slots, chance 3.9e-14 over 1.29M (proven)",
+  "kind": "function",
+  "replaces": "?Unknown_5890B0@ViewUnknown34Class@@QAEHPBD@Z"
+ },
+ {
+  "address": "0x5893F0",
+  "symbol": "?Pop_Message@DialogBoxInterface@@QAEPAUViewUnknown34MessageStruct@@XZ",
+  "evidence": "thunk order (NS, run 2026-12-04): class DialogBoxInterface (was ViewUnknown34Class) lands in 7 of 12 slots, chance 3.9e-14 over 1.29M (proven)",
+  "kind": "function",
+  "replaces": "?Pop_Message@ViewUnknown34Class@@QAEPAUViewUnknown34MessageStruct@@XZ"
+ },
+ {
+  "address": "0x589530",
+  "symbol": "?Flush_Queue@DialogBoxInterface@@QAEXXZ",
+  "evidence": "thunk order (NS, run 2026-12-04): class DialogBoxInterface (was ViewUnknown34Class) lands in 7 of 12 slots, chance 3.9e-14 over 1.29M (proven)",
+  "kind": "function",
+  "replaces": "?Flush_Queue@ViewUnknown34Class@@QAEXXZ"
+ },
+ {
+  "address": "0x5896C0",
+  "symbol": "?Unknown_5896C0@DialogBoxInterface@@QAEXPBD@Z",
+  "evidence": "thunk order (NS, run 2026-12-04): class DialogBoxInterface (was ViewUnknown34Class) lands in 7 of 12 slots, chance 3.9e-14 over 1.29M (proven)",
+  "kind": "function",
+  "replaces": "?Unknown_5896C0@ViewUnknown34Class@@QAEXPBD@Z"
+ },
+ {
+  "address": "0x5898F0",
+  "symbol": "?Unknown_5898F0@DialogBoxInterface@@QAE_NMM@Z",
+  "evidence": "thunk order (NS, run 2026-12-04): class DialogBoxInterface (was ViewUnknown34Class) lands in 7 of 12 slots, chance 3.9e-14 over 1.29M (proven)",
+  "kind": "function",
+  "replaces": "?Unknown_5898F0@ViewUnknown34Class@@QAE_NMM@Z"
+ },
+ {
+  "address": "0x589D10",
+  "symbol": "??_EDialogBoxInterface@@W3AEPAXI@Z",
+  "evidence": "thunk order (NS, run 2026-12-04): class DialogBoxInterface (was ViewUnknown34Class) lands in 7 of 12 slots, chance 3.9e-14 over 1.29M (proven)",
+  "kind": "function",
+  "replaces": "??_EViewUnknown34Class@@W3AEPAXI@Z"
+ },
+ {
+  "address": "0x589D20",
+  "symbol": "??_EDialogBoxInterface@@WDI@AEPAXI@Z",
+  "evidence": "thunk order (NS, run 2026-12-04): class DialogBoxInterface (was ViewUnknown34Class) lands in 7 of 12 slots, chance 3.9e-14 over 1.29M (proven)",
+  "kind": "function",
+  "replaces": "??_EViewUnknown34Class@@WDI@AEPAXI@Z"
+ },
+ {
+  "address": "0x58B770",
+  "symbol": "?Is_Shown@MountEquipInterface@@UAE_NXZ",
+  "evidence": "thunk order (NS, run 2026-12-04): class MountEquipInterface (was UIMountClass) lands in 6 of 13 slots, chance 3.4e-11 over 22,164 (proven)",
+  "kind": "function",
+  "replaces": "?Is_Shown@UIMountClass@@UAE_NXZ"
+ },
+ {
+  "address": "0x58B790",
+  "symbol": "?Show@MountEquipInterface@@UAEXXZ",
+  "evidence": "thunk order (NS, run 2026-12-04): class MountEquipInterface (was UIMountClass) lands in 6 of 13 slots, chance 3.4e-11 over 22,164 (proven)",
+  "kind": "function",
+  "replaces": "?Show@UIMountClass@@UAEXXZ"
+ },
+ {
+  "address": "0x58B7C0",
+  "symbol": "?Hide@MountEquipInterface@@UAEXXZ",
+  "evidence": "thunk order (NS, run 2026-12-04): class MountEquipInterface (was UIMountClass) lands in 6 of 13 slots, chance 3.4e-11 over 22,164 (proven)",
+  "kind": "function",
+  "replaces": "?Hide@UIMountClass@@UAEXXZ"
+ },
+ {
+  "address": "0x59DEA0",
+  "symbol": "??0IconChangeInterface@@QAE@PAVSpaceClientClass@@@Z",
+  "evidence": "thunk order (NS, run 2026-12-04): class IconChangeInterface (was FoundersWindowClass) lands in 6 of 6 slots, chance 9.9e-13 over 1.87M (proven)",
+  "kind": "function",
+  "replaces": "??0FoundersWindowClass@@QAE@PAVSpaceClientClass@@@Z"
+ },
+ {
+  "address": "0x59DEF0",
+  "symbol": "??_GIconChangeInterface@@UAEPAXI@Z",
+  "evidence": "thunk order (NS, run 2026-12-04): class IconChangeInterface (was FoundersWindowClass) lands in 6 of 6 slots, chance 9.9e-13 over 1.87M (proven)",
+  "kind": "function",
+  "replaces": "??_GFoundersWindowClass@@UAEPAXI@Z"
+ },
+ {
+  "address": "0x59DF20",
+  "symbol": "??1IconChangeInterface@@UAE@XZ",
+  "evidence": "thunk order (NS, run 2026-12-04): class IconChangeInterface (was FoundersWindowClass) lands in 6 of 6 slots, chance 9.9e-13 over 1.87M (proven)",
+  "kind": "function",
+  "replaces": "??1FoundersWindowClass@@UAE@XZ"
+ },
+ {
+  "address": "0x59E110",
+  "symbol": "?Process_Input@IconChangeInterface@@UAE_NH@Z",
+  "evidence": "thunk order (NS, run 2026-12-04): class IconChangeInterface (was FoundersWindowClass) lands in 6 of 6 slots, chance 9.9e-13 over 1.87M (proven)",
+  "kind": "function",
+  "replaces": "?Process_Input@FoundersWindowClass@@UAE_NH@Z"
+ },
+ {
+  "address": "0x59E250",
+  "symbol": "??_EIconChangeInterface@@W3AEPAXI@Z",
+  "evidence": "thunk order (NS, run 2026-12-04): class IconChangeInterface (was FoundersWindowClass) lands in 6 of 6 slots, chance 9.9e-13 over 1.87M (proven)",
+  "kind": "function",
+  "replaces": "??_EFoundersWindowClass@@W3AEPAXI@Z"
+ },
+ {
+  "address": "0x59E260",
+  "symbol": "??_EIconChangeInterface@@WDI@AEPAXI@Z",
+  "evidence": "thunk order (NS, run 2026-12-04): class IconChangeInterface (was FoundersWindowClass) lands in 6 of 6 slots, chance 9.9e-13 over 1.87M (proven)",
+  "kind": "function",
+  "replaces": "??_EFoundersWindowClass@@WDI@AEPAXI@Z"
+ },
+ {
+  "address": "0x5AAE40",
+  "symbol": "??0LogEntryInterface@@QAE@PAVSpaceClientClass@@@Z",
+  "evidence": "thunk order (NS, run 2026-12-04): class LogEntryInterface (was UILogClass) lands in 9 of 15 slots, chance 3.4e-21 over 13,844 (proven)",
+  "kind": "function",
+  "replaces": "??0UILogClass@@QAE@PAVSpaceClientClass@@@Z"
+ },
+ {
+  "address": "0x5AAF30",
+  "symbol": "??_GLogEntryInterface@@UAEPAXI@Z",
+  "evidence": "thunk order (NS, run 2026-12-04): class LogEntryInterface (was UILogClass) lands in 9 of 15 slots, chance 3.4e-21 over 13,844 (proven)",
+  "kind": "function",
+  "replaces": "??_GUILogClass@@UAEPAXI@Z"
+ },
+ {
+  "address": "0x5AAF60",
+  "symbol": "??1LogEntryInterface@@UAE@XZ",
+  "evidence": "thunk order (NS, run 2026-12-04): class LogEntryInterface (was UILogClass) lands in 9 of 15 slots, chance 3.4e-21 over 13,844 (proven)",
+  "kind": "function",
+  "replaces": "??1UILogClass@@UAE@XZ"
+ },
+ {
+  "address": "0x5AB3F0",
+  "symbol": "?Activate@LogEntryInterface@@UAEXXZ",
+  "evidence": "thunk order (NS, run 2026-12-04): class LogEntryInterface (was UILogClass) lands in 9 of 15 slots, chance 3.4e-21 over 13,844 (proven)",
+  "kind": "function",
+  "replaces": "?Activate@UILogClass@@UAEXXZ"
+ },
+ {
+  "address": "0x5AB720",
+  "symbol": "?Process_Input@LogEntryInterface@@UAE_NH@Z",
+  "evidence": "thunk order (NS, run 2026-12-04): class LogEntryInterface (was UILogClass) lands in 9 of 15 slots, chance 3.4e-21 over 13,844 (proven)",
+  "kind": "function",
+  "replaces": "?Process_Input@UILogClass@@UAE_NH@Z"
+ },
+ {
+  "address": "0x5AB8B0",
+  "symbol": "?Next_Page@LogEntryInterface@@QAEXXZ",
+  "evidence": "thunk order (NS, run 2026-12-04): class LogEntryInterface (was UILogClass) lands in 9 of 15 slots, chance 3.4e-21 over 13,844 (proven)",
+  "kind": "function",
+  "replaces": "?Next_Page@UILogClass@@QAEXXZ"
+ },
+ {
+  "address": "0x5AB9E0",
+  "symbol": "?Previous_Page@LogEntryInterface@@QAEXXZ",
+  "evidence": "thunk order (NS, run 2026-12-04): class LogEntryInterface (was UILogClass) lands in 9 of 15 slots, chance 3.4e-21 over 13,844 (proven)",
+  "kind": "function",
+  "replaces": "?Previous_Page@UILogClass@@QAEXXZ"
+ },
+ {
+  "address": "0x5ABB10",
+  "symbol": "?Insert_Date_Stamp@LogEntryInterface@@QAEXXZ",
+  "evidence": "thunk order (NS, run 2026-12-04): class LogEntryInterface (was UILogClass) lands in 9 of 15 slots, chance 3.4e-21 over 13,844 (proven)",
+  "kind": "function",
+  "replaces": "?Insert_Date_Stamp@UILogClass@@QAEXXZ"
+ },
+ {
+  "address": "0x5ABCC0",
+  "symbol": "?Load_Page@LogEntryInterface@@QAEXXZ",
+  "evidence": "thunk order (NS, run 2026-12-04): class LogEntryInterface (was UILogClass) lands in 9 of 15 slots, chance 3.4e-21 over 13,844 (proven)",
+  "kind": "function",
+  "replaces": "?Load_Page@UILogClass@@QAEXXZ"
+ },
+ {
+  "address": "0x5AC0D0",
+  "symbol": "?Save_Page@LogEntryInterface@@QAEXXZ",
+  "evidence": "thunk order (NS, run 2026-12-04): class LogEntryInterface (was UILogClass) lands in 9 of 15 slots, chance 3.4e-21 over 13,844 (proven)",
+  "kind": "function",
+  "replaces": "?Save_Page@UILogClass@@QAEXXZ"
+ },
+ {
+  "address": "0x5AC580",
+  "symbol": "?Escape_Text@LogEntryInterface@@QAE?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@ABV23@@Z",
+  "evidence": "thunk order (NS, run 2026-12-04): class LogEntryInterface (was UILogClass) lands in 9 of 15 slots, chance 3.4e-21 over 13,844 (proven)",
+  "kind": "function",
+  "replaces": "?Escape_Text@UILogClass@@QAE?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@ABV23@@Z"
+ },
+ {
+  "address": "0x5AC750",
+  "symbol": "?Unescape_Text@LogEntryInterface@@QAE?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@ABV23@@Z",
+  "evidence": "thunk order (NS, run 2026-12-04): class LogEntryInterface (was UILogClass) lands in 9 of 15 slots, chance 3.4e-21 over 13,844 (proven)",
+  "kind": "function",
+  "replaces": "?Unescape_Text@UILogClass@@QAE?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@ABV23@@Z"
+ },
+ {
+  "address": "0x5ACB60",
+  "symbol": "??_ELogEntryInterface@@W3AEPAXI@Z",
+  "evidence": "thunk order (NS, run 2026-12-04): class LogEntryInterface (was UILogClass) lands in 9 of 15 slots, chance 3.4e-21 over 13,844 (proven)",
+  "kind": "function",
+  "replaces": "??_EUILogClass@@W3AEPAXI@Z"
+ },
+ {
+  "address": "0x5ACB70",
+  "symbol": "??_ELogEntryInterface@@WDI@AEPAXI@Z",
+  "evidence": "thunk order (NS, run 2026-12-04): class LogEntryInterface (was UILogClass) lands in 9 of 15 slots, chance 3.4e-21 over 13,844 (proven)",
+  "kind": "function",
+  "replaces": "??_EUILogClass@@WDI@AEPAXI@Z"
+ },
+ {
+  "address": "0x5BE4F0",
+  "symbol": "??0PlayerMFDInterface@@QAE@PAVUIViewClass@@PAVRenderObjClass@@ABVLayerClass@@@Z",
+  "evidence": "thunk order (NS, run 2026-12-04): class PlayerMFDInterface (was Unknown5BE4F0Class) lands in 4 of 5 slots, chance 8.4e-6 over 1.87M, twin pair ~2e-7 (proven)",
+  "kind": "function",
+  "replaces": "??0Unknown5BE4F0Class@@QAE@PAVUIViewClass@@PAVRenderObjClass@@ABVLayerClass@@@Z"
+ },
+ {
+  "address": "0x5BE540",
+  "symbol": "??_GPlayerMFDInterface@@UAEPAXI@Z",
+  "evidence": "thunk order (NS, run 2026-12-04): class PlayerMFDInterface (was Unknown5BE4F0Class) lands in 4 of 5 slots, chance 8.4e-6 over 1.87M, twin pair ~2e-7 (proven)",
+  "kind": "function",
+  "replaces": "??_GUnknown5BE4F0Class@@UAEPAXI@Z"
+ },
+ {
+  "address": "0x5BE820",
+  "symbol": "??1PlayerMFDInterface@@UAE@XZ",
+  "evidence": "thunk order (NS, run 2026-12-04): class PlayerMFDInterface (was Unknown5BE4F0Class) lands in 4 of 5 slots, chance 8.4e-6 over 1.87M, twin pair ~2e-7 (proven)",
+  "kind": "function",
+  "replaces": "??1Unknown5BE4F0Class@@UAE@XZ"
+ },
+ {
+  "address": "0x5BE860",
+  "symbol": "?Unknown_90@PlayerMFDInterface@@UAEXXZ",
+  "evidence": "thunk order (NS, run 2026-12-04): class PlayerMFDInterface (was Unknown5BE4F0Class) lands in 4 of 5 slots, chance 8.4e-6 over 1.87M, twin pair ~2e-7 (proven)",
+  "kind": "function",
+  "replaces": "?Unknown_90@Unknown5BE4F0Class@@UAEXXZ"
+ },
+ {
+  "address": "0x5BE980",
+  "symbol": "??0TargetMFDInterface@@QAE@PAVUIViewClass@@PAVRenderObjClass@@ABVLayerClass@@@Z",
+  "evidence": "thunk order (NS, run 2026-12-04): class TargetMFDInterface (was Unknown5BE980Class) lands in 4 of 5 slots, chance 1.1e-5 over 1.87M, twin pair ~2e-7 (proven)",
+  "kind": "function",
+  "replaces": "??0Unknown5BE980Class@@QAE@PAVUIViewClass@@PAVRenderObjClass@@ABVLayerClass@@@Z"
+ },
+ {
+  "address": "0x5BE9D0",
+  "symbol": "??_GTargetMFDInterface@@UAEPAXI@Z",
+  "evidence": "thunk order (NS, run 2026-12-04): class TargetMFDInterface (was Unknown5BE980Class) lands in 4 of 5 slots, chance 1.1e-5 over 1.87M, twin pair ~2e-7 (proven)",
+  "kind": "function",
+  "replaces": "??_GUnknown5BE980Class@@UAEPAXI@Z"
+ },
+ {
+  "address": "0x5BECB0",
+  "symbol": "??1TargetMFDInterface@@UAE@XZ",
+  "evidence": "thunk order (NS, run 2026-12-04): class TargetMFDInterface (was Unknown5BE980Class) lands in 4 of 5 slots, chance 1.1e-5 over 1.87M, twin pair ~2e-7 (proven)",
+  "kind": "function",
+  "replaces": "??1Unknown5BE980Class@@UAE@XZ"
+ },
+ {
+  "address": "0x5BECF0",
+  "symbol": "?Unknown_90@TargetMFDInterface@@UAEXXZ",
+  "evidence": "thunk order (NS, run 2026-12-04): class TargetMFDInterface (was Unknown5BE980Class) lands in 4 of 5 slots, chance 1.1e-5 over 1.87M, twin pair ~2e-7 (proven)",
+  "kind": "function",
+  "replaces": "?Unknown_90@Unknown5BE980Class@@UAEXXZ"
+ },
+ {
+  "address": "0x5BF3D0",
+  "symbol": "??_ETargetMFDInterface@@W3AEPAXI@Z",
+  "evidence": "thunk order (NS, run 2026-12-04): class TargetMFDInterface (was Unknown5BE980Class) lands in 4 of 5 slots, chance 1.1e-5 over 1.87M, twin pair ~2e-7 (proven)",
+  "kind": "function",
+  "replaces": "??_EUnknown5BE980Class@@W3AEPAXI@Z"
+ },
+ {
+  "address": "0x5BF3E0",
+  "symbol": "??_ETargetMFDInterface@@WDI@AEPAXI@Z",
+  "evidence": "thunk order (NS, run 2026-12-04): class TargetMFDInterface (was Unknown5BE980Class) lands in 4 of 5 slots, chance 1.1e-5 over 1.87M, twin pair ~2e-7 (proven)",
+  "kind": "function",
+  "replaces": "??_EUnknown5BE980Class@@WDI@AEPAXI@Z"
+ },
+ {
+  "address": "0x5BF3F0",
+  "symbol": "??_ETargetMFDInterface@@WIE@AEPAXI@Z",
+  "evidence": "thunk order (NS, run 2026-12-04): class TargetMFDInterface (was Unknown5BE980Class) lands in 4 of 5 slots, chance 1.1e-5 over 1.87M, twin pair ~2e-7 (proven)",
+  "kind": "function",
+  "replaces": "??_EUnknown5BE980Class@@WIE@AEPAXI@Z"
+ },
+ {
+  "address": "0x5BF430",
+  "symbol": "??_EPlayerMFDInterface@@W3AEPAXI@Z",
+  "evidence": "thunk order (NS, run 2026-12-04): class PlayerMFDInterface (was Unknown5BE4F0Class) lands in 4 of 5 slots, chance 8.4e-6 over 1.87M, twin pair ~2e-7 (proven)",
+  "kind": "function",
+  "replaces": "??_EUnknown5BE4F0Class@@W3AEPAXI@Z"
+ },
+ {
+  "address": "0x5BF440",
+  "symbol": "??_EPlayerMFDInterface@@WDI@AEPAXI@Z",
+  "evidence": "thunk order (NS, run 2026-12-04): class PlayerMFDInterface (was Unknown5BE4F0Class) lands in 4 of 5 slots, chance 8.4e-6 over 1.87M, twin pair ~2e-7 (proven)",
+  "kind": "function",
+  "replaces": "??_EUnknown5BE4F0Class@@WDI@AEPAXI@Z"
+ },
+ {
+  "address": "0x5BF450",
+  "symbol": "??_EPlayerMFDInterface@@WIE@AEPAXI@Z",
+  "evidence": "thunk order (NS, run 2026-12-04): class PlayerMFDInterface (was Unknown5BE4F0Class) lands in 4 of 5 slots, chance 8.4e-6 over 1.87M, twin pair ~2e-7 (proven)",
+  "kind": "function",
+  "replaces": "??_EUnknown5BE4F0Class@@WIE@AEPAXI@Z"
+ },
+ {
+  "address": "0x5C73B0",
+  "symbol": "??0MountEquipInterface@@QAE@PAVSpaceClientClass@@PAVCameraClass@@HH@Z",
+  "evidence": "thunk order (NS, run 2026-12-04): class MountEquipInterface (was UIMountClass) lands in 6 of 13 slots, chance 3.4e-11 over 22,164 (proven)",
+  "kind": "function",
+  "replaces": "??0UIMountClass@@QAE@PAVSpaceClientClass@@PAVCameraClass@@HH@Z"
+ },
+ {
+  "address": "0x5C7470",
+  "symbol": "??_GMountEquipInterface@@UAEPAXI@Z",
+  "evidence": "thunk order (NS, run 2026-12-04): class MountEquipInterface (was UIMountClass) lands in 6 of 13 slots, chance 3.4e-11 over 22,164 (proven)",
+  "kind": "function",
+  "replaces": "??_GUIMountClass@@UAEPAXI@Z"
+ },
+ {
+  "address": "0x5C74D0",
+  "symbol": "??1MountEquipInterface@@UAE@XZ",
+  "evidence": "thunk order (NS, run 2026-12-04): class MountEquipInterface (was UIMountClass) lands in 6 of 13 slots, chance 3.4e-11 over 22,164 (proven)",
+  "kind": "function",
+  "replaces": "??1UIMountClass@@UAE@XZ"
+ },
+ {
+  "address": "0x5C7570",
+  "symbol": "?Activate@MountEquipInterface@@UAEXXZ",
+  "evidence": "thunk order (NS, run 2026-12-04): class MountEquipInterface (was UIMountClass) lands in 6 of 13 slots, chance 3.4e-11 over 22,164 (proven)",
+  "kind": "function",
+  "replaces": "?Activate@UIMountClass@@UAEXXZ"
+ },
+ {
+  "address": "0x5C7600",
+  "symbol": "?Deactivate@MountEquipInterface@@UAEXXZ",
+  "evidence": "thunk order (NS, run 2026-12-04): class MountEquipInterface (was UIMountClass) lands in 6 of 13 slots, chance 3.4e-11 over 22,164 (proven)",
+  "kind": "function",
+  "replaces": "?Deactivate@UIMountClass@@UAEXXZ"
+ },
+ {
+  "address": "0x5C7630",
+  "symbol": "?Toggle@MountEquipInterface@@UAEXXZ",
+  "evidence": "thunk order (NS, run 2026-12-04): class MountEquipInterface (was UIMountClass) lands in 6 of 13 slots, chance 3.4e-11 over 22,164 (proven)",
+  "kind": "function",
+  "replaces": "?Toggle@UIMountClass@@UAEXXZ"
+ },
+ {
+  "address": "0x5C77A0",
+  "symbol": "?Build_Mount_Points@MountEquipInterface@@QAEXXZ",
+  "evidence": "thunk order (NS, run 2026-12-04): class MountEquipInterface (was UIMountClass) lands in 6 of 13 slots, chance 3.4e-11 over 22,164 (proven)",
+  "kind": "function",
+  "replaces": "?Build_Mount_Points@UIMountClass@@QAEXXZ"
+ },
+ {
+  "address": "0x5C85D0",
+  "symbol": "?Clear@MountEquipInterface@@QAEXXZ",
+  "evidence": "thunk order (NS, run 2026-12-04): class MountEquipInterface (was UIMountClass) lands in 6 of 13 slots, chance 3.4e-11 over 22,164 (proven)",
+  "kind": "function",
+  "replaces": "?Clear@UIMountClass@@QAEXXZ"
+ },
+ {
+  "address": "0x5C8850",
+  "symbol": "??_EMountEquipInterface@@W3AEPAXI@Z",
+  "evidence": "thunk order (NS, run 2026-12-04): class MountEquipInterface (was UIMountClass) lands in 6 of 13 slots, chance 3.4e-11 over 22,164 (proven)",
+  "kind": "function",
+  "replaces": "??_EUIMountClass@@W3AEPAXI@Z"
+ },
+ {
+  "address": "0x5C8860",
+  "symbol": "??_EMountEquipInterface@@WDI@AEPAXI@Z",
+  "evidence": "thunk order (NS, run 2026-12-04): class MountEquipInterface (was UIMountClass) lands in 6 of 13 slots, chance 3.4e-11 over 22,164 (proven)",
+  "kind": "function",
+  "replaces": "??_EUIMountClass@@WDI@AEPAXI@Z"
+ },
+ {
+  "address": "0x5CC290",
+  "symbol": "?Create_Peek@@YA?AV?$RefCountPtr@VDialogBoxInterface@@@@PAVDialogBoxInterface@@@Z",
+  "evidence": "thunk order (NS, run 2026-12-04): class DialogBoxInterface (was ViewUnknown34Class) lands in 7 of 12 slots, chance 3.9e-14 over 1.29M (proven)",
+  "kind": "function",
+  "replaces": "?Create_Peek@@YA?AV?$RefCountPtr@VViewUnknown34Class@@@@PAVViewUnknown34Class@@@Z"
+ },
+ {
+  "address": "0x5CC2C0",
+  "symbol": "??1?$RefCountPtr@VDialogBoxInterface@@@@QAE@XZ",
+  "evidence": "thunk order (NS, run 2026-12-04): class DialogBoxInterface (was ViewUnknown34Class) lands in 7 of 12 slots, chance 3.9e-14 over 1.29M (proven)",
+  "kind": "function",
+  "replaces": "??1?$RefCountPtr@VViewUnknown34Class@@@@QAE@XZ"
+ },
+ {
+  "address": "0x5D10C0",
+  "symbol": "??0PDAEquipInterface@@QAE@PAVSpaceClientClass@@@Z",
+  "evidence": "thunk order (NS, run 2026-12-04): class PDAEquipInterface (was UIPdaEquipClass) lands in 9 of 12 slots, chance 1.6e-21 over 58,690 (proven)",
+  "kind": "function",
+  "replaces": "??0UIPdaEquipClass@@QAE@PAVSpaceClientClass@@@Z"
+ },
+ {
+  "address": "0x5D1220",
+  "symbol": "??_GPDAEquipInterface@@UAEPAXI@Z",
+  "evidence": "thunk order (NS, run 2026-12-04): class PDAEquipInterface (was UIPdaEquipClass) lands in 9 of 12 slots, chance 1.6e-21 over 58,690 (proven)",
+  "kind": "function",
+  "replaces": "??_GUIPdaEquipClass@@UAEPAXI@Z"
+ },
+ {
+  "address": "0x5D1A00",
+  "symbol": "??1PDAEquipInterface@@UAE@XZ",
+  "evidence": "thunk order (NS, run 2026-12-04): class PDAEquipInterface (was UIPdaEquipClass) lands in 9 of 12 slots, chance 1.6e-21 over 58,690 (proven)",
+  "kind": "function",
+  "replaces": "??1UIPdaEquipClass@@UAE@XZ"
+ },
+ {
+  "address": "0x5D1CA0",
+  "symbol": "?Activate@PDAEquipInterface@@UAEXXZ",
+  "evidence": "thunk order (NS, run 2026-12-04): class PDAEquipInterface (was UIPdaEquipClass) lands in 9 of 12 slots, chance 1.6e-21 over 58,690 (proven)",
+  "kind": "function",
+  "replaces": "?Activate@UIPdaEquipClass@@UAEXXZ"
+ },
+ {
+  "address": "0x5D20E0",
+  "symbol": "?Deactivate@PDAEquipInterface@@UAEXXZ",
+  "evidence": "thunk order (NS, run 2026-12-04): class PDAEquipInterface (was UIPdaEquipClass) lands in 9 of 12 slots, chance 1.6e-21 over 58,690 (proven)",
+  "kind": "function",
+  "replaces": "?Deactivate@UIPdaEquipClass@@UAEXXZ"
+ },
+ {
+  "address": "0x5D2180",
+  "symbol": "?Process_Input@PDAEquipInterface@@UAE_NH@Z",
+  "evidence": "thunk order (NS, run 2026-12-04): class PDAEquipInterface (was UIPdaEquipClass) lands in 9 of 12 slots, chance 1.6e-21 over 58,690 (proven)",
+  "kind": "function",
+  "replaces": "?Process_Input@UIPdaEquipClass@@UAE_NH@Z"
+ },
+ {
+  "address": "0x5D2210",
+  "symbol": "?Unknown_B0@PDAEquipInterface@@UAEXXZ",
+  "evidence": "thunk order (NS, run 2026-12-04): class PDAEquipInterface (was UIPdaEquipClass) lands in 9 of 12 slots, chance 1.6e-21 over 58,690 (proven)",
+  "kind": "function",
+  "replaces": "?Unknown_B0@UIPdaEquipClass@@UAEXXZ"
+ },
+ {
+  "address": "0x5D2850",
+  "symbol": "?Unknown_A4@PDAEquipInterface@@UAEXAAV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@HH@Z",
+  "evidence": "thunk order (NS, run 2026-12-04): class PDAEquipInterface (was UIPdaEquipClass) lands in 9 of 12 slots, chance 1.6e-21 over 58,690 (proven)",
+  "kind": "function",
+  "replaces": "?Unknown_A4@UIPdaEquipClass@@UAEXAAV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@HH@Z"
+ },
+ {
+  "address": "0x5D2B90",
+  "symbol": "?Unknown_5D2B90@PDAEquipInterface@@QAEXXZ",
+  "evidence": "thunk order (NS, run 2026-12-04): class PDAEquipInterface (was UIPdaEquipClass) lands in 9 of 12 slots, chance 1.6e-21 over 58,690 (proven)",
+  "kind": "function",
+  "replaces": "?Unknown_5D2B90@UIPdaEquipClass@@QAEXXZ"
+ },
+ {
+  "address": "0x5D2C50",
+  "symbol": "?Load_Mounts@PDAEquipInterface@@QAEXXZ",
+  "evidence": "thunk order (NS, run 2026-12-04): class PDAEquipInterface (was UIPdaEquipClass) lands in 9 of 12 slots, chance 1.6e-21 over 58,690 (proven)",
+  "kind": "function",
+  "replaces": "?Load_Mounts@UIPdaEquipClass@@QAEXXZ"
+ },
+ {
+  "address": "0x5D2EB0",
+  "symbol": "?Clear_Mounts@PDAEquipInterface@@QAEXXZ",
+  "evidence": "thunk order (NS, run 2026-12-04): class PDAEquipInterface (was UIPdaEquipClass) lands in 9 of 12 slots, chance 1.6e-21 over 58,690 (proven)",
+  "kind": "function",
+  "replaces": "?Clear_Mounts@UIPdaEquipClass@@QAEXXZ"
+ },
+ {
+  "address": "0x5D3300",
+  "symbol": "??_EPDAEquipInterface@@W3AEPAXI@Z",
+  "evidence": "thunk order (NS, run 2026-12-04): class PDAEquipInterface (was UIPdaEquipClass) lands in 9 of 12 slots, chance 1.6e-21 over 58,690 (proven)",
+  "kind": "function",
+  "replaces": "??_EUIPdaEquipClass@@W3AEPAXI@Z"
+ },
+ {
+  "address": "0x5D3310",
+  "symbol": "??_EPDAEquipInterface@@WDI@AEPAXI@Z",
+  "evidence": "thunk order (NS, run 2026-12-04): class PDAEquipInterface (was UIPdaEquipClass) lands in 9 of 12 slots, chance 1.6e-21 over 58,690 (proven)",
+  "kind": "function",
+  "replaces": "??_EUIPdaEquipClass@@WDI@AEPAXI@Z"
+ },
+ {
+  "address": "0x5D56C0",
+  "symbol": "?Create_NEW@@YA?AV?$RefCountPtr@VDialogBoxInterface@@@@PAVDialogBoxInterface@@@Z",
+  "evidence": "thunk order (NS, run 2026-12-04): class DialogBoxInterface (was ViewUnknown34Class) lands in 7 of 12 slots, chance 3.9e-14 over 1.29M (proven)",
+  "kind": "function",
+  "replaces": "?Create_NEW@@YA?AV?$RefCountPtr@VViewUnknown34Class@@@@PAVViewUnknown34Class@@@Z"
+ },
+ {
+  "address": "0x5DD960",
+  "symbol": "??0PlayerShipInterface@@QAE@PAVUIViewClass@@PAVUIMeshClass@@ABVLayerClass@@@Z",
+  "evidence": "thunk order (NS, run 2026-12-04): class PlayerShipInterface (was Unknown5DD960Class) lands in 7 of 8 slots, chance 2.9e-15 over 1.29M (proven)",
+  "kind": "function",
+  "replaces": "??0Unknown5DD960Class@@QAE@PAVUIViewClass@@PAVUIMeshClass@@ABVLayerClass@@@Z"
+ },
+ {
+  "address": "0x5DDA90",
+  "symbol": "?Unknown_8C@PlayerShipInterface@@UAEHXZ",
+  "evidence": "thunk order (NS, run 2026-12-04): class PlayerShipInterface (was Unknown5DD960Class) lands in 7 of 8 slots, chance 2.9e-15 over 1.29M (proven)",
+  "kind": "function",
+  "replaces": "?Unknown_8C@Unknown5DD960Class@@UAEHXZ"
+ },
+ {
+  "address": "0x5DDAB0",
+  "symbol": "??_GPlayerShipInterface@@UAEPAXI@Z",
+  "evidence": "thunk order (NS, run 2026-12-04): class PlayerShipInterface (was Unknown5DD960Class) lands in 7 of 8 slots, chance 2.9e-15 over 1.29M (proven)",
+  "kind": "function",
+  "replaces": "??_GUnknown5DD960Class@@UAEPAXI@Z"
+ },
+ {
+  "address": "0x5DDAE0",
+  "symbol": "??1PlayerShipInterface@@UAE@XZ",
+  "evidence": "thunk order (NS, run 2026-12-04): class PlayerShipInterface (was Unknown5DD960Class) lands in 7 of 8 slots, chance 2.9e-15 over 1.29M (proven)",
+  "kind": "function",
+  "replaces": "??1Unknown5DD960Class@@UAE@XZ"
+ },
+ {
+  "address": "0x5DDB20",
+  "symbol": "?Activate@PlayerShipInterface@@UAEXXZ",
+  "evidence": "thunk order (NS, run 2026-12-04): class PlayerShipInterface (was Unknown5DD960Class) lands in 7 of 8 slots, chance 2.9e-15 over 1.29M (proven)",
+  "kind": "function",
+  "replaces": "?Activate@Unknown5DD960Class@@UAEXXZ"
+ },
+ {
+  "address": "0x5DDB40",
+  "symbol": "?Deactivate@PlayerShipInterface@@UAEXXZ",
+  "evidence": "thunk order (NS, run 2026-12-04): class PlayerShipInterface (was Unknown5DD960Class) lands in 7 of 8 slots, chance 2.9e-15 over 1.29M (proven)",
+  "kind": "function",
+  "replaces": "?Deactivate@Unknown5DD960Class@@UAEXXZ"
+ },
+ {
+  "address": "0x5DDB60",
+  "symbol": "?Process_Input@PlayerShipInterface@@UAE_NH@Z",
+  "evidence": "thunk order (NS, run 2026-12-04): class PlayerShipInterface (was Unknown5DD960Class) lands in 7 of 8 slots, chance 2.9e-15 over 1.29M (proven)",
+  "kind": "function",
+  "replaces": "?Process_Input@Unknown5DD960Class@@UAE_NH@Z"
+ },
+ {
+  "address": "0x5DDC70",
+  "symbol": "??_EPlayerShipInterface@@W3AEPAXI@Z",
+  "evidence": "thunk order (NS, run 2026-12-04): class PlayerShipInterface (was Unknown5DD960Class) lands in 7 of 8 slots, chance 2.9e-15 over 1.29M (proven)",
+  "kind": "function",
+  "replaces": "??_EUnknown5DD960Class@@W3AEPAXI@Z"
+ },
+ {
+  "address": "0x5DDC80",
+  "symbol": "??_EPlayerShipInterface@@WDI@AEPAXI@Z",
+  "evidence": "thunk order (NS, run 2026-12-04): class PlayerShipInterface (was Unknown5DD960Class) lands in 7 of 8 slots, chance 2.9e-15 over 1.29M (proven)",
+  "kind": "function",
+  "replaces": "??_EUnknown5DD960Class@@WDI@AEPAXI@Z"
+ },
+ {
+  "address": "0x5DDC90",
+  "symbol": "??_EPlayerShipInterface@@WIE@AEPAXI@Z",
+  "evidence": "thunk order (NS, run 2026-12-04): class PlayerShipInterface (was Unknown5DD960Class) lands in 7 of 8 slots, chance 2.9e-15 over 1.29M (proven)",
+  "kind": "function",
+  "replaces": "??_EUnknown5DD960Class@@WIE@AEPAXI@Z"
+ },
+ {
+  "address": "0x5EAB40",
+  "symbol": "??0RadioSelectInterface@@QAE@PAVSpaceClientClass@@H@Z",
+  "evidence": "thunk order (NS, run 2026-12-04): class RadioSelectInterface (was UIRadioJoinClass) lands in 8 of 10 slots, chance 3.3e-19 over 28,300 (proven)",
+  "kind": "function",
+  "replaces": "??0UIRadioJoinClass@@QAE@PAVSpaceClientClass@@H@Z"
+ },
+ {
+  "address": "0x5EAB90",
+  "symbol": "??_GRadioSelectInterface@@UAEPAXI@Z",
+  "evidence": "thunk order (NS, run 2026-12-04): class RadioSelectInterface (was UIRadioJoinClass) lands in 8 of 10 slots, chance 3.3e-19 over 28,300 (proven)",
+  "kind": "function",
+  "replaces": "??_GUIRadioJoinClass@@UAEPAXI@Z"
+ },
+ {
+  "address": "0x5EABC0",
+  "symbol": "??1RadioSelectInterface@@UAE@XZ",
+  "evidence": "thunk order (NS, run 2026-12-04): class RadioSelectInterface (was UIRadioJoinClass) lands in 8 of 10 slots, chance 3.3e-19 over 28,300 (proven)",
+  "kind": "function",
+  "replaces": "??1UIRadioJoinClass@@UAE@XZ"
+ },
+ {
+  "address": "0x5EADD0",
+  "symbol": "?Activate@RadioSelectInterface@@UAEXXZ",
+  "evidence": "thunk order (NS, run 2026-12-04): class RadioSelectInterface (was UIRadioJoinClass) lands in 8 of 10 slots, chance 3.3e-19 over 28,300 (proven)",
+  "kind": "function",
+  "replaces": "?Activate@UIRadioJoinClass@@UAEXXZ"
+ },
+ {
+  "address": "0x5EAEA0",
+  "symbol": "?Deactivate@RadioSelectInterface@@UAEXXZ",
+  "evidence": "thunk order (NS, run 2026-12-04): class RadioSelectInterface (was UIRadioJoinClass) lands in 8 of 10 slots, chance 3.3e-19 over 28,300 (proven)",
+  "kind": "function",
+  "replaces": "?Deactivate@UIRadioJoinClass@@UAEXXZ"
+ },
+ {
+  "address": "0x5EAF30",
+  "symbol": "?Process_Input@RadioSelectInterface@@UAE_NH@Z",
+  "evidence": "thunk order (NS, run 2026-12-04): class RadioSelectInterface (was UIRadioJoinClass) lands in 8 of 10 slots, chance 3.3e-19 over 28,300 (proven)",
+  "kind": "function",
+  "replaces": "?Process_Input@UIRadioJoinClass@@UAE_NH@Z"
+ },
+ {
+  "address": "0x5EB0B0",
+  "symbol": "?Set_Font_Text@RadioSelectInterface@@QAEXV?$RefCountPtr@VFontSys@@@@PBD@Z",
+  "evidence": "thunk order (NS, run 2026-12-04): class RadioSelectInterface (was UIRadioJoinClass) lands in 8 of 10 slots, chance 3.3e-19 over 28,300 (proven)",
+  "kind": "function",
+  "replaces": "?Set_Font_Text@UIRadioJoinClass@@QAEXV?$RefCountPtr@VFontSys@@@@PBD@Z"
+ },
+ {
+  "address": "0x5EB140",
+  "symbol": "?Unknown_5EB140@RadioSelectInterface@@QAEXXZ",
+  "evidence": "thunk order (NS, run 2026-12-04): class RadioSelectInterface (was UIRadioJoinClass) lands in 8 of 10 slots, chance 3.3e-19 over 28,300 (proven)",
+  "kind": "function",
+  "replaces": "?Unknown_5EB140@UIRadioJoinClass@@QAEXXZ"
+ },
+ {
+  "address": "0x5EB2F0",
+  "symbol": "?Unknown_5EB2F0@RadioSelectInterface@@QAEXXZ",
+  "evidence": "thunk order (NS, run 2026-12-04): class RadioSelectInterface (was UIRadioJoinClass) lands in 8 of 10 slots, chance 3.3e-19 over 28,300 (proven)",
+  "kind": "function",
+  "replaces": "?Unknown_5EB2F0@UIRadioJoinClass@@QAEXXZ"
+ },
+ {
+  "address": "0x5EB7A0",
+  "symbol": "??_ERadioSelectInterface@@W3AEPAXI@Z",
+  "evidence": "thunk order (NS, run 2026-12-04): class RadioSelectInterface (was UIRadioJoinClass) lands in 8 of 10 slots, chance 3.3e-19 over 28,300 (proven)",
+  "kind": "function",
+  "replaces": "??_EUIRadioJoinClass@@W3AEPAXI@Z"
+ },
+ {
+  "address": "0x5EB7B0",
+  "symbol": "??_ERadioSelectInterface@@WDI@AEPAXI@Z",
+  "evidence": "thunk order (NS, run 2026-12-04): class RadioSelectInterface (was UIRadioJoinClass) lands in 8 of 10 slots, chance 3.3e-19 over 28,300 (proven)",
+  "kind": "function",
+  "replaces": "??_EUIRadioJoinClass@@WDI@AEPAXI@Z"
+ },
+ {
+  "address": "0x5FFFC0",
+  "symbol": "?Get_Unknown34@UIViewClass@@QAEPAVDialogBoxInterface@@XZ",
+  "evidence": "thunk order (NS, run 2026-12-04): class DialogBoxInterface (was ViewUnknown34Class) lands in 7 of 12 slots, chance 3.9e-14 over 1.29M (proven)",
+  "kind": "function",
+  "replaces": "?Get_Unknown34@UIViewClass@@QAEPAVViewUnknown34Class@@XZ"
+ },
+ {
+  "address": "0x5FFFE0",
+  "symbol": "?Get_Selected@ComboboxInterface@@QAEHXZ",
+  "evidence": "thunk order (NS, run 2026-12-04): class ComboboxInterface (was UIComboBoxClass) lands in 11 of 27 slots, chance 3.3e-24 over 7,682 (proven)",
+  "kind": "function",
+  "replaces": "?Get_Selected@UIComboBoxClass@@QAEHXZ"
+ },
+ {
+  "address": "0x643B70",
+  "symbol": "?Create_NEW@@YA?AV?$RefCountPtr@VStarbaseActionInterface@@@@PAVStarbaseActionInterface@@@Z",
+  "evidence": "thunk order (NS, run 2026-12-04): class StarbaseActionInterface (was UIStarbaseUnknown1F8Class) lands in 7 of 10 slots, chance 5.1e-14 over 1.29M (proven)",
+  "kind": "function",
+  "replaces": "?Create_NEW@@YA?AV?$RefCountPtr@VUIStarbaseUnknown1F8Class@@@@PAVUIStarbaseUnknown1F8Class@@@Z"
+ },
+ {
+  "address": "0x643BA0",
+  "symbol": "??1?$RefCountPtr@VStarbaseActionInterface@@@@QAE@XZ",
+  "evidence": "thunk order (NS, run 2026-12-04): class StarbaseActionInterface (was UIStarbaseUnknown1F8Class) lands in 7 of 10 slots, chance 5.1e-14 over 1.29M (proven)",
+  "kind": "function",
+  "replaces": "??1?$RefCountPtr@VUIStarbaseUnknown1F8Class@@@@QAE@XZ"
+ },
+ {
+  "address": "0x644F80",
+  "symbol": "??0StarbaseActionInterface@@QAE@PAVSpaceClientClass@@@Z",
+  "evidence": "thunk order (NS, run 2026-12-04): class StarbaseActionInterface (was UIStarbaseUnknown1F8Class) lands in 7 of 10 slots, chance 5.1e-14 over 1.29M (proven)",
+  "kind": "function",
+  "replaces": "??0UIStarbaseUnknown1F8Class@@QAE@PAVSpaceClientClass@@@Z"
+ },
+ {
+  "address": "0x645290",
+  "symbol": "??_GStarbaseActionInterface@@UAEPAXI@Z",
+  "evidence": "thunk order (NS, run 2026-12-04): class StarbaseActionInterface (was UIStarbaseUnknown1F8Class) lands in 7 of 10 slots, chance 5.1e-14 over 1.29M (proven)",
+  "kind": "function",
+  "replaces": "??_GUIStarbaseUnknown1F8Class@@UAEPAXI@Z"
+ },
+ {
+  "address": "0x6452C0",
+  "symbol": "??1StarbaseActionInterface@@UAE@XZ",
+  "evidence": "thunk order (NS, run 2026-12-04): class StarbaseActionInterface (was UIStarbaseUnknown1F8Class) lands in 7 of 10 slots, chance 5.1e-14 over 1.29M (proven)",
+  "kind": "function",
+  "replaces": "??1UIStarbaseUnknown1F8Class@@UAE@XZ"
+ },
+ {
+  "address": "0x645510",
+  "symbol": "?Create_Options@StarbaseActionInterface@@QAEXXZ",
+  "evidence": "thunk order (NS, run 2026-12-04): class StarbaseActionInterface (was UIStarbaseUnknown1F8Class) lands in 7 of 10 slots, chance 5.1e-14 over 1.29M (proven)",
+  "kind": "function",
+  "replaces": "?Create_Options@UIStarbaseUnknown1F8Class@@QAEXXZ"
+ },
+ {
+  "address": "0x645A60",
+  "symbol": "?Remove_Options@StarbaseActionInterface@@QAEXXZ",
+  "evidence": "thunk order (NS, run 2026-12-04): class StarbaseActionInterface (was UIStarbaseUnknown1F8Class) lands in 7 of 10 slots, chance 5.1e-14 over 1.29M (proven)",
+  "kind": "function",
+  "replaces": "?Remove_Options@UIStarbaseUnknown1F8Class@@QAEXXZ"
+ },
+ {
+  "address": "0x645B20",
+  "symbol": "?Activate@StarbaseActionInterface@@UAEXXZ",
+  "evidence": "thunk order (NS, run 2026-12-04): class StarbaseActionInterface (was UIStarbaseUnknown1F8Class) lands in 7 of 10 slots, chance 5.1e-14 over 1.29M (proven)",
+  "kind": "function",
+  "replaces": "?Activate@UIStarbaseUnknown1F8Class@@UAEXXZ"
+ },
+ {
+  "address": "0x645C50",
+  "symbol": "?Deactivate@StarbaseActionInterface@@UAEXXZ",
+  "evidence": "thunk order (NS, run 2026-12-04): class StarbaseActionInterface (was UIStarbaseUnknown1F8Class) lands in 7 of 10 slots, chance 5.1e-14 over 1.29M (proven)",
+  "kind": "function",
+  "replaces": "?Deactivate@UIStarbaseUnknown1F8Class@@UAEXXZ"
+ },
+ {
+  "address": "0x645C80",
+  "symbol": "?Process_Input@StarbaseActionInterface@@UAE_NH@Z",
+  "evidence": "thunk order (NS, run 2026-12-04): class StarbaseActionInterface (was UIStarbaseUnknown1F8Class) lands in 7 of 10 slots, chance 5.1e-14 over 1.29M (proven)",
+  "kind": "function",
+  "replaces": "?Process_Input@UIStarbaseUnknown1F8Class@@UAE_NH@Z"
+ },
+ {
+  "address": "0x645CC0",
+  "symbol": "?Unknown_645CC0@StarbaseActionInterface@@QAEXXZ",
+  "evidence": "thunk order (NS, run 2026-12-04): class StarbaseActionInterface (was UIStarbaseUnknown1F8Class) lands in 7 of 10 slots, chance 5.1e-14 over 1.29M (proven)",
+  "kind": "function",
+  "replaces": "?Unknown_645CC0@UIStarbaseUnknown1F8Class@@QAEXXZ"
+ },
+ {
+  "address": "0x645CE0",
+  "symbol": "?Rebuild_Options@StarbaseActionInterface@@QAEXXZ",
+  "evidence": "thunk order (NS, run 2026-12-04): class StarbaseActionInterface (was UIStarbaseUnknown1F8Class) lands in 7 of 10 slots, chance 5.1e-14 over 1.29M (proven)",
+  "kind": "function",
+  "replaces": "?Rebuild_Options@UIStarbaseUnknown1F8Class@@QAEXXZ"
+ },
+ {
+  "address": "0x645DC0",
+  "symbol": "?Unknown_645DC0@StarbaseActionInterface@@QAEHXZ",
+  "evidence": "thunk order (NS, run 2026-12-04): class StarbaseActionInterface (was UIStarbaseUnknown1F8Class) lands in 7 of 10 slots, chance 5.1e-14 over 1.29M (proven)",
+  "kind": "function",
+  "replaces": "?Unknown_645DC0@UIStarbaseUnknown1F8Class@@QAEHXZ"
+ },
+ {
+  "address": "0x646150",
+  "symbol": "??_EStarbaseActionInterface@@W3AEPAXI@Z",
+  "evidence": "thunk order (NS, run 2026-12-04): class StarbaseActionInterface (was UIStarbaseUnknown1F8Class) lands in 7 of 10 slots, chance 5.1e-14 over 1.29M (proven)",
+  "kind": "function",
+  "replaces": "??_EUIStarbaseUnknown1F8Class@@W3AEPAXI@Z"
+ },
+ {
+  "address": "0x646160",
+  "symbol": "??_EStarbaseActionInterface@@WDI@AEPAXI@Z",
+  "evidence": "thunk order (NS, run 2026-12-04): class StarbaseActionInterface (was UIStarbaseUnknown1F8Class) lands in 7 of 10 slots, chance 5.1e-14 over 1.29M (proven)",
+  "kind": "function",
+  "replaces": "??_EUIStarbaseUnknown1F8Class@@WDI@AEPAXI@Z"
+ },
+ {
+  "address": "0x654860",
+  "symbol": "??0TreeMenuInterface@@QAE@AAVUIMeshClass@@PAVUIViewClass@@PAVLayerClass@@PBD_N@Z",
+  "evidence": "thunk order (NS, run 2026-12-04): class TreeMenuInterface (was UITreeMClass) lands in 7 of 22 slots, chance 3.7e-11 over 1.29M (proven)",
+  "kind": "function",
+  "replaces": "??0UITreeMClass@@QAE@AAVUIMeshClass@@PAVUIViewClass@@PAVLayerClass@@PBD_N@Z"
+ },
+ {
+  "address": "0x654D80",
+  "symbol": "??_GTreeMenuInterface@@UAEPAXI@Z",
+  "evidence": "thunk order (NS, run 2026-12-04): class TreeMenuInterface (was UITreeMClass) lands in 7 of 22 slots, chance 3.7e-11 over 1.29M (proven)",
+  "kind": "function",
+  "replaces": "??_GUITreeMClass@@UAEPAXI@Z"
+ },
+ {
+  "address": "0x654E50",
+  "symbol": "??1TreeMenuInterface@@UAE@XZ",
+  "evidence": "thunk order (NS, run 2026-12-04): class TreeMenuInterface (was UITreeMClass) lands in 7 of 22 slots, chance 3.7e-11 over 1.29M (proven)",
+  "kind": "function",
+  "replaces": "??1UITreeMClass@@UAE@XZ"
+ },
+ {
+  "address": "0x655070",
+  "symbol": "?Add@TreeMenuInterface@@UAEXHPBD@Z",
+  "evidence": "thunk order (NS, run 2026-12-04): class TreeMenuInterface (was UITreeMClass) lands in 7 of 22 slots, chance 3.7e-11 over 1.29M (proven)",
+  "kind": "function",
+  "replaces": "?Add@UITreeMClass@@UAEXHPBD@Z"
+ },
+ {
+  "address": "0x6551B0",
+  "symbol": "?Add_Child@TreeMenuInterface@@UAEXHPBDH@Z",
+  "evidence": "thunk order (NS, run 2026-12-04): class TreeMenuInterface (was UITreeMClass) lands in 7 of 22 slots, chance 3.7e-11 over 1.29M (proven)",
+  "kind": "function",
+  "replaces": "?Add_Child@UITreeMClass@@UAEXHPBDH@Z"
+ },
+ {
+  "address": "0x655330",
+  "symbol": "?Activate@TreeMenuInterface@@UAEXXZ",
+  "evidence": "thunk order (NS, run 2026-12-04): class TreeMenuInterface (was UITreeMClass) lands in 7 of 22 slots, chance 3.7e-11 over 1.29M (proven)",
+  "kind": "function",
+  "replaces": "?Activate@UITreeMClass@@UAEXXZ"
+ },
+ {
+  "address": "0x655420",
+  "symbol": "?Deactivate@TreeMenuInterface@@UAEXXZ",
+  "evidence": "thunk order (NS, run 2026-12-04): class TreeMenuInterface (was UITreeMClass) lands in 7 of 22 slots, chance 3.7e-11 over 1.29M (proven)",
+  "kind": "function",
+  "replaces": "?Deactivate@UITreeMClass@@UAEXXZ"
+ },
+ {
+  "address": "0x655460",
+  "symbol": "?Process_Input@TreeMenuInterface@@UAE_NH@Z",
+  "evidence": "thunk order (NS, run 2026-12-04): class TreeMenuInterface (was UITreeMClass) lands in 7 of 22 slots, chance 3.7e-11 over 1.29M (proven)",
+  "kind": "function",
+  "replaces": "?Process_Input@UITreeMClass@@UAE_NH@Z"
+ },
+ {
+  "address": "0x655700",
+  "symbol": "?Refresh@TreeMenuInterface@@UAE_NXZ",
+  "evidence": "thunk order (NS, run 2026-12-04): class TreeMenuInterface (was UITreeMClass) lands in 7 of 22 slots, chance 3.7e-11 over 1.29M (proven)",
+  "kind": "function",
+  "replaces": "?Refresh@UITreeMClass@@UAE_NXZ"
+ },
+ {
+  "address": "0x655AA0",
+  "symbol": "?Prev@TreeMenuInterface@@QAEPAUUITreeMItemStruct@@PAU2@@Z",
+  "evidence": "thunk order (NS, run 2026-12-04): class TreeMenuInterface (was UITreeMClass) lands in 7 of 22 slots, chance 3.7e-11 over 1.29M (proven)",
+  "kind": "function",
+  "replaces": "?Prev@UITreeMClass@@QAEPAUUITreeMItemStruct@@PAU2@@Z"
+ },
+ {
+  "address": "0x655AD0",
+  "symbol": "?Next@TreeMenuInterface@@QAEPAUUITreeMItemStruct@@PAU2@@Z",
+  "evidence": "thunk order (NS, run 2026-12-04): class TreeMenuInterface (was UITreeMClass) lands in 7 of 22 slots, chance 3.7e-11 over 1.29M (proven)",
+  "kind": "function",
+  "replaces": "?Next@UITreeMClass@@QAEPAUUITreeMItemStruct@@PAU2@@Z"
+ },
+ {
+  "address": "0x655B10",
+  "symbol": "?Next_Shown@TreeMenuInterface@@QAEPAUUITreeMItemStruct@@PAU2@@Z",
+  "evidence": "thunk order (NS, run 2026-12-04): class TreeMenuInterface (was UITreeMClass) lands in 7 of 22 slots, chance 3.7e-11 over 1.29M (proven)",
+  "kind": "function",
+  "replaces": "?Next_Shown@UITreeMClass@@QAEPAUUITreeMItemStruct@@PAU2@@Z"
+ },
+ {
+  "address": "0x655D40",
+  "symbol": "?Parent@TreeMenuInterface@@QAEPAUUITreeMItemStruct@@PAU2@@Z",
+  "evidence": "thunk order (NS, run 2026-12-04): class TreeMenuInterface (was UITreeMClass) lands in 7 of 22 slots, chance 3.7e-11 over 1.29M (proven)",
+  "kind": "function",
+  "replaces": "?Parent@UITreeMClass@@QAEPAUUITreeMItemStruct@@PAU2@@Z"
+ },
+ {
+  "address": "0x655DE0",
+  "symbol": "?Next_Sibling@TreeMenuInterface@@QAEPAUUITreeMItemStruct@@PAU2@@Z",
+  "evidence": "thunk order (NS, run 2026-12-04): class TreeMenuInterface (was UITreeMClass) lands in 7 of 22 slots, chance 3.7e-11 over 1.29M (proven)",
+  "kind": "function",
+  "replaces": "?Next_Sibling@UITreeMClass@@QAEPAUUITreeMItemStruct@@PAU2@@Z"
+ },
+ {
+  "address": "0x655E50",
+  "symbol": "?Open@TreeMenuInterface@@QAEXPAUUITreeMItemStruct@@@Z",
+  "evidence": "thunk order (NS, run 2026-12-04): class TreeMenuInterface (was UITreeMClass) lands in 7 of 22 slots, chance 3.7e-11 over 1.29M (proven)",
+  "kind": "function",
+  "replaces": "?Open@UITreeMClass@@QAEXPAUUITreeMItemStruct@@@Z"
+ },
+ {
+  "address": "0x655F70",
+  "symbol": "?Close@TreeMenuInterface@@QAEXPAUUITreeMItemStruct@@@Z",
+  "evidence": "thunk order (NS, run 2026-12-04): class TreeMenuInterface (was UITreeMClass) lands in 7 of 22 slots, chance 3.7e-11 over 1.29M (proven)",
+  "kind": "function",
+  "replaces": "?Close@UITreeMClass@@QAEXPAUUITreeMItemStruct@@@Z"
+ },
+ {
+  "address": "0x6560A0",
+  "symbol": "?Toggle@TreeMenuInterface@@QAEXPAUUITreeMItemStruct@@@Z",
+  "evidence": "thunk order (NS, run 2026-12-04): class TreeMenuInterface (was UITreeMClass) lands in 7 of 22 slots, chance 3.7e-11 over 1.29M (proven)",
+  "kind": "function",
+  "replaces": "?Toggle@UITreeMClass@@QAEXPAUUITreeMItemStruct@@@Z"
+ },
+ {
+  "address": "0x656300",
+  "symbol": "?Find@TreeMenuInterface@@QAEHH@Z",
+  "evidence": "thunk order (NS, run 2026-12-04): class TreeMenuInterface (was UITreeMClass) lands in 7 of 22 slots, chance 3.7e-11 over 1.29M (proven)",
+  "kind": "function",
+  "replaces": "?Find@UITreeMClass@@QAEHH@Z"
+ },
+ {
+  "address": "0x656350",
+  "symbol": "?Update_Scroll_Bar@TreeMenuInterface@@QAEXXZ",
+  "evidence": "thunk order (NS, run 2026-12-04): class TreeMenuInterface (was UITreeMClass) lands in 7 of 22 slots, chance 3.7e-11 over 1.29M (proven)",
+  "kind": "function",
+  "replaces": "?Update_Scroll_Bar@UITreeMClass@@QAEXXZ"
+ },
+ {
+  "address": "0x656FD0",
+  "symbol": "??_ETreeMenuInterface@@W3AEPAXI@Z",
+  "evidence": "thunk order (NS, run 2026-12-04): class TreeMenuInterface (was UITreeMClass) lands in 7 of 22 slots, chance 3.7e-11 over 1.29M (proven)",
+  "kind": "function",
+  "replaces": "??_EUITreeMClass@@W3AEPAXI@Z"
+ },
+ {
+  "address": "0x656FE0",
+  "symbol": "??_ETreeMenuInterface@@WDI@AEPAXI@Z",
+  "evidence": "thunk order (NS, run 2026-12-04): class TreeMenuInterface (was UITreeMClass) lands in 7 of 22 slots, chance 3.7e-11 over 1.29M (proven)",
+  "kind": "function",
+  "replaces": "??_EUITreeMClass@@WDI@AEPAXI@Z"
+ },
+ {
+  "address": "0x66C8F0",
+  "symbol": "??0ScreenGadget@@QAE@H@Z",
+  "evidence": "thunk order (NS, run 2026-12-04): class ScreenGadget (was FullScreenGadgetClass) lands in 3 of 3 slots, chance 5.0e-7 over 560 (proven)",
+  "kind": "function",
+  "replaces": "??0FullScreenGadgetClass@@QAE@H@Z"
+ },
+ {
+  "address": "0x66C970",
+  "symbol": "??_GScreenGadget@@UAEPAXI@Z",
+  "evidence": "thunk order (NS, run 2026-12-04): class ScreenGadget (was FullScreenGadgetClass) lands in 3 of 3 slots, chance 5.0e-7 over 560 (proven)",
+  "kind": "function",
+  "replaces": "??_GFullScreenGadgetClass@@UAEPAXI@Z"
+ },
+ {
+  "address": "0x66C9A0",
+  "symbol": "??1ScreenGadget@@UAE@XZ",
+  "evidence": "thunk order (NS, run 2026-12-04): class ScreenGadget (was FullScreenGadgetClass) lands in 3 of 3 slots, chance 5.0e-7 over 560 (proven)",
+  "kind": "function",
+  "replaces": "??1FullScreenGadgetClass@@UAE@XZ"
+ },
+ {
+  "address": "0x7B4700",
+  "symbol": "??0StarmapGadgetClass@@QAE@PAVStarmapPIPClass@@@Z",
+  "evidence": "thunk order (NS, run 2026-12-04): class StarmapGadgetClass (was GadgetStarmapClass) lands in 3 of 3 slots, chance 5.3e-7 over 605 (proven)",
+  "kind": "function",
+  "replaces": "??0GadgetStarmapClass@@QAE@PAVStarmapPIPClass@@@Z"
+ },
+ {
+  "address": "0x7B4790",
+  "symbol": "??_GStarmapGadgetClass@@UAEPAXI@Z",
+  "evidence": "thunk order (NS, run 2026-12-04): class StarmapGadgetClass (was GadgetStarmapClass) lands in 3 of 3 slots, chance 5.3e-7 over 605 (proven)",
+  "kind": "function",
+  "replaces": "??_GGadgetStarmapClass@@UAEPAXI@Z"
+ },
+ {
+  "address": "0x7B47C0",
+  "symbol": "??1StarmapGadgetClass@@UAE@XZ",
+  "evidence": "thunk order (NS, run 2026-12-04): class StarmapGadgetClass (was GadgetStarmapClass) lands in 3 of 3 slots, chance 5.3e-7 over 605 (proven)",
+  "kind": "function",
+  "replaces": "??1GadgetStarmapClass@@UAE@XZ"
+ },
+ {
+  "address": "0x7B47F0",
+  "symbol": "?Unknown_2C@StarmapGadgetClass@@UAE_NPAUKernelEventClass@@MMI@Z",
+  "evidence": "thunk order (NS, run 2026-12-04): class StarmapGadgetClass (was GadgetStarmapClass) lands in 3 of 3 slots, chance 5.3e-7 over 605 (proven)",
+  "kind": "function",
+  "replaces": "?Unknown_2C@GadgetStarmapClass@@UAE_NPAUKernelEventClass@@MMI@Z"
+ },
+ {
+  "address": "0x7B4BD0",
+  "symbol": "?Unknown_7B4BD0@StarmapGadgetClass@@QAEXXZ",
+  "evidence": "thunk order (NS, run 2026-12-04): class StarmapGadgetClass (was GadgetStarmapClass) lands in 3 of 3 slots, chance 5.3e-7 over 605 (proven)",
+  "kind": "function",
+  "replaces": "?Unknown_7B4BD0@GadgetStarmapClass@@QAEXXZ"
+ },
+ {
+  "address": "0x7B4C50",
+  "symbol": "?Unknown_7B4C50@StarmapGadgetClass@@QAEXXZ",
+  "evidence": "thunk order (NS, run 2026-12-04): class StarmapGadgetClass (was GadgetStarmapClass) lands in 3 of 3 slots, chance 5.3e-7 over 605 (proven)",
+  "kind": "function",
+  "replaces": "?Unknown_7B4C50@GadgetStarmapClass@@QAEXXZ"
+ },
+ {
+  "address": "0x7B4D80",
+  "symbol": "?Unknown_7B4D80@StarmapGadgetClass@@QAEXXZ",
+  "evidence": "thunk order (NS, run 2026-12-04): class StarmapGadgetClass (was GadgetStarmapClass) lands in 3 of 3 slots, chance 5.3e-7 over 605 (proven)",
+  "kind": "function",
+  "replaces": "?Unknown_7B4D80@GadgetStarmapClass@@QAEXXZ"
+ },
+ {
+  "address": "0xAF0A40",
+  "symbol": "??_7ComboboxInterface@@6B@",
+  "evidence": "thunk order (NS, run 2026-12-04): class ComboboxInterface (was UIComboBoxClass) lands in 11 of 27 slots, chance 3.3e-24 over 7,682 (proven)",
+  "kind": "vtable",
+  "replaces": "??_7UIComboBoxClass@@6B@"
+ },
+ {
+  "address": "0xAF0A58",
+  "symbol": "??_7ComboboxInterface@@6BUnknownGadgetBase00Class@@@",
+  "evidence": "thunk order (NS, run 2026-12-04): class ComboboxInterface (was UIComboBoxClass) lands in 11 of 27 slots, chance 3.3e-24 over 7,682 (proven)",
+  "kind": "vtable",
+  "replaces": "??_7UIComboBoxClass@@6BUnknownGadgetBase00Class@@@"
+ },
+ {
+  "address": "0xAF1008",
+  "symbol": "??_7DebugLightInterface@@6B@",
+  "evidence": "thunk order (NS, run 2026-12-04): class DebugLightInterface (was UISpaceLightsClass) lands in 9 of 16 slots, chance 2.4e-18 over 1.29M (proven)",
+  "kind": "vtable",
+  "replaces": "??_7UISpaceLightsClass@@6B@"
+ },
+ {
+  "address": "0xAF1020",
+  "symbol": "??_7DebugLightInterface@@6BUnknownGadgetBase00Class@@@",
+  "evidence": "thunk order (NS, run 2026-12-04): class DebugLightInterface (was UISpaceLightsClass) lands in 9 of 16 slots, chance 2.4e-18 over 1.29M (proven)",
+  "kind": "vtable",
+  "replaces": "??_7UISpaceLightsClass@@6BUnknownGadgetBase00Class@@@"
+ },
+ {
+  "address": "0xAF1168",
+  "symbol": "??_7DialogBoxInterface@@6B@",
+  "evidence": "thunk order (NS, run 2026-12-04): class DialogBoxInterface (was ViewUnknown34Class) lands in 7 of 12 slots, chance 3.9e-14 over 1.29M (proven)",
+  "kind": "vtable",
+  "replaces": "??_7ViewUnknown34Class@@6B@"
+ },
+ {
+  "address": "0xAF1180",
+  "symbol": "??_7DialogBoxInterface@@6BUnknownGadgetBase00Class@@@",
+  "evidence": "thunk order (NS, run 2026-12-04): class DialogBoxInterface (was ViewUnknown34Class) lands in 7 of 12 slots, chance 3.9e-14 over 1.29M (proven)",
+  "kind": "vtable",
+  "replaces": "??_7ViewUnknown34Class@@6BUnknownGadgetBase00Class@@@"
+ },
+ {
+  "address": "0xAF21FC",
+  "symbol": "??_7IconChangeInterface@@6B@",
+  "evidence": "thunk order (NS, run 2026-12-04): class IconChangeInterface (was FoundersWindowClass) lands in 6 of 6 slots, chance 9.9e-13 over 1.87M (proven)",
+  "kind": "vtable",
+  "replaces": "??_7FoundersWindowClass@@6B@"
+ },
+ {
+  "address": "0xAF2214",
+  "symbol": "??_7IconChangeInterface@@6BUnknownGadgetBase00Class@@@",
+  "evidence": "thunk order (NS, run 2026-12-04): class IconChangeInterface (was FoundersWindowClass) lands in 6 of 6 slots, chance 9.9e-13 over 1.87M (proven)",
+  "kind": "vtable",
+  "replaces": "??_7FoundersWindowClass@@6BUnknownGadgetBase00Class@@@"
+ },
+ {
+  "address": "0xAF2A5C",
+  "symbol": "??_7LogEntryInterface@@6B@",
+  "evidence": "thunk order (NS, run 2026-12-04): class LogEntryInterface (was UILogClass) lands in 9 of 15 slots, chance 3.4e-21 over 13,844 (proven)",
+  "kind": "vtable",
+  "replaces": "??_7UILogClass@@6B@"
+ },
+ {
+  "address": "0xAF2A74",
+  "symbol": "??_7LogEntryInterface@@6BUnknownGadgetBase00Class@@@",
+  "evidence": "thunk order (NS, run 2026-12-04): class LogEntryInterface (was UILogClass) lands in 9 of 15 slots, chance 3.4e-21 over 13,844 (proven)",
+  "kind": "vtable",
+  "replaces": "??_7UILogClass@@6BUnknownGadgetBase00Class@@@"
+ },
+ {
+  "address": "0xAF364C",
+  "symbol": "??_7PlayerMFDInterface@@6BObjectWatchClass@@@",
+  "evidence": "thunk order (NS, run 2026-12-04): class PlayerMFDInterface (was Unknown5BE4F0Class) lands in 4 of 5 slots, chance 8.4e-6 over 1.87M, twin pair ~2e-7 (proven)",
+  "kind": "vtable",
+  "replaces": "??_7Unknown5BE4F0Class@@6BObjectWatchClass@@@"
+ },
+ {
+  "address": "0xAF3660",
+  "symbol": "??_7PlayerMFDInterface@@6BInterfaceClass@@@",
+  "evidence": "thunk order (NS, run 2026-12-04): class PlayerMFDInterface (was Unknown5BE4F0Class) lands in 4 of 5 slots, chance 8.4e-6 over 1.87M, twin pair ~2e-7 (proven)",
+  "kind": "vtable",
+  "replaces": "??_7Unknown5BE4F0Class@@6BInterfaceClass@@@"
+ },
+ {
+  "address": "0xAF3678",
+  "symbol": "??_7PlayerMFDInterface@@6BUnknownGadgetBase00Class@@@",
+  "evidence": "thunk order (NS, run 2026-12-04): class PlayerMFDInterface (was Unknown5BE4F0Class) lands in 4 of 5 slots, chance 8.4e-6 over 1.87M, twin pair ~2e-7 (proven)",
+  "kind": "vtable",
+  "replaces": "??_7Unknown5BE4F0Class@@6BUnknownGadgetBase00Class@@@"
+ },
+ {
+  "address": "0xAF372C",
+  "symbol": "??_7TargetMFDInterface@@6BObjectWatchClass@@@",
+  "evidence": "thunk order (NS, run 2026-12-04): class TargetMFDInterface (was Unknown5BE980Class) lands in 4 of 5 slots, chance 1.1e-5 over 1.87M, twin pair ~2e-7 (proven)",
+  "kind": "vtable",
+  "replaces": "??_7Unknown5BE980Class@@6BObjectWatchClass@@@"
+ },
+ {
+  "address": "0xAF3740",
+  "symbol": "??_7TargetMFDInterface@@6BInterfaceClass@@@",
+  "evidence": "thunk order (NS, run 2026-12-04): class TargetMFDInterface (was Unknown5BE980Class) lands in 4 of 5 slots, chance 1.1e-5 over 1.87M, twin pair ~2e-7 (proven)",
+  "kind": "vtable",
+  "replaces": "??_7Unknown5BE980Class@@6BInterfaceClass@@@"
+ },
+ {
+  "address": "0xAF3758",
+  "symbol": "??_7TargetMFDInterface@@6BUnknownGadgetBase00Class@@@",
+  "evidence": "thunk order (NS, run 2026-12-04): class TargetMFDInterface (was Unknown5BE980Class) lands in 4 of 5 slots, chance 1.1e-5 over 1.87M, twin pair ~2e-7 (proven)",
+  "kind": "vtable",
+  "replaces": "??_7Unknown5BE980Class@@6BUnknownGadgetBase00Class@@@"
+ },
+ {
+  "address": "0xAF3DD0",
+  "symbol": "??_7MountEquipInterface@@6B@",
+  "evidence": "thunk order (NS, run 2026-12-04): class MountEquipInterface (was UIMountClass) lands in 6 of 13 slots, chance 3.4e-11 over 22,164 (proven)",
+  "kind": "vtable",
+  "replaces": "??_7UIMountClass@@6B@"
+ },
+ {
+  "address": "0xAF3DE8",
+  "symbol": "??_7MountEquipInterface@@6BUnknownGadgetBase00Class@@@",
+  "evidence": "thunk order (NS, run 2026-12-04): class MountEquipInterface (was UIMountClass) lands in 6 of 13 slots, chance 3.4e-11 over 22,164 (proven)",
+  "kind": "vtable",
+  "replaces": "??_7UIMountClass@@6BUnknownGadgetBase00Class@@@"
+ },
+ {
+  "address": "0xAF4C5C",
+  "symbol": "??_7PDAEquipInterface@@6B@",
+  "evidence": "thunk order (NS, run 2026-12-04): class PDAEquipInterface (was UIPdaEquipClass) lands in 9 of 12 slots, chance 1.6e-21 over 58,690 (proven)",
+  "kind": "vtable",
+  "replaces": "??_7UIPdaEquipClass@@6B@"
+ },
+ {
+  "address": "0xAF4C74",
+  "symbol": "??_7PDAEquipInterface@@6BUnknownGadgetBase00Class@@@",
+  "evidence": "thunk order (NS, run 2026-12-04): class PDAEquipInterface (was UIPdaEquipClass) lands in 9 of 12 slots, chance 1.6e-21 over 58,690 (proven)",
+  "kind": "vtable",
+  "replaces": "??_7UIPdaEquipClass@@6BUnknownGadgetBase00Class@@@"
+ },
+ {
+  "address": "0xAF5E34",
+  "symbol": "??_7PlayerShipInterface@@6BObjectWatchClass@@@",
+  "evidence": "thunk order (NS, run 2026-12-04): class PlayerShipInterface (was Unknown5DD960Class) lands in 7 of 8 slots, chance 2.9e-15 over 1.29M (proven)",
+  "kind": "vtable",
+  "replaces": "??_7Unknown5DD960Class@@6BObjectWatchClass@@@"
+ },
+ {
+  "address": "0xAF5E48",
+  "symbol": "??_7PlayerShipInterface@@6BInterfaceClass@@@",
+  "evidence": "thunk order (NS, run 2026-12-04): class PlayerShipInterface (was Unknown5DD960Class) lands in 7 of 8 slots, chance 2.9e-15 over 1.29M (proven)",
+  "kind": "vtable",
+  "replaces": "??_7Unknown5DD960Class@@6BInterfaceClass@@@"
+ },
+ {
+  "address": "0xAF5E60",
+  "symbol": "??_7PlayerShipInterface@@6BUnknownGadgetBase00Class@@@",
+  "evidence": "thunk order (NS, run 2026-12-04): class PlayerShipInterface (was Unknown5DD960Class) lands in 7 of 8 slots, chance 2.9e-15 over 1.29M (proven)",
+  "kind": "vtable",
+  "replaces": "??_7Unknown5DD960Class@@6BUnknownGadgetBase00Class@@@"
+ },
+ {
+  "address": "0xAF6C44",
+  "symbol": "??_7RadioSelectInterface@@6B@",
+  "evidence": "thunk order (NS, run 2026-12-04): class RadioSelectInterface (was UIRadioJoinClass) lands in 8 of 10 slots, chance 3.3e-19 over 28,300 (proven)",
+  "kind": "vtable",
+  "replaces": "??_7UIRadioJoinClass@@6B@"
+ },
+ {
+  "address": "0xAF6C5C",
+  "symbol": "??_7RadioSelectInterface@@6BUnknownGadgetBase00Class@@@",
+  "evidence": "thunk order (NS, run 2026-12-04): class RadioSelectInterface (was UIRadioJoinClass) lands in 8 of 10 slots, chance 3.3e-19 over 28,300 (proven)",
+  "kind": "vtable",
+  "replaces": "??_7UIRadioJoinClass@@6BUnknownGadgetBase00Class@@@"
+ },
+ {
+  "address": "0xAF84B4",
+  "symbol": "??_7StarbaseActionInterface@@6B@",
+  "evidence": "thunk order (NS, run 2026-12-04): class StarbaseActionInterface (was UIStarbaseUnknown1F8Class) lands in 7 of 10 slots, chance 5.1e-14 over 1.29M (proven)",
+  "kind": "vtable",
+  "replaces": "??_7UIStarbaseUnknown1F8Class@@6B@"
+ },
+ {
+  "address": "0xAF84CC",
+  "symbol": "??_7StarbaseActionInterface@@6BUnknownGadgetBase00Class@@@",
+  "evidence": "thunk order (NS, run 2026-12-04): class StarbaseActionInterface (was UIStarbaseUnknown1F8Class) lands in 7 of 10 slots, chance 5.1e-14 over 1.29M (proven)",
+  "kind": "vtable",
+  "replaces": "??_7UIStarbaseUnknown1F8Class@@6BUnknownGadgetBase00Class@@@"
+ },
+ {
+  "address": "0xAF90F8",
+  "symbol": "??_7TreeMenuInterface@@6B@",
+  "evidence": "thunk order (NS, run 2026-12-04): class TreeMenuInterface (was UITreeMClass) lands in 7 of 22 slots, chance 3.7e-11 over 1.29M (proven)",
+  "kind": "vtable",
+  "replaces": "??_7UITreeMClass@@6B@"
+ },
+ {
+  "address": "0xAF9110",
+  "symbol": "??_7TreeMenuInterface@@6BUnknownGadgetBase00Class@@@",
+  "evidence": "thunk order (NS, run 2026-12-04): class TreeMenuInterface (was UITreeMClass) lands in 7 of 22 slots, chance 3.7e-11 over 1.29M (proven)",
+  "kind": "vtable",
+  "replaces": "??_7UITreeMClass@@6BUnknownGadgetBase00Class@@@"
+ },
+ {
+  "address": "0xAFAB64",
+  "symbol": "??_7ScreenGadget@@6B@",
+  "evidence": "thunk order (NS, run 2026-12-04): class ScreenGadget (was FullScreenGadgetClass) lands in 3 of 3 slots, chance 5.0e-7 over 560 (proven)",
+  "kind": "vtable",
+  "replaces": "??_7FullScreenGadgetClass@@6B@"
+ },
+ {
+  "address": "0xB05F54",
+  "symbol": "??_7StarmapGadgetClass@@6B@",
+  "evidence": "thunk order (NS, run 2026-12-04): class StarmapGadgetClass (was GadgetStarmapClass) lands in 3 of 3 slots, chance 5.3e-7 over 605 (proven)",
+  "kind": "vtable",
+  "replaces": "??_7GadgetStarmapClass@@6B@"
  }
 ]

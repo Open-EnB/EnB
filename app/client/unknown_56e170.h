@@ -27,7 +27,7 @@ struct UIChatReplyListOptionStruct	// NAME 1: neutral (D10)
 
 // The reply list at the chat panel's +0x1E8 (0xA4 bytes, the panel's 0x5629E0 makes it; tables 0xAF024C / 0xAF0240 /
 // 0xAF0234): SYMBOL_CHAT_WINDOW with one SYMBOL_CHAT_SECTION, a SYMBOL_CHAT_OPTION row for each name handed in; the
-// same shape as ui_starbase.cpp's symbol chat menu (UIStarbaseUnknown1F8Class)
+// same shape as ui_starbase.cpp's symbol chat menu (StarbaseActionInterface)
 class ChatReplyInterface : public InterfaceMemberClass  // NAME 5 thunk confirmed; was UIChatReplyListClass: 8 of 11 slots land, chance 6.5e-15 (FS 2026-12-04)
 {
 public:

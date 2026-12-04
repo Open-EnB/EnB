@@ -5,14 +5,14 @@
 #include "sclient.h"
 
 
-FullScreenGadgetClass::FullScreenGadgetClass(int arg) :
+ScreenGadget::ScreenGadget(int arg) :  // NAME 5 thunk confirmed
 	RectangleGadgetClass(0, 0, 640, 480, arg)
 {
 	Set_Last_Sort_Group(true);
 }
 
 
-FullScreenGadgetClass::~FullScreenGadgetClass()
+ScreenGadget::~ScreenGadget()  // NAME 5 thunk confirmed
 {
 }
 
@@ -84,7 +84,7 @@ bool UIScutProxyGadgetClass::Can_Be_Shortcut(GadgetClass *gadget)
 **	gd_ship_equip_pip.cpp 0x66DA50), so this run's file name sorts between gd_robj.cpp and gd_selct.cpp; the two
 **	classes may also be two files (no string in the run tells).
 **
-**	The run 0x66C8F0-0x66CBF0 (gd_scut_proxy.h): FullScreenGadgetClass 0x66C8F0 / 0x66C970 / 0x66C9A0 (table
+**	The run 0x66C8F0-0x66CBF0 (gd_scut_proxy.h): ScreenGadget 0x66C8F0 / 0x66C970 / 0x66C9A0 (table
 **	0xAFAB64), UIScutProxyGadgetClass 0x66C9C0-0x66CBBB (table 0xAFAC78; slot +0x14's inline 0x66CA10 after the
 **	constructor), then the headers' static initialiser 0x66CBD0 (atexit 0x42B320, as the other files' $E93).
 **	0x66CB80's last test is `? true : false`: `!= NULL`, `(bool)`, `!!` and an inline bool helper give
