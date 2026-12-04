@@ -659,8 +659,7 @@ void FontSys::Update_Effect(EffectInfoStruct *effect)
 			rect[2] = 0;
 			Set_Complete(false);
 			rect[3] = style->TextHeight;
-			style->RevealedCount = 0;
-			memset(style->LetterRevealed, 0, sizeof(style->LetterRevealed));
+			style->Clear_Revealed_Letters();
 			int *changed = style->Unknown254; changed[0] = 0;
 			changed[1] = 0;
 			changed[2] = 0;
@@ -699,7 +698,9 @@ void FontSys::Update_Effect(EffectInfoStruct *effect)
 **
 **	SB (run 2026-12-04): the +0x404 stores through FontSys::Set_Complete(bool), an inline member beside Is_Complete (264 -> 85;
 **	through style-> 87, only the true stores 99, only the false ones 168); the file-local Rebuild_Texture written out at its
-**	three sites and STRETCH's "..." through Append_Ellipsis (both the same bytes).
+**	three sites and STRETCH's "..." through Append_Ellipsis (both the same bytes). STAY's reveal reset through
+**	FontSys::Clear_Revealed_Letters() (85 -> 27): one statement-level inline unit anywhere after STAY's copy (a dead
+**	read there counts the same, never kept) sends the copy's operator= Get_Length out of line and STRETCH's as the client.
 **	F4 (run 2026-12-03-night): RANDLETTER's two Get_Length statements after Erase are back (365 -> 264): the client's bytes hold them (above), they are not devices.
 **	D302 (D14, run 2026-12-03-night, rule C5): the dead Get_Length / Peek_Buffer reads and the invented file-local layers
 **	Set_Complete (the +0x404 stores), Add_Dots and Copy_Text are gone: they held no pair, only residue (29 -> 365; the
