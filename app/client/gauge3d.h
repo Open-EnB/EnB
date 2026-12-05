@@ -59,7 +59,8 @@ protected:
 	float Rate;					// +0x100: per millisecond  // NAME 3 agree qwen+sonnet; was Speed: the AccelClass rate
 	AccelClass Value;				// +0x104  // NAME 3 agree qwen+sonnet: the gauge's value 0..1
 	Vector2 Position;				// +0x114  // NAME 3 agree qwen+sonnet: the rectangle's left, top (y down by the height)
-	Vector2 Size;					// +0x11C  // NAME 2: width, height; the copy constructor copies only Size
+	float Width;					// +0x11C  // NAME 2 builder: horizontal extent of the gauge
+	float Height;					// +0x120  // NAME 2 builder: vertical extent of the gauge
 	Vector4 Color0;					// +0x124  // NAME 1: the color at value 0
 	Vector4 Color1;					// +0x134  // NAME 1: the color at value 1
 	Vector4 Color2;					// +0x144  // NAME 1: stored, never read
