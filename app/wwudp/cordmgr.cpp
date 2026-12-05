@@ -197,7 +197,7 @@ int CordMgr::Connect(unsigned long ip, unsigned short port, bool encrypt)
 
 // 0x858A60: resend handshake packets once per second; timeouts become closed connections.
 // The connection pointer ends its scope before removing the pending record.
-bool CordMgr::Pump_Connections()
+bit8 CordMgr::Pump_Connections()
 {
 	WWPROFILE("CordMgr::Pump_Connections");
 	unsigned char buf[0x200];
@@ -266,7 +266,7 @@ bool CordMgr::Pump_Connections()
 // listening one, until Read says nothing more (< 0); SYN1 / SYN2 only on a listening socket, the data only on a data
 // socket. A datagram nobody takes is logged (line 592) and answered with a go-away (Send_Go_Away, inlined) unless it
 // is an ACK1 / ACK2 or the ACK2 of a connection still in the handshake (line 618). Then every connection's pump.
-bool CordMgr::Pump()
+bit8 CordMgr::Pump()
 {
 	WWPROFILE("CordMgr::Pump");
 	CordCon *con = NULL;
@@ -1093,7 +1093,7 @@ CordDataSocketClass *CordMgr::Get_Data_Socket(int unknown)
 // 0x859940: as many entries as the list holds while it shrinks; a due one
 // leaves the list, and its connection, when still open, leaves Connections_, its socket's count
 // and memory (INFMSG on the client's line 1120).
-bool CordMgr::Pump_Releases()
+bit8 CordMgr::Pump_Releases()
 {
 	WWPROFILE("CordMgr::Pump_Releases");
 	CordCon *con = NULL;

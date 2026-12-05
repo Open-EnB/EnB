@@ -7,7 +7,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 
 | Score | Meaning | Names | Of them in the old form |
 |---|---|---|---|
-| 5 | the client names it (a string, RTTI, an assert, `__FILE__`, the thunk order) | 3774 | 644 |
+| 5 | the client names it (a string, RTTI, an assert, `__FILE__`, the thunk order) | 3777 | 644 |
 | 4 | unused | 0 | 0 |
 | 3 | two models agree, and the name follows the conventions | 6137 | 0 |
 | 2 | one namer's description of what it is or does | 9476 | 3073 |
@@ -26850,14 +26850,14 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `Unlisten` | `app/wwudp/cordmgr.h:192` | what it does |
 | 2 | `Set_Buffers` | `app/wwudp/cordmgr.h:195` | what it does |
 | 2 | `Cancel_Connect` | `app/wwudp/cordmgr.h:198` | what it does |
-| 2 | `Add_Connection` | `app/wwudp/cordmgr.h:203` | builder: what it does |
-| 2 | `c` | `app/wwudp/cordmgr.h:203` | builder: parameter of Add_Connection |
-| 2 | `i` | `app/wwudp/cordmgr.h:203` | builder: parameter of Add_Connection |
-| 2 | `con` | `app/wwudp/cordmgr.h:203` | builder: parameter of Add_Connection |
-| 2 | `port3` | `app/wwudp/cordmgr.h:206` | the parameters (the name is the client's profile string) |
-| 2 | `Protocol_` | `app/wwudp/cordmgr.h:208` | builder: +0x00 the handshake's second byte (0x14 in the captures) |
-| 2 | `NextSession_` | `app/wwudp/cordmgr.h:210` | builder: +0x08 the next session id (+0x1337 each time) |
-| 2 | `Releases_` | `app/wwudp/cordmgr.h:213` | +0x1C connections to free (Release, Pump_Releases) |
+| 2 | `Add_Connection` | `app/wwudp/cordmgr.h:204` | builder: what it does |
+| 2 | `c` | `app/wwudp/cordmgr.h:204` | builder: parameter of Add_Connection |
+| 2 | `i` | `app/wwudp/cordmgr.h:204` | builder: parameter of Add_Connection |
+| 2 | `con` | `app/wwudp/cordmgr.h:204` | builder: parameter of Add_Connection |
+| 2 | `port3` | `app/wwudp/cordmgr.h:207` | the parameters (the name is the client's profile string) |
+| 2 | `Protocol_` | `app/wwudp/cordmgr.h:209` | builder: +0x00 the handshake's second byte (0x14 in the captures) |
+| 2 | `NextSession_` | `app/wwudp/cordmgr.h:211` | builder: +0x08 the next session id (+0x1337 each time) |
+| 2 | `Releases_` | `app/wwudp/cordmgr.h:214` | +0x1C connections to free (Release, Pump_Releases) |
 | 2 | `Reset_Channel` | `app/wwudp/unknown_84df30.cpp:17` | builder: Reset's body |
 | 2 | `c` | `app/wwudp/unknown_84df30.cpp:17` | builder: parameter of Reset_Channel |
 | 2 | `p` | `app/wwudp/unknown_84df30.cpp:76` | builder: the node read and its position |
@@ -32999,7 +32999,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 3 | `Cord_SHA` | `app/wwudp/cordmgr.h:40` | agree qwen+sonnet: placeholder |
 | 3 | `Send_Go_Away` | `app/wwudp/cordmgr.h:176` | agree qwen+sonnet: what it sends |
 | 3 | `Release` | `app/wwudp/cordmgr.h:181` | agree qwen+sonnet: after Pump_Releases |
-| 3 | `ServerKey` | `app/wwudp/cordmgr.h:220` | agree qwen+sonnet; was KeyPair: what it holds |
+| 3 | `ServerKey` | `app/wwudp/cordmgr.h:221` | agree qwen+sonnet; was KeyPair: what it holds |
 | 3 | `LastAckRound` | `app/wwudp/unknown_85bf30.cpp:83` | agree qwen+sonnet; was AckRound: 0xBB1DB4 |
 | 3 | `LastLossRound` | `app/wwudp/unknown_85bf30.cpp:134` | agree qwen+sonnet; was LossRound: 0xBB1DBC |
 | 3 | `LastRateLimitTime` | `app/wwudp/unknown_85bf30.cpp:160` | agree qwen+sonnet; was LimitedAt: 0xBF4120 when the rate limit last held a send back |
@@ -33020,10 +33020,10 @@ The thunk order: retail's decorated name hashes into its slot of LINK's thunk ta
 | thunk A | 393 |
 | thunk B | 4 |
 | thunk C | 29 |
-| thunk confirmed | 1798 |
+| thunk confirmed | 1800 |
 | thunk confirmed agree qwen+sonnet | 1 |
 | thunk confirmed builder | 3 |
-| thunk probable | 459 |
+| thunk probable | 460 |
 | thunk probable (ClientClass 0x728300 hits too) | 1 |
 | thunk probable (slot 0x40EE67, bucket 8133, 5 candidates tried) | 1 |
 | thunk probable agree qwen+sonnet | 9 |
@@ -33370,6 +33370,7 @@ The thunk order: retail's decorated name hashes into its slot of LINK's thunk ta
 | probable | `Process` | `app/client/ui_mesh.h:51` |
 | probable | `Process_Confirmation` | `app/client/ui_ship_cust.h:83` |
 | probable | `Process_Symbol_Chat` | `app/client/ui_group.h:98` |
+| probable | `Pump_Releases` | `app/wwudp/cordmgr.h:200` |
 | probable | `Push_Description_Value` | `app/common/effect_description.h:37` |
 | probable | `Push_Name_Value` | `app/common/effect_description.h:36` |
 | probable | `Queue_Play_Sound` | `app/client/ui_mesh.h:66` |

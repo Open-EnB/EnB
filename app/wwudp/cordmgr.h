@@ -148,7 +148,7 @@ public:
 	void Init();	// NAME 2: what it does
 
 	// Reads and dispatches every datagram waiting on the sockets. 0x857F20 (data path only)
-	bool Pump();
+	bit8 Pump();	// NAME 5 thunk confirmed: ?Pump@CordMgr@@QAEDXZ, bucket 1797 in the slot's window 1792-1798; bool (10917) is off the order, void (1798, the state's form) is refused by the client's mov al, 1
 	CordDataSocketClass *Get_Data_Socket(int unknown);											// 0x859D50
 	CordDataSocketClass *Find_Data_Socket(UDP *socket);											// 0x859F80
 private:
@@ -163,10 +163,10 @@ public:
 	// Starts a connection to ip:port on a data socket with room (else a new one bound to 3755-3759, else any port)
 	// and returns its session id. 0x858EC0
 	int Connect(unsigned long ip, unsigned short port, bool encrypt);	// NAME 2: what it does
-	// Sends SYN1 / SYN2 for the connections in the handshake (0x858A60, reduced: every call, no
-	// resend timer or time-out).
-	bool Pump_Connections();
 private:
+	// Sends SYN1 / SYN2 for the connections in the handshake once a second; 60 s without an answer make a
+	// closed connection of it. 0x858A60
+	bit8 Pump_Connections();	// NAME 5 thunk confirmed: ?Pump_Connections@CordMgr@@AAEDXZ, bucket 5969, the only one the slot's two neighbours (5969, 5969) leave; public (4299) and bool (13589) are off the order, int const (the state's form) is refused by the client's mov al, 1 and its stores through this
 	// A go-away (type 6) from the peer: the connection it names goes away. 0x8586D0
 	// The five arguments of the other Process_* (ret 0x14); socket and unknown unused.
 	bit8 Process_Go_Away_Packet(uint8 *data, int len, sockaddr_in &from, UDP *socket, int unknown);	// NAME 5 thunk confirmed [data 2, len 2, from 2, socket 2, unknown 1]: 0x8586D0, the six hit the thunk order together (Neon, checked)
@@ -196,8 +196,9 @@ public:
 	// Drops the connection with that session id: its CordCon (deleted), else its handshake record
 	// (deleted, left in Pending_ as the client leaves it). 0x8595B0
 	bool Cancel_Connect(int session);	// NAME 2: what it does
-	// Frees the released connections whose time has come. 0x859940
-	bool Pump_Releases();
+private:
+	bit8 Pump_Releases();	// NAME 5 thunk probable: frees the released connections whose time has come, 0x859940; ?Pump_Releases@CordMgr@@AAEDXZ, bucket 741 in the slot's window 736-741 (public bool 8276, public bit8 757: off the order)
+public:
 	// A timed-out handshake becomes a closed CordCon in both lists, then its record is removed.
 	// Keep the connection pointer's scope before deletion (same lifetime as ACK2, 0x85ABB0).
 	void Add_Connection(CordConnectingClass *c, int i) { { CordCon *con = new CordCon(c->Ip, c->Port, c->Session, 0, false, NULL, 0, c->Key); AllConnections_.addTail(con); Connections_.addTail(con); } delete c; Pending_.remove(i); }	// device (D302): inline-member, holds 0x858A60 (unevidenced: no thunk, no string; written out in Pump_Connections the function goes to res 221, Neon b3)  // NAME 2 builder [c 2, i 2, con 2]: what it does
