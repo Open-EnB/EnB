@@ -1,0 +1,76 @@
+"""Materialize one claim448 experiment from the source-only archive; never compile it.
+
+Run this text file with Python 3.8+ from the repository:
+  python docs/attempts/7710D0/claim448-replay.py.txt --verify-all
+  python docs/attempts/7710D0/claim448-replay.py.txt --form continue-unmatched-resource --output-dir /tmp/claim448-input
+The output directory must not exist. Copy its three files over a separate
+checkout of the manifest's base_revision before using the canonical builder.
+"""
+from pathlib import Path
+import argparse
+import hashlib
+import json
+import subprocess
+
+def digest(data):
+    return hashlib.sha256(data).hexdigest()
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--archive', type=Path, default=Path(__file__).with_name('claim448-source-archive.json'))
+    parser.add_argument('--verify-all', action='store_true')
+    parser.add_argument('--form')
+    parser.add_argument('--output-dir', type=Path)
+    args = parser.parse_args()
+    root = Path(subprocess.check_output(['git', 'rev-parse', '--show-toplevel'], text=True).strip())
+    manifest = json.loads(args.archive.read_text())
+    folder = args.archive.parent
+    data = {}
+    for path, entry in manifest['baselines'].items():
+        contents = subprocess.check_output(['git', 'show', entry['revision']+':'+path], cwd=root)
+        assert digest(contents) == entry['sha256'], path
+        data[(path, entry['sha256'])] = contents
+    def records(key):
+        for chunk in manifest[key]:
+            contents = (folder/chunk['path']).read_bytes()
+            assert digest(contents) == chunk['sha256'], chunk['path']
+            value = json.loads(contents)
+            assert len(value['records']) == chunk['records']
+            yield from value['records']
+    node_count = 0
+    for node in records('source_chunks'):
+        lines = data[(node['path'], node['parent_sha256'])].decode().splitlines(keepends=True)
+        for edit in reversed(node['edits']):
+            i = edit['line']
+            old = edit['old'].splitlines(keepends=True)
+            assert lines[i:i+len(old)] == old, node['sha256']
+            lines[i:i+len(old)] = edit['new'].splitlines(keepends=True)
+        contents = ''.join(lines).encode()
+        assert digest(contents) == node['sha256']
+        data[(node['path'], node['sha256'])] = contents
+        node_count += 1
+    inputs = list(records('input_chunks'))
+    assert len(inputs) == manifest['counts']['input_records']
+    assert node_count == manifest['counts']['source_nodes']
+    for experiment in inputs:
+        for path, expected in experiment['inputs'].items():
+            assert digest(data[(path, expected)]) == expected
+    if args.form:
+        selected = [entry for entry in inputs if entry['name'] == args.form]
+        assert len(selected) == 1, 'unknown or duplicate form'
+        if args.output_dir is None:
+            parser.error('--form requires --output-dir')
+        assert not args.output_dir.exists(), 'output directory must not exist'
+        assert not args.output_dir.is_symlink()
+        args.output_dir.mkdir(parents=True)
+        for path, expected in selected[0]['inputs'].items():
+            destination = args.output_dir/path
+            destination.parent.mkdir(parents=True, exist_ok=True)
+            destination.write_bytes(data[(path, expected)])
+        print('materialized', args.form, 'under', args.output_dir)
+    elif args.output_dir is not None:
+        parser.error('--output-dir requires --form')
+    print('verified', len(inputs), 'input records and', node_count, 'source nodes; no compilation')
+
+if __name__ == '__main__':
+    main()
