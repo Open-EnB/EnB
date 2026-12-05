@@ -697,7 +697,7 @@ int __stdcall Cord_Get(const unsigned char *in, unsigned short *value);	// NAME 
 int __stdcall Cord_Get(const unsigned char *in, uint32 *value);	// NAME 2 builder [in 2, value 2]; was Cord_Get_Seq 0x854C90: placeholder, the overloading thunk-evidenced (see the definition)
 
 // 0x8514D0: the checks a decrypted datagram must pass before handlePacket reads it, the fields read through the Cord_Get helpers (inlined, as the client's `mov eax, n` / `add edi, eax`).
-// 0x8514D0 NOT EXACT: register (residue 6, was 13: each header field read, then swapped in place, Kettler's wnet idiom, put the ntohs / ntohl arguments in eax): left, the channel in ebp and the flags in cl over the channel-adding loop where we reload them; attempts.py show 0x8514D0.
+// Each header field is read, then swapped in place (Kettler's wnet idiom: the ntohs / ntohl arguments in eax); the fragment bit is a bit8 of its own, so the flags byte stays in cl over the channel-adding loop.
 bit8 CordCon::examinePacket(unsigned char *data, int datalen)
 {
 	WWPROFILE("CordCon::examinePacket");
@@ -781,8 +781,8 @@ bit8 CordCon::examinePacket(unsigned char *data, int datalen)
 				Channels_.push_back(c);
 			}
 		}
-		flags &= 1;
-		if (flags) {
+		bit8 isfrag = flags & 1;	// NAME 2 builder: the block is one fragment of a message (handlePacket's isfrag)
+		if (isfrag) {
 			frag = data[pos++];
 		} else {
 			frag = 0;
@@ -796,7 +796,7 @@ bit8 CordCon::examinePacket(unsigned char *data, int datalen)
 			}
 		}
 		total += len;
-		if (len != size && !flags) {
+		if (len != size && !isfrag) {
 			return false;
 		}
 		if ((frag - 1) * CORD_FRAGMENT_SIZE > size) {

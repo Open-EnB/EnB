@@ -7,7 +7,7 @@ comment. The function is the next signature after a comment at column 0, otherwi
 above the line (best effort: check the line). Regenerate with `python tools/re/notexact.py`;
 edit the comments in the code, not this file.
 
-184 entries in 102 files.
+183 entries in 102 files.
 
 | File:line | Function | Form | Comment |
 |---|---|---|---|
@@ -181,7 +181,6 @@ edit the comments in the code, not this file.
 | `app/wwudp/cordcon.cpp:6` | `?` | mention | NOT EXACT 0x851AE0, D42): the receive path (handlePacket, examinePacket, read) follows the client's code statement by statement; the send path (write, openc, buildHeader, buildMsgHeader, pump, pumpInternal with its resend timer and send window) too; getHighestPriorityMessage is byte-exact. Time is wlib's Xtime (libs\wwonline\wlib, D73), as in the client. The client's asserts sit on lines 521, 632 ... |
 | `app/wwudp/cordcon.cpp:270` | `CordCon::openc` | mention | NOT EXACT (residue 45): the client opens odd channels, the server even ones: the unused one written least recently, the search going on from where it stopped after two more are made. The start code and dead test are the client's (two movs, sete / test cl, 1 threaded on IsServer_'s flags); left: the client loads the channel base after the loop guard, strides i*4. |
 | `app/wwudp/cordcon.cpp:517` | `CordCon::write` | mention | NOT EXACT: frame (explain.py, 0x38 against 0x3C; behaviour the client's, FN 2026-12-04): the message in 200-byte records, one sequence number each. |
-| `app/wwudp/cordcon.cpp:700` | `CordCon::examinePacket` | mention | NOT EXACT: register (residue 6, was 13: each header field read, then swapped in place, Kettler's wnet idiom, put the ntohs / ntohl arguments in eax): left, the channel in ebp and the flags in cl over the channel-adding loop where we reload them; attempts.py show 0x8514D0. |
 | `app/wwudp/cordcon.cpp:970` | `CordCon::handlePacket` | mention | NOT EXACT: register (residue 6 with the byte Cord_Get at the type and fragment-index reads only (11 with every read direct), 14 before the counter was read through CordHeader and swapped in place: the ack-loop preheader; the ReceiveList loops read wlib's LinkedList length() (all five; 6 only with seq a uint32, as ArrayList<uint32>::addTail takes it); attempts.py show 0x851AE0; explain.py's relocat... |
 | `app/wwudp/cordcon.cpp:1434` | `CordCon::pumpInternal` | marker | NOT EXACT: 0x853A30 (masked 25, raw 25 (27 before the class-scoped enums, a TU tie-break; 23 at 14afc6648 with handlePacket at 14); attempts.csv 0x853A30): the unwind map is the client's (FuncInfo 0xB56678: 14 states, NULL-action states 9 and 13 after each send block's Write profile) since each Write block is followed by a branch on Unknown_850200 (0x850200: returns false and has no caller in the ... |
 | `app/wwudp/cordcon.cpp:1978` | `Cord_Get` | marker | NOT EXACT (0x854C90, 0.84, explain.py: order-only): the client loads `value` between the call and the 0xFFFF mask of the short branch, ours after the mask (12 forms tried: attempts.py show 0x854C90). |

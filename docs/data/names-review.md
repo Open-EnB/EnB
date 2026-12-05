@@ -10,7 +10,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 5 | the client names it (a string, RTTI, an assert, `__FILE__`, the thunk order) | 3777 | 644 |
 | 4 | unused | 0 | 0 |
 | 3 | two models agree, and the name follows the conventions | 6137 | 0 |
-| 2 | one namer's description of what it is or does | 9476 | 3073 |
+| 2 | one namer's description of what it is or does | 9477 | 3073 |
 | 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 17373 | 4739 |
 
 ## For review (score 3 and below)
@@ -26592,6 +26592,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `value` | `app/wwudp/cordcon.cpp:697` | builder: parameter of Cord_Get |
 | 2 | `seq` | `app/wwudp/cordcon.cpp:749` | builder: the entry's sequence number |
 | 2 | `seq` | `app/wwudp/cordcon.cpp:768` | builder: the block's sequence number |
+| 2 | `isfrag` | `app/wwudp/cordcon.cpp:784` | builder: the block is one fragment of a message (handlePacket's isfrag) |
 | 2 | `Cord_Get` | `app/wwudp/cordcon.cpp:969` | builder; was Read_Byte: placeholder, a proposal-grade third overload of the get name (neutral at 0x851AE0, 6 = 6) |
 | 2 | `in` | `app/wwudp/cordcon.cpp:969` | builder: parameter of Cord_Get |
 | 2 | `value` | `app/wwudp/cordcon.cpp:969` | builder: parameter of Cord_Get |
