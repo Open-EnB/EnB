@@ -60,6 +60,8 @@
 struct CordHarness {
 	static void Encrypt(CordCon *con, unsigned char *data, int len, unsigned short counter) { con->Encrypt_Data(data, len, counter); }
 	static bit8 Pump(CordCon *con, const Xtime &now) { return con->pump(now); }	// pump is private too (?pump@CordCon@@AAEDABVXtime@@@Z)
+	// CordMgr's Process_CORD_Packet is private too (the thunk order's ?Process_CORD_Packet@CordMgr@@AAED...): Pump's data path
+	static bit8 Process_CORD(CordMgr &mgr, uint8 *data, int len, sockaddr_in &from, UDP *socket, int unknown, uint8 type) { return mgr.Process_CORD_Packet(data, len, from, socket, unknown, type); }
 };
 
 extern unsigned __int64 Replay_Time_Ms;		// wtime_replay.cpp
@@ -336,7 +338,7 @@ static void Deliver(Side &rx)
 			continue;
 		}
 		char type = (char)buf[0];
-		if (!((type == 4 || type == 5) && rx.Mgr.Process_CORD_Packet(buf, len, &from, rx.Sock, 0, type))) {
+		if (!((type == 4 || type == 5) && CordHarness::Process_CORD(rx.Mgr, buf, len, from, rx.Sock, 0, (uint8)type))) {
 			Unexpected_Count(&rx.Mgr)++;
 		}
 	}

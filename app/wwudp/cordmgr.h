@@ -136,6 +136,7 @@ public:
 
 class CordMgr
 {
+	friend struct CordHarness;	// tests/udpreplay: Process_CORD_Packet is private (the thunk order)
 public:
 	// Zeroes the members, then Init (inlined). 0x856970
 	CordMgr();
