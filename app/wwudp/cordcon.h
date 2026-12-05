@@ -51,6 +51,61 @@ class UDP;
 
 #define PACKET_ENCRYPTION_OFFSET	5		// the client's assert 'datalen < PACKET_ENCRYPTION_OFFSET'
 #define CORD_FRAGMENT_SIZE			200	// NAME 2 [CORD_FRAGMENT_SIZE]: the fragment size in write 0x850C70 / examinePacket
+// The datagram header (10 bytes, big-endian; the layout above), read and written through a packed
+// struct as Westwood's wire headers are (Generals' TransportMessageHeader): handlePacket 0x851AE0's
+// counter read through it gives the client's registers, where the cast offset does not.
+#pragma pack(push, 1)
+struct CordHeader	// NAME 2 [CordHeader]: what it is (the client has no name)
+{
+	uint8	Type;		// NAME 2: 4 from the server, 5 from the client
+	uint16	Session;	// NAME 2: the session id
+	uint16	Counter;	// NAME 2: the sender's datagram counter
+	uint32	CRC;		// NAME 2: CRC-32 of the datagram with this field 0
+	uint8	Flags;		// NAME 2: bit 0 an ack list follows, bit 1 closing
+};
+#pragma pack(pop)
+
+// The datagram's first byte. SYN1 .. ACK2 and GO_AWAY are named by the client's profile labels
+// (CordMgr::Process_SYN1_Packet ... Process_Go_Away_Packet), dispatched on 0..6 in CordMgr::Pump.
+enum CORD_PACKET_TYPE	// NAME 2 [CORD_PACKET_TYPE]: what it is (the client has no name)
+{
+	CORD_SYN1 = 0,
+	CORD_ACK1 = 1,
+	CORD_SYN2 = 2,
+	CORD_ACK2 = 3,
+	CORD_FROM_SERVER = 4,	// NAME 2: a connection's datagram from the server (Process_CORD_Packet)
+	CORD_FROM_CLIENT = 5,	// NAME 2: a connection's datagram from the client (Process_CORD_Packet)
+	CORD_GO_AWAY = 6
+};
+
+// CordHeader::Flags.
+enum CORD_HEADER_FLAGS	// NAME 2 [CORD_HEADER_FLAGS]: what it is
+{
+	CORD_FLAG_ACKS = 1,		// NAME 2: an ack list follows
+	CORD_FLAG_CLOSING = 2	// NAME 2: the sender is closing
+};
+
+// An ack entry's kind (buildHeader writes them, handlePacket reads them).
+enum CORD_ACK_KIND	// NAME 2 [CORD_ACK_KIND]: what it is
+{
+	CORD_ACK = 0,			// NAME 2: that sequence number arrived
+	CORD_RESEND = 1,		// NAME 2: send that sequence number again
+	CORD_ACK_THROUGH = 2	// NAME 2: everything up to that sequence number arrived
+};
+
+// The struct of the go-away packet (CordMgr::Send_Go_Away 0x858640, Process_Go_Away_Packet
+// 0x8586D0): 10 bytes, big-endian.
+#pragma pack(push, 1)
+struct CordGoAwayPacket	// NAME 2 [CordGoAwayPacket]: what it is
+{
+	uint8	Type;		// NAME 2: CORD_GO_AWAY
+	uint32	Ip;			// NAME 2: the address it is about
+	uint16	Port;		// NAME 2: the port it is about
+	uint8	Answers;	// NAME 2: the packet type it answers
+	uint16	Session;	// NAME 2: the session it is about
+};
+#pragma pack(pop)
+
 #define CORD_MAX_PACKET				500	// NAME 2 [CORD_MAX_PACKET]: pumpInternal's datagram limit (examinePacket: < 0x1F5)
 
 // Stand-ins with the layout of WWOnline's wlib LinkedList<T> (0x14 bytes: Entries, Head, Tail,
@@ -513,7 +568,15 @@ public:
 	unsigned int LastReceive_;					// NAME 2: +0xA4 time_t (pump: the idle close after 90 s)
 	unsigned int LastPumpTime;						// NAME 3 agree qwen+sonnet; was LastPump_: +0xA8 time_t (pump: a gap over 45 s resets LastReceive_)
 	bool GoneAway_;								// NAME 2: +0xAC set by Go_Away: pump sends nothing
-	int State;							// NAME 3 agree qwen+sonnet; was CloseState_: +0xB0 0 open, 1 close asked, 2 CLOSE sent, 3 peer closing, 4 closed
+	enum CLOSE_STATE	// NAME 2 [CLOSE_STATE]: State's values
+	{
+		OPEN = 0,			// NAME 2
+		CLOSE_ASKED = 1,	// NAME 2: close() called
+		CLOSE_SENT = 2,		// NAME 2: "CLOSE" sent, waiting for its ack
+		PEER_CLOSING = 3,	// NAME 2: the peer's datagram had CORD_FLAG_CLOSING
+		CLOSED = 4			// NAME 2
+	};
+	int State;							// NAME 3 agree qwen+sonnet; was CloseState_: +0xB0 a CLOSE_STATE
 	unsigned int CloseSeq_;						// NAME 3 agree qwen+sonnet: +0xB4
 	bool IsServer_;								// NAME 3 agree qwen+sonnet: +0xB8
 

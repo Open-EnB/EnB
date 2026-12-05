@@ -1,0 +1,45 @@
+HYPOTHESIS = "0x8586D0: the go-away packet read through a #pragma pack(1) struct (06, ip, port, answered type, session: 10 bytes) instead of cast offsets"
+FILE = 'app/wwudp/cordmgr.cpp'
+SYMBOL = 'CordMgr::Process_Go_Away_Packet'
+ADDRESS = 0x8586D0
+
+ANCHOR = "// 0x8586D0, functional (NOT EXACT)"
+STRUCT = """// The go-away packet (10 bytes, big-endian).
+#pragma pack(push, 1)
+struct CordGoAwayPacket
+{
+	uint8	Type;
+	uint32	Ip;
+	uint16	Port;
+	uint8	Answers;
+	uint16	Session;
+};
+#pragma pack(pop)
+
+// 0x8586D0, functional (NOT EXACT)"""
+S = (ANCHOR, STRUCT)
+
+OLD = """	unsigned int ip = ntohl(*(unsigned int *)(data + 1));
+	unsigned short port = *(unsigned short *)(data + 5); port = ntohs(port);
+	unsigned char type = data[7];
+	unsigned short session = *(unsigned short *)(data + 8); session = ntohs(session);"""
+
+P = "	CordGoAwayPacket *packet = (CordGoAwayPacket *)data;\n"
+DIRECT = P + """	uint32 ip = ntohl(packet->Ip);
+	uint16 port = ntohs(packet->Port);
+	uint8 type = packet->Answers;
+	uint16 session = ntohs(packet->Session);"""
+KET = P + """	uint32 ip = ntohl(packet->Ip);
+	uint16 port = packet->Port; port = ntohs(port);
+	uint8 type = packet->Answers;
+	uint16 session = packet->Session; session = ntohs(session);"""
+KET_ALL = P + """	uint32 ip = packet->Ip; ip = ntohl(ip);
+	uint16 port = packet->Port; port = ntohs(port);
+	uint8 type = packet->Answers;
+	uint16 session = packet->Session; session = ntohs(session);"""
+
+FORMS = {
+    'direct': [S, (OLD, DIRECT)],
+    'kettler': [S, (OLD, KET)],
+    'kettler_all': [S, (OLD, KET_ALL)],
+}

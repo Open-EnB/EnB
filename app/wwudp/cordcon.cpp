@@ -185,7 +185,7 @@ CordCon::CordCon(unsigned int ip, unsigned short port, int session, unsigned sho
 	BytesResent_ = 0;
 	BytesAcked_ = 0;
 	ExpireCountdown_ = 0;
-	State = 0;
+	State = OPEN;
 	CloseSeq_ = 0;
 	for (unsigned int i = 0; i < Channels_.size(); i++) {
 		Channels_[i]->Reset();
@@ -314,7 +314,7 @@ bool CordCon::Is_Closed()
 	if (Udp_ == NULL) {
 		return true;
 	}
-	return (State == 4) ? true : false;
+	return (State == CLOSED) ? true : false;
 }
 
 // 0x850200: returns false; no caller and no string in the client (between Is_Closed and Go_Away).
@@ -340,7 +340,7 @@ void CordCon::Go_Away()
 bool CordCon::pumpClose()
 {
 	WWPROFILE("CordCon::pumpClose");
-	if (State == 2) {
+	if (State == CLOSE_SENT) {
 		if (Channels_[0]->Queue.size() + Channels_[0]->Sent.size() == 0) {
 
 
@@ -353,14 +353,14 @@ bool CordCon::pumpClose()
 
 
 			INFMSG("This isn't good... waiting for an ACK on a non-existant msg....");
-			State = 1;
+			State = CLOSE_ASKED;
 		}
-		if (State == 2 && (int)(time(0) - LastReceive_) > 90) {
-			State = 4;
+		if (State == CLOSE_SENT && (int)(time(0) - LastReceive_) > 90) {
+			State = CLOSED;
 			return false;
 		}
 	}
-	if (State != 1) {
+	if (State != CLOSE_ASKED) {
 		return false;
 	}
 	if (QueuedMessageCount != 0 || ResendsPending_ != 0 || PendingAcks != 0) {
@@ -402,7 +402,7 @@ bool CordCon::pumpClose()
 	Channels_[0]->Queue.push_back(m);
 	Channels_[0]->LastWrite = time(0);
 	Channels_[0]->MessageCount++;
-	State = 2;
+	State = CLOSE_SENT;
 	QueuedMessageCount++;
 	return true;
 }
@@ -413,7 +413,7 @@ bool CordCon::pumpClose()
 bool CordCon::close(bool now)
 {
 	WWPROFILE("CordCon:close");
-	if (State == 4) {
+	if (State == CLOSED) {
 		return true;
 	}
 	if (now) {
@@ -447,17 +447,17 @@ bool CordCon::close(bool now)
 		PendingAcks = 0;
 		ResendsPending_ = 0;
 	}
-	if (State == 3) {
-		State = 4;
+	if (State == PEER_CLOSING) {
+		State = CLOSED;
 		return true;
 	}
-	if (State == 2 || State == 1) {
+	if (State == CLOSE_SENT || State == CLOSE_ASKED) {
 		return true;
 	}
-	if (State != 0) {
+	if (State != OPEN) {
 		return true;
 	}
-	State = 1;
+	State = CLOSE_ASKED;
 	pumpClose();
 	return true;
 }
@@ -519,7 +519,7 @@ bool CordCon::write(int channel, unsigned int len, const void *data, int priorit
 {
 	WWPROFILE("CordCon::write");
 	FAIL_IF(Udp_ == NULL) return false;
-	if (State != 0) {
+	if (State != OPEN) {
 		return false;
 	}
 	if (len > 0xC800) {
@@ -687,8 +687,8 @@ bool CordCon::read(int *channel, int *len, void *buf, bool peek)
 			count--;
 		}
 	}
-	if (State == 3) {
-		State = 4;
+	if (State == PEER_CLOSING) {
+		State = CLOSED;
 	}
 	(void)(BytesRead_ + 1); (void)(BytesRead_ + 1); return false;	// device (D302): dead-read x2, holds 0x850FD0
 }
@@ -696,37 +696,39 @@ bool CordCon::read(int *channel, int *len, void *buf, bool peek)
 int __stdcall Cord_Get_Small(const unsigned char *in, unsigned short *value);
 int __stdcall Cord_Get_Seq(const unsigned char *in, unsigned int *value);
 
-// 0x8514D0: the checks a decrypted datagram must pass before handlePacket reads it, the fields
-// read through the Cord_Get helpers (inlined, as the client's `mov eax, n` / `add edi, eax`).
-// NOT EXACT (0.96, explain.py: register-only, 13 masked rows): the client's ntohs / ntohl arguments go
-// through eax (the counter at +3, the CRC at +5), ours ecx / edx, and it keeps the channel in ebp and the
-// flags in cl over the channel-adding loop where we reload them; attempts.py show 0x8514D0.
+// 0x8514D0: the checks a decrypted datagram must pass before handlePacket reads it, the fields read through the Cord_Get helpers (inlined, as the client's `mov eax, n` / `add edi, eax`).
+// 0x8514D0 NOT EXACT: register (residue 6, was 13: each header field read, then swapped in place, Kettler's wnet idiom, put the ntohs / ntohl arguments in eax): left, the channel in ebp and the flags in cl over the channel-adding loop where we reload them; attempts.py show 0x8514D0.
 bool CordCon::examinePacket(unsigned char *data, int datalen)
 {
 	WWPROFILE("CordCon::examinePacket");
 	if (datalen > 500 || datalen < 14) {
 		return false;
 	}
-	if (data[0] != 4 && data[0] != 5) {
+	CordHeader *hdr = (CordHeader *)data;
+	if (hdr->Type != CORD_FROM_SERVER && hdr->Type != CORD_FROM_CLIENT) {
 		return false;
 	}
-	if (ntohs(*(unsigned short *)(data + 1)) != (unsigned int)Session_) {
+	uint16 session = hdr->Session;
+	session = ntohs(session);
+	if (session != Session_) {
 		return false;
 	}
-	unsigned short counter = ntohs(*(unsigned short *)(data + 3));
-	unsigned long crc = ntohl(*(unsigned long *)(data + 5));
-	*(unsigned long *)(data + 5) = htonl(0);
+	uint16 counter = hdr->Counter;
+	counter = ntohs(counter);
+	uint32 crc = hdr->CRC;
+	crc = ntohl(crc);
+	hdr->CRC = htonl(0);
 	unsigned long calc = Cord_CRC(data, datalen, 0xFFFFFFFF);
-	*(unsigned long *)(data + 5) = htonl(crc);
+	hdr->CRC = htonl(crc);
 	if (crc != calc) {
 		return false;
 	}
 	int pos = 10;
-	if (data[9] > 3) {
+	if (hdr->Flags > (CORD_FLAG_ACKS | CORD_FLAG_CLOSING)) {
 		return false;
 	}
 	unsigned char acks = 0;
-	if (data[9] & 1) {
+	if (hdr->Flags & CORD_FLAG_ACKS) {
 		acks = data[10];
 		pos = 11;
 		if (acks > 40) {
@@ -746,7 +748,7 @@ bool CordCon::examinePacket(unsigned char *data, int datalen)
 		pos += Cord_Get_Small(data + pos, &channel);
 		unsigned int seq;
 		pos += Cord_Get_Seq(data + pos, &seq);
-		if (kind > 2) {
+		if (kind > CORD_ACK_THROUGH) {
 			return false;
 		}
 		if (channel >= Channels_.size()) {
@@ -965,17 +967,17 @@ bool CordCon::examinePacket(unsigned char *data, int datalen)
 
 
 
-
-
 static inline int Read_Byte(const unsigned char *in, unsigned char *value) { *value = *in; return 1; }	// NAME 3 agree qwen+sonnet; was Cord_Get_Byte: what it does, as Cord_Get_Small (inlined only: the client has no copy and no name)
-// 0x851AE0 NOT EXACT: register (residue 14: the ack-loop preheader and the Encrypt_Data / examinePacket argument loads; the last three ReceiveList loops read Length(), as wlib's length(); attempts.py show 0x851AE0; explain.py's relocation row is flush through its thunk 0x406B54; behaviour the client's, the file's notes)
+// 0x851AE0 NOT EXACT: register (residue 6, was 14 before the counter was read through CordHeader and swapped in place: the ack-loop preheader; the last three ReceiveList loops read Length(), as wlib's length(); attempts.py show 0x851AE0; explain.py's relocation row is flush through its thunk 0x406B54; behaviour the client's, the file's notes)
 bool CordCon::handlePacket(unsigned char *data, int datalen)
 {
 	WWPROFILE("CordCon::handlePacket");
 	Xtime current;
 	int acks = 0; CordMessage *msg = NULL;
 	FAIL_IF(datalen < PACKET_ENCRYPTION_OFFSET) return false;
-	unsigned short counter = ntohs(*(unsigned short *)(data + 3));
+	CordHeader *hdr = (CordHeader *)data;
+	uint16 counter = hdr->Counter;
+	counter = ntohs(counter);
 	Encrypt_Data(data + PACKET_ENCRYPTION_OFFSET, datalen - PACKET_ENCRYPTION_OFFSET, counter);
 	if (!examinePacket(data, datalen)) {
 		Encrypt_Data(data + PACKET_ENCRYPTION_OFFSET, datalen - PACKET_ENCRYPTION_OFFSET, counter);
@@ -986,14 +988,14 @@ bool CordCon::handlePacket(unsigned char *data, int datalen)
 	LastReceive_ = current.getTime_t();
 	GoneAway_ = false;
 	int pos = 10; unsigned char flags = data[9];
-	if (flags & 2) {
-		if (State == 1 || State == 2) {
-			State = 4;
+	if (flags & CORD_FLAG_CLOSING) {
+		if (State == CLOSE_ASKED || State == CLOSE_SENT) {
+			State = CLOSED;
 		} else {
-			State = 3;
+			State = PEER_CLOSING;
 		}
 	}
-	if (flags & 1) {
+	if (flags & CORD_FLAG_ACKS) {
 		unsigned char ab; pos += Read_Byte(data + pos, &ab); acks = ab;
 		
 	}
@@ -1007,12 +1009,10 @@ bool CordCon::handlePacket(unsigned char *data, int datalen)
 		pos++;
 		pos += Cord_Get_Small(data + pos, &channel);
 		pos += Cord_Get_Seq(data + pos, &seq);
-		if (State == 2) {
-			if ((kind == 0 && CloseSeq_ == seq) || (kind == 2 && CloseSeq_ <= seq)) {
-				State = 4;
+		if (State == CLOSE_SENT) {
+			if ((kind == CORD_ACK && CloseSeq_ == seq) || (kind == CORD_ACK_THROUGH && CloseSeq_ <= seq)) {
+				State = CLOSED;
 			} else
-
-
 
 
 
@@ -1068,16 +1068,16 @@ bool CordCon::handlePacket(unsigned char *data, int datalen)
 				INFMSG("This is probably a bug! ACK for non-close message recvd");
 		}
 		CordChannel *c = Channels_[channel];
-		if (kind == 0 || kind == 2) {
+		if (kind == CORD_ACK || kind == CORD_ACK_THROUGH) {
 			bool found = false;
 			std::vector<CordMessage>::iterator it = c->Sent.begin();
 			while (it != c->Sent.end()) {
-				if (!((kind == 0 && it->Seq == seq) || (kind == 2 && it->Seq <= seq))) {
+				if (!((kind == CORD_ACK && it->Seq == seq) || (kind == CORD_ACK_THROUGH && it->Seq <= seq))) {
 					++it;
 					continue;
 				}
 				found = true;
-				if (it->SendCount == 1 && kind == 0) {
+				if (it->SendCount == 1 && kind == CORD_ACK) {
 					Xtime rtt(0);
 					rtt = current - it->SendTime;
 					if (rtt.getDay() == 0) {
@@ -1089,11 +1089,11 @@ bool CordCon::handlePacket(unsigned char *data, int datalen)
 				CORD_HARNESS_COUNT(this, AcksMatched);
 				(*it).Free();
 				it = c->Sent.erase(it);
-				if (kind == 0) {
+				if (kind == CORD_ACK) {
 					break;
 				}
 			}
-			if (!found && kind == 0) {
+			if (!found && kind == CORD_ACK) {
 				Stats_->On_Loss(-1, false);
 				Stats_->On_Round_Trip(Stats_->RoundTrip * 2);
 
@@ -1141,7 +1141,7 @@ bool CordCon::handlePacket(unsigned char *data, int datalen)
 				INFMSG("Dup ack");
 
 			}
-		} else if (kind == 1) {
+		} else if (kind == CORD_RESEND) {
 			for (std::vector<CordMessage>::iterator it = c->Sent.begin(); it != c->Sent.end(); ++it) {
 				if (it->Seq == seq) {
 					it->SendTime.setDay(0);
@@ -1375,11 +1375,11 @@ bool CordCon::pump(Xtime &now)
 		}
 		Queue_Empty_Message();
 	}
-	if (((int)(t - LastSendTime) > 5 || (t != LastSendTime && PacketsIn_ == 0)) && State != 3 && State != 4) {
+	if (((int)(t - LastSendTime) > 5 || (t != LastSendTime && PacketsIn_ == 0)) && State != PEER_CLOSING && State != CLOSED) {
 		Queue_Empty_Message();
 		LastSendTime = t;
 	}
-	if ((int)(t - LastReceive_) > 90 && (State == 0 || State == 1)) {
+	if ((int)(t - LastReceive_) > 90 && (State == OPEN || State == CLOSE_ASKED)) {
 		close(true);
 	}
 	for (size_t i = 1; i < Active_.size(); i++) {
@@ -2091,18 +2091,21 @@ void CordCon::Queue_Empty_Message()
 bool CordCon::buildHeader(unsigned char *out, int *len, unsigned short *counter)
 {
 	WWPROFILE("CordCon::buildHeader");
+	CordHeader *hdr = (CordHeader *)out;
 	unsigned char list[0x320];
 	int pos = 0;
-	out[0] = IsServer_ ? 4 : 5;
+	hdr->Type = IsServer_ ? CORD_FROM_SERVER : CORD_FROM_CLIENT;
 	int acks = 0;
 	int resends = 0;
 	int entries = 0;
 	int last = 0;
 	unsigned int seq = 0;
-	unsigned short session = (unsigned short)Session_; session = htons(session); *(unsigned short *)(out + 1) = session;
-	*counter = (unsigned short)DatagramCounter;
-	*(unsigned short *)(out + 3) = htons(*counter);
-	*(unsigned long *)(out + 5) = htonl(0);
+	uint16 session = (uint16)Session_;
+	session = htons(session);
+	hdr->Session = session;
+	*counter = (uint16)DatagramCounter;
+	hdr->Counter = htons(*counter);
+	hdr->CRC = htonl(0);
 	int count = Active_.size();
 	int i;
 	for (i = 0; i < count; i++) {
@@ -2125,7 +2128,7 @@ bool CordCon::buildHeader(unsigned char *out, int *len, unsigned short *counter)
 				}
 			}
 			if (any) {
-				list[pos++] = 2;
+				list[pos++] = CORD_ACK_THROUGH;
 				pos += Cord_Put_Small(list + pos, (unsigned short)c->Index);
 				pos += Cord_Put_Seq(list + pos, c->Expected - 2);
 				acks++;
@@ -2145,7 +2148,7 @@ bool CordCon::buildHeader(unsigned char *out, int *len, unsigned short *counter)
 		}
 		if (acks < 8 && Active_[i]->ToAck.removeHead(seq)) {
 			PendingAcks--;
-			list[pos++] = 0;
+			list[pos++] = CORD_ACK;
 			pos += Cord_Put_Small(list + pos, (unsigned short)Active_[i]->Index);
 			pos += Cord_Put_Seq(list + pos, seq);
 			acks++;
@@ -2154,7 +2157,7 @@ bool CordCon::buildHeader(unsigned char *out, int *len, unsigned short *counter)
 		unsigned int missing;
 		if (resends < 0x20 && Active_[i]->ResendRequests.removeHead(missing)) {
 			ResendsPending_--;
-			list[pos++] = 1;
+			list[pos++] = CORD_RESEND;
 			pos += Cord_Put_Small(list + pos, (unsigned short)Active_[i]->Index);
 			pos += Cord_Put_Seq(list + pos, missing);
 			resends++;
@@ -2162,13 +2165,13 @@ bool CordCon::buildHeader(unsigned char *out, int *len, unsigned short *counter)
 		}
 	} while (acks != 8 || resends != 0x20);
 	unsigned char flags = 0;
-	if (State == 2 || State == 4) {
-		flags = 2;
+	if (State == CLOSE_SENT || State == CLOSED) {
+		flags = CORD_FLAG_CLOSING;
 	}
 	if (entries != 0) {
-		flags |= 1;
+		flags |= CORD_FLAG_ACKS;
 	}
-	out[9] = flags;
+	hdr->Flags = flags;
 	int at = 10;
 	if (entries != 0) {
 		out[10] = (unsigned char)entries;

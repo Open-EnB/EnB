@@ -221,14 +221,14 @@ bool CordMgr::Pump_Connections()
 		}
 		if (c->State == 1) {
 			if (resend > c->LastSend) {
-				buf[0] = 0;
+				buf[0] = CORD_SYN1;
 				buf[1] = Protocol_;
 				unsigned short session = (unsigned short)c->Session; session = htons(session); *(unsigned short *)(buf + 2) = session;
 				unsigned short port = c->Port; c->Socket->Write(buf, 4, c->Ip, port);
 				c->LastSend = now;
 			}
 		} else if (c->State == 3 && resend > c->LastSend) {
-			buf[0] = 2;
+			buf[0] = CORD_SYN2;
 			unsigned char protocol = Protocol_; buf[1] = protocol;
 			unsigned short session = (unsigned short)c->Session; session = htons(session); *(unsigned short *)(buf + 2) = session;
 			unsigned long word = c->Ack1Word1; word = htonl(word); *(unsigned long *)(buf + 4) = word;
@@ -296,21 +296,21 @@ bool CordMgr::Pump()
 			}
 			unsigned char type = buf[0];	// NAME 2 builder: the datagram's first byte
 			bool taken = false;
-			if (type == 0) {
+			if (type == CORD_SYN1) {
 				if (listening == true) {
 					taken = Process_SYN1_Packet(buf, len, &from, socket, unknown);
 				}
-			} else if (type == 1) {
+			} else if (type == CORD_ACK1) {
 				taken = Process_ACK1_Packet(buf, len, &from, socket, unknown);
-			} else if (type == 2) {
+			} else if (type == CORD_SYN2) {
 				if (listening == true) {
 					taken = Process_SYN2_Packet(buf, len, &from, socket, unknown);
 				}
-			} else if (type == 3) {
+			} else if (type == CORD_ACK2) {
 				taken = Process_ACK2_Packet(buf, len, &from, socket, unknown);
-			} else if ((type == 4 || type == 5) && !listening) {
+			} else if ((type == CORD_FROM_SERVER || type == CORD_FROM_CLIENT) && !listening) {
 				taken = Process_CORD_Packet(buf, len, &from, socket, unknown, type);
-			} else if (type == 6) {
+			} else if (type == CORD_GO_AWAY) {
 				Process_Go_Away_Packet(buf, len, &from, socket, unknown);
 				continue;
 			}
@@ -592,14 +592,14 @@ bool CordMgr::Pump()
 				Message_Warn("", "UDP", __FILE__, __LINE__, "Unexpected packet: (%d) (%s : %d) -> (%d [%d]) (%s)",
 					len, from_text, from.sin_port, lport, logged, bytes);
 			unsigned short session = 0;
-			if ((type == 4 || type == 5) && len >= 3) {
+			if ((type == CORD_FROM_SERVER || type == CORD_FROM_CLIENT) && len >= 3) {
 				session = ntohs(*(unsigned short *)(buf + 1));
 			}
 			bool reply = true;
-			if (type == 1 || type == 3) {
+			if (type == CORD_ACK1 || type == CORD_ACK2) {
 				reply = false;
 			}
-			if (type == 4) {
+			if (type == CORD_FROM_SERVER) {
 				CordConnectingClass *c = NULL;
 				for (int p = 0; p < Pending_.length(); p++) {
 					Pending_.get(c, p);
@@ -655,7 +655,7 @@ CordDataSocketClass *CordMgr::Find_Data_Socket(UDP *socket)
 // 0x8586D0, functional (NOT EXACT): 06, the address (4 bytes), the port (2), the type it answers,
 // the session (2). Types 4 / 5: the connection on a socket bound to that port, to the sender's
 // address and port, with that session, goes away. Types 0 / 2 (a refused handshake): every
-// connecting record on such a socket to that address dates from 1970, so Pump_Connections gives up.
+// connecting record on such a socket to that address dates from 1970, so Pump_Connections gives up. Read by offset: through CordGoAwayPacket the code is the same, the lines not (__LINE__ 592 / 1272).
 bool CordMgr::Process_Go_Away_Packet(unsigned char *data, int len, sockaddr_in *from, UDP *socket, int unknown)
 {
 	WWPROFILE("CordMgr::Process_Go_Away_Packet");
@@ -669,8 +669,8 @@ bool CordMgr::Process_Go_Away_Packet(unsigned char *data, int len, sockaddr_in *
 	CordCon *con = NULL;
 
 	switch (type) {
-		case 4:
-		case 5:
+		case CORD_FROM_SERVER:
+		case CORD_FROM_CLIENT:
 		{
 			for (int i = 0; i < Connections_.length(); i++) {
 				Connections_.get(con, i);
@@ -690,8 +690,8 @@ bool CordMgr::Process_Go_Away_Packet(unsigned char *data, int len, sockaddr_in *
 			}
 			break;
 		}
-		case 0:
-		case 2:
+		case CORD_SYN1:
+		case CORD_SYN2:
 		{
 			CordConnectingClass *c = NULL; for (int p = 0; p < Pending_.length(); p++) {
 				Pending_.get(c, p);
@@ -1142,7 +1142,7 @@ bool CordMgr::Process_CORD_Packet(unsigned char *data, int len, sockaddr_in *fro
 		int session = con->Session_;
 		id = ntohs(*(unsigned short *)(data + 1));
 		unsigned long address = from->sin_addr.s_addr; address = ntohl(address); if (ip == address && (unsigned short)session == id) {
-			if ((type == 4 && con->IsServer_ == false) || (type == 5 && con->IsServer_ == true)) {
+			if ((type == CORD_FROM_SERVER && con->IsServer_ == false) || (type == CORD_FROM_CLIENT && con->IsServer_ == true)) {
 				handled = true;
 				if (con->handlePacket(data, len)) {
 					con->Port_ = ntohs(from->sin_port);
@@ -1523,11 +1523,12 @@ bool CordMgr::Cancel_Connect(int session)
 void CordMgr::Send_Go_Away(UDP *udp, unsigned int ip, unsigned short port, unsigned char type, unsigned short session)
 {
 	unsigned char buf[0x100];
-	buf[0] = 6;
-	*(unsigned int *)(buf + 1) = htonl(ip);
-	*(unsigned short *)(buf + 5) = htons(port);
-	buf[7] = type;
-	*(unsigned short *)(buf + 8) = htons(session);
+	CordGoAwayPacket *packet = (CordGoAwayPacket *)buf;
+	packet->Type = CORD_GO_AWAY;
+	packet->Ip = htonl(ip);
+	packet->Port = htons(port);
+	packet->Answers = type;
+	packet->Session = htons(session);
 	udp->Write(buf, 10, ip, port);
 }
 
