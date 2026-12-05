@@ -160,6 +160,10 @@ on known-pattern files moved the meter about 1 point an hour with two to four ru
 - Also at the drain, on a fresh build of the final head (the checker's worktree): `python tools/re/budgetdev.py scan`
   then `nearmiss` (the register, committed), and `python tools/re/unwind.py audit --named --by-lib` (the unwind-map
   differences per library: log the count; a new difference is a §4 item).
+- After a landing that renamed classes or methods, and once more at the drain: `python tools/re/thunknames/sigpass.py run`
+  (the signature pass on current names: wrong access, const, parameter types and calling conventions show as slots
+  that land only in a changed form). Its proven and probable rows are one Sonnet applier's item (read the code first,
+  D290); a row the verify or the code contradicts is refused and listed, never forced.
 - Then: `python tools/vc6/pool.py stop-idle --minutes 0`, `python tools/harness/clientrun.py clean --all` (client
   instances; a running client's is kept), `git status` clean except `.claude/settings.json`,
   HEAD's ledger parses, `python tools/vc6/wt.py list --unlanded` is empty, or each one is named in the log with
