@@ -28,7 +28,7 @@ class SceneClass;
 class LineBoxClass : public RenderObjClass  // NAME 3 agree qwen+sonnet: linebox.cpp's class (the file name, Westwood's Class suffix)
 {
 public:
-	LineBoxClass(float r, float g, float b, float width, float min_size);		// 0x6DFD80  // NAME 3 agree qwen+sonnet [r 1 neutral, g 1 neutral, b 1 neutral, width 1 neutral, min_size 1 neutral]: what it does with them
+	LineBoxClass(float r, float g, float b, float width, float min_size);		// 0x6DFD80  // NAME 3 agree qwen+sonnet [r 1 neutral, g 1 neutral, b 1 neutral, width 1 neutral, min_size 1 neutral]: what it does with them; floats, not Vector3: the thunk order confirms ??0LineBoxClass@@QAE@MMMMM@Z (slot 0x40823D; the Vector3 forms miss)
 	LineBoxClass(const LineBoxClass &src);										// 0x6DFFD0: G_ASSERT(0)
 	LineBoxClass &operator=(const LineBoxClass &that);							// 0x6E00C0: G_ASSERT(0)
 	virtual ~LineBoxClass();													// 0x6E0100
