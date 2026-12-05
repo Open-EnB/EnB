@@ -1,0 +1,128 @@
+HYPOTHESIS = "CordCon::examinePacket 0x8514D0 (res 6, regs 2): the ONLY remaining difference is ecx clobbering cl (flags) at 0x8517F3 before the channel-adding while loop. Test flags/type scope, order, and loop forms to keep flags in cl across the while loop"
+FILE = 'app/wwudp/cordcon.cpp'
+SYMBOL = 'CordCon::examinePacket'
+ADDRESS = 0x8514D0
+
+OLD_BLOCK = """\tint total = 0;
+\tunsigned char frag;
+\twhile (pos < datalen) {
+\t\tunsigned short size;
+\t\tpos += Cord_Get_Small(data + pos, &size);
+\t\tunsigned short channel;
+\t\tpos += Cord_Get_Small(data + pos, &channel);
+\t\tunsigned int seq;
+\t\tpos += Cord_Get_Seq(data + pos, &seq);
+\t\tunsigned char flags = data[pos++];
+\t\tunsigned char type = flags & 0x0F;
+\t\tflags >>= 4;
+\t\tif (type > 5) {
+\t\t\treturn false;
+\t\t}
+\t\twhile (channel >= Channels_.size()) {
+\t\t\tCordChannel *c = NULL;
+\t\t\tfor (int k = 0; k < 8; k++) {
+\t\t\t\tc = new CordChannel;
+\t\t\t\tc->Index = Channels_.size();
+\t\t\t\tChannels_.push_back(c);
+\t\t\t}
+\t\t}
+\t\tflags &= 1;
+\t\tif (flags) {"""
+
+def pad(new):
+    n_old = OLD_BLOCK.count('\n')
+    n_new = new.count('\n')
+    assert n_new <= n_old, f'{n_new} > {n_old}'
+    return new + '\n' * (n_old - n_new)
+
+# 1. Declare flags (and/or channel, size, seq, type) outside while (pos < datalen) (Kettler often declares locals before the loop!)
+F_OUTER_FLAGS = pad("""\tint total = 0;
+\tuint8 frag, flags, type;
+\twhile (pos < datalen) {
+\t\tuint16 size;
+\t\tpos += Cord_Get_Small(data + pos, &size);
+\t\tuint16 channel;
+\t\tpos += Cord_Get_Small(data + pos, &channel);
+\t\tuint32 seq;
+\t\tpos += Cord_Get_Seq(data + pos, &seq);
+\t\tflags = data[pos++];
+\t\ttype = flags & 0x0F;
+\t\tflags >>= 4;
+\t\tif (type > 5) return false;
+\t\twhile (channel >= Channels_.size()) {
+\t\t\tCordChannel *c = NULL;
+\t\t\tfor (int k = 0; k < 8; k++) { c = new CordChannel; c->Index = Channels_.size(); Channels_.push_back(c); }
+\t\t}
+\t\tflags &= 1;
+\t\tif (flags) {""")
+
+# 2. All block locals declared before while (pos < datalen)
+F_OUTER_ALL = pad("""\tint total = 0;
+\tuint8 frag, flags, type; uint16 size, channel; uint32 seq;
+\twhile (pos < datalen) {
+\t\tpos += Cord_Get_Small(data + pos, &size);
+\t\tpos += Cord_Get_Small(data + pos, &channel);
+\t\tpos += Cord_Get_Seq(data + pos, &seq);
+\t\tflags = data[pos++];
+\t\ttype = flags & 0x0F;
+\t\tflags >>= 4;
+\t\tif (type > 5) return false;
+\t\twhile (channel >= Channels_.size()) {
+\t\t\tCordChannel *c = NULL;
+\t\t\tfor (int k = 0; k < 8; k++) { c = new CordChannel; c->Index = Channels_.size(); Channels_.push_back(c); }
+\t\t}
+\t\tflags &= 1;
+\t\tif (flags) {""")
+
+# 3. Reverse compare in while: Channels_.size() <= channel
+F_REV_WHILE = OLD_BLOCK.replace('while (channel >= Channels_.size())', 'while (Channels_.size() <= channel)')
+
+# 4. flags &= 1 BEFORE if (flags) merged as if ((flags &= 1) != 0) or if (flags & 1) with bool
+F_FLAGS_AND_IF = OLD_BLOCK.replace('\t\tflags &= 1;\n\t\tif (flags) {', '\t\tif ((flags &= 1) != 0) {\n')
+
+# 5. flags as bit8 (signed char) vs uint8
+F_FLAGS_BIT8 = OLD_BLOCK.replace('\t\tunsigned char flags = data[pos++];', '\t\tbit8 flags = data[pos++];')
+
+# 6. Move type check after flags >>= 4 with type = flags & 0xF; flags = flags >> 4;
+F_SHIFT_EXPR = OLD_BLOCK.replace('\t\tflags >>= 4;', '\t\tflags = flags >> 4;')
+
+# 7. Check if Cord_Get_Small/Seq using hdr->Flags / sizeof(CordHeader) in examinePacket moves registers
+OLD_POS10 = "\tint pos = 10;"
+NEW_POS10 = "\tint pos = sizeof(CordHeader);"
+
+# 8. Move flags &= 1 BEFORE the while loop? Wait: client has `and cl, 1` AFTER the while loop (0x851884)!
+# What about testing `flags` with `if (flags == 1)` after `flags &= 1;`?
+F_FLAGS_EQ1 = OLD_BLOCK.replace('\t\tflags &= 1;\n\t\tif (flags) {', '\t\tflags &= 1;\n\t\tif (flags == 1) {')
+
+# 9. `int total = 0` declared after `frag` or `size_t` / `int k` outside `while`
+F_K_OUTER = pad("""\tint total = 0;
+\tunsigned char frag;
+\twhile (pos < datalen) {
+\t\tunsigned short size;
+\t\tpos += Cord_Get_Small(data + pos, &size);
+\t\tunsigned short channel;
+\t\tpos += Cord_Get_Small(data + pos, &channel);
+\t\tunsigned int seq;
+\t\tpos += Cord_Get_Seq(data + pos, &seq);
+\t\tunsigned char flags = data[pos++];
+\t\tunsigned char type = flags & 0x0F;
+\t\tflags >>= 4;
+\t\tif (type > 5) return false;
+\t\tint k;
+\t\twhile (channel >= Channels_.size()) {
+\t\t\tCordChannel *c = NULL;
+\t\t\tfor (k = 0; k < 8; k++) { c = new CordChannel; c->Index = Channels_.size(); Channels_.push_back(c); }
+\t\t}
+\t\tflags &= 1;
+\t\tif (flags) {""")
+
+FORMS = {
+    'outer_flags': [(OLD_BLOCK, F_OUTER_FLAGS)],
+    'outer_all': [(OLD_BLOCK, F_OUTER_ALL)],
+    'rev_while': [(OLD_BLOCK, F_REV_WHILE)],
+    'flags_and_if': [(OLD_BLOCK, F_FLAGS_AND_IF)],
+    'flags_bit8': [(OLD_BLOCK, F_FLAGS_BIT8)],
+    'shift_expr': [(OLD_BLOCK, F_SHIFT_EXPR)],
+    'flags_eq1': [(OLD_BLOCK, F_FLAGS_EQ1)],
+    'k_outer': [(OLD_BLOCK, F_K_OUTER)],
+}

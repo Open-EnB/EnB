@@ -8,9 +8,11 @@
 **	1 ACK1 0x85A430 (the server's RSA key: XMP), 2 SYN2 0x85AB30, 3 ACK2 0x85ABB0 (makes the
 **	CordCon), 4 / 5 CORD data 0x85A000 (to CordCon::handlePacket), 6 go-away 0x8586D0; anything
 **	else is logged ('Unexpected packet: ...') and answered with a 10-byte type-6 datagram.
-**	Rebuilt: Pump's data path (functional), Process_CORD_Packet, Process_SYN1_Packet,
-**	Process_SYN2_Packet (the client's take nothing: the server's side), Find_Data_Socket. The
-**	handshake's ACK1 / ACK2, go-away, Pump_Connections, Pump_Releases and Get_Data_Socket are not.
+**	Rebuilt: the constructors, Init, destructor, Set_Buffers, Listen, Unlisten, Wait, Pump,
+**	Send_Go_Away, Process_Go_Away_Packet (NOT EXACT), Process_Zero_Read, Pump_Connections,
+**	Connect, Find_Connection, Cancel_Connect, Release, Pending_Messages, Pump_Releases,
+**	Get_Data_Socket, Find_Data_Socket, Process_CORD_Packet, Compute_Ticks, and the handshake
+**	handlers (Process_SYN1_Packet / Process_ACK1_Packet / Process_SYN2_Packet / Process_ACK2_Packet).
 **
 **	Layout (the members the rebuilt code uses, at the client's offsets; the lists are WWOnline's
 **	wlib ArrayList): +0x10 Pending_ (connections in the handshake;
@@ -37,6 +39,48 @@
 // digest[5]; returns true. A program that links CordMgr without wlib defines it (tests/udpreplay does).
 bool Cord_SHA(const void *data, int len, unsigned int *digest);	// NAME 3 agree qwen+sonnet: placeholder
 
+// Handshake wire packets (big-endian; CordMgr::Pump_Connections 0x858A60,
+// Process_ACK1_Packet 0x85A430, Process_ACK2_Packet 0x85ABB0).
+#pragma pack(push, 1)
+struct CordSyn1Packet	// NAME 2 builder [CordSyn1Packet]: 4-byte SYN1 wire packet
+{
+	uint8	Type;		// NAME 2 builder: CORD_SYN1
+	uint8	Protocol;	// NAME 2 builder: CordMgr::Protocol_ (0x14)
+	uint16	Session;	// NAME 2 builder: client session id
+};
+
+struct CordAck1Header	// NAME 2 builder [CordAck1Header]: 16-byte fixed ACK1 wire header (followed by modulus, elen, exponent)
+{
+	uint8	Type;		// NAME 2 builder: CORD_ACK1
+	uint8	Protocol;	// NAME 2 builder: CordMgr::Protocol_ (0x14)
+	uint16	Session;	// NAME 2 builder: client session id
+	uint32	Cookie1;	// NAME 2 builder: server handshake cookie word 1 (echoed in SYN2)
+	uint32	Cookie2;	// NAME 2 builder: server handshake cookie word 2 (echoed in SYN2)
+	uint32	ModulusLen;	// NAME 2 builder: byte length of RSA modulus following this header
+};
+
+struct CordSyn2Header	// NAME 2 builder [CordSyn2Header]: 20-byte fixed SYN2 wire header (followed by encrypted session key)
+{
+	uint8	Type;		// NAME 2 builder: CORD_SYN2
+	uint8	Protocol;	// NAME 2 builder: CordMgr::Protocol_ (0x14)
+	uint16	Session;	// NAME 2 builder: client session id
+	uint32	Cookie1;	// NAME 2 builder: echoed from ACK1
+	uint32	Cookie2;	// NAME 2 builder: echoed from ACK1
+	uint32	MaxWindow;	// NAME 2 builder: client max congestion window (0x4000)
+	uint32	KeyLen;		// NAME 2 builder: byte length of RSA-encrypted key following this header
+};
+
+struct CordAck2Packet	// NAME 2 builder [CordAck2Packet]: 12-byte ACK2 wire packet
+{
+	uint8	Type;		// NAME 2 builder: CORD_ACK2
+	uint8	Protocol;	// NAME 2 builder: CordMgr::Protocol_ (0x14)
+	uint16	Session;	// NAME 2 builder: client session id
+	uint16	Unknown04;	// NAME 1 neutral: read and ignored in Process_ACK2_Packet
+	uint16	DataPort;	// NAME 2 builder: server data port for the CordCon
+	uint32	MaxWindow;	// NAME 2 builder: server max congestion window (passed to CordStatsClass)
+};
+#pragma pack(pop)
+
 struct CordDataSocketClass		// NAME 2: a data socket's record (the +0x40 list, 16 bytes)
 {
 	UDP *Socket;
@@ -56,7 +100,7 @@ struct CordListenSocketClass	// NAME 2: a listening socket's record (the +0x4C l
 struct CordReleaseClass		// NAME 2: describes what it holds (the +0x1C list, 8 bytes)
 {
 	CordCon *Con;
-	unsigned int Time;		// time_t
+	uint32 Time;		// NAME 2 builder: time_t
 };
 
 // A connection in the handshake (0x140 bytes; made by Connect 0x858EC0, kept in CordMgr's +0x10
@@ -64,19 +108,29 @@ struct CordReleaseClass		// NAME 2: describes what it holds (the +0x1C list, 8 b
 class CordConnectingClass	// NAME 2: describes what it is
 {
 public:
-	unsigned int Ip;				// +0x00 NAME 2: the server's address (host order)
-	unsigned short Port;			// +0x04 NAME 2: the server's handshake port
+	enum STATE	// NAME 2 builder [STATE]: handshake state values (Connect, Process_ACK1_Packet, Process_ACK2_Packet)
+	{
+		STATE_ABORTED = 0,		// NAME 2 builder: ACK1 had zero cookie words
+		STATE_SEND_SYN1 = 1,	// NAME 2 builder: sending SYN1 every 1 s
+		STATE_RECV_SYN1 = 2,	// NAME 2 builder: server side (unused on client)
+		STATE_SEND_SYN2 = 3,	// NAME 2 builder: ACK1 accepted, sending SYN2 every 1 s
+		STATE_RECV_SYN2 = 4,	// NAME 2 builder: server side (unused on client)
+		STATE_CONNECTED = 5		// NAME 2 builder: ACK2 accepted, CordCon created
+	};
+
+	uint32 Ip;						// NAME 2 builder: +0x00 the server's address (host order)
+	uint16 Port;					// NAME 2 builder: +0x04 the server's handshake port
 	int Session;					// +0x08 NAME 2: the session id SYN1 carries
-	unsigned int Ack1Word1;			// +0x0C NAME 2: ACK1's bytes 4-7, sent back in SYN2
-	unsigned int Ack1Word2;			// +0x10 NAME 2: ACK1's bytes 8-11, sent back in SYN2
+	uint32 Ack1Word1;				// NAME 2 builder: +0x0C ACK1's bytes 4-7, sent back in SYN2
+	uint32 Ack1Word2;				// NAME 2 builder: +0x10 ACK1's bytes 8-11, sent back in SYN2
 	Xtime Created;					// +0x14 NAME 2: Connect's time; 60 s later Pump_Connections gives up
 	Xtime LastSend;					// +0x1C NAME 2: SYN1 / SYN2 go again 1 s after it
 	int Unknown24;					// +0x24
 	UDP *Socket;					// +0x28 NAME 2: the data socket it was made on
 	CordDataSocketClass *Record;	// +0x2C NAME 2: that socket's record
-	int State;						// +0x30 NAME 2: 1 SYN1 sent, 3 SYN2 sent, 5 done
+	int State;						// NAME 2 builder: +0x30 a CordConnectingClass::STATE
 	BigInt EncryptedKey;			// +0x34 NAME 2: the session key, RSA-encrypted (WWLib's Int: its inline constructor is Connect's XMP_Init(+0x34, 0, 0x40))
-	int Unknown134;					// +0x134
+	// +0x134: 4 bytes natural alignment padding before 8-byte aligned Key
 	__int64 Key;					// +0x138 NAME 2: the session key (RC4)
 };
 
@@ -146,9 +200,9 @@ public:
 	unsigned int Compute_Ticks(unsigned short port1, unsigned int ip1, unsigned int ip2, unsigned short port2,
 		unsigned int ip3, unsigned short port3);	// NAME 2: the parameters (the name is the client's profile string)
 
-	unsigned char Protocol_;							// +0x00 NAME 2: the handshake's second byte (0x14 in the captures)
+	uint8 Protocol_;									// NAME 2 builder: +0x00 the handshake's second byte (0x14 in the captures)
 	int Unknown04;										// +0x04 (Init: a random word)
-	unsigned short NextSession_;						// +0x08 NAME 2: the next session id (+0x1337 each time)
+	uint16 NextSession_;								// NAME 2 builder: +0x08 the next session id (+0x1337 each time)
 	int Unknown0C;										// +0x0C
 	ArrayList<CordConnectingClass *> Pending_;		// +0x10 NAME 2: connections in the handshake
 	ArrayList<CordReleaseClass> Releases_;			// NAME 2: +0x1C connections to free (Release, Pump_Releases)
