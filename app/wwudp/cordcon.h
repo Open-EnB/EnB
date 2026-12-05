@@ -265,6 +265,7 @@ public:
 	static int __stdcall Cord_Get(const unsigned char *in, unsigned short *value);	// NAME 2 builder: placeholder (the definition's note)
 	static int __stdcall Cord_Get(const unsigned char *in, uint32 *value);	// NAME 2 builder: placeholder (the definition's note)
 	static int __stdcall Cord_Get(const unsigned char *in, unsigned char *value);	// NAME 2 builder: placeholder (the definition's note) (inline, cordcon.cpp)
+	static int __stdcall Cord_Put(unsigned char *out, unsigned char value);	// NAME 2 builder: placeholder (the definition's note) (inline, cordcon.cpp)
 
 	CordChannel *Get_Channel(int channel);	// NAME 3 agree qwen+sonnet: grows Channels_ as the client does
 	// The messages the active channels hold (queued or awaiting an ack). 0x84FED0

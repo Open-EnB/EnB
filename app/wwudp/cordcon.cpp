@@ -964,10 +964,10 @@ bit8 CordCon::examinePacket(unsigned char *data, int datalen)
 
 
 
-
+inline int __stdcall CordCon::Cord_Put(unsigned char *out, unsigned char value) { *out = value; return 1; }	// NAME 2 builder [out 2, value 2]: placeholder, the byte Cord_Get's mirror (buildHeader 0x8551F0's quality byte: residue 31 -> 2; written directly the client's inline budget is not met)
 // The block's type and fragment-index bytes are read through an inlined byte reader. The client's inline budget evidences an inlined call at exactly those two sites: only with both does CordMessage's scalar deleting dtor (0x84F1D0, push 0) stay out of line after the resend erase in handlePacket (subset diagnosis, attempts.py show 0x851AE0); the ack-count and resend-count reads carry no budget and are direct. The client has no copy and no name: the short and sequence readers (0x854C20 / 0x854C90) are overloads of one unknown name (thunk order), so the byte reader is taken as a third overload of it, inline and so never emitted (a proposal: the other two are out of line, and an out-of-line third would have its own thunk slot).
 inline int __stdcall CordCon::Cord_Get(const unsigned char *in, unsigned char *value) { *value = *in; return 1; }	// NAME 2 builder [in 2, value 2]; was Read_Byte: placeholder, a proposal-grade third overload of the get name (neutral at 0x851AE0, 6 = 6)
-// 0x851AE0 NOT EXACT: register (residue 4 with the Cord_* CordCon's static members (6 as free functions; 6 with the byte Cord_Get defined in the class, cg1 2026-12-05), the byte Cord_Get at the type and fragment-index reads only (11 with every read direct), 14 before the counter was read through CordHeader and swapped in place: the ack-loop preheader; the ReceiveList loops read wlib's LinkedList length() (all five; 6 only with seq a uint32, as ArrayList<uint32>::addTail takes it); attempts.py show 0x851AE0; explain.py's relocation row is flush through its thunk 0x406B54; behaviour the client's, the file's notes)
+// 0x851AE0 NOT EXACT: register (residue 5 with the Cord_* CordCon's static members (4 before the byte Cord_Put was added, 6 as free functions; 6 with the byte Cord_Get defined in the class, cg1 2026-12-05), the byte Cord_Get at the type and fragment-index reads only (11 with every read direct), 14 before the counter was read through CordHeader and swapped in place: the ack-loop preheader; the ReceiveList loops read wlib's LinkedList length() (all five; 6 only with seq a uint32, as ArrayList<uint32>::addTail takes it); attempts.py show 0x851AE0; explain.py's relocation row is flush through its thunk 0x406B54; behaviour the client's, the file's notes)
 bit8 CordCon::handlePacket(unsigned char *data, int datalen)
 {
 	WWPROFILE("CordCon::handlePacket");
@@ -1944,7 +1944,7 @@ bit8 CordCon::getHighestPriorityMessage(int &channel, int &index, const Xtime &t
 // inline). A size or channel takes 1 byte below 0x80, else 2 with the top bit set; a sequence
 // number 2 bytes below 0x8000, else 4 with the top bit set. Each returns the bytes it wrote or
 // read. __stdcall: the client's `ret 8`. CordCon's static members (cordcon.h): bytes as free
-// functions (no `this`), handlePacket 0x851AE0 closer (residue 6 -> 4, cg1 2026-12-05); the thunk
+// functions (no `this`), handlePacket 0x851AE0 closer (residue 6 -> 4, 5 with the byte Cord_Put, cg1 2026-12-05); the thunk
 // order does not tell free from member (.work/run-2026-12-04-evening/cg1/report.md).
 int __stdcall CordCon::Cord_Put(unsigned char *out, unsigned short value)	// NAME 2 builder [out 2, value 2]; was Cord_Put_Small 0x854B90: placeholder; its overloading is thunk-evidenced (the put slots 0x4030F8 / 0x403107 and the get slots 0x41048D / 0x4104D3 pair up, ~1e-6 against coincidence: one overloaded put name and one get name), the name itself not found (220k candidates at chance)
 {
@@ -2090,7 +2090,7 @@ void CordCon::Queue_Empty_Message()
 	QueuedMessageCount++;
 }
 
-// 0x8551F0 NOT EXACT: inline-budget (explain.py: ArrayList::get called where ours inlines it; behaviour the client's, FN 2026-12-04): the datagram header and the ack list (at most 8 acks and 32 resend requests). Masked residue 31 (49 before `bit8 any = FALSE;` after k and n, wlib's boolean: the client holds it in al), register-only (a dead Active_.size() after the ToAck removeHead site gave 25, the client's out-of-line get 0x401654 in its inlined remove(node, 0); removed under D302); left: the ack loop's registers (the client holds the sequence in edi). Lead (fb1 2026-12-04, overlay only, attempts.csv): the quality byte written through an inline byte put (at += Cord_Put(out + at, (unsigned char)Quality_), handlePacket's byte Cord_Get mirrored) gives the client's shape, residue 2 (order: this reloaded before k after the inlined remove); a new helper, so the coordinator's call
+// 0x8551F0 NOT EXACT: order (masked residue 2, registers masked 0: after the inlined remove(k) the client reloads this before k; 31 with the quality byte written directly (`out[at++] = ...`), the client's inline budget then calls ArrayList::get out of line where ours inlines it; 49 before `bit8 any = FALSE;` after k and n, wlib's boolean). The quality byte goes through the byte Cord_Put (fb1's lead, 2026-12-04; a CordCon static member, cg1 2026-12-05). fb1's ten loop forms on the 2 rows: attempts.py show 0x8551F0
 bool CordCon::buildHeader(unsigned char *out, int *len, unsigned short *counter)
 {
 	WWPROFILE("CordCon::buildHeader");
@@ -2180,7 +2180,7 @@ bool CordCon::buildHeader(unsigned char *out, int *len, unsigned short *counter)
 		out[sizeof(CordHeader)] = (unsigned char)entries;
 		at = sizeof(CordHeader) + 1;
 	}
-	out[at++] = (unsigned char)Quality_;
+	at += Cord_Put(out + at, (unsigned char)Quality_);
 	if (entries != 0) {
 		memcpy(out + at, list, pos);
 		at += pos;
