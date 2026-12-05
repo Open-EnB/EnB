@@ -142,18 +142,17 @@
 // 0x84F640: 64 channels; channel 0 is the connection's own (mode 5: the empty message that carries
 // acks when nothing else is queued, the keep-alive, the close). The statistics object (0x4C bytes,
 // constructor 0x85BF30) gets stats_arg, the window limit ACK2 carries. Unknown1C and Unknown98 stay
-// unset, as in the client. The six dead size() reads (D302 devices; no real form found) spend the budget so
-// that Active_'s push_back keeps insert(P, n, x) 0x855E40 out of line, as the client (with five or
-// fewer it is inlined).
+// unset, as in the client. The tail ends in a branch on Unknown_850200 (0x850200: false, no caller, inlined
+// and folded, as in pumpInternal; the unwind map has a sixth, NULL-action state for its object): the body is
+// unknown and the optimiser drops it; the string is a stand-in whose inlining keeps insert 0x855E40 out of line.
 CordCon::CordCon(unsigned int ip, unsigned short port, int session, unsigned short unknown0c, bool is_server,
 	UDP *udp, int stats_arg, __int64 key)
 {
-	Channels_.size();	// device (D302): dead-read x6, holds 0x84F640
-	Channels_.size();
-	Channels_.size();
-	Channels_.size();
-	Channels_.size();
-	Channels_.size();
+
+
+
+
+
 	Add_Channels(0x40);
 	Key_ = key;
 	Unknown14 = 0;
@@ -192,6 +191,7 @@ CordCon::CordCon(unsigned int ip, unsigned short port, int session, unsigned sho
 	}
 	Channels_[0]->Mode = 5;
 	Active_.push_back(Channels_[0]);
+	if (Unknown_850200()) { std::string s; }	// NAME 2: s: a stand-in for the folded body's object
 }
 
 // 0x84F8C0: the channels back to their pool; Active_ and Ready_ emptied with resize(0) (the
