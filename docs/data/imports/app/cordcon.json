@@ -1,7 +1,7 @@
 {
  "ambiguous": [],
  "copy": "reconstructed",
- "description": "CordCon, client 0x84F640-0x8568A0 (M1.4; CordChannelClass and its pool in unknown_84df30.cpp): Encrypt_Data 0x854D00 and buildMsgHeader 0x854FC0 exact, with the channel pool's Allocate_Object_Memory 0x8563E0 (AutoPoolClass<CordChannelClass, 1024>) and vector<CordMessageClass>::size 0x84E8F0; read 0x850FD0, pumpClose 0x850260, CordCon's constructor 0x84F640, pump 0x853560 (keep-alive, idle close, closed channels) and getHighestPriorityMessage 0x854890 exact; functional (NOT EXACT, D42): handlePacket 0x851AE0, examinePacket 0x8514D0 (same size, registers differ), write 0x850C70, openc 0x84FF70, buildHeader 0x8551F0, pumpInternal 0x853A30 (priority order, resend timer, send window, expired unreliable records); ENABLE_WWPROFILE defined (E&B's profiler samples); the asserts (lines 521, 632, 977) not on their lines",
+ "description": "CordCon, client 0x84F640-0x8568A0 (M1.4; CordChannel and its pool in cordchannel.cpp): exact but for six functions: openc 0x84FF70 (45), write 0x850C70 (50, frame), handlePacket 0x851AE0 (6), pumpInternal 0x853A30 (25), Cord_Get's sequence reader 0x854C90 (2, order) and buildHeader 0x8551F0 (31, inline budget), each functional (D42; markers and attempts.csv); exact among the rest: the constructor 0x84F640, pumpClose 0x850260, read 0x850FD0, examinePacket 0x8514D0, pump 0x853560, getHighestPriorityMessage 0x854890, Encrypt_Data 0x854D00, buildMsgHeader 0x854FC0; ENABLE_WWPROFILE defined (E&B's profiler samples); the asserts on the client's lines 521, 632, 977 and the log calls on 355, 390, 1068, 1141, 1749 (D25)",
  "expected": {},
  "in_tree": [
   "0x42B320",

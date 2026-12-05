@@ -25,7 +25,7 @@
 #include <windows.h>
 #include <string>	// the client object ends with <string>'s guard 0x856870 (CRT entry 791)
 // CordChannel and its pool (0x84DF30-0x84F640) are the client's object before this one:
-// unknown_84df30.cpp (its notes give the evidence).
+// cordchannel.cpp (its notes give the evidence).
 
 
 

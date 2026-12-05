@@ -2,8 +2,8 @@
 /*
 **	This file is a reconstruction from the retail client.exe (SHA-256 249f8524...51c4).
 **	CordCon's channel (CordChannel) and its pool: the client's object before cordcon.obj
-**	(client 0x84DF30-0x84F640). The file's name is not in the client (no assert, no string): provisional
-**	(interim, D137). Notes at the end.
+**	(client 0x84DF30-0x84F640). The file's name is not in the client (no assert, no string): cordchannel.cpp by the object order
+**	(alphabetical inside a folder: after bandwidthaccounting, before cordcon), NAME 2. Notes at the end.
 */
 
 #include "cordcon.h"

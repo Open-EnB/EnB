@@ -26579,6 +26579,11 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `PpsIn` | `app/wwudp/bandwidthaccounting.cpp:84` | 0xBF407C |
 | 2 | `Sizes` | `app/wwudp/bandwidthaccounting.cpp:90` | 0xBF4094 datagrams out by size: <= 50, < 100, < 250, < 576, larger |
 | 2 | `SortCountdown` | `app/wwudp/bandwidthaccounting.cpp:98` | 0xBB13EC |
+| 2 | `Reset_Channel` | `app/wwudp/cordchannel.cpp:17` | builder: Reset's body |
+| 2 | `c` | `app/wwudp/cordchannel.cpp:17` | builder: parameter of Reset_Channel |
+| 2 | `p` | `app/wwudp/cordchannel.cpp:76` | builder: the node read and its position |
+| 2 | `p` | `app/wwudp/cordchannel.cpp:76` | builder: parameter of p |
+| 2 | `j` | `app/wwudp/cordchannel.cpp:76` | builder: parameter of p |
 | 2 | `if` | `app/wwudp/cordcon.cpp:194` | s: a stand-in for the folded body's object |
 | 2 | `start` | `app/wwudp/cordcon.cpp:276` | builder: the first channel index searched (odd for the client, even for the server) |
 | 2 | `channels` | `app/wwudp/cordcon.cpp:281` | builder: the channel array |
@@ -26860,11 +26865,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `Protocol_` | `app/wwudp/cordmgr.h:209` | builder: +0x00 the handshake's second byte (0x14 in the captures) |
 | 2 | `NextSession_` | `app/wwudp/cordmgr.h:211` | builder: +0x08 the next session id (+0x1337 each time) |
 | 2 | `Releases_` | `app/wwudp/cordmgr.h:214` | +0x1C connections to free (Release, Pump_Releases) |
-| 2 | `Reset_Channel` | `app/wwudp/unknown_84df30.cpp:17` | builder: Reset's body |
-| 2 | `c` | `app/wwudp/unknown_84df30.cpp:17` | builder: parameter of Reset_Channel |
-| 2 | `p` | `app/wwudp/unknown_84df30.cpp:76` | builder: the node read and its position |
-| 2 | `p` | `app/wwudp/unknown_84df30.cpp:76` | builder: parameter of p |
-| 2 | `j` | `app/wwudp/unknown_84df30.cpp:76` | builder: parameter of p |
 | 2 | `AckGrowth` | `app/wwudp/unknown_85bf30.cpp:84` | builder: 0xBF411C the window growth this round, all connections |
 | 2 | `grow` | `app/wwudp/unknown_85bf30.cpp:93` | builder: congestion-avoidance window increment |
 | 2 | `RoundTripRound` | `app/wwudp/unknown_85bf30.cpp:112` | builder: 0xBB1DB8 |
