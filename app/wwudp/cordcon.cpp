@@ -2088,7 +2088,7 @@ void CordCon::Queue_Empty_Message()
 	QueuedMessageCount++;
 }
 
-// 0x8551F0 NOT EXACT: inline-budget (explain.py: ArrayList::get called where ours inlines it; behaviour the client's, FN 2026-12-04): the datagram header and the ack list (at most 8 acks and 32 resend requests). Masked residue 31 (49 before `bit8 any = FALSE;` after k and n, wlib's boolean: the client holds it in al), register-only (a dead Active_.size() after the ToAck removeHead site gave 25, the client's out-of-line get 0x401654 in its inlined remove(node, 0); removed under D302); left: the ack loop's registers (the client holds the sequence in edi)
+// 0x8551F0 NOT EXACT: inline-budget (explain.py: ArrayList::get called where ours inlines it; behaviour the client's, FN 2026-12-04): the datagram header and the ack list (at most 8 acks and 32 resend requests). Masked residue 31 (49 before `bit8 any = FALSE;` after k and n, wlib's boolean: the client holds it in al), register-only (a dead Active_.size() after the ToAck removeHead site gave 25, the client's out-of-line get 0x401654 in its inlined remove(node, 0); removed under D302); left: the ack loop's registers (the client holds the sequence in edi). Lead (fb1 2026-12-04, overlay only, attempts.csv): the quality byte written through an inline byte put (at += Cord_Put(out + at, (unsigned char)Quality_), handlePacket's byte Cord_Get mirrored) gives the client's shape, residue 2 (order: this reloaded before k after the inlined remove); a new helper, so the coordinator's call
 bool CordCon::buildHeader(unsigned char *out, int *len, unsigned short *counter)
 {
 	WWPROFILE("CordCon::buildHeader");
