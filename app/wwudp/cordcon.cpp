@@ -693,8 +693,8 @@ bool CordCon::read(int *channel, int *len, void *buf, bool peek)
 	(void)(BytesRead_ + 1); (void)(BytesRead_ + 1); return false;	// device (D302): dead-read x2, holds 0x850FD0
 }
 
-int __stdcall Cord_Get_Small(const unsigned char *in, unsigned short *value);
-int __stdcall Cord_Get_Seq(const unsigned char *in, unsigned int *value);
+int __stdcall Cord_Get(const unsigned char *in, unsigned short *value);	// NAME 2 builder [in 2, value 2]; was Cord_Get_Small 0x854C20: placeholder, the overloading thunk-evidenced (see the definition)
+int __stdcall Cord_Get(const unsigned char *in, unsigned int *value);	// NAME 2 builder [in 2, value 2]; was Cord_Get_Seq 0x854C90: placeholder, the overloading thunk-evidenced (see the definition)
 
 // 0x8514D0: the checks a decrypted datagram must pass before handlePacket reads it, the fields read through the Cord_Get helpers (inlined, as the client's `mov eax, n` / `add edi, eax`).
 // 0x8514D0 NOT EXACT: register (residue 6, was 13: each header field read, then swapped in place, Kettler's wnet idiom, put the ntohs / ntohl arguments in eax): left, the channel in ebp and the flags in cl over the channel-adding loop where we reload them; attempts.py show 0x8514D0.
@@ -745,9 +745,9 @@ bool CordCon::examinePacket(unsigned char *data, int datalen)
 		}
 		unsigned char kind = data[pos++];
 		unsigned short channel;
-		pos += Cord_Get_Small(data + pos, &channel);
+		pos += Cord_Get(data + pos, &channel);
 		unsigned int seq;
-		pos += Cord_Get_Seq(data + pos, &seq);
+		pos += Cord_Get(data + pos, &seq);
 		if (kind > CORD_ACK_THROUGH) {
 			return false;
 		}
@@ -762,11 +762,11 @@ bool CordCon::examinePacket(unsigned char *data, int datalen)
 	unsigned char frag;
 	while (pos < datalen) {
 		unsigned short size;
-		pos += Cord_Get_Small(data + pos, &size);
+		pos += Cord_Get(data + pos, &size);
 		unsigned short channel;
-		pos += Cord_Get_Small(data + pos, &channel);
+		pos += Cord_Get(data + pos, &channel);
 		unsigned int seq;
-		pos += Cord_Get_Seq(data + pos, &seq);
+		pos += Cord_Get(data + pos, &seq);
 		unsigned char flags = data[pos++];
 		unsigned char type = flags & 0x0F;
 		flags >>= 4;
@@ -965,9 +965,9 @@ bool CordCon::examinePacket(unsigned char *data, int datalen)
 
 
 
-// The block's type and fragment-index bytes are read through an inlined byte reader. The client's inline budget evidences an inlined call at exactly those two sites: only with both does CordMessage's scalar deleting dtor (0x84F1D0, push 0) stay out of line after the resend erase in handlePacket (subset diagnosis, attempts.py show 0x851AE0); the ack-count and resend-count reads carry no budget and are direct. The client has no copy and no name: Cord_Get_Small / Cord_Get_Seq are overloads of one unknown name (thunk order), so a byte overload of that reader family is plausible; the name here is ours.
-static inline int Read_Byte(const unsigned char *in, unsigned char *value) { *value = *in; return 1; }	// NAME 2 builder [in 2, value 2]: what it does, as Cord_Get_Small; was Cord_Get_Byte
-// 0x851AE0 NOT EXACT: register (residue 6 with Read_Byte at the type and fragment-index reads only (11 with every read direct), 14 before the counter was read through CordHeader and swapped in place: the ack-loop preheader; the last three ReceiveList loops read Length(), as wlib's length(); attempts.py show 0x851AE0; explain.py's relocation row is flush through its thunk 0x406B54; behaviour the client's, the file's notes)
+// The block's type and fragment-index bytes are read through an inlined byte reader. The client's inline budget evidences an inlined call at exactly those two sites: only with both does CordMessage's scalar deleting dtor (0x84F1D0, push 0) stay out of line after the resend erase in handlePacket (subset diagnosis, attempts.py show 0x851AE0); the ack-count and resend-count reads carry no budget and are direct. The client has no copy and no name: the short and sequence readers (0x854C20 / 0x854C90) are overloads of one unknown name (thunk order), so the byte reader is taken as a third overload of it, inline and so never emitted (a proposal: the other two are out of line, and an out-of-line third would have its own thunk slot).
+inline int __stdcall Cord_Get(const unsigned char *in, unsigned char *value) { *value = *in; return 1; }	// NAME 2 builder [in 2, value 2]; was Read_Byte: placeholder, a proposal-grade third overload of the get name (neutral at 0x851AE0, 6 = 6)
+// 0x851AE0 NOT EXACT: register (residue 6 with the byte Cord_Get at the type and fragment-index reads only (11 with every read direct), 14 before the counter was read through CordHeader and swapped in place: the ack-loop preheader; the last three ReceiveList loops read Length(), as wlib's length(); attempts.py show 0x851AE0; explain.py's relocation row is flush through its thunk 0x406B54; behaviour the client's, the file's notes)
 bool CordCon::handlePacket(unsigned char *data, int datalen)
 {
 	WWPROFILE("CordCon::handlePacket");
@@ -1009,8 +1009,8 @@ bool CordCon::handlePacket(unsigned char *data, int datalen)
 		unsigned short channel;
 		unsigned int seq;
 		pos++;
-		pos += Cord_Get_Small(data + pos, &channel);
-		pos += Cord_Get_Seq(data + pos, &seq);
+		pos += Cord_Get(data + pos, &channel);
+		pos += Cord_Get(data + pos, &seq);
 		if (State == CLOSE_SENT) {
 			if ((kind == CORD_ACK && CloseSeq_ == seq) || (kind == CORD_ACK_THROUGH && CloseSeq_ <= seq)) {
 				State = CLOSED;
@@ -1168,13 +1168,13 @@ bool CordCon::handlePacket(unsigned char *data, int datalen)
 		}
 		unsigned short len, channel;
 		unsigned int seq;
-		pos += Cord_Get_Small(data + pos, &len);
+		pos += Cord_Get(data + pos, &len);
 		int size = len;	// NAME 2 builder: the block length as read, before the fragment cut
-		pos += Cord_Get_Small(data + pos, &channel);
-		pos += Cord_Get_Seq(data + pos, &seq);
+		pos += Cord_Get(data + pos, &channel);
+		pos += Cord_Get(data + pos, &seq);
 		unsigned int first = seq;	// NAME 2 builder: the first fragment's seq
 		unsigned char type;
-		pos += Read_Byte(data + pos, &type);
+		pos += Cord_Get(data + pos, &type);
 		if (channel >= Channels_.size()) {
 			Add_Channels((int)((channel - Channels_.size()) + 3) & ~1);
 		}
@@ -1186,7 +1186,7 @@ bool CordCon::handlePacket(unsigned char *data, int datalen)
 		int frag;	// NAME 2 builder: the fragment index
 		unsigned char fragindex;	// NAME 2 builder; was fb: the fragment index byte as read
 		if (isfrag) {
-			pos += Read_Byte(data + pos, &fragindex);
+			pos += Cord_Get(data + pos, &fragindex);
 			frag = fragindex;
 			first = seq - frag;
 			if (size <= (frag + 1) * CORD_FRAGMENT_SIZE) {
@@ -1944,7 +1944,7 @@ bool CordCon::getHighestPriorityMessage(int *channel, int *index, Xtime &thresho
 // inline). A size or channel takes 1 byte below 0x80, else 2 with the top bit set; a sequence
 // number 2 bytes below 0x8000, else 4 with the top bit set. Each returns the bytes it wrote or
 // read. __stdcall: the client's `ret 8`.
-int __stdcall Cord_Put_Small(unsigned char *out, unsigned short value)	// NAME 2: what it does (the client has no name)
+int __stdcall Cord_Put(unsigned char *out, unsigned short value)	// NAME 2 builder [out 2, value 2]; was Cord_Put_Small 0x854B90: placeholder; its overloading is thunk-evidenced (the put slots 0x4030F8 / 0x403107 and the get slots 0x41048D / 0x4104D3 pair up, ~1e-6 against coincidence: one overloaded put name and one get name), the name itself not found (220k candidates at chance)
 {
 	if (value < 0x80) {
 		*out = (unsigned char)value;
@@ -1954,7 +1954,7 @@ int __stdcall Cord_Put_Small(unsigned char *out, unsigned short value)	// NAME 2
 	return 2;
 }
 
-int __stdcall Cord_Put_Seq(unsigned char *out, unsigned int value)	// NAME 2: what it does (the client has no name)
+int __stdcall Cord_Put(unsigned char *out, unsigned int value)	// NAME 2 builder [out 2, value 2]; was Cord_Put_Seq 0x854BD0: placeholder; its overloading is thunk-evidenced (the put slots 0x4030F8 / 0x403107 and the get slots 0x41048D / 0x4104D3 pair up, ~1e-6 against coincidence: one overloaded put name and one get name), the name itself not found (220k candidates at chance)
 {
 	if (value < 0x8000) {
 		*(unsigned short *)out = htons((unsigned short)value);
@@ -1964,7 +1964,7 @@ int __stdcall Cord_Put_Seq(unsigned char *out, unsigned int value)	// NAME 2: wh
 	return 4;
 }
 
-int __stdcall Cord_Get_Small(const unsigned char *in, unsigned short *value)	// NAME 2: what it does (the client has no name)
+int __stdcall Cord_Get(const unsigned char *in, unsigned short *value)	// NAME 2 builder [in 2, value 2]; was Cord_Get_Small 0x854C20: placeholder; its overloading is thunk-evidenced (the put slots 0x4030F8 / 0x403107 and the get slots 0x41048D / 0x4104D3 pair up, ~1e-6 against coincidence: one overloaded put name and one get name), the name itself not found (220k candidates at chance)
 {
 	if (*in < 0x80) {
 		*value = *in;
@@ -1977,7 +1977,7 @@ int __stdcall Cord_Get_Small(const unsigned char *in, unsigned short *value)	// 
 
 // NOT EXACT (0x854C90, 0.84, explain.py: order-only): the client loads `value` between the call and the 0xFFFF mask
 // of the short branch, ours after the mask (12 forms tried: attempts.py show 0x854C90).
-int __stdcall Cord_Get_Seq(const unsigned char *in, unsigned int *value)	// NAME 2: what it does (the client has no name)
+int __stdcall Cord_Get(const unsigned char *in, unsigned int *value)	// NAME 2 builder [in 2, value 2]; was Cord_Get_Seq 0x854C90: placeholder; its overloading is thunk-evidenced (the put slots 0x4030F8 / 0x403107 and the get slots 0x41048D / 0x4104D3 pair up, ~1e-6 against coincidence: one overloaded put name and one get name), the name itself not found (220k candidates at chance)
 {
 	if (*in < 0x80) {
 		unsigned short v = *(const unsigned short *)in; v = ntohs(v); *value = v;
@@ -2129,8 +2129,8 @@ bool CordCon::buildHeader(unsigned char *out, int *len, unsigned short *counter)
 			}
 			if (any) {
 				list[pos++] = CORD_ACK_THROUGH;
-				pos += Cord_Put_Small(list + pos, (unsigned short)c->Index);
-				pos += Cord_Put_Seq(list + pos, c->Expected - 2);
+				pos += Cord_Put(list + pos, (unsigned short)c->Index);
+				pos += Cord_Put(list + pos, c->Expected - 2);
 				acks++;
 				entries++;
 			}
@@ -2149,8 +2149,8 @@ bool CordCon::buildHeader(unsigned char *out, int *len, unsigned short *counter)
 		if (acks < 8 && Active_[i]->ToAck.removeHead(seq)) {
 			PendingAcks--;
 			list[pos++] = CORD_ACK;
-			pos += Cord_Put_Small(list + pos, (unsigned short)Active_[i]->Index);
-			pos += Cord_Put_Seq(list + pos, seq);
+			pos += Cord_Put(list + pos, (unsigned short)Active_[i]->Index);
+			pos += Cord_Put(list + pos, seq);
 			acks++;
 			entries++;
 		}
@@ -2158,8 +2158,8 @@ bool CordCon::buildHeader(unsigned char *out, int *len, unsigned short *counter)
 		if (resends < 0x20 && Active_[i]->ResendRequests.removeHead(missing)) {
 			ResendsPending_--;
 			list[pos++] = CORD_RESEND;
-			pos += Cord_Put_Small(list + pos, (unsigned short)Active_[i]->Index);
-			pos += Cord_Put_Seq(list + pos, missing);
+			pos += Cord_Put(list + pos, (unsigned short)Active_[i]->Index);
+			pos += Cord_Put(list + pos, missing);
 			resends++;
 			entries++;
 		}
