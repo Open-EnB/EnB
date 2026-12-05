@@ -635,7 +635,7 @@ bool CordCon::read(int *channel, int *len, void *buf, bool peek)
 		CordChannel *c = Ready_[r];
 		int i = 0;
 		bool removed = false;
-		int n = (int)c->ReceiveList.length();
+		int n = (int)c->ReceiveList.length();	// NAME 2 builder: the receive list's count
 		for (int k = 0; k < n; k++) {
 			c->ReceiveList.getPointer(&m, i);
 			if (c->Mode == CordChannel::MODE_RELIABLE_ORDERED) {
@@ -650,7 +650,7 @@ bool CordCon::read(int *channel, int *len, void *buf, bool peek)
 					continue;
 				}
 			}
-			bool incomplete = (m->Flags & CordMessage::FRAGMENTED) && m->Fragments != 0 && m->Length != 0
+			bool incomplete = (m->Flags & CordMessage::FRAGMENTED) && m->Fragments != 0 && m->Length != 0	// NAME 2 builder: a fragmented message still missing a fragment
 				&& memchr(m->Fragments, 0, (m->TotalLength + CORD_FRAGMENT_SIZE - 1) / CORD_FRAGMENT_SIZE) != 0;
 			if (incomplete) {
 				i++;
@@ -746,7 +746,7 @@ bit8 CordCon::examinePacket(unsigned char *data, int datalen)
 		unsigned char kind = data[pos++];
 		unsigned short channel;
 		pos += Cord_Get(data + pos, &channel);
-		uint32 seq;
+		uint32 seq;	// NAME 2 builder: the entry's sequence number
 		pos += Cord_Get(data + pos, &seq);
 		if (kind > ACK_THROUGH) {
 			return false;
@@ -765,7 +765,7 @@ bit8 CordCon::examinePacket(unsigned char *data, int datalen)
 		pos += Cord_Get(data + pos, &size);
 		unsigned short channel;
 		pos += Cord_Get(data + pos, &channel);
-		uint32 seq;
+		uint32 seq;	// NAME 2 builder: the block's sequence number
 		pos += Cord_Get(data + pos, &seq);
 		unsigned char flags = data[pos++];
 		unsigned char type = flags & 0x0F;
@@ -1007,7 +1007,7 @@ bit8 CordCon::handlePacket(unsigned char *data, int datalen)
 	for (int a = 0; a < acks; a++) {
 		unsigned char kind = data[pos];
 		unsigned short channel;
-		uint32 seq;
+		uint32 seq;	// NAME 2 builder: the entry's sequence number
 		pos++;
 		pos += Cord_Get(data + pos, &channel);
 		pos += Cord_Get(data + pos, &seq);
@@ -1167,7 +1167,7 @@ bit8 CordCon::handlePacket(unsigned char *data, int datalen)
 			return true;
 		}
 		unsigned short len, channel;
-		uint32 seq;
+		uint32 seq;	// NAME 2 builder: the block's sequence number
 		pos += Cord_Get(data + pos, &len);
 		int size = len;	// NAME 2 builder: the block length as read, before the fragment cut
 		pos += Cord_Get(data + pos, &channel);
@@ -1182,7 +1182,7 @@ bit8 CordCon::handlePacket(unsigned char *data, int datalen)
 		c->LastReceivedSeq = seq;
 		int mode = type & 0x0F;
 		type >>= 4;
-		bool isfrag = (type & CordMessage::FRAGMENTED) != 0;
+		bool isfrag = (type & CordMessage::FRAGMENTED) != 0;	// NAME 2 builder: the block is one fragment of a message
 		int frag;	// NAME 2 builder: the fragment index
 		unsigned char fragindex;	// NAME 2 builder; was fb: the fragment index byte as read
 		if (isfrag) {
@@ -1218,7 +1218,7 @@ bit8 CordCon::handlePacket(unsigned char *data, int datalen)
 		int i;
 		// A gap before seq: ask for the missing ones back to the first already held.
 		if (c->Mode == CordChannel::MODE_RELIABLE_ORDERED && seq > 0) {
-			for (uint32 s = seq - 1; (int)s > (int)(c->Expected - 1); s--) {
+			for (uint32 s = seq - 1; (int)s > (int)(c->Expected - 1); s--) {	// NAME 2 builder [s 2]: a missing sequence number
 				bool held = false;
 				for (i = 0; i < c->ReceiveList.length(); i++) {
 					c->ReceiveList.getPointer(&msg, i);
@@ -1411,7 +1411,7 @@ bit8 CordCon::pump(const Xtime &now)
 			continue;
 		}
 		c->Mode = CordChannel::MODE_UNUSED;
-		uint32 seq;
+		uint32 seq;	// NAME 2 builder: an acked sequence number
 		while (c->ToAck.removeHead(seq)) {
 			PendingAcks--;
 		}
@@ -2026,7 +2026,7 @@ void CordCon::Decrypt_Data(unsigned char *data, int len, unsigned short counter)
 void CordCon::Set_Header_CRC(unsigned char *data, int len)
 {
 	WWPROFILE("CordCon::Set_Header_CRC");
-	CordHeader *hdr = (CordHeader *)data;
+	CordHeader *hdr = (CordHeader *)data;	// NAME 2 builder: the datagram's header
 	hdr->CRC = htonl(Cord_CRC(data, len, 0xFFFFFFFF));
 }
 
@@ -2100,7 +2100,7 @@ bool CordCon::buildHeader(unsigned char *out, int *len, unsigned short *counter)
 	int resends = 0;
 	int entries = 0;
 	int last = 0;
-	uint32 seq = 0;
+	uint32 seq = 0;	// NAME 2 builder: the sequence number being acked
 	uint16 session = (uint16)Session_;
 	session = htons(session);
 	hdr->Session = session;
@@ -2117,7 +2117,7 @@ bool CordCon::buildHeader(unsigned char *out, int *len, unsigned short *counter)
 		if (c->Mode == CordChannel::MODE_RELIABLE_ORDERED && c->ToAck.length() != 0 && c->Expected >= 2) {
 			int k = 0;
 			int n = c->ToAck.length();
-			bit8 any = FALSE;
+			bit8 any = FALSE;	// NAME 2 builder: an ack was taken off the list
 			for (int j = 0; j < n; j++) {
 				c->ToAck.get(seq, k);
 				if (seq <= c->Expected - 2) {
@@ -2155,7 +2155,7 @@ bool CordCon::buildHeader(unsigned char *out, int *len, unsigned short *counter)
 			acks++;
 			entries++;
 		}
-		uint32 missing;
+		uint32 missing;	// NAME 2 builder: a resend request's sequence number
 		if (resends < 0x20 && Active_[i]->ResendRequests.removeHead(missing)) {
 			ResendsPending_--;
 			list[pos++] = RESEND;
@@ -2173,7 +2173,7 @@ bool CordCon::buildHeader(unsigned char *out, int *len, unsigned short *counter)
 		flags |= CordHeader::FLAG_ACKS;
 	}
 	hdr->Flags = flags;
-	int at = sizeof(CordHeader);
+	int at = sizeof(CordHeader);	// NAME 2 builder: the write position after the header
 	if (entries != 0) {
 		out[sizeof(CordHeader)] = (unsigned char)entries;
 		at = sizeof(CordHeader) + 1;

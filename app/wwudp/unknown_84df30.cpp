@@ -14,7 +14,7 @@ DEFINE_AUTO_POOL(CordChannel, 1024)
 
 // Reset's body, inlined into the constructor and the destructor as the client does (Reset itself is kept
 // out of line below, where the CordCon constructor and openc call it).
-static inline void Reset_Channel(CordChannel *c)	// NAME 2: Reset's body
+static inline void Reset_Channel(CordChannel *c)	// device (D302): inline-helper, holds 0x84DFC0 and 0x84E570 (written out or as Reset() both lose, attempts.py show 0x84DFC0)  // NAME 2 builder [c 2]: Reset's body
 {
 	c->Mode = CordChannel::MODE_UNUSED;
 	c->IsClosed = true;
@@ -73,7 +73,7 @@ void CordChannel::Copy(const CordChannel &other)
 	ToAck = from.ToAck;
 	ResendRequests = from.ResendRequests;
 	IsClosed = from.IsClosed;
-	CordMessage *p; int j; ReceiveList.clear();
+	CordMessage *p; int j; ReceiveList.clear();	// NAME 2 builder [p 2, j 2]: the node read and its position
 	for (j = 0; j < from.ReceiveList.length(); j++) { from.ReceiveList.getPointer(&p, j); ReceiveList.addTail(*p); }
 	unsigned int i;
 	Queue.clear();
