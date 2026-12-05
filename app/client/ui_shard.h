@@ -11,7 +11,7 @@
 class GadgetClass;
 class LayerClass;
 class LoginTaskClass;
-class UnknownTextGadgetClass;
+class FontSysEditGadget;
 class CharacterViewClass;
 
 // The galaxy select window (ui_shard.cpp's __FILE__ 0xB89390, the FAIL_IF 'ShardSelection < 0 || ShardSelection >=
@@ -44,7 +44,7 @@ public:
 	int FirstRow;									// +0x8C (the first row shown)	// NAME 3 agree qwen+sonnet; was Unknown8C
 	int ShardSelection;								// +0x90 (-1: none)  // NAME 2 builder: the FAIL_IF's
 	int ExitMode;									// +0x94 (how it leaves: 9 next, 10 back)	// NAME 3 agree qwen+sonnet; was Unknown94
-	UnknownTextGadgetClass *NameGadget;					// +0x98 ('Name_fe02a')  // NAME 3 agree qwen+sonnet: as ui_login.cpp's
+	FontSysEditGadget *NameGadget;					// +0x98 ('Name_fe02a')  // NAME 3 agree qwen+sonnet: as ui_login.cpp's
 	bool NameSet;									// +0x9C (a name is set)	// NAME 3 agree qwen+sonnet; was Unknown9C
 	bool SkipTutorial;									// +0x9D (skip the beginner tutorial: the creation's last argument)	// NAME 3 agree qwen+sonnet; was Unknown9D
 	bool Unknown9E;									// +0x9E (tutorial.dat read)

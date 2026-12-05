@@ -120,7 +120,7 @@ void LogEntryInterface::One_Time()
 		GadgetClass::Set_Tooltip(Editor, "UI_LOG", "DETAILS");
 		Editor->Client = Client->As_Space_Client();
 		RefCountPtr<RenderObjClass> entry = Create_Get(InterfaceMesh->Get_Sub_Object_By_Name("Entry_Field00"));
-		PageEntry = new UnknownTextGadgetClass(this, 3, "PAGE_EDIT_log00a", entry.Peek(), Unknown_B08CA8 | Unknown_B08C98, 0);
+		PageEntry = new FontSysEditGadget(this, 3, "PAGE_EDIT_log00a", entry.Peek(), Unknown_B08CA8 | Unknown_B08C98, 0);
 		PageEntry->Set_Text("", 0);
 		PageEntry->Set_Unknown58(0.95f);
 
@@ -204,12 +204,12 @@ bool LogEntryInterface::Process_Input(int key)
 			return(true);
 		case 5:
 			PageEntry->Set_Text("", 0);
-			PageEntry->Unknown_74(true);
+			PageEntry->Activate(true);
 			Unknown0C9 = true;
 			return(true);
 		case 7:
 			if (PageEntry->Active) {
-				PageEntry->Unknown_74(false);
+				PageEntry->Activate(false);
 			}
 			return(true);
 		case 9:
@@ -223,7 +223,7 @@ bool LogEntryInterface::Process_Input(int key)
 void LogEntryInterface::Next_Page()
 {
 	if (PageEntry->Active) {
-		PageEntry->Unknown_74(false);
+		PageEntry->Activate(false);
 		return;
 	}
 	if (Page < 999) {
@@ -238,7 +238,7 @@ void LogEntryInterface::Next_Page()
 void LogEntryInterface::Previous_Page()
 {
 	if (PageEntry->Active) {
-		PageEntry->Unknown_74(false);
+		PageEntry->Activate(false);
 		return;
 	}
 	if (Page > 1) {
@@ -254,7 +254,7 @@ void LogEntryInterface::Previous_Page()
 void LogEntryInterface::Insert_Date_Stamp() {
 	bool active = PageEntry->Active;
 	if (active) {
-		PageEntry->Unknown_74(false);
+		PageEntry->Activate(false);
 		return;
 	}
 	time_t now = time(NULL);

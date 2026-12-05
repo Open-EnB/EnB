@@ -704,14 +704,14 @@ bool ShipCustomizeInterface::Process_Input(int key)
 			SoundLibrary::Play_2D_Sound("Login_Mouse_Click", 2);
 			Unknown218 = 5;
 			Unknown215 = true;
-			if (NameGadget) { NameGadget->Unknown_74(false); }
+			if (NameGadget) { NameGadget->Activate(false); }
 			CharacterView->Stop_Speech();
 			return(true);
 		case 6:
 			SoundLibrary::Play_2D_Sound("Login_Mouse_Click", 2);
 			Unknown218 = 0;
 			Unknown215 = true;
-			if (NameGadget) { NameGadget->Unknown_74(false); }
+			if (NameGadget) { NameGadget->Activate(false); }
 			CharacterView->Stop_Speech();
 			return(true);
 		case 0x1C:
@@ -840,7 +840,7 @@ bool ShipCustomizeInterface::Process_Input(int key)
 			if (style != NULL && style->SoundEnabled) { style->Set_Hidden(1); }
 			char *text = NameGadget->Get_Text();
 			if (text != NULL && strlen(text) != 0) { NameGadget->Set_Text(text, 0); } else { NameGadget->Set_Text(NULL, 0); }
-			NameGadget->Unknown_74(true);
+			NameGadget->Activate(true);
 			delete text; return(false);
 		}
 		case 0x31:
@@ -1838,7 +1838,7 @@ void ShipCustomizeInterface::Set_Page(int page)
 			Unknown_624B50(0x31, "PAN", NULL, 0, 0);
 			Unknown_624B50(0x32, "TURN", NULL, 0, 0);
 			Unknown_6257A0(3); Gadgets.size(); Gadgets.size(); Gadgets.size();	// device (D302): dead-read, holds 0x625A60; dead reads (D272): with case 2's four and the one at the end, the client's mix (case 0's 0x6259C0 out of line, case 3's _Grow inline)
-			NameGadget = new UnknownTextGadgetClass(this, 0x19, "NAME_fa_ship04", CharacterView->Peek_Model(), TEXT_GADGET_FLAGS | Unknown_B08CB8, 0);
+			NameGadget = new FontSysEditGadget(this, 0x19, "NAME_fa_ship04", CharacterView->Peek_Model(), TEXT_GADGET_FLAGS | Unknown_B08CB8, 0);
 			NameGadget->Unknown78 = 10.0f;
 			NameGadget->Unknown_28(Layer);
 			if (strlen(Desc.Ship_Name) != 0) {

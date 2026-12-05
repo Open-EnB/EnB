@@ -338,11 +338,11 @@ LoginInterface::LoginInterface(UIViewClass *view, LayerClass *layer) :
 		Buttons[n] = new ButtonGadgetClass(robj.Peek(), *layer, 0x55, 3);
 		Unknown64.Unknown_6870E0(Buttons[n], n + 1, View, 1, 1);
 	}
-	NameGadget = new UnknownTextGadgetClass(this, 0x14, "Name_fe01a", model.Peek(), TEXT_GADGET_FLAGS, 0);
+	NameGadget = new FontSysEditGadget(this, 0x14, "Name_fe01a", model.Peek(), TEXT_GADGET_FLAGS, 0);
 	NameGadget->Set_Text(Get_Task()->Username, 0);
 	NameGadget->Unknown_28(Layer);
 	Unknown64.Unknown_6870E0(NameGadget, 7, View, 1, 1);
-	PasswordGadget = new UnknownTextGadgetClass(this, 0x14, "Password_fe01a", model.Peek(), TEXT_GADGET_FLAGS, 0);
+	PasswordGadget = new FontSysEditGadget(this, 0x14, "Password_fe01a", model.Peek(), TEXT_GADGET_FLAGS, 0);
 	PasswordGadget->Unknown5C = true;
 	PasswordGadget->Set_Text("", 0);
 	PasswordGadget->Unknown_28(Layer);
@@ -445,15 +445,15 @@ bool LoginInterface::Process_Input(int key)
 		switch (key) {
 			case 1:
 				Focus = 0;
-				PasswordGadget->Unknown_74(false);
-				NameGadget->Unknown_74(true);
+				PasswordGadget->Activate(false);
+				NameGadget->Activate(true);
 				NameGadget->Set_Text(NULL, 0);
 				Unknown0AC = false;
 				break;
 			case 2:
 				Focus = 1;
-				NameGadget->Unknown_74(false);
-				PasswordGadget->Unknown_74(true);
+				NameGadget->Activate(false);
+				PasswordGadget->Activate(true);
 				PasswordGadget->Set_Text(NULL, 0);
 				Unknown0AC = true;
 				break;
@@ -465,8 +465,8 @@ bool LoginInterface::Process_Input(int key)
 				CharacterView->Unknown_67B270();
 				break;
 			case 4:
-				NameGadget->Unknown_74(false);
-				PasswordGadget->Unknown_74(false);
+				NameGadget->Activate(false);
+				PasswordGadget->Activate(false);
 				Disable_Buttons();
 				Unknown_5AE590();
 				break;
@@ -557,7 +557,7 @@ void LoginInterface::Unknown_5ADA50()
 				TutorialManagerClass::TheTutorialManager->Set_Completed("ReturningUser1");
 			}
 			Focus = 1;
-			PasswordGadget->Unknown_74(true);
+			PasswordGadget->Activate(true);
 			PasswordGadget->Set_Text(NULL, 0);
 			Unknown0AC = true;
 		}
@@ -723,12 +723,12 @@ void LoginInterface::Unknown_5AE390()
 		Focus = -1;
 	}
 	if (Focus == 0) {
-		PasswordGadget->Unknown_74(false);
-		NameGadget->Unknown_74(true);
+		PasswordGadget->Activate(false);
+		NameGadget->Activate(true);
 		NameGadget->Set_Text(NULL, 0);
 	} else if (Focus == 1) {
-		NameGadget->Unknown_74(false);
-		PasswordGadget->Unknown_74(true);
+		NameGadget->Activate(false);
+		PasswordGadget->Activate(true);
 		PasswordGadget->Set_Text(NULL, 0);
 		Unknown0AC = true;
 	}
@@ -741,8 +741,8 @@ void LoginInterface::Unknown_5AE450()
 	Unknown0D9 = true;
 	Unknown0C9 = true;
 	Unknown0AC = false;
-	NameGadget->Unknown_74(false);
-	PasswordGadget->Unknown_74(false);
+	NameGadget->Activate(false);
+	PasswordGadget->Activate(false);
 	Disable_Buttons();
 	char *name = NameGadget->Get_Text();
 	char *password = PasswordGadget->Get_Text();

@@ -5,7 +5,7 @@
 #ifndef UI_STRINGENTRY_H
 #define UI_STRINGENTRY_H
 
-class UnknownTextGadgetClass;
+class FontSysEditGadget;
 class GadgetClass;
 class StringEntryInterface : public MeshInterfaceClass  // NAME 5 thunk confirmed; was UIStringEntryClass: 7 of 8 slots land, chance 2.6e-16 (FS 2026-12-04)
 {
@@ -22,7 +22,7 @@ public:
 	void Unknown_64A270(const char *text);				// 0x64A270 (the set-up: 'Enter Amount of Credits': the 'TITLE01' style's text)  // NAME 3 agree qwen+sonnet [text]: neutral
 	void Unknown_64A2B0(const char *text);				// 0x64A2B0 (slot +0x68, key 4: the amount offered so far, or "")  // NAME 3 agree qwen+sonnet [text]: neutral
 
-	UnknownTextGadgetClass *Entry;						// +0xAC the entry ('VALUE_BUTTON01' on the 'TEXT_BOX' model)	// NAME 3 agree qwen+sonnet; was Unknown0AC
+	FontSysEditGadget *Entry;						// +0xAC the entry ('VALUE_BUTTON01' on the 'TEXT_BOX' model)	// NAME 3 agree qwen+sonnet; was Unknown0AC
 	GadgetClass *Buttons[4];							// +0xB0 the buttons ('CANCEL', 'EXIT', 'CONFIRM', 'VALUE_BUTTON')	// NAME 3 agree qwen+sonnet; was Unknown0B0
 	int Result;										// +0xC0 (0 open, 1 cancelled, 2 accepted)	// NAME 3 agree qwen+sonnet; was Unknown0C0
 	int Unknown0C4;										// +0xC4 (the constructor's a: the entry's flags, 0, 1 or else)

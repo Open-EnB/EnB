@@ -117,7 +117,7 @@ ShardInterface::ShardInterface(UIViewClass *view, LayerClass &layer) :	// NAME 5
 		Unknown64.Unknown_6870E0(Arrows[i], i + 13, View, 1, 1);
 		sub->Release_Ref();
 	}
-	NameGadget = new UnknownTextGadgetClass(this, 0x14, "Name_fe02a", model, TextGadgetFlags | Unknown_B08CAC, 0);
+	NameGadget = new FontSysEditGadget(this, 0x14, "Name_fe02a", model, TextGadgetFlags | Unknown_B08CAC, 0);
 	NameGadget->Set_Text(Default_Name_Text, 0);
 	NameGadget->Unknown_28(&layer);
 	Unknown64.Unknown_6870E0(NameGadget, 15, View, 1, 1);
@@ -203,7 +203,7 @@ bool ShardInterface::Process_Input(int key)
 	SoundLibrary::Play_2D_Sound("ButtonClick02.wav", 2);
 	switch (key) {
 		case 8:
-			NameGadget->Unknown_74(true);
+			NameGadget->Activate(true);
 			NameGadget->Set_Text(NULL, 0);
 			NameSet = false;
 			Unknown_617660(false);
@@ -230,7 +230,7 @@ bool ShardInterface::Process_Input(int key)
 		case 9:
 			if (NameSet && ShardSelection >= 0 && ShardSelection < (int)SortedGalaxies.size() && !UnknownE8) {
 				ExitMode = 9;
-				NameGadget->Unknown_74(false);
+				NameGadget->Activate(false);
 				Disable_Buttons();
 				char name[0x14];
 				NameGadget->Unknown_6AA340(name, sizeof(name), NULL, NULL, NULL, false);
@@ -245,7 +245,7 @@ bool ShardInterface::Process_Input(int key)
 			if (CharacterView->Unknown_67AD30(0, "FE02A.FE02A-1")) {
 				CharacterView->Unknown_67AE60(0);
 			}
-			NameGadget->Unknown_74(false);
+			NameGadget->Activate(false);
 			NarratorOutroRunning = true;
 			CharacterView->NarratorRObj->Unknown_784E00();
 			CharacterView->Unknown_67A8D0(1);

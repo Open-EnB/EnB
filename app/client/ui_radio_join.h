@@ -8,7 +8,7 @@
 #include "ui_chat_panel_base.h"
 #include "fontmanager.h"
 
-class UnknownTextGadgetClass;
+class FontSysEditGadget;
 
 // The private channel's join window (0xBC bytes, tables 0xAF6C5C / 0xAF6C50 / 0xAF6C44)
 class RadioSelectInterface : public ChatPanelUIBase  // NAME 5 thunk confirmed; was UIRadioJoinClass: 8 of 10 slots land, chance 3.3e-19 over 28,300 (NS 2026-12-04)
@@ -26,7 +26,7 @@ public:
 	void Unknown_5EB2F0();								// 0x5EB2F0 (chat request 7 for the channel left, 6 for the one typed)
 
 	int State;											// +0xA0 (0 join, 1 no such channel)  // NAME 3 agree qwen+sonnet: neutral (D10)
-	UnknownTextGadgetClass *Entry;								// +0xA4 'TEXTFIELD_Cht03' (id 6)  // NAME 3 agree qwen+sonnet: neutral (D10)
+	FontSysEditGadget *Entry;								// +0xA4 'TEXTFIELD_Cht03' (id 6)  // NAME 3 agree qwen+sonnet: neutral (D10)
 	bool EntryFocused;										// +0xA8 (set with the text box's focus)	// NAME 3 agree qwen+sonnet; was UnknownA8
 	GadgetClass *Buttons[4];							// +0xAC 'EXIT', 'TEXT_FIELD', 'BUTTON01', 'BUTTON03'  // NAME 3 agree qwen+sonnet: what they are
 };

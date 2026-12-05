@@ -496,7 +496,7 @@ void ChatWindowInterface::Unknown_571470(bool force)
 			bool insert; FontSys *line = UnknownB8.Peek();
 			edit->Unknown_65EBF0(buffer, sizeof(buffer), cursorpos, insert);
 			int width = (int)(Viewport.Rect.Right - Viewport.Rect.Left);
-			char *text = UnknownTextGadgetClass::Wrap_Text(buffer, (float)width, line->Font, cursorpos); UnknownB8->Change_Text(text, 0);	// NAME 3 agree qwen+sonnet
+			char *text = FontSysEditGadget::Wrap_Text(buffer, (float)width, line->Font, cursorpos); UnknownB8->Change_Text(text, 0);	// NAME 3 agree qwen+sonnet
 			Vector3 position(Viewport.Rect.Left, (Viewport.Rect.Top - Viewport.Rect.Bottom) * 0.5f + Viewport.Rect.Bottom, 0.0f);
 			UnknownB8->Set_Position(position);
 			EntryCursor->Unknown_685AB0(UnknownB8, cursorpos, insert, false);

@@ -283,7 +283,7 @@ void UIPetitionPlayerNameClass::One_Time()
 		GadgetClass::Set_Tooltip(button, "UI_PETITION_PLAYER_ENTRY", "EDIT");
 		Add_Back_Gadget(1, Vector3(0.0f, 0.0f, 0.0f));
 		RefCountPtr<RenderObjClass> entry = Create_Get(InterfaceMesh->Get_Sub_Object_By_Name("Entry_Field01"));
-		NameEditor = new UnknownTextGadgetClass(this, 0xFA, "PLAYER_NAME_hsi03a", entry.Peek(), TextGadgetFlags | Unknown_B08CB0, 0);
+		NameEditor = new FontSysEditGadget(this, 0xFA, "PLAYER_NAME_hsi03a", entry.Peek(), TextGadgetFlags | Unknown_B08CB0, 0);
 		NameEditor->Set_Text("Enter name or click Import Name", 0);
 		NameEditor->Set_Has_Text(false);
 		NameEditor->Set_Unknown58(0.9f);
@@ -307,7 +307,7 @@ bool UIPetitionPlayerNameClass::Process_Input(int key)
 	FAIL_IF(!NameEditor) return(false);
 	switch (key) {
 		case 2:
-			NameEditor->Unknown_74(true);
+			NameEditor->Activate(true);
 			return(true);
 		case 1:
 			{

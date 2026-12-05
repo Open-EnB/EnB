@@ -110,7 +110,7 @@ bool ChatGadgetClass::Unknown_2C(KernelEventClass *event, float x, float y, unsi
 				Unknown_65CCD0();
 				break;
 			case 0x1B:
-				Unknown_74(false);
+				Activate(false);
 				Edit->Clear();
 				break;
 			case 0x28:
@@ -435,7 +435,7 @@ void ChatGadgetClass::Unknown_65CCD0()
 		}
 	}
 	Unknown7C = false;
-	Unknown_74(false);
+	Activate(false);
 	Edit->Clear();
 }
 
@@ -489,7 +489,7 @@ bool ChatGadgetClass::Unknown_65DE90(KernelEventClass *event)
 		activate:
 			if (!Active) {
 				SoundLibrary::Play_2D_Sound("message_1.wav", 2);
-				Unknown_74(true);
+				Activate(true);
 			}
 			Dirty = true;
 			break;
@@ -706,7 +706,7 @@ void ChatGadgetClass::Unknown_65E7C0(bool is_reply)
 		if (is_reply && !Reply_To_Target()) {
 			return;
 		}
-		Unknown_74(true);
+		Activate(true);
 		Dirty = true;
 		Edit->Clear();
 	}

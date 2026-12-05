@@ -274,14 +274,14 @@ bool StarbaseShipCustomizeInterface::Process_Input(int key)
 			return(false);
 		case 5:
 			SoundLibrary::Play_2D_Sound("Login_Mouse_Click", 2);
-			if (NameGadget) { NameGadget->Unknown_74(false); }
+			if (NameGadget) { NameGadget->Activate(false); }
 			Unknown_61EF60();
 			return(true);
 		case 6: case 0x1B:
 			SoundLibrary::Play_2D_Sound("Login_Mouse_Click", 2);
 			Unknown23C = 0;
 			Unknown239 = true;
-			if (NameGadget) { NameGadget->Unknown_74(false); }
+			if (NameGadget) { NameGadget->Activate(false); }
 			return(true);
 		case 8:
 			SoundLibrary::Play_2D_Sound("ButtonClick02.wav", 2);
@@ -418,7 +418,7 @@ bool StarbaseShipCustomizeInterface::Process_Input(int key)
 			} else {
 				NameGadget->Set_Text(NULL, 0);
 			}
-			NameGadget->Unknown_74(true);
+			NameGadget->Activate(true);
 			delete text;
 			return(false);
 		}
@@ -1320,7 +1320,7 @@ void StarbaseShipCustomizeInterface::Unknown_61BD80(int page)
 			Unknown_61ADA0(0x30, "PAN", NULL, 0, 0);
 			Unknown_61ADA0(0x31, "TURN", NULL, 0, 0);
 			Unknown_61B760();
-			NameGadget = new UnknownTextGadgetClass(this, 0x19, "NAME_buy_ship04", InterfaceMesh->Peek_Object(), TEXT_GADGET_FLAGS | Unknown_B08CB8, 0);
+			NameGadget = new FontSysEditGadget(this, 0x19, "NAME_buy_ship04", InterfaceMesh->Peek_Object(), TEXT_GADGET_FLAGS | Unknown_B08CB8, 0);
 			NameGadget->Unknown78 = 10.0f;
 			NameGadget->Unknown_28(Layer);
 			Unknown64.Unknown_6870E0(NameGadget, 0x35, Get_View(), 1, 0);

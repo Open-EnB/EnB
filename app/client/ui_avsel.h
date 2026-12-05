@@ -14,7 +14,7 @@ class RenderObjClass;
 class FlashingGadgetEvent;
 class CharacterViewClass;
 class AvatarClass;
-class UnknownTextGadgetClass;
+class FontSysEditGadget;
 
 // The character select window (ui_avsel.cpp's __FILE__; the client's RTTI: the type name of its FlashingGadgetEvent
 // callback, 0xB7C068), 0x124 bytes, tables 0xAEFB20 / 0xAEFB14 / 0xAEFB08
@@ -68,7 +68,7 @@ public:
 	LayerClass *Layer;									// +0x104 (the constructor's)  // NAME 3 agree qwen+sonnet: what it holds
 	RefCountPtr<RenderObjClass> BuddyReferralUI;		// +0x108 (G_ASSERT 'BuddyReferralUI')  // NAME 2 builder: the assert's
 	GadgetClass *ReferralButtons[2];							// +0x10C (Unknown_B7B960's buttons)	// NAME 3 agree qwen+sonnet; was Unknown10C
-	UnknownTextGadgetClass *ReferralEditBox;						// +0x114	// NAME 3 agree qwen+sonnet; was Unknown114
+	FontSysEditGadget *ReferralEditBox;						// +0x114	// NAME 3 agree qwen+sonnet; was Unknown114
 	GadgetClass *ReferralButton;							// +0x118 ('click_me')	// NAME 3 agree qwen+sonnet; was Unknown118
 	StringClass ReferralName;								// +0x11C	// NAME 3 agree qwen+sonnet; was Unknown11C
 	bool ReferralPending;									// +0x120	// NAME 3 agree qwen+sonnet; was Unknown120

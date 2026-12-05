@@ -41,7 +41,7 @@ PetitionEntryInterface::~PetitionEntryInterface()
 	Slider = NULL;
 }
 
-// NOT EXACT: register (the two UnknownTextGadgetClass setters give the client's one load per call; left: the Entry_Field00 Create_Get's vtable / result registers, the UnknownTextGadgetClass constructor's flags / model registers, the first Unknown_6870E0's view in eax (client edx); GV3)
+// NOT EXACT: register (the two FontSysEditGadget setters give the client's one load per call; left: the Entry_Field00 Create_Get's vtable / result registers, the FontSysEditGadget constructor's flags / model registers, the first Unknown_6870E0's view in eax (client edx); GV3)
 // 0x5D4890
 void PetitionEntryInterface::One_Time()
 {
@@ -59,7 +59,7 @@ void PetitionEntryInterface::One_Time()
 		GadgetClass::Set_Tooltip(DetailsEditor, "UI_PETITION_ENTRY", "DETAILS");
 		DetailsEditor->Client = Client->As_Space_Client();
 		RefCountPtr<RenderObjClass> entry = Create_Get(InterfaceMesh->Get_Sub_Object_By_Name("Entry_Field00"));
-		SubjectEditor = new UnknownTextGadgetClass(this, 0xFA, "SUBJECT_EDIT_hsi02a", entry.Peek(), Unknown_B08CB0, 0);
+		SubjectEditor = new FontSysEditGadget(this, 0xFA, "SUBJECT_EDIT_hsi02a", entry.Peek(), Unknown_B08CB0, 0);
 		SubjectEditor->Set_Text("Enter Subject Here", 0);
 		SubjectEditor->Set_Has_Text(false);
 		SubjectEditor->Set_Unknown58(0.95f);
@@ -202,7 +202,7 @@ bool PetitionEntryInterface::Process_Input(int key)
 	if (Confirm) return(true);
 	switch (key) {
 		case 4:
-			SubjectEditor->Unknown_74(true);
+			SubjectEditor->Activate(true);
 			return(true);
 		case 2:
 			if (Has_Text(false) && Show_Dialog("PETITION_ENTRY_CANCEL")) {
@@ -226,7 +226,7 @@ bool PetitionEntryInterface::Process_Input(int key)
 			break;
 		case 6:
 			if (SubjectEditor->Active) {
-				SubjectEditor->Unknown_74(false);
+				SubjectEditor->Activate(false);
 			}
 			break;
 		case 7:
@@ -286,7 +286,7 @@ bool PetitionEntryInterface::Show_Dialog(const char *type)
 	View->Unknown_6B4940(Confirm.Peek());
 	Confirm->Unknown_588A70(type, false, NULL, 0, false, false);
 	DetailsEditor->Enable(false);
-	SubjectEditor->Unknown_74(false);
+	SubjectEditor->Activate(false);
 	return(true);
 }
 

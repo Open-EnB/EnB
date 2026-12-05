@@ -3829,9 +3829,9 @@
  },
  {
   "address": "0x6AB190",
-  "symbol": "?Wrap_Text@UnknownTextGadgetClass@@SAPADPADMAAV?$RefCountPtr@VFont32Bit@@@@AAH@Z",
-  "evidence": "byte-exact here in the tree's objects (verify 2026-11-17); the exact name it replaces matches no object since the source's retype (stale-name scan .work/sn/stale_scan.py, SN, 2026-11-17)",
-  "replaces": "?Unknown_6AB190@UnknownTextGadgetClass@@SAPADPADMAAPAVFont32Bit@@AAH@Z"
+  "symbol": "?Wrap_Text@FontSysEditGadget@@SAPADPADMAAV?$RefCountPtr@VFont32Bit@@@@AAH@Z",
+  "evidence": "byte-exact here in the tree's objects (verify 2026-11-17); the exact name it replaces matches no object since the source's retype (stale-name scan .work/sn/stale_scan.py, SN, 2026-11-17); thunk order (NS3, run 2026-12-04): class FontSysEditGadget (was UnknownTextGadgetClass) lands in 5 of 6 slots, chance 3.6e-15 per class, x 27M names x 39 classes 3.7e-6 (proven)",
+  "replaces": "?Wrap_Text@UnknownTextGadgetClass@@SAPADPADMAAV?$RefCountPtr@VFont32Bit@@@@AAH@Z"
  },
  {
   "address": "0x6CF520",
@@ -11155,16 +11155,16 @@
  },
  {
   "address": "0x6AB080",
-  "symbol": "?Get_Bounding_Box@UnknownTextGadgetClass@@UBEXAAVAABoxClass@@@Z",
-  "evidence": "the virtual family renamed from n2m1 singles (thunk order probable, D290 (b) checks passed); R6 2026-11-28, symbols_named replaces row for the source rename",
-  "replaces": "?Unknown_64@UnknownTextGadgetClass@@UAEXAAVAABoxClass@@@Z",
+  "symbol": "?Get_Bounding_Box@FontSysEditGadget@@UBEXAAVAABoxClass@@@Z",
+  "evidence": "the virtual family renamed from n2m1 singles (thunk order probable, D290 (b) checks passed); R6 2026-11-28, symbols_named replaces row for the source rename; thunk order (NS3, run 2026-12-04): class FontSysEditGadget (was UnknownTextGadgetClass) lands in 5 of 6 slots, chance 3.6e-15 per class, x 27M names x 39 classes 3.7e-6 (proven)",
+  "replaces": "?Get_Bounding_Box@UnknownTextGadgetClass@@UBEXAAVAABoxClass@@@Z",
   "kind": "function"
  },
  {
   "address": "0x40BC58",
-  "symbol": "j_?Get_Bounding_Box@UnknownTextGadgetClass@@UBEXAAVAABoxClass@@@Z",
-  "evidence": "the virtual family renamed from n2m1 singles (thunk order probable, D290 (b) checks passed); R6 2026-11-28, symbols_named replaces row for the source rename",
-  "replaces": "j_?Unknown_64@UnknownTextGadgetClass@@UAEXAAVAABoxClass@@@Z",
+  "symbol": "j_?Get_Bounding_Box@FontSysEditGadget@@UBEXAAVAABoxClass@@@Z",
+  "evidence": "the virtual family renamed from n2m1 singles (thunk order probable, D290 (b) checks passed); R6 2026-11-28, symbols_named replaces row for the source rename; thunk order (NS3, run 2026-12-04): class FontSysEditGadget (was UnknownTextGadgetClass) lands in 5 of 6 slots, chance 3.6e-15 per class, x 27M names x 39 classes 3.7e-6 (proven)",
+  "replaces": "j_?Get_Bounding_Box@UnknownTextGadgetClass@@UBEXAAVAABoxClass@@@Z",
   "kind": "thunk"
  },
  {
@@ -31081,10 +31081,10 @@
  },
  {
   "address": "0x6AA810",
-  "symbol": "??0UnknownTextGadgetClass@@QAE@PAVInterfaceMemberClass@@HPBDPAVRenderObjClass@@I1@Z",
-  "evidence": "thunk order (FS, run 2026-12-04): class InterfaceMemberClass (was InterfaceClass) lands in 11 of 18 slots, chance 6.2e-20 (proven)",
+  "symbol": "??0FontSysEditGadget@@QAE@PAVInterfaceMemberClass@@HPBDPAVRenderObjClass@@I1@Z",
+  "evidence": "thunk order (FS, run 2026-12-04): class InterfaceMemberClass (was InterfaceClass) lands in 11 of 18 slots, chance 6.2e-20 (proven); thunk order (NS3, run 2026-12-04): class FontSysEditGadget (was UnknownTextGadgetClass) lands in 5 of 6 slots, chance 3.6e-15 per class, x 27M names x 39 classes 3.7e-6 (proven)",
   "kind": "function",
-  "replaces": "??0UnknownTextGadgetClass@@QAE@PAVInterfaceClass@@HPBDPAVRenderObjClass@@I1@Z"
+  "replaces": "??0UnknownTextGadgetClass@@QAE@PAVInterfaceMemberClass@@HPBDPAVRenderObjClass@@I1@Z"
  },
  {
   "address": "0x6B4940",
@@ -33391,24 +33391,24 @@
  },
  {
   "address": "0x5DE030",
-  "symbol": "?One_Time@UIPTermClass@@UAEXXZ",
-  "evidence": "thunk order (FS, run 2026-12-04): the InterfaceMemberClass slot One_Time (was Unknown_54): 6 of 8 hierarchy slots land, chance 4.6e-9 (FS 2026-12-04); hash-identical to Use_Time: the code (the base calls the set-up slot +0x10, MFDInterface's is a set-up body) chooses",
+  "symbol": "?One_Time@PublicTerminalInterface@@UAEXXZ",
+  "evidence": "thunk order (FS, run 2026-12-04): the InterfaceMemberClass slot One_Time (was Unknown_54): 6 of 8 hierarchy slots land, chance 4.6e-9 (FS 2026-12-04); hash-identical to Use_Time: the code (the base calls the set-up slot +0x10, MFDInterface's is a set-up body) chooses; thunk order (NS3, run 2026-12-04): class PublicTerminalInterface (was UIPTermClass) lands in 8 of 10 slots, chance 1.0e-18 over 18,743 (proven)",
   "kind": "function",
-  "replaces": "?Unknown_54@UIPTermClass@@UAEXXZ"
+  "replaces": "?One_Time@UIPTermClass@@UAEXXZ"
  },
  {
   "address": "0x5DE1C0",
-  "symbol": "?Change_View@UIPTermClass@@UAEXPAVUIViewClass@@_N@Z",
-  "evidence": "thunk order (FS, run 2026-12-04): the InterfaceMemberClass slot Change_View (was Unknown_7C): 8 of 9 hierarchy slots land, chance 3.6e-15 (FS 2026-12-04)",
+  "symbol": "?Change_View@PublicTerminalInterface@@UAEXPAVUIViewClass@@_N@Z",
+  "evidence": "thunk order (FS, run 2026-12-04): the InterfaceMemberClass slot Change_View (was Unknown_7C): 8 of 9 hierarchy slots land, chance 3.6e-15 (FS 2026-12-04); thunk order (NS3, run 2026-12-04): class PublicTerminalInterface (was UIPTermClass) lands in 8 of 10 slots, chance 1.0e-18 over 18,743 (proven)",
   "kind": "function",
-  "replaces": "?Unknown_7C@UIPTermClass@@UAEXPAVUIViewClass@@_N@Z"
+  "replaces": "?Change_View@UIPTermClass@@UAEXPAVUIViewClass@@_N@Z"
  },
  {
   "address": "0x5DE410",
-  "symbol": "?Update_Render@UIPTermClass@@UAEXXZ",
-  "evidence": "thunk order (FS, run 2026-12-04): the InterfaceMemberClass slot Update_Render (was Unknown_60): 19 of 25 hierarchy slots land, chance 3.7e-20 (FS 2026-12-04); hash-identical to Kill_Clear_Gadget: the code (a per-frame update) chooses",
+  "symbol": "?Update_Render@PublicTerminalInterface@@UAEXXZ",
+  "evidence": "thunk order (FS, run 2026-12-04): the InterfaceMemberClass slot Update_Render (was Unknown_60): 19 of 25 hierarchy slots land, chance 3.7e-20 (FS 2026-12-04); hash-identical to Kill_Clear_Gadget: the code (a per-frame update) chooses; thunk order (NS3, run 2026-12-04): class PublicTerminalInterface (was UIPTermClass) lands in 8 of 10 slots, chance 1.0e-18 over 18,743 (proven)",
   "kind": "function",
-  "replaces": "?Unknown_60@UIPTermClass@@UAEXXZ"
+  "replaces": "?Update_Render@UIPTermClass@@UAEXXZ"
  },
  {
   "address": "0x5DECF0",
@@ -37134,5 +37134,131 @@
   "evidence": "thunk order (NS2, run 2026-12-04): the +0x94 family RenderObjGadgetClass / GaugeGadget / TextEditorGadget, 3 of 3 members land, chance 3.9e-10",
   "kind": "function",
   "replaces": "?Set_Render_Obj@TextEditorGadget@@UAEXPAVRenderObjClass@@@Z"
+ },
+ {
+  "address": "0x5DDCA0",
+  "symbol": "??0PublicTerminalInterface@@QAE@PAVUIViewClass@@PAVLayerClass@@@Z",
+  "evidence": "thunk order (NS3, run 2026-12-04): class PublicTerminalInterface (was UIPTermClass) lands in 8 of 10 slots, chance 1.0e-18 over 18,743 (proven)",
+  "kind": "function",
+  "replaces": "??0UIPTermClass@@QAE@PAVUIViewClass@@PAVLayerClass@@@Z"
+ },
+ {
+  "address": "0x5DDEC0",
+  "symbol": "??_GPublicTerminalInterface@@UAEPAXI@Z",
+  "evidence": "thunk order (NS3, run 2026-12-04): class PublicTerminalInterface (was UIPTermClass) lands in 8 of 10 slots, chance 1.0e-18 over 18,743 (proven)",
+  "kind": "function",
+  "replaces": "??_GUIPTermClass@@UAEPAXI@Z"
+ },
+ {
+  "address": "0x5DDEF0",
+  "symbol": "??1PublicTerminalInterface@@UAE@XZ",
+  "evidence": "thunk order (NS3, run 2026-12-04): class PublicTerminalInterface (was UIPTermClass) lands in 8 of 10 slots, chance 1.0e-18 over 18,743 (proven)",
+  "kind": "function",
+  "replaces": "??1UIPTermClass@@UAE@XZ"
+ },
+ {
+  "address": "0x5DE230",
+  "symbol": "?Activate@PublicTerminalInterface@@UAEXXZ",
+  "evidence": "thunk order (NS3, run 2026-12-04): class PublicTerminalInterface (was UIPTermClass) lands in 8 of 10 slots, chance 1.0e-18 over 18,743 (proven)",
+  "kind": "function",
+  "replaces": "?Activate@UIPTermClass@@UAEXXZ"
+ },
+ {
+  "address": "0x5DE350",
+  "symbol": "?Deactivate@PublicTerminalInterface@@UAEXXZ",
+  "evidence": "thunk order (NS3, run 2026-12-04): class PublicTerminalInterface (was UIPTermClass) lands in 8 of 10 slots, chance 1.0e-18 over 18,743 (proven)",
+  "kind": "function",
+  "replaces": "?Deactivate@UIPTermClass@@UAEXXZ"
+ },
+ {
+  "address": "0x5DE480",
+  "symbol": "?Process_Input@PublicTerminalInterface@@UAE_NH@Z",
+  "evidence": "thunk order (NS3, run 2026-12-04): class PublicTerminalInterface (was UIPTermClass) lands in 8 of 10 slots, chance 1.0e-18 over 18,743 (proven)",
+  "kind": "function",
+  "replaces": "?Process_Input@UIPTermClass@@UAE_NH@Z"
+ },
+ {
+  "address": "0x5DE500",
+  "symbol": "?Show_Page@PublicTerminalInterface@@QAEXH@Z",
+  "evidence": "thunk order (NS3, run 2026-12-04): class PublicTerminalInterface (was UIPTermClass) lands in 8 of 10 slots, chance 1.0e-18 over 18,743 (proven)",
+  "kind": "function",
+  "replaces": "?Show_Page@UIPTermClass@@QAEXH@Z"
+ },
+ {
+  "address": "0x5DE6C0",
+  "symbol": "??_EPublicTerminalInterface@@W3AEPAXI@Z",
+  "evidence": "thunk order (NS3, run 2026-12-04): class PublicTerminalInterface (was UIPTermClass) lands in 8 of 10 slots, chance 1.0e-18 over 18,743 (proven)",
+  "kind": "function",
+  "replaces": "??_EUIPTermClass@@W3AEPAXI@Z"
+ },
+ {
+  "address": "0x5DE6D0",
+  "symbol": "??_EPublicTerminalInterface@@WDI@AEPAXI@Z",
+  "evidence": "thunk order (NS3, run 2026-12-04): class PublicTerminalInterface (was UIPTermClass) lands in 8 of 10 slots, chance 1.0e-18 over 18,743 (proven)",
+  "kind": "function",
+  "replaces": "??_EUIPTermClass@@WDI@AEPAXI@Z"
+ },
+ {
+  "address": "0x6AAB30",
+  "symbol": "??_GFontSysEditGadget@@UAEPAXI@Z",
+  "evidence": "thunk order (NS3, run 2026-12-04): class FontSysEditGadget (was UnknownTextGadgetClass) lands in 5 of 6 slots, chance 3.6e-15 per class, x 27M names x 39 classes 3.7e-6 (proven)",
+  "kind": "function",
+  "replaces": "??_GUnknownTextGadgetClass@@UAEPAXI@Z"
+ },
+ {
+  "address": "0x6AAB60",
+  "symbol": "??1FontSysEditGadget@@UAE@XZ",
+  "evidence": "thunk order (NS3, run 2026-12-04): class FontSysEditGadget (was UnknownTextGadgetClass) lands in 5 of 6 slots, chance 3.6e-15 per class, x 27M names x 39 classes 3.7e-6 (proven)",
+  "kind": "function",
+  "replaces": "??1UnknownTextGadgetClass@@UAE@XZ"
+ },
+ {
+  "address": "0x6AACD0",
+  "symbol": "?Activate@FontSysEditGadget@@UAEX_N@Z",
+  "evidence": "thunk order (NS3, run 2026-12-04): class FontSysEditGadget (was UnknownTextGadgetClass) lands in 5 of 6 slots, chance 3.6e-15 per class, x 27M names x 39 classes 3.7e-6 (proven); thunk order (NS3): +0x74 Unknown_74 -> Activate, 2 of 2 members land, chance 9.5e-4 over 1,130 names (joint with the class 5.5e-6)",
+  "kind": "function",
+  "replaces": "?Unknown_74@UnknownTextGadgetClass@@UAEX_N@Z"
+ },
+ {
+  "address": "0x6AAD10",
+  "symbol": "?Update@FontSysEditGadget@@QAEXXZ",
+  "evidence": "thunk order (NS3, run 2026-12-04): class FontSysEditGadget (was UnknownTextGadgetClass) lands in 5 of 6 slots, chance 3.6e-15 per class, x 27M names x 39 classes 3.7e-6 (proven)",
+  "kind": "function",
+  "replaces": "?Update@UnknownTextGadgetClass@@QAEXXZ"
+ },
+ {
+  "address": "0x6AB0F0",
+  "symbol": "?Unknown_28@FontSysEditGadget@@UAEXPAVLayerClass@@@Z",
+  "evidence": "thunk order (NS3, run 2026-12-04): class FontSysEditGadget (was UnknownTextGadgetClass) lands in 5 of 6 slots, chance 3.6e-15 per class, x 27M names x 39 classes 3.7e-6 (proven)",
+  "kind": "function",
+  "replaces": "?Unknown_28@UnknownTextGadgetClass@@UAEXPAVLayerClass@@@Z"
+ },
+ {
+  "address": "0xAF5F9C",
+  "symbol": "??_7PublicTerminalInterface@@6B@",
+  "evidence": "thunk order (NS3, run 2026-12-04): class PublicTerminalInterface (was UIPTermClass) lands in 8 of 10 slots, chance 1.0e-18 over 18,743 (proven)",
+  "kind": "vtable",
+  "replaces": "??_7UIPTermClass@@6B@"
+ },
+ {
+  "address": "0xAF5FB4",
+  "symbol": "??_7PublicTerminalInterface@@6BUnknownGadgetBase00Class@@@",
+  "evidence": "thunk order (NS3, run 2026-12-04): class PublicTerminalInterface (was UIPTermClass) lands in 8 of 10 slots, chance 1.0e-18 over 18,743 (proven)",
+  "kind": "vtable",
+  "replaces": "??_7UIPTermClass@@6BUnknownGadgetBase00Class@@@"
+ },
+ {
+  "address": "0xAFDA10",
+  "symbol": "??_7FontSysEditGadget@@6B@",
+  "evidence": "thunk order (NS3, run 2026-12-04): class FontSysEditGadget (was UnknownTextGadgetClass) lands in 5 of 6 slots, chance 3.6e-15 per class, x 27M names x 39 classes 3.7e-6 (proven)",
+  "kind": "vtable",
+  "replaces": "??_7UnknownTextGadgetClass@@6B@"
+ },
+ {
+  "address": "0x6AA720",
+  "symbol": "?Activate@TextGadgetClass@@UAEX_N@Z",
+  "evidence": "thunk order (NS3, run 2026-12-04): +0x74 TextGadgetClass 0x6AA720 / FontSysEditGadget 0x6AACD0, 2 of 2 members land, chance 9.5e-4 over 1,130 names (joint with the class 5.5e-6)",
+  "kind": "function",
+  "replaces": "?Unknown_74@TextGadgetClass@@UAEX_N@Z"
  }
 ]

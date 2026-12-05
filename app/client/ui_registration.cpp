@@ -920,7 +920,7 @@ void RegistrationInterface::Unknown_5F2D30(int id, const char *name, const char 
 	value.Unknown08 = (int)style;
 	value.Unknown0C = (int)name;
 	value.Unknown10 = next;
-	UnknownTextGadgetClass *gadget = new UnknownTextGadgetClass(this, length, style, DialogRenderObj.Peek(), flags | Unknown_B08CBC | Unknown_B08CC0, chars);
+	FontSysEditGadget *gadget = new FontSysEditGadget(this, length, style, DialogRenderObj.Peek(), flags | Unknown_B08CBC | Unknown_B08CC0, chars);  // NAME 2 builder [gadget 2]
 	value.Gadget = gadget;
 	gadget->Cursor->Set_Color(Vector4(1.0f, 1.0f, 1.0f, 1.0f));
 	gadget->Unknown_28(Layer);
@@ -950,7 +950,7 @@ void RegistrationInterface::Unknown_5F3110()
 		UnknownE8.erase(UnknownE8.begin());
 	}
 	for (std::map<int, RegistrationTextStruct>::iterator text = UnknownF8.begin(); text != UnknownF8.end(); text = UnknownF8.begin()) {
-		(*text).second.Gadget->Unknown_74(false);
+		(*text).second.Gadget->Activate(false);
 		Unknown64.Remove_Gadget((*UnknownF8.begin()).second.Gadget);
 		UnknownF8.erase(UnknownF8.begin());
 	}
@@ -1948,7 +1948,7 @@ int RegistrationInterface::Unknown_5F8A90()
 void RegistrationInterface::Unknown_5F8AD0()
 {
 	if (UnknownF8[Unknown148].Unknown10 != 0) {
-		UnknownF8[Unknown148].Gadget->Unknown_74(false);
+		UnknownF8[Unknown148].Gadget->Activate(false);
 		Unknown_5F8CD0(UnknownF8[Unknown148].Unknown10, true);
 	} else {
 		Unknown_5F8CD0(Unknown148, false);
@@ -1971,10 +1971,10 @@ void RegistrationInterface::Unknown_5F8AD0()
 void RegistrationInterface::Unknown_5F8CD0(int id, bool on)
 {
 	if (Unknown148 != id && Unknown148 != 0) {
-		UnknownF8[Unknown148].Gadget->Unknown_74(false);
+		UnknownF8[Unknown148].Gadget->Activate(false);
 	}
 	if (id != 0) {
-		UnknownF8[id].Gadget->Unknown_74(on);
+		UnknownF8[id].Gadget->Activate(on);
 	}
 	Unknown148 = on ? id : 0;
 }

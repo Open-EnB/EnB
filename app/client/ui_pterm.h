@@ -3,7 +3,7 @@
 **	This file is a reconstruction from the retail client.exe (SHA-256 249f8524...51c4).
 **	Original location: app\client\ui_pterm.h (PROVISIONAL, D137: the header of ui_pterm.cpp)
 **
-**	The petition terminal ui_pterm.cpp rebuilds (0x5DDCA0-0x5DE88A): a mesh window ('TLI10A') with three pages,
+**	The public terminal ui_pterm.cpp rebuilds (0x5DDCA0-0x5DE88A): a mesh window ('TLI10A') with three pages,
 **	ui_ptmis.cpp's missions, ui_ptnew.cpp's news and ui_ptppl.cpp's people, chosen by its buttons.
 */
 
@@ -23,14 +23,14 @@ class UIPTNewClass;
 class UIPTPplClass;
 class MeshAnimationClass;
 
-// The petition terminal (0xD8 bytes, tables 0xAF5FB4 / 0xAF5FA8 / 0xAF5F9C; nothing in the client makes one)
-class UIPTermClass : public MeshInterfaceClass	// NAME 3 agree qwen+sonnet: class-from-file (D24) for the provisional ui_pterm.cpp ('fa_pterm.ini')
+// The public terminal (PT = public terminal, fa_pterm.ini) (0xD8 bytes, tables 0xAF5FB4 / 0xAF5FA8 / 0xAF5F9C; nothing in the client makes one)
+class PublicTerminalInterface : public MeshInterfaceClass  // NAME 5 thunk confirmed; was UIPTermClass: 8 of 10 slots land, chance 1.0e-18 over 18,743 (NS3 2026-12-04)
 {
 public:
 	enum { MAX_BUTTONS = 5 };							// NAME 3 agree qwen+sonnet: the constructor's loop (buttons 1..4)
 
-	UIPTermClass(UIViewClass *view, LayerClass *layer);	// 0x5DDCA0  // NAME 3 agree qwen+sonnet [view 1 neutral, layer 1 neutral]: as its pages'
-	virtual ~UIPTermClass();							// 0x5DDEF0 (deleting 0x5DDEC0)
+	PublicTerminalInterface(UIViewClass *view, LayerClass &layer);	// 0x5DDCA0  // NAME 3 agree qwen+sonnet [view 1 neutral, layer 1 neutral]: as its pages'
+	virtual ~PublicTerminalInterface();							// 0x5DDEF0 (deleting 0x5DDEC0)  // NAME 5 thunk confirmed
 	virtual void One_Time();							// 0x5DE030 (makes the three pages)  // NAME 5 thunk confirmed; was Unknown_54: 6 of 8 hierarchy slots land, chance 4.6e-9 (FS 2026-12-04); hash-identical to Use_Time: the code (the base calls the set-up slot +0x10, MFDInterface's is a set-up body) chooses
 	virtual void Activate();							// 0x5DE230 (opens: the 'icl01a' animation, the missions page)  // NAME 2 d24: override of the NAME 5 virtual
 	virtual void Deactivate();							// 0x5DE350 (closes)	// NAME 5 thunk confirmed; was Unknown_5C: override of the slot the rows name (0x40182F, 0x403D5A, 0x40508D)

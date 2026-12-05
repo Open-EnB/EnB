@@ -62,11 +62,11 @@ void StringEntryInterface::One_Time()
 	}
 	RefCountPtr<RenderObjClass> model = Create_Get(InterfaceMesh->Peek_Mesh_Object()->Get_Sub_Object_By_Name("TEXT_BOX"));
 	if (Unknown0C4 == 0) {
-		Entry = new UnknownTextGadgetClass(this, MaxLength, "VALUE_BUTTON01", model.Peek(), Unknown_B08C98 | Unknown_B08CA8 | Unknown_B08CAC, 0);
+		Entry = new FontSysEditGadget(this, MaxLength, "VALUE_BUTTON01", model.Peek(), Unknown_B08C98 | Unknown_B08CA8 | Unknown_B08CAC, 0);
 	} else if (Unknown0C4 == 1) {
-		Entry = new UnknownTextGadgetClass(this, MaxLength, "VALUE_BUTTON01", model.Peek(), TextGadgetFlags | Unknown_B08CAC, 0);
+		Entry = new FontSysEditGadget(this, MaxLength, "VALUE_BUTTON01", model.Peek(), TextGadgetFlags | Unknown_B08CAC, 0);
 	} else {
-		Entry = new UnknownTextGadgetClass(this, MaxLength, "VALUE_BUTTON01", model.Peek(), Unknown_B08CAC, 0);
+		Entry = new FontSysEditGadget(this, MaxLength, "VALUE_BUTTON01", model.Peek(), Unknown_B08CAC, 0);
 	}
 	Entry->Set_Text("", 0);
 	Unknown64.Unknown_6870E0(Entry, 6, View, 1, 0);
@@ -85,7 +85,7 @@ void StringEntryInterface::Activate()
 			Buttons[i]->Enable(true);
 		}
 		MeshInterfaceClass::Activate();
-		Entry->Unknown_74(true);
+		Entry->Activate(true);
 		Entry->Set_Text("", 0);
 		Unknown0CC = true;
 	}
@@ -96,7 +96,7 @@ void StringEntryInterface::Deactivate()
 {
 	if (Active) {
 		if (Entry) {
-			Entry->Unknown_74(false);
+			Entry->Activate(false);
 		}
 		for (int i = 0; i < 4; i++) {
 			Buttons[i]->Enable(false);
@@ -128,17 +128,17 @@ bool StringEntryInterface::Process_Input(int key)
 		case 1:
 		case 2:
 			SoundLibrary::Play_2D_Sound("Roll_Select02b.wav", 2);
-			Entry->Unknown_74(false);
+			Entry->Activate(false);
 			Result = 1;
 			return(true);
 		case 3:
 			SoundLibrary::Play_2D_Sound("Roll_Select02b.wav", 2);
-			Entry->Unknown_74(false);
+			Entry->Activate(false);
 			Result = 2;
 			return(true);
 		case 4:
 			SoundLibrary::Play_2D_Sound("message_1.wav", 2);
-			Entry->Unknown_74(true);
+			Entry->Activate(true);
 			Entry->Set_Text("", 0);
 			Unknown0CC = true;
 			return(true);

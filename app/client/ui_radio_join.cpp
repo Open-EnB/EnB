@@ -47,7 +47,7 @@ void RadioSelectInterface::One_Time()
 		for (int i = 0; i < 4; i++) {
 			Buttons[i] = Add_Button(i + 1, Unknown_B85AB0[i], NULL);
 		}
-		Entry = new UnknownTextGadgetClass(this, 4, "TEXTFIELD_Cht03", Interface_Mesh(), Unknown_B08C98 | Unknown_B08CA8 | Unknown_B08CAC, 0);
+		Entry = new FontSysEditGadget(this, 4, "TEXTFIELD_Cht03", Interface_Mesh(), Unknown_B08C98 | Unknown_B08CA8 | Unknown_B08CAC, 0);
 		Entry->Set_Text("", 0);
 		Unknown64.Unknown_6870E0(Entry, 6, View, 1, 0);
 		Add_Back_Gadget(0, Vector3(0.0f, 0.0f, 0.0f));
@@ -64,7 +64,7 @@ void RadioSelectInterface::Activate()
 		if (Buttons[0]) {
 			((RenderObjGadgetClass *)Buttons[0])->Unknown_66C360();
 		}
-		Entry->Unknown_74(true);
+		Entry->Activate(true);
 		Entry->Set_Text("", 0);
 		EntryFocused = true;
 	}
@@ -99,21 +99,21 @@ bool RadioSelectInterface::Process_Input(int button_id)
 	switch (button_id) {
 		case 1:
 			SoundLibrary::Play_2D_Sound("Roll_Select02b.wav", 2);
-			Entry->Unknown_74(false);
+			Entry->Activate(false);
 			Close();
 
 			return(true);
 		case 2:
 			SoundLibrary::Play_2D_Sound("fontclick.wav", 2);
 			if (Entry) {
-				Entry->Unknown_74(true);
+				Entry->Activate(true);
 				Entry->Set_Text("", 0);
 				EntryFocused = true;
 			}
 			return(true);
 		case 3:
 			SoundLibrary::Play_2D_Sound("Roll_Select02b.wav", 2);
-			Entry->Unknown_74(false);
+			Entry->Activate(false);
 			Close();
 
 			if (chat) {
@@ -122,7 +122,7 @@ bool RadioSelectInterface::Process_Input(int button_id)
 			return(true);
 		case 4:
 			SoundLibrary::Play_2D_Sound("Roll_Select02b.wav", 2);
-			Entry->Unknown_74(false);
+			Entry->Activate(false);
 			Close();
 
 			Unknown_5EB2F0();

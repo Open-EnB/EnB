@@ -11,7 +11,7 @@ class SpaceClientClass;
 class GadgetClass;
 class GadgetSlider;
 class TextEditorGadget;
-class UnknownTextGadgetClass;
+class FontSysEditGadget;
 
 class LogEntryInterface : public ChatPanelUIBase  // NAME 5 thunk confirmed; was UILogClass: 9 of 15 slots land, chance 3.4e-21 over 13,844 (NS 2026-12-04)
 {
@@ -33,7 +33,7 @@ public:
 	GadgetClass *Buttons[6];							// +0xA0 by id ('exit2', 'previous', 'next', 'date_stamp', 'Entry_Field00', ids 1-5; [0] unused)  // NAME 3 agree qwen+sonnet: neutral
 	GadgetSlider *Slider;								// +0xB8 (id 9)  // NAME 3 agree qwen+sonnet: neutral
 	TextEditorGadget *Editor;						// +0xBC ('message', id 7)  // NAME 3 agree qwen+sonnet: neutral
-	UnknownTextGadgetClass *PageEntry;							// +0xC0 ('PAGE_EDIT_log00a' on 'Entry_Field00', id 8)  // NAME 3 agree qwen+sonnet: neutral
+	FontSysEditGadget *PageEntry;							// +0xC0 ('PAGE_EDIT_log00a' on 'Entry_Field00', id 8)  // NAME 3 agree qwen+sonnet: neutral
 	int Page;											// +0xC4 (1-999; the option 'Current_Log_Page')  // NAME 2: what it holds
 	bool DateInserted;									// +0xC8 (a date inserted: the editor redrawn next frame)	// NAME 3 agree qwen+sonnet; was Unknown0C8
 	bool Unknown0C9;									// +0xC9 (the page entry open)	// NAME 1 neutral

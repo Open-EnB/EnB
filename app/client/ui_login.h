@@ -13,7 +13,7 @@ class RenderObjClass;
 class GadgetClass;
 class FlashingGadgetEvent;
 class LoginTaskClass;
-class UnknownTextGadgetClass;
+class FontSysEditGadget;
 class CharacterViewClass;
 typedef CharacterViewClass LoginViewClass;	// NAME 3 agree qwen+sonnet: neutral (D10)
 
@@ -44,8 +44,8 @@ public:
 	LoginTaskClass *Get_Task() { return(Task); }		// NAME 3 agree qwen+sonnet: neutral (D10)
 	LoginTaskClass *Task;								// +0x9C (the character view's +0x14's slot +0x08)  // NAME 3 agree qwen+sonnet: neutral (D10)
 	int AccountMenuStep;										// +0x0A0 (the account menu's step: 11, 12)	// NAME 3 agree qwen+sonnet; was Unknown0A0
-	UnknownTextGadgetClass *NameGadget;						// +0xA4 ('Name_fe01a')  // NAME 3 agree qwen+sonnet: its model's name
-	UnknownTextGadgetClass *PasswordGadget;					// +0xA8 ('Password_fe01a')  // NAME 3 agree qwen+sonnet: its model's name
+	FontSysEditGadget *NameGadget;						// +0xA4 ('Name_fe01a')  // NAME 3 agree qwen+sonnet: its model's name
+	FontSysEditGadget *PasswordGadget;					// +0xA8 ('Password_fe01a')  // NAME 3 agree qwen+sonnet: its model's name
 	bool Unknown0AC;									// +0xAC	// NAME 1 neutral
 	int Unknown0B0;										// +0xB0 (the rejections: 'RejectedOnce', 'RejectedTwice')	// NAME 1 neutral
 	GadgetClass *Buttons[5];							// +0xB4 ('BUTTON_NAME' ..)  // NAME 3 agree qwen+sonnet: neutral (D10)

@@ -259,7 +259,7 @@ class LoginTaskClass;
 
 
 
-// The edit box (the referral's name): textgadg.cpp's UnknownTextGadgetClass (0x80 bytes, constructor 0x6AA810); its cursor
+// The edit box (the referral's name): textgadg.cpp's FontSysEditGadget (0x80 bytes, constructor 0x6AA810); its cursor
 // +0x4C is fontsys_cursor.h's FontSysCursor (Rectangle3DClass::Set_Color 0x6E2A20)
 #include "textgadg.h"
 #include "fontsys_cursor.h"
@@ -541,7 +541,7 @@ bool AvatarSelectionInterface::Process_Input(int key)
 				Enable_Buttons();
 				return false;
 			case 4:
-				ReferralEditBox->Unknown_74(true);
+				ReferralEditBox->Activate(true);
 				return false;
 			case 2:
 				{
@@ -1167,13 +1167,13 @@ void AvatarSelectionInterface::Unknown_55F760()
 		ReferralButtons[i] = new ButtonGadgetClass(robj.Peek(), *Layer, 0x55, 3);
 		Unknown64.Unknown_6870E0(ReferralButtons[i], i + 1, View, 1, 0);
 	}
-	ReferralEditBox = new UnknownTextGadgetClass(this, 20, "ENTRY_NAME_BUDDYREF1", BuddyReferralUI.Peek(), Unknown_B08CAC | Unknown_B08CBC | Unknown_B08CC0, 0);
+	ReferralEditBox = new FontSysEditGadget(this, 20, "ENTRY_NAME_BUDDYREF1", BuddyReferralUI.Peek(), Unknown_B08CAC | Unknown_B08CBC | Unknown_B08CC0, 0);
 	ReferralEditBox->Unknown_28(Layer);
 	ReferralEditBox->Cursor->Set_Color(Vector4(1.0f, 1.0f, 1.0f, 1.0f));
 	ReferralEditBox->Set_Text("", false);
 	ReferralEditBox->Unknown5C = false;
 	ReferralEditBox->TextChanged = true;
-	ReferralEditBox->Unknown_74(true);
+	ReferralEditBox->Activate(true);
 	Unknown64.Unknown_6870E0(ReferralEditBox, 4, View, 1, 0);
 	KeyList.Add(KernelEventClass(0x0D), (void *)2);
 	KeyList.Add(KernelEventClass(0x1B), (void *)1);

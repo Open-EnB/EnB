@@ -44,13 +44,13 @@ void RadioEntryInterface::One_Time()
 		for (int i = 0; i < 5; i++) {
 			Buttons[i] = Add_Button(i + 1, Unknown_B853D0[i], NULL);
 		}
-		PasswordGadget = new UnknownTextGadgetClass(this, 8, "TEXTFIELD00_Cht04", Interface_Mesh(), TEXT_GADGET_FLAGS, 0);
+		PasswordGadget = new FontSysEditGadget(this, 8, "TEXTFIELD00_Cht04", Interface_Mesh(), TEXT_GADGET_FLAGS, 0);
 		PasswordGadget->Set_Text("", 0);
-		UnknownTextGadgetClass *gadget = PasswordGadget;	// NAME 3 agree qwen+sonnet: neutral (D10); a local as the client's registers (0x5E63C0 exact)
+		FontSysEditGadget *gadget = PasswordGadget;	// NAME 3 agree qwen+sonnet: neutral (D10); a local as the client's registers (0x5E63C0 exact)
 		gadget->Unknown5C = true;
 		Unknown64.Unknown_6870E0(PasswordGadget, 7, View, 1, 0);
 		if (State == 2) {
-			ConfirmGadget = new UnknownTextGadgetClass(this, 8, "TEXTFIELD01_Cht04", Interface_Mesh(), TEXT_GADGET_FLAGS, 0);
+			ConfirmGadget = new FontSysEditGadget(this, 8, "TEXTFIELD01_Cht04", Interface_Mesh(), TEXT_GADGET_FLAGS, 0);
 			ConfirmGadget->Set_Text("", 0);
 			ConfirmGadget->Unknown5C = true;
 			Unknown64.Unknown_6870E0(ConfirmGadget, 8, View, 1, 0);
@@ -72,7 +72,7 @@ void RadioEntryInterface::Activate()
 		if (Buttons[0]) {
 			((RenderObjGadgetClass *)Buttons[0])->Unknown_66C360();
 		}
-		PasswordGadget->Unknown_74(true);
+		PasswordGadget->Activate(true);
 		PasswordGadget->Set_Text("", 0);
 		if (State != 2) {
 			UnknownAC = true;
@@ -95,8 +95,8 @@ void RadioEntryInterface::Update_Render()
 		PasswordGadget->Update();
 		if (State == 2 && PasswordGadget->EnterPressed) {
 			PasswordGadget->EnterPressed = false;
-			PasswordGadget->Unknown_74(false);
-			ConfirmGadget->Unknown_74(true);
+			PasswordGadget->Activate(false);
+			ConfirmGadget->Activate(true);
 			ConfirmGadget->Set_Text(NULL, 0);
 			UnknownAC = true;
 		}
@@ -105,17 +105,17 @@ void RadioEntryInterface::Update_Render()
 		ConfirmGadget->Update();
 		if (ConfirmGadget->EnterPressed) {
 			ConfirmGadget->EnterPressed = false;
-			ConfirmGadget->Unknown_74(false);
+			ConfirmGadget->Activate(false);
 		}
 	}
 	if (UnknownAC) {
 		if (State == 2 && ConfirmGadget && !ConfirmGadget->Active) {
-			PasswordGadget->Unknown_74(false);
-			ConfirmGadget->Unknown_74(false);
+			PasswordGadget->Activate(false);
+			ConfirmGadget->Activate(false);
 			Unknown_5E6A20(5);
 			UnknownAC = false;
 		} else if (State != 2 && PasswordGadget && !PasswordGadget->Active) {
-			PasswordGadget->Unknown_74(false);
+			PasswordGadget->Activate(false);
 			Unknown_5E6A20(5);
 			UnknownAC = false;
 		}
@@ -129,10 +129,10 @@ bool RadioEntryInterface::Process_Input(int key)
 		case 1:
 			SoundLibrary::Play_2D_Sound("Roll_Select02b.wav", 2);
 			if (PasswordGadget) {
-				PasswordGadget->Unknown_74(false);
+				PasswordGadget->Activate(false);
 			}
 			if (ConfirmGadget) {
-				ConfirmGadget->Unknown_74(false);
+				ConfirmGadget->Activate(false);
 			}
 			Close();
 
@@ -140,10 +140,10 @@ bool RadioEntryInterface::Process_Input(int key)
 		case 2:
 			SoundLibrary::Play_2D_Sound("fontclick.wav", 2);
 			if (PasswordGadget) {
-				PasswordGadget->Unknown_74(true);
+				PasswordGadget->Activate(true);
 			}
 			if (ConfirmGadget) {
-				ConfirmGadget->Unknown_74(false);
+				ConfirmGadget->Activate(false);
 			}
 			PasswordGadget->Set_Text("", 0);
 			if (State != 2) {
@@ -155,10 +155,10 @@ bool RadioEntryInterface::Process_Input(int key)
 		case 3:
 			SoundLibrary::Play_2D_Sound("fontclick.wav", 2);
 			if (PasswordGadget) {
-				PasswordGadget->Unknown_74(false);
+				PasswordGadget->Activate(false);
 			}
 			if (ConfirmGadget) {
-				ConfirmGadget->Unknown_74(true);
+				ConfirmGadget->Activate(true);
 			}
 			ConfirmGadget->Set_Text("", 0);
 			UnknownAC = true;
@@ -167,10 +167,10 @@ bool RadioEntryInterface::Process_Input(int key)
 		case 5:
 			SoundLibrary::Play_2D_Sound("Roll_Select02b.wav", 2);
 			if (PasswordGadget) {
-				PasswordGadget->Unknown_74(false);
+				PasswordGadget->Activate(false);
 			}
 			if (ConfirmGadget) {
-				ConfirmGadget->Unknown_74(false);
+				ConfirmGadget->Activate(false);
 			}
 			Unknown_5E6A20(key);
 			return(true);
