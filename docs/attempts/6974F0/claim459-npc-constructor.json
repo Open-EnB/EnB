@@ -1,0 +1,57 @@
+{
+  "claim": 459,
+  "baseline": "f4513799fdf82c3901f8b62bd7a68b1bbf559f13",
+  "target": "0x6974F0",
+  "symbol": "StarbaseNPCClass::StarbaseNPCClass",
+  "unit": "app/client/sbase_info.cpp",
+  "compiler": "VC6 SP4, normal app /O2 /Ob2 /GX",
+  "forms": [
+    {
+      "name": "avatar-inline-dtor",
+      "path": "app/shared/avatar_desc.h",
+      "before_sha256": "39d5d4fd8f3dd71b4eb89023abbc2da6e02f56ac0f1c76d7f94e655cd835de26",
+      "after_sha256": "24823ae4e7fef43c05e47b1a504445702b360fe11498adfe00017e22ad7d0e13",
+      "replace": "\tAvatarDescriptionClass(int type, const char *name);\t\t// 0x4BECC0  // NAME 2 [name]: Load_Defaults'\n\tAvatarDescriptionClass(const AvatarDescriptionClass &that);\t\t// 0x4BED80 (16 callers in the UI)\n\tvirtual bool Write(LinearBuffer *buffer);\t\t// +0x00 0x4BF260\n\tvirtual bool Read(LinearBuffer *buffer);\t\t// +0x04 0x4BF550\n\tvirtual int Get_Encoded_Size();\t\t\t\t\t\t\t\t// +0x08 0x4BF910\t// NAME 5 thunk probable; was Get_Size\n",
+      "with": "\tAvatarDescriptionClass(int type, const char *name);\t\t// 0x4BECC0  // NAME 2 [name]: Load_Defaults'\n\tAvatarDescriptionClass(const AvatarDescriptionClass &that);\t\t// 0x4BED80 (16 callers in the UI)\n\t~AvatarDescriptionClass() {} virtual bool Write(LinearBuffer *buffer);\t\t// +0x00 0x4BF260\n\tvirtual bool Read(LinearBuffer *buffer);\t\t// +0x04 0x4BF550\n\tvirtual int Get_Encoded_Size();\t\t\t\t\t\t\t\t// +0x08 0x4BF910\t// NAME 5 thunk probable; was Get_Size\n",
+      "raw_rows": 1,
+      "existing_pairs": 64,
+      "pairs_lost": [
+        "0x53bb50",
+        "0x697aa0"
+      ]
+    },
+    {
+      "name": "name-length",
+      "path": "app/client/sbase_info.cpp",
+      "before_sha256": "fafbebd3a40231dff535f15e384086c831074fb2bde54ad5a265b7af7629c305",
+      "after_sha256": "707887777602b8e433d4b7db485bdf2d1eab2f3e76dd766fe99fc5a411958ac9",
+      "replace": "{\n\tif (name) {\n\t\tName = name;\n\t}\n}\n",
+      "with": "{\n\tif (name) {\n\t\tconst size_t length = strlen(name); Name.assign(name, length);\n\t}\n}\n",
+      "raw_rows": 1,
+      "existing_pairs": 66,
+      "pairs_lost": []
+    },
+    {
+      "name": "nullable-early-return",
+      "path": "app/client/sbase_info.cpp",
+      "before_sha256": "fafbebd3a40231dff535f15e384086c831074fb2bde54ad5a265b7af7629c305",
+      "after_sha256": "01f4f079547dd9f017177afb5c36cc797550d377bb36cbf21a7e8104e3864909",
+      "replace": "\tDesc(desc)\n{\n\tif (name) {\n\t\tName = name;\n\t}\n}\n\n",
+      "with": "\tDesc(desc)\n{\n\tif (name == NULL) return;\n\tName = name;\n\n}\n\n",
+      "raw_rows": 1,
+      "existing_pairs": 66,
+      "pairs_lost": []
+    },
+    {
+      "name": "parameter-order",
+      "path": "app/client/sbase_info.cpp",
+      "before_sha256": "fafbebd3a40231dff535f15e384086c831074fb2bde54ad5a265b7af7629c305",
+      "after_sha256": "0703795ddcf48ae14488fc2d5ecdec515075d8f6d7cf3ceed85cf83cf16464dc",
+      "replace": "\tSlot(slot),\n\tUnknown04(unknown04),\n\tName(\"\"),\n\tBooth(booth),\n\tUnknown1C(unknown1c),\n\tDesc(desc)\n{\n\tif (name) {\n",
+      "with": "\tSlot(slot),\n\tUnknown04(unknown04),\n\tBooth(booth),\n\tUnknown1C(unknown1c),\n\tDesc(desc),\n\tName(\"\")\n{\n\tif (name) {\n",
+      "raw_rows": 1,
+      "existing_pairs": 66,
+      "pairs_lost": []
+    }
+  ]
+}
