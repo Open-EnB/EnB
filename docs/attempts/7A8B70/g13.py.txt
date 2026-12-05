@@ -1,0 +1,23 @@
+HYPOTHESIS = ("OH3 g13: 0x7A8B70: every combination of six real-code toggles that each move the inline state like a dead "
+              "unit (r2 implicit remove conversion, named needs / linked bools, the stale loops as while, the unused map "
+              "local dropped, the gate's implicit conversion), looking for u4's state (the client's calls exactly) or a "
+              "0x60 frame with real code")
+import itertools
+FILE = 'app/client/galaxy_map_render.cpp'
+SYMBOL = 'GalaxyMapRendererClass::Unknown_7A8B70'
+ADDRESS = 0x7A8B70
+
+REM = '\t\t\tRemove_Item(Sectors, RefCountPtr<GalaxyMapRenderItemClass>(render)); continue;\n'
+R2 = (REM, '\t\t\tRemove_Item(Sectors, render); continue;\n')
+NEEDS = ('\t\tif (render->Needs_Update()) {\n', '\t\tbool needs = render->Needs_Update(); if (needs) {\n')
+LINKED = ('\t\tif (!render->Link_Sectors(Sectors)) {\n', '\t\tbool linked = render->Link_Sectors(Sectors); if (!linked) {\n')
+STW = ('\tfor (CONTAINER::iterator it = container.begin(); it != container.end(); ) {\n\t\tRefCountPtr<GalaxyMapDataClass> data',
+       '\tCONTAINER::iterator it = container.begin(); while (it != container.end()) {\n\t\tRefCountPtr<GalaxyMapDataClass> data')
+NOMAP = ('\tGalaxyMapClient *map = GalaxyMap;\n', '\n')
+GI = '\t\t\tRefCountPtr<GalaxyMapRenderItemClass> item(render);\t// NAME 2 builder\n\t\t\tRemove_Item(Gates, item);\n'
+GIMP = (GI, '\n\t\t\tRemove_Item(Gates, render);\n')
+T = [('r2', R2), ('nd', NEEDS), ('lk', LINKED), ('stw', STW), ('nm', NOMAP), ('gi', GIMP)]
+FORMS = {}
+for n in range(1, len(T) + 1):
+    for combo in itertools.combinations(T, n):
+        FORMS['_'.join(c[0] for c in combo)] = [c[1] for c in combo]
