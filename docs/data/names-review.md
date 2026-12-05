@@ -26581,6 +26581,9 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `SortCountdown` | `app/wwudp/bandwidthaccounting.cpp:98` | 0xBB13EC |
 | 2 | `start` | `app/wwudp/cordcon.cpp:276` | builder: the first channel index searched (odd for the client, even for the server) |
 | 2 | `channels` | `app/wwudp/cordcon.cpp:281` | builder: the channel array |
+| 2 | `Read_Byte` | `app/wwudp/cordcon.cpp:969` | builder: what it does, as Cord_Get_Small; was Cord_Get_Byte |
+| 2 | `in` | `app/wwudp/cordcon.cpp:969` | builder: parameter of Read_Byte |
+| 2 | `value` | `app/wwudp/cordcon.cpp:969` | builder: parameter of Read_Byte |
 | 2 | `acks` | `app/wwudp/cordcon.cpp:975` | builder: the ack entries that follow the header |
 | 2 | `msg` | `app/wwudp/cordcon.cpp:976` | builder: the ReceiveList entry the scans read through getPointer |
 | 2 | `pos` | `app/wwudp/cordcon.cpp:990` | builder: the read offset into data, past the 10-byte CordHeader |

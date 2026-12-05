@@ -965,9 +965,9 @@ bool CordCon::examinePacket(unsigned char *data, int datalen)
 
 
 
-
-
-// 0x851AE0 NOT EXACT: register (residue 11, 6 while the type and fragment bytes were read through an inlined byte reader (two inline expansions after the resend erase keep CordMessage's scalar deleting dtor out of line, as the client; the ack and resend-count reads carry no budget), 14 before the counter was read through CordHeader and swapped in place: the ack-loop preheader; the last three ReceiveList loops read Length(), as wlib's length(); attempts.py show 0x851AE0; explain.py's relocation row is flush through its thunk 0x406B54; behaviour the client's, the file's notes)
+// The block's type and fragment-index bytes are read through an inlined byte reader. The client's inline budget evidences an inlined call at exactly those two sites: only with both does CordMessage's scalar deleting dtor (0x84F1D0, push 0) stay out of line after the resend erase in handlePacket (subset diagnosis, attempts.py show 0x851AE0); the ack-count and resend-count reads carry no budget and are direct. The client has no copy and no name: Cord_Get_Small / Cord_Get_Seq are overloads of one unknown name (thunk order), so a byte overload of that reader family is plausible; the name here is ours.
+static inline int Read_Byte(const unsigned char *in, unsigned char *value) { *value = *in; return 1; }	// NAME 2 builder [in 2, value 2]: what it does, as Cord_Get_Small; was Cord_Get_Byte
+// 0x851AE0 NOT EXACT: register (residue 6 with Read_Byte at the type and fragment-index reads only (11 with every read direct), 14 before the counter was read through CordHeader and swapped in place: the ack-loop preheader; the last three ReceiveList loops read Length(), as wlib's length(); attempts.py show 0x851AE0; explain.py's relocation row is flush through its thunk 0x406B54; behaviour the client's, the file's notes)
 bool CordCon::handlePacket(unsigned char *data, int datalen)
 {
 	WWPROFILE("CordCon::handlePacket");
@@ -1174,7 +1174,7 @@ bool CordCon::handlePacket(unsigned char *data, int datalen)
 		pos += Cord_Get_Seq(data + pos, &seq);
 		unsigned int first = seq;	// NAME 2 builder: the first fragment's seq
 		unsigned char type;
-		type = data[pos++];
+		pos += Read_Byte(data + pos, &type);
 		if (channel >= Channels_.size()) {
 			Add_Channels((int)((channel - Channels_.size()) + 3) & ~1);
 		}
@@ -1186,7 +1186,7 @@ bool CordCon::handlePacket(unsigned char *data, int datalen)
 		int frag;	// NAME 2 builder: the fragment index
 		unsigned char fragindex;	// NAME 2 builder; was fb: the fragment index byte as read
 		if (isfrag) {
-			fragindex = data[pos++];
+			pos += Read_Byte(data + pos, &fragindex);
 			frag = fragindex;
 			first = seq - frag;
 			if (size <= (frag + 1) * CORD_FRAGMENT_SIZE) {
