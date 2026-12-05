@@ -1,0 +1,33 @@
+{
+ "claims": [
+  {
+   "builder": "coord",
+   "funcs": [
+    "0x850C70",
+    "0x8514D0",
+    "0x851AE0",
+    "0x853A30"
+   ],
+   "holder": "dan51588",
+   "kind": "pr",
+   "model": "claude-opus-5-5",
+   "pr": 456,
+   "unit": "app\\wwudp\\cordcon.cpp",
+   "updated_at": "2026-12-05T04:24:20Z"
+  },
+  {
+   "builder": "coord",
+   "funcs": [
+    "0x8586D0"
+   ],
+   "holder": "dan51588",
+   "kind": "pr",
+   "model": "claude-opus-5-5",
+   "pr": 456,
+   "unit": "app\\wwudp\\cordmgr.cpp",
+   "updated_at": "2026-12-05T04:24:20Z"
+  }
+ ],
+ "generated": "2026-12-05T09:02:05Z",
+ "v": 1
+}
