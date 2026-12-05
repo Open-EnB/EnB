@@ -1374,7 +1374,7 @@ bit8 CordMgr::Process_ACK1_Packet(uint8 *data, int len, sockaddr_in &from, UDP *
 		if (c->Ip == ntohl(from.sin_addr.s_addr) && c->Port == ntohs(from.sin_port)
 			&& c->Session == session && c->State == CordConnectingClass::STATE_SEND_SYN1) {
 			if (word1 == 0 && word2 == 0) {
-				c->State = CordConnectingClass::STATE_ABORTED;		// (the client's: an unencrypted server)
+				c->State = CordConnectingClass::STATE_ABORTED;		// both cookie words 0 (0x85A64F): refused; no more SYN2, the 60 s time-out closes it (a zero key takes the else-if below)
 				break;
 			}
 			BigInt zero;
@@ -1599,8 +1599,8 @@ void CordMgr::Set_Buffers(UDP *udp)
 
 // Compute_Ticks' field writes (inlined): through a pointer, so VC6 keeps every store in source order (written
 // straight into the array, the digest's zero stores move above the last field's).
-static inline void Cord_Put_Short(unsigned char *p, unsigned short value) { *(unsigned short *)p = htons(value); }	// device (D302): inline-helper, holds 0x85A220 (a packed struct or cast stores through one pointer: res 15-23, cm1 b6)  // NAME 2 builder: what it does
-static inline void Cord_Put_Long(unsigned char *p, unsigned long value) { *(unsigned long *)p = htonl(value); }	// device (D302): inline-helper, holds 0x85A220 (a packed struct or cast stores through one pointer: res 15-23, cm1 b6)  // NAME 2 builder: what it does
+static inline void Cord_Put_Short(unsigned char *p, unsigned short value) { *(unsigned short *)p = htons(value); }	// device (D302): inline-helper, holds 0x85A220 (a packed struct or cast stores through one pointer: res 15-23, cm1 b6)  // NAME 2 builder [p 2, value 2]: what it does
+static inline void Cord_Put_Long(unsigned char *p, unsigned long value) { *(unsigned long *)p = htonl(value); }	// device (D302): inline-helper, holds 0x85A220 (a packed struct or cast stores through one pointer: res 15-23, cm1 b6)  // NAME 2 builder [p 2, value 2]: what it does
 
 // 0x85A220 (no caller; in the client after Process_CORD_Packet): the six values in network order, then
 // Unknown04 (Init's random word), 22 bytes in a zeroed 512-byte block, hashed by WWOnline's SHA-1 0x8B4A90;
