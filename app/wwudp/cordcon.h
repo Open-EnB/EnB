@@ -28,8 +28,8 @@
 **	Layout: the client's, member for member (CordCon 0xC0 bytes, constructor 0x84F640; the channel
 **	0x78, constructor 0x84DFC0; the message records 0x30), from the constructors and the code
 **	that uses them. The client's lists are WWOnline's wlib LinkedList / ArrayList, inlined
-**	(the bounds-checked get with a cached cursor); the arrays are wlib's ArrayList (D73), CordListClass
-**	below is a stand-in for LinkedList with its layout.
+**	(the bounds-checked get with a cached cursor): wlib's own headers (thunk order: LinkedList<CordMessage>,
+**	LNode<CordMessage> and ArrayList<uint32>).
 */
 
 
@@ -45,6 +45,7 @@
 #include <string.h>
 #include "mempool.h"
 #include "..\..\libs\wwonline\wlib\arraylist.h"	// after mempool.h: WWLib's bittype.h first (wstypes.h)
+#include "..\..\libs\wwonline\wlib\linkedlist.h"
 #include "..\..\libs\wwonline\wlib\xtime.h"
 
 class UDP;
@@ -108,287 +109,6 @@ struct CordGoAwayPacket	// NAME 2 [CordGoAwayPacket]: what it is
 
 #define CORD_MAX_PACKET				500	// NAME 2 [CORD_MAX_PACKET]: pumpInternal's datagram limit (examinePacket: < 0x1F5)
 
-// Stand-ins with the layout of WWOnline's wlib LinkedList<T> (0x14 bytes: Entries, Head, Tail,
-// Current, CurIndex; nodes {T, Next, Prev}) and ArrayList<T> (0xC: Entries_, Slots_, Vector_),
-// whose inlined code the client has (EA's copy: Generals Tools\matchbot\wlib). Not EA's code:
-// only what CordCon needs, with the same field order and the cursor lookup of getPointer.
-template <class T> class CordListClass		// NAME 1 [CordListClass]: stand-in for wlib's LinkedList<T>
-{
-public:
-	struct NodeType { T Node; NodeType *Next; NodeType *Prev; };
-	// wlib's order (the client's stores: Entries, Current, Tail, Head, then CurIndex; 0x84E170)
-	CordListClass() { Entries = 0; Head = Tail = Current = 0; CurIndex = -1; }
-	// wlib's operator= (no caller: Copy 0x84E260 writes the Clear / getPointer / Add loop itself)
-	CordListClass<T> &operator=(const CordListClass<T> &other)
-	{
-		CordListClass<T> &from = (CordListClass<T> &)other;
-		Clear();
-		for (int i = 0; i < from.Entries; i++) {
-			Add_Tail(*from.Get(i));
-		}
-		return *this;
-	}
-	~CordListClass() { Clear(); }
-	void Clear()
-	{
-		NodeType *temp = Head;
-		while (temp) {
-			NodeType *del = temp;
-			temp = temp->Next;
-			delete del;
-		}
-		Entries = 0;
-		CurIndex = -1;
-		Head = Tail = Current = 0;
-	}
-	int Length() const { return Entries; }
-	T *Get(int pos)
-	{
-		if (Entries == 0 || pos < 0 || pos >= Entries) {
-			return 0;
-		}
-		if (pos == 0) {
-			return &Head->Node;
-		}
-		if (pos == Entries - 1) {
-			return &Tail->Node;
-		}
-		if (pos == CurIndex) {
-			return &Current->Node;
-		}
-		if (pos == CurIndex + 1) {
-			CurIndex++;
-			Current = Current->Next;
-			return &Current->Node;
-		}
-		if (pos == CurIndex - 1) {
-			CurIndex--;
-			Current = Current->Prev;
-			return &Current->Node;
-		}
-		NodeType *n = Head->Next;
-		for (int i = 1; i < pos; i++) {
-			n = n->Next;
-		}
-		Current = n;
-		CurIndex = pos;
-		return &n->Node;
-	}
-	// wlib's addTail: add at the end (inline, as wlib's; the client calls add 0x84F220).
-	bool getPointer(T **node, int pos)
-	{
-		if ((node == 0) || (Entries == 0))
-			return false;
-		NodeType *item;
-		if (pos < 0)
-			return false;
-		if (pos >= Entries)
-			return false;
-		if (pos == 0) {
-			*node = &(Head->Node);
-			return true;
-		} else if (pos == Entries - 1) {
-			*node = &(Tail->Node);
-			return true;
-		}
-		if (pos == CurIndex) {
-			*node = &(Current->Node);
-			return true;
-		} else if (pos == CurIndex + 1) {
-			*node = &(Current->Next->Node);
-			CurIndex++;
-			Current = Current->Next;
-			return true;
-		} else if (pos == CurIndex - 1) {
-			*node = &(Current->Prev->Node);
-			CurIndex--;
-			Current = Current->Prev;
-			return true;
-		}
-		item = Head->Next;
-		for (int i = 1; i < pos; i++) {
-			item = item->Next;
-		}
-		*node = &(item->Node);
-		CurIndex = pos;
-		Current = item;
-		return true;
-	}
-	bool Add_Tail(const T &v, T **newnodeptr = 0)
-	{
-		return Add(v, Entries, newnodeptr);
-	}
-	bool Add(const T &node, int pos, T **newnodeptr = 0);
-	bool Remove(T &node, int pos);
-	// wlib's remove(pos): a temporary T for remove(node, pos) (inline: read 0x850FD0 constructs it,
-	// calls 0x856500 and destroys it)
-	bool Remove(int pos)
-	{
-		T temp_node;
-		return Remove(temp_node, pos);
-	}
-public:
-	int Entries;			// +0x00 NAME 4: wlib's name (EA's Generals Tools matchbot wlib)
-	NodeType *Head;			// +0x04 NAME 4: wlib's name (EA's Generals Tools matchbot wlib)
-	NodeType *Tail;			// +0x08 NAME 4: wlib's name (EA's Generals Tools matchbot wlib)
-	NodeType *Current;		// +0x0C NAME 4: wlib's name (EA's Generals Tools matchbot wlib)
-	int CurIndex;			// +0x10 NAME 4: wlib's name (EA's Generals Tools matchbot wlib)
-};
-
-// 0x84F220: wlib's LinkedList<T>::add (EA's Generals Tools\matchbot\wlib\linkedlist.h), out of line
-// in the client: the new node goes at the zero-based slot pos, the others move down one.
-template <class T>
-bool CordListClass<T>::Add(const T &node, int pos, T **newnodeptr)
-{
-	NodeType *temp;
-	NodeType *item;
-
-	if (pos < 0)
-		pos = 0;
-	if (pos > Entries)
-		pos = Entries;
-
-	item = (NodeType *)new NodeType;
-	item->Node = node;
-	item->Prev = 0;
-	item->Next = 0;
-
-	if (newnodeptr)
-		*newnodeptr = &(item->Node);
-
-	if ((pos == 0) || (pos == Entries)) {
-		if (pos == 0) {
-			item->Next = Head;
-			if (Head)
-				Head->Prev = item;
-			Head = item;
-		}
-		if (pos == Entries) {
-			item->Prev = Tail;
-			if (Tail)
-				Tail->Next = item;
-			Tail = item;
-		}
-		Entries++;
-		Current = item;
-		CurIndex = pos;
-		return true;
-	}
-
-	if (pos == CurIndex) {
-		item->Next = Current;
-		item->Prev = Current->Prev;
-		Current->Prev = item;
-		item->Prev->Next = item;
-		Current = item;
-		Entries++;
-		return true;
-	}
-	if (pos == CurIndex + 1) {
-		item->Next = Current->Next;
-		item->Prev = Current;
-		Current->Next = item;
-		item->Next->Prev = item;
-		Current = item;
-		CurIndex++;
-		Entries++;
-		return true;
-	}
-
-	temp = Head->Next;
-	for (int i = 1; i < pos; i++) {
-		temp = temp->Next;
-	}
-	item->Next = temp;
-	item->Prev = temp->Prev;
-	temp->Prev = item;
-	item->Prev->Next = item;
-	Current = item;
-	CurIndex = pos;
-	Entries++;
-
-	return true;
-}
-
-// 0x856500: wlib's LinkedList<T>::remove(node, pos) (EA's Generals Tools\matchbot\wlib\linkedlist.h),
-// out of line in the client: the node at the zero-based slot pos (clamped) is copied to node and
-// freed, the cursor left on its neighbour.
-template <class T>
-bool CordListClass<T>::Remove(T &node, int pos)
-{
-	NodeType *item;
-
-	if (Entries == 0)
-		return false;
-
-	if (pos < 0)
-		pos = 0;
-	if (pos >= Entries)
-		pos = Entries - 1;
-
-	if ((pos == 0) || (pos == Entries - 1)) {	// Both can be true for a 1 item list
-		if (pos == 0) {
-			item = Head;
-			if (item->Next)
-				item->Next->Prev = 0;
-			Head = item->Next;
-			node = item->Node;
-			Current = Head;
-			CurIndex = 0;
-		}
-		if (pos == Entries - 1) {
-			item = Tail;
-			if (item->Prev)
-				item->Prev->Next = 0;
-			Tail = item->Prev;
-			node = item->Node;
-			Current = Tail;
-			CurIndex = Entries - 2;
-		}
-		delete (item);
-		Entries--;
-		return true;
-	}
-
-	if (pos == CurIndex) {
-		item = Current;
-		item->Prev->Next = item->Next;
-		item->Next->Prev = item->Prev;
-		Current = item->Next;
-		node = item->Node;
-		delete (item);
-		Entries--;
-		return true;
-	}
-
-	if (pos == CurIndex + 1) {
-		item = Current->Next;
-		item->Prev->Next = item->Next;
-		item->Next->Prev = item->Prev;
-		Current = item->Next;
-		CurIndex++;
-		node = item->Node;
-		delete (item);
-		Entries--;
-		return true;
-	}
-
-	item = Head->Next;	// Can start at node '1' because head was special cased
-	for (int i = 1; i < pos; i++) {
-		item = item->Next;
-	}
-
-	item->Prev->Next = item->Next;
-	item->Next->Prev = item->Prev;
-	Current = item->Next;
-	CurIndex = pos;
-	node = item->Node;
-	delete (item);
-	Entries--;
-
-	return true;
-}
-
 // One message, sent or received (0x30 bytes in the client: the records of a channel's send queue
 // and sent list, and the nodes of its receive list; write 0x850C70, handlePacket 0x851AE0).
 class CordMessage  // NAME 5: thunk order A, binary.md 5.11
@@ -434,9 +154,9 @@ public:
 	unsigned int Expected;						// NAME 2: +0x38 mode 3: the first sequence number not received in order
 	unsigned int NextSequenced;					// NAME 2: +0x3C mode 4: older ones are dropped
 	unsigned int LastReceivedSeq;						// NAME 3 agree qwen+sonnet; was LastSeq: +0x40
-	CordListClass<CordMessage> ReceiveList;	// NAME 3 agree qwen+sonnet; was Incoming: +0x44 received, not read
-	ArrayList<unsigned int> ToAck;			// NAME 2: +0x58
-	ArrayList<unsigned int> ResendRequests;		// NAME 3 agree qwen+sonnet; was Missing: +0x64 resend requests to send
+	LinkedList<CordMessage> ReceiveList;	// NAME 3 agree qwen+sonnet; was Incoming: +0x44 received, not read
+	ArrayList<uint32> ToAck;			// NAME 2: +0x58
+	ArrayList<uint32> ResendRequests;		// NAME 3 agree qwen+sonnet; was Missing: +0x64 resend requests to send
 	int Index;									// NAME 2: +0x70
 	bool IsClosed;								// +0x74 NAME 2: write() refuses while set; the constructor sets it, openc clears it
 };
@@ -471,7 +191,7 @@ public:
 	Xtime RoundStart;					// NAME 2: +0x18
 	int Round;							// NAME 2: +0x20
 	int RoundTrip;						// NAME 2: +0x24 ms, 300 at first
-	ArrayList<unsigned int> Unknown28;		// +0x28 (a wlib ArrayList: cleared and freed by the destructor only; unsigned int: the client's funclets destroy it with ArrayList<unsigned int>'s 0x84EE60)  // NAME 1 neutral: only cleared and freed
+	ArrayList<uint32> Unknown28;		// +0x28 (a wlib ArrayList: cleared and freed by the destructor only; the client's funclets destroy it with ArrayList<uint32>'s 0x84EE60)  // NAME 1 neutral: only cleared and freed
 	int LastPeak;						// NAME 2: +0x34 the last round's BytesInFlight peak
 	int Peak;							// NAME 2: +0x38
 	Xtime RateWindowStart;					// NAME 3 agree qwen+sonnet; was SecondStart: +0x3C

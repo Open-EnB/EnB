@@ -26,7 +26,7 @@ static inline void Reset_Channel(CordChannel *c)	// NAME 2: Reset's body
 	c->NextSequenced = 0;
 	c->LastReceivedSeq = 0;
 	c->Queue.clear();
-	c->ReceiveList.Clear();
+	c->ReceiveList.clear();
 	c->Sent.clear();
 	c->ToAck.clear();
 	c->ResendRequests.clear();
@@ -52,17 +52,9 @@ CordChannel &CordChannel::operator=(const CordChannel &other)
 	return *this;
 }
 
-// Sent's count in Copy, a layer over size(): the client calls vector::size() out of line there (both
-// loop tests) and inlines Queue's.
-static inline unsigned int Message_Count(const std::vector<CordMessage> &messages)	// device (D302): inline-helper, holds 0x84E260  // NAME 2 builder [messages 2]: what it returns
-{
-	return messages.size();
-}
-
-// 0x84E260: member by member in the client's order (the arrays through wlib's operator=, Incoming
-// through Clear / getPointer / Add, the vectors by clear / push_back, their erase / insert out of line as
-// the client); exact only with Sent's loop tests through Message_Count and one dead size() read after the
-// loop (D302 devices: no real form found), which send its size() and push_back's insert out of line as the client.
+// 0x84E260: member by member in the client's order (the arrays through wlib's operator=, the receive
+// list through clear / getPointer / addTail, the vectors by clear / push_back, their erase / insert out of
+// line as the client).
 void CordChannel::Copy(const CordChannel &other)
 {
 	if (this == &other) {
@@ -81,18 +73,17 @@ void CordChannel::Copy(const CordChannel &other)
 	ToAck = from.ToAck;
 	ResendRequests = from.ResendRequests;
 	IsClosed = from.IsClosed;
-	CordMessage *p; int j; ReceiveList.Clear();
-	for (j = 0; j < from.ReceiveList.Entries; j++) { from.ReceiveList.getPointer(&p, j); ReceiveList.Add_Tail(*p); }
+	CordMessage *p; int j; ReceiveList.clear();
+	for (j = 0; j < from.ReceiveList.length(); j++) { from.ReceiveList.getPointer(&p, j); ReceiveList.addTail(*p); }
 	unsigned int i;
 	Queue.clear();
 	for (i = 0; i < from.Queue.size(); i++) {
 		Queue.push_back(from.Queue[i]);
 	}
 	Sent.clear();
-	for (i = 0; i < Message_Count(from.Sent); i++) {
+	for (i = 0; i < from.Sent.size(); i++) {
 		Sent.push_back(from.Sent[i]);
 	}
-	(void)from.Sent.size();	// device (D302): dead-read, holds 0x84E260
 	Index = from.Index;
 }
 
@@ -121,7 +112,7 @@ void CordChannel::Reset()
 	NextSequenced = 0;
 	LastReceivedSeq = 0;
 	Queue.clear();
-	ReceiveList.Clear();
+	ReceiveList.clear();
 	Sent.clear();
 	ToAck.clear();
 	ResendRequests.clear();
@@ -137,9 +128,9 @@ void CordChannel::Reset()
 **    (rounded up to 4), so an 8-byte contribution (one object with both) gets one zero (nav_list_builder.obj's
 **    allocator and guard, the same code forms, keep theirs at 0xB6CD10). Two 4-byte contributions get none:
 **    two objects, the pool's and cordcon.cpp's (which ends with the guard);
-**  - the template instantiations this code needs (vector<CordMessage> 0x84E8A0-0x84EDB0, CordListClass's
-**    destructor 0x84EDF0, ArrayList<unsigned>, std::copy / fill / copy_backward, CordMessage's
-**    operator= 0x84F150, CordListClass::Add 0x84F220, ArrayList::get / add 0x84F440 / 0x84F480) sit between
+**  - the template instantiations this code needs (vector<CordMessage> 0x84E8A0-0x84EDB0, LinkedList's
+**    destructor 0x84EDF0, ArrayList<uint32>, std::copy / fill / copy_backward, CordMessage's
+**    operator= 0x84F150, LinkedList::add 0x84F220, ArrayList::get / add 0x84F440 / 0x84F480) sit between
 **    Reset 0x84E770 and CordCon's constructor 0x84F640: VC6 emits a translation unit's instantiations after
 **    its own functions (one cordcon.obj put them after CordCon's code, 0x855D20 in the all trial), so the
 **    client's object ends at 0x84F640;
