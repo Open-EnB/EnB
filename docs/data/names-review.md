@@ -7,11 +7,11 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 
 | Score | Meaning | Names | Of them in the old form |
 |---|---|---|---|
-| 5 | the client names it (a string, RTTI, an assert, `__FILE__`, the thunk order) | 3780 | 644 |
+| 5 | the client names it (a string, RTTI, an assert, `__FILE__`, the thunk order) | 3790 | 644 |
 | 4 | unused | 0 | 0 |
-| 3 | two models agree, and the name follows the conventions | 6136 | 0 |
-| 2 | one namer's description of what it is or does | 9535 | 3074 |
-| 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 17353 | 4730 |
+| 3 | two models agree, and the name follows the conventions | 6134 | 0 |
+| 2 | one namer's description of what it is or does | 9620 | 3074 |
+| 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 17331 | 4720 |
 
 ## For review (score 3 and below)
 
@@ -17187,6 +17187,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_466920Class` | `app/shared/unknown_466920.cpp:7` | untagged neutral name |
 | 1 | `unknown_466920.h` | `app/shared/unknown_466920.h:14` | neutral (D10): the client's file is not known |
 | 1 | `Unknown_466920Class` | `app/shared/unknown_466920.h:20` | neutral (D10): its file is not known |
+| 1 | `Unknown_466920Class` | `app/shared/unknown_466920.h:23` | neutral: its class is not known (D10); floats, not Vector3: both callers (0x7B99C0, 0x7C3AC0) push each channel as Line3DClass's own (r, g, b) (a Vector3 by value loses 0x7C3AC0) |
 | 1 | `Unknown_In_Scene` | `app/shared/unknown_466920.h:30` | what it returns |
 | 1 | `LandClass::Lightmap_Thread` | `app/shared/unknown_46c730.cpp:51` | unknown; deletes a global object (0xBDC0D8) and clears it; called by the land's dtor only |
 | 1 | `Unknown120` | `app/shared/unknown_46c730.cpp:174` | untagged neutral name |
@@ -17669,6 +17670,22 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `Color2` | `app/client/bar2d.h:52` | Set_Colors' order |
 | 2 | `Color3` | `app/client/bar2d.h:53` | Set_Colors' order |
 | 2 | `bar3d.h` | `app/client/bar3d.h:17` | d24: the header of bar3d.cpp |
+| 2 | `r0` | `app/client/bar3d.h:30` | builder: parameter of x6B7DE0 |
+| 2 | `g0` | `app/client/bar3d.h:30` | builder: parameter of x6B7DE0 |
+| 2 | `b0` | `app/client/bar3d.h:30` | builder: parameter of x6B7DE0 |
+| 2 | `a0` | `app/client/bar3d.h:30` | builder: parameter of x6B7DE0 |
+| 2 | `r1` | `app/client/bar3d.h:30` | builder: parameter of x6B7DE0 |
+| 2 | `g1` | `app/client/bar3d.h:30` | builder: parameter of x6B7DE0 |
+| 2 | `b1` | `app/client/bar3d.h:30` | builder: parameter of x6B7DE0 |
+| 2 | `a1` | `app/client/bar3d.h:30` | builder: parameter of x6B7DE0 |
+| 2 | `height` | `app/client/bar3d.h:30` | builder: parameter of x6B7DE0 |
+| 2 | `width` | `app/client/bar3d.h:30` | builder: parameter of x6B7DE0 |
+| 2 | `height_scale` | `app/client/bar3d.h:30` | builder: parameter of x6B7DE0 |
+| 2 | `width_scale` | `app/client/bar3d.h:30` | builder: parameter of x6B7DE0 |
+| 2 | `offset` | `app/client/bar3d.h:30` | builder: parameter of x6B7DE0 |
+| 2 | `offset_scale` | `app/client/bar3d.h:30` | builder: parameter of x6B7DE0 |
+| 2 | `percent` | `app/client/bar3d.h:30` | builder: parameter of x6B7DE0 |
+| 2 | `rate` | `app/client/bar3d.h:30` | builder: parameter of x6B7DE0 |
 | 2 | `Class_ID` | `app/client/bar3d.h:36` | E&B's class id |
 | 2 | `Offset` | `app/client/bar3d.h:51` | what it is |
 | 2 | `Height` | `app/client/bar3d.h:53` | what it is |
@@ -18161,11 +18178,37 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `CockpitCameraGadgetClass` | `app/client/ctrngadg.h:28` | builder: what the cockpit passes (0, 0, 640, 480) |
 | 2 | `Is_Over` | `app/client/ctrngadg.h:30` | d24: override of the NAME 5 virtual |
 | 2 | `debris.h` | `app/client/debris.h:16` | d24: the header of debris.cpp |
-| 2 | `all` | `app/client/debris.h:31` | builder: parameter of DebrisFieldClass |
+| 2 | `spacing` | `app/client/debris.h:31` | builder: parameter of DebrisFieldClass |
+| 2 | `size` | `app/client/debris.h:31` | builder: parameter of DebrisFieldClass |
+| 2 | `min_dist` | `app/client/debris.h:31` | builder: parameter of DebrisFieldClass |
+| 2 | `max_dist` | `app/client/debris.h:31` | builder: parameter of DebrisFieldClass |
+| 2 | `r` | `app/client/debris.h:31` | builder: parameter of DebrisFieldClass |
+| 2 | `g` | `app/client/debris.h:31` | builder: parameter of DebrisFieldClass |
+| 2 | `b` | `app/client/debris.h:31` | builder: parameter of DebrisFieldClass |
+| 2 | `a` | `app/client/debris.h:31` | builder: parameter of DebrisFieldClass |
+| 2 | `additive` | `app/client/debris.h:31` | builder: parameter of DebrisFieldClass |
+| 2 | `texture` | `app/client/debris.h:31` | builder: parameter of DebrisFieldClass |
+| 2 | `fade_in` | `app/client/debris.h:31` | builder: parameter of DebrisFieldClass |
+| 2 | `fade_out` | `app/client/debris.h:31` | builder: parameter of DebrisFieldClass |
+| 2 | `primitive` | `app/client/debris.h:31` | builder: parameter of DebrisFieldClass |
+| 2 | `rows_columns_log2` | `app/client/debris.h:31` | builder: parameter of DebrisFieldClass |
+| 2 | `blur_time` | `app/client/debris.h:31` | builder: parameter of DebrisFieldClass |
 | 2 | `Class_ID` | `app/client/debris.h:37` | E&B's class id |
 | 2 | `Render` | `app/client/debris.h:39` | builder: RenderObjClass's Render |
 | 2 | `rinfo` | `app/client/debris.h:39` | builder: parameter of Render |
+| 2 | `r` | `app/client/debris.h:43` | builder: parameter of Set_Color |
+| 2 | `g` | `app/client/debris.h:43` | builder: parameter of Set_Color |
+| 2 | `b` | `app/client/debris.h:43` | builder: parameter of Set_Color |
+| 2 | `Get_Spacing` | `app/client/debris.h:43` | builder: parameter of Set_Color |
+| 2 | `Get_Size` | `app/client/debris.h:43` | builder: parameter of Set_Color |
+| 2 | `Get_Min_Dist` | `app/client/debris.h:43` | builder: parameter of Set_Color |
+| 2 | `Get_Max_Dist` | `app/client/debris.h:43` | builder: parameter of Set_Color |
+| 2 | `Get_Color` | `app/client/debris.h:43` | builder: parameter of Set_Color |
+| 2 | `Get_Alpha` | `app/client/debris.h:43` | builder: parameter of Set_Color |
 | 2 | `Size` | `app/client/debris.h:46` | the key's |
+| 2 | `r` | `app/client/debrsint.cpp:33` | builder: the R key; floats, not a Vector3: the client keeps R, G, B in separate, non-adjacent locals and pushes each |
+| 2 | `r` | `app/client/debrsint.cpp:211` | builder: the red channel; floats, not a Vector3 local: a Vector3 loses 0x53D9F0 |
+| 2 | `red` | `app/client/debrsint.cpp:261` | builder: the R key's value; floats, not a Vector3 local or reference: the client copies each channel to its own slot (a Vector3 loses 0x53DDE0) |
 | 2 | `DebrisInt::Set_Spacing` | `app/client/debrsint.cpp:313` | builder |
 | 2 | `spacing` | `app/client/debrsint.cpp:313` | builder: parameter of DebrisInt::Set_Spacing |
 | 2 | `DebrisInt::Set_Size` | `app/client/debrsint.cpp:328` | builder |
@@ -26523,6 +26566,13 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `name` | `app/shared/unknown_45e3f0.cpp:25` | the base's / Get_Name's |
 | 2 | `proto` | `app/shared/unknown_45e3f0.cpp:25` | the base's / Get_Name's |
 | 2 | `Name` | `app/shared/unknown_45e3f0.cpp:30` | Get_Name's |
+| 2 | `start` | `app/shared/unknown_466920.h:23` | builder: parameter of Unknown_466920Class |
+| 2 | `end` | `app/shared/unknown_466920.h:23` | builder: parameter of Unknown_466920Class |
+| 2 | `width` | `app/shared/unknown_466920.h:23` | builder: parameter of Unknown_466920Class |
+| 2 | `r` | `app/shared/unknown_466920.h:23` | builder: parameter of Unknown_466920Class |
+| 2 | `g` | `app/shared/unknown_466920.h:23` | builder: parameter of Unknown_466920Class |
+| 2 | `b` | `app/shared/unknown_466920.h:23` | builder: parameter of Unknown_466920Class |
+| 2 | `opacity` | `app/shared/unknown_466920.h:23` | builder: parameter of Unknown_466920Class |
 | 2 | `LandHorizonTable` | `app/shared/unknown_46c730.cpp:45` | per direction and per horizon angle step (256), the sky area term and the sun term (0xBDC0E8); |
 | 2 | `LandHorizonTable` | `app/shared/unknown_46c730.cpp:48` | builder: what it holds |
 | 2 | `LandDirectionX` | `app/shared/unknown_46c730.cpp:389` | the eight compass directions' unit vectors x (1 - 1/sqrt 2) mixes, per direction (0xAE97BC, 0xAE97DC) |
@@ -27085,7 +27135,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 3 | `x6B6900` | `app/client/bar2d.h:29` | agree qwen+sonnet: what it does with them |
 | 3 | `Height` | `app/client/bar2d.h:49` | agree qwen+sonnet: what it is |
 | 3 | `Bar3DClass` | `app/client/bar3d.h:25` | agree qwen+sonnet: bar3d.cpp's class (the file name, Westwood's Class suffix, Rectangle3DClass's precedent) |
-| 3 | `all parameters 2 builder 3 agree qwen+sonnet 3 agree qwen+sonnet` | `app/client/bar3d.h:30` | agree qwen+sonnet: what it does with them |
+| 3 | `x6B7DE0` | `app/client/bar3d.h:30` | agree qwen+sonnet: what it does with them |
 | 3 | `Set_Target` | `app/client/bar3d.h:44` | agree qwen+sonnet: what it does |
 | 3 | `Set_Colors` | `app/client/bar3d.h:45` | agree qwen+sonnet: what it does |
 | 3 | `Target` | `app/client/bar3d.h:50` | agree qwen+sonnet: what it is |
@@ -27417,16 +27467,15 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 3 | `LastY` | `app/client/ctrngadg.h:35` | agree qwen+sonnet; was Unknown4C |
 | 3 | `Hash_Table` | `app/client/debris.cpp:14` | agree qwen+sonnet; was Unknown_B92080: neutral (D10) |
 | 3 | `DebrisFieldClass` | `app/client/debris.h:28` | agree qwen+sonnet: the profile name's ('DebrisFieldClass::Render' 0xB921E4) |
-| 3 | `DebrisFieldClass` | `app/client/debris.h:31` | agree qwen+sonnet: the Debris%02d keys they come from |
+| 3 | `DebrisFieldClass` | `app/client/debris.h:31` | agree qwen+sonnet: the Debris%02d keys they come from; floats, not Vector3 / Vector4: debrsint.cpp's 0x53D250 pushes each channel from separate locals (a Vector3 by value or by reference loses it) |
 | 3 | `Update_Shader` | `app/client/debris.h:41` | agree qwen+sonnet; was Unknown_6BB470 |
 | 3 | `Set_Wind_Offset` | `app/client/debris.h:42` | agree qwen+sonnet; was Unknown_6BB640: neutral |
 | 3 | `offset` | `app/client/debris.h:42` | agree: parameter of Set_Wind_Offset |
-| 3 | `Set_Color` | `app/client/debris.h:43` | agree qwen+sonnet: what it sets |
+| 3 | `Set_Color` | `app/client/debris.h:43` | agree qwen+sonnet: what it sets; the getters read the keys' members |
 | 3 | `Spacing` | `app/client/debris.h:45` | agree qwen+sonnet: the key's |
 | 3 | `MinDist` | `app/client/debris.h:47` | agree qwen+sonnet: the key's |
 | 3 | `MaxDist` | `app/client/debris.h:48` | agree qwen+sonnet: the key's |
 | 3 | `Color` | `app/client/debris.h:49` | agree qwen+sonnet: the keys' |
-| 3 | `Alpha` | `app/client/debris.h:50` | agree qwen+sonnet: the key's |
 | 3 | `FadeIn` | `app/client/debris.h:51` | agree qwen+sonnet: the key's |
 | 3 | `FadeOut` | `app/client/debris.h:52` | agree qwen+sonnet: the key's |
 | 3 | `Additive` | `app/client/debris.h:54` | agree qwen+sonnet: the key's |
@@ -28558,7 +28607,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 3 | `ItemTimerGauge` | `app/client/item_timer_gauge.h:25` | agree qwen+sonnet: the FAIL_IF's |
 | 3 | `Set` | `app/client/line2d.h:28` | agree qwen+sonnet: what it does |
 | 3 | `LineBoxClass` | `app/client/linebox.h:28` | agree qwen+sonnet: linebox.cpp's class (the file name, Westwood's Class suffix) |
-| 3 | `LineBoxClass` | `app/client/linebox.h:31` | agree qwen+sonnet: what it does with them |
+| 3 | `LineBoxClass` | `app/client/linebox.h:31` | agree qwen+sonnet: what it does with them; floats, not Vector3: the thunk order confirms ??0LineBoxClass@@QAE@MMMMM@Z (slot 0x40823D; the Vector3 forms miss) |
 | 3 | `Get_Num_Lines` | `app/client/linebox.h:47` | agree qwen+sonnet: the assert's 'NumLines' |
 | 3 | `Get_Line` | `app/client/linebox.h:48` | agree qwen+sonnet: what it returns |
 | 3 | `Set_Target` | `app/client/linebox.h:50` | agree qwen+sonnet: what it does |
@@ -33062,7 +33111,7 @@ The thunk order: retail's decorated name hashes into its slot of LINK's thunk ta
 
 | Evidence | Names |
 |---|---|
-| assert | 101 |
+| assert | 109 |
 | kind not stated (old form) | 644 |
 | rtti | 2 |
 | string | 295 |
@@ -33073,7 +33122,7 @@ The thunk order: retail's decorated name hashes into its slot of LINK's thunk ta
 | thunk confirmed | 1800 |
 | thunk confirmed agree qwen+sonnet | 1 |
 | thunk confirmed builder | 3 |
-| thunk probable | 463 |
+| thunk probable | 465 |
 | thunk probable (ClientClass 0x728300 hits too) | 1 |
 | thunk probable (slot 0x40EE67, bucket 8133, 5 candidates tried) | 1 |
 | thunk probable agree qwen+sonnet | 9 |
