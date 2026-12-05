@@ -7,7 +7,7 @@ comment. The function is the next signature after a comment at column 0, otherwi
 above the line (best effort: check the line). Regenerate with `python tools/re/notexact.py`;
 edit the comments in the code, not this file.
 
-183 entries in 101 files.
+182 entries in 101 files.
 
 | File:line | Function | Form | Comment |
 |---|---|---|---|
@@ -103,8 +103,7 @@ edit the comments in the code, not this file.
 | `app/client/ui_manu.cpp:939` | `ManufacturingInterface::Unknown_5B2FE0` | marker | NOT EXACT: order (the find and its out-of-line Cast 0x5B72B0 as the client's through the set test; the client loads Client and its vtable while it walks to the item id) (0x5B2FE0) |
 | `app/client/ui_manu.cpp:1115` | `ManufacturingInterface::Unknown_5B3E00` | marker | NOT EXACT: inline budget (the find out of line as the client's, 0x5467F0; the first two passes are 0x5B3B90 / 0x5B3CA0 inlined, calling 0x5B3CA0 / 0x5B3D70 as the client; left: the third pass's inlined 0x5B3D70, whose vector size the client calls out of line) (0x5B3E00) |
 | `app/client/ui_mfd.cpp:494` | `MFDInterface::Update_Line` | marker | NOT EXACT: 0x5BCE50, register only: ours keeps line in ebx for the whole function (one more saved register), the client caches it in esi and reloads it from its slot after each inline string op |
-| `app/client/ui_mfd.cpp:583` | `MFDInterface::Get_Value` | marker | NOT EXACT: 0x5BD540, order only: case 2's inlined Set_Turn_To schedules fmul before add eax, -180 (2 rows; the client adds first). Case 12 calls Set_SP_Percent through its inline one-argument overload, so the nested 0x5BE120 is called as the client does (49 -> 2). The cases without code (7-9: Set_Level, Set_Prof, Set_Race; 14: Set_Rel_Vel) leave no bytes, so the client's jump table does not fix th... |
-| `app/client/ui_mfd.cpp:704` | `MFDInterface::Set_Same_Dir` | marker | NOT EXACT: 0x5BDDF0, frame 0x60 against the client's 0x30 (the heading written in place, as Get_Value's inlined case 6 needs; through Get_Heading the frame is the client's but a register differs and case 6 calls it out of line) |
+| `app/client/ui_mfd.cpp:583` | `MFDInterface::Get_Value` | marker | NOT EXACT: 0x5BD540, case 6 inlines Set_Same_Dir but calls Set_Dir for Self as well as Target (the client inlines the first heading); case 2's inlined Set_Turn_To schedules fmul before add eax, -180 (2 rows; the client adds first). Case 12 calls Set_SP_Percent through its inline one-argument overload, so the nested 0x5BE120 is called as the client does (49 -> 2). The cases without code (7-9: Set_L... |
 | `app/client/ui_mfd.cpp:983` | `TargetMFDInterface::Unknown_90` | marker | NOT EXACT: 0x5BECF0, the case block's first load of each line's Font comes before the 'lea' ([esi+0x128]) where the client loads it after the stores ([edi+0x40]); the duplicated default and the zero in ebx do match (attempts.csv) |
 | `app/client/ui_mfd_extended_context_harvestable.cpp:189` | `UIMFDExtendedContextHarvestableClass::Get_Line_Text` | marker | NOT EXACT: 0x5C0350: VC6 merges the five return("") tails; the client repeats each in place and keeps 0 in ebp 0x5C0350 |
 | `app/client/ui_petition_entry.cpp:44` | `PetitionEntryInterface::One_Time` | marker | NOT EXACT: register (the two FontSysEditGadget setters give the client's one load per call; left: the Entry_Field00 Create_Get's vtable / result registers, the FontSysEditGadget constructor's flags / model registers, the first Unknown_6870E0's view in eax (client edx); GV3) 0x5D4890 |

@@ -1,0 +1,707 @@
+{
+  "format": "source-only line edits v1",
+  "claim": 455,
+  "target": "0x5BDDF0",
+  "unit": "app/client/ui_mfd.cpp",
+  "base_revision": "36fff691f78fd7ad0493fcb0e09c0fddca391b8e",
+  "base_sha256": "fe731b1c0a1790800fcb9cb25ff91c26585003d123ccca58225453569c2d1ef2",
+  "instructions": "Each record independently starts from the base file, UTF-8 and LF. Split into lines retaining line endings. In decreasing start order, replace remove lines beginning at zero-based start with insert. Verify source_sha256. Compile each file with the normal app VC6 SP4 flags. The eligible final form is final-source.",
+  "successful_compiles": 22,
+  "changed_hypotheses": 20,
+  "trial_count_note": "One unchanged control, changed hypotheses including a historical comparison, and one fresh final-text repeat. An initial sandbox setup attempt invoked no compiler.",
+  "records": [
+    {
+      "name": "control",
+      "hypothesis": "Unchanged master control to determine all stack homes, bound raw differences and existing sibling pairs.",
+      "source_sha256": "fe731b1c0a1790800fcb9cb25ff91c26585003d123ccca58225453569c2d1ef2",
+      "edits": [],
+      "mask_residue": 0,
+      "raw_residue": 6,
+      "instruction_count": 53,
+      "frame": "0x60",
+      "existing_pairs_lost": [],
+      "pairs_gained": [],
+      "Get_Value_raw": 2
+    },
+    {
+      "name": "aggregate-direction",
+      "hypothesis": "Supply only the two aggregate initializers through Target; C++ zero-initializes the integer and Flags. This shorter first-value construction may leave Get_Value sufficient budget to inline the first of its Set_Dir sites.",
+      "source_sha256": "bdfb00ab2d29dcf713b4d53ef751ac012b5455d50722ea870597f572a9938ef6",
+      "edits": [
+        {
+          "start": 707,
+          "remove": 1,
+          "insert": [
+            "\t\tUIMFDValueStruct self = { NULL, value.Self }; Set_Dir(self); int dir = self.Int;\t// NAME 2 builder [m]: what it holds; NAME 2 builder [dir]: what it holds (as Set_Dir's heading)\n"
+          ]
+        }
+      ],
+      "mask_residue": 7,
+      "raw_residue": 15,
+      "instruction_count": 56,
+      "frame": "0x40",
+      "existing_pairs_lost": [],
+      "pairs_gained": [],
+      "Get_Value_raw": 35
+    },
+    {
+      "name": "direct-temp",
+      "hypothesis": "Reproduce the historical implicit-return-buffer control with the current master; native-case-6 boundary and field loads can be compared against the other captures.",
+      "source_sha256": "3b2aa87d7f1a4d78aa0bf8c0b64280c6a49c1b369e407da0325f401bc37935f4",
+      "edits": [
+        {
+          "start": 707,
+          "remove": 1,
+          "insert": [
+            "\t\tint dir = Get_Heading(value.Self->Unknown_28(true));\t// NAME 2 builder [m]: what it holds; NAME 2 builder [dir]: what it holds (as Set_Dir's heading)\n"
+          ]
+        }
+      ],
+      "mask_residue": 2,
+      "raw_residue": 2,
+      "instruction_count": 53,
+      "frame": "0x30"
+    },
+    {
+      "name": "direction-axis-fields",
+      "hypothesis": "Set_Dir reads the X members of its two Matrix3D rows. Both accesses are the same floats; this uses two fewer inline operator[] expansions and tests whether case 6 can inline the first Set_Dir within the existing caller.",
+      "source_sha256": "c4577264078e6994fb25f581621438c48bbb21c4de1d60d702fe9c605b1b3e49",
+      "edits": [
+        {
+          "start": 699,
+          "remove": 1,
+          "insert": [
+            "\tvalue.Int = (int)(atan2(m[0].X, m[1].X) * MFD_RAD_TO_DEG + 360.0) % 360;\n"
+          ]
+        },
+        {
+          "start": 707,
+          "remove": 1,
+          "insert": [
+            "\t\tUIMFDValueStruct self; self.Target = value.Self; self.Flags = 0; Set_Dir(self); int dir = self.Int;\t// NAME 2 builder [m]: what it holds; NAME 2 builder [dir]: what it holds (as Set_Dir's heading)\n"
+          ]
+        }
+      ],
+      "mask_residue": 0,
+      "raw_residue": 0,
+      "instruction_count": 53,
+      "frame": "0x30",
+      "existing_pairs_lost": [
+        "0x5bf210"
+      ],
+      "pairs_gained": [
+        "0x546710",
+        "0x5bddf0"
+      ],
+      "Get_Value_raw": 37
+    },
+    {
+      "name": "direction-bit-field",
+      "hypothesis": "The existing native-named IsInt bitfield sets the single-bit flag used by Set_Dir. Compare the first scalarized result and the enclosing case-6 inline threshold against the flag-mask exact form.",
+      "source_sha256": "1365389a8c85be8144c246c0d4ded8e0afc1d25cde403a7ffef4935f4d883e16",
+      "edits": [
+        {
+          "start": 700,
+          "remove": 1,
+          "insert": [
+            "\tvalue.IsInt = true;\n"
+          ]
+        },
+        {
+          "start": 707,
+          "remove": 1,
+          "insert": [
+            "\t\tUIMFDValueStruct self; self.Target = value.Self; self.Flags = 0; Set_Dir(self); int dir = self.Int;\t// NAME 2 builder [m]: what it holds; NAME 2 builder [dir]: what it holds (as Set_Dir's heading)\n"
+          ]
+        }
+      ],
+      "mask_residue": 0,
+      "raw_residue": 0,
+      "instruction_count": 53,
+      "frame": "0x30",
+      "existing_pairs_lost": [],
+      "pairs_gained": [
+        "0x5bddf0"
+      ],
+      "Get_Value_raw": 36
+    },
+    {
+      "name": "direction-heading",
+      "hypothesis": "Set_Dir computes the heading through the existing same-translation-unit Get_Heading helper on its named matrix. This factors only the scalar calculation while allowing the wrapper to remain visible to case 6.",
+      "source_sha256": "03ebd200b623a9760cb6dc31fc1cf2c11a08bd36fbb997bc7a3fac64a109f58e",
+      "edits": [
+        {
+          "start": 699,
+          "remove": 1,
+          "insert": [
+            "\tvalue.Int = Get_Heading(m);\n"
+          ]
+        },
+        {
+          "start": 707,
+          "remove": 1,
+          "insert": [
+            "\t\tUIMFDValueStruct self; self.Target = value.Self; self.Flags = 0; Set_Dir(self); int dir = self.Int;\t// NAME 2 builder [m]: what it holds; NAME 2 builder [dir]: what it holds (as Set_Dir's heading)\n"
+          ]
+        }
+      ],
+      "mask_residue": 0,
+      "raw_residue": 0,
+      "instruction_count": 53,
+      "frame": "0x30",
+      "existing_pairs_lost": [],
+      "pairs_gained": [
+        "0x5bddf0"
+      ],
+      "Get_Value_raw": 60
+    },
+    {
+      "name": "field-axis",
+      "hypothesis": "The two X members are directly selected by Get_Heading rather than calling Vector4::operator[](0) twice. In the WWINLINE form this reduces case-6 nested work and tests the observed separate Find_Valid threshold.",
+      "source_sha256": "bb3b6559fff01df38acdc5582ec9f1b2ad9f5d7dc7cded45db2a2eaa92206b23",
+      "edits": [
+        {
+          "start": 29,
+          "remove": 1,
+          "insert": [
+            "static WWINLINE void Get_Heading(UIMFDValueStruct &value)\n"
+          ]
+        },
+        {
+          "start": 31,
+          "remove": 1,
+          "insert": [
+            "\tMatrix3D m = value.Target->Unknown_28(true); value.Int = (int)(atan2(m[0].X, m[1].X) * MFD_RAD_TO_DEG + 360.0) % 360;\n"
+          ]
+        },
+        {
+          "start": 707,
+          "remove": 1,
+          "insert": [
+            "\t\tUIMFDValueStruct self; self.Target = value.Self; Get_Heading(self); int dir = self.Int;\t// NAME 2 builder [m]: what it holds; NAME 2 builder [dir]: what it holds (as Set_Dir's heading)\n"
+          ]
+        }
+      ],
+      "mask_residue": 0,
+      "raw_residue": 0,
+      "instruction_count": 53,
+      "frame": "0x30",
+      "existing_pairs_lost": [
+        "0x5bf210"
+      ],
+      "pairs_gained": [
+        "0x546710",
+        "0x5bddf0"
+      ],
+      "Get_Value_raw": 6
+    },
+    {
+      "name": "field-result-lifetime",
+      "hypothesis": "Keep the first WWINLINE field writer and use the self object\u2019s Int member across the second call, since the register retained across the call is the first heading. This changes the enclosing opportunities for scalar promotion and inlining.",
+      "source_sha256": "ef5beb8564d8d4ca40a354588237819b7e93c85575064abf64a508d994db3af1",
+      "edits": [
+        {
+          "start": 29,
+          "remove": 1,
+          "insert": [
+            "static WWINLINE void Get_Heading(UIMFDValueStruct &value)\n"
+          ]
+        },
+        {
+          "start": 31,
+          "remove": 1,
+          "insert": [
+            "\tMatrix3D m = value.Target->Unknown_28(true); value.Int = (int)(atan2(m[0][0], m[1][0]) * MFD_RAD_TO_DEG + 360.0) % 360;\n"
+          ]
+        },
+        {
+          "start": 707,
+          "remove": 1,
+          "insert": [
+            "\t\tUIMFDValueStruct self; self.Target = value.Self; Get_Heading(self);\t// NAME 2 builder [m]: what it holds; NAME 2 builder [dir]: what it holds (as Set_Dir's heading)\n"
+          ]
+        },
+        {
+          "start": 709,
+          "remove": 1,
+          "insert": [
+            "\t\tvalue.Int = (value.Int - self.Int + 540) % 360 - 180;\n"
+          ]
+        }
+      ],
+      "mask_residue": 0,
+      "raw_residue": 0,
+      "instruction_count": 53,
+      "frame": "0x30",
+      "existing_pairs_lost": [
+        "0x5bf210"
+      ],
+      "pairs_gained": [
+        "0x546710",
+        "0x5bddf0"
+      ],
+      "Get_Value_raw": 6
+    },
+    {
+      "name": "inline-self-field",
+      "hypothesis": "Use the existing WWINLINE convention or shared ordinary leaf to expand the first heading writer in Get_Value while retaining the proven one-slot lowering. Compare the direct caller and all sibling pairs.",
+      "source_sha256": "9922d2325b13cd1e3ed90eb52ee07a42db4e2e60d58ad3a0fee940f6b792b58e",
+      "edits": [
+        {
+          "start": 29,
+          "remove": 1,
+          "insert": [
+            "static WWINLINE void Get_Heading(UIMFDValueStruct &value)\n"
+          ]
+        },
+        {
+          "start": 31,
+          "remove": 1,
+          "insert": [
+            "\tMatrix3D m = value.Target->Unknown_28(true); value.Int = (int)(atan2(m[0][0], m[1][0]) * MFD_RAD_TO_DEG + 360.0) % 360;\n"
+          ]
+        },
+        {
+          "start": 707,
+          "remove": 1,
+          "insert": [
+            "\t\tUIMFDValueStruct self; self.Target = value.Self; Get_Heading(self); int dir = self.Int;\t// NAME 2 builder [m]: what it holds; NAME 2 builder [dir]: what it holds (as Set_Dir's heading)\n"
+          ]
+        }
+      ],
+      "mask_residue": 0,
+      "raw_residue": 0,
+      "instruction_count": 53,
+      "frame": "0x30",
+      "existing_pairs_lost": [
+        "0x5bf210"
+      ],
+      "pairs_gained": [
+        "0x546710",
+        "0x5bddf0"
+      ],
+      "Get_Value_raw": 6
+    },
+    {
+      "name": "inline-shared-field",
+      "hypothesis": "Use the existing WWINLINE convention or shared ordinary leaf to expand the first heading writer in Get_Value while retaining the proven one-slot lowering. Compare the direct caller and all sibling pairs.",
+      "source_sha256": "9707d20a120a377eebe1c04f24f047fcc75466b184ee0f70f22b25a0e3fe2d9a",
+      "edits": [
+        {
+          "start": 29,
+          "remove": 1,
+          "insert": [
+            "static WWINLINE void Get_Heading(UIMFDValueStruct &value)\n"
+          ]
+        },
+        {
+          "start": 31,
+          "remove": 1,
+          "insert": [
+            "\tMatrix3D m = value.Target->Unknown_28(true); value.Int = (int)(atan2(m[0][0], m[1][0]) * MFD_RAD_TO_DEG + 360.0) % 360;\n"
+          ]
+        },
+        {
+          "start": 698,
+          "remove": 2,
+          "insert": [
+            "\tGet_Heading(value);\n",
+            "\n"
+          ]
+        },
+        {
+          "start": 707,
+          "remove": 1,
+          "insert": [
+            "\t\tUIMFDValueStruct self; self.Target = value.Self; Get_Heading(self); int dir = self.Int;\t// NAME 2 builder [m]: what it holds; NAME 2 builder [dir]: what it holds (as Set_Dir's heading)\n"
+          ]
+        }
+      ],
+      "mask_residue": 0,
+      "raw_residue": 0,
+      "instruction_count": 53,
+      "frame": "0x30",
+      "existing_pairs_lost": [
+        "0x5bf210"
+      ],
+      "pairs_gained": [
+        "0x546710",
+        "0x5bddf0"
+      ],
+      "Get_Value_raw": 88
+    },
+    {
+      "name": "inline-value-heading",
+      "hypothesis": "P2 reports that its Matrix3D by-value heading helper never inlined. WWINLINE forces the named parameter into the caller and may allow both calls to use the same implicit return home, while addressing the value from the stack.",
+      "source_sha256": "05241644649816525cd84e8503df06c4709b7fba748c0569856110b73810972d",
+      "edits": [
+        {
+          "start": 29,
+          "remove": 1,
+          "insert": [
+            "static WWINLINE int Get_Heading(Matrix3D m)\t// NAME 3 agree qwen+sonnet: what it does\n"
+          ]
+        },
+        {
+          "start": 707,
+          "remove": 1,
+          "insert": [
+            "\t\tint dir = Get_Heading(value.Self->Unknown_28(true));\t// NAME 2 builder [m]: what it holds; NAME 2 builder [dir]: what it holds (as Set_Dir's heading)\n"
+          ]
+        }
+      ],
+      "mask_residue": 29,
+      "raw_residue": 29,
+      "instruction_count": 47,
+      "frame": "0x30"
+    },
+    {
+      "name": "named-axis",
+      "hypothesis": "Extract the transform X axis into the real used Vector3 returned by the existing Matrix3D accessor. This local after the named transform tests the scope/alias frontier that claim 446 exposed, while keeping the first heading in the caller.",
+      "source_sha256": "926f23c6d4768aeee20d078c4de1cc3f0937631bf5a83d1a7f4fcaf180a2671c",
+      "edits": [
+        {
+          "start": 707,
+          "remove": 1,
+          "insert": [
+            "\t\tMatrix3D m = value.Self->Unknown_28(true); Vector3 forward = m.Get_X_Vector(); int dir = (int)(atan2(forward.X, forward.Y) * MFD_RAD_TO_DEG + 360.0) % 360;\t// NAME 2 builder [m]: what it holds; NAME 2 builder [dir]: what it holds (as Set_Dir's heading)\n"
+          ]
+        }
+      ],
+      "mask_residue": 31,
+      "raw_residue": 32,
+      "instruction_count": 57,
+      "frame": "0x6c"
+    },
+    {
+      "name": "named-axis-output",
+      "hypothesis": "The Matrix3D named local populates a real caller-owned Vector3 via the existing output overload. Even when optimized away, its address-taken lifetime may change the matrix conflict set.",
+      "source_sha256": "10d549d23e5151e9d07b5125ae40721e090ccabc1b9464af92e8b210df75ead9",
+      "edits": [
+        {
+          "start": 707,
+          "remove": 1,
+          "insert": [
+            "\t\tMatrix3D m = value.Self->Unknown_28(true); Vector3 forward; m.Get_X_Vector(&forward); int dir = (int)(atan2(forward.X, forward.Y) * MFD_RAD_TO_DEG + 360.0) % 360;\t// NAME 2 builder [m]: what it holds; NAME 2 builder [dir]: what it holds (as Set_Dir's heading)\n"
+          ]
+        }
+      ],
+      "mask_residue": 31,
+      "raw_residue": 32,
+      "instruction_count": 57,
+      "frame": "0x6c"
+    },
+    {
+      "name": "outer-block",
+      "hypothesis": "Determine whether a single closed self-matrix scope adjoining an unchanged Set_Dir call releases the first named return buffer. The earlier sibling-block entry did not distinguish this exact call boundary.",
+      "source_sha256": "8677e45a6f7972b11f99602a6a4372d6c218c2890c3fe145e45bdafa7a9f1f13",
+      "edits": [
+        {
+          "start": 707,
+          "remove": 1,
+          "insert": [
+            "\t\tint dir; { Matrix3D m = value.Self->Unknown_28(true); dir = (int)(atan2(m[0][0], m[1][0]) * MFD_RAD_TO_DEG + 360.0) % 360; }\t// NAME 2 builder [m]: what it holds; NAME 2 builder [dir]: what it holds (as Set_Dir's heading)\n"
+          ]
+        }
+      ],
+      "mask_residue": 20,
+      "raw_residue": 21,
+      "instruction_count": 53,
+      "frame": "0x60"
+    },
+    {
+      "name": "output-both",
+      "hypothesis": "The same inline procedure writes both results, one to a local and one to the value field. Its address-taken per-expansion matrix may share a slot while using named loads in both expansions.",
+      "source_sha256": "0794e4c71e4b22f024750a52c228f28593e1fe601159944e6d448a5180025dab",
+      "edits": [
+        {
+          "start": 29,
+          "remove": 1,
+          "insert": [
+            "static inline void Get_Heading(ClientObjectClass *object, int &dir)\n"
+          ]
+        },
+        {
+          "start": 31,
+          "remove": 1,
+          "insert": [
+            "\tMatrix3D m = object->Unknown_28(true); dir = (int)(atan2(m[0][0], m[1][0]) * MFD_RAD_TO_DEG + 360.0) % 360;\n"
+          ]
+        },
+        {
+          "start": 698,
+          "remove": 2,
+          "insert": [
+            "\tGet_Heading(value.Target, value.Int);\n",
+            "\n"
+          ]
+        },
+        {
+          "start": 707,
+          "remove": 1,
+          "insert": [
+            "\t\tint dir; Get_Heading(value.Self, dir);\t// NAME 2 builder [m]: what it holds; NAME 2 builder [dir]: what it holds (as Set_Dir's heading)\n"
+          ]
+        }
+      ],
+      "mask_residue": 20,
+      "raw_residue": 21,
+      "instruction_count": 53,
+      "frame": "0x60"
+    },
+    {
+      "name": "output-self",
+      "hypothesis": "An inline procedure writes the first heading to a caller-owned scalar, ending its named matrix scope before the independent Set_Dir procedure. Compare output-parameter alias and inlining to prior returning helper.",
+      "source_sha256": "8af6754dcf791f43823ec1f75d050e5f7ce5808f8207cfa7cf92e3dfbba29672",
+      "edits": [
+        {
+          "start": 29,
+          "remove": 1,
+          "insert": [
+            "static inline void Get_Heading(ClientObjectClass *object, int &dir)\n"
+          ]
+        },
+        {
+          "start": 31,
+          "remove": 1,
+          "insert": [
+            "\tMatrix3D m = object->Unknown_28(true); dir = (int)(atan2(m[0][0], m[1][0]) * MFD_RAD_TO_DEG + 360.0) % 360;\n"
+          ]
+        },
+        {
+          "start": 707,
+          "remove": 1,
+          "insert": [
+            "\t\tint dir; Get_Heading(value.Self, dir);\t// NAME 2 builder [m]: what it holds; NAME 2 builder [dir]: what it holds (as Set_Dir's heading)\n"
+          ]
+        }
+      ],
+      "mask_residue": 20,
+      "raw_residue": 21,
+      "instruction_count": 53,
+      "frame": "0x60"
+    },
+    {
+      "name": "read-self-result",
+      "hypothesis": "Use the actual self direction field after Set_Dir(value), as the analogous Set_Turn_To does, rather than copying to a local. Its scalarized live range in EDI and the two inlining decisions can then be checked directly.",
+      "source_sha256": "1d2579fd23d023cfb9ea22ff4c34ba698d072eb63445a0144664973301162ad4",
+      "edits": [
+        {
+          "start": 707,
+          "remove": 1,
+          "insert": [
+            "\t\tUIMFDValueStruct self; self.Target = value.Self; self.Flags = 0; Set_Dir(self);\t// NAME 2 builder [m]: what it holds; NAME 2 builder [dir]: what it holds (as Set_Dir's heading)\n"
+          ]
+        },
+        {
+          "start": 709,
+          "remove": 1,
+          "insert": [
+            "\t\tvalue.Int = (value.Int - self.Int + 540) % 360 - 180;\n"
+          ]
+        }
+      ],
+      "mask_residue": 0,
+      "raw_residue": 0,
+      "instruction_count": 53,
+      "frame": "0x30",
+      "existing_pairs_lost": [
+        "0x5bf210"
+      ],
+      "pairs_gained": [
+        "0x546710",
+        "0x5bddf0"
+      ],
+      "Get_Value_raw": 47
+    },
+    {
+      "name": "self-direction",
+      "hypothesis": "N30 copied all four words of value before calling Set_Dir twice. Construct just the input object and flags that Set_Dir uses. The first inline expansion may eliminate all four fields while the two same-depth matrix homes remain shareable.",
+      "source_sha256": "daac7298f860166b7b62f6416b49e03e3ddb9ce3f67f44a0991943f2594eaa86",
+      "edits": [
+        {
+          "start": 707,
+          "remove": 1,
+          "insert": [
+            "\t\tUIMFDValueStruct self; self.Target = value.Self; self.Flags = 0; Set_Dir(self); int dir = self.Int;\t// NAME 2 builder [m]: what it holds; NAME 2 builder [dir]: what it holds (as Set_Dir's heading)\n"
+          ]
+        }
+      ],
+      "mask_residue": 0,
+      "raw_residue": 0,
+      "instruction_count": 53,
+      "frame": "0x30",
+      "existing_pairs_lost": [],
+      "pairs_gained": [
+        "0x5bddf0"
+      ],
+      "Get_Value_raw": 36
+    },
+    {
+      "name": "self-field-result",
+      "hypothesis": "The first inline transform writes to the temporary direction field, preserving the local object identity of the exact first Set_Dir while omitting its unused flag update and shrinking the inline leaf. The second Set_Dir is unchanged.",
+      "source_sha256": "795d8acd7e19e515df6823eee7abcf8065176b39dfaecf1fedd166c16ce097cc",
+      "edits": [
+        {
+          "start": 29,
+          "remove": 1,
+          "insert": [
+            "static inline void Get_Heading(UIMFDValueStruct &value)\n"
+          ]
+        },
+        {
+          "start": 31,
+          "remove": 1,
+          "insert": [
+            "\tMatrix3D m = value.Target->Unknown_28(true); value.Int = (int)(atan2(m[0][0], m[1][0]) * MFD_RAD_TO_DEG + 360.0) % 360;\n"
+          ]
+        },
+        {
+          "start": 707,
+          "remove": 1,
+          "insert": [
+            "\t\tUIMFDValueStruct self; self.Target = value.Self; Get_Heading(self); int dir = self.Int;\t// NAME 2 builder [m]: what it holds; NAME 2 builder [dir]: what it holds (as Set_Dir's heading)\n"
+          ]
+        }
+      ],
+      "mask_residue": 0,
+      "raw_residue": 0,
+      "instruction_count": 53,
+      "frame": "0x30",
+      "existing_pairs_lost": [
+        "0x5bf210"
+      ],
+      "pairs_gained": [
+        "0x546710",
+        "0x5bddf0"
+      ],
+      "Get_Value_raw": 21
+    },
+    {
+      "name": "self-value-inline",
+      "hypothesis": "Expand the first Set_Dir implementation directly on the partially initialized self value. This preserves the known temporary record while removing its out-of-line alternative from Get_Value case 6.",
+      "source_sha256": "8e0b56a1bd0662855a481560aba5938c98222b123e2a77dfd0b0800224e94ab8",
+      "edits": [
+        {
+          "start": 707,
+          "remove": 1,
+          "insert": [
+            "\t\tUIMFDValueStruct self; self.Target = value.Self; self.Flags = 0; { Matrix3D m = self.Target->Unknown_28(true); self.Int = (int)(atan2(m[0][0], m[1][0]) * MFD_RAD_TO_DEG + 360.0) % 360; self.Flags |= 4; } int dir = self.Int;\t// NAME 2 builder [m]: what it holds; NAME 2 builder [dir]: what it holds (as Set_Dir's heading)\n"
+          ]
+        }
+      ],
+      "mask_residue": 20,
+      "raw_residue": 21,
+      "instruction_count": 53,
+      "frame": "0x60",
+      "existing_pairs_lost": [
+        "0x5bf210"
+      ],
+      "pairs_gained": [
+        "0x546710"
+      ],
+      "Get_Value_raw": 77
+    },
+    {
+      "name": "shared-field",
+      "hypothesis": "Use the existing WWINLINE convention or shared ordinary leaf to expand the first heading writer in Get_Value while retaining the proven one-slot lowering. Compare the direct caller and all sibling pairs.",
+      "source_sha256": "157f0d6dd11012d807bf8518823b1484e78d806cb579c8e2b574659aed39311b",
+      "edits": [
+        {
+          "start": 29,
+          "remove": 1,
+          "insert": [
+            "static inline void Get_Heading(UIMFDValueStruct &value)\n"
+          ]
+        },
+        {
+          "start": 31,
+          "remove": 1,
+          "insert": [
+            "\tMatrix3D m = value.Target->Unknown_28(true); value.Int = (int)(atan2(m[0][0], m[1][0]) * MFD_RAD_TO_DEG + 360.0) % 360;\n"
+          ]
+        },
+        {
+          "start": 698,
+          "remove": 2,
+          "insert": [
+            "\tGet_Heading(value);\n",
+            "\n"
+          ]
+        },
+        {
+          "start": 707,
+          "remove": 1,
+          "insert": [
+            "\t\tUIMFDValueStruct self; self.Target = value.Self; Get_Heading(self); int dir = self.Int;\t// NAME 2 builder [m]: what it holds; NAME 2 builder [dir]: what it holds (as Set_Dir's heading)\n"
+          ]
+        }
+      ],
+      "mask_residue": 0,
+      "raw_residue": 0,
+      "instruction_count": 53,
+      "frame": "0x30",
+      "existing_pairs_lost": [
+        "0x5bf210"
+      ],
+      "pairs_gained": [
+        "0x546710",
+        "0x5bddf0"
+      ],
+      "Get_Value_raw": 40
+    },
+    {
+      "name": "final-source",
+      "hypothesis": "Fresh final-text recompile of the two Set_Dir calls with a partially populated self direction; preserve retail assert lines, update remaining caller note and tag both local declarations.",
+      "source_sha256": "061b635475bc53a97ca19618c8013acba5695c83064dd62a350db35a132a3fa6",
+      "edits": [
+        {
+          "start": 582,
+          "remove": 1,
+          "insert": [
+            "// NOT EXACT: 0x5BD540, case 6 inlines Set_Same_Dir but calls Set_Dir for Self as well as Target (the client inlines the first heading); case 2's inlined Set_Turn_To schedules fmul before add eax, -180 (2 rows; the client adds first). Case 12 calls Set_SP_Percent through its inline one-argument overload, so the nested 0x5BE120 is called as the client does (49 -> 2). The cases without code (7-9: Set_Level, Set_Prof, Set_Race; 14: Set_Rel_Vel) leave no bytes, so the client's jump table does not fix their place among the ten with code (1 2 3 4 13 5 6 10 11 12): 14 stands beside 13 and 7-9 after the shield cases 10-12. Of the 22 placements (7-9 as a block at each of 11 slots x 14 after 13 or at the end) only this one and 7-9 between 11 and 12 with 14 at the end kept the function at two rows with the first heading written in place and the file's set find 0x5BF210 out of line as the client's; this one keeps the shield cases together (F4 m3 / m5)\n"
+          ]
+        },
+        {
+          "start": 703,
+          "remove": 1,
+          "insert": [
+            "// 0x5BDDF0: each Set_Dir fills the same 48-byte matrix slot. The first heading stays in EDI across the second call.\n"
+          ]
+        },
+        {
+          "start": 707,
+          "remove": 1,
+          "insert": [
+            "\t\tUIMFDValueStruct self;\t// NAME 2 builder: the direction value for Self\n",
+            "\t\tself.Target = value.Self;\n",
+            "\t\tself.Flags = 0;\n",
+            "\t\tSet_Dir(self);\n",
+            "\t\tint self_dir = self.Int;\t// NAME 2 builder: Self's heading in degrees\n"
+          ]
+        },
+        {
+          "start": 709,
+          "remove": 1,
+          "insert": [
+            "\t\tvalue.Int = (value.Int - self_dir + 540) % 360 - 180;\n"
+          ]
+        },
+        {
+          "start": 722,
+          "remove": 4,
+          "insert": []
+        }
+      ],
+      "mask_residue": 0,
+      "raw_residue": 0,
+      "instruction_count": 53,
+      "frame": "0x30",
+      "existing_pairs_lost": [],
+      "pairs_gained": [
+        "0x5bddf0"
+      ],
+      "Get_Value_raw": 36
+    }
+  ]
+}
