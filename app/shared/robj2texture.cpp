@@ -123,16 +123,16 @@ TextureClass *RObj2Texture::Render_TextureMap(RenderObjClass *robj, const Sphere
 	robj->Set_Hidden(hidden);
 
 	SurfaceClass *back;	// NAME 2 builder
-	SurfaceClass *copy;
-	SurfaceClass *surface;
+	SurfaceClass *copy;	// NAME 2 builder: copy of the requested back-buffer rectangle
+	SurfaceClass *surface;	// NAME 2 builder: ARGB target whose black pixels become transparent
 	{
-		int pitch;
+		int pitch;	// NAME 2 builder: locked target row stride in bytes
 		{
 			back = DX8Wrapper::_Get_DX8_Back_Buffer(0);
-			SurfaceClass::SurfaceDescription desc;
+			SurfaceClass::SurfaceDescription desc;	// NAME 2 builder: back-buffer format for the intermediate copy
 			back->Get_Description(desc);
 			copy = new SurfaceClass(width, height, desc.Format);
-			RECT rect;
+			RECT rect;	// NAME 2 builder: requested back-buffer copy bounds
 			rect.right = width;
 			rect.left = 0;
 			rect.top = 0;
@@ -143,10 +143,10 @@ TextureClass *RObj2Texture::Render_TextureMap(RenderObjClass *robj, const Sphere
 		surface = new SurfaceClass(width, height, WW3D_FORMAT_A8R8G8B8);
 		surface->Copy(0, 0, 0, 0, width, height, copy);
 		{
-			unsigned char *bits = (unsigned char *)surface->Lock(&pitch);
-			for (int y = 0; y < height; y++) {
-				unsigned char *pixel = bits;
-				for (int x = 0; x < width; x++) {
+			unsigned char *bits = (unsigned char *)surface->Lock(&pitch);	// NAME 2 builder: start of the current locked pixel row
+			for (int y = 0; y < height; y++) {	// NAME 2 builder [y 2]: pixel row index
+				unsigned char *pixel = bits;	// NAME 2 builder: current four-byte ARGB pixel
+				for (int x = 0; x < width; x++) {	// NAME 2 builder [x 2]: pixel column index
 					if (pixel[0] == 0 && pixel[1] == 0 && pixel[2] == 0) {
 						pixel[3] = 0;
 					} else {
