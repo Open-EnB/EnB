@@ -308,6 +308,12 @@
    "inline-helper app/client/ui_shipcust.cpp:1146 Copy_Desc",
    "inline-helper app/client/ui_shipcust.cpp:1146 Set_Decal"
   ],
+  "0x560160": [
+   "dead-read app/client/ui_avsel.cpp:1085 AvatarSelectionInterface::Unknown_55F140"
+  ],
+  "0x5601B0": [
+   "dead-read app/client/ui_avsel.cpp:1085 AvatarSelectionInterface::Unknown_55F140"
+  ],
   "0x561030": [
    "inline-helper app/client/ui_buff.cpp:188 Find_Changed_Aux_Field",
    "inline-helper app/client/ui_buff.cpp:216 Add_New_Buff"
@@ -954,9 +960,6 @@
   "0x735ED0": [
    "inline-helper app/client/cpacket.cpp:164 Unknown_Set_Colorization"
   ],
-  "0x73B150": [
-   "inline-helper app/client/cpacket.cpp:2486 Group_Status"
-  ],
   "0x741180": [
    "dead-read app/client/sclient.cpp:449 SpaceClientClass::Init",
    "inline-helper app/client/sclient.cpp:406 Unknown_Px_Process",
@@ -1281,8 +1284,8 @@
  },
  "summary": {
   "freesets": {},
-  "functions_held": 386,
-  "held_pairs": 177,
+  "functions_held": 387,
+  "held_pairs": 174,
   "kinds": {
    "auto-inline": {
     "error": 0,
@@ -1345,10 +1348,10 @@
     "exact": 154,
     "free": 2,
     "gains": 0,
-    "holds": 100,
-    "marked": 75,
-    "measured": 102,
-    "rows": 172
+    "holds": 98,
+    "marked": 76,
+    "measured": 100,
+    "rows": 171
    },
    "dead-store": {
     "error": 0,
@@ -1381,7 +1384,7 @@
     "holds": 0,
     "marked": 76,
     "measured": 0,
-    "rows": 234
+    "rows": 233
    },
    "inline-layer": {
     "error": 0,
@@ -1417,7 +1420,7 @@
     "rows": 3
    }
   },
-  "rows": 555
+  "rows": 553
  },
  "rows": [
   {"address": "0x522860", "comment": "0x522860: the inline budget is the client's with 7 dead Data.Peek() reads and 18 dead (void)(Slot + k) sums in the gap above FAIL_IF (D272; sums grow the function's pool, the reads spend it) and a copy-initialised RefCountPtr<const ClientIt", "exact": true, "file": "app/client/item/client_item_property_builder.cpp", "found": "code: accessor Peek, void cast x25 + comment", "function": "ClientItemPropertyBuilderClass::Build_Attribute_Properties", "hint": "225 blank lines kept for __LINE__ inside the function", "kind": "dead-read", "lines": [87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111], "marked": {"holds": ["0x4D2270", "0x522860"], "kind": "dead-read x7", "lines": [87, 94]}, "measure": {"base_exact": 61, "form": "r0_deadread_522860", "gained": [], "lost": ["0x4D2270", "0x522860"], "lost_ledger": ["0x4D2270", "0x522860"], "mixed": false, "verdict": "holds"}, "size": 17780, "source": "Data.Peek();; Data.Peek();; Data.Peek();; Data.Peek();; Data.Peek();; Data.Peek();; Data.Peek();; (void)(Slot + 100); (+17)", "status": "budget-held, source unproven"},
@@ -1578,10 +1581,9 @@
   {"address": "0x474B30", "exact": false, "file": "app/shared/unknown_474530.cpp", "found": "code: accessor size x7", "function": "LandClass::Render", "kind": "dead-read", "lines": [184], "size": 13040, "source": "Projectors.size();; Projectors.size();; Projectors.size();; Projectors.size();; Projectors.size();; Projectors.size();; Projectors.size();", "status": "unmeasured"},
   {"address": "0x6CA0C0", "exact": false, "file": "app/client/unknown_6ca0c0.cpp", "found": "code: accessor Get_Length x2", "function": "FontSys::Update_Effect", "kind": "dead-read", "lines": [158, 170], "size": 11680, "source": "head.Get_Length();; tail.Get_Length();", "status": "client-evidenced: client bytes: the client's own head.Get_Length() / tail.Get_Length() after RANDLETTER's Erase: a whole inlined Get_Length (empty test, [buffer - 4], strlen, the length stored) at 0x6CA50B-0x6CA52D and 0x6CA7D7-0x6CA7FD, its result unused (C58, F4, run 2026-12-03-night)"},
   {"address": "0x6D64C0", "exact": false, "file": "app/client/fontsys.cpp", "found": "code: accessor Peek_Model x2", "function": "FontSys::Update_Text", "kind": "dead-read", "lines": [697], "marked": {"holds": ["0x6D8080", "0x6D80A0"], "kind": "dead-read x2", "lines": [697]}, "size": 7104, "source": "Peek_Model();; Peek_Model();", "status": "unmeasured"},
-  {"address": "0x73B150", "exact": false, "file": "app/client/cpacket.cpp", "found": "code: accessor size x16", "function": "ClientChatEventPacketClass::Process_Packet", "hint": "11 blank lines kept for __LINE__ inside the function", "kind": "dead-read", "lines": [2501], "measure": {"base_exact": 163, "form": "r0_deadread_73B150", "gained": [], "lost": ["0x73F680"], "lost_ledger": ["0x73F680"], "mixed": false, "verdict": "holds"}, "size": 6880, "source": "Unknown54.size();; Unknown54.size();; Unknown54.size();; Unknown54.size();; Unknown54.size();; Unknown54.size();; Unknown54.size();; Unknown54.size(); (+8)", "status": "budget-held, source unproven"},
   {"address": "0x7E87C0", "exact": false, "file": "app/client/influence.cpp", "found": "code: accessor Length2 x4", "function": "NebulaInfluenceClass::NebulaInfluenceClass", "hint": "93 blank lines kept for __LINE__ inside the function", "kind": "dead-read", "lines": [312], "size": 2672, "source": "RoomFogColor.Length2();; RoomFogColor.Length2();; RoomFogColor.Length2();; RoomFogColor.Length2();", "status": "unmeasured"},
   {"address": "0x7BCA70", "exact": false, "file": "app/client/radar_system.cpp", "found": "code: accessor Get_Radius x1", "function": "RadarSystemClass::Unknown_7BCA70", "hint": "66 blank lines kept for __LINE__ inside the function", "kind": "dead-read", "lines": [111], "size": 2608, "source": "avatar->Get_Radius();", "status": "unmeasured"},
-  {"address": "0x55F140", "comment": "dead reads: they spend the inline budget the client spends here, so the FAIL_IF's ~list", "exact": false, "file": "app/client/ui_avsel.cpp", "found": "code: accessor size x2 + comment", "function": "AvatarSelectionInterface::Unknown_55F140", "hint": "15 blank lines kept for __LINE__ inside the function", "kind": "dead-read", "lines": [1085, 1086], "measure": {"base_exact": 64, "form": "r1_deadread_55F140", "gained": [], "lost": ["0x560160", "0x5601B0"], "lost_ledger": ["0x560160", "0x5601B0"], "mixed": false, "verdict": "holds"}, "size": 1344, "source": "galaxies.size();; galaxies.size();", "status": "budget-held, source unproven"},
+  {"address": "0x55F140", "exact": false, "file": "app/client/ui_avsel.cpp", "found": "code: accessor size x1", "function": "AvatarSelectionInterface::Unknown_55F140", "hint": "15 blank lines kept for __LINE__ inside the function", "kind": "dead-read", "lines": [1085], "marked": {"holds": ["0x560160", "0x5601B0"], "kind": "dead-read x1", "lines": [1085]}, "size": 1344, "source": "galaxies.size();", "status": "unmeasured"},
   {"address": "0x68C6B0", "exact": false, "file": "app/client/inv_render.cpp", "found": "code: accessor Peek x1", "function": "InventoryRenderClass::Update_Render", "hint": "3 blank lines kept for __LINE__ inside the function", "kind": "dead-read", "lines": [223], "size": 1264, "source": "CannotUseIndicator.Peek();", "status": "unmeasured"},
   {"address": "0x79E300", "exact": false, "file": "app/client/co_data.h", "found": "code: accessor Get_Game_ID x1", "function": "Get", "kind": "dead-read", "lines": [65], "size": 992, "source": "co->Get_Game_ID();", "status": "unmeasured"},
   {"address": "0x6FD310", "exact": false, "file": "app/client/co.cpp", "found": "comment", "function": "ClientObjectClass::Unknown_6FD310", "kind": "dead-read", "lines": [1785], "size": 920, "source": "0x6FD310 (the damage decals: the DamageSpot / DamageLine / DamageBlotch items that changed, one decal pool each; the generator first: the client tests ProjDecalAssetID with jl to Clear_Decal_Slot; the array Cast 0x709A40 out of line at Spot", "status": "unmeasured"},
@@ -1700,7 +1702,6 @@
   {"address": null, "exact": false, "file": "app/client/control_keys_manager.cpp", "found": "code: inline in a .cpp, no client address", "function": "template<>inlinehashtable<pair<constchar*const,int>,constchar*,hash<constchar*>,select1st<pair<constchar*const,int>>,::ContextEqualStruct,allocator<int>>::hashtable", "held": [], "kind": "inline-helper", "lines": [19], "marked": {"holds": ["0x71D0E0", "0x71D2F0", "0x71D8F0", "0x71DCE0", "0x720230"], "kind": "inline-helper", "lines": [19]}, "size": 0, "source": "template<> inline hashtable<pair<const char * const, int >, const char *, hash<const char *>, select1st<pair<const char * const, int > >, ::ContextEqualStruct, allocator<int > >::hashtable(size_type _", "status": "unmeasured (not mechanically removable)"},
   {"address": null, "exact": false, "file": "app/client/cpacket.cpp", "found": "code: inline in a .cpp, no client address", "function": "Unknown_Set_Colorization", "held": ["0x735ED0"], "kind": "inline-helper", "lines": [164], "size": 0, "source": "inline void Unknown_Set_Colorization(ClientObjectClass *object, const std::vector<ColorizationRegionStruct> &regions)", "status": "unmeasured (not mechanically removable)"},
   {"address": null, "exact": false, "file": "app/client/cpacket.cpp", "found": "code: inline in a .cpp, no client address", "function": "Lag_Add", "held": ["0x733DC0", "0x734130"], "kind": "inline-helper", "lines": [372], "size": 0, "source": "static inline void Lag_Add(float &avg, int &count, int &window, float delta)", "status": "unmeasured (not mechanically removable)"},
-  {"address": null, "exact": false, "file": "app/client/cpacket.cpp", "found": "code: inline in a .cpp, no client address", "function": "Group_Status", "held": ["0x73B150"], "kind": "inline-helper", "lines": [2486], "size": 0, "source": "static inline void Group_Status(SpaceClientClass *sclient, const char *first, const char *last, int index)", "status": "unmeasured (not mechanically removable)"},
   {"address": null, "exact": false, "file": "app/client/dynamic_window_horizontal.cpp", "found": "code: inline in a .cpp, no client address", "function": "Or_Flags", "held": [], "kind": "inline-helper", "lines": [82], "size": 0, "source": "static inline unsigned int Or_Flags(unsigned int &dst, unsigned int bits)", "status": "unmeasured (not mechanically removable)"},
   {"address": null, "exact": false, "file": "app/client/dynamic_window_multi_line_text.cpp", "found": "code: inline in a .cpp, no client address", "function": "Or_Flags", "held": [], "kind": "inline-helper", "lines": [84], "size": 0, "source": "static inline unsigned int Or_Flags(unsigned int &dst, unsigned int bits)", "status": "unmeasured (not mechanically removable)"},
   {"address": null, "exact": false, "file": "app/client/dynamic_window_render_object.cpp", "found": "code: inline in a .cpp, no client address", "function": "Or_Flags", "held": ["0x51CA80", "0x51CAE0"], "kind": "inline-helper", "lines": [33], "size": 0, "source": "static inline unsigned int Or_Flags(unsigned int &dest, unsigned int bits)", "status": "unmeasured (not mechanically removable)"},
