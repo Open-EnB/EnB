@@ -189,7 +189,7 @@ CordCon::CordCon(unsigned int ip, unsigned short port, int session, unsigned sho
 	for (unsigned int i = 0; i < Channels_.size(); i++) {
 		Channels_[i]->Reset();
 	}
-	Channels_[0]->Mode = 5;
+	Channels_[0]->Mode = CordChannel::MODE_CONTROL;
 	Active_.push_back(Channels_[0]);
 	if (Unknown_850200()) { std::string s; }	// NAME 2: s: a stand-in for the folded body's object
 }
@@ -234,7 +234,7 @@ CordChannel *CordCon::Get_Channel(int channel)
 	return Channels_[channel];
 }
 
-#define CORD_MIN(a, b)	((a) < (b) ? (a) : (b))
+
 
 // 0x84FDE0: the counts UDPConnectionClass reads (Receive, Get_Stats).
 void CordCon::getStats(int *messages_sent, int *packets_in, int *bytes_sent, int *bytes_read, int *resends,
@@ -246,7 +246,7 @@ void CordCon::getStats(int *messages_sent, int *packets_in, int *bytes_sent, int
 	*bytes_read = BytesRead_;
 	*resends = Resends_;
 	*dup_acks = DupAcks_;
-	*window = CORD_MIN(Stats_->MaxWindow, CORD_MIN(Stats_->Window, Stats_->PeerWindow));
+	*window = MIN(Stats_->MaxWindow, MIN(Stats_->Window, Stats_->PeerWindow));
 	*in_flight = Stats_->BytesInFlight;
 	*round_trip = Stats_->RoundTrip;
 	*quality = (unsigned int)(HeaderIn_ + Quality_) >> 1;
@@ -279,7 +279,7 @@ bool CordCon::openc(unsigned int *channel, int mode, int priority)
 		int i;
 		int size = Channels_.size();
 		CordChannel **channels = Channels_.begin(); for (i = start; i < size; i += 2) {	// NAME 2 builder [channels]: the channel array
-			if (channels[i]->Mode == 0) {
+			if (channels[i]->Mode == CordChannel::MODE_UNUSED) {
 				if (found <= -1 || (int)channels[i]->LastWrite < (int)channels[found]->LastWrite) {
 					found = i;
 				}
@@ -529,7 +529,7 @@ bool CordCon::write(int channel, unsigned int len, const void *data, int priorit
 	if (c->IsClosed) {
 		return false;
 	}
-	if (c->Mode == 4) {
+	if (c->Mode == CordChannel::MODE_SEQUENCED) {
 		// a sequenced channel drops what it hasn't sent yet
 		std::vector<CordMessage>::iterator it = c->Queue.begin();
 		while (it != c->Queue.end()) {
@@ -558,10 +558,10 @@ bool CordCon::write(int channel, unsigned int len, const void *data, int priorit
 		m.FragmentIndex = i;
 		m.Flags = 0;
 		if (n != 1) {
-			m.Flags = 1;
+			m.Flags = CordMessage::FRAGMENTED;
 		}
 		if (c->MessageCount == 0) {
-			m.Flags |= 2;
+			m.Flags |= CordMessage::FIRST;
 		}
 		m.SendTime.setDay(0);
 		m.SendTime.setMsec(0);
@@ -638,7 +638,7 @@ bool CordCon::read(int *channel, int *len, void *buf, bool peek)
 		int n = (int)c->ReceiveList.length();
 		for (int k = 0; k < n; k++) {
 			c->ReceiveList.getPointer(&m, i);
-			if (c->Mode == 3) {
+			if (c->Mode == CordChannel::MODE_RELIABLE_ORDERED) {
 				if (m->Seq < c->Delivered) {
 					m->Free();
 					c->ReceiveList.remove(i);
@@ -650,13 +650,13 @@ bool CordCon::read(int *channel, int *len, void *buf, bool peek)
 					continue;
 				}
 			}
-			bool incomplete = (m->Flags & 1) && m->Fragments != 0 && m->Length != 0
+			bool incomplete = (m->Flags & CordMessage::FRAGMENTED) && m->Fragments != 0 && m->Length != 0
 				&& memchr(m->Fragments, 0, (m->TotalLength + CORD_FRAGMENT_SIZE - 1) / CORD_FRAGMENT_SIZE) != 0;
 			if (incomplete) {
 				i++;
 				continue;
 			}
-			if (c->Mode == 3 && !peek) {
+			if (c->Mode == CordChannel::MODE_RELIABLE_ORDERED && !peek) {
 				c->Delivered++;
 			}
 			if (m->Length != 0) {
@@ -677,7 +677,7 @@ bool CordCon::read(int *channel, int *len, void *buf, bool peek)
 			}
 			c->ReceiveList.remove(i);
 			removed = true;
-			if (c->Mode == 3 && peek == true) {
+			if (c->Mode == CordChannel::MODE_RELIABLE_ORDERED && peek == true) {
 				c->Delivered++;
 			}
 		}
@@ -724,11 +724,11 @@ bit8 CordCon::examinePacket(unsigned char *data, int datalen)
 		return false;
 	}
 	int pos = 10;
-	if (hdr->Flags > (CORD_FLAG_ACKS | CORD_FLAG_CLOSING)) {
+	if (hdr->Flags > (CordHeader::FLAG_ACKS | CordHeader::FLAG_CLOSING)) {
 		return false;
 	}
 	unsigned char acks = 0;
-	if (hdr->Flags & CORD_FLAG_ACKS) {
+	if (hdr->Flags & CordHeader::FLAG_ACKS) {
 		acks = data[10];
 		pos = 11;
 		if (acks > 40) {
@@ -748,7 +748,7 @@ bit8 CordCon::examinePacket(unsigned char *data, int datalen)
 		pos += Cord_Get(data + pos, &channel);
 		uint32 seq;
 		pos += Cord_Get(data + pos, &seq);
-		if (kind > CORD_ACK_THROUGH) {
+		if (kind > ACK_THROUGH) {
 			return false;
 		}
 		if (channel >= Channels_.size()) {
@@ -968,7 +968,7 @@ bit8 CordCon::examinePacket(unsigned char *data, int datalen)
 // The block's type and fragment-index bytes are read through an inlined byte reader. The client's inline budget evidences an inlined call at exactly those two sites: only with both does CordMessage's scalar deleting dtor (0x84F1D0, push 0) stay out of line after the resend erase in handlePacket (subset diagnosis, attempts.py show 0x851AE0); the ack-count and resend-count reads carry no budget and are direct. The client has no copy and no name: the short and sequence readers (0x854C20 / 0x854C90) are overloads of one unknown name (thunk order), so the byte reader is taken as a third overload of it, inline and so never emitted (a proposal: the other two are out of line, and an out-of-line third would have its own thunk slot).
 inline int __stdcall Cord_Get(const unsigned char *in, unsigned char *value) { *value = *in; return 1; }	// NAME 2 builder [in 2, value 2]; was Read_Byte: placeholder, a proposal-grade third overload of the get name (neutral at 0x851AE0, 6 = 6)
 // 0x851AE0 NOT EXACT: register (residue 6 with the byte Cord_Get at the type and fragment-index reads only (11 with every read direct), 14 before the counter was read through CordHeader and swapped in place: the ack-loop preheader; the ReceiveList loops read wlib's LinkedList length() (all five; 6 only with seq a uint32, as ArrayList<uint32>::addTail takes it); attempts.py show 0x851AE0; explain.py's relocation row is flush through its thunk 0x406B54; behaviour the client's, the file's notes)
-bool CordCon::handlePacket(unsigned char *data, int datalen)
+bit8 CordCon::handlePacket(unsigned char *data, int datalen)
 {
 	WWPROFILE("CordCon::handlePacket");
 	Xtime current;
@@ -988,15 +988,15 @@ bool CordCon::handlePacket(unsigned char *data, int datalen)
 	LastReceive_ = current.getTime_t();
 	GoneAway_ = false;
 	int pos = 10;	// NAME 2 builder: the read offset into data, past the 10-byte CordHeader
-	unsigned char flags = data[9];	// NAME 2 builder: the header flags byte (CORD_FLAG_*)
-	if (flags & CORD_FLAG_CLOSING) {
+	unsigned char flags = hdr->Flags;	// NAME 2 builder: the header flags byte (CordHeader::FLAGS)
+	if (flags & CordHeader::FLAG_CLOSING) {
 		if (State == CLOSE_ASKED || State == CLOSE_SENT) {
 			State = CLOSED;
 		} else {
 			State = PEER_CLOSING;
 		}
 	}
-	if (flags & CORD_FLAG_ACKS) {
+	if (flags & CordHeader::FLAG_ACKS) {
 		unsigned char ackcount = data[pos++];	// NAME 2 builder; was ab: the ack count byte as read
 		acks = ackcount;
 	}
@@ -1012,7 +1012,7 @@ bool CordCon::handlePacket(unsigned char *data, int datalen)
 		pos += Cord_Get(data + pos, &channel);
 		pos += Cord_Get(data + pos, &seq);
 		if (State == CLOSE_SENT) {
-			if ((kind == CORD_ACK && CloseSeq_ == seq) || (kind == CORD_ACK_THROUGH && CloseSeq_ <= seq)) {
+			if ((kind == ACK && CloseSeq_ == seq) || (kind == ACK_THROUGH && CloseSeq_ <= seq)) {
 				State = CLOSED;
 			} else
 
@@ -1068,16 +1068,16 @@ bool CordCon::handlePacket(unsigned char *data, int datalen)
 				INFMSG("This is probably a bug! ACK for non-close message recvd");
 		}
 		CordChannel *c = Channels_[channel];
-		if (kind == CORD_ACK || kind == CORD_ACK_THROUGH) {
+		if (kind == ACK || kind == ACK_THROUGH) {
 			bool found = false;
 			std::vector<CordMessage>::iterator it = c->Sent.begin();
 			while (it != c->Sent.end()) {
-				if (!((kind == CORD_ACK && it->Seq == seq) || (kind == CORD_ACK_THROUGH && it->Seq <= seq))) {
+				if (!((kind == ACK && it->Seq == seq) || (kind == ACK_THROUGH && it->Seq <= seq))) {
 					++it;
 					continue;
 				}
 				found = true;
-				if (it->SendCount == 1 && kind == CORD_ACK) {
+				if (it->SendCount == 1 && kind == ACK) {
 					Xtime rtt(0);
 					rtt = current - it->SendTime;
 					if (rtt.getDay() == 0) {
@@ -1089,11 +1089,11 @@ bool CordCon::handlePacket(unsigned char *data, int datalen)
 				CORD_HARNESS_COUNT(this, AcksMatched);
 				(*it).Free();
 				it = c->Sent.erase(it);
-				if (kind == CORD_ACK) {
+				if (kind == ACK) {
 					break;
 				}
 			}
-			if (!found && kind == CORD_ACK) {
+			if (!found && kind == ACK) {
 				Stats_->On_Loss(-1, false);
 				Stats_->On_Round_Trip(Stats_->RoundTrip * 2);
 
@@ -1141,7 +1141,7 @@ bool CordCon::handlePacket(unsigned char *data, int datalen)
 				INFMSG("Dup ack");
 
 			}
-		} else if (kind == CORD_RESEND) {
+		} else if (kind == RESEND) {
 			for (std::vector<CordMessage>::iterator it = c->Sent.begin(); it != c->Sent.end(); ++it) {
 				if (it->Seq == seq) {
 					it->SendTime.setDay(0);
@@ -1182,7 +1182,7 @@ bool CordCon::handlePacket(unsigned char *data, int datalen)
 		c->LastReceivedSeq = seq;
 		int mode = type & 0x0F;
 		type >>= 4;
-		bool isfrag = (type & 1) != 0;
+		bool isfrag = (type & CordMessage::FRAGMENTED) != 0;
 		int frag;	// NAME 2 builder: the fragment index
 		unsigned char fragindex;	// NAME 2 builder; was fb: the fragment index byte as read
 		if (isfrag) {
@@ -1198,8 +1198,8 @@ bool CordCon::handlePacket(unsigned char *data, int datalen)
 
 
 
-		if (mode != c->Mode && c->Mode != 0 && mode == 3) {
-			if ((type & 2) != 0) {
+		if (mode != c->Mode && c->Mode != CordChannel::MODE_UNUSED && mode == CordChannel::MODE_RELIABLE_ORDERED) {
+			if ((type & CordMessage::FIRST) != 0) {
 				c->Expected = seq;
 				c->Delivered = seq;
 			} else {
@@ -1207,7 +1207,7 @@ bool CordCon::handlePacket(unsigned char *data, int datalen)
 				continue;
 			}
 		}
-		if (mode != c->Mode && c->Mode == 0) {
+		if (mode != c->Mode && c->Mode == CordChannel::MODE_UNUSED) {
 			Active_.push_back(c);
 		}
 		c->Mode = mode;
@@ -1217,7 +1217,7 @@ bool CordCon::handlePacket(unsigned char *data, int datalen)
 		}
 		int i;
 		// A gap before seq: ask for the missing ones back to the first already held.
-		if (c->Mode == 3 && seq > 0) {
+		if (c->Mode == CordChannel::MODE_RELIABLE_ORDERED && seq > 0) {
 			for (uint32 s = seq - 1; (int)s > (int)(c->Expected - 1); s--) {
 				bool held = false;
 				for (i = 0; i < c->ReceiveList.length(); i++) {
@@ -1242,7 +1242,7 @@ bool CordCon::handlePacket(unsigned char *data, int datalen)
 			}
 		}
 		while (true) {
-			if (c->Mode != 3) break;
+			if (c->Mode != CordChannel::MODE_RELIABLE_ORDERED) break;
 			if (seq == c->Expected) {
 				c->Expected++;
 			}
@@ -1276,11 +1276,11 @@ bool CordCon::handlePacket(unsigned char *data, int datalen)
 			pos += len;		// channel 0 carries no messages
 			continue;
 		}
-		if (c->Mode == 4 && seq < c->NextSequenced) {
+		if (c->Mode == CordChannel::MODE_SEQUENCED && seq < c->NextSequenced) {
 			pos += len;
 			continue;
 		}
-		if (c->Mode == 4 && seq >= c->NextSequenced) {
+		if (c->Mode == CordChannel::MODE_SEQUENCED && seq >= c->NextSequenced) {
 			c->NextSequenced = seq + 1;
 		}
 		if ((unsigned short)len == 0) {
@@ -1309,7 +1309,7 @@ bool CordCon::handlePacket(unsigned char *data, int datalen)
 				m.Seq = first;
 				m.Priority = 0;
 				m.Time = 0;
-				m.Flags = 1;
+				m.Flags = CordMessage::FRAGMENTED;
 				c->ReceiveList.addTail(m);
 				if (c->ReceiveList.length() == 1) {
 					Ready_.push_back(c);
@@ -1410,7 +1410,7 @@ bit8 CordCon::pump(const Xtime &now)
 		if (!IsServer_ && !(c->Index & 1)) {
 			continue;
 		}
-		c->Mode = 0;
+		c->Mode = CordChannel::MODE_UNUSED;
 		uint32 seq;
 		while (c->ToAck.removeHead(seq)) {
 			PendingAcks--;
@@ -1431,7 +1431,7 @@ bit8 CordCon::pump(const Xtime &now)
 }
 
 
-// NOT EXACT: 0x853A30 (masked 23, raw 23, re-measured at 14afc6648 with trybatch base (handlePacket 0x851AE0 now 14: its Length() form moved this one from 27); attempts.csv 0x853A30): the unwind map is the client's (FuncInfo 0xB56678: 14 states, NULL-action states 9 and 13 after each send block's Write profile) since each Write block is followed by a branch on Unknown_850200 (0x850200: returns false and has no caller in the client, so every use was inlined and folded): the optimiser drops the branch, its object's state number stays. What the branch held is not known: any object with a destructor alive across a call gives the state, the Xtime is a stand-in (the constructor 0x84F640 has the same state, 5, not reproduced yet). Left: the resend erase loads Channels_[channel] once (0x854337) and reads begin / end through it (r69 / r71), now is reloaded before pos at the two loop ends (r36 / r74); functional
+// NOT EXACT: 0x853A30 (masked 25, raw 25 (27 before the class-scoped enums, a TU tie-break; 23 at 14afc6648 with handlePacket at 14); attempts.csv 0x853A30): the unwind map is the client's (FuncInfo 0xB56678: 14 states, NULL-action states 9 and 13 after each send block's Write profile) since each Write block is followed by a branch on Unknown_850200 (0x850200: returns false and has no caller in the client, so every use was inlined and folded): the optimiser drops the branch, its object's state number stays. What the branch held is not known: any object with a destructor alive across a call gives the state, the Xtime is a stand-in (the constructor 0x84F640 has the same state, 5, not reproduced yet). Left: the resend erase loads Channels_[channel] once (0x854337) and reads begin / end through it (r69 / r71), now is reloaded before pos at the two loop ends (r36 / r74); functional
 // pumpClose; every 8 calls the unreliable (mode 1 / 4) sent records older than 6 round trips are
 // dropped (the client logs 'Removing unreliable'); then the records by priority
 // (getHighestPriorityMessage) while the send window allows (CordStatsClass::Allow), packed into
@@ -1468,7 +1468,7 @@ bit8 CordCon::pumpInternal(const Xtime &now)
 		int count = Active_.size();
 		for (int i = 0; i < count; i++) {
 			CordChannel *c = Active_[i];
-			if (c->Mode == 1 || c->Mode == 4) {
+			if (c->Mode == CordChannel::MODE_UNRELIABLE || c->Mode == CordChannel::MODE_SEQUENCED) {
 				index = 0; std::vector<CordMessage>::iterator it = c->Sent.begin();
 				while (it != c->Sent.end()) {
 					if (it->SendCount != 0 && (current - it->SendTime) > expiry) {
@@ -1765,13 +1765,13 @@ bit8 CordCon::pumpInternal(const Xtime &now)
 		BytesSent_ += m->Length;
 		Stats_->SecondBytes += m->Length;
 		if (m->SendCount == 0) {
-			if (m->Length > 0 && Channels_[channel]->Mode == 3) {
+			if (m->Length > 0 && Channels_[channel]->Mode == CordChannel::MODE_RELIABLE_ORDERED) {
 				reliable++;
 			}
 			Stats_->Add_In_Flight(m->Length);
 		} else {
 			Resends_++;
-			if (m->Length > 0 && Channels_[channel]->Mode == 3) {
+			if (m->Length > 0 && Channels_[channel]->Mode == CordChannel::MODE_RELIABLE_ORDERED) {
 				reliable++;
 				resent++;
 			}
@@ -1893,7 +1893,7 @@ bit8 CordCon::getHighestPriorityMessage(int &channel, int &index, const Xtime &t
 				c->LastWrite = now.getTime_t();
 			}
 			for (int k = 0; k < count; k++) {
-				if (c->Mode == 4 && k != count - 1) {
+				if (c->Mode == CordChannel::MODE_SEQUENCED && k != count - 1) {
 					continue;
 				}
 				CordMessage *m;
@@ -1902,11 +1902,11 @@ bit8 CordCon::getHighestPriorityMessage(int &channel, int &index, const Xtime &t
 				} else {
 					m = &c->Queue[k];
 				}
-				if (c->Mode == 1 && pass == 0) {
+				if (c->Mode == CordChannel::MODE_UNRELIABLE && pass == 0) {
 					continue;
 				}
 				if (m->SendTime < threshold) {
-					if (c->Mode == 3) {
+					if (c->Mode == CordChannel::MODE_RELIABLE_ORDERED) {
 						m->Priority = 0;
 					}
 					int p = m->Priority + c->Priority;
@@ -1918,7 +1918,7 @@ bit8 CordCon::getHighestPriorityMessage(int &channel, int &index, const Xtime &t
 							*msg = m;
 						}
 					}
-					if (c->Mode == 3) {
+					if (c->Mode == CordChannel::MODE_RELIABLE_ORDERED) {
 						break;
 					}
 				}
@@ -2026,7 +2026,8 @@ void CordCon::Decrypt_Data(unsigned char *data, int len, unsigned short counter)
 void CordCon::Set_Header_CRC(unsigned char *data, int len)
 {
 	WWPROFILE("CordCon::Set_Header_CRC");
-	*(unsigned long *)(data + 5) = htonl(Cord_CRC(data, len, 0xFFFFFFFF));
+	CordHeader *hdr = (CordHeader *)data;
+	hdr->CRC = htonl(Cord_CRC(data, len, 0xFFFFFFFF));
 }
 
 // 0x854FC0
@@ -2113,7 +2114,7 @@ bool CordCon::buildHeader(unsigned char *out, int *len, unsigned short *counter)
 			break;
 		}
 		CordChannel *c = Active_[i];
-		if (c->Mode == 3 && c->ToAck.length() != 0 && c->Expected >= 2) {
+		if (c->Mode == CordChannel::MODE_RELIABLE_ORDERED && c->ToAck.length() != 0 && c->Expected >= 2) {
 			int k = 0;
 			int n = c->ToAck.length();
 			bit8 any = FALSE;
@@ -2128,7 +2129,7 @@ bool CordCon::buildHeader(unsigned char *out, int *len, unsigned short *counter)
 				}
 			}
 			if (any) {
-				list[pos++] = CORD_ACK_THROUGH;
+				list[pos++] = ACK_THROUGH;
 				pos += Cord_Put(list + pos, (unsigned short)c->Index);
 				pos += Cord_Put(list + pos, (uint32)(c->Expected - 2));
 				acks++;
@@ -2148,7 +2149,7 @@ bool CordCon::buildHeader(unsigned char *out, int *len, unsigned short *counter)
 		}
 		if (acks < 8 && Active_[i]->ToAck.removeHead(seq)) {
 			PendingAcks--;
-			list[pos++] = CORD_ACK;
+			list[pos++] = ACK;
 			pos += Cord_Put(list + pos, (unsigned short)Active_[i]->Index);
 			pos += Cord_Put(list + pos, seq);
 			acks++;
@@ -2157,7 +2158,7 @@ bool CordCon::buildHeader(unsigned char *out, int *len, unsigned short *counter)
 		uint32 missing;
 		if (resends < 0x20 && Active_[i]->ResendRequests.removeHead(missing)) {
 			ResendsPending_--;
-			list[pos++] = CORD_RESEND;
+			list[pos++] = RESEND;
 			pos += Cord_Put(list + pos, (unsigned short)Active_[i]->Index);
 			pos += Cord_Put(list + pos, missing);
 			resends++;
@@ -2166,16 +2167,16 @@ bool CordCon::buildHeader(unsigned char *out, int *len, unsigned short *counter)
 	} while (acks != 8 || resends != 0x20);
 	unsigned char flags = 0;
 	if (State == CLOSE_SENT || State == CLOSED) {
-		flags = CORD_FLAG_CLOSING;
+		flags = CordHeader::FLAG_CLOSING;
 	}
 	if (entries != 0) {
-		flags |= CORD_FLAG_ACKS;
+		flags |= CordHeader::FLAG_ACKS;
 	}
 	hdr->Flags = flags;
-	int at = 10;
+	int at = sizeof(CordHeader);
 	if (entries != 0) {
-		out[10] = (unsigned char)entries;
-		at = 11;
+		out[sizeof(CordHeader)] = (unsigned char)entries;
+		at = sizeof(CordHeader) + 1;
 	}
 	out[at++] = (unsigned char)Quality_;
 	if (entries != 0) {

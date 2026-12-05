@@ -16,7 +16,7 @@ DEFINE_AUTO_POOL(CordChannel, 1024)
 // out of line below, where the CordCon constructor and openc call it).
 static inline void Reset_Channel(CordChannel *c)	// NAME 2: Reset's body
 {
-	c->Mode = 0;
+	c->Mode = CordChannel::MODE_UNUSED;
 	c->IsClosed = true;
 	c->LastWrite = (unsigned int)time(0);
 	c->Priority = 0;
@@ -102,7 +102,7 @@ CordChannel::~CordChannel()
 
 void CordChannel::Reset()
 {
-	Mode = 0;
+	Mode = MODE_UNUSED;
 	IsClosed = true;
 	LastWrite = (unsigned int)time(0);
 	Priority = 0;

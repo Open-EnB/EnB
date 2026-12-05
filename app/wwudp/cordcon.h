@@ -62,7 +62,12 @@ struct CordHeader	// NAME 2 [CordHeader]: what it is (the client has no name)
 	uint16	Session;	// NAME 2: the session id
 	uint16	Counter;	// NAME 2: the sender's datagram counter
 	uint32	CRC;		// NAME 2: CRC-32 of the datagram with this field 0
-	uint8	Flags;		// NAME 2: bit 0 an ack list follows, bit 1 closing
+	uint8	Flags;		// NAME 2: FLAGS
+	enum FLAGS	// NAME 2 [FLAGS]: what it is (the client has no name)
+	{
+		FLAG_ACKS = 1,		// NAME 2: an ack list follows
+		FLAG_CLOSING = 2	// NAME 2: the sender is closing
+	};
 };
 #pragma pack(pop)
 
@@ -77,21 +82,6 @@ enum CORD_PACKET_TYPE	// NAME 2 [CORD_PACKET_TYPE]: what it is (the client has n
 	CORD_FROM_SERVER = 4,	// NAME 2: a connection's datagram from the server (Process_CORD_Packet)
 	CORD_FROM_CLIENT = 5,	// NAME 2: a connection's datagram from the client (Process_CORD_Packet)
 	CORD_GO_AWAY = 6
-};
-
-// CordHeader::Flags.
-enum CORD_HEADER_FLAGS	// NAME 2 [CORD_HEADER_FLAGS]: what it is
-{
-	CORD_FLAG_ACKS = 1,		// NAME 2: an ack list follows
-	CORD_FLAG_CLOSING = 2	// NAME 2: the sender is closing
-};
-
-// An ack entry's kind (buildHeader writes them, handlePacket reads them).
-enum CORD_ACK_KIND	// NAME 2 [CORD_ACK_KIND]: what it is
-{
-	CORD_ACK = 0,			// NAME 2: that sequence number arrived
-	CORD_RESEND = 1,		// NAME 2: send that sequence number again
-	CORD_ACK_THROUGH = 2	// NAME 2: everything up to that sequence number arrived
 };
 
 // The struct of the go-away packet (CordMgr::Send_Go_Away 0x858640, Process_Go_Away_Packet
@@ -118,6 +108,13 @@ public:
 	~CordMessage();			// 0x85BEA0
 	void Free();					// 0x85BEC0: deletes Data and Fragments
 
+	// Flags; on the wire the block's type byte carries them in its high nibble (the channel's MODE below).
+	enum FLAGS	// NAME 2 [FLAGS]: what it is (the client has no name)
+	{
+		FRAGMENTED = 1,		// NAME 2: one of several 200-byte records
+		FIRST = 2			// NAME 2: the channel's first message (the receiver starts its sequence there)
+	};
+
 	Xtime SendTime;					// NAME 3 agree qwen+sonnet; was SentTime: +0x00 the last send (day 0 = never, or a resend asked for)
 	int SendCount;					// NAME 3 agree qwen+sonnet: +0x08 0 = never sent
 	unsigned int Length;			// NAME 2: +0x0C this record's bytes (a fragment's)
@@ -128,7 +125,7 @@ public:
 	unsigned char *Fragments;		// NAME 2: +0x20 received: one flag per fragment
 	unsigned int Time;				// NAME 2: +0x24 received: when complete (0 = not yet)
 	int FragmentIndex;					// NAME 3 agree qwen+sonnet; was FragIndex: +0x28 sent
-	int Flags;						// NAME 3 agree qwen+sonnet: +0x2C bit 0 fragmented, bit 1 first on the channel (block flag 0x20)
+	int Flags;						// NAME 3 agree qwen+sonnet: +0x2C FLAGS (block flags 0x10 / 0x20)
 };
 
 // One channel of a connection (0x78 bytes; constructor 0x84DFC0, made 8 or 2 at a time when a
@@ -143,7 +140,18 @@ public:
 	void Copy(const CordChannel &other);					// 0x84E260 NAME 2: what it does (the client has no name)
 	void Reset();								// 0x84E770 (inlined in the constructor): unused, everything dropped
 
-	int Mode;									// NAME 2: +0x00 0 unused, 3 reliable ordered, 4 sequenced, 1, 5 (channel 0)
+	// The channel's delivery (openc's mode; the block's type byte carries it in its low nibble).
+	enum MODE	// NAME 2 [MODE]: what it is (the client has no name)
+	{
+		MODE_UNUSED = 0,			// NAME 2: a free channel
+		MODE_UNRELIABLE = 1,		// NAME 2: never resent; pumpInternal drops it after 6 round trips
+		MODE_2 = 2,					// NAME 1 neutral: examinePacket accepts it (type <= 5), no code branches on it
+		MODE_RELIABLE_ORDERED = 3,	// NAME 2: resent until acked, delivered in sequence
+		MODE_SEQUENCED = 4,			// NAME 2: older ones dropped
+		MODE_CONTROL = 5			// NAME 2: channel 0: the empty message carrying acks, the keep-alive, "CLOSE"
+	};
+
+	int Mode;									// NAME 2: +0x00 MODE
 	unsigned int LastWrite;						// NAME 2: +0x04
 	unsigned int NextSeq;						// NAME 2: +0x08 the next sequence number to send
 	int Priority;								// NAME 2: +0x0C
@@ -204,6 +212,14 @@ public:
 class CordCon
 {
 public:
+	// An ack entry's kind (buildHeader writes them, handlePacket reads them).
+	enum ACK_KIND	// NAME 2 [ACK_KIND]: what it is (the client has no name)
+	{
+		ACK = 0,			// NAME 2: that sequence number arrived
+		RESEND = 1,			// NAME 2: send that sequence number again
+		ACK_THROUGH = 2		// NAME 2: everything up to that sequence number arrived
+	};
+
 	CordCon(unsigned int ip, unsigned short port, int session, unsigned short unknown0c, bool is_server,
 		UDP *udp, int stats_arg, __int64 key);
 	private: friend class CordMgr; friend struct CordHarness; ~CordCon(); public:	// private (the thunk order, IM3 / N1): CordMgr deletes it; CordHarness: udpreplay's encryption
@@ -293,7 +309,7 @@ public:
 		OPEN = 0,			// NAME 2
 		CLOSE_ASKED = 1,	// NAME 2: close() called
 		CLOSE_SENT = 2,		// NAME 2: "CLOSE" sent, waiting for its ack
-		PEER_CLOSING = 3,	// NAME 2: the peer's datagram had CORD_FLAG_CLOSING
+		PEER_CLOSING = 3,	// NAME 2: the peer's datagram had CordHeader::FLAG_CLOSING
 		CLOSED = 4			// NAME 2
 	};
 	int State;							// NAME 3 agree qwen+sonnet; was CloseState_: +0xB0 a CLOSE_STATE
