@@ -10,7 +10,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 5 | the client names it (a string, RTTI, an assert, `__FILE__`, the thunk order) | 3762 | 644 |
 | 4 | unused | 0 | 0 |
 | 3 | two models agree, and the name follows the conventions | 6137 | 0 |
-| 2 | one namer's description of what it is or does | 9359 | 3071 |
+| 2 | one namer's description of what it is or does | 9373 | 3067 |
 | 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 17367 | 4740 |
 
 ## For review (score 3 and below)
@@ -26575,9 +26575,15 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `SortCountdown` | `app/wwudp/bandwidthaccounting.cpp:98` | 0xBB13EC |
 | 2 | `start` | `app/wwudp/cordcon.cpp:276` | builder: the first channel index searched (odd for the client, even for the server) |
 | 2 | `channels` | `app/wwudp/cordcon.cpp:281` | builder: the channel array |
-| 2 | `Read_Byte` | `app/wwudp/cordcon.cpp:969` | builder: what it does, as Cord_Get_Small; was Cord_Get_Byte |
-| 2 | `in` | `app/wwudp/cordcon.cpp:969` | builder: parameter of Read_Byte |
-| 2 | `value` | `app/wwudp/cordcon.cpp:969` | builder: parameter of Read_Byte |
+| 2 | `Cord_Get` | `app/wwudp/cordcon.cpp:696` | builder; was Cord_Get_Small 0x854C20: placeholder, the overloading thunk-evidenced (see the definition) |
+| 2 | `in` | `app/wwudp/cordcon.cpp:696` | builder: parameter of Cord_Get |
+| 2 | `value` | `app/wwudp/cordcon.cpp:696` | builder: parameter of Cord_Get |
+| 2 | `Cord_Get` | `app/wwudp/cordcon.cpp:697` | builder; was Cord_Get_Seq 0x854C90: placeholder, the overloading thunk-evidenced (see the definition) |
+| 2 | `in` | `app/wwudp/cordcon.cpp:697` | builder: parameter of Cord_Get |
+| 2 | `value` | `app/wwudp/cordcon.cpp:697` | builder: parameter of Cord_Get |
+| 2 | `Cord_Get` | `app/wwudp/cordcon.cpp:969` | builder; was Read_Byte: placeholder, a proposal-grade third overload of the get name (neutral at 0x851AE0, 6 = 6) |
+| 2 | `in` | `app/wwudp/cordcon.cpp:969` | builder: parameter of Cord_Get |
+| 2 | `value` | `app/wwudp/cordcon.cpp:969` | builder: parameter of Cord_Get |
 | 2 | `acks` | `app/wwudp/cordcon.cpp:975` | builder: the ack entries that follow the header |
 | 2 | `msg` | `app/wwudp/cordcon.cpp:976` | builder: the ReceiveList entry the scans read through getPointer |
 | 2 | `pos` | `app/wwudp/cordcon.cpp:990` | builder: the read offset into data, past the 10-byte CordHeader |
@@ -26592,10 +26598,18 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `if` | `app/wwudp/cordcon.cpp:1809` | sent: a stand-in for the folded object |
 | 2 | `if` | `app/wwudp/cordcon.cpp:1850` | sent: a stand-in for the folded object |
 | 2 | `first` | `app/wwudp/cordcon.cpp:1854` | the share of first sends |
-| 2 | `Cord_Put_Small` | `app/wwudp/cordcon.cpp:1947` | what it does (the client has no name) |
-| 2 | `Cord_Put_Seq` | `app/wwudp/cordcon.cpp:1957` | what it does (the client has no name) |
-| 2 | `Cord_Get_Small` | `app/wwudp/cordcon.cpp:1967` | what it does (the client has no name) |
-| 2 | `Cord_Get_Seq` | `app/wwudp/cordcon.cpp:1980` | what it does (the client has no name) |
+| 2 | `Cord_Put` | `app/wwudp/cordcon.cpp:1947` | builder; was Cord_Put_Small 0x854B90: placeholder; its overloading is thunk-evidenced (the put slots 0x4030F8 / 0x403107 and the get slots 0x41048D / 0x4104D3 pair up, ~1e-6 against coincidence: one overloaded put name and one get name), the name itself not found (220k candidates at chance) |
+| 2 | `out` | `app/wwudp/cordcon.cpp:1947` | builder: parameter of Cord_Put |
+| 2 | `value` | `app/wwudp/cordcon.cpp:1947` | builder: parameter of Cord_Put |
+| 2 | `Cord_Put` | `app/wwudp/cordcon.cpp:1957` | builder; was Cord_Put_Seq 0x854BD0: placeholder; its overloading is thunk-evidenced (the put slots 0x4030F8 / 0x403107 and the get slots 0x41048D / 0x4104D3 pair up, ~1e-6 against coincidence: one overloaded put name and one get name), the name itself not found (220k candidates at chance) |
+| 2 | `out` | `app/wwudp/cordcon.cpp:1957` | builder: parameter of Cord_Put |
+| 2 | `value` | `app/wwudp/cordcon.cpp:1957` | builder: parameter of Cord_Put |
+| 2 | `Cord_Get` | `app/wwudp/cordcon.cpp:1967` | builder; was Cord_Get_Small 0x854C20: placeholder; its overloading is thunk-evidenced (the put slots 0x4030F8 / 0x403107 and the get slots 0x41048D / 0x4104D3 pair up, ~1e-6 against coincidence: one overloaded put name and one get name), the name itself not found (220k candidates at chance) |
+| 2 | `in` | `app/wwudp/cordcon.cpp:1967` | builder: parameter of Cord_Get |
+| 2 | `value` | `app/wwudp/cordcon.cpp:1967` | builder: parameter of Cord_Get |
+| 2 | `Cord_Get` | `app/wwudp/cordcon.cpp:1980` | builder; was Cord_Get_Seq 0x854C90: placeholder; its overloading is thunk-evidenced (the put slots 0x4030F8 / 0x403107 and the get slots 0x41048D / 0x4104D3 pair up, ~1e-6 against coincidence: one overloaded put name and one get name), the name itself not found (220k candidates at chance) |
+| 2 | `in` | `app/wwudp/cordcon.cpp:1980` | builder: parameter of Cord_Get |
+| 2 | `value` | `app/wwudp/cordcon.cpp:1980` | builder: parameter of Cord_Get |
 | 2 | `cordcon.h` | `app/wwudp/cordcon.h:41` | d24: header name assumed from the client's cordcon.cpp |
 | 2 | `CORD_FRAGMENT_SIZE` | `app/wwudp/cordcon.h:53` | the fragment size in write 0x850C70 / examinePacket |
 | 2 | `CordHeader` | `app/wwudp/cordcon.h:58` | what it is (the client has no name) |
