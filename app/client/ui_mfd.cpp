@@ -580,7 +580,7 @@ void MFDInterface::Update_Line(InfoLineStruct &line, bool force)
 	line.Font->Change_Text(str.c_str(), 0);
 }
 
-// NOT EXACT: 0x5BD540, order only: case 2's inlined Set_Turn_To schedules fmul before add eax, -180 (2 rows; the client adds first). Case 12 calls Set_SP_Percent through its inline one-argument overload, so the nested 0x5BE120 is called as the client does (49 -> 2). The cases without code (7-9: Set_Level, Set_Prof, Set_Race; 14: Set_Rel_Vel) leave no bytes, so the client's jump table does not fix their place among the ten with code (1 2 3 4 13 5 6 10 11 12): 14 stands beside 13 and 7-9 after the shield cases 10-12. Of the 22 placements (7-9 as a block at each of 11 slots x 14 after 13 or at the end) only this one and 7-9 between 11 and 12 with 14 at the end keep the function at its two rows and the file's set find 0x5BF210 out of line as the client's; this one keeps the shield cases together (F4 m3 / m5)
+// NOT EXACT: 0x5BD540, case 6 inlines Set_Same_Dir but calls Set_Dir for Self as well as Target (the client inlines the first heading); case 2's inlined Set_Turn_To schedules fmul before add eax, -180 (2 rows; the client adds first). Case 12 calls Set_SP_Percent through its inline one-argument overload, so the nested 0x5BE120 is called as the client does (49 -> 2). The cases without code (7-9: Set_Level, Set_Prof, Set_Race; 14: Set_Rel_Vel) leave no bytes, so the client's jump table does not fix their place among the ten with code (1 2 3 4 13 5 6 10 11 12): 14 stands beside 13 and 7-9 after the shield cases 10-12. Of the 22 placements (7-9 as a block at each of 11 slots x 14 after 13 or at the end) only this one and 7-9 between 11 and 12 with 14 at the end kept the function at two rows with the first heading written in place and the file's set find 0x5BF210 out of line as the client's; this one keeps the shield cases together (F4 m3 / m5)
 void MFDInterface::Get_Value(int type, UIMFDValueStruct &value)
 {
 	value.Flags = 0;
@@ -701,13 +701,17 @@ void MFDInterface::Set_Dir(UIMFDValueStruct &value)
 	value.Flags |= 4;
 }
 
-// NOT EXACT: 0x5BDDF0, frame 0x60 against the client's 0x30 (the heading written in place, as Get_Value's inlined case 6 needs; through Get_Heading the frame is the client's but a register differs and case 6 calls it out of line)
+// 0x5BDDF0: each Set_Dir fills the same 48-byte matrix slot. The first heading stays in EDI across the second call.
 void MFDInterface::Set_Same_Dir(UIMFDValueStruct &value)
 {
 	if (value.Target != value.Self) {
-		Matrix3D m = value.Self->Unknown_28(true); int dir = (int)(atan2(m[0][0], m[1][0]) * MFD_RAD_TO_DEG + 360.0) % 360;	// NAME 2 builder [m]: what it holds; NAME 2 builder [dir]: what it holds (as Set_Dir's heading)
+		UIMFDValueStruct self;	// NAME 2 builder: the direction value for Self
+		self.Target = value.Self;
+		self.Flags = 0;
+		Set_Dir(self);
+		int self_dir = self.Int;	// NAME 2 builder: Self's heading in degrees
 		Set_Dir(value);
-		value.Int = (value.Int - dir + 540) % 360 - 180;
+		value.Int = (value.Int - self_dir + 540) % 360 - 180;
 		value.Flags = (value.Flags & ~4) | 0x40;
 	}
 }
@@ -720,10 +724,6 @@ void MFDInterface::Set_SP_Cur(UIMFDValueStruct &value)
 	Set_SP_Percent(per, true);
 	Set_SP_Max(max);
 	if (max.Is_Set() && per.Is_Set()) {
-
-
-
-
 
 
 
