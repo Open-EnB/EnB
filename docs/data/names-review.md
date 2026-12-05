@@ -21565,8 +21565,8 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `UIMFDLabels` | `app/client/ui_mfd.cpp:36` | what it holds |
 | 2 | `UIMFDButtonNames` | `app/client/ui_mfd.cpp:42` | what it holds |
 | 2 | `i` | `app/client/ui_mfd.cpp:239` | builder: i: one counter for both loops (the client's unwind funclet reads its ObjectWatchClass temporary at [ebp-0x68], one slot nearer) |
-| 2 | `m` | `app/client/ui_mfd.cpp:708` | builder: what it holds |
-| 2 | `dir` | `app/client/ui_mfd.cpp:708` | builder: what it holds (as Set_Dir's heading) |
+| 2 | `self` | `app/client/ui_mfd.cpp:708` | builder: the direction value for Self |
+| 2 | `self_dir` | `app/client/ui_mfd.cpp:712` | builder: Self's heading in degrees |
 | 2 | `aux` | `app/client/ui_mfd.cpp:887` | builder |
 | 2 | `percent` | `app/client/ui_mfd.cpp:890` | builder: the ShieldPercent field |
 | 2 | `time` | `app/client/ui_mfd.cpp:892` | builder: the target's client time |
