@@ -22,8 +22,8 @@ MessageLinePacketClass::MessageLinePacketClass(PacketClass *raw) :
 {
 	String = raw->Get_String();
 	Ephemeral_Type = raw->Get_String();
-	raw->Get(&TimeMS, sizeof(TimeMS));
-	raw->Get(&Display_Priority, sizeof(Display_Priority));
+	raw->Get_Data(&TimeMS, sizeof(TimeMS));
+	raw->Get_Data(&Display_Priority, sizeof(Display_Priority));
 }
 
 MessageLinePacketClass::~MessageLinePacketClass()
@@ -43,8 +43,8 @@ PacketClass *MessageLinePacketClass::Encode()
 	PacketClass *raw = new PacketClass(Get_Type(), Get_Data_Size());
 	raw->Add_String(String);
 	raw->Add_String(Ephemeral_Type);
-	raw->Add(&TimeMS, sizeof(TimeMS));
-	raw->Add(&Display_Priority, sizeof(Display_Priority));
+	raw->Add_Data(&TimeMS, sizeof(TimeMS));
+	raw->Add_Data(&Display_Priority, sizeof(Display_Priority));
 	return(raw);
 }
 
@@ -53,7 +53,7 @@ int MessageLinePacketClass::Get_Data_Size()
 	return(strlen(String) + 1 + strlen(Ephemeral_Type) + 1 + sizeof(TimeMS) + sizeof(Display_Priority));
 }
 
-int MessageLinePacketClass::Print(char *buffer, int)
+int MessageLinePacketClass::Get_Debug_String(char *buffer, int)  // NAME 5 thunk confirmed [buffer 2]; was Print
 {
 	char type[128];
 	char string[128];
@@ -82,7 +82,7 @@ int ClearMessageLinePacketClass::Get_Data_Size()
 	return(0);
 }
 
-int ClearMessageLinePacketClass::Print(char *buffer, int)
+int ClearMessageLinePacketClass::Get_Debug_String(char *buffer, int)  // NAME 5 thunk confirmed [buffer 2]; was Print
 {
 	return(sprintf(buffer, "ClearMessageLine {}"));
 }
@@ -116,7 +116,7 @@ int SuperLinePacketClass::Get_Data_Size()
 	return(strlen(String) + 1);
 }
 
-int SuperLinePacketClass::Print(char *buffer, int)
+int SuperLinePacketClass::Get_Debug_String(char *buffer, int)  // NAME 5 thunk confirmed [buffer 2]; was Print
 {
 	char string[128];
 	strncpy(string, String, sizeof(string));

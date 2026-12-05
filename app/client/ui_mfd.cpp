@@ -44,7 +44,7 @@ static const char *UIMFDButtonNames[] = {	// NAME 2: what it holds
 };
 
 MFDInterface::MFDInterface(UIViewClass *view, RenderObjClass *robj, const LayerClass &layer, int flag) :
-	InterfaceClass(view, layer.Scene),
+	InterfaceMemberClass(view, layer.Scene),
 	Unknown9C(flag),
 	RObj(NULL),
 	Layer(layer),
@@ -188,7 +188,7 @@ void MFDInterface::Set_RObj(RenderObjClass *robj)
 	}
 }
 
-void MFDInterface::Unknown_54()
+void MFDInterface::One_Time()
 {
 
 	G_ASSERT(RObj);
@@ -255,14 +255,14 @@ MFDInterface::~MFDInterface()
 void MFDInterface::Activate()
 {
 	InterfaceSortScopeClass sort(this);
-	InterfaceClass::Activate();
+	InterfaceMemberClass::Activate();
 	CurrentItemIndex = 0;
 	Unknown_5BCB30();
 }
 
 void MFDInterface::Deactivate()
 {
-	InterfaceClass::Deactivate();
+	InterfaceMemberClass::Deactivate();
 	Items[CurrentItemIndex]->Unknown_0C();
 	CurrentItemIndex = 0;
 }
@@ -356,7 +356,7 @@ bool MFDInterface::Process_Input(int key)
 	return(false);
 }
 
-void MFDInterface::Unknown_60()
+void MFDInterface::Update_Render()
 {
 	if (UnknownDC) {
 		Items[CurrentItemIndex]->Unknown_0C();
@@ -937,23 +937,23 @@ void MFDInterface::Set_Rel_Vel(UIMFDValueStruct &value)
 {
 }
 
-Unknown5BE4F0Class::Unknown5BE4F0Class(UIViewClass *view, RenderObjClass *robj, const LayerClass &layer)
+PlayerMFDInterface::PlayerMFDInterface(UIViewClass *view, RenderObjClass *robj, const LayerClass &layer)  // NAME 5 thunk confirmed
 	: MFDInterface(view, robj, layer, 0)
 {
 }
 
-void Unknown5BE4F0Class::Unknown_54()
+void PlayerMFDInterface::One_Time()
 {
-	MFDInterface::Unknown_54();
+	MFDInterface::One_Time();
 	Items.push_back(new Unknown5C3030Class(this));
 	Items.push_back(new UIMFDPositionItemClass(this));
 }
 
-Unknown5BE4F0Class::~Unknown5BE4F0Class()
+PlayerMFDInterface::~PlayerMFDInterface()  // NAME 5 thunk confirmed
 {
 }
 
-void Unknown5BE4F0Class::Unknown_90()
+void PlayerMFDInterface::Unknown_90()  // NAME 1 neutral
 {
 	if (Object != NULL) {
 		Set_Type(InfoLines[0], 13);
@@ -964,25 +964,25 @@ void Unknown5BE4F0Class::Unknown_90()
 	}
 }
 
-Unknown5BE980Class::Unknown5BE980Class(UIViewClass *view, RenderObjClass *robj, const LayerClass &layer)
+TargetMFDInterface::TargetMFDInterface(UIViewClass *view, RenderObjClass *robj, const LayerClass &layer)  // NAME 5 thunk confirmed
 	: MFDInterface(view, robj, layer, 1)
 {
 }
 
-void Unknown5BE980Class::Unknown_54()
+void TargetMFDInterface::One_Time()
 {
-	MFDInterface::Unknown_54();
+	MFDInterface::One_Time();
 	Items.push_back(new Unknown5C2CD0Class(this));
 	Items.push_back(new UIMFDExtendedContextItemClass(this));
 }
 
-Unknown5BE980Class::~Unknown5BE980Class()
+TargetMFDInterface::~TargetMFDInterface()  // NAME 5 thunk confirmed
 {
 }
 
 // NOT EXACT: 0x5BECF0, the case block's first load of each line's Font comes before the 'lea' ([esi+0x128]) where the client
 // loads it after the stores ([edi+0x40]); the duplicated default and the zero in ebx do match (attempts.csv)
-void Unknown5BE980Class::Unknown_90()
+void TargetMFDInterface::Unknown_90()  // NAME 1 neutral
 {
 	if (Object != NULL) {
 		switch (Object->Type) {

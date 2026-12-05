@@ -199,7 +199,7 @@ static void Hook_Get_Ticks()
 
 // The packets whose raw constructor isn't rebuilt (pk_stubs.cpp, generated): the factory still makes
 // them; the harness never hands one to a handler (Opcode_Table's Handler 0 / 2 go to the recording packet)
-void Conn_Record(UnknownPacketBaseClass *packet, PacketClass *)
+void Conn_Record(VirtualPacketClass *packet, PacketClass *)
 {
 	packet->Connection = 0;
 	packet->Serial = 0;
@@ -246,7 +246,7 @@ static void __stdcall Scene10C_Add_Slot(RenderObjClass *obj) { Trace("mainview s
 static void Scene10C_Remove_All_Slot() { Trace("mainview scene Remove_All_Render_Objects"); }	// slot 24 (0x514010)
 // The view slot +0x1C gives (UIViewClass 0x50B720 returns the view itself): Do_Frame's dialog helpers 0x7429B0, 0x74EDB0,
 // 0x751660 and 0x74F5C0 read its +0x34 dialog and the dialog's type at +0x18C. A zeroed dialog: no type matches
-static int Fake_Dialog_Storage[0x1F8 / sizeof(int)];	// sclient.h's ViewUnknown34Class (0x1F8 bytes): its functions are real (unknown_msgbox.cpp), its slots are Dialog_Table's zero slots
+static int Fake_Dialog_Storage[0x1F8 / sizeof(int)];	// sclient.h's DialogBoxInterface (0x1F8 bytes): its functions are real (unknown_msgbox.cpp), its slots are Dialog_Table's zero slots
 static void *Dialog_Table[64];
 static struct FakeUIViewStruct { char Unknown00[0x34]; void *Dialog; } Fake_UI_View = { { 0 }, Fake_Dialog_Storage };
 // SpaceClientClass::Unknown_742530 (the view switch, real since 2026-10-31) calls slot +0x7C (two arguments) of the PDA, the chat panel,
@@ -256,7 +256,7 @@ static void __stdcall Switch_7C_Slot(void *, int) {}
 static void __stdcall Switch_5C_Slot() {}
 static void *Switch_Pda[0xC0 / 4];			// SpaceClientClass +0x1284 (Test_Path puts the +0xA8 object in it)
 static void *Switch_Hot_Keys[0x84 / 4];		// SpaceClientClass +0x1290
-static void *Switch_Main_34[0x1F8 / 4];	// the main view's +0x34 object: sclient.h's ViewUnknown34Class (0x1F8 bytes; its 0x5890B0 is real: +0xB0, the button, stays 0)
+static void *Switch_Main_34[0x1F8 / 4];	// the main view's +0x34 object: sclient.h's DialogBoxInterface (0x1F8 bytes; its 0x5890B0 is real: +0xB0, the button, stays 0)
 // LocalInterfaceSort (local_interface_sort.cpp, real now) takes the view's slot +0x50 scene's sort list at +0x9C: a zeroed scene whose list
 // is a zeroed InterfaceStaticSortListClass (no current, front or back interface), so Set_Current_Front / Back swap nothing
 static char Fake_Sort_List[0x100];
@@ -357,7 +357,7 @@ AuxDataClass *ClientObjectClass::Unknown_Create_Aux_Root(int type, int)
 // Each model is a real RenderObjClass (ww3d2's slots; the ones co.cpp and the handlers call log): numbered in
 // the order made, deleted when its last reference goes. Ship models (NAME ship...) have the bones ~FL ~FR ~BL ~BR
 // that 0x6F3810 hangs the six part models on; a NAME rs_... is an rs_track model (Class_ID 0x10001: the render-
-// state handlers call RsTrackClass; the client's rs_track models come from an RSLID section, whose RsTrackClass
+// state handlers call RenderStateTrackerClass; the client's rs_track models come from an RSLID section, whose RenderStateTrackerClass
 // constructor 0x45FFB0 isn't rebuilt).
 #include "assetmgr.h"
 // Stays a stand-in: enbassetmgr.h's class would need its constructor and slots linked (enbassetmgr.obj); the fake derives from this view.
@@ -538,7 +538,7 @@ static const char *Opcode_Name(int opcode, int *handler)
 
 // What the harness hands Process_Packets for an opcode it doesn't drive: counts and accepts it
 static std::map<int, int> Recorded;
-class RecordingPacketClass : public UnknownPacketBaseClass
+class RecordingPacketClass : public VirtualPacketClass
 {
 public:
 	RecordingPacketClass(int opcode, int size) : Opcode(opcode), Size(size), Refuse(opcode == REFUSE_OPCODE ? 2 : 0) { Serial = 0; }
@@ -582,7 +582,7 @@ class MemoryConnectionClass : public ConnectionClass
 public:
 	MemoryConnectionClass() : Received(0) {}
 	virtual ~MemoryConnectionClass() { Trace("memory connection deleted"); }
-	virtual bool Send_Message(PacketClass *raw)
+	virtual bool Send_Packet(PacketClass *raw)
 	{
 		std::vector<unsigned char> m(raw->Header.Size < 4 ? 4 : raw->Header.Size);
 		memcpy(&m[0], &raw->Header, 4);
@@ -599,18 +599,18 @@ public:
 		Sent.push_back(m);
 		return(true);
 	}
-	virtual bool Send_Packet(UnknownPacketBaseClass *packet)
+	virtual bool Send_Packet(VirtualPacketClass *packet)
 	{
 		PacketClass *raw = packet->Encode();
 		if (raw == 0) {
 			Trace("sent: Build gave nothing");
 			return(false);
 		}
-		bool ok = Send_Message(raw);
+		bool ok = Send_Packet(raw);
 		delete raw;
 		return(ok);
 	}
-	virtual UnknownPacketBaseClass *Receive()
+	virtual VirtualPacketClass *Receive_Packet()
 	{
 		if (Incoming.empty()) {
 			return(0);
@@ -621,7 +621,7 @@ public:
 		int opcode = *(unsigned short *)&m[2];
 		int handler;
 		const char *name = Opcode_Name(opcode, &handler);
-		UnknownPacketBaseClass *packet;
+		VirtualPacketClass *packet;
 		if (handler == 1) {
 			Trace("msg %d %s (%d) size %d: cpacket.cpp's handler", Received, name, opcode, (int)m.size());
 			packet = Unknown_Create_Packet(&m[0]);
@@ -733,7 +733,7 @@ static void Check_Debug(const char *what, int id, int idx, int user)
 	if (packet) {
 		char text[256];
 		memset(text, 0, sizeof(text));
-		packet->Print(text, sizeof(text) - 1);
+		packet->Get_Debug_String(text, sizeof(text) - 1);
 		Trace("  parsed back: %s", text);
 	}
 	delete packet;
@@ -928,7 +928,7 @@ static void Test_Packets(SpaceClientClass *client, const char *path)
 // ------------------------------------------------------------------------- (4) a positional packet to the model
 
 // The message a packet's Build gives (what the server would send)
-static std::vector<unsigned char> Built_Message(UnknownPacketBaseClass *packet)
+static std::vector<unsigned char> Built_Message(VirtualPacketClass *packet)
 {
 	PacketClass *raw = packet->Encode();
 	std::vector<unsigned char> m;
@@ -1391,11 +1391,11 @@ static int Verb_Calls = 0;
 static int Verb_Game_ID = 0;
 static std::set<VerbEnum> Verb_Set;
 // The verb manager is the real one (verbmanager.cpp); the window it hands the verbs to is a fake object whose
-// VerbInterface::Unknown_658F40 (ui_verb.cpp) is this stand-in, which records what the manager passed on.
-void VerbInterface::Unknown_658F40(const std::set<VerbEnum> *verbs)
+// VerbInterface::Set_Verbs (ui_verb.cpp) is this stand-in, which records what the manager passed on.
+void VerbInterface::Set_Verbs(const std::set<VerbEnum> &verbs)
 {
 	Verb_Calls++;
-	Verb_Set = *verbs;
+	Verb_Set = verbs;
 	Trace("stub VerbManagerClass::Unknown_81F780 %d, %d verbs", Verb_Game_ID, (int)Verb_Set.size());
 }
 
@@ -1434,7 +1434,7 @@ static void Test_Verbs(SpaceClientClass *client)
 // starbase view (+0x135C) hands out its +0x60 interface (0x54EDA0, a RefCountPtr: the count at +0x3C goes up and back
 // down); 158 moves an avatar (0x63E5C0: AvatarID, Orient, the position, ActionFlag) only when the interface's room
 // (+0xAC) is the packet's Room and its +0x7C is set; 160 tells it an avatar's new room (0x63CF30) when +0x7C is set.
-// Stays a stand-in: its methods are the test's own recorders (Clienttest_*), which sbaseview.h's class (virtuals, a Unknown5BB320Class base) lacks.
+// Stays a stand-in: its methods are the test's own recorders (Clienttest_*), which sbaseview.h's class (virtuals, a MeshInterfaceClass base) lacks.
 class StarbaseInterface  // NAME 5: thunk order A, binary.md 5.11
 {
 public:
@@ -1580,9 +1580,9 @@ static void Test_Recustomize(SpaceClientClass *client)
 // makes its GM interface (new, constructors 0x6AF220 / 0x6B2460: stand-ins here that give the object a table whose
 // slots +0x54 and +0x7C record), loads it (+0x54), opens it over the starbase view when SpaceClientClass 0x744B60 says so, else
 // the main view (+0x7C(view, 1)), then hands it the packet's int and strings (0x6B09D0 / 0x6B3340).
-// Stay stand-ins: unknown_6b2460.h / unknown_6af220.h's classes have virtuals, so their constructors here would emit the real vtables.
-class Unknown6B2460Class : public InterfaceClass { public: Unknown6B2460Class(SpaceClientClass *client); void Set_Mission_List(int unknown, std::vector<std::string> *strings); char Unknown84[0x108 - 0x84]; };
-class GMInventoryWindowClass : public InterfaceClass { public: GMInventoryWindowClass(SpaceClientClass *client); void Set_Inventory(int unknown, std::vector<std::string> *strings); char Unknown84[0x118 - 0x84]; };
+// Stay stand-ins: ui_gm_view_missions.h / ui_gm_edit_inv.h's classes have virtuals, so their constructors here would emit the real vtables.
+class GMViewMissionsInterfaceClass : public InterfaceMemberClass { public: GMViewMissionsInterfaceClass(SpaceClientClass *client); void Set_Mission_List(int unknown, std::vector<std::string> *strings); char Unknown84[0x108 - 0x84]; };
+class GMEditInvInterfaceClass : public InterfaceMemberClass { public: GMEditInvInterfaceClass(SpaceClientClass *client); void Set_Inventory(int unknown, std::vector<std::string> *strings); char Unknown84[0x118 - 0x84]; };
 static std::string GM_Log;
 static void *GM_Table[64];
 static void __stdcall GM_54_Slot() { GM_Log += "+54 "; }
@@ -1592,15 +1592,15 @@ static void __stdcall GM_7C_Slot(int view, int arg)
 	sprintf(t, "+7C(%s, %d) ", view == (int)The_Client->MainView ? "main view" : view == (int)The_Client->StarbaseView ? "starbase view" : "?", arg);
 	GM_Log += t;
 }
-Unknown6B2460Class::Unknown6B2460Class(SpaceClientClass *) : InterfaceClass(0, 0) { GM_Log += "new 6B2460 "; *(void ***)this = GM_Table; }
-GMInventoryWindowClass::GMInventoryWindowClass(SpaceClientClass *) : InterfaceClass(0, 0) { GM_Log += "new 6AF220 "; *(void ***)this = GM_Table; }
-void Unknown6B2460Class::Set_Mission_List(int unknown, std::vector<std::string> *strings)
+GMViewMissionsInterfaceClass::GMViewMissionsInterfaceClass(SpaceClientClass *) : InterfaceMemberClass(0, 0) { GM_Log += "new 6B2460 "; *(void ***)this = GM_Table; }
+GMEditInvInterfaceClass::GMEditInvInterfaceClass(SpaceClientClass *) : InterfaceMemberClass(0, 0) { GM_Log += "new 6AF220 "; *(void ***)this = GM_Table; }
+void GMViewMissionsInterfaceClass::Set_Mission_List(int unknown, std::vector<std::string> *strings)
 {
 	char t[64];
 	sprintf(t, "6B3340(%d, %d strings, '%s') ", unknown, (int)strings->size(), strings->empty() ? "" : (*strings)[0].c_str());
 	GM_Log += t;
 }
-void GMInventoryWindowClass::Set_Inventory(int unknown, std::vector<std::string> *strings)
+void GMEditInvInterfaceClass::Set_Inventory(int unknown, std::vector<std::string> *strings)
 {
 	char t[64];
 	sprintf(t, "6B09D0(%d, %d strings, '%s') ", unknown, (int)strings->size(), strings->empty() ? "" : (*strings)[0].c_str());
@@ -1735,7 +1735,7 @@ sint32 Wstring::getToken(int pos, char *delimiters, Wstring &token) const
 char *Wstring::get(void) const { static char empty[1]; return(str ? str : empty); }
 
 class FindMemberPacketClass;
-// (UIGroupFindClass::Unknown_59A400 is ui_groupfind.cpp's, linked for real since cpacket.cpp reaches it through UIGroupOptClass::GroupFindWindow: the
+// (FindMembersInterface::Unknown_59A400 is ui_groupfind.cpp's, linked for real since cpacket.cpp reaches it through GroupOptionsInterface::GroupFindWindow: the
 // test stops before a call would reach it with a fake window)
 static void *Find_Iface_Table[64];
 static double Find_90[0x100 / 8];
@@ -1879,8 +1879,8 @@ static std::vector<unsigned char> Two_Strings(int opcode, const char *a, const c
 {
 	std::string sa(a), sb(b);
 	PacketClass *raw = new PacketClass(opcode, 4 + sa.size() + sb.size());
-	raw->Add(sa);
-	raw->Add(sb);
+	raw->Add_Data(sa);
+	raw->Add_Data(sb);
 	return(Raw_Bytes(raw));
 }
 
@@ -1910,9 +1910,9 @@ static void Test_Guild(SpaceClientClass *client, FakeMainViewClass *main_view)
 	int traced[2];
 	for (int t = 0; t < 2; t++) {
 		PacketClass *raw = new PacketClass(208, 4 + 4 + other.size() + guild.size());
-		raw->Add(&types[t], 4);
-		raw->Add(other);
-		raw->Add(guild);
+		raw->Add_Data(&types[t], 4);
+		raw->Add_Data(other);
+		raw->Add_Data(guild);
 		Memory->Incoming.push_back(Raw_Bytes(raw));
 		int before = Lines;
 		client->Process_Packets();
@@ -1939,8 +1939,8 @@ static void List_Add(const char *who, const std::vector<std::string> &names) { c
 void Clienttest_UIPlayerOptClass::Unknown_5DA600(std::vector<std::string> names) { List_Add("5DA600", names); }
 void Clienttest_UIRadioListClass::Set_Channel_List(int state, std::vector<std::string> names) { List_Add(state ? "5E8E30-1" : "5E8E30-0", names); }
 void Clienttest_UIRadioAdminClass::Set_Member_List(std::vector<std::string> names) { List_Add("5E5D70", names); }
-// CLIENT_CHAT_EVENT 165's calls of the same two windows (clienttest.py renames cpacket.cpp's UIRadioListClass /
-// UIRadioAdminClass / PlayerOptionsInterface to these: ui_chat_panel.obj pulls the real ones in)
+// CLIENT_CHAT_EVENT 165's calls of the same two windows (clienttest.py renames cpacket.cpp's RadioListInterface /
+// RadioAdminInterface / PlayerOptionsInterface to these: ui_chat_panel.obj pulls the real ones in)
 void Clienttest_UIPlayerOptClass::Unknown_5DA780(std::string name) { Trace("stub Clienttest_UIPlayerOptClass::Unknown_5DA780 '%s'", name.c_str()); }
 void Clienttest_UIPlayerOptClass::Remove_Player(std::string name) { Trace("stub Clienttest_UIPlayerOptClass::Remove_Player '%s'", name.c_str()); }
 void Clienttest_UIRadioListClass::Unknown_5E8FF0(int state, std::string name) { Trace("stub Clienttest_UIRadioListClass::Unknown_5E8FF0 %d '%s'", state, name.c_str()); }
@@ -2018,8 +2018,8 @@ static void Test_Chat_Lists(SpaceClientClass *client)
 	for (int t = 0; t < (int)(sizeof(types) / sizeof(types[0])); t++) {
 		std::string name("Alex");
 		PacketClass *raw = new PacketClass(204, 4 + 2 + name.size());
-		raw->Add(&types[t], 4);
-		raw->Add(name);
+		raw->Add_Data(&types[t], 4);
+		raw->Add_Data(name);
 		client->Unknown119C = "";
 		Memory->Incoming.push_back(Raw_Bytes(raw));
 		client->Process_Packets();
@@ -2118,10 +2118,10 @@ int main(int argc, char **argv)
 	client->Bridge = new BridgeInterface(client);
 	// 0x513700 (SERVER_PARAMETERS 66) calls the main view's stars (+0x134: a real StarFieldClass; no stars.ini in the
 	// working directory, so its Init loads nothing) and orbitals (+0x140: zeroed but its ViewInterface, a fake whose scene is NULL: orbitalmanager.cpp's 0x4F3310 is real, WE4)
-	static double fake_orbitals[(sizeof(OrbitalManager) + 7) / 8];
+	static double fake_orbitals[(sizeof(OrbitalManagerClass) + 7) / 8];
 	*(StarFieldClass **)&main_view.Unknown04[0x134 - 0x04] = new StarFieldClass(0);
-	*(OrbitalManager **)&main_view.Unknown04[0x140 - 0x04] = (OrbitalManager *)fake_orbitals;
-	((OrbitalManager *)fake_orbitals)->ViewInterface = (MainViewOrbitalCallbackClass *)&Fake_Orbital_View;
+	*(OrbitalManagerClass **)&main_view.Unknown04[0x140 - 0x04] = (OrbitalManagerClass *)fake_orbitals;
+	((OrbitalManagerClass *)fake_orbitals)->ViewInterface = (MainViewOrbitalCallbackClass *)&Fake_Orbital_View;
 	// 0x513540 / 0x513600 (SpaceClientClass 0x745000, 0x7456B0) call the +0x1DC object's slots +0x88 / +0x8C
 	*(FakeTableStruct **)&main_view.Unknown04[0x1DC - 0x04] = &Fake_View1DC;
 	// 0x514010 (SpaceClientClass 0x745F30, CLIENT_TYPE 60) turns the cockpit (+0x1D0, zeroed: no scanner) and the +0x138
@@ -2130,10 +2130,10 @@ int main(int argc, char **argv)
 	static void **fake_138[0xA4 / 4] = { View138_Table };
 	*(void ***)&main_view.Unknown04[0x1D0 - 0x04] = (void **)fake_cpit;
 	*(void ***)&main_view.Unknown04[0x138 - 0x04] = (void **)fake_138;
-	// +0x138 is debrsint.cpp's DebrisInterfaceClass (real since O5): CLIENT_TYPE's DebrisMode (0x513CD0 -> 0x53DFB0,
+	// +0x138 is debrsint.cpp's DebrisInt (real since O5): CLIENT_TYPE's DebrisMode (0x513CD0 -> 0x53DFB0,
 	// 0x513D20 -> 0x53E030) reads its fields, so the fake holds one zeroed field (not Active: nothing enters a scene)
 	static double fake_debris_field[(sizeof(DebrisFieldClass) + 7) / 8];
-	DebrisInterfaceClass *fake_debris = (DebrisInterfaceClass *)fake_138;
+	DebrisInt *fake_debris = (DebrisInt *)fake_138;
 	new (&fake_debris->Fields) DynamicVectorClass<DebrisFieldClass *>;
 	fake_debris->Fields.Add((DebrisFieldClass *)fake_debris_field);
 	static void **fake_scene[0x100 / 4] = { Scene10C_Table };	// the +0x10C scene (0x514010)
@@ -2166,7 +2166,7 @@ int main(int argc, char **argv)
 	}
 	Fake_Dialog_Storage[0] = (int)Dialog_Table;
 	client->PDAWindow = (PDAInterface *)Switch_Pda;
-	client->HotKeys = (HotKeysInterfaceClass *)Switch_Hot_Keys;
+	client->HotKeys = (HotKeysInterface *)Switch_Hot_Keys;
 	// Unknown_742530 calls the real smouse.cpp 0x515340 on the software mouse (+0x1274): a zeroed one (no cursor model, no drag)
 	static char fake_mouse[0x40];
 	client->Mouse = (LoginUnknown18Class *)fake_mouse;

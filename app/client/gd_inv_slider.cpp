@@ -19,7 +19,7 @@
 
 
 // 0x669FB0
-GadgetInvSlider::GadgetInvSlider(UIInvClass *inventory, LayerClass *layer) :
+GadgetInvSlider::GadgetInvSlider(InventoryInterface *inventory, LayerClass *layer) :  // NAME 2 builder [layer 2]
 	GadgetSlider(false, layer),
 	Inventory(inventory),
 	SlotData(),

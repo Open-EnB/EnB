@@ -54,7 +54,7 @@ static const char *PDAButtonNames[PDAInterface::NUM_BUTTONS] = {	// NAME 3 agree
 
 // 0x693140
 PDAInterface::PDAInterface(SpaceClientClass *client) :
-	InterfaceClass(client),
+	InterfaceMemberClass(client),
 	Experience(NULL),
 	UnknownBC(true)
 {
@@ -64,24 +64,24 @@ PDAInterface::PDAInterface(SpaceClientClass *client) :
 }
 
 // 0x693230
-void PDAInterface::Unknown_54()
+void PDAInterface::One_Time()
 {
 	InterfaceMesh = Create_Get(WW3DAssetManager::Get_Instance()->Create_Render_Obj("TSI14A"));
 	Unknown58.Add_Render_Object(InterfaceMesh.Peek(), NULL);
 
 	SpaceClientClass *client = Get_Client()->As_Space_Client();	// NAME 3 agree qwen+sonnet
-	Equipment = Create_NEW(new UIPdaEquipClass(client));
-	Equipment->Unknown_54();
+	Equipment = Create_NEW(new PDAEquipInterface(client));
+	Equipment->One_Time();
 	Cargo = Create_NEW(new PDACargoInterface(client, this));
-	Cargo->Unknown_54();
+	Cargo->One_Time();
 	Vault = Create_NEW(new VaultInterface(Get_Client()->As_Space_Client()));
-	Vault->Unknown_54();
+	Vault->One_Time();
 	Character = Create_NEW(new CharacterInfoInterface(client));
-	Character->Unknown_54();
-	Ping = Create_NEW(new PingInterface((ClientClass *)Get_Client()->As_Space_Client()));
-	Ping->Unknown_54();
+	Character->One_Time();
+	Ping = Create_NEW(new PingInterface(Get_Client()->As_Space_Client()));
+	Ping->One_Time();
 	Starmap = Create_NEW(new StarmapInterface(client));
-	Starmap->Unknown_54();
+	Starmap->One_Time();
 
 	for (int i = 0; i < NUM_BUTTONS; i++) {
 		RenderObjClass *robj = InterfaceMesh->Get_Sub_Object_By_Name(PDAButtonNames[i]);
@@ -140,7 +140,7 @@ PDAInterface::~PDAInterface()
 
 
 // 0x693CA0
-void PDAInterface::Unknown_60()
+void PDAInterface::Update_Render()
 {
 	if (Active) {
 		FAIL_IF(!Get_Client()) return;
@@ -195,10 +195,10 @@ void PDAInterface::Unknown_60()
 	}
 }
 // the chat panel's window (0x694AA0) put away when a PDA window opens (inlined in each of 0x693E70's cases)
-static inline bool PDA_Window_Active(PDAInterface *pda, int index) { RefCountPtr<InterfaceClass> window = pda->Unknown_6956C0(index); if (window) { return(window->Is_Active()); } return(false); }	// 0x695C50's body inline (cases 7 / 9: the release inline on the found path, out of line on the other)  // NAME 1: neutral (D10)
+static inline bool PDA_Window_Active(PDAInterface *pda, int index) { RefCountPtr<InterfaceMemberClass> window = pda->Unknown_6956C0(index); if (window) { return(window->Is_Active()); } return(false); }	// 0x695C50's body inline (cases 7 / 9: the release inline on the found path, out of line on the other)  // NAME 1 neutral [pda 2, index 2, window 2]: neutral (D10)
 // the window's own close, called with the raw pointer of a temporary: the client keeps it in esi and the temporary
 // alive until the call returns (EH state set around Unknown_5C), each expansion in its own stack slots
-inline void PDA_Close_Window(ChatPanelUIBase *window) { window->Deactivate(); window->Closed = 1; }	// NAME 1: neutral (D10)
+inline void PDA_Close_Window(ChatPanelUIBase *window) { window->Close(); }	// NAME 1 [PDA_Close_Window, window]: neutral (D10)
 // a macro, not a function: as an inline function the client's budget for the 25 releases runs out (ours called
 // 18 of them out of line, __forceinline 4); a named RefCountPtr local in a macro shared one slot across the cases
 #define PDA_Close_Chat_Window(chat) { if (chat->Unknown_694AA0()) { PDA_Close_Window(chat->Unknown_694AA0().Peek()); } }	// NAME 1: neutral (D10)
@@ -363,29 +363,29 @@ play:
 // 0x694AD0
 void PDAInterface::Activate()
 {
-	InterfaceClass::Activate();
+	InterfaceMemberClass::Activate();
 }
 
 // 0x694AF0
 void PDAInterface::Deactivate()
 {
 	if (Active) {
-		InterfaceClass::Deactivate();
+		InterfaceMemberClass::Deactivate();
 	}
 }
 
 // 0x694B10
-void PDAInterface::Unknown_7C(UIViewClass *view, bool arg)
+void PDAInterface::Change_View(UIViewClass *view, bool arg)
 {
 	if (View != view) {
-		Equipment->Unknown_7C(view, false);
-		Cargo->Unknown_7C(view, false);
-		Vault->Unknown_7C(view, false);
-		Character->Unknown_7C(view, false);
-		Ping->Unknown_7C(view, false);
-		Starmap->Unknown_7C(view, false);
+		Equipment->Change_View(view, false);
+		Cargo->Change_View(view, false);
+		Vault->Change_View(view, false);
+		Character->Change_View(view, false);
+		Ping->Change_View(view, false);
+		Starmap->Change_View(view, false);
 		OpenedCargoInterface = NULL;
-		InterfaceClass::Unknown_7C(view, arg);
+		InterfaceMemberClass::Change_View(view, arg);
 	}
 }
 
@@ -482,7 +482,7 @@ void PDAInterface::Remove_Control_Keys(ControlKeysManager *manager)
 }
 
 // 0x695630
-RefCountPtr<UIInvClass> PDAInterface::Unknown_695630()
+RefCountPtr<InventoryInterface> PDAInterface::Unknown_695630()
 {
 	if (Cargo->Is_Active()) {
 		return(Cargo);
@@ -491,7 +491,7 @@ RefCountPtr<UIInvClass> PDAInterface::Unknown_695630()
 }
 
 // 0x695680
-RefCountPtr<UIInvClass> PDAInterface::Unknown_695680()
+RefCountPtr<InventoryInterface> PDAInterface::Unknown_695680()
 {
 	if (Cargo) {
 		return(Cargo);
@@ -513,7 +513,7 @@ RefCountPtr<UIInvClass> PDAInterface::Unknown_695680()
 
 
 // 0x6956C0
-RefCountPtr<InterfaceClass> PDAInterface::Unknown_6956C0(int index)
+RefCountPtr<InterfaceMemberClass> PDAInterface::Unknown_6956C0(int index)  // NAME 1 neutral
 {
 	switch (index) {
 	case 0: return(Cargo);
@@ -603,7 +603,7 @@ bool PDAInterface::Open_Window(int index)
 // 0x695A00: cases 1 and 3 clear arg (the client jumps from them straight to the return-true tail), case 3 before case 2 as the client lays them out
 bool PDAInterface::Unknown_695A00(int index, bool arg)
 {
-	RefCountPtr<InterfaceClass> window = Unknown_6956C0(index);
+	RefCountPtr<InterfaceMemberClass> window = Unknown_6956C0(index);  // NAME 2 builder
 	if (!window || !window->Is_Active()) {
 		return(false);
 	}
@@ -640,7 +640,7 @@ bool PDAInterface::Unknown_695A00(int index, bool arg)
 #pragma auto_inline(off)	// 0x695C50 (0x693E70 and 0x695D70 call it out of line)
 bool PDAInterface::Unknown_695C50(int index)
 {
-	RefCountPtr<InterfaceClass> window = Unknown_6956C0(index);
+	RefCountPtr<InterfaceMemberClass> window = Unknown_6956C0(index);  // NAME 2 builder
 	if (window) {
 		return(window->Is_Active());
 	}
@@ -769,6 +769,6 @@ void PDAInterface::Unknown_695FE0(bool on)
 **	Output in the range besides these: the deleting destructor 0x693200, ChatPanelInterface's inline 0x694AA0 and
 **	the Create_NEW instantiations 0x696030 / 0x6960A0 / 0x696110 / 0x696180 / 0x6961F0 / 0x696260.
 **
-**	The windows' slots called here are InterfaceClass's (+0x54 set-up, +0x58 on, +0x5C off, +0x7C onto a view);
+**	The windows' slots called here are InterfaceMemberClass's (+0x54 set-up, +0x58 on, +0x5C off, +0x7C onto a view);
 **	the equipment, cargo and vault windows and the experience display are not in the tree (pdaint.h's views).
 */

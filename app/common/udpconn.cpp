@@ -12,7 +12,7 @@
 #include <string.h>
 #include <winsock.h>
 
-// The lock around every CordMgr / CordCon call (0xBE96A0) and the message buffer Receive reads
+// The lock around every CordMgr / CordCon call (0xBE96A0) and the message buffer Receive_Packet reads
 // into and the sends copy into (0xBE96B8: the header, then the payload).
 CritSec UDPConnectionClass::Lock;
 static char Buffer[UDP_DATABUFFER_SIZE];
@@ -145,7 +145,7 @@ UDPConnectionClass::UDPConnectionClass(CordCon *con, CordMgr *mgr) :
 }
 
 
-// Disconnect through the base class (the client's virtual call); Pending and Name go with it
+// Close through the base class (the client's virtual call); Pending and Name go with it
 UDPConnectionClass::~UDPConnectionClass()
 {
 	if (Con) {
@@ -153,7 +153,7 @@ UDPConnectionClass::~UDPConnectionClass()
 		bool closed = Con->Is_Closed();
 		Lock.unlock();
 		if (closed == true) {
-			((ConnectionClass &)*this).Disconnect();
+			((ConnectionClass &)*this).Close();
 		} else {
 			if (Pending) {
 				Mgr->Cancel_Connect(Pending);
@@ -257,7 +257,7 @@ bool UDPConnectionClass::Is_Connected()
 	bool closed = Con->Is_Closed();
 	Lock.unlock();
 	if (closed == true) {
-		Disconnect();
+		Close();
 		return(false);
 	}
 	return(true);
@@ -270,7 +270,7 @@ bool UDPConnectionClass::Is_Dead()
 }
 
 
-bool UDPConnectionClass::Disconnect()
+bool UDPConnectionClass::Close()
 {
 	if (Pending) {
 		Mgr->Cancel_Connect(Pending);
@@ -366,7 +366,7 @@ bool UDPConnectionClass::Send_Data(int len, int channel, int priority, bool reli
 	bool closed = Con->Is_Closed();
 	Lock.unlock();
 	if (closed) {
-		Disconnect();
+		Close();
 		return(false);
 	}
 	if (channel == 0) {
@@ -484,7 +484,7 @@ bool UDPConnectionClass::Is_Fixed_Channel(unsigned int channel)
 
 
 
-bool UDPConnectionClass::Send_Message(PacketClass *packet)
+bool UDPConnectionClass::Send_Packet(PacketClass *packet)
 {
 	FAIL_IF(packet->Header.Size > UDP_DATABUFFER_SIZE) return(false);
 	*(PacketHeaderClass *)Buffer = packet->Header;
@@ -508,7 +508,7 @@ bool UDPConnectionClass::Send_Message(PacketClass *packet)
 
 
 
-bool UDPConnectionClass::Send_Packet(UnknownPacketBaseClass *source)
+bool UDPConnectionClass::Send_Packet(VirtualPacketClass *source)
 {
 	PacketClass *packet = source->Encode();
 	FAIL_IF(packet->Header.Size > UDP_DATABUFFER_SIZE) {
@@ -518,13 +518,13 @@ bool UDPConnectionClass::Send_Packet(UnknownPacketBaseClass *source)
 	*(PacketHeaderClass *)Buffer = packet->Header;
 	memcpy(Buffer + sizeof(PacketHeaderClass), packet->Data.Buffer, packet->Header.Size - sizeof(PacketHeaderClass));
 	bool ok = Send_Data(packet->Header.Size, source->Get_Channel(), source->Get_Priority(), source->Is_Reliable(),
-		source->Close_Channel());
+		source->Is_Final());
 	delete packet;
 	return(ok);
 }
 
 
-UnknownPacketBaseClass *UDPConnectionClass::Receive()
+VirtualPacketClass *UDPConnectionClass::Receive_Packet()
 {
 	if (Con == 0) {
 		return(0);
@@ -533,7 +533,7 @@ UnknownPacketBaseClass *UDPConnectionClass::Receive()
 	bool closed = Con->Is_Closed();
 	Lock.unlock();
 	if (closed) {
-		Disconnect();
+		Close();
 		return(0);
 	}
 	int channel = 0;
@@ -553,7 +553,7 @@ UnknownPacketBaseClass *UDPConnectionClass::Receive()
 	if (!got) {
 		return(0);
 	}
-	UnknownPacketBaseClass *packet = Unknown_Create_Packet(Buffer);
+	VirtualPacketClass *packet = Unknown_Create_Packet(Buffer);  // NAME 2 builder
 	if (packet == 0) {
 		return(0);
 	}
@@ -805,12 +805,12 @@ int Unknown_82E1D0()
 **	  static over 0xBF16BC) and the listener 0x82E200-0x82E5B0 (the server's: its destructor's
 **	  FAIL_IF on line 707, Listen 716 / 719, Stop 742, Accept 778), wlib Dictionary's out-of-line members
 **	  0x82E6A0-0x82EBB0 (shrink, remove, expand: exact, from libs\wwonline\wlib\dictionary.h, D73).
-**	* Exact: Get_Address, Connect, Is_Connected, Is_Dead, Disconnect, the key's operator ==,
-**	  Is_Fixed_Channel, Send_Message, Send_Packet, Receive, the task's destructor, Delete_On_Remove,
+**	* Exact: Get_Address, Connect, Is_Connected, Is_Dead, Close, the key's operator ==,
+**	  Is_Fixed_Channel, Send_Packet, Send_Packet, Receive_Packet, the task's destructor, Delete_On_Remove,
 **	  Get_Mgr, Shutdown_Task, Run (with its profile sample) and Get_Run_Interval; since CordMgr has its
 **	  key pair (0x95C bytes, step 8's tail): the constructors by name and by address (their members
 **	  in the initialiser list, a dead ntohs(Port) each), the task's constructor and Init,
-**	  UDPConnectionManager's and the listener's constructors; the destructor (Disconnect through
+**	  UDPConnectionManager's and the listener's constructors; the destructor (Close through
 **	  the base class), Get_Stats (its locals declared at the top: declared in the block they take
 **	  the dead parameters' slots) and Try_Connect (CordMgr::Connect returns the session id).
 **	  The constructor over a CordCon is exact with inline accessors (FX3). Send_Data is exact (UDP, 2026-11-02:
@@ -822,7 +822,7 @@ int Unknown_82E1D0()
 **	  priority): its body compares the second argument with 0xC800; cordcon.h declares (channel,
 **	  data, len, priority). Forms in docs/data/attempts.csv (0x82D420).
 **	* The checks of the CordCon's state compare with true (`cmp bl, 1`): `closed == true`, except in
-**	  Send_Data and Receive.
+**	  Send_Data and Receive_Packet.
 **	* Pending (+0x7C) holds the session id CordMgr::Connect started (the client's 0x859440 and
 **	  0x8595B0 search by it), not a pointer.
 **	* Send_Data's channel argument: 0 (or the flag at +0x04 off: -4) the default channel; -2 .. -15

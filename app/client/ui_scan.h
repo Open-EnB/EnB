@@ -45,18 +45,18 @@ public:
 };
 
 // The scanner (0x1B0 bytes, tables 0xAF724C / 0xAF7240 / 0xAF7234 / 0xAF7220; constructor 0x60D800, destructor 0x60DF90,
-// deleting 0x60D8A0): the cockpit's +0xD4, the display Unknown5BE980Class over the 'TSI08A' mesh, its two target buttons,
+// deleting 0x60D8A0): the cockpit's +0xD4, the display TargetMFDInterface over the 'TSI08A' mesh, its two target buttons,
 // the verb window and the con / faction labels
-class ScannerInterface : public Unknown5BE980Class	// NAME 5: the client's RTTI (the receiver of the callback 0xAF7300: MemberCallback<ClientObjectClass, ScannerInterface, ...>)
+class ScannerInterface : public TargetMFDInterface	// NAME 5: the client's RTTI (the receiver of the callback 0xAF7300: MemberCallback<ClientObjectClass, ScannerInterface, ...>)
 {
 public:
 	ScannerInterface(UIViewClass *view, LayerClass *layer);	// 0x60D800 (the cockpit's set-up passes the main view and its layer)  // NAME 1 [view, layer]: what 0x57DD20 passes
 	virtual ~ScannerInterface();								// 0x60DF90 (deleting 0x60D8A0)
-	virtual void Unknown_54();							// 0x60D8D0
+	virtual void One_Time();							// 0x60D8D0  // NAME 5 thunk confirmed; was Unknown_54: 6 of 8 hierarchy slots land, chance 4.6e-9 (FS 2026-12-04); hash-identical to Use_Time: the code (the base calls the set-up slot +0x10, MFDInterface's is a set-up body) chooses
 	virtual void Activate();							// 0x60E1E0	// NAME 5 thunk probable: override of the NAME 5 virtual
 	virtual void Deactivate();							// 0x60E2C0	// NAME 5 thunk confirmed; was Unknown_5C
-	virtual void Unknown_60();							// 0x60E480
-	virtual bool Process_Input(int key);					// 0x60E300 (ids 6 / 7: the previous / next target)  // NAME 2 [key]: InterfaceClass's  // NAME 2 d24: override of the NAME 5 virtual
+	virtual void Update_Render();							// 0x60E480  // NAME 5 thunk confirmed; was Unknown_60: 19 of 25 hierarchy slots land, chance 3.7e-20 (FS 2026-12-04); hash-identical to Kill_Clear_Gadget: the code (a per-frame update) chooses
+	virtual bool Process_Input(int key);					// 0x60E300 (ids 6 / 7: the previous / next target)  // NAME 2 [key]: InterfaceMemberClass's  // NAME 2 d24: override of the NAME 5 virtual
 	virtual void Unknown_88(ClientObjectClass *object);	// +0x88 0x60E580  // NAME 2 [object]: MFDInterface's
 	virtual void Unknown_Watch_0C() { Unknown_88(0); }	// second base's +0x0C
 
@@ -68,7 +68,7 @@ public:
 	void Unknown_60F1A0(bool arg);						// 0x60F1A0 (0x60E480 passes 0, 0x60E580 1)  // NAME 1 [arg]: neutral
 	void Create_Mesh();									// (inline in 0x60D8D0: G_ASSERT '!UIMesh' l.270)  // NAME 2: what it does
 	ClientObjectClass *Peek_Object() { return(Object); }	// (inline: 0x60ED10's FAIL_IF 'object != Peek_Object()')  // NAME 2 builder: the FAIL_IF's
-	// (Get_Client: InterfaceClass's inline; 0x60F1A0's FAIL_IF '!Get_Client()', as FactionInterface's)
+	// (Get_Client: InterfaceMemberClass's inline; 0x60F1A0's FAIL_IF '!Get_Client()', as FactionInterface's)
 	TargetSelectClass *Get_Targeting();					// 0x60F110 (out of line, no caller; inline in 0x60E300: FAIL_IFs '!Client', '!sclient', '!ts' l.733-739)  // NAME 3 agree qwen+sonnet: what it returns
 	SpaceClientClass *Get_Space_Client();						// 0x60ECF0 (no caller: Client's As_Space_Client)  // NAME 3 agree qwen+sonnet: what it returns
 

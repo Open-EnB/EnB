@@ -48,11 +48,11 @@ public:
 	virtual int Unknown_18() { return(0); }				// +0x18 0x6139D0 (0x614360: the bar for a new gadget)
 
 	int Get_State();									// 0x613F50 (the G_ASSERT's)  // NAME 2 builder: the FAIL_IF's
-	bool Restore();										// 0x613F80 (FAIL_IF l.135)  // NAME 2: what it does
+	bool Restore_Shortcuts();							// 0x613F80 (FAIL_IF l.135)  // NAME 5 thunk probable; was Restore
 	bool Restore(const std::list<ShortcutDataStruct> &list);	// 0x614040 (G_ASSERTs 'added' l.160, '!restored' l.166)  // NAME 2: what it does; NAME 1 [list]: neutral
 	RenderObjGadgetClass *Create_Shortcut(int slot, UIScutProxyGadgetClass *button);	// 0x614360 (FAIL_IF '!ShortcutUI' l.187; 'shortcut_created_sn_1.wav')  // NAME 3 agree qwen+sonnet [slot 2 builder, button 2 builder]: what it does / ui_skills.cpp's 'from_slot != SlotDrag->Get_Slot()' (0x62DA30), the Slots of 0x6309F0, 0x685610's in 0x5A0740 / the gadget under the pointer, or NULL for the first free one (its Set_Shortcut 0x66CB20)
 	bool Delete_Shortcut(int scut);						// 0x614660 (FAIL_IFs l.235, l.238)  // NAME 2: what it does; NAME 2 builder [scut]: the FAIL_IF's
-	void Delete_All();									// 0x614730 (no direct caller)  // NAME 2: what it does
+	protected: void Delete_Shortcuts(); public:			// 0x614730 (no direct caller; protected: retail's ?Delete_Shortcuts@ShortcutGadgetsInterface@@IAEXXZ)  // NAME 5 thunk probable; was Delete_All
 	void Delete_Gadgets();								// (inline in the .cpp: a budget layer, see the notes; 0x613BA0 calls 0x614660 out of line through it)  // NAME 3 agree qwen+sonnet: neutral
 	void Clean();										// 0x614840 (FAIL_IF l.304; no direct caller): the gadgets whose slot +0x88 says gone, unless held  // NAME 2: what it does
 	void Load(std::list<ShortcutDataStruct> &list);		// 0x614980 (FAIL_IFs l.334-342)  // NAME 2: what it does; NAME 1 [list]: neutral

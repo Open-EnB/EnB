@@ -109,14 +109,14 @@ float SkillDataClass::Unknown_6A4C20()
 // 0x6A4EA0
 void SkillDataClass::Clear_Data()
 {
-	Skills.Attach(Unknown_1C());
-	SkillAbilities.Attach(Unknown_1C());
+	Skills.Attach(Get_Aux_Data());
+	SkillAbilities.Attach(Get_Aux_Data());
 	SlotDataClass::Clear_Data();
 }
 
 
 // 0x6A4EE0
-AuxDataClass *SkillDataClass::Unknown_1C()
+AuxDataClass *SkillDataClass::Get_Aux_Data()
 {
 	return((AuxDataClass *)Client->AuxData);
 }

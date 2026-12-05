@@ -2578,3 +2578,5 @@ AXS3	0x4187AA	0x702910	??0?$DeltaTemplate@W4GameActionValidityBitFlag@@@@QAE@PBD
 AXS3	0x418CFF	0x702630	??_GDeltaItemEffectContainer@@UAEPAXI@Z	??_GDeltaEffectClass@@UAEPAXI@Z	class-AX	DeltaEffectClass->DeltaItemEffectContainer	near	14626-14635	14629-14635	14633	1	0.00043	3	0	1
 AXS3	0x418FC5	0x706610	??_E?$DeltaTemplate@UProjectedDecalClass@@@@UAEPAXI@Z	??_G?$DeltaTemplateClass@UProjectedDecalClass@@@@UAEPAXI@Z	class-AX	DeltaTemplateClass->DeltaTemplate	near	14743-14749	14746-14749	14749	1	0.00024	1	0	1
 AXS3	0x4191D7	0x6FBE40	??_EComponentAuxDataClass@@UAEPAXI@Z	??_GDeltaComponentClass@@UAEPAXI@Z	class-AX	DeltaComponentClass->ComponentAuxDataClass	near	14850-14852	14850-14852	14852	1	0.00018	4	0	1
+ts21204c1	0x40135C	0x7076D0	??_EDeltaBuffContainer@@UAEPAXI@Z	??_GDeltaBuffClass@@UAEPAXI@Z	t1c-gE	ours ??_GDeltaBuffContainer@@UAEPAXI@Z	near	133-147	133-138	134	1	0.00037	1	0	1
+ts21204c1	0x41546A	0x4B80B0	??_EKVStringPairClass@@UAEPAXI@Z	??_GKVPairStringClass@@UAEPAXI@Z	t1c-gE	ours ??_GKVStringPairClass@@UAEPAXI@Z	near	12220-12229	12225-12229	12229	1	0.00031	1	0	1

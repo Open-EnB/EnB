@@ -6,7 +6,7 @@
 **
 **	The gadget over the equipment window's ship PIP (ui_pda_equip.cpp makes it): gd_pip_scene.h's gadget with the
 **	ship's PIP (FAIL_IF '!ShipPIP'); a drag with the first or second button turns the ship, the wheel zooms. Table
-**	0xAFAE64 (29 slots: GadgetPipSceneClass's, +0x2C and +0x30 its own), constructor 0x66DA50, 0x58 bytes.
+**	0xAFAE64 (29 slots: PIPSceneGadget's, +0x2C and +0x30 its own), constructor 0x66DA50, 0x58 bytes.
 */
 
 #if defined(_MSC_VER)
@@ -20,7 +20,7 @@
 
 class ShipEquipPipClass;	// ship_equip_pip.h's: the ship's PIP
 
-class GadgetShipEquipPipClass : public GadgetPipSceneClass  // NAME 3 agree qwen+sonnet: class-from-file (D24) for app\Client\gd_ship_equip_pip.cpp, as gd_pip_scene.cpp's GadgetPipSceneClass
+class GadgetShipEquipPipClass : public PIPSceneGadget  // NAME 3 agree qwen+sonnet: class-from-file (D24) for app\Client\gd_ship_equip_pip.cpp, as gd_pip_scene.cpp's PIPSceneGadget
 {
 public:
 	GadgetShipEquipPipClass(ShipEquipPipClass *pip);	// 0x66DA50  // NAME 3 agree qwen+sonnet [pip 3 agree]: the base's

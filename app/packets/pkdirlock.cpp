@@ -12,11 +12,11 @@ DirLockPacketClass::DirLockPacketClass(int a, const char *name, __int64 b, Unkno
 
 DirLockPacketClass::DirLockPacketClass(PacketClass *raw)
 {
-	raw->Get(Unknown0C);
+	raw->Get_Data(&Unknown0C);
 	Unknown10 = raw->Get_String();
-	raw->Get(Unknown18);
-	raw->Get(&Unknown20, sizeof(Unknown20));
-	raw->Get(Unknown28);
+	raw->Get_Data(&Unknown18);
+	raw->Get_Data(&Unknown20, sizeof(Unknown20));
+	raw->Get_Data(&Unknown28);
 }
 
 DirLockPacketClass::~DirLockPacketClass()
@@ -27,11 +27,11 @@ DirLockPacketClass::~DirLockPacketClass()
 
 void DirLockPacketClass::Unknown_28(PacketClass *raw)
 {
-	raw->Add(Unknown0C);
+	raw->Add_Data(Unknown0C);
 	raw->Add_String(Unknown10);
-	raw->Add(Unknown18);
-	raw->Add(&Unknown20, sizeof(Unknown20));
-	raw->Add(Unknown28);
+	raw->Add_Data(Unknown18);
+	raw->Add_Data(&Unknown20, sizeof(Unknown20));
+	raw->Add_Data(Unknown28);
 }
 
 int DirLockPacketClass::Get_Data_Size()
@@ -59,7 +59,7 @@ int DirLockRequestPacketClass::Get_Data_Size()
 	return(DirLockPacketClass::Get_Data_Size());
 }
 
-int DirLockRequestPacketClass::Print(char *buffer, int)
+int DirLockRequestPacketClass::Get_Debug_String(char *buffer, int)  // NAME 5 thunk confirmed [buffer 2]; was Print
 {
 	return(sprintf(buffer, "%s", "DirLockRequest"));
 }
@@ -71,14 +71,14 @@ DirLockResponseSectorPacketClass::DirLockResponseSectorPacketClass(int x, int a,
 
 DirLockResponseSectorPacketClass::DirLockResponseSectorPacketClass(PacketClass *raw) : DirLockPacketClass(raw)
 {
-	raw->Get(Unknown30);
+	raw->Get_Data(&Unknown30);
 }
 
 PacketClass *DirLockResponseSectorPacketClass::Encode()
 {
 	PacketClass *raw = new PacketClass(225, Get_Data_Size());
 	DirLockPacketClass::Unknown_28(raw);
-	raw->Add(Unknown30);
+	raw->Add_Data(Unknown30);
 	return(raw);
 }
 
@@ -87,7 +87,7 @@ int DirLockResponseSectorPacketClass::Get_Data_Size()
 	return(DirLockPacketClass::Get_Data_Size() + sizeof(Unknown30));
 }
 
-int DirLockResponseSectorPacketClass::Print(char *buffer, int)
+int DirLockResponseSectorPacketClass::Get_Debug_String(char *buffer, int)  // NAME 5 thunk confirmed [buffer 2]; was Print
 {
 	return(sprintf(buffer, "%s", "DirLockResponseSector"));
 }
@@ -98,16 +98,16 @@ DirLockResponseGlobalPacketClass::DirLockResponseGlobalPacketClass(int x, int a,
 
 DirLockResponseGlobalPacketClass::DirLockResponseGlobalPacketClass(PacketClass *raw) : DirLockPacketClass(raw)
 {
-	raw->Get(Unknown30);
-	raw->Get(Unknown34);
+	raw->Get_Data(&Unknown30);
+	raw->Get_Data(&Unknown34);
 }
 
 PacketClass *DirLockResponseGlobalPacketClass::Encode()
 {
 	PacketClass *raw = new PacketClass(224, Get_Data_Size());
 	DirLockPacketClass::Unknown_28(raw);
-	raw->Add(Unknown30);
-	raw->Add(Unknown34);
+	raw->Add_Data(Unknown30);
+	raw->Add_Data(Unknown34);
 	return(raw);
 }
 
@@ -116,7 +116,7 @@ int DirLockResponseGlobalPacketClass::Get_Data_Size()
 	return(DirLockPacketClass::Get_Data_Size() + sizeof(Unknown30) + sizeof(Unknown34));
 }
 
-int DirLockResponseGlobalPacketClass::Print(char *buffer, int)
+int DirLockResponseGlobalPacketClass::Get_Debug_String(char *buffer, int)  // NAME 5 thunk confirmed [buffer 2]; was Print
 {
 	return(sprintf(buffer, "%s", "DirLockResponseGlobal"));
 }
@@ -141,7 +141,7 @@ int DirLockReleasePacketClass::Get_Data_Size()
 	return(DirLockPacketClass::Get_Data_Size());
 }
 
-int DirLockReleasePacketClass::Print(char *buffer, int)
+int DirLockReleasePacketClass::Get_Debug_String(char *buffer, int)  // NAME 5 thunk confirmed [buffer 2]; was Print
 {
 	return(sprintf(buffer, "%s", "DirLockRelease"));
 }

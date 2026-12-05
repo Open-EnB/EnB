@@ -9,13 +9,13 @@ GameEditorLoginPacketClass::GameEditorLoginPacketClass(int editor_protocol_versi
 
 GameEditorLoginPacketClass::GameEditorLoginPacketClass(PacketClass *raw)
 {
-	raw->Get(&EditorProtocolVersion, sizeof(EditorProtocolVersion));
+	raw->Get_Data(&EditorProtocolVersion, sizeof(EditorProtocolVersion));
 }
 
 PacketClass *GameEditorLoginPacketClass::Encode()
 {
 	PacketClass *raw = new PacketClass(30000, Get_Data_Size());
-	raw->Add(&EditorProtocolVersion, sizeof(EditorProtocolVersion));
+	raw->Add_Data(&EditorProtocolVersion, sizeof(EditorProtocolVersion));
 	return(raw);
 }
 
@@ -24,7 +24,7 @@ int GameEditorLoginPacketClass::Get_Data_Size()
 	return(sizeof(EditorProtocolVersion));
 }
 
-int GameEditorLoginPacketClass::Print(char *buffer, int)
+int GameEditorLoginPacketClass::Get_Debug_String(char *buffer, int)  // NAME 5 thunk confirmed [buffer 2]; was Print
 {
 	return(sprintf(buffer, "%s {EditorProtocolVersion=%u}", "GameEditorLogin", EditorProtocolVersion));
 }
@@ -44,7 +44,7 @@ int GameEditorLogoutPacketClass::Get_Data_Size()
 	return(0);
 }
 
-int GameEditorLogoutPacketClass::Print(char *buffer, int)
+int GameEditorLogoutPacketClass::Get_Debug_String(char *buffer, int)  // NAME 5 thunk confirmed [buffer 2]; was Print
 {
 	return(sprintf(buffer, "%s", "GameEditorLogout"));
 }
@@ -55,13 +55,13 @@ GameEditorProtocolVersionPacketClass::GameEditorProtocolVersionPacketClass(unsig
 
 GameEditorProtocolVersionPacketClass::GameEditorProtocolVersionPacketClass(PacketClass *raw)
 {
-	raw->Get(&ServerProtocolVersion, sizeof(ServerProtocolVersion));
+	raw->Get_Data(&ServerProtocolVersion, sizeof(ServerProtocolVersion));
 }
 
 PacketClass *GameEditorProtocolVersionPacketClass::Encode()
 {
 	PacketClass *raw = new PacketClass(30019, Get_Data_Size());
-	raw->Add(&ServerProtocolVersion, sizeof(ServerProtocolVersion));
+	raw->Add_Data(&ServerProtocolVersion, sizeof(ServerProtocolVersion));
 	return(raw);
 }
 
@@ -70,7 +70,7 @@ int GameEditorProtocolVersionPacketClass::Get_Data_Size()
 	return(sizeof(ServerProtocolVersion));
 }
 
-int GameEditorProtocolVersionPacketClass::Print(char *buffer, int)
+int GameEditorProtocolVersionPacketClass::Get_Debug_String(char *buffer, int)  // NAME 5 thunk confirmed [buffer 2]; was Print
 {
 	return(sprintf(buffer, "%s {ServerProtocolVersion=%u}", "GameEditorProtocolVersion", ServerProtocolVersion));
 }

@@ -164,7 +164,7 @@ void __cdecl Unknown_5FAE90(RegistrationInterface *self, const char *format, ...
 
 // 0xB8139C: the account site's address, a literal in 0x5F2280 (it pushes the address; a static pointer is a load)
 
-#include "control_key_list.h"	// ControlKeyListClass: InterfaceClass +0x4C (Add 0x721E60), keyed by kernel.h's KernelEventClass
+#include "control_key_list.h"	// ControlKeyListClass: InterfaceMemberClass +0x4C (Add 0x721E60), keyed by kernel.h's KernelEventClass
 
 
 
@@ -284,7 +284,7 @@ static inline SubsInterfaceClass *Get_Unknown1AC()  // NAME 1 [Get_Unknown1AC]: 
 
 // @0x5EF0B0 (the mode switch as the client lays it out (cmp 3 / je to the end block); the flags +0xC4..+0xCA a member struct with its own constructor (the client loads +0xD0 / +0xD4 / +0xD8's values before the +0xBC store); a dead UnknownD8 read, D272, and the view read through intrface.h's inline Get_View(): NX7, it stands for the second dead read)
 RegistrationInterface::RegistrationInterface(UIViewClass *view, LayerClass *layer, int mode) :
-	InterfaceClass(view, layer->Peek_Scene()),
+	InterfaceMemberClass(view, layer->Peek_Scene()),
 	Unknown98(""),
 	Unknown9C(""),
 	UnknownA0(""),
@@ -351,7 +351,7 @@ RegistrationInterface::RegistrationInterface(UIViewClass *view, LayerClass *laye
 		Unknown11D = false;
 	}
 	UnknownBC = Get_View()->Unknown_28();
-	UnknownC0 = UnknownBC->Unknown14->Unknown_08();
+	UnknownC0 = UnknownBC->Unknown14->As_Login_Task();
 	InterfaceSortScopeClass scope(this);
 	UnknownBC->Unknown_67AB20(3, "comp00a");
 	UnknownBC->Unknown_67AB20(4, "FE_NAR_AGG");
@@ -401,7 +401,7 @@ void RegistrationInterface::Unknown_5F1660()
 	Unknown1B4 = NULL;
 	SubsInterfaceClass::Unknown_7CF190();
 	Deactivate();
-	InterfaceClass::Deactivate();
+	InterfaceMemberClass::Deactivate();
 	Unknown_5F3600();
 	UnknownBC->Remove_Narrator();
 	UnknownBC->Unknown_67A9B0(0);
@@ -411,7 +411,7 @@ void RegistrationInterface::Unknown_5F1660()
 }
 
 // @0x5F1730 (the uncalled 0x5F1940 and 0x5FB030 inlined as the client's layers)
-void RegistrationInterface::Unknown_60()
+void RegistrationInterface::Update_Render()
 {
 	Unknown_5F2280();
 	for (std::map<int, RegistrationTextStruct>::iterator text = UnknownF8.begin(); text != UnknownF8.end(); text++) {
@@ -419,7 +419,7 @@ void RegistrationInterface::Unknown_60()
 	}
 	std::map<int, RegistrationComboStruct>::iterator combo = Unknown108.begin();
 	while (combo != Unknown108.end()) {
-		(*combo).second.Combo->Unknown_60();
+		(*combo).second.Combo->Update_Render();
 		combo++;
 	}
 	Unknown_5F1940();
@@ -560,13 +560,13 @@ bool RegistrationInterface::Process_Input(int key)
 			break;
 		case 0x30:
 			{
-				UIComboBoxClass *open = TheOpenComboBox;
+				ComboboxInterface *open = TheOpenComboBox;  // NAME 2 builder [open 2]
 				if (open == NULL) {
-					Unknown_5F2990(true);
+					Enable_Buttons(true);
 					Unknown_5F2A80(true, NULL);
 				} else {
 					Unknown_5F8CD0(0, true);
-					Unknown_5F2990(false);
+					Enable_Buttons(false);
 					Unknown_5F2A80(false, open);
 				}
 			}
@@ -663,7 +663,7 @@ void RegistrationInterface::Unknown_5F2280()
 	if (UnknownBC->Get_Unknown198()->Is_Unknown220() && Flags.UnknownC6) {
 		Flags.UnknownC6 = false;
 		Flags.UnknownC5 = false;
-		Unknown_5F2990(true);
+		Enable_Buttons(true);
 		Unknown_5F2A80(true, NULL);
 	}
 	if (Flags.UnknownCA && UnknownBC->Get_Unknown198()->Unknown_7863E0()) {
@@ -711,11 +711,11 @@ void RegistrationInterface::Unknown_5F2280()
 	bool shown = UnknownBC->Get_Unknown34()->Is_Active();
 	if (UnknownBC->Get_Unknown34()->Is_Active() && !Flags.UnknownC5) {
 		Flags.UnknownC5 = true;
-		Unknown_5F2990(false);
+		Enable_Buttons(false);
 		Unknown_5F2A80(false, NULL);
 	} else if (!shown && Flags.UnknownC5) {
 		Flags.UnknownC5 = false;
-		Unknown_5F2990(true);
+		Enable_Buttons(true);
 		for (std::map<int, RegistrationComboStruct>::iterator combo = Unknown108.begin(); combo != Unknown108.end(); ++combo) {
 			if ((*combo).second.Combo) {
 				(*combo).second.Combo->Enable(1);
@@ -741,7 +741,7 @@ bool RegistrationCardPrefixStruct::Is_Prefix_Of(const char *text) const
 }
 #pragma auto_inline(on)  // device (D302): auto-inline, the end of line 736's
 // @0x5F2990
-void RegistrationInterface::Unknown_5F2990(bool on)
+void RegistrationInterface::Enable_Buttons(bool on)	// NAME 5 thunk confirmed; was Unknown_5F2990
 {
 	std::map<int, RegistrationButtonStruct>::iterator button = UnknownE8.begin();
 	while (button != UnknownE8.end()) {
@@ -758,7 +758,7 @@ void RegistrationInterface::Unknown_5F2990(bool on)
 }
 
 // @0x5F2A80
-void RegistrationInterface::Unknown_5F2A80(bool on, UIComboBoxClass *except)
+void RegistrationInterface::Unknown_5F2A80(bool on, ComboboxInterface *except)  // NAME 1 neutral
 {
 	std::map<int, RegistrationComboStruct>::iterator combo = Unknown108.begin();
 	while (combo != Unknown108.end()) {
@@ -920,7 +920,7 @@ void RegistrationInterface::Unknown_5F2D30(int id, const char *name, const char 
 	value.Unknown08 = (int)style;
 	value.Unknown0C = (int)name;
 	value.Unknown10 = next;
-	UnknownTextGadgetClass *gadget = new UnknownTextGadgetClass(this, length, style, DialogRenderObj.Peek(), flags | Unknown_B08CBC | Unknown_B08CC0, chars);
+	FontSysEditGadget *gadget = new FontSysEditGadget(this, length, style, DialogRenderObj.Peek(), flags | Unknown_B08CBC | Unknown_B08CC0, chars);  // NAME 2 builder [gadget 2]
 	value.Gadget = gadget;
 	gadget->Cursor->Set_Color(Vector4(1.0f, 1.0f, 1.0f, 1.0f));
 	gadget->Unknown_28(Layer);
@@ -938,7 +938,7 @@ void RegistrationInterface::Unknown_5F2F90(int id, const char *name, int a, int 
 	RegistrationComboStruct value;
 	value.Unknown04 = id;
 	value.Unknown08 = (int)name;
-	value.Combo = new UIComboBoxClass(this, Layer, DialogRenderObj.Peek(), name, id, 0x30, a, b, 0);
+	value.Combo = new ComboboxInterface(this, Layer, DialogRenderObj.Peek(), name, id, 0x30, a, b, 0);
 	Unknown108.insert(std::pair<int, RegistrationComboStruct>(id, value));
 }
 
@@ -950,13 +950,13 @@ void RegistrationInterface::Unknown_5F3110()
 		UnknownE8.erase(UnknownE8.begin());
 	}
 	for (std::map<int, RegistrationTextStruct>::iterator text = UnknownF8.begin(); text != UnknownF8.end(); text = UnknownF8.begin()) {
-		(*text).second.Gadget->Unknown_74(false);
+		(*text).second.Gadget->Activate(false);
 		Unknown64.Remove_Gadget((*UnknownF8.begin()).second.Gadget);
 		UnknownF8.erase(UnknownF8.begin());
 	}
 	for (std::map<int, RegistrationComboStruct>::iterator combo = Unknown108.begin(); combo != Unknown108.end(); combo = Unknown108.begin()) {
-		UIComboBoxClass *box = (*combo).second.Combo;
-		box->Unknown_7C(NULL, false);
+		ComboboxInterface *box = (*combo).second.Combo;  // NAME 2 builder [box 2]
+		box->Change_View(NULL, false);
 		if (box) {
 			box->Release_Ref();
 		}
@@ -1267,11 +1267,11 @@ void RegistrationInterface::Unknown_5F3600()
 void RegistrationInterface::Unknown_5F3770(int state)
 {
 	Deactivate();
-	InterfaceClass::Deactivate();
+	InterfaceMemberClass::Deactivate();
 	Unknown_5F3600();
 	if (state == 0x18) {
 		UnknownD4 = 0x18;
-		InterfaceClass::Activate();
+		InterfaceMemberClass::Activate();
 		Activate();
 		TheDX8MeshRenderer.Invalidate();
 		return;
@@ -1810,7 +1810,7 @@ void RegistrationInterface::Unknown_5F3770(int state)
 			Unknown_5F2B20(6, "RIGHT_BUTTON", "RIGHT_BUTTON_RG_X3", 0, 0, false);
 			break;
 	}
-	InterfaceClass::Activate();
+	InterfaceMemberClass::Activate();
 	Activate();
 	TheDX8MeshRenderer.Invalidate(); return; UnknownD8.begin(); UnknownD8.begin(); UnknownD8.begin(); UnknownD8.begin();  // device (D302): dead-read x4 after the return, holds 0x5F3770 0x604E70 0x604F50 with line 1733 (D272: nested budget for case 0xC 0x6092D0 cuts)
 }
@@ -1904,7 +1904,7 @@ void RegistrationInterface::Unknown_5F8560()
 // @0x5F86F0 (0x5F8560 and 0x5F1A10's key 0x2D inline it; its 0x5F2A80 inlined here, a call there)
 void RegistrationInterface::Unknown_5F86F0()
 {
-	Unknown_5F2990(false);
+	Enable_Buttons(false);
 	Unknown_5F2A80(false, NULL);
 	Flags.UnknownCA = true;
 	Flags.UnknownC7 = true;
@@ -1948,7 +1948,7 @@ int RegistrationInterface::Unknown_5F8A90()
 void RegistrationInterface::Unknown_5F8AD0()
 {
 	if (UnknownF8[Unknown148].Unknown10 != 0) {
-		UnknownF8[Unknown148].Gadget->Unknown_74(false);
+		UnknownF8[Unknown148].Gadget->Activate(false);
 		Unknown_5F8CD0(UnknownF8[Unknown148].Unknown10, true);
 	} else {
 		Unknown_5F8CD0(Unknown148, false);
@@ -1971,10 +1971,10 @@ void RegistrationInterface::Unknown_5F8AD0()
 void RegistrationInterface::Unknown_5F8CD0(int id, bool on)
 {
 	if (Unknown148 != id && Unknown148 != 0) {
-		UnknownF8[Unknown148].Gadget->Unknown_74(false);
+		UnknownF8[Unknown148].Gadget->Activate(false);
 	}
 	if (id != 0) {
-		UnknownF8[id].Gadget->Unknown_74(on);
+		UnknownF8[id].Gadget->Activate(on);
 	}
 	Unknown148 = on ? id : 0;
 }
@@ -2077,19 +2077,19 @@ void RegistrationInterface::Unknown_5F8FD0()
 	}
 }
 
-static inline int Selected_Number(UIComboBoxClass *box) { return((box->Selected < box->Items.size()) ? atoi(box->Items[box->Selected].c_str()) : 0); }	// device (D302): inline-layer, holds 0x5F9460 (no client address; used by 0x5FBD30 too; written out at the site, even through the client's Get_Selected(), 0x5F9460 loses: residue 63-121)  // NAME 2 builder [box 2]: what it returns: the selected item read as a number (the day and year combos); was Selected_Year
+static inline int Selected_Number(ComboboxInterface *box) { return((box->Selected < box->Items.size()) ? atoi(box->Items[box->Selected].c_str()) : 0); }	// device (D302): inline-layer, holds 0x5F9460 (no client address; used by 0x5FBD30 too; written out at the site, even through the client's Get_Selected(), 0x5F9460 loses: residue 63-121)  // NAME 2 builder [box 2]: what it returns: the selected item read as a number (the day and year combos); was Selected_Year
 // @0x5F9460
 void RegistrationInterface::Unknown_5F9460()
 {
 	int month = Unknown108[0x14].Combo->Get_Selected();	// NAME 2 builder: the month combo's selected index (0-based, DaysInMonth's)
 	int day = Unknown108[0x15].Combo->Get_Selected();	// NAME 2 builder: the day combo's selected index
 	int days = DaysInMonth[month];
-	UIComboBoxClass *years = Unknown108[0x16].Combo;
+	ComboboxInterface *years = Unknown108[0x16].Combo;  // NAME 2 builder [years 2]
 	int year = Selected_Number(years);	// (NX6: with the month / day read through Get_Selected(), the extra item-count read that left the first two operator[]'s pair ctor out of line went)  // NAME 2 builder: the selected year (Selected_Number)
 	if (month == 1 && Unknown_5F8EA0(2, 29, year)) {
 		days = 29;
 	}
-	UIComboBoxClass *days_box = Unknown108[0x15].Combo;
+	ComboboxInterface *days_box = Unknown108[0x15].Combo;  // NAME 2 builder [days_box 2]
 	days_box->Clear_Items();
 	char text[5];
 	for (int i = 1; i <= days; i++) {
@@ -2967,8 +2967,8 @@ void RegistrationInterface::On_Error()
 
 
 
-// NOT EXACT: inline-budget (functional; group loops through 0x5F33E0, pushes through 0x5F87D0, back-outs through 0x5F8560, server boxes through 0x5FB890,
-// email checks through 0x5F8F60, case 6 switch(Unknown26C), cases 0x11 / 0x14 / 0x12 written out; combo boxes' Selected through UIComboBoxClass::Get_Selected
+// NOT EXACT: inline-budget (behaviour the client's, FN 2026-12-04; explain.py's field-offset row is a misalignment past string assigns ours inlines; group loops through 0x5F33E0, pushes through 0x5F87D0, back-outs through 0x5F8560, server boxes through 0x5FB890,
+// email checks through 0x5F8F60, case 6 switch(Unknown26C), cases 0x11 / 0x14 / 0x12 written out; combo boxes' Selected through ComboboxInterface::Get_Selected
 // (0x5FFFE0, out of line at cases 0xB / 0xE; the three month reads go through it), the days / years through Selected_Number (the client's combo cuts in case 0xC); the wait texts of cases 7 / 8 / 1 / 4 through 0x5FAFF0 as cases 0x11 / 0x14, where the client calls it: its only out-of-line callers 0x5FEDE4 / 0x5FEF2B sit after the point the inliner stops (P1); left: two map::insert the client calls (case 4's 2nd text 0x5FC9CD, case 0xC's text 5 0x5FD982) and the stop point, five string stores of case 0xD early (0x5FEA70); case 8 ends in return as its siblings: the back-out block in line at 0x5FC0D6 as the client's (F6); masked residue 318, 189 with the three calls written out and eight insert sites off)
 // @0x5FBD30
 void RegistrationInterface::Unknown_5FBD30()
@@ -3665,7 +3665,7 @@ bad_login:
 			break;
 		}
 		case 0x13:
-			Unknown_5F2990(false);
+			Enable_Buttons(false);
 			Unknown_5F2A80(false, NULL);
 			Flags.UnknownCA = true;
 			Flags.UnknownC7 = true;
@@ -3677,7 +3677,7 @@ bad_login:
 
 static const char *ProductBeta = "EB-BETA";  // NAME 1 [ProductBeta]: client .data 0xB85EE4 (0x600000 compares the bundle ids with it)
 static const char *RegistrationGameId = "2184";  // NAME 1 [RegistrationGameId]: client .data 0xB85EF0 (0x600000: 0x7D7E10's third argument, atoi'd against the game features' ids)
-// NOT EXACT: inline-budget (functional; the server boxes through 0x5FB890 and the back-outs through 0x5F8560 as the client inlines them, one per
+// NOT EXACT: inline-budget (behaviour the client's, FN 2026-12-04; explain.py's relocation row is ~basic_string through its thunk 0x4134FD; the server boxes through 0x5FB890 and the back-outs through 0x5F8560 as the client inlines them, one per
 // branch; its cases in jump table 0x602AE4's layout order, case 3's !+0x1CE branch first, case 1's !Unknown11B and cases 8/9 !Apply_Pricing_Selection forms, the US picks through 0x603B20;
 // case 4's 7D8D60 request after the case's last return (goto); frame 0xB18; C5, D302: the eleven dead reads (top, case 0x10) removed, 167 with them; the last case (0x10) ends in break: one more back-out copy kept apart as the client's 0x600305 (F6); left: the back-outs' inline / call choices (0x5F89F0 / 0x5F86F0) and cross-jumps; masked residue 353)
 // @0x600000
@@ -4391,7 +4391,7 @@ void RegistrationInterface::Unknown_603B20()
 **	- 0x5FB540: space stripper string helper (byte-exact, 401 bytes).
 **
 **	Builder reg, 2026-11-04:
-**	- RegistrationInterface is an InterfaceClass with a second base at +0x84 (the constructor 0x5EF0B0 stores
+**	- RegistrationInterface is an InterfaceMemberClass with a second base at +0x84 (the constructor 0x5EF0B0 stores
 **	  0xAF7184 there, then the final table 0xAF6FF4, whose slot 0 is the adjustor 0x4297A0 'sub ecx, 0x84' to the
 **	  deleting destructor 0x5F06C0): RegistrationCallbackClass, three empty slots overridden with 0x600000 /
 **	  0x5FB950 / 0x5FB9F0, which run with this at +0x84.
@@ -4409,7 +4409,7 @@ void RegistrationInterface::Unknown_603B20()
 **	  pop_back's copy / _Destroy out of line (as the map inserts 0x5F9700 / 0x5F98C0 / 0x5F9EB0 call begin and
 **	  pair's constructor 0x6074E0), and destroys the reply under one EH state with only its first string's
 **	  _Tidy inlined; ours inlines all of them. An empty ~RegistrationErrorStruct and a named local were tried.
-**	- The map at +0x108: 12-byte values whose first dword is a UIComboBoxClass * (0x5FBD30 reads its Selected
+**	- The map at +0x108: 12-byte values whose first dword is a ComboboxInterface * (0x5FBD30 reads its Selected
 **	  through the out-of-line getter 0x5FFFE0, 'mov eax, [ecx + 0xE0]'). 0x5FFFC0 is UIViewClass::Get_Unknown34
 **	  emitted out of line for 0x5FBD30; 0x600000 is slot +0x04 of 0xAF6FF4 (the reply handler): all three belong
 **	  to this object (triage's run 0x5FFFC0-0x603660).

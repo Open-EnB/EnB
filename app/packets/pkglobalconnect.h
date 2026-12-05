@@ -18,7 +18,7 @@
 #include "pk.h"
 
 // opcode 109 (0x006D, GLOBAL_CONNECT): vtable 0xB09398, constructor 0x8634D0, 0x14 bytes
-class GlobalConnectPacketClass : public UnknownPacketBaseClass  // NAME 3 agree qwen+sonnet: Net-7's opcode name GLOBAL_CONNECT (the Net-7 opcode table; no structure check)
+class GlobalConnectPacketClass : public VirtualPacketClass  // NAME 3 agree qwen+sonnet: Net-7's opcode name GLOBAL_CONNECT (the Net-7 opcode table; no structure check)
 {
 public:
 	GlobalConnectPacketClass(const char *ticket, const char *password);	// 0x863400
@@ -27,7 +27,7 @@ public:
 	virtual PacketClass *Encode();	// +0x04 0x8635B0  // NAME 5: thunk order confirmed, binary.md 5.11
 	virtual bool Process_Packet(void *client);	// +0x08 0x868850 (clientstub.cpp)
 	virtual int Get_Data_Size();	// +0x0C 0x863680
-	virtual int Print(char *buffer, int len);	// +0x10 0x8636C0
+	virtual int Get_Debug_String(char *buffer, int len);	// +0x10 0x8636C0  // NAME 5 thunk confirmed [buffer 2, len 2]; was Print
 
 	char *Ticket;	// +0x0C (nstrdup'd; sent as a string)  // NAME 3 agree qwen+sonnet: what tsk_login.cpp passes (its EATicket)
 	char *Password;	// +0x10 (nstrdup'd; sent as a string)  // NAME 3 agree qwen+sonnet: what tsk_login.cpp passes ('123456')

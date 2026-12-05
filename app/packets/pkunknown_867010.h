@@ -19,7 +19,7 @@
 #include "pk.h"
 
 // opcode 179 (0x00B3, ?): vtable 0xB09658, constructor 0x867250, 0x20 bytes
-class Packet_00B3Class : public UnknownPacketBaseClass  // NAME 1: neutral (D10): opcode 0x00B3
+class Packet_00B3Class : public VirtualPacketClass  // NAME 1: neutral (D10): opcode 0x00B3
 {
 public:
 	Packet_00B3Class(const char *name);	// 0x867010  // NAME 2: the stores (no caller left)
@@ -28,7 +28,7 @@ public:
 	virtual PacketClass *Encode();	// +0x04 0x8673C0  // NAME 2 d24: override of the NAME 5 virtual Encode
 	virtual bool Process_Packet(void *client);	// +0x08 0x868BB0 (clientstub.cpp l.287)
 	virtual int Get_Data_Size();	// +0x0C 0x867490
-	virtual int Print(char *buffer, int len);	// +0x10 0x8674B0
+	virtual int Get_Debug_String(char *buffer, int len);	// +0x10 0x8674B0  // NAME 5 thunk confirmed [buffer 2, len 2]; was Print
 	virtual int Get_Channel() { return(-1); }	// +0x18 0x867190
 	virtual int Get_Priority() { return(0); }	// +0x1C 0x867170
 

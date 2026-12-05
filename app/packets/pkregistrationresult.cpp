@@ -13,9 +13,9 @@ RegistrationResultPacketClass::RegistrationResultPacketClass(int unknown0c, cons
 RegistrationResultPacketClass::RegistrationResultPacketClass(PacketClass *raw)
 {
 	int value;
-	raw->Get(value);
-	raw->Get(Unknown10, sizeof(Unknown10));
-	raw->Get(Unknown58);
+	raw->Get_Data(&value);
+	raw->Get_Data(Unknown10, sizeof(Unknown10));
+	raw->Get_Data(&Unknown58);
 	Unknown0C = value;
 }
 
@@ -23,9 +23,9 @@ PacketClass *RegistrationResultPacketClass::Encode()
 {
 	PacketClass *raw = new PacketClass(77, Get_Data_Size());
 	int value = Unknown0C;
-	raw->Add(value);
-	raw->Add(Unknown10, sizeof(Unknown10));
-	raw->Add(Unknown58);
+	raw->Add_Data(value);
+	raw->Add_Data(Unknown10, sizeof(Unknown10));
+	raw->Add_Data(Unknown58);
 	return(raw);
 }
 
@@ -34,7 +34,7 @@ int RegistrationResultPacketClass::Get_Data_Size()
 	return(sizeof(Unknown0C) + sizeof(Unknown10) + sizeof(Unknown58));
 }
 
-int RegistrationResultPacketClass::Print(char *buffer, int)
+int RegistrationResultPacketClass::Get_Debug_String(char *buffer, int)  // NAME 5 thunk confirmed [buffer 2]; was Print
 {
 	return(sprintf(buffer, "%s", "Registration Result"));
 }

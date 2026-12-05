@@ -86,13 +86,13 @@ TaskHelloPacketClass::TaskHelloPacketClass(const Unknown1388Struct &data) :
 
 TaskHelloPacketClass::TaskHelloPacketClass(PacketClass *raw)
 {
-	raw->Get(&Data, sizeof(Data));
+	raw->Get_Data(&Data, sizeof(Data));
 }
 
 PacketClass *TaskHelloPacketClass::Encode()
 {
 	PacketClass *raw = new PacketClass(Get_Type(), Get_Data_Size());
-	raw->Add(&Data, sizeof(Data));
+	raw->Add_Data(&Data, sizeof(Data));
 	return(raw);
 }
 
@@ -106,7 +106,7 @@ int TaskHelloPacketClass::Get_Data_Size()
 	return(sizeof(Data));
 }
 
-int TaskHelloPacketClass::Print(char *buffer, int)
+int TaskHelloPacketClass::Get_Debug_String(char *buffer, int)  // NAME 5 thunk confirmed [buffer 2]; was Print
 {
 	return(sprintf(buffer, "%s", "Task Hello"));
 }
@@ -118,13 +118,13 @@ SectorHelloPacketClass::SectorHelloPacketClass(const Unknown1389Struct &data) :
 
 SectorHelloPacketClass::SectorHelloPacketClass(PacketClass *raw)
 {
-	raw->Get(&Data, sizeof(Data));
+	raw->Get_Data(&Data, sizeof(Data));
 }
 
 PacketClass *SectorHelloPacketClass::Encode()
 {
 	PacketClass *raw = new PacketClass(Get_Type(), Get_Data_Size());
-	raw->Add(&Data, sizeof(Data));
+	raw->Add_Data(&Data, sizeof(Data));
 	return(raw);
 }
 
@@ -138,7 +138,7 @@ int SectorHelloPacketClass::Get_Data_Size()
 	return(sizeof(Data));
 }
 
-int SectorHelloPacketClass::Print(char *buffer, int)
+int SectorHelloPacketClass::Get_Debug_String(char *buffer, int)  // NAME 5 thunk confirmed [buffer 2]; was Print
 {
 	return(sprintf(buffer, "%s", "Sector Hello"));
 }
@@ -149,15 +149,15 @@ TaskStartPacketClass::TaskStartPacketClass(int type, int num) : Type(type), Num(
 
 TaskStartPacketClass::TaskStartPacketClass(PacketClass *raw)
 {
-	raw->Get(&Type, sizeof(Type));
-	raw->Get(&Num, sizeof(Num));
+	raw->Get_Data(&Type, sizeof(Type));
+	raw->Get_Data(&Num, sizeof(Num));
 }
 
 PacketClass *TaskStartPacketClass::Encode()
 {
 	PacketClass *raw = new PacketClass(Get_Type(), Get_Data_Size());
-	raw->Add(&Type, sizeof(Type));
-	raw->Add(&Num, sizeof(Num));
+	raw->Add_Data(&Type, sizeof(Type));
+	raw->Add_Data(&Num, sizeof(Num));
 	return(raw);
 }
 
@@ -171,7 +171,7 @@ int TaskStartPacketClass::Get_Data_Size()
 	return(sizeof(Type) + sizeof(Num));
 }
 
-int TaskStartPacketClass::Print(char *buffer, int)
+int TaskStartPacketClass::Get_Debug_String(char *buffer, int)  // NAME 5 thunk confirmed [buffer 2]; was Print
 {
 	return(sprintf(buffer, "%s {Type=%d Num=%d}", "Task Start", Type, Num));
 }
@@ -182,15 +182,15 @@ TaskStopPacketClass::TaskStopPacketClass(int type, int num) : Type(type), Num(nu
 
 TaskStopPacketClass::TaskStopPacketClass(PacketClass *raw)
 {
-	raw->Get(&Type, sizeof(Type));
-	raw->Get(&Num, sizeof(Num));
+	raw->Get_Data(&Type, sizeof(Type));
+	raw->Get_Data(&Num, sizeof(Num));
 }
 
 PacketClass *TaskStopPacketClass::Encode()
 {
 	PacketClass *raw = new PacketClass(Get_Type(), Get_Data_Size());
-	raw->Add(&Type, sizeof(Type));
-	raw->Add(&Num, sizeof(Num));
+	raw->Add_Data(&Type, sizeof(Type));
+	raw->Add_Data(&Num, sizeof(Num));
 	return(raw);
 }
 
@@ -204,7 +204,7 @@ int TaskStopPacketClass::Get_Data_Size()
 	return(sizeof(Type) + sizeof(Num));
 }
 
-int TaskStopPacketClass::Print(char *buffer, int)
+int TaskStopPacketClass::Get_Debug_String(char *buffer, int)  // NAME 5 thunk confirmed [buffer 2]; was Print
 {
 	return(sprintf(buffer, "%s {Type=%d Num=%d}", "Task Stop", Type, Num));
 }
@@ -226,7 +226,7 @@ int TaskRequestPacketClass::Get_Type()
 	return(5004);
 }
 
-int TaskRequestPacketClass::Print(char *buffer, int)
+int TaskRequestPacketClass::Get_Debug_String(char *buffer, int)  // NAME 5 thunk confirmed [buffer 2]; was Print
 {
 	return(sprintf(buffer, "%s {Type=%d Num=%d}", "Task Request", Type, Num));
 }
@@ -241,11 +241,11 @@ TaskPingPacketClass::TaskPingPacketClass(unsigned long ip, unsigned short port, 
 
 TaskPingPacketClass::TaskPingPacketClass(PacketClass *raw)
 {
-	raw->Get(&Ip, sizeof(Ip));
-	raw->Get(&Port, sizeof(Port));
-	raw->Get(&Size, sizeof(Size));
+	raw->Get_Data(&Ip, sizeof(Ip));
+	raw->Get_Data(&Port, sizeof(Port));
+	raw->Get_Data(&Size, sizeof(Size));
 	String = new char[Size];
-	raw->Get(String, Size);
+	raw->Get_Data(String, Size);
 }
 
 TaskPingPacketClass::~TaskPingPacketClass()
@@ -257,10 +257,10 @@ TaskPingPacketClass::~TaskPingPacketClass()
 PacketClass *TaskPingPacketClass::Encode()
 {
 	PacketClass *raw = new PacketClass(Get_Type(), Get_Data_Size());
-	raw->Add(&Ip, sizeof(Ip));
-	raw->Add(&Port, sizeof(Port));
-	raw->Add(&Size, sizeof(Size));
-	raw->Add(String, Size);
+	raw->Add_Data(&Ip, sizeof(Ip));
+	raw->Add_Data(&Port, sizeof(Port));
+	raw->Add_Data(&Size, sizeof(Size));
+	raw->Add_Data(String, Size);
 	return(raw);
 }
 
@@ -274,7 +274,7 @@ int TaskPingPacketClass::Get_Data_Size()
 	return(Size + sizeof(Ip) + sizeof(Port) + sizeof(Size));
 }
 
-int TaskPingPacketClass::Print(char *buffer, int)
+int TaskPingPacketClass::Get_Debug_String(char *buffer, int)  // NAME 5 thunk confirmed [buffer 2]; was Print
 {
 	return(sprintf(buffer, "%s {Ip=%x Port=%hx}", "Task Ping", Ip, Port));
 }
@@ -294,7 +294,7 @@ int TaskPongPacketClass::Get_Type()
 	return(5006);
 }
 
-int TaskPongPacketClass::Print(char *buffer, int)
+int TaskPongPacketClass::Get_Debug_String(char *buffer, int)  // NAME 5 thunk confirmed [buffer 2]; was Print
 {
 	return(sprintf(buffer, "%s {Ip=%x Port=%hx}", "Task Pong", Ip, Port));
 }
@@ -427,15 +427,15 @@ PlayerStatusPacketClass::PlayerStatusPacketClass(char *name, __int64 character_o
 
 PlayerStatusPacketClass::PlayerStatusPacketClass(PacketClass *raw)
 {
-	raw->Get(&Name);
-	raw->Get(&CharacterObjectID, sizeof(CharacterObjectID));
-	raw->Get(&Account);
-	raw->Get(AccountID);
-	raw->Get(&Ip, sizeof(Ip));
-	raw->Get(&Port, sizeof(Port));
-	raw->Get(Sector);
-	raw->Get(&Status, sizeof(Status));
-	raw->Get(&Unknown38, sizeof(Unknown38));
+	raw->Get_Data(&Name);
+	raw->Get_Data(&CharacterObjectID, sizeof(CharacterObjectID));
+	raw->Get_Data(&Account);
+	raw->Get_Data(&AccountID);
+	raw->Get_Data(&Ip, sizeof(Ip));
+	raw->Get_Data(&Port, sizeof(Port));
+	raw->Get_Data(&Sector);
+	raw->Get_Data(&Status, sizeof(Status));
+	raw->Get_Data(&Unknown38, sizeof(Unknown38));
 }
 
 
@@ -451,15 +451,15 @@ PlayerStatusPacketClass::~PlayerStatusPacketClass()
 PacketClass *PlayerStatusPacketClass::Encode()
 {
 	PacketClass *raw = new PacketClass(Get_Type(), Get_Data_Size());
-	raw->Add(Name);
-	raw->Add(&CharacterObjectID, sizeof(CharacterObjectID));
-	raw->Add(Account);
-	raw->Add(AccountID);
-	raw->Add(&Ip, sizeof(Ip));
-	raw->Add(&Port, sizeof(Port));
-	raw->Add(Sector);
-	raw->Add(&Status, sizeof(Status));
-	raw->Add(&Unknown38, sizeof(Unknown38));
+	raw->Add_Data(Name);
+	raw->Add_Data(&CharacterObjectID, sizeof(CharacterObjectID));
+	raw->Add_Data(Account);
+	raw->Add_Data(AccountID);
+	raw->Add_Data(&Ip, sizeof(Ip));
+	raw->Add_Data(&Port, sizeof(Port));
+	raw->Add_Data(Sector);
+	raw->Add_Data(&Status, sizeof(Status));
+	raw->Add_Data(&Unknown38, sizeof(Unknown38));
 	return(raw);
 }
 
@@ -473,7 +473,7 @@ int PlayerStatusPacketClass::Get_Data_Size()
 	return(strlen(Account) + strlen(Name) + 2 * (sizeof(int) + 1) + sizeof(CharacterObjectID) + sizeof(AccountID) + sizeof(Ip) + sizeof(Port) + sizeof(Sector) + sizeof(Status) + sizeof(Unknown38));
 }
 
-int PlayerStatusPacketClass::Print(char *buffer, int)
+int PlayerStatusPacketClass::Get_Debug_String(char *buffer, int)  // NAME 5 thunk confirmed [buffer 2]; was Print
 {
 	char object_id[32];
 	char account_id[32];
@@ -491,10 +491,10 @@ SectorListPacketClass::SectorListPacketClass(PacketClass *raw)
 {
 	List.clear();
 	int count = 0;
-	raw->Get(&count, sizeof(count));
+	raw->Get_Data(&count, sizeof(count));
 	Unknown1389Struct entry;
 	for (int i = 0; i < count; i++) {
-		raw->Get(&entry, sizeof(entry));
+		raw->Get_Data(&entry, sizeof(entry));
 		List.push_back(entry);
 	}
 }
@@ -503,9 +503,9 @@ PacketClass *SectorListPacketClass::Encode()
 {
 	PacketClass *raw = new PacketClass(Get_Type(), Get_Data_Size());
 	int count = List.size();
-	raw->Add(&count, sizeof(count));
+	raw->Add_Data(&count, sizeof(count));
 	for (std::list<Unknown1389Struct>::iterator it = List.begin(); it != List.end(); ++it) {
-		raw->Add(&*it, sizeof(*it));
+		raw->Add_Data(&*it, sizeof(*it));
 	}
 	return(raw);
 }
@@ -520,7 +520,7 @@ int SectorListPacketClass::Get_Data_Size()
 	return(List.size() * sizeof(Unknown1389Struct) + sizeof(int));
 }
 
-int SectorListPacketClass::Print(char *buffer, int)
+int SectorListPacketClass::Get_Debug_String(char *buffer, int)  // NAME 5 thunk confirmed [buffer 2]; was Print
 {
 	return(sprintf(buffer, "%s", "SectorList"));
 }
@@ -549,7 +549,7 @@ int RequestSectorListPacket::Get_Data_Size()
 	return(0);
 }
 
-int RequestSectorListPacket::Print(char *buffer, int)
+int RequestSectorListPacket::Get_Debug_String(char *buffer, int)  // NAME 5 thunk confirmed [buffer 2]; was Print
 {
 	return(sprintf(buffer, "%s", "Request Sector List"));
 }

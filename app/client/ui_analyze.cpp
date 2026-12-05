@@ -49,8 +49,8 @@ static const char *Unknown_B7967C[] = { "Credits_tsm02a", "Go_tsm02a", "inv_tsm0
 static const char *Unknown_B796A8[] = { "Analyzing Target", "Dismantling Target", "Critical Success!", "Attempt Succeeded", "Attempt Failed.  Item Damaged", "Attempt Failed", "Formula Added", "Target Dismantled", "Analyze", "Dismantle", "Retry", "Success:", "Critical:", "Recover One:", "Recover All:" };	// NAME 1: neutral (D10)
 static const float Unknown_AEF0EC = 2.0f;			// NAME 1: neutral (D10): what 0x546090 stores (read from .rdata)
 
-// The control keys event slot +0x54 registers (0x10 bytes) and what InterfaceClass +0x4C is (as ui_manu.cpp's)
-#include "control_key_list.h"	// ControlKeyListClass: InterfaceClass +0x4C (Add 0x721E60, Remove 0x721EF0), keyed by kernel.h's KernelEventClass
+// The control keys event slot +0x54 registers (0x10 bytes) and what InterfaceMemberClass +0x4C is (as ui_manu.cpp's)
+#include "control_key_list.h"	// ControlKeyListClass: InterfaceMemberClass +0x4C (Add 0x721E60, Remove 0x721EF0), keyed by kernel.h's KernelEventClass
 
 
 
@@ -80,7 +80,7 @@ static const float Unknown_AEF0EC = 2.0f;			// NAME 1: neutral (D10): what 0x546
 
 // @0x5435D0
 UIAnalyzeClass::UIAnalyzeClass(StarbaseViewClass *view, const LayerClass &layer) :
-	Unknown5BB320Class(new UIMeshClass("TSM02A", true), (UIViewClass *)view, layer),
+	MeshInterfaceClass(new UIMeshClass("TSM02A", true), (UIViewClass *)view, layer),
 	Unknown0AC(layer),
 	Unknown0D0(view),
 	State(UI_CLOSED),
@@ -125,7 +125,7 @@ UIAnalyzeClass::~UIAnalyzeClass()
 
 // 0x5439F0: the 1-based button table 0xB79660 ([0] 'not used', matching client .data) gives Unknown_B79660[id] and the client's loop-init order
 // @0x5439F0
-void UIAnalyzeClass::Unknown_54()
+void UIAnalyzeClass::One_Time()
 {
 	for (int id = 1; id < 7; id++) {
 		RefCountPtr<RenderObjClass> robj = Create_Get(InterfaceMesh->Peek_Object()->Get_Sub_Object_By_Name(Unknown_B79660[id]));
@@ -139,14 +139,14 @@ void UIAnalyzeClass::Unknown_54()
 	KeyList.Add(KernelEventClass(0x1B), (void *)1);
 	SpaceClientClass *sclient = Client->As_Space_Client();
 	Unknown0D4 = Create_Get(new UIInvRobjStripClass(sclient, InterfaceMesh->Peek_Object(), 6, "TSM02A.E%02d", 12));
-	Unknown0D4->Unknown_54();
-	Unknown0D4->Unknown_7C(View, 0);
+	Unknown0D4->One_Time();
+	Unknown0D4->Change_View(View, 0);
 	ResultStrip = Create_Get(new UIInvRobjStripClass(sclient, InterfaceMesh->Peek_Object(), 1, "TSM02A.RESULT", 13));
-	ResultStrip->Unknown_54();
-	ResultStrip->Unknown_7C(View, 0);
+	ResultStrip->One_Time();
+	ResultStrip->Change_View(View, 0);
 	OverStrip = Create_Get(new UIInvRobjStripClass(sclient, InterfaceMesh->Peek_Object(), 1, "TSM02A.OVER", 14));
-	OverStrip->Unknown_54();
-	OverStrip->Unknown_7C(View, 0);
+	OverStrip->One_Time();
+	OverStrip->Change_View(View, 0);
 	char name[64];
 	for (int i = 0; i < 3; i++) {
 		sprintf(name, "%sf", Unknown_B79660[i + 2]);
@@ -163,17 +163,17 @@ void UIAnalyzeClass::Unknown_54()
 // (the player id through client.h's Get_Unknown1138(), the accessor 0x74EDB0 reads; BD3, was an inline helper of this file)
 
 // @0x544020
-void UIAnalyzeClass::Unknown_7C(UIViewClass *view, bool arg)
+void UIAnalyzeClass::Change_View(UIViewClass *view, bool arg)
 {
-	InterfaceClass::Unknown_7C(view, arg);
+	InterfaceMemberClass::Change_View(view, arg);
 	if (Unknown0D4) {
-		Unknown0D4->Unknown_7C(view, arg);
+		Unknown0D4->Change_View(view, arg);
 	}
 	if (ResultStrip) {
-		ResultStrip->Unknown_7C(view, arg);
+		ResultStrip->Change_View(view, arg);
 	}
 	if (OverStrip) {
-		OverStrip->Unknown_7C(view, arg);
+		OverStrip->Change_View(view, arg);
 	}
 }
 
@@ -192,7 +192,7 @@ void UIAnalyzeClass::Activate()
 		Unknown0D4->Activate();
 		ResultStrip->Activate();
 		OverStrip->Activate();
-		Unknown5BB320Class::Activate();
+		MeshInterfaceClass::Activate();
 		Unknown_544D80();
 		ClientObjectClass *target = Client->As_Space_Client()->Unknown_74BF80();
 		if (target) {
@@ -222,7 +222,7 @@ void UIAnalyzeClass::Deactivate()
 			sclient->PDAWindow->Unknown_695A00(0, 1);
 		}
 		TheFontManager->Remove(InterfaceMesh->Peek_Mesh_Object());
-		Unknown5BB320Class::Deactivate();
+		MeshInterfaceClass::Deactivate();
 		sclient->Unknown_744560(0x1A);
 	}
 }
@@ -313,7 +313,7 @@ void UIAnalyzeClass::Deactivate()
 
 // 0x5443F0: a named packet with its id read first (the client's lea [esp+S] argument; 0x545D30's local). The Unknown110 branch before the refresh and the cases 17..14 in the client's order (its blocks, its jump table); the three set finds through auxdata.h's Find_Valid (the names temporaries, the Casts 0x5468D0 / 0x546920 out of line), the values through Get_Value() and the packet's player id through ClientClass::Get_Unknown1138() (the client reads +0x1138 of Client itself, no As_Space_Client); the last find (Find and the open Is_Changed: the client inlines its Cast and calls the name's destructor, which the changed find inlines) in its own block; every pointer test written != NULL (the result block's 0x544C50 copies as the client's with no dead read: any one test back to the bare form loses 0x5443F0, D1) (0x5443F0)
 // @0x5443F0
-void UIAnalyzeClass::Unknown_60()
+void UIAnalyzeClass::Update_Render()
 {
 	Update_Changed_Texts();
 	if (Unknown114 != 0.0f) {
@@ -397,7 +397,7 @@ void UIAnalyzeClass::Unknown_60()
 		Unknown_545610();
 		Show_Failure_Message();
 	} }
-	Unknown5BB320Class::Unknown_60();	// (the two dead Peek_Mesh_Object() reads that stood here went when the four ChangeState tests became Is_Valid / Is_Changed: the member calls spend that budget; 1-3 here lose 0x5443F0, KD)
+	MeshInterfaceClass::Update_Render();	// (the two dead Peek_Mesh_Object() reads that stood here went when the four ChangeState tests became Is_Valid / Is_Changed: the member calls spend that budget; 1-3 here lose 0x5443F0, KD)
 }
 
 // @0x544BB0
@@ -485,7 +485,7 @@ void UIAnalyzeClass::Unknown_544C50(int index, bool show, const char *text)
 	font->Set_Hidden(!show);
 }
 
-// 0x544D80: all three finds through auxdata.h's Find_Valid: NegotiatedCost / Critical out of line, the Success find inline with its Cast out of line, copies 1-2's FAIL_IF releases out of line, copy 3's inline. The cost and the critical value through Get_Value() (as 0x545190's four), the success value read directly: with Get_Value() at that read no count or place of inline calls gives the client's find / Cast / find (F4 e5: 84 forms). One inline call is still missing between the critical find and the last text call (it was two before the critical value's Get_Value()): the dead read stands for it (0, 2 or more there, or the same one after the text call, lose the function)
+// 0x544D80: all three finds through auxdata.h's Find_Valid: NegotiatedCost / Critical out of line, the Success find inline with its Cast out of line, copies 1-2's FAIL_IF releases out of line, copy 3's inline. The cost and all three values through Get_Value() (as 0x545190's four): the success read's inline accessor spends the call the dead Peek_Mesh_Object() after the critical value stood for (DV1, run 2026-12-04; F4 e5 measured that accessor with the dead read still in place)
 // @0x544D80
 void UIAnalyzeClass::Unknown_544D80()
 {
@@ -499,7 +499,7 @@ void UIAnalyzeClass::Unknown_544D80()
 	float success = 0;
 	const DeltaTemplate<float> *success_probability = Find_Valid<DeltaTemplate<float> >(TargetAuxData, "SuccessProbability");  // NAME 2 builder
 	if (success_probability) {
-		success = success_probability->Value * 100.0f;
+		success = success_probability->Get_Value() * 100.0f;
 	}
 	sprintf(text, "%1.0f%%", success);
 	Unknown_544C50(4, true, text);
@@ -507,7 +507,7 @@ void UIAnalyzeClass::Unknown_544D80()
 	const DeltaTemplate<float> *critical_probability = Find_Valid<DeltaTemplate<float> >(TargetAuxData, "CriticalSuccessProbability");  // NAME 2 builder
 	if (critical_probability) {
 		critical = critical_probability->Get_Value() * 100.0f;
-	} InterfaceMesh->Peek_Mesh_Object();	// device (D302): dead-read x1, holds 0x544D80
+	}
 	sprintf(text, "%1.0f%%", critical);
 	Unknown_544C50(5, true, text);
 }

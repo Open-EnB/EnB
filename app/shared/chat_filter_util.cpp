@@ -4,7 +4,7 @@
 #include "g_assert.h"
 
 // 0x4E42C0
-ChatFilterClass *Create_Chat_Filter()
+ChatFilter *Create_Chat_Filter()  // NAME 2 builder
 {
 	ChatWordFilterClass *filter = new ChatWordFilterClass;
 	FAIL_IF(!filter) return(NULL);

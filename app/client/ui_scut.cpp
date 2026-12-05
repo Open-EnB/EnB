@@ -109,7 +109,7 @@ public:
 
 
 ShortcutInterface::ShortcutInterface(UIViewClass *view, LayerClass *layer) :
-	Unknown5BB320Class(new UIMeshClass("tsi01a_short", 2), view, *layer),
+	MeshInterfaceClass(new UIMeshClass("tsi01a_short", 2), view, *layer),
 	UnknownB4(false)
 {
 	for (int lp = 0; lp < NUM_SHORTCUT_BARS; lp++) {
@@ -152,7 +152,7 @@ ShortcutInterface::~ShortcutInterface()
 }
 
 
-void ShortcutInterface::Unknown_54()
+void ShortcutInterface::One_Time()
 {
 	Initialize();
 	for (int lp = 0; lp < NUM_SHORTCUT_BARS; lp++) {
@@ -161,7 +161,7 @@ void ShortcutInterface::Unknown_54()
 }
 
 
-void ShortcutInterface::Unknown_60()
+void ShortcutInterface::Update_Render()
 {
 	for (int lp = 0; lp < NUM_SHORTCUT_BARS; lp++) {
 		Bars[lp]->Unknown_612430();
@@ -179,7 +179,7 @@ void ShortcutInterface::Unknown_60()
 			}
 		}
 	}
-	Unknown5BB320Class::Unknown_60();
+	MeshInterfaceClass::Update_Render();
 }
 
 
@@ -806,7 +806,7 @@ bool UIScutBarClass::On_Key(int key)
 		int index = key - FirstId;
 		RenderObjGadgetClass *shortcut = ProxyButtons[index]->Target;
 		if (shortcut && !ProxyButtons[index]->Pressed) {
-			if (sclient->Unknown_750B60()) {
+			if (sclient->Is_Incapacitated()) {
 				sclient->Unknown_74D990(0x11, "Cannot perform action while incapacitated.", 0);
 				return(true);
 			}
@@ -970,7 +970,7 @@ UIScutBankGadgetClass::UIScutBankGadgetClass(int bar, UIMeshClass *mesh, LayerCl
 	char name[32];
 	sprintf(name, "bank_%d", bar);
 	RenderObjClass *object = mesh->Get_Sub_Object_By_Name(name);
-	Set_Render_Obj(object);
+	Change_Render_Obj(object);
 	object->Release_Ref();
 	for (lp = 0; lp < NUM_GROUPS; lp++) {
 		sprintf(name, "bank_%d_%d", bar, lp);
@@ -1022,7 +1022,7 @@ void UIScutBankGadgetClass::Set_Group(int num)
 **	This file is a reconstruction from the retail client.exe (SHA-256 249f8524...51c4).
 **	Original location: e:\build\beta\G\app\Client\ui_scut.cpp (the client's __FILE__ string).
 **
-**	The shortcut bars (ui_scut.h's ShortcutInterface, the cockpit's +0xDC; 0xB8 bytes over Unknown5BB320Class, the
+**	The shortcut bars (ui_scut.h's ShortcutInterface, the cockpit's +0xDC; 0xB8 bytes over MeshInterfaceClass, the
 **	tsi01a_short mesh and fc_scut.ini's texts): two bars (UIScutBarClass, 0x58 bytes), each with three proxy
 **	buttons (gd_scut_proxy.h's UIScutProxyGadgetClass, 'bttn_%d_%02d') over two groups of three shortcuts, a bank toggle (UIScutBankGadgetClass,
 **	'bank_%d', its group models 'bank_%d_%d') and the 'Use Slot %d' control keys (the first ids from 2, three a set,

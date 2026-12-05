@@ -14,28 +14,28 @@ InvPacketClass::InvPacketClass(int id, InventoryEnum from_inv, int from_slot, In
 
 InvPacketClass::InvPacketClass(PacketClass *raw)
 {
-	raw->Get(ID);
+	raw->Get_Data(&ID);
 	int value;
-	raw->Get(value);
+	raw->Get_Data(&value);
 	FromInv = (InventoryEnum)value;
-	raw->Get(FromSlot);
-	raw->Get(value);
+	raw->Get_Data(&FromSlot);
+	raw->Get_Data(&value);
 	ToInv = (InventoryEnum)value;
-	raw->Get(ToSlot);
-	raw->Get(Num);
+	raw->Get_Data(&ToSlot);
+	raw->Get_Data(&Num);
 }
 
 PacketClass *InvPacketClass::Encode()
 {
 	PacketClass *raw = new PacketClass(39, Get_Data_Size());
-	raw->Add(ID);
+	raw->Add_Data(ID);
 	int value = FromInv;
-	raw->Add(value);
-	raw->Add(FromSlot);
+	raw->Add_Data(value);
+	raw->Add_Data(FromSlot);
 	value = ToInv;
-	raw->Add(value);
-	raw->Add(ToSlot);
-	raw->Add(Num);
+	raw->Add_Data(value);
+	raw->Add_Data(ToSlot);
+	raw->Add_Data(Num);
 	return(raw);
 }
 
@@ -44,7 +44,7 @@ int InvPacketClass::Get_Data_Size()
 	return(sizeof(ID) + sizeof(int) + sizeof(FromSlot) + sizeof(int) + sizeof(ToSlot) + sizeof(Num));
 }
 
-int InvPacketClass::Print(char *buffer, int)
+int InvPacketClass::Get_Debug_String(char *buffer, int)  // NAME 5 thunk confirmed [buffer 2]; was Print
 {
 	return(sprintf(buffer, "%s {ID=%d FromInv=%d FromSlot=%d ToInv=%d ToSlot=%d Num=%d}", "Inventory", ID, FromInv, FromSlot, ToInv, ToSlot, Num));
 }
@@ -62,26 +62,26 @@ InvSortPacketClass::InvSortPacketClass(int id, InventoryEnum target_inv, int sor
 
 InvSortPacketClass::InvSortPacketClass(PacketClass *raw)
 {
-	raw->Get(ID);
+	raw->Get_Data(&ID);
 	int value;
-	raw->Get(value);
+	raw->Get_Data(&value);
 	TargetInv = (InventoryEnum)value;
-	raw->Get(Sort1);
-	raw->Get(Sort2);
-	raw->Get(Sort3);
-	raw->Get(Reverse);
+	raw->Get_Data(&Sort1);
+	raw->Get_Data(&Sort2);
+	raw->Get_Data(&Sort3);
+	raw->Get_Data(&Reverse);
 }
 
 PacketClass *InvSortPacketClass::Encode()
 {
 	PacketClass *raw = new PacketClass(40, Get_Data_Size());
-	raw->Add(ID);
+	raw->Add_Data(ID);
 	int value = TargetInv;
-	raw->Add(value);
-	raw->Add(Sort1);
-	raw->Add(Sort2);
-	raw->Add(Sort3);
-	raw->Add(Reverse);
+	raw->Add_Data(value);
+	raw->Add_Data(Sort1);
+	raw->Add_Data(Sort2);
+	raw->Add_Data(Sort3);
+	raw->Add_Data(Reverse);
 	return(raw);
 }
 
@@ -90,7 +90,7 @@ int InvSortPacketClass::Get_Data_Size()
 	return(sizeof(ID) + sizeof(int) + sizeof(Sort1) + sizeof(Sort2) + sizeof(Sort3) + sizeof(Reverse));
 }
 
-int InvSortPacketClass::Print(char *buffer, int)
+int InvSortPacketClass::Get_Debug_String(char *buffer, int)  // NAME 5 thunk confirmed [buffer 2]; was Print
 {
 	return(sprintf(buffer, "%s {ID=%d TargetInv=%d Sort1=%d Sort2=%d Sort3=%d Reverse=%d}", "InventorySort", ID, TargetInv, Sort1, Sort2, Sort3, Reverse));
 }

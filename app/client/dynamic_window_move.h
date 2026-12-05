@@ -6,20 +6,20 @@
 
 #include "gd_uiback.h"
 
-class DynamicWindowInterfaceClass;
+class DynamicWindowInterface;
 
 // What MovableUIBackGadget moves for a dynamic window: the window's center (0xC bytes, table 0xAED610)
 class DynamicWindowMoveTargetClass : public Unknown_AFB794Class  // NAME 3 agree qwen+sonnet; was DynamicWindowMoveClass: (2 d24) / class-from-file (D24) for app\Client\dynamic_window_move.cpp
 {
 public:
-	DynamicWindowMoveTargetClass(DynamicWindowInterfaceClass *window);				// 0x51A8C0  // NAME 1 [window]: neutral
+	DynamicWindowMoveTargetClass(DynamicWindowInterface *window);				// 0x51A8C0  // NAME 1 neutral [window 1]: neutral
 	virtual ~DynamicWindowMoveTargetClass() {}														// +0x04 0x51A920 (deleting 0x51A8F0)
 	virtual void Set_Position(const Vector3 &position);										// +0x08 0x51A940 (the window's Set_Position)
 	virtual Vector3 Get_Position();															// +0x0C 0x51A980 (the window's Get_Center, z 0)
 	virtual RenderObjClass *Get_Render_Object() { return(0); }										// +0x10 0x51A8A0	// NAME 3 agree qwen+sonnet; was Peek_Object
-	static RefCountPtr<DynamicWindowMoveTargetClass> Create(DynamicWindowInterfaceClass *window);		// 0x51A820  // NAME 3 agree qwen+sonnet: what it does
+	static RefCountPtr<DynamicWindowMoveTargetClass> Create(DynamicWindowInterface *window);		// 0x51A820  // NAME 3 agree qwen+sonnet [window 2]: what it does
 
-	DynamicWindowInterfaceClass *Window;															// +0x08  // NAME 3 agree qwen+sonnet: neutral (D10)
+	DynamicWindowInterface *Window;															// +0x08  // NAME 3 agree qwen+sonnet: neutral (D10)
 };
 
 // The gadget that moves it: answers the pointer as the window's own gadget does (0xA8 bytes, table 0xAED628)
@@ -33,6 +33,6 @@ public:
 	GadgetClass *UnknownA4;																	// +0xA4 (the window's gadget)  // NAME 1: neutral (D10)
 };
 
-GadgetClass *Unknown_51A9C0(DynamicWindowInterfaceClass *window);									// 0x51A9C0 (FAIL_IF '!robj', '!move', '!gadget': the window's move gadget)  // NAME 1 [window]: neutral
+GadgetClass *Unknown_51A9C0(DynamicWindowInterface *window);									// 0x51A9C0 (FAIL_IF '!robj', '!move', '!gadget': the window's move gadget)  // NAME 1 neutral [window 1]: neutral
 
 #endif

@@ -54,15 +54,15 @@
 
 
 
-GadgetGalaxyMapClass::GadgetGalaxyMapClass(GalaxyMapPIPClass *pip) :
-	GadgetPipSceneClass(pip),
+GalaxyMapGadgetClass::GalaxyMapGadgetClass(GalaxyMapPIPClass *pip) :  // NAME 5 thunk probable
+	PIPSceneGadget(pip),
 	GalaxyMap(pip)
 {
 	G_ASSERT(GalaxyMap);
 }
 
 
-GadgetGalaxyMapClass::~GadgetGalaxyMapClass()
+GalaxyMapGadgetClass::~GalaxyMapGadgetClass()
 {
 	GalaxyMap = NULL;
 }
@@ -71,12 +71,12 @@ GadgetGalaxyMapClass::~GadgetGalaxyMapClass()
 
 
 
-bool GadgetGalaxyMapClass::Unknown_2C(KernelEventClass *event, float x, float y, unsigned int mask)
+bool GalaxyMapGadgetClass::Unknown_2C(KernelEventClass *event, float x, float y, unsigned int mask)  // NAME 1 neutral
 {
 	FAIL_IF(!GalaxyMap) return(false);
 	if (Is_Enabled()) {
 		if (mask & 0x11) {
-			GadgetPipSceneClass::Unknown_2C(event, x, y, mask);
+			PIPSceneGadget::Unknown_2C(event, x, y, mask);
 			Unknown_68();
 			if (!GalaxyMap->Unknown_53FE10()) {
 				Set_Cursor((mask & 1) ? 0x18 : 0x16);
@@ -85,7 +85,7 @@ bool GadgetGalaxyMapClass::Unknown_2C(KernelEventClass *event, float x, float y,
 			return(true);
 		}
 		if (((mask & 4) && Unknown_BE5F24 == this) || ((mask & 0x40) && Unknown_BE5F28 == this)) {
-			GadgetPipSceneClass::Unknown_2C(event, x, y, mask);
+			PIPSceneGadget::Unknown_2C(event, x, y, mask);
 			Unknown_6C();
 			if (!WrapPointer) {
 				GalaxyMap->Unknown_53FDA0((mask & 0x40) == 0x40);
@@ -96,7 +96,7 @@ bool GadgetGalaxyMapClass::Unknown_2C(KernelEventClass *event, float x, float y,
 			return(true);
 		}
 		if (((mask & 2) && Unknown_BE5F24 == this) || ((mask & 0x20) && Unknown_BE5F28 == this)) {
-			GadgetPipSceneClass::Unknown_2C(event, x, y, mask);
+			PIPSceneGadget::Unknown_2C(event, x, y, mask);
 			if (Unknown_42EC60(0x11, 0)) {
 				Unknown_6692E0();
 			} else if (mask & 2) {
@@ -107,7 +107,7 @@ bool GadgetGalaxyMapClass::Unknown_2C(KernelEventClass *event, float x, float y,
 			return(true);
 		}
 		if ((mask & 8) && Unknown_BE5F24) {
-			GadgetPipSceneClass::Unknown_2C(event, x, y, mask);
+			PIPSceneGadget::Unknown_2C(event, x, y, mask);
 			return(true);
 		}
 	}
@@ -115,9 +115,9 @@ bool GadgetGalaxyMapClass::Unknown_2C(KernelEventClass *event, float x, float y,
 }
 
 
-bool GadgetGalaxyMapClass::Is_Over(float x, float y)
+bool GalaxyMapGadgetClass::Is_Over(float x, float y)
 {
-	return(GadgetPipSceneClass::Is_Over(x, y));
+	return(PIPSceneGadget::Is_Over(x, y));
 }
 
 
@@ -153,7 +153,7 @@ bool GadgetGalaxyMapClass::Is_Over(float x, float y)
 
 
 
-void GadgetGalaxyMapClass::Unknown_6692E0()
+void GalaxyMapGadgetClass::Unknown_6692E0()
 {
 	FAIL_IF(!GalaxyMap) return;
 	Vector2 delta = WrapPosition - Position;
@@ -173,7 +173,7 @@ void GadgetGalaxyMapClass::Unknown_6692E0()
 
 
 
-void GadgetGalaxyMapClass::Unknown_6693A0()
+void GalaxyMapGadgetClass::Unknown_6693A0()
 {
 	FAIL_IF(!GalaxyMap) return;
 	Vector2 delta = WrapPosition - Position;
@@ -193,7 +193,7 @@ void GadgetGalaxyMapClass::Unknown_6693A0()
 
 
 
-void GadgetGalaxyMapClass::Unknown_669460()
+void GalaxyMapGadgetClass::Unknown_669460()
 {
 	FAIL_IF(!GalaxyMap) return;
 	Vector2 delta = WrapPosition - Position;
@@ -218,7 +218,7 @@ void GadgetGalaxyMapClass::Unknown_669460()
 **	'GalaxyMap' l.61, the FAIL_IFs '!GalaxyMap' l.76 / 158 / 178 / 198)
 **
 **	The galaxy map PIP's gadget (gd_galaxy_map.h): 0x668E30-0x66955F, table 0xAFA120 (slots +0x2C and +0x30 its
-**	own; +0x30 only forwards to GadgetPipSceneClass's). Slot +0x2C inlines 0x6692E0 (the drag with Ctrl held:
+**	own; +0x30 only forwards to PIPSceneGadget's). Slot +0x2C inlines 0x6692E0 (the drag with Ctrl held:
 **	0x53FD60) and 0x6693A0 (the first button's drag: 0x53FD10) and calls 0x669460 (the second button's drag:
 **	the zoom). The asserts sit on the client's lines (D25); the blank lines keep them there.
 */

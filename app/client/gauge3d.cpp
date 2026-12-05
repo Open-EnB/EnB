@@ -26,7 +26,7 @@ Gauge3DClass::Gauge3DClass(const Vector4 &color0, const Vector4 &color1, const V
 	Color2(color2)
 {
 	Bits |= IS_FORCE_VISIBLE;
-	Value.Set_Value(WWMath::Clamp(value, 0.0f, 1.0f), true);
+	Value.Set(WWMath::Clamp(value, 0.0f, 1.0f), true);
 
 	VertexMaterialClass *material = new VertexMaterialClass;
 	material->Set_Diffuse(0, 0, 0);
@@ -303,7 +303,7 @@ void Gauge3DClass::Set_Value(float value)
 {
 	value = WWMath::Clamp(value, 0.0f, 1.0f);
 	if (Value.Get_Current() != value) {
-		Value.Set_Value(value, true);
+		Value.Set(value, true);
 		Dirty = true;
 	}
 }
@@ -311,7 +311,7 @@ void Gauge3DClass::Set_Value(float value)
 
 void Gauge3DClass::Set_Target(float value)
 {
-	Value.Set_Target(WWMath::Clamp(value, 0.0f, 1.0f), Rate);
+	Value.Set_Desired(WWMath::Clamp(value, 0.0f, 1.0f), Rate);
 }
 
 

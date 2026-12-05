@@ -13,19 +13,19 @@ DeleteCharacterPacketClass::DeleteCharacterPacketClass(__int64 unknown10, int un
 
 DeleteCharacterPacketClass::DeleteCharacterPacketClass(PacketClass *raw)
 {
-	raw->Get(Unknown10);
-	raw->Get(Unknown18);
-	raw->Get(Unknown1C, sizeof(Unknown1C));
-	raw->Get(Unknown60);
+	raw->Get_Data(&Unknown10);
+	raw->Get_Data(&Unknown18);
+	raw->Get_Data(Unknown1C, sizeof(Unknown1C));
+	raw->Get_Data(&Unknown60);
 }
 
 PacketClass *DeleteCharacterPacketClass::Encode()
 {
 	PacketClass *raw = new PacketClass(73, Get_Data_Size());
-	raw->Add(Unknown10);
-	raw->Add(Unknown18);
-	raw->Add(Unknown1C, sizeof(Unknown1C));
-	raw->Add(Unknown60);
+	raw->Add_Data(Unknown10);
+	raw->Add_Data(Unknown18);
+	raw->Add_Data(Unknown1C, sizeof(Unknown1C));
+	raw->Add_Data(Unknown60);
 	return(raw);
 }
 
@@ -34,7 +34,7 @@ int DeleteCharacterPacketClass::Get_Data_Size()
 	return(sizeof(Unknown10) + sizeof(Unknown18) + sizeof(Unknown1C) + sizeof(Unknown60));
 }
 
-int DeleteCharacterPacketClass::Print(char *buffer, int)
+int DeleteCharacterPacketClass::Get_Debug_String(char *buffer, int)  // NAME 5 thunk confirmed [buffer 2]; was Print
 {
 	return(sprintf(buffer, "%s", "Delete Character"));
 }

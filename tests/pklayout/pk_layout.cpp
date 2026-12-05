@@ -444,8 +444,8 @@ LY_OFF(GadgetPacketClass, Function, 0xC)	// header
 LY_OFF(GadgetPacketClass, Name, 0x10)	// header
 LY_OFF(GadgetPacketClass, Size, 0x14)	// header
 LY_OFF(GadgetPacketClass, Owned, 0x16)	// header
-LY_SIZE(Packet_0068Class, 0x1C)	// opcode 104 (pkgadget.h)
-LY_OFF(Packet_0068Class, Unknown18, 0x18)	// header
+LY_SIZE(RequestGadgetPacketClass, 0x1C)	// opcode 104 (pkgadget.h)
+LY_OFF(RequestGadgetPacketClass, Unknown18, 0x18)	// header
 LY_SIZE(ClickIndicatorPacketClass, 0x14)	// opcode 105 (pkclickindicator.h)
 LY_OFF(ClickIndicatorPacketClass, TurnOn, 0xC)	// client
 LY_OFF(ClickIndicatorPacketClass, Unknown0D, 0xD)	// header
@@ -720,9 +720,9 @@ LY_OFF(ChatProxyEventPacketClass, Unknown70, 0x70)	// header
 LY_OFF(ChatProxyEventPacketClass, Data, 0x80)	// header
 LY_OFF(ChatProxyEventPacketClass, Size, 0x84)	// header
 LY_OFF(ChatProxyEventPacketClass, Owned, 0x88)	// header
-LY_SIZE(Packet_00ADClass, 0x30)	// opcode 173 (pkgroupserver.h)
-LY_OFF(Packet_00ADClass, Unknown0C, 0xC)	// header
-LY_OFF(Packet_00ADClass, Unknown10, 0x10)	// header
+LY_SIZE(GroupServerLoginPacketClass, 0x30)	// opcode 173 (pkgroupserver.h)
+LY_OFF(GroupServerLoginPacketClass, Unknown0C, 0xC)	// header
+LY_OFF(GroupServerLoginPacketClass, Unknown10, 0x10)	// header
 LY_SIZE(GroupServerRequestPacketClass, 0x28)	// opcode 174 (pkgroupserver.h)
 LY_OFF(GroupServerRequestPacketClass, Unknown0C, 0xC)	// client
 LY_OFF(GroupServerRequestPacketClass, Unknown10, 0x10)	// client

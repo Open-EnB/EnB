@@ -57,11 +57,11 @@ public:
 	KernelTaskClass();										// 0x443050
 	virtual void Describe(void *table);					// +0x00 0x4430E0 (the message server writes 'TaskType')  // NAME 3 agree qwen+sonnet: what the message server's does
 	virtual ~KernelTaskClass();								// +0x04 0x443070 / 0x4430A0
-	virtual LoginTaskClass *Unknown_08();				// +0x08 .. +0x24: all 0 (0x443FA0 ...); +0x08 LoginTaskClass's 0x767560 returns itself  // NAME 1 neutral: 0 here; LoginTaskClass returns itself
-	virtual ClientTaskClass *Unknown_0C();				// +0x0C ClientTaskClass's 0x766150 returns itself  // NAME 1 neutral: 0 here; ClientTaskClass returns itself
+	virtual LoginTaskClass *As_Login_Task();				// +0x08 .. +0x24: all 0 (0x443FA0 ...); +0x08 LoginTaskClass's 0x767560 returns itself  // NAME 5 thunk confirmed; was Unknown_08: 0 here; LoginTaskClass returns itself
+	virtual ClientTaskClass *As_Client_Task();				// +0x0C ClientTaskClass's 0x766150 returns itself  // NAME 5 thunk confirmed; was Unknown_0C: 0 here; ClientTaskClass returns itself
 	virtual int Unknown_10();
 	virtual int Unknown_14();
-	virtual ScriptedMovieTaskClass *Unknown_18();		// +0x18 ScriptedMovieTaskClass's 0x76C760 returns itself  // NAME 1 neutral: 0 here; ScriptedMovieTaskClass returns itself
+	virtual ScriptedMovieTaskClass *As_Scripted_Movie_Task();		// +0x18 ScriptedMovieTaskClass's 0x76C760 returns itself  // NAME 5 thunk confirmed; was Unknown_18: 0 here; ScriptedMovieTaskClass returns itself
 	virtual int Unknown_1C();
 	virtual int Unknown_20();
 	virtual int Unknown_24();
@@ -90,7 +90,7 @@ public:
 
 	virtual bool Cycle_Focus();							// +0x00 0x443270  // NAME 3 agree qwen+sonnet: what it does
 	virtual bool Shutdown();							// +0x04 0x4432A0  // NAME 2: the tasks' Shutdown, all
-	virtual bool Process_Messages();					// +0x08 0x443710  // NAME 2: what it does
+	virtual bool Process_Messages_And_Input();		// +0x08 0x443710: Process_Messages, then Process_Input  // NAME 2 builder; was Process_Messages: that name is the message loop's (0x443E90) by the thunk order; this one's missed 557 candidates
 	protected: virtual bool Run_One_Cycle(); public:	// +0x0C 0x443820 ('KernelClass::Run_One_Cycle'; protected: retail's ?Run_One_Cycle@KernelClass@@MAE_NXZ by the thunk order; kerneltest reaches it through a derived class)
 	virtual bool Is_Running();							// +0x10 0x443B90  // NAME 2: what it does
 	virtual bool Handle_Key(KernelEventClass *event);	// +0x14 0x443E20  // NAME 2: what it does
@@ -102,12 +102,12 @@ public:
 	KernelTaskClass *Get_Task(int index);						// 0x443640  // NAME 3 agree qwen+sonnet: what it does
 	void Remove_Running(KernelTaskClass *task);				// 0x443680: erases Iterator's task (task unused)  // NAME 3 agree qwen+sonnet: what it does
 	int Run();											// 0x4436C0: the loop  // NAME 2: what it does
-	int Is_Focus(KernelTaskClass *task);						// 0x443BC0 (an int: Is_Focused converts it)  // NAME 2: what it does
-	KernelTaskClass *Get_Focus();								// 0x443BF0  // NAME 2: what it does
-	void Next_Focus();									// 0x443C10  // NAME 2: what it does
+	int Is_Focused_Task(KernelTaskClass *task);				// 0x443BC0 (an int: xor eax, eax before the sete; Has_Focus converts it)  // NAME 5 thunk probable [task 2 builder]; was Is_Focus
+	KernelTaskClass *Get_Focus_Task() const;					// 0x443BF0 (const: retail's ?Get_Focus_Task@KernelClass@@QBEPAVKernelTaskClass@@XZ)  // NAME 5 thunk probable; was Get_Focus
+	protected: void Change_Focus(); public:				// 0x443C10: the focus to the next task that takes it (protected: retail's ?Change_Focus@KernelClass@@IAEXXZ; its four callers are KernelClass's)  // NAME 5 thunk probable; was Next_Focus
 	bool Set_Focus(KernelTaskClass *task);					// 0x443CD0  // NAME 3 agree qwen+sonnet: what it does
-	protected: bool Process_Input(); public:			// 0x443D90: Process_Messages' input step alone (protected: retail's ?Process_Input@KernelClass@@IAE_NXZ by the thunk order)  // NAME 2: what it does
-	void Pump_Messages();								// 0x443E90: Process_Messages' message loop alone  // NAME 2: what it does
+	protected: bool Process_Input(); public:			// 0x443D90: Process_Messages_And_Input's input step alone (protected: retail's ?Process_Input@KernelClass@@IAE_NXZ by the thunk order)  // NAME 2: what it does
+	protected: void Process_Messages(); public:		// 0x443E90: the window message loop alone (protected: retail's ?Process_Messages@KernelClass@@IAEXXZ)  // NAME 5 thunk probable; was Pump_Messages
 
 	static KernelClass *Instance;						// 0xBDADBC (the assert 'Instance == NULL')
 

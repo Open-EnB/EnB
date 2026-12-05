@@ -70,7 +70,7 @@ void TractorCameraControllerClass::Unknown_08(Vector3 *pos, Quaternion *rot, int
 }
 
 // @0x797570
-// NOT EXACT: the register choice (edx / ebp for 3) and the duplicated !ship test differ; functional
+// NOT EXACT: shape (explain.py, 21 masked rows): the register choice (edx / ebp for 3) and the duplicated !ship test differ; behaviour the client's (FN 2026-12-04)
 void TractorCameraControllerClass::Update_Phase()
 {
 	if (Phase == 3) {

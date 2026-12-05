@@ -9,15 +9,15 @@ MissionForfeitPacketClass::MissionForfeitPacketClass(int playerid, int id) : pla
 
 MissionForfeitPacketClass::MissionForfeitPacketClass(PacketClass *raw) : playerid(0), ID(-1)
 {
-	raw->Get(playerid);
-	raw->Get(ID);
+	raw->Get_Data(&playerid);
+	raw->Get_Data(&ID);
 }
 
 PacketClass *MissionForfeitPacketClass::Encode()
 {
 	PacketClass *raw = new PacketClass(134, Get_Data_Size());
-	raw->Add(playerid);
-	raw->Add(ID);
+	raw->Add_Data(playerid);
+	raw->Add_Data(ID);
 	return(raw);
 }
 
@@ -26,7 +26,7 @@ int MissionForfeitPacketClass::Get_Data_Size()
 	return(sizeof(playerid) + sizeof(ID));
 }
 
-int MissionForfeitPacketClass::Print(char *buffer, int)
+int MissionForfeitPacketClass::Get_Debug_String(char *buffer, int)  // NAME 5 thunk confirmed [buffer 2]; was Print
 {
 	return(sprintf(buffer, "Mission Forfeit request {playerid=%d} Internal Mission ID = %d", playerid, ID));
 }
@@ -37,15 +37,15 @@ MissionDismissPacketClass::MissionDismissPacketClass(int playerid, int id) : pla
 
 MissionDismissPacketClass::MissionDismissPacketClass(PacketClass *raw) : playerid(0), ID(-1)
 {
-	raw->Get(playerid);
-	raw->Get(ID);
+	raw->Get_Data(&playerid);
+	raw->Get_Data(&ID);
 }
 
 PacketClass *MissionDismissPacketClass::Encode()
 {
 	PacketClass *raw = new PacketClass(135, Get_Data_Size());
-	raw->Add(playerid);
-	raw->Add(ID);
+	raw->Add_Data(playerid);
+	raw->Add_Data(ID);
 	return(raw);
 }
 
@@ -54,7 +54,7 @@ int MissionDismissPacketClass::Get_Data_Size()
 	return(sizeof(playerid) + sizeof(ID));
 }
 
-int MissionDismissPacketClass::Print(char *buffer, int)
+int MissionDismissPacketClass::Get_Debug_String(char *buffer, int)  // NAME 5 thunk confirmed [buffer 2]; was Print
 {
 	return(sprintf(buffer, "Mission Dismiss request {playerid=%d} Internal Mission ID = %d", playerid, ID));
 }

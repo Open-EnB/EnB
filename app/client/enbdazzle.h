@@ -4,7 +4,7 @@
 **	Original location: e:\build\beta\G\app\Client\enbdazzle.h (name assumed from enbdazzle.cpp's __FILE__)
 **
 **	The main view's dazzle visibility handler (mainview.cpp's +0x128, made by 0x50BA60 and handed to the dazzle
-**	layer): a dazzle is as visible as its orbital (OrbitalManager 0x4F5090) times the share of 16 sample points
+**	layer): a dazzle is as visible as its orbital (OrbitalManagerClass 0x4F5090) times the share of 16 sample points
 **	around it that no land or visible object of the main scene hides from the camera.
 **
 **	THE CLIENT'S LAYOUT (8 bytes), from the constructor 0x75DD00; vtable 0xB03D38 (one slot, 0x75DEE0).

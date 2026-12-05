@@ -97,8 +97,8 @@ UISymbolChatOptionStruct::~UISymbolChatOptionStruct()
 }
 
 // 0x64A480
-UISymbolChatClass::UISymbolChatClass(SpaceClientClass *client) :
-	InterfaceClass(client),
+SymbolChatInterface::SymbolChatInterface(SpaceClientClass *client) :  // NAME 5 thunk confirmed
+	InterfaceMemberClass(client),
 	Unknown84(0),
 	Window(NULL),
 	Gadget(NULL),
@@ -117,10 +117,10 @@ UISymbolChatClass::UISymbolChatClass(SpaceClientClass *client) :
 }
 
 // 0x64A7D0
-UISymbolChatClass::~UISymbolChatClass()
+SymbolChatInterface::~SymbolChatInterface()
 {
 	if (Active) {
-		InterfaceClass::Deactivate();
+		InterfaceMemberClass::Deactivate();
 		Unknown84 = 0;
 		Window->Remove_From_Scene();
 	}
@@ -145,7 +145,7 @@ UISymbolChatClass::~UISymbolChatClass()
 
 
 // 0x64A9B0
-void UISymbolChatClass::Unknown_64A9B0()
+void SymbolChatInterface::Unknown_64A9B0()
 {
 	INIClass ini("symbolchatdef.ini");
 	if (!ini.Is_Loaded()) {
@@ -185,7 +185,7 @@ void UISymbolChatClass::Unknown_64A9B0()
 }
 
 // 0x64AF80
-void UISymbolChatClass::Unknown_64AF80()
+void SymbolChatInterface::Unknown_64AF80()
 {
 	for (std::vector<UISymbolChatOptionStruct *>::iterator it = Options.begin(); it != Options.end(); it++) {
 		UISymbolChatOptionStruct *option = *it;
@@ -201,7 +201,7 @@ void UISymbolChatClass::Unknown_64AF80()
 }
 
 // 0x64B050
-void UISymbolChatClass::Activate()
+void SymbolChatInterface::Activate()
 {
 	if (!Is_Active()) {
 		InterfaceSortScopeClass scope(this);
@@ -213,23 +213,23 @@ void UISymbolChatClass::Activate()
 		y = 240.0f - y * 480.0f;
 		Window->Set_Center(Vector2(x, y));
 		Window->Add_To_Scene((SceneClass *)View->Unknown_50());
-		InterfaceClass::Activate();
+		InterfaceMemberClass::Activate();
 		SoundLibrary::Play_2D_Sound("fontclick.wav", 2);
 	}
 }
 
 // 0x64B180
-void UISymbolChatClass::Deactivate()
+void SymbolChatInterface::Deactivate()
 {
 	if (Active) {
-		InterfaceClass::Deactivate();
+		InterfaceMemberClass::Deactivate();
 		Unknown84 = 0;
 		Window->Remove_From_Scene();
 	}
 }
 
 // 0x64B1C0
-bool UISymbolChatClass::Process_Input(int key)
+bool SymbolChatInterface::Process_Input(int key)
 {
 	if (key) {
 		Unknown84 = key;
@@ -240,15 +240,15 @@ bool UISymbolChatClass::Process_Input(int key)
 }
 
 // 0x64B200
-void UISymbolChatClass::Unknown_7C(UIViewClass *view, bool arg)
+void SymbolChatInterface::Change_View(UIViewClass *view, bool arg)  // NAME 1 neutral
 {
 	if (View != view) {
-		InterfaceClass::Unknown_7C(view, arg);
+		InterfaceMemberClass::Change_View(view, arg);
 	}
 }
 
 // 0x64B230
-void UISymbolChatClass::Unknown_60()
+void SymbolChatInterface::Update_Render()
 {
 	if (Active) {
 		float x;
@@ -263,7 +263,7 @@ void UISymbolChatClass::Unknown_60()
 }
 
 // 0x64B2C0
-void UISymbolChatClass::Unknown_64B2C0()
+void SymbolChatInterface::Unknown_64B2C0()
 {
 	if (!Active) {
 		Unknown_64AF80();
@@ -272,7 +272,7 @@ void UISymbolChatClass::Unknown_64B2C0()
 }
 
 // 0x64B2F0
-int UISymbolChatClass::Get_Selected_Symbol(char *text, bool *leader)
+int SymbolChatInterface::Get_Selected_Symbol(char *text, bool *leader)
 {
 	int option = Unknown84;
 	if (option && Options[option - 1]) {

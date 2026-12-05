@@ -57,8 +57,8 @@ static const char *Unknown_B85C48[] = { "Credits_TSM03a", "Go_TSM03a", "Stack_TS
 static const char *Unknown_B85C60[] = { "Refining Resource", "Attempt Succeeded" };	// NAME 1: neutral (D10)
 
 // @0x5EB810
-UIRefineryClass::UIRefineryClass(StarbaseViewClass *view, const LayerClass &layer) :
-	Unknown5BB320Class(new UIMeshClass("TSM03A", true), (UIViewClass *)view, layer),
+RefineryInterface::RefineryInterface(StarbaseViewClass *view, LayerClass &layer) :  // NAME 5 thunk confirmed
+	MeshInterfaceClass(new UIMeshClass("TSM03A", true), (UIViewClass *)view, layer),
 	StarbaseView(view),
 	Unknown0B0(NULL),
 	Unknown0B4(0),
@@ -89,7 +89,7 @@ UIRefineryClass::UIRefineryClass(StarbaseViewClass *view, const LayerClass &laye
 
 
 // @0x5EBA50
-UIRefineryClass::~UIRefineryClass()
+RefineryInterface::~RefineryInterface()
 {
 	G_ASSERT(State == UI_CLOSED);
 	if (Unknown0B0) {
@@ -101,7 +101,7 @@ UIRefineryClass::~UIRefineryClass()
 }
 
 // @0x5EBC30
-void UIRefineryClass::Unknown_54()
+void RefineryInterface::One_Time()
 {
 	for (int id = 1; id < 4; id++) {
 		RefCountPtr<RenderObjClass> robj = Create_Get(InterfaceMesh->Peek_Object()->Get_Sub_Object_By_Name(Unknown_B85C38[id]));	// NAME 3 agree qwen+sonnet
@@ -127,11 +127,11 @@ void UIRefineryClass::Unknown_54()
 	Unknown64.Unknown_6870E0(Unknown0B0, 15, View, 1, 0);
 	Unknown_5BB4F0(Unknown0B0);
 	Unknown0B4 = Create_Get(new UIInvRobjStripClass(Client->As_Space_Client(), InterfaceMesh->Peek_Object(), 6, "TSM03A.E%02d", 12));
-	Unknown0B4->Unknown_54();
-	Unknown0B4->Unknown_7C(View, 0);
+	Unknown0B4->One_Time();
+	Unknown0B4->Change_View(View, 0);
 	ResultStrip = Create_Get(new UIInvRobjStripClass(Client->As_Space_Client(), InterfaceMesh->Peek_Object(), 1, "TSM03A.RESULT", 13));
-	ResultStrip->Unknown_54();
-	ResultStrip->Unknown_7C(View, 0);
+	ResultStrip->One_Time();
+	ResultStrip->Change_View(View, 0);
 	RefCountPtr<RenderObjClass> tutorial = Create_Get(InterfaceMesh->Peek_Object()->Get_Sub_Object_By_Name("tutorial"));
 	if (tutorial) {
 		tutorial->Set_Hidden(true);
@@ -140,17 +140,17 @@ void UIRefineryClass::Unknown_54()
 }
 
 // @0x5EC220
-void UIRefineryClass::Unknown_7C(UIViewClass *view, bool arg)
+void RefineryInterface::Change_View(UIViewClass *view, bool arg)  // NAME 1 neutral
 {
-	InterfaceClass::Unknown_7C(view, arg);
-	Unknown0B4->Unknown_7C(view, arg);
-	ResultStrip->Unknown_7C(view, arg);
+	InterfaceMemberClass::Change_View(view, arg);
+	Unknown0B4->Change_View(view, arg);
+	ResultStrip->Change_View(view, arg);
 }
 
 // (the player id through client.h's Get_Unknown1138(), the accessor 0x74EDB0 reads; BD1, was an inline helper of this file)
 
 // @0x5EC270
-void UIRefineryClass::Activate()
+void RefineryInterface::Activate()
 {
 
 	SpaceClientClass *sclient = Client->As_Space_Client();
@@ -171,7 +171,7 @@ void UIRefineryClass::Activate()
 		StarbaseView->Unknown_69DC40();
 		Unknown0B4->Activate();
 		ResultStrip->Activate();
-		Unknown5BB320Class::Activate();
+		MeshInterfaceClass::Activate();
 		Unknown_5EDCC0();
 		ClientObjectClass *target = Client->As_Space_Client()->Unknown_74BF80();
 		if (target) {
@@ -179,13 +179,13 @@ void UIRefineryClass::Activate()
 		}
 		Request_Refresh();
 		Update_Buttons();
-		Unknown_5ECE20();
+		Update_Slots();
 		sclient->Unknown_744560(0x1D);
 	}
 }
 
 // @0x5EC570
-void UIRefineryClass::Deactivate()
+void RefineryInterface::Deactivate()
 {
 	State = UI_CLOSED;
 	StarbaseView->Unknown_69DC60();
@@ -199,7 +199,7 @@ void UIRefineryClass::Deactivate()
 	}
 	TargetAuxData = 0;
 	TheFontManager->Remove(InterfaceMesh->Peek_Mesh_Object());
-	Unknown5BB320Class::Deactivate();
+	MeshInterfaceClass::Deactivate();
 	sclient->Unknown_744560(0x1E);
 }
 
@@ -235,7 +235,7 @@ void UIRefineryClass::Deactivate()
 
 
 // @0x5EC6D0
-void UIRefineryClass::Unknown_60()
+void RefineryInterface::Update_Render()
 {
 
 	Unknown_5EDFD0();
@@ -278,12 +278,12 @@ void UIRefineryClass::Unknown_60()
 refresh:
 	Update_Buttons();
 slider:
-	Unknown_5ED310();
-	Unknown5BB320Class::Unknown_60();
+	Update_List_Slider();
+	MeshInterfaceClass::Update_Render();
 }
 
-// @0x5EC990: an unhandled key goes to the base's inline Process_Input (InterfaceClass's 0x5156D0: false); the client spends that inline call, without it the inlined Select_Row's 0x5ED470 inlines the Cast the client calls (0x5B7260)
-bool UIRefineryClass::Process_Input(int key)
+// @0x5EC990: an unhandled key goes to the base's inline Process_Input (InterfaceMemberClass's 0x5156D0: false); the client spends that inline call, without it the inlined Select_Row's 0x5ED470 inlines the Cast the client calls (0x5B7260)
+bool RefineryInterface::Process_Input(int key)
 {
 
 	if (Unknown0AF4 != 0.0f) {
@@ -319,7 +319,7 @@ bool UIRefineryClass::Process_Input(int key)
 			Refine_Stack();
 			return(true);
 	}
-	return(Unknown5BB320Class::Process_Input(key));
+	return(MeshInterfaceClass::Process_Input(key));
 }
 
 
@@ -384,7 +384,7 @@ bool UIRefineryClass::Process_Input(int key)
 
 
 // @0x5ECBB0
-void UIRefineryClass::Set_Text(int index, bool show, const char *text)
+void RefineryInterface::Set_Text(int index, bool show, const char *text)
 {
 	const char *name = Unknown_B85C48[index]; RefCountPtr<FontSys> font = Create_Peek(TheFontManager->Get_Style(name, InterfaceMesh->Peek_Mesh_Object()));
 	FAIL_IF(!font) return;
@@ -393,18 +393,18 @@ void UIRefineryClass::Set_Text(int index, bool show, const char *text)
 }
 
 // @0x5ECCE0
-void UIRefineryClass::Select_Row(int row)
+void RefineryInterface::Select_Row(int row)
 {
 	if (EntryCount != 0 && row < EntryCount) {
 		SelectedRow = FirstRow + row;
 		Unknown_5ED470();
-		Unknown_5ECE20();
+		Update_Slots();
 		Update_Buttons();
 	}
 }
 
 // @0x5ECDD0
-void UIRefineryClass::Unknown_5ECDD0(int row)
+void RefineryInterface::Unknown_5ECDD0(int row)  // NAME 1 neutral
 {
 	if (SelectedRow == FirstRow + row) {
 		Unknown0F4[row]->Set_Has_Focus(true);
@@ -414,7 +414,7 @@ void UIRefineryClass::Unknown_5ECDD0(int row)
 }
 
 // @0x5ECE20
-void UIRefineryClass::Unknown_5ECE20()
+void RefineryInterface::Update_Slots()	// NAME 5 thunk confirmed; was Unknown_5ECE20
 {
 	if (TargetAuxData) {
 		for (int i = 0; i < 10; i++) {
@@ -433,7 +433,7 @@ void UIRefineryClass::Unknown_5ECE20()
 }
 
 // 0x5ECEF0: exact with the flags as && expressions and the busy test clearing both (the client threads the busy path to the disabled go; 0x5465C0 / 0x5B7130 out of line as the client)
-void UIRefineryClass::Update_Buttons()
+void RefineryInterface::Update_Buttons()
 {
 	RefCountPtr<FontSys> go;
 	go = Create_Peek(TheFontManager->Get_Style(Unknown_B85C48[1], InterfaceMesh->Peek_Mesh_Object()));
@@ -477,32 +477,32 @@ void UIRefineryClass::Update_Buttons()
 }
 
 // @0x5ED230
-void UIRefineryClass::Reset_Selection()
+void RefineryInterface::Reset_Selection()
 {
 	SelectedRow = -1;
-	Set_Slider_Top(0);	// through 0x5ED2A0: its 0x5ED310 one level deeper, out of line in Activate 0x5EC270 as the client's (D10: it replaced two dead finds there)
+	Setup_List_Slider(0);	// through 0x5ED2A0: its 0x5ED310 one level deeper, out of line in Activate 0x5EC270 as the client's (D10: it replaced two dead finds there)
 
 }
 
 // @0x5ED2A0
-void UIRefineryClass::Set_Slider_Top(int top)
+void RefineryInterface::Setup_List_Slider(int top)	// NAME 5 thunk confirmed; was Set_Slider_Top
 {
 	Unknown0B0->Set_Range((float)top, 10.0f, true);
-	Unknown_5ED310();
+	Update_List_Slider();
 }
 
 // @0x5ED310
-void UIRefineryClass::Unknown_5ED310()
+void RefineryInterface::Update_List_Slider()	// NAME 5 thunk confirmed; was Unknown_5ED310
 {
 	int top = (int)Unknown0B0->Get_Value();	// NAME 3 agree qwen+sonnet
 	if (FirstRow != top) {
 		FirstRow = top;
-		Unknown_5ECE20();
+		Update_Slots();
 	}
 }
 
 // @0x5ED350
-void UIRefineryClass::Scroll_To_Pick()
+void RefineryInterface::Scroll_To_Pick()
 {
 	GadgetSlider *slider = Unknown0B0;
 	int top = (int)slider->Get_Value();	// NAME 3 agree qwen+sonnet
@@ -510,22 +510,22 @@ void UIRefineryClass::Scroll_To_Pick()
 	int pick = SelectedRow;
 	if (pick < top) {
 		slider->Set_Value((float)pick, 0);
-		Unknown_5ED310();
+		Update_List_Slider();
 	} else if (pick > bottom) {
 		slider->Set_Value((float)(pick - bottom + top), 0);
-		Unknown_5ED310();
+		Update_List_Slider();
 	}
 }
 
 // @0x5ED440
-void UIRefineryClass::Request_Refresh()
+void RefineryInterface::Request_Refresh()
 {
 	Unknown0B04 = false;
 	Unknown0AF0 = 2;
 }
 
 // @0x5ED470
-void UIRefineryClass::Unknown_5ED470()
+void RefineryInterface::Unknown_5ED470()
 {
 	int pick = SelectedRow;
 	if (pick >= 0) {
@@ -538,7 +538,7 @@ void UIRefineryClass::Unknown_5ED470()
 }
 
 // @0x5ED530
-void UIRefineryClass::Send_Item_ID(int item_id)
+void RefineryInterface::Send_Item_ID(int item_id)
 {
 	if (item_id != -1) {
 		Client->Send_Packet(&RefinerySetItemIDPacketClass(Client->As_Space_Client()->Get_Unknown1138(), item_id));
@@ -548,7 +548,7 @@ void UIRefineryClass::Send_Item_ID(int item_id)
 }
 
 // @0x5ED5F0
-void UIRefineryClass::Unknown_5ED5F0()
+void RefineryInterface::Unknown_5ED5F0()
 {
 	int pick = SelectedRow;
 	if (pick >= 0) {
@@ -565,7 +565,7 @@ void UIRefineryClass::Unknown_5ED5F0()
 }
 
 // @0x5ED800
-void UIRefineryClass::Refine_Stack()
+void RefineryInterface::Refine_Stack()
 {
 	int pick = SelectedRow;
 	if (pick >= 0) {
@@ -582,7 +582,7 @@ void UIRefineryClass::Refine_Stack()
 }
 
 // @0x5EDA10
-void UIRefineryClass::Unknown_5EDA10(const UIManuListClass *list)
+void RefineryInterface::Unknown_5EDA10(const UIManuListClass *list)
 {
 	int i = 0;
 	int pick = -1;
@@ -609,13 +609,13 @@ void UIRefineryClass::Unknown_5EDA10(const UIManuListClass *list)
 		Unknown8EC[i] = true;
 	}
 	SelectedRow = pick;
-	Set_Slider_Top(EntryCount);
+	Setup_List_Slider(EntryCount);
 	Scroll_To_Pick();
 	Unknown0B04 = (list != NULL);
 }
 
 
-void UIRefineryClass::Unknown_5EDCC0()
+void RefineryInterface::Unknown_5EDCC0()
 {
 	MoneyType credits;	// NAME 2 builder
 	AuxDataClass *aux = (AuxDataClass *)Client->As_Space_Client()->AuxData; const DeltaMoney *money = Find_Valid<DeltaMoney>(aux, "Money");	// NAME 2 builder [aux, money]
@@ -635,7 +635,7 @@ static std::string Unknown_5EE7F0(int validity);
 static std::string Get_Target_Item_Name(AuxDataClass *auxdata, ClientClass *client);	// NAME 3 agree qwen+sonnet; was Unknown_5EE460
 
 
-void UIRefineryClass::Unknown_5EDFD0()
+void RefineryInterface::Unknown_5EDFD0()
 {
 	const DeltaTemplate<UnknownB01394Enum> *validity = Find_Changed<DeltaTemplate<UnknownB01394Enum> >(TargetAuxData, "Validity");	// NAME 2 builder
 	if (validity) {
@@ -666,7 +666,7 @@ void UIRefineryClass::Unknown_5EDFD0()
 	const UIManuListClass *list = Find_Changed<UIManuListClass>(TargetAuxData, "KnownFormula");	// NAME 2 builder
 	if (list) {
 		Unknown_5EDA10(list);
-		Unknown_5ECE20();
+		Update_Slots();
 		if (Unknown0AF0 == 0) {
 			Update_Buttons();
 		}

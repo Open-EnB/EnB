@@ -21,7 +21,7 @@ static const char *Unknown_B83EC8[4] = { "EXIT_BUTTON", "BACK", "SUBMIT", "Entry
 static const char *Unknown_B83EDC[4] = { "BACK_hsi02a", "SUBMIT_hsi02a", NULL, NULL };		// NAME 1: neutral (D10)
 
 // 0x5D46E0
-UIPetitionEntryClass::UIPetitionEntryClass(SpaceClientClass *client) :
+PetitionEntryInterface::PetitionEntryInterface(SpaceClientClass *client) :
 	ChatPanelUIBase(client),
 	Slider(NULL),
 	SubjectEditor(NULL),
@@ -31,7 +31,7 @@ UIPetitionEntryClass::UIPetitionEntryClass(SpaceClientClass *client) :
 }
 
 // 0x5D47A0
-UIPetitionEntryClass::~UIPetitionEntryClass()
+PetitionEntryInterface::~PetitionEntryInterface()
 {
 	GadgetClass::Destroy(SubjectEditor);
 	SubjectEditor = NULL;
@@ -41,9 +41,9 @@ UIPetitionEntryClass::~UIPetitionEntryClass()
 	Slider = NULL;
 }
 
-// NOT EXACT: register (the two UnknownTextGadgetClass setters give the client's one load per call; left: the Entry_Field00 Create_Get's vtable / result registers, the UnknownTextGadgetClass constructor's flags / model registers, the first Unknown_6870E0's view in eax (client edx); GV3)
+// NOT EXACT: register (the two FontSysEditGadget setters give the client's one load per call; left: the Entry_Field00 Create_Get's vtable / result registers, the FontSysEditGadget constructor's flags / model registers, the first Unknown_6870E0's view in eax (client edx); GV3)
 // 0x5D4890
-void UIPetitionEntryClass::Unknown_54()
+void PetitionEntryInterface::One_Time()
 {
 	if (Load_Interface_Mesh("hsi02a", "fa_hsi02a.ini")) {
 		for (int i = 1; i < 5; i++) {
@@ -59,7 +59,7 @@ void UIPetitionEntryClass::Unknown_54()
 		GadgetClass::Set_Tooltip(DetailsEditor, "UI_PETITION_ENTRY", "DETAILS");
 		DetailsEditor->Client = Client->As_Space_Client();
 		RefCountPtr<RenderObjClass> entry = Create_Get(InterfaceMesh->Get_Sub_Object_By_Name("Entry_Field00"));
-		SubjectEditor = new UnknownTextGadgetClass(this, 0xFA, "SUBJECT_EDIT_hsi02a", entry.Peek(), Unknown_B08CB0, 0);
+		SubjectEditor = new FontSysEditGadget(this, 0xFA, "SUBJECT_EDIT_hsi02a", entry.Peek(), Unknown_B08CB0, 0);
 		SubjectEditor->Set_Text("Enter Subject Here", 0);
 		SubjectEditor->Set_Has_Text(false);
 		SubjectEditor->Set_Unknown58(0.95f);
@@ -72,16 +72,16 @@ void UIPetitionEntryClass::Unknown_54()
 }
 
 // 0x5D4C20
-void UIPetitionEntryClass::Activate()
+void PetitionEntryInterface::Activate()
 {
 	Pending = 0;
 	ChatPanelUIBase::Activate();
 }
 
 // 0x5D4C40
-void UIPetitionEntryClass::Deactivate()
+void PetitionEntryInterface::Deactivate()
 {
-	InterfaceClass::Deactivate();
+	InterfaceMemberClass::Deactivate();
 }
 
 
@@ -151,7 +151,7 @@ void UIPetitionEntryClass::Deactivate()
 
 
 // 0x5D4C60
-void UIPetitionEntryClass::Unknown_60()
+void PetitionEntryInterface::Update_Render()
 {
 	FAIL_IF(!SubjectEditor) return;
 	DetailsEditor->Update();
@@ -192,25 +192,25 @@ void UIPetitionEntryClass::Unknown_60()
 }
 
 // 0x5D4DC0
-void UIPetitionEntryClass::Unknown_64()
+void PetitionEntryInterface::Unknown_64()
 {
 }
 
 // 0x5D4DE0
-bool UIPetitionEntryClass::Process_Input(int key)
+bool PetitionEntryInterface::Process_Input(int key)
 {
 	if (Confirm) return(true);
 	switch (key) {
 		case 4:
-			SubjectEditor->Unknown_74(true);
+			SubjectEditor->Activate(true);
 			return(true);
 		case 2:
 			if (Has_Text(false) && Show_Dialog("PETITION_ENTRY_CANCEL")) {
 				Pending = 1;
 				return(true);
 			}
-			Deactivate();
-			Closed = 1;
+			Close();
+
 			return(true);
 		case 1:
 			SoundLibrary::Play_2D_Sound("Roll_Select02b.wav", 2);
@@ -226,7 +226,7 @@ bool UIPetitionEntryClass::Process_Input(int key)
 			break;
 		case 6:
 			if (SubjectEditor->Active) {
-				SubjectEditor->Unknown_74(false);
+				SubjectEditor->Activate(false);
 			}
 			break;
 		case 7:
@@ -239,7 +239,7 @@ bool UIPetitionEntryClass::Process_Input(int key)
 }
 
 // 0x5D4F60
-void UIPetitionEntryClass::Unknown_94()
+void PetitionEntryInterface::Unknown_94()
 {
 	if (Has_Text(false)) {
 		if (Show_Dialog("PETITION_ENTRY_CANCEL")) {
@@ -252,7 +252,7 @@ void UIPetitionEntryClass::Unknown_94()
 }
 
 // 0x5D4FD0
-bool UIPetitionEntryClass::Has_Text(bool warn)
+bool PetitionEntryInterface::Has_Text(bool warn)
 {
 	if (!DetailsEditor->Unknown60 && SubjectEditor->TextChanged) {
 		std::string text = DetailsEditor->Get_Text();	// NAME 3 agree qwen+sonnet: neutral (D10)
@@ -270,23 +270,23 @@ bool UIPetitionEntryClass::Has_Text(bool warn)
 }
 
 // 0x5D5200
-void UIPetitionEntryClass::Get_Text(std::string &subject, std::string &details)
+void PetitionEntryInterface::Get_Message(std::string &subject, std::string &details)
 {
 	subject = SubjectEditor->Get_Text();
 	details = DetailsEditor->Get_Text();
 }
 
 // 0x5D53E0
-bool UIPetitionEntryClass::Show_Dialog(const char *type)
+bool PetitionEntryInterface::Show_Dialog(const char *type)
 {
 	if (Confirm) return(false);
 	LayerClass layer((SceneClass *)View->Unknown_50(), (CameraClass *)View->Unknown_54());
-	Confirm = Create_NEW(new ViewUnknown34Class(View, layer));
-	Confirm->Unknown_54();
+	Confirm = Create_NEW(new DialogBoxInterface(View, layer));
+	Confirm->One_Time();
 	View->Unknown_6B4940(Confirm.Peek());
 	Confirm->Unknown_588A70(type, false, NULL, 0, false, false);
 	DetailsEditor->Enable(false);
-	SubjectEditor->Unknown_74(false);
+	SubjectEditor->Activate(false);
 	return(true);
 }
 
@@ -327,17 +327,17 @@ bool UIPetitionEntryClass::Show_Dialog(const char *type)
 
 
 // 0x5D55E0
-bool UIPetitionEntryClass::Close_Dialog()
+bool PetitionEntryInterface::Close_Dialog()
 {
 	FAIL_IF(!Confirm) return(false);
-	Confirm->Unknown_7C(NULL, 0);
+	Confirm->Change_View(NULL, 0);
 	Confirm = NULL;
 	DetailsEditor->Enable(true);
 	return(true);
 }
 
 // 0x5D5670
-bool UIPetitionEntryClass::Has_Printable(const char *text, unsigned int count)
+bool PetitionEntryInterface::Has_Printable(const char *text, unsigned int count)
 {
 	if (!text && !*text) return(false);
 	unsigned int found = 0;	// NAME 3 agree qwen+sonnet: neutral (D10)
@@ -349,11 +349,11 @@ bool UIPetitionEntryClass::Has_Printable(const char *text, unsigned int count)
 
 /*
 **	Notes.
-**	Object 0x5D46E0-0x5D573F: 0x5D56C0 is Create_NEW<ViewUnknown34Class> (out of line, Show_Dialog's), 0x5D5720 /
+**	Object 0x5D46E0-0x5D573F: 0x5D56C0 is Create_NEW<DialogBoxInterface> (out of line, Show_Dialog's), 0x5D5720 /
 **	0x5D5730 the adjustor thunks of the second and third tables; ui_petition_player.cpp's 0x5D5740 follows. The
 **	ui_option_main.cpp pattern (ChatPanelUIBase), the window's parts as ui_log.cpp's (the slider, the editor over
 **	'message', a text gadget over 'Entry_Field00').
-**	The dialog's answers (ViewUnknown34Class::Unknown_5890B0): 0 none yet, 1 yes, 2 no (the assert 'choice ==
+**	The dialog's answers (DialogBoxInterface::Unknown_5890B0): 0 none yet, 1 yes, 2 no (the assert 'choice ==
 **	USER_SELECT_NO' takes the default case past 0 and 1, the client compares 2; inv_transaction.cpp's enum gives 1 for
 **	its drop dialog).
 **	The button table names 'EXIT_BUTTON' with the font style 'BACK_hsi02a' and 'Entry_Field00' as button 4 (the

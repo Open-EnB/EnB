@@ -27,7 +27,7 @@ struct Unknown_DirLockStruct
 
 // the base of DirLockRequestPacketClass, DirLockResponseSectorPacketClass, DirLockResponseGlobalPacketClass,
 // DirLockReleasePacketClass: vtable 0xB0A290, constructors 0x8816D0 / 0x8817C0 (inlined in the derived ones)
-class DirLockPacketClass : public UnknownPacketBaseClass  // NAME 2 d24: by convention from its derived classes' Print texts 'DirLock...'
+class DirLockPacketClass : public VirtualPacketClass  // NAME 2 d24: by convention from its derived classes' Print texts 'DirLock...'
 {
 public:
 	DirLockPacketClass(int a, const char *name, __int64 b, Unknown_DirLockStruct c, int d);	// 0x8816D0
@@ -36,7 +36,7 @@ public:
 	virtual PacketClass *Encode() = 0;	// +0x04 _purecall  // NAME 2 d24: override of the NAME 5 virtual Encode
 	virtual bool Process_Packet(void *client) = 0;	// +0x08 _purecall
 	virtual int Get_Data_Size();	// +0x0C 0x881910
-	virtual int Print(char *buffer, int len) = 0;	// +0x10 _purecall
+	virtual int Get_Debug_String(char *buffer, int len) = 0;	// +0x10 _purecall  // NAME 5 thunk confirmed [buffer 2, len 2]; was Print
 	virtual void Unknown_28(PacketClass *raw);	// +0x28 0x8818C0: Adds the base's members  // NAME 1: neutral (D10)
 
 	int Unknown0C;	// +0x0C
@@ -55,7 +55,7 @@ public:
 	virtual PacketClass *Encode();	// +0x04 0x881B30  // NAME 5: thunk order confirmed, binary.md 5.11
 	virtual bool Process_Packet(void *client);	// +0x08 0x8693C0 (clientstub.cpp l.416)
 	virtual int Get_Data_Size();	// +0x0C 0x881C10
-	virtual int Print(char *buffer, int len);	// +0x10 0x881C30
+	virtual int Get_Debug_String(char *buffer, int len);	// +0x10 0x881C30  // NAME 5 thunk confirmed [buffer 2, len 2]; was Print
 };
 
 // opcode 225 (0x00E1, ?): vtable 0xB0A2F8, constructor 0x881D60, 0x38 bytes
@@ -67,7 +67,7 @@ public:
 	virtual PacketClass *Encode();	// +0x04 0x881E80  // NAME 5: thunk order confirmed, binary.md 5.11
 	virtual bool Process_Packet(void *client);	// +0x08 0x869420 (clientstub.cpp l.422)
 	virtual int Get_Data_Size();	// +0x0C 0x881F70
-	virtual int Print(char *buffer, int len);	// +0x10 0x881F90
+	virtual int Get_Debug_String(char *buffer, int len);	// +0x10 0x881F90  // NAME 5 thunk confirmed [buffer 2, len 2]; was Print
 
 	int Unknown30;	// +0x30
 };
@@ -81,7 +81,7 @@ public:
 	virtual PacketClass *Encode();	// +0x04 0x8821F0  // NAME 5: thunk order confirmed, binary.md 5.11
 	virtual bool Process_Packet(void *client);	// +0x08 0x8693F0 (clientstub.cpp l.419)
 	virtual int Get_Data_Size();	// +0x0C 0x882300
-	virtual int Print(char *buffer, int len);	// +0x10 0x882320
+	virtual int Get_Debug_String(char *buffer, int len);	// +0x10 0x882320  // NAME 5 thunk confirmed [buffer 2, len 2]; was Print
 
 	int Unknown30;	// +0x30
 	int Unknown34;	// +0x34
@@ -96,7 +96,7 @@ public:
 	virtual PacketClass *Encode();	// +0x04 0x882550  // NAME 5: thunk order confirmed, binary.md 5.11
 	virtual bool Process_Packet(void *client);	// +0x08 0x869450 (clientstub.cpp l.425)
 	virtual int Get_Data_Size();	// +0x0C 0x882630
-	virtual int Print(char *buffer, int len);	// +0x10 0x882650
+	virtual int Get_Debug_String(char *buffer, int len);	// +0x10 0x882650  // NAME 5 thunk confirmed [buffer 2, len 2]; was Print
 };
 
 #endif

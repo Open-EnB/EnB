@@ -9,23 +9,23 @@ DamagePacketClass::DamagePacketClass(float damage, float modifer, int type, int 
 
 DamagePacketClass::DamagePacketClass(PacketClass *raw)
 {
-	raw->Get(&Damage, sizeof(Damage));
-	raw->Get(&Modifer, sizeof(Modifer));
-	raw->Get(&Type, sizeof(Type));
-	raw->Get(&Inflicted, sizeof(Inflicted));
-	raw->Get(&Source, sizeof(Source));
-	raw->Get(&Victim, sizeof(Victim));
+	raw->Get_Data(&Damage, sizeof(Damage));
+	raw->Get_Data(&Modifer, sizeof(Modifer));
+	raw->Get_Data(&Type, sizeof(Type));
+	raw->Get_Data(&Inflicted, sizeof(Inflicted));
+	raw->Get_Data(&Source, sizeof(Source));
+	raw->Get_Data(&Victim, sizeof(Victim));
 }
 
 PacketClass *DamagePacketClass::Encode()
 {
 	PacketClass *raw = new PacketClass(100, Get_Data_Size());
-	raw->Add(&Damage, sizeof(Damage));
-	raw->Add(&Modifer, sizeof(Modifer));
-	raw->Add(&Type, sizeof(Type));
-	raw->Add(&Inflicted, sizeof(Inflicted));
-	raw->Add(&Source, sizeof(Source));
-	raw->Add(&Victim, sizeof(Victim));
+	raw->Add_Data(&Damage, sizeof(Damage));
+	raw->Add_Data(&Modifer, sizeof(Modifer));
+	raw->Add_Data(&Type, sizeof(Type));
+	raw->Add_Data(&Inflicted, sizeof(Inflicted));
+	raw->Add_Data(&Source, sizeof(Source));
+	raw->Add_Data(&Victim, sizeof(Victim));
 	return(raw);
 }
 
@@ -34,7 +34,7 @@ int DamagePacketClass::Get_Data_Size()
 	return(sizeof(Damage) + sizeof(Modifer) + sizeof(Type) + sizeof(Inflicted) + sizeof(Source) + sizeof(Victim));
 }
 
-int DamagePacketClass::Print(char *buffer, int len)
+int DamagePacketClass::Get_Debug_String(char *buffer, int len)  // NAME 5 thunk confirmed [buffer 2, len 2]; was Print
 {
 	return(_snprintf(buffer, len, "Client Damage Packet {Damage=%f Modifer=%f Type=%d Inflicted=%d Source=%d Victim=%d}", Damage, Modifer, Type, Inflicted, Source, Victim));
 }

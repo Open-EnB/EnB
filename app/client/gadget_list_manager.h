@@ -23,13 +23,13 @@
 #include <hash_map.h>
 
 class GadgetClass;
-class InterfaceClass;
+class InterfaceMemberClass;
 
 typedef std::list<GadgetClass *> GadgetListType;  // NAME 1: neutral (D10)
 
 __STL_BEGIN_NAMESPACE
-__STL_TEMPLATE_NULL struct hash<InterfaceClass *> {  // the key's address (as co_data.h's)
-	size_t operator()(InterfaceClass *iface) const { return((size_t)iface); }	// NAME 3 agree qwen+sonnet [iface]
+__STL_TEMPLATE_NULL struct hash<InterfaceMemberClass *> {  // the key's address (as co_data.h's)  // NAME 2 builder
+	size_t operator()(InterfaceMemberClass *iface) const { return((size_t)iface); }  // NAME 3 agree qwen+sonnet [iface 2]
 };
 __STL_END_NAMESPACE
 
@@ -39,7 +39,7 @@ public:
 	GadgetListManagerClass();											// 0x6611B0
 	~GadgetListManagerClass();											// 0x661430 (G_ASSERT 'GroupLists.empty()')
 
-	bool Has_Gadgets(InterfaceClass *iface);							// 0x661610 (gadget.cpp's input: the interface's list to the front of the groups)  // NAME 3 agree qwen+sonnet [iface 3 agree]; was Unknown_661610: neutral
+	bool Has_Gadgets(InterfaceMemberClass *iface);							// 0x661610 (gadget.cpp's input: the interface's list to the front of the groups)  // NAME 3 agree qwen+sonnet [iface 3 agree]; was Unknown_661610: neutral
 	void Add_Gadget(GadgetClass *gadget);							// 0x661700 (FAIL_IF '!list', '(*it) == gadget': put in, by +0x0C)  // NAME 3 agree qwen+sonnet [gadget 3 agree]; was Unknown_661700: the FAIL_IF's
 	void Remove_Gadget(GadgetClass *gadget);							// 0x6617E0 (FAIL_IF '!list', G_ASSERT 'size != list->size()': taken out)  // NAME 3 agree qwen+sonnet [gadget 3 agree]; was Unknown_6617E0: neutral
 	GadgetClass *Find_Gadget_By_Name(const char *name);						// 0x661940 (FAIL_IF '!name': by the gadget's +0x24; cpacket.cpp)  // NAME 3 agree qwen+sonnet [name 2 builder]; was Unknown_661940: the FAIL_IF's
@@ -50,7 +50,7 @@ public:
 	std::list<GadgetListType *>::iterator Unknown_661D00();				// 0x661D00 (GroupLists.end())
 
 	std::list<GadgetListType *> GroupLists;								// +0x00 (G_ASSERT 'GroupLists.empty()')  // NAME 2 builder: the assert's
-	std::hash_map<InterfaceClass *, GadgetListType> Unknown0C;				// +0x0C (by the gadgets' interface, +0x08; 100 buckets)
+	std::hash_map<InterfaceMemberClass *, GadgetListType> Unknown0C;				// +0x0C (by the gadgets' interface, +0x08; 100 buckets)  // NAME 2 builder
 	GadgetListType Unknown24;											// +0x24 (the first sort group's)
 	GadgetListType Unknown30;											// +0x30 (the last sort group's)
 	std::vector<GadgetClass *> GadgetsUnderPointer;								// +0x3C (gadget.cpp's input: the gadgets under the pointer)	// NAME 3 agree qwen+sonnet; was Unknown3C

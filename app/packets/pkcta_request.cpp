@@ -9,9 +9,9 @@ CTARequestPacketClass::CTARequestPacketClass(int avatar_id, int target_id, int r
 
 CTARequestPacketClass::CTARequestPacketClass(PacketClass *raw) : AvatarID(-1), TargetID(-1), RequestType(-1)
 {
-	raw->Get(&AvatarID, sizeof(AvatarID));
-	raw->Get(&TargetID, sizeof(TargetID));
-	raw->Get(&RequestType, sizeof(RequestType));
+	raw->Get_Data(&AvatarID, sizeof(AvatarID));
+	raw->Get_Data(&TargetID, sizeof(TargetID));
+	raw->Get_Data(&RequestType, sizeof(RequestType));
 }
 
 CTARequestPacketClass::~CTARequestPacketClass()
@@ -21,9 +21,9 @@ CTARequestPacketClass::~CTARequestPacketClass()
 PacketClass *CTARequestPacketClass::Encode()
 {
 	PacketClass *raw = new PacketClass(188, Get_Data_Size());
-	raw->Add(&AvatarID, sizeof(AvatarID));
-	raw->Add(&TargetID, sizeof(TargetID));
-	raw->Add(&RequestType, sizeof(RequestType));
+	raw->Add_Data(&AvatarID, sizeof(AvatarID));
+	raw->Add_Data(&TargetID, sizeof(TargetID));
+	raw->Add_Data(&RequestType, sizeof(RequestType));
 	return(raw);
 }
 
@@ -32,7 +32,7 @@ int CTARequestPacketClass::Get_Data_Size()
 	return(sizeof(AvatarID) + sizeof(TargetID) + sizeof(RequestType));
 }
 
-int CTARequestPacketClass::Print(char *buffer, int len)
+int CTARequestPacketClass::Get_Debug_String(char *buffer, int len)  // NAME 5 thunk confirmed [buffer 2, len 2]; was Print
 {
 	return(_snprintf(buffer, len, "CTA_Request_Packet {AvatarID=%d TargetID=%d RequestType=%d}", AvatarID, TargetID, RequestType));
 }
@@ -44,17 +44,17 @@ CTAResponsePacketClass::CTAResponsePacketClass(int avatar_id, int request_type, 
 
 CTAResponsePacketClass::CTAResponsePacketClass(PacketClass *raw) : AvatarID(-1), RequestType(-1), Success(false)
 {
-	raw->Get(&AvatarID, sizeof(AvatarID));
-	raw->Get(&RequestType, sizeof(RequestType));
-	raw->Get(&Success, sizeof(Success));
+	raw->Get_Data(&AvatarID, sizeof(AvatarID));
+	raw->Get_Data(&RequestType, sizeof(RequestType));
+	raw->Get_Data(&Success, sizeof(Success));
 }
 
 PacketClass *CTAResponsePacketClass::Encode()
 {
 	PacketClass *raw = new PacketClass(189, Get_Data_Size());
-	raw->Add(&AvatarID, sizeof(AvatarID));
-	raw->Add(&RequestType, sizeof(RequestType));
-	raw->Add(&Success, sizeof(Success));
+	raw->Add_Data(&AvatarID, sizeof(AvatarID));
+	raw->Add_Data(&RequestType, sizeof(RequestType));
+	raw->Add_Data(&Success, sizeof(Success));
 	return(raw);
 }
 
@@ -63,7 +63,7 @@ int CTAResponsePacketClass::Get_Data_Size()
 	return(sizeof(AvatarID) + sizeof(RequestType) + sizeof(Success));
 }
 
-int CTAResponsePacketClass::Print(char *buffer, int len)
+int CTAResponsePacketClass::Get_Debug_String(char *buffer, int len)  // NAME 5 thunk confirmed [buffer 2, len 2]; was Print
 {
 	return(_snprintf(buffer, len, "CTA_Response_Packet {AvatarID=%d RequestType=%d Success=%s}", AvatarID, RequestType, Success ? "true" : "false"));
 }

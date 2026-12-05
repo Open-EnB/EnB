@@ -15,14 +15,14 @@ struct HtmlItemStruct  // NAME 2: what htmlview's parser lays out in a block (po
 	int Width;  // +0x0C  // NAME 3 agree qwen+sonnet: summed over a line for its alignment
 	int Height;  // +0x10  // NAME 3 agree qwen+sonnet: the line's tallest sets its height
 	int Unknown14;  // +0x14
-	HtmlAttributeClass Attributes;  // +0x18  // NAME 3 agree qwen+sonnet: read by Get_Font_Height in place of the block's styles
+	TagSet Attributes;  // +0x18  // NAME 3 agree qwen+sonnet: read by Get_Font_Height in place of the block's styles
 };
 
 // A box of laid-out HTML: its items, child blocks, two attribute stacks and a text cursor. 0x1C8 bytes.
 class HtmlBlockClass  // NAME 2: htmlview's layout box (parent, children, padding, cursor); constructor 0x76F0F0
 {
 public:
-	HtmlBlockClass(void *owner, int width, int height, HtmlAttributeClass *attributes, HtmlAttributeClass *styles);  // 0x76F0F0
+	HtmlBlockClass(void *owner, int width, int height, TagSet *attributes, TagSet *styles);  // 0x76F0F0  // NAME 2 builder [owner 2, width 2, height 2, attributes 2, styles 2]
 	~HtmlBlockClass(void);  // 0x76F2B0
 
 	int Advance_X(int width, bool unused);  // 0x76F3A0  // NAME 2: CursorX += width
@@ -66,8 +66,8 @@ public:
 	ArrayList<HtmlItemStruct *> Items;  // +0x00C  // NAME 3 agree qwen+sonnet: owned (the destructor deletes them)
 	ArrayList<HtmlBlockClass *> Children;  // +0x018  // NAME 3 agree qwen+sonnet: Add_Child; not deleted here
 	HtmlBlockClass *Parent;  // +0x024  // NAME 3 agree qwen+sonnet: set by the parent's Add_Child
-	HtmlAttributeClass Attributes;  // +0x028  // NAME 3 agree qwen+sonnet: the constructor's 4th argument copied in; holds the paddings
-	HtmlAttributeClass Styles;  // +0x060  // NAME 3 agree qwen+sonnet: the 5th argument copied in; 'Align', 'Font.*'
+	TagSet Attributes;  // +0x028  // NAME 3 agree qwen+sonnet: the constructor's 4th argument copied in; holds the paddings
+	TagSet Styles;  // +0x060  // NAME 3 agree qwen+sonnet: the 5th argument copied in; 'Align', 'Font.*'
 	bool Unknown98;  // +0x098
 	bool Unknown99;  // +0x099
 	char Unknown9C[256];  // +0x09C  // not set by the constructor

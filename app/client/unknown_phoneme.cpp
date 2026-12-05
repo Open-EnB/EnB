@@ -198,7 +198,7 @@ int Unknown_791310Class::Get_Phonemes(const char *text, int *phonemes, int max)
 }
 
 // 0x7917B0
-// NOT EXACT: functional for POC (D64), register (First and Count loaded into the other registers; 6 index forms tried)
+// NOT EXACT: shape, register (explain.py: 4 masked rows; behaviour the client's, FN 2026-12-04; First and Count loaded into the other registers; 6 index forms tried)
 int Unknown_791310Class::Unknown_7917B0(const char *text, const char *original, int *shapes)	// NAME 3 agree qwen+sonnet [original]: neutral; unused formal, pointer type inferred from client 0x791486 argument
 {
 	int letter = (char)tolower(*text) - 'a';

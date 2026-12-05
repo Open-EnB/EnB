@@ -20,15 +20,15 @@ TriggerEmotePacketClass::TriggerEmotePacketClass(int game_id, int emote) :
 
 TriggerEmotePacketClass::TriggerEmotePacketClass(PacketClass *raw)
 {
-	raw->Get(GameID);
-	raw->Get(&Emote, sizeof(Emote));
+	raw->Get_Data(&GameID);
+	raw->Get_Data(&Emote, sizeof(Emote));
 }
 
 PacketClass *TriggerEmotePacketClass::Encode()
 {
 	PacketClass *raw = new PacketClass(161, Get_Data_Size());
-	raw->Add(GameID);
-	raw->Add(&Emote, sizeof(Emote));
+	raw->Add_Data(GameID);
+	raw->Add_Data(&Emote, sizeof(Emote));
 	return(raw);
 }
 
@@ -37,7 +37,7 @@ int TriggerEmotePacketClass::Get_Data_Size()
 	return(sizeof(GameID) + sizeof(Emote));
 }
 
-int TriggerEmotePacketClass::Print(char *buffer, int)
+int TriggerEmotePacketClass::Get_Debug_String(char *buffer, int)  // NAME 5 thunk confirmed [buffer 2]; was Print
 {
 	char *emote = EmoteNames[Emote];
 	return(sprintf(buffer, "%s {GameID=%d Emote=%s}", "TriggerEmote", GameID, emote));
@@ -54,15 +54,15 @@ NotifyEmotePacketClass::NotifyEmotePacketClass(int game_id, int emote) :
 NotifyEmotePacketClass::NotifyEmotePacketClass(PacketClass *raw) :
 	Channel(-1)
 {
-	raw->Get(GameID);
-	raw->Get(&Emote, sizeof(Emote));
+	raw->Get_Data(&GameID);
+	raw->Get_Data(&Emote, sizeof(Emote));
 }
 
 PacketClass *NotifyEmotePacketClass::Encode()
 {
 	PacketClass *raw = new PacketClass(162, Get_Data_Size());
-	raw->Add(GameID);
-	raw->Add(&Emote, sizeof(Emote));
+	raw->Add_Data(GameID);
+	raw->Add_Data(&Emote, sizeof(Emote));
 	return(raw);
 }
 
@@ -71,7 +71,7 @@ int NotifyEmotePacketClass::Get_Data_Size()
 	return(sizeof(GameID) + sizeof(Emote));
 }
 
-int NotifyEmotePacketClass::Print(char *buffer, int)
+int NotifyEmotePacketClass::Get_Debug_String(char *buffer, int)  // NAME 5 thunk confirmed [buffer 2]; was Print
 {
 	char *emote = EmoteNames[Emote];
 	return(sprintf(buffer, "%s {GameID=%d Emote=%s}", "NotifyEmote", GameID, emote));

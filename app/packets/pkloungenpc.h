@@ -54,7 +54,7 @@ struct LoungeNPCNPCStruct  // NAME 2: what 0x6987A0 (sbase_info.cpp) makes of an
 };
 
 // opcode 82 (0x0052, LOUNGE_NPC): vtable 0xB0AFE4, constructor 0x8978D0, 0x40 bytes
-class LoungeNPCPacketClass : public UnknownPacketBaseClass  // NAME 3 agree qwen+sonnet: Net-7's opcode name LOUNGE_NPC (the Net-7 opcode table), the client's Print text 'LoungeNPC'
+class LoungeNPCPacketClass : public VirtualPacketClass  // NAME 3 agree qwen+sonnet: Net-7's opcode name LOUNGE_NPC (the Net-7 opcode table), the client's Print text 'LoungeNPC'
 {
 public:
 	LoungeNPCPacketClass(int style);	// 0x897800	// NAME 3 agree qwen+sonnet
@@ -63,7 +63,7 @@ public:
 	virtual PacketClass *Encode();	// +0x04 0x898080  // NAME 5: thunk order confirmed, binary.md 5.11
 	virtual bool Process_Packet(void *client);	// +0x08 0x7385B0 (cpacket.cpp)
 	virtual int Get_Data_Size();	// +0x0C 0x8983D0
-	virtual int Print(char *buffer, int len);	// +0x10 0x8984C0
+	virtual int Get_Debug_String(char *buffer, int len);	// +0x10 0x8984C0  // NAME 5 thunk confirmed [buffer 2, len 2]; was Print
 	virtual int Get_Priority() { return(-127); }	// +0x1C 0x897880
 
 	void Add_Room(const LoungeNPCRoomStruct &entry);	// 0x8984F0 (push_back)  // NAME 3 agree qwen+sonnet: what it does

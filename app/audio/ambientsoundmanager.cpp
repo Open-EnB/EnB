@@ -398,7 +398,7 @@ void AmbientSoundManagerClass::Play_Ambient_Sounds(int channel, int fade_out, in
 
 
 // @0x435610
-void AmbientSoundManagerClass::Update(int time, const Matrix3D &tm)
+void AmbientSoundManagerClass::Update(unsigned time, const Matrix3D &tm)
 {
 	FAIL_IF(CurrentChannel >= NumChannels) return;
 	if (CurrentChannel < 0) return;

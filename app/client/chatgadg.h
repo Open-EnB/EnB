@@ -30,7 +30,7 @@ class ChatGadgetClass : public TextGadgetClass  // NAME 3 agree qwen+sonnet: (2 
 {
 public:
 	ChatGadgetClass(ClientClass *client);					// 0x65BFD0 (the 'chatgadg' keys registered on the first one; chat.ini loaded)  // NAME 3 agree qwen+sonnet [client 3 agree]: what ui_chat_panel.cpp passes
-	virtual ~ChatGadgetClass();											// +0x00 0x65C970 (deleting 0x65C940)
+	protected: virtual ~ChatGadgetClass(); public:											// +0x00 0x65C970 (deleting 0x65C940)  // NAME 5 thunk confirmed: virtual protected dtor / ??_G family 21 of 896 slots, chance 1.0e-33
 	virtual bool Unknown_2C(KernelEventClass *event, float x, float y, unsigned int mask);	// +0x2C 0x65CA10 (active: tab the channel, enter 0x65CCD0, escape, up / down the history, the rest to the text; idle: 0x65DE90)	// NAME 3 agree qwen+sonnet [event]
 
 	void Unknown_65CCD0();												// 0x65CCD0 (FAIL_IF '!sclient': the text sent on the chat panel's channel, kept in the history)
@@ -43,7 +43,7 @@ public:
 	bool Reply_To_Target();												// 0x65E840 (FAIL_IF '!sclient', '!chatpanel': a reply to the target's owner, its '[...]' cut)	// NAME 3 agree qwen+sonnet; was Unknown_65E840
 	void Unknown_65EBF0(char *print, int s_size, int &cursorpos, bool &insert);	// 0x65EBF0 (G_ASSERT 's_size > 10', 'print': the text to draw, no prompt)  // NAME 5 [print, s_size]: the asserts'; NAME 1 [cursorpos, insert]: what 0x571470 does with them
 
-	ClientClass *Client;												// +0x44 (the constructor's: slot +0x18 gives the sclient)  // NAME 3 agree qwen+sonnet: neutral (D10), as InterfaceClass's +0x40
+	ClientClass *Client;												// +0x44 (the constructor's: slot +0x18 gives the sclient)  // NAME 3 agree qwen+sonnet: neutral (D10), as InterfaceMemberClass's +0x40
 	char *History[10];													// +0x48 (the lines sent, Get_String's copies; the destructor deletes them)  // NAME 3 agree qwen+sonnet: what it holds
 	int HistoryNext;													// +0x70 (where the next line goes)  // NAME 2: what it holds
 	int HistoryIndex;													// +0x74 (the line up / down shows)  // NAME 3 agree qwen+sonnet: what it holds

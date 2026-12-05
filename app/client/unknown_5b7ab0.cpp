@@ -7,8 +7,8 @@
 #include "unknown_5b7ab0.h"
 #include "..\shared\auth_product.h"
 // 0x5B7AB0
-MenuInterfaceClass::MenuInterfaceClass(UIViewClass *view, const LayerClass &layer) :
-	Unknown5BB320Class(NULL, view, layer)
+MenuInterfaceClass::MenuInterfaceClass(UIViewClass *view, LayerClass &layer) :	// NAME 5 thunk probable [view 2 builder, layer 2 builder]: non-const LayerClass &
+	MeshInterfaceClass(NULL, view, layer)
 {
 	InterfaceMesh = new UIMeshClass("mu01", 2);
 }
@@ -23,7 +23,7 @@ MenuInterfaceClass::~MenuInterfaceClass()
 }
 
 // 0x5B7C40
-void MenuInterfaceClass::Unknown_54()
+void MenuInterfaceClass::One_Time()
 {
 	ButtonGadgetClass *button = new ButtonGadgetClass(InterfaceMesh, "MU01A.OPTION1", Layer, 5, 3);
 	Unknown64.Unknown_6870E0(button, 1, View, 1, 0);
@@ -47,7 +47,7 @@ void MenuInterfaceClass::Unknown_54()
 void MenuInterfaceClass::Activate()
 {
 	InterfaceSortScopeClass sort(this);
-	Unknown5BB320Class::Activate();
+	MeshInterfaceClass::Activate();
 	InterfaceMesh->Unknown_5B8DF0(0, "mu01a.mu01-idl", true, 0, 0, 0, -1);
 	InterfaceMesh->Queue_Animation(0, 1, "mu01a.mu01-on", false, 1, 0, 0, -1);
 }
@@ -55,7 +55,7 @@ void MenuInterfaceClass::Activate()
 // 0x5B7FA0
 void MenuInterfaceClass::Deactivate()
 {
-	Unknown5BB320Class::Deactivate();
+	MeshInterfaceClass::Deactivate();
 }
 
 // 0x5B7FC0
@@ -85,9 +85,9 @@ bool MenuInterfaceClass::Process_Input(int key)
 }
 
 // 0x5B80B0
-void MenuInterfaceClass::Unknown_60()
+void MenuInterfaceClass::Update_Render()
 {
-	Unknown5BB320Class::Unknown_60();
+	MeshInterfaceClass::Update_Render();
 }
 
 

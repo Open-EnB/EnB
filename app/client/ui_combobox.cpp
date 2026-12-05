@@ -22,10 +22,10 @@
 
 template<class T> inline T Unknown_Clamp(T val, T lo, T hi) { if (val < lo) return(lo); if (val > hi) return(hi); return(val); }	// 0x57BA10 (out of line for unsigned: 0x579DC0)  // NAME 1: neutral (D10): WWMath::Clamp_Int's form, unsigned (0x57A330's top row)
 #include "..\shared\ro_funcs.h"
-UIComboBoxClass *TheOpenComboBox;	// NAME 3 agree qwen+sonnet; was Unknown_BE5BC4: neutral (D10): the open combo box (.bss 0xBE5BC4, before ui_cpit.cpp's 0xBE5BD0) (0x57A330 sets it while the list is down)
+ComboboxInterface *TheOpenComboBox;	// NAME 3 agree qwen+sonnet; was Unknown_BE5BC4: neutral (D10): the open combo box (.bss 0xBE5BC4, before ui_cpit.cpp's 0xBE5BD0) (0x57A330 sets it while the list is down)
 
 // (the header's inline: the text field shows the selected item unless it shows a label)
-inline void UIComboBoxClass::Update_Text_Field() { if (!Has_Label()) TextField->Set_Text(Get_Item_Text(Selected)); }
+inline void ComboboxInterface::Update_Text_Field() { if (!Has_Label()) TextField->Set_Text(Get_Item_Text(Selected)); }
 
 #include "..\input\input.h"
 
@@ -121,8 +121,8 @@ void UIComboBoxTextClass::Set_Hover_Only(bool on)
 
 // (the dead Label.c_str() after the style's assign spends the inline budget: the label's assign called, the style's stopping at _Grow, as the client's; D272)
 // 0x5786C0
-UIComboBoxClass::UIComboBoxClass(InterfaceClass *owner, LayerClass *layer, RenderObjClass *model, const char *name, int select_key, int toggle_key, int width, int max_rows, const char *style) :
-	InterfaceClass(owner->Get_View(), layer->Peek_Scene()),
+ComboboxInterface::ComboboxInterface(InterfaceMemberClass *owner, LayerClass *layer, RenderObjClass *model, const char *name, int select_key, int toggle_key, int width, int max_rows, const char *style) :  // NAME 2 builder
+	InterfaceMemberClass(owner->Get_View(), layer->Peek_Scene()),
 	AttachBone(0),
 	Model(model),
 	Style(""),
@@ -147,13 +147,13 @@ UIComboBoxClass::UIComboBoxClass(InterfaceClass *owner, LayerClass *layer, Rende
 	}
 	AttachBone = Model->Get_Bone_Index(name);
 	Init(NULL);
-	InterfaceClass::Activate();
+	InterfaceMemberClass::Activate();
 }
 
 // Init gets the client, not the owner (0x578C6A pushes [esp+0x28], the second parameter; A4's args audit, 2026-11-26)
 // 0x5789E0
-UIComboBoxClass::UIComboBoxClass(InterfaceClass *owner, SpaceClientClass *client, RenderObjClass *model, const char *name, int select_key, int toggle_key, int width, int max_rows, const char *style) :
-	InterfaceClass(client),
+ComboboxInterface::ComboboxInterface(InterfaceMemberClass *owner, SpaceClientClass *client, RenderObjClass *model, const char *name, int select_key, int toggle_key, int width, int max_rows, const char *style) :  // NAME 2 builder
+	InterfaceMemberClass(client),
 	AttachBone(0),
 	Model(model),
 	Style(""),
@@ -180,9 +180,9 @@ UIComboBoxClass::UIComboBoxClass(InterfaceClass *owner, SpaceClientClass *client
 }
 
 // 0x578D50
-UIComboBoxClass::~UIComboBoxClass()
+ComboboxInterface::~ComboboxInterface()  // NAME 5 thunk confirmed
 {
-	InterfaceClass::Deactivate();
+	InterfaceMemberClass::Deactivate();
 	Clear_Items();
 	Model->Remove_Sub_Objects_From_Bone(AttachBone);
 	if (Slider) {
@@ -204,7 +204,7 @@ UIComboBoxClass::~UIComboBoxClass()
 
 // the ArrowButton registration reads the view through Get_View(): its inline expansion spends the budget so Style == "Combo01" calls compare(II PBD I) out of line as the client (&Style in ebx, the scale in ebp)
 // 0x5790C0: client NULL (the first constructor): the gadgets on Layer; else on an empty layer
-void UIComboBoxClass::Init(SpaceClientClass *client)
+void ComboboxInterface::Init(SpaceClientClass *client)
 {
 	Anim = new HAnimComboClass(2);
 	Unknown_BE67BC->Load("fc_combobox.ini");
@@ -288,20 +288,20 @@ void UIComboBoxClass::Init(SpaceClientClass *client)
 }
 
 // 0x579D80
-void UIComboBoxClass::Activate()
+void ComboboxInterface::Activate()
 {
-	InterfaceClass::Activate();
+	InterfaceMemberClass::Activate();
 }
 
 // 0x579DA0
-void UIComboBoxClass::Deactivate()
+void ComboboxInterface::Deactivate()
 {
-	InterfaceClass::Deactivate();
+	InterfaceMemberClass::Deactivate();
 }
 
 
 // 0x579DC0
-void UIComboBoxClass::Unknown_60() {
+void ComboboxInterface::Update_Render() {
 	Update_Drop_Down();
 	if (ArrowHidden && State == 3) {
 		if (!Is_Pointer_Over()) {
@@ -314,14 +314,14 @@ void UIComboBoxClass::Unknown_60() {
 }
 
 // 0x57A030
-void UIComboBoxClass::Unknown_7C(UIViewClass *view, bool arg)
+void ComboboxInterface::Change_View(UIViewClass *view, bool arg)
 {
-	InterfaceClass::Unknown_7C(view, arg);
+	InterfaceMemberClass::Change_View(view, arg);
 }
 
 // NOT EXACT: register (9 rows: the client computes Select's index in edx and copies it to edi for Get_Item_Text; ours uses edi throughout); one dead Items.size() (D272) after the second Toggle_Drop_Down calls Scroll_To_Selected 0x57B2F0 and size() as the client
 // 0x57A060
-bool UIComboBoxClass::Process_Input(int key)
+bool ComboboxInterface::Process_Input(int key)
 {
 	switch (key) {
 		case 1:
@@ -342,12 +342,12 @@ bool UIComboBoxClass::Process_Input(int key)
 }
 
 // 0x57A310
-void UIComboBoxClass::Unknown_57A310()
+void ComboboxInterface::Unknown_57A310()  // NAME 1 neutral
 {
 }
 
 // 0x57AAB0
-void UIComboBoxClass::Update_Rows()
+void ComboboxInterface::Update_Rows()
 {
 	for (int i = 0; i < NumRows; i++) {
 		if (i <= RowsShown && RowsShown != 0.0f && i + TopItem < Items.size()) {
@@ -372,7 +372,7 @@ void UIComboBoxClass::Update_Rows()
 }
 
 // 0x57AC70
-void UIComboBoxClass::Select(int index)
+void ComboboxInterface::Select(int index)
 {
 	if (index >= (int)Items.size()) {
 		index = Items.size() - 1;
@@ -383,7 +383,7 @@ void UIComboBoxClass::Select(int index)
 }
 
 // 0x57AD50
-void UIComboBoxClass::Select_By_Text(const char *text)
+void ComboboxInterface::Select_By_Text(const char *text)
 {
 	for (unsigned i = 0; i < Items.size(); i++) {
 		if (strncmp(text, Items[i].c_str(), strlen(text)) == 0) {
@@ -397,7 +397,7 @@ void UIComboBoxClass::Select_By_Text(const char *text)
 }
 
 // 0x57A330
-void UIComboBoxClass::Update_Drop_Down()
+void ComboboxInterface::Update_Drop_Down()
 {
 	if (State == 3 || State == 0) {
 		return;
@@ -485,7 +485,7 @@ void UIComboBoxClass::Update_Drop_Down()
 }
 
 // 0x57AE70
-void UIComboBoxClass::Toggle_Drop_Down()
+void ComboboxInterface::Toggle_Drop_Down()
 {
 	if (TheOpenComboBox && TheOpenComboBox != this) {
 		TheOpenComboBox->Close_Drop_Down();
@@ -509,7 +509,7 @@ void UIComboBoxClass::Toggle_Drop_Down()
 }
 
 // 0x57B000
-void UIComboBoxClass::Add_Item(const char *text)
+void ComboboxInterface::Add_Item(const char *text)
 {
 	NumRows++;
 	NumRows = min(MaxRows, NumRows);
@@ -522,7 +522,7 @@ void UIComboBoxClass::Add_Item(const char *text)
 }
 
 // 0x57B1D0
-void UIComboBoxClass::Add_Items(const char **items)
+void ComboboxInterface::Add_Items(const char **items)
 {
 	while (*items) {
 		Add_Item(*items++);
@@ -530,7 +530,7 @@ void UIComboBoxClass::Add_Items(const char **items)
 }
 
 // 0x57B210
-void UIComboBoxClass::Clear_Items()
+void ComboboxInterface::Clear_Items()
 {
 	Items.clear();
 	TopItem = 0;
@@ -540,7 +540,7 @@ void UIComboBoxClass::Clear_Items()
 }
 
 // 0x57B2F0
-void UIComboBoxClass::Scroll_To_Selected()
+void ComboboxInterface::Scroll_To_Selected()
 {
 	if ((int)Items.size() > NumRows && Slider->Is_Enabled()) {
 		TopItem = min((unsigned)Selected, Items.size() - NumRows);
@@ -551,7 +551,7 @@ void UIComboBoxClass::Scroll_To_Selected()
 }
 
 // 0x57B3C0
-void UIComboBoxClass::Enable(bool on)
+void ComboboxInterface::Enable(bool on)
 {
 	if (ArrowButton) {
 		ArrowButton->Enable(on);
@@ -563,7 +563,7 @@ void UIComboBoxClass::Enable(bool on)
 }
 
 // 0x57B440
-void UIComboBoxClass::Close_Drop_Down()
+void ComboboxInterface::Close_Drop_Down()
 {
 	if (State == 1 || State == 3 || State == 2) {
 		State = 2;
@@ -573,7 +573,7 @@ void UIComboBoxClass::Close_Drop_Down()
 }
 
 // 0x57B480
-void UIComboBoxClass::Set_Label(const char *text)
+void ComboboxInterface::Set_Label(const char *text)
 {
 	Label = text;
 	TextField->Set_Text(Label.c_str());
@@ -581,13 +581,13 @@ void UIComboBoxClass::Set_Label(const char *text)
 }
 
 // 0x57B550
-bool UIComboBoxClass::Has_Label()
+bool ComboboxInterface::Has_Label()
 {
 	return(Label.size() ? true : false);
 }
 
 // 0x57B570
-void UIComboBoxClass::Hide_Arrow(bool on)
+void ComboboxInterface::Hide_Arrow(bool on)
 {
 	ArrowHidden = on;
 	ArrowButton->Enable(!on);
@@ -595,7 +595,7 @@ void UIComboBoxClass::Hide_Arrow(bool on)
 }
 
 // 0x57B5C0
-void UIComboBoxClass::Set_Hover_Only(int first, int last)
+void ComboboxInterface::Set_Hover_Only(int first, int last)
 {
 	first = (first > 0) ? first : 0;
 	int end = (last < NumRows) ? last : NumRows;
@@ -605,7 +605,7 @@ void UIComboBoxClass::Set_Hover_Only(int first, int last)
 }
 
 // 0x57B610
-bool UIComboBoxClass::Is_Pointer_Over()
+bool ComboboxInterface::Is_Pointer_Over()
 {
 	float x, y;
 	Unknown_42ECF0(&x, &y);

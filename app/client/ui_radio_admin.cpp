@@ -23,7 +23,7 @@
 static const char *Unknown_B85344[7] = { "EXIT", "BUTTON01", "BUTTON02", "BUTTON03", "BUTTON04", "BUTTON05", "BUTTON06" };	// NAME 1: neutral (D10)
 
 // 0x5E4160
-UIRadioAdminClass::UIRadioAdminClass(SpaceClientClass *client) :
+RadioAdminInterface::RadioAdminInterface(SpaceClientClass *client) :  // NAME 5 thunk confirmed
 	ChatPanelUIBase(client),
 	Slider(NULL),
 	Top(0),
@@ -39,7 +39,7 @@ UIRadioAdminClass::UIRadioAdminClass(SpaceClientClass *client) :
 // 0x5E4300
 // the deactivation through Unknown_5C, as ui_playeropt.cpp's: the client's vector and list erase calls sit one
 // layer down (Unknown_5C -> the clear helper -> clear), out of line
-UIRadioAdminClass::~UIRadioAdminClass()
+RadioAdminInterface::~RadioAdminInterface()
 {
 	Deactivate();
 	if (Slider) {
@@ -48,7 +48,7 @@ UIRadioAdminClass::~UIRadioAdminClass()
 }
 
 // 0x5E4500
-void UIRadioAdminClass::Unknown_54()
+void RadioAdminInterface::One_Time()
 {
 	if (Load_Interface_Mesh("cht05", "cht05.ini")) {
 		int i;
@@ -71,17 +71,17 @@ void UIRadioAdminClass::Unknown_54()
 }
 
 // 0x5E4720
-void UIRadioAdminClass::Activate()
+void RadioAdminInterface::Activate()
 {
 	if (!Active) {
 		InterfaceSortScopeClass sort(this);	// NAME 3 agree qwen+sonnet: neutral (D10)
 		ChatPanelUIBase::Activate();
-		Clear_Names();
+		Clear_Players();
 		Unknown_5E4E70();
 		Top = -1;
-		Unknown_5E4C60(0);
+		Setup_List_Slider(0);
 		Unknown_5E5B10();
-		Unknown_5E5A40(true);
+		Enable_Buttons(true);
 		if (Buttons[0]) {
 			((RenderObjGadgetClass *)Buttons[0])->Unknown_66C360();
 		}
@@ -89,32 +89,32 @@ void UIRadioAdminClass::Activate()
 }
 
 // 0x5E49A0
-void UIRadioAdminClass::Deactivate()
+void RadioAdminInterface::Deactivate()
 {
 	if (Active) {
-		Unknown_5E5A40(false);
-		Clear_Names();
+		Enable_Buttons(false);
+		Clear_Players();
 		Unknown_5E4E70();
-		InterfaceClass::Deactivate();
+		InterfaceMemberClass::Deactivate();
 	}
 }
 
 // 0x5E4AC0
-void UIRadioAdminClass::Unknown_60()
+void RadioAdminInterface::Update_Render()
 {
-	Update_Top();
-	Unknown_5E5200();
+	Update_List_Slider();
+	Update_Highlights();
 }
 
 // 0x5E4B80
-bool UIRadioAdminClass::Process_Input(int key)
+bool RadioAdminInterface::Process_Input(int key)
 {
 	switch (key) {
 		case 1:
 		case 7:
 			SoundLibrary::Play_2D_Sound("Roll_Select02b.wav", 2);
-			Deactivate();
-			Closed = 1;
+			Close();
+
 			return(true);
 		case 2:
 		case 3:
@@ -139,24 +139,24 @@ bool UIRadioAdminClass::Process_Input(int key)
 }
 
 // 0x5E4C60
-void UIRadioAdminClass::Unknown_5E4C60(int count)
+void RadioAdminInterface::Setup_List_Slider(int count)	// NAME 5 thunk confirmed; was Unknown_5E4C60
 {
 	Slider->Set_Range((float)count, 7.0f, true);
-	Update_Top();
+	Update_List_Slider();
 }
 
 // 0x5E4CD0
-void UIRadioAdminClass::Update_Top()
+void RadioAdminInterface::Update_List_Slider()	// NAME 5 thunk confirmed; was Update_Top
 {
 	int top = (int)Slider->Value;	// NAME 3 agree qwen+sonnet: neutral (D10)
 	if (Top != top) {
 		Top = top;
-		Refresh_Rows();
+		Update_Slots();
 	}
 }
 
 // 0x5E4D10
-void UIRadioAdminClass::Refresh_Rows()
+void RadioAdminInterface::Update_Slots()
 {
 	for (int i = 0; i < 7; i++) {
 		unsigned int index = Top + i;	// NAME 3 agree qwen+sonnet: neutral (D10)
@@ -171,13 +171,13 @@ void UIRadioAdminClass::Refresh_Rows()
 }
 
 // 0x5E4DB0
-void UIRadioAdminClass::Clear_Names()
+void RadioAdminInterface::Clear_Players()	// NAME 5 thunk confirmed; was Clear_Names
 {
 	Names.clear();
 }
 
 // 0x5E4E70
-void UIRadioAdminClass::Unknown_5E4E70()
+void RadioAdminInterface::Unknown_5E4E70()
 {
 	Unknown0BC.clear();
 }
@@ -185,9 +185,9 @@ void UIRadioAdminClass::Unknown_5E4E70()
 // 0x5E4F10
 // the client's loop form: ++ on the list iterator, the wcscoll result in a named int (with it++ and the
 // test inline, the inner copy's destructor is merged into one _Tidy call and the copies' slots swap)
-void UIRadioAdminClass::Rebuild_Sorted_Names()
+void RadioAdminInterface::Rebuild_Sorted_Names()
 {
-	Clear_Names();
+	Clear_Players();
 	for (std::list<std::string>::iterator it = Unknown0BC.begin(); it != Unknown0BC.end(); ++it) {
 		std::string name = *it;	// NAME 3 agree qwen+sonnet: neutral (D10)
 		std::vector<std::string>::iterator pos;
@@ -201,7 +201,7 @@ void UIRadioAdminClass::Rebuild_Sorted_Names()
 		Names.insert(pos, name);
 	}
 	Top = -1;
-	Unknown_5E4C60(Names.size());
+	Setup_List_Slider(Names.size());
 	Selection = -1;
 	Buttons[1]->Enable(false);
 	Buttons[2]->Enable(false);
@@ -211,7 +211,7 @@ void UIRadioAdminClass::Rebuild_Sorted_Names()
 }
 
 // 0x5E5200
-void UIRadioAdminClass::Unknown_5E5200()
+void RadioAdminInterface::Update_Highlights()	// NAME 5 thunk confirmed; was Unknown_5E5200
 {
 	float x;
 	float y;
@@ -226,7 +226,7 @@ void UIRadioAdminClass::Unknown_5E5200()
 }
 
 // 0x5E5290
-void UIRadioAdminClass::Unknown_5E5290(int index)
+void RadioAdminInterface::Unknown_5E5290(int index)  // NAME 1 neutral
 {
 	Selection = index + Top;
 	if (Selection >= 0 && Selection < (int)Names.size()) {
@@ -244,7 +244,7 @@ void UIRadioAdminClass::Unknown_5E5290(int index)
 
 // 0x5E5360
 // case 6's dead size() read spends the inline budget as the client's does: its channel assign stays a call, the selected name's is expanded
-void UIRadioAdminClass::Unknown_5E5360(int key)
+void RadioAdminInterface::Unknown_5E5360(int key)  // NAME 1 neutral
 {
 	if (Selection < 0 || Selection >= (int)Names.size()) {
 		return;
@@ -301,7 +301,7 @@ void UIRadioAdminClass::Unknown_5E5360(int key)
 }
 
 // 0x5E5A40
-void UIRadioAdminClass::Unknown_5E5A40(bool on)
+void RadioAdminInterface::Enable_Buttons(bool on)	// NAME 5 thunk confirmed; was Unknown_5E5A40
 {
 	int i;
 	for (i = 0; i < 7; i++) {
@@ -324,7 +324,7 @@ void UIRadioAdminClass::Unknown_5E5A40(bool on)
 }
 
 // 0x5E5B10
-void UIRadioAdminClass::Unknown_5E5B10()
+void RadioAdminInterface::Unknown_5E5B10()
 {
 	SpaceClientClass *sclient = Client->As_Space_Client();	// NAME 3 agree qwen+sonnet: neutral (D10)
 	ChatPanelInterface *chat = sclient->ChatPanel.Peek();	// NAME 3 agree qwen+sonnet: neutral (D10)
@@ -335,27 +335,27 @@ void UIRadioAdminClass::Unknown_5E5B10()
 }
 
 // 0x5E5D70
-void UIRadioAdminClass::Set_Member_List(std::vector<std::string> names)
+void RadioAdminInterface::Set_Member_List(std::vector<std::string> names)
 {
 	Unknown_5E4E70();
 	for (std::vector<std::string>::iterator it = names.begin(); it != names.end(); it++) {
 		Unknown0BC.push_back(*it);
 	}
 	Rebuild_Sorted_Names();
-	Unknown_5E5A40(true);
-	Refresh_Rows();
+	Enable_Buttons(true);
+	Update_Slots();
 }
 
 // 0x5E5EF0
-void UIRadioAdminClass::Add_Member(std::string name)
+void RadioAdminInterface::Add_Member(std::string name)
 {
 	Unknown0BC.push_back(name);
 	Rebuild_Sorted_Names();
-	Refresh_Rows();
+	Update_Slots();
 }
 
 // 0x5E6030
-void UIRadioAdminClass::Remove_Member(std::string name)
+void RadioAdminInterface::Remove_Player(std::string name)
 {
 	for (std::list<std::string>::iterator it = Unknown0BC.begin(); it != Unknown0BC.end(); it++) {
 		std::string other = *it;	// NAME 3 agree qwen+sonnet: neutral (D10)
@@ -365,14 +365,14 @@ void UIRadioAdminClass::Remove_Member(std::string name)
 		}
 	}
 	Rebuild_Sorted_Names();
-	Refresh_Rows();
+	Update_Slots();
 }
 
 /*
 **	Notes.
 **	Object 0x5E4160-0x5E628F: the constructor 0x5E4160 opens it, after ui_ptrade.cpp's adjustor thunks 0x5E4140 /
 **	0x5E4150; this window's adjustor thunks 0x5E6270 / 0x5E6280 close it and ui_radio_entry.cpp's constructor
-**	0x5E6290 follows. ui_chat_panel.cpp's 0x566AF0 makes it as UIRadioAdminClass (request 10, also kept at +0xE8);
+**	0x5E6290 follows. ui_chat_panel.cpp's 0x566AF0 makes it as RadioAdminInterface (request 10, also kept at +0xE8);
 **	cpacket.cpp calls 0x5E5D70, 0x5E5EF0 and 0x5E6030 through this header. Requests: 27 (0x1B) asks for the
 **	channel's members; buttons 2-6 send 16, 17, 14, 20 and 18 with the channel (Unknown24) and the selected member
 **	(Unknown14).

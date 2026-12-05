@@ -201,7 +201,7 @@ NLPClass::~NLPClass()
 }
 
 // 0x78EC00
-bool NLPClass::Initialize(int personality, int nlp)
+bool NLPClass::Init(int personality, int nlp)  // NAME 5 thunk probable [personality 1 neutral, nlp 1 neutral]
 {
 	Shutdown();
 	Personality = ThePersonalityManager->Get_Personality(personality);
@@ -457,8 +457,8 @@ int NLPClass::Unknown_78EEF0(const char *text, int len)
 
 // 0x78F050: the text into the stream's blocks: punctuation ends a phrase (1, its talk animation),
 // '/name' is a body animation (2) or a mood (0, *mood set), a lexicon phrase gets its context's gesture
-// NOT EXACT: functional for POC (D64), shape (masked residue 60: the client lays the mood loop before the gesture arm; attempts.py show 0x78F050)
-void NLPClass::Unknown_78F050(const char *text, int len, NLPLexiconClass *lexicon, int *mood, ChatStreamClass *stream)
+// NOT EXACT: shape (explain.py, masked residue 60; behaviour the client's, FN 2026-12-04: the client lays the mood loop before the gesture arm; attempts.py show 0x78F050)
+void NLPClass::Unknown_78F050(const char *text, int len, NLPLexiconClass *lexicon, int *mood, ChatEditStream *stream)  // NAME 2 builder [text 2, len 2, lexicon 2, mood 2, stream 2]
 {
 	if (text == NULL) {
 		Unknown_78E2F0("NLP error: null input!\n");
@@ -712,7 +712,7 @@ int NLPClass::Unknown_78F640(const char *tag)
 }
 
 // 0x78F690
-void NLPClass::Parse_Text(const char *text, int len, int *mood, ChatStreamClass *stream)
+void NLPClass::Parse_Text(const char *text, int len, int *mood, ChatEditStream *stream)  // NAME 2 builder [text 2, len 2, mood 2, stream 2]
 {
 	Unknown_78E2F0("Parsing Text '%s'\n", text);
 	Unknown_78E2F0("------------------------------------------------------\n");

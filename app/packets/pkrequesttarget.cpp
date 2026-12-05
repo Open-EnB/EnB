@@ -9,15 +9,15 @@ RequestTargetPacketClass::RequestTargetPacketClass(int game_id, int target_id) :
 
 RequestTargetPacketClass::RequestTargetPacketClass(PacketClass *raw)
 {
-	raw->Get(&GameID, sizeof(GameID));
-	raw->Get(&TargetID, sizeof(TargetID));
+	raw->Get_Data(&GameID, sizeof(GameID));
+	raw->Get_Data(&TargetID, sizeof(TargetID));
 }
 
 PacketClass *RequestTargetPacketClass::Encode()
 {
 	PacketClass *raw = new PacketClass(23, Get_Data_Size());
-	raw->Add(&GameID, sizeof(GameID));
-	raw->Add(&TargetID, sizeof(TargetID));
+	raw->Add_Data(&GameID, sizeof(GameID));
+	raw->Add_Data(&TargetID, sizeof(TargetID));
 	return(raw);
 }
 
@@ -26,7 +26,7 @@ int RequestTargetPacketClass::Get_Data_Size()
 	return(sizeof(GameID) + sizeof(TargetID));
 }
 
-int RequestTargetPacketClass::Print(char *buffer, int)
+int RequestTargetPacketClass::Get_Debug_String(char *buffer, int)  // NAME 5 thunk confirmed [buffer 2]; was Print
 {
 	return(sprintf(buffer, "%s {GameID=%d TargetID=%d}", "Request_Target", GameID, TargetID));
 }
@@ -37,15 +37,15 @@ RequestTargetTargetPacketClass::RequestTargetTargetPacketClass(int game_id, int 
 
 RequestTargetTargetPacketClass::RequestTargetTargetPacketClass(PacketClass *raw)
 {
-	raw->Get(&GameID, sizeof(GameID));
-	raw->Get(&TargetID, sizeof(TargetID));
+	raw->Get_Data(&GameID, sizeof(GameID));
+	raw->Get_Data(&TargetID, sizeof(TargetID));
 }
 
 PacketClass *RequestTargetTargetPacketClass::Encode()
 {
 	PacketClass *raw = new PacketClass(24, Get_Data_Size());
-	raw->Add(&GameID, sizeof(GameID));
-	raw->Add(&TargetID, sizeof(TargetID));
+	raw->Add_Data(&GameID, sizeof(GameID));
+	raw->Add_Data(&TargetID, sizeof(TargetID));
 	return(raw);
 }
 
@@ -54,7 +54,7 @@ int RequestTargetTargetPacketClass::Get_Data_Size()
 	return(sizeof(GameID) + sizeof(TargetID));
 }
 
-int RequestTargetTargetPacketClass::Print(char *buffer, int)
+int RequestTargetTargetPacketClass::Get_Debug_String(char *buffer, int)  // NAME 5 thunk confirmed [buffer 2]; was Print
 {
 	return(sprintf(buffer, "%s {GameID=%d TargetID=%d}", "Request_Target_Target", GameID, TargetID));
 }
@@ -65,15 +65,15 @@ SetTargetPacketClass::SetTargetPacketClass(int target_id, int unknown10) : Targe
 
 SetTargetPacketClass::SetTargetPacketClass(PacketClass *raw)
 {
-	raw->Get(&TargetID, sizeof(TargetID));
-	raw->Get(&Unknown10, sizeof(Unknown10));
+	raw->Get_Data(&TargetID, sizeof(TargetID));
+	raw->Get_Data(&Unknown10, sizeof(Unknown10));
 }
 
 PacketClass *SetTargetPacketClass::Encode()
 {
 	PacketClass *raw = new PacketClass(25, Get_Data_Size());
-	raw->Add(&TargetID, sizeof(TargetID));
-	raw->Add(&Unknown10, sizeof(Unknown10));
+	raw->Add_Data(&TargetID, sizeof(TargetID));
+	raw->Add_Data(&Unknown10, sizeof(Unknown10));
 	return(raw);
 }
 
@@ -82,7 +82,7 @@ int SetTargetPacketClass::Get_Data_Size()
 	return(sizeof(TargetID) + sizeof(Unknown10));
 }
 
-int SetTargetPacketClass::Print(char *buffer, int)
+int SetTargetPacketClass::Get_Debug_String(char *buffer, int)  // NAME 5 thunk confirmed [buffer 2]; was Print
 {
 	return(sprintf(buffer, "%s {TargetID=%d}", "Set_Target", TargetID));
 }

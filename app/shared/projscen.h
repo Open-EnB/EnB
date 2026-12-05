@@ -3,7 +3,7 @@
 **	This file is a reconstruction from the retail client.exe (SHA-256 249f8524...51c4).
 **	Original location: e:\build\beta\G\app\shared\projscen.h (name assumed from projscen.cpp's __FILE__)
 **
-**	A SimpleSceneClass that gives its render-state tracks (RsTrackClass, Class_ID 0x10001) projectors:
+**	A SimpleSceneClass that gives its render-state tracks (RenderStateTrackerClass, Class_ID 0x10001) projectors:
 **	a ProjectionManagerClass and the static and dynamic culling systems of the projector receivers.
 **	The main view's scene derives from it (0x75ECF0 calls the constructor and the three Create_ methods).
 **

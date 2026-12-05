@@ -29,8 +29,8 @@
 
 #include "env_map_manager.h"	// EnvMapManagerClass (0x760770)
 
-// The control keys event the constructor registers (0x10 bytes) and what InterfaceClass +0x4C is (as ui_avsel.cpp's)
-#include "control_key_list.h"	// ControlKeyListClass: InterfaceClass +0x4C (Add 0x721E60, Remove 0x721EF0), keyed by kernel.h's KernelEventClass
+// The control keys event the constructor registers (0x10 bytes) and what InterfaceMemberClass +0x4C is (as ui_avsel.cpp's)
+#include "control_key_list.h"	// ControlKeyListClass: InterfaceMemberClass +0x4C (Add 0x721E60, Remove 0x721EF0), keyed by kernel.h's KernelEventClass
 
 
 
@@ -154,8 +154,8 @@ static int Unknown_5746C0(int index, bool forward)
 inline void ClassSelectInterface::Unknown_Dialog(const char *name) { CharacterView->Queue_Speech(name); }
 // The four dialog calls go through the inline Unknown_Dialog (FB7: that layer sends _Grow out of line, _Tidy / _Copy / _Eos inline); the buttons through a GadgetClass *& slot reference (W3b: gives the first dialog string's _Eos the client's form)
 // @0x574710
-ClassSelectInterface::ClassSelectInterface(UIViewClass *view, LayerClass *layer) :
-	InterfaceClass(view, layer->Peek_Scene()),
+ClassSelectInterface::ClassSelectInterface(UIViewClass *view, LayerClass &layer) :	// NAME 5 thunk confirmed [view 2 builder, layer 2 builder]: ctor takes (UIViewClass *, LayerClass &), 3 of 12 slots, chance 3.1e-8
+	InterfaceMemberClass(view, layer.Peek_Scene()),
 	CharacterView(NULL),
 	LoginTask(NULL),
 	CurrentClassIndex(0),
@@ -184,7 +184,7 @@ ClassSelectInterface::ClassSelectInterface(UIViewClass *view, LayerClass *layer)
 		Models[i] = NULL;
 	}
 	CharacterView = View->Unknown_28();
-	LoginTask = CharacterView->Unknown14->Unknown_08();
+	LoginTask = CharacterView->Unknown14->As_Login_Task();
 	CharacterView->Unknown_67A250();
 	CharacterView->Unknown_67ACE0(0);
 	CharacterView->Unknown_67ACE0(1);
@@ -210,7 +210,7 @@ ClassSelectInterface::ClassSelectInterface(UIViewClass *view, LayerClass *layer)
 		if (Unknown_B7DBCC[i].Name != NULL) {
 			RefCountPtr<RenderObjClass> sub = Create_Get(model->Get_Sub_Object_By_Name(Unknown_B7DBCC[i].Name));
 			Unknown_496AE0(sub.Peek(), 0);
-			GadgetClass *&slot = Buttons[i]; slot = new ButtonGadgetClass(sub.Peek(), *layer, 0x55, 3);
+			GadgetClass *&slot = Buttons[i]; slot = new ButtonGadgetClass(sub.Peek(), layer, 0x55, 3);  // NAME 1 [slot]: neutral
 			Unknown64.Unknown_6870E0(slot, i + 1, View, 1, 0);
 		}
 	}
@@ -219,7 +219,7 @@ ClassSelectInterface::ClassSelectInterface(UIViewClass *view, LayerClass *layer)
 		if (Unknown_B7DC44[i].Name != NULL) {
 			RefCountPtr<RenderObjClass> sub = Create_Get(model->Get_Sub_Object_By_Name(Unknown_B7DC44[i].Name));
 			Unknown_496AE0(sub.Peek(), 0);
-			SkillGadgets[i] = new ButtonGadgetClass(sub.Peek(), *layer, 0x55, 3);
+			SkillGadgets[i] = new ButtonGadgetClass(sub.Peek(), layer, 0x55, 3);
 			Unknown64.Unknown_6870E0(SkillGadgets[i], i + 0x11, View, 1, 0);
 			if (Unknown_B7DC44[i].SubObject != NULL) {
 				FontSys *style = TheFontManager->Get_Style(Unknown_B7DC44[i].SubObject, model); ((RenderObjGadgetClass *)SkillGadgets[i])->Set_Font_Style(style);
@@ -227,7 +227,7 @@ ClassSelectInterface::ClassSelectInterface(UIViewClass *view, LayerClass *layer)
 		}
 	}
 
-	Slider = new GadgetSlider(false, layer);
+	Slider = new GadgetSlider(false, &layer);
 	((GadgetSlider *)Slider)->Attach(Unknown_497300(model), 0, 0);
 	Unknown64.Unknown_6870E0(Slider, 0x1A, View, 1, 0);
 
@@ -289,11 +289,11 @@ ClassSelectInterface::~ClassSelectInterface()
 
 
 // @0x5754E0
-void ClassSelectInterface::Unknown_60()
+void ClassSelectInterface::Update_Render()
 {
 	Update_Planet_Rotation();
 	Unknown_577D30();
-	Unknown_577EE0();
+	Update_List_Slider();
 	Unknown_577F20();
 	Unknown_575CD0();
 }
@@ -985,7 +985,7 @@ void ClassSelectInterface::Unknown_577DA0(FlashingGadgetEvent *event, GadgetClas
 
 // Unknown_576360 inlines it
 // @0x577E70
-void ClassSelectInterface::Unknown_577E70(int count)
+void ClassSelectInterface::Setup_List_Slider(int count)	// NAME 5 thunk confirmed; was Unknown_577E70
 {
 	((GadgetSlider *)Slider)->Set_Range((float)count, 8.0f, true);
 	int value = (int)((GadgetSlider *)Slider)->Value;
@@ -996,9 +996,9 @@ void ClassSelectInterface::Unknown_577E70(int count)
 }
 
 
-// Unknown_60 inlines it; Unknown_577E70 has the same code
+// Unknown_60 inlines it; Setup_List_Slider has the same code
 // @0x577EE0
-void ClassSelectInterface::Unknown_577EE0()
+void ClassSelectInterface::Update_List_Slider()	// NAME 5 thunk confirmed; was Unknown_577EE0
 {
 	int value = (int)((GadgetSlider *)Slider)->Value;
 	if (SliderValue != value) {
@@ -1035,7 +1035,7 @@ void ClassSelectInterface::Unknown_576360()
 	while (true) {
 		_snprintf(entry, sizeof(entry), "Info%d", i);
 		if (INI.Find_Entry(section, entry) == NULL) {
-			Unknown_577E70(Descriptions.size());
+			Setup_List_Slider(Descriptions.size());
 			Unknown_576270();
 			return;
 		} else {

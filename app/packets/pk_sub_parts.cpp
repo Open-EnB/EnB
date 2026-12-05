@@ -10,7 +10,7 @@
 //
 // Layout (0x24 bytes, vtable 0xB09BE4):
 //	+0x0C	GameID (-1 when the raw constructor starts)
-//	+0x10	Channel: UnknownPacketBaseClass::Unknown_14 of the game id for a packet made here, -1 for a
+//	+0x10	Channel: VirtualPacketClass::Unknown_14 of the game id for a packet made here, -1 for a
 //			received one (Get_Channel returns it)
 //	+0x14	SubParts, a std::vector<SubPartStruct> (0x14 bytes each: a std::string and an int)
 //
@@ -34,13 +34,13 @@ SubPartsPacket::SubPartsPacket(PacketClass *raw) :
 	GameID(-1),
 	Channel(-1)
 {
-	raw->Get(GameID);
+	raw->Get_Data(&GameID);
 	int count = 0;
-	raw->Get(count);
+	raw->Get_Data(&count);
 	for (int i = 0; i < count; i++) {
 		char *name = raw->Get_String();
 		int value = 0;
-		raw->Get(value);
+		raw->Get_Data(&value);
 		Add(name, value);
 		delete [] name;
 	}
@@ -71,12 +71,12 @@ const SubPartStruct &SubPartsPacket::Get(unsigned int index)
 PacketClass *SubPartsPacket::Encode()
 {
 	PacketClass *raw = new PacketClass(180, Get_Data_Size());
-	raw->Add(GameID);
+	raw->Add_Data(GameID);
 	int count = SubParts.size();
-	raw->Add(count);
+	raw->Add_Data(count);
 	for (std::vector<SubPartStruct>::iterator it = SubParts.begin(); it != SubParts.end(); ++it) {
 		raw->Add_String(it->Name.c_str());
-		raw->Add(it->Value);
+		raw->Add_Data(it->Value);
 	}
 	return(raw);
 }
@@ -90,7 +90,7 @@ int SubPartsPacket::Get_Data_Size()
 	return(size);
 }
 
-int SubPartsPacket::Print(char *buffer, int)
+int SubPartsPacket::Get_Debug_String(char *buffer, int)  // NAME 5 thunk confirmed [buffer 2]; was Print
 {
 	return(sprintf(buffer, "Sub Parts {GameID=%d Count=%d}", GameID, SubParts.size()));
 }

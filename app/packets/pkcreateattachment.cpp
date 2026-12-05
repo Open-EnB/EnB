@@ -14,17 +14,17 @@ CreateAttachmentPacketClass::CreateAttachmentPacketClass(int unknown0c, int pare
 
 CreateAttachmentPacketClass::CreateAttachmentPacketClass(PacketClass *raw)
 {
-	raw->Get(Parent_ID);
-	raw->Get(Child_ID);
-	raw->Get(Unknown18);
+	raw->Get_Data(&Parent_ID);
+	raw->Get_Data(&Child_ID);
+	raw->Get_Data(&Unknown18);
 }
 
 PacketClass *CreateAttachmentPacketClass::Encode()
 {
 	PacketClass *raw = new PacketClass(74, Get_Data_Size());
-	raw->Add(Parent_ID);
-	raw->Add(Child_ID);
-	raw->Add(Unknown18);
+	raw->Add_Data(Parent_ID);
+	raw->Add_Data(Child_ID);
+	raw->Add_Data(Unknown18);
 	return(raw);
 }
 
@@ -33,7 +33,7 @@ int CreateAttachmentPacketClass::Get_Data_Size()
 	return(sizeof(Parent_ID) + sizeof(Child_ID) + sizeof(Unknown18));
 }
 
-int CreateAttachmentPacketClass::Print(char *buffer, int)
+int CreateAttachmentPacketClass::Get_Debug_String(char *buffer, int)  // NAME 5 thunk confirmed [buffer 2]; was Print
 {
 	return(sprintf(buffer, "%s { Parent_ID=%d Child_ID=%d }", "Create Attachment", Parent_ID, Child_ID));
 }

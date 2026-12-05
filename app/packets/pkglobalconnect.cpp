@@ -12,8 +12,8 @@ GlobalConnectPacketClass::GlobalConnectPacketClass(const char *ticket, const cha
 
 GlobalConnectPacketClass::GlobalConnectPacketClass(PacketClass *raw)
 {
-	raw->Get(&Ticket);
-	raw->Get(&Password);
+	raw->Get_Data(&Ticket);
+	raw->Get_Data(&Password);
 }
 
 GlobalConnectPacketClass::~GlobalConnectPacketClass()
@@ -25,8 +25,8 @@ GlobalConnectPacketClass::~GlobalConnectPacketClass()
 PacketClass *GlobalConnectPacketClass::Encode()
 {
 	PacketClass *raw = new PacketClass(109, Get_Data_Size());
-	raw->Add(Ticket);
-	raw->Add(Password);
+	raw->Add_Data(Ticket);
+	raw->Add_Data(Password);
 	return(raw);
 }
 
@@ -35,7 +35,7 @@ int GlobalConnectPacketClass::Get_Data_Size()
 	return(strlen(Password) + strlen(Ticket) + 2 * (sizeof(int) + 1));
 }
 
-int GlobalConnectPacketClass::Print(char *buffer, int)
+int GlobalConnectPacketClass::Get_Debug_String(char *buffer, int)  // NAME 5 thunk confirmed [buffer 2]; was Print
 {
 	return(sprintf(buffer, "Global Connect"));
 }

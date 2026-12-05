@@ -23,7 +23,7 @@ class RenderStateEffectClass : public UnaryEffectClass	// NAME 3 agree qwen+sonn
 public:
 	RenderStateEffectClass(ClientClass *client, unsigned id, unsigned start_time, unsigned duration, unsigned cycle_time, int render_state, int action, unsigned action_time);	// 0x6F0200  // NAME 3 agree qwen+sonnet [client .. cycle_time 1 neutral 3 agree qwen+sonnet]: the base's; render_state .. action_time: effect.ini's RenderStateID, ActionType, ActionTime (ms)
 	virtual Vector3 Unknown_08(const Vector3 &position);	// +0x08 0x6F0380 (Transform's translation)  // NAME 3 agree qwen+sonnet [position]: the base's
-	virtual void Unknown_18();							// +0x18 0x6F03C0 (the action on the source's model, an RsTrackClass)
+	virtual void Unknown_18();							// +0x18 0x6F03C0 (the action on the source's model, an RenderStateTrackerClass)	// NAME 1 neutral
 
 	int RenderStateID;									// +0xD8 (negative: none)  // NAME 2 builder: effect.ini's 'RenderStateID'
 	int ActionType;										// +0xDC (0 Activate, 1 Deactivate, 2 Linger, 3 Ramp, 4 ActivateNextStateOnce)  // NAME 2 builder: effect.ini's 'ActionType'

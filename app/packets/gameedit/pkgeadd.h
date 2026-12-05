@@ -18,7 +18,7 @@
 #include "..\pk.h"
 
 // 0x7533 (30003, not in the packet switch: sent only): vtable 0xB08DF8, constructor 0x85D850, 0x18 bytes
-class GameEditorAddPacketClass : public UnknownPacketBaseClass  // NAME 5: thunk order A, binary.md 5.11
+class GameEditorAddPacketClass : public VirtualPacketClass  // NAME 5: thunk order A, binary.md 5.11
 {
 public:
 	GameEditorAddPacketClass(int game_id, int type, float radius);	// 0x85D7B0
@@ -26,7 +26,7 @@ public:
 	virtual PacketClass *Encode();	// +0x04 0x85D910  // NAME 5: thunk order confirmed, binary.md 5.11
 	virtual bool Process_Packet(void *client);	// +0x08 0x85DA50
 	virtual int Get_Data_Size();	// +0x0C 0x85D9F0
-	virtual int Print(char *buffer, int len);	// +0x10 0x85DA10
+	virtual int Get_Debug_String(char *buffer, int len);	// +0x10 0x85DA10  // NAME 5 thunk confirmed [buffer 2, len 2]; was Print
 
 	int GameID;	// +0x0C  // NAME 3 agree qwen+sonnet: (2 gen) / the client's Print text 'GameID='
 	int Type;	// +0x10  // NAME 2 gen: the client's Print text 'Type='

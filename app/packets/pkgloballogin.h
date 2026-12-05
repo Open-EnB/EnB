@@ -38,7 +38,7 @@ struct LoginTicketInfoClass	// NAME 1: what it holds
 };
 
 // opcode 118 (0x0076, ?): vtable 0xB095C4, constructor 0x866050, 0xC0 bytes
-class GlobalLoginPacketClass : public UnknownPacketBaseClass  // NAME 3 agree qwen+sonnet: tsk_login.cpp's log 'GlobalLoginPacketClass recv' (the client's Print text 'Global Login')
+class GlobalLoginPacketClass : public VirtualPacketClass  // NAME 3 agree qwen+sonnet: tsk_login.cpp's log 'GlobalLoginPacketClass recv' (the client's Print text 'Global Login')
 {
 public:
 	GlobalLoginPacketClass(const LoginTicketInfoClass &info, bool referral_available, int total_referral_points, int spent_referral_points);	// 0x865D60	// NAME 3 agree qwen+sonnet
@@ -47,7 +47,7 @@ public:
 	virtual PacketClass *Encode();	// +0x04 0x866420  // NAME 5: thunk order confirmed, binary.md 5.11
 	virtual bool Process_Packet(void *client);	// +0x08 0x76B9C0 (tsk_login.cpp)
 	virtual int Get_Data_Size();	// +0x0C 0x8665A0
-	virtual int Print(char *buffer, int len);	// +0x10 0x866640
+	virtual int Get_Debug_String(char *buffer, int len);	// +0x10 0x866640  // NAME 5 thunk confirmed [buffer 2, len 2]; was Print
 
 	bool Is_Referral_Available() const { return Referral_Available != 0; }	// (inline in Handle_Global_Login)  // NAME 3 agree qwen+sonnet: what it returns
 	int Get_Referral_Points() const { return Total_Referral_Points - Spent_Referral_Points; }	// (inline in Handle_Global_Login)  // NAME 2: what it returns

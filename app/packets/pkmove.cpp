@@ -27,15 +27,15 @@ MovementPacketClass::MovementPacketClass(int game_id, char move_type) :
 
 MovementPacketClass::MovementPacketClass(PacketClass *raw)
 {
-	raw->Get(&GameID, sizeof(GameID));
-	raw->Get(&MoveType, sizeof(MoveType));
+	raw->Get_Data(&GameID, sizeof(GameID));
+	raw->Get_Data(&MoveType, sizeof(MoveType));
 }
 
 PacketClass *MovementPacketClass::Encode()
 {
 	PacketClass *raw = new PacketClass(20, Get_Data_Size());
-	raw->Add(&GameID, sizeof(GameID));
-	raw->Add(&MoveType, sizeof(MoveType));
+	raw->Add_Data(&GameID, sizeof(GameID));
+	raw->Add_Data(&MoveType, sizeof(MoveType));
 	return(raw);
 }
 
@@ -44,7 +44,7 @@ int MovementPacketClass::Get_Data_Size()
 	return(sizeof(GameID) + sizeof(MoveType));
 }
 
-int MovementPacketClass::Print(char *buffer, int)
+int MovementPacketClass::Get_Debug_String(char *buffer, int)  // NAME 5 thunk confirmed [buffer 2]; was Print
 {
 	char *type = MoveTypeNames[MoveType];
 	return(sprintf(buffer, "%s {GameID=%d MoveType=%s}", "Move", GameID, type));

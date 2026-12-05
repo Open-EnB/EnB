@@ -53,8 +53,8 @@
 
 
 
-UITreeMClass::UITreeMClass(UIMeshClass &mesh, UIViewClass *view, LayerClass *layer, const char *format, bool owns_strings) :
-	InterfaceClass(view, layer->Scene),
+TreeMenuInterface::TreeMenuInterface(UIMeshClass &mesh, UIViewClass *view, LayerClass *layer, const char *format, bool owns_strings) :  // NAME 5 thunk confirmed [mesh 2]
+	InterfaceMemberClass(view, layer->Scene),
 	Lines(16),
 	Opened(NULL),
 	TopIndex(0),
@@ -102,12 +102,12 @@ UITreeMClass::UITreeMClass(UIMeshClass &mesh, UIViewClass *view, LayerClass *lay
 }
 
 
-void UITreeMClass::Unknown_54()
+void TreeMenuInterface::One_Time()
 {
 }
 
 
-UITreeMClass::~UITreeMClass()
+TreeMenuInterface::~TreeMenuInterface()  // NAME 5 thunk confirmed
 {
 	if (OwnsStrings) {
 		for (int i = 0; i < Items.Count(); i++) {
@@ -124,7 +124,7 @@ UITreeMClass::~UITreeMClass()
 }
 
 
-void UITreeMClass::Add(int id, const char *string)
+void TreeMenuInterface::Add(int id, const char *string)  // NAME 2 builder [id 2, string 2]
 {
 	UITreeMItemStruct *item = Items.Uninitialized_Add();
 	item->Id = id;
@@ -143,7 +143,7 @@ void UITreeMClass::Add(int id, const char *string)
 }
 
 
-void UITreeMClass::Add_Child(int id, const char *string, int parent)
+void TreeMenuInterface::Add_Child(int id, const char *string, int parent)  // NAME 2 builder [id 2, string 2, parent 2]
 {
 	int index = Find(parent);
 	UITreeMItemStruct &item = Items[index];
@@ -162,33 +162,33 @@ void UITreeMClass::Add_Child(int id, const char *string, int parent)
 }
 
 
-void UITreeMClass::Activate()
+void TreeMenuInterface::Activate()
 {
 	if (!Active) {
 		InterfaceSortScopeClass sort(this);
 		Refresh();
 		Update_Scroll_Bar();
-		InterfaceClass::Activate();
+		InterfaceMemberClass::Activate();
 	}
 }
 
 
-void UITreeMClass::Deactivate()
+void TreeMenuInterface::Deactivate()
 {
 	if (Active) {
-		InterfaceClass::Deactivate();
+		InterfaceMemberClass::Deactivate();
 	}
 }
 
 
-void UITreeMClass::Unknown_60()
+void TreeMenuInterface::Update_Render()
 {
 	Refresh();
 }
 
 
 // 0x655460: one dead Items.Count() read after the Toggle site (D272) puts Next_Sibling (0x655DE0) out of line in the inlined Open / Close loops, as the client calls it
-bool UITreeMClass::Process_Input(int key)
+bool TreeMenuInterface::Process_Input(int key)  // NAME 2 builder [key 2]
 {
 	switch (key) {
 		case 1:
@@ -268,7 +268,7 @@ bool UITreeMClass::Process_Input(int key)
 
 
 
-bool UITreeMClass::Refresh()
+bool TreeMenuInterface::Refresh()
 {
 	if (Dirty) {
 	Shown.Clear();
@@ -327,7 +327,7 @@ bool UITreeMClass::Refresh()
 }
 
 
-UITreeMItemStruct *UITreeMClass::Prev(UITreeMItemStruct *item)
+UITreeMItemStruct *TreeMenuInterface::Prev(UITreeMItemStruct *item)  // NAME 2 builder [item 2]
 {
 	if (item != NULL && item > &Items[0]) {
 		return(item - 1);
@@ -336,7 +336,7 @@ UITreeMItemStruct *UITreeMClass::Prev(UITreeMItemStruct *item)
 }
 
 
-UITreeMItemStruct *UITreeMClass::Next(UITreeMItemStruct *item)
+UITreeMItemStruct *TreeMenuInterface::Next(UITreeMItemStruct *item)  // NAME 2 builder [item 2]
 {
 	if (item != NULL && item < &Items[Items.Count() - 1]) {
 		return(item + 1);
@@ -363,7 +363,7 @@ UITreeMItemStruct *UITreeMClass::Next(UITreeMItemStruct *item)
 
 
 
-UITreeMItemStruct *UITreeMClass::Next_Shown(UITreeMItemStruct *item)
+UITreeMItemStruct *TreeMenuInterface::Next_Shown(UITreeMItemStruct *item)  // NAME 2 builder [item 2]
 {
 	UITreeMItemStruct *next;
 	if (item->Flags & 2) {
@@ -395,7 +395,7 @@ UITreeMItemStruct *UITreeMClass::Next_Shown(UITreeMItemStruct *item)
 
 
 
-UITreeMItemStruct *UITreeMClass::Parent(UITreeMItemStruct *item)
+UITreeMItemStruct *TreeMenuInterface::Parent(UITreeMItemStruct *item)  // NAME 2 builder [item 2]
 {
 	if (item->Level == 0) {
 		return(NULL);
@@ -412,7 +412,7 @@ UITreeMItemStruct *UITreeMClass::Parent(UITreeMItemStruct *item)
 }
 
 
-UITreeMItemStruct *UITreeMClass::Next_Sibling(UITreeMItemStruct *item)
+UITreeMItemStruct *TreeMenuInterface::Next_Sibling(UITreeMItemStruct *item)  // NAME 2 builder [item 2]
 {
 	bool valid = item != NULL && item < &Items[Items.Count() - 1]; UITreeMItemStruct *next = valid ? item + 1 : NULL;
 	while (next != NULL) {
@@ -431,7 +431,7 @@ UITreeMItemStruct *UITreeMClass::Next_Sibling(UITreeMItemStruct *item)
 
 
 
-void UITreeMClass::Open(UITreeMItemStruct *item)
+void TreeMenuInterface::Open(UITreeMItemStruct *item)  // NAME 2 builder [item 2]
 {
 	if (item->Flags & 1) {
 		item->Flags |= 2;
@@ -450,7 +450,7 @@ void UITreeMClass::Open(UITreeMItemStruct *item)
 
 
 
-void UITreeMClass::Close(UITreeMItemStruct *item)
+void TreeMenuInterface::Close(UITreeMItemStruct *item)  // NAME 2 builder [item 2]
 {
 	if (item->Flags & 1) {
 		item->Flags &= ~2;
@@ -465,7 +465,7 @@ void UITreeMClass::Close(UITreeMItemStruct *item)
 }
 
 
-void UITreeMClass::Toggle(UITreeMItemStruct *item)
+void TreeMenuInterface::Toggle(UITreeMItemStruct *item)  // NAME 2 builder [item 2]
 {
 	if (item->Flags & 2) {
 		Close(item);
@@ -483,7 +483,7 @@ void UITreeMClass::Toggle(UITreeMItemStruct *item)
 
 
 
-int UITreeMClass::Find(int id)
+int TreeMenuInterface::Find(int id)  // NAME 2 builder [id 2]
 {
 	for (int i = 0; i < Items.Count(); i++) {
 		if (Items[i].Id == id) {
@@ -495,7 +495,7 @@ int UITreeMClass::Find(int id)
 }
 
 
-void UITreeMClass::Update_Scroll_Bar()
+void TreeMenuInterface::Update_Scroll_Bar()
 {
 	if (ScrollBar->Unknown0B0 != 0) {
 		ScrollBar->Set_Range(ScrollBar->Unknown0AC, 0, ScrollBar->Unknown0B4);

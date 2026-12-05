@@ -7,7 +7,7 @@
 **	The gadget over the star map window's PIP (starmap_pip.cpp's slot +0x18 news it): gd_pip_scene.h's gadget with
 **	the star map's PIP (G_ASSERT 'StarmapPIP'); the first button over an object targets it, elsewhere centres the
 **	map on the pointer, a drag with the first button pans the map, with the second zooms it. Table 0xB05F54 (29
-**	slots: GadgetPipSceneClass's, +0x2C its own), constructor 0x7B4700, 0x50 bytes.
+**	slots: PIPSceneGadget's, +0x2C its own), constructor 0x7B4700, 0x50 bytes.
 */
 
 #if defined(_MSC_VER)
@@ -21,11 +21,11 @@
 
 class StarmapPIPClass;	// starmap_pip.h's: the star map's PIP
 
-class GadgetStarmapClass : public GadgetPipSceneClass  // NAME 2: class-from-file (D24) for app\client\gd_starmap.cpp, as gd_pip_scene.cpp's GadgetPipSceneClass
+class StarmapGadgetClass : public PIPSceneGadget  // NAME 5 thunk confirmed; was GadgetStarmapClass: 3 of 3 slots land, chance 5.3e-7 over 605 (NS 2026-12-04)
 {
 public:
-	GadgetStarmapClass(StarmapPIPClass *pip);			// 0x7B4700 (G_ASSERT 'StarmapPIP' l.60)  // NAME 3 agree qwen+sonnet [pip]: the base's
-	virtual ~GadgetStarmapClass();						// +0x00 0x7B47C0 (deleting 0x7B4790)
+	StarmapGadgetClass(StarmapPIPClass *pip);			// 0x7B4700 (G_ASSERT 'StarmapPIP' l.60)  // NAME 5 thunk confirmed [pip 2]
+	protected: virtual ~StarmapGadgetClass(); public:			// +0x00 0x7B47C0 (deleting 0x7B4790)  // NAME 5 thunk confirmed: protected virtual destructor (MAE; its scalar deleting destructor with it), NS-6 slots 3 of 3
 	virtual bool Unknown_2C(KernelEventClass *event, float x, float y, unsigned int mask);	// +0x2C 0x7B47F0 (FAIL_IF '!StarmapPIP' l.75: buttons 1 / 5 hold the gadget; a click targets the hovered object or centres the map, a drag pans or zooms)  // NAME 1 [event, x, y, mask]: GadgetClass's
 
 	void Unknown_7B4BD0();								// 0x7B4BD0 (FAIL_IF '!StarmapPIP' l.153: the map centred on Position)

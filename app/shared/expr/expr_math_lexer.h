@@ -38,7 +38,7 @@ class ExprLexer  // NAME 5: thunk order A, binary.md 5.11; NAME 3 [ExprLexer]
 public:
 	virtual ~ExprLexer() {}
 	virtual ExprLexerToken Get_Token() const = 0;	// +4  // NAME 3 [Get_Token]
-	virtual bool Has_Token() = 0;					// +8  // NAME 2 builder [Has_Token]: the current token is valid
+	virtual bool Has_Token() const = 0;					// +8  // NAME 2 builder [Has_Token]: the current token is valid
 	virtual bool Is_Error() = 0;					// +0xC	// NAME 5 thunk probable; was Has_Error: override of the slot the rows name (0x412553); no valid token, text left
 	virtual void Next() = 0;						// +0x10  // NAME 3 [Next]
 	virtual void Set_Source(const char *source) = 0;	// +0x14  // NAME 3 agree qwen+sonnet: 'source' from the assert

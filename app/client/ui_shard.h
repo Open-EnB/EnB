@@ -11,20 +11,20 @@
 class GadgetClass;
 class LayerClass;
 class LoginTaskClass;
-class UnknownTextGadgetClass;
+class FontSysEditGadget;
 class CharacterViewClass;
 
 // The galaxy select window (ui_shard.cpp's __FILE__ 0xB89390, the FAIL_IF 'ShardSelection < 0 || ShardSelection >=
 // (int)SortedGalaxies.size()'; layout fa_fe02a.ini on the model FE02A), 0xEC bytes, tables 0xAF76A0 / 0xAF7694 /
 // 0xAF7688. The character view's mode 5 (LoginTaskClass step 5): after the ship, or for a character not yet
 // registered; its Accept names the character and sends the creation (LoginTaskClass slot +0x48).
-class ShardInterface : public InterfaceClass  // NAME 5: thunk order A, binary.md 5.11
+class ShardInterface : public InterfaceMemberClass  // NAME 5: thunk order A, binary.md 5.11
 {
 public:
-	ShardInterface(UIViewClass *view, LayerClass *layer);	// 0x615A50 (charview.cpp's 0x679160, mode 5)  // NAME 1 [view, layer]: as LoginInterface's
+	ShardInterface(UIViewClass *view, LayerClass &layer);	// 0x615A50 (charview.cpp's 0x679160, mode 5)  // NAME 5 thunk confirmed [view 2 builder, layer 2 builder]: as LoginInterface's; ctor takes (UIViewClass *, LayerClass &), 3 of 12 slots, chance 3.1e-8
 	virtual ~ShardInterface();			// 0x616090 (0x616060 the deleting one)
-	virtual void Unknown_60();						// +0x60 0x616220 (every frame)
-	virtual bool Process_Input(int key);				// +0x68 0x6164E0 (the events)  // NAME 2 d24 [key 3 agree]: InterfaceClass's / override of the NAME 5 virtual
+	virtual void Update_Render();						// +0x60 0x616220 (every frame)  // NAME 5 thunk confirmed; was Unknown_60: 19 of 25 hierarchy slots land, chance 3.7e-20 (FS 2026-12-04); hash-identical to Kill_Clear_Gadget: the code (a per-frame update) chooses
+	virtual bool Process_Input(int key);				// +0x68 0x6164E0 (the events)  // NAME 2 d24 [key 3 agree]: InterfaceMemberClass's / override of the NAME 5 virtual
 
 	void Unknown_616A10();							// 0x616A10 (the frame: the narrator, the task's answer)
 	void Unknown_616DA0();							// 0x616DA0 (the six rows: galaxy names and populations)
@@ -44,7 +44,7 @@ public:
 	int FirstRow;									// +0x8C (the first row shown)	// NAME 3 agree qwen+sonnet; was Unknown8C
 	int ShardSelection;								// +0x90 (-1: none)  // NAME 2 builder: the FAIL_IF's
 	int ExitMode;									// +0x94 (how it leaves: 9 next, 10 back)	// NAME 3 agree qwen+sonnet; was Unknown94
-	UnknownTextGadgetClass *NameGadget;					// +0x98 ('Name_fe02a')  // NAME 3 agree qwen+sonnet: as ui_login.cpp's
+	FontSysEditGadget *NameGadget;					// +0x98 ('Name_fe02a')  // NAME 3 agree qwen+sonnet: as ui_login.cpp's
 	bool NameSet;									// +0x9C (a name is set)	// NAME 3 agree qwen+sonnet; was Unknown9C
 	bool SkipTutorial;									// +0x9D (skip the beginner tutorial: the creation's last argument)	// NAME 3 agree qwen+sonnet; was Unknown9D
 	bool Unknown9E;									// +0x9E (tutorial.dat read)

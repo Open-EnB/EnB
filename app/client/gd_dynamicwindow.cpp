@@ -25,7 +25,7 @@ DynamicWindowGadgetClass::DynamicWindowGadgetClass(DynamicWindowRenderObjectClas
 
 DynamicWindowGadgetClass::~DynamicWindowGadgetClass()
 {
-	Set_Render_Obj(NULL);
+	Change_Render_Obj(NULL);
 	DynamicObject = NULL;
 }
 
@@ -33,10 +33,10 @@ void DynamicWindowGadgetClass::Set_Dynamic_Object(const RefCountPtr<DynamicWindo
 {
 	DynamicObject = object;
 	if (!DynamicObject) {
-		Set_Render_Obj(NULL);
+		Change_Render_Obj(NULL);
 		return;
 	}
-	Set_Render_Obj(DynamicObject->Get_Render_Object().Peek());
+	Change_Render_Obj(DynamicObject->Get_Render_Object().Peek());
 	if (Highlight) {
 		Unknown_496110(RObj, 0.6f, 0.6f, 0.6f);
 	}

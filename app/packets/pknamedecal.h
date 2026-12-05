@@ -32,7 +32,7 @@ struct DecalStruct  // NAME 1: neutral (D10), the packet's 'NumDecals'
 };
 
 // opcode 16 (0x0010, DECAL): vtable 0xB0A200, constructor 0x8807B0, 0x24 bytes
-class DecalPacketClass : public UnknownPacketBaseClass
+class DecalPacketClass : public VirtualPacketClass  // NAME 5 thunk confirmed
 {
 public:
 	DecalPacketClass(int game_id, const std::vector<DecalStruct> &decals);	// 0x8805C0
@@ -40,16 +40,16 @@ public:
 	virtual PacketClass *Encode();	// +0x04 0x880BC0  // NAME 5: thunk order confirmed, binary.md 5.11
 	virtual bool Process_Packet(void *client);	// +0x08 0x735DF0 (cpacket.cpp)
 	virtual int Get_Data_Size();	// +0x0C 0x880D00
-	virtual int Print(char *buffer, int len);	// +0x10 0x880D50
+	virtual int Get_Debug_String(char *buffer, int len);	// +0x10 0x880D50  // NAME 5 thunk confirmed [buffer 2, len 2]; was Print
 	virtual int Get_Channel() { return(Channel); }	// +0x18 0x880720
 
 	int GameID;	// +0x0C  // NAME 2 gen: the client's Print text 'GameID='
 	std::vector<DecalStruct> Decals;	// +0x10 (a short count, then the decals)  // NAME 3 agree qwen+sonnet: (2 gen) / the client's Print text 'NumDecals='
-	int Channel;	// +0x20 (UnknownPacketBaseClass::Unknown_14 of GameID; not read from the message)  // NAME 3 agree qwen+sonnet: Get_Channel returns it
+	int Channel;	// +0x20 (VirtualPacketClass::Unknown_14 of GameID; not read from the message)  // NAME 3 agree qwen+sonnet: Get_Channel returns it
 };
 
 // opcode 178 (0x00B2, NAME_DECAL): vtable 0xB0A230, constructor 0x880EE0, 0x40 bytes
-class NameDecalPacketClass : public UnknownPacketBaseClass	// NAME 3 agree qwen+sonnet
+class NameDecalPacketClass : public VirtualPacketClass	// NAME 3 agree qwen+sonnet
 {
 public:
 	NameDecalPacketClass(int game_id, const char *name, const Vector3 &rgb);	// 0x880DA0  // NAME 3 agree qwen+sonnet: the stores (no caller left)
@@ -57,7 +57,7 @@ public:
 	virtual PacketClass *Encode();	// +0x04 0x880FA0  // NAME 5: thunk order confirmed, binary.md 5.11
 	virtual bool Process_Packet(void *client);	// +0x08 0x735FC0 (cpacket.cpp)
 	virtual int Get_Data_Size();	// +0x0C 0x881080
-	virtual int Print(char *buffer, int len);	// +0x10 0x8810A0
+	virtual int Get_Debug_String(char *buffer, int len);	// +0x10 0x8810A0  // NAME 5 thunk confirmed [buffer 2, len 2]; was Print
 	virtual int Get_Channel() { return(Unknown3C); }	// +0x18 0x880E70
 
 	int GameID;	// +0x0C  // NAME 2 gen: the client's Print text 'GameID='

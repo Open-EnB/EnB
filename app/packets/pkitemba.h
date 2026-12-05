@@ -22,7 +22,7 @@
 #include "..\common\item_info.h"	// ItemInfoClass
 
 // opcode 37 (0x0025, ITEM_BASE): vtable 0xB0AE94, constructor 0x8955C0, 0x6C bytes
-class ItemBasePacketClass : public UnknownPacketBaseClass  // NAME 3 agree qwen+sonnet: (2 net7) / the client's Print text 'Item_Base' and Net-7's ITEM_BASE
+class ItemBasePacketClass : public VirtualPacketClass  // NAME 3 agree qwen+sonnet: (2 net7) / the client's Print text 'Item_Base' and Net-7's ITEM_BASE
 {
 public:
 	ItemBasePacketClass(int item_template_id, int category, int subcategory, int item_type, const RefCountPtr<ItemInfoClass> &info,
@@ -33,7 +33,7 @@ public:
 	virtual PacketClass *Encode();	// +0x04 0x895960  // NAME 5: thunk order confirmed, binary.md 5.11
 	virtual bool Process_Packet(void *client);	// +0x08 0x7371B0 (cpacket.cpp)
 	virtual int Get_Data_Size();	// +0x0C 0x895AF0
-	virtual int Print(char *buffer, int len);	// +0x10 0x895B40
+	virtual int Get_Debug_String(char *buffer, int len);	// +0x10 0x895B40  // NAME 5 thunk confirmed [buffer 2, len 2]; was Print
 	virtual int Get_Channel() { return(Channel); }	// +0x18 0x895570
 
 	int Channel;	// +0x0C (the value constructor's last argument; not sent)  // NAME 3 agree qwen+sonnet: what Get_Channel returns

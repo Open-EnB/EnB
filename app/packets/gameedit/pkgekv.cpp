@@ -16,9 +16,9 @@ Packet_7535Class::Packet_7535Class(int game_id, char subscribe, char *s) : GameI
 
 Packet_7535Class::Packet_7535Class(PacketClass *raw) : GameID(0), Subscribe(0), Size(0), Data(NULL), Owned(false)
 {
-	raw->Get(&GameID, sizeof(GameID));
-	raw->Get(&Subscribe, sizeof(Subscribe));
-	raw->Get(&Size, sizeof(Size));
+	raw->Get_Data(&GameID, sizeof(GameID));
+	raw->Get_Data(&Subscribe, sizeof(Subscribe));
+	raw->Get_Data(&Size, sizeof(Size));
 	if (Size > 0) {
 		Data = new char[Size];
 
@@ -27,7 +27,7 @@ Packet_7535Class::Packet_7535Class(PacketClass *raw) : GameID(0), Subscribe(0), 
 
 		G_ASSERT(Data);
 		Owned = true;
-		raw->Get(Data, Size);
+		raw->Get_Data(Data, Size);
 	}
 }
 
@@ -41,11 +41,11 @@ Packet_7535Class::~Packet_7535Class()
 PacketClass *Packet_7535Class::Encode()
 {
 	PacketClass *raw = new PacketClass(30005, Get_Data_Size());
-	raw->Add(&GameID, sizeof(GameID));
-	raw->Add(&Subscribe, sizeof(Subscribe));
-	raw->Add(&Size, sizeof(Size));
+	raw->Add_Data(&GameID, sizeof(GameID));
+	raw->Add_Data(&Subscribe, sizeof(Subscribe));
+	raw->Add_Data(&Size, sizeof(Size));
 	if (Size > 0) {
-		raw->Add(Data, Size);
+		raw->Add_Data(Data, Size);
 	}
 	return(raw);
 }
@@ -55,7 +55,7 @@ int Packet_7535Class::Get_Data_Size()
 	return(Size + sizeof(GameID) + sizeof(Subscribe) + sizeof(Size));
 }
 
-int Packet_7535Class::Print(char *buffer, int)
+int Packet_7535Class::Get_Debug_String(char *buffer, int)  // NAME 5 thunk confirmed [buffer 2]; was Print
 {
 	return(sprintf(buffer, "%s {GameID=%d Subscribe=%s Keys=%s}", "GameEditorRequestKeyValues", GameID, Subscribe ? "yes" : "no", Data));
 }
@@ -67,13 +67,13 @@ Packet_7536Class::Packet_7536Class(int game_id) : GameID(game_id)
 
 Packet_7536Class::Packet_7536Class(PacketClass *raw)
 {
-	raw->Get(&GameID, sizeof(GameID));
+	raw->Get_Data(&GameID, sizeof(GameID));
 }
 
 PacketClass *Packet_7536Class::Encode()
 {
 	PacketClass *raw = new PacketClass(30006, Get_Data_Size());
-	raw->Add(&GameID, sizeof(GameID));
+	raw->Add_Data(&GameID, sizeof(GameID));
 	return(raw);
 }
 
@@ -82,7 +82,7 @@ int Packet_7536Class::Get_Data_Size()
 	return(sizeof(GameID));
 }
 
-int Packet_7536Class::Print(char *buffer, int)
+int Packet_7536Class::Get_Debug_String(char *buffer, int)  // NAME 5 thunk confirmed [buffer 2]; was Print
 {
 	return(sprintf(buffer, "%s {GameID=%d}", "GameEditorCancelKeyValues", GameID));
 }
@@ -97,8 +97,8 @@ GameEditorKVUpdatePacketClass::GameEditorKVUpdatePacketClass(int game_id, char *
 
 GameEditorKVUpdatePacketClass::GameEditorKVUpdatePacketClass(PacketClass *raw)
 {
-	raw->Get(&GameID, sizeof(GameID));
-	raw->Get(&Size, sizeof(Size));
+	raw->Get_Data(&GameID, sizeof(GameID));
+	raw->Get_Data(&Size, sizeof(Size));
 	Data = new char[Size];
 
 
@@ -119,7 +119,7 @@ GameEditorKVUpdatePacketClass::GameEditorKVUpdatePacketClass(PacketClass *raw)
 
 	G_ASSERT(Data);
 	Owned = true;
-	raw->Get(Data, Size);
+	raw->Get_Data(Data, Size);
 }
 
 GameEditorKVUpdatePacketClass::~GameEditorKVUpdatePacketClass()
@@ -134,9 +134,9 @@ PacketClass *GameEditorKVUpdatePacketClass::Encode()
 	PacketClass *packet = new PacketClass(30007, Get_Data_Size());
 
 	G_ASSERT(packet);
-	packet->Add(&GameID, sizeof(GameID));
-	packet->Add(&Size, sizeof(Size));
-	packet->Add(Data, Size);
+	packet->Add_Data(&GameID, sizeof(GameID));
+	packet->Add_Data(&Size, sizeof(Size));
+	packet->Add_Data(Data, Size);
 	return(packet);
 }
 
@@ -145,7 +145,7 @@ int GameEditorKVUpdatePacketClass::Get_Data_Size()
 	return(Size + sizeof(GameID) + sizeof(Size));
 }
 
-int GameEditorKVUpdatePacketClass::Print(char *buffer, int)
+int GameEditorKVUpdatePacketClass::Get_Debug_String(char *buffer, int)  // NAME 5 thunk confirmed [buffer 2]; was Print
 {
 	return(sprintf(buffer, "%s {GameID=%d}", "GameEditorUpdateKeyValues", GameID));
 }
@@ -166,8 +166,8 @@ GameEditorKVModifyPacketClass::GameEditorKVModifyPacketClass(int game_id, char *
 
 GameEditorKVModifyPacketClass::GameEditorKVModifyPacketClass(PacketClass *raw)
 {
-	raw->Get(&GameID, sizeof(GameID));
-	raw->Get(&Size, sizeof(Size));
+	raw->Get_Data(&GameID, sizeof(GameID));
+	raw->Get_Data(&Size, sizeof(Size));
 	Data = new char[Size];
 
 
@@ -180,7 +180,7 @@ GameEditorKVModifyPacketClass::GameEditorKVModifyPacketClass(PacketClass *raw)
 
 	G_ASSERT(Data);
 	Owned = true;
-	raw->Get(Data, Size);
+	raw->Get_Data(Data, Size);
 }
 
 GameEditorKVModifyPacketClass::~GameEditorKVModifyPacketClass()
@@ -193,9 +193,9 @@ GameEditorKVModifyPacketClass::~GameEditorKVModifyPacketClass()
 PacketClass *GameEditorKVModifyPacketClass::Encode()
 {
 	PacketClass *raw = new PacketClass(30008, Get_Data_Size());
-	raw->Add(&GameID, sizeof(GameID));
-	raw->Add(&Size, sizeof(Size));
-	raw->Add(Data, Size);
+	raw->Add_Data(&GameID, sizeof(GameID));
+	raw->Add_Data(&Size, sizeof(Size));
+	raw->Add_Data(Data, Size);
 	return(raw);
 }
 
@@ -204,7 +204,7 @@ int GameEditorKVModifyPacketClass::Get_Data_Size()
 	return(Size + sizeof(GameID) + sizeof(Size));
 }
 
-int GameEditorKVModifyPacketClass::Print(char *buffer, int)
+int GameEditorKVModifyPacketClass::Get_Debug_String(char *buffer, int)  // NAME 5 thunk confirmed [buffer 2]; was Print
 {
 	return(sprintf(buffer, "%s {GameID=%d}", "GameEditorModifyKeyValues", GameID));
 }

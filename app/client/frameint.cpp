@@ -19,7 +19,7 @@
 
 // 0x53E970
 FrameInterfaceClass::FrameInterfaceClass(UIViewClass *view, SimpleSceneClass *scene) :
-	InterfaceClass(view, (SceneClass *)scene),
+	InterfaceMemberClass(view, (SceneClass *)scene),
 	FrameRate(0.0f),
 	MinFrameRate(99.4f),
 	MaxFrameRate(0.0f)
@@ -33,20 +33,20 @@ FrameInterfaceClass::~FrameInterfaceClass()
 }
 
 // 0x53EAA0
-void FrameInterfaceClass::Unknown_54()
+void FrameInterfaceClass::One_Time()
 {
 }
 
 // 0x53EAC0
 void FrameInterfaceClass::Activate()
 {
-	InterfaceClass::Activate();
+	InterfaceMemberClass::Activate();
 }
 
 // 0x53EAE0
 void FrameInterfaceClass::Deactivate()
 {
-	InterfaceClass::Deactivate();
+	InterfaceMemberClass::Deactivate();
 }
 
 
@@ -194,7 +194,7 @@ static inline void Frame_Memory_Line(StringClass &text, int i, unsigned memory) 
 static inline void Frame_Display_Memory_Line(StringClass &text, int i, unsigned memory) { Frame_Memory_Line(text, i, memory); }	// device (D302): inline-layer, holds 0x53F1C0 (one layer only: the loop's StringClass(int, bool) inlined)	// NAME 2 builder [text 2, i 2, memory 2]: the loop's call of the category line
 // slot +0x60's file-static layers above (the notes)
 // 0x53EB00 NOT EXACT (D64): not byte-exact (attempts.py show 0x53EB00)
-void FrameInterfaceClass::Unknown_60()
+void FrameInterfaceClass::Update_Render()
 {
 	unsigned frame_time = WW3D::Get_Frame_Time();
 	if (frame_time <= 1) {

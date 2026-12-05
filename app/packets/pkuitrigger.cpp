@@ -9,15 +9,15 @@ UITriggerPacketClass::UITriggerPacketClass(int id, int action) : ID(id), Action(
 
 UITriggerPacketClass::UITriggerPacketClass(PacketClass *raw)
 {
-	raw->Get(&ID, sizeof(ID));
-	raw->Get(&Action, sizeof(Action));
+	raw->Get_Data(&ID, sizeof(ID));
+	raw->Get_Data(&Action, sizeof(Action));
 }
 
 PacketClass *UITriggerPacketClass::Encode()
 {
 	PacketClass *raw = new PacketClass(101, Get_Data_Size());
-	raw->Add(&ID, sizeof(ID));
-	raw->Add(&Action, sizeof(Action));
+	raw->Add_Data(&ID, sizeof(ID));
+	raw->Add_Data(&Action, sizeof(Action));
 	return(raw);
 }
 
@@ -26,7 +26,7 @@ int UITriggerPacketClass::Get_Data_Size()
 	return(sizeof(ID) + sizeof(Action));
 }
 
-int UITriggerPacketClass::Print(char *buffer, int)
+int UITriggerPacketClass::Get_Debug_String(char *buffer, int)  // NAME 5 thunk confirmed [buffer 2]; was Print
 {
 	return(sprintf(buffer, "%s {ID=%d Action=%d }", "UITrigger", ID, Action));
 }

@@ -18,17 +18,17 @@ PlayerObjectRelationshipPacket::PlayerObjectRelationshipPacket(PacketClass *raw)
 	Priority(-63),
 	Channel(-1)
 {
-	raw->Get(ObjectID);
-	raw->Get(&Relationship.Reaction, sizeof(Relationship.Reaction));
-	raw->Get(&Relationship.IsAttacking, sizeof(Relationship.IsAttacking));
+	raw->Get_Data(&ObjectID);
+	raw->Get_Data(&Relationship.Reaction, sizeof(Relationship.Reaction));
+	raw->Get_Data(&Relationship.IsAttacking, sizeof(Relationship.IsAttacking));
 }
 
 PacketClass *PlayerObjectRelationshipPacket::Encode()
 {
 	PacketClass *raw = new PacketClass(137, Get_Data_Size());
-	raw->Add(ObjectID);
-	raw->Add(&Relationship.Reaction, sizeof(Relationship.Reaction));
-	raw->Add(&Relationship.IsAttacking, sizeof(Relationship.IsAttacking));
+	raw->Add_Data(ObjectID);
+	raw->Add_Data(&Relationship.Reaction, sizeof(Relationship.Reaction));
+	raw->Add_Data(&Relationship.IsAttacking, sizeof(Relationship.IsAttacking));
 	return(raw);
 }
 
@@ -37,7 +37,7 @@ int PlayerObjectRelationshipPacket::Get_Data_Size()
 	return(sizeof(ObjectID) + sizeof(Relationship.Reaction) + sizeof(Relationship.IsAttacking));
 }
 
-int PlayerObjectRelationshipPacket::Print(char *buffer, int)
+int PlayerObjectRelationshipPacket::Get_Debug_String(char *buffer, int)  // NAME 5 thunk confirmed [buffer 2]; was Print
 {
 	char reaction[128];
 	char is_attacking[32];
@@ -54,12 +54,12 @@ PlayerObjectReactionUpdatePacket::PlayerObjectReactionUpdatePacket(int priority)
 PlayerObjectReactionUpdatePacket::PlayerObjectReactionUpdatePacket(PacketClass *raw)
 {
 	int count = 0;
-	raw->Get(count);
+	raw->Get_Data(&count);
 	int id = 0;
 	MobReactionType reaction = (MobReactionType)1;
 	while (count--) {
-		raw->Get(id);
-		raw->Get(&reaction, sizeof(reaction));
+		raw->Get_Data(&id);
+		raw->Get_Data(&reaction, sizeof(reaction));
 		Add_Reaction(id, reaction);
 	}
 }
@@ -68,10 +68,10 @@ PacketClass *PlayerObjectReactionUpdatePacket::Encode()
 {
 	PacketClass *raw = new PacketClass(138, Get_Data_Size());
 	int count = Reactions.size();
-	raw->Add(count);
+	raw->Add_Data(count);
 	for (std::vector<ReactionUpdateStruct>::iterator it = Reactions.begin(); it != Reactions.end(); ++it) {
-		raw->Add(it->ObjectID);
-		raw->Add(&it->Reaction, sizeof(it->Reaction));
+		raw->Add_Data(it->ObjectID);
+		raw->Add_Data(&it->Reaction, sizeof(it->Reaction));
 	}
 	return(raw);
 }
@@ -91,7 +91,7 @@ std::string Unknown_8743C0(const ReactionUpdateStruct &reaction)  // NAME 1: neu
 	return(std::string(text));
 }
 
-int PlayerObjectReactionUpdatePacket::Print(char *buffer, int len)
+int PlayerObjectReactionUpdatePacket::Get_Debug_String(char *buffer, int len)  // NAME 5 thunk confirmed [buffer 2, len 2]; was Print
 {
 	std::string text("");
 	for (std::vector<ReactionUpdateStruct>::iterator it = Reactions.begin(); it != Reactions.end(); ++it) {
@@ -180,12 +180,12 @@ PlayerObjectIsAttackingUpdatePacket::PlayerObjectIsAttackingUpdatePacket(bool at
 
 PlayerObjectIsAttackingUpdatePacket::PlayerObjectIsAttackingUpdatePacket(PacketClass *raw)
 {
-	raw->Get(&Attacking, sizeof(Attacking));
+	raw->Get_Data(&Attacking, sizeof(Attacking));
 	int count = 0;
-	raw->Get(count);
+	raw->Get_Data(&count);
 	int id = 0;
 	while (count--) {
-		raw->Get(id);
+		raw->Get_Data(&id);
 		int value = id;
 		Attackers.push_back(value);
 	}
@@ -194,11 +194,11 @@ PlayerObjectIsAttackingUpdatePacket::PlayerObjectIsAttackingUpdatePacket(PacketC
 PacketClass *PlayerObjectIsAttackingUpdatePacket::Encode()
 {
 	PacketClass *raw = new PacketClass(139, Get_Data_Size());
-	raw->Add(&Attacking, sizeof(Attacking));
+	raw->Add_Data(&Attacking, sizeof(Attacking));
 	int count = Attackers.size();
-	raw->Add(count);
+	raw->Add_Data(count);
 	for (std::vector<unsigned long>::iterator it = Attackers.begin(); it != Attackers.end(); ++it) {
-		raw->Add((int &)*it);
+		raw->Add_Data((int &)*it);
 	}
 	return(raw);
 }
@@ -208,7 +208,7 @@ int PlayerObjectIsAttackingUpdatePacket::Get_Data_Size()
 	return(sizeof(Attacking) + sizeof(int) + Attackers.size() * sizeof(int));
 }
 
-int PlayerObjectIsAttackingUpdatePacket::Print(char *buffer, int)
+int PlayerObjectIsAttackingUpdatePacket::Get_Debug_String(char *buffer, int)  // NAME 5 thunk confirmed [buffer 2]; was Print
 {
 	char attacking[16];
 	Value_To_String(attacking, sizeof(attacking), Attacking);
@@ -271,7 +271,7 @@ AttackerUpdateIteratorClass *PlayerObjectIsAttackingUpdatePacket::Get_Iterator()
 **	* The client's file (its FAIL_IFs on lines 159 and 251 name it), 0x873AE0-0x8754A0 (the object ends
 **	  with the guarded static every <string> includer has, 0xC416FC). Opcode 137 (RELATIONSHIP) written
 **	  by hand (builder P3, 2026-10-26), 5 of 5 exact in appfile.py match: the value constructor calls
-**	  UnknownPacketBaseClass::Unknown_14 in its initialiser list (the own vtable is stored after the call), the raw
+**	  VirtualPacketClass::Unknown_14 in its initialiser list (the own vtable is stored after the call), the raw
 **	  one constructs RelationshipClass out of line (0x848C80) and reads ObjectID through Get(int &).
 **	  Print's conversions are faction_and_reputation.cpp's (0x835890) and strconv_lib.cpp's (0x4A30A0),
 **	  both not rebuilt: stubs/app_stubs.cpp stands in for them and for RelationshipClass's constructor.

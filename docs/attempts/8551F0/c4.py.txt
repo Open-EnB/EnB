@@ -1,0 +1,23 @@
+HYPOTHESIS = ("IB c4 (0x8551F0): VC6 cuts the deepest nested expansion first; the client cuts get at the ToAck site and "
+              "keeps it inline at the Resend site. Real forms that change the two sites' depths instead of adding a unit: "
+              "remove(x, 0) for removeHead at either site, getHead(x) && remove(0) (the client's Resend code: get inline, "
+              "remove called)")
+FILE = 'app/wwudp/cordcon.cpp'
+SYMBOL = 'CordCon::buildHeader'
+ADDRESS = 0x8551F0
+TA = "Active_[i]->ToAck.removeHead(seq)) {"
+RS = "Active_[i]->ResendRequests.removeHead(missing)) {"
+TA_RM = (TA, "Active_[i]->ToAck.remove(seq, 0)) {")
+RS_RM = (RS, "Active_[i]->ResendRequests.remove(missing, 0)) {")
+TA_GH = (TA, "Active_[i]->ToAck.getHead(seq) && Active_[i]->ToAck.remove(0)) {")
+RS_GH = (RS, "Active_[i]->ResendRequests.getHead(missing) && Active_[i]->ResendRequests.remove(0)) {")
+FORMS = {
+    'rs_rm0': [RS_RM],
+    'ta_rm0': [TA_RM],
+    'both_rm0': [TA_RM, RS_RM],
+    'rs_gh': [RS_GH],
+    'ta_gh': [TA_GH],
+    'both_gh': [TA_GH, RS_GH],
+    'ta_rm0_rs_gh': [TA_RM, RS_GH],
+    'ta_gh_rs_rm0': [TA_GH, RS_RM],
+}

@@ -19,7 +19,7 @@
 
 #include "..\..\wwlib\ref_ptr.h"
 
-class InterfaceClass;
+class InterfaceMemberClass;
 class InterfaceStaticSortListClass;
 class InterfaceSceneClass;
 class SceneClass;
@@ -29,7 +29,7 @@ class RenderObjClass;
 class LocalInterfaceSort  // NAME 5: thunk order A, binary.md 5.11
 {
 public:
-	LocalInterfaceSort(InterfaceClass *ui);					// 0x6E0E80 (FAIL_IF '!ui')  // NAME 2 [ui]: the FAIL_IF's
+	LocalInterfaceSort(InterfaceMemberClass *ui);					// 0x6E0E80 (FAIL_IF '!ui')  // NAME 2 builder [ui 2]: the FAIL_IF's
 	LocalInterfaceSort(InterfaceStaticSortListClass *sort_list, bool front);	// 0x6E1090 (the front or the back list)  // NAME 3 agree qwen+sonnet [front, sort_list 1 neutral]: neutral
 	LocalInterfaceSort(InterfaceSceneClass *ui_scene, bool front);		// 0x6E1200 (FAIL_IF '!ui_scene')  // NAME 3 agree qwen+sonnet [front, ui_scene 2 builder]: the FAIL_IF's / neutral
 	LocalInterfaceSort(SceneClass *castable_ui_scene, bool front);		// 0x6E1390 (FAIL_IF '!castable_ui_scene')  // NAME 3 agree qwen+sonnet [front, castable_ui_scene 2 builder]: the FAIL_IF's / neutral
@@ -40,7 +40,7 @@ public:
 	protected: void Change_Current_Position(bool front); public:						// 0x6E1940 (onto the front or the back list; the previous one kept)  // NAME 5 thunk [front 3 agree]: as the constructors' / thunk order probable, binary.md 5.11
 
 	InterfaceStaticSortListClass *SortList;					// +0x00 (the interface's view's scene's static sort list)  // NAME 3 agree qwen+sonnet: the asserts' '!SortList'
-	RefCountPtr<InterfaceClass> Previous;					// +0x04 (the current interface before this scope)  // NAME 3 agree qwen+sonnet: neutral
+	RefCountPtr<InterfaceMemberClass> Previous;					// +0x04 (the current interface before this scope)  // NAME 3 agree qwen+sonnet: neutral
 };
 
 // The windows' sort scope over an interface (0x541980) or a RefCountPtr to one (0x5419B0), emitted in intrface.cpp:
@@ -48,8 +48,8 @@ public:
 class InterfaceSortScopeClass : public LocalInterfaceSort  // NAME 3 agree qwen+sonnet: neutral (D10)
 {
 public:
-	InterfaceSortScopeClass(InterfaceClass *ui);			// 0x541980  // NAME 2 [ui]: LocalInterfaceSort's
-	InterfaceSortScopeClass(const RefCountPtr<InterfaceClass> &ui);	// 0x5419B0  // NAME 2 [ui]: LocalInterfaceSort's
+	InterfaceSortScopeClass(InterfaceMemberClass *ui);			// 0x541980  // NAME 2 builder [ui 2]: LocalInterfaceSort's
+	InterfaceSortScopeClass(const RefCountPtr<InterfaceMemberClass> &ui);	// 0x5419B0  // NAME 2 builder [ui 2]: LocalInterfaceSort's
 };
 
 #endif

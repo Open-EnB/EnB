@@ -33,8 +33,8 @@ static const char *UIPingLabels[3] = {	// NAME 3 agree qwen+sonnet: neutral (D10
 };
 
 // 0x5D7630
-PingInterface::PingInterface(ClientClass *client) :	// NAME 2 builder: the class's constructor (the header's tag)
-	InterfaceClass(client),
+PingInterface::PingInterface(SpaceClientClass *client) :	// NAME 2 builder: the class's constructor (the header's tag)
+	InterfaceMemberClass(client),
 	Button(NULL),
 	Unknown0AC(0),
 	Unknown0B0(0),
@@ -90,7 +90,7 @@ PingInterface::~PingInterface()
 }
 
 // 0x5D7D60
-void PingInterface::Unknown_54()
+void PingInterface::One_Time()
 {
 	Mesh = Create_Get(WW3DAssetManager::Get_Instance()->Create_Render_Obj("TSI05C"));
 	Unknown58.Add_Render_Object(Mesh.Peek(), NULL);
@@ -131,7 +131,7 @@ void PingInterface::Activate()
 {
 	if (!Active) {
 		InterfaceSortScopeClass scope(this);
-		InterfaceClass::Activate();
+		InterfaceMemberClass::Activate();
 		Unknown_5D85B0();
 	}
 }
@@ -144,12 +144,12 @@ void PingInterface::Deactivate()
 			Window->Remove_From_Scene();
 			Shown = false;
 		}
-		InterfaceClass::Deactivate();
+		InterfaceMemberClass::Deactivate();
 	}
 }
 
 // 0x5D84A0
-void PingInterface::Unknown_60()
+void PingInterface::Update_Render()
 {
 	if (Active) {
 		Timer += WW3D::Get_Frame_Time() * 0.001f;

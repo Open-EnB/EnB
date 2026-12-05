@@ -18,7 +18,7 @@ GPSRequestPacketClass::GPSRequestPacketClass(PacketClass *raw)
 	Unknown10 = raw->Get_String();
 	Unknown14 = raw->Get_String();
 	Unknown18 = raw->Get_String();
-	raw->Get(Unknown1C);
+	raw->Get_Data(&Unknown1C);
 }
 
 GPSRequestPacketClass::~GPSRequestPacketClass()
@@ -40,7 +40,7 @@ PacketClass *GPSRequestPacketClass::Encode()
 	raw->Add_String(Unknown10);
 	raw->Add_String(Unknown14);
 	raw->Add_String(Unknown18);
-	raw->Add(Unknown1C);
+	raw->Add_Data(Unknown1C);
 	return(raw);
 }
 
@@ -52,7 +52,7 @@ int GPSRequestPacketClass::Get_Data_Size()
 	return(PacketClass::Get_Size(Unknown18) + size + sizeof(Unknown1C));
 }
 
-int GPSRequestPacketClass::Print(char *buffer, int len)
+int GPSRequestPacketClass::Get_Debug_String(char *buffer, int len)  // NAME 5 thunk confirmed [buffer 2, len 2]; was Print
 {
 	return(_snprintf(buffer, len, "%s", "GPSRequest"));
 }
@@ -73,8 +73,8 @@ GPSResponsePacketClass::GPSResponsePacketClass(PacketClass *raw)
 	Unknown10 = raw->Get_String();
 	Unknown14 = raw->Get_String();
 	Unknown18 = raw->Get_String();
-	raw->Get(Unknown1C);
-	raw->Get(Unknown20);
+	raw->Get_Data(&Unknown1C);
+	raw->Get_Data(&Unknown20);
 }
 
 GPSResponsePacketClass::~GPSResponsePacketClass()
@@ -96,8 +96,8 @@ PacketClass *GPSResponsePacketClass::Encode()
 	raw->Add_String(Unknown10);
 	raw->Add_String(Unknown14);
 	raw->Add_String(Unknown18);
-	raw->Add(Unknown1C);
-	raw->Add(Unknown20);
+	raw->Add_Data(Unknown1C);
+	raw->Add_Data(Unknown20);
 	return(raw);
 }
 
@@ -109,7 +109,7 @@ int GPSResponsePacketClass::Get_Data_Size()
 	return(PacketClass::Get_Size(Unknown18) + size + sizeof(Unknown1C) + sizeof(Unknown20));
 }
 
-int GPSResponsePacketClass::Print(char *buffer, int len)
+int GPSResponsePacketClass::Get_Debug_String(char *buffer, int len)  // NAME 5 thunk confirmed [buffer 2, len 2]; was Print
 {
 	return(_snprintf(buffer, len, "%s", "GPSResponse"));
 }

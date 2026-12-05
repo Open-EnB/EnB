@@ -61,7 +61,7 @@
 
 // 0x5E09D0
 UIPTPplClass::UIPTPplClass(UIViewClass *view, LayerClass *layer) :
-	InterfaceClass(view, layer->Peek_Scene()),
+	InterfaceMemberClass(view, layer->Peek_Scene()),
 	Layer(*layer),
 	ScrollBar(NULL),
 	Unknown0C8(NULL),
@@ -95,7 +95,7 @@ UIPTPplClass::~UIPTPplClass()
 }
 
 // 0x5E0DE0
-void UIPTPplClass::Unknown_54()
+void UIPTPplClass::One_Time()
 {
 	Initialize();
 }
@@ -155,7 +155,7 @@ void UIPTPplClass::Activate()
 		TheFontManager->Add(DescScreen);
 		Create_Rows();
 		Create_Buttons();
-		InterfaceClass::Activate();
+		InterfaceMemberClass::Activate();
 		Select_Person(-1);
 	}
 }
@@ -173,12 +173,12 @@ void UIPTPplClass::Deactivate()
 		}
 		Rows.clear();
 		if (Unknown0C8) Unknown0C8->Release_Ref();
-		InterfaceClass::Deactivate();
+		InterfaceMemberClass::Deactivate();
 	}
 }
 
 // 0x5E12F0
-void UIPTPplClass::Unknown_60()
+void UIPTPplClass::Update_Render()
 {
 }
 

@@ -20,7 +20,7 @@
 #include <vector>
 
 // opcode 51 (0x0033, CLIENT_CHAT): vtable 0xB09E10, constructor 0x8786E0, 0x20 bytes
-class ClientChatPacketClass : public UnknownPacketBaseClass  // NAME 3 agree qwen+sonnet: Net-7's opcode name CLIENT_CHAT (the Net-7 opcode table; no structure check)
+class ClientChatPacketClass : public VirtualPacketClass  // NAME 3 agree qwen+sonnet: Net-7's opcode name CLIENT_CHAT (the Net-7 opcode table; no structure check)
 {
 public:
 	ClientChatPacketClass(int game_id, char *string, char type, char *target);	// 0x8785D0 (the strings not copied)	// NAME 3 agree qwen+sonnet
@@ -29,7 +29,7 @@ public:
 	virtual PacketClass *Encode();	// +0x04 0x878870  // NAME 5: thunk order confirmed, binary.md 5.11
 	virtual bool Process_Packet(void *client);	// +0x08 0x867DA0 (clientstub.cpp l.62)
 	virtual int Get_Data_Size();	// +0x0C 0x878990
-	virtual int Print(char *buffer, int len);	// +0x10 0x8789B0
+	virtual int Get_Debug_String(char *buffer, int len);	// +0x10 0x8789B0  // NAME 5 thunk confirmed [buffer 2, len 2]; was Print
 	virtual int Get_Channel() { return(-2); }	// +0x18 0x878690
 	virtual int Get_Priority() { return(0); }	// +0x1C 0x878670
 
@@ -43,7 +43,7 @@ public:
 };
 
 // opcode 163 (0x00A3, CLIENT_CHAT_REQUEST): vtable 0xB09E40, constructor 0x878B10, 0x50 bytes
-class ClientChatRequestPacketClass : public UnknownPacketBaseClass  // NAME 3 agree qwen+sonnet: Net-7's opcode name CLIENT_CHAT_REQUEST (the Net-7 opcode table; no structure check)
+class ClientChatRequestPacketClass : public VirtualPacketClass  // NAME 3 agree qwen+sonnet: Net-7's opcode name CLIENT_CHAT_REQUEST (the Net-7 opcode table; no structure check)
 {
 public:
 	ClientChatRequestPacketClass(int unknown10, int unknown0c);	// 0x878A50	// NAME 3 agree qwen+sonnet
@@ -52,9 +52,9 @@ public:
 	virtual PacketClass *Encode();	// +0x04 0x878DC0  // NAME 5: thunk order confirmed, binary.md 5.11
 	virtual bool Process_Packet(void *client);	// +0x08 0x868CA0 (clientstub.cpp l.302)
 	virtual int Get_Data_Size();	// +0x0C 0x878EE0
-	virtual int Print(char *buffer, int len);	// +0x10 0x878F30 (the class name: 'ClientChatRequestPacketClass')
+	virtual int Get_Debug_String(char *buffer, int len);	// +0x10 0x878F30 (the class name: 'ClientChatRequestPacketClass')  // NAME 5 thunk confirmed [buffer 2, len 2]; was Print
 
-	void Unknown_878D90(class ChatStreamClass *stream);	// 0x878D90 (chatgadg.cpp's 0x65CCD0 passes the avatar's chat stream: Unknown44 / Unknown48 from its bytes)  // NAME 1 [stream]: what 0x65CCD0 passes
+	void Unknown_878D90(class ChatEditStream *stream);	// 0x878D90 (chatgadg.cpp's 0x65CCD0 passes the avatar's chat stream: Unknown44 / Unknown48 from its bytes)  // NAME 1 neutral [stream 1]: what 0x65CCD0 passes
 
 
 	int Unknown0C;	// +0x0C
@@ -68,7 +68,7 @@ public:
 };
 
 // opcode 165 (0x00A5, CLIENT_CHAT_EVENT): vtable 0xB09E70, constructor 0x8790B0, 0x80 bytes
-class ClientChatEventPacketClass : public UnknownPacketBaseClass
+class ClientChatEventPacketClass : public VirtualPacketClass  // NAME 5 thunk confirmed
 {
 public:
 	ClientChatEventPacketClass(int unknown0c);	// 0x878F60
@@ -77,7 +77,7 @@ public:
 	virtual PacketClass *Encode();	// +0x04 0x879430  // NAME 5: thunk order confirmed, binary.md 5.11
 	virtual bool Process_Packet(void *client);	// +0x08 0x73B150 (cpacket.cpp)
 	virtual int Get_Data_Size();	// +0x0C 0x879570
-	virtual int Print(char *buffer, int len);	// +0x10 0x8795F0 (the class name: 'ClientChatEventPacketClass')
+	virtual int Get_Debug_String(char *buffer, int len);	// +0x10 0x8795F0 (the class name: 'ClientChatEventPacketClass')  // NAME 5 thunk confirmed [buffer 2, len 2]; was Print
 
 	int Unknown0C;	// +0x0C
 	int Unknown10;	// +0x10
@@ -97,7 +97,7 @@ public:
 };
 
 // opcode 164 (0x00A4, CLIENT_CHAT_LIST): vtable 0xB09EA0, constructor 0x879850, 0x40 bytes
-class ClientChatListPacketClass : public UnknownPacketBaseClass
+class ClientChatListPacketClass : public VirtualPacketClass  // NAME 5 thunk confirmed
 {
 public:
 	ClientChatListPacketClass(int unknown0c, const std::string &unknown10);	// 0x879620
@@ -105,7 +105,7 @@ public:
 	virtual PacketClass *Encode();	// +0x04 0x879BF0  // NAME 5: thunk order confirmed, binary.md 5.11
 	virtual bool Process_Packet(void *client);	// +0x08 0x73CC90 (cpacket.cpp)
 	virtual int Get_Data_Size();	// +0x0C 0x879D60
-	virtual int Print(char *buffer, int len);	// +0x10 0x87A220 (the class name: 'ClientChatListPacketClass')
+	virtual int Get_Debug_String(char *buffer, int len);	// +0x10 0x87A220 (the class name: 'ClientChatListPacketClass')  // NAME 5 thunk confirmed [buffer 2, len 2]; was Print
 
 	int Unknown0C;	// +0x0C
 	std::string Unknown10;	// +0x10
@@ -117,7 +117,7 @@ public:
 };
 
 // opcode 166 (0x00A6, CLIENT_CHAT_ERROR): vtable 0xB09ED0, constructor 0x87A560, 0x44 bytes
-class ClientChatErrorPacketClass : public UnknownPacketBaseClass
+class ClientChatErrorPacketClass : public VirtualPacketClass  // NAME 5 thunk confirmed
 {
 public:
 	ClientChatErrorPacketClass(int unknown0c);	// 0x87A250
@@ -125,7 +125,7 @@ public:
 	virtual PacketClass *Encode();	// +0x04 0x87A7B0  // NAME 5: thunk order confirmed, binary.md 5.11
 	virtual bool Process_Packet(void *client);	// +0x08 0x73D170 (cpacket.cpp)
 	virtual int Get_Data_Size();	// +0x0C 0x87A8A0
-	virtual int Print(char *buffer, int len);	// +0x10 0x87A8E0 (the class name: 'ClientChatErrorPacketClass')
+	virtual int Get_Debug_String(char *buffer, int len);	// +0x10 0x87A8E0 (the class name: 'ClientChatErrorPacketClass')  // NAME 5 thunk confirmed [buffer 2, len 2]; was Print
 
 	int Unknown0C;	// +0x0C (1 when received)
 	int Unknown10;	// +0x10 (-1 by default)

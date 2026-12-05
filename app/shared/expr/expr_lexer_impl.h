@@ -28,7 +28,7 @@ public:
 	virtual ~ExprLexerImpl();								// 0x4C4B40
 
 	virtual ExprLexerToken Get_Token() const;						// 0x4C4F60  // NAME 5: thunk order probable, binary.md 5.11
-	virtual bool Has_Token();									// 0x4C50F0
+	virtual bool Has_Token() const;									// 0x4C50F0	// NAME 5 thunk probable
 	virtual bool Is_Error();									// 0x4C5110	// NAME 5 thunk probable; was Has_Error
 	virtual void Next();										// 0x4C5150
 	virtual void Set_Source(const char *source);				// 0x4C5410

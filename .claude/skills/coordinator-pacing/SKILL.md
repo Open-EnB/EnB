@@ -160,6 +160,10 @@ on known-pattern files moved the meter about 1 point an hour with two to four ru
 - Also at the drain, on a fresh build of the final head (the checker's worktree): `python tools/re/budgetdev.py scan`
   then `nearmiss` (the register, committed), and `python tools/re/unwind.py audit --named --by-lib` (the unwind-map
   differences per library: log the count; a new difference is a §4 item).
+- After a landing that renamed classes or methods, and once more at the drain: `python tools/re/thunknames/sigpass.py run`
+  (the signature pass on current names: wrong access, const, parameter types and calling conventions show as slots
+  that land only in a changed form). Its proven and probable rows are one Sonnet applier's item (read the code first,
+  D290); a row the verify or the code contradicts is refused and listed, never forced.
 - Then: `python tools/vc6/pool.py stop-idle --minutes 0`, `python tools/harness/clientrun.py clean --all` (client
   instances; a running client's is kept), `git status` clean except `.claude/settings.json`,
   HEAD's ledger parses, `python tools/vc6/wt.py list --unlanded` is empty, or each one is named in the log with
@@ -266,7 +270,11 @@ Landing and bring-over (the lander does the landing; these are what you see arou
   only). A rename in one branch breaks files landed meanwhile that call the old names: it shows as "N lost outright"
   after the rebase; grep the rebased tree for the old names. A rebase stopped at a conflict keeps its start-time base;
   generated-file conflicts stay UU until `--continue`; a rebase whose verify hit compile errors leaves the generated
-  files unregenerated; two branches' rows in tools/re/symbols_named.json conflict (abort the rebase cleanly).
+  files unregenerated.
+- **symbols_named.json conflicts and wrong `replaces` are wt.py's (no hand merge, no merge_named.py / check_replaces.py):**
+  rebase and bring-over merge its rows by address (`tools/re/namedrows.py`) and run `symbols.py --apply-named`; they
+  refuse only a row both sides renamed differently (listed: the later branch's builder picks one), and the preflight
+  refuses rows whose `replaces` is not what symbols.json holds (`namedrows.py check --since <base>` names them).
 - **After every landing that changes the client's behaviour run the end-to-end smoke set** (the checker: clienttest,
   udpreplay, `e2e.py run`); client checks build `--lib binkmovie` first. The link gate shows that the one client
   build links whole (no unresolved symbol, no stand-in object); only the e2e run shows what it does.

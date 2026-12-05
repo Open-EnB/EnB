@@ -1,7 +1,7 @@
 // Earth & Beyond client (reconstruction)
 /*
 **	Original location: e:\build\beta\G\app\client\cpacket.cpp (its asserts' __FILE__; client 0x7333B0-0x73F680)
-**	The packets' handlers on the client side: UnknownPacketBaseClass slot +0x08, Process_Packet(SpaceClientClass *). Notes at the end.
+**	The packets' handlers on the client side: VirtualPacketClass slot +0x08, Process_Packet(SpaceClientClass *). Notes at the end.
 */
 #include <windows.h>
 #include "eff_o.h"
@@ -422,29 +422,29 @@ bool AdvancedPositionalUpdatePacketClass::Process_Packet(void *instance)
 				requests = 0;
 			}
 			if (object->PositionalState && Positional_State(object->PositionalState)->Get_Type() == 4) {
-				PlayerPositionalStateClass *motion = (PlayerPositionalStateClass *)object->PositionalState; motion->Unknown_717290(this, sclient->CurrentTime);
-			} else if (object->PositionalState && Positional_State(object->PositionalState)->Unknown_2C()) {
-				PositionalStateClass *state = object->PositionalState->Unknown_28();
+				AvatarPositionalStateClass *motion = (AvatarPositionalStateClass *)object->PositionalState; motion->Unknown_717290(this, sclient->CurrentTime);	// NAME 2 builder: the object's avatar state
+			} else if (object->PositionalState && Positional_State(object->PositionalState)->Is_Client_Side()) {
+				PositionalStateClass *state = object->PositionalState->Get_Old_State();	// NAME 2 builder: the state under a client-side one
 				if (state && state->Get_Type() == 4) {
-					((PlayerPositionalStateClass *)state)->Unknown_717290(this, sclient->CurrentTime);
+					((AvatarPositionalStateClass *)state)->Unknown_717290(this, sclient->CurrentTime);
 				} else {
 					delete state;
-					object->PositionalState->Unknown_24(new PlayerPositionalStateClass(sclient->CurrentTime, this));
+					object->PositionalState->Set_Old_State(new AvatarPositionalStateClass(sclient->CurrentTime, this));
 				}
 			} else {
 				delete object->PositionalState;
-				object->PositionalState = new PlayerPositionalStateClass(sclient->CurrentTime, this);
+				object->PositionalState = new AvatarPositionalStateClass(sclient->CurrentTime, this);
 			} return(true);
 		} else {
 			if (object->PositionalState && object->PositionalState->Get_Type() == 8) {
-				ShipPositionalStateClass *ship = (ShipPositionalStateClass *)object->PositionalState; ship->Unknown_716140(sclient->CurrentTime, this);
-			} else if (object->PositionalState && object->PositionalState->Unknown_2C()) {
-				PositionalStateClass *state = object->PositionalState->Unknown_28();
+				ShipPositionalStateClass *ship = (ShipPositionalStateClass *)object->PositionalState; ship->Update(sclient->CurrentTime, this);	// NAME 2 builder: the object's ship state
+			} else if (object->PositionalState && object->PositionalState->Is_Client_Side()) {
+				PositionalStateClass *state = object->PositionalState->Get_Old_State();	// NAME 2 builder: the state under a client-side one
 				if (state && state->Get_Type() == 8) {
-					((ShipPositionalStateClass *)state)->Unknown_716140(sclient->CurrentTime, this);
+					((ShipPositionalStateClass *)state)->Update(sclient->CurrentTime, this);
 				} else {
 					delete state;
-					object->PositionalState->Unknown_24(new ShipPositionalStateClass(sclient->CurrentTime, this));
+					object->PositionalState->Set_Old_State(new ShipPositionalStateClass(sclient->CurrentTime, this));
 				}
 			} else {
 				delete object->PositionalState;
@@ -1154,29 +1154,29 @@ bool FormationPositionalUpdatePacketClass::Process_Packet(void *instance)
 				requests = 0;
 			}
 			if (object->PositionalState && object->PositionalState->Get_Type() == 4) {
-				((PlayerPositionalStateClass *)object->PositionalState)->Unknown_717400(this, sclient);
-			} else if (object->PositionalState && object->PositionalState->Unknown_2C()) {
-				PositionalStateClass *state = object->PositionalState->Unknown_28();
+				((AvatarPositionalStateClass *)object->PositionalState)->Unknown_717400(this, sclient);
+			} else if (object->PositionalState && object->PositionalState->Is_Client_Side()) {
+				PositionalStateClass *state = object->PositionalState->Get_Old_State();	// NAME 2 builder: the state under a client-side one
 				if (state && state->Get_Type() == 4) {
-					((PlayerPositionalStateClass *)state)->Unknown_717400(this, sclient);
+					((AvatarPositionalStateClass *)state)->Unknown_717400(this, sclient);
 				} else {
 					delete state;
-					object->PositionalState->Unknown_24(new PlayerPositionalStateClass(sclient, this));
+					object->PositionalState->Set_Old_State(new AvatarPositionalStateClass(sclient, this));
 				}
 			} else {
 				delete object->PositionalState;
-				object->PositionalState = new PlayerPositionalStateClass(sclient, this);
+				object->PositionalState = new AvatarPositionalStateClass(sclient, this);
 			} return(true);
 		} else {
 			if (object->PositionalState && object->PositionalState->Get_Type() == 8) {
 				((ShipPositionalStateClass *)object->PositionalState)->Unknown_716220(sclient, this);
-			} else if (object->PositionalState && object->PositionalState->Unknown_2C()) {
-				PositionalStateClass *state = object->PositionalState->Unknown_28();
+			} else if (object->PositionalState && object->PositionalState->Is_Client_Side()) {
+				PositionalStateClass *state = object->PositionalState->Get_Old_State();	// NAME 2 builder: the state under a client-side one
 				if (state && state->Get_Type() == 8) {
 					((ShipPositionalStateClass *)state)->Unknown_716220(sclient, this);
 				} else {
 					delete state;
-					object->PositionalState->Unknown_24(new ShipPositionalStateClass(sclient, this));
+					object->PositionalState->Set_Old_State(new ShipPositionalStateClass(sclient, this));
 				}
 			} else {
 				delete object->PositionalState;
@@ -1285,7 +1285,7 @@ bool InitRenderStatePacketClass::Process_Packet(void *instance)
 	SpaceClientClass *sclient = (SpaceClientClass *)instance;
 	ClientObjectClass *object = sclient->Find_Object(GameID);
 	if (object && object->RenderObject->Class_ID() == RSTRACK_CLASSID) {
-		RsTrackClass *track = (RsTrackClass *)object->RenderObject;
+		RenderStateTrackerClass *track = (RenderStateTrackerClass *)object->RenderObject;	// NAME 2 builder
 		track->Unknown_460880(RenderStateID, LinkID);
 	}
 	return(true);
@@ -1298,7 +1298,7 @@ bool ActivateRenderStatePacketClass::Process_Packet(void *instance)
 	SpaceClientClass *sclient = (SpaceClientClass *)instance;
 	ClientObjectClass *object = sclient->Find_Object(GameID);
 	if (object && object->RenderObject->Class_ID() == RSTRACK_CLASSID) {
-		((RsTrackClass *)object->RenderObject)->Activate_Render_State(RenderStateID);
+		((RenderStateTrackerClass *)object->RenderObject)->Activate_Render_State(RenderStateID);
 	}
 	return(true);
 }
@@ -1310,7 +1310,7 @@ bool ActivateNextRenderStateOncePacketClass::Process_Packet(void *instance)
 	SpaceClientClass *sclient = (SpaceClientClass *)instance;
 	ClientObjectClass *object = sclient->Find_Object(GameID);
 	if (object && object->RenderObject->Class_ID() == RSTRACK_CLASSID) {
-		((RsTrackClass *)object->RenderObject)->Activate_Next_Render_State(RenderStateID);
+		((RenderStateTrackerClass *)object->RenderObject)->Activate_Next_Render_State(RenderStateID);
 	}
 	return(true);
 }
@@ -1322,7 +1322,7 @@ bool DeactivateRenderStatePacketClass::Process_Packet(void *instance)
 	SpaceClientClass *sclient = (SpaceClientClass *)instance;
 	ClientObjectClass *object = sclient->Find_Object(GameID);
 	if (object && object->RenderObject->Class_ID() == RSTRACK_CLASSID) {
-		((RsTrackClass *)object->RenderObject)->Deactivate_Render_State(RenderStateID);
+		((RenderStateTrackerClass *)object->RenderObject)->Deactivate_Render_State(RenderStateID);
 	}
 	return(true);
 }
@@ -2076,7 +2076,7 @@ bool JobListPacketClass::Process_Packet(void *instance)
 	WWPROFILE("JobListPacketClass::Process_Packet()");
 	SpaceClientClass *sclient = (SpaceClientClass *)((ClientClass *)instance)->As_Space_Client();
 	if (sclient->StarbaseView) {
-		RefCountPtr<UIJobsClass> jobs = sclient->StarbaseView->Get_Jobs();	// NAME 2 builder: what it holds
+		RefCountPtr<JobsInterface> jobs = sclient->StarbaseView->Get_Jobs();	// NAME 2 builder: what it holds
 		if (jobs) {
 			jobs->Unknown_5A3BC0(this);
 		}
@@ -2090,7 +2090,7 @@ bool JobDescriptionPacketClass::Process_Packet(void *instance)
 	WWPROFILE("JobDescriptionPacketClass::Process_Packet()");
 	SpaceClientClass *sclient = (SpaceClientClass *)((ClientClass *)instance)->As_Space_Client();
 	if (sclient->StarbaseView) {
-		RefCountPtr<UIJobsClass> jobs = sclient->StarbaseView->Get_Jobs();	// NAME 2 builder: what it holds
+		RefCountPtr<JobsInterface> jobs = sclient->StarbaseView->Get_Jobs();	// NAME 2 builder: what it holds
 		if (jobs) {
 			jobs->On_Job_Description(this);
 		}
@@ -2104,7 +2104,7 @@ bool JobDeletePacketClass::Process_Packet(void *instance)
 	WWPROFILE("JobDeletePacketClass::Process_Packet()");
 	SpaceClientClass *sclient = (SpaceClientClass *)((ClientClass *)instance)->As_Space_Client();
 	if (sclient->StarbaseView) {
-		RefCountPtr<UIJobsClass> jobs = sclient->StarbaseView->Get_Jobs();	// NAME 2 builder: what it holds
+		RefCountPtr<JobsInterface> jobs = sclient->StarbaseView->Get_Jobs();	// NAME 2 builder: what it holds
 		if (jobs) {
 			jobs->On_Job_Delete(JobID);
 		}
@@ -2118,7 +2118,7 @@ bool JobAcceptReplyPacketClass::Process_Packet(void *instance)
 	WWPROFILE("JobAcceptReplyPacketClass::Process_Packet()");
 	SpaceClientClass *sclient = (SpaceClientClass *)((ClientClass *)instance)->As_Space_Client();
 	if (sclient->StarbaseView) {
-		RefCountPtr<UIJobsClass> jobs = sclient->StarbaseView->Get_Jobs();	// NAME 2 builder: what it holds
+		RefCountPtr<JobsInterface> jobs = sclient->StarbaseView->Get_Jobs();	// NAME 2 builder: what it holds
 		if (jobs) {
 			jobs->On_Job_Accept_Reply(this);
 		}
@@ -2416,7 +2416,7 @@ bool NoteListPacketClass::Process_Packet(void *instance)
 #include "ui_radio_list.h"
 #include "ui_radio_admin.h"
 
-#include "ui_guild.h"	// UIGuildClass, the guild window (the chat panel's +0xE0): CLIENT_CHAT_EVENT 165 calls 0x81BF40 on 'guild'
+#include "ui_guild.h"	// GuildInterface, the guild window (the chat panel's +0xE0): CLIENT_CHAT_EVENT 165 calls 0x81BF40 on 'guild'
 
 
 
@@ -2478,14 +2478,14 @@ bool NoteListPacketClass::Process_Packet(void *instance)
 #include "..\packets\pkmessagechatstream.h"
 #include "..\packets\pktrade.h"
 // The chat panel's +0xF8 window FIND_MEMBER 83 reaches through slot +0x90: ui_groupopt.cpp's (0x59AE90 returns it), whose GroupFindWindow is ui_groupfind.cpp's list
-#include "ui_groupopt.h"	// UIGroupOptClass (ui_chat_panel.cpp's 0x569A00 opens it for 'Find / Leave'); ui_groupfind.h's UIGroupFindClass (its 0x59A400 while it is active)
+#include "ui_groupopt.h"	// GroupOptionsInterface (ui_chat_panel.cpp's 0x569A00 opens it for 'Find / Leave'); ui_groupfind.h's FindMembersInterface (its 0x59A400 while it is active)
 
 
 
+// A group member's status line ('<S>' then the member index 0 / 1, the name up to '`', the status after it) handed to the group window; true when the message was one (the client calls the name's range constructor 0x73F680 out of line: this layer, written in place, inlines it)
+static inline bool Group_Status(SpaceClientClass *sclient, const char *message) { int index; if (message[0] == '<' && message[1] == 'S' && message[2] == '>' && message[3] && (index = message[3] - '0') >= 0 && index <= 1) { const char *end = strchr(message + 4, '`'); if (end) { std::string name(message + 4, end); if (sclient->MainView->Group) { sclient->MainView->Group->Unknown_597080(end + 1, name.c_str(), index); } return(true); } } return(false); }	// NAME 2 builder [Group_Status, sclient, message, index, end, name]: what it handles, the client, the chat text, the member index (0 / 1), the name's end ('`'), the member's name
 
-static inline void Group_Status(SpaceClientClass *sclient, const char *first, const char *last, int index) { std::string name(first, last); if (sclient->MainView->Group) { sclient->MainView->Group->Unknown_597080(last + 1, name.c_str(), index); } }
-
-// NOT EXACT: inline-budget (masked residue 287; the cases in the client's jump-table target order; the group status block in an inline helper (the client calls the range constructor 0x73F680 out of line at the top level: a missing source layer, workflow 3.1.1) and 16 dead Unknown54.size() reads after its call take its nested budget (D272); case 7 jumps into case 8's guild block as the client does (goto); d8 / dc as locals after the channel copy (on the from line: 287) give the client's whole unwind map (all 14 states' funclet slots, frame 0x558; S2, C52), FB5's four dead reads after cases 22 and 9 removed with them (C5); left: the tail merges (case 3's Group / Guild snprintf, cases 19-22 / 27), case 4; attempts.py show 0x73B150)
+// NOT EXACT: inline-budget (masked residue 134, was 287: five snprintf arguments read through their members' inline c_str() in place of the from / text locals, cases 1, 4 (else), 6, 22 and 19 (OH2: 153 -> 134): the client's inline budget (SB2 2026-12-04, IB's argument-position lever); the cases in the client's jump-table target order; the group status parse (the <S>N test, strchr, the name, the group call) as one inline layer returning whether it handled the line: the client calls the name's range constructor 0x73F680 out of line (a missing source layer, workflow 3.1.1) and its copy in case 22 calls _Tidy as the client's (OH2 2026-12-04, 158 -> 153: it replaces the name-and-call layer and its 16 dead reads, which held 0x73F680 but kept case 22's _Tidy inline); case 7 jumps into case 8's guild block as the client does (goto); d8 / dc as locals after the channel copy (on the from line: 287) give the client's whole unwind map (all 14 states' funclet slots, frame 0x558; S2, C52), FB5's four dead reads after cases 22 and 9 removed with them (C5); left: the 19-22 / 27 snprintf tail (the client's home is case 27's, ours case 22's own through its c_str() sender), case 4's private snprintf tail, the panel test's early d8 / dc loads; OH2 2026-12-04: the five c_str() sites are not the client's reads (it loads the from / text slots there): they stand in for the register choices that stop the client's cross-jumps, and without them 0x73F680 inlines again; case 4's Unknown_74D990 written in both branches is the client's (each branch's own lea before the join at push 3) but tips the frame (a zero register); attempts.py show 0x73B150)
 // 0x73B150
 bool ClientChatEventPacketClass::Process_Packet(void *instance)
 {
@@ -2493,29 +2493,29 @@ bool ClientChatEventPacketClass::Process_Packet(void *instance)
 	SpaceClientClass *sclient = (SpaceClientClass *)instance;
 	FAIL_IF(!sclient) return(true);
 	if (Unknown0C == 3 && !strnicmp(Unknown44.c_str(), "group", 5)) {
-		const char *message = Unknown54.c_str();
-		int index;
-		if (message[0] == '<' && message[1] == 'S' && message[2] == '>' && message[3] && (index = message[3] - '0') >= 0 && index <= 1) {
-			const char *end = strchr(message + 4, '`');
-			if (end) {
-				Group_Status(sclient, message + 4, end, index); Unknown54.size(); Unknown54.size(); Unknown54.size(); Unknown54.size(); Unknown54.size(); Unknown54.size(); Unknown54.size(); Unknown54.size(); Unknown54.size(); Unknown54.size(); Unknown54.size(); Unknown54.size(); Unknown54.size(); Unknown54.size(); Unknown54.size(); Unknown54.size();
-
-
-
-				return(true);
-			}
+		if (Group_Status(sclient, Unknown54.c_str())) {
+			return(true);
 		}
 	}
+
+
+
+
+
+
+
+
+
 	ChatPanelInterface *panel = sclient->ChatPanel.Peek();
 	if (!panel) return(true);
 
 
-	UIRadioListClass *e4 = panel->UnknownE4;
-	UIRadioAdminClass *e8 = panel->UnknownE8;
+	RadioListInterface *e4 = panel->UnknownE4;  // NAME 2 builder
+	RadioAdminInterface *e8 = panel->UnknownE8;  // NAME 2 builder
 	std::string channel(Unknown44);
 	unsigned pos = channel.find('`');
 	if (pos != std::string::npos) channel.resize(pos);
-	const char *from = Unknown24.c_str(); PlayerOptionsInterface *d8 = panel->UnknownD8; UIFriendsClass *dc = panel->UnknownDC;  // NAME 2 builder [from, d8, dc]: the sender (Unknown24) and the panel members they copy (+0xD8, +0xDC)
+	const char *from = Unknown24.c_str(); PlayerOptionsInterface *d8 = panel->UnknownD8; FriendsInterface *dc = panel->UnknownDC;  // NAME 2 builder [from, d8, dc]: the sender (Unknown24) and the panel members they copy (+0xD8, +0xDC)
 	const char *name = Unknown14.c_str();
 	const char *target = Unknown34.c_str();
 	const char *chan = channel.c_str();
@@ -2524,7 +2524,7 @@ bool ClientChatEventPacketClass::Process_Packet(void *instance)
 	buffer[0] = 0;
 	switch (Unknown0C) {
 		case 1:
-			_snprintf(buffer, sizeof(buffer), "%s logged in.", from);
+			_snprintf(buffer, sizeof(buffer), "%s logged in.", Unknown24.c_str());
 			sclient->Unknown_74D990(0, buffer, 0);
 			return(true);
 		case 2:
@@ -2586,7 +2586,7 @@ bool ClientChatEventPacketClass::Process_Packet(void *instance)
 					_snprintf(buffer, sizeof(buffer), "%s (private): %s", from, text);
 				} else {
 					panel->Unknown_565D80(Unknown14.c_str());
-					_snprintf(buffer, sizeof(buffer), "%s (private): %s", from, text);
+					_snprintf(buffer, sizeof(buffer), "%s (private): %s", from, Unknown54.c_str());
 				}
 				sclient->Unknown_74D990(3, buffer, 0);
 				sclient->Unknown_750F70(name, 3);
@@ -2597,7 +2597,7 @@ bool ClientChatEventPacketClass::Process_Packet(void *instance)
 			}
 			return(true);
 		case 6:
-			_snprintf(buffer, sizeof(buffer), "[system] %s: %s", from, text);
+			_snprintf(buffer, sizeof(buffer), "[system] %s: %s", from, Unknown54.c_str());
 			break;
 		case 7:
 			if (!strnicmp(chan, "Sector", 6)) return(true);
@@ -2612,7 +2612,7 @@ bool ClientChatEventPacketClass::Process_Packet(void *instance)
 			if (!strnicmp(chan, "Sector", 6)) return(true);
 			panel->Unknown_5679A0(8, std::string(chan), std::string(name), Unknown10 != 0);
 			if (e8) {
-				e8->Remove_Member(Get_Unknown14());
+				e8->Remove_Player(Get_Unknown14());
 			} else if (e4) {
 				e4->Unknown_5E9160(1, Get_Unknown14());
 			}
@@ -2633,7 +2633,7 @@ bool ClientChatEventPacketClass::Process_Packet(void *instance)
 			if (d8) {
 				d8->Unknown_5DA780(Get_Unknown54());
 			}
-			_snprintf(buffer, sizeof(buffer), "%s is now ignoring %s.", from, text);
+			_snprintf(buffer, sizeof(buffer), "%s is now ignoring %s.", from, Unknown54.c_str());
 			sclient->Unknown_74D990(0, buffer, 0);
 			return(true);
 		case 20:
@@ -2652,9 +2652,9 @@ bool ClientChatEventPacketClass::Process_Packet(void *instance)
 			return(true);
 		case 22:
 			if (dc) {
-				dc->Remove_Friend(Get_Unknown54());
+				dc->Remove_Player(Get_Unknown54());
 			}
-			_snprintf(buffer, sizeof(buffer), "%s is no longer friends with %s.", from, text);
+			_snprintf(buffer, sizeof(buffer), "%s is no longer friends with %s.", Unknown24.c_str(), text);
 			sclient->Unknown_74D990(0, buffer, 0);
 			return(true);
 		case 27:
@@ -2676,7 +2676,7 @@ bool ClientChatEventPacketClass::Process_Packet(void *instance)
 				e4->Unknown_5E9160(1, Get_Unknown54());
 			}
 			if (e8) {
-				e8->Remove_Member(Get_Unknown54());
+				e8->Remove_Player(Get_Unknown54());
 			}
 			_snprintf(buffer, sizeof(buffer), "[%s] %s banned %s.", chan, from, text);
 			break;
@@ -2688,7 +2688,7 @@ bool ClientChatEventPacketClass::Process_Packet(void *instance)
 				e4->Unknown_5E9160(1, Get_Unknown54());
 			}
 			if (e8) {
-				e8->Remove_Member(Get_Unknown54());
+				e8->Remove_Player(Get_Unknown54());
 			}
 			_snprintf(buffer, sizeof(buffer), "[%s] %s kicked %s.", chan, from, target);
 			break;
@@ -2817,7 +2817,7 @@ bool FindMemberPacketClass::Process_Packet(void *instance)
 	SpaceClientClass *sclient = (SpaceClientClass *)((ClientClass *)instance)->As_Space_Client();
 	ChatPanelInterface *panel = sclient->ChatPanel.Peek();
 	if (panel == NULL || panel->Get_UnknownF8() == NULL) return(true);
-	UIGroupOptClass *find = panel->Get_UnknownF8().Peek()->Unknown_90();	// NAME 2 builder: the group window found
+	GroupOptionsInterface *find = panel->Get_UnknownF8().Peek()->Unknown_90();	// NAME 2 builder: the group window found
 	if (!find) return(true);
 	if (find->GroupFindWindow && find->GroupFindWindow->Is_Active()) {
 		find->GroupFindWindow->Unknown_59A400(this);
@@ -2853,16 +2853,16 @@ bool ClientChatListPacketClass::Process_Packet(void *instance)
 	if (!panel) return(true); Unknown20.size(); Unknown20.size(); Unknown20.size(); Unknown20.size(); Unknown20.size(); Unknown20.size(); Unknown20.size(); Unknown20.size();
 	switch (Unknown0C) {
 		case 0: {
-			UIFriendsClass *friends = panel->UnknownDC; if (friends) { friends->Unknown_5913E0(Unknown20, Unknown30); goto done; } }
+			FriendsInterface *friends = panel->UnknownDC; if (friends) { friends->Unknown_5913E0(Unknown20, Unknown30); goto done; } }  // NAME 2 builder
 			break;
 		case 1: {
 			PlayerOptionsInterface *d8 = panel->UnknownD8; if (d8) { d8->Unknown_5DA600(Unknown20); goto done; } }
 			break;
 		case 3: {
-			UIRadioListClass *e4 = panel->UnknownE4; if (e4 && e4->State == 0) { e4->Set_Channel_List(0, Unknown20); goto done; } }
+			RadioListInterface *e4 = panel->UnknownE4; if (e4 && e4->State == 0) { e4->Set_Channel_List(0, Unknown20); goto done; } }  // NAME 2 builder
 			break;
 		case 2: {
-			UIRadioListClass *e4 = panel->UnknownE4; UIRadioAdminClass *e8 = panel->UnknownE8; if (e4 && e4->State == 1) { e4->Set_Channel_List(1, Unknown20); goto done; }
+			RadioListInterface *e4 = panel->UnknownE4; RadioAdminInterface *e8 = panel->UnknownE8; if (e4 && e4->State == 1) { e4->Set_Channel_List(1, Unknown20); goto done; }  // NAME 2 builder [e8 2]
 			if (e8) { e8->Set_Member_List(Unknown20); goto done; } }
 			break;
 		default:
@@ -3348,9 +3348,9 @@ bool GuildRankNamesSectorPacket::Process_Packet(void *instance)
 
 #include "..\packets\pkgmviewmissionlog.h"
 #include "..\packets\pkgmeditplayerinventory.h"
-// the GM tools' interfaces the GM packets make (InterfaceClass objects; their files unknown), declared as far as the handlers call them
-#include "unknown_6b2460.h"	// the GM tools' mission log window (GM_VIEW_MISSION_LOG 235 makes it)
-#include "unknown_6af220.h"	// the GM tools' player inventory window (GM_EDIT_PLAYER_INVENTORY 234 makes it)
+// the GM tools' interfaces the GM packets make (InterfaceMemberClass objects; their files unknown), declared as far as the handlers call them
+#include "ui_gm_view_missions.h"	// the GM tools' mission log window (GM_VIEW_MISSION_LOG 235 makes it)
+#include "ui_gm_edit_inv.h"	// the GM tools' player inventory window (GM_EDIT_PLAYER_INVENTORY 234 makes it)
 // 0x73EEF0
 bool GuildGMRenameConfirmSectorPacket::Process_Packet(void *instance)
 {	WWPROFILE("GuildGMRenameConfirmSectorPacket::Process_Packet"); SpaceClientClass *sclient = (SpaceClientClass *)instance;	// (one line: the FAIL_IF sits on the client's line 3357)
@@ -3371,9 +3371,9 @@ bool GMViewMissionLogPacketClass::Process_Packet(void *instance)
 {
 	SpaceClientClass *sclient = (SpaceClientClass *)instance;
 	FAIL_IF(sclient == 0) return(true);
-	Unknown6B2460Class *ui = new Unknown6B2460Class(sclient);
-	ui->Unknown_54();
-	if (sclient->Is_In_Space()) ui->Unknown_7C(sclient->StarbaseView, 1); else ui->Unknown_7C(sclient->MainView, 1);
+	GMViewMissionsInterfaceClass *ui = new GMViewMissionsInterfaceClass(sclient);  // NAME 2 builder [ui 2]
+	ui->One_Time();
+	if (sclient->Is_In_Space()) ui->Change_View(sclient->StarbaseView, 1); else ui->Change_View(sclient->MainView, 1);
 	ui->Set_Mission_List(Unknown0C, &Strings);
 	return(true);
 }
@@ -3391,9 +3391,9 @@ bool GMEditPlayerInventoryPacketClass::Process_Packet(void *instance)
 {
 	SpaceClientClass *sclient = (SpaceClientClass *)instance;
 	FAIL_IF(sclient == 0) return(true);
-	GMInventoryWindowClass *ui = new GMInventoryWindowClass(sclient);
-	ui->Unknown_54();
-	if (sclient->Is_In_Space()) ui->Unknown_7C(sclient->StarbaseView, 1); else ui->Unknown_7C(sclient->MainView, 1);
+	GMEditInvInterfaceClass *ui = new GMEditInvInterfaceClass(sclient);  // NAME 2 builder [ui 2]
+	ui->One_Time();
+	if (sclient->Is_In_Space()) ui->Change_View(sclient->StarbaseView, 1); else ui->Change_View(sclient->MainView, 1);
 	ui->Set_Inventory(Unknown0C, &Strings);
 	return(true);
 }
@@ -3423,7 +3423,7 @@ bool RecustomizeShipStartPacketClass::Process_Packet(void *instance)
 	StarbaseShipCustomizeInterface *ship_ui = sclient->StarbaseView->ShipUI.Peek();	// NAME 2 builder: what it holds
 
 	FAIL_IF(!ship_ui) return(true);
-	ship_ui->Unknown_61F250(&Desc, &Cost, Unknown1A4, Unknown1A8, Unknown1AC, Unknown1B0);
+	ship_ui->Start_Recustomize(&Desc, &Cost, Unknown1A4, Unknown1A8, Unknown1AC, Unknown1B0);
 	return(true);
 }
 
@@ -3453,7 +3453,7 @@ bool RecustomizeAvatarUpdatePacketClass::Process_Packet(void *instance)
 /*
 **	Reconstruction notes
 **
-**	cpacket.cpp holds the client side of the packets: each class's UnknownPacketBaseClass slot +0x08 override,
+**	cpacket.cpp holds the client side of the packets: each class's VirtualPacketClass slot +0x08 override,
 **	Process_Packet(void *), which SpaceClientClass::Process_Packets 0x7427C0 calls with the SpaceClientClass (a true
 **	return deletes the packet). The client's handlers are 0x7333B0-0x73F680 (99 classes, 109
 **	functions with the helpers); the classes are declared in app\packets (their own headers or

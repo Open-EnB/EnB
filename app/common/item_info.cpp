@@ -269,17 +269,17 @@ int ItemInfoClass::Get_Size()
 void ItemInfoClass::Write(PacketClass *raw)
 {
 	unsigned char count = Fields.size();
-	raw->Add(&count, sizeof(count));
+	raw->Add_Data(&count, sizeof(count));
 	for (std::vector<ItemFieldStruct>::iterator field = Fields.begin(); field != Fields.end(); ++field) {
-		raw->Add(&field->ItemInfo, sizeof(field->ItemInfo));
+		raw->Add_Data(&field->ItemInfo, sizeof(field->ItemInfo));
 		if (_ItemField.Is_Int(field->ItemInfo)) {
-			raw->Add(&field->Int, sizeof(field->Int));
+			raw->Add_Data(&field->Int, sizeof(field->Int));
 		} else if (_ItemField.Is_Float(field->ItemInfo)) {
-			raw->Add(&field->Float, sizeof(field->Float));
+			raw->Add_Data(&field->Float, sizeof(field->Float));
 		} else if (_ItemField.Is_String(field->ItemInfo)) {
 			short length = strlen(field->String) + 1;
-			raw->Add(&length, sizeof(length));
-			raw->Add(field->String, length);
+			raw->Add_Data(&length, sizeof(length));
+			raw->Add_Data(field->String, length);
 		} else {
 
 
@@ -299,20 +299,20 @@ void ItemInfoClass::Write(PacketClass *raw)
 void ItemInfoClass::Read(PacketClass *raw)
 {
 	unsigned char count = 0;
-	raw->Get(&count, sizeof(count));
+	raw->Get_Data(&count, sizeof(count));
 	Fields.reserve(count);
 	for (int i = 0; i < count; i++) {
 		ItemFieldStruct field;
-		raw->Get(&field.ItemInfo, sizeof(field.ItemInfo));
+		raw->Get_Data(&field.ItemInfo, sizeof(field.ItemInfo));
 		if (_ItemField.Is_Int(field.ItemInfo)) {
-			raw->Get(&field.Int, sizeof(field.Int));
+			raw->Get_Data(&field.Int, sizeof(field.Int));
 		} else if (_ItemField.Is_Float(field.ItemInfo)) {
-			raw->Get(&field.Float, sizeof(field.Float));
+			raw->Get_Data(&field.Float, sizeof(field.Float));
 		} else if (_ItemField.Is_String(field.ItemInfo)) {
 			short length;
-			raw->Get(&length, sizeof(length));
+			raw->Get_Data(&length, sizeof(length));
 			field.String = new char[length];
-			raw->Get(field.String, length);
+			raw->Get_Data(field.String, length);
 		} else {
 
 

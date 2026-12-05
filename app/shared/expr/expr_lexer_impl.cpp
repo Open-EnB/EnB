@@ -47,7 +47,7 @@ ExprLexerToken ExprLexerImpl::Get_Token() const
 
 
 // @0x4C50F0
-bool ExprLexerImpl::Has_Token()
+bool ExprLexerImpl::Has_Token() const
 {
 	return m_token.Is_Valid();
 }

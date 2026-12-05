@@ -181,7 +181,7 @@ void HTMLViewer::Layout(void)
 		if (!Links.getPointer(&link, i))
 			link = NULL;
 		if (strcmp(link->Name, Url) == 0) {
-			HtmlAttributeClass attributes;
+			TagSet attributes;  // NAME 2 builder
 			char buffer[64];
 			sprintf(buffer, "%d", 10);
 			attributes.Set("Horizontal_Padding", buffer);
@@ -477,8 +477,8 @@ int HTMLViewer::Parse(HtmlLinkStruct *link, HtmlBlockClass *block, int offset)
 	ArrayList<HtmlBlockClass *> rowcells;
 	ArrayList<int> colwidths;
 	int column = 0;
-	HtmlAttributeClass tableattrs;
-	HtmlAttributeClass rowattrs;
+	TagSet tableattrs;  // NAME 2 builder
+	TagSet rowattrs;  // NAME 2 builder
 	char buffer[128];
 
 
@@ -757,7 +757,7 @@ int HTMLViewer::Parse(HtmlLinkStruct *link, HtmlBlockClass *block, int offset)
 				rowattrs.Clear();
 			} else if (strcmp(name.get(), "td") == 0) {
 				CellDepth++;
-				HtmlAttributeClass cellattrs;
+				TagSet cellattrs;  // NAME 2 builder
 				Wstring key;
 				Wstring value; char *end;
 				while (true) { if ((pos = tag.getToken(pos, " =\t\r\n", key)) == -1) break; if ((pos = Get_Value(pos, tag, value)) == -1) break;
@@ -796,7 +796,7 @@ int HTMLViewer::Parse(HtmlLinkStruct *link, HtmlBlockClass *block, int offset)
 					cellattrs.Set("Border", buffer);
 					border = 1;
 				}
-				HtmlAttributeClass attributes;
+				TagSet attributes;  // NAME 2 builder
 				attributes.Add_All(tableattrs);
 				attributes.Add_All(rowattrs);
 				attributes.Add_All(cellattrs);
@@ -1837,7 +1837,7 @@ static int Get_Value(int offset, Wstring &tag, Wstring &value)
 **	  field before an out-of-line call in one expression (Click, Draw_Block); the RECTs are filled bottom,
 **	  top, left, right. NOT EXACT: 0x7767A0 Draw_Item (its Text loop setup; one exit gives the
 **	  late pushes); Hit_Test (its loop top) was too until it went exact; Render and Add_Text exact.
-**	* HV3 (2026-11-01): the parser Parse 0x7710D0, NOT EXACT (0x7710D0, functional, D64, from the pseudocode): an
+**	* HV3 (2026-11-01): the parser Parse 0x7710D0, NOT EXACT (0x7710D0, shape: explain.py, 205 masked rows; written from the pseudocode, behaviour the client's): an
 **	  if / else chain of tag names (p, font, br, a, title, i, b / strong, center, table, tr, td, h1-h4, /hN,
 **	  body, hr, ul, li, img); <td> lays its cell out in a child block by recursing, and </td> returns the
 **	  characters used. Its assert (body background with no link of that name) on line 926. Get_Value

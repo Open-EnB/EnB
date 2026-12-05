@@ -25,7 +25,7 @@ public:
 	~ObserverSubjectClass();									// 0x49E950
 	void Attach(ObserverClass *observer) { Observers.Add(observer); } void Detach(ObserverClass *observer) { Observers.Delete(observer); }	// (inline: the 3-D movie view's 0x7EFD00 calls the vector's Add out of line with a copy of the pointer; the shortcut bar's destructor 0x611220 inlines the Delete on its mesh with no null test, a member call)  // NAME 3 agree qwen+sonnet [observer 1 neutral]: what they do / what it is
 	void Unknown_49EA60();								// 0x49EA60: every observer told to detach, last first (inlined in the destructor)
-	void Unknown_49EAB0(void *event);					// 0x49EAB0: event to each observer, last first (ui_proc.cpp's 0x5DCCE0 passes { process, event, arg })  // NAME 1 [event]: neutral
+	void Notify_Observers(void *event);					// 0x49EAB0: event to each observer, last first (ui_proc.cpp's 0x5DCCE0 passes { process, event, arg })  // NAME 5 thunk probable [event 2 builder]; was Unknown_49EAB0: chance 0.0027 (SL, run 2026-12-04; tryname.py hits)
 
 	DynamicVectorClass<ObserverClass *> Observers;		// +0x00  // NAME 3 agree qwen+sonnet: the assert's 'Observers.Count()' (l.102)
 };

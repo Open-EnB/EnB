@@ -57,18 +57,18 @@ static const char *VaultFilterNames[] = {	// NAME 3 agree qwen+sonnet: neutral (
 	NULL
 };
 
-// the dead FilterName.size() (D272, no bytes) sends FilterName("")'s _Eos out of line and inlines the Get_String assignment's, as the client
+// the option manager through its inline Get_Instance() spends the unit that sends FilterName("")'s _Eos out of line and inlines the Get_String assignment's, as the client (one unit anywhere between the two sites)
 // 0x656FF0
 VaultInterface::VaultInterface(SpaceClientClass *client) :
-	UIInvClass(client, 17),
+	InventoryInterface(client, 17),
 	SortIndex(0),
 	SortReverse(false), FilterName("")
 {
-	FilterName.size();
+
 	for (int i = 0; i < NUM_BUTTONS; i++) {
 		Buttons3[i] = NULL;
 	}
-	OptionManagerClass *options = OptionManagerClass::Instance; if (options) {
+	OptionManagerClass *options = OptionManagerClass::Get_Instance(); if (options) {	// NAME 2 builder: what it holds
 		SortIndex = options->Get_Bool("Inv_Sort_Vault");
 		SortReverse = options->Get_Bool("Inv_Sort_Vault_Reverse");
 		FilterName = options->Get_String("Inv_Filter_Vault");
@@ -108,9 +108,9 @@ VaultInterface::~VaultInterface()	// NAME 5 thunk C
 
 // the button id written i + N at each use (no id local): the client's induction order (slot, name, id)
 // 0x657430
-void VaultInterface::Unknown_54()	// NAME 1 neutral
+void VaultInterface::One_Time()	// NAME 1 neutral
 {
-	UIInvClass::Unknown_54();
+	InventoryInterface::One_Time();
 	InterfaceMesh = Create_Get(WW3DAssetManager::Get_Instance()->Create_Render_Obj("VAULT00"));
 	FAIL_IF(!InterfaceMesh) return;
 	TheFontManager->Add(InterfaceMesh.Peek());
@@ -144,14 +144,14 @@ void VaultInterface::Unknown_54()	// NAME 1 neutral
 		robj->Release_Ref();
 		Unknown64.Unknown_6870E0(Buttons3[i], i + 37, View, 1, 0);
 	}
-	Filter = Create_NEW(new UIComboBoxClass(this, Client->As_Space_Client(), InterfaceMesh.Peek(), "filter", 0x2B, 0x2A, 0x19, 0xC, "Combo01"));
+	Filter = Create_NEW(new ComboboxInterface(this, Client->As_Space_Client(), InterfaceMesh.Peek(), "filter", 0x2B, 0x2A, 0x19, 0xC, "Combo01"));
 	Filter->Set_Parent(this);
-	Filter->Unknown_54();
+	Filter->One_Time();
 	Filter->Add_Items(VaultFilterNames);
 	Filter->Select_By_Text(FilterName.c_str());
 	Filter->Hide_Arrow(true);
 	Filter->Set_Label("Filter");
-	Unknown_62F620(FilterName.c_str());
+	Set_Filter(FilterName.c_str());
 	GadgetInvSlider *slider = new GadgetInvSlider(this, NULL);
 	slider->Set_Sort_Order(first);
 	slider->Attach(InterfaceMesh, false, 0);
@@ -175,7 +175,7 @@ void VaultInterface::Activate()
 {
 	FAIL_IF(!InterfaceMesh) return;
 	if (!Active) {
-		UIInvClass::Activate();
+		InventoryInterface::Activate();
 		Filter->Activate();
 		Client->As_Space_Client()->GadgetList->Has_Gadgets(this);
 	}
@@ -189,24 +189,24 @@ void VaultInterface::Deactivate()
 			OptionManagerClass::Instance->Save();
 		}
 		Filter->Deactivate();
-		UIInvClass::Deactivate();
+		InventoryInterface::Deactivate();
 	}
 }
 
 // 0x657A30
-void VaultInterface::Unknown_60()	// NAME 1 neutral
+void VaultInterface::Update_Render()	// NAME 1 neutral
 {
-	Filter->Unknown_60();
-	UIInvClass::Unknown_60();
+	Filter->Update_Render();
+	InventoryInterface::Update_Render();
 }
 
 // 0x657A60
-void VaultInterface::Unknown_7C(UIViewClass *view, bool arg)	// NAME 1 neutral
+void VaultInterface::Change_View(UIViewClass *view, bool arg)	// NAME 1 neutral
 {
 	if (View != view) {
-		UIInvClass::Unknown_7C(view, arg);
+		InventoryInterface::Change_View(view, arg);
 		if (Filter) {
-			Filter->Unknown_7C(view, arg);
+			Filter->Change_View(view, arg);
 		}
 	}
 }
@@ -235,7 +235,7 @@ bool VaultInterface::Process_Input(int key)
 		case 43:
 			break;
 		default:
-			return(UIInvClass::Process_Input(key));
+			return(InventoryInterface::Process_Input(key));
 	}
 	SoundLibrary::Play_2D_Sound("TextClick03.wav", 2);
 	FilterName = Filter->Get_Selected_Text();
@@ -244,7 +244,7 @@ bool VaultInterface::Process_Input(int key)
 		if (option) {
 			option->Value = FilterName.c_str();
 		}
-		Unknown_62F620(FilterName.c_str());
+		Set_Filter(FilterName.c_str());
 		Unknown_B0();
 	}
 	return(true);
@@ -300,7 +300,7 @@ void VaultInterface::Change_Sort(bool reverse)
 **	its own deleting destructor 0x6572C0 (the second and third tables), and ui_verb.cpp's constructor 0x6580B0 opens
 **	the next object. The cargo window's sibling (ui_pda_cargo.cpp): the same members from +0xD0 without the PDA, three
 **	buttons, a slider made and handed to the gadget list without a member.
-**	The constructor: a dead FilterName.size() at the body's top swaps which string site calls _Eos (D272; 22 -> 0 masked,
+**	The constructor: OptionManagerClass::Get_Instance() (one inline unit, NI) swaps which string site calls _Eos (22 -> 0 masked,
 **	2026-11-24; the cargo window's 0x5CF9B0 has the same swap). Not exact (attempts.csv): Unknown_54's
 **	button loop bumps its two pointers in the other order (as 0x5CFE40). Unknown_68's late pushes (shrink-wrapping) came
 **	with the filter's tail nested in `if (FilterName.size() != 0)` (an early return there pushed them at entry);

@@ -11,17 +11,17 @@ ServerReadyPacketClass::ServerReadyPacketClass(long sector, int ip, unsigned sho
 
 ServerReadyPacketClass::ServerReadyPacketClass(PacketClass *raw)
 {
-	raw->Get(&Sector, sizeof(Sector));
-	raw->Get(&IP, sizeof(IP));
-	raw->Get(&Port, sizeof(Port));
+	raw->Get_Data(&Sector, sizeof(Sector));
+	raw->Get_Data(&IP, sizeof(IP));
+	raw->Get_Data(&Port, sizeof(Port));
 }
 
 PacketClass *ServerReadyPacketClass::Encode()
 {
 	PacketClass *raw = new PacketClass(Get_Type(), Get_Data_Size());
-	raw->Add(&Sector, sizeof(Sector));
-	raw->Add(&IP, sizeof(IP));
-	raw->Add(&Port, sizeof(Port));
+	raw->Add_Data(&Sector, sizeof(Sector));
+	raw->Add_Data(&IP, sizeof(IP));
+	raw->Add_Data(&Port, sizeof(Port));
 	return(raw);
 }
 
@@ -30,7 +30,7 @@ int ServerReadyPacketClass::Get_Data_Size()
 	return(sizeof(Sector) + sizeof(IP) + sizeof(Port));
 }
 
-int ServerReadyPacketClass::Print(char *buffer, int)
+int ServerReadyPacketClass::Get_Debug_String(char *buffer, int)  // NAME 5 thunk confirmed [buffer 2]; was Print
 {
 	return(sprintf(buffer, "%s {Sector=%d IP=%x Port=%hd}", "Server_Ready", Sector, IP, Port));
 }

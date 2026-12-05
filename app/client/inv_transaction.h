@@ -14,10 +14,10 @@
 #ifndef INV_TRANSACTION_H
 #define INV_TRANSACTION_H
 
-class SelectGadgetClass;	// gd_selct.h's
+class SelectionGadgetClass;	// gd_selct.h's
 class Unknown65B810ViewClass;	// sclient.h's view (the client at +0x4C)
 class UIViewClass;		// sclient.h's
-class ViewUnknown34Class;
+class DialogBoxInterface;
 
 class InvTransactionClass	// NAME 3 agree qwen+sonnet: (2 d24) / class-from-file (D24) for app\Client\inv_transaction.cpp
 {
@@ -32,8 +32,8 @@ public:
 
 	int State;																	// +0x00 (0 none, 1 the quantity, 2 the query, 3 send)  // NAME 3 agree qwen+sonnet: what it holds
 	Unknown65B810ViewClass *View;												// +0x04  // NAME 2 builder: the FAIL_IF '!View'
-	SelectGadgetClass *QuantityGadget;											// +0x08  // NAME 3 agree qwen+sonnet: the FAIL_IF
-	ViewUnknown34Class *DropQuery;												// +0x0C  // NAME 2 builder: the FAIL_IF
+	SelectionGadgetClass *QuantityGadget;											// +0x08  // NAME 3 agree qwen+sonnet: the FAIL_IF
+	DialogBoxInterface *DropQuery;												// +0x0C  // NAME 2 builder: the FAIL_IF
 	int Num;																	// +0x10  // NAME 2 builder: the FAIL_IF's num
 	int FromInv;																// +0x14  // NAME 3 agree qwen+sonnet: the FAIL_IF's from_inv
 	int FromSlot;																// +0x18  // NAME 3 agree qwen+sonnet: the FAIL_IF's from_slot

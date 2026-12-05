@@ -22,7 +22,7 @@ int ServerStopPacketClass::Get_Data_Size()
 	return(0);
 }
 
-int ServerStopPacketClass::Print(char *buffer, int)
+int ServerStopPacketClass::Get_Debug_String(char *buffer, int)  // NAME 5 thunk confirmed [buffer 2]; was Print
 {
 	return(sprintf(buffer, "%s", "Server_Stop"));
 }

@@ -12,15 +12,15 @@ DecalPacketClass::DecalPacketClass(int game_id, const std::vector<DecalStruct> &
 
 DecalPacketClass::DecalPacketClass(PacketClass *raw)
 {
-	raw->Get(&GameID, sizeof(GameID));
+	raw->Get_Data(&GameID, sizeof(GameID));
 	short count = 0;
-	raw->Get(&count, sizeof(count));
+	raw->Get_Data(&count, sizeof(count));
 	Decals.reserve(count);
 	for (int i = 0; i < count; i++) {
 		DecalStruct decal;
-		raw->Get(&decal.Unknown00, sizeof(decal.Unknown00));
-		raw->Get(&decal.Unknown04, sizeof(decal.Unknown04));
-		raw->Get(&decal.Unknown08, sizeof(decal.Unknown08));
+		raw->Get_Data(&decal.Unknown00, sizeof(decal.Unknown00));
+		raw->Get_Data(&decal.Unknown04, sizeof(decal.Unknown04));
+		raw->Get_Data(&decal.Unknown08, sizeof(decal.Unknown08));
 		Decals.push_back(decal);
 	}
 }
@@ -28,13 +28,13 @@ DecalPacketClass::DecalPacketClass(PacketClass *raw)
 PacketClass *DecalPacketClass::Encode()
 {
 	PacketClass *raw = new PacketClass(16, Get_Data_Size());
-	raw->Add(&GameID, sizeof(GameID));
+	raw->Add_Data(&GameID, sizeof(GameID));
 	int count = Decals.size();
-	raw->Add(&count, sizeof(short));
+	raw->Add_Data(&count, sizeof(short));
 	for (std::vector<DecalStruct>::iterator it = Decals.begin(); it != Decals.end(); ++it) {
-		raw->Add(&it->Unknown00, sizeof(it->Unknown00));
-		raw->Add(&it->Unknown04, sizeof(it->Unknown04));
-		raw->Add(&it->Unknown08, sizeof(it->Unknown08));
+		raw->Add_Data(&it->Unknown00, sizeof(it->Unknown00));
+		raw->Add_Data(&it->Unknown04, sizeof(it->Unknown04));
+		raw->Add_Data(&it->Unknown08, sizeof(it->Unknown08));
 	}
 	return(raw);
 }
@@ -44,7 +44,7 @@ int DecalPacketClass::Get_Data_Size()
 	return(sizeof(GameID) + sizeof(short) + Decals.size() * sizeof(DecalStruct));
 }
 
-int DecalPacketClass::Print(char *buffer, int)
+int DecalPacketClass::Get_Debug_String(char *buffer, int)  // NAME 5 thunk confirmed [buffer 2]; was Print
 {
 	return(sprintf(buffer, "%s {GameID=%d NumDecals=%d}", "Decal", GameID, Decals.size()));
 }
@@ -58,17 +58,17 @@ NameDecalPacketClass::NameDecalPacketClass(int game_id, const char *name, const 
 
 NameDecalPacketClass::NameDecalPacketClass(PacketClass *raw)
 {
-	raw->Get(&GameID, sizeof(GameID));
-	raw->Get(Name, sizeof(Name));
-	raw->Get(&ColorRGB, sizeof(ColorRGB));
+	raw->Get_Data(&GameID, sizeof(GameID));
+	raw->Get_Data(Name, sizeof(Name));
+	raw->Get_Data(&ColorRGB, sizeof(ColorRGB));
 }
 
 PacketClass *NameDecalPacketClass::Encode()
 {
 	PacketClass *raw = new PacketClass(178, Get_Data_Size());
-	raw->Add(&GameID, sizeof(GameID));
-	raw->Add(Name, sizeof(Name));
-	raw->Add(&ColorRGB, sizeof(ColorRGB));
+	raw->Add_Data(&GameID, sizeof(GameID));
+	raw->Add_Data(Name, sizeof(Name));
+	raw->Add_Data(&ColorRGB, sizeof(ColorRGB));
 	return(raw);
 }
 
@@ -77,7 +77,7 @@ int NameDecalPacketClass::Get_Data_Size()
 	return(sizeof(GameID) + sizeof(Name) + sizeof(ColorRGB));
 }
 
-int NameDecalPacketClass::Print(char *buffer, int)
+int NameDecalPacketClass::Get_Debug_String(char *buffer, int)  // NAME 5 thunk confirmed [buffer 2]; was Print
 {
 	return(sprintf(buffer, "%s {GameID=%d Name=%s RGB=%f %f %f}", "NameDecal", GameID, Name, ColorRGB[0], ColorRGB[1], ColorRGB[2]));
 }

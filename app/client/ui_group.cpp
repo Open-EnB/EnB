@@ -266,7 +266,7 @@ void UIGroupUnknownE8Class::Build_Formation_Model()
 				FormationModel->Add_Sub_Object_To_Bone(ShipModels[position].Peek(), bone);
 			}
 			for (int i = 0; i < 5; i++) {
-				DeltaGroupMember *member = (DeltaGroupMember *)group->Members.Items[i]; position = member->Position.Value;	// NAME 2 builder
+				DeltaGroupMember *member = group->Members.Get_Item(i); position = member->Position.Value;	// NAME 2 builder
 				if (position >= 0) {
 					ShipModels[position] = Create_NEW(WW3DAssetManager::Get_Instance()->Create_Render_Obj("tsi03a_ShipSml"));
 					Unknown_496AE0(ShipModels[position].Peek(), 0);
@@ -599,7 +599,7 @@ void GroupMemberInfoClass::Clear_Symbol()
 
 // 0x593BD0
 GroupInterface::GroupInterface(SpaceClientClass *client) :
-	Unknown5BB320Class(new UIMeshClass("TSI03A", true), client),
+	MeshInterfaceClass(new UIMeshClass("TSI03A", true), client),
 	Members(0),
 	Unknown0E8(NULL),
 	Unknown0EC(0),
@@ -640,11 +640,11 @@ GroupInterface::~GroupInterface()
 
 
 // 0x594040
-// (the view through InterfaceClass::Get_View(): the client's registers for 0x6870E0 / 0x5BB4F0's arguments)
-void GroupInterface::Unknown_54()
+// (the view through InterfaceMemberClass::Get_View(): the client's registers for 0x6870E0 / 0x5BB4F0's arguments)
+void GroupInterface::One_Time()
 {
-	SymbolChatUI = Create_NEW(new UISymbolChatClass(Client->As_Space_Client()));
-	SymbolChatUI->Unknown_54();
+	SymbolChatUI = Create_NEW(new SymbolChatInterface(Client->As_Space_Client()));
+	SymbolChatUI->One_Time();
 	SymbolChatUI->Unknown_64B2C0();
 	Unknown0E8 = new UIGroupUnknownE8Class(this);
 	for (int i = 0; i < 9; i++) {
@@ -687,7 +687,7 @@ RefCountPtr<RenderObjClass> UIGroupUnknownE8Class::Get_Formation_Model()
 
 // 0x5944D0
 
-void GroupInterface::Unknown_60()
+void GroupInterface::Update_Render()
 {
 	Unknown_596770(false);
 	Unknown0E8->Update_Highlight();
@@ -701,12 +701,12 @@ void GroupInterface::Unknown_60()
 			ButtonGadgetClass **buttons = FormationButtons;
 			(*buttons)->IsSelected = false;
 			(*buttons)->Stop_Flashing();
-			Unknown5BB320Class::Unknown_60();
+			MeshInterfaceClass::Update_Render();
 			return;
 		}
 		FormationButtons[0]->Start_Flashing(0, NULL);
 	}
-	Unknown5BB320Class::Unknown_60();
+	MeshInterfaceClass::Update_Render();
 }
 
 
@@ -893,11 +893,11 @@ bool GroupInterface::Process_Input(int key)
 			return(true);
 		case 47:
 			if (modifier || !sclient->Is_In_Group() || sclient->Is_Group_Leader()) return(true);
-			if (!Unknown_597A60() && Unknown_5979A0()) {
+			if (!Is_In_Formation() && Is_Formation_Available()) {
 				Set_Formation_Buttons_Visible(false);
 
 				ClientClass *c = Client; Client->Send_Packet(&CTARequestPacketClass(c->Get_Avatar_ID(), 0, 7));	// NAME 2 builder: the client
-			} else if (Unknown_597A60()) {
+			} else if (Is_In_Formation()) {
 
 				Set_Formation_Buttons_Visible(false);
 
@@ -998,11 +998,11 @@ bool GroupInterface::Process_Input(int key)
 
 
 // 0x595480
-void GroupInterface::Unknown_7C(UIViewClass *view, bool arg)
+void GroupInterface::Change_View(UIViewClass *view, bool arg)
 {
 	if (View != view) {
-		Unknown5BB320Class::Unknown_7C(view, arg);
-		SymbolChatUI->Unknown_7C(view, 0);
+		MeshInterfaceClass::Change_View(view, arg);
+		SymbolChatUI->Change_View(view, 0);
 	}
 }
 
@@ -1017,7 +1017,7 @@ void GroupInterface::Unknown_5954C0()
 	}
 }
 // 0x595530
-// (the view through InterfaceClass::Get_View() at each read: the client's expansion of 0x593790 and its out-of-line calls)
+// (the view through InterfaceMemberClass::Get_View() at each read: the client's expansion of 0x593790 and its out-of-line calls)
 void GroupInterface::Unknown_595530()
 {
 	Partial_Deactivate();
@@ -1103,7 +1103,7 @@ void GroupInterface::Unknown_595530()
 			char name[32];
 			_snprintf(name, sizeof(name), "NAME%02d_TSI03A", index);
 			FontSys *text = TheFontManager->Get_Style(name, InterfaceMesh->Peek_Mesh_Object());
-			RefCountPtr<AvatarClass> avatar = Create_NEW(Client->As_Space_Client()->Unknown_74C7B0(member->ID));	// NAME 2 builder: the group member's avatar
+			RefCountPtr<AvatarClass> avatar = Create_NEW(Client->As_Space_Client()->Get_Avatar_Object(member->ID));	// NAME 2 builder: the group member's avatar
 			if (avatar) {
 				text->Change_Text(avatar->Desc.First_Name, 0);
 			} else {
@@ -1118,7 +1118,7 @@ void GroupInterface::Unknown_595530()
 	Unknown_84();
 }
 // 0x596040
-int GroupInterface::Unknown_596040(int id)
+int GroupInterface::Get_Member_Slot(int id)
 {
 	for (unsigned int i = 0; i < Members.size(); i++) {
 		if (Members[i]->ID == id) {
@@ -1251,9 +1251,9 @@ void GroupInterface::Unknown_5966A0()
 
 
 
-static inline DeltaGroupMember *Get_Group_Member(const DeltaGroupContainer *g, int i) { return((DeltaGroupMember *)g->Members.Items[i]); }	// device (D302): inline-helper, holds 0x596770 0x598920 (the group's i-th member through one inline layer at 0x596770's five sites: with the element read in place six of the function's inline decisions are wrong, whatever its own weight; F1 g9)	// NAME 3 agree qwen+sonnet [Get_Group_Member 2, g 1, i 1]
+// (GM, 2026-12-04: the file-local Get_Group_Member layer went: the item array's own inline Get_Item, delta_item_array.h)
 // 0x596770
-// exact: auxdata.h's set / changed find with the literal, the fields through Get() / Get_Value(), the client through Get_Client() and both counts const; both loops read the group's i-th member through Get_Group_Member (the first loop's compare and the second loop's head are the client's). The function's own weight decides the two std::string temporaries' inline cut (Add_Member's assign inline, Remove_Member's size called): exact from 2 to 6 nodes above the plain accessor form, here Get_Client() 1 + const old_count 1 (F1 g7 / g8); attempts.py show 0x596770
+// exact: auxdata.h's set / changed find with the literal, the fields through Get() / Get_Value(), the client through Get_Client() and both counts const; both loops read the group's i-th member through the item array's inline Get_Item (delta_item_array.h; the first loop's compare and the second loop's head are the client's). The function's own weight decides the two std::string temporaries' inline cut (Add_Member's assign inline, Remove_Member's size called): exact from 2 to 6 nodes above the plain accessor form, here Get_Client() 1 + const old_count 1 (F1 g7 / g8); attempts.py show 0x596770
 void GroupInterface::Unknown_596770(bool arg)
 {
 	ClientClass *client = Get_Client();	// NAME 3 agree qwen+sonnet
@@ -1278,7 +1278,7 @@ void GroupInterface::Unknown_596770(bool arg)
 		while (it != Members.end()) {
 			bool found = false;
 			for (int i = 0; i < 5; i++) {
-				if ((*it)->Name == Get_Group_Member(group, i)->Name.Get()) {
+				if ((*it)->Name == group->Members.Get_Item(i)->Name.Get()) {
 					found = true;
 					break;
 				}
@@ -1290,10 +1290,10 @@ void GroupInterface::Unknown_596770(bool arg)
 			}
 		}
 		for (int i = 0; i < 5; i++) {
-			int id = Get_Group_Member(group, i)->GameID.Get_Value();	// NAME 3 agree qwen+sonnet
-			const char *name = Get_Group_Member(group, i)->Name.Get();	// NAME 2 builder: the field it reads
-			int position = Get_Group_Member(group, i)->Position.Get_Value();	// NAME 2 builder: the field it reads
-			int formation = Get_Group_Member(group, i)->Formation.Get_Value();	// NAME 2 builder: the field it reads
+			int id = group->Members.Get_Item(i)->GameID.Get_Value();	// NAME 3 agree qwen+sonnet
+			const char *name = group->Members.Get_Item(i)->Name.Get();	// NAME 2 builder: the field it reads
+			int position = group->Members.Get_Item(i)->Position.Get_Value();	// NAME 2 builder: the field it reads
+			int formation = group->Members.Get_Item(i)->Formation.Get_Value();	// NAME 2 builder: the field it reads
 			if (!name || !*name) break;
 			if (!position && formation) {
 				Unknown_597B70(true);
@@ -1437,14 +1437,14 @@ void GroupInterface::Unknown_597080(const char *text, const char *name, int inde
 		for (std::vector<GroupMemberInfoClass *>::iterator it = Members.begin(); it != Members.end(); it++, i++) {  // NAME 2 builder
 			GroupMemberInfoClass *member = *it;  // NAME 2 builder
 			if (name == member->Name) {	// (name on the left: the client loads it first with any headers; the other way round the order follows the symbol count)
-				InterfaceClass::Deactivate();
+				InterfaceMemberClass::Deactivate();
 				member->Unknown1D = (index != 0);
 				member->Show_Symbol(text, 5.0f, i);
 				if (member->SymbolButton) {
 					member->SymbolButton->Unknown_28(&Layer);
 					Unknown_5BB4F0(member->SymbolButton);
 				}
-				InterfaceClass::Activate();
+				InterfaceMemberClass::Activate();
 				SoundLibrary::Play_2D_Sound("symbol_chat_1.wav", 2);
 				return;
 			}
@@ -1526,7 +1526,7 @@ void GroupInterface::Unknown_5975D0()
 
 
 // 0x597650
-// (the view through InterfaceClass::Get_View() at each read: the client's Active test in cl and the pointer read again)
+// (the view through InterfaceMemberClass::Get_View() at each read: the client's Active test in cl and the pointer read again)
 void GroupInterface::Unknown_597650()
 {
 	if (!Get_View()->Get_Unknown34()->Is_Active()) return;
@@ -1604,7 +1604,7 @@ void GroupInterface::Emit_Group_Event(unsigned int id, bool value)
 
 
 // 0x5979A0
-bool GroupInterface::Unknown_5979A0()
+bool GroupInterface::Is_Formation_Available()
 {
 	SpaceClientClass *sclient = Client->As_Space_Client();	// NAME 2 builder: the space client (As_Space_Client)
 	AuxDataClass *aux = (AuxDataClass *)sclient->AuxData;	// NAME 2 builder: the space client's AuxData, the player root
@@ -1622,7 +1622,7 @@ bool GroupInterface::Unknown_5979A0()
 
 
 // 0x597A60
-bool GroupInterface::Unknown_597A60()
+bool GroupInterface::Is_In_Formation()
 {
 	SpaceClientClass *sclient = Client->As_Space_Client();	// NAME 2 builder: the space client (As_Space_Client)
 	AuxDataClass *aux = (AuxDataClass *)sclient->AuxData;	// NAME 2 builder: the space client's AuxData, the player root
@@ -1736,7 +1736,7 @@ void GroupInterface::Unknown_597D10()
 
 
 // the space client's GroupInfo field when it is set, else NULL: 0x597E40 walks Client, the space client, its AuxData and
-// the set find four times over (inline: with it the first two sites call the find out of line, the last two the cast, as the client)
+// the set find three times over (the first of the four group tests is 0x597A60 itself; inline: with it the first two sites call the find out of line, the last two the cast, as the client)
 inline const DeltaGroupContainer *GroupInterface::Get_Group_Info()
 {
 	AuxDataClass *aux = (AuxDataClass *)Get_Client()->As_Space_Client()->AuxData;	// NAME 2 builder: the space client's AuxData
@@ -1766,8 +1766,8 @@ void GroupInterface::Set_Formation_Buttons_Visible(bool value)
 	if (sclient->Is_Group_Leader()) {
 		FormationButtons[3]->Enable(false);
 		FormationButtons[4]->Enable(false);
-		const DeltaGroupContainer *group = Get_Group_Info();  // NAME 2 builder
-		if (group && group->Formation.Get_Value()) return;
+		if (Is_In_Formation()) return;	// the file's own predicate, inlined as at 0x5946D0 (it has no caller in the client): identical code to the Get_Group_Info form here (GM m11)
+
 		FormationButtons[5]->Enable(false);
 		return;
 	}
@@ -1841,7 +1841,7 @@ void GroupInterface::Unknown_598200(bool on)
 void GroupInterface::Unknown_5982A0(int avatar_id)
 {
 	if (!Unknown0F1) {
-		int index = Unknown_596040(avatar_id);
+		int index = Get_Member_Slot(avatar_id);	// NAME 2 builder: the member's slot, -1 when not in the group
 		if (index != -1) {
 			if (index < (int)Members.size()) {
 				GroupMemberInfoClass *member = Members[index];  // NAME 2 builder
@@ -1863,11 +1863,11 @@ void GroupInterface::Update_Formation_Display()
 {
 	if (!Unknown0F1) {
 		if (FormationButtons[0]) {
-			FormationButtons[0]->Set_Render_Obj(NULL);
+			FormationButtons[0]->Change_Render_Obj(NULL);
 			InterfaceMesh->Peek_Object()->Remove_Sub_Objects_From_Bone("formation_bone");
 			Unknown0E8->Build_Formation_Model();
 			InterfaceMesh->Peek_Object()->Add_Sub_Object_To_Bone(Unknown0E8->Get_Formation_Model().Peek(), "formation_bone");
-			FormationButtons[0]->Set_Render_Obj(Unknown0E8->Get_Formation_Model().Peek());
+			FormationButtons[0]->Change_Render_Obj(Unknown0E8->Get_Formation_Model().Peek());
 		}
 		SpaceClientClass *sclient = Client->As_Space_Client();	// NAME 2 builder: the space client (As_Space_Client)
 		AuxDataClass *aux = (AuxDataClass *)sclient->AuxData;	// NAME 2 builder: the space client's AuxData, the player root
@@ -1875,7 +1875,7 @@ void GroupInterface::Update_Formation_Display()
 			const DeltaGroupContainer *group = Find_Valid<DeltaGroupContainer>(aux, "GroupInfo");	// NAME 2 builder: the GroupInfo field (set)
 			if (group) {
 				for (unsigned int i = 0; i < Members.size(); i++) {
-					Members[i]->Unknown18 = ((DeltaGroupMember *)group->Members.Items[i])->Position.Value;
+					Members[i]->Unknown18 = group->Members.Get_Item(i)->Position.Value;
 				}
 			}
 		}

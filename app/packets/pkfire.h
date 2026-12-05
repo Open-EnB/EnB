@@ -19,7 +19,7 @@
 #include "pk.h"
 
 // opcode 21 (0x0015, ?): vtable 0xB0A61C, constructor 0x887370, 0x14 bytes
-class FirePacketClass : public UnknownPacketBaseClass  // NAME 2 builder: the client's Get_Name 'Fire'
+class FirePacketClass : public VirtualPacketClass  // NAME 2 builder: the client's Get_Name 'Fire'
 {
 public:
 	FirePacketClass(int game_id, char slot);	// 0x887290
@@ -27,7 +27,7 @@ public:
 	virtual PacketClass *Encode();	// +0x04 0x887410  // NAME 5: thunk order confirmed, binary.md 5.11
 	virtual bool Process_Packet(void *client);	// +0x08 0x867C50 (clientstub.cpp l.41)
 	virtual int Get_Data_Size();	// +0x0C 0x8874E0
-	virtual int Print(char *buffer, int len);	// +0x10 0x887500
+	virtual int Get_Debug_String(char *buffer, int len);	// +0x10 0x887500  // NAME 5 thunk confirmed [buffer 2, len 2]; was Print
 	virtual int Get_Priority() { return(0x7F); }	// +0x1C 0x86E5B0
 	virtual int Get_Type() { return(0x15); }	// +0x28 0x8872E0  // NAME 2: what the derived classes' return (their opcode)
 	virtual bool Unknown_2C() { return(true); }	// +0x2C 0x887300  // NAME 1: neutral (D10)

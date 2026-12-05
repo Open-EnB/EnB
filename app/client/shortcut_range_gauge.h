@@ -14,11 +14,11 @@ class Unknown4A13F0Class;		// uvcontrl.h's frame mapper
 // The range gauge (0x18 bytes, no table; inv_render.cpp's and skill_render.cpp's slots make it over their mesh): the
 // 'if_targ' model on the slot's bone, its frame (0..15) from the target's distance against the range, turned while in
 // range, and the 'weapon_range_green_1.wav' sound
-class ShortcutRangeGaugeClass	// NAME 3 agree qwen+sonnet: (2 d24) / class-from-file (D24) for app\Client\shortcut_range_gauge.cpp
+class ShortcutRangeGauge  // NAME 5 thunk probable; was ShortcutRangeGaugeClass: 2 of 3 slots land, chance 6.2e-05 (FS 2026-12-04)
 {
 public:
-	ShortcutRangeGaugeClass(RenderObjClass *robj);		// 0x6A3D60 (FAIL_IF '!RenderObject' l.48)  // NAME 3 agree qwen+sonnet [robj 1 neutral]: what the slots pass
-	~ShortcutRangeGaugeClass();							// 0x6A3F10
+	ShortcutRangeGauge(RenderObjClass &robj);		// 0x6A3D60 (FAIL_IF '!RenderObject' l.48)  // NAME 5 thunk probable [robj 2]: what the slots pass; takes a reference, chance 0.0015 (sigpass)
+	~ShortcutRangeGauge();							// 0x6A3F10  // NAME 5 thunk probable
 	void Update(float distance, float range, int state, bool arg);	// 0x6A4020: hidden unless state and a range; the frame and the turn from distance / range  // NAME 3 agree qwen+sonnet [distance 1 neutral, range 1 neutral, state 1 neutral, arg 1 neutral]; was Unknown_6A4020: neutral (D10)
 	void Unknown_6A43D0(int mode);						// 0x6A43D0: the sound for mode (1: none)  // NAME 1 [Unknown_6A43D0, mode]: neutral (D10)
 	void Stop_Sound();								// 0x6A4500 (no callers: inlined by the others): the sound stopped  // NAME 3 agree qwen+sonnet; was Unknown_6A4500: neutral (D10)

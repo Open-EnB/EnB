@@ -5,9 +5,9 @@
 **	__FILE__ is 'e:\build\beta\G\app\Client\textgadg.cpp'; the client holds no string of this header)
 **
 **	The UI kit's text gadgets (the edit boxes): TextGadgetClass (table 0xAFD980, constructor 0x6AA000,
-**	0x44 bytes: the text in a StringEditClass, the active box '_ActiveUI' 0xBE66C0) and UnknownTextGadgetClass over
+**	0x44 bytes: the text in a StringEditClass, the active box '_ActiveUI' 0xBE66C0) and FontSysEditGadget over
 **	it (table 0xAFDA10, constructor 0x6AA810, 0x80 bytes: the text drawn by a FontSys on a model,
-**	with a cursor). The login screen's name and password boxes are UnknownTextGadgetClass. Declared as far as
+**	with a cursor). The login screen's name and password boxes are FontSysEditGadget. Declared as far as
 **	textgadg.cpp and its callers use them (D10).
 */
 
@@ -29,7 +29,7 @@ class FontSys;
 class FontSysCursor;
 class Font32Bit;
 
-// The text gadgets' flags (the constructors' flags argument, UnknownTextGadgetClass +0x7C): constants in .rdata
+// The text gadgets' flags (the constructors' flags argument, FontSysEditGadget +0x7C): constants in .rdata
 // 0xB08C90-0xB08CC4 (1, 2, 4 ... 0x1000, then 0x2C0), defined in stredit.cpp (its .rdata place; textgadg.cpp loads them)
 extern const int Unknown_B08C90;			// 0xB08C90 (0x1)  // NAME 1: neutral (D10)
 extern const int Unknown_B08C94;			// 0xB08C94 (0x2)  // NAME 1: neutral (D10)
@@ -48,11 +48,11 @@ extern const int TEXT_GADGET_FLAGS;			// 0xB08CC4 (0x2C0: the login boxes' flags
 class TextGadgetClass : public GadgetClass  // NAME 5: thunk order A, binary.md 5.11
 {
 public:
-	TextGadgetClass(int length, unsigned int flags, const char *chars);	// 0x6AA000 (two StringEditClass of the length)  // NAME 1 [length, flags, chars]: what UnknownTextGadgetClass passes (StringEditClass's)
+	TextGadgetClass(int length, unsigned int flags, const char *chars);	// 0x6AA000 (two StringEditClass of the length)  // NAME 1 neutral [length 1, flags 1, chars 1, TextGadgetClass 2]: what FontSysEditGadget passes (StringEditClass's)
 	protected: virtual ~TextGadgetClass(); public:										// +0x00 0x6AA140 (deleting 0x6AA110)  // NAME 5: thunk order confirmed, binary.md 5.11
 	virtual bool Unknown_2C(KernelEventClass *event, float x, float y, unsigned int mask);	// +0x2C 0x6AA200 (the keys: tab, enter, escape, the rest to the edit buffer)
 	virtual bool Is_Over(float x, float y) { return(false); }		// +0x30 0x65C920 (folded)  // NAME 5: thunk order confirmed, binary.md 5.11
-	virtual void Unknown_74(bool on);									// +0x74 0x6AA720 (G_ASSERT '_ActiveUI == this': the input focus)  // NAME 3 agree qwen+sonnet [on]: neutral
+	virtual void Activate(bool on);									// +0x74 0x6AA720 (G_ASSERT '_ActiveUI == this': the input focus)  // NAME 5 thunk confirmed [on 2]; was Unknown_74: NS3 2026-12-04: +0x74 TextGadgetClass / FontSysEditGadget, 2 of 2 members land, chance 9.5e-4 over 1,130 names (joint with the class 5.5e-6)
 
 	void Unknown_6AA340(char *print, int s_size, int *cursorpos, bool *insert, const char *prompt, bool password);	// 0x6AA340 (the text to draw: the prompt, then the text or its stars)  // NAME 2 builder [print, s_size, cursorpos, prompt]: the asserts'; NAME 1 [insert, password]: what 0x6AAD10 passes
 	void Set_Text(const char *text, bool append);						// 0x6AA570  // NAME 3 agree qwen+sonnet [text 1 neutral, append 1 neutral]: what it does / neutral
@@ -74,14 +74,14 @@ public:
 	static TextGadgetClass *_ActiveUI;								// 0xBE66C0  // NAME 5: the assert's
 };
 
-class UnknownTextGadgetClass : public TextGadgetClass  // NAME 1: neutral (D10): retail's TextGadgetClass is the base above (thunk order); this class's retail name is not known (its slots are off the order)
+class FontSysEditGadget : public TextGadgetClass  // NAME 5 thunk confirmed; was UnknownTextGadgetClass: 5 of 6 slots land, chance 3.6e-15 per class, x 27M names x 39 classes 3.7e-6 (NS3 2026-12-04)
 {
 public:
-	UnknownTextGadgetClass(InterfaceClass *iface, int length, const char *string_name, RenderObjClass *model, unsigned int flags, const char *chars);	// 0x6AA810  // NAME 5 [string_name]: the assert's; NAME 1 [iface, length, model, flags, chars]: what ui_login.cpp passes (chars: StringEditClass's)
-	virtual ~UnknownTextGadgetClass();											// +0x00 0x6AAB60 (deleting 0x6AAB30)
+	FontSysEditGadget(InterfaceMemberClass *iface, int length, const char *string_name, RenderObjClass *model, unsigned int flags, const char *chars);	// 0x6AA810  // NAME 1 neutral [string_name 5 assert, iface 1, length 1, model 1, flags 1, chars 1]: string_name the assert's; the rest what ui_login.cpp passes (chars: StringEditClass's)
+	virtual ~FontSysEditGadget();											// +0x00 0x6AAB60 (deleting 0x6AAB30)  // NAME 5 thunk confirmed
 	virtual void Unknown_28(LayerClass *layer);							// +0x28 0x6AB0F0 (the cursor into the layer's scene)  // NAME 3 agree qwen+sonnet [layer]: what the windows pass
 	virtual void Get_Bounding_Box(AABoxClass &box) const;							// +0x64 0x6AB080 (the text's bounding box)  // NAME 2 d24: override of the NAME 5 virtual
-	virtual void Unknown_74(bool on);									// +0x74 0x6AACD0 (off: the cursor hidden)  // NAME 3 agree qwen+sonnet [on]: neutral
+	virtual void Activate(bool on);									// +0x74 0x6AACD0 (off: the cursor hidden)  // NAME 5 thunk confirmed [on 2]; was Unknown_74: NS3 2026-12-04: +0x74 TextGadgetClass / FontSysEditGadget, 2 of 2 members land, chance 9.5e-4 over 1,130 names (joint with the class 5.5e-6)
 
 	void Update();												// 0x6AAD10 (every frame: G_ASSERT 'font', FAIL_IF 'max >= 255': the text redrawn, the cursor blinked)	// NAME 3 agree qwen+sonnet; was Unknown_6AAD10
 	void Set_Unknown58(float scale) { Unknown58 = scale; Dirty = true; }	// (+0x58 and +0x38 stored through one load: 0x5D4890, 0x5D6BC0, ui_log 0x5AB030)  // NAME 1: neutral (D10)

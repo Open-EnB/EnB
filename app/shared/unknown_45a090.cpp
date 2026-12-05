@@ -1,16 +1,16 @@
 #include "unknown_45a090.h"
 
-RenderStateLinkClass::RenderStateLinkClass(RenderStateListClass *list, int id, int link_id, unsigned int flags) :
+RenderStateLinkClass::RenderStateLinkClass(const RenderStateListClass *list, int id, int link_id, unsigned int flags) :
 	RenderStateClass(list, id, link_id, flags)
 {
 }
 
-RenderStateLinkClass::RenderStateLinkClass(RenderStateListClass *list, const RenderStateLinkClass &source) :
+RenderStateLinkClass::RenderStateLinkClass(const RenderStateListClass *list, const RenderStateLinkClass &source) :
 	RenderStateClass(list, source)
 {
 }
 
-RenderStateClass *RenderStateLinkClass::Unknown_04(RenderStateListClass *list)
+RenderStateClass *RenderStateLinkClass::Clone(const RenderStateListClass *list) const
 {
 	return(new RenderStateLinkClass(list, *this));
 }
@@ -19,11 +19,11 @@ RenderStateLinkClass::~RenderStateLinkClass()
 {
 }
 
-void RenderStateLinkClass::Unknown_08(RsTrackClass *owner, int link_id)
+void RenderStateLinkClass::Set_Link(RenderStateTrackerClass *owner, int link_id)
 {
 	if (LinkID != link_id) {
 		if (Is_Enabled() && Link != NULL && Link->Is_Enabled()) {
-			Link->Unknown_18(owner);
+			Link->Reset_Render_State(owner);
 		}
 		LinkID = link_id;
 		Link = NULL;
@@ -31,10 +31,10 @@ void RenderStateLinkClass::Unknown_08(RsTrackClass *owner, int link_id)
 		if (Link != NULL) {
 			if (Is_Enabled()) {
 				if (!Link->Is_Enabled()) {
-					Link->Unknown_14(owner);
+					Link->Set_Render_State(owner);
 				}
 			} else if (Link->Is_Enabled()) {
-				Link->Unknown_18(owner);
+				Link->Reset_Render_State(owner);
 			}
 		}
 	}
@@ -48,7 +48,7 @@ RenderObjClass *RenderStateLinkClass::Peek_Render_Object() const
 	return(NULL);
 }
 
-void RenderStateLinkClass::Unknown_14(RsTrackClass *owner)
+void RenderStateLinkClass::Set_Render_State(RenderStateTrackerClass *owner)
 {
 	Unknown_457E10();
 }

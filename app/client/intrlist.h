@@ -1,5 +1,5 @@
 // Earth & Beyond client (reconstruction): app\client\intrlist.h, intrlist.cpp's list of an interface's render objects
-// (intrlist.cpp's __FILE__ 0xB8FD5C; this header's name is provisional, D137). intrface.h includes it for InterfaceClass +0x58.
+// (intrlist.cpp's __FILE__ 0xB8FD5C; this header's name is provisional, D137). intrface.h includes it for InterfaceMemberClass +0x58.
 #ifndef INTRLIST_H  // NAME 1 [intrlist.h]: named after intrlist.cpp (D137)
 #define INTRLIST_H
 
@@ -9,7 +9,7 @@ class RenderObjClass;
 class SceneClass; template<class T> class RefCountPtr;
 struct InterfaceRenderObjEntryStruct;
 
-// intrlist.cpp's (InterfaceClass +0x58, 0x0C bytes)
+// intrlist.cpp's (InterfaceMemberClass +0x58, 0x0C bytes)
 class InterfaceUnknown58Class  // NAME 1: neutral (D10)
 {
 public:

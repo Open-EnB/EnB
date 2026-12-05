@@ -123,7 +123,7 @@ int main(int argc, char **argv)
 	TestTask *c = new TestTask("C", 0, true, false, true);			// focusable, keeps the focus, every cycle
 	kernel->Add_Task(a);
 	kernel->Add_Task(b);
-	fprintf(Out, "focus %s\n", kernel->Get_Focus() == a ? "A" : "other");
+	fprintf(Out, "focus %s\n", kernel->Get_Focus_Task() == a ? "A" : "other");
 	fprintf(Out, "add twice: %d\n", (int)kernel->Add_Task(a));
 	a->Last_Run = Clock;
 	b->Last_Run = Clock;
@@ -132,18 +132,18 @@ int main(int argc, char **argv)
 	Cycle(*kernel, 70);		// A (focused: pre-run, run, render) and B
 	kernel->Add_Task(c);
 	fprintf(Out, "set focus C: %d\n", (int)kernel->Set_Focus(c));
-	fprintf(Out, "focus %s\n", kernel->Get_Focus() == c ? "C" : "other");
+	fprintf(Out, "focus %s\n", kernel->Get_Focus_Task() == c ? "C" : "other");
 	fprintf(Out, "set focus A (C keeps it): %d\n", (int)kernel->Set_Focus(a));
 	c->Yield = true;
-	kernel->Next_Focus();
-	fprintf(Out, "next focus: %s\n", kernel->Get_Focus() == a ? "A" : kernel->Get_Focus() == c ? "C" : "none");
+	KernelHarness::Next(kernel);
+	fprintf(Out, "next focus: %s\n", kernel->Get_Focus_Task() == a ? "A" : kernel->Get_Focus_Task() == c ? "C" : "none");
 	b->Remove_At = b->Runs + 1;	// B removes itself during its next run: Pending_Delete
 	Cycle(*kernel, 30);
 	fprintf(Out, "tasks left B? %d\n", (int)kernel->Contains_Task(b));
 	c->Remove_Other = a;			// C's next first run... (C ran already?) remove A from inside C's run
 	c->Runs = 0;
 	Cycle(*kernel, 100);
-	fprintf(Out, "A left? %d, focus %s\n", (int)kernel->Contains_Task(a), kernel->Get_Focus() == c ? "C" : kernel->Get_Focus() ? "other" : "none");
+	fprintf(Out, "A left? %d, focus %s\n", (int)kernel->Contains_Task(a), kernel->Get_Focus_Task() == c ? "C" : kernel->Get_Focus_Task() ? "other" : "none");
 	// keys: 0x6A cycles the focus (one focusable task: stays), Esc with a focused task does nothing
 	Pending.Key = 0x6A;
 	Has_Pending = true;

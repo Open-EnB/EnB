@@ -11,13 +11,13 @@ IncapacitanceDetailsRequestPacket::IncapacitanceDetailsRequestPacket(int game_id
 IncapacitanceDetailsRequestPacket::IncapacitanceDetailsRequestPacket(PacketClass *raw)
 {
 	GameID = -1;
-	raw->Get(GameID);
+	raw->Get_Data(&GameID);
 }
 
 PacketClass *IncapacitanceDetailsRequestPacket::Encode()
 {
 	PacketClass *raw = new PacketClass(141, Get_Data_Size());
-	raw->Add(GameID);
+	raw->Add_Data(GameID);
 	return(raw);
 }
 
@@ -26,7 +26,7 @@ int IncapacitanceDetailsRequestPacket::Get_Data_Size()
 	return(sizeof(GameID));
 }
 
-int IncapacitanceDetailsRequestPacket::Print(char *buffer, int len)
+int IncapacitanceDetailsRequestPacket::Get_Debug_String(char *buffer, int len)  // NAME 5 thunk confirmed [buffer 2, len 2]; was Print
 {
 	return(_snprintf(buffer, len, "Incapacitance Details Request {GameID=%d}", GameID));
 }
@@ -37,15 +37,15 @@ IncapacitanceDistressBeaconPacket::IncapacitanceDistressBeaconPacket(int game_id
 
 IncapacitanceDistressBeaconPacket::IncapacitanceDistressBeaconPacket(PacketClass *raw) : GameID(-1), On(true)
 {
-	raw->Get(GameID);
-	raw->Get(&On, sizeof(On));
+	raw->Get_Data(&GameID);
+	raw->Get_Data(&On, sizeof(On));
 }
 
 PacketClass *IncapacitanceDistressBeaconPacket::Encode()
 {
 	PacketClass *raw = new PacketClass(142, Get_Data_Size());
-	raw->Add(GameID);
-	raw->Add(&On, sizeof(On));
+	raw->Add_Data(GameID);
+	raw->Add_Data(&On, sizeof(On));
 	return(raw);
 }
 
@@ -54,7 +54,7 @@ int IncapacitanceDistressBeaconPacket::Get_Data_Size()
 	return(sizeof(GameID) + sizeof(On));
 }
 
-int IncapacitanceDistressBeaconPacket::Print(char *buffer, int len)
+int IncapacitanceDistressBeaconPacket::Get_Debug_String(char *buffer, int len)  // NAME 5 thunk confirmed [buffer 2, len 2]; was Print
 {
 	char on[16];
 	Value_To_String(on, sizeof(on), On);
@@ -68,13 +68,13 @@ Packet_008FClass::Packet_008FClass(int game_id) : GameID(game_id)
 Packet_008FClass::Packet_008FClass(PacketClass *raw)
 {
 	GameID = -1;
-	raw->Get(GameID);
+	raw->Get_Data(&GameID);
 }
 
 PacketClass *Packet_008FClass::Encode()
 {
 	PacketClass *raw = new PacketClass(143, Get_Data_Size());
-	raw->Add(GameID);
+	raw->Add_Data(GameID);
 	return(raw);
 }
 
@@ -83,7 +83,7 @@ int Packet_008FClass::Get_Data_Size()
 	return(sizeof(GameID));
 }
 
-int Packet_008FClass::Print(char *buffer, int len)
+int Packet_008FClass::Get_Debug_String(char *buffer, int len)  // NAME 5 thunk confirmed [buffer 2, len 2]; was Print
 {
 	return(_snprintf(buffer, len, "Request Rescue {GameID=%d}", GameID));
 }
@@ -145,7 +145,7 @@ int IncapacitanceDetailsPacket::Get_Data_Size()
 	return(PacketClass::Get_Size(Unknown0C.c_str()) + ((Unknown_PacketDataClass &)Desc).Get_Encoded_Size() + PacketClass::Get_Size(Unknown128.c_str()) + PacketClass::Get_Size(Unknown138.c_str()) + PacketClass::Get_Size(Unknown148.c_str()) + PacketClass::Get_Size(Unknown158.c_str()) + PacketClass::Get_Size(Unknown168.c_str()) + PacketClass::Get_Size(Unknown178.c_str()) + PacketClass::Get_Size(Unknown188.c_str()));
 }
 
-int IncapacitanceDetailsPacket::Print(char *buffer, int len)
+int IncapacitanceDetailsPacket::Get_Debug_String(char *buffer, int len)  // NAME 5 thunk confirmed [buffer 2, len 2]; was Print
 {
 	return(_snprintf(buffer, len, "Incapacitance Details"));
 }
@@ -174,7 +174,7 @@ int IncapacitanceRescueConfirmationPacket::Get_Data_Size()
 	return(Unknown0C.length() + 1);
 }
 
-int IncapacitanceRescueConfirmationPacket::Print(char *buffer, int len)
+int IncapacitanceRescueConfirmationPacket::Get_Debug_String(char *buffer, int len)  // NAME 5 thunk confirmed [buffer 2, len 2]; was Print
 {
 	return(_snprintf(buffer, len, "Incapacitance Rescue Confirmation"));
 }

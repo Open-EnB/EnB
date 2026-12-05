@@ -24,7 +24,7 @@
 #include "inv_data.h"	// InvDataClass (Peek_Inv_Data)
 // (InvDataClass's client is SpaceClientClass: its slot +0x18 Unknown_18 answers itself, 0x740AC0)
 
-#include "shortcut_range_gauge.h"	// ShortcutRangeGaugeClass (0x6A3D60)
+#include "shortcut_range_gauge.h"	// ShortcutRangeGauge (0x6A3D60)
 // the zero 0x68E360 compares with: its destructor is the empty 0x68EAC0
 class ZeroDurationClass : public DurationClass { public: ZeroDurationClass(__int64 time = 0) : DurationClass(time) {} ~ZeroDurationClass() {} };	// NAME 3 agree qwen+sonnet [ZeroDurationClass, ~Unknown68E360Class 1 neutral]; was Unknown68E360Class: neutral (D10)
 
@@ -545,7 +545,7 @@ bool Unknown68DC20Class::Init(SlotDataClass *sd, RenderObjClass *robj)
 	G_ASSERT(RechargeIndicator);
 	RenderObjClass *mesh = Mesh;
 	if (mesh) {
-		RangeGauge = new ShortcutRangeGaugeClass(mesh);
+		RangeGauge = new ShortcutRangeGauge(*mesh);
 	}
 	return(true);
 }

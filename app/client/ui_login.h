@@ -13,16 +13,16 @@ class RenderObjClass;
 class GadgetClass;
 class FlashingGadgetEvent;
 class LoginTaskClass;
-class UnknownTextGadgetClass;
+class FontSysEditGadget;
 class CharacterViewClass;
 typedef CharacterViewClass LoginViewClass;	// NAME 3 agree qwen+sonnet: neutral (D10)
 
-class LoginInterface : public InterfaceClass	// NAME 5: the client's RTTI (0xB817A8: SignalBaseClass::MemberCallback<GadgetClass,LoginInterface,...>)
+class LoginInterface : public InterfaceMemberClass	// NAME 5: the client's RTTI (0xB817A8: SignalBaseClass::MemberCallback<GadgetClass,LoginInterface,...>)
 {
 public:
 	LoginInterface(UIViewClass *view, LayerClass *layer);	// 0x5ACB80 (charview.cpp's 0x679160: the view and its +0x74)  // NAME 1 [view, layer, LoginInterface 5 rtti]: what 0x679160 passes
 	virtual ~LoginInterface();							// 0x5AD380 (slot 0x5AD350)	// NAME 2 builder
-	virtual void Unknown_60();							// 0x5AD540 (every frame)	// NAME 1 neutral
+	virtual void Update_Render();							// 0x5AD540 (every frame)  // NAME 5 thunk confirmed; was Unknown_60: 19 of 25 hierarchy slots land, chance 3.7e-20 (FS 2026-12-04); hash-identical to Kill_Clear_Gadget: the code (a per-frame update) chooses
 	virtual bool Process_Input(int key);					// 0x5AD610 (the buttons)  // NAME 2 d24 [key 2 builder]: override of the NAME 5 virtual
 	void Unknown_5ADA50();								// 0x5ADA50 (slot +0x60's first call)	// NAME 1 neutral
 	void Unknown_5AEA60();								// 0x5AEA60 (once the task's +0x1D is set: the account expiry)	// NAME 1 neutral
@@ -44,8 +44,8 @@ public:
 	LoginTaskClass *Get_Task() { return(Task); }		// NAME 3 agree qwen+sonnet: neutral (D10)
 	LoginTaskClass *Task;								// +0x9C (the character view's +0x14's slot +0x08)  // NAME 3 agree qwen+sonnet: neutral (D10)
 	int AccountMenuStep;										// +0x0A0 (the account menu's step: 11, 12)	// NAME 3 agree qwen+sonnet; was Unknown0A0
-	UnknownTextGadgetClass *NameGadget;						// +0xA4 ('Name_fe01a')  // NAME 3 agree qwen+sonnet: its model's name
-	UnknownTextGadgetClass *PasswordGadget;					// +0xA8 ('Password_fe01a')  // NAME 3 agree qwen+sonnet: its model's name
+	FontSysEditGadget *NameGadget;						// +0xA4 ('Name_fe01a')  // NAME 3 agree qwen+sonnet: its model's name
+	FontSysEditGadget *PasswordGadget;					// +0xA8 ('Password_fe01a')  // NAME 3 agree qwen+sonnet: its model's name
 	bool Unknown0AC;									// +0xAC	// NAME 1 neutral
 	int Unknown0B0;										// +0xB0 (the rejections: 'RejectedOnce', 'RejectedTwice')	// NAME 1 neutral
 	GadgetClass *Buttons[5];							// +0xB4 ('BUTTON_NAME' ..)  // NAME 3 agree qwen+sonnet: neutral (D10)

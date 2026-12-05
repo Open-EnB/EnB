@@ -13,14 +13,14 @@ GameEditorCreateFinalPacketClass::GameEditorCreateFinalPacketClass(char *data, i
 
 GameEditorCreateFinalPacketClass::GameEditorCreateFinalPacketClass(PacketClass *raw)
 {
-	raw->Get(&Size, sizeof(Size));
+	raw->Get_Data(&Size, sizeof(Size));
 	Data = new char[Size];
 
 
 
 	G_ASSERT(Data);
 	Owned = true;
-	raw->Get(Data, Size);
+	raw->Get_Data(Data, Size);
 }
 
 GameEditorCreateFinalPacketClass::~GameEditorCreateFinalPacketClass()
@@ -34,8 +34,8 @@ GameEditorCreateFinalPacketClass::~GameEditorCreateFinalPacketClass()
 PacketClass *GameEditorCreateFinalPacketClass::Encode()
 {
 	PacketClass *raw = new PacketClass(30016, Get_Data_Size());
-	raw->Add(&Size, sizeof(Size));
-	raw->Add(Data, Size);
+	raw->Add_Data(&Size, sizeof(Size));
+	raw->Add_Data(Data, Size);
 	return(raw);
 }
 
@@ -44,7 +44,7 @@ int GameEditorCreateFinalPacketClass::Get_Data_Size()
 	return(Size + sizeof(Size));
 }
 
-int GameEditorCreateFinalPacketClass::Print(char *buffer, int)
+int GameEditorCreateFinalPacketClass::Get_Debug_String(char *buffer, int)  // NAME 5 thunk confirmed [buffer 2]; was Print
 {
 	return(sprintf(buffer, "%s {%s}", "GameEditorCreateFinal", Data));
 }
@@ -58,7 +58,7 @@ GameEditorCreateEmptyPacketClass::GameEditorCreateEmptyPacketClass(char *data, i
 
 GameEditorCreateEmptyPacketClass::GameEditorCreateEmptyPacketClass(PacketClass *raw)
 {
-	raw->Get(&Size, sizeof(Size));
+	raw->Get_Data(&Size, sizeof(Size));
 	Data = new char[Size];
 
 
@@ -75,7 +75,7 @@ GameEditorCreateEmptyPacketClass::GameEditorCreateEmptyPacketClass(PacketClass *
 
 	G_ASSERT(Data);
 	Owned = true;
-	raw->Get(Data, Size);
+	raw->Get_Data(Data, Size);
 }
 
 GameEditorCreateEmptyPacketClass::~GameEditorCreateEmptyPacketClass()
@@ -89,8 +89,8 @@ GameEditorCreateEmptyPacketClass::~GameEditorCreateEmptyPacketClass()
 PacketClass *GameEditorCreateEmptyPacketClass::Encode()
 {
 	PacketClass *raw = new PacketClass(30014, Get_Data_Size());
-	raw->Add(&Size, sizeof(Size));
-	raw->Add(Data, Size);
+	raw->Add_Data(&Size, sizeof(Size));
+	raw->Add_Data(Data, Size);
 	return(raw);
 }
 
@@ -99,7 +99,7 @@ int GameEditorCreateEmptyPacketClass::Get_Data_Size()
 	return(Size + sizeof(Size));
 }
 
-int GameEditorCreateEmptyPacketClass::Print(char *buffer, int)
+int GameEditorCreateEmptyPacketClass::Get_Debug_String(char *buffer, int)  // NAME 5 thunk confirmed [buffer 2]; was Print
 {
 	return(sprintf(buffer, "%s {%s}", "GameEditorCreateEmpty", Data));
 }
@@ -123,7 +123,7 @@ int GameEditorCreateCancelPacketClass::Get_Data_Size()
 	return(0);
 }
 
-int GameEditorCreateCancelPacketClass::Print(char *buffer, int)
+int GameEditorCreateCancelPacketClass::Get_Debug_String(char *buffer, int)  // NAME 5 thunk confirmed [buffer 2]; was Print
 {
 	return(sprintf(buffer, "%s", "GameEditorCreateCancel"));
 }
@@ -134,13 +134,13 @@ GameEditorDeletePacketClass::GameEditorDeletePacketClass(int game_id) : GameID(g
 
 GameEditorDeletePacketClass::GameEditorDeletePacketClass(PacketClass *raw)
 {
-	raw->Get(&GameID, sizeof(GameID));
+	raw->Get_Data(&GameID, sizeof(GameID));
 }
 
 PacketClass *GameEditorDeletePacketClass::Encode()
 {
 	PacketClass *raw = new PacketClass(30009, Get_Data_Size());
-	raw->Add(&GameID, sizeof(GameID));
+	raw->Add_Data(&GameID, sizeof(GameID));
 	return(raw);
 }
 
@@ -149,7 +149,7 @@ int GameEditorDeletePacketClass::Get_Data_Size()
 	return(sizeof(GameID));
 }
 
-int GameEditorDeletePacketClass::Print(char *buffer, int)
+int GameEditorDeletePacketClass::Get_Debug_String(char *buffer, int)  // NAME 5 thunk confirmed [buffer 2]; was Print
 {
 	return(sprintf(buffer, "%s {GameID=%d}", "GameEditorDelete", GameID));
 }
@@ -158,15 +158,15 @@ GameEditorMovePacketClass::GameEditorMovePacketClass(int game_id, const Matrix3D
 
 GameEditorMovePacketClass::GameEditorMovePacketClass(PacketClass *raw)
 {
-	raw->Get(&GameID, sizeof(GameID));
-	raw->Get(&Transform, sizeof(Transform));
+	raw->Get_Data(&GameID, sizeof(GameID));
+	raw->Get_Data(&Transform, sizeof(Transform));
 }
 
 PacketClass *GameEditorMovePacketClass::Encode()
 {
 	PacketClass *raw = new PacketClass(30010, Get_Data_Size());
-	raw->Add(&GameID, sizeof(GameID));
-	raw->Add(&Transform, sizeof(Transform));
+	raw->Add_Data(&GameID, sizeof(GameID));
+	raw->Add_Data(&Transform, sizeof(Transform));
 	return(raw);
 }
 
@@ -175,7 +175,7 @@ int GameEditorMovePacketClass::Get_Data_Size()
 	return(sizeof(GameID) + sizeof(Transform));
 }
 
-int GameEditorMovePacketClass::Print(char *buffer, int)
+int GameEditorMovePacketClass::Get_Debug_String(char *buffer, int)  // NAME 5 thunk confirmed [buffer 2]; was Print
 {
 	return(sprintf(buffer, "%s {GameID=%d}", "GameEditorMove", GameID));
 }
@@ -189,7 +189,7 @@ GameEditorTemplateCategoriesPacketClass::GameEditorTemplateCategoriesPacketClass
 
 GameEditorTemplateCategoriesPacketClass::GameEditorTemplateCategoriesPacketClass(PacketClass *raw)
 {
-	raw->Get(&Size, sizeof(Size));
+	raw->Get_Data(&Size, sizeof(Size));
 	Data = new char[Size];
 
 
@@ -246,7 +246,7 @@ GameEditorTemplateCategoriesPacketClass::GameEditorTemplateCategoriesPacketClass
 
 	G_ASSERT(Data);
 	Owned = true;
-	raw->Get(Data, Size);
+	raw->Get_Data(Data, Size);
 }
 
 GameEditorTemplateCategoriesPacketClass::~GameEditorTemplateCategoriesPacketClass()
@@ -260,8 +260,8 @@ GameEditorTemplateCategoriesPacketClass::~GameEditorTemplateCategoriesPacketClas
 PacketClass *GameEditorTemplateCategoriesPacketClass::Encode()
 {
 	PacketClass *raw = new PacketClass(30011, Get_Data_Size());
-	raw->Add(&Size, sizeof(Size));
-	raw->Add(Data, Size);
+	raw->Add_Data(&Size, sizeof(Size));
+	raw->Add_Data(Data, Size);
 	return(raw);
 }
 
@@ -270,7 +270,7 @@ int GameEditorTemplateCategoriesPacketClass::Get_Data_Size()
 	return(Size + sizeof(Size));
 }
 
-int GameEditorTemplateCategoriesPacketClass::Print(char *buffer, int)
+int GameEditorTemplateCategoriesPacketClass::Get_Debug_String(char *buffer, int)  // NAME 5 thunk confirmed [buffer 2]; was Print
 {
 	return(sprintf(buffer, "%s {%s}", "GameEditorTemplateCategories", Data));
 }
@@ -289,7 +289,7 @@ GameEditorRequestTemplateListPacketClass::GameEditorRequestTemplateListPacketCla
 
 GameEditorRequestTemplateListPacketClass::GameEditorRequestTemplateListPacketClass(PacketClass *raw)
 {
-	raw->Get(&Size, sizeof(Size));
+	raw->Get_Data(&Size, sizeof(Size));
 	Data = new char[Size];
 
 
@@ -309,7 +309,7 @@ GameEditorRequestTemplateListPacketClass::GameEditorRequestTemplateListPacketCla
 
 	G_ASSERT(Data);
 	Owned = true;
-	raw->Get(Data, Size);
+	raw->Get_Data(Data, Size);
 }
 
 GameEditorRequestTemplateListPacketClass::~GameEditorRequestTemplateListPacketClass()
@@ -323,8 +323,8 @@ GameEditorRequestTemplateListPacketClass::~GameEditorRequestTemplateListPacketCl
 PacketClass *GameEditorRequestTemplateListPacketClass::Encode()
 {
 	PacketClass *raw = new PacketClass(30012, Get_Data_Size());
-	raw->Add(&Size, sizeof(Size));
-	raw->Add(Data, Size);
+	raw->Add_Data(&Size, sizeof(Size));
+	raw->Add_Data(Data, Size);
 	return(raw);
 }
 
@@ -333,7 +333,7 @@ int GameEditorRequestTemplateListPacketClass::Get_Data_Size()
 	return(Size + sizeof(Size));
 }
 
-int GameEditorRequestTemplateListPacketClass::Print(char *buffer, int)
+int GameEditorRequestTemplateListPacketClass::Get_Debug_String(char *buffer, int)  // NAME 5 thunk confirmed [buffer 2]; was Print
 {
 	return(sprintf(buffer, "%s {%s}", "GameEditorRequestTemplateList", Data));
 }
@@ -347,7 +347,7 @@ GameEditorTemplateListPacketClass::GameEditorTemplateListPacketClass(char *data,
 
 GameEditorTemplateListPacketClass::GameEditorTemplateListPacketClass(PacketClass *raw)
 {
-	raw->Get(&Size, sizeof(Size));
+	raw->Get_Data(&Size, sizeof(Size));
 	Data = new char[Size];
 
 
@@ -364,7 +364,7 @@ GameEditorTemplateListPacketClass::GameEditorTemplateListPacketClass(PacketClass
 
 	G_ASSERT(Data);
 	Owned = true;
-	raw->Get(Data, Size);
+	raw->Get_Data(Data, Size);
 }
 
 GameEditorTemplateListPacketClass::~GameEditorTemplateListPacketClass()
@@ -378,8 +378,8 @@ GameEditorTemplateListPacketClass::~GameEditorTemplateListPacketClass()
 PacketClass *GameEditorTemplateListPacketClass::Encode()
 {
 	PacketClass *raw = new PacketClass(30013, Get_Data_Size());
-	raw->Add(&Size, sizeof(Size));
-	raw->Add(Data, Size);
+	raw->Add_Data(&Size, sizeof(Size));
+	raw->Add_Data(Data, Size);
 	return(raw);
 }
 
@@ -388,7 +388,7 @@ int GameEditorTemplateListPacketClass::Get_Data_Size()
 	return(Size + sizeof(Size));
 }
 
-int GameEditorTemplateListPacketClass::Print(char *buffer, int)
+int GameEditorTemplateListPacketClass::Get_Debug_String(char *buffer, int)  // NAME 5 thunk confirmed [buffer 2]; was Print
 {
 	return(sprintf(buffer, "%s {%s}", "GameEditorTemplateList", Data));
 }

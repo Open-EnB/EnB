@@ -40,8 +40,8 @@
 
 
 #include "..\shared\auth_product.h"
-// The control keys (0x10 bytes) and InterfaceClass +0x4C's list, as ui_login.cpp declares them
-#include "control_key_list.h"	// ControlKeyListClass: InterfaceClass +0x4C (Add 0x721E60, Remove 0x721EF0), keyed by kernel.h's KernelEventClass
+// The control keys (0x10 bytes) and InterfaceMemberClass +0x4C's list, as ui_login.cpp declares them
+#include "control_key_list.h"	// ControlKeyListClass: InterfaceMemberClass +0x4C (Add 0x721E60, Remove 0x721EF0), keyed by kernel.h's KernelEventClass
 
 
 
@@ -229,7 +229,7 @@ void Unknown620D20Class::Unknown_6211D0(EnvMapManagerClass *environmentmapmanage
 
 
 
-// NOT EXACT: functional (D64)
+// NOT EXACT: register-only (explain.py, the same 77 instructions; behaviour the client's, FN 2026-12-04)
 // @0x621390
 void Unknown620D20Class::Unknown_621390(int decal, DecalLibraryClass *decalmaterialmanager)
 {
@@ -531,7 +531,7 @@ void Unknown620D20Class::Release_Models()
 // the three models' init-list stores, Selected_Decal through a ShipCustomizationDesc pointer (ui_ship_cust.cpp's form), the +0x3A4 accessor and View read directly at the calls: the client's registers
 // @0x622180
 ShipCustomizeInterface::ShipCustomizeInterface(UIViewClass *view, LayerClass *layer, int unknown, bool unknown2) :
-	InterfaceClass(view, layer->Peek_Scene()),
+	InterfaceMemberClass(view, layer->Peek_Scene()),
 	CharacterView(NULL),
 	LoginTask(NULL),
 	Unknown210(false),
@@ -557,7 +557,7 @@ ShipCustomizeInterface::ShipCustomizeInterface(UIViewClass *view, LayerClass *la
 
 
 	CharacterView = Get_View()->Unknown_28();
-	LoginTask = CharacterView->Unknown14->Unknown_08();
+	LoginTask = CharacterView->Unknown14->As_Login_Task();
 	InterfaceSortScopeClass sort(this);
 	Desc = CharacterView->ShipDesc; ShipCustomizationDesc *d = &Desc;	// NAME 1 neutral
 	if (unknown == 0) {
@@ -610,7 +610,7 @@ ShipCustomizeInterface::ShipCustomizeInterface(UIViewClass *view, LayerClass *la
 ShipCustomizeInterface::~ShipCustomizeInterface()
 {
 	Deactivate();
-	InterfaceClass::Deactivate();
+	InterfaceMemberClass::Deactivate();
 	ShipPreview->Unknown_80();
 	ShipPreview->Unknown_80C180();
 	Unknown64.Remove_Gadget(ShipPreview);
@@ -647,7 +647,7 @@ ShipCustomizeInterface::~ShipCustomizeInterface()
 
 
 // @0x622FC0
-void ShipCustomizeInterface::Unknown_60()
+void ShipCustomizeInterface::Update_Render()
 {
 	if (NameGadget) {
 		bool changed = NameGadget->Dirty;
@@ -704,14 +704,14 @@ bool ShipCustomizeInterface::Process_Input(int key)
 			SoundLibrary::Play_2D_Sound("Login_Mouse_Click", 2);
 			Unknown218 = 5;
 			Unknown215 = true;
-			if (NameGadget) { NameGadget->Unknown_74(false); }
+			if (NameGadget) { NameGadget->Activate(false); }
 			CharacterView->Stop_Speech();
 			return(true);
 		case 6:
 			SoundLibrary::Play_2D_Sound("Login_Mouse_Click", 2);
 			Unknown218 = 0;
 			Unknown215 = true;
-			if (NameGadget) { NameGadget->Unknown_74(false); }
+			if (NameGadget) { NameGadget->Activate(false); }
 			CharacterView->Stop_Speech();
 			return(true);
 		case 0x1C:
@@ -840,7 +840,7 @@ bool ShipCustomizeInterface::Process_Input(int key)
 			if (style != NULL && style->SoundEnabled) { style->Set_Hidden(1); }
 			char *text = NameGadget->Get_Text();
 			if (text != NULL && strlen(text) != 0) { NameGadget->Set_Text(text, 0); } else { NameGadget->Set_Text(NULL, 0); }
-			NameGadget->Unknown_74(true);
+			NameGadget->Activate(true);
 			delete text; return(false);
 		}
 		case 0x31:
@@ -1234,17 +1234,17 @@ void ShipCustomizeInterface::Unknown_624270()
 		}
 	}
 	if (CharacterView->Unknown_67B2B0()) {
-		Unknown_6249D0(true);
+		Enable_Buttons(true);
 		Unknown_6277A0();
 	}
 	if (CharacterView->Get_Message_Box()->Is_Active() && !QuitBoxUp) {
 		QuitBoxUp = true;
-		Unknown_6249D0(false);
+		Enable_Buttons(false);
 		return;
 	}
 	if (!CharacterView->Get_Message_Box()->Is_Active() && QuitBoxUp) {
 		QuitBoxUp = false;
-		Unknown_6249D0(true);
+		Enable_Buttons(true);
 		Unknown_6277A0();
 	}
 
@@ -1253,7 +1253,7 @@ void ShipCustomizeInterface::Unknown_624270()
 
 
 // @0x6249D0
-void ShipCustomizeInterface::Unknown_6249D0(bool on)
+void ShipCustomizeInterface::Enable_Buttons(bool on)	// NAME 5 thunk confirmed; was Unknown_6249D0
 {
 	std::map<int, ShipCustGadgetStruct>::iterator it = Gadgets.begin();
 	while (it != Gadgets.end()) {
@@ -1671,7 +1671,7 @@ void ShipCustomizeInterface::Set_Page(int page)
 {
 	InterfaceSortScopeClass sort(this);
 	Deactivate();
-	InterfaceClass::Deactivate();
+	InterfaceMemberClass::Deactivate();
 	Unknown_624D00();
 	if (FontsLoaded) {
 		TheFontManager->Remove(CharacterView->Peek_Model());
@@ -1838,7 +1838,7 @@ void ShipCustomizeInterface::Set_Page(int page)
 			Unknown_624B50(0x31, "PAN", NULL, 0, 0);
 			Unknown_624B50(0x32, "TURN", NULL, 0, 0);
 			Unknown_6257A0(3); Gadgets.size(); Gadgets.size(); Gadgets.size();	// device (D302): dead-read, holds 0x625A60; dead reads (D272): with case 2's four and the one at the end, the client's mix (case 0's 0x6259C0 out of line, case 3's _Grow inline)
-			NameGadget = new UnknownTextGadgetClass(this, 0x19, "NAME_fa_ship04", CharacterView->Peek_Model(), TEXT_GADGET_FLAGS | Unknown_B08CB8, 0);
+			NameGadget = new FontSysEditGadget(this, 0x19, "NAME_fa_ship04", CharacterView->Peek_Model(), TEXT_GADGET_FLAGS | Unknown_B08CB8, 0);
 			NameGadget->Unknown78 = 10.0f;
 			NameGadget->Unknown_28(Layer);
 			if (strlen(Desc.Ship_Name) != 0) {
@@ -1861,7 +1861,7 @@ void ShipCustomizeInterface::Set_Page(int page)
 
 
 
-	InterfaceClass::Activate();
+	InterfaceMemberClass::Activate();
 	Activate();
 	TheDX8MeshRenderer.Invalidate(); Gadgets.size();	// device (D302): dead-read, holds 0x625A60; dead read (D272): with case 2's four and case 3's three (0x624D00's loop-test begin() out of line as the client's)
 }

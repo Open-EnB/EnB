@@ -13,10 +13,10 @@ BroadcastPacketClass::BroadcastPacketClass(char *text, int unknown14) :
 
 BroadcastPacketClass::BroadcastPacketClass(PacketClass *raw)
 {
-	raw->Get(&Size, sizeof(Size));
+	raw->Get_Data(&Size, sizeof(Size));
 	String = new char[Size];
-	raw->Get(String, Size);
-	raw->Get(Unknown14);
+	raw->Get_Data(String, Size);
+	raw->Get_Data(&Unknown14);
 }
 
 BroadcastPacketClass::~BroadcastPacketClass()
@@ -28,9 +28,9 @@ BroadcastPacketClass::~BroadcastPacketClass()
 PacketClass *BroadcastPacketClass::Encode()
 {
 	PacketClass *raw = new PacketClass(99, Get_Data_Size());
-	raw->Add(&Size, sizeof(Size));
-	raw->Add(String, Size);
-	raw->Add(Unknown14);
+	raw->Add_Data(&Size, sizeof(Size));
+	raw->Add_Data(String, Size);
+	raw->Add_Data(Unknown14);
 	return(raw);
 }
 
@@ -39,7 +39,7 @@ int BroadcastPacketClass::Get_Data_Size()
 	return(sizeof(Size) + sizeof(Unknown14) + Size);
 }
 
-int BroadcastPacketClass::Print(char *buffer, int)
+int BroadcastPacketClass::Get_Debug_String(char *buffer, int)  // NAME 5 thunk confirmed [buffer 2]; was Print
 {
 	char text[128];
 	short len = Size;

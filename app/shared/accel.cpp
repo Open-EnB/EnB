@@ -14,7 +14,7 @@ AccelClass::AccelClass() :
 }
 
 // @0x498C30
-void AccelClass::Set_Target(float target, float accel)
+void AccelClass::Set_Desired(float target, float accel)
 {
 	Target = target;
 	Accel = accel;
@@ -25,7 +25,7 @@ void AccelClass::Set_Target(float target, float accel)
 }
 
 // @0x498CC0
-void AccelClass::Set_Target(float target)
+void AccelClass::Set_Desired(float target)
 {
 	Target = target;
 	IsActive = (WWMath::Fabs(Current - target) > 0.0001f);
@@ -35,7 +35,7 @@ void AccelClass::Set_Target(float target)
 }
 
 // @0x498D40
-void AccelClass::Set_Value(float value, bool stop)
+void AccelClass::Set(float value, bool stop)
 {
 	IsActive = false;
 	Target = value;
@@ -46,7 +46,7 @@ void AccelClass::Set_Value(float value, bool stop)
 }
 
 // @0x498D80
-void AccelClass::Adjust_Target(float delta, float accel, float max)
+void AccelClass::Adjust_Desired(float delta, float accel, float max)
 {
 	Target += delta;
 	if (Target > max) {

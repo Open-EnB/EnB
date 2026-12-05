@@ -16,14 +16,14 @@
 #include <stdio.h>
 #include "g_assert.h"
 
-StarLayerClass::StarLayerClass(void) :
+StarClass::StarClass(void) :  // NAME 5 thunk probable
 	PointGroup(NULL),
 	NumStars(0),
 	Quads(false)
 {
 }
 
-StarLayerClass::~StarLayerClass(void)
+StarClass::~StarClass(void)  // NAME 5 thunk probable
 {
 	if (PointGroup) {
 		delete PointGroup;
@@ -31,7 +31,7 @@ StarLayerClass::~StarLayerClass(void)
 	}
 }
 
-void StarLayerClass::Render(RenderInfoClass &rinfo, unsigned int max_polys)
+void StarClass::Render(RenderInfoClass &rinfo, unsigned int max_polys)  // NAME 2 builder [rinfo 2, max_polys 2]
 {
 	static Matrix3D identity(true);
 	unsigned int count = Quads ? max_polys >> 1 : max_polys;
@@ -91,7 +91,7 @@ void StarLayerClass::Render(RenderInfoClass &rinfo, unsigned int max_polys)
 
 
 // 0x481DB0
-bool StarLayerClass::Load(const INIClass &ini, const char *section)
+bool StarClass::Load(const INIClass &ini, const char *section)  // NAME 2 builder [ini 2, section 2]
 {
 	FAIL_IF(!section) return false;
 	FAIL_IF(!*section) return false;
@@ -175,8 +175,8 @@ StarFieldClass::~StarFieldClass(void)
 void StarFieldClass::Free_Layers(void)
 {
 	TotalPolys = 0;
-	for (std::vector<StarLayerClass *>::iterator i = Layers.begin(); i != Layers.end(); i++) {
-		StarLayerClass *layer = *i;	delete layer;	// NAME 2 builder: layer: a named local (the client's unwind funclet for PersistClass reads its temporary at [ebp-0x54], one slot further)
+	for (std::vector<StarClass *>::iterator i = Layers.begin(); i != Layers.end(); i++) {  // NAME 2 builder [i 2]
+		StarClass *layer = *i;	delete layer;	// NAME 2 builder: layer: a named local (the client's unwind funclet for PersistClass reads its temporary at [ebp-0x54], one slot further)
 	}
 	Layers.clear();
 }
@@ -194,7 +194,7 @@ void StarFieldClass::Init(int system)
 		int count = 0;
 		do {
 			_snprintf(section, 100, "STAR%.4d\\%d", system, count);
-			StarLayerClass *layer = new StarLayerClass;
+			StarClass *layer = new StarClass;  // NAME 2 builder [layer 2]
 			loaded = layer->Load(ini, section);
 			if (loaded) {
 				Layers.push_back(layer);
@@ -207,7 +207,7 @@ void StarFieldClass::Init(int system)
 		if (count == 0) {
 			do {
 				_snprintf(section, 100, "STAR%.4d\\%d", (system / 100) * 100, count);
-				StarLayerClass *layer = new StarLayerClass;
+				StarClass *layer = new StarClass;  // NAME 2 builder [layer 2]
 				loaded = layer->Load(ini, section);
 				if (loaded) {
 					Layers.push_back(layer);
@@ -220,7 +220,7 @@ void StarFieldClass::Init(int system)
 			if (count == 0) {
 				do {
 					sprintf(section, "Default\\%d", count);
-					StarLayerClass *layer = new StarLayerClass;
+					StarClass *layer = new StarClass;  // NAME 2 builder [layer 2]
 					loaded = layer->Load(ini, section);
 					if (loaded) {
 						Layers.push_back(layer);
@@ -233,7 +233,7 @@ void StarFieldClass::Init(int system)
 		}
 
 		TotalPolys = 0;
-		for (std::vector<StarLayerClass *>::iterator i = Layers.begin(); i != Layers.end(); i++) {
+		for (std::vector<StarClass *>::iterator i = Layers.begin(); i != Layers.end(); i++) {  // NAME 2 builder [i 2]
 			TotalPolys += (*i)->Get_Num_Polys();
 		}
 	}
@@ -242,7 +242,7 @@ void StarFieldClass::Init(int system)
 void StarFieldClass::Render(RenderInfoClass &rinfo)
 {
 	int remaining = Budget;
-	for (std::vector<StarLayerClass *>::iterator i = Layers.begin(); i != Layers.end(); i++) {
+	for (std::vector<StarClass *>::iterator i = Layers.begin(); i != Layers.end(); i++) {  // NAME 2 builder [i 2]
 		(*i)->Render(rinfo, remaining);
 		remaining -= (*i)->Get_Num_Polys();
 		if (remaining <= 0) break;
@@ -270,10 +270,10 @@ float StarFieldClass::Get_Cost(void) const
 **	2002 copy 0x421CE0-0x422ED0 follows closely: StarLayer Load 0x421F90 ~ 0x481DB0 0.99). The
 **	asserts sit on the client's lines (96 '!section', 97 '!*section', FAIL_IF, D25).
 **
-**	  0x481A20 StarLayerClass::StarLayerClass     0x4826E0 StarFieldClass::StarFieldClass
-**	  0x481A50 StarLayerClass::~StarLayerClass    0x482790 StarFieldClass::~StarFieldClass
-**	  0x481B70 StarLayerClass::Render             0x482920 StarFieldClass::Free_Layers
-**	  0x481DB0 StarLayerClass::Load               0x4829E0 StarFieldClass::Init
+**	  0x481A20 StarClass::StarClass     0x4826E0 StarFieldClass::StarFieldClass
+**	  0x481A50 StarClass::~StarClass    0x482790 StarFieldClass::~StarFieldClass
+**	  0x481B70 StarClass::Render             0x482920 StarFieldClass::Free_Layers
+**	  0x481DB0 StarClass::Load               0x4829E0 StarFieldClass::Init
 **	                                              0x482D80 StarFieldClass::Render
 **	                                              0x482E00 / 0x482E20 Get_Num_Polys / Get_Cost
 **	  0x482EB0 vector erase, 0x483250 / 0x483020 vector inserts, 0x482F00 / 0x482F60 / 0x482FC0

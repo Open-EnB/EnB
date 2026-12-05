@@ -110,7 +110,7 @@ bool ChatGadgetClass::Unknown_2C(KernelEventClass *event, float x, float y, unsi
 				Unknown_65CCD0();
 				break;
 			case 0x1B:
-				Unknown_74(false);
+				Activate(false);
 				Edit->Clear();
 				break;
 			case 0x28:
@@ -330,7 +330,7 @@ void ChatGadgetClass::Unknown_65CCD0()
 								avatar->Unknown_781760(text);
 								ClientChatRequestPacketClass packet(1, Client->Get_Unknown1138());
 								packet.Unknown14 = std::string(chatpanel->Unknown_565BA0());
-								packet.Unknown_878D90((ChatStreamClass *)avatar->Get_Chat_Stream());
+								packet.Unknown_878D90((ChatEditStream *)avatar->Get_Chat_Stream());
 								packet.Unknown34 = std::string(text);
 								Client->Send_Packet(&packet);
 							} else {
@@ -350,7 +350,7 @@ void ChatGadgetClass::Unknown_65CCD0()
 							if (avatar != NULL) {
 								((AvatarClass *)avatar)->Unknown_781760(text);
 								
-								Client->Send_Packet(&ChatstreamPacketClass(Client->Get_Avatar_ID(), (ChatStreamClass *)avatar->Get_Chat_Stream(), 1, NULL));
+								Client->Send_Packet(&ChatstreamPacketClass(Client->Get_Avatar_ID(), (ChatEditStream *)avatar->Get_Chat_Stream(), 1, NULL));
 								if (avatar->Get_Chat_Stream()->Has_Text()) {
 									char line[512] = "";
 									avatar->Get_Chat_Stream()->Get_Text(line);
@@ -369,7 +369,7 @@ void ChatGadgetClass::Unknown_65CCD0()
 							if (avatar != NULL) {
 								((AvatarClass *)avatar)->Unknown_781760(text);
 								
-								Client->Send_Packet(&ChatstreamPacketClass(Client->Get_Avatar_ID(), (ChatStreamClass *)avatar->Get_Chat_Stream(), 1, NULL));
+								Client->Send_Packet(&ChatstreamPacketClass(Client->Get_Avatar_ID(), (ChatEditStream *)avatar->Get_Chat_Stream(), 1, NULL));
 								if (avatar->Get_Chat_Stream()->Has_Text()) {
 									char line[512] = "";
 									avatar->Get_Chat_Stream()->Get_Text(line);
@@ -435,7 +435,7 @@ void ChatGadgetClass::Unknown_65CCD0()
 		}
 	}
 	Unknown7C = false;
-	Unknown_74(false);
+	Activate(false);
 	Edit->Clear();
 }
 
@@ -489,7 +489,7 @@ bool ChatGadgetClass::Unknown_65DE90(KernelEventClass *event)
 		activate:
 			if (!Active) {
 				SoundLibrary::Play_2D_Sound("message_1.wav", 2);
-				Unknown_74(true);
+				Activate(true);
 			}
 			Dirty = true;
 			break;
@@ -706,7 +706,7 @@ void ChatGadgetClass::Unknown_65E7C0(bool is_reply)
 		if (is_reply && !Reply_To_Target()) {
 			return;
 		}
-		Unknown_74(true);
+		Activate(true);
 		Dirty = true;
 		Edit->Clear();
 	}

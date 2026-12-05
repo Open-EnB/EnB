@@ -12,19 +12,19 @@ ActionPacketClass::ActionPacketClass(int game_id, char action, int unknown14, in
 
 ActionPacketClass::ActionPacketClass(PacketClass *raw)
 {
-	raw->Get(&GameID, sizeof(GameID));
-	raw->Get(&Action, sizeof(Action));
-	raw->Get(&Unknown14, sizeof(Unknown14));
-	raw->Get(&Unknown18, sizeof(Unknown18));
+	raw->Get_Data(&GameID, sizeof(GameID));
+	raw->Get_Data(&Action, sizeof(Action));
+	raw->Get_Data(&Unknown14, sizeof(Unknown14));
+	raw->Get_Data(&Unknown18, sizeof(Unknown18));
 }
 
 PacketClass *ActionPacketClass::Encode()
 {
 	PacketClass *raw = new PacketClass(44, Get_Data_Size());
-	raw->Add(&GameID, sizeof(GameID));
-	raw->Add(&Action, sizeof(Action));
-	raw->Add(&Unknown14, sizeof(Unknown14));
-	raw->Add(&Unknown18, sizeof(Unknown18));
+	raw->Add_Data(&GameID, sizeof(GameID));
+	raw->Add_Data(&Action, sizeof(Action));
+	raw->Add_Data(&Unknown14, sizeof(Unknown14));
+	raw->Add_Data(&Unknown18, sizeof(Unknown18));
 	return(raw);
 }
 
@@ -33,7 +33,7 @@ int ActionPacketClass::Get_Data_Size()
 	return(sizeof(GameID) + sizeof(Action) + sizeof(Unknown14) + sizeof(Unknown18));
 }
 
-int ActionPacketClass::Print(char *buffer, int)
+int ActionPacketClass::Get_Debug_String(char *buffer, int)  // NAME 5 thunk confirmed [buffer 2]; was Print
 {
 	return(sprintf(buffer, "%s {GameID=%d Action=%d Target %d OptionalVar %d}", "Action", GameID, Action, Unknown14, Unknown18));
 }
@@ -48,19 +48,19 @@ Action2PacketClass::Action2PacketClass(int game_id, char action, const char *tar
 
 Action2PacketClass::Action2PacketClass(PacketClass *raw)
 {
-	raw->Get(GameID);
-	raw->Get(Action);
-	raw->Get(&Target);
-	raw->Get(OptionalVar);
+	raw->Get_Data(&GameID);
+	raw->Get_Data(&Action);
+	raw->Get_Data(&Target);
+	raw->Get_Data(&OptionalVar);
 }
 
 PacketClass *Action2PacketClass::Encode()
 {
 	PacketClass *raw = new PacketClass(45, Get_Data_Size());
-	raw->Add(GameID);
-	raw->Add(Action);
-	raw->Add(Target);
-	raw->Add(OptionalVar);
+	raw->Add_Data(GameID);
+	raw->Add_Data(Action);
+	raw->Add_Data(Target);
+	raw->Add_Data(OptionalVar);
 	return(raw);
 }
 
@@ -69,7 +69,7 @@ int Action2PacketClass::Get_Data_Size()
 	return(PacketClass::Get_Size(Target) + sizeof(GameID) + sizeof(Action) + sizeof(OptionalVar));
 }
 
-int Action2PacketClass::Print(char *buffer, int)
+int Action2PacketClass::Get_Debug_String(char *buffer, int)  // NAME 5 thunk confirmed [buffer 2]; was Print
 {
 	return(sprintf(buffer, "%s {GameID=%d Action=%d Target %s OptionalVar %d}", "Action", GameID, Action, Target, OptionalVar));
 }

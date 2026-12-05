@@ -23,7 +23,7 @@
 #include "relationship.h"	// MobReactionType, RelationshipClass
 
 // opcode 137 (0x0089, RELATIONSHIP): vtable 0xB09B14, constructor 0x873C30, 0x20 bytes
-class PlayerObjectRelationshipPacket : public UnknownPacketBaseClass
+class PlayerObjectRelationshipPacket : public VirtualPacketClass  // NAME 5 thunk confirmed
 {
 public:
 	PlayerObjectRelationshipPacket(int object_id, int channel, const RelationshipClass &relationship, int priority);	// 0x873AE0
@@ -31,14 +31,14 @@ public:
 	virtual PacketClass *Encode();	// +0x04 0x873D10  // NAME 5: thunk order confirmed, binary.md 5.11
 	virtual bool Process_Packet(void *client);	// +0x08 0x7398E0 (cpacket.cpp)
 	virtual int Get_Data_Size();	// +0x0C 0x873DF0
-	virtual int Print(char *buffer, int len);	// +0x10 0x873E10
+	virtual int Get_Debug_String(char *buffer, int len);	// +0x10 0x873E10  // NAME 5 thunk confirmed [buffer 2, len 2]; was Print
 	virtual int Get_Channel() { return(Channel); }	// +0x18 0x873BC0
 	virtual int Get_Priority() { return(Priority); }	// +0x1C 0x873BA0
 
 	int ObjectID;	// +0x0C (-1 by default)  // NAME 2 gen: the client's Print text 'ObjectID='
 	RelationshipClass Relationship;	// +0x10  // NAME 3 agree qwen+sonnet: what it holds
 	int Priority;	// +0x18 (-63 by default; not read from the message)  // NAME 2: Get_Priority returns it
-	int Channel;	// +0x1C (UnknownPacketBaseClass::Unknown_14 of ObjectID; -1 by default)  // NAME 3 agree qwen+sonnet: Get_Channel returns it
+	int Channel;	// +0x1C (VirtualPacketClass::Unknown_14 of ObjectID; -1 by default)  // NAME 3 agree qwen+sonnet: Get_Channel returns it
 };
 
 // One reaction of opcode 138: 8 bytes (the id in network order, the reaction as its 4 bytes)
@@ -69,7 +69,7 @@ public:
 };
 
 // opcode 138 (0x008A, ?): vtable 0xB09B44, constructor 0x873F70, 0x20 bytes
-class PlayerObjectReactionUpdatePacket : public UnknownPacketBaseClass
+class PlayerObjectReactionUpdatePacket : public VirtualPacketClass  // NAME 5 thunk confirmed
 {
 public:
 	PlayerObjectReactionUpdatePacket(int priority);	// 0x873E90
@@ -77,7 +77,7 @@ public:
 	virtual PacketClass *Encode();	// +0x04 0x874270  // NAME 5: thunk order confirmed, binary.md 5.11
 	virtual bool Process_Packet(void *client);	// +0x08 0x7399D0 (cpacket.cpp)
 	virtual int Get_Data_Size();	// +0x0C 0x874380
-	virtual int Print(char *buffer, int len);	// +0x10 0x874530
+	virtual int Get_Debug_String(char *buffer, int len);	// +0x10 0x874530  // NAME 5 thunk confirmed [buffer 2, len 2]; was Print
 	virtual int Get_Priority() { return(Priority); }	// +0x1C 0x873EE0
 
 	void Add_Reaction(int object_id, MobReactionType reaction);	// 0x874790 (push_back)  // NAME 2: what it does
@@ -88,7 +88,7 @@ public:
 };
 
 // opcode 139 (0x008B, ATTACKER_UPDATES): vtable 0xB09B94, constructor 0x874BE0, 0x24 bytes
-class PlayerObjectIsAttackingUpdatePacket : public UnknownPacketBaseClass
+class PlayerObjectIsAttackingUpdatePacket : public VirtualPacketClass  // NAME 5 thunk confirmed
 {
 public:
 	PlayerObjectIsAttackingUpdatePacket(bool attacking, int priority);	// 0x874AE0
@@ -96,7 +96,7 @@ public:
 	virtual PacketClass *Encode();	// +0x04 0x874ED0  // NAME 5: thunk order confirmed, binary.md 5.11
 	virtual bool Process_Packet(void *client);	// +0x08 0x739AC0 (cpacket.cpp)
 	virtual int Get_Data_Size();	// +0x0C 0x874FE0
-	virtual int Print(char *buffer, int len);	// +0x10 0x875020
+	virtual int Get_Debug_String(char *buffer, int len);	// +0x10 0x875020  // NAME 5 thunk confirmed [buffer 2, len 2]; was Print
 	virtual int Get_Priority() { return(Priority); }	// +0x1C 0x874B50
 
 	void Add_Attacker(unsigned long id);	// 0x875060 (push_back)  // NAME 3 agree qwen+sonnet: what it does

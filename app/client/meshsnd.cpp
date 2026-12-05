@@ -155,7 +155,7 @@ void MeshSoundClass::Start(RenderObjClass *mesh)
 }
 
 // 0x7ED630
-void MeshSoundClass::Unknown_7ED630(bool release)
+void MeshSoundClass::Stop(bool release)
 {
 	if (Sound != NULL) {
 		Sound->Stop(true);

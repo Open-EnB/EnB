@@ -10,18 +10,18 @@
 #include "..\shared\unknown_4a1590.h"
 
 // @0x83C870
-GameActionValidityClass::GameActionValidityClass() : Flags(0)
+GameActionValidity::GameActionValidity() : Flags(0)
 {
 }
 
 // @0x83C8A0
-GameActionValidityClass::GameActionValidityClass(unsigned int flags, const std::string &reason) : Flags(flags), Reason(reason)
+GameActionValidity::GameActionValidity(unsigned int flags, const std::string &reason) : Flags(flags), Reason(reason)
 {
 }
 
 // @0x83CA30
 // (the dead other.Is_Valid() after the second assign spends the inline budget: its _Tidy and erase(0, 0) out of line, as the client's; D272)
-GameActionValidityClass &GameActionValidityClass::operator|=(const GameActionValidityClass &other)
+GameActionValidity &GameActionValidity::operator|=(const GameActionValidity &other)  // NAME 2 builder [other 2]
 {
 	bool valid = Is_Valid();
 	if (valid && !other.Is_Valid()) {
@@ -34,7 +34,7 @@ GameActionValidityClass &GameActionValidityClass::operator|=(const GameActionVal
 }
 
 // @0x83CC00
-GameActionValidityClass operator|(const GameActionValidityClass &a, const GameActionValidityClass &b)
+GameActionValidity operator|(const GameActionValidity &a, const GameActionValidity &b)  // NAME 2 builder
 {
 	if (b.Flags == 0) {
 		return(a);
@@ -42,13 +42,13 @@ GameActionValidityClass operator|(const GameActionValidityClass &a, const GameAc
 	if (a.Flags == 0) {
 		return(b);
 	}
-	GameActionValidityClass result(a);	// NAME 1: neutral
+	GameActionValidity result(a);	// NAME 1: neutral
 	result |= b;
 	return(result);
 }
 
 // @0x83CE30
-GameActionValidityClass::~GameActionValidityClass()
+GameActionValidity::~GameActionValidity()  // NAME 5 thunk probable
 {
 }
 

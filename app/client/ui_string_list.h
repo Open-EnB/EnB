@@ -39,15 +39,15 @@ struct UIStringListLineStruct  // NAME 1: neutral (D10)
 };
 
 // The list (0xD0 bytes, tables 0xAF8770 / 0xAF8764 / 0xAF8758)
-class UIStringListClass : public InterfaceClass	// NAME 3 agree qwen+sonnet: (2 d24) / class-from-file (D24) for app\Client\ui_string_list.cpp
+class StringListInterfaceClass : public InterfaceMemberClass  // NAME 5 thunk confirmed; was UIStringListClass: 7 of 13 slots land, chance 5.1e-14 (FS 2026-12-04)
 {
 public:
-	UIStringListClass(UIMeshClass *mesh, UIViewClass *view, LayerClass *layer, const char *format, bool owns_strings, int unknown);	// 0x6483D0 (ret 0x18: the last argument unused)  // NAME 3 agree qwen+sonnet [mesh 1 neutral, view 1 neutral, layer 1 neutral, format 1 neutral, owns_strings 1 neutral, unknown 1 neutral]: what it does with them
-	virtual ~UIStringListClass();						// 0x648770 (deleting 0x648740)
-	virtual void Unknown_54();							// 0x648A60 (empty)
+	StringListInterfaceClass(UIMeshClass *mesh, UIViewClass *view, LayerClass *layer, const char *format, bool owns_strings, int unknown);	// 0x6483D0 (ret 0x18: the last argument unused)  // NAME 3 agree qwen+sonnet [mesh 1 neutral, view 1 neutral, layer 1 neutral, format 1 neutral, owns_strings 1 neutral, unknown 1 neutral]: what it does with them
+	virtual ~StringListInterfaceClass();						// 0x648770 (deleting 0x648740)  // NAME 5 thunk confirmed
+	virtual void One_Time();							// 0x648A60 (empty)  // NAME 5 thunk confirmed; was Unknown_54: 6 of 8 hierarchy slots land, chance 4.6e-9 (FS 2026-12-04); hash-identical to Use_Time: the code (the base calls the set-up slot +0x10, MFDInterface's is a set-up body) chooses
 	virtual void Activate();							// 0x648C50 (opens: the lines shown, the scroll bar set)  // NAME 2 d24: override of the NAME 5 virtual
 	virtual void Deactivate();							// 0x648D60 (closes when active)	// NAME 5 thunk confirmed; was Unknown_5C: override of the slot the rows name (0x40182F, 0x403D5A, 0x40508D)
-	virtual void Unknown_60();							// 0x648D80 (the lines shown)
+	virtual void Update_Render();							// 0x648D80 (the lines shown)  // NAME 5 thunk confirmed; was Unknown_60: 19 of 25 hierarchy slots land, chance 3.7e-20 (FS 2026-12-04); hash-identical to Kill_Clear_Gadget: the code (a per-frame update) chooses
 	virtual bool Process_Input(int key);					// 0x648DA0 (1 the scroll bar, 2.. a line selected)  // NAME 2 d24: override of the NAME 5 virtual
 	virtual void Add(int id, const char *string);		// +0x88 0x648AA0  // NAME 1: what it does
 	virtual bool Refresh();								// +0x8C 0x648E40 (the lines' texts from the items; false when unchanged)  // NAME 3 agree qwen+sonnet: what it does
@@ -55,7 +55,7 @@ public:
 	void Set_Dirty();									// 0x648A80  // NAME 3 agree qwen+sonnet: what it does
 	int Find(int id);									// 0x649010 (the item's index; G_ASSERT 'iterator != Items.end()')  // NAME 3 agree qwen+sonnet: what it does
 	void Update_Scroll_Bar();							// (inline: Add, Unknown_58)  // NAME 3 agree qwen+sonnet: what it does
-	void Unknown_649090();								// 0x649090: Update_Scroll_Bar out of line, uncalled
+	void Unknown_649090();								// 0x649090: Update_Scroll_Bar out of line, uncalled  // NAME 1 neutral
 
 	std::vector<UIStringListItemStruct *> Items;		// +0x84  // NAME 3 agree qwen+sonnet: the assert's
 	std::vector<UIStringListItemStruct *> Shown;		// +0x94 (the items on the lines)  // NAME 3 agree qwen+sonnet: neutral

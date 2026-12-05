@@ -21,13 +21,13 @@ class GadgetSlider;
 // The class select window (ui_class.cpp's __FILE__; the client's RTTI: the type name of its FlashingGadgetEvent
 // callback, 0xB7E308: SignalBaseClass::MemberCallback<GadgetClass,ClassSelectInterface,...>), 0x154 bytes,
 // tables 0xAF084C / 0xAF0840 / 0xAF0834
-class ClassSelectInterface : public InterfaceClass	// NAME 5: the client's RTTI (0xB7E308)
+class ClassSelectInterface : public InterfaceMemberClass	// NAME 5: the client's RTTI (0xB7E308)
 {
 public:
-	ClassSelectInterface(UIViewClass *view, LayerClass *layer);	// 0x574710 (charview.cpp's 0x679160, step 3)  // NAME 1 [view, layer]: neutral
+	ClassSelectInterface(UIViewClass *view, LayerClass &layer);	// 0x574710 (charview.cpp's 0x679160, step 3)  // NAME 5 thunk confirmed [view 2 builder, layer 2 builder]: ctor takes (UIViewClass *, LayerClass &), 3 of 12 slots, chance 3.1e-8
 	virtual ~ClassSelectInterface();				// 0x575220 (0x5751F0 the deleting one)
-	virtual void Unknown_60();						// +0x60 0x5754E0 (every frame)
-	virtual bool Process_Input(int key);				// +0x68 0x575660 (the events)  // NAME 2 d24 [key 3 agree]: InterfaceClass's / override of the NAME 5 virtual
+	virtual void Update_Render();						// +0x60 0x5754E0 (every frame)  // NAME 5 thunk confirmed; was Unknown_60: 19 of 25 hierarchy slots land, chance 3.7e-20 (FS 2026-12-04); hash-identical to Kill_Clear_Gadget: the code (a per-frame update) chooses
+	virtual bool Process_Input(int key);				// +0x68 0x575660 (the events)  // NAME 2 d24 [key 3 agree]: InterfaceMemberClass's / override of the NAME 5 virtual
 
 	void Unknown_577B80();							// 0x577B80
 	void Unknown_5779D0();							// 0x5779D0
@@ -44,8 +44,8 @@ public:
 	void Unknown_576A60();							// 0x576A60 (Unknown_5779D0 inlines it)
 	void Unknown_576A80();							// 0x576A80
 	void Unknown_577D30();							// 0x577D30 (Unknown_60 inlines it)
-	void Unknown_577E70(int count);					// 0x577E70 (Unknown_576360 inlines it: the skills' count)  // NAME 1 [count]: what 0x576360 passes
-	void Unknown_577EE0();							// 0x577EE0 (Unknown_60 inlines it)
+	private: void Setup_List_Slider(int count); public:					// 0x577E70 (Unknown_576360 inlines it: the skills' count)	// NAME 5 thunk confirmed [count 2]; was Unknown_577E70: Setup_List_Slider 8 of 10 role slots land, chance 1.1e-18; hash-tied with Refresh_Scroller_Limit: the code pairs it with Update_List_Slider (LX 2026-12-04)
+	private: void Update_List_Slider(); public:							// 0x577EE0 (Unknown_60 inlines it)	// NAME 5 thunk confirmed; was Unknown_577EE0: Update_List_Slider 7 of 9 role slots land, chance 1.2e-16 (LX 2026-12-04)
 	void Unknown_577F20();							// 0x577F20 (Unknown_60 inlines it)
 	void Unknown_Dialog(const char *name);			// inline (ui_class.cpp): the layer the constructor's four dialog calls go through (0x574710: _Grow out of line with no dead read)  // NAME 1: neutral (no client name; provisional placement: an inline of CharacterViewClass would do the same); NAME 1 [name]: 0x67C920's
 	CharacterViewClass *CharacterView;				// +0x84

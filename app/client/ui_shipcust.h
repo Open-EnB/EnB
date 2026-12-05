@@ -12,7 +12,7 @@
 class GadgetClass;
 class LayerClass;
 class LoginTaskClass;
-class UnknownTextGadgetClass;
+class FontSysEditGadget;
 class TextureClass;
 class RenderObjClass;
 class CharacterViewClass;
@@ -70,17 +70,17 @@ struct ShipCustGadgetStruct	// NAME 1: neutral (D10)
 // insignia, name.
 // Its second base, at +0x084, is the description being edited (CONFIRM copies it to the view's +0x244): the
 // destructor 0x622B90 null-checks this before running ~Unknown620D20Class inline, as for a base, not a member.
-class ShipCustomizeInterface : public InterfaceClass, public Unknown620D20Class	// NAME 5: the client's RTTI
+class ShipCustomizeInterface : public InterfaceMemberClass, public Unknown620D20Class	// NAME 5: the client's RTTI
 {
 public:
 	ShipCustomizeInterface(UIViewClass *view, LayerClass *layer, int unknown, bool unknown2);	// 0x622180 (charview.cpp's 0x679160: the mode before was 5, 0; unknown2 a bool: the client tests it as a byte, mov al,[esp+0x50]; test al,al)  // NAME 1 [view, layer, unknown, unknown2]: as charview.cpp's
 	virtual ~ShipCustomizeInterface();				// 0x622B90 (0x622A30 the deleting one)
-	virtual void Unknown_60();						// +0x60 0x622FC0 (every frame)
-	virtual bool Process_Input(int key);				// +0x68 0x623080 (the events)  // NAME 2 d24 [key 3 agree]: InterfaceClass's / override of the NAME 5 virtual
+	virtual void Update_Render();						// +0x60 0x622FC0 (every frame)  // NAME 5 thunk confirmed; was Unknown_60: 19 of 25 hierarchy slots land, chance 3.7e-20 (FS 2026-12-04); hash-identical to Kill_Clear_Gadget: the code (a per-frame update) chooses
+	virtual bool Process_Input(int key);				// +0x68 0x623080 (the events)  // NAME 2 d24 [key 3 agree]: InterfaceMemberClass's / override of the NAME 5 virtual
 	virtual bool Unknown_78(GlobalErrorPacketClass *packet);				// +0x78 0x6288C0 (the global error packet: 'BAD SHIP NAME')  // NAME 1 [packet 2]: a GlobalErrorPacketClass *, LoginTaskClass::Handle_Global_Error 0x76B000 passes it
 
 	void Unknown_624270();							// 0x624270 (the frame: held buttons, a tab change, leaving; G_ASSERT l.1223)
-	void Unknown_6249D0(bool on);					// 0x6249D0 (the gadgets on or off, their texts dimmed)  // NAME 3 agree qwen+sonnet [on]: neutral
+	protected: void Enable_Buttons(bool on); public:					// 0x6249D0 (the gadgets on or off, their texts dimmed)	// NAME 5 thunk confirmed [on 2]; was Unknown_6249D0: Enable_Buttons 4 of 6 role slots land, chance 2.8e-9 (LX 2026-12-04)
 	void Unknown_624AE0(const char *style, bool on);	// 0x624AE0 (a style shown or hidden)  // NAME 3 agree qwen+sonnet [on, style 1 neutral]: neutral
 	void Unknown_624B50(int id, const char *name, const char *style, short key, short group);	// 0x624B50 (a button of the model's sub-object into the map)  // NAME 3 agree qwen+sonnet [key, group, id, all 1 neutral]: what it does with them
 	void Unknown_624D00();							// 0x624D00 (the map emptied)
@@ -126,7 +126,7 @@ public:
 	bool FontsLoaded;								// +0x248 (the page's fonts loaded)	// NAME 3 agree qwen+sonnet; was Unknown248
 	UIAvatrPullClass *Unknown24C;					// +0x24C the colour palette and its pull (pages 1 and 3)
 	RefCountPtr<TextureClass> ColorSliderTexture;	// +0x250  // NAME 2 builder: the G_ASSERT's
-	UnknownTextGadgetClass *NameGadget;					// +0x254 ('NAME_fa_ship04', id 0x36)  // NAME 3 agree qwen+sonnet: as ui_login.cpp's
+	FontSysEditGadget *NameGadget;					// +0x254 ('NAME_fa_ship04', id 0x36)  // NAME 3 agree qwen+sonnet: as ui_login.cpp's
 	int SelectedPart;									// +0x258 the part (0 hull .. 3 engine)	// NAME 3 agree qwen+sonnet; was Unknown258
 	int SelectedSetting;									// +0x25C the part's setting (primary, secondary)	// NAME 3 agree qwen+sonnet; was Unknown25C
 	int Unknown260;									// +0x260 the insignia list's first

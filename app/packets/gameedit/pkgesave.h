@@ -18,7 +18,7 @@
 #include "..\pk.h"
 
 // opcode 30027 (0x754B, ?): vtable 0xB092A8, constructor 0x861E20, 0xC bytes
-class GameEditorSaveSectorPacketClass : public UnknownPacketBaseClass  // NAME 3 agree qwen+sonnet: (2 gen) / the client's Print text 'GameEditorSaveSector {' and the UnknownPacketBaseClass convention
+class GameEditorSaveSectorPacketClass : public VirtualPacketClass  // NAME 3 agree qwen+sonnet: (2 gen) / the client's Print text 'GameEditorSaveSector {' and the VirtualPacketClass convention
 {
 public:
 	GameEditorSaveSectorPacketClass();	// 0x861DB0	// NAME 3 agree qwen+sonnet
@@ -26,12 +26,12 @@ public:
 	virtual PacketClass *Encode();	// +0x04 0x861E80  // NAME 5: thunk order confirmed, binary.md 5.11
 	virtual bool Process_Packet(void *client);	// +0x08 0x868340 (clientstub.cpp)
 	virtual int Get_Data_Size();	// +0x0C 0x861F10
-	virtual int Print(char *buffer, int len);	// +0x10 0x861F30
+	virtual int Get_Debug_String(char *buffer, int len);	// +0x10 0x861F30  // NAME 5 thunk confirmed [buffer 2, len 2]; was Print
 };
 
 // opcode 30028 (0x754C, ?), sent by the server only (not in the packet switch: Process_Packet returns
 // true here): vtable 0xB092D8, 0x18 bytes
-class GameEditorSectorSavedPacketClass : public UnknownPacketBaseClass  // NAME 3 agree qwen+sonnet: (2 gen) / the client's Print text 'GameEditorSectorSaved' and the UnknownPacketBaseClass convention
+class GameEditorSectorSavedPacketClass : public VirtualPacketClass  // NAME 3 agree qwen+sonnet: (2 gen) / the client's Print text 'GameEditorSectorSaved' and the VirtualPacketClass convention
 {
 public:
 	GameEditorSectorSavedPacketClass(bool success, const char *message);	// 0x861F80	// NAME 3 agree qwen+sonnet
@@ -40,7 +40,7 @@ public:
 	virtual PacketClass *Encode();	// +0x04 0x8621B0  // NAME 5: thunk order confirmed, binary.md 5.11
 	virtual bool Process_Packet(void *client);	// +0x08 0x862300
 	virtual int Get_Data_Size();	// +0x0C 0x8622A0
-	virtual int Print(char *buffer, int len);	// +0x10 0x8622C0
+	virtual int Get_Debug_String(char *buffer, int len);	// +0x10 0x8622C0  // NAME 5 thunk confirmed [buffer 2, len 2]; was Print
 
 	bool Success;	// +0x0C  // NAME 3 agree qwen+sonnet: (2 gen) / the client's Print text 'Success='
 	int Length;	// +0x10 (Message's bytes with its 0)  // NAME 2: what it holds

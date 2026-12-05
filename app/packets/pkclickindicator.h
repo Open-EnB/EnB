@@ -19,7 +19,7 @@
 #include "pk.h"
 
 // opcode 105 (0x0069, ?): vtable 0xB0A080, constructor 0x87E870, 0x14 bytes
-class ClickIndicatorPacketClass : public UnknownPacketBaseClass	// NAME 3 agree qwen+sonnet
+class ClickIndicatorPacketClass : public VirtualPacketClass	// NAME 3 agree qwen+sonnet
 {
 public:
 	ClickIndicatorPacketClass(bool turn_on, int obj_id);	// 0x87E7D0  // NAME 3 agree qwen+sonnet: the stores (no caller left)
@@ -27,7 +27,7 @@ public:
 	virtual PacketClass *Encode();	// +0x04 0x87E910  // NAME 5: thunk order confirmed, binary.md 5.11
 	virtual bool Process_Packet(void *client);	// +0x08 0x7393D0 (cpacket.cpp)
 	virtual int Get_Data_Size();	// +0x0C 0x87E9E0
-	virtual int Print(char *buffer, int len);	// +0x10 0x87EA00
+	virtual int Get_Debug_String(char *buffer, int len);	// +0x10 0x87EA00  // NAME 5 thunk confirmed [buffer 2, len 2]; was Print
 
 	bool TurnOn;	// +0x0C  // NAME 3 agree qwen+sonnet: (2 gen) / the client's Print text 'TurnOn='
 	char Unknown0D[0x3];	// +0x0D

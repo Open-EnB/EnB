@@ -21,7 +21,7 @@
 
 // the base of PriorityMessageLinePacketClass, QueueMessageLinePacketClass, PushMessageLinePacketClass
 // (opcodes 32-34, below): vtable 0xB0B3A4, constructor 0x89D8A0, 0x1C bytes
-class MessageLinePacketClass : public UnknownPacketBaseClass  // NAME 2 d24: by convention from its derived classes PriorityMessageLinePacketClass, QueueMessageLinePacketClass, PushMessageLinePacketClass
+class MessageLinePacketClass : public VirtualPacketClass  // NAME 2 d24: by convention from its derived classes PriorityMessageLinePacketClass, QueueMessageLinePacketClass, PushMessageLinePacketClass
 {
 public:
 	MessageLinePacketClass(char *string, char *ephemeral_type, __int64 time_ms, int display_priority);	// 0x89D760
@@ -29,7 +29,7 @@ public:
 	virtual ~MessageLinePacketClass();	// +0x00 0x89D870 / 0x89D970
 	virtual PacketClass *Encode();	// +0x04 0x89D9C0  // NAME 5: thunk order confirmed, binary.md 5.11
 	virtual int Get_Data_Size();	// +0x0C 0x89DAB0
-	protected: virtual int Print(char *buffer, int len); public:	// +0x10 0x89DAF0
+	virtual int Get_Debug_String(char *buffer, int len);	// +0x10 0x89DAF0  // NAME 5 thunk confirmed [buffer 2, len 2]; was Print: public, its slot lands as UAE, not as MAE (the 2026-11-25 protected Print was a single-slot chance hit)
 	virtual int Get_Channel() { return(-2); }	// +0x18 0x86E6A0
 	virtual int Get_Priority() { return(0); }	// +0x1C 0x86E680
 	virtual int Get_Type() = 0;	// +0x28  // NAME 2: what the derived classes' return (their opcode)
@@ -79,7 +79,7 @@ public:
 
 
 // opcode 36 (0x0024, ?): vtable 0xB0B3E0, constructor 0x89DC60, 0xC bytes
-class ClearMessageLinePacketClass : public UnknownPacketBaseClass
+class ClearMessageLinePacketClass : public VirtualPacketClass  // NAME 5 thunk confirmed
 {
 public:
 	ClearMessageLinePacketClass();	// 0x89DBB0
@@ -87,13 +87,13 @@ public:
 	virtual PacketClass *Encode();	// +0x04 0x89DCC0  // NAME 5: thunk order confirmed, binary.md 5.11
 	virtual bool Process_Packet(void *client);	// +0x08 0x736D00 (cpacket.cpp)
 	virtual int Get_Data_Size();	// +0x0C 0x89DD40
-	virtual int Print(char *buffer, int len);	// +0x10 0x89DD60
+	virtual int Get_Debug_String(char *buffer, int len);	// +0x10 0x89DD60  // NAME 5 thunk confirmed [buffer 2, len 2]; was Print
 	virtual int Get_Channel() { return(-2); }	// +0x18 0x89DC10
 	virtual int Get_Priority() { return(0); }	// +0x1C 0x89DBF0
 };
 
 // opcode 35 (0x0023, ?): vtable 0xB0B410, constructor 0x89DEB0, 0x10 bytes
-class SuperLinePacketClass : public UnknownPacketBaseClass
+class SuperLinePacketClass : public VirtualPacketClass  // NAME 5 thunk confirmed
 {
 public:
 	SuperLinePacketClass(char *string);	// 0x89DD90 (a copy: nstrdup)
@@ -102,7 +102,7 @@ public:
 	virtual PacketClass *Encode();	// +0x04 0x89DF80  // NAME 5: thunk order confirmed, binary.md 5.11
 	virtual bool Process_Packet(void *client);	// +0x08 0x736C60 (cpacket.cpp)
 	virtual int Get_Data_Size();	// +0x0C 0x89E050
-	virtual int Print(char *buffer, int len);	// +0x10 0x89E080
+	virtual int Get_Debug_String(char *buffer, int len);	// +0x10 0x89E080  // NAME 5 thunk confirmed [buffer 2, len 2]; was Print
 	virtual int Get_Channel() { return(-2); }	// +0x18 0x89DE40
 	virtual int Get_Priority() { return(0); }	// +0x1C 0x89DE20
 	virtual int Get_Type() { return(35); }	// +0x28 0x89DE60  // NAME 2: what it returns (the opcode Build sends), as MessageLinePacketClass's

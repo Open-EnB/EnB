@@ -13,10 +13,10 @@ DialogPacketClass::DialogPacketClass(int type, char *text) :
 
 DialogPacketClass::DialogPacketClass(PacketClass *raw)
 {
-	raw->Get(&Size, sizeof(Size));
-	raw->Get(&Type, sizeof(Type));
+	raw->Get_Data(&Size, sizeof(Size));
+	raw->Get_Data(&Type, sizeof(Type));
 	String = new char[Size];
-	raw->Get(String, Size);
+	raw->Get_Data(String, Size);
 }
 
 DialogPacketClass::~DialogPacketClass()
@@ -28,9 +28,9 @@ DialogPacketClass::~DialogPacketClass()
 PacketClass *DialogPacketClass::Encode()
 {
 	PacketClass *raw = new PacketClass(98, Get_Data_Size());
-	raw->Add(&Size, sizeof(Size));
-	raw->Add(&Type, sizeof(Type));
-	raw->Add(String, Size);
+	raw->Add_Data(&Size, sizeof(Size));
+	raw->Add_Data(&Type, sizeof(Type));
+	raw->Add_Data(String, Size);
 	return(raw);
 }
 
@@ -39,7 +39,7 @@ int DialogPacketClass::Get_Data_Size()
 	return(sizeof(Size) + sizeof(Type) + Size);
 }
 
-int DialogPacketClass::Print(char *buffer, int)
+int DialogPacketClass::Get_Debug_String(char *buffer, int)  // NAME 5 thunk confirmed [buffer 2]; was Print
 {
 	char text[128];
 	short len = Size;

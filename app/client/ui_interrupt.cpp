@@ -16,7 +16,7 @@
 inline bool operator > (const DurationClass &a, const DurationClass &b) { return(a.Time > b.Time); }
 inline DurationClass Millisecond(int ms) { return(DurationClass((__int64)ms)); }	// NAME 2 builder: the assert's
 
-// (the view through InterfaceClass::Get_View(): the client loads the bar into edx and the view into ecx for 0x6870E0)
+// (the view through InterfaceMemberClass::Get_View(): the client loads the bar into edx and the view into ecx for 0x6870E0)
 // @0x59E2C0
 Unknown59E2C0Class::Unknown59E2C0Class(RenderObjClass *robj, LayerClass *layer, ScannerInterface *owner, ClientObjectClass *object, int unknown) :
 	Unknown59E2C0OwnerClass(owner),
@@ -28,12 +28,12 @@ Unknown59E2C0Class::Unknown59E2C0Class(RenderObjClass *robj, LayerClass *layer, 
 	SkillProgress(0),
 	Unknown40(0)
 {
-	InterruptBar = new TrailGaugeGadgetClass(robj, "inter_bar%d");
+	InterruptBar = new DelayGaugeGadget(robj, "inter_bar%d");
 	InterruptBar->Unknown_28(layer);
 	GadgetClass::Set_Tooltip(InterruptBar, "UI_INTERRUPT", "INT_PROGRESS", 0);
 	InterruptBar->Set_Sort_Order(unknown);
 	Owner->Unknown64.Unknown_6870E0(InterruptBar, 0, Owner->Get_View(), true, true);
-	SkillBar = new TrailGaugeGadgetClass(robj, "inter2_bar%d");
+	SkillBar = new DelayGaugeGadget(robj, "inter2_bar%d");
 	SkillBar->Unknown_28(layer);
 	GadgetClass::Set_Tooltip(SkillBar, "UI_INTERRUPT", "SKILL_PROGRESS", 0);
 	SkillBar->Set_Sort_Order(unknown);
@@ -117,7 +117,7 @@ void Unknown59E2C0Class::Unknown_10()
 {
 	if (Object) {
 		DurationClass now(Object->Client->CurrentTime);  // NAME 2 builder
-		InterruptBar->Set_Value(WWMath::Clamp(Unknown40, 0.0f, 1.0f));
+		InterruptBar->Update_Render(WWMath::Clamp(Unknown40, 0.0f, 1.0f));
 		if (InterruptBar->Is_Unknown2C_08()) {
 			GadgetClass::Set_Tooltip(InterruptBar, "UI_INTERRUPT", "INT_PROGRESS", (int)(Unknown40 * 100.0f));
 		}
@@ -125,7 +125,7 @@ void Unknown59E2C0Class::Unknown_10()
 			G_ASSERT((ActivationTime - StartTime) > Millisecond(0));
 			SkillProgress = WWMath::Clamp((float)((double)(now - StartTime).Time / (double)(ActivationTime - StartTime).Time), 0.0f, 1.0f);
 		}
-		SkillBar->Set_Value(SkillProgress);
+		SkillBar->Update_Render(SkillProgress);
 		if (SkillBar->Is_Unknown2C_08()) {
 			GadgetClass::Set_Tooltip(SkillBar, "UI_INTERRUPT", "SKILL_PROGRESS", (int)(SkillProgress * 100.0f));
 		}

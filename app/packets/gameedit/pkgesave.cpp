@@ -24,7 +24,7 @@ int GameEditorSaveSectorPacketClass::Get_Data_Size()
 	return(0);
 }
 
-int GameEditorSaveSectorPacketClass::Print(char *buffer, int)
+int GameEditorSaveSectorPacketClass::Get_Debug_String(char *buffer, int)  // NAME 5 thunk confirmed [buffer 2]; was Print
 {
 	strcpy(buffer, "GameEditorSaveSector {NO DATA}");
 	return(strlen(buffer));
@@ -46,8 +46,8 @@ GameEditorSectorSavedPacketClass::GameEditorSectorSavedPacketClass(PacketClass *
 	Length(0),
 	Message(NULL)
 {
-	raw->Get(&Success, sizeof(Success));
-	raw->Get(&Length, sizeof(Length));
+	raw->Get_Data(&Success, sizeof(Success));
+	raw->Get_Data(&Length, sizeof(Length));
 	if (Length > 0) {
 		Message = new char[Length];
 
@@ -74,7 +74,7 @@ GameEditorSectorSavedPacketClass::GameEditorSectorSavedPacketClass(PacketClass *
 
 
 		G_ASSERT(Message);
-		raw->Get(Message, Length);
+		raw->Get_Data(Message, Length);
 	}
 }
 
@@ -88,9 +88,9 @@ PacketClass *GameEditorSectorSavedPacketClass::Encode()
 	PacketClass *packet = new PacketClass(30028, Get_Data_Size());
 
 	G_ASSERT(packet);
-	packet->Add(&Success, sizeof(Success));
-	packet->Add(Length);
-	packet->Add(Message, Length);
+	packet->Add_Data(&Success, sizeof(Success));
+	packet->Add_Data(Length);
+	packet->Add_Data(Message, Length);
 	return(packet);
 }
 
@@ -99,7 +99,7 @@ int GameEditorSectorSavedPacketClass::Get_Data_Size()
 	return(Length + sizeof(Success) + sizeof(Length));
 }
 
-int GameEditorSectorSavedPacketClass::Print(char *buffer, int)
+int GameEditorSectorSavedPacketClass::Get_Debug_String(char *buffer, int)  // NAME 5 thunk confirmed [buffer 2]; was Print
 {
 	return(sprintf(buffer, "%s {Success=%s,Message=%s}", "GameEditorSectorSaved", Success ? "true" : "false", Message));
 }

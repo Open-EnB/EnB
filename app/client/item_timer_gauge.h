@@ -19,11 +19,11 @@
 
 class RenderObjClass;
 
-class ItemTimerGaugeClass  // NAME 3 agree qwen+sonnet: class-from-file (D24) for item_timer_gauge.cpp
+class ItemTimerGauge  // NAME 5 thunk probable; was ItemTimerGaugeClass: 2 of 3 slots land, chance 4.9e-5 (FS 2026-12-04)
 {
 public:
-	ItemTimerGaugeClass(RenderObjClass *attach);	// 0x691170 (FAIL_IF '!attach' l.63, '!RObj' l.67, '!TimerRObj' l.71)  // NAME 3 agree qwen+sonnet [attach 2 builder]: the FAIL_IF's
-	~ItemTimerGaugeClass();							// 0x6912A0
+	ItemTimerGauge(RenderObjClass *attach);	// 0x691170 (FAIL_IF '!attach' l.63, '!RObj' l.67, '!TimerRObj' l.71)  // NAME 3 agree qwen+sonnet [attach 2 builder]: the FAIL_IF's
+	~ItemTimerGauge();							// 0x6912A0  // NAME 5 thunk probable
 	void Update(unsigned int time);					// 0x691320 (the time left in ms: minutes up to 60000, else hours)  // NAME 2 [all]: what it does
 
 	RenderObjClass *RObj;							// +0x00 ('ItemTime')  // NAME 2 builder: the FAIL_IF '!RObj'

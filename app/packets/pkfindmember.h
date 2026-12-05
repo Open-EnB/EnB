@@ -28,7 +28,7 @@ struct FindMemberStruct  // NAME 1: neutral (D10): what it holds
 };
 
 // opcode 83 (0x0053, FIND_MEMBER): vtable 0xB0A58C, constructor 0x886710, 0x1C bytes
-class FindMemberPacketClass : public UnknownPacketBaseClass  // NAME 3 agree qwen+sonnet: (2 net7) / the client's file pkfindmember.cpp and Net-7's opcode name FIND_MEMBER
+class FindMemberPacketClass : public VirtualPacketClass  // NAME 3 agree qwen+sonnet: (2 net7) / the client's file pkfindmember.cpp and Net-7's opcode name FIND_MEMBER
 {
 public:
 	FindMemberPacketClass();	// 0x886580	// NAME 3 agree qwen+sonnet
@@ -37,7 +37,7 @@ public:
 	virtual PacketClass *Encode();	// +0x04 0x8869F0  // NAME 5: thunk order confirmed, binary.md 5.11
 	virtual bool Process_Packet(void *client);	// +0x08 0x739500 (cpacket.cpp)
 	virtual int Get_Data_Size();	// +0x0C 0x886B00
-	virtual int Print(char *buffer, int len);	// +0x10 0x886B30 ('%s {NumPlayers=%d}', the name not passed)
+	virtual int Get_Debug_String(char *buffer, int len);	// +0x10 0x886B30 ('%s {NumPlayers=%d}', the name not passed)  // NAME 5 thunk confirmed [buffer 2, len 2]; was Print
 	virtual int Get_Priority() { return(-127); }	// +0x1C 0x886620
 	void Add_Player(int unknown00, int unknown04, char unknown08, char unknown0c);	// 0x886670  // NAME 2: what it does
 

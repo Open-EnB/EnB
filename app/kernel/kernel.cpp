@@ -29,7 +29,7 @@ KernelClass *KernelClass::Instance = NULL;
 bool KernelTaskClass::Has_Focus()
 {
 	if (Kernel != NULL) {
-		return Kernel->Is_Focus(this) ? true : false;
+		return Kernel->Is_Focused_Task(this) ? true : false;
 	}
 	return false;
 }
@@ -114,7 +114,7 @@ KernelClass *KernelClass::Get_Instance()
 // 0x443270
 bool KernelClass::Cycle_Focus()
 {
-	Next_Focus();
+	Change_Focus();
 	AssetManager->Set_WW3D_Load_On_Demand(true); return true;
 }
 
@@ -233,7 +233,7 @@ bool KernelClass::Remove_Task(KernelTaskClass *task)
 		Running_Task = NULL;
 	}
 	if (Current_Task == NULL) {
-		Next_Focus();
+		Change_Focus();
 	}
 	return true;
 }
@@ -260,16 +260,16 @@ void KernelClass::Remove_Running(KernelTaskClass *)
 // 0x4436C0: WinMain's loop.
 int KernelClass::Run()
 {
-	while (Process_Messages() && Run_One_Cycle() && Is_Running()) {
+	while (Process_Messages_And_Input() && Run_One_Cycle() && Is_Running()) {
 	}
 	return 0;
 }
 
 // 0x443710: the window messages (WM_QUIT sets Quit), then one input event: the kernel's keys
 // first; the event goes on unless a task has the focus and Handle_Key didn't take it.
-bool KernelClass::Process_Messages()
+bool KernelClass::Process_Messages_And_Input()
 {
-	Pump_Messages();
+	Process_Messages();
 	Process_Input();
 	return true;
 }
@@ -351,20 +351,20 @@ bool KernelClass::Is_Running()
 }
 
 // 0x443BC0
-int KernelClass::Is_Focus(KernelTaskClass *task)
+int KernelClass::Is_Focused_Task(KernelTaskClass *task)
 {
 	return task == Current_Task;
 }
 
 // 0x443BF0
-KernelTaskClass *KernelClass::Get_Focus()
+KernelTaskClass *KernelClass::Get_Focus_Task() const
 {
 	return Current_Task;
 }
 
 // 0x443C10: unless the focused task keeps it, the focus goes to the next task after it that
 // accepts it, round the list; none: no task has it.
-void KernelClass::Next_Focus()
+void KernelClass::Change_Focus()
 {
 	if (Current_Task != NULL && !Current_Task->Yield_Focus()) {
 		return;
@@ -480,7 +480,7 @@ bool KernelClass::Set_Focus(KernelTaskClass *task)
 		Current_Task = task;
 		return true;
 	}
-	Next_Focus();
+	Change_Focus();
 	return Current_Task == task;
 }
 
@@ -507,7 +507,7 @@ bool KernelClass::Handle_Key(KernelEventClass *event)
 				break;
 			case 0x6A: {
 				KernelTaskClass *task = Current_Task;
-				Next_Focus();
+				Change_Focus();
 				return task != Current_Task;
 			}
 		}
@@ -516,7 +516,7 @@ bool KernelClass::Handle_Key(KernelEventClass *event)
 }
 
 // 0x443E90
-void KernelClass::Pump_Messages()
+void KernelClass::Process_Messages()
 {
 	MSG msg;
 	while (PeekMessage(&msg, NULL, 0, 0, PM_NOREMOVE)) {
@@ -532,11 +532,11 @@ void KernelClass::Pump_Messages()
 
 // ------------------------------------------------------------------------ KernelTaskClass's defaults
 
-LoginTaskClass *KernelTaskClass::Unknown_08() { return 0; }		// 0x443FA0
-ClientTaskClass *KernelTaskClass::Unknown_0C() { return 0; }		// 0x443FC0
+LoginTaskClass *KernelTaskClass::As_Login_Task() { return 0; }		// 0x443FA0
+ClientTaskClass *KernelTaskClass::As_Client_Task() { return 0; }		// 0x443FC0
 int KernelTaskClass::Unknown_10() { return 0; }		// 0x443FE0
 int KernelTaskClass::Unknown_14() { return 0; }		// 0x444000
-ScriptedMovieTaskClass *KernelTaskClass::Unknown_18() { return 0; }		// 0x444020
+ScriptedMovieTaskClass *KernelTaskClass::As_Scripted_Movie_Task() { return 0; }		// 0x444020
 int KernelTaskClass::Unknown_1C() { return 0; }		// 0x444040
 int KernelTaskClass::Unknown_20() { return 0; }		// 0x444060
 int KernelTaskClass::Unknown_24() { return 0; }		// 0x444080

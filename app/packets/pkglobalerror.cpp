@@ -45,10 +45,10 @@ GlobalErrorPacketClass::GlobalErrorPacketClass(int unknown0c, int error, const c
 GlobalErrorPacketClass::GlobalErrorPacketClass(PacketClass *raw)
 {
 	int value;
-	raw->Get(value);
+	raw->Get_Data(&value);
 	Unknown0C = value;
 	int error;
-	raw->Get(error);
+	raw->Get_Data(&error);
 	Error = error;
 	char *string = raw->Get_String();
 	Message = string;
@@ -63,9 +63,9 @@ PacketClass *GlobalErrorPacketClass::Encode()
 {
 	PacketClass *raw = new PacketClass(117, Get_Data_Size());
 	int value = Unknown0C;
-	raw->Add(value);
+	raw->Add_Data(value);
 	int error = Error;
-	raw->Add(error);
+	raw->Add_Data(error);
 	raw->Add_String(Message.c_str());
 	return(raw);
 }
@@ -75,7 +75,7 @@ int GlobalErrorPacketClass::Get_Data_Size()
 	return(Message.length() + 1 + sizeof(Unknown0C) + sizeof(Error));
 }
 
-int GlobalErrorPacketClass::Print(char *buffer, int)
+int GlobalErrorPacketClass::Get_Debug_String(char *buffer, int)  // NAME 5 thunk confirmed [buffer 2]; was Print
 {
 	return(sprintf(buffer, "%s", "Global Error"));
 }

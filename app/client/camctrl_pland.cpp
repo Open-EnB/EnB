@@ -101,8 +101,8 @@ void PLandCameraControllerClass::Stop()
 		return;
 	}
 	PositionalStateClass *state = ship->PositionalState;
-	if (state && state->Unknown_2C()) {
-		ship->PositionalState = state->Unknown_28();
+	if (state && state->Is_Client_Side()) {
+		ship->PositionalState = state->Get_Old_State();
 		delete state;
 	}
 	EffectClass *effect = Client->Get_Effect(Unknown14);
@@ -163,8 +163,8 @@ void PLandCameraControllerClass::Unknown_794A90()
 	Unknown0C->Set_Target_ID(Client->AvatarID);
 	Unknown0C->Start();
 
-	SplinePositionalStateClass *state = new SplinePositionalStateClass(Client->CurrentTime, Client->CurrentTime + 4000, configured_up, up_dir, ship->PositionalState);
-	HermiteSpline3DClass *spline = state->Unknown_30();
+	ClientSideHermitePositionalStateClass *state = new ClientSideHermitePositionalStateClass(Client->CurrentTime, Client->CurrentTime + 4000, configured_up, up_dir, ship->PositionalState);	// NAME 2 builder: the landing's state
+	HermiteSpline3DClass *spline = state->Get_Spline();	// NAME 2 builder: its spline
 	spline->Add_Key(start_pos, 0.0f); spline->Set_Tangents(0, tangent0, tangent0);
 	spline->Add_Key(end_pos, 1.0f);
 	spline->Set_Tangents(1, tangent1, tangent1);

@@ -3,7 +3,7 @@
 #include <stdio.h>
 #include <string.h>
 
-ChatstreamPacketClass::ChatstreamPacketClass(int game_id, ChatStreamClass *stream, char type, char *target_name) :
+ChatstreamPacketClass::ChatstreamPacketClass(int game_id, ChatEditStream *stream, char type, char *target_name) :  // NAME 2 builder [game_id 2, stream 2, type 2, target_name 2]
 	GameID(game_id),
 	Type(type),
 	ChatString(NULL),
@@ -24,15 +24,15 @@ ChatstreamPacketClass::ChatstreamPacketClass(PacketClass *raw) :
 	TargetName(NULL),
 	Owned(true)
 {
-	raw->Get(&GameID, sizeof(GameID));
-	raw->Get(&Type, sizeof(Type));
-	raw->Get(&ChatSize, sizeof(ChatSize));
+	raw->Get_Data(&GameID, sizeof(GameID));
+	raw->Get_Data(&Type, sizeof(Type));
+	raw->Get_Data(&ChatSize, sizeof(ChatSize));
 	ChatString = new char[ChatSize];
-	raw->Get(ChatString, ChatSize);
-	raw->Get(&TargetNameSize, sizeof(TargetNameSize));
+	raw->Get_Data(ChatString, ChatSize);
+	raw->Get_Data(&TargetNameSize, sizeof(TargetNameSize));
 	if (TargetNameSize != 0) {
 		TargetName = new char[TargetNameSize];
-		raw->Get(TargetName, TargetNameSize);
+		raw->Get_Data(TargetName, TargetNameSize);
 	}
 }
 
@@ -53,13 +53,13 @@ ChatstreamPacketClass::~ChatstreamPacketClass()
 PacketClass *ChatstreamPacketClass::Encode()
 {
 	PacketClass *raw = new PacketClass(94, Get_Data_Size());
-	raw->Add(&GameID, sizeof(GameID));
-	raw->Add(&Type, sizeof(Type));
-	raw->Add(&ChatSize, sizeof(ChatSize));
-	raw->Add(ChatString, ChatSize);
-	raw->Add(&TargetNameSize, sizeof(TargetNameSize));
+	raw->Add_Data(&GameID, sizeof(GameID));
+	raw->Add_Data(&Type, sizeof(Type));
+	raw->Add_Data(&ChatSize, sizeof(ChatSize));
+	raw->Add_Data(ChatString, ChatSize);
+	raw->Add_Data(&TargetNameSize, sizeof(TargetNameSize));
 	if (TargetName != NULL) {
-		raw->Add(TargetName, TargetNameSize);
+		raw->Add_Data(TargetName, TargetNameSize);
 	}
 	return(raw);
 }
@@ -69,9 +69,9 @@ int ChatstreamPacketClass::Get_Data_Size()
 	return(TargetNameSize + sizeof(GameID) + sizeof(Type) + sizeof(ChatSize) + sizeof(TargetNameSize) + ChatSize);
 }
 
-int ChatstreamPacketClass::Print(char *buffer, int)
+int ChatstreamPacketClass::Get_Debug_String(char *buffer, int)  // NAME 5 thunk confirmed [buffer 2]; was Print
 {
-	ChatStreamClass stream(ChatString, ChatSize);
+	ChatEditStream stream(ChatString, ChatSize);  // NAME 2 builder
 	char text[512] = "";
 	stream.Get_Text(text);
 	return(sprintf(buffer, "%s {GameID=%d Type=%d ChatSize=%hd ChatString=%s TargetName=%d }", "Chatstream", GameID, Type, ChatSize, text, TargetName));

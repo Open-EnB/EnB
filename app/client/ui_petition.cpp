@@ -22,8 +22,8 @@ static const char *Unknown_B83CF0[8] = { NULL, "KNOWLEDGE_hsi01a", "BUG_hsi01a",
 static const Vector3 *Button_Colors[8] = { NULL, &GreenColor, &YellowColor, &YellowColor, &RedColor, &RedColor, &RedColor, NULL };	// NAME 3 agree qwen+sonnet; was Unknown_B83D10: neutral (D10)
 
 // 0x5D33B0
-UIPetitionClass::UIPetitionClass(SpaceClientClass *client) :
-	UIPetitionAvatarPipClass(client)
+PetitionInterface::PetitionInterface(SpaceClientClass *client) :
+	PetitionAvatarPIPInterface(client)
 {
 	memset(Buttons, 0, sizeof(Buttons));
 
@@ -31,12 +31,12 @@ UIPetitionClass::UIPetitionClass(SpaceClientClass *client) :
 }
 
 // 0x5D3450
-UIPetitionClass::~UIPetitionClass()
+PetitionInterface::~PetitionInterface()
 {
 }
 
 // 0x5D34F0
-void UIPetitionClass::Unknown_54()
+void PetitionInterface::One_Time()
 {
 	if (Load_Interface_Mesh("hsi01a", "fa_hsi01a.ini")) {
 		for (int i = 1; i < 8; i++) {
@@ -57,34 +57,34 @@ void UIPetitionClass::Unknown_54()
 			offset = frame->Get_Transform().Get_Translation();
 		}
 		Add_Back_Gadget(1, offset);
-		UIPetitionAvatarPipClass::Unknown_54();
+		PetitionAvatarPIPInterface::One_Time();
 	}
 }
 
 // 0x5D36D0
-void UIPetitionClass::Unknown_7C(UIViewClass *view, bool arg)
+void PetitionInterface::Change_View(UIViewClass *view, bool arg)  // NAME 1 neutral
 {
-	InterfaceClass::Unknown_7C(view, arg);
+	InterfaceMemberClass::Change_View(view, arg);
 	if (Page) {
-		Page->Unknown_7C(view, arg);
+		Page->Change_View(view, arg);
 	}
 }
 
 // 0x5D3710
-void UIPetitionClass::Unknown_60()
+void PetitionInterface::Update_Render()
 {
 	Unknown_5D3F80();
-	UIPetitionAvatarPipClass::Unknown_60();
+	PetitionAvatarPIPInterface::Update_Render();
 }
 
 // 0x5D3800
-void UIPetitionClass::Unknown_64()
+void PetitionInterface::Unknown_64()
 {
 	Unknown_5D3F80();
 }
 
 // 0x5D38F0
-bool UIPetitionClass::Process_Input(int key)
+bool PetitionInterface::Process_Input(int key)
 {
 	switch (key) {
 		case 1:
@@ -100,8 +100,8 @@ bool UIPetitionClass::Process_Input(int key)
 			if (!Page) {
 				Deactivate();
 				Page = Create_Get(new PopupBrowserInterface(Client->As_Space_Client(), 0, "Knowledgebase", NULL));
-				Page->Unknown_54();
-				Page->Unknown_7C(View, 1);
+				Page->One_Time();
+				Page->Change_View(View, 1);
 				SoundLibrary::Play_2D_Sound("Roll_Select02b.wav", 2);
 			}
 			break;
@@ -109,8 +109,8 @@ bool UIPetitionClass::Process_Input(int key)
 			if (!Page) {
 				Deactivate();
 				Page = Create_Get(new PopupBrowserInterface(Client->As_Space_Client(), 2, "Bug Submission", NULL));
-				Page->Unknown_54();
-				Page->Unknown_7C(View, 1);
+				Page->One_Time();
+				Page->Change_View(View, 1);
 				SoundLibrary::Play_2D_Sound("Roll_Select02b.wav", 2);
 			}
 			break;
@@ -118,8 +118,8 @@ bool UIPetitionClass::Process_Input(int key)
 			if (!Page) {
 				Deactivate();
 				Page = Create_Get(new PopupBrowserInterface(Client->As_Space_Client(), 1, "Tech Support", NULL));
-				Page->Unknown_54();
-				Page->Unknown_7C(View, 1);
+				Page->One_Time();
+				Page->Change_View(View, 1);
 				SoundLibrary::Play_2D_Sound("Roll_Select02b.wav", 2);
 			}
 			break;
@@ -131,11 +131,11 @@ bool UIPetitionClass::Process_Input(int key)
 			if (Page) {
 				return(true);
 			}
-			Page = Create_Get(new UIPetitionStuckClass(Client->As_Space_Client(), (key == 6) ? 2 : 1));
+			Page = Create_Get(new PetitionStuckInterface(Client->As_Space_Client(), (key == 6) ? 2 : 1));
 			Page->Set_Parent(this);
-			Page->Unknown_54();
+			Page->One_Time();
 			Page->Unknown_88(InterfaceMesh, "TRANS_BONE");
-			Page->Unknown_7C(View, 1);
+			Page->Change_View(View, 1);
 			SoundLibrary::Play_2D_Sound("Roll_Select02b.wav", 2);
 			Unknown_5D4070(key);
 			return(true);
@@ -144,10 +144,10 @@ bool UIPetitionClass::Process_Input(int key)
 				return(true);
 			}
 			Deactivate();
-			Page = Create_Get(new UIPetitionPlayerClass(Client->As_Space_Client()));
+			Page = Create_Get(new PetitionPlayerInterface(Client->As_Space_Client()));
 			Page->Set_Parent(this);
-			Page->Unknown_54();
-			Page->Unknown_7C(View, 1);
+			Page->One_Time();
+			Page->Change_View(View, 1);
 			SoundLibrary::Play_2D_Sound("Roll_Select02b.wav", 2);
 			break;
 		default:
@@ -157,10 +157,10 @@ bool UIPetitionClass::Process_Input(int key)
 }
 
 // 0x5D3F80
-void UIPetitionClass::Unknown_5D3F80()
+void PetitionInterface::Unknown_5D3F80()
 {
 	if (Page && Page->Closed) {
-		Page->Unknown_7C(NULL, 0);
+		Page->Change_View(NULL, 0);
 		if (Page->Closed == 2) {
 			Deactivate();
 			Closed = 2;
@@ -173,7 +173,7 @@ void UIPetitionClass::Unknown_5D3F80()
 }
 
 // 0x5D4070
-void UIPetitionClass::Unknown_5D4070(int key)
+void PetitionInterface::Unknown_5D4070(int key)  // NAME 1 neutral
 {
 	for (int i = 2; i <= 7; i++) {
 		Buttons[i]->Enable(i == key);
@@ -181,7 +181,7 @@ void UIPetitionClass::Unknown_5D4070(int key)
 }
 
 // 0x5D40B0
-void UIPetitionClass::Unknown_5D40B0()
+void PetitionInterface::Unknown_5D40B0()
 {
 	for (int i = 2; i < 8; i++) {
 		Buttons[i]->Enable(true);

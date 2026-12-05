@@ -5,16 +5,16 @@
 
 SplinePacketClass::SplinePacketClass(int count, SplineEntryClass **entries)
 {
-	Blocksize = SplineDatabaseClass::Get_Packed_Size(count, entries);
+	Blocksize = SplineDatabaseClass::Get_Size(count, entries);
 	Block = new char[Blocksize];
 	SplineDatabaseClass::Pack(count, entries, Block);
 }
 
 SplinePacketClass::SplinePacketClass(PacketClass *raw)
 {
-	raw->Get(&Blocksize, sizeof(Blocksize));
+	raw->Get_Data(&Blocksize, sizeof(Blocksize));
 	Block = new char[Blocksize];
-	raw->Get(Block, Blocksize);
+	raw->Get_Data(Block, Blocksize);
 }
 
 SplinePacketClass::~SplinePacketClass()
@@ -25,8 +25,8 @@ SplinePacketClass::~SplinePacketClass()
 PacketClass *SplinePacketClass::Encode()
 {
 	PacketClass *raw = new PacketClass(56, Get_Data_Size());
-	raw->Add(&Blocksize, sizeof(Blocksize));
-	raw->Add(Block, Blocksize);
+	raw->Add_Data(&Blocksize, sizeof(Blocksize));
+	raw->Add_Data(Block, Blocksize);
 	return(raw);
 }
 
@@ -35,7 +35,7 @@ int SplinePacketClass::Get_Data_Size()
 	return(Blocksize + sizeof(Blocksize));
 }
 
-int SplinePacketClass::Print(char *buffer, int)
+int SplinePacketClass::Get_Debug_String(char *buffer, int)  // NAME 5 thunk confirmed [buffer 2]; was Print
 {
 	return(sprintf(buffer, "%s {Blocksize=%d}", "Spline", Blocksize));
 }

@@ -35,7 +35,7 @@
 
 
 
-#include "drag_slot_data.h"	// SlotDragClass (the slot window's +0xA0)
+#include "drag_slot_data.h"	// DragSlotDataClass (the slot window's +0xA0)
 
 
 
@@ -111,9 +111,9 @@ void UIInvStripClass::Add(RenderObjClass *robj)
 }
 
 // 0x59F2C0
-void UIInvStripClass::Unknown_54()
+void UIInvStripClass::One_Time()
 {
-	UIInvClass::Unknown_54();
+	InventoryInterface::One_Time();
 	int count = SlotObjects.size();
 	for (int i = 0; i < count; i++) {
 		Unknown_496AE0(SlotObjects[i], true);
@@ -124,7 +124,7 @@ void UIInvStripClass::Unknown_54()
 }
 
 // 0x59F3D0
-UIInvClass::UIInvClass(SpaceClientClass *client, int kind) :
+InventoryInterface::InventoryInterface(SpaceClientClass *client, int kind) :  // NAME 5 thunk confirmed [kind 2]
 	SlotDataInterface(client),
 	Kind(kind),
 	InvType(INV_NONE),
@@ -171,7 +171,7 @@ UIInvClass::UIInvClass(SpaceClientClass *client, int kind) :
 
 
 // 0x59F470
-void UIInvClass::Unknown_54()
+void InventoryInterface::One_Time()
 {
 	Unknown_BE67BC->Load("fc_inv.ini");
 	switch (Kind) {
@@ -304,7 +304,7 @@ void UIInvClass::Unknown_54()
 			break;
 	}
 	G_ASSERT(InvType != INV_NONE);
-	SlotDataInterface::Unknown_54();
+	SlotDataInterface::One_Time();
 	if (UnknownC8) {
 		Create_Shortcut_UI();
 	}
@@ -312,7 +312,7 @@ void UIInvClass::Unknown_54()
 }
 
 // 0x59F940
-UIInvClass::~UIInvClass()
+InventoryInterface::~InventoryInterface()
 {
 	InvTransactionClass *transaction = InvTransaction;
 	if (transaction) {
@@ -324,13 +324,13 @@ UIInvClass::~UIInvClass()
 }
 
 // 0x59FA00
-SlotDataClass *UIInvClass::Unknown_88()
+SlotDataClass *InventoryInterface::Unknown_88()
 {
 	return(new InvDataClass(InvType, Client->As_Space_Client()));
 }
 
 // 0x59FA80
-bool UIInvClass::Unknown_9C(int slot, bool arg)
+bool InventoryInterface::Unknown_9C(int slot, bool arg)  // NAME 1 neutral
 {
 	InvDataClass *inv = SlotData->Unknown_10();
 	ItemTemplateClass *item = inv->Unknown_688830()->Get_Item(slot, false);	// NAME 2 builder: the slot's item template
@@ -341,7 +341,7 @@ bool UIInvClass::Unknown_9C(int slot, bool arg)
 }
 
 // 0x59FB20
-void UIInvClass::Unknown_A4(std::string &name, int index, int arg)
+void InventoryInterface::Unknown_A4(std::string &name, int index, int arg)  // NAME 1 neutral
 {
 	char buf[32];
 	sprintf(buf, "_%d", index);
@@ -377,24 +377,24 @@ void UIInvClass::Unknown_A4(std::string &name, int index, int arg)
 
 
 // 0x59FD00
-void UIInvClass::Unknown_7C(UIViewClass *view, bool arg)
+void InventoryInterface::Change_View(UIViewClass *view, bool arg)  // NAME 1 neutral
 {
-	SlotDataInterface::Unknown_7C(view, arg);
+	SlotDataInterface::Change_View(view, arg);
 	FAIL_IF(!InvTransaction) return;
 	InvTransaction->Unknown_6908E0(view);
 }
 
 // 0x59FD70
-void UIInvClass::Deactivate()
+void InventoryInterface::Deactivate()
 {
 	InvTransaction->Unknown_690FA0();
 	SlotDataInterface::Deactivate();
 }
 
 // 0x59FDA0
-void UIInvClass::Unknown_60()
+void InventoryInterface::Update_Render()
 {
-	SlotDataInterface::Unknown_60();
+	SlotDataInterface::Update_Render();
 	if (Is_Busy()) {
 		InvTransaction->Unknown_690D20();
 		if (!Is_Busy()) {
@@ -404,7 +404,7 @@ void UIInvClass::Unknown_60()
 }
 
 // 0x59FE10
-InvDataClass *UIInvClass::Unknown_59FE10()
+InvDataClass *InventoryInterface::Unknown_59FE10()
 {
 	return(SlotData->Unknown_10());
 }
@@ -468,7 +468,7 @@ InvDataClass *UIInvClass::Unknown_59FE10()
 
 // NOT EXACT: 0.62: the client keeps the slot in edi and the button test in the event's argument slot, this the gadget in edi and a frame slot (register allocation; tried: no shadowed parameter, the event's bit as a bitfield)
 // 0x59FE30
-bool UIInvClass::Unknown_98(SlotDataGadget *slot_gadget, KernelEventClass *event, unsigned int mask)
+bool InventoryInterface::Unknown_98(SlotDataGadget *slot_gadget, KernelEventClass *event, unsigned int mask)  // NAME 1 neutral
 {
 	bool down = event->Flags >> 12 & 1;	// NAME 1 neutral: bit 12 of the event's Flags (kernel.h calls the bit Up)
 	bool button = (mask & 0xF0) != 0;
@@ -538,7 +538,7 @@ bool UIInvClass::Unknown_98(SlotDataGadget *slot_gadget, KernelEventClass *event
 
 
 // 0x5A00C0
-void UIInvClass::Unknown_5A00C0(int *count, std::string *name)
+void InventoryInterface::Unknown_5A00C0(int *count, std::string *name)  // NAME 1 neutral
 {
 	G_ASSERT(InvType == INV_VENDOR);
 	int slot = SelectedSlot;
@@ -565,7 +565,7 @@ void UIInvClass::Unknown_5A00C0(int *count, std::string *name)
 
 
 // 0x5A02E0
-bool UIInvClass::Buy_Item(bool arg)
+bool InventoryInterface::Buy_Item(bool arg)
 {
 	G_ASSERT(InvType == INV_VENDOR);
 	int slot = SelectedSlot;
@@ -597,7 +597,7 @@ bool UIInvClass::Buy_Item(bool arg)
 
 
 // 0x5A03B0
-bool UIInvClass::Unknown_5A03B0(bool arg)
+bool InventoryInterface::Unknown_5A03B0(bool arg)  // NAME 1 neutral
 {
 	int slot = SelectedSlot;
 	FAIL_IF(slot == InvDataClass::NO_SLOT) return(false);
@@ -624,7 +624,7 @@ bool UIInvClass::Unknown_5A03B0(bool arg)
 
 
 // 0x5A0450
-void UIInvClass::Unknown_5A0450(int type, int *num_items, int *num_slots)
+void InventoryInterface::Unknown_5A0450(int type, int *num_items, int *num_slots)  // NAME 1 neutral
 {
 	FAIL_IF(!num_items) return;
 	FAIL_IF(!num_slots) return;
@@ -648,7 +648,7 @@ void UIInvClass::Unknown_5A0450(int type, int *num_items, int *num_slots)
 }
 
 // 0x5A05B0
-void UIInvClass::Unknown_5A05B0(SlotDataGadget *gadget, KernelEventClass *event, bool arg)
+void InventoryInterface::Unknown_5A05B0(SlotDataGadget *gadget, KernelEventClass *event, bool arg)  // NAME 1 neutral
 {
 	if (!Is_Busy() && View->Unknown_44()->DragObject == NULL) {
 		int slot = gadget->Get_Slot();
@@ -673,7 +673,7 @@ void UIInvClass::Unknown_5A05B0(SlotDataGadget *gadget, KernelEventClass *event,
 }
 
 // 0x5A06C0
-void UIInvClass::Unknown_5A06C0(SlotDataGadget *gadget)
+void InventoryInterface::Unknown_5A06C0(SlotDataGadget *gadget)  // NAME 1 neutral
 {
 	if (AllowDrag && !Is_Busy() && View->Unknown_44()->DragObject == SlotDrag && Handle_Drop(gadget)) {
 		SlotDrag->Cancel();
@@ -738,7 +738,7 @@ void UIInvClass::Unknown_5A06C0(SlotDataGadget *gadget)
 
 // the drop: a shortcut gadget uses the item, a cargo / vault view transfers it, a vendor buys / sells it, the drag onto a gadget makes a shortcut or moves it (0x5A0D00 / 0x5A0EB0); the inventory-gadget branch returns !Is_Busy() itself (VC6 merges the two tails as the client's registers show) and the use packet takes the ship's ID through a game_id local as the slot event Unknown_98 0x59FE30 above does (l.488); R10d, attempts.py show 0x5A0740
 // 0x5A0740
-bool UIInvClass::Handle_Drop(SlotDataGadget *slot_gadget)
+bool InventoryInterface::Handle_Drop(SlotDataGadget *slot_gadget)  // NAME 2 builder [slot_gadget 2]
 {
 	SpaceClientClass *sclient = Client->As_Space_Client();
 	FAIL_IF(!sclient) return(true);
@@ -752,7 +752,7 @@ bool UIInvClass::Handle_Drop(SlotDataGadget *slot_gadget)
 	SlotDataGadget *gadget = slot_gadget;	// NAME 2 builder: as 0x59FE30's 'gadget' (its FAIL_IF)
 	if (!SlotDrag->Drop()) {
 		if (gadget->As_SlotDataShortcutGadget()) {
-			if (sclient->Unknown_750B60()) {
+			if (sclient->Is_Incapacitated()) {
 				sclient->Unknown_74D990(0x11, "Cannot perform action while incapacitated.", 0);
 				return(true);
 			}
@@ -937,7 +937,7 @@ bool UIInvClass::Handle_Drop(SlotDataGadget *slot_gadget)
 
 // NOT EXACT: 0.58: the client keeps the slot in ebx and spills the first list's peek, this the reverse (register allocation)
 // 0x5A0D00
-bool UIInvClass::Unknown_5A0D00(int slot, SlotDataGadget *inv_gadget)
+bool InventoryInterface::Unknown_5A0D00(int slot, SlotDataGadget *inv_gadget)  // NAME 1 neutral
 {
 	FAIL_IF(!inv_gadget) return(false);
 	InvDataClass *inv = SlotData->Unknown_10();
@@ -975,7 +975,7 @@ bool UIInvClass::Unknown_5A0D00(int slot, SlotDataGadget *inv_gadget)
 }
 
 // 0x5A0EB0
-bool UIInvClass::Unknown_5A0EB0(int slot, int mode)
+bool InventoryInterface::Unknown_5A0EB0(int slot, int mode)  // NAME 1 neutral
 {
 	if (InvType == INV_VENDOR) return(false);
 	int num = 1;
@@ -1022,7 +1022,7 @@ template class UIInvStripOfClass<RenderObjClass>;
 **	UIInvStripClass and the template over it, 0x59EA30-0x59F2C0, with the vector helpers 0x5A0FC0-0x5A1060 Add
 **	uses and the adjustor thunks 0x5A10C0-0x5A1110 of the three tables. The template's constructor is defined at
 **	the end of the file and instantiated there for both models: VC6 compiles templates at the end of the file, so
-**	the constructors inline Add (l.108) and UIInvClass's constructor though both come later in the client's order.
+**	the constructors inline Add (l.108) and InventoryInterface's constructor though both come later in the client's order.
 **	The inline slots +0x90 and +0xA8 are emitted elsewhere (0x5851A0, 0x5851C0). 0x5A0450's second loop counts the
 **	second list by the first one's Count, as the client does.
 */

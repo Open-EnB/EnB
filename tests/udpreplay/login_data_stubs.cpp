@@ -1,7 +1,7 @@
 // Earth & Beyond client (reconstruction)
 // udpreplay: strconv_lib.cpp's __int64 conversions (the long ones are
 // unknown_strconv.cpp's, from app.lib), which app\shared\unknown_login_data.cpp's key/value
-// side calls (MASTER_JOIN 53's TicketClass brings it into the harness through app.lib). strconv_lib.obj is not
+// side calls (MASTER_JOIN 53's CharacterTicketClass brings it into the harness through app.lib). strconv_lib.obj is not
 // linked here (its helpers 0x4A1590 / 0x8B44E0 / 0x8B44C0); the packets don't use these (stand-ins).
 #include <stdio.h>
 

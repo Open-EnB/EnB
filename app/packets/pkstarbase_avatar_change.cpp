@@ -11,25 +11,25 @@ Starbase_Avatar_ChangePacketClass::Starbase_Avatar_ChangePacketClass(int avatar_
 
 Starbase_Avatar_ChangePacketClass::Starbase_Avatar_ChangePacketClass(PacketClass *raw)
 {
-	raw->Get(&AvatarID, sizeof(AvatarID));
-	raw->Get(&RoomType, sizeof(RoomType));
-	raw->Get(&Orient, sizeof(Orient));
-	raw->Get(&Unknown18, sizeof(Unknown18));
-	raw->Get(&Unknown1C, sizeof(Unknown1C));
-	raw->Get(&Unknown20, sizeof(Unknown20));
-	raw->Get(&ActionFlag, sizeof(ActionFlag));
+	raw->Get_Data(&AvatarID, sizeof(AvatarID));
+	raw->Get_Data(&RoomType, sizeof(RoomType));
+	raw->Get_Data(&Orient, sizeof(Orient));
+	raw->Get_Data(&Unknown18, sizeof(Unknown18));
+	raw->Get_Data(&Unknown1C, sizeof(Unknown1C));
+	raw->Get_Data(&Unknown20, sizeof(Unknown20));
+	raw->Get_Data(&ActionFlag, sizeof(ActionFlag));
 }
 
 PacketClass *Starbase_Avatar_ChangePacketClass::Encode()
 {
 	PacketClass *raw = new PacketClass(157, Get_Data_Size());
-	raw->Add(&AvatarID, sizeof(AvatarID));
-	raw->Add(&RoomType, sizeof(RoomType));
-	raw->Add(&Orient, sizeof(Orient));
-	raw->Add(&Unknown18, sizeof(Unknown18));
-	raw->Add(&Unknown1C, sizeof(Unknown1C));
-	raw->Add(&Unknown20, sizeof(Unknown20));
-	raw->Add(&ActionFlag, sizeof(ActionFlag));
+	raw->Add_Data(&AvatarID, sizeof(AvatarID));
+	raw->Add_Data(&RoomType, sizeof(RoomType));
+	raw->Add_Data(&Orient, sizeof(Orient));
+	raw->Add_Data(&Unknown18, sizeof(Unknown18));
+	raw->Add_Data(&Unknown1C, sizeof(Unknown1C));
+	raw->Add_Data(&Unknown20, sizeof(Unknown20));
+	raw->Add_Data(&ActionFlag, sizeof(ActionFlag));
 	return(raw);
 }
 
@@ -38,7 +38,7 @@ int Starbase_Avatar_ChangePacketClass::Get_Data_Size()
 	return(sizeof(AvatarID) + sizeof(RoomType) + sizeof(Orient) + sizeof(Unknown18) + sizeof(Unknown1C) + sizeof(Unknown20) + sizeof(ActionFlag));
 }
 
-int Starbase_Avatar_ChangePacketClass::Print(char *buffer, int len)
+int Starbase_Avatar_ChangePacketClass::Get_Debug_String(char *buffer, int len)  // NAME 5 thunk confirmed [buffer 2, len 2]; was Print
 {
 	return(_snprintf(buffer, len, "Starbase_Avatar_Change {AvatarID=%d RoomType=%d Orient=%f Position=(%f,%f,%f) ActionFlag=%d}", AvatarID, RoomType, Orient, Unknown18, Unknown1C, Unknown20, ActionFlag));
 }
@@ -50,25 +50,25 @@ StarbaseAvatarUpdatePacketClass::StarbaseAvatarUpdatePacketClass(int avatar_id, 
 
 StarbaseAvatarUpdatePacketClass::StarbaseAvatarUpdatePacketClass(PacketClass *raw)
 {
-	raw->Get(&AvatarID, sizeof(AvatarID));
-	raw->Get(&Orient, sizeof(Orient));
-	raw->Get(&Unknown14, sizeof(Unknown14));
-	raw->Get(&Unknown18, sizeof(Unknown18));
-	raw->Get(&Unknown1C, sizeof(Unknown1C));
-	raw->Get(&ActionFlag, sizeof(ActionFlag));
-	raw->Get(&Room, sizeof(Room));
+	raw->Get_Data(&AvatarID, sizeof(AvatarID));
+	raw->Get_Data(&Orient, sizeof(Orient));
+	raw->Get_Data(&Unknown14, sizeof(Unknown14));
+	raw->Get_Data(&Unknown18, sizeof(Unknown18));
+	raw->Get_Data(&Unknown1C, sizeof(Unknown1C));
+	raw->Get_Data(&ActionFlag, sizeof(ActionFlag));
+	raw->Get_Data(&Room, sizeof(Room));
 }
 
 PacketClass *StarbaseAvatarUpdatePacketClass::Encode()
 {
 	PacketClass *raw = new PacketClass(158, Get_Data_Size());
-	raw->Add(&AvatarID, sizeof(AvatarID));
-	raw->Add(&Orient, sizeof(Orient));
-	raw->Add(&Unknown14, sizeof(Unknown14));
-	raw->Add(&Unknown18, sizeof(Unknown18));
-	raw->Add(&Unknown1C, sizeof(Unknown1C));
-	raw->Add(&ActionFlag, sizeof(ActionFlag));
-	raw->Add(&Room, sizeof(Room));
+	raw->Add_Data(&AvatarID, sizeof(AvatarID));
+	raw->Add_Data(&Orient, sizeof(Orient));
+	raw->Add_Data(&Unknown14, sizeof(Unknown14));
+	raw->Add_Data(&Unknown18, sizeof(Unknown18));
+	raw->Add_Data(&Unknown1C, sizeof(Unknown1C));
+	raw->Add_Data(&ActionFlag, sizeof(ActionFlag));
+	raw->Add_Data(&Room, sizeof(Room));
 	return(raw);
 }
 
@@ -77,7 +77,7 @@ int StarbaseAvatarUpdatePacketClass::Get_Data_Size()
 	return(sizeof(AvatarID) + sizeof(Orient) + sizeof(Unknown14) + sizeof(Unknown18) + sizeof(Unknown1C) + sizeof(ActionFlag) + sizeof(Room));
 }
 
-int StarbaseAvatarUpdatePacketClass::Print(char *buffer, int len)
+int StarbaseAvatarUpdatePacketClass::Get_Debug_String(char *buffer, int len)  // NAME 5 thunk confirmed [buffer 2, len 2]; was Print
 {
 	return(_snprintf(buffer, len, "Starbase_Avatar_Change {AvatarID=%d Orient=%f Position=(%f,%f,%f) ActionFlag=%d Room=%d}", AvatarID, Orient, Unknown14, Unknown18, Unknown1C, ActionFlag, Room));
 }
@@ -88,17 +88,17 @@ StarbaseAvatarRoomChangePacketClass::StarbaseAvatarRoomChangePacketClass(int ava
 
 StarbaseAvatarRoomChangePacketClass::StarbaseAvatarRoomChangePacketClass(PacketClass *raw)
 {
-	raw->Get(&AvatarID, sizeof(AvatarID));
-	raw->Get(&NewRoom, sizeof(NewRoom));
-	raw->Get(&OldRoom, sizeof(OldRoom));
+	raw->Get_Data(&AvatarID, sizeof(AvatarID));
+	raw->Get_Data(&NewRoom, sizeof(NewRoom));
+	raw->Get_Data(&OldRoom, sizeof(OldRoom));
 }
 
 PacketClass *StarbaseAvatarRoomChangePacketClass::Encode()
 {
 	PacketClass *raw = new PacketClass(159, Get_Data_Size());
-	raw->Add(&AvatarID, sizeof(AvatarID));
-	raw->Add(&NewRoom, sizeof(NewRoom));
-	raw->Add(&OldRoom, sizeof(OldRoom));
+	raw->Add_Data(&AvatarID, sizeof(AvatarID));
+	raw->Add_Data(&NewRoom, sizeof(NewRoom));
+	raw->Add_Data(&OldRoom, sizeof(OldRoom));
 	return(raw);
 }
 
@@ -107,7 +107,7 @@ int StarbaseAvatarRoomChangePacketClass::Get_Data_Size()
 	return(sizeof(AvatarID) + sizeof(NewRoom) + sizeof(OldRoom));
 }
 
-int StarbaseAvatarRoomChangePacketClass::Print(char *buffer, int len)
+int StarbaseAvatarRoomChangePacketClass::Get_Debug_String(char *buffer, int len)  // NAME 5 thunk confirmed [buffer 2, len 2]; was Print
 {
 	return(_snprintf(buffer, len, "Starbase_Room_Change {AvatarID=%d NewRoom=%d OldRoom=%d}", AvatarID, NewRoom, OldRoom));
 }
@@ -118,17 +118,17 @@ StarbaseAvatarRoomUpdatePacketClass::StarbaseAvatarRoomUpdatePacketClass(int ava
 
 StarbaseAvatarRoomUpdatePacketClass::StarbaseAvatarRoomUpdatePacketClass(PacketClass *raw)
 {
-	raw->Get(&AvatarID, sizeof(AvatarID));
-	raw->Get(&NewRoom, sizeof(NewRoom));
-	raw->Get(&OldRoom, sizeof(OldRoom));
+	raw->Get_Data(&AvatarID, sizeof(AvatarID));
+	raw->Get_Data(&NewRoom, sizeof(NewRoom));
+	raw->Get_Data(&OldRoom, sizeof(OldRoom));
 }
 
 PacketClass *StarbaseAvatarRoomUpdatePacketClass::Encode()
 {
 	PacketClass *raw = new PacketClass(160, Get_Data_Size());
-	raw->Add(&AvatarID, sizeof(AvatarID));
-	raw->Add(&NewRoom, sizeof(NewRoom));
-	raw->Add(&OldRoom, sizeof(OldRoom));
+	raw->Add_Data(&AvatarID, sizeof(AvatarID));
+	raw->Add_Data(&NewRoom, sizeof(NewRoom));
+	raw->Add_Data(&OldRoom, sizeof(OldRoom));
 	return(raw);
 }
 
@@ -137,7 +137,7 @@ int StarbaseAvatarRoomUpdatePacketClass::Get_Data_Size()
 	return(sizeof(AvatarID) + sizeof(NewRoom) + sizeof(OldRoom));
 }
 
-int StarbaseAvatarRoomUpdatePacketClass::Print(char *buffer, int len)
+int StarbaseAvatarRoomUpdatePacketClass::Get_Debug_String(char *buffer, int len)  // NAME 5 thunk confirmed [buffer 2, len 2]; was Print
 {
 	return(_snprintf(buffer, len, "Starbase_Room_Update {AvatarID=%d NewRoom=%d OldRoom=%d}", AvatarID, NewRoom, OldRoom));
 }

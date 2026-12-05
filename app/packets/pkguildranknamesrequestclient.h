@@ -27,7 +27,7 @@ enum GuildPermissionEnum  // NAME 3 agree qwen+sonnet: neutral placeholder (D10)
 };
 
 // opcode 204 (0x00CC, GUILD_SIMPLE_SECTOR_CLIENT): vtable 0xB0A884, constructor 0x88BED0, 0x20 bytes
-class GuildSimpleSectorClientPacket : public UnknownPacketBaseClass
+class GuildSimpleSectorClientPacket : public VirtualPacketClass  // NAME 5 thunk confirmed
 {
 public:
 	GuildSimpleSectorClientPacket(int type, const char *optional_param);	// 0x88BD40  // NAME 2: the stores (no caller left)
@@ -36,14 +36,14 @@ public:
 	virtual PacketClass *Encode();	// +0x04 0x88C000  // NAME 5: thunk order confirmed, binary.md 5.11
 	virtual bool Process_Packet(void *client);	// +0x08 0x73DD00 (cpacket.cpp)
 	virtual int Get_Data_Size();	// +0x0C 0x88C0D0
-	virtual int Print(char *buffer, int len);	// +0x10 0x88C0F0
+	virtual int Get_Debug_String(char *buffer, int len);	// +0x10 0x88C0F0  // NAME 5 thunk confirmed [buffer 2, len 2]; was Print
 
 	int Type;	// +0x0C  // NAME 2 gen: the client's Print text 'Type='
 	std::string OptionalParam;	// +0x10  // NAME 2 gen: the client's Print text 'OptionalParam='
 };
 
 // opcode 205 (0x00CD, GUILD_SIMPLE_CLIENT_SECTOR): vtable 0xB0A8B4, constructor 0x88C2D0, 0x24 bytes
-class GuildSimpleClientSectorPacket : public UnknownPacketBaseClass  // NAME 5: thunk order A, binary.md 5.11
+class GuildSimpleClientSectorPacket : public VirtualPacketClass  // NAME 5: thunk order A, binary.md 5.11
 {
 public:
 	GuildSimpleClientSectorPacket(int type, int player_id, const char *optional_param);	// 0x88C130 (SpaceClientClass 0x74EDB0)  // NAME 1 [type, player_id, optional_param]: its fields
@@ -52,7 +52,7 @@ public:
 	virtual PacketClass *Encode();	// +0x04 0x88C410  // NAME 5: thunk order confirmed, binary.md 5.11
 	virtual bool Process_Packet(void *client);	// +0x08 0x868F70 (clientstub.cpp l.347)
 	virtual int Get_Data_Size();	// +0x0C 0x88C4E0
-	virtual int Print(char *buffer, int len);	// +0x10 0x88C500
+	virtual int Get_Debug_String(char *buffer, int len);	// +0x10 0x88C500  // NAME 5 thunk confirmed [buffer 2, len 2]; was Print
 
 	int Type;	// +0x0C  // NAME 2 gen: the client's Print text 'Type='
 	int PlayerID;	// +0x10  // NAME 2 gen: the client's Print text 'PlayerID='
@@ -60,7 +60,7 @@ public:
 };
 
 // opcode 197 (0x00C5, GUILD_LEADER_ACCEPT_CLIENT): vtable 0xB0A8E4, constructor 0x88C6E0, 0x24 bytes
-class GuildLeaderAcceptClientPacket : public UnknownPacketBaseClass  // NAME 5: thunk order A, binary.md 5.11
+class GuildLeaderAcceptClientPacket : public VirtualPacketClass  // NAME 5: thunk order A, binary.md 5.11
 {
 public:
 	GuildLeaderAcceptClientPacket(int player_id, const char *guild_name, bool accept);	// 0x88C540
@@ -69,7 +69,7 @@ public:
 	virtual PacketClass *Encode();	// +0x04 0x88C820  // NAME 5: thunk order confirmed, binary.md 5.11
 	virtual bool Process_Packet(void *client);	// +0x08 0x869030 (clientstub.cpp l.359)
 	virtual int Get_Data_Size();	// +0x0C 0x88C8F0
-	virtual int Print(char *buffer, int len);	// +0x10 0x88C910
+	virtual int Get_Debug_String(char *buffer, int len);	// +0x10 0x88C910  // NAME 5 thunk confirmed [buffer 2, len 2]; was Print
 
 	int PlayerID;	// +0x0C (network order)  // NAME 2 gen: the client's Print text 'PlayerID='
 	std::string GuildName;	// +0x10  // NAME 2 gen: the client's Print text 'GuildName='
@@ -77,7 +77,7 @@ public:
 };
 
 // opcode 200 (0x00C8, GUILD_RECRUIT_CONFIRM_SECTOR): vtable 0xB0A914, constructor 0x88CB70, 0x2C bytes
-class GuildRecruitConfirmSectorPacket : public UnknownPacketBaseClass
+class GuildRecruitConfirmSectorPacket : public VirtualPacketClass  // NAME 5 thunk confirmed
 {
 public:
 	GuildRecruitConfirmSectorPacket(const char *inviter_name, const char *guild_name);	// 0x88C960  // NAME 1 [inviter_name, guild_name]: its fields
@@ -86,14 +86,14 @@ public:
 	virtual PacketClass *Encode();	// +0x04 0x88CCE0  // NAME 5: thunk order confirmed, binary.md 5.11
 	virtual bool Process_Packet(void *client);	// +0x08 0x73E720 (cpacket.cpp)
 	virtual int Get_Data_Size();	// +0x0C 0x88CDB0
-	virtual int Print(char *buffer, int len);	// +0x10 0x88CDE0
+	virtual int Get_Debug_String(char *buffer, int len);	// +0x10 0x88CDE0  // NAME 5 thunk confirmed [buffer 2, len 2]; was Print
 
 	std::string InviterName;	// +0x0C  // NAME 3 agree qwen+sonnet: (2 gen) / the client's Print text 'InviterName='
 	std::string GuildName;	// +0x1C  // NAME 2 gen: the client's Print text 'GuildName='
 };
 
 // opcode 201 (0x00C9, GUILD_RECRUIT_ACCEPT_CLIENT): vtable 0xB0A944, constructor 0x88CEB0, 0x14 bytes
-class GuildRecruitAcceptClientPacket : public UnknownPacketBaseClass  // NAME 5: thunk order A, binary.md 5.11
+class GuildRecruitAcceptClientPacket : public VirtualPacketClass  // NAME 5: thunk order A, binary.md 5.11
 {
 public:
 	GuildRecruitAcceptClientPacket(int player_id, bool accept);	// 0x88CE30
@@ -102,14 +102,14 @@ public:
 	virtual PacketClass *Encode();	// +0x04 0x88CF70  // NAME 5: thunk order confirmed, binary.md 5.11
 	virtual bool Process_Packet(void *client);	// +0x08 0x8690C0 (clientstub.cpp l.368)
 	virtual int Get_Data_Size();	// +0x0C 0x88D040
-	virtual int Print(char *buffer, int len);	// +0x10 0x88D060
+	virtual int Get_Debug_String(char *buffer, int len);	// +0x10 0x88D060  // NAME 5 thunk confirmed [buffer 2, len 2]; was Print
 
 	int PlayerID;	// +0x0C (network order)  // NAME 2 gen: the client's Print text 'PlayerID='
 	bool Accept;	// +0x10  // NAME 2 gen: the client's Print text 'Accept='
 };
 
 // opcode 208 (0x00D0, GUILD_MESSAGE_SECTOR): vtable 0xB0A974, constructor 0x88D2B0, 0x30 bytes
-class GuildMessageSectorPacket : public UnknownPacketBaseClass
+class GuildMessageSectorPacket : public VirtualPacketClass  // NAME 5 thunk confirmed
 {
 public:
 	GuildMessageSectorPacket(int message_type, const char *other_name, const char *guild_name);	// 0x88D0A0  // NAME 1 [message_type, other_name, guild_name]: its fields
@@ -118,7 +118,7 @@ public:
 	virtual PacketClass *Encode();	// +0x04 0x88D430  // NAME 5: thunk order confirmed, binary.md 5.11
 	virtual bool Process_Packet(void *client);	// +0x08 0x73E9E0 (cpacket.cpp)
 	virtual int Get_Data_Size();	// +0x0C 0x88D500
-	virtual int Print(char *buffer, int len);	// +0x10 0x88D540
+	virtual int Get_Debug_String(char *buffer, int len);	// +0x10 0x88D540  // NAME 5 thunk confirmed [buffer 2, len 2]; was Print
 
 	int MessageType;	// +0x0C  // NAME 3 agree qwen+sonnet: (2 gen) / the client's Print text 'MessageType='
 	std::string OtherName;	// +0x10  // NAME 2 gen: the client's Print text 'OtherName='
@@ -126,7 +126,7 @@ public:
 };
 
 // opcode 210 (0x00D2, GUILD_PLAYER_PERMISSIONS): vtable 0xB0A9A4, constructor 0x88D630, 0x1C bytes
-class GuildPlayerPermissionsPacket : public UnknownPacketBaseClass
+class GuildPlayerPermissionsPacket : public VirtualPacketClass  // NAME 5 thunk confirmed
 {
 public:
 	GuildPlayerPermissionsPacket(GuildPermissionEnum unknown0c, int unknown10, int unknown14, int unknown18);	// 0x88D590
@@ -134,7 +134,7 @@ public:
 	virtual PacketClass *Encode();	// +0x04 0x88D710  // NAME 5: thunk order confirmed, binary.md 5.11
 	virtual bool Process_Packet(void *client);	// +0x08 0x73ED40 (cpacket.cpp)
 	virtual int Get_Data_Size();	// +0x0C 0x88D800
-	virtual int Print(char *buffer, int len);	// +0x10 0x88D820 ('GuildPlayerPermissionsPacket {Permissions}')
+	virtual int Get_Debug_String(char *buffer, int len);	// +0x10 0x88D820 ('GuildPlayerPermissionsPacket {Permissions}')  // NAME 5 thunk confirmed [buffer 2, len 2]; was Print
 
 	GuildPermissionEnum Unknown0C;	// +0x0C (network order)
 	int Unknown10;	// +0x10 (network order)
@@ -143,7 +143,7 @@ public:
 };
 
 // opcode 212 (0x00D4, GUILD_RANK_NAMES_REQUEST_CLIENT): vtable 0xB0A9D4, constructor 0x88D8C0, 0x10 bytes
-class GuildRankNamesRequestClientPacket : public UnknownPacketBaseClass  // NAME 5: thunk order A, binary.md 5.11
+class GuildRankNamesRequestClientPacket : public VirtualPacketClass  // NAME 5: thunk order A, binary.md 5.11
 {
 public:
 	GuildRankNamesRequestClientPacket(int player_id);	// 0x88D850
@@ -151,7 +151,7 @@ public:
 	virtual PacketClass *Encode();	// +0x04 0x88D950  // NAME 5: thunk order confirmed, binary.md 5.11
 	virtual bool Process_Packet(void *client);	// +0x08 0x8691B0 (clientstub.cpp l.383)
 	virtual int Get_Data_Size();	// +0x0C 0x88DA10
-	virtual int Print(char *buffer, int len);	// +0x10 0x88DA30
+	virtual int Get_Debug_String(char *buffer, int len);	// +0x10 0x88DA30  // NAME 5 thunk confirmed [buffer 2, len 2]; was Print
 
 	int PlayerID;	// +0x0C  // NAME 2 gen: the client's Print text 'PlayerID='
 };
@@ -166,7 +166,7 @@ struct GuildRankNameStruct  // NAME 2: what it holds (GuildRankNamesSector's ent
 };
 
 // opcode 211 (0x00D3, GUILD_RANK_NAMES_SECTOR): vtable 0xB0AA04, constructor 0x88DE10, 0x1C bytes
-class GuildRankNamesSectorPacket : public UnknownPacketBaseClass  // NAME 3 agree qwen+sonnet: (2 gen) / the client's Print text 'GuildRankNamesSector {}'
+class GuildRankNamesSectorPacket : public VirtualPacketClass  // NAME 3 agree qwen+sonnet: (2 gen) / the client's Print text 'GuildRankNamesSector {}'
 {
 public:
 	GuildRankNamesSectorPacket(const std::vector<GuildRankNameStruct> &ranks);	// 0x88DA60  // NAME 3 agree qwen+sonnet [ranks 3 agree]: its field
@@ -174,7 +174,7 @@ public:
 	virtual PacketClass *Encode();	// +0x04 0x88E080  // NAME 5: thunk order confirmed, binary.md 5.11
 	virtual bool Process_Packet(void *client);	// +0x08 0x73EE20 (cpacket.cpp)
 	virtual int Get_Data_Size();	// +0x0C 0x88E1B0
-	virtual int Print(char *buffer, int len);	// +0x10 0x88E220
+	virtual int Get_Debug_String(char *buffer, int len);	// +0x10 0x88E220  // NAME 5 thunk confirmed [buffer 2, len 2]; was Print
 
 	void Add(const std::string &name, int rank);	// 0x88E250  // NAME 2: what it does
 
@@ -182,7 +182,7 @@ public:
 };
 
 // opcode 216 (0x00D8, ?): vtable 0xB0AA34, constructor 0x88E580, 0x2C bytes
-class GuildGMRenameConfirmSectorPacket : public UnknownPacketBaseClass
+class GuildGMRenameConfirmSectorPacket : public VirtualPacketClass  // NAME 5 thunk confirmed
 {
 public:
 	GuildGMRenameConfirmSectorPacket(const char *old_guild_name, const char *new_guild_name);	// 0x88E370  // NAME 1 [old_guild_name, new_guild_name]: its fields
@@ -191,7 +191,7 @@ public:
 	virtual PacketClass *Encode();	// +0x04 0x88E6F0  // NAME 5: thunk order confirmed, binary.md 5.11
 	virtual bool Process_Packet(void *client);	// +0x08 0x73EEF0 (cpacket.cpp)
 	virtual int Get_Data_Size();	// +0x0C 0x88E7C0
-	virtual int Print(char *buffer, int len);	// +0x10 0x88E7F0
+	virtual int Get_Debug_String(char *buffer, int len);	// +0x10 0x88E7F0  // NAME 5 thunk confirmed [buffer 2, len 2]; was Print
 
 	std::string OldGuildName;	// +0x0C  // NAME 3 agree qwen+sonnet: (2 gen) / the client's Print text 'OldGuildName='
 	std::string NewGuildName;	// +0x1C  // NAME 3 agree qwen+sonnet: (2 gen) / the client's Print text 'NewGuildName='

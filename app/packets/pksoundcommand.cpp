@@ -22,24 +22,24 @@ SoundPacketClass::~SoundPacketClass()
 
 SoundPacketClass::SoundPacketClass(PacketClass *raw)
 {
-	raw->Get(&Length, sizeof(Length));
+	raw->Get_Data(&Length, sizeof(Length));
 	if (Length != 0) {
 		SoundName = new char[Length];
-		raw->Get(SoundName, Length);
+		raw->Get_Data(SoundName, Length);
 	}
-	raw->Get(&Channel, sizeof(Channel));
-	raw->Get(&Queue, sizeof(Queue));
+	raw->Get_Data(&Channel, sizeof(Channel));
+	raw->Get_Data(&Queue, sizeof(Queue));
 }
 
 PacketClass *SoundPacketClass::Encode()
 {
 	PacketClass *raw = new PacketClass(106, Get_Data_Size());
-	raw->Add(&Length, sizeof(Length));
+	raw->Add_Data(&Length, sizeof(Length));
 	if (Length != 0) {
-		raw->Add(SoundName, Length);
+		raw->Add_Data(SoundName, Length);
 	}
-	raw->Add(&Channel, sizeof(Channel));
-	raw->Add(&Queue, sizeof(Queue));
+	raw->Add_Data(&Channel, sizeof(Channel));
+	raw->Add_Data(&Queue, sizeof(Queue));
 	return(raw);
 }
 
@@ -48,7 +48,7 @@ int SoundPacketClass::Get_Data_Size()
 	return(sizeof(Length) + Length + sizeof(Channel) + sizeof(Queue));
 }
 
-int SoundPacketClass::Print(char *buffer, int)
+int SoundPacketClass::Get_Debug_String(char *buffer, int)  // NAME 5 thunk confirmed [buffer 2]; was Print
 {
 	return(sprintf(buffer, "Client Sound Packet {SoundName=%s Channel=%d Queue=%d}", SoundName, Channel, Queue));
 }
@@ -59,15 +59,15 @@ SoundCommandPacketClass::SoundCommandPacketClass(int command, int channel) : Com
 
 SoundCommandPacketClass::SoundCommandPacketClass(PacketClass *raw)
 {
-	raw->Get(&Command, sizeof(Command));
-	raw->Get(&Channel, sizeof(Channel));
+	raw->Get_Data(&Command, sizeof(Command));
+	raw->Get_Data(&Channel, sizeof(Channel));
 }
 
 PacketClass *SoundCommandPacketClass::Encode()
 {
 	PacketClass *raw = new PacketClass(107, Get_Data_Size());
-	raw->Add(&Command, sizeof(Command));
-	raw->Add(&Channel, sizeof(Channel));
+	raw->Add_Data(&Command, sizeof(Command));
+	raw->Add_Data(&Channel, sizeof(Channel));
 	return(raw);
 }
 
@@ -76,7 +76,7 @@ int SoundCommandPacketClass::Get_Data_Size()
 	return(sizeof(Command) + sizeof(Channel));
 }
 
-int SoundCommandPacketClass::Print(char *buffer, int)
+int SoundCommandPacketClass::Get_Debug_String(char *buffer, int)  // NAME 5 thunk confirmed [buffer 2]; was Print
 {
 	return(sprintf(buffer, "Client Sound Command Packet {Command=%d Channel=%d}", Command, Channel));
 }

@@ -19,7 +19,7 @@
 #include "pk.h"
 
 // opcode 41 (0x0029, ITEM_STATE): vtable 0xB0AEC4, constructor 0x895CA0, 0x18 bytes
-class ItemStatePacketClass : public UnknownPacketBaseClass  // NAME 3 agree qwen+sonnet: Net-7's opcode name ITEM_STATE (the Net-7 opcode table; no structure check)
+class ItemStatePacketClass : public VirtualPacketClass  // NAME 3 agree qwen+sonnet: Net-7's opcode name ITEM_STATE (the Net-7 opcode table; no structure check)
 {
 public:
 	ItemStatePacketClass(int id, int inventory, int slot, int state, bool bool_val);	// 0x895C00 (the auto fire option 0x52B160)  // NAME 3 agree qwen+sonnet [id 1 neutral, inventory 1 neutral, slot 1 neutral, state 1 neutral, bool_val 1 neutral]: the members'
@@ -27,7 +27,7 @@ public:
 	virtual PacketClass *Encode();	// +0x04 0x895D70  // NAME 5: thunk order confirmed, binary.md 5.11
 	virtual bool Process_Packet(void *client);	// +0x08 0x867D70 (clientstub.cpp l.59)
 	virtual int Get_Data_Size();	// +0x0C 0x895E60
-	virtual int Print(char *buffer, int len);	// +0x10 0x895E80
+	virtual int Get_Debug_String(char *buffer, int len);	// +0x10 0x895E80  // NAME 5 thunk confirmed [buffer 2, len 2]; was Print
 
 	int ID;	// +0x0C  // NAME 2 gen: the client's Print text 'ID='
 	int State;	// +0x10  // NAME 3 agree qwen+sonnet: (2 gen) / the client's Print text 'State='

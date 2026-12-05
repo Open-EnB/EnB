@@ -31,7 +31,7 @@ class KernelClass;
 class HeightMapClass;
 class RenderObjClass;
 class SubPartsPacket;
-class UnknownPacketBaseClass;
+class VirtualPacketClass;
 class ConnectionClass;
 class SplineDatabaseClass;
 class ClientClass; class SpaceClientClass; class MovieClientClass;
@@ -112,7 +112,7 @@ public:
 	virtual void Process_Packets() = 0;					// +0x0C (SpaceClientClass: 'SpaceClientClass::Process_Packets')  // NAME 3 agree qwen+sonnet: SpaceClientClass's string names its override
 	virtual void Process_Messages() = 0;						// +0x10  // NAME 2 d24: override of the NAME 5 virtual
 	virtual int Do_Frame(bool focused) = 0;				// +0x14: ClientTaskClass::Sector, 0 .. 5  // NAME 2: what SpaceClientClass's does  // NAME 1 [focused]: Is_Focused()
-	virtual SpaceClientClass *As_Space_Client() { return(0); }			// +0x18 0x7268E0 (the windows' InterfaceClass::Client calls it for the space client)  // NAME 5: the client's FAIL_IF '!client->As_Space_Client()' (0xBA78A0; P-G2-1)
+	virtual SpaceClientClass *As_Space_Client() { return(0); }			// +0x18 0x7268E0 (the windows' InterfaceMemberClass::Client calls it for the space client)  // NAME 5: the client's FAIL_IF '!client->As_Space_Client()' (0xBA78A0; P-G2-1)
 	virtual MovieClientClass *Unknown_1C() { return(0); }	// +0x1C 0x726900  // NAME 1 neutral: MovieClientClass's 0x7EC550 returns itself (was int)
 	virtual int Unknown_20() { return(0); }				// +0x20 0x726920
 	unsigned Get_Avatar_ID() { return(AvatarID); }	// (inlined: verbmanager.cpp 0x81F560 / 0x81F610 / 0x81F6A0's eax)  // NAME 3 agree qwen+sonnet: what it does
@@ -141,7 +141,7 @@ public:
 	void Connect();								// 0x727E10: network.ini's SectorServer (no caller in the client)	// NAME 5 thunk probable; was Open_Connection
 	void Connect(unsigned long ip, unsigned short port);	// 0x727F00: ClientTaskClass's redirect	// NAME 5 thunk probable; was Open_Connection
 	bool Get_Stats(float *a, float *b, float *c, float *d, float *e, float *f, int *g);	// 0x728100: the connection's  // NAME 2: what it does
-	bool Send_Packet(UnknownPacketBaseClass *packet);				// 0x728150  // NAME 2: what it does
+	bool Send_Packet(VirtualPacketClass *packet);				// 0x728150  // NAME 2 builder [packet 2]: what it does
 	void Unknown_728180();								// 0x728180
 	void Debug_Dump_Texture_Data();						// 0x7281D0 (S: 'Debug_Dump_Texture_Data - not yet implemented')
 	bool Is_Guilded();								// 0x728300: Get_Ship()'s 0x6FFE90  // NAME 5 thunk probable; was Unknown_728300

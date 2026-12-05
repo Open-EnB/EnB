@@ -55,7 +55,7 @@ GadgetListManagerClass::~GadgetListManagerClass()
 	G_ASSERT(GroupLists.empty());
 }
 
-bool GadgetListManagerClass::Has_Gadgets(InterfaceClass *iface)
+bool GadgetListManagerClass::Has_Gadgets(InterfaceMemberClass *iface)
 {
 	GadgetListType *list = &Unknown0C[iface];
 	if (list->size() == 0) {

@@ -1,0 +1,22 @@
+HYPOTHESIS = ("IB d1 (0x63DFE0): the client calls the const_iterator conversion 0x6439B0 for find's result and end()'s, ours "
+              "inlines both. FA's lever: the plain Client read through InterfaceClass::Get_Client() (before the find: an "
+              "expansion before a site takes its top-level budget); diagnostics: k dead reads before the find (N31 tried "
+              "only on the find line and in the not-found block)")
+FILE = 'app/client/ui_starbase.cpp'
+SYMBOL = 'StarbaseInterface::Unknown_63DFE0'
+ADDRESS = 0x63DFE0
+SC = "\t\tSpaceClientClass *sclient = Client->As_Space_Client();\t// NAME 2 builder\n\t\tUIStarbaseUnknownD4Map::const_iterator it = UnknownD4.find(UnknownC0.C);"
+def sc(client="Client", post=""):
+    return (SC, "\t\tSpaceClientClass *sclient = " + client + "->As_Space_Client();" + post +
+            "\t// NAME 2 builder\n\t\tUIStarbaseUnknownD4Map::const_iterator it = UnknownD4.find(UnknownC0.C);")
+R = " UnknownD4.size();"
+G = " Get_Client();"
+FORMS = {
+    'getclient': [sc("Get_Client()")],
+    'd1': [sc(post=R)],
+    'd2': [sc(post=R * 2)],
+    'd4': [sc(post=R * 4)],
+    'g1': [sc(post=G)],
+    'g2': [sc(post=G * 2)],
+    'g4': [sc(post=G * 4)],
+}

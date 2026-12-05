@@ -40,7 +40,7 @@ static const char *Unknown_B836F8[3][5] = {	// NAME 1: neutral (D10)
 };
 
 // 0x5CEDD0
-UIOptionSliderClass::UIOptionSliderClass(SpaceClientClass *client, int page, bool mode) :
+OptionSliderInterface::OptionSliderInterface(SpaceClientClass *client, int page, bool mode) :
 	ChatPanelUIBase(client),
 	Page(page),
 	Mode(mode),
@@ -52,10 +52,10 @@ UIOptionSliderClass::UIOptionSliderClass(SpaceClientClass *client, int page, boo
 }
 
 // 0x5CEEC0
-UIOptionSliderClass::~UIOptionSliderClass()
+OptionSliderInterface::~OptionSliderInterface()
 {
 	if (Active) {
-		InterfaceClass::Deactivate();
+		InterfaceMemberClass::Deactivate();
 	}
 	for (int i = 0; i < 5; i++) {
 		if (Sliders[i]) {
@@ -65,7 +65,7 @@ UIOptionSliderClass::~UIOptionSliderClass()
 }
 
 // 0x5CEFB0
-void UIOptionSliderClass::Unknown_54()
+void OptionSliderInterface::One_Time()
 {
 	if (Load_Interface_Mesh("opt04a", Unknown_B836B0[Page])) {
 		int i;
@@ -98,7 +98,7 @@ void UIOptionSliderClass::Unknown_54()
 }
 
 // 0x5CF230
-void UIOptionSliderClass::Activate()
+void OptionSliderInterface::Activate()
 {
 	if (!Active) {
 		InterfaceSortScopeClass sort(this);	// NAME 3 agree qwen+sonnet: neutral (D10)
@@ -109,15 +109,15 @@ void UIOptionSliderClass::Activate()
 }
 
 // 0x5CF2C0
-void UIOptionSliderClass::Deactivate()
+void OptionSliderInterface::Deactivate()
 {
 	if (Active) {
-		InterfaceClass::Deactivate();
+		InterfaceMemberClass::Deactivate();
 	}
 }
 
 // 0x5CF2E0
-void UIOptionSliderClass::Unknown_60()
+void OptionSliderInterface::Update_Render()
 {
 	if (!Closed) {
 		Apply_Sound_Options(false);
@@ -125,7 +125,7 @@ void UIOptionSliderClass::Unknown_60()
 }
 
 // 0x5CF310
-bool UIOptionSliderClass::Process_Input(int key)
+bool OptionSliderInterface::Process_Input(int key)
 {
 	SpaceClientClass *sclient = Client->As_Space_Client();	// NAME 3 agree qwen+sonnet: neutral (D10)
 	ChatPanelInterface *chat = sclient->ChatPanel.Peek();	// NAME 1: neutral (D10)
@@ -135,8 +135,8 @@ bool UIOptionSliderClass::Process_Input(int key)
 			Apply_Sound_Options(true);
 			Client->As_Space_Client()->MainView->Unknown_514480();
 			Client->As_Space_Client()->MainView->Update_Settings();
-			Deactivate();
-			Closed = 1;
+			Close();
+
 			return(true);
 		case 2:
 			SoundLibrary::Play_2D_Sound("Roll_Select02b.wav", 2);
@@ -146,8 +146,8 @@ bool UIOptionSliderClass::Process_Input(int key)
 			Unknown_5CF7E0();
 			Client->As_Space_Client()->MainView->Unknown_514480();
 			Client->As_Space_Client()->MainView->Update_Settings();
-			Deactivate();
-			Closed = 1;
+			Close();
+
 			return(true);
 		case 3:
 			SoundLibrary::Play_2D_Sound("Roll_Select02b.wav", 2);
@@ -157,14 +157,14 @@ bool UIOptionSliderClass::Process_Input(int key)
 			Apply_Sound_Options(true);
 			Client->As_Space_Client()->MainView->Unknown_514480();
 			Client->As_Space_Client()->MainView->Update_Settings();
-			Deactivate();
-			Closed = 1;
+			Close();
+
 			return(true);
 		case 4:
 			SoundLibrary::Play_2D_Sound("Roll_Select02b.wav", 2);
 			chat->Unknown_565F30(10);
-			Deactivate();
-			Closed = 1;
+			Close();
+
 			return(true);
 		case 12:
 			SoundLibrary::Play_2D_Sound("fontclick.wav", 2);
@@ -178,7 +178,7 @@ bool UIOptionSliderClass::Process_Input(int key)
 
 
 // 0x5CF580
-void UIOptionSliderClass::Unknown_5CF580()
+void OptionSliderInterface::Unknown_5CF580()
 {
 	if (Page == 0) {
 		for (int i = 0; i < 5; i++) {
@@ -197,7 +197,7 @@ void UIOptionSliderClass::Unknown_5CF580()
 }
 
 // 0x5CF6C0
-void UIOptionSliderClass::Unknown_5CF6C0()
+void OptionSliderInterface::Unknown_5CF6C0()
 {
 	OptionManagerClass *options = OptionManagerClass::Instance;	// NAME 3 agree qwen+sonnet: neutral (D10)
 	if (Unknown_B836EC[Page]) {
@@ -222,7 +222,7 @@ void UIOptionSliderClass::Unknown_5CF6C0()
 }
 
 // 0x5CF7E0
-void UIOptionSliderClass::Unknown_5CF7E0()
+void OptionSliderInterface::Unknown_5CF7E0()
 {
 	OptionManagerClass *options = OptionManagerClass::Instance;	// NAME 3 agree qwen+sonnet: neutral (D10)
 	if (Unknown_B836EC[Page]) {
@@ -242,7 +242,7 @@ void UIOptionSliderClass::Unknown_5CF7E0()
 }
 
 // 0x5CF880
-void UIOptionSliderClass::Apply_Sound_Options(bool restore)
+void OptionSliderInterface::Apply_Sound_Options(bool restore)
 {
 	if (Page == 1) {
 		OptionManagerClass *options = OptionManagerClass::Instance;	// NAME 3 agree qwen+sonnet: neutral (D10)

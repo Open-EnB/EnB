@@ -135,7 +135,7 @@ static const float Unknown_B07C60 = 1.0f;	// NAME 1: neutral (D10)
 #include "shiputils.h"	// Set_Engine_Glow, Update_Damage_Particles, 0x80E8C0, 0x80EFF0, 0x80FF20
 #include "..\input\input.h"	// Unknown_42ECF0 (0x42ECF0)
 
-// the skybox's interface: backint.cpp's BackInterfaceClass (backint.h, through sclient.h)
+// the skybox's interface: backint.cpp's BackgroundInt (backint.h, through sclient.h)
 
 
 
@@ -324,7 +324,7 @@ ScriptedMovieViewClass::~ScriptedMovieViewClass()
 	}
 	Lines.clear();
 	for (std::vector<MeshSoundClass *>::iterator itor3 = UnknownF0.begin(); itor3 != UnknownF0.end(); itor3++) {
-		(*itor3)->Unknown_7ED630(1);
+		(*itor3)->Stop(1);
 		delete *itor3;
 	}
 	UnknownF0.clear();
@@ -1543,11 +1543,11 @@ bool ScriptedMovieViewClass::Create_Skybox(ScriptedMovieLineClass *params)
 
 	G_ASSERT(BackgroundScene);
 	BackgroundScene->Set_Fog_Enable(false);
-	BackInterface = new BackInterfaceClass(this, BackgroundScene);
+	BackInterface = new BackgroundInt(this, BackgroundScene);
 
 
 	G_ASSERT(BackInterface);
-	BackInterface->Unknown_54();
+	BackInterface->One_Time();
 	BackInterface->Activate();
 	Unknown_6B4940(BackInterface);
 
@@ -1627,7 +1627,7 @@ bool ScriptedMovieViewClass::Create_Orbital(ScriptedMovieLineClass *params)
 {
 
 	G_ASSERT(OrbitalManager == NULL);
-	OrbitalManager = new ::OrbitalManager((SpaceClientClass *)Get_Client(), (MainViewOrbitalCallbackClass *)new ScriptedMovieOrbitalCallbackClass(this));
+	OrbitalManager = new ::OrbitalManagerClass((SpaceClientClass *)Get_Client(), (MainViewOrbitalCallbackClass *)new ScriptedMovieOrbitalCallbackClass(this));
 
 	G_ASSERT(OrbitalManager != NULL);
 	G_ASSERT(OrbitalScene == NULL);
@@ -2435,7 +2435,7 @@ bool ScriptedMovieViewClass::Stop_Audio(ScriptedMovieLineClass *params)
 	FAIL_IF((audio_name == NULL) && "User error: Stop_Audio: Need audio name") {return(false);}
 	for (std::vector<MeshSoundClass *>::iterator i = UnknownF0.begin(); i != UnknownF0.end(); i++) {
 		if ((*i)->Unknown_7EDA60(audio_name)) {
-			(*i)->Unknown_7ED630(0);
+			(*i)->Stop(0);
 			return(true);
 		}
 	}

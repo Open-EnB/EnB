@@ -19,7 +19,7 @@
 #include "pk.h"
 
 // opcode 151 (0x0097, GALAXY_MAP): vtable 0xB0992C, constructor 0x870FD0, 0x1C bytes
-class GalaxyMapPacketClass : public UnknownPacketBaseClass
+class GalaxyMapPacketClass : public VirtualPacketClass  // NAME 5 thunk confirmed
 {
 public:
 	GalaxyMapPacketClass(int type, LinearBuffer &buffer, int channel);	// 0x870E90
@@ -28,7 +28,7 @@ public:
 	virtual PacketClass *Encode();	// +0x04 0x8710A0  // NAME 5: thunk order confirmed, binary.md 5.11
 	virtual bool Process_Packet(void *client);	// +0x08 0x73AC60 (cpacket.cpp)
 	virtual int Get_Data_Size();	// +0x0C 0x8711C0
-	virtual int Print(char *buffer, int len);	// +0x10 0x8711E0
+	virtual int Get_Debug_String(char *buffer, int len);	// +0x10 0x8711E0  // NAME 5 thunk confirmed [buffer 2, len 2]; was Print
 	virtual int Get_Channel() { return(Channel); }	// +0x18 0x870F60
 	virtual int Get_Type() { return(151); }	// +0x28 0x870F80  // NAME 2: what it returns (the opcode Build sends), as MessageLinePacketClass's
 

@@ -66,7 +66,7 @@ class StarmapPIPClass : public MapPIPClass  // NAME 5: thunk order A, binary.md 
 public:
 	StarmapPIPClass(SpaceClientClass *client);					// 0x7BF930  // NAME 3 agree qwen+sonnet [client]: neutral
 	virtual ~StarmapPIPClass();							// +0x00 0x7BFF20 (deleting 0x7BFEF0)
-	virtual bool Unknown_04(const RefCountPtr<InterfaceClass> &iface_ptr, const RefCountPtr<RenderObjClass> &vp, int arg);	// +0x04 0x7C0BC0  // NAME 2 [iface_ptr, vp]: map_pip.h's  // NAME 1 [arg]: neutral
+	virtual bool Unknown_04(const RefCountPtr<InterfaceMemberClass> &iface_ptr, const RefCountPtr<RenderObjClass> &vp, int arg);	// +0x04 0x7C0BC0  // NAME 2 builder [iface_ptr 2, vp 2, arg 1]: map_pip.h's
 	virtual bool Unknown_08();							// +0x08 0x7C0D40
 	virtual bool Unknown_0C(bool on);					// +0x0C 0x7C0AF0  // NAME 3 agree qwen+sonnet [on]: neutral
 	virtual bool Update_Viewport(const RefCountPtr<RenderObjClass> &vp);	// +0x10 0x7C0C80	// NAME 5 thunk confirmed [vp 2]; was Unknown_10
@@ -79,7 +79,7 @@ public:
 	void Unknown_7C0440(ClientObjectClass *hover, MouseTargeting *mouse_target);	// 0x7C0440 (FAIL_IF 'MouseTarget'; radar_system.cpp)  // NAME 2 [hover, mouse_target]: its G_ASSERT
 	void Update_Object(RadarSystemDataCacheClass *entry);	// 0x7C0620 (FAIL_IF '!sdata', '!co'; radar_system.cpp)  // NAME 3 agree qwen+sonnet [entry 2 builder]; was Unknown_7C0620: as the gutter's Update
 	void Unknown_7C0910(ClientObjectClass *target, NavigationListBuilder *warp_path, NavigationListBuilder *target_path);	// 0x7C0910 (radar_system.cpp)  // NAME 2 [target, warp_path, target_path]: what it receives
-	Vector2 Screen_To_Map(const Vector2 &mouse);			// 0x7C1200 (the pointer's place in the viewport, 0..1, on the map; gd_starmap.cpp, 0x7C1C50)  // NAME 3 agree qwen+sonnet [mouse 1 neutral]; was Unknown_7C1200: GadgetPipSceneClass's Position
+	Vector2 Screen_To_Map(const Vector2 &mouse);			// 0x7C1200 (the pointer's place in the viewport, 0..1, on the map; gd_starmap.cpp, 0x7C1C50)  // NAME 3 agree qwen+sonnet [mouse 1 neutral]; was Unknown_7C1200: PIPSceneGadget's Position
 	void Unknown_7C1280(const Vector3 &position, float radius);	// 0x7C1280 (0x7C0620, 0x7C1350: the bounds grow; 0x7C1350 passes ClientObjectClass slot +0x24's Vector3)  // NAME 1 [position, radius]: what it does with them
 	void Unknown_7C1C50(ClientObjectClass *target, ClientObjectClass *hover);	// 0x7C1C50 (0x7C0910)  // NAME 1 [target, hover]: what 0x7C0910 passes
 	void Unknown_7C1A90(float mult);					// 0x7C1A90  // NAME 1 [mult]: what it sets
@@ -100,7 +100,7 @@ public:
 	void Set_Coords_Mode(int mode);						// 0x7C2060 (the coordinates' fonts in or out of the interface's scene)  // NAME 3 agree qwen+sonnet [mode 3 agree]; was Unknown_7C2060: what it stores
 	void Add_Label(unsigned id, std::string name, int type);	// 0x7C2340 (a label for the object id; 0x7C2850)  // NAME 3 agree qwen+sonnet [id 1 neutral, name 1 neutral, type 1 neutral]; was Unknown_7C2340: what it does with them
 	void Update_Labels(bool force);					// 0x7C2850 (the labels)  // NAME 3 agree qwen+sonnet [force 3 agree]; was Unknown_7C2850: neutral
-	bool Is_Grouped(ClientObjectClass *co);				// 0x7C2760 (no caller: the object is one of the avatar's group's five members; 0x7C2850 expands it inline)  // NAME 2: what it does
+	private: bool Is_Group_Member(ClientObjectClass *co); public:				// 0x7C2760 (no caller: the object is one of the avatar's group's five members; 0x7C2850 expands it inline)  (private in the client: the thunk order's `AAE`)  // NAME 5 thunk probable [co 2]; was Is_Grouped
 	void Clear_Paths();								// 0x7C2D30 (0x7C8E50)	// NAME 5 thunk probable; was Unknown_7C2D30
 
 	bool Unknown50;										// +0x50 (0x7C0D70 clears it)

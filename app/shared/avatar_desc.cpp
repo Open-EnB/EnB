@@ -298,7 +298,7 @@ int AvatarDescriptionClass::Get_Short_Size()
 }
 
 // 0x4BFED0
-void AvatarDescriptionClass::Unknown_00(KVEncoderClass *object)
+void AvatarDescriptionClass::Add_Pairs(KVEncoderClass *object)  // NAME 5 thunk probable [object 2]; was Unknown_00: FS 2026-12-04, slot +0x00 of the DeltaItem hierarchy, 4 of 6 classes land, chance 6.9e-4
 {
 	KVEncoderClass *visitor = object;
 

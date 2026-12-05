@@ -21,7 +21,7 @@
 #include "..\..\kernel\kernel.h"
 #include <string>
 #include <map>
-#include "..\..\shared\unknown_login_data.h"		// TicketClass
+#include "..\..\shared\unknown_login_data.h"		// CharacterTicketClass
 
 class ConnectionClass;
 class SpaceClientClass;
@@ -38,7 +38,7 @@ public:
 
 	ClientTaskClass(const std::string &username, const std::string &password);	// 0x765F80  // NAME 2 [username, password]: LoginTaskClass's 0x7697A0 / 0x7697E0 get them back
 	virtual ~ClientTaskClass();							// +0x04 0x766190 / 0x7661C0
-	virtual ClientTaskClass *Unknown_0C() { return this; }		// +0x0C 0x766150 (the base's returns 0)  // NAME 1 neutral: returns this (what the slot is for is not shown)
+	virtual ClientTaskClass *As_Client_Task() { return this; }		// +0x0C 0x766150 (the base's returns 0)  // NAME 5 thunk confirmed; was Unknown_0C: returns this
 	virtual bool Accept_Focus();						// +0x28 0x7665A0
 	virtual bool Yield_Focus();							// +0x2C 0x7665F0
 	virtual void Run();									// +0x30 0x766630 ('ClientTask::Run')
@@ -47,7 +47,7 @@ public:
 	virtual bool Shutdown();							// +0x40 0x766F80
 	virtual bool Should_Delete() { return true; }	// +0x44 0x766170	// NAME 5 thunk confirmed; was Delete_On_Remove
 
-	bool Init(KernelClass *kernel, TicketClass *ticket, const std::string &login_key, unsigned long address);	// 0x766350 (the assert 'kernel && ticket')  // NAME 1 [Init, login_key, address]: what they are
+	bool Init(KernelClass *kernel, CharacterTicketClass *ticket, const std::string &login_key, unsigned long address);	// 0x766350 (the assert 'kernel && ticket')  // NAME 1 neutral [Init 1, login_key 1, address 1, kernel 2, ticket 2]: what they are
 	void Join();										// 0x7667F0 (MODE_JOIN)  // NAME 3 agree qwen+sonnet: what it does
 	void Connect_Master();								// 0x7668E0 ('Connecting to master server....')  // NAME 3 agree qwen+sonnet: what it does
 	void Wait_For_Redirect();							// 0x7669F0 (MODE_WAIT_FOR_REDIRECT)  // NAME 3 agree qwen+sonnet: what it does
@@ -57,7 +57,7 @@ public:
 	void Set_Mode(int mode);							// 0x7670A0 (the assert 'RedirectCount <= 50')  // NAME 3 agree qwen+sonnet: what it does
 
 	int Unknown0C;										// +0x0C
-	TicketClass Ticket;									// +0x10 NAME 1: Init's 'ticket'
+	CharacterTicketClass Ticket;									// +0x10 NAME 1: Init's 'ticket'  // NAME 2 builder
 	std::string Login_Key;								// +0x58 NAME 1: stored as 'lkey' (Accept_Focus)
 	int Mode;											// +0x68 (the asserts 'Mode == MODE_JOIN' ...)
 	int RedirectCount;									// +0x6C (the assert 'RedirectCount <= 50')

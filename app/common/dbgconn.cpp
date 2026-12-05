@@ -28,8 +28,8 @@ static FILE *Open_Log(const char *name)	// NAME 1: what it does (no client copy:
 	return(fopen(path, "w"));
 }
 
-// LogConnectionClass (vtable 0xB086C4)
-LogConnectionClass::LogConnectionClass(ConnectionClass *connection, const char *name) :
+// DebugConnection (vtable 0xB086C4)
+DebugConnection::DebugConnection(ConnectionClass *connection, const char *name) :
 	ForwardingConnectionClass(connection),
 	File(0),
 	Buffer(0)
@@ -41,7 +41,7 @@ LogConnectionClass::LogConnectionClass(ConnectionClass *connection, const char *
 	File = Open_Log(name);
 }
 
-LogConnectionClass::~LogConnectionClass()
+DebugConnection::~DebugConnection()
 {
 	if (File != 0) {
 		fclose(File);
@@ -51,17 +51,7 @@ LogConnectionClass::~LogConnectionClass()
 	}
 }
 
-bool LogConnectionClass::Send_Message(PacketClass *packet)
-{
-	if (File != 0) {
-		Describe(packet, "Sent");
-		fprintf(File, "%s\n", Buffer);
-		fflush(File);
-	}
-	return(Connection->Send_Message(packet));
-}
-
-bool LogConnectionClass::Send_Packet(UnknownPacketBaseClass *packet)
+bool DebugConnection::Send_Packet(PacketClass *packet)
 {
 	if (File != 0) {
 		Describe(packet, "Sent");
@@ -71,9 +61,19 @@ bool LogConnectionClass::Send_Packet(UnknownPacketBaseClass *packet)
 	return(Connection->Send_Packet(packet));
 }
 
-UnknownPacketBaseClass *LogConnectionClass::Receive()
+bool DebugConnection::Send_Packet(VirtualPacketClass *packet)
 {
-	UnknownPacketBaseClass *packet = ForwardingConnectionClass::Receive();
+	if (File != 0) {
+		Describe(packet, "Sent");
+		fprintf(File, "%s\n", Buffer);
+		fflush(File);
+	}
+	return(Connection->Send_Packet(packet));
+}
+
+VirtualPacketClass *DebugConnection::Receive_Packet()
+{
+	VirtualPacketClass *packet = ForwardingConnectionClass::Receive_Packet();  // NAME 2 builder
 	if (packet != 0 && File != 0) {
 		Describe(packet, "Received");
 		fprintf(File, "%s\n", Buffer);
@@ -82,13 +82,13 @@ UnknownPacketBaseClass *LogConnectionClass::Receive()
 	return(packet);
 }
 
-int LogConnectionClass::Describe(UnknownPacketBaseClass *packet, const char *label)
+int DebugConnection::Describe(VirtualPacketClass *packet, const char *label)
 {
 	int len = sprintf(Buffer, "%8s\t", label);
-	return(len + packet->Print(Buffer + len, 0x800 - len));
+	return(len + packet->Get_Debug_String(Buffer + len, 0x800 - len));
 }
 
-int LogConnectionClass::Describe(PacketClass *packet, const char *label)
+int DebugConnection::Describe(PacketClass *packet, const char *label)
 {
 	return(sprintf(Buffer, "%8s\t%s", label, packet->Unknown2A));
 }
@@ -111,7 +111,7 @@ done:
 
 // TimedLogConnectionClass (vtable 0xB0870C)
 TimedLogConnectionClass::TimedLogConnectionClass(ConnectionClass *connection, const char *name) :
-	LogConnectionClass(connection, name)
+	DebugConnection(connection, name)
 {
 	StartTime = Get_Milliseconds();
 }
@@ -122,12 +122,12 @@ int TimedLogConnectionClass::Format_Time(char *buffer, unsigned int ms)
 	unsigned int minutes = ms / 60000; ms %= 60000; return(sprintf(buffer, "%02u:%02u.%03u", minutes, ms / 1000, ms % 1000));
 }
 
-int TimedLogConnectionClass::Describe(UnknownPacketBaseClass *packet, const char *label)
+int TimedLogConnectionClass::Describe(VirtualPacketClass *packet, const char *label)
 {
 	unsigned int now = Get_Milliseconds();
 	int len = Format_Time(Buffer, now - StartTime);
 	len += sprintf(Buffer + len, "\t%8s\t%8u\t%4d\t", label, packet->Serial, packet->Get_Data_Size() + 4);
-	len += packet->Print(Buffer + len, 0x800 - len);
+	len += packet->Get_Debug_String(Buffer + len, 0x800 - len);
 	return(len + sprintf(Buffer + len, "\t time=%u", now));
 }
 
@@ -157,21 +157,21 @@ RateConnectionClass::RateConnectionClass(ConnectionClass *connection) :
 
 
 
-bool RateConnectionClass::Send_Message(PacketClass *packet)
+bool RateConnectionClass::Send_Packet(PacketClass *packet)
 {
 	Count(packet->Header.Size, Out);
-	return(Connection->Send_Message(packet));
+	return(Connection->Send_Packet(packet));
 }
 
-bool RateConnectionClass::Send_Packet(UnknownPacketBaseClass *packet)
+bool RateConnectionClass::Send_Packet(VirtualPacketClass *packet)
 {
 	Count(packet->Get_Data_Size() + 4, Out);
 	return(Connection->Send_Packet(packet));
 }
 
-UnknownPacketBaseClass *RateConnectionClass::Receive()
+VirtualPacketClass *RateConnectionClass::Receive_Packet()
 {
-	UnknownPacketBaseClass *packet = ForwardingConnectionClass::Receive();
+	VirtualPacketClass *packet = ForwardingConnectionClass::Receive_Packet();  // NAME 2 builder
 	if (packet == 0) {
 		return(0);
 	}
@@ -302,19 +302,19 @@ PacketStatsConnection::~PacketStatsConnection()
 {
 }
 
-bool PacketStatsConnection::Send_Message(PacketClass *packet)
+bool PacketStatsConnection::Send_Packet(PacketClass *packet)
 {
 
 	G_ASSERT(0);
-	return(Connection->Send_Message(packet));
+	return(Connection->Send_Packet(packet));
 }
 
-bool PacketStatsConnection::Send_Packet(UnknownPacketBaseClass *packet)
+bool PacketStatsConnection::Send_Packet(VirtualPacketClass *packet)
 {
 	if (packet != 0) {
 		char text[0x800];
 		text[0] = 0;
-		packet->Print(text, 0x7FF);
+		packet->Get_Debug_String(text, 0x7FF);
 		text[0x7FF] = 0;
 		char *name = strtok(text, "{");
 		Record_Sent(name, packet->Get_Data_Size() + 4);
@@ -322,15 +322,15 @@ bool PacketStatsConnection::Send_Packet(UnknownPacketBaseClass *packet)
 	return(Connection->Send_Packet(packet));
 }
 
-UnknownPacketBaseClass *PacketStatsConnection::Receive()
+VirtualPacketClass *PacketStatsConnection::Receive_Packet()
 {
-	UnknownPacketBaseClass *packet = ForwardingConnectionClass::Receive();
+	VirtualPacketClass *packet = ForwardingConnectionClass::Receive_Packet();  // NAME 2 builder
 	if (packet == 0) {
 		return(0);
 	}
 	char text[0x800];
 	text[0] = 0;
-	packet->Print(text, 0x7FF);
+	packet->Get_Debug_String(text, 0x7FF);
 	text[0x7FF] = 0;
 	char *name = strtok(text, "{");
 	Record_Received(name, packet->Get_Data_Size() + 4);
@@ -378,8 +378,8 @@ void Record_Sent(const char *name, int bytes)
 **	  slots +0x04 / +0x08 / +0x0C, the two Describe overloads at +0x38 / +0x34, Get_Log_Directory),
 **	  the timed packet log 0x824540-0x824A20 (Format_Time last, a member: `ret 8`), the rate wrapper
 **	  0x824A90-0x825050 (two RateCounterStruct, each with average.h's AverageClass of samples);
-**	  the statistics wrapper's constructor (line 298), Send_Message (line 308), Send_Packet and
-**	  Receive 0x8250B0-0x825300; its counters Record_Received 0x825390 / Record_Sent 0x8255B0 (by the
+**	  the statistics wrapper's constructor (line 298), Send_Packet (line 308), Send_Packet and
+**	  Receive_Packet 0x8250B0-0x825300; its counters Record_Received 0x825390 / Record_Sent 0x8255B0 (by the
 **	  packet's printed name up to '{', in one SGI hash_map keyed by std::string, 0xBE9008, D87: its
 **	  initializer 0x823E40 and destructor 0x823EA0, the table's instances 0x8257D0-0x826470, the
 **	  string hash 0x42DB00). PacketStatsStruct's zeroing constructor is what makes the client's

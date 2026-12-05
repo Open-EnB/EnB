@@ -5,13 +5,13 @@
 RecustomizeShipStartPacketClass::RecustomizeShipStartPacketClass(PacketClass *raw) :
 	Unknown1A0(0)
 {
-	raw->Get((Unknown_PacketDataClass *)&Desc);
-	raw->Get(&Cost);
-	raw->Get(Unknown1A0);
-	raw->Get(Unknown1A4);
-	raw->Get(Unknown1A8);
-	raw->Get(Unknown1AC);
-	raw->Get(Unknown1B0);
+	raw->Get_Data((Unknown_PacketDataClass *)&Desc);
+	raw->Get_Data(&Cost);
+	raw->Get_Data(&Unknown1A0);
+	raw->Get_Data(&Unknown1A4);
+	raw->Get_Data(&Unknown1A8);
+	raw->Get_Data(&Unknown1AC);
+	raw->Get_Data(&Unknown1B0);
 }
 
 // ShipCustomizationDesc's assignment inlined, as 130's 0x8A0380
@@ -29,13 +29,13 @@ RecustomizeShipStartPacketClass::RecustomizeShipStartPacketClass(int unknown1A0,
 PacketClass *RecustomizeShipStartPacketClass::Encode()
 {
 	PacketClass *raw = new PacketClass(129, Get_Data_Size());
-	raw->Add((Unknown_PacketDataClass &)Desc);
-	raw->Add(Cost);
-	raw->Add(Unknown1A0);
-	raw->Add(Unknown1A4);
-	raw->Add(Unknown1A8);
-	raw->Add(Unknown1AC);
-	raw->Add(Unknown1B0);
+	raw->Add_Data((Unknown_PacketDataClass &)Desc);
+	raw->Add_Data(Cost);
+	raw->Add_Data(Unknown1A0);
+	raw->Add_Data(Unknown1A4);
+	raw->Add_Data(Unknown1A8);
+	raw->Add_Data(Unknown1AC);
+	raw->Add_Data(Unknown1B0);
 	return(raw);
 }
 
@@ -47,7 +47,7 @@ int RecustomizeShipStartPacketClass::Get_Data_Size()
 	return(size);
 }
 
-int RecustomizeShipStartPacketClass::Print(char *buffer, int)
+int RecustomizeShipStartPacketClass::Get_Debug_String(char *buffer, int)  // NAME 5 thunk confirmed [buffer 2]; was Print
 {
 	return(sprintf(buffer, "%s", "Recustomize Ship Start"));
 }
@@ -55,8 +55,8 @@ int RecustomizeShipStartPacketClass::Print(char *buffer, int)
 RecustomizeShipDonePacketClass::RecustomizeShipDonePacketClass(PacketClass *raw) :
 	Unknown16C(0)
 {
-	raw->Get((Unknown_PacketDataClass *)&Desc);
-	raw->Get(Unknown16C);
+	raw->Get_Data((Unknown_PacketDataClass *)&Desc);
+	raw->Get_Data(&Unknown16C);
 }
 
 // ShipCustomizationDesc's assignment inlined (its out-of-line copy is 0x55D8A0); with it implicit the ship name
@@ -70,8 +70,8 @@ RecustomizeShipDonePacketClass::RecustomizeShipDonePacketClass(int unknown16C, c
 PacketClass *RecustomizeShipDonePacketClass::Encode()
 {
 	PacketClass *raw = new PacketClass(130, Get_Data_Size());
-	raw->Add((Unknown_PacketDataClass &)Desc);
-	raw->Add(Unknown16C);
+	raw->Add_Data((Unknown_PacketDataClass &)Desc);
+	raw->Add_Data(Unknown16C);
 	return(raw);
 }
 
@@ -80,7 +80,7 @@ int RecustomizeShipDonePacketClass::Get_Data_Size()
 	return(((Unknown_PacketDataClass &)Desc).Get_Encoded_Size() + 4);
 }
 
-int RecustomizeShipDonePacketClass::Print(char *buffer, int)
+int RecustomizeShipDonePacketClass::Get_Debug_String(char *buffer, int)  // NAME 5 thunk confirmed [buffer 2]; was Print
 {
 	return(sprintf(buffer, "%s", "Recustomize Ship Done"));
 }
@@ -88,8 +88,8 @@ int RecustomizeShipDonePacketClass::Print(char *buffer, int)
 RecustomizeAvatarStartPacketClass::RecustomizeAvatarStartPacketClass(PacketClass *raw) :
 	Unknown48(0)
 {
-	raw->Get(&Cost);
-	raw->Get(Unknown48);
+	raw->Get_Data(&Cost);
+	raw->Get_Data(&Unknown48);
 }
 
 RecustomizeAvatarStartPacketClass::~RecustomizeAvatarStartPacketClass()
@@ -105,8 +105,8 @@ RecustomizeAvatarStartPacketClass::RecustomizeAvatarStartPacketClass(int unknown
 PacketClass *RecustomizeAvatarStartPacketClass::Encode()
 {
 	PacketClass *raw = new PacketClass(131, Get_Data_Size());
-	raw->Add(Cost);
-	raw->Add(Unknown48);
+	raw->Add_Data(Cost);
+	raw->Add_Data(Unknown48);
 	return(raw);
 }
 
@@ -115,7 +115,7 @@ int RecustomizeAvatarStartPacketClass::Get_Data_Size()
 	return(((Unknown_PacketDataClass &)Cost).Get_Encoded_Size() + 4);
 }
 
-int RecustomizeAvatarStartPacketClass::Print(char *buffer, int)
+int RecustomizeAvatarStartPacketClass::Get_Debug_String(char *buffer, int)  // NAME 5 thunk confirmed [buffer 2]; was Print
 {
 	return(sprintf(buffer, "%s", "Recustomize Avatar Start"));
 }
@@ -123,8 +123,8 @@ int RecustomizeAvatarStartPacketClass::Print(char *buffer, int)
 RecustomizeAvatarDonePacketClass::RecustomizeAvatarDonePacketClass(PacketClass *raw) :
 	Unknown118(0)
 {
-	raw->Get((Unknown_PacketDataClass *)&Desc);
-	raw->Get(Unknown118);
+	raw->Get_Data((Unknown_PacketDataClass *)&Desc);
+	raw->Get_Data(&Unknown118);
 }
 
 RecustomizeAvatarDonePacketClass::RecustomizeAvatarDonePacketClass(int unknown118, const AvatarDescriptionClass &desc) :
@@ -136,8 +136,8 @@ RecustomizeAvatarDonePacketClass::RecustomizeAvatarDonePacketClass(int unknown11
 PacketClass *RecustomizeAvatarDonePacketClass::Encode()
 {
 	PacketClass *raw = new PacketClass(132, Get_Data_Size());
-	raw->Add((Unknown_PacketDataClass &)Desc);
-	raw->Add(Unknown118);
+	raw->Add_Data((Unknown_PacketDataClass &)Desc);
+	raw->Add_Data(Unknown118);
 	return(raw);
 }
 
@@ -146,7 +146,7 @@ int RecustomizeAvatarDonePacketClass::Get_Data_Size()
 	return(((Unknown_PacketDataClass &)Desc).Get_Encoded_Size() + 4);
 }
 
-int RecustomizeAvatarDonePacketClass::Print(char *buffer, int)
+int RecustomizeAvatarDonePacketClass::Get_Debug_String(char *buffer, int)  // NAME 5 thunk confirmed [buffer 2]; was Print
 {
 	return(sprintf(buffer, "%s", "Recustomize Avatar Done"));
 }
@@ -154,8 +154,8 @@ int RecustomizeAvatarDonePacketClass::Print(char *buffer, int)
 RecustomizeAvatarUpdatePacketClass::RecustomizeAvatarUpdatePacketClass(PacketClass *raw) :
 	Unknown118(0)
 {
-	raw->Get((Unknown_PacketDataClass *)&Desc);
-	raw->Get(Unknown118);
+	raw->Get_Data((Unknown_PacketDataClass *)&Desc);
+	raw->Get_Data(&Unknown118);
 }
 
 RecustomizeAvatarUpdatePacketClass::RecustomizeAvatarUpdatePacketClass(int unknown118, const AvatarDescriptionClass &desc) :
@@ -167,8 +167,8 @@ RecustomizeAvatarUpdatePacketClass::RecustomizeAvatarUpdatePacketClass(int unkno
 PacketClass *RecustomizeAvatarUpdatePacketClass::Encode()
 {
 	PacketClass *raw = new PacketClass(133, Get_Data_Size());
-	raw->Add((Unknown_PacketDataClass &)Desc);
-	raw->Add(Unknown118);
+	raw->Add_Data((Unknown_PacketDataClass &)Desc);
+	raw->Add_Data(Unknown118);
 	return(raw);
 }
 
@@ -177,7 +177,7 @@ int RecustomizeAvatarUpdatePacketClass::Get_Data_Size()
 	return(((Unknown_PacketDataClass &)Desc).Get_Encoded_Size() + 4);
 }
 
-int RecustomizeAvatarUpdatePacketClass::Print(char *buffer, int)
+int RecustomizeAvatarUpdatePacketClass::Get_Debug_String(char *buffer, int)  // NAME 5 thunk confirmed [buffer 2]; was Print
 {
 	return(sprintf(buffer, "%s", "Recustomize Avatar Update"));
 }

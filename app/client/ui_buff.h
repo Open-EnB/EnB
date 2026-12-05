@@ -11,7 +11,7 @@ struct BuffDataClass;		// gd_buffgadg.h's buff values
 
 // The buff display (0xEC bytes, tables 0xAEFDD0 / 0xAEFDC4 / 0xAEFDB8; the main view's +0x1D4, 0x50C690 makes it, and
 // 0x69B5E0): a 'TSI02A' mesh, the strings of 'fc_buff.ini' and a gadget per slot of the ship's BuffArray
-class BuffInterface : public Unknown5BB320Class  // NAME 5: thunk order A, binary.md 5.11
+class BuffInterface : public MeshInterfaceClass  // NAME 5: thunk order A, binary.md 5.11
 {
 public:
 	enum { MAX_BUFFS = 15 };	// NAME 3 agree qwen+sonnet: the ship's BuffArray's count (the loops' 15)
@@ -20,7 +20,7 @@ public:
 	virtual ~BuffInterface();								// 0x560A10
 	virtual void Activate();							// 0x560B30 (the base's, once: Unknown_AC)	// NAME 5 thunk probable: override of the NAME 5 virtual
 	virtual void Deactivate();							// 0x560B60 (the base's, once)	// NAME 5 thunk confirmed; was Unknown_5C
-	virtual void Unknown_60();							// 0x560B90 (0x561030, then the base's)
+	virtual void Update_Render();							// 0x560B90 (0x561030, then the base's)  // NAME 5 thunk confirmed; was Unknown_60: 19 of 25 hierarchy slots land, chance 3.7e-20 (FS 2026-12-04); hash-identical to Kill_Clear_Gadget: the code (a per-frame update) chooses
 
 	void Unknown_560BC0(const BuffDataClass &info, int slot);	// 0x560BC0 (the slot's gadget updated)  // NAME 1 [info]: neutral; NAME 2 builder [slot]: the asserts' 'BuffTable[slot]'
 	void Add_Buff(const char *type, const BuffDataClass &info, int slot);	// 0x560D20 (the slot's gadget made: 'buff%02d')  // NAME 3 agree qwen+sonnet [type 1 neutral, info 1 neutral, slot 2 builder]; was Unknown_560D20: neutral / the asserts'

@@ -50,7 +50,7 @@ void ENBSceneClass::Add_Render_Object(RenderObjClass * obj)
 		UnknownDC.Add(obj);
 	} else if ((obj->Class_ID() == RenderObjClass::CLASSID_MESH) || (obj->Class_ID() == RenderObjClass::CLASSID_HLOD) || (obj->Class_ID() == 0x10001)) {
 		if (obj->Class_ID() == 0x10001) {
-			RenderObjClass * robj = ((RsTrackClass *)obj)->Peek_Render_Object();
+			RenderObjClass * robj = ((RenderStateTrackerClass *)obj)->Peek_Render_Object();	// NAME 2 builder
 			if ((robj != NULL) && ((robj->Class_ID() == RenderObjClass::CLASSID_MESH) || (robj->Class_ID() == RenderObjClass::CLASSID_HLOD))) {
 				UnknownDC.Add(obj);
 			}

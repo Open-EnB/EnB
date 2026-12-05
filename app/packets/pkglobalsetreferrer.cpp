@@ -11,13 +11,13 @@ GlobalSetReferrerPacketClass::GlobalSetReferrerPacketClass(const char *name) :
 GlobalSetReferrerPacketClass::GlobalSetReferrerPacketClass(PacketClass *raw) :
 	Unknown1C(0)
 {
-	raw->Get(&Name);
+	raw->Get_Data(&Name);
 }
 
 PacketClass *GlobalSetReferrerPacketClass::Encode()
 {
 	PacketClass *raw = new PacketClass(119, Get_Data_Size());
-	raw->Add(Name);
+	raw->Add_Data(Name);
 	return(raw);
 }
 
@@ -27,7 +27,7 @@ int GlobalSetReferrerPacketClass::Get_Data_Size()
 }
 
 // The client hands sprintf the string object itself (its four words), not its text
-int GlobalSetReferrerPacketClass::Print(char *buffer, int)
+int GlobalSetReferrerPacketClass::Get_Debug_String(char *buffer, int)  // NAME 5 thunk confirmed [buffer 2]; was Print
 {
 	return(sprintf(buffer, "%s : ReferrerName=%s", "Global SetReferrer", Name));
 }
@@ -35,13 +35,13 @@ int GlobalSetReferrerPacketClass::Print(char *buffer, int)
 
 GlobalSetReferrerResponsePacketClass::GlobalSetReferrerResponsePacketClass(PacketClass *raw)
 {
-	raw->Get(Result);
+	raw->Get_Data(&Result);
 }
 
 PacketClass *GlobalSetReferrerResponsePacketClass::Encode()
 {
 	PacketClass *raw = new PacketClass(120, Get_Data_Size());
-	raw->Add(Result);
+	raw->Add_Data(Result);
 	return(raw);
 }
 
@@ -50,7 +50,7 @@ int GlobalSetReferrerResponsePacketClass::Get_Data_Size()
 	return(sizeof(Result));
 }
 
-int GlobalSetReferrerResponsePacketClass::Print(char *buffer, int)
+int GlobalSetReferrerResponsePacketClass::Get_Debug_String(char *buffer, int)  // NAME 5 thunk confirmed [buffer 2]; was Print
 {
 	return(sprintf(buffer, "%s : Result=%d", "Global SetReferrerResponse", Result));
 }

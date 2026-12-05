@@ -385,7 +385,7 @@ typedef SignalBaseClass::MemberCallback<GadgetClass, StarbaseAvatarCreationInter
 
 // 0x54B7B0
 StarbaseAvatarCreationInterface::StarbaseAvatarCreationInterface(UIViewClass *view, LayerClass &layer) :	// a reference: retail's ...@PAVUIViewClass@@AAVLayerClass@@@Z (thunk order, IM3 / N1)
-	Unknown5BB320Class(new UIMeshClass("buy_avatar00", -1), view, layer),
+	MeshInterfaceClass(new UIMeshClass("buy_avatar00", -1), view, layer),
 	Unknown0AC(&layer),
 	Unknown0B0(3),
 	StarbaseView(view->Unknown_30()),
@@ -466,7 +466,7 @@ StarbaseAvatarCreationInterface::~StarbaseAvatarCreationInterface()
 // the buttons, the turn arrows hidden, the ShipPip, both palettes (four dead Peek() after the second, D272: their
 // ~RefCountPtr out of line as the client's 0x4740B0), the callback, the title and STARBASE_REQUEST (0x551C80 inline)
 // 0x54BD30
-void StarbaseAvatarCreationInterface::Unknown_54()
+void StarbaseAvatarCreationInterface::One_Time()
 {
 	int i;
 	StarbaseView->Unknown_69DC40();
@@ -522,7 +522,7 @@ void StarbaseAvatarCreationInterface::Unknown_54()
 	Unknown_54DA50();
 	Unknown_54D8A0();
 	Unknown_5513E0("fa_skin_color.tga");
-	Unknown_5513E0("fa_avatar_color.tga"); Avatar.Peek(); Avatar.Peek(); Avatar.Peek(); Avatar.Peek();	// device (D302): dead-read x4, holds 0x54BD30
+	Unknown_5513E0("fa_avatar_color.tga"); Avatar.Peek(); Avatar.Peek(); Avatar.Peek();	// device (D302): dead-read x3, holds 0x54BD30 (four units after this site: the title's Get_Desc() is one)
 	Avatar->Unknown_780810(client->Peek_Environment_Map_Manager());
 	Avatar->Unknown232 = true;
 	ShipPip->Unknown_84(Avatar);
@@ -531,21 +531,21 @@ void StarbaseAvatarCreationInterface::Unknown_54()
 		ShipPip->Enable(true);
 	}
 	Initialize();
-	Unknown_7C(Get_View(), true);
+	Change_View(Get_View(), true);
 	Unknown_54DFE0(2);
 	void (StarbaseAvatarCreationInterface::*function)(FlashingGadgetEvent *, GadgetClass *) = &StarbaseAvatarCreationInterface::Unknown_551320;
 	SignalMap *notifier = &GadgetClass::Get_Signal_Map();
 	notifier->connect(NULL, new UIAvatarCustCallbackClass(this, function));
 	FontSys *title = TheFontManager->Get_Style("title_buy_avatar00", InterfaceMesh->Peek_Object());
 	if (title) {
-		title->Change_Text(Avatar->Desc.Get_Full_Name().c_str(), 0);
+		title->Change_Text(Avatar->Get_Desc()->Get_Full_Name().c_str(), 0);
 	}
 	Unknown_551520(true);
 	Unknown_551C80();
 }
 
 // 0x54CAE0
-void StarbaseAvatarCreationInterface::Unknown_60()
+void StarbaseAvatarCreationInterface::Update_Render()
 {
 	Unknown_54E610();
 	Unknown_551A80();
@@ -557,7 +557,7 @@ void StarbaseAvatarCreationInterface::Unknown_60()
 	Unknown_550A10();
 	ShipPip->Unknown_78();
 	((AvatarClass *)ShipPip->Unknown054.Peek())->Unknown_1C4();
-	Unknown5BB320Class::Unknown_60();
+	MeshInterfaceClass::Update_Render();
 }
 
 // The cases in the client's body order (jump table 0x54D430 by address: 1, 2, 0xD, 0xE, 3, 8, 0x10 .. 0x1B,
@@ -956,7 +956,7 @@ void StarbaseAvatarCreationInterface::Unknown_54EAD0(int dir)
 	Unknown_551BF0();
 }
 
-// (both avatar ids go through InterfaceClass::Get_Client and Get_Avatar_ID(): read plainly the ids take ecx / edx where the client reuses eax and ecx)
+// (both avatar ids go through InterfaceMemberClass::Get_Client and Get_Avatar_ID(): read plainly the ids take ecx / edx where the client reuses eax and ecx)
 // 0x54EC30
 void StarbaseAvatarCreationInterface::Unknown_54EC30()
 {
@@ -2361,7 +2361,7 @@ void StarbaseAvatarCreationInterface::Unknown_551C80()
 **	atexit 0x54B790): 0x54B370 is ui_attrb_skills.cpp's (its FAIL_IF, line 577), and 0x54B740 / 0x54B750 are
 **	adjustor thunks to 0x549800 (ui_attrb_skills.cpp's class); the constructor 0x54B7B0 ('buy_avatar00') and
 **	the destructor 0x54BAB0 follow.
-**	2026-11-04 (UAC): the window's base is Unknown5BB320Class (the mesh at +0x84, the layer at +0xAC); exact
+**	2026-11-04 (UAC): the window's base is MeshInterfaceClass (the mesh at +0x84, the layer at +0xAC); exact
 **	since: the constructor 0x54B7B0, the deleting destructor 0x54BA80 and its thunks 0x551F90 / 0x551FA0, the
 **	per-frame 0x54CAE0 (0x54E610 inlined), 0x54D720 (the palette texture), 0x54D8A0 / 0x54DA50 (the colour and
 **	head pulls made), 0x54DC20 (a mode's gadgets shown), 0x54EEC0 (the choosers made), 0x54FAA0 (the colour pull

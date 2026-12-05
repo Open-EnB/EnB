@@ -44,7 +44,7 @@ class BinaryEffectClass;
 class EffectClass : public UnknownAF0DD0Class  // NAME 5: thunk order A, binary.md 5.11
 {
 public:
-	EffectClass(ClientClass *client, unsigned id, unsigned start_time, unsigned duration, unsigned cycle_time);	// 0x6E6710  // NAME 1 [client .. cycle_time]: the members they set
+	protected: EffectClass(ClientClass *client, int id, unsigned start_time, unsigned duration, unsigned cycle_time); public:	// 0x6E6710  // NAME 5 thunk confirmed [client 1 neutral, id 5 thunk confirmed, start_time 1 neutral, duration 1 neutral, cycle_time 1 neutral]: protected, int id: thunk confirmed (bases of the effect ctors; pair key 4 hits / 0.05 expected, 6.4e-4 over 1,935 keys)
 	virtual ~EffectClass();						// +0x00 0x6E6930
 	virtual void Unknown_04(int arg);					// +0x04 0x6E6850 (empty)  // NAME 1 [arg]: unused
 	virtual Vector3 Unknown_08(const Vector3 &position);	// +0x08 0x6E6870 (zero; the sound's position from the camera's)  // NAME 1 [position]: what 0x6E6AD0 passes
@@ -56,8 +56,8 @@ public:
 	virtual void Unknown_20();							// +0x20 0x6E68E0 (empty; called when it ends)
 	virtual void Unknown_24(int arg) = 0;				// +0x24 (_purecall: the ends link a new effect to theirs; 0x6E6AD0 passes 1 for NextLink)  // NAME 1 [arg]: what it gets
 
-	void Unknown_6E74B0(SceneClass *scene);				// 0x6E74B0 (Add_Effect's first: the scene at +0x4C; a running effect is ended, slot +0x20, and started again, slot +0x18, around the change)  // NAME 1 neutral [scene 2]: what it stores at +0x4C (Set_Scene proposed: a shared header)
-	void Unknown_6E6ED0(CameraClass *camera);				// 0x6E6ED0 (Add_Effect's second: the camera at +0x50)  // NAME 1 neutral [camera 2]: what it stores at +0x50 (Set_Camera proposed: a shared header)
+	void Set_Scene(SceneClass *scene);				// 0x6E74B0 (Add_Effect's first: the scene at +0x4C; a running effect is ended, slot +0x20, and started again, slot +0x18, around the change)  // NAME 5 thunk probable [scene 2 builder]; was Unknown_6E74B0: chance 0.0037 (SL, run 2026-12-04)
+	void Set_Camera(CameraClass *camera);				// 0x6E6ED0 (Add_Effect's second: the camera at +0x50)  // NAME 5 thunk probable [camera 2 builder]; was Unknown_6E6ED0: chance 0.0024 (SL, run 2026-12-04)
 	void Unknown_6E6E30();								// 0x6E6E30 (cpacket.cpp's REMOVE_EFFECT 15)
 	bool Unknown_6E6AD0();								// 0x6E6AD0 (SpaceClientClass::Process_AI removes the effect when it is false)
 	void Unknown_6E6F90(unsigned duration)				// 0x6E6F90 (Duration from it, rounded up to CycleTime)  // NAME 1 [duration]: what it sets
@@ -94,7 +94,7 @@ public:
 	int Unknown40;										// +0x40 (TriggerSFXMinElapsedTime)
 	int Unknown44;										// +0x44 (TriggerSFXMaxElapsedTime)
 	unsigned Unknown48;									// +0x48 (the next trigger time)
-	SceneClass *Scene;									// +0x4C (Unknown_6E74B0's; the derived effects pass it to their render object's Add, RenderObjClass slot +0x34)  // NAME 3 agree qwen+sonnet: what RenderObjClass::Add takes
+	SceneClass *Scene;									// +0x4C (Set_Scene's; the derived effects pass it to their render object's Add, RenderObjClass slot +0x34)  // NAME 3 agree qwen+sonnet: what RenderObjClass::Add takes
 	CameraClass *Camera;								// +0x50  // NAME 3 agree qwen+sonnet: 0x6E6AD0's FAIL_IF '!Camera'
 	int StartLinkID;									// +0x54 (-1: none)  // NAME 2 builder: effect.ini's 'StartLinkID'
 	int NextLinkID;										// +0x58 (-1: none)  // NAME 2 builder: effect.ini's 'NextLinkID'
@@ -139,7 +139,7 @@ public:
 class UnaryEffectClass : public EffectClass  // NAME 5: thunk order A, binary.md 5.11
 {
 public:
-	UnaryEffectClass(ClientClass *client, unsigned id, unsigned start_time, unsigned duration, unsigned cycle_time);	// 0x6E7540  // NAME 1 [client .. cycle_time]: the base's
+	protected: UnaryEffectClass(ClientClass *client, int id, unsigned start_time, unsigned duration, unsigned cycle_time); public:	// 0x6E7540  // NAME 5 thunk confirmed [client 1 neutral, id 5 thunk confirmed, start_time 1 neutral, duration 1 neutral, cycle_time 1 neutral]: protected, int id: thunk confirmed (bases of the effect ctors; pair key 4 hits / 0.05 expected, 6.4e-4 over 1,935 keys)
 	virtual void Unknown_04(int arg);					// +0x04 0x6E7690 (arg the node that goes: the source's, then flag 0x100 ends it)  // NAME 1 [arg]: the base's
 	virtual UnaryEffectClass *As_Unary_Effect() { return(this); }	// +0x10 0x6E4880	// NAME 5 thunk confirmed; was Unknown_10
 	virtual void Unknown_18();							// +0x18 0x6E7850
@@ -163,7 +163,7 @@ public:
 class BinaryEffectClass : public EffectClass  // NAME 5: thunk order A, binary.md 5.11
 {
 public:
-	BinaryEffectClass(ClientClass *client, unsigned id, unsigned start_time, unsigned duration, unsigned cycle_time);	// 0x6E7D70  // NAME 1 [client .. cycle_time]: the base's
+	protected: BinaryEffectClass(ClientClass *client, int id, unsigned start_time, unsigned duration, unsigned cycle_time); public:	// 0x6E7D70  // NAME 5 thunk confirmed [client 1 neutral, id 5 thunk confirmed, start_time 1 neutral, duration 1 neutral, cycle_time 1 neutral]: protected, int id: thunk confirmed (bases of the effect ctors; pair key 4 hits / 0.05 expected, 6.4e-4 over 1,935 keys)
 	virtual void Unknown_04(int arg);					// +0x04 0x6E7ED0 (the source's or the target's node goes: flags 0x200 / 0x400 end it)  // NAME 1 [arg]: the base's
 	virtual BinaryEffectClass *As_Binary_Effect() { return(this); }	// +0x14 0x6E5440	// NAME 5 thunk confirmed; was Unknown_14
 	virtual void Unknown_18();							// +0x18 0x6E8800

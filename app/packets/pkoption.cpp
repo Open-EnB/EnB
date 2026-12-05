@@ -11,17 +11,17 @@ OptionPacketClass::OptionPacketClass(int game_id, int option_type, bool option_v
 
 OptionPacketClass::OptionPacketClass(PacketClass *raw)
 {
-	raw->Get(&GameID, sizeof(GameID));
-	raw->Get(&OptionType, sizeof(OptionType));
-	raw->Get(&OptionVar, sizeof(OptionVar));
+	raw->Get_Data(&GameID, sizeof(GameID));
+	raw->Get_Data(&OptionType, sizeof(OptionType));
+	raw->Get_Data(&OptionVar, sizeof(OptionVar));
 }
 
 PacketClass *OptionPacketClass::Encode()
 {
 	PacketClass *raw = new PacketClass(46, Get_Data_Size());
-	raw->Add(&GameID, sizeof(GameID));
-	raw->Add(&OptionType, sizeof(OptionType));
-	raw->Add(&OptionVar, sizeof(OptionVar));
+	raw->Add_Data(&GameID, sizeof(GameID));
+	raw->Add_Data(&OptionType, sizeof(OptionType));
+	raw->Add_Data(&OptionVar, sizeof(OptionVar));
 	return(raw);
 }
 
@@ -30,7 +30,7 @@ int OptionPacketClass::Get_Data_Size()
 	return(sizeof(GameID) + sizeof(OptionType) + sizeof(OptionVar));
 }
 
-int OptionPacketClass::Print(char *buffer, int len)
+int OptionPacketClass::Get_Debug_String(char *buffer, int len)  // NAME 5 thunk confirmed [buffer 2, len 2]; was Print
 {
 	return(_snprintf(buffer, len, "%s {GameID=%d OptionType=%d OptionVar=%d}", "Option", GameID, OptionType, OptionVar));
 }

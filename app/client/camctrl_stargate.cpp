@@ -185,7 +185,7 @@ void StargateCameraControllerClass::Place_Camera(bool phase)
 		}
 		Vector3 gate_pos = gate->Unknown_24();
 		Vector3 ship_pos = ship->Unknown_24();
-		ship->PositionalState = new Unknown718160Class(ship_pos, gate_pos, Unknown_B04FF8, Client->CurrentTime, ship->PositionalState);
+		ship->PositionalState = new ClientSideLinearPositionalStateClass(ship_pos, gate_pos, Unknown_B04FF8, Client->CurrentTime, ship->PositionalState);
 	}
 }
 

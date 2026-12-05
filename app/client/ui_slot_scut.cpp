@@ -101,7 +101,7 @@ void SlotDataShortcutInterface::Update(SlotDataClass *slotdata)
 	bool add = Updated || !ShortcutBeenCreated;
 	Updated = true;
 	if (state == STATE_NOT_RESTORED) {
-		bool restored = Restore();
+		bool restored = Restore_Shortcuts();	// NAME 2 builder
 
 
 
@@ -256,7 +256,7 @@ RenderObjGadgetClass *SlotDataShortcutInterface::Create_Shortcut_Gadget(int slot
 	FAIL_IF(!slot_render) return(NULL);
 	slot_render->Set_Slot(slot);
 	LayerClass layer((SceneClass *)view->Unknown_50(), (CameraClass *)view->Unknown_54());
-	return(new SlotDataShortcutGadget(SlotIFace, slot_render.Peek(), &layer));
+	return(new SlotDataShortcutGadget(SlotIFace, slot_render.Peek(), layer));
 }
 
 // @0x631270
@@ -276,7 +276,7 @@ RenderObjGadgetClass *SlotDataShortcutInterface::Unknown_14(const char *key)
 	FAIL_IF(!slot_render) return(NULL);
 	if (!slot_render->Unknown_10(key)) return(NULL);
 	LayerClass layer((SceneClass *)view->Unknown_50(), (CameraClass *)view->Unknown_54());
-	return(new SlotDataShortcutGadget(SlotIFace, slot_render.Peek(), &layer));
+	return(new SlotDataShortcutGadget(SlotIFace, slot_render.Peek(), layer));
 }
 
 // @0x631540

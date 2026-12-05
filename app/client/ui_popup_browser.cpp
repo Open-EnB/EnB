@@ -50,7 +50,7 @@ PopupBrowserInterface::~PopupBrowserInterface()
 {
 	if (Active) {
 		Unknown_7CA2D0()->Unknown_7CB240(BrowserID);
-		InterfaceClass::Deactivate();
+		InterfaceMemberClass::Deactivate();
 		Client->As_Space_Client()->Mouse->Unknown_515400();
 	}
 }
@@ -76,7 +76,7 @@ const char *ExitButtonText[1];	// NAME 3 agree qwen+sonnet; was Unknown_BE5D70: 
 
 
 // @0x5DB2D0
-void PopupBrowserInterface::Unknown_54()
+void PopupBrowserInterface::One_Time()
 {
 	if (Load_Interface_Mesh("JWEB01", "fc_jweb01.ini")) {
 		ExitButton = Add_Button(1, ExitButtonName[0], ExitButtonText[0]);
@@ -106,7 +106,7 @@ void PopupBrowserInterface::Deactivate()
 {
 	if (Active) {
 		Unknown_7CA2D0()->Unknown_7CB240(BrowserID);
-		InterfaceClass::Deactivate();
+		InterfaceMemberClass::Deactivate();
 		Client->As_Space_Client()->Mouse->Unknown_515400();
 	}
 }
@@ -118,15 +118,15 @@ bool PopupBrowserInterface::Process_Input(int id)
 	SoundLibrary::Play_2D_Sound("Roll_Select02b.wav", 2);
 	switch (id) {
 		case 1:
-			Deactivate();
-			Closed = 1;
+			Close();
+
 			return(true);
 	}
 	return(false);
 }
 
 // @0x5DB580
-void PopupBrowserInterface::Unknown_60()
+void PopupBrowserInterface::Update_Render()
 {
 	if (UnknownA4 && --UnknownA4 == 0) {
 		RenderObjClass *browser = InterfaceMesh->Get_Sub_Object_By_Name("BROWSER");

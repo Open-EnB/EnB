@@ -10,15 +10,15 @@ FirePacketClass::FirePacketClass(int game_id, char slot) :
 
 FirePacketClass::FirePacketClass(PacketClass *raw)
 {
-	raw->Get(&GameID, sizeof(GameID));
-	raw->Get(&Slot, sizeof(Slot));
+	raw->Get_Data(&GameID, sizeof(GameID));
+	raw->Get_Data(&Slot, sizeof(Slot));
 }
 
 PacketClass *FirePacketClass::Encode()
 {
 	PacketClass *raw = new PacketClass(Get_Type(), Get_Data_Size());
-	raw->Add(&GameID, sizeof(GameID));
-	raw->Add(&Slot, sizeof(Slot));
+	raw->Add_Data(&GameID, sizeof(GameID));
+	raw->Add_Data(&Slot, sizeof(Slot));
 	return(raw);
 }
 
@@ -27,7 +27,7 @@ int FirePacketClass::Get_Data_Size()
 	return(sizeof(GameID) + sizeof(Slot));
 }
 
-int FirePacketClass::Print(char *buffer, int)
+int FirePacketClass::Get_Debug_String(char *buffer, int)  // NAME 5 thunk confirmed [buffer 2]; was Print
 {
 	const char *name = Get_Name();
 	return(sprintf(buffer, "%s {GameID=%d Slot=%d}", name, GameID, Slot));
@@ -43,6 +43,6 @@ int FirePacketClass::Print(char *buffer, int)
 **	* Build takes the opcode from the virtual Get_Type, so FireEquipped 22 (Get_Name 'FireEquipped', 0x1C
 **	  bytes) shares the raw constructor, Build, Get_Data_Size and Print; its inline members are compiled
 **	  in pk.cpp's object (0x86E5D0-0x86E630), where the packet switch constructs it.
-**	* The scalar deleting destructor 0x887340 calls UnknownPacketBaseClass's destructor copy 0x7242C0 (the linker's
+**	* The scalar deleting destructor 0x887340 calls VirtualPacketClass's destructor copy 0x7242C0 (the linker's
 **	  pick of the COMDAT): the implicit destructor.
 */

@@ -19,14 +19,14 @@
 
 #include "pk.h"
 
-// the base of the flagged packets: vtable 0xB0A3D4 (UnknownPacketBaseClass's slots, +0x28 pure; its scalar
+// the base of the flagged packets: vtable 0xB0A3D4 (VirtualPacketClass's slots, +0x28 pure; its scalar
 // deleting destructor 0x882950 and destructor 0x882910 are emitted in the effects' object)
-class FlagPacketClass : public UnknownPacketBaseClass  // NAME 2 d24: after the client's file pkflag.cpp (D24)
+class FlagPacketClass : public VirtualPacketClass  // NAME 2 d24: after the client's file pkflag.cpp (D24)
 {
 public:
 	virtual int Get_Flag_Count() = 0;	// +0x28 (the number of flag bits)  // NAME 3 agree qwen+sonnet: what pkflag.cpp's asserts call it (flag_max)
 
-	void Write_Flags(PacketClass *raw, unsigned int flags);	// 0x887680 (1, 2 or 4 bytes)  // NAME 3 agree qwen+sonnet: what it does
+	protected: void Write_Flags(PacketClass *raw, unsigned int flags); public:	// 0x887680 (1, 2 or 4 bytes)  // NAME 5 thunk probable [raw 2, flags 2]: what it does
 	void Read_Flags(PacketClass *raw, unsigned int *flags);	// 0x8877B0  // NAME 2: what it does
 	protected: int Get_Flag_Size();	// 0x887880 (the bytes Write_Flags writes)  // NAME 2: what it returns
 };

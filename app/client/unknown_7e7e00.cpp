@@ -6,25 +6,25 @@
 #include "..\shared\ro_funcs.h"	// Unknown_495FD0
 
 
-CheckBoxGadgetClass::CheckBoxGadgetClass(RenderObjClass *robj, const LayerClass &layer, unsigned int flags) :
+CheckGadgetClass::CheckGadgetClass(RenderObjClass *robj, LayerClass &layer, unsigned int flags) :
 	ButtonGadgetClass(robj, layer, 0x11, flags),
 	Checked(false)
 {
 	Update_Texture();
 }
 
-CheckBoxGadgetClass::CheckBoxGadgetClass(RenderObjClass *robj, unsigned int flags) :
+CheckGadgetClass::CheckGadgetClass(RenderObjClass *robj, unsigned int flags) :
 	ButtonGadgetClass(robj, 0x11, flags),
 	Checked(false)
 {
 	Update_Texture();
 }
 
-CheckBoxGadgetClass::~CheckBoxGadgetClass()
+CheckGadgetClass::~CheckGadgetClass()
 {
 }
 
-bool CheckBoxGadgetClass::Unknown_2C(KernelEventClass *event, float x, float y, unsigned int mask)
+bool CheckGadgetClass::Unknown_2C(KernelEventClass *event, float x, float y, unsigned int mask)  // NAME 1 neutral
 {
 	if (Is_Enabled() && (mask & 0x11) != 0) {
 		ButtonGadgetClass::Unknown_2C(event, x, y, mask);
@@ -35,14 +35,14 @@ bool CheckBoxGadgetClass::Unknown_2C(KernelEventClass *event, float x, float y, 
 	return(false);
 }
 
-void CheckBoxGadgetClass::Set_Checked(bool checked)
+void CheckGadgetClass::Set_Checked(bool checked)
 {
 	Checked = checked;
 	Update_Texture();
 }
 
 
-void CheckBoxGadgetClass::Update_Texture() {
+void CheckGadgetClass::Update_Texture() {
 	RefCountPtr<TextureClass> texture;
 	if (Checked) {
 		texture = Create_Get(WW3DAssetManager::Get_Instance()->Get_Texture("if_check_on.tga", MIP_LEVELS_ALL, WW3D_FORMAT_UNKNOWN, true));

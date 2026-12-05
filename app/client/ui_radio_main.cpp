@@ -21,7 +21,7 @@
 static const char *Unknown_B85774[4] = { "EXIT", "BUTTON01", "BUTTON02", "BUTTON03" };	// NAME 1: neutral (D10)
 
 // 0x5E9410
-UIRadioMainClass::UIRadioMainClass(SpaceClientClass *client, int state, std::string channel) :
+RadioMainInterface::RadioMainInterface(SpaceClientClass *client, int state, std::string channel) :  // NAME 5 thunk confirmed
 	ChatPanelUIBase(client),
 	State(state),
 	Channel(channel)
@@ -29,16 +29,16 @@ UIRadioMainClass::UIRadioMainClass(SpaceClientClass *client, int state, std::str
 }
 
 // 0x5E9600
-UIRadioMainClass::~UIRadioMainClass()
+RadioMainInterface::~RadioMainInterface()
 {
 	if (Active) {
-		Set_Buttons_Enabled(false);
-		InterfaceClass::Deactivate();
+		Enable_Buttons(false);
+		InterfaceMemberClass::Deactivate();
 	}
 }
 
 // 0x5E96F0
-void UIRadioMainClass::Unknown_54()
+void RadioMainInterface::One_Time()
 {
 	if (Load_Interface_Mesh("cht01", "cht01.ini")) {
 		for (int i = 0; i < 4; i++) {
@@ -51,12 +51,12 @@ void UIRadioMainClass::Unknown_54()
 }
 
 // 0x5E97C0
-void UIRadioMainClass::Activate()
+void RadioMainInterface::Activate()
 {
 	if (!Active) {
 		InterfaceSortScopeClass sort(this);	// NAME 1: neutral (D10)
 		ChatPanelUIBase::Activate();
-		Set_Buttons_Enabled(true);
+		Enable_Buttons(true);
 		if (Buttons[0]) {
 			((RenderObjGadgetClass *)Buttons[0])->Unknown_66C360();
 		}
@@ -64,22 +64,22 @@ void UIRadioMainClass::Activate()
 }
 
 // 0x5E9860
-void UIRadioMainClass::Deactivate()
+void RadioMainInterface::Deactivate()
 {
 	if (Active) {
-		Set_Buttons_Enabled(false);
-		InterfaceClass::Deactivate();
+		Enable_Buttons(false);
+		InterfaceMemberClass::Deactivate();
 	}
 }
 
 // 0x5E9890
-bool UIRadioMainClass::Process_Input(int key)
+bool RadioMainInterface::Process_Input(int key)
 {
 	switch (key) {
 		case 1:
 			SoundLibrary::Play_2D_Sound("Roll_Select02b.wav", 2);
-			Deactivate();
-			Closed = 1;
+			Close();
+
 			return(true);
 		case 2:
 		case 3:
@@ -92,14 +92,14 @@ bool UIRadioMainClass::Process_Input(int key)
 }
 
 // 0x5E9910
-void UIRadioMainClass::Unknown_5E9910(int key)
+void RadioMainInterface::Unknown_5E9910(int key)  // NAME 1 neutral
 {
 	SpaceClientClass *sclient = Client->As_Space_Client();	// NAME 1: neutral (D10)
 	ChatPanelInterface *chat = sclient->ChatPanel.Peek();	// NAME 1: neutral (D10)
 	switch (State) {
 		case 0:
-			Deactivate();
-			Closed = 1;
+			Close();
+
 			if (key == 2) {
 				Leave_Channel();
 			} else if (key == 3) {
@@ -113,8 +113,8 @@ void UIRadioMainClass::Unknown_5E9910(int key)
 			}
 			break;
 		case 1:
-			Deactivate();
-			Closed = 1;
+			Close();
+
 			if (key == 2) {
 				if (chat) {
 					chat->Set_Window(3);
@@ -126,8 +126,8 @@ void UIRadioMainClass::Unknown_5E9910(int key)
 			break;
 		case 2:
 			if (key == 2) {
-				Deactivate();
-				Closed = 1;
+				Close();
+
 				if (chat) {
 					chat->Set_Window(2);
 				}
@@ -135,12 +135,12 @@ void UIRadioMainClass::Unknown_5E9910(int key)
 			break;
 		case 3:
 			if (key == 2) {
-				Deactivate();
-				Closed = 1;
+				Close();
+
 				Unknown_5EA550();
 			} else if (key == 4) {
-				Deactivate();
-				Closed = 1;
+				Close();
+
 				if (chat) {
 					chat->Set_Window(9);
 				}
@@ -150,7 +150,7 @@ void UIRadioMainClass::Unknown_5E9910(int key)
 }
 
 // 0x5E9AD0
-void UIRadioMainClass::Set_Button_Text(RefCountPtr<FontSys> font, const char *text, int id)
+void RadioMainInterface::Set_Button_Text(RefCountPtr<FontSys> font, const char *text, int id)
 {
 	if (font) {
 		font->Change_Text(text, 0);
@@ -165,7 +165,7 @@ void UIRadioMainClass::Set_Button_Text(RefCountPtr<FontSys> font, const char *te
 }
 
 // 0x5E9BB0
-void UIRadioMainClass::Update_Texts()
+void RadioMainInterface::Update_Texts()
 {
 	RefCountPtr<FontSys> title = Create_Peek(TheFontManager->Get_Style("title_Cht01", Interface_Mesh()));	// NAME 1: neutral (D10)
 	RefCountPtr<FontSys> button1 = Create_Peek(TheFontManager->Get_Style("BUTTON01_CHT01", Interface_Mesh()));	// NAME 1: neutral (D10)
@@ -218,7 +218,7 @@ void UIRadioMainClass::Update_Texts()
 }
 
 // 0x5EA260
-void UIRadioMainClass::Set_Buttons_Enabled(bool on)
+void RadioMainInterface::Enable_Buttons(bool on)	// NAME 5 thunk confirmed; was Set_Buttons_Enabled
 {
 	for (int i = 0; i < 4; i++) {
 		if (Buttons[i]) {
@@ -236,7 +236,7 @@ void UIRadioMainClass::Set_Buttons_Enabled(bool on)
 }
 
 // 0x5EA370
-void UIRadioMainClass::Unknown_5EA370()
+void RadioMainInterface::Unknown_5EA370()
 {
 	SpaceClientClass *sclient = Client->As_Space_Client();	// NAME 1: neutral (D10)
 	ChatPanelInterface *chat = sclient->ChatPanel.Peek();	// NAME 1: neutral (D10)
@@ -246,14 +246,14 @@ void UIRadioMainClass::Unknown_5EA370()
 	}
 	int id = Client->PlayerID;	// NAME 1: neutral (D10)
 	ClientChatRequestPacketClass packet(4, id);
-	packet.Unknown24 == "";	// a dead comparison (D130; not the client's): it spends VC6's inline budget, so the assignment's assign and the temporary's _Eos stay out of line as the client's
+
 	packet.Unknown24 = std::string("");
 	Client->Send_Packet(&packet);
-	chat->RequestPending = true;
+	chat->Set_Request_Pending(true);
 }
 
 // 0x5EA550
-void UIRadioMainClass::Unknown_5EA550()
+void RadioMainInterface::Unknown_5EA550()
 {
 	SpaceClientClass *sclient = Client->As_Space_Client();	// NAME 1: neutral (D10)
 	ChatPanelInterface *chat = sclient->ChatPanel.Peek();	// NAME 1: neutral (D10)
@@ -265,7 +265,7 @@ void UIRadioMainClass::Unknown_5EA550()
 }
 
 // 0x5EA7F0
-void UIRadioMainClass::Leave_Channel()
+void RadioMainInterface::Leave_Channel()
 {
 	SpaceClientClass *sclient = Client->As_Space_Client();	// NAME 1: neutral (D10)
 	ChatPanelInterface *chat = sclient->ChatPanel.Peek();	// NAME 1: neutral (D10)
@@ -287,5 +287,5 @@ void UIRadioMainClass::Leave_Channel()
 **	0x5E93F0 / 0x5E9400 (that window's file is unknown: ui_radio_entry.cpp's one assert is in the 'cht04' window);
 **	this window's adjustor thunks 0x5EAB20 / 0x5EAB30 close it and the 'cht03' window's constructor 0x5EAB40
 **	(ui_radio_join.cpp) follows. The pattern is ui_option_channel.cpp's (ChatPanelUIBase). ui_chat_panel.cpp's
-**	0x566AF0 makes it (states 0-3) through this header (UIRadioMainClass).
+**	0x566AF0 makes it (states 0-3) through this header (RadioMainInterface).
 */

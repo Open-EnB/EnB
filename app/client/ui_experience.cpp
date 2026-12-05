@@ -86,7 +86,7 @@ UIExperienceBarClass::UIExperienceBarClass(RenderObjClass *mesh, const char *nam
 	Unknown_496AE0(robj.Peek(), true);
 	Exists = true;
 	Controller.Gauge = new UVControllerClass(robj.Peek(), 0, 0);
-	Set_Render_Obj(robj.Peek());
+	Change_Render_Obj(robj.Peek());
 	Set_Value(0.0f);
 }
 
@@ -134,7 +134,7 @@ void UIExperienceBarClass::Set_Value_Clamped(float value)
 
 
 // @0x58C450  (Parent through the plain base first; the bars' flag and the parent's view and gadgets through their inline accessors: GenericNode() goes out of line as the client's)
-ExperienceBarsClass::ExperienceBarsClass(RenderObjClass *mesh, InterfaceClass *parent) :
+ExperienceBarsClass::ExperienceBarsClass(RenderObjClass *mesh, InterfaceMemberClass *parent) :  // NAME 2 builder
 	UnknownExperienceParentClass(parent),
 	CombatBar(NULL),
 	TradeBar(NULL),

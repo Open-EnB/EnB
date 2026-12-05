@@ -117,14 +117,14 @@ class ClientClass;
 class LineDisplayInterface  // NAME 5: thunk order A, binary.md 5.11
 {
 public:
-	LineDisplayInterface(ClientClass *client);
+	LineDisplayInterface(SpaceClientClass *client);
 	void Add_Line(const char *text, int display_time, const char *font, int priority);
 	void Add_Line_7(const char *text, int display_time, const char *font);
 	void Add_Line_3(const char *text, int display_time, const char *font);
 	void Show_Ephemeral(const char *type);
 	void Flush_Lines();
 };
-LineDisplayInterface::LineDisplayInterface(ClientClass *) { Trace("stub UILineDisplayClass::UILineDisplayClass"); }
+LineDisplayInterface::LineDisplayInterface(SpaceClientClass *) { Trace("stub UILineDisplayClass::UILineDisplayClass"); }
 void LineDisplayInterface::Add_Line(const char *text, int display_time, const char *font, int priority) { Trace("stub UILineDisplayClass::Add_Line '%s' %d '%s' %d", text ? text : "(null)", display_time, font ? font : "(null)", priority); }
 void LineDisplayInterface::Add_Line_7(const char *text, int display_time, const char *font) { Trace("stub UILineDisplayClass::Add_Line_7 '%s' %d '%s'", text ? text : "(null)", display_time, font ? font : "(null)"); }
 void LineDisplayInterface::Add_Line_3(const char *text, int display_time, const char *font) { Trace("stub UILineDisplayClass::Add_Line_3 '%s' %d '%s'", Chat_Trace_Text(text).c_str(), display_time, font ? font : "(null)"); }

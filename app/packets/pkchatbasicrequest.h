@@ -19,7 +19,7 @@
 #include "pk.h"
 
 // opcode 167 (0x00A7, ?): vtable 0xB09F00, constructor 0x87A9E0, 0x30 bytes
-class ChatBasicRequestPacketClass : public UnknownPacketBaseClass  // NAME 5: thunk order A, binary.md 5.11
+class ChatBasicRequestPacketClass : public VirtualPacketClass  // NAME 5: thunk order A, binary.md 5.11
 {
 public:
 	ChatBasicRequestPacketClass();	// 0x87A940
@@ -28,7 +28,7 @@ public:
 	virtual PacketClass *Encode();	// +0x04 0x87AB60  // NAME 5: thunk order confirmed, binary.md 5.11
 	virtual bool Process_Packet(void *client);	// +0x08 0x868CD0 (clientstub.cpp l.305)
 	virtual int Get_Data_Size();	// +0x0C 0x87AC30
-	virtual int Print(char *buffer, int len);	// +0x10 0x87AC70
+	virtual int Get_Debug_String(char *buffer, int len);	// +0x10 0x87AC70  // NAME 5 thunk confirmed [buffer 2, len 2]; was Print
 
 	int Unknown0C;	// +0x0C
 	std::string Unknown10;	// +0x10

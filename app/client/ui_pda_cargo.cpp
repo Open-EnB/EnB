@@ -63,20 +63,20 @@ static const char *CargoFilterNames[] = {	// NAME 3 agree qwen+sonnet: neutral (
 	NULL
 };
 
-// the dead FilterName.size() (D272, no bytes) sends FilterName("")'s _Eos out of line and inlines the Get_String assignment's, as the client (the vault's 0x656FF0)
+// the option manager through its inline Get_Instance() spends the unit that sends FilterName("")'s _Eos out of line and inlines the Get_String assignment's, as the client (one unit anywhere between the two sites)
 // 0x5CF9B0
 PDACargoInterface::PDACargoInterface(SpaceClientClass *client, PDAInterface *pda) :	// NAME 5 thunk C
-	UIInvClass(client, 10),
+	InventoryInterface(client, 10),
 	PDA(pda),
 	Slider(NULL),
 	SortIndex(0),
 	SortReverse(false), FilterName("")
 {
-	FilterName.size();
+
 	for (int i = 0; i < NUM_BUTTONS; i++) {
 		Buttons5[i] = NULL;
 	}
-	OptionManagerClass *options = OptionManagerClass::Instance; if (options) {
+	OptionManagerClass *options = OptionManagerClass::Get_Instance(); if (options) {	// NAME 2 builder: what it holds
 		SortIndex = options->Get_Bool("Inv_Sort_Cargo");
 		SortReverse = options->Get_Bool("Inv_Sort_Cargo_Reverse");
 		FilterName = options->Get_String("Inv_Filter_Cargo");
@@ -111,9 +111,9 @@ PDACargoInterface::~PDACargoInterface()	// NAME 5 thunk C
 
 // the button id written i + N at each use (no id local): the client's induction order (slot, name, id)
 // 0x5CFE40
-void PDACargoInterface::Unknown_54()	// NAME 1 neutral
+void PDACargoInterface::One_Time()	// NAME 1 neutral
 {
-	UIInvClass::Unknown_54();
+	InventoryInterface::One_Time();
 	InterfaceMesh = Create_Get(WW3DAssetManager::Get_Instance()->Create_Render_Obj("TSI04A"));
 	FAIL_IF(!InterfaceMesh) return;
 	TheFontManager->Add(InterfaceMesh.Peek());
@@ -148,14 +148,14 @@ void PDACargoInterface::Unknown_54()	// NAME 1 neutral
 		Unknown64.Unknown_6870E0(Buttons5[i], i + 13, View, 1, 0);
 	}
 
-	Filter = Create_NEW(new UIComboBoxClass(this, Client->As_Space_Client(), InterfaceMesh.Peek(), "filter", 0x15, 0x14, 0x19, 0xC, "Combo01"));
+	Filter = Create_NEW(new ComboboxInterface(this, Client->As_Space_Client(), InterfaceMesh.Peek(), "filter", 0x15, 0x14, 0x19, 0xC, "Combo01"));
 	Filter->Set_Parent(this);
-	Filter->Unknown_54();
+	Filter->One_Time();
 	Filter->Add_Items(CargoFilterNames);
 	Filter->Select_By_Text(FilterName.c_str());
 	Filter->Hide_Arrow(true);
 	Filter->Set_Label("Filter");
-	Unknown_62F620(FilterName.c_str());
+	Set_Filter(FilterName.c_str());
 
 	FontSys *font = TheFontManager->Get_Style("Vault_inv", InterfaceMesh.Peek());
 
@@ -209,7 +209,7 @@ void PDACargoInterface::Deactivate()
 			OptionManagerClass::Instance->Save();
 		}
 		Filter->Deactivate();
-		UIInvClass::Deactivate();
+		InventoryInterface::Deactivate();
 	}
 }
 
@@ -246,7 +246,7 @@ bool PDACargoInterface::Process_Input(int key)
 		case 21:
 			break;
 		default:
-			return(UIInvClass::Process_Input(key));
+			return(InventoryInterface::Process_Input(key));
 	}
 	SoundLibrary::Play_2D_Sound("TextClick03.wav", 2);
 	FilterName = Filter->Get_Selected_Text();
@@ -255,7 +255,7 @@ bool PDACargoInterface::Process_Input(int key)
 		if (option) {
 			option->Value = FilterName.c_str();
 		}
-		Unknown_62F620(FilterName.c_str());
+		Set_Filter(FilterName.c_str());
 		Unknown_B0();
 	}
 	return(true);
@@ -264,21 +264,21 @@ bool PDACargoInterface::Process_Input(int key)
 
 
 // 0x5D09B0
-void PDACargoInterface::Unknown_60()	// NAME 1 neutral
+void PDACargoInterface::Update_Render()	// NAME 1 neutral
 {
 	Update_Credits(false);
-	Filter->Unknown_60();
-	UIInvClass::Unknown_60();
+	Filter->Update_Render();
+	InventoryInterface::Update_Render();
 }
 
 
 // 0x5D09E0
-void PDACargoInterface::Unknown_7C(UIViewClass *view, bool arg)	// NAME 1 neutral
+void PDACargoInterface::Change_View(UIViewClass *view, bool arg)	// NAME 1 neutral
 {
 	if (View != view) {
-		UIInvClass::Unknown_7C(view, arg);
+		InventoryInterface::Change_View(view, arg);
 		if (Filter) {
-			Filter->Unknown_7C(view, arg);
+			Filter->Change_View(view, arg);
 		}
 	}
 }

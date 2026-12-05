@@ -21,7 +21,7 @@
 static const char *Unknown_B7E4D4[2] = { "exit", "add" };	// NAME 1: neutral (D10)
 
 // @0x57BAD0
-UICommandsClass::UICommandsClass(SpaceClientClass *client) :
+CommandsInterface::CommandsInterface(SpaceClientClass *client) :  // NAME 5 thunk confirmed
 	ChatPanelUIBase(client),
 	Slider(NULL),
 	Top(0),
@@ -31,7 +31,7 @@ UICommandsClass::UICommandsClass(SpaceClientClass *client) :
 }
 
 // @0x57BBE0
-UICommandsClass::~UICommandsClass()
+CommandsInterface::~CommandsInterface()
 {
 	Deactivate();
 	if (Slider != NULL) {
@@ -41,7 +41,7 @@ UICommandsClass::~UICommandsClass()
 }
 
 // @0x57BE50
-void UICommandsClass::Unknown_54()
+void CommandsInterface::One_Time()
 {
 	if (Load_Interface_Mesh("tsi29a", "fa_tsi29a.ini")) {
 		int i;
@@ -65,13 +65,13 @@ void UICommandsClass::Unknown_54()
 }
 
 // @0x57C080
-void UICommandsClass::Activate()
+void CommandsInterface::Activate()
 {
 	if (!Active) {
 		ChatPanelUIBase::Activate();
 		Top = -1;
-		Set_Slider_Range(Commands.size());
-		Unknown_57CB20(true);
+		Setup_List_Slider(Commands.size());
+		Enable_Buttons(true);
 		if (Buttons[0] != NULL) {
 			((RenderObjGadgetClass *)Buttons[0])->Unknown_66C360();
 		}
@@ -79,30 +79,30 @@ void UICommandsClass::Activate()
 }
 
 // @0x57C1C0
-void UICommandsClass::Deactivate()
+void CommandsInterface::Deactivate()
 {
 	if (Active) {
-		Unknown_57CB20(false);
-		InterfaceClass::Deactivate();
+		Enable_Buttons(false);
+		InterfaceMemberClass::Deactivate();
 	}
 }
 
 // @0x57C210
-void UICommandsClass::Unknown_60()
+void CommandsInterface::Update_Render()
 {
-	Update_Top_Row();
+	Update_List_Slider();
 	Update_Selection_Highlight();
 }
 
 // @0x57C320
-bool UICommandsClass::Process_Input(int key)
+bool CommandsInterface::Process_Input(int key)
 {
 	switch (key) {
 		case 1:
 		case 2:
 			SoundLibrary::Play_2D_Sound("Roll_Select02b.wav", 2);
-			Deactivate();
-			Closed = 1;
+			Close();
+
 			return(true);
 		case 4:
 		case 5:
@@ -112,22 +112,22 @@ bool UICommandsClass::Process_Input(int key)
 		case 9:
 		case 10:
 			SoundLibrary::Play_2D_Sound("fontclick.wav", 2);
-			Unknown_57CB60(key - 4);
+			Process_Selection(key - 4);
 			return(true);
 	}
 	return(false);
 }
 
 // @0x57C450
-void UICommandsClass::Unknown_7C(UIViewClass *view, bool arg)
+void CommandsInterface::Change_View(UIViewClass *view, bool arg)  // NAME 1 neutral
 {
 	if (View != view) {
-		InterfaceClass::Unknown_7C(view, arg);
+		InterfaceMemberClass::Change_View(view, arg);
 	}
 }
 
 // @0x57C480
-void UICommandsClass::Load_Commands()
+void CommandsInterface::Load_Commands()
 {
 	Commands.clear();
 	INIClass ini("slash_commands.ini");
@@ -159,24 +159,24 @@ void UICommandsClass::Load_Commands()
 }
 
 // @0x57C8B0
-void UICommandsClass::Set_Slider_Range(int count)
+void CommandsInterface::Setup_List_Slider(int count)	// NAME 5 thunk confirmed; was Set_Slider_Range
 {
 	Slider->Set_Range((float)count, 7.0f, true);
-	Update_Top_Row();
+	Update_List_Slider();
 }
 
 // @0x57C980
-void UICommandsClass::Update_Top_Row()
+void CommandsInterface::Update_List_Slider()	// NAME 5 thunk confirmed; was Update_Top_Row
 {
 	int value = (int)Slider->Value;
 	if (Top != value) {
 		Top = value;
-		Update_Row_Texts();
+		Update_Slots();
 	}
 }
 
 // @0x57CA20
-void UICommandsClass::Update_Selection_Highlight()
+void CommandsInterface::Update_Selection_Highlight()
 {
 	float x, y;
 	Unknown_42ECF0(&x, &y);
@@ -190,7 +190,7 @@ void UICommandsClass::Update_Selection_Highlight()
 }
 
 // @0x57CAA0
-void UICommandsClass::Update_Row_Texts()
+void CommandsInterface::Update_Slots()
 {
 	for (int i = 0; i < 7; i++) {
 		unsigned int index = Top + i;
@@ -203,7 +203,7 @@ void UICommandsClass::Update_Row_Texts()
 }
 
 // @0x57CB20
-void UICommandsClass::Unknown_57CB20(bool on)
+void CommandsInterface::Enable_Buttons(bool on)	// NAME 5 thunk confirmed; was Unknown_57CB20
 {
 	for (int i = 0; i < 2; i++) {
 		if (Buttons[i] != NULL) {
@@ -213,7 +213,7 @@ void UICommandsClass::Unknown_57CB20(bool on)
 }
 
 // @0x57CB60
-void UICommandsClass::Unknown_57CB60(int row)
+void CommandsInterface::Process_Selection(int row)	// NAME 5 thunk confirmed; was Unknown_57CB60
 {
 	Selected = Top + row;
 	if ((unsigned int)Selected < Commands.size()) {

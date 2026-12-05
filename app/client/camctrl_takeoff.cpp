@@ -134,7 +134,7 @@ void TakeoffCameraControllerClass::Unknown_08(Vector3 *pos, Quaternion *rot, int
 		Vector3 p = Lerp(Unknown24, Unknown30, t);
 		tm.Set_Translation(p);
 		if (ship->PositionalState->Get_Type() == PositionalStateClass::CLIENT_SIDE_PROCEDURAL) {
-			((Unknown718D70Class *)ship->PositionalState)->Unknown_30(Client->CurrentTime, tm);
+			((ClientSideProceduralPositionalStateClass *)ship->PositionalState)->Set_Current_Transform(Client->CurrentTime, tm);
 
 
 		}
@@ -158,7 +158,7 @@ void TakeoffCameraControllerClass::Unknown_08(Vector3 *pos, Quaternion *rot, int
 		Vector3 p; Lerp(Unknown30, Unknown18, t, &p);
 		tm.Set_Translation(p);
 		if (ship->PositionalState->Get_Type() == PositionalStateClass::CLIENT_SIDE_PROCEDURAL) {
-			((Unknown718D70Class *)ship->PositionalState)->Unknown_30(Client->CurrentTime, tm);
+			((ClientSideProceduralPositionalStateClass *)ship->PositionalState)->Set_Current_Transform(Client->CurrentTime, tm);
 
 
 		}
@@ -191,8 +191,8 @@ void TakeoffCameraControllerClass::Stop()
 		return;
 	}
 	PositionalStateClass *state = ship->PositionalState;
-	if (state && state->Unknown_2C()) {
-		ship->PositionalState = state->Unknown_28();
+	if (state && state->Is_Client_Side()) {
+		ship->PositionalState = state->Get_Old_State();
 		delete state;
 	}
 	EffectClass *effect = Client->Get_Effect(Unknown14);
@@ -207,7 +207,7 @@ bool TakeoffCameraControllerClass::Unknown_14()
 	return(Client->CurrentTime - Unknown10 > 2000);
 }
 // @0x796920
-// NOT EXACT: order-only (masked 0, raw 4): the retry body is the client's since the pitch's random product carries a (float) cast (one more instruction before VC6's scheduler pieces); left: the tail's lookat * Vector3(0, c, s) row 0 takes the c term first, the client the s term (0x797020); functional
+// NOT EXACT: order-only (masked 0, raw 4): the retry body is the client's since the pitch's random product carries a (float) cast (one more instruction before VC6's scheduler pieces); left: the tail's lookat * Vector3(0, c, s) row 0 takes the c term first, the client the s term (0x797020): two products summed alone before the translation, the same value; explain.py's relocation row is Vector3::Vector3 through its incremental thunk 0x402B85 (behaviour the client's, FN 2026-12-04)
 void TakeoffCameraControllerClass::Unknown_796920()
 {
 	ClientObjectClass *ship = Client->Get_Avatar();
@@ -269,7 +269,7 @@ void TakeoffCameraControllerClass::Unknown_796920()
 	Unknown0C->Set_Target_ID(Client->AvatarID);
 	Unknown0C->Start();
 
-	ship->PositionalState = new Unknown718D70Class(Client->CurrentTime, ship->Unknown_28(true), ship->PositionalState);
+	ship->PositionalState = new ClientSideProceduralPositionalStateClass(Client->CurrentTime, ship->Unknown_28(true), ship->PositionalState);
 }
 
 /*

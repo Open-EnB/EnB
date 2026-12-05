@@ -72,8 +72,8 @@ public:
 	void Unknown_784700();								// 0x784700 (+0xE8's blocks into the queue +0x2A0 and the states +0x208 / +0x20C / +0x210)
 	void Unknown_789FE0(const char *part);				// 0x789FE0 (the head prototype's '<part>0'..'<part>4' removed and released; 0x77F000 / 0x77F960 inline it)  // NAME 1 [part]: neutral
 	void Unknown_781760(const char *text);				// 0x781760 (with an NLP: +0xE8 emptied, text parsed into it with Desc.Mood_Type, the end block; the UI's 0x569A00 calls it, 0x784A50 / 0x7860C0 inline it)  // NAME 1 [text]: neutral
-	ChatStreamClass *Get_Chat_Stream();			// 0x7817E0 (+0xE8; chatgadg.cpp, cpacket.cpp)  // NAME 3 agree qwen+sonnet; was Unknown_7817E0: neutral
-	void Unknown_781800(ChatStreamClass *stream);	// 0x781800 (+0xE8 emptied, then stream's bytes copied in; unreferenced)  // NAME 1 [stream]: neutral
+	ChatEditStream *Get_Chat_Stream();			// 0x7817E0 (+0xE8; chatgadg.cpp, cpacket.cpp)  // NAME 3 agree qwen+sonnet; was Unknown_7817E0: neutral
+	void Unknown_781800(ChatEditStream *stream);	// 0x781800 (+0xE8 emptied, then stream's bytes copied in; unreferenced)  // NAME 1 neutral [stream 1]: neutral
 	void Unknown_781840(const void *data, int size);	// 0x781840 (+0xE8 emptied, then the bytes copied in; 0x784B80 inlines it)  // NAME 1 [data, size]: neutral
 	void Unknown_77E370(const char *name);				// 0x77E370 (Desc's First_Name through 0x4C1460, converted; unreferenced)  // NAME 1 [name]: neutral
 	void Set_Last_Name(const char *name);				// 0x77E3A0 (Desc's Last_Name through 0x4C15F0, converted; unreferenced)	// NAME 5 thunk probable [name 1]; was Unknown_77E3A0
@@ -191,7 +191,7 @@ void Unknown_780AF0();								// 0x780AF0 (the body morph: ARM / SHIRT / PANT me
 	float Unknown0D4[2];								// +0xD4 (0x783620: the frame to stop at)
 	int Unknown0DC[2];									// +0xDC (0x783620: flags, -1 none)
 	int Unknown0E4;										// +0xE4 (0x783B50: the WW3D frame count of the last update)
-	ChatStreamClass Unknown0E8;					// +0xE8 (0x77B870: 0x4C4430; the NLP's command stream, 0x784A50)
+	ChatEditStream Unknown0E8;					// +0xE8 (0x77B870: 0x4C4430; the NLP's command stream, 0x784A50)  // NAME 2 builder
 	NLPClass *PlayerNLP;							// +0xF4 (0x77B870: 0x78EB50)  // NAME 2: PlayerNLP != 0 assert
 	AvatarDescriptionClass *Get_Desc() { return(&Desc); }	// (inline: ui_avatr.cpp's 0x559350 calls an out-of-line copy, 0x559490)  // NAME 1: neutral (D10), as ui_avatar_cust.cpp's view
 	AvatarDescriptionClass Desc;								// +0xF8 (0x10C bytes)

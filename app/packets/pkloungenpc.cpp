@@ -10,43 +10,43 @@ LoungeNPCPacketClass::LoungeNPCPacketClass(int style) :
 LoungeNPCPacketClass::LoungeNPCPacketClass(PacketClass *raw)
 {
 	int count = 0;
-	raw->Get(&Style, sizeof(Style));
-	raw->Get(&count, sizeof(count));
+	raw->Get_Data(&Style, sizeof(Style));
+	raw->Get_Data(&count, sizeof(count));
 	Rooms.resize(count);
 	for (int i = 0; i < count; i++) {
 		LoungeNPCRoomStruct &entry = Rooms[i];
-		raw->Get(&entry.RoomType, sizeof(entry.RoomType));
-		raw->Get(&entry.Flags, sizeof(entry.Flags));
-		raw->Get(&entry.FogStart, sizeof(entry.FogStart));
-		raw->Get(&entry.FogEnd, sizeof(entry.FogEnd));
-		raw->Get(&entry.Unknown10, sizeof(entry.Unknown10));
+		raw->Get_Data(&entry.RoomType, sizeof(entry.RoomType));
+		raw->Get_Data(&entry.Flags, sizeof(entry.Flags));
+		raw->Get_Data(&entry.FogStart, sizeof(entry.FogStart));
+		raw->Get_Data(&entry.FogEnd, sizeof(entry.FogEnd));
+		raw->Get_Data(&entry.Unknown10, sizeof(entry.Unknown10));
 	}
-	raw->Get(&count, sizeof(count));
+	raw->Get_Data(&count, sizeof(count));
 	Facilities.resize(count);
 	for (i = 0; i < count; i++) {
 		LoungeNPCFacilityStruct &entry = Facilities[i];
-		raw->Get(&entry.RoomType, sizeof(entry.RoomType));
-		raw->Get(&entry.Index, sizeof(entry.Index));
-		raw->Get(&entry.FacilityType, sizeof(entry.FacilityType));
-		raw->Get(&entry.Unknown0C, sizeof(entry.Unknown0C));
+		raw->Get_Data(&entry.RoomType, sizeof(entry.RoomType));
+		raw->Get_Data(&entry.Index, sizeof(entry.Index));
+		raw->Get_Data(&entry.FacilityType, sizeof(entry.FacilityType));
+		raw->Get_Data(&entry.Unknown0C, sizeof(entry.Unknown0C));
 	}
-	raw->Get(&count, sizeof(count));
+	raw->Get_Data(&count, sizeof(count));
 	NPCs.resize(count);
 	for (i = 0; i < count; i++) {
 		LoungeNPCNPCStruct &entry = NPCs[i];
-		raw->Get(&entry.RoomType, sizeof(entry.RoomType));
-		raw->Get(&entry.Slot, sizeof(entry.Slot));
-		raw->Get(&entry.Unknown08, sizeof(entry.Unknown08));
-		raw->Get(&entry.Booth, sizeof(entry.Booth));
-		raw->Get(&entry.Unknown10, sizeof(entry.Unknown10));
-		raw->Get(&entry.Length, sizeof(entry.Length));
+		raw->Get_Data(&entry.RoomType, sizeof(entry.RoomType));
+		raw->Get_Data(&entry.Slot, sizeof(entry.Slot));
+		raw->Get_Data(&entry.Unknown08, sizeof(entry.Unknown08));
+		raw->Get_Data(&entry.Booth, sizeof(entry.Booth));
+		raw->Get_Data(&entry.Unknown10, sizeof(entry.Unknown10));
+		raw->Get_Data(&entry.Length, sizeof(entry.Length));
 		if (entry.Length != 0) {
 			char text[256];
-			raw->Get(text, entry.Length);
+			raw->Get_Data(text, entry.Length);
 			text[entry.Length] = 0;
 			if (text != NULL) entry.Text = text;	// the client tests the buffer
 		}
-		raw->Get((Unknown_PacketDataClass *)&entry.Desc);
+		raw->Get_Data((Unknown_PacketDataClass *)&entry.Desc);
 	}
 }
 
@@ -58,40 +58,40 @@ PacketClass *LoungeNPCPacketClass::Encode()
 {
 	PacketClass *raw = new PacketClass(82, Get_Data_Size());
 	int count = 0;
-	raw->Add(&Style, sizeof(Style));
+	raw->Add_Data(&Style, sizeof(Style));
 	count = Rooms.size();
-	raw->Add(&count, sizeof(count));
+	raw->Add_Data(&count, sizeof(count));
 	for (int i = 0; i < count; i++) {
 		LoungeNPCRoomStruct &entry = Rooms[i];
-		raw->Add(&entry.RoomType, sizeof(entry.RoomType));
-		raw->Add(&entry.Flags, sizeof(entry.Flags));
-		raw->Add(&entry.FogStart, sizeof(entry.FogStart));
-		raw->Add(&entry.FogEnd, sizeof(entry.FogEnd));
-		raw->Add(&entry.Unknown10, sizeof(entry.Unknown10));
+		raw->Add_Data(&entry.RoomType, sizeof(entry.RoomType));
+		raw->Add_Data(&entry.Flags, sizeof(entry.Flags));
+		raw->Add_Data(&entry.FogStart, sizeof(entry.FogStart));
+		raw->Add_Data(&entry.FogEnd, sizeof(entry.FogEnd));
+		raw->Add_Data(&entry.Unknown10, sizeof(entry.Unknown10));
 	}
 	count = Facilities.size();
-	raw->Add(&count, sizeof(count));
+	raw->Add_Data(&count, sizeof(count));
 	for (i = 0; i < count; i++) {
 		LoungeNPCFacilityStruct &entry = Facilities[i];
-		raw->Add(&entry.RoomType, sizeof(entry.RoomType));
-		raw->Add(&entry.Index, sizeof(entry.Index));
-		raw->Add(&entry.FacilityType, sizeof(entry.FacilityType));
-		raw->Add(&entry.Unknown0C, sizeof(entry.Unknown0C));
+		raw->Add_Data(&entry.RoomType, sizeof(entry.RoomType));
+		raw->Add_Data(&entry.Index, sizeof(entry.Index));
+		raw->Add_Data(&entry.FacilityType, sizeof(entry.FacilityType));
+		raw->Add_Data(&entry.Unknown0C, sizeof(entry.Unknown0C));
 	}
 	count = NPCs.size();
-	raw->Add(&count, sizeof(count));
+	raw->Add_Data(&count, sizeof(count));
 	for (i = 0; i < count; i++) {
 		LoungeNPCNPCStruct &entry = NPCs[i];
-		raw->Add(&entry.RoomType, sizeof(entry.RoomType));
-		raw->Add(&entry.Slot, sizeof(entry.Slot));
-		raw->Add(&entry.Unknown08, sizeof(entry.Unknown08));
-		raw->Add(&entry.Booth, sizeof(entry.Booth));
-		raw->Add(&entry.Unknown10, sizeof(entry.Unknown10));
-		raw->Add(&entry.Length, sizeof(entry.Length));
+		raw->Add_Data(&entry.RoomType, sizeof(entry.RoomType));
+		raw->Add_Data(&entry.Slot, sizeof(entry.Slot));
+		raw->Add_Data(&entry.Unknown08, sizeof(entry.Unknown08));
+		raw->Add_Data(&entry.Booth, sizeof(entry.Booth));
+		raw->Add_Data(&entry.Unknown10, sizeof(entry.Unknown10));
+		raw->Add_Data(&entry.Length, sizeof(entry.Length));
 		if (entry.Length != 0) {
-			raw->Add(entry.Text.c_str(), entry.Length);
+			raw->Add_Data(entry.Text.c_str(), entry.Length);
 		}
-		raw->Add((Unknown_PacketDataClass &)entry.Desc);
+		raw->Add_Data((Unknown_PacketDataClass &)entry.Desc);
 	}
 	return(raw);
 }
@@ -122,7 +122,7 @@ int LoungeNPCPacketClass::Get_Data_Size()
 	return(size);
 }
 
-int LoungeNPCPacketClass::Print(char *buffer, int)
+int LoungeNPCPacketClass::Get_Debug_String(char *buffer, int)  // NAME 5 thunk confirmed [buffer 2]; was Print
 {
 	return(sprintf(buffer, "%s", "LoungeNPC"));
 }

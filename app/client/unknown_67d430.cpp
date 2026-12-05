@@ -2,7 +2,7 @@
 #include "option.h"
 #include <string.h>
 
-ChatHistoryClass::ChatHistoryClass(unsigned int capacity)
+ChatHistoryManager::ChatHistoryManager(unsigned int capacity)
 {
 	Level = 0;
 	Capacity = capacity < 1 ? 1 : capacity;
@@ -12,13 +12,13 @@ ChatHistoryClass::ChatHistoryClass(unsigned int capacity)
 	Entries = new Unknown67D430EntryStruct[capacity];
 }
 
-ChatHistoryClass::~ChatHistoryClass()
+ChatHistoryManager::~ChatHistoryManager()
 {
 	delete [] Entries;
 	Entries = NULL;
 }
 
-void ChatHistoryClass::Set_Level(int level)
+void ChatHistoryManager::Set_Level(int level)
 {
 	Level = level;
 	int max = level - 1;
@@ -48,7 +48,7 @@ void ChatHistoryClass::Set_Level(int level)
 	Colors[23] = max > 3 ? 3 : max;
 }
 
-Unknown67D430EntryStruct &ChatHistoryClass::Unknown_67D780(int type, const std::string &text)
+Unknown67D430EntryStruct &ChatHistoryManager::Unknown_67D780(int type, const std::string &text)
 {
 	unsigned int index = Count++ % Capacity;
 	Unknown67D430EntryStruct &entry = Entries[index];
@@ -57,7 +57,7 @@ Unknown67D430EntryStruct &ChatHistoryClass::Unknown_67D780(int type, const std::
 	return Entries[index];
 }
 
-const Unknown67D430EntryStruct &ChatHistoryClass::Unknown_67D980(unsigned int index, int *color)
+const Unknown67D430EntryStruct &ChatHistoryManager::Unknown_67D980(unsigned int index, int *color)
 {
 	static Unknown67D430EntryStruct null_entry;
 	int &out = color ? *color : *(int *)&color;
@@ -74,7 +74,7 @@ const Unknown67D430EntryStruct &ChatHistoryClass::Unknown_67D980(unsigned int in
 	return *entry;
 }
 
-const Unknown67D430EntryStruct &ChatHistoryClass::Unknown_67DA60(unsigned int index, int *color)
+const Unknown67D430EntryStruct &ChatHistoryManager::Unknown_67DA60(unsigned int index, int *color)
 {
 	static Unknown67D430EntryStruct null_entry;
 	int &out = color ? *color : *(int *)&color;
@@ -88,7 +88,7 @@ const Unknown67D430EntryStruct &ChatHistoryClass::Unknown_67DA60(unsigned int in
 	return *entry;
 }
 
-int ChatHistoryClass::Unknown_67DB40(int type)
+int ChatHistoryManager::Unknown_67DB40(int type)
 {
 	switch (type) {
 		case 2:		if (!OptionManagerClass::Instance->Get_Bool("Channel_Broadcast")) return -1;	break;

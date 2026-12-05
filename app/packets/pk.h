@@ -41,9 +41,9 @@ struct PacketHeaderClass	// NAME 1: describes what it is
 	short Opcode;			// NAME 2 net7: Net-7's (the Net-7 opcode table)
 };
 
-// A message built from a packet (UnknownPacketBaseClass::Encode) or handed to the factory: 0x22C bytes (the
+// A message built from a packet (VirtualPacketClass::Encode) or handed to the factory: 0x22C bytes (the
 // factory 0x8696C0 makes one on its stack). The payload is a LinearBuffer over the bytes after
-// the header; +0x20..+0x29 are the UDP connection's send parameters (Send_Message 0x82D980).
+// the header; +0x20..+0x29 are the UDP connection's send parameters (Send_Packet 0x82D980).
 class PacketClass  // NAME 5: thunk order A, binary.md 5.11
 {
 public:
@@ -70,52 +70,52 @@ public:
 	char Unknown2A[0x22C - 0x2A];	// +0x2A
 
 	// pk.cpp 0x86E870-0x86EFE0: the payload's fields, numbers in network byte order.
-	int Add(const void *data, int len);			// 0x86E870  // NAME 2: what it does (and the overloads below)
-	void Add(Unknown_PacketDataClass &object);	// 0x86E8A0
-	void Add(const __int64 &value);				// 0x86E8D0
-	void Add(const int &value);					// 0x86E920
-	void Add(const short &value);				// 0x86E960
-	void Add(const bool &value);				// 0x86E9A0
-	void Add(const float &value);				// 0x86E9E0 (its bits, as a long)
+	void Add_Data(const void *data, int len);	// 0x86E870  // NAME 5 thunk confirmed [data 2, len 2]; was Add: seven of the eight testable overload slots land, three with independent tails (1.2e7 names x forms tried, 3e-4 expected); returns void in the client's name
+	void Add_Data(Unknown_PacketDataClass &object);	// 0x86E8A0  // NAME 5 thunk confirmed [object 2]; was Add: the overload group's name (this slot waits for the data class's name)
+	void Add_Data(const __int64 &value);			// 0x86E8D0  // NAME 5 thunk confirmed [value 2]; was Add
+	void Add_Data(const int &value);				// 0x86E920  // NAME 5 thunk confirmed [value 2]; was Add
+	void Add_Data(const short &value);			// 0x86E960  // NAME 5 thunk confirmed [value 2]; was Add
+	void Add_Data(const bool &value);				// 0x86E9A0  // NAME 5 thunk confirmed [value 2]; was Add: in the window, one bucket off the near part
+	void Add_Data(const float &value);			// 0x86E9E0 (its bits, as a long)  // NAME 5 thunk confirmed [value 2]; was Add
 	void Add_String(const char *string);		// 0x86EA20 (LinearBuffer::Write_String)  // NAME 2: what it does
-	void Add(const char *str);					// 0x86EA40: a 4-byte length (with the 0), then the bytes
-	void Add(const std::string &s);				// 0x86EAC0: a 2-byte length, then the bytes
-	void Get(std::string *s);					// 0x86EB50  // NAME 2: what it does (and the overloads below)
-	static int Get_Size(const std::string &s);	// 0x86ECE0: what Add(s) writes  // NAME 2: what it returns
-	int Get(void *buffer, int len);				// 0x86ED20
-	void Get(Unknown_PacketDataClass *object);	// 0x86ED50
-	void Get(Unknown_PacketDataClass &object);	// 0x86ED80
-	void Get(__int64 &value);					// 0x86EDB0
-	void Get(int &value);						// 0x86EDF0
-	void Get(short &value);						// 0x86EE20
-	void Get(bool &value);						// 0x86EE50
-	void Get(float &value);						// 0x86EE90
+	void Add_Data(const char *str);				// 0x86EA40: a 4-byte length (with the 0), then the bytes  // NAME 5 thunk confirmed [str 2]; was Add
+	void Add_Data(const std::string &s);			// 0x86EAC0: a 2-byte length, then the bytes  // NAME 5 thunk confirmed [s 2]; was Add
+	void Get_Data(std::string *s);				// 0x86EB50  // NAME 5 thunk confirmed [s 2]; was Get: all eight testable overload slots land (std::string *, char ** and the raw one independent of the scalars' tails: 1e-6 expected over the names tried)
+	static int Get_Size(const std::string &s);	// 0x86ECE0: what Add_Data(s) writes  // NAME 2 builder [s 2]: what it returns
+	void Get_Data(void *buffer, int len);		// 0x86ED20  // NAME 5 thunk confirmed [buffer 2, len 2]; was Get: returns void in the client's name
+	void Get_Data(Unknown_PacketDataClass *object);	// 0x86ED50  // NAME 5 thunk confirmed [object 2]; was Get: the overload group's name (this slot waits for the data class's name)
+	void Get_Data(Unknown_PacketDataClass &object);	// 0x86ED80  // NAME 5 thunk confirmed [object 2]; was Get: the overload group's name (this slot waits for the data class's name)
+	void Get_Data(__int64 *value);				// 0x86EDB0  // NAME 5 thunk confirmed [value 2]; was Get(__int64 &): by pointer in the client's name
+	void Get_Data(int *value);					// 0x86EDF0  // NAME 5 thunk confirmed [value 2]; was Get(int &)
+	void Get_Data(short *value);					// 0x86EE20  // NAME 5 thunk confirmed [value 2]; was Get(short &)
+	void Get_Data(bool *value);					// 0x86EE50  // NAME 5 thunk confirmed [value 2]; was Get(bool &): BB2's single-slot Get_Gadget const was a chance hit
+	void Get_Data(float *value);				// 0x86EE90  // NAME 5 thunk confirmed [value 2]; was Get(float &)
 	char *Get_String();							// 0x86EED0 (LinearBuffer::Read_String)  // NAME 2: what it does
-	void Get(char **str);						// 0x86EEF0: new[]'d
-	static int Get_Size(const char *str);		// 0x86EFE0: what Add(str) writes after the length
+	void Get_Data(char **str);					// 0x86EEF0: new[]'d  // NAME 5 thunk confirmed [str 2]; was Get
+	static int Get_Size(const char *str);		// 0x86EFE0: what Add_Data(str) writes after the length  // NAME 2 builder [str 2]
 };
 
 // The packet base class (vtable 0xAEDE88, 10 slots; constructor 0x52B1F0, inline). Its defaults
 // are inline here, emitted where a packet class is built (the client's copies 0x52B210-0x52B350
 // in an object of app\client\item, `..\..\packets/pk.h`), asserting on lines 483-502.
-class UnknownPacketBaseClass		// NAME 1: neutral (D10): retail's PacketClass is the buffer class above (thunk order, 4 slots and 255 constructors' parameter); this base's retail name is not known (its slots are off the order)
+class VirtualPacketClass		// NAME 5 thunk confirmed; was UnknownPacketBaseClass: 16 of the 41 slots that spell it land (0.013 expected by chance), its own five virtuals 5 of 5 alone among 1.88M dictionary names (run 2026-12-04 TA)
 {
 public:
-	UnknownPacketBaseClass() : Connection(0), Serial(Next_Serial++)	// inline in every packet constructor
+	VirtualPacketClass() : Connection(0), Serial(Next_Serial++)	// inline in every packet constructor  // NAME 5 thunk confirmed
 	{
 
 
 	}
-	virtual ~UnknownPacketBaseClass() {}							// +0x00 0x52B350
+	virtual ~VirtualPacketClass() {}							// +0x00 0x52B350  // NAME 5 thunk confirmed
 	virtual PacketClass *Encode();					// +0x04 0x52B210: the message to send  // NAME 5: thunk order confirmed, binary.md 5.11
 	virtual bool Process_Packet(void *client);			// +0x08 0x52B240 (SpaceClientClass *)
 	virtual int Get_Data_Size();						// +0x0C 0x52B270  // NAME 2: what it returns
-	virtual int Print(char *buffer, int len);			// +0x10 0x52B2A0: the packet as text (snprintf)  // NAME 2: what it does
-	virtual int Unknown_14(int a, int b);				// +0x14 0x86F010 (pk.cpp l.1344)
-	virtual int Get_Channel() { return(-1); }			// +0x18 0x52B2D0  // NAME 2: Send_Packet's use (udpconn.cpp)
-	virtual int Get_Priority() { return(0); }			// +0x1C 0x52B2F0  // NAME 2: Send_Packet's use
-	virtual bool Is_Reliable() { return(true); }		// +0x20 0x52B310  // NAME 2: Send_Packet's use
-	virtual bool Close_Channel() { return(false); }		// +0x24 0x52B330  // NAME 2: Send_Packet's use
+	virtual int Get_Debug_String(char *buffer, int len);			// +0x10 0x52B2A0: the packet as text (snprintf)  // NAME 5 thunk confirmed [buffer 2, len 2]; was Print: 248 of the 271 slots (the 270 overrides and the base) land as Get_Debug_String(char *, int), one name among 3.6M x 8 signatures; Print with any of 2.2M two-argument signatures: 0 (run 2026-12-04 PK)
+	virtual int Unknown_14(int a, int b);				// +0x14 0x86F010 (pk.cpp l.1344)  // NAME 1 neutral [a 1, b 1]: use not shown
+	virtual int Get_Channel() { return(-1); }			// +0x18 0x52B2D0  // NAME 5 thunk confirmed: the base's slot (1 candidate, 2.4e-4 expected by chance) and 49 overrides on order
+	virtual int Get_Priority() { return(0); }			// +0x1C 0x52B2F0  // NAME 5 thunk confirmed: the base's slot (2 candidates, 4.9e-4 expected by chance) and 37 overrides on order
+	virtual bool Is_Reliable() { return(true); }		// +0x20 0x52B310  // NAME 5 thunk confirmed: the base's slot (1 candidate, 2.4e-4 expected by chance)
+	virtual bool Is_Final() { return(false); }			// +0x24 0x52B330  // NAME 5 thunk confirmed; was Close_Channel: the base's and LogoffPacketClass's slots (52 candidates, 7e-6 expected by chance); the hashed channel is closed after the send
 
 	ConnectionClass *Connection;	// +0x04 the connection it came from (Receive sets it)  // NAME 2: what it holds
 	int Serial;						// +0x08 (the global 0xBF4128)  // NAME 2: what it holds
@@ -124,10 +124,10 @@ public:
 
 // The factory (pk.cpp 0x8696C0): a message (header and payload, contiguous) to a new packet object,
 // or NULL for an unknown opcode; it wraps the bytes in a PacketClass and calls the switch.
-UnknownPacketBaseClass *Unknown_Create_Packet(void *buffer);	// NAME 1: what it does
+VirtualPacketClass *Unknown_Create_Packet(void *buffer);  // NAME 1 neutral [buffer 2]: what it does
 // The switch (pk.cpp 0x869790, 16 KB, generated by tools/re/pkclasses.py): `new XxxPacketClass(raw)`
 // per opcode (docs/data/packet-factory.txt, pk_classes.h), assert line 1078 for an unknown one.
-UnknownPacketBaseClass *Unknown_869790(PacketClass *raw);	// NAME 1 [Unknown_869790]: neutral (D10)
+VirtualPacketClass *Unknown_869790(PacketClass *raw);  // NAME 1 neutral [Unknown_869790, raw 2]: neutral (D10)
 
 // (spacing kept: the defaults assert on the client's pk.h lines 483, 490, 496 and 502)
 
@@ -478,26 +478,26 @@ UnknownPacketBaseClass *Unknown_869790(PacketClass *raw);	// NAME 1 [Unknown_869
 
 
 
-inline PacketClass *UnknownPacketBaseClass::Encode()
+inline PacketClass *VirtualPacketClass::Encode()
 {
 	G_ASSERT(0);
 	return(0);
 }
 
 
-inline bool UnknownPacketBaseClass::Process_Packet(void *)
+inline bool VirtualPacketClass::Process_Packet(void *)  // NAME 5 thunk confirmed
 {
 	G_ASSERT(0);
 	return(false);
 }
 
-inline int UnknownPacketBaseClass::Get_Data_Size()
+inline int VirtualPacketClass::Get_Data_Size()
 {
 	G_ASSERT(0);
 	return(0);
 }
 
-inline int UnknownPacketBaseClass::Print(char *, int)
+inline int VirtualPacketClass::Get_Debug_String(char *, int)  // NAME 5 thunk confirmed; was Print
 {
 	G_ASSERT(0);
 	return(0);

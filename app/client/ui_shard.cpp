@@ -29,8 +29,8 @@
 #include "..\shared\ro_funcs.h"
 
 #include "..\shared\auth_product.h"
-// The control keys event the constructor registers (0x10 bytes) and what InterfaceClass +0x4C is (as ui_class.cpp's)
-#include "control_key_list.h"	// ControlKeyListClass: InterfaceClass +0x4C (Add 0x721E60, Remove 0x721EF0), keyed by kernel.h's KernelEventClass
+// The control keys event the constructor registers (0x10 bytes) and what InterfaceMemberClass +0x4C is (as ui_class.cpp's)
+#include "control_key_list.h"	// ControlKeyListClass: InterfaceMemberClass +0x4C (Add 0x721E60, Remove 0x721EF0), keyed by kernel.h's KernelEventClass
 
 
 
@@ -58,8 +58,8 @@ static char Unknown_BDA908[1];						// 0xBDA908 (.bss: an empty row's text)  // 
 
 
 // @0x615A50
-ShardInterface::ShardInterface(UIViewClass *view, LayerClass *layer) :
-	InterfaceClass(view, layer->Peek_Scene()),
+ShardInterface::ShardInterface(UIViewClass *view, LayerClass &layer) :	// NAME 5 thunk confirmed [view 2 builder, layer 2 builder]: ctor takes (UIViewClass *, LayerClass &), 3 of 12 slots, chance 3.1e-8
+	InterfaceMemberClass(view, layer.Peek_Scene()),
 	CharacterView(NULL),
 	LoginTask(NULL),
 	FirstRow(0),
@@ -84,7 +84,7 @@ ShardInterface::ShardInterface(UIViewClass *view, LayerClass *layer) :
 	Arrows[0] = NULL;
 	Arrows[1] = NULL;
 	CharacterView = View->Unknown_28();
-	LoginTask = CharacterView->Unknown14->Unknown_08();
+	LoginTask = CharacterView->Unknown14->As_Login_Task();
 	InterfaceSortScopeClass sort(this);
 	CharacterView->Unknown_67A250();
 	CharacterView->Unknown_67AB20(0, "FE02A");
@@ -106,20 +106,20 @@ ShardInterface::ShardInterface(UIViewClass *view, LayerClass *layer) :
 	for (i = 0; i < 10; i++) {
 		RenderObjClass *sub = model->Get_Sub_Object_By_Name(Unknown_B8901C[i]);
 		Unknown_496AE0(sub, 0);
-		Buttons[i] = new ButtonGadgetClass(sub, *layer, 0x55, 3);
+		Buttons[i] = new ButtonGadgetClass(sub, layer, 0x55, 3);
 		Unknown64.Unknown_6870E0(Buttons[i], i + 1, View, 1, 1);
 		sub->Release_Ref();
 	}
 	for (i = 0; i < 2; i++) {
 		RenderObjClass *sub = model->Get_Sub_Object_By_Name(Arrow_Names[i]);
 		Unknown_496AE0(sub, 0);
-		Arrows[i] = new ButtonGadgetClass(sub, *layer, 0x55, 3);
+		Arrows[i] = new ButtonGadgetClass(sub, layer, 0x55, 3);
 		Unknown64.Unknown_6870E0(Arrows[i], i + 13, View, 1, 1);
 		sub->Release_Ref();
 	}
-	NameGadget = new UnknownTextGadgetClass(this, 0x14, "Name_fe02a", model, TextGadgetFlags | Unknown_B08CAC, 0);
+	NameGadget = new FontSysEditGadget(this, 0x14, "Name_fe02a", model, TextGadgetFlags | Unknown_B08CAC, 0);
 	NameGadget->Set_Text(Default_Name_Text, 0);
-	NameGadget->Unknown_28(layer);
+	NameGadget->Unknown_28(&layer);
 	Unknown64.Unknown_6870E0(NameGadget, 15, View, 1, 1);
 	KeyList.Add(KernelEventClass(0x1B), (void *)12);
 	KeyList.Add(KernelEventClass(0x0D), (void *)9);
@@ -166,7 +166,7 @@ ShardInterface::~ShardInterface()
 
 // (0x616220: exact once 0x617660 names its robj local, 2026-11-28)
 // @0x616220
-void ShardInterface::Unknown_60()
+void ShardInterface::Update_Render()
 {
 	if (!UnknownD0 && !QuitBoxUp && !NarratorIntroRunning && !NarratorOutroRunning && !UnknownD4 && !UnknownD5 && !UnknownE8) {
 		if (Buttons[8]->Is_Enabled()) {
@@ -203,7 +203,7 @@ bool ShardInterface::Process_Input(int key)
 	SoundLibrary::Play_2D_Sound("ButtonClick02.wav", 2);
 	switch (key) {
 		case 8:
-			NameGadget->Unknown_74(true);
+			NameGadget->Activate(true);
 			NameGadget->Set_Text(NULL, 0);
 			NameSet = false;
 			Unknown_617660(false);
@@ -230,7 +230,7 @@ bool ShardInterface::Process_Input(int key)
 		case 9:
 			if (NameSet && ShardSelection >= 0 && ShardSelection < (int)SortedGalaxies.size() && !UnknownE8) {
 				ExitMode = 9;
-				NameGadget->Unknown_74(false);
+				NameGadget->Activate(false);
 				Disable_Buttons();
 				char name[0x14];
 				NameGadget->Unknown_6AA340(name, sizeof(name), NULL, NULL, NULL, false);
@@ -245,7 +245,7 @@ bool ShardInterface::Process_Input(int key)
 			if (CharacterView->Unknown_67AD30(0, "FE02A.FE02A-1")) {
 				CharacterView->Unknown_67AE60(0);
 			}
-			NameGadget->Unknown_74(false);
+			NameGadget->Activate(false);
 			NarratorOutroRunning = true;
 			CharacterView->NarratorRObj->Unknown_784E00();
 			CharacterView->Unknown_67A8D0(1);
@@ -503,16 +503,16 @@ void ShardInterface::Unknown_617660(bool named)
 }
 
 
-// The four dead size() reads spend VC6's inline budget so that clear()'s erase and insert(at, 1, x) stay out of
-// line (0x617F70, 0x617B70) as in the client (workflow.md 3.1: 4 or 5 reads match, 2-3 or 6 do not).
+// The one-element insert(at, x) spends two units of VC6's inline budget, two dead size() reads the other two (the final
+// ~list's it++ and erase(it) out of line as the client; 0 or 1 read: 17; any place in the function, NI 2026-12-04).
 // @0x6176F0
 void ShardInterface::Unknown_6176F0()
 {
 	SortedGalaxies.clear();
-	SortedGalaxies.size();
-	SortedGalaxies.size();
-	SortedGalaxies.size();
-	SortedGalaxies.size();
+	SortedGalaxies.size(); SortedGalaxies.size();	// device (D302): dead-read x2, holds 0x6176F0
+
+
+
 	std::list<LoginGalaxyClass> galaxies(LoginTask->Galaxies);
 	for (std::list<LoginGalaxyClass>::iterator it = galaxies.begin(); it != galaxies.end(); it++) {
 		LoginGalaxyClass galaxy = *it;
@@ -522,7 +522,7 @@ void ShardInterface::Unknown_6176F0()
 		}
 		LoginGalaxyClass entry(galaxy);
 		if (entry.Unknown5C != 0) {
-			SortedGalaxies.insert(at, 1, entry);
+			SortedGalaxies.insert(at, entry);
 		}
 	}
 	Unknown_616DA0();

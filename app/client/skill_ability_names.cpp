@@ -246,7 +246,7 @@ void SkillAbilityNamesDatabase::Unknown_815720(std::string *string, int ability_
 		*string += split.Get(i);
 		*string += "\n";
 	}
-	string->size();	// no code: spends the inline budget the client spends here (its _Eos, _Tidy out of line, the last append's _Grow inline)
+	string->size();	// device (D302): dead-read, holds 0x815720; no code: spends the inline budget the client spends here (its _Eos, _Tidy out of line, the last append's _Grow inline)
 	if (below) {
 		_snprintf(buffer, sizeof(buffer), "\nRequires Level %d Skill Upgrade", ability->Unknown18);
 		string->append(buffer);

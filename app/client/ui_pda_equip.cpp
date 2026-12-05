@@ -39,8 +39,8 @@ static Vector2i Unknown_BE5D28(0x100, 0x100);	// 0xBE5D28 (0x5D10A0), as starmap
 // (the set-field find by an AuxDataName: auxdata.h's Find_Valid; BD3, was this file's copy Unknown_Find_Valid)
 #include "..\shared\auxdata\delta_numbering.h"	// 0x5D32D0 numbers the int field's and the slot array's globals
 // @0x5D10C0
-UIPdaEquipClass::UIPdaEquipClass(SpaceClientClass *client) :
-	UIInvClass(client, 11),
+PDAEquipInterface::PDAEquipInterface(SpaceClientClass *client) :
+	InventoryInterface(client, 11),
 	ShipPip(NULL),
 	Unknown124(0), Unknown128(0), Unknown12C(0), Unknown130(0), Unknown134(0), Unknown138(0), Unknown13C(0), Unknown140(0), Unknown144(0),
 	StatsDisplay(NULL),
@@ -102,10 +102,10 @@ UIPdaEquipClass::UIPdaEquipClass(SpaceClientClass *client) :
 
 
 // @0x5D1250
-void UIPdaEquipClass::Unknown_54()
+void PDAEquipInterface::One_Time()
 {
 	InterfaceSortScopeClass scope(this);
-	UIInvClass::Unknown_54();
+	InventoryInterface::One_Time();
 	InterfaceMesh = Create_Get(WW3DAssetManager::Get_Instance()->Create_Render_Obj("tsi07a"));
 	FAIL_IF(!InterfaceMesh) return;
 	bool failed = false;
@@ -158,7 +158,7 @@ void UIPdaEquipClass::Unknown_54()
 
 // functional from the pseudocode (D64); 0x5D2EB0 inlined
 // @0x5D1A00
-UIPdaEquipClass::~UIPdaEquipClass()
+PDAEquipInterface::~PDAEquipInterface()  // NAME 5 thunk confirmed
 {
 	if (StatsDisplay) {
 		delete StatsDisplay;
@@ -185,9 +185,9 @@ UIPdaEquipClass::~UIPdaEquipClass()
 
 
 // @0x5D1C60
-void UIPdaEquipClass::Unknown_7C(UIViewClass *view, bool arg)
+void PDAEquipInterface::Change_View(UIViewClass *view, bool arg)
 {
-	UIInvClass::Unknown_7C(view, arg);
+	InventoryInterface::Change_View(view, arg);
 	InterfaceMesh->Get_Sub_Object_By_Name("ship");
 }
 
@@ -216,7 +216,7 @@ void UIPdaEquipClass::Unknown_7C(UIViewClass *view, bool arg)
 
 
 // @0x5D1CA0
-void UIPdaEquipClass::Activate()
+void PDAEquipInterface::Activate()
 {
 	FAIL_IF(!InterfaceMesh) return;
 	if (Active) return;
@@ -255,24 +255,24 @@ void UIPdaEquipClass::Activate()
 
 
 // @0x5D20E0
-void UIPdaEquipClass::Deactivate()
+void PDAEquipInterface::Deactivate()
 {
 	FAIL_IF(!InterfaceMesh) return;
-	if (Active) { ShipPip->Hide(); UIInvClass::Deactivate(); }
+	if (Active) { ShipPip->Hide(); InventoryInterface::Deactivate(); }
 }
 
 
 // @0x5D2150
-void UIPdaEquipClass::Unknown_60()
+void PDAEquipInterface::Update_Render()
 {
-	UIInvClass::Unknown_60();
+	InventoryInterface::Update_Render();
 	StatsDisplay->Unknown_6A34E0(false);
 	Unknown_5D2B90();
 }
 
 
 // @0x5D2180
-template <class T> static inline void Close_PDA_Of(T *space) { space->PDAWindow->Unknown_695A00(1, true); } bool UIPdaEquipClass::Process_Input(int key)
+template <class T> static inline void Close_PDA_Of(T *space) { space->PDAWindow->Unknown_695A00(1, true); } bool PDAEquipInterface::Process_Input(int key)  // NAME 2 builder [space 2]
 {
 	FAIL_IF(!InterfaceMesh) return(false);
 	switch (key) {
@@ -281,7 +281,7 @@ template <class T> static inline void Close_PDA_Of(T *space) { space->PDAWindow-
 			Close_PDA_Of(Get_Client()->As_Space_Client());
 			return(true);
 		case 0xFFF: break;
-		default: return(UIInvClass::Process_Input(key));
+		default: return(InventoryInterface::Process_Input(key));
 	}
 	return(true);
 }
@@ -293,7 +293,7 @@ template <class T> static inline void Close_PDA_Of(T *space) { space->PDAWindow-
 
 
 // @0x5D2210
-void UIPdaEquipClass::Unknown_B0()
+void PDAEquipInterface::Unknown_B0()  // NAME 1 neutral
 {
 	FAIL_IF(!InterfaceMesh) return;
 	Load_Mounts();
@@ -397,7 +397,7 @@ void UIPdaEquipClass::Unknown_B0()
 
 
 // @0x5D2850
-void UIPdaEquipClass::Unknown_A4(std::string &name, int index, int bttn_idx)
+void PDAEquipInterface::Unknown_A4(std::string &name, int index, int bttn_idx)  // NAME 1 neutral
 {
 	switch (bttn_idx) {
 		case SHIELD_SLOT:
@@ -426,7 +426,7 @@ void UIPdaEquipClass::Unknown_A4(std::string &name, int index, int bttn_idx)
 
 
 // @0x5D2B90
-void UIPdaEquipClass::Unknown_5D2B90()
+void PDAEquipInterface::Unknown_5D2B90()  // NAME 1 neutral
 {
 	ClientObjectClass *ship = Client->Get_Ship();	// NAME 2 builder
 	ShipPip->Unknown_542250(Unknown_497300(ship ? ship->RenderObject : NULL));
@@ -440,10 +440,10 @@ void UIPdaEquipClass::Unknown_5D2B90()
 
 // functional from the pseudocode (D64); 0x5D2EB0 inlined
 // @0x5D2C50
-void UIPdaEquipClass::Load_Mounts()
+void PDAEquipInterface::Load_Mounts()
 {
 	if (Mounts.size()) {
-		Clear_Mounts(); Mounts.size();	// (the size() read dead, D272: it spends 0x5D2C50's nested budget, so erase 0x5D2F90 is called out of line under the inlined clear)
+		Clear_Mounts(); Mounts.size();	// (the size() read dead, D272: it spends 0x5D2C50's nested budget; measured site (AR): only after the loop's push_back, so erase 0x5D2F90 is called out of line under the inlined clear)
 	}
 
 
@@ -469,7 +469,7 @@ void UIPdaEquipClass::Load_Mounts()
 
 
 // @0x5D2EB0
-void UIPdaEquipClass::Clear_Mounts()
+void PDAEquipInterface::Clear_Mounts()
 {
 	for (std::vector<UnknownMountSlotStruct *>::iterator it = Mounts.begin(); it != Mounts.end(); it++) {
 		delete *it;

@@ -174,10 +174,10 @@ void DeltaInterpolator::On_Read(DeltaItem *delta)  // NAME 2 builder [delta 2]; 
 #include "auxdata.h"
 
 // The interpolator's value for the encoder (vtable 0xAEAF08): read-only
-class CurrentValueAccessorClass : public KVAccessorClass<float>  // NAME 3 agree qwen+sonnet; was DeltaInterpolatorValueClass: describes what it does
+class ValueAccessor : public KVAccessorClass<float>  // NAME 5 thunk probable; was CurrentValueAccessorClass: 4 of 5 slots land, chance 7.8e-6 (FS 2026-12-04)
 {
 public:
-	CurrentValueAccessorClass(DeltaInterpolator *owner) : Owner(owner) {}
+	ValueAccessor(DeltaInterpolator *owner) : Owner(owner) {}  // NAME 5 thunk probable [owner 2]
 	virtual const float &Get();
 	virtual void Set(const float &) {}
 	virtual KVAccessorClass<float> *Clone() const;
@@ -186,24 +186,24 @@ public:
 	float Value;								// +0x08 the value Get read last  // NAME 3 agree qwen+sonnet: describes what it does
 };
 
-void DeltaInterpolator::Unknown_00(KVEncoderClass *visitor)
+void DeltaInterpolator::Add_Pairs(KVEncoderClass *visitor)  // NAME 5 thunk probable [visitor 2]; was Unknown_00: FS 2026-12-04, slot +0x00 of the DeltaItem hierarchy, 4 of 6 classes land, chance 6.9e-4
 {
 	visitor->Push_Prefix(Name.Get_String());
 	visitor->Push_Flags();
 	visitor->Set_Flags(visitor->Get_Flags() & EncoderMask);
-	((DeltaItem &)EndTime).Unknown_00(visitor);
-	((DeltaItem &)ChangePerTick).Unknown_00(visitor);
-	visitor->Add_Accessor(4, "CurrentValue", new CurrentValueAccessorClass(this));
+	((DeltaItem &)EndTime).Add_Pairs(visitor);
+	((DeltaItem &)ChangePerTick).Add_Pairs(visitor);
+	visitor->Add_Accessor(4, "CurrentValue", new ValueAccessor(this));
 	visitor->Pop_Flags();
 	visitor->Pop_Prefix();
 }
 
-KVAccessorClass<float> *CurrentValueAccessorClass::Clone() const
+KVAccessorClass<float> *ValueAccessor::Clone() const  // NAME 2 builder
 {
-	return new CurrentValueAccessorClass(Owner);
+	return new ValueAccessor(Owner);
 }
 
-const float &CurrentValueAccessorClass::Get()
+const float &ValueAccessor::Get()  // NAME 2 builder
 {
 	Value = Owner->Get_Value(DurationClass(Get_Milliseconds()));
 	return Value;
@@ -222,7 +222,7 @@ const float &CurrentValueAccessorClass::Get()
 **	the change), `change >= 0.0f` tested first in Update.
 **	Unknown_00 0x4A6930: the encoder's prefix and flags pushed, EndTime and ChangePerTick through
 **	their vtables (the casts give the virtual calls; StartValue isn't encoded), then "CurrentValue"
-**	as a CurrentValueAccessorClass (vtable 0xAEAF08; KVEncoderBaseClass::Add_Accessor inlined):
+**	as a ValueAccessor (vtable 0xAEAF08; KVEncoderBaseClass::Add_Accessor inlined):
 **	Clone 0x4A6AF0, Get 0x4A6B30 (Get_Value inlined, at the time 0x4A3B40 gives), Set 0x4A6BF0
 **	empty; its destructors 0x4A6C10/0x4A6C40 are the compiler's. Not rebuilt yet: this object's
 **	initialisers 0x4A6070 (a guarded static, atexit 0x42B320), 0x4A60A0 (a permstr.cpp object at

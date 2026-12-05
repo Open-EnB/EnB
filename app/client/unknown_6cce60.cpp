@@ -166,7 +166,7 @@ bool FontSys::Unknown_6CD6F0()
 		Unknown274[10] = 0;
 		Unknown274[1] = 0;
 		RevealedCount = 0;
-		IsComplete = false;
+		Set_Complete(false);
 		for (int i = 0; i < 0xFF; i++) {
 			LetterRevealed[i] = 0;
 		}
@@ -212,7 +212,7 @@ void FontSys::Trigger_Effect(int index, float time)
 			Unknown270 = 0;
 			Unknown274[0] = 0;
 			RevealedCount = 0;
-			IsComplete = false;
+			Set_Complete(false);
 			for (slot = 0; slot < 0xFF; slot++) {
 				LetterRevealed[slot] = 0;
 			}
@@ -253,20 +253,20 @@ void FontSys::Unknown_6CDAB0(EffectInfoStruct *effect)
 	}
 }
 
-// Font32Bit::XSpacing (+0xD28) back to MinXSpacing (+0xD2C): the client stores it directly
-static inline void Reset_XSpacing(Font32Bit *font)
-{
-	font->XSpacing = font->MinXSpacing;
-}
+// (Font32Bit::XSpacing (+0xD28) back to MinXSpacing (+0xD2C) is written out at its sites: the file-local Reset_XSpacing layer held nothing, FX)
 
-// The text printed into +0x2D0's texture again: the layer of Change_Text's effects site (the client reads Font through
-// &Font there: lea eax, [ebp+0x24C] / mov ecx, [eax]; the two unknown == 0 sites are written out, no layer)
-static inline void Print_Text(FontSys *f)	// NAME 3 agree qwen+sonnet: what it does
-{
-	Reset_XSpacing(f->Font.Peek());
-	f->Unknown4C4 = f->TextTexture.Unknown_6D8DC0(&f->Font, f->SavedText, 0);
-	f->Unknown4C5 = false;
-}
+
+
+
+
+// (Change_Text's effects site prints the text written out, its buffer through SavedText.Peek_Buffer(): the inline
+// accessor in the argument position is the unit the file-local Print_Text layer stood for, FX)
+
+
+
+
+
+
 
 struct UnknownFontSys254Struct { int Unknown00[6]; int Unknown18; int Unknown1C; int Unknown20[16]; void Reset() { Unknown18 = 0; Unknown1C = 0; Unknown20[0] = 0; Unknown20[1] = 0; Unknown20[2] = 0; Unknown20[3] = 0; Unknown20[4] = 0; Unknown20[5] = 0; Unknown20[6] = 0; Unknown20[7] = 0; Unknown20[8] = 0; Unknown20[9] = 0; Unknown20[10] = 0; Unknown20[11] = 0; for (int k = 0; k < 4; k++) Unknown20[12 + k] = 0; Unknown00[0] = 0; Unknown00[1] = 0; Unknown00[2] = 0; Unknown00[3] = 0; Unknown00[4] = 0; Unknown00[5] = 0; } };	// NAME 1 [UnknownFontSys254Struct, Reset]: neutral (D10): FontSys +0x254..+0x2B0 as the sub-object the client resets through its own pointer (the stores 0x6D5170 repeats in this order; as this-> members VC6 keeps Change_Text's seven loads / stores below the earlier member stores); provisional view until fontsys.h holds it
 static inline void Set_Opaque_Color(FontStyleColorStruct *c, float r, float g, float b) { c->Color.Set(r, g, b); c->Unknown0C = 1.0f; }	// NAME 3 agree qwen+sonnet: what it does; the colour and its alpha through one pointer (the client schedules the alpha store above the three fstp: one base, no alias)
@@ -300,7 +300,7 @@ void FontSys::Change_Text(const char *text, int unknown)
 		ScrollDistance = 0;
 	} else {
 		Invalidate_Cached_Bounding_Volumes();
-		IsComplete = false;
+		Set_Complete(false);
 		if (text == NULL) {
 			SavedText = " ";
 		} else {
@@ -330,7 +330,7 @@ void FontSys::Change_Text(const char *text, int unknown)
 			Unknown440 = 0;
 			if (Info.Text != (const char *)SavedText) {
 				Info.Text = SavedText;
-				Print_Text(this);
+				{ Font32Bit *font = Font.Peek(); font->XSpacing = font->MinXSpacing; Unknown4C4 = TextTexture.Unknown_6D8DC0(&Font, SavedText.Peek_Buffer(), 0); Unknown4C5 = false; }	// NAME 2 builder [font 2]: the font it prints with
 			}
 			TextRect[1] = TextWidth = Font->String_Pixel_Width(SavedText);
 			TextRect[3] = TextHeight = Font->Get_Height();
@@ -421,7 +421,7 @@ void FontSys::Unknown_6CE4E0(int font_index)
 	char *buffer = text.Get_Buffer(SavedText.Get_Length());
 	FontStruct *font = fontDatabase->Find_Font(Info.FontType[FontIndex], Scale);
 	Font = font->font32Ptr;
-	Reset_XSpacing(Font.Peek());
+	Font->XSpacing = Font->MinXSpacing;
 	Unknown4C4 = TextTexture.Unknown_6D8DC0(&Font, buffer, 0);
 	TextRect[1] = TextWidth = Font->String_Pixel_Width(buffer);
 	TextRect[3] = TextHeight = Font->Get_Height();
@@ -454,9 +454,9 @@ void FontSys::Unknown_6CE7D0(int unknown)
 	TextRect[1] = TextWidth;
 	TextRect[2] = 0;
 	TextRect[3] = TextHeight;
-	IsComplete = false;
-	RevealedCount = 0;
-	for (i = 0; i < 0xFF; i++) LetterRevealed[i] = 0;
+	Set_Complete(false);
+	Clear_Revealed_Letters();
+
 	Unknown254[0] = 0;
 	Unknown254[1] = 0;
 	Unknown254[2] = 0;
@@ -488,6 +488,12 @@ void FontSys::Set_Has_Focus(bool on)
 **	mouse-over frames, +0x294 = Unknown274[8] the click time left).
 **	Forms: +0x303 is cleared by a byte loop everywhere (VC6 turns it into the rep stosd / stosw / stosb with the
 **	lea edi first, as the client has it; memset puts the lea after the count): 0x6CD6F0 and 0x6CDAB0 exact.
+**	FX (run 2026-12-04): the +0x404 stores through FontSys::Set_Complete; 0x6CE7D0 clears the reveal state through
+**	Clear_Revealed_Letters (its byte loop the client's rep stos with the lea first; memset there loses 0x6CE7D0).
+**	0x6CD6F0 / 0x6CD950 / 0x6CDAB0 keep the stores written out: the client stores +0x414, +0x404, then the letters
+**	(the setter between the pair; Clear_Revealed_Letters with +0x404 inside fits them but loses 0x6CE7D0 and 0x6CA0C0
+**	27 -> 35); 0x6CDAB0 through it loses Change_Text. The Reset_XSpacing / Print_Text layers are gone:
+**	Change_Text's effects site written out loses (27) unless its buffer goes through SavedText.Peek_Buffer() (exact).
 **	0x6CE7D0: Unknown274[0..11] and Unknown254 are cleared one store each (a loop of 16 or 6 becomes rep stosd),
 **	the four timers +0x2A4 (Unknown274[12..15]) by a loop of their own, which VC6 unrolls with a second zero
 **	register (ecx), as the client has it; Unknown420 is written in index order (any other order moves the loads).

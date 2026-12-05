@@ -9,13 +9,13 @@ SetClientTypePacketClass::SetClientTypePacketClass(int type) :
 
 SetClientTypePacketClass::SetClientTypePacketClass(PacketClass *raw)
 {
-	raw->Get(&Type, sizeof(Type));
+	raw->Get_Data(&Type, sizeof(Type));
 }
 
 PacketClass *SetClientTypePacketClass::Encode()
 {
 	PacketClass *raw = new PacketClass(60, Get_Data_Size());
-	raw->Add(&Type, sizeof(Type));
+	raw->Add_Data(&Type, sizeof(Type));
 	return(raw);
 }
 
@@ -24,7 +24,7 @@ int SetClientTypePacketClass::Get_Data_Size()
 	return(sizeof(Type));
 }
 
-int SetClientTypePacketClass::Print(char *buffer, int)
+int SetClientTypePacketClass::Get_Debug_String(char *buffer, int)  // NAME 5 thunk confirmed [buffer 2]; was Print
 {
 	return(sprintf(buffer, "%s {Type=%s}", "Set_Client_Type", Sector_Type_To_String(Type)));
 }

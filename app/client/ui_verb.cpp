@@ -89,7 +89,7 @@ struct UIVerbButtonMatchStruct	// NAME 3 agree qwen+sonnet: neutral (D10)
 
 
 VerbInterface::VerbInterface(UIViewClass *view, const LayerClass &layer, UIMeshClass *mesh, int arg) :
-	InterfaceClass(view, layer.Scene),
+	InterfaceMemberClass(view, layer.Scene),
 	Mesh(mesh),
 	UnknownA0(arg),
 	Layer(layer),
@@ -111,13 +111,13 @@ VerbInterface::VerbInterface(UIViewClass *view, const LayerClass &layer, UIMeshC
 VerbInterface::~VerbInterface() { Set_Client_Object(NULL); }
 
 
-void VerbInterface::Unknown_54() { Initialize(); }
+void VerbInterface::One_Time() { Initialize(); }
 
 
 void VerbInterface::Activate()
 {
 	if (!Is_Active()) {
-		InterfaceClass::Activate();
+		InterfaceMemberClass::Activate();
 	}
 }
 
@@ -125,12 +125,12 @@ void VerbInterface::Activate()
 void VerbInterface::Deactivate()
 {
 	if (Is_Active()) {
-		InterfaceClass::Deactivate();
+		InterfaceMemberClass::Deactivate();
 	}
 }
 
 
-void VerbInterface::Unknown_60() {}
+void VerbInterface::Update_Render() {}
 
 
 bool VerbInterface::Process_Input(int event)
@@ -161,9 +161,9 @@ bool VerbInterface::Process_Input(int event)
 				SoundLibrary::Play_2D_Sound("SR_scifielectronic40.wav", 2);
 				break;
 			case VERB_LAND:
-				client->Send_Packet(&ActionPacketClass(client->Get_Avatar_ID(), 0x1D, Get_Target()->Get_Game_ID(), 0));
+				client->Send_Packet(&ActionPacketClass(client->Get_Avatar_ID(), 0x1D, Get_Object()->Get_Game_ID(), 0));
 				client->CameraManager->Unknown_79B2B0(8);
-				client->LandTargetID = Get_Target()->Get_Game_ID();
+				client->LandTargetID = Get_Object()->Get_Game_ID();
 				SoundLibrary::Play_2D_Sound("Landing_Init", 2);
 				client->Get_Ship()->Unknown_6FC950(true);
 				client->Get_Ship()->Stop_Warp_Effects();
@@ -173,7 +173,7 @@ bool VerbInterface::Process_Input(int event)
 				SoundLibrary::Play_2D_Sound("SR_scifielectronic40.wav", 2);
 				break;
 			case VERB_GROUP:
-				client->Send_Packet(&ActionPacketClass(client->Get_Avatar_ID(), 10, Get_Target()->Get_Game_ID(), 0));
+				client->Send_Packet(&ActionPacketClass(client->Get_Avatar_ID(), 10, Get_Object()->Get_Game_ID(), 0));
 				SoundLibrary::Play_2D_Sound("SR_scifielectronic40.wav", 2);
 				break;
 			case VERB_MESSAGE:
@@ -181,11 +181,11 @@ bool VerbInterface::Process_Input(int event)
 				SoundLibrary::Play_2D_Sound("message_1.wav", 2);
 				break;
 			case VERB_TRADE:
-				if (client->Get_Avatar_ID() == Get_Target()->Get_Game_ID()) {
+				if (client->Get_Avatar_ID() == Get_Object()->Get_Game_ID()) {
 					client->Unknown_74D990(0x11, "Cannot trade with yourself.", 0);
 					SoundLibrary::Play_2D_Sound("SR_scifielectronic40.wav", 2);
 				} else if (!client->Is_In_Space() && client->MainView != NULL && client->MainView->Unknown1E4 != NULL && !client->MainView->Unknown1E4->Is_Active()) {
-					client->Send_Packet(&ActionPacketClass(client->Get_Avatar_ID(), 0x14, Get_Target()->Get_Game_ID(), 0));
+					client->Send_Packet(&ActionPacketClass(client->Get_Avatar_ID(), 0x14, Get_Object()->Get_Game_ID(), 0));
 					SoundLibrary::Play_2D_Sound("SR_scifielectronic40.wav", 2);
 				}
 				break;
@@ -194,31 +194,31 @@ bool VerbInterface::Process_Input(int event)
 				SoundLibrary::Play_2D_Sound("SR_scifielectronic40.wav", 2);
 				break;
 			case VERB_DOCK:
-				client->Send_Packet(&ActionPacketClass(client->Get_Avatar_ID(), 0x1C, Get_Target()->Get_Game_ID(), 0));
+				client->Send_Packet(&ActionPacketClass(client->Get_Avatar_ID(), 0x1C, Get_Object()->Get_Game_ID(), 0));
 				client->Get_Ship()->Stop_Warp_Effects();
 				break;
 			case VERB_PROSPECT:
-				client->Send_Packet(&ActionPacketClass(client->Get_Avatar_ID(), 0x11, Get_Target()->Get_Game_ID(), 0));
+				client->Send_Packet(&ActionPacketClass(client->Get_Avatar_ID(), 0x11, Get_Object()->Get_Game_ID(), 0));
 				SoundLibrary::Play_2D_Sound("SR_scifielectronic40.wav", 2);
 				break;
 			case VERB_GATE:
 				{
 					bool on = !client->CameraManager->Is_State_Allowed(3);
-					client->Send_Packet(&ActionPacketClass(client->Get_Avatar_ID(), 0x12, Get_Target()->Get_Game_ID(), on));
+					client->Send_Packet(&ActionPacketClass(client->Get_Avatar_ID(), 0x12, Get_Object()->Get_Game_ID(), on));
 				}
 				SoundLibrary::Play_2D_Sound("SR_scifielectronic40.wav", 2);
 				client->Get_Ship()->Stop_Warp_Effects();
 				break;
 			case VERB_REGISTER:
-				client->Send_Packet(&ActionPacketClass(client->Get_Avatar_ID(), 0x19, Get_Target()->Get_Game_ID(), 0));
+				client->Send_Packet(&ActionPacketClass(client->Get_Avatar_ID(), 0x19, Get_Object()->Get_Game_ID(), 0));
 				SoundLibrary::Play_2D_Sound("SR_scifielectronic40.wav", 2);
 				break;
 			case VERB_JUMPSTART:
-				client->Send_Packet(&ActionPacketClass(client->Get_Avatar_ID(), 0x1A, Get_Target()->Get_Game_ID(), 0));
+				client->Send_Packet(&ActionPacketClass(client->Get_Avatar_ID(), 0x1A, Get_Object()->Get_Game_ID(), 0));
 				SoundLibrary::Play_2D_Sound("SR_scifielectronic40.wav", 2);
 				break;
 			case VERB_FOLLOW:
-				if (Get_Target() != NULL && Get_Target()->Get_Game_ID() == client->Get_Avatar_ID()) {
+				if (Get_Object() != NULL && Get_Object()->Get_Game_ID() == client->Get_Avatar_ID()) {
 					client->Unknown_74D990(0x11, "Cannot autofollow self.", 0);
 				} else {
 					client->Send_Packet(&MovementPacketClass(client->Get_Avatar_ID(), 0xC));
@@ -298,7 +298,7 @@ void VerbInterface::Set_Client_Object(ClientObjectClass *set_target)
 }
 
 
-void VerbInterface::Unknown_658F40(const std::set<VerbEnum> *verbs)
+void VerbInterface::Set_Verbs(const std::set<VerbEnum> &verbs)
 {
 	bool is_active = Is_Active();
 
@@ -311,7 +311,7 @@ void VerbInterface::Unknown_658F40(const std::set<VerbEnum> *verbs)
 	if (is_active) {
 		Deactivate();
 	}
-	for (std::set<VerbEnum>::const_iterator it = verbs->begin(); it != verbs->end(); it++) {
+	for (std::set<VerbEnum>::const_iterator it = verbs.begin(); it != verbs.end(); it++) {	// NAME 2 builder: the walk over the set
 		Add_Verb_Button(*it);
 	}
 	if (is_active) {
@@ -320,20 +320,20 @@ void VerbInterface::Unknown_658F40(const std::set<VerbEnum> *verbs)
 }
 
 
-void VerbInterface::Unknown_659010(const std::set<VerbEnum> *adds, const std::set<VerbEnum> *drops)
+void VerbInterface::Update_Verbs(const std::set<VerbEnum> &adds, const std::set<VerbEnum> &drops)
 {
 	bool is_active = Is_Active();
 	if (is_active) {
 		Deactivate();
 	}
-	for (std::set<VerbEnum>::const_iterator it = drops->begin(); it != drops->end(); it++) {
+	for (std::set<VerbEnum>::const_iterator it = drops.begin(); it != drops.end(); it++) {	// NAME 2 builder: the walk over the set
 		int arg = (*it) & 0xFFFF;
 		if (arg == 0 || arg >= 0xFFFF) {
 			arg = 0xFFFF;
 		}
 		Update_Verb((VerbEnum)(Verb_Type(*it) + arg));
 	}
-	for (std::set<VerbEnum>::const_iterator it2 = adds->begin(); it2 != adds->end(); it2++) {
+	for (std::set<VerbEnum>::const_iterator it2 = adds.begin(); it2 != adds.end(); it2++) {	// NAME 2 builder: the walk over the set
 		Add_Verb_Button(*it2);
 	}
 	if (is_active) {

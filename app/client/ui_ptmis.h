@@ -33,15 +33,15 @@ struct UIPTMisRowStruct  // NAME 1: neutral (D10)
 };
 
 // The missions page (0xD4 bytes, tables 0xAF6100 / 0xAF60F4 / 0xAF60E8)
-class UIPTMisClass : public InterfaceClass	// NAME 3 agree qwen+sonnet: (2 d24) / class-from-file (D24) for app\Client\ui_ptmis.cpp
+class UIPTMisClass : public InterfaceMemberClass	// NAME 3 agree qwen+sonnet: (2 d24) / class-from-file (D24) for app\Client\ui_ptmis.cpp
 {
 public:
 	UIPTMisClass(UIViewClass *view, LayerClass *layer);	// 0x5DE8A0  // NAME 3 agree qwen+sonnet [view 1 neutral, layer 1 neutral]: as LoginInterface's
 	virtual ~UIPTMisClass();							// 0x5DEAE0 (deleting 0x5DEAB0)
-	virtual void Unknown_54();							// 0x5DECF0 (the slot +0x10, as the base's)
+	virtual void One_Time();							// 0x5DECF0 (the slot +0x10, as the base's)  // NAME 5 thunk confirmed; was Unknown_54: 6 of 8 hierarchy slots land, chance 4.6e-9 (FS 2026-12-04); hash-identical to Use_Time: the code (the base calls the set-up slot +0x10, MFDInterface's is a set-up body) chooses
 	virtual void Activate();							// 0x5DED10 (opens: the rows' styles and the buttons)  // NAME 2 d24: override of the NAME 5 virtual
 	virtual void Deactivate();							// 0x5DF120 (closes)	// NAME 5 thunk confirmed; was Unknown_5C: override of the slot the rows name (0x40182F, 0x403D5A, 0x40508D)
-	virtual void Unknown_60();							// 0x5DF200 (empty)
+	virtual void Update_Render();							// 0x5DF200 (empty)  // NAME 5 thunk confirmed; was Unknown_60: 19 of 25 hierarchy slots land, chance 3.7e-20 (FS 2026-12-04); hash-identical to Kill_Clear_Gadget: the code (a per-frame update) chooses
 	virtual bool Process_Input(int key);					// 0x5DF220 (the buttons: 1 the list, 5.. a row)  // NAME 2 d24: override of the NAME 5 virtual
 	void Select_Mission(int index);						// 0x5DF340: a mission selected  // NAME 3 agree qwen+sonnet [index 3 agree]; was Unknown_5DF340: neutral
 	void Unknown_5DF410();								// 0x5DF410: the rows filled from the list

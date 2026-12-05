@@ -30,7 +30,7 @@ bool Unknown_5FAE70();
 
 // ui_registration.cpp's classes (provisional place, D137: only that file sees them)
 #include "unknown_7cef30.h"
-#include "ui_combobox.h"	// UIComboBoxClass (RegistrationComboStruct::Combo)
+#include "ui_combobox.h"	// ComboboxInterface (RegistrationComboStruct::Combo)
 #include "unknown_7dfed0.h"
 
 class RegistrationInterface;  // NAME 1 [RegistrationInterface]: provisional (D137)
@@ -38,7 +38,7 @@ class RegistrationInterface;  // NAME 1 [RegistrationInterface]: provisional (D1
 // The combo boxes' map value (12 bytes: operator[] copies three dwords; the first is what 0x57B000 / 0x57B3C0 run on)
 struct RegistrationComboStruct  // NAME 1 [RegistrationComboStruct]: neutral (D10)
 {
-	UIComboBoxClass *Combo;	// +0x00  // NAME 1 [Combo]: what it points to (ui_combobox.cpp's 0x57B000 / 0x57B3C0)
+	ComboboxInterface *Combo;	// +0x00  // NAME 1 [Combo]: what it points to (ui_combobox.cpp's 0x57B000 / 0x57B3C0)
 	int Unknown04;
 	int Unknown08;
 };
@@ -46,7 +46,7 @@ struct RegistrationComboStruct  // NAME 1 [RegistrationComboStruct]: neutral (D1
 // The text fields' map value (0x14 bytes: operator[] copies five dwords; the first is the field, 0x5FB0C0)
 struct RegistrationTextStruct  // NAME 1 [RegistrationTextStruct]: neutral (D10)
 {
-	UnknownTextGadgetClass *Gadget;	// +0x00  // NAME 1 [Gadget]: what 0x5FB0C0 calls Get_Text / Set_Text on
+	FontSysEditGadget *Gadget;	// +0x00  // NAME 1 [Gadget]: what 0x5FB0C0 calls Get_Text / Set_Text on
 	int Unknown04;
 	int Unknown08;
 	int Unknown0C;
@@ -75,12 +75,12 @@ struct RegistrationButtonStruct  // NAME 1 [RegistrationButtonStruct]: neutral (
 	bool InFrame;				// +0x15: in the frame model, not the page's  // NAME 1 [InFrame]: 0x5F2990's model choice
 };
 
-class RegistrationInterface : public InterfaceClass, public RegistrationCallbackClass  // the constructor 0x5EF0B0: InterfaceClass, then the table 0xAF7184 at +0x84
+class RegistrationInterface : public InterfaceMemberClass, public RegistrationCallbackClass  // the constructor 0x5EF0B0: InterfaceMemberClass, then the table 0xAF7184 at +0x84  // NAME 2 builder
 {
 public:
 	RegistrationInterface(UIViewClass *view, LayerClass *layer, int mode);	// 0x5EF0B0 (charview.cpp's modes 9-12 pass 3, 20, 3, 0)  // NAME 1 [mode]: neutral
 	virtual ~RegistrationInterface();	// 0x5F0F10 (deleting 0x5F06C0)
-	virtual void Unknown_60();			// 0x5F1730
+	virtual void Update_Render();			// 0x5F1730  // NAME 5 thunk confirmed; was Unknown_60: 19 of 25 hierarchy slots land, chance 3.7e-20 (FS 2026-12-04); hash-identical to Kill_Clear_Gadget: the code (a per-frame update) chooses
 	virtual bool Process_Input(int key);	// 0x5F1A10  // NAME 2 d24: override of the NAME 5 virtual
 	virtual void On_Complete();	// 0x600000 (RegistrationCallbackClass's slot +0x04: the server's reply, by StatusIndex)	// NAME 3 agree qwen+sonnet; was Unknown_5F00C0
 	virtual void Unknown_5F00E0();	// 0x5FB950 (RegistrationCallbackClass's slot +0x08)
@@ -175,8 +175,8 @@ public:
 	void Unknown_5F1660();
 	void Unknown_5F1940();
 	void Unknown_5F2280();
-	void Unknown_5F2990(bool on);  // NAME 1 [on]: the gadgets' slot +0x40
-	void Unknown_5F2A80(bool on, UIComboBoxClass *except);  // NAME 1 [on, except]: neutral
+	private: void Enable_Buttons(bool on); public:	// NAME 1 [on]: the gadgets' slot +0x40	// NAME 5 thunk confirmed [on]; was Unknown_5F2990: Enable_Buttons 4 of 6 role slots land, chance 2.8e-9 (LX 2026-12-04)
+	void Unknown_5F2A80(bool on, ComboboxInterface *except);  // NAME 1 neutral [on 1, except 1, Unknown_5F2A80 1]: neutral
 	void Unknown_5F2B20(int id, const char *name, const char *style, unsigned short key, unsigned short group, bool in_frame);  // NAME 1 [id, name, style, key, group, in_frame]: neutral
 	void Unknown_5F2D30(int id, const char *name, const char *style, int length, const char *text, int next, bool password, unsigned int flags, const char *chars);  // NAME 1 [id, name, style, length, text, next, password, flags, chars]: neutral
 	void Unknown_5F2F90(int id, const char *name, int a, int b);  // NAME 1 [id, name, a, b]: neutral

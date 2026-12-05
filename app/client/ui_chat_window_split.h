@@ -28,12 +28,12 @@ struct ChatWinSplitResizeStruct	// NAME 1: neutral (D10)
 class ChatWindowSplitInterface : public ChatWindowInterface  // NAME 5: thunk order A, binary.md 5.11
 {
 public:
-	ChatWindowSplitInterface(SpaceClientClass *client, ChatHistoryClass *history, ChatGadgetClass *edit, int kind);	// 0x571F00 (0x56C180: the panel's +0x13C, +0x140 and the kind 0..2)  // NAME 1 [client, history, edit, kind]: what 0x56C180 passes
+	ChatWindowSplitInterface(SpaceClientClass *client, ChatHistoryManager *history, ChatGadgetClass *edit, int kind);	// 0x571F00 (0x56C180: the panel's +0x13C, +0x140 and the kind 0..2)  // NAME 1 neutral [client 1, history 1, edit 1, kind 1]: what 0x56C180 passes
 	virtual ~ChatWindowSplitInterface();					// 0x572040 (deleting 0x572010)
-	virtual void Unknown_54();							// +0x54 0x5723B0 (the set-up: 'ChatWinSplit_*')
+	virtual void One_Time();							// +0x54 0x5723B0 (the set-up: 'ChatWinSplit_*')  // NAME 5 thunk confirmed; was Unknown_54: 6 of 8 hierarchy slots land, chance 4.6e-9 (FS 2026-12-04); hash-identical to Use_Time: the code (the base calls the set-up slot +0x10, MFDInterface's is a set-up body) chooses
 	virtual void Activate();							// +0x58 0x572DE0	// NAME 5 thunk probable: override of the NAME 5 virtual
 	virtual void Deactivate();							// +0x5C 0x572E00	// NAME 5 thunk confirmed; was Unknown_5C
-	virtual void Unknown_60();							// +0x60 0x572E20
+	virtual void Update_Render();							// +0x60 0x572E20  // NAME 5 thunk confirmed; was Unknown_60: 19 of 25 hierarchy slots land, chance 3.7e-20 (FS 2026-12-04); hash-identical to Kill_Clear_Gadget: the code (a per-frame update) chooses
 	virtual bool Process_Input(int key);					// +0x68 0x572EE0  // NAME 2 d24: override of the NAME 5 virtual
 	virtual void Unknown_A8();							// +0xA8 0x573220 (the base's, then the resize gadgets shown or hidden with the frame)
 

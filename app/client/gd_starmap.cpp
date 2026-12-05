@@ -53,15 +53,15 @@
 
 
 
-GadgetStarmapClass::GadgetStarmapClass(StarmapPIPClass *pip) :
-	GadgetPipSceneClass(pip),
+StarmapGadgetClass::StarmapGadgetClass(StarmapPIPClass *pip) :  // NAME 5 thunk confirmed
+	PIPSceneGadget(pip),
 	StarmapPIP(pip)
 {
 	G_ASSERT(StarmapPIP);
 }
 
 
-GadgetStarmapClass::~GadgetStarmapClass()
+StarmapGadgetClass::~StarmapGadgetClass()  // NAME 5 thunk confirmed
 {
 	StarmapPIP = NULL;
 }
@@ -70,12 +70,12 @@ GadgetStarmapClass::~GadgetStarmapClass()
 
 
 
-bool GadgetStarmapClass::Unknown_2C(KernelEventClass *event, float x, float y, unsigned int mask)
+bool StarmapGadgetClass::Unknown_2C(KernelEventClass *event, float x, float y, unsigned int mask)  // NAME 1 neutral
 {
 	FAIL_IF(!StarmapPIP) return(false);
 	if (Is_Enabled()) {
 		if (mask & 0x11) {
-			GadgetPipSceneClass::Unknown_2C(event, x, y, mask);
+			PIPSceneGadget::Unknown_2C(event, x, y, mask);
 			Unknown_68();
 			if (!StarmapPIP->Unknown_7C1060()) {
 				Set_Cursor((mask & 1) ? 0x18 : 0x16);
@@ -84,7 +84,7 @@ bool GadgetStarmapClass::Unknown_2C(KernelEventClass *event, float x, float y, u
 			return(true);
 		}
 		if (((mask & 4) && Unknown_BE5F24 == this) || ((mask & 0x40) && Unknown_BE5F28 == this)) {
-			GadgetPipSceneClass::Unknown_2C(event, x, y, mask);
+			PIPSceneGadget::Unknown_2C(event, x, y, mask);
 			Unknown_6C();
 			if (!WrapPointer) {
 				if (mask & 4) {
@@ -99,7 +99,7 @@ bool GadgetStarmapClass::Unknown_2C(KernelEventClass *event, float x, float y, u
 			return(true);
 		}
 		if (((mask & 2) && Unknown_BE5F24 == this) || ((mask & 0x20) && Unknown_BE5F28 == this)) {
-			GadgetPipSceneClass::Unknown_2C(event, x, y, mask);
+			PIPSceneGadget::Unknown_2C(event, x, y, mask);
 			if (mask & 2) {
 				Unknown_7B4C50();
 			} else {
@@ -108,7 +108,7 @@ bool GadgetStarmapClass::Unknown_2C(KernelEventClass *event, float x, float y, u
 			return(true);
 		}
 		if ((mask & 8) && Unknown_BE5F24) {
-			GadgetPipSceneClass::Unknown_2C(event, x, y, mask);
+			PIPSceneGadget::Unknown_2C(event, x, y, mask);
 			return(true);
 		}
 	}
@@ -148,7 +148,7 @@ bool GadgetStarmapClass::Unknown_2C(KernelEventClass *event, float x, float y, u
 
 
 
-void GadgetStarmapClass::Unknown_7B4BD0()
+void StarmapGadgetClass::Unknown_7B4BD0()  // NAME 1 neutral
 {
 	FAIL_IF(!StarmapPIP) return;
 	Vector2 pos = StarmapPIP->Screen_To_Map(Position);
@@ -157,7 +157,7 @@ void GadgetStarmapClass::Unknown_7B4BD0()
 }
 
 
-void GadgetStarmapClass::Unknown_7B4C50()
+void StarmapGadgetClass::Unknown_7B4C50()  // NAME 1 neutral
 {
 	Vector2 delta = WrapPosition - Position;
 	if (delta.X != 0.0f || delta.Y != 0.0f) {
@@ -188,7 +188,7 @@ void GadgetStarmapClass::Unknown_7B4C50()
 
 
 
-void GadgetStarmapClass::Unknown_7B4D80()
+void StarmapGadgetClass::Unknown_7B4D80()  // NAME 1 neutral
 {
 	FAIL_IF(!StarmapPIP) return;
 	Vector2 delta = WrapPosition - Position;
@@ -213,7 +213,7 @@ void GadgetStarmapClass::Unknown_7B4D80()
 **	'StarmapPIP' l.60, the FAIL_IFs '!StarmapPIP' l.75 / 153 / 193)
 **
 **	The star map PIP's gadget (gd_starmap.h): 0x7B4700-0x7B4E2C, table 0xB05F54 (slot +0x2C its own, +0x30
-**	GadgetPipSceneClass's). 0x7B4BD0 (l.153: the map centred on the pointer) is inlined into slot +0x2C and
+**	PIPSceneGadget's). 0x7B4BD0 (l.153: the map centred on the pointer) is inlined into slot +0x2C and
 **	0x7B4C50; 0x7B4C50 (the first button's drag: the map panned by the pointer's move) has a copy inline in
 **	slot +0x2C too. The asserts sit on the client's lines (D25); the blank lines keep them there. The statics
 **	after the code (0x7B4E60: three ids from the gadget counter 0xBE3B44) are a header's, not this file's.

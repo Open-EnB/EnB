@@ -241,8 +241,8 @@ void ClientClass::Add_Effect(EffectClass *effect, SimpleSceneClass *scene, Camer
 {
 	effect->Node.Set_Key(effect->ID);
 	EffectList.Add(&effect->Node);
-	effect->Unknown_6E74B0(scene);
-	effect->Unknown_6E6ED0(camera);
+	effect->Set_Scene(scene);
+	effect->Set_Camera(camera);
 }
 
 // 0x7278F0
@@ -339,7 +339,7 @@ bool ClientClass::Get_Stats(float *a, float *b, float *c, float *d, float *e, fl
 }
 
 // 0x728150
-bool ClientClass::Send_Packet(UnknownPacketBaseClass *packet)
+bool ClientClass::Send_Packet(VirtualPacketClass *packet)
 {
 	return(Connection->Send_Packet(packet));
 }

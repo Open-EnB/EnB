@@ -10,13 +10,13 @@ RemovePacketClass::RemovePacketClass(int game_id, int channel) : GameID(game_id)
 
 RemovePacketClass::RemovePacketClass(PacketClass *raw)
 {
-	raw->Get(&GameID, sizeof(GameID));
+	raw->Get_Data(&GameID, sizeof(GameID));
 }
 
 PacketClass *RemovePacketClass::Encode()
 {
 	PacketClass *raw = new PacketClass(7, Get_Data_Size());
-	raw->Add(&GameID, sizeof(GameID));
+	raw->Add_Data(&GameID, sizeof(GameID));
 	return(raw);
 }
 
@@ -25,7 +25,7 @@ int RemovePacketClass::Get_Data_Size()
 	return(sizeof(GameID));
 }
 
-int RemovePacketClass::Print(char *buffer, int)
+int RemovePacketClass::Get_Debug_String(char *buffer, int)  // NAME 5 thunk confirmed [buffer 2]; was Print
 {
 	return(sprintf(buffer, "%s {GameID=%d}", "Remove", GameID));
 }

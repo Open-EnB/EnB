@@ -98,8 +98,8 @@ void LandCameraControllerClass::Stop()
 		return;
 	}
 	PositionalStateClass *state = ship->PositionalState;
-	if (state && state->Unknown_2C()) {
-		ship->PositionalState = state->Unknown_28();
+	if (state && state->Is_Client_Side()) {
+		ship->PositionalState = state->Get_Old_State();
 		delete state;
 	}
 	EffectClass *effect = Client->Get_Effect(Unknown14);
@@ -143,8 +143,8 @@ void LandCameraControllerClass::Unknown_793CE0()
 	Vector3 key0 = from + dir * 100.0f;
 	offset.Normalize();
 	Vector3 key1 = key0 + (offset - dir) * 1000.0f;
-	SplinePositionalStateClass *state = new SplinePositionalStateClass(Client->CurrentTime, Client->CurrentTime + 4000, Vector3(0.0f, 0.0f, 1.0f), dir, ship->PositionalState);
-	HermiteSpline3DClass *spline = state->Unknown_30();
+	ClientSideHermitePositionalStateClass *state = new ClientSideHermitePositionalStateClass(Client->CurrentTime, Client->CurrentTime + 4000, Vector3(0.0f, 0.0f, 1.0f), dir, ship->PositionalState);	// NAME 2 builder: the landing's state
+	HermiteSpline3DClass *spline = state->Get_Spline();	// NAME 2 builder: its spline
 	dir *= 100.0f;
 	offset *= 1000.0f;
 	spline->Add_Key(key0, 0.0f);
@@ -165,5 +165,5 @@ void LandCameraControllerClass::Unknown_793CE0()
 ** its effect id through an inline that returns --LocalIDCounter (client.h's Next_Local_ID: the value stays in a
 ** register; '--Client->LocalIDCounter' reads it back). 0x793CE0: the camera half a radius off the
 ** target towards the ship, looking along (side + up); the ship's spline from there, out 100 then 1000 along the
-** bent direction, over four seconds (SplinePositionalStateClass).
+** bent direction, over four seconds (ClientSideHermitePositionalStateClass).
 */

@@ -25,7 +25,7 @@ int RenderStateListClass::Get_ID(INIClass &ini, const char *section)
 }
 
 // 0x45A300
-int RenderStateListClass::Unknown_45A300(INIClass &ini, const char *section, char *buffer)
+int RenderStateListClass::Get_File(INIClass &ini, const char *section, char buffer[])
 {
 	return(ini.Get_String(section, "FILE", "", buffer, MAX_PATH));
 }
@@ -37,13 +37,13 @@ void RenderStateListClass::Unknown_45A340(const char *filename)
 }
 
 // 0x45A370
-int RenderStateListClass::Unknown_45A370(INIClass &ini, const char *section, char *buffer)
+int RenderStateListClass::Get_Object(INIClass &ini, const char *section, char buffer[])
 {
 	return(ini.Get_String(section, "OBJECT", "", buffer, MAX_PATH));
 }
 
 // 0x45A3B0
-int RenderStateListClass::Unknown_45A3B0(INIClass &ini, const char *section, char *anim, char *suffix)
+int RenderStateListClass::Get_Anim(INIClass &ini, const char *section, char anim[], char suffix[])
 {
 	ini.Get_String(section, "ANIM", "", anim, MAX_PATH);
 	ini.Get_String(section, "SUFFIX", "", suffix, MAX_PATH);
@@ -51,7 +51,7 @@ int RenderStateListClass::Unknown_45A3B0(INIClass &ini, const char *section, cha
 }
 
 // 0x45A430
-int RenderStateListClass::Unknown_45A430(INIClass &ini, const char *section, char *buffer)
+int RenderStateListClass::Get_Bone(INIClass &ini, const char *section, char buffer[])
 {
 	return(ini.Get_String(section, "BONE", "", buffer, MAX_PATH));
 }
@@ -69,7 +69,7 @@ int RenderStateListClass::Get_Link(INIClass &ini, const char *section)
 }
 
 // 0x45A4D0
-int RenderStateListClass::Unknown_45A4D0(INIClass &ini, const char *section)
+unsigned long RenderStateListClass::Get_Message(INIClass &ini, const char *section)
 {
 	return(ini.Get_Int(section, "MESSAGE", 0));
 }
@@ -108,7 +108,7 @@ char *RenderStateListClass::Get_Init_String(INIClass &ini, const char *section)
 }
 
 // 0x45A720
-RenderStateClass *RenderStateListClass::Unknown_45A720(int id)
+RenderStateClass *RenderStateListClass::Peek_Render_State(int id)
 {
 	for (RenderStateClass *state = Head; state != NULL; state = state->Next) {
 		if (state->ID == id) {
@@ -119,10 +119,10 @@ RenderStateClass *RenderStateListClass::Unknown_45A720(int id)
 }
 
 // 0x45A750
-RenderStateClass *RenderStateListClass::Unknown_45A750(int id)
+RenderStateClass *RenderStateListClass::Get_Render_State(int id)
 {
 	if (id != -1) {
-		RenderStateClass *state = Unknown_45A720(id);
+		RenderStateClass *state = Peek_Render_State(id);	// NAME 2 builder
 		if (state != NULL) {
 			return(state);
 		}
@@ -130,7 +130,7 @@ RenderStateClass *RenderStateListClass::Unknown_45A750(int id)
 			for (RenderStateClass *source = Source->Head; source != NULL; source = source->Next) {
 				if (source->ID == id) {
 					source->Unknown_10();
-					state = source->Unknown_04(this);
+					state = source->Clone(this);
 					state->Add_To_List(this);
 					return(state);
 				}
@@ -141,10 +141,10 @@ RenderStateClass *RenderStateListClass::Unknown_45A750(int id)
 }
 
 // 0x45A7E0
-RenderStateClass *RenderStateListClass::Get_Render_State(int id)
+const RenderStateClass *RenderStateListClass::Get_Render_State(int id) const
 {
 	if (id != -1) {
-		RenderStateClass *state = Unknown_45A720(id);
+		RenderStateClass *state = ((RenderStateListClass *)this)->Peek_Render_State(id);	// NAME 2 builder
 		if (state != NULL) {
 			return(state);
 		}
@@ -152,8 +152,8 @@ RenderStateClass *RenderStateListClass::Get_Render_State(int id)
 			for (RenderStateClass *source = Source->Head; source != NULL; source = source->Next) {
 				if (source->ID == id) {
 					source->Unknown_10();
-					state = source->Unknown_04(this);
-					state->Add_To_List(this);
+					state = source->Clone(this);
+					state->Add_To_List((RenderStateListClass *)this);
 					return(state);
 				}
 			}
@@ -192,7 +192,7 @@ RenderStateClass *RenderStateListClass::Get_Render_State(int id)
 
 
 // 0x45A870
-void RenderStateListClass::Unknown_45A870(RsTrackClass *owner, float seconds)
+void RenderStateListClass::Unknown_45A870(RenderStateTrackerClass *owner, float seconds)
 {
 	for (RenderStateClass *state = ActiveStates.First_Valid(); state != NULL; state = state->Next_Valid()) {
 		G_ASSERT(state->Is_Enabled());
@@ -209,27 +209,27 @@ void RenderStateListClass::Unknown_45A870(RsTrackClass *owner, float seconds)
 
 
 // 0x45A8F0
-void RenderStateListClass::Unknown_45A8F0(RsTrackClass *owner, RenderInfoClass &rinfo)
+void RenderStateListClass::Pre_Render(RenderStateTrackerClass *owner, RenderInfoClass &rinfo)
 {
 	for (RenderStateClass *state = ActiveStates.First_Valid(); state != NULL; state = state->Next_Valid()) {
 		G_ASSERT(state->Is_Enabled());
-		state->Unknown_28(owner, rinfo);
+		state->Pre_Render(owner, rinfo);
 	}
 }
 
 
 
 // 0x45A970
-void RenderStateListClass::Unknown_45A970(RsTrackClass *owner, RenderInfoClass &rinfo)
+void RenderStateListClass::Post_Render(RenderStateTrackerClass *owner, RenderInfoClass &rinfo)
 {
 	for (RenderStateClass *state = ActiveStates.First_Valid(); state != NULL; state = state->Next_Valid()) {
 		G_ASSERT(state->Is_Enabled());
-		state->Unknown_2C(owner, rinfo);
+		state->Post_Render(owner, rinfo);
 	}
 }
 
 // 0x45A9F0
-void RenderStateListClass::Unknown_45A9F0(RsTrackClass *owner)
+void RenderStateListClass::Unknown_45A9F0(RenderStateTrackerClass *owner)
 {
 	for (RenderStateClass *state = ActiveStates.First_Valid(); state != NULL; state = state->Next_Valid()) {
 		state->Unknown_38(owner);
@@ -245,7 +245,7 @@ void RenderStateListClass::Unknown_45AA40(void *value, bool recursive)
 }
 
 // 0x45AA80
-RenderStateClass *RenderStateListClass::Unknown_45AA80(int id, int link_id, unsigned int flags, const char *name, int next_id, float duration)
+RenderStateClass *RenderStateListClass::Add_Render_State_Render_Obj(int id, int link_id, unsigned int flags, char *name, int next_id, float duration)
 {
 	RenderStateClass *state = new RenderStateRenderObjClass(this, id, link_id, flags, name, next_id, duration);
 	state->Add_To_List(this);
@@ -254,13 +254,13 @@ RenderStateClass *RenderStateListClass::Unknown_45AA80(int id, int link_id, unsi
 
 // 0x45AB20
 
-RenderStateClass *RenderStateListClass::Unknown_45AB20(INIClass &ini, const char *section, int id)
+RenderStateClass *RenderStateListClass::Add_Render_State_Render_Obj(INIClass &ini, const char *section, int id)
 {
 	char name[MAX_PATH];
-	if (Unknown_45A370(ini, section, name) > 0) {
+	if (Get_Object(ini, section, name) > 0) {
 		unsigned int flags = Get_Flags(ini, section);
 		char file[MAX_PATH];
-		char *filename = Unknown_45A300(ini, section, file) ? file : NULL;
+		char *filename = Get_File(ini, section, file) ? file : NULL;	// NAME 2 builder: the FILE key, NULL when absent
 		if (flags & 0x100) {
 			Unknown_45A340(filename);
 		}
@@ -268,7 +268,7 @@ RenderStateClass *RenderStateListClass::Unknown_45AB20(INIClass &ini, const char
 		int link_id = Get_Link(ini, section);
 		char *initstr = Get_Init_String(ini, section);
 		float duration = ini.Get_Float(section, "DURATION", 0);
-		RenderStateClass *state = Unknown_45AA80(id, link_id, flags, name, next_id, duration);
+		RenderStateClass *state = Add_Render_State_Render_Obj(id, link_id, flags, name, next_id, duration);	// NAME 2 builder
 		if (filename != NULL) {
 			state->Set_Source_Filename(filename);
 		}
@@ -282,7 +282,7 @@ RenderStateClass *RenderStateListClass::Unknown_45AB20(INIClass &ini, const char
 }
 
 // 0x45ACD0
-RenderStateClass *RenderStateListClass::Unknown_45ACD0(int id, int link_id, unsigned int flags, const char *anim, const char *suffix, int next_id, HAnimComboDataClass *combo)
+RenderStateClass *RenderStateListClass::Add_Render_State_HAnim(int id, int link_id, unsigned int flags, char *anim, char *suffix, int next_id, HAnimComboDataClass *combo)
 {
 	RenderStateClass *state = new RenderStateHAnimClass(this, id, link_id, flags, anim, suffix, next_id, combo);
 	state->Add_To_List(this);
@@ -290,17 +290,17 @@ RenderStateClass *RenderStateListClass::Unknown_45ACD0(int id, int link_id, unsi
 }
 
 // 0x45AD90
-RenderStateClass *RenderStateListClass::Unknown_45AD90(INIClass &ini, const char *section, int id)
+RenderStateClass *RenderStateListClass::Add_Render_State_HAnim(INIClass &ini, const char *section, int id)
 {
 	char file[MAX_PATH];
-	int len = Unknown_45A300(ini, section, file);
+	int len = Get_File(ini, section, file);	// NAME 2 builder: the FILE key's length
 	NamedPivotMapClass *map = NULL;
 	if (len) {
 		Unknown_45A340(file);
 	}
 	char anim[MAX_PATH];
 	char suffix[MAX_PATH];
-	Unknown_45A3B0(ini, section, anim, suffix);
+	Get_Anim(ini, section, anim, suffix);
 	int next_id = Get_Next(ini, section);
 	int link_id = Get_Link(ini, section);
 	unsigned int flags = Get_Flags(ini, section);
@@ -314,7 +314,7 @@ RenderStateClass *RenderStateListClass::Unknown_45AD90(INIClass &ini, const char
 		int index = 0;
 		while (ini.Is_Present(name)) {
 			char bone[MAX_PATH];
-			if (Unknown_45A430(ini, name, bone) > 0) {
+			if (Get_Bone(ini, name, bone) > 0) {
 				map->Add(bone, ini.Get_Float(name, "WEIGHT", 0));
 			}
 			index++;
@@ -323,11 +323,11 @@ RenderStateClass *RenderStateListClass::Unknown_45AD90(INIClass &ini, const char
 	} else {
 		data = NULL;
 	}
-	return(Unknown_45ACD0(id, link_id, flags, anim, suffix, next_id, data));
+	return(Add_Render_State_HAnim(id, link_id, flags, anim, suffix, next_id, data));
 }
 
 // 0x45B1E0
-RenderStateClass *RenderStateListClass::Unknown_45B1E0(int id, int link_id, unsigned int flags, int message)
+RenderStateClass *RenderStateListClass::Add_Render_State_Message(int id, int link_id, unsigned int flags, unsigned long message)
 {
 	RenderStateClass *state = new RenderStateMessageClass(this, id, link_id, flags, message);
 	state->Add_To_List(this);
@@ -335,16 +335,16 @@ RenderStateClass *RenderStateListClass::Unknown_45B1E0(int id, int link_id, unsi
 }
 
 // 0x45B280
-RenderStateClass *RenderStateListClass::Unknown_45B280(INIClass &ini, const char *section, int id)
+RenderStateClass *RenderStateListClass::Add_Render_State_Message(INIClass &ini, const char *section, int id)
 {
-	int message = Unknown_45A4D0(ini, section);
+	unsigned long message = Get_Message(ini, section);	// NAME 2 builder: the MESSAGE key
 	unsigned int flags = Get_Flags(ini, section);
 	int link_id = Get_Link(ini, section);
-	return(Unknown_45B1E0(id, link_id, flags, message));
+	return(Add_Render_State_Message(id, link_id, flags, message));
 }
 
 // 0x45B300
-RenderStateClass *RenderStateListClass::Unknown_45B300(int id, int link_id, unsigned int flags)
+RenderStateClass *RenderStateListClass::Add_Render_State_Link(int id, int link_id, unsigned int flags)
 {
 	RenderStateClass *state = new RenderStateLinkClass(this, id, link_id, flags);
 	state->Add_To_List(this);
@@ -352,15 +352,15 @@ RenderStateClass *RenderStateListClass::Unknown_45B300(int id, int link_id, unsi
 }
 
 // 0x45B390
-RenderStateClass *RenderStateListClass::Unknown_45B390(INIClass &ini, const char *section, int id)
+RenderStateClass *RenderStateListClass::Add_Render_State_Link(INIClass &ini, const char *section, int id)
 {
 	unsigned int flags = Get_Flags(ini, section);
 	int link_id = Get_Link(ini, section);
-	return(Unknown_45B300(id, link_id, flags));
+	return(Add_Render_State_Link(id, link_id, flags));
 }
 
 // 0x45B3E0
-RenderStateClass *RenderStateListClass::Unknown_45B3E0(int id, int link_id, unsigned int flags, int message, const char *sound)
+RenderStateClass *RenderStateListClass::Add_Render_State_Sound(int id, int link_id, unsigned int flags, unsigned long message, char *sound)
 {
 	RenderStateClass *state = new RenderStateSoundClass(this, id, link_id, flags, sound, message);
 	state->Add_To_List(this);
@@ -368,16 +368,16 @@ RenderStateClass *RenderStateListClass::Unknown_45B3E0(int id, int link_id, unsi
 }
 
 // 0x45B480
-RenderStateClass *RenderStateListClass::Unknown_45B480(INIClass &ini, const char *section, int id)
+RenderStateClass *RenderStateListClass::Add_Render_State_Sound(INIClass &ini, const char *section, int id)
 {
-	int message = Unknown_45A4D0(ini, section);
+	unsigned long message = Get_Message(ini, section);	// NAME 2 builder: the MESSAGE key
 	int link_id = Get_Link(ini, section);
 	unsigned int flags = Get_Flags(ini, section);
 	char sound[MAX_PATH];
 	if (ini.Get_String(section, "SOUND", "", sound, MAX_PATH) > 0) {
-		return(Unknown_45B3E0(id, link_id, flags, message, sound));
+		return(Add_Render_State_Sound(id, link_id, flags, message, sound));
 	}
-	return(Unknown_45B3E0(id, link_id, flags, message, NULL));
+	return(Add_Render_State_Sound(id, link_id, flags, message, NULL));
 }
 
 
@@ -597,7 +597,7 @@ RenderStateClass *RenderStateListClass::Create_Effect_Pass_State(const char *fil
 		{
 			RenderStateEffectPassClass *pass = new RenderStateEffectPassClass(this, id, link_id, flags, two_sided, hidden, texture, 1, 1, shader);
 			TextureMapperClass *mapper = new EnvironmentMapperClass(0);
-			pass->Unknown_459120(mapper);
+			pass->Set_Mapper(mapper);
 			mapper->Release_Ref();
 			return(pass);
 		}
@@ -605,7 +605,7 @@ RenderStateClass *RenderStateListClass::Create_Effect_Pass_State(const char *fil
 		{
 			RenderStateEffectPassClass *pass = new RenderStateEffectPassClass(this, id, link_id, flags, two_sided, hidden, texture, 1, 1, shader);
 			TextureMapperClass *mapper = NULL;
-			pass->Unknown_459120(mapper);
+			pass->Set_Mapper(mapper);
 			mapper->Release_Ref();
 			return(pass);
 		}
@@ -640,13 +640,13 @@ RenderStateClass *RenderStateListClass::Create_Effect_Pass_State(const char *fil
 
 
 // 0x45B990
-RenderStateClass *RenderStateListClass::Unknown_45B990(INIClass &ini, const char *section, int id)
+RenderStateClass *RenderStateListClass::Add_Render_State_Effect_Pass(INIClass &ini, const char *section, int id)
 {
 	int link_id = Get_Link(ini, section);
 	unsigned int flags = Get_Flags(ini, section);
 	int next_id = Get_Next(ini, section);
 	char file[MAX_PATH];
-	if (Unknown_45A300(ini, section, file) && file != NULL) {
+	if (Get_File(ini, section, file) && file != NULL) {
 		RenderStateClass *state = Create_Effect_Pass_State(file, link_id, flags, id, next_id);
 		if (state != NULL) {
 			state->Add_To_List(this);
@@ -658,7 +658,7 @@ RenderStateClass *RenderStateListClass::Unknown_45B990(INIClass &ini, const char
 	}
 }
 // 0x45BAB0
-RenderStateClass *RenderStateListClass::Unknown_45BAB0(int id, int link_id, unsigned int flags, const char *name, int next_id, float duration, const char *bone, int message)
+RenderStateClass *RenderStateListClass::Add_Render_State_Bone(int id, int link_id, unsigned int flags, char *name, int next_id, float duration, char *bone, unsigned long message)
 {
 	RenderStateClass *state = new RenderStateBoneClass(this, id, link_id, flags, name, next_id, duration, bone, message);
 	state->Add_To_List(this);
@@ -666,7 +666,7 @@ RenderStateClass *RenderStateListClass::Unknown_45BAB0(int id, int link_id, unsi
 }
 
 // 0x45BB70
-RenderStateClass *RenderStateListClass::Unknown_45BB70(int id, int link_id, unsigned int flags, RenderObjClass *robj, int next_id, float duration, const char *bone, int message)
+RenderStateClass *RenderStateListClass::Add_Render_State_Bone(int id, int link_id, unsigned int flags, RenderObjClass *robj, int next_id, float duration, char *bone, unsigned long message)
 {
 	RenderStateClass *state = new RenderStateBoneClass(this, id, link_id, flags, robj, next_id, duration, bone, message);
 	state->Add_To_List(this);
@@ -674,24 +674,24 @@ RenderStateClass *RenderStateListClass::Unknown_45BB70(int id, int link_id, unsi
 }
 
 // 0x45BC30
-RenderStateClass *RenderStateListClass::Unknown_45BC30(INIClass &ini, const char *section, int id)
+RenderStateClass *RenderStateListClass::Add_Render_State_Bone(INIClass &ini, const char *section, int id)
 {
 	char name[MAX_PATH];
 	char bone[MAX_PATH];
-	char *bone_path = Unknown_45A430(ini, section, bone) > 0 ? bone : NULL;
+	char *bone_path = Get_Bone(ini, section, bone) > 0 ? bone : NULL;	// NAME 2 builder: the BONE key, NULL when absent
 	int link_id = Get_Link(ini, section);
 	unsigned int flags = Get_Flags(ini, section);
-	int name_len = Unknown_45A370(ini, section, name);
-	int message = Unknown_45A4D0(ini, section);
+	int name_len = Get_Object(ini, section, name);	// NAME 2 builder: the OBJECT key's length
+	unsigned long message = Get_Message(ini, section);	// NAME 2 builder: the MESSAGE key
 	int next_id = Get_Next(ini, section);
 	float duration = ini.Get_Float(section, "DURATION", 0);
 	char *initstr = Get_Init_String(ini, section);
 	char file[MAX_PATH];
-	Unknown_45A300(ini, section, file);
+	Get_File(ini, section, file);
 	char *filename;
 	char *object;
 	if (name_len > 0) {
-		Unknown_45A300(ini, section, file);
+		Get_File(ini, section, file);
 		filename = file;
 		if (flags & 0x8) {
 			Unknown_45A340(file);
@@ -701,7 +701,7 @@ RenderStateClass *RenderStateListClass::Unknown_45BC30(INIClass &ini, const char
 		filename = NULL;
 		object = NULL;
 	}
-	RenderStateClass *state = Unknown_45BAB0(id, link_id, flags, object, next_id, duration, bone_path, message);
+	RenderStateClass *state = Add_Render_State_Bone(id, link_id, flags, object, next_id, duration, bone_path, message);	// NAME 2 builder
 	state->Set_Source_Filename(filename);
 	if (initstr != NULL) {
 		state->Unknown_458540(initstr);
@@ -741,11 +741,11 @@ RenderStateListClass::RenderStateListClass(INIClass &ini, const char *section, U
 }
 
 // 0x45C1B0
-RenderStateListClass::RenderStateListClass(RenderStateListClass *source) :
+RenderStateListClass::RenderStateListClass(const RenderStateListClass &source) :
 	Head(NULL),
 	Current(NULL),
-	Source(source),
-	Flags(source->Flags)
+	Source(&source),
+	Flags(source.Flags)
 {
 }
 
@@ -770,31 +770,31 @@ int Unknown45C430Class::Unknown_00(RenderStateListClass *list, INIClass &ini, co
 {
 	int id = ini.Get_Int(section, "ID", index);
 	if (strcmp(type, "object") == 0) {
-		list->Unknown_45AB20(ini, section, id);
+		list->Add_Render_State_Render_Obj(ini, section, id);
 		return(0);
 	}
 	if (strcmp(type, "message") == 0) {
-		list->Unknown_45B280(ini, section, id);
+		list->Add_Render_State_Message(ini, section, id);
 		return(1);
 	}
 	if (strcmp(type, "link") == 0) {
-		list->Unknown_45B390(ini, section, id);
+		list->Add_Render_State_Link(ini, section, id);
 		return(5);
 	}
 	if (strcmp(type, "bone") == 0) {
-		list->Unknown_45BC30(ini, section, id);
+		list->Add_Render_State_Bone(ini, section, id);
 		return(2);
 	}
 	if (strcmp(type, "effect_pass") == 0) {
-		list->Unknown_45B990(ini, section, id);
+		list->Add_Render_State_Effect_Pass(ini, section, id);
 		return(6);
 	}
 	if (strcmp(type, "sound") == 0) {
-		list->Unknown_45B480(ini, section, id);
+		list->Add_Render_State_Sound(ini, section, id);
 		return(3);
 	}
 	if (strcmp(type, "anim") == 0) {
-		list->Unknown_45AD90(ini, section, id);
+		list->Add_Render_State_HAnim(ini, section, id);
 		return(4);
 	}
 	return(-1);
@@ -811,7 +811,7 @@ void RenderStateListClass::Unknown_45C8B0()
 // 0x45C8E0
 void RenderStateListClass::Unknown_45C8E0(int id)
 {
-	RenderStateClass *state = Unknown_45A720(id);
+	RenderStateClass *state = Peek_Render_State(id);	// NAME 2 builder
 	if (state != NULL) {
 		state->Release_Data();
 	}
@@ -828,7 +828,7 @@ void RenderStateListClass::Unknown_45C920()
 // 0x45C950
 void RenderStateListClass::Unknown_45C950(int id)
 {
-	RenderStateClass *state = Unknown_45A720(id);
+	RenderStateClass *state = Peek_Render_State(id);	// NAME 2 builder
 	if (state != NULL) {
 		state->Unknown_10();
 	}
@@ -840,7 +840,7 @@ void RenderStateListClass::Unknown_04(float scale, const Vector3 &hsv)
 	if (Source != NULL) {
 		for (RenderStateClass *source = Source->Head; source != NULL; source = source->Next) {
 			source->Unknown_10();
-			RenderStateClass *state = source->Unknown_04(this);
+			RenderStateClass *state = source->Clone(this);	// NAME 2 builder: the source state's copy in this list
 			state->Unknown_40(scale, hsv);
 			state->Add_To_List(this);
 		}

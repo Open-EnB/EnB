@@ -68,8 +68,8 @@ static Vector2 CloseButtonSize(16.0f, 16.0f);	// 0xBE5A50 (0x531630)  // NAME 3 
 
 
 
-ItemExaminationInterface::ItemExaminationInterface(ClientClass *client, const RefCountPtr<InvDataClass> &item) :	// NAME 2 builder: the class's constructor (the header's tag)
-	SlotInfoInterfaceClass(client, "ITEM_EXAMINATION_MAIN"),
+ItemExaminationInterface::ItemExaminationInterface(SpaceClientClass *client, const RefCountPtr<InvDataClass> &item) :	// NAME 2 builder: the class's constructor (the header's tag)
+	SlotInfoInterface(client, "ITEM_EXAMINATION_MAIN"),
 	Item(item),
 	State(UI_CLOSED)
 {
@@ -78,7 +78,7 @@ ItemExaminationInterface::ItemExaminationInterface(ClientClass *client, const Re
 	Unknown_BE67BC->Load("FA_IEI00.INI");
 	RefCountPtr<VerticalDynamicWindow> left = Create_NEW(new VerticalDynamicWindow(6));	// NAME 1 [left, right]: neutral
 	RefCountPtr<VerticalDynamicWindow> right = Create_NEW(new VerticalDynamicWindow(6));
-	GadgetClass *main_gadget = Get_Main_Gadget();
+	GadgetClass *main_gadget = Peek_Main_Gadget();	// NAME 2 builder
 	FAIL_IF(!main_gadget) return;
 
 	Title = Create_NEW(new ItemExaminationTitleClass());
@@ -126,17 +126,17 @@ SlotDataClass *ItemExaminationInterface::Peek_Slot_Data()
 	return(Item.Peek());
 }
 
-void ItemExaminationInterface::Unknown_54()
+void ItemExaminationInterface::One_Time()
 {
 	Keys.Add(KernelEventClass(0x1B, 0), (void *)1);
-	InterfaceClass::Unknown_54();
+	InterfaceMemberClass::One_Time();
 }
 
 void ItemExaminationInterface::Activate()
 {
 	if (State == UI_CLOSED) {
 		State = 2;
-		SlotInfoInterfaceClass::Activate();
+		SlotInfoInterface::Activate();
 	}
 }
 
@@ -167,7 +167,7 @@ void ItemExaminationInterface::Deactivate()
 		case 1:
 		case 2:
 			State = UI_CLOSED;
-			SlotInfoInterfaceClass::Deactivate();
+			SlotInfoInterface::Deactivate();
 			Title->Clear();
 			Attributes->Clear();
 			Specials->Clear();
@@ -179,9 +179,9 @@ void ItemExaminationInterface::Deactivate()
 	}
 }
 
-void ItemExaminationInterface::Unknown_60()
+void ItemExaminationInterface::Update_Render()
 {
-	SlotInfoInterfaceClass::Unknown_60();
+	SlotInfoInterface::Update_Render();
 }
 
 bool ItemExaminationInterface::Process_Input(int key)
@@ -191,12 +191,12 @@ bool ItemExaminationInterface::Process_Input(int key)
 			Deactivate();
 			return(true);
 	}
-	return(SlotInfoInterfaceClass::Process_Input(key));
+	return(SlotInfoInterface::Process_Input(key));
 }
 
-void ItemExaminationInterface::Unknown_7C(UIViewClass *view, bool arg)
+void ItemExaminationInterface::Change_View(UIViewClass *view, bool arg)
 {
-	InterfaceClass::Unknown_7C(view, arg);
+	InterfaceMemberClass::Change_View(view, arg);
 }
 class SpaceClientClass;	// The callees of Unknown_94 from files the tree does not have yet (interim here, D137)
 

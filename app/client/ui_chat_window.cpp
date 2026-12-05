@@ -55,7 +55,7 @@ inline ChatWinStruct::~ChatWinStruct()
 }
 
 // 0x56F420
-ChatWindowInterface::ChatWindowInterface(SpaceClientClass *client, ChatHistoryClass *history, ChatGadgetClass *edit) :
+ChatWindowInterface::ChatWindowInterface(SpaceClientClass *client, ChatHistoryManager *history, ChatGadgetClass *edit) :  // NAME 2 builder [client 2, edit 2]
 	ChatPanelUIBase(client),
 	ChatHistory(history),
 	EntryGadget(edit),
@@ -114,7 +114,7 @@ ChatWindowInterface::~ChatWindowInterface()
 
 
 // 0x56F780
-void ChatWindowInterface::Unknown_54()
+void ChatWindowInterface::One_Time()
 {
 	FAIL_IF(!Interface_Mesh()) return;
 	UnknownB8 = Create_NEW(new FontSys("Chat_Line", 0, NULL));
@@ -240,20 +240,20 @@ void ChatWindowInterface::Deactivate()
 	EntryGadget->Enable(false);
 	if (UnknownB8->Peek_Scene()) UnknownB8->Remove();
 	EntryCursor->Hide();
-	InterfaceClass::Deactivate();
+	InterfaceMemberClass::Deactivate();
 }
 
 // 0x570260
-void ChatWindowInterface::Unknown_7C(UIViewClass *view, bool arg)
+void ChatWindowInterface::Change_View(UIViewClass *view, bool arg)
 {
-	InterfaceClass::Unknown_7C(view, arg);
+	InterfaceMemberClass::Change_View(view, arg);
 	for (std::vector<ChatWinStruct *>::iterator it = ChatWindows.begin(); it != ChatWindows.end(); it++) {
 		ChatWinStruct *chat_win = *it; SceneClass * const &scene = Scene; chat_win->ChatWindow->Change_Scene(Create_Peek(scene));	// NAME 1 neutral [chat_win, scene]: neutral (D10)
 	}
 }
 
 // 0x570340
-void ChatWindowInterface::Unknown_60()
+void ChatWindowInterface::Update_Render()
 {
 	Unknown_571470(false);
 	for (std::vector<ChatWinStruct *>::iterator it = ChatWindows.begin(); it != ChatWindows.end(); it++) {
@@ -293,7 +293,7 @@ bool ChatWindowInterface::Process_Input(int key)
 {
 	switch (key) {
 		case 1:
-			InterfaceClass::Get_Signal_Map().emit(this, ChatWindowInterfaceEvent(1));
+			InterfaceMemberClass::Get_Signal_Map().emit(this, ChatWindowInterfaceEvent(1));
 			break;
 		case 2:
 			Page_Up(1, 0);
@@ -496,7 +496,7 @@ void ChatWindowInterface::Unknown_571470(bool force)
 			bool insert; FontSys *line = UnknownB8.Peek();
 			edit->Unknown_65EBF0(buffer, sizeof(buffer), cursorpos, insert);
 			int width = (int)(Viewport.Rect.Right - Viewport.Rect.Left);
-			char *text = UnknownTextGadgetClass::Wrap_Text(buffer, (float)width, line->Font, cursorpos); UnknownB8->Change_Text(text, 0);	// NAME 3 agree qwen+sonnet
+			char *text = FontSysEditGadget::Wrap_Text(buffer, (float)width, line->Font, cursorpos); UnknownB8->Change_Text(text, 0);	// NAME 3 agree qwen+sonnet
 			Vector3 position(Viewport.Rect.Left, (Viewport.Rect.Top - Viewport.Rect.Bottom) * 0.5f + Viewport.Rect.Bottom, 0.0f);
 			UnknownB8->Set_Position(position);
 			EntryCursor->Unknown_685AB0(UnknownB8, cursorpos, insert, false);

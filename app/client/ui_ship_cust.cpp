@@ -40,8 +40,8 @@
 
 
 #include "..\input\input.h"	// Unknown_42ECF0 / Unknown_42EC60 (input.cpp)
-// The control keys (0x10 bytes) and InterfaceClass +0x4C's list, as ui_shipcust.cpp declares them
-#include "control_key_list.h"	// ControlKeyListClass: InterfaceClass +0x4C (Add 0x721E60, Remove 0x721EF0), keyed by kernel.h's KernelEventClass
+// The control keys (0x10 bytes) and InterfaceMemberClass +0x4C's list, as ui_shipcust.cpp declares them
+#include "control_key_list.h"	// ControlKeyListClass: InterfaceMemberClass +0x4C (Add 0x721E60, Remove 0x721EF0), keyed by kernel.h's KernelEventClass
 
 
 
@@ -121,7 +121,7 @@ typedef SignalBaseClass::MemberCallback<GadgetClass, StarbaseShipCustomizeInterf
 
 // @0x6181B0
 StarbaseShipCustomizeInterface::StarbaseShipCustomizeInterface(UIViewClass *view, LayerClass &layer) :	// a reference: retail's ...@PAVUIViewClass@@AAVLayerClass@@@Z (thunk order, IM3 / N1)
-	Unknown5BB320Class(new UIMeshClass("BUY_SHIP01", 1), view, layer),
+	MeshInterfaceClass(new UIMeshClass("BUY_SHIP01", 1), view, layer),
 	SBaseView(view->Unknown_30()),
 	Unknown234(false),
 	Unknown235(false),
@@ -187,7 +187,7 @@ StarbaseShipCustomizeInterface::~StarbaseShipCustomizeInterface()
 
 
 // @0x618CA0
-void StarbaseShipCustomizeInterface::Unknown_54()
+void StarbaseShipCustomizeInterface::One_Time()
 {
 	SBaseView->Unknown_69DC40();
 	InterfaceSortScopeClass sort(this);
@@ -206,7 +206,7 @@ void StarbaseShipCustomizeInterface::Unknown_54()
 	DecalLibrary->Load("decal_textures.ini", "decal_swatches.ini", "secret_decal_textures.ini");
 	KeyList.Add(KernelEventClass(0x1B), (void *)0x1B);
 	Initialize();
-	Unknown_7C((UIViewClass *)SBaseView, true);
+	Change_View((UIViewClass *)SBaseView, true);
 	Unknown_61BD80(Page);
 	Unknown_61E8E0(1);
 	TheDX8MeshRenderer.Invalidate();
@@ -218,7 +218,7 @@ void StarbaseShipCustomizeInterface::Unknown_54()
 }
 
 // @0x6193A0
-void StarbaseShipCustomizeInterface::Unknown_60()
+void StarbaseShipCustomizeInterface::Update_Render()
 {
 	if (NameGadget) {
 		bool changed = NameGadget->Dirty;
@@ -237,7 +237,7 @@ void StarbaseShipCustomizeInterface::Unknown_60()
 	Unknown_61DF80();
 	Unknown_61B170();
 	Unknown_61E8E0(0);
-	Unknown5BB320Class::Unknown_60();
+	MeshInterfaceClass::Update_Render();
 }
 
 
@@ -274,14 +274,14 @@ bool StarbaseShipCustomizeInterface::Process_Input(int key)
 			return(false);
 		case 5:
 			SoundLibrary::Play_2D_Sound("Login_Mouse_Click", 2);
-			if (NameGadget) { NameGadget->Unknown_74(false); }
+			if (NameGadget) { NameGadget->Activate(false); }
 			Unknown_61EF60();
 			return(true);
 		case 6: case 0x1B:
 			SoundLibrary::Play_2D_Sound("Login_Mouse_Click", 2);
 			Unknown23C = 0;
 			Unknown239 = true;
-			if (NameGadget) { NameGadget->Unknown_74(false); }
+			if (NameGadget) { NameGadget->Activate(false); }
 			return(true);
 		case 8:
 			SoundLibrary::Play_2D_Sound("ButtonClick02.wav", 2);
@@ -418,7 +418,7 @@ bool StarbaseShipCustomizeInterface::Process_Input(int key)
 			} else {
 				NameGadget->Set_Text(NULL, 0);
 			}
-			NameGadget->Unknown_74(true);
+			NameGadget->Activate(true);
 			delete text;
 			return(false);
 		}
@@ -728,12 +728,12 @@ void StarbaseShipCustomizeInterface::Unknown_61A4D0()
 	}
 	if (SBaseView->Unknown34->Active && !Unknown235) {
 		Unknown235 = true;
-		Unknown_61AC20(false);
+		Enable_Buttons(false);
 		return;
 	}
 	if (!SBaseView->Unknown34->Active && Unknown235) {
 		Unknown235 = false;
-		Unknown_61AC20(true);
+		Enable_Buttons(true);
 		Update_Button_States();
 	}
 
@@ -741,7 +741,7 @@ void StarbaseShipCustomizeInterface::Unknown_61A4D0()
 	Gadgets.size(); Gadgets.size(); Gadgets.size(); Gadgets.size(); }	// device (D302): dead-read, holds 0x61A4D0 0x6209D0; D272 budget device: 4 dead Gadgets.size() reads with Is_Pressed_Id on Group 1 and inlined Unknown_61BC50(0) match the client's inline cuts (map::insert out of line at lookups 1..4, _Tree::begin 0x61FBE0 and _Min 0x6209D0 out of line, _Inc inlined)
 
 // @0x61AC20
-void StarbaseShipCustomizeInterface::Unknown_61AC20(bool on)
+void StarbaseShipCustomizeInterface::Enable_Buttons(bool on)	// NAME 5 thunk confirmed; was Unknown_61AC20
 {
 	std::map<int, StarbaseShipCustGadgetStruct>::iterator it = Gadgets.begin();
 	while (it != Gadgets.end()) {
@@ -1320,7 +1320,7 @@ void StarbaseShipCustomizeInterface::Unknown_61BD80(int page)
 			Unknown_61ADA0(0x30, "PAN", NULL, 0, 0);
 			Unknown_61ADA0(0x31, "TURN", NULL, 0, 0);
 			Unknown_61B760();
-			NameGadget = new UnknownTextGadgetClass(this, 0x19, "NAME_buy_ship04", InterfaceMesh->Peek_Object(), TEXT_GADGET_FLAGS | Unknown_B08CB8, 0);
+			NameGadget = new FontSysEditGadget(this, 0x19, "NAME_buy_ship04", InterfaceMesh->Peek_Object(), TEXT_GADGET_FLAGS | Unknown_B08CB8, 0);
 			NameGadget->Unknown78 = 10.0f;
 			NameGadget->Unknown_28(Layer);
 			Unknown64.Unknown_6870E0(NameGadget, 0x35, Get_View(), 1, 0);
@@ -2140,15 +2140,15 @@ void StarbaseShipCustomizeInterface::Unknown_61F1D0()
 	client->Send_Packet(&StarbaseReqPacketClass(id, 11, 0));
 }
 
-// NOT EXACT: functional (D64; residue 101, 0.59, since its dead read went (D302); with it 0.78: the second copy's ShipCustPartClass::operator= 0x619320 out of line)
+// NOT EXACT: register-only (residue 5: the first style loop's esi / edi swapped; the environment map's client read through Unknown65B810ViewClass::Get_Client() spends the one unit after the second copy that sends its ShipCustPartClass::operator= 0x619320 out of line, as D6's removed dead read did; IB 2026-12-04)
 // @0x61F250
-void StarbaseShipCustomizeInterface::Unknown_61F250(ShipCustomizationDesc *desc, ShipRecustomizationCostClass *cost, int a, int b, int c, int d)	// NAME 1 neutral
+void StarbaseShipCustomizeInterface::Start_Recustomize(ShipCustomizationDesc *desc, ShipRecustomizationCostClass *cost, int hull, int wing, int profession, int engine)
 {
-	HullVariant = a;
+	HullVariant = hull;
 	Unknown334 = true;
-	WingVariant = b;
-	ProfessionVariant = c;
-	EngineVariant = d;
+	WingVariant = wing;
+	ProfessionVariant = profession;
+	EngineVariant = engine;
 	OriginalDesc = *desc;
 	Desc = *desc;
 	if (Desc.Selected_Decal != 0x7FFFFFF) {
@@ -2156,7 +2156,7 @@ void StarbaseShipCustomizeInterface::Unknown_61F250(ShipCustomizationDesc *desc,
 	}
 	RecustomizationCost = *cost;
 	Unknown_61AFC0();
-	Unknown_6211D0(SBaseView->Client->Peek_Environment_Map_Manager());
+	Unknown_6211D0(SBaseView->Get_Client()->Peek_Environment_Map_Manager());
 	Unknown_61F180();
 	Unknown_621390(Unknown318, DecalLibrary);
 	Unknown_61F180();
@@ -2194,7 +2194,7 @@ void StarbaseShipCustomizeInterface::Unknown_61E880(const char *name)
 // Its window: the constructor 0x6181B0 ('BUY_SHIP01', called from sbaseview.cpp's 0x69F8F0), the settings'
 // constructor 0x618500 (shipcust_desc.h's inline; this object's out-of-line copy is the constructor's ??_H target),
 // the deleting destructor 0x618540, the map's destructor 0x618570, the destructor 0x6186A0, decal.h's 0x618A50 /
-// 0x618C10, slot +0x54 0x618CA0 (InterfaceClass's after-construction call, not a constructor), the part's
+// 0x618C10, slot +0x54 0x618CA0 (InterfaceMemberClass's after-construction call, not a constructor), the part's
 // constructor 0x6191F0, decal.h's 0x619280, the part's assignment 0x619320, then the class's functions from 0x6193A0
 // to 0x61F690, the map's template copies 0x61F760-0x620B30 and the static initialiser 0x620CA0.
 // The members follow the constructor 0x6181B0 (its stores) and the destructor's EH states (+0x240, the map, +0x304,

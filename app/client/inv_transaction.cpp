@@ -50,7 +50,7 @@ void InvTransactionClass::Unknown_6908E0(UIViewClass *view)	// NAME 1 neutral [v
 	DropQuery = 0;
 	View = view ? view->Unknown_20() : 0;
 	if (View) {
-		QuantityGadget = new SelectGadgetClass(View, 0);
+		QuantityGadget = new SelectionGadgetClass(View, 0);
 		QuantityGadget->Set_First_Sort_Group(true);
 		QuantityGadget->Enable(false);
 		LayerClass layer((SceneClass *)View->Unknown_50(), (CameraClass *)View->Unknown_54());

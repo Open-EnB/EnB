@@ -48,11 +48,11 @@ class MemoryConnectionClass : public ConnectionClass	// NAME 1: after the file m
 public:
 	private: MemoryConnectionClass(); public:										// 0x826480
 	virtual ~MemoryConnectionClass();								// +0x00 0x8264B0 / 0x8264E0
-	virtual bool Send_Message(PacketClass *packet);				// +0x04 0x826550 (asserts: not supported)
-	virtual bool Send_Packet(UnknownPacketBaseClass *vp);						// +0x08 0x826580
-	virtual UnknownPacketBaseClass *Receive();									// +0x0C 0x8266A0
+	virtual bool Send_Packet(VirtualPacketClass *vp);						// +0x08 0x826580  // NAME 5 thunk confirmed [vp 2]
+	virtual bool Send_Packet(PacketClass *packet);				// +0x04 0x826550 (asserts: not supported)  // NAME 5 thunk confirmed [packet 2]; was Send_Message
+	virtual VirtualPacketClass *Receive_Packet();									// +0x0C 0x8266A0  // NAME 5 thunk confirmed; was Receive
 	virtual bool Is_Connected();									// +0x18 0x826760: the other end still open
-	virtual bool Disconnect();										// +0x1C 0x8267C0
+	virtual bool Close();										// +0x1C 0x8267C0  // NAME 5 thunk confirmed; was Disconnect
 	virtual bool Is_Dead();											// +0x20 0x826790
 	virtual bool Unknown_30(int option, int *data);					// +0x30 0x826D00: 0 / 1 get, 2 / 3 set the send / receive delay
 

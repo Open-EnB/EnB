@@ -27,6 +27,7 @@ template<class T> class DeltaItemArrayClass : public DeltaContainer	// NAME 3 ag
 public:
 	DeltaItemArrayClass(const char *name, unsigned int count);
 	~DeltaItemArrayClass();
+	T *Get_Item(int index) const { return((T *)Items[index]); }	// (inline) the index-th item, typed; measured, not attested (an inline-only member has no thunk slot): GroupInterface 0x596770 reads the group's five members through one inline level over the element read (in place: six inline decisions wrong, res 174; an int index, unsigned res 113); identical code at the 12 exact functions measured through it, ui_faction 0x58DC20 154 -> 68  // device (D302): inline-helper, holds 0x596770 0x598920  // NAME 2 builder [index 2]: what it returns
 
 	static int UnknownGlobal;	// the per-class global at +0x04 (0xB00F54's: 0xC41624)
 };
@@ -42,7 +43,6 @@ template<class T> DeltaItemArrayClass<T>::~DeltaItemArrayClass()
 		delete Items[i];
 	}
 }
-
 
 
 

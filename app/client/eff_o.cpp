@@ -51,7 +51,7 @@ static char *Effect_Class_Names[] = {"RObjLookAtEffect", "RObjEffect", "WarpEffe
 static inline int Unknown_Time(const ClientClass *client) { return(client->CurrentTime); }	// NAME 1 [Unknown_Time]: neutral (D10): the client clock as the link calls read it (evaluated before the other arguments)
 
 // 0x6E6710
-EffectClass::EffectClass(ClientClass *client, unsigned id, unsigned start_time, unsigned duration, unsigned cycle_time) :
+EffectClass::EffectClass(ClientClass *client, int id, unsigned start_time, unsigned duration, unsigned cycle_time) :
 	Client(client),
 	StartTime(start_time),
 	CycleTime(cycle_time),
@@ -226,7 +226,7 @@ void EffectClass::Unknown_6E6E30()
 }
 
 // 0x6E6ED0
-void EffectClass::Unknown_6E6ED0(CameraClass *camera)
+void EffectClass::Set_Camera(CameraClass *camera)
 {
 	// (Add_Effect's camera, or the linking effect's own: 0x6E78A0)
 	REF_PTR_SET(Camera, camera);
@@ -348,7 +348,7 @@ void EffectClass::Unknown_6E73F0(const char *name, bool sfx_2d, float radius, in
 }
 
 // 0x6E74B0
-void EffectClass::Unknown_6E74B0(SceneClass *scene)
+void EffectClass::Set_Scene(SceneClass *scene)
 {
 	// (Add_Effect's scene, or the linking effect's own: 0x6E78A0)
 	if (scene != Scene) {
@@ -363,7 +363,7 @@ void EffectClass::Unknown_6E74B0(SceneClass *scene)
 }
 
 // 0x6E7540
-UnaryEffectClass::UnaryEffectClass(ClientClass *client, unsigned id, unsigned start_time, unsigned duration, unsigned cycle_time) :
+UnaryEffectClass::UnaryEffectClass(ClientClass *client, int id, unsigned start_time, unsigned duration, unsigned cycle_time) :
 	EffectClass(client, id, start_time, duration, cycle_time),
 	SourceObject(NULL),
 	SourceNode(NULL),
@@ -532,8 +532,8 @@ void UnaryEffectClass::Unknown_24(int next)
 {
 	EffectClass *link = (next == 0) ? StartLink : NextLink;
 	if (link) {
-		link->Unknown_6E74B0(Scene);
-		link->Unknown_6E6ED0(Camera);
+		link->Set_Scene(Scene);
+		link->Set_Camera(Camera);
 		if ((bool)Flag.Unknown2) {
 			link->Unknown_6E6E30();
 		}
@@ -572,7 +572,7 @@ void UnaryEffectClass::Unknown_6E7AA0()
 }
 
 // 0x6E7D70
-BinaryEffectClass::BinaryEffectClass(ClientClass *client, unsigned id, unsigned start_time, unsigned duration, unsigned cycle_time) :
+BinaryEffectClass::BinaryEffectClass(ClientClass *client, int id, unsigned start_time, unsigned duration, unsigned cycle_time) :
 	EffectClass(client, id, start_time, duration, cycle_time),
 	SourceObject(NULL),
 	TargetObject(NULL),
@@ -783,8 +783,8 @@ void BinaryEffectClass::Unknown_24(int next)
 {
 	EffectClass *link = (next == 0) ? StartLink : NextLink;
 	if (link) {
-		link->Unknown_6E74B0(Scene);
-		link->Unknown_6E6ED0(Camera);
+		link->Set_Scene(Scene);
+		link->Set_Camera(Camera);
 		if ((bool)Flag.Unknown2) {
 			link->Unknown_6E6E30();
 		}

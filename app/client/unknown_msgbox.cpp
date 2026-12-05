@@ -1,4 +1,4 @@
-// Earth & Beyond client (reconstruction): the views' message box, sclient.h's ViewUnknown34Class (client 0x587570-0x589D20).
+// Earth & Beyond client (reconstruction): the views' message box, sclient.h's DialogBoxInterface (client 0x587570-0x589D20).
 // File PROVISIONAL (D137): no string; after the gadget run 0x585780- and before ui_dynamicwindow.cpp (0x58A030). Notes at the end.
 
 #include "sclient.h"
@@ -24,8 +24,8 @@
 #include <string.h>
 #include <stdio.h>
 
-// InterfaceClass +0x4C's key list (control_key_list.cpp): as ui_avsel.cpp's
-#include "control_key_list.h"	// ControlKeyListClass: InterfaceClass +0x4C (Add 0x721E60, Remove 0x721EF0), keyed by kernel.h's KernelEventClass
+// InterfaceMemberClass +0x4C's key list (control_key_list.cpp): as ui_avsel.cpp's
+#include "control_key_list.h"	// ControlKeyListClass: InterfaceMemberClass +0x4C (Add 0x721E60, Remove 0x721EF0), keyed by kernel.h's KernelEventClass
 #include "..\shared\ro_funcs.h"	// Unknown_497240
 #include "unknown_msgbox.h"	// its own: Unknown_589CA0
 
@@ -50,8 +50,8 @@ ViewUnknown34MessageStruct::~ViewUnknown34MessageStruct()
 }
 
 // 0x5875C0
-ViewUnknown34Class::ViewUnknown34Class(UIViewClass *view, const LayerClass &layer) :
-	InterfaceClass(view, layer.Peek_Scene()),
+DialogBoxInterface::DialogBoxInterface(UIViewClass *view, const LayerClass &layer) :  // NAME 5 thunk confirmed
+	InterfaceMemberClass(view, layer.Peek_Scene()),
 	HasOptions(false),
 	FollowMouse(false),
 	HideOnKey(false),
@@ -87,7 +87,7 @@ ViewUnknown34Class::ViewUnknown34Class(UIViewClass *view, const LayerClass &laye
 }
 
 // 0x587A10
-ViewUnknown34Class::~ViewUnknown34Class()
+DialogBoxInterface::~DialogBoxInterface()  // NAME 5 thunk confirmed
 {
 	Flush_Queue();
 	Deactivate();
@@ -111,7 +111,7 @@ ViewUnknown34Class::~ViewUnknown34Class()
 }
 
 // 0x587D50
-void ViewUnknown34Class::Unknown_587D50()
+void DialogBoxInterface::Unknown_587D50()  // NAME 1 neutral
 {
 	char name[32];
 	char info[32];
@@ -168,7 +168,7 @@ void ViewUnknown34Class::Unknown_587D50()
 }
 
 // 0x588340
-void ViewUnknown34Class::Unknown_588340()
+void DialogBoxInterface::Unknown_588340()  // NAME 1 neutral
 {
 	int i;
 	for (i = 0; i < OptionCount; i++) {
@@ -203,7 +203,7 @@ void ViewUnknown34Class::Unknown_588340()
 }
 
 // 0x588480
-void ViewUnknown34Class::Activate()
+void DialogBoxInterface::Activate()
 {
 	if (!Active && HasOptions) {
 		LocalInterfaceSort sort(Layer.Peek_Scene(), true);
@@ -226,15 +226,15 @@ void ViewUnknown34Class::Activate()
 		if (HTML) {
 			BrowserDelay = 3;
 		}
-		InterfaceClass::Activate();
+		InterfaceMemberClass::Activate();
 	}
 }
 
 // 0x588640
-void ViewUnknown34Class::Deactivate()
+void DialogBoxInterface::Deactivate()
 {
 	if (Active) {
-		InterfaceClass::Deactivate();
+		InterfaceMemberClass::Deactivate();
 		if (HTML) {
 			Unknown_7CA2D0()->Unknown_7CB240(7);
 		}
@@ -259,7 +259,7 @@ void ViewUnknown34Class::Deactivate()
 }
 
 // 0x588870
-void ViewUnknown34Class::Update_Browser()
+void DialogBoxInterface::Update_Browser()
 {
 	if (Active && HTML) {
 		if (BrowserDelay) {
@@ -280,7 +280,7 @@ void ViewUnknown34Class::Update_Browser()
 }
 
 // 0x588A20
-bool ViewUnknown34Class::Process_Input(int key)
+bool DialogBoxInterface::Process_Input(int key)
 {
 	if (key) {
 		if (HideOnKey) {
@@ -295,7 +295,7 @@ bool ViewUnknown34Class::Process_Input(int key)
 }
 
 // 0x588A70
-void ViewUnknown34Class::Unknown_588A70(const char *type, bool follow_mouse, const char *text, int width, bool hide_on_key, bool flush)
+void DialogBoxInterface::Unknown_588A70(const char *type, bool follow_mouse, const char *text, int width, bool hide_on_key, bool flush)  // NAME 1 neutral
 {
 	if (_stricmp(type, "HTML") == 0) {
 		HTML = true;
@@ -311,7 +311,7 @@ void ViewUnknown34Class::Unknown_588A70(const char *type, bool follow_mouse, con
 		Flush_Queue();
 		Deactivate();
 	}
-	if (Active) {
+	if (Is_Active()) {
 		Queue_Message(type, follow_mouse, text, width, hide_on_key);
 		return;
 	}
@@ -321,15 +321,15 @@ void ViewUnknown34Class::Unknown_588A70(const char *type, bool follow_mouse, con
 	if (text && width) {
 		Set_Message_Text(text, width);
 	}
-	// (three dead reads of the queue's front: they spend the inline budget the client's source spent, so the appends' _Eos
-	// and the flush's ~message / _Freefront stay out of line as in the client; they emit no code)
-	Queue.front();
-	Queue.front();
-	Queue.front();
+	// (three statement-level inline units after the flush keep the appends' _Eos and the flush's ~message / _Freefront
+	// out of line as in the client: the two Is_Active() tests are two; one dead read of the queue's front is the third)
+	Queue.front();	// device (D302): dead-read x1, holds 0x588A70
+
+
 	FollowMouse = follow_mouse;
 	Activate();
 	SoundLibrary::Play_2D_Sound("Roll_Select02b.wav", 2);
-	if (Active) {
+	if (Is_Active()) {
 		HideOnKey = hide_on_key;
 	}
 }
@@ -341,7 +341,7 @@ RefCountPtr<FontSys> Unknown_589CA0(const RefCountPtr<RenderObjClass> &robj)	// 
 }
 
 // 0x588DC0
-void ViewUnknown34Class::Set_Message_Text(const char *text, int width)
+void DialogBoxInterface::Set_Message_Text(const char *text, int width)
 {
 	RefCountPtr<FontSys> first = Unknown_589CA0(((DynamicWindowRenderObjectClass *)Headers[0])->Get_Render_Object());
 	RefCountPtr<Font32Bit> *font = &first->Font;	// (FontSys::Font held as a RefCountPtr: the client loads the font before the text through a local)
@@ -371,7 +371,7 @@ void ViewUnknown34Class::Set_Message_Text(const char *text, int width)
 }
 
 // 0x5890B0
-int ViewUnknown34Class::Unknown_5890B0(const char *button)
+int DialogBoxInterface::Unknown_5890B0(const char *button)  // NAME 1 neutral
 {
 	if (button && strcmp(Type, button) != 0) {
 		return(0);
@@ -382,7 +382,7 @@ int ViewUnknown34Class::Unknown_5890B0(const char *button)
 }
 
 // 0x589140
-void ViewUnknown34Class::Queue_Message(const char *type, bool follow_mouse, const char *text, int width, bool hide_on_key)
+void DialogBoxInterface::Queue_Message(const char *type, bool follow_mouse, const char *text, int width, bool hide_on_key)  // NAME 2 builder [type 2, follow_mouse 2, text 2, width 2, hide_on_key 2]
 {
 	ViewUnknown34MessageStruct *message = new ViewUnknown34MessageStruct;
 	message->Type = nstrdup(type);
@@ -396,7 +396,7 @@ void ViewUnknown34Class::Queue_Message(const char *type, bool follow_mouse, cons
 }
 
 // 0x5893F0
-ViewUnknown34MessageStruct *ViewUnknown34Class::Pop_Message()
+ViewUnknown34MessageStruct *DialogBoxInterface::Pop_Message()
 {
 	ViewUnknown34MessageStruct *message = NULL;
 	if (!Queue.empty()) {
@@ -407,7 +407,7 @@ ViewUnknown34MessageStruct *ViewUnknown34Class::Pop_Message()
 }
 
 // 0x589530
-void ViewUnknown34Class::Flush_Queue()
+void DialogBoxInterface::Flush_Queue()
 {
 	while (!Queue.empty()) {
 		delete Queue.front();
@@ -416,7 +416,7 @@ void ViewUnknown34Class::Flush_Queue()
 }
 
 // 0x5896C0
-void ViewUnknown34Class::Unknown_5896C0(const char *type)
+void DialogBoxInterface::Unknown_5896C0(const char *type)  // NAME 1 neutral
 {
 	if (type && strcmp(Type, type) == 0) {
 		Deactivate();
@@ -424,7 +424,7 @@ void ViewUnknown34Class::Unknown_5896C0(const char *type)
 }
 
 // 0x589740
-const char *ViewUnknown34Class::Get_Font_Name(INIClass &ini)
+const char *DialogBoxInterface::Get_Font_Name(INIClass &ini)
 {
 	const char *font = "DIALOG_INFO";
 	StringClass str;
@@ -443,7 +443,7 @@ const char *ViewUnknown34Class::Get_Font_Name(INIClass &ini)
 }
 
 // 0x5898F0
-bool ViewUnknown34Class::Unknown_5898F0(float x, float y)
+bool DialogBoxInterface::Unknown_5898F0(float x, float y)  // NAME 1 neutral
 {
 	if (Active) {
 		for (int i = 0; i < OptionCount; i++) {

@@ -1,0 +1,17 @@
+HYPOTHESIS = ("IB b2 (0x63E770): b1: statement units move nothing (template conversions). Shapes not in the attempts rows: "
+              "found declared before the loop and assigned (default ctor + the conversion + operator=), found declared "
+              "default and assigned in the loop, the key in a named local (the client copies entry->ID to a stack slot)")
+FILE = 'app/client/ui_starbase.cpp'
+SYMBOL = 'StarbaseInterface::Unknown_63E770'
+ADDRESS = 0x63E770
+F = "\t\tUIStarbaseUnknownD4Map::const_iterator found = Find_Entry(UnknownD4, entry->ID);\t// NAME 2 builder\n"
+TOP = "\tstd::list<UIStarbaseUnknownECStruct *>::iterator it = UnknownEC.begin();\n"
+FORMS = {
+    'outer_assign': [(TOP, "\tstd::list<UIStarbaseUnknownECStruct *>::iterator it = UnknownEC.begin(); UIStarbaseUnknownD4Map::const_iterator found;\n"),
+                     (F, "\t\tfound = UnknownD4.find(entry->ID);\n")],
+    'inner_assign': [(F, "\t\tUIStarbaseUnknownD4Map::const_iterator found; found = UnknownD4.find(entry->ID);\n")],
+    'key_local': [(F, "\t\tunsigned int id = entry->ID; UIStarbaseUnknownD4Map::const_iterator found = UnknownD4.find(id);\n")],
+    'key_local_layer': [(F, "\t\tunsigned int id = entry->ID; UIStarbaseUnknownD4Map::const_iterator found = Find_Entry(UnknownD4, id);\n")],
+    'outer_assign_key': [(TOP, "\tstd::list<UIStarbaseUnknownECStruct *>::iterator it = UnknownEC.begin(); UIStarbaseUnknownD4Map::const_iterator found;\n"),
+                         (F, "\t\tunsigned int id = entry->ID; found = UnknownD4.find(id);\n")],
+}

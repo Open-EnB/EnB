@@ -1,0 +1,29 @@
+HYPOTHESIS = ("IB o1 (0x600000): NM's count lever. D4 removed 3 dead reads near the end (case 0x10: 2 begin() at 4104, "
+              "1 size() at 4109; 167 -> 259 / 260 alone) and 8 at the top. The three boxes read through the plain member "
+              "UnknownBC->Unknown34 (lines 4082 / 4099 / 4108, RG night's member reads chosen under the dead reads) are the "
+              "same count near the same place: back through the existing inline accessors (FA's lever), each subset")
+FILE = 'app/client/ui_registration.cpp'
+SYMBOL = 'RegistrationInterface::On_Complete'
+ADDRESS = 0x600000
+A = ("\t\t\t\t\tUnknown1D5 = false;\n\t\t\t\t\tUnknownBC->Unknown34->Unknown_588A70(\"OK\", 0, Unknown390.Unknown14.c_str()",
+     "\t\t\t\t\tUnknown1D5 = false;\n\t\t\t\t\tUnknownBC->%s->Unknown_588A70(\"OK\", 0, Unknown390.Unknown14.c_str()")
+B = ("\t\t\tUnknownBC->Unknown34->Unknown_588A70(\"OK\", 0, \"An Internal Error has occured.  Please try again.\", 0x140, 0, 0);\n\t\t\tUnknown_5F8560();\n\t\t\treturn;",
+     "\t\t\tUnknownBC->%s->Unknown_588A70(\"OK\", 0, \"An Internal Error has occured.  Please try again.\", 0x140, 0, 0);\n\t\t\tUnknown_5F8560();\n\t\t\treturn;")
+C = ("\t\t\tUnknownBC->Unknown34->Unknown_588A70(\"OK\", 0, \"An Internal Error has occured.  Please try again.\", 0x140, 0, 0);\n\t\t\tUnknown_5F8560();\n\t\t\tbreak;",
+     "\t\t\tUnknownBC->%s->Unknown_588A70(\"OK\", 0, \"An Internal Error has occured.  Please try again.\", 0x140, 0, 0);\n\t\t\tUnknown_5F8560();\n\t\t\tbreak;")
+def e(pair, acc):
+    return (pair[0], pair[1] % acc)
+G = "Get_Unknown34()"
+M = "Get_Message_Box()"
+FORMS = {
+    'g_abc': [e(A, G), e(B, G), e(C, G)],
+    'g_a': [e(A, G)],
+    'g_b': [e(B, G)],
+    'g_c': [e(C, G)],
+    'g_bc': [e(B, G), e(C, G)],
+    'g_ac': [e(A, G), e(C, G)],
+    'g_ab': [e(A, G), e(B, G)],
+    'm_abc': [e(A, M), e(B, M), e(C, M)],
+    'm_bc': [e(B, M), e(C, M)],
+    'm_c': [e(C, M)],
+}

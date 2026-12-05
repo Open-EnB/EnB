@@ -92,7 +92,7 @@ public:
 	virtual int Unknown_5C() { return(0); }				// +0x5C 0x678800
 
 	// the inline accessors ui_login.cpp reads the view through
-	ViewUnknown34Class *Get_Message_Box() { return(Unknown34); }	// NAME 3 agree qwen+sonnet; was Get_Unknown034: neutral (D10)
+	DialogBoxInterface *Get_Message_Box() { return(Unknown34); }	// NAME 3 agree qwen+sonnet; was Get_Unknown034: neutral (D10)
 	AvatarClass *Get_Unknown198() { return(NarratorRObj); }	// NAME 1: neutral (D10)
 	int Get_Previous_Mode() { return(PreviousMode); }		// NAME 3 agree qwen+sonnet; was Get_Unknown1B0: neutral (D10)
 	RenderObjClass *Peek_Model() { return(ViewRObjs[0]); }	// NAME 1: neutral (D10), as ui_avatr.cpp's
@@ -177,7 +177,7 @@ public:
 	AvatarClass *PlatformAvatars[2];			// +0x1A4 (avatar.cpp's, as +0x194)	// NAME 3 agree qwen+sonnet; was Unknown1A4
 	int Mode;											// +0x1AC (0x67A370's FAIL_IF 'mode')  // NAME 2: the FAIL_IF's
 	int PreviousMode;										// +0x1B0 the mode before (0x622180's screen tests it for 5)	// NAME 3 agree qwen+sonnet; was Unknown1B0
-	InterfaceClass *CurrentInterface;							// +0x1B4 the mode's screen (0x679160)	// NAME 3 agree qwen+sonnet; was Unknown1B4
+	InterfaceMemberClass *CurrentInterface;							// +0x1B4 the mode's screen (0x679160)	// NAME 3 agree qwen+sonnet; was Unknown1B4
 	RenderObjClass *ViewRObjs[5];						// +0x1B8 (0x67AB20's G_ASSERT 'ViewRObjs[type]'; +0x1C8 has the 'platform' bone)  // NAME 2 builder: the assert's
 	bool Unknown1CC[5];									// +0x1CC (tsk_login.cpp sets [1]..[4]; 0x67A250 clears them)
 	CharacterViewUnknown1D4Struct Animations[5];		// +0x1D4	// NAME 3 agree qwen+sonnet; was Unknown1D4

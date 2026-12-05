@@ -371,7 +371,7 @@ bool TCPConnectionClass::Is_Connected()
 	return(false);
 }
 
-bool TCPConnectionClass::Disconnect()
+bool TCPConnectionClass::Close()
 {
 	if (Handle != 0) {
 		TCPManager.cancelConnect(Handle);
@@ -397,9 +397,9 @@ unsigned int TCPConnectionClass::Get_Address()
 	return(ip);
 }
 
-void TCPConnectionClass::Close()
+void TCPConnectionClass::Close_Connection()
 {
-	Disconnect();
+	Close();
 }
 
 
@@ -525,7 +525,7 @@ int TCPConnectionClass::Transport_Read(void *buf, int len)
 		ReceiveRC4.RC4((unsigned char *)buf, count);
 	}
 	if (count == 0) {
-		Disconnect();
+		Close();
 		return(-1);
 	}
 	return(count == -1 ? 0 : count);
@@ -895,7 +895,7 @@ ConnectionClass *TCPListenerClass::Get_Completed_Connection()
 **	  the scalar destructor 0x828DB0, the constructor by address 0x828DE0, the destructor
 **	  0x828EC0, Connect 0x828F90 (assert 'Con == 0', line 119), Try_Connect 0x8290A0, the RSA key
 **	  exchange 0x829180 (assert 'TCP', line 358; 'CONNECT RSA EXCH FAILED: %d : %d'),
-**	  Is_Connected 0x829930, Disconnect 0x829960, Get_Address 0x8299D0, Close 0x829A10,
+**	  Is_Connected 0x829930, Close 0x829960, Get_Address 0x8299D0, Close_Connection 0x829A10,
 **	  Transport_Write 0x829A30 (line 440), Transport_Read 0x829BC0 (line 518), the constructor over an
 **	  accepted socket 0x829C80 (line 564), two members with no caller 0x829E00 / 0x829E30; the listener 0x829E50-0x82AA10 (lines 645-780, the
 **	  server's): the constructor 0x829E50 (the key file), destructor, Listen 0x82A470 (functional), Stop, Accept and

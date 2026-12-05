@@ -4,7 +4,7 @@
 #ifndef UI_MOUNT_H  // NAME 1 [ui_mount.h]: provisional header name for ui_mount.cpp
 #define UI_MOUNT_H
 
-#include "ui_inv.h"		// UIInvClass, ui_inv.cpp's inventory window base
+#include "ui_inv.h"		// InventoryInterface, ui_inv.cpp's inventory window base
 #include "sclient.h"
 
 class CameraClass;
@@ -27,12 +27,12 @@ struct UIMountPointStruct	// NAME 1: neutral (D10)
 
 // The mount points window (0x404 bytes, tables 0xAF3DE8 / 0xAF3DDC / 0xAF3DD0; 0x58B680 makes it): the player ship's
 // mount bones (Inventory.MountBoneNames on Inventory.EquipMountModel) projected through the camera, a button at each
-class UIMountClass : public UIInvClass  // NAME 3 agree qwen+sonnet: (2 d24) / class-from-file (D24) for ui_mount.cpp
+class MountEquipInterface : public InventoryInterface  // NAME 5 thunk confirmed; was UIMountClass: 6 of 13 slots land, chance 3.4e-11 over 22,164 (NS 2026-12-04)
 {
 public:
-	UIMountClass(SpaceClientClass *client, CameraClass *camera, int kind, int unused);	// 0x5C73B0 (deleting 0x5C7470; 0x58B680 passes 0 last)  // NAME 3 agree qwen+sonnet [client 1 neutral, camera 1 neutral, kind 1 neutral, unused 1 neutral]: what it does with them
-	virtual ~UIMountClass();							// 0x5C74D0
-	virtual void Unknown_54();							// 0x5C74A0 (the base's, then Build)
+	MountEquipInterface(SpaceClientClass *client, CameraClass *camera, int kind, int unused);	// 0x5C73B0 (deleting 0x5C7470; 0x58B680 passes 0 last)  // NAME 3 agree qwen+sonnet [client 1 neutral, camera 1 neutral, kind 1 neutral, unused 1 neutral]: what it does with them
+	virtual ~MountEquipInterface();							// 0x5C74D0  // NAME 5 thunk confirmed
+	virtual void One_Time();							// 0x5C74A0 (the base's, then Build)  // NAME 5 thunk confirmed; was Unknown_54: 6 of 8 hierarchy slots land, chance 4.6e-9 (FS 2026-12-04); hash-identical to Use_Time: the code (the base calls the set-up slot +0x10, MFDInterface's is a set-up body) chooses
 	virtual void Activate();							// 0x5C7570 (Build under a sort scope; built: hidden, the base's)  // NAME 2 d24: override of the NAME 5 virtual
 	virtual void Deactivate();							// 0x5C7600 (hidden, the base's)	// NAME 5 thunk confirmed; was Unknown_5C: override of the slot the rows name (0x40182F, 0x403D5A, 0x40508D)
 	virtual bool Is_Shown() { return(Shown); }			// +0xD4 (inline: 0x58B770, emitted with 0x58B680's file)  // NAME 2: what it returns

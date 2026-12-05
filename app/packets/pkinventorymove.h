@@ -24,7 +24,7 @@ enum InventoryEnum  // NAME 1: neutral placeholder (D10)
 };
 
 // opcode 39 (0x0027, INVENTORY_MOVE): vtable 0xB0AE34, constructor 0x894D50, 0x24 bytes
-class InvPacketClass : public UnknownPacketBaseClass  // NAME 5: thunk order A, binary.md 5.11
+class InvPacketClass : public VirtualPacketClass  // NAME 5: thunk order A, binary.md 5.11
 {
 public:
 	InvPacketClass(int id, InventoryEnum from_inv, int from_slot, InventoryEnum to_inv, int to_slot, int num);	// 0x894CA0
@@ -32,7 +32,7 @@ public:
 	virtual PacketClass *Encode();	// +0x04 0x894E30  // NAME 5: thunk order confirmed, binary.md 5.11
 	virtual bool Process_Packet(void *client);	// +0x08 0x867D10 (clientstub.cpp l.53)
 	virtual int Get_Data_Size();	// +0x0C 0x894F50
-	virtual int Print(char *buffer, int len);	// +0x10 0x894F70
+	virtual int Get_Debug_String(char *buffer, int len);	// +0x10 0x894F70  // NAME 5 thunk confirmed [buffer 2, len 2]; was Print
 
 	int ID;	// +0x0C (network order)  // NAME 2 gen: the client's Print text 'ID='
 	InventoryEnum FromInv;	// +0x10  // NAME 2 gen: the client's Print text 'FromInv='
@@ -43,7 +43,7 @@ public:
 };
 
 // opcode 40 (0x0028, INVENTORY_SORT): vtable 0xB0AE64, constructor 0x895070, 0x24 bytes
-class InvSortPacketClass : public UnknownPacketBaseClass  // NAME 5: thunk order A, binary.md 5.11
+class InvSortPacketClass : public VirtualPacketClass  // NAME 5: thunk order A, binary.md 5.11
 {
 public:
 	InvSortPacketClass(int id, InventoryEnum target_inv, int sort1, int sort2, int sort3, bool reverse);	// 0x894FC0
@@ -51,7 +51,7 @@ public:
 	virtual PacketClass *Encode();	// +0x04 0x895150  // NAME 5: thunk order confirmed, binary.md 5.11
 	virtual bool Process_Packet(void *client);	// +0x08 0x867D40 (clientstub.cpp l.56)
 	virtual int Get_Data_Size();	// +0x0C 0x895260
-	virtual int Print(char *buffer, int len);	// +0x10 0x895280
+	virtual int Get_Debug_String(char *buffer, int len);	// +0x10 0x895280  // NAME 5 thunk confirmed [buffer 2, len 2]; was Print
 
 	int ID;	// +0x0C (network order)  // NAME 2 gen: the client's Print text 'ID='
 	InventoryEnum TargetInv;	// +0x10  // NAME 2 gen: the client's Print text 'TargetInv='

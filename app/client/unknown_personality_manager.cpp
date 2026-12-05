@@ -19,7 +19,7 @@ PersonalityManagerClass::PersonalityManagerClass()
 // 0x790870
 PersonalityManagerClass::~PersonalityManagerClass()
 {
-	for (std::vector<PersonalityEntryClass *>::iterator it = Personalities.begin(); it != Personalities.end(); it++) {
+	for (std::vector<PersonalityEntry *>::iterator it = Personalities.begin(); it != Personalities.end(); it++) {  // NAME 2 builder
 		if (*it) {
 			delete *it;
 		}
@@ -52,7 +52,7 @@ void PersonalityManagerClass::Load_Personalities()
 // 0x790C70
 void PersonalityManagerClass::Unknown_790C70()
 {
-	for (std::vector<PersonalityEntryClass *>::iterator it = Personalities.begin(); it != Personalities.end(); it++) {
+	for (std::vector<PersonalityEntry *>::iterator it = Personalities.begin(); it != Personalities.end(); it++) {  // NAME 2 builder
 		if (*it) {
 			delete *it;
 		}
@@ -61,7 +61,7 @@ void PersonalityManagerClass::Unknown_790C70()
 }
 
 // 0x790D00
-PersonalityEntryClass *PersonalityManagerClass::Get_Entry(int index)
+PersonalityEntry *PersonalityManagerClass::Get_Entry(int index)  // NAME 2 builder [index 2]
 {
 	if (index < (int)Personalities.size() && index >= 0) {
 		return(Personalities[index]);
@@ -72,7 +72,7 @@ PersonalityEntryClass *PersonalityManagerClass::Get_Entry(int index)
 // 0x790D40
 PersonalityClass *PersonalityManagerClass::Get_Personality(int index)
 {
-	PersonalityEntryClass *personality = Get_Entry(index);
+	PersonalityEntry *personality = Get_Entry(index);  // NAME 2 builder
 	if (personality == NULL) {
 		return(NULL);
 	}
@@ -82,7 +82,7 @@ PersonalityClass *PersonalityManagerClass::Get_Personality(int index)
 // 0x790D90
 const char *PersonalityManagerClass::Get_Personality_Name(int index)
 {
-	PersonalityEntryClass *personality = Get_Entry(index);
+	PersonalityEntry *personality = Get_Entry(index);  // NAME 2 builder
 	if (personality == NULL) {
 		return(NULL);
 	}
@@ -90,7 +90,7 @@ const char *PersonalityManagerClass::Get_Personality_Name(int index)
 }
 
 // 0x790DE0
-PersonalityEntryClass *PersonalityManagerClass::Unknown_790DE0(int index)
+PersonalityEntry *PersonalityManagerClass::Unknown_790DE0(int index)  // NAME 2 builder [index 2]
 {
 	if (index >= (int)Personalities.size() || index < 0 || Personalities[index] == NULL) {
 		return(NULL);
@@ -101,7 +101,7 @@ PersonalityEntryClass *PersonalityManagerClass::Unknown_790DE0(int index)
 // 0x790E20
 const char *PersonalityManagerClass::Get_Personality_Description(int index)
 {
-	PersonalityEntryClass *personality = Get_Entry(index);
+	PersonalityEntry *personality = Get_Entry(index);  // NAME 2 builder
 	if (personality == NULL) {
 		return(NULL);
 	}
@@ -123,7 +123,7 @@ int PersonalityManagerClass::Find_Personality_Index(const char *filename)
 // 0x790EE0
 bool PersonalityManagerClass::Add_Personality(const char *filename)
 {
-	PersonalityEntryClass *personality = new PersonalityEntryClass(filename);
+	PersonalityEntry *personality = new PersonalityEntry(filename);  // NAME 2 builder
 	if (personality != NULL) {
 		Personalities.push_back(personality);
 		return(true);

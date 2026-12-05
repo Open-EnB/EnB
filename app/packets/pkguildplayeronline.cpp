@@ -11,9 +11,9 @@ GuildPlayerOnlineSectorPacket::GuildPlayerOnlineSectorPacket(__int64 player_id, 
 
 GuildPlayerOnlineSectorPacket::GuildPlayerOnlineSectorPacket(PacketClass *raw)
 {
-	raw->Get(PlayerID);
-	raw->Get(&PlayerName);
-	raw->Get(AccountID);
+	raw->Get_Data(&PlayerID);
+	raw->Get_Data(&PlayerName);
+	raw->Get_Data(&AccountID);
 }
 
 GuildPlayerOnlineSectorPacket::~GuildPlayerOnlineSectorPacket()
@@ -23,9 +23,9 @@ GuildPlayerOnlineSectorPacket::~GuildPlayerOnlineSectorPacket()
 PacketClass *GuildPlayerOnlineSectorPacket::Encode()
 {
 	PacketClass *raw = new PacketClass(193, Get_Data_Size());
-	raw->Add(PlayerID);
-	raw->Add(PlayerName);
-	raw->Add(AccountID);
+	raw->Add_Data(PlayerID);
+	raw->Add_Data(PlayerName);
+	raw->Add_Data(AccountID);
 	return(raw);
 }
 
@@ -34,7 +34,7 @@ int GuildPlayerOnlineSectorPacket::Get_Data_Size()
 	return(PacketClass::Get_Size(PlayerName) + sizeof(PlayerID) + sizeof(AccountID));
 }
 
-int GuildPlayerOnlineSectorPacket::Print(char *buffer, int len)
+int GuildPlayerOnlineSectorPacket::Get_Debug_String(char *buffer, int len)  // NAME 5 thunk confirmed [buffer 2, len 2]; was Print
 {
 	char player_id[32];
 	char account_id[32];
@@ -53,12 +53,12 @@ GuildStatusUpdatePacket::GuildStatusUpdatePacket(__int64 player_id, int unknown1
 
 GuildStatusUpdatePacket::GuildStatusUpdatePacket(PacketClass *raw)
 {
-	raw->Get(PlayerID);
-	raw->Get(&Unknown18, sizeof(Unknown18));
-	raw->Get(&RankName);
-	raw->Get(&SameGuildTagColor, sizeof(SameGuildTagColor));
-	raw->Get(&OtherGuildTagColor, sizeof(OtherGuildTagColor));
-	raw->Get(&NewGuildName);
+	raw->Get_Data(&PlayerID);
+	raw->Get_Data(&Unknown18, sizeof(Unknown18));
+	raw->Get_Data(&RankName);
+	raw->Get_Data(&SameGuildTagColor, sizeof(SameGuildTagColor));
+	raw->Get_Data(&OtherGuildTagColor, sizeof(OtherGuildTagColor));
+	raw->Get_Data(&NewGuildName);
 }
 
 GuildStatusUpdatePacket::~GuildStatusUpdatePacket()
@@ -68,12 +68,12 @@ GuildStatusUpdatePacket::~GuildStatusUpdatePacket()
 PacketClass *GuildStatusUpdatePacket::Encode()
 {
 	PacketClass *raw = new PacketClass(195, Get_Data_Size());
-	raw->Add(PlayerID);
-	raw->Add(&Unknown18, sizeof(Unknown18));
-	raw->Add(RankName);
-	raw->Add(&SameGuildTagColor, sizeof(SameGuildTagColor));
-	raw->Add(&OtherGuildTagColor, sizeof(OtherGuildTagColor));
-	raw->Add(NewGuildName);
+	raw->Add_Data(PlayerID);
+	raw->Add_Data(&Unknown18, sizeof(Unknown18));
+	raw->Add_Data(RankName);
+	raw->Add_Data(&SameGuildTagColor, sizeof(SameGuildTagColor));
+	raw->Add_Data(&OtherGuildTagColor, sizeof(OtherGuildTagColor));
+	raw->Add_Data(NewGuildName);
 	return(raw);
 }
 
@@ -82,7 +82,7 @@ int GuildStatusUpdatePacket::Get_Data_Size()
 	return(PacketClass::Get_Size(NewGuildName) + PacketClass::Get_Size(RankName) + 36);
 }
 
-int GuildStatusUpdatePacket::Print(char *buffer, int len)
+int GuildStatusUpdatePacket::Get_Debug_String(char *buffer, int len)  // NAME 5 thunk confirmed [buffer 2, len 2]; was Print
 {
 	char id[32];
 	return(_snprintf(buffer, len, "GuildStatusUpdate {PlayerID=%s RankName='%s' SameGuildTagColor=(%g,%g,%g) OtherGuildTagColor=(%g,%g,%g) NewGuildName='%s'}",
@@ -100,9 +100,9 @@ GuildSimpleGuildSectorPacket::GuildSimpleGuildSectorPacket(int type, __int64 pla
 
 GuildSimpleGuildSectorPacket::GuildSimpleGuildSectorPacket(PacketClass *raw)
 {
-	raw->Get(&Type, sizeof(Type));
-	raw->Get(PlayerID);
-	raw->Get(&OptionalParam);
+	raw->Get_Data(&Type, sizeof(Type));
+	raw->Get_Data(&PlayerID);
+	raw->Get_Data(&OptionalParam);
 }
 
 GuildSimpleGuildSectorPacket::~GuildSimpleGuildSectorPacket()
@@ -112,9 +112,9 @@ GuildSimpleGuildSectorPacket::~GuildSimpleGuildSectorPacket()
 PacketClass *GuildSimpleGuildSectorPacket::Encode()
 {
 	PacketClass *raw = new PacketClass(203, Get_Data_Size());
-	raw->Add(&Type, sizeof(Type));
-	raw->Add(PlayerID);
-	raw->Add(OptionalParam);
+	raw->Add_Data(&Type, sizeof(Type));
+	raw->Add_Data(PlayerID);
+	raw->Add_Data(OptionalParam);
 	return(raw);
 }
 
@@ -123,7 +123,7 @@ int GuildSimpleGuildSectorPacket::Get_Data_Size()
 	return(PacketClass::Get_Size(OptionalParam) + sizeof(Type) + sizeof(PlayerID));
 }
 
-int GuildSimpleGuildSectorPacket::Print(char *buffer, int len)
+int GuildSimpleGuildSectorPacket::Get_Debug_String(char *buffer, int len)  // NAME 5 thunk confirmed [buffer 2, len 2]; was Print
 {
 	char id[32];
 	return(_snprintf(buffer, len, "GuildSimpleGuildSectorPacket {Type=%d PlayerID=%s OptionalParam=%s}", Type, Unknown_8B44E0(PlayerID, id), OptionalParam.c_str()));
@@ -138,9 +138,9 @@ GuildSimpleSectorGuildPacket::GuildSimpleSectorGuildPacket(int type, __int64 pla
 
 GuildSimpleSectorGuildPacket::GuildSimpleSectorGuildPacket(PacketClass *raw)
 {
-	raw->Get(&Type, sizeof(Type));
-	raw->Get(PlayerID);
-	raw->Get(&OptionalParam);
+	raw->Get_Data(&Type, sizeof(Type));
+	raw->Get_Data(&PlayerID);
+	raw->Get_Data(&OptionalParam);
 }
 
 GuildSimpleSectorGuildPacket::~GuildSimpleSectorGuildPacket()
@@ -150,9 +150,9 @@ GuildSimpleSectorGuildPacket::~GuildSimpleSectorGuildPacket()
 PacketClass *GuildSimpleSectorGuildPacket::Encode()
 {
 	PacketClass *raw = new PacketClass(206, Get_Data_Size());
-	raw->Add(&Type, sizeof(Type));
-	raw->Add(PlayerID);
-	raw->Add(OptionalParam);
+	raw->Add_Data(&Type, sizeof(Type));
+	raw->Add_Data(PlayerID);
+	raw->Add_Data(OptionalParam);
 	return(raw);
 }
 
@@ -161,7 +161,7 @@ int GuildSimpleSectorGuildPacket::Get_Data_Size()
 	return(PacketClass::Get_Size(OptionalParam) + sizeof(Type) + sizeof(PlayerID));
 }
 
-int GuildSimpleSectorGuildPacket::Print(char *buffer, int len)
+int GuildSimpleSectorGuildPacket::Get_Debug_String(char *buffer, int len)  // NAME 5 thunk confirmed [buffer 2, len 2]; was Print
 {
 	char id[32];
 	return(_snprintf(buffer, len, "GuildSimpleSectorGuildPacket {Type=%d PlayerID=%s OptionalParam=%s}", Type, Unknown_8B44E0(PlayerID, id), OptionalParam.c_str()));
@@ -176,17 +176,17 @@ GuildAdjustContribPacket::GuildAdjustContribPacket(__int64 player_id, int contri
 
 GuildAdjustContribPacket::GuildAdjustContribPacket(PacketClass *raw)
 {
-	raw->Get(PlayerID);
-	raw->Get(&Contrib, sizeof(Contrib));
-	raw->Get(&Amount, sizeof(Amount));
+	raw->Get_Data(&PlayerID);
+	raw->Get_Data(&Contrib, sizeof(Contrib));
+	raw->Get_Data(&Amount, sizeof(Amount));
 }
 
 PacketClass *GuildAdjustContribPacket::Encode()
 {
 	PacketClass *raw = new PacketClass(194, Get_Data_Size());
-	raw->Add(PlayerID);
-	raw->Add(&Contrib, sizeof(Contrib));
-	raw->Add(&Amount, sizeof(Amount));
+	raw->Add_Data(PlayerID);
+	raw->Add_Data(&Contrib, sizeof(Contrib));
+	raw->Add_Data(&Amount, sizeof(Amount));
 	return(raw);
 }
 
@@ -195,7 +195,7 @@ int GuildAdjustContribPacket::Get_Data_Size()
 	return(sizeof(PlayerID) + sizeof(Contrib) + sizeof(Amount));
 }
 
-int GuildAdjustContribPacket::Print(char *buffer, int len)
+int GuildAdjustContribPacket::Get_Debug_String(char *buffer, int len)  // NAME 5 thunk confirmed [buffer 2, len 2]; was Print
 {
 	char id[32];
 	return(_snprintf(buffer, len, "GuildAdjustContrib {PlayerID=%s Contrib=%d Amount=%g}", Unknown_8B44E0(PlayerID, id), Contrib, Amount));
@@ -210,15 +210,15 @@ GuildBeginCreationPacket::GuildBeginCreationPacket(__int64 leader, const std::ve
 
 GuildBeginCreationPacket::GuildBeginCreationPacket(PacketClass *raw)
 {
-	raw->Get(Leader);
+	raw->Get_Data(&Leader);
 	int count;
-	raw->Get(count);
+	raw->Get_Data(&count);
 	for (int i = 0; i < count; i++) {
 		__int64 founder;
-		raw->Get(founder);
+		raw->Get_Data(&founder);
 		Founders.push_back(founder);
 	}
-	raw->Get(&GuildName);
+	raw->Get_Data(&GuildName);
 }
 
 GuildBeginCreationPacket::~GuildBeginCreationPacket()
@@ -228,13 +228,13 @@ GuildBeginCreationPacket::~GuildBeginCreationPacket()
 PacketClass *GuildBeginCreationPacket::Encode()
 {
 	PacketClass *raw = new PacketClass(196, Get_Data_Size());
-	raw->Add(Leader);
+	raw->Add_Data(Leader);
 	int count = Founders.size();
-	raw->Add(count);
+	raw->Add_Data(count);
 	for (int i = 0; i < count; i++) {
-		raw->Add(Founders[i]);
+		raw->Add_Data(Founders[i]);
 	}
-	raw->Add(GuildName);
+	raw->Add_Data(GuildName);
 	return(raw);
 }
 
@@ -243,7 +243,7 @@ int GuildBeginCreationPacket::Get_Data_Size()
 	return(sizeof(Leader) + sizeof(int) + Founders.size() * sizeof(__int64) + PacketClass::Get_Size(GuildName));
 }
 
-int GuildBeginCreationPacket::Print(char *buffer, int len)
+int GuildBeginCreationPacket::Get_Debug_String(char *buffer, int len)  // NAME 5 thunk confirmed [buffer 2, len 2]; was Print
 {
 	char id[32];
 	return(_snprintf(buffer, len, "GuildBeginCreation {Leader=%s Founders[%u] GuildName=%s}", Unknown_8B44E0(Leader, id), Founders.size(), GuildName.c_str()));
@@ -258,9 +258,9 @@ GuildLeaderAcceptSectorPacket::GuildLeaderAcceptSectorPacket(__int64 player_id, 
 
 GuildLeaderAcceptSectorPacket::GuildLeaderAcceptSectorPacket(PacketClass *raw)
 {
-	raw->Get(PlayerID);
-	raw->Get(&GuildName);
-	raw->Get(&Accept, sizeof(Accept));
+	raw->Get_Data(&PlayerID);
+	raw->Get_Data(&GuildName);
+	raw->Get_Data(&Accept, sizeof(Accept));
 }
 
 GuildLeaderAcceptSectorPacket::~GuildLeaderAcceptSectorPacket()
@@ -270,9 +270,9 @@ GuildLeaderAcceptSectorPacket::~GuildLeaderAcceptSectorPacket()
 PacketClass *GuildLeaderAcceptSectorPacket::Encode()
 {
 	PacketClass *raw = new PacketClass(198, Get_Data_Size());
-	raw->Add(PlayerID);
-	raw->Add(GuildName);
-	raw->Add(&Accept, sizeof(Accept));
+	raw->Add_Data(PlayerID);
+	raw->Add_Data(GuildName);
+	raw->Add_Data(&Accept, sizeof(Accept));
 	return(raw);
 }
 
@@ -281,7 +281,7 @@ int GuildLeaderAcceptSectorPacket::Get_Data_Size()
 	return(PacketClass::Get_Size(GuildName) + 9);
 }
 
-int GuildLeaderAcceptSectorPacket::Print(char *buffer, int len)
+int GuildLeaderAcceptSectorPacket::Get_Debug_String(char *buffer, int len)  // NAME 5 thunk confirmed [buffer 2, len 2]; was Print
 {
 	char id[32];
 	return(_snprintf(buffer, len, "GuildLeaderAcceptSector {PlayerID=%s GuildName=%s Accept=%s}", Unknown_8B44E0(PlayerID, id), GuildName.c_str(), Accept ? "true" : "false"));
@@ -296,9 +296,9 @@ GuildRecruitConfirmGuildPacket::GuildRecruitConfirmGuildPacket(__int64 player_id
 
 GuildRecruitConfirmGuildPacket::GuildRecruitConfirmGuildPacket(PacketClass *raw)
 {
-	raw->Get(PlayerID);
-	raw->Get(&InviterName);
-	raw->Get(&GuildName);
+	raw->Get_Data(&PlayerID);
+	raw->Get_Data(&InviterName);
+	raw->Get_Data(&GuildName);
 }
 
 GuildRecruitConfirmGuildPacket::~GuildRecruitConfirmGuildPacket()
@@ -308,9 +308,9 @@ GuildRecruitConfirmGuildPacket::~GuildRecruitConfirmGuildPacket()
 PacketClass *GuildRecruitConfirmGuildPacket::Encode()
 {
 	PacketClass *raw = new PacketClass(199, Get_Data_Size());
-	raw->Add(PlayerID);
-	raw->Add(InviterName);
-	raw->Add(GuildName);
+	raw->Add_Data(PlayerID);
+	raw->Add_Data(InviterName);
+	raw->Add_Data(GuildName);
 	return(raw);
 }
 
@@ -319,7 +319,7 @@ int GuildRecruitConfirmGuildPacket::Get_Data_Size()
 	return(PacketClass::Get_Size(GuildName) + PacketClass::Get_Size(InviterName) + 8);
 }
 
-int GuildRecruitConfirmGuildPacket::Print(char *buffer, int len)
+int GuildRecruitConfirmGuildPacket::Get_Debug_String(char *buffer, int len)  // NAME 5 thunk confirmed [buffer 2, len 2]; was Print
 {
 	char id[32];
 	return(_snprintf(buffer, len, "GuildRecruitConfirmGuild {PlayerID=%s InviterName=%s GuildName=%s}", Unknown_8B44E0(PlayerID, id), InviterName.c_str(), GuildName.c_str()));
@@ -335,10 +335,10 @@ GuildRecruitAcceptSectorPacket::GuildRecruitAcceptSectorPacket(__int64 player_id
 
 GuildRecruitAcceptSectorPacket::GuildRecruitAcceptSectorPacket(PacketClass *raw)
 {
-	raw->Get(PlayerID);
-	raw->Get(&InviterName);
-	raw->Get(&GuildName);
-	raw->Get(&Accept, sizeof(Accept));
+	raw->Get_Data(&PlayerID);
+	raw->Get_Data(&InviterName);
+	raw->Get_Data(&GuildName);
+	raw->Get_Data(&Accept, sizeof(Accept));
 }
 
 GuildRecruitAcceptSectorPacket::~GuildRecruitAcceptSectorPacket()
@@ -348,10 +348,10 @@ GuildRecruitAcceptSectorPacket::~GuildRecruitAcceptSectorPacket()
 PacketClass *GuildRecruitAcceptSectorPacket::Encode()
 {
 	PacketClass *raw = new PacketClass(202, Get_Data_Size());
-	raw->Add(PlayerID);
-	raw->Add(InviterName);
-	raw->Add(GuildName);
-	raw->Add(&Accept, sizeof(Accept));
+	raw->Add_Data(PlayerID);
+	raw->Add_Data(InviterName);
+	raw->Add_Data(GuildName);
+	raw->Add_Data(&Accept, sizeof(Accept));
 	return(raw);
 }
 
@@ -360,7 +360,7 @@ int GuildRecruitAcceptSectorPacket::Get_Data_Size()
 	return(PacketClass::Get_Size(GuildName) + PacketClass::Get_Size(InviterName) + 9);
 }
 
-int GuildRecruitAcceptSectorPacket::Print(char *buffer, int len)
+int GuildRecruitAcceptSectorPacket::Get_Debug_String(char *buffer, int len)  // NAME 5 thunk confirmed [buffer 2, len 2]; was Print
 {
 	char id[32];
 	return(_snprintf(buffer, len, "GuildRecruitAcceptSector {PlayerID=%s InviterName=%s GuildName=%s Accept=%s}", Unknown_8B44E0(PlayerID, id), InviterName.c_str(), GuildName.c_str(), Accept ? "true" : "false"));
@@ -376,10 +376,10 @@ GuildMessageGuildPacket::GuildMessageGuildPacket(__int64 player_id, int message_
 
 GuildMessageGuildPacket::GuildMessageGuildPacket(PacketClass *raw)
 {
-	raw->Get(PlayerID);
-	raw->Get(&MessageType, sizeof(MessageType));
-	raw->Get(&OtherName);
-	raw->Get(&GuildName);
+	raw->Get_Data(&PlayerID);
+	raw->Get_Data(&MessageType, sizeof(MessageType));
+	raw->Get_Data(&OtherName);
+	raw->Get_Data(&GuildName);
 }
 
 GuildMessageGuildPacket::~GuildMessageGuildPacket()
@@ -389,10 +389,10 @@ GuildMessageGuildPacket::~GuildMessageGuildPacket()
 PacketClass *GuildMessageGuildPacket::Encode()
 {
 	PacketClass *raw = new PacketClass(207, Get_Data_Size());
-	raw->Add(PlayerID);
-	raw->Add(&MessageType, sizeof(MessageType));
-	raw->Add(OtherName);
-	raw->Add(GuildName);
+	raw->Add_Data(PlayerID);
+	raw->Add_Data(&MessageType, sizeof(MessageType));
+	raw->Add_Data(OtherName);
+	raw->Add_Data(GuildName);
 	return(raw);
 }
 
@@ -401,7 +401,7 @@ int GuildMessageGuildPacket::Get_Data_Size()
 	return(PacketClass::Get_Size(GuildName) + PacketClass::Get_Size(OtherName) + 12);
 }
 
-int GuildMessageGuildPacket::Print(char *buffer, int len)
+int GuildMessageGuildPacket::Get_Debug_String(char *buffer, int len)  // NAME 5 thunk confirmed [buffer 2, len 2]; was Print
 {
 	char id[32];
 	return(_snprintf(buffer, len, "GuildMessageGuild {PlayerID=%s MessageType=%d OtherName=%s GuildName=%s}", Unknown_8B44E0(PlayerID, id), MessageType, OtherName.c_str(), GuildName.c_str()));
@@ -418,24 +418,24 @@ GuildPermissionsPacket::GuildPermissionsPacket(__int64 player_id, Unknown_GuildP
 
 GuildPermissionsPacket::GuildPermissionsPacket(PacketClass *raw)
 {
-	raw->Get(PlayerID);
+	raw->Get_Data(&PlayerID);
 	int value;
-	raw->Get(value);
+	raw->Get_Data(&value);
 	Unknown18 = (Unknown_GuildPermissionsEnum)value;
-	raw->Get(Unknown1C);
-	raw->Get(Unknown20);
-	raw->Get(Unknown24);
+	raw->Get_Data(&Unknown1C);
+	raw->Get_Data(&Unknown20);
+	raw->Get_Data(&Unknown24);
 }
 
 PacketClass *GuildPermissionsPacket::Encode()
 {
 	PacketClass *raw = new PacketClass(209, Get_Data_Size());
-	raw->Add(PlayerID);
+	raw->Add_Data(PlayerID);
 	int value = Unknown18;
-	raw->Add(value);
-	raw->Add(Unknown1C);
-	raw->Add(Unknown20);
-	raw->Add(Unknown24);
+	raw->Add_Data(value);
+	raw->Add_Data(Unknown1C);
+	raw->Add_Data(Unknown20);
+	raw->Add_Data(Unknown24);
 	return(raw);
 }
 
@@ -444,7 +444,7 @@ int GuildPermissionsPacket::Get_Data_Size()
 	return(sizeof(PlayerID) + sizeof(int) + sizeof(Unknown1C) + sizeof(Unknown20) + sizeof(Unknown24));
 }
 
-int GuildPermissionsPacket::Print(char *buffer, int len)
+int GuildPermissionsPacket::Get_Debug_String(char *buffer, int len)  // NAME 5 thunk confirmed [buffer 2, len 2]; was Print
 {
 	char id[32];
 	return(_snprintf(buffer, len, "GuildPermissionsPacket {PlayerID=%s}", Unknown_8B44E0(PlayerID, id)));
@@ -458,13 +458,13 @@ GuildRankNamesGuildPacket::GuildRankNamesGuildPacket(__int64 player_id, const st
 
 GuildRankNamesGuildPacket::GuildRankNamesGuildPacket(PacketClass *raw)
 {
-	raw->Get(PlayerID);
+	raw->Get_Data(&PlayerID);
 	int count = 0;
-	raw->Get(count);
+	raw->Get_Data(&count);
 	for (int i = 0; i < count; i++) {
 		char *name = raw->Get_String();
 		int rank = 0;
-		raw->Get(rank);
+		raw->Get_Data(&rank);
 		Add(name, rank);
 		delete [] name;
 	}
@@ -473,12 +473,12 @@ GuildRankNamesGuildPacket::GuildRankNamesGuildPacket(PacketClass *raw)
 PacketClass *GuildRankNamesGuildPacket::Encode()
 {
 	PacketClass *raw = new PacketClass(213, Get_Data_Size());
-	raw->Add(PlayerID);
+	raw->Add_Data(PlayerID);
 	int count = Ranks.size();
-	raw->Add(count);
+	raw->Add_Data(count);
 	for (std::vector<GuildRankNameStruct>::iterator it = Ranks.begin(); it != Ranks.end(); ++it) {
 		raw->Add_String(it->Name.c_str());
-		raw->Add(it->Rank);
+		raw->Add_Data(it->Rank);
 	}
 	return(raw);
 }
@@ -492,7 +492,7 @@ int GuildRankNamesGuildPacket::Get_Data_Size()
 	return(size);
 }
 
-int GuildRankNamesGuildPacket::Print(char *buffer, int len)
+int GuildRankNamesGuildPacket::Get_Debug_String(char *buffer, int len)  // NAME 5 thunk confirmed [buffer 2, len 2]; was Print
 {
 	char id[32];
 	return(_snprintf(buffer, len, "GuildRankNamesGuild {PlayerID=%s}", Unknown_8B44E0(PlayerID, id)));
@@ -513,13 +513,13 @@ GuildRankNamesRequestSectorPacket::GuildRankNamesRequestSectorPacket(__int64 pla
 
 GuildRankNamesRequestSectorPacket::GuildRankNamesRequestSectorPacket(PacketClass *raw)
 {
-	raw->Get(PlayerID);
+	raw->Get_Data(&PlayerID);
 }
 
 PacketClass *GuildRankNamesRequestSectorPacket::Encode()
 {
 	PacketClass *raw = new PacketClass(214, Get_Data_Size());
-	raw->Add(PlayerID);
+	raw->Add_Data(PlayerID);
 	return(raw);
 }
 
@@ -528,7 +528,7 @@ int GuildRankNamesRequestSectorPacket::Get_Data_Size()
 	return(sizeof(PlayerID));
 }
 
-int GuildRankNamesRequestSectorPacket::Print(char *buffer, int len)
+int GuildRankNamesRequestSectorPacket::Get_Debug_String(char *buffer, int len)  // NAME 5 thunk confirmed [buffer 2, len 2]; was Print
 {
 	char id[32];
 	return(_snprintf(buffer, len, "GuildRankNamesRequestSector {PlayerID=%s}", Unknown_8B44E0(PlayerID, id)));
@@ -543,9 +543,9 @@ GuildGMRenameConfirmGuildPacket::GuildGMRenameConfirmGuildPacket(__int64 player_
 
 GuildGMRenameConfirmGuildPacket::GuildGMRenameConfirmGuildPacket(PacketClass *raw)
 {
-	raw->Get(PlayerID);
-	raw->Get(&OldGuildName);
-	raw->Get(&NewGuildName);
+	raw->Get_Data(&PlayerID);
+	raw->Get_Data(&OldGuildName);
+	raw->Get_Data(&NewGuildName);
 }
 
 GuildGMRenameConfirmGuildPacket::~GuildGMRenameConfirmGuildPacket()
@@ -555,9 +555,9 @@ GuildGMRenameConfirmGuildPacket::~GuildGMRenameConfirmGuildPacket()
 PacketClass *GuildGMRenameConfirmGuildPacket::Encode()
 {
 	PacketClass *raw = new PacketClass(215, Get_Data_Size());
-	raw->Add(PlayerID);
-	raw->Add(OldGuildName);
-	raw->Add(NewGuildName);
+	raw->Add_Data(PlayerID);
+	raw->Add_Data(OldGuildName);
+	raw->Add_Data(NewGuildName);
 	return(raw);
 }
 
@@ -566,7 +566,7 @@ int GuildGMRenameConfirmGuildPacket::Get_Data_Size()
 	return(PacketClass::Get_Size(NewGuildName) + PacketClass::Get_Size(OldGuildName) + sizeof(PlayerID));
 }
 
-int GuildGMRenameConfirmGuildPacket::Print(char *buffer, int len)
+int GuildGMRenameConfirmGuildPacket::Get_Debug_String(char *buffer, int len)  // NAME 5 thunk confirmed [buffer 2, len 2]; was Print
 {
 	char id[32];
 	return(_snprintf(buffer, len, "GuildGMRenameConfirmGuild {PlayerID=%s OldGuildName=%s NewGuildName=%s}", Unknown_8B44E0(PlayerID, id), OldGuildName.c_str(), NewGuildName.c_str()));
@@ -581,9 +581,9 @@ GuildGMRenameAcceptSectorPacket::GuildGMRenameAcceptSectorPacket(__int64 player_
 
 GuildGMRenameAcceptSectorPacket::GuildGMRenameAcceptSectorPacket(PacketClass *raw)
 {
-	raw->Get(PlayerID);
-	raw->Get(&OldGuildName);
-	raw->Get(&NewGuildName);
+	raw->Get_Data(&PlayerID);
+	raw->Get_Data(&OldGuildName);
+	raw->Get_Data(&NewGuildName);
 }
 
 GuildGMRenameAcceptSectorPacket::~GuildGMRenameAcceptSectorPacket()
@@ -593,9 +593,9 @@ GuildGMRenameAcceptSectorPacket::~GuildGMRenameAcceptSectorPacket()
 PacketClass *GuildGMRenameAcceptSectorPacket::Encode()
 {
 	PacketClass *raw = new PacketClass(217, Get_Data_Size());
-	raw->Add(PlayerID);
-	raw->Add(OldGuildName);
-	raw->Add(NewGuildName);
+	raw->Add_Data(PlayerID);
+	raw->Add_Data(OldGuildName);
+	raw->Add_Data(NewGuildName);
 	return(raw);
 }
 
@@ -604,7 +604,7 @@ int GuildGMRenameAcceptSectorPacket::Get_Data_Size()
 	return(PacketClass::Get_Size(NewGuildName) + PacketClass::Get_Size(OldGuildName) + sizeof(PlayerID));
 }
 
-int GuildGMRenameAcceptSectorPacket::Print(char *buffer, int len)
+int GuildGMRenameAcceptSectorPacket::Get_Debug_String(char *buffer, int len)  // NAME 5 thunk confirmed [buffer 2, len 2]; was Print
 {
 	char id[32];
 	return(_snprintf(buffer, len, "GuildGMRenameAcceptSector {PlayerID=%s OldGuildName=%s NewGuildName=%s}", Unknown_8B44E0(PlayerID, id), OldGuildName.c_str(), NewGuildName.c_str()));
@@ -620,19 +620,19 @@ GuildDeletePlayerPacket::GuildDeletePlayerPacket(__int64 player_id, int slot, co
 
 GuildDeletePlayerPacket::GuildDeletePlayerPacket(PacketClass *raw)
 {
-	raw->Get(PlayerID);
-	raw->Get(Slot);
-	raw->Get(AccountName, sizeof(AccountName));
-	raw->Get(AccountID);
+	raw->Get_Data(&PlayerID);
+	raw->Get_Data(&Slot);
+	raw->Get_Data(AccountName, sizeof(AccountName));
+	raw->Get_Data(&AccountID);
 }
 
 PacketClass *GuildDeletePlayerPacket::Encode()
 {
 	PacketClass *raw = new PacketClass(218, Get_Data_Size());
-	raw->Add(PlayerID);
-	raw->Add(Slot);
-	raw->Add(AccountName, sizeof(AccountName));
-	raw->Add(AccountID);
+	raw->Add_Data(PlayerID);
+	raw->Add_Data(Slot);
+	raw->Add_Data(AccountName, sizeof(AccountName));
+	raw->Add_Data(AccountID);
 	return(raw);
 }
 
@@ -641,7 +641,7 @@ int GuildDeletePlayerPacket::Get_Data_Size()
 	return(sizeof(PlayerID) + sizeof(Slot) + sizeof(AccountName) + sizeof(AccountID));
 }
 
-int GuildDeletePlayerPacket::Print(char *buffer, int len)
+int GuildDeletePlayerPacket::Get_Debug_String(char *buffer, int len)  // NAME 5 thunk confirmed [buffer 2, len 2]; was Print
 {
 	char player_id[32];
 	char account_id[32];
@@ -662,19 +662,19 @@ GuildPlayerInfoDeletedPacket::GuildPlayerInfoDeletedPacket(PacketClass *raw) :
 	Unknown68(0),
 	Unknown6C(0)
 {
-	raw->Get(PlayerID);
-	raw->Get(Slot);
-	raw->Get(AccountName, sizeof(AccountName));
-	raw->Get(AccountID);
+	raw->Get_Data(&PlayerID);
+	raw->Get_Data(&Slot);
+	raw->Get_Data(AccountName, sizeof(AccountName));
+	raw->Get_Data(&AccountID);
 }
 
 PacketClass *GuildPlayerInfoDeletedPacket::Encode()
 {
 	PacketClass *raw = new PacketClass(219, Get_Data_Size());
-	raw->Add(PlayerID);
-	raw->Add(Slot);
-	raw->Add(AccountName, sizeof(AccountName));
-	raw->Add(AccountID);
+	raw->Add_Data(PlayerID);
+	raw->Add_Data(Slot);
+	raw->Add_Data(AccountName, sizeof(AccountName));
+	raw->Add_Data(AccountID);
 	return(raw);
 }
 
@@ -683,7 +683,7 @@ int GuildPlayerInfoDeletedPacket::Get_Data_Size()
 	return(sizeof(PlayerID) + sizeof(Slot) + sizeof(AccountName) + sizeof(AccountID));
 }
 
-int GuildPlayerInfoDeletedPacket::Print(char *buffer, int len)
+int GuildPlayerInfoDeletedPacket::Get_Debug_String(char *buffer, int len)  // NAME 5 thunk confirmed [buffer 2, len 2]; was Print
 {
 	char player_id[32];
 	char account_id[32];
@@ -702,10 +702,10 @@ GuildDeductFeePacket::GuildDeductFeePacket(PacketClass *raw) :
 	NumCredits(),
 	Description("")
 {
-	raw->Get(PlayerID);
+	raw->Get_Data(&PlayerID);
 	MoneyPacketDataClass money(&NumCredits);
-	raw->Get(money);
-	raw->Get(&Description);
+	raw->Get_Data(money);
+	raw->Get_Data(&Description);
 }
 
 GuildDeductFeePacket::~GuildDeductFeePacket()
@@ -715,10 +715,10 @@ GuildDeductFeePacket::~GuildDeductFeePacket()
 PacketClass *GuildDeductFeePacket::Encode()
 {
 	PacketClass *raw = new PacketClass(220, Get_Data_Size());
-	raw->Add(PlayerID);
+	raw->Add_Data(PlayerID);
 	MoneyPacketDataClass money(&NumCredits);
-	raw->Add(money);
-	raw->Add(Description);
+	raw->Add_Data(money);
+	raw->Add_Data(Description);
 	return(raw);
 }
 
@@ -727,7 +727,7 @@ int GuildDeductFeePacket::Get_Data_Size()
 	return(PacketClass::Get_Size(Description) + sizeof(PlayerID) + MoneyPacketDataClass(&NumCredits).Get_Encoded_Size());
 }
 
-int GuildDeductFeePacket::Print(char *buffer, int len)
+int GuildDeductFeePacket::Get_Debug_String(char *buffer, int len)  // NAME 5 thunk confirmed [buffer 2, len 2]; was Print
 {
 	char player_id[32];
 	return(_snprintf(buffer, len, "GuildDeductFeePacket { PlayerID=%s NumCredits=%s Description=%s }", Unknown_8B44E0(PlayerID, player_id), NumCredits.Amount_As_Text(false).c_str(), Description.c_str()));

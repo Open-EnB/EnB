@@ -39,8 +39,8 @@ UIChatReplyListOptionStruct::~UIChatReplyListOptionStruct()
 }
 
 // 0x56E2A0
-UIChatReplyListClass::UIChatReplyListClass(SpaceClientClass *client) :
-	InterfaceClass(client),
+ChatReplyInterface::ChatReplyInterface(SpaceClientClass *client) :  // NAME 5 thunk confirmed
+	InterfaceMemberClass(client),
 	Unknown84(0),
 	Window(NULL),
 	Section(NULL),
@@ -57,10 +57,10 @@ UIChatReplyListClass::UIChatReplyListClass(SpaceClientClass *client) :
 }
 
 // 0x56E5A0
-UIChatReplyListClass::~UIChatReplyListClass()
+ChatReplyInterface::~ChatReplyInterface()
 {
 	if (Active) {
-		InterfaceClass::Deactivate();
+		InterfaceMemberClass::Deactivate();
 		Window->Remove_From_Scene();
 	}
 	Clear_Options();
@@ -81,7 +81,7 @@ UIChatReplyListClass::~UIChatReplyListClass()
 }
 
 // 0x56E7F0
-void UIChatReplyListClass::Build_Options(std::list<std::string> &names, int arg)
+void ChatReplyInterface::Build_Options(std::list<std::string> &names, int arg)
 {
 	int i = 1;
 	for (std::list<std::string>::iterator it = names.begin(); it != names.end(); it++) {
@@ -103,7 +103,7 @@ void UIChatReplyListClass::Build_Options(std::list<std::string> &names, int arg)
 }
 
 // 0x56EC50
-void UIChatReplyListClass::Clear_Options()
+void ChatReplyInterface::Clear_Options()
 {
 	for (std::vector<UIChatReplyListOptionStruct *>::iterator it = Options.begin(); it != Options.end(); it++) {
 		UIChatReplyListOptionStruct *option = *it;
@@ -117,7 +117,7 @@ void UIChatReplyListClass::Clear_Options()
 }
 
 // 0x56ED10
-void UIChatReplyListClass::Activate()
+void ChatReplyInterface::Activate()
 {
 	if (!Active) {
 		InterfaceSortScopeClass scope(this);
@@ -128,22 +128,22 @@ void UIChatReplyListClass::Activate()
 		y = 240.0f - y * 480.0f;
 		Window->Set_Center(Vector2(x, y));
 		Window->Add_To_Scene((SceneClass *)View->Unknown_50());
-		InterfaceClass::Activate();
+		InterfaceMemberClass::Activate();
 		SoundLibrary::Play_2D_Sound("fontclick.wav", 2);
 	}
 }
 
 // 0x56EE40
-void UIChatReplyListClass::Deactivate()
+void ChatReplyInterface::Deactivate()
 {
 	if (Active) {
-		InterfaceClass::Deactivate();
+		InterfaceMemberClass::Deactivate();
 		Window->Remove_From_Scene();
 	}
 }
 
 // 0x56EE70
-bool UIChatReplyListClass::Process_Input(int key)
+bool ChatReplyInterface::Process_Input(int key)
 {
 	if (key) {
 		Unknown84 = key;
@@ -154,12 +154,12 @@ bool UIChatReplyListClass::Process_Input(int key)
 }
 
 // 0x56EEB0
-void UIChatReplyListClass::Unknown_56EEB0()
+void ChatReplyInterface::Unknown_56EEB0()
 {
 }
 
 // 0x56EED0
-void UIChatReplyListClass::Unknown_56EED0(std::list<std::string> &names, int arg)
+void ChatReplyInterface::Unknown_56EED0(std::list<std::string> &names, int arg)  // NAME 1 neutral
 {
 	if (!Active) {
 		Clear_Options();
@@ -168,7 +168,7 @@ void UIChatReplyListClass::Unknown_56EED0(std::list<std::string> &names, int arg
 }
 
 // 0x56EFB0
-int UIChatReplyListClass::Get_Selected_Index()
+int ChatReplyInterface::Get_Selected_Index()
 {
 	int option = Unknown84;
 	Unknown84 = 0;
@@ -186,7 +186,7 @@ int UIChatReplyListClass::Get_Selected_Index()
 **	0x56EFE0-0x56F070 (first linked here, shared), and the options' vector members 0x56F0A0 (destructor),
 **	0x56F0E0 (clear) and 0x56F130 (insert).
 **
-**	The class is the twin of ui_starbase.cpp's symbol chat menu (UIStarbaseUnknown1F8Class, 0x644F80): the same
+**	The class is the twin of ui_starbase.cpp's symbol chat menu (StarbaseActionInterface, 0x644F80): the same
 **	34-slot table, layout and resources ('fc_symbolchat.ini', SYMBOL_CHAT_WINDOW / _SECTION / _OPTION), its rows
 **	made from a list of names instead of four fixed options. Forms the client's bytes settle: the gadgets are
 **	made over the window's raw pointer (Window.Peek(): the RefCountPtr overload costs a temporary and a frame

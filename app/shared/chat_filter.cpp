@@ -8,7 +8,7 @@ void Chat_Filter_To_Lower(std::string &text);	// 0x4E16E0  // NAME 2: tolower ov
 bool Chat_Filter_Word_Less(const std::string &a, const std::string &b);	// 0x4E19A0  // NAME 2: the longer first, then by text
 
 // 0x4E0840
-std::string ChatFilterClass::Filter(const std::string &text)
+std::string ChatFilter::Filter(const std::string &text)  // NAME 2 builder [text 2]
 {
 	std::string filtered;
 	Filter(text, filtered);

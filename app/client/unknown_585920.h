@@ -1,7 +1,7 @@
 // Earth & Beyond client (reconstruction): app\client\unknown_585920.h, the pull and choice helpers of
 // unknown_585920.cpp (0x585920 .. 0x585FB0, the point-to-screen 0x585FD0 and the blend weights 0x5860B0; the .cpp's
 // name and placement are interim, D137). One definition of each class, the union of the copies ui_avatr.cpp,
-// ui_avatar_cust.cpp, ui_ship_cust.cpp, ui_shipcust.cpp, ui_starbase_light.cpp and unknown_586240.cpp held
+// ui_avatar_cust.cpp, ui_ship_cust.cpp, ui_shipcust.cpp, ui_starbase_light.cpp and ui_debug_light.cpp held
 // (audit 2026-11-29, item #2): unknown_585920.cpp's members, ui_avatr.cpp's inline Show and the inline getters.
 #ifndef UNKNOWN_585920_H  // NAME 1 [unknown_585920.h]: named after unknown_585920.cpp, whose name is provisional
 #define UNKNOWN_585920_H

@@ -59,7 +59,7 @@
 
 
 
-// The starbase view's +0x70 scene: unknown_761c80.h's Unknown761C80Class. The starbase interface gives its avatars
+// The starbase view's +0x70 scene: unknown_761c80.h's LightSceneClass. The starbase interface gives its avatars
 // and ships a light environment of their own (Add_Light_Environment 0x7621A0) and sets the environments' fill
 // intensity and ambient (Set_Fill_Intensity 0x762920, Set_Ambient_Color 0x762940) from the room's lights.
 // (These lines keep the file's line count: the asserts below sit on the client's __LINE__.)
@@ -116,7 +116,7 @@
 
 
 
-// (UIStarbaseUnknown1F8Class: sbaseview.h, for the starbase interface's RefCountPtr at +0x1F8; these lines kept blank)
+// (StarbaseActionInterface: sbaseview.h, for the starbase interface's RefCountPtr at +0x1F8; these lines kept blank)
 
 
 
@@ -171,11 +171,11 @@ class StarbaseLightInterface : public ChatPanelUIBase  // NAME 5: thunk order A,
 public:
 	StarbaseLightInterface(SpaceClientClass *client);				// 0x646170  // NAME 3 agree qwen+sonnet [client]: the base's
 	virtual ~StarbaseLightInterface();					// 0x646290 (deleting 0x646260)
-	virtual void Unknown_54();							// +0x54 0x646360
+	virtual void One_Time();							// +0x54 0x646360  // NAME 5 thunk confirmed; was Unknown_54: 6 of 8 hierarchy slots land, chance 4.6e-9 (FS 2026-12-04); hash-identical to Use_Time: the code (the base calls the set-up slot +0x10, MFDInterface's is a set-up body) chooses
 	virtual void Activate();							// +0x58 0x6466F0 (activated: the starbase, its lights, light 0)	// NAME 5 thunk probable: override of the NAME 5 virtual
 	virtual void Deactivate();							// +0x5C 0x6467B0	// NAME 5 thunk confirmed; was Unknown_5C
-	virtual void Unknown_60();							// +0x60 0x6467E0 (every frame: the sliders, the pad)
-	virtual bool Process_Input(int key);					// +0x68 0x646810 (the panel's keys 1-6)  // NAME 2 d24 [key 3 agree]: InterfaceClass's / override of the NAME 5 virtual
+	virtual void Update_Render();							// +0x60 0x6467E0 (every frame: the sliders, the pad)  // NAME 5 thunk confirmed; was Unknown_60: 19 of 25 hierarchy slots land, chance 3.7e-20 (FS 2026-12-04); hash-identical to Kill_Clear_Gadget: the code (a per-frame update) chooses
+	virtual bool Process_Input(int key);					// +0x68 0x646810 (the panel's keys 1-6)  // NAME 2 d24 [key 3 agree]: InterfaceMemberClass's / override of the NAME 5 virtual
 	void Unknown_646940();								// 0x646940
 	void Read_Lights();								// 0x646A00 (the lights read)	// NAME 3 agree qwen+sonnet; was Unknown_646A00
 	void Unknown_646E00();								// 0x646E00 (key 2)
@@ -232,7 +232,7 @@ StarbaseLightInterface::StarbaseLightInterface(SpaceClientClass *client) :
 StarbaseLightInterface::~StarbaseLightInterface()
 {
 	if (Active) {
-		InterfaceClass::Deactivate();
+		InterfaceMemberClass::Deactivate();
 		Starbase->Unknown_640F10();
 	}
 }
@@ -253,7 +253,7 @@ static const char *Unknown_B8B880[6] = { NULL, "save_light02a", "previous_light0
 
 
 // 0x646360
-void StarbaseLightInterface::Unknown_54()
+void StarbaseLightInterface::One_Time()
 {
 	if (Load_Interface_Mesh("light02a", "fa_light02a.ini")) {
 		Unknown_646940();
@@ -307,13 +307,13 @@ void StarbaseLightInterface::Activate()
 void StarbaseLightInterface::Deactivate()
 {
 	if (Active) {
-		InterfaceClass::Deactivate();
+		InterfaceMemberClass::Deactivate();
 		Starbase->Unknown_640F10();
 	}
 }
 
 // 0x6467E0
-void StarbaseLightInterface::Unknown_60()
+void StarbaseLightInterface::Update_Render()
 {
 	Unknown_646F70(false);
 	Unknown_647B30();
@@ -326,8 +326,8 @@ bool StarbaseLightInterface::Process_Input(int key)
 	SoundLibrary::Play_2D_Sound("Roll_Select02b.wav", 2);
 	switch (key) {
 		case 1:
-			Deactivate();
-			Closed = 1;
+			Close();
+
 			return(true);
 		case 2:
 			Unknown_646E00();

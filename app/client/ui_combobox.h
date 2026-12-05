@@ -16,7 +16,7 @@ class GadgetSlider;				// gd_slider.h's slider
 class HAnimClass;				// hanim.h
 class HAnimComboClass;			// hanim.h
 class LayerClass;				// layer.h
-class UIComboBoxClass;
+class ComboboxInterface;
 class UIComboBoxTextClass;
 
 // The text gadget (0x7C bytes, table 0xAF097C): a line of text on a bone of the box's mesh. The box's text field
@@ -47,17 +47,17 @@ public:
 #endif
 
 // The combo box (0x118 bytes, table 0xAF0A58): an interface of its own on its owner's view
-class UIComboBoxClass : public InterfaceClass	// NAME 2 d24: class-from-file (D24)
+class ComboboxInterface : public InterfaceMemberClass  // NAME 5 thunk confirmed; was UIComboBoxClass: 11 of 27 slots land, chance 3.3e-24 over 7,682 (NS 2026-12-04)
 {
 public:
-	UIComboBoxClass(InterfaceClass *owner, LayerClass *layer, RenderObjClass *model, const char *name, int select_key, int toggle_key, int width, int max_rows, const char *style);	// 0x5786C0 (ui_registration.cpp's 0x5F2F90)  // NAME 1 [owner, layer, model, name, select_key, toggle_key, width, max_rows, style]: the members they set
-	UIComboBoxClass(InterfaceClass *owner, SpaceClientClass *client, RenderObjClass *model, const char *name, int select_key, int toggle_key, int width, int max_rows, const char *style);	// 0x5789E0 (ui_pda_cargo.cpp's filter: 'filter', 0x15, 0x14, 0x19, 0xC, 'Combo01')  // NAME 1 [owner, client, model, name, select_key, toggle_key, width, max_rows, style]: the members they set
-	virtual ~UIComboBoxClass();							// +0x00 0x578D50 (deleting 0x5789B0)
+	ComboboxInterface(InterfaceMemberClass *owner, LayerClass *layer, RenderObjClass *model, const char *name, int select_key, int toggle_key, int width, int max_rows, const char *style);	// 0x5786C0 (ui_registration.cpp's 0x5F2F90)  // NAME 1 neutral [owner 1, layer 1, model 1, name 1, select_key 1, toggle_key 1, width 1, max_rows 1, style 1]: the members they set
+	ComboboxInterface(InterfaceMemberClass *owner, SpaceClientClass *client, RenderObjClass *model, const char *name, int select_key, int toggle_key, int width, int max_rows, const char *style);	// 0x5789E0 (ui_pda_cargo.cpp's filter: 'filter', 0x15, 0x14, 0x19, 0xC, 'Combo01')  // NAME 1 neutral [owner 1, client 1, model 1, name 1, select_key 1, toggle_key 1, width 1, max_rows 1, style 1]: the members they set
+	virtual ~ComboboxInterface();							// +0x00 0x578D50 (deleting 0x5789B0)  // NAME 5 thunk confirmed
 	virtual void Activate();							// +0x58 0x579D80 (the base's)  // NAME 2 d24: override of the NAME 5 virtual
 	virtual void Deactivate();							// +0x5C 0x579DA0 (the base's)	// NAME 5 thunk confirmed; was Unknown_5C: override of the slot the rows name (0x40182F, 0x403D5A, 0x40508D)
-	virtual void Unknown_60();							// +0x60 0x579DC0 (every frame: the drop-down, and a click outside the box when the arrow is hidden)
-	virtual bool Process_Input(int key);					// +0x68 0x57A060 (1 the arrow, 2 the slider, 3.. a row)  // NAME 1 [key]: InterfaceClass's  // NAME 2 d24: override of the NAME 5 virtual
-	virtual void Unknown_7C(UIViewClass *view, bool arg);	// +0x7C 0x57A030 (the base's)  // NAME 1 [view, arg]: InterfaceClass's
+	virtual void Update_Render();							// +0x60 0x579DC0 (every frame: the drop-down, and a click outside the box when the arrow is hidden)  // NAME 5 thunk confirmed; was Unknown_60: 19 of 25 hierarchy slots land, chance 3.7e-20 (FS 2026-12-04); hash-identical to Kill_Clear_Gadget: the code (a per-frame update) chooses
+	virtual bool Process_Input(int key);					// +0x68 0x57A060 (1 the arrow, 2 the slider, 3.. a row)  // NAME 1 [key]: InterfaceMemberClass's  // NAME 2 d24: override of the NAME 5 virtual
+	virtual void Change_View(UIViewClass *view, bool arg);	// +0x7C 0x57A030 (the base's)  // NAME 5 thunk confirmed [view 1, arg 1]; was Unknown_7C: 8 of 9 hierarchy slots land, chance 3.6e-15 (FS 2026-12-04)
 
 	void Init(SpaceClientClass *client);							// 0x5790C0 (the mesh, the animations, the rows, the arrow, the text field, the slider; client NULL: the gadgets on Layer)  // NAME 2: describes what it does; NAME 1 [client]: what the second constructor passes (its client, 0x578C6A: [esp+0x28], not its owner)
 	void Unknown_57A310();								// 0x57A310 (empty, no caller)
@@ -93,7 +93,7 @@ public:
 	int Width;											// +0xB0 (the width animation's frame)  // NAME 2: what Init does with it
 	int MaxRows;										// +0xB4 (the row gadgets; Add_Item caps NumRows at it)  // NAME 3 agree qwen+sonnet: what Init and Add_Item do with it
 	int NumRows;										// +0xB8 (the rows in use)  // NAME 2: what Add_Item counts
-	InterfaceClass *Owner;								// +0xBC (its slot +0x68 gets SelectKey / ToggleKey)  // NAME 3 agree qwen+sonnet: what the constructors are given
+	InterfaceMemberClass *Owner;								// +0xBC (its slot +0x68 gets SelectKey / ToggleKey)  // NAME 3 agree qwen+sonnet: what the constructors are given
 	int SelectKey;										// +0xC0 (to the owner when the selection changes)  // NAME 2: when the owner gets it
 	int ToggleKey;										// +0xC4 (to the owner when the drop-down opens and when it has closed)  // NAME 2: when the owner gets it
 	int State;											// +0xC8 (the drop-down: 0 up, 1 opening, 2 closing, 3 down)  // NAME 2: what Update_Drop_Down switches on
@@ -110,6 +110,6 @@ public:
 	bool ArrowHidden;									// +0x114 (Hide_Arrow; slot +0x60 then closes on a click elsewhere)  // NAME 2: what Hide_Arrow sets
 };
 
-extern UIComboBoxClass *TheOpenComboBox;	// 0xBE5BC4 (ui_combobox.cpp: the open combo box; 0x57A330 sets it while the list is down)  // NAME 3 agree qwen+sonnet; was Unknown_BE5BC4: neutral (D10)
+extern ComboboxInterface *TheOpenComboBox;	// 0xBE5BC4 (ui_combobox.cpp: the open combo box; 0x57A330 sets it while the list is down)  // NAME 3 agree qwen+sonnet; was Unknown_BE5BC4: neutral (D10)
 
 #endif

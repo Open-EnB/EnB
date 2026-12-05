@@ -6,9 +6,9 @@ GMResetMissionRequestPacketClass::GMResetMissionRequestPacketClass(PacketClass *
 	Unknown0C(0),
 	Unknown20(false)
 {
-	raw->Get(Unknown0C);
+	raw->Get_Data(&Unknown0C);
 	int value = 0;
-	raw->Get(value);
+	raw->Get_Data(&value);
 	Unknown20 = value != 0;
 	char *name = raw->Get_String();
 	MissionName = name;
@@ -31,9 +31,9 @@ GMResetMissionRequestPacketClass::~GMResetMissionRequestPacketClass()
 PacketClass *GMResetMissionRequestPacketClass::Encode()
 {
 	PacketClass *raw = new PacketClass(237, Get_Data_Size());
-	raw->Add(Unknown0C);
+	raw->Add_Data(Unknown0C);
 	int value = Unknown20;
-	raw->Add(value);
+	raw->Add_Data(value);
 	raw->Add_String(MissionName.c_str());
 	return(raw);
 }
@@ -43,7 +43,7 @@ int GMResetMissionRequestPacketClass::Get_Data_Size()
 	return(MissionName.length() + 1 + sizeof(Unknown0C) + sizeof(int));
 }
 
-int GMResetMissionRequestPacketClass::Print(char *buffer, int)
+int GMResetMissionRequestPacketClass::Get_Debug_String(char *buffer, int)  // NAME 5 thunk confirmed [buffer 2]; was Print
 {
 	return(sprintf(buffer, "GM Reset Mission { Mission Name = %s }", MissionName.c_str()));
 }

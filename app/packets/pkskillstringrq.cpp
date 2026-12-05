@@ -9,15 +9,15 @@ SkillStringRqPacketClass::SkillStringRqPacketClass(int player_id, int request) :
 
 SkillStringRqPacketClass::SkillStringRqPacketClass(PacketClass *raw)
 {
-	raw->Get(&PlayerID, sizeof(PlayerID));
-	raw->Get(&Request, sizeof(Request));
+	raw->Get_Data(&PlayerID, sizeof(PlayerID));
+	raw->Get_Data(&Request, sizeof(Request));
 }
 
 PacketClass *SkillStringRqPacketClass::Encode()
 {
 	PacketClass *raw = new PacketClass(81, Get_Data_Size());
-	raw->Add(&PlayerID, sizeof(PlayerID));
-	raw->Add(&Request, sizeof(Request));
+	raw->Add_Data(&PlayerID, sizeof(PlayerID));
+	raw->Add_Data(&Request, sizeof(Request));
 	return(raw);
 }
 
@@ -26,7 +26,7 @@ int SkillStringRqPacketClass::Get_Data_Size()
 	return(sizeof(PlayerID) + sizeof(Request));
 }
 
-int SkillStringRqPacketClass::Print(char *buffer, int)
+int SkillStringRqPacketClass::Get_Debug_String(char *buffer, int)  // NAME 5 thunk confirmed [buffer 2]; was Print
 {
 	return(sprintf(buffer, "%s {PlayerID=%d Request=%d}", "Request_Skill_Strinsg", PlayerID, Request));
 }

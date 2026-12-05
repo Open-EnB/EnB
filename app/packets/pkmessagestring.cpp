@@ -23,10 +23,10 @@ MessageStringPacketClass::MessageStringPacketClass(unsigned char color, const st
 MessageStringPacketClass::MessageStringPacketClass(PacketClass *raw) :
 	Owned(true)
 {
-	raw->Get(&Size, sizeof(Size));
-	raw->Get(&Color, sizeof(Color));
+	raw->Get_Data(&Size, sizeof(Size));
+	raw->Get_Data(&Color, sizeof(Color));
 	String = new char[Size];
-	raw->Get(String, Size);
+	raw->Get_Data(String, Size);
 }
 
 MessageStringPacketClass::~MessageStringPacketClass()
@@ -39,9 +39,9 @@ MessageStringPacketClass::~MessageStringPacketClass()
 PacketClass *MessageStringPacketClass::Encode()
 {
 	PacketClass *raw = new PacketClass(29, Get_Data_Size());
-	raw->Add(&Size, sizeof(Size));
-	raw->Add(&Color, sizeof(Color));
-	raw->Add(String, Size);
+	raw->Add_Data(&Size, sizeof(Size));
+	raw->Add_Data(&Color, sizeof(Color));
+	raw->Add_Data(String, Size);
 	return(raw);
 }
 
@@ -50,7 +50,7 @@ int MessageStringPacketClass::Get_Data_Size()
 	return(sizeof(Size) + sizeof(Color) + Size);
 }
 
-int MessageStringPacketClass::Print(char *buffer, int)
+int MessageStringPacketClass::Get_Debug_String(char *buffer, int)  // NAME 5 thunk confirmed [buffer 2]; was Print
 {
 	char text[128];
 	short len = Size;

@@ -18,20 +18,20 @@ GameEditorClonePacketClass::GameEditorClonePacketClass(int game_id, const char *
 
 GameEditorClonePacketClass::GameEditorClonePacketClass(PacketClass *raw)
 {
-	raw->Get(&GameID, sizeof(GameID));
-	raw->Get(&Transform, sizeof(Transform));
-	raw->Get(&NewNameSize, sizeof(NewNameSize));
+	raw->Get_Data(&GameID, sizeof(GameID));
+	raw->Get_Data(&Transform, sizeof(Transform));
+	raw->Get_Data(&NewNameSize, sizeof(NewNameSize));
 	NewName = new char[NewNameSize];
-	raw->Get(NewName, NewNameSize);
+	raw->Get_Data(NewName, NewNameSize);
 }
 
 PacketClass *GameEditorClonePacketClass::Encode()
 {
 	PacketClass *raw = new PacketClass(30021, Get_Data_Size());
-	raw->Add(&GameID, sizeof(GameID));
-	raw->Add(&Transform, sizeof(Transform));
-	raw->Add(&NewNameSize, sizeof(NewNameSize));
-	raw->Add(NewName, NewNameSize);
+	raw->Add_Data(&GameID, sizeof(GameID));
+	raw->Add_Data(&Transform, sizeof(Transform));
+	raw->Add_Data(&NewNameSize, sizeof(NewNameSize));
+	raw->Add_Data(NewName, NewNameSize);
 	return(raw);
 }
 
@@ -40,7 +40,7 @@ int GameEditorClonePacketClass::Get_Data_Size()
 	return(NewNameSize + sizeof(GameID) + sizeof(Transform) + sizeof(NewNameSize));
 }
 
-int GameEditorClonePacketClass::Print(char *buffer, int)
+int GameEditorClonePacketClass::Get_Debug_String(char *buffer, int)  // NAME 5 thunk confirmed [buffer 2]; was Print
 {
 	return(sprintf(buffer, "%s {GameID=%d, NewName=%s}", "GameEditorClone", GameID, NewName));
 }
@@ -66,10 +66,10 @@ GameEditorCloneResponsePacketClass::GameEditorCloneResponsePacketClass(PacketCla
 	Size(0),
 	ErrorMsg(NULL)
 {
-	raw->Get(&CloneSuccess, sizeof(CloneSuccess));
-	raw->Get(&OriginalGameID, sizeof(OriginalGameID));
-	raw->Get(&CloneGameID, sizeof(CloneGameID));
-	raw->Get(&Size, sizeof(Size));
+	raw->Get_Data(&CloneSuccess, sizeof(CloneSuccess));
+	raw->Get_Data(&OriginalGameID, sizeof(OriginalGameID));
+	raw->Get_Data(&CloneGameID, sizeof(CloneGameID));
+	raw->Get_Data(&Size, sizeof(Size));
 	if (Size > 0) {
 		ErrorMsg = new char[Size];
 
@@ -88,7 +88,7 @@ GameEditorCloneResponsePacketClass::GameEditorCloneResponsePacketClass(PacketCla
 
 
 		G_ASSERT(ErrorMsg);
-		raw->Get(ErrorMsg, Size);
+		raw->Get_Data(ErrorMsg, Size);
 	}
 }
 
@@ -102,15 +102,15 @@ GameEditorCloneResponsePacketClass::~GameEditorCloneResponsePacketClass()
 PacketClass *GameEditorCloneResponsePacketClass::Encode()
 {
 	PacketClass *raw = new PacketClass(30022, Get_Data_Size());
-	raw->Add(&CloneSuccess, sizeof(CloneSuccess));
-	raw->Add(&OriginalGameID, sizeof(OriginalGameID));
-	raw->Add(&CloneGameID, sizeof(CloneGameID));
-	raw->Add(&Size, sizeof(Size));
+	raw->Add_Data(&CloneSuccess, sizeof(CloneSuccess));
+	raw->Add_Data(&OriginalGameID, sizeof(OriginalGameID));
+	raw->Add_Data(&CloneGameID, sizeof(CloneGameID));
+	raw->Add_Data(&Size, sizeof(Size));
 	if (Size > 0) {
-		raw->Add(ErrorMsg, Size);
+		raw->Add_Data(ErrorMsg, Size);
 	} else {
 		char zero = 0;
-		raw->Add(&zero, 1);
+		raw->Add_Data(&zero, 1);
 	}
 	return(raw);
 }
@@ -124,7 +124,7 @@ int GameEditorCloneResponsePacketClass::Get_Data_Size()
 	return(size + 13);
 }
 
-int GameEditorCloneResponsePacketClass::Print(char *buffer, int)
+int GameEditorCloneResponsePacketClass::Get_Debug_String(char *buffer, int)  // NAME 5 thunk confirmed [buffer 2]; was Print
 {
 	return(sprintf(buffer, "%s {CloneSuccess=%s, OriginalGameID=%d, CloneGameID=%d, Size=%d, ErrorMsg=%s}", "GameEditorCloneResponse",
 		CloneSuccess ? "true" : "false", OriginalGameID, CloneGameID, Size, ErrorMsg ? ErrorMsg : "NULL"));

@@ -8,7 +8,7 @@
 **	the client's options SpaceClientOptionsClass (soptions.h, vtable 0xB0323C) at +0x1150. The layout is the
 **	constructor's, the destructor's and Init's (docs/kernel-map-step9.md 2.2, D90 9d); the members'
 **	classes are named after the file of their constructor where it is known (D24), declared as far as
-**	sclient.cpp uses them. cpacket.cpp's handlers are the packets' Process_Packet(SpaceClientClass *) (UnknownPacketBaseClass
+**	sclient.cpp uses them. cpacket.cpp's handlers are the packets' Process_Packet(SpaceClientClass *) (VirtualPacketClass
 **	slot +0x08), called by Process_Packets.
 */
 
@@ -77,7 +77,7 @@ struct ScriptedMovieEffectStruct	// NAME 1: neutral (D10)
 };
 class LightClass;
 class StarFieldClass;
-class OrbitalManager;
+class OrbitalManagerClass;
 class Vector4;
 class MainViewOrbitalCallbackClass;
 class GutterRadarClass;
@@ -91,7 +91,7 @@ class GroupInterface;			// NAME 2 d24: class-from-file (D24) for ui_group.cpp (t
 class LineDisplayInterface;		// NAME 2 d24: class-from-file (D24) for ui_line_display.cpp (constructor 0x5A5410, 0x100 bytes)
 class PDAInterface;		// NAME 2 d24: class-from-file (D24) for pdaint.cpp (constructor 0x693140, 0xC0 bytes)
 class BridgeInterface;			// NAME 5: the client's RTTI (bridge_int.h; constructor 0x53B040, 0xC4 bytes)
-class HotKeysInterfaceClass;			// NAME 2 d24: class-from-file (D24) for ui_hot_keys.cpp (constructor 0x59C6F0, 0x84 bytes)
+class HotKeysInterface;			// NAME 2 d24: class-from-file (D24) for ui_hot_keys.cpp (constructor 0x59C6F0, 0x84 bytes)
 class SpaceTalkTreeInterface;		// NAME 2 d24: class-from-file (D24) for ui_talkt_space.cpp (constructor 0x64F310, 0x184 bytes)
 class GalaxyMapClient;		// NAME 2 d24: class-from-file (D24) for galaxy_map_client.cpp (constructor 0x7A4830, 0xCC bytes)
 class TargetSelectClass;			// NAME 2: the asserts' 'targeting' (mainview.cpp, ui_mfd.cpp, ui_group.cpp); constructor 0x7C6120, 0x14 bytes
@@ -123,10 +123,10 @@ class VerbManagerClass;
 
 
 
-// the interface objects: intrface.h's InterfaceClass (P-LD4-1); view.cpp's list holds them
+// the interface objects: intrface.h's InterfaceMemberClass (P-LD4-1); view.cpp's list holds them
 class UIViewClass;
 
-// ui_talkt.cpp's talk tree: ui_talkt.h, included below after its base Unknown5BB320Class
+// ui_talkt.cpp's talk tree: ui_talkt.h, included below after its base MeshInterfaceClass
 
 class TalkTreeInterface;
 
@@ -161,11 +161,11 @@ struct ViewUnknown34MessageStruct	// NAME 1: neutral (D10): a box queued while o
 	bool HideOnKey;										// +0x09  // NAME 1: 0x588A20 hides the box instead of keeping the key
 	int Width;											// +0x0C  // NAME 1: the text's split width (0x588DC0)
 };
-class ViewUnknown34Class : public InterfaceClass	// NAME 1: neutral (D10)
+class DialogBoxInterface : public InterfaceMemberClass  // NAME 5 thunk confirmed; was ViewUnknown34Class: 7 of 12 slots land, chance 3.9e-14 over 1.29M (NS 2026-12-04)
 {
 public:
-	ViewUnknown34Class(UIViewClass *view, const LayerClass &layer);	// 0x5875C0 (0x1F8 bytes; UIViewClass's Init 0x65A820 makes it over a layer of its +0x1C scene and +0x20 camera)  // NAME 1 [view, layer]: what 0x65A820 passes
-	virtual ~ViewUnknown34Class();						// 0x587A10 (deleting 0x587900)
+	DialogBoxInterface(UIViewClass *view, const LayerClass &layer);	// 0x5875C0 (0x1F8 bytes; UIViewClass's Init 0x65A820 makes it over a layer of its +0x1C scene and +0x20 camera)  // NAME 5 thunk confirmed [view 2, layer 2]
+	virtual ~DialogBoxInterface();						// 0x587A10 (deleting 0x587900)  // NAME 5 thunk confirmed
 	bool Unknown_5898F0(float x, float y);				// 0x5898F0 (gd_text_editor.cpp's 0x6735A0: the point on one of its gadgets)  // NAME 1 [x, y]: slot +0x30's
 	void Update_Browser();								// 0x588870 (UIViewClass's +0x14 0x65B470: the HTML box's browser)	// NAME 3 agree qwen+sonnet; was Unknown_588870
 	void Unknown_588A70(const char *type, bool follow_mouse, const char *text, int width, bool hide_on_key, bool flush);	// 0x588A70 (102 callers; GROUP 30, DIALOG 98: "GROUP_INVITE", "OK", "YES_NO", "OK_CANCEL", "server_message")  // NAME 1 [type, follow_mouse, text, width, hide_on_key, flush]: what the function does with them
@@ -177,7 +177,7 @@ public:
 	// (+0x04..+0x50: gclass.h's GClass slots)
 	virtual void Activate();							// +0x58 0x588480 (shown, when it has options)  // NAME 2 d24: override of the NAME 5 virtual
 	virtual void Deactivate();							// +0x5C 0x588640 (SpaceClientClass::Do_Frame: the main view's, once the lost-connection box is answered; the next queued box)	// NAME 5 thunk confirmed; was Unknown_5C: override of the slot the rows name (0x40182F, 0x403D5A, 0x40508D)
-	virtual bool Process_Input(int key);					// +0x68 0x588A20 (an option's key: kept for 0x5890B0)  // NAME 1 [key]: InterfaceClass's  // NAME 2 d24: override of the NAME 5 virtual
+	virtual bool Process_Input(int key);					// +0x68 0x588A20 (an option's key: kept for 0x5890B0)  // NAME 1 [key]: InterfaceMemberClass's  // NAME 2 d24: override of the NAME 5 virtual
 
 	void Unknown_587D50();								// 0x587D50 (dialogbox.ini's section Type: the headers and the options)
 	void Unknown_588340();								// 0x588340 (the options and the headers removed)
@@ -185,7 +185,7 @@ public:
 	void Queue_Message(const char *type, bool follow_mouse, const char *text, int width, bool hide_on_key);	// 0x589140 (queued)  // NAME 3 agree qwen+sonnet; was Unknown_589140: 0x588A70's
 	const char *Get_Font_Name(INIClass &ini);			// 0x589740 (the font: FontSize FONT_SMALL makes 16 lines of DIALOG_INFO_SMALL)  // NAME 3 agree qwen+sonnet [ini 1 neutral]; was Unknown_589740: neutral
 	ViewUnknown34MessageStruct *Pop_Message();		// 0x5893F0 (the queue's front, popped; NULL when empty; no caller in the client)	// NAME 3 agree qwen+sonnet; was Unknown_5893F0
-	void Flush_Queue();									// 0x589530 (inlined in the destructor and 0x588A70)  // NAME 1 [Flush_Queue]: what it does
+	private: void Flush_Queue(); public:									// 0x589530 (inlined in the destructor and 0x588A70)	// NAME 5 thunk probable: Flush_Queue NS: one slot of the 7 of 12 class hits, ?Flush_Queue@DialogBoxInterface@@AAEXXZ, own callers only (NS 2026-12-04)
 
 	bool HasOptions;									// +0x84  // NAME 1: set when Option0 was found
 	bool FollowMouse;									// +0x85  // NAME 1: as the message's
@@ -233,13 +233,13 @@ public:
 	virtual int Unknown_38() { return(0); }				// +0x38 0x50B700
 	virtual SimpleSceneClass *Unknown_3C() { return(NULL); }	// +0x3C 0x6B4580 (UIViewClass's 0x50B7C0: its +0x24 scene; the software mouse's Set_Scene gets it)  // NAME 1 neutral: a scene, 0 here
 	void Unknown_6B4900(INIClass &ini);					// 0x6B4900 (every interface object's +0x6C; SpaceClientClass 0x745080 passes settings.ini)  // NAME 1 [ini]: what 0x745080 passes
-	void Unknown_6B4940(InterfaceClass *inter);	// 0x6B4940 (FAIL_IF '!inter': onto InterfaceObjects, referenced)  // NAME 2 [inter]: the FAIL_IF's
-	bool Unknown_6B4990(InterfaceClass *inter);	// 0x6B4990 (FAIL_IF '!inter': off InterfaceObjects, released)  // NAME 2 [inter]: the FAIL_IF's
+	void Unknown_6B4940(InterfaceMemberClass *inter);	// 0x6B4940 (FAIL_IF '!inter': onto InterfaceObjects, referenced)  // NAME 2 builder [inter 2]: the FAIL_IF's
+	bool Unknown_6B4990(InterfaceMemberClass *inter);	// 0x6B4990 (FAIL_IF '!inter': off InterfaceObjects, released)  // NAME 2 builder [inter 2]: the FAIL_IF's
 
 	InputDispatcherClass *Get_Unknown04() { return(Unknown04); }	// inline (Do_Frame reads it into eax first)  // NAME 1: neutral (D10): the member it returns
 
 	InputDispatcherClass *Unknown04;						// +0x04 (SpaceClientClass::Do_Frame: the current view's input dispatcher gets the event the client's +0x1270 didn't take, 0x429A20)
-	SList<InterfaceClass> InterfaceObjects;		// +0x08 (the destructor's G_ASSERT '!InterfaceObjects.Head()')  // NAME 2 builder: the assert's
+	SList<InterfaceMemberClass> InterfaceObjects;		// +0x08 (the destructor's G_ASSERT '!InterfaceObjects.Head()')  // NAME 2 builder: the assert's
 };
 
 class GadgetListManagerClass;
@@ -274,7 +274,7 @@ public:
 	void Unknown_65B6C0(const Vector2 &coords, Vector2 *norm);	// 0x65B6C0 (FAIL_IF '!norm', 'width == 0.0f', 'height == 0.0f': the view plane to 0..1)  // NAME 2 [norm]: the FAIL_IF's; NAME 1 [coords]: its counterpart in 0x65B650
 	bool Add_PIP_Scene(const RefCountPtr<SimpleSceneClass> &scene, const RefCountPtr<CameraClass> &camera, float poly_budget, unsigned int sort_level);	// 0x65B7A0 (+0x1C's Add_PIP_Scene 0x6DA6F0)	// NAME 5 thunk probable [scene 1, camera 1, poly_budget 1, sort_level 1]; was Unknown_65B7A0
 	bool Remove_PIP_Scene(const RefCountPtr<SimpleSceneClass> &scene);	// 0x65B7E0 (+0x1C's Remove_PIP_Scene 0x6DA730)	// NAME 5 thunk probable [scene 1]; was Unknown_65B7E0
-	ViewUnknown34Class *Get_Unknown34() { return(Unknown34); }	// inline (GROUP 30 and DIALOG 98 read it into eax first)  // NAME 1: neutral (D10): the member it returns
+	DialogBoxInterface *Get_Unknown34() { return(Unknown34); }	// inline (GROUP 30 and DIALOG 98 read it into eax first)  // NAME 1: neutral (D10): the member it returns
 
 	ClientTaskClass *Unknown14;							// +0x14 (the constructor's task)
 	int Unknown18;										// +0x18 (the constructor's arg: the view's kind, 0..6, that 0x65AB10 sets the cameras by)
@@ -284,7 +284,7 @@ public:
 	CameraClass *Unknown28;								// +0x28 (slot +0x4C)
 	GadgetListManagerClass *Unknown2C;					// +0x2C (Init 0x65A820 makes it, 0x4C bytes; the destructor deletes it)
 	ToolTipClass *ToolTip;					// +0x30 (Init makes it, 0x70 bytes; Shutdown deletes it)	// NAME 3 agree qwen+sonnet; was Unknown30
-	ViewUnknown34Class *Unknown34;						// +0x34 (uiview.cpp's constructors 0x65A6C0 / 0x65B810 set it; cpacket.cpp's GROUP 30 and DIALOG 98 call it)
+	DialogBoxInterface *Unknown34;						// +0x34 (uiview.cpp's constructors 0x65A6C0 / 0x65B810 set it; cpacket.cpp's GROUP 30 and DIALOG 98 call it)  // NAME 2 builder [Unknown34 1]
 	Vector2 ViewPlaneMin;									// +0x38 the view plane's min (0x65B570: the camera's, scaled by its z)	// NAME 3 agree qwen+sonnet; was Unknown38
 	Vector2 ViewPlaneMax;									// +0x40 the view plane's max	// NAME 3 agree qwen+sonnet; was Unknown40
 	CameraEffectsClass *CameraEffects;					// +0x48 (the constructors clear it; the main view's constructor makes it)  // NAME 2 builder: the scripted movie's G_ASSERT 'CameraEffects' (0x808220)
@@ -336,9 +336,9 @@ class ScannerInterface;
 
 class IncapacitanceDetailsPacket;
 class UIMeshClass;
-// The interface base of the mesh windows (Unknown5BB320Class, 0xAC bytes; constructors 0x5BB320 / 0x5BB250): moved to its own
+// The interface base of the mesh windows (MeshInterfaceClass, 0xAC bytes; constructors 0x5BB320 / 0x5BB250): moved to its own
 // header (interim placement, D137), included here where its view stood, for ui_cpit.h and ui_talkt.h below
-#include "unknown_5bb250.h"
+#include "ui_mesh_interface.h"
 
 
 
@@ -358,7 +358,7 @@ class UIMeshClass;
 
 #include "ui_cpit.h"		// ui_cpit.cpp's cockpit interface (the main view's +0x1D0)
 class CockpitInterface;		// (for ui_cpit.h included first: its own include of sclient.h reaches this before the class)
-#include "ui_talkt.h"		// ui_talkt.cpp's talk tree (needs Unknown5BB320Class)
+#include "ui_talkt.h"		// ui_talkt.cpp's talk tree (needs MeshInterfaceClass)
 
 
 
@@ -444,18 +444,18 @@ class AvatarPipClass;		// avatar_pip.cpp's (+0xCC, +0xD0: 0x3C bytes each)
 // The credits entry the trade window holds at +0xB4: ui_stringentry.cpp's text entry (0xD0 bytes, constructor 0x649890, 'TRADE01A')
 #include "ui_stringentry.h"
 
-class PlayerTradeInterface : public Unknown5BB320Class  // NAME 5: thunk order A, binary.md 5.11
+class PlayerTradeInterface : public MeshInterfaceClass  // NAME 5: thunk order A, binary.md 5.11
 {
 public:
 	PlayerTradeInterface(SpaceClientClass *client);			// 0x5E1BE0 (0xE8 bytes; the main view's 0x50C690 and the starbase view's 0x69B5E0)  // NAME 1 [client]: what both pass
 	virtual ~PlayerTradeInterface();							// 0x5E1D80 (slot 0x5E1D50; G_ASSERT 'State == UI_CLOSED', line 82)
 	void Unknown_5E2F70(bool on); void Unknown_5E3050(bool on); void Unknown_5E3130();	// 0x5E2F70 (TRADE 31 types 3 / 4), 0x5E3050 (types 5 / 6), 0x5E3130 (type 2)  // NAME 1 [on]: what the handler passes
-	virtual void Unknown_54();							// +0x54 0x5E1FA0 (the set-up: the buttons, the inventories, the credits entry, the pips)
+	virtual void One_Time();							// +0x54 0x5E1FA0 (the set-up: the buttons, the inventories, the credits entry, the pips)  // NAME 5 thunk confirmed; was Unknown_54: 6 of 8 hierarchy slots land, chance 4.6e-9 (FS 2026-12-04); hash-identical to Use_Time: the code (the base calls the set-up slot +0x10, MFDInterface's is a set-up body) chooses
 	virtual void Activate();							// +0x58 0x5E26F0 (activated)	// NAME 5 thunk probable: override of the NAME 5 virtual
 	virtual void Deactivate();							// +0x5C 0x5E2B30 (deactivated, when +0xD4 is 2)	// NAME 5 thunk confirmed; was Unknown_5C
-	virtual void Unknown_60();							// +0x60 0x5E2BF0 (every frame: the texts, the credits entry, the pips; +0xD8 counts down)
-	virtual bool Process_Input(int key);					// +0x68 0x5E2CE0 (the buttons: request 'Roll_Select02b.wav')  // NAME 1 [key]: InterfaceClass's  // NAME 2 d24: override of the NAME 5 virtual
-	virtual void Unknown_7C(UIViewClass *view, bool arg);	// +0x7C 0x5E2F00 (0x50C690: the view, 0; passed on to the inventories and, with false, the credits entry)  // NAME 1 [view, arg]: what 0x50C690 passes
+	virtual void Update_Render();							// +0x60 0x5E2BF0 (every frame: the texts, the credits entry, the pips; +0xD8 counts down)  // NAME 5 thunk confirmed; was Unknown_60: 19 of 25 hierarchy slots land, chance 3.7e-20 (FS 2026-12-04); hash-identical to Kill_Clear_Gadget: the code (a per-frame update) chooses
+	virtual bool Process_Input(int key);					// +0x68 0x5E2CE0 (the buttons: request 'Roll_Select02b.wav')  // NAME 1 [key]: InterfaceMemberClass's  // NAME 2 d24: override of the NAME 5 virtual
+	virtual void Change_View(UIViewClass *view, bool arg);	// +0x7C 0x5E2F00 (0x50C690: the view, 0; passed on to the inventories and, with false, the credits entry)  // NAME 5 thunk confirmed [view 1, arg 1]; was Unknown_7C: 8 of 9 hierarchy slots land, chance 3.6e-15 (FS 2026-12-04)
 	void Unknown_5E3210(const char *name, bool visible, const char *text);	// 0x5E3210 (FAIL_IF '!font', line 392: the style of that name on the mesh, its text, shown or hidden; inlined into 0x5E3340)  // NAME 1 [name, visible, text]: neutral
 	void Unknown_5E3340();								// 0x5E3340 (the credits texts: 'CREDITS_TRADE00', 'CRED1_TRADE00', 'CRED2_TRADE00')
 	void Enable_Buttons(bool on);						// 0x5E3750: the four buttons' slot +0x40, the two inventories activated or deactivated	// NAME 5 thunk probable [on 1]; was Unknown_5E3750
@@ -465,7 +465,7 @@ public:
 
 	RefCountPtr<UIInvRobjStripClass> Unknown0AC;				// +0xAC 'TRADE00A.C%02d' 15, the player's items (the destructor releases it twice over: NULL, then as a member)
 	RefCountPtr<UIInvRobjStripClass> Unknown0B0;				// +0xB0 'TRADE00A.X%02d' 16, the other's items
-	RefCountPtr<UIStringEntryClass> CreditsEntry;		// +0xB4 the credits entry	// NAME 3 agree qwen+sonnet; was Unknown0B4
+	RefCountPtr<StringEntryInterface> CreditsEntry;		// +0xB4 the credits entry	// NAME 3 agree qwen+sonnet; was Unknown0B4
 	int Unknown0B8;										// +0xB8 (the constructor clears it with +0xBC..+0xC8)
 	GadgetClass *Buttons[4];							// +0xBC the buttons ('UI_PTRADE' 'CANCEL', 'CANCEL', 'CONFIRM', 'CREDITS')	// NAME 3 agree qwen+sonnet; was Unknown0BC
 	AvatarPipClass *PlayerPIP;							// +0xCC  // NAME 2 builder: the asserts' (line 145)
@@ -490,14 +490,14 @@ public:
 
 
 // what the main view's +0x1E0 points to (Shutdown 0x50C2F0 releases it)
-class MainViewUnknown1E0Class : public InterfaceClass	// NAME 1: neutral (D10)
+class MainViewUnknown1E0Class : public InterfaceMemberClass	// NAME 1: neutral (D10)
 {
 };
 
-// what the main view's +0x1DC points to: backint.cpp's BackInterfaceClass (the backdrop, over the +0x110 scene)
+// what the main view's +0x1DC points to: backint.cpp's BackgroundInt (the backdrop, over the +0x110 scene)
 #include "backint.h"
 
-// what the main view's +0x138 points to (0x513CD0-0x513F30 forward to it): debrsint.cpp's DebrisInterfaceClass
+// what the main view's +0x138 points to (0x513CD0-0x513F30 forward to it): debrsint.cpp's DebrisInt
 #include "debrsint.h"
 
 
@@ -587,8 +587,8 @@ public:
 	void Unknown_513700(unsigned sector);				// 0x513700 (cpacket.cpp: SERVER_PARAMETERS 66)  // NAME 1 [sector]: the packet's SectorNum
 	void Unknown_5137F0(unsigned sector);				// 0x5137F0 (cpacket.cpp: SERVER_PARAMETERS 66, view mode 1)  // NAME 1 [sector]: the packet's SectorNum
 	void Unknown_513B90(unsigned sector);				// 0x513B90 (cpacket.cpp: SERVER_PARAMETERS 66, view mode 5)  // NAME 1 [sector]: the packet's SectorNum
-	void Unknown_513CD0(int mode);						// 0x513CD0 (SpaceClientClass 0x7456B0 passes the base's DebrisMode, DebrisMode)  // NAME 1 [mode]: what it gets
-	int Unknown_513D00();								// 0x513D00 (+0x138's +0x9C)
+	void Set_Debris_Mode(unsigned int mode);						// 0x513CD0 (SpaceClientClass 0x7456B0 passes the base's DebrisMode, DebrisMode)  // NAME 5 thunk probable [mode 2 builder]; was Unknown_513CD0: 1 name tried, chance 0.0007 (AP2, run 2026-12-04; the bucket is the same with an int)
+	unsigned int Get_Debris_Mode();								// 0x513D00 (+0x138's +0x9C)  // NAME 5 thunk probable; was Unknown_513D00: chance 0.004 (SL, run 2026-12-04); unsigned: the name hits only so (int, long miss by 14 buckets), and Mode is unsigned
 	void Set_Debris_Density(float value);					// 0x513D20 (SpaceClientClass 0x7456B0 passes 1.0)  // NAME 3 agree qwen+sonnet [value 1 neutral]; was Unknown_513D20: neutral
 	float Get_Debris_Density();								// 0x513D50	// NAME 3 agree qwen+sonnet; was Unknown_513D50
 	float Get_Debris_Spacing();								// 0x513D70	// NAME 3 agree qwen+sonnet; was Unknown_513D70
@@ -641,9 +641,9 @@ public:
 	CameraClass *Camera;								// +0x12C (Set_Camera; slots +0x58 / +0x7C)  // NAME 2: what Set_Camera stores
 	bool RenderStars;									// +0x130 (SpaceClientClass 0x7456B0 sets it; the constructor: true)	// NAME 3 agree qwen+sonnet; was Unknown130
 	RefCountPtr<StarFieldClass> StarField;				// +0x134 (0x50BA60: a StarFieldClass)  // NAME 2: what it holds
-	DebrisInterfaceClass *Debris;					// +0x138	// NAME 3 agree qwen+sonnet; was Unknown138
+	DebrisInt *Debris;					// +0x138	// NAME 3 agree qwen+sonnet; was Unknown138
 	LandClass *Land;									// +0x13C 0x5137F0's FAIL_IF 'Land!=NULL' / 'NULL==Land' (SERVER_PARAMETERS 66 copies its +0x90 to the client's +0x1144 in view mode 1)  // NAME 2 builder: the FAIL_IF's name
-	OrbitalManager *Orbitals;							// +0x140 (0x50BA60 makes it, 0x1D4 bytes, 0x4F3250)  // NAME 2: its class's (OrbitalManager::Update)
+	OrbitalManagerClass *Orbitals;							// +0x140 (0x50BA60 makes it, 0x1D4 bytes, 0x4F3250)  // NAME 2: its class's (OrbitalManager::Update)
 	RefCountPtr<LightClass> Unknown144[4];				// +0x144 (0x50BA60: four lights)
 	RefCountPtr<LightClass> BridgeLights[4];				// +0x154 (0x50BA60: four lights, added to +0x120)	// NAME 3 agree qwen+sonnet; was Unknown154
 	RefCountPtr<LightClass> Unknown164;					// +0x164 (0x50BA60: one light)
@@ -659,7 +659,7 @@ public:
 	CockpitInterface *Cpit;									// +0x1D0 (cpacket.cpp: LOOT_HULK_PERMISSION 140, OPEN_INTERFACE 102)  // NAME 2 d24: its file's (ui_cpit.cpp)
 	BuffInterface *Unknown1D4;							// +0x1D4 (slots +0x58 / +0x5C with the cockpit's; 0x50C690 makes it)
 	GroupInterface *Group;								// +0x1D8 (cpacket.cpp: CLIENT_CHAT_EVENT 165's group messages)  // NAME 2 d24: its file's (ui_group.cpp)
-	BackInterfaceClass *BackInterface;						// +0x1DC: the backdrop (0x513540 its model, 0x513600 the override)	// NAME 3 agree qwen+sonnet; was Unknown1DC
+	BackgroundInt *BackInterface;						// +0x1DC: the backdrop (0x513540 its model, 0x513600 the override)	// NAME 3 agree qwen+sonnet; was Unknown1DC
 	MainViewUnknown1E0Class *Unknown1E0;				// +0x1E0 (Shutdown 0x50C2F0 releases it first)
 	PlayerTradeInterface *Unknown1E4;				// +0x1E4 (0x514220 calls its +0x5C; 0x50C690 makes it)
 	WWProfileIterator *ProfileIterator;					// +0x1E8 (0x50BA60: WWProfileManager::Get_Iterator)  // NAME 2: what it holds
@@ -830,10 +830,10 @@ public:
 	std::vector<ScriptedMovieBoneObjectStruct> BoneClientObjectList;	// +0x100: the bones' client objects (0x802D80)  // NAME 2 builder: the asserts' 'BoneClientObjectList[i]'
 	std::vector<ScriptedMovieCameraStruct> CameraList;	// +0x110  // NAME 2 builder: the asserts' 'CameraList[CurrentCameraIndex]'
 	SimpleSceneClass *BackgroundScene;					// +0x120: the skybox's scene, rendered at depth 1 between clip planes 20 and 100000 (0x801860)  // NAME 2 builder: the asserts' (0x804800)
-	BackInterfaceClass *BackInterface;					// +0x124: the skybox's interface (backint.h)  // NAME 2 builder: the asserts' (0x804800)
+	BackgroundInt *BackInterface;					// +0x124: the skybox's interface (backint.h)  // NAME 2 builder: the asserts' (0x804800)
 	SimpleSceneClass *StarsScene;						// +0x128: the stars' scene, rendered between 50 and 150 (0x8019A0)  // NAME 2 builder: the asserts' 'StarsScene == NULL' (0x804A70)
 	RefCountPtr<StarFieldClass> Stars;					// +0x12C (stars.h)  // NAME 2 builder: the asserts' 'Stars == NULL'
-	class OrbitalManager *OrbitalManager;				// +0x130: its near / far planes (0x801D70)  // NAME 2 builder: the assert's
+	class OrbitalManagerClass *OrbitalManager;				// +0x130: its near / far planes (0x801D70)  // NAME 2 builder: the assert's
 	SimpleSceneClass *OrbitalScene;						// +0x134 (0x801AE0 renders it at depth 0.95..1)  // NAME 2 builder: the assert's
 	unsigned Unknown138;								// +0x138: the orbital%04d.ini number (Create_Orbital; the orbital callback 0x804FE0 returns it)
 	DazzleLayerClass *BackgroundDazzleLayer;			// +0x13C (0x801C40 renders it at depth 1)  // NAME 2 builder: the assert's
@@ -941,7 +941,7 @@ public:
 	void Unknown_74BD90(const char *filename);			// 0x74BD90: the scripted movie view made, view mode 6 (G_ASSERT '!ScriptedMovieView', l.4117)  // NAME 1 neutral [filename 2]: what the scripted movie view's constructor gets
 	void Unknown_74BF00(int mode);						// 0x74BF00: the scripted movie view ended into view mode 'mode' (l.4127)  // NAME 1 [mode]: what it is
 	void Unknown_744E70(bool arg);						// 0x744E70: the main view's target (FAIL_IF '!target', l.2110) as an ACTION 44 packet, else the chat panel's +0x138  // NAME 1 [arg]: neutral
-	AvatarClass *Unknown_74C7B0(unsigned id);	// 0x74C7B0: Unknown1394's value of id, its 0x77E3F0 given EnvironmentMapManager  // NAME 1 [id]: the table's key
+	AvatarClass *Get_Avatar_Object(unsigned id);	// 0x74C7B0: Unknown1394's value of id, its 0x77E3F0 given EnvironmentMapManager  // NAME 5 thunk probable [id 2 builder]; was Unknown_74C7B0: chance 0.0024 (SL, run 2026-12-04; the name hits with an int id too); id: the table's key
 	AvatarClass *Unknown_74C840(unsigned id);	// 0x74C840: as 0x74C7B0 through 0x77E610  // NAME 1 [id]: the table's key
 	AvatarClass *Unknown_74C8D0(const char *name);	// 0x74C8D0: as 0x74C840 for the named object's GameID  // NAME 1 [name]: Find_Object's
 	int *Unknown_74C960(unsigned id);					// 0x74C960: Unknown1394's value's +0xF8  // NAME 1 [id]: the table's key
@@ -971,7 +971,7 @@ public:
 	void Unknown_750B30(float elevation);				// 0x750B30: SectorSound's Update 0x43C660  // NAME 2 [elevation]: what SectorSoundClass::Update compares with the ini's MaxElevation
 	void Unknown_74E580(const char *text, const char *type, const char *value);	// 0x74E580 (the guild confirmations 0x73E720 / 0x73EEF0)  // NAME 1 [text, type, value]: what it does with them
 	void Unknown_74DFF0(int color, const char *text, int message_type, int arg);	// 0x74DFF0 (cpacket.cpp: GUILD_MESSAGE 208 passes 8, the substituted text, MessageType, 0)  // NAME 1 [color, text, message_type, arg]: what the handler passes
-	bool Unknown_750B60();								// 0x750B60 (camera_manager.cpp 0x7992F0 / 0x7993E0): the avatar is incapacitated (its aux data IsIncapacitated)
+	bool Is_Incapacitated();								// 0x750B60 (camera_manager.cpp 0x7992F0 / 0x7993E0): the avatar is incapacitated (its aux data IsIncapacitated)  // NAME 5 thunk probable; was Unknown_750B60: chance 0.0033 (SL, run 2026-12-04)
 	AvatarDescriptionClass *Get_Avatar_Description();		// (inline: the avatar's description from Unknown1394, else NULL; 0x74BFB0 its music race)  // NAME 2 builder: what it returns
 	bool IsInitializing;									// +0x1198 (true)	// NAME 3 agree qwen+sonnet; was Unknown1198
 	std::string Unknown119C;							// +0x119C
@@ -986,7 +986,7 @@ public:
 	PDAInterface *PDAWindow;					// +0x1284 Init  // NAME 2: what it is (the class took the name PDAInterface: thunk order)
 	int Unknown1288;									// +0x1288
 	BridgeInterface *Bridge;							// +0x128C Init  // NAME 1: what it is
-	HotKeysInterfaceClass *HotKeys;							// +0x1290 Init  // NAME 2 d24: its file's
+	HotKeysInterface *HotKeys;							// +0x1290 Init  // NAME 2 d24: its file's
 	VerbManagerClass *VerbManager;						// +0x1294 Init  // NAME 2 d24: its file's
 	RefCountPtr<TalkTreeInterface> Unknown1298;		// +0x1298 Init: Unknown129C's object (the starbase view's 0x69F8F0: its +0x190)
 	RefCountPtr<SpaceTalkTreeInterface> Unknown129C;		// +0x129C Init
@@ -1001,7 +1001,7 @@ public:
 	PlayerAuxDataClass *AuxData;							// +0x12C0 (0x7518A0's G_ASSERT '!AuxData' before its new; AUX_DATA 27 decodes into it)  // NAME 2 builder: the assert's name
 	VectorClass<SClientUnknown12C4Class *> PlayerVarAuxData;	// +0x12C4 vtable 0xB032BC, one entry (NULL; 0x7518A0 sets it to a new HullPreviewAuxDataClass)  // NAME 2 builder: 0x7518A0's assert '!PlayerVarAuxData[lp]'
 	int Unknown12D4;									// +0x12D4
-	TicketClass Ticket;									// +0x12D8 NAME 1: ClientTaskClass::Init copies the ticket here
+	CharacterTicketClass Ticket;									// +0x12D8 NAME 1: ClientTaskClass::Init copies the ticket here  // NAME 2 builder
 	bool Unknown1320;	bool Get_Unknown1320() { return(Unknown1320); }	// +0x1320 (true); the getter: 0x6F5140's three inline copies in 0x6FCB70 and mainview 0x5137F0's argument slot read the flag through it  // NAME 1 neutral [Unknown1320 1 neutral, Get_Unknown1320 1 neutral]: placeholders kept: the flag turns WW3D's overbright modify on at a model's load (0x6F5140) and goes to Create_Land and the environment maps
 	int Unknown1324;									// +0x1324
 	int Unknown1328;									// +0x1328 (the constructor leaves it)

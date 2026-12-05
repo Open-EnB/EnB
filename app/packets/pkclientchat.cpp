@@ -35,15 +35,15 @@ ClientChatPacketClass::ClientChatPacketClass(PacketClass *raw) :
 	Target(0),
 	Owned(true)
 {
-	raw->Get(&GameID, sizeof(GameID));
-	raw->Get(&Type, sizeof(Type));
-	raw->Get(&Size, sizeof(Size));
+	raw->Get_Data(&GameID, sizeof(GameID));
+	raw->Get_Data(&Type, sizeof(Type));
+	raw->Get_Data(&Size, sizeof(Size));
 	String = new char[Size];
-	raw->Get(String, Size);
-	raw->Get(&TargetSize, sizeof(TargetSize));
+	raw->Get_Data(String, Size);
+	raw->Get_Data(&TargetSize, sizeof(TargetSize));
 	if (TargetSize != 0) {
 		Target = new char[TargetSize];
-		raw->Get(Target, TargetSize);
+		raw->Get_Data(Target, TargetSize);
 	}
 }
 
@@ -64,13 +64,13 @@ ClientChatPacketClass::~ClientChatPacketClass()
 PacketClass *ClientChatPacketClass::Encode()
 {
 	PacketClass *raw = new PacketClass(51, Get_Data_Size());
-	raw->Add(&GameID, sizeof(GameID));
-	raw->Add(&Type, sizeof(Type));
-	raw->Add(&Size, sizeof(Size));
-	raw->Add(String, Size);
-	raw->Add(&TargetSize, sizeof(TargetSize));
+	raw->Add_Data(&GameID, sizeof(GameID));
+	raw->Add_Data(&Type, sizeof(Type));
+	raw->Add_Data(&Size, sizeof(Size));
+	raw->Add_Data(String, Size);
+	raw->Add_Data(&TargetSize, sizeof(TargetSize));
 	if (Target != 0) {
-		raw->Add(Target, TargetSize);
+		raw->Add_Data(Target, TargetSize);
 	}
 	return(raw);
 }
@@ -80,7 +80,7 @@ int ClientChatPacketClass::Get_Data_Size()
 	return(sizeof(GameID) + sizeof(Type) + sizeof(Size) + Size + sizeof(TargetSize) + TargetSize);
 }
 
-int ClientChatPacketClass::Print(char *buffer, int)
+int ClientChatPacketClass::Get_Debug_String(char *buffer, int)  // NAME 5 thunk confirmed [buffer 2]; was Print
 {
 	char *type = ChatTypeNames[Type];
 	char text[128];
@@ -108,16 +108,16 @@ ClientChatRequestPacketClass::ClientChatRequestPacketClass(PacketClass *raw) :
 	Unknown48(0),
 	Unknown4C(false)
 {
-	raw->Get(&Unknown0C, sizeof(Unknown0C));
-	raw->Get(&Unknown10, sizeof(Unknown10));
-	raw->Get(&Unknown14);
-	raw->Get(&Unknown24);
-	raw->Get(&Unknown34);
-	raw->Get(&Unknown48, sizeof(Unknown48));
+	raw->Get_Data(&Unknown0C, sizeof(Unknown0C));
+	raw->Get_Data(&Unknown10, sizeof(Unknown10));
+	raw->Get_Data(&Unknown14);
+	raw->Get_Data(&Unknown24);
+	raw->Get_Data(&Unknown34);
+	raw->Get_Data(&Unknown48, sizeof(Unknown48));
 	if (Unknown48 != 0) {
 		Unknown4C = true;
 		Unknown44 = new char[Unknown48];
-		raw->Get(Unknown44, Unknown48);
+		raw->Get_Data(Unknown44, Unknown48);
 	}
 }
 
@@ -129,7 +129,7 @@ ClientChatRequestPacketClass::~ClientChatRequestPacketClass()
 	}
 }
 
-void ClientChatRequestPacketClass::Unknown_878D90(ChatStreamClass *stream)
+void ClientChatRequestPacketClass::Unknown_878D90(ChatEditStream *stream)  // NAME 1 neutral
 {
 	Unknown48 = stream->Get_Size();
 	Unknown44 = (char *)stream->Unknown04;
@@ -138,14 +138,14 @@ void ClientChatRequestPacketClass::Unknown_878D90(ChatStreamClass *stream)
 PacketClass *ClientChatRequestPacketClass::Encode()
 {
 	PacketClass *raw = new PacketClass(163, Get_Data_Size());
-	raw->Add(&Unknown0C, sizeof(Unknown0C));
-	raw->Add(&Unknown10, sizeof(Unknown10));
-	raw->Add(Unknown14);
-	raw->Add(Unknown24);
-	raw->Add(Unknown34);
-	raw->Add(&Unknown48, sizeof(Unknown48));
+	raw->Add_Data(&Unknown0C, sizeof(Unknown0C));
+	raw->Add_Data(&Unknown10, sizeof(Unknown10));
+	raw->Add_Data(Unknown14);
+	raw->Add_Data(Unknown24);
+	raw->Add_Data(Unknown34);
+	raw->Add_Data(&Unknown48, sizeof(Unknown48));
 	if (Unknown48 != 0) {
-		raw->Add(Unknown44, Unknown48);
+		raw->Add_Data(Unknown44, Unknown48);
 	}
 	return(raw);
 }
@@ -159,7 +159,7 @@ int ClientChatRequestPacketClass::Get_Data_Size()
 	return(size + sizeof(Unknown48) + Unknown48);
 }
 
-int ClientChatRequestPacketClass::Print(char *buffer, int len)
+int ClientChatRequestPacketClass::Get_Debug_String(char *buffer, int len)  // NAME 5 thunk confirmed [buffer 2, len 2]; was Print
 {
 	return(_snprintf(buffer, len, "ClientChatRequestPacketClass"));
 }
@@ -181,19 +181,19 @@ ClientChatEventPacketClass::ClientChatEventPacketClass(PacketClass *raw) :
 	Unknown78(0),
 	Unknown7C(false)
 {
-	raw->Get(&Unknown0C, sizeof(Unknown0C));
-	raw->Get(&Unknown10, sizeof(Unknown10));
-	raw->Get(&Unknown14);
-	raw->Get(&Unknown24);
-	raw->Get(&Unknown34);
-	raw->Get(&Unknown44);
-	raw->Get(&Unknown54);
-	raw->Get(&Unknown64);
-	raw->Get(&Unknown78, sizeof(Unknown78));
+	raw->Get_Data(&Unknown0C, sizeof(Unknown0C));
+	raw->Get_Data(&Unknown10, sizeof(Unknown10));
+	raw->Get_Data(&Unknown14);
+	raw->Get_Data(&Unknown24);
+	raw->Get_Data(&Unknown34);
+	raw->Get_Data(&Unknown44);
+	raw->Get_Data(&Unknown54);
+	raw->Get_Data(&Unknown64);
+	raw->Get_Data(&Unknown78, sizeof(Unknown78));
 	if (Unknown78 != 0) {
 		Unknown7C = true;
 		Unknown74 = new char[Unknown78];
-		raw->Get(Unknown74, Unknown78);
+		raw->Get_Data(Unknown74, Unknown78);
 	}
 }
 
@@ -208,17 +208,17 @@ ClientChatEventPacketClass::~ClientChatEventPacketClass()
 PacketClass *ClientChatEventPacketClass::Encode()
 {
 	PacketClass *raw = new PacketClass(165, Get_Data_Size());
-	raw->Add(&Unknown0C, sizeof(Unknown0C));
-	raw->Add(&Unknown10, sizeof(Unknown10));
-	raw->Add(Unknown14);
-	raw->Add(Unknown24);
-	raw->Add(Unknown34);
-	raw->Add(Unknown44);
-	raw->Add(Unknown54);
-	raw->Add(Unknown64);
-	raw->Add(&Unknown78, sizeof(Unknown78));
+	raw->Add_Data(&Unknown0C, sizeof(Unknown0C));
+	raw->Add_Data(&Unknown10, sizeof(Unknown10));
+	raw->Add_Data(Unknown14);
+	raw->Add_Data(Unknown24);
+	raw->Add_Data(Unknown34);
+	raw->Add_Data(Unknown44);
+	raw->Add_Data(Unknown54);
+	raw->Add_Data(Unknown64);
+	raw->Add_Data(&Unknown78, sizeof(Unknown78));
 	if (Unknown74 != 0) {
-		raw->Add(Unknown74, Unknown78);
+		raw->Add_Data(Unknown74, Unknown78);
 	}
 	return(raw);
 }
@@ -235,7 +235,7 @@ int ClientChatEventPacketClass::Get_Data_Size()
 	return(size + sizeof(Unknown78) + Unknown78);
 }
 
-int ClientChatEventPacketClass::Print(char *buffer, int len)
+int ClientChatEventPacketClass::Get_Debug_String(char *buffer, int len)  // NAME 5 thunk confirmed [buffer 2, len 2]; was Print
 {
 	return(_snprintf(buffer, len, "ClientChatEventPacketClass"));
 }
@@ -249,23 +249,23 @@ ClientChatListPacketClass::ClientChatListPacketClass(int unknown0c, const std::s
 ClientChatListPacketClass::ClientChatListPacketClass(PacketClass *raw) :
 	Unknown0C(-1)
 {
-	raw->Get(&Unknown0C, sizeof(Unknown0C));
-	raw->Get(&Unknown10);
+	raw->Get_Data(&Unknown0C, sizeof(Unknown0C));
+	raw->Get_Data(&Unknown10);
 	unsigned int count = 0;
-	raw->Get(&count, sizeof(count));
+	raw->Get_Data(&count, sizeof(count));
 	Unknown20.reserve(count);
 	unsigned int i;
 	for (i = 0; i < count; i++) {
 		std::string name;
-		raw->Get(&name);
+		raw->Get_Data(&name);
 		Unknown20.push_back(name);
 	}
 	count = 0;
-	raw->Get(&count, sizeof(count));
+	raw->Get_Data(&count, sizeof(count));
 	Unknown30.reserve(count);
 	for (i = 0; i < count; i++) {
 		std::string name;
-		raw->Get(&name);
+		raw->Get_Data(&name);
 		Unknown30.push_back(name);
 	}
 }
@@ -273,18 +273,18 @@ ClientChatListPacketClass::ClientChatListPacketClass(PacketClass *raw) :
 PacketClass *ClientChatListPacketClass::Encode()
 {
 	PacketClass *raw = new PacketClass(164, Get_Data_Size());
-	raw->Add(&Unknown0C, sizeof(Unknown0C));
-	raw->Add(Unknown10);
+	raw->Add_Data(&Unknown0C, sizeof(Unknown0C));
+	raw->Add_Data(Unknown10);
 	int count = Unknown20.size();
-	raw->Add(&count, sizeof(count));
+	raw->Add_Data(&count, sizeof(count));
 	std::vector<std::string>::iterator it;
 	for (it = Unknown20.begin(); it != Unknown20.end(); ++it) {
-		raw->Add(*it);
+		raw->Add_Data(*it);
 	}
 	count = Unknown30.size();
-	raw->Add(&count, sizeof(count));
+	raw->Add_Data(&count, sizeof(count));
 	for (it = Unknown30.begin(); it != Unknown30.end(); ++it) {
-		raw->Add(*it);
+		raw->Add_Data(*it);
 	}
 	return(raw);
 }
@@ -313,7 +313,7 @@ void ClientChatListPacketClass::Add_Unknown30(const std::string &name)
 	Unknown30.push_back(name);
 }
 
-int ClientChatListPacketClass::Print(char *buffer, int len)
+int ClientChatListPacketClass::Get_Debug_String(char *buffer, int len)  // NAME 5 thunk confirmed [buffer 2, len 2]; was Print
 {
 	return(_snprintf(buffer, len, "ClientChatListPacketClass"));
 }
@@ -334,21 +334,21 @@ ClientChatErrorPacketClass::ClientChatErrorPacketClass(PacketClass *raw) :
 	Unknown24(""),
 	Unknown34("")
 {
-	raw->Get(&Unknown0C, sizeof(Unknown0C));
-	raw->Get(&Unknown10, sizeof(Unknown10));
-	raw->Get(&Unknown14);
-	raw->Get(&Unknown24);
-	raw->Get(&Unknown34);
+	raw->Get_Data(&Unknown0C, sizeof(Unknown0C));
+	raw->Get_Data(&Unknown10, sizeof(Unknown10));
+	raw->Get_Data(&Unknown14);
+	raw->Get_Data(&Unknown24);
+	raw->Get_Data(&Unknown34);
 }
 
 PacketClass *ClientChatErrorPacketClass::Encode()
 {
 	PacketClass *raw = new PacketClass(166, Get_Data_Size());
-	raw->Add(&Unknown0C, sizeof(Unknown0C));
-	raw->Add(&Unknown10, sizeof(Unknown10));
-	raw->Add(Unknown14);
-	raw->Add(Unknown24);
-	raw->Add(Unknown34);
+	raw->Add_Data(&Unknown0C, sizeof(Unknown0C));
+	raw->Add_Data(&Unknown10, sizeof(Unknown10));
+	raw->Add_Data(Unknown14);
+	raw->Add_Data(Unknown24);
+	raw->Add_Data(Unknown34);
 	return(raw);
 }
 
@@ -359,7 +359,7 @@ int ClientChatErrorPacketClass::Get_Data_Size()
 	return(size + PacketClass::Get_Size(Unknown34));
 }
 
-int ClientChatErrorPacketClass::Print(char *buffer, int len)
+int ClientChatErrorPacketClass::Get_Debug_String(char *buffer, int len)  // NAME 5 thunk confirmed [buffer 2, len 2]; was Print
 {
 	return(_snprintf(buffer, len, "ClientChatErrorPacketClass"));
 }

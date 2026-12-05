@@ -16,10 +16,10 @@
 
 // PLACEMENT: provisional (D137): the object 0x4E0840-0x4E42B0 has no __FILE__; its classes are the ones chat_filter_util.cpp builds
 
-class ChatFilterClass	// NAME 2: the base of chat_filter_util.cpp's filter
+class ChatFilter  // NAME 5 thunk confirmed; was ChatFilterClass: 3 of 3 slots land, chance 3.4e-8 (FS 2026-12-04)
 {
 public:
-	virtual ~ChatFilterClass() {}	// 0x4E2250, 0x4E2270
+	virtual ~ChatFilter() {}	// 0x4E2250, 0x4E2270  // NAME 5 thunk confirmed
 	virtual bool Filter(const std::string &text, std::string &filtered) = 0;
 	std::string Filter(const std::string &text);	// 0x4E0840  // NAME 2: calls slot 1
 };
@@ -37,7 +37,7 @@ protected:
 };
 
 // the word list (vtable 0xAEC4B4; chat_filter_util.cpp's 0x4E42C0 fills it)
-class ChatWordFilterClass : public ChatFilterClass	// NAME 2: a sorted list of words
+class ChatWordFilterClass : public ChatFilter	// NAME 2: a sorted list of words
 {
 public:
 	virtual bool Filter(const std::string &text, std::string &filtered);	// 0x4E1300
@@ -63,7 +63,7 @@ public:
 };
 
 // the character tree (vtable 0xAEC49C)
-class ChatFilterTreeClass : public ChatFilterClass	// NAME 3 agree qwen+sonnet; was ChatTreeFilterClass: a tree of characters
+class ChatFilterTreeClass : public ChatFilter	// NAME 3 agree qwen+sonnet; was ChatTreeFilterClass: a tree of characters
 {
 public:
 	ChatFilterTreeClass();	// 0x4E2040

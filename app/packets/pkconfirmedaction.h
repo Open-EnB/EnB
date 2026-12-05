@@ -24,7 +24,7 @@ enum ConfirmedActionEnum  // NAME 1: neutral placeholder (D10)
 };
 
 // opcode 190 (0x00BE, CONFIRMED_ACTION_OFFER): vtable 0xB0989C, constructor 0x870650, 0x24 bytes
-class ConfirmedActionOfferPacket : public UnknownPacketBaseClass  // NAME 5: thunk order A, binary.md 5.11
+class ConfirmedActionOfferPacket : public VirtualPacketClass  // NAME 5: thunk order A, binary.md 5.11
 {
 public:
 	ConfirmedActionOfferPacket(int id, const std::string &message, ConfirmedActionEnum type);	// 0x8703D0
@@ -32,7 +32,7 @@ public:
 	virtual PacketClass *Encode();	// +0x04 0x870800  // NAME 5: thunk order confirmed, binary.md 5.11
 	virtual bool Process_Packet(void *client);	// +0x08 0x8692A0 (clientstub.cpp l.398)
 	virtual int Get_Data_Size();	// +0x0C 0x8708E0
-	virtual int Print(char *buffer, int len);	// +0x10 0x870900
+	virtual int Get_Debug_String(char *buffer, int len);	// +0x10 0x870900  // NAME 5 thunk confirmed [buffer 2, len 2]; was Print
 
 	int ID;	// +0x0C (network order)  // NAME 2 gen: the client's Print text 'ID='
 	std::string Message;	// +0x10  // NAME 2 gen: the client's Print text 'Message='
@@ -40,7 +40,7 @@ public:
 };
 
 // opcode 191 (0x00BF, ?): vtable 0xB098CC, constructor 0x8709E0, 0x14 bytes
-class ConfirmedActionTimeoutPacket : public UnknownPacketBaseClass  // NAME 5: thunk order A, binary.md 5.11
+class ConfirmedActionTimeoutPacket : public VirtualPacketClass  // NAME 5: thunk order A, binary.md 5.11
 {
 public:
 	ConfirmedActionTimeoutPacket(ConfirmedActionEnum type, int id);	// 0x870940
@@ -48,14 +48,14 @@ public:
 	virtual PacketClass *Encode();	// +0x04 0x870AA0  // NAME 5: thunk order confirmed, binary.md 5.11
 	virtual bool Process_Packet(void *client);	// +0x08 0x73DCB0 (cpacket.cpp)
 	virtual int Get_Data_Size();	// +0x0C 0x870B70
-	virtual int Print(char *buffer, int len);	// +0x10 0x870B90
+	virtual int Get_Debug_String(char *buffer, int len);	// +0x10 0x870B90  // NAME 5 thunk confirmed [buffer 2, len 2]; was Print
 
 	int ID;	// +0x0C (network order)  // NAME 2 gen: the client's Print text 'ID='
 	ConfirmedActionEnum Type;	// +0x10 (network order)  // NAME 2 gen: the client's Print text 'Type='
 };
 
 // opcode 192 (0x00C0, CONFIRMED_ACTION_RESPONSE): vtable 0xB098FC, constructor 0x870C50, 0x18 bytes
-class ConfirmedActionResponsePacket : public UnknownPacketBaseClass  // NAME 5: thunk order A, binary.md 5.11
+class ConfirmedActionResponsePacket : public VirtualPacketClass  // NAME 5: thunk order A, binary.md 5.11
 {
 public:
 	ConfirmedActionResponsePacket(int avatar_id, int id, bool response);	// 0x870BD0
@@ -63,7 +63,7 @@ public:
 	virtual PacketClass *Encode();	// +0x04 0x870D20  // NAME 5: thunk order confirmed, binary.md 5.11
 	virtual bool Process_Packet(void *client);	// +0x08 0x868E20 (clientstub.cpp l.326)
 	virtual int Get_Data_Size();	// +0x0C 0x870E00
-	virtual int Print(char *buffer, int len);	// +0x10 0x870E20
+	virtual int Get_Debug_String(char *buffer, int len);	// +0x10 0x870E20  // NAME 5 thunk confirmed [buffer 2, len 2]; was Print
 
 	int AvatarID;	// +0x0C (network order)  // NAME 3 agree qwen+sonnet: (2 gen) / the client's Print text 'AvatarID ='
 	int ID;	// +0x10 (network order)  // NAME 2 gen: the client's Print text 'ID='

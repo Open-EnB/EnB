@@ -18,7 +18,7 @@ class SceneClass;
 
 
 // 0x6A90A0's callers (0x62DF90, 0x62EF80, 0x631000, 0x631270) pass their SlotDataInterface: slots +0x90 (the inventory
-// window, UIInvClass: +0xBC its Kind) and +0x94 (the skills tab), +0x98 its SlotData
+// window, InventoryInterface: +0xBC its Kind) and +0x94 (the skills tab), +0x98 its SlotData
 #include "ui_inv.h"
 #include "inv_trade_render.h"
 
@@ -447,8 +447,8 @@ SlotDataRenderClass *Unknown_6A90A0(int kind, SlotDataInterface *iface, RenderOb
 
 	FAIL_IF(!iface) return(0);
 
-	UIInvClass *item = (UIInvClass *)iface->Unknown_90();	// NAME 2 builder: the inventory window (slot +0x90)
-	InterfaceClass *skill = iface->Unknown_94();	// NAME 2 builder: the skills tab (slot +0x94)
+	InventoryInterface *item = (InventoryInterface *)iface->Unknown_90();	// NAME 2 builder: the inventory window (slot +0x90)
+	InterfaceMemberClass *skill = iface->Unknown_94();	// NAME 2 builder: the skills tab (slot +0x94)
 	SlotDataRenderClass *render = NULL;
 
 	switch (kind) {

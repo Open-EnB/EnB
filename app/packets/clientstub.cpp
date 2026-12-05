@@ -196,7 +196,7 @@ bool ChatstreamPacketClass::Process_Packet(void *)	// 0x8685E0
 bool BroadcastPacketClass::Process_Packet(void *)	// 0x868610
 {	G_ASSERT(0); return(true); }
 
-bool Packet_0068Class::Process_Packet(void *)	// 0x868640
+bool RequestGadgetPacketClass::Process_Packet(void *)	// 0x868640  // NAME 5 thunk confirmed
 {	G_ASSERT(0); return(true); }
 
 bool ManufactureItemCatagoryPacketClass::Process_Packet(void *)	// 0x868670
@@ -325,7 +325,7 @@ bool CTARequestPacketClass::Process_Packet(void *)	// 0x868DF0
 bool ConfirmedActionResponsePacket::Process_Packet(void *)	// 0x868E20
 {	G_ASSERT(0); return(true); }
 
-bool Packet_00ADClass::Process_Packet(void *)	// 0x868E50
+bool GroupServerLoginPacketClass::Process_Packet(void *)	// 0x868E50  // NAME 5 thunk confirmed
 {	G_ASSERT(0); return(true); }
 
 bool GroupServerRequestPacketClass::Process_Packet(void *)	// 0x868E80

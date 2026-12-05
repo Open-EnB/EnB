@@ -54,7 +54,7 @@
 
 // 0x5E1BE0
 PlayerTradeInterface::PlayerTradeInterface(SpaceClientClass *client) :
-	Unknown5BB320Class(new UIMeshClass("TRADE00A", 1), client),
+	MeshInterfaceClass(new UIMeshClass("TRADE00A", 1), client),
 	PlayerPIP(NULL),
 	OtherPIP(NULL),
 	State(UI_CLOSED),
@@ -101,10 +101,10 @@ static const char *Unknown_B850C4[] = { NULL, "CANCEL_TRADE00", "CONFIRM_TRADE00
 class UIPTradeCreditsGadgetClass : public UIBackGadget	// NAME 3 agree qwen+sonnet: neutral (D10)
 {
 public:
-	UIPTradeCreditsGadgetClass(const RefCountPtr<RenderObjClass> &model, RefCountPtr<UIStringEntryClass> credits);	// 0x5E3F40  // NAME 3 agree qwen+sonnet [model 1 neutral, credits 1 neutral]: what the set-up passes
+	UIPTradeCreditsGadgetClass(const RefCountPtr<RenderObjClass> &model, RefCountPtr<StringEntryInterface> credits);	// 0x5E3F40  // NAME 3 agree qwen+sonnet [model 1 neutral, credits 1 neutral]: what the set-up passes
 	virtual bool Unknown_34(KernelEventClass *event, float x, float y, unsigned int mask);	// +0x34 0x5E3EF0 (the base's, false while the credits entry is Active)  // NAME 1 [event, x, y, mask]: the base's
 
-	RefCountPtr<UIStringEntryClass> Credits;		// +0x60	// NAME 3 agree qwen+sonnet; was Unknown60
+	RefCountPtr<StringEntryInterface> Credits;		// +0x60	// NAME 3 agree qwen+sonnet; was Unknown60
 };
 
 
@@ -112,7 +112,7 @@ public:
 
 
 // 0x5E1FA0
-void PlayerTradeInterface::Unknown_54()
+void PlayerTradeInterface::One_Time()
 {
 	for (int id = 1; id < 5; id++) {
 		RefCountPtr<RenderObjClass> robj = Create_NEW(InterfaceMesh->Peek_Object()->Get_Sub_Object_By_Name(Unknown_B850AC[id]));	// NAME 2 builder [robj 2]: the button's sub-object
@@ -133,12 +133,12 @@ void PlayerTradeInterface::Unknown_54()
 	SpaceClientClass *sclient = Client->As_Space_Client();
 	Unknown0AC = Create_Get(new UIInvRobjStripClass(sclient, InterfaceMesh->Peek_Object(), 6, "TRADE00A.C%02d", 15));
 	Unknown0AC->Set_Parent(this);
-	Unknown0AC->Unknown_54();
+	Unknown0AC->One_Time();
 	Unknown0B0 = Create_Get(new UIInvRobjStripClass(sclient, InterfaceMesh->Peek_Object(), 6, "TRADE00A.X%02d", 16));
 	Unknown0B0->Set_Parent(this);
-	Unknown0B0->Unknown_54();
-	CreditsEntry = Create_Get(new UIStringEntryClass(sclient, 0, 9));
-	CreditsEntry->Unknown_54();
+	Unknown0B0->One_Time();
+	CreditsEntry = Create_Get(new StringEntryInterface(sclient, 0, 9));
+	CreditsEntry->One_Time();
 	CreditsEntry->Unknown_64A270("Enter Amount of Credits");
 	GadgetClass *credits = new UIPTradeCreditsGadgetClass(Create_Peek(InterfaceMesh->Unknown_5E26D0()), CreditsEntry);
 	Unknown64.Unknown_6870E0(credits, 6, View, 1, 0);
@@ -177,10 +177,10 @@ void PlayerTradeInterface::Activate()
 		PDAWasOpen = sclient->PDAWindow->Open_Window(false);
 		PlayerPIP->Initialize(sclient, Create_NEW(InterfaceMesh->Get_Sub_Object_By_Name("AVATAR_YOU")), 0);
 		OtherPIP->Initialize(sclient, Create_NEW(InterfaceMesh->Get_Sub_Object_By_Name("AVATAR_THEM")), 0);
-		Unknown5BB320Class::Activate();
+		MeshInterfaceClass::Activate();
 		Unknown_5E3340();
 		RefCountPtr<FontSys> font = Create_Peek(TheFontManager->Get_Style("PLAYER_NAME_TRADE00", InterfaceMesh->Peek_Object()));
-		int id = Client->AvatarID; RefCountPtr<AvatarClass> avatar = Create_NEW(sclient->Unknown_74C7B0(id));	// NAME 2 builder [id, avatar]: id the client's AvatarID, avatar holds Create_NEW(sclient->Unknown_74C7B0(id))
+		int id = Client->AvatarID; RefCountPtr<AvatarClass> avatar = Create_NEW(sclient->Get_Avatar_Object(id));	// NAME 2 builder [id, avatar]: id the client's AvatarID, avatar holds Create_NEW(sclient->Get_Avatar_Object(id))
 		if (avatar && font) {
 			std::string name;
 			avatar->Desc.Get_Full_Name(name);
@@ -211,21 +211,21 @@ void PlayerTradeInterface::Deactivate()
 		}
 		Unknown_5E2F70(false);
 		Unknown_5E3050(false);
-		Unknown5BB320Class::Deactivate();
+		MeshInterfaceClass::Deactivate();
 		PlayerPIP->Unknown_7E4350();
 		OtherPIP->Unknown_7E4350();
 	}
 }
 
 // 0x5E2BF0
-void PlayerTradeInterface::Unknown_60()
+void PlayerTradeInterface::Update_Render()
 {
 	Unknown_5E3C90();
 	Unknown_5E39F0();
 	Unknown_5E37F0();
 	PlayerPIP->Update_Avatar(0, Client->AvatarID, 0);
 	OtherPIP->Update_Avatar(0, Client->TradePartnerID, 0);
-	Unknown5BB320Class::Unknown_60();
+	MeshInterfaceClass::Update_Render();
 	if (CloseTimer > 0.0f) {
 		CloseTimer -= WW3D::Get_Frame_Time() * 0.001f;
 		if (CloseTimer < 0.0f) {
@@ -269,12 +269,12 @@ bool PlayerTradeInterface::Process_Input(int key)
 }
 
 // 0x5E2F00
-void PlayerTradeInterface::Unknown_7C(UIViewClass *view, bool arg)
+void PlayerTradeInterface::Change_View(UIViewClass *view, bool arg)
 {
-	if (CreditsEntry) CreditsEntry->Unknown_7C(view, false);
-	if (Unknown0AC) Unknown0AC->Unknown_7C(view, arg);
-	if (Unknown0B0) Unknown0B0->Unknown_7C(view, arg);
-	Unknown5BB320Class::Unknown_7C(view, arg);
+	if (CreditsEntry) CreditsEntry->Change_View(view, false);
+	if (Unknown0AC) Unknown0AC->Change_View(view, arg);
+	if (Unknown0B0) Unknown0B0->Change_View(view, arg);
+	MeshInterfaceClass::Change_View(view, arg);
 }
 
 // 0x5E3050
@@ -487,7 +487,7 @@ void PlayerTradeInterface::Unknown_5E3C90()
 	const char *text = font->Unknown_6D87D0();
 	if (text && *text && *text != ' ') return;
 	SpaceClientClass *sclient = Client->As_Space_Client();
-	int id = Client->TradePartnerID; RefCountPtr<AvatarClass> avatar = Create_NEW(sclient->Unknown_74C7B0(id));	// NAME 2 builder [id, avatar]: id the client's TradePartnerID, avatar holds Create_NEW(sclient->Unknown_74C7B0(id))
+	int id = Client->TradePartnerID; RefCountPtr<AvatarClass> avatar = Create_NEW(sclient->Get_Avatar_Object(id));	// NAME 2 builder [id, avatar]: id the client's TradePartnerID, avatar holds Create_NEW(sclient->Get_Avatar_Object(id))
 	if (!avatar) return;
 	std::string name;
 	avatar->Desc.Get_Full_Name(name);
@@ -505,7 +505,7 @@ bool UIPTradeCreditsGadgetClass::Unknown_34(KernelEventClass *event, float x, fl
 }
 
 // 0x5E3F40
-UIPTradeCreditsGadgetClass::UIPTradeCreditsGadgetClass(const RefCountPtr<RenderObjClass> &model, RefCountPtr<UIStringEntryClass> credits) :
+UIPTradeCreditsGadgetClass::UIPTradeCreditsGadgetClass(const RefCountPtr<RenderObjClass> &model, RefCountPtr<StringEntryInterface> credits) :
 	UIBackGadget(model)
 {
 	Credits = credits;

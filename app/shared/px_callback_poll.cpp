@@ -118,7 +118,7 @@ PxCallback *PxPollAccurateCallback::Clone(PxObject *object) const
 inline void PxPollAccurateCallback::Process_Volume()
 {
 	Vector3 low; Vector3 high;
-	Get_Bounds(&low, &high);
+	Get_Corners(&low, &high);
 	for (std::vector<PxBox *>::iterator it = Boxes.begin(); it != Boxes.end(); it++) {
 		PxObject *other = (PxObject *)(*it)->Owner;
 		float r = other->Radius;

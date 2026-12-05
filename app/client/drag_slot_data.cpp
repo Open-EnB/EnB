@@ -53,7 +53,7 @@
 
 
 // 0x6851B0
-SlotDragClass::SlotDragClass(SpaceClientClass *client, SlotDataRenderClass *render) :
+DragSlotDataClass::DragSlotDataClass(SpaceClientClass *client, SlotDataRenderClass *render) :  // NAME 5 thunk confirmed
 	SMouseDragClass(client->Mouse),
 	Client(client),
 	SlotRender(NULL),
@@ -67,7 +67,7 @@ SlotDragClass::SlotDragClass(SpaceClientClass *client, SlotDataRenderClass *rend
 }
 
 // 0x6852F0
-SlotDragClass::~SlotDragClass()
+DragSlotDataClass::~DragSlotDataClass()
 {
 	REF_PTR_RELEASE(SlotRender);
 }
@@ -93,7 +93,7 @@ SlotDragClass::~SlotDragClass()
 
 // 0x685380
 // functional (D64), from the pseudocode; the view Y is scaled first and the 240 added after (the client's fmul -480 / fadd 240, not 240 - y * 480)
-bool SlotDragClass::Update(float x, float y)
+bool DragSlotDataClass::Update(float x, float y)  // NAME 2 builder
 {
 	bool moved = Update_Drag(x, y);
 	FAIL_IF(!SlotRender) return(moved);
@@ -147,7 +147,7 @@ bool SlotDragClass::Update(float x, float y)
 
 // 0x685500
 
-void SlotDragClass::Unknown_685500(int slot, int mode, bool arg)
+void DragSlotDataClass::Unknown_685500(int slot, int mode, bool arg)  // NAME 1 neutral
 {
 	SMouseDragClass::Begin();
 	Unknown1C = mode;
@@ -157,7 +157,7 @@ void SlotDragClass::Unknown_685500(int slot, int mode, bool arg)
 }
 
 // 0x685570
-bool SlotDragClass::Drop()
+bool DragSlotDataClass::Drop()
 {
 	if (SMouseDragClass::Drop()) {
 		SoundLibrary::Play_2D_Sound("TextClick02.wav", 2);
@@ -190,7 +190,7 @@ bool SlotDragClass::Drop()
 
 
 // 0x6855A0
-bool SlotDragClass::Cancel()
+bool DragSlotDataClass::Cancel()
 {
 	if (SMouseDragClass::Cancel()) {
 		FAIL_IF(!SlotRender) return(true);
@@ -205,7 +205,7 @@ bool SlotDragClass::Cancel()
 
 
 // 0x685610
-int SlotDragClass::Get_Slot()
+int DragSlotDataClass::Get_Slot()
 {
 	FAIL_IF(!SlotRender) return(-1);
 	return(SlotRender->Get_Slot());

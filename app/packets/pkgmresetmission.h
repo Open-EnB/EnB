@@ -18,7 +18,7 @@
 #include "pk.h"
 
 // opcode 237 (0x00ED, ?): vtable 0xB099C4, constructor 0x871A30, 0x24 bytes
-class GMResetMissionRequestPacketClass : public UnknownPacketBaseClass  // NAME 5: thunk order A, binary.md 5.11
+class GMResetMissionRequestPacketClass : public VirtualPacketClass  // NAME 5: thunk order A, binary.md 5.11
 {
 public:
 	GMResetMissionRequestPacketClass(unsigned long unknown0c, const char *mission_name, bool unknown20);	// 0x871C10  // NAME 5: thunk order probable, binary.md 5.11
@@ -27,7 +27,7 @@ public:
 	virtual PacketClass *Encode();	// +0x04 0x871DF0  // NAME 5: thunk order confirmed, binary.md 5.11
 	virtual bool Process_Packet(void *client);	// +0x08 0x8695A0 (clientstub.cpp l.446)
 	virtual int Get_Data_Size();	// +0x0C 0x871EE0
-	virtual int Print(char *buffer, int len);	// +0x10 0x871F00
+	virtual int Get_Debug_String(char *buffer, int len);	// +0x10 0x871F00  // NAME 5 thunk confirmed [buffer 2, len 2]; was Print
 
 	int Unknown0C;	// +0x0C (network order)
 	std::string MissionName;	// +0x10 (sent as a string)  // NAME 3 agree qwen+sonnet: (2 gen) / the client's Print text 'Mission Name ='

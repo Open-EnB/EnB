@@ -39,7 +39,7 @@ TextGadgetClass *TextGadgetClass::_ActiveUI = NULL;
 **	the password box. Slot +0x74 moves the input focus ('_ActiveUI', 0xBE66C0) and the keyboard's text mode
 **	(input.cpp's 0x42EE00, a bool here). Slot +0x2C takes the key events (mask 0x100) while active: tab to Next (or
 **	Unknown39 when none), enter, escape (EscapePressed), the rest to Edit (TextChanged, Changed).
-**	UnknownTextGadgetClass (0x6AA810-0x6AB190): a FontSys (fontmanager.h, 0x4E8 bytes) named string_name on the model
+**	FontSysEditGadget (0x6AA810-0x6AB190): a FontSys (fontmanager.h, 0x4E8 bytes) named string_name on the model
 **	(or its top container), the box of the model's sub-object named by the style's Attach, a cursor
 **	(fontsys_cursor.cpp's FontSysCursor, 0x685680). 0x6AAD10 runs every frame: on Changed the text redrawn
 **	(clipped to the box around the cursor, 0x6AB190; with flag 0x400 scrolled to fit the screen-scaled box), the
@@ -68,7 +68,7 @@ TextGadgetClass::TextGadgetClass(int length, unsigned int flags, const char *cha
 TextGadgetClass::~TextGadgetClass()
 {
 	if (_ActiveUI == this) {
-		Unknown_74(false);
+		Activate(false);
 	}
 	delete Edit;
 	delete PasswordEdit;
@@ -81,20 +81,20 @@ bool TextGadgetClass::Unknown_2C(KernelEventClass *event, float x, float y, unsi
 			switch (event->Key) {
 				case 9:
 					SoundLibrary::Play_2D_Sound("Roll_Select02b.wav", 2);
-					Unknown_74(false);
+					Activate(false);
 					if (Next != NULL) {
-						Next->Unknown_74(true);
+						Next->Activate(true);
 					} else {
 						EnterPressed = true;
 					}
 					break;
 				case 0x0D:
 					SoundLibrary::Play_2D_Sound("Roll_Select02b.wav", 2);
-					Unknown_74(false);
+					Activate(false);
 					break;
 				case 0x1B:
 					SoundLibrary::Play_2D_Sound("Roll_Select02b.wav", 2);
-					Unknown_74(false);
+					Activate(false);
 					EscapePressed = true;
 					break;
 				default:
@@ -283,14 +283,14 @@ char *TextGadgetClass::Get_Hidden_Text()
 
 
 
-void TextGadgetClass::Unknown_74(bool on)
+void TextGadgetClass::Activate(bool on)
 {
 	if (Active != on) {
 		Active = on;
 		if (on) {
 			FAIL_IF(_ActiveUI == this) {
 			} else if (_ActiveUI != NULL) {
-				_ActiveUI->Unknown_74(false);
+				_ActiveUI->Activate(false);
 			}
 			_ActiveUI = this;
 			if (!TextChanged) {
@@ -332,7 +332,7 @@ void TextGadgetClass::Unknown_74(bool on)
 
 
 
-UnknownTextGadgetClass::UnknownTextGadgetClass(InterfaceClass *iface, int length, const char *string_name, RenderObjClass *model, unsigned int flags, const char *chars) :
+FontSysEditGadget::FontSysEditGadget(InterfaceMemberClass *iface, int length, const char *string_name, RenderObjClass *model, unsigned int flags, const char *chars) :  // NAME 1 neutral [iface 2, length 2, model 2, flags 2, chars 2]
 	TextGadgetClass(length, flags, chars),
 	Text(NULL),
 	Model(Unknown_497300(model)),
@@ -364,20 +364,20 @@ UnknownTextGadgetClass::UnknownTextGadgetClass(InterfaceClass *iface, int length
 	}
 }
 
-UnknownTextGadgetClass::~UnknownTextGadgetClass()
+FontSysEditGadget::~FontSysEditGadget()  // NAME 5 thunk confirmed
 {
 	if (Active) {
-		Unknown_74(false);
+		Activate(false);
 	}
 	Text = NULL;
 }
 
-void UnknownTextGadgetClass::Unknown_74(bool on)
+void FontSysEditGadget::Activate(bool on)
 {
 	if (!on) {
 		Cursor->Hide();
 	}
-	TextGadgetClass::Unknown_74(on);
+	TextGadgetClass::Activate(on);
 }
 
 
@@ -388,11 +388,11 @@ void UnknownTextGadgetClass::Unknown_74(bool on)
 
 // 0x6AAD10: the box as a reference (Get_Bounding_Box called before any argument is pushed); the first two flag
 // tests read Flags through a this pointer local (test ecx, eax with Flags first, as in the client)
-void UnknownTextGadgetClass::Update()
+void FontSysEditGadget::Update()
 {
 	bool changed = Dirty;
 	Dirty = false;
-	if (changed) { UnknownTextGadgetClass *self = this;	// NAME 1 [self]: neutral (D10)
+	if (changed) { FontSysEditGadget *self = this;	// NAME 1 [self]: neutral (D10)
 		RefCountPtr<Font32Bit> &font = Text->Font;
 		G_ASSERT(font);
 		if (font == NULL) {
@@ -458,7 +458,7 @@ void UnknownTextGadgetClass::Update()
 	}
 }
 
-void UnknownTextGadgetClass::Get_Bounding_Box(AABoxClass &box) const
+void FontSysEditGadget::Get_Bounding_Box(AABoxClass &box) const  // NAME 2 builder [box 2]
 {
 	if (Text) {
 		box = Text->Get_Bounding_Box();
@@ -467,7 +467,7 @@ void UnknownTextGadgetClass::Get_Bounding_Box(AABoxClass &box) const
 	GadgetClass::Get_Bounding_Box(box);
 }
 
-void UnknownTextGadgetClass::Unknown_28(LayerClass *layer)
+void FontSysEditGadget::Unknown_28(LayerClass *layer)  // NAME 1 neutral
 {
 	Cursor->Set_Scene(Create_Peek(layer->Scene));
 }
@@ -536,7 +536,7 @@ void UnknownTextGadgetClass::Unknown_28(LayerClass *layer)
 
 
 
-char *UnknownTextGadgetClass::Wrap_Text(char *string, float pwidth, RefCountPtr<Font32Bit> &font, int &cp)
+char *FontSysEditGadget::Wrap_Text(char *string, float pwidth, RefCountPtr<Font32Bit> &font, int &cp)
 {
 	FAIL_IF(pwidth <= 0.0f) {
 		pwidth = 1.0f;

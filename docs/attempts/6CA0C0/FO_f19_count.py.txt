@@ -1,0 +1,25 @@
+HYPOTHESIS = "FO f19 (diagnostic, never committed): 0x6CA0C0 r43/r46/r49: f15's two-local dummy swept one expansion at a time (9 to 22 at the function top): the window of counts that gives the client's L L L B B B, what the other regions do inside it, and whether the whole-box copy in SCROLL LEFT (rejected at the present count for CYCLE's sum order) is right there"
+FILE = 'app/client/unknown_6ca0c0.cpp'
+SYMBOL = 'FontSys::Update_Effect'
+ADDRESS = 0x6CA0C0
+
+FN = 'void FontSys::Update_Effect(EffectInfoStruct *effect)\n{\n'
+TOP = '\tFontSys *style = this;\n'
+PADL = 'inline int FO_Live(int v) { int a = v + 1; if (v > 3) a = v * 5; int b = a * 3; if (a > 7) b = a - v; return b; }\n'
+BOX = ('AABoxClass bounds; bounds.Extent.X = attach->Get_Bounding_Box().Extent.X;',
+       'AABoxClass bounds = attach->Get_Bounding_Box();')
+
+
+def reps(stmt, k):
+    return ' '.join(stmt for _ in range(k))
+
+
+def live(k):
+    return [(FN, PADL + FN), (TOP, TOP + '\t' + reps('if (FO_Live((int)effect) == 12345) return;', k) + '\n')]
+
+
+FORMS = {}
+for k in range(9, 23):
+    FORMS['live%02d' % k] = live(k)
+for k in (12, 16, 20):
+    FORMS['live%02d_box' % k] = live(k) + [BOX]

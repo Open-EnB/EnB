@@ -39,18 +39,18 @@ static const char *Looking_Button_Texts[] = { "Look for new Group", "Stop Lookin
 static const char *Find_Button_Texts[] = { "Available Recruits", "Close List", NULL };	// NAME 3 agree qwen+sonnet; was Unknown_B7FDB8: neutral (D10)
 
 // 0x59AD10
-UIGroupOptClass::UIGroupOptClass(SpaceClientClass *client) :
+GroupOptionsInterface::GroupOptionsInterface(SpaceClientClass *client) :
 	ChatPanelUIBase(client),
 	Unknown0A0(false),
 	LastAvatarID(0)
 {
 	memset(Buttons, 0, sizeof(Buttons));
 	memset(CheckButtons, 0, sizeof(CheckButtons));
-	GroupFindWindow = Create_NEW(new UIGroupFindClass(client));
+	GroupFindWindow = Create_NEW(new FindMembersInterface(client));
 }
 
 // 0x59AEE0
-UIGroupOptClass::~UIGroupOptClass()
+GroupOptionsInterface::~GroupOptionsInterface()
 {
 	if (GroupFindWindow) {
 		GroupFindWindow = NULL;
@@ -59,11 +59,11 @@ UIGroupOptClass::~UIGroupOptClass()
 }
 
 // 0x59AFF0
-void UIGroupOptClass::Unknown_54()
+void GroupOptionsInterface::One_Time()
 {
 	if (Load_Interface_Mesh("tsi24a", "fa_tsi24a.ini")) {
-		GroupFindWindow->Unknown_54();
-		GroupFindWindow->Unknown_7C(View, true);
+		GroupFindWindow->One_Time();
+		GroupFindWindow->Change_View(View, true);
 		int i;
 		for (i = 0; i < 5; i++) {
 			Buttons[i] = Add_Button(i + 1, Unknown_B7FD34[i], Unknown_B7FD4C[i]);
@@ -85,7 +85,7 @@ void UIGroupOptClass::Unknown_54()
 }
 
 // 0x59B150
-void UIGroupOptClass::Activate()
+void GroupOptionsInterface::Activate()
 {
 	if (!Is_Active()) {
 		InterfaceSortScopeClass sort(this);
@@ -97,11 +97,11 @@ void UIGroupOptClass::Activate()
 }
 
 // 0x59B1F0
-void UIGroupOptClass::Deactivate()
+void GroupOptionsInterface::Deactivate()
 {
 	if (Active) {
 		GroupFindWindow->Deactivate();
-		InterfaceClass::Deactivate();
+		InterfaceMemberClass::Deactivate();
 	}
 }
 
@@ -181,7 +181,7 @@ void UIGroupOptClass::Deactivate()
 
 
 // 0x59B220
-void UIGroupOptClass::Unknown_60()
+void GroupOptionsInterface::Update_Render()
 {
 	SpaceClientClass *sclient = Client->As_Space_Client();
 	FAIL_IF(!sclient) return;
@@ -203,13 +203,13 @@ void UIGroupOptClass::Unknown_60()
 
 
 // 0x59B380
-bool UIGroupOptClass::Process_Input(int key)
+bool GroupOptionsInterface::Process_Input(int key)
 {
 	switch (key) {
 		case 1:
 			SoundLibrary::Play_2D_Sound("Roll_Select02b.wav", 2);
-			Deactivate();
-			Closed = 1;
+			Close();
+
 			return(true);
 		case 2:
 			SoundLibrary::Play_2D_Sound("Roll_Select02b.wav", 2);
@@ -272,16 +272,16 @@ bool UIGroupOptClass::Process_Input(int key)
 }
 
 // 0x59B8D0
-void UIGroupOptClass::Unknown_7C(UIViewClass *view, bool arg)
+void GroupOptionsInterface::Change_View(UIViewClass *view, bool arg)  // NAME 1 neutral
 {
 	if (View != view) {
-		InterfaceClass::Unknown_7C(view, arg);
-		GroupFindWindow->Unknown_7C(view, false);
+		InterfaceMemberClass::Change_View(view, arg);
+		GroupFindWindow->Change_View(view, false);
 	}
 }
 
 // 0x59B910
-void UIGroupOptClass::Unknown_59B910(bool on)
+void GroupOptionsInterface::Unknown_59B910(bool on)  // NAME 1 neutral
 {
 	int i;
 	for (i = 0; i < 5; i++) {
@@ -300,7 +300,7 @@ void UIGroupOptClass::Unknown_59B910(bool on)
 }
 
 // 0x59B990
-void UIGroupOptClass::Update_Button_States()
+void GroupOptionsInterface::Update_Button_States()
 {
 	if (Unknown_59BBC0()) {
 		Buttons[1]->Enable(false);
@@ -388,7 +388,7 @@ void UIGroupOptClass::Update_Button_States()
 
 
 // 0x59BBC0
-bool UIGroupOptClass::Unknown_59BBC0()
+bool GroupOptionsInterface::Unknown_59BBC0()
 {
 	SpaceClientClass *sclient = Client->As_Space_Client();
 	FAIL_IF(!sclient) return(false);
@@ -396,7 +396,7 @@ bool UIGroupOptClass::Unknown_59BBC0()
 }
 
 // 0x59BC00
-bool UIGroupOptClass::Unknown_59BC00()
+bool GroupOptionsInterface::Unknown_59BC00()
 {
 	SpaceClientClass *sclient = Client->As_Space_Client();
 
@@ -407,7 +407,7 @@ bool UIGroupOptClass::Unknown_59BC00()
 
 
 // 0x59BC40
-void UIGroupOptClass::Update_From_Group_Info()
+void GroupOptionsInterface::Update_From_Group_Info()
 {
 	SpaceClientClass *sclient = Client->As_Space_Client();
 	FAIL_IF(!sclient) return;
@@ -429,9 +429,9 @@ void UIGroupOptClass::Update_From_Group_Info()
 ** 0x59BBC0 / 0x59BC00's l.394 / 403 (0x59B990 expands both), 0x59BC40's l.413 / 414. The object runs from the
 ** constructor 0x59AD10 to its guarded <string> initialiser 0x59BE70 and the adjustor thunks 0x59BEC0 / 0x59BED0.
 ** The class name follows the file (D24). 0x59B8B0 (~OptionPacketClass), 0x59BDD0 (Create_NEW) and 0x59BE00
-** (~RefCountPtr<UIGroupFindClass>) are the compiler's copies. The button tables are NULL-terminated as the
+** (~RefCountPtr<FindMembersInterface>) are the compiler's copies. The button tables are NULL-terminated as the
 ** client's data shows (0xB7FD34-0xB7FDC0).
 */
 
 // 0x59B380 is exact: the option packets take the avatar's id through ClientClass::Get_Avatar_ID() and the check boxes'
-// state through CheckBoxGadgetClass::Is_Checked(); the action packets read Client->AvatarID directly, as before.
+// state through CheckGadgetClass::Is_Checked(); the action packets read Client->AvatarID directly, as before.

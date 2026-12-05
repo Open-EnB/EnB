@@ -34,8 +34,8 @@ ObjectEffectPacketClass::ObjectEffectPacketClass(PacketClass *raw) :
 {
 	unsigned int flags = 0;
 	Read_Flags(raw, &flags);
-	raw->Get(&GameID, sizeof(GameID));
-	raw->Get(&EffectDescID, sizeof(EffectDescID));
+	raw->Get_Data(&GameID, sizeof(GameID));
+	raw->Get_Data(&EffectDescID, sizeof(EffectDescID));
 	Get_Flagged(raw, flags, 0, &EffectID, sizeof(EffectID));
 	Get_Flagged(raw, flags, 1, &TimeStamp, sizeof(TimeStamp));
 	Get_Flagged(raw, flags, 2, &Duration, sizeof(Duration));
@@ -51,8 +51,8 @@ PacketClass *ObjectEffectPacketClass::Encode()
 	int size = Get_Size(flags);
 	PacketClass *raw = new PacketClass(9, size);
 	Write_Flags(raw, flags);
-	raw->Add(&GameID, sizeof(GameID));
-	raw->Add(&EffectDescID, sizeof(EffectDescID));
+	raw->Add_Data(&GameID, sizeof(GameID));
+	raw->Add_Data(&EffectDescID, sizeof(EffectDescID));
 	Add_Flagged(raw, flags, 0, &EffectID, sizeof(EffectID));
 	Add_Flagged(raw, flags, 1, &TimeStamp, sizeof(TimeStamp));
 	Add_Flagged(raw, flags, 2, &Duration, sizeof(Duration));
@@ -99,7 +99,7 @@ int ObjectEffectPacketClass::Get_Flag_Count()
 	return(7);
 }
 
-int ObjectEffectPacketClass::Print(char *buffer, int)
+int ObjectEffectPacketClass::Get_Debug_String(char *buffer, int)  // NAME 5 thunk confirmed [buffer 2]; was Print
 {
 	return(sprintf(buffer, "%s {EffectID=%d TimeStamp=%u GameID=%d Duration=%hd EffectDescID=%hdw Scale=%f HSVShift=%f %f %f}", "Object_Effect", EffectID, TimeStamp, GameID, Duration, EffectDescID, Scale, HSVShift.X, HSVShift.Y, HSVShift.Z));
 }
@@ -121,25 +121,25 @@ PointEffectPacketClass::PointEffectPacketClass(int effect_id, const DurationClas
 
 PointEffectPacketClass::PointEffectPacketClass(PacketClass *raw)
 {
-	raw->Get(&EffectID, sizeof(EffectID));
-	raw->Get(&TimeStamp, sizeof(TimeStamp));
-	raw->Get(&Location, sizeof(Location));
-	raw->Get(&Duration, sizeof(Duration));
-	raw->Get(&EffectDescID, sizeof(EffectDescID));
-	raw->Get(&Scale, sizeof(Scale));
-	raw->Get(&HSVShift, sizeof(HSVShift));
+	raw->Get_Data(&EffectID, sizeof(EffectID));
+	raw->Get_Data(&TimeStamp, sizeof(TimeStamp));
+	raw->Get_Data(&Location, sizeof(Location));
+	raw->Get_Data(&Duration, sizeof(Duration));
+	raw->Get_Data(&EffectDescID, sizeof(EffectDescID));
+	raw->Get_Data(&Scale, sizeof(Scale));
+	raw->Get_Data(&HSVShift, sizeof(HSVShift));
 }
 
 PacketClass *PointEffectPacketClass::Encode()
 {
 	PacketClass *raw = new PacketClass(10, Get_Data_Size());
-	raw->Add(&EffectID, sizeof(EffectID));
-	raw->Add(&TimeStamp, sizeof(TimeStamp));
-	raw->Add(&Location, sizeof(Location));
-	raw->Add(&Duration, sizeof(Duration));
-	raw->Add(&EffectDescID, sizeof(EffectDescID));
-	raw->Add(&Scale, sizeof(Scale));
-	raw->Add(&HSVShift, sizeof(HSVShift));
+	raw->Add_Data(&EffectID, sizeof(EffectID));
+	raw->Add_Data(&TimeStamp, sizeof(TimeStamp));
+	raw->Add_Data(&Location, sizeof(Location));
+	raw->Add_Data(&Duration, sizeof(Duration));
+	raw->Add_Data(&EffectDescID, sizeof(EffectDescID));
+	raw->Add_Data(&Scale, sizeof(Scale));
+	raw->Add_Data(&HSVShift, sizeof(HSVShift));
 	return(raw);
 }
 
@@ -148,7 +148,7 @@ int PointEffectPacketClass::Get_Data_Size()
 	return(sizeof(EffectID) + sizeof(TimeStamp) + sizeof(Location) + sizeof(Duration) + sizeof(EffectDescID) + sizeof(Scale) + sizeof(HSVShift));
 }
 
-int PointEffectPacketClass::Print(char *buffer, int)
+int PointEffectPacketClass::Get_Debug_String(char *buffer, int)  // NAME 5 thunk confirmed [buffer 2]; was Print
 {
 	return(sprintf(buffer, "%s {EffectID=%d TimeStamp=%u Location=%f %f %f Duration=%hd EffectDescID=%hd Scale=%f HSVShift=%f %f %f}", "Point_Effect", EffectID, TimeStamp, Location.X, Location.Y, Location.Z, Duration, EffectDescID, Scale, HSVShift.X, HSVShift.Y, HSVShift.Z));
 }
@@ -190,9 +190,9 @@ ObjectToObjectEffectPacketClass::ObjectToObjectEffectPacketClass(PacketClass *ra
 {
 	unsigned int flags = 0;
 	Read_Flags(raw, &flags);
-	raw->Get(&SourceGameID, sizeof(SourceGameID));
-	raw->Get(&TargetGameID, sizeof(TargetGameID));
-	raw->Get(&EffectDescID, sizeof(EffectDescID));
+	raw->Get_Data(&SourceGameID, sizeof(SourceGameID));
+	raw->Get_Data(&TargetGameID, sizeof(TargetGameID));
+	raw->Get_Data(&EffectDescID, sizeof(EffectDescID));
 	char *name = raw->Get_String();
 	if (name != NULL) {
 		SourceLego = std::string(name);
@@ -220,9 +220,9 @@ PacketClass *ObjectToObjectEffectPacketClass::Encode()
 	int size = Get_Size(flags);
 	PacketClass *raw = new PacketClass(11, size);
 	Write_Flags(raw, flags);
-	raw->Add(&SourceGameID, sizeof(SourceGameID));
-	raw->Add(&TargetGameID, sizeof(TargetGameID));
-	raw->Add(&EffectDescID, sizeof(EffectDescID));
+	raw->Add_Data(&SourceGameID, sizeof(SourceGameID));
+	raw->Add_Data(&TargetGameID, sizeof(TargetGameID));
+	raw->Add_Data(&EffectDescID, sizeof(EffectDescID));
 	raw->Add_String(SourceLego.Get_Name().c_str());
 	Add_Flagged(raw, flags, 0, &EffectID, sizeof(EffectID));
 	Add_Flagged(raw, flags, 1, &TimeStamp, sizeof(TimeStamp));
@@ -284,7 +284,7 @@ int ObjectToObjectEffectPacketClass::Get_Flag_Count()
 	return(12);
 }
 
-int ObjectToObjectEffectPacketClass::Print(char *buffer, int)
+int ObjectToObjectEffectPacketClass::Get_Debug_String(char *buffer, int)  // NAME 5 thunk confirmed [buffer 2]; was Print
 {
 	return(sprintf(buffer, "%s {EffectID=%d TimeStamp=%u SourceGameID=%d TargetGameID=%d Duration=%hd EffectDescID=%hd OutsideTargetRadius=%d TargetOffset=%f %f %f Scale=%f HSVShift=%f %f %f Speedup=%f}", "Object_To_Object_Effect",
 		EffectID, TimeStamp, SourceGameID, TargetGameID, Duration, EffectDescID, OutsideTargetRadius, TargetOffset.X, TargetOffset.Y, TargetOffset.Z, Scale, HSVShift.X, HSVShift.Y, HSVShift.Z, Speedup));
@@ -311,41 +311,41 @@ ObjectToEffectEffectPacketClass::ObjectToEffectEffectPacketClass(int effect_id, 
 
 ObjectToEffectEffectPacketClass::ObjectToEffectEffectPacketClass(PacketClass *raw)
 {
-	raw->Get(&EffectID, sizeof(EffectID));
-	raw->Get(&TimeStamp, sizeof(TimeStamp));
-	raw->Get(&SourceGameID, sizeof(SourceGameID));
+	raw->Get_Data(&EffectID, sizeof(EffectID));
+	raw->Get_Data(&TimeStamp, sizeof(TimeStamp));
+	raw->Get_Data(&SourceGameID, sizeof(SourceGameID));
 	char *name = raw->Get_String();
 	if (name != NULL) {
 		SourceLego = std::string(name);
 		delete [] name;
 	}
-	raw->Get(&TargetGameID, sizeof(TargetGameID));
-	raw->Get(&Duration, sizeof(Duration));
-	raw->Get(&EffectDescID, sizeof(EffectDescID));
-	raw->Get(&TargetOffset, sizeof(TargetOffset));
-	raw->Get(&Unknown34, sizeof(Unknown34));
-	raw->Get(&Unknown36, sizeof(Unknown36));
-	raw->Get(&Scale, sizeof(Scale));
-	raw->Get(&HSVShift, sizeof(HSVShift));
-	raw->Get(&Speedup, sizeof(Speedup));
+	raw->Get_Data(&TargetGameID, sizeof(TargetGameID));
+	raw->Get_Data(&Duration, sizeof(Duration));
+	raw->Get_Data(&EffectDescID, sizeof(EffectDescID));
+	raw->Get_Data(&TargetOffset, sizeof(TargetOffset));
+	raw->Get_Data(&Unknown34, sizeof(Unknown34));
+	raw->Get_Data(&Unknown36, sizeof(Unknown36));
+	raw->Get_Data(&Scale, sizeof(Scale));
+	raw->Get_Data(&HSVShift, sizeof(HSVShift));
+	raw->Get_Data(&Speedup, sizeof(Speedup));
 }
 
 PacketClass *ObjectToEffectEffectPacketClass::Encode()
 {
 	PacketClass *raw = new PacketClass(12, Get_Data_Size());
-	raw->Add(&EffectID, sizeof(EffectID));
-	raw->Add(&TimeStamp, sizeof(TimeStamp));
-	raw->Add(&SourceGameID, sizeof(SourceGameID));
+	raw->Add_Data(&EffectID, sizeof(EffectID));
+	raw->Add_Data(&TimeStamp, sizeof(TimeStamp));
+	raw->Add_Data(&SourceGameID, sizeof(SourceGameID));
 	raw->Add_String(SourceLego.Get_Name().c_str());
-	raw->Add(&TargetGameID, sizeof(TargetGameID));
-	raw->Add(&Duration, sizeof(Duration));
-	raw->Add(&EffectDescID, sizeof(EffectDescID));
-	raw->Add(&TargetOffset, sizeof(TargetOffset));
-	raw->Add(&Unknown34, sizeof(Unknown34));
-	raw->Add(&Unknown36, sizeof(Unknown36));
-	raw->Add(&Scale, sizeof(Scale));
-	raw->Add(&HSVShift, sizeof(HSVShift));
-	raw->Add(&Speedup, sizeof(Speedup));
+	raw->Add_Data(&TargetGameID, sizeof(TargetGameID));
+	raw->Add_Data(&Duration, sizeof(Duration));
+	raw->Add_Data(&EffectDescID, sizeof(EffectDescID));
+	raw->Add_Data(&TargetOffset, sizeof(TargetOffset));
+	raw->Add_Data(&Unknown34, sizeof(Unknown34));
+	raw->Add_Data(&Unknown36, sizeof(Unknown36));
+	raw->Add_Data(&Scale, sizeof(Scale));
+	raw->Add_Data(&HSVShift, sizeof(HSVShift));
+	raw->Add_Data(&Speedup, sizeof(Speedup));
 	return(raw);
 }
 
@@ -355,7 +355,7 @@ int ObjectToEffectEffectPacketClass::Get_Data_Size()
 	return(PacketClass::Get_Size(name.c_str()) + sizeof(EffectID) + sizeof(TimeStamp) + sizeof(SourceGameID) + sizeof(TargetGameID) + sizeof(Duration) + sizeof(EffectDescID) + sizeof(TargetOffset) + sizeof(Unknown34) + sizeof(Unknown36) + sizeof(Scale) + sizeof(HSVShift) + sizeof(Speedup));
 }
 
-int ObjectToEffectEffectPacketClass::Print(char *buffer, int)
+int ObjectToEffectEffectPacketClass::Get_Debug_String(char *buffer, int)  // NAME 5 thunk confirmed [buffer 2]; was Print
 {
 	return(sprintf(buffer, "%s {EffectID=%d TimeStamp=%u SourceGameID=%d TargetGameID=%d Duration=%hd EffectDescID=%hd TargetOffset=%f %f %f Scale=%f HSVShift=%f %f %f Speedup=%f}", "Object_To_Effect_Effect",
 		EffectID, TimeStamp, SourceGameID, TargetGameID, Duration, EffectDescID, TargetOffset.X, TargetOffset.Y, TargetOffset.Z, Scale, HSVShift.X, HSVShift.Y, HSVShift.Z, Speedup));
@@ -379,35 +379,35 @@ ObjectToPointEffectPacketClass::ObjectToPointEffectPacketClass(int effect_id, co
 
 ObjectToPointEffectPacketClass::ObjectToPointEffectPacketClass(PacketClass *raw)
 {
-	raw->Get(&EffectID, sizeof(EffectID));
-	raw->Get(&TimeStamp, sizeof(TimeStamp));
-	raw->Get(&SourceGameID, sizeof(SourceGameID));
+	raw->Get_Data(&EffectID, sizeof(EffectID));
+	raw->Get_Data(&TimeStamp, sizeof(TimeStamp));
+	raw->Get_Data(&SourceGameID, sizeof(SourceGameID));
 	char *name = raw->Get_String();
 	if (name != NULL) {
 		SourceLego = std::string(name);
 		delete [] name;
 	}
-	raw->Get(&TargetPoint, sizeof(TargetPoint));
-	raw->Get(&Duration, sizeof(Duration));
-	raw->Get(&EffectDescID, sizeof(EffectDescID));
-	raw->Get(&Scale, sizeof(Scale));
-	raw->Get(&HSVShift, sizeof(HSVShift));
-	raw->Get(&Speedup, sizeof(Speedup));
+	raw->Get_Data(&TargetPoint, sizeof(TargetPoint));
+	raw->Get_Data(&Duration, sizeof(Duration));
+	raw->Get_Data(&EffectDescID, sizeof(EffectDescID));
+	raw->Get_Data(&Scale, sizeof(Scale));
+	raw->Get_Data(&HSVShift, sizeof(HSVShift));
+	raw->Get_Data(&Speedup, sizeof(Speedup));
 }
 
 PacketClass *ObjectToPointEffectPacketClass::Encode()
 {
 	PacketClass *raw = new PacketClass(13, Get_Data_Size());
-	raw->Add(&EffectID, sizeof(EffectID));
-	raw->Add(&TimeStamp, sizeof(TimeStamp));
-	raw->Add(&SourceGameID, sizeof(SourceGameID));
+	raw->Add_Data(&EffectID, sizeof(EffectID));
+	raw->Add_Data(&TimeStamp, sizeof(TimeStamp));
+	raw->Add_Data(&SourceGameID, sizeof(SourceGameID));
 	raw->Add_String(SourceLego.Get_Name().c_str());
-	raw->Add(&TargetPoint, sizeof(TargetPoint));
-	raw->Add(&Duration, sizeof(Duration));
-	raw->Add(&EffectDescID, sizeof(EffectDescID));
-	raw->Add(&Scale, sizeof(Scale));
-	raw->Add(&HSVShift, sizeof(HSVShift));
-	raw->Add(&Speedup, sizeof(Speedup));
+	raw->Add_Data(&TargetPoint, sizeof(TargetPoint));
+	raw->Add_Data(&Duration, sizeof(Duration));
+	raw->Add_Data(&EffectDescID, sizeof(EffectDescID));
+	raw->Add_Data(&Scale, sizeof(Scale));
+	raw->Add_Data(&HSVShift, sizeof(HSVShift));
+	raw->Add_Data(&Speedup, sizeof(Speedup));
 	return(raw);
 }
 
@@ -417,7 +417,7 @@ int ObjectToPointEffectPacketClass::Get_Data_Size()
 	return(PacketClass::Get_Size(name.c_str()) + sizeof(EffectID) + sizeof(TimeStamp) + sizeof(SourceGameID) + sizeof(TargetPoint) + sizeof(Duration) + sizeof(EffectDescID) + sizeof(Scale) + sizeof(HSVShift) + sizeof(Speedup));
 }
 
-int ObjectToPointEffectPacketClass::Print(char *buffer, int)
+int ObjectToPointEffectPacketClass::Get_Debug_String(char *buffer, int)  // NAME 5 thunk confirmed [buffer 2]; was Print
 {
 	return(sprintf(buffer, "%s {EffectID=%d TimeStamp=%u SourceGameID=%d TargetPoint={...} Duration=%hd EffectDescID=%hd Scale=%f HSVShift=%f %f %f Speedup=%f}", "Object_To_Point_Effect",
 		EffectID, TimeStamp, SourceGameID, Duration, EffectDescID, Scale, HSVShift.X, HSVShift.Y, HSVShift.Z, Speedup));
@@ -445,43 +445,43 @@ ObjectToObjectDurationLinkedEffectPacketClass::ObjectToObjectDurationLinkedEffec
 
 ObjectToObjectDurationLinkedEffectPacketClass::ObjectToObjectDurationLinkedEffectPacketClass(PacketClass *raw)
 {
-	raw->Get(&EffectID, sizeof(EffectID));
-	raw->Get(&TimeStamp, sizeof(TimeStamp));
-	raw->Get(&SourceGameID, sizeof(SourceGameID));
+	raw->Get_Data(&EffectID, sizeof(EffectID));
+	raw->Get_Data(&TimeStamp, sizeof(TimeStamp));
+	raw->Get_Data(&SourceGameID, sizeof(SourceGameID));
 	char *name = raw->Get_String();
 	if (name != NULL) {
 		SourceLego = std::string(name);
 		delete [] name;
 	}
-	raw->Get(&TargetGameID, sizeof(TargetGameID));
-	raw->Get(&DurationLinkedEffectDescID, sizeof(DurationLinkedEffectDescID));
-	raw->Get(&EffectDescID, sizeof(EffectDescID));
-	raw->Get(&TargetOffset, sizeof(TargetOffset));
-	raw->Get(&Unknown34, sizeof(Unknown34));
-	raw->Get(&Unknown36, sizeof(Unknown36));
-	raw->Get(&OutsideTargetRadius, sizeof(OutsideTargetRadius));
-	raw->Get(&Scale, sizeof(Scale));
-	raw->Get(&HSVShift, sizeof(HSVShift));
-	raw->Get(&Speedup, sizeof(Speedup));
+	raw->Get_Data(&TargetGameID, sizeof(TargetGameID));
+	raw->Get_Data(&DurationLinkedEffectDescID, sizeof(DurationLinkedEffectDescID));
+	raw->Get_Data(&EffectDescID, sizeof(EffectDescID));
+	raw->Get_Data(&TargetOffset, sizeof(TargetOffset));
+	raw->Get_Data(&Unknown34, sizeof(Unknown34));
+	raw->Get_Data(&Unknown36, sizeof(Unknown36));
+	raw->Get_Data(&OutsideTargetRadius, sizeof(OutsideTargetRadius));
+	raw->Get_Data(&Scale, sizeof(Scale));
+	raw->Get_Data(&HSVShift, sizeof(HSVShift));
+	raw->Get_Data(&Speedup, sizeof(Speedup));
 }
 
 PacketClass *ObjectToObjectDurationLinkedEffectPacketClass::Encode()
 {
 	PacketClass *raw = new PacketClass(14, Get_Data_Size());
-	raw->Add(&EffectID, sizeof(EffectID));
-	raw->Add(&TimeStamp, sizeof(TimeStamp));
-	raw->Add(&SourceGameID, sizeof(SourceGameID));
+	raw->Add_Data(&EffectID, sizeof(EffectID));
+	raw->Add_Data(&TimeStamp, sizeof(TimeStamp));
+	raw->Add_Data(&SourceGameID, sizeof(SourceGameID));
 	raw->Add_String(SourceLego.Get_Name().c_str());
-	raw->Add(&TargetGameID, sizeof(TargetGameID));
-	raw->Add(&DurationLinkedEffectDescID, sizeof(DurationLinkedEffectDescID));
-	raw->Add(&EffectDescID, sizeof(EffectDescID));
-	raw->Add(&TargetOffset, sizeof(TargetOffset));
-	raw->Add(&Unknown34, sizeof(Unknown34));
-	raw->Add(&Unknown36, sizeof(Unknown36));
-	raw->Add(&OutsideTargetRadius, sizeof(OutsideTargetRadius));
-	raw->Add(&Scale, sizeof(Scale));
-	raw->Add(&HSVShift, sizeof(HSVShift));
-	raw->Add(&Speedup, sizeof(Speedup));
+	raw->Add_Data(&TargetGameID, sizeof(TargetGameID));
+	raw->Add_Data(&DurationLinkedEffectDescID, sizeof(DurationLinkedEffectDescID));
+	raw->Add_Data(&EffectDescID, sizeof(EffectDescID));
+	raw->Add_Data(&TargetOffset, sizeof(TargetOffset));
+	raw->Add_Data(&Unknown34, sizeof(Unknown34));
+	raw->Add_Data(&Unknown36, sizeof(Unknown36));
+	raw->Add_Data(&OutsideTargetRadius, sizeof(OutsideTargetRadius));
+	raw->Add_Data(&Scale, sizeof(Scale));
+	raw->Add_Data(&HSVShift, sizeof(HSVShift));
+	raw->Add_Data(&Speedup, sizeof(Speedup));
 	return(raw);
 }
 
@@ -491,7 +491,7 @@ int ObjectToObjectDurationLinkedEffectPacketClass::Get_Data_Size()
 	return(PacketClass::Get_Size(name.c_str()) + sizeof(EffectID) + sizeof(TimeStamp) + sizeof(SourceGameID) + sizeof(TargetGameID) + sizeof(DurationLinkedEffectDescID) + sizeof(EffectDescID) + sizeof(TargetOffset) + sizeof(Unknown34) + sizeof(Unknown36) + sizeof(OutsideTargetRadius) + sizeof(Scale) + sizeof(HSVShift) + sizeof(Speedup));
 }
 
-int ObjectToObjectDurationLinkedEffectPacketClass::Print(char *buffer, int)
+int ObjectToObjectDurationLinkedEffectPacketClass::Get_Debug_String(char *buffer, int)  // NAME 5 thunk confirmed [buffer 2]; was Print
 {
 	return(sprintf(buffer, "%s {EffectID=%d TimeStamp=%u SourceGameID=%d TargetGameID=%d DurationLinkedEffectDescID=%hd EffectDescID=%hd OutsideTargetRadius=%d TargetOffset=%f %f %f Scale=%f HSVShift=%f %f %f Speedup=%f}", "Object_To_Object_Duration_Linked_Effect",
 		EffectID, TimeStamp, SourceGameID, TargetGameID, DurationLinkedEffectDescID, EffectDescID, OutsideTargetRadius, TargetOffset.X, TargetOffset.Y, TargetOffset.Z, Scale, HSVShift.X, HSVShift.Y, HSVShift.Z, Speedup));
@@ -504,13 +504,13 @@ RemoveEffectPacketClass::RemoveEffectPacketClass(int effect_id, int game_id) : E
 
 RemoveEffectPacketClass::RemoveEffectPacketClass(PacketClass *raw)
 {
-	raw->Get(&EffectID, sizeof(EffectID));
+	raw->Get_Data(&EffectID, sizeof(EffectID));
 }
 
 PacketClass *RemoveEffectPacketClass::Encode()
 {
 	PacketClass *raw = new PacketClass(15, Get_Data_Size());
-	raw->Add(&EffectID, sizeof(EffectID));
+	raw->Add_Data(&EffectID, sizeof(EffectID));
 	return(raw);
 }
 
@@ -519,7 +519,7 @@ int RemoveEffectPacketClass::Get_Data_Size()
 	return(sizeof(EffectID));
 }
 
-int RemoveEffectPacketClass::Print(char *buffer, int)
+int RemoveEffectPacketClass::Get_Debug_String(char *buffer, int)  // NAME 5 thunk confirmed [buffer 2]; was Print
 {
 	return(sprintf(buffer, "%s {EffectID=%d}", "Remove_Effect", EffectID));
 }

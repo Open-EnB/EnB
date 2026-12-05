@@ -19,7 +19,7 @@
 #include "pk.h"
 
 // opcode 100 (0x0064, CLIENT_DAMAGE): vtable 0xB0A1A0, constructor 0x880030, 0x24 bytes
-class DamagePacketClass : public UnknownPacketBaseClass
+class DamagePacketClass : public VirtualPacketClass  // NAME 5 thunk confirmed
 {
 public:
 	DamagePacketClass(float damage, float modifer, int type, int inflicted, int source, int victim);	// 0x87FF60
@@ -27,7 +27,7 @@ public:
 	virtual PacketClass *Encode();	// +0x04 0x880110  // NAME 5: thunk order confirmed, binary.md 5.11
 	virtual bool Process_Packet(void *client);	// +0x08 0x738970 (cpacket.cpp)  // NAME 5 thunk confirmed [client 2]: the base slot +0x08 (tryname on order)
 	virtual int Get_Data_Size();	// +0x0C 0x880220
-	virtual int Print(char *buffer, int len);	// +0x10 0x880240
+	virtual int Get_Debug_String(char *buffer, int len);	// +0x10 0x880240  // NAME 5 thunk confirmed [buffer 2, len 2]; was Print
 
 	float Damage;	// +0x0C  // NAME 3 agree qwen+sonnet: (2 gen) / the client's Print text 'Damage='
 	float Modifer;	// +0x10  // NAME 2 gen: the client's Print text 'Modifer='

@@ -24,7 +24,7 @@
 
 
 
-#include "drag_slot_data.h"	// SlotDragClass (SlotDataInterface's +0xA0)
+#include "drag_slot_data.h"	// DragSlotDataClass (SlotDataInterface's +0xA0)
 
 
 
@@ -45,7 +45,7 @@
 
 
 
-#include "ui_skill_info.h"	// SkillInfoInterfaceClass over ui_slot_info.h's SlotInfoInterfaceClass (SlotDataInterface's +0x9C)
+#include "ui_skill_info.h"	// SkillInfoInterface over ui_slot_info.h's SlotInfoInterface (SlotDataInterface's +0x9C)
 
 
 
@@ -71,7 +71,7 @@
 
 
 // 0x62D1F0
-SkillsInterfaceClass::SkillsInterfaceClass(SpaceClientClass *client) :
+SkillsInterface::SkillsInterface(SpaceClientClass *client) :  // NAME 5 thunk confirmed
 	SlotDataInterface(client)
 {
 	UnknownB8_3 = false;
@@ -79,32 +79,32 @@ SkillsInterfaceClass::SkillsInterfaceClass(SpaceClientClass *client) :
 }
 
 // 0x62D270
-SlotDataClass *SkillsInterfaceClass::Unknown_88()
+SlotDataClass *SkillsInterface::Unknown_88()
 {
 	return(new SkillDataClass((SpaceClientClass *)Client));
 }
 
 // 0x62D300
-SkillsInterfaceClass::~SkillsInterfaceClass()
+SkillsInterface::~SkillsInterface()
 {
 }
 
 // 0x62D330
-void SkillsInterfaceClass::Unknown_54()
+void SkillsInterface::One_Time()
 {
-	SlotDataInterface::Unknown_54();
+	SlotDataInterface::One_Time();
 	Create_Shortcut_UI();
 }
 
 // 0x62D360
-bool SkillsInterfaceClass::Unknown_98(SlotDataGadget *gadget, KernelEventClass *event, unsigned int mask)
+bool SkillsInterface::Unknown_98(SlotDataGadget *gadget, KernelEventClass *event, unsigned int mask)  // NAME 1 neutral
 {
 	bool up = event->Up;
 	bool right = (mask & 0xF0) != 0;
 	if (!up) {
 		SoundLibrary::Play_2D_Sound("TextClick03.wav", 2);
 	}
-	SkillInfoInterfaceClass *info = SlotInfo->Unknown_8C();
+	SkillInfoInterface *info = SlotInfo->Unknown_8C();  // NAME 2 builder
 	if (info && info->UnknownB0) {
 		if (gadget == info->UnknownB0) {
 			if (up) {
@@ -142,15 +142,15 @@ bool SkillsInterfaceClass::Unknown_98(SlotDataGadget *gadget, KernelEventClass *
 
 
 // 0x62D540
-bool SkillsInterfaceClass::Unknown_A0(SlotDataGadget *gadget)
+bool SkillsInterface::Unknown_A0(SlotDataGadget *gadget)  // NAME 1 neutral
 {
-	SkillInfoInterfaceClass *skill_info = SlotInfo->Unknown_8C();
+	SkillInfoInterface *skill_info = SlotInfo->Unknown_8C();  // NAME 2 builder
 	FAIL_IF(!skill_info) return(false);
 	return(skill_info->Set_Gadget(gadget));
 }
 
 // 0x62D590
-void SkillsInterfaceClass::Unknown_A4(std::string &name, int index, int arg)
+void SkillsInterface::Unknown_A4(std::string &name, int index, int arg)  // NAME 1 neutral
 {
 	const char *skill = SkillNamesDatabase::Unknown_818200(index);
 	name = skill ? skill : "Unknown Skill";
@@ -161,7 +161,7 @@ void SkillsInterfaceClass::Unknown_A4(std::string &name, int index, int arg)
 
 
 // 0x62D6A0
-SlotDataGadget *SkillsInterfaceClass::Unknown_AC(RenderObjClass *robj, const int *slot)
+SlotDataGadget *SkillsInterface::Unknown_AC(RenderObjClass *robj, const int *slot)  // NAME 1 neutral
 {
 	SlotDataGadget *gadget = SlotDataInterface::Unknown_AC(robj, slot);	// NAME 3 agree qwen+sonnet
 	SkillRenderClass *render = Unknown_6A7380(gadget);
@@ -170,7 +170,7 @@ SlotDataGadget *SkillsInterfaceClass::Unknown_AC(RenderObjClass *robj, const int
 }
 
 // 0x62D710
-SkillDataClass *SkillsInterfaceClass::Get_Skill_Data()
+SkillDataClass *SkillsInterface::Get_Skill_Data()
 {
 	return(SlotData->Unknown_14());
 }
@@ -183,9 +183,9 @@ SkillDataClass *SkillsInterfaceClass::Get_Skill_Data()
 
 
 
-// (the send's two Client reads go through the inline InterfaceClass::Get_Client: read plainly, ebp goes to skill_render and this is spilled)
+// (the send's two Client reads go through the inline InterfaceMemberClass::Get_Client: read plainly, ebp goes to skill_render and this is spilled)
 // 0x62D730
-void SkillsInterfaceClass::Use_Ability(SlotDataGadget *gadget)
+void SkillsInterface::Use_Ability(SlotDataGadget *gadget)
 {
 	if (!gadget) return;
 	if (gadget->Get_Slot() == -1) return;
@@ -196,7 +196,7 @@ void SkillsInterfaceClass::Use_Ability(SlotDataGadget *gadget)
 	SkillAbilityDataPeekClass abilities = data->SkillAbilities;
 	int ability = skill_render->Ability;
 	if (ability != -1) {
-		if (!abilities.Get_Can_Be_Used_While_Incapacitated(ability) && Client->As_Space_Client()->Unknown_750B60()) {
+		if (!abilities.Get_Can_Be_Used_While_Incapacitated(ability) && Client->As_Space_Client()->Is_Incapacitated()) {
 			Client->As_Space_Client()->Unknown_74D990(0x11, "Cannot perform action while incapacitated.", 0);
 		} else {
 			Get_Client()->Send_Packet(&SkillAbilityPacketClass(Get_Client()->Get_Avatar_ID(), 0, ability));
@@ -215,7 +215,7 @@ void SkillsInterfaceClass::Use_Ability(SlotDataGadget *gadget)
 
 
 // 0x62D960
-void SkillsInterfaceClass::Unknown_62D960(SlotDataGadget *gadget, KernelEventClass *event)
+void SkillsInterface::Unknown_62D960(SlotDataGadget *gadget, KernelEventClass *event)  // NAME 1 neutral
 {
 	if (View->Unknown_44()->DragObject == NULL) {
 		int slot = gadget->Get_Slot();
@@ -235,7 +235,7 @@ void SkillsInterfaceClass::Unknown_62D960(SlotDataGadget *gadget, KernelEventCla
 
 
 // 0x62DA30
-void SkillsInterfaceClass::On_Drop(SlotDataGadget *gadget)
+void SkillsInterface::On_Drop(SlotDataGadget *gadget)
 {
 	if (View->Unknown_44()->DragObject == SlotDrag) {
 		int from_slot = gadget->Get_Slot();
@@ -285,7 +285,7 @@ void SkillsInterfaceClass::On_Drop(SlotDataGadget *gadget)
 }
 
 // 0x62DC00
-bool SkillsInterfaceClass::Unknown_9C(int slot, bool arg)
+bool SkillsInterface::Unknown_9C(int slot, bool arg)  // NAME 1 neutral
 {
 	const SkillAbilitiesStruct &abilities = SkillAbilityNamesDatabase::Get_Skill_Abilities(slot);
 	if (abilities.NumActivatable) {
@@ -303,7 +303,7 @@ bool SkillsInterfaceClass::Unknown_9C(int slot, bool arg)
 /*
 **	Notes (SK1, 2026-11-09).
 **	The object runs from before 0x62D1F0 (its PermStringInit static, 0xBE5E50) to the adjustor thunks 0x62DCB0 /
-**	0x62DCC0. SkillsInterfaceClass is the class-from-file name (D24) of the window ui_attrb_skills.h's attributes tab is over
+**	0x62DCC0. SkillsInterface is the class-from-file name (D24) of the window ui_attrb_skills.h's attributes tab is over
 **	(it was flattened there as Unknown62D1F0Class). MessageCount from the pseudocode, the asserts on the client's lines;
 **	the functions so marked (D64) are functional only. 0x62D360 inlines 0x62D960 (its FAIL_IFs l.224 / 227).
 */

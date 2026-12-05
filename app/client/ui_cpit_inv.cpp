@@ -21,8 +21,8 @@
 
 
 // @0x5850E0
-UICpitInvClass::UICpitInvClass(CockpitInterface *cpit, SpaceClientClass *sclient, int kind) :
-	UIInvClass(sclient, kind),
+CockpitInventoryInterface::CockpitInventoryInterface(CockpitInterface *cpit, SpaceClientClass *sclient, int kind) :  // NAME 5 thunk confirmed [kind 2]
+	InventoryInterface(sclient, kind),
 	Cpit(cpit),
 	Mesh(NULL),
 	Unknown0D8(NULL),
@@ -33,7 +33,7 @@ UICpitInvClass::UICpitInvClass(CockpitInterface *cpit, SpaceClientClass *sclient
 }
 
 // @0x585210
-UICpitInvClass::~UICpitInvClass()
+CockpitInventoryInterface::~CockpitInventoryInterface()
 {
 	delete Mesh;
 	Mesh = NULL;
@@ -43,7 +43,7 @@ UICpitInvClass::~UICpitInvClass()
 }
 
 // @0x5852D0
-void UICpitInvClass::Activate()
+void CockpitInventoryInterface::Activate()
 {
 	InterfaceSortScopeClass scope(this);
 	SlotDataInterface::Activate();
@@ -83,20 +83,20 @@ void UICpitInvClass::Activate()
 }
 
 // @0x585440
-void UICpitInvClass::Deactivate()
+void CockpitInventoryInterface::Deactivate()
 {
 	Unknown0D8->Enable(false);
 	if (Unknown0E0) {
 		Unknown_585840();
 	}
 	Mesh->Unknown_5B92B0();
-	UIInvClass::Deactivate();
+	InventoryInterface::Deactivate();
 }
 
 // @0x585500
-void UICpitInvClass::Unknown_54()
+void CockpitInventoryInterface::One_Time()
 {
-	UIInvClass::Unknown_54();
+	InventoryInterface::One_Time();
 	Mesh = new UIMeshClass("PSI09A", 1);
 	RefCountPtr<RenderObjClass> robj = Create_Peek(Mesh->Peek_Object());
 	FAIL_IF(!robj) return;
@@ -112,7 +112,7 @@ void UICpitInvClass::Unknown_54()
 }
 
 // @0x585780
-bool UICpitInvClass::Process_Input(int key)
+bool CockpitInventoryInterface::Process_Input(int key)
 {
 	switch (key) {
 		case 9:
@@ -127,7 +127,7 @@ bool UICpitInvClass::Process_Input(int key)
 }
 
 // @0x5857C0
-void UICpitInvClass::Unknown_60()
+void CockpitInventoryInterface::Update_Render()
 {
 	Mesh->Process();
 	if (Unknown0E1) {
@@ -136,11 +136,11 @@ void UICpitInvClass::Unknown_60()
 			Unknown0E1 = false;
 		}
 	}
-	UIInvClass::Unknown_60();
+	InventoryInterface::Update_Render();
 }
 
 // @0x585840
-void UICpitInvClass::Unknown_585840()
+void CockpitInventoryInterface::Unknown_585840()
 {
 	Mesh->Unknown_5B9930(-1);
 	Mesh->Unknown_5B9830();
@@ -156,7 +156,7 @@ void UICpitInvClass::Unknown_585840()
 /*
 **	Notes (O15, 2026-11-13)
 **
-**	The client's object 0x5850E0-0x58591A: the constructor 0x5850E0, UIInvClass's inline slots +0x90 0x5851A0 / +0xA8 0x5851C0,
+**	The client's object 0x5850E0-0x58591A: the constructor 0x5850E0, InventoryInterface's inline slots +0x90 0x5851A0 / +0xA8 0x5851C0,
 **	the deleting destructor 0x5851E0, the destructor 0x585210, the slots +0x58 0x5852D0 (FAIL_IF l.76), +0x5C 0x585440,
 **	+0x54 0x585500 (FAIL_IF l.102), +0x68 0x585780, +0x60 0x5857C0, 0x585840 (inlined into +0x58 / +0x5C, defined after
 **	them), the guarded <string> initialiser 0x5858D0 and the adjustor thunks 0x585900 (-4) / 0x585910 (-0x38). The cockpit

@@ -8,14 +8,14 @@ GlobalLockBasePacketClass::GlobalLockBasePacketClass(__int64 a, int b) : Unknown
 
 GlobalLockBasePacketClass::GlobalLockBasePacketClass(PacketClass *raw)
 {
-	raw->Get(Unknown10);
-	raw->Get(Unknown18);
+	raw->Get_Data(&Unknown10);
+	raw->Get_Data(&Unknown18);
 }
 
 void GlobalLockBasePacketClass::Unknown_28(PacketClass *raw)
 {
-	raw->Add(Unknown10);
-	raw->Add(Unknown18);
+	raw->Add_Data(Unknown10);
+	raw->Add_Data(Unknown18);
 }
 
 int GlobalLockBasePacketClass::Get_Data_Size()
@@ -29,14 +29,14 @@ GlobalLockRequestPacketClass::GlobalLockRequestPacketClass(__int64 a, int b, int
 
 GlobalLockRequestPacketClass::GlobalLockRequestPacketClass(PacketClass *raw) : GlobalLockBasePacketClass(raw)
 {
-	raw->Get(Unknown20);
+	raw->Get_Data(&Unknown20);
 }
 
 PacketClass *GlobalLockRequestPacketClass::Encode()
 {
 	PacketClass *raw = new PacketClass(227, Get_Data_Size());
 	GlobalLockBasePacketClass::Unknown_28(raw);
-	raw->Add(Unknown20);
+	raw->Add_Data(Unknown20);
 	return(raw);
 }
 
@@ -45,7 +45,7 @@ int GlobalLockRequestPacketClass::Get_Data_Size()
 	return(GlobalLockBasePacketClass::Get_Data_Size() + sizeof(Unknown20));
 }
 
-int GlobalLockRequestPacketClass::Print(char *buffer, int)
+int GlobalLockRequestPacketClass::Get_Debug_String(char *buffer, int)  // NAME 5 thunk confirmed [buffer 2]; was Print
 {
 	return(sprintf(buffer, "%s", "GlobalLockRequest"));
 }
@@ -56,14 +56,14 @@ GlobalLockResponsePacketClass::GlobalLockResponsePacketClass(int x, __int64 a, i
 
 GlobalLockResponsePacketClass::GlobalLockResponsePacketClass(PacketClass *raw) : GlobalLockBasePacketClass(raw)
 {
-	raw->Get(Unknown20);
+	raw->Get_Data(&Unknown20);
 }
 
 PacketClass *GlobalLockResponsePacketClass::Encode()
 {
 	PacketClass *raw = new PacketClass(228, Get_Data_Size());
 	GlobalLockBasePacketClass::Unknown_28(raw);
-	raw->Add(Unknown20);
+	raw->Add_Data(Unknown20);
 	return(raw);
 }
 
@@ -72,7 +72,7 @@ int GlobalLockResponsePacketClass::Get_Data_Size()
 	return(GlobalLockBasePacketClass::Get_Data_Size() + sizeof(Unknown20));
 }
 
-int GlobalLockResponsePacketClass::Print(char *buffer, int)
+int GlobalLockResponsePacketClass::Get_Debug_String(char *buffer, int)  // NAME 5 thunk confirmed [buffer 2]; was Print
 {
 	return(sprintf(buffer, "%s", "GlobalLockResponse"));
 }
@@ -97,7 +97,7 @@ int GlobalLockReleasePacketClass::Get_Data_Size()
 	return(GlobalLockBasePacketClass::Get_Data_Size());
 }
 
-int GlobalLockReleasePacketClass::Print(char *buffer, int)
+int GlobalLockReleasePacketClass::Get_Debug_String(char *buffer, int)  // NAME 5 thunk confirmed [buffer 2]; was Print
 {
 	return(sprintf(buffer, "%s", "GlobalLockRelease"));
 }
@@ -110,7 +110,7 @@ int GlobalLockReleasePacketClass::Print(char *buffer, int)
 **	  0xC416FC, atexit 0x42B320). MessageCount by hand from the client (builder P, 2026-10-26): three packet
 **	  classes over one base the factory never makes (vtable 0xB094F4: Build, Process_Packet and Print
 **	  pure; +0x28 adds the base's members), as pkdirlock.cpp's. Every destructor is implicit (only
-**	  UnknownPacketBaseClass's vtable stored).
+**	  VirtualPacketClass's vtable stored).
 **	* The file name and the class names are provisional: the Print texts give only 'GlobalLockRequest',
 **	  'GlobalLockResponse', 'GlobalLockRelease'.
 */

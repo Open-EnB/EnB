@@ -15,7 +15,7 @@ ConnectionClass::~ConnectionClass()
 {
 }
 
-// The header Receive reads (0xBE8EA0).
+// The header Receive_Packet reads (0xBE8EA0).
 static PacketHeaderClass Header;
 
 // (spacing kept throughout: the asserts are on the client's lines, D25)
@@ -409,10 +409,10 @@ INIClass &NetworkINIClass::Get_Network_INI()
 
 
 // ForwardingConnectionClass (vtable 0xB08590): every slot passes to the wrapped connection
-UnknownPacketBaseClass *ForwardingConnectionClass::Receive()
+VirtualPacketClass *ForwardingConnectionClass::Receive_Packet()
 {
 	if (Connection == 0) return(0);
-	UnknownPacketBaseClass *packet = Connection->Receive();
+	VirtualPacketClass *packet = Connection->Receive_Packet();  // NAME 2 builder
 	if (packet != 0) packet->Connection = this;
 	return(packet);
 }
@@ -430,14 +430,14 @@ BufferedConnectionClass::BufferedConnectionClass(ConnectionClass *connection) :
 {
 }
 
-bool ForwardingConnectionClass::Send_Message(PacketClass *packet) { return(Connection->Send_Message(packet)); }
-bool ForwardingConnectionClass::Send_Packet(UnknownPacketBaseClass *packet) { return(Connection->Send_Packet(packet)); }
+bool ForwardingConnectionClass::Send_Packet(PacketClass *packet) { return(Connection->Send_Packet(packet)); }
+bool ForwardingConnectionClass::Send_Packet(VirtualPacketClass *packet) { return(Connection->Send_Packet(packet)); }
 unsigned int ForwardingConnectionClass::Get_Address() { if (Connection != 0) return(Connection->Get_Address()); return(0); }
 void ForwardingConnectionClass::Set_Unknown04(bool on) { if (Connection != 0) Connection->Set_Unknown04(on); }
 bool ForwardingConnectionClass::Get_Unknown04() { if (Connection != 0) return(Connection->Get_Unknown04()); return(false); }
 bool ForwardingConnectionClass::Connect(bool wait) { if (Connection != 0) return(Connection->Connect(wait)); return(false); }
 bool ForwardingConnectionClass::Is_Connected() { if (Connection != 0) return(Connection->Is_Connected()); return(false); }
-bool ForwardingConnectionClass::Disconnect() { if (Connection != 0) return(Connection->Disconnect()); return(true); }
+bool ForwardingConnectionClass::Close() { if (Connection != 0) return(Connection->Close()); return(true); }
 bool ForwardingConnectionClass::Is_Dead() { if (Connection != 0) return(Connection->Is_Dead()); return(true); }
 bool ForwardingConnectionClass::Unknown_30(int option, int *data) { if (Connection != 0) return(Connection->Unknown_30(option, data)); return(false); }
 
@@ -455,17 +455,17 @@ BufferedConnectionClass::~BufferedConnectionClass()
 	}
 }
 
-UnknownPacketBaseClass *BufferedConnectionClass::Peek()
+VirtualPacketClass *BufferedConnectionClass::Peek_Packet()
 {
 	if (Last_Packet != 0) return(Last_Packet);
-	Last_Packet = ForwardingConnectionClass::Receive();
+	Last_Packet = ForwardingConnectionClass::Receive_Packet();
 	return(Last_Packet);
 
 }
 
-UnknownPacketBaseClass *BufferedConnectionClass::Receive()
+VirtualPacketClass *BufferedConnectionClass::Receive_Packet()
 {
-	UnknownPacketBaseClass *packet = Peek();
+	VirtualPacketClass *packet = Peek_Packet();  // NAME 2 builder
 	if (packet == 0) return(0);
 	G_ASSERT(Last_Packet);
 	Last_Packet = 0;
@@ -496,7 +496,7 @@ ConnectionManagerClass::ConnectionManagerClass() :
 ConnectionManagerClass::~ConnectionManagerClass()
 {
 	for (std::vector<ConnectionEntryClass>::iterator it = Connections.begin(); it != Connections.end(); it++) {
-		it->Connection->Disconnect();
+		it->Connection->Close();
 		delete it->Connection;
 	}
 	Connections.clear();
@@ -549,7 +549,7 @@ void ConnectionManagerClass::Accept_Connections(std::list<ConnectionClass *> *ac
 		ConnectionClass *connection = Listener->Accept();
 		if (connection == 0) return;
 		if (!Add_Connection(connection)) {
-			connection->Disconnect();
+			connection->Close();
 			delete connection;
 			return;
 		}
@@ -606,7 +606,7 @@ void ConnectionManagerClass::Accept_Connections(std::list<ConnectionClass *> *ac
 
 
 
-UnknownPacketBaseClass *ConnectionManagerClass::Peek(bool next)
+VirtualPacketClass *ConnectionManagerClass::Peek_Packet(bool next)
 {
 	int count = Connections.size();
 	for (int i = 0; i < count; i++) {
@@ -615,7 +615,7 @@ UnknownPacketBaseClass *ConnectionManagerClass::Peek(bool next)
 		else index = (LastIndex + i) % count;
 		ConnectionEntryClass &entry = Connections[index];
 		if (!entry.Marked && !entry.Connection->Is_Dead()) {
-			UnknownPacketBaseClass *packet = entry.Connection->Peek();
+			VirtualPacketClass *packet = entry.Connection->Peek_Packet();  // NAME 2 builder
 			if (packet != 0) {
 				LastIndex = index;
 				CurrentConnection = entry.Connection;
@@ -628,27 +628,27 @@ UnknownPacketBaseClass *ConnectionManagerClass::Peek(bool next)
 
 
 
-UnknownPacketBaseClass *ConnectionManagerClass::Get_Packet(bool next)
+VirtualPacketClass *ConnectionManagerClass::Receive_Packet(bool next)
 {
-	UnknownPacketBaseClass *retval = Peek(next);
+	VirtualPacketClass *retval = Peek_Packet(next);  // NAME 2 builder
 	if (retval == 0) {
 		return(0);
 	}
-	UnknownPacketBaseClass *testpacket = Connections[LastIndex].Connection->Receive();
+	VirtualPacketClass *testpacket = Connections[LastIndex].Connection->Receive_Packet();  // NAME 2 builder
 	G_ASSERT(retval == testpacket);
 	return(retval);
 }
 
-UnknownPacketBaseClass *ConnectionManagerClass::Receive()
+VirtualPacketClass *ConnectionManagerClass::Receive()
 {
 	if (LastIndex < (int)Connections.size()) {
 		ConnectionEntryClass &entry = Connections[LastIndex];
-		if (entry.Connection == CurrentConnection) return(entry.Connection->Receive());
+		if (entry.Connection == CurrentConnection) return(entry.Connection->Receive_Packet());
 	}
 	return(0);
 }
 
-int ConnectionManagerClass::Broadcast(UnknownPacketBaseClass *packet)
+int ConnectionManagerClass::Send_Packet_To_All(VirtualPacketClass *packet)
 {
 	int count = 0;
 	for (std::vector<ConnectionEntryClass>::iterator it = Connections.begin(); it != Connections.end(); it++) {
@@ -660,12 +660,12 @@ int ConnectionManagerClass::Broadcast(UnknownPacketBaseClass *packet)
 	return(count);
 }
 
-bool ConnectionManagerClass::Mark(UnknownPacketBaseClass *packet)
+bool ConnectionManagerClass::Mark(VirtualPacketClass *packet)
 {
 	int count = Connections.size();
 	for (int i = 0; i < count; i++) {
 		ConnectionEntryClass &entry = Connections[i];
-		if (entry.Connection->Peek() == packet) {
+		if (entry.Connection->Peek_Packet() == packet) {
 			entry.Marked = true;
 			return(true);
 		}
@@ -765,7 +765,7 @@ bool ConnectionManagerClass::Destroy_Connection(ConnectionClass *connection)
 				LastIndex--;
 			}
 			Connections.erase(it);
-			connection->Disconnect();
+			connection->Close();
 			delete connection;
 			return(true);
 		}
@@ -776,7 +776,7 @@ bool ConnectionManagerClass::Destroy_Connection(ConnectionClass *connection)
 bool ConnectionManagerClass::Destroy_All()
 {
 	for (std::vector<ConnectionEntryClass>::iterator it = Connections.begin(); it != Connections.end(); it++) {
-		it->Connection->Disconnect();
+		it->Connection->Close();
 		delete it->Connection;
 	}
 	Connections.clear();
@@ -915,13 +915,13 @@ ConnectionManagerClass *Create_Connection_Manager(const char *server_type)
 }
 
 // 0x8232C0 (too short to count)
-bool NullConnectionClass::Send_Packet(UnknownPacketBaseClass *packet) { return(true); }
+bool NullConnectionClass::Send_Packet(VirtualPacketClass *packet) { return(true); }
 
 // 0x8232E0 (too short to count)
-bool NullConnectionClass::Send_Message(PacketClass *packet) { return(true); }
+bool NullConnectionClass::Send_Packet(PacketClass *packet) { return(true); }
 
 // 0x823300 (too short to count)
-UnknownPacketBaseClass *NullConnectionClass::Receive() { return(NULL); }
+VirtualPacketClass *NullConnectionClass::Receive_Packet() { return(NULL); }
 
 
 
@@ -1041,7 +1041,7 @@ bool StreamConnectionClass::Write_Message(PacketClass *packet)
 }
 
 
-bool StreamConnectionClass::Send_Packet(UnknownPacketBaseClass *packet)
+bool StreamConnectionClass::Send_Packet(VirtualPacketClass *packet)
 {
 	PacketClass *raw = packet->Encode();
 	bool ok = Write_Message(raw);
@@ -1050,7 +1050,7 @@ bool StreamConnectionClass::Send_Packet(UnknownPacketBaseClass *packet)
 }
 
 
-bool StreamConnectionClass::Send_Message(PacketClass *packet)
+bool StreamConnectionClass::Send_Packet(PacketClass *packet)
 {
 	return(Write_Message(packet));
 }
@@ -1079,7 +1079,7 @@ bool StreamConnectionClass::Message_Ready()
 }
 
 
-UnknownPacketBaseClass *StreamConnectionClass::Receive()
+VirtualPacketClass *StreamConnectionClass::Receive_Packet()
 {
 	if (Ring.Get_Free() > 0x80) {
 		Fill();
@@ -1091,7 +1091,7 @@ UnknownPacketBaseClass *StreamConnectionClass::Receive()
 	}
 	int readbytes = Header.Size - 4;
 	if (readbytes < 0) {
-		Disconnect();
+		Close();
 		return(0);
 	}
 	if (readbytes > Ring.Get_Used()) {
@@ -1102,7 +1102,7 @@ UnknownPacketBaseClass *StreamConnectionClass::Receive()
 	*(PacketHeaderClass *)buffer = Header;
 	int bytes = Ring.Read(buffer + sizeof(Header), readbytes);
 	G_ASSERT(readbytes == bytes);
-	UnknownPacketBaseClass *packet = Unknown_Create_Packet(buffer);
+	VirtualPacketClass *packet = Unknown_Create_Packet(buffer);  // NAME 2 builder
 	delete buffer;
 	if (packet) {
 		packet->Connection = this;
@@ -1152,12 +1152,12 @@ bool StreamConnectionClass::Is_Dead()
 **	* Rebuilt: the connection base's constructor 0x820F90 and destructor 0x820FE0 (the scalar
 **	  deleting destructor 0x820FB0 is the compiler's), and the stream connection 0x823320-0x8238C0:
 **	  constructor, destructor (see above), Write_Message 0x823460 (also inlined in Send_Packet
-**	  0x8234D0 and Send_Message 0x823570, out of line because it is a member), Message_Ready
-**	  0x8235E0, Receive 0x8236D0, Fill 0x823840 (defined after Receive, inlined there: its assert is
-**	  on line 1138, after Receive's 1104) and Is_Dead 0x8238C0 (Message_Ready inlined).
-**	* Receive's assert names the size it wants `readbytes` and what the ring gave `bytes`
+**	  0x8234D0 and Send_Packet 0x823570, out of line because it is a member), Message_Ready
+**	  0x8235E0, Receive_Packet 0x8236D0, Fill 0x823840 (defined after Receive_Packet, inlined there: its assert is
+**	  on line 1138, after Receive_Packet's 1104) and Is_Dead 0x8238C0 (Message_Ready inlined).
+**	* Receive_Packet's assert names the size it wants `readbytes` and what the ring gave `bytes`
 **	  (`cmp ebp, eax`: the wanted size first).
-**	* The header Receive reads is a static (0xBE8EA0); Message_Ready reads into a local.
+**	* The header Receive_Packet reads is a static (0xBE8EA0); Message_Ready reads into a local.
 **	* The forwarding wrapper's slots and the peek connection 0x821BB0-0x822060 (the forwarding
 **	  constructor inline in connect.h, its assert on line 74; Send_Packet 0x821CF0 compiles to the
 **	  client's bytes but has a twin, so it counts as ambiguous), ConnectionManager 0x822070-0x822EA0
@@ -1165,7 +1165,7 @@ bool StreamConnectionClass::Is_Dead()
 **	  (`push_back(ConnectionEntryClass(peek))`): with three stores the compiler keeps 0 in ebx (the
 **	  client's `cmp eax, ebx` / `mov [esp+x], bl`) and, in Add_Connection, calls the vector's
 **	  insert 0x823A30 instead of inlining it as Add_Unwrapped 0x822790 does.
-**	* Peek 0x821FB0 returns the member early (`if (Last_Packet != 0) return(Last_Packet);`): an
+**	* Peek_Packet 0x821FB0 returns the member early (`if (Last_Packet != 0) return(Last_Packet);`): an
 **	  if-block around the read reloads it.
 **	* The factories 0x821000-0x821B40 and the manager factory 0x822F10: Network_INI is a file
 **	  static (0xBE8EA8) with its getter on line 395, inlined in both factories; the host name,

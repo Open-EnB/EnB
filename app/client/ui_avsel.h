@@ -14,17 +14,17 @@ class RenderObjClass;
 class FlashingGadgetEvent;
 class CharacterViewClass;
 class AvatarClass;
-class UnknownTextGadgetClass;
+class FontSysEditGadget;
 
 // The character select window (ui_avsel.cpp's __FILE__; the client's RTTI: the type name of its FlashingGadgetEvent
 // callback, 0xB7C068), 0x124 bytes, tables 0xAEFB20 / 0xAEFB14 / 0xAEFB08
-class AvatarSelectionInterface : public InterfaceClass	// NAME 2 builder: the client's RTTI (0xB7C068: SignalBaseClass::MemberCallback<GadgetClass,AvatarSelectionInterface,...>)
+class AvatarSelectionInterface : public InterfaceMemberClass	// NAME 2 builder: the client's RTTI (0xB7C068: SignalBaseClass::MemberCallback<GadgetClass,AvatarSelectionInterface,...>)
 {
 public:
 	AvatarSelectionInterface(UIViewClass *view, LayerClass &layer);	// 0x55C650 (charview.cpp's 0x679160, step 2)  // NAME 1 [view, layer]: neutral  // NAME 5: thunk order probable, binary.md 5.11
 	virtual ~AvatarSelectionInterface();				// 0x55CCC0 (0x55CC90 the deleting one)
-	virtual void Unknown_60();							// +0x60 0x55CEA0 (every frame)
-	virtual bool Process_Input(int key);					// +0x68 0x55D060 (the events: the buttons 1-17, the referral dialog's)  // NAME 1 [key]: InterfaceClass's  // NAME 2 d24: override of the NAME 5 virtual
+	virtual void Update_Render();							// +0x60 0x55CEA0 (every frame)  // NAME 5 thunk confirmed; was Unknown_60: 19 of 25 hierarchy slots land, chance 3.7e-20 (FS 2026-12-04); hash-identical to Kill_Clear_Gadget: the code (a per-frame update) chooses
+	virtual bool Process_Input(int key);					// +0x68 0x55D060 (the events: the buttons 1-17, the referral dialog's)  // NAME 1 [key]: InterfaceMemberClass's  // NAME 2 d24: override of the NAME 5 virtual
 	virtual void Unknown_88();							// +0x88 0x55EBD0
 	virtual void Unknown_8C();							// +0x8C 0x55ECB0
 	void Unknown_55D9C0();								// 0x55D9C0 (the referral's result, every frame)
@@ -68,7 +68,7 @@ public:
 	LayerClass *Layer;									// +0x104 (the constructor's)  // NAME 3 agree qwen+sonnet: what it holds
 	RefCountPtr<RenderObjClass> BuddyReferralUI;		// +0x108 (G_ASSERT 'BuddyReferralUI')  // NAME 2 builder: the assert's
 	GadgetClass *ReferralButtons[2];							// +0x10C (Unknown_B7B960's buttons)	// NAME 3 agree qwen+sonnet; was Unknown10C
-	UnknownTextGadgetClass *ReferralEditBox;						// +0x114	// NAME 3 agree qwen+sonnet; was Unknown114
+	FontSysEditGadget *ReferralEditBox;						// +0x114	// NAME 3 agree qwen+sonnet; was Unknown114
 	GadgetClass *ReferralButton;							// +0x118 ('click_me')	// NAME 3 agree qwen+sonnet; was Unknown118
 	StringClass ReferralName;								// +0x11C	// NAME 3 agree qwen+sonnet; was Unknown11C
 	bool ReferralPending;									// +0x120	// NAME 3 agree qwen+sonnet; was Unknown120

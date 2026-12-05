@@ -45,7 +45,7 @@
 
 // 0x549640
 AttributeSkillsInterface::AttributeSkillsInterface(SpaceClientClass *client) :
-	SkillsInterfaceClass(client),
+	SkillsInterface(client),
 	UnknownD4(NULL),
 	UnknownD8(NULL),
 	MaximizeButton(NULL),
@@ -62,7 +62,7 @@ AttributeSkillsInterface::AttributeSkillsInterface(SpaceClientClass *client) :
 // 0x549830
 AttributeSkillsInterface::~AttributeSkillsInterface()
 {
-	Unknown58.Unknown_686DD0(InterfaceMesh.Peek());	// (InterfaceClass +0x58)
+	Unknown58.Unknown_686DD0(InterfaceMesh.Peek());	// (InterfaceMemberClass +0x58)
 	Unknown_54B050();
 	UnknownFC = NULL;
 	if (UnknownD4) {
@@ -115,22 +115,22 @@ AttributeSkillsInterface::~AttributeSkillsInterface()
 
 
 // 0x549AA0
-void AttributeSkillsInterface::Unknown_54()
+void AttributeSkillsInterface::One_Time()
 {
 	InterfaceMesh = Create_NEW(WW3DAssetManager::Get_Instance()->Create_Render_Obj("TSI12B"));
 	FAIL_IF(!InterfaceMesh) return;
 
-	Unknown58.Add_Render_Object(InterfaceMesh.Peek(), Scene);	// (InterfaceClass +0x58)
+	Unknown58.Add_Render_Object(InterfaceMesh.Peek(), Scene);	// (InterfaceMemberClass +0x58)
 	Unknown_BE67BC->Load("fa_att.ini");
 	TheFontManager->Add(InterfaceMesh.Peek());
 
-	UnknownC0 = Create_NEW(new AttributesPanelClass(Client->As_Space_Client(), InterfaceMesh));
+	UnknownC0 = Create_NEW(new AttributesInterface(Client->As_Space_Client(), InterfaceMesh));
 	UnknownC0->Set_Parent(this);
-	UnknownC0->Unknown_54();
+	UnknownC0->One_Time();
 
-	UnknownFC = Create_NEW(new SkillPanelClass(Client->As_Space_Client()));
+	UnknownFC = Create_NEW(new SkillInfoPanelInterface(Client->As_Space_Client()));
 	UnknownFC->Set_Parent(this);
-	UnknownFC->Unknown_54();
+	UnknownFC->One_Time();
 
 	UnknownD4 = new GadgetSlider(false);
 	UnknownD4->Attach(Create_Peek(InterfaceMesh.Peek()), false, 1);
@@ -159,7 +159,7 @@ void AttributeSkillsInterface::Unknown_54()
 
 	RefCountPtr<RenderObjClass> frame = Create_Get(InterfaceMesh->Get_Sub_Object_By_Name("new_frame"));
 	Unknown_62F4D0(frame, 0x138C);
-	SkillsInterfaceClass::Unknown_54();
+	SkillsInterface::One_Time();
 }
 
 
@@ -222,7 +222,7 @@ void AttributeSkillsInterface::Unknown_54ACE0()
 {
 	bool active = Active;
 	if (active) {
-		SkillsInterfaceClass::Deactivate();
+		SkillsInterface::Deactivate();
 	}
 	Unknown_54B050();
 	unsigned id = Client->AvatarID; AvatarClass *avatar = Client->As_Space_Client()->Unknown_74C840(id);	// NAME 2 builder [id, avatar]: id the client's AvatarID, avatar holds Client->As_Space_Client()->Unknown_74C840(id)
@@ -238,7 +238,7 @@ void AttributeSkillsInterface::Unknown_54ACE0()
 			UnknownC4.push_back(gadget);
 		}
 		if (active) {
-			SkillsInterfaceClass::Activate();
+			SkillsInterface::Activate();
 		}
 	}
 }
@@ -422,7 +422,7 @@ void AttributeSkillsInterface::Activate()
 {
 	if (!Active) {
 		InterfaceSortScopeClass sort(this);
-		SkillsInterfaceClass::Activate();
+		SkillsInterface::Activate();
 		if (!Get_Skill_Data()->Unknown_6A7990()) {
 			Get_Skill_Data()->Unknown_6A7860();
 		}
@@ -476,7 +476,7 @@ bool AttributeSkillsInterface::Process_Input(int key)
 				return(true);
 			}
 	}
-	return(SkillsInterfaceClass::Process_Input(key));
+	return(SkillsInterface::Process_Input(key));
 }
 
 
@@ -591,7 +591,7 @@ void AttributeSkillsInterface::Unknown_54B400()
 	unsigned id = Client->AvatarID; AvatarClass *avatar = Client->As_Space_Client()->Unknown_74C840(id);	// NAME 2 builder [id, avatar]: id the client's AvatarID, avatar holds Client->As_Space_Client()->Unknown_74C840(id)
 	if (avatar) {
 		int index = Unknown_82F350(avatar->Desc.Race, avatar->Desc.Profession);
-		((SkillPanelClass *)UnknownFC.Peek())->Unknown_548D60(Get_Skill_Data(), Get_Skill_Data()->Unknown_6A7A00(SelectedSkill), index);
+		((SkillInfoPanelInterface *)UnknownFC.Peek())->Unknown_548D60(Get_Skill_Data(), Get_Skill_Data()->Unknown_6A7A00(SelectedSkill), index);
 	}
 }
 
@@ -601,14 +601,14 @@ void AttributeSkillsInterface::Deactivate()
 	if (Active) {
 		UnknownFC->Deactivate();
 		UnknownC0->Deactivate();
-		SkillsInterfaceClass::Deactivate();
+		SkillsInterface::Deactivate();
 	}
 }
 
 // 0x54A400
-void AttributeSkillsInterface::Unknown_60()
+void AttributeSkillsInterface::Update_Render()
 {
-	SkillsInterfaceClass::Unknown_60();
+	SkillsInterface::Update_Render();
 	Unknown_54B140();
 	Unknown_54ABE0();	// inlined: the same body as 0x54ABE0
 
@@ -620,7 +620,7 @@ void AttributeSkillsInterface::Unknown_60()
 }
 
 // 0x54A5B0
-void AttributeSkillsInterface::Unknown_7C(UIViewClass *view, bool arg)
+void AttributeSkillsInterface::Change_View(UIViewClass *view, bool arg)
 {
 	if (view) {
 		Layer.Set_Scene((SceneClass *)view->Unknown_50());
@@ -629,9 +629,9 @@ void AttributeSkillsInterface::Unknown_7C(UIViewClass *view, bool arg)
 		Layer.Set_Scene(NULL);
 		Layer.Set_Camera(NULL);
 	}
-	UnknownFC->Unknown_7C(view, false);
-	UnknownC0->Unknown_7C(view, false);
-	SkillsInterfaceClass::Unknown_7C(view, arg);
+	UnknownFC->Change_View(view, false);
+	UnknownC0->Change_View(view, false);
+	SkillsInterface::Change_View(view, arg);
 }
 
 // 0x54ABE0

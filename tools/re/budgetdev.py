@@ -1139,13 +1139,20 @@ def cmd_check(a):
     repo's working tree); CHECK_NOTE kinds are printed as notes. Each changed file is scanned at both revisions."""
     repo = os.path.abspath(a.repo or ROOT)
     rng = [a.since] + ([a.to] if a.to else [])
-    out, _ = git(repo, 'diff', '--name-only', '--diff-filter=AMR', *rng, '--', 'app')
-    files = [f for f in out.split() if f.lower().endswith(('.cpp', '.h', '.inl'))]
+    out, _ = git(repo, 'diff', '--name-status', '-M', '--diff-filter=AMR', *rng, '--', 'app')
+    was = {}           # a file renamed between the revisions (D289's file renames) is read at its old path: no new device
+    files = []
+    for ln in out.splitlines():
+        f = ln.split('	')
+        if f[0].startswith('R') and len(f) == 3:
+            was[f[2]] = f[1]
+        if f[-1].lower().endswith(('.cpp', '.h', '.inl')):
+            files.append(f[-1])
     known, sizes, _, _, _ = context(classes=False)
     fails, notes, evident = [], [], []
     renames = dict(MEMBER_RENAMES, **class_renames(repo, a.to))
     for rel in files:
-        old, rc = git(repo, 'show', f'{a.since}:{rel}', ok=(0, 128))
+        old, rc = git(repo, 'show', f'{a.since}:{was.get(rel, rel)}', ok=(0, 128))
         old = old if rc == 0 else ''
         if a.to:
             new, _ = git(repo, 'show', f'{a.to}:{rel}')
@@ -1592,7 +1599,7 @@ EVIDENCE = {   # (file, function): (evidence kind, client evidence) named by a c
     ('app/client/ui_group.cpp', 'Get_Group_Member'): ('shape at 5 sites',
         "inlined five times in 0x596770 (exact); its comment says no dead read (the client's inline cut)"),
     ('app/client/ui_ping.cpp', 'UIPing_Peek_Model'): ('shape at 3 sites', "inlined three times in 0x5D85B0 (exact)"),
-    ('app/client/ui_trade.cpp', 'TradeInterfaceClass::Close_Box'): ('shape at 10 sites',
+    ('app/client/ui_trade.cpp', 'TradeInterface::Close_Box'): ('shape at 10 sites',
         "inlined in 0x651470, eight times in 0x651830 and in 0x651DB0 (all exact)"),
     # T3's rows left without evidence (D26, run 2026-12-03-day): Get_Tractor_Target_ID and Get_Ship_ID (one site each,
     # no out-of-line copy, no client name) are marked devices; Get_Slot_Data is the interface's accessor

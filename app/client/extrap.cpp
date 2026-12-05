@@ -12,42 +12,42 @@
 
 
 
-Vector3 StateNode::Unknown_04(int time)
+Vector3 StateNode::Get_Position(unsigned int time)
 {
 	Vector3 position;
-	Unknown_1C(time, &position, 0, 0, 0, 0, false);
+	Get_State(time, &position, 0, 0, 0, 0, false);
 	return(position);
 }
 
 
-Quaternion StateNode::Unknown_08(int time)
+Quaternion StateNode::Get_Orientation(unsigned int time)
 {
 	Quaternion orientation;
-	Unknown_1C(time, 0, &orientation, 0, 0, 0, false);
+	Get_State(time, 0, &orientation, 0, 0, 0, false);
 	return(orientation);
 }
 
 
-Vector3 StateNode::Get_Velocity(int time)
+Vector3 StateNode::Get_Velocity(unsigned int time)
 {
 	Vector3 velocity;
-	Unknown_1C(time, 0, 0, &velocity, 0, 0, false);
+	Get_State(time, 0, 0, &velocity, 0, 0, false);
 	return(velocity);
 }
 
 
-float StateNode::Unknown_10(int time)
+float StateNode::Get_Speed(unsigned int time)
 {
 	float speed;
-	Unknown_1C(time, 0, 0, 0, &speed, 0, false);
+	Get_State(time, 0, 0, 0, &speed, 0, false);
 	return(speed);
 }
 
 
-Vector3 StateNode::Unknown_14(int time)
+Vector3 StateNode::Get_Rotation_Rate(unsigned int time)
 {
 	Vector3 rotrate;
-	Unknown_1C(time, 0, 0, 0, 0, &rotrate, false);
+	Get_State(time, 0, 0, 0, 0, &rotrate, false);
 	return(rotrate);
 }
 
@@ -241,14 +241,14 @@ void StateNode::Set_Motion(unsigned int time, float *speed, float *acceleration,
 
 
 
-void StateNode::End_Tilt(int time, float rate)
+void StateNode::End_Tilt(unsigned int time, float rate)
 {
 	G_ASSERT(0);
 	Unknown_Debug_Printf("Bad function call! StateNode::End_Tilt()");
 }
 
 
-SimpleNodeClass::SimpleNodeClass(SimplePositionalUpdatePacketClass *packet) :
+LinearNode::LinearNode(SimplePositionalUpdatePacketClass *packet) :
 	Time(packet->TimeStamp),
 	Position(packet->Position),
 	Orientation(packet->Orientation),
@@ -257,10 +257,10 @@ SimpleNodeClass::SimpleNodeClass(SimplePositionalUpdatePacketClass *packet) :
 }
 
 
-void SimpleNodeClass::Unknown_1C(int time, Vector3 *position, Quaternion *orientation, Vector3 *velocity, float *speed, Vector3 *rotrate, bool unknown)
+void LinearNode::Get_State(unsigned int time, Vector3 *position, Quaternion *orientation, Vector3 *velocity, float *speed, Vector3 *rotrate, bool predict)
 {
 	if (position) {
-		*position = Position + Velocity * (float)(time - Time);
+		*position = Position + Velocity * (float)(int)(time - Time);
 	}
 	if (orientation) {
 		*orientation = Orientation;
@@ -277,7 +277,7 @@ void SimpleNodeClass::Unknown_1C(int time, Vector3 *position, Quaternion *orient
 }
 
 
-Unknown70F4F0Class::Unknown70F4F0Class() :
+SimulationNode::SimulationNode() :
 	Current(0),
 	Unknown08(0),
 	Unknown0C(0),
@@ -286,7 +286,7 @@ Unknown70F4F0Class::Unknown70F4F0Class() :
 }
 
 
-Unknown70F4F0Class::~Unknown70F4F0Class()
+SimulationNode::~SimulationNode()
 {
 	if (Current) {
 		delete Current;
@@ -308,14 +308,14 @@ Unknown70F4F0Class::~Unknown70F4F0Class()
 
 
 // 0x70F630
-void Unknown70F4F0Class::Unknown_1C(int time, Vector3 *position, Quaternion *orientation, Vector3 *velocity, float *speed, Vector3 *rotrate, bool unknown)
+void SimulationNode::Get_State(unsigned int time, Vector3 *position, Quaternion *orientation, Vector3 *velocity, float *speed, Vector3 *rotrate, bool predict)
 {
-	Unknown710030Class *motion;
-	if (unknown) {
-		if (Unknown0C != 0 && Unknown0C->Time <= (unsigned int)time) motion = Unknown0C;
+	SimState *motion;	// NAME 2 builder: the state stepped
+	if (predict) {
+		if (Unknown0C != 0 && Unknown0C->Time <= time) motion = Unknown0C;
 		else {
 			if (Unknown0C) delete Unknown0C;
-			Unknown0C = Current->Unknown_0C();
+			Unknown0C = Current->Clone();
 			motion = Unknown0C;
 		}
 	} else {
@@ -323,9 +323,9 @@ void Unknown70F4F0Class::Unknown_1C(int time, Vector3 *position, Quaternion *ori
 	}
 	unsigned int remainder = (time - motion->Time) % 100;
 	if (remainder == 0) {
-		motion->Unknown_04(time);
+		motion->Update(time);
 		if (position) {
-			*position = motion->Unknown_10()->Get_Translation();
+			*position = motion->Get_Matrix().Get_Translation();
 
 
 
@@ -349,44 +349,44 @@ void Unknown70F4F0Class::Unknown_1C(int time, Vector3 *position, Quaternion *ori
 			G_ASSERT(position->Is_Valid());
 		}
 		if (orientation) {
-			*orientation = Build_Quaternion(*motion->Unknown_10());
+			*orientation = Build_Quaternion(motion->Get_Matrix());
 
 
 			G_ASSERT(orientation->Is_Valid());
 		}
 		if (velocity) {
-			*velocity = motion->Unknown_14() * 0.01f;
+			*velocity = motion->Get_Velocity() * 0.01f;
 
 
 			G_ASSERT(velocity->Is_Valid());
 		}
 		if (speed) {
-			*speed = motion->Unknown_18() * 0.01f;
+			*speed = motion->Get_Speed() * 0.01f;
 
 
 			G_ASSERT(WWMath::Is_Valid_Float(*speed));
 		}
 		if (rotrate) {
-			*rotrate = motion->Unknown_1C() * 0.01f;
+			*rotrate = motion->Get_Rotation_Rate() * 0.01f;
 
 			G_ASSERT(rotrate->Is_Valid());
 		}
 		return;
 	}
 	unsigned int before = time - remainder; unsigned int after = before + 100;
-	motion->Unknown_04(before);
-	Unknown710030Class **next = unknown ? &Unknown10 : &Unknown08;
+	motion->Update(before);
+	SimState **next = predict ? &Unknown10 : &Unknown08;	// NAME 2 builder: the cached next step
 	if (*next == 0 || (*next)->Time != after) {
 		if (*next) {
 			delete *next;
 		}
-		*next = motion->Unknown_0C();
-		(*next)->Unknown_04(after);
+		*next = motion->Clone();
+		(*next)->Update(after);
 	}
 	float t = remainder * 0.01f;
 	if (position) {
-		Vector3 start_vector = motion->Unknown_10()->Get_Translation();
-		Vector3 end_vector = (*next)->Unknown_10()->Get_Translation();
+		Vector3 start_vector = motion->Get_Matrix().Get_Translation();	// NAME 2 builder
+		Vector3 end_vector = (*next)->Get_Matrix().Get_Translation();	// NAME 2 builder
 		Vector3::Lerp(start_vector, end_vector, t, position);
 
 
@@ -399,16 +399,16 @@ void Unknown70F4F0Class::Unknown_1C(int time, Vector3 *position, Quaternion *ori
 		G_ASSERT(position->Is_Valid());
 	}
 	if (orientation) {
-		Quaternion start = Build_Quaternion(*motion->Unknown_10());
-		Quaternion end = Build_Quaternion(*(*next)->Unknown_10());
+		Quaternion start = Build_Quaternion(motion->Get_Matrix());	// NAME 2 builder
+		Quaternion end = Build_Quaternion((*next)->Get_Matrix());	// NAME 2 builder
 		if (Equal_Within_Epsilon(start, end, 0.0001f)) *orientation = start;
 		else Slerp(*orientation, start, end, t);
 
 		G_ASSERT(orientation->Is_Valid());
 	}
 	if (velocity) {
-		Vector3 start_vector = motion->Unknown_14();
-		Vector3 end_vector = (*next)->Unknown_14();
+		Vector3 start_vector = motion->Get_Velocity();	// NAME 2 builder
+		Vector3 end_vector = (*next)->Get_Velocity();	// NAME 2 builder
 		velocity->X = WWMath::Lerp(start_vector.X, end_vector.X, t) * 0.01f; velocity->Y = WWMath::Lerp(start_vector.Y, end_vector.Y, t) * 0.01f; velocity->Z = WWMath::Lerp(start_vector.Z, end_vector.Z, t) * 0.01f;
 
 
@@ -416,8 +416,8 @@ void Unknown70F4F0Class::Unknown_1C(int time, Vector3 *position, Quaternion *ori
 		G_ASSERT(velocity->Is_Valid());
 	}
 	if (speed) {
-		float start = motion->Unknown_18();
-		float end = (*next)->Unknown_18();
+		float start = motion->Get_Speed();	// NAME 2 builder
+		float end = (*next)->Get_Speed();	// NAME 2 builder
 		*speed = (start + (end - start) * t) * 0.01f;
 
 
@@ -425,8 +425,8 @@ void Unknown70F4F0Class::Unknown_1C(int time, Vector3 *position, Quaternion *ori
 		G_ASSERT(WWMath::Is_Valid_Float(*speed));
 	}
 	if (rotrate) {
-		Vector3 start_vector = motion->Unknown_1C();
-		Vector3 end_vector = (*next)->Unknown_1C();
+		Vector3 start_vector = motion->Get_Rotation_Rate();	// NAME 2 builder
+		Vector3 end_vector = (*next)->Get_Rotation_Rate();	// NAME 2 builder
 		rotrate->X = WWMath::Lerp(start_vector.X, end_vector.X, t) * 0.01f; rotrate->Y = WWMath::Lerp(start_vector.Y, end_vector.Y, t) * 0.01f; rotrate->Z = WWMath::Lerp(start_vector.Z, end_vector.Z, t) * 0.01f;
 
 
@@ -435,34 +435,34 @@ void Unknown70F4F0Class::Unknown_1C(int time, Vector3 *position, Quaternion *ori
 }
 
 
-Vector3 Unknown70F4F0Class::Unknown_18(int time)
+Vector3 SimulationNode::Get_Desired_Rotation(unsigned int time)
 {
-	Unknown710030Class *motion = Unknown08;
+	SimState *motion = Unknown08;	// NAME 2 builder: the state asked
 	if (motion == 0) {
 		motion = Current;
 	}
 	if (motion == 0) {
 		return(Vector3(0.0f, 0.0f, 0.0f));
 	}
-	return(motion->Unknown_20());
+	return(motion->Get_Desired_Rotation());
 }
 
 
-Unknown710030Class::Unknown710030Class()
+SimState::SimState()
 {
 }
 
 
-Unknown710030Class::Unknown710030Class(const Unknown710030Class &other)
+SimState::SimState(const SimState &other)
 {
 	Time = other.Time;
 }
 
 
-void Unknown710030Class::Unknown_04(unsigned int time)
+void SimState::Update(unsigned int time)
 {
 	while (Time < time) {
-		Unknown_08();
+		Tick();
 	}
 }
 
@@ -751,32 +751,32 @@ void Unknown710030Class::Unknown_04(unsigned int time)
 
 
 
-AdvancedNodeClass::AdvancedNodeClass(AdvancedPositionalUpdatePacketClass *packet)
+ShipNode::ShipNode(AdvancedPositionalUpdatePacketClass *packet)
 {
-	Current = new AdvancedMotionClass(packet);
+	Current = new ShipState(packet);
 	G_ASSERT(Current);
 }
 
 
-AdvancedNodeClass::AdvancedNodeClass()
+ShipNode::ShipNode()
 {
 }
 
 
-StateNode *AdvancedNodeClass::Unknown_710260()
+StateNode *ShipNode::Unknown_710260()
 {
-	AdvancedNodeClass *node = new AdvancedNodeClass;
-	node->Current = Current->Unknown_0C();
+	ShipNode *node = new ShipNode;	// NAME 2 builder: the new node
+	node->Current = Current->Clone();
 	return(node);
 }
 
-static inline void Set_Target_Speed(AdvancedMotionClass *motion, float speed) { motion->Unknown3C = speed; }	// NAME 2: what it stores
+static inline void Set_Target_Speed(ShipState *motion, float speed) { motion->Unknown3C = speed; }	// NAME 2 builder [motion 2, speed 2]: what it stores
 // Set_Motion and 0x710530: the target speed through an inlined setter (the client's fst Unknown3C before the flag's byte store);
 // the negated acceleration in a local keeps the client's fchs and the two branches' merged fmul (-a * 10000 folds into one constant)
-void AdvancedNodeClass::Set_Motion(unsigned int time, float *speed, float *acceleration, float *turn_rate, float *tilt_rate)
+void ShipNode::Set_Motion(unsigned int time, float *speed, float *acceleration, float *turn_rate, float *tilt_rate)
 {
-	AdvancedMotionClass *motion = (AdvancedMotionClass *)Current;
-	motion->Unknown_04(time - (time - motion->Time) % 100);
+	ShipState *motion = (ShipState *)Current;	// NAME 2 builder: Current as the ship's state
+	motion->Update(time - (time - motion->Time) % 100);
 	if (speed && acceleration) {
 		Set_Target_Speed(motion, *speed * 100.0f);
 		float diff = motion->Unknown3C - motion->Speed;
@@ -803,10 +803,10 @@ void AdvancedNodeClass::Set_Motion(unsigned int time, float *speed, float *accel
 }
 
 
-void AdvancedNodeClass::End_Tilt(int time, float rate)
+void ShipNode::End_Tilt(unsigned int time, float rate)
 {
-	AdvancedMotionClass *motion = (AdvancedMotionClass *)Current;
-	motion->Unknown_04(time - (time - motion->Time) % 100);
+	ShipState *motion = (ShipState *)Current;	// NAME 2 builder: Current as the ship's state
+	motion->Update(time - (time - motion->Time) % 100);
 	if (motion->CurrentTilt >= 0.0f) {
 		motion->Unknown60 = -rate;
 	} else {
@@ -818,14 +818,14 @@ void AdvancedNodeClass::End_Tilt(int time, float rate)
 }
 
 
-bool AdvancedNodeClass::Unknown_7104A0()
+bool ShipNode::Unknown_7104A0()
 {
-	return(((AdvancedMotionClass *)Current)->Unknown_711490());
+	return(((ShipState *)Current)->Unknown_711490());
 }
 
 
 // 0x710530: the speed block as Set_Motion's; Unknown54 beyond 3 pi takes its magnitude with Unknown50's sign (the client's je to the unnegated store)
-AdvancedMotionClass::AdvancedMotionClass(AdvancedPositionalUpdatePacketClass *packet)
+ShipState::ShipState(AdvancedPositionalUpdatePacketClass *packet)
 {
 	Time = packet->TimeStamp;
 	Transform = Build_Matrix3D(packet->Orientation);
@@ -895,7 +895,7 @@ AdvancedMotionClass::AdvancedMotionClass(AdvancedPositionalUpdatePacketClass *pa
 
 
 // NOT EXACT: 0x710A20 order: the turn's spill to the stack (the client stores Unknown80 + Unknown50 once in a float slot and reloads it for Unknown4C)
-void AdvancedMotionClass::Unknown_08()
+void ShipState::Tick()
 {
 	Transform.Translate_X(Speed);
 	if (Unknown40) {
@@ -972,7 +972,7 @@ void AdvancedMotionClass::Unknown_08()
 }
 
 
-void AdvancedMotionClass::Unknown_711050()
+void ShipState::Reverse_Tick()
 {
 	Time -= 100;
 	if (Unknown58) {
@@ -1007,7 +1007,7 @@ void AdvancedMotionClass::Unknown_711050()
 }
 
 
-bool AdvancedMotionClass::Unknown_711490()
+bool ShipState::Unknown_711490()
 {
 	if (Unknown6C.Length2() <= 0.000001f && fabs(Unknown44) <= 0.000001f && fabs(Speed) >= 0.000001f && fabs(Unknown3C) >= 0.000001f) {
 		return(true);
@@ -1017,55 +1017,55 @@ bool AdvancedMotionClass::Unknown_711490()
 
 
 // time >= Time, in this operand order: with Time <= time VC6 folds the else branch's first loop test (0x711520)
-void AdvancedMotionClass::Unknown_04(unsigned int time)
+void ShipState::Update(unsigned int time)
 {
 	if (time >= Time) {
 		while (Time < time) {
-			Unknown_08();
+			Tick();
 		}
 	} else if (Unknown_711490()) {
 		while (Time > time) {
-			Unknown_711050();
+			Reverse_Tick();
 		}
 	}
 }
 
 
-Unknown710030Class *AdvancedMotionClass::Unknown_0C()
+SimState *ShipState::Clone()
 {
-	return(new AdvancedMotionClass(*this));
+	return(new ShipState(*this));
 }
 
 
-Matrix3D *AdvancedMotionClass::Unknown_10()
+Matrix3D &ShipState::Get_Matrix()
 {
 	if (!Transform.Is_Orthogonal()) {
 		Transform.Re_Orthogonalize();
 	}
-	return(&Transform);
+	return(Transform);
 }
 
 
-Vector3 AdvancedMotionClass::Unknown_14()
+Vector3 ShipState::Get_Velocity()
 {
 	Vector3 forward(Speed, 0.0f, 0.0f);
 	return(Build_Quaternion(Transform).Rotate_Vector(forward) + Unknown6C);
 }
 
 
-float AdvancedMotionClass::Unknown_18()
+float ShipState::Get_Speed()
 {
 	return(Speed);
 }
 
 
-Vector3 AdvancedMotionClass::Unknown_1C()
+Vector3 ShipState::Get_Rotation_Rate()
 {
 	return(Vector3(0.0f, Unknown60, Unknown50));
 }
 
 
-Vector3 AdvancedMotionClass::Unknown_20()
+Vector3 ShipState::Get_Desired_Rotation() const
 {
 	return(Vector3(0.0f, Unknown64, Unknown54));
 }
@@ -1189,7 +1189,7 @@ Vector3 AdvancedMotionClass::Unknown_20()
 
 
 
-HermiteBlendNodeClass::HermiteBlendNodeClass(StateNode *start, StateNode *end, unsigned int start_time, unsigned int end_time) :
+HermiteNode::HermiteNode(StateNode *start, StateNode *end, unsigned int start_time, unsigned int end_time) :
 	StartState(start),
 	StartTime(start_time),
 	EndState(end),
@@ -1199,13 +1199,13 @@ HermiteBlendNodeClass::HermiteBlendNodeClass(StateNode *start, StateNode *end, u
 	G_ASSERT(EndTime >= StartTime);
 	Quaternion orientation;
 	float start_speed;
-	StartState->Unknown_1C(start_time, &Unknown08, &orientation, &Unknown14, &start_speed, 0, true);
+	StartState->Get_State(start_time, &Unknown08, &orientation, &Unknown14, &start_speed, 0, true);
 	float duration = (float)(EndTime - StartTime);
 	Unknown14 *= duration;
 	Unknown44 = Build_Matrix3D(orientation);
 	Unknown44.Set_Translation(Unknown08);
 	float end_speed;
-	EndState->Unknown_1C(end_time, &Unknown28, 0, &Unknown34, &end_speed, 0, true);
+	EndState->Get_State(end_time, &Unknown28, 0, &Unknown34, &end_speed, 0, true);
 
 
 
@@ -1223,7 +1223,7 @@ HermiteBlendNodeClass::HermiteBlendNodeClass(StateNode *start, StateNode *end, u
 }
 
 
-StateNode *HermiteBlendNodeClass::Unknown_28(int time)
+StateNode *HermiteNode::Compact(unsigned int time)
 {
 	if (time >= EndTime) {
 		StateNode *end = EndState;
@@ -1231,12 +1231,12 @@ StateNode *HermiteBlendNodeClass::Unknown_28(int time)
 		delete this;
 		return(end);
 	}
-	StartState = StartState->Unknown_28(time);
+	StartState = StartState->Compact(time);
 	return(this);
 }
 
 
-HermiteBlendNodeClass::~HermiteBlendNodeClass()
+HermiteNode::~HermiteNode()
 {
 	if (StartState) {
 		delete StartState;
@@ -1272,19 +1272,19 @@ HermiteBlendNodeClass::~HermiteBlendNodeClass()
 
 
 
-void HermiteBlendNodeClass::Unknown_1C(int time, Vector3 *position, Quaternion *orientation, Vector3 *velocity, float *speed, Vector3 *rotrate, bool unknown)
+void HermiteNode::Get_State(unsigned int time, Vector3 *position, Quaternion *orientation, Vector3 *velocity, float *speed, Vector3 *rotrate, bool predict)
 {
 	unsigned int when = Unknown75 ? StartTime : time;
 	if (when <= StartTime) {
 		G_ASSERT(StartState);
-		StartState->Unknown_1C(when, position, orientation, velocity, speed, rotrate, unknown);
+		StartState->Get_State(when, position, orientation, velocity, speed, rotrate, predict);
 		return;
 	}
 
 
 	if (when >= EndTime) {
 		G_ASSERT(EndState);
-		EndState->Unknown_1C(when, position, orientation, velocity, speed, rotrate, unknown);
+		EndState->Get_State(when, position, orientation, velocity, speed, rotrate, predict);
 		return;
 	}
 	Vector3 point(0.0f, 0.0f, 0.0f);
@@ -1317,14 +1317,14 @@ void HermiteBlendNodeClass::Unknown_1C(int time, Vector3 *position, Quaternion *
 	if (rotrate) {
 		float t = (float)(when - StartTime) / (float)(EndTime - StartTime);
 		Vector3 start_rotrate, end_rotrate;
-		start_rotrate = StartState->Unknown_14(when);
-		end_rotrate = EndState->Unknown_14(when);
+		start_rotrate = StartState->Get_Rotation_Rate(when);
+		end_rotrate = EndState->Get_Rotation_Rate(when);
 		Vector3::Lerp(start_rotrate, end_rotrate, t, rotrate);
 	}
 }
 
 
-Vector3 HermiteBlendNodeClass::Unknown_18(int time)
+Vector3 HermiteNode::Get_Desired_Rotation(unsigned int time)
 {
 	StateNode *state = EndState;
 	if (state == 0) {
@@ -1333,11 +1333,11 @@ Vector3 HermiteBlendNodeClass::Unknown_18(int time)
 	if (state == 0) {
 		return(Vector3(0.0f, 0.0f, 0.0f));
 	}
-	return(state->Unknown_18(time));
+	return(state->Get_Desired_Rotation(time));
 }
 
 
-void HermiteBlendNodeClass::Set_Motion(unsigned int time, float *speed, float *acceleration, float *turn_rate, float *tilt_rate)
+void HermiteNode::Set_Motion(unsigned int time, float *speed, float *acceleration, float *turn_rate, float *tilt_rate)
 {
 	if (StartState) {
 		StartState->Set_Motion(time, speed, acceleration, turn_rate, tilt_rate);
@@ -1359,7 +1359,7 @@ void HermiteBlendNodeClass::Set_Motion(unsigned int time, float *speed, float *a
 
 
 // 0x712170
-void HermiteBlendNodeClass::Unknown_712170(int time, Vector3 *position, Vector3 *velocity)
+void HermiteNode::Unknown_712170(int time, Vector3 *position, Vector3 *velocity)
 {
 	G_ASSERT(time >= StartTime && time <= EndTime);
 	float t = (float)(time - StartTime) / (float)(EndTime - StartTime);
@@ -1400,19 +1400,19 @@ void HermiteBlendNodeClass::Unknown_712170(int time, Vector3 *position, Vector3 
 
 
 
-void HermiteBlendNodeClass::Restart_Blend(int time)
+void HermiteNode::Restart_Blend(int time)
 {
 	Vector3 position;
 	Vector3 velocity;
 	float start_speed;
-	Unknown_1C(time, &position, 0, &velocity, &start_speed, 0, true);
+	Get_State(time, &position, 0, &velocity, &start_speed, 0, true);
 	Unknown08 = position;
 	Unknown14 = velocity;
 	StartTime = time;
 	float duration = (float)(EndTime - time);
 	Unknown14 *= duration;
 	float end_speed;
-	EndState->Unknown_1C(EndTime, &Unknown28, 0, &Unknown34, &end_speed, 0, true);
+	EndState->Get_State(EndTime, &Unknown28, 0, &Unknown34, &end_speed, 0, true);
 	G_ASSERT(start_speed * end_speed >= 0.0f);
 	Unknown28 -= Unknown08;
 	Unknown34 *= duration;
@@ -1423,7 +1423,7 @@ void HermiteBlendNodeClass::Restart_Blend(int time)
 
 
 
-Unknown7125F0Class::Unknown7125F0Class(StateNode *start, StateNode *end, unsigned int start_time, unsigned int end_time) :
+LerpNode::LerpNode(StateNode *start, StateNode *end, unsigned int start_time, unsigned int end_time) :
 	StartState(start),
 	EndState(end),
 	StartTime(start_time),
@@ -1434,7 +1434,7 @@ Unknown7125F0Class::Unknown7125F0Class(StateNode *start, StateNode *end, unsigne
 }
 
 
-Unknown7125F0Class::~Unknown7125F0Class()
+LerpNode::~LerpNode()
 {
 	if (StartState) {
 		delete StartState;
@@ -1455,18 +1455,18 @@ Unknown7125F0Class::~Unknown7125F0Class()
 
 
 // 0x712780
-void Unknown7125F0Class::Unknown_1C(int time, Vector3 *position, Quaternion *orientation, Vector3 *velocity, float *speed, Vector3 *rotrate, bool unknown)
+void LerpNode::Get_State(unsigned int time, Vector3 *position, Quaternion *orientation, Vector3 *velocity, float *speed, Vector3 *rotrate, bool predict)
 {
 	if (time <= StartTime) {
 		G_ASSERT(StartState);
-		StartState->Unknown_1C(time, position, orientation, velocity, speed, rotrate, unknown);
+		StartState->Get_State(time, position, orientation, velocity, speed, rotrate, predict);
 		return;
 	}
 
 
 	if (time >= EndTime) {
 		G_ASSERT(EndState);
-		EndState->Unknown_1C(time, position, orientation, velocity, speed, rotrate, unknown);
+		EndState->Get_State(time, position, orientation, velocity, speed, rotrate, predict);
 		return;
 	}
 
@@ -1478,8 +1478,8 @@ void Unknown7125F0Class::Unknown_1C(int time, Vector3 *position, Quaternion *ori
 	Vector3 end_position, end_velocity, end_rotrate;
 	Quaternion start_orientation, end_orientation;
 	G_ASSERT(StartState && EndState);
-	StartState->Unknown_1C(time, position ? &start_position : 0, orientation ? &start_orientation : 0, velocity ? &start_velocity : 0, speed ? &start_speed : 0, rotrate ? &start_rotrate : 0, unknown);
-	EndState->Unknown_1C(time, position ? &end_position : 0, orientation ? &end_orientation : 0, velocity ? &end_velocity : 0, speed ? &end_speed : 0, rotrate ? &end_rotrate : 0, unknown);
+	StartState->Get_State(time, position ? &start_position : 0, orientation ? &start_orientation : 0, velocity ? &start_velocity : 0, speed ? &start_speed : 0, rotrate ? &start_rotrate : 0, predict);
+	EndState->Get_State(time, position ? &end_position : 0, orientation ? &end_orientation : 0, velocity ? &end_velocity : 0, speed ? &end_speed : 0, rotrate ? &end_rotrate : 0, predict);
 	float t = (float)(time - StartTime) / (float)(EndTime - StartTime);
 	if (position) {
 		Vector3::Lerp(start_position, end_position, t, position);
@@ -1503,7 +1503,7 @@ void Unknown7125F0Class::Unknown_1C(int time, Vector3 *position, Quaternion *ori
 }
 
 
-Vector3 Unknown7125F0Class::Unknown_18(int time)
+Vector3 LerpNode::Get_Desired_Rotation(unsigned int time)
 {
 	StateNode *state = EndState;
 	if (state == 0) {
@@ -1512,7 +1512,7 @@ Vector3 Unknown7125F0Class::Unknown_18(int time)
 	if (state == 0) {
 		return(Vector3(0.0f, 0.0f, 0.0f));
 	}
-	return(state->Unknown_18(time));
+	return(state->Get_Desired_Rotation(time));
 }
 
 
@@ -1520,7 +1520,7 @@ Vector3 Unknown7125F0Class::Unknown_18(int time)
 
 
 
-void Unknown7125F0Class::Set_Motion(unsigned int time, float *speed, float *acceleration, float *turn_rate, float *tilt_rate)
+void LerpNode::Set_Motion(unsigned int time, float *speed, float *acceleration, float *turn_rate, float *tilt_rate)
 {
 	G_ASSERT(StartState && EndState);
 	StartState->Set_Motion(time, speed, acceleration, turn_rate, tilt_rate);
@@ -1529,7 +1529,7 @@ void Unknown7125F0Class::Set_Motion(unsigned int time, float *speed, float *acce
 
 
 
-void Unknown7125F0Class::End_Tilt(int time, float rate)
+void LerpNode::End_Tilt(unsigned int time, float rate)
 {
 	G_ASSERT(StartState && EndState);
 	StartState->End_Tilt(time, rate);
@@ -1537,7 +1537,7 @@ void Unknown7125F0Class::End_Tilt(int time, float rate)
 }
 
 
-StateNode *Unknown7125F0Class::Unknown_28(int time)
+StateNode *LerpNode::Compact(unsigned int time)
 {
 	if (time >= EndTime) {
 		StateNode *end = EndState;
@@ -1545,13 +1545,13 @@ StateNode *Unknown7125F0Class::Unknown_28(int time)
 		delete this;
 		return(end);
 	}
-	StartState = StartState->Unknown_28(time);
+	StartState = StartState->Compact(time);
 	return(this);
 }
 
 
 CachedBlendNodeClass::CachedBlendNodeClass(StateNode *start, StateNode *end, unsigned int start_time, unsigned int end_time) :
-	Unknown7125F0Class(start, end, start_time, end_time)
+	LerpNode(start, end, start_time, end_time)
 {
 	Unknown_7132F0(start_time, end_time);
 }
@@ -1577,18 +1577,18 @@ CachedBlendNodeClass::CachedBlendNodeClass(StateNode *start, StateNode *end, uns
 
 
 
-void CachedBlendNodeClass::Unknown_1C(int time, Vector3 *position, Quaternion *orientation, Vector3 *velocity, float *speed, Vector3 *rotrate, bool unknown)
+void CachedBlendNodeClass::Get_State(unsigned int time, Vector3 *position, Quaternion *orientation, Vector3 *velocity, float *speed, Vector3 *rotrate, bool predict)
 {
 	if (time <= StartTime) {
 		G_ASSERT(StartState);
-		StartState->Unknown_1C(time, position, orientation, velocity, speed, rotrate, unknown);
+		StartState->Get_State(time, position, orientation, velocity, speed, rotrate, predict);
 		return;
 	}
 
 
 	if (time >= EndTime) {
 		G_ASSERT(EndState);
-		EndState->Unknown_1C(time, position, orientation, velocity, speed, rotrate, unknown);
+		EndState->Get_State(time, position, orientation, velocity, speed, rotrate, predict);
 		return;
 	}
 	float t = (float)(time - StartTime) / (float)(EndTime - StartTime);
@@ -1614,7 +1614,7 @@ void CachedBlendNodeClass::Unknown_1C(int time, Vector3 *position, Quaternion *o
 }
 
 
-Vector3 CachedBlendNodeClass::Unknown_18(int time)
+Vector3 CachedBlendNodeClass::Get_Desired_Rotation(unsigned int time)
 {
 	StateNode *state = EndState;
 	if (state == 0) {
@@ -1623,14 +1623,14 @@ Vector3 CachedBlendNodeClass::Unknown_18(int time)
 	if (state == 0) {
 		return(Vector3(0.0f, 0.0f, 0.0f));
 	}
-	return(state->Unknown_18(time));
+	return(state->Get_Desired_Rotation(time));
 }
 
 
 void CachedBlendNodeClass::Unknown_7132F0(unsigned int start_time, unsigned int end_time)
 {
-	Unknown_1C(start_time, &Start.Position, &Start.Orientation, &Start.Velocity, &Start.Speed, &Start.RotationRate, true);
-	Unknown_1C(end_time, &End.Position, &End.Orientation, &End.Velocity, &End.Speed, &End.RotationRate, true);
+	Get_State(start_time, &Start.Position, &Start.Orientation, &Start.Velocity, &Start.Speed, &Start.RotationRate, true);
+	Get_State(end_time, &End.Position, &End.Orientation, &End.Velocity, &End.Speed, &End.RotationRate, true);
 	StartTime = start_time;
 	EndTime = end_time;
 }
@@ -1638,19 +1638,19 @@ void CachedBlendNodeClass::Unknown_7132F0(unsigned int start_time, unsigned int 
 
 void CachedBlendNodeClass::Set_Motion(unsigned int time, float *speed, float *acceleration, float *turn_rate, float *tilt_rate)
 {
-	Unknown7125F0Class::Set_Motion(time, speed, acceleration, turn_rate, tilt_rate);
+	LerpNode::Set_Motion(time, speed, acceleration, turn_rate, tilt_rate);
 	Unknown_7132F0(time, EndTime);
 }
 
 
-void CachedBlendNodeClass::End_Tilt(int time, float rate)
+void CachedBlendNodeClass::End_Tilt(unsigned int time, float rate)
 {
-	Unknown7125F0Class::End_Tilt(time, rate);
+	LerpNode::End_Tilt(time, rate);
 	Unknown_7132F0(time, EndTime);
 }
 
 
-PlanetOrbitNodeClass::PlanetOrbitNodeClass(PlanetPositionalUpdatePacketClass *packet, ClientClass *client) :
+PlanetNode::PlanetNode(PlanetPositionalUpdatePacketClass *packet, ClientClass *client) :
 	Time(packet->TimeStamp),
 	Client(client),
 	Unknown0C(packet->Position),
@@ -1666,7 +1666,7 @@ PlanetOrbitNodeClass::PlanetOrbitNodeClass(PlanetPositionalUpdatePacketClass *pa
 
 
 // NOT EXACT: 0x713670 register (residue 6, rows 274/274; center / point declared before transform; Translate(Vector3(OrbitDist, 0, 0)) spends the budget so Rotate_Z(-angle) goes out of line (0x577940) as the client; left: x87 operand order in Rotate_Z)
-void PlanetOrbitNodeClass::Unknown_1C(int time, Vector3 *position, Quaternion *orientation, Vector3 *velocity, float *speed, Vector3 *rotrate, bool unknown)
+void PlanetNode::Get_State(unsigned int time, Vector3 *position, Quaternion *orientation, Vector3 *velocity, float *speed, Vector3 *rotrate, bool predict)
 {
 	float dt = (float)(time - Time);
 	Vector3 center(0.0f, 0.0f, 0.0f);
@@ -1677,7 +1677,7 @@ void PlanetOrbitNodeClass::Unknown_1C(int time, Vector3 *position, Quaternion *o
 		if (OrbitID == 0 || (object = Client->Find_Object(OrbitID)) == 0) {
 			point = Unknown0C;
 		} else {
-			center = object->PositionalState->Unknown_1C(time);
+			center = object->PositionalState->Predict_Position(time);
 			float angle = dt * OrbitRate + OrbitAngle;
 			transform.Translate(center);
 			transform.Rotate_Z(angle);
@@ -1685,7 +1685,7 @@ void PlanetOrbitNodeClass::Unknown_1C(int time, Vector3 *position, Quaternion *o
 			transform.Rotate_Z(-angle);
 			point = transform.Get_Translation();
 		}
-		if (!unknown) {
+		if (!predict) {
 			Unknown0C = point;
 		}
 		if (position) {
@@ -1716,7 +1716,7 @@ void PlanetOrbitNodeClass::Unknown_1C(int time, Vector3 *position, Quaternion *o
 }
 
 
-bool PlanetOrbitNodeClass::Get_Orbit_Center(int time, int unknown, Vector3 *result)
+bool PlanetNode::Get_Orbit_Center(int time, int unknown, Vector3 *result)
 {
 	if (OrbitID == 0) {
 		return(false);
@@ -1725,7 +1725,7 @@ bool PlanetOrbitNodeClass::Get_Orbit_Center(int time, int unknown, Vector3 *resu
 	if (object == 0) {
 		return(false);
 	}
-	*result = object->PositionalState->Unknown_1C(time);
+	*result = object->PositionalState->Predict_Position(time);
 	return(true);
 }
 
@@ -1792,7 +1792,7 @@ bool PlanetOrbitNodeClass::Get_Orbit_Center(int time, int unknown, Vector3 *resu
 
 
 
-Unknown713B00Class::Unknown713B00Class(StateNode *state, int offset) :
+DelayNode::DelayNode(StateNode *state, int offset) :
 	State(state),
 	Offset(offset)
 {
@@ -1800,26 +1800,26 @@ Unknown713B00Class::Unknown713B00Class(StateNode *state, int offset) :
 }
 
 
-Unknown713B00Class::~Unknown713B00Class()
+DelayNode::~DelayNode()
 {
 	delete State;
 }
 
 
-void Unknown713B00Class::Unknown_1C(int time, Vector3 *position, Quaternion *orientation, Vector3 *velocity, float *speed, Vector3 *rotrate, bool unknown)
+void DelayNode::Get_State(unsigned int time, Vector3 *position, Quaternion *orientation, Vector3 *velocity, float *speed, Vector3 *rotrate, bool predict)
 {
-	State->Unknown_1C(time - Offset, position, orientation, velocity, speed, rotrate, unknown);
+	State->Get_State(time - Offset, position, orientation, velocity, speed, rotrate, predict);
 }
 
 
 ComponentNode::ComponentNode(ComponentPositionalUpdatePacketClass *packet, ClientClass *client)
 {
-	Current = new ComponentMotionClass(packet, client);
+	Current = new ComponentState(packet, client);
 }
 
 
 // NOT EXACT: 0x713D70 scheduling: the epilogue's load of the saved EH link comes after `pop edi` in the client, before the last stores here
-ComponentMotionClass::ComponentMotionClass(ComponentPositionalUpdatePacketClass *packet, ClientClass *client)
+ComponentState::ComponentState(ComponentPositionalUpdatePacketClass *packet, ClientClass *client)
 {
 	Time = packet->TimeStamp;
 	Transform = Build_Matrix3D(packet->Orientation);
@@ -1832,14 +1832,14 @@ ComponentMotionClass::ComponentMotionClass(ComponentPositionalUpdatePacketClass 
 }
 
 
-Vector3 ComponentMotionClass::Unknown_1C()
+Vector3 ComponentState::Get_Rotation_Rate()
 {
 	return(Vector3(0.0f, 0.0f, 0.0f));
 }
 
 
-ComponentMotionClass::ComponentMotionClass(const ComponentMotionClass &other) :
-	Unknown710030Class(other)
+ComponentState::ComponentState(const ComponentState &other) :
+	SimState(other)
 {
 	Transform = other.Transform;
 	Velocity = other.Velocity;
@@ -1850,14 +1850,14 @@ ComponentMotionClass::ComponentMotionClass(const ComponentMotionClass &other) :
 }
 
 
-Unknown710030Class *ComponentMotionClass::Unknown_0C()
+SimState *ComponentState::Clone()
 {
-	return(new ComponentMotionClass(*this));
+	return(new ComponentState(*this));
 }
 
 
 static inline float Negate_Float(float x) { return(-x); }	// device (D302): inline-helper, holds 0x7140E0	// NAME 2 [x 1]: 0x7140E0's fchs right after the speed's fld (an inline layer; -x schedules it after the leas)
-bool ComponentMotionClass::Get_Tractor_Pull(Vector3 *result)
+bool ComponentState::Get_Tractor_Pull(Vector3 *result)
 {
 	if (TractorID) {
 		ClientObjectClass *object = Client->Find_Object(TractorID);
@@ -1865,7 +1865,7 @@ bool ComponentMotionClass::Get_Tractor_Pull(Vector3 *result)
 			PositionalStateClass *state = object->PositionalState;
 			if (state) {
 				Matrix3D look;
-				PositionalStateClass *const &s = state; look.Look_At(Transform.Get_Translation(), s->Unknown_1C(Time), 0.0f);	// the slot reference: the client's translation stores below the roll push and the Time / vtable loads
+				PositionalStateClass *const &s = state; look.Look_At(Transform.Get_Translation(), s->Predict_Position(Time), 0.0f);	// the slot reference: the client's translation stores below the roll push and the Time / vtable loads  // NAME 1 neutral
 				*result = look.Rotate_Vector(Vector3(0.0f, 0.0f, Negate_Float(TractorSpeed)));
 				return(true);
 			}
@@ -1875,27 +1875,27 @@ bool ComponentMotionClass::Get_Tractor_Pull(Vector3 *result)
 }
 
 
-void ComponentMotionClass::Unknown_08()
+void ComponentState::Tick()
 {
-	Transform.Adjust_Translation(Unknown_14());
+	Transform.Adjust_Translation(Get_Velocity());
 	Velocity *= ImpartedDecay;
 	Time += 100;
 }
 
 
-Matrix3D *ComponentMotionClass::Unknown_10()
+Matrix3D &ComponentState::Get_Matrix()
 {
-	return(&Transform);
+	return(Transform);
 }
 
 
-float ComponentMotionClass::Unknown_18()
+float ComponentState::Get_Speed()
 {
-	return(Unknown_14().Length());
+	return(Get_Velocity().Length());
 }
 
 
-Vector3 ComponentMotionClass::Unknown_14()
+Vector3 ComponentState::Get_Velocity()
 {
 	Vector3 tractor;
 	if (Get_Tractor_Pull(&tractor)) {
@@ -1905,8 +1905,8 @@ Vector3 ComponentMotionClass::Unknown_14()
 }
 
 
-FormationNode::FormationNode(SpaceClientClass *client, FormationPositionalUpdatePacketClass *packet) :
-	Client(client),
+FormationNode::FormationNode(ClientClass *client, FormationPositionalUpdatePacketClass *packet) :
+	Client((SpaceClientClass *)client),
 	LeaderID(packet->LeaderID),
 	Offset(packet->Offset),
 	Unknown18(true)
@@ -1915,7 +1915,7 @@ FormationNode::FormationNode(SpaceClientClass *client, FormationPositionalUpdate
 
 
 // 0x714410
-void FormationNode::Unknown_1C(int time, Vector3 *position, Quaternion *orientation, Vector3 *velocity, float *speed, Vector3 *rotrate, bool unknown)
+void FormationNode::Get_State(unsigned int time, Vector3 *position, Quaternion *orientation, Vector3 *velocity, float *speed, Vector3 *rotrate, bool predict)
 {
 	ClientObjectClass *leader = Client->Find_Object(LeaderID);
 	if (leader == 0) {
@@ -1938,7 +1938,7 @@ void FormationNode::Unknown_1C(int time, Vector3 *position, Quaternion *orientat
 	}
 	PositionalStateClass *state = leader->PositionalState;
 	if (position || orientation) {
-		Matrix3D transform = unknown ? state->Unknown_20(time) : state->Unknown_08(time);
+		Matrix3D transform = predict ? state->Predict_Transform(time) : state->Get_Current_Transform(time);	// NAME 2 builder: the leader's transform
 		if (position) {
 			Vector3 tmp;
 			const Vector3 *in = &Offset;
@@ -1959,7 +1959,7 @@ void FormationNode::Unknown_1C(int time, Vector3 *position, Quaternion *orientat
 		}
 	}
 	if (velocity || speed) {
-		Vector3 move = state->Unknown_10(Client->CurrentTime);
+		Vector3 move = state->Get_Current_Velocity(Client->CurrentTime);	// NAME 2 builder: the leader's velocity
 		if (velocity) {
 			*velocity = move;
 		}
@@ -1968,7 +1968,7 @@ void FormationNode::Unknown_1C(int time, Vector3 *position, Quaternion *orientat
 		}
 	}
 	if (rotrate) {
-		*rotrate = state->Unknown_14(Client->CurrentTime);
+		*rotrate = state->Get_Current_Rotation_Rate(Client->CurrentTime);
 	}
 }
 

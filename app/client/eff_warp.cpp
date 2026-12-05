@@ -17,7 +17,7 @@
 
 
 // 0x6F25A0
-WarpEffectClass::WarpEffectClass(ClientClass *client, unsigned id, unsigned start_time, unsigned duration, unsigned cycle_time, RenderObjClass *robj) :
+WarpEffectClass::WarpEffectClass(ClientClass *client, int id, unsigned start_time, unsigned duration, unsigned cycle_time, RenderObjClass *robj) :
 	RObjEffectClass(client, id, start_time, duration, cycle_time, robj),
 	UnknownDC(0.0f)
 {

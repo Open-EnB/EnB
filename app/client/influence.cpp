@@ -400,11 +400,11 @@ bool NebulaInfluenceClass::Unknown_08(const Vector3 &position)
 		if (CurrentRoom) {
 			scene->Set_Fog_Range(RoomFogNearRange, RoomFogFarRange);
 			scene->Set_Fog_Color(RoomFogColor);
-			view->Unknown_513CD0(1);
+			view->Set_Debris_Mode(1);
 		} else {
 			scene->Set_Fog_Range(BetweenFogNearRange, BetweenFogFarRange);
 			scene->Set_Fog_Color(BetweenFogColor);
-			view->Unknown_513CD0(2);
+			view->Set_Debris_Mode(2);
 		}
 	}
 	return(true);

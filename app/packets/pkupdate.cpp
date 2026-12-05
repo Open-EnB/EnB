@@ -15,17 +15,17 @@ ConstantPositionalUpdatePacketClass::ConstantPositionalUpdatePacketClass(int pri
 
 ConstantPositionalUpdatePacketClass::ConstantPositionalUpdatePacketClass(PacketClass *raw)
 {
-	raw->Get(&GameID, sizeof(GameID));
-	raw->Get(&Position, sizeof(Position));
-	raw->Get(&Orientation, sizeof(Orientation));
+	raw->Get_Data(&GameID, sizeof(GameID));
+	raw->Get_Data(&Position, sizeof(Position));
+	raw->Get_Data(&Orientation, sizeof(Orientation));
 }
 
 PacketClass *ConstantPositionalUpdatePacketClass::Encode()
 {
 	PacketClass *raw = new PacketClass(Get_Type(), Get_Data_Size());
-	raw->Add(&GameID, sizeof(GameID));
-	raw->Add(&Position, sizeof(Position));
-	raw->Add(&Orientation, sizeof(Orientation));
+	raw->Add_Data(&GameID, sizeof(GameID));
+	raw->Add_Data(&Position, sizeof(Position));
+	raw->Add_Data(&Orientation, sizeof(Orientation));
 	return(raw);
 }
 
@@ -39,7 +39,7 @@ int ConstantPositionalUpdatePacketClass::Get_Data_Size()
 	return(sizeof(GameID) + sizeof(Position) + sizeof(Orientation));
 }
 
-int ConstantPositionalUpdatePacketClass::Print(char *buffer, int)
+int ConstantPositionalUpdatePacketClass::Get_Debug_String(char *buffer, int)  // NAME 5 thunk confirmed [buffer 2]; was Print
 {
 	return(sprintf(buffer, "%s {GameID=%d Position={%f %f %f}}", "Constant_Positional_Update", GameID, Position.X, Position.Y, Position.Z));
 }
@@ -85,11 +85,11 @@ SimplePositionalUpdatePacketClass::SimplePositionalUpdatePacketClass(int priorit
 
 SimplePositionalUpdatePacketClass::SimplePositionalUpdatePacketClass(PacketClass *raw)
 {
-	raw->Get(&GameID, sizeof(GameID));
-	raw->Get(&TimeStamp, sizeof(TimeStamp));
-	raw->Get(&Position, sizeof(Position));
-	raw->Get(&Orientation, sizeof(Orientation));
-	raw->Get(&Velocity, sizeof(Velocity));
+	raw->Get_Data(&GameID, sizeof(GameID));
+	raw->Get_Data(&TimeStamp, sizeof(TimeStamp));
+	raw->Get_Data(&Position, sizeof(Position));
+	raw->Get_Data(&Orientation, sizeof(Orientation));
+	raw->Get_Data(&Velocity, sizeof(Velocity));
 
 
 	G_ASSERT(Position.Is_Valid());
@@ -100,11 +100,11 @@ SimplePositionalUpdatePacketClass::SimplePositionalUpdatePacketClass(PacketClass
 PacketClass *SimplePositionalUpdatePacketClass::Encode()
 {
 	PacketClass *raw = new PacketClass(Get_Type(), Get_Data_Size());
-	raw->Add(&GameID, sizeof(GameID));
-	raw->Add(&TimeStamp, sizeof(TimeStamp));
-	raw->Add(&Position, sizeof(Position));
-	raw->Add(&Orientation, sizeof(Orientation));
-	raw->Add(&Velocity, sizeof(Velocity));
+	raw->Add_Data(&GameID, sizeof(GameID));
+	raw->Add_Data(&TimeStamp, sizeof(TimeStamp));
+	raw->Add_Data(&Position, sizeof(Position));
+	raw->Add_Data(&Orientation, sizeof(Orientation));
+	raw->Add_Data(&Velocity, sizeof(Velocity));
 	return(raw);
 }
 
@@ -118,7 +118,7 @@ int SimplePositionalUpdatePacketClass::Get_Data_Size()
 	return(sizeof(GameID) + sizeof(TimeStamp) + sizeof(Position) + sizeof(Orientation) + sizeof(Velocity));
 }
 
-int SimplePositionalUpdatePacketClass::Print(char *buffer, int)
+int SimplePositionalUpdatePacketClass::Get_Debug_String(char *buffer, int)  // NAME 5 thunk confirmed [buffer 2]; was Print
 {
 	return(sprintf(buffer, "%s {GameID=%d TimeStamp=%u Position={%f %f %f} Velocity={%f %f %f}}", "Simple_Positional_Update", GameID, TimeStamp,
 		Position.X, Position.Y, Position.Z, Velocity.X, Velocity.Y, Velocity.Z));
@@ -248,11 +248,11 @@ AdvancedPositionalUpdatePacketClass::AdvancedPositionalUpdatePacketClass(PacketC
 {
 	unsigned int flags = 0;
 	Read_Flags(raw, &flags);
-	raw->Get(&GameID, sizeof(GameID));
-	raw->Get(&TimeStamp, sizeof(TimeStamp));
-	raw->Get(&Position, sizeof(Position));
-	raw->Get(&Orientation, sizeof(Orientation));
-	raw->Get(&MovementID, sizeof(MovementID));
+	raw->Get_Data(&GameID, sizeof(GameID));
+	raw->Get_Data(&TimeStamp, sizeof(TimeStamp));
+	raw->Get_Data(&Position, sizeof(Position));
+	raw->Get_Data(&Orientation, sizeof(Orientation));
+	raw->Get_Data(&MovementID, sizeof(MovementID));
 	Get_Flagged(raw, flags, 0, &CurrentSpeed, sizeof(CurrentSpeed));
 	Get_Flagged(raw, flags, 1, &SetSpeed, sizeof(SetSpeed));
 	Get_Flagged(raw, flags, 2, &Acceleration, sizeof(Acceleration));
@@ -291,11 +291,11 @@ PacketClass *AdvancedPositionalUpdatePacketClass::Encode()
 	int size = Get_Size(flags);
 	PacketClass *raw = new PacketClass(62, size);
 	Write_Flags(raw, flags);
-	raw->Add(&GameID, sizeof(GameID));
-	raw->Add(&TimeStamp, sizeof(TimeStamp));
-	raw->Add(&Position, sizeof(Position));
-	raw->Add(&Orientation, sizeof(Orientation));
-	raw->Add(&MovementID, sizeof(MovementID));
+	raw->Add_Data(&GameID, sizeof(GameID));
+	raw->Add_Data(&TimeStamp, sizeof(TimeStamp));
+	raw->Add_Data(&Position, sizeof(Position));
+	raw->Add_Data(&Orientation, sizeof(Orientation));
+	raw->Add_Data(&MovementID, sizeof(MovementID));
 	Add_Flagged(raw, flags, 0, &CurrentSpeed, sizeof(CurrentSpeed));
 	Add_Flagged(raw, flags, 1, &SetSpeed, sizeof(SetSpeed));
 	Add_Flagged(raw, flags, 2, &Acceleration, sizeof(Acceleration));
@@ -354,7 +354,7 @@ bool AdvancedPositionalUpdatePacketClass::Has_Current_Speed() const
 	return(CurrentSpeed != 0.0f);
 }
 
-bool AdvancedPositionalUpdatePacketClass::Has_Set_Speed()
+bool AdvancedPositionalUpdatePacketClass::Has_Set_Speed() const
 {
 	return(fabs(SetSpeed - CurrentSpeed) >= WWMATH_EPSILON);
 }
@@ -423,7 +423,7 @@ int AdvancedPositionalUpdatePacketClass::Get_Flag_Count()
 	return(9);
 }
 
-int AdvancedPositionalUpdatePacketClass::Print(char *buffer, int)
+int AdvancedPositionalUpdatePacketClass::Get_Debug_String(char *buffer, int)  // NAME 5 thunk confirmed [buffer 2]; was Print
 {
 	return(sprintf(buffer, "%s {GameID=%d TimeStamp=%u Position={%f %f %f} Orientation={%f %f %f %f} CurrentSpeed=%f SetSpeed=%f Acceleration=%f RotY=%f DesiredY=%f RotZ=%f DesiredZ=%f ImpartedVelocity={%f %f %f) ImpartedSpin=%f ImpartedRoll=%f ImpartedPitch=%f MovementID=%u UpdatePeriod=%u}", "Advanced_Positional_Update",
 		GameID, TimeStamp, Position.X, Position.Y, Position.Z, Orientation.X, Orientation.Y, Orientation.Z, Orientation.W,
@@ -457,31 +457,31 @@ PlanetPositionalUpdatePacketClass::PlanetPositionalUpdatePacketClass(int game_id
 
 PlanetPositionalUpdatePacketClass::PlanetPositionalUpdatePacketClass(PacketClass *raw)
 {
-	raw->Get(&GameID, sizeof(GameID));
-	raw->Get(&TimeStamp, sizeof(TimeStamp));
-	raw->Get(&Position, sizeof(Position));
-	raw->Get(&OrbitID, sizeof(OrbitID));
-	raw->Get(&OrbitDist, sizeof(OrbitDist));
-	raw->Get(&OrbitAngle, sizeof(OrbitAngle));
-	raw->Get(&OrbitRate, sizeof(OrbitRate));
-	raw->Get(&RotateAngle, sizeof(RotateAngle));
-	raw->Get(&RotateRate, sizeof(RotateRate));
-	raw->Get(&TiltAngle, sizeof(TiltAngle));
+	raw->Get_Data(&GameID, sizeof(GameID));
+	raw->Get_Data(&TimeStamp, sizeof(TimeStamp));
+	raw->Get_Data(&Position, sizeof(Position));
+	raw->Get_Data(&OrbitID, sizeof(OrbitID));
+	raw->Get_Data(&OrbitDist, sizeof(OrbitDist));
+	raw->Get_Data(&OrbitAngle, sizeof(OrbitAngle));
+	raw->Get_Data(&OrbitRate, sizeof(OrbitRate));
+	raw->Get_Data(&RotateAngle, sizeof(RotateAngle));
+	raw->Get_Data(&RotateRate, sizeof(RotateRate));
+	raw->Get_Data(&TiltAngle, sizeof(TiltAngle));
 }
 
 PacketClass *PlanetPositionalUpdatePacketClass::Encode()
 {
 	PacketClass *raw = new PacketClass(Get_Type(), Get_Data_Size());
-	raw->Add(&GameID, sizeof(GameID));
-	raw->Add(&TimeStamp, sizeof(TimeStamp));
-	raw->Add(&Position, sizeof(Position));
-	raw->Add(&OrbitID, sizeof(OrbitID));
-	raw->Add(&OrbitDist, sizeof(OrbitDist));
-	raw->Add(&OrbitAngle, sizeof(OrbitAngle));
-	raw->Add(&OrbitRate, sizeof(OrbitRate));
-	raw->Add(&RotateAngle, sizeof(RotateAngle));
-	raw->Add(&RotateRate, sizeof(RotateRate));
-	raw->Add(&TiltAngle, sizeof(TiltAngle));
+	raw->Add_Data(&GameID, sizeof(GameID));
+	raw->Add_Data(&TimeStamp, sizeof(TimeStamp));
+	raw->Add_Data(&Position, sizeof(Position));
+	raw->Add_Data(&OrbitID, sizeof(OrbitID));
+	raw->Add_Data(&OrbitDist, sizeof(OrbitDist));
+	raw->Add_Data(&OrbitAngle, sizeof(OrbitAngle));
+	raw->Add_Data(&OrbitRate, sizeof(OrbitRate));
+	raw->Add_Data(&RotateAngle, sizeof(RotateAngle));
+	raw->Add_Data(&RotateRate, sizeof(RotateRate));
+	raw->Add_Data(&TiltAngle, sizeof(TiltAngle));
 	return(raw);
 }
 
@@ -495,7 +495,7 @@ int PlanetPositionalUpdatePacketClass::Get_Data_Size()
 	return(sizeof(GameID) + sizeof(TimeStamp) + sizeof(Position) + sizeof(OrbitID) + sizeof(OrbitDist) + sizeof(OrbitAngle) + sizeof(OrbitRate) + sizeof(RotateAngle) + sizeof(RotateRate) + sizeof(TiltAngle));
 }
 
-int PlanetPositionalUpdatePacketClass::Print(char *buffer, int)
+int PlanetPositionalUpdatePacketClass::Get_Debug_String(char *buffer, int)  // NAME 5 thunk confirmed [buffer 2]; was Print
 {
 	return(sprintf(buffer, "%s {GameID=%d TimeStamp=%u OrbitID=%d OrbitDist=%f OrbitAngle=%f OrbitRate=%f RotateAngle=%f RotateRate=%f TiltAngle=%f}", "Planet_Positional_Update", GameID, TimeStamp, OrbitID, OrbitDist, OrbitAngle, OrbitRate, RotateAngle, RotateRate, TiltAngle));
 }
@@ -515,19 +515,19 @@ ComponentPositionalUpdatePacketClass::ComponentPositionalUpdatePacketClass(int p
 ComponentPositionalUpdatePacketClass::ComponentPositionalUpdatePacketClass(PacketClass *raw) :
 	SimplePositionalUpdatePacketClass(raw)
 {
-	raw->Get(&ImpartedDecay, sizeof(ImpartedDecay));
-	raw->Get(&TractorSpeed, sizeof(TractorSpeed));
-	raw->Get(&TractorID, sizeof(TractorID));
-	raw->Get(&TractorEffectID, sizeof(TractorEffectID));
+	raw->Get_Data(&ImpartedDecay, sizeof(ImpartedDecay));
+	raw->Get_Data(&TractorSpeed, sizeof(TractorSpeed));
+	raw->Get_Data(&TractorID, sizeof(TractorID));
+	raw->Get_Data(&TractorEffectID, sizeof(TractorEffectID));
 }
 
 PacketClass *ComponentPositionalUpdatePacketClass::Encode()
 {
 	PacketClass *raw = SimplePositionalUpdatePacketClass::Encode();
-	raw->Add(&ImpartedDecay, sizeof(ImpartedDecay));
-	raw->Add(&TractorSpeed, sizeof(TractorSpeed));
-	raw->Add(&TractorID, sizeof(TractorID));
-	raw->Add(&TractorEffectID, sizeof(TractorEffectID));
+	raw->Add_Data(&ImpartedDecay, sizeof(ImpartedDecay));
+	raw->Add_Data(&TractorSpeed, sizeof(TractorSpeed));
+	raw->Add_Data(&TractorID, sizeof(TractorID));
+	raw->Add_Data(&TractorEffectID, sizeof(TractorEffectID));
 	return(raw);
 }
 
@@ -546,7 +546,7 @@ int ComponentPositionalUpdatePacketClass::Print_Extra(char *buffer, int)
 	return(sprintf(buffer, " ImpartedDecay=%f TractorSpeed=%f TractorID=%d TractorEffectID=%d", ImpartedDecay, TractorSpeed, TractorID, TractorEffectID));
 }
 
-int ComponentPositionalUpdatePacketClass::Print(char *buffer, int)
+int ComponentPositionalUpdatePacketClass::Get_Debug_String(char *buffer, int)  // NAME 5 thunk confirmed [buffer 2]; was Print
 {
 	strcpy(buffer, "Component_Positional_Update");
 	int len = strlen("Component_Positional_Update");
@@ -567,17 +567,17 @@ FormationPositionalUpdatePacketClass::FormationPositionalUpdatePacketClass(Packe
 	LeaderID(0),
 	Offset(0.0f, 0.0f, 0.0f)
 {
-	raw->Get(&GameID, sizeof(GameID));
-	raw->Get(&LeaderID, sizeof(LeaderID));
-	raw->Get(&Offset, sizeof(Offset));
+	raw->Get_Data(&GameID, sizeof(GameID));
+	raw->Get_Data(&LeaderID, sizeof(LeaderID));
+	raw->Get_Data(&Offset, sizeof(Offset));
 }
 
 PacketClass *FormationPositionalUpdatePacketClass::Encode()
 {
 	PacketClass *raw = new PacketClass(65, Get_Data_Size());
-	raw->Add(&GameID, sizeof(GameID));
-	raw->Add(&LeaderID, sizeof(LeaderID));
-	raw->Add(&Offset, sizeof(Offset));
+	raw->Add_Data(&GameID, sizeof(GameID));
+	raw->Add_Data(&LeaderID, sizeof(LeaderID));
+	raw->Add_Data(&Offset, sizeof(Offset));
 	return(raw);
 }
 
@@ -586,7 +586,7 @@ int FormationPositionalUpdatePacketClass::Get_Data_Size()
 	return(sizeof(GameID) + sizeof(LeaderID) + sizeof(Offset));
 }
 
-int FormationPositionalUpdatePacketClass::Print(char *buffer, int)
+int FormationPositionalUpdatePacketClass::Get_Debug_String(char *buffer, int)  // NAME 5 thunk confirmed [buffer 2]; was Print
 {
 	return(sprintf(buffer, "%s {GameID=%d LeaderID=%d Offset={%f %f %f}}", "FormationPositionalUpdate", GameID, LeaderID, Offset.X, Offset.Y, Offset.Z));
 }

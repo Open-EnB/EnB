@@ -451,7 +451,7 @@ typedef SignalBaseClass::MemberCallback<GadgetClass, AvatarCreationInterface, vo
 
 
 
-#include "control_key_list.h"	// ControlKeyListClass: InterfaceClass +0x4C (Add 0x721E60, Remove 0x721EF0), keyed by kernel.h's KernelEventClass
+#include "control_key_list.h"	// ControlKeyListClass: InterfaceMemberClass +0x4C (Add 0x721E60, Remove 0x721EF0), keyed by kernel.h's KernelEventClass
 
 
 
@@ -472,9 +472,9 @@ static int UIAvatrEnvMaps[3] = { 100003, 100004, 100002 };	// 0xB7B128: the envi
 // The tutorial lines through Get_Instance() and two dead Peek_Model() after the second palette site (D272) send both palette models' ~RefCountPtr out as
 // 0x5543C0 / 0x554478; the +0x1BC pair's inline constructor holds the AvatarDescriptionClass this / EH state after +0x1C0 as the client
 // 0x553AF0
-AvatarCreationInterface::AvatarCreationInterface(UIViewClass *view, LayerClass *layer, bool keep) :
-	InterfaceClass(view, layer->Peek_Scene()),
-	Unknown084((UIMeshClass *)layer),
+AvatarCreationInterface::AvatarCreationInterface(UIViewClass *view, LayerClass &layer, bool keep) :
+	InterfaceMemberClass(view, layer.Peek_Scene()),
+	Unknown084((UIMeshClass *)&layer),
 	Unknown088(3),
 	Unknown08C(NULL),
 	Unknown090(NULL),
@@ -515,7 +515,7 @@ AvatarCreationInterface::AvatarCreationInterface(UIViewClass *view, LayerClass *
 
 	}
 	Unknown08C = View->Unknown_28();
-	Unknown090 = Unknown08C->Unknown14->Unknown_08();
+	Unknown090 = Unknown08C->Unknown14->As_Login_Task();
 	InterfaceSortScopeClass sort(this);
 	Unknown08C->Unknown_67A250();
 	Unknown08C->Unknown_67ACE0(0);
@@ -535,19 +535,19 @@ AvatarCreationInterface::AvatarCreationInterface(UIViewClass *view, LayerClass *
 	for (i = 0; i < 16; i++) {
 		RefCountPtr<RenderObjClass> sub = Create_Get(model->Get_Sub_Object_By_Name(UIAvatrParts[i].Button));
 		Unknown_496AE0(sub.Peek(), 0);
-		Unknown098[i] = new ButtonGadgetClass(sub.Peek(), *layer, 0x55, 3);
+		Unknown098[i] = new ButtonGadgetClass(sub.Peek(), layer, 0x55, 3);
 		Unknown64.Unknown_6870E0(Unknown098[i], i + 1, View, 1, 0);
 	}
 	for (i = 0; i < 19; i++) {
 		RefCountPtr<RenderObjClass> sub = Create_Get(model->Get_Sub_Object_By_Name(UIAvatrParts[i + 16].Button));
 		Unknown_496AE0(sub.Peek(), 0);
-		Unknown0D8[i] = new ButtonGadgetClass(sub.Peek(), *layer, 0x55, 3);
+		Unknown0D8[i] = new ButtonGadgetClass(sub.Peek(), layer, 0x55, 3);
 		Unknown64.Unknown_6870E0(Unknown0D8[i], i + 18, View, 1, 0);
 	}
 	for (i = 0; i < 15; i++) {
 		RefCountPtr<RenderObjClass> sub = Create_Get(model->Get_Sub_Object_By_Name(UIAvatrParts[i + 35].Button));
 		Unknown_496AE0(sub.Peek(), 0);
-		Unknown124[i] = new ButtonGadgetClass(sub.Peek(), *layer, 0x55, 3);
+		Unknown124[i] = new ButtonGadgetClass(sub.Peek(), layer, 0x55, 3);
 		Unknown64.Unknown_6870E0(Unknown124[i], i + 38, View, 1, 0);
 	}
 	{
@@ -586,7 +586,7 @@ AvatarCreationInterface::AvatarCreationInterface(UIViewClass *view, LayerClass *
 	if (!keep && !back) {
 		Unknown_Set_Palette("fa_skin_color.tga");
 		Unknown_557950(2, 1, 0);
-		Unknown_Set_Palette("fa_avatar_color.tga"); Unknown08C->Peek_Model(); Unknown08C->Peek_Model();	// device (D302): dead-read x2, holds 0x553AF0
+		Unknown_Set_Palette("fa_avatar_color.tga"); Unknown08C->Peek_Model();	// device (D302): dead-read x1, holds 0x553AF0 (two units after this site: the env map's Get_Desc() is one)
 		Unknown_557950(0, 1, 0);
 		Unknown_557950(1, 1, 0);
 		Unknown_557950(3, 1, 0);
@@ -596,7 +596,7 @@ AvatarCreationInterface::AvatarCreationInterface(UIViewClass *view, LayerClass *
 	}
 
 
-		Unknown08C->Peek_Environment_Map_Manager()->Unknown_760770(UIAvatrEnvMaps[desc->Desc.Race], 1);
+		Unknown08C->Peek_Environment_Map_Manager()->Unknown_760770(UIAvatrEnvMaps[desc->Get_Desc()->Race], 1);
 		Unknown08C->Peek_Unknown194()->Unknown_780810(Unknown08C->Peek_Environment_Map_Manager());
 		Unknown08C->Peek_Unknown194()->Unknown232 = true;
 		Unknown094->Unknown_84(Create_Peek(Unknown08C->Peek_Unknown194()));
@@ -646,7 +646,7 @@ AvatarCreationInterface::~AvatarCreationInterface()
 }
 
 // 0x554D60
-void AvatarCreationInterface::Unknown_60()
+void AvatarCreationInterface::Update_Render()
 {
 	Unknown_556F80();
 	if (Unknown08C->Unknown_67B2B0()) {
@@ -1389,7 +1389,7 @@ void AvatarCreationInterface::Unknown_Set_Palette(const char *name)
 **	needs its own empty destructor (the client resets the base vtable 0xAEDB58 after Remove).
 **	TK14 (claim #122): 0x5571D0 (0x554D60's first half, written out again in 0x554D60: a call from
 **	0x554D60 is not inlined, 0.29), 0x5598A0 and 0x5598D0 (the shared gadgets shown / hidden) exact.
-**	The window's vtable 0xAEF9BC: +0x60 is 0x554D60 and +0x68 0x554E80 (InterfaceClass's Unknown_60 /
+**	The window's vtable 0xAEF9BC: +0x60 is 0x554D60 and +0x68 0x554E80 (InterfaceMemberClass's Unknown_60 /
 **	Unknown_68 overridden; declared plain members here so far).
 **	0x55AFD0 (the gender text: an if / else of two Change_Text calls, the ?: form loses 0.78) and
 **	0x55B540 (the head's scale, WWMath::Max / Min) exact.

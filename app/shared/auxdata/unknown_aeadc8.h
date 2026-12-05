@@ -22,7 +22,7 @@ class KVEncoderClass;
 class DeltaInterfaceClass  // NAME 2: describes what it does
 {
 public:
-	virtual void Unknown_00(KVEncoderClass *visitor) = 0;
+	virtual void Add_Pairs(KVEncoderClass *visitor) = 0;  // NAME 5 thunk probable [visitor 2]; was Unknown_00: FS 2026-12-04, slot +0x00 of the DeltaItem hierarchy, 4 of 6 classes land, chance 6.9e-4
 };
 
 #endif

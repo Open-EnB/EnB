@@ -13,10 +13,10 @@ AuxDataPacketClass::AuxDataPacketClass(int game_id, const void *data, int size) 
 
 AuxDataPacketClass::AuxDataPacketClass(PacketClass *raw)
 {
-	raw->Get(&GameID, sizeof(GameID));
-	raw->Get(&Size, sizeof(Size));
+	raw->Get_Data(&GameID, sizeof(GameID));
+	raw->Get_Data(&Size, sizeof(Size));
 	Data = new char[Size];
-	raw->Get(Data, Size);
+	raw->Get_Data(Data, Size);
 }
 
 AuxDataPacketClass::~AuxDataPacketClass()
@@ -29,9 +29,9 @@ AuxDataPacketClass::~AuxDataPacketClass()
 PacketClass *AuxDataPacketClass::Encode()
 {
 	PacketClass *raw = new PacketClass(Get_Type(), Get_Data_Size());
-	raw->Add(&GameID, sizeof(GameID));
-	raw->Add(&Size, sizeof(Size));
-	raw->Add(Data, Size);
+	raw->Add_Data(&GameID, sizeof(GameID));
+	raw->Add_Data(&Size, sizeof(Size));
+	raw->Add_Data(Data, Size);
 	return(raw);
 }
 
@@ -40,7 +40,7 @@ int AuxDataPacketClass::Get_Data_Size()
 	return(sizeof(GameID) + sizeof(Size) + Size);
 }
 
-int AuxDataPacketClass::Print(char *buffer, int)
+int AuxDataPacketClass::Get_Debug_String(char *buffer, int)  // NAME 5 thunk confirmed [buffer 2]; was Print
 {
 	const char *name = Get_Name();
 	int flags = *(int *)Data;
@@ -65,7 +65,7 @@ AuxDataPlayerVarPacketClass::AuxDataPlayerVarPacketClass(PacketClass *raw) : Aux
 **	  and Process_Packet, cpacket.cpp's). Get_Channel, Get_Type and Get_Name are inline (emitted
 **	  before each class's scalar deleting destructor, where the vtable is first used).
 **	* Build takes its opcode from Get_Type. The constructor from fields sets Channel through
-**	  UnknownPacketBaseClass::Unknown_14(GameID, -1); the one from the message leaves it unset.
+**	  VirtualPacketClass::Unknown_14(GameID, -1); the one from the message leaves it unset.
 **	* Print is not byte-exact: the client loads Size before the first dword of Data; Get_Name in a local
 **	  puts its call first as the client's (attempts.py show 0x8770A0).
 */

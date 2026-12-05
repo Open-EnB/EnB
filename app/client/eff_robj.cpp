@@ -34,7 +34,7 @@
 
 
 // 0x6EEEA0
-RObjEffectClass::RObjEffectClass(ClientClass *client, unsigned id, unsigned start_time, unsigned duration, unsigned cycle_time, RenderObjClass *robj) :
+RObjEffectClass::RObjEffectClass(ClientClass *client, int id, unsigned start_time, unsigned duration, unsigned cycle_time, RenderObjClass *robj) :
 	UnaryEffectClass(client, id, start_time, duration, cycle_time)
 {
 	RObj = robj; FAIL_IF(!RObj) return;
@@ -236,7 +236,7 @@ void RenderObjEffectClass::Unknown_3C(UnaryEffectClass *unary, int next)
 }
 
 // 0x6EFC70
-RObjLookAtEffectClass::RObjLookAtEffectClass(ClientClass *client, unsigned id, unsigned start_time, unsigned duration, unsigned cycle_time, RenderObjClass *robj) :
+RObjLookAtEffectClass::RObjLookAtEffectClass(ClientClass *client, int id, unsigned start_time, unsigned duration, unsigned cycle_time, RenderObjClass *robj) :
 	RenderObjEffectClass(client, id, start_time, duration, cycle_time, robj)
 {
 	Set_Flag(0x80, true);

@@ -11,19 +11,19 @@ ChangeBaseAssetPacketClass::ChangeBaseAssetPacketClass(int game_id, int base_ass
 
 ChangeBaseAssetPacketClass::ChangeBaseAssetPacketClass(PacketClass *raw)
 {
-	raw->Get(&GameID, sizeof(GameID));
-	raw->Get(&BaseAsset, sizeof(BaseAsset));
-	raw->Get(&Scale, sizeof(Scale));
-	raw->Get(&HSVShift, sizeof(HSVShift));
+	raw->Get_Data(&GameID, sizeof(GameID));
+	raw->Get_Data(&BaseAsset, sizeof(BaseAsset));
+	raw->Get_Data(&Scale, sizeof(Scale));
+	raw->Get_Data(&HSVShift, sizeof(HSVShift));
 }
 
 PacketClass *ChangeBaseAssetPacketClass::Encode()
 {
 	PacketClass *raw = new PacketClass(38, Get_Data_Size());
-	raw->Add(&GameID, sizeof(GameID));
-	raw->Add(&BaseAsset, sizeof(BaseAsset));
-	raw->Add(&Scale, sizeof(Scale));
-	raw->Add(&HSVShift, sizeof(HSVShift));
+	raw->Add_Data(&GameID, sizeof(GameID));
+	raw->Add_Data(&BaseAsset, sizeof(BaseAsset));
+	raw->Add_Data(&Scale, sizeof(Scale));
+	raw->Add_Data(&HSVShift, sizeof(HSVShift));
 	return(raw);
 }
 
@@ -32,7 +32,7 @@ int ChangeBaseAssetPacketClass::Get_Data_Size()
 	return(sizeof(GameID) + sizeof(BaseAsset) + sizeof(Scale) + sizeof(HSVShift));
 }
 
-int ChangeBaseAssetPacketClass::Print(char *buffer, int)
+int ChangeBaseAssetPacketClass::Get_Debug_String(char *buffer, int)  // NAME 5 thunk confirmed [buffer 2]; was Print
 {
 	return(sprintf(buffer, "%s {GameID=%d BaseAsset=%d Scale=%g HSVShift=(%g,%g,%g)}", "Change_Base_Asset", GameID, BaseAsset, Scale, HSVShift[0], HSVShift[1], HSVShift[2]));
 }

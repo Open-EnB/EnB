@@ -49,7 +49,7 @@ class ShipCustSettingsClass : public DeltaInterfaceClass	// NAME 2: the parts' k
 public:
 	ShipCustSettingsClass() : Color(1.0F, 1.0F, 1.0F), Unknown10(0.5F, 0.5F), Is_Matte(false), Metal(METAL_NONE) {}	// 0x618500 (inline: the out-of-line copy is ui_ship_cust.cpp's, its constructor's ??_H target; 0x6191F0 inlines it)  // NAME 2 builder: the class's default constructor
 	ShipCustSettingsClass(Vector3 color, Vector2 unknown10, bool matte, ShipCustomizationMetal metal);	// 0x4F61C0
-	virtual void Unknown_00(KVEncoderClass *visitor);				// 0x4F6900 (vtable 0xAEC91C)
+	virtual void Add_Pairs(KVEncoderClass *visitor);				// 0x4F6900 (vtable 0xAEC91C)  // NAME 5 thunk probable [visitor 2]; was Unknown_00: FS 2026-12-04, slot +0x00 of the DeltaItem hierarchy, 4 of 6 classes land, chance 6.9e-4
 
 	Vector3 Color;										// +0x04 NAME 2: its key 'Color'
 	Vector2 Unknown10;									// +0x10 (copied, not a key): a Vector2, as the constructor 0x4F61C0 takes it; its inline operator= gives the part's implicit assignment 0x619320 the client's loop base (+0x18), two floats do not (N2, run 2026-12-02)  // NAME 1 neutral (D10)
@@ -64,7 +64,7 @@ class ShipCustPartClass : public DeltaInterfaceClass	// NAME 2: the description'
 {
 public:
 	ShipCustPartClass() {}
-	virtual void Unknown_00(KVEncoderClass *visitor);				// 0x4F6890 (vtable 0xAF78BC)
+	virtual void Add_Pairs(KVEncoderClass *visitor);				// 0x4F6890 (vtable 0xAF78BC)  // NAME 5 thunk probable [visitor 2]; was Unknown_00: FS 2026-12-04, slot +0x00 of the DeltaItem hierarchy, 4 of 6 classes land, chance 6.9e-4
 
 	ShipCustSettingsClass Settings[2];					// +0x04 NAME 2: its keys 'Settings%d'
 };
@@ -89,7 +89,7 @@ public:
 	virtual bool Write_Short(LinearBuffer *buffer);	// +0x0C 0x4F6530: the name one byte shorter  // NAME 2: what it does
 	virtual bool Read_Short(LinearBuffer *buffer);	// +0x10 0x4F6620  // NAME 2: what it does
 	virtual int Get_Short_Size();						// +0x14 0x4F6730  // NAME 2: what it does
-	virtual void Unknown_00(KVEncoderClass *visitor);				// second table +0x00 0x4F6750 (thunk 0x40AEE8)
+	virtual void Add_Pairs(KVEncoderClass *visitor);				// second table +0x00 0x4F6750 (thunk 0x40AEE8)  // NAME 5 thunk probable [visitor 2]; was Unknown_00: FS 2026-12-04, slot +0x00 of the DeltaItem hierarchy, 4 of 6 classes land, chance 6.9e-4
 	// operator= written out, memberwise as the implicit one (P-P7-1; out of line at 0x55D8A0, ui_avsel.cpp's window).
 	// The client copies the name with a byte loop; retain the established assignment form.
 	ShipCustomizationDesc &operator=(const ShipCustomizationDesc &that)	// NAME 2 builder [that 2]

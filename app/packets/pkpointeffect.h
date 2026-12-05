@@ -29,7 +29,7 @@ public:
 	virtual PacketClass *Encode();	// +0x04 0x882B40  // NAME 5: thunk order confirmed, binary.md 5.11
 	virtual bool Process_Packet(void *client);	// +0x08 0x734DF0 (cpacket.cpp)
 	virtual int Get_Data_Size();	// +0x0C 0x883060
-	virtual int Print(char *buffer, int len);	// +0x10 0x883250
+	virtual int Get_Debug_String(char *buffer, int len);	// +0x10 0x883250  // NAME 5 thunk confirmed [buffer 2, len 2]; was Print
 	virtual int Get_Channel() { return(Channel); }	// +0x18 0x8828C0
 	virtual int Get_Flag_Count();	// +0x28 0x883230 (7)
 
@@ -43,11 +43,11 @@ public:
 	short EffectDescID;	// +0x1A  // NAME 2 gen: the client's Print text 'EffectDescID='
 	float Scale;	// +0x1C (flag 3; 1 by default)  // NAME 2 gen: the client's Print text 'Scale='
 	Vector3 HSVShift;	// +0x20 (flags 4, 5, 6; DefaultHSVShift by default)  // NAME 2 gen: the client's Print text 'HSVShift='
-	int Channel;	// +0x2C (UnknownPacketBaseClass::Unknown_14 of GameID; not read from the message)  // NAME 2: Get_Channel returns it
+	int Channel;	// +0x2C (VirtualPacketClass::Unknown_14 of GameID; not read from the message)  // NAME 2: Get_Channel returns it
 };
 
 // opcode 10 (0x000A, POINT_EFFECT): vtable 0xB0A408, constructor 0x8834D0, 0x34 bytes
-class PointEffectPacketClass : public UnknownPacketBaseClass
+class PointEffectPacketClass : public VirtualPacketClass  // NAME 5 thunk confirmed
 {
 public:
 	PointEffectPacketClass(int effect_id, const DurationClass &time_stamp, const Vector3 &location, const DurationClass &duration, short effect_desc_id, float scale, const Vector3 &hsv_shift);	// 0x8832D0
@@ -55,7 +55,7 @@ public:
 	virtual PacketClass *Encode();	// +0x04 0x8835C0  // NAME 5: thunk order confirmed, binary.md 5.11
 	virtual bool Process_Packet(void *client);	// +0x08 0x735000 (cpacket.cpp)
 	virtual int Get_Data_Size();	// +0x0C 0x8836E0
-	virtual int Print(char *buffer, int len);	// +0x10 0x883700
+	virtual int Get_Debug_String(char *buffer, int len);	// +0x10 0x883700  // NAME 5 thunk confirmed [buffer 2, len 2]; was Print
 
 	int EffectID;	// +0x0C  // NAME 2 gen: the client's Print text 'EffectID='
 	int TimeStamp;	// +0x10  // NAME 2 gen: the client's Print text 'TimeStamp='
@@ -75,7 +75,7 @@ public:
 	virtual PacketClass *Encode();	// +0x04 0x883DD0  // NAME 5: thunk order confirmed, binary.md 5.11
 	virtual bool Process_Packet(void *client);	// +0x08 0x735280 (cpacket.cpp)
 	virtual int Get_Data_Size();	// +0x0C 0x884020
-	virtual int Print(char *buffer, int len);	// +0x10 0x884410
+	virtual int Get_Debug_String(char *buffer, int len);	// +0x10 0x884410  // NAME 5 thunk confirmed [buffer 2, len 2]; was Print
 	virtual int Get_Channel() { return(Channel); }	// +0x18 0x8839A0
 	virtual int Get_Flag_Count();	// +0x28 0x8843F0 (12)
 
@@ -96,11 +96,11 @@ public:
 	float Scale;	// +0x48 (flag 7; 1 by default)  // NAME 2 gen: the client's Print text 'Scale='
 	Vector3 HSVShift;	// +0x4C (flags 8, 9, 10; DefaultHSVShift by default)  // NAME 2 gen: the client's Print text 'HSVShift='
 	float Speedup;	// +0x58 (flag 11; 1 by default)  // NAME 2 gen: the client's Print text 'Speedup='
-	int Channel;	// +0x5C (UnknownPacketBaseClass::Unknown_14 of TargetGameID; not read from the message)  // NAME 2: Get_Channel returns it
+	int Channel;	// +0x5C (VirtualPacketClass::Unknown_14 of TargetGameID; not read from the message)  // NAME 2: Get_Channel returns it
 };
 
 // opcode 12 (0x000C, ?): vtable 0xB0A46C, constructor 0x884790, 0x5C bytes
-class ObjectToEffectEffectPacketClass : public UnknownPacketBaseClass
+class ObjectToEffectEffectPacketClass : public VirtualPacketClass  // NAME 5 thunk confirmed
 {
 public:
 	ObjectToEffectEffectPacketClass(int effect_id, const DurationClass &time_stamp, int source_game_id, const LegoIdentifierClass &source_lego, int target_game_id, const DurationClass &duration, short effect_desc_id, const Vector3 &target_offset, short unknown34, short unknown36, float scale, const Vector3 &hsv_shift, float speedup);	// 0x8844D0
@@ -108,7 +108,7 @@ public:
 	virtual PacketClass *Encode();	// +0x04 0x8849E0  // NAME 5: thunk order confirmed, binary.md 5.11
 	virtual bool Process_Packet(void *client);	// +0x08 0x735520 (cpacket.cpp)
 	virtual int Get_Data_Size();	// +0x0C 0x884BC0
-	virtual int Print(char *buffer, int len);	// +0x10 0x884C80
+	virtual int Get_Debug_String(char *buffer, int len);	// +0x10 0x884C80  // NAME 5 thunk confirmed [buffer 2, len 2]; was Print
 	virtual int Get_Channel() { return(Channel); }	// +0x18 0x8846D0
 
 	int EffectID;	// +0x0C  // NAME 2 gen: the client's Print text 'EffectID='
@@ -124,11 +124,11 @@ public:
 	float Scale;	// +0x44  // NAME 2 gen: the client's Print text 'Scale='
 	Vector3 HSVShift;	// +0x48  // NAME 2 gen: the client's Print text 'HSVShift='
 	float Speedup;	// +0x54  // NAME 2 gen: the client's Print text 'Speedup='
-	int Channel;	// +0x58 (UnknownPacketBaseClass::Unknown_14 of SourceGameID; not read from the message)  // NAME 2: Get_Channel returns it
+	int Channel;	// +0x58 (VirtualPacketClass::Unknown_14 of SourceGameID; not read from the message)  // NAME 2: Get_Channel returns it
 };
 
 // opcode 13 (0x000D, ?): vtable 0xB0A49C, constructor 0x884FC0, 0x54 bytes
-class ObjectToPointEffectPacketClass : public UnknownPacketBaseClass
+class ObjectToPointEffectPacketClass : public VirtualPacketClass  // NAME 5 thunk confirmed
 {
 public:
 	ObjectToPointEffectPacketClass(int effect_id, const DurationClass &time_stamp, int source_game_id, const LegoIdentifierClass &source_lego, const Vector3 &target_point, const DurationClass &duration, short effect_desc_id, float scale, const Vector3 &hsv_shift, float speedup);	// 0x884D20
@@ -136,7 +136,7 @@ public:
 	virtual PacketClass *Encode();	// +0x04 0x8851E0  // NAME 5: thunk order confirmed, binary.md 5.11
 	virtual bool Process_Packet(void *client);	// +0x08 0x735B00 (cpacket.cpp)
 	virtual int Get_Data_Size();	// +0x0C 0x8853A0
-	virtual int Print(char *buffer, int len);	// +0x10 0x885460
+	virtual int Get_Debug_String(char *buffer, int len);	// +0x10 0x885460  // NAME 5 thunk confirmed [buffer 2, len 2]; was Print
 	virtual int Get_Channel() { return(Channel); }	// +0x18 0x884F00
 
 	int EffectID;	// +0x0C  // NAME 2 gen: the client's Print text 'EffectID='
@@ -149,11 +149,11 @@ public:
 	float Scale;	// +0x3C  // NAME 2 gen: the client's Print text 'Scale='
 	Vector3 HSVShift;	// +0x40  // NAME 2 gen: the client's Print text 'HSVShift='
 	float Speedup;	// +0x4C  // NAME 2 gen: the client's Print text 'Speedup='
-	int Channel;	// +0x50 (UnknownPacketBaseClass::Unknown_14 of SourceGameID; not read from the message)  // NAME 2: Get_Channel returns it
+	int Channel;	// +0x50 (VirtualPacketClass::Unknown_14 of SourceGameID; not read from the message)  // NAME 2: Get_Channel returns it
 };
 
 // opcode 14 (0x000E, OBJECT_TO_OBJECT_LINKED_EFFECT): vtable 0xB0A4CC, constructor 0x885750, 0x60 bytes
-class ObjectToObjectDurationLinkedEffectPacketClass : public UnknownPacketBaseClass
+class ObjectToObjectDurationLinkedEffectPacketClass : public VirtualPacketClass  // NAME 5 thunk confirmed
 {
 public:
 	ObjectToObjectDurationLinkedEffectPacketClass(int effect_id, const DurationClass &time_stamp, int source_game_id, const LegoIdentifierClass &source_lego, int target_game_id, short duration_linked_effect_desc_id, short effect_desc_id, const Vector3 &target_offset, short unknown34, short unknown36, bool outside_target_radius, float scale, const Vector3 &hsv_shift, float speedup);	// 0x8854E0
@@ -161,7 +161,7 @@ public:
 	virtual PacketClass *Encode();	// +0x04 0x8859B0  // NAME 5: thunk order confirmed, binary.md 5.11
 	virtual bool Process_Packet(void *client);	// +0x08 0x735880 (cpacket.cpp)
 	virtual int Get_Data_Size();	// +0x0C 0x885BB0
-	virtual int Print(char *buffer, int len);	// +0x10 0x885C70
+	virtual int Get_Debug_String(char *buffer, int len);	// +0x10 0x885C70  // NAME 5 thunk confirmed [buffer 2, len 2]; was Print
 	virtual int Get_Channel() { return(Channel); }	// +0x18 0x885690
 
 	int EffectID;	// +0x0C  // NAME 2 gen: the client's Print text 'EffectID='
@@ -178,11 +178,11 @@ public:
 	float Scale;	// +0x48  // NAME 2 gen: the client's Print text 'Scale='
 	Vector3 HSVShift;	// +0x4C  // NAME 2 gen: the client's Print text 'HSVShift='
 	float Speedup;	// +0x58  // NAME 2 gen: the client's Print text 'Speedup='
-	int Channel;	// +0x5C (UnknownPacketBaseClass::Unknown_14 of TargetGameID; not read from the message)  // NAME 2: Get_Channel returns it
+	int Channel;	// +0x5C (VirtualPacketClass::Unknown_14 of TargetGameID; not read from the message)  // NAME 2: Get_Channel returns it
 };
 
 // opcode 15 (0x000F, REMOVE_EFFECT): vtable 0xB0A4FC, constructor 0x885E30, 0x14 bytes
-class RemoveEffectPacketClass : public UnknownPacketBaseClass	// NAME 3 agree qwen+sonnet
+class RemoveEffectPacketClass : public VirtualPacketClass	// NAME 3 agree qwen+sonnet
 {
 public:
 	RemoveEffectPacketClass(int effect_id, int game_id);	// 0x885D30  // NAME 3 agree qwen+sonnet: the stores (no caller left)
@@ -190,7 +190,7 @@ public:
 	virtual PacketClass *Encode();	// +0x04 0x885EC0  // NAME 5: thunk order confirmed, binary.md 5.11
 	virtual bool Process_Packet(void *client);	// +0x08 0x735D50 (cpacket.cpp)
 	virtual int Get_Data_Size();	// +0x0C 0x885F80
-	virtual int Print(char *buffer, int len);	// +0x10 0x885FA0
+	virtual int Get_Debug_String(char *buffer, int len);	// +0x10 0x885FA0  // NAME 5 thunk confirmed [buffer 2, len 2]; was Print
 	virtual int Get_Channel() { return(Channel); }	// +0x18 0x885DC0
 
 	int EffectID;	// +0x0C  // NAME 2 gen: the client's Print text 'EffectID='

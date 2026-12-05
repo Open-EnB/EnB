@@ -100,8 +100,8 @@
 
 
 
-// The control keys event the constructor registers (0x10 bytes) and what InterfaceClass +0x4C is (as ui_manu.cpp's)
-#include "control_key_list.h"	// ControlKeyListClass: InterfaceClass +0x4C (Add 0x721E60, Remove 0x721EF0), keyed by kernel.h's KernelEventClass
+// The control keys event the constructor registers (0x10 bytes) and what InterfaceMemberClass +0x4C is (as ui_manu.cpp's)
+#include "control_key_list.h"	// ControlKeyListClass: InterfaceMemberClass +0x4C (Add 0x721E60, Remove 0x721EF0), keyed by kernel.h's KernelEventClass
 
 
 
@@ -259,7 +259,7 @@ class LoginTaskClass;
 
 
 
-// The edit box (the referral's name): textgadg.cpp's UnknownTextGadgetClass (0x80 bytes, constructor 0x6AA810); its cursor
+// The edit box (the referral's name): textgadg.cpp's FontSysEditGadget (0x80 bytes, constructor 0x6AA810); its cursor
 // +0x4C is fontsys_cursor.h's FontSysCursor (Rectangle3DClass::Set_Color 0x6E2A20)
 #include "textgadg.h"
 #include "fontsys_cursor.h"
@@ -292,7 +292,7 @@ class LoginTaskClass;
 
 // 0x55C650
 AvatarSelectionInterface::AvatarSelectionInterface(UIViewClass *view, LayerClass &layer) :	// a reference: retail's ...@PAVUIViewClass@@AAVLayerClass@@@Z (thunk order, IM3 / N1)
-	InterfaceClass(view, layer.Peek_Scene()),
+	InterfaceMemberClass(view, layer.Peek_Scene()),
 	CharacterView(NULL), LoginTask(NULL), Unknown08C(0), SelectedSlot(-1),
 	Unknown094(false), Unknown095(false), Unknown096(false), Unknown097(false), Unknown098(false),
 	DeleteCountdown(0), Unknown0F0(0), Unknown0F4(-1),
@@ -312,7 +312,7 @@ AvatarSelectionInterface::AvatarSelectionInterface(UIViewClass *view, LayerClass
 		SlotUsed[i] = false;
 	}
 	CharacterView = View->Unknown_28();
-	LoginTask = CharacterView->Unknown14->Unknown_08();
+	LoginTask = CharacterView->Unknown14->As_Login_Task();
 	CharacterView->Unknown_67A250();
 	CharacterView->Unknown_67ACE0(0);
 	CharacterView->Unknown_67AB20(0, "FE12A");
@@ -394,7 +394,7 @@ AvatarSelectionInterface::~AvatarSelectionInterface()
 }
 
 // 0x55CEA0
-void AvatarSelectionInterface::Unknown_60()
+void AvatarSelectionInterface::Update_Render()
 {
 	Update_Highlight();
 	Unknown_55D9C0();
@@ -541,7 +541,7 @@ bool AvatarSelectionInterface::Process_Input(int key)
 				Enable_Buttons();
 				return false;
 			case 4:
-				ReferralEditBox->Unknown_74(true);
+				ReferralEditBox->Activate(true);
 				return false;
 			case 2:
 				{
@@ -782,7 +782,7 @@ void AvatarSelectionInterface::Unknown_55E370(bool active)
 	G_ASSERT(chars);
 	TheDX8MeshRenderer.Invalidate();
 	if (!active) {
-		InterfaceClass::Deactivate();
+		InterfaceMemberClass::Deactivate();
 	}
 	for (int i = 0; i < 5; i++) {
 		if (!SlotUsed[i]) {
@@ -819,7 +819,7 @@ void AvatarSelectionInterface::Unknown_55E370(bool active)
 		}
 	}
 	if (!active) {
-		InterfaceClass::Activate();
+		InterfaceMemberClass::Activate();
 	}
 }
 
@@ -1045,13 +1045,13 @@ void AvatarSelectionInterface::Unknown_55F140()
 	}
 	FontSys *textptr = TheFontManager->Get_Style("fe12_Race_Title", CharacterView->Peek_Model());
 	FAIL_IF(!textptr) return;
-	int race = Avatars[SelectedSlot]->Desc.Race;
+	int race = Avatars[SelectedSlot]->Get_Desc()->Race;	// NAME 2 builder: the avatar description's Race
 	textptr->Change_Text(Unknown_B7B928[race], 0);
 
 
 	textptr = TheFontManager->Get_Style("fe12_Prof_Title", CharacterView->Peek_Model());
 	FAIL_IF(!textptr) return;
-	textptr->Change_Text(Unknown_B7B934[Avatars[SelectedSlot]->Desc.Profession + race * 3], 0);
+	textptr->Change_Text(Unknown_B7B934[Avatars[SelectedSlot]->Get_Desc()->Profession + race * 3], 0);
 
 
 
@@ -1082,8 +1082,8 @@ void AvatarSelectionInterface::Unknown_55F140()
 
 
 	std::list<LoginGalaxyClass> galaxies = LoginTask->Galaxies;
-	galaxies.size();	// dead reads: they spend the inline budget the client spends here, so the FAIL_IF's ~list
-	galaxies.size();	// inlines erase(first, last) and calls it++ 0x5601B0 / erase(it) 0x560160 out of line
+	galaxies.size();	// device (D302): dead-read x1, holds 0x560160 0x5601B0 (it spends the budget so the FAIL_IF's ~list inlines
+				// erase(first, last) and calls it++ 0x5601B0 / erase(it) 0x560160 out of line; the race / profession through Get_Desc() are the other read's, code-identical, AV)
 	textptr = TheFontManager->Get_Style("fe12_Server_Title", CharacterView->Peek_Model());
 	FAIL_IF(!textptr) return;
 	textptr->Change_Text("", 0);
@@ -1167,17 +1167,17 @@ void AvatarSelectionInterface::Unknown_55F760()
 		ReferralButtons[i] = new ButtonGadgetClass(robj.Peek(), *Layer, 0x55, 3);
 		Unknown64.Unknown_6870E0(ReferralButtons[i], i + 1, View, 1, 0);
 	}
-	ReferralEditBox = new UnknownTextGadgetClass(this, 20, "ENTRY_NAME_BUDDYREF1", BuddyReferralUI.Peek(), Unknown_B08CAC | Unknown_B08CBC | Unknown_B08CC0, 0);
+	ReferralEditBox = new FontSysEditGadget(this, 20, "ENTRY_NAME_BUDDYREF1", BuddyReferralUI.Peek(), Unknown_B08CAC | Unknown_B08CBC | Unknown_B08CC0, 0);
 	ReferralEditBox->Unknown_28(Layer);
 	ReferralEditBox->Cursor->Set_Color(Vector4(1.0f, 1.0f, 1.0f, 1.0f));
 	ReferralEditBox->Set_Text("", false);
 	ReferralEditBox->Unknown5C = false;
 	ReferralEditBox->TextChanged = true;
-	ReferralEditBox->Unknown_74(true);
+	ReferralEditBox->Activate(true);
 	Unknown64.Unknown_6870E0(ReferralEditBox, 4, View, 1, 0);
 	KeyList.Add(KernelEventClass(0x0D), (void *)2);
 	KeyList.Add(KernelEventClass(0x1B), (void *)1);
-	InterfaceClass::Activate();
+	InterfaceMemberClass::Activate();
 	Activate();
 }
 
@@ -1219,7 +1219,7 @@ void AvatarSelectionInterface::Unknown_55FBB0()
 	KeyList.Remove(KernelEventClass(0x1B));
 	KeyList.Add(KernelEventClass(0x0D), (void *)7);
 	KeyList.Add(KernelEventClass(0x1B), (void *)10);
-	InterfaceClass::Activate();
+	InterfaceMemberClass::Activate();
 	Activate();
 }
 
@@ -1270,8 +1270,8 @@ void AvatarSelectionInterface::Unknown_55FE50(bool enabled)
 **
 **	The character select window, AvatarSelectionInterface (the client's RTTI: the type name of its
 **	FlashingGadgetEvent callback, 0xB7C068, sits in this file's literals), charview.cpp's step 2 (0x679160).
-**	Its base is intrface.cpp's InterfaceClass (the constructor calls 0x540A90 itself and puts no mesh at
-**	+0x84, so not sclient.h's Unknown5BB320Class). The file's code starts at the constructor 0x55C650:
+**	Its base is intrface.cpp's InterfaceMemberClass (the constructor calls 0x540A90 itself and puts no mesh at
+**	+0x84, so not sclient.h's MeshInterfaceClass). The file's code starts at the constructor 0x55C650:
 **	0x55C490-0x55C640 before it are ui_avatr.cpp's (0x55C630 / 0x55C640 the adjustor thunks into
 **	AvatarCreationInterface's deleting destructor).
 **

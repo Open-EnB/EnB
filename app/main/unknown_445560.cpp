@@ -35,28 +35,28 @@ static char Unknown_BDBF10[128];						// 0xBDBF10  // NAME 1 [Unknown_BDBF10]: n
 static char Unknown_BDBF90[128];						// 0xBDBF90  // NAME 1 [Unknown_BDBF90]: neutral (D10)
 
 // 0x445560
-char *Unknown_445560()
+const char *Get_Build_Time()	// NAME 5 thunk confirmed; was Unknown_445560: the header's
 {
 	LoadString(ProgramInstance, 1, Unknown_BDBE90, sizeof(Unknown_BDBE90));
 	return Unknown_BDBE90;
 }
 
 // 0x445590
-char *Get_Build_Date()
+const char *Get_Build_Date()	// NAME 5 thunk confirmed; was Unknown_445590: the header's
 {
 	LoadString(ProgramInstance, 2, Unknown_BDBF10, sizeof(Unknown_BDBF10));
 	return Unknown_BDBF10;
 }
 
 // 0x4455C0
-char *Unknown_4455C0()
+const char *Get_Build_User()	// NAME 5 thunk confirmed; was Unknown_4455C0: string resource 3; with its four siblings (the family's note in unknown_445560.h), 1 hit of 14 names tried, chance 0.0034
 {
 	LoadString(ProgramInstance, 3, Unknown_BDBF90, sizeof(Unknown_BDBF90));
 	return Unknown_BDBF90;
 }
 
 // 0x4455F0
-char *Get_Platform_String()	// NAME 3 agree qwen+sonnet; was Unknown_4455F0
+const char *Get_Build_Platform()	// NAME 5 thunk confirmed; was Get_Platform_String: 0x4455F0; with its four siblings (the family's note in unknown_445560.h), 1 hit of 3 names tried, chance 0.0007
 {
 	return "Windows";
 }
@@ -64,7 +64,7 @@ char *Get_Platform_String()	// NAME 3 agree qwen+sonnet; was Unknown_4455F0
 char *Build_Type = "Release";						// 0xB704A0  // NAME 3 agree qwen+sonnet; was Unknown_B704A0: neutral (D10)
 
 // 0x445610
-char *Unknown_445610()
+const char *Get_Build_Type()	// NAME 5 thunk confirmed; was Unknown_445610: the header's
 {
 	return Build_Type;
 }

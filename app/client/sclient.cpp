@@ -112,7 +112,7 @@ void Unknown_74CA90(const char *ini);					// 0x74CA90 (sclient.cpp's attributed 
 // The interface objects Init creates (each file's constructor before its first assert; kernel-map-step9.md
 // 9f's interface base not rebuilt). The reference-counted ones keep their count in a second base at +0x38
 // (RefCountPtr's release reads +0x3C and calls +0x38's slot 0; Shutdown releases the raw pointers so)
-// (InterfaceClass, their base, is in intrface.h; pdaint.cpp's PDAInterface in sclient.h: the main view reads the PDA)
+// (InterfaceMemberClass, their base, is in intrface.h; pdaint.cpp's PDAInterface in sclient.h: the main view reads the PDA)
 
 #include "camera_manager.h"
 #include "..\packets\pktriggeremote.h"			// TriggerEmotePacketClass (TRIGGER_EMOTE 161): the emotes (0x747C70)
@@ -127,7 +127,7 @@ typedef char Unknown_RefCountPtr_Size[sizeof(RefCountPtr<RefCountClass>)];	// NA
 // the view at +0x135C, as far as 0x742530 reads it (its class unknown)
 // (the stand-in SClientUnknown135CViewClass went, 2026-12-02: 0x742530 reads StarbaseViewClass::PTrade; a line keeps the asserts' __LINE__)	// NAME 1: neutral (D10)
 
-#include "ui_guild.h"	// UIGuildClass, the guild window (the chat panel's +0xE0): 0x750210's callers call 0x81BF40
+#include "ui_guild.h"	// GuildInterface, the guild window (the chat panel's +0xE0): 0x750210's callers call 0x81BF40
 
 
 
@@ -425,15 +425,15 @@ void SpaceClientClass::Init()
 	Mouse = new LoginUnknown18Class(this);
 	Mouse->Set_Cursor(2);
 	ChatPanel = Create_NEW(new ChatPanelInterface(this));
-	ChatPanel->Unknown_54();
-	LineDisplay = new LineDisplayInterface((ClientClass *)this);
-	LineDisplay->Unknown_54();
+	ChatPanel->One_Time();
+	LineDisplay = new LineDisplayInterface(this);
+	LineDisplay->One_Time();
 	GalaxyMap = new GalaxyMapClient;
 	Targeting = new TargetSelectClass(this);
 	PDAWindow = new PDAInterface(this);
-	PDAWindow->Unknown_54();
+	PDAWindow->One_Time();
 	Bridge = new BridgeInterface(this);
-	HotKeys = new HotKeysInterfaceClass(this);
+	HotKeys = new HotKeysInterface(this);
 	MainView = new MainViewClass(Task);
 	MainView->Init();
 	MainView->Init_Interface();
@@ -444,8 +444,8 @@ void SpaceClientClass::Init()
 	Unknown1358->Init();
 	Unknown1358->Init_Interface();
 	Unknown129C = Create_NEW(new SpaceTalkTreeInterface(this));
-	Unknown129C->Unknown_54();
-	Unknown129C->Unknown_7C(MainView, 0);
+	Unknown129C->One_Time();
+	Unknown129C->Change_View(MainView, 0);
 	Set_Current_Talk_Tree(Unknown129C); Unknown129C.Peek(); Unknown129C.Peek(); Unknown129C.Peek(); Unknown129C.Peek();	// device (D302): dead-read x4, holds 0x741180 (the site's nested budget, so the converting operator= 0x758970 stays out of line in 0x74C9D0's else branch as the client's call at 0x74165B; the getters Peek_Environment_Map_Manager() and Get_Player_Chase_Camera_Module() above spend the rest, was nine reads)
 
 
@@ -639,8 +639,8 @@ UIViewClass *SpaceClientClass::Unknown_742530(UIViewClass *view)
 		Mouse->Set_Scene(view->Unknown_3C());
 		CurrentView->Unknown_18(true);
 		if (CurrentView == MainView || CurrentView == StarbaseView) {
-			PDAWindow->Unknown_7C(inner, 1);
-			ChatPanel->Unknown_7C(inner, 1);
+			PDAWindow->Change_View(inner, 1);
+			ChatPanel->Change_View(inner, 1);
 			if (MainView) MainView->Unknown34->Deactivate();
 			if (StarbaseView) StarbaseView->Unknown34->Deactivate();
 			Unknown1388 = false; Unknown1298->Unknown_64EED0();
@@ -648,14 +648,14 @@ UIViewClass *SpaceClientClass::Unknown_742530(UIViewClass *view)
 			if (StarbaseView && StarbaseView->PTrade.Peek() && StarbaseView->PTrade.Peek()->Active) StarbaseView->PTrade.Peek()->Deactivate();
 			if (MainView && MainView->Cpit) MainView->Cpit->Unknown_584A20();
 		} else {
-			PDAWindow->Unknown_7C(NULL, 0); ChatPanel->Unknown_7C(NULL, 0);
+			PDAWindow->Change_View(NULL, 0); ChatPanel->Change_View(NULL, 0);
 		}
-		HotKeys->Unknown_7C(CurrentView->Unknown_1C(), 1);
+		HotKeys->Change_View(CurrentView->Unknown_1C(), 1);
 	} else {
 		Mouse->Set_Scene(NULL);
-		PDAWindow->Unknown_7C(NULL, 0); ChatPanel->Unknown_7C(NULL, 0); HotKeys->Unknown_7C(NULL, 0);
+		PDAWindow->Change_View(NULL, 0); ChatPanel->Change_View(NULL, 0); HotKeys->Change_View(NULL, 0);
 	}
-	LineDisplay->Unknown_7C(inner, 1);
+	LineDisplay->Change_View(inner, 1);
 	Unknown14F0 = true;
 	return(old);
 }
@@ -670,15 +670,15 @@ void SpaceClientClass::Process_Packets()
 {
 	WWPROFILE("SClient::Process_Packets");
 
-	UnknownPacketBaseClass *packet;
-	while ((packet = ((BufferedConnectionClass *)Connection)->Peek()) != NULL) {
+	VirtualPacketClass *packet;  // NAME 2 builder
+	while ((packet = ((BufferedConnectionClass *)Connection)->Peek_Packet()) != NULL) {
 		if (Task->Has_Focus() && LoadingView->IsLoading) {
 			LoadingView->Render(true);
 		}
 		if (!packet->Process_Packet(this)) {
 			return;
 		}
-		delete Connection->Receive();
+		delete Connection->Receive_Packet();
 	}
 }
 
@@ -750,7 +750,7 @@ void SpaceClientClass::Unknown_7429B0()
 		UIViewClass *ui_view = CurrentView->Unknown_1C();
 
 		FAIL_IF(!ui_view) return;
-		ViewUnknown34Class *dialog = ui_view->Get_Unknown34();
+		DialogBoxInterface *dialog = ui_view->Get_Unknown34();  // NAME 2 builder [dialog 2]
 
 		FAIL_IF(!dialog) return;
 		int button = dialog->Unknown_5890B0("YES_NO");
@@ -2296,7 +2296,7 @@ bool SpaceClientClass::Unknown_745490()
 // 0x7456B0
 void SpaceClientClass::Unknown_7456B0()	// NAME 1 neutral: a placeholder kept (sclient.h's; moved to the client's order only)
 {
-	MainView->Unknown_513CD0(DebrisMode);
+	MainView->Set_Debris_Mode(DebrisMode);
 	MainView->Set_Debris_Density(1.0f);
 	MainView->Unknown_513600(0);
 	MainView->RenderStars = true;
@@ -2365,7 +2365,7 @@ void SpaceClientClass::Unknown_745AA0(float *turn, float *tilt, int *move_direct
 {
 	ClientObjectClass *avatar = Get_Avatar();	// NAME 2 builder
 	if (avatar && avatar->PositionalState->Get_Type() == 4) {
-		PlayerPositionalStateClass *state = (PlayerPositionalStateClass *)avatar->PositionalState; state->Unknown_717430(&ZBand, avatar->AuxData, CurrentTime, turn, tilt, move_direction, fixed_speed);	// NAME 2 builder [state]
+		AvatarPositionalStateClass *state = (AvatarPositionalStateClass *)avatar->PositionalState; state->Unknown_717430(&ZBand, avatar->AuxData, CurrentTime, turn, tilt, move_direction, fixed_speed);	// NAME 2 builder [state]
 	}
 }
 
@@ -2374,7 +2374,7 @@ void SpaceClientClass::Unknown_745B20(bool level, bool auto_level)	// NAME 1 neu
 {
 	ClientObjectClass *avatar = Get_Avatar();	// NAME 2 builder
 	if (avatar && avatar->PositionalState->Get_Type() == 4) {
-		PlayerPositionalStateClass *state = (PlayerPositionalStateClass *)avatar->PositionalState; state->Unknown_7179A0(&ZBand, avatar->AuxData, CurrentTime, level, auto_level);	// NAME 2 builder [state]
+		AvatarPositionalStateClass *state = (AvatarPositionalStateClass *)avatar->PositionalState; state->Unknown_7179A0(&ZBand, avatar->AuxData, CurrentTime, level, auto_level);	// NAME 2 builder [state]
 	}
 }
 
@@ -2403,7 +2403,7 @@ void SpaceClientClass::Unknown_745D50(float turn, float tilt)	// NAME 1 neutral:
 {
 	ClientObjectClass *avatar = Get_Avatar();	// NAME 2 builder
 	if (avatar && avatar->PositionalState->Get_Type() == 4) {
-		((PlayerPositionalStateClass *)avatar->PositionalState)->Unknown_717430(&ZBand, avatar->AuxData, CurrentTime, &turn, &tilt, NULL, false);
+		((AvatarPositionalStateClass *)avatar->PositionalState)->Unknown_717430(&ZBand, avatar->AuxData, CurrentTime, &turn, &tilt, NULL, false);
 	}
 }
 
@@ -2412,7 +2412,7 @@ void SpaceClientClass::Unknown_745DD0()	// NAME 1 neutral: a placeholder kept (s
 {
 	ClientObjectClass *avatar = Get_Avatar();	// NAME 2 builder
 	if (avatar && avatar->PositionalState->Get_Type() == 4) {
-		((PlayerPositionalStateClass *)avatar->PositionalState)->Unknown_7179A0(&ZBand, avatar->AuxData, CurrentTime, true, true);
+		((AvatarPositionalStateClass *)avatar->PositionalState)->Unknown_7179A0(&ZBand, avatar->AuxData, CurrentTime, true, true);
 	}
 }
 
@@ -3486,7 +3486,7 @@ bool SpaceClientClass::Handle_Command(const char *text)
 	if (stricmp(text, "/resetship") == 0) {
 		if (CurrentView && Unknown1378 == 0) {
 			UIViewClass *ui_view = CurrentView->Unknown_1C();	// NAME 2 builder
-			ViewUnknown34Class *dialog;	// NAME 2 builder
+			DialogBoxInterface *dialog;	// NAME 2 builder
 			if (ui_view && (dialog = ui_view->Get_Unknown34()) != NULL) {
 				Unknown1378 = 1;
 				dialog->Unknown_588A70("YES_NO", 0, "This will reset all ship systems, leaving you vulnerable to attack.  Are you sure you want to continue?", 0x140, 0, 0);
@@ -4288,7 +4288,7 @@ void SpaceClientClass::Unknown_74C690()
 	Unknown1394.clear();
 }
 // 0x74C7B0
-AvatarClass *SpaceClientClass::Unknown_74C7B0(unsigned id)
+AvatarClass *SpaceClientClass::Get_Avatar_Object(unsigned id)
 {
 	std::hash_map<unsigned, AvatarClass *>::iterator it = Unknown1394.find(id);
 	if (it != Unknown1394.end() && (*it).second) {
@@ -4641,7 +4641,7 @@ void SpaceClientClass::Unknown_74DFF0(int color, const char *text, int message_t
 	bool to_guild = false;
 	std::vector<std::string> lines;
 	lines.clear();	// (the windows' Is_Active() tests below spend what an inline layer here did: the client's erase call out of line)
-	UIGuildClass *guild = NULL;
+	GuildInterface *guild = NULL;  // NAME 2 builder
 	if (ChatPanel && (guild = ChatPanel->UnknownE0) != NULL && guild->Is_Active()) {
 		if (message_type == 3 || message_type == 2) to_guild = true;
 		if (message_type == 4) return;
@@ -4670,13 +4670,13 @@ void SpaceClientClass::Unknown_74DFF0(int color, const char *text, int message_t
 		if (message_type == 3) {
 			guild->Unknown_81C380(lines);
 		} else if (message_type == 2) {
-			if (((InterfaceClass *)guild->GuildListWindow.Peek())->Is_Active()) guild->Add_List_Lines(lines);	// (ui_guild_list.h not included: it brings ui_chat_panel.h)
+			if (((InterfaceMemberClass *)guild->GuildListWindow.Peek())->Is_Active()) guild->Add_List_Lines(lines);	// (ui_guild_list.h not included: it brings ui_chat_panel.h)
 			else guild->Set_List_Lines(lines);
 		}
 	} else if (ChatPanel) {
 		for (const int *type = Unknown_B03208; type < Unknown_B03208 + sizeof(Unknown_B03208) / sizeof(Unknown_B03208[0]); type++) {	// NAME 2 builder [type 2]: the guild message type tested
 			if (*type == message_type) {
-				UIGuildClass *panel = ChatPanel->UnknownE0;
+				GuildInterface *panel = ChatPanel->UnknownE0;  // NAME 2 builder
 				if (panel && panel->Active && Is_Guilded()) panel->Request_Member_List();
 				break;
 			}
@@ -4742,7 +4742,7 @@ void SpaceClientClass::Unknown_74E580(const char *text, const char *type, const 
 	UIViewClass *ui_view = CurrentView->Unknown_1C();
 
 	FAIL_IF(!ui_view) return;
-	ViewUnknown34Class *dialog = ui_view->Get_Unknown34();
+	DialogBoxInterface *dialog = ui_view->Get_Unknown34();  // NAME 2 builder [dialog 2]
 
 	FAIL_IF(!dialog) return;
 	dialog->Unknown_588A70(type, 0, text, 0x140, 0, 0);
@@ -4762,7 +4762,7 @@ void SpaceClientClass::Unknown_74E710(const std::string &message, int id, int ty
 	switch (type) {
 		case 0:
 		{
-			ViewUnknown34Class *dialog = ui_view->Get_Unknown34();
+			DialogBoxInterface *dialog = ui_view->Get_Unknown34();  // NAME 2 builder [dialog 2]
 
 
 			FAIL_IF(!dialog) return;
@@ -4805,7 +4805,7 @@ void SpaceClientClass::Unknown_74EDB0()
 	UIViewClass *ui_view = CurrentView->Unknown_1C();
 
 	FAIL_IF(!ui_view) return;
-	ViewUnknown34Class *dialog = ui_view->Get_Unknown34();
+	DialogBoxInterface *dialog = ui_view->Get_Unknown34();  // NAME 2 builder [dialog 2]
 
 	FAIL_IF(!dialog) return;
 	bool changed = false;
@@ -4911,7 +4911,7 @@ void SpaceClientClass::Unknown_74EDB0()
 		dialog->Deactivate();
 	}
 	if (changed && ChatPanel) {
-		UIGuildClass *panel = ChatPanel->UnknownE0;
+		GuildInterface *panel = ChatPanel->UnknownE0;  // NAME 2 builder
 		if (panel && panel->Active && Is_Guilded()) {
 			panel->Request_Member_List();
 		}
@@ -4979,7 +4979,7 @@ void SpaceClientClass::Unknown_74F5C0()
 	UIViewClass *ui_view = CurrentView->Unknown_1C();
 
 	FAIL_IF(!ui_view) return;
-	ViewUnknown34Class *dialog = ui_view->Get_Unknown34();
+	DialogBoxInterface *dialog = ui_view->Get_Unknown34();  // NAME 2 builder [dialog 2]
 
 	FAIL_IF(!dialog) return;
 	if (strcmp(dialog->Type, "CONFIRMED_ACTION_DIALOG") == 0) {
@@ -5029,7 +5029,7 @@ void SpaceClientClass::Unknown_74FA30()
 	UIViewClass *ui_view = CurrentView->Unknown_1C();
 
 	FAIL_IF(!ui_view) return;
-	ViewUnknown34Class *dialog = ui_view->Get_Unknown34();
+	DialogBoxInterface *dialog = ui_view->Get_Unknown34();  // NAME 2 builder [dialog 2]
 
 	FAIL_IF(!dialog) return;
 	std::deque<int> &confirmedlist = Unknown11AC[0]; std::deque<int> &timedlist = Unknown120C[0];	// NAME 2 builder [confirmedlist]: the FAIL_IF's  // NAME 1 [timedlist]: 0x74EB00's queue
@@ -5092,7 +5092,7 @@ void SpaceClientClass::Unknown_750210()	// NAME 1 neutral: a placeholder kept (s
 	Unknown_74FA30();
 	Unknown_74FEC0();
 	if (ChatPanel) {
-		UIGuildClass *panel = ChatPanel->UnknownE0;	// NAME 2 builder
+		GuildInterface *panel = ChatPanel->UnknownE0;	// NAME 2 builder
 		if (panel && panel->Active && Is_Guilded()) {
 			panel->Request_Member_List();
 		}
@@ -5229,7 +5229,7 @@ void SpaceClientClass::Unknown_750B30(float elevation)
 }
 
 // 0x750B60 (camera_manager.cpp 0x7992F0 / 0x7993E0: the avatar's aux data IsIncapacitated)
-bool SpaceClientClass::Unknown_750B60()
+bool SpaceClientClass::Is_Incapacitated()
 {
 	ClientObjectClass *avatar = Get_Avatar();
 	if (avatar && avatar->AuxData) {
@@ -5364,7 +5364,7 @@ void SpaceClientClass::Unknown_751460(int points_total, int points_spent)
 	UIViewClass *ui_view = CurrentView->Unknown_1C();
 
 	FAIL_IF(!ui_view) return;
-	ViewUnknown34Class *dialog = ui_view->Get_Unknown34();
+	DialogBoxInterface *dialog = ui_view->Get_Unknown34();  // NAME 2 builder [dialog 2]
 
 	FAIL_IF(!dialog) return;
 	Unknown14F4 = points_total - points_spent;
@@ -5408,7 +5408,7 @@ void SpaceClientClass::Unknown_751660()
 	UIViewClass *ui_view = CurrentView->Unknown_1C();
 
 	FAIL_IF(!ui_view) return;
-	ViewUnknown34Class *dialog = ui_view->Get_Unknown34();
+	DialogBoxInterface *dialog = ui_view->Get_Unknown34();  // NAME 2 builder [dialog 2]
 
 	FAIL_IF(!dialog) return;
 	int button = dialog->Unknown_5890B0("SPEND_BUDDY_POINTS");
@@ -5427,7 +5427,7 @@ void SpaceClientClass::Unknown_751660()
 void SpaceClientClass::Unknown_7517E0(int a, int b, int c, int d)
 {
 	if (ChatPanel) {
-		UIGuildClass *panel = ChatPanel->UnknownE0;
+		GuildInterface *panel = ChatPanel->UnknownE0;  // NAME 2 builder
 		if (panel && panel->Active && Is_Guilded()) {
 			panel->Set_Rank_Rights(a, b, c, d);
 		}
@@ -5438,7 +5438,7 @@ void SpaceClientClass::Unknown_7517E0(int a, int b, int c, int d)
 void SpaceClientClass::Unknown_751850(std::vector<GuildRankNameStruct> &ranks)
 {
 	if (ChatPanel) {
-		UIGuildClass *panel = ChatPanel->UnknownE0;
+		GuildInterface *panel = ChatPanel->UnknownE0;  // NAME 2 builder
 		if (panel && panel->Active && Is_Guilded()) {
 			panel->Set_Rank_Names(ranks);
 		}
@@ -5882,7 +5882,7 @@ void SpaceClientClass::Unknown_755600()
 **	setter out of line from the movie views (0x74BC20-0x74BF00), as the client does (workflow.md 3.1: the
 **	budget counts loops in an inlined callee). The movie callback stores its vtable before Client: a body
 **	assignment, not an initialiser.
-**	cpacket.cpp's handlers are UnknownPacketBaseClass's slot +0x08 (Process_Packet(SpaceClientClass *)): Process_Packets
+**	cpacket.cpp's handlers are VirtualPacketClass's slot +0x08 (Process_Packet(SpaceClientClass *)): Process_Packets
 **	peeks the connection (BufferedConnectionClass +0x34), hands the packet to its handler and, when that
 **	returns true, takes it off the connection (+0x0C) and deletes it; false leaves it for the next frame.
 **	0x750260 under D165's FAIL_IF (the && form, cheaper for the inline budget): a dead

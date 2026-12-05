@@ -17,11 +17,11 @@ ChatProxyLoginPacketClass::ChatProxyLoginPacketClass() :
 static void Read_Strings(std::vector<std::string> &list, PacketClass *raw)
 {
 	unsigned int count = 0;
-	raw->Get(&count, sizeof(count));
+	raw->Get_Data(&count, sizeof(count));
 	list.reserve(count);
 	for (unsigned int i = 0; i < count; i++) {
 		std::string string;
-		raw->Get(&string);
+		raw->Get_Data(&string);
 		list.push_back(string);
 	}
 }
@@ -35,13 +35,13 @@ ChatProxyLoginPacketClass::ChatProxyLoginPacketClass(PacketClass *raw) :
 	Unknown38(0),
 	Unknown40(0)
 {
-	raw->Get(&Unknown0C, sizeof(Unknown0C));
-	raw->Get(&Unknown10);
-	raw->Get(&Unknown20);
-	raw->Get(Unknown30);
-	raw->Get(&Unknown34, sizeof(Unknown34));
-	raw->Get(Unknown38);
-	raw->Get(Unknown40);
+	raw->Get_Data(&Unknown0C, sizeof(Unknown0C));
+	raw->Get_Data(&Unknown10);
+	raw->Get_Data(&Unknown20);
+	raw->Get_Data(&Unknown30);
+	raw->Get_Data(&Unknown34, sizeof(Unknown34));
+	raw->Get_Data(&Unknown38);
+	raw->Get_Data(&Unknown40);
 	Read_Strings(Unknown48, raw);
 	Read_Strings(Unknown58, raw);
 }
@@ -53,22 +53,22 @@ ChatProxyLoginPacketClass::~ChatProxyLoginPacketClass()
 static void Write_Strings(std::vector<std::string> &list, PacketClass *raw)
 {
 	int count = list.size();
-	raw->Add(&count, sizeof(count));
+	raw->Add_Data(&count, sizeof(count));
 	for (std::vector<std::string>::iterator it = list.begin(); it != list.end(); it++) {
-		raw->Add(*it);
+		raw->Add_Data(*it);
 	}
 }
 
 PacketClass *ChatProxyLoginPacketClass::Encode()
 {
 	PacketClass *raw = new PacketClass(168, Get_Data_Size());
-	raw->Add(&Unknown0C, sizeof(Unknown0C));
-	raw->Add(Unknown10);
-	raw->Add(Unknown20);
-	raw->Add(Unknown30);
-	raw->Add(&Unknown34, sizeof(Unknown34));
-	raw->Add(Unknown38);
-	raw->Add(Unknown40);
+	raw->Add_Data(&Unknown0C, sizeof(Unknown0C));
+	raw->Add_Data(Unknown10);
+	raw->Add_Data(Unknown20);
+	raw->Add_Data(Unknown30);
+	raw->Add_Data(&Unknown34, sizeof(Unknown34));
+	raw->Add_Data(Unknown38);
+	raw->Add_Data(Unknown40);
 	Write_Strings(Unknown48, raw);
 	Write_Strings(Unknown58, raw);
 	return(raw);
@@ -91,7 +91,7 @@ int ChatProxyLoginPacketClass::Get_Data_Size()
 	return(Get_Size_Strings(Unknown58) + size);
 }
 
-int ChatProxyLoginPacketClass::Print(char *buffer, int len)
+int ChatProxyLoginPacketClass::Get_Debug_String(char *buffer, int len)  // NAME 5 thunk confirmed [buffer 2, len 2]; was Print
 {
 	return(_snprintf(buffer, len, "ChatProxyLoginPacketClass"));
 }
@@ -112,26 +112,26 @@ ChatProxyRequestPacketClass::ChatProxyRequestPacketClass(PacketClass *raw) :
 	Size(0),
 	Owned(false)
 {
-	raw->Get(&Unknown0C, sizeof(Unknown0C));
-	raw->Get(&Unknown10, sizeof(Unknown10));
-	raw->Get(&Unknown14);
-	raw->Get(&Unknown24);
-	raw->Get(&Unknown34);
-	raw->Get(&Unknown44);
-	raw->Get(&Unknown54);
+	raw->Get_Data(&Unknown0C, sizeof(Unknown0C));
+	raw->Get_Data(&Unknown10, sizeof(Unknown10));
+	raw->Get_Data(&Unknown14);
+	raw->Get_Data(&Unknown24);
+	raw->Get_Data(&Unknown34);
+	raw->Get_Data(&Unknown44);
+	raw->Get_Data(&Unknown54);
 	unsigned int count = 0;
-	raw->Get(&count, sizeof(count));
+	raw->Get_Data(&count, sizeof(count));
 	Unknown64.reserve(count);
 	for (unsigned int i = 0; i < count; i++) {
 		std::string string;
-		raw->Get(&string);
+		raw->Get_Data(&string);
 		Unknown64.push_back(string);
 	}
-	raw->Get(&Size, sizeof(Size));
+	raw->Get_Data(&Size, sizeof(Size));
 	if (Size != 0) {
 		Owned = true;
 		Data = new char[Size];
-		raw->Get(Data, Size);
+		raw->Get_Data(Data, Size);
 	}
 }
 
@@ -146,21 +146,21 @@ ChatProxyRequestPacketClass::~ChatProxyRequestPacketClass()
 PacketClass *ChatProxyRequestPacketClass::Encode()
 {
 	PacketClass *raw = new PacketClass(169, Get_Data_Size());
-	raw->Add(&Unknown0C, sizeof(Unknown0C));
-	raw->Add(&Unknown10, sizeof(Unknown10));
-	raw->Add(Unknown14);
-	raw->Add(Unknown24);
-	raw->Add(Unknown34);
-	raw->Add(Unknown44);
-	raw->Add(Unknown54);
+	raw->Add_Data(&Unknown0C, sizeof(Unknown0C));
+	raw->Add_Data(&Unknown10, sizeof(Unknown10));
+	raw->Add_Data(Unknown14);
+	raw->Add_Data(Unknown24);
+	raw->Add_Data(Unknown34);
+	raw->Add_Data(Unknown44);
+	raw->Add_Data(Unknown54);
 	int count = Unknown64.size();
-	raw->Add(&count, sizeof(count));
+	raw->Add_Data(&count, sizeof(count));
 	for (std::vector<std::string>::iterator it = Unknown64.begin(); it != Unknown64.end(); it++) {
-		raw->Add(*it);
+		raw->Add_Data(*it);
 	}
-	raw->Add(&Size, sizeof(Size));
+	raw->Add_Data(&Size, sizeof(Size));
 	if (Size != 0) {
-		raw->Add(Data, Size);
+		raw->Add_Data(Data, Size);
 	}
 	return(raw);
 }
@@ -183,7 +183,7 @@ void ChatProxyRequestPacketClass::Add_Unknown64(const std::string &string)
 	Unknown64.push_back(string);
 }
 
-int ChatProxyRequestPacketClass::Print(char *buffer, int len)
+int ChatProxyRequestPacketClass::Get_Debug_String(char *buffer, int len)  // NAME 5 thunk confirmed [buffer 2, len 2]; was Print
 {
 	return(_snprintf(buffer, len, "ChatProxyRequestPacketClass"));
 }
@@ -194,15 +194,15 @@ ChatProxyResponsePacketClass::ChatProxyResponsePacketClass(int unknown0_c, int u
 
 ChatProxyResponsePacketClass::ChatProxyResponsePacketClass(PacketClass *raw) : Unknown0C(0), Unknown10(0)
 {
-	raw->Get(&Unknown0C, sizeof(Unknown0C));
-	raw->Get(&Unknown10, sizeof(Unknown10));
+	raw->Get_Data(&Unknown0C, sizeof(Unknown0C));
+	raw->Get_Data(&Unknown10, sizeof(Unknown10));
 }
 
 PacketClass *ChatProxyResponsePacketClass::Encode()
 {
 	PacketClass *raw = new PacketClass(170, Get_Data_Size());
-	raw->Add(&Unknown0C, sizeof(Unknown0C));
-	raw->Add(&Unknown10, sizeof(Unknown10));
+	raw->Add_Data(&Unknown0C, sizeof(Unknown0C));
+	raw->Add_Data(&Unknown10, sizeof(Unknown10));
 	return(raw);
 }
 
@@ -211,7 +211,7 @@ int ChatProxyResponsePacketClass::Get_Data_Size()
 	return(sizeof(Unknown0C) + sizeof(Unknown10));
 }
 
-int ChatProxyResponsePacketClass::Print(char *buffer, int len)
+int ChatProxyResponsePacketClass::Get_Debug_String(char *buffer, int len)  // NAME 5 thunk confirmed [buffer 2, len 2]; was Print
 {
 	return(_snprintf(buffer, len, "ChatProxyResponsePacketClass"));
 }
@@ -229,21 +229,21 @@ ChatProxyResponseListPacketClass::ChatProxyResponseListPacketClass(PacketClass *
 	Unknown2C(-1)
 {
 	unsigned int count = 0;
-	raw->Get(&Unknown0C);
-	raw->Get(&Unknown1C);
-	raw->Get(&Unknown2C, sizeof(Unknown2C));
-	raw->Get(&count, sizeof(count));
+	raw->Get_Data(&Unknown0C);
+	raw->Get_Data(&Unknown1C);
+	raw->Get_Data(&Unknown2C, sizeof(Unknown2C));
+	raw->Get_Data(&count, sizeof(count));
 	Unknown30.reserve(count);
 	for (unsigned int i = 0; i < count; i++) {
 		std::string string;
-		raw->Get(&string);
+		raw->Get_Data(&string);
 		Unknown30.push_back(string);
 	}
-	raw->Get(&count, sizeof(count));
+	raw->Get_Data(&count, sizeof(count));
 	Unknown40.reserve(count);
 	for (i = 0; i < count; i++) {
 		std::string string;
-		raw->Get(&string);
+		raw->Get_Data(&string);
 		Unknown40.push_back(string);
 	}
 }
@@ -251,18 +251,18 @@ ChatProxyResponseListPacketClass::ChatProxyResponseListPacketClass(PacketClass *
 PacketClass *ChatProxyResponseListPacketClass::Encode()
 {
 	PacketClass *raw = new PacketClass(171, Get_Data_Size());
-	raw->Add(Unknown0C);
-	raw->Add(Unknown1C);
-	raw->Add(&Unknown2C, sizeof(Unknown2C));
+	raw->Add_Data(Unknown0C);
+	raw->Add_Data(Unknown1C);
+	raw->Add_Data(&Unknown2C, sizeof(Unknown2C));
 	int count = Unknown30.size();
-	raw->Add(&count, sizeof(count));
+	raw->Add_Data(&count, sizeof(count));
 	for (std::vector<std::string>::iterator it = Unknown30.begin(); it != Unknown30.end(); it++) {
-		raw->Add(*it);
+		raw->Add_Data(*it);
 	}
 	count = Unknown40.size();
-	raw->Add(&count, sizeof(count));
+	raw->Add_Data(&count, sizeof(count));
 	for (it = Unknown40.begin(); it != Unknown40.end(); it++) {
-		raw->Add(*it);
+		raw->Add_Data(*it);
 	}
 	return(raw);
 }
@@ -291,7 +291,7 @@ void ChatProxyResponseListPacketClass::Add_Unknown40(const std::string &string)
 	Unknown40.push_back(string);
 }
 
-int ChatProxyResponseListPacketClass::Print(char *buffer, int len)
+int ChatProxyResponseListPacketClass::Get_Debug_String(char *buffer, int len)  // NAME 5 thunk confirmed [buffer 2, len 2]; was Print
 {
 	return(_snprintf(buffer, len, "ChatProxyResponseListPacketClass"));
 }
@@ -311,25 +311,25 @@ ChatProxyEventPacketClass::ChatProxyEventPacketClass(PacketClass *raw) :
 	Owned(false)
 {
 	unsigned int count = 0;
-	raw->Get(&count, sizeof(count));
+	raw->Get_Data(&count, sizeof(count));
 	Unknown0C.reserve(count);
 	for (unsigned int i = 0; i < count; i++) {
 		std::string string;
-		raw->Get(&string);
+		raw->Get_Data(&string);
 		Unknown0C.push_back(string);
 	}
-	raw->Get(&Unknown1C, sizeof(Unknown1C));
-	raw->Get(&Unknown20);
-	raw->Get(&Unknown30);
-	raw->Get(&Unknown40);
-	raw->Get(&Unknown50);
-	raw->Get(&Unknown60);
-	raw->Get(&Unknown70);
-	raw->Get(&Size, sizeof(Size));
+	raw->Get_Data(&Unknown1C, sizeof(Unknown1C));
+	raw->Get_Data(&Unknown20);
+	raw->Get_Data(&Unknown30);
+	raw->Get_Data(&Unknown40);
+	raw->Get_Data(&Unknown50);
+	raw->Get_Data(&Unknown60);
+	raw->Get_Data(&Unknown70);
+	raw->Get_Data(&Size, sizeof(Size));
 	if (Size != 0) {
 		Owned = true;
 		Data = new char[Size];
-		raw->Get(Data, Size);
+		raw->Get_Data(Data, Size);
 	}
 }
 
@@ -345,20 +345,20 @@ PacketClass *ChatProxyEventPacketClass::Encode()
 {
 	PacketClass *raw = new PacketClass(172, Get_Data_Size());
 	int count = Unknown0C.size();
-	raw->Add(&count, sizeof(count));
+	raw->Add_Data(&count, sizeof(count));
 	for (std::vector<std::string>::iterator it = Unknown0C.begin(); it != Unknown0C.end(); it++) {
-		raw->Add(*it);
+		raw->Add_Data(*it);
 	}
-	raw->Add(&Unknown1C, sizeof(Unknown1C));
-	raw->Add(Unknown20);
-	raw->Add(Unknown30);
-	raw->Add(Unknown40);
-	raw->Add(Unknown50);
-	raw->Add(Unknown60);
-	raw->Add(Unknown70);
-	raw->Add(&Size, sizeof(Size));
+	raw->Add_Data(&Unknown1C, sizeof(Unknown1C));
+	raw->Add_Data(Unknown20);
+	raw->Add_Data(Unknown30);
+	raw->Add_Data(Unknown40);
+	raw->Add_Data(Unknown50);
+	raw->Add_Data(Unknown60);
+	raw->Add_Data(Unknown70);
+	raw->Add_Data(&Size, sizeof(Size));
 	if (Size != 0) {
-		raw->Add(Data, Size);
+		raw->Add_Data(Data, Size);
 	}
 	return(raw);
 }
@@ -378,7 +378,7 @@ int ChatProxyEventPacketClass::Get_Data_Size()
 	return(Size + size + sizeof(Size));
 }
 
-int ChatProxyEventPacketClass::Print(char *buffer, int len)
+int ChatProxyEventPacketClass::Get_Debug_String(char *buffer, int len)  // NAME 5 thunk confirmed [buffer 2, len 2]; was Print
 {
 	return(_snprintf(buffer, len, "ChatProxyEventPacketClass"));
 }

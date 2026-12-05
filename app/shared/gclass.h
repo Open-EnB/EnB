@@ -5,7 +5,7 @@
 **	__FILE__ is 'e:\build\beta\G\app\shared\gclass.cpp'; the client holds no string of this header)
 **
 **	GClass (the client's RTTI .?AVGClass@@: SignalMap::emit<GClass, TargetChangeEvent>): the base of
-**	the UI's interfaces (intrface.h's InterfaceClass) and of whatever can target or be targeted. Two
+**	the UI's interfaces (intrface.h's InterfaceMemberClass) and of whatever can target or be targeted. Two
 **	one-pointer bases (tables 0xAEAB48, 3 slots, and 0xAEAB3C, 2 slots), table 0xAEAAD8 (21 slots) and
 **	0xAEAACC, 0x38 bytes: +0x08 the flags (1: in the dirty list), +0x0C, +0x10 the SignalMap its target
 **	changes are emitted on. A target is held through a node (ContextDataNode<GClass *, GClass *>: the
@@ -79,7 +79,7 @@ public:
 	virtual void Unknown_3C(GClass *target);											// +0x3C 0x4A1DD0 (+0x34 when the target node holds target)  // NAME 1 [target]: what it compares
 	virtual void Unknown_40();															// +0x40 0x4A1EC0 (every targeting node off this)
 	virtual void Unknown_44(GClassTargetNode *node);									// +0x44 0x4A1F30 (node onto this, G_ASSERT line 325)  // NAME 1 [node]: what it does with it
-	virtual GClass *Unknown_48();														// +0x48 0x4A1FD0 (the target node's target, G_ASSERT line 344)
+	virtual GClass *Get_Target();														// +0x48 0x4A1FD0 (the target node's target, G_ASSERT line 344)  // NAME 5 thunk probable; was Unknown_48
 	virtual GClassTargetNode *Get_Target_Node() { return(NULL); }						// +0x4C 0x4A1AD0  // NAME 3 agree qwen+sonnet: the client's assert 'Get_Target_Node()'
 	virtual GClassTargetingList *Get_Targeting_List() { return(NULL); }				// +0x50 0x4A1AF0  // NAME 3 agree qwen+sonnet: the client's assert 'Get_Targeting_List() != NULL'
 

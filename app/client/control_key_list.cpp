@@ -1,4 +1,4 @@
-// Earth & Beyond client (reconstruction): the control keys' key list, InterfaceClass +0x4C (client 0x721D50-0x722750).
+// Earth & Beyond client (reconstruction): the control keys' key list, InterfaceMemberClass +0x4C (client 0x721D50-0x722750).
 // File PROVISIONAL (D137): no string; after interface_key_entry.cpp's object (to 0x721D3F). Notes at the end.
 #include "control_key_list.h"
 #include "interface_key_entry.h"
@@ -41,7 +41,7 @@ void ControlKeyListClass::Remove(const KernelEventClass &event)
 }
 
 // 0x721F40
-void ControlKeyListClass::Activate(InputDispatcherClass *dispatcher, RefCountClass *handler, InterfaceClass *iface)
+void ControlKeyListClass::Activate(InputDispatcherClass *dispatcher, RefCountClass *handler, InterfaceMemberClass *iface)
 {
 	for (SLNode<InterfaceKeyEntryStruct> *node = List.Head(); node != NULL; node = node->Next()) {
 		node->Data()->Activate(dispatcher, handler, iface);
@@ -49,7 +49,7 @@ void ControlKeyListClass::Activate(InputDispatcherClass *dispatcher, RefCountCla
 }
 
 // 0x721F80
-void ControlKeyListClass::Deactivate(InputDispatcherClass *dispatcher, InterfaceClass *iface)
+void ControlKeyListClass::Deactivate(InputDispatcherClass *dispatcher, InterfaceMemberClass *iface)
 {
 	for (SLNode<InterfaceKeyEntryStruct> *node = List.Head(); node != NULL; node = node->Next()) {
 		node->Data()->Deactivate(dispatcher, iface);

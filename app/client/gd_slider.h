@@ -29,8 +29,8 @@ public:
 	virtual bool Unknown_2C(KernelEventClass *event, float x, float y, unsigned int mask);	// +0x2C 0x66F330
 	virtual bool Is_Over(float x, float y);			// +0x30 0x66EF00  // NAME 5: thunk order confirmed, binary.md 5.11
 	virtual void Enable(bool on);					// +0x40 0x66EDE0  // NAME 5: thunk order confirmed, binary.md 5.11
-	virtual void Unknown_74();							// +0x74 0x66F850
-	virtual void Unknown_78();							// +0x78 0x66F8A0
+	virtual void Add_Layer();							// +0x74 0x66F850  // NAME 5 thunk probable; was Unknown_74: 4 of 4 hierarchy slots land, chance 5.4e-5 (FS 2026-12-04)
+	virtual void Remove_Layer();							// +0x78 0x66F8A0  // NAME 5 thunk probable; was Unknown_78: 3 of 3 hierarchy slots land, ~4e-9 as Add_Layer's pair (FS 2026-12-04)
 	virtual void Unknown_8C(bool on);					// +0x8C 0x66EE20
 	virtual void Set_Value(float val, bool arg2);		// +0xA4 0x66FC70  // NAME 5: thunk order probable, binary.md 5.11
 

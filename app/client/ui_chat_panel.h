@@ -15,12 +15,12 @@ class GadgetSlider;			// gd_slider.h's
 
 class AvatarPipClass;		// avatar_pip.h's (the panel's +0x110)
 class PlayerOptionsInterface;		// ui_playeropt.h's (the panel's +0xD8)
-class UIFriendsClass;		// ui_friends.h's (+0xDC)
-class UIGuildClass;			// ui_guild.cpp's (+0xE0)
-class UIRadioListClass;		// ui_radio_list.h's (+0xE4)
-class UIRadioAdminClass;		// ui_radio_admin.h's (+0xE8)
+class FriendsInterface;		// ui_friends.h's (+0xDC)
+class GuildInterface;			// ui_guild.cpp's (+0xE0)
+class RadioListInterface;		// ui_radio_list.h's (+0xE4)
+class RadioAdminInterface;		// ui_radio_admin.h's (+0xE8)
 
-#include "ui_combobox.h"	// UIComboBoxClass: the panel's combos (Combo[]; was UIChatComboClass, P-TG4-1)
+#include "ui_combobox.h"	// ComboboxInterface: the panel's combos (Combo[]; was UIChatComboClass, P-TG4-1)
 
 
 class OptionFontInterfaceEvent;	class OptionFontInterface;	// ui_option_font.h's (0x56C7B0's sender)
@@ -38,13 +38,13 @@ class ChatPanelInterface : public ChatPanelUIBase	// NAME 5: the client's RTTI (
 public:
 	ChatPanelInterface(SpaceClientClass *client);					// 0x561DD0
 	virtual ~ChatPanelInterface();						// 0x562410
-	virtual void Unknown_54();							// 0x5629E0 (the set-up)
+	virtual void One_Time();							// 0x5629E0 (the set-up)  // NAME 5 thunk confirmed; was Unknown_54: 6 of 8 hierarchy slots land, chance 4.6e-9 (FS 2026-12-04); hash-identical to Use_Time: the code (the base calls the set-up slot +0x10, MFDInterface's is a set-up body) chooses
 	virtual void Activate();							// 0x562F50 (the pip set, the chat window and the reply list activated)	// NAME 5 thunk probable: override of the NAME 5 virtual
 	virtual void Deactivate();							// 0x563060 (the combo released, the chat window deactivated)	// NAME 5 thunk confirmed; was Unknown_5C
-	virtual void Unknown_60();							// 0x5630B0 (every frame)
+	virtual void Update_Render();							// 0x5630B0 (every frame)  // NAME 5 thunk confirmed; was Unknown_60: 19 of 25 hierarchy slots land, chance 3.7e-20 (FS 2026-12-04); hash-identical to Kill_Clear_Gadget: the code (a per-frame update) chooses
 	virtual void Unknown_64();							// 0x563260 (empty)
 	virtual bool Process_Input(int key);					// 0x563280  // NAME 2 d24: override of the NAME 5 virtual
-	virtual void Unknown_7C(UIViewClass *view, bool arg);	// 0x563620 (onto the view with its windows and combos)  // NAME 1 [view, arg]: intrface.h's
+	virtual void Change_View(UIViewClass *view, bool arg);	// 0x563620 (onto the view with its windows and combos)  // NAME 5 thunk confirmed [view 1, arg 1]; was Unknown_7C: 8 of 9 hierarchy slots land, chance 3.6e-15 (FS 2026-12-04)
 	virtual void Add_Keys(ControlKeysManager *manager);	// 0x56BC10 (FAIL_IF '!manager' l.2309)  // NAME 3 agree qwen+sonnet [manager 2 builder]; was Unknown_70: the FAIL_IF's
 	virtual void Remove_Control_Keys(ControlKeysManager *manager);	// 0x56BD80 (FAIL_IF '!manager' l.2317)	// NAME 5 thunk confirmed [manager 2]; was Set_Control_Keys: override of the NAME 5 virtual
 
@@ -103,15 +103,15 @@ public:
 
 	RefCountPtr<RenderObjClass> UnknownA0;										// +0xA0
 	ButtonGadgetClass *Buttons[7];						// +0xA4 (the constructor clears all seven)	// NAME 3 agree qwen+sonnet; was UnknownA4
-	RefCountPtr<UIComboBoxClass> Combos[NUM_COMBO];				// +0xC0 (NUM_COMBO, the assert's)  // NAME 3 agree qwen+sonnet; was Combo: the assert's NUM_COMBO
-	RefCountPtr<UIComboBoxClass> ActiveCombo;				// +0xD4: the combo shown (0x5698F0)	// NAME 3 agree qwen+sonnet; was UnknownD4
+	RefCountPtr<ComboboxInterface> Combos[NUM_COMBO];				// +0xC0 (NUM_COMBO, the assert's)  // NAME 3 agree qwen+sonnet; was Combo: the assert's NUM_COMBO
+	RefCountPtr<ComboboxInterface> ActiveCombo;				// +0xD4: the combo shown (0x5698F0)	// NAME 3 agree qwen+sonnet; was UnknownD4
 	PlayerOptionsInterface *UnknownD8;									// +0xD8 (the +0xF8 window's parts: 0x5685C0 clears +0xD8..+0xEC)
-	UIFriendsClass *UnknownDC;									// +0xDC
-	UIGuildClass *UnknownE0;									// +0xE0
-	UIRadioListClass *UnknownE4;									// +0xE4
-	UIRadioAdminClass *UnknownE8;									// +0xE8
+	FriendsInterface *UnknownDC;									// +0xDC  // NAME 2 builder
+	GuildInterface *UnknownE0;									// +0xE0  // NAME 2 builder
+	RadioListInterface *UnknownE4;									// +0xE4  // NAME 2 builder
+	RadioAdminInterface *UnknownE8;									// +0xE8  // NAME 2 builder
 	ChatPanelUIBase *UnknownEC;							// +0xEC  // NAME 1 neutral: the window last opened, UnknownF8.Peek() or OptionsWindow.Peek() (was void *)
-	RefCountPtr<InterfaceClass> UnknownF0;							// +0xF0
+	RefCountPtr<InterfaceMemberClass> UnknownF0;							// +0xF0  // NAME 2 builder
 	bool UnknownF4;										// +0xF4
 	RefCountPtr<ChatPanelUIBase> UnknownF8;		// +0xF8
 	RefCountPtr<ChatPanelUIBase> Get_UnknownF8() { return(UnknownF8); }	// 0x739690 (out of line in cpacket.cpp's object, after FIND_MEMBER 83, the first caller)  // NAME 1: neutral (D10): the member it returns
@@ -129,7 +129,7 @@ public:
 	std::string AvatarName;								// +0x124	// NAME 3 agree qwen+sonnet; was Unknown124
 	int Unknown134;										// +0x134 (the chat window's kind, 'DefaultChatWindow')
 	RefCountPtr<ChatWindowInterface> ChatInt;				// +0x138  // NAME 2 builder: the assert's 'ChatInt.Peek()'
-	ChatHistoryClass *ChatHistory;							// +0x13C	// NAME 3 agree qwen+sonnet; was Unknown13C
+	ChatHistoryManager *ChatHistory;							// +0x13C	// NAME 3 agree qwen+sonnet; was Unknown13C
 	ChatGadgetClass *ChatGadget;							// +0x140	// NAME 3 agree qwen+sonnet; was Unknown140
 	int DefaultChannel;										// +0x144 (the default channel)	// NAME 3 agree qwen+sonnet; was Unknown144
 	int Unknown148;										// +0x148
@@ -139,7 +139,7 @@ public:
 	std::string Unknown158[3];							// +0x158
 	std::string ReplyNames[5];							// +0x188	// NAME 3 agree qwen+sonnet; was Unknown188
 	std::string Unknown1D8;								// +0x1D8
-	RefCountPtr<InterfaceClass> ReplyList;							// +0x1E8	// NAME 3 agree qwen+sonnet; was Unknown1E8
+	RefCountPtr<InterfaceMemberClass> ReplyList;							// +0x1E8	// NAME 3 agree qwen+sonnet; was Unknown1E8
 	int ReplyListMode;										// +0x1EC	// NAME 3 agree qwen+sonnet; was Unknown1EC
 	bool Unknown1F0;									// +0x1F0
 	std::string Unknown1F4;								// +0x1F4
@@ -147,6 +147,7 @@ public:
 	std::string PrivateChannelName;								// +0x214	// NAME 3 agree qwen+sonnet; was Unknown214
 	bool Unknown224;									// +0x224
 	bool Is_Request_Pending() { return(RequestPending); }	// (inline: ui_radio_join.cpp's and ui_radio_main.cpp's tests)  // NAME 2 builder: what it returns (the file-static helpers' agreed name)
+	void Set_Request_Pending(bool on) { RequestPending = on; }	// (inline: ui_radio_main.cpp's 0x5EA370 spends one unit at its closing store, the client's inline decisions without a dead comparison; the setter of Is_Request_Pending)  // NAME 2 builder [on 2]: what it sets, after Is_Request_Pending
 	bool RequestPending;									// +0x225	// NAME 3 agree qwen+sonnet; was Unknown225
 	bool Unknown226;									// +0x226
 	bool ChatRequestsSent;									// +0x227	// NAME 3 agree qwen+sonnet; was Unknown227

@@ -123,7 +123,7 @@ int CharacterInfoClass::Get_Encoded_Size()
 }
 
 // 0x8C0AE0
-void CharacterInfoClass::Unknown_00(KVEncoderClass *object)	// NAME 1 neutral [object 2]
+void CharacterInfoClass::Add_Pairs(KVEncoderClass *object)	// NAME 5 thunk probable [object 2]; was Unknown_00: FS 2026-12-04, slot +0x00 of the DeltaItem hierarchy, 4 of 6 classes land, chance 6.9e-4
 {
 	KVEncoderClass *visitor = object;
 
@@ -142,25 +142,25 @@ void CharacterInfoClass::Unknown_00(KVEncoderClass *object)	// NAME 1 neutral [o
 }
 
 // 0x8C15F0
-TicketClass::TicketClass(int unknown) :
+CharacterTicketClass::CharacterTicketClass(int unknown) :
 	Unknown04(unknown), Unknown08(0), Unknown0C(0), Character_ID(0), Unknown18(0), Unknown1C(0),
 	Unknown20(0), Unknown24(0), Unknown28(0), Unknown2C(0), Unknown44(false)
 {
 }
 
 // 0x8C1690
-TicketClass::TicketClass(const TicketClass &that)
+CharacterTicketClass::CharacterTicketClass(const CharacterTicketClass &that)
 {
 	*this = that;
 }
 
 // 0x8C16D0
-TicketClass::~TicketClass()
+CharacterTicketClass::~CharacterTicketClass()
 {
 }
 
 // 0x8C16F0
-TicketClass &TicketClass::operator=(const TicketClass &that)
+CharacterTicketClass &CharacterTicketClass::operator=(const CharacterTicketClass &that)
 {
 	if (this != &that) {
 		Unknown04 = that.Unknown04;
@@ -180,7 +180,7 @@ TicketClass &TicketClass::operator=(const TicketClass &that)
 }
 
 // 0x8C1780
-bool TicketClass::Write(LinearBuffer *buffer)
+bool CharacterTicketClass::Write(LinearBuffer *buffer)
 {
 	int net;
 	__int64 net64;
@@ -214,7 +214,7 @@ bool TicketClass::Write(LinearBuffer *buffer)
 }
 
 // 0x8C1960
-bool TicketClass::Read(LinearBuffer *buffer)
+bool CharacterTicketClass::Read(LinearBuffer *buffer)
 {
 	int net;
 
@@ -251,7 +251,7 @@ bool TicketClass::Read(LinearBuffer *buffer)
 }
 
 // 0x8C1B30
-int TicketClass::Get_Encoded_Size()
+int CharacterTicketClass::Get_Encoded_Size()
 {
 	return(0x40);
 }

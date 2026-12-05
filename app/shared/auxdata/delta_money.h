@@ -27,7 +27,7 @@ public:
 	DeltaMoney(const char *name, const MoneyType &value = MoneyType());	// 0x4A7080	// NAME 2 builder [name 2, value 2]
 	virtual ~DeltaMoney();											// 0x4A7100  // NAME 5 thunk A
 
-	virtual void Unknown_00(KVEncoderClass *visitor);					// +0x00
+	virtual void Add_Pairs(KVEncoderClass *visitor);					// +0x00  // NAME 5 thunk probable [visitor 2]; was Unknown_00: FS 2026-12-04, slot +0x00 of the DeltaItem hierarchy, 4 of 6 classes land, chance 6.9e-4
 	virtual bool Read(LinearBuffer &buf, const DurationClass &base);	// +0x2C 0x4A7470
 	virtual bool Write(LinearBuffer &buf);				// +0x30 0x4A74F0
 

@@ -9,15 +9,15 @@ TiltPacketClass::TiltPacketClass(int game_id, float intensity) : GameID(game_id)
 
 TiltPacketClass::TiltPacketClass(PacketClass *raw)
 {
-	raw->Get(&GameID, sizeof(GameID));
-	raw->Get(&Intensity, sizeof(Intensity));
+	raw->Get_Data(&GameID, sizeof(GameID));
+	raw->Get_Data(&Intensity, sizeof(Intensity));
 }
 
 PacketClass *TiltPacketClass::Encode()
 {
 	PacketClass *raw = new PacketClass(19, Get_Data_Size());
-	raw->Add(&GameID, sizeof(GameID));
-	raw->Add(&Intensity, sizeof(Intensity));
+	raw->Add_Data(&GameID, sizeof(GameID));
+	raw->Add_Data(&Intensity, sizeof(Intensity));
 	return(raw);
 }
 
@@ -26,7 +26,7 @@ int TiltPacketClass::Get_Data_Size()
 	return(sizeof(GameID) + sizeof(Intensity));
 }
 
-int TiltPacketClass::Print(char *buffer, int)
+int TiltPacketClass::Get_Debug_String(char *buffer, int)  // NAME 5 thunk confirmed [buffer 2]; was Print
 {
 	return(sprintf(buffer, "%s {GameID=%d Intensity=%f}", "Tilt", GameID, Intensity));
 }

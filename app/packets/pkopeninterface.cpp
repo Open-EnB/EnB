@@ -9,15 +9,15 @@ OpenInterfacePacketClass::OpenInterfacePacketClass(int ui_change, int ui_type) :
 
 OpenInterfacePacketClass::OpenInterfacePacketClass(PacketClass *raw)
 {
-	raw->Get(&UIChange, sizeof(UIChange));
-	raw->Get(&UIType, sizeof(UIType));
+	raw->Get_Data(&UIChange, sizeof(UIChange));
+	raw->Get_Data(&UIType, sizeof(UIType));
 }
 
 PacketClass *OpenInterfacePacketClass::Encode()
 {
 	PacketClass *raw = new PacketClass(102, Get_Data_Size());
-	raw->Add(&UIChange, sizeof(UIChange));
-	raw->Add(&UIType, sizeof(UIType));
+	raw->Add_Data(&UIChange, sizeof(UIChange));
+	raw->Add_Data(&UIType, sizeof(UIType));
 	return(raw);
 }
 
@@ -26,7 +26,7 @@ int OpenInterfacePacketClass::Get_Data_Size()
 	return(sizeof(UIChange) + sizeof(UIType));
 }
 
-int OpenInterfacePacketClass::Print(char *buffer, int len)
+int OpenInterfacePacketClass::Get_Debug_String(char *buffer, int len)  // NAME 5 thunk confirmed [buffer 2, len 2]; was Print
 {
 	return(_snprintf(buffer, len, "%s {UIChange=%d UIType=%d}", "Open_Interface", UIChange, UIType));
 }

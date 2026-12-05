@@ -9,15 +9,15 @@ VersionRequestPacketClass::VersionRequestPacketClass(int major, int minor) : Maj
 
 VersionRequestPacketClass::VersionRequestPacketClass(PacketClass *raw)
 {
-	raw->Get(Major);
-	raw->Get(Minor);
+	raw->Get_Data(&Major);
+	raw->Get_Data(&Minor);
 }
 
 PacketClass *VersionRequestPacketClass::Encode()
 {
 	PacketClass *raw = new PacketClass(0, Get_Data_Size());
-	raw->Add(Major);
-	raw->Add(Minor);
+	raw->Add_Data(Major);
+	raw->Add_Data(Minor);
 	return(raw);
 }
 
@@ -26,7 +26,7 @@ int VersionRequestPacketClass::Get_Data_Size()
 	return(sizeof(Major) + sizeof(Minor));
 }
 
-int VersionRequestPacketClass::Print(char *buffer, int len)
+int VersionRequestPacketClass::Get_Debug_String(char *buffer, int len)  // NAME 5 thunk confirmed [buffer 2, len 2]; was Print
 {
 	return(_snprintf(buffer, len, "VersionRequest { Major=%d Minor=%d }", Major, Minor));
 }
@@ -37,13 +37,13 @@ VersionResponsePacketClass::VersionResponsePacketClass(int status) : Status(stat
 
 VersionResponsePacketClass::VersionResponsePacketClass(PacketClass *raw)
 {
-	raw->Get(&Status, sizeof(Status));
+	raw->Get_Data(&Status, sizeof(Status));
 }
 
 PacketClass *VersionResponsePacketClass::Encode()
 {
 	PacketClass *raw = new PacketClass(1, Get_Data_Size());
-	raw->Add(&Status, sizeof(Status));
+	raw->Add_Data(&Status, sizeof(Status));
 	return(raw);
 }
 
@@ -52,7 +52,7 @@ int VersionResponsePacketClass::Get_Data_Size()
 	return(sizeof(Status));
 }
 
-int VersionResponsePacketClass::Print(char *buffer, int len)
+int VersionResponsePacketClass::Get_Debug_String(char *buffer, int len)  // NAME 5 thunk confirmed [buffer 2, len 2]; was Print
 {
 	return(_snprintf(buffer, len, "VersionResponse { Status=%d }", Status));
 }

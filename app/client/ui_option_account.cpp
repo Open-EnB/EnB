@@ -28,7 +28,7 @@ static const char *Unknown_B82B88[2] = { NULL, "ok_opt05a" };	// NAME 1: neutral
 
 
 // 0x5C8870
-UIOptionAccountClass::UIOptionAccountClass(SpaceClientClass *client, int mode) :
+OptionAccountInterface::OptionAccountInterface(SpaceClientClass *client, int mode) :  // NAME 5 thunk confirmed
 	ChatPanelUIBase(client),
 	Mode(mode)
 {
@@ -36,15 +36,15 @@ UIOptionAccountClass::UIOptionAccountClass(SpaceClientClass *client, int mode) :
 }
 
 // 0x5C88F0
-UIOptionAccountClass::~UIOptionAccountClass()
+OptionAccountInterface::~OptionAccountInterface()
 {
 	if (Active) {
-		InterfaceClass::Deactivate();
+		InterfaceMemberClass::Deactivate();
 	}
 }
 
 // 0x5C8980
-void UIOptionAccountClass::Unknown_54()
+void OptionAccountInterface::One_Time()
 {
 	if (Load_Interface_Mesh("opt05a", "fa_opt05a.ini")) {
 		for (int i = 0; i < 2; i++) {
@@ -58,7 +58,7 @@ void UIOptionAccountClass::Unknown_54()
 }
 
 // 0x5C8A90
-void UIOptionAccountClass::Activate()
+void OptionAccountInterface::Activate()
 {
 	if (!Active) {
 		ChatPanelUIBase::Activate();
@@ -66,27 +66,27 @@ void UIOptionAccountClass::Activate()
 }
 
 // 0x5C8AB0
-void UIOptionAccountClass::Deactivate()
+void OptionAccountInterface::Deactivate()
 {
 	if (Active) {
-		InterfaceClass::Deactivate();
+		InterfaceMemberClass::Deactivate();
 	}
 }
 
 // 0x5C8AD0
-bool UIOptionAccountClass::Process_Input(int key)
+bool OptionAccountInterface::Process_Input(int key)
 {
 	SpaceClientClass *sclient = Client->As_Space_Client();	// NAME 1: neutral (D10)
 	ChatPanelInterface *chat = sclient->ChatPanel.Peek();	// NAME 1: neutral (D10)
 	SoundLibrary::Play_2D_Sound("Roll_Select02b.wav", 2);
 	switch (key) {
 		case 1:
-			Deactivate();
-			Closed = 1;
+			Close();
+
 			return(true);
 		case 2:
-			Deactivate();
-			Closed = 1;
+			Close();
+
 			if (Mode == 1) {
 				chat->Unknown_565F30(5);
 			} else {
@@ -98,7 +98,7 @@ bool UIOptionAccountClass::Process_Input(int key)
 }
 
 // 0x5C8B90
-void UIOptionAccountClass::Unknown_5C8B90()
+void OptionAccountInterface::Unknown_5C8B90()
 {
 	if (Mode == 1) {
 		RefCountPtr<FontSys> title = TheFontManager->Unknown_6D2700("title_opt05a", InterfaceMesh);	// NAME 3 agree qwen+sonnet: neutral (D10)

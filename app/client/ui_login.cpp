@@ -115,8 +115,8 @@
 
 
 
-// The control keys event (0x10 bytes) and InterfaceClass +0x4C, as ui_manu.cpp declares them
-#include "control_key_list.h"	// ControlKeyListClass: InterfaceClass +0x4C (Add 0x721E60, Remove 0x721EF0), keyed by kernel.h's KernelEventClass
+// The control keys event (0x10 bytes) and InterfaceMemberClass +0x4C, as ui_manu.cpp declares them
+#include "control_key_list.h"	// ControlKeyListClass: InterfaceMemberClass +0x4C (Add 0x721E60, Remove 0x721EF0), keyed by kernel.h's KernelEventClass
 
 
 
@@ -288,7 +288,7 @@ static const char *Unknown_B8111C[] = { "BUTTON01_FE13A", "BUTTON02_FE13A", "BUT
 // NOT EXACT 0x5ACB80: scheduling (the client clears the buttons in the member stores' run, ours before it, and
 // loads the model's address before the font manager for Add)
 LoginInterface::LoginInterface(UIViewClass *view, LayerClass *layer) :
-	InterfaceClass(view, layer->Peek_Scene()),
+	InterfaceMemberClass(view, layer->Peek_Scene()),
 	CharacterView(NULL),
 	Task(NULL),
 	AccountMenuStep(0),
@@ -317,7 +317,7 @@ LoginInterface::LoginInterface(UIViewClass *view, LayerClass *layer) :
 	}
 	SettingsStoreClass *settings = Unknown_7CA2D0(); settings->Settings.clear();	// NAME 3 agree qwen+sonnet; was store: neutral (D10)
 	CharacterView = View->Unknown_28();
-	Task = Get_Character_View()->Unknown14->Unknown_08();
+	Task = Get_Character_View()->Unknown14->As_Login_Task();
 	Get_Task()->Close_Global_Connection();
 	Get_Task()->Unknown_64();
 	InterfaceSortScopeClass scope(this);
@@ -338,11 +338,11 @@ LoginInterface::LoginInterface(UIViewClass *view, LayerClass *layer) :
 		Buttons[n] = new ButtonGadgetClass(robj.Peek(), *layer, 0x55, 3);
 		Unknown64.Unknown_6870E0(Buttons[n], n + 1, View, 1, 1);
 	}
-	NameGadget = new UnknownTextGadgetClass(this, 0x14, "Name_fe01a", model.Peek(), TEXT_GADGET_FLAGS, 0);
+	NameGadget = new FontSysEditGadget(this, 0x14, "Name_fe01a", model.Peek(), TEXT_GADGET_FLAGS, 0);
 	NameGadget->Set_Text(Get_Task()->Username, 0);
 	NameGadget->Unknown_28(Layer);
 	Unknown64.Unknown_6870E0(NameGadget, 7, View, 1, 1);
-	PasswordGadget = new UnknownTextGadgetClass(this, 0x14, "Password_fe01a", model.Peek(), TEXT_GADGET_FLAGS, 0);
+	PasswordGadget = new FontSysEditGadget(this, 0x14, "Password_fe01a", model.Peek(), TEXT_GADGET_FLAGS, 0);
 	PasswordGadget->Unknown5C = true;
 	PasswordGadget->Set_Text("", 0);
 	PasswordGadget->Unknown_28(Layer);
@@ -402,7 +402,7 @@ LoginInterface::~LoginInterface()
 
 
 // 0x5AD540
-void LoginInterface::Unknown_60()
+void LoginInterface::Update_Render()
 {
 	bool tab = false;
 	Unknown_5ADA50();
@@ -445,15 +445,15 @@ bool LoginInterface::Process_Input(int key)
 		switch (key) {
 			case 1:
 				Focus = 0;
-				PasswordGadget->Unknown_74(false);
-				NameGadget->Unknown_74(true);
+				PasswordGadget->Activate(false);
+				NameGadget->Activate(true);
 				NameGadget->Set_Text(NULL, 0);
 				Unknown0AC = false;
 				break;
 			case 2:
 				Focus = 1;
-				NameGadget->Unknown_74(false);
-				PasswordGadget->Unknown_74(true);
+				NameGadget->Activate(false);
+				PasswordGadget->Activate(true);
 				PasswordGadget->Set_Text(NULL, 0);
 				Unknown0AC = true;
 				break;
@@ -465,8 +465,8 @@ bool LoginInterface::Process_Input(int key)
 				CharacterView->Unknown_67B270();
 				break;
 			case 4:
-				NameGadget->Unknown_74(false);
-				PasswordGadget->Unknown_74(false);
+				NameGadget->Activate(false);
+				PasswordGadget->Activate(false);
 				Disable_Buttons();
 				Unknown_5AE590();
 				break;
@@ -557,7 +557,7 @@ void LoginInterface::Unknown_5ADA50()
 				TutorialManagerClass::TheTutorialManager->Set_Completed("ReturningUser1");
 			}
 			Focus = 1;
-			PasswordGadget->Unknown_74(true);
+			PasswordGadget->Activate(true);
 			PasswordGadget->Set_Text(NULL, 0);
 			Unknown0AC = true;
 		}
@@ -723,12 +723,12 @@ void LoginInterface::Unknown_5AE390()
 		Focus = -1;
 	}
 	if (Focus == 0) {
-		PasswordGadget->Unknown_74(false);
-		NameGadget->Unknown_74(true);
+		PasswordGadget->Activate(false);
+		NameGadget->Activate(true);
 		NameGadget->Set_Text(NULL, 0);
 	} else if (Focus == 1) {
-		NameGadget->Unknown_74(false);
-		PasswordGadget->Unknown_74(true);
+		NameGadget->Activate(false);
+		PasswordGadget->Activate(true);
 		PasswordGadget->Set_Text(NULL, 0);
 		Unknown0AC = true;
 	}
@@ -741,8 +741,8 @@ void LoginInterface::Unknown_5AE450()
 	Unknown0D9 = true;
 	Unknown0C9 = true;
 	Unknown0AC = false;
-	NameGadget->Unknown_74(false);
-	PasswordGadget->Unknown_74(false);
+	NameGadget->Activate(false);
+	PasswordGadget->Activate(false);
 	Disable_Buttons();
 	char *name = NameGadget->Get_Text();
 	char *password = PasswordGadget->Get_Text();
@@ -795,7 +795,7 @@ void LoginInterface::Unknown_5AE590()
 		Unknown64.Unknown_6870E0(AccountButtons[i], i + 1, View, 1, 0);
 	}
 	Unknown_5AE8E0(true);
-	InterfaceClass::Activate();
+	InterfaceMemberClass::Activate();
 	Activate();
 }
 
@@ -826,7 +826,7 @@ void LoginInterface::Unknown_5AE7F0()
 	G_ASSERT(AccountMenu);
 	model->Remove_Sub_Object(AccountMenu.Peek());
 	AccountMenu = NULL;
-	InterfaceClass::Activate();
+	InterfaceMemberClass::Activate();
 	Activate();
 }
 
@@ -908,7 +908,7 @@ void LoginInterface::Unknown_5AEA60()
 					}
 					_snprintf(text, 1024, "Your Trial of Earth & Beyond will expire %s. If you like Earth & Beyond and wish to continue your adventures, you can buy an Earth & Beyond Upgrade Registration Code at www.eabuddystore.com <http://www.eabuddystore.com>. Enter your new Registration Code by using the \"Account Management\" menu on the login screen and you'll be back in the galaxy in just minutes.\n\nThank you for playing Earth & Beyond!", when);
 				}
-				ViewUnknown34Class *box = CharacterView->Unknown34;
+				DialogBoxInterface *box = CharacterView->Unknown34;  // NAME 2 builder [box 2]
 				box->Unknown_588A70("OK_SMALL", 0, text, 320, 0, 0);
 			}
 		}
@@ -919,7 +919,7 @@ void LoginInterface::Unknown_5AEA60()
 **	Reconstruction notes (app\Client\ui_login.cpp, the login screen: charview.cpp's 0x679160 makes it for step 1).
 **
 **	The class is LoginInterface (the client's RTTI: its FlashingGadgetEvent callback's type name 0xB817A8,
-**	SignalBaseClass::MemberCallback<GadgetClass,LoginInterface,...>), 0xDC bytes over intrface.cpp's InterfaceClass
+**	SignalBaseClass::MemberCallback<GadgetClass,LoginInterface,...>), 0xDC bytes over intrface.cpp's InterfaceMemberClass
 **	(the constructor calls 0x540A90 directly), tables 0xAF2BF0 / 0xAF2BE4 / 0xAF2BD8; its own slots are the
 **	destructor, +0x60 (0x5AD540, every frame) and +0x68 (0x5AD610, the buttons). The object runs from the constructor
 **	0x5ACB80 (after the adjustor thunks 0x5ACB60 / 0x5ACB70 of the file before) to the PermStringInit static at

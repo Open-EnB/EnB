@@ -20,7 +20,7 @@
 static const char *Unknown_B853D0[5] = { "EXIT", "TEXT_FIELD00", "TEXT_FIELD01", "BUTTON02", "BUTTON03" };	// NAME 1: neutral (D10)
 
 // 0x5E6290
-UIRadioEntryClass::UIRadioEntryClass(SpaceClientClass *client, int state) :
+RadioEntryInterface::RadioEntryInterface(SpaceClientClass *client, int state) :
 	ChatPanelUIBase(client),
 	State(state),
 	PasswordGadget(NULL),
@@ -30,27 +30,27 @@ UIRadioEntryClass::UIRadioEntryClass(SpaceClientClass *client, int state) :
 }
 
 // 0x5E6330
-UIRadioEntryClass::~UIRadioEntryClass()
+RadioEntryInterface::~RadioEntryInterface()
 {
 	if (Active) {
-		InterfaceClass::Deactivate();
+		InterfaceMemberClass::Deactivate();
 	}
 }
 
 // 0x5E63C0
-void UIRadioEntryClass::Unknown_54()
+void RadioEntryInterface::One_Time()
 {
 	if (Load_Interface_Mesh("cht04", "cht04.ini")) {
 		for (int i = 0; i < 5; i++) {
 			Buttons[i] = Add_Button(i + 1, Unknown_B853D0[i], NULL);
 		}
-		PasswordGadget = new UnknownTextGadgetClass(this, 8, "TEXTFIELD00_Cht04", Interface_Mesh(), TEXT_GADGET_FLAGS, 0);
+		PasswordGadget = new FontSysEditGadget(this, 8, "TEXTFIELD00_Cht04", Interface_Mesh(), TEXT_GADGET_FLAGS, 0);
 		PasswordGadget->Set_Text("", 0);
-		UnknownTextGadgetClass *gadget = PasswordGadget;	// NAME 3 agree qwen+sonnet: neutral (D10); a local as the client's registers (0x5E63C0 exact)
+		FontSysEditGadget *gadget = PasswordGadget;	// NAME 3 agree qwen+sonnet: neutral (D10); a local as the client's registers (0x5E63C0 exact)
 		gadget->Unknown5C = true;
 		Unknown64.Unknown_6870E0(PasswordGadget, 7, View, 1, 0);
 		if (State == 2) {
-			ConfirmGadget = new UnknownTextGadgetClass(this, 8, "TEXTFIELD01_Cht04", Interface_Mesh(), TEXT_GADGET_FLAGS, 0);
+			ConfirmGadget = new FontSysEditGadget(this, 8, "TEXTFIELD01_Cht04", Interface_Mesh(), TEXT_GADGET_FLAGS, 0);
 			ConfirmGadget->Set_Text("", 0);
 			ConfirmGadget->Unknown5C = true;
 			Unknown64.Unknown_6870E0(ConfirmGadget, 8, View, 1, 0);
@@ -64,7 +64,7 @@ void UIRadioEntryClass::Unknown_54()
 }
 
 // 0x5E6610
-void UIRadioEntryClass::Activate()
+void RadioEntryInterface::Activate()
 {
 	if (!Active) {
 		InterfaceSortScopeClass sort(this);	// NAME 3 agree qwen+sonnet: neutral (D10)
@@ -72,7 +72,7 @@ void UIRadioEntryClass::Activate()
 		if (Buttons[0]) {
 			((RenderObjGadgetClass *)Buttons[0])->Unknown_66C360();
 		}
-		PasswordGadget->Unknown_74(true);
+		PasswordGadget->Activate(true);
 		PasswordGadget->Set_Text("", 0);
 		if (State != 2) {
 			UnknownAC = true;
@@ -81,22 +81,22 @@ void UIRadioEntryClass::Activate()
 }
 
 // 0x5E66E0
-void UIRadioEntryClass::Deactivate()
+void RadioEntryInterface::Deactivate()
 {
 	if (Active) {
-		InterfaceClass::Deactivate();
+		InterfaceMemberClass::Deactivate();
 	}
 }
 
 // 0x5E6700
-void UIRadioEntryClass::Unknown_60()
+void RadioEntryInterface::Update_Render()
 {
 	if (PasswordGadget) {
 		PasswordGadget->Update();
 		if (State == 2 && PasswordGadget->EnterPressed) {
 			PasswordGadget->EnterPressed = false;
-			PasswordGadget->Unknown_74(false);
-			ConfirmGadget->Unknown_74(true);
+			PasswordGadget->Activate(false);
+			ConfirmGadget->Activate(true);
 			ConfirmGadget->Set_Text(NULL, 0);
 			UnknownAC = true;
 		}
@@ -105,17 +105,17 @@ void UIRadioEntryClass::Unknown_60()
 		ConfirmGadget->Update();
 		if (ConfirmGadget->EnterPressed) {
 			ConfirmGadget->EnterPressed = false;
-			ConfirmGadget->Unknown_74(false);
+			ConfirmGadget->Activate(false);
 		}
 	}
 	if (UnknownAC) {
 		if (State == 2 && ConfirmGadget && !ConfirmGadget->Active) {
-			PasswordGadget->Unknown_74(false);
-			ConfirmGadget->Unknown_74(false);
+			PasswordGadget->Activate(false);
+			ConfirmGadget->Activate(false);
 			Unknown_5E6A20(5);
 			UnknownAC = false;
 		} else if (State != 2 && PasswordGadget && !PasswordGadget->Active) {
-			PasswordGadget->Unknown_74(false);
+			PasswordGadget->Activate(false);
 			Unknown_5E6A20(5);
 			UnknownAC = false;
 		}
@@ -123,27 +123,27 @@ void UIRadioEntryClass::Unknown_60()
 }
 
 // 0x5E6840
-bool UIRadioEntryClass::Process_Input(int key)
+bool RadioEntryInterface::Process_Input(int key)
 {
 	switch (key) {
 		case 1:
 			SoundLibrary::Play_2D_Sound("Roll_Select02b.wav", 2);
 			if (PasswordGadget) {
-				PasswordGadget->Unknown_74(false);
+				PasswordGadget->Activate(false);
 			}
 			if (ConfirmGadget) {
-				ConfirmGadget->Unknown_74(false);
+				ConfirmGadget->Activate(false);
 			}
-			Deactivate();
-			Closed = 1;
+			Close();
+
 			return(true);
 		case 2:
 			SoundLibrary::Play_2D_Sound("fontclick.wav", 2);
 			if (PasswordGadget) {
-				PasswordGadget->Unknown_74(true);
+				PasswordGadget->Activate(true);
 			}
 			if (ConfirmGadget) {
-				ConfirmGadget->Unknown_74(false);
+				ConfirmGadget->Activate(false);
 			}
 			PasswordGadget->Set_Text("", 0);
 			if (State != 2) {
@@ -155,10 +155,10 @@ bool UIRadioEntryClass::Process_Input(int key)
 		case 3:
 			SoundLibrary::Play_2D_Sound("fontclick.wav", 2);
 			if (PasswordGadget) {
-				PasswordGadget->Unknown_74(false);
+				PasswordGadget->Activate(false);
 			}
 			if (ConfirmGadget) {
-				ConfirmGadget->Unknown_74(true);
+				ConfirmGadget->Activate(true);
 			}
 			ConfirmGadget->Set_Text("", 0);
 			UnknownAC = true;
@@ -167,10 +167,10 @@ bool UIRadioEntryClass::Process_Input(int key)
 		case 5:
 			SoundLibrary::Play_2D_Sound("Roll_Select02b.wav", 2);
 			if (PasswordGadget) {
-				PasswordGadget->Unknown_74(false);
+				PasswordGadget->Activate(false);
 			}
 			if (ConfirmGadget) {
-				ConfirmGadget->Unknown_74(false);
+				ConfirmGadget->Activate(false);
 			}
 			Unknown_5E6A20(key);
 			return(true);
@@ -179,7 +179,7 @@ bool UIRadioEntryClass::Process_Input(int key)
 }
 
 // 0x5E6A20
-void UIRadioEntryClass::Unknown_5E6A20(int key)
+void RadioEntryInterface::Unknown_5E6A20(int key)  // NAME 1 neutral
 {
 	SpaceClientClass *sclient = Client->As_Space_Client();	// NAME 3 agree qwen+sonnet: neutral (D10)
 	ChatPanelInterface *chat = sclient->ChatPanel.Peek();	// NAME 3 agree qwen+sonnet: neutral (D10)
@@ -187,21 +187,21 @@ void UIRadioEntryClass::Unknown_5E6A20(int key)
 		case 0:
 		case 1:
 			if (key == 4) {
-				Deactivate();
-				Closed = 1;
+				Close();
+
 				if (chat) {
 					chat->Set_Window(3);
 				}
 			} else if (key == 5) {
-				Deactivate();
-				Closed = 1;
+				Close();
+
 				Unknown_5E6EC0();
 			}
 			break;
 		case 2:
 			if (key == 4) {
-				Deactivate();
-				Closed = 1;
+				Close();
+
 				if (chat) {
 					chat->Set_Window(8);
 				}
@@ -213,7 +213,7 @@ void UIRadioEntryClass::Unknown_5E6A20(int key)
 }
 
 // 0x5E6B10
-void UIRadioEntryClass::Unknown_5E6B10(RefCountPtr<FontSys> font, const char *text)
+void RadioEntryInterface::Unknown_5E6B10(RefCountPtr<FontSys> font, const char *text)  // NAME 1 neutral
 {
 	if (font) {
 		font->Change_Text(text, 0);
@@ -221,7 +221,7 @@ void UIRadioEntryClass::Unknown_5E6B10(RefCountPtr<FontSys> font, const char *te
 }
 
 // 0x5E6BA0
-void UIRadioEntryClass::Unknown_5E6BA0()
+void RadioEntryInterface::Unknown_5E6BA0()
 {
 	RefCountPtr<FontSys> title = Create_Peek(TheFontManager->Get_Style("TITLE01_Cht04", Interface_Mesh()));	// NAME 1: neutral (D10)
 	RefCountPtr<FontSys> password = Create_Peek(TheFontManager->Get_Style("PASSWORD_Cht04", Interface_Mesh()));	// NAME 1: neutral (D10)
@@ -250,7 +250,7 @@ void UIRadioEntryClass::Unknown_5E6BA0()
 }
 
 // 0x5E6EC0
-void UIRadioEntryClass::Unknown_5E6EC0()
+void RadioEntryInterface::Unknown_5E6EC0()
 {
 	SpaceClientClass *sclient = Client->As_Space_Client();	// NAME 3 agree qwen+sonnet: neutral (D10)
 	ChatPanelInterface *chat = sclient->ChatPanel.Peek();	// NAME 3 agree qwen+sonnet: neutral (D10)
@@ -294,7 +294,7 @@ void UIRadioEntryClass::Unknown_5E6EC0()
 
 
 // 0x5E70A0
-void UIRadioEntryClass::Unknown_5E70A0()
+void RadioEntryInterface::Unknown_5E70A0()
 {
 
 
@@ -307,8 +307,8 @@ void UIRadioEntryClass::Unknown_5E70A0()
 		packet.Unknown34 = std::string(PasswordGadget->Get_Text());
 		packet.Unknown24 = chat->Unknown_5682C0();
 		Client->Send_Packet(&packet);
-		Deactivate();
-		Closed = 1;
+		Close();
+
 		return;
 	}
 	RefCountPtr<FontSys> title = Create_Peek(TheFontManager->Get_Style("TITLE01_Cht04", Interface_Mesh()));	// NAME 1: neutral (D10)
@@ -330,7 +330,7 @@ void UIRadioEntryClass::Unknown_5E70A0()
 **	Object 0x5E6290-0x5E74FF: the constructor 0x5E6290 opens it, after the 'cht05' window's adjustor thunks
 **	0x5E6270 / 0x5E6280; this window's adjustor thunks 0x5E74E0 / 0x5E74F0 close it and the 'cht02' window's
 **	constructor 0x5E7500 follows. 0x5E7480 is RefCountPtr<FontSys>'s copy constructor, emitted in this object.
-**	ui_chat_panel.cpp's 0x566AF0 makes it (states 0-2) through this header (UIRadioEntryClass). Get_Text returns a copy
+**	ui_chat_panel.cpp's 0x566AF0 makes it (states 0-2) through this header (RadioEntryInterface). Get_Text returns a copy
 **	the client never deletes (three in 0x5E70A0, one in 0x5E6EC0). Requests: 6 joins the channel with the password
 **	(Unknown34), 22 (0x16) sets the new channel's password.
 */

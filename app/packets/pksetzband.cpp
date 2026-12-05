@@ -9,15 +9,15 @@ SetZBandPacketClass::SetZBandPacketClass(float min, float max) : Min(min), Max(m
 
 SetZBandPacketClass::SetZBandPacketClass(PacketClass *raw)
 {
-	raw->Get(&Min, sizeof(Min));
-	raw->Get(&Max, sizeof(Max));
+	raw->Get_Data(&Min, sizeof(Min));
+	raw->Get_Data(&Max, sizeof(Max));
 }
 
 PacketClass *SetZBandPacketClass::Encode()
 {
 	PacketClass *raw = new PacketClass(42, Get_Data_Size());
-	raw->Add(&Min, sizeof(Min));
-	raw->Add(&Max, sizeof(Max));
+	raw->Add_Data(&Min, sizeof(Min));
+	raw->Add_Data(&Max, sizeof(Max));
 	return(raw);
 }
 
@@ -26,7 +26,7 @@ int SetZBandPacketClass::Get_Data_Size()
 	return(sizeof(Min) + sizeof(Max));
 }
 
-int SetZBandPacketClass::Print(char *buffer, int)
+int SetZBandPacketClass::Get_Debug_String(char *buffer, int)  // NAME 5 thunk confirmed [buffer 2]; was Print
 {
 	return(sprintf(buffer, "%s {Min=%f Max=%f}", "Set_ZBand", Min, Max));
 }
@@ -37,15 +37,15 @@ SetBBoxPacketClass::SetBBoxPacketClass(const Vector2 &min, const Vector2 &max) :
 
 SetBBoxPacketClass::SetBBoxPacketClass(PacketClass *raw)
 {
-	raw->Get(&XMin, sizeof(XMin));
-	raw->Get(&XMax, sizeof(XMax));
+	raw->Get_Data(&XMin, sizeof(XMin));
+	raw->Get_Data(&XMax, sizeof(XMax));
 }
 
 PacketClass *SetBBoxPacketClass::Encode()
 {
 	PacketClass *raw = new PacketClass(43, Get_Data_Size());
-	raw->Add(&XMin, sizeof(XMin));
-	raw->Add(&XMax, sizeof(XMax));
+	raw->Add_Data(&XMin, sizeof(XMin));
+	raw->Add_Data(&XMax, sizeof(XMax));
 	return(raw);
 }
 
@@ -54,7 +54,7 @@ int SetBBoxPacketClass::Get_Data_Size()
 	return(sizeof(XMin) + sizeof(XMax));
 }
 
-int SetBBoxPacketClass::Print(char *buffer, int)
+int SetBBoxPacketClass::Get_Debug_String(char *buffer, int)  // NAME 5 thunk confirmed [buffer 2]; was Print
 {
 	return(sprintf(buffer, "%s {XMin=%f YMin=%f XMax=%f YMax=%f}", "Set_BBox", XMin[0], XMin[1], XMax[0], XMax[1]));
 }

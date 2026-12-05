@@ -21,13 +21,13 @@ void FindMemberPacketClass::Add_Player(int unknown00, int unknown04, char unknow
 
 FindMemberPacketClass::FindMemberPacketClass(PacketClass *raw)
 {
-	raw->Get(&NumPlayers, sizeof(NumPlayers));
+	raw->Get_Data(&NumPlayers, sizeof(NumPlayers));
 	for (int i = 0; i < NumPlayers; i++) {
 		FindMemberStruct *player = new FindMemberStruct;
-		raw->Get(player->ObjectID);
-		raw->Get(player->Unknown04);
-		raw->Get(player->Unknown08);
-		raw->Get(player->Unknown0C);
+		raw->Get_Data(&player->ObjectID);
+		raw->Get_Data(&player->Unknown04);
+		raw->Get_Data(&player->Unknown08);
+		raw->Get_Data(&player->Unknown0C);
 		PlayerList.push_back(player);
 	}
 }
@@ -37,22 +37,22 @@ FindMemberPacketClass::~FindMemberPacketClass()
 
 
 	G_ASSERT(NumPlayers == (int)PlayerList.size());
-	for (std::list<FindMemberStruct *>::iterator it = PlayerList.begin(); it != PlayerList.end(); it++) {
+	for (std::list<FindMemberStruct *>::iterator it = PlayerList.begin(); it != PlayerList.end(); ++it) {	// NAME 1 neutral: the loop's iterator
 		delete *it;
 	}
-	PlayerList.erase(PlayerList.begin(), PlayerList.end()); PlayerList.size();	// the dead size() keeps erase's inner it++ out of line, as the client (workflow.md 3.1, 6bd0611)
+	PlayerList.clear();
 }
 
 PacketClass *FindMemberPacketClass::Encode()
 {
 	PacketClass *raw = new PacketClass(83, Get_Data_Size());
-	raw->Add(&NumPlayers, sizeof(NumPlayers));
+	raw->Add_Data(&NumPlayers, sizeof(NumPlayers));
 	for (std::list<FindMemberStruct *>::iterator it = PlayerList.begin(); it != PlayerList.end(); it++) {
 		FindMemberStruct *player = *it;
-		raw->Add(player->ObjectID);
-		raw->Add(player->Unknown04);
-		raw->Add(player->Unknown08);
-		raw->Add(player->Unknown0C);
+		raw->Add_Data(player->ObjectID);
+		raw->Add_Data(player->Unknown04);
+		raw->Add_Data(player->Unknown08);
+		raw->Add_Data(player->Unknown0C);
 	}
 	return(raw);
 }
@@ -66,7 +66,7 @@ int FindMemberPacketClass::Get_Data_Size()
 	return(size);
 }
 
-int FindMemberPacketClass::Print(char *buffer, int len)
+int FindMemberPacketClass::Get_Debug_String(char *buffer, int len)  // NAME 5 thunk confirmed [buffer 2, len 2]; was Print
 {
 	return(_snprintf(buffer, len, "%s {NumPlayers=%d}", NumPlayers));
 }
@@ -81,4 +81,6 @@ int FindMemberPacketClass::Print(char *buffer, int len)
 **	* Print passes NumPlayers where its format wants the name first (the client's own slip: four arguments).
 **	* The object also holds std::list's out-of-line ~list body (0x886B60), erase (0x886BD0) and the
 **	  iterator's post-increment (0x886C20).
+**	* The destructor's delete loop steps with ++it and empties the list with clear(): the client's inline erase
+**	  with its out-of-line it++ (0x886C20), with no dead read (DV1, run 2026-12-04; workflow.md §3.9's form).
 */

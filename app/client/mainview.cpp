@@ -201,7 +201,7 @@ void MainViewClass::Init()
 	StarScene->Set_Fog_Enable(false);
 	Scene->Set_Fog_Enable(false);
 	Unknown118->Set_Fog_Enable(false);
-	Orbitals = new OrbitalManager(Get_Client(), new MainViewOrbitalCallbackClass(this));
+	Orbitals = new OrbitalManagerClass(Get_Client(), new MainViewOrbitalCallbackClass(this));
 	for (int i = 0; i < 4; i++) {
 		Unknown144[i] = Create_NEW(new LightClass(LightClass::DIRECTIONAL));
 		Unknown144[i]->Set_Ambient(Vector3(0.0f, 0.0f, 0.0f));
@@ -306,28 +306,28 @@ void MainViewClass::Init_Interface()
 	settings_ini.Load("settings.ini");
 	G_ASSERT(settings_ini.Is_Loaded());
 	FrameInterfaceClass *object = new FrameInterfaceClass(this, Unknown24);
-	object->Unknown_54();
+	object->One_Time();
 	object->Activate();
 	Unknown_6B4940(object);
 	REF_PTR_RELEASE(object);
 	Cpit = new CockpitInterface(this, LayerClass(Unknown1C, Unknown20.Peek()));
-	Cpit->Unknown_54();
+	Cpit->One_Time();
 	Unknown_6B4940(Cpit);
 	Unknown1D4 = new BuffInterface(this, LayerClass(Unknown1C, Unknown20.Peek()));
-	Unknown1D4->Unknown_54();
+	Unknown1D4->One_Time();
 	Unknown_6B4940(Unknown1D4);
 	Group = new GroupInterface(Client);
-	Group->Unknown_54();
-	Group->Unknown_7C(this, 0);
+	Group->One_Time();
+	Group->Change_View(this, 0);
 	Unknown1E4 = new PlayerTradeInterface(Client);
-	Unknown1E4->Unknown_54();
-	Unknown1E4->Unknown_7C(this, 0);
-	BackInterface = new BackInterfaceClass(this, Unknown110);
-	BackInterface->Unknown_54();
+	Unknown1E4->One_Time();
+	Unknown1E4->Change_View(this, 0);
+	BackInterface = new BackgroundInt(this, Unknown110);
+	BackInterface->One_Time();
 	BackInterface->Activate();
 	Unknown_6B4940(BackInterface);
-	Debris = new DebrisInterfaceClass(this, Scene, settings_ini);
-	Debris->Unknown_54();
+	Debris = new DebrisInt(this, Scene, settings_ini);
+	Debris->One_Time();
 	Debris->Activate();
 	Unknown_6B4940(Debris);
 }
@@ -2010,8 +2010,8 @@ void MainViewClass::Unknown_513B90(unsigned sector)
 	Wind.Z = ini.Get_Float("GENERAL", "WINDZ", 0.0f);
 	Wind *= 3600.0f;
 }
-void MainViewClass::Unknown_513CD0(int mode) { Debris->Set_Mode(mode); }
-int MainViewClass::Unknown_513D00() { return(Debris->Mode); }
+void MainViewClass::Set_Debris_Mode(unsigned int mode) { Debris->Set_Mode(mode); }
+unsigned int MainViewClass::Get_Debris_Mode() { return(Debris->Mode); }
 void MainViewClass::Set_Debris_Density(float value) { Debris->Set_Density(value); }
 
 float MainViewClass::Get_Debris_Density() { return(true ? Debris->Unknown_53E0B0() : 0.0f); }	// the float getters tail-jump (jmp) as the client only through a ternary; plain gives call / ret (workflow.md 3.9 ro_proxy.cpp)
@@ -2190,22 +2190,22 @@ void MainViewClass::On_View_Mode_Changed(int oldmode, int newmode)
 void MainViewClass::Unknown_5141A0()
 {
 	Cpit->Activate();
-	((ViewUnknown34Class *)Unknown1D4)->Activate();
-	((ViewUnknown34Class *)Group)->Activate();
+	((DialogBoxInterface *)Unknown1D4)->Activate();
+	((DialogBoxInterface *)Group)->Activate();
 }
 
 void MainViewClass::Unknown_5141E0()
 {
 	Cpit->Deactivate();
-	((ViewUnknown34Class *)Unknown1D4)->Deactivate();
-	((ViewUnknown34Class *)Group)->Deactivate();
+	((DialogBoxInterface *)Unknown1D4)->Deactivate();
+	((DialogBoxInterface *)Group)->Deactivate();
 }
 
 void MainViewClass::Unknown_514220()
 {
 	Cpit->Deactivate();
-	((ViewUnknown34Class *)Unknown1D4)->Deactivate();
-	((ViewUnknown34Class *)Group)->Deactivate();
+	((DialogBoxInterface *)Unknown1D4)->Deactivate();
+	((DialogBoxInterface *)Group)->Deactivate();
 	Unknown1E4->Deactivate();
 }
 
@@ -2374,7 +2374,7 @@ void MainViewClass::Unknown_18(bool arg)
 **	97 functions, appfile.py show app\client\mainview.cpp). The zone loader 0x5137F0 sits on the
 **	client's FAIL_IF lines 1974 / 1981 / 1983 (the lines above are left empty for the functions not yet rebuilt), with its
 **	neighbour 0x513B90 (gas%04d.ini's wind) after it, and 0x513700 (the stars, orbital%04d.ini) before it (HN2:
-**	clienttest's fake main view carries a StarField and an OrbitalManager for it).
+**	clienttest's fake main view carries a StarField and an OrbitalManagerClass for it).
 **	Client->Unknown_18() is ClientClass's slot +0x18 (0 in the base, 0x7268E0); SpaceClientClass's override returns the
 **	SpaceClientClass ('!sclient'). Its +0x1320 byte is LandClass::Create_Land's flag.
 **

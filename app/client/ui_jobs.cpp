@@ -53,8 +53,8 @@ static const char *Unknown_B8077C[] = { "not used", "exit", "exit_button", "butt
 static const char *Text_Names[] = { "ITEM_NAME_JNEWS00", "" };	// NAME 3 agree qwen+sonnet; was Unknown_B807A8: neutral (D10)
 
 // @0x5A1170
-UIJobsClass::UIJobsClass(SpaceClientClass *client) :
-	Unknown5BB320Class(new UIMeshClass("JNEWS00", true), client),
+JobsInterface::JobsInterface(SpaceClientClass *client) :
+	MeshInterfaceClass(new UIMeshClass("JNEWS00", true), client),
 	ListSlider(NULL),
 	FirstRow(0),
 	Unknown0B8(0),
@@ -93,7 +93,7 @@ UIJobsClass::UIJobsClass(SpaceClientClass *client) :
 
 
 // @0x5A1540
-UIJobsClass::~UIJobsClass()
+JobsInterface::~JobsInterface()
 {
 	G_ASSERT(State == UI_CLOSED);
 	if (ListSlider) {
@@ -105,7 +105,7 @@ UIJobsClass::~UIJobsClass()
 }
 
 // @0x5A1760
-void UIJobsClass::Unknown_54()
+void JobsInterface::One_Time()
 {
 	for (int id = 1; id < 11; id++) {
 		RefCountPtr<RenderObjClass> robj = Create_Get(InterfaceMesh->Peek_Object()->Get_Sub_Object_By_Name(Unknown_B8077C[id]));
@@ -142,7 +142,7 @@ void UIJobsClass::Unknown_54()
 	Unknown64.Unknown_6870E0(ListSlider, 0x16, View, 1, 0);
 	Unknown_5BB4F0(ListSlider);
 	Unknown0B0 = Create_Get(new UIInvRobjStripClass(Client->As_Space_Client(), InterfaceMesh->Peek_Object(), 1, "JNEWS00.C00", 0x12));
-	Unknown0B0->Unknown_54();
+	Unknown0B0->One_Time();
 	KeyList.Add(KernelEventClass(0x1B), (void *)2);
 	RefCountPtr<RenderObjClass> tutorial = Create_Get(InterfaceMesh->Peek_Object()->Get_Sub_Object_By_Name("tutorial"));
 	if (tutorial) {
@@ -152,18 +152,18 @@ void UIJobsClass::Unknown_54()
 }
 
 // @0x5A2010
-void UIJobsClass::Unknown_7C(UIViewClass *view, bool arg)
+void JobsInterface::Change_View(UIViewClass *view, bool arg)  // NAME 1 neutral
 {
-	Unknown5BB320Class::Unknown_7C(view, arg);
+	MeshInterfaceClass::Change_View(view, arg);
 	if (Unknown0B0) {
-		Unknown0B0->Unknown_7C(view, false);
+		Unknown0B0->Change_View(view, false);
 	}
 }
 
 // (the player id through client.h's Get_Unknown1138(), the accessor 0x74EDB0 reads; BD3, was an inline helper of this file)
 
 // @0x5A2050
-void UIJobsClass::Activate()
+void JobsInterface::Activate()
 {
 	SpaceClientClass *sclient = Client->As_Space_Client();
 	if (State == UI_CLOSED) {
@@ -174,12 +174,12 @@ void UIJobsClass::Activate()
 		CurrentCategory = -1;
 		SortReversed = false;
 		Unknown_5A32B0();
-		Unknown0B0->Unknown_7C(View, true);
+		Unknown0B0->Change_View(View, true);
 		if (sclient->StarbaseView) {
 			sclient->StarbaseView->Unknown_69DC40();
 		}
-		Unknown5BB320Class::Activate();
-		Refresh_Rows();
+		MeshInterfaceClass::Activate();
+		Update_Slots();
 		Unknown_5A3890();
 		sclient->Unknown_744560(0x1B);
 		sclient->Send_Packet(&StarbaseReqPacketClass(sclient->Get_Unknown1138(), 6, 0));
@@ -188,7 +188,7 @@ void UIJobsClass::Activate()
 }
 
 // @0x5A2480
-void UIJobsClass::Deactivate()
+void JobsInterface::Deactivate()
 {
 	SpaceClientClass *sclient = Client->As_Space_Client();
 	if (State == UI_OPEN) {
@@ -198,20 +198,20 @@ void UIJobsClass::Deactivate()
 		}
 		sclient->Send_Packet(&StarbaseReqPacketClass(sclient->Get_Unknown1138(), 9, 0));
 		Unknown0B0->Deactivate();
-		Unknown5BB320Class::Deactivate();
+		MeshInterfaceClass::Deactivate();
 		sclient->Unknown_744560(0x1C);
 	}
 }
 
 // @0x5A2560
-void UIJobsClass::Unknown_60()
+void JobsInterface::Update_Render()
 {
-	Update_Scroll_Position();
-	Unknown5BB320Class::Unknown_60();
+	Update_List_Slider();
+	MeshInterfaceClass::Update_Render();
 }
 
 // @0x5A25B0
-bool UIJobsClass::Process_Input(int key)
+bool JobsInterface::Process_Input(int key)
 {
 	if (!Unknown0C4) {
 		switch (key) {
@@ -245,7 +245,7 @@ bool UIJobsClass::Process_Input(int key)
 			case 19:
 			case 20:
 			case 21:
-				Select_Row(key - 12);
+				Process_Selection(key - 12);
 				return(true);
 			case 10:
 				Accept_Job();
@@ -352,7 +352,7 @@ bool UIJobsClass::Process_Input(int key)
 
 
 // @0x5A2730
-void UIJobsClass::Select_Row(int row)
+void JobsInterface::Process_Selection(int row)	// NAME 5 thunk confirmed; was Select_Row
 {
 	int index = FirstRow + row;
 	FAIL_IF(index >= (int)JobInfo.size()) return;
@@ -360,7 +360,7 @@ void UIJobsClass::Select_Row(int row)
 	int job_id = JobInfo[index]->Unknown44;	// NAME 3 agree qwen+sonnet
 	SelectedIndex = index;
 	SelectedJobId = job_id;
-	Refresh_Rows();
+	Update_Slots();
 	Unknown_5A3240();
 	Client->As_Space_Client()->Send_Packet(&StarbaseReqPacketClass(Client->As_Space_Client()->Get_Unknown1138(), 7, JobInfo[SelectedIndex]->Unknown44));
 	Unknown0C4 = 2;
@@ -374,7 +374,7 @@ void UIJobsClass::Select_Row(int row)
 
 
 // @0x5A2900
-void UIJobsClass::Set_Description_Text(int index, bool show, const char *text)
+void JobsInterface::Set_Description_Text(int index, bool show, const char *text)
 {
 	const char *name = Text_Names[index]; RefCountPtr<FontSys> font = Create_Peek(TheFontManager->Get_Style(name, InterfaceMesh->Peek_Mesh_Object()));
 	FAIL_IF(!font) return;
@@ -383,7 +383,7 @@ void UIJobsClass::Set_Description_Text(int index, bool show, const char *text)
 }
 
 // @0x5A2A30
-void UIJobsClass::Set_Sort_Column(int column)
+void JobsInterface::Set_Sort_Column(int column)
 {
 	if (SortColumns[0] == column) {
 		SortReversed = !SortReversed;
@@ -396,7 +396,7 @@ void UIJobsClass::Set_Sort_Column(int column)
 }
 
 // @0x5A2AA0
-int UIJobsClass::Compare_Jobs(UIJobsInfoStruct *a, UIJobsInfoStruct *b, int column)
+int JobsInterface::Compare_Jobs(UIJobsInfoStruct *a, UIJobsInfoStruct *b, int column)
 {
 	int result = 0;
 	switch (column) {
@@ -438,7 +438,7 @@ int UIJobsClass::Compare_Jobs(UIJobsInfoStruct *a, UIJobsInfoStruct *b, int colu
 }
 
 // @0x5A2C50
-void UIJobsClass::Unknown_5A2C50()
+void JobsInterface::Unknown_5A2C50()
 {
 	Clear_Job_Info();
 	for (std::list<UIJobsInfoStruct *>::iterator it = Unknown0EC.begin(); it != Unknown0EC.end(); it++) {
@@ -479,11 +479,11 @@ void UIJobsClass::Unknown_5A2C50()
 			SelectedJobId = 0;
 		}
 	}
-	Refresh_Rows();
+	Update_Slots();
 }
 
 // @0x5A2FB0
-void UIJobsClass::Highlight_Row(int row)
+void JobsInterface::Highlight_Row(int row)
 {
 	if (SelectedIndex == FirstRow + row) {
 		RowTexts[row].Type->Set_Has_Focus(true);
@@ -499,7 +499,7 @@ void UIJobsClass::Highlight_Row(int row)
 }
 
 // @0x5A3090
-void UIJobsClass::Refresh_Rows()
+void JobsInterface::Update_Slots()
 {
 	for (int i = 0; i < 10; i++) {
 		unsigned int index = FirstRow + i;
@@ -521,7 +521,7 @@ void UIJobsClass::Refresh_Rows()
 }
 
 // @0x5A3240
-void UIJobsClass::Unknown_5A3240()
+void JobsInterface::Unknown_5A3240()
 {
 	if (SelectedIndex >= 0) {
 		Unknown0F8[10]->Enable(true);
@@ -534,34 +534,34 @@ void UIJobsClass::Unknown_5A3240()
 }
 
 // @0x5A32B0
-void UIJobsClass::Unknown_5A32B0()
+void JobsInterface::Unknown_5A32B0()
 {
-	Set_Slider_Range(0);
+	Setup_List_Slider(0);
 	Unknown_5A3930(NULL, NULL, NULL);
 	Unknown0F8[10]->Enable(false);
-	Refresh_Rows();
+	Update_Slots();
 	Unknown_5A3240();
 }
 
 // @0x5A3390
-void UIJobsClass::Set_Slider_Range(int count)
+void JobsInterface::Setup_List_Slider(int count)	// NAME 5 thunk confirmed; was Set_Slider_Range
 {
 	ListSlider->Set_Range((float)count, 10.0f, true);
-	Update_Scroll_Position();
+	Update_List_Slider();
 }
 
 // @0x5A3400
-void UIJobsClass::Update_Scroll_Position()
+void JobsInterface::Update_List_Slider()	// NAME 5 thunk confirmed; was Update_Scroll_Position
 {
 	int top = (int)ListSlider->Get_Value();
 	if (FirstRow != top) {
 		FirstRow = top;
-		Refresh_Rows();
+		Update_Slots();
 	}
 }
 
 // @0x5A3440
-void UIJobsClass::Unknown_5A3440(int category)
+void JobsInterface::Unknown_5A3440(int category)  // NAME 1 neutral
 {
 	if (CurrentCategory == category) {
 		return;
@@ -594,7 +594,7 @@ void UIJobsClass::Unknown_5A3440(int category)
 }
 
 // @0x5A36F0
-void UIJobsClass::Accept_Job()
+void JobsInterface::Accept_Job()
 {
 	if (SelectedIndex >= 0 && SelectedIndex < (int)JobInfo.size()) {
 		Client->As_Space_Client()->Send_Packet(&StarbaseReqPacketClass(Client->As_Space_Client()->Get_Unknown1138(), 8, JobInfo[SelectedIndex]->Unknown44));
@@ -603,7 +603,7 @@ void UIJobsClass::Accept_Job()
 }
 
 // @0x5A37D0
-void UIJobsClass::Clear_Job_Info()
+void JobsInterface::Clear_Job_Info()
 {
 	for (std::vector<UIJobsInfoStruct *>::iterator it = JobInfo.begin(); it != JobInfo.end(); it++) {
 		delete *it;
@@ -612,7 +612,7 @@ void UIJobsClass::Clear_Job_Info()
 }
 
 // @0x5A3890
-void UIJobsClass::Unknown_5A3890()
+void JobsInterface::Unknown_5A3890()
 {
 	for (std::list<UIJobsInfoStruct *>::iterator it = Unknown0EC.begin(); it != Unknown0EC.end(); it++) {
 		delete *it;
@@ -621,7 +621,7 @@ void UIJobsClass::Unknown_5A3890()
 }
 
 // @0x5A3930
-void UIJobsClass::Unknown_5A3930(const char *title, const char *detail, const char *item)
+void JobsInterface::Unknown_5A3930(const char *title, const char *detail, const char *item)  // NAME 1 neutral
 {
 	RefCountPtr<FontSys> title_text = Create_Peek(TheFontManager->Get_Style("JOB_TITLE_JNEWS00", InterfaceMesh->Peek_Object()));
 	if (title && *title) {
@@ -644,18 +644,18 @@ void UIJobsClass::Unknown_5A3930(const char *title, const char *detail, const ch
 }
 
 // @0x5A3AF0
-void UIJobsClass::Unknown_5A3AF0()
+void JobsInterface::Unknown_5A3AF0()
 {
 	if (CurrentCategory >= 0) {
 		Unknown_5A2C50();
-		Refresh_Rows();
-		Set_Slider_Range(JobInfo.size());
+		Update_Slots();
+		Setup_List_Slider(JobInfo.size());
 		FirstRow = (int)ListSlider->Get_Value();
 	}
 }
 
 // @0x5A3BC0
-void UIJobsClass::Unknown_5A3BC0(JobListPacketClass *packet)
+void JobsInterface::Unknown_5A3BC0(JobListPacketClass *packet)  // NAME 1 neutral
 {
 	for (std::vector<JobStruct *>::iterator it = packet->JobList.begin(); it != packet->JobList.end(); it++) {
 		JobStruct *job = *it;
@@ -673,7 +673,7 @@ void UIJobsClass::Unknown_5A3BC0(JobListPacketClass *packet)
 }
 
 // @0x5A3F10
-void UIJobsClass::On_Job_Description(JobDescriptionPacketClass *packet)
+void JobsInterface::On_Job_Description(JobDescriptionPacketClass *packet)
 {
 	if (packet->StillAvail) {
 		Unknown_5A3930(packet->Title, packet->Description, JobInfo[SelectedIndex]->Unknown34.c_str());
@@ -799,10 +799,10 @@ void UIJobsClass::On_Job_Description(JobDescriptionPacketClass *packet)
 
 
 // Two codeless layers over 0x5A3AF0 for On_Job_Accept_Reply 0x5A3FB0 (budget devices, run 2026-12-02 N25): the client calls 0x5A3AF0 out of line after the job is removed and expands it at the end; the outer layer's dead size() reads cut the nested call
-static inline void Refresh_Job_List(UIJobsClass *self) { self->Unknown_5A3AF0(); }	// NAME 2 builder [self 2 builder]: a layer over 0x5A3AF0 (budget device)
-static inline void Refresh_Job_List_After_Delete(UIJobsClass *self) { Refresh_Job_List(self); self->Unknown0EC.size(); self->Unknown0EC.size(); self->Unknown0EC.size(); self->Unknown0EC.size(); }	// device (D302): inline-helper, holds 0x5A3FB0; device (D302): dead-read x4, holds 0x5A3FB0	// NAME 2 builder [self 2 builder]: four dead size() reads cut 0x5A3AF0 out of line (lever (d))
+static inline void Refresh_Job_List(JobsInterface *self) { self->Unknown_5A3AF0(); }	// NAME 2 builder [self 2 builder]: a layer over 0x5A3AF0 (budget device)
+static inline void Refresh_Job_List_After_Delete(JobsInterface *self) { Refresh_Job_List(self); self->Unknown0EC.size(); self->Unknown0EC.size(); self->Unknown0EC.size(); self->Unknown0EC.size(); }	// device (D302): inline-helper, holds 0x5A3FB0; device (D302): dead-read x4, holds 0x5A3FB0	// NAME 2 builder [self 2 builder]: four dead size() reads cut 0x5A3AF0 out of line (lever (d))
 // (inline in 0x5A3FB0 and 0x5A4430: no copy of its own in the client)
-inline void UIJobsClass::Remove_Job(int job_id)
+inline void JobsInterface::Remove_Job(int job_id)
 {
 	for (std::list<UIJobsInfoStruct *>::iterator it = Unknown0EC.begin(); it != Unknown0EC.end(); ++it) {
 		UIJobsInfoStruct *job = *it;
@@ -820,7 +820,7 @@ inline void UIJobsClass::Remove_Job(int job_id)
 
 // The job's removal written here (Remove_Job, then 0x5A3AF0 behind two layers) so the list's erase inlines with its own _P++ out of line (0x5A4A50), as the client
 // @0x5A3FB0
-void UIJobsClass::On_Job_Accept_Reply(JobAcceptReplyPacketClass *packet)
+void JobsInterface::On_Job_Accept_Reply(JobAcceptReplyPacketClass *packet)
 {
 	RefCountPtr<FontSys> jobtitle = Create_Peek(TheFontManager->Get_Style("JOB_TITLE_JNEWS00", InterfaceMesh->Peek_Object()));
 	FAIL_IF(!jobtitle) return;
@@ -875,7 +875,7 @@ void UIJobsClass::On_Job_Accept_Reply(JobAcceptReplyPacketClass *packet)
 }
 
 // @0x5A4430
-void UIJobsClass::On_Job_Delete(int job_id)
+void JobsInterface::On_Job_Delete(int job_id)
 {
 	Remove_Job(job_id);
 	Unknown_5A3AF0();
@@ -908,7 +908,7 @@ void UIJobsClass::On_Job_Delete(int job_id)
 
 
 // @0x5A45A0
-int UIJobsClass::Get_Category_Button_ID(int category)
+int JobsInterface::Get_Category_Button_ID(int category)
 {
 	switch (category) {
 		case 0:

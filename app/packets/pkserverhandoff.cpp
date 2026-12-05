@@ -2,7 +2,7 @@
 #include "pkserverhandoff.h"
 #include <stdio.h>
 #include "..\shared\auth_product.h"
-ServerHandoffPacketClass::ServerHandoffPacketClass(const TicketClass &ticket, const std::string &source_sector,
+ServerHandoffPacketClass::ServerHandoffPacketClass(const CharacterTicketClass &ticket, const std::string &source_sector,  // NAME 2 builder [ticket 2, source_sector 2]
 	const std::string &source_system, const std::string &name, const std::string &system) :
 	Ticket(ticket),
 	Source_Sector(source_sector),
@@ -15,21 +15,21 @@ ServerHandoffPacketClass::ServerHandoffPacketClass(const TicketClass &ticket, co
 ServerHandoffPacketClass::ServerHandoffPacketClass(PacketClass *raw) :
 	Ticket(0)
 {
-	raw->Get((Unknown_PacketDataClass *)&Ticket);
-	raw->Get(&Source_Sector);
-	raw->Get(&Source_System);
-	raw->Get(&Name);
-	raw->Get(&System);
+	raw->Get_Data((Unknown_PacketDataClass *)&Ticket);
+	raw->Get_Data(&Source_Sector);
+	raw->Get_Data(&Source_System);
+	raw->Get_Data(&Name);
+	raw->Get_Data(&System);
 }
 
 PacketClass *ServerHandoffPacketClass::Encode()
 {
 	PacketClass *raw = new PacketClass(58, Get_Data_Size());
-	raw->Add((Unknown_PacketDataClass &)Ticket);
-	raw->Add(Source_Sector);
-	raw->Add(Source_System);
-	raw->Add(Name);
-	raw->Add(System);
+	raw->Add_Data((Unknown_PacketDataClass &)Ticket);
+	raw->Add_Data(Source_Sector);
+	raw->Add_Data(Source_System);
+	raw->Add_Data(Name);
+	raw->Add_Data(System);
 	return(raw);
 }
 
@@ -39,7 +39,7 @@ int ServerHandoffPacketClass::Get_Data_Size()
 		PacketClass::Get_Size(Source_System) + PacketClass::Get_Size(Name) + PacketClass::Get_Size(System));
 }
 
-int ServerHandoffPacketClass::Print(char *buffer, int)
+int ServerHandoffPacketClass::Get_Debug_String(char *buffer, int)  // NAME 5 thunk confirmed [buffer 2]; was Print
 {
 	return(sprintf(buffer, "%s", "Server_Handoff { Dest Sector=%d  Name=%s  System=%s --- Source Sector=%s  Source System=%s}",
 		Ticket.Unknown18, Name.c_str(), System.c_str(), Source_Sector.c_str(), Source_System.c_str()));

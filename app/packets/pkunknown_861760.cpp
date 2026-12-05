@@ -11,11 +11,11 @@ GameEditorPositionalUpdatePacketClass::GameEditorPositionalUpdatePacketClass(int
 
 GameEditorPositionalUpdatePacketClass::GameEditorPositionalUpdatePacketClass(PacketClass *raw)
 {
-	raw->Get(&GameID, sizeof(GameID));
+	raw->Get_Data(&GameID, sizeof(GameID));
 	Quaternion rotation;
-	raw->Get(&rotation, sizeof(rotation));
+	raw->Get_Data(&rotation, sizeof(rotation));
 	Vector3 position;
-	raw->Get(&position, sizeof(position));
+	raw->Get_Data(&position, sizeof(position));
 	Transform = Matrix3D(rotation, position);
 }
 
@@ -24,9 +24,9 @@ PacketClass *GameEditorPositionalUpdatePacketClass::Encode()
 	PacketClass *raw = new PacketClass(30002, Get_Data_Size());
 	Quaternion rotation = Build_Quaternion(Transform);
 	Vector3 position = Transform.Get_Translation();
-	raw->Add(&GameID, sizeof(GameID));
-	raw->Add(&rotation, sizeof(rotation));
-	raw->Add(&position, sizeof(position));
+	raw->Add_Data(&GameID, sizeof(GameID));
+	raw->Add_Data(&rotation, sizeof(rotation));
+	raw->Add_Data(&position, sizeof(position));
 	return(raw);
 }
 
@@ -35,7 +35,7 @@ int GameEditorPositionalUpdatePacketClass::Get_Data_Size()
 	return(sizeof(GameID) + sizeof(Quaternion) + sizeof(Vector3));
 }
 
-int GameEditorPositionalUpdatePacketClass::Print(char *buffer, int)
+int GameEditorPositionalUpdatePacketClass::Get_Debug_String(char *buffer, int)  // NAME 5 thunk confirmed [buffer 2]; was Print
 {
 	return(sprintf(buffer, "%s {GameID=%d}", "GameEditorPositionalUpdate", GameID));
 }

@@ -19,7 +19,7 @@
 #include "..\pk.h"
 
 // opcode 30000 (0x7530, ?): vtable 0xB08F78, constructor 0x85F2C0, 0x10 bytes
-class GameEditorLoginPacketClass : public UnknownPacketBaseClass  // NAME 5: thunk order A, binary.md 5.11
+class GameEditorLoginPacketClass : public VirtualPacketClass  // NAME 5: thunk order A, binary.md 5.11
 {
 public:
 	GameEditorLoginPacketClass(int editor_protocol_version);	// 0x85F250
@@ -27,24 +27,24 @@ public:
 	virtual PacketClass *Encode();	// +0x04 0x85F370  // NAME 5: thunk order confirmed, binary.md 5.11
 	virtual bool Process_Packet(void *client);	// +0x08 0x867F20 (clientstub.cpp l.86)
 	virtual int Get_Data_Size();	// +0x0C 0x85F430
-	virtual int Print(char *buffer, int len);	// +0x10 0x85F450
+	virtual int Get_Debug_String(char *buffer, int len);	// +0x10 0x85F450  // NAME 5 thunk confirmed [buffer 2, len 2]; was Print
 
 	int EditorProtocolVersion;	// +0x0C  // NAME 2 gen: the client's Print text 'EditorProtocolVersion='
 };
 
 // opcode 30001 (0x7531, ?): vtable 0xB08FA8, constructor 0x85F480, 0xC bytes
-class GameEditorLogoutPacketClass : public UnknownPacketBaseClass  // NAME 5: thunk order A, binary.md 5.11
+class GameEditorLogoutPacketClass : public VirtualPacketClass  // NAME 5: thunk order A, binary.md 5.11
 {
 public:
 	GameEditorLogoutPacketClass(PacketClass *raw);	// 0x85F480
 	virtual PacketClass *Encode();	// +0x04 0x85F510  // NAME 5: thunk order confirmed, binary.md 5.11
 	virtual bool Process_Packet(void *client);	// +0x08 0x868190 (clientstub.cpp l.125)
 	virtual int Get_Data_Size();	// +0x0C 0x85F5A0
-	virtual int Print(char *buffer, int len);	// +0x10 0x85F5C0
+	virtual int Get_Debug_String(char *buffer, int len);	// +0x10 0x85F5C0  // NAME 5 thunk confirmed [buffer 2, len 2]; was Print
 
 };
 // 0x7543 (30019, not in the packet switch: sent only): vtable 0xB08FD8, constructor 0x85F660, 0x10 bytes
-class GameEditorProtocolVersionPacketClass : public UnknownPacketBaseClass  // NAME 5: thunk order A, binary.md 5.11
+class GameEditorProtocolVersionPacketClass : public VirtualPacketClass  // NAME 5: thunk order A, binary.md 5.11
 {
 public:
 	GameEditorProtocolVersionPacketClass(unsigned int server_protocol_version);	// 0x85F5F0
@@ -52,7 +52,7 @@ public:
 	virtual PacketClass *Encode();	// +0x04 0x85F710  // NAME 5: thunk order confirmed, binary.md 5.11
 	virtual bool Process_Packet(void *client);	// +0x08 0x85F820
 	virtual int Get_Data_Size();	// +0x0C 0x85F7D0
-	virtual int Print(char *buffer, int len);	// +0x10 0x85F7F0
+	virtual int Get_Debug_String(char *buffer, int len);	// +0x10 0x85F7F0  // NAME 5 thunk confirmed [buffer 2, len 2]; was Print
 
 	unsigned int ServerProtocolVersion;	// +0x0C (4 bytes as they are)  // NAME 2 gen: the client's Print text 'ServerProtocolVersion='
 };

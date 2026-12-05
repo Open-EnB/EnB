@@ -110,7 +110,7 @@ inline void CharacterViewClass::Unknown_Inline_Platform()
 
 
 
-#include "ui_combobox.h"	// (ui_registration.h's members use UIComboBoxClass)
+#include "ui_combobox.h"	// (ui_registration.h's members use ComboboxInterface)
 #include "textgadg.h"
 #include "gd_uimesh.h"
 
@@ -266,13 +266,13 @@ void CharacterViewClass::Init_Interface()
 			CurrentInterface = new AvatarSelectionInterface(this, *Unknown074);
 			break;
 		case 3:
-			CurrentInterface = new Unknown574710InterfaceClass(this, Unknown074);
+			CurrentInterface = new Unknown574710InterfaceClass(this, *Unknown074);
 			break;
 		case 4:
-			CurrentInterface = new AvatarCreationInterface(this, Unknown074, 0);
+			CurrentInterface = new AvatarCreationInterface(this, *Unknown074, 0);
 			break;
 		case 5:
-			CurrentInterface = new ShardInterface(this, Unknown074);
+			CurrentInterface = new ShardInterface(this, *Unknown074);
 			break;
 		case 6:
 			CurrentInterface = new Unknown622180InterfaceClass(this, Unknown074, PreviousMode == 5, 0);
@@ -293,10 +293,10 @@ void CharacterViewClass::Init_Interface()
 			CurrentInterface = new RegistrationInterface(this, Unknown074, 3);
 			break;
 	}
-	CurrentInterface->Unknown_54();
+	CurrentInterface->One_Time();
 	Unknown_6B4940(CurrentInterface);
-	(Unknown14->Unknown_08())->Mouse->Unknown_515400();
-	LoginTaskClass *task = Unknown14->Unknown_08(); task->Mouse->Set_Cursor(2);	// NAME 2 builder: the login task (KernelTaskClass slot +0x08)
+	(Unknown14->As_Login_Task())->Mouse->Unknown_515400();
+	LoginTaskClass *task = Unknown14->As_Login_Task(); task->Mouse->Set_Cursor(2);	// NAME 2 builder: the login task (KernelTaskClass slot +0x08)
 }
 
 // 0x679510: Shutdown, as calls to the file's own helpers (inlined; the client calls the deque's pop_front
@@ -487,7 +487,7 @@ void CharacterViewClass::Unknown_67A300()
 {
 	if (CurrentInterface) {
 		Unknown_18(false);
-		CurrentInterface->Unknown_7C(NULL, 0);
+		CurrentInterface->Change_View(NULL, 0);
 		REF_PTR_RELEASE(CurrentInterface);
 	}
 }
@@ -874,7 +874,7 @@ bool CharacterViewClass::Unknown_67B2B0()
 		int button = Unknown34->Unknown_5890B0("YES_NO");
 		if (button == 1) {
 			Unknown34->Deactivate();
-			(Unknown14->Unknown_08())->Quit();
+			(Unknown14->As_Login_Task())->Quit();
 		} else if (button > 1) {
 			Unknown34->Deactivate();
 			Unknown228 = false;

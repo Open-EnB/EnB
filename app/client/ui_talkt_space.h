@@ -12,9 +12,9 @@ class SpaceTalkTreeInterface : public TalkTreeInterface  // NAME 5: thunk order 
 public:
 	SpaceTalkTreeInterface(SpaceClientClass *client);				// 0x64F310
 	~SpaceTalkTreeInterface();							// 0x64F390 (slot 0x64F360)
-	virtual void Unknown_54();							// +0x54 0x64F430
+	virtual void One_Time();							// +0x54 0x64F430  // NAME 5 thunk confirmed; was Unknown_54: 6 of 8 hierarchy slots land, chance 4.6e-9 (FS 2026-12-04); hash-identical to Use_Time: the code (the base calls the set-up slot +0x10, MFDInterface's is a set-up body) chooses
 	virtual void Deactivate();							// +0x5C 0x64F4F0	// NAME 5 thunk confirmed; was Unknown_5C
-	virtual void Unknown_60();							// +0x60 0x64F600
+	virtual void Update_Render();							// +0x60 0x64F600  // NAME 5 thunk confirmed; was Unknown_60: 19 of 25 hierarchy slots land, chance 3.7e-20 (FS 2026-12-04); hash-identical to Kill_Clear_Gadget: the code (a per-frame update) chooses
 	virtual void Process_Packet(TalkTreePacketClass *packet);	// +0x90 0x64F520  // NAME 5 thunk [packet 3 agree]: the base's / thunk order probable, binary.md 5.11
 
 	void Update_Avatar();								// 0x64F630 (0x64F600, while Active)	// NAME 5 thunk probable; was Unknown_64F630

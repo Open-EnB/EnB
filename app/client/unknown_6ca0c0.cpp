@@ -37,15 +37,7 @@ char Random_Letter()	// NAME 2: random ASCII alphanumeric for FONT_EFFECT_RANDLE
 	return c;
 }
 
-// The text as drawn after a change (the effects that rebuild the string: RANDLETTER, STAY, STRETCH share the tail).
-static void Rebuild_Texture(FontSys *style, char *buffer, bool reset_spacing)
-{
-	if (reset_spacing) {
-		style->Font.Peek()->XSpacing = style->Font.Peek()->MinXSpacing;	// the client stores XSpacing (+0xD28) from MinXSpacing (+0xD2C) directly
-	}
-	style->Unknown4C4 = style->TextTexture.Unknown_6D8DC0(&style->Font, buffer, 0);
-}
-// RANDLETTER's and REVERT's "..." through fontsys.h's Append_Ellipsis (the client calls the += copy's Get_Length out of line, 0x6CAC4E, as 0x6D676E); STRETCH's is written out: the client inlines it whole there
+// RANDLETTER's, STRETCH's and STAY's "..." through fontsys.h's Append_Ellipsis (the client calls the += copy's Get_Length out of line, 0x6CAC4E, as 0x6D676E; STRETCH's inlines whole, the same bytes as written out). The texture rebuilds (XSpacing from MinXSpacing at +0xD28, then 0x6D8DC0 on +0x2D0) are written out at their three sites
 
 
 // NOT EXACT 0x6CA0C0: worked toward the client's bytes (FX1 / FX, runs 2026-11-20 and -21; FS 2026-11-22; B1 2026-11-27: the clamps and products read from the compares, notes at the end): case order, branch senses, the "..." layer (RANDLETTER / STAY; fontsys.h's Append_Ellipsis since C63), STAY's buffer local (pushed to 0x6D8DC0 and String_Pixel_Width, 0x6CC3B8 / 0x6CC3D3)
@@ -59,7 +51,7 @@ void FontSys::Update_Effect(EffectInfoStruct *effect)
 	// Unknown270 is the effect clock (ms), Unknown274[0] its value at the last step. Unknown274[2], [3], [4], [5], [10]
 	// are per-effect elapsed times, [7] is 1 on an effect's first step, [11] the STAY wait. Unknown254[k] = 2 marks a
 	// property changed (0 the shake offset, 1 the color, 2 the rotation, 3 the alpha, 4 the scale, 5 the spacing).
-	// IsComplete is 'complete' (Is_Complete), Unknown4C5 cleared means the mesh must be rebuilt.
+	// IsComplete is 'complete' (Is_Complete, stored through Set_Complete), Unknown4C5 cleared means the mesh must be rebuilt.
 	int now = style->Unknown270;
 	int delta = now - style->Unknown274[0];
 	float &alpha = style->CurrentColor.Unknown0C;
@@ -75,7 +67,7 @@ void FontSys::Update_Effect(EffectInfoStruct *effect)
 		}
 		scale = (float)sin((float)style->Unknown274[3] * effect->Speed * 0.0062831f) * effect->Intensity + 1.0f;
 		style->Unknown254[4] = 2;
-		style->IsComplete = true;
+		Set_Complete(true);
 		style->Unknown4C5 = false;
 		break;
 	}
@@ -93,7 +85,7 @@ void FontSys::Update_Effect(EffectInfoStruct *effect)
 			alpha = ((float)period - phase) / half;
 		}
 		style->Unknown254[3] = 2;
-		style->IsComplete = true;
+		Set_Complete(true);
 		style->Unknown4C5 = false;
 		break;
 	}
@@ -106,11 +98,11 @@ void FontSys::Update_Effect(EffectInfoStruct *effect)
 		float angle = (float)style->Unknown274[2] * effect->Speed * 0.0062831f;
 		if (effect->Initial == effect->Intensity) {
 			rotation = (float)-cos(angle);
-			style->IsComplete = true;
+			Set_Complete(true);
 		} else {
 			if (angle > 1.5707963f) {
 				angle = 1.5707963f;
-				style->IsComplete = true;
+				Set_Complete(true);
 			}
 			if (effect->Initial < effect->Intensity) {
 				rotation = (float)-sin(angle);
@@ -144,7 +136,7 @@ void FontSys::Update_Effect(EffectInfoStruct *effect)
 			style->Unknown274[4] += delta;
 		}
 		if (alpha == effect->Intensity) {
-			style->IsComplete = true;
+			Set_Complete(true);
 		}
 		style->Unknown254[3] = 2;
 		style->Unknown4C5 = false;
@@ -222,14 +214,14 @@ void FontSys::Update_Effect(EffectInfoStruct *effect)
 
 		style->Append_Ellipsis(text);
 
-		char *buffer = text.Get_Buffer(text.Get_Length()); Rebuild_Texture(style, buffer, true);
+		char *buffer = text.Get_Buffer(text.Get_Length()); style->Font.Peek()->XSpacing = style->Font.Peek()->MinXSpacing; style->Unknown4C4 = style->TextTexture.Unknown_6D8DC0(&style->Font, buffer, 0);	// NAME 2 builder: the text 0x6D8DC0 prints
 		style->Unknown4C5 = false;
 		rect[0] = 0;
 		rect[1] = style->TextWidth = style->Font->String_Pixel_Width(buffer);
 		if (target > length) {
-			style->IsComplete = true;
+			Set_Complete(true);
 		} else {
-			style->IsComplete = false;
+			Set_Complete(false);
 		}
 		style->Unknown4C5 = false;
 		break;
@@ -273,10 +265,10 @@ void FontSys::Update_Effect(EffectInfoStruct *effect)
 						}
 					}
 				} else {
-					float extent = attach->Get_Bounding_Box().Extent.X;
+					AABoxClass bounds; bounds.Extent.X = attach->Get_Bounding_Box().Extent.X;	// NAME 2 builder: the attached sub-object's box; the client's 24-byte slot at [esp+0x24]: only Extent.X (0x30) is written (0x6CAE6B) and read (0x6CAE74); CYCLE's half shares the Center half
 					float width, height;
 					style->Unknown_6D5B10(width, height);
-					int box = (int)(extent * 1.9f);
+					int box = (int)(bounds.Extent.X * 1.9f);	// NAME 2 builder: the box's width on screen, 1.9 times its X extent
 					float box_width = (float)box;
 					if (width > box_width) {
 						float move = step / style->Unknown4DC;
@@ -303,24 +295,22 @@ void FontSys::Update_Effect(EffectInfoStruct *effect)
 		// toward Info.Target (screen fractions), relative to the object's position
 		style->Unknown4C5 = false;
 		float step = (float)delta * effect->Speed * 0.02f;
-		float x, y;
+		float x, y; Vector3 pos;	// NAME 2 builder [x, y, pos]: the way left to the target, and where the text is; the client keeps y in pos.Y ([esp+0x40]) in both arms and reads Get_Position's result through eax (0x6CB00B)
 		if (style->UseAbsolutePosition) {
-			x = style->Unknown464[0];
-			y = style->Unknown464[1];
+			pos.X = style->Unknown464.X;
+			pos.Y = style->Unknown464.Y;
 		} else {
-			Vector3 pos = style->Get_Position();
-			x = pos.X;
-			y = pos.Y;
+			pos = style->Get_Position();
 		}
-		x = style->Info.Target.X * 640.0f - x;
-		y = style->Info.Target.Y * 480.0f - y;
+		x = style->Info.Target.X * 640.0f - pos.X;
+		y = style->Info.Target.Y * 480.0f - pos.Y;
 		if (style->Position.X == x && style->Position.Y == y) {
-			style->IsComplete = true;
+			Set_Complete(true);
 			return;
 		}
 		style->Position.X = Approach(style->Position.X, x, step / style->Unknown4DC);
 		style->Position.Y = Approach(style->Position.Y, y, step / style->Unknown4E0);
-		style->IsComplete = false;
+		Set_Complete(false);
 		break;
 	}
 
@@ -343,7 +333,7 @@ void FontSys::Update_Effect(EffectInfoStruct *effect)
 			style->Unknown274[5] += delta;
 		}
 		if (scale == effect->Intensity) {
-			style->IsComplete = true;
+			Set_Complete(true);
 		}
 		style->Unknown254[4] = 2;
 		style->Unknown4C5 = false;
@@ -354,7 +344,7 @@ void FontSys::Update_Effect(EffectInfoStruct *effect)
 	case FONT_EFFECT_WIPE: {
 		// A clip of the texture rectangle growing (Intensity > 0) or shrinking from one side: WIPE by time,
 		// LETTER by the width of the letters shown so far.
-		style->IsComplete = false;
+		Set_Complete(false);
 		int amount;
 		if (effect->EffectType == FONT_EFFECT_WIPE) {
 			int value = (int)((float)style->Unknown270 * effect->Speed * 0.01f);
@@ -383,28 +373,28 @@ void FontSys::Update_Effect(EffectInfoStruct *effect)
 				old = style->TextRect[0];
 				rect[0] = (style->TextWidth - amount > 1) ? style->TextWidth - amount : 1;
 				style->TextRect[1] = style->TextWidth;
-				if (style->TextRect[0] == 1) style->IsComplete = true;
+				if (style->TextRect[0] == 1) Set_Complete(true);
 				if (old != style->TextRect[0]) style->Unknown4C5 = false;
 				break;
 			case FONT_DIRECTION_RIGHT:
 				old = style->TextRect[1];
 				rect[0] = 0;
 				rect[1] = (amount < style->TextWidth) ? amount : style->TextWidth;
-				if (rect[1] == style->TextWidth) style->IsComplete = true;
+				if (rect[1] == style->TextWidth) Set_Complete(true);
 				if (old != rect[1]) style->Unknown4C5 = false;
 				break;
 			case FONT_DIRECTION_UP:
 				old = style->TextRect[2];
 				rect[2] = (style->TextHeight - amount > 0) ? style->TextHeight - amount : 0;
 				rect[3] = style->TextHeight;
-				if (rect[2] == 0) style->IsComplete = true;
+				if (rect[2] == 0) Set_Complete(true);
 				if (old != rect[2]) style->Unknown4C5 = false;
 				break;
 			case FONT_DIRECTION_DOWN:
 				old = style->TextRect[3];
 				rect[2] = 0; if (amount >= style->TextHeight) amount = style->TextHeight;
 				rect[3] = amount;
-				if (amount == style->TextHeight) style->IsComplete = true;
+				if (amount == style->TextHeight) Set_Complete(true);
 				if (old != amount) style->Unknown4C5 = false;
 				break;
 			}
@@ -415,28 +405,28 @@ void FontSys::Update_Effect(EffectInfoStruct *effect)
 				old = style->TextRect[1];
 				rect[0] = 0;
 				rect[1] = (style->TextWidth - amount > 1) ? style->TextWidth - amount : 1;
-				if (rect[1] == 1) style->IsComplete = true;
+				if (rect[1] == 1) Set_Complete(true);
 				if (old != rect[1]) style->Unknown4C5 = false;
 				break;
 			case FONT_DIRECTION_RIGHT:
 				old = style->TextRect[0];
 				rect[0] = (amount < style->TextWidth) ? amount : style->TextWidth;
 				rect[1] = style->TextWidth;
-				if (style->TextRect[0] == style->TextWidth) style->IsComplete = true;
+				if (style->TextRect[0] == style->TextWidth) Set_Complete(true);
 				if (old != rect[0]) style->Unknown4C5 = false;
 				break;
 			case FONT_DIRECTION_UP:
 				old = style->TextRect[3];
 				rect[2] = 0;
 				{ int value = (style->TextHeight - amount > 1) ? style->TextHeight - amount : 1; rect[3] = value;
-				if (rect[3] == 1) style->IsComplete = true;
+				if (rect[3] == 1) Set_Complete(true);
 				if (old != value) style->Unknown4C5 = false; }
 				break;
 			case FONT_DIRECTION_DOWN:
 				old = style->TextRect[2]; if (amount >= style->TextHeight) amount = style->TextHeight;
 				rect[2] = amount;
 				style->TextRect[3] = style->TextHeight;
-				if (style->TextRect[2] == style->TextHeight) style->IsComplete = true;
+				if (style->TextRect[2] == style->TextHeight) Set_Complete(true);
 				if (old != rect[2]) style->Unknown4C5 = false;
 				break;
 			}
@@ -460,7 +450,7 @@ void FontSys::Update_Effect(EffectInfoStruct *effect)
 		style->Unknown444 = 1;
 		style->Unknown418 = (int)effect->Offset.X;
 		style->DropOffsetY = (int)effect->Offset.Y;
-		style->IsComplete = true;
+		Set_Complete(true);
 		break;
 	}
 
@@ -491,7 +481,7 @@ void FontSys::Update_Effect(EffectInfoStruct *effect)
 		style->TargetColor.Color.Y = Approach(style->TargetColor.Color.Y, (float)second->RGB.Y * 0.00392156f, step);
 		style->TargetColor.Color.Z = Approach(style->TargetColor.Color.Z, (float)second->RGB.Z * 0.00392156f, step);
 		style->Unknown254[1] = 2;
-		style->IsComplete = true;
+		Set_Complete(true);
 		break;
 	}
 
@@ -502,7 +492,7 @@ void FontSys::Update_Effect(EffectInfoStruct *effect)
 		style->Unknown488[0] = effect->Intensity * 0.5f - dx;
 		style->Unknown488.Y = effect->Intensity * 0.5f - dy;
 		style->Unknown254[0] = 2;
-		style->IsComplete = true;
+		Set_Complete(true);
 		break;
 	}
 
@@ -571,7 +561,7 @@ void FontSys::Update_Effect(EffectInfoStruct *effect)
 			style->FontIndex = 1 - style->FontIndex;
 			style->Unknown_6CE4E0(style->FontIndex);
 		}
-		style->IsComplete = true;
+		Set_Complete(true);
 		style->Unknown4C5 = false;
 		style->Unknown274[9]++;
 		break;
@@ -593,15 +583,15 @@ void FontSys::Update_Effect(EffectInfoStruct *effect)
 		int &xs = style->Unknown448; xs = (int)spacing;
 		style->Font->Set_XSpacing(style->Unknown448);
 		StringClass text(style->Info.Text);
-		if (style->Unknown406) {
-			text += "...";
-		}
-		char *buffer = text.Get_Buffer(text.Get_Length()); Rebuild_Texture(style, buffer, false);
+		style->Append_Ellipsis(text);
+
+
+		char *buffer = text.Get_Buffer(text.Get_Length()); style->Unknown4C4 = style->TextTexture.Unknown_6D8DC0(&style->Font, buffer, 0);	// NAME 2 builder: the text 0x6D8DC0 prints
 		rect[1] = style->TextWidth = style->Font->String_Pixel_Width(buffer);
 		style->TextRect[3] = style->TextHeight = style->Font->Get_Height();
 		style->Unknown274[10] += delta;
 		if ((float)style->Unknown448 == effect->Intensity) {
-			style->IsComplete = true;
+			Set_Complete(true);
 		}
 		style->Unknown254[5] = 2;
 		style->Unknown4C5 = false;
@@ -652,7 +642,7 @@ void FontSys::Update_Effect(EffectInfoStruct *effect)
 					style->Append_Ellipsis(text);
 
 
-					char *buffer = text.Get_Buffer(text.Get_Length()); Rebuild_Texture(style, buffer, true);
+					char *buffer = text.Get_Buffer(text.Get_Length()); style->Font.Peek()->XSpacing = style->Font.Peek()->MinXSpacing; style->Unknown4C4 = style->TextTexture.Unknown_6D8DC0(&style->Font, buffer, 0);	// NAME 2 builder: the text 0x6D8DC0 prints
 					rect[1] = style->TextWidth = style->Font->String_Pixel_Width(buffer);
 					style->TextRect[3] = style->TextHeight = style->Font->Get_Height();
 				}
@@ -665,10 +655,9 @@ void FontSys::Update_Effect(EffectInfoStruct *effect)
 			rect[0] = 0;
 			rect[1] = style->TextWidth;
 			rect[2] = 0;
-			style->IsComplete = false;
+			Set_Complete(false);
 			rect[3] = style->TextHeight;
-			style->RevealedCount = 0;
-			memset(style->LetterRevealed, 0, sizeof(style->LetterRevealed));
+			style->Clear_Revealed_Letters();
 			int *changed = style->Unknown254; changed[0] = 0;
 			changed[1] = 0;
 			changed[2] = 0;
@@ -705,6 +694,33 @@ void FontSys::Update_Effect(EffectInfoStruct *effect)
 **	fontmanager.h types as floats what this function reads and writes so: CurrentColor.Unknown0C (alpha), TargetColor.Color
 **	(0..1), ScrollDistance (SCROLL's distance), Unknown488 (SHAKE's offset). 0x6CE4E0 (the font switch) is in unknown_6cce60.cpp.
 **
+**	FO (run 2026-12-04): the frame is the client's 0x38 (was 0x2C; masked 27 -> 24, raw 260 -> 26, the unwind funclets
+**	equal): SCROLL LEFT's box is an AABoxClass local whose Extent.X alone is written, the lone slot at [esp+0x30] of a
+**	24-byte object at 0x24 (0x6CAE6B / 0x6CAE74; a whole copy has the frame too but its two Vector3 copy expansions
+**	turn CYCLE's X sum, 0x6CB82A: 30; a Vector3 extent shares MOVE's slot and leaves 0x2C); MOVE's position is a
+**	Vector3 set per arm: X / Y from Unknown464 (y kept at pos.Y, [esp+0x40], 0x6CAFF9), or assigned from Get_Position,
+**	whose temporary VC6 packs onto pos itself (lea edx, [esp+0x3c]; fld [eax]; the Y copied onto itself, 0x6CB010).
+**	Left (24): r43 / r46 / r49 13 (below), DOWN's wipe compares 5, three scheduled movs (0x6CBEBB, 0x6CC089, 0x6CC40B).
+**	RANDLETTER's appends (r43 / r46 / r49): the client's four random-order sites share one tail from cmp bl, [m_NullChar]
+**	(0x6CA9B1; a memory compare, where the unmerged RIGHT / LEFT sites reload al first: the merge is made before codegen)
+**	and store [buf + len] at the three later sites, [len + buf] at the first and in the RIGHT / LEFT loops; ours stores
+**	[len + buf] at all six in every real form tried (about 190: locals live or dead, char locals and copies, references,
+**	pointers, inline layers, codeless expansions, continue / else-if / flag loop bodies). The order is state, not
+**	spelling: in the exact Split_Four 0x6C2A10 the one site flips with a second char variable, and again at four live ints.
+**	What sets it here (diagnostics, never kept): the count of locals with two definitions that are live ahead of the
+**	site, in an earlier case or at the top (a later case does not count; branches alone and dead locals count nothing,
+**	single-definition locals far less: 56 where 20 do). 14 such locals flip site d, 20 site c as well; a dummy inline
+**	with two of them gives the client's L L L B B B at 13 to 17 expansions, and there r43 / r46 / r49 are exact, the tail
+**	merge included (18 and more reshape the whole case). So the client's source holds about 26 to 34 more such
+**	definitions ahead of site b than this one, in code that compiles the same. At any such count five regions that are
+**	exact now move (0x6CAE83 2, 0x6CB7A8 6, 0x6CC0BE 1, 0x6CC2B1 3, 0x6CC2C0 9): their forms belong to this count.
+**	No real form found: always.h's min / max for the int clamps is the same code and flips nothing (the float ones
+**	cost 2 at 0x6CAE83), locals declared with an initial value and assigned afterwards give 56, STAY's forms 26 to 111.
+**	SB (run 2026-12-04): the +0x404 stores through FontSys::Set_Complete(bool), an inline member beside Is_Complete (264 -> 85;
+**	through style-> 87, only the true stores 99, only the false ones 168); the file-local Rebuild_Texture written out at its
+**	three sites and STRETCH's "..." through Append_Ellipsis (both the same bytes). STAY's reveal reset through
+**	FontSys::Clear_Revealed_Letters() (85 -> 27): one statement-level inline unit anywhere after STAY's copy (a dead
+**	read there counts the same, never kept) sends the copy's operator= Get_Length out of line and STRETCH's as the client.
 **	F4 (run 2026-12-03-night): RANDLETTER's two Get_Length statements after Erase are back (365 -> 264): the client's bytes hold them (above), they are not devices.
 **	D302 (D14, run 2026-12-03-night, rule C5): the dead Get_Length / Peek_Buffer reads and the invented file-local layers
 **	Set_Complete (the +0x404 stores), Add_Dots and Copy_Text are gone: they held no pair, only residue (29 -> 365; the

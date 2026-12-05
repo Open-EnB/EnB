@@ -23,7 +23,7 @@
 
 // 0x56D280
 ChatPanelUIBase::ChatPanelUIBase(SpaceClientClass *client) :
-	InterfaceClass(client),
+	InterfaceMemberClass(client),
 	InterfaceMesh(NULL),
 	Closed(0),
 	MovableBackGadget(0)
@@ -50,7 +50,7 @@ ChatPanelUIBase::~ChatPanelUIBase()
 void ChatPanelUIBase::Activate()
 {
 	Closed = 0;
-	InterfaceClass::Activate();
+	InterfaceMemberClass::Activate();
 }
 
 
@@ -108,14 +108,14 @@ ButtonGadgetClass *ChatPanelUIBase::Add_Button(int id, const char *bttn_name, co
 
 
 // 0x56D6F0
-CheckBoxGadgetClass *ChatPanelUIBase::Add_Check_Button(int id, const char *bttn_name, const char *text)
+CheckGadgetClass *ChatPanelUIBase::Add_Check_Button(int id, const char *bttn_name, const char *text)
 {
 	FAIL_IF(!bttn_name || !*bttn_name) return(NULL);
 
 	RefCountPtr<RenderObjClass> robj = Create_Get(InterfaceMesh->Get_Sub_Object_By_Name(bttn_name));
 	FAIL_IF(!robj) return(NULL);
 	Unknown_496AE0(robj.Peek(), false);
-	CheckBoxGadgetClass *gadget = new CheckBoxGadgetClass(robj.Peek(), 0x55);
+	CheckGadgetClass *gadget = new CheckGadgetClass(robj.Peek(), 0x55);  // NAME 2 builder
 	Unknown64.Unknown_6870E0(gadget, id, View, true, false);
 	gadget->Set_Sort_Order(-1);
 	if (text != NULL) {
@@ -208,7 +208,7 @@ void ChatPanelUIBase::On_Back_Gadget_Moved(MovableUIBackGadgetMoved *event, Mova
 ** Reconstruction notes (WE1, 2026-11-06; L13, 2026-11-11)
 **
 ** The base of the chat panel, the chat window and every window the chat panel opens (33 constructors call
-** 0x56D280): InterfaceClass and the window's model InterfaceMesh at +0x84, the name of its font .ini at +0x88,
+** 0x56D280): InterfaceMemberClass and the window's model InterfaceMesh at +0x84, the name of its font .ini at +0x88,
 ** Closed at +0x98 (a window sets it when it is done; the chat panel releases it) and the movable back gadget at
 ** +0x9C. A window's Unknown_98 override loads the model, then makes its gadgets from the model's sub-objects by name
 ** (0x56D510 a button, 0x56D6F0 a check button, 0x56D8D0 a slider) and its back gadget (0x56D970).

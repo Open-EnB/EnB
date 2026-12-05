@@ -16,7 +16,7 @@
 #include "..\..\wwlib\nstrdup.h"
 #include "..\shared\g_assert.h"
 
-#define RSTRACK_CLASSID	0x10001	// NAME 2: RsTrackClass::Class_ID
+#define RSTRACK_CLASSID	0x10001	// NAME 2: RenderStateTrackerClass::Class_ID
 
 // E&B's asset manager (WW3DAssetManager::Get_Instance()): its first own slot makes a model at a scale and HSV shift
 #include "enbassetmgr.h"
@@ -75,7 +75,7 @@ static void Unknown_45E550(RenderObjClass *robj)	// NAME 1 [Unknown_45E550, robj
 
 
 // 0x45E5F0 (deleting destructor 0x45E850)
-RenderStateRenderObjClass::RenderStateRenderObjClass(const RenderStateListClass *list, int id, int link_id, unsigned int flags, const char *name, int next_id, float duration) :
+RenderStateRenderObjClass::RenderStateRenderObjClass(const RenderStateListClass *list, int id, int link_id, unsigned int flags, char *name, int next_id, float duration) :
 	RenderStateClass(list, id, link_id, flags),
 	RenderObjName(NULL),
 	RenderObj(NULL),
@@ -92,7 +92,7 @@ RenderStateRenderObjClass::RenderStateRenderObjClass(const RenderStateListClass 
 				G_ASSERT(0);
 			} else {
 				if (RenderObj->Class_ID() == RSTRACK_CLASSID) {
-					((RsTrackClass *)RenderObj)->Unknown_1C4((int)UserData);
+					((RenderStateTrackerClass *)RenderObj)->Unknown_1C4((int)UserData);
 				}
 				if (Test_Flag(11)) {
 					WW3DAssetManager::Get_Instance()->Remove_Prototype(RenderObjName);
@@ -148,7 +148,7 @@ RenderStateRenderObjClass::RenderStateRenderObjClass(const RenderStateListClass 
 	if (Test_Flag(8) && !Test_Flag(10)) {
 		RenderObj = robj->Clone();
 		if (RenderObj->Class_ID() == RSTRACK_CLASSID) {
-			((RsTrackClass *)RenderObj)->Unknown_1C4((int)UserData);
+			((RenderStateTrackerClass *)RenderObj)->Unknown_1C4((int)UserData);
 		}
 
 
@@ -192,7 +192,7 @@ RenderStateRenderObjClass::RenderStateRenderObjClass(const RenderStateListClass 
 		if (robj != NULL) {
 			RenderObj = robj->Clone();
 			if (RenderObj->Class_ID() == RSTRACK_CLASSID) {
-				((RsTrackClass *)RenderObj)->Unknown_1C4((int)UserData);
+				((RenderStateTrackerClass *)RenderObj)->Unknown_1C4((int)UserData);
 			}
 			Flags |= (1 << RS_DATA_PRESENT);
 		} else {
@@ -219,7 +219,7 @@ RenderStateRenderObjClass::RenderStateRenderObjClass(const RenderStateListClass 
 }
 
 // 0x45EB70: the copy into another list
-RenderStateClass *RenderStateRenderObjClass::Unknown_04(RenderStateListClass *list)
+RenderStateClass *RenderStateRenderObjClass::Clone(const RenderStateListClass *list) const
 {
 	return(new RenderStateRenderObjClass(list, *this));
 }
@@ -244,7 +244,7 @@ void RenderStateRenderObjClass::Set_User_Data(void *value, bool recursive)
 }
 
 // 0x45ECD0: the time, and on to the next state when it is up
-void RenderStateRenderObjClass::Unknown_30(RsTrackClass *owner, float seconds)
+void RenderStateRenderObjClass::Unknown_30(RenderStateTrackerClass *owner, float seconds)
 {
 	seconds += ActiveTime;
 	ActiveTime = seconds;
@@ -259,8 +259,8 @@ void RenderStateRenderObjClass::Unknown_30(RsTrackClass *owner, float seconds)
 RenderStateClass *RenderStateRenderObjClass::Get_Next_Render_State()
 {
 	if (NextRenderState == NULL) {
-		RenderStateListClass *list = List;
-		NextRenderState = list->Get_Render_State(NextID);
+		const RenderStateListClass *list = Get_Render_State_List();	// NAME 2 builder
+		NextRenderState = (RenderStateClass *)list->Get_Render_State(NextID);
 		G_ASSERT(NextRenderState);
 	}
 	return(NextRenderState);
@@ -291,7 +291,7 @@ RenderObjClass *RenderStateRenderObjClass::Peek_Render_Object() const
 }
 
 // 0x45EE50: activation: the model shown, its animation reset, the owner switched to it
-void RenderStateRenderObjClass::Unknown_14(RsTrackClass *owner)
+void RenderStateRenderObjClass::Set_Render_State(RenderStateTrackerClass *owner)
 {
 	Unknown_457E10();
 	RenderObjClass *robj = Peek_Render_Object();
@@ -305,7 +305,7 @@ void RenderStateRenderObjClass::Unknown_14(RsTrackClass *owner)
 }
 
 // 0x45EED0: deactivation: the model hidden
-void RenderStateRenderObjClass::Unknown_18(RsTrackClass *owner)
+void RenderStateRenderObjClass::Reset_Render_State(RenderStateTrackerClass *owner)
 {
 	Unknown_457E90();
 	RenderObjClass *robj = Peek_Render_Object();
@@ -350,9 +350,9 @@ bool RenderStateRenderObjClass::Unknown_10()
 	if (Test_Flag(RS_DATA_PRESENT)) {
 		return(true);
 	}
-	RenderStateListClass *list = List;
+	const RenderStateListClass *list = Get_Render_State_List();	// NAME 2 builder
 	if (list->Source != NULL) {
-		RenderStateClass *state = list->Source->Get_Render_State(ID);
+		const RenderStateClass *state = list->Source->Get_Render_State(ID);	// NAME 2 builder: the source list's state of this ID
 		G_ASSERT(state);
 		RenderObj = state->Peek_Render_Object();
 		G_ASSERT(RenderObj);
@@ -390,7 +390,7 @@ bool RenderStateRenderObjClass::Unknown_10()
 		}
 	}
 	if (RenderObj->Class_ID() == RSTRACK_CLASSID) {
-		((RsTrackClass *)RenderObj)->Unknown_1C4((int)UserData);
+		((RenderStateTrackerClass *)RenderObj)->Unknown_1C4((int)UserData);
 	}
 	if (Test_Flag(11)) {
 		WW3DAssetManager::Get_Instance()->Remove_Prototype(RenderObjName);

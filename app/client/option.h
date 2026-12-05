@@ -95,7 +95,7 @@ public:
 	~OptionManagerClass();											// 0x7F1470
 
 	static void Set_Instance(OptionManagerClass *options);			// 0x7F1840 (0xBE8B38)  // NAME 3 agree qwen+sonnet: what it does
-
+	static OptionManagerClass *Get_Instance() { return(Instance); }	// (inline: the inventory windows' constructors 0x5CF9B0 / 0x656FF0 spend one unit of the inline budget on it, the client's inline decisions without a dead read)  // NAME 2 builder: what it returns, the getter of Set_Instance
 	void Free_Options();									// 0x7F1860 (inlined into the destructor and Set_Defaults)  // NAME 2: what it does
 	void Set_Defaults(SpaceClientClass *client);						// 0x7F1AD0  // NAME 2: what it does
 	void Load(__int64 character_id, SpaceClientClass *client);		// 0x7F84F0 (ClientTaskClass's 0x766350)  // NAME 2: what it does

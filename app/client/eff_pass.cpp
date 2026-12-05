@@ -28,7 +28,7 @@
 
 
 // 0x6ED6C0
-PassEffectClass::PassEffectClass(ClientClass *client, unsigned id, unsigned start_time, unsigned duration, unsigned cycle_time, const RefCountPtr<MaterialPassClass> &pass, bool projection0, bool projection1) :
+PassEffectClass::PassEffectClass(ClientClass *client, int id, unsigned start_time, unsigned duration, unsigned cycle_time, const RefCountPtr<MaterialPassClass> &pass, bool projection0, bool projection1) :
 	UnaryEffectClass(client, id, start_time, duration, cycle_time),
 	Pass(pass)
 {

@@ -9,15 +9,15 @@ HullUpgradePacketClass::HullUpgradePacketClass(int ship_id, int hull_upgrade_lev
 
 HullUpgradePacketClass::HullUpgradePacketClass(PacketClass *raw)
 {
-	raw->Get(&ShipID, sizeof(ShipID));
-	raw->Get(&HullUpgradeLevel, sizeof(HullUpgradeLevel));
+	raw->Get_Data(&ShipID, sizeof(ShipID));
+	raw->Get_Data(&HullUpgradeLevel, sizeof(HullUpgradeLevel));
 }
 
 PacketClass *HullUpgradePacketClass::Encode()
 {
 	PacketClass *raw = new PacketClass(89, Get_Data_Size());
-	raw->Add(&ShipID, sizeof(ShipID));
-	raw->Add(&HullUpgradeLevel, sizeof(HullUpgradeLevel));
+	raw->Add_Data(&ShipID, sizeof(ShipID));
+	raw->Add_Data(&HullUpgradeLevel, sizeof(HullUpgradeLevel));
 	return(raw);
 }
 
@@ -26,7 +26,7 @@ int HullUpgradePacketClass::Get_Data_Size()
 	return(sizeof(ShipID) + sizeof(HullUpgradeLevel));
 }
 
-int HullUpgradePacketClass::Print(char *buffer, int len)
+int HullUpgradePacketClass::Get_Debug_String(char *buffer, int len)  // NAME 5 thunk confirmed [buffer 2, len 2]; was Print
 {
 	return(_snprintf(buffer, len, "HullUpgrade {ShipID=%d HullUpgradeLevel=%d}", ShipID, HullUpgradeLevel));
 }

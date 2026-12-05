@@ -60,7 +60,7 @@ struct UIMFDValueStruct	// NAME 1: neutral (D10)
 
 // The multi-function display (0x188 bytes, tables 0xAF3544 / 0xAF3538 / 0xAF352C / 0xAF3518; constructor 0x5BB720, destructor
 // 0x5BC2E0; 'fc_mfd.ini'): watches the target object through its second base; slot +0x90 is pure (0xAF35D4 _purecall)
-class MFDInterface : public InterfaceClass, public ObjectWatchClass  // NAME 5: thunk order A, binary.md 5.11
+class MFDInterface : public InterfaceMemberClass, public ObjectWatchClass  // NAME 5: thunk order A, binary.md 5.11
 {
 public:
 	// One of the two value lines (0x48 bytes, the constructor's loop)
@@ -74,11 +74,11 @@ public:
 
 	MFDInterface(UIViewClass *view, RenderObjClass *robj, const LayerClass &layer, int flag);	// 0x5BB720  // NAME 1 [view, robj, layer, flag]: what it does with them
 	virtual ~MFDInterface();								// 0x5BC2E0 (deleting 0x5BBCC0)
-	virtual void Unknown_54();							// 0x5BBF70
+	virtual void One_Time();							// 0x5BBF70  // NAME 5 thunk confirmed; was Unknown_54: 6 of 8 hierarchy slots land, chance 4.6e-9 (FS 2026-12-04); hash-identical to Use_Time: the code (the base calls the set-up slot +0x10, MFDInterface's is a set-up body) chooses
 	virtual void Activate();							// 0x5BC510	// NAME 5 thunk probable: override of the NAME 5 virtual
 	virtual void Deactivate();							// 0x5BC5A0	// NAME 5 thunk confirmed; was Unknown_5C
-	virtual void Unknown_60();							// 0x5BC940
-	virtual bool Process_Input(int key);					// 0x5BC5E0  // NAME 2 [key]: InterfaceClass's  // NAME 2 d24: override of the NAME 5 virtual
+	virtual void Update_Render();							// 0x5BC940  // NAME 5 thunk confirmed; was Unknown_60: 19 of 25 hierarchy slots land, chance 3.7e-20 (FS 2026-12-04); hash-identical to Kill_Clear_Gadget: the code (a per-frame update) chooses
+	virtual bool Process_Input(int key);					// 0x5BC5E0  // NAME 2 [key]: InterfaceMemberClass's  // NAME 2 d24: override of the NAME 5 virtual
 	virtual void Unknown_88(ClientObjectClass *object);	// +0x88 0x5BC9E0 ('0 == monitor'; slot +0x0C of the second base calls it with 0)  // NAME 2 [object]: what it holds
 	virtual int Unknown_8C() { return(5); }				// +0x8C 0x5BBB30
 	virtual void Unknown_90() = 0;						// +0x90 (0x5BE860 / 0x5BECF0: the two lines' types for the object)
@@ -129,22 +129,22 @@ void Unknown_5BF4D0();									// 0x5BF4D0 (the destructor's: the same file unlo
 
 // The display with slots +0x54 / +0x90 for what 0x5DD960's class builds on (constructor 0x5BE4F0: flag 0; tables 0xAF3678 /
 // 0xAF366C / 0xAF3660 / 0xAF364C)
-class Unknown5BE4F0Class : public MFDInterface	// NAME 1: neutral (D10)
+class PlayerMFDInterface : public MFDInterface  // NAME 5 thunk confirmed; was Unknown5BE4F0Class: 4 of 5 slots land, chance 8.4e-6 over 1.87M, twin pair ~2e-7 (NS 2026-12-04)
 {
 public:
-	Unknown5BE4F0Class(UIViewClass *view, RenderObjClass *robj, const LayerClass &layer);	// 0x5BE4F0  // NAME 1 [view, robj, layer]: the base's
-	virtual ~Unknown5BE4F0Class();						// 0x5BE820 (deleting 0x5BE540)
-	virtual void Unknown_54();							// 0x5BE570
+	PlayerMFDInterface(UIViewClass *view, RenderObjClass *robj, const LayerClass &layer);	// 0x5BE4F0  // NAME 5 thunk confirmed [view 2, robj 2, layer 2]
+	virtual ~PlayerMFDInterface();						// 0x5BE820 (deleting 0x5BE540)  // NAME 5 thunk confirmed
+	virtual void One_Time();							// 0x5BE570  // NAME 5 thunk confirmed; was Unknown_54: 6 of 8 hierarchy slots land, chance 4.6e-9 (FS 2026-12-04); hash-identical to Use_Time: the code (the base calls the set-up slot +0x10, MFDInterface's is a set-up body) chooses
 	virtual void Unknown_90();							// 0x5BE860
 };
 
 // The display ScannerInterface builds on (constructor 0x5BE980: flag 1; tables 0xAF3758 / 0xAF374C / 0xAF3740 / 0xAF372C)
-class Unknown5BE980Class : public MFDInterface	// NAME 1: neutral (D10)
+class TargetMFDInterface : public MFDInterface  // NAME 5 thunk confirmed; was Unknown5BE980Class: 4 of 5 slots land, chance 1.1e-5 over 1.87M, twin pair ~2e-7 (NS 2026-12-04)
 {
 public:
-	Unknown5BE980Class(UIViewClass *view, RenderObjClass *robj, const LayerClass &layer);	// 0x5BE980  // NAME 1 [view, robj, layer]: the base's
-	virtual ~Unknown5BE980Class();						// 0x5BECB0 (deleting 0x5BE9D0)
-	virtual void Unknown_54();							// 0x5BEA00
+	TargetMFDInterface(UIViewClass *view, RenderObjClass *robj, const LayerClass &layer);	// 0x5BE980  // NAME 5 thunk confirmed [view 2, robj 2, layer 2]
+	virtual ~TargetMFDInterface();						// 0x5BECB0 (deleting 0x5BE9D0)  // NAME 5 thunk confirmed
+	virtual void One_Time();							// 0x5BEA00  // NAME 5 thunk confirmed; was Unknown_54: 6 of 8 hierarchy slots land, chance 4.6e-9 (FS 2026-12-04); hash-identical to Use_Time: the code (the base calls the set-up slot +0x10, MFDInterface's is a set-up body) chooses
 	virtual void Unknown_90();							// 0x5BECF0
 };
 

@@ -54,7 +54,7 @@ static const char *MenuNames[] = { "ATTRIBUTES_MENU", "MISSIONS_MENU", "FACTION_
 
 // 0x5734D0
 CharacterInfoInterface::CharacterInfoInterface(SpaceClientClass *client) :
-	Unknown5BB320Class(new UIMeshClass("TSI15A", 2), client),
+	MeshInterfaceClass(new UIMeshClass("TSI15A", 2), client),
 	CurrentTab(0),
 	PendingTab(1)
 {
@@ -81,38 +81,38 @@ CharacterInfoInterface::~CharacterInfoInterface()
 }
 
 // 0x5738B0
-void CharacterInfoInterface::Unknown_54()
+void CharacterInfoInterface::One_Time()
 {
-	InterfaceClass::Unknown_54();
+	InterfaceMemberClass::One_Time();
 	AttributesTab = Create_NEW(new AttributeSkillsInterface(Client->As_Space_Client()));
 	AttributesTab->Set_Parent(this);
-	AttributesTab->Unknown_54();
+	AttributesTab->One_Time();
 	MissionTab = Create_NEW(new MissionInterface(Client->As_Space_Client()));
 	MissionTab->Set_Parent(this);
-	MissionTab->Unknown_54();
+	MissionTab->One_Time();
 	FactionTab = Create_NEW(new FactionInterface(Client->As_Space_Client()));
 	FactionTab->Set_Parent(this);
-	FactionTab->Unknown_54();
+	FactionTab->One_Time();
 	UnknownC0 = Create_NEW(new BioInterface(Client->As_Space_Client()));
 	UnknownC0->Set_Parent(this);
-	UnknownC0->Unknown_54();
+	UnknownC0->One_Time();
 }
 
 // 0x573C70
-void CharacterInfoInterface::Unknown_7C(UIViewClass *view, bool arg)
+void CharacterInfoInterface::Change_View(UIViewClass *view, bool arg)
 {
-	Unknown5BB320Class::Unknown_7C(view, arg);
-	AttributesTab->Unknown_7C(view, false);
-	MissionTab->Unknown_7C(view, false);
-	FactionTab->Unknown_7C(view, false);
-	UnknownC0->Unknown_7C(view, false);
+	MeshInterfaceClass::Change_View(view, arg);
+	AttributesTab->Change_View(view, false);
+	MissionTab->Change_View(view, false);
+	FactionTab->Change_View(view, false);
+	UnknownC0->Change_View(view, false);
 }
 
 // 0x573CE0
 void CharacterInfoInterface::Activate()
 {
 	if (!Active) {
-		Unknown5BB320Class::Activate();
+		MeshInterfaceClass::Activate();
 		TheFontManager->Add(InterfaceMesh->InterfaceMesh);
 		Unknown_573E80(PendingTab);
 		Buttons[4]->Enable(true);
@@ -126,14 +126,14 @@ void CharacterInfoInterface::Deactivate()
 		PendingTab = CurrentTab;
 		Unknown_573E80(0);
 		TheFontManager->Remove(InterfaceMesh->InterfaceMesh);
-		Unknown5BB320Class::Deactivate();
+		MeshInterfaceClass::Deactivate();
 	}
 }
 
 // 0x573DA0
-void CharacterInfoInterface::Unknown_60()
+void CharacterInfoInterface::Update_Render()
 {
-	Unknown5BB320Class::Unknown_60();
+	MeshInterfaceClass::Update_Render();
 }
 
 // 0x573DC0

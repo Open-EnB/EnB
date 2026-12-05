@@ -10,21 +10,21 @@ RequestTransformChangePacketClass::RequestTransformChangePacketClass(int player_
 
 RequestTransformChangePacketClass::RequestTransformChangePacketClass(PacketClass *raw)
 {
-	raw->Get(&PlayerID, sizeof(PlayerID));
-	raw->Get(&GameID, sizeof(GameID));
-	raw->Get(&Position, sizeof(Position));
-	raw->Get(&Orientation, sizeof(Orientation));
-	raw->Get(&Velocity, sizeof(Velocity));
+	raw->Get_Data(&PlayerID, sizeof(PlayerID));
+	raw->Get_Data(&GameID, sizeof(GameID));
+	raw->Get_Data(&Position, sizeof(Position));
+	raw->Get_Data(&Orientation, sizeof(Orientation));
+	raw->Get_Data(&Velocity, sizeof(Velocity));
 }
 
 PacketClass *RequestTransformChangePacketClass::Encode()
 {
 	PacketClass *raw = new PacketClass(67, Get_Data_Size());
-	raw->Add(&PlayerID, sizeof(PlayerID));
-	raw->Add(&GameID, sizeof(GameID));
-	raw->Add(&Position, sizeof(Position));
-	raw->Add(&Orientation, sizeof(Orientation));
-	raw->Add(&Velocity, sizeof(Velocity));
+	raw->Add_Data(&PlayerID, sizeof(PlayerID));
+	raw->Add_Data(&GameID, sizeof(GameID));
+	raw->Add_Data(&Position, sizeof(Position));
+	raw->Add_Data(&Orientation, sizeof(Orientation));
+	raw->Add_Data(&Velocity, sizeof(Velocity));
 	return(raw);
 }
 
@@ -33,7 +33,7 @@ int RequestTransformChangePacketClass::Get_Data_Size()
 	return(sizeof(PlayerID) + sizeof(GameID) + sizeof(Position) + sizeof(Orientation) + sizeof(Velocity));
 }
 
-int RequestTransformChangePacketClass::Print(char *buffer, int)
+int RequestTransformChangePacketClass::Get_Debug_String(char *buffer, int)  // NAME 5 thunk confirmed [buffer 2]; was Print
 {
 	return(sprintf(buffer, "%s {PlayerID=%d GameID=%d Position={%f %f %f} Orientation={%f %f %f %f} Velocity={%f %f %f}}", "Request_Transform_Change", PlayerID, GameID, Position[0], Position[1], Position[2], Orientation[0], Orientation[1], Orientation[2], Orientation[3], Velocity[0], Velocity[1], Velocity[2]));
 }

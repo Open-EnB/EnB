@@ -367,7 +367,7 @@ void ClientObjectClass::Unknown_6F3BF0(bool hidden)
 // 0x6F3ED0
 float ClientObjectClass::Unknown_6F3ED0()
 {
-	Vector3 v = PositionalState->Unknown_14(Client->CurrentTime);
+	Vector3 v = PositionalState->Get_Current_Rotation_Rate(Client->CurrentTime);	// NAME 1 neutral
 	float x = v.Z * -500.0f;
 	float k;
 	if (Unknown_6F5A40()) {
@@ -484,7 +484,7 @@ static inline bool Clamp_Changed(float &value, float min, float max)
 // 0x6F4610
 Matrix3D ClientObjectClass::Unknown_28(bool thrust)
 {
-	Matrix3D tm = PositionalState->Unknown_08(Client->CurrentTime);
+	Matrix3D tm = PositionalState->Get_Current_Transform(Client->CurrentTime);	// NAME 2 builder: the transform now
 	if (thrust) {
 		Unknown_6F3FA0(tm);
 		float turn = Unknown144;
@@ -560,7 +560,7 @@ done:
 	}
 	return(tm);
 }
-// 0x6F3ED0 is out of line through auto_inline(off) at its definition, as the client; one Set_Target call per branch (the client pushes each argument and loads &Unknown134 per path), Current read through AccelClass::Get_Current (rate stored at once, the turn +0x140 first, 0x6F45E0 out of line in the inlined 0x6F4590 as the client) and Rotate_X on tm itself (the x87 operand order follows Is_Organic's Get_Value(), its one inline call)
+// 0x6F3ED0 is out of line through auto_inline(off) at its definition, as the client; one Set_Desired call per branch (the client pushes each argument and loads &Unknown134 per path), Current read through AccelClass::Get_Current (rate stored at once, the turn +0x140 first, 0x6F45E0 out of line in the inlined 0x6F4590 as the client) and Rotate_X on tm itself (the x87 operand order follows Is_Organic's Get_Value(), its one inline call)
 // 0x6F3FA0 (slot +0x28's tilt: the turn +0x144 steered toward 0x6F3ED0's angle through +0x134, then the roll)
 void ClientObjectClass::Unknown_6F3FA0(Matrix3D &tm)
 {
@@ -581,12 +581,12 @@ void ClientObjectClass::Unknown_6F3FA0(Matrix3D &tm)
 	}
 	if (diff > limit) {
 		if (target > current) {
-			Unknown134.Set_Target(Unknown_6F45E0());
+			Unknown134.Set_Desired(Unknown_6F45E0());
 		} else if (target < current) {
-			Unknown134.Set_Target(-Unknown_6F45E0());
-		} else Unknown134.Set_Target(0.0f);
+			Unknown134.Set_Desired(-Unknown_6F45E0());
+		} else Unknown134.Set_Desired(0.0f);
 	} else {
-		Unknown134.Set_Target(0.0f);
+		Unknown134.Set_Desired(0.0f);
 	}
 	if (Unknown134.IsActive) {
 		Unknown134.Update((float)WW3D::Get_Frame_Time());
@@ -738,7 +738,7 @@ void ClientObjectClass::Unknown_6F3FA0(Matrix3D &tm)
 // 0x6F4C20
 Vector3 ClientObjectClass::Unknown_24()
 {
-	Vector3 pos = PositionalState->Unknown_0C(Client->CurrentTime);
+	Vector3 pos = PositionalState->Get_Current_Position(Client->CurrentTime);	// NAME 2 builder: the position now
 	if (Type == 1) {
 		if (PositionalState->Get_Type() != 12 && PositionalState->Get_Type() != 13 && PositionalState->Get_Type() != PositionalStateClass::CLIENT_SIDE_PROCEDURAL) {
 			Clamp_In_Place(pos.Z, Client->ZBand.X, Client->ZBand.Y);
@@ -786,7 +786,7 @@ bool ClientObjectClass::Unknown_6F4F30(Vector3 &pos)
 // 0x6F5050 (defined where the client has it, as 0x6F5120 before 0x6F5140: 0x6F51D0 then its atexit stub 0x6F5830 end the run)
 Vector3 ClientObjectClass::Unknown_2C()	// NAME 1 neutral: virtual slot +0x2C, the state's Unknown_10 at the current time (a position?), use not shown
 {
-	return(PositionalState->Unknown_10(Client->CurrentTime));
+	return(PositionalState->Get_Current_Velocity(Client->CurrentTime));
 }
 
 // 0x6F5090 the +0x8C object, made on first use (0x73FDB0 asks for it)
@@ -805,13 +805,13 @@ float ClientObjectClass::Unknown_6F4290()
 {
 	if (Unknown_6F5A40()) return(0.0f);
 	int id = Client->CurrentTime;
-	Vector3 facing = PositionalState->Unknown_18(id);
+	Vector3 facing = PositionalState->Get_Current_Desired_Rotation(id);	// NAME 2 builder
 	float heading = facing.Z;
 	if (facing.Z < 0.0f) heading = facing.Z + 6.28318548f;
-	Vector3 rotation = PositionalState->Unknown_14(id);
+	Vector3 rotation = PositionalState->Get_Current_Rotation_Rate(id);	// NAME 2 builder: the rotation rate
 	float turn = rotation.Z;
 	if (rotation.Z == 0.0f) return(0.0f);
-	Vector3 axis = PositionalState->Unknown_08(id).Get_X_Vector();
+	Vector3 axis = PositionalState->Get_Current_Transform(id).Get_X_Vector();	// NAME 2 builder: the transform's X axis
 	Vector2 dir(axis.X, axis.Y);
 	dir.Normalize();
 	if (dir.X * dir.X + dir.Y * dir.Y < 0.0001f) {
@@ -907,7 +907,7 @@ static RenderObjClass *Unknown_6F51D0(int base_asset, ClientClass *client, float
 		if (rslid == -1 || client == NULL) {
 			return(AssetManager->Create_Render_Obj("missing"));
 		}
-		RenderStateListClass *list = (RenderStateListClass *)client->RSLRegistry->Unknown_764030(rslid);	RsTrackClass *track = new RsTrackClass(list, scale, hsv_shift);	// NAME 2 builder [list, track]: the render-state list of the RSLID section and the track model made of it
+		RenderStateListClass *list = (RenderStateListClass *)client->RSLRegistry->Unknown_764030(rslid);	RenderStateTrackerClass *track = new RenderStateTrackerClass(*list, scale, hsv_shift);	// NAME 2 builder [list, track]: the render-state list of the RSLID section and the track model made of it
 		int link_id = ini.Get_Int(section, "LINKID", -1);
 		int rs_id = ini.Get_Int(section, "RSID", -1);
 		if (link_id == -1) {
@@ -1167,7 +1167,7 @@ int ClientObjectClass::Unknown_6F5DE0() { return(Type == 37); }
 // 0x6F5E00
 int ClientObjectClass::Unknown_6F5E00() { return(Type == 39); }
 // 0x6F5E20
-int ClientObjectClass::Unknown_6F5E20() { return(Type == 38); }
+bool ClientObjectClass::Is_Harvestable() { return(Type == 38); }
 
 
 // 0x6F5E40
@@ -2406,7 +2406,7 @@ void ClientObjectClass::Unknown_6FF1D0()
 			else state = 0;
 			if (Unknown148 != state) {
 				Unknown148 = state;
-				((RsTrackClass *)RenderObject)->Activate_Render_State(state);
+				((RenderStateTrackerClass *)RenderObject)->Activate_Render_State(state);
 			}
 		}
 	}
@@ -2685,4 +2685,4 @@ template DeltaStatsContainer *safe_cast<DeltaStatsContainer>(DeltaItem *);	// th
 */
 // VC6 symbol pad (not the client's code): the aux-data constructors (the roots' block above) match only when the
 // count of the declarations this file sees falls in a window of a cycle of 64 (tools/vc6/auxpad.py set N)
-enum CoSymbolPadType { CO_PAD_00, CO_PAD_01, CO_PAD_02, CO_PAD_03, CO_PAD_04, CO_PAD_05, CO_PAD_06, CO_PAD_07, CO_PAD_08, CO_PAD_09, CO_PAD_10, CO_PAD_11, CO_PAD_12, CO_PAD_13, CO_PAD_14, CO_PAD_15, CO_PAD_16, CO_PAD_17, CO_PAD_18, CO_PAD_19, CO_PAD_20, CO_PAD_21, CO_PAD_22, CO_PAD_23, CO_PAD_24, CO_PAD_25, CO_PAD_26, CO_PAD_27, CO_PAD_28, CO_PAD_29, CO_PAD_30, CO_PAD_31, CO_PAD_32, CO_PAD_33, CO_PAD_34, CO_PAD_35, CO_PAD_36, CO_PAD_37, CO_PAD_38 };	// NAME 1: a build aid (HX1)
+enum CoSymbolPadType { CO_PAD_00 };	// NAME 1: a build aid (HX1)

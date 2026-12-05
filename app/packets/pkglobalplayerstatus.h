@@ -19,7 +19,7 @@
 #include "pk.h"
 
 // opcode 116 (0x0074, ?): vtable 0xB095F4, constructor 0x866870, 0x68 bytes
-class GlobalPlayerStatusPacketClass : public UnknownPacketBaseClass  // NAME 5: thunk order A, binary.md 5.11
+class GlobalPlayerStatusPacketClass : public VirtualPacketClass  // NAME 5: thunk order A, binary.md 5.11
 {
 public:
 	GlobalPlayerStatusPacketClass(int unknown0c, const char *unknown10, __int64 unknown58, int unknown60, int unknown64);	// 0x8667A0  // NAME 2: the stores (no caller left)
@@ -27,7 +27,7 @@ public:
 	virtual PacketClass *Encode();	// +0x04 0x866930  // NAME 5: thunk order confirmed, binary.md 5.11
 	virtual bool Process_Packet(void *client);	// +0x08 0x868910 (clientstub.cpp l.245)
 	virtual int Get_Data_Size();	// +0x0C 0x866A40
-	virtual int Print(char *buffer, int len);	// +0x10 0x866A60
+	virtual int Get_Debug_String(char *buffer, int len);	// +0x10 0x866A60  // NAME 5 thunk confirmed [buffer 2, len 2]; was Print
 	virtual int Get_Type();	// +0x28 0x866A20  // NAME 2: what it returns (the opcode Build sends), as MessageLinePacketClass's
 
 	int Unknown0C;	// +0x0C

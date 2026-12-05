@@ -514,7 +514,7 @@ bool CordCon::close(bool now)
 
 
 
-// 0x850C70 NOT EXACT (D64, functional, the file's notes): the message in 200-byte records, one sequence number each.
+// 0x850C70 NOT EXACT: frame (explain.py, 0x38 against 0x3C; behaviour the client's, FN 2026-12-04): the message in 200-byte records, one sequence number each.
 bool CordCon::write(int channel, unsigned int len, const void *data, int priority)
 {
 	WWPROFILE("CordCon::write");
@@ -968,7 +968,7 @@ bool CordCon::examinePacket(unsigned char *data, int datalen)
 
 
 static inline int Read_Byte(const unsigned char *in, unsigned char *value) { *value = *in; return 1; }	// NAME 3 agree qwen+sonnet; was Cord_Get_Byte: what it does, as Cord_Get_Small (inlined only: the client has no copy and no name)
-// 0x851AE0 NOT EXACT (D64, functional, the file's notes)
+// 0x851AE0 NOT EXACT: register (residue 14: the ack-loop preheader and the Encrypt_Data / examinePacket argument loads; the last three ReceiveList loops read Length(), as wlib's length(); attempts.py show 0x851AE0; explain.py's relocation row is flush through its thunk 0x406B54; behaviour the client's, the file's notes)
 bool CordCon::handlePacket(unsigned char *data, int datalen)
 {
 	WWPROFILE("CordCon::handlePacket");
@@ -1234,7 +1234,7 @@ bool CordCon::handlePacket(unsigned char *data, int datalen)
 				c->Expected++;
 			}
 			bool next = false;
-			for (i = 0; i < c->ReceiveList.Entries; i++) {
+			for (i = 0; i < c->ReceiveList.Length(); i++) {
 				c->ReceiveList.getPointer(&msg, i); if (msg->Seq == c->Expected && msg->Time != 0) {
 					next = true;
 					break;
@@ -1246,7 +1246,7 @@ bool CordCon::handlePacket(unsigned char *data, int datalen)
 			c->Expected++;
 		}
 		if (isfrag && found && first == seq) {
-			for (i = 0; i < c->ReceiveList.Entries; i++) {
+			for (i = 0; i < c->ReceiveList.Length(); i++) {
 				c->ReceiveList.getPointer(&msg, i); if (msg->Seq == first) {
 					msg->Fragments[frag] = 1;
 					memcpy(msg->Data + frag * CORD_FRAGMENT_SIZE, data + pos, len);
@@ -1273,7 +1273,7 @@ bool CordCon::handlePacket(unsigned char *data, int datalen)
 		}
 		if (isfrag) {
 			int target = -1;
-			for (i = 0; i < c->ReceiveList.Entries; i++) {
+			for (i = 0; i < c->ReceiveList.Length(); i++) {
 				c->ReceiveList.getPointer(&msg, i); if (msg->Seq == first) {
 					target = (int)i;
 					break;
@@ -1414,7 +1414,7 @@ bool CordCon::pump(Xtime &now)
 }
 
 
-// NOT EXACT: 0x853A30 (masked 27, raw 27; attempts.csv 0x853A30): the unwind map is the client's (FuncInfo 0xB56678: 14 states, NULL-action states 9 and 13 after each send block's Write profile) since each Write block is followed by a branch on Unknown_850200 (0x850200: returns false and has no caller in the client, so every use was inlined and folded): the optimiser drops the branch, its object's state number stays. What the branch held is not known: any object with a destructor alive across a call gives the state, the Xtime is a stand-in (the constructor 0x84F640 has the same state, 5, not reproduced yet). Left: the resend erase loads Channels_[channel] once (0x854337) and reads begin / end through it (r69 / r71), now is reloaded before pos at the two loop ends (r36 / r74); functional
+// NOT EXACT: 0x853A30 (masked 23, raw 23, re-measured at 14afc6648 with trybatch base (handlePacket 0x851AE0 now 14: its Length() form moved this one from 27); attempts.csv 0x853A30): the unwind map is the client's (FuncInfo 0xB56678: 14 states, NULL-action states 9 and 13 after each send block's Write profile) since each Write block is followed by a branch on Unknown_850200 (0x850200: returns false and has no caller in the client, so every use was inlined and folded): the optimiser drops the branch, its object's state number stays. What the branch held is not known: any object with a destructor alive across a call gives the state, the Xtime is a stand-in (the constructor 0x84F640 has the same state, 5, not reproduced yet). Left: the resend erase loads Channels_[channel] once (0x854337) and reads begin / end through it (r69 / r71), now is reloaded before pos at the two loop ends (r36 / r74); functional
 // pumpClose; every 8 calls the unreliable (mode 1 / 4) sent records older than 6 round trips are
 // dropped (the client logs 'Removing unreliable'); then the records by priority
 // (getHighestPriorityMessage) while the send window allows (CordStatsClass::Allow), packed into
@@ -2087,7 +2087,7 @@ void CordCon::Queue_Empty_Message()
 	QueuedMessageCount++;
 }
 
-// 0x8551F0 NOT EXACT (D64, functional, the file's notes): the datagram header and the ack list (at most 8 acks and 32 resend requests). Masked residue 49, register-only (a dead Active_.size() after the ToAck removeHead site gave 25, the client's out-of-line get 0x401654 in its inlined remove(node, 0); removed under D302); left: the ack loop's registers (the client holds the sequence in edi and tests 'any' in al)
+// 0x8551F0 NOT EXACT: inline-budget (explain.py: ArrayList::get called where ours inlines it; behaviour the client's, FN 2026-12-04): the datagram header and the ack list (at most 8 acks and 32 resend requests). Masked residue 49, register-only (a dead Active_.size() after the ToAck removeHead site gave 25, the client's out-of-line get 0x401654 in its inlined remove(node, 0); removed under D302); left: the ack loop's registers (the client holds the sequence in edi and tests 'any' in al)
 bool CordCon::buildHeader(unsigned char *out, int *len, unsigned short *counter)
 {
 	WWPROFILE("CordCon::buildHeader");

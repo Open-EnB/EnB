@@ -46,7 +46,7 @@ static const char *Unknown_B7FB54[NUMBER_PLAYER_RACES][MAX_PLAYER_PROFESSIONS] =
 };
 
 // 0x598DF0
-UIGroupFindClass::UIGroupFindClass(SpaceClientClass *client) :
+FindMembersInterface::FindMembersInterface(SpaceClientClass *client) :
 	ChatPanelUIBase(client),
 	Slider(NULL),
 	Top(0),
@@ -59,7 +59,7 @@ UIGroupFindClass::UIGroupFindClass(SpaceClientClass *client) :
 
 
 // 0x599080
-UIGroupFindClass::~UIGroupFindClass()
+FindMembersInterface::~FindMembersInterface()  // NAME 5 thunk confirmed
 {
 	Deactivate();
 	if (Slider) {
@@ -68,7 +68,7 @@ UIGroupFindClass::~UIGroupFindClass()
 }
 
 // 0x599260
-void UIGroupFindClass::Unknown_54()
+void FindMembersInterface::One_Time()
 {
 	if (Load_Interface_Mesh("tsi25a", "fa_tsi25a.ini")) {
 		int i;
@@ -100,15 +100,15 @@ void UIGroupFindClass::Unknown_54()
 
 
 // 0x599660
-void UIGroupFindClass::Activate()
+void FindMembersInterface::Activate()
 {
 	if (!Is_Active()) {
 		InterfaceSortScopeClass sort(this);
 		ChatPanelUIBase::Activate();
-		Clear_Players_Info();
+		Clear_Players();
 		Unknown_599E60();
 		Top = -1;
-		Set_Slider_Range(0);
+		Setup_List_Slider(0);
 		if (Buttons[0]) {
 			((RenderObjGadgetClass *)Buttons[0])->Unknown_66C360();
 		}
@@ -132,12 +132,12 @@ UIGroupFindPlayerInfoClass::~UIGroupFindPlayerInfoClass()
 
 
 // 0x599880
-void UIGroupFindClass::Deactivate()
+void FindMembersInterface::Deactivate()
 {
 	if (Active) {
-		Clear_Players_Info();
+		Clear_Players();
 		Unknown_599E60();
-		InterfaceClass::Deactivate();
+		InterfaceMemberClass::Deactivate();
 
 
 
@@ -149,14 +149,14 @@ void UIGroupFindClass::Deactivate()
 }
 
 // 0x5999F0
-void UIGroupFindClass::Unknown_60()
+void FindMembersInterface::Update_Render()
 {
-	Unknown_59A1D0();
-	Unknown_599B80();
+	Update_Highlights();
+	Update_List_Slider();
 }
 
 // 0x599A30
-bool UIGroupFindClass::Process_Input(int key)
+bool FindMembersInterface::Process_Input(int key)
 {
 	switch (key) {
 		case 1:
@@ -178,31 +178,31 @@ bool UIGroupFindClass::Process_Input(int key)
 		case 12:
 		case 13:
 			SoundLibrary::Play_2D_Sound("fontclick.wav", 2);
-			Unknown_59A290(key - 6);
+			Process_Selection(key - 6);
 			return(true);
 	}
 	return(false);
 }
 
 // 0x599B10
-void UIGroupFindClass::Set_Slider_Range(int count)
+void FindMembersInterface::Setup_List_Slider(int count)	// NAME 5 thunk confirmed; was Set_Slider_Range
 {
 	Slider->Set_Range((float)count, 8.0f, true);
-	Unknown_599B80();
+	Update_List_Slider();
 }
 
 // 0x599B80
-void UIGroupFindClass::Unknown_599B80()
+void FindMembersInterface::Update_List_Slider()	// NAME 5 thunk confirmed; was Unknown_599B80
 {
 	int top = (int)Slider->Value;
 	if (Top != top) {
 		Top = top;
-		Refresh_Rows();
+		Update_Slots();
 	}
 }
 
 // 0x599BC0
-void UIGroupFindClass::Refresh_Rows()
+void FindMembersInterface::Update_Slots()	// NAME 5 thunk confirmed; was Refresh_Rows
 {
 	for (int i = 0; i < 8; i++) {
 		unsigned int index = Top + i;
@@ -223,7 +223,7 @@ void UIGroupFindClass::Refresh_Rows()
 }
 
 // 0x599D00
-void UIGroupFindClass::Clear_Players_Info()
+void FindMembersInterface::Clear_Players()	// NAME 5 thunk confirmed; was Clear_Players_Info
 {
 	std::vector<UIGroupFindPlayerInfoClass *>::iterator it;
 	for (it = PlayersInfo.begin(); it != PlayersInfo.end(); it++) {
@@ -233,7 +233,7 @@ void UIGroupFindClass::Clear_Players_Info()
 }
 
 // 0x599E60
-void UIGroupFindClass::Unknown_599E60()
+void FindMembersInterface::Unknown_599E60()  // NAME 1 neutral
 {
 	std::list<UIGroupFindPlayerInfoClass *>::iterator it;
 	for (it = Unknown148.begin(); it != Unknown148.end(); ++it) {
@@ -246,9 +246,9 @@ void UIGroupFindClass::Unknown_599E60()
 
 
 // 0x599F30
-void UIGroupFindClass::Sort_Players(int sort)
+void FindMembersInterface::Sort_Players(int sort)
 {
-	Clear_Players_Info();
+	Clear_Players();
 
 	for (std::list<UIGroupFindPlayerInfoClass *>::iterator node = Unknown148.begin(); node != Unknown148.end(); node++) {
 		UIGroupFindPlayerInfoClass *info = *node;
@@ -279,11 +279,11 @@ void UIGroupFindClass::Sort_Players(int sort)
 	}
 
 	Top = -1;
-	Set_Slider_Range(PlayersInfo.size());
+	Setup_List_Slider(PlayersInfo.size());
 }
 
 // 0x59A1D0
-void UIGroupFindClass::Unknown_59A1D0()
+void FindMembersInterface::Update_Highlights()	// NAME 5 thunk confirmed; was Unknown_59A1D0
 {
 	float x;
 	float y;
@@ -341,7 +341,7 @@ void UIGroupFindClass::Unknown_59A1D0()
 
 
 // 0x59A290
-void UIGroupFindClass::Unknown_59A290(int row)
+void FindMembersInterface::Process_Selection(int row)	// NAME 5 thunk confirmed; was Unknown_59A290
 {
 	int index = Top + row;
 	FAIL_IF(index >= (int)PlayersInfo.size()) return;
@@ -364,7 +364,7 @@ void UIGroupFindClass::Unknown_59A290(int row)
 }
 
 // 0x59A3D0
-int UIGroupFindClass::Unknown_59A3D0(int a, int b)
+int FindMembersInterface::Unknown_59A3D0(int a, int b)  // NAME 1 neutral
 {
 	if (a < b) return(-1);
 	return(b < a);
@@ -387,7 +387,7 @@ int UIGroupFindClass::Unknown_59A3D0(int a, int b)
 
 
 // 0x59A400
-void UIGroupFindClass::Unknown_59A400(FindMemberPacketClass *packet)
+void FindMembersInterface::Unknown_59A400(FindMemberPacketClass *packet)  // NAME 1 neutral
 {
 	SpaceClientClass *sclient;
 	if (Client && (sclient = Client->As_Space_Client()) != NULL) {

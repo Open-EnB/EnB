@@ -13,7 +13,7 @@
 
 
 // 0x6A4500 (no callers: the functions below inline it; the client emits it last)
-void ShortcutRangeGaugeClass::Stop_Sound()
+void ShortcutRangeGauge::Stop_Sound()
 {
 	if (Sound) {
 		Sound->Stop(1);
@@ -38,7 +38,7 @@ void ShortcutRangeGaugeClass::Stop_Sound()
 
 
 // 0x6A3D60
-ShortcutRangeGaugeClass::ShortcutRangeGaugeClass(RenderObjClass *robj) :
+ShortcutRangeGauge::ShortcutRangeGauge(RenderObjClass &robj) :
 	Unknown04(NULL),
 	Frame(-1),
 	Angle(0),
@@ -47,16 +47,16 @@ ShortcutRangeGaugeClass::ShortcutRangeGaugeClass(RenderObjClass *robj) :
 	RenderObject = Create_Get(WW3DAssetManager::Get_Instance()->Create_Render_Obj("if_targ"));
 	FAIL_IF(!RenderObject) return;
 	Unknown_496AE0(RenderObject.Peek(), false);
-	RenderObjClass *container = robj->Get_Container();
-	if (!container) container = robj;
-	int bone = container->Get_Sub_Object_Bone_Index(robj);
+	RenderObjClass *container = robj.Get_Container();	// NAME 2 builder
+	if (!container) container = &robj;
+	int bone = container->Get_Sub_Object_Bone_Index(&robj);	// NAME 2 builder
 	container->Add_Sub_Object_To_Bone(RenderObject.Peek(), bone);
 	Unknown04 = new Unknown4A13F0Class(RenderObject.Peek(), 0, 0);
 	Update(1.0f, 0.0f, 0, false);
 }
 
 // 0x6A3F10
-ShortcutRangeGaugeClass::~ShortcutRangeGaugeClass()
+ShortcutRangeGauge::~ShortcutRangeGauge()
 {
 	delete Unknown04;
 	Unknown04 = NULL;
@@ -64,9 +64,9 @@ ShortcutRangeGaugeClass::~ShortcutRangeGaugeClass()
 	Stop_Sound();
 }
 
-// NOT EXACT: functional from the pseudocode (D64); the turn's product takes 1 - distance / range before the frame time (6 rows)
+// NOT EXACT: order-only (explain.py: the same 224 instructions; the product's two factors commute, behaviour the client's, FN 2026-12-04); the turn's product takes 1 - distance / range before the frame time (6 rows)
 // 0x6A4020
-void ShortcutRangeGaugeClass::Update(float distance, float range, int state, bool arg)
+void ShortcutRangeGauge::Update(float distance, float range, int state, bool arg)
 {
 	if (!Unknown04) return;
 	float double_range = range * 2;
@@ -111,7 +111,7 @@ void ShortcutRangeGaugeClass::Update(float distance, float range, int state, boo
 	}
 }
 // 0x6A43D0
-void ShortcutRangeGaugeClass::Unknown_6A43D0(int mode)
+void ShortcutRangeGauge::Unknown_6A43D0(int mode)
 {
 	if (SoundMode != mode) {
 		Stop_Sound();

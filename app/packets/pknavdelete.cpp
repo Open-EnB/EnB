@@ -22,21 +22,21 @@ NavigationPacketClass::NavigationPacketClass(PacketClass *raw) :
 	IsHuge(false),
 	Channel(-1)
 {
-	raw->Get(&GameID, sizeof(GameID));
-	raw->Get(&Signature, sizeof(Signature));
-	raw->Get(&PlayerHasVisited, sizeof(PlayerHasVisited));
-	raw->Get(&NavType, sizeof(NavType));
-	raw->Get(&IsHuge, sizeof(IsHuge));
+	raw->Get_Data(&GameID, sizeof(GameID));
+	raw->Get_Data(&Signature, sizeof(Signature));
+	raw->Get_Data(&PlayerHasVisited, sizeof(PlayerHasVisited));
+	raw->Get_Data(&NavType, sizeof(NavType));
+	raw->Get_Data(&IsHuge, sizeof(IsHuge));
 }
 
 PacketClass *NavigationPacketClass::Encode()
 {
 	PacketClass *raw = new PacketClass(153, Get_Data_Size());
-	raw->Add(&GameID, sizeof(GameID));
-	raw->Add(&Signature, sizeof(Signature));
-	raw->Add(&PlayerHasVisited, sizeof(PlayerHasVisited));
-	raw->Add(&NavType, sizeof(NavType));
-	raw->Add(&IsHuge, sizeof(IsHuge));
+	raw->Add_Data(&GameID, sizeof(GameID));
+	raw->Add_Data(&Signature, sizeof(Signature));
+	raw->Add_Data(&PlayerHasVisited, sizeof(PlayerHasVisited));
+	raw->Add_Data(&NavType, sizeof(NavType));
+	raw->Add_Data(&IsHuge, sizeof(IsHuge));
 	return(raw);
 }
 
@@ -45,7 +45,7 @@ int NavigationPacketClass::Get_Data_Size()
 	return(sizeof(GameID) + sizeof(Signature) + sizeof(PlayerHasVisited) + sizeof(NavType) + sizeof(IsHuge));
 }
 
-int NavigationPacketClass::Print(char *buffer, int)
+int NavigationPacketClass::Get_Debug_String(char *buffer, int)  // NAME 5 thunk confirmed [buffer 2]; was Print
 {
 	return(sprintf(buffer, "%s {GameID=%d Signature=%f PlayerHasVisited=%d NavType=%d IsHuge=%d }", "NavigationPacketClass", GameID, Signature, PlayerHasVisited, NavType, IsHuge));
 }
@@ -57,13 +57,13 @@ NavDeletePacketClass::NavDeletePacketClass(int game_id) : GameID(game_id), Chann
 
 NavDeletePacketClass::NavDeletePacketClass(PacketClass *raw) : GameID(0), Channel(-1)
 {
-	raw->Get(&GameID, sizeof(GameID));
+	raw->Get_Data(&GameID, sizeof(GameID));
 }
 
 PacketClass *NavDeletePacketClass::Encode()
 {
 	PacketClass *raw = new PacketClass(154, Get_Data_Size());
-	raw->Add(&GameID, sizeof(GameID));
+	raw->Add_Data(&GameID, sizeof(GameID));
 	return(raw);
 }
 
@@ -72,7 +72,7 @@ int NavDeletePacketClass::Get_Data_Size()
 	return(sizeof(GameID));
 }
 
-int NavDeletePacketClass::Print(char *buffer, int)
+int NavDeletePacketClass::Get_Debug_String(char *buffer, int)  // NAME 5 thunk confirmed [buffer 2]; was Print
 {
 	return(sprintf(buffer, "%s {GameID=%d}", "NavDeletePacketClass", GameID));
 }
@@ -88,5 +88,5 @@ int NavDeletePacketClass::Print(char *buffer, int)
 **	* The file name is provisional (provisional, pk + its first named class's name).
 **	* Opcode 153 (NAVIGATION) and NavDelete's value constructor written by hand (builder P3,
 **	  2026-10-26), 6 of 6 exact in appfile.py match: the value constructors set the channel from
-**	  UnknownPacketBaseClass::Unknown_14 of their game_id argument after the initialiser's -1.
+**	  VirtualPacketClass::Unknown_14 of their game_id argument after the initialiser's -1.
 */

@@ -31,7 +31,7 @@
 
 
 
-RenderStateHAnimClass::RenderStateHAnimClass(const RenderStateListClass *list, int id, int link_id, unsigned int flags, const char *hAnimName, const char *suffix, int next_id, HAnimComboDataClass *combo) :
+RenderStateHAnimClass::RenderStateHAnimClass(const RenderStateListClass *list, int id, int link_id, unsigned int flags, char *hAnimName, char *suffix, int next_id, HAnimComboDataClass *combo) :
 	RenderStateClass(list, id, link_id, flags),
 	Combo(true),
 	NextID(next_id),
@@ -60,7 +60,7 @@ RenderStateHAnimClass::RenderStateHAnimClass(const RenderStateListClass *list, c
 	Combo.Copy(&source.Combo);
 }
 
-RenderStateClass *RenderStateHAnimClass::Unknown_04(RenderStateListClass *list)
+RenderStateClass *RenderStateHAnimClass::Clone(const RenderStateListClass *list) const
 {
 	return(new RenderStateHAnimClass(list, *this));
 }
@@ -81,7 +81,7 @@ RenderStateClass *RenderStateHAnimClass::Get_Next_Render_State()
 		return(NULL);
 	}
 	if (NextRenderState == NULL) {
-		NextRenderState = List->Get_Render_State(NextID);
+		NextRenderState = (RenderStateClass *)Get_Render_State_List()->Get_Render_State(NextID);
 		G_ASSERT(NextRenderState);
 	}
 	return(NextRenderState);
@@ -109,7 +109,7 @@ void RenderStateHAnimClass::Unknown_48(float seconds)
 	}
 }
 
-void RenderStateHAnimClass::Unknown_30(RsTrackClass *owner, float seconds)
+void RenderStateHAnimClass::Unknown_30(RenderStateTrackerClass *owner, float seconds)
 {
 	HAnimClass *anim = Combo.Peek_HAnim();
 	if (anim == NULL) {
@@ -123,7 +123,7 @@ void RenderStateHAnimClass::Unknown_30(RsTrackClass *owner, float seconds)
 		Combo.Set_Weight(Unknown58);
 		Unknown58 += WW3D::Get_Frame_Time() * FadeRate;
 		if (Unknown58 < 0.0f) {
-			owner->Unknown_460710(this, 50);
+			owner->Deactivate_Render_State(this, 50);
 		}
 	}
 	int frames = anim->Get_Num_Frames();
@@ -190,7 +190,7 @@ void RenderStateHAnimClass::Unknown_34(float seconds)
 
 
 
-void RenderStateHAnimClass::Unknown_14(RsTrackClass *owner)
+void RenderStateHAnimClass::Set_Render_State(RenderStateTrackerClass *owner)
 {
 	Unknown_457E10();
 	Unknown58 = -1.0f;
@@ -231,7 +231,7 @@ void RenderStateHAnimClass::Unknown_14(RsTrackClass *owner)
 	owner->Flags &= ~2;
 }
 
-void RenderStateHAnimClass::Unknown_18(RsTrackClass *owner)
+void RenderStateHAnimClass::Reset_Render_State(RenderStateTrackerClass *owner)
 {
 	Unknown_457E90();
 	Unknown58 = -1.0f;
@@ -239,7 +239,7 @@ void RenderStateHAnimClass::Unknown_18(RsTrackClass *owner)
 	owner->Flags &= ~2;
 }
 
-void RenderStateHAnimClass::Unknown_38(RsTrackClass *owner)
+void RenderStateHAnimClass::Unknown_38(RenderStateTrackerClass *owner)
 {
 	if (Combo.Peek_HAnim() != NULL) {
 		owner->Add_Anim_Combo_Data(&Combo);
@@ -276,6 +276,6 @@ void RenderStateHAnimClass::Unknown_3C()
 **   Unknown_30 subtracts the time used into 'seconds' before Get_Next_Render_State (the client stores it back
 **   into the parameter's slot).
 **
-** The render state's slots +0x38, +0x44 and +0x48 take an RsTrackClass * and floats (this file's overrides):
+** The render state's slots +0x38, +0x44 and +0x48 take an RenderStateTrackerClass * and floats (this file's overrides):
 ** rs_track.h's base declarations were retyped to match (their empty bodies compile alike).
 */

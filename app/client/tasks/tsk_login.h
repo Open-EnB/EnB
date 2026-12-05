@@ -78,7 +78,7 @@ public:
 };
 
 // The character view: charview.cpp's CharacterViewClass (charview.h; its +0x1B4 is the mode's screen, an
-// intrface.cpp InterfaceClass)
+// intrface.cpp InterfaceMemberClass)
 #include "..\charview.h"
 
 
@@ -94,7 +94,7 @@ public:
 	LoginTaskClass();									// 0x767240 (no caller: Step 14)
 	LoginTaskClass(int mode);							// 0x7675D0  // NAME 3 agree qwen+sonnet [mode]: MenuTask passes 1, or 9 (0x5FAE70 and not 0x5FAD50)
 	virtual ~LoginTaskClass();							// +0x04 0x7675A0 / 0x767A20
-	virtual LoginTaskClass *Unknown_08() { return this; }		// +0x08 0x767560 (the base's returns 0)  // NAME 1 neutral: returns this (what the slot is for is not shown)
+	virtual LoginTaskClass *As_Login_Task() { return this; }		// +0x08 0x767560 (the base's returns 0)  // NAME 5 thunk confirmed; was Unknown_08: returns this
 	virtual bool Accept_Focus();						// +0x28 0x767CE0 ('LoginTask: accepting focus.')
 	virtual bool Yield_Focus();							// +0x2C 0x767D30 ('LoginTask: yielding focus.')
 	virtual void Run();									// +0x30 0x767F50 ('LoginTask::Run')
@@ -150,7 +150,7 @@ public:
 	ConnectionClass *GlobalConnection;					// +0x2C (the asserts 'GlobalConnection')
 	bool Connected;									// +0x30	// NAME 3 agree qwen+sonnet; was Unknown0030
 	int Unknown0034;									// +0x34
-	TicketClass Ticket;									// +0x38 NAME 1: handed to ClientTaskClass::Init (step 16)
+	CharacterTicketClass Ticket;									// +0x38 NAME 1: handed to ClientTaskClass::Init (step 16)  // NAME 2 builder
 	CharacterInfoClass Characters[5];					// +0x80 NAME 1: the character list's slots (Selected indexes them)	// NAME 2 builder
 	AvatarDescriptionClass AvatarDescs[5];				// +0x350	// NAME 3 agree qwen+sonnet; was Unknown0350
 	ShipCustomizationDesc ShipDescs[5];				// +0x88C	// NAME 3 agree qwen+sonnet; was Unknown088C

@@ -18,7 +18,7 @@
 #include "..\shared\g_assert.h"
 #include "cfaction_database.h"
 #include "ui_faction.h"
-// (the FAIL_IFs' InterfaceMesh is the interface base's +0x84, Unknown5BB320Class::InterfaceMesh: sclient.h)
+// (the FAIL_IFs' InterfaceMesh is the interface base's +0x84, MeshInterfaceClass::InterfaceMesh: sclient.h)
 
 #include "..\shared\auth_product.h"
 
@@ -39,7 +39,7 @@
 
 
 
-#include "gd_gauge.h"	// GaugeGadgetClass (the love / hate bars)
+#include "gd_gauge.h"	// GaugeGadget (the love / hate bars)
 // The faction buttons (0x7C bytes, tables 0xAF1820; 0x58D400 makes six): the faction's name and two gauges
 class Unknown58E210Class : public ButtonGadgetClass  // NAME 1: neutral (D10)
 {
@@ -50,12 +50,12 @@ public:
 	void Set_Faction(const std::string &faction, float reaction);	// 0x58E740 (the faction's name, the reaction / 10000 on the two gauges)  // NAME 3 agree qwen+sonnet [faction 1 neutral, reaction 1 neutral]; was Unknown_58E740: neutral
 
 	std::string FactionName;								// +0x64 (the faction: what 0x58EFC0 takes)	// NAME 3 agree qwen+sonnet; was Unknown64
-	GaugeGadgetClass *LoveBar;						// +0x74 ('LOVE_BAR%02d')	// NAME 3 agree qwen+sonnet; was Unknown74
-	GaugeGadgetClass *HateBar;						// +0x78 ('HATE_BAR%02d')	// NAME 3 agree qwen+sonnet; was Unknown78
+	GaugeGadget *LoveBar;						// +0x74 ('LOVE_BAR%02d')	// NAME 3 agree qwen+sonnet; was Unknown74
+	GaugeGadget *HateBar;						// +0x78 ('HATE_BAR%02d')	// NAME 3 agree qwen+sonnet; was Unknown78
 };
 // 0x58D080
 FactionInterface::FactionInterface(SpaceClientClass *client) :
-	Unknown5BB320Class(new UIMeshClass("tsi30a", 2), client),
+	MeshInterfaceClass(new UIMeshClass("tsi30a", 2), client),
 	Slider(NULL),
 	UnknownC0(0),
 	SelectedFaction(-1)
@@ -80,10 +80,10 @@ FactionInterface::~FactionInterface()
 }
 
 // 0x58D3C0
-void FactionInterface::Unknown_7C(UIViewClass *view, bool arg)
+void FactionInterface::Change_View(UIViewClass *view, bool arg)
 {
-	FactionPanel->Unknown_7C(view, false);
-	Unknown5BB320Class::Unknown_7C(view, arg);
+	FactionPanel->Change_View(view, false);
+	MeshInterfaceClass::Change_View(view, arg);
 }
 
 
@@ -113,14 +113,14 @@ void FactionInterface::Unknown_7C(UIViewClass *view, bool arg)
 
 
 // 0x58D400
-void FactionInterface::Unknown_54()
+void FactionInterface::One_Time()
 {
 	FAIL_IF(!InterfaceMesh) return;
 	RefCountPtr<RenderObjClass> mesh = Create_Peek(InterfaceMesh->Peek_Mesh_Object());
 	FAIL_IF(!mesh) return;
 
 	FactionPanel = Create_NEW(new FactionPanelInterface(Client->As_Space_Client()));
-	FactionPanel->Unknown_54();
+	FactionPanel->One_Time();
 
 	TheFontManager->Add(InterfaceMesh->Peek_Mesh_Object());
 	AffiliationFont = Create_Peek(TheFontManager->Get_Style("AFFILIATED_TSI30A", InterfaceMesh->Peek_Mesh_Object()));
@@ -162,7 +162,7 @@ void FactionInterface::Activate()
 	if (!Active) {
 		InterfaceSortScopeClass sort(this);
 		Unknown_58DC20(true);
-		Unknown5BB320Class::Activate();
+		MeshInterfaceClass::Activate();
 	}
 }
 
@@ -171,12 +171,12 @@ void FactionInterface::Deactivate()
 {
 	if (Active) {
 		FactionPanel->Deactivate();
-		Unknown5BB320Class::Deactivate();
+		MeshInterfaceClass::Deactivate();
 	}
 }
 
 // 0x58DAB0
-void FactionInterface::Unknown_60()
+void FactionInterface::Update_Render()
 {
 	SpaceClientClass *sclient = Client->As_Space_Client();
 	FAIL_IF(!sclient) return;
@@ -185,7 +185,7 @@ void FactionInterface::Unknown_60()
 	FAIL_IF(!ad_player) return;
 
 	Unknown_58DC20(false);
-	Unknown5BB320Class::Unknown_60();
+	MeshInterfaceClass::Update_Render();
 }
 
 // 0x58DB30
@@ -227,7 +227,7 @@ bool FactionInterface::Process_Input(int key)
 
 
 // 0x58DC20
-// NOT EXACT: masked 154 (50 with two dead Faction.Items.size() at the end, removed under D302; attempts.py 0x58DC20); register (the client keeps the reputation in esi and its frame slot after the order's, +0x28; this keeps it in ebx, at +0x14; the rest is the client's, including the tail call made a jump)
+// (exact: the element reads through DeltaItemArrayClass::Get_Item, the slider through its inline Get_Value(), listed zeroed before shown; attempts.py 0x58DC20)
 void FactionInterface::Unknown_58DC20(bool arg)
 {
 	FAIL_IF(!Get_Client()) return;
@@ -247,15 +247,15 @@ void FactionInterface::Unknown_58DC20(bool arg)
 
 	const char *affiliation = reputation->Affiliation.Get(); AffiliationFont->Change_Text(affiliation, 0);	// NAME 2 [affiliation]: what it holds
 	int count = reputation->Faction.Items.size();	// NAME 2 builder
-	int shown = 0;
 	int listed = 0;
+	int shown = 0;	// NAME 2 builder: the buttons filled so far
 	int order = 0;
 	for (int i = 0; i < count; i++) {
 		int index = -1;
 		while (index < 0) {
 			if (order >= 22) break;
 			for (int j = 0; j < count; j++) {
-				if (((DeltaFaction *)reputation->Faction.Items[j])->Order.Value == order) {
+				if (reputation->Faction.Get_Item(j)->Order.Value == order) {
 					index = j;
 					break;
 				}
@@ -263,11 +263,11 @@ void FactionInterface::Unknown_58DC20(bool arg)
 			order++;
 		}
 		if (index < 0) break;
-		const char *name = ((DeltaFaction *)reputation->Faction.Items[index])->Name.Get();	// NAME 2 builder
+		const char *name = reputation->Faction.Get_Item(index)->Name.Get();	// NAME 2 builder
 		if (name && *name) {
 			listed++;
 			if (i >= UnknownC0 && shown < 6) {
-				float reaction = ((DeltaFaction *)reputation->Faction.Items[index])->Reaction.Value;	// NAME 2 builder
+				float reaction = reputation->Faction.Get_Item(index)->Reaction.Value;	// NAME 2 builder
 				FactionButtons[shown]->Set_Faction(name, reaction);
 				FactionButtons[shown]->Enable(true);
 				char text[32];
@@ -287,7 +287,7 @@ void FactionInterface::Unknown_58DC20(bool arg)
 		return;
 	}
 	Slider->Set_Range((float)listed, 6.0f, true);
-	if ((int)Slider->Value != UnknownC0) {
+	if ((int)Slider->Get_Value() != UnknownC0) {
 		Slider->Set_Value((float)UnknownC0, false);
 	}
 
@@ -341,13 +341,13 @@ Unknown58E210Class::Unknown58E210Class(UIMeshClass *uimesh, int index) :
 
 	RefCountPtr<RenderObjClass> sobj = Create_Get(robj->Get_Sub_Object_By_Name(name));
 	FAIL_IF(!sobj) return;
-	Set_Render_Obj(sobj.Peek());
+	Change_Render_Obj(sobj.Peek());
 
 	sprintf(name, "LOVE_BAR%02d", index);
-	LoveBar = new GaugeGadgetClass(robj.Peek(), name);
+	LoveBar = new GaugeGadget(robj.Peek(), name);
 	LoveBar->Force_Value(0);
 	sprintf(name, "HATE_BAR%02d", index);
-	HateBar = new GaugeGadgetClass(robj.Peek(), name);
+	HateBar = new GaugeGadget(robj.Peek(), name);
 	HateBar->Force_Value(0);
 
 	sprintf(name, "NAME%02d_TSI30A", index);

@@ -26,14 +26,14 @@ class GadgetClass;
 
 
 // The end screen (0xD4 bytes, tables 0xAF5B70 / 0xAF5B64 / 0xAF5B58; charview.cpp's 0x679160 makes it for mode 0)
-class Unknown5DB670InterfaceClass : public InterfaceClass	// NAME 1: neutral (D10): charview.cpp's
+class Unknown5DB670InterfaceClass : public InterfaceMemberClass	// NAME 1: neutral (D10): charview.cpp's
 {
 public:
 	Unknown5DB670InterfaceClass(UIViewClass *view, LayerClass *layer);	// 0x5DB670  // NAME 1 [view, layer]: as LoginInterface's
 	virtual ~Unknown5DB670InterfaceClass();				// 0x5DB9F0 (slot 0x5DB9C0)
-	virtual void Unknown_60();							// 0x5DBB70 (every frame: the 30 second count down)
+	virtual void Update_Render();							// 0x5DBB70 (every frame: the 30 second count down)  // NAME 5 thunk confirmed; was Unknown_60: 19 of 25 hierarchy slots land, chance 3.7e-20 (FS 2026-12-04); hash-identical to Kill_Clear_Gadget: the code (a per-frame update) chooses
 	virtual bool Process_Input(int key);					// 0x5DBD00 (the buttons: 1-6 a site, 7 exit)  // NAME 2 d24: override of the NAME 5 virtual
-	virtual void Unknown_7C(UIViewClass *view, bool arg);	// 0x5DBB00 (the model off the old view's scene, onto the new)
+	virtual void Change_View(UIViewClass *view, bool arg);	// 0x5DBB00 (the model off the old view's scene, onto the new)  // NAME 5 thunk confirmed [view 2, arg 1]; was Unknown_7C: 8 of 9 hierarchy slots land, chance 3.6e-15 (FS 2026-12-04)
 	void Open_Site(int site);						// 0x5DBD50: the site's page opened  // NAME 3 agree qwen+sonnet [site 3 agree]; was Unknown_5DBD50: the G_ASSERT's
 	const char *Get_Site_URL(int site);					// 0x5DBEB0 (G_ASSERT 'site >= 0 && site < NUM_SITES')  // NAME 3 agree qwen+sonnet [site 3 agree]: what it returns / the G_ASSERT's
 

@@ -26,7 +26,7 @@ class DeltaInterpolator : public DeltaContainer  // NAME 5: thunk order A, binar
 {
 public:
 	DeltaInterpolator(const char *name);											// 0x4A6110
-	virtual void Unknown_00(KVEncoderClass *visitor);					// +0x00 0x4A6930
+	virtual void Add_Pairs(KVEncoderClass *visitor);					// +0x00 0x4A6930  // NAME 5 thunk probable [visitor 2]; was Unknown_00: FS 2026-12-04, slot +0x00 of the DeltaItem hierarchy, 4 of 6 classes land, chance 6.9e-4
 	virtual void On_Read(DeltaItem *delta);									// +0x3C 0x4A68E0  // NAME 2 builder [delta 2]; was Unknown_3C: DeltaItem's On_Read
 
 	float Get_Change() const;																// 0x4A6360  // NAME 2: describes what it does

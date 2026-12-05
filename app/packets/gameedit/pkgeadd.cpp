@@ -11,17 +11,17 @@ GameEditorAddPacketClass::GameEditorAddPacketClass(int game_id, int type, float 
 
 GameEditorAddPacketClass::GameEditorAddPacketClass(PacketClass *raw)
 {
-	raw->Get(&GameID, sizeof(GameID));
-	raw->Get(&Type, sizeof(Type));
-	raw->Get(&Radius, sizeof(Radius));
+	raw->Get_Data(&GameID, sizeof(GameID));
+	raw->Get_Data(&Type, sizeof(Type));
+	raw->Get_Data(&Radius, sizeof(Radius));
 }
 
 PacketClass *GameEditorAddPacketClass::Encode()
 {
 	PacketClass *raw = new PacketClass(30003, Get_Data_Size());
-	raw->Add(&GameID, sizeof(GameID));
-	raw->Add(&Type, sizeof(Type));
-	raw->Add(&Radius, sizeof(Radius));
+	raw->Add_Data(&GameID, sizeof(GameID));
+	raw->Add_Data(&Type, sizeof(Type));
+	raw->Add_Data(&Radius, sizeof(Radius));
 	return(raw);
 }
 
@@ -30,7 +30,7 @@ int GameEditorAddPacketClass::Get_Data_Size()
 	return(sizeof(GameID) + sizeof(Type) + sizeof(Radius));
 }
 
-int GameEditorAddPacketClass::Print(char *buffer, int)
+int GameEditorAddPacketClass::Get_Debug_String(char *buffer, int)  // NAME 5 thunk confirmed [buffer 2]; was Print
 {
 	return(sprintf(buffer, "%s {GameID=%d Type=%d Radius=%f}", "GameEditorAdd", GameID, Type, Radius));
 }

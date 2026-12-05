@@ -9,9 +9,9 @@ ChatBasicRequestPacketClass::ChatBasicRequestPacketClass() : Unknown0C(0)
 
 ChatBasicRequestPacketClass::ChatBasicRequestPacketClass(PacketClass *raw) : Unknown0C(0)
 {
-	raw->Get(&Unknown0C, sizeof(Unknown0C));
-	raw->Get(&Unknown10);
-	raw->Get(&Unknown20);
+	raw->Get_Data(&Unknown0C, sizeof(Unknown0C));
+	raw->Get_Data(&Unknown10);
+	raw->Get_Data(&Unknown20);
 }
 
 ChatBasicRequestPacketClass::~ChatBasicRequestPacketClass()
@@ -21,9 +21,9 @@ ChatBasicRequestPacketClass::~ChatBasicRequestPacketClass()
 PacketClass *ChatBasicRequestPacketClass::Encode()
 {
 	PacketClass *raw = new PacketClass(167, Get_Data_Size());
-	raw->Add(&Unknown0C, sizeof(Unknown0C));
-	raw->Add(Unknown10);
-	raw->Add(Unknown20);
+	raw->Add_Data(&Unknown0C, sizeof(Unknown0C));
+	raw->Add_Data(Unknown10);
+	raw->Add_Data(Unknown20);
 	return(raw);
 }
 
@@ -35,7 +35,7 @@ int ChatBasicRequestPacketClass::Get_Data_Size()
 	return(size);
 }
 
-int ChatBasicRequestPacketClass::Print(char *buffer, int len)
+int ChatBasicRequestPacketClass::Get_Debug_String(char *buffer, int len)  // NAME 5 thunk confirmed [buffer 2, len 2]; was Print
 {
 	return(_snprintf(buffer, len, "ChatBasicRequestPacketClass"));
 }

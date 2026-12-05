@@ -11,7 +11,7 @@ RequestTimePacketClass::RequestTimePacketClass()
 
 RequestTimePacketClass::RequestTimePacketClass(PacketClass *raw)
 {
-	raw->Get(&TimeSent, sizeof(TimeSent));
+	raw->Get_Data(&TimeSent, sizeof(TimeSent));
 	TimeReceived = Get_Milliseconds();
 }
 
@@ -19,7 +19,7 @@ PacketClass *RequestTimePacketClass::Encode()
 {
 	PacketClass *raw = new PacketClass(68, Get_Data_Size());
 	TimeSent = Get_Milliseconds();
-	raw->Add(&TimeSent, sizeof(TimeSent));
+	raw->Add_Data(&TimeSent, sizeof(TimeSent));
 	return(raw);
 }
 
@@ -28,7 +28,7 @@ int RequestTimePacketClass::Get_Data_Size()
 	return(sizeof(TimeSent));
 }
 
-int RequestTimePacketClass::Print(char *buffer, int)
+int RequestTimePacketClass::Get_Debug_String(char *buffer, int)  // NAME 5 thunk confirmed [buffer 2]; was Print
 {
 	return(sprintf(buffer, "%s {TimeSent=%u TimeReceived=%u}", "Request_Time", TimeSent, TimeReceived));
 }
@@ -43,19 +43,19 @@ SetClientTimePacketClass::SetClientTimePacketClass(unsigned int client_sent, uns
 
 SetClientTimePacketClass::SetClientTimePacketClass(PacketClass *raw)
 {
-	raw->Get(&ClientSent, sizeof(ClientSent));
-	raw->Get(&ServerReceived, sizeof(ServerReceived));
-	raw->Get(&ServerSent, sizeof(ServerSent));
+	raw->Get_Data(&ClientSent, sizeof(ClientSent));
+	raw->Get_Data(&ServerReceived, sizeof(ServerReceived));
+	raw->Get_Data(&ServerSent, sizeof(ServerSent));
 	ClientReceived = Get_Milliseconds();
 }
 
 PacketClass *SetClientTimePacketClass::Encode()
 {
 	PacketClass *raw = new PacketClass(52, Get_Data_Size());
-	raw->Add(&ClientSent, sizeof(ClientSent));
-	raw->Add(&ServerReceived, sizeof(ServerReceived));
+	raw->Add_Data(&ClientSent, sizeof(ClientSent));
+	raw->Add_Data(&ServerReceived, sizeof(ServerReceived));
 	ServerSent = Get_Milliseconds();
-	raw->Add(&ServerSent, sizeof(ServerSent));
+	raw->Add_Data(&ServerSent, sizeof(ServerSent));
 	return(raw);
 }
 
@@ -64,7 +64,7 @@ int SetClientTimePacketClass::Get_Data_Size()
 	return(sizeof(ClientSent) + sizeof(ServerReceived) + sizeof(ServerSent));
 }
 
-int SetClientTimePacketClass::Print(char *buffer, int)
+int SetClientTimePacketClass::Get_Debug_String(char *buffer, int)  // NAME 5 thunk confirmed [buffer 2]; was Print
 {
 	return(sprintf(buffer, "%s {ClientSent=%u ServerReceived=%u ServerSent=%u ClientReceived=%u}", "Set_Client_Time",
 		ClientSent, ServerReceived, ServerSent, ClientReceived));

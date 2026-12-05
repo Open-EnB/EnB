@@ -11,7 +11,7 @@
 
 
 // @0x458C10
-RenderStateEffectPassClass::RenderStateEffectPassClass(RenderStateListClass *list, int id, int link_id, unsigned int flags, bool two_sided, bool hidden, const char *texture, bool a, bool b, ShaderClass shader) :
+RenderStateEffectPassClass::RenderStateEffectPassClass(const RenderStateListClass *list, int id, int link_id, unsigned int flags, bool two_sided, bool hidden, char *texture, bool a, bool b, ShaderClass shader) :
 	RenderStateClass(list, id, link_id, flags),
 	MaterialPass(new MaterialPassClass()),
 	TwoSided(two_sided),
@@ -32,7 +32,7 @@ RenderStateEffectPassClass::RenderStateEffectPassClass(RenderStateListClass *lis
 }
 
 // @0x458DD0
-RenderStateEffectPassClass::RenderStateEffectPassClass(RenderStateListClass *list, const RenderStateEffectPassClass &source) :
+RenderStateEffectPassClass::RenderStateEffectPassClass(const RenderStateListClass *list, const RenderStateEffectPassClass &source) :
 	RenderStateClass(list, source),
 	MaterialPass(new MaterialPassClass()),
 	TwoSided(source.TwoSided),
@@ -56,26 +56,26 @@ RenderStateEffectPassClass::~RenderStateEffectPassClass()
 }
 
 // @0x458FA0
-RenderStateClass *RenderStateEffectPassClass::Unknown_04(RenderStateListClass *list)
+RenderStateClass *RenderStateEffectPassClass::Clone(const RenderStateListClass *list) const
 {
 	return new RenderStateEffectPassClass(list, *this);
 }
 
 // @0x459030
-void RenderStateEffectPassClass::Unknown_14(RsTrackClass *owner)
+void RenderStateEffectPassClass::Set_Render_State(RenderStateTrackerClass *owner)
 {
 	Unknown_457E10();
 	Flags &= ~0x80;
 }
 
 // @0x459060
-void RenderStateEffectPassClass::Unknown_18(RsTrackClass *owner)
+void RenderStateEffectPassClass::Reset_Render_State(RenderStateTrackerClass *owner)
 {
 	Unknown_457E90();
 }
 
 // @0x459080
-void RenderStateEffectPassClass::Unknown_28(RsTrackClass *owner, RenderInfoClass &rinfo)	// NAME 1 neutral [owner 2, rinfo 2]: the header's
+void RenderStateEffectPassClass::Pre_Render(RenderStateTrackerClass *owner, RenderInfoClass &rinfo)	// NAME 1 neutral [owner 2, rinfo 2]: the header's
 {
 
 	rinfo.Push_Material_Pass(MaterialPass);
@@ -85,7 +85,7 @@ void RenderStateEffectPassClass::Unknown_28(RsTrackClass *owner, RenderInfoClass
 }
 
 // @0x4590F0
-void RenderStateEffectPassClass::Unknown_2C(RsTrackClass *owner, RenderInfoClass &rinfo)	// NAME 1 neutral [owner 2, rinfo 2]: the header's
+void RenderStateEffectPassClass::Post_Render(RenderStateTrackerClass *owner, RenderInfoClass &rinfo)	// NAME 1 neutral [owner 2, rinfo 2]: the header's
 {
 
 	rinfo.Pop_Override_Flags();
@@ -93,19 +93,19 @@ void RenderStateEffectPassClass::Unknown_2C(RsTrackClass *owner, RenderInfoClass
 }
 
 // @0x459120
-void RenderStateEffectPassClass::Unknown_459120(TextureMapperClass *mapper)
+void RenderStateEffectPassClass::Set_Mapper(TextureMapperClass *mapper)
 {
 	MaterialPass->Peek_Material()->Set_Mapper(mapper);
 }
 
 // @0x459170
-TextureMapperClass *RenderStateEffectPassClass::Unknown_459170()
+TextureMapperClass *RenderStateEffectPassClass::Get_Mapper()
 {
 	return MaterialPass->Peek_Material()->Get_Mapper();
 }
 
 // @0x4591A0
-RenderStateScrollingEffectPassClass::RenderStateScrollingEffectPassClass(RenderStateListClass *list, int id, int link_id, unsigned int flags, int next_id, bool two_sided, bool hidden, const char *texture, int a, int b, ShaderClass shader, float cycle_time, float start_v, float end_v) :
+RenderStateScrollingEffectPassClass::RenderStateScrollingEffectPassClass(RenderStateListClass *list, int id, int link_id, unsigned int flags, int next_id, bool two_sided, bool hidden, char *texture, int a, int b, ShaderClass shader, float cycle_time, float start_v, float end_v) :
 	RenderStateEffectPassClass(list, id, link_id, flags, two_sided, hidden, texture, 1, 1, shader),
 	CurrentTime(0.0f),
 	NextID(next_id),
@@ -145,7 +145,7 @@ RenderStateScrollingEffectPassClass::RenderStateScrollingEffectPassClass(RenderS
 }
 
 // @0x459440
-void RenderStateScrollingEffectPassClass::Unknown_18(RsTrackClass *owner)
+void RenderStateScrollingEffectPassClass::Reset_Render_State(RenderStateTrackerClass *owner)
 {
 	Unknown_457E90();
 	CurrentTime = 0.0f;
@@ -249,14 +249,14 @@ RenderStateClass *RenderStateScrollingEffectPassClass::Get_Next_Render_State()
 		return NULL;
 	}
 	if (NextRenderState == NULL) {
-		NextRenderState = List->Get_Render_State(NextID);
+		NextRenderState = (RenderStateClass *)Get_Render_State_List()->Get_Render_State(NextID);
 		G_ASSERT(NextRenderState);
 	}
 	return NextRenderState;
 }
 
 // @0x459470
-void RenderStateScrollingEffectPassClass::Unknown_30(RsTrackClass *owner, float seconds)
+void RenderStateScrollingEffectPassClass::Unknown_30(RenderStateTrackerClass *owner, float seconds)
 {
 	float new_time = CurrentTime + seconds * TimeRate;
 	if (new_time >= 1.0f) {

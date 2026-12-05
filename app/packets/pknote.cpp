@@ -16,15 +16,15 @@ NotePacketClass::NotePacketClass(PacketClass *raw) :  // NAME 5 thunk A [raw 2]:
 	Unknown20(0),
 	Unknown24(0)
 {
-	raw->Get(Unknown10);
-	raw->Get(Unknown18);
+	raw->Get_Data(&Unknown10);
+	raw->Get_Data(&Unknown18);
 }
 
 PacketClass *NotePacketClass::Encode()
 {
 	PacketClass *raw = new PacketClass(108, Get_Data_Size());
-	raw->Add(Unknown10);
-	raw->Add(Unknown18);
+	raw->Add_Data(Unknown10);
+	raw->Add_Data(Unknown18);
 	return(raw);
 }
 
@@ -33,7 +33,7 @@ int NotePacketClass::Get_Data_Size()  // NAME 2 builder
 	return(sizeof(Unknown10) + sizeof(Unknown18));
 }
 
-int NotePacketClass::Print(char *buffer, int)  // NAME 2 builder [buffer 2]
+int NotePacketClass::Get_Debug_String(char *buffer, int)  // NAME 5 thunk confirmed [buffer 2]; was Print
 {
 	return(sprintf(buffer, "Note:"));
 }

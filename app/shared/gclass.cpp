@@ -315,7 +315,7 @@ void GClass::Unknown_40()
 **	slots) and the +0x04 adjustor thunk 0x4A2680; the relation table at the end of the file.
 **
 **	The asserts' lines (325 'Get_Targeting_List() != NULL', 344 'Get_Target_Node()') place Unknown_44 and
-**	Unknown_48; the blank lines above keep them there (D25).
+**	Get_Target; the blank lines above keep them there (D25).
 **
 **	Names: GClass and TargetChangeEvent are the client's RTTI (SignalMap::emit's type_info arguments in
 **	Unknown_30 / Unknown_38); Get_Target_Node and Get_Targeting_List the asserts'. The rest is neutral (D10).
@@ -339,7 +339,7 @@ void GClass::Unknown_44(GClassTargetNode *node)
 
 
 
-GClass *GClass::Unknown_48()
+GClass *GClass::Get_Target()
 {
 	G_ASSERT(Get_Target_Node());
 	return(Get_Target_Node()->Get());

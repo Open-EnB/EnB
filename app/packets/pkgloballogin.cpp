@@ -12,20 +12,20 @@ GlobalLoginPacketClass::GlobalLoginPacketClass(const LoginTicketInfoClass &info,
 
 GlobalLoginPacketClass::GlobalLoginPacketClass(PacketClass *raw)
 {
-	raw->Get(&Ticket_Info.EA_Customer);
-	raw->Get(&Ticket_Info.EA_Ticket);
-	raw->Get(*(__int64 *)&Ticket_Info.Unknown20);
-	raw->Get(&Ticket_Info.Metrics_ID);
-	raw->Get(&Ticket_Info.Login_Key);
-	raw->Get(&Ticket_Info.EMail);
-	raw->Get(&Ticket_Info.Alias);
-	raw->Get(&Ticket_Info.Entitlement_Expiry);
-	raw->Get(&Ticket_Info.Approval_Code);
-	raw->Get(&Ticket_Info.Approval_Message);
-	raw->Get(Ticket_Info.Create_Time);
-	raw->Get(Referral_Available);
-	raw->Get(Total_Referral_Points);
-	raw->Get(Spent_Referral_Points);
+	raw->Get_Data(&Ticket_Info.EA_Customer);
+	raw->Get_Data(&Ticket_Info.EA_Ticket);
+	raw->Get_Data((__int64 *)&Ticket_Info.Unknown20);
+	raw->Get_Data(&Ticket_Info.Metrics_ID);
+	raw->Get_Data(&Ticket_Info.Login_Key);
+	raw->Get_Data(&Ticket_Info.EMail);
+	raw->Get_Data(&Ticket_Info.Alias);
+	raw->Get_Data(&Ticket_Info.Entitlement_Expiry);
+	raw->Get_Data(&Ticket_Info.Approval_Code);
+	raw->Get_Data(&Ticket_Info.Approval_Message);
+	raw->Get_Data(&Ticket_Info.Create_Time);
+	raw->Get_Data(&Referral_Available);
+	raw->Get_Data(&Total_Referral_Points);
+	raw->Get_Data(&Spent_Referral_Points);
 }
 
 GlobalLoginPacketClass::~GlobalLoginPacketClass()
@@ -35,20 +35,20 @@ GlobalLoginPacketClass::~GlobalLoginPacketClass()
 PacketClass *GlobalLoginPacketClass::Encode()
 {
 	PacketClass *raw = new PacketClass(118, Get_Data_Size());
-	raw->Add(Ticket_Info.EA_Customer);
-	raw->Add(Ticket_Info.EA_Ticket);
-	raw->Add(*(__int64 *)&Ticket_Info.Unknown20);
-	raw->Add(Ticket_Info.Metrics_ID);
-	raw->Add(Ticket_Info.Login_Key);
-	raw->Add(Ticket_Info.EMail);
-	raw->Add(Ticket_Info.Alias);
-	raw->Add(Ticket_Info.Entitlement_Expiry);
-	raw->Add(Ticket_Info.Approval_Code);
-	raw->Add(Ticket_Info.Approval_Message);
-	raw->Add(Ticket_Info.Create_Time);
-	raw->Add(Referral_Available);
-	raw->Add(Total_Referral_Points);
-	raw->Add(Spent_Referral_Points);
+	raw->Add_Data(Ticket_Info.EA_Customer);
+	raw->Add_Data(Ticket_Info.EA_Ticket);
+	raw->Add_Data(*(__int64 *)&Ticket_Info.Unknown20);
+	raw->Add_Data(Ticket_Info.Metrics_ID);
+	raw->Add_Data(Ticket_Info.Login_Key);
+	raw->Add_Data(Ticket_Info.EMail);
+	raw->Add_Data(Ticket_Info.Alias);
+	raw->Add_Data(Ticket_Info.Entitlement_Expiry);
+	raw->Add_Data(Ticket_Info.Approval_Code);
+	raw->Add_Data(Ticket_Info.Approval_Message);
+	raw->Add_Data(Ticket_Info.Create_Time);
+	raw->Add_Data(Referral_Available);
+	raw->Add_Data(Total_Referral_Points);
+	raw->Add_Data(Spent_Referral_Points);
 	return(raw);
 }
 
@@ -62,7 +62,7 @@ int GlobalLoginPacketClass::Get_Data_Size()
 		sizeof(Total_Referral_Points) + sizeof(Spent_Referral_Points));
 }
 
-int GlobalLoginPacketClass::Print(char *buffer, int)
+int GlobalLoginPacketClass::Get_Debug_String(char *buffer, int)  // NAME 5 thunk confirmed [buffer 2]; was Print
 {
 	return(sprintf(buffer, "%s : EACustomer=%s  EATicket=%s  MetricsID=%s  LKey=%s  EMail=%s  Alias=%s  EntitlementExpiry=%s  "
 		"CreateTime=%ld  ApprovalCode=%s  ApprovalMessage=%s  ReferralAvailable=%s  TotalReferralPoints=%d  SpentReferralPoints=%d",

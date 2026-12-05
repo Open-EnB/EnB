@@ -19,7 +19,7 @@
 #include <vector>
 
 // opcode 235 (0x00EB, ?): vtable 0xB0986C, constructor 0x86FD00, 0x20 bytes
-class GMViewMissionLogPacketClass : public UnknownPacketBaseClass  // NAME 2 gen: the client's Print text 'GM View Mission Log'
+class GMViewMissionLogPacketClass : public VirtualPacketClass  // NAME 2 gen: the client's Print text 'GM View Mission Log'
 {
 public:
 	GMViewMissionLogPacketClass(int unknown0c, const std::vector<std::string> &strings);	// 0x86FF40
@@ -28,7 +28,7 @@ public:
 	virtual PacketClass *Encode();	// +0x04 0x870200  // NAME 2 d24: override of the NAME 5 virtual Encode
 	virtual bool Process_Packet(void *client);	// +0x08 0x73F1F0 (cpacket.cpp)
 	virtual int Get_Data_Size();	// +0x0C PKGMVIEWMISSIONLOG_HDS
-	virtual int Print(char *buffer, int len);	// +0x10 0x870370
+	virtual int Get_Debug_String(char *buffer, int len);	// +0x10 0x870370  // NAME 5 thunk confirmed [buffer 2, len 2]; was Print
 
 	int Unknown0C;	// +0x0C (network order)
 	std::vector<std::string> Strings;	// +0x10 (a network-order count, then the strings)  // NAME 2: what it holds

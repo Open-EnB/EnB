@@ -17,25 +17,25 @@
 
 
 // 0x5D6080
-UIPetitionPlayerEntryClass::UIPetitionPlayerEntryClass(SpaceClientClass *client, int unknown0B8) :
-	UIPetitionEntryClass(client),
+PetitionPlayerEntryInterface::PetitionPlayerEntryInterface(SpaceClientClass *client, int unknown0B8) :  // NAME 5 thunk confirmed
+	PetitionEntryInterface(client),
 	Unknown0B8(unknown0B8)
 {
 }
 
 // 0x5D6100
-UIPetitionPlayerEntryClass::~UIPetitionPlayerEntryClass()
+PetitionPlayerEntryInterface::~PetitionPlayerEntryInterface()
 {
 	PlayerName = NULL;
 }
 
 // 0x5D61E0
-void UIPetitionPlayerEntryClass::Unknown_54()
+void PetitionPlayerEntryInterface::One_Time()
 {
-	UIPetitionEntryClass::Unknown_54();
+	PetitionEntryInterface::One_Time();
 	PlayerName = Create_NEW(new UIPetitionPlayerNameClass(Client->As_Space_Client()));
 	PlayerName->Set_Parent(this);
-	PlayerName->Unknown_54();
+	PlayerName->One_Time();
 	PlayerName->NameEditor->Next = SubjectEditor;
 	if (View) {
 		View->Unknown_6B4940(PlayerName.Peek());
@@ -43,31 +43,31 @@ void UIPetitionPlayerEntryClass::Unknown_54()
 }
 
 // 0x5D6370
-void UIPetitionPlayerEntryClass::Unknown_88(const RefCountPtr<RenderObjClass> &robj, const char *bone_name)
+void PetitionPlayerEntryInterface::Unknown_88(const RefCountPtr<RenderObjClass> &robj, const char *bone_name)
 {
 	PlayerName->Unknown_88(robj, bone_name);
 	ChatPanelUIBase::Unknown_88(PlayerName->InterfaceMesh, "TRANS_BONE");
 }
 
 // 0x5D63C0
-void UIPetitionPlayerEntryClass::Unknown_8C(const RefCountPtr<RenderObjClass> &robj)
+void PetitionPlayerEntryInterface::Unknown_8C(const RefCountPtr<RenderObjClass> &robj)
 {
 	PlayerName->Unknown_8C(robj);
 	ChatPanelUIBase::Unknown_8C(PlayerName->InterfaceMesh);
 }
 
 // 0x5D6400
-void UIPetitionPlayerEntryClass::Unknown_7C(UIViewClass *view, bool arg)
+void PetitionPlayerEntryInterface::Change_View(UIViewClass *view, bool arg)  // NAME 1 neutral
 {
-	PlayerName->Unknown_7C(view, 0);
-	InterfaceClass::Unknown_7C(view, arg);
+	PlayerName->Change_View(view, 0);
+	InterfaceMemberClass::Change_View(view, arg);
 }
 
 // 0x5D6440
-void UIPetitionPlayerEntryClass::Activate()
+void PetitionPlayerEntryInterface::Activate()
 {
 	if (!Active) {
-		UIPetitionEntryClass::Activate();
+		PetitionEntryInterface::Activate();
 		if (Active) {
 			PlayerName->Activate();
 		}
@@ -75,10 +75,10 @@ void UIPetitionPlayerEntryClass::Activate()
 }
 
 // 0x5D6480
-void UIPetitionPlayerEntryClass::Deactivate()
+void PetitionPlayerEntryInterface::Deactivate()
 {
 	if (Active) {
-		UIPetitionEntryClass::Deactivate();
+		PetitionEntryInterface::Deactivate();
 		if (!Active) {
 			PlayerName->Deactivate();
 		}
@@ -173,7 +173,7 @@ void UIPetitionPlayerEntryClass::Deactivate()
 
 
 // 0x5D64C0
-void UIPetitionPlayerEntryClass::Unknown_60()
+void PetitionPlayerEntryInterface::Update_Render()
 {
 	if (Confirm) {
 		int choice = Confirm->Unknown_5890B0("PETITION_PLAYER_ENTRY_NO_DATA");	// NAME 2 builder: the assert's
@@ -182,20 +182,20 @@ void UIPetitionPlayerEntryClass::Unknown_60()
 			Close_Dialog();
 		}
 	}
-	UIPetitionEntryClass::Unknown_60();
+	PetitionEntryInterface::Update_Render();
 }
 
 
 
 // 0x5D6530
-void UIPetitionPlayerEntryClass::Unknown_64()
+void PetitionPlayerEntryInterface::Unknown_64()
 {
-	UIPetitionEntryClass::Unknown_64();
+	PetitionEntryInterface::Unknown_64();
 }
 
 
 // 0x5D6550
-bool UIPetitionPlayerEntryClass::Unknown_A0()
+bool PetitionPlayerEntryInterface::Unknown_A0()
 {
 	FAIL_IF(!Get_Client()) return(false);
 	std::string names;	// NAME 3 agree qwen+sonnet: neutral (D10)
@@ -205,32 +205,32 @@ bool UIPetitionPlayerEntryClass::Unknown_A0()
 	}
 	std::string subject;
 	std::string details;
-	Get_Text(subject, details);
+	Get_Message(subject, details);
 	int ship_id; (Get_Client())->Send_Packet(&PetitionPacketClass(ship_id = (Get_Client())->ShipID, Unknown0B8, subject.c_str(), details.c_str(), names.c_str())); // NAME 3 agree qwen+sonnet: neutral (D10)
 	return(true);
 }
 
 // 0x5D6840
-bool UIPetitionPlayerEntryClass::Show_Dialog(const char *type)
+bool PetitionPlayerEntryInterface::Show_Dialog(const char *type)
 {
-	return(UIPetitionEntryClass::Show_Dialog(type) ? true : false);
+	return(PetitionEntryInterface::Show_Dialog(type) ? true : false);
 }
 
 // 0x5D6870
-bool UIPetitionPlayerEntryClass::Close_Dialog()
+bool PetitionPlayerEntryInterface::Close_Dialog()
 {
-	return(UIPetitionEntryClass::Close_Dialog());
+	return(PetitionEntryInterface::Close_Dialog());
 }
 
 // 0x5D6890
-bool UIPetitionPlayerEntryClass::Has_Text(bool warn)
+bool PetitionPlayerEntryInterface::Has_Text(bool warn)
 {
 	std::string names;	// NAME 3 agree qwen+sonnet: neutral (D10)
 	if (!PlayerName->Get_Names(names)) {
 		if (warn) Show_Dialog("PETITION_PLAYER_ENTRY_NO_DATA");
 		return(false);
 	}
-	return(UIPetitionEntryClass::Has_Text(warn));
+	return(PetitionEntryInterface::Has_Text(warn));
 }
 
 
@@ -274,7 +274,7 @@ UIPetitionPlayerNameClass::~UIPetitionPlayerNameClass()
 
 // (the name box's +0x3B / +0x58 / +0x38 through textgadg.h's setters: +0x58 and +0x38 through one load, as the client)
 // 0x5D6BC0
-void UIPetitionPlayerNameClass::Unknown_54()
+void UIPetitionPlayerNameClass::One_Time()
 {
 	if (Load_Interface_Mesh("hsi03a", "fa_hsi03a.ini")) {
 		GadgetClass *button = Add_Button(1, "exit_Import", NULL);	// NAME 3 agree qwen+sonnet: neutral (D10)
@@ -283,7 +283,7 @@ void UIPetitionPlayerNameClass::Unknown_54()
 		GadgetClass::Set_Tooltip(button, "UI_PETITION_PLAYER_ENTRY", "EDIT");
 		Add_Back_Gadget(1, Vector3(0.0f, 0.0f, 0.0f));
 		RefCountPtr<RenderObjClass> entry = Create_Get(InterfaceMesh->Get_Sub_Object_By_Name("Entry_Field01"));
-		NameEditor = new UnknownTextGadgetClass(this, 0xFA, "PLAYER_NAME_hsi03a", entry.Peek(), TextGadgetFlags | Unknown_B08CB0, 0);
+		NameEditor = new FontSysEditGadget(this, 0xFA, "PLAYER_NAME_hsi03a", entry.Peek(), TextGadgetFlags | Unknown_B08CB0, 0);
 		NameEditor->Set_Text("Enter name or click Import Name", 0);
 		NameEditor->Set_Has_Text(false);
 		NameEditor->Set_Unknown58(0.9f);
@@ -293,7 +293,7 @@ void UIPetitionPlayerNameClass::Unknown_54()
 }
 
 // 0x5D6DC0
-void UIPetitionPlayerNameClass::Unknown_60()
+void UIPetitionPlayerNameClass::Update_Render()
 {
 	FAIL_IF(!NameEditor) return;
 	if (NameEditor->Active) NameEditor->Set_Text(Unknown_4BE9D0(NameEditor->Get_Text()).c_str(), 0);
@@ -307,7 +307,7 @@ bool UIPetitionPlayerNameClass::Process_Input(int key)
 	FAIL_IF(!NameEditor) return(false);
 	switch (key) {
 		case 2:
-			NameEditor->Unknown_74(true);
+			NameEditor->Activate(true);
 			return(true);
 		case 1:
 			{
@@ -343,7 +343,7 @@ bool UIPetitionPlayerNameClass::Get_Names(std::string &names)
 {
 	if (!NameEditor->TextChanged) return(false);
 	names = NameEditor->Get_Text();
-	if (!UIPetitionEntryClass::Has_Printable(names.c_str(), 2)) {
+	if (!PetitionEntryInterface::Has_Printable(names.c_str(), 2)) {
 		names.erase();
 	}
 	return(names.length() != 0);

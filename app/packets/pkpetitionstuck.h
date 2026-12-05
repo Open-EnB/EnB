@@ -18,7 +18,7 @@
 #include "pk.h"
 
 // opcode 136 (0x0088, ?): vtable 0xB0B594, constructor 0x89F860, 0x20 bytes
-class PetitionPacketClass : public UnknownPacketBaseClass  // NAME 5: thunk order A, binary.md 5.11
+class PetitionPacketClass : public VirtualPacketClass  // NAME 5: thunk order A, binary.md 5.11
 {
 public:
 	PetitionPacketClass(int game_id, int game_id2, const char *subject, const char *complaint, const char *player_list);	// 0x89F740
@@ -27,7 +27,7 @@ public:
 	virtual PacketClass *Encode();	// +0x04 0x89F9A0  // NAME 5: thunk order confirmed, binary.md 5.11
 	virtual bool Process_Packet(void *client);	// +0x08 0x868A00 (clientstub.cpp)
 	virtual int Get_Data_Size();	// +0x0C 0x89FA90
-	virtual int Print(char *buffer, int len);	// +0x10 0x89FAE0
+	virtual int Get_Debug_String(char *buffer, int len);	// +0x10 0x89FAE0  // NAME 5 thunk confirmed [buffer 2, len 2]; was Print
 
 	int GameID;	// +0x0C (4 bytes as they are)  // NAME 3 agree qwen+sonnet: (2 gen) / the client's Print text 'GameID='
 	int GameID2;	// +0x10 (4 bytes as they are)  // NAME 3 agree qwen+sonnet: Print's second 'GameID='

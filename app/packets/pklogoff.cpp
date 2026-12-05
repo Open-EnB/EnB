@@ -12,13 +12,13 @@ LogoffPacketClass::LogoffPacketClass(int player_id) : PlayerID(player_id)
 
 LogoffPacketClass::LogoffPacketClass(PacketClass *raw)
 {
-	raw->Get(&PlayerID, sizeof(PlayerID));
+	raw->Get_Data(&PlayerID, sizeof(PlayerID));
 }
 
 PacketClass *LogoffPacketClass::Encode()
 {
 	PacketClass *raw = new PacketClass(3, Get_Data_Size());
-	raw->Add(&PlayerID, sizeof(PlayerID));
+	raw->Add_Data(&PlayerID, sizeof(PlayerID));
 	return(raw);
 }
 
@@ -27,7 +27,7 @@ int LogoffPacketClass::Get_Data_Size()
 	return(sizeof(PlayerID));
 }
 
-int LogoffPacketClass::Print(char *buffer, int)
+int LogoffPacketClass::Get_Debug_String(char *buffer, int)  // NAME 5 thunk confirmed [buffer 2]; was Print
 {
 	return(sprintf(buffer, "%s {PlayerID=%d}", "Logoff", PlayerID));
 }
@@ -42,13 +42,13 @@ LogoffRequestPacketClass::LogoffRequestPacketClass(int player_id) : PlayerID(pla
 
 LogoffRequestPacketClass::LogoffRequestPacketClass(PacketClass *raw)
 {
-	raw->Get(&PlayerID, sizeof(PlayerID));
+	raw->Get_Data(&PlayerID, sizeof(PlayerID));
 }
 
 PacketClass *LogoffRequestPacketClass::Encode()
 {
 	PacketClass *raw = new PacketClass(185, Get_Data_Size());
-	raw->Add(&PlayerID, sizeof(PlayerID));
+	raw->Add_Data(&PlayerID, sizeof(PlayerID));
 	return(raw);
 }
 
@@ -57,7 +57,7 @@ int LogoffRequestPacketClass::Get_Data_Size()
 	return(sizeof(PlayerID));
 }
 
-int LogoffRequestPacketClass::Print(char *buffer, int len)
+int LogoffRequestPacketClass::Get_Debug_String(char *buffer, int len)  // NAME 5 thunk confirmed [buffer 2, len 2]; was Print
 {
 	return(_snprintf(buffer, len, "Logoff Request {PlayerID=%d}", PlayerID));
 }
@@ -85,7 +85,7 @@ int LogoffConfirmationPacketClass::Get_Data_Size()
 	return(0);
 }
 
-int LogoffConfirmationPacketClass::Print(char *buffer, int len)
+int LogoffConfirmationPacketClass::Get_Debug_String(char *buffer, int len)  // NAME 5 thunk confirmed [buffer 2, len 2]; was Print
 {
 	return(_snprintf(buffer, len, "Logoff Confirmation"));
 }
@@ -113,12 +113,12 @@ int Packet_00BBClass::Get_Data_Size()
 	return(0);
 }
 
-int Packet_00BBClass::Print(char *buffer, int len)
+int Packet_00BBClass::Get_Debug_String(char *buffer, int len)  // NAME 5 thunk confirmed [buffer 2, len 2]; was Print
 {
 	return(_snprintf(buffer, len, "Logoff Confirmation"));
 }
 
-bool Packet_00BBClass::Close_Channel()
+bool Packet_00BBClass::Is_Final()
 {
 	return(true);
 }
@@ -132,7 +132,7 @@ bool Packet_00BBClass::Close_Channel()
 **	  linked in alphabetical order (pk_player_object_relationship.cpp 0x874790, pk_sub_parts.cpp
 **	  0x875910, pkdebug.cpp 0x880340, pkfindmember.cpp 0x886640, pkjoblist.cpp 0x895F50, pktask.cpp
 **	  0x8A9BB0, pkupdate.cpp 0x8ABED0) and the four classes aren't in that order among themselves.
-**	* UnknownPacketBaseClass's constructor (pk.h) is in every constructor here: the serial number reloaded
+**	* VirtualPacketClass's constructor (pk.h) is in every constructor here: the serial number reloaded
 **	  after its store, the base vtable's store dropped; the members set in the initialiser list
 **	  (body assignments come after the vtable's store).
 **	* Build: `new PacketClass(opcode, Get_Data_Size())`, the size read through the vtable after

@@ -15,7 +15,7 @@ MemoryConnectionClass::~MemoryConnectionClass()
 	Release_Pipes();
 }
 
-bool MemoryConnectionClass::Send_Message(PacketClass *packet)
+bool MemoryConnectionClass::Send_Packet(PacketClass *packet)
 {
 
 	G_ASSERT(0);
@@ -23,7 +23,7 @@ bool MemoryConnectionClass::Send_Message(PacketClass *packet)
 }
 
 // The packet built and queued on the send pipe, due after its delay
-bool MemoryConnectionClass::Send_Packet(UnknownPacketBaseClass *vp)
+bool MemoryConnectionClass::Send_Packet(VirtualPacketClass *vp)
 {
 
 	G_ASSERT(vp);
@@ -44,13 +44,13 @@ bool MemoryConnectionClass::Send_Packet(UnknownPacketBaseClass *vp)
 }
 
 // The receive pipe's first message once it is due, as a packet
-UnknownPacketBaseClass *MemoryConnectionClass::Receive()
+VirtualPacketClass *MemoryConnectionClass::Receive_Packet()
 {
 	if (RecvPipe != 0 && RecvPipe->Messages.size() != 0) {
 		MemoryMessageClass &message = RecvPipe->Messages.front();
 		if (message.Time <= Get_Milliseconds()) {
 			message.Packet->Data.Seek(0);
-			UnknownPacketBaseClass *packet = Unknown_869790(message.Packet);
+			VirtualPacketClass *packet = Unknown_869790(message.Packet);  // NAME 2 builder
 			packet->Connection = this;
 			delete message.Packet;
 			RecvPipe->Messages.pop_front();
@@ -70,7 +70,7 @@ bool MemoryConnectionClass::Is_Dead()
 	return(RecvPipe == 0 || (RecvPipe->Messages.size() == 0 && RecvPipe->RefCount == 1));
 }
 
-bool MemoryConnectionClass::Disconnect()
+bool MemoryConnectionClass::Close()
 {
 	Release_Pipes();
 	return(true);

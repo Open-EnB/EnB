@@ -13,15 +13,15 @@ AvatarDescPacketClass::AvatarDescPacketClass(int game_id, const AvatarDescriptio
 
 AvatarDescPacketClass::AvatarDescPacketClass(PacketClass *raw)
 {
-	raw->Get(&GameID, sizeof(GameID));
-	raw->Get((Unknown_PacketDataClass *)&Desc);
+	raw->Get_Data(&GameID, sizeof(GameID));
+	raw->Get_Data((Unknown_PacketDataClass *)&Desc);
 }
 
 PacketClass *AvatarDescPacketClass::Encode()
 {
 	PacketClass *raw = new PacketClass(97, Get_Data_Size());
-	raw->Add(&GameID, sizeof(GameID));
-	raw->Add((Unknown_PacketDataClass &)Desc);
+	raw->Add_Data(&GameID, sizeof(GameID));
+	raw->Add_Data((Unknown_PacketDataClass &)Desc);
 	return(raw);
 }
 
@@ -30,7 +30,7 @@ int AvatarDescPacketClass::Get_Data_Size()
 	return(sizeof(GameID) + sizeof(Desc));
 }
 
-int AvatarDescPacketClass::Print(char *buffer, int)
+int AvatarDescPacketClass::Get_Debug_String(char *buffer, int)  // NAME 5 thunk confirmed [buffer 2]; was Print
 {
 	return(sprintf(buffer, "%s {GameID=%d AvatarName=%s}", "Avatar Description", GameID, Desc.First_Name));
 }

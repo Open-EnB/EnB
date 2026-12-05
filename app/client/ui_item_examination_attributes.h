@@ -25,7 +25,7 @@
 #include <vector>
 
 class GadgetCollectionInterface;
-class DynamicElementGadgetClass;
+class DynamicWindowElementGadgetClass;
 
 class UIItemExaminationAttributeClass : public HorizontalDynamicWindow  // NAME 2 [UIItemExaminationAttributeClass]: from 'ATTRIBUTE00_IEI00', as ItemOptionObject
 {
@@ -35,7 +35,7 @@ public:
 
 protected:
 	GadgetCollectionInterface *Listener;													// +0x64 (takes the tooltip's gadget)  // NAME 1 [Listener]: as the panel's
-	DynamicElementGadgetClass *Gadget;														// +0x68 (the tooltip's, when there is one)  // NAME 3 agree qwen+sonnet: what it holds
+	DynamicWindowElementGadgetClass *Gadget;														// +0x68 (the tooltip's, when there is one)  // NAME 3 agree qwen+sonnet: what it holds
 };
 
 class UIItemExaminationAttributesClass : public DynamicWindowBackgroundClass  // NAME 3 agree qwen+sonnet: from 'ITEM_EXAMINATION_ATTRIBUTES', as UIItemExaminationOptionsClass

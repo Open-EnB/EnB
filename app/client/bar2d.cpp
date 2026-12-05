@@ -34,7 +34,7 @@ Bar2DClass::Bar2DClass(const Vector4 &color0, const Vector4 &color1, const Vecto
 	y = 1.0f - y * 2;
 	Height *= 2;
 	Width *= 2;
-	Percent.Set_Value(percent, true);
+	Percent.Set(percent, true);
 
 	VertexMaterialClass *material = new VertexMaterialClass;
 	material->Set_Diffuse(0, 0, 0);
@@ -344,14 +344,14 @@ void Bar2DClass::Set_Percent(float percent)
 {
 	G_ASSERT(percent >= 0.0f && percent <= 1.0f);
 	percent = WWMath::Clamp(percent);
-	Percent.Set_Target(percent, Rate);
+	Percent.Set_Desired(percent, Rate);
 }
 
 void Bar2DClass::Set_Percent_Now(float percent)
 {
 	G_ASSERT(percent >= 0.0f && percent <= 1.0f);
 	percent = WWMath::Clamp(percent);
-	Percent.Set_Value(percent, true);
+	Percent.Set(percent, true);
 }
 
 void Bar2DClass::Set_Colors(const Vector4 &color0, const Vector4 &color1, const Vector4 &color2, const Vector4 &color3)

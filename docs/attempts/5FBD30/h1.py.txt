@@ -1,0 +1,22 @@
+import sys
+sys.path.insert(0, r'C:\EnBDevelopment\EnB\.work\run-2026-12-04\CS')
+import hoist
+
+HYPOTHESIS = ("CS h1 (0x5FBD30): SB2's c_str() argument lever read backwards: each member c_str() argument hoisted into a "
+              "local (assigned on its statement's line) drops that site's unit; which sites move the inline budget")
+FILE = 'app/client/ui_registration.cpp'
+SYMBOL = 'RegistrationInterface::Unknown_5FBD30'
+ADDRESS = 0x5FBD30
+hoist.FILE_HOLDER[0] = FILE
+HEAD = 'void RegistrationInterface::Unknown_5FBD30()\n{'
+END = '// @0x'
+_src = open(FILE, encoding='utf-8').read()
+_lo, _hi, _body, SITES = hoist.sites(_src, HEAD, END)
+FORMS = {}
+for i, s in enumerate(SITES):
+    FORMS['h%d_%s' % (i, s[4].replace('.', '_'))] = hoist.form(_src, HEAD, END, [i], HEAD)
+FORMS['all'] = hoist.form(_src, HEAD, END, list(range(len(SITES))), HEAD)
+
+if __name__ == '__main__':
+    for i, s in enumerate(SITES):
+        print(i, s[4], s[1].strip()[:110])

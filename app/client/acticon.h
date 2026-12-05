@@ -18,7 +18,7 @@
 #define ACTICON_H
 
 #include "unknown_671300.h"
-#include "unknown_685e80.h"
+#include "icon.h"
 #include "..\..\wwlib\ref_ptr.h"
 
 class WarpButtonClass : public Unknown_671300Class  // NAME 3 agree qwen+sonnet; was ActIconClass: (2 d24) / class-from-file (D24) for app\Client\acticon.cpp
@@ -40,7 +40,7 @@ public:
 /*
 **	One 'Action%04d' section of action.ini (table 0xAFBC48: the deleting destructor 0x676690), 0x18 bytes.
 */
-class ActionClass : public Unknown_685E80Class  // NAME 2: action.ini's 'Action%04d' sections
+class ActionClass : public IconClass  // NAME 2: action.ini's 'Action%04d' sections
 {
 public:
 	ActionClass(int id, INIClass &ini, const char *section);	// 0x6765D0 (acticon.cpp line 15's assert)  // NAME 1 [id, ini, section]: the base's

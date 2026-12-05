@@ -10,7 +10,7 @@
 
 
 
-UnknownPacketBaseClass *Unknown_Create_Packet(void *buffer)
+VirtualPacketClass *Unknown_Create_Packet(void *buffer)  // NAME 1 neutral
 {
 	PacketClass raw(buffer);
 	return(Unknown_869790(&raw));
@@ -18,9 +18,9 @@ UnknownPacketBaseClass *Unknown_Create_Packet(void *buffer)
 
 // BEGIN pkclasses.py (generated: the switch 0x869790; do not edit by hand)
 
-UnknownPacketBaseClass *Unknown_869790(PacketClass *raw)
+VirtualPacketClass *Unknown_869790(PacketClass *raw)  // NAME 1 neutral
 {
-	UnknownPacketBaseClass *packet;
+	VirtualPacketClass *packet;  // NAME 2 builder
 	switch (raw->Header.Opcode) {
 		case 0:
 			packet = new VersionRequestPacketClass(raw);
@@ -446,7 +446,7 @@ UnknownPacketBaseClass *Unknown_869790(PacketClass *raw)
 			packet = new GadgetPacketClass(raw);
 			break;
 		case 104:
-			packet = new Packet_0068Class(raw);
+			packet = new RequestGadgetPacketClass(raw);
 			break;
 		case 105:
 			packet = new ClickIndicatorPacketClass(raw);
@@ -638,7 +638,7 @@ UnknownPacketBaseClass *Unknown_869790(PacketClass *raw)
 			packet = new ClientChatErrorPacketClass(raw);
 			break;
 		case 173:
-			packet = new Packet_00ADClass(raw);
+			packet = new GroupServerLoginPacketClass(raw);
 			break;
 		case 174:
 			packet = new GroupServerRequestPacketClass(raw);
@@ -1083,41 +1083,41 @@ UnknownPacketBaseClass *Unknown_869790(PacketClass *raw)
 // END pkclasses.py
 
 
-int PacketClass::Add(const void *data, int len)
+void PacketClass::Add_Data(const void *data, int len)
 {
-	return(Data.Write(data, len));
+	Data.Write(data, len);
 }
 
-void PacketClass::Add(Unknown_PacketDataClass &object)
+void PacketClass::Add_Data(Unknown_PacketDataClass &object)
 {
 	object.Write(&Data);
 }
 
-void PacketClass::Add(const __int64 &value)
+void PacketClass::Add_Data(const __int64 &value)
 {
 	__int64 net = Unknown_8B4510(value);
 	Data.Write(&net, 8);
 }
 
-void PacketClass::Add(const int &value)
+void PacketClass::Add_Data(const int &value)
 {
 	int net = htonl(value);
 	Data.Write(&net, 4);
 }
 
-void PacketClass::Add(const short &value)
+void PacketClass::Add_Data(const short &value)
 {
 	short net = htons(value);
 	Data.Write(&net, 2);
 }
 
-void PacketClass::Add(const bool &value)
+void PacketClass::Add_Data(const bool &value)
 {
 	bool net = htonl(value) != 0;
 	Data.Write(&net, 1);
 }
 
-void PacketClass::Add(const float &value)
+void PacketClass::Add_Data(const float &value)
 {
 	unsigned long net = htonl(*(const unsigned long *)&value);
 	Data.Write(&net, 4);
@@ -1130,7 +1130,7 @@ void PacketClass::Add_String(const char *string)
 
 
 
-void PacketClass::Add(const char *str)
+void PacketClass::Add_Data(const char *str)
 {
 	G_ASSERT(str);
 	int len = strlen(str) + 1;
@@ -1139,7 +1139,7 @@ void PacketClass::Add(const char *str)
 }
 
 
-void PacketClass::Add(const std::string &s)
+void PacketClass::Add_Data(const std::string &s)
 {
 	unsigned int slen = s.length();
 	FAIL_IF(slen > 0xFFFF) slen = 0xFFFF;
@@ -1150,7 +1150,7 @@ void PacketClass::Add(const std::string &s)
 
 
 
-void PacketClass::Get(std::string *s)
+void PacketClass::Get_Data(std::string *s)
 {
 	FAIL_IF(!s) return;
 	unsigned int len = 0;
@@ -1169,53 +1169,53 @@ int PacketClass::Get_Size(const std::string &s)
 	return(length + 2);
 }
 
-int PacketClass::Get(void *buffer, int len)
+void PacketClass::Get_Data(void *buffer, int len)
 {
-	return(Data.Read(buffer, len));
+	Data.Read(buffer, len);
 }
 
-void PacketClass::Get(Unknown_PacketDataClass *object)
+void PacketClass::Get_Data(Unknown_PacketDataClass *object)
 {
 	if (object) {
 		object->Read(&Data);
 	}
 }
 
-void PacketClass::Get(Unknown_PacketDataClass &object)
+void PacketClass::Get_Data(Unknown_PacketDataClass &object)
 {
 	object.Read(&Data);
 }
 
-void PacketClass::Get(__int64 &value)
+void PacketClass::Get_Data(__int64 *value)
 {
-	Data.Read(&value, 8);
-	value = Unknown_8B4560(value);
+	Data.Read(value, 8);
+	*value = Unknown_8B4560(*value);
 }
 
-void PacketClass::Get(int &value)
+void PacketClass::Get_Data(int *value)
 {
-	Data.Read(&value, 4);
-	value = ntohl(value);
+	Data.Read(value, 4);
+	*value = ntohl(*value);
 }
 
-void PacketClass::Get(short &value)
+void PacketClass::Get_Data(short *value)
 {
-	Data.Read(&value, 2);
-	value = ntohs(value);
+	Data.Read(value, 2);
+	*value = ntohs(*value);
 }
 
-void PacketClass::Get(bool &value)
+void PacketClass::Get_Data(bool *value)
 {
-	Data.Read(&value, 1);
-	value = ntohl(value) != 0;
+	Data.Read(value, 1);
+	*value = ntohl(*value) != 0;
 }
 
-void PacketClass::Get(float &value)
+void PacketClass::Get_Data(float *value)
 {
 	unsigned long net;
 	Data.Read(&net, 4);
 	net = ntohl(net);
-	value = *(float *)&net;
+	*value = *(float *)&net;
 }
 
 char *PacketClass::Get_String()
@@ -1228,7 +1228,7 @@ char *PacketClass::Get_String()
 
 
 
-void PacketClass::Get(char **str)
+void PacketClass::Get_Data(char **str)
 {
 	FAIL_IF(!str) return;
 	*str = 0;
@@ -1339,7 +1339,7 @@ int PacketClass::Get_Size(const char *str)
 
 
 
-int UnknownPacketBaseClass::Unknown_14(int a, int b)
+int VirtualPacketClass::Unknown_14(int a, int b)
 {
 	G_ASSERT(0);
 	return(0);
@@ -1361,6 +1361,6 @@ int UnknownPacketBaseClass::Unknown_14(int a, int b)
 **	  'PriorityMessage', 'QueueMessage', 'PushMessage'), and the static after 0x86F010.
 */
 
-// The packets' serial numbers (UnknownPacketBaseClass's constructor, inline in every packet's): 0xBF4128,
+// The packets' serial numbers (VirtualPacketClass's constructor, inline in every packet's): 0xBF4128,
 // here after the notes so no assert moves (D25).
-int UnknownPacketBaseClass::Next_Serial;
+int VirtualPacketClass::Next_Serial;

@@ -9,13 +9,13 @@ ClientShipPacketClass::ClientShipPacketClass(int ship_id) : ShipID(ship_id)
 
 ClientShipPacketClass::ClientShipPacketClass(PacketClass *raw)
 {
-	raw->Get(&ShipID, sizeof(ShipID));
+	raw->Get_Data(&ShipID, sizeof(ShipID));
 }
 
 PacketClass *ClientShipPacketClass::Encode()
 {
 	PacketClass *raw = new PacketClass(71, Get_Data_Size());
-	raw->Add(&ShipID, sizeof(ShipID));
+	raw->Add_Data(&ShipID, sizeof(ShipID));
 	return(raw);
 }
 
@@ -24,7 +24,7 @@ int ClientShipPacketClass::Get_Data_Size()
 	return(sizeof(ShipID));
 }
 
-int ClientShipPacketClass::Print(char *buffer, int)
+int ClientShipPacketClass::Get_Debug_String(char *buffer, int)  // NAME 5 thunk confirmed [buffer 2]; was Print
 {
 	return(sprintf(buffer, "%s {ShipID=%d}", "Client_Ship", ShipID));
 }

@@ -21,7 +21,7 @@
 #include "control_keys_manager.h"
 #include "fontmanager.h"	// FontSys, FontManagerClass (0xBE67C4) and fontdatabase.h's FontStringFilesClass (0xBE67BC)
 #include "ui_power.h"		// UIPowerClass (+0xD0)
-#include "ui_cpit_inv.h"	// UICpitInvClass (+0xC8 / +0xCC)
+#include "ui_cpit_inv.h"	// CockpitInventoryInterface (+0xC8 / +0xCC)
 #include "..\shared\auxdata\delta_numbering.h"
 #include "..\shared\auth_product.h"
 
@@ -202,14 +202,14 @@ void Get_Lock_States(SpaceClientClass *sclient, bool *lock_speed, bool *lock_ori
 
 
 // gadget.cpp's and view.cpp's gadgets the set-up makes, as far as it makes them
-#include "viewbttn.h"	// ViewButtonClass, 0x6B56A0: viewbttn.cpp's gadget (+0xAC)
+#include "viewbttn.h"	// ViewButton, 0x6B56A0: viewbttn.cpp's gadget (+0xAC)
 #include "ctrngadg.h"	// CockpitCameraGadgetClass (0x50A850, 0x50 bytes)
 
 
 
 // 0x57D830
 CockpitInterface::CockpitInterface(MainViewClass *view, const LayerClass &layer) :
-	Unknown5BB320Class(new UIMeshClass("TSI01A", true), view, layer),
+	MeshInterfaceClass(new UIMeshClass("TSI01A", true), view, layer),
 	ViewButton(NULL),
 	WarpButton(NULL),
 	ThrottleButton(NULL),
@@ -264,7 +264,7 @@ CockpitInterface::CockpitInterface(MainViewClass *view, const LayerClass &layer)
 
 // 0x57DD20: the cockpit's gutter opacity, gadgets, windows and lights
 // (the view read through intrface.h's inline Get_View() after the gutter loop spends the inline budget so the name's _Tidy(true) is called out of line, as the client's; NX7: it stands for the dead Unknown0B0.Peek() that held it, D272)
-void CockpitInterface::Unknown_54()
+void CockpitInterface::One_Time()
 {
 	Unknown13C = OptionManagerClass::Instance->Get_Bool("Cpit_ThrottleClickLocks");
 	float opacity = OptionManagerClass::Instance->Get_Float("Radar_Gutter_Opacity");
@@ -288,7 +288,7 @@ void CockpitInterface::Unknown_54()
 
 	G_ASSERT(View->As_Main_View());
 	SpeedDisplay = TheFontManager->Get_Style("SpeedDisplay", InterfaceMesh->Peek_Object());
-	ViewButton = new ViewButtonClass(0, 0, 640, 480, (MainViewClass *)View->As_Main_View());
+	ViewButton = new class ViewButton(0, 0, 640, 480, (MainViewClass *)View->As_Main_View());
 	Unknown64.Unknown_6870E0(ViewButton, 0x48, View, 1, 1);
 	ViewButton->Set_Last_Sort_Group(true);
 	ViewButton->Set_Sort_Order(1000);
@@ -298,23 +298,23 @@ void CockpitInterface::Unknown_54()
 	gadget->Unknown_65FFC0(-1, ViewButton);
 	Unknown64.Unknown_6870E0(gadget, 0x4D, View, 1, 0);
 	SpaceClientClass *sclient = Client->As_Space_Client();	// NAME 2 builder: the space client (As_Space_Client)
-	HulkUI = new UICpitInvClass(this, sclient, 2);
-	HulkUI->Unknown_54();
-	HulkUI->Unknown_7C(View, 0);
-	HarvestUI = new UICpitInvClass(this, sclient, 4);
-	HarvestUI->Unknown_54();
-	HarvestUI->Unknown_7C(View, 0);
+	HulkUI = new CockpitInventoryInterface(this, sclient, 2);
+	HulkUI->One_Time();
+	HulkUI->Change_View(View, 0);
+	HarvestUI = new CockpitInventoryInterface(this, sclient, 4);
+	HarvestUI->One_Time();
+	HarvestUI->Change_View(View, 0);
 	Scan = new ScannerInterface(View->As_Main_View(), &Layer);
-	Scan->Unknown_54();
+	Scan->One_Time();
 	View->Unknown_6B4940(Scan);
 	Unknown0D0 = new UIPowerClass(InterfaceMesh->Peek_Object(), &Layer, this, -1);
 	UnknownDC = new ShortcutInterface(view, &Layer);
 	UnknownDC->Set_Parent(this);
-	UnknownDC->Unknown_54();
+	UnknownDC->One_Time();
 	View->Unknown_6B4940(UnknownDC);
-	IncapacitanceDialog = Create_NEW(new AvatarDialogClass(sclient));
-	IncapacitanceDialog->Unknown_54();
-	IncapacitanceDialog->Unknown_7C(View, 0);
+	IncapacitanceDialog = Create_NEW(new AvatarDialogInterface(sclient));
+	IncapacitanceDialog->One_Time();
+	IncapacitanceDialog->Change_View(View, 0);
 
 	RenderObjClass *object = InterfaceMesh->Get_Sub_Object_By_Name("WARP");
 	RenderObjClass *uv = InterfaceMesh->Get_Sub_Object_By_Name("WARP_BAR");
@@ -427,13 +427,13 @@ CockpitInterface::~CockpitInterface()
 }
 
 // 0x57F010
-void CockpitInterface::Unknown_7C(UIViewClass *view, bool arg)
+void CockpitInterface::Change_View(UIViewClass *view, bool arg)
 {
-	Unknown5BB320Class::Unknown_7C(view, arg);
-	HulkUI->Unknown_7C(view, 0);
-	HarvestUI->Unknown_7C(view, 0);
-	UnknownDC->Unknown_7C(view, arg);
-	Scan->Unknown_7C(view, arg);
+	MeshInterfaceClass::Change_View(view, arg);
+	HulkUI->Change_View(view, 0);
+	HarvestUI->Change_View(view, 0);
+	UnknownDC->Change_View(view, arg);
+	Scan->Change_View(view, arg);
 }
 
 // 0x57F080
@@ -447,7 +447,7 @@ void CockpitInterface::Activate()
 		UnknownDC->Activate();
 		Scan->Activate();
 		Unknown_584110();
-		Unknown5BB320Class::Activate();
+		MeshInterfaceClass::Activate();
 		LocalInterfaceSort view_sort(View, 0);
 		Unknown0B0->Add(Layer.Peek_Scene());
 	}
@@ -464,7 +464,7 @@ void CockpitInterface::Deactivate()
 		HarvestUI->Deactivate();
 		UnknownDC->Deactivate();
 		Scan->Deactivate();
-		Unknown5BB320Class::Deactivate();
+		MeshInterfaceClass::Deactivate();
 		IsActive = 0;
 	}
 }
@@ -1048,7 +1048,7 @@ bool CockpitInterface::Process_Input(int key)
 
 
 // 0x581670: every frame (the base's slot +0x60 last)
-void CockpitInterface::Unknown_60()
+void CockpitInterface::Update_Render()
 {
 	if (HulkWatch && HulkWatch != Scan->Object) Unknown_582070();
 	ClientObjectClass *current_harvestable = CurrentHarvestable;
@@ -1066,7 +1066,7 @@ void CockpitInterface::Unknown_60()
 	Unknown_583510();
 	Unknown_583F70();
 	Unknown0D0->Unknown_10();
-	if (Client->As_Space_Client()->Unknown_750B60()) {
+	if (Client->As_Space_Client()->Is_Incapacitated()) {
 		if (!Unknown13D) {
 			LoadingViewClass *loading = Client->As_Space_Client()->LoadingView;	// NAME 2 builder: the space client's LoadingView
 			if (loading && loading->IsLoading) loading->Stop_Loading();
@@ -1099,7 +1099,7 @@ void CockpitInterface::Unknown_60()
 		Unknown13F = false;
 	}
 	if (IncapacitanceDialogPending && !IncapacitanceDialog->Is_Active()) {
-		int choice = IncapacitanceDialog->Get_Answer();
+		int choice = IncapacitanceDialog->Get_Response();	// NAME 2 builder
 		IncapacitanceDialogPending = false;
 		if (choice != -1) {
 			switch (choice) {
@@ -1121,7 +1121,7 @@ void CockpitInterface::Unknown_60()
 		}
 	}
 	Unknown_584110();
-	Unknown5BB320Class::Unknown_60();
+	MeshInterfaceClass::Update_Render();
 }
 
 
@@ -1156,7 +1156,7 @@ void CockpitInterface::Unknown_60()
 
 
 // 0x581CE0: a window of the cockpit's closed
-void CockpitInterface::Unknown_581CE0(InterfaceClass *ui)
+void CockpitInterface::Unknown_581CE0(InterfaceMemberClass *ui)  // NAME 1 neutral
 {
 	if (ui == HulkUI) {
 		Unknown_582070();
@@ -1429,7 +1429,7 @@ void CockpitInterface::Update_Avatar_State(ClientObjectClass *avatar)
 	Vector3 velocity = avatar->Unknown_2C(); char text[8];
 	float speed = velocity.Length() * 1000.0f;
 	if (Vector3::Dot_Product(velocity, avatar->Unknown_28(true).Get_X_Vector()) < 0.0f) speed = -speed;
-	if (Unknown144 == 1 || Unknown144 == 3 || ((ViewButtonClass *)ViewButton)->IsMovingForward) {
+	if (Unknown144 == 1 || Unknown144 == 3 || ((class ViewButton *)ViewButton)->IsMovingForward) {
 		Unknown16C->Set_Hidden(false);
 	} else {
 		Unknown16C->Set_Hidden(true);
@@ -2112,7 +2112,7 @@ void UICpitHarvestWatchClass::Unknown_Watch_0C()
 **	This file is a reconstruction from the retail client.exe (SHA-256 249f8524...51c4).
 **	Original location: e:\build\beta\G\app\Client\ui_cpit.cpp (its __FILE__)
 **
-**	The cockpit interface (ui_cpit.h's CockpitInterface, the main view's +0x1D0; 0x178 bytes over Unknown5BB320Class,
+**	The cockpit interface (ui_cpit.h's CockpitInterface, the main view's +0x1D0; 0x178 bytes over MeshInterfaceClass,
 **	the TSI01A mesh and fc_cpit.ini's texts): the warp, throttle, reverse and turn buttons, the hulk and harvest
 **	windows (+0xC8 / +0xCC), the scanner (+0xD4), ui_scut.cpp's window (+0xDC), the incapacitance question
 **	(+0xE0), two watchers of the looted hulk and the harvested object (+0xF4 / +0x110), the damage texts
@@ -2131,6 +2131,6 @@ void UICpitHarvestWatchClass::Unknown_Watch_0C()
 **	  (the inline budget unless noted): the warp state 0x5821C0, the throttle buttons 0x583790, the damage texts 0x583DC0,
 **	  0x584000 (order) and the incapacitance details 0x584690.
 **	The packets' player ids go through two inline accessors (Unknown_Avatar_ID / Unknown_Player_ID): the client
-**	reads them before the constructors' other arguments, which a member read does not reproduce. The UnknownPacketBaseClass
+**	reads them before the constructors' other arguments, which a member read does not reproduce. The VirtualPacketClass
 **	destructor copies 0x581610-0x581CC0, 0x581F70 and 0x5834F0 are too short to count.
 */

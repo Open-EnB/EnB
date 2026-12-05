@@ -19,7 +19,7 @@
 #include "pk.h"
 
 // opcode 69 (0x0045, ?): vtable 0xB0B838, constructor 0x8A2C20, 0xC bytes
-class RequestVersionPacketClass : public UnknownPacketBaseClass  // NAME 5: thunk order A, binary.md 5.11
+class RequestVersionPacketClass : public VirtualPacketClass  // NAME 5: thunk order A, binary.md 5.11
 {
 public:
 	RequestVersionPacketClass();	// 0x8A2B70
@@ -27,7 +27,7 @@ public:
 	virtual PacketClass *Encode();	// +0x04 0x8A2C60  // NAME 5: thunk order confirmed, binary.md 5.11
 	virtual bool Process_Packet(void *client);	// +0x08 0x867EF0 (clientstub.cpp l.83)
 	virtual int Get_Data_Size();	// +0x0C 0x8A2CF0
-	virtual int Print(char *buffer, int len);	// +0x10 0x8A2D10
+	virtual int Get_Debug_String(char *buffer, int len);	// +0x10 0x8A2D10  // NAME 5 thunk confirmed [buffer 2, len 2]; was Print
 	virtual int Get_Priority() { return(127); }	// +0x1C 0x8A2BB0
 
 };

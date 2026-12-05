@@ -11,7 +11,7 @@ class GadgetClass;			// gadget.cpp's
 class ButtonGadgetClass;	// gd_uimesh.h's (the formation buttons at +0xC0, the members' buttons; deleted through gadget.h's 0x65EED0)
 class GroupInterface; class DeltaGroupContainer;
 
-// (The interface base, Unknown5BB320Class, is in unknown_5bb250.h, which sclient.h includes: D137)
+// (The interface base, MeshInterfaceClass, is in ui_mesh_interface.h, which sclient.h includes: D137)
 class UIPowerClass;
 // What a member's +0x2C points to: ui_power.h's UIPowerClass (constructor 0x5DBFC0)
 
@@ -76,22 +76,22 @@ public:
 	float Unknown30;									// +0x30 (0x593180: 2.0f)
 };
 
-#include "ui_symbolchat.h"	// UISymbolChatClass: the symbol chat menu the group window holds at +0xAC (0x64A480)
+#include "ui_symbolchat.h"	// SymbolChatInterface: the symbol chat menu the group window holds at +0xAC (0x64A480)
 
 #define MAX_VISIBLE_GROUP_MEMBERS	5	// the client's FAIL_IF 'Members.size() >= MAX_VISIBLE_GROUP_MEMBERS' compares with 5 (0x596130)
 
 // ui_group.cpp's group window (the main view's +0x1D8; 0xF4 bytes, table 0xAF1C34)
-class GroupInterface : public Unknown5BB320Class  // NAME 5: thunk order A, binary.md 5.11
+class GroupInterface : public MeshInterfaceClass  // NAME 5: thunk order A, binary.md 5.11
 {
 public:
 	GroupInterface(SpaceClientClass *client);						// 0x593BD0 (0xF4 bytes; the main view's 0x50C690)  // NAME 3 agree qwen+sonnet [client]: what 0x50C690 passes
 	virtual ~GroupInterface();							// 0x593D70 (slot 0x593D40)
-	virtual void Unknown_54();							// 0x594040 (0x50C690 calls it after construction)
-	virtual void Unknown_60();							// 0x5944D0
+	virtual void One_Time();							// 0x594040 (0x50C690 calls it after construction)  // NAME 5 thunk confirmed; was Unknown_54: 6 of 8 hierarchy slots land, chance 4.6e-9 (FS 2026-12-04); hash-identical to Use_Time: the code (the base calls the set-up slot +0x10, MFDInterface's is a set-up body) chooses
+	virtual void Update_Render();							// 0x5944D0  // NAME 5 thunk confirmed; was Unknown_60: 19 of 25 hierarchy slots land, chance 3.7e-20 (FS 2026-12-04); hash-identical to Kill_Clear_Gadget: the code (a per-frame update) chooses
 	virtual bool Process_Input(int key);					// 0x5946D0  // NAME 2 d24: override of the NAME 5 virtual
 	virtual void Add_Keys(ControlKeysManager *manager);	// 0x5985A0 (FAIL_IF '!manager')  // NAME 3 agree qwen+sonnet [manager 2 builder]; was Unknown_70: the FAIL_IF's
 	virtual void Remove_Control_Keys(ControlKeysManager *manager);	// 0x598720 (FAIL_IF '!manager')	// NAME 5 thunk confirmed [manager 2]; was Set_Control_Keys: override of the NAME 5 virtual
-	virtual void Unknown_7C(UIViewClass *view, bool arg);	// 0x595480 (0x50C690: the view, 0)  // NAME 3 agree qwen+sonnet [arg, view 1 neutral]: what 0x50C690 passes
+	virtual void Change_View(UIViewClass *view, bool arg);	// 0x595480 (0x50C690: the view, 0)  // NAME 5 thunk confirmed [view 1, arg 2]; was Unknown_7C: 8 of 9 hierarchy slots land, chance 3.6e-15 (FS 2026-12-04)
 	void Unknown_5954C0();								// 0x5954C0 (the destructor expands it: the NAMEnn_TSI03A styles hidden)
 	std::vector<GroupMemberInfoClass *>::iterator Get_Member(const std::string &name);	// 0x596090 (the asserts' 'Get_Member(name) != Members.end()')  // NAME 2 builder [name 2]: the asserts'
 	void Unknown_5966A0();								// 0x5966A0: 0x595530 when a member's presence changed, then every member's timers
@@ -103,14 +103,14 @@ public:
 	void Unknown_597BF0();								// 0x597BF0: the formation buttons shown, GRP_DISBAND / GRP_LEAVE
 	void Add_Member(const std::string &name, int id, int position);	// 0x596130 (FAIL_IFs 'Get_Member(name) != Members.end()' 1165, 'Members.size() >= MAX_VISIBLE_GROUP_MEMBERS' 1168)  // NAME 3 agree qwen+sonnet [position 3 agree, id 3 agree]: what it does / neutral
 	void Remove_Member(const std::string &name);			// 0x596390 (Get_Member, then 0x596560)  // NAME 3 agree qwen+sonnet: what it does
-	std::vector<GroupMemberInfoClass *>::iterator Remove_Member(const std::vector<GroupMemberInfoClass *>::iterator &it);	// 0x596560 (FAIL_IF 'it == Members.end()' 1198)  // NAME 3 agree qwen+sonnet [it 2 builder]: what it does / the FAIL_IF's
-	int Unknown_596040(int id);					// 0x596040: the index of the member with that ID, else -1  // NAME 3 agree qwen+sonnet [id]: what it compares
+	private: std::vector<GroupMemberInfoClass *>::iterator Remove_Member(const std::vector<GroupMemberInfoClass *>::iterator &it); public:	// 0x596560 (FAIL_IF 'it == Members.end()' 1198)  // NAME 5 thunk confirmed agree qwen+sonnet [it 2 builder]: what it does / the FAIL_IF's: GroupInterface private helpers, 4 of 5 off slots, chance 4.3e-14
+	private: int Get_Member_Slot(int id); public:					// 0x596040: the index of the member with that ID, else -1 (private in the client: the thunk order's `AAEHH`)  // NAME 5 thunk probable [id 3 agree]; was Unknown_596040
 	void Unknown_597000(bool on);						// 0x597000: each member's four gadgets' slot +0x40  // NAME 3 agree qwen+sonnet [on]: neutral
 	int Get_Main_Sort_Level(RefCountPtr<RenderObjClass> model);	// 0x597200: the sort level of the model's 'main' sub-object, else 0	// NAME 5 thunk probable [model 3 agree]; was Unknown_597200
 	void Unknown_597310(RefCountPtr<RenderObjClass> model, bool raise);	// 0x597310: the hull / shield bars sorted 2 / 1 above or below the model's 'main'  // NAME 3 agree qwen+sonnet [model, raise 1 neutral]: neutral
 	void Unknown_5975D0();								// 0x5975D0: the leave / disband question ('GROUP_LEAVE')
-	bool Unknown_5979A0();								// 0x5979A0: GroupInfo.FormationName is set
-	bool Unknown_597A60();								// 0x597A60: GroupInfo.Formation is not 0
+	private: bool Is_Formation_Available(); public:						// 0x5979A0: GroupInfo.FormationName is set (private in the client: the thunk order's `AAE_NXZ`)	// NAME 5 thunk probable; was Unknown_5979A0
+	private: bool Is_In_Formation(); public:								// 0x597A60: GroupInfo.Formation is not 0 (private in the client: the thunk order's `AAE_NXZ`)	// NAME 5 thunk probable; was Unknown_597A60
 	void Unknown_597080(const char *text, const char *name, int index);	// 0x597080 (CLIENT_CHAT_EVENT 165: a 'group' message '<S>n name`text')  // NAME 1 [text, name, index]: the message's parts
 	void Unknown_597820(unsigned id);					// 0x597820 (a ClientGroupEvent of true)  // NAME 3 agree qwen+sonnet [id]: what Find_Object gets
 	void Unknown_5978A0(unsigned id);					// 0x5978A0 (the same)  // NAME 3 agree qwen+sonnet [id]: what Find_Object gets
@@ -123,8 +123,8 @@ public:
 	void Unknown_5981B0();								// 0x5981B0 (cpacket.cpp: CTA_RESPONSE 189's request type 14, when the player doesn't lead the group)
 	void Unknown_598200(bool on);						// 0x598200 (CTA_RESPONSE 189's type 15 passes true)  // NAME 3 agree qwen+sonnet [on]: what the handler passes
 	void Unknown_5982A0(int avatar_id);					// 0x5982A0 (CTA_RESPONSE 189's type 17)  // NAME 3 agree qwen+sonnet [avatar_id]: the packet's AvatarID
-	const DeltaGroupContainer *Get_Group_Info();						// (inline, ui_group.cpp: the space client's set GroupInfo field, 0x597E40's four lookups)  // NAME 2 builder: what it returns
-	RefCountPtr<UISymbolChatClass> SymbolChatUI;			// +0xAC (FAIL_IF '!SymbolChatUI'; 0x594040 makes it, 0xAC bytes, 0x64A480)  // NAME 2 builder: the FAIL_IF's
+	const DeltaGroupContainer *Get_Group_Info();						// (inline, ui_group.cpp: the space client's set GroupInfo field, the last three of 0x597E40's four lookups; the first is Is_In_Formation() itself. Measured, not attested: with the predicates at those three sites too the find's inline cut lands on other sites, res 20-55; three more inline calls between the second and third test: res 13)  // device (D302): inline-helper, holds 0x597E40  // NAME 2 builder: what it returns
+	RefCountPtr<SymbolChatInterface> SymbolChatUI;			// +0xAC (FAIL_IF '!SymbolChatUI'; 0x594040 makes it, 0xAC bytes, 0x64A480)  // NAME 2 builder: the FAIL_IF's
 	std::vector<GroupMemberInfoClass *> Members;			// +0xB0 (constructed with a count of 0)  // NAME 2 builder [Members]: the asserts'
 	ButtonGadgetClass *FormationButtons[9];							// +0xC0 the formation buttons (0x594040)	// NAME 3 agree qwen+sonnet; was Unknown0C0
 	RefCountPtr<RenderObjClass> Unknown0E4;				// +0xE4 (0x597D10 hides it: slot +0x184)

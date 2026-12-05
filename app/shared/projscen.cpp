@@ -30,7 +30,7 @@ void ProjectionSceneClass::Add_Render_Object(RenderObjClass * obj)
 	SimpleSceneClass::Add_Render_Object(obj);
 
 	if ((obj->Class_ID() == 0x10001) && ((StaticCullingSystem != NULL) || (DynamicCullingSystem != NULL))) {
-		RsTrackClass * track = (RsTrackClass *)obj;
+		RenderStateTrackerClass * track = (RenderStateTrackerClass *)obj;	// NAME 2 builder
 		if (track->Flags & 0x08) {
 			CullableClass * cull = track->CullingObject;
 			if (cull == NULL) {
@@ -104,7 +104,7 @@ void ProjectionSceneClass::Remove_Render_Object(RenderObjClass * obj)
 	SimpleSceneClass::Remove_Render_Object(obj);
 
 	if ((obj->Class_ID() == 0x10001) && ((StaticCullingSystem != NULL) || (DynamicCullingSystem != NULL))) {
-		RsTrackClass * track = (RsTrackClass *)obj;
+		RenderStateTrackerClass * track = (RenderStateTrackerClass *)obj;	// NAME 2 builder
 		CullableClass * cull = track->CullingObject;
 		if (cull != NULL) {
 			if ((track->Flags & 0x10) == 0x10) {
@@ -173,7 +173,7 @@ void ProjectionSceneClass::Create_Projectors(RenderObjClass * obj)
 		return;
 	}
 	if (obj->Class_ID() == 0x10001) {
-		RsTrackClass * track = (RsTrackClass *)obj;
+		RenderStateTrackerClass * track = (RenderStateTrackerClass *)obj;	// NAME 2 builder
 		if (track->Flags & 0x20) {
 			ProjectionCasterClass * shadowSource = track->UnknownC8;
 			if (shadowSource == NULL) {
@@ -294,7 +294,7 @@ void ProjectionSceneClass::Add_Static_Receiver(RenderObjClass * obj)
 
 	G_ASSERT(StaticCullingSystem);
 	if ((obj != NULL) && (obj->Class_ID() == 0x10001)) {
-		RsTrackClass * track = (RsTrackClass *)obj;
+		RenderStateTrackerClass * track = (RenderStateTrackerClass *)obj;	// NAME 2 builder
 		if ((track->Flags & 0x08) && ((track->Flags & 0x10) == 0x10)) {
 			CullableClass * cull = track->CullingObject;
 			if (cull == NULL) {
@@ -313,7 +313,7 @@ void ProjectionSceneClass::Add_Dynamic_Receiver(RenderObjClass * obj)
 {
 	G_ASSERT(DynamicCullingSystem);
 	if ((obj != NULL) && (obj->Class_ID() == 0x10001)) {
-		RsTrackClass * track = (RsTrackClass *)obj;
+		RenderStateTrackerClass * track = (RenderStateTrackerClass *)obj;	// NAME 2 builder
 		if ((track->Flags & 0x08) && ((track->Flags & 0x10) == 0)) {
 			CullableClass * cull = track->CullingObject;
 			if (cull == NULL) {

@@ -49,15 +49,15 @@ struct UITreeMLineStruct  // NAME 1: neutral (D10)
 };
 
 // The tree (0xF8 bytes, tables 0xAF9110 / 0xAF9104 / 0xAF90F8)
-class UITreeMClass : public InterfaceClass	// NAME 2 d24: class-from-file (D24) for app\Client\ui_treem.cpp
+class TreeMenuInterface : public InterfaceMemberClass  // NAME 5 thunk confirmed; was UITreeMClass: 7 of 22 slots land, chance 3.7e-11 over 1.29M (NS 2026-12-04)
 {
 public:
-	UITreeMClass(UIMeshClass &mesh, UIViewClass *view, LayerClass *layer, const char *format, bool owns_strings);	// 0x654860 (ret 0x14)  // NAME 1 [view, layer, format, owns_strings]: what it does with them; [mesh] the assert's
-	virtual ~UITreeMClass();							// 0x654E50 (deleting 0x654D80)
-	virtual void Unknown_54();							// 0x654E30 (empty)
+	TreeMenuInterface(UIMeshClass &mesh, UIViewClass *view, LayerClass *layer, const char *format, bool owns_strings);	// 0x654860 (ret 0x14)  // NAME 5 thunk confirmed [view 2, layer 2, format 2, owns_strings 2, mesh 2]
+	virtual ~TreeMenuInterface();							// 0x654E50 (deleting 0x654D80)  // NAME 5 thunk confirmed
+	virtual void One_Time();							// 0x654E30 (empty)  // NAME 5 thunk confirmed; was Unknown_54: 6 of 8 hierarchy slots land, chance 4.6e-9 (FS 2026-12-04); hash-identical to Use_Time: the code (the base calls the set-up slot +0x10, MFDInterface's is a set-up body) chooses
 	virtual void Activate();							// 0x655330 (opens: the lines shown, the scroll bar set)  // NAME 2 d24: override of the NAME 5 virtual
 	virtual void Deactivate();							// 0x655420 (closes when active)	// NAME 5 thunk confirmed; was Unknown_5C: override of the slot the rows name (0x40182F, 0x403D5A, 0x40508D)
-	virtual void Unknown_60();							// 0x655440 (the lines shown)
+	virtual void Update_Render();							// 0x655440 (the lines shown)  // NAME 5 thunk confirmed; was Unknown_60: 19 of 25 hierarchy slots land, chance 3.7e-20 (FS 2026-12-04); hash-identical to Kill_Clear_Gadget: the code (a per-frame update) chooses
 	virtual bool Process_Input(int key);					// 0x655460 (1 the scroll bar, 2.. a line's text or plus / minus button)  // NAME 2 d24: override of the NAME 5 virtual
 	virtual void Add(int id, const char *string);		// +0x88 0x655070 (a top-level item)  // NAME 3 agree qwen+sonnet: what it does
 	virtual void Add_Child(int id, const char *string, int parent);	// +0x8C 0x6551B0 (an item under the item 'parent')  // NAME 3 agree qwen+sonnet: what it does

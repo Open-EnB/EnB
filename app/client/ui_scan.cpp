@@ -37,7 +37,7 @@ static const char *UIScanButtonNames[] = {	// NAME 2: what it holds
 
 // @0x60D800
 ScannerInterface::ScannerInterface(UIViewClass *view, LayerClass *layer) :
-	Unknown5BE980Class(view, NULL, *layer),
+	TargetMFDInterface(view, NULL, *layer),
 	UIMesh(NULL),
 	Unknown198(-1),
 	Verb(NULL),
@@ -67,7 +67,7 @@ ScannerInterface::~ScannerInterface()
 
 // exact (W9b): the sort level a block-scoped local after the frame lookup (its ebp / edi rotation; a function-scope sort swaps them)
 // @0x60D8D0
-void ScannerInterface::Unknown_54()
+void ScannerInterface::One_Time()
 {
 	Create_Mesh();
 
@@ -191,7 +191,7 @@ void ScannerInterface::Unknown_54()
 	AABoxClass box;
 	RObj->Get_Obj_Space_Bounding_Box(box);
 	Verb = new VerbInterface(View->Unknown_20(), Layer, UIMesh, 0);
-	Verb->Unknown_54();
+	Verb->One_Time();
 	View->Unknown_6B4940(Verb);
 	UIScanThreatClass *interrupt = new UIScanThreatClass(this);
 	RenderObjClass *robj = RObj;
@@ -237,7 +237,7 @@ void ScannerInterface::Unknown_54()
 		ConFont->Set_Sort_Level(sort);
 		FactionFont->Set_Sort_Level(sort);
 	}
-	Unknown5BE980Class::Unknown_54();
+	TargetMFDInterface::One_Time();
 }
 
 // @0x60DEA0 (out of line, no caller; inline in 0x60D8D0): the 'TSI08A' mesh, placed at the screen's lower right, as the display's model
@@ -471,7 +471,7 @@ bool ScannerInterface::Process_Input(int key)
 
 // (exact with the gadget's Is_Unknown2C_08(): its bool return gives the client's shr / test dl, 1; TL1)
 // @0x60E480
-void ScannerInterface::Unknown_60()
+void ScannerInterface::Update_Render()
 {
 	Client->As_Space_Client();
 	SpaceClientClass *sclient = Client->As_Space_Client();
@@ -487,7 +487,7 @@ void ScannerInterface::Unknown_60()
 	}
 	Unknown_60F1A0(false);
 	UIMesh->Process();
-	MFDInterface::Unknown_60();
+	MFDInterface::Update_Render();
 }
 
 // @0x60E540
