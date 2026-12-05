@@ -30,7 +30,7 @@ DebrisInt::DebrisInt(UIViewClass *view, SceneClass *scene, INIClass &ini) :
 		if (max_dist <= min_dist) {
 			max_dist = min_dist * 1.1f;
 		}
-		float r = ini.Get_Float(section, "R", 1.0f);
+		float r = ini.Get_Float(section, "R", 1.0f);	// NAME 2 builder: the R key; floats, not a Vector3: the client keeps R, G, B in separate, non-adjacent locals and pushes each
 		float g = ini.Get_Float(section, "G", 1.0f);
 		float b = ini.Get_Float(section, "B", 1.0f);
 		float a = ini.Get_Float(section, "A", 1.0f);
@@ -187,7 +187,7 @@ bool DebrisInt::Process_Input(int key)
 		case 9:
 			switch (field->Unknown_6BB440()) {
 				case 0:
-					field->Alpha *= 0.83333f;
+					field->Color.W *= 0.83333f;
 					return(true);
 				case 1:
 					field->Color.X *= 0.83333f;
@@ -204,11 +204,11 @@ bool DebrisInt::Process_Input(int key)
 		case 10:
 			switch (field->Unknown_6BB440()) {
 				case 0:
-					field->Alpha *= 1.2f;
+					field->Color.W *= 1.2f;
 					return(true);
 				case 1:
 				{
-					float r = field->Color.X * 1.2f;
+					float r = field->Color.X * 1.2f;	// NAME 2 builder: the red channel; floats, not a Vector3 local: a Vector3 loses 0x53D9F0
 					float g = field->Color.Y * 1.2f;
 					float b = field->Color.Z * 1.2f;
 					r = (r > 1.0f) ? 1.0 : r;
@@ -258,7 +258,7 @@ void DebrisInt::Unknown_6C(INIClass &ini)  // NAME 1 neutral
 		ini.Put_Float(section, "Size", Fields[i]->Get_Size());
 		ini.Put_Float(section, "MinDist", Fields[i]->Get_Min_Dist());
 		ini.Put_Float(section, "MaxDist", Fields[i]->Get_Max_Dist());
-		float red = Fields[i]->Get_Color().X;
+		float red = Fields[i]->Get_Color().X;	// NAME 2 builder: the R key's value; floats, not a Vector3 local or reference: the client copies each channel to its own slot (a Vector3 loses 0x53DDE0)
 		float green = Fields[i]->Get_Color().Y;
 		float blue = Fields[i]->Get_Color().Z;
 		ini.Put_Float(section, "R", red);
@@ -343,19 +343,19 @@ void DebrisInt::Get_Color(Vector3 &color)  // NAME 2 builder [color 2]
 // 0x53E220
 void DebrisInt::Set_Color(const Vector3 &color)  // NAME 2 builder [color 2]
 {
-	Fields[Mode]->Set_Color(color.X, color.Y, color.Z);
+	Fields[Mode]->Set_Color(color.X, color.Y, color.Z);	// the channels: loaded Z, Y, X as pushed arguments are
 }
 
 // 0x53E260
 float DebrisInt::Get_Alpha()
 {
-	return(Fields[Mode]->Alpha);
+	return(Fields[Mode]->Color.W);
 }
 
 // 0x53E290
 void DebrisInt::Set_Alpha(float alpha)  // NAME 2 builder [alpha 2]
 {
-	Fields[Mode]->Alpha = alpha;
+	Fields[Mode]->Color.W = alpha;
 }
 
 // 0x53E2C0

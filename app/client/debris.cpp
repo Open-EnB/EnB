@@ -36,8 +36,8 @@ DebrisFieldClass::DebrisFieldClass(float spacing, float size, float min_dist, fl
 	Size(size),
 	MinDist(min_dist),
 	MaxDist(max_dist),
-	Color(r, g, b),
-	Alpha(a),
+	Color(r, g, b, a),
+
 	FadeIn(fade_in),
 	FadeOut(fade_out),
 	UnknownB4(10000),
@@ -128,7 +128,7 @@ DebrisFieldClass::DebrisFieldClass(const DebrisFieldClass &src) :
 	MinDist(src.MinDist),
 	MaxDist(src.MaxDist),
 	Color(src.Color),
-	Alpha(src.Alpha),
+
 	FadeIn(src.FadeIn),
 	FadeOut(src.FadeOut),
 	UnknownB4(src.UnknownB4),
@@ -171,7 +171,7 @@ DebrisFieldClass &DebrisFieldClass::operator=(const DebrisFieldClass &that)
 		MinDist = that.MinDist;
 		MaxDist = that.MaxDist;
 		Color = that.Color;
-		Alpha = that.Alpha;
+
 		Additive = that.Additive;
 		FadeIn = that.FadeIn;
 		FadeOut = that.FadeOut;
@@ -359,7 +359,7 @@ void DebrisFieldClass::Render(RenderInfoClass &rinfo)
 						float d2 = locs[UnknownD4].Length2();
 						if (d2 * inv_max2 < 1.0f) {
 							float alpha = alpha_ramp[(int)floor(d2 * inv_max2 * 512.0f)];
-							diffuse[UnknownD4].X = Color.X; diffuse[UnknownD4].Y = Color.Y; diffuse[UnknownD4].Z = Color.Z; diffuse[UnknownD4].W = alpha * Alpha;
+							diffuse[UnknownD4].X = Color.X; diffuse[UnknownD4].Y = Color.Y; diffuse[UnknownD4].Z = Color.Z; diffuse[UnknownD4].W = alpha * Color.W;
 							if (frames) {
 								frames[UnknownD4] = Hash_Table[(((hash >> 16) & 0xFF) << 8 ^ (hash & 0xFF00)) >> 8 ^ (hash & 0xFF)];
 							}
@@ -390,7 +390,7 @@ void DebrisFieldClass::Render(RenderInfoClass &rinfo)
 						float d2 = locs[UnknownD4].Length2();
 						if (d2 * inv_max2 < 1.0f) {
 							float alpha = alpha_ramp[(int)floor(d2 * inv_max2 * 512.0f)];
-							diffuse[UnknownD4].X = alpha * Color.X; diffuse[UnknownD4].Y = alpha * Color.Y; diffuse[UnknownD4].Z = alpha * Color.Z; diffuse[UnknownD4].W = Alpha;
+							diffuse[UnknownD4].X = alpha * Color.X; diffuse[UnknownD4].Y = alpha * Color.Y; diffuse[UnknownD4].Z = alpha * Color.Z; diffuse[UnknownD4].W = Color.W;
 							if (frames) {
 								frames[UnknownD4] = Hash_Table[(((hash >> 16) & 0xFF) << 8 ^ (hash & 0xFF00)) >> 8 ^ (hash & 0xFF)];
 							}

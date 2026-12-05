@@ -28,7 +28,7 @@ class TextureClass;
 class DebrisFieldClass : public RenderObjClass	// NAME 3 agree qwen+sonnet: the profile name's ('DebrisFieldClass::Render' 0xB921E4)
 {
 public:
-	DebrisFieldClass(float spacing, float size, float min_dist, float max_dist, float r, float g, float b, float a, bool additive, TextureClass *texture, float fade_in, float fade_out, int primitive, unsigned rows_columns_log2, float blur_time);	// 0x6B8F20  // NAME 3 agree qwen+sonnet [all 2 builder]: the Debris%02d keys they come from
+	DebrisFieldClass(float spacing, float size, float min_dist, float max_dist, float r, float g, float b, float a, bool additive, TextureClass *texture, float fade_in, float fade_out, int primitive, unsigned rows_columns_log2, float blur_time);	// 0x6B8F20  // NAME 3 agree qwen+sonnet [spacing 2, size 2, min_dist 2, max_dist 2, r 2, g 2, b 2, a 2, additive 2, texture 2, fade_in 2, fade_out 2, primitive 2, rows_columns_log2 2, blur_time 2]: the Debris%02d keys they come from; floats, not Vector3 / Vector4: debrsint.cpp's 0x53D250 pushes each channel from separate locals (a Vector3 by value or by reference loses it)
 	DebrisFieldClass(const DebrisFieldClass &src);		// 0x6B96A0: G_ASSERT(0)
 	DebrisFieldClass &operator=(const DebrisFieldClass &that);	// 0x6B9850: G_ASSERT(0)
 	virtual ~DebrisFieldClass();						// 0x6B9990 (deleting 0x6B9670)
@@ -40,14 +40,14 @@ public:
 	int Unknown_6BB440();								// 0x6BB440 (0 or 1: what debrsint.cpp's keys 9 / 10 scale, the alpha or the colour)
 	void Update_Shader();								// 0x6BB470 (the shader from Additive / UnknownBC; after +0xBC changes)	// NAME 3 agree qwen+sonnet; was Unknown_6BB470
 	void Set_Wind_Offset(const Vector3 &offset);			// 0x6BB640 (the main view's wind, through debrsint.cpp's 0x53E470)  // NAME 3 agree qwen+sonnet [offset 3 agree]; was Unknown_6BB640: neutral
-	void Set_Color(float r, float g, float b) { Color.X = r; Color.Y = g; Color.Z = b; } float Get_Spacing() { return(Spacing); } float Get_Size() { return(Size); } float Get_Min_Dist() { return(MinDist); } float Get_Max_Dist() { return(MaxDist); } const Vector3 &Get_Color() { return(Color); } float Get_Alpha() { return(Alpha); }	// (debrsint.cpp's 0x53E220: the floats through the FPU)  // NAME 3 agree qwen+sonnet: what it sets
+	void Set_Color(float r, float g, float b) { Color.X = r; Color.Y = g; Color.Z = b; } float Get_Spacing() { return(Spacing); } float Get_Size() { return(Size); } float Get_Min_Dist() { return(MinDist); } float Get_Max_Dist() { return(MaxDist); } const Vector4 &Get_Color() { return(Color); } float Get_Alpha() { return(Color.W); }	// (debrsint.cpp's 0x53E220: the floats through the FPU); Set_Color takes floats, not a Vector3: 0x53E220 loads Z, Y, X before storing (a Vector3 form loses 0x53E220 and 0x53D9F0)  // NAME 3 agree qwen+sonnet [r 2, g 2, b 2, Get_Spacing 2, Get_Size 2, Get_Min_Dist 2, Get_Max_Dist 2, Get_Color 2, Get_Alpha 2]: what it sets; the getters read the keys' members
 
 	float Spacing;										// +0x8C  // NAME 3 agree qwen+sonnet: the key's
 	float Size;											// +0x90  // NAME 2: the key's
 	float MinDist;										// +0x94  // NAME 3 agree qwen+sonnet: the key's
 	float MaxDist;										// +0x98  // NAME 3 agree qwen+sonnet: the key's
-	Vector3 Color;										// +0x9C 'R' 'G' 'B'  // NAME 3 agree qwen+sonnet: the keys'
-	float Alpha;										// +0xA8 'A'  // NAME 3 agree qwen+sonnet: the key's
+	Vector4 Color;										// +0x9C 'R' 'G' 'B' 'A' (W the alpha)  // NAME 3 agree qwen+sonnet: the keys'
+	// +0xA8 'A': Color.W (a Vector4 is byte-neutral here: the copy constructor, operator= and Render keep their bytes)
 	float FadeIn;										// +0xAC  // NAME 3 agree qwen+sonnet: the key's
 	float FadeOut;										// +0xB0  // NAME 3 agree qwen+sonnet: the key's
 	int UnknownB4;										// +0xB4 (the constructor: 10000; every share buffer's count)
