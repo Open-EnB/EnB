@@ -215,29 +215,29 @@ public:
 	// The next message received, in the order the client reads them. 0x850FD0
 	bool read(int *channel, int *len, void *buf, bool peek);
 	// A received datagram (the whole wire datagram, decrypted in place). 0x851AE0
-	bool handlePacket(unsigned char *data, int datalen);
+	private: bit8 handlePacket(unsigned char *data, int datalen); public:	// NAME 5 thunk confirmed [data 2, datalen 2]: private, bit8 (?handlePacket@CordCon@@AAEDPAEH@Z)
 	// Closes ('CordCon:close' 0x850870): now drops everything queued, unacked and due first; then
 	// state 3 (the peer closed) becomes 4, state 0 becomes 1 and pumpClose 0x850260 sends "CLOSE".
 	bool close(bool now = false);
 	// The peer said go away (a type-6 datagram, or a 0-byte read): nothing more is sent, and the
 	// idle close follows within 10 s. 0x850220
 	void Go_Away();	// NAME 2: what it does (called from CordMgr::Process_Go_Away_Packet)
-	bool pumpClose();
+	private: bit8 pumpClose(); public:	// NAME 5 thunk confirmed: ?pumpClose@CordCon@@AAEDXZ
 	// Sends what is queued, and the acks due on an empty channel-0 message; the keep-alive, the
 	// idle close, dropping closed channels. 0x853560
-	bool pump(Xtime &now);
+	private: bit8 pump(const Xtime &now); public:	// NAME 5 thunk confirmed [now 2]: ?pump@CordCon@@AAEDABVXtime@@@Z
 	// Sends by priority within the send window: resends first when their timer is up, drops
 	// expired unreliable records. 0x853A30
-	bool pumpInternal(Xtime &now);
+	private: bit8 pumpInternal(const Xtime &now); public:	// NAME 5 thunk confirmed [now 2]: ?pumpInternal@CordCon@@AAEDABVXtime@@@Z
 	// The record to send next: its channel, its place in the channel's list, the record. 0x854890
-	bool getHighestPriorityMessage(int *channel, int *index, Xtime &threshold, CordMessage **msg, Xtime &now);
+	private: bit8 getHighestPriorityMessage(int &channel, int &index, const Xtime &threshold, CordMessage **msg, const Xtime &now); public:	// NAME 5 thunk probable [channel 2, index 2, threshold 2, msg 2, now 2]: ?getHighestPriorityMessage@CordCon@@AAEDAAH0ABVXtime@@PAPAVCordMessage@@1@Z (one slot)
 
 	private: void Encrypt_Data(unsigned char *data, int len, unsigned short counter);			// 0x854D00
 	void Decrypt_Data(unsigned char *data, int len, unsigned short counter);			// 0x854ED0 NAME 2: Encrypt_Data's other half (RC4: the same call; no caller in the client)
 	void Set_Header_CRC(unsigned char *data, int len);								// 0x854F00 (its profile string; inlined in pumpInternal, no caller)
 	public: void Queue_Empty_Message();														// 0x855100 NAME 2: what it does (inlined in pump, no caller)
 	int Get_Max_Packet_Size();															// 0x84FA80 (D10: returns 500, CORD_MAX_PACKET; no caller)	// NAME 3 agree qwen+sonnet; was Unknown_84FA80
-	bool examinePacket(unsigned char *data, int datalen);								// 0x8514D0
+	bit8 examinePacket(unsigned char *data, int datalen);								// 0x8514D0  // NAME 5 thunk confirmed [data 2, datalen 2]: ?examinePacket@CordCon@@QAEDPAEH@Z
 	bool buildHeader(unsigned char *out, int *len, unsigned short *counter);			// 0x8551F0
 	bool buildMsgHeader(unsigned char *out, int *len, int size, int channel, unsigned int seq,
 		int frag, int flags);												// 0x854FC0 (frag, flags: ints, pumpInternal 0x853A30 pushes FragmentIndex / Flags as dwords)

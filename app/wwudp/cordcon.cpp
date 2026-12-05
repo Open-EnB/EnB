@@ -337,7 +337,7 @@ void CordCon::Go_Away()
 // its ack (handlePacket: state 4). State 2 with channel 0 empty: logged, back to 1; still waiting
 // 90 s after the last datagram, it gives up (state 4, false). Exact with the early return when
 // anything is queued and the message at the function's level, right above INFMSG's timebuf.
-bool CordCon::pumpClose()
+bit8 CordCon::pumpClose()
 {
 	WWPROFILE("CordCon::pumpClose");
 	if (State == CLOSE_SENT) {
@@ -698,7 +698,7 @@ int __stdcall Cord_Get(const unsigned char *in, uint32 *value);	// NAME 2 builde
 
 // 0x8514D0: the checks a decrypted datagram must pass before handlePacket reads it, the fields read through the Cord_Get helpers (inlined, as the client's `mov eax, n` / `add edi, eax`).
 // 0x8514D0 NOT EXACT: register (residue 6, was 13: each header field read, then swapped in place, Kettler's wnet idiom, put the ntohs / ntohl arguments in eax): left, the channel in ebp and the flags in cl over the channel-adding loop where we reload them; attempts.py show 0x8514D0.
-bool CordCon::examinePacket(unsigned char *data, int datalen)
+bit8 CordCon::examinePacket(unsigned char *data, int datalen)
 {
 	WWPROFILE("CordCon::examinePacket");
 	if (datalen > 500 || datalen < 14) {
@@ -1370,7 +1370,7 @@ bool CordCon::handlePacket(unsigned char *data, int datalen)
 // something arrives), the idle close (90 s without a datagram), and the channels this side
 // opened that are closed and empty leave the active list. The client's Ready_ search steps from r to
 // i, not r + 1 (kept: it loops for good when Ready_[0] and Ready_[i] are other channels).
-bool CordCon::pump(Xtime &now)
+bit8 CordCon::pump(const Xtime &now)
 {
 	WWPROFILE("CordCon::pump");
 	if (Udp_ == NULL) {
@@ -1439,7 +1439,7 @@ bool CordCon::pump(Xtime &now)
 // timeout unless the peer asked for it). Sent records wait at the end of the channel's sent list
 // for their ack; 0-byte ones are dropped. The header byte (Quality_) follows the share of
 // reliable sends that were resends.
-bool CordCon::pumpInternal(Xtime &now)
+bit8 CordCon::pumpInternal(const Xtime &now)
 {
 	WWPROFILE("CordCon::pumpInternal");
 	unsigned char head[0x100];
@@ -1757,7 +1757,7 @@ bool CordCon::pumpInternal(Xtime &now)
 
 
 
-	while (getHighestPriorityMessage(&channel, &index, threshold, &m, now)) {
+	while (getHighestPriorityMessage(channel, index, threshold, &m, now)) {
 		if (!Stats_->Allow(channel, m->Length, m->SendCount, now)) {
 			break;
 		}
@@ -1866,7 +1866,7 @@ bool CordCon::pumpInternal(Xtime &now)
 // record's + the channel's priority (unreliable mode-1 records are never resent). The highest
 // wins; when the window is full the first resend found does. Every channel looked at with
 // records gets LastWrite = now.
-bool CordCon::getHighestPriorityMessage(int *channel, int *index, Xtime &threshold, CordMessage **msg, Xtime &now)
+bit8 CordCon::getHighestPriorityMessage(int &channel, int &index, const Xtime &threshold, CordMessage **msg, const Xtime &now)
 {
 	WWPROFILE("CordCon::getHighestPriorityMessage");
 	int best = -999999;
@@ -1931,8 +1931,8 @@ bool CordCon::getHighestPriorityMessage(int *channel, int *index, Xtime &thresho
 			}
 		}
 		if (best != -999999) {
-			*channel = best_channel;
-			*index = best_index;
+			channel = best_channel;
+			index = best_index;
 			return true;
 		}
 	}

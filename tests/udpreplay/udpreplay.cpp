@@ -59,6 +59,7 @@
 // CordCon's Encrypt_Data is private (the client's ?Encrypt_Data@CordCon@@AAEXPAEHG@Z): its friend for the harness
 struct CordHarness {
 	static void Encrypt(CordCon *con, unsigned char *data, int len, unsigned short counter) { con->Encrypt_Data(data, len, counter); }
+	static bit8 Pump(CordCon *con, const Xtime &now) { return con->pump(now); }	// pump is private too (?pump@CordCon@@AAEDABVXtime@@@Z)
 };
 
 extern unsigned __int64 Replay_Time_Ms;		// wtime_replay.cpp
@@ -347,7 +348,7 @@ static void Pump_Side(FILE *out, Session *s, Side &tx, Side &rx, int n, const ch
 {
 	size_t before = Replay[tx.OutSock].Out.size();
 	Xtime now;
-	tx.Con->pump(now);
+	CordHarness::Pump(tx.Con, now);
 	for (size_t g = before; g < Replay[tx.OutSock].Out.size(); g++) {
 		fprintf(out, "G %d %s %s", n, dir, name);
 		Describe(out, tx.Con, Replay[tx.OutSock].Out[g]);
@@ -448,7 +449,7 @@ static void Loop_Send(FILE *out, Session *s, Side &tx, Side &rx, int d, const ch
 {
 	static unsigned char msg[0x10000];
 	Xtime now;
-	tx.Con->pump(now);
+	CordHarness::Pump(tx.Con, now);
 	std::vector<std::vector<unsigned char> > &sent = Replay[tx.OutSock].Out;
 	for (size_t g = 0; g < sent.size(); g++) {
 		s->LoopSent[d]++;
