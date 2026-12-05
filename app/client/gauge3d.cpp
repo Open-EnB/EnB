@@ -18,8 +18,8 @@ Gauge3DClass::Gauge3DClass(const Vector4 &color0, const Vector4 &color1, const V
 	Rate(speed * 0.001f),
 	Value(),
 	Position(&rect.X),
-	Size(&rect.Z),
-
+	Width(rect.Z),
+	Height(rect.W),
 
 	Color0(color0),
 	Color1(color1),
@@ -46,9 +46,9 @@ Gauge3DClass::Gauge3DClass(const Vector4 &color0, const Vector4 &color1, const V
 	Begin_Tri_Strip();
 	Set_Vertex_Color(Color0);
 	Vertex(Position.X, Position.Y, 0, 0, 0);
-	Vertex(Position.X + Size.X, Position.Y, 0, 0, 0);
-	Vertex(Position.X, Position.Y - Size.Y, 0, 0, 0);
-	Vertex(Position.X + Size.X, Position.Y - Size.Y, 0, 0, 0);
+	Vertex(Position.X + Width, Position.Y, 0, 0, 0);
+	Vertex(Position.X, Position.Y - Height, 0, 0, 0);
+	Vertex(Position.X + Width, Position.Y - Height, 0, 0, 0);
 	End_Tri_Strip();
 
 	Set_Transform(Matrix3D(true));
@@ -159,12 +159,12 @@ Gauge3DClass::Gauge3DClass(const Vector4 &color0, const Vector4 &color1, const V
 
 
 
-
-// NOT EXACT 0x6D9980: 0.83, order-only: the client pushes both of G_ASSERT's strings before storing Size.Y; ours stores between them
 Gauge3DClass::Gauge3DClass(const Gauge3DClass &src) :
 	DynamicMeshClass(src),
 	Rate(src.Rate),
-	Size(src.Size)
+	Value(),
+	Width(src.Width),
+	Height(src.Height)
 {
 	G_ASSERT(0);
 }
@@ -217,9 +217,9 @@ void Gauge3DClass::Render(RenderInfoClass &rinfo)
 		switch (Direction) {
 		case 0:
 		{
-			float width = value * Size.X;
+			float width = value * Width;  // NAME 2 builder: filled horizontal span
 			Move_Vertex(1, width + Position.X, Position.Y, 0);
-			Move_Vertex(3, width + Position.X, Position.Y - Size.Y, 0);
+			Move_Vertex(3, width + Position.X, Position.Y - Height, 0);
 			Change_Vertex_Color(1, color, 0);
 			Change_Vertex_Color(3, color, 0);
 			if (!(Flags & FLAG_KEEP_EMPTY)) {
@@ -230,9 +230,9 @@ void Gauge3DClass::Render(RenderInfoClass &rinfo)
 		}
 		case 1:
 		{
-			float width = value * Size.X;
-			Move_Vertex(0, Position.X + Size.X - width, Position.Y, 0);
-			Move_Vertex(2, Position.X + Size.X - width, Position.Y - Size.Y, 0);
+			float width = value * Width;  // NAME 2 builder: filled horizontal span
+			Move_Vertex(0, Position.X + Width - width, Position.Y, 0);
+			Move_Vertex(2, Position.X + Width - width, Position.Y - Height, 0);
 			Change_Vertex_Color(0, color, 0);
 			Change_Vertex_Color(2, color, 0);
 			if (!(Flags & FLAG_KEEP_EMPTY)) {
@@ -243,9 +243,9 @@ void Gauge3DClass::Render(RenderInfoClass &rinfo)
 		}
 		case 2:
 		{
-			float height = value * Size.Y;
-			Move_Vertex(0, Position.X, Position.Y - Size.Y + height, 0);
-			Move_Vertex(1, Size.X + Position.X, Position.Y - Size.Y + height, 0);
+			float height = value * Height;  // NAME 2 builder: filled vertical span
+			Move_Vertex(0, Position.X, Position.Y - Height + height, 0);
+			Move_Vertex(1, Width + Position.X, Position.Y - Height + height, 0);
 			Change_Vertex_Color(0, color, 0);
 			Change_Vertex_Color(1, color, 0);
 			if (!(Flags & FLAG_KEEP_EMPTY)) {
@@ -256,9 +256,9 @@ void Gauge3DClass::Render(RenderInfoClass &rinfo)
 		}
 		case 3:
 		{
-			float height = value * Size.Y;
+			float height = value * Height;  // NAME 2 builder: filled vertical span
 			Move_Vertex(2, Position.X, Position.Y - height, 0);
-			Move_Vertex(3, Size.X + Position.X, Position.Y - height, 0);
+			Move_Vertex(3, Width + Position.X, Position.Y - height, 0);
 			Change_Vertex_Color(2, color, 0);
 			Change_Vertex_Color(3, color, 0);
 			if (!(Flags & FLAG_KEEP_EMPTY)) {
@@ -340,9 +340,8 @@ void Gauge3DClass::Set_Colors(const Vector4 &color0, const Vector4 &color1)
 **	Color1 by the value; without FLAG_KEEP_EMPTY the other two vertices take the same color. Render moves
 **	them only when Dirty (set by On_Frame_Update when the value moved, by the setters and Notify_Added;
 **	nothing clears it). Speed is the constructor's rate per second, kept per millisecond (WW3D's frame
-**	time). The rectangle is two Vector2s: the constructor copies them as floats (Vector2(const float *))
-**	and the copy constructor copies only Size, which Clone keeps out of line (with float members it
-**	inlines the copy). Class_ID 0x1000B (0x6D9930) and the deleting destructor (0x6D9950) are inline;
+**	time). The copy constructor initializes Value and copies Rate, Width and Height. Clone calls the copy
+**	constructor at 0x6D9980. Class_ID 0x1000B (0x6D9930) and the deleting destructor (0x6D9950) are inline;
 **	0x6DA4B0 / 0x6DA4C0 are the compiler's adjustor thunks for the second and third tables. Nothing in
 **	the client constructs one.
 */

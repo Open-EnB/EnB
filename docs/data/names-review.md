@@ -10,7 +10,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 5 | the client names it (a string, RTTI, an assert, `__FILE__`, the thunk order) | 3762 | 644 |
 | 4 | unused | 0 | 0 |
 | 3 | two models agree, and the name follows the conventions | 6138 | 0 |
-| 2 | one namer's description of what it is or does | 9279 | 3047 |
+| 2 | one namer's description of what it is or does | 9284 | 3047 |
 | 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 17368 | 4740 |
 
 ## For review (score 3 and below)
@@ -3210,9 +3210,9 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `to` | `app/client/galaxy_map_robj.h:71` | what 0x7ACEF0 passes, the FAIL_IFs' 'from' / 'to' |
 | 1 | `Unknown_7B3F00` | `app/client/galaxy_map_robj.h:71` | untagged neutral name |
 | 1 | `Color` | `app/client/galaxy_map_robj.h:73` | what it holds |
-| 1 | `Color0` | `app/client/gauge3d.h:63` | the color at value 0 |
-| 1 | `Color1` | `app/client/gauge3d.h:64` | the color at value 1 |
-| 1 | `Color2` | `app/client/gauge3d.h:65` | stored, never read |
+| 1 | `Color0` | `app/client/gauge3d.h:64` | the color at value 0 |
+| 1 | `Color1` | `app/client/gauge3d.h:65` | the color at value 1 |
+| 1 | `Color2` | `app/client/gauge3d.h:66` | stored, never read |
 | 1 | `Unknown6C` | `app/client/gd_attrb_skills.cpp:54` | untagged neutral name |
 | 1 | `Unknown88` | `app/client/gd_attrb_skills.cpp:55` | untagged neutral name |
 | 1 | `Unknown104` | `app/client/gd_attrb_skills.cpp:56` | untagged neutral name |
@@ -18885,12 +18885,17 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `SystemZoomMinRadius` | `app/client/galaxy_map_render.h:358` | builder: the ini's |
 | 2 | `_name_scale` | `app/client/galaxy_map_robj.cpp:26` | builder: the FAIL_IF's |
 | 2 | `system` | `app/client/galaxy_map_robj.h:31` | 0x7AA420 passes its data |
+| 2 | `width` | `app/client/gauge3d.cpp:220` | builder: filled horizontal span |
+| 2 | `width` | `app/client/gauge3d.cpp:233` | builder: filled horizontal span |
+| 2 | `height` | `app/client/gauge3d.cpp:246` | builder: filled vertical span |
+| 2 | `height` | `app/client/gauge3d.cpp:259` | builder: filled vertical span |
 | 2 | `gauge3d.h` | `app/client/gauge3d.h:17` | d24: the header of gauge3d.cpp |
 | 2 | `Class_ID` | `app/client/gauge3d.h:40` | E&B's class id |
 | 2 | `Set_Value` | `app/client/gauge3d.h:46` | what it does |
 | 2 | `Set_Target` | `app/client/gauge3d.h:47` | what it does |
 | 2 | `Dirty` | `app/client/gauge3d.h:58` | the vertices need moving |
-| 2 | `Size` | `app/client/gauge3d.h:62` | width, height; the copy constructor copies only Size |
+| 2 | `Width` | `app/client/gauge3d.h:62` | builder: horizontal extent of the gauge |
+| 2 | `Height` | `app/client/gauge3d.h:63` | builder: vertical extent of the gauge |
 | 2 | `gd_attrb_skills.cpp` | `app/client/gd_attrb_skills.cpp:18` | builder: the assert's; the dots' array |
 | 2 | `info` | `app/client/gd_attrb_skills.cpp:176` | builder: what it holds |
 | 2 | `gd_attrb_skills.h` | `app/client/gd_attrb_skills.h:16` | d24: header name assumed from the client's gd_attrb_skills.cpp |
