@@ -7,11 +7,11 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 
 | Score | Meaning | Names | Of them in the old form |
 |---|---|---|---|
-| 5 | the client names it (a string, RTTI, an assert, `__FILE__`, the thunk order) | 3754 | 644 |
+| 5 | the client names it (a string, RTTI, an assert, `__FILE__`, the thunk order) | 3762 | 644 |
 | 4 | unused | 0 | 0 |
-| 3 | two models agree, and the name follows the conventions | 6141 | 0 |
-| 2 | one namer's description of what it is or does | 9239 | 3047 |
-| 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 17406 | 4744 |
+| 3 | two models agree, and the name follows the conventions | 6138 | 0 |
+| 2 | one namer's description of what it is or does | 9248 | 3047 |
+| 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 17368 | 4740 |
 
 ## For review (score 3 and below)
 
@@ -1286,7 +1286,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_65DE90` | `app/client/chatgadg.cpp:90` | untagged neutral name |
 | 1 | `Unknown_565120` | `app/client/chatgadg.cpp:101` | untagged neutral name |
 | 1 | `Unknown_65CCD0` | `app/client/chatgadg.cpp:110` | untagged neutral name |
-| 1 | `Unknown_74` | `app/client/chatgadg.cpp:113` | untagged neutral name |
 | 1 | `Unknown148` | `app/client/chatgadg.cpp:314` | untagged neutral name |
 | 1 | `Unknown_74C840` | `app/client/chatgadg.cpp:328` | untagged neutral name |
 | 1 | `Unknown_781760` | `app/client/chatgadg.cpp:330` | untagged neutral name |
@@ -7416,12 +7415,11 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_0C` | `app/client/tasks/unknown_7c96f0.cpp:9` | untagged neutral name |
 | 1 | `Unknown_7CA2D0` | `app/client/tasks/unknown_7c96f0.cpp:11` | untagged neutral name |
 | 1 | `Unknown_RefCountPtr_Scene_Size` | `app/client/textgadg.cpp:29` | not the client's: instantiates RefCountPtr<SceneClass> so its friend Create_Peek (0x514960) is visible (VC6 injects a template's friends on instantiation, as sclient.cpp) |
-| 1 | `Unknown_74` | `app/client/textgadg.cpp:71` | untagged neutral name |
 | 1 | `Unknown_2C` | `app/client/textgadg.cpp:77` | untagged neutral name |
 | 1 | `Unknown_6AA340` | `app/client/textgadg.cpp:188` | untagged neutral name |
 | 1 | `Unknown_6AA5F0` | `app/client/textgadg.cpp:206` | untagged neutral name |
 | 1 | `Unknown_42EE00` | `app/client/textgadg.cpp:302` | untagged neutral name |
-| 1 | `UnknownTextGadgetClass::UnknownTextGadgetClass` | `app/client/textgadg.cpp:335` | neutral |
+| 1 | `FontSysEditGadget::FontSysEditGadget` | `app/client/textgadg.cpp:335` | neutral |
 | 1 | `Unknown_497300` | `app/client/textgadg.cpp:338` | untagged neutral name |
 | 1 | `Unknown50` | `app/client/textgadg.cpp:340` | untagged neutral name |
 | 1 | `Unknown51` | `app/client/textgadg.cpp:341` | untagged neutral name |
@@ -7439,7 +7437,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_685AB0` | `app/client/textgadg.cpp:439` | untagged neutral name |
 | 1 | `Unknown_B08CAC` | `app/client/textgadg.cpp:439` | untagged neutral name |
 | 1 | `Unknown_B08CC0` | `app/client/textgadg.cpp:442` | untagged neutral name |
-| 1 | `Unknown_28` | `app/client/textgadg.cpp:470` | untagged neutral name |
+| 1 | `FontSysEditGadget::Unknown_28` | `app/client/textgadg.cpp:470` | neutral |
 | 1 | `Unknown_B08C90` | `app/client/textgadg.h:34` | neutral (D10) |
 | 1 | `Unknown_B08C94` | `app/client/textgadg.h:35` | neutral (D10) |
 | 1 | `Unknown_B08C98` | `app/client/textgadg.h:36` | neutral (D10) |
@@ -7451,24 +7449,23 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_B08CB8` | `app/client/textgadg.h:43` | neutral (D10) |
 | 1 | `Unknown_B08CBC` | `app/client/textgadg.h:44` | neutral (D10) |
 | 1 | `Unknown_B08CC0` | `app/client/textgadg.h:45` | neutral (D10) |
-| 1 | `length` | `app/client/textgadg.h:51` | what UnknownTextGadgetClass passes (StringEditClass's) |
-| 1 | `flags` | `app/client/textgadg.h:51` | what UnknownTextGadgetClass passes (StringEditClass's) |
-| 1 | `chars` | `app/client/textgadg.h:51` | what UnknownTextGadgetClass passes (StringEditClass's) |
+| 1 | `TextGadgetClass` | `app/client/textgadg.h:51` | neutral: what FontSysEditGadget passes (StringEditClass's) |
+| 1 | `length` | `app/client/textgadg.h:51` | neutral: parameter of TextGadgetClass |
+| 1 | `flags` | `app/client/textgadg.h:51` | neutral: parameter of TextGadgetClass |
+| 1 | `chars` | `app/client/textgadg.h:51` | neutral: parameter of TextGadgetClass |
 | 1 | `Unknown_2C` | `app/client/textgadg.h:53` | untagged neutral name |
-| 1 | `Unknown_74` | `app/client/textgadg.h:55` | untagged neutral name |
 | 1 | `insert` | `app/client/textgadg.h:57` | what 0x6AAD10 passes |
 | 1 | `password` | `app/client/textgadg.h:57` | what 0x6AAD10 passes |
 | 1 | `Unknown_6AA340` | `app/client/textgadg.h:57` | untagged neutral name |
 | 1 | `text` | `app/client/textgadg.h:58` | neutral: parameter of Set_Text |
 | 1 | `append` | `app/client/textgadg.h:58` | neutral: parameter of Set_Text |
 | 1 | `Unknown_6AA5F0` | `app/client/textgadg.h:59` | untagged neutral name |
-| 1 | `UnknownTextGadgetClass` | `app/client/textgadg.h:77` | neutral (D10): retail's TextGadgetClass is the base above (thunk order); this class's retail name is not known (its slots are off the order) |
-| 1 | `UnknownTextGadgetClass` | `app/client/textgadg.h:80` | neutral: string_name the assert's; the rest what ui_login.cpp passes (chars: StringEditClass's) |
-| 1 | `iface` | `app/client/textgadg.h:80` | neutral: parameter of UnknownTextGadgetClass |
-| 1 | `length` | `app/client/textgadg.h:80` | neutral: parameter of UnknownTextGadgetClass |
-| 1 | `model` | `app/client/textgadg.h:80` | neutral: parameter of UnknownTextGadgetClass |
-| 1 | `flags` | `app/client/textgadg.h:80` | neutral: parameter of UnknownTextGadgetClass |
-| 1 | `chars` | `app/client/textgadg.h:80` | neutral: parameter of UnknownTextGadgetClass |
+| 1 | `FontSysEditGadget` | `app/client/textgadg.h:80` | neutral: string_name the assert's; the rest what ui_login.cpp passes (chars: StringEditClass's) |
+| 1 | `iface` | `app/client/textgadg.h:80` | neutral: parameter of FontSysEditGadget |
+| 1 | `length` | `app/client/textgadg.h:80` | neutral: parameter of FontSysEditGadget |
+| 1 | `model` | `app/client/textgadg.h:80` | neutral: parameter of FontSysEditGadget |
+| 1 | `flags` | `app/client/textgadg.h:80` | neutral: parameter of FontSysEditGadget |
+| 1 | `chars` | `app/client/textgadg.h:80` | neutral: parameter of FontSysEditGadget |
 | 1 | `Unknown_28` | `app/client/textgadg.h:82` | untagged neutral name |
 | 1 | `Set_Unknown58` | `app/client/textgadg.h:87` | neutral (D10) |
 | 1 | `Unknown58` | `app/client/textgadg.h:87` | untagged neutral name |
@@ -8229,7 +8226,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_8C` | `app/client/ui_avsel.cpp:512` | untagged neutral name |
 | 1 | `Unknown_67B270` | `app/client/ui_avsel.cpp:525` | untagged neutral name |
 | 1 | `Unknown_55FBB0` | `app/client/ui_avsel.cpp:540` | untagged neutral name |
-| 1 | `Unknown_74` | `app/client/ui_avsel.cpp:544` | untagged neutral name |
 | 1 | `Unknown34` | `app/client/ui_avsel.cpp:576` | untagged neutral name |
 | 1 | `Unknown_1C4` | `app/client/ui_avsel.cpp:606` | untagged neutral name |
 | 1 | `Unknown_67AEA0` | `app/client/ui_avsel.cpp:609` | untagged neutral name |
@@ -8250,14 +8246,12 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown58` | `app/client/ui_avsel.cpp:1092` | untagged neutral name |
 | 1 | `Unknown54` | `app/client/ui_avsel.cpp:1096` | untagged neutral name |
 | 1 | `Unknown_55F680` | `app/client/ui_avsel.cpp:1119` | untagged neutral name |
-| 1 | `UnknownTextGadgetClass` | `app/client/ui_avsel.cpp:1170` | untagged neutral name |
 | 1 | `Unknown_B08CAC` | `app/client/ui_avsel.cpp:1170` | untagged neutral name |
 | 1 | `Unknown_B08CBC` | `app/client/ui_avsel.cpp:1170` | untagged neutral name |
 | 1 | `Unknown_B08CC0` | `app/client/ui_avsel.cpp:1170` | untagged neutral name |
 | 1 | `Unknown5C` | `app/client/ui_avsel.cpp:1174` | untagged neutral name |
 | 1 | `Unknown_55FDC0` | `app/client/ui_avsel.cpp:1235` | untagged neutral name |
 | 1 | `ui_avsel.h` | `app/client/ui_avsel.h:3` | provisional header name for ui_avsel.cpp |
-| 1 | `UnknownTextGadgetClass` | `app/client/ui_avsel.h:17` | untagged neutral name |
 | 1 | `view` | `app/client/ui_avsel.h:24` | neutral |
 | 1 | `layer` | `app/client/ui_avsel.h:24` | neutral |
 | 1 | `key` | `app/client/ui_avsel.h:27` | InterfaceMemberClass's |
@@ -8624,7 +8618,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_571430` | `app/client/ui_chat_window.cpp:477` | untagged neutral name |
 | 1 | `Unknown_6806C0` | `app/client/ui_chat_window.cpp:480` | untagged neutral name |
 | 1 | `Unknown_65EBF0` | `app/client/ui_chat_window.cpp:497` | untagged neutral name |
-| 1 | `UnknownTextGadgetClass` | `app/client/ui_chat_window.cpp:499` | untagged neutral name |
 | 1 | `Unknown_685AB0` | `app/client/ui_chat_window.cpp:502` | untagged neutral name |
 | 1 | `Unknown_8C` | `app/client/ui_chat_window.cpp:517` | untagged neutral name |
 | 1 | `scene` | `app/client/ui_chat_window.cpp:518` | neutral (D10) |
@@ -9802,7 +9795,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_B80F58` | `app/client/ui_log.cpp:73` | neutral (D10) |
 | 1 | `Unknown_B80F74` | `app/client/ui_log.cpp:74` | neutral (D10) |
 | 1 | `Unknown0C9` | `app/client/ui_log.cpp:83` | untagged neutral name |
-| 1 | `UnknownTextGadgetClass` | `app/client/ui_log.cpp:123` | untagged neutral name |
 | 1 | `Unknown_B08CA8` | `app/client/ui_log.cpp:123` | untagged neutral name |
 | 1 | `Unknown_B08C98` | `app/client/ui_log.cpp:123` | untagged neutral name |
 | 1 | `Set_Unknown58` | `app/client/ui_log.cpp:125` | untagged neutral name |
@@ -9811,8 +9803,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_6732A0` | `app/client/ui_log.cpp:150` | untagged neutral name |
 | 1 | `Unknown_66C360` | `app/client/ui_log.cpp:151` | untagged neutral name |
 | 1 | `Unknown_672A60` | `app/client/ui_log.cpp:153` | untagged neutral name |
-| 1 | `Unknown_74` | `app/client/ui_log.cpp:207` | untagged neutral name |
-| 1 | `UnknownTextGadgetClass` | `app/client/ui_log.h:14` | untagged neutral name |
 | 1 | `key` | `app/client/ui_log.h:24` | InterfaceMemberClass's |
 | 1 | `text` | `app/client/ui_log.h:30` | neutral: parameter of Escape_Text |
 | 1 | `text` | `app/client/ui_log.h:31` | neutral: parameter of Unescape_Text |
@@ -9845,7 +9835,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_496AE0` | `app/client/ui_login.cpp:337` | untagged neutral name |
 | 1 | `Unknown64` | `app/client/ui_login.cpp:339` | untagged neutral name |
 | 1 | `Unknown_6870E0` | `app/client/ui_login.cpp:339` | untagged neutral name |
-| 1 | `UnknownTextGadgetClass` | `app/client/ui_login.cpp:341` | untagged neutral name |
 | 1 | `Unknown5C` | `app/client/ui_login.cpp:346` | untagged neutral name |
 | 1 | `Unknown_6D2700` | `app/client/ui_login.cpp:353` | untagged neutral name |
 | 1 | `Unknown_5FADE0` | `app/client/ui_login.cpp:355` | untagged neutral name |
@@ -9859,7 +9848,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_5ADA50` | `app/client/ui_login.cpp:408` | untagged neutral name |
 | 1 | `Unknown_5AE390` | `app/client/ui_login.cpp:413` | untagged neutral name |
 | 1 | `Unknown_5AE450` | `app/client/ui_login.cpp:430` | untagged neutral name |
-| 1 | `Unknown_74` | `app/client/ui_login.cpp:448` | untagged neutral name |
 | 1 | `Unknown_67B270` | `app/client/ui_login.cpp:465` | untagged neutral name |
 | 1 | `Unknown_5AE590` | `app/client/ui_login.cpp:471` | untagged neutral name |
 | 1 | `Unknown_5AE7F0` | `app/client/ui_login.cpp:486` | untagged neutral name |
@@ -9885,7 +9873,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_5AE8E0` | `app/client/ui_login.cpp:659` | untagged neutral name |
 | 1 | `Unknown_6CE7D0` | `app/client/ui_login.cpp:714` | untagged neutral name |
 | 1 | `Unknown_4C` | `app/client/ui_login.cpp:754` | untagged neutral name |
-| 1 | `UnknownTextGadgetClass` | `app/client/ui_login.h:16` | untagged neutral name |
 | 1 | `view` | `app/client/ui_login.h:23` | what 0x679160 passes |
 | 1 | `layer` | `app/client/ui_login.h:23` | what 0x679160 passes |
 | 1 | `Unknown_5ADA50` | `app/client/ui_login.h:27` | neutral |
@@ -10685,7 +10672,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `ui_petition_avatar_pip.h` | `app/client/ui_petition_avatar_pip.h:4` | provisional header name for ui_petition_avatar_pip.cpp |
 | 1 | `Unknown_B83EC8` | `app/client/ui_petition_entry.cpp:20` | neutral (D10) |
 | 1 | `Unknown_B83EDC` | `app/client/ui_petition_entry.cpp:21` | neutral (D10) |
-| 1 | `UnknownTextGadgetClass` | `app/client/ui_petition_entry.cpp:62` | untagged neutral name |
 | 1 | `Unknown_B08CB0` | `app/client/ui_petition_entry.cpp:62` | untagged neutral name |
 | 1 | `Set_Unknown58` | `app/client/ui_petition_entry.cpp:65` | untagged neutral name |
 | 1 | `Unknown64` | `app/client/ui_petition_entry.cpp:67` | untagged neutral name |
@@ -10693,7 +10679,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_5890B0` | `app/client/ui_petition_entry.cpp:165` | untagged neutral name |
 | 1 | `Unknown_74D990` | `app/client/ui_petition_entry.cpp:172` | untagged neutral name |
 | 1 | `Unknown_64` | `app/client/ui_petition_entry.cpp:195` | untagged neutral name |
-| 1 | `Unknown_74` | `app/client/ui_petition_entry.cpp:205` | untagged neutral name |
 | 1 | `Unknown_94` | `app/client/ui_petition_entry.cpp:217` | untagged neutral name |
 | 1 | `Unknown_A0` | `app/client/ui_petition_entry.cpp:221` | untagged neutral name |
 | 1 | `Unknown_672A60` | `app/client/ui_petition_entry.cpp:233` | untagged neutral name |
@@ -10703,7 +10688,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_6B4940` | `app/client/ui_petition_entry.cpp:286` | untagged neutral name |
 | 1 | `Unknown_588A70` | `app/client/ui_petition_entry.cpp:287` | untagged neutral name |
 | 1 | `ui_petition_entry.h` | `app/client/ui_petition_entry.h:4` | provisional header name for ui_petition_entry.cpp |
-| 1 | `UnknownTextGadgetClass` | `app/client/ui_petition_entry.h:11` | untagged neutral name |
 | 1 | `USER_SELECT_YES` | `app/client/ui_petition_entry.h:17` | neutral |
 | 1 | `Unknown_64` | `app/client/ui_petition_entry.h:32` | neutral |
 | 1 | `key` | `app/client/ui_petition_entry.h:33` | InterfaceMemberClass's |
@@ -10748,13 +10732,11 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_5890B0` | `app/client/ui_petition_player_entry.cpp:179` | untagged neutral name |
 | 1 | `Unknown_64` | `app/client/ui_petition_player_entry.cpp:191` | untagged neutral name |
 | 1 | `Unknown_A0` | `app/client/ui_petition_player_entry.cpp:198` | untagged neutral name |
-| 1 | `UnknownTextGadgetClass` | `app/client/ui_petition_player_entry.cpp:286` | untagged neutral name |
 | 1 | `Unknown_B08CB0` | `app/client/ui_petition_player_entry.cpp:286` | untagged neutral name |
 | 1 | `Set_Unknown58` | `app/client/ui_petition_player_entry.cpp:289` | untagged neutral name |
 | 1 | `Unknown64` | `app/client/ui_petition_player_entry.cpp:291` | untagged neutral name |
 | 1 | `Unknown_6870E0` | `app/client/ui_petition_player_entry.cpp:291` | untagged neutral name |
 | 1 | `Unknown_4BE9D0` | `app/client/ui_petition_player_entry.cpp:299` | untagged neutral name |
-| 1 | `Unknown_74` | `app/client/ui_petition_player_entry.cpp:310` | untagged neutral name |
 | 1 | `t` | `app/client/ui_petition_player_entry.cpp:320` | neutral (D10) |
 | 1 | `Unknown_74D990` | `app/client/ui_petition_player_entry.cpp:333` | untagged neutral name |
 | 1 | `ui_petition_player_entry.h` | `app/client/ui_petition_player_entry.h:4` | provisional header name for ui_petition_player_entry.cpp |
@@ -10762,7 +10744,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `client` | `app/client/ui_petition_player_entry.h:15` | ChatPanelUIBase's |
 | 1 | `key` | `app/client/ui_petition_player_entry.h:19` | InterfaceMemberClass's |
 | 1 | `Get_Names` | `app/client/ui_petition_player_entry.h:21` | neutral: parameter of names |
-| 1 | `UnknownTextGadgetClass` | `app/client/ui_petition_player_entry.h:23` | untagged neutral name |
 | 1 | `Unknown_64` | `app/client/ui_petition_player_entry.h:37` | neutral |
 | 1 | `view` | `app/client/ui_petition_player_entry.h:38` | neutral: parameter of Change_View |
 | 1 | `arg` | `app/client/ui_petition_player_entry.h:38` | neutral: parameter of Change_View |
@@ -10955,8 +10936,8 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_5DE880` | `app/client/ui_pterm.cpp:149` | untagged neutral name |
 | 1 | `Unknown301` | `app/client/ui_pterm.cpp:167` | untagged neutral name |
 | 1 | `ui_pterm.h` | `app/client/ui_pterm.h:14` | provisional header name for ui_pterm.cpp |
-| 1 | `view` | `app/client/ui_pterm.h:32` | neutral: parameter of UIPTermClass |
-| 1 | `layer` | `app/client/ui_pterm.h:32` | neutral: parameter of UIPTermClass |
+| 1 | `view` | `app/client/ui_pterm.h:32` | neutral: parameter of PublicTerminalInterface |
+| 1 | `layer` | `app/client/ui_pterm.h:32` | neutral: parameter of PublicTerminalInterface |
 | 1 | `view` | `app/client/ui_pterm.h:39` | neutral: parameter of Change_View |
 | 1 | `arg` | `app/client/ui_pterm.h:39` | neutral: parameter of Change_View |
 | 1 | `Unknown64` | `app/client/ui_ptmis.cpp:74` | untagged neutral name |
@@ -11074,14 +11055,12 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Texts` | `app/client/ui_radio_admin.h:48` | neutral (D10) |
 | 1 | `Unknown_B853D0` | `app/client/ui_radio_entry.cpp:20` | neutral (D10) |
 | 1 | `UnknownAC` | `app/client/ui_radio_entry.cpp:28` | untagged neutral name |
-| 1 | `UnknownTextGadgetClass` | `app/client/ui_radio_entry.cpp:47` | untagged neutral name |
 | 1 | `Unknown5C` | `app/client/ui_radio_entry.cpp:50` | untagged neutral name |
 | 1 | `Unknown64` | `app/client/ui_radio_entry.cpp:51` | untagged neutral name |
 | 1 | `Unknown_6870E0` | `app/client/ui_radio_entry.cpp:51` | untagged neutral name |
 | 1 | `Unknown_8C` | `app/client/ui_radio_entry.cpp:58` | untagged neutral name |
 | 1 | `Unknown_5E6BA0` | `app/client/ui_radio_entry.cpp:62` | untagged neutral name |
 | 1 | `Unknown_66C360` | `app/client/ui_radio_entry.cpp:73` | untagged neutral name |
-| 1 | `Unknown_74` | `app/client/ui_radio_entry.cpp:75` | untagged neutral name |
 | 1 | `RadioEntryInterface::Unknown_5E6A20` | `app/client/ui_radio_entry.cpp:182` | neutral |
 | 1 | `Unknown_5E6EC0` | `app/client/ui_radio_entry.cpp:198` | untagged neutral name |
 | 1 | `Unknown_5E70A0` | `app/client/ui_radio_entry.cpp:209` | untagged neutral name |
@@ -11094,7 +11073,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_5682C0` | `app/client/ui_radio_entry.cpp:259` | untagged neutral name |
 | 1 | `Unknown34` | `app/client/ui_radio_entry.cpp:260` | untagged neutral name |
 | 1 | `title` | `app/client/ui_radio_entry.cpp:314` | neutral (D10) |
-| 1 | `UnknownTextGadgetClass` | `app/client/ui_radio_entry.h:11` | untagged neutral name |
 | 1 | `client` | `app/client/ui_radio_entry.h:17` | neutral: parameter of RadioEntryInterface |
 | 1 | `state` | `app/client/ui_radio_entry.h:17` | neutral: parameter of RadioEntryInterface |
 | 1 | `Unknown_5E6A20` | `app/client/ui_radio_entry.h:24` | untagged neutral name |
@@ -11105,7 +11083,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_5E70A0` | `app/client/ui_radio_entry.h:28` | neutral |
 | 1 | `UnknownAC` | `app/client/ui_radio_entry.h:33` | untagged neutral name |
 | 1 | `Unknown_B85AB0` | `app/client/ui_radio_join.cpp:24` | neutral (D10) |
-| 1 | `UnknownTextGadgetClass` | `app/client/ui_radio_join.cpp:50` | untagged neutral name |
 | 1 | `Unknown_B08C98` | `app/client/ui_radio_join.cpp:50` | untagged neutral name |
 | 1 | `Unknown_B08CA8` | `app/client/ui_radio_join.cpp:50` | untagged neutral name |
 | 1 | `Unknown_B08CAC` | `app/client/ui_radio_join.cpp:50` | untagged neutral name |
@@ -11113,7 +11090,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_6870E0` | `app/client/ui_radio_join.cpp:52` | untagged neutral name |
 | 1 | `sort` | `app/client/ui_radio_join.cpp:62` | neutral (D10) |
 | 1 | `Unknown_66C360` | `app/client/ui_radio_join.cpp:65` | untagged neutral name |
-| 1 | `Unknown_74` | `app/client/ui_radio_join.cpp:67` | untagged neutral name |
 | 1 | `sclient` | `app/client/ui_radio_join.cpp:97` | neutral (D10) |
 | 1 | `RadioSelectInterface::Unknown_5EB140` | `app/client/ui_radio_join.cpp:143` | neutral |
 | 1 | `title` | `app/client/ui_radio_join.cpp:145` | neutral (D10) |
@@ -11129,7 +11105,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown34` | `app/client/ui_radio_join.cpp:179` | untagged neutral name |
 | 1 | `Unknown_5680B0` | `app/client/ui_radio_join.cpp:181` | untagged neutral name |
 | 1 | `ui_radio_join.h` | `app/client/ui_radio_join.h:4` | provisional header name, after its title 'Join Private Channel' |
-| 1 | `UnknownTextGadgetClass` | `app/client/ui_radio_join.h:11` | untagged neutral name |
 | 1 | `client` | `app/client/ui_radio_join.h:17` | neutral: parameter of RadioSelectInterface |
 | 1 | `state` | `app/client/ui_radio_join.h:17` | neutral: parameter of RadioSelectInterface |
 | 1 | `text` | `app/client/ui_radio_join.h:24` | neutral: parameter of Set_Font_Text |
@@ -11431,13 +11406,11 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown08` | `app/client/ui_registration.cpp:920` | untagged neutral name |
 | 1 | `Unknown0C` | `app/client/ui_registration.cpp:921` | untagged neutral name |
 | 1 | `Unknown10` | `app/client/ui_registration.cpp:922` | untagged neutral name |
-| 1 | `UnknownTextGadgetClass` | `app/client/ui_registration.cpp:923` | untagged neutral name |
 | 1 | `Unknown_B08CBC` | `app/client/ui_registration.cpp:923` | untagged neutral name |
 | 1 | `Unknown_B08CC0` | `app/client/ui_registration.cpp:923` | untagged neutral name |
 | 1 | `Unknown5C` | `app/client/ui_registration.cpp:928` | untagged neutral name |
 | 1 | `Unknown_5F2F90` | `app/client/ui_registration.cpp:936` | untagged neutral name |
 | 1 | `Unknown_5F3110` | `app/client/ui_registration.cpp:946` | untagged neutral name |
-| 1 | `Unknown_74` | `app/client/ui_registration.cpp:953` | untagged neutral name |
 | 1 | `Unknown_5F3470` | `app/client/ui_registration.cpp:971` | untagged neutral name |
 | 1 | `Unknown_5F33E0` | `app/client/ui_registration.cpp:984` | untagged neutral name |
 | 1 | `Unknown_5F3510` | `app/client/ui_registration.cpp:1010` | untagged neutral name |
@@ -11524,7 +11497,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown08` | `app/client/ui_registration.h:43` | untagged neutral name |
 | 1 | `RegistrationTextStruct` | `app/client/ui_registration.h:47` | neutral (D10) |
 | 1 | `Gadget` | `app/client/ui_registration.h:49` | what 0x5FB0C0 calls Get_Text / Set_Text on |
-| 1 | `UnknownTextGadgetClass` | `app/client/ui_registration.h:49` | untagged neutral name |
 | 1 | `Unknown0C` | `app/client/ui_registration.h:52` | untagged neutral name |
 | 1 | `Unknown10` | `app/client/ui_registration.h:53` | untagged neutral name |
 | 1 | `RegistrationCardPrefixStruct` | `app/client/ui_registration.h:57` | the INI keys card%02dprefix / card%02did |
@@ -11901,7 +11873,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_496AE0` | `app/client/ui_shard.cpp:108` | untagged neutral name |
 | 1 | `Unknown64` | `app/client/ui_shard.cpp:110` | untagged neutral name |
 | 1 | `Unknown_6870E0` | `app/client/ui_shard.cpp:110` | untagged neutral name |
-| 1 | `UnknownTextGadgetClass` | `app/client/ui_shard.cpp:120` | untagged neutral name |
 | 1 | `Unknown_B08CAC` | `app/client/ui_shard.cpp:120` | untagged neutral name |
 | 1 | `Unknown_6176F0` | `app/client/ui_shard.cpp:126` | untagged neutral name |
 | 1 | `Unknown_67AD30` | `app/client/ui_shard.cpp:127` | untagged neutral name |
@@ -11911,7 +11882,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_617660` | `app/client/ui_shard.cpp:175` | untagged neutral name |
 | 1 | `Unknown_616A10` | `app/client/ui_shard.cpp:187` | untagged neutral name |
 | 1 | `Unknown_4BE9D0` | `app/client/ui_shard.cpp:190` | untagged neutral name |
-| 1 | `Unknown_74` | `app/client/ui_shard.cpp:206` | untagged neutral name |
 | 1 | `Unknown_6179D0` | `app/client/ui_shard.cpp:219` | untagged neutral name |
 | 1 | `Unknown_6AA340` | `app/client/ui_shard.cpp:236` | untagged neutral name |
 | 1 | `Unknown_48` | `app/client/ui_shard.cpp:238` | untagged neutral name |
@@ -11932,7 +11902,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_495FD0` | `app/client/ui_shard.cpp:500` | untagged neutral name |
 | 1 | `Unknown5C` | `app/client/ui_shard.cpp:524` | untagged neutral name |
 | 1 | `ui_shard.h` | `app/client/ui_shard.h:4` | provisional header name for ui_shard.cpp |
-| 1 | `UnknownTextGadgetClass` | `app/client/ui_shard.h:14` | untagged neutral name |
 | 1 | `Unknown_616A10` | `app/client/ui_shard.h:29` | untagged neutral name |
 | 1 | `Unknown_616DA0` | `app/client/ui_shard.h:30` | untagged neutral name |
 | 1 | `Unknown_617660` | `app/client/ui_shard.h:36` | untagged neutral name |
@@ -12035,7 +12004,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_61BA80` | `app/client/ui_ship_cust.cpp:1121` | untagged neutral name |
 | 1 | `Unknown_61BCE0` | `app/client/ui_ship_cust.cpp:1130` | untagged neutral name |
 | 1 | `Unknown_61DAB0` | `app/client/ui_ship_cust.cpp:1289` | untagged neutral name |
-| 1 | `UnknownTextGadgetClass` | `app/client/ui_ship_cust.cpp:1323` | untagged neutral name |
 | 1 | `Unknown_B08CB8` | `app/client/ui_ship_cust.cpp:1323` | untagged neutral name |
 | 1 | `Unknown78` | `app/client/ui_ship_cust.cpp:1324` | untagged neutral name |
 | 1 | `Unknown_28` | `app/client/ui_ship_cust.cpp:1325` | untagged neutral name |
@@ -12052,7 +12020,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_61E860` | `app/client/ui_ship_cust.cpp:2181` | untagged neutral name |
 | 1 | `Unknown_61E880` | `app/client/ui_ship_cust.cpp:2186` | untagged neutral name |
 | 1 | `ui_ship_cust.h` | `app/client/ui_ship_cust.h:3` | provisional header name for ui_ship_cust.cpp |
-| 1 | `UnknownTextGadgetClass` | `app/client/ui_ship_cust.h:20` | untagged neutral name |
 | 1 | `StarbaseShipCustGadgetStruct` | `app/client/ui_ship_cust.h:32` | neutral (D10) |
 | 1 | `Selected` | `app/client/ui_ship_cust.h:40` | as ui_shipcust.h's |
 | 1 | `Unknown620D20Class` | `app/client/ui_ship_cust.h:47` | untagged neutral name |
@@ -12202,7 +12169,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_6259C0` | `app/client/ui_shipcust.cpp:1626` | untagged neutral name |
 | 1 | `Unknown_67AB20` | `app/client/ui_shipcust.cpp:1702` | untagged neutral name |
 | 1 | `Unknown_627FA0` | `app/client/ui_shipcust.cpp:1802` | untagged neutral name |
-| 1 | `UnknownTextGadgetClass` | `app/client/ui_shipcust.cpp:1841` | untagged neutral name |
 | 1 | `Unknown_B08CB8` | `app/client/ui_shipcust.cpp:1841` | untagged neutral name |
 | 1 | `Unknown78` | `app/client/ui_shipcust.cpp:1842` | untagged neutral name |
 | 1 | `Unknown10` | `app/client/ui_shipcust.cpp:1875` | untagged neutral name |
@@ -12210,7 +12176,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown0C` | `app/client/ui_shipcust.cpp:2155` | untagged neutral name |
 | 1 | `Unknown_Debug_Print` | `app/client/ui_shipcust.cpp:2156` | untagged neutral name |
 | 1 | `ui_shipcust.h` | `app/client/ui_shipcust.h:4` | provisional header name for ui_shipcust.cpp |
-| 1 | `UnknownTextGadgetClass` | `app/client/ui_shipcust.h:15` | untagged neutral name |
 | 1 | `Unknown620D20Class` | `app/client/ui_shipcust.h:27` | neutral (D10) |
 | 1 | `Unknown620D20Class` | `app/client/ui_shipcust.h:30` | neutral: neutral |
 | 1 | `desc` | `app/client/ui_shipcust.h:30` | neutral: parameter of Unknown620D20Class |
@@ -12887,20 +12852,17 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_496AE0` | `app/client/ui_stringentry.cpp:57` | untagged neutral name |
 | 1 | `Unknown64` | `app/client/ui_stringentry.cpp:59` | untagged neutral name |
 | 1 | `Unknown_6870E0` | `app/client/ui_stringentry.cpp:59` | untagged neutral name |
-| 1 | `UnknownTextGadgetClass` | `app/client/ui_stringentry.cpp:65` | untagged neutral name |
 | 1 | `Unknown_B08C98` | `app/client/ui_stringentry.cpp:65` | untagged neutral name |
 | 1 | `Unknown_B08CA8` | `app/client/ui_stringentry.cpp:65` | untagged neutral name |
 | 1 | `Unknown_B08CAC` | `app/client/ui_stringentry.cpp:65` | untagged neutral name |
 | 1 | `back` | `app/client/ui_stringentry.cpp:73` | neutral (D10) |
 | 1 | `Unknown_497300` | `app/client/ui_stringentry.cpp:73` | untagged neutral name |
 | 1 | `sort` | `app/client/ui_stringentry.cpp:82` | neutral (D10) |
-| 1 | `Unknown_74` | `app/client/ui_stringentry.cpp:88` | untagged neutral name |
 | 1 | `Unknown_4BE9D0` | `app/client/ui_stringentry.cpp:113` | untagged neutral name |
 | 1 | `Unknown_64A220` | `app/client/ui_stringentry.cpp:150` | untagged neutral name |
 | 1 | `Unknown_64A240` | `app/client/ui_stringentry.cpp:156` | untagged neutral name |
 | 1 | `StringEntryInterface::Unknown_64A270` | `app/client/ui_stringentry.cpp:165` | neutral |
 | 1 | `StringEntryInterface::Unknown_64A2B0` | `app/client/ui_stringentry.cpp:174` | neutral |
-| 1 | `UnknownTextGadgetClass` | `app/client/ui_stringentry.h:8` | untagged neutral name |
 | 1 | `key` | `app/client/ui_stringentry.h:19` | InterfaceMemberClass's |
 | 1 | `Unknown_64A220` | `app/client/ui_stringentry.h:20` | neutral |
 | 1 | `Unknown_64A240` | `app/client/ui_stringentry.h:21` | neutral |
@@ -20800,12 +20762,16 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `tsk_smovie.h` | `app/client/tasks/tsk_smovie.h:17` | d24: header name assumed from the client's tsk_smovie.cpp |
 | 2 | `script_number` | `app/client/tasks/tsk_smovie.h:28` | builder: parameter of ScriptedMovieTaskClass |
 | 2 | `Init` | `app/client/tasks/tsk_smovie.h:40` | what it does |
-| 2 | `iface` | `app/client/textgadg.cpp:335` | builder: parameter of UnknownTextGadgetClass::UnknownTextGadgetClass |
-| 2 | `length` | `app/client/textgadg.cpp:335` | builder: parameter of UnknownTextGadgetClass::UnknownTextGadgetClass |
-| 2 | `model` | `app/client/textgadg.cpp:335` | builder: parameter of UnknownTextGadgetClass::UnknownTextGadgetClass |
-| 2 | `flags` | `app/client/textgadg.cpp:335` | builder: parameter of UnknownTextGadgetClass::UnknownTextGadgetClass |
-| 2 | `chars` | `app/client/textgadg.cpp:335` | builder: parameter of UnknownTextGadgetClass::UnknownTextGadgetClass |
+| 2 | `iface` | `app/client/textgadg.cpp:335` | builder: parameter of FontSysEditGadget::FontSysEditGadget |
+| 2 | `length` | `app/client/textgadg.cpp:335` | builder: parameter of FontSysEditGadget::FontSysEditGadget |
+| 2 | `model` | `app/client/textgadg.cpp:335` | builder: parameter of FontSysEditGadget::FontSysEditGadget |
+| 2 | `flags` | `app/client/textgadg.cpp:335` | builder: parameter of FontSysEditGadget::FontSysEditGadget |
+| 2 | `chars` | `app/client/textgadg.cpp:335` | builder: parameter of FontSysEditGadget::FontSysEditGadget |
+| 2 | `FontSysEditGadget::Get_Bounding_Box` | `app/client/textgadg.cpp:461` | builder |
+| 2 | `box` | `app/client/textgadg.cpp:461` | builder: parameter of FontSysEditGadget::Get_Bounding_Box |
 | 2 | `textgadg.h` | `app/client/textgadg.h:20` | d24: header name assumed from the client's textgadg.cpp |
+| 2 | `TextGadgetClass` | `app/client/textgadg.h:51` | builder: parameter of TextGadgetClass |
+| 2 | `on` | `app/client/textgadg.h:55` | builder: parameter of Activate |
 | 2 | `print` | `app/client/textgadg.h:57` | builder: the asserts' |
 | 2 | `s_size` | `app/client/textgadg.h:57` | builder: the asserts' |
 | 2 | `cursorpos` | `app/client/textgadg.h:57` | builder: the asserts' |
@@ -20817,6 +20783,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `Active` | `app/client/textgadg.h:71` | what slot +0x74 sets |
 | 2 | `Next` | `app/client/textgadg.h:72` | what slot +0x2C does with it |
 | 2 | `Get_Bounding_Box` | `app/client/textgadg.h:83` | d24: override of the NAME 5 virtual |
+| 2 | `on` | `app/client/textgadg.h:84` | builder: parameter of Activate |
 | 2 | `pwidth` | `app/client/textgadg.h:88` | builder: parameter of Wrap_Text |
 | 2 | `cp` | `app/client/textgadg.h:88` | builder: parameter of Wrap_Text |
 | 2 | `Text` | `app/client/textgadg.h:90` | what it draws |
@@ -21890,6 +21857,8 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `Activate` | `app/client/ui_pship.h:25` | d24: override of the NAME 5 virtual |
 | 2 | `key` | `app/client/ui_pship.h:28` | InterfaceMemberClass's |
 | 2 | `Process_Input` | `app/client/ui_pship.h:28` | d24: override of the NAME 5 virtual |
+| 2 | `PublicTerminalInterface::Process_Input` | `app/client/ui_pterm.cpp:127` | builder |
+| 2 | `key` | `app/client/ui_pterm.cpp:127` | builder: parameter of PublicTerminalInterface::Process_Input |
 | 2 | `Activate` | `app/client/ui_pterm.h:35` | d24: override of the NAME 5 virtual |
 | 2 | `Process_Input` | `app/client/ui_pterm.h:38` | d24: override of the NAME 5 virtual |
 | 2 | `Activate` | `app/client/ui_ptmis.h:42` | d24: override of the NAME 5 virtual |
@@ -21977,6 +21946,8 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `State` | `app/client/ui_refinery.h:60` | builder: the assert's |
 | 2 | `open` | `app/client/ui_registration.cpp:563` | builder |
 | 2 | `open` | `app/client/ui_registration.cpp:563` | builder: parameter of open |
+| 2 | `gadget` | `app/client/ui_registration.cpp:923` | builder |
+| 2 | `gadget` | `app/client/ui_registration.cpp:923` | builder: parameter of gadget |
 | 2 | `box` | `app/client/ui_registration.cpp:958` | builder |
 | 2 | `box` | `app/client/ui_registration.cpp:958` | builder: parameter of box |
 | 2 | `Selected_Number` | `app/client/ui_registration.cpp:2080` | builder: what it returns: the selected item read as a number (the day and year combos); was Selected_Year |
@@ -29083,7 +29054,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 3 | `Handle_Input` | `app/client/tasks/tsk_smovie.h:42` | agree qwen+sonnet: what it does |
 | 3 | `TextGadgetFlags` | `app/client/textgadg.h:37` | agree qwen+sonnet; was Unknown_B08C9C: neutral (D10) |
 | 3 | `TEXT_GADGET_FLAGS` | `app/client/textgadg.h:46` | agree qwen+sonnet; was Unknown_B08CC4: neutral (D10) |
-| 3 | `on` | `app/client/textgadg.h:55` | agree qwen+sonnet: neutral |
 | 3 | `Set_Text` | `app/client/textgadg.h:58` | agree qwen+sonnet: what it does / neutral |
 | 3 | `Get_Text` | `app/client/textgadg.h:61` | agree qwen+sonnet: what it does |
 | 3 | `Set_Has_Text` | `app/client/textgadg.h:63` | agree qwen+sonnet; was Set_Unknown3B: neutral (D10) |
@@ -29094,7 +29064,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 3 | `EscapePressed` | `app/client/textgadg.h:69` | agree qwen+sonnet; was Unknown3A |
 | 3 | `TextChanged` | `app/client/textgadg.h:70` | agree qwen+sonnet; was Unknown3B |
 | 3 | `layer` | `app/client/textgadg.h:82` | agree qwen+sonnet: what the windows pass |
-| 3 | `on` | `app/client/textgadg.h:84` | agree qwen+sonnet: neutral |
 | 3 | `Update` | `app/client/textgadg.h:86` | agree qwen+sonnet; was Unknown_6AAD10 |
 | 3 | `Model` | `app/client/textgadg.h:91` | agree qwen+sonnet: the constructor's model |
 | 3 | `Cursor` | `app/client/textgadg.h:92` | agree qwen+sonnet: what it is |
@@ -30163,9 +30132,8 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 3 | `StartFrame` | `app/client/ui_proc.h:62` | agree qwen+sonnet: the FAIL_IF's 'StartFrame > EndFrame' |
 | 3 | `EndFrame` | `app/client/ui_proc.h:63` | agree qwen+sonnet: the FAIL_IF's |
 | 3 | `Buttons` | `app/client/ui_pship.h:31` | agree qwen+sonnet: what it holds |
-| 3 | `UIPTermClass` | `app/client/ui_pterm.h:27` | agree qwen+sonnet: class-from-file (D24) for the provisional ui_pterm.cpp ('fa_pterm.ini') |
 | 3 | `MAX_BUTTONS` | `app/client/ui_pterm.h:30` | agree qwen+sonnet: the constructor's loop (buttons 1..4) |
-| 3 | `UIPTermClass` | `app/client/ui_pterm.h:32` | agree qwen+sonnet: as its pages' |
+| 3 | `PublicTerminalInterface` | `app/client/ui_pterm.h:32` | agree qwen+sonnet: as its pages' |
 | 3 | `Show_Page` | `app/client/ui_pterm.h:40` | agree qwen+sonnet; was Unknown_5DE500: neutral |
 | 3 | `page` | `app/client/ui_pterm.h:40` | agree: parameter of Show_Page |
 | 3 | `CurrentPage` | `app/client/ui_pterm.h:42` | agree qwen+sonnet; was Unknown0AC |
@@ -32820,7 +32788,7 @@ The thunk order: retail's decorated name hashes into its slot of LINK's thunk ta
 | thunk A | 393 |
 | thunk B | 4 |
 | thunk C | 29 |
-| thunk confirmed | 1779 |
+| thunk confirmed | 1787 |
 | thunk confirmed agree qwen+sonnet | 1 |
 | thunk confirmed builder | 3 |
 | thunk probable | 458 |
