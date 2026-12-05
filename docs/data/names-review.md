@@ -10,7 +10,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 5 | the client names it (a string, RTTI, an assert, `__FILE__`, the thunk order) | 3762 | 644 |
 | 4 | unused | 0 | 0 |
 | 3 | two models agree, and the name follows the conventions | 6138 | 0 |
-| 2 | one namer's description of what it is or does | 9259 | 3047 |
+| 2 | one namer's description of what it is or does | 9268 | 3047 |
 | 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 17368 | 4740 |
 
 ## For review (score 3 and below)
@@ -21209,7 +21209,16 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `group` | `app/client/ui_group.cpp:238` | builder: the set GroupInfo field (auxdata.h's set find: the find out of line, 0x5927E0, as the client) |
 | 2 | `if` | `app/client/ui_group.cpp:239` | builder |
 | 2 | `formation` | `app/client/ui_group.cpp:239` | builder: parameter of if |
-| 2 | `member` | `app/client/ui_group.cpp:269` | builder |
+| 2 | `name` | `app/client/ui_group.cpp:241` | builder: formation name |
+| 2 | `bone` | `app/client/ui_group.cpp:255` | builder: attachment bone name |
+| 2 | `position` | `app/client/ui_group.cpp:256` | builder: formation slot |
+| 2 | `color` | `app/client/ui_group.cpp:261` | builder: ship highlight RGB |
+| 2 | `color` | `app/client/ui_group.cpp:264` | builder: ship highlight RGB |
+| 2 | `for` | `app/client/ui_group.cpp:270` | builder: group member index |
+| 2 | `i` | `app/client/ui_group.cpp:270` | builder: parameter of for |
+| 2 | `member` | `app/client/ui_group.cpp:271` | builder: group member |
+| 2 | `color` | `app/client/ui_group.cpp:276` | builder: ship highlight RGB |
+| 2 | `color` | `app/client/ui_group.cpp:279` | builder: ship highlight RGB |
 | 2 | `for` | `app/client/ui_group.cpp:627` | builder |
 | 2 | `sclient` | `app/client/ui_group.cpp:734` | builder: the space client (As_Space_Client) |
 | 2 | `c` | `app/client/ui_group.cpp:899` | builder: the client |
