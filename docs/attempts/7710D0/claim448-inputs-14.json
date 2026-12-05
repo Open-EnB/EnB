@@ -1,0 +1,1089 @@
+{
+  "format": "claim448-source-archive-v1",
+  "kind": "inputs",
+  "records": [
+    {
+      "name": "parser-direct-cache-inline-scan",
+      "status": "compiled",
+      "inputs": {
+        "app/client/html/htmlview.cpp": "0ea329c01c72a207edd7d874b5aaa0d7f21f84921228b24713492b30db96267e",
+        "libs/wwonline/wlib/arraylist.h": "c7a69e4b83bbd59f6c1bc3e80119d602e114c4b98c59c2e6ea1c762cacfcdc2c",
+        "app/client/html/unknown_htmlblock.h": "ef732152f8e347c35b97d561b50ac2b61ee61a23cff82c337081f718484924db"
+      },
+      "hypothesis": "Source ablation for the first noncompensating all452 native IMG ESI-view/EDI-Open control. Keep the real direct end-position insertion, but leave the complete resource-delivery work inline in the original 40/86 parser. This isolates the extra helper once the inverse comparison (helper with original addTail) proved byte-identical to 40/86. Verify both native grows, receiver field offsets, stable count and all prior pairs.",
+      "counted_in_initial_record": false,
+      "result": {
+        "masked_rows": 397,
+        "raw_rows": 564,
+        "instructions": 4517,
+        "frame": [
+          "0x284",
+          false,
+          true
+        ],
+        "unwind_differences": 8,
+        "body_sha256": "48cb8c85c656555940f86660786b4dbfec813e51c82bd1ada54c26d75e693d36",
+        "instruction_sha256": "e977abdef2bd1bb0e57bd832b90006405bcf0c076fdff50133ea9c18a021d551",
+        "object_sha256": "578b158669bfafe5f473af6028f5fab415ad21ab6ba4a783b01e7943e2791974",
+        "normalized_object_sha256": "f5ac077d3245835f56060d5da90c197d945b1bf6b2a4268b5e738d8c78b1f0e4"
+      },
+      "call_check": {
+        "physical_calls": 451,
+        "native_physical_calls": 452,
+        "changed_sites": 1,
+        "calibration_ambiguity": false,
+        "ordered_targets_equal": false
+      },
+      "pair_check": {
+        "prior_addresses_retained": 44,
+        "lost_prior_addresses": [],
+        "additional_pattern_addresses_diagnostic_only": [],
+        "symbol_address_set_sha256": "b3f700cf4eca054d250910330b01489ff0ad995ac9e4dac9baa9a86d08424695"
+      },
+      "provenance": {
+        "response_sha256": "3d9ce8aa6ae5cecc1f5933e7ed0d7e9e7e03f44441d2ff02391ca664c9d8ca45",
+        "snapshot_manifest": "9e0e817c5a711efe7c5b1bac4822d33bd629ceedcd7287d5c16bf7576c47aa63",
+        "toolchain_manifest": "aa0293314593f1b7e648eecee661b03165779d385b67124890032d628675a959"
+      }
+    },
+    {
+      "name": "parser-image-delivery-and-placement",
+      "status": "compiled",
+      "inputs": {
+        "app/client/html/htmlview.cpp": "68a87a8182c698828c8070f4e32f9316bb6d51427a1df1731c2f26be951d8288",
+        "libs/wwonline/wlib/arraylist.h": "c7a69e4b83bbd59f6c1bc3e80119d602e114c4b98c59c2e6ea1c762cacfcdc2c",
+        "app/client/html/unknown_htmlblock.h": "ef732152f8e347c35b97d561b50ac2b61ee61a23cff82c337081f718484924db"
+      },
+      "hypothesis": "The complete tag now has correct ESI viewer/EDI Open, both real IMG growths and a saved bound. Its sole wrong call is the second HR growth: actual parent budget13473/22=612, then 612-193-177=242 still covers 177; desired second outline needs a smaller share. Keep both substantive resource-delivery and common-placement jobs plus direct positional cache insertion exactly as in that control, but retain the IMG tag traversal, its two Wstrings and alt/style control inside Parse as in the 40/86 source. The real cache and job invocations return to the parent candidate list instead of the one outer handler. This isolates whether the useful register split belongs to those two jobs and can coexist with the earlier HR choice through native source flow; no added work, calls or flags.",
+      "counted_in_initial_record": false,
+      "result": {
+        "masked_rows": 336,
+        "raw_rows": 657,
+        "instructions": 4599,
+        "frame": [
+          "0x284",
+          false,
+          true
+        ],
+        "unwind_differences": 15,
+        "body_sha256": "98806e774eea489225ccc11d0bf6b55785ebe5b51b2b988c4d18b7ff038d14e9",
+        "instruction_sha256": "d4b707d3ea15e4d515f534ae58947b6bcf7c62210e9b0724812076c5977d7c7b",
+        "object_sha256": "e98db66c704aac8738ce0b2f2339dfc59dcbc9c7cfa3f3651e346274248b8eef",
+        "normalized_object_sha256": "92ff1c35f182c0448e13f9ca7687dec59bab523c688e26fc068bca29abe92500"
+      },
+      "call_check": {
+        "physical_calls": 453,
+        "native_physical_calls": 452,
+        "changed_sites": 1,
+        "calibration_ambiguity": false,
+        "ordered_targets_equal": false
+      },
+      "pair_check": {
+        "prior_addresses_retained": 44,
+        "lost_prior_addresses": [],
+        "additional_pattern_addresses_diagnostic_only": [],
+        "symbol_address_set_sha256": "b3f700cf4eca054d250910330b01489ff0ad995ac9e4dac9baa9a86d08424695"
+      },
+      "provenance": {
+        "response_sha256": "3d9ce8aa6ae5cecc1f5933e7ed0d7e9e7e03f44441d2ff02391ca664c9d8ca45",
+        "snapshot_manifest": "9e0e817c5a711efe7c5b1bac4822d33bd629ceedcd7287d5c16bf7576c47aa63",
+        "toolchain_manifest": "aa0293314593f1b7e648eecee661b03165779d385b67124890032d628675a959"
+      }
+    },
+    {
+      "name": "parser-image-resource-delivery",
+      "status": "compiled",
+      "inputs": {
+        "app/client/html/htmlview.cpp": "b15adc300f184c9bd98ac320e5ba490db54e4df377f832d0b9ae18948d62ed71",
+        "libs/wwonline/wlib/arraylist.h": "c7a69e4b83bbd59f6c1bc3e80119d602e114c4b98c59c2e6ea1c762cacfcdc2c",
+        "app/client/html/unknown_htmlblock.h": "ef732152f8e347c35b97d561b50ac2b61ee61a23cff82c337081f718484924db"
+      },
+      "hypothesis": "The complete tag delivery-only form already gives correct ESI viewer/EDI Open, and moving its two tasks back into Parse preserves that split but leaves the second HR growth inline. Keep that same loaded-resource check and delivery in its helper and return the common item geometry, attributes, and append to their original native caller, leaving real late placement candidates visible to the parent inliner. Direct positional image insertion remains the same as the previous control. Check the specific HR outline and both IMG growths; trace the retained receiver and actual saved bound independently of aggregate rows.",
+      "counted_in_initial_record": false,
+      "result": {
+        "masked_rows": 248,
+        "raw_rows": 568,
+        "instructions": 4557,
+        "frame": [
+          "0x284",
+          false,
+          true
+        ],
+        "unwind_differences": 15,
+        "body_sha256": "1e8c16483b17a5f6953460cab5c4b95bca1703062dc77bf3a5b4d0980225555c",
+        "instruction_sha256": "130879b97c379defbcdbd734cce9aba85c46db7278a2478eb83ba8e63e713eae",
+        "object_sha256": "e228ff528638afa63c8122c46edf88543190e5ac14d392c18b27f0cedbe1a850",
+        "normalized_object_sha256": "d96adf8b913c872d765bc09b98e4e844b425fbd2e532a2cb7638ffa321bcc3bf"
+      },
+      "call_check": {
+        "physical_calls": 452,
+        "native_physical_calls": 452,
+        "changed_sites": 0,
+        "calibration_ambiguity": false,
+        "ordered_targets_equal": true
+      },
+      "pair_check": {
+        "prior_addresses_retained": 44,
+        "lost_prior_addresses": [],
+        "additional_pattern_addresses_diagnostic_only": [],
+        "symbol_address_set_sha256": "e656a69d6dc1068c7320dc533d1f0e8935925dc65c6a61539508966b001aea90"
+      },
+      "provenance": {
+        "response_sha256": "3d9ce8aa6ae5cecc1f5933e7ed0d7e9e7e03f44441d2ff02391ca664c9d8ca45",
+        "snapshot_manifest": "9e0e817c5a711efe7c5b1bac4822d33bd629ceedcd7287d5c16bf7576c47aa63",
+        "toolchain_manifest": "aa0293314593f1b7e648eecee661b03165779d385b67124890032d628675a959"
+      }
+    },
+    {
+      "name": "place-constructed-image",
+      "status": "compiled",
+      "inputs": {
+        "app/client/html/htmlview.cpp": "4a53c230348ee8674823ae53e0fc130efb1ae5d71c92f0d8c1a6a1f813b16732",
+        "libs/wwonline/wlib/arraylist.h": "c7a69e4b83bbd59f6c1bc3e80119d602e114c4b98c59c2e6ea1c762cacfcdc2c",
+        "app/client/html/unknown_htmlblock.h": "ef732152f8e347c35b97d561b50ac2b61ee61a23cff82c337081f718484924db"
+      },
+      "hypothesis": "C2 display tie4774 loses EBX at pick34 to its eventual HtmlItemStruct, then loses EDI to the matched link. Retail postpones reloading display until after creating that item (774677), whereas this source reloads it before new (R414). Create the item in the caller and pass the display together with the finished item to the actual geometry/style/append operation, unlike the earlier helper that received display before allocating.",
+      "counted_in_initial_record": false,
+      "result": {
+        "masked_rows": 169,
+        "raw_rows": 301,
+        "instructions": 4566,
+        "frame": [
+          "0x284",
+          false,
+          true
+        ],
+        "unwind_differences": 14,
+        "body_sha256": "0dad843c552726b949ae95efe5bbcfbf2e3da08b0434cfcae7205bfde7f66481",
+        "instruction_sha256": "3701d596caf333e9b6001d436597355dd59f4c9cad43bb231318a6c2fdeef54d",
+        "object_sha256": "63323e86e15db15bb9e31ef75d37523ca9b8c5f2d9b44cb8acd28acadf3c5183",
+        "normalized_object_sha256": "286e0f099fe50469145d3eebda1fde6f8e7af752cb8e3c883e0f5f7d28df5fae"
+      },
+      "call_check": {
+        "physical_calls": 452,
+        "native_physical_calls": 452,
+        "changed_sites": 0,
+        "calibration_ambiguity": false,
+        "ordered_targets_equal": true
+      },
+      "provenance": {
+        "response_sha256": "3d9ce8aa6ae5cecc1f5933e7ed0d7e9e7e03f44441d2ff02391ca664c9d8ca45",
+        "snapshot_manifest": "9e0e817c5a711efe7c5b1bac4822d33bd629ceedcd7287d5c16bf7576c47aa63",
+        "toolchain_manifest": "aa0293314593f1b7e648eecee661b03165779d385b67124890032d628675a959"
+      }
+    },
+    {
+      "name": "place-loaded-image",
+      "status": "compiled",
+      "inputs": {
+        "app/client/html/htmlview.cpp": "def98181ffff18e426d61c5774b6306ca012f66b3fddc8c0a6e464579e740ff3",
+        "libs/wwonline/wlib/arraylist.h": "c7a69e4b83bbd59f6c1bc3e80119d602e114c4b98c59c2e6ea1c762cacfcdc2c",
+        "app/client/html/unknown_htmlblock.h": "ef732152f8e347c35b97d561b50ac2b61ee61a23cff82c337081f718484924db"
+      },
+      "hypothesis": "Hits and freshly opened GIFs join before exactly the same display operation. Move that real placement into an inline helper consuming the final image, block and URL, opposite to the previously tested extracted load/miss path.",
+      "counted_in_initial_record": false,
+      "result": {
+        "masked_rows": 192,
+        "raw_rows": 502,
+        "instructions": 4569,
+        "frame": [
+          "0x284",
+          false,
+          true
+        ],
+        "unwind_differences": 19,
+        "body_sha256": "f9904a604a1df9dab20017d196c14699b5bcda22ba57c2651b963ea4c7d06695",
+        "instruction_sha256": "e60a4ec6e31ca06860e0b96bfd24d708308cc3ccc372957d38d78708d577a7a4",
+        "object_sha256": "bfad86719ac829b3deb2e9b1a14ff575c5cc2639b77af8861b101b5ce1c9a8ab",
+        "normalized_object_sha256": "138b61312ba47c5a9ca87bfb31a27502e5952adfb5ac1112212705851d54392a"
+      },
+      "call_check": {
+        "physical_calls": 452,
+        "native_physical_calls": 452,
+        "changed_sites": 0,
+        "calibration_ambiguity": false,
+        "ordered_targets_equal": true
+      },
+      "pair_check": {
+        "prior_addresses_retained": 44,
+        "lost_prior_addresses": [],
+        "additional_pattern_addresses_diagnostic_only": [],
+        "symbol_address_set_sha256": "e656a69d6dc1068c7320dc533d1f0e8935925dc65c6a61539508966b001aea90"
+      },
+      "provenance": {
+        "response_sha256": "3d9ce8aa6ae5cecc1f5933e7ed0d7e9e7e03f44441d2ff02391ca664c9d8ca45",
+        "snapshot_manifest": "9e0e817c5a711efe7c5b1bac4822d33bd629ceedcd7287d5c16bf7576c47aa63",
+        "toolchain_manifest": "aa0293314593f1b7e648eecee661b03165779d385b67124890032d628675a959"
+      }
+    },
+    {
+      "name": "placed-bullet-cursor",
+      "status": "compiled",
+      "inputs": {
+        "app/client/html/htmlview.cpp": "b9a682328f557735993326bc1129e580d3dba4e5ae329f785f112e1074178fee",
+        "libs/wwonline/wlib/arraylist.h": "c7a69e4b83bbd59f6c1bc3e80119d602e114c4b98c59c2e6ea1c762cacfcdc2c",
+        "app/client/html/unknown_htmlblock.h": "ef732152f8e347c35b97d561b50ac2b61ee61a23cff82c337081f718484924db"
+      },
+      "hypothesis": "C2 counts exactly one fewer block reference with the native-tail form. For the bullet line reset use the direct cursor assignment and actual line-start read demonstrated by Add_Text, then compare the source-level and emitted block references.",
+      "counted_in_initial_record": false,
+      "result": {
+        "masked_rows": 431,
+        "raw_rows": 932,
+        "instructions": 4553,
+        "frame": [
+          "0x284",
+          false,
+          true
+        ],
+        "unwind_differences": 23,
+        "body_sha256": "f11dfcc19e317778d7361c05dfedbab294a6a1c640ad7854964377941dff7493",
+        "instruction_sha256": "70b7078f59d549a5a265de9c4c8cf6e51d2f501b4cb66b49800b805d90e6f25e",
+        "object_sha256": "ead1ec3eed577d0e367bf643fc7cb0159319a4420749722d8872f5cf340e198b",
+        "normalized_object_sha256": "93161e4d90e1b8da9954da79358eb6079b8657c5cad1ffdd16bbab87933fe81a"
+      },
+      "pair_check": {
+        "prior_addresses_retained": 44,
+        "lost_prior_addresses": [],
+        "additional_pattern_addresses_diagnostic_only": [],
+        "symbol_address_set_sha256": "e656a69d6dc1068c7320dc533d1f0e8935925dc65c6a61539508966b001aea90"
+      },
+      "provenance": {
+        "response_sha256": "3d9ce8aa6ae5cecc1f5933e7ed0d7e9e7e03f44441d2ff02391ca664c9d8ca45",
+        "snapshot_manifest": "9e0e817c5a711efe7c5b1bac4822d33bd629ceedcd7287d5c16bf7576c47aa63",
+        "toolchain_manifest": "aa0293314593f1b7e648eecee661b03165779d385b67124890032d628675a959"
+      }
+    },
+    {
+      "name": "placed-child-offset",
+      "status": "compiled",
+      "inputs": {
+        "app/client/html/htmlview.cpp": "cc6b465fb26406a2aec809fcebd1c3df69b7459e78b5c3ef913972d72c480d25",
+        "libs/wwonline/wlib/arraylist.h": "c7a69e4b83bbd59f6c1bc3e80119d602e114c4b98c59c2e6ea1c762cacfcdc2c",
+        "app/client/html/unknown_htmlblock.h": "ef732152f8e347c35b97d561b50ac2b61ee61a23cff82c337081f718484924db"
+      },
+      "hypothesis": "Use the source-proven actual child offset from the local cell-region success on the 452-call native append control. Compare the now-calibrated tag dispatcher and cell arms together.",
+      "counted_in_initial_record": false,
+      "result": {
+        "masked_rows": 408,
+        "raw_rows": 889,
+        "instructions": 4553,
+        "frame": [
+          "0x284",
+          false,
+          true
+        ],
+        "unwind_differences": 23,
+        "body_sha256": "a34bced2fc445d39cefbc7a8cd42d165f850b6b5bf30e090254d09bf55a26c65",
+        "instruction_sha256": "cd84e7a0588f34e45d0093a4f4f9bf0bb9654dc92b6cdc4d56eedc9ce1631f6b",
+        "object_sha256": "fd8e3c74f97eb4d9a33a415732bd105a12951042606d761a6c712e9f52fa3d74",
+        "normalized_object_sha256": "cbd4b8c7c491acda2d046bf159f7d98deeda3665a77e4e6258887d1b87d20c3a"
+      },
+      "pair_check": {
+        "prior_addresses_retained": 44,
+        "lost_prior_addresses": [],
+        "additional_pattern_addresses_diagnostic_only": [],
+        "symbol_address_set_sha256": "e656a69d6dc1068c7320dc533d1f0e8935925dc65c6a61539508966b001aea90"
+      },
+      "provenance": {
+        "response_sha256": "3d9ce8aa6ae5cecc1f5933e7ed0d7e9e7e03f44441d2ff02391ca664c9d8ca45",
+        "snapshot_manifest": "9e0e817c5a711efe7c5b1bac4822d33bd629ceedcd7287d5c16bf7576c47aa63",
+        "toolchain_manifest": "aa0293314593f1b7e648eecee661b03165779d385b67124890032d628675a959"
+      }
+    },
+    {
+      "name": "placed-direct-index",
+      "status": "compiled",
+      "inputs": {
+        "app/client/html/htmlview.cpp": "b835a2e649e8779973602ec5ed9f7f32f421221fac6bbede4f4f9e81925652a4",
+        "libs/wwonline/wlib/arraylist.h": "c7a69e4b83bbd59f6c1bc3e80119d602e114c4b98c59c2e6ea1c762cacfcdc2c",
+        "app/client/html/unknown_htmlblock.h": "ef732152f8e347c35b97d561b50ac2b61ee61a23cff82c337081f718484924db"
+      },
+      "hypothesis": "Ablate the named integer in the best 201/509 result by passing the same position expression directly. Distinguish the direct insertion source from the named value as causes of the improvement.",
+      "counted_in_initial_record": false,
+      "result": {
+        "masked_rows": 201,
+        "raw_rows": 509,
+        "instructions": 4569,
+        "frame": [
+          "0x284",
+          false,
+          true
+        ],
+        "unwind_differences": 19,
+        "body_sha256": "c1f851b096bb768bf55db76c71d538530aa5792d567992d513a918f732832414",
+        "instruction_sha256": "61d4bd35b5b29f010a0dd78010398257cc136d86468846c34a073ab5c5b4adb8",
+        "object_sha256": "262ec6109f857ceab00ac8fad8c824a646bba5b9f5051a6402f04c61f504815c",
+        "normalized_object_sha256": "34e22792d826f1ee0cad480594f46a058c99fb073de8a962df4b30ff8ee28685"
+      },
+      "call_check": {
+        "physical_calls": 452,
+        "native_physical_calls": 452,
+        "changed_sites": 0,
+        "calibration_ambiguity": false,
+        "ordered_targets_equal": true
+      },
+      "pair_check": {
+        "prior_addresses_retained": 44,
+        "lost_prior_addresses": [],
+        "additional_pattern_addresses_diagnostic_only": [],
+        "symbol_address_set_sha256": "e656a69d6dc1068c7320dc533d1f0e8935925dc65c6a61539508966b001aea90"
+      },
+      "provenance": {
+        "response_sha256": "3d9ce8aa6ae5cecc1f5933e7ed0d7e9e7e03f44441d2ff02391ca664c9d8ca45",
+        "snapshot_manifest": "9e0e817c5a711efe7c5b1bac4822d33bd629ceedcd7287d5c16bf7576c47aa63",
+        "toolchain_manifest": "aa0293314593f1b7e648eecee661b03165779d385b67124890032d628675a959"
+      }
+    },
+    {
+      "name": "placed-end-indices",
+      "status": "compiled",
+      "inputs": {
+        "app/client/html/htmlview.cpp": "58b185c326a7c2b43331453b46bc73ded3c04883e08c0185223cf35ab30d09d6",
+        "libs/wwonline/wlib/arraylist.h": "c7a69e4b83bbd59f6c1bc3e80119d602e114c4b98c59c2e6ea1c762cacfcdc2c",
+        "app/client/html/unknown_htmlblock.h": "ef732152f8e347c35b97d561b50ac2b61ee61a23cff82c337081f718484924db"
+      },
+      "hypothesis": "The two terminal scans traverse separate dimensions and do not share an index value. Use a separate width index on the native-append 452-call control; compare the two index homes and the extent of any change in the tag dispatcher.",
+      "counted_in_initial_record": false,
+      "result": {
+        "masked_rows": 435,
+        "raw_rows": 928,
+        "instructions": 4552,
+        "frame": [
+          "0x284",
+          false,
+          true
+        ],
+        "unwind_differences": 23,
+        "body_sha256": "4bfdb8d42dc5c613b3814a05d09e316ed05706013bae4e7e743a2f90d939f16d",
+        "instruction_sha256": "ecd31aeec203d1ee9adb35c5018fc800d458632fd5c230c84480443136d2c9e4",
+        "object_sha256": "baf0d1e734ad61725d84017c291cea794b3b5b2b8d5ef3b052c6e22ccb65bf10",
+        "normalized_object_sha256": "536b1dbaac0c75785f9a63e913b6d50f2a254d24c1e669d2265accc65f795dbe"
+      },
+      "pair_check": {
+        "prior_addresses_retained": 44,
+        "lost_prior_addresses": [],
+        "additional_pattern_addresses_diagnostic_only": [],
+        "symbol_address_set_sha256": "e656a69d6dc1068c7320dc533d1f0e8935925dc65c6a61539508966b001aea90"
+      },
+      "provenance": {
+        "response_sha256": "3d9ce8aa6ae5cecc1f5933e7ed0d7e9e7e03f44441d2ff02391ca664c9d8ca45",
+        "snapshot_manifest": "9e0e817c5a711efe7c5b1bac4822d33bd629ceedcd7287d5c16bf7576c47aa63",
+        "toolchain_manifest": "aa0293314593f1b7e648eecee661b03165779d385b67124890032d628675a959"
+      }
+    },
+    {
+      "name": "plain-text-available-width",
+      "status": "compiled",
+      "inputs": {
+        "app/client/html/htmlview.cpp": "f1bf0fed92cdbc4d007343115816f849f75b6df2b12dc7d4fd3593952e26c492",
+        "libs/wwonline/wlib/arraylist.h": "c7a69e4b83bbd59f6c1bc3e80119d602e114c4b98c59c2e6ea1c762cacfcdc2c",
+        "app/client/html/unknown_htmlblock.h": "ef732152f8e347c35b97d561b50ac2b61ee61a23cff82c337081f718484924db"
+      },
+      "hypothesis": "Both plain-text dispatch paths pass their actual available width into Add_Text. The native trailing path gives strlen the ECX sentinel before choosing a padding register, while a named remaining length moved the scan before the width pushes and made it less accurate. Evaluate the real width result in each path before the call and keep the repeated strlen on the trailing path, comparing R441 without changing the predicate scans.",
+      "counted_in_initial_record": false,
+      "result": {
+        "masked_rows": 66,
+        "raw_rows": 280,
+        "instructions": 4569,
+        "frame": [
+          "0x284",
+          false,
+          true
+        ],
+        "unwind_differences": 14,
+        "body_sha256": "66fb6e98035f3180ba7f755224a66a22aa64ab0084c694f92587ffe3308f9daa",
+        "instruction_sha256": "5715af021bebd468ccf77d77ba9f558838293319dcee047f46354dc0aee6112f",
+        "object_sha256": "5ace5789dcb40c808c470717dc0ea7750523b26e009bbad04290333da0a5cc4e",
+        "normalized_object_sha256": "af52d1ac0b351668d8fb4491a02774c5e229d4d418f21d176c7d099f775430df"
+      },
+      "call_check": {
+        "physical_calls": 452,
+        "native_physical_calls": 452,
+        "changed_sites": 0,
+        "calibration_ambiguity": false,
+        "ordered_targets_equal": true
+      },
+      "pair_check": {
+        "prior_addresses_retained": 44,
+        "lost_prior_addresses": [],
+        "additional_pattern_addresses_diagnostic_only": [],
+        "symbol_address_set_sha256": "e656a69d6dc1068c7320dc533d1f0e8935925dc65c6a61539508966b001aea90"
+      },
+      "provenance": {
+        "response_sha256": "3d9ce8aa6ae5cecc1f5933e7ed0d7e9e7e03f44441d2ff02391ca664c9d8ca45",
+        "snapshot_manifest": "9e0e817c5a711efe7c5b1bac4822d33bd629ceedcd7287d5c16bf7576c47aa63",
+        "toolchain_manifest": "aa0293314593f1b7e648eecee661b03165779d385b67124890032d628675a959"
+      }
+    },
+    {
+      "name": "position-bg-half",
+      "status": "compiled",
+      "inputs": {
+        "app/client/html/htmlview.cpp": "62ae3f9fa8e35678243ebdd0df0d0afcbe83cea376b9b4f0997e68cc6166c9c9",
+        "libs/wwonline/wlib/arraylist.h": "c7a69e4b83bbd59f6c1bc3e80119d602e114c4b98c59c2e6ea1c762cacfcdc2c",
+        "app/client/html/unknown_htmlblock.h": "ef732152f8e347c35b97d561b50ac2b61ee61a23cff82c337081f718484924db"
+      },
+      "hypothesis": "Debugger-only duplicate of early-display-table-half. Inspect normal C2 stack allocation with read-only hardware breakpoints, retaining the exact source and flags.",
+      "counted_in_initial_record": false,
+      "result": {
+        "masked_rows": 56,
+        "raw_rows": 272,
+        "instructions": 4570,
+        "frame": [
+          "0x284",
+          false,
+          true
+        ],
+        "unwind_differences": 14,
+        "body_sha256": "8583da930dd3b9a0911795da7280140a7713ae93cc1cc7e6311af5c58b0bab9a",
+        "instruction_sha256": "a5094f207b4e30c2056ee7b70ccb1989a507e433cb7786fd4cb073dca619c234",
+        "object_sha256": "6f0310912cfd6792765f48773a0ffc37ab5299031f5acc9dca38cf0ae7d51906",
+        "normalized_object_sha256": "c1faed64dfadc6fc932bdd294997b02d9d4e1098d6140c177d3beda47fd65b2e"
+      },
+      "provenance": {
+        "response_sha256": "3d9ce8aa6ae5cecc1f5933e7ed0d7e9e7e03f44441d2ff02391ca664c9d8ca45",
+        "snapshot_manifest": "9e0e817c5a711efe7c5b1bac4822d33bd629ceedcd7287d5c16bf7576c47aa63",
+        "toolchain_manifest": "aa0293314593f1b7e648eecee661b03165779d385b67124890032d628675a959"
+      }
+    },
+    {
+      "name": "position-direct",
+      "status": "compiled",
+      "inputs": {
+        "app/client/html/htmlview.cpp": "c273a4ff0edacf264e78987d7d5066abce807eb81164533a448f2a66ceb3c1e4",
+        "libs/wwonline/wlib/arraylist.h": "c7a69e4b83bbd59f6c1bc3e80119d602e114c4b98c59c2e6ea1c762cacfcdc2c",
+        "app/client/html/unknown_htmlblock.h": "ef732152f8e347c35b97d561b50ac2b61ee61a23cff82c337081f718484924db"
+      },
+      "hypothesis": "Debugger-only duplicate of inset-tail-marker. Inspect normal C2 stack allocation with read-only hardware breakpoints, retaining the exact source and flags.",
+      "counted_in_initial_record": false,
+      "result": {
+        "masked_rows": 143,
+        "raw_rows": 382,
+        "instructions": 4571,
+        "frame": [
+          "0x284",
+          false,
+          true
+        ],
+        "unwind_differences": 18,
+        "body_sha256": "cd988031547b786640ee94c9b393fddaf57fec10b55c4ab83fcb2c5649b9ba07",
+        "instruction_sha256": "d06c3261afef1de86727e4271c9b4ad129a37f6bf17048c45e217bd8f998bfa9",
+        "object_sha256": "5b2f4a3407c0fc2c568aba5c245e6d5a0d31e456568a7c4409e95fb4c78eb097",
+        "normalized_object_sha256": "a8cdd79e37cdc8b99ad8f2603ee96c916952615eb04f280b89b8e15b8f5a277e"
+      },
+      "provenance": {
+        "response_sha256": "3d9ce8aa6ae5cecc1f5933e7ed0d7e9e7e03f44441d2ff02391ca664c9d8ca45",
+        "snapshot_manifest": "9e0e817c5a711efe7c5b1bac4822d33bd629ceedcd7287d5c16bf7576c47aa63",
+        "toolchain_manifest": "aa0293314593f1b7e648eecee661b03165779d385b67124890032d628675a959"
+      }
+    },
+    {
+      "name": "position-from-remaining-links",
+      "status": "compiled",
+      "inputs": {
+        "app/client/html/htmlview.cpp": "15622259767e5b0104c860205505809edf23dfea59364fd448a2f87e5fc55314",
+        "libs/wwonline/wlib/arraylist.h": "c7a69e4b83bbd59f6c1bc3e80119d602e114c4b98c59c2e6ea1c762cacfcdc2c",
+        "app/client/html/unknown_htmlblock.h": "ef732152f8e347c35b97d561b50ac2b61ee61a23cff82c337081f718484924db"
+      },
+      "hypothesis": "The same fixed, positive bound defines both the forward position and the countdown. Use the actual number already traversed (initial count minus remaining entries) directly as the checked get index, with no second independent stored index. All original accesses still visit 0..count-1, first match only, and no subtraction is performed on an empty input. Compare VC6 induction reduction and cached-bound choice against the separate advancing-position form and native ascending EBP/byte stride EBX.",
+      "counted_in_initial_record": false,
+      "result": {
+        "masked_rows": 42,
+        "raw_rows": 410,
+        "instructions": 4573,
+        "frame": [
+          "0x284",
+          false,
+          true
+        ],
+        "unwind_differences": 23,
+        "body_sha256": "4aa72bed8a8b0331b752cdd2526abc4e34a3db475a176968286ca5c4e6227205",
+        "instruction_sha256": "c51906f034d0a2d30296fd1e185ab6d2e0449f85594b07494041b6514d1b6199",
+        "object_sha256": "285485847cddda66e105aa3ae317180d47be7565725439f0a9424919922cecae",
+        "normalized_object_sha256": "4515e1d6088ba08d4c60289b2e3f0827cdcec9cae598da96804d46880229fc77"
+      },
+      "call_check": {
+        "physical_calls": 452,
+        "native_physical_calls": 452,
+        "changed_sites": 0,
+        "calibration_ambiguity": false,
+        "ordered_targets_equal": true
+      },
+      "pair_check": {
+        "prior_addresses_retained": 44,
+        "lost_prior_addresses": [],
+        "additional_pattern_addresses_diagnostic_only": [],
+        "symbol_address_set_sha256": "e656a69d6dc1068c7320dc533d1f0e8935925dc65c6a61539508966b001aea90"
+      },
+      "provenance": {
+        "response_sha256": "3d9ce8aa6ae5cecc1f5933e7ed0d7e9e7e03f44441d2ff02391ca664c9d8ca45",
+        "snapshot_manifest": "9e0e817c5a711efe7c5b1bac4822d33bd629ceedcd7287d5c16bf7576c47aa63",
+        "toolchain_manifest": "aa0293314593f1b7e648eecee661b03165779d385b67124890032d628675a959"
+      }
+    },
+    {
+      "name": "position-img-half",
+      "status": "compiled",
+      "inputs": {
+        "app/client/html/htmlview.cpp": "62ae3f9fa8e35678243ebdd0df0d0afcbe83cea376b9b4f0997e68cc6166c9c9",
+        "libs/wwonline/wlib/arraylist.h": "c7a69e4b83bbd59f6c1bc3e80119d602e114c4b98c59c2e6ea1c762cacfcdc2c",
+        "app/client/html/unknown_htmlblock.h": "ef732152f8e347c35b97d561b50ac2b61ee61a23cff82c337081f718484924db"
+      },
+      "hypothesis": "Debugger-only duplicate of early-display-table-half. Inspect normal C2 stack allocation with read-only hardware breakpoints, retaining the exact source and flags.",
+      "counted_in_initial_record": false,
+      "result": {
+        "masked_rows": 56,
+        "raw_rows": 272,
+        "instructions": 4570,
+        "frame": [
+          "0x284",
+          false,
+          true
+        ],
+        "unwind_differences": 14,
+        "body_sha256": "8583da930dd3b9a0911795da7280140a7713ae93cc1cc7e6311af5c58b0bab9a",
+        "instruction_sha256": "a5094f207b4e30c2056ee7b70ccb1989a507e433cb7786fd4cb073dca619c234",
+        "object_sha256": "c01b08b39cc5386dca2e730051055b6ced5c9863689ea78f9abd83163616cea7",
+        "normalized_object_sha256": "c1faed64dfadc6fc932bdd294997b02d9d4e1098d6140c177d3beda47fd65b2e"
+      },
+      "provenance": {
+        "response_sha256": "3d9ce8aa6ae5cecc1f5933e7ed0d7e9e7e03f44441d2ff02391ca664c9d8ca45",
+        "snapshot_manifest": "9e0e817c5a711efe7c5b1bac4822d33bd629ceedcd7287d5c16bf7576c47aa63",
+        "toolchain_manifest": "aa0293314593f1b7e648eecee661b03165779d385b67124890032d628675a959"
+      }
+    },
+    {
+      "name": "position-registered",
+      "status": "compiled",
+      "inputs": {
+        "app/client/html/htmlview.cpp": "280260203b37ccccf69f2d4a9ce131a089de55a558327e39bc42072df4cbb830",
+        "libs/wwonline/wlib/arraylist.h": "c7a69e4b83bbd59f6c1bc3e80119d602e114c4b98c59c2e6ea1c762cacfcdc2c",
+        "app/client/html/unknown_htmlblock.h": "ef732152f8e347c35b97d561b50ac2b61ee61a23cff82c337081f718484924db"
+      },
+      "hypothesis": "Debugger-only duplicate of tail-registered-inset. Inspect normal C2 stack allocation with read-only hardware breakpoints, retaining the exact source and flags.",
+      "counted_in_initial_record": false,
+      "result": {
+        "masked_rows": 149,
+        "raw_rows": 282,
+        "instructions": 4565,
+        "frame": [
+          "0x284",
+          false,
+          true
+        ],
+        "unwind_differences": 14,
+        "body_sha256": "8dd89d74401e6e94655be951ddf949f66b25b4167d486ed6339093a653690fc8",
+        "instruction_sha256": "62e34a0e2ed15495e83dc568661869dfe681121c10739b3950aaf442df1170cc",
+        "object_sha256": "4fe1bf969b3c6091cc09563e3497cc301af4b85119233d8ad14eb3ea4a884234",
+        "normalized_object_sha256": "0140a32f5ca497dfadbf95f1be6967b6ec369b91d070914d23b0e8049a483d97"
+      },
+      "provenance": {
+        "response_sha256": "3d9ce8aa6ae5cecc1f5933e7ed0d7e9e7e03f44441d2ff02391ca664c9d8ca45",
+        "snapshot_manifest": "9e0e817c5a711efe7c5b1bac4822d33bd629ceedcd7287d5c16bf7576c47aa63",
+        "toolchain_manifest": "aa0293314593f1b7e648eecee661b03165779d385b67124890032d628675a959"
+      }
+    },
+    {
+      "name": "positioned-measured-cell",
+      "status": "compiled",
+      "inputs": {
+        "app/client/html/htmlview.cpp": "8b39ce8b83bb3b143d297b632e01111da1f885c02cc6f957ef35352d2f76f09a",
+        "libs/wwonline/wlib/arraylist.h": "c7a69e4b83bbd59f6c1bc3e80119d602e114c4b98c59c2e6ea1c762cacfcdc2c",
+        "app/client/html/unknown_htmlblock.h": "ef732152f8e347c35b97d561b50ac2b61ee61a23cff82c337081f718484924db"
+      },
+      "hypothesis": "The same compiler witness finds a +128 weight contribution from the later BB that uses half for both marker coordinates, opposite the -26 recursive-height crossing. Use the actual Point2D position there, already evidenced in exact HTML drawing, with the measured-height getter retained. Compare the half range ordering and real source positions.",
+      "counted_in_initial_record": false,
+      "result": {
+        "masked_rows": 371,
+        "raw_rows": 743,
+        "instructions": 4555,
+        "frame": [
+          "0x284",
+          false,
+          true
+        ],
+        "unwind_differences": 19,
+        "body_sha256": "fdd1dc283eabbe99cc3b12d285f0af2b73b985c6bb146d1debd31670988ac534",
+        "instruction_sha256": "549fc2d4c610bbdd1fe0a20019b92ca69b64651a95b2e62ccf70d80e663b5986",
+        "object_sha256": "e9b932ff591b391fdf93192993d6605edaa9311108a3715e8a1fcf1f5e38a24d",
+        "normalized_object_sha256": "ed9d33eb83ddb456b53005b5dcf960145e1f1c2ccf5280f39350dbc801f2178c"
+      },
+      "call_check": {
+        "physical_calls": 452,
+        "native_physical_calls": 452,
+        "changed_sites": 0,
+        "calibration_ambiguity": false,
+        "ordered_targets_equal": true
+      },
+      "pair_check": {
+        "prior_addresses_retained": 44,
+        "lost_prior_addresses": [],
+        "additional_pattern_addresses_diagnostic_only": [],
+        "symbol_address_set_sha256": "e656a69d6dc1068c7320dc533d1f0e8935925dc65c6a61539508966b001aea90"
+      },
+      "provenance": {
+        "response_sha256": "3d9ce8aa6ae5cecc1f5933e7ed0d7e9e7e03f44441d2ff02391ca664c9d8ca45",
+        "snapshot_manifest": "9e0e817c5a711efe7c5b1bac4822d33bd629ceedcd7287d5c16bf7576c47aa63",
+        "toolchain_manifest": "aa0293314593f1b7e648eecee661b03165779d385b67124890032d628675a959"
+      }
+    },
+    {
+      "name": "posttest-checked-resource",
+      "status": "compiled",
+      "inputs": {
+        "app/client/html/htmlview.cpp": "a0da40118565e3b9e4e516f27d59d7f80836efc0ccf228c0d3956ba463e63a47",
+        "libs/wwonline/wlib/arraylist.h": "c7a69e4b83bbd59f6c1bc3e80119d602e114c4b98c59c2e6ea1c762cacfcdc2c",
+        "app/client/html/unknown_htmlblock.h": "ef732152f8e347c35b97d561b50ac2b61ee61a23cff82c337081f718484924db"
+      },
+      "hypothesis": "The first posttest source keeps EBX stride but emits an inverted latch. Combine the actual Open and posttest search into an image-only bool/out operation, returning directly on the match and leaving all payload work with the caller. Initialize the index before the positive check, retain each getPointer output and explicitly restore NULL on miss just as the existing standalone does. Both previous native helper bodies stay untouched.",
+      "counted_in_initial_record": false,
+      "result": {
+        "masked_rows": 53,
+        "raw_rows": 275,
+        "instructions": 4570,
+        "frame": [
+          "0x284",
+          false,
+          true
+        ],
+        "unwind_differences": 14,
+        "body_sha256": "77e49d2aa1e92c363bf4d4dc8a466252866e5740eac6f59595a14723438e4d48",
+        "instruction_sha256": "0de4eef1dd239276237eda5de4be85b69ee94cbc5df4e4504a8e4f0fce58c302",
+        "object_sha256": "5679fe3d8aa2ff0ffe8e08cf2f2c1aa2eda9756b2c3dbefbab65cc411f029e5b",
+        "normalized_object_sha256": "8513878a1ea44a13d93ec68b2799b9750db145dc1322fbadf4054ff6db26ad2a"
+      },
+      "call_check": {
+        "physical_calls": 452,
+        "native_physical_calls": 452,
+        "changed_sites": 0,
+        "calibration_ambiguity": false,
+        "ordered_targets_equal": true
+      },
+      "pair_check": {
+        "prior_addresses_retained": 44,
+        "lost_prior_addresses": [],
+        "additional_pattern_addresses_diagnostic_only": [],
+        "symbol_address_set_sha256": "e656a69d6dc1068c7320dc533d1f0e8935925dc65c6a61539508966b001aea90"
+      },
+      "provenance": {
+        "response_sha256": "3d9ce8aa6ae5cecc1f5933e7ed0d7e9e7e03f44441d2ff02391ca664c9d8ca45",
+        "snapshot_manifest": "9e0e817c5a711efe7c5b1bac4822d33bd629ceedcd7287d5c16bf7576c47aa63",
+        "toolchain_manifest": "aa0293314593f1b7e648eecee661b03165779d385b67124890032d628675a959"
+      }
+    },
+    {
+      "name": "posttest-image-cache-owner",
+      "status": "compiled",
+      "inputs": {
+        "app/client/html/htmlview.cpp": "47680745f8ad9d65b5abb86b01ec13c06796348b3b7b41654107155ef4940956",
+        "libs/wwonline/wlib/arraylist.h": "c7a69e4b83bbd59f6c1bc3e80119d602e114c4b98c59c2e6ea1c762cacfcdc2c",
+        "app/client/html/unknown_htmlblock.h": "ef732152f8e347c35b97d561b50ac2b61ee61a23cff82c337081f718484924db"
+      },
+      "hypothesis": "The correct background pre-allocation graph forms a real embedded Images receiver from cache search through registration. The inline image still uses the entire viewer across both growths and then its resource search. Bind and use the exact actual Images collection for the first cache lookup and append with the recent EBX-stride link search otherwise intact. The same cache operation previously maintained all452/44; measure whether its viewer end and the new induction coexist.",
+      "counted_in_initial_record": false,
+      "result": {
+        "masked_rows": 48,
+        "raw_rows": 269,
+        "instructions": 4570,
+        "frame": [
+          "0x284",
+          false,
+          true
+        ],
+        "unwind_differences": 14,
+        "body_sha256": "9542427dc46a3f9d7db1d688a36ee3350786757ea681c3b749cdf0cf7b986876",
+        "instruction_sha256": "55732c306a3d425b8a36d3b269dd03f0b10d1d2c8227e875b299112263cac7c6",
+        "object_sha256": "e0bd0cd51d834add77e96f8eed1211191f70464dbfd9a5fb71c580200b56eaf2",
+        "normalized_object_sha256": "bd663d63cf2e368cacd27917e61ba6f466b3b2a5556bb306abc465da3d79c2c1"
+      },
+      "call_check": {
+        "physical_calls": 452,
+        "native_physical_calls": 452,
+        "changed_sites": 0,
+        "calibration_ambiguity": false,
+        "ordered_targets_equal": true
+      },
+      "pair_check": {
+        "prior_addresses_retained": 44,
+        "lost_prior_addresses": [],
+        "additional_pattern_addresses_diagnostic_only": [],
+        "symbol_address_set_sha256": "e656a69d6dc1068c7320dc533d1f0e8935925dc65c6a61539508966b001aea90"
+      },
+      "provenance": {
+        "response_sha256": "3d9ce8aa6ae5cecc1f5933e7ed0d7e9e7e03f44441d2ff02391ca664c9d8ca45",
+        "snapshot_manifest": "9e0e817c5a711efe7c5b1bac4822d33bd629ceedcd7287d5c16bf7576c47aa63",
+        "toolchain_manifest": "aa0293314593f1b7e648eecee661b03165779d385b67124890032d628675a959"
+      }
+    },
+    {
+      "name": "posttest-initial-index",
+      "status": "compiled",
+      "inputs": {
+        "app/client/html/htmlview.cpp": "5b7782d6f701141daf69ce6d1236acaecf95b4e40e40b8acfeafe444fd1d0c57",
+        "libs/wwonline/wlib/arraylist.h": "c7a69e4b83bbd59f6c1bc3e80119d602e114c4b98c59c2e6ea1c762cacfcdc2c",
+        "app/client/html/unknown_htmlblock.h": "ef732152f8e347c35b97d561b50ac2b61ee61a23cff82c337081f718484924db"
+      },
+      "hypothesis": "The native zero-based index is initialized between the count load and the initial positive check. The first real EBX stride form initialized index after the nonempty guard and spilled it. Give the genuine index its native initial lifetime before entering the positive-count arm, keeping the guarded posttest, both real increment/compare operations and the identical match action.",
+      "counted_in_initial_record": false,
+      "result": {
+        "masked_rows": 53,
+        "raw_rows": 275,
+        "instructions": 4570,
+        "frame": [
+          "0x284",
+          false,
+          true
+        ],
+        "unwind_differences": 14,
+        "body_sha256": "77e49d2aa1e92c363bf4d4dc8a466252866e5740eac6f59595a14723438e4d48",
+        "instruction_sha256": "0de4eef1dd239276237eda5de4be85b69ee94cbc5df4e4504a8e4f0fce58c302",
+        "object_sha256": "b639a2389c351fac5cae71e3dada84025a446431c1e0eed0d2b7dc5df416111c",
+        "normalized_object_sha256": "06ae6a8674b0551793bd4b83b10e080d0275b4ac04a042bdc78857c944d3144b"
+      },
+      "call_check": {
+        "physical_calls": 452,
+        "native_physical_calls": 452,
+        "changed_sites": 0,
+        "calibration_ambiguity": false,
+        "ordered_targets_equal": true
+      },
+      "pair_check": {
+        "prior_addresses_retained": 44,
+        "lost_prior_addresses": [],
+        "additional_pattern_addresses_diagnostic_only": [],
+        "symbol_address_set_sha256": "e656a69d6dc1068c7320dc533d1f0e8935925dc65c6a61539508966b001aea90"
+      },
+      "provenance": {
+        "response_sha256": "3d9ce8aa6ae5cecc1f5933e7ed0d7e9e7e03f44441d2ff02391ca664c9d8ca45",
+        "snapshot_manifest": "9e0e817c5a711efe7c5b1bac4822d33bd629ceedcd7287d5c16bf7576c47aa63",
+        "toolchain_manifest": "aa0293314593f1b7e648eecee661b03165779d385b67124890032d628675a959"
+      }
+    },
+    {
+      "name": "posttest-opened-links",
+      "status": "compiled",
+      "inputs": {
+        "app/client/html/htmlview.cpp": "19a8e07e45279c07fab601c53beeb7def7d6fddd3a4080d4f03e7282d863363b",
+        "libs/wwonline/wlib/arraylist.h": "c7a69e4b83bbd59f6c1bc3e80119d602e114c4b98c59c2e6ea1c762cacfcdc2c",
+        "app/client/html/unknown_htmlblock.h": "ef732152f8e347c35b97d561b50ac2b61ee61a23cff82c337081f718484924db"
+      },
+      "hypothesis": "At 7745b4 the native loop first captures a stable link count, bypasses the entire search if it is nonpositive, then increments a zero-based index once per unmatched item before comparing with the initial bound. Express exactly that guarded posttest search on the opened inline image only; retain the original cache search, refreshed URL, checked index/getPointer, on-match payload, null/empty behavior, and both existing Find_Link standalones. This isolates the initial control-flow/allocator groups from the previous shared for-loop experiment.",
+      "counted_in_initial_record": false,
+      "result": {
+        "masked_rows": 48,
+        "raw_rows": 269,
+        "instructions": 4570,
+        "frame": [
+          "0x284",
+          false,
+          true
+        ],
+        "unwind_differences": 14,
+        "body_sha256": "5c64f2a19f227d29194641042d30ea44cd00b217a31edc0545a353aee92fec54",
+        "instruction_sha256": "c30a144f71a3b7ed4874c01d5e1c9861705dd1c4070c4fd3d69b71ed530ca3fc",
+        "object_sha256": "6f230a0b42e1e0444dc3582eeddfd261604fd55d0bbec755a27f95a91e6bbf98",
+        "normalized_object_sha256": "97a3116143188b478b2b8d9f3af52f7af0a0a91265c253717cb8891d145dc2d0"
+      },
+      "call_check": {
+        "physical_calls": 452,
+        "native_physical_calls": 452,
+        "changed_sites": 0,
+        "calibration_ambiguity": false,
+        "ordered_targets_equal": true
+      },
+      "pair_check": {
+        "prior_addresses_retained": 44,
+        "lost_prior_addresses": [],
+        "additional_pattern_addresses_diagnostic_only": [],
+        "symbol_address_set_sha256": "e656a69d6dc1068c7320dc533d1f0e8935925dc65c6a61539508966b001aea90"
+      },
+      "provenance": {
+        "response_sha256": "3d9ce8aa6ae5cecc1f5933e7ed0d7e9e7e03f44441d2ff02391ca664c9d8ca45",
+        "snapshot_manifest": "9e0e817c5a711efe7c5b1bac4822d33bd629ceedcd7287d5c16bf7576c47aa63",
+        "toolchain_manifest": "aa0293314593f1b7e648eecee661b03165779d385b67124890032d628675a959"
+      }
+    },
+    {
+      "name": "posttest-tail-margin",
+      "status": "compiled",
+      "inputs": {
+        "app/client/html/htmlview.cpp": "8bff0c31c276e64825f3a7d81e35d31f64e02a1203d179cd177ae74ec5d76824",
+        "libs/wwonline/wlib/arraylist.h": "c7a69e4b83bbd59f6c1bc3e80119d602e114c4b98c59c2e6ea1c762cacfcdc2c",
+        "app/client/html/unknown_htmlblock.h": "ef732152f8e347c35b97d561b50ac2b61ee61a23cff82c337081f718484924db"
+      },
+      "hypothesis": "The scoped link posttest independently restores the native EBX stride while keeping every ordered call, and the real tail margin removes one R441 scheduling difference. Combine those two independently measured source jobs to verify that both emitted forms and all matched prior pairs survive.",
+      "counted_in_initial_record": false,
+      "result": {
+        "masked_rows": 47,
+        "raw_rows": 268,
+        "instructions": 4570,
+        "frame": [
+          "0x284",
+          false,
+          true
+        ],
+        "unwind_differences": 14,
+        "body_sha256": "0a6d88f028a8da7b076a4d181aa882ac980b834c28cf3095f3a849444c751b61",
+        "instruction_sha256": "0ee113acc41169d16ee266f8cd50ae9d7a5bd685fada338e9f0d86d45483f93b",
+        "object_sha256": "b823f80db3d7f37074cb65604f25db621023b798ca06038d99e7eb530e7ac20e",
+        "normalized_object_sha256": "465cfb70735cc850d6f9588f73ce421e55ba9604f991f3adc8044d4f15651531"
+      },
+      "call_check": {
+        "physical_calls": 452,
+        "native_physical_calls": 452,
+        "changed_sites": 0,
+        "calibration_ambiguity": false,
+        "ordered_targets_equal": true
+      },
+      "pair_check": {
+        "prior_addresses_retained": 44,
+        "lost_prior_addresses": [],
+        "additional_pattern_addresses_diagnostic_only": [],
+        "symbol_address_set_sha256": "e656a69d6dc1068c7320dc533d1f0e8935925dc65c6a61539508966b001aea90"
+      },
+      "provenance": {
+        "response_sha256": "3d9ce8aa6ae5cecc1f5933e7ed0d7e9e7e03f44441d2ff02391ca664c9d8ca45",
+        "snapshot_manifest": "9e0e817c5a711efe7c5b1bac4822d33bd629ceedcd7287d5c16bf7576c47aa63",
+        "toolchain_manifest": "aa0293314593f1b7e648eecee661b03165779d385b67124890032d628675a959"
+      }
+    },
+    {
+      "name": "priority-control",
+      "status": "compiled",
+      "inputs": {
+        "app/client/html/htmlview.cpp": "c16dc68df997b2ff369a29cf49e0ac12051c299d55cf0a19354d2d32387ca1c3",
+        "libs/wwonline/wlib/arraylist.h": "c7a69e4b83bbd59f6c1bc3e80119d602e114c4b98c59c2e6ea1c762cacfcdc2c",
+        "app/client/html/unknown_htmlblock.h": "ef732152f8e347c35b97d561b50ac2b61ee61a23cff82c337081f718484924db"
+      },
+      "hypothesis": "Debugger-only duplicate of control. Inspect normal C2 stack allocation with read-only hardware breakpoints, retaining the exact source and flags.",
+      "counted_in_initial_record": false,
+      "result": {
+        "masked_rows": 205,
+        "raw_rows": 521,
+        "instructions": 4573,
+        "frame": [
+          "0x284",
+          false,
+          true
+        ],
+        "unwind_differences": 19,
+        "body_sha256": "d57c2cec6feede7ae032efbedfd2c1796377648cdca378197611a0dcae570600",
+        "instruction_sha256": "5ba338962e6c6f6e0e127e82698a9b398b84c6d5b133b0926cf43ed43f6a4a91",
+        "object_sha256": "e38c675dacfd6e07f48de3ddd65dd09ef8c6a65e82d733b2d75e764dc0d9ab6b",
+        "normalized_object_sha256": "d53579967edabae28a60e21317d76757d8f1cba5b153da2cf4257407bdcc9b3b"
+      },
+      "provenance": {
+        "response_sha256": "3d9ce8aa6ae5cecc1f5933e7ed0d7e9e7e03f44441d2ff02391ca664c9d8ca45",
+        "snapshot_manifest": "9e0e817c5a711efe7c5b1bac4822d33bd629ceedcd7287d5c16bf7576c47aa63",
+        "toolchain_manifest": "aa0293314593f1b7e648eecee661b03165779d385b67124890032d628675a959"
+      }
+    },
+    {
+      "name": "priority-placed",
+      "status": "compiled",
+      "inputs": {
+        "app/client/html/htmlview.cpp": "5ed9e2d8ac396ea0b50d7c86ce4bff24d5aac3dd0ac2eb92799ae125d99fea06",
+        "libs/wwonline/wlib/arraylist.h": "c7a69e4b83bbd59f6c1bc3e80119d602e114c4b98c59c2e6ea1c762cacfcdc2c",
+        "app/client/html/unknown_htmlblock.h": "ef732152f8e347c35b97d561b50ac2b61ee61a23cff82c337081f718484924db"
+      },
+      "hypothesis": "Debugger-only duplicate of native-placed-table. Inspect normal C2 stack allocation with read-only hardware breakpoints, retaining the exact source and flags.",
+      "counted_in_initial_record": false,
+      "result": {
+        "masked_rows": 435,
+        "raw_rows": 928,
+        "instructions": 4552,
+        "frame": [
+          "0x284",
+          false,
+          true
+        ],
+        "unwind_differences": 23,
+        "body_sha256": "4bfdb8d42dc5c613b3814a05d09e316ed05706013bae4e7e743a2f90d939f16d",
+        "instruction_sha256": "ecd31aeec203d1ee9adb35c5018fc800d458632fd5c230c84480443136d2c9e4",
+        "object_sha256": "9dca150d87933f52d0afe8034896747a5cd7093566e541a571c400faefb91ceb",
+        "normalized_object_sha256": "36d0abd432c15122757f89d772e37abd7a4799427b4739385b0b1294f6d55359"
+      },
+      "provenance": {
+        "response_sha256": "3d9ce8aa6ae5cecc1f5933e7ed0d7e9e7e03f44441d2ff02391ca664c9d8ca45",
+        "snapshot_manifest": "9e0e817c5a711efe7c5b1bac4822d33bd629ceedcd7287d5c16bf7576c47aa63",
+        "toolchain_manifest": "aa0293314593f1b7e648eecee661b03165779d385b67124890032d628675a959"
+      }
+    },
+    {
+      "name": "publish-background-pointer",
+      "status": "compiled",
+      "inputs": {
+        "app/client/html/htmlview.cpp": "6644bf947621277886144e3e12b00cba6064800425f75e19d44819f77ee4d887",
+        "libs/wwonline/wlib/arraylist.h": "c7a69e4b83bbd59f6c1bc3e80119d602e114c4b98c59c2e6ea1c762cacfcdc2c",
+        "app/client/html/unknown_htmlblock.h": "ef732152f8e347c35b97d561b50ac2b61ee61a23cff82c337081f718484924db"
+      },
+      "hypothesis": "The corrected trace first restricts the common parser viewer when the actual background image collection receiver takes EBP at pick4, then isolates the right BG append/probe group at pick28. Both hit and miss record the chosen background image by exactly the same two calls before the miss append. Encapsulate only that genuine publication (format its pointer into the existing buffer, give it to the existing block setter) at both original sites. This retains two dynamic paths and the precise sample/order, with the created pointer returned from new still published before registration. Compare the first competing BG range and the later IMG split without changing the target lookup or the template.",
+      "counted_in_initial_record": false,
+      "result": {
+        "masked_rows": 289,
+        "raw_rows": 446,
+        "instructions": 4544,
+        "frame": [
+          "0x284",
+          false,
+          true
+        ],
+        "unwind_differences": 17,
+        "body_sha256": "8fe5d0958857e410557d76e0c66781ede3ae92dfdecd2c38590262eab66015f3",
+        "instruction_sha256": "5dba637bbb8e9f6221a86af57c457921e7ee73206a337880febe6876cdfe4531",
+        "object_sha256": "b6c98dbe1593574c6e6ef92f94cf309e4ea50aa51ef2fe8a11e28723c0f73cb2",
+        "normalized_object_sha256": "49375dc14eaf94ef9246d096feee976e927c2f2e7b2ce14b1322c1414e97508b"
+      },
+      "call_check": {
+        "physical_calls": 451,
+        "native_physical_calls": 452,
+        "changed_sites": 1,
+        "calibration_ambiguity": false,
+        "ordered_targets_equal": false
+      },
+      "pair_check": {
+        "prior_addresses_retained": 44,
+        "lost_prior_addresses": [],
+        "additional_pattern_addresses_diagnostic_only": [],
+        "symbol_address_set_sha256": "b3f700cf4eca054d250910330b01489ff0ad995ac9e4dac9baa9a86d08424695"
+      },
+      "provenance": {
+        "response_sha256": "3d9ce8aa6ae5cecc1f5933e7ed0d7e9e7e03f44441d2ff02391ca664c9d8ca45",
+        "snapshot_manifest": "9e0e817c5a711efe7c5b1bac4822d33bd629ceedcd7287d5c16bf7576c47aa63",
+        "toolchain_manifest": "aa0293314593f1b7e648eecee661b03165779d385b67124890032d628675a959"
+      }
+    },
+    {
+      "name": "publish-registered-display",
+      "status": "compiled",
+      "inputs": {
+        "app/client/html/htmlview.cpp": "4883cf9d62e7714e54a4f1e539dc8068703508f0a0f97cf642c00b585fad23b5",
+        "libs/wwonline/wlib/arraylist.h": "c7a69e4b83bbd59f6c1bc3e80119d602e114c4b98c59c2e6ea1c762cacfcdc2c",
+        "app/client/html/unknown_htmlblock.h": "ef732152f8e347c35b97d561b50ac2b61ee61a23cff82c337081f718484924db"
+      },
+      "hypothesis": "On native cache miss 77442a publishes display from the new image before reading array length; the later virtual Set_Data reads the original created slot. Register the actual created image into the cache with a reference to the display output, publishing it before the array operation, then consume the original created image only for data. The cache-hit arm still resolves directly into display, with no additional calls or pointer test on allocation failure.",
+      "counted_in_initial_record": false,
+      "result": {
+        "masked_rows": 143,
+        "raw_rows": 382,
+        "instructions": 4571,
+        "frame": [
+          "0x284",
+          false,
+          true
+        ],
+        "unwind_differences": 18,
+        "body_sha256": "cd988031547b786640ee94c9b393fddaf57fec10b55c4ab83fcb2c5649b9ba07",
+        "instruction_sha256": "d06c3261afef1de86727e4271c9b4ad129a37f6bf17048c45e217bd8f998bfa9",
+        "object_sha256": "2b7e24c4bfa6024a3a1aa37008ea53d6b2e26ea07e30266c12c76cf562b4552b",
+        "normalized_object_sha256": "bd5ff8dae0a774d711ac02738fc51b69da5cbf283add77b167bf93111f56b93a"
+      },
+      "call_check": {
+        "physical_calls": 452,
+        "native_physical_calls": 452,
+        "changed_sites": 0,
+        "calibration_ambiguity": false,
+        "ordered_targets_equal": true
+      },
+      "pair_check": {
+        "prior_addresses_retained": 44,
+        "lost_prior_addresses": [],
+        "additional_pattern_addresses_diagnostic_only": [],
+        "symbol_address_set_sha256": "e656a69d6dc1068c7320dc533d1f0e8935925dc65c6a61539508966b001aea90"
+      },
+      "provenance": {
+        "response_sha256": "3d9ce8aa6ae5cecc1f5933e7ed0d7e9e7e03f44441d2ff02391ca664c9d8ca45",
+        "snapshot_manifest": "9e0e817c5a711efe7c5b1bac4822d33bd629ceedcd7287d5c16bf7576c47aa63",
+        "toolchain_manifest": "aa0293314593f1b7e648eecee661b03165779d385b67124890032d628675a959"
+      }
+    },
+    {
+      "name": "published-fetched-link",
+      "status": "compiled",
+      "inputs": {
+        "app/client/html/htmlview.cpp": "d3c08de62e0a206187be47958d222379463163403111fd7593670373f2e33e21",
+        "libs/wwonline/wlib/arraylist.h": "c7a69e4b83bbd59f6c1bc3e80119d602e114c4b98c59c2e6ea1c762cacfcdc2c",
+        "app/client/html/unknown_htmlblock.h": "ef732152f8e347c35b97d561b50ac2b61ee61a23cff82c337081f718484924db"
+      },
+      "hypothesis": "Control for registered-fetched-link using the same real registration function but publishing the common display through its output before adding the constructed image, as native 77442a/42e shows, then use the constructed resource for its subsequent Set_Data. Keep the identical true fetched cursor, refreshed URL and single common placement. Compare append-position priority, viewer partition, and actual count or index spill rather than credit an EBX/ESI swap.",
+      "counted_in_initial_record": false,
+      "result": {
+        "masked_rows": 41,
+        "raw_rows": 87,
+        "instructions": 4568,
+        "frame": [
+          "0x284",
+          false,
+          true
+        ],
+        "unwind_differences": 7,
+        "body_sha256": "ef859d5f90bacb01ba72b776916fb5dba07f393bb50e4c0071352b3fdc5704a5",
+        "instruction_sha256": "686fbae8ac77b51745d6bafcad2d216e0ab8194184862df97e68d94df191eb86",
+        "object_sha256": "ecba8ebf572654d36a9c8caaa0119595e7e6cef16a678bf3731dff3f0be36384",
+        "normalized_object_sha256": "6add412282c9a43e3343fc51b796ae1d132549e2e70c7921765ca609808a8b09"
+      },
+      "call_check": {
+        "physical_calls": 452,
+        "native_physical_calls": 452,
+        "changed_sites": 0,
+        "calibration_ambiguity": false,
+        "ordered_targets_equal": true
+      },
+      "pair_check": {
+        "prior_addresses_retained": 44,
+        "lost_prior_addresses": [],
+        "additional_pattern_addresses_diagnostic_only": [],
+        "symbol_address_set_sha256": "e656a69d6dc1068c7320dc533d1f0e8935925dc65c6a61539508966b001aea90"
+      },
+      "provenance": {
+        "response_sha256": "3d9ce8aa6ae5cecc1f5933e7ed0d7e9e7e03f44441d2ff02391ca664c9d8ca45",
+        "snapshot_manifest": "9e0e817c5a711efe7c5b1bac4822d33bd629ceedcd7287d5c16bf7576c47aa63",
+        "toolchain_manifest": "aa0293314593f1b7e648eecee661b03165779d385b67124890032d628675a959"
+      }
+    },
+    {
+      "name": "published-image-width",
+      "status": "compiled",
+      "inputs": {
+        "app/client/html/htmlview.cpp": "e5e0eed13db2c5119fc94c2b8eb7ebf0afa9f94f9e7edbd239104ca201abad4a",
+        "libs/wwonline/wlib/arraylist.h": "c7a69e4b83bbd59f6c1bc3e80119d602e114c4b98c59c2e6ea1c762cacfcdc2c",
+        "app/client/html/unknown_htmlblock.h": "ef732152f8e347c35b97d561b50ac2b61ee61a23cff82c337081f718484924db"
+      },
+      "hypothesis": "Native retains the measured inline-image width through attribute publication and appending, then uses that width for the horizontal advance. Instead read the completed item Width for that advance, extending the actual item rather than the duplicate scalar through insertion. HtmlAttributeClass::Add_All/Set touch only Attributes; adding the pointer changes the block collection, not the item geometry. Native reloads width from a stack home, so verify that actual choice as well as the common-item/attribute competition previously seen to affect the image lookup.",
+      "counted_in_initial_record": false,
+      "result": {
+        "masked_rows": 653,
+        "raw_rows": 856,
+        "instructions": 4545,
+        "frame": [
+          "0x284",
+          false,
+          true
+        ],
+        "unwind_differences": 9,
+        "body_sha256": "5d0a290053851b54f9d118e21c12005443a55c89ccb2e25f5a61109c3fa11813",
+        "instruction_sha256": "03a3d716e8e7a5b98238b7d381babe268e491dfd43cd1df91906e0cb579cd392",
+        "object_sha256": "4eaa295c763717957dfa2c341d902f3c800bcf76f096b7b0af976adb9cf1d67a",
+        "normalized_object_sha256": "0e5d2f38eddca3a39ea9398b1095c87c560c642e2f519ff9b2530223019d889d"
+      },
+      "call_check": {
+        "physical_calls": 452,
+        "native_physical_calls": 452,
+        "changed_sites": 0,
+        "calibration_ambiguity": false,
+        "ordered_targets_equal": true
+      },
+      "pair_check": {
+        "prior_addresses_retained": 44,
+        "lost_prior_addresses": [],
+        "additional_pattern_addresses_diagnostic_only": [],
+        "symbol_address_set_sha256": "e656a69d6dc1068c7320dc533d1f0e8935925dc65c6a61539508966b001aea90"
+      },
+      "provenance": {
+        "response_sha256": "3d9ce8aa6ae5cecc1f5933e7ed0d7e9e7e03f44441d2ff02391ca664c9d8ca45",
+        "snapshot_manifest": "9e0e817c5a711efe7c5b1bac4822d33bd629ceedcd7287d5c16bf7576c47aa63",
+        "toolchain_manifest": "aa0293314593f1b7e648eecee661b03165779d385b67124890032d628675a959"
+      }
+    }
+  ]
+}

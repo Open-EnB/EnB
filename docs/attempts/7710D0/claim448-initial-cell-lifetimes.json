@@ -1,0 +1,766 @@
+{
+  "format": "claim448-source-replay-v1",
+  "claim": 448,
+  "address": "0x7710D0",
+  "path": "app/client/html/htmlview.cpp",
+  "base_revision": "e7c0c94792ad2617fe173abeec13f28d7e6eb82c",
+  "base_sha256": "c16dc68df997b2ff369a29cf49e0ac12051c299d55cf0a19354d2d32387ca1c3",
+  "status": "investigation in progress; no source change kept and no new match",
+  "replay": "Start each source independently at the stated revision; split UTF-8 into lines retaining LF, verify old lines and apply edits in reverse line order, then verify SHA256.",
+  "counts": {
+    "builds": 5,
+    "unchanged_controls": 1,
+    "changed_functional_forms": 4
+  },
+  "result": "None improves the baseline 205 masked/521 raw rows. cell-item-scope emits the baseline body; cell-width-scope grows the frame and changes state20 in the wrong direction. Source and compiler inputs are restored after every run.",
+  "lever": "Actual td position/dimension lifetimes with same-subsystem exact Point2D precedent; section3.1 class-typed temporary scheduling and scope/stack interference.",
+  "canonical_flags": "/nologo /c /MT /W3 /O2 /Ob2 /GX /FAs",
+  "source_snapshot_sha256": "9e0e817c5a711efe7c5b1bac4822d33bd629ceedcd7287d5c16bf7576c47aa63",
+  "toolchain_snapshot_sha256": "aa0293314593f1b7e648eecee661b03165779d385b67124890032d628675a959",
+  "sources": [
+    {
+      "name": "control",
+      "hypothesis": "Baseline for claim 448, all existing exact TU pairs, frame and 30 exception state allocation homes.",
+      "source_sha256": "c16dc68df997b2ff369a29cf49e0ac12051c299d55cf0a19354d2d32387ca1c3",
+      "edits": [],
+      "response_sha256": "3d9ce8aa6ae5cecc1f5933e7ed0d7e9e7e03f44441d2ff02391ca664c9d8ca45",
+      "object_sha256": "82a2f456d5d39d9a3bd42a17b518348699eaac4c1cb7667d607a089cbb230677",
+      "instructions": 4573,
+      "client_instructions": 4567,
+      "masked_rows": 205,
+      "raw_rows": 521,
+      "frame": [
+        "0x284",
+        false,
+        true
+      ],
+      "eh_homes": [
+        [
+          -1,
+          "ecx, [ebp - 0x240]"
+        ],
+        [
+          0,
+          "ecx, [ebp - 0x254]"
+        ],
+        [
+          1,
+          "ecx, [ebp - 0x1cc]"
+        ],
+        [
+          2,
+          "ecx, [ebp - 0x84]"
+        ],
+        [
+          3,
+          "ecx, [ebp - 0x26c]"
+        ],
+        [
+          4,
+          "ecx, [ebp - 0x280]"
+        ],
+        [
+          5,
+          "ecx, [ebp - 0x194]"
+        ],
+        [
+          6,
+          "ecx, [ebp - 0x18c]"
+        ],
+        [
+          5,
+          "ecx, [ebp - 0x1f0]"
+        ],
+        [
+          8,
+          "ecx, [ebp - 0x1f8]"
+        ],
+        [
+          5,
+          "ecx, [ebp - 0x17c]"
+        ],
+        [
+          10,
+          "ecx, [ebp - 0x184]"
+        ],
+        [
+          5,
+          "ecx, [ebp - 0x228]"
+        ],
+        [
+          12,
+          "ecx, [ebp - 0x264]"
+        ],
+        [
+          13,
+          "eax, dword ptr [ebp - 0x288]"
+        ],
+        [
+          5,
+          "ecx, [ebp - 0xf4]"
+        ],
+        [
+          15,
+          "ecx, [ebp - 0x200]"
+        ],
+        [
+          16,
+          "ecx, [ebp - 0x220]"
+        ],
+        [
+          17,
+          "ecx, [ebp - 0xbc]"
+        ],
+        [
+          18,
+          "eax, dword ptr [ebp - 0x288]"
+        ],
+        [
+          18,
+          "eax, dword ptr [ebp - 0x270]"
+        ],
+        [
+          5,
+          "ecx, [ebp - 0x208]"
+        ],
+        [
+          21,
+          "ecx, [ebp - 0x248]"
+        ],
+        [
+          22,
+          "eax, dword ptr [ebp - 0x288]"
+        ],
+        [
+          5,
+          "eax, dword ptr [ebp - 0x288]"
+        ],
+        [
+          5,
+          "eax, dword ptr [ebp - 0x288]"
+        ],
+        [
+          5,
+          "ecx, [ebp - 0x1e8]"
+        ],
+        [
+          26,
+          "ecx, [ebp - 0x210]"
+        ],
+        [
+          27,
+          "eax, dword ptr [ebp - 0x288]"
+        ],
+        [
+          27,
+          "eax, dword ptr [ebp - 0x288]"
+        ]
+      ],
+      "normalized_raw_sha256": "5ba338962e6c6f6e0e127e82698a9b398b84c6d5b133b0926cf43ed43f6a4a91",
+      "body_sha256": "d57c2cec6feede7ae032efbedfd2c1796377648cdca378197611a0dcae570600"
+    },
+    {
+      "name": "cell-pos",
+      "hypothesis": "Cell layout position is a used Point2D after allocating the item, analogous to the exact HTML image Draw. Tests coordinate store scheduling and state 20 independently of dimensions.",
+      "source_sha256": "7a50bcfc522f56b26bf48a93123ee6b36d20df6060943e4f9ed610ef846acc5a",
+      "edits": [
+        {
+          "line": 836,
+          "old": "\t\t\t\titem->X = half + block->Get_Cursor_X();\n\t\t\t\titem->Y = half + block->Get_Cursor_Y();\n",
+          "new": "\t\t\t\tconst Point2D layout(half + block->Get_Cursor_X(), half + block->Get_Cursor_Y());\n\t\t\t\titem->X = layout.X; item->Y = layout.Y;\n"
+        }
+      ],
+      "response_sha256": "3d9ce8aa6ae5cecc1f5933e7ed0d7e9e7e03f44441d2ff02391ca664c9d8ca45",
+      "object_sha256": "7dba9d3648104ce0d1e7d38d63a6018c7f2756248ce8ba8ba422695863cff4d0",
+      "instructions": 4573,
+      "client_instructions": 4567,
+      "masked_rows": 207,
+      "raw_rows": 522,
+      "frame": [
+        "0x284",
+        false,
+        true
+      ],
+      "eh_homes": [
+        [
+          -1,
+          "ecx, [ebp - 0x240]"
+        ],
+        [
+          0,
+          "ecx, [ebp - 0x254]"
+        ],
+        [
+          1,
+          "ecx, [ebp - 0x1cc]"
+        ],
+        [
+          2,
+          "ecx, [ebp - 0x84]"
+        ],
+        [
+          3,
+          "ecx, [ebp - 0x26c]"
+        ],
+        [
+          4,
+          "ecx, [ebp - 0x280]"
+        ],
+        [
+          5,
+          "ecx, [ebp - 0x194]"
+        ],
+        [
+          6,
+          "ecx, [ebp - 0x18c]"
+        ],
+        [
+          5,
+          "ecx, [ebp - 0x1f0]"
+        ],
+        [
+          8,
+          "ecx, [ebp - 0x1f8]"
+        ],
+        [
+          5,
+          "ecx, [ebp - 0x17c]"
+        ],
+        [
+          10,
+          "ecx, [ebp - 0x184]"
+        ],
+        [
+          5,
+          "ecx, [ebp - 0x228]"
+        ],
+        [
+          12,
+          "ecx, [ebp - 0x264]"
+        ],
+        [
+          13,
+          "eax, dword ptr [ebp - 0x288]"
+        ],
+        [
+          5,
+          "ecx, [ebp - 0xf4]"
+        ],
+        [
+          15,
+          "ecx, [ebp - 0x200]"
+        ],
+        [
+          16,
+          "ecx, [ebp - 0x220]"
+        ],
+        [
+          17,
+          "ecx, [ebp - 0xbc]"
+        ],
+        [
+          18,
+          "eax, dword ptr [ebp - 0x288]"
+        ],
+        [
+          18,
+          "eax, dword ptr [ebp - 0x270]"
+        ],
+        [
+          5,
+          "ecx, [ebp - 0x208]"
+        ],
+        [
+          21,
+          "ecx, [ebp - 0x248]"
+        ],
+        [
+          22,
+          "eax, dword ptr [ebp - 0x288]"
+        ],
+        [
+          5,
+          "eax, dword ptr [ebp - 0x288]"
+        ],
+        [
+          5,
+          "eax, dword ptr [ebp - 0x288]"
+        ],
+        [
+          5,
+          "ecx, [ebp - 0x1e8]"
+        ],
+        [
+          26,
+          "ecx, [ebp - 0x210]"
+        ],
+        [
+          27,
+          "eax, dword ptr [ebp - 0x288]"
+        ],
+        [
+          27,
+          "eax, dword ptr [ebp - 0x288]"
+        ]
+      ],
+      "normalized_raw_sha256": "48f041f30eb6f3e6082f0383799388d07aad4994169f8485d37eae26c791cac3",
+      "body_sha256": "7894195ea84257be64c9e613cfce24ce45142739ae3b15b28cd07a0ae2014052"
+    },
+    {
+      "name": "cell-dims",
+      "hypothesis": "Cell layout dimensions are computed together in the existing Point2D before writing item Width/Height; compares the Add_All receiver and movement of its argument.",
+      "source_sha256": "36169a95b56458ad91e2e013bf134556a0a8179375402cd953654bc03278db4e",
+      "edits": [
+        {
+          "line": 838,
+          "old": "\t\t\t\titem->Width = cell->Get_Width() + border * 2;\n\t\t\t\titem->Height = cell->Get_Height() + border * 2;\n",
+          "new": "\t\t\t\tconst Point2D layout(cell->Get_Width() + border * 2, cell->Get_Height() + border * 2);\n\t\t\t\titem->Width = layout.X; item->Height = layout.Y;\n"
+        }
+      ],
+      "response_sha256": "3d9ce8aa6ae5cecc1f5933e7ed0d7e9e7e03f44441d2ff02391ca664c9d8ca45",
+      "object_sha256": "248902e062398f84104cbff4f442f722bb5a17edb05aef74246712c8cc91ac20",
+      "instructions": 4573,
+      "client_instructions": 4567,
+      "masked_rows": 210,
+      "raw_rows": 525,
+      "frame": [
+        "0x284",
+        false,
+        true
+      ],
+      "eh_homes": [
+        [
+          -1,
+          "ecx, [ebp - 0x240]"
+        ],
+        [
+          0,
+          "ecx, [ebp - 0x254]"
+        ],
+        [
+          1,
+          "ecx, [ebp - 0x1cc]"
+        ],
+        [
+          2,
+          "ecx, [ebp - 0x84]"
+        ],
+        [
+          3,
+          "ecx, [ebp - 0x26c]"
+        ],
+        [
+          4,
+          "ecx, [ebp - 0x280]"
+        ],
+        [
+          5,
+          "ecx, [ebp - 0x194]"
+        ],
+        [
+          6,
+          "ecx, [ebp - 0x18c]"
+        ],
+        [
+          5,
+          "ecx, [ebp - 0x1f0]"
+        ],
+        [
+          8,
+          "ecx, [ebp - 0x1f8]"
+        ],
+        [
+          5,
+          "ecx, [ebp - 0x17c]"
+        ],
+        [
+          10,
+          "ecx, [ebp - 0x184]"
+        ],
+        [
+          5,
+          "ecx, [ebp - 0x228]"
+        ],
+        [
+          12,
+          "ecx, [ebp - 0x264]"
+        ],
+        [
+          13,
+          "eax, dword ptr [ebp - 0x288]"
+        ],
+        [
+          5,
+          "ecx, [ebp - 0xf4]"
+        ],
+        [
+          15,
+          "ecx, [ebp - 0x200]"
+        ],
+        [
+          16,
+          "ecx, [ebp - 0x220]"
+        ],
+        [
+          17,
+          "ecx, [ebp - 0xbc]"
+        ],
+        [
+          18,
+          "eax, dword ptr [ebp - 0x288]"
+        ],
+        [
+          18,
+          "eax, dword ptr [ebp - 0x270]"
+        ],
+        [
+          5,
+          "ecx, [ebp - 0x208]"
+        ],
+        [
+          21,
+          "ecx, [ebp - 0x248]"
+        ],
+        [
+          22,
+          "eax, dword ptr [ebp - 0x288]"
+        ],
+        [
+          5,
+          "eax, dword ptr [ebp - 0x288]"
+        ],
+        [
+          5,
+          "eax, dword ptr [ebp - 0x288]"
+        ],
+        [
+          5,
+          "ecx, [ebp - 0x1e8]"
+        ],
+        [
+          26,
+          "ecx, [ebp - 0x210]"
+        ],
+        [
+          27,
+          "eax, dword ptr [ebp - 0x288]"
+        ],
+        [
+          27,
+          "eax, dword ptr [ebp - 0x288]"
+        ]
+      ],
+      "normalized_raw_sha256": "91928d33145718f87f7d97878cd2ba813761a30121aaf1c718386ae89ec4df78",
+      "body_sha256": "2b68b207618f3680d41f70b406b86b4e37b17c594419a2cc8a8d97b0b03788f7"
+    },
+    {
+      "name": "cell-item-scope",
+      "hypothesis": "The actual item and placement work ends before advancing by the child parse result. Isolating that region tests VC6 deferred cleanup allocation and register capture of the return value.",
+      "source_sha256": "fcde86c8c8300d679db9cd4c5f5e1d2501e0da9be9553ce049b662fe2659c0f8",
+      "edits": [
+        {
+          "line": 833,
+          "old": "\t\t\t\tint length = Parse(link, cell, tagend - start + offset + 1);\n",
+          "new": "\t\t\t\tint length = Parse(link, cell, tagend - start + offset + 1); {\n"
+        },
+        {
+          "line": 846,
+          "old": "\t\t\t\tblock->Advance_X(cellwidth, false);\n",
+          "new": "\t\t\t\tblock->Advance_X(cellwidth, false); }\n"
+        }
+      ],
+      "response_sha256": "3d9ce8aa6ae5cecc1f5933e7ed0d7e9e7e03f44441d2ff02391ca664c9d8ca45",
+      "object_sha256": "cebe32b87466ddac2903f851d0b7533c7369aaebfc965583b393f5fa56437a42",
+      "instructions": 4573,
+      "client_instructions": 4567,
+      "masked_rows": 205,
+      "raw_rows": 521,
+      "frame": [
+        "0x284",
+        false,
+        true
+      ],
+      "eh_homes": [
+        [
+          -1,
+          "ecx, [ebp - 0x240]"
+        ],
+        [
+          0,
+          "ecx, [ebp - 0x254]"
+        ],
+        [
+          1,
+          "ecx, [ebp - 0x1cc]"
+        ],
+        [
+          2,
+          "ecx, [ebp - 0x84]"
+        ],
+        [
+          3,
+          "ecx, [ebp - 0x26c]"
+        ],
+        [
+          4,
+          "ecx, [ebp - 0x280]"
+        ],
+        [
+          5,
+          "ecx, [ebp - 0x194]"
+        ],
+        [
+          6,
+          "ecx, [ebp - 0x18c]"
+        ],
+        [
+          5,
+          "ecx, [ebp - 0x1f0]"
+        ],
+        [
+          8,
+          "ecx, [ebp - 0x1f8]"
+        ],
+        [
+          5,
+          "ecx, [ebp - 0x17c]"
+        ],
+        [
+          10,
+          "ecx, [ebp - 0x184]"
+        ],
+        [
+          5,
+          "ecx, [ebp - 0x228]"
+        ],
+        [
+          12,
+          "ecx, [ebp - 0x264]"
+        ],
+        [
+          13,
+          "eax, dword ptr [ebp - 0x288]"
+        ],
+        [
+          5,
+          "ecx, [ebp - 0xf4]"
+        ],
+        [
+          15,
+          "ecx, [ebp - 0x200]"
+        ],
+        [
+          16,
+          "ecx, [ebp - 0x220]"
+        ],
+        [
+          17,
+          "ecx, [ebp - 0xbc]"
+        ],
+        [
+          18,
+          "eax, dword ptr [ebp - 0x288]"
+        ],
+        [
+          18,
+          "eax, dword ptr [ebp - 0x270]"
+        ],
+        [
+          5,
+          "ecx, [ebp - 0x208]"
+        ],
+        [
+          21,
+          "ecx, [ebp - 0x248]"
+        ],
+        [
+          22,
+          "eax, dword ptr [ebp - 0x288]"
+        ],
+        [
+          5,
+          "eax, dword ptr [ebp - 0x288]"
+        ],
+        [
+          5,
+          "eax, dword ptr [ebp - 0x288]"
+        ],
+        [
+          5,
+          "ecx, [ebp - 0x1e8]"
+        ],
+        [
+          26,
+          "ecx, [ebp - 0x210]"
+        ],
+        [
+          27,
+          "eax, dword ptr [ebp - 0x288]"
+        ],
+        [
+          27,
+          "eax, dword ptr [ebp - 0x288]"
+        ]
+      ],
+      "normalized_raw_sha256": "5ba338962e6c6f6e0e127e82698a9b398b84c6d5b133b0926cf43ed43f6a4a91",
+      "body_sha256": "d57c2cec6feede7ae032efbedfd2c1796377648cdca378197611a0dcae570600"
+    },
+    {
+      "name": "cell-width-scope",
+      "hypothesis": "The column width and span iteration finish before the cell is allocated. Scope the actual width scan there, leaving only its sum live to the recursive parse and append.",
+      "source_sha256": "6f9c7071e78cea09acbfaa0030a2565009c232ddd61f179731c6384efeb8d84c",
+      "edits": [
+        {
+          "line": 802,
+          "old": "\t\t\t\tint width = 50;\n",
+          "new": "\t\t\t\tint cellwidth = 0; { int width = 50;\n"
+        },
+        {
+          "line": 819,
+          "old": "\t\t\t\tint cellwidth = 0;\n",
+          "new": "\t\t\t\t\n"
+        },
+        {
+          "line": 825,
+          "old": "\t\t\t\tcolumn += colspan;\n",
+          "new": "\t\t\t\tcolumn += colspan; }\n"
+        }
+      ],
+      "response_sha256": "3d9ce8aa6ae5cecc1f5933e7ed0d7e9e7e03f44441d2ff02391ca664c9d8ca45",
+      "object_sha256": "a30bfb9b953cdc28fd22a7ea887f54f482d47ebe5521d9a2f583fee985c1da0b",
+      "instructions": 4573,
+      "client_instructions": 4567,
+      "masked_rows": 235,
+      "raw_rows": 755,
+      "frame": [
+        "0x288",
+        false,
+        true
+      ],
+      "eh_homes": [
+        [
+          -1,
+          "ecx, [ebp - 0x244]"
+        ],
+        [
+          0,
+          "ecx, [ebp - 0x258]"
+        ],
+        [
+          1,
+          "ecx, [ebp - 0x1cc]"
+        ],
+        [
+          2,
+          "ecx, [ebp - 0x84]"
+        ],
+        [
+          3,
+          "ecx, [ebp - 0x26c]"
+        ],
+        [
+          4,
+          "ecx, [ebp - 0x280]"
+        ],
+        [
+          5,
+          "ecx, [ebp - 0x194]"
+        ],
+        [
+          6,
+          "ecx, [ebp - 0x17c]"
+        ],
+        [
+          5,
+          "ecx, [ebp - 0x1f4]"
+        ],
+        [
+          8,
+          "ecx, [ebp - 0x20c]"
+        ],
+        [
+          5,
+          "ecx, [ebp - 0x18c]"
+        ],
+        [
+          10,
+          "ecx, [ebp - 0x184]"
+        ],
+        [
+          5,
+          "ecx, [ebp - 0x224]"
+        ],
+        [
+          12,
+          "ecx, [ebp - 0x274]"
+        ],
+        [
+          13,
+          "eax, dword ptr [ebp - 0x288]"
+        ],
+        [
+          5,
+          "ecx, [ebp - 0xf4]"
+        ],
+        [
+          15,
+          "ecx, [ebp - 0x204]"
+        ],
+        [
+          16,
+          "ecx, [ebp - 0x22c]"
+        ],
+        [
+          17,
+          "ecx, [ebp - 0xbc]"
+        ],
+        [
+          18,
+          "eax, dword ptr [ebp - 0x288]"
+        ],
+        [
+          18,
+          "eax, dword ptr [ebp - 0x28c]"
+        ],
+        [
+          5,
+          "ecx, [ebp - 0x1fc]"
+        ],
+        [
+          21,
+          "ecx, [ebp - 0x24c]"
+        ],
+        [
+          22,
+          "eax, dword ptr [ebp - 0x288]"
+        ],
+        [
+          5,
+          "eax, dword ptr [ebp - 0x288]"
+        ],
+        [
+          5,
+          "eax, dword ptr [ebp - 0x288]"
+        ],
+        [
+          5,
+          "ecx, [ebp - 0x1ec]"
+        ],
+        [
+          26,
+          "ecx, [ebp - 0x214]"
+        ],
+        [
+          27,
+          "eax, dword ptr [ebp - 0x288]"
+        ],
+        [
+          27,
+          "eax, dword ptr [ebp - 0x288]"
+        ]
+      ],
+      "normalized_raw_sha256": "01239ced5dc3e0aad11ab021a822a732c2e5dcedf019424045cf91e6d91dbdb9",
+      "body_sha256": "6ff02345b74faae199dc88e0549caadc83b513ca156d84a072046378cf785712"
+    }
+  ]
+}

@@ -1,0 +1,53 @@
+"""Replay derived CFG exclusion classes; never run or modify the compiler.
+
+python docs/attempts/7710D0/claim448-partition-model.py.txt
+The paired exclusions are conditional diagnostics. This is not a C++ fix.
+"""
+from pathlib import Path
+import json
+
+def replay(data, additions):
+    available=set(data['available'])
+    tags={}
+    busy={}
+    result={}
+    for block, occupied, predecessors, successors, observed in data['rows']:
+        occupied=set(occupied)|set(additions.get(block, []))
+        eligible=available-occupied
+        group=0
+        if eligible:
+            for adjacent in predecessors+successors:
+                candidate=tags.get(adjacent, 0)
+                if candidate and eligible-busy[candidate]:
+                    group=candidate
+                    break
+            if not group:
+                group=len(busy)+1
+                busy[group]=set()
+            busy[group].update(occupied)
+        tags[block]=group
+        result[block]=(group, sorted(available-busy[group]) if group else [], observed)
+    return result
+
+def main():
+    data=json.loads(Path(__file__).with_name('claim448-partition-model.json').read_text())
+    baseline=replay(data, {})
+    assert len(baseline)==722 and all(group==observed for group, _, observed in baseline.values())
+    assert baseline[865][0]==0
+    cases={
+        'baseline': {},
+        'EDI at loader only': {879:[8]},
+        'EBP at cursor only': {880:[6]},
+        'paired loader/cursor': {879:[8],880:[6]},
+        'paired cursor/checked-entry': {880:[6],884:[8],885:[8]},
+    }
+    for name, changes in cases.items():
+        rows=replay(data, changes)
+        same=rows[879][0]==rows[886][0]
+        assert same == (name in ('baseline','EDI at loader only','EBP at cursor only'))
+        assert rows[865][0]==0
+        print(name+':', 'append and comparison joined' if same else 'append and comparison separated')
+    print('All 722 observed classes reproduced; paired cases are conditional, not source predictions.')
+
+if __name__=='__main__':
+    main()
