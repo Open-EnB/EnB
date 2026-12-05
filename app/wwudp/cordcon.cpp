@@ -693,8 +693,8 @@ bool CordCon::read(int *channel, int *len, void *buf, bool peek)
 	(void)(BytesRead_ + 1); (void)(BytesRead_ + 1); return false;	// device (D302): dead-read x2, holds 0x850FD0
 }
 
-int __stdcall Cord_Get(const unsigned char *in, unsigned short *value);	// NAME 2 builder [in 2, value 2]; was Cord_Get_Small 0x854C20: placeholder, the overloading thunk-evidenced (see the definition)
-int __stdcall Cord_Get(const unsigned char *in, uint32 *value);	// NAME 2 builder [in 2, value 2]; was Cord_Get_Seq 0x854C90: placeholder, the overloading thunk-evidenced (see the definition)
+// CordCon::Cord_Get(const unsigned char *in, unsigned short *value): CordCon's static member (cordcon.h)
+// CordCon::Cord_Get(const unsigned char *in, uint32 *value): CordCon's static member (cordcon.h)
 
 // 0x8514D0: the checks a decrypted datagram must pass before handlePacket reads it, the fields read through the Cord_Get helpers (inlined, as the client's `mov eax, n` / `add edi, eax`).
 // Each header field is read, then swapped in place (Kettler's wnet idiom: the ntohs / ntohl arguments in eax); the fragment bit is a bit8 of its own, so the flags byte stays in cl over the channel-adding loop.
@@ -966,8 +966,8 @@ bit8 CordCon::examinePacket(unsigned char *data, int datalen)
 
 
 // The block's type and fragment-index bytes are read through an inlined byte reader. The client's inline budget evidences an inlined call at exactly those two sites: only with both does CordMessage's scalar deleting dtor (0x84F1D0, push 0) stay out of line after the resend erase in handlePacket (subset diagnosis, attempts.py show 0x851AE0); the ack-count and resend-count reads carry no budget and are direct. The client has no copy and no name: the short and sequence readers (0x854C20 / 0x854C90) are overloads of one unknown name (thunk order), so the byte reader is taken as a third overload of it, inline and so never emitted (a proposal: the other two are out of line, and an out-of-line third would have its own thunk slot).
-inline int __stdcall Cord_Get(const unsigned char *in, unsigned char *value) { *value = *in; return 1; }	// NAME 2 builder [in 2, value 2]; was Read_Byte: placeholder, a proposal-grade third overload of the get name (neutral at 0x851AE0, 6 = 6)
-// 0x851AE0 NOT EXACT: register (residue 6 with the byte Cord_Get at the type and fragment-index reads only (11 with every read direct), 14 before the counter was read through CordHeader and swapped in place: the ack-loop preheader; the ReceiveList loops read wlib's LinkedList length() (all five; 6 only with seq a uint32, as ArrayList<uint32>::addTail takes it); attempts.py show 0x851AE0; explain.py's relocation row is flush through its thunk 0x406B54; behaviour the client's, the file's notes)
+inline int __stdcall CordCon::Cord_Get(const unsigned char *in, unsigned char *value) { *value = *in; return 1; }	// NAME 2 builder [in 2, value 2]; was Read_Byte: placeholder, a proposal-grade third overload of the get name (neutral at 0x851AE0, 6 = 6)
+// 0x851AE0 NOT EXACT: register (residue 4 with the Cord_* CordCon's static members (6 as free functions; 6 with the byte Cord_Get defined in the class, cg1 2026-12-05), the byte Cord_Get at the type and fragment-index reads only (11 with every read direct), 14 before the counter was read through CordHeader and swapped in place: the ack-loop preheader; the ReceiveList loops read wlib's LinkedList length() (all five; 6 only with seq a uint32, as ArrayList<uint32>::addTail takes it); attempts.py show 0x851AE0; explain.py's relocation row is flush through its thunk 0x406B54; behaviour the client's, the file's notes)
 bit8 CordCon::handlePacket(unsigned char *data, int datalen)
 {
 	WWPROFILE("CordCon::handlePacket");
@@ -1943,8 +1943,10 @@ bit8 CordCon::getHighestPriorityMessage(int &channel, int &index, const Xtime &t
 // and called by no one (buildMsgHeader 0x854FC0 and examinePacket 0x8514D0 have the same code
 // inline). A size or channel takes 1 byte below 0x80, else 2 with the top bit set; a sequence
 // number 2 bytes below 0x8000, else 4 with the top bit set. Each returns the bytes it wrote or
-// read. __stdcall: the client's `ret 8`.
-int __stdcall Cord_Put(unsigned char *out, unsigned short value)	// NAME 2 builder [out 2, value 2]; was Cord_Put_Small 0x854B90: placeholder; its overloading is thunk-evidenced (the put slots 0x4030F8 / 0x403107 and the get slots 0x41048D / 0x4104D3 pair up, ~1e-6 against coincidence: one overloaded put name and one get name), the name itself not found (220k candidates at chance)
+// read. __stdcall: the client's `ret 8`. CordCon's static members (cordcon.h): bytes as free
+// functions (no `this`), handlePacket 0x851AE0 closer (residue 6 -> 4, cg1 2026-12-05); the thunk
+// order does not tell free from member (.work/run-2026-12-04-evening/cg1/report.md).
+int __stdcall CordCon::Cord_Put(unsigned char *out, unsigned short value)	// NAME 2 builder [out 2, value 2]; was Cord_Put_Small 0x854B90: placeholder; its overloading is thunk-evidenced (the put slots 0x4030F8 / 0x403107 and the get slots 0x41048D / 0x4104D3 pair up, ~1e-6 against coincidence: one overloaded put name and one get name), the name itself not found (220k candidates at chance)
 {
 	if (value < 0x80) {
 		*out = (unsigned char)value;
@@ -1954,7 +1956,7 @@ int __stdcall Cord_Put(unsigned char *out, unsigned short value)	// NAME 2 build
 	return 2;
 }
 
-int __stdcall Cord_Put(unsigned char *out, uint32 value)	// NAME 2 builder [out 2, value 2]; was Cord_Put_Seq 0x854BD0: placeholder; its overloading is thunk-evidenced (the put slots 0x4030F8 / 0x403107 and the get slots 0x41048D / 0x4104D3 pair up, ~1e-6 against coincidence: one overloaded put name and one get name), the name itself not found (220k candidates at chance)
+int __stdcall CordCon::Cord_Put(unsigned char *out, uint32 value)	// NAME 2 builder [out 2, value 2]; was Cord_Put_Seq 0x854BD0: placeholder; its overloading is thunk-evidenced (the put slots 0x4030F8 / 0x403107 and the get slots 0x41048D / 0x4104D3 pair up, ~1e-6 against coincidence: one overloaded put name and one get name), the name itself not found (220k candidates at chance)
 {
 	if (value < 0x8000) {
 		*(unsigned short *)out = htons((unsigned short)value);
@@ -1964,7 +1966,7 @@ int __stdcall Cord_Put(unsigned char *out, uint32 value)	// NAME 2 builder [out 
 	return 4;
 }
 
-int __stdcall Cord_Get(const unsigned char *in, unsigned short *value)	// NAME 2 builder [in 2, value 2]; was Cord_Get_Small 0x854C20: placeholder; its overloading is thunk-evidenced (the put slots 0x4030F8 / 0x403107 and the get slots 0x41048D / 0x4104D3 pair up, ~1e-6 against coincidence: one overloaded put name and one get name), the name itself not found (220k candidates at chance)
+int __stdcall CordCon::Cord_Get(const unsigned char *in, unsigned short *value)	// NAME 2 builder [in 2, value 2]; was Cord_Get_Small 0x854C20: placeholder; its overloading is thunk-evidenced (the put slots 0x4030F8 / 0x403107 and the get slots 0x41048D / 0x4104D3 pair up, ~1e-6 against coincidence: one overloaded put name and one get name), the name itself not found (220k candidates at chance)
 {
 	if (*in < 0x80) {
 		*value = *in;
@@ -1977,7 +1979,7 @@ int __stdcall Cord_Get(const unsigned char *in, unsigned short *value)	// NAME 2
 
 // NOT EXACT (0x854C90, 0.84, explain.py: order-only): the client loads `value` between the call and the 0xFFFF mask
 // of the short branch, ours after the mask (12 forms tried: attempts.py show 0x854C90).
-int __stdcall Cord_Get(const unsigned char *in, uint32 *value)	// NAME 2 builder [in 2, value 2]; was Cord_Get_Seq 0x854C90: placeholder; its overloading is thunk-evidenced (the put slots 0x4030F8 / 0x403107 and the get slots 0x41048D / 0x4104D3 pair up, ~1e-6 against coincidence: one overloaded put name and one get name), the name itself not found (220k candidates at chance)
+int __stdcall CordCon::Cord_Get(const unsigned char *in, uint32 *value)	// NAME 2 builder [in 2, value 2]; was Cord_Get_Seq 0x854C90: placeholder; its overloading is thunk-evidenced (the put slots 0x4030F8 / 0x403107 and the get slots 0x41048D / 0x4104D3 pair up, ~1e-6 against coincidence: one overloaded put name and one get name), the name itself not found (220k candidates at chance)
 {
 	if (*in < 0x80) {
 		unsigned short v = *(const unsigned short *)in; v = ntohs(v); *value = v;
