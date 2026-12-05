@@ -1,0 +1,275 @@
+{
+  "format": "source-only line edits v1",
+  "claim": 458,
+  "target": "0x6D9980",
+  "base_revision": "f4513799fdf82c3901f8b62bd7a68b1bbf559f13",
+  "base_sha256": {
+    "app/client/gauge3d.cpp": "ead8109728eed54fbbbc13f4fc009491e20bc8a05a0837ef5968f944cc51123e",
+    "app/client/gauge3d.h": "0e03fd8f974cba918085a180e02fd84039479a8650306d64259d6610ee3eb619"
+  },
+  "instructions": "For each record, read its two files from the base revision as UTF-8/LF with line endings retained. In descending start order replace remove lines at each zero-based start with insert. Verify the resulting SHA-256 for each file. Compile the .cpp with the regular app Visual C++ 6.0 SP4 flags and source alias. Each form starts from the same base. The final source is final-mutable.",
+  "successful_compiles": 3,
+  "changed_sources_compiled": 2,
+  "inventory_span": 208,
+  "retail_code_bytes": 159,
+  "alignment_nops": 1,
+  "linker_breakpoint_padding": 48,
+  "linked_eh_code_bytes": 18,
+  "linked_eh_data_bytes": 40,
+  "validated_relocation_bindings": 17,
+  "file_literal_note": "Canonical VC6 Wine response files pass the source with lowercase app\\client. Retail __FILE__ uses app\\Client. The same string relocation in the exact copy-assignment operator identifies its address independently.",
+  "comparison": "The primary constructor, Clone and Render stayed exact in both new forms. Mutable scalar members sufficed. The explicit Value() form preserves the real initialization also present in the primary constructor. The current run did not isolate its effect from changing the dimension representation.",
+  "records": [
+    {
+      "name": "control",
+      "purpose": "Unchanged master control to determine all stack homes, bound raw differences and existing sibling pairs.",
+      "files": {
+        "app/client/gauge3d.cpp": {
+          "sha256": "ead8109728eed54fbbbc13f4fc009491e20bc8a05a0837ef5968f944cc51123e",
+          "edits": []
+        },
+        "app/client/gauge3d.h": {
+          "sha256": "0e03fd8f974cba918085a180e02fd84039479a8650306d64259d6610ee3eb619",
+          "edits": []
+        }
+      },
+      "masked_instruction_residue": 2,
+      "raw_instruction_residue": 2,
+      "existing_pair_count": 114,
+      "primary_raw_residue": 0,
+      "clone_raw_residue": 0,
+      "render_raw_residue": 0
+    },
+    {
+      "name": "scalar-value",
+      "purpose": "Required scalar member initializers in the unsupported copy constructor account for Rate and both dimensions, the only three scalar copies. Bar3DClass uses separate width/height. Write Value() explicitly as in Gauge's primary constructor to preserve the sourced call boundary and measure Clone and every exact sibling.",
+      "files": {
+        "app/client/gauge3d.cpp": {
+          "sha256": "85621f50d1481058f5020be9a4ea3a6452eafc89a4cf77548e72d3692e8a76af",
+          "edits": [
+            {
+              "start": 20,
+              "remove": 2,
+              "insert": [
+                "\tWidth(rect.Z),\n",
+                "\tHeight(rect.W),\n"
+              ]
+            },
+            {
+              "start": 48,
+              "remove": 3,
+              "insert": [
+                "\tVertex(Position.X + Width, Position.Y, 0, 0, 0);\n",
+                "\tVertex(Position.X, Position.Y - Height, 0, 0, 0);\n",
+                "\tVertex(Position.X + Width, Position.Y - Height, 0, 0, 0);\n"
+              ]
+            },
+            {
+              "start": 160,
+              "remove": 3,
+              "insert": [
+                "// NOT EXACT 0x6D9980: 0.83, order-only: the client pushes both of G_ASSERT's strings before storing Height; ours stores between them\n"
+              ]
+            },
+            {
+              "start": 166,
+              "remove": 1,
+              "insert": [
+                "\tValue(),\n",
+                "\tWidth(src.Width),\n",
+                "\tHeight(src.Height)\n"
+              ]
+            },
+            {
+              "start": 219,
+              "remove": 1,
+              "insert": [
+                "\t\t\tfloat width = value * Width;\n"
+              ]
+            },
+            {
+              "start": 221,
+              "remove": 1,
+              "insert": [
+                "\t\t\tMove_Vertex(3, width + Position.X, Position.Y - Height, 0);\n"
+              ]
+            },
+            {
+              "start": 232,
+              "remove": 3,
+              "insert": [
+                "\t\t\tfloat width = value * Width;\n",
+                "\t\t\tMove_Vertex(0, Position.X + Width - width, Position.Y, 0);\n",
+                "\t\t\tMove_Vertex(2, Position.X + Width - width, Position.Y - Height, 0);\n"
+              ]
+            },
+            {
+              "start": 245,
+              "remove": 3,
+              "insert": [
+                "\t\t\tfloat height = value * Height;\n",
+                "\t\t\tMove_Vertex(0, Position.X, Position.Y - Height + height, 0);\n",
+                "\t\t\tMove_Vertex(1, Width + Position.X, Position.Y - Height + height, 0);\n"
+              ]
+            },
+            {
+              "start": 258,
+              "remove": 1,
+              "insert": [
+                "\t\t\tfloat height = value * Height;\n"
+              ]
+            },
+            {
+              "start": 260,
+              "remove": 1,
+              "insert": [
+                "\t\t\tMove_Vertex(3, Width + Position.X, Position.Y - height, 0);\n"
+              ]
+            }
+          ]
+        },
+        "app/client/gauge3d.h": {
+          "sha256": "ce04788c3e867f06a0d217edfe3126289d20aa6a171e6dbd40c3703434107504",
+          "edits": [
+            {
+              "start": 58,
+              "remove": 1,
+              "insert": [
+                "\tconst float Rate;\t\t\t\t\t// +0x100: per millisecond  // NAME 3 agree qwen+sonnet; was Speed: the AccelClass rate\n"
+              ]
+            },
+            {
+              "start": 61,
+              "remove": 1,
+              "insert": [
+                "\tconst float Width;             // +0x11C  // NAME 2: horizontal extent of the gauge\n",
+                "\tconst float Height;            // +0x120  // NAME 2: vertical extent of the gauge\n"
+              ]
+            }
+          ]
+        }
+      },
+      "masked_instruction_residue": 0,
+      "raw_instruction_residue": 0,
+      "existing_pair_count": 115,
+      "primary_raw_residue": 0,
+      "clone_raw_residue": 0,
+      "render_raw_residue": 0
+    },
+    {
+      "name": "final-mutable",
+      "purpose": "Minimal exact source candidate isolating const qualification. Retain prior mutability if explicit Value construction and scalar dimension representation alone suffice; verify Clone and all original pairs.",
+      "files": {
+        "app/client/gauge3d.cpp": {
+          "sha256": "36fdb85ad7101fab9f10bc164ad26384ee00cec0b7a27cadb2263e5bbda609f0",
+          "edits": [
+            {
+              "start": 20,
+              "remove": 2,
+              "insert": [
+                "\tWidth(rect.Z),\n",
+                "\tHeight(rect.W),\n"
+              ]
+            },
+            {
+              "start": 48,
+              "remove": 3,
+              "insert": [
+                "\tVertex(Position.X + Width, Position.Y, 0, 0, 0);\n",
+                "\tVertex(Position.X, Position.Y - Height, 0, 0, 0);\n",
+                "\tVertex(Position.X + Width, Position.Y - Height, 0, 0, 0);\n"
+              ]
+            },
+            {
+              "start": 161,
+              "remove": 2,
+              "insert": []
+            },
+            {
+              "start": 166,
+              "remove": 1,
+              "insert": [
+                "\tValue(),\n",
+                "\tWidth(src.Width),\n",
+                "\tHeight(src.Height)\n"
+              ]
+            },
+            {
+              "start": 219,
+              "remove": 1,
+              "insert": [
+                "\t\t\tfloat width = value * Width;  // NAME 2 builder: filled horizontal span\n"
+              ]
+            },
+            {
+              "start": 221,
+              "remove": 1,
+              "insert": [
+                "\t\t\tMove_Vertex(3, width + Position.X, Position.Y - Height, 0);\n"
+              ]
+            },
+            {
+              "start": 232,
+              "remove": 3,
+              "insert": [
+                "\t\t\tfloat width = value * Width;  // NAME 2 builder: filled horizontal span\n",
+                "\t\t\tMove_Vertex(0, Position.X + Width - width, Position.Y, 0);\n",
+                "\t\t\tMove_Vertex(2, Position.X + Width - width, Position.Y - Height, 0);\n"
+              ]
+            },
+            {
+              "start": 245,
+              "remove": 3,
+              "insert": [
+                "\t\t\tfloat height = value * Height;  // NAME 2 builder: filled vertical span\n",
+                "\t\t\tMove_Vertex(0, Position.X, Position.Y - Height + height, 0);\n",
+                "\t\t\tMove_Vertex(1, Width + Position.X, Position.Y - Height + height, 0);\n"
+              ]
+            },
+            {
+              "start": 258,
+              "remove": 1,
+              "insert": [
+                "\t\t\tfloat height = value * Height;  // NAME 2 builder: filled vertical span\n"
+              ]
+            },
+            {
+              "start": 260,
+              "remove": 1,
+              "insert": [
+                "\t\t\tMove_Vertex(3, Width + Position.X, Position.Y - height, 0);\n"
+              ]
+            },
+            {
+              "start": 342,
+              "remove": 3,
+              "insert": [
+                "**\ttime). The copy constructor initializes Value and copies Rate, Width and Height. Clone calls the copy\n",
+                "**\tconstructor at 0x6D9980. Class_ID 0x1000B (0x6D9930) and the deleting destructor (0x6D9950) are inline;\n"
+              ]
+            }
+          ]
+        },
+        "app/client/gauge3d.h": {
+          "sha256": "9b53946a2ac90b6db88ba93b2cf20e595114177d5eb3a2e1e296c4d9a0e82cc6",
+          "edits": [
+            {
+              "start": 61,
+              "remove": 1,
+              "insert": [
+                "\tfloat Width;\t\t\t\t\t// +0x11C  // NAME 2 builder: horizontal extent of the gauge\n",
+                "\tfloat Height;\t\t\t\t\t// +0x120  // NAME 2 builder: vertical extent of the gauge\n"
+              ]
+            }
+          ]
+        }
+      },
+      "masked_instruction_residue": 0,
+      "raw_instruction_residue": 0,
+      "existing_pair_count": 115,
+      "primary_raw_residue": 0,
+      "clone_raw_residue": 0,
+      "render_raw_residue": 0
+    }
+  ]
+}
