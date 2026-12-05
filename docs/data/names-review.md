@@ -7,11 +7,11 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 
 | Score | Meaning | Names | Of them in the old form |
 |---|---|---|---|
-| 5 | the client names it (a string, RTTI, an assert, `__FILE__`, the thunk order) | 3768 | 644 |
+| 5 | the client names it (a string, RTTI, an assert, `__FILE__`, the thunk order) | 3774 | 644 |
 | 4 | unused | 0 | 0 |
 | 3 | two models agree, and the name follows the conventions | 6137 | 0 |
-| 2 | one namer's description of what it is or does | 9411 | 3076 |
-| 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 17367 | 4739 |
+| 2 | one namer's description of what it is or does | 9476 | 3073 |
+| 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 17373 | 4739 |
 
 ## For review (score 3 and below)
 
@@ -17377,12 +17377,18 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown04` | `app/wwudp/cordmgr.cpp:105` | untagged neutral name |
 | 1 | `Unknown08` | `app/wwudp/cordmgr.cpp:105` | untagged neutral name |
 | 1 | `Unknown24` | `app/wwudp/cordmgr.cpp:180` | untagged neutral name |
-| 1 | `unknown` | `app/wwudp/cordmgr.cpp:267` | untagged neutral name |
+| 1 | `unknown` | `app/wwudp/cordmgr.cpp:280` | untagged neutral name |
+| 1 | `ignored` | `app/wwudp/cordmgr.cpp:1429` | neutral: CordAck2Packet::Unknown04, read, swapped and dropped |
 | 1 | `Unknown04` | `app/wwudp/cordmgr.h:78` | neutral: read and ignored in Process_ACK2_Packet |
 | 1 | `Unknown08` | `app/wwudp/cordmgr.h:88` | untagged neutral name |
 | 1 | `Unknown0C` | `app/wwudp/cordmgr.h:89` | untagged neutral name |
 | 1 | `Unknown24` | `app/wwudp/cordmgr.h:128` | untagged neutral name |
-| 1 | `unknown` | `app/wwudp/cordmgr.h:151` | untagged neutral name |
+| 1 | `unknown` | `app/wwudp/cordmgr.h:157` | neutral: parameter of type |
+| 1 | `unknown` | `app/wwudp/cordmgr.h:158` | neutral: parameter of Process_SYN1_Packet |
+| 1 | `unknown` | `app/wwudp/cordmgr.h:159` | neutral: parameter of Process_SYN2_Packet |
+| 1 | `unknown` | `app/wwudp/cordmgr.h:160` | neutral: parameter of Process_ACK1_Packet |
+| 1 | `unknown` | `app/wwudp/cordmgr.h:161` | neutral: parameter of Process_ACK2_Packet |
+| 1 | `unknown` | `app/wwudp/cordmgr.h:172` | neutral: parameter of Process_Go_Away_Packet |
 | 1 | `unknown_cordmsg.cpp` | `app/wwudp/unknown_cordmsg.cpp:12` | PROVISIONAL file name (no assert or __FILE__ names the object) |
 | 2 | `ambientsoundmanager.h` | `app/audio/ambientsoundmanager.h:5` | ambientsoundmanager.cpp is the client's; header name assumed |
 | 2 | `AmbientSoundManagerClass` | `app/audio/ambientsoundmanager.h:23` | d24: class-from-file (D24) for audio/ambientsoundmanager.cpp (P-L18-2) |
@@ -26720,15 +26726,52 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `CLOSE_ASKED` | `app/wwudp/cordcon.h:310` | close() called |
 | 2 | `CLOSE_SENT` | `app/wwudp/cordcon.h:311` | "CLOSE" sent, waiting for its ack |
 | 2 | `PEER_CLOSING` | `app/wwudp/cordcon.h:312` | the peer's datagram had CordHeader::FLAG_CLOSING |
-| 2 | `data_count` | `app/wwudp/cordmgr.cpp:262` | builder |
-| 2 | `i` | `app/wwudp/cordmgr.cpp:262` | builder |
-| 2 | `type` | `app/wwudp/cordmgr.cpp:297` | builder: the datagram's first byte |
-| 2 | `local` | `app/wwudp/cordmgr.cpp:322` | builder: the socket's own address |
+| 2 | `syn1` | `app/wwudp/cordmgr.cpp:224` | builder |
+| 2 | `session` | `app/wwudp/cordmgr.cpp:227` | builder |
+| 2 | `port` | `app/wwudp/cordmgr.cpp:230` | builder |
+| 2 | `syn2` | `app/wwudp/cordmgr.cpp:235` | builder |
+| 2 | `protocol` | `app/wwudp/cordmgr.cpp:237` | builder |
+| 2 | `session` | `app/wwudp/cordmgr.cpp:239` | builder |
+| 2 | `word` | `app/wwudp/cordmgr.cpp:242` | builder |
+| 2 | `encrypted` | `app/wwudp/cordmgr.cpp:249` | builder |
+| 2 | `n` | `app/wwudp/cordmgr.cpp:250` | builder |
+| 2 | `data_count` | `app/wwudp/cordmgr.cpp:275` | builder |
+| 2 | `i` | `app/wwudp/cordmgr.cpp:275` | builder |
+| 2 | `type` | `app/wwudp/cordmgr.cpp:310` | builder: the datagram's first byte |
+| 2 | `taken` | `app/wwudp/cordmgr.cpp:311` | builder: a Process_* took the datagram |
+| 2 | `local` | `app/wwudp/cordmgr.cpp:335` | builder: the socket's own address |
 | 2 | `answered` | `app/wwudp/cordmgr.cpp:624` | builder: the type the go-away answers |
+| 2 | `pkt` | `app/wwudp/cordmgr.cpp:665` | builder |
+| 2 | `ip` | `app/wwudp/cordmgr.cpp:666` | builder |
+| 2 | `port` | `app/wwudp/cordmgr.cpp:667` | builder |
+| 2 | `type` | `app/wwudp/cordmgr.cpp:669` | builder |
+| 2 | `session` | `app/wwudp/cordmgr.cpp:670` | builder |
+| 2 | `address` | `app/wwudp/cordmgr.cpp:1144` | builder |
 | 2 | `reply` | `app/wwudp/cordmgr.cpp:1290` | builder: reply: a stand-in for the dropped block's locals (the sample's funclet offset) |
-| 2 | `reply` | `app/wwudp/cordmgr.cpp:1309` | builder: reply: a stand-in for the dropped block's locals (the sample's funclet offset) |
-| 2 | `Cord_Put_Short` | `app/wwudp/cordmgr.cpp:1589` | what it does |
-| 2 | `Cord_Put_Long` | `app/wwudp/cordmgr.cpp:1590` | what it does |
+| 2 | `syn1` | `app/wwudp/cordmgr.cpp:1295` | builder |
+| 2 | `reply` | `app/wwudp/cordmgr.cpp:1310` | builder: reply: a stand-in for the dropped block's locals (the sample's funclet offset) |
+| 2 | `syn2` | `app/wwudp/cordmgr.cpp:1315` | builder |
+| 2 | `hdr` | `app/wwudp/cordmgr.cpp:1337` | builder |
+| 2 | `type` | `app/wwudp/cordmgr.cpp:1338` | builder |
+| 2 | `protocol` | `app/wwudp/cordmgr.cpp:1339` | builder |
+| 2 | `session` | `app/wwudp/cordmgr.cpp:1340` | builder |
+| 2 | `word1` | `app/wwudp/cordmgr.cpp:1342` | builder |
+| 2 | `word2` | `app/wwudp/cordmgr.cpp:1344` | builder |
+| 2 | `mlen` | `app/wwudp/cordmgr.cpp:1348` | builder |
+| 2 | `offset` | `app/wwudp/cordmgr.cpp:1350` | builder |
+| 2 | `elen` | `app/wwudp/cordmgr.cpp:1358` | builder |
+| 2 | `ack2` | `app/wwudp/cordmgr.cpp:1424` | builder |
+| 2 | `type` | `app/wwudp/cordmgr.cpp:1425` | builder |
+| 2 | `protocol` | `app/wwudp/cordmgr.cpp:1426` | builder |
+| 2 | `session` | `app/wwudp/cordmgr.cpp:1427` | builder |
+| 2 | `port` | `app/wwudp/cordmgr.cpp:1431` | builder |
+| 2 | `word` | `app/wwudp/cordmgr.cpp:1433` | builder |
+| 2 | `Cord_Put_Short` | `app/wwudp/cordmgr.cpp:1602` | builder: what it does |
+| 2 | `p` | `app/wwudp/cordmgr.cpp:1602` | builder: parameter of Cord_Put_Short |
+| 2 | `value` | `app/wwudp/cordmgr.cpp:1602` | builder: parameter of Cord_Put_Short |
+| 2 | `Cord_Put_Long` | `app/wwudp/cordmgr.cpp:1603` | builder: what it does |
+| 2 | `p` | `app/wwudp/cordmgr.cpp:1603` | builder: parameter of Cord_Put_Long |
+| 2 | `value` | `app/wwudp/cordmgr.cpp:1603` | builder: parameter of Cord_Put_Long |
 | 2 | `cordmgr.h` | `app/wwudp/cordmgr.h:29` | d24: header name assumed from the client's cordmgr.cpp |
 | 2 | `CordSyn1Packet` | `app/wwudp/cordmgr.h:45` | builder: 4-byte SYN1 wire packet |
 | 2 | `Type` | `app/wwudp/cordmgr.h:47` | builder: CORD_SYN1 |
@@ -26772,21 +26815,49 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `Ack1Word1` | `app/wwudp/cordmgr.h:124` | builder: +0x0C ACK1's bytes 4-7, sent back in SYN2 |
 | 2 | `Ack1Word2` | `app/wwudp/cordmgr.h:125` | builder: +0x10 ACK1's bytes 8-11, sent back in SYN2 |
 | 2 | `State` | `app/wwudp/cordmgr.h:131` | builder: +0x30 a CordConnectingClass::STATE |
-| 2 | `Init` | `app/wwudp/cordmgr.h:147` | what it does |
-| 2 | `Connect` | `app/wwudp/cordmgr.h:162` | what it does |
-| 2 | `Process_Zero_Read` | `app/wwudp/cordmgr.h:174` | what it does |
-| 2 | `Pending_Messages` | `app/wwudp/cordmgr.h:178` | what it counts |
-| 2 | `Wait` | `app/wwudp/cordmgr.h:180` | what it does |
-| 2 | `Find_Connection` | `app/wwudp/cordmgr.h:183` | what it does |
-| 2 | `Listen` | `app/wwudp/cordmgr.h:186` | what it does |
-| 2 | `Unlisten` | `app/wwudp/cordmgr.h:187` | what it does |
-| 2 | `Set_Buffers` | `app/wwudp/cordmgr.h:190` | what it does |
-| 2 | `Cancel_Connect` | `app/wwudp/cordmgr.h:193` | what it does |
-| 2 | `Add_Connection` | `app/wwudp/cordmgr.h:198` | what it does |
-| 2 | `port3` | `app/wwudp/cordmgr.h:201` | the parameters (the name is the client's profile string) |
-| 2 | `Protocol_` | `app/wwudp/cordmgr.h:203` | builder: +0x00 the handshake's second byte (0x14 in the captures) |
-| 2 | `NextSession_` | `app/wwudp/cordmgr.h:205` | builder: +0x08 the next session id (+0x1337 each time) |
-| 2 | `Releases_` | `app/wwudp/cordmgr.h:208` | +0x1C connections to free (Release, Pump_Releases) |
+| 2 | `Init` | `app/wwudp/cordmgr.h:148` | what it does |
+| 2 | `data` | `app/wwudp/cordmgr.h:157` | builder: parameter of type |
+| 2 | `len` | `app/wwudp/cordmgr.h:157` | builder: parameter of type |
+| 2 | `from` | `app/wwudp/cordmgr.h:157` | builder: parameter of type |
+| 2 | `socket` | `app/wwudp/cordmgr.h:157` | builder: parameter of type |
+| 2 | `type` | `app/wwudp/cordmgr.h:157` | builder: parameter of type |
+| 2 | `data` | `app/wwudp/cordmgr.h:158` | builder: parameter of Process_SYN1_Packet |
+| 2 | `len` | `app/wwudp/cordmgr.h:158` | builder: parameter of Process_SYN1_Packet |
+| 2 | `from` | `app/wwudp/cordmgr.h:158` | builder: parameter of Process_SYN1_Packet |
+| 2 | `socket` | `app/wwudp/cordmgr.h:158` | builder: parameter of Process_SYN1_Packet |
+| 2 | `data` | `app/wwudp/cordmgr.h:159` | builder: parameter of Process_SYN2_Packet |
+| 2 | `len` | `app/wwudp/cordmgr.h:159` | builder: parameter of Process_SYN2_Packet |
+| 2 | `from` | `app/wwudp/cordmgr.h:159` | builder: parameter of Process_SYN2_Packet |
+| 2 | `socket` | `app/wwudp/cordmgr.h:159` | builder: parameter of Process_SYN2_Packet |
+| 2 | `data` | `app/wwudp/cordmgr.h:160` | builder: parameter of Process_ACK1_Packet |
+| 2 | `len` | `app/wwudp/cordmgr.h:160` | builder: parameter of Process_ACK1_Packet |
+| 2 | `from` | `app/wwudp/cordmgr.h:160` | builder: parameter of Process_ACK1_Packet |
+| 2 | `socket` | `app/wwudp/cordmgr.h:160` | builder: parameter of Process_ACK1_Packet |
+| 2 | `data` | `app/wwudp/cordmgr.h:161` | builder: parameter of Process_ACK2_Packet |
+| 2 | `len` | `app/wwudp/cordmgr.h:161` | builder: parameter of Process_ACK2_Packet |
+| 2 | `from` | `app/wwudp/cordmgr.h:161` | builder: parameter of Process_ACK2_Packet |
+| 2 | `socket` | `app/wwudp/cordmgr.h:161` | builder: parameter of Process_ACK2_Packet |
+| 2 | `Connect` | `app/wwudp/cordmgr.h:165` | what it does |
+| 2 | `data` | `app/wwudp/cordmgr.h:172` | builder: parameter of Process_Go_Away_Packet |
+| 2 | `len` | `app/wwudp/cordmgr.h:172` | builder: parameter of Process_Go_Away_Packet |
+| 2 | `from` | `app/wwudp/cordmgr.h:172` | builder: parameter of Process_Go_Away_Packet |
+| 2 | `socket` | `app/wwudp/cordmgr.h:172` | builder: parameter of Process_Go_Away_Packet |
+| 2 | `Process_Zero_Read` | `app/wwudp/cordmgr.h:179` | what it does |
+| 2 | `Pending_Messages` | `app/wwudp/cordmgr.h:183` | what it counts |
+| 2 | `Wait` | `app/wwudp/cordmgr.h:185` | what it does |
+| 2 | `Find_Connection` | `app/wwudp/cordmgr.h:188` | what it does |
+| 2 | `Listen` | `app/wwudp/cordmgr.h:191` | what it does |
+| 2 | `Unlisten` | `app/wwudp/cordmgr.h:192` | what it does |
+| 2 | `Set_Buffers` | `app/wwudp/cordmgr.h:195` | what it does |
+| 2 | `Cancel_Connect` | `app/wwudp/cordmgr.h:198` | what it does |
+| 2 | `Add_Connection` | `app/wwudp/cordmgr.h:203` | builder: what it does |
+| 2 | `c` | `app/wwudp/cordmgr.h:203` | builder: parameter of Add_Connection |
+| 2 | `i` | `app/wwudp/cordmgr.h:203` | builder: parameter of Add_Connection |
+| 2 | `con` | `app/wwudp/cordmgr.h:203` | builder: parameter of Add_Connection |
+| 2 | `port3` | `app/wwudp/cordmgr.h:206` | the parameters (the name is the client's profile string) |
+| 2 | `Protocol_` | `app/wwudp/cordmgr.h:208` | builder: +0x00 the handshake's second byte (0x14 in the captures) |
+| 2 | `NextSession_` | `app/wwudp/cordmgr.h:210` | builder: +0x08 the next session id (+0x1337 each time) |
+| 2 | `Releases_` | `app/wwudp/cordmgr.h:213` | +0x1C connections to free (Release, Pump_Releases) |
 | 2 | `Reset_Channel` | `app/wwudp/unknown_84df30.cpp:17` | builder: Reset's body |
 | 2 | `c` | `app/wwudp/unknown_84df30.cpp:17` | builder: parameter of Reset_Channel |
 | 2 | `p` | `app/wwudp/unknown_84df30.cpp:76` | builder: the node read and its position |
@@ -32926,9 +32997,9 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 3 | `CloseSeq_` | `app/wwudp/cordcon.h:316` | agree qwen+sonnet: +0xB4 |
 | 3 | `IsServer_` | `app/wwudp/cordcon.h:317` | agree qwen+sonnet: +0xB8 |
 | 3 | `Cord_SHA` | `app/wwudp/cordmgr.h:40` | agree qwen+sonnet: placeholder |
-| 3 | `Send_Go_Away` | `app/wwudp/cordmgr.h:171` | agree qwen+sonnet: what it sends |
-| 3 | `Release` | `app/wwudp/cordmgr.h:176` | agree qwen+sonnet: after Pump_Releases |
-| 3 | `ServerKey` | `app/wwudp/cordmgr.h:215` | agree qwen+sonnet; was KeyPair: what it holds |
+| 3 | `Send_Go_Away` | `app/wwudp/cordmgr.h:176` | agree qwen+sonnet: what it sends |
+| 3 | `Release` | `app/wwudp/cordmgr.h:181` | agree qwen+sonnet: after Pump_Releases |
+| 3 | `ServerKey` | `app/wwudp/cordmgr.h:220` | agree qwen+sonnet; was KeyPair: what it holds |
 | 3 | `LastAckRound` | `app/wwudp/unknown_85bf30.cpp:83` | agree qwen+sonnet; was AckRound: 0xBB1DB4 |
 | 3 | `LastLossRound` | `app/wwudp/unknown_85bf30.cpp:134` | agree qwen+sonnet; was LossRound: 0xBB1DBC |
 | 3 | `LastRateLimitTime` | `app/wwudp/unknown_85bf30.cpp:160` | agree qwen+sonnet; was LimitedAt: 0xBF4120 when the rate limit last held a send back |
@@ -32949,7 +33020,7 @@ The thunk order: retail's decorated name hashes into its slot of LINK's thunk ta
 | thunk A | 393 |
 | thunk B | 4 |
 | thunk C | 29 |
-| thunk confirmed | 1792 |
+| thunk confirmed | 1798 |
 | thunk confirmed agree qwen+sonnet | 1 |
 | thunk confirmed builder | 3 |
 | thunk probable | 459 |
