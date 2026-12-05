@@ -1071,8 +1071,8 @@ void ManufacturingInterface::Start_Manufacture()
 bool ManufacturingInterface::Is_Category_Empty(UIManuNodeClass *tree, int a)
 {
 	if (tree) {
-		UIManuLevel1Class *level1 = tree->Unknown084[a];
-		int count = level1->Unknown1A8.size();
+		DeltaPrimaryCategoryClass *level1 = ((const UIManuCategoriesClass *)tree)->Get_Item(a);	// NAME 2 builder: selected primary category
+		int count = level1->Categories.Get_Size();	// NAME 2 builder: child category count
 		for (int i = 0; i < count; i++) {
 			if (!Is_Subcategory_Empty(tree, a, i)) {
 				return(false);
@@ -1086,8 +1086,8 @@ bool ManufacturingInterface::Is_Category_Empty(UIManuNodeClass *tree, int a)
 bool ManufacturingInterface::Is_Subcategory_Empty(UIManuNodeClass *tree, int a, int b)
 {
 	if (tree) {
-		UIManuLevel2Class *level2 = tree->Unknown084[a]->Unknown1A8[b];
-		int count = level2->Unknown230.size();
+		ItemCategoryData *level2 = ((const UIManuCategoriesClass *)tree)->Get_Item(a)->Categories.Get_Item(b);	// NAME 2 builder: selected category
+		int count = level2->Subcategories.Get_Size();	// NAME 2 builder: child subcategory count
 		for (int i = 0; i < count; i++) {
 			if (!Unknown_5B3D70(tree, a, b, i)) {
 				return(false);
@@ -1101,10 +1101,11 @@ bool ManufacturingInterface::Is_Subcategory_Empty(UIManuNodeClass *tree, int a, 
 bool ManufacturingInterface::Unknown_5B3D70(UIManuNodeClass *tree, int a, int b, int c)  // NAME 1 neutral
 {
 	if (tree) {
-		UIManuItemClass *item = tree->Unknown084[a]->Unknown1A8[b]->Unknown230[c];
-		int count3 = item->Unknown084.size();
+		int count3 = ((const UIManuCategoriesClass *)tree)->Get_Item(a)->Categories.Get_Item(b)	// NAME 2 builder: selected subcategory child count
+			->Subcategories.Get_Item(c)->Get_Size();
 		for (int k = 0; k < count3; k++) {
-			if (item->Unknown230) {
+			if (((const UIManuCategoriesClass *)tree)->Get_Item(a)->Categories.Get_Item(b)
+				->Subcategories.Get_Item(c)->Visible.Get_Value()) {
 				return(false);
 			}
 		}
@@ -1112,84 +1113,83 @@ bool ManufacturingInterface::Unknown_5B3D70(UIManuNodeClass *tree, int a, int b,
 	return(true);
 }
 
-// NOT EXACT: inline budget (the find out of line as the client's, 0x5467F0; the first two passes are 0x5B3B90 / 0x5B3CA0 inlined, calling 0x5B3CA0 / 0x5B3D70 as the client; left: the third pass's inlined 0x5B3D70, whose vector size the client calls out of line) (0x5B3E00)
+// 0x5B3E00: advance through the manufacturing category levels while each has a single visible choice.
 void ManufacturingInterface::Unknown_5B3E00()
 {
-
-	const UIManuCategoriesClass *categories = Find_Valid<UIManuCategoriesClass>(TargetAuxData, "PrimaryCategories");	// NAME 2 builder: the 'PrimaryCategories' field, when set
+	const DeltaItemArrayClass<DeltaPrimaryCategoryClass> *categories =	// NAME 2 builder: the 'PrimaryCategories' field, when set
+		Find_Valid<DeltaItemArrayClass<DeltaPrimaryCategoryClass> >(TargetAuxData, "PrimaryCategories");
 	if (!categories) {
 		return;
 	}
 	UIManuNodeClass *tree = (UIManuNodeClass *)categories;
 	int found = 0;
-	int pick = -1;
-	int count = tree->Unknown084.size();
-	for (int a = 0; a < count; a++) {
-		if (!Is_Category_Empty(tree, a)) {
-			found++;
-			pick = a;
+	int count;	// NAME 2 builder: number of entries at the current category level
+	{
+		int pick = -1;	// NAME 2 builder: the selected index at this level
+		count = categories->Get_Size();
+		for (int a = 0; a < count; a++) {	// NAME 1 neutral [a]: existing primary-category scan index
+			if (!Is_Category_Empty(tree, a)) {
+				found++;
+				pick = a;
+			}
 		}
+
+		if (found == 0) {
+			Unknown0B80[0] = -2;
+			return;
+		}
+		if (found != 1) {
+			return;
+		}
+		CurrentLevel = 0;
+		Unknown_5B2BD0(true);
+		Unknown0B80[0] = pick;
+		Update_Category_Icon(0);
 	}
-
-
-
-
-	if (found == 0) {
-		Unknown0B80[0] = -2;
-		return;
-	}
-	if (found != 1) {
-		return;
-	}
-	CurrentLevel = 0;
-	Unknown_5B2BD0(true);
-	Unknown0B80[0] = pick;
-	Update_Category_Icon(0);
 	CurrentLevel = 1;
 	Update_Filter_Buttons();
-	pick = -1;
-	found = 0;
-	count = tree->Unknown084[Unknown0B80[0]]->Unknown1A8.size();
+	{
+		int pick = -1;	// NAME 2 builder: the selected index at this level
+		found = 0;
+		count = categories->Get_Item(Unknown0B80[0])->Categories.Get_Size();
 
-
-
-	for (int b = 0; b < count; b++) {
-		if (!Is_Subcategory_Empty(tree, Unknown0B80[0], b)) {
-			found++;
-			pick = b;
+		for (int b = 0; b < count; b++) {	// NAME 1 neutral [b]: existing category scan index
+			if (!Is_Subcategory_Empty(tree, Unknown0B80[0], b)) {
+				found++;
+				pick = b;
+			}
 		}
+
+
+		if (found != 1) {
+			return;
+		}
+		Unknown_5B2BD0(true);
+		Unknown0B80[1] = pick;
+		Update_Category_Icon(1);
 	}
-
-
-
-
-
-	if (found != 1) {
-		return;
-	}
-	Unknown_5B2BD0(true);
-	Unknown0B80[1] = pick;
-	Update_Category_Icon(1);
 	CurrentLevel = 2;
 	Update_Filter_Buttons();
-	pick = -1;
-	found = 0;
-	count = tree->Unknown084[Unknown0B80[0]]->Unknown1A8[Unknown0B80[1]]->Unknown230.size();
+	{
+		int pick = -1;	// NAME 2 builder: the selected index at this level
+		found = 0;
+		count = categories->Get_Item(Unknown0B80[0])->Categories.Get_Item(Unknown0B80[1])
+			->Subcategories.Get_Size();
 
 
-
-	for (int c = 0; c < count; c++) {
-		if (!Unknown_5B3D70(tree, Unknown0B80[0], Unknown0B80[1], c)) {
-			pick = c;
-			found++;
+		for (int c = 0; c < count; c++) {	// NAME 1 neutral [c]: existing subcategory scan index
+			if (!Unknown_5B3D70(tree, Unknown0B80[0], Unknown0B80[1], c)) {
+				pick = c;
+				found++;
+			}
 		}
+		if (found != 1) {
+			return;
+		}
+		Unknown_5B2BD0(true);
+		Unknown0B80[2] = pick;
+		Update_Category_Icon(2);
 	}
-	if (found != 1) {
-		return;
-	}
-	Unknown_5B2BD0(true);
-	Unknown0B80[2] = pick;
-	Update_Category_Icon(2);
 	CurrentLevel = 3;
 	Update_Filter_Buttons();
 	Unknown_5B2FE0();
@@ -1867,7 +1867,7 @@ void ManufacturingInterface::Unknown_5B6D30()
 **	FAIL_IFs 1517-1529, its static 'Unknown Item' string destroyed by 0x5B5FF0) and 0x5B6060 (the Validity's message)
 **	are defined before it, and the client emits them after it.
 **	The constructor, destructor, slots +0x54 / +0x58 / +0x5C / +0x60 / +0x68, 0x5B2480, 0x5B2BD0,
-**	0x5B3E00, 0x5B4680, 0x5B4850, 0x5B4B10, 0x5B5320 and 0x5B67C0 compile but are not exact (see their NOT
+**	0x5B4680, 0x5B4850, 0x5B4B10, 0x5B5320 and 0x5B67C0 compile but are not exact (see their NOT
 **	EXACT notes; most are the client's inline budget: it calls finds, casts or the tree checks out of line where this
 **	compile inlines them). The static __int64 0x5AF9D0 initialises is the filter request interval.
 */

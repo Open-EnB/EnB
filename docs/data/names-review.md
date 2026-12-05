@@ -10,8 +10,8 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 5 | the client names it (a string, RTTI, an assert, `__FILE__`, the thunk order) | 3762 | 644 |
 | 4 | unused | 0 | 0 |
 | 3 | two models agree, and the name follows the conventions | 6138 | 0 |
-| 2 | one namer's description of what it is or does | 9285 | 3046 |
-| 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 17368 | 4740 |
+| 2 | one namer's description of what it is or does | 9294 | 3046 |
+| 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 17371 | 4740 |
 
 ## For review (score 3 and below)
 
@@ -9972,6 +9972,9 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown2F4` | `app/client/ui_manu.cpp:1065` | untagged neutral name |
 | 1 | `Unknown4C5` | `app/client/ui_manu.cpp:1066` | untagged neutral name |
 | 1 | `ManufacturingInterface::Unknown_5B3D70` | `app/client/ui_manu.cpp:1101` | neutral |
+| 1 | `a` | `app/client/ui_manu.cpp:1130` | neutral: existing primary-category scan index |
+| 1 | `b` | `app/client/ui_manu.cpp:1156` | neutral: existing category scan index |
+| 1 | `c` | `app/client/ui_manu.cpp:1180` | neutral: existing subcategory scan index |
 | 1 | `Unknown_All_Levels_Checked` | `app/client/ui_manu.cpp:1295` | untagged neutral name |
 | 1 | `ManufacturingInterface::Unknown_5B4B10` | `app/client/ui_manu.cpp:1452` | neutral |
 | 1 | `unknown_item` | `app/client/ui_manu.cpp:1516` | untagged neutral name |
@@ -21487,7 +21490,16 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `list` | `app/client/ui_manu.cpp:997` | builder: the 'PreviousAttempts' list, when set |
 | 2 | `list` | `app/client/ui_manu.cpp:1012` | builder: the 'PreviousAttempts' list, when set |
 | 2 | `list` | `app/client/ui_manu.cpp:1034` | builder: the list shown, when set |
+| 2 | `level1` | `app/client/ui_manu.cpp:1074` | builder: selected primary category |
+| 2 | `count` | `app/client/ui_manu.cpp:1075` | builder: child category count |
+| 2 | `level2` | `app/client/ui_manu.cpp:1089` | builder: selected category |
+| 2 | `count` | `app/client/ui_manu.cpp:1090` | builder: child subcategory count |
+| 2 | `count3` | `app/client/ui_manu.cpp:1104` | builder: selected subcategory child count |
 | 2 | `categories` | `app/client/ui_manu.cpp:1119` | builder: the 'PrimaryCategories' field, when set |
+| 2 | `count` | `app/client/ui_manu.cpp:1126` | builder: number of entries at the current category level |
+| 2 | `pick` | `app/client/ui_manu.cpp:1128` | builder: the selected index at this level |
+| 2 | `pick` | `app/client/ui_manu.cpp:1152` | builder: the selected index at this level |
+| 2 | `pick` | `app/client/ui_manu.cpp:1174` | builder: the selected index at this level |
 | 2 | `current` | `app/client/ui_manu.cpp:1255` | builder: the 'CurrentItemCategory' field, when set |
 | 2 | `categories` | `app/client/ui_manu.cpp:1257` | builder: the 'PrimaryCategories' field, when set |
 | 2 | `cost` | `app/client/ui_manu.cpp:1454` | builder |
