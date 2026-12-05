@@ -14484,11 +14484,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_846C90` | `app/common/optdlg.cpp:661` | the -MENU dialog; false ends the program |
 | 1 | `Unknown_846C90` | `app/common/optdlg.h:6` | neutral (D10) |
 | 1 | `Unknown_848810` | `app/common/pal_mgr.cpp:79` | untagged neutral name |
-| 1 | `Unknown_8488A0` | `app/common/pal_mgr.cpp:128` | untagged neutral name |
-| 1 | `Unknown_848A10` | `app/common/pal_mgr.cpp:137` | untagged neutral name |
-| 1 | `Unknown_848810` | `app/common/pal_mgr.h:18` | neutral (D10) |
-| 1 | `Unknown_8488A0` | `app/common/pal_mgr.h:19` | neutral (D10) |
-| 1 | `Unknown_848A10` | `app/common/pal_mgr.h:20` | neutral (D10) |
+| 1 | `Unknown_848810` | `app/common/pal_mgr.h:20` | neutral (D10) |
 | 1 | `ProfessionNames` | `app/common/prof.cpp:10` | what it holds |
 | 1 | `Unknown_849360` | `app/common/recustomization_cost.cpp:48` | untagged neutral name |
 | 1 | `Unknown_8493F0` | `app/common/recustomization_cost.cpp:57` | untagged neutral name |
@@ -17778,6 +17774,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `task` | `app/client/charview.cpp:299` | builder: the login task (KernelTaskClass slot +0x08) |
 | 2 | `tm` | `app/client/charview.cpp:368` | builder: the camera's transform |
 | 2 | `MAX_OFFSET` | `app/client/charview.cpp:1269` | builder: the FAIL_IFs' |
+| 2 | `color` | `app/client/charview.cpp:1383` | builder: the platform light's diffuse colour, the glow lifted toward 0.5 |
 | 2 | `charview.h` | `app/client/charview.h:17` | d24: the header of charview.cpp (its __FILE__ 'e:\build\beta\G\app\Client\charview.cpp') |
 | 2 | `CHARACTER_POPUP_MESSAGE` | `app/client/charview.h:45` | builder: the FAIL_IF's |
 | 2 | `CHARACTER_LASTVIEWMODE` | `app/client/charview.h:45` | builder: the FAIL_IF's |
@@ -20160,6 +20157,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `LogoffCommandStruct` | `app/client/sclient.cpp:2501` | what 0x74ABC0 does with an entry |
 | 2 | `LogoffCommands` | `app/client/sclient.cpp:2502` | what 0x74ABC0 sends for them |
 | 2 | `CampCommands` | `app/client/sclient.cpp:2503` | the command 0x74ABC0 refuses |
+| 2 | `red` | `app/client/sclient.cpp:2903` | builder |
 | 2 | `Unknown_Player_Avatar` | `app/client/sclient.cpp:3201` | what it does (the callers pass Get_Avatar_ID()) |
 | 2 | `reason` | `app/client/sclient.cpp:3442` | builder |
 | 2 | `quit` | `app/client/sclient.cpp:3443` | builder |
@@ -22521,6 +22519,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `rinfo` | `app/client/unknown_761c80.h:40` | builder: parameter of Customized_Render |
 | 2 | `Light` | `app/client/unknown_761c80.h:42` | its type |
 | 2 | `RSLRegistryClass` | `app/client/unknown_763e00.h:16` | d24: ClientClass +0x18 holds it, named RSLRegistry by mclient.cpp's G_ASSERT 'RSLRegistry' (l.83); class name by D24 (P-M1b-1) |
+| 2 | `clamped` | `app/client/unknown_764fd0.cpp:188` | builder: the colour clamped to 0..1, part by part in order |
 | 2 | `StarbaseAvatarClass` | `app/client/unknown_78a910.h:44` | builder: parameter of a |
 | 2 | `desc` | `app/client/unknown_78a910.h:44` | builder: parameter of a |
 | 2 | `env_maps` | `app/client/unknown_78a910.h:44` | builder: parameter of a |
@@ -23018,8 +23017,26 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `Connect` | `app/common/memconn.h:104` | what it does |
 | 2 | `nav_type_enum.h` | `app/common/nav_type_enum.h:7` | d24: header name assumed from nav_type_enum.cpp |
 | 2 | `optdlg.h` | `app/common/optdlg.h:3` | builder: named after optdlg.cpp, the file that defines it |
-| 2 | `Data` | `app/common/pal_mgr.cpp:13` | what it holds |
+| 2 | `Data` | `app/common/pal_mgr.cpp:14` | what it holds |
+| 2 | `Sample_Palette` | `app/common/pal_mgr.cpp:85` | builder: what it does (was a 3 agree qwen+sonnet) |
+| 2 | `pal` | `app/common/pal_mgr.cpp:85` | builder: parameter of Sample_Palette |
+| 2 | `u` | `app/common/pal_mgr.cpp:85` | builder: parameter of Sample_Palette |
+| 2 | `v` | `app/common/pal_mgr.cpp:85` | builder: parameter of Sample_Palette |
+| 2 | `rgb` | `app/common/pal_mgr.cpp:85` | builder: parameter of Sample_Palette |
+| 2 | `color` | `app/common/pal_mgr.cpp:102` | builder: the texel, its bytes stored blue, green, red |
+| 2 | `Sample_Public_Palette` | `app/common/pal_mgr.cpp:128` | builder; was Unknown_8488A0 |
+| 2 | `u` | `app/common/pal_mgr.cpp:128` | builder: parameter of Sample_Public_Palette |
+| 2 | `v` | `app/common/pal_mgr.cpp:128` | builder: parameter of Sample_Public_Palette |
+| 2 | `Sample_Secret_Palette` | `app/common/pal_mgr.cpp:137` | builder; was Unknown_848A10 |
+| 2 | `u` | `app/common/pal_mgr.cpp:137` | builder: parameter of Sample_Secret_Palette |
+| 2 | `v` | `app/common/pal_mgr.cpp:137` | builder: parameter of Sample_Secret_Palette |
 | 2 | `pal_mgr.h` | `app/common/pal_mgr.h:14` | d24: header name assumed from the client's pal_mgr.cpp |
+| 2 | `Sample_Public_Palette` | `app/common/pal_mgr.h:21` | builder; was Unknown_8488A0: the public palette's colour at (u, v); palette, rgb the FAIL_IF texts 'palette < 0', '!rgb' |
+| 2 | `u` | `app/common/pal_mgr.h:21` | builder: parameter of Sample_Public_Palette |
+| 2 | `v` | `app/common/pal_mgr.h:21` | builder: parameter of Sample_Public_Palette |
+| 2 | `Sample_Secret_Palette` | `app/common/pal_mgr.h:22` | builder; was Unknown_848A10: the secret palette's colour at (u, v); palette, rgb the FAIL_IF texts 'palette < 0', '!rgb' |
+| 2 | `u` | `app/common/pal_mgr.h:22` | builder: parameter of Sample_Secret_Palette |
+| 2 | `v` | `app/common/pal_mgr.h:22` | builder: parameter of Sample_Secret_Palette |
 | 2 | `prof.h` | `app/common/prof.h:17` | d24: header name assumed from the client's prof.cpp |
 | 2 | `ProfessionBitFieldType` | `app/common/prof.h:21` | builder: the client's Type_Name 'ProfessionBitFieldType' |
 | 2 | `race.h` | `app/common/race.h:17` | d24: header name assumed from the client's race.cpp |
@@ -26510,6 +26527,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `LandHorizonTable` | `app/shared/unknown_46c730.cpp:48` | builder: what it holds |
 | 2 | `LandDirectionX` | `app/shared/unknown_46c730.cpp:389` | the eight compass directions' unit vectors x (1 - 1/sqrt 2) mixes, per direction (0xAE97BC, 0xAE97DC) |
 | 2 | `Pack_Slope8` | `app/shared/unknown_46c730.cpp:393` | a horizon slope as the high bits of its float, saturating, and back (0x46EE60 / 0x46EEB0: 8 bits; 0x46EEE0 / 0x46EF30: |
+| 2 | `r` | `app/shared/unknown_46c730.cpp:1124` | builder |
 | 2 | `unknown_474530.cpp` | `app/shared/unknown_474530.cpp:52` | a quad's four corners at a height into the sea's vertex list. A macro: Render 0x474B30 inlines all 36 Adds and |
 | 2 | `unknown_474530.cpp` | `app/shared/unknown_474530.cpp:318` | the .dcb's first word (0x4795D0, 0x479A50) |
 | 2 | `LandDecorationRecordStruct` | `app/shared/unknown_474530.cpp:321` | a decoration as the .dcb keeps it, 0x20 bytes (0x479A50): no height, the reader puts it on the ground |
@@ -26520,6 +26538,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `ini` | `app/shared/unknown_480b10.h:30` | builder: parameter of SplineLightClass |
 | 2 | `name` | `app/shared/unknown_480b10.h:30` | builder: parameter of SplineLightClass |
 | 2 | `Save` | `app/shared/unknown_480b10.h:33` | what it does |
+| 2 | `rgb` | `app/shared/unknown_490900.cpp:33` | builder |
 | 2 | `BackgroundColor` | `app/shared/unknown_490900.h:31` | what Begin_Render gets (scriptedmovie.cpp) |
 | 2 | `AttribLinkModClass` | `app/shared/unknown_4dfbf0.h:26` | what it is |
 | 2 | `Src` | `app/shared/unknown_4dfbf0.h:37` | what it holds |
@@ -31458,12 +31477,11 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 3 | `Options_Dialog_Proc` | `app/common/optdlg.cpp:243` | agree qwen+sonnet; was Unknown_8472E0: neutral (D10), the options dialog's procedure (0x846C90's DialogBoxParam) |
 | 3 | `Server_Page_Proc` | `app/common/optdlg.cpp:491` | agree qwen+sonnet; was Unknown_8476C0: neutral (D10), the server page's procedure (servers.ini's list for -SERVER_ADDR) |
 | 3 | `browse_info` | `app/common/optdlg.cpp:550` | agree qwen+sonnet; was info: neutral |
-| 3 | `PaletteImageClass` | `app/common/pal_mgr.cpp:10` | agree qwen+sonnet; was Unknown848450Struct: neutral (D10): palette image width, height and BGR pixel buffer |
-| 3 | `Width` | `app/common/pal_mgr.cpp:11` | agree qwen+sonnet: what it holds |
-| 3 | `Height` | `app/common/pal_mgr.cpp:12` | agree qwen+sonnet: what it holds |
-| 3 | `Load_Palette_Image` | `app/common/pal_mgr.cpp:24` | agree qwen+sonnet; was Unknown_848450: neutral (D10) |
-| 3 | `Sample_Palette` | `app/common/pal_mgr.cpp:85` | agree qwen+sonnet: what it does |
-| 3 | `Load_Palettes` | `app/common/pal_mgr.h:17` | agree qwen+sonnet; was Unknown_848250: neutral (D10) |
+| 3 | `PaletteImageClass` | `app/common/pal_mgr.cpp:11` | agree qwen+sonnet; was Unknown848450Struct: neutral (D10): palette image width, height and BGR pixel buffer |
+| 3 | `Width` | `app/common/pal_mgr.cpp:12` | agree qwen+sonnet: what it holds |
+| 3 | `Height` | `app/common/pal_mgr.cpp:13` | agree qwen+sonnet: what it holds |
+| 3 | `Load_Palette_Image` | `app/common/pal_mgr.cpp:25` | agree qwen+sonnet; was Unknown_848450: neutral (D10) |
+| 3 | `Load_Palettes` | `app/common/pal_mgr.h:19` | agree qwen+sonnet; was Unknown_848250: neutral (D10) |
 | 3 | `ProfessionType` | `app/common/prof.h:20` | agree qwen+sonnet: the client's Type_Name 'ProfessionType' |
 | 3 | `RaceNames` | `app/common/race.cpp:10` | agree qwen+sonnet: what it holds |
 | 3 | `RaceType` | `app/common/race.h:20` | agree qwen+sonnet: the client's Type_Name 'RaceType' |

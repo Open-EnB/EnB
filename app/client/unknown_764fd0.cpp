@@ -185,10 +185,11 @@ Vector3 Unknown764FD0Class::Unknown_765DF0(int index)
 void Unknown764FD0Class::Set_Color(int index, const Vector3 &color)
 {
 	if (index < 24 && index >= 0) {
-		float red = WWMath::Clamp(color.X);
-		float green = WWMath::Clamp(color.Y);
-		float blue = WWMath::Clamp(color.Z);
-		Unknown00[index].Set(red, green, blue);
+		Vector3 clamped;	// NAME 2 builder: the colour clamped to 0..1, part by part in order
+		clamped.X = WWMath::Clamp(color.X);
+		clamped.Y = WWMath::Clamp(color.Y);
+		clamped.Z = WWMath::Clamp(color.Z);
+		Unknown00[index] = clamped;
 	}
 }
 
@@ -197,7 +198,7 @@ void Unknown764FD0Class::Set_Color(int index, const Vector3 &color)
 **	type, from the options' 'Color_*' entries (0x765010, SpaceClientClass::Init) and read by the chat window and SpaceClientClass
 **	0x750F70 (0x765DF0, white out of range). The client's object also holds 0x765540 (the colours back into the
 **	options: Find_Vector3 / Vector3OptionStruct::Set_Value 0x765BB0), 0x765BE0 (the default colours) and 0x765E40
-**	(one colour set, clamped to 0..1 through WWMath::Clamp; the three parts are read into locals first, in order),
+**	(one colour set, clamped to 0..1 through WWMath::Clamp; the three parts clamped into a local Vector3 first, in order),
 **	all three called by SpaceClientClass 0x747FA0 ('/resetcolor', '/setcolor'; B9-2, 2026-11-13). Interim placement (D137):
 **	the file name is the constructor's address; move the functions when the client's file is known.
 */

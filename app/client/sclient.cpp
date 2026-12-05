@@ -2900,7 +2900,7 @@ bool SpaceClientClass::Unknown_747FA0(const char *text)
 		char *green_text = strtok(NULL, " \t");
 		char *blue_text = strtok(NULL, " \t");
 		if (type != NULL && red_text != NULL && green_text != NULL && blue_text != NULL) {
-			float red = atof(red_text);
+			float red = atof(red_text);	// floats, not Vector3: the client copies the three into a new temporary for each Set_Color (0x747FA0)  // NAME 2 builder
 			float green = atof(green_text);
 			float blue = atof(blue_text);
 			if (stricmp(type, "context") == 0) {
