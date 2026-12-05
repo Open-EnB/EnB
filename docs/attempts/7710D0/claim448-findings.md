@@ -148,6 +148,14 @@ base before using the canonical builder and source alias. Neither text tool
 compiles or executes game code. The partition data contains derived ordinal
 CFG/register facts; it contains no dumped memory, node pointers or instructions.
 
+Names since the recorded base: PR #450 (2026-12-04) renamed `HtmlAttributeClass`
+to `TagSet` (the thunk order, 4 of 9 slots) in htmlview.cpp, unknown_htmlattrib.h /
+.cpp and unknown_htmlblock.h / .cpp. The archive keeps the base's spelling so its
+hashes verify. To build a materialized input on a later tree instead of the
+recorded base, replace `HtmlAttributeClass` with `TagSet` in the three files first:
+between the base and 68ae7cb9b no other change touches these files but name tags
+and one comment line in htmlview.cpp's end block.
+
 The archive includes hypotheses, source changes and numeric results, not
 binaries, retail listings, compiler disassembly or debugger captures. A
 successful compilation does not certify every historical observer. The partial
