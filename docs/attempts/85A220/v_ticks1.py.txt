@@ -1,0 +1,88 @@
+HYPOTHESIS = 'Cord_Put_Short / Cord_Put_Long (our invention) removed: Compute_Ticks writes its block Kettler style (packet.cpp)'
+FILE = 'app/wwudp/cordmgr.cpp'
+SYMBOL = 'CordMgr::Compute_Ticks'
+ADDRESS = 0x85A220
+
+HELPERS = ('// Compute_Ticks\' field writes (inlined): through a pointer, so VC6 keeps every store in source order (written\n'
+           '// straight into the array, the digest\'s zero stores move above the last field\'s).\n'
+           'static inline void Cord_Put_Short(unsigned char *p, unsigned short value) { *(unsigned short *)p = htons(value); }\t// NAME 2: what it does\n'
+           'static inline void Cord_Put_Long(unsigned char *p, unsigned long value) { *(unsigned long *)p = htonl(value); }\t// NAME 2: what it does\n'
+           '\n')
+CALLS = ('\tCord_Put_Short(buf + 0, port1);\n'
+         '\tCord_Put_Long(buf + 2, ip1);\n'
+         '\tCord_Put_Long(buf + 6, ip2);\n'
+         '\tCord_Put_Short(buf + 10, port2);\n'
+         '\tCord_Put_Long(buf + 12, ip3);\n'
+         '\tCord_Put_Short(buf + 16, port3);\n'
+         '\tCord_Put_Long(buf + 18, Unknown04);\n')
+
+S = 'unsigned short'
+L = 'unsigned long'
+FIELDS = [(S, 'port1'), (L, 'ip1'), (L, 'ip2'), (S, 'port2'), (L, 'ip3'), (S, 'port3'), (L, 'Unknown04')]
+
+
+def fn(t):
+    return 'htons' if t == S else 'htonl'
+
+
+def walk(cast_short='unsigned short', declare_top=False):
+    out = '\tunsigned char *curbuf = buf;\n'
+    for t, v in FIELDS:
+        out += '\t*((%s *)curbuf) = %s(%s);\n' % (t, fn(t), v)
+        out += '\tcurbuf += sizeof(%s);\n' % t
+    return out
+
+
+def fixed():
+    out = ''
+    off = 0
+    for t, v in FIELDS:
+        out += '\t*((%s *)(buf + %d)) = %s(%s);\n' % (t, off, fn(t), v)
+        off += 2 if t == S else 4
+    return out
+
+
+def fixed_p():
+    out = '\tunsigned char *curbuf = buf;\n'
+    off = 0
+    for t, v in FIELDS:
+        out += '\t*((%s *)(curbuf + %d)) = %s(%s);\n' % (t, off, fn(t), v)
+        off += 2 if t == S else 4
+    return out
+
+
+STRUCT = ('#pragma pack(push, 1)\n'
+          'struct CordTicksBlock {\n'
+          '\tunsigned short Port1;\n\tunsigned long IP1;\n\tunsigned long IP2;\n\tunsigned short Port2;\n'
+          '\tunsigned long IP3;\n\tunsigned short Port3;\n\tunsigned long Key;\n'
+          '};\n'
+          '#pragma pack(pop)\n'
+          '\n')
+STRUCT_BODY = ('\tCordTicksBlock *block = (CordTicksBlock *)buf;\n'
+               '\tblock->Port1 = htons(port1);\n'
+               '\tblock->IP1 = htonl(ip1);\n'
+               '\tblock->IP2 = htonl(ip2);\n'
+               '\tblock->Port2 = htons(port2);\n'
+               '\tblock->IP3 = htonl(ip3);\n'
+               '\tblock->Port3 = htons(port3);\n'
+               '\tblock->Key = htonl(Unknown04);\n')
+
+FORMS = {
+    'walk': [(HELPERS, ''), (CALLS, walk())],
+    'fixed': [(HELPERS, ''), (CALLS, fixed())],
+    'fixed_p': [(HELPERS, ''), (CALLS, fixed_p())],
+    'struct': [(HELPERS, STRUCT), (CALLS, STRUCT_BODY)],
+}
+
+DIG = ('\tunsigned int digest[5];\n'
+       '\tmemset(digest, 0, sizeof(digest));\n')
+TOP = ('\tunsigned char buf[0x200];\n'
+       '\tmemset(buf, 0, sizeof(buf));\n')
+F2 = {}
+for nm, body in (('walk', walk()), ('fixed', fixed())):
+    F2[nm + '_init'] = [(HELPERS, ''), (CALLS, body), (DIG, '\tunsigned int digest[5] = {0};\n')]
+    F2[nm + '_top'] = [(HELPERS, ''), (CALLS, body), (DIG, ''), (TOP, '\tunsigned char buf[0x200];\n\tunsigned int digest[5];\n\tmemset(buf, 0, sizeof(buf));\n'), ('\tCord_SHA(buf', '\tmemset(digest, 0, sizeof(digest));\n\tCord_SHA(buf')]
+    F2[nm + '_topdecl'] = [(HELPERS, ''), (CALLS, body), (DIG, '\tmemset(digest, 0, sizeof(digest));\n'), (TOP, '\tunsigned char buf[0x200];\n\tunsigned int digest[5];\n\tmemset(buf, 0, sizeof(buf));\n')]
+    F2[nm + '_swapfirst'] = [(HELPERS, ''), (CALLS, '\tport1 = htons(port1);\n\tip1 = htonl(ip1);\n\tip2 = htonl(ip2);\n\tport2 = htons(port2);\n\tip3 = htonl(ip3);\n\tport3 = htons(port3);\n\tunsigned long key = htonl(Unknown04);\n' + body.replace('htons(', '(').replace('htonl(', '(').replace('(Unknown04)', '(key)'))]
+F2['walk_key'] = [(HELPERS, ''), (CALLS, walk().replace('htonl(Unknown04)', 'key').replace('\tunsigned char *curbuf = buf;\n', '\tunsigned char *curbuf = buf;\n\tunsigned long key = htonl(Unknown04);\n'))]
+FORMS = F2

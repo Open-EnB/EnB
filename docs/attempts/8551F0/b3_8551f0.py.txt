@@ -1,0 +1,39 @@
+HYPOTHESIS = 'buildHeader 0x8551F0 on the byte-put form (2, order: after the inlined remove(k) the client reloads this before k): the ack loop\'s shape'
+FILE = 'app/wwudp/cordcon.cpp'
+SYMBOL = 'CordCon::buildHeader'
+ADDRESS = 0x8551F0
+D = '// 0x8551F0 NOT EXACT: inline-budget'
+DEF = ('\n' + D, '\ninline int __stdcall Cord_Put(unsigned char *out, unsigned char value) { *out = value; return 1; }\n' + D)
+P4 = ('\tout[at++] = (unsigned char)Quality_;\n', '\tat += Cord_Put(out + at, (unsigned char)Quality_);\n')
+L0 = ('\t\t\tfor (int j = 0; j < n; j++) {\n'
+      '\t\t\t\tc->ToAck.get(seq, k);\n'
+      '\t\t\t\tif (seq <= c->Expected - 2) {\n'
+      '\t\t\t\t\tc->ToAck.remove(k);\n'
+      '\t\t\t\t\tPendingAcks--;\n'
+      '\t\t\t\t\tany = TRUE;\n'
+      '\t\t\t\t} else {\n'
+      '\t\t\t\t\tk++;\n'
+      '\t\t\t\t}\n'
+      '\t\t\t}\n')
+
+
+def loop(head='for (int j = 0; j < n; j++) {', test='seq <= c->Expected - 2', hit='c->ToAck.remove(k);\n\t\t\t\t\tPendingAcks--;\n\t\t\t\t\tany = TRUE;', miss='k++;', swap=False):
+    a = '\t\t\t\t\t' + hit + '\n'
+    b = '\t\t\t\t\t' + miss + '\n'
+    if swap:
+        a, b = b, a
+    return (L0, '\t\t\t' + head + '\n\t\t\t\tc->ToAck.get(seq, k);\n\t\t\t\tif (' + test + ') {\n' + a + '\t\t\t\t} else {\n' + b + '\t\t\t\t}\n\t\t\t}\n')
+
+
+FORMS = {
+    'down': [DEF, P4, loop(head='for (int j = n; j > 0; j--) {')],
+    'while_n': [DEF, P4, loop(head='while (n-- > 0) {')],
+    'swap': [DEF, P4, loop(test='seq > c->Expected - 2', swap=True)],
+    'not_le': [DEF, P4, loop(test='!(seq > c->Expected - 2)')],
+    'minus_eq': [DEF, P4, loop(hit='c->ToAck.remove(k);\n\t\t\t\t\tPendingAcks -= 1;\n\t\t\t\t\tany = TRUE;')],
+    'remove_node': [DEF, P4, loop(hit='uint32 gone; c->ToAck.remove(gone, k);\n\t\t\t\t\tPendingAcks--;\n\t\t\t\t\tany = TRUE;')],
+    'remove_seq': [DEF, P4, loop(hit='c->ToAck.remove(seq, k);\n\t\t\t\t\tPendingAcks--;\n\t\t\t\t\tany = TRUE;')],
+    'pend_first': [DEF, P4, loop(hit='PendingAcks--;\n\t\t\t\t\tc->ToAck.remove(k);\n\t\t\t\t\tany = TRUE;')],
+    'j_unsigned': [DEF, P4, loop(head='for (unsigned int j = 0; j < (unsigned int)n; j++) {')],
+    'k_else_first': [DEF, P4, loop(test='seq + 2 <= c->Expected')],
+}

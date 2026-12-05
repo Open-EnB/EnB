@@ -1,0 +1,157 @@
+HYPOTHESIS = 'Process_Go_Away_Packet 0x8586D0 on the ip read-then-swap form: con = NULL inside case 4/5 (the client zeroes esi after the length read) and the session compare through a local as cip / cport (the client loads session into ecx, Session_ into eax: one scratch register on, which is what rotates case 0/2)'
+FILE = 'app/wwudp/cordmgr.cpp'
+SYMBOL = 'CordMgr::Process_Go_Away_Packet'
+ADDRESS = 0x8586D0
+IP = ('\tuint32 ip = ntohl(pkt->Ip);	// NAME 2 builder\n', '\tuint32 ip = pkt->Ip; ip = ntohl(ip);\n')
+CON = [('\tsession = ntohs(session);\n\tCordCon *con = NULL;\n\n\tswitch (type) {\n', '\tsession = ntohs(session);\n\n\n\tswitch (type) {\n'),
+       ('\t\t\tfor (int i = 0; i < Connections_.length(); i++) {\n\t\t\t\tConnections_.get(con, i);\n\t\t\t\tuint32 lip = 0;\n',
+        '\t\t\tCordCon *con = NULL; for (int i = 0; i < Connections_.length(); i++) {\n\t\t\t\tConnections_.get(con, i);\n\t\t\t\tuint32 lip = 0;\n')]
+S0 = ('\t\t\t\t\t\tunsigned short cport = con->Port_;\n'
+      '\t\t\t\t\t\tif (ntohs(from.sin_port) == cport && con->Session_ == session) {\n')
+def sess(s):
+    return [(S0, s)]
+S1 = sess('\t\t\t\t\t\tunsigned short cport = con->Port_;\n\t\t\t\t\t\tif (ntohs(from.sin_port) == cport) { int csession = con->Session_; if (csession == session) {\n')
+S1X = [('\t\t\t\t\t\t\tcon->Go_Away();\n\t\t\t\t\t\t\treturn true;\n\t\t\t\t\t\t}\n', '\t\t\t\t\t\t\tcon->Go_Away();\n\t\t\t\t\t\t\treturn true;\n\t\t\t\t\t\t} }\n')]
+S5 = sess('\t\t\t\t\t\tunsigned short cport = con->Port_;\n\t\t\t\t\t\tif (ntohs(from.sin_port) == cport) if (con->Session_ == session) {\n')
+S6 = sess('\t\t\t\t\t\tunsigned short cport = con->Port_; int csession = con->Session_;\n\t\t\t\t\t\tif (ntohs(from.sin_port) == cport && csession == session) {\n')
+S7 = sess('\t\t\t\t\t\tunsigned short cport = con->Port_;\n\t\t\t\t\t\tif (ntohs(from.sin_port) == cport && session == con->Session_) {\n')
+S8 = sess('\t\t\t\t\t\tunsigned short cport = con->Port_;\n\t\t\t\t\t\tif (ntohs(from.sin_port) == cport && con->Session_ == (int)session) {\n')
+S9 = sess('\t\t\t\t\t\tunsigned short cport = con->Port_;\n\t\t\t\t\t\tif (ntohs(from.sin_port) == cport && (uint32)con->Session_ == (uint32)session) {\n')
+FORMS = {
+    'ip_con': [IP] + CON,
+    'ip_con_s1': [IP] + CON + S1 + S1X,
+    'ip_con_s5': [IP] + CON + S5,
+    'ip_con_s6': [IP] + CON + S6,
+    'ip_con_rev': [IP] + CON + S7,
+    'ip_con_int': [IP] + CON + S8,
+    'ip_con_u32': [IP] + CON + S9,
+    'ip_s1': [IP] + S1 + S1X,
+    'ip_s6': [IP] + S6,
+    'con_only': CON,
+    'con_s6': CON + S6,
+}
+HYPOTHESIS = 'Process_Go_Away_Packet 0x8586D0 on the ip read-then-swap form: con = NULL inside case 4/5 (the client zeroes esi after the length read) and the session compare through a local as cip / cport (the client loads session into ecx, Session_ into eax: one scratch register on, which is what rotates case 0/2)'
+FILE = 'app/wwudp/cordmgr.cpp'
+SYMBOL = 'CordMgr::Process_Go_Away_Packet'
+ADDRESS = 0x8586D0
+IP = ('\tuint32 ip = ntohl(pkt->Ip);	// NAME 2 builder\n', '\tuint32 ip = pkt->Ip; ip = ntohl(ip);\n')
+CON = [('\tsession = ntohs(session);\n\tCordCon *con = NULL;\n\n\tswitch (type) {\n', '\tsession = ntohs(session);\n\n\n\tswitch (type) {\n'),
+       ('\t\t\tfor (int i = 0; i < Connections_.length(); i++) {\n\t\t\t\tConnections_.get(con, i);\n\t\t\t\tuint32 lip = 0;\n',
+        '\t\t\tCordCon *con = NULL; for (int i = 0; i < Connections_.length(); i++) {\n\t\t\t\tConnections_.get(con, i);\n\t\t\t\tuint32 lip = 0;\n')]
+S0 = ('\t\t\t\t\t\tunsigned short cport = con->Port_;\n'
+      '\t\t\t\t\t\tif (ntohs(from.sin_port) == cport && con->Session_ == session) {\n')
+def sess(s):
+    return [(S0, s)]
+S1 = sess('\t\t\t\t\t\tunsigned short cport = con->Port_;\n\t\t\t\t\t\tif (ntohs(from.sin_port) == cport) { int csession = con->Session_; if (csession == session) {\n')
+S1X = [('\t\t\t\t\t\t\tcon->Go_Away();\n\t\t\t\t\t\t\treturn true;\n\t\t\t\t\t\t}\n', '\t\t\t\t\t\t\tcon->Go_Away();\n\t\t\t\t\t\t\treturn true;\n\t\t\t\t\t\t} }\n')]
+S5 = sess('\t\t\t\t\t\tunsigned short cport = con->Port_;\n\t\t\t\t\t\tif (ntohs(from.sin_port) == cport) if (con->Session_ == session) {\n')
+S6 = sess('\t\t\t\t\t\tunsigned short cport = con->Port_; int csession = con->Session_;\n\t\t\t\t\t\tif (ntohs(from.sin_port) == cport && csession == session) {\n')
+S7 = sess('\t\t\t\t\t\tunsigned short cport = con->Port_;\n\t\t\t\t\t\tif (ntohs(from.sin_port) == cport && session == con->Session_) {\n')
+S8 = sess('\t\t\t\t\t\tunsigned short cport = con->Port_;\n\t\t\t\t\t\tif (ntohs(from.sin_port) == cport && con->Session_ == (int)session) {\n')
+S9 = sess('\t\t\t\t\t\tunsigned short cport = con->Port_;\n\t\t\t\t\t\tif (ntohs(from.sin_port) == cport && (uint32)con->Session_ == (uint32)session) {\n')
+CONA = [('\tsession = ntohs(session);\n\tCordCon *con = NULL;\n', '\tsession = ntohs(session);\n\tCordCon *con;\n'),
+        ('\t\t\tfor (int i = 0; i < Connections_.length(); i++) {\n\t\t\t\tConnections_.get(con, i);\n\t\t\t\tuint32 lip = 0;\n',
+         '\t\t\tcon = NULL; for (int i = 0; i < Connections_.length(); i++) {\n\t\t\t\tConnections_.get(con, i);\n\t\t\t\tuint32 lip = 0;\n')]
+CONC = [('\tsession = ntohs(session);\n\tCordCon *con = NULL;\n\n\tswitch (type) {\n\t\tcase CORD_FROM_SERVER:\n\t\tcase CORD_FROM_CLIENT:\n\t\t{\n', '\tsession = ntohs(session);\n\n\tswitch (type) {\n\t\tcase CORD_FROM_SERVER:\n\t\tcase CORD_FROM_CLIENT:\n\t\t{\n\t\t\tCordCon *con = NULL;\n\n')]
+COND = [('\tsession = ntohs(session);\n\tCordCon *con = NULL;\n\n\tswitch (type) {\n\t\tcase CORD_FROM_SERVER:\n\t\tcase CORD_FROM_CLIENT:\n\t\t{\n', '\tsession = ntohs(session);\n\n\tswitch (type) {\n\t\tcase CORD_FROM_SERVER:\n\t\tcase CORD_FROM_CLIENT:\n\t\t{\n\t\t\tCordCon *con;\n\t\t\tcon = NULL;\n')]
+CONI = [('\tsession = ntohs(session);\n\tCordCon *con = NULL;\n', '\tsession = ntohs(session);\n\tCordCon *con; int i;\n'),
+        ('\t\t\tfor (int i = 0; i < Connections_.length(); i++) {\n\t\t\t\tConnections_.get(con, i);\n\t\t\t\tuint32 lip = 0;\n',
+         '\t\t\tfor (con = NULL, i = 0; i < Connections_.length(); i++) {\n\t\t\t\tConnections_.get(con, i);\n\t\t\t\tuint32 lip = 0;\n')]
+CONL = [('\tsession = ntohs(session);\n\tCordCon *con = NULL;\n', '\tsession = ntohs(session);\n\n'),
+        ('\t\t\t\tConnections_.get(con, i);\n\t\t\t\tuint32 lip = 0;\n', '\t\t\t\tCordCon *con = NULL; Connections_.get(con, i);\n\t\t\t\tuint32 lip = 0;\n')]
+CONB = [('\tCordGoAwayPacket *pkt = (CordGoAwayPacket *)data;	// NAME 2 builder\n', '\tCordCon *con = NULL; CordGoAwayPacket *pkt = (CordGoAwayPacket *)data;\n'),
+        ('\tsession = ntohs(session);\n\tCordCon *con = NULL;\n', '\tsession = ntohs(session);\n\n')]
+FORMS = {
+    'ip_s1': [IP] + S1 + S1X,
+    'ip_s1_cona': [IP] + S1 + S1X + CONA,
+    'ip_s1_conc': [IP] + S1 + S1X + CONC,
+    'ip_s1_cond': [IP] + S1 + S1X + COND,
+    'ip_s1_coni': [IP] + S1 + S1X + CONI,
+    'ip_s1_conl': [IP] + S1 + S1X + CONL,
+    'ip_s1_conb': [IP] + S1 + S1X + CONB,
+}
+HYPOTHESIS = 'Process_Go_Away_Packet 0x8586D0 on the ip read-then-swap form: con = NULL inside case 4/5 (the client zeroes esi after the length read) and the session compare through a local as cip / cport (the client loads session into ecx, Session_ into eax: one scratch register on, which is what rotates case 0/2)'
+FILE = 'app/wwudp/cordmgr.cpp'
+SYMBOL = 'CordMgr::Process_Go_Away_Packet'
+ADDRESS = 0x8586D0
+IP = ('\tuint32 ip = ntohl(pkt->Ip);	// NAME 2 builder\n', '\tuint32 ip = pkt->Ip; ip = ntohl(ip);\n')
+CON = [('\tsession = ntohs(session);\n\tCordCon *con = NULL;\n\n\tswitch (type) {\n', '\tsession = ntohs(session);\n\n\n\tswitch (type) {\n'),
+       ('\t\t\tfor (int i = 0; i < Connections_.length(); i++) {\n\t\t\t\tConnections_.get(con, i);\n\t\t\t\tuint32 lip = 0;\n',
+        '\t\t\tCordCon *con = NULL; for (int i = 0; i < Connections_.length(); i++) {\n\t\t\t\tConnections_.get(con, i);\n\t\t\t\tuint32 lip = 0;\n')]
+S0 = ('\t\t\t\t\t\tunsigned short cport = con->Port_;\n'
+      '\t\t\t\t\t\tif (ntohs(from.sin_port) == cport && con->Session_ == session) {\n')
+def sess(s):
+    return [(S0, s)]
+S1 = sess('\t\t\t\t\t\tunsigned short cport = con->Port_;\n\t\t\t\t\t\tif (ntohs(from.sin_port) == cport) { int csession = con->Session_; if (csession == session) {\n')
+S1X = [('\t\t\t\t\t\t\tcon->Go_Away();\n\t\t\t\t\t\t\treturn true;\n\t\t\t\t\t\t}\n', '\t\t\t\t\t\t\tcon->Go_Away();\n\t\t\t\t\t\t\treturn true;\n\t\t\t\t\t\t} }\n')]
+S5 = sess('\t\t\t\t\t\tunsigned short cport = con->Port_;\n\t\t\t\t\t\tif (ntohs(from.sin_port) == cport) if (con->Session_ == session) {\n')
+S6 = sess('\t\t\t\t\t\tunsigned short cport = con->Port_; int csession = con->Session_;\n\t\t\t\t\t\tif (ntohs(from.sin_port) == cport && csession == session) {\n')
+S7 = sess('\t\t\t\t\t\tunsigned short cport = con->Port_;\n\t\t\t\t\t\tif (ntohs(from.sin_port) == cport && session == con->Session_) {\n')
+S8 = sess('\t\t\t\t\t\tunsigned short cport = con->Port_;\n\t\t\t\t\t\tif (ntohs(from.sin_port) == cport && con->Session_ == (int)session) {\n')
+S9 = sess('\t\t\t\t\t\tunsigned short cport = con->Port_;\n\t\t\t\t\t\tif (ntohs(from.sin_port) == cport && (uint32)con->Session_ == (uint32)session) {\n')
+CONA = [('\tsession = ntohs(session);\n\tCordCon *con = NULL;\n', '\tsession = ntohs(session);\n\tCordCon *con;\n'),
+        ('\t\t\tfor (int i = 0; i < Connections_.length(); i++) {\n\t\t\t\tConnections_.get(con, i);\n\t\t\t\tuint32 lip = 0;\n',
+         '\t\t\tcon = NULL; for (int i = 0; i < Connections_.length(); i++) {\n\t\t\t\tConnections_.get(con, i);\n\t\t\t\tuint32 lip = 0;\n')]
+CONC = [('\tsession = ntohs(session);\n\tCordCon *con = NULL;\n\n\tswitch (type) {\n\t\tcase CORD_FROM_SERVER:\n\t\tcase CORD_FROM_CLIENT:\n\t\t{\n', '\tsession = ntohs(session);\n\n\tswitch (type) {\n\t\tcase CORD_FROM_SERVER:\n\t\tcase CORD_FROM_CLIENT:\n\t\t{\n\t\t\tCordCon *con = NULL;\n\n')]
+COND = [('\tsession = ntohs(session);\n\tCordCon *con = NULL;\n\n\tswitch (type) {\n\t\tcase CORD_FROM_SERVER:\n\t\tcase CORD_FROM_CLIENT:\n\t\t{\n', '\tsession = ntohs(session);\n\n\tswitch (type) {\n\t\tcase CORD_FROM_SERVER:\n\t\tcase CORD_FROM_CLIENT:\n\t\t{\n\t\t\tCordCon *con;\n\t\t\tcon = NULL;\n')]
+CONI = [('\tsession = ntohs(session);\n\tCordCon *con = NULL;\n', '\tsession = ntohs(session);\n\tCordCon *con; int i;\n'),
+        ('\t\t\tfor (int i = 0; i < Connections_.length(); i++) {\n\t\t\t\tConnections_.get(con, i);\n\t\t\t\tuint32 lip = 0;\n',
+         '\t\t\tfor (con = NULL, i = 0; i < Connections_.length(); i++) {\n\t\t\t\tConnections_.get(con, i);\n\t\t\t\tuint32 lip = 0;\n')]
+CONL = [('\tsession = ntohs(session);\n\tCordCon *con = NULL;\n', '\tsession = ntohs(session);\n\n'),
+        ('\t\t\t\tConnections_.get(con, i);\n\t\t\t\tuint32 lip = 0;\n', '\t\t\t\tCordCon *con = NULL; Connections_.get(con, i);\n\t\t\t\tuint32 lip = 0;\n')]
+CONB = [('\tCordGoAwayPacket *pkt = (CordGoAwayPacket *)data;	// NAME 2 builder\n', '\tCordCon *con = NULL; CordGoAwayPacket *pkt = (CordGoAwayPacket *)data;\n'),
+        ('\tsession = ntohs(session);\n\tCordCon *con = NULL;\n', '\tsession = ntohs(session);\n\n')]
+FOR45 = '\t\t\tfor (int i = 0; i < Connections_.length(); i++) {\n\t\t\t\tConnections_.get(con, i);\n\t\t\t\tuint32 lip = 0;\n'
+P3 = [(FOR45, '\t\t\tcon = NULL; ' + FOR45[3:])]
+P4 = [('\tsession = ntohs(session);\n\tCordCon *con = NULL;\n', '\tsession = ntohs(session);\n\n'),
+      (FOR45, '\t\t\tint i = 0; CordCon *con = NULL; for (; i < Connections_.length(); i++) {\n\t\t\t\tConnections_.get(con, i);\n\t\t\t\tuint32 lip = 0;\n')]
+C0 = '\t\t\tCordConnectingClass *c = NULL; for (int p = 0; p < Pending_.length(); p++) {\n'
+BOTHTOP = [('\tsession = ntohs(session);\n\tCordCon *con = NULL;\n', '\tsession = ntohs(session);\n\tCordCon *con = NULL; CordConnectingClass *c = NULL;\n'),
+           (C0, '\t\t\tfor (int p = 0; p < Pending_.length(); p++) {\n')]
+BOTHTOP2 = [('\tsession = ntohs(session);\n\tCordCon *con = NULL;\n', '\tsession = ntohs(session);\n\tCordCon *con; CordConnectingClass *c;\n'),
+            (C0, '\t\t\tc = NULL; for (int p = 0; p < Pending_.length(); p++) {\n'),
+            (FOR45, '\t\t\tcon = NULL; ' + FOR45[3:])]
+P6 = [('\tsession = ntohs(session);\n\tCordCon *con = NULL;\n', '\tsession = ntohs(session);\n\n'),
+      (FOR45, '\t\t\tCordCon *con = NULL; int count = Connections_.length(); for (int i = 0; i < count; i++) {\n\t\t\t\tConnections_.get(con, i);\n\t\t\t\tuint32 lip = 0;\n')]
+P7 = [('\tsession = ntohs(session);\n\tCordCon *con = NULL;\n', '\tsession = ntohs(session);\n\n'),
+      (FOR45, '\t\t\tfor (int i = 0; i < Connections_.length(); i++) {\n\t\t\t\tCordCon *con; Connections_.get(con, i);\n\t\t\t\tuint32 lip = 0;\n')]
+FORMS = {
+    'ip_s1_p3': [IP] + S1 + S1X + P3,
+    'ip_s1_p4': [IP] + S1 + S1X + P4,
+    'ip_s1_bothtop': [IP] + S1 + S1X + BOTHTOP,
+    'ip_s1_bothtop2': [IP] + S1 + S1X + BOTHTOP2,
+    'ip_s1_p6': [IP] + S1 + S1X + P6,
+    'ip_s1_p7': [IP] + S1 + S1X + P7,
+}
+HYPOTHESIS = 'Process_Go_Away_Packet 0x8586D0 (2: the client zeroes con in case 4 / 5, after the jump): con = NULL in the case loses the zero register (42); which other declaration keeps it'
+FILE = 'app/wwudp/cordmgr.cpp'
+SYMBOL = 'CordMgr::Process_Go_Away_Packet'
+ADDRESS = 0x8586D0
+TOP = '\tsession = ntohs(session);\n\tCordCon *con = NULL;\n\tswitch (type) {\n'
+FOR45 = '\t\t\tfor (int i = 0; i < Connections_.length(); i++) {\n\t\t\t\tConnections_.get(con, i);\n\t\t\t\tuint32 lip = 0;\n\t\t\t\tunsigned short lport = 0;\n'
+C0 = '\t\t\tCordConnectingClass *c = NULL; for (int p = 0; p < Pending_.length(); p++) {\n'
+NOCON = (TOP, '\tsession = ntohs(session);\n\n\tswitch (type) {\n')
+FORMS = {
+    # i declared before con
+    'r1': [NOCON, (FOR45, '\t\t\tint i; CordCon *con = NULL; for (i = 0; i < Connections_.length(); i++) {\n\t\t\t\tConnections_.get(con, i);\n\t\t\t\tuint32 lip = 0;\n\t\t\t\tunsigned short lport = 0;\n')],
+    # lip / lport at the case's top, zeroed in the loop
+    'r5': [NOCON, (FOR45, '\t\t\tCordCon *con = NULL; uint32 lip; unsigned short lport; for (int i = 0; i < Connections_.length(); i++) {\n\t\t\t\tConnections_.get(con, i);\n\t\t\t\tlip = 0;\n\t\t\t\tlport = 0;\n')],
+    # everything at the function's top, Kettler's way: con and c without initialisers, set in their cases
+    'k1': [(TOP, '\tsession = ntohs(session);\n\tCordCon *con; CordConnectingClass *c; uint32 lip; unsigned short lport; int i;\n\tswitch (type) {\n'),
+           (FOR45, '\t\t\tcon = NULL; for (i = 0; i < Connections_.length(); i++) {\n\t\t\t\tConnections_.get(con, i);\n\t\t\t\tlip = 0;\n\t\t\t\tlport = 0;\n'),
+           (C0 + '\t\t\t\tPending_.get(c, p);\n\t\t\t\tuint32 lip = 0;\n\t\t\t\tunsigned short lport = 0;\n',
+            '\t\t\tc = NULL; for (i = 0; i < Pending_.length(); i++) {\n\t\t\t\tPending_.get(c, i);\n\t\t\t\tlip = 0;\n\t\t\t\tlport = 0;\n')],
+    # con stays initialised at the top; the type's dispatch through an int local
+    't_int': [(TOP, '\tsession = ntohs(session);\n\tCordCon *con = NULL; int kind = type;\n\tswitch (kind) {\n')],
+    # con initialised at the top, before the fields are read
+    'top_first': [('\tCordGoAwayPacket *pkt = (CordGoAwayPacket *)data;	// NAME 2 builder\n', '\tCordCon *con = NULL; CordGoAwayPacket *pkt = (CordGoAwayPacket *)data;\n'), NOCON],
+    # con in the case, c at the top with its initialiser (a zero use in the header)
+    'c_top_con_case': [(TOP, '\tsession = ntohs(session);\n\tCordConnectingClass *c = NULL;\n\tswitch (type) {\n'),
+                       (FOR45, '\t\t\tCordCon *con = NULL; ' + FOR45[3:]), (C0, '\t\t\tfor (int p = 0; p < Pending_.length(); p++) {\n')],
+    # the loop index shared, initialised at the top
+    'i_top': [(TOP, '\tsession = ntohs(session);\n\tint i = 0;\n\tswitch (type) {\n'),
+              (FOR45, '\t\t\tCordCon *con = NULL; for (; i < Connections_.length(); i++) {\n\t\t\t\tConnections_.get(con, i);\n\t\t\t\tuint32 lip = 0;\n\t\t\t\tunsigned short lport = 0;\n')],
+    'i_top_both': [(TOP, '\tsession = ntohs(session);\n\tint i = 0;\n\tswitch (type) {\n'),
+                   (FOR45, '\t\t\tCordCon *con = NULL; for (; i < Connections_.length(); i++) {\n\t\t\t\tConnections_.get(con, i);\n\t\t\t\tuint32 lip = 0;\n\t\t\t\tunsigned short lport = 0;\n'),
+                   (C0 + '\t\t\t\tPending_.get(c, p);\n', '\t\t\tCordConnectingClass *c = NULL; for (; i < Pending_.length(); i++) {\n\t\t\t\tPending_.get(c, i);\n')],
+}

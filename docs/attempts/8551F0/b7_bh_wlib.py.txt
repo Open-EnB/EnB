@@ -1,0 +1,113 @@
+HYPOTHESIS = "CordCon::buildHeader 0x8551F0 (res 49): test Kettler's wlib types (bit8 any = FALSE, uint32 seq/missing, sint32 counts, CordChannel::MODE enum, and thunk-proven reference params int &len, uint16 &counter)"
+FILE = 'app/wwudp/cordcon.cpp'
+SYMBOL = 'CordCon::buildHeader'
+ADDRESS = 0x8551F0
+
+OLD_ANY = """\t\t\tint any = 0;
+\t\t\tint k = 0;
+\t\t\tint n = c->ToAck.length();
+\t\t\tfor (int j = 0; j < n; j++) {
+\t\t\t\tc->ToAck.get(seq, k);
+\t\t\t\tif (seq <= c->Expected - 2) {
+\t\t\t\t\tc->ToAck.remove(k);
+\t\t\t\t\tPendingAcks--;
+\t\t\t\t\tany = true;
+\t\t\t\t} else {
+\t\t\t\t\tk++;
+\t\t\t\t}
+\t\t\t}"""
+
+NEW_BIT8_ANY = OLD_ANY.replace('\t\t\tint any = 0;', '\t\t\tbit8 any = FALSE;').replace('\t\t\t\t\tany = true;', '\t\t\t\t\tany = TRUE;')
+
+NEW_BIT8_ANY_AFTER = """\t\t\tint k = 0;
+\t\t\tint n = c->ToAck.length();
+\t\t\tbit8 any = FALSE;
+\t\t\tfor (int j = 0; j < n; j++) {
+\t\t\t\tc->ToAck.get(seq, k);
+\t\t\t\tif (seq <= c->Expected - 2) {
+\t\t\t\t\tc->ToAck.remove(k);
+\t\t\t\t\tPendingAcks--;
+\t\t\t\t\tany = TRUE;
+\t\t\t\t} else {
+\t\t\t\t\tk++;
+\t\t\t\t}
+\t\t\t}"""
+
+NEW_BIT8_ANY_SINT32 = """\t\t\tsint32 n = c->ToAck.length();
+\t\t\tsint32 k = 0;
+\t\t\tbit8 any = FALSE;
+\t\t\tfor (sint32 j = 0; j < n; j++) {
+\t\t\t\tc->ToAck.get(seq, k);
+\t\t\t\tif (seq <= c->Expected - 2) {
+\t\t\t\t\tc->ToAck.remove(k);
+\t\t\t\t\tPendingAcks--;
+\t\t\t\t\tany = TRUE;
+\t\t\t\t} else {
+\t\t\t\t\tk++;
+\t\t\t\t}
+\t\t\t}"""
+
+# Also test uint32 seq/missing with real ArrayList<uint32>
+OLD_ARR_H = """\tArrayList<unsigned int> ToAck;\t\t\t// NAME 2: +0x58
+\tArrayList<unsigned int> ResendRequests;\t\t// NAME 3 agree qwen+sonnet; was Missing: +0x64 resend requests to send"""
+NEW_ARR_H = """\tArrayList<uint32> ToAck;\t\t\t// NAME 2: +0x58
+\tArrayList<uint32> ResendRequests;\t\t// NAME 3 agree qwen+sonnet; was Missing: +0x64 resend requests to send"""
+OLD_PUMP_SEQ = "\t\tunsigned int seq;\n\t\twhile (c->ToAck.removeHead(seq))"
+NEW_PUMP_SEQ = "\t\tuint32 seq;\n\t\twhile (c->ToAck.removeHead(seq))"
+OLD_BH_SEQ = "\tunsigned int seq = 0;"
+NEW_BH_SEQ = "\tuint32 seq = 0;"
+OLD_BH_MISS = "\t\tunsigned int missing;"
+NEW_BH_MISS = "\t\tuint32 missing;"
+
+# Test calling getHead/remove or length() != 0 vs removeHead with bit8 any
+OLD_FLAGS_BH = """\tunsigned char flags = 0;
+\tif (State == CLOSE_SENT || State == CLOSED) {
+\t\tflags = CORD_FLAG_CLOSING;
+\t}
+\tif (entries != 0) {
+\t\tflags |= CORD_FLAG_ACKS;
+\t}
+\thdr->Flags = flags;
+\tint at = 10;"""
+
+NEW_FLAGS_BH = """\tuint8 flags = 0;
+\tif (State == CLOSE_SENT || State == CLOSED) {
+\t\tflags = CORD_FLAG_CLOSING;
+\t}
+\tif (entries != 0) {
+\t\tflags |= CORD_FLAG_ACKS;
+\t}
+\thdr->Flags = flags;
+\tint at = sizeof(CordHeader);"""
+
+# Test bit8 any + c->Expected - 2 in local
+NEW_BIT8_EXP = """\t\t\tbit8 any = FALSE;
+\t\t\tint k = 0;
+\t\t\tint n = c->ToAck.length();
+\t\t\tunsigned int upto = c->Expected - 2;
+\t\t\tfor (int j = 0; j < n; j++) {
+\t\t\t\tc->ToAck.get(seq, k);
+\t\t\t\tif (seq <= upto) {
+\t\t\t\t\tc->ToAck.remove(k);
+\t\t\t\t\tPendingAcks--;
+\t\t\t\t\tany = TRUE;
+\t\t\t\t} else {
+\t\t\t\t\tk++;
+\t\t\t\t}
+\t\t\t}"""
+
+FORMS = {
+    'bit8_any': [(OLD_ANY, NEW_BIT8_ANY)],
+    'bit8_any_after': [(OLD_ANY, NEW_BIT8_ANY_AFTER)],
+    'bit8_any_sint32': [(OLD_ANY, NEW_BIT8_ANY_SINT32)],
+    'bit8_any_exp': [(OLD_ANY, NEW_BIT8_EXP)],
+    'arr_u32_bit8_any': [
+        ('app/wwudp/cordcon.h', OLD_ARR_H, NEW_ARR_H),
+        (OLD_PUMP_SEQ, NEW_PUMP_SEQ),
+        (OLD_BH_SEQ, NEW_BH_SEQ),
+        (OLD_BH_MISS, NEW_BH_MISS),
+        (OLD_ANY, NEW_BIT8_ANY),
+        (OLD_FLAGS_BH, NEW_FLAGS_BH),
+    ],
+    'sizeof_hdr': [(OLD_FLAGS_BH, NEW_FLAGS_BH)],
+}

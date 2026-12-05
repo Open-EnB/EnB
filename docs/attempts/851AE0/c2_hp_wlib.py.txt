@@ -1,0 +1,28 @@
+HYPOTHESIS = "cc1: wlib lists in handlePacket 0x851AE0: uint32 seq everywhere (Cord_Get_Seq uint32 *), no conversion temporary at ToAck.addTail, with the Read_Byte sites"
+FILE = 'app/wwudp/cordcon.cpp'
+SYMBOL = 'CordCon::handlePacket'
+ADDRESS = 0x851AE0
+
+exec(open(r'C:\EnBDevelopment\EnB\.work\run-2026-12-04-evening\cc1\c1_hp_wlib.py').read().split('FORMS = {')[0].split("ADDRESS = 0x851AE0", 1)[1])
+
+S_OLD = '\t\t\tfor (unsigned int s = seq - 1; (int)s > (int)(c->Expected - 1); s--) {'
+S_NEW = '\t\t\tfor (uint32 s = seq - 1; (int)s > (int)(c->Expected - 1); s--) {'
+
+def full(type_direct=False, frag_direct=False, s=False, sq=False):
+    t = _src
+    for rel, old, new in edits(type_direct=type_direct, frag_direct=frag_direct):
+        assert t.count(old) == 1
+        t = t.replace(old, new)
+    if s:
+        t = t.replace(S_OLD, S_NEW)
+    if sq:
+        t = t.replace('Cord_Get_Seq(const unsigned char *in, unsigned int *value)', 'Cord_Get_Seq(const unsigned char *in, uint32 *value)')
+        t = t.replace('\t\tunsigned int seq;\n', '\t\tuint32 seq;\n')
+    return H_WLIB + [('app/wwudp/cordcon.cpp', _src, t)]
+
+FORMS = {
+    'seq32': full(sq=True),
+    's32_seq32': full(s=True, sq=True),
+    'seq32_direct': full(sq=True, type_direct=True, frag_direct=True),
+    's32_seq32_direct': full(s=True, sq=True, type_direct=True, frag_direct=True),
+}

@@ -1,0 +1,96 @@
+HYPOTHESIS = "round 2: which part of struct_kettler_sess (13 -> 6) matters; 0x8514D0 register: the datagram header read through a #pragma pack(1) header struct (Westwood's wire-header idiom: Generals TransportMessageHeader, Kettler's wnet) moves the ntohs / ntohl argument loads into eax"
+FILE = 'app/wwudp/cordcon.cpp'
+SYMBOL = 'CordCon::examinePacket'
+ADDRESS = 0x8514D0
+
+HDR_ANCHOR = "#define CORD_MAX_PACKET"
+STRUCT = """// The datagram header (10 bytes on the wire, every field big-endian).
+#pragma pack(push, 1)
+struct CordHeader
+{
+	uint8	Type;
+	uint16	Session;
+	uint16	Counter;
+	uint32	CRC;
+	uint8	Flags;
+};
+#pragma pack(pop)
+
+#define CORD_MAX_PACKET"""
+
+H = ('app/wwudp/cordcon.h', HDR_ANCHOR, STRUCT)
+
+OLD = """	if (data[0] != 4 && data[0] != 5) {
+		return false;
+	}
+	if (ntohs(*(unsigned short *)(data + 1)) != (unsigned int)Session_) {
+		return false;
+	}
+	unsigned short counter = ntohs(*(unsigned short *)(data + 3));
+	unsigned long crc = ntohl(*(unsigned long *)(data + 5));
+	*(unsigned long *)(data + 5) = htonl(0);
+	unsigned long calc = Cord_CRC(data, datalen, 0xFFFFFFFF);
+	*(unsigned long *)(data + 5) = htonl(crc);
+	if (crc != calc) {
+		return false;
+	}
+	int pos = 10;
+	if (data[9] > 3) {
+		return false;
+	}
+	unsigned char acks = 0;
+	if (data[9] & 1) {"""
+
+def body(sess, cnt, crc, flags_name='hdr->Flags', decl='	CordHeader *hdr = (CordHeader *)data;\n', typ='hdr->Type'):
+    return decl + """	if (%s != 4 && %s != 5) {
+		return false;
+	}
+%s
+%s
+%s
+	hdr->CRC = htonl(0);
+	unsigned long calc = Cord_CRC(data, datalen, 0xFFFFFFFF);
+	hdr->CRC = htonl(crc);
+	if (crc != calc) {
+		return false;
+	}
+	int pos = 10;
+	if (%s > 3) {
+		return false;
+	}
+	unsigned char acks = 0;
+	if (%s & 1) {""" % (typ, typ, sess, cnt, crc, flags_name, flags_name)
+
+SESS = """	if (ntohs(hdr->Session) != (unsigned int)Session_) {
+		return false;
+	}"""
+SESS_LOCAL = """	uint16 session = hdr->Session;
+	session = ntohs(session);
+	if (session != Session_) {
+		return false;
+	}"""
+CNT = "	uint16 counter = ntohs(hdr->Counter);"
+CNT_KET = "	uint16 counter = hdr->Counter;\n	counter = ntohs(counter);"
+CRC = "	uint32 crc = ntohl(hdr->CRC);"
+CRC_KET = "	uint32 crc = hdr->CRC;\n	crc = ntohl(crc);"
+
+
+NOSTRUCT_SESS = """	unsigned short session = *(unsigned short *)(data + 1);
+	session = ntohs(session);
+	if (session != Session_) {
+		return false;
+	}"""
+CNT_KET_CAST = "	unsigned short counter = *(unsigned short *)(data + 3);\n	counter = ntohs(counter);"
+CRC_KET_CAST = "	unsigned long crc = *(unsigned long *)(data + 5);\n	crc = ntohl(crc);"
+NS = dict(decl='', typ='data[0]', flags_name='data[9]')
+def ns(s, c, r):
+    return body(s, c, r, **NS).replace('hdr->CRC', '*(unsigned long *)(data + 5)')
+FORMS = {
+    'nostruct_sess': [(OLD, ns(NOSTRUCT_SESS, "	unsigned short counter = ntohs(*(unsigned short *)(data + 3));", "	unsigned long crc = ntohl(*(unsigned long *)(data + 5));"))],
+    'nostruct_kettler_sess': [(OLD, ns(NOSTRUCT_SESS, CNT_KET_CAST, CRC_KET_CAST))],
+    'struct_sess_direct': [H, (OLD, body(SESS_LOCAL, CNT, CRC))],
+    'struct_sess_cnt': [H, (OLD, body(SESS_LOCAL, CNT_KET, CRC))],
+    'struct_sess_crc': [H, (OLD, body(SESS_LOCAL, CNT, CRC_KET))],
+    'struct_kettler_sess': [H, (OLD, body(SESS_LOCAL, CNT_KET, CRC_KET))],
+    'struct_kettler_sess_ref': [H, (OLD, body(SESS_LOCAL, CNT_KET, CRC_KET, decl='	CordHeader &h = *(CordHeader *)data;\n').replace('hdr->', 'h.'))],
+}

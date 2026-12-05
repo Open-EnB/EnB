@@ -1,0 +1,31 @@
+HYPOTHESIS = "0x851AE0 register: Kettler's read-then-swap idiom for the datagram counter (cut examinePacket 13 -> 6), with and without the packed header struct"
+FILE = 'app/wwudp/cordcon.cpp'
+SYMBOL = 'CordCon::handlePacket'
+ADDRESS = 0x851AE0
+
+HDR_ANCHOR = "#define CORD_MAX_PACKET"
+STRUCT = """// The datagram header (10 bytes on the wire, every field big-endian).
+#pragma pack(push, 1)
+struct CordHeader
+{
+	uint8	Type;
+	uint16	Session;
+	uint16	Counter;
+	uint32	CRC;
+	uint8	Flags;
+};
+#pragma pack(pop)
+
+#define CORD_MAX_PACKET"""
+H = ('app/wwudp/cordcon.h', HDR_ANCHOR, STRUCT)
+
+OLD = "	unsigned short counter = ntohs(*(unsigned short *)(data + 3));\n	Encrypt_Data("
+OLD_FLAGS = "	int pos = 10; unsigned char flags = data[9];"
+
+FORMS = {
+    'kettler': [(OLD, "	unsigned short counter = *(unsigned short *)(data + 3);\n	counter = ntohs(counter);\n	Encrypt_Data(")],
+    'struct_kettler': [H, (OLD, "	CordHeader *hdr = (CordHeader *)data;\n	uint16 counter = hdr->Counter;\n	counter = ntohs(counter);\n	Encrypt_Data(")],
+    'struct_kettler_flags': [H, (OLD, "	CordHeader *hdr = (CordHeader *)data;\n	uint16 counter = hdr->Counter;\n	counter = ntohs(counter);\n	Encrypt_Data("),
+                             (OLD_FLAGS, "	int pos = 10; unsigned char flags = hdr->Flags;")],
+    'kettler_decl_first': [(OLD, "	unsigned short counter;\n	counter = *(unsigned short *)(data + 3);\n	counter = ntohs(counter);\n	Encrypt_Data(")],
+}

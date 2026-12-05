@@ -28,8 +28,8 @@
 **	Layout: the client's, member for member (CordCon 0xC0 bytes, constructor 0x84F640; the channel
 **	0x78, constructor 0x84DFC0; the message records 0x30), from the constructors and the code
 **	that uses them. The client's lists are WWOnline's wlib LinkedList / ArrayList, inlined
-**	(the bounds-checked get with a cached cursor); the arrays are wlib's ArrayList (D73), CordListClass
-**	below is a stand-in for LinkedList with its layout.
+**	(the bounds-checked get with a cached cursor): wlib's own headers (thunk order: LinkedList<CordMessage>,
+**	LNode<CordMessage> and ArrayList<uint32>).
 */
 
 
@@ -45,294 +45,59 @@
 #include <string.h>
 #include "mempool.h"
 #include "..\..\libs\wwonline\wlib\arraylist.h"	// after mempool.h: WWLib's bittype.h first (wstypes.h)
+#include "..\..\libs\wwonline\wlib\linkedlist.h"
 #include "..\..\libs\wwonline\wlib\xtime.h"
 
 class UDP;
 
 #define PACKET_ENCRYPTION_OFFSET	5		// the client's assert 'datalen < PACKET_ENCRYPTION_OFFSET'
 #define CORD_FRAGMENT_SIZE			200	// NAME 2 [CORD_FRAGMENT_SIZE]: the fragment size in write 0x850C70 / examinePacket
-#define CORD_MAX_PACKET				500	// NAME 2 [CORD_MAX_PACKET]: pumpInternal's datagram limit (examinePacket: < 0x1F5)
-
-// Stand-ins with the layout of WWOnline's wlib LinkedList<T> (0x14 bytes: Entries, Head, Tail,
-// Current, CurIndex; nodes {T, Next, Prev}) and ArrayList<T> (0xC: Entries_, Slots_, Vector_),
-// whose inlined code the client has (EA's copy: Generals Tools\matchbot\wlib). Not EA's code:
-// only what CordCon needs, with the same field order and the cursor lookup of getPointer.
-template <class T> class CordListClass		// NAME 1 [CordListClass]: stand-in for wlib's LinkedList<T>
+// The datagram header (10 bytes, big-endian; the layout above), read and written through a packed
+// struct as Westwood's wire headers are (Generals' TransportMessageHeader): handlePacket 0x851AE0's
+// counter read through it gives the client's registers, where the cast offset does not.
+#pragma pack(push, 1)
+struct CordHeader	// NAME 2 [CordHeader]: what it is (the client has no name)
 {
-public:
-	struct NodeType { T Node; NodeType *Next; NodeType *Prev; };
-	// wlib's order (the client's stores: Entries, Current, Tail, Head, then CurIndex; 0x84E170)
-	CordListClass() { Entries = 0; Head = Tail = Current = 0; CurIndex = -1; }
-	// wlib's operator= (no caller: Copy 0x84E260 writes the Clear / getPointer / Add loop itself)
-	CordListClass<T> &operator=(const CordListClass<T> &other)
+	uint8	Type;		// NAME 2: 4 from the server, 5 from the client
+	uint16	Session;	// NAME 2: the session id
+	uint16	Counter;	// NAME 2: the sender's datagram counter
+	uint32	CRC;		// NAME 2: CRC-32 of the datagram with this field 0
+	uint8	Flags;		// NAME 2: FLAGS
+	enum FLAGS	// NAME 2 [FLAGS]: what it is (the client has no name)
 	{
-		CordListClass<T> &from = (CordListClass<T> &)other;
-		Clear();
-		for (int i = 0; i < from.Entries; i++) {
-			Add_Tail(*from.Get(i));
-		}
-		return *this;
-	}
-	~CordListClass() { Clear(); }
-	void Clear()
-	{
-		NodeType *temp = Head;
-		while (temp) {
-			NodeType *del = temp;
-			temp = temp->Next;
-			delete del;
-		}
-		Entries = 0;
-		CurIndex = -1;
-		Head = Tail = Current = 0;
-	}
-	int Length() const { return Entries; }
-	T *Get(int pos)
-	{
-		if (Entries == 0 || pos < 0 || pos >= Entries) {
-			return 0;
-		}
-		if (pos == 0) {
-			return &Head->Node;
-		}
-		if (pos == Entries - 1) {
-			return &Tail->Node;
-		}
-		if (pos == CurIndex) {
-			return &Current->Node;
-		}
-		if (pos == CurIndex + 1) {
-			CurIndex++;
-			Current = Current->Next;
-			return &Current->Node;
-		}
-		if (pos == CurIndex - 1) {
-			CurIndex--;
-			Current = Current->Prev;
-			return &Current->Node;
-		}
-		NodeType *n = Head->Next;
-		for (int i = 1; i < pos; i++) {
-			n = n->Next;
-		}
-		Current = n;
-		CurIndex = pos;
-		return &n->Node;
-	}
-	// wlib's addTail: add at the end (inline, as wlib's; the client calls add 0x84F220).
-	bool getPointer(T **node, int pos)
-	{
-		if ((node == 0) || (Entries == 0))
-			return false;
-		NodeType *item;
-		if (pos < 0)
-			return false;
-		if (pos >= Entries)
-			return false;
-		if (pos == 0) {
-			*node = &(Head->Node);
-			return true;
-		} else if (pos == Entries - 1) {
-			*node = &(Tail->Node);
-			return true;
-		}
-		if (pos == CurIndex) {
-			*node = &(Current->Node);
-			return true;
-		} else if (pos == CurIndex + 1) {
-			*node = &(Current->Next->Node);
-			CurIndex++;
-			Current = Current->Next;
-			return true;
-		} else if (pos == CurIndex - 1) {
-			*node = &(Current->Prev->Node);
-			CurIndex--;
-			Current = Current->Prev;
-			return true;
-		}
-		item = Head->Next;
-		for (int i = 1; i < pos; i++) {
-			item = item->Next;
-		}
-		*node = &(item->Node);
-		CurIndex = pos;
-		Current = item;
-		return true;
-	}
-	bool Add_Tail(const T &v, T **newnodeptr = 0)
-	{
-		return Add(v, Entries, newnodeptr);
-	}
-	bool Add(const T &node, int pos, T **newnodeptr = 0);
-	bool Remove(T &node, int pos);
-	// wlib's remove(pos): a temporary T for remove(node, pos) (inline: read 0x850FD0 constructs it,
-	// calls 0x856500 and destroys it)
-	bool Remove(int pos)
-	{
-		T temp_node;
-		return Remove(temp_node, pos);
-	}
-public:
-	int Entries;			// +0x00 NAME 4: wlib's name (EA's Generals Tools matchbot wlib)
-	NodeType *Head;			// +0x04 NAME 4: wlib's name (EA's Generals Tools matchbot wlib)
-	NodeType *Tail;			// +0x08 NAME 4: wlib's name (EA's Generals Tools matchbot wlib)
-	NodeType *Current;		// +0x0C NAME 4: wlib's name (EA's Generals Tools matchbot wlib)
-	int CurIndex;			// +0x10 NAME 4: wlib's name (EA's Generals Tools matchbot wlib)
+		FLAG_ACKS = 1,		// NAME 2: an ack list follows
+		FLAG_CLOSING = 2	// NAME 2: the sender is closing
+	};
+};
+#pragma pack(pop)
+
+// The datagram's first byte. SYN1 .. ACK2 and GO_AWAY are named by the client's profile labels
+// (CordMgr::Process_SYN1_Packet ... Process_Go_Away_Packet), dispatched on 0..6 in CordMgr::Pump.
+enum CORD_PACKET_TYPE	// NAME 2 [CORD_PACKET_TYPE]: what it is (the client has no name)
+{
+	CORD_SYN1 = 0,
+	CORD_ACK1 = 1,
+	CORD_SYN2 = 2,
+	CORD_ACK2 = 3,
+	CORD_FROM_SERVER = 4,	// NAME 2: a connection's datagram from the server (Process_CORD_Packet)
+	CORD_FROM_CLIENT = 5,	// NAME 2: a connection's datagram from the client (Process_CORD_Packet)
+	CORD_GO_AWAY = 6
 };
 
-// 0x84F220: wlib's LinkedList<T>::add (EA's Generals Tools\matchbot\wlib\linkedlist.h), out of line
-// in the client: the new node goes at the zero-based slot pos, the others move down one.
-template <class T>
-bool CordListClass<T>::Add(const T &node, int pos, T **newnodeptr)
+// The struct of the go-away packet (CordMgr::Send_Go_Away 0x858640, Process_Go_Away_Packet
+// 0x8586D0): 10 bytes, big-endian.
+#pragma pack(push, 1)
+struct CordGoAwayPacket	// NAME 2 [CordGoAwayPacket]: what it is
 {
-	NodeType *temp;
-	NodeType *item;
+	uint8	Type;		// NAME 2: CORD_GO_AWAY
+	uint32	Ip;			// NAME 2: the address it is about
+	uint16	Port;		// NAME 2: the port it is about
+	uint8	Answers;	// NAME 2: the packet type it answers
+	uint16	Session;	// NAME 2: the session it is about
+};
+#pragma pack(pop)
 
-	if (pos < 0)
-		pos = 0;
-	if (pos > Entries)
-		pos = Entries;
-
-	item = (NodeType *)new NodeType;
-	item->Node = node;
-	item->Prev = 0;
-	item->Next = 0;
-
-	if (newnodeptr)
-		*newnodeptr = &(item->Node);
-
-	if ((pos == 0) || (pos == Entries)) {
-		if (pos == 0) {
-			item->Next = Head;
-			if (Head)
-				Head->Prev = item;
-			Head = item;
-		}
-		if (pos == Entries) {
-			item->Prev = Tail;
-			if (Tail)
-				Tail->Next = item;
-			Tail = item;
-		}
-		Entries++;
-		Current = item;
-		CurIndex = pos;
-		return true;
-	}
-
-	if (pos == CurIndex) {
-		item->Next = Current;
-		item->Prev = Current->Prev;
-		Current->Prev = item;
-		item->Prev->Next = item;
-		Current = item;
-		Entries++;
-		return true;
-	}
-	if (pos == CurIndex + 1) {
-		item->Next = Current->Next;
-		item->Prev = Current;
-		Current->Next = item;
-		item->Next->Prev = item;
-		Current = item;
-		CurIndex++;
-		Entries++;
-		return true;
-	}
-
-	temp = Head->Next;
-	for (int i = 1; i < pos; i++) {
-		temp = temp->Next;
-	}
-	item->Next = temp;
-	item->Prev = temp->Prev;
-	temp->Prev = item;
-	item->Prev->Next = item;
-	Current = item;
-	CurIndex = pos;
-	Entries++;
-
-	return true;
-}
-
-// 0x856500: wlib's LinkedList<T>::remove(node, pos) (EA's Generals Tools\matchbot\wlib\linkedlist.h),
-// out of line in the client: the node at the zero-based slot pos (clamped) is copied to node and
-// freed, the cursor left on its neighbour.
-template <class T>
-bool CordListClass<T>::Remove(T &node, int pos)
-{
-	NodeType *item;
-
-	if (Entries == 0)
-		return false;
-
-	if (pos < 0)
-		pos = 0;
-	if (pos >= Entries)
-		pos = Entries - 1;
-
-	if ((pos == 0) || (pos == Entries - 1)) {	// Both can be true for a 1 item list
-		if (pos == 0) {
-			item = Head;
-			if (item->Next)
-				item->Next->Prev = 0;
-			Head = item->Next;
-			node = item->Node;
-			Current = Head;
-			CurIndex = 0;
-		}
-		if (pos == Entries - 1) {
-			item = Tail;
-			if (item->Prev)
-				item->Prev->Next = 0;
-			Tail = item->Prev;
-			node = item->Node;
-			Current = Tail;
-			CurIndex = Entries - 2;
-		}
-		delete (item);
-		Entries--;
-		return true;
-	}
-
-	if (pos == CurIndex) {
-		item = Current;
-		item->Prev->Next = item->Next;
-		item->Next->Prev = item->Prev;
-		Current = item->Next;
-		node = item->Node;
-		delete (item);
-		Entries--;
-		return true;
-	}
-
-	if (pos == CurIndex + 1) {
-		item = Current->Next;
-		item->Prev->Next = item->Next;
-		item->Next->Prev = item->Prev;
-		Current = item->Next;
-		CurIndex++;
-		node = item->Node;
-		delete (item);
-		Entries--;
-		return true;
-	}
-
-	item = Head->Next;	// Can start at node '1' because head was special cased
-	for (int i = 1; i < pos; i++) {
-		item = item->Next;
-	}
-
-	item->Prev->Next = item->Next;
-	item->Next->Prev = item->Prev;
-	Current = item->Next;
-	CurIndex = pos;
-	node = item->Node;
-	delete (item);
-	Entries--;
-
-	return true;
-}
+#define CORD_MAX_PACKET				500	// NAME 2 [CORD_MAX_PACKET]: pumpInternal's datagram limit (examinePacket: < 0x1F5)
 
 // One message, sent or received (0x30 bytes in the client: the records of a channel's send queue
 // and sent list, and the nodes of its receive list; write 0x850C70, handlePacket 0x851AE0).
@@ -342,6 +107,13 @@ public:
 	CordMessage();				// 0x85BE00 (another object, 0x85AEC0-0x85C600: unknown_cordmsg.cpp)
 	~CordMessage();			// 0x85BEA0
 	void Free();					// 0x85BEC0: deletes Data and Fragments
+
+	// Flags; on the wire the block's type byte carries them in its high nibble (the channel's MODE below).
+	enum FLAGS	// NAME 2 [FLAGS]: what it is (the client has no name)
+	{
+		FRAGMENTED = 1,		// NAME 2: one of several 200-byte records
+		FIRST = 2			// NAME 2: the channel's first message (the receiver starts its sequence there)
+	};
 
 	Xtime SendTime;					// NAME 3 agree qwen+sonnet; was SentTime: +0x00 the last send (day 0 = never, or a resend asked for)
 	int SendCount;					// NAME 3 agree qwen+sonnet: +0x08 0 = never sent
@@ -353,7 +125,7 @@ public:
 	unsigned char *Fragments;		// NAME 2: +0x20 received: one flag per fragment
 	unsigned int Time;				// NAME 2: +0x24 received: when complete (0 = not yet)
 	int FragmentIndex;					// NAME 3 agree qwen+sonnet; was FragIndex: +0x28 sent
-	int Flags;						// NAME 3 agree qwen+sonnet: +0x2C bit 0 fragmented, bit 1 first on the channel (block flag 0x20)
+	int Flags;						// NAME 3 agree qwen+sonnet: +0x2C FLAGS (block flags 0x10 / 0x20)
 };
 
 // One channel of a connection (0x78 bytes; constructor 0x84DFC0, made 8 or 2 at a time when a
@@ -368,7 +140,18 @@ public:
 	void Copy(const CordChannel &other);					// 0x84E260 NAME 2: what it does (the client has no name)
 	void Reset();								// 0x84E770 (inlined in the constructor): unused, everything dropped
 
-	int Mode;									// NAME 2: +0x00 0 unused, 3 reliable ordered, 4 sequenced, 1, 5 (channel 0)
+	// The channel's delivery (openc's mode; the block's type byte carries it in its low nibble).
+	enum MODE	// NAME 2 [MODE]: what it is (the client has no name)
+	{
+		MODE_UNUSED = 0,			// NAME 2: a free channel
+		MODE_UNRELIABLE = 1,		// NAME 2: never resent; pumpInternal drops it after 6 round trips
+		MODE_2 = 2,					// NAME 1 neutral: examinePacket accepts it (type <= 5), no code branches on it
+		MODE_RELIABLE_ORDERED = 3,	// NAME 2: resent until acked, delivered in sequence
+		MODE_SEQUENCED = 4,			// NAME 2: older ones dropped
+		MODE_CONTROL = 5			// NAME 2: channel 0: the empty message carrying acks, the keep-alive, "CLOSE"
+	};
+
+	int Mode;									// NAME 2: +0x00 MODE
 	unsigned int LastWrite;						// NAME 2: +0x04
 	unsigned int NextSeq;						// NAME 2: +0x08 the next sequence number to send
 	int Priority;								// NAME 2: +0x0C
@@ -379,9 +162,9 @@ public:
 	unsigned int Expected;						// NAME 2: +0x38 mode 3: the first sequence number not received in order
 	unsigned int NextSequenced;					// NAME 2: +0x3C mode 4: older ones are dropped
 	unsigned int LastReceivedSeq;						// NAME 3 agree qwen+sonnet; was LastSeq: +0x40
-	CordListClass<CordMessage> ReceiveList;	// NAME 3 agree qwen+sonnet; was Incoming: +0x44 received, not read
-	ArrayList<unsigned int> ToAck;			// NAME 2: +0x58
-	ArrayList<unsigned int> ResendRequests;		// NAME 3 agree qwen+sonnet; was Missing: +0x64 resend requests to send
+	LinkedList<CordMessage> ReceiveList;	// NAME 3 agree qwen+sonnet; was Incoming: +0x44 received, not read
+	ArrayList<uint32> ToAck;			// NAME 2: +0x58
+	ArrayList<uint32> ResendRequests;		// NAME 3 agree qwen+sonnet; was Missing: +0x64 resend requests to send
 	int Index;									// NAME 2: +0x70
 	bool IsClosed;								// +0x74 NAME 2: write() refuses while set; the constructor sets it, openc clears it
 };
@@ -416,7 +199,7 @@ public:
 	Xtime RoundStart;					// NAME 2: +0x18
 	int Round;							// NAME 2: +0x20
 	int RoundTrip;						// NAME 2: +0x24 ms, 300 at first
-	ArrayList<unsigned int> Unknown28;		// +0x28 (a wlib ArrayList: cleared and freed by the destructor only; unsigned int: the client's funclets destroy it with ArrayList<unsigned int>'s 0x84EE60)  // NAME 1 neutral: only cleared and freed
+	ArrayList<uint32> Unknown28;		// +0x28 (a wlib ArrayList: cleared and freed by the destructor only; the client's funclets destroy it with ArrayList<uint32>'s 0x84EE60)  // NAME 1 neutral: only cleared and freed
 	int LastPeak;						// NAME 2: +0x34 the last round's BytesInFlight peak
 	int Peak;							// NAME 2: +0x38
 	Xtime RateWindowStart;					// NAME 3 agree qwen+sonnet; was SecondStart: +0x3C
@@ -429,6 +212,14 @@ public:
 class CordCon
 {
 public:
+	// An ack entry's kind (buildHeader writes them, handlePacket reads them).
+	enum ACK_KIND	// NAME 2 [ACK_KIND]: what it is (the client has no name)
+	{
+		ACK = 0,			// NAME 2: that sequence number arrived
+		RESEND = 1,			// NAME 2: send that sequence number again
+		ACK_THROUGH = 2		// NAME 2: everything up to that sequence number arrived
+	};
+
 	CordCon(unsigned int ip, unsigned short port, int session, unsigned short unknown0c, bool is_server,
 		UDP *udp, int stats_arg, __int64 key);
 	private: friend class CordMgr; friend struct CordHarness; ~CordCon(); public:	// private (the thunk order, IM3 / N1): CordMgr deletes it; CordHarness: udpreplay's encryption
@@ -440,32 +231,41 @@ public:
 	// The next message received, in the order the client reads them. 0x850FD0
 	bool read(int *channel, int *len, void *buf, bool peek);
 	// A received datagram (the whole wire datagram, decrypted in place). 0x851AE0
-	bool handlePacket(unsigned char *data, int datalen);
+	private: bit8 handlePacket(unsigned char *data, int datalen); public:	// NAME 5 thunk confirmed [data 2, datalen 2]: private, bit8 (?handlePacket@CordCon@@AAEDPAEH@Z)
 	// Closes ('CordCon:close' 0x850870): now drops everything queued, unacked and due first; then
 	// state 3 (the peer closed) becomes 4, state 0 becomes 1 and pumpClose 0x850260 sends "CLOSE".
 	bool close(bool now = false);
 	// The peer said go away (a type-6 datagram, or a 0-byte read): nothing more is sent, and the
 	// idle close follows within 10 s. 0x850220
 	void Go_Away();	// NAME 2: what it does (called from CordMgr::Process_Go_Away_Packet)
-	bool pumpClose();
+	private: bit8 pumpClose(); public:	// NAME 5 thunk confirmed: ?pumpClose@CordCon@@AAEDXZ
 	// Sends what is queued, and the acks due on an empty channel-0 message; the keep-alive, the
 	// idle close, dropping closed channels. 0x853560
-	bool pump(Xtime &now);
+	private: bit8 pump(const Xtime &now); public:	// NAME 5 thunk confirmed [now 2]: ?pump@CordCon@@AAEDABVXtime@@@Z
 	// Sends by priority within the send window: resends first when their timer is up, drops
 	// expired unreliable records. 0x853A30
-	bool pumpInternal(Xtime &now);
+	private: bit8 pumpInternal(const Xtime &now); public:	// NAME 5 thunk confirmed [now 2]: ?pumpInternal@CordCon@@AAEDABVXtime@@@Z
 	// The record to send next: its channel, its place in the channel's list, the record. 0x854890
-	bool getHighestPriorityMessage(int *channel, int *index, Xtime &threshold, CordMessage **msg, Xtime &now);
+	private: bit8 getHighestPriorityMessage(int &channel, int &index, const Xtime &threshold, CordMessage **msg, const Xtime &now); public:	// NAME 5 thunk probable [channel 2, index 2, threshold 2, msg 2, now 2]: ?getHighestPriorityMessage@CordCon@@AAEDAAH0ABVXtime@@PAPAVCordMessage@@1@Z (one slot)
 
 	private: void Encrypt_Data(unsigned char *data, int len, unsigned short counter);			// 0x854D00
 	void Decrypt_Data(unsigned char *data, int len, unsigned short counter);			// 0x854ED0 NAME 2: Encrypt_Data's other half (RC4: the same call; no caller in the client)
 	void Set_Header_CRC(unsigned char *data, int len);								// 0x854F00 (its profile string; inlined in pumpInternal, no caller)
 	public: void Queue_Empty_Message();														// 0x855100 NAME 2: what it does (inlined in pump, no caller)
 	int Get_Max_Packet_Size();															// 0x84FA80 (D10: returns 500, CORD_MAX_PACKET; no caller)	// NAME 3 agree qwen+sonnet; was Unknown_84FA80
-	bool examinePacket(unsigned char *data, int datalen);								// 0x8514D0
+	bit8 examinePacket(unsigned char *data, int datalen);								// 0x8514D0  // NAME 5 thunk confirmed [data 2, datalen 2]: ?examinePacket@CordCon@@QAEDPAEH@Z
 	bool buildHeader(unsigned char *out, int *len, unsigned short *counter);			// 0x8551F0
 	bool buildMsgHeader(unsigned char *out, int *len, int size, int channel, unsigned int seq,
 		int frag, int flags);												// 0x854FC0 (frag, flags: ints, pumpInternal 0x853A30 pushes FragmentIndex / Flags as dwords)
+
+	// A message header's variable-length fields in network order, and the inline byte forms: static __stdcall
+	// members (the client's `ret 8`, no `this`); only CordCon's own members use them. 0x854B90-0x854C90
+	static int __stdcall Cord_Put(unsigned char *out, unsigned short value);	// NAME 2 builder: placeholder (the definition's note)
+	static int __stdcall Cord_Put(unsigned char *out, uint32 value);	// NAME 2 builder: placeholder (the definition's note)
+	static int __stdcall Cord_Get(const unsigned char *in, unsigned short *value);	// NAME 2 builder: placeholder (the definition's note)
+	static int __stdcall Cord_Get(const unsigned char *in, uint32 *value);	// NAME 2 builder: placeholder (the definition's note)
+	static int __stdcall Cord_Get(const unsigned char *in, unsigned char *value);	// NAME 2 builder: placeholder (the definition's note) (inline, cordcon.cpp)
+	static int __stdcall Cord_Put(unsigned char *out, unsigned char value);	// NAME 2 builder: placeholder (the definition's note) (inline, cordcon.cpp)
 
 	CordChannel *Get_Channel(int channel);	// NAME 3 agree qwen+sonnet: grows Channels_ as the client does
 	// The messages the active channels hold (queued or awaiting an ack). 0x84FED0
@@ -513,7 +313,15 @@ public:
 	unsigned int LastReceive_;					// NAME 2: +0xA4 time_t (pump: the idle close after 90 s)
 	unsigned int LastPumpTime;						// NAME 3 agree qwen+sonnet; was LastPump_: +0xA8 time_t (pump: a gap over 45 s resets LastReceive_)
 	bool GoneAway_;								// NAME 2: +0xAC set by Go_Away: pump sends nothing
-	int State;							// NAME 3 agree qwen+sonnet; was CloseState_: +0xB0 0 open, 1 close asked, 2 CLOSE sent, 3 peer closing, 4 closed
+	enum CLOSE_STATE	// NAME 2 [CLOSE_STATE]: State's values
+	{
+		OPEN = 0,			// NAME 2
+		CLOSE_ASKED = 1,	// NAME 2: close() called
+		CLOSE_SENT = 2,		// NAME 2: "CLOSE" sent, waiting for its ack
+		PEER_CLOSING = 3,	// NAME 2: the peer's datagram had CordHeader::FLAG_CLOSING
+		CLOSED = 4			// NAME 2
+	};
+	int State;							// NAME 3 agree qwen+sonnet; was CloseState_: +0xB0 a CLOSE_STATE
 	unsigned int CloseSeq_;						// NAME 3 agree qwen+sonnet: +0xB4
 	bool IsServer_;								// NAME 3 agree qwen+sonnet: +0xB8
 

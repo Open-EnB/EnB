@@ -1,0 +1,51 @@
+HYPOTHESIS = 'buildHeader 0x8551F0 (31, inline-budget: the client calls ArrayList<uint32>::get out of line at the first removeHead, 0x85548A, inlines it at the second): a diagnostic, the list\'s kind bytes written through an inline byte put (handlePacket\'s byte Cord_Get mirrored): which count puts the first get out of line'
+FILE = 'app/wwudp/cordcon.cpp'
+SYMBOL = 'CordCon::buildHeader'
+ADDRESS = 0x8551F0
+D = '// 0x8551F0 NOT EXACT: inline-budget'
+DEF = ('\n' + D, '\ninline int __stdcall Cord_Put(unsigned char *out, unsigned char value) { *out = value; return 1; }\n' + D)
+P1 = ('\t\t\t\tlist[pos++] = ACK_THROUGH;\n', '\t\t\t\tpos += Cord_Put(list + pos, (unsigned char)ACK_THROUGH);\n')
+P2 = ('\t\t\tlist[pos++] = ACK;\n', '\t\t\tpos += Cord_Put(list + pos, (unsigned char)ACK);\n')
+P3 = ('\t\t\tlist[pos++] = RESEND;\n', '\t\t\tpos += Cord_Put(list + pos, (unsigned char)RESEND);\n')
+P4 = ('\tout[at++] = (unsigned char)Quality_;\n', '\tat += Cord_Put(out + at, (unsigned char)Quality_);\n')
+FORMS = {
+    'p1': [DEF, P1],
+    'p2': [DEF, P2],
+    'p3': [DEF, P3],
+    'p12': [DEF, P1, P2],
+    'p13': [DEF, P1, P3],
+    'p23': [DEF, P2, P3],
+    'p123': [DEF, P1, P2, P3],
+    'p1234': [DEF, P1, P2, P3, P4],
+    'p4': [DEF, P4],
+}
+HYPOTHESIS = 'buildHeader 0x8551F0 (31, inline-budget: the client calls ArrayList<uint32>::get out of line at the first removeHead, 0x85548A, inlines it at the second): a diagnostic, the list\'s kind bytes written through an inline byte put (handlePacket\'s byte Cord_Get mirrored): which count puts the first get out of line'
+FILE = 'app/wwudp/cordcon.cpp'
+SYMBOL = 'CordCon::buildHeader'
+ADDRESS = 0x8551F0
+D = '// 0x8551F0 NOT EXACT: inline-budget'
+DEF = ('\n' + D, '\ninline int __stdcall Cord_Put(unsigned char *out, unsigned char value) { *out = value; return 1; }\n' + D)
+P1 = ('\t\t\t\tlist[pos++] = ACK_THROUGH;\n', '\t\t\t\tpos += Cord_Put(list + pos, (unsigned char)ACK_THROUGH);\n')
+P2 = ('\t\t\tlist[pos++] = ACK;\n', '\t\t\tpos += Cord_Put(list + pos, (unsigned char)ACK);\n')
+P3 = ('\t\t\tlist[pos++] = RESEND;\n', '\t\t\tpos += Cord_Put(list + pos, (unsigned char)RESEND);\n')
+P4 = ('\tout[at++] = (unsigned char)Quality_;\n', '\tat += Cord_Put(out + at, (unsigned char)Quality_);\n')
+P5 = ('\t\tout[sizeof(CordHeader)] = (unsigned char)entries;\n', '\t\tCord_Put(out + sizeof(CordHeader), (unsigned char)entries);\n')
+R0 = '\t\t\t\t\tc->ToAck.remove(k);\n\t\t\t\t\tPendingAcks--;\n\t\t\t\t\tany = TRUE;\n'
+O1 = (R0, '\t\t\t\t\tc->ToAck.remove(k);\n\t\t\t\t\tany = TRUE;\n\t\t\t\t\tPendingAcks--;\n')
+O2 = (R0, '\t\t\t\t\tany = TRUE;\n\t\t\t\t\tc->ToAck.remove(k);\n\t\t\t\t\tPendingAcks--;\n')
+O3 = (R0, '\t\t\t\t\tc->ToAck.remove(k);\n\t\t\t\t\t--PendingAcks;\n\t\t\t\t\tany = TRUE;\n')
+O4 = (R0 + '\t\t\t\t} else {\n\t\t\t\t\tk++;\n\t\t\t\t}\n', '\t\t\t\t\tc->ToAck.remove(k);\n\t\t\t\t\tPendingAcks--;\n\t\t\t\t\tany = TRUE;\n\t\t\t\t\tcontinue;\n\t\t\t\t}\n\t\t\t\tk++;\n')
+O5 = (R0 + '\t\t\t\t} else {\n\t\t\t\t\tk++;\n\t\t\t\t}\n', '\t\t\t\t\tc->ToAck.remove(k);\n\t\t\t\t\tPendingAcks--;\n\t\t\t\t\tany = TRUE;\n\t\t\t\t\tk--;\n\t\t\t\t}\n\t\t\t\tk++;\n\n')
+ALL4 = [DEF, P1, P2, P3, P4]
+FORMS = {
+    'p12345': ALL4 + [P5],
+    'p45': [DEF, P4, P5],
+    'p5': [DEF, P5],
+    'all_o1': ALL4 + [O1],
+    'all_o2': ALL4 + [O2],
+    'all_o3': ALL4 + [O3],
+    'all_o4': ALL4 + [O4],
+    'all_o5': ALL4 + [O5],
+    'p4_o1': [DEF, P4, O1],
+    'p4_o2': [DEF, P4, O2],
+}

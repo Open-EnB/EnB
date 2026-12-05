@@ -1,0 +1,65 @@
+HYPOTHESIS = "0x8551F0 register / inline-budget: the datagram header written through a #pragma pack(1) header struct (Westwood's wire-header idiom) instead of cast offsets"
+FILE = 'app/wwudp/cordcon.cpp'
+SYMBOL = 'CordCon::buildHeader'
+ADDRESS = 0x8551F0
+
+HDR_ANCHOR = "#define CORD_MAX_PACKET"
+STRUCT = """// The datagram header (10 bytes on the wire, every field big-endian).
+#pragma pack(push, 1)
+struct CordHeader
+{
+	uint8	Type;
+	uint16	Session;
+	uint16	Counter;
+	uint32	CRC;
+	uint8	Flags;
+};
+#pragma pack(pop)
+
+#define CORD_MAX_PACKET"""
+H = ('app/wwudp/cordcon.h', HDR_ANCHOR, STRUCT)
+
+OLD_TOP = """	unsigned char list[0x320];
+	int pos = 0;
+	out[0] = IsServer_ ? 4 : 5;"""
+OLD_MID = """	unsigned short session = (unsigned short)Session_; session = htons(session); *(unsigned short *)(out + 1) = session;
+	*counter = (unsigned short)DatagramCounter;
+	*(unsigned short *)(out + 3) = htons(*counter);
+	*(unsigned long *)(out + 5) = htonl(0);"""
+OLD_FLAGS = """	out[9] = flags;"""
+
+def form(top, mid, flags="	hdr->Flags = flags;"):
+    return [H, (OLD_TOP, top), (OLD_MID, mid), (OLD_FLAGS, flags)]
+
+TOP = """	CordHeader *hdr = (CordHeader *)out;
+	unsigned char list[0x320];
+	int pos = 0;
+	hdr->Type = IsServer_ ? 4 : 5;"""
+TOP_LATE = """	unsigned char list[0x320];
+	int pos = 0;
+	CordHeader *hdr = (CordHeader *)out;
+	hdr->Type = IsServer_ ? 4 : 5;"""
+
+MID = """	hdr->Session = htons((uint16)Session_);
+	*counter = (uint16)DatagramCounter;
+	hdr->Counter = htons(*counter);
+	hdr->CRC = htonl(0);"""
+MID_KET = """	uint16 session = (uint16)Session_;
+	session = htons(session);
+	hdr->Session = session;
+	*counter = (uint16)DatagramCounter;
+	hdr->Counter = htons(*counter);
+	hdr->CRC = htonl(0);"""
+MID_DC = """	hdr->Session = htons((uint16)Session_);
+	*counter = (uint16)DatagramCounter;
+	hdr->Counter = htons((uint16)DatagramCounter);
+	hdr->CRC = htonl(0);"""
+
+FORMS = {
+    'struct': form(TOP, MID),
+    'struct_kettler': form(TOP, MID_KET),
+    'struct_late': form(TOP_LATE, MID),
+    'struct_late_kettler': form(TOP_LATE, MID_KET),
+    'struct_dc': form(TOP, MID_DC),
+    'struct_out9': form(TOP, MID, "	out[9] = flags;"),
+}

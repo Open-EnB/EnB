@@ -37260,5 +37260,26 @@
   "evidence": "thunk order (NS3, run 2026-12-04): +0x74 TextGadgetClass 0x6AA720 / FontSysEditGadget 0x6AACD0, 2 of 2 members land, chance 9.5e-4 over 1,130 names (joint with the class 5.5e-6)",
   "kind": "function",
   "replaces": "?Unknown_74@TextGadgetClass@@UAEX_N@Z"
+ },
+ {
+  "address": "0x854B90",
+  "symbol": "?Cord_Put@@YGHPAEG@Z",
+  "evidence": "placeholder name (source rename, run 2026-12-04-evening sig1): the thunk slots pair up (put 0x4030F8 / 0x403107, get 0x41048D / 0x4104D3), ~1e-6 against coincidence: retail had one overloaded put name and one get name; the name itself not found",
+  "kind": "function",
+  "replaces": "?Cord_Put_Small@@YGHPAEG@Z"
+ },
+ {
+  "address": "0x854BD0",
+  "symbol": "?Cord_Put@@YGHPAEI@Z",
+  "evidence": "placeholder name (source rename, run 2026-12-04-evening sig1): the thunk slots pair up (put 0x4030F8 / 0x403107, get 0x41048D / 0x4104D3), ~1e-6 against coincidence: retail had one overloaded put name and one get name; the name itself not found",
+  "kind": "function",
+  "replaces": "?Cord_Put_Seq@@YGHPAEI@Z"
+ },
+ {
+  "address": "0x854C20",
+  "symbol": "?Cord_Get@@YGHPBEPAG@Z",
+  "evidence": "placeholder name (source rename, run 2026-12-04-evening sig1): the thunk slots pair up (put 0x4030F8 / 0x403107, get 0x41048D / 0x4104D3), ~1e-6 against coincidence: retail had one overloaded put name and one get name; the name itself not found",
+  "kind": "function",
+  "replaces": "?Cord_Get_Small@@YGHPBEPAG@Z"
  }
 ]

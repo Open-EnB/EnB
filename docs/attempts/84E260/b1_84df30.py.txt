@@ -1,0 +1,145 @@
+HYPOTHESIS = "unknown_84df30.cpp (CordChannel::Copy 0x84E260): replace invented Reset_Channel with Reset(), and replace CordListClass stand-in with real wlib LinkedList<CordMessage> + ArrayList<uint32> (both thunk-proven 5/5) to test removing both D302 devices"
+FILE = 'app/wwudp/unknown_84df30.cpp'
+SYMBOL = 'CordChannel::Copy'
+ADDRESS = 0x84E260
+
+# Read cordcon.h anchors dynamically from the worktree so large block replacement is exact
+_hdr = open('app/wwudp/cordcon.h', encoding='latin-1').read()
+_i0 = _hdr.index('// Stand-ins with the layout of WWOnline')
+_i1 = _hdr.index('// One message, sent or received')
+OLD_CLIST_BLOCK = _hdr[_i0:_i1]
+
+H_INC_OLD = '#include "..\\..\\libs\\wwonline\\wlib\\arraylist.h"\t// after mempool.h: WWLib\'s bittype.h first (wstypes.h)'
+H_INC_NEW = '#include "..\\..\\libs\\wwonline\\wlib\\arraylist.h"\t// after mempool.h: WWLib\'s bittype.h first (wstypes.h)\n#include "..\\..\\libs\\wwonline\\wlib\\linkedlist.h"'
+
+H_MEMBERS_OLD = """\tCordListClass<CordMessage> ReceiveList;\t// NAME 3 agree qwen+sonnet; was Incoming: +0x44 received, not read
+\tArrayList<unsigned int> ToAck;\t\t\t// NAME 2: +0x58
+\tArrayList<unsigned int> ResendRequests;\t\t// NAME 3 agree qwen+sonnet; was Missing: +0x64 resend requests to send"""
+
+H_MEMBERS_NEW = """\tLinkedList<CordMessage> ReceiveList;\t// NAME 3 agree qwen+sonnet; was Incoming: +0x44 received, not read
+\tArrayList<uint32> ToAck;\t\t\t// NAME 2: +0x58
+\tArrayList<uint32> ResendRequests;\t\t// NAME 3 agree qwen+sonnet; was Missing: +0x64 resend requests to send"""
+
+H_STATS_OLD = "\tArrayList<unsigned int> Unknown28;"
+H_STATS_NEW = "\tArrayList<uint32> Unknown28;"
+
+H_WLIB = [
+    ('app/wwudp/cordcon.h', H_INC_OLD, H_INC_NEW),
+    ('app/wwudp/cordcon.h', OLD_CLIST_BLOCK, ''),
+    ('app/wwudp/cordcon.h', H_MEMBERS_OLD, H_MEMBERS_NEW),
+    ('app/wwudp/cordcon.h', H_STATS_OLD, H_STATS_NEW),
+]
+
+OLD_RESET_BLOCK = """// Reset's body, inlined into the constructor and the destructor as the client does (Reset itself is kept
+// out of line below, where the CordCon constructor and openc call it).
+static inline void Reset_Channel(CordChannel *c)\t// NAME 2: Reset's body
+{
+\tc->Mode = 0;
+\tc->IsClosed = true;
+\tc->LastWrite = (unsigned int)time(0);
+\tc->Priority = 0;
+\tc->MessageCount = 0;
+\tc->Delivered = 0;
+\tc->Expected = 0;
+\tc->NextSequenced = 0;
+\tc->LastReceivedSeq = 0;
+\tc->Queue.clear();
+\tc->ReceiveList.Clear();
+\tc->Sent.clear();
+\tc->ToAck.clear();
+\tc->ResendRequests.clear();
+}
+
+CordChannel::CordChannel()\t// 0x84DFC0
+{
+\tNextSeq = 0;
+\tIndex = -1;
+\tReset_Channel(this);
+}"""
+
+NEW_RESET_CTOR = """CordChannel::CordChannel()\t// 0x84DFC0
+{
+\tNextSeq = 0;
+\tIndex = -1;
+\tReset();
+}"""
+
+OLD_DTOR = """CordChannel::~CordChannel()
+{
+\tReset_Channel(this);
+}"""
+
+NEW_DTOR = """CordChannel::~CordChannel()
+{
+\tReset();
+}"""
+
+OLD_LL_CALLS_RESET1 = "\tc->ReceiveList.Clear();"
+NEW_LL_CALLS_RESET1 = "\tc->ReceiveList.clear();"
+OLD_LL_CALLS_RESET2 = "\tReceiveList.Clear();"
+NEW_LL_CALLS_RESET2 = "\tReceiveList.clear();"
+
+OLD_COPY_LL = """\tCordMessage *p; int j; ReceiveList.Clear();
+\tfor (j = 0; j < from.ReceiveList.Entries; j++) { from.ReceiveList.getPointer(&p, j); ReceiveList.Add_Tail(*p); }"""
+
+NEW_COPY_LL = """\tCordMessage *p; int j; ReceiveList.clear();
+\tfor (j = 0; j < from.ReceiveList.length(); j++) { from.ReceiveList.getPointer(&p, j); ReceiveList.addTail(*p); }"""
+
+OLD_SENT_LOOP = """\tSent.clear();
+\tfor (i = 0; i < Message_Count(from.Sent); i++) {
+\t\tSent.push_back(from.Sent[i]);
+\t}
+\t(void)from.Sent.size();\t// device (D302): dead-read, holds 0x84E260"""
+
+NEW_SENT_NODEV = """\tSent.clear();
+\tfor (i = 0; i < from.Sent.size(); i++) {
+\t\tSent.push_back(from.Sent[i]);
+\t}"""
+
+NEW_SENT_NODEAD = """\tSent.clear();
+\tfor (i = 0; i < Message_Count(from.Sent); i++) {
+\t\tSent.push_back(from.Sent[i]);
+\t}"""
+
+NEW_SENT_NOMC = """\tSent.clear();
+\tfor (i = 0; i < from.Sent.size(); i++) {
+\t\tSent.push_back(from.Sent[i]);
+\t}
+\t(void)from.Sent.size();\t// device (D302): dead-read, holds 0x84E260"""
+
+FORMS = {
+    'no_reset_helper': [
+        (OLD_RESET_BLOCK, NEW_RESET_CTOR),
+        (OLD_DTOR, NEW_DTOR),
+    ],
+    'wlib_ll_keep_dev': H_WLIB + [
+        (OLD_LL_CALLS_RESET1, NEW_LL_CALLS_RESET1),
+        (OLD_LL_CALLS_RESET2, NEW_LL_CALLS_RESET2),
+        (OLD_COPY_LL, NEW_COPY_LL),
+    ],
+    'wlib_ll_no_dev': H_WLIB + [
+        (OLD_LL_CALLS_RESET1, NEW_LL_CALLS_RESET1),
+        (OLD_LL_CALLS_RESET2, NEW_LL_CALLS_RESET2),
+        (OLD_COPY_LL, NEW_COPY_LL),
+        (OLD_SENT_LOOP, NEW_SENT_NODEV),
+    ],
+    'wlib_ll_no_dead': H_WLIB + [
+        (OLD_LL_CALLS_RESET1, NEW_LL_CALLS_RESET1),
+        (OLD_LL_CALLS_RESET2, NEW_LL_CALLS_RESET2),
+        (OLD_COPY_LL, NEW_COPY_LL),
+        (OLD_SENT_LOOP, NEW_SENT_NODEAD),
+    ],
+    'wlib_ll_no_mc': H_WLIB + [
+        (OLD_LL_CALLS_RESET1, NEW_LL_CALLS_RESET1),
+        (OLD_LL_CALLS_RESET2, NEW_LL_CALLS_RESET2),
+        (OLD_COPY_LL, NEW_COPY_LL),
+        (OLD_SENT_LOOP, NEW_SENT_NOMC),
+    ],
+    'wlib_ll_no_dev_no_reset': H_WLIB + [
+        (OLD_RESET_BLOCK, NEW_RESET_CTOR),
+        (OLD_DTOR, NEW_DTOR),
+        (OLD_LL_CALLS_RESET2, NEW_LL_CALLS_RESET2),
+        (OLD_COPY_LL, NEW_COPY_LL),
+        (OLD_SENT_LOOP, NEW_SENT_NODEV),
+    ],
+}
