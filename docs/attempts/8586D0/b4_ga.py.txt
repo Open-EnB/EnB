@@ -1,0 +1,64 @@
+import sys
+import itertools
+sys.path.insert(0, r'C:\EnBDevelopment\EnB\.work\run-2026-12-04-evening\cm1')
+import lib
+
+HYPOTHESIS = "Process_Go_Away_Packet 0x8586D0 on rts_rev (case 4/5 fixed): case 0/2 levers (lip/lport order, compare operand order, socket local) and the session compare's widths"
+FILE = lib.FILE
+SYMBOL = 'CordMgr::Process_Go_Away_Packet'
+ADDRESS = 0x8586D0
+
+OLD = """\tunsigned int ip = ntohl(*(unsigned int *)(data + 1));
+\tunsigned short port = *(unsigned short *)(data + 5); port = ntohs(port);
+\tunsigned char type = data[7];
+\tunsigned short session = *(unsigned short *)(data + 8); session = ntohs(session);
+\tCordCon *con = NULL;
+"""
+NEW = """\tCordGoAwayPacket *pkt = (CordGoAwayPacket *)data;
+\tuint32 ip = pkt->Ip;
+\tip = ntohl(ip);
+\tuint16 port = pkt->Port;
+\tport = ntohs(port);
+\tuint8 type = pkt->Answers;
+\tuint16 session = pkt->Session;
+\tsession = ntohs(session);
+\tCordCon *con = NULL;
+"""
+C_OLD = """\t\t\tCordConnectingClass *c = NULL; for (int p = 0; p < Pending_.length(); p++) {
+\t\t\t\tPending_.get(c, p);
+\t\t\t\tuint32 lip = 0;
+\t\t\t\tunsigned short lport = 0;
+\t\t\t\tc->Socket->getLocalAddr(lip, lport);
+\t\t\t\tif (lport == port && ntohl(from->sin_addr.s_addr) == c->Ip && ntohs(from->sin_port) == c->Port) {
+"""
+SESS_OLD = "if (ntohs(from->sin_port) == cport && con->Session_ == session) {"
+SESS = {
+    'rev': "if (ntohs(from->sin_port) == cport && session == con->Session_) {",
+    'int': "if (ntohs(from->sin_port) == cport && (int)session == con->Session_) {",
+    'orig': SESS_OLD,
+}
+
+
+def case02(order, cmp, sock):
+    s = '\t\t\tCordConnectingClass *c = NULL;\n\t\t\tfor (int p = 0; p < Pending_.length(); p++) {\n\t\t\t\tPending_.get(c, p);\n'
+    if order:
+        s += '\t\t\t\tuint16 lport = 0;\n\t\t\t\tuint32 lip = 0;\n'
+    else:
+        s += '\t\t\t\tuint32 lip = 0;\n\t\t\t\tuint16 lport = 0;\n'
+    if sock:
+        s += '\t\t\t\tUDP *s = c->Socket;\n\t\t\t\ts->getLocalAddr(lip, lport);\n'
+    else:
+        s += '\t\t\t\tc->Socket->getLocalAddr(lip, lport);\n'
+    if cmp == 0:
+        s += '\t\t\t\tif (lport == port && ntohl(from->sin_addr.s_addr) == c->Ip && ntohs(from->sin_port) == c->Port) {\n'
+    elif cmp == 1:
+        s += '\t\t\t\tif (lport == port && c->Ip == ntohl(from->sin_addr.s_addr) && c->Port == ntohs(from->sin_port)) {\n'
+    else:
+        s += '\t\t\t\tif (port == lport && ntohl(from->sin_addr.s_addr) == c->Ip && ntohs(from->sin_port) == c->Port) {\n'
+    return s
+
+
+FORMS = {}
+for order, cmp, sock in itertools.product((0, 1), (0, 1, 2), (0, 1)):
+    FORMS[f'o{order}_c{cmp}_s{sock}'] = lib.form([(OLD, NEW), (C_OLD, case02(order, cmp, sock)), (SESS_OLD, SESS['rev'])])
+FORMS['int_sess'] = lib.form([(OLD, NEW), (C_OLD, case02(0, 0, 0)), (SESS_OLD, SESS['int'])])

@@ -174,7 +174,7 @@ int CordMgr::Connect(unsigned long ip, unsigned short port, bool encrypt)
 	NextSession_ += 0x1337;
 	c->Socket = record->Socket;
 	c->Record = record;
-	c->State = 1;
+	c->State = CordConnectingClass::STATE_SEND_SYN1;
 	c->Ack1Word2 = 0;
 	c->Ack1Word1 = 0;
 	c->Unknown24 = 0;
@@ -219,25 +219,38 @@ bool CordMgr::Pump_Connections()
 
 			i--;
 		}
-		if (c->State == 1) {
+		if (c->State == CordConnectingClass::STATE_SEND_SYN1) {
 			if (resend > c->LastSend) {
-				buf[0] = CORD_SYN1;
-				buf[1] = Protocol_;
-				unsigned short session = (unsigned short)c->Session; session = htons(session); *(unsigned short *)(buf + 2) = session;
-				unsigned short port = c->Port; c->Socket->Write(buf, 4, c->Ip, port);
+				CordSyn1Packet *syn1 = (CordSyn1Packet *)buf;	// NAME 2 builder
+				syn1->Type = CORD_SYN1;
+				syn1->Protocol = Protocol_;
+				uint16 session = (uint16)c->Session;	// NAME 2 builder
+				session = htons(session);
+				syn1->Session = session;
+				uint16 port = c->Port;	// NAME 2 builder
+				c->Socket->Write(buf, sizeof(CordSyn1Packet), c->Ip, port);
 				c->LastSend = now;
 			}
-		} else if (c->State == 3 && resend > c->LastSend) {
-			buf[0] = CORD_SYN2;
-			unsigned char protocol = Protocol_; buf[1] = protocol;
-			unsigned short session = (unsigned short)c->Session; session = htons(session); *(unsigned short *)(buf + 2) = session;
-			unsigned long word = c->Ack1Word1; word = htonl(word); *(unsigned long *)(buf + 4) = word;
-			word = c->Ack1Word2; word = htonl(word); *(unsigned long *)(buf + 8) = word;
-			*(unsigned long *)(buf + 12) = htonl(0x4000);
-			const digit *encrypted = c->EncryptedKey; unsigned int n = XMP_Encode(key, encrypted, 0x40);
-			*(unsigned long *)(buf + 16) = htonl(n);
-			memcpy(buf + 20, key, n);
-			c->Socket->Write(buf, n + 20, c->Ip, c->Port);
+		} else if (c->State == CordConnectingClass::STATE_SEND_SYN2 && resend > c->LastSend) {
+			CordSyn2Header *syn2 = (CordSyn2Header *)buf;	// NAME 2 builder
+			syn2->Type = CORD_SYN2;
+			uint8 protocol = Protocol_;	// NAME 2 builder
+			syn2->Protocol = protocol;
+			uint16 session = (uint16)c->Session;	// NAME 2 builder
+			session = htons(session);
+			syn2->Session = session;
+			uint32 word = c->Ack1Word1;	// NAME 2 builder
+			word = htonl(word);
+			syn2->Cookie1 = word;
+			word = c->Ack1Word2;
+			word = htonl(word);
+			syn2->Cookie2 = word;
+			syn2->MaxWindow = htonl(0x4000);
+			const digit *encrypted = c->EncryptedKey;	// NAME 2 builder
+			unsigned int n = XMP_Encode(key, encrypted, 0x40);	// NAME 2 builder
+			syn2->KeyLen = htonl(n);
+			memcpy(buf + sizeof(CordSyn2Header), key, n);
+			c->Socket->Write(buf, n + sizeof(CordSyn2Header), c->Ip, c->Port);
 			c->LastSend = now;
 		}
 		i++;
@@ -576,24 +589,11 @@ bool CordMgr::Pump()
 
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
 				Message_Warn("", "UDP", __FILE__, __LINE__, "Unexpected packet: (%d) (%s : %d) -> (%d [%d]) (%s)",
 					len, from_text, from.sin_port, lport, logged, bytes);
 			unsigned short session = 0;
 			if ((type == CORD_FROM_SERVER || type == CORD_FROM_CLIENT) && len >= 3) {
-				session = ntohs(*(unsigned short *)(buf + 1));
+				session = ntohs(((CordHeader *)buf)->Session);
 			}
 			bool reply = true;
 			if (type == CORD_ACK1 || type == CORD_ACK2) {
@@ -655,17 +655,20 @@ CordDataSocketClass *CordMgr::Find_Data_Socket(UDP *socket)
 // 0x8586D0, functional (NOT EXACT): 06, the address (4 bytes), the port (2), the type it answers,
 // the session (2). Types 4 / 5: the connection on a socket bound to that port, to the sender's
 // address and port, with that session, goes away. Types 0 / 2 (a refused handshake): every
-// connecting record on such a socket to that address dates from 1970, so Pump_Connections gives up. Read by offset: through CordGoAwayPacket the code is the same, the lines not (__LINE__ 592 / 1272).
+// connecting record on such a socket to that address dates from 1970, so Pump_Connections gives up. Kettler's read-then-swap on ip too fixes case 4/5's registers but rotates case 0/2's (res 24, attempts).
 bool CordMgr::Process_Go_Away_Packet(unsigned char *data, int len, sockaddr_in *from, UDP *socket, int unknown)
 {
 	WWPROFILE("CordMgr::Process_Go_Away_Packet");
-	if (len != 10) {
+	if (len != sizeof(CordGoAwayPacket)) {
 		return false;
 	}
-	unsigned int ip = ntohl(*(unsigned int *)(data + 1));
-	unsigned short port = *(unsigned short *)(data + 5); port = ntohs(port);
-	unsigned char type = data[7];
-	unsigned short session = *(unsigned short *)(data + 8); session = ntohs(session);
+	CordGoAwayPacket *pkt = (CordGoAwayPacket *)data;	// NAME 2 builder
+	uint32 ip = ntohl(pkt->Ip);	// NAME 2 builder
+	uint16 port = pkt->Port;	// NAME 2 builder
+	port = ntohs(port);
+	uint8 type = pkt->Answers;	// NAME 2 builder
+	uint16 session = pkt->Session;	// NAME 2 builder
+	session = ntohs(session);
 	CordCon *con = NULL;
 
 	switch (type) {
@@ -1087,9 +1090,6 @@ CordDataSocketClass *CordMgr::Get_Data_Socket(int unknown)
 
 
 
-
-
-
 // 0x859940: as many entries as the list holds while it shrinks; a due one
 // leaves the list, and its connection, when still open, leaves Connections_, its socket's count
 // and memory (INFMSG on the client's line 1120).
@@ -1140,7 +1140,7 @@ bool CordMgr::Process_CORD_Packet(unsigned char *data, int len, sockaddr_in *fro
 		Connections_.get(con, i);
 		unsigned long ip = con->Ip_;
 		int session = con->Session_;
-		id = ntohs(*(unsigned short *)(data + 1));
+		id = ntohs(((CordHeader *)data)->Session);
 		unsigned long address = from->sin_addr.s_addr; address = ntohl(address); if (ip == address && (unsigned short)session == id) {
 			if ((type == CORD_FROM_SERVER && con->IsServer_ == false) || (type == CORD_FROM_CLIENT && con->IsServer_ == true)) {
 				handled = true;
@@ -1292,10 +1292,11 @@ bool CordMgr::Process_SYN1_Packet(unsigned char *data, int len, sockaddr_in *fro
 		memcpy(reply, data, len);
 		c->Ip = ntohl(from->sin_addr.s_addr);
 		c->Port = ntohs(from->sin_port);
-		c->Session = ntohs(*(unsigned short *)(data + 2));
+		CordSyn1Packet *syn1 = (CordSyn1Packet *)data;	// NAME 2 builder
+		c->Session = ntohs(syn1->Session);
 		c->Socket = socket;
 		c->Unknown24 = unknown;
-		c->State = 2;
+		c->State = CordConnectingClass::STATE_RECV_SYN1;
 		Pending_.addTail(c);
 		return true;
 	}
@@ -1311,10 +1312,11 @@ bool CordMgr::Process_SYN2_Packet(unsigned char *data, int len, sockaddr_in *fro
 		memcpy(reply, data, len);
 		c->Ip = ntohl(from->sin_addr.s_addr);
 		c->Port = ntohs(from->sin_port);
-		c->Session = ntohs(*(unsigned short *)(data + 2));
+		CordSyn2Header *syn2 = (CordSyn2Header *)data;	// NAME 2 builder
+		c->Session = ntohs(syn2->Session);
 		c->Socket = socket;
 		c->Unknown24 = unknown;
-		c->State = 2;
+		c->State = CordConnectingClass::STATE_RECV_SYN2;
 		Pending_.addTail(c);
 		return true;
 	}
@@ -1332,23 +1334,29 @@ bool CordMgr::Process_ACK1_Packet(unsigned char *data, int len, sockaddr_in *fro
 	if (len < 0x14) {
 		return false;
 	}
-	unsigned char type = data[0];
-	unsigned char protocol = data[1];
-	unsigned short session = *(unsigned short *)(data + 2); session = ntohs(session);
-	unsigned long word1 = *(unsigned long *)(data + 4); word1 = ntohl(word1);
-	unsigned long word2 = *(unsigned long *)(data + 8); word2 = ntohl(word2);
+	CordAck1Header *hdr = (CordAck1Header *)data;	// NAME 2 builder
+	uint8 type = hdr->Type;	// NAME 2 builder
+	uint8 protocol = hdr->Protocol;	// NAME 2 builder
+	uint16 session = hdr->Session;	// NAME 2 builder
+	session = ntohs(session);
+	uint32 word1 = hdr->Cookie1;	// NAME 2 builder
+	word1 = ntohl(word1);
+	uint32 word2 = hdr->Cookie2;	// NAME 2 builder
+	word2 = ntohl(word2);
 	BigInt n;
 	BigInt e;
-	unsigned long mlen = *(unsigned long *)(data + 12); mlen = ntohl(mlen);
-	unsigned long offset = mlen + 0x10;
+	uint32 mlen = hdr->ModulusLen;	// NAME 2 builder
+	mlen = ntohl(mlen);
+	uint32 offset = mlen + sizeof(CordAck1Header);	// NAME 2 builder
 	if (offset > (unsigned long)len) {
 		return false;
 	}
 	if (mlen == 0) {
 		return false;
 	}
-	n.Unsigned_Decode(data + 0x10, mlen);
-	unsigned long elen = *(unsigned long *)(data + offset); elen = ntohl(elen);
+	n.Unsigned_Decode(data + sizeof(CordAck1Header), mlen);
+	uint32 elen = *(uint32 *)(data + offset);	// NAME 2 builder
+	elen = ntohl(elen);
 	offset += 4;
 	if (elen + offset > (unsigned long)len) {
 		return false;
@@ -1357,16 +1365,16 @@ bool CordMgr::Process_ACK1_Packet(unsigned char *data, int len, sockaddr_in *fro
 		return false;
 	}
 	e.Unsigned_Decode(data + offset, elen);
-	if (protocol != Protocol_ || type != 1) {
+	if (protocol != Protocol_ || type != CORD_ACK1) {
 		return false;
 	}
 	CordConnectingClass *c = NULL;
 	for (int i = 0; i < Pending_.length(); i++) {
 		Pending_.get(c, i);
 		if (c->Ip == ntohl(from->sin_addr.s_addr) && c->Port == ntohs(from->sin_port)
-			&& c->Session == session && c->State == 1) {
+			&& c->Session == session && c->State == CordConnectingClass::STATE_SEND_SYN1) {
 			if (word1 == 0 && word2 == 0) {
-				c->State = 0;		// (the client's: an unencrypted server)
+				c->State = CordConnectingClass::STATE_ABORTED;		// (the client's: an unencrypted server)
 				break;
 			}
 			BigInt zero;
@@ -1394,7 +1402,7 @@ bool CordMgr::Process_ACK1_Packet(unsigned char *data, int len, sockaddr_in *fro
 			} else if (n == zero || e == zero) {
 				c->EncryptedKey = BigInt((unsigned long)c->Key);
 			}
-			c->State = 3;
+			c->State = CordConnectingClass::STATE_SEND_SYN2;
 			c->LastSend.set(0, 0);
 			c->Ack1Word1 = word1;
 			c->Ack1Word2 = word2;
@@ -1410,16 +1418,21 @@ bool CordMgr::Process_ACK1_Packet(unsigned char *data, int len, sockaddr_in *fro
 bool CordMgr::Process_ACK2_Packet(unsigned char *data, int len, sockaddr_in *from, UDP *socket, int unknown)
 {
 	WWPROFILE("CordMgr::Process_ACK2_Packet");
-	if (len != 12) {
+	if (len != sizeof(CordAck2Packet)) {
 		return false;
 	}
-	unsigned char type = data[0];
-	unsigned char protocol = data[1];
-	unsigned short session = *(unsigned short *)(data + 2); session = ntohs(session);
-	unsigned short ignored = *(unsigned short *)(data + 4); ignored = ntohs(ignored);
-	unsigned short port = *(unsigned short *)(data + 6); port = ntohs(port);
-	unsigned long word = *(unsigned long *)(data + 8); word = ntohl(word);
-	if (protocol != Protocol_ || type != 3) {
+	CordAck2Packet *ack2 = (CordAck2Packet *)data;	// NAME 2 builder
+	uint8 type = ack2->Type;	// NAME 2 builder
+	uint8 protocol = ack2->Protocol;	// NAME 2 builder
+	uint16 session = ack2->Session;	// NAME 2 builder
+	session = ntohs(session);
+	uint16 ignored = ack2->Unknown04;	// NAME 1 neutral: CordAck2Packet::Unknown04, read, swapped and dropped
+	ignored = ntohs(ignored);
+	uint16 port = ack2->DataPort;	// NAME 2 builder
+	port = ntohs(port);
+	uint32 word = ack2->MaxWindow;	// NAME 2 builder
+	word = ntohl(word);
+	if (protocol != Protocol_ || type != CORD_ACK2) {
 		return false;
 	}
 	CordConnectingClass *c = NULL;
@@ -1429,7 +1442,7 @@ bool CordMgr::Process_ACK2_Packet(unsigned char *data, int len, sockaddr_in *fro
 			|| c->Session != session) {
 			continue;
 		}
-		c->State = 5;
+		c->State = CordConnectingClass::STATE_CONNECTED;
 		{
 			CordCon *con = new CordCon(c->Ip, port, session, 0, false, c->Socket, (int)word,
 				c->Key);
