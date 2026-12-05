@@ -1,0 +1,31 @@
+HYPOTHESIS = ("OH3 g5 (diagnostic state, never committed): 0x7A8B70 at u4 (4 dead units: the client's calls exactly, frame "
+              "0x64 = only the &Scene spill; the item temporary already in the client's slot): allocation levers for "
+              "&Scene in edi / &Sectors not held into the remove branch, each with k = 3..5 units")
+FILE = 'app/client/galaxy_map_render.cpp'
+SYMBOL = 'GalaxyMapRendererClass::Unknown_7A8B70'
+ADDRESS = 0x7A8B70
+
+U = 'Scene.Peek(); '
+END = '\t}\n\tUnknown_7A9500();\n}\n'
+def units(k):
+    return (END, '\t}\n\tUnknown_7A9500(); ' + U * k + '\n}\n')
+ATT = ('\t\tbool attached = render->Attach_To_System(Systems, GalaxyMap->Unknown_7A5400(sectors.Current));\t// NAME 2 builder\n'
+       '\t\tif (!attached) {\n')
+NOATT = (ATT, '\n\t\tif (!render->Attach_To_System(Systems, GalaxyMap->Unknown_7A5400(sectors.Current))) {\n')
+SL = '\tfor (; sectors.Current; sectors.Next()) {\n\t\tRefCountPtr<GalaxyMapRenderSectorClass> render;\n'
+CI = 'if (!Create_Item(render, Sectors, sectors.Current, Scene)) {'
+CIS = (CI, 'if (!Create_Item(render, Sectors, sectors.Current, scene)) {')
+SCIN = [(SL, '\tfor (; sectors.Current; sectors.Next()) {\n\t\tconst RefCountPtr<SceneClass> &scene = Scene; RefCountPtr<GalaxyMapRenderSectorClass> render;\n'), CIS]
+SECT = '\tGalaxyMapSectorIteratorClass sectors(GalaxyMap);\n'
+SCOUT = [(SECT, '\tGalaxyMapSectorIteratorClass sectors(GalaxyMap); const RefCountPtr<SceneClass> &scene = Scene;\n'), CIS]
+GATE = '\t}\n\tGalaxyMapGateIteratorClass gates(GalaxyMap);\n'
+SCBLK = [(SECT, '\tGalaxyMapSectorIteratorClass sectors(GalaxyMap); { const RefCountPtr<SceneClass> &scene = Scene;\n'), CIS,
+         (GATE, '\t}}\n\tGalaxyMapGateIteratorClass gates(GalaxyMap);\n')]
+
+FORMS = {}
+for k in (3, 4, 5):
+    FORMS['u%d' % k] = [units(k)]
+    FORMS['scout_u%d' % k] = [units(k)] + SCOUT
+    FORMS['scblk_u%d' % k] = [units(k)] + SCBLK
+    FORMS['scin_u%d' % k] = [units(k)] + SCIN
+    FORMS['noatt_u%d' % k] = [units(k), NOATT]
