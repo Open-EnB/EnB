@@ -704,9 +704,18 @@ void FontSys::Update_Effect(EffectInfoStruct *effect)
 **	RANDLETTER's appends (r43 / r46 / r49): the client's four random-order sites share one tail from cmp bl, [m_NullChar]
 **	(0x6CA9B1; a memory compare, where the unmerged RIGHT / LEFT sites reload al first: the merge is made before codegen)
 **	and store [buf + len] at the three later sites, [len + buf] at the first and in the RIGHT / LEFT loops; ours stores
-**	[len + buf] at all six in every form tried (about 150: locals live or dead, char locals and copies, references,
+**	[len + buf] at all six in every real form tried (about 190: locals live or dead, char locals and copies, references,
 **	pointers, inline layers, codeless expansions, continue / else-if / flag loop bodies). The order is state, not
 **	spelling: in the exact Split_Four 0x6C2A10 the one site flips with a second char variable, and again at four live ints.
+**	What sets it here (diagnostics, never kept): the count of locals with two definitions that are live ahead of the
+**	site, in an earlier case or at the top (a later case does not count; branches alone and dead locals count nothing,
+**	single-definition locals far less: 56 where 20 do). 14 such locals flip site d, 20 site c as well; a dummy inline
+**	with two of them gives the client's L L L B B B at 13 to 17 expansions, and there r43 / r46 / r49 are exact, the tail
+**	merge included (18 and more reshape the whole case). So the client's source holds about 26 to 34 more such
+**	definitions ahead of site b than this one, in code that compiles the same. At any such count five regions that are
+**	exact now move (0x6CAE83 2, 0x6CB7A8 6, 0x6CC0BE 1, 0x6CC2B1 3, 0x6CC2C0 9): their forms belong to this count.
+**	No real form found: always.h's min / max for the int clamps is the same code and flips nothing (the float ones
+**	cost 2 at 0x6CAE83), locals declared with an initial value and assigned afterwards give 56, STAY's forms 26 to 111.
 **	SB (run 2026-12-04): the +0x404 stores through FontSys::Set_Complete(bool), an inline member beside Is_Complete (264 -> 85;
 **	through style-> 87, only the true stores 99, only the false ones 168); the file-local Rebuild_Texture written out at its
 **	three sites and STRETCH's "..." through Append_Ellipsis (both the same bytes). STAY's reveal reset through
