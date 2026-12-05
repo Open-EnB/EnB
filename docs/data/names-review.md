@@ -10,7 +10,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 5 | the client names it (a string, RTTI, an assert, `__FILE__`, the thunk order) | 3762 | 644 |
 | 4 | unused | 0 | 0 |
 | 3 | two models agree, and the name follows the conventions | 6138 | 0 |
-| 2 | one namer's description of what it is or does | 9259 | 3047 |
+| 2 | one namer's description of what it is or does | 9270 | 3047 |
 | 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 17368 | 4740 |
 
 ## For review (score 3 and below)
@@ -26031,6 +26031,17 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `vmin` | `app/shared/robj2texture.cpp:106` | builder |
 | 2 | `vmax` | `app/shared/robj2texture.cpp:107` | builder |
 | 2 | `back` | `app/shared/robj2texture.cpp:125` | builder |
+| 2 | `copy` | `app/shared/robj2texture.cpp:126` | builder: copy of the requested back-buffer rectangle |
+| 2 | `surface` | `app/shared/robj2texture.cpp:127` | builder: ARGB target whose black pixels become transparent |
+| 2 | `pitch` | `app/shared/robj2texture.cpp:129` | builder: locked target row stride in bytes |
+| 2 | `desc` | `app/shared/robj2texture.cpp:132` | builder: back-buffer format for the intermediate copy |
+| 2 | `rect` | `app/shared/robj2texture.cpp:135` | builder: requested back-buffer copy bounds |
+| 2 | `bits` | `app/shared/robj2texture.cpp:146` | builder: start of the current locked pixel row |
+| 2 | `for` | `app/shared/robj2texture.cpp:147` | builder: pixel row index |
+| 2 | `y` | `app/shared/robj2texture.cpp:147` | builder: parameter of for |
+| 2 | `pixel` | `app/shared/robj2texture.cpp:148` | builder: current four-byte ARGB pixel |
+| 2 | `for` | `app/shared/robj2texture.cpp:149` | builder: pixel column index |
+| 2 | `x` | `app/shared/robj2texture.cpp:149` | builder: parameter of for |
 | 2 | `x_border` | `app/shared/robj2texture.h:17` | the left / right and top / bottom margins of the camera's viewport |
 | 2 | `y_border` | `app/shared/robj2texture.h:17` | the left / right and top / bottom margins of the camera's viewport |
 | 2 | `Size` | `app/shared/robj2texture.h:26` | what Render_TextureMap uses it for |
