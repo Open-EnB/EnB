@@ -1,0 +1,706 @@
+{
+  "format": "claim442-source-replay-v1",
+  "base_revision": "adbc6ab014ae52eb5c99175f0af3bf9903db47c9",
+  "claim": 442,
+  "address": "0x497700",
+  "toolchain": "Visual C++ 6.0 SP4. Both builds used canonical app flags /nologo /c /MT /W3 /O2 /Ob2 /GX, adding only /FAs for the diagnostic listing. App defines, includes and the E: source alias were unchanged.",
+  "client_sha256": "249f852496f341c00361be95b66e7c0becc2c39e7cba026f9227e38b602651c4",
+  "replay": "Apply each record independently to the base revision. Verify the input SHA-256, then replace edits at zero-based text offsets in descending order after verifying old text. The source is UTF-8 with LF line endings. Response SHA-256 includes the local scratch paths.",
+  "comparison": "VC6's unchanged baseline stores the two primary SurfaceClass allocation temporaries at EBP-144, borrowing the pitch home. The client uses EBP-172 in both stores and both corresponding exception cleanups. Extending pitch's scope over back-buffer capture through Unlock produces the client operands while preserving the later hidden/pitch reuse. The complete function, alignment, handler, eight cleanup actions and unwind metadata agree after resolving all relocations.",
+  "records": [
+    {
+      "name": "baseline",
+      "classification": "unchanged preclaim diagnostic control",
+      "hypothesis": "Identify the named-variable and allocation-temporary displacements in the canonical object and listing.",
+      "inputs": [
+        {
+          "path": "app/shared/robj2texture.cpp",
+          "base_sha256": "876ff7ef8980a1f945e0c42f991a4ec65b2af53715315f97e873c841778b0151",
+          "input_sha256": "876ff7ef8980a1f945e0c42f991a4ec65b2af53715315f97e873c841778b0151",
+          "edits": []
+        }
+      ],
+      "response_sha256": "c06a9754f0a7948220453427b0096b5cdba69ffb25d6f963604c751edad5dd25",
+      "measurement": {
+        "masked_rows": 0,
+        "raw_rows": 53,
+        "same_index_different_stack_operands": 52,
+        "instructions": 592,
+        "client_instructions": 592,
+        "frame_bytes": 164,
+        "unwind_mismatches": [
+          "state 3 funclet code differs at +2",
+          "state 4 funclet code differs at +2"
+        ],
+        "state_3_4_spill": -144,
+        "object_sha256": "1e6a2d7083ec791adf462351fbd49837451329d736aa9f658823e44058b2cd72"
+      }
+    },
+    {
+      "name": "capture-pitch",
+      "classification": "changed-source experiment",
+      "hypothesis": "Widen the address-taken pitch lifetime over back-buffer capture through Unlock. Test whether states 3/4 move from the saved visibility/pitch home to the other primary allocation home while that earlier visibility/pitch sharing and the 0xA4 frame remain.",
+      "inputs": [
+        {
+          "path": "app/shared/robj2texture.cpp",
+          "base_sha256": "876ff7ef8980a1f945e0c42f991a4ec65b2af53715315f97e873c841778b0151",
+          "input_sha256": "efb8c5ea2c032d87e2a7d1803a8b81b67d44d5e2bbfe2525dd0d9c4cdbcc87b5",
+          "edits": [
+            {
+              "start": 4006,
+              "end": 4506,
+              "old": "\t{\n\t\tback = DX8Wrapper::_Get_DX8_Back_Buffer(0);\n\t\tSurfaceClass::SurfaceDescription desc;\n\t\tback->Get_Description(desc);\n\t\tcopy = new SurfaceClass(width, height, desc.Format);\n\t\tRECT rect;\n\t\trect.right = width;\n\t\trect.left = 0;\n\t\trect.top = 0;\n\t\trect.bottom = height;\n\t\tDX8Wrapper::_Copy_DX8_Rects(back->Peek_D3D_Surface(), &rect, 1, copy->Peek_D3D_Surface(), NULL);\n\t}\n\n\tSurfaceClass *surface = new SurfaceClass(width, height, WW3D_FORMAT_A8R8G8B8);\n\tsurface->Copy(0, 0, 0, 0, width, height, copy);\n",
+              "text": "\tSurfaceClass *surface;\n"
+            },
+            {
+              "start": 4522,
+              "end": 4805,
+              "old": "\t\tunsigned char *bits = (unsigned char *)surface->Lock(&pitch);\n\t\tfor (int y = 0; y < height; y++) {\n\t\t\tunsigned char *pixel = bits;\n\t\t\tfor (int x = 0; x < width; x++) {\n\t\t\t\tif (pixel[0] == 0 && pixel[1] == 0 && pixel[2] == 0) {\n\t\t\t\t\tpixel[3] = 0;\n\t\t\t\t} else {\n\t\t\t\t\tpixel[3] = 0xFF;\n",
+              "text": "\t\t{\n\t\t\tback = DX8Wrapper::_Get_DX8_Back_Buffer(0);\n\t\t\tSurfaceClass::SurfaceDescription desc;\n\t\t\tback->Get_Description(desc);\n\t\t\tcopy = new SurfaceClass(width, height, desc.Format);\n\t\t\tRECT rect;\n\t\t\trect.right = width;\n\t\t\trect.left = 0;\n\t\t\trect.top = 0;\n\t\t\trect.bottom = height;\n\t\t\tDX8Wrapper::_Copy_DX8_Rects(back->Peek_D3D_Surface(), &rect, 1, copy->Peek_D3D_Surface(), NULL);\n\t\t}\n\n\t\tsurface = new SurfaceClass(width, height, WW3D_FORMAT_A8R8G8B8);\n\t\tsurface->Copy(0, 0, 0, 0, width, height, copy);\n\t\t{\n\t\t\tunsigned char *bits = (unsigned char *)surface->Lock(&pitch);\n\t\t\tfor (int y = 0; y < height; y++) {\n\t\t\t\tunsigned char *pixel = bits;\n\t\t\t\tfor (int x = 0; x < width; x++) {\n\t\t\t\t\tif (pixel[0] == 0 && pixel[1] == 0 && pixel[2] == 0) {\n\t\t\t\t\t\tpixel[3] = 0;\n\t\t\t\t\t} else {\n\t\t\t\t\t\tpixel[3] = 0xFF;\n\t\t\t\t\t}\n\t\t\t\t\tpixel += 4;\n"
+            },
+            {
+              "start": 4811,
+              "end": 4827,
+              "old": "\t\t\t\tpixel += 4;\n",
+              "text": "\t\t\t\tbits += pitch;\n"
+            },
+            {
+              "start": 4832,
+              "end": 4850,
+              "old": "\t\t\tbits += pitch;\n",
+              "text": "\t\t\tsurface->Unlock();\n"
+            },
+            {
+              "start": 4854,
+              "end": 4875,
+              "old": "\t\tsurface->Unlock();\n",
+              "text": ""
+            }
+          ]
+        }
+      ],
+      "response_sha256": "154dfb01ac1f4b0684d7f7d8baa5bed31cadf45bf5295f5d3d242332014527b7",
+      "measurement": {
+        "masked_rows": 0,
+        "raw_rows": 0,
+        "instructions": 592,
+        "client_instructions": 592,
+        "frame_bytes": 164,
+        "unwind_mismatches": [],
+        "state_3_4_spill": -172,
+        "hidden_and_pitch": -116,
+        "complete_executable_bytes": 2054,
+        "alignment_nops": 10,
+        "body_relocations": 46,
+        "cleanup_and_handler_bytes": 116,
+        "cleanup_and_handler_relocations": 10,
+        "funcinfo_and_unwind_map_bytes": 96,
+        "funcinfo_and_unwind_map_relocations": 9,
+        "states": 8,
+        "unit_pairs_before": 6,
+        "unit_pairs_after": 7,
+        "gained": [
+          "0x497700"
+        ],
+        "lost": [],
+        "object_sha256": "0e524e1c52b512284cea2d60e7f07b0b89c1ce2583759c74d64ff7d11a21477c"
+      }
+    },
+    {
+      "name": "root-final",
+      "classification": "independent final comment-cleanup control",
+      "hypothesis": "The production comment cleanup preserves the exact capture-stage lifetime result.",
+      "inputs": [
+        {
+          "path": "app/shared/robj2texture.cpp",
+          "base_sha256": "876ff7ef8980a1f945e0c42f991a4ec65b2af53715315f97e873c841778b0151",
+          "input_sha256": "a659ab18ce127fe1f652ec6d6f3ef363556bf9b50966fa26599cec2c6111a45e",
+          "edits": [
+            {
+              "start": 1494,
+              "end": 1812,
+              "old": "\n// NOT EXACT (attempts.py 0x497700): slots only: the client's frame 0xA4 and instructions (masked 0: back assigned inside the copy block loads its surface after copy's), hidden / pitch, width and this / height in other stack slots (the blocks around the viewport, the back-buffer copy and the lock loop give the size)",
+              "text": ""
+            },
+            {
+              "start": 4007,
+              "end": 4007,
+              "old": "",
+              "text": "SurfaceClass *surface;\n\t"
+            },
+            {
+              "start": 4009,
+              "end": 4009,
+              "old": "",
+              "text": "\t\tint pitch;\n\t\t{\n\t"
+            },
+            {
+              "start": 4057,
+              "end": 4057,
+              "old": "",
+              "text": "\t"
+            },
+            {
+              "start": 4098,
+              "end": 4098,
+              "old": "",
+              "text": "\t"
+            },
+            {
+              "start": 4127,
+              "end": 4127,
+              "old": "",
+              "text": "\t"
+            },
+            {
+              "start": 4184,
+              "end": 4184,
+              "old": "",
+              "text": "\t"
+            },
+            {
+              "start": 4195,
+              "end": 4195,
+              "old": "",
+              "text": "\t"
+            },
+            {
+              "start": 4219,
+              "end": 4219,
+              "old": "",
+              "text": "\t"
+            },
+            {
+              "start": 4236,
+              "end": 4236,
+              "old": "",
+              "text": "\t"
+            },
+            {
+              "start": 4250,
+              "end": 4250,
+              "old": "",
+              "text": "\t"
+            },
+            {
+              "start": 4274,
+              "end": 4274,
+              "old": "",
+              "text": "\t"
+            },
+            {
+              "start": 4374,
+              "end": 4374,
+              "old": "",
+              "text": "\t"
+            },
+            {
+              "start": 4378,
+              "end": 4392,
+              "old": "SurfaceClass *",
+              "text": "\t"
+            },
+            {
+              "start": 4458,
+              "end": 4458,
+              "old": "",
+              "text": "\t"
+            },
+            {
+              "start": 4507,
+              "end": 4507,
+              "old": "",
+              "text": "\t"
+            },
+            {
+              "start": 4510,
+              "end": 4522,
+              "old": "\tint pitch;\n",
+              "text": ""
+            },
+            {
+              "start": 4588,
+              "end": 4588,
+              "old": "",
+              "text": "\t"
+            },
+            {
+              "start": 4626,
+              "end": 4626,
+              "old": "",
+              "text": "\t"
+            },
+            {
+              "start": 4655,
+              "end": 4655,
+              "old": "",
+              "text": "\t"
+            },
+            {
+              "start": 4692,
+              "end": 4692,
+              "old": "",
+              "text": "\t"
+            },
+            {
+              "start": 4756,
+              "end": 4756,
+              "old": "",
+              "text": "\t"
+            },
+            {
+              "start": 4774,
+              "end": 4774,
+              "old": "",
+              "text": "\t"
+            },
+            {
+              "start": 4783,
+              "end": 4783,
+              "old": "",
+              "text": "\t"
+            },
+            {
+              "start": 4809,
+              "end": 4809,
+              "old": "",
+              "text": "\t"
+            },
+            {
+              "start": 4811,
+              "end": 4811,
+              "old": "",
+              "text": "\t"
+            },
+            {
+              "start": 4830,
+              "end": 4830,
+              "old": "",
+              "text": "\t"
+            },
+            {
+              "start": 4832,
+              "end": 4832,
+              "old": "",
+              "text": "\t"
+            },
+            {
+              "start": 4852,
+              "end": 4852,
+              "old": "",
+              "text": "\t"
+            },
+            {
+              "start": 4854,
+              "end": 4854,
+              "old": "",
+              "text": "\t"
+            },
+            {
+              "start": 4874,
+              "end": 4874,
+              "old": "",
+              "text": "\n\t\t}"
+            },
+            {
+              "start": 8408,
+              "end": 8410,
+              "old": "NO",
+              "text": ""
+            },
+            {
+              "start": 8411,
+              "end": 8501,
+              "old": " EXACT 0x497700: order-only, its stack slots in another order (the frame size comes from t",
+              "text": ""
+            },
+            {
+              "start": 8509,
+              "end": 8513,
+              "old": "s\n**",
+              "text": ""
+            },
+            {
+              "start": 8514,
+              "end": 8517,
+              "old": "  a",
+              "text": "f"
+            },
+            {
+              "start": 8519,
+              "end": 8522,
+              "old": "und",
+              "text": "m"
+            },
+            {
+              "start": 8544,
+              "end": 8545,
+              "old": "a",
+              "text": "through U"
+            },
+            {
+              "start": 8546,
+              "end": 8547,
+              "old": "d",
+              "text": "lock scopes"
+            },
+            {
+              "start": 8552,
+              "end": 8552,
+              "old": "",
+              "text": "pitch so the two surface al"
+            },
+            {
+              "start": 8555,
+              "end": 8556,
+              "old": "k",
+              "text": "ations\n**"
+            },
+            {
+              "start": 8557,
+              "end": 8557,
+              "old": "",
+              "text": "  use the same exception-cleanup s"
+            },
+            {
+              "start": 8559,
+              "end": 8559,
+              "old": "",
+              "text": "t as the scene and pr"
+            },
+            {
+              "start": 8560,
+              "end": 8562,
+              "old": "p)",
+              "text": "xy allocations"
+            }
+          ]
+        }
+      ],
+      "response_sha256": "154dfb01ac1f4b0684d7f7d8baa5bed31cadf45bf5295f5d3d242332014527b7",
+      "measurement": {
+        "masked_rows": 0,
+        "raw_rows": 0,
+        "instructions": 592,
+        "client_instructions": 592,
+        "frame_bytes": 164,
+        "unwind_mismatches": [],
+        "state_3_4_spill": -172,
+        "hidden_and_pitch": -116,
+        "complete_executable_bytes": 2054,
+        "alignment_nops": 10,
+        "body_relocations": 46,
+        "cleanup_and_handler_bytes": 116,
+        "cleanup_and_handler_relocations": 10,
+        "funcinfo_and_unwind_map_bytes": 96,
+        "funcinfo_and_unwind_map_relocations": 9,
+        "states": 8,
+        "unit_pairs_before": 6,
+        "unit_pairs_after": 7,
+        "gained": [
+          "0x497700"
+        ],
+        "lost": [],
+        "object_sha256": "c633200c307b09ec0b2c5ea94c42df476bfcf124db6d65db5d9da64e019bd428"
+      }
+    },
+    {
+      "name": "root-final-lines",
+      "classification": "independent line-preserving marker-cleanup control",
+      "hypothesis": "Blanking the solved marker in place preserves the original line position and exact capture-stage lifetime result.",
+      "inputs": [
+        {
+          "path": "app/shared/robj2texture.cpp",
+          "base_sha256": "876ff7ef8980a1f945e0c42f991a4ec65b2af53715315f97e873c841778b0151",
+          "input_sha256": "8ae16227c6c717f4552969b36b1f7aa8af44a5f62c5328b88a82fd9e5e6203f2",
+          "edits": [
+            {
+              "start": 1495,
+              "end": 1812,
+              "old": "// NOT EXACT (attempts.py 0x497700): slots only: the client's frame 0xA4 and instructions (masked 0: back assigned inside the copy block loads its surface after copy's), hidden / pitch, width and this / height in other stack slots (the blocks around the viewport, the back-buffer copy and the lock loop give the size)",
+              "text": ""
+            },
+            {
+              "start": 4007,
+              "end": 4007,
+              "old": "",
+              "text": "SurfaceClass *surface;\n\t"
+            },
+            {
+              "start": 4009,
+              "end": 4009,
+              "old": "",
+              "text": "\t\tint pitch;\n\t\t{\n\t"
+            },
+            {
+              "start": 4057,
+              "end": 4057,
+              "old": "",
+              "text": "\t"
+            },
+            {
+              "start": 4098,
+              "end": 4098,
+              "old": "",
+              "text": "\t"
+            },
+            {
+              "start": 4127,
+              "end": 4127,
+              "old": "",
+              "text": "\t"
+            },
+            {
+              "start": 4184,
+              "end": 4184,
+              "old": "",
+              "text": "\t"
+            },
+            {
+              "start": 4195,
+              "end": 4195,
+              "old": "",
+              "text": "\t"
+            },
+            {
+              "start": 4219,
+              "end": 4219,
+              "old": "",
+              "text": "\t"
+            },
+            {
+              "start": 4236,
+              "end": 4236,
+              "old": "",
+              "text": "\t"
+            },
+            {
+              "start": 4250,
+              "end": 4250,
+              "old": "",
+              "text": "\t"
+            },
+            {
+              "start": 4274,
+              "end": 4274,
+              "old": "",
+              "text": "\t"
+            },
+            {
+              "start": 4374,
+              "end": 4374,
+              "old": "",
+              "text": "\t"
+            },
+            {
+              "start": 4378,
+              "end": 4392,
+              "old": "SurfaceClass *",
+              "text": "\t"
+            },
+            {
+              "start": 4458,
+              "end": 4458,
+              "old": "",
+              "text": "\t"
+            },
+            {
+              "start": 4507,
+              "end": 4507,
+              "old": "",
+              "text": "\t"
+            },
+            {
+              "start": 4510,
+              "end": 4522,
+              "old": "\tint pitch;\n",
+              "text": ""
+            },
+            {
+              "start": 4588,
+              "end": 4588,
+              "old": "",
+              "text": "\t"
+            },
+            {
+              "start": 4626,
+              "end": 4626,
+              "old": "",
+              "text": "\t"
+            },
+            {
+              "start": 4655,
+              "end": 4655,
+              "old": "",
+              "text": "\t"
+            },
+            {
+              "start": 4692,
+              "end": 4692,
+              "old": "",
+              "text": "\t"
+            },
+            {
+              "start": 4756,
+              "end": 4756,
+              "old": "",
+              "text": "\t"
+            },
+            {
+              "start": 4774,
+              "end": 4774,
+              "old": "",
+              "text": "\t"
+            },
+            {
+              "start": 4783,
+              "end": 4783,
+              "old": "",
+              "text": "\t"
+            },
+            {
+              "start": 4809,
+              "end": 4809,
+              "old": "",
+              "text": "\t"
+            },
+            {
+              "start": 4811,
+              "end": 4811,
+              "old": "",
+              "text": "\t"
+            },
+            {
+              "start": 4830,
+              "end": 4830,
+              "old": "",
+              "text": "\t"
+            },
+            {
+              "start": 4832,
+              "end": 4832,
+              "old": "",
+              "text": "\t"
+            },
+            {
+              "start": 4852,
+              "end": 4852,
+              "old": "",
+              "text": "\t"
+            },
+            {
+              "start": 4854,
+              "end": 4854,
+              "old": "",
+              "text": "\t"
+            },
+            {
+              "start": 4874,
+              "end": 4874,
+              "old": "",
+              "text": "\n\t\t}"
+            },
+            {
+              "start": 8408,
+              "end": 8410,
+              "old": "NO",
+              "text": ""
+            },
+            {
+              "start": 8411,
+              "end": 8501,
+              "old": " EXACT 0x497700: order-only, its stack slots in another order (the frame size comes from t",
+              "text": ""
+            },
+            {
+              "start": 8509,
+              "end": 8513,
+              "old": "s\n**",
+              "text": ""
+            },
+            {
+              "start": 8514,
+              "end": 8517,
+              "old": "  a",
+              "text": "f"
+            },
+            {
+              "start": 8519,
+              "end": 8522,
+              "old": "und",
+              "text": "m"
+            },
+            {
+              "start": 8544,
+              "end": 8545,
+              "old": "a",
+              "text": "through U"
+            },
+            {
+              "start": 8546,
+              "end": 8547,
+              "old": "d",
+              "text": "lock scopes"
+            },
+            {
+              "start": 8552,
+              "end": 8552,
+              "old": "",
+              "text": "pitch so the two surface al"
+            },
+            {
+              "start": 8555,
+              "end": 8556,
+              "old": "k",
+              "text": "ations\n**"
+            },
+            {
+              "start": 8557,
+              "end": 8557,
+              "old": "",
+              "text": "  use the same exception-cleanup s"
+            },
+            {
+              "start": 8559,
+              "end": 8559,
+              "old": "",
+              "text": "t as the scene and pr"
+            },
+            {
+              "start": 8560,
+              "end": 8562,
+              "old": "p)",
+              "text": "xy allocations"
+            }
+          ]
+        }
+      ],
+      "response_sha256": "154dfb01ac1f4b0684d7f7d8baa5bed31cadf45bf5295f5d3d242332014527b7",
+      "measurement": {
+        "masked_rows": 0,
+        "raw_rows": 0,
+        "instructions": 592,
+        "client_instructions": 592,
+        "frame_bytes": 164,
+        "unwind_mismatches": [],
+        "state_3_4_spill": -172,
+        "hidden_and_pitch": -116,
+        "complete_executable_bytes": 2054,
+        "alignment_nops": 10,
+        "body_relocations": 46,
+        "cleanup_and_handler_bytes": 116,
+        "cleanup_and_handler_relocations": 10,
+        "funcinfo_and_unwind_map_bytes": 96,
+        "funcinfo_and_unwind_map_relocations": 9,
+        "states": 8,
+        "unit_pairs_before": 6,
+        "unit_pairs_after": 7,
+        "gained": [
+          "0x497700"
+        ],
+        "lost": [],
+        "object_sha256": "128e946fc5caaac295ca8dc5a30e749eed416f84d729c980d18094233332a80d"
+      }
+    }
+  ]
+}
