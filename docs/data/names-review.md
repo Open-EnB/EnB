@@ -10,7 +10,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 5 | the client names it (a string, RTTI, an assert, `__FILE__`, the thunk order) | 3777 | 644 |
 | 4 | unused | 0 | 0 |
 | 3 | two models agree, and the name follows the conventions | 6137 | 0 |
-| 2 | one namer's description of what it is or does | 9478 | 3073 |
+| 2 | one namer's description of what it is or does | 9479 | 3074 |
 | 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 17373 | 4739 |
 
 ## For review (score 3 and below)
@@ -17360,8 +17360,8 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `unknown0c` | `app/wwudp/cordcon.cpp:148` | untagged neutral name |
 | 1 | `Unknown14` | `app/wwudp/cordcon.cpp:158` | untagged neutral name |
 | 1 | `Unknown18` | `app/wwudp/cordcon.cpp:159` | untagged neutral name |
+| 1 | `Unknown_850200` | `app/wwudp/cordcon.cpp:160` | untagged neutral name |
 | 1 | `Unknown0C` | `app/wwudp/cordcon.cpp:164` | untagged neutral name |
-| 1 | `Unknown_850200` | `app/wwudp/cordcon.cpp:194` | untagged neutral name |
 | 1 | `MODE_2` | `app/wwudp/cordcon.h:148` | neutral: examinePacket accepts it (type <= 5), no code branches on it |
 | 1 | `Unknown28` | `app/wwudp/cordcon.h:202` | neutral: only cleared and freed |
 | 1 | `unknown0c` | `app/wwudp/cordcon.h:223` | untagged neutral name |
@@ -26584,6 +26584,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `p` | `app/wwudp/cordchannel.cpp:76` | builder: the node read and its position |
 | 2 | `p` | `app/wwudp/cordchannel.cpp:76` | builder: parameter of p |
 | 2 | `j` | `app/wwudp/cordchannel.cpp:76` | builder: parameter of p |
+| 2 | `Stats_` | `app/wwudp/cordcon.cpp:160` | created: a stand-in for the folded object of the unwind map's state 5 (NULL action, 0x84F640's FuncInfo) |
 | 2 | `if` | `app/wwudp/cordcon.cpp:194` | s: a stand-in for the folded body's object |
 | 2 | `start` | `app/wwudp/cordcon.cpp:276` | builder: the first channel index searched (odd for the client, even for the server) |
 | 2 | `channels` | `app/wwudp/cordcon.cpp:281` | builder: the channel array |

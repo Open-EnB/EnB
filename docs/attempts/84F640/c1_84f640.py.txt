@@ -1,0 +1,22 @@
+HYPOTHESIS = 'CordCon ctor 0x84F640 (exact, 5 unwind states of 6): the client state-5 branch after Stats_ = new, with the final push_back written as the insert it expands to (insert(end(), 1, x): no inline levels to spend, so no second spender)'
+FILE = 'app/wwudp/cordcon.cpp'
+SYMBOL = 'CordCon::CordCon'
+ADDRESS = 0x84F640
+S0 = '\tStats_ = new CordStatsClass(stats_arg);\n\tIp_ = ip;\n'
+XT = (S0, '\tStats_ = new CordStatsClass(stats_arg); if (Unknown_850200()) { Xtime created; created.update(); }\n\tIp_ = ip;\n')
+T0 = '\tActive_.push_back(Channels_[0]);\n\tif (Unknown_850200()) { std::string s; }	// NAME 2: s: a stand-in for the folded body\'s object\n'
+def tail(push, keep=False):
+    return (T0, push + ('\tif (Unknown_850200()) { std::string s; }\n' if keep else '\n'))
+PB = '\tActive_.push_back(Channels_[0]);\n'
+I3 = '\tActive_.insert(Active_.end(), 1, Channels_[0]);\n'
+I2 = '\tActive_.insert(Active_.end(), Channels_[0]);\n'
+FORMS = {
+    'xt_pb': [XT, tail(PB)],
+    'xt_i3': [XT, tail(I3)],
+    'xt_i2': [XT, tail(I2)],
+    'i3_tail': [tail(I3, True)],
+    'i3_only': [tail(I3)],
+    'i2_only': [tail(I2)],
+    'xt_i3_tail': [XT, tail(I3, True)],
+    'xt_pb_tail': [XT, tail(PB, True)],
+}

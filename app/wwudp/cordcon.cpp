@@ -143,7 +143,7 @@
 // acks when nothing else is queued, the keep-alive, the close). The statistics object (0x4C bytes,
 // constructor 0x85BF30) gets stats_arg, the window limit ACK2 carries. Unknown1C and Unknown98 stay
 // unset, as in the client. The tail ends in a branch on Unknown_850200 (0x850200: false, no caller, inlined
-// and folded, as in pumpInternal; the unwind map has a sixth, NULL-action state for its object): the body is
+// and folded, as in pumpInternal). The unwind map's sixth, NULL-action state (5 -> 2) is the same test after Stats_ = new: the body is
 // unknown and the optimiser drops it; the string is a stand-in whose inlining keeps insert 0x855E40 out of line.
 CordCon::CordCon(unsigned int ip, unsigned short port, int session, unsigned short unknown0c, bool is_server,
 	UDP *udp, int stats_arg, __int64 key)
@@ -157,7 +157,7 @@ CordCon::CordCon(unsigned int ip, unsigned short port, int session, unsigned sho
 	Key_ = key;
 	Unknown14 = 0;
 	Unknown18 = 0;
-	Stats_ = new CordStatsClass(stats_arg);
+	Stats_ = new CordStatsClass(stats_arg); if (Unknown_850200()) { Xtime created; created.update(); }	// NAME 2: created: a stand-in for the folded object of the unwind map's state 5 (NULL action, 0x84F640's FuncInfo)
 	Ip_ = ip;
 	Port_ = port;
 	Session_ = session;
