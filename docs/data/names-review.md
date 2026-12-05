@@ -7,11 +7,11 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 
 | Score | Meaning | Names | Of them in the old form |
 |---|---|---|---|
-| 5 | the client names it (a string, RTTI, an assert, `__FILE__`, the thunk order) | 3778 | 644 |
+| 5 | the client names it (a string, RTTI, an assert, `__FILE__`, the thunk order) | 3780 | 644 |
 | 4 | unused | 0 | 0 |
 | 3 | two models agree, and the name follows the conventions | 6136 | 0 |
-| 2 | one namer's description of what it is or does | 9512 | 3074 |
-| 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 17368 | 4738 |
+| 2 | one namer's description of what it is or does | 9535 | 3074 |
+| 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 17353 | 4730 |
 
 ## For review (score 3 and below)
 
@@ -1899,7 +1899,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_74D990` | `app/client/cpacket.cpp:928` | untagged neutral name |
 | 1 | `Get_Unknown34` | `app/client/cpacket.cpp:963` | untagged neutral name |
 | 1 | `Unknown_588A70` | `app/client/cpacket.cpp:963` | untagged neutral name |
-| 1 | `Unknown_80FF20` | `app/client/cpacket.cpp:1068` | untagged neutral name |
 | 1 | `Unknown_79B2B0` | `app/client/cpacket.cpp:1098` | untagged neutral name |
 | 1 | `Unknown13B0` | `app/client/cpacket.cpp:1103` | untagged neutral name |
 | 1 | `Unknown13BC` | `app/client/cpacket.cpp:1114` | untagged neutral name |
@@ -6467,7 +6466,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown1334` | `app/client/scriptedmovie.cpp:233` | untagged neutral name |
 | 1 | `_UnknownInvalidationTime` | `app/client/scriptedmovie.cpp:241` | untagged neutral name |
 | 1 | `Unknown_8099B0` | `app/client/scriptedmovie.cpp:242` | untagged neutral name |
-| 1 | `Unknown_7FFA30` | `app/client/scriptedmovie.cpp:244` | untagged neutral name |
 | 1 | `Unknown_7FFBE0` | `app/client/scriptedmovie.cpp:245` | untagged neutral name |
 | 1 | `Unknown160` | `app/client/scriptedmovie.cpp:247` | untagged neutral name |
 | 1 | `Unknown_5B92B0` | `app/client/scriptedmovie.cpp:293` | untagged neutral name |
@@ -6537,7 +6535,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_80A730` | `app/client/scriptedmovie.cpp:2959` | untagged neutral name |
 | 1 | `Unknown_7FF830` | `app/client/scriptedmovie.cpp:3169` | untagged neutral name |
 | 1 | `Unknown_5E26D0` | `app/client/scriptedmovie.cpp:3225` | untagged neutral name |
-| 1 | `Unknown_80FF20` | `app/client/scriptedmovie.cpp:3376` | untagged neutral name |
 | 1 | `Unknown_80E8C0` | `app/client/scriptedmovie.cpp:3422` | untagged neutral name |
 | 1 | `Unknown_7FFD30` | `app/client/scriptedmovieline.cpp:33` | untagged neutral name |
 | 1 | `Unknown_7FFDC0` | `app/client/scriptedmovieline.cpp:50` | untagged neutral name |
@@ -6715,7 +6712,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `texture` | `app/client/shiputils.cpp:353` | as 0x80FF20's |
 | 1 | `color` | `app/client/shiputils.cpp:353` | as 0x80FF20's |
 | 1 | `Unknown_80E8C0` | `app/client/shiputils.cpp:423` | untagged neutral name |
-| 1 | `Unknown_80FF20` | `app/client/shiputils.cpp:471` | untagged neutral name |
 | 1 | `Unknown_6D8B90Class` | `app/client/shiputils.cpp:478` | untagged neutral name |
 | 1 | `Unknown_6D8DC0` | `app/client/shiputils.cpp:479` | untagged neutral name |
 | 1 | `Unknown_6E6E30` | `app/client/shiputils.cpp:615` | untagged neutral name |
@@ -6732,10 +6728,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `regions` | `app/client/shiputils.h:19` | as cpacket.cpp's |
 | 1 | `unknown` | `app/client/shiputils.h:19` | as cpacket.cpp's |
 | 1 | `Unknown_80EFF0` | `app/client/shiputils.h:19` | untagged neutral name |
-| 1 | `robj` | `app/client/shiputils.h:27` | what ui_shipcust.cpp passes |
-| 1 | `name` | `app/client/shiputils.h:27` | what ui_shipcust.cpp passes |
-| 1 | `color` | `app/client/shiputils.h:27` | what ui_shipcust.cpp passes |
-| 1 | `Unknown_80FF20` | `app/client/shiputils.h:27` | untagged neutral name |
 | 1 | `robj` | `app/client/shiputils.h:34` | neutral: parameter of Set_Engine_Glow |
 | 1 | `on` | `app/client/shiputils.h:34` | neutral: parameter of Set_Engine_Glow |
 | 1 | `Unknown_80FCE0` | `app/client/shiputils.h:44` | neutral (D10) |
@@ -12079,7 +12071,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_621390` | `app/client/ui_shipcust.cpp:234` | untagged neutral name |
 | 1 | `Unknown08` | `app/client/ui_shipcust.cpp:246` | untagged neutral name |
 | 1 | `Unknown_80E8C0` | `app/client/ui_shipcust.cpp:252` | untagged neutral name |
-| 1 | `Unknown_80FF20` | `app/client/ui_shipcust.cpp:260` | untagged neutral name |
 | 1 | `Unknown_621610` | `app/client/ui_shipcust.cpp:307` | untagged neutral name |
 | 1 | `Unknown_6216D0` | `app/client/ui_shipcust.cpp:327` | untagged neutral name |
 | 1 | `Unknown16C` | `app/client/ui_shipcust.cpp:494` | untagged neutral name |
@@ -14037,7 +14028,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `color` | `app/client/unknown_screenfade.cpp:113` | as 0x7FFA30's |
 | 1 | `time` | `app/client/unknown_screenfade.cpp:113` | as 0x7FFA30's |
 | 1 | `Unknown_7FF8A0` | `app/client/unknown_screenfade.cpp:113` | untagged neutral name |
-| 1 | `Unknown_7FFA30` | `app/client/unknown_screenfade.cpp:120` | untagged neutral name |
 | 1 | `Unknown_7FFBE0` | `app/client/unknown_screenfade.cpp:127` | untagged neutral name |
 | 1 | `unknown_screenfade.h` | `app/client/unknown_screenfade.h:4` | named after unknown_screenfade.cpp, whose name is provisional |
 | 1 | `Unknown_7FF230` | `app/client/unknown_screenfade.h:7` | neutral (D10) |
@@ -14047,11 +14037,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_7FF830` | `app/client/unknown_screenfade.h:11` | what Enable_Letterbox passes |
 | 1 | `on` | `app/client/unknown_screenfade.h:11` | what Enable_Letterbox passes |
 | 1 | `time` | `app/client/unknown_screenfade.h:11` | what Enable_Letterbox passes |
-| 1 | `Unknown_7FFA30` | `app/client/unknown_screenfade.h:12` | what Set_Screen_Fade_Color passes |
-| 1 | `red` | `app/client/unknown_screenfade.h:12` | what Set_Screen_Fade_Color passes |
-| 1 | `green` | `app/client/unknown_screenfade.h:12` | what Set_Screen_Fade_Color passes |
-| 1 | `blue` | `app/client/unknown_screenfade.h:12` | what Set_Screen_Fade_Color passes |
-| 1 | `time` | `app/client/unknown_screenfade.h:12` | what Set_Screen_Fade_Color passes |
 | 1 | `Unknown_7FFBE0` | `app/client/unknown_screenfade.h:13` | what Set_Screen_Fade_Opacity passes |
 | 1 | `opacity` | `app/client/unknown_screenfade.h:13` | what Set_Screen_Fade_Opacity passes |
 | 1 | `time` | `app/client/unknown_screenfade.h:13` | what Set_Screen_Fade_Opacity passes |
@@ -20474,8 +20459,14 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `model` | `app/client/scriptedmovie.cpp:1557` | builder: the sky box's model |
 | 2 | `model` | `app/client/scriptedmovie.cpp:1557` | builder: parameter of model |
 | 2 | `View` | `app/client/scriptedmovie.cpp:1621` | what it holds |
+| 2 | `red` | `app/client/scriptedmovie.cpp:2179` | builder |
+| 2 | `red` | `app/client/scriptedmovie.cpp:2221` | builder |
+| 2 | `red` | `app/client/scriptedmovie.cpp:2263` | builder |
+| 2 | `red` | `app/client/scriptedmovie.cpp:2939` | builder |
+| 2 | `red` | `app/client/scriptedmovie.cpp:3070` | builder |
 | 2 | `DAMAGE_PARTICLES_NO_CHANGE` | `app/client/scriptedmovie.cpp:3279` | builder: the FAIL_IF's text (0x808FD0); values from its tests |
 | 2 | `DAMAGE_PARTICLES_3` | `app/client/scriptedmovie.cpp:3279` | builder: the FAIL_IF's text (0x808FD0); values from its tests |
+| 2 | `color` | `app/client/scriptedmovie.cpp:3362` | builder |
 | 2 | `DEFAULT_STRING_SIZE` | `app/client/scriptedmovie.cpp:3625` | builder: the assert's 'count < DEFAULT_STRING_SIZE' (0x200) |
 | 2 | `Frame` | `app/client/scriptedmovieline.h:17` | what the order compares |
 | 2 | `Text` | `app/client/scriptedmovieline.h:18` | what it holds |
@@ -20507,8 +20498,12 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `_MetalDatabase` | `app/client/shiputils.cpp:153` | metal_equivalent_rgbs.ini, as 0x8117D0's _BloodDatabase |
 | 2 | `reg_mat_defs` | `app/client/shiputils.cpp:155` | builder: the FAIL_IF |
 | 2 | `current_region` | `app/client/shiputils.cpp:155` | builder: the FAIL_IF |
+| 2 | `r` | `app/client/shiputils.cpp:168` | builder |
 | 2 | `weapon` | `app/client/shiputils.cpp:242` | the '~weap' bones set it; A mesh under a '~weap' bone takes 0x80F470 with the region (a bone '~NN' above it sets it), anything else recurses over its bones' objects, or over its sub-objects (outside any '~weap') when it has no bones |
 | 2 | `Apply_Ship_Colorization` | `app/client/shiputils.cpp:291` | what it does |
+| 2 | `model` | `app/client/shiputils.cpp:471` | builder: parameter of Update_Name_Decal |
+| 2 | `name` | `app/client/shiputils.cpp:471` | builder: parameter of Update_Name_Decal |
+| 2 | `color` | `app/client/shiputils.cpp:471` | builder: parameter of Update_Name_Decal |
 | 2 | `Play_State_Animation` | `app/client/shiputils.cpp:521` | what it does with them; The model's '<name>.<name>-<state>' animation (an HLOD's), set at the fraction of its frames; recursive over the sub-objects |
 | 2 | `state` | `app/client/shiputils.cpp:521` | what it does with them; The model's '<name>.<name>-<state>' animation (an HLOD's), set at the fraction of its frames; recursive over the sub-objects |
 | 2 | `fraction` | `app/client/shiputils.cpp:521` | what it does with them; The model's '<name>.<name>-<state>' animation (an HLOD's), set at the fraction of its frames; recursive over the sub-objects |
@@ -20538,6 +20533,9 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `primary_material_present` | `app/client/shiputils.cpp:1007` | builder: the FAIL_IF |
 | 2 | `secondary_material_present` | `app/client/shiputils.cpp:1008` | builder: the FAIL_IF |
 | 2 | `Apply_Ship_Colorization` | `app/client/shiputils.h:23` | what it does |
+| 2 | `model` | `app/client/shiputils.h:27` | builder: parameter of Update_Name_Decal |
+| 2 | `name` | `app/client/shiputils.h:27` | builder: parameter of Update_Name_Decal |
+| 2 | `color` | `app/client/shiputils.h:27` | builder: parameter of Update_Name_Decal |
 | 2 | `Play_State_Animation` | `app/client/shiputils.h:30` | what it does |
 | 2 | `Update_Damage_Particles` | `app/client/shiputils.h:39` | what it does |
 | 2 | `Update_Blood_Particles` | `app/client/shiputils.h:42` | what it does |
@@ -22621,6 +22619,16 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `Rate` | `app/client/unknown_screenfade.cpp:16` | what it holds |
 | 2 | `Red` | `app/client/unknown_screenfade.cpp:44` | Set_Screen_Fade_Color's first (0x7FFA30) |
 | 2 | `Blue` | `app/client/unknown_screenfade.cpp:46` | Set_Screen_Fade_Color's third |
+| 2 | `Set_Fade_Color` | `app/client/unknown_screenfade.cpp:120` | builder; was Unknown_7FFA30 |
+| 2 | `red` | `app/client/unknown_screenfade.cpp:120` | builder: parameter of Set_Fade_Color |
+| 2 | `green` | `app/client/unknown_screenfade.cpp:120` | builder: parameter of Set_Fade_Color |
+| 2 | `blue` | `app/client/unknown_screenfade.cpp:120` | builder: parameter of Set_Fade_Color |
+| 2 | `time` | `app/client/unknown_screenfade.cpp:120` | builder: parameter of Set_Fade_Color |
+| 2 | `Set_Fade_Color` | `app/client/unknown_screenfade.h:12` | builder; was Unknown_7FFA30 (thunk order: Set_Fade_Color / Set_Screen_Fade_Color miss, and 24 name x MMMM / Vector3 forms miss) |
+| 2 | `red` | `app/client/unknown_screenfade.h:12` | builder: parameter of Set_Fade_Color |
+| 2 | `green` | `app/client/unknown_screenfade.h:12` | builder: parameter of Set_Fade_Color |
+| 2 | `blue` | `app/client/unknown_screenfade.h:12` | builder: parameter of Set_Fade_Color |
+| 2 | `time` | `app/client/unknown_screenfade.h:12` | builder: parameter of Set_Fade_Color |
 | 2 | `SignalBaseClass` | `app/client/unknown_signalbase.h:17` | builder: the client's RTTI (the scope of MemberCallback) |
 | 2 | `emit` | `app/client/unknown_signalbase.h:143` | the typed form Save's call expands to |
 | 2 | `user_click_indicator.h` | `app/client/user_click_indicator.h:15` | d24: header name assumed from the client's user_click_indicator.cpp |
@@ -33047,7 +33055,7 @@ The thunk order: retail's decorated name hashes into its slot of LINK's thunk ta
 | thunk confirmed | 1800 |
 | thunk confirmed agree qwen+sonnet | 1 |
 | thunk confirmed builder | 3 |
-| thunk probable | 461 |
+| thunk probable | 463 |
 | thunk probable (ClientClass 0x728300 hits too) | 1 |
 | thunk probable (slot 0x40EE67, bucket 8133, 5 candidates tried) | 1 |
 | thunk probable agree qwen+sonnet | 9 |
@@ -33546,6 +33554,8 @@ The thunk order: retail's decorated name hashes into its slot of LINK's thunk ta
 | probable | `Update_Formation_Display` | `app/client/ui_group.h:122` |
 | probable | `Update_Gender_Text` | `app/client/ui_avatr.h:58` |
 | probable | `Update_Highlights` | `app/client/ui_playeropt.h:37` |
+| probable | `Update_Name_Decal` | `app/client/shiputils.cpp:471` |
+| probable | `Update_Name_Decal` | `app/client/shiputils.h:27` |
 | probable | `Update_Radar` | `app/client/sclient.h:581` |
 | probable | `Update_Selection` | `app/client/ui_avsel.h:34` |
 | probable | `Update_Slider` | `app/client/chat_window.h:76` |

@@ -117,7 +117,7 @@ void Unknown_7FF8A0(const Vector3 &color, float time)	// NAME 1 [color, time]: a
 	Blue.Set(WWMath::Clamp(color.Z), time);
 }
 
-void Unknown_7FFA30(float red, float green, float blue, float time)
+void Set_Fade_Color(float red, float green, float blue, float time)	// NAME 2 builder [red 2, green 2, blue 2, time 2]; was Unknown_7FFA30
 {
 	Red.Set(WWMath::Clamp(red), time);
 	Green.Set(WWMath::Clamp(green), time);

@@ -257,7 +257,7 @@ void Unknown620D20Class::Unknown_621390(int decal, DecalLibraryClass *decalmater
 // @0x621500
 void Unknown620D20Class::Update_Name_Color()
 {
-	Unknown_80FF20(HullModel.Peek(), Desc.Ship_Name, (float *)&Desc.Ship_Name_Color);
+	Update_Name_Decal(HullModel.Peek(), Desc.Ship_Name, Desc.Ship_Name_Color);
 }
 
 
@@ -505,7 +505,7 @@ void Unknown620D20Class::Unknown_621790(EnvMapManagerClass *environmentmapmanage
 	G_ASSERT(result);/*@L505*/
 	Unknown_6211D0(environmentmapmanager);
 	Unknown_621390(decal, decalmaterialmanager);
-	Unknown_80FF20(HullModel.Peek(), Desc.Ship_Name, (float *)&Desc.Ship_Name_Color);
+	Update_Name_Decal(HullModel.Peek(), Desc.Ship_Name, Desc.Ship_Name_Color);
 	Set_Engine_Glow(HullModel.Peek(), 0);
 }
 

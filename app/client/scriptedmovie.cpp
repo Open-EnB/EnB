@@ -241,7 +241,7 @@ ScriptedMovieViewClass::ScriptedMovieViewClass(ClientTaskClass *task, const char
 	TextureLoader::_UnknownInvalidationTime = 300000;
 	Unknown_8099B0(filename);
 	if (Unknown16C != 0) {
-		Unknown_7FFA30(0.0f, 0.0f, 0.0f, 0.0f);
+		Set_Fade_Color(0.0f, 0.0f, 0.0f, 0.0f);
 		Unknown_7FFBE0(1.0f, 0.0f);
 	}
 	Unknown160 = Create_NEW(new Font3DInstanceClass("font12x16.tga"));
@@ -2176,7 +2176,7 @@ bool ScriptedMovieViewClass::Set_Light_Ambient_Color(ScriptedMovieLineClass *par
 	param = params->Unknown_7FFDC0();
 
 	FAIL_IF((param == NULL) && "User error: Set_Light_Ambient_Color: Need red") {return(false);}
-	float red = atof(param);
+	float red = atof(param);	// floats, not Vector3: the client keeps red and green in their own stack slots and stores blue straight into the light (a Vector3 local, wherever declared, loses 0x806440)  // NAME 2 builder
 	param = params->Unknown_7FFDC0();
 
 	FAIL_IF((param == NULL) && "User error: Set_Light_Ambient_Color: Need green") {return(false);}
@@ -2218,7 +2218,7 @@ bool ScriptedMovieViewClass::Set_Light_Specular_Color(ScriptedMovieLineClass *pa
 	param = params->Unknown_7FFDC0();
 
 	FAIL_IF((param == NULL) && "User error: Set_Light_Specular_Color: Need red") {return(false);}
-	float red = atof(param);
+	float red = atof(param);	// floats, not Vector3: as 0x806440 (a Vector3 local loses 0x806670)  // NAME 2 builder
 	param = params->Unknown_7FFDC0();
 
 	FAIL_IF((param == NULL) && "User error: Set_Light_Specular_Color: Need green") {return(false);}
@@ -2260,7 +2260,7 @@ bool ScriptedMovieViewClass::Set_Light_Diffuse_Color(ScriptedMovieLineClass *par
 	param = params->Unknown_7FFDC0();
 
 	FAIL_IF((param == NULL) && "User error: Set_Light_Diffuse_Color: Need red") {return(false);}
-	float red = atof(param);
+	float red = atof(param);	// floats, not Vector3: as 0x806440 (a Vector3 local loses 0x8068A0)  // NAME 2 builder
 	param = params->Unknown_7FFDC0();
 
 	FAIL_IF((param == NULL) && "User error: Set_Light_Diffuse_Color: Need green") {return(false);}
@@ -2936,7 +2936,7 @@ bool ScriptedMovieViewClass::Set_Ambient_Light(ScriptedMovieLineClass *params)
 	const char *param = params->Unknown_7FFDC0();
 
 	FAIL_IF((param == NULL) && "User error: Set_Ambient_Light: Need red") {return(false);}
-	float red = atof(param);
+	float red = atof(param);	// floats, not Vector3: the client keeps each channel in its own stack slot (a Vector3 local, wherever declared, loses 0x808330)  // NAME 2 builder
 	param = params->Unknown_7FFDC0();
 
 	FAIL_IF((param == NULL) && "User error: Set_Ambient_Light: Need green") {return(false);}
@@ -3067,7 +3067,7 @@ bool ScriptedMovieViewClass::Set_Screen_Fade_Color(ScriptedMovieLineClass *param
 {
 	const char *param = params->Unknown_7FFDC0();
 	FAIL_IF((param == NULL) && "User error: Set_Screen_Fade_Color: Need red") {return(false);}
-	float red = atof(param);
+	float red = atof(param);	// floats, not Vector3: the client pushes each channel to Set_Fade_Color (a Vector3 local loses 0x808880)  // NAME 2 builder
 	param = params->Unknown_7FFDC0();
 
 	FAIL_IF((param == NULL) && "User error: Set_Screen_Fade_Color: Need green") {return(false);}
@@ -3080,7 +3080,7 @@ bool ScriptedMovieViewClass::Set_Screen_Fade_Color(ScriptedMovieLineClass *param
 
 	FAIL_IF((param == NULL) && "User error: Set_Screen_Fade_Color: Need time") {return(false);}
 	float time = atof(param);
-	Unknown_7FFA30(red, green, blue, time);
+	Set_Fade_Color(red, green, blue, time);
 	return(true);
 }
 
@@ -3359,21 +3359,21 @@ bool ScriptedMovieViewClass::Add_Name_Decal(ScriptedMovieLineClass *params)
 			const char *name = params->Unknown_7FFDC0();
 
 			FAIL_IF((name == NULL) && "User error: Add_Name_Decal: Need a name") {return(false);}
-			float rgb[3];
+			Vector3 color;	// NAME 2 builder
 			param = params->Unknown_7FFDC0();
 
 
 			FAIL_IF((param == NULL) && "User error: Add_Name_Decal: Need red") {return(false);}
-			rgb[0] = atof(param);
+			color.X = atof(param);
 			param = params->Unknown_7FFDC0();
 
 			FAIL_IF((param == NULL) && "User error: Add_Name_Decal: Need green") {return(false);}
-			rgb[1] = atof(param);
+			color.Y = atof(param);
 			param = params->Unknown_7FFDC0();
 
 			FAIL_IF((param == NULL) && "User error: Add_Name_Decal: Need blue") {return(false);}
-			rgb[2] = atof(param);
-			Unknown_80FF20((*itor).Mesh->InterfaceMesh, name, rgb);
+			color.Z = atof(param);
+			Update_Name_Decal((*itor).Mesh->InterfaceMesh, name, color);
 			return(true);
 		}
 	}

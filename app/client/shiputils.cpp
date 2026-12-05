@@ -165,7 +165,7 @@ static void Unknown_80F470(RenderObjClass *robj, std::vector<ColorizationRegionS
 	if (metal >= 0) {
 		char section[256];
 		sprintf(section, "Metal-%02d", metal);
-		float r = _MetalDatabase.Get_Float(section, "R", 1.0f);
+		float r = _MetalDatabase.Get_Float(section, "R", 1.0f);	// floats, not straight into color: the client reads B into color.Z before it stores R and G (filling color by member loses 0x80F470)  // NAME 2 builder
 		float g = _MetalDatabase.Get_Float(section, "G", 1.0f);
 		color.Z = _MetalDatabase.Get_Float(section, "B", 1.0f);
 		color.X = r;
@@ -468,7 +468,7 @@ void Unknown_80E8C0(RenderObjClass *model, std::vector<DecalStruct> &decals, Dec
 
 
 // @0x80FF20
-void Unknown_80FF20(RenderObjClass *robj, const char *name, float *rgb)
+void Update_Name_Decal(RenderObjClass *model, const char *name, const Vector3 &color)	// NAME 5 thunk probable [model 2, name 2, color 2]; was Unknown_80FF20
 {
 
 	RefCountPtr<Font32Bit> font_32bit = Create_NEW(new Font32Bit("ship_font.tga", 1, 1.0f));
@@ -485,7 +485,7 @@ void Unknown_80FF20(RenderObjClass *robj, const char *name, float *rgb)
 	delete text;
 	name_texture->Set_Min_Filter(TextureClass::FILTER_TYPE_BEST);
 	name_texture->Set_Mag_Filter(TextureClass::FILTER_TYPE_BEST);
-	Unknown_810130(robj, name_texture, *(Vector3 *)rgb);
+	Unknown_810130(model, name_texture, color);
 	name_texture->Release_Ref();
 }
 

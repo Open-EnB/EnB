@@ -111,7 +111,7 @@ static float Unknown_B9530C = 0.01f;	// 0xB9530C: no code reads it  // NAME 1: n
 
 
 
-#include "shiputils.h"	// shiputils.cpp's helpers (cdecl): Unknown_80E8C0 (DECAL 16), Unknown_80EFF0 (COLORIZATION 17), Unknown_80FF20 (NAME_DECAL 178)
+#include "shiputils.h"	// shiputils.cpp's helpers (cdecl): Unknown_80E8C0 (DECAL 16), Unknown_80EFF0 (COLORIZATION 17), Update_Name_Decal (NAME_DECAL 178)
 
 
 
@@ -1065,7 +1065,7 @@ bool NameDecalPacketClass::Process_Packet(void *instance)
 		object->Set_Decal_Name(Name);
 		RenderObjClass *model = object->Get_Render_Object();
 		if (model) {
-			Unknown_80FF20(model, Name, &ColorRGB.X);
+			Update_Name_Decal(model, Name, ColorRGB);
 			model->Release_Ref();
 		}
 	}
