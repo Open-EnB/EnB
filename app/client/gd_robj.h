@@ -53,8 +53,8 @@ public:
 	virtual Vector3 Unknown_A0();										// +0xA0 0x66C890 (white: the colour without it)
 
 	RenderObjClass *Peek_Render_Obj() { return(RObj); }					// (inline: gd_resize.cpp's FAIL_IF '!Peek_Render_Obj()')  // NAME 2 builder: the FAIL_IF's
-	void Unknown_66C220(float r, float g, float b);						// 0x66C220 (ro_funcs.cpp's 0x496110 on the model, unless bit 10)  // NAME 1 [r, g, b]: neutral
-	void Unknown_66C260(const Vector3 &color);							// 0x66C260 (the same from a vector)  // NAME 3 agree qwen+sonnet [color]: neutral
+	void Set_Emissive(float r, float g, float b);						// 0x66C220 (ro_funcs.cpp's 0x496110 on the model, unless bit 10; floats, not Vector3: the thunk name is ?Set_Emissive@RenderObjGadgetClass@@QAEXMMM@Z and the caller 0x6762B0 pushes each channel)  // NAME 5 thunk probable [r 2 builder, g 2 builder, b 2 builder]; was Unknown_66C220: ?Set_Emissive@RenderObjGadgetClass@@QAEXMMM@Z, chance 0.00037; with its Vector3 overload 0x66C260, VertexMaterialClass::Set_Emissive's pair
+	void Set_Emissive(const Vector3 &color);							// 0x66C260 (the same from a vector)  // NAME 5 thunk probable [color 3 agree]; was Unknown_66C260: ?Set_Emissive@RenderObjGadgetClass@@QAEXABVVector3@@@Z, chance 0.0015
 	void Set_Opacity(float opacity);									// 0x66C2A0 (ro_funcs.cpp's 0x496240 on the model; gd_buffgadg.cpp passes 0..1)	// NAME 5 thunk probable [opacity 3 agree]; was Unknown_66C2A0
 	void Unknown_66C2D0();												// 0x66C2D0 (the highlight on: slot +0x9C, the style's 0x6CE910)
 	void Unknown_66C360();												// 0x66C360 (the highlight off: slot +0xA0)

@@ -97,14 +97,14 @@ void RenderObjGadgetClass::Set_Font_Style(FontSys *style)
 	Unknown34 = style;
 }
 
-void RenderObjGadgetClass::Unknown_66C220(float r, float g, float b)
+void RenderObjGadgetClass::Set_Emissive(float r, float g, float b)
 {
 	if (!(bool)Unknown2C_0A) {
 		Unknown_496110(RObj, r, g, b);
 	}
 }
 
-void RenderObjGadgetClass::Unknown_66C260(const Vector3 &color)
+void RenderObjGadgetClass::Set_Emissive(const Vector3 &color)
 {
 	if (!(bool)Unknown2C_0A) {
 		Unknown_496110(RObj, color.X, color.Y, color.Z);
@@ -120,7 +120,7 @@ void RenderObjGadgetClass::Unknown_66C2D0()
 {
 	if (!(bool)Unknown2C_0A && !Highlighted) {
 		Vector3 color = Unknown_9C();	// NAME 3 agree qwen+sonnet
-		Unknown_66C220(color.X, color.Y, color.Z);
+		Set_Emissive(color.X, color.Y, color.Z);	// channels, not Set_Emissive(color): that form loses 0x66C000, 0x66C2D0 and 0x66C360
 		if (Unknown34) {
 			Unknown34->Set_Has_Focus(true);
 		}
@@ -132,7 +132,7 @@ void RenderObjGadgetClass::Unknown_66C360()
 {
 	if (!(bool)Unknown2C_0A && Highlighted) {
 		Vector3 color = Unknown_A0();	// NAME 3 agree qwen+sonnet
-		Unknown_66C220(color.X, color.Y, color.Z);
+		Set_Emissive(color.X, color.Y, color.Z);
 		if (Unknown34) {
 			Unknown34->Set_Has_Focus(false);
 		}

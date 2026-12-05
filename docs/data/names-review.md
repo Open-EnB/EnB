@@ -54,8 +54,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_497300` | `app/client/acticon.cpp:36` | untagged neutral name |
 | 1 | `Unknown_496110` | `app/client/acticon.cpp:43` | untagged neutral name |
 | 1 | `Unknown70` | `app/client/acticon.cpp:60` | untagged neutral name |
-| 1 | `Unknown_66C220` | `app/client/acticon.cpp:84` | untagged neutral name |
-| 1 | `Unknown_66C260` | `app/client/acticon.cpp:92` | untagged neutral name |
 | 1 | `Unknown_A0` | `app/client/acticon.cpp:92` | untagged neutral name |
 | 1 | `Unknown_9C` | `app/client/acticon.cpp:94` | untagged neutral name |
 | 1 | `Unknown_671300Class` | `app/client/acticon.h:24` | untagged neutral name |
@@ -3448,10 +3446,8 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_66C360` | `app/client/gd_robj.cpp:61` | untagged neutral name |
 | 1 | `Unknown_8C` | `app/client/gd_robj.cpp:67` | untagged neutral name |
 | 1 | `Unknown_66C2D0` | `app/client/gd_robj.cpp:78` | untagged neutral name |
-| 1 | `Unknown_66C220` | `app/client/gd_robj.cpp:100` | untagged neutral name |
 | 1 | `Unknown2C_0A` | `app/client/gd_robj.cpp:102` | untagged neutral name |
 | 1 | `Unknown_496110` | `app/client/gd_robj.cpp:103` | untagged neutral name |
-| 1 | `Unknown_66C260` | `app/client/gd_robj.cpp:107` | untagged neutral name |
 | 1 | `Unknown_496240` | `app/client/gd_robj.cpp:116` | untagged neutral name |
 | 1 | `Unknown_9C` | `app/client/gd_robj.cpp:122` | untagged neutral name |
 | 1 | `Unknown_A0` | `app/client/gd_robj.cpp:134` | untagged neutral name |
@@ -3482,11 +3478,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `style` | `app/client/gd_robj.h:51` | neutral: parameter of Set_Font_Style |
 | 1 | `Unknown_9C` | `app/client/gd_robj.h:52` | untagged neutral name |
 | 1 | `Unknown_A0` | `app/client/gd_robj.h:53` | untagged neutral name |
-| 1 | `r` | `app/client/gd_robj.h:56` | neutral |
-| 1 | `g` | `app/client/gd_robj.h:56` | neutral |
-| 1 | `b` | `app/client/gd_robj.h:56` | neutral |
-| 1 | `Unknown_66C220` | `app/client/gd_robj.h:56` | untagged neutral name |
-| 1 | `Unknown_66C260` | `app/client/gd_robj.h:57` | untagged neutral name |
 | 1 | `Unknown_66C2D0` | `app/client/gd_robj.h:59` | untagged neutral name |
 | 1 | `Unknown_66C360` | `app/client/gd_robj.h:60` | untagged neutral name |
 | 1 | `Unknown34` | `app/client/gd_robj.h:65` | untagged neutral name |
@@ -16681,16 +16672,9 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_4960C0` | `app/shared/ro_funcs.cpp:67` | neutral: parameter of robj |
 | 1 | `index` | `app/shared/ro_funcs.cpp:67` | neutral: parameter of robj |
 | 1 | `Unknown_496110` | `app/shared/ro_funcs.cpp:82` | neutral: parameter of robj |
-| 1 | `r` | `app/shared/ro_funcs.cpp:82` | neutral: parameter of robj |
-| 1 | `g` | `app/shared/ro_funcs.cpp:82` | neutral: parameter of robj |
-| 1 | `b` | `app/shared/ro_funcs.cpp:82` | neutral: parameter of robj |
 | 1 | `Unknown_496240` | `app/shared/ro_funcs.cpp:115` | neutral: parameter of opacity |
 | 1 | `robj` | `app/shared/ro_funcs.cpp:115` | neutral: parameter of opacity |
-| 1 | `Unknown_496360` | `app/shared/ro_funcs.cpp:149` | neutral (D10) |
-| 1 | `robj` | `app/shared/ro_funcs.cpp:149` | neutral (D10) |
-| 1 | `r` | `app/shared/ro_funcs.cpp:149` | neutral (D10) |
-| 1 | `g` | `app/shared/ro_funcs.cpp:149` | neutral (D10) |
-| 1 | `b` | `app/shared/ro_funcs.cpp:149` | neutral (D10) |
+| 1 | `Unknown_496360` | `app/shared/ro_funcs.cpp:149` | neutral: Set_Diffuse / Set_Model_Diffuse miss the thunk order; named with its siblings 0x496110 / 0x496240 (D10) |
 | 1 | `Unknown_496490` | `app/shared/ro_funcs.cpp:183` | neutral (D10) |
 | 1 | `robj` | `app/shared/ro_funcs.cpp:183` | neutral (D10) |
 | 1 | `half` | `app/shared/ro_funcs.cpp:183` | neutral (D10) |
@@ -16723,9 +16707,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_4960C0` | `app/shared/ro_funcs.h:16` | neutral: parameter of robj |
 | 1 | `index` | `app/shared/ro_funcs.h:16` | neutral: parameter of robj |
 | 1 | `Unknown_496110` | `app/shared/ro_funcs.h:17` | neutral: parameter of robj |
-| 1 | `r` | `app/shared/ro_funcs.h:17` | neutral: parameter of robj |
-| 1 | `g` | `app/shared/ro_funcs.h:17` | neutral: parameter of robj |
-| 1 | `b` | `app/shared/ro_funcs.h:17` | neutral: parameter of robj |
 | 1 | `Unknown_496240` | `app/shared/ro_funcs.h:18` | neutral: parameter of opacity |
 | 1 | `robj` | `app/shared/ro_funcs.h:18` | neutral: parameter of opacity |
 | 1 | `Unknown_496490` | `app/shared/ro_funcs.h:19` | neutral (D10) |
@@ -19012,6 +18993,9 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `RenderObjGadgetClass` | `app/client/gd_robj.h:29` | d24: class-from-file (D24) for app\Client\gd_robj.cpp |
 | 2 | `robj` | `app/client/gd_robj.h:50` | builder: parameter of Change_Render_Obj |
 | 2 | `Peek_Render_Obj` | `app/client/gd_robj.h:55` | builder: the FAIL_IF's |
+| 2 | `r` | `app/client/gd_robj.h:56` | builder: parameter of Set_Emissive |
+| 2 | `g` | `app/client/gd_robj.h:56` | builder: parameter of Set_Emissive |
+| 2 | `b` | `app/client/gd_robj.h:56` | builder: parameter of Set_Emissive |
 | 2 | `RObj` | `app/client/gd_robj.h:64` | builder: the assert's |
 | 2 | `gd_scut_proxy.h` | `app/client/gd_scut_proxy.h:18` | the link order puts the file between gd_robj.cpp and gd_selct.cpp; what it holds |
 | 2 | `arg` | `app/client/gd_scut_proxy.h:29` | builder: parameter of ScreenGadget |
@@ -26062,7 +26046,17 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `Add_To_List` | `app/shared/px_wrapper.h:43` | what it does |
 | 2 | `Add_Callback` | `app/shared/px_wrapper.h:53` | what it does |
 | 2 | `BuddyRewardStruct` | `app/shared/referral.h:11` | what SpaceClientClass 0x751460 sums from it |
+| 2 | `r` | `app/shared/ro_funcs.cpp:82` | builder: parameter of robj |
+| 2 | `g` | `app/shared/ro_funcs.cpp:82` | builder: parameter of robj |
+| 2 | `b` | `app/shared/ro_funcs.cpp:82` | builder: parameter of robj |
+| 2 | `robj` | `app/shared/ro_funcs.cpp:149` | builder: parameter of Unknown_496360 |
+| 2 | `r` | `app/shared/ro_funcs.cpp:149` | builder: parameter of Unknown_496360 |
+| 2 | `g` | `app/shared/ro_funcs.cpp:149` | builder: parameter of Unknown_496360 |
+| 2 | `b` | `app/shared/ro_funcs.cpp:149` | builder: parameter of Unknown_496360 |
 | 2 | `ro_funcs.h` | `app/shared/ro_funcs.h:4` | builder: named after ro_funcs.cpp, the file that defines these |
+| 2 | `r` | `app/shared/ro_funcs.h:17` | builder: parameter of robj |
+| 2 | `g` | `app/shared/ro_funcs.h:17` | builder: parameter of robj |
+| 2 | `b` | `app/shared/ro_funcs.h:17` | builder: parameter of robj |
 | 2 | `fy` | `app/shared/robj2texture.cpp:103` | builder |
 | 2 | `fx` | `app/shared/robj2texture.cpp:103` | builder: parameter of fy |
 | 2 | `fy` | `app/shared/robj2texture.cpp:103` | builder: parameter of fy |
@@ -28062,7 +28056,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 3 | `hidden` | `app/client/gd_robj.h:48` | agree qwen+sonnet; was on: neutral |
 | 3 | `texture` | `app/client/gd_robj.h:49` | agree: parameter of Set_Texture |
 | 3 | `Set_Font_Style` | `app/client/gd_robj.h:51` | agree qwen+sonnet; was Unknown_98: its type |
-| 3 | `color` | `app/client/gd_robj.h:57` | agree qwen+sonnet: neutral |
+| 3 | `color` | `app/client/gd_robj.h:57` | agree: parameter of Set_Emissive |
 | 3 | `opacity` | `app/client/gd_robj.h:58` | agree: parameter of Set_Opacity |
 | 3 | `Highlighted` | `app/client/gd_robj.h:67` | agree qwen+sonnet; was Unknown5C_00 |
 | 3 | `InScene` | `app/client/gd_robj.h:68` | agree qwen+sonnet; was Unknown5C_01 |
@@ -32703,7 +32697,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 3 | `Get_Reward_For_Level` | `app/shared/referral.h:28` | agree qwen+sonnet; was Unknown_49F270: compared with RewardLevel |
 | 3 | `robj` | `app/shared/ro_funcs.cpp:46` | agree qwen+sonnet: neutral (D10) |
 | 3 | `robj` | `app/shared/ro_funcs.cpp:67` | agree qwen+sonnet: neutral (D10) |
-| 3 | `robj` | `app/shared/ro_funcs.cpp:82` | agree qwen+sonnet: neutral (D10) |
+| 3 | `robj` | `app/shared/ro_funcs.cpp:82` | agree qwen+sonnet: neutral (D10); Set_Emissive / Set_Model_Emissive miss the thunk order |
 | 3 | `opacity` | `app/shared/ro_funcs.cpp:115` | agree qwen+sonnet: neutral (D10) |
 | 3 | `robj` | `app/shared/ro_funcs.cpp:224` | agree qwen+sonnet: neutral (D10) |
 | 3 | `robj` | `app/shared/ro_funcs.cpp:257` | agree qwen+sonnet: neutral (D10) |
@@ -32713,7 +32707,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 3 | `robj` | `app/shared/ro_funcs.cpp:466` | agree qwen+sonnet: neutral |
 | 3 | `robj` | `app/shared/ro_funcs.h:15` | agree qwen+sonnet: neutral (D10) |
 | 3 | `robj` | `app/shared/ro_funcs.h:16` | agree qwen+sonnet: neutral (D10) |
-| 3 | `robj` | `app/shared/ro_funcs.h:17` | agree qwen+sonnet: neutral (D10) |
+| 3 | `robj` | `app/shared/ro_funcs.h:17` | agree qwen+sonnet: neutral (D10); Set_Emissive / Set_Model_Emissive miss the thunk order |
 | 3 | `opacity` | `app/shared/ro_funcs.h:18` | agree qwen+sonnet: neutral (D10) |
 | 3 | `robj` | `app/shared/ro_funcs.h:20` | agree qwen+sonnet: neutral (D10) |
 | 3 | `robj` | `app/shared/ro_funcs.h:21` | agree qwen+sonnet: neutral (D10) |
@@ -33466,6 +33460,8 @@ The thunk order: retail's decorated name hashes into its slot of LINK's thunk ta
 | probable | `Set_Current_Transform` | `app/client/postate.h:245` |
 | probable | `Set_Cursor_Position` | `app/common/stredit.h:39` |
 | probable | `Set_Debris_Mode` | `app/client/sclient.h:590` |
+| probable | `Set_Emissive` | `app/client/gd_robj.h:56` |
+| probable | `Set_Emissive` | `app/client/gd_robj.h:57` |
 | probable | `Set_Emissive` | `app/client/ui_mesh.h:37` |
 | probable | `Set_Eye_Color` | `app/client/avatar.h:164` |
 | probable | `Set_Filter` | `app/client/ui_slot_data.h:70` |

@@ -79,7 +79,7 @@ TextureClass *Unknown_4960C0(RenderObjClass *robj, int index)	// NAME 3 agree qw
 }
 
 // 0x496110
-bool Unknown_496110(RenderObjClass *robj, float r, float g, float b)	// NAME 3 agree qwen+sonnet [robj, Unknown_496110 1 neutral, r 1 neutral, g 1 neutral, b 1 neutral]: neutral (D10)
+bool Unknown_496110(RenderObjClass *robj, float r, float g, float b)	// NAME 3 agree qwen+sonnet [robj, Unknown_496110 1 neutral, r 2 builder, g 2 builder, b 2 builder]: neutral (D10); Set_Emissive / Set_Model_Emissive miss the thunk order
 {
 	if (robj == NULL) {
 		return false;
@@ -146,7 +146,7 @@ bool Unknown_496240(RenderObjClass *robj, float opacity)	// NAME 3 agree qwen+so
 
 
 // 0x496360
-bool Unknown_496360(RenderObjClass *robj, float r, float g, float b)	// NAME 1 [Unknown_496360, robj, r, g, b]: neutral (D10)
+bool Unknown_496360(RenderObjClass *robj, float r, float g, float b)	// floats, not Vector3: the recursion pushes each channel (0x49640F), as 0x496110's  // NAME 1 neutral [robj 2 builder, r 2 builder, g 2 builder, b 2 builder]: Set_Diffuse / Set_Model_Diffuse miss the thunk order; named with its siblings 0x496110 / 0x496240 (D10)
 {
 	if (robj == NULL) {
 		return false;

@@ -81,7 +81,7 @@ void WarpButtonClass::On_Frame_Update()
 	float time = WW3D::Get_Frame_Time() * 0.001f;
 	if (Flash > 0.0f) {
 		float fade = 1.0f - Flash;
-		Unknown_66C220(1.0f, fade, fade);
+		Set_Emissive(1.0f, fade, fade);
 		float flash = Flash - time;
 		if (0.0f > flash) {
 			flash = 0.0f;
@@ -89,9 +89,9 @@ void WarpButtonClass::On_Frame_Update()
 		Flash = flash;
 		if (Flash == 0.0f) {
 			if (Is_Enabled()) {
-				Unknown_66C260(Unknown_A0());
+				Set_Emissive(Unknown_A0());
 			} else {
-				Unknown_66C260(Unknown_9C());
+				Set_Emissive(Unknown_9C());
 			}
 		}
 	}
