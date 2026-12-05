@@ -652,10 +652,7 @@ CordDataSocketClass *CordMgr::Find_Data_Socket(UDP *socket)
 	return s;
 }
 
-// 0x8586D0, functional (NOT EXACT): 06, the address (4 bytes), the port (2), the type it answers,
-// the session (2). Types 4 / 5: the connection on a socket bound to that port, to the sender's
-// address and port, with that session, goes away. Types 0 / 2 (a refused handshake): every
-// connecting record on such a socket to that address dates from 1970, so Pump_Connections gives up. Kettler's read-then-swap on ip too fixes case 4/5's registers but rotates case 0/2's (res 24, attempts).
+// 0x8586D0 NOT EXACT: order (residue 2: the client zeroes con after the switch's jump, in case 4 / 5; ours before it). 06, the address (4 bytes), the port (2), the type it answers, the session (2). Types 4 / 5: the connection on a socket bound to that port, to the sender's address and port, with that session, goes away. Types 0 / 2 (a refused handshake): every connecting record on such a socket to that address dates from 1970, so Pump_Connections gives up. Each field is read, then swapped in place (Kettler's idiom, ip too: its value is not used), and each of the connection's three values is read into a local before its compare, as Process_Zero_Read does.
 bit8 CordMgr::Process_Go_Away_Packet(uint8 *data, int len, sockaddr_in &from, UDP *socket, int unknown)
 {
 	WWPROFILE("CordMgr::Process_Go_Away_Packet");
@@ -663,14 +660,14 @@ bit8 CordMgr::Process_Go_Away_Packet(uint8 *data, int len, sockaddr_in &from, UD
 		return false;
 	}
 	CordGoAwayPacket *pkt = (CordGoAwayPacket *)data;	// NAME 2 builder
-	uint32 ip = ntohl(pkt->Ip);	// NAME 2 builder
+	uint32 ip = pkt->Ip;	// NAME 2 builder
+	ip = ntohl(ip);
 	uint16 port = pkt->Port;	// NAME 2 builder
 	port = ntohs(port);
 	uint8 type = pkt->Answers;	// NAME 2 builder
 	uint16 session = pkt->Session;	// NAME 2 builder
 	session = ntohs(session);
 	CordCon *con = NULL;
-
 	switch (type) {
 		case CORD_FROM_SERVER:
 		case CORD_FROM_CLIENT:
@@ -684,9 +681,12 @@ bit8 CordMgr::Process_Go_Away_Packet(uint8 *data, int len, sockaddr_in &from, UD
 					unsigned int cip = con->Ip_;
 					if (ntohl(from.sin_addr.s_addr) == cip) {
 						unsigned short cport = con->Port_;
-						if (ntohs(from.sin_port) == cport && con->Session_ == session) {
-							con->Go_Away();
-							return true;
+						if (ntohs(from.sin_port) == cport) {
+							int csession = con->Session_;	// NAME 2 builder: the connection's session id
+							if (csession == session) {
+								con->Go_Away();
+								return true;
+							}
 						}
 					}
 				}

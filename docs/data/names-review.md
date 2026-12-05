@@ -10,7 +10,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 5 | the client names it (a string, RTTI, an assert, `__FILE__`, the thunk order) | 3777 | 644 |
 | 4 | unused | 0 | 0 |
 | 3 | two models agree, and the name follows the conventions | 6137 | 0 |
-| 2 | one namer's description of what it is or does | 9477 | 3073 |
+| 2 | one namer's description of what it is or does | 9478 | 3073 |
 | 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 17373 | 4739 |
 
 ## For review (score 3 and below)
@@ -26742,11 +26742,12 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `taken` | `app/wwudp/cordmgr.cpp:311` | builder: a Process_* took the datagram |
 | 2 | `local` | `app/wwudp/cordmgr.cpp:335` | builder: the socket's own address |
 | 2 | `answered` | `app/wwudp/cordmgr.cpp:624` | builder: the type the go-away answers |
-| 2 | `pkt` | `app/wwudp/cordmgr.cpp:665` | builder |
-| 2 | `ip` | `app/wwudp/cordmgr.cpp:666` | builder |
-| 2 | `port` | `app/wwudp/cordmgr.cpp:667` | builder |
-| 2 | `type` | `app/wwudp/cordmgr.cpp:669` | builder |
-| 2 | `session` | `app/wwudp/cordmgr.cpp:670` | builder |
+| 2 | `pkt` | `app/wwudp/cordmgr.cpp:662` | builder |
+| 2 | `ip` | `app/wwudp/cordmgr.cpp:663` | builder |
+| 2 | `port` | `app/wwudp/cordmgr.cpp:665` | builder |
+| 2 | `type` | `app/wwudp/cordmgr.cpp:667` | builder |
+| 2 | `session` | `app/wwudp/cordmgr.cpp:668` | builder |
+| 2 | `csession` | `app/wwudp/cordmgr.cpp:685` | builder: the connection's session id |
 | 2 | `address` | `app/wwudp/cordmgr.cpp:1144` | builder |
 | 2 | `reply` | `app/wwudp/cordmgr.cpp:1290` | builder: reply: a stand-in for the dropped block's locals (the sample's funclet offset) |
 | 2 | `syn1` | `app/wwudp/cordmgr.cpp:1295` | builder |
