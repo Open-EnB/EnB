@@ -26581,7 +26581,17 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `SortCountdown` | `app/wwudp/bandwidthaccounting.cpp:98` | 0xBB13EC |
 | 2 | `start` | `app/wwudp/cordcon.cpp:276` | builder: the first channel index searched (odd for the client, even for the server) |
 | 2 | `channels` | `app/wwudp/cordcon.cpp:281` | builder: the channel array |
-| 2 | `current` | `app/wwudp/cordcon.cpp:1435` | the copy of now the expiry loop compares |
+| 2 | `acks` | `app/wwudp/cordcon.cpp:975` | builder: the ack entries that follow the header |
+| 2 | `msg` | `app/wwudp/cordcon.cpp:976` | builder: the ReceiveList entry the scans read through getPointer |
+| 2 | `pos` | `app/wwudp/cordcon.cpp:990` | builder: the read offset into data, past the 10-byte CordHeader |
+| 2 | `flags` | `app/wwudp/cordcon.cpp:991` | builder: the header flags byte (CORD_FLAG_*) |
+| 2 | `ackcount` | `app/wwudp/cordcon.cpp:1000` | builder; was ab: the ack count byte as read |
+| 2 | `resends` | `app/wwudp/cordcon.cpp:1003` | builder: the header byte kept in HeaderIn_ |
+| 2 | `size` | `app/wwudp/cordcon.cpp:1172` | builder: the block length as read, before the fragment cut |
+| 2 | `first` | `app/wwudp/cordcon.cpp:1175` | builder: the first fragment's seq |
+| 2 | `frag` | `app/wwudp/cordcon.cpp:1186` | builder: the fragment index |
+| 2 | `fragindex` | `app/wwudp/cordcon.cpp:1187` | builder; was fb: the fragment index byte as read |
+| 2 | `current` | `app/wwudp/cordcon.cpp:1452` | the copy of now the expiry loop compares |
 | 2 | `if` | `app/wwudp/cordcon.cpp:1809` | sent: a stand-in for the folded object |
 | 2 | `if` | `app/wwudp/cordcon.cpp:1850` | sent: a stand-in for the folded object |
 | 2 | `first` | `app/wwudp/cordcon.cpp:1854` | the share of first sends |
@@ -32766,7 +32776,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 3 | `BandwidthAccountingClass::LastOutPort` | `app/wwudp/bandwidthaccounting.cpp:122` | agree qwen+sonnet |
 | 3 | `BandwidthAccountingClass::LastInIndex` | `app/wwudp/bandwidthaccounting.cpp:126` | agree qwen+sonnet |
 | 3 | `BandwidthAccountingClass::LastOutIndex` | `app/wwudp/bandwidthaccounting.cpp:127` | agree qwen+sonnet |
-| 3 | `Read_Byte` | `app/wwudp/cordcon.cpp:970` | agree qwen+sonnet; was Cord_Get_Byte: what it does, as Cord_Get_Small (inlined only: the client has no copy and no name) |
 | 3 | `SendTime` | `app/wwudp/cordcon.h:346` | agree qwen+sonnet; was SentTime: +0x00 the last send (day 0 = never, or a resend asked for) |
 | 3 | `SendCount` | `app/wwudp/cordcon.h:347` | agree qwen+sonnet: +0x08 0 = never sent |
 | 3 | `FragmentIndex` | `app/wwudp/cordcon.h:355` | agree qwen+sonnet; was FragIndex: +0x28 sent |

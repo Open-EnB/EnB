@@ -967,13 +967,13 @@ bool CordCon::examinePacket(unsigned char *data, int datalen)
 
 
 
-static inline int Read_Byte(const unsigned char *in, unsigned char *value) { *value = *in; return 1; }	// NAME 3 agree qwen+sonnet; was Cord_Get_Byte: what it does, as Cord_Get_Small (inlined only: the client has no copy and no name)
-// 0x851AE0 NOT EXACT: register (residue 6, was 14 before the counter was read through CordHeader and swapped in place: the ack-loop preheader; the last three ReceiveList loops read Length(), as wlib's length(); attempts.py show 0x851AE0; explain.py's relocation row is flush through its thunk 0x406B54; behaviour the client's, the file's notes)
+// 0x851AE0 NOT EXACT: register (residue 11, 6 while the type and fragment bytes were read through an inlined byte reader (two inline expansions after the resend erase keep CordMessage's scalar deleting dtor out of line, as the client; the ack and resend-count reads carry no budget), 14 before the counter was read through CordHeader and swapped in place: the ack-loop preheader; the last three ReceiveList loops read Length(), as wlib's length(); attempts.py show 0x851AE0; explain.py's relocation row is flush through its thunk 0x406B54; behaviour the client's, the file's notes)
 bool CordCon::handlePacket(unsigned char *data, int datalen)
 {
 	WWPROFILE("CordCon::handlePacket");
 	Xtime current;
-	int acks = 0; CordMessage *msg = NULL;
+	int acks = 0;	// NAME 2 builder: the ack entries that follow the header
+	CordMessage *msg = NULL;	// NAME 2 builder: the ReceiveList entry the scans read through getPointer
 	FAIL_IF(datalen < PACKET_ENCRYPTION_OFFSET) return false;
 	CordHeader *hdr = (CordHeader *)data;
 	uint16 counter = hdr->Counter;
@@ -987,7 +987,8 @@ bool CordCon::handlePacket(unsigned char *data, int datalen)
 	PacketsIn_++;
 	LastReceive_ = current.getTime_t();
 	GoneAway_ = false;
-	int pos = 10; unsigned char flags = data[9];
+	int pos = 10;	// NAME 2 builder: the read offset into data, past the 10-byte CordHeader
+	unsigned char flags = data[9];	// NAME 2 builder: the header flags byte (CORD_FLAG_*)
 	if (flags & CORD_FLAG_CLOSING) {
 		if (State == CLOSE_ASKED || State == CLOSE_SENT) {
 			State = CLOSED;
@@ -996,10 +997,11 @@ bool CordCon::handlePacket(unsigned char *data, int datalen)
 		}
 	}
 	if (flags & CORD_FLAG_ACKS) {
-		unsigned char ab; pos += Read_Byte(data + pos, &ab); acks = ab;
-		
+		unsigned char ackcount = data[pos++];	// NAME 2 builder; was ab: the ack count byte as read
+		acks = ackcount;
 	}
-	unsigned char resends; pos += Read_Byte(data + pos, &resends); HeaderIn_ = resends;
+	unsigned char resends = data[pos++];	// NAME 2 builder: the header byte kept in HeaderIn_
+	HeaderIn_ = resends;
 
 	// The ack list: 0 acks one message, 2 every message up to seq, 1 asks for a resend.
 	for (int a = 0; a < acks; a++) {
@@ -1013,8 +1015,6 @@ bool CordCon::handlePacket(unsigned char *data, int datalen)
 			if ((kind == CORD_ACK && CloseSeq_ == seq) || (kind == CORD_ACK_THROUGH && CloseSeq_ <= seq)) {
 				State = CLOSED;
 			} else
-
-
 
 
 
@@ -1164,14 +1164,17 @@ bool CordCon::handlePacket(unsigned char *data, int datalen)
 				return false;
 			}
 		} else {
-			return true; }
+			return true;
+		}
 		unsigned short len, channel;
 		unsigned int seq;
-		pos += Cord_Get_Small(data + pos, &len); int size = len;
+		pos += Cord_Get_Small(data + pos, &len);
+		int size = len;	// NAME 2 builder: the block length as read, before the fragment cut
 		pos += Cord_Get_Small(data + pos, &channel);
-		pos += Cord_Get_Seq(data + pos, &seq); unsigned int first = seq;
+		pos += Cord_Get_Seq(data + pos, &seq);
+		unsigned int first = seq;	// NAME 2 builder: the first fragment's seq
 		unsigned char type;
-		pos += Read_Byte(data + pos, &type);
+		type = data[pos++];
 		if (channel >= Channels_.size()) {
 			Add_Channels((int)((channel - Channels_.size()) + 3) & ~1);
 		}
@@ -1180,11 +1183,17 @@ bool CordCon::handlePacket(unsigned char *data, int datalen)
 		int mode = type & 0x0F;
 		type >>= 4;
 		bool isfrag = (type & 1) != 0;
-		int frag; unsigned char fb;
+		int frag;	// NAME 2 builder: the fragment index
+		unsigned char fragindex;	// NAME 2 builder; was fb: the fragment index byte as read
 		if (isfrag) {
-			pos += Read_Byte(data + pos, &fb); frag = fb;
+			fragindex = data[pos++];
+			frag = fragindex;
 			first = seq - frag;
-			if (size <= (frag + 1) * CORD_FRAGMENT_SIZE) { len -= frag * CORD_FRAGMENT_SIZE; } else { len = CORD_FRAGMENT_SIZE; }
+			if (size <= (frag + 1) * CORD_FRAGMENT_SIZE) {
+				len -= frag * CORD_FRAGMENT_SIZE;
+			} else {
+				len = CORD_FRAGMENT_SIZE;
+			}
 		}
 
 
@@ -1194,7 +1203,8 @@ bool CordCon::handlePacket(unsigned char *data, int datalen)
 				c->Expected = seq;
 				c->Delivered = seq;
 			} else {
-				pos += len; continue;
+				pos += len;
+				continue;
 			}
 		}
 		if (mode != c->Mode && c->Mode == 0) {
@@ -1211,7 +1221,8 @@ bool CordCon::handlePacket(unsigned char *data, int datalen)
 			for (unsigned int s = seq - 1; (int)s > (int)(c->Expected - 1); s--) {
 				bool held = false;
 				for (i = 0; i < c->ReceiveList.Entries; i++) {
-					c->ReceiveList.getPointer(&msg, i); if (msg->Seq == s) {
+					c->ReceiveList.getPointer(&msg, i);
+					if (msg->Seq == s) {
 						held = true;
 						break;
 					}
@@ -1225,17 +1236,20 @@ bool CordCon::handlePacket(unsigned char *data, int datalen)
 		}
 		bool found = false;
 		for (i = 0; i < c->ReceiveList.Entries; i++) {
-			c->ReceiveList.getPointer(&msg, i); if (msg->Seq == seq) {
+			c->ReceiveList.getPointer(&msg, i);
+			if (msg->Seq == seq) {
 				found = true;
 			}
 		}
-		while (true) { if (c->Mode != 3) break;
+		while (true) {
+			if (c->Mode != 3) break;
 			if (seq == c->Expected) {
 				c->Expected++;
 			}
 			bool next = false;
 			for (i = 0; i < c->ReceiveList.Length(); i++) {
-				c->ReceiveList.getPointer(&msg, i); if (msg->Seq == c->Expected && msg->Time != 0) {
+				c->ReceiveList.getPointer(&msg, i);
+				if (msg->Seq == c->Expected && msg->Time != 0) {
 					next = true;
 					break;
 				}
@@ -1247,7 +1261,8 @@ bool CordCon::handlePacket(unsigned char *data, int datalen)
 		}
 		if (isfrag && found && first == seq) {
 			for (i = 0; i < c->ReceiveList.Length(); i++) {
-				c->ReceiveList.getPointer(&msg, i); if (msg->Seq == first) {
+				c->ReceiveList.getPointer(&msg, i);
+				if (msg->Seq == first) {
 					msg->Fragments[frag] = 1;
 					memcpy(msg->Data + frag * CORD_FRAGMENT_SIZE, data + pos, len);
 				}
@@ -1274,7 +1289,8 @@ bool CordCon::handlePacket(unsigned char *data, int datalen)
 		if (isfrag) {
 			int target = -1;
 			for (i = 0; i < c->ReceiveList.Length(); i++) {
-				c->ReceiveList.getPointer(&msg, i); if (msg->Seq == first) {
+				c->ReceiveList.getPointer(&msg, i);
+				if (msg->Seq == first) {
 					target = (int)i;
 					break;
 				}
@@ -1298,7 +1314,8 @@ bool CordCon::handlePacket(unsigned char *data, int datalen)
 				if (c->ReceiveList.Length() == 1) {
 					Ready_.push_back(c);
 				}
-				target = (int)c->ReceiveList.Length() - 1; c->ReceiveList.getPointer(&msg, target);
+				target = (int)c->ReceiveList.Length() - 1;
+				c->ReceiveList.getPointer(&msg, target);
 			}
 			CordMessage &t = *msg;
 			t.Fragments[frag] = 1;
@@ -1459,23 +1476,6 @@ bool CordCon::pumpInternal(Xtime &now)
 						Stats_->On_Loss(it->Length, true);
 						(*it).Free();
 						c->Sent.erase(it);
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 
 
