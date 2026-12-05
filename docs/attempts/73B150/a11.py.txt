@@ -1,0 +1,30 @@
+HYPOTHESIS = "OH2 a11: 0x73B150 the whole group-status parse (the <S>N test, strchr, the name and the group call) as the layer, returning whether it handled the message, in place of the name-and-call layer and its 16 dead reads (a larger callee costs more of its site's budget: does the range constructor go out of line without the reads)"
+FILE = 'app/client/cpacket.cpp'
+SYMBOL = 'ClientChatEventPacketClass::Process_Packet'
+ADDRESS = 0x73B150
+
+NL = chr(10)
+T = chr(9)
+R = ' Unknown54.size();'
+HELPER = ('static inline void Group_Status(SpaceClientClass *sclient, const char *first, const char *last, int index) { std::string name(first, last); '
+          'if (sclient->MainView->Group) { sclient->MainView->Group->Unknown_597080(last + 1, name.c_str(), index); } }' + NL)
+BLOCK_OLD = (T + 'if (Unknown0C == 3 && !strnicmp(Unknown44.c_str(), "group", 5)) {' + NL
+             + T * 2 + 'const char *message = Unknown54.c_str();' + NL
+             + T * 2 + 'int index;' + NL
+             + T * 2 + "if (message[0] == '<' && message[1] == 'S' && message[2] == '>' && message[3] && (index = message[3] - '0') >= 0 && index <= 1) {" + NL
+             + T * 3 + "const char *end = strchr(message + 4, '`');" + NL
+             + T * 3 + 'if (end) {' + NL
+             + T * 4 + 'Group_Status(sclient, message + 4, end, index);' + R * 16)
+# the parse as one layer (same line count: the block keeps its lines, the helper line becomes the parse)
+PARSE = ('static inline bool Group_Status(SpaceClientClass *sclient, const char *message) { int index; '
+         "if (message[0] == '<' && message[1] == 'S' && message[2] == '>' && message[3] && (index = message[3] - '0') >= 0 && index <= 1) { "
+         "const char *end = strchr(message + 4, '`'); if (end) { std::string name(message + 4, end); "
+         'if (sclient->MainView->Group) { sclient->MainView->Group->Unknown_597080(end + 1, name.c_str(), index); } return(true); } } return(false); }' + NL)
+FORMS = {}
+GS = 'Group_Status(sclient, Unknown54.c_str())'
+for k in (0, 16):
+    and_lines = [T + 'if (Unknown0C == 3 && !strnicmp(Unknown44.c_str(), "group", 5) && ' + GS + ') {' + R * k, '', '', '', '', T * 2 + '{', T * 3 + '{']
+    nested_lines = [T + 'if (Unknown0C == 3 && !strnicmp(Unknown44.c_str(), "group", 5)) {', '', '', T * 2 + '{', '', '', T * 3 + 'if (' + GS + ') {' + R * k]
+    for kind, lines in (('and', and_lines), ('nested', nested_lines)):
+        assert len(lines) == 7
+        FORMS['%s_k%d' % (kind, k)] = [(FILE, HELPER, PARSE), (FILE, BLOCK_OLD, NL.join(lines))]
