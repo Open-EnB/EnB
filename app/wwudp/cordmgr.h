@@ -199,7 +199,7 @@ public:
 	bool Pump_Releases();
 	// A timed-out handshake becomes a closed CordCon in both lists, then its record is removed.
 	// Keep the connection pointer's scope before deletion (same lifetime as ACK2, 0x85ABB0).
-	void Add_Connection(CordConnectingClass *c, int i) { { CordCon *con = new CordCon(c->Ip, c->Port, c->Session, 0, false, NULL, 0, c->Key); AllConnections_.addTail(con); Connections_.addTail(con); } delete c; Pending_.remove(i); }	// NAME 2: what it does
+	void Add_Connection(CordConnectingClass *c, int i) { { CordCon *con = new CordCon(c->Ip, c->Port, c->Session, 0, false, NULL, 0, c->Key); AllConnections_.addTail(con); Connections_.addTail(con); } delete c; Pending_.remove(i); }	// device (D302): inline-member, holds 0x858A60 (unevidenced: no thunk, no string; written out in Pump_Connections the function goes to res 221, Neon b3)  // NAME 2 builder: what it does
 	// A hash of the six values and Unknown04 (WWOnline's SHA-1, the digest's words xored). 0x85A220 (no caller)
 	unsigned int Compute_Ticks(unsigned short port1, unsigned int ip1, unsigned int ip2, unsigned short port2,
 		unsigned int ip3, unsigned short port3);	// NAME 2: the parameters (the name is the client's profile string)

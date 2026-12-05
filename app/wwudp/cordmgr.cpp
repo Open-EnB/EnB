@@ -1599,8 +1599,8 @@ void CordMgr::Set_Buffers(UDP *udp)
 
 // Compute_Ticks' field writes (inlined): through a pointer, so VC6 keeps every store in source order (written
 // straight into the array, the digest's zero stores move above the last field's).
-static inline void Cord_Put_Short(unsigned char *p, unsigned short value) { *(unsigned short *)p = htons(value); }	// NAME 2: what it does
-static inline void Cord_Put_Long(unsigned char *p, unsigned long value) { *(unsigned long *)p = htonl(value); }	// NAME 2: what it does
+static inline void Cord_Put_Short(unsigned char *p, unsigned short value) { *(unsigned short *)p = htons(value); }	// device (D302): inline-helper, holds 0x85A220 (a packed struct or cast stores through one pointer: res 15-23, cm1 b6)  // NAME 2 builder: what it does
+static inline void Cord_Put_Long(unsigned char *p, unsigned long value) { *(unsigned long *)p = htonl(value); }	// device (D302): inline-helper, holds 0x85A220 (a packed struct or cast stores through one pointer: res 15-23, cm1 b6)  // NAME 2 builder: what it does
 
 // 0x85A220 (no caller; in the client after Process_CORD_Packet): the six values in network order, then
 // Unknown04 (Init's random word), 22 bytes in a zeroed 512-byte block, hashed by WWOnline's SHA-1 0x8B4A90;
