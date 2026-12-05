@@ -2482,10 +2482,10 @@ bool NoteListPacketClass::Process_Packet(void *instance)
 
 
 
+// A group member's status line ('<S>' then the member index 0 / 1, the name up to '`', the status after it) handed to the group window; true when the message was one (the client calls the name's range constructor 0x73F680 out of line: this layer, written in place, inlines it)
+static inline bool Group_Status(SpaceClientClass *sclient, const char *message) { int index; if (message[0] == '<' && message[1] == 'S' && message[2] == '>' && message[3] && (index = message[3] - '0') >= 0 && index <= 1) { const char *end = strchr(message + 4, '`'); if (end) { std::string name(message + 4, end); if (sclient->MainView->Group) { sclient->MainView->Group->Unknown_597080(end + 1, name.c_str(), index); } return(true); } } return(false); }	// NAME 2 builder [Group_Status, sclient, message, index, end, name]: what it handles, the client, the chat text, the member index (0 / 1), the name's end ('`'), the member's name
 
-static inline void Group_Status(SpaceClientClass *sclient, const char *first, const char *last, int index) { std::string name(first, last); if (sclient->MainView->Group) { sclient->MainView->Group->Unknown_597080(last + 1, name.c_str(), index); } }
-
-// NOT EXACT: inline-budget (masked residue 158, was 287: four snprintf arguments read through their members' inline c_str() in place of the from / text locals, cases 1, 4 (else), 6, 22: the client's inline budget (SB2 2026-12-04, IB's argument-position lever); the cases in the client's jump-table target order; the group status block in an inline helper (the client calls the range constructor 0x73F680 out of line at the top level: a missing source layer, workflow 3.1.1) and 16 dead Unknown54.size() reads after its call take its nested budget (D272); case 7 jumps into case 8's guild block as the client does (goto); d8 / dc as locals after the channel copy (on the from line: 287) give the client's whole unwind map (all 14 states' funclet slots, frame 0x558; S2, C52), FB5's four dead reads after cases 22 and 9 removed with them (C5); left: cases 21 / 22 (the client calls the Add_Friend string copy's _Tidy and merges at the 74D990 push), case 4's private snprintf tail, the panel test's early d8 / dc loads; OH2 2026-12-04: the four c_str() sites are not the client's reads (it loads the from / text slots there): they stand in for the register choices that stop the client's cross-jumps; case 4's Unknown_74D990 written in both branches is the client's (each branch's own lea before the join at push 3) but tips the frame while case 22's copy _Tidy and the 22 / 27 return destructors stay inline; attempts.py show 0x73B150)
+// NOT EXACT: inline-budget (masked residue 153, was 287: four snprintf arguments read through their members' inline c_str() in place of the from / text locals, cases 1, 4 (else), 6, 22: the client's inline budget (SB2 2026-12-04, IB's argument-position lever); the cases in the client's jump-table target order; the group status parse (the <S>N test, strchr, the name, the group call) as one inline layer returning whether it handled the line: the client calls the name's range constructor 0x73F680 out of line (a missing source layer, workflow 3.1.1) and its copy in case 22 calls _Tidy as the client's (OH2 2026-12-04, 158 -> 153: it replaces the name-and-call layer and its 16 dead reads, which held 0x73F680 but kept case 22's _Tidy inline); case 7 jumps into case 8's guild block as the client does (goto); d8 / dc as locals after the channel copy (on the from line: 287) give the client's whole unwind map (all 14 states' funclet slots, frame 0x558; S2, C52), FB5's four dead reads after cases 22 and 9 removed with them (C5); left: the 19-22 / 27 snprintf tail (the client's home is case 27's, ours case 22's own through its c_str() sender), case 4's private snprintf tail, the panel test's early d8 / dc loads; OH2 2026-12-04: the four c_str() sites are not the client's reads (it loads the from / text slots there): they stand in for the register choices that stop the client's cross-jumps, and without them 0x73F680 inlines again; case 4's Unknown_74D990 written in both branches is the client's (each branch's own lea before the join at push 3) but tips the frame (a zero register); attempts.py show 0x73B150)
 // 0x73B150
 bool ClientChatEventPacketClass::Process_Packet(void *instance)
 {
@@ -2493,19 +2493,19 @@ bool ClientChatEventPacketClass::Process_Packet(void *instance)
 	SpaceClientClass *sclient = (SpaceClientClass *)instance;
 	FAIL_IF(!sclient) return(true);
 	if (Unknown0C == 3 && !strnicmp(Unknown44.c_str(), "group", 5)) {
-		const char *message = Unknown54.c_str();
-		int index;
-		if (message[0] == '<' && message[1] == 'S' && message[2] == '>' && message[3] && (index = message[3] - '0') >= 0 && index <= 1) {
-			const char *end = strchr(message + 4, '`');
-			if (end) {
-				Group_Status(sclient, message + 4, end, index); Unknown54.size(); Unknown54.size(); Unknown54.size(); Unknown54.size(); Unknown54.size(); Unknown54.size(); Unknown54.size(); Unknown54.size(); Unknown54.size(); Unknown54.size(); Unknown54.size(); Unknown54.size(); Unknown54.size(); Unknown54.size(); Unknown54.size(); Unknown54.size();	// device (D302): dead-read x16, holds 0x73F680 (the range constructor's out-of-line copy; with 0-2 reads it inlines and case 22's copy _Tidy goes out of line as the client's, with 4-16 the reverse: OH2 2026-12-04)
-
-
-
-				return(true);
-			}
+		if (Group_Status(sclient, Unknown54.c_str())) {
+			return(true);
 		}
 	}
+
+
+
+
+
+
+
+
+
 	ChatPanelInterface *panel = sclient->ChatPanel.Peek();
 	if (!panel) return(true);
 
