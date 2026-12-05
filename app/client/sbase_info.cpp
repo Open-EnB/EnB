@@ -5,7 +5,7 @@
 #include "..\shared\message.h"
 #include "..\packets\pkloungenpc.h"
 namespace std { template<> inline hashtable<pair<unsigned int const, StarbaseRoomClass * >, unsigned int, hash<unsigned int >, select1st<pair<unsigned int const, StarbaseRoomClass * > >, equal_to<unsigned int >, allocator<StarbaseRoomClass *> >::hashtable(size_type __n, const hasher &__hf, const key_equal &__eql, const select1st<pair<unsigned int const, StarbaseRoomClass * > > &__ext, const allocator_type &__a) : _M_hash(__hf), _M_equals(__eql), _M_get_key(__ext), _M_buckets(), _M_num_elements(0) { const size_type __n_buckets = next_size(__n); _M_buckets.reserve(__n_buckets); _M_buckets.insert(_M_buckets.end(), __n_buckets, (_Node *)0); _M_num_elements = 0; } }  // Not the client's source (its sgistl form is unknown: P-L21-1, attempts row 0x71DCE0): the flat constructor body on the extract-key overload, which only hash_map(n) calls, gives Rooms' out-of-line hash_map(n) 0x699150 the B form (reserve's size() inlined) while the 3-argument copy 0x699660 keeps the A form  // device (D302): inline-helper, holds 0x699150  // NAME 2 builder [__n 2, __ext 2, __a 2, __n_buckets 2]: sgistl's own names (stl_hashtable.h, stl_hash_map.h)
-// @0x006974F0 NOT EXACT 0x6974F0 (D64): not byte-exact (attempts.py show 0x6974F0)
+// @0x006974F0 NOT EXACT 0x6974F0 (D64): not byte-exact (attempts.py show 0x6974F0). DEAD in retail: nothing that runs in client.exe calls or references it (callcount run 2026-12-05); retail's /incremental link kept it, our client's link drops it.
 StarbaseNPCClass::StarbaseNPCClass(int slot, int unknown04, int booth, int unknown1c, const AvatarDescriptionClass &desc, const char *name) :
 	Slot(slot),
 	Unknown04(unknown04),

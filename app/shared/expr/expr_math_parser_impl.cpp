@@ -32,7 +32,7 @@ void ExprMathParserImplClass::Add_Group(int type, const char *ops)
 // Adds the operators ops to the first group of the given type that holds similar.
 // Byte-exact per the app ledger (was not exact while the loop latch reloaded it / &it->Ops in the other order)
 
-
+// DEAD in retail: nothing that runs in client.exe calls or references it (callcount run 2026-12-05); retail's /incremental link kept it, our client's link drops it.
 void ExprMathParserImplClass::Add_Similar(int type, const char *ops, const char *similar)
 {
 	FAIL_IF(!ops) return;

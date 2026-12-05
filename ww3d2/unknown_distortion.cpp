@@ -101,7 +101,7 @@ void UnknownDistortionClass::Render(RenderInfoClass & rinfo)
 }
 
 // Copies the back buffer under the object's screen square to a texture and draws it back through a
-// grid of 8-pixel cells whose texture coordinates the distortion function displaces (0x9961E0)
+// grid of 8-pixel cells whose texture coordinates the distortion function displaces (0x9961E0). DEAD in retail: nothing that runs in client.exe calls or references it (callcount run 2026-12-05); retail's /incremental link kept it, our client's link drops it (nothing calls UnknownDistortionClass's two constructors, so DistortionList stays empty).
 void UnknownDistortionClass::Unknown_Render_Distortion(CameraClass & camera)
 {
 	if (!Unknown8C) return;

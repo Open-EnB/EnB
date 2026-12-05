@@ -1978,7 +1978,7 @@ int __stdcall CordCon::Cord_Get(const unsigned char *in, unsigned short *value)	
 }
 
 // NOT EXACT (0x854C90, 0.84, explain.py: order-only): the client loads `value` between the call and the 0xFFFF mask
-// of the short branch, ours after the mask (12 forms tried: attempts.py show 0x854C90).
+// of the short branch, ours after the mask (12 forms tried: attempts.py show 0x854C90). DEAD in retail: nothing that runs in client.exe calls or references it (callcount run 2026-12-05); retail's /incremental link kept it, our client's link drops it.
 int __stdcall CordCon::Cord_Get(const unsigned char *in, uint32 *value)	// NAME 2 builder [in 2, value 2]; was Cord_Get_Seq 0x854C90: placeholder; its overloading is thunk-evidenced (the put slots 0x4030F8 / 0x403107 and the get slots 0x41048D / 0x4104D3 pair up, ~1e-6 against coincidence: one overloaded put name and one get name), the name itself not found (220k candidates at chance)
 {
 	if (*in < 0x80) {

@@ -92,7 +92,7 @@ void PxCollision::Unknown_453C20()
 }
 
 // 0x453F10
-// NOT EXACT: order-only (masked 0, raw 8: four edge products' X terms load the axis component first where the client loads the extent; RT1's variant v5, the edge products scalar-first, self / other at the top, no delta local, Unknown24 stored once after the if (i) arms (NX5: masked 18 -> 0); attempts.py show 0x453F10)
+// NOT EXACT: order-only (masked 0, raw 8: four edge products' X terms load the axis component first where the client loads the extent; RT1's variant v5, the edge products scalar-first, self / other at the top, no delta local, Unknown24 stored once after the if (i) arms (NX5: masked 18 -> 0); attempts.py show 0x453F10). DEAD in retail: nothing that runs in client.exe calls or references it (callcount run 2026-12-05); retail's /incremental link kept it, our client's link drops it.
 bool PxCollision::Unknown_453F10(const Vector3 &apos, const Vector3 &bpos)
 {
 	Matrix3D atm = A->Unknown_Dyn3C();

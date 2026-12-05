@@ -61,7 +61,7 @@ UpdateCollectorClass::~UpdateCollectorClass()
 
 
 
-// NOT EXACT 0x4A8CA0: shape (frames equal since the flag reads Changes: the client keeps the bool in the dead argument slot)
+// NOT EXACT 0x4A8CA0: shape (frames equal since the flag reads Changes: the client keeps the bool in the dead argument slot). DEAD in retail: nothing that runs in client.exe calls or references it (callcount run 2026-12-05); retail's /incremental link kept it, our client's link drops it.
 void UpdateCollectorClass::Visit(DeltaContainer *delta)
 {
 	unsigned int value = 0;

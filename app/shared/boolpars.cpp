@@ -485,7 +485,7 @@ BoolNodeClass *BoolParserClass::Parse_Function(const char **p)
 
 
 
-// NOT EXACT 0x49AE30: shape, the loop's failure returns jump to the second 'return 0' tail in the client, the first in ours
+// NOT EXACT 0x49AE30: shape, the loop's failure returns jump to the second 'return 0' tail in the client, the first in ours. DEAD in retail: nothing that runs in client.exe calls or references it (callcount run 2026-12-05); retail's /incremental link kept it, our client's link drops it.
 int BoolParserClass::Parse_Param_List(const char **p, BoolValueStruct **&param_list)
 {
 	param_list = new BoolValueStruct *[4];

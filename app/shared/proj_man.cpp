@@ -624,7 +624,7 @@ void ProjectionManagerClass::Generate_Static_Shadow_Projectors(RefMultiListClass
 
 
 
-// NOT EXACT: 0x493620, 1 register row in the inlined Get_Static_Shadow_Tex_Mgr (mov eax,esi / test eax,eax)
+// NOT EXACT: 0x493620, 1 register row in the inlined Get_Static_Shadow_Tex_Mgr (mov eax,esi / test eax,eax). DEAD in retail: nothing that runs in client.exe calls or references it (callcount run 2026-12-05); retail's /incremental link kept it, our client's link drops it.
 void ProjectionManagerClass::Generate_Static_Shadow(ProjectionSourceClass * caster,const Vector3 & light_dir)
 {
 	ProjectionDefClass * def = caster->ProjectionDef;

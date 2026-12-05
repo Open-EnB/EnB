@@ -181,7 +181,7 @@ bool FontSys::Unknown_6CD6F0()
 // 0x6CD950: EffectTriggered[index] runs for time seconds (+0x2A4.., ms; the index clamped to 0..3 for the timer
 // only, as the client does) and the state its effect type keeps is reset.
 // NOT EXACT: registers (D64; attempts.csv): the cases in the client's body order, the clamp in its shape (the copy in
-// the else arm); VC6 gives the clamped slot edi and index ebp, the client the reverse (0x6CD950)
+// the else arm); VC6 gives the clamped slot edi and index ebp, the client the reverse (0x6CD950). DEAD in retail: nothing that runs in client.exe calls or references it (callcount run 2026-12-05); retail's /incremental link kept it, our client's link drops it.
 void FontSys::Trigger_Effect(int index, float time)
 {
 	int slot; if (index < 0) { slot = 0; } else { slot = index; if (index > 3) { slot = 3; } }

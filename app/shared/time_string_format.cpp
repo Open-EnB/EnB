@@ -34,7 +34,7 @@ std::string TimeStringFormatClass::Format(const MillisecondsClass &time)
 
 // false: stop (the last unit, or the FAIL_IF)
 // NOT EXACT: inline-budget: Result's two appends inline here, the client calls append(ptr, n) and append(str, 0, npos)
-// @0x4FEDB0
+// @0x4FEDB0 DEAD in retail: nothing that runs in client.exe calls or references it (callcount run 2026-12-05); retail's /incremental link kept it, our client's link drops it.
 bool TimeStringFormatClass::Add_Unit(const MillisecondsClass &portion, int count, const std::string &name, bool plural)
 {
 	if (Largest.Get() != 0 && portion >= Largest) {

@@ -193,7 +193,7 @@ AttributeDirectory::~AttributeDirectory()
 
 
 
-// NOT EXACT 0x4D4810: register-only (one fxch before the inlined Calculate's fadd); the info local makes the client's order (Get_Info before the mod's copy), AttributeInfo::Attach_Mod's dead read its insert call
+// NOT EXACT 0x4D4810: register-only (one fxch before the inlined Calculate's fadd); the info local makes the client's order (Get_Info before the mod's copy), AttributeInfo::Attach_Mod's dead read its insert call. DEAD in retail: nothing that runs in client.exe calls or references it (callcount run 2026-12-05); retail's /incremental link kept it, our client's link drops it.
 bool AttributeDirectory::Attach_Mod(const char *name, AttribModClass *mod)
 {
 	WWPROFILE("AttribDir::Attach_Mod");
@@ -687,7 +687,7 @@ inline int AttributeInfo::Update_Value()
 	return false;
 }
 
-// NOT EXACT 0x4D71D0: order-only (explain.py): the same 205 instructions with the end iterator kept in a local (begin() inlined as the client's, frame 0x28); the client keeps value, the callback iterator's address and this in other stack slots and hoists two of Recalculate's stores
+// NOT EXACT 0x4D71D0: order-only (explain.py): the same 205 instructions with the end iterator kept in a local (begin() inlined as the client's, frame 0x28); the client keeps value, the callback iterator's address and this in other stack slots and hoists two of Recalculate's stores. DEAD in retail: nothing that runs in client.exe calls or references it (callcount run 2026-12-05); retail's /incremental link kept it, our client's link drops it (its one apparent reference is a call operand whose bytes equal Value_Changed's thunk).
 void AttributeInfo::Notify()
 {
 	float value = Value;

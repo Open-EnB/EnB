@@ -46,7 +46,7 @@ struct INIManagerHolder
 	RefCountPtr<INIManager> Manager;
 };
 
-// NOT EXACT 0x4E9E00: frame (14 masked rows), the new INIManager and Create_Peek temporaries share the client's slot, ours Create_Peek and Create_NEW; objmatch would also reject the atexit handler's name $E18 (symbols.json gives it to other objects). The static is a RefCountPtr<INIManager> (the client's two operator= copies, 0x4EAC00 here and 0x4EB4C0 in Set); the dead size() / max_size() reads keep the copy constructor's Set inline and both operator= calls out of line, as the client
+// NOT EXACT 0x4E9E00: frame (14 masked rows), the new INIManager and Create_Peek temporaries share the client's slot, ours Create_Peek and Create_NEW; objmatch would also reject the atexit handler's name $E18 (symbols.json gives it to other objects). The static is a RefCountPtr<INIManager> (the client's two operator= copies, 0x4EAC00 here and 0x4EB4C0 in Set); the dead size() / max_size() reads keep the copy constructor's Set inline and both operator= calls out of line, as the client. DEAD in retail: nothing that runs in client.exe calls or references it (callcount run 2026-12-05); retail's /incremental link kept it, our client's link drops it.
 DefinitionAutoPtr<INIClass> INIManager::Get_INI(const std::string &name)
 {
 	DefinitionAutoPtr<INIClass> ini;
@@ -87,5 +87,5 @@ bool INIManager::Split_Name(const std::string &name, std::string *ini_name, std:
 **	the auto pointer's erase(0, -1) (the client pushes -1, not npos from memory); Acquire's pair p
 **	declared before the insert (the client's frame holds the returned pair and p).
 */
-// NOT EXACT 0x4EA9E0: the atexit destructor of Get_INI's function-static holder 0xC416D8 (compiler-generated `_$E`)
-// NOT EXACT 0x4EAB00: ~INIManagerHolder, out of line (its RefCountPtr member's release; called by 0x4EA9E0)
+// NOT EXACT 0x4EA9E0: the atexit destructor of Get_INI's function-static holder 0xC416D8 (compiler-generated `_$E`). DEAD in retail: nothing that runs in client.exe calls or references it (callcount run 2026-12-05); retail's /incremental link kept it, our client's link drops it.
+// NOT EXACT 0x4EAB00: ~INIManagerHolder, out of line (its RefCountPtr member's release; called by 0x4EA9E0). DEAD in retail: nothing that runs in client.exe calls or references it (callcount run 2026-12-05); retail's /incremental link kept it, our client's link drops it.
