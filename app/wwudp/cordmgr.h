@@ -150,22 +150,26 @@ public:
 	bool Pump();
 	CordDataSocketClass *Get_Data_Socket(int unknown);											// 0x859D50
 	CordDataSocketClass *Find_Data_Socket(UDP *socket);											// 0x859F80
+private:
 	// A data datagram (type 4 or 5): to the connection with its session id and address. 0x85A000
-	bool Process_CORD_Packet(unsigned char *data, int len, sockaddr_in *from, UDP *socket, int unknown,
-		char type);
-	bool Process_SYN1_Packet(unsigned char *data, int len, sockaddr_in *from, UDP *socket, int unknown);	// 0x85A3B0
-	bool Process_SYN2_Packet(unsigned char *data, int len, sockaddr_in *from, UDP *socket, int unknown);	// 0x85AB30
-	bool Process_ACK1_Packet(unsigned char *data, int len, sockaddr_in *from, UDP *socket, int unknown);	// 0x85A430
-	bool Process_ACK2_Packet(unsigned char *data, int len, sockaddr_in *from, UDP *socket, int unknown);	// 0x85ABB0
+	bit8 Process_CORD_Packet(uint8 *data, int len, sockaddr_in &from, UDP *socket, int unknown,
+		uint8 type);	// NAME 5 thunk confirmed [data 2, len 2, from 2, socket 2, unknown 1, type 2]: 0x85A000, the six hit the thunk order together (Neon, checked)
+	bit8 Process_SYN1_Packet(uint8 *data, int len, sockaddr_in &from, UDP *socket, int unknown);	// NAME 5 thunk confirmed [data 2, len 2, from 2, socket 2, unknown 1]: 0x85A3B0, the six hit the thunk order together (Neon, checked)
+	bit8 Process_SYN2_Packet(uint8 *data, int len, sockaddr_in &from, UDP *socket, int unknown);	// NAME 5 thunk confirmed [data 2, len 2, from 2, socket 2, unknown 1]: 0x85AB30, the six hit the thunk order together (Neon, checked)
+	bit8 Process_ACK1_Packet(uint8 *data, int len, sockaddr_in &from, UDP *socket, int unknown);	// NAME 5 thunk confirmed [data 2, len 2, from 2, socket 2, unknown 1]: 0x85A430, the six hit the thunk order together (Neon, checked)
+	bit8 Process_ACK2_Packet(uint8 *data, int len, sockaddr_in &from, UDP *socket, int unknown);	// NAME 5 thunk confirmed [data 2, len 2, from 2, socket 2, unknown 1]: 0x85ABB0, the six hit the thunk order together (Neon, checked)
+public:
 	// Starts a connection to ip:port on a data socket with room (else a new one bound to 3755-3759, else any port)
 	// and returns its session id. 0x858EC0
 	int Connect(unsigned long ip, unsigned short port, bool encrypt);	// NAME 2: what it does
 	// Sends SYN1 / SYN2 for the connections in the handshake (0x858A60, reduced: every call, no
 	// resend timer or time-out).
 	bool Pump_Connections();
+private:
 	// A go-away (type 6) from the peer: the connection it names goes away. 0x8586D0
 	// The five arguments of the other Process_* (ret 0x14); socket and unknown unused.
-	bool Process_Go_Away_Packet(unsigned char *data, int len, sockaddr_in *from, UDP *socket, int unknown);
+	bit8 Process_Go_Away_Packet(uint8 *data, int len, sockaddr_in &from, UDP *socket, int unknown);	// NAME 5 thunk confirmed [data 2, len 2, from 2, socket 2, unknown 1]: 0x8586D0, the six hit the thunk order together (Neon, checked)
+public:
 	// Sends a go-away (type 6) to ip:port on udp, answering a datagram of that type and session. 0x858640
 	// (no caller; Pump has it inlined)
 	void Send_Go_Away(UDP *udp, unsigned int ip, unsigned short port, unsigned char type, unsigned short session);	// NAME 3 agree qwen+sonnet: what it sends

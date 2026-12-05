@@ -308,23 +308,23 @@ bool CordMgr::Pump()
 				continue;
 			}
 			unsigned char type = buf[0];	// NAME 2 builder: the datagram's first byte
-			bool taken = false;
+			bit8 taken = FALSE;	// NAME 2 builder: a Process_* took the datagram
 			if (type == CORD_SYN1) {
 				if (listening == true) {
-					taken = Process_SYN1_Packet(buf, len, &from, socket, unknown);
+					taken = Process_SYN1_Packet(buf, len, from, socket, unknown);
 				}
 			} else if (type == CORD_ACK1) {
-				taken = Process_ACK1_Packet(buf, len, &from, socket, unknown);
+				taken = Process_ACK1_Packet(buf, len, from, socket, unknown);
 			} else if (type == CORD_SYN2) {
 				if (listening == true) {
-					taken = Process_SYN2_Packet(buf, len, &from, socket, unknown);
+					taken = Process_SYN2_Packet(buf, len, from, socket, unknown);
 				}
 			} else if (type == CORD_ACK2) {
-				taken = Process_ACK2_Packet(buf, len, &from, socket, unknown);
+				taken = Process_ACK2_Packet(buf, len, from, socket, unknown);
 			} else if ((type == CORD_FROM_SERVER || type == CORD_FROM_CLIENT) && !listening) {
-				taken = Process_CORD_Packet(buf, len, &from, socket, unknown, type);
+				taken = Process_CORD_Packet(buf, len, from, socket, unknown, type);
 			} else if (type == CORD_GO_AWAY) {
-				Process_Go_Away_Packet(buf, len, &from, socket, unknown);
+				Process_Go_Away_Packet(buf, len, from, socket, unknown);
 				continue;
 			}
 			if (taken) {
@@ -656,7 +656,7 @@ CordDataSocketClass *CordMgr::Find_Data_Socket(UDP *socket)
 // the session (2). Types 4 / 5: the connection on a socket bound to that port, to the sender's
 // address and port, with that session, goes away. Types 0 / 2 (a refused handshake): every
 // connecting record on such a socket to that address dates from 1970, so Pump_Connections gives up. Kettler's read-then-swap on ip too fixes case 4/5's registers but rotates case 0/2's (res 24, attempts).
-bool CordMgr::Process_Go_Away_Packet(unsigned char *data, int len, sockaddr_in *from, UDP *socket, int unknown)
+bit8 CordMgr::Process_Go_Away_Packet(uint8 *data, int len, sockaddr_in &from, UDP *socket, int unknown)
 {
 	WWPROFILE("CordMgr::Process_Go_Away_Packet");
 	if (len != sizeof(CordGoAwayPacket)) {
@@ -682,9 +682,9 @@ bool CordMgr::Process_Go_Away_Packet(unsigned char *data, int len, sockaddr_in *
 				con->Udp_->getLocalAddr(lip, lport);
 				if (lport == port) {
 					unsigned int cip = con->Ip_;
-					if (ntohl(from->sin_addr.s_addr) == cip) {
+					if (ntohl(from.sin_addr.s_addr) == cip) {
 						unsigned short cport = con->Port_;
-						if (ntohs(from->sin_port) == cport && con->Session_ == session) {
+						if (ntohs(from.sin_port) == cport && con->Session_ == session) {
 							con->Go_Away();
 							return true;
 						}
@@ -701,7 +701,7 @@ bool CordMgr::Process_Go_Away_Packet(unsigned char *data, int len, sockaddr_in *
 				uint32 lip = 0;
 				unsigned short lport = 0;
 				c->Socket->getLocalAddr(lip, lport);
-				if (lport == port && ntohl(from->sin_addr.s_addr) == c->Ip && ntohs(from->sin_port) == c->Port) {
+				if (lport == port && ntohl(from.sin_addr.s_addr) == c->Ip && ntohs(from.sin_port) == c->Port) {
 					c->Created = 1;
 				}
 			}
@@ -1126,8 +1126,8 @@ bool CordMgr::Pump_Releases()
 }
 
 // @0x85A000
-bool CordMgr::Process_CORD_Packet(unsigned char *data, int len, sockaddr_in *from, UDP *socket, int unknown,
-	char type)
+bit8 CordMgr::Process_CORD_Packet(uint8 *data, int len, sockaddr_in &from, UDP *socket, int unknown,
+	uint8 type)
 {
 	WWPROFILE("CordMgr::Process_CORD_Packet");
 	CordCon *con = NULL;
@@ -1141,11 +1141,13 @@ bool CordMgr::Process_CORD_Packet(unsigned char *data, int len, sockaddr_in *fro
 		unsigned long ip = con->Ip_;
 		int session = con->Session_;
 		id = ntohs(((CordHeader *)data)->Session);
-		unsigned long address = from->sin_addr.s_addr; address = ntohl(address); if (ip == address && (unsigned short)session == id) {
+		unsigned long address = from.sin_addr.s_addr;	// NAME 2 builder
+		address = ntohl(address);
+		if (ip == address && (unsigned short)session == id) {
 			if ((type == CORD_FROM_SERVER && con->IsServer_ == false) || (type == CORD_FROM_CLIENT && con->IsServer_ == true)) {
 				handled = true;
 				if (con->handlePacket(data, len)) {
-					con->Port_ = ntohs(from->sin_port);
+					con->Port_ = ntohs(from.sin_port);
 					break;
 				}
 
@@ -1266,11 +1268,9 @@ bool CordMgr::Process_CORD_Packet(unsigned char *data, int len, sockaddr_in *fro
 
 
 
-
-
 				__int64 key = con->Key_;
 				Message_Warn("", "UDP", __FILE__, __LINE__, "Packet failed validation (%p : %d (key=%d))",
-					ntohl(from->sin_addr.s_addr), ntohs(from->sin_port), key);
+					ntohl(from.sin_addr.s_addr), ntohs(from.sin_port), key);
 			}
 		}
 	}
@@ -1283,15 +1283,15 @@ bool CordMgr::Process_CORD_Packet(unsigned char *data, int len, sockaddr_in *fro
 // the evidence for the rest: the sample's funclet reads [ebp-0x42C] in SYN1 and [ebp-0x150] in SYN2, so 0x424 / 0x148
 // bytes of function-scope locals of the dropped block sit above it (reply stands in for them), and only SYN2 has the
 // NULL-action state 1 that the delete of the record gives (U2, run 2026-12-03-day).
-bool CordMgr::Process_SYN1_Packet(unsigned char *data, int len, sockaddr_in *from, UDP *socket, int unknown)
+bit8 CordMgr::Process_SYN1_Packet(uint8 *data, int len, sockaddr_in &from, UDP *socket, int unknown)
 {
 	WWPROFILE("CordMgr::Process_SYN1_Packet");
 	CordConnectingClass *c = NULL;
 	unsigned char reply[0x424];	// NAME 2 builder: reply: a stand-in for the dropped block's locals (the sample's funclet offset)
 	if (c != NULL) {
 		memcpy(reply, data, len);
-		c->Ip = ntohl(from->sin_addr.s_addr);
-		c->Port = ntohs(from->sin_port);
+		c->Ip = ntohl(from.sin_addr.s_addr);
+		c->Port = ntohs(from.sin_port);
 		CordSyn1Packet *syn1 = (CordSyn1Packet *)data;	// NAME 2 builder
 		c->Session = ntohs(syn1->Session);
 		c->Socket = socket;
@@ -1303,15 +1303,15 @@ bool CordMgr::Process_SYN1_Packet(unsigned char *data, int len, sockaddr_in *fro
 	return false;
 }
 
-bool CordMgr::Process_SYN2_Packet(unsigned char *data, int len, sockaddr_in *from, UDP *socket, int unknown)
+bit8 CordMgr::Process_SYN2_Packet(uint8 *data, int len, sockaddr_in &from, UDP *socket, int unknown)
 {
 	WWPROFILE("CordMgr::Process_SYN2_Packet");
 	CordConnectingClass *c = NULL;
 	unsigned char reply[0x148];	// NAME 2 builder: reply: a stand-in for the dropped block's locals (the sample's funclet offset)
 	if (c != NULL) {
 		memcpy(reply, data, len);
-		c->Ip = ntohl(from->sin_addr.s_addr);
-		c->Port = ntohs(from->sin_port);
+		c->Ip = ntohl(from.sin_addr.s_addr);
+		c->Port = ntohs(from.sin_port);
 		CordSyn2Header *syn2 = (CordSyn2Header *)data;	// NAME 2 builder
 		c->Session = ntohs(syn2->Session);
 		c->Socket = socket;
@@ -1328,7 +1328,7 @@ bool CordMgr::Process_SYN2_Packet(unsigned char *data, int len, sockaddr_in *fro
 // 0x85A430: ACK1 (1, protocol, session, two words, modulus/exponent lengths and big-endian data; each check has its own return).
 // for a connection in state 1: the session key in the low 64 bits of a random number below the modulus, encrypted with
 // an RSAKeyClass of the two (Key_Exchange 0x829180's form); a zero modulus or exponent: the key's low word. State 3.
-bool CordMgr::Process_ACK1_Packet(unsigned char *data, int len, sockaddr_in *from, UDP *socket, int unknown)
+bit8 CordMgr::Process_ACK1_Packet(uint8 *data, int len, sockaddr_in &from, UDP *socket, int unknown)
 {
 	WWPROFILE("CordMgr::Process_ACK1_Packet");
 	if (len < 0x14) {
@@ -1371,7 +1371,7 @@ bool CordMgr::Process_ACK1_Packet(unsigned char *data, int len, sockaddr_in *fro
 	CordConnectingClass *c = NULL;
 	for (int i = 0; i < Pending_.length(); i++) {
 		Pending_.get(c, i);
-		if (c->Ip == ntohl(from->sin_addr.s_addr) && c->Port == ntohs(from->sin_port)
+		if (c->Ip == ntohl(from.sin_addr.s_addr) && c->Port == ntohs(from.sin_port)
 			&& c->Session == session && c->State == CordConnectingClass::STATE_SEND_SYN1) {
 			if (word1 == 0 && word2 == 0) {
 				c->State = CordConnectingClass::STATE_ABORTED;		// (the client's: an unencrypted server)
@@ -1415,7 +1415,7 @@ bool CordMgr::Process_ACK1_Packet(unsigned char *data, int len, sockaddr_in *fro
 // 0x85ABB0: ACK2 (3, protocol, session, 2 bytes, the data port, a word) for a
 // connection in the handshake: its CordCon (the word is the constructor's 7th argument), in
 // both connection lists; the handshake record goes.
-bool CordMgr::Process_ACK2_Packet(unsigned char *data, int len, sockaddr_in *from, UDP *socket, int unknown)
+bit8 CordMgr::Process_ACK2_Packet(uint8 *data, int len, sockaddr_in &from, UDP *socket, int unknown)
 {
 	WWPROFILE("CordMgr::Process_ACK2_Packet");
 	if (len != sizeof(CordAck2Packet)) {
@@ -1438,7 +1438,7 @@ bool CordMgr::Process_ACK2_Packet(unsigned char *data, int len, sockaddr_in *fro
 	CordConnectingClass *c = NULL;
 	for (int i = 0; i < Pending_.length(); i++) {
 		Pending_.get(c, i);
-		if (c->Ip != ntohl(from->sin_addr.s_addr) || c->Port != ntohs(from->sin_port)
+		if (c->Ip != ntohl(from.sin_addr.s_addr) || c->Port != ntohs(from.sin_port)
 			|| c->Session != session) {
 			continue;
 		}
