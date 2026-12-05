@@ -11,18 +11,6 @@
 #include <stdlib.h>
 #include <string.h>
 
-// Moves value toward target by step without passing it (the client's inlined pattern in every gradual effect).
-static inline float Approach(float value, float target, float step)
-{
-	if (value > target) {
-		value -= step;
-		if (target > value) value = target;
-	} else if (value < target) {
-		value += step;
-		if (target < value) value = target;
-	}
-	return value;
-}
 
 // A random character for RANDLETTER: '0'-'9', 'A'-'Z', 'a'-... (rand() / 442 is 0..74; the gaps after '9' and 'Z' skipped).
 char Random_Letter()	// NAME 2: random ASCII alphanumeric for FONT_EFFECT_RANDLETTER (0x6CA070)
@@ -54,7 +42,7 @@ void FontSys::Update_Effect(EffectInfoStruct *effect)
 	// IsComplete is 'complete' (Is_Complete, stored through Set_Complete), Unknown4C5 cleared means the mesh must be rebuilt.
 	int now = style->Unknown270;
 	int delta = now - style->Unknown274[0];
-	float &alpha = style->CurrentColor.Unknown0C;
+	float &alpha = style->CurrentColor.Alpha;	// NAME 2 builder [alpha 2]: CurrentColor's alpha
 	float &scale = style->Unknown2F4[0];
 	float &rotation = style->Unknown2F4[1];
 	int *rect = style->TextRect;			// left, right, top, bottom (pixels of the text texture)
@@ -691,7 +679,7 @@ void FontSys::Update_Effect(EffectInfoStruct *effect)
 **	strings " " (0xB6E948) and "..." (0xB750A8, appended while Unknown406 is set). The text texture is rebuilt through
 **	Unknown_6D8DC0 (fonttexture.cpp) on +0x2D0 with the font's XSpacing reset to MinXSpacing first (RANDLETTER, STAY).
 **
-**	fontmanager.h types as floats what this function reads and writes so: CurrentColor.Unknown0C (alpha), TargetColor.Color
+**	fontmanager.h types as floats what this function reads and writes so: CurrentColor.Alpha (alpha), TargetColor
 **	(0..1), ScrollDistance (SCROLL's distance), Unknown488 (SHAKE's offset). 0x6CE4E0 (the font switch) is in unknown_6cce60.cpp.
 **
 **	FO (run 2026-12-04): the frame is the client's 0x38 (was 0x2C; masked 27 -> 24, raw 260 -> 26, the unwind funclets

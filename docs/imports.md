@@ -2010,8 +2010,8 @@ Base copy: reconstructed. Headers: 724 from reconstructed.
 | shared/rs_track.cpp | reconstructed | 192 | 0 | - | - | - |  |
 | shared/safe_ptr.cpp | reconstructed | 5 | 0 | - | - | - |  |
 | client/sbase_info.cpp | reconstructed | 66 | 0 | - | - | - |  |
-| client/sbaseview.cpp | reconstructed | 160 | 0 | - | - | - |  |
-| client/sclient.cpp | reconstructed | 618 | 0 | - | - | - |  |
+| client/sbaseview.cpp | reconstructed | 159 | 0 | - | - | - |  |
+| client/sclient.cpp | reconstructed | 616 | 0 | - | - | - |  |
 | client/scriptedmovie.cpp | reconstructed | 176 | 0 | - | - | - |  |
 | client/scriptedmovieline.cpp | reconstructed | 5 | 0 | - | - | - |  |
 | common/sector_types.cpp | reconstructed | 7 | 0 | - | - | - |  |
@@ -2023,7 +2023,7 @@ Base copy: reconstructed. Headers: 724 from reconstructed.
 | client/ship_pip.cpp | reconstructed | 62 | 0 | - | - | - |  |
 | client/ship_stats_display.cpp | reconstructed | 28 | 0 | - | - | - |  |
 | shared/shipcust_desc.cpp | reconstructed | 68 | 0 | - | - | - |  |
-| client/shiputils.cpp | reconstructed | 51 | 0 | - | - | - |  |
+| client/shiputils.cpp | reconstructed | 52 | 0 | - | - | - |  |
 | client/shortcut_range_gauge.cpp | reconstructed | 15 | 0 | - | - | - |  |
 | client/signal_list.cpp | reconstructed | 27 | 0 | - | - | - |  |
 | client/signal_map.cpp | reconstructed | 27 | 0 | - | - | - |  |
@@ -2083,7 +2083,7 @@ Base copy: reconstructed. Headers: 724 from reconstructed.
 | client/ui_avsel.cpp | reconstructed | 65 | 0 | - | - | - |  |
 | client/ui_bio.cpp | reconstructed | 34 | 0 | - | - | - |  |
 | client/ui_buff.cpp | reconstructed | 56 | 0 | - | - | - |  |
-| client/ui_chat_panel.cpp | reconstructed | 145 | 0 | - | - | - |  |
+| client/ui_chat_panel.cpp | reconstructed | 146 | 0 | - | - | - |  |
 | client/ui_chat_panel_base.cpp | reconstructed | 59 | 0 | - | - | - |  |
 | client/ui_chat_window.cpp | reconstructed | 76 | 0 | - | - | - |  |
 | client/ui_chat_window_split.cpp | reconstructed | 51 | 0 | - | - | - |  |

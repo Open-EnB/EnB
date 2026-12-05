@@ -135,30 +135,30 @@ void FontSys::Unknown_6D5170(RenderObjClass *object)
 	if (Colors[1] == NULL) {
 		Colors[1] = Colors[0];
 	}
-	float *color = (float *)&CurrentColor;	// floats r, g, b, a (TXT1: Update_Text reads them so)
-	float *second = (float *)&SecondColor;
+	// the colours as floats 0..1 from the ini's 0..255 (Update_Text and the effects read them so); 10 with none
+
 	if (Colors[0] != NULL) {
-		const int *rgb = (const int *)Colors[0];	// ColorInfoStruct (fontdatabase.cpp): +4 / +8 / +0xC r, g, b
-		color[0] = (float)rgb[1] * 0.00392156f;
-		color[1] = (float)rgb[2] * 0.00392156f;
-		color[2] = (float)rgb[3] * 0.00392156f;
-		color[3] = 1.0f;
+		const ColorInfoStruct *info = Colors[0];	// NAME 2 builder [info 2]: the ini colour read
+		CurrentColor.Color.X = (float)info->RGB.X * 0.00392156f;
+		CurrentColor.Color.Y = (float)info->RGB.Y * 0.00392156f;
+		CurrentColor.Color.Z = (float)info->RGB.Z * 0.00392156f;
+		CurrentColor.Alpha = 1.0f;
 		TargetColor = CurrentColor;
-		rgb = (const int *)Colors[1];
-		second[0] = (float)rgb[1] * 0.00392156f;
-		second[1] = (float)rgb[2] * 0.00392156f;
-		second[2] = (float)rgb[3] * 0.00392156f;
-		second[3] = 1.0f;
+		info = Colors[1];
+		SecondColor.Color.X = (float)info->RGB.X * 0.00392156f;
+		SecondColor.Color.Y = (float)info->RGB.Y * 0.00392156f;
+		SecondColor.Color.Z = (float)info->RGB.Z * 0.00392156f;
+		SecondColor.Alpha = 1.0f;
 	} else {
-		color[0] = 10.0f;
-		color[1] = 10.0f;
-		color[2] = 10.0f;
-		color[3] = 1.0f;
+		CurrentColor.Color.X = 10.0f;
+		CurrentColor.Color.Y = 10.0f;
+		CurrentColor.Color.Z = 10.0f;
+		CurrentColor.Alpha = 1.0f;
 		TargetColor = CurrentColor;
-		second[0] = 0.0f;
-		second[1] = 0.0f;
-		second[2] = 0.0f;
-		second[3] = 1.0f;
+		SecondColor.Color.X = 0.0f;
+		SecondColor.Color.Y = 0.0f;
+		SecondColor.Color.Z = 0.0f;
+		SecondColor.Alpha = 1.0f;
 	}
 	for (i = 0; i < 0xFF; i++) LetterRevealed[i] = 0;
 	RevealedCount = 0;
@@ -401,12 +401,12 @@ bool FontSys::Unknown_6D60C0()
 	return false;
 }
 
-static inline float Step_Colour(float value, float target)	// NAME 2: one colour channel a step of 1 toward the target; inline only (Update_Text 0x6D64C0's unrolled per-channel code)
-{
-	if (value > target) { value -= 1.0f; if (target > value) value = target; }
-	else if (value < target) { value += 1.0f; if (target < value) value = target; }
-	return value;
-}
+
+
+
+
+
+
 
 static inline void Pass_Vertex_Color(FontSys *f, float r, float g, float b, float a) { f->Set_Vertex_Color(Vector4(r, g, b, a)); }	// device (D302): inline-layer, holds 0x6D80A0 (written out: Set_Vertex_Color(Vector4(...)) at both sites, named or not, inlines Convert_Color_Clamp; D20)	// NAME 2 builder [f 2, r 2, g 2, b 2, a 2]: inline only: Update_Text's pass colour, one Set_Vertex_Color per layer (the client inlines Switch_To_Multi_Vertex_Color at both sites 0x6D6D55 / 0x6D6E24 and calls Convert_Color_Clamp)
 
@@ -421,15 +421,15 @@ static inline void Pass_Vertex_Color(FontSys *f, float r, float g, float b, floa
 **	rebuilds the mesh: per pass (+0x444: 1 adds the second colour +0x4B4, offset by +0x418 / +0x41C) one quad per
 **	strip of the text texture +0x2D0 (strips of Size pixels, stacked Height rows apart: 0x6D8DC0), clipped to the
 **	text rectangle +0x420 and the screen rectangle +0x430, and the underline quad from +0x2E0's "_" (Underline).
-**	Colours +0x494 / +0x4A4 / +0x4B4 are floats r, g, b, a (0x6D5170); fontmanager.h's FontStyleColorStruct says int.
+**	Colours +0x494 / +0x4A4 / +0x4B4 are floats r, g, b, a (0x6D5170); FontStyleColorStructs (fontsys.h).
 */
 // NOT EXACT 0x6D64C0: written from the client's code (0x6D64C0) for the POC; PT5->PT9->FC->B3->GN18: masked residue 1404 -> 145 (regs 81 -> 69, 1507/1507 rows, frame 0xB4 / 0xE4): Unknown_6D8650() inlined (r4 0/0, drops dead reads in text refresh and Pass_Vertex_Color), WWMath::Max for w / h (fimul + max at 0x6D72BD..0x6D7316), v_low swapped first, 2 dead reads after site 7; left: ebx zero-register contest vs WWProfile flag in bl, early returns' merge, frame 0xB4 / 0xE4
 void FontSys::Update_Text(int unknown)
 {
 	ShaderClass shader; WWPROFILE("FontSys::Update_Text");	// NAME 2 builder [shader 2]: the pass shader (Unknown_6D5F40 fills it, Set_Shader takes it); declared first, the client calls its Reset 0x46C620 out of line
-	float *color = (float *)&CurrentColor;		// r, g, b, a now
-	float *target = (float *)&TargetColor;		// r, g, b, a it moves to
-	float *second = (float *)&SecondColor;		// the second pass's r, g, b
+	float *color = &CurrentColor.Color.X;		// r, g, b, a now (through float pointers: the client reloads each channel as VC6 does only so; members, references or Vector3::operator[] keep them in registers, 2026-12-05)  // NAME 2 builder [color 2]
+	float *target = &TargetColor.Color.X;		// r, g, b, a it moves to  // NAME 2 builder [target 2]
+	float *second = &SecondColor.Color.X;		// the second pass's r, g, b  // NAME 2 builder [second 2]
 	float *offset = (float *)&Unknown488;		// +0x488: an offset added to the position (floats)
 	float pos_x = 0.0f;
 	float pos_y = 0.0f;
@@ -566,9 +566,9 @@ void FontSys::Update_Text(int unknown)
 	Unknown4C8[0] = polys;
 	Reset_Mesh_Counters();
 	Unknown_6D5F40(shader); Set_Shader(shader);
-	color[0] = Step_Colour(color[0], target[0]);		// the colour steps to the target, 1 a frame
-	color[1] = Step_Colour(color[1], target[1]);
-	color[2] = Step_Colour(color[2], target[2]);
+	color[0] = Approach(color[0], target[0], 1.0f);		// the colour steps to the target, 1 a frame
+	color[1] = Approach(color[1], target[1], 1.0f);
+	color[2] = Approach(color[2], target[2], 1.0f);
 	for (int pass = Unknown444; pass >= 0; pass--) {
 		if (pass) Pass_Vertex_Color(this, second[0], second[1], second[2], WWMath::Min(color[3], Unknown2F4[2]));
 		else Pass_Vertex_Color(this, color[0], color[1], color[2], WWMath::Min(color[3], Unknown2F4[2]));
@@ -1029,7 +1029,7 @@ void FontSys::Unknown_6D8A80(bool on)
 {
 	Unknown4E6 = on;
 	if (!on) {
-		CurrentColor.Unknown0C = 1.0f;
+		CurrentColor.Alpha = 1.0f;
 	}
 }
 

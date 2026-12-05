@@ -723,7 +723,7 @@ void ScannerInterface::Unknown_60EFE0(ClientObjectClass *object)
 	FAIL_IF(!sclient) return;
 	GutterColorsClass colors = Unknown_70B0A0(sclient, object);
 	GutterColorStruct color = colors.Target;
-	ConFont->Set_Color(color.Color1);
+	ConFont->Change_Color(color.Color1);
 }
 
 TargetSelectClass *ScannerInterface::Get_Targeting()	// @0x60F110 (out of line, no caller; inline in 0x60E300): the cockpit's targeting, through the client
@@ -847,17 +847,17 @@ void ScannerInterface::Unknown_60F1A0(bool arg)
 			FactionFont->Change_Text("", 0);
 			int count = reputation->Faction.Items.size();	// NAME 2 builder
 			const std::string &name = FactionDatabaseClass::Get_Name(std::string(faction->String));
-			FactionFont->Set_Color(Vector3(0.7f, 0.7f, 0.7f));
+			FactionFont->Change_Color(Vector3(0.7f, 0.7f, 0.7f));
 			for (int i = 0; i < count; i++) {
 				const char *faction_name = ((DeltaFaction *)reputation->Faction.Items[i])->Name.Get(); // NAME 3 agree qwen+sonnet; was entry_name: the faction entry string used by the null check and comparison
 				if (faction_name && strcmp(faction_name, faction->String) == 0) {
 					int reaction = (int)((DeltaFaction *)reputation->Faction.Items[i])->Reaction.Value;	// NAME 2 builder
 					if (reaction >= 2000) {
-						FactionFont->Set_Color(Vector3(0.1f, 1.0f, 0.1f));
+						FactionFont->Change_Color(Vector3(0.1f, 1.0f, 0.1f));
 					} else if (reaction >= -2000) {
-						FactionFont->Set_Color(Vector3(1.0f, 1.0f, 0.1f));
+						FactionFont->Change_Color(Vector3(1.0f, 1.0f, 0.1f));
 					} else {
-						FactionFont->Set_Color(Vector3(1.0f, 0.1f, 0.1f));
+						FactionFont->Change_Color(Vector3(1.0f, 0.1f, 0.1f));
 					}
 					break;
 				}
@@ -875,7 +875,7 @@ void ScannerInterface::Unknown_60F1A0(bool arg)
 		char text[128];
 		sprintf(text, "Tech Level: %d", tech->Value);
 		FactionFont->Change_Text(text, 0);
-		FactionFont->Set_Color(Vector3(0.7f, 0.7f, 0.7f));
+		FactionFont->Change_Color(Vector3(0.7f, 0.7f, 0.7f));
 		FactionFont->Set_Hidden(0);
 	}
 }

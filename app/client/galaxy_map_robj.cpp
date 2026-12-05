@@ -66,7 +66,7 @@ GalaxyMapSystemRObj::GalaxyMapSystemRObj(const RefCountPtr<GalaxyMapSystemClass>
 	}
 	Name = Create_NEW(new FontSys("GALAXY_MAP_SYSTEM_NAME", 0, NULL));
 	Name->Change_Text(system->Name.c_str(), 0);
-	Name->Set_Color(Color);
+	Name->Change_Color(Color);
 	Name->Set_Height(_name_scale);
 	Name->Unknown450 = 1;
 	switch (Placement) {
@@ -127,7 +127,7 @@ void GalaxyMapSystemRObj::Render(RenderInfoClass &rinfo)
 		float f = t * 0.002f;
 		Vector3 color = Lerp(Color, Vector3(0, 0, 0), f * 0.75f);
 		Material->Set_Emissive(color);
-		Name->Set_Color(color);
+		Name->Change_Color(color);
 	}
 	DynamicMeshClass::Render(rinfo);
 }
@@ -307,7 +307,7 @@ void GalaxyMapSystemRObj::Unknown_7B3CD0()
 	float f = t * 0.002f;
 	Vector3 color = Lerp(Color, Vector3(0, 0, 0), f * 0.75f);
 	Material->Set_Emissive(color);
-	Name->Set_Color(color);
+	Name->Change_Color(color);
 }
 
 // @0x7B3E30
