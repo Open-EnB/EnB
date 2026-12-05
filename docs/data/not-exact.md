@@ -7,7 +7,7 @@ comment. The function is the next signature after a comment at column 0, otherwi
 above the line (best effort: check the line). Regenerate with `python tools/re/notexact.py`;
 edit the comments in the code, not this file.
 
-181 entries in 100 files.
+180 entries in 100 files.
 
 | File:line | Function | Form | Comment |
 |---|---|---|---|
@@ -99,7 +99,6 @@ edit the comments in the code, not this file.
 | `app/client/ui_manu.cpp:135` | `ManufacturingInterface::~ManufacturingInterface` | marker | NOT EXACT 0x5AFCD0: register (the loop's two pointers in edi / ebp the other way round) |
 | `app/client/ui_manu.cpp:478` | `ManufacturingInterface::Update_Render` | marker | NOT EXACT: inline budget (in its inlined 0x5B3640 the client calls the first 'PreviousAttempts' set find 0x5B6DB0 out of line, ours that find's 0x5B70C0 with the set test inline; two register pairs before it) (0x5B1230) |
 | `app/client/ui_manu.cpp:545` | `ManufacturingInterface::Process_Input` | marker | NOT EXACT: inline budget (in its inlined 0x5B3640 the client calls the first 'PreviousAttempts' set find 0x5B6DB0 and the second site's 0x5B3580 out of line, ours inlines one level more at each; the inlined 0x5B1ED0 before it is the client's) (0x5B16C0) |
-| `app/client/ui_manu.cpp:939` | `ManufacturingInterface::Unknown_5B2FE0` | marker | NOT EXACT: order (the find and its out-of-line Cast 0x5B72B0 as the client's through the set test; the client loads Client and its vtable while it walks to the item id) (0x5B2FE0) |
 | `app/client/ui_manu.cpp:1115` | `ManufacturingInterface::Unknown_5B3E00` | marker | NOT EXACT: inline budget (the find out of line as the client's, 0x5467F0; the first two passes are 0x5B3B90 / 0x5B3CA0 inlined, calling 0x5B3CA0 / 0x5B3D70 as the client; left: the third pass's inlined 0x5B3D70, whose vector size the client calls out of line) (0x5B3E00) |
 | `app/client/ui_mfd.cpp:494` | `MFDInterface::Update_Line` | marker | NOT EXACT: 0x5BCE50, register only: ours keeps line in ebx for the whole function (one more saved register), the client caches it in esi and reloads it from its slot after each inline string op |
 | `app/client/ui_mfd.cpp:583` | `MFDInterface::Get_Value` | marker | NOT EXACT: 0x5BD540, case 6 inlines Set_Same_Dir but calls Set_Dir for Self as well as Target (the client inlines the first heading); case 2's inlined Set_Turn_To schedules fmul before add eax, -180 (2 rows; the client adds first). Case 12 calls Set_SP_Percent through its inline one-argument overload, so the nested 0x5BE120 is called as the client does (49 -> 2). The cases without code (7-9: Set_L... |

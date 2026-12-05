@@ -936,7 +936,7 @@ void ManufacturingInterface::Unknown_5B2F20()
 	}
 }
 
-// NOT EXACT: order (the find and its out-of-line Cast 0x5B72B0 as the client's through the set test; the client loads Client and its vtable while it walks to the item id) (0x5B2FE0)
+// 0x5B2FE0: send the selected manufacturing subcategory ID to the server.
 void ManufacturingInterface::Unknown_5B2FE0()
 {
 	if (CurrentLevel == 3) {
@@ -946,7 +946,7 @@ void ManufacturingInterface::Unknown_5B2FE0()
 
 		const UIManuCategoriesClass *categories = Find_Valid<UIManuCategoriesClass>(TargetAuxData, "PrimaryCategories");	// NAME 2 builder
 		if (categories) {
-			int id = ((UIManuNodeClass *)categories)->Unknown084[a]->Unknown1A8[b]->Unknown230[c]->Unknown1A8;
+			int id = categories->Get_Item(a)->Categories.Get_Item(b)->Subcategories.Get_Item(c)->ID.Get_Value();	// NAME 2 builder: selected manufacturing subcategory identifier
 			int player = Client->As_Space_Client()->PlayerID; ((ClientClass *)Client)->Send_Packet(&ManufactureSetItemCategoryPacketClass(player, id));
 			Clear_List();
 			Unknown0BAD = false;
@@ -1866,7 +1866,7 @@ void ManufacturingInterface::Unknown_5B6D30()
 **	aux_roots.h, included on a blank line before them; 0x5B5320's static helpers 0x5B5CD0 (the target's item name,
 **	FAIL_IFs 1517-1529, its static 'Unknown Item' string destroyed by 0x5B5FF0) and 0x5B6060 (the Validity's message)
 **	are defined before it, and the client emits them after it.
-**	The constructor, destructor, slots +0x54 / +0x58 / +0x5C / +0x60 / +0x68, 0x5B2480, 0x5B2BD0, 0x5B2FE0,
+**	The constructor, destructor, slots +0x54 / +0x58 / +0x5C / +0x60 / +0x68, 0x5B2480, 0x5B2BD0,
 **	0x5B3E00, 0x5B4680, 0x5B4850, 0x5B4B10, 0x5B5320 and 0x5B67C0 compile but are not exact (see their NOT
 **	EXACT notes; most are the client's inline budget: it calls finds, casts or the tree checks out of line where this
 **	compile inlines them). The static __int64 0x5AF9D0 initialises is the filter request interval.
