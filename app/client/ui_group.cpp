@@ -223,7 +223,7 @@ void UIGroupUnknownE8Class::Unknown_592BB0()
 
 
 // 0x592C50
-// NOT EXACT: register / frame (residue 3: the client keeps one temporary's slot for all five Create_NEW results and compares group / ChangeState with the zero in ebx; ours gives the loop's its own slot and tests)
+
 void UIGroupUnknownE8Class::Build_Formation_Model()
 {
 	Unknown_592BB0();
@@ -238,7 +238,7 @@ void UIGroupUnknownE8Class::Build_Formation_Model()
 	const DeltaGroupContainer *group = Find_Valid<DeltaGroupContainer>(aux, "GroupInfo");	// NAME 2 builder: the set GroupInfo field (auxdata.h's set find: the find out of line, 0x5927E0, as the client)
 	if (group) { int formation = 0;	// NAME 2 builder [formation 2]
 		if (group->Formation.Value) {
-			const char *name = group->FormationName.String;
+			const char *name = group->FormationName.String;	// NAME 2 builder: formation name
 			if (!stricmp(name, "Slot Back")) {
 				formation = 1;
 			} else if (!stricmp(name, "Block")) {
@@ -252,28 +252,32 @@ void UIGroupUnknownE8Class::Build_Formation_Model()
 		FormationModel = Create_NEW(WW3DAssetManager::Get_Instance()->Create_Render_Obj(model));
 		Unknown_496AE0(FormationModel.Peek(), 1);
 		if (formation) {
-			char bone[64];
-			int position = group->Position.Value;
+			char bone[64];	// NAME 2 builder: attachment bone name
+			int position = group->Position.Value;	// NAME 2 builder: formation slot
 			if (position >= 0) {
 				ShipModels[position] = Create_NEW(WW3DAssetManager::Get_Instance()->Create_Render_Obj("tsi03a_ShipLrg"));
 				Unknown_496AE0(ShipModels[position].Peek(), 0);
 				if (position == 0) {
-					Unknown_496110(ShipModels[0].Peek(), 1.0f, 0.6f, 0.0f);
+					const Vector3 color(1.0f, 0.6f, 0.0f);	// NAME 2 builder: ship highlight RGB
+					Unknown_496110(ShipModels[0].Peek(), color.X, color.Y, color.Z);
 				} else {
-					Unknown_496110(ShipModels[position].Peek(), 1.0f, 1.0f, 1.0f);
+					const Vector3 color(1.0f, 1.0f, 1.0f);	// NAME 2 builder: ship highlight RGB
+					Unknown_496110(ShipModels[position].Peek(), color.X, color.Y, color.Z);
 				}
 				_snprintf(bone, sizeof(bone), "ship_bone%02d", position);
 				FormationModel->Add_Sub_Object_To_Bone(ShipModels[position].Peek(), bone);
 			}
-			for (int i = 0; i < 5; i++) {
-				DeltaGroupMember *member = group->Members.Get_Item(i); position = member->Position.Value;	// NAME 2 builder
+			for (int i = 0; i < 5; i++) {	// NAME 2 builder [i 2]: group member index
+				DeltaGroupMember *member = group->Members.Get_Item(i); position = member->Position.Value;	// NAME 2 builder: group member
 				if (position >= 0) {
 					ShipModels[position] = Create_NEW(WW3DAssetManager::Get_Instance()->Create_Render_Obj("tsi03a_ShipSml"));
 					Unknown_496AE0(ShipModels[position].Peek(), 0);
 					if (position == 0) {
-						Unknown_496110(ShipModels[0].Peek(), 1.0f, 0.6f, 0.0f);
+						const Vector3 color(1.0f, 0.6f, 0.0f);	// NAME 2 builder: ship highlight RGB
+						Unknown_496110(ShipModels[0].Peek(), color.X, color.Y, color.Z);
 					} else {
-						Unknown_496110(ShipModels[position].Peek(), 1.0f, 1.0f, 1.0f);
+						const Vector3 color(1.0f, 1.0f, 1.0f);	// NAME 2 builder: ship highlight RGB
+						Unknown_496110(ShipModels[position].Peek(), color.X, color.Y, color.Z);
 					}
 					_snprintf(bone, sizeof(bone), "ship_bone%02d", position);
 					FormationModel->Add_Sub_Object_To_Bone(ShipModels[position].Peek(), bone);
@@ -282,10 +286,6 @@ void UIGroupUnknownE8Class::Build_Formation_Model()
 		}
 	}
 }
-
-
-
-
 
 
 
