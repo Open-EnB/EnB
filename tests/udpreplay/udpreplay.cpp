@@ -59,6 +59,10 @@
 // CordCon's Encrypt_Data is private (the client's ?Encrypt_Data@CordCon@@AAEXPAEHG@Z): its friend for the harness
 struct CordHarness {
 	static void Encrypt(CordCon *con, unsigned char *data, int len, unsigned short counter) { con->Encrypt_Data(data, len, counter); }
+	static bit8 Pump(CordCon *con, const Xtime &now) { return con->pump(now); }	// pump is private too (?pump@CordCon@@AAEDABVXtime@@@Z)
+	// CordMgr's Process_CORD_Packet is private too (the thunk order's ?Process_CORD_Packet@CordMgr@@AAED...): Pump's data path
+	static bit8 Pump_Connections(CordMgr &mgr) { return mgr.Pump_Connections(); }	// private too (?Pump_Connections@CordMgr@@AAEDXZ)
+	static bit8 Process_CORD(CordMgr &mgr, uint8 *data, int len, sockaddr_in &from, UDP *socket, int unknown, uint8 type) { return mgr.Process_CORD_Packet(data, len, from, socket, unknown, type); }
 };
 
 extern unsigned __int64 Replay_Time_Ms;		// wtime_replay.cpp
@@ -335,7 +339,7 @@ static void Deliver(Side &rx)
 			continue;
 		}
 		char type = (char)buf[0];
-		if (!((type == 4 || type == 5) && rx.Mgr.Process_CORD_Packet(buf, len, &from, rx.Sock, 0, type))) {
+		if (!((type == 4 || type == 5) && CordHarness::Process_CORD(rx.Mgr, buf, len, from, rx.Sock, 0, (uint8)type))) {
 			Unexpected_Count(&rx.Mgr)++;
 		}
 	}
@@ -347,7 +351,7 @@ static void Pump_Side(FILE *out, Session *s, Side &tx, Side &rx, int n, const ch
 {
 	size_t before = Replay[tx.OutSock].Out.size();
 	Xtime now;
-	tx.Con->pump(now);
+	CordHarness::Pump(tx.Con, now);
 	for (size_t g = before; g < Replay[tx.OutSock].Out.size(); g++) {
 		fprintf(out, "G %d %s %s", n, dir, name);
 		Describe(out, tx.Con, Replay[tx.OutSock].Out[g]);
@@ -414,7 +418,7 @@ static void Handshake(FILE *out, const char *line)
 	std::vector<unsigned char> k = From_Hex(key);
 	memcpy(&c->Key, &k[0], 8);
 	size_t before = Replay[sock].Out.size();
-	mgr.Pump_Connections();
+	CordHarness::Pump_Connections(mgr);
 	for (size_t g = before; g < Replay[sock].Out.size(); g++) {
 		fprintf(out, "HS1 %d ", n);
 		Put_Hex(out, &Replay[sock].Out[g][0], (int)Replay[sock].Out[g].size());
@@ -423,7 +427,7 @@ static void Handshake(FILE *out, const char *line)
 	Replay[sock].In.push_back(From_Hex(ack1));
 	before = Replay[sock].Out.size();
 	mgr.Pump();				// its tail: Pump_Connections sends SYN2 (ACK1 cleared the resend timer)
-	mgr.Pump_Connections();	// not again within the second
+	CordHarness::Pump_Connections(mgr);	// not again within the second
 	for (size_t g2 = before; g2 < Replay[sock].Out.size(); g2++) {
 		fprintf(out, "HS2 %d ", n);
 		Put_Hex(out, &Replay[sock].Out[g2][0], (int)Replay[sock].Out[g2].size());
@@ -448,7 +452,7 @@ static void Loop_Send(FILE *out, Session *s, Side &tx, Side &rx, int d, const ch
 {
 	static unsigned char msg[0x10000];
 	Xtime now;
-	tx.Con->pump(now);
+	CordHarness::Pump(tx.Con, now);
 	std::vector<std::vector<unsigned char> > &sent = Replay[tx.OutSock].Out;
 	for (size_t g = 0; g < sent.size(); g++) {
 		s->LoopSent[d]++;

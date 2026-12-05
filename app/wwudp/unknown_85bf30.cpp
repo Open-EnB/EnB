@@ -11,8 +11,8 @@ CordStatsClass::CordStatsClass(int max_window)
 	RateLimit = 0xFFFFFFF;
 	PeerWindow = 0xFFFFFFF;
 	RoundTrip = 300;
-	Window = 200;
-	Threshold = 0x7FFFFFFF;
+	Window = CORD_FRAGMENT_SIZE;
+	Threshold = MAX_SINT32;
 	MaxWindow = max_window;
 	BytesInFlight = 0;
 	RoundStart.setDay(0);
@@ -32,7 +32,7 @@ CordStatsClass::~CordStatsClass()
 // 0x85C090
 bool CordStatsClass::Can_Send() const
 {
-	if (Window - BytesInFlight >= 200 && PeerWindow - BytesInFlight >= 200) {
+	if (Window - BytesInFlight >= CORD_FRAGMENT_SIZE && PeerWindow - BytesInFlight >= CORD_FRAGMENT_SIZE) {
 		return true;
 	}
 	return false;
@@ -77,26 +77,25 @@ bool CordStatsClass::Add_In_Flight(int bytes)
 	return true;
 }
 
-static int LastAckRound = -1;		// NAME 3 agree qwen+sonnet; was AckRound: 0xBB1DB4
-static int AckGrowth;			// NAME 2: 0xBF411C the window growth this round, all connections
-
 // 0x85C250
 bool CordStatsClass::On_Ack(int bytes)
 {
+	static int LastAckRound = -1;		// NAME 3 agree qwen+sonnet; was AckRound: 0xBB1DB4
+	static int AckGrowth;			// NAME 2 builder: 0xBF411C the window growth this round, all connections
 	if (LastAckRound != Round) {
 		AckGrowth = 0;
 		LastAckRound = Round;
 	}
 	BytesInFlight -= bytes;
 	if (Window < Threshold) {
-		Window += 200;
+		Window += CORD_FRAGMENT_SIZE;
 	} else {
-		int grow = 40000 / Window;
+		int grow = (CORD_FRAGMENT_SIZE * CORD_FRAGMENT_SIZE) / Window;	// NAME 2 builder: congestion-avoidance window increment
 		if (grow <= 1) {
 			grow = 1;
 		}
-		if (AckGrowth + grow > 200) {
-			grow = 200 - AckGrowth;
+		if (AckGrowth + grow > CORD_FRAGMENT_SIZE) {
+			grow = CORD_FRAGMENT_SIZE - AckGrowth;
 		}
 		Window += grow;
 		AckGrowth += grow;
@@ -107,11 +106,10 @@ bool CordStatsClass::On_Ack(int bytes)
 	return true;
 }
 
-static int RoundTripRound = -1;	// NAME 2: 0xBB1DB8
-
 // 0x85C310
 bool CordStatsClass::On_Round_Trip(int msec)
 {
+	static int RoundTripRound = -1;	// NAME 2 builder: 0xBB1DB8
 	if (BytesInFlight > Peak) {
 		Peak = BytesInFlight;
 	}
@@ -130,16 +128,15 @@ bool CordStatsClass::On_Round_Trip(int msec)
 	return true;
 }
 
-static int LastLossRound = -1;		// NAME 3 agree qwen+sonnet; was LossRound: 0xBB1DBC
-
 // 0x85C3A0
 bool CordStatsClass::On_Loss(int bytes, bool timeout)
 {
+	static int LastLossRound = -1;		// NAME 3 agree qwen+sonnet; was LossRound: 0xBB1DBC
 	if (LastLossRound == Round) {
 		if (timeout) {
 			int w = Threshold / 2;
-			if (w <= 400) {
-				w = 400;
+			if (w <= CORD_FRAGMENT_SIZE * 2) {
+				w = CORD_FRAGMENT_SIZE * 2;
 			}
 			Window = w;
 		}
@@ -149,19 +146,18 @@ bool CordStatsClass::On_Loss(int bytes, bool timeout)
 	Threshold = Window * 3 / 4;
 	if (timeout) {
 		int w = Threshold / 2;
-		if (w <= 400) {
-			w = 400;
+		if (w <= CORD_FRAGMENT_SIZE * 2) {
+			w = CORD_FRAGMENT_SIZE * 2;
 		}
 		Window = w;
 	}
 	return true;
 }
 
-static unsigned int LastRateLimitTime;	// NAME 3 agree qwen+sonnet; was LimitedAt: 0xBF4120 when the rate limit last held a send back
-
 // 0x85C430
 bool CordStatsClass::Allow(int channel, unsigned int len, int send_count, const Xtime &now)
 {
+	static uint32 LastRateLimitTime;	// NAME 3 agree qwen+sonnet; was LimitedAt: 0xBF4120 when the rate limit last held a send back
 	Xtime elapsed(now);
 	elapsed -= RateWindowStart;
 	if ((int)elapsed.getMsec() >= 1000) {

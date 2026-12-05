@@ -1,0 +1,60 @@
+HYPOTHESIS = 'Read_Byte (our invention) removed: its four handlePacket sites as direct reads, Kettler style'
+FILE = 'app/wwudp/cordcon.cpp'
+SYMBOL = 'CordCon::handlePacket'
+ADDRESS = 0x851AE0
+
+L970 = 'static inline int Read_Byte(const unsigned char *in, unsigned char *value) { *value = *in; return 1; }\t// NAME 3 agree qwen+sonnet; was Cord_Get_Byte: what it does, as Cord_Get_Small (inlined only: the client has no copy and no name)'
+A = 'unsigned char ab; pos += Read_Byte(data + pos, &ab); acks = ab;'
+B = 'unsigned char resends; pos += Read_Byte(data + pos, &resends); HeaderIn_ = resends;'
+C = 'pos += Read_Byte(data + pos, &type);'
+D = 'pos += Read_Byte(data + pos, &fb); frag = fb;'
+
+SITES = {
+    'A': {
+        'idx': 'acks = data[pos++];',
+        'two': 'acks = data[pos]; pos++;',
+        'bidx': 'unsigned char ab = data[pos++]; acks = ab;',
+        'btwo': 'unsigned char ab = data[pos]; pos++; acks = ab;',
+        'bptr': 'unsigned char ab = *(data + pos); pos += 1; acks = ab;',
+        'bdecl': 'unsigned char ab; ab = data[pos]; pos++; acks = ab;',
+    },
+    'B': {
+        'idx': 'HeaderIn_ = data[pos++];',
+        'two': 'HeaderIn_ = data[pos]; pos++;',
+        'bidx': 'unsigned char resends = data[pos++]; HeaderIn_ = resends;',
+        'btwo': 'unsigned char resends = data[pos]; pos++; HeaderIn_ = resends;',
+        'bptr': 'unsigned char resends = *(data + pos); pos += 1; HeaderIn_ = resends;',
+        'bdecl': 'unsigned char resends; resends = data[pos]; pos++; HeaderIn_ = resends;',
+    },
+    'C': {
+        'idx': 'type = data[pos++];',
+        'two': 'type = data[pos]; pos++;',
+        'bidx': 'type = data[pos++];',
+        'btwo': 'type = data[pos]; pos++;',
+        'bptr': 'type = *(data + pos); pos += 1;',
+        'bdecl': 'type = data[pos]; pos++;',
+    },
+    'D': {
+        'idx': 'frag = data[pos++];',
+        'two': 'frag = data[pos]; pos++;',
+        'bidx': 'fb = data[pos++]; frag = fb;',
+        'btwo': 'fb = data[pos]; pos++; frag = fb;',
+        'bptr': 'fb = *(data + pos); pos += 1; frag = fb;',
+        'bdecl': 'fb = data[pos]; pos++; frag = fb;',
+    },
+}
+OLD = {'A': A, 'B': B, 'C': C, 'D': D}
+
+FORMS = {}
+for style in ('idx', 'two', 'bidx', 'btwo', 'bptr', 'bdecl'):
+    # all four sites in one style; line 970 a blank line
+    FORMS['all_' + style] = [(L970, '')] + [(OLD[s], SITES[s][style]) for s in 'ABCD']
+# per site: one site changed to a style, the others the byte-local idx form (bidx)
+for s in 'ABCD':
+    for style in ('idx', 'two', 'btwo', 'bptr'):
+        if style == 'bidx':
+            continue
+        edits = [(L970, '')]
+        for t in 'ABCD':
+            edits.append((OLD[t], SITES[t][style] if t == s else SITES[t]['bidx']))
+        FORMS['%s_%s' % (s, style)] = edits

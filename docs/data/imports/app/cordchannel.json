@@ -1,7 +1,7 @@
 {
  "ambiguous": [],
  "copy": "reconstructed",
- "description": "CordCon's channel CordChannelClass and its pool (AutoPoolClass<CordChannelClass, 1024>, 0xBF40D8), client 0x84DF30-0x84F640: the client's object before cordcon.obj (its CRT entry 0x84DF30 alone, no zero slot; its template instantiations end before CordCon's constructor 0x84F640; binary.md 5.7). Name provisional (interim, D137). Exact: the channel constructor 0x84DFC0, Copy 0x84E260, Reset 0x84E770",
+ "description": "CordCon's channel CordChannel and its pool (AutoPoolClass<CordChannel, 1024>, 0xBF40D8), client 0x84DF30-0x84F640: the client's object before cordcon.obj (its CRT entry 0x84DF30 alone, no zero slot; its template instantiations end before CordCon's constructor 0x84F640; binary.md 5.7). File name NAME 2 (no assert or string holds it): cordchannel.cpp by the object order, alphabetical inside a folder (after bandwidthaccounting.obj, before cordcon.obj) and the class it holds; was unknown_84df30.cpp. Exact: the channel constructor 0x84DFC0, Copy 0x84E260, Reset 0x84E770",
  "expected": {},
  "in_tree": [
   "0x42E170",
@@ -37,7 +37,7 @@
   "0x84F480"
  ],
  "merged": [],
- "name": "wwudp/unknown_84df30.cpp",
+ "name": "wwudp/cordchannel.cpp",
  "shared": [
   "0x42E170",
   "0x84E8F0",

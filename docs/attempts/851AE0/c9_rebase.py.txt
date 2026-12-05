@@ -1,0 +1,16 @@
+HYPOTHESIS = "cc1 after the rebase onto sig1's Cord_Get / Cord_Put overloads: what moved handlePacket 0x851AE0 6 -> 46 (Expected as uint32, the byte overload's inline / static)"
+FILE = 'app/wwudp/cordcon.cpp'
+SYMBOL = 'CordCon::handlePacket'
+ADDRESS = 0x851AE0
+
+EXP_U32 = '\tuint32 Expected;\t'
+EXP_UI = '\tunsigned int Expected;\t'
+PUT = 'pos += Cord_Put(list + pos, c->Expected - 2);'
+BYTE = 'inline int __stdcall Cord_Get(const unsigned char *in, unsigned char *value)'
+
+FORMS = {
+    'exp_ui_cast': [('app/wwudp/cordcon.h', EXP_U32, EXP_UI), (PUT, 'pos += Cord_Put(list + pos, (uint32)(c->Expected - 2));')],
+    'static_byte': [(BYTE, 'static inline int __stdcall Cord_Get(const unsigned char *in, unsigned char *value)')],
+    'exp_ui_cast_static': [('app/wwudp/cordcon.h', EXP_U32, EXP_UI), (PUT, 'pos += Cord_Put(list + pos, (uint32)(c->Expected - 2));'),
+                           (BYTE, 'static inline int __stdcall Cord_Get(const unsigned char *in, unsigned char *value)')],
+}

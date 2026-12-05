@@ -1,0 +1,86 @@
+HYPOTHESIS = "cordcon.cpp under real wlib LinkedList<CordMessage> + ArrayList<uint32> (both thunk-proven 5/5): test handlePacket 0x851AE0 (all 5 loops using real length()), read 0x850FD0 (with/without its 2 D302 dead reads), and all exact functions via --file-check"
+FILE = 'app/wwudp/cordcon.cpp'
+SYMBOL = 'CordCon::handlePacket'
+ADDRESS = 0x851AE0
+
+_hdr = open('app/wwudp/cordcon.h', encoding='latin-1').read()
+_i0 = _hdr.index('// Stand-ins with the layout of WWOnline')
+_i1 = _hdr.index('// One message, sent or received')
+OLD_CLIST_BLOCK = _hdr[_i0:_i1]
+
+H_INC_OLD = '#include "..\\..\\libs\\wwonline\\wlib\\arraylist.h"\t// after mempool.h: WWLib\'s bittype.h first (wstypes.h)'
+H_INC_NEW = '#include "..\\..\\libs\\wwonline\\wlib\\arraylist.h"\t// after mempool.h: WWLib\'s bittype.h first (wstypes.h)\n#include "..\\..\\libs\\wwonline\\wlib\\linkedlist.h"'
+
+H_MEMBERS_OLD = """\tCordListClass<CordMessage> ReceiveList;\t// NAME 3 agree qwen+sonnet; was Incoming: +0x44 received, not read
+\tArrayList<unsigned int> ToAck;\t\t\t// NAME 2: +0x58
+\tArrayList<unsigned int> ResendRequests;\t\t// NAME 3 agree qwen+sonnet; was Missing: +0x64 resend requests to send"""
+
+H_MEMBERS_NEW = """\tLinkedList<CordMessage> ReceiveList;\t// NAME 3 agree qwen+sonnet; was Incoming: +0x44 received, not read
+\tArrayList<uint32> ToAck;\t\t\t// NAME 2: +0x58
+\tArrayList<uint32> ResendRequests;\t\t// NAME 3 agree qwen+sonnet; was Missing: +0x64 resend requests to send"""
+
+H_STATS_OLD = "\tArrayList<unsigned int> Unknown28;"
+H_STATS_NEW = "\tArrayList<uint32> Unknown28;"
+
+H_WLIB = [
+    ('app/wwudp/cordcon.h', H_INC_OLD, H_INC_NEW),
+    ('app/wwudp/cordcon.h', OLD_CLIST_BLOCK, ''),
+    ('app/wwudp/cordcon.h', H_MEMBERS_OLD, H_MEMBERS_NEW),
+    ('app/wwudp/cordcon.h', H_STATS_OLD, H_STATS_NEW),
+]
+
+# Replacements in cordcon.cpp (all line-neutral!)
+READ_LL = [
+    ('int n = (int)c->ReceiveList.Length();', 'int n = (int)c->ReceiveList.length();'),
+    ('\t\t\t\t\tc->ReceiveList.Remove(i);', '\t\t\t\t\tc->ReceiveList.remove(i);'),
+    ('\t\t\t\t\t// unused', '\t\t\t\t\t// unused'),
+]
+
+# Build exact line-neutral hunks on cordcon.cpp
+_src = open('app/wwudp/cordcon.cpp', encoding='latin-1').read()
+
+def make_cpp_edits(drop_read_dead=False, hp_acks_direct=False, hp_bit8=False):
+    edits = []
+    # read() lines 638-685
+    old_read = _src[_src.index('bool CordCon::read('):_src.index('int __stdcall Cord_Get_Small')]
+    new_read = (old_read
+        .replace('ReceiveList.Length()', 'ReceiveList.length()')
+        .replace('ReceiveList.Remove(', 'ReceiveList.remove('))
+    if drop_read_dead:
+        new_read = new_read.replace('(void)(BytesRead_ + 1); (void)(BytesRead_ + 1); return false;', 'return false;')
+    edits.append((old_read, new_read))
+
+    # handlePacket() lines 972-1348
+    old_hp = _src[_src.index('bool CordCon::handlePacket('):_src.index('// 0x853560: pumpInternal')]
+    new_hp = (old_hp
+        .replace('ReceiveList.Entries', 'ReceiveList.length()')
+        .replace('ReceiveList.Length()', 'ReceiveList.length()')
+        .replace('ReceiveList.Add_Tail(', 'ReceiveList.addTail('))
+    if hp_acks_direct:
+        new_hp = (new_hp
+            .replace('unsigned char ab; pos += Read_Byte(data + pos, &ab); acks = ab;', 'unsigned char ab = data[pos++]; acks = ab;')
+            .replace('unsigned char resends; pos += Read_Byte(data + pos, &resends); HeaderIn_ = resends;', 'unsigned char resends = data[pos++]; HeaderIn_ = resends;')
+            .replace('pos += Read_Byte(data + pos, &type);', 'type = data[pos++];')
+            .replace('pos += Read_Byte(data + pos, &fb); frag = fb;', 'fb = data[pos++]; frag = fb;'))
+    edits.append((old_hp, new_hp))
+
+    # pump() lines 1356-1414
+    old_pump = _src[_src.index('bool CordCon::pump('):_src.index('// NOT EXACT: 0x853A30')]
+    new_pump = (old_pump
+        .replace('unsigned int seq;\n\t\twhile (c->ToAck.removeHead(seq))', 'uint32 seq;\n\t\twhile (c->ToAck.removeHead(seq))')
+        .replace('ReceiveList.Length()', 'ReceiveList.length()'))
+    edits.append((old_pump, new_pump))
+
+    # buildHeader() lines 2091-2187
+    old_bh = _src[_src.index('bool CordCon::buildHeader('):_src.index('/*\n**\tReconstruction notes')]
+    new_bh = (old_bh
+        .replace('\tunsigned int seq = 0;', '\tuint32 seq = 0;')
+        .replace('\t\tunsigned int missing;', '\t\tuint32 missing;'))
+    edits.append((old_bh, new_bh))
+    return edits
+
+FORMS = {
+    'wlib_ll_all': H_WLIB + make_cpp_edits(drop_read_dead=False),
+    'wlib_ll_no_read_dead': H_WLIB + make_cpp_edits(drop_read_dead=True),
+    'wlib_ll_direct_bytes': H_WLIB + make_cpp_edits(drop_read_dead=True, hp_acks_direct=True),
+}

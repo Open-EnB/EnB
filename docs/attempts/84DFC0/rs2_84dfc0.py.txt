@@ -1,0 +1,25 @@
+HYPOTHESIS = "CordChannel ctor 0x84DFC0 calling Reset() itself: plain Reset() lets VC6 fold the fresh vectors' clear() (100); the helper's pointer parameter hides that this is the object under construction: which call form does the same without a helper"
+FILE = 'app/wwudp/cordchannel.cpp'
+SYMBOL = 'CordChannel::CordChannel'
+ADDRESS = 0x84DFC0
+_s = open('app/wwudp/cordchannel.cpp', encoding='latin-1').read()
+_i = _s.index("// Reset's body, inlined into the constructor")
+_j = _s.index("CordChannel::CordChannel()\t// 0x84DFC0")
+HELPER = _s[_i:_j]
+D = ("CordChannel::~CordChannel()\n{\n\tReset_Channel(this);\n}", "CordChannel::~CordChannel()\n{\n\tReset();\n}")
+
+
+def c(x):
+    return ("\tIndex = -1;\n\tReset_Channel(this);\n}", "\tIndex = -1;\n" + x + "}")
+
+
+FORMS = {
+    'local_ptr': [(HELPER, ''), D, c("\tCordChannel *self = this; self->Reset();\n")],
+    'deref': [(HELPER, ''), D, c("\t(*this).Reset();\n")],
+    'qualified': [(HELPER, ''), D, c("\tCordChannel::Reset();\n")],
+    'volatile_ptr': [(HELPER, ''), D, c("\tCordChannel *volatile self = this; self->Reset();\n")],
+    'ref': [(HELPER, ''), D, c("\tCordChannel &self = *this; self.Reset();\n")],
+    'helper_dtor_reset': [D],
+    'helper_ref': [(HELPER, HELPER.replace('CordChannel *c)', 'CordChannel &c)').replace('c->', 'c.')),
+                   ('\tIndex = -1;\n\tReset_Channel(this);', '\tIndex = -1;\n\tReset_Channel(*this);'), D],
+}

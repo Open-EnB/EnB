@@ -1,0 +1,26 @@
+HYPOTHESIS = "cc1: CordCon::CordCon 0x84F640: the smallest folded if (Unknown_850200()) tail body that keeps the constructor exact without the six dead reads"
+FILE = 'app/wwudp/cordcon.cpp'
+SYMBOL = 'CordCon::CordCon'
+ADDRESS = 0x84F640
+
+OLD_DEAD = """\tChannels_.size();\t// device (D302): dead-read x6, holds 0x84F640
+\tChannels_.size();
+\tChannels_.size();
+\tChannels_.size();
+\tChannels_.size();
+\tChannels_.size();"""
+NO_DEAD = "\n\n\n\n\n"
+OLD_TAIL = "\tActive_.push_back(Channels_[0]);"
+
+def t(body):
+    return [(OLD_DEAD, NO_DEAD), (OLD_TAIL, OLD_TAIL + ' if (Unknown_850200()) ' + body)]
+
+FORMS = {
+    'empty': t('{}'),
+    'time': t('{ time(0); }'),
+    'str': t('{ std::string s; }'),
+    'str_time': t('{ std::string s; time(0); }'),
+    'xtime': t('{ Xtime t; }'),
+    'xtime_time': t('{ Xtime t; time(0); }'),
+    'nodead_only': [(OLD_DEAD, NO_DEAD)],
+}

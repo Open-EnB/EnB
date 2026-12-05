@@ -1,0 +1,20 @@
+HYPOTHESIS = 'pumpInternal 0x853A30 (25): at the resend erase 0x854324 the client holds Channels_[channel] once (esi), reads Sent begin and end off it, then adds 0x20; ours loads it twice: a local at that site only'
+FILE = 'app/wwudp/cordcon.cpp'
+SYMBOL = 'CordCon::pumpInternal'
+ADDRESS = 0x853A30
+E0 = '\t\t\t\tChannels_[channel]->Sent.erase(Channels_[channel]->Sent.begin() + index);\n'
+P0 = '\t\t\t\tChannels_[channel]->Sent.push_back(copy);\n'
+def f(e, p=P0):
+    return [(E0 + P0, e + p)]
+FORMS = {
+    'c_local': f('\t\t\t\tCordChannel *c = Channels_[channel]; c->Sent.erase(c->Sent.begin() + index);\n'),
+    'c_local_both': f('\t\t\t\tCordChannel *c = Channels_[channel]; c->Sent.erase(c->Sent.begin() + index);\n', '\t\t\t\tc->Sent.push_back(copy);\n'),
+    'sent_ref': f('\t\t\t\tstd::vector<CordMessage> &sent = Channels_[channel]->Sent; sent.erase(sent.begin() + index);\n'),
+    'sent_ref_both': f('\t\t\t\tstd::vector<CordMessage> &sent = Channels_[channel]->Sent; sent.erase(sent.begin() + index);\n', '\t\t\t\tsent.push_back(copy);\n'),
+    'it_local': f('\t\t\t\tstd::vector<CordMessage>::iterator it = Channels_[channel]->Sent.begin() + index; Channels_[channel]->Sent.erase(it);\n'),
+    'subscript': f('\t\t\t\tChannels_[channel]->Sent.erase(&Channels_[channel]->Sent[index]);\n'),
+    'erase_m': f('\t\t\t\tChannels_[channel]->Sent.erase(m);\n'),
+    'range': f('\t\t\t\tChannels_[channel]->Sent.erase(Channels_[channel]->Sent.begin() + index, Channels_[channel]->Sent.begin() + index + 1);\n'),
+    'c_it': f('\t\t\t\tCordChannel *c = Channels_[channel]; std::vector<CordMessage>::iterator it = c->Sent.begin() + index; c->Sent.erase(it);\n'),
+    'pb_end': f(E0, '\t\t\t\tChannels_[channel]->Sent.insert(Channels_[channel]->Sent.end(), copy);\n'),
+}

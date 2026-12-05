@@ -1,0 +1,198 @@
+HYPOTHESIS = "CordMgr: (1) handshake structs (SYN1/ACK1/SYN2/ACK2) WITH Add_Connection kept (verify 0 pairs lost); (2) Process_Go_Away_Packet 0x8586D0 with CordGoAwayPacket + Kettler read-then-swap on all 4 fields (fixes r3 5->0, regs 9->4) + session/con/socket forms"
+FILE = 'app/wwudp/cordmgr.cpp'
+SYMBOL = 'CordMgr::Process_Go_Away_Packet'
+ADDRESS = 0x8586D0
+
+HANDSHAKE_STRUCTS = """#pragma pack(push, 1)
+struct CordSyn1Packet
+{
+\tuint8\tType;
+\tuint8\tProtocol;
+\tuint16\tSession;
+};
+
+struct CordAck1Header
+{
+\tuint8\tType;
+\tuint8\tProtocol;
+\tuint16\tSession;
+\tuint32\tCookie1;
+\tuint32\tCookie2;
+\tuint32\tModulusLen;
+};
+
+struct CordSyn2Header
+{
+\tuint8\tType;
+\tuint8\tProtocol;
+\tuint16\tSession;
+\tuint32\tCookie1;
+\tuint32\tCookie2;
+\tuint32\tMaxWindow;
+\tuint32\tKeyLen;
+};
+
+struct CordAck2Packet
+{
+\tuint8\tType;
+\tuint8\tProtocol;
+\tuint16\tSession;
+\tuint16\tUnknown04;
+\tuint16\tDataPort;
+\tuint32\tMaxWindow;
+};
+#pragma pack(pop)
+
+struct CordDataSocketClass"""
+
+H_STRUCTS = ('app/wwudp/cordmgr.h', 'struct CordDataSocketClass', HANDSHAKE_STRUCTS)
+
+_src = open('app/wwudp/cordmgr.cpp', encoding='latin-1').read()
+OLD_GA = _src[_src.index('bool CordMgr::Process_Go_Away_Packet('):_src.index('// 0x858980:')]
+
+def pad_lines(old, new):
+    n_old = old.count('\n')
+    n_new = new.count('\n')
+    assert n_new <= n_old, f'too many lines: {n_new} > {n_old}'
+    return new + '\n' * (n_old - n_new)
+
+def make_ga(con_decl_above=True, con_in_case=False, sess_rev=False, sock_local=False, lip_u32=True):
+    decl_top = '\tCordCon *con = NULL;\n' if con_decl_above else ''
+    decl_c4 = '\t\t\tCordCon *con = NULL;\n' if con_in_case else ''
+    sess_cmp = 'session == con->Session_' if sess_rev else 'con->Session_ == session'
+    s_call = 'UDP *s = c->Socket; s->getLocalAddr(lip, lport);' if sock_local else 'c->Socket->getLocalAddr(lip, lport);'
+    return pad_lines(OLD_GA, f"""bool CordMgr::Process_Go_Away_Packet(unsigned char *data, int len, sockaddr_in *from, UDP *socket, int unknown)
+{{
+\tWWPROFILE("CordMgr::Process_Go_Away_Packet");
+\tif (len != sizeof(CordGoAwayPacket)) {{
+\t\treturn false;
+\t}}
+\tCordGoAwayPacket *pkt = (CordGoAwayPacket *)data;
+\tuint32 ip = pkt->Ip; ip = ntohl(ip);
+\tuint16 port = pkt->Port; port = ntohs(port);
+\tuint8 type = pkt->Answers;
+\tuint16 session = pkt->Session; session = ntohs(session);
+{decl_top}\tswitch (type) {{
+\t\tcase CORD_FROM_SERVER:
+\t\tcase CORD_FROM_CLIENT:
+\t\t{{
+{decl_c4}\t\t\tfor (int i = 0; i < Connections_.length(); i++) {{
+\t\t\t\tConnections_.get(con, i);
+\t\t\t\tuint32 lip = 0; uint16 lport = 0;
+\t\t\t\tcon->Udp_->getLocalAddr(lip, lport);
+\t\t\t\tif (lport == port) {{
+\t\t\t\t\tuint32 cip = con->Ip_;
+\t\t\t\t\tif (ntohl(from->sin_addr.s_addr) == cip) {{
+\t\t\t\t\t\tuint16 cport = con->Port_;
+\t\t\t\t\t\tif (ntohs(from->sin_port) == cport && {sess_cmp}) {{
+\t\t\t\t\t\t\tcon->Go_Away();
+\t\t\t\t\t\t\treturn true;
+\t\t\t\t\t\t}}
+\t\t\t\t\t}}
+\t\t\t\t}}
+\t\t\t}}
+\t\t\tbreak;
+\t\t}}
+\t\tcase CORD_SYN1:
+\t\tcase CORD_SYN2:
+\t\t{{
+\t\t\tCordConnectingClass *c = NULL;
+\t\t\tfor (int p = 0; p < Pending_.length(); p++) {{
+\t\t\t\tPending_.get(c, p);
+\t\t\t\tuint32 lip = 0; uint16 lport = 0;
+\t\t\t\t{s_call}
+\t\t\t\tif (lport == port && ntohl(from->sin_addr.s_addr) == c->Ip && ntohs(from->sin_port) == c->Port) {{
+\t\t\t\t\tc->Created = 1;
+\t\t\t\t}}
+\t\t\t}}
+\t\t\tbreak;
+\t\t}}
+\t}}
+\treturn false;
+}}""")
+
+OLD_PC_ONLY = """\t\tif (c->State == 1) {
+\t\t\tif (resend > c->LastSend) {
+\t\t\t\tbuf[0] = CORD_SYN1;
+\t\t\t\tbuf[1] = Protocol_;
+\t\t\t\tunsigned short session = (unsigned short)c->Session; session = htons(session); *(unsigned short *)(buf + 2) = session;
+\t\t\t\tunsigned short port = c->Port; c->Socket->Write(buf, 4, c->Ip, port);
+\t\t\t\tc->LastSend = now;
+\t\t\t}
+\t\t} else if (c->State == 3 && resend > c->LastSend) {
+\t\t\tbuf[0] = CORD_SYN2;
+\t\t\tunsigned char protocol = Protocol_; buf[1] = protocol;
+\t\t\tunsigned short session = (unsigned short)c->Session; session = htons(session); *(unsigned short *)(buf + 2) = session;
+\t\t\tunsigned long word = c->Ack1Word1; word = htonl(word); *(unsigned long *)(buf + 4) = word;
+\t\t\tword = c->Ack1Word2; word = htonl(word); *(unsigned long *)(buf + 8) = word;
+\t\t\t*(unsigned long *)(buf + 12) = htonl(0x4000);
+\t\t\tconst digit *encrypted = c->EncryptedKey; unsigned int n = XMP_Encode(key, encrypted, 0x40);
+\t\t\t*(unsigned long *)(buf + 16) = htonl(n);
+\t\t\tmemcpy(buf + 20, key, n);
+\t\t\tc->Socket->Write(buf, n + 20, c->Ip, c->Port);
+\t\t\tc->LastSend = now;
+\t\t}"""
+
+NEW_PC_ONLY = """\t\tif (c->State == 1) {
+\t\t\tif (resend > c->LastSend) {
+\t\t\t\tCordSyn1Packet *pkt = (CordSyn1Packet *)buf; pkt->Type = CORD_SYN1;
+\t\t\t\tpkt->Protocol = Protocol_;
+\t\t\t\tuint16 session = (uint16)c->Session; session = htons(session); pkt->Session = session;
+\t\t\t\tuint16 port = c->Port; c->Socket->Write(buf, sizeof(CordSyn1Packet), c->Ip, port);
+\t\t\t\tc->LastSend = now;
+\t\t\t}
+\t\t} else if (c->State == 3 && resend > c->LastSend) {
+\t\t\tCordSyn2Header *pkt = (CordSyn2Header *)buf; pkt->Type = CORD_SYN2;
+\t\t\tuint8 protocol = Protocol_; pkt->Protocol = protocol;
+\t\t\tuint16 session = (uint16)c->Session; session = htons(session); pkt->Session = session;
+\t\t\tuint32 word = c->Ack1Word1; word = htonl(word); pkt->Cookie1 = word;
+\t\t\tword = c->Ack1Word2; word = htonl(word); pkt->Cookie2 = word;
+\t\t\tpkt->MaxWindow = htonl(0x4000);
+\t\t\tconst digit *encrypted = c->EncryptedKey; unsigned int n = XMP_Encode(key, encrypted, 0x40);
+\t\t\tpkt->KeyLen = htonl(n);
+\t\t\tmemcpy(buf + sizeof(CordSyn2Header), key, n);
+\t\t\tc->Socket->Write(buf, n + sizeof(CordSyn2Header), c->Ip, c->Port);
+\t\t\tc->LastSend = now;
+\t\t}"""
+
+OLD_ACK1 = """\tunsigned char type = data[0];
+\tunsigned char protocol = data[1];
+\tunsigned short session = *(unsigned short *)(data + 2); session = ntohs(session);
+\tunsigned long word1 = *(unsigned long *)(data + 4); word1 = ntohl(word1);
+\tunsigned long word2 = *(unsigned long *)(data + 8); word2 = ntohl(word2);
+\tBigInt n;
+\tBigInt e;
+\tunsigned long mlen = *(unsigned long *)(data + 12); mlen = ntohl(mlen);"""
+
+NEW_ACK1 = """\tCordAck1Header *hdr = (CordAck1Header *)data; uint8 type = hdr->Type;
+\tuint8 protocol = hdr->Protocol;
+\tuint16 session = hdr->Session; session = ntohs(session);
+\tuint32 word1 = hdr->Cookie1; word1 = ntohl(word1);
+\tuint32 word2 = hdr->Cookie2; word2 = ntohl(word2);
+\tBigInt n;
+\tBigInt e;
+\tuint32 mlen = hdr->ModulusLen; mlen = ntohl(mlen);"""
+
+OLD_ACK2 = """\tunsigned char type = data[0];
+\tunsigned char protocol = data[1];
+\tunsigned short session = *(unsigned short *)(data + 2); session = ntohs(session);
+\tunsigned short ignored = *(unsigned short *)(data + 4); ignored = ntohs(ignored);
+\tunsigned short port = *(unsigned short *)(data + 6); port = ntohs(port);
+\tunsigned long word = *(unsigned long *)(data + 8); word = ntohl(word);"""
+
+NEW_ACK2 = """\tCordAck2Packet *pkt = (CordAck2Packet *)data; uint8 type = pkt->Type;
+\tuint8 protocol = pkt->Protocol;
+\tuint16 session = pkt->Session; session = ntohs(session);
+\tuint16 ignored = pkt->Unknown04; ignored = ntohs(ignored);
+\tuint16 port = pkt->DataPort; port = ntohs(port);
+\tuint32 word = pkt->MaxWindow; word = ntohl(word);"""
+
+FORMS = {
+    'hs_structs_only': [H_STRUCTS, (OLD_PC_ONLY, NEW_PC_ONLY), (OLD_ACK1, NEW_ACK1), (OLD_ACK2, NEW_ACK2)],
+    'ga_ket_base': [(OLD_GA, make_ga())],
+    'ga_ket_sess_rev': [(OLD_GA, make_ga(sess_rev=True))],
+    'ga_ket_con_case': [(OLD_GA, make_ga(con_decl_above=False, con_in_case=True))],
+    'ga_ket_con_case_rev': [(OLD_GA, make_ga(con_decl_above=False, con_in_case=True, sess_rev=True))],
+    'ga_ket_sock_local': [(OLD_GA, make_ga(sock_local=True))],
+    'ga_ket_sock_rev': [(OLD_GA, make_ga(sess_rev=True, sock_local=True))],
+}
