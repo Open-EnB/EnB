@@ -9,9 +9,9 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 |---|---|---|---|
 | 5 | the client names it (a string, RTTI, an assert, `__FILE__`, the thunk order) | 3809 | 644 |
 | 4 | unused | 0 | 0 |
-| 3 | two models agree, and the name follows the conventions | 6131 | 0 |
-| 2 | one namer's description of what it is or does | 9682 | 3074 |
-| 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 17330 | 4717 |
+| 3 | two models agree, and the name follows the conventions | 6130 | 0 |
+| 2 | one namer's description of what it is or does | 9686 | 3074 |
+| 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 17325 | 4714 |
 
 ## For review (score 3 and below)
 
@@ -2083,8 +2083,8 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown04` | `app/client/decal.h:25` | untagged neutral name |
 | 1 | `Unknown24` | `app/client/decal.h:26` | untagged neutral name |
 | 1 | `Unknown34` | `app/client/decal.h:27` | untagged neutral name |
-| 1 | `color` | `app/client/decal.h:38` | neutral: parameter of Get_Decal_Material |
-| 1 | `Unknown30` | `app/client/decal.h:43` | untagged neutral name |
+| 1 | `color` | `app/client/decal.h:39` | neutral: parameter of Get_Decal_Material |
+| 1 | `Unknown30` | `app/client/decal.h:44` | untagged neutral name |
 | 1 | `Converter` | `app/client/deffont.cpp:399` | 0xBE64A4, ConvertClass(Palette, Default_Palette, ...) |
 | 1 | `RemapSizes` | `app/client/deffont.cpp:400` | 0xBE6438, each Remaps row's byte count |
 | 1 | `Remaps` | `app/client/deffont.cpp:401` | 0xBE63CC, fontpal.pcx's rows (byte 0 = 0) |
@@ -4888,8 +4888,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_08` | `app/client/pdaint.cpp:150` | untagged neutral name |
 | 1 | `Unknown_10` | `app/client/pdaint.cpp:152` | untagged neutral name |
 | 1 | `PDA_Window_Active` | `app/client/pdaint.cpp:198` | neutral: neutral (D10) |
-| 1 | `PDA_Close_Window` | `app/client/pdaint.cpp:201` | neutral (D10) |
-| 1 | `window` | `app/client/pdaint.cpp:201` | neutral (D10) |
 | 1 | `pdaint.cpp` | `app/client/pdaint.cpp:204` | neutral (D10) |
 | 1 | `Unknown_694AA0` | `app/client/pdaint.cpp:204` | untagged neutral name |
 | 1 | `Unknown_695C50` | `app/client/pdaint.cpp:219` | untagged neutral name |
@@ -6685,12 +6683,9 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `UnknownC8` | `app/client/ship_stats_display.h:35` | neutral (D10) |
 | 1 | `Unknown_80FD10` | `app/client/shiputils.cpp:27` | untagged neutral name |
 | 1 | `Unknown_812390` | `app/client/shiputils.cpp:28` | untagged neutral name |
-| 1 | `Unknown_Assign` | `app/client/shiputils.cpp:34` | neutral (D10) |
-| 1 | `d` | `app/client/shiputils.cpp:34` | neutral: parameter of Unknown_Assign |
-| 1 | `s` | `app/client/shiputils.cpp:34` | neutral: parameter of Unknown_Assign |
-| 1 | `Unknown619280Class` | `app/client/shiputils.cpp:34` | untagged neutral name |
 | 1 | `all` | `app/client/shiputils.cpp:39` | what 0x80E8C0 passes (the name in parentheses: clienttest.py stands the calls in by a macro) |
 | 1 | `Unknown_80EAF0` | `app/client/shiputils.cpp:39` | untagged neutral name |
+| 1 | `Unknown619280Class` | `app/client/shiputils.cpp:62` | untagged neutral name |
 | 1 | `Unknown04` | `app/client/shiputils.cpp:64` | untagged neutral name |
 | 1 | `Unknown08` | `app/client/shiputils.cpp:65` | untagged neutral name |
 | 1 | `Unknown00` | `app/client/shiputils.cpp:72` | untagged neutral name |
@@ -18240,8 +18235,10 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `Mode` | `app/client/debrsint.h:84` | SpaceClientClass's DebrisMode |
 | 2 | `decal.cpp` | `app/client/decal.cpp:151` | builder: the FAIL_IF's 'i - SECRET_DECALS' |
 | 2 | `Load` | `app/client/decal.h:36` | what it does |
-| 2 | `i` | `app/client/decal.h:38` | builder: parameter of Get_Decal_Material |
-| 2 | `mat_desc` | `app/client/decal.h:38` | builder: parameter of Get_Decal_Material |
+| 2 | `Get_Default_Material` | `app/client/decal.h:38` | builder: what it does |
+| 2 | `mat_desc` | `app/client/decal.h:38` | builder: parameter of Get_Default_Material |
+| 2 | `i` | `app/client/decal.h:39` | builder: parameter of Get_Decal_Material |
+| 2 | `mat_desc` | `app/client/decal.h:39` | builder: parameter of Get_Decal_Material |
 | 2 | `FontNames` | `app/client/deffont.cpp:391` | FontData's file names |
 | 2 | `DefaultFont` | `app/client/deffont.cpp:404` | 0xBE6098 over DefaultFontData |
 | 2 | `Load_Alloc_Data` | `app/client/deffont.h:27` | Westwood's name for the whole-file load (wwlib's Load_Alloc_Data(FileClass &)) |
@@ -19802,6 +19799,8 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `pda` | `app/client/pdaint.cpp:198` | builder: parameter of PDA_Window_Active |
 | 2 | `index` | `app/client/pdaint.cpp:198` | builder: parameter of PDA_Window_Active |
 | 2 | `window` | `app/client/pdaint.cpp:198` | builder: parameter of PDA_Window_Active |
+| 2 | `sound` | `app/client/pdaint.cpp:216` | builder: the wav played; false only for a key the PDA does not take |
+| 2 | `handled` | `app/client/pdaint.cpp:216` | builder: the wav played; false only for a key the PDA does not take |
 | 2 | `window` | `app/client/pdaint.cpp:606` | builder |
 | 2 | `window` | `app/client/pdaint.cpp:643` | builder |
 | 2 | `manager` | `app/client/pdaint.h:57` | builder: parameter of Add_Keys |
@@ -27573,8 +27572,8 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 3 | `DecalLibraryClass` | `app/client/decal.h:32` | agree qwen+sonnet; was SClientUnknown1334Class: neutral (D10): 0xB8 bytes, destructor 0x618A50 |
 | 3 | `Get_Texture` | `app/client/decal.h:37` | agree qwen+sonnet; was Unknown_61DF40: neutral |
 | 3 | `index` | `app/client/decal.h:37` | agree: parameter of Get_Texture |
-| 3 | `Get_Decal_Material` | `app/client/decal.h:38` | agree qwen+sonnet; was Unknown_75CB10: the FAIL_IFs' / neutral |
-| 3 | `DefaultMaterial` | `app/client/decal.h:44` | agree qwen+sonnet; was Unknown74 |
+| 3 | `Get_Decal_Material` | `app/client/decal.h:39` | agree qwen+sonnet; was Unknown_75CB10: the FAIL_IFs' / neutral |
+| 3 | `DefaultMaterial` | `app/client/decal.h:45` | agree qwen+sonnet; was Unknown74 |
 | 3 | `DefaultFontData` | `app/client/deffont.cpp:17` | agree qwen+sonnet: the file's name (deffont) and FontData[0] |
 | 3 | `Default_Palette` | `app/client/deffont.cpp:638` | agree qwen+sonnet; was Unknown_B8F870: neutral (D10), as app/main declares it |
 | 3 | `DefaultFontData` | `app/client/deffont.h:15` | agree qwen+sonnet |
@@ -29141,7 +29140,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 3 | `Fonts` | `app/client/ship_stats_display.h:29` | agree qwen+sonnet: neutral (D10) |
 | 3 | `UnchangedTexture` | `app/client/ship_stats_display.h:31` | agree qwen+sonnet; was Unknown80: neutral (D10) |
 | 3 | `metal` | `app/client/shiputils.cpp:163` | agree qwen+sonnet: metal_equivalent_rgbs.ini's 'Metal-%02d' |
-| 3 | `Clamp_01` | `app/client/shiputils.cpp:342` | agree qwen+sonnet; was Unknown_Clamp01: neutral (D10): inline in 0x80E8C0 |
 | 3 | `Set_Engine_Glow` | `app/client/shiputils.cpp:534` | agree qwen+sonnet: what it does |
 | 3 | `has_skin_material` | `app/client/shiputils.cpp:1009` | agree qwen+sonnet; was skin_material_present: as primary_material_present, '~SK' |
 | 3 | `Set_Engine_Glow` | `app/client/shiputils.h:34` | agree qwen+sonnet: what it does with them |
