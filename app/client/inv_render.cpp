@@ -628,7 +628,7 @@ Unknown68DC20Class::~Unknown68DC20Class()
 
 
 
-// NOT EXACT: 0x68E360, masked residue 15 rows: register only: ours evaluates the two sound ternaries into eax for one merged call, the client pushes the literals in each branch
+// NOT EXACT: 0x68E360, masked residue 2 rows (was 15): the sounds are if / else calls (the client pushes each literal in its branch) and the gauge mode is set on every path of the switch (one shared xor eax, eax); left, register only: at the weapons' test ours loads state's low byte for 0x36 and the dword again for 0x800, the client loads the dword once (mov eax, [state]; test al, 0x36; and eax, 0x800)
 // 0x68E360
 void Unknown68DC20Class::Update_Render(bool force)
 {
@@ -690,11 +690,6 @@ void Unknown68DC20Class::Update_Render(bool force)
 
 
 
-
-
-
-
-
 	switch (type) {
 		case 1:
 		case 5:
@@ -706,7 +701,8 @@ void Unknown68DC20Class::Update_Render(bool force)
 			Unknown70 = data->Get_Target_Range(slot);
 			if (!(state & 0x36)) {
 				mode = (state & 0x800) ? 1 : 2;
-				goto have;
+			} else {
+				mode = 0;
 			}
 			break;
 		case 0:
@@ -723,18 +719,22 @@ void Unknown68DC20Class::Update_Render(bool force)
 				}
 				if (!(moved & 0x3F8)) {
 					mode = ((kind & 0x34) != 0) ? 2 : 0;
-					goto have;
+				} else {
+					mode = 0;
 				}
+			} else {
+				mode = 0;
 			}
 			break;
 		case -1:
+			mode = 0;
 			break;
 		default:
 			G_ASSERT(0);
+			mode = 0;
 			break;
 	}
-	mode = 0;
-have:
+
 	RangeGauge->Update(Distance, Unknown70, mode, flag);
 	DurationClass now(sclient->CurrentTime);  // NAME 2 builder
 	ReadyTime = data->Get_Ready_Time(slot);
@@ -769,24 +769,24 @@ have:
 			case 15:
 			case 16:
 			case 17:
-				SoundLibrary::Play_2D_Sound(on ? "shortcut_activate_weapon.wav" : "shortcut_deactivate_weapon.wav", 2);
+				if (on) SoundLibrary::Play_2D_Sound("shortcut_activate_weapon.wav", 2); else SoundLibrary::Play_2D_Sound("shortcut_deactivate_weapon.wav", 2);
 				break;
 			case 0:
 			case 12:
-				SoundLibrary::Play_2D_Sound(on ? "shortcut_activate_ability_sn_1.wav" : "shortcut_deactivate_ability.wav", 2);
+				if (on) SoundLibrary::Play_2D_Sound("shortcut_activate_ability_sn_1.wav", 2); else SoundLibrary::Play_2D_Sound("shortcut_deactivate_ability.wav", 2);
 				break;
 		}
 	}
 	Unknown80 = state;
 	Unknown84 = moved;
-	Set_Indicator(on != 0, OnIndicator);
+	Set_Indicator(on, OnIndicator);
 	Set_Indicator((Unknown80 & 8) == 8, OutOfAmmoIndicator);
 	Set_Indicator(!done, RechargeIndicator);
 	bool ready = false;	// NAME 3 agree qwen+sonnet: neutral
 	bool wrong = false;
 	if (weapon) {
 		ready = (Unknown80 & 0x680) == 0;
-		wrong = ((Unknown80 >> 1) & 1) != 0;
+		wrong = (Unknown80 & 2) != 0;
 	} else if (device) {
 		unsigned flags = data->Get_Effect_Validity(slot);	// NAME 1 [flags]: neutral
 		ready = (flags == 0 && ReadyTime == _Zero);

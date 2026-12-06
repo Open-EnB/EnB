@@ -732,3 +732,58 @@ if __name__ == '__main__':
     open(FILE, 'w', encoding='utf-8', newline='').write(s)
     print('applied')
 
+# ===== .work/F1/p17.py (F1, run 2026-12-05) =====
+import sys, os
+NL = chr(10); TAB = chr(9)
+FILE = 'app/client/inv_render.cpp'
+ADDRESS = 0x68C6B0
+SYMBOL = ''
+HYPOTHESIS = "0x68C6B0: 0x68E360's lesson (a local set on every path instead of initialised at its declaration: e8) for level: no initialiser, level = 0 in the else of the item and slot tests, with the single early level, the copy after the if, and the base copy"
+_TEXT = open(FILE, encoding='utf-8').read()
+T1, T2, T3, T4 = TAB, TAB * 2, TAB * 3, TAB * 4
+DECL = T1 + "int level = 0;" + NL
+IL = T3 + "int item_level = item->TechLevel;" + TAB + "// NAME 2 builder" + NL
+COPY = T4 + "level = item_level;" + NL + T3 + "}" + NL + NL + T2 + "}" + NL + T1 + "}" + NL + T1 + "if (force) {" + NL
+for s in (DECL, IL, COPY):
+    assert _TEXT.count(s) == 1, s
+def tail(copy_in, copy_after, item_else, slot_else):
+    return ((T4 + "level = item_level;" + NL if copy_in else NL) + T3 + "}" + NL + (T3 + "level = item_level;" if copy_after else "") + NL
+            + T2 + "}" + (" else { level = 0; }" if item_else else "") + NL + T1 + "}" + (" else { level = 0; }" if slot_else else "") + NL + T1 + "if (force) {" + NL)
+NOINIT = [(DECL, T1 + "int level;" + NL)]
+EARLY = [(IL, T3 + "level = item->TechLevel;" + NL)]
+FORMS = {
+    'early_every': NOINIT + EARLY + [(COPY, tail(0, 0, 1, 1))],
+    'early_item_else': EARLY + [(COPY, tail(0, 0, 1, 0))],
+    'early_slot_else': EARLY + [(COPY, tail(0, 0, 0, 1))],
+    'after_every': NOINIT + [(COPY, tail(0, 1, 1, 1))],
+    'base_every': NOINIT + [(COPY, tail(1, 0, 1, 1))],
+    'base_item_else': [(COPY, tail(1, 0, 1, 0))],
+    'early': EARLY + [(COPY, tail(0, 0, 0, 0))],
+    'after': [(COPY, tail(0, 1, 0, 0))],
+}
+# ===== .work/F1/p18.py (F1, run 2026-12-05) =====
+import sys, os
+sys.path.insert(0, os.path.join(os.getcwd(), '.work', 'F1'))
+from common2 import *
+import common2 as common
+_TEXT = common._TEXT
+HYPOTHESIS = "0x68C6B0 (diagnostic, not a form to land): the device-free site with the two callees held out of line by auto_inline(off) (p13: the client's site code), under the tails that load level after the release (single early level, copy after the if): do the devices distort the allocation, i.e. is the client's source plain + early with only the inline decision open"
+SI = "// 0x68EAE0" + NL + "void InventoryRenderClass::Set_Indicator(bool on, const RefCountPtr<RenderObjClass> &robj)" + NL
+SI_END = TAB * 2 + "Remove_Sub_Object(robj.Peek());" + NL + TAB + "}" + NL + "}" + NL + NL + "// 0x68EB10" + NL
+RN = "// 0x68FA30" + NL + "const char *Get_Roman_Numeral(int value)" + NL
+assert _TEXT.count(SI) == 1 and _TEXT.count(SI_END) == 1 and _TEXT.count(RN) == 1
+NOINL = [(SI, "#pragma auto_inline(off)" + NL + "void InventoryRenderClass::Set_Indicator(bool on, const RefCountPtr<RenderObjClass> &robj)" + NL),
+         (SI_END, TAB * 2 + "Remove_Sub_Object(robj.Peek());" + NL + TAB + "}" + NL + "}" + NL + "#pragma auto_inline(on)" + NL + "// 0x68EB10" + NL),
+         (RN, "#pragma auto_inline(off)" + NL + "const char *Get_Roman_Numeral(int value)" + NL)]
+T1, T2, T3_, T4 = TAB, TAB * 2, TAB * 3, TAB * 4
+IL = T3_ + "int item_level = item->TechLevel;" + TAB + "// NAME 2 builder" + NL
+COPY = T4 + "level = item_level;" + NL + T3_ + "}" + NL + NL
+assert _TEXT.count(IL) == 1 and _TEXT.count(COPY) == 1
+EARLY = [(IL, T3_ + "level = item->TechLevel;" + NL), (COPY, NL + T3_ + "}" + NL + NL)]
+AFTER = [(COPY, NL + T3_ + "}" + NL + T3_ + "level = item_level;" + NL)]
+FORMS = {
+    'pl_noinl': PLAIN + NOINL,
+    'pl_noinl_early': PLAIN + NOINL + EARLY,
+    'pl_noinl_after': PLAIN + NOINL + AFTER,
+    'dev_noinl_early': NOINL + EARLY,
+}

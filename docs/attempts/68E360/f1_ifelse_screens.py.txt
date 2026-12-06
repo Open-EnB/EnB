@@ -338,3 +338,416 @@ FORMS = {}
 for n in range(64):
     FORMS["i%02d" % n] = IE + top(n)
 
+# ===== .work/F1/e7.py (F1, run 2026-12-05; e7-e10 use common2.py = common.py without its goto-form asserts) =====
+import sys, os
+sys.path.insert(0, os.path.join(os.getcwd(), '.work', 'F1'))
+from common2 import *
+import common2 as common
+_TEXT = common._TEXT
+HYPOTHESIS = "0x68E360: the gauge mode as an initialised local with plain breaks (no goto have / mode = 0 after the switch), on the ternary base and with the if / else sounds: does the natural switch give the client's shared xor eax, eax and bring the if / else form's allocation back"
+ADDRESS = 0x68E360
+W = TAB * 4 + 'SoundLibrary::Play_2D_Sound(on ? "shortcut_activate_weapon.wav" : "shortcut_deactivate_weapon.wav", 2);' + NL
+DV = TAB * 4 + 'SoundLibrary::Play_2D_Sound(on ? "shortcut_activate_ability_sn_1.wav" : "shortcut_deactivate_ability.wav", 2);' + NL
+def ie(a, b):
+    return TAB * 4 + 'if (on) SoundLibrary::Play_2D_Sound("%s", 2); else SoundLibrary::Play_2D_Sound("%s", 2);' % (a, b) + NL
+IE = [(W, ie("shortcut_activate_weapon.wav", "shortcut_deactivate_weapon.wav")),
+      (DV, ie("shortcut_activate_ability_sn_1.wav", "shortcut_deactivate_ability.wav"))]
+MODE = TAB + "int mode;" + NL
+G1 = TAB * 4 + "mode = (state & 0x800) ? 1 : 2;" + NL + TAB * 4 + "goto have;" + NL
+G2 = TAB * 5 + "mode = ((kind & 0x34) != 0) ? 2 : 0;" + NL + TAB * 5 + "goto have;" + NL
+END = TAB + "mode = 0;" + NL + "have:" + NL
+for s in (MODE, G1, G2, END):
+    assert _TEXT.count(s) == 1, s
+NAT = [(MODE, TAB + "int mode = 0;" + NL),
+       (G1, TAB * 4 + "mode = (state & 0x800) ? 1 : 2;" + NL + NL),
+       (G2, TAB * 5 + "mode = ((kind & 0x34) != 0) ? 2 : 0;" + NL + NL),
+       (END, NL + NL)]
+NAT2 = [(MODE, TAB + "int mode = 0;" + NL),
+        (G1, TAB * 4 + "mode = (state & 0x800) ? 1 : 2;" + NL + NL),
+        (G2, TAB * 5 + "if (kind & 0x34) mode = 2;" + NL + NL),
+        (END, NL + NL)]
+HALF = [(G2, TAB * 5 + "mode = ((kind & 0x34) != 0) ? 2 : 0;" + NL + TAB * 5 + "goto have;" + NL)]
+FORMS = {
+    'nat': NAT,
+    'nat2': NAT2,
+    'ie_nat': IE + NAT,
+    'ie_nat2': IE + NAT2,
+    'ie': IE,
+}
+
+# ===== .work/F1/e8.py (F1, run 2026-12-05; e7-e10 use common2.py = common.py without its goto-form asserts) =====
+import sys, os
+sys.path.insert(0, os.path.join(os.getcwd(), '.work', 'F1'))
+from common2 import *
+import common2 as common
+_TEXT = common._TEXT
+HYPOTHESIS = "0x68E360: the gauge mode assigned on every path of the switch (mode = 0 in each else / break; VC6 cross-jumps the zero stores into the client's one xor eax, eax) in place of goto have, on the ternary base and with the if / else sounds: e7 showed the mode's structure moves the sclient / data order"
+ADDRESS = 0x68E360
+W = TAB * 4 + 'SoundLibrary::Play_2D_Sound(on ? "shortcut_activate_weapon.wav" : "shortcut_deactivate_weapon.wav", 2);' + NL
+DV = TAB * 4 + 'SoundLibrary::Play_2D_Sound(on ? "shortcut_activate_ability_sn_1.wav" : "shortcut_deactivate_ability.wav", 2);' + NL
+def ie(a, b):
+    return TAB * 4 + 'if (on) SoundLibrary::Play_2D_Sound("%s", 2); else SoundLibrary::Play_2D_Sound("%s", 2);' % (a, b) + NL
+IE = [(W, ie("shortcut_activate_weapon.wav", "shortcut_deactivate_weapon.wav")),
+      (DV, ie("shortcut_activate_ability_sn_1.wav", "shortcut_deactivate_ability.wav"))]
+T2, T3_, T4, T5 = TAB * 2, TAB * 3, TAB * 4, TAB * 5
+WEAPON = (T3_ + "if (!(state & 0x36)) {" + NL + T4 + "mode = (state & 0x800) ? 1 : 2;" + NL + T4 + "goto have;" + NL + T3_ + "}" + NL + T3_ + "break;" + NL)
+DEVICE = (T4 + "if (!(moved & 0x3F8)) {" + NL + T5 + "mode = ((kind & 0x34) != 0) ? 2 : 0;" + NL + T5 + "goto have;" + NL + T4 + "}" + NL + T3_ + "}" + NL + T3_ + "break;" + NL)
+REST = (T2 + "case -1:" + NL + T3_ + "break;" + NL + T2 + "default:" + NL + T3_ + "G_ASSERT(0);" + NL + T3_ + "break;" + NL + TAB + "}" + NL
+        + TAB + "mode = 0;" + NL + "have:" + NL)
+for s in (WEAPON, DEVICE, REST):
+    assert _TEXT.count(s) == 1, s
+def hunks(weapon, device, rest):
+    for old, new in ((WEAPON, weapon), (DEVICE, device), (REST, rest)):
+        assert old.count(NL) == new.count(NL), new
+    return [(WEAPON, weapon), (DEVICE, device), (REST, rest)]
+W_ELSE = T3_ + "if (!(state & 0x36)) {" + NL + T4 + "mode = (state & 0x800) ? 1 : 2;" + NL + T3_ + "} else {" + NL + T4 + "mode = 0; }" + NL + T3_ + "break;" + NL
+D_ELSE = (T4 + "if (!(moved & 0x3F8)) {" + NL + T5 + "mode = ((kind & 0x34) != 0) ? 2 : 0;" + NL + T4 + "} else {" + NL + T5 + "mode = 0; }" + NL
+          + T3_ + "} else { mode = 0; }" + NL + T3_ + "break;" + NL)
+R_ALL = (T2 + "case -1:" + NL + T3_ + "mode = 0; break;" + NL + T2 + "default:" + NL + T3_ + "G_ASSERT(0);" + NL + T3_ + "mode = 0; break;" + NL + TAB + "}" + NL + NL + NL)
+W_TERN = T3_ + "mode = (state & 0x36) ? 0 : ((state & 0x800) ? 1 : 2);" + NL * 4 + T3_ + "break;" + NL
+D_TERN = (T4 + "mode = (moved & 0x3F8) ? 0 : (((kind & 0x34) != 0) ? 2 : 0);" + NL * 4
+          + T3_ + "} else { mode = 0; }" + NL + T3_ + "break;" + NL)
+W_PRE = T3_ + "mode = 0; if (!(state & 0x36)) {" + NL + T4 + "mode = (state & 0x800) ? 1 : 2;" + NL + NL + T3_ + "}" + NL + T3_ + "break;" + NL
+D_PRE = (T4 + "if (!(moved & 0x3F8)) {" + NL + T5 + "mode = ((kind & 0x34) != 0) ? 2 : 0;" + NL + T4 + "} else {" + NL + T5 + "mode = 0; }" + NL
+         + T3_ + "} else { mode = 0; }" + NL + T3_ + "break;" + NL)
+# the goto kept only where the zero is not last: the weapons' path through goto, the rest explicit
+ELSE = hunks(W_ELSE, D_ELSE, R_ALL)
+TERN = hunks(W_TERN, D_TERN, R_ALL)
+MIX1 = hunks(W_TERN, D_ELSE, R_ALL)
+MIX2 = hunks(W_ELSE, D_TERN, R_ALL)
+PRE = hunks(W_PRE, D_PRE, R_ALL)
+FORMS = {
+    'else': ELSE, 'tern': TERN, 'mix1': MIX1, 'mix2': MIX2, 'pre': PRE,
+    'ie_else': IE + ELSE, 'ie_tern': IE + TERN, 'ie_mix1': IE + MIX1, 'ie_mix2': IE + MIX2, 'ie_pre': IE + PRE,
+}
+
+# ===== .work/F1/e9.py (F1, run 2026-12-05; e7-e10 use common2.py = common.py without its goto-form asserts) =====
+import sys, os
+sys.path.insert(0, os.path.join(os.getcwd(), '.work', 'F1'))
+from common2 import *
+import common2 as common
+_TEXT = common._TEXT
+HYPOTHESIS = "0x68E360 (r30, the last 2 rows: the client loads state once as a dword before the 0x36 test): spellings of the weapons arm under the every-path mode (e8: residue 2 with the if / else sounds). Was: the gauge mode assigned on every path of the switch (mode = 0 in each else / break; VC6 cross-jumps the zero stores into the client's one xor eax, eax) in place of goto have, on the ternary base and with the if / else sounds: e7 showed the mode's structure moves the sclient / data order"
+ADDRESS = 0x68E360
+W = TAB * 4 + 'SoundLibrary::Play_2D_Sound(on ? "shortcut_activate_weapon.wav" : "shortcut_deactivate_weapon.wav", 2);' + NL
+DV = TAB * 4 + 'SoundLibrary::Play_2D_Sound(on ? "shortcut_activate_ability_sn_1.wav" : "shortcut_deactivate_ability.wav", 2);' + NL
+def ie(a, b):
+    return TAB * 4 + 'if (on) SoundLibrary::Play_2D_Sound("%s", 2); else SoundLibrary::Play_2D_Sound("%s", 2);' % (a, b) + NL
+IE = [(W, ie("shortcut_activate_weapon.wav", "shortcut_deactivate_weapon.wav")),
+      (DV, ie("shortcut_activate_ability_sn_1.wav", "shortcut_deactivate_ability.wav"))]
+T2, T3_, T4, T5 = TAB * 2, TAB * 3, TAB * 4, TAB * 5
+WEAPON = (T3_ + "if (!(state & 0x36)) {" + NL + T4 + "mode = (state & 0x800) ? 1 : 2;" + NL + T4 + "goto have;" + NL + T3_ + "}" + NL + T3_ + "break;" + NL)
+DEVICE = (T4 + "if (!(moved & 0x3F8)) {" + NL + T5 + "mode = ((kind & 0x34) != 0) ? 2 : 0;" + NL + T5 + "goto have;" + NL + T4 + "}" + NL + T3_ + "}" + NL + T3_ + "break;" + NL)
+REST = (T2 + "case -1:" + NL + T3_ + "break;" + NL + T2 + "default:" + NL + T3_ + "G_ASSERT(0);" + NL + T3_ + "break;" + NL + TAB + "}" + NL
+        + TAB + "mode = 0;" + NL + "have:" + NL)
+for s in (WEAPON, DEVICE, REST):
+    assert _TEXT.count(s) == 1, s
+def hunks(weapon, device, rest):
+    for old, new in ((WEAPON, weapon), (DEVICE, device), (REST, rest)):
+        assert old.count(NL) == new.count(NL), new
+    return [(WEAPON, weapon), (DEVICE, device), (REST, rest)]
+W_ELSE = T3_ + "if (!(state & 0x36)) {" + NL + T4 + "mode = (state & 0x800) ? 1 : 2;" + NL + T3_ + "} else {" + NL + T4 + "mode = 0; }" + NL + T3_ + "break;" + NL
+D_ELSE = (T4 + "if (!(moved & 0x3F8)) {" + NL + T5 + "mode = ((kind & 0x34) != 0) ? 2 : 0;" + NL + T4 + "} else {" + NL + T5 + "mode = 0; }" + NL
+          + T3_ + "} else { mode = 0; }" + NL + T3_ + "break;" + NL)
+R_ALL = (T2 + "case -1:" + NL + T3_ + "mode = 0; break;" + NL + T2 + "default:" + NL + T3_ + "G_ASSERT(0);" + NL + T3_ + "mode = 0; break;" + NL + TAB + "}" + NL + NL + NL)
+W_TERN = T3_ + "mode = (state & 0x36) ? 0 : ((state & 0x800) ? 1 : 2);" + NL * 4 + T3_ + "break;" + NL
+D_TERN = (T4 + "mode = (moved & 0x3F8) ? 0 : (((kind & 0x34) != 0) ? 2 : 0);" + NL * 4
+          + T3_ + "} else { mode = 0; }" + NL + T3_ + "break;" + NL)
+W_PRE = T3_ + "mode = 0; if (!(state & 0x36)) {" + NL + T4 + "mode = (state & 0x800) ? 1 : 2;" + NL + NL + T3_ + "}" + NL + T3_ + "break;" + NL
+D_PRE = (T4 + "if (!(moved & 0x3F8)) {" + NL + T5 + "mode = ((kind & 0x34) != 0) ? 2 : 0;" + NL + T4 + "} else {" + NL + T5 + "mode = 0; }" + NL
+         + T3_ + "} else { mode = 0; }" + NL + T3_ + "break;" + NL)
+
+def weapon(first, second=""):
+    new = T3_ + first + NL + (T4 + second if second else "") + NL + NL + NL + T3_ + "break;" + NL
+    return IE + hunks(new, D_ELSE, R_ALL)
+FORMS = {
+    'ie_else': IE + hunks(W_ELSE, D_ELSE, R_ALL),
+    'w_inverted': weapon("if (state & 0x36) { mode = 0; } else {", "mode = (state & 0x800) ? 1 : 2; }"),
+    'w_not_tern': weapon("mode = !(state & 0x36) ? ((state & 0x800) ? 1 : 2) : 0;"),
+    'w_eq0': weapon("if ((state & 0x36) == 0) {", "mode = (state & 0x800) ? 1 : 2; } else { mode = 0; }"),
+    'w_bits': weapon("unsigned bits = state; if (!(bits & 0x36)) {", "mode = (bits & 0x800) ? 1 : 2; } else { mode = 0; }"),
+    'w_arith': weapon("if (!(state & 0x36)) {", "mode = 2 - ((state & 0x800) != 0); } else { mode = 0; }"),
+    'w_ne0': weapon("if ((state & 0x36) != 0) { mode = 0; } else {", "mode = ((state & 0x800) != 0) ? 1 : 2; }"),
+    'w_first': weapon("mode = (state & 0x800) ? 1 : 2;", "if (state & 0x36) { mode = 0; }"),
+    'w_zero_first': weapon("mode = 0;", "if (!(state & 0x36)) { mode = (state & 0x800) ? 1 : 2; }"),
+    'w_oneline': weapon("if (!(state & 0x36)) mode = (state & 0x800) ? 1 : 2; else mode = 0;"),
+}
+
+# ===== .work/F1/e10.py (F1, run 2026-12-05; e7-e10 use common2.py = common.py without its goto-form asserts) =====
+import sys, os
+sys.path.insert(0, os.path.join(os.getcwd(), '.work', 'F1'))
+from common2 import *
+import common2 as common
+_TEXT = common._TEXT
+HYPOTHESIS = "0x68E360 (r30, second batch: a block-local copy, an if chain, the state's declared type). Was (r30, the last 2 rows: the client loads state once as a dword before the 0x36 test): spellings of the weapons arm under the every-path mode (e8: residue 2 with the if / else sounds). Was: the gauge mode assigned on every path of the switch (mode = 0 in each else / break; VC6 cross-jumps the zero stores into the client's one xor eax, eax) in place of goto have, on the ternary base and with the if / else sounds: e7 showed the mode's structure moves the sclient / data order"
+ADDRESS = 0x68E360
+W = TAB * 4 + 'SoundLibrary::Play_2D_Sound(on ? "shortcut_activate_weapon.wav" : "shortcut_deactivate_weapon.wav", 2);' + NL
+DV = TAB * 4 + 'SoundLibrary::Play_2D_Sound(on ? "shortcut_activate_ability_sn_1.wav" : "shortcut_deactivate_ability.wav", 2);' + NL
+def ie(a, b):
+    return TAB * 4 + 'if (on) SoundLibrary::Play_2D_Sound("%s", 2); else SoundLibrary::Play_2D_Sound("%s", 2);' % (a, b) + NL
+IE = [(W, ie("shortcut_activate_weapon.wav", "shortcut_deactivate_weapon.wav")),
+      (DV, ie("shortcut_activate_ability_sn_1.wav", "shortcut_deactivate_ability.wav"))]
+T2, T3_, T4, T5 = TAB * 2, TAB * 3, TAB * 4, TAB * 5
+WEAPON = (T3_ + "if (!(state & 0x36)) {" + NL + T4 + "mode = (state & 0x800) ? 1 : 2;" + NL + T4 + "goto have;" + NL + T3_ + "}" + NL + T3_ + "break;" + NL)
+DEVICE = (T4 + "if (!(moved & 0x3F8)) {" + NL + T5 + "mode = ((kind & 0x34) != 0) ? 2 : 0;" + NL + T5 + "goto have;" + NL + T4 + "}" + NL + T3_ + "}" + NL + T3_ + "break;" + NL)
+REST = (T2 + "case -1:" + NL + T3_ + "break;" + NL + T2 + "default:" + NL + T3_ + "G_ASSERT(0);" + NL + T3_ + "break;" + NL + TAB + "}" + NL
+        + TAB + "mode = 0;" + NL + "have:" + NL)
+for s in (WEAPON, DEVICE, REST):
+    assert _TEXT.count(s) == 1, s
+def hunks(weapon, device, rest):
+    for old, new in ((WEAPON, weapon), (DEVICE, device), (REST, rest)):
+        assert old.count(NL) == new.count(NL), new
+    return [(WEAPON, weapon), (DEVICE, device), (REST, rest)]
+W_ELSE = T3_ + "if (!(state & 0x36)) {" + NL + T4 + "mode = (state & 0x800) ? 1 : 2;" + NL + T3_ + "} else {" + NL + T4 + "mode = 0; }" + NL + T3_ + "break;" + NL
+D_ELSE = (T4 + "if (!(moved & 0x3F8)) {" + NL + T5 + "mode = ((kind & 0x34) != 0) ? 2 : 0;" + NL + T4 + "} else {" + NL + T5 + "mode = 0; }" + NL
+          + T3_ + "} else { mode = 0; }" + NL + T3_ + "break;" + NL)
+R_ALL = (T2 + "case -1:" + NL + T3_ + "mode = 0; break;" + NL + T2 + "default:" + NL + T3_ + "G_ASSERT(0);" + NL + T3_ + "mode = 0; break;" + NL + TAB + "}" + NL + NL + NL)
+W_TERN = T3_ + "mode = (state & 0x36) ? 0 : ((state & 0x800) ? 1 : 2);" + NL * 4 + T3_ + "break;" + NL
+D_TERN = (T4 + "mode = (moved & 0x3F8) ? 0 : (((kind & 0x34) != 0) ? 2 : 0);" + NL * 4
+          + T3_ + "} else { mode = 0; }" + NL + T3_ + "break;" + NL)
+W_PRE = T3_ + "mode = 0; if (!(state & 0x36)) {" + NL + T4 + "mode = (state & 0x800) ? 1 : 2;" + NL + NL + T3_ + "}" + NL + T3_ + "break;" + NL
+D_PRE = (T4 + "if (!(moved & 0x3F8)) {" + NL + T5 + "mode = ((kind & 0x34) != 0) ? 2 : 0;" + NL + T4 + "} else {" + NL + T5 + "mode = 0; }" + NL
+         + T3_ + "} else { mode = 0; }" + NL + T3_ + "break;" + NL)
+
+def weapon(first, second=""):
+    new = T3_ + first + NL + (T4 + second if second else "") + NL + NL + NL + T3_ + "break;" + NL
+    return IE + hunks(new, D_ELSE, R_ALL)
+STATE = TAB + "unsigned state = data->Get_Item_State(slot);" + NL
+assert _TEXT.count(STATE) == 1
+FORMS = {
+    'w_bits': weapon("{ unsigned bits = state; if (!(bits & 0x36)) {", "mode = (bits & 0x800) ? 1 : 2; } else { mode = 0; } }"),
+    'w_chain': weapon("if (state & 0x36) { mode = 0; } else if (state & 0x800) { mode = 1; } else {", "mode = 2; }"),
+    'w_int': weapon("if (!(state & 0x36)) {", "mode = (state & 0x800) ? 1 : 2; } else { mode = 0; }") + [(STATE, TAB + "int state = data->Get_Item_State(slot);" + NL)],
+    'w_const': weapon("if (!(state & 0x36)) {", "mode = (state & 0x800) ? 1 : 2; } else { mode = 0; }") + [(STATE, TAB + "const unsigned state = data->Get_Item_State(slot);" + NL)],
+    'w_and_both': weapon("if (!(state & 0x36)) {", "mode = ((state & 0x800) != 0) ? 1 : 2; } else { mode = 0; }"),
+    'w_mask': weapon("if (!(state & 0x836 & 0x36)) {", "mode = (state & 0x800) ? 1 : 2; } else { mode = 0; }"),
+    'w_swap_arms': weapon("if (!(state & 0x36)) {", "mode = !(state & 0x800) ? 2 : 1; } else { mode = 0; }"),
+    'w_nested_if': weapon("if (!(state & 0x36)) {", "if (state & 0x800) { mode = 1; } else { mode = 2; } } else { mode = 0; }"),
+    'w_tern_else_first': weapon("mode = (state & 0x36) ? 0 : (state & 0x800) ? 1 : 2;"),
+}
+
+# ===== .work/F1/land2.py (F1, run 2026-12-05; e7-e10 use common2.py = common.py without its goto-form asserts) =====
+"""0x68E360, residue 15 -> 2 (F1): the two sounds as if / else calls (the client's per-arm pushes) and the gauge mode
+assigned on every path of the first switch (no goto have; VC6 cross-jumps the zero stores into one xor eax, eax).
+Line numbers of every assert kept: five of the padding lines above the switch go into it, one blank replaces the label.
+python .work/F1/land2.py           apply to the tree
+(as a trybatch module: FORMS['land2'] is the same hunks)"""
+import sys, os
+NL = chr(10)
+TAB = chr(9)
+FILE = 'app/client/inv_render.cpp'
+ADDRESS = 0x68E360
+SYMBOL = ''
+HYPOTHESIS = "0x68E360: the form to land (if / else sounds, the mode assigned on every path, laid out on the padding lines): residue 2, the file's exact functions kept"
+_TEXT = open(FILE, encoding='utf-8').read()
+T2, T3, T4, T5 = TAB * 2, TAB * 3, TAB * 4, TAB * 5
+def lines(*rows):
+    return "".join(r + NL for r in rows)
+W = T4 + 'SoundLibrary::Play_2D_Sound(on ? "shortcut_activate_weapon.wav" : "shortcut_deactivate_weapon.wav", 2);' + NL
+DV = T4 + 'SoundLibrary::Play_2D_Sound(on ? "shortcut_activate_ability_sn_1.wav" : "shortcut_deactivate_ability.wav", 2);' + NL
+def ie(a, b):
+    return T4 + 'if (on) SoundLibrary::Play_2D_Sound("%s", 2); else SoundLibrary::Play_2D_Sound("%s", 2);' % (a, b) + NL
+PAD = TAB + "int mode;" + NL
+i = _TEXT.index(PAD) + len(PAD)
+j = i
+while _TEXT[j] == NL:
+    j += 1
+BLANKS = j - i
+assert BLANKS >= 5 and _TEXT[j:].startswith(TAB + "switch (type) {" + NL), BLANKS
+OLD_PAD = PAD + NL * BLANKS + TAB + "switch (type) {" + NL
+NEW_PAD = PAD + NL * (BLANKS - 5) + TAB + "switch (type) {" + NL
+WEAPON = lines(T3 + "if (!(state & 0x36)) {", T4 + "mode = (state & 0x800) ? 1 : 2;", T4 + "goto have;", T3 + "}", T3 + "break;")
+NEW_WEAPON = lines(T3 + "if (!(state & 0x36)) {", T4 + "mode = (state & 0x800) ? 1 : 2;", T3 + "} else {", T4 + "mode = 0;", T3 + "}", T3 + "break;")
+DEVICE = lines(T4 + "if (!(moved & 0x3F8)) {", T5 + "mode = ((kind & 0x34) != 0) ? 2 : 0;", T5 + "goto have;", T4 + "}", T3 + "}", T3 + "break;")
+NEW_DEVICE = lines(T4 + "if (!(moved & 0x3F8)) {", T5 + "mode = ((kind & 0x34) != 0) ? 2 : 0;", T4 + "} else {", T5 + "mode = 0;", T4 + "}",
+                   T3 + "} else {", T4 + "mode = 0;", T3 + "}", T3 + "break;")
+REST = lines(T2 + "case -1:", T3 + "break;", T2 + "default:", T3 + "G_ASSERT(0);", T3 + "break;", TAB + "}", TAB + "mode = 0;", "have:")
+NEW_REST = lines(T2 + "case -1:", T3 + "mode = 0;", T3 + "break;", T2 + "default:", T3 + "G_ASSERT(0);", T3 + "mode = 0;", T3 + "break;", TAB + "}", "")
+NOTE_OLD = [l for l in _TEXT.split(NL) if l.startswith("// NOT EXACT: 0x68E360, masked residue 15")]
+assert len(NOTE_OLD) == 1
+NOTE_NEW = ("// NOT EXACT: 0x68E360, masked residue 2 rows (was 15): the sounds are if / else calls (the client pushes each literal in its branch) and the gauge mode is set on "
+            "every path of the switch (one shared xor eax, eax); left, register only: at the weapons' test ours loads state's low byte for 0x36 and the dword again for 0x800, "
+            "the client loads the dword once (mov eax, [state]; test al, 0x36; and eax, 0x800)")
+HUNKS = [(OLD_PAD, NEW_PAD), (WEAPON, NEW_WEAPON), (DEVICE, NEW_DEVICE), (REST, NEW_REST),
+         (W, ie("shortcut_activate_weapon.wav", "shortcut_deactivate_weapon.wav")),
+         (DV, ie("shortcut_activate_ability_sn_1.wav", "shortcut_deactivate_ability.wav")),
+         (NOTE_OLD[0] + NL, NOTE_NEW + NL)]
+assert sum(new.count(NL) - old.count(NL) for old, new in HUNKS) == 0
+for old, new in HUNKS:
+    assert _TEXT.count(old) == 1, old[:60]
+FORMS = {'land2': HUNKS}
+if __name__ == '__main__':
+    s = open(FILE, encoding='utf-8', newline='').read()
+    assert chr(13) not in s
+    for old, new in HUNKS:
+        s = s.replace(old, new)
+    open(FILE, 'w', encoding='utf-8', newline='').write(s)
+    print('applied')
+
+# ===== .work/F1/e11.py (F1, run 2026-12-05; on the landed residue-2 form) =====
+import sys, os
+NL = chr(10); TAB = chr(9)
+FILE = 'app/client/inv_render.cpp'
+ADDRESS = 0x68E360
+SYMBOL = ''
+HYPOTHESIS = "0x68E360 (r30, on the landed residue-2 form): the client loads state as a dword once before the 0x36 test: the front end did not narrow the first test to state's low byte, so state may not be a plain unsigned lvalue there (an enum's promotion, a cast, a by-value parameter of an inline): diagnostics"
+_TEXT = open(FILE, encoding='utf-8').read()
+T3, T4 = TAB * 3, TAB * 4
+STATE = TAB + "unsigned state = data->Get_Item_State(slot);" + NL
+ARM = T3 + "if (!(state & 0x36)) {" + NL + T4 + "mode = (state & 0x800) ? 1 : 2;" + NL + T3 + "} else {" + NL + T4 + "mode = 0;" + NL + T3 + "}" + NL
+HEAD = "// 0x68E360" + NL + "void Unknown68DC20Class::Update_Render(bool force)" + NL
+for s in (STATE, ARM, HEAD):
+    assert _TEXT.count(s) == 1, s
+def arm(a, b):
+    return [(ARM, T3 + a + NL + T4 + b + NL + T3 + "} else {" + NL + T4 + "mode = 0;" + NL + T3 + "}" + NL)]
+def head(text):
+    return [(HEAD, text + NL + "void Unknown68DC20Class::Update_Render(bool force)" + NL)]
+ENUM = head("enum F1StateEnum { F1_STATE_NONE = 0 };")
+FORMS = {
+    'enum': ENUM + [(STATE, TAB + "F1StateEnum state = (F1StateEnum)data->Get_Item_State(slot);" + NL)],
+    'ulong': [(STATE, TAB + "unsigned long state = data->Get_Item_State(slot);" + NL)],
+    'ident': head("static inline unsigned F1_Bits(unsigned bits) { return(bits); }") + arm("if (!(F1_Bits(state) & 0x36)) {", "mode = (F1_Bits(state) & 0x800) ? 1 : 2;"),
+    'helper': head("static inline int F1_Mode(unsigned bits) { if (bits & 0x36) return(0); return((bits & 0x800) ? 1 : 2); }")
+              + [(ARM, T3 + "mode = F1_Mode(state);" + NL * 5)],
+    'helper_bool': head("static inline bool F1_Blocked(unsigned bits) { return((bits & 0x36) != 0); }") + arm("if (!F1_Blocked(state)) {", "mode = (state & 0x800) ? 1 : 2;"),
+}
+
+# ===== .work/F1/e12.py (F1, run 2026-12-05; on the landed residue-2 form) =====
+import sys, os
+sys.path.insert(0, os.path.join(os.getcwd(), '.work', 'F1'))
+from common2 import *
+import common2 as common
+_TEXT = common._TEXT
+HYPOTHESIS = "0x68E360 (r30 on the landed residue-2 form: e5's natural tail / type spellings again, now that the mode is set on every path). Was: the if / else sounds (the client's per-arm pushes, r36 near exact) with natural spellings of the rest of the tail and of type / mode: which one brings the allocation back (sclient edi, zero register ebp)"
+ADDRESS = 0x68E360
+def line(prefix):
+    hits = [l for l in common._SRC if l.startswith(prefix)]
+    assert len(hits) == 1, (prefix, len(hits))
+    return hits[0] + NL
+TYPE = line(TAB + "int type = item ? item->ItemType : -1;")
+ON = line(TAB + "bool on = (state & 1) != 0; bool was")
+FIRST = line(TAB + "if (FirstUpdate && was != on) {")
+SI_ON = line(TAB + "Set_Indicator(on != 0, OnIndicator);")
+SI_AMMO = line(TAB + "Set_Indicator((Unknown80 & 8) == 8, OutOfAmmoIndicator);")
+UPD = line(TAB + "bool update = force;")
+RET = line(TAB + "if ((!device || Unknown84 == moved) && !update) {")
+CHG = line(TAB + "if (Unknown80 != state) {")
+WRONG = line(TAB * 2 + "wrong = ((Unknown80 >> 1) & 1) != 0;")
+READY = line(TAB * 2 + "ready = (Unknown80 & 0x680) == 0;")
+FLAGSREADY = line(TAB * 2 + "ready = (flags == 0 && ReadyTime == _Zero);")
+def one(old, new):
+    assert new.count(NL) == old.count(NL)
+    return [(old, new)]
+P = {
+    'type_if': one(TYPE, TAB + "int type = -1; if (item) type = item->ItemType;" + NL),
+    'type_ifelse': one(TYPE, TAB + "int type; if (item) type = item->ItemType; else type = -1;" + NL),
+    'type_neg': one(TYPE, TAB + "int type = !item ? -1 : item->ItemType;" + NL),
+    'si_on': one(SI_ON, TAB + "Set_Indicator(on, OnIndicator);" + NL),
+    'si_ammo': one(SI_AMMO, TAB + "Set_Indicator((Unknown80 & 8) != 0, OutOfAmmoIndicator);" + NL),
+    'si_ammo_state': one(SI_AMMO, TAB + "Set_Indicator((state & 8) == 8, OutOfAmmoIndicator);" + NL),
+    'first_nested': one(FIRST, TAB + "if (FirstUpdate) if (was != on) {" + NL),
+    'wrong_and': one(WRONG, TAB * 2 + "wrong = (Unknown80 & 2) != 0;" + NL),
+    'ready_not': one(READY, TAB * 2 + "ready = !(Unknown80 & 0x680);" + NL),
+    'flags_if': one(FLAGSREADY, TAB * 2 + "if (flags == 0 && ReadyTime == _Zero) ready = true;" + NL),
+    'chg_or': one(CHG, TAB + "if (state != Unknown80) {" + NL),
+}
+FORMS = dict(P)
+
+# ===== .work/F1/e13.py (F1, run 2026-12-05; on the landed residue-2 form) =====
+import sys, os
+NL = chr(10); TAB = chr(9)
+FILE = 'app/client/inv_render.cpp'
+ADDRESS = 0x68E360
+SYMBOL = ''
+HYPOTHESIS = "0x68E360 (r30 on the landed residue-2 form): the 0x800 use as the fall-through of the 0x36 test in the IL (one extended block, so the dword load is shared): the zero path as an early break instead of an else"
+_TEXT = open(FILE, encoding='utf-8').read()
+T3, T4, T5 = TAB * 3, TAB * 4, TAB * 5
+def lines(*rows):
+    return "".join(r + NL for r in rows)
+ARM = lines(T3 + "if (!(state & 0x36)) {", T4 + "mode = (state & 0x800) ? 1 : 2;", T3 + "} else {", T4 + "mode = 0;", T3 + "}", T3 + "break;")
+DEV = lines(T3 + "if (data->Get_Effect_Usage(slot) & 5) {", T4 + "device = true;", T4 + "if (data->Get_Effect_Targets(slot) & 0x44) {", T5 + "Unknown70 = data->Get_Effect_Range(slot);", T4 + "}",
+            T4 + "if (!(moved & 0x3F8)) {", T5 + "mode = ((kind & 0x34) != 0) ? 2 : 0;", T4 + "} else {", T5 + "mode = 0;", T4 + "}", T3 + "} else {", T4 + "mode = 0;", T3 + "}", T3 + "break;")
+for s in (ARM, DEV):
+    assert _TEXT.count(s) == 1, s
+def pad(new, old):
+    assert new.count(NL) <= old.count(NL), new
+    return new + NL * (old.count(NL) - new.count(NL))
+def arm(*rows):
+    return [(ARM, pad(lines(*rows), ARM))]
+def dev(*rows):
+    return [(DEV, pad(lines(*rows), DEV))]
+EARLY_W = arm(T3 + "if (state & 0x36) {", T4 + "mode = 0;", T4 + "break;", T3 + "}", T3 + "mode = (state & 0x800) ? 1 : 2;", T3 + "break;")
+EARLY_D = dev(T3 + "if (!(data->Get_Effect_Usage(slot) & 5)) {", T4 + "mode = 0;", T4 + "break;", T3 + "}", T3 + "device = true;",
+              T3 + "if (data->Get_Effect_Targets(slot) & 0x44) {", T4 + "Unknown70 = data->Get_Effect_Range(slot);", T3 + "}",
+              T3 + "if (moved & 0x3F8) {", T4 + "mode = 0;", T4 + "break;", T3 + "}", T3 + "mode = ((kind & 0x34) != 0) ? 2 : 0;", T3 + "break;")
+FORMS = {
+    'w_break': EARLY_W,
+    'd_break': EARLY_D,
+    'wd_break': EARLY_W + EARLY_D,
+    'w_break_zero_first': arm(T3 + "mode = 0;", T3 + "if (state & 0x36) {", T4 + "break;", T3 + "}", T3 + "mode = (state & 0x800) ? 1 : 2;", T3 + "break;"),
+    'w_tern_break': arm(T3 + "if (state & 0x36) { mode = 0; break; }", T3 + "mode = ((state & 0x800) != 0) ? 1 : 2;", T3 + "break;"),
+}
+
+# ===== .work/F1/e14.py (F1, run 2026-12-05; on the landed residue-2 form) =====
+import sys, os
+NL = chr(10); TAB = chr(9)
+FILE = 'app/client/inv_render.cpp'
+ADDRESS = 0x68E360
+SYMBOL = ''
+HYPOTHESIS = "0x68E360 (r30, diagnostic): the client's one dword load of state in eax, the register the mode ends in: the state copied into a function-scope local (the mode itself, or a bits local declared with the others) before the two tests"
+_TEXT = open(FILE, encoding='utf-8').read()
+T3, T4 = TAB * 3, TAB * 4
+def lines(*rows):
+    return "".join(r + NL for r in rows)
+ARM = lines(T3 + "if (!(state & 0x36)) {", T4 + "mode = (state & 0x800) ? 1 : 2;", T3 + "} else {", T4 + "mode = 0;", T3 + "}", T3 + "break;")
+MODE = TAB + "int mode;" + NL
+assert _TEXT.count(ARM) == 1 and _TEXT.count(MODE) == 1
+def arm(*rows):
+    new = lines(*rows)
+    return [(ARM, new + NL * (ARM.count(NL) - new.count(NL)))]
+FORMS = {
+    'mode_temp': arm(T3 + "mode = state;", T3 + "if (!(mode & 0x36)) {", T4 + "mode = (mode & 0x800) ? 1 : 2;", T3 + "} else { mode = 0; }", T3 + "break;"),
+    'mode_temp_tern': arm(T3 + "mode = state;", T3 + "mode = (mode & 0x36) ? 0 : ((mode & 0x800) ? 1 : 2);", T3 + "break;"),
+    'bits_fn': [(MODE, TAB + "int mode; unsigned bits;" + NL)] + arm(T3 + "bits = state;", T3 + "if (!(bits & 0x36)) {", T4 + "mode = (bits & 0x800) ? 1 : 2;", T3 + "} else { mode = 0; }", T3 + "break;"),
+    'mode_masked': arm(T3 + "mode = state & 0x836;", T3 + "if (!(mode & 0x36)) {", T4 + "mode = (mode & 0x800) ? 1 : 2;", T3 + "} else { mode = 0; }", T3 + "break;"),
+}
+
+# ===== .work/F1/e15.py (F1, run 2026-12-05; on the landed residue-2 form) =====
+import sys, os
+NL = chr(10); TAB = chr(9)
+FILE = 'app/client/inv_render.cpp'
+ADDRESS = 0x68E360
+SYMBOL = ''
+HYPOTHESIS = "0x68E360 (r30): the 0x36 test as separate flag tests VC6 merges (more uses of state before the merge). Was (r30, diagnostic): the client's one dword load of state in eax, the register the mode ends in: the state copied into a function-scope local (the mode itself, or a bits local declared with the others) before the two tests"
+_TEXT = open(FILE, encoding='utf-8').read()
+T3, T4 = TAB * 3, TAB * 4
+def lines(*rows):
+    return "".join(r + NL for r in rows)
+ARM = lines(T3 + "if (!(state & 0x36)) {", T4 + "mode = (state & 0x800) ? 1 : 2;", T3 + "} else {", T4 + "mode = 0;", T3 + "}", T3 + "break;")
+MODE = TAB + "int mode;" + NL
+assert _TEXT.count(ARM) == 1 and _TEXT.count(MODE) == 1
+def arm(*rows):
+    new = lines(*rows)
+    return [(ARM, new + NL * (ARM.count(NL) - new.count(NL)))]
+FORMS = {
+    'sc2': arm(T3 + "if (!(state & 0x30) && !(state & 6)) {", T4 + "mode = (state & 0x800) ? 1 : 2;", T3 + "} else { mode = 0; }", T3 + "break;"),
+    'sc4': arm(T3 + "if (!(state & 2) && !(state & 4) && !(state & 0x10) && !(state & 0x20)) {", T4 + "mode = (state & 0x800) ? 1 : 2;", T3 + "} else { mode = 0; }", T3 + "break;"),
+    'sc4or': arm(T3 + "if ((state & 2) || (state & 4) || (state & 0x10) || (state & 0x20)) {", T4 + "mode = 0;", T3 + "} else { mode = (state & 0x800) ? 1 : 2; }", T3 + "break;"),
+    'bitor': arm(T3 + "if (!((state & 2) | (state & 4) | (state & 0x10) | (state & 0x20))) {", T4 + "mode = (state & 0x800) ? 1 : 2;", T3 + "} else { mode = 0; }", T3 + "break;"),
+    'sc2or': arm(T3 + "if ((state & 6) || (state & 0x30)) {", T4 + "mode = 0;", T3 + "} else { mode = (state & 0x800) ? 1 : 2; }", T3 + "break;"),
+}
+
+# ===== .work/F1/land3.py (F1, run 2026-12-05; on the landed residue-2 form) =====
+"""0x68E360: two code-identical natural spellings on the landed form (e12: identical to base): Set_Indicator(on, ...) and the wrong-target bit as a mask."""
+FILE = 'app/client/inv_render.cpp'
+TAB = chr(9); NL = chr(10)
+s = open(FILE, encoding='utf-8', newline='').read()
+def sub(old, new):
+    global s
+    assert s.count(old) == 1, old
+    s = s.replace(old, new)
+sub(TAB + "Set_Indicator(on != 0, OnIndicator);" + NL, TAB + "Set_Indicator(on, OnIndicator);" + NL)
+sub(TAB * 2 + "wrong = ((Unknown80 >> 1) & 1) != 0;" + NL, TAB * 2 + "wrong = (Unknown80 & 2) != 0;" + NL)
+open(FILE, 'w', encoding='utf-8', newline='').write(s)
+print('applied')
+
