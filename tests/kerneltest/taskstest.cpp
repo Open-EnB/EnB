@@ -23,6 +23,7 @@
 #include "..\..\..\app\client\tasks\tsk_smovie.h"
 #include "..\..\..\app\client\tasks\tsk_menu.h"
 #include "..\..\..\app\client\tasks\tsk_login.h"
+#include "..\..\..\app\client\client_lego_impl.h"	// ClientLegoImplClass (the stand-ins below)
 #include "ww3d.h"
 
 extern unsigned int Clock;
@@ -152,7 +153,6 @@ bool Unknown_5FAE70() { return false; }
 bool Unknown_5FAD50() { return false; }
 void Fail_If_Report(const char *expr, const char *, int line) { fprintf(Out, "fail_if %s (line %d)\n", expr, line); }
 // client_lego_impl.cpp's bone maps (tsk_smovie.cpp calls them; declared as far as these stand-ins need)
-// (ClientLegoImplClass itself: client_lego_impl.h, which the task headers now include)
 void ClientLegoImplClass::Init_Bone_Maps(const std::string &ini) { fprintf(Out, "load assets %s\n", ini.c_str()); }
 void ClientLegoImplClass::Shutdown_Bone_Maps(void) { fprintf(Out, "free assets\n"); }
 
