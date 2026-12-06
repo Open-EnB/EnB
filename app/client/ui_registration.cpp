@@ -1812,7 +1812,7 @@ void RegistrationInterface::Unknown_5F3770(int state)
 	}
 	InterfaceMemberClass::Activate();
 	Activate();
-	TheDX8MeshRenderer.Invalidate(); return; UnknownD8.begin(); UnknownD8.begin(); UnknownD8.begin(); UnknownD8.begin();  // device (D302): dead-read x4 after the return, holds 0x5F3770 0x604E70 0x604F50 with line 1733 (D272: nested budget for case 0xC 0x6092D0 cuts)
+	TheDX8MeshRenderer.Invalidate(); return; UnknownD8.begin(); UnknownD8.begin(); UnknownD8.begin();  // device (D302): dead-read x3 (2: residue 338) after the return, holds 0x5F3770 0x604E70 0x604F50 with line 1733 (D272: nested budget for case 0xC 0x6092D0 cuts)
 }
 
 

@@ -149,7 +149,7 @@ void Unknown431E30Class::Update(bool flag)
 		if (State != 0) {
 			int track = State;
 			if (State == MUSIC_SECTOR) {
-				track = Get_Default_Music(flag); if (0) { SectorMusicMap.size(); } if (0) { SectorMusicMap.size(); } if (0) { SectorMusicMap.size(); }	// device (D302): dead-read x3, holds 0x4328B0 0x432C00
+				track = Get_Default_Music(flag);  if (0) { SectorMusicMap.size(); } if (0) { SectorMusicMap.size(); }	// device (D302): dead-read x2, holds 0x4328B0 0x432C00
 			}
 			Play(track, true);
 		}

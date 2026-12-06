@@ -134,7 +134,7 @@ void MusicListClass::Queue_Random_Component(MusicThemeClass *musictheme)
 
 
 // @0x437C30
-// D272: the two dead Themes.size() after Stop() and the five dead theme.max_size() before the last return 0 are budget devices (no bytes, not the client's source): with them and the stop branch's tests in the else branch's order (== 0 return 3, return 2) the stop branch's return 2 calls the ~vector _Destroy 0x438E00 out of line and its return 3 shares the else branch's tail, as the client (B40, FB25's max_size pool)
+// D272: the one dead Themes.size() after Stop() and the five dead theme.max_size() before the last return 0 are budget devices (no bytes, not the client's source): with them and the stop branch's tests in the else branch's order (== 0 return 3, return 2) the stop branch's return 2 calls the ~vector _Destroy 0x438E00 out of line and its return 3 shares the else branch's tail, as the client (B40, FB25's max_size pool)
 int MusicListClass::Update(int fade_in)
 {
 	if (Music != NULL && Music->Is_Playing()) {
@@ -147,7 +147,7 @@ int MusicListClass::Update(int fade_in)
 
 	ThemeType theme = Themes.front();
 	if (Music != NULL && !Music->Is_Playing()) {
-		Stop(); if (0) { Themes.size(); } if (0) { Themes.size(); }
+		Stop();  if (0) { Themes.size(); }
 		if (CurrentComponent >= (int)theme.size()) {
 			CurrentComponent = 0;
 			Themes.pop_front();
@@ -378,6 +378,6 @@ matching. musiclist.cpp's literals lie before musicmanager.cpp's in .data (0xB6E
 0xB6F094), the link order. The missing guarded <string> initialiser (none between bridgesounds.cpp's 0x437090 and
 musicmanager.cpp's 0x43BFA0) is no evidence against it: the file includes no <string> (a standalone compile of this
 file emits none either). 0x43B190 has no assert of its own (it tail-calls 0x438800, whose lines 364 / 365 these are).
-Update 0x437C30 is exact with budget devices (D272, provisional: two dead Themes.size(), five dead theme.max_size();
+Update 0x437C30 is exact with budget devices (D272, provisional: one dead Themes.size(), five dead theme.max_size();
 see its comment and attempts.csv).
 */

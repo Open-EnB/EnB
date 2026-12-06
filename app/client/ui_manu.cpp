@@ -902,13 +902,13 @@ void ManufacturingInterface::Unknown_5B2BD0(bool force)  // NAME 1 neutral [forc
 					for (i = 0; i < count; i++) {
 						Unknown98C[i] = Is_Category_Empty(tree, i);
 					}
-					tree->Unknown084[0]->Unknown1A8.size(); break;	// device (D302): dead-read, holds 0x5B2BD0 (with case 1's four)
+					tree->Unknown084[0]->Unknown1A8.size(); break;	// device (D302): dead-read, holds 0x5B2BD0 (case 1's four were free)
 				case 1: { int a = Unknown0B80[0];
 					count = tree->Unknown084[a]->Unknown1A8.size();
 					for (i = 0; i < count; i++) {
 						Unknown98C[i] = Is_Subcategory_Empty(tree, a, i);
 					}
-					tree->Unknown084[0]->Unknown1A8.size(); tree->Unknown084[0]->Unknown1A8.size(); tree->Unknown084[0]->Unknown1A8.size(); tree->Unknown084[0]->Unknown1A8.size(); break; }	// device (D302): dead-read x4, holds 0x5B2BD0 (with case 0's one; != NULL / == false test shapes in it and its inlined checks change nothing, D1)
+					break; }
 				case 2: { int a = Unknown0B80[0]; int b = Unknown0B80[1];
 					count = tree->Unknown084[a]->Unknown1A8[b]->Unknown230.size();
 					for (i = 0; i < count; i++) {
