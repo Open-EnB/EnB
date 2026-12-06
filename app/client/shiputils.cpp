@@ -24,7 +24,7 @@
 #include "..\shared\auth_product.h"
 // No prototype for 0x80FCE0 here (defined below before any use in this file). 0x812390 is a tie-break pair: the order of
 // its multi-material loop's two hoisted mapper loads (0x812F02 / 0x812F06) moves with the count of declarations above it
-void Unknown_80FD10(RenderObjClass *robj, std::vector<ColorizationRegionStruct> &regions, int axis, const Vector3 *skin);
+static void Unknown_80FD10(RenderObjClass *robj, std::vector<ColorizationRegionStruct> &regions, int axis, const Vector3 *skin);
 void Unknown_812390(RenderObjClass *robj, std::vector<ColorizationRegionStruct> &reg_mat_defs, unsigned current_region, int axis,
 	const Vector3 *skin);
 
@@ -139,12 +139,12 @@ static void Unknown_80F020(RenderObjClass *robj, std::vector<ColorizationRegionS
 	}
 }
 
-// 0x80F020 from region 0 with the environment-map manager's axis (+0x10)
-// @0x80EFF0
-void Unknown_80EFF0(RenderObjClass *model, std::vector<ColorizationRegionStruct> &regions, EnvMapManagerClass *unknown)
-{
-	Unknown_80F020(model, regions, 0, unknown->Unknown10);
-}
+
+
+
+
+
+
 #include <stdio.h>
 #include "..\..\wwlib\random.h"
 #include "..\..\wwlib\ini.h"
@@ -286,18 +286,18 @@ static void Unknown_80F250(RenderObjClass *robj, std::vector<ColorizationRegionS
 	}
 }
 
-// The ship's colorization regions onto its model: 0x80F250 from region 0, outside any '~weap' bone (co.cpp's 0x6FCB70)
-// @0x80F220
-void Apply_Ship_Colorization(RenderObjClass *model, std::vector<ColorizationRegionStruct> &regions)	// NAME 2: what it does
-{
-	Unknown_80F250(model, regions, 0, false);
-}
+
+
+
+
+
+
 
 
 // 0x80FD10: a mesh named (after its '.') SHIRT<digit>, ARM<digit> or HEAD... takes region 0, PANT<digit> region 1;
 // anything else that is not a mesh: each sub-object in turn
 // @0x80FD10
-void Unknown_80FD10(RenderObjClass *robj, std::vector<ColorizationRegionStruct> &regions, int axis, const Vector3 *skin)
+static void Unknown_80FD10(RenderObjClass *robj, std::vector<ColorizationRegionStruct> &regions, int axis, const Vector3 *skin)
 {
 	FAIL_IF(!robj) {
 		return;
@@ -331,13 +331,13 @@ void Unknown_80FD10(RenderObjClass *robj, std::vector<ColorizationRegionStruct> 
 	}
 }
 
-// 0x80FCE0: 0x80FD10 with the environment-map manager's axis (+0x10)
-// @0x80FCE0
-void Unknown_80FCE0(RenderObjClass *robj, std::vector<ColorizationRegionStruct> &regions,
-	EnvMapManagerClass *env_maps, const Vector3 *skin)
-{
-	Unknown_80FD10(robj, regions, env_maps->Unknown10, skin);
-}
+
+
+
+
+
+
+
 
 
 
@@ -443,27 +443,27 @@ void Unknown_80E8C0(RenderObjClass *model, std::vector<DecalStruct> &decals, Dec
 	Unknown_80EAF0(model, slots, decal_ini);
 }
 
+// 0x80F020 from region 0 with the environment-map manager's axis (+0x10)
+// @0x80EFF0
+void Unknown_80EFF0(RenderObjClass *model, std::vector<ColorizationRegionStruct> &regions, EnvMapManagerClass *unknown)
+{
+	Unknown_80F020(model, regions, 0, unknown->Unknown10);
+}
 
+// The ship's colorization regions onto its model: 0x80F250 from region 0, outside any '~weap' bone (co.cpp's 0x6FCB70)
+// @0x80F220
+void Apply_Ship_Colorization(RenderObjClass *model, std::vector<ColorizationRegionStruct> &regions)	// NAME 2: what it does
+{
+	Unknown_80F250(model, regions, 0, false);
+}
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+// 0x80FCE0: 0x80FD10 with the environment-map manager's axis (+0x10)
+// @0x80FCE0
+void Unknown_80FCE0(RenderObjClass *robj, std::vector<ColorizationRegionStruct> &regions,
+	EnvMapManagerClass *env_maps, const Vector3 *skin)
+{
+	Unknown_80FD10(robj, regions, env_maps->Unknown10, skin);
+}
 
 
 
