@@ -622,66 +622,66 @@ bool StarbaseShipCustomizeInterface::Process_Input(int key)
 static const float Unknown_AF77B4 = 1.0f;	// NAME 1 [Unknown_AF77B4]: neutral (D10); three .rdata 1.0f 0xAF77B4 / 0xAF77B8 / 0xAF77BC read only by 0x61A4D0 (fld, fchs for the negatives): named statics, one per axis
 static const float Unknown_AF77B8 = 1.0f;	// NAME 1 [Unknown_AF77B8]: neutral (D10)
 static const float Unknown_AF77BC = 1.0f;	// NAME 1 [Unknown_AF77BC]: neutral (D10)
-static void Set_Float(float &dst, float value) { dst = value; }	// device (D302): inline-helper, holds 0x61A4D0 0x6209D0; ship_pip.h's ShipPIPClass setters here (the other three callers' form, D28) inline _Min 0x6209D0 into 0x61A4D0's switch (res 21), zeros through them too 93	// NAME 3 agree qwen+sonnet [dst 2, value 2]: neutral (D10)
-static bool Is_Pressed(GadgetClass *gadget) { return LeftStuckOn == gadget || RightStuckOn == gadget; } static bool Is_Pressed_Id(std::map<int, StarbaseShipCustGadgetStruct> &m, int k) { GadgetClass *g = m[k].Gadget; return Is_Pressed(g); }	// NAME 1 neutral [Is_Pressed 1, Is_Pressed_Id 1, gadget 2, m 2, k 2, g 1]: neutral (D10); device (D302): inline-helper, holds 0x61A4D0 0x6209D0
+
+
 
 // @0x61A4D0
 void StarbaseShipCustomizeInterface::Unknown_61A4D0()
 {
-	GadgetClass *gadget;
 
-	if (Is_Pressed_Id(Gadgets, 0x0E)) {
-		Set_Float(ShipPreview->TurnSpeedX, Unknown_AF77B4);
+
+	if (Gadgets[0x0E].Gadget->Is_Held()) {
+		ShipPreview->Set_Turn_Speed_X(Unknown_AF77B4);
 	} else {
 
-		if (Is_Pressed_Id(Gadgets, 0x0D)) {
-			Set_Float(ShipPreview->TurnSpeedX, -Unknown_AF77B4);
+		if (Gadgets[0x0D].Gadget->Is_Held()) {
+			ShipPreview->Set_Turn_Speed_X(-Unknown_AF77B4);
 		} else {
 
-			if (Is_Pressed_Id(Gadgets, 0x0B)) {
-				Set_Float(ShipPreview->TurnSpeedY, Unknown_AF77B4);
+			if (Gadgets[0x0B].Gadget->Is_Held()) {
+				ShipPreview->Set_Turn_Speed_Y(Unknown_AF77B4);
 			} else {
 
-				if (Is_Pressed_Id(Gadgets, 0x0C)) {
-					Set_Float(ShipPreview->TurnSpeedY, -Unknown_AF77B4);
+				if (Gadgets[0x0C].Gadget->Is_Held()) {
+					ShipPreview->Set_Turn_Speed_Y(-Unknown_AF77B4);
 				} else {
-					ShipPreview->TurnSpeedX = 0.0f;
-					ShipPreview->TurnSpeedY = 0.0f;
+					ShipPreview->Set_Turn_Speed_X(0.0f);
+					ShipPreview->Set_Turn_Speed_Y(0.0f);
 				}
 			}
 		}
 	}
-	gadget = Gadgets[0x2B].Gadget;
-	if (Is_Pressed(gadget)) {
-		Set_Float(ShipPreview->PanSpeedX, -Unknown_AF77B8);
+
+	if (Gadgets[0x2B].Gadget->Is_Held()) {
+		ShipPreview->Set_Pan_Speed_X(-Unknown_AF77B8);
 	} else {
-		gadget = Gadgets[0x2A].Gadget;
-		if (Is_Pressed(gadget)) {
-			Set_Float(ShipPreview->PanSpeedX, Unknown_AF77B8);
+
+		if (Gadgets[0x2A].Gadget->Is_Held()) {
+			ShipPreview->Set_Pan_Speed_X(Unknown_AF77B8);
 		} else {
-			gadget = Gadgets[0x2C].Gadget;
-			if (Is_Pressed(gadget)) {
-				Set_Float(ShipPreview->PanSpeedY, -Unknown_AF77B8);
+
+			if (Gadgets[0x2C].Gadget->Is_Held()) {
+				ShipPreview->Set_Pan_Speed_Y(-Unknown_AF77B8);
 			} else {
-				gadget = Gadgets[0x2D].Gadget;
-				if (Is_Pressed(gadget)) {
-					Set_Float(ShipPreview->PanSpeedY, Unknown_AF77B8);
+
+				if (Gadgets[0x2D].Gadget->Is_Held()) {
+					ShipPreview->Set_Pan_Speed_Y(Unknown_AF77B8);
 				} else {
-					ShipPreview->PanSpeedX = 0.0f;
-					ShipPreview->PanSpeedY = 0.0f;
+					ShipPreview->Set_Pan_Speed_X(0.0f);
+					ShipPreview->Set_Pan_Speed_Y(0.0f);
 				}
 			}
 		}
 	}
-	gadget = Gadgets[0x2E].Gadget;
-	if (Is_Pressed(gadget)) {
-		Set_Float(ShipPreview->ZoomSpeed, -Unknown_AF77BC);
+
+	if (Gadgets[0x2E].Gadget->Is_Held()) {
+		ShipPreview->Set_Zoom_Speed(-Unknown_AF77BC);
 	} else {
-		gadget = Gadgets[0x2F].Gadget;
-		if (Is_Pressed(gadget)) {
-			Set_Float(ShipPreview->ZoomSpeed, Unknown_AF77BC);
+
+		if (Gadgets[0x2F].Gadget->Is_Held()) {
+			ShipPreview->Set_Zoom_Speed(Unknown_AF77BC);
 		} else {
-			ShipPreview->ZoomSpeed = 0.0f;
+			ShipPreview->Set_Zoom_Speed(0.0f);
 		}
 	}
 	if (Unknown237) {
@@ -726,19 +726,19 @@ void StarbaseShipCustomizeInterface::Unknown_61A4D0()
 		}
 		SBaseView->Unknown_69F440();
 	}
-	if (SBaseView->Unknown34->Active && !Unknown235) {
+	if (SBaseView->Get_Unknown34()->Is_Active() && !Unknown235) {
 		Unknown235 = true;
 		Enable_Buttons(false);
 		return;
 	}
-	if (!SBaseView->Unknown34->Active && Unknown235) {
+	if (!SBaseView->Get_Unknown34()->Is_Active() && Unknown235) {
 		Unknown235 = false;
 		Enable_Buttons(true);
 		Update_Button_States();
 	}
 
 
-	Gadgets.size(); Gadgets.size(); Gadgets.size(); Gadgets.size(); }	// device (D302): dead-read, holds 0x61A4D0 0x6209D0; D272 budget device: 4 dead Gadgets.size() reads with Is_Pressed_Id on Group 1 and inlined Unknown_61BC50(0) match the client's inline cuts (map::insert out of line at lookups 1..4, _Tree::begin 0x61FBE0 and _Min 0x6209D0 out of line, _Inc inlined)
+}
 
 // @0x61AC20
 void StarbaseShipCustomizeInterface::Enable_Buttons(bool on)	// NAME 5 thunk confirmed; was Unknown_61AC20
