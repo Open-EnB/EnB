@@ -10,7 +10,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 5 | the client names it (a string, RTTI, an assert, `__FILE__`, the thunk order) | 3805 | 644 |
 | 4 | unused | 0 | 0 |
 | 3 | two models agree, and the name follows the conventions | 6132 | 0 |
-| 2 | one namer's description of what it is or does | 9643 | 3074 |
+| 2 | one namer's description of what it is or does | 9647 | 3074 |
 | 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 17332 | 4718 |
 
 ## For review (score 3 and below)
@@ -17772,6 +17772,9 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `percent` | `app/client/cameraeffects.cpp:305` | builder: the 'ShieldPercent' field |
 | 2 | `des_pos` | `app/client/cammod.h:26` | builder: parameter of Update_Camera |
 | 2 | `des_quat` | `app/client/cammod.h:26` | builder: parameter of Update_Camera |
+| 2 | `y` | `app/client/cammod_chase.cpp:159` | builder: the flattened frame's Y axis (Matrix3D::Set's y) and the translation kept |
+| 2 | `y` | `app/client/cammod_chase.cpp:159` | builder: parameter of y |
+| 2 | `pos` | `app/client/cammod_chase.cpp:159` | builder: parameter of y |
 | 2 | `cammod_chase.h` | `app/client/cammod_chase.h:4` | d24: header name from cammod_chase.cpp (D24) |
 | 2 | `des_pos` | `app/client/cammod_chase.h:21` | builder: parameter of Update_Camera |
 | 2 | `des_quat` | `app/client/cammod_chase.h:21` | builder: parameter of Update_Camera |
@@ -21011,6 +21014,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `chars` | `app/client/ui_avsel.cpp:780` | builder |
 | 2 | `chars` | `app/client/ui_avsel.cpp:1042` | builder |
 | 2 | `race` | `app/client/ui_avsel.cpp:1048` | builder: the avatar description's Race |
+| 2 | `it` | `app/client/ui_avsel.cpp:1085` | builder (N14 2026-12-05: the walk's const_iterator declared here stands for the dead size() read that held 0x560160 0x5601B0, D302; code identical) |
 | 2 | `AvatarSelectionInterface` | `app/client/ui_avsel.h:21` | builder: the client's RTTI (0xB7C068: SignalBaseClass::MemberCallback<GadgetClass,AvatarSelectionInterface,...>) |
 | 2 | `Process_Input` | `app/client/ui_avsel.h:27` | d24: override of the NAME 5 virtual |
 | 2 | `BuddyReferralUI` | `app/client/ui_avsel.h:69` | builder: the assert's |
