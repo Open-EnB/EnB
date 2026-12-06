@@ -188,8 +188,8 @@ void Unknown620D20Class::Unknown_6211D0(EnvMapManagerClass *environmentmapmanage
 		} else {
 			half1.Unknown00 = second.Is_Matte ? -2 : -1; half1.Unknown04 = second.Color;
 		}
-		region.first = half0;
-		region.second = half1;
+		region.Primary = half0;
+		region.Secondary = half1;
 		regions.push_back(region);
 	}
 	Unknown_80EFF0(HullModel.Peek(), regions, environmentmapmanager);

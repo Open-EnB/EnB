@@ -17,10 +17,10 @@ ColorizationPacketClass::ColorizationPacketClass(PacketClass *raw)
 	Regions.reserve(count);
 	for (int i = 0; i < count; i++) {
 		ColorizationRegionStruct region;
-		raw->Get_Data(&region.first.Unknown00, sizeof(region.first.Unknown00));
-		raw->Get_Data(&region.first.Unknown04, sizeof(region.first.Unknown04));
-		raw->Get_Data(&region.second.Unknown00, sizeof(region.second.Unknown00));
-		raw->Get_Data(&region.second.Unknown04, sizeof(region.second.Unknown04));
+		raw->Get_Data(&region.Primary.Unknown00, sizeof(region.Primary.Unknown00));
+		raw->Get_Data(&region.Primary.Unknown04, sizeof(region.Primary.Unknown04));
+		raw->Get_Data(&region.Secondary.Unknown00, sizeof(region.Secondary.Unknown00));
+		raw->Get_Data(&region.Secondary.Unknown04, sizeof(region.Secondary.Unknown04));
 		Regions.push_back(region);
 	}
 }
@@ -32,10 +32,10 @@ PacketClass *ColorizationPacketClass::Encode()
 	int count = Regions.size();
 	raw->Add_Data(&count, sizeof(short));
 	for (std::vector<ColorizationRegionStruct>::iterator it = Regions.begin(); it != Regions.end(); ++it) {
-		raw->Add_Data(&it->first.Unknown00, sizeof(it->first.Unknown00));
-		raw->Add_Data(&it->first.Unknown04, sizeof(it->first.Unknown04));
-		raw->Add_Data(&it->second.Unknown00, sizeof(it->second.Unknown00));
-		raw->Add_Data(&it->second.Unknown04, sizeof(it->second.Unknown04));
+		raw->Add_Data(&it->Primary.Unknown00, sizeof(it->Primary.Unknown00));
+		raw->Add_Data(&it->Primary.Unknown04, sizeof(it->Primary.Unknown04));
+		raw->Add_Data(&it->Secondary.Unknown00, sizeof(it->Secondary.Unknown00));
+		raw->Add_Data(&it->Secondary.Unknown04, sizeof(it->Secondary.Unknown04));
 	}
 	return(raw);
 }
