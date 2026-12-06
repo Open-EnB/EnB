@@ -24,7 +24,6 @@
 
 #include "..\..\wwlib\refcount.h"
 #include "..\shared\gclass.h"
-#include "slist.h"
 
 class UIViewClass;
 class INIClass;
@@ -35,21 +34,6 @@ class InputDispatcherClass;  // sclient.h's: the views' +0x04 (the input dispatc
 class InterfaceStaticSortListClass;  // interface_static_sort_list.cpp's: the views' scene's +0x9C ('ssl')
 class InterfaceMemberClass;
 class SignalMap; class GlobalErrorPacketClass;  // pkglobalerror.h's: slot +0x78's argument
-struct InterfaceGadgetEntryStruct;  // intrlist.cpp's list entry
-
-// What InterfaceMemberClass holds at +0x64 (0x0C bytes, constructor 0x686FA0; intrlist.cpp's functions), as far as ui_group.cpp calls it
-class InterfaceUnknown64Class  // NAME 1: neutral (D10)
-{
-public:
-	InterfaceUnknown64Class();																// 0x686FA0
-	~InterfaceUnknown64Class();																// 0x686FD0
-	void Activate(InputDispatcherClass *dispatcher, RefCountClass *handler, InterfaceMemberClass *parent);	// 0x6871D0 (activated: the view's dispatcher, +0x70, +0x78)  // NAME 3 agree qwen+sonnet [dispatcher 1 neutral, handler 1 neutral, parent 1 neutral]; was Unknown_6871D0: what intrface.cpp passes
-	void Unknown_6872A0(InputDispatcherClass *dispatcher, InterfaceMemberClass *parent);			// 0x6872A0 (deactivated)  // NAME 1 neutral [dispatcher 1, parent 1]: what intrface.cpp passes
-	void Unknown_687360(UIViewClass *view);													// 0x687360 (onto a new view)  // NAME 1 [view]: what intrface.cpp passes
-	void Unknown_6870E0(GadgetClass *gadget, int id, UIViewClass *view, bool active, bool unknown);	// 0x6870E0: the gadget put in (ui_group.cpp: an id, the view, 1, 1)  // NAME 1 [gadget, id, view, active, unknown]: the entry's members (stored as bytes)
-	void Remove_Gadget(GadgetClass *gadget);												// 0x687150: the gadget taken out (before its delete)  // NAME 3 agree qwen+sonnet [gadget 1 neutral]; was Unknown_687150: what ui_group.cpp passes
-	SList<InterfaceGadgetEntryStruct> List;								// +0x00 (table 0xAFC8DC: 0x6870E0 Add_Head, 0x687150 Remove)  // NAME 1: its type
-};
 
 class KeysSavedEvent;
 
@@ -62,7 +46,7 @@ class SceneClass;
 
 #include "control_key_list.h"	// ControlKeyListClass (+0x4C)
 
-#include "intrlist.h"	// InterfaceUnknown58Class (+0x58)
+#include "intrlist.h"	// InterfaceUnknown58Class (+0x58), InterfaceUnknown64Class (+0x64)
 
 class InterfaceKeyHandlerClass;
 
