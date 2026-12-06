@@ -469,7 +469,7 @@ typedef SignalBaseClass::MemberCallback<GadgetClass, AvatarCreationInterface, vo
 
 static int UIAvatrEnvMaps[3] = { 100003, 100004, 100002 };	// 0xB7B128: the environment maps' base asset by race  // NAME 1: neutral (D10)
 
-// The tutorial lines through Get_Instance() and two dead Peek_Model() after the second palette site (D272) send both palette models' ~RefCountPtr out as
+// The tutorial lines through Get_Instance() and Create_Peek in Unknown_Set_Palette send both palette models' ~RefCountPtr out as
 // 0x5543C0 / 0x554478; the +0x1BC pair's inline constructor holds the AvatarDescriptionClass this / EH state after +0x1C0 as the client
 // 0x553AF0
 AvatarCreationInterface::AvatarCreationInterface(UIViewClass *view, LayerClass &layer, bool keep) :
