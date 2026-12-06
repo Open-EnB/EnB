@@ -78,7 +78,7 @@ public:
 
 	const char *Get_Item_Text(unsigned index) { return(index < Items.size() ? Items[index].c_str() : ""); }	// (inline: 0x57AC70, 0x57AD50)  // NAME 3 agree qwen+sonnet: describes what it does
 	const char *Get_Selected_Text() { return(Selected < Items.size() ? Items[Selected].c_str() : ""); }	// the selected item's text: the client's inlined copies (0x569A00, 0x5D0620) test the size before reading Selected  // NAME 3 agree qwen+sonnet: what it returns
-	void Update_Text_Field();	// (inline: 0x57AC70, 0x57AD50; ui_combobox.cpp defines it: it needs the text gadget)  // NAME 3 agree qwen+sonnet; was Show_Selected: describes what it does
+	// (the text field is set inline at four sites: 0x57AC70, 0x57AD50)
 
 	UIMeshClass *Mesh;									// +0x84 ('Combo00', or the style's)  // NAME 2: its type and use
 	int AttachBone;										// +0x88 (the model's bone the mesh sits on: G_ASSERT 'AttachBone' l.310)  // NAME 2 builder: the assert's
