@@ -1241,7 +1241,7 @@ AuxDataClass *ClientObjectClass::Unknown_Create_Aux_Root(int type, int unknown)	
 	}
 	return 0;
 }
-
+#include "shiputils.h"	// Apply_Ship_Colorization, Update_Damage_Particles, Update_Blood_Particles
 #include "..\shared\auxdata\aux_item.h"	// Ship.Inventory.Cargo.N (0x6FA150): the item family's constructor
 
 #include "..\shared\auxdata\aux_buff.h"	// Ship.BuffArray.N.Elements.N (0x707430): the buff family's constructor
@@ -1735,7 +1735,7 @@ void ClientObjectClass::Unknown_6FCB20(bool visible)
 
 
 
-#include "shiputils.h"	// Apply_Ship_Colorization, Update_Damage_Particles, Update_Blood_Particles
+
 // a field that is set (+0x70 not 0), else NULL (auxdata.h's find; the bool copy 0x705450 is out of line in 0x6FCB70)
 
 

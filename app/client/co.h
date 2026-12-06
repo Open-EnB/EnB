@@ -69,7 +69,7 @@ RefCountPtr<ClientLegoRootClass> Unknown_731FA0(ClientObjectClass *object);	// 0
 #include "unknown_73fa60.h"	// Unknown8CClass, co.cpp's +0x8C object (the destructor deletes it through its slot +0x00); UnknownAF0DD0Class
 
 
-void Play_State_Animation(RenderObjClass *model, int state, float unknown);	// shiputils.cpp (cdecl; a float: ui_starbase.cpp's 0x634140 pushes 1.0f)  // NAME 1 [model, state, unknown]: co.cpp passes the model, 1 or 2, and 0
+
 
 class SubPartsPacket;
 class ClientClass;

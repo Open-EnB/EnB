@@ -37,7 +37,7 @@
 #include "ui_attrb_skills.h"
 #include "ui_attrb.h"
 #include "..\shared\auth_product.h"
-
+#include "shiputils.h"	// Play_State_Animation
 
 
 
