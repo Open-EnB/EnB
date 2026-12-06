@@ -1276,7 +1276,7 @@ void ShipCustomizeInterface::Enable_Buttons(bool on)	// NAME 5 thunk confirmed; 
 void ShipCustomizeInterface::Unknown_624AE0(const char *style, bool on)
 {
 	RenderObjClass *model = CharacterView->ViewRObjs[0]; FontSys *font = TheFontManager->Get_Style(style, model);
-	if (font != NULL) { int hidden = !on; if ((bool)(!font->SoundEnabled) != hidden) {
+	if (font != NULL) { int hidden = !on; if ((bool)(!font->SoundEnabled) != hidden) {	// NAME 2 builder [hidden]: desired hidden state (!on)
 		font->Set_Hidden(hidden); }
 	}
 }
