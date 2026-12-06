@@ -9,9 +9,9 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 |---|---|---|---|
 | 5 | the client names it (a string, RTTI, an assert, `__FILE__`, the thunk order) | 3817 | 644 |
 | 4 | unused | 0 | 0 |
-| 3 | two models agree, and the name follows the conventions | 6111 | 0 |
-| 2 | one namer's description of what it is or does | 10087 | 3072 |
-| 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 17118 | 4638 |
+| 3 | two models agree, and the name follows the conventions | 6109 | 0 |
+| 2 | one namer's description of what it is or does | 10099 | 3072 |
+| 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 17119 | 4637 |
 
 ## For review (score 3 and below)
 
@@ -64,63 +64,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `id` | `app/client/acticon.h:46` | the base's |
 | 1 | `ini` | `app/client/acticon.h:46` | the base's |
 | 1 | `section` | `app/client/acticon.h:46` | the base's |
-| 1 | `aux_buff.h` | `app/client/aux_buff.h:8` | provisional file name and placement, D137 (the client's headers are not named by any string) |
-| 1 | `aux_decoration.h` | `app/client/aux_decoration.h:10` | provisional file name and placement, D137 (the client's headers are not named by any string) |
-| 1 | `aux_faction.h` | `app/client/aux_faction.h:11` | provisional file name and placement, D137 (the client's headers are not named by any string) |
-| 1 | `aux_formation.h` | `app/client/aux_formation.h:4` | provisional file name (the client's headers are not named by any string) |
-| 1 | `aux_group.h` | `app/client/aux_group.h:11` | provisional file name and placement, D137 (the client's headers are not named by any string) |
-| 1 | `aux_group_ship.h` | `app/client/aux_group_ship.h:7` | provisional file name and placement, D137 (the client's headers are not named by any string) |
-| 1 | `aux_harvestable.h` | `app/client/aux_harvestable.h:6` | provisional file name and placement, D137 (the client's headers are not named by any string) |
-| 1 | `aux_harvestable_player.h` | `app/client/aux_harvestable_player.h:8` | provisional file name and placement, D137 (the client's headers are not named by any string) |
-| 1 | `aux_item.h` | `app/client/aux_item.h:9` | provisional file name and placement, D137 (the client's headers are not named by any string) |
-| 1 | `aux_lego.h` | `app/client/aux_lego.h:9` | provisional file name and placement, D137 (the client's headers are not named by any string) |
-| 1 | `aux_manu.h` | `app/client/aux_manu.h:9` | provisional file name and placement, D137 (the client's headers are not named by any string) |
-| 1 | `UnknownB0122CEnum` | `app/client/aux_manu.h:31` | untagged neutral name |
-| 1 | `UnknownB013ECEnum` | `app/client/aux_manu.h:96` | untagged neutral name |
-| 1 | `UnknownB01394Enum` | `app/client/aux_manu.h:97` | untagged neutral name |
-| 1 | `UnknownB0133CEnum` | `app/client/aux_manu.h:99` | untagged neutral name |
-| 1 | `aux_mission.h` | `app/client/aux_mission.h:10` | provisional file name and placement, D137 (the client's headers are not named by any string) |
-| 1 | `aux_player.h` | `app/client/aux_player.h:9` | provisional file name and placement, D137 (the client's headers are not named by any string) |
-| 1 | `UnknownSendRootClass` | `app/client/aux_player.h:30` | untagged neutral name |
-| 1 | `aux_roots.h` | `app/client/aux_roots.h:8` | provisional file name and placement, D137 (the client's headers are not named by any string) |
-| 1 | `unknown` | `app/client/aux_roots.h:26` | neutral: parameter of DeltaStarbaseClass |
-| 1 | `unknown` | `app/client/aux_roots.h:42` | neutral: parameter of PlanetAuxDataClass |
-| 1 | `unknown` | `app/client/aux_roots.h:58` | neutral: parameter of HulkAuxDataClass |
-| 1 | `Unknown420` | `app/client/aux_roots.h:91` | neutral (D10): a member, not a field of the tree |
-| 1 | `Unknown424` | `app/client/aux_roots.h:92` | neutral (D10): a member, not a field of the tree |
-| 1 | `Unknown428` | `app/client/aux_roots.h:93` | neutral (D10): a member, not a field of the tree |
-| 1 | `unknown` | `app/client/aux_roots.h:142` | neutral: parameter of GateAuxDataClass |
-| 1 | `aux_roots_buff.h` | `app/client/aux_roots_buff.h:7` | provisional file name and placement, D137 (the client's headers are not named by any string) |
-| 1 | `aux_roots_faction.h` | `app/client/aux_roots_faction.h:4` | provisional file name, D137 (the client's headers are not named by any string) |
-| 1 | `aux_roots_group.h` | `app/client/aux_roots_group.h:5` | provisional file name (the client's headers are not named by any string) |
-| 1 | `aux_roots_hull.h` | `app/client/aux_roots_hull.h:6` | provisional file name (the client's headers are not named by any string) |
-| 1 | `UnknownSendRootClass` | `app/client/aux_roots_hull.h:26` | untagged neutral name |
-| 1 | `unknown` | `app/client/aux_roots_hull.h:29` | untagged neutral name |
-| 1 | `aux_roots_item.h` | `app/client/aux_roots_item.h:6` | provisional file name (the client's headers are not named by any string) |
-| 1 | `aux_roots_lego.h` | `app/client/aux_roots_lego.h:6` | provisional file name, D137 (the client's headers are not named by any string) |
-| 1 | `aux_roots_mission.h` | `app/client/aux_roots_mission.h:6` | provisional file name (the client's headers are not named by any string) |
-| 1 | `aux_roots_player.h` | `app/client/aux_roots_player.h:6` | provisional file name (the client's headers are not named by any string) |
-| 1 | `UnknownSendRootClass` | `app/client/aux_roots_player.h:106` | untagged neutral name |
-| 1 | `aux_roots_send.h` | `app/client/aux_roots_send.h:6` | provisional file name and placement, D137 (the client's headers are not named by any string) |
-| 1 | `unknown` | `app/client/aux_roots_send.h:21` | neutral: parameter of HullPreviewAuxDataClass::HullPreviewAuxDataClass |
-| 1 | `UnknownSendRootClass` | `app/client/aux_roots_send.h:22` | untagged neutral name |
-| 1 | `aux_roots_ship.h` | `app/client/aux_roots_ship.h:12` | provisional file name and placement, D137 (the client's headers are not named by any string) |
-| 1 | `Unknown2390` | `app/client/aux_roots_ship.h:166` | neutral (D10): a member, not a field of the tree |
-| 1 | `Unknown2394` | `app/client/aux_roots_ship.h:167` | neutral (D10): a member, not a field of the tree |
-| 1 | `Unknown2398` | `app/client/aux_roots_ship.h:168` | neutral (D10): a member, not a field of the tree |
-| 1 | `aux_roots_skill.h` | `app/client/aux_roots_skill.h:6` | provisional file name (the client's headers are not named by any string) |
-| 1 | `aux_roots_types.h` | `app/client/aux_roots_types.h:6` | provisional file name (the client's headers are not named by any string) |
-| 1 | `Unknown_Hex_String` | `app/client/aux_roots_types.h:30` | untagged neutral name |
-| 1 | `UnknownB0122CEnum` | `app/client/aux_roots_types.h:66` | untagged neutral name |
-| 1 | `UnknownB0133CEnum` | `app/client/aux_roots_types.h:67` | untagged neutral name |
-| 1 | `UnknownB01394Enum` | `app/client/aux_roots_types.h:68` | untagged neutral name |
-| 1 | `UnknownB013ECEnum` | `app/client/aux_roots_types.h:69` | untagged neutral name |
-| 1 | `aux_shake.h` | `app/client/aux_shake.h:9` | provisional file name and placement, D137 (the client's headers are not named by any string) |
-| 1 | `Unknown9C` | `app/client/aux_shake.h:29` | neutral (D10): a member, not a field of the tree |
-| 1 | `aux_ship.h` | `app/client/aux_ship.h:8` | provisional file name and placement, D137 (the client's headers are not named by any string) |
-| 1 | `aux_ship_player.h` | `app/client/aux_ship_player.h:9` | provisional file name and placement, D137 (the client's headers are not named by any string) |
-| 1 | `aux_shipinv.h` | `app/client/aux_shipinv.h:7` | provisional file name and placement, D137 (the client's headers are not named by any string) |
-| 1 | `aux_skill.h` | `app/client/aux_skill.h:9` | provisional file name and placement, D137 (the client's headers are not named by any string) |
 | 1 | `Unknown_B9CD28` | `app/client/avatar.cpp:34` | neutral (D10) |
 | 1 | `Unknown_B9CD30` | `app/client/avatar.cpp:37` | neutral (D10) |
 | 1 | `Unknown_B9CD38` | `app/client/avatar.cpp:38` | neutral (D10) |
@@ -2805,13 +2748,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_BE67D8` | `app/client/fonttexture.cpp:17` | untagged neutral name |
 | 1 | `Unknown_6D8DC0` | `app/client/fonttexture.cpp:90` | untagged neutral name |
 | 1 | `unknown` | `app/client/fonttexture.cpp:90` | untagged neutral name |
-| 1 | `Unknown09C` | `app/client/formula_entry.h:14` | neutral |
-| 1 | `Unknown120` | `app/client/formula_entry.h:15` | neutral |
-| 1 | `Unknown124` | `app/client/formula_entry.h:16` | neutral |
-| 1 | `Unknown1A8` | `app/client/formula_entry.h:17` | neutral |
-| 1 | `UIManuListClass` | `app/client/formula_entry.h:23` | neutral (D10) |
-| 1 | `UIManuComponentsClass` | `app/client/formula_entry.h:30` | neutral (D10) |
-| 1 | `UIManuTechLevelFilterClass` | `app/client/formula_entry.h:37` | neutral (D10) |
 | 1 | `UnknownE20` | `app/client/frameint.cpp:193` | untagged neutral name |
 | 1 | `Unknown_Get_Textures_Applied_Last_Frame` | `app/client/frameint.cpp:226` | untagged neutral name |
 | 1 | `Unknown14EC` | `app/client/frameint.cpp:251` | untagged neutral name |
@@ -7525,7 +7461,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `UIAvatarCustTurn` | `app/client/ui_avatar_cust.cpp:379` | neutral (D10) |
 | 1 | `UIAvatarCustTilt` | `app/client/ui_avatar_cust.cpp:380` | neutral (D10) |
 | 1 | `UIAvatarCustRise` | `app/client/ui_avatar_cust.cpp:381` | neutral (D10) |
-| 1 | `UIAvatarCustCallbackClass` | `app/client/ui_avatar_cust.cpp:384` | neutral (D10) |
 | 1 | `Unknown0AC` | `app/client/ui_avatar_cust.cpp:389` | untagged neutral name |
 | 1 | `Unknown0B0` | `app/client/ui_avatar_cust.cpp:390` | untagged neutral name |
 | 1 | `Unknown_30` | `app/client/ui_avatar_cust.cpp:391` | untagged neutral name |
@@ -7567,7 +7502,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_5513E0` | `app/client/ui_avatar_cust.cpp:524` | untagged neutral name |
 | 1 | `Unknown_780810` | `app/client/ui_avatar_cust.cpp:526` | untagged neutral name |
 | 1 | `Unknown_84` | `app/client/ui_avatar_cust.cpp:528` | untagged neutral name |
-| 1 | `Unknown_54DC20` | `app/client/ui_avatar_cust.cpp:529` | untagged neutral name |
+| 1 | `Unknown_54EE40` | `app/client/ui_avatar_cust.cpp:529` | untagged neutral name |
 | 1 | `Unknown_54DFE0` | `app/client/ui_avatar_cust.cpp:535` | untagged neutral name |
 | 1 | `Unknown_551520` | `app/client/ui_avatar_cust.cpp:543` | untagged neutral name |
 | 1 | `Unknown_551C80` | `app/client/ui_avatar_cust.cpp:544` | untagged neutral name |
@@ -7602,6 +7537,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown2C_0A` | `app/client/ui_avatar_cust.cpp:703` | untagged neutral name |
 | 1 | `Unknown_5859A0` | `app/client/ui_avatar_cust.cpp:704` | untagged neutral name |
 | 1 | `Unknown_54FFC0` | `app/client/ui_avatar_cust.cpp:709` | untagged neutral name |
+| 1 | `Unknown_54DC20` | `app/client/ui_avatar_cust.cpp:727` | untagged neutral name |
 | 1 | `Unknown_54F6F0` | `app/client/ui_avatar_cust.cpp:805` | untagged neutral name |
 | 1 | `Unknown_54E3C0` | `app/client/ui_avatar_cust.cpp:831` | untagged neutral name |
 | 1 | `Unknown_550550` | `app/client/ui_avatar_cust.cpp:862` | untagged neutral name |
@@ -7615,7 +7551,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_74C530` | `app/client/ui_avatar_cust.cpp:964` | untagged neutral name |
 | 1 | `Unknown_74C3B0` | `app/client/ui_avatar_cust.cpp:965` | untagged neutral name |
 | 1 | `Unknown_6435E0` | `app/client/ui_avatar_cust.cpp:968` | untagged neutral name |
-| 1 | `Unknown_54EE40` | `app/client/ui_avatar_cust.cpp:974` | untagged neutral name |
 | 1 | `Unknown_54EE80` | `app/client/ui_avatar_cust.cpp:983` | untagged neutral name |
 | 1 | `UIAvatrUnknown2ECStruct` | `app/client/ui_avatar_cust.cpp:998` | untagged neutral name |
 | 1 | `Unknown_585D10` | `app/client/ui_avatar_cust.cpp:1000` | untagged neutral name |
@@ -7871,7 +7806,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `UIAvatrRaces` | `app/client/ui_avatr.cpp:1160` | neutral (D10) |
 | 1 | `UIAvatrUnknown2ECStruct` | `app/client/ui_avatr.cpp:1174` | untagged neutral name |
 | 1 | `Unknown_585D10` | `app/client/ui_avatr.cpp:1176` | untagged neutral name |
-| 1 | `Unknown_55BAC0_Model` | `app/client/ui_avatr.cpp:1305` | neutral: (D10). device (D302): dead-read x2 (inline layer), holds 0x55BAC0; 0x55BAC0's inline layer over 0x497300; the two dead Num_Refs() reads are a budget device (D272, provisional: not known to be the client's): with them the third temporary's and the model's ~RefCountPtr stay out of line as the client's (0x40E2D2), with one or none the third temporary's is inline (attempts.py show 0x55BAC0) |
 | 1 | `Unknown_77E9D0` | `app/client/ui_avatr.cpp:1418` | untagged neutral name |
 | 1 | `Unknown18` | `app/client/ui_avatr.cpp:1452` | untagged neutral name |
 | 1 | `Unknown_77FC20` | `app/client/ui_avatr.cpp:1456` | untagged neutral name |
@@ -8031,7 +7965,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_588A70` | `app/client/ui_avsel.cpp:472` | untagged neutral name |
 | 1 | `Unknown_5C` | `app/client/ui_avsel.cpp:487` | untagged neutral name |
 | 1 | `Unknown1CC` | `app/client/ui_avsel.cpp:492` | untagged neutral name |
-| 1 | `Unknown_67AE60` | `app/client/ui_avsel.cpp:498` | untagged neutral name |
+| 1 | `Unknown_55F680` | `app/client/ui_avsel.cpp:497` | untagged neutral name |
 | 1 | `Unknown_8C` | `app/client/ui_avsel.cpp:512` | untagged neutral name |
 | 1 | `Unknown_67B270` | `app/client/ui_avsel.cpp:525` | untagged neutral name |
 | 1 | `Unknown_55FBB0` | `app/client/ui_avsel.cpp:540` | untagged neutral name |
@@ -8040,6 +7974,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_67AEA0` | `app/client/ui_avsel.cpp:609` | untagged neutral name |
 | 1 | `Unknown_67ADD0` | `app/client/ui_avsel.cpp:619` | untagged neutral name |
 | 1 | `Unknown_88` | `app/client/ui_avsel.cpp:626` | untagged neutral name |
+| 1 | `Unknown_67AE60` | `app/client/ui_avsel.cpp:631` | untagged neutral name |
 | 1 | `Unknown001D` | `app/client/ui_avsel.cpp:648` | untagged neutral name |
 | 1 | `Unknown_67B2B0` | `app/client/ui_avsel.cpp:682` | untagged neutral name |
 | 1 | `Unknown_5890B0` | `app/client/ui_avsel.cpp:689` | untagged neutral name |
@@ -8054,7 +7989,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_6D0A70` | `app/client/ui_avsel.cpp:1070` | untagged neutral name |
 | 1 | `Unknown58` | `app/client/ui_avsel.cpp:1092` | untagged neutral name |
 | 1 | `Unknown54` | `app/client/ui_avsel.cpp:1096` | untagged neutral name |
-| 1 | `Unknown_55F680` | `app/client/ui_avsel.cpp:1119` | untagged neutral name |
 | 1 | `Unknown_B08CAC` | `app/client/ui_avsel.cpp:1170` | untagged neutral name |
 | 1 | `Unknown_B08CBC` | `app/client/ui_avsel.cpp:1170` | untagged neutral name |
 | 1 | `Unknown_B08CC0` | `app/client/ui_avsel.cpp:1170` | untagged neutral name |
@@ -9550,6 +9484,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown30` | `app/client/ui_jobs.cpp:668` | untagged neutral name |
 | 1 | `Unknown00` | `app/client/ui_jobs.cpp:669` | untagged neutral name |
 | 1 | `Unknown_6D87D0` | `app/client/ui_jobs.cpp:832` | untagged neutral name |
+| 1 | `for` | `app/client/ui_jobs.cpp:880` | neutral: loop iterator |
 | 1 | `ui_jobs.h` | `app/client/ui_jobs.h:4` | provisional header name for ui_jobs.cpp |
 | 1 | `UIJobsInfoStruct` | `app/client/ui_jobs.h:22` | neutral (D10) |
 | 1 | `Unknown04` | `app/client/ui_jobs.h:24` | untagged neutral name |
@@ -10146,6 +10081,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_5BB4F0` | `app/client/ui_missn.cpp:136` | untagged neutral name |
 | 1 | `Unknown_5C5330` | `app/client/ui_missn.cpp:194` | untagged neutral name |
 | 1 | `Unknown1298` | `app/client/ui_missn.cpp:230` | untagged neutral name |
+| 1 | `Unknown_5C68C0` | `app/client/ui_missn.cpp:239` | untagged neutral name |
 | 1 | `Unknown_5C6610` | `app/client/ui_missn.cpp:255` | untagged neutral name |
 | 1 | `Unknown_588A70` | `app/client/ui_missn.cpp:276` | untagged neutral name |
 | 1 | `Unknown_5C66D0` | `app/client/ui_missn.cpp:279` | untagged neutral name |
@@ -10155,7 +10091,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_Strip_Tags` | `app/client/ui_missn.cpp:455` | untagged neutral name |
 | 1 | `Unknown_744560` | `app/client/ui_missn.cpp:542` | untagged neutral name |
 | 1 | `Unknown_5890B0` | `app/client/ui_missn.cpp:669` | untagged neutral name |
-| 1 | `Unknown_5C68C0` | `app/client/ui_missn.cpp:704` | untagged neutral name |
 | 1 | `Unknown_5C6960` | `app/client/ui_missn.cpp:719` | untagged neutral name |
 | 1 | `ui_missn.h` | `app/client/ui_missn.h:4` | provisional header name for ui_missn.cpp |
 | 1 | `MAX_GADGETS` | `app/client/ui_missn.h:26` | the constructor clears 5 (+0xD8..+0xE8) |
@@ -11180,7 +11115,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown270` | `app/client/ui_registration.cpp:552` | untagged neutral name |
 | 1 | `Unknown578` | `app/client/ui_registration.cpp:552` | untagged neutral name |
 | 1 | `Unknown34` | `app/client/ui_registration.cpp:553` | untagged neutral name |
-| 1 | `Unknown_6D0A70` | `app/client/ui_registration.cpp:556` | untagged neutral name |
 | 1 | `Unknown_5FB0C0` | `app/client/ui_registration.cpp:633` | untagged neutral name |
 | 1 | `Unknown88` | `app/client/ui_registration.cpp:641` | untagged neutral name |
 | 1 | `RegistrationUnknown5A8Struct` | `app/client/ui_registration.cpp:648` | untagged neutral name |
@@ -11235,6 +11169,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_5F9EB0` | `app/client/ui_registration.cpp:1747` | untagged neutral name |
 | 1 | `Unknown_5F9C90` | `app/client/ui_registration.cpp:1761` | untagged neutral name |
 | 1 | `Unknown_5FAC90` | `app/client/ui_registration.cpp:1787` | untagged neutral name |
+| 1 | `Unknown_6D0A70` | `app/client/ui_registration.cpp:1864` | untagged neutral name |
 | 1 | `Unknown_5F89F0` | `app/client/ui_registration.cpp:1883` | untagged neutral name |
 | 1 | `Unknown_67A8D0` | `app/client/ui_registration.cpp:1912` | untagged neutral name |
 | 1 | `Unknown_5F8A90` | `app/client/ui_registration.cpp:1931` | untagged neutral name |
@@ -11759,6 +11694,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_61D230` | `app/client/ui_ship_cust.cpp:332` | untagged neutral name |
 | 1 | `Unknown_61B580` | `app/client/ui_ship_cust.cpp:341` | untagged neutral name |
 | 1 | `Unknown_61DBF0` | `app/client/ui_ship_cust.cpp:389` | untagged neutral name |
+| 1 | `Unknown_61AD30` | `app/client/ui_ship_cust.cpp:413` | untagged neutral name |
 | 1 | `Unknown_88` | `app/client/ui_ship_cust.cpp:427` | untagged neutral name |
 | 1 | `Unknown_8C` | `app/client/ui_ship_cust.cpp:431` | untagged neutral name |
 | 1 | `Unknown_AF77B4` | `app/client/ui_ship_cust.cpp:622` | neutral (D10); three .rdata 1.0f 0xAF77B4 / 0xAF77B8 / 0xAF77BC read only by 0x61A4D0 (fld, fchs for the negatives): named statics, one per axis |
@@ -11768,7 +11704,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_61F690` | `app/client/ui_ship_cust.cpp:725` | untagged neutral name |
 | 1 | `Unknown_69F440` | `app/client/ui_ship_cust.cpp:727` | untagged neutral name |
 | 1 | `Get_Unknown34` | `app/client/ui_ship_cust.cpp:729` | untagged neutral name |
-| 1 | `Unknown_61AD30` | `app/client/ui_ship_cust.cpp:763` | untagged neutral name |
 | 1 | `Unknown_61ADA0` | `app/client/ui_ship_cust.cpp:772` | untagged neutral name |
 | 1 | `Unknown_496AE0` | `app/client/ui_ship_cust.cpp:775` | untagged neutral name |
 | 1 | `Unknown_621790` | `app/client/ui_ship_cust.cpp:807` | untagged neutral name |
@@ -12483,6 +12418,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_63DCD0` | `app/client/ui_starbase.cpp:2528` | untagged neutral name |
 | 1 | `Unknown_7885D0` | `app/client/ui_starbase.cpp:2717` | untagged neutral name |
 | 1 | `Unknown_63CA50` | `app/client/ui_starbase.cpp:2762` | untagged neutral name |
+| 1 | `Get_Unknown64` | `app/client/ui_starbase.cpp:2795` | untagged neutral name |
 | 1 | `Unknown_63D060` | `app/client/ui_starbase.cpp:2830` | untagged neutral name |
 | 1 | `Unknown_645DC0` | `app/client/ui_starbase.cpp:2983` | untagged neutral name |
 | 1 | `Unknown_5658B0` | `app/client/ui_starbase.cpp:2999` | untagged neutral name |
@@ -12865,10 +12801,11 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_81F6A0` | `app/client/ui_verb.cpp:270` | untagged neutral name |
 | 1 | `Unknown_81F610` | `app/client/ui_verb.cpp:294` | untagged neutral name |
 | 1 | `Unknown_496AE0` | `app/client/ui_verb.cpp:402` | untagged neutral name |
-| 1 | `Unknown64` | `app/client/ui_verb.cpp:405` | untagged neutral name |
+| 1 | `Get_Unknown64` | `app/client/ui_verb.cpp:405` | untagged neutral name |
 | 1 | `Unknown_6870E0` | `app/client/ui_verb.cpp:405` | untagged neutral name |
 | 1 | `Unknown2C_06` | `app/client/ui_verb.cpp:406` | untagged neutral name |
 | 1 | `Verb_Count` | `app/client/ui_verb.cpp:440` | neutral (D10): one inline layer over size(), so Set_Client_Object's first Clear_Buttons copy calls size() (0x659BF0) as the client does |
+| 1 | `Unknown64` | `app/client/ui_verb.cpp:446` | untagged neutral name |
 | 1 | `Unknown_5B9930` | `app/client/ui_verb.cpp:451` | untagged neutral name |
 | 1 | `Unknown_5B9830` | `app/client/ui_verb.cpp:452` | untagged neutral name |
 | 1 | `UIVerbButtonClass` | `app/client/ui_verb.h:23` | neutral (D10) |
@@ -15706,6 +15643,63 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `relationship.h` | `app/packets/relationship.h:13` | neutral, what it declares (D10) |
 | 1 | `Unknown1C` | `app/shared/attrib_dir_collective.cpp:33` | untagged neutral name |
 | 1 | `Unknown1C` | `app/shared/attrib_dir_collective.h:53` | neutral placeholder (D10) |
+| 1 | `aux_buff.h` | `app/shared/auxdata/aux_buff.h:8` | provisional file name and placement, D137 (the client's headers are not named by any string) |
+| 1 | `aux_decoration.h` | `app/shared/auxdata/aux_decoration.h:10` | provisional file name and placement, D137 (the client's headers are not named by any string) |
+| 1 | `aux_faction.h` | `app/shared/auxdata/aux_faction.h:11` | provisional file name and placement, D137 (the client's headers are not named by any string) |
+| 1 | `aux_formation.h` | `app/shared/auxdata/aux_formation.h:4` | provisional file name (the client's headers are not named by any string) |
+| 1 | `aux_group.h` | `app/shared/auxdata/aux_group.h:11` | provisional file name and placement, D137 (the client's headers are not named by any string) |
+| 1 | `aux_group_ship.h` | `app/shared/auxdata/aux_group_ship.h:7` | provisional file name and placement, D137 (the client's headers are not named by any string) |
+| 1 | `aux_harvestable.h` | `app/shared/auxdata/aux_harvestable.h:6` | provisional file name and placement, D137 (the client's headers are not named by any string) |
+| 1 | `aux_harvestable_player.h` | `app/shared/auxdata/aux_harvestable_player.h:8` | provisional file name and placement, D137 (the client's headers are not named by any string) |
+| 1 | `aux_item.h` | `app/shared/auxdata/aux_item.h:9` | provisional file name and placement, D137 (the client's headers are not named by any string) |
+| 1 | `aux_lego.h` | `app/shared/auxdata/aux_lego.h:9` | provisional file name and placement, D137 (the client's headers are not named by any string) |
+| 1 | `aux_manu.h` | `app/shared/auxdata/aux_manu.h:9` | provisional file name and placement, D137 (the client's headers are not named by any string) |
+| 1 | `UnknownB0122CEnum` | `app/shared/auxdata/aux_manu.h:31` | untagged neutral name |
+| 1 | `UnknownB013ECEnum` | `app/shared/auxdata/aux_manu.h:96` | untagged neutral name |
+| 1 | `UnknownB01394Enum` | `app/shared/auxdata/aux_manu.h:97` | untagged neutral name |
+| 1 | `UnknownB0133CEnum` | `app/shared/auxdata/aux_manu.h:99` | untagged neutral name |
+| 1 | `aux_mission.h` | `app/shared/auxdata/aux_mission.h:10` | provisional file name and placement, D137 (the client's headers are not named by any string) |
+| 1 | `aux_player.h` | `app/shared/auxdata/aux_player.h:9` | provisional file name and placement, D137 (the client's headers are not named by any string) |
+| 1 | `UnknownSendRootClass` | `app/shared/auxdata/aux_player.h:30` | untagged neutral name |
+| 1 | `aux_roots.h` | `app/shared/auxdata/aux_roots.h:8` | provisional file name and placement, D137 (the client's headers are not named by any string) |
+| 1 | `unknown` | `app/shared/auxdata/aux_roots.h:26` | neutral: parameter of DeltaStarbaseClass |
+| 1 | `unknown` | `app/shared/auxdata/aux_roots.h:42` | neutral: parameter of PlanetAuxDataClass |
+| 1 | `unknown` | `app/shared/auxdata/aux_roots.h:58` | neutral: parameter of HulkAuxDataClass |
+| 1 | `Unknown420` | `app/shared/auxdata/aux_roots.h:91` | neutral (D10): a member, not a field of the tree |
+| 1 | `Unknown424` | `app/shared/auxdata/aux_roots.h:92` | neutral (D10): a member, not a field of the tree |
+| 1 | `Unknown428` | `app/shared/auxdata/aux_roots.h:93` | neutral (D10): a member, not a field of the tree |
+| 1 | `unknown` | `app/shared/auxdata/aux_roots.h:142` | neutral: parameter of GateAuxDataClass |
+| 1 | `aux_roots_buff.h` | `app/shared/auxdata/aux_roots_buff.h:7` | provisional file name and placement, D137 (the client's headers are not named by any string) |
+| 1 | `aux_roots_faction.h` | `app/shared/auxdata/aux_roots_faction.h:4` | provisional file name, D137 (the client's headers are not named by any string) |
+| 1 | `aux_roots_group.h` | `app/shared/auxdata/aux_roots_group.h:5` | provisional file name (the client's headers are not named by any string) |
+| 1 | `aux_roots_hull.h` | `app/shared/auxdata/aux_roots_hull.h:6` | provisional file name (the client's headers are not named by any string) |
+| 1 | `UnknownSendRootClass` | `app/shared/auxdata/aux_roots_hull.h:26` | untagged neutral name |
+| 1 | `unknown` | `app/shared/auxdata/aux_roots_hull.h:29` | untagged neutral name |
+| 1 | `aux_roots_item.h` | `app/shared/auxdata/aux_roots_item.h:6` | provisional file name (the client's headers are not named by any string) |
+| 1 | `aux_roots_lego.h` | `app/shared/auxdata/aux_roots_lego.h:6` | provisional file name, D137 (the client's headers are not named by any string) |
+| 1 | `aux_roots_mission.h` | `app/shared/auxdata/aux_roots_mission.h:6` | provisional file name (the client's headers are not named by any string) |
+| 1 | `aux_roots_player.h` | `app/shared/auxdata/aux_roots_player.h:6` | provisional file name (the client's headers are not named by any string) |
+| 1 | `UnknownSendRootClass` | `app/shared/auxdata/aux_roots_player.h:106` | untagged neutral name |
+| 1 | `aux_roots_send.h` | `app/shared/auxdata/aux_roots_send.h:6` | provisional file name and placement, D137 (the client's headers are not named by any string) |
+| 1 | `unknown` | `app/shared/auxdata/aux_roots_send.h:21` | neutral: parameter of HullPreviewAuxDataClass::HullPreviewAuxDataClass |
+| 1 | `UnknownSendRootClass` | `app/shared/auxdata/aux_roots_send.h:22` | untagged neutral name |
+| 1 | `aux_roots_ship.h` | `app/shared/auxdata/aux_roots_ship.h:12` | provisional file name and placement, D137 (the client's headers are not named by any string) |
+| 1 | `Unknown2390` | `app/shared/auxdata/aux_roots_ship.h:166` | neutral (D10): a member, not a field of the tree |
+| 1 | `Unknown2394` | `app/shared/auxdata/aux_roots_ship.h:167` | neutral (D10): a member, not a field of the tree |
+| 1 | `Unknown2398` | `app/shared/auxdata/aux_roots_ship.h:168` | neutral (D10): a member, not a field of the tree |
+| 1 | `aux_roots_skill.h` | `app/shared/auxdata/aux_roots_skill.h:6` | provisional file name (the client's headers are not named by any string) |
+| 1 | `aux_roots_types.h` | `app/shared/auxdata/aux_roots_types.h:6` | provisional file name (the client's headers are not named by any string) |
+| 1 | `Unknown_Hex_String` | `app/shared/auxdata/aux_roots_types.h:30` | untagged neutral name |
+| 1 | `UnknownB0122CEnum` | `app/shared/auxdata/aux_roots_types.h:66` | untagged neutral name |
+| 1 | `UnknownB0133CEnum` | `app/shared/auxdata/aux_roots_types.h:67` | untagged neutral name |
+| 1 | `UnknownB01394Enum` | `app/shared/auxdata/aux_roots_types.h:68` | untagged neutral name |
+| 1 | `UnknownB013ECEnum` | `app/shared/auxdata/aux_roots_types.h:69` | untagged neutral name |
+| 1 | `aux_shake.h` | `app/shared/auxdata/aux_shake.h:9` | provisional file name and placement, D137 (the client's headers are not named by any string) |
+| 1 | `Unknown9C` | `app/shared/auxdata/aux_shake.h:29` | neutral (D10): a member, not a field of the tree |
+| 1 | `aux_ship.h` | `app/shared/auxdata/aux_ship.h:8` | provisional file name and placement, D137 (the client's headers are not named by any string) |
+| 1 | `aux_ship_player.h` | `app/shared/auxdata/aux_ship_player.h:9` | provisional file name and placement, D137 (the client's headers are not named by any string) |
+| 1 | `aux_shipinv.h` | `app/shared/auxdata/aux_shipinv.h:7` | provisional file name and placement, D137 (the client's headers are not named by any string) |
+| 1 | `aux_skill.h` | `app/shared/auxdata/aux_skill.h:9` | provisional file name and placement, D137 (the client's headers are not named by any string) |
 | 1 | `unknown` | `app/shared/auxdata/auxdata.cpp:28` | neutral: parameter of AuxDataClass::AuxDataClass |
 | 1 | `Unknown9C` | `app/shared/auxdata/auxdata.cpp:28` | untagged neutral name |
 | 1 | `Unknown98` | `app/shared/auxdata/auxdata.cpp:45` | untagged neutral name |
@@ -15771,6 +15765,13 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown78` | `app/shared/auxdata/encode.cpp:588` | untagged neutral name |
 | 1 | `Unknown_04` | `app/shared/auxdata/encode.h:100` | untagged neutral name |
 | 1 | `Unknown_08` | `app/shared/auxdata/encode.h:101` | untagged neutral name |
+| 1 | `Unknown09C` | `app/shared/auxdata/formula_entry.h:14` | neutral |
+| 1 | `Unknown120` | `app/shared/auxdata/formula_entry.h:15` | neutral |
+| 1 | `Unknown124` | `app/shared/auxdata/formula_entry.h:16` | neutral |
+| 1 | `Unknown1A8` | `app/shared/auxdata/formula_entry.h:17` | neutral |
+| 1 | `UIManuListClass` | `app/shared/auxdata/formula_entry.h:23` | neutral (D10) |
+| 1 | `UIManuComponentsClass` | `app/shared/auxdata/formula_entry.h:30` | neutral (D10) |
+| 1 | `UIManuTechLevelFilterClass` | `app/shared/auxdata/formula_entry.h:37` | neutral (D10) |
 | 1 | `Unknown_Set_Size` | `app/shared/auxdata/linearbu.cpp:279` | untagged neutral name |
 | 1 | `Unknown_Set_Size` | `app/shared/auxdata/linearbu.h:44` | untagged neutral name |
 | 1 | `Unknown04` | `app/shared/auxdata/linearbu.h:49` | untagged neutral name |
@@ -16883,12 +16884,12 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `value` | `app/shared/strconv_lib.h:45` | neutral: parameter of Value_To_String |
 | 1 | `value` | `app/shared/strconv_lib.h:46` | neutral: parameter of String_To_Value |
 | 1 | `value` | `app/shared/strconv_lib.h:53` | neutral: parameter of Value_To_String |
-| 1 | `value` | `app/shared/strconv_lib.h:55` | neutral: parameter of Value_To_String |
-| 1 | `value` | `app/shared/strconv_lib.h:56` | neutral: parameter of String_To_Value |
-| 1 | `value` | `app/shared/strconv_lib.h:57` | neutral: parameter of Value_To_String |
-| 1 | `value` | `app/shared/strconv_lib.h:58` | neutral: parameter of String_To_Value |
-| 1 | `value` | `app/shared/strconv_lib.h:59` | neutral: parameter of Value_To_String |
-| 1 | `value` | `app/shared/strconv_lib.h:60` | neutral: parameter of String_To_Value |
+| 1 | `value` | `app/shared/strconv_lib.h:56` | neutral: parameter of Value_To_String |
+| 1 | `value` | `app/shared/strconv_lib.h:57` | neutral: parameter of String_To_Value |
+| 1 | `value` | `app/shared/strconv_lib.h:58` | neutral: parameter of Value_To_String |
+| 1 | `value` | `app/shared/strconv_lib.h:59` | neutral: parameter of String_To_Value |
+| 1 | `value` | `app/shared/strconv_lib.h:60` | neutral: parameter of Value_To_String |
+| 1 | `value` | `app/shared/strconv_lib.h:61` | neutral: parameter of String_To_Value |
 | 1 | `string_value.h` | `app/shared/string_value.h:11` | neutral, what it declares (D10) |
 | 1 | `Unknown_BE39F4` | `app/shared/timer_manager.cpp:6` | neutral (D10) |
 | 1 | `Unknown_4A0F90` | `app/shared/timer_manager.cpp:79` | neutral (D10) |
@@ -17285,6 +17286,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `INI` | `app/audio/starbasesound.h:39` | what it holds |
 | 2 | `SoundWalking` | `app/audio/surfacetypes.cpp:19` | what it holds |
 | 2 | `SoundRunning` | `app/audio/surfacetypes.cpp:20` | what it holds |
+| 2 | `volume` | `app/audio/unknown_431e30.cpp:65` | builder |
 | 2 | `MUSIC_SECTOR` | `app/audio/unknown_431e30.h:21` | State 4 plays the sector's DefaultMusic (Update 0x4328B0) |
 | 2 | `MUSIC_PAUSED` | `app/audio/unknown_431e30.h:22` | CurrentTrack once the fade-out of a pause ends |
 | 2 | `Load_INI` | `app/audio/unknown_431e30.h:27` | what it does |
@@ -17307,87 +17309,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `Bar` | `app/client/acticon.h:33` | ui_cpit.cpp's 'WARP_BAR' |
 | 2 | `ActionClass` | `app/client/acticon.h:43` | action.ini's 'Action%04d' sections |
 | 2 | `filename` | `app/client/acticon.h:52` | builder: parameter of Load_Actions |
-| 2 | `name` | `app/client/aux_buff.h:23` | builder: parameter of DeltaBuffElementContainer::DeltaBuffElementContainer |
-| 2 | `unknown` | `app/client/aux_decoration.h:29` | builder: parameter of DecoAuxDataClass |
-| 2 | `unknown` | `app/client/aux_decoration.h:37` | builder: parameter of DecoAuxDataClass::DecoAuxDataClass |
-| 2 | `name` | `app/client/aux_faction.h:25` | builder: parameter of DeltaFaction::DeltaFaction |
-| 2 | `DeltaReputationContainer::DeltaReputationContainer` | `app/client/aux_faction.h:38` | net7: the class's (its declaration's tag) |
-| 2 | `name` | `app/client/aux_faction.h:38` | builder: parameter of DeltaReputationContainer::DeltaReputationContainer |
-| 2 | `name` | `app/client/aux_group.h:41` | builder: parameter of DeltaGroupContainer::DeltaGroupContainer |
-| 2 | `unknown` | `app/client/aux_harvestable.h:25` | builder: parameter of HarvestableAuxDataClass |
-| 2 | `unknown` | `app/client/aux_harvestable.h:35` | builder: parameter of HarvestableAuxDataClass::HarvestableAuxDataClass |
-| 2 | `name` | `app/client/aux_item.h:24` | builder: parameter of DeltaItemContainer::DeltaItemContainer |
-| 2 | `name` | `app/client/aux_item.h:50` | builder: parameter of DeltaItemEffectContainer::DeltaItemEffectContainer |
-| 2 | `DeltaEquipItemClass::DeltaEquipItemClass` | `app/client/aux_item.h:64` | net7: the class's (Net-7's structure name); the field's name, the base's argument |
-| 2 | `name` | `app/client/aux_item.h:64` | builder: parameter of DeltaEquipItemClass::DeltaEquipItemClass |
-| 2 | `DeltaLegoClass::DeltaLegoClass` | `app/client/aux_lego.h:23` | net7: the class's (Net-7's structure name); the field's name, the base's argument |
-| 2 | `name` | `app/client/aux_lego.h:23` | builder: parameter of DeltaLegoClass::DeltaLegoClass |
-| 2 | `name` | `app/client/aux_manu.h:28` | builder: parameter of ItemSubcategoryData |
-| 2 | `name` | `app/client/aux_manu.h:49` | builder: parameter of ItemCategoryData |
-| 2 | `DeltaPrimaryCategoryClass` | `app/client/aux_manu.h:66` | net7: Net-7 AuxPrimaryCategory confirmed by structure (Net-7 Construct 2 = ours; AuxPrimaryCategories holds PrimaryCategory[2] (Init(0), Init(1)); C# fields = ours (same names, same order)); C# ItemCategoryGroup |
-| 2 | `DeltaPrimaryCategoryClass` | `app/client/aux_manu.h:70` | net7: the class's (Net-7's structure name); the field's name, the base's argument |
-| 2 | `name` | `app/client/aux_manu.h:70` | builder: parameter of DeltaPrimaryCategoryClass |
-| 2 | `name` | `app/client/aux_manu.h:81` | builder: parameter of KnownFormulaData |
-| 2 | `unknown` | `app/client/aux_manu.h:93` | builder: parameter of ManufacturingLabAuxData |
-| 2 | `unknown` | `app/client/aux_manu.h:145` | builder: parameter of ManufacturingLabAuxData::ManufacturingLabAuxData |
-| 2 | `name` | `app/client/aux_mission.h:24` | builder: parameter of DeltaMissionStage::DeltaMissionStage |
-| 2 | `name` | `app/client/aux_mission.h:35` | builder: parameter of DeltaMission::DeltaMission |
-| 2 | `PlayerAuxDataClass::PlayerAuxDataClass` | `app/client/aux_player.h:29` | d24: the class's (its declaration's tag) |
-| 2 | `DeltaStarbaseClass` | `app/client/aux_roots.h:22` | d24: the client's root string "Starbase", Westwood XxxClass (D24); structure = C# StarbaseObject (C# fields = ours (same names, same order)) |
-| 2 | `DeltaStarbaseClass` | `app/client/aux_roots.h:26` | d24: the class's (the client's root string); the base's argument |
-| 2 | `PlanetAuxDataClass` | `app/client/aux_roots.h:42` | d24: the class's (the client's root string); the base's argument |
-| 2 | `HulkAuxDataClass` | `app/client/aux_roots.h:58` | d24: the class's (the client's root string); the base's argument |
-| 2 | `unknown` | `app/client/aux_roots.h:103` | builder: parameter of LightAuxDataClass |
-| 2 | `unknown` | `app/client/aux_roots.h:115` | builder: parameter of LightAuxDataClass::LightAuxDataClass |
-| 2 | `GateAuxDataClass` | `app/client/aux_roots.h:142` | d24: the class's (the client's root string); the base's argument |
-| 2 | `unknown` | `app/client/aux_roots.h:161` | builder: parameter of ComponentAuxDataClass |
-| 2 | `unknown` | `app/client/aux_roots.h:167` | builder: parameter of ComponentAuxDataClass::ComponentAuxDataClass |
-| 2 | `name` | `app/client/aux_roots_buff.h:24` | builder: parameter of DeltaBuffElementContainer |
-| 2 | `DeltaElementsClass` | `app/client/aux_roots_buff.h:34` | net7: Net-7 AuxElements at the same place in the tree, its child count differs (Net-7 Construct 4 children != ours 5) |
-| 2 | `DeltaBuffClass` | `app/client/aux_roots_buff.h:38` | net7: Net-7 AuxBuff confirmed by structure (C# fields = ours (same names, same order); Net-7 Construct 5 children = ours); C# Buff |
-| 2 | `DeltaBuffClass` | `app/client/aux_roots_buff.h:42` | net7: the class's (Net-7's structure name); the field's name, the base's argument |
-| 2 | `name` | `app/client/aux_roots_buff.h:42` | builder: parameter of DeltaBuffClass |
-| 2 | `DeltaBuffsClass` | `app/client/aux_roots_buff.h:65` | net7: Net-7 AuxBuffs at the same place in the tree, its child count differs (Net-7 Construct 16 children != ours 15) |
-| 2 | `name` | `app/client/aux_roots_faction.h:20` | builder: parameter of DeltaFaction |
-| 2 | `name` | `app/client/aux_roots_group.h:24` | builder: parameter of DeltaGroupMember |
-| 2 | `name` | `app/client/aux_roots_group.h:37` | builder: parameter of DeltaGroupContainer |
-| 2 | `Type_Name` | `app/client/aux_roots_hull.h:20` | builder: the pairs' type-name overload (kv_pair.h's Get_Type_Name passes the value) |
-| 2 | `name` | `app/client/aux_roots_item.h:22` | builder: parameter of DeltaItemContainer |
-| 2 | `name` | `app/client/aux_roots_item.h:41` | builder: parameter of DeltaItemEffectContainer |
-| 2 | `DeltaEquipItemClass` | `app/client/aux_roots_item.h:50` | net7: Net-7 AuxEquipItem confirmed by structure (C# fields differ (4 vs 14); Net-7 Construct 14 children = ours); C# EquippedItem |
-| 2 | `DeltaAttachmentClass` | `app/client/aux_roots_lego.h:18` | net7: Net-7 AuxAttachment confirmed by structure (C# fields = ours (same names, same order); Net-7 Construct 4 children = ours); C# LegoAttachment |
-| 2 | `DeltaLegoClass` | `app/client/aux_roots_lego.h:42` | net7: Net-7 AuxLego confirmed by structure (C# fields = ours (same names, same order); Net-7 Construct 2 children = ours); C# ShipLegos |
-| 2 | `name` | `app/client/aux_roots_mission.h:22` | builder: parameter of DeltaMissionStage |
-| 2 | `name` | `app/client/aux_roots_mission.h:33` | builder: parameter of DeltaMission |
-| 2 | `HullPreviewAuxDataClass::HullPreviewAuxDataClass` | `app/client/aux_roots_send.h:21` | d24: the class's (its declaration's tag) |
-| 2 | `name` | `app/client/aux_roots_ship.h:50` | builder: parameter of DeltaStatsContainer |
-| 2 | `unknown` | `app/client/aux_roots_ship.h:114` | builder: parameter of ShipAuxDataClass |
-| 2 | `Add` | `app/client/aux_roots_ship.h:115` | builder |
-| 2 | `child` | `app/client/aux_roots_ship.h:115` | builder: parameter of Add |
-| 2 | `Add` | `app/client/aux_roots_ship.h:116` | builder |
-| 2 | `narrow` | `app/client/aux_roots_ship.h:116` | builder: parameter of Add |
-| 2 | `child` | `app/client/aux_roots_ship.h:116` | builder: parameter of Add |
-| 2 | `unknown` | `app/client/aux_roots_ship.h:188` | builder: parameter of ShipAuxDataClass::ShipAuxDataClass |
-| 2 | `name` | `app/client/aux_roots_skill.h:22` | builder: parameter of DeltaSkill |
-| 2 | `name` | `app/client/aux_roots_skill.h:38` | builder: parameter of DeltaSkillAbility |
-| 2 | `Type_Name` | `app/client/aux_roots_types.h:49` | builder: the pairs' type-name overload |
-| 2 | `Type_Name` | `app/client/aux_roots_types.h:61` | builder: the pairs' type-name overload (kv_pair.h's Get_Type_Name passes the value) |
-| 2 | `Type_Name` | `app/client/aux_roots_types.h:66` | builder: the pairs' type-name overload |
-| 2 | `Type_Name` | `app/client/aux_roots_types.h:67` | builder: the pairs' type-name overload |
-| 2 | `Type_Name` | `app/client/aux_roots_types.h:68` | builder: the pairs' type-name overload |
-| 2 | `Type_Name` | `app/client/aux_roots_types.h:69` | builder: the pairs' type-name overload |
-| 2 | `Type_Name` | `app/client/aux_roots_types.h:88` | builder: the pairs' type-name overload (kv_pair.h's Get_Type_Name passes the value) |
-| 2 | `Type_Name` | `app/client/aux_roots_types.h:92` | builder: strconv_lib.h's type-name overload |
-| 2 | `Type_Name` | `app/client/aux_roots_types.h:117` | builder: the pairs' type-name overload (kv_pair.h's Get_Type_Name passes the value) |
-| 2 | `DeltaShakeContainer::DeltaShakeContainer` | `app/client/aux_shake.h:36` | net7: the class's (Net-7's structure name); the field's name, the base's argument |
-| 2 | `name` | `app/client/aux_shake.h:36` | builder: parameter of DeltaShakeContainer::DeltaShakeContainer |
-| 2 | `DeltaShipInvClass` | `app/client/aux_shipinv.h:21` | net7: Net-7 AuxShipInv confirmed by structure (C# fields = ours (same names, same order); Net-7 Construct 11 children = ours); C# ShipInventory |
-| 2 | `DeltaShipInvClass::DeltaShipInvClass` | `app/client/aux_shipinv.h:40` | net7: the class's (Net-7's structure name); the field's name, the base's argument |
-| 2 | `name` | `app/client/aux_shipinv.h:40` | builder: parameter of DeltaShipInvClass::DeltaShipInvClass |
-| 2 | `name` | `app/client/aux_skill.h:24` | builder: parameter of DeltaSkill::DeltaSkill |
-| 2 | `name` | `app/client/aux_skill.h:45` | builder: parameter of DeltaSkillAbility::DeltaSkillAbility |
-| 2 | `DeltaRPGContainer::DeltaRPGContainer` | `app/client/aux_skill.h:66` | net7: the class's (its declaration's tag) |
-| 2 | `name` | `app/client/aux_skill.h:66` | builder: parameter of DeltaRPGContainer::DeltaRPGContainer |
 | 2 | `delay` | `app/client/avatar.cpp:1618` | builder |
 | 2 | `delay` | `app/client/avatar.cpp:1695` | builder |
 | 2 | `anim` | `app/client/avatar.cpp:1775` | builder: the animation number of the tag |
@@ -17750,6 +17671,9 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `Radius` | `app/client/client_lego_impl.h:158` | what Update_Radius sets |
 | 2 | `Transform` | `app/client/client_lego_impl.h:162` | what Get_Transform returns |
 | 2 | `attachment` | `app/client/client_lego_root.cpp:109` | builder |
+| 2 | `client` | `app/client/client_lego_root.cpp:147` | builder |
+| 2 | `model` | `app/client/client_lego_root.cpp:149` | builder |
+| 2 | `client` | `app/client/client_lego_root.cpp:163` | builder |
 | 2 | `client_lego_root.h` | `app/client/client_lego_root.h:16` | d24: header name assumed from the client's client_lego_root.cpp |
 | 2 | `Object` | `app/client/client_lego_root.h:37` | what it holds |
 | 2 | `Object` | `app/client/client_object_events.h:18` | what it holds |
@@ -18469,6 +18393,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `c` | `app/client/fontdatabase.cpp:693` | builder: the character in hand and the cursor |
 | 2 | `p` | `app/client/fontdatabase.cpp:693` | builder: the character in hand and the cursor |
 | 2 | `index` | `app/client/fontdatabase.cpp:694` | builder: the part being filled |
+| 2 | `option` | `app/client/fontdatabase.cpp:1237` | builder |
 | 2 | `fontdatabase.h` | `app/client/fontdatabase.h:19` | d24: header name assumed from the client's fontdatabase.cpp |
 | 2 | `FontInitStruct` | `app/client/fontdatabase.h:36` | one INIT-n section of fontsys.ini (a screen resolution's fonts) |
 | 2 | `Save_Fonts` | `app/client/fontdatabase.h:56` | what it does |
@@ -18647,7 +18572,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `iface` | `app/client/fontsys_cursor.h:31` | builder: parameter of FontSysCursor |
 | 2 | `line` | `app/client/fontsys_cursor.h:35` | the FAIL_IF's '!line' |
 | 2 | `iface` | `app/client/fontsys_cursor.h:42` | builder: parameter of Unknown_685680 |
-| 2 | `formula_entry.h` | `app/client/formula_entry.h:5` | builder: named after its first class, the plan's canonical name |
 | 2 | `frame_allocs` | `app/client/frameint.cpp:193` | builder: 'Frame: %d (%d)' second |
 | 2 | `frame_count` | `app/client/frameint.cpp:194` | builder: 'Frame: %d (%d)' first |
 | 2 | `malloc_size` | `app/client/frameint.cpp:195` | builder: 'Mallocs' megabytes |
@@ -21066,10 +20990,12 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `avatar` | `app/client/ui_avatr.cpp:1037` | builder |
 | 2 | `model` | `app/client/ui_avatr.cpp:1169` | builder: the render object it peeks |
 | 2 | `model` | `app/client/ui_avatr.cpp:1206` | builder: the render object it peeks |
-| 2 | `robj` | `app/client/ui_avatr.cpp:1305` | builder: parameter of Unknown_55BAC0_Model |
+| 2 | `model` | `app/client/ui_avatr.cpp:1315` | builder: the metal button's render object |
 | 2 | `model` | `app/client/ui_avatr.cpp:1353` | builder: the render object it peeks |
 | 2 | `model` | `app/client/ui_avatr.cpp:1497` | builder |
 | 2 | `model` | `app/client/ui_avatr.cpp:1552` | builder: the render object it peeks |
+| 2 | `old` | `app/client/ui_avatr.cpp:1554` | builder: the description before the switch |
+| 2 | `copy` | `app/client/ui_avatr.cpp:1570` | builder: the description in the other gender |
 | 2 | `model` | `app/client/ui_avatr.cpp:1609` | builder: the render object it peeks |
 | 2 | `model` | `app/client/ui_avatr.cpp:1782` | builder: the render object it peeks |
 | 2 | `model` | `app/client/ui_avatr.cpp:1813` | builder |
@@ -21123,8 +21049,11 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `modifier` | `app/client/ui_chat_panel.cpp:566` | builder |
 | 2 | `size` | `app/client/ui_chat_panel.cpp:1005` | builder: the Channel_Label string option |
 | 2 | `index` | `app/client/ui_chat_panel.cpp:1240` | builder |
+| 2 | `option` | `app/client/ui_chat_panel.cpp:1274` | builder |
 | 2 | `id` | `app/client/ui_chat_panel.cpp:1429` | builder: id the client's AvatarID, avatar holds sclient->Unknown_74C840(id) |
 | 2 | `avatar` | `app/client/ui_chat_panel.cpp:1429` | builder: id the client's AvatarID, avatar holds sclient->Unknown_74C840(id) |
+| 2 | `label` | `app/client/ui_chat_panel.cpp:1496` | builder |
+| 2 | `label` | `app/client/ui_chat_panel.cpp:1505` | builder |
 | 2 | `count` | `app/client/ui_chat_panel.cpp:1513` | builder: the list's count |
 | 2 | `count` | `app/client/ui_chat_panel.cpp:1525` | builder: the list's count |
 | 2 | `count` | `app/client/ui_chat_panel.cpp:1537` | builder: the list's count |
@@ -21182,6 +21111,10 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `vp` | `app/client/ui_chat_window.h:79` | builder: the FAIL_IF's |
 | 2 | `DestBttnText` | `app/client/ui_chat_window.h:89` | builder: the assert's '!DestBttnText' |
 | 2 | `ChatWindowSplitInterface::ChatWindowSplitInterface` | `app/client/ui_chat_window_split.cpp:17` | builder |
+| 2 | `option` | `app/client/ui_chat_window_split.cpp:84` | builder |
+| 2 | `def` | `app/client/ui_chat_window_split.cpp:234` | builder |
+| 2 | `name` | `app/client/ui_chat_window_split.cpp:245` | builder |
+| 2 | `def` | `app/client/ui_chat_window_split.cpp:247` | builder |
 | 2 | `Process_Input` | `app/client/ui_chat_window_split.h:37` | d24: override of the NAME 5 virtual |
 | 2 | `button` | `app/client/ui_cinfo.cpp:62` | builder |
 | 2 | `Process_Input` | `app/client/ui_cinfo.h:25` | d24: InterfaceMemberClass's / override of the NAME 5 virtual |
@@ -21327,6 +21260,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `SelectedBttnTexture` | `app/client/ui_faction.h:33` | builder: the G_ASSERT's (l.143) |
 | 2 | `ui_faction_panel.h` | `app/client/ui_faction_panel.h:17` | d24: header name assumed from the client's ui_faction_panel.cpp |
 | 2 | `Process_Input` | `app/client/ui_faction_panel.h:32` | d24: override of the NAME 5 virtual |
+| 2 | `options` | `app/client/ui_friends.cpp:97` | builder: the option manager instance |
 | 2 | `id` | `app/client/ui_friends.cpp:239` | builder: the client's PlayerID |
 | 2 | `id` | `app/client/ui_friends.cpp:248` | builder: the client's PlayerID |
 | 2 | `id` | `app/client/ui_friends.cpp:450` | builder: the client's PlayerID |
@@ -21548,14 +21482,11 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `Specials` | `app/client/ui_item_examination_specials.h:53` | builder |
 | 2 | `ui_item_examination_title.h` | `app/client/ui_item_examination_title.h:6` | d24: header name assumed from the client's ui_item_examination_title.cpp |
 | 2 | `UI_CLOSED` | `app/client/ui_jobs.cpp:47` | builder: the assert's |
-| 2 | `Refresh_Job_List` | `app/client/ui_jobs.cpp:802` | builder: a layer over 0x5A3AF0 (budget device) |
-| 2 | `self` | `app/client/ui_jobs.cpp:802` | builder: parameter of Refresh_Job_List |
-| 2 | `Refresh_Job_List_After_Delete` | `app/client/ui_jobs.cpp:803` | builder: four dead size() reads cut 0x5A3AF0 out of line (lever (d)) |
-| 2 | `self` | `app/client/ui_jobs.cpp:803` | builder: parameter of Refresh_Job_List_After_Delete |
-| 2 | `where` | `app/client/ui_jobs.cpp:815` | builder |
+| 2 | `job` | `app/client/ui_jobs.cpp:881` | builder: job list entry |
 | 2 | `Type` | `app/client/ui_jobs.h:41` | its style's name |
 | 2 | `Activate` | `app/client/ui_jobs.h:55` | d24: override of the NAME 5 virtual |
 | 2 | `Process_Input` | `app/client/ui_jobs.h:58` | d24: InterfaceMemberClass's / override of the NAME 5 virtual |
+| 2 | `Clear_Selection` | `app/client/ui_jobs.h:80` | builder: resets SelectedIndex and SelectedJobId |
 | 2 | `State` | `app/client/ui_jobs.h:88` | builder: the assert's |
 | 2 | `JobInfo` | `app/client/ui_jobs.h:96` | builder: the FAIL_IF's |
 | 2 | `LineDisplayInterface::LineDisplayInterface` | `app/client/ui_line_display.cpp:160` | builder: the class's constructor |
@@ -21844,6 +21775,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `ad_player` | `app/client/ui_missn.cpp:315` | builder |
 | 2 | `ad_missions` | `app/client/ui_missn.cpp:318` | builder |
 | 2 | `delta_item` | `app/client/ui_missn.cpp:323` | builder |
+| 2 | `count` | `app/client/ui_missn.cpp:576` | builder |
 | 2 | `step` | `app/client/ui_missn.cpp:578` | builder |
 | 2 | `playerid` | `app/client/ui_missn.cpp:693` | builder: the client's PlayerID |
 | 2 | `MISSIONS_PER_PAGE` | `app/client/ui_missn.h:24` | builder: the G_ASSERTs' (l.397, 473, 528); its value from 0x5C4C90's loop |
@@ -25192,6 +25124,86 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `Link` | `app/shared/attrib_dir_collective.h:146` | what it does |
 | 2 | `Detach_Owned_Mods` | `app/shared/attrib_dir_collective.h:147` | what it does |
 | 2 | `Dir` | `app/shared/attrib_dir_collective.h:151` | what it holds |
+| 2 | `unknown` | `app/shared/auxdata/aux_decoration.h:29` | builder: parameter of DecoAuxDataClass |
+| 2 | `unknown` | `app/shared/auxdata/aux_decoration.h:37` | builder: parameter of DecoAuxDataClass::DecoAuxDataClass |
+| 2 | `name` | `app/shared/auxdata/aux_faction.h:25` | builder: parameter of DeltaFaction::DeltaFaction |
+| 2 | `DeltaReputationContainer::DeltaReputationContainer` | `app/shared/auxdata/aux_faction.h:38` | net7: the class's (its declaration's tag) |
+| 2 | `name` | `app/shared/auxdata/aux_faction.h:38` | builder: parameter of DeltaReputationContainer::DeltaReputationContainer |
+| 2 | `name` | `app/shared/auxdata/aux_group.h:41` | builder: parameter of DeltaGroupContainer::DeltaGroupContainer |
+| 2 | `unknown` | `app/shared/auxdata/aux_harvestable.h:25` | builder: parameter of HarvestableAuxDataClass |
+| 2 | `unknown` | `app/shared/auxdata/aux_harvestable.h:35` | builder: parameter of HarvestableAuxDataClass::HarvestableAuxDataClass |
+| 2 | `name` | `app/shared/auxdata/aux_item.h:24` | builder: parameter of DeltaItemContainer::DeltaItemContainer |
+| 2 | `name` | `app/shared/auxdata/aux_item.h:50` | builder: parameter of DeltaItemEffectContainer::DeltaItemEffectContainer |
+| 2 | `DeltaEquipItemClass::DeltaEquipItemClass` | `app/shared/auxdata/aux_item.h:64` | net7: the class's (Net-7's structure name); the field's name, the base's argument |
+| 2 | `name` | `app/shared/auxdata/aux_item.h:64` | builder: parameter of DeltaEquipItemClass::DeltaEquipItemClass |
+| 2 | `DeltaLegoClass::DeltaLegoClass` | `app/shared/auxdata/aux_lego.h:23` | net7: the class's (Net-7's structure name); the field's name, the base's argument |
+| 2 | `name` | `app/shared/auxdata/aux_lego.h:23` | builder: parameter of DeltaLegoClass::DeltaLegoClass |
+| 2 | `name` | `app/shared/auxdata/aux_manu.h:28` | builder: parameter of ItemSubcategoryData |
+| 2 | `name` | `app/shared/auxdata/aux_manu.h:49` | builder: parameter of ItemCategoryData |
+| 2 | `DeltaPrimaryCategoryClass` | `app/shared/auxdata/aux_manu.h:66` | net7: Net-7 AuxPrimaryCategory confirmed by structure (Net-7 Construct 2 = ours; AuxPrimaryCategories holds PrimaryCategory[2] (Init(0), Init(1)); C# fields = ours (same names, same order)); C# ItemCategoryGroup |
+| 2 | `DeltaPrimaryCategoryClass` | `app/shared/auxdata/aux_manu.h:70` | net7: the class's (Net-7's structure name); the field's name, the base's argument |
+| 2 | `name` | `app/shared/auxdata/aux_manu.h:70` | builder: parameter of DeltaPrimaryCategoryClass |
+| 2 | `name` | `app/shared/auxdata/aux_manu.h:81` | builder: parameter of KnownFormulaData |
+| 2 | `unknown` | `app/shared/auxdata/aux_manu.h:93` | builder: parameter of ManufacturingLabAuxData |
+| 2 | `unknown` | `app/shared/auxdata/aux_manu.h:145` | builder: parameter of ManufacturingLabAuxData::ManufacturingLabAuxData |
+| 2 | `name` | `app/shared/auxdata/aux_mission.h:24` | builder: parameter of DeltaMissionStage::DeltaMissionStage |
+| 2 | `name` | `app/shared/auxdata/aux_mission.h:35` | builder: parameter of DeltaMission::DeltaMission |
+| 2 | `PlayerAuxDataClass::PlayerAuxDataClass` | `app/shared/auxdata/aux_player.h:29` | d24: the class's (its declaration's tag) |
+| 2 | `DeltaStarbaseClass` | `app/shared/auxdata/aux_roots.h:22` | d24: the client's root string "Starbase", Westwood XxxClass (D24); structure = C# StarbaseObject (C# fields = ours (same names, same order)) |
+| 2 | `DeltaStarbaseClass` | `app/shared/auxdata/aux_roots.h:26` | d24: the class's (the client's root string); the base's argument |
+| 2 | `PlanetAuxDataClass` | `app/shared/auxdata/aux_roots.h:42` | d24: the class's (the client's root string); the base's argument |
+| 2 | `HulkAuxDataClass` | `app/shared/auxdata/aux_roots.h:58` | d24: the class's (the client's root string); the base's argument |
+| 2 | `unknown` | `app/shared/auxdata/aux_roots.h:103` | builder: parameter of LightAuxDataClass |
+| 2 | `unknown` | `app/shared/auxdata/aux_roots.h:115` | builder: parameter of LightAuxDataClass::LightAuxDataClass |
+| 2 | `GateAuxDataClass` | `app/shared/auxdata/aux_roots.h:142` | d24: the class's (the client's root string); the base's argument |
+| 2 | `unknown` | `app/shared/auxdata/aux_roots.h:161` | builder: parameter of ComponentAuxDataClass |
+| 2 | `unknown` | `app/shared/auxdata/aux_roots.h:167` | builder: parameter of ComponentAuxDataClass::ComponentAuxDataClass |
+| 2 | `name` | `app/shared/auxdata/aux_roots_buff.h:24` | builder: parameter of DeltaBuffElementContainer |
+| 2 | `name` | `app/shared/auxdata/aux_roots_buff.h:35` | builder: parameter of DeltaBuffElementContainer::DeltaBuffElementContainer |
+| 2 | `DeltaElementsClass` | `app/shared/auxdata/aux_roots_buff.h:51` | net7: Net-7 AuxElements at the same place in the tree, its child count differs (Net-7 Construct 4 children != ours 5) |
+| 2 | `DeltaBuffClass` | `app/shared/auxdata/aux_roots_buff.h:55` | net7: Net-7 AuxBuff confirmed by structure (C# fields = ours (same names, same order); Net-7 Construct 5 children = ours); C# Buff |
+| 2 | `DeltaBuffClass` | `app/shared/auxdata/aux_roots_buff.h:59` | net7: the class's (Net-7's structure name); the field's name, the base's argument |
+| 2 | `name` | `app/shared/auxdata/aux_roots_buff.h:59` | builder: parameter of DeltaBuffClass |
+| 2 | `DeltaBuffsClass` | `app/shared/auxdata/aux_roots_buff.h:82` | net7: Net-7 AuxBuffs at the same place in the tree, its child count differs (Net-7 Construct 16 children != ours 15) |
+| 2 | `name` | `app/shared/auxdata/aux_roots_faction.h:20` | builder: parameter of DeltaFaction |
+| 2 | `name` | `app/shared/auxdata/aux_roots_group.h:24` | builder: parameter of DeltaGroupMember |
+| 2 | `name` | `app/shared/auxdata/aux_roots_group.h:37` | builder: parameter of DeltaGroupContainer |
+| 2 | `Type_Name` | `app/shared/auxdata/aux_roots_hull.h:20` | builder: the pairs' type-name overload (kv_pair.h's Get_Type_Name passes the value) |
+| 2 | `name` | `app/shared/auxdata/aux_roots_item.h:22` | builder: parameter of DeltaItemContainer |
+| 2 | `name` | `app/shared/auxdata/aux_roots_item.h:41` | builder: parameter of DeltaItemEffectContainer |
+| 2 | `DeltaEquipItemClass` | `app/shared/auxdata/aux_roots_item.h:50` | net7: Net-7 AuxEquipItem confirmed by structure (C# fields differ (4 vs 14); Net-7 Construct 14 children = ours); C# EquippedItem |
+| 2 | `DeltaAttachmentClass` | `app/shared/auxdata/aux_roots_lego.h:18` | net7: Net-7 AuxAttachment confirmed by structure (C# fields = ours (same names, same order); Net-7 Construct 4 children = ours); C# LegoAttachment |
+| 2 | `DeltaLegoClass` | `app/shared/auxdata/aux_roots_lego.h:42` | net7: Net-7 AuxLego confirmed by structure (C# fields = ours (same names, same order); Net-7 Construct 2 children = ours); C# ShipLegos |
+| 2 | `name` | `app/shared/auxdata/aux_roots_mission.h:22` | builder: parameter of DeltaMissionStage |
+| 2 | `name` | `app/shared/auxdata/aux_roots_mission.h:33` | builder: parameter of DeltaMission |
+| 2 | `HullPreviewAuxDataClass::HullPreviewAuxDataClass` | `app/shared/auxdata/aux_roots_send.h:21` | d24: the class's (its declaration's tag) |
+| 2 | `name` | `app/shared/auxdata/aux_roots_ship.h:50` | builder: parameter of DeltaStatsContainer |
+| 2 | `unknown` | `app/shared/auxdata/aux_roots_ship.h:114` | builder: parameter of ShipAuxDataClass |
+| 2 | `Add` | `app/shared/auxdata/aux_roots_ship.h:115` | builder |
+| 2 | `child` | `app/shared/auxdata/aux_roots_ship.h:115` | builder: parameter of Add |
+| 2 | `Add` | `app/shared/auxdata/aux_roots_ship.h:116` | builder |
+| 2 | `narrow` | `app/shared/auxdata/aux_roots_ship.h:116` | builder: parameter of Add |
+| 2 | `child` | `app/shared/auxdata/aux_roots_ship.h:116` | builder: parameter of Add |
+| 2 | `unknown` | `app/shared/auxdata/aux_roots_ship.h:188` | builder: parameter of ShipAuxDataClass::ShipAuxDataClass |
+| 2 | `name` | `app/shared/auxdata/aux_roots_skill.h:22` | builder: parameter of DeltaSkill |
+| 2 | `name` | `app/shared/auxdata/aux_roots_skill.h:38` | builder: parameter of DeltaSkillAbility |
+| 2 | `Type_Name` | `app/shared/auxdata/aux_roots_types.h:61` | builder: the pairs' type-name overload (kv_pair.h's Get_Type_Name passes the value) |
+| 2 | `Type_Name` | `app/shared/auxdata/aux_roots_types.h:66` | builder: the pairs' type-name overload |
+| 2 | `Type_Name` | `app/shared/auxdata/aux_roots_types.h:67` | builder: the pairs' type-name overload |
+| 2 | `Type_Name` | `app/shared/auxdata/aux_roots_types.h:68` | builder: the pairs' type-name overload |
+| 2 | `Type_Name` | `app/shared/auxdata/aux_roots_types.h:69` | builder: the pairs' type-name overload |
+| 2 | `Type_Name` | `app/shared/auxdata/aux_roots_types.h:88` | builder: the pairs' type-name overload (kv_pair.h's Get_Type_Name passes the value) |
+| 2 | `Type_Name` | `app/shared/auxdata/aux_roots_types.h:92` | builder: strconv_lib.h's type-name overload |
+| 2 | `Type_Name` | `app/shared/auxdata/aux_roots_types.h:117` | builder: the pairs' type-name overload (kv_pair.h's Get_Type_Name passes the value) |
+| 2 | `DeltaShakeContainer::DeltaShakeContainer` | `app/shared/auxdata/aux_shake.h:36` | net7: the class's (Net-7's structure name); the field's name, the base's argument |
+| 2 | `name` | `app/shared/auxdata/aux_shake.h:36` | builder: parameter of DeltaShakeContainer::DeltaShakeContainer |
+| 2 | `DeltaShipInvClass` | `app/shared/auxdata/aux_shipinv.h:21` | net7: Net-7 AuxShipInv confirmed by structure (C# fields = ours (same names, same order); Net-7 Construct 11 children = ours); C# ShipInventory |
+| 2 | `DeltaShipInvClass::DeltaShipInvClass` | `app/shared/auxdata/aux_shipinv.h:40` | net7: the class's (Net-7's structure name); the field's name, the base's argument |
+| 2 | `name` | `app/shared/auxdata/aux_shipinv.h:40` | builder: parameter of DeltaShipInvClass::DeltaShipInvClass |
+| 2 | `name` | `app/shared/auxdata/aux_skill.h:24` | builder: parameter of DeltaSkill::DeltaSkill |
+| 2 | `name` | `app/shared/auxdata/aux_skill.h:45` | builder: parameter of DeltaSkillAbility::DeltaSkillAbility |
+| 2 | `DeltaRPGContainer::DeltaRPGContainer` | `app/shared/auxdata/aux_skill.h:66` | net7: the class's (its declaration's tag) |
+| 2 | `name` | `app/shared/auxdata/aux_skill.h:66` | builder: parameter of DeltaRPGContainer::DeltaRPGContainer |
 | 2 | `auxdata.cpp` | `app/shared/auxdata/auxdata.cpp:3` | d24: source name assumed from the client's auxdata.h and its class; the object 0x4A3B40-0x4A4780 has no assert and no __FILE__; AuxDataClass by the thunk order (binary.md 5.11: ??0AuxDataClass@@QAE@HPBD@Z bucket 6310 in slot 0x40A44D's window 6310-6315, ??_G 14896 in 14889-14901, ??_E 3 in 1-7), the file by the class and by its place right before bitset.cpp, the first of shared/auxdata's objects in the link |
 | 2 | `name` | `app/shared/auxdata/auxdata.cpp:28` | builder: parameter of AuxDataClass::AuxDataClass |
 | 2 | `AuxDataClass::Encode` | `app/shared/auxdata/auxdata.cpp:36` | builder |
@@ -25449,6 +25461,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `delta` | `app/shared/auxdata/encode.h:194` | builder: parameter of Visit |
 | 2 | `Base` | `app/shared/auxdata/encode.h:197` | describes what it does |
 | 2 | `Mode` | `app/shared/auxdata/encode.h:199` | describes what it does |
+| 2 | `formula_entry.h` | `app/shared/auxdata/formula_entry.h:5` | builder: named after its first class, the plan's canonical name |
 | 2 | `linearbu.h` | `app/shared/auxdata/linearbu.h:18` | d24: header name assumed from the client's linearbu.cpp |
 | 2 | `Read` | `app/shared/auxdata/linearbu.h:28` | describes what it does |
 | 2 | `Seek_Relative` | `app/shared/auxdata/linearbu.h:35` | describes what it does |
@@ -25895,7 +25908,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `Seconds` | `app/shared/kv_acc_time.h:48` | what it holds |
 | 2 | `Get` | `app/shared/kv_accessor.h:21` | describes what it does |
 | 2 | `Set` | `app/shared/kv_accessor.h:22` | describes what it does |
-| 2 | `Type_Name` | `app/shared/kv_encoder.cpp:13` | builder: the pairs' type-name overload (kv_pair.h's Get_Type_Name passes the value) |
 | 2 | `Type_Name` | `app/shared/kv_encoder.cpp:14` | builder: the pairs' type-name overload (kv_pair.h's Get_Type_Name passes the value) |
 | 2 | `Type_Name` | `app/shared/kv_encoder.cpp:17` | builder: the pairs' type-name overload (kv_pair.h's Get_Type_Name passes the value) |
 | 2 | `Value0` | `app/shared/kv_encoder.cpp:33` | what it holds |
@@ -26771,28 +26783,29 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `String_To_Value` | `app/shared/strconv_lib.h:54` | as the pairs' |
 | 2 | `text` | `app/shared/strconv_lib.h:54` | builder: parameter of String_To_Value |
 | 2 | `value` | `app/shared/strconv_lib.h:54` | builder: parameter of String_To_Value |
-| 2 | `Value_To_String` | `app/shared/strconv_lib.h:55` | builder: as the pairs' |
-| 2 | `buf` | `app/shared/strconv_lib.h:55` | builder: parameter of Value_To_String |
-| 2 | `size` | `app/shared/strconv_lib.h:55` | builder: parameter of Value_To_String |
-| 2 | `String_To_Value` | `app/shared/strconv_lib.h:56` | builder: as the pairs' |
-| 2 | `text` | `app/shared/strconv_lib.h:56` | builder: parameter of String_To_Value |
-| 2 | `Value_To_String` | `app/shared/strconv_lib.h:57` | builder: as the pairs' |
-| 2 | `buf` | `app/shared/strconv_lib.h:57` | builder: parameter of Value_To_String |
-| 2 | `size` | `app/shared/strconv_lib.h:57` | builder: parameter of Value_To_String |
-| 2 | `String_To_Value` | `app/shared/strconv_lib.h:58` | builder: as the pairs' |
-| 2 | `text` | `app/shared/strconv_lib.h:58` | builder: parameter of String_To_Value |
-| 2 | `Value_To_String` | `app/shared/strconv_lib.h:59` | builder: as the pairs' |
-| 2 | `buf` | `app/shared/strconv_lib.h:59` | builder: parameter of Value_To_String |
-| 2 | `size` | `app/shared/strconv_lib.h:59` | builder: parameter of Value_To_String |
-| 2 | `String_To_Value` | `app/shared/strconv_lib.h:60` | builder: as the pairs' |
-| 2 | `text` | `app/shared/strconv_lib.h:60` | builder: parameter of String_To_Value |
-| 2 | `Type_Name` | `app/shared/strconv_lib.h:66` | builder: the pairs' type-name overload (kv_pair.h's Get_Type_Name passes the value) |
+| 2 | `Type_Name` | `app/shared/strconv_lib.h:55` | builder: the pairs' type-name overload |
+| 2 | `Value_To_String` | `app/shared/strconv_lib.h:56` | builder: as the pairs' |
+| 2 | `buf` | `app/shared/strconv_lib.h:56` | builder: parameter of Value_To_String |
+| 2 | `size` | `app/shared/strconv_lib.h:56` | builder: parameter of Value_To_String |
+| 2 | `String_To_Value` | `app/shared/strconv_lib.h:57` | builder: as the pairs' |
+| 2 | `text` | `app/shared/strconv_lib.h:57` | builder: parameter of String_To_Value |
+| 2 | `Value_To_String` | `app/shared/strconv_lib.h:58` | builder: as the pairs' |
+| 2 | `buf` | `app/shared/strconv_lib.h:58` | builder: parameter of Value_To_String |
+| 2 | `size` | `app/shared/strconv_lib.h:58` | builder: parameter of Value_To_String |
+| 2 | `String_To_Value` | `app/shared/strconv_lib.h:59` | builder: as the pairs' |
+| 2 | `text` | `app/shared/strconv_lib.h:59` | builder: parameter of String_To_Value |
+| 2 | `Value_To_String` | `app/shared/strconv_lib.h:60` | builder: as the pairs' |
+| 2 | `buf` | `app/shared/strconv_lib.h:60` | builder: parameter of Value_To_String |
+| 2 | `size` | `app/shared/strconv_lib.h:60` | builder: parameter of Value_To_String |
+| 2 | `String_To_Value` | `app/shared/strconv_lib.h:61` | builder: as the pairs' |
+| 2 | `text` | `app/shared/strconv_lib.h:61` | builder: parameter of String_To_Value |
 | 2 | `Type_Name` | `app/shared/strconv_lib.h:67` | builder: the pairs' type-name overload (kv_pair.h's Get_Type_Name passes the value) |
-| 2 | `Type_Name` | `app/shared/strconv_lib.h:68` | builder: the pairs' type-name overload |
-| 2 | `Type_Name` | `app/shared/strconv_lib.h:69` | builder: the pairs' type-name overload (kv_pair.h's Get_Type_Name passes the value) |
-| 2 | `Type_Name` | `app/shared/strconv_lib.h:70` | builder: the pairs' type-name overload |
-| 2 | `Type_Name` | `app/shared/strconv_lib.h:71` | builder: the pairs' type-name overload (kv_pair.h's Get_Type_Name passes the value) |
-| 2 | `Type_Name` | `app/shared/strconv_lib.h:72` | builder: the pairs' type-name overload |
+| 2 | `Type_Name` | `app/shared/strconv_lib.h:68` | builder: the pairs' type-name overload (kv_pair.h's Get_Type_Name passes the value) |
+| 2 | `Type_Name` | `app/shared/strconv_lib.h:69` | builder: the pairs' type-name overload |
+| 2 | `Type_Name` | `app/shared/strconv_lib.h:70` | builder: the pairs' type-name overload (kv_pair.h's Get_Type_Name passes the value) |
+| 2 | `Type_Name` | `app/shared/strconv_lib.h:71` | builder: the pairs' type-name overload |
+| 2 | `Type_Name` | `app/shared/strconv_lib.h:72` | builder: the pairs' type-name overload (kv_pair.h's Get_Type_Name passes the value) |
+| 2 | `Type_Name` | `app/shared/strconv_lib.h:73` | builder: the pairs' type-name overload |
 | 2 | `Get` | `app/shared/string_value.h:20` | describes what it does |
 | 2 | `Set` | `app/shared/string_value.h:21` | describes what it does |
 | 2 | `Erase_Char` | `app/shared/symbol_substitution.cpp:98` | describes what it does (not in the client: a one-line layer, D272) |
@@ -28124,7 +28137,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 3 | `Scene` | `app/client/fontsys_cursor.h:38` | agree qwen+sonnet: what it holds |
 | 3 | `Interface` | `app/client/fontsys_cursor.h:39` | agree qwen+sonnet; was Iface: what it holds |
 | 3 | `Unknown_685680` | `app/client/fontsys_cursor.h:42` | agree qwen+sonnet: what 0x6AA810 passes |
-| 3 | `FormulaEntryClass` | `app/client/formula_entry.h:11` | agree qwen+sonnet; was UIManuEntryClass: neutral (D10) |
 | 3 | `key` | `app/client/frameint.h:28` | agree: parameter of Process_Input |
 | 3 | `MinFrameRate` | `app/client/frameint.h:31` | agree qwen+sonnet: what it keeps |
 | 3 | `MaxFrameRate` | `app/client/frameint.h:32` | agree qwen+sonnet: what it keeps |
@@ -30268,8 +30280,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 3 | `packet` | `app/client/ui_jobs.h:78` | agree: parameter of On_Job_Description |
 | 3 | `On_Job_Accept_Reply` | `app/client/ui_jobs.h:79` | agree qwen+sonnet; was Unknown_5A3FB0: the handler's packet |
 | 3 | `packet` | `app/client/ui_jobs.h:79` | agree: parameter of On_Job_Accept_Reply |
-| 3 | `Remove_Job` | `app/client/ui_jobs.h:80` | agree qwen+sonnet; was Unknown_Remove_Job: neutral (D10) / neutral |
-| 3 | `job_id` | `app/client/ui_jobs.h:80` | agree: parameter of Remove_Job |
 | 3 | `On_Job_Delete` | `app/client/ui_jobs.h:81` | agree qwen+sonnet; was Unknown_5A4430: the packet's JobID |
 | 3 | `job_id` | `app/client/ui_jobs.h:81` | agree: parameter of On_Job_Delete |
 | 3 | `Get_Category_Button_ID` | `app/client/ui_jobs.h:82` | agree qwen+sonnet; was Unknown_5A45A0: neutral |
@@ -30430,7 +30440,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 3 | `Fonts` | `app/client/ui_mfdm.h:101` | agree qwen+sonnet; was Lines: what it holds |
 | 3 | `Pitch` | `app/client/ui_mfdm.h:102` | agree qwen+sonnet: its label 'Pitch: %d' |
 | 3 | `Heading` | `app/client/ui_mfdm.h:103` | agree qwen+sonnet: its label 'Heading: %d' |
-| 3 | `Find_Field_Outlined` | `app/client/ui_missn.cpp:182` | agree qwen+sonnet; was Unknown_Find_Field_Outlined: neutral (D10)	// device (D302): dead-read x3, holds 0x5C4C90 0x5AA9D0 (with Is_Active() at the talk-tree test; 0-2 lose both, D1) |
+| 3 | `Find_Field_Outlined` | `app/client/ui_missn.cpp:182` | agree qwen+sonnet; was Unknown_Find_Field_Outlined: neutral (D10)	// device (D302): inline-layer, holds 0x5C4C90 0x5AA9D0 (DZ 2026-12-06: its three dead size() reads went with the uncalled 0x5C68C0 called and the fields read through Get_Value()) |
 | 3 | `missions` | `app/client/ui_missn.cpp:220` | agree qwen+sonnet |
 | 3 | `missions` | `app/client/ui_missn.cpp:338` | agree qwen+sonnet |
 | 3 | `client` | `app/client/ui_missn.h:27` | agree qwen+sonnet: as BioInterface's |
@@ -32508,6 +32518,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 3 | `Codec` | `app/shared/auxdata/encode.h:210` | agree qwen+sonnet: describes what it does |
 | 3 | `TheRecordCodec` | `app/shared/auxdata/encode.h:213` | agree qwen+sonnet; was RecordCodec: describes what it does |
 | 3 | `Get_Tree_Codec` | `app/shared/auxdata/encode.h:214` | agree qwen+sonnet: describes what it does |
+| 3 | `FormulaEntryClass` | `app/shared/auxdata/formula_entry.h:11` | agree qwen+sonnet; was UIManuEntryClass: neutral (D10) |
 | 3 | `Read_String` | `app/shared/auxdata/linearbu.h:30` | agree qwen+sonnet: describes what it does |
 | 3 | `Write` | `app/shared/auxdata/linearbu.h:31` | agree qwen+sonnet: describes what it does |
 | 3 | `Write` | `app/shared/auxdata/linearbu.h:32` | agree qwen+sonnet |
@@ -33400,9 +33411,9 @@ The thunk order: retail's decorated name hashes into its slot of LINK's thunk ta
 | B | `ShipCustomizationDesc` | `app/shared/shipcust_desc.h:74` |
 | B | `ShipCustomizationDesc` | `app/shared/shipcust_desc.h:77` |
 | C | `AvatarFileClass` | `app/client/avatar_file.h:41` |
-| C | `DeltaFaction` | `app/client/aux_roots_faction.h:16` |
-| C | `DeltaFaction` | `app/client/aux_roots_faction.h:20` |
-| C | `DeltaFaction::DeltaFaction` | `app/client/aux_faction.h:25` |
+| C | `DeltaFaction` | `app/shared/auxdata/aux_roots_faction.h:16` |
+| C | `DeltaFaction` | `app/shared/auxdata/aux_roots_faction.h:20` |
+| C | `DeltaFaction::DeltaFaction` | `app/shared/auxdata/aux_faction.h:25` |
 | C | `FactionPanelInterface` | `app/client/ui_faction_panel.h:26` |
 | C | `FactionPanelInterface` | `app/client/ui_faction_panel.h:30` |
 | C | `FactionPanelInterface::FactionPanelInterface` | `app/client/ui_faction_panel.cpp:19` |
