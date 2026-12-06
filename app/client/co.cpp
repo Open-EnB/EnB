@@ -2685,4 +2685,4 @@ template DeltaStatsContainer *safe_cast<DeltaStatsContainer>(DeltaItem *);	// th
 */
 // VC6 symbol pad (not the client's code): the aux-data constructors (the roots' block above) match only when the
 // count of the declarations this file sees falls in a window of a cycle of 64 (tools/vc6/auxpad.py set N)
-enum CoSymbolPadType { CO_PAD_00 };	// NAME 1: a build aid (HX1)
+enum CoSymbolPadType { CO_PAD_00, CO_PAD_01 };	// NAME 1: a build aid (HX1)
