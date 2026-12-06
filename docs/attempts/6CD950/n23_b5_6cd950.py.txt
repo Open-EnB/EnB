@@ -1,0 +1,14 @@
+HYPOTHESIS = ('N23 0x6CD950 Trigger_Effect: the bool-local test lever (0x7BCA70, 2026-12-05): the NULL early return and '
+              'the clamp tests in bool locals (ours zero ebx before the index test, slot / index edi / ebp swapped)')
+FILE = 'app/client/unknown_6cce60.cpp'
+SYMBOL = 'FontSys::Trigger_Effect'
+ADDRESS = 0x6CD950
+
+CLAMP = '\tint slot; if (index < 0) { slot = 0; } else { slot = index; if (index > 3) { slot = 3; } }\n'
+E = '\tEffectInfoStruct *effect = Effects[5][index];\n'
+NUL = E + '\tif (effect == NULL) {\n'
+A = (NUL, E + '\tbool missing = (effect == NULL); if (missing) {\n')
+B = (CLAMP, '\tint slot; bool negative = (index < 0); if (negative) { slot = 0; } else { slot = index; if (index > 3) { slot = 3; } }\n')
+C = (CLAMP, '\tint slot; if (index < 0) { slot = 0; } else { slot = index; bool high = (index > 3); if (high) { slot = 3; } }\n')
+D = (NUL, E + '\tif (effect != NULL) {} else {\n')
+FORMS = {'A': [A], 'D': [D], 'AB': [A, B], 'ABC': [A, B, C], 'BC': [B, C], 'AC': [A, C]}

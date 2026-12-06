@@ -1,0 +1,13 @@
+HYPOTHESIS = ('N23 0x4A8CA0 Visit: the bool-local early-exit lever (0x7BCA70, 2026-12-05): case 3/4\'s three && early-return '
+              'tests each stored in a bool local first')
+FILE = 'app/shared/auxdata/encode.cpp'
+SYMBOL = 'UpdateCollectorClass::Visit'
+ADDRESS = 0x4A8CA0
+
+T1 = '\t\t\tif (changes->Entries[id].Sent == changes->Entries[id].Size && !changed) {\n'
+T2 = '\t\t\tif (Changes->Entries[id].Sent <= 0 && !changed) {\n'
+T3 = '\t\t\tif (changes->Entries[id].Changed == changes->Entries[id].Size && changes->Time - changes->Entries[id].Last >= value) {\n'
+A = (T1, '\t\t\tbool unchanged = (changes->Entries[id].Sent == changes->Entries[id].Size && !changed); if (unchanged) {\n')
+B = (T2, '\t\t\tbool unsent = (Changes->Entries[id].Sent <= 0 && !changed); if (unsent) {\n')
+C = (T3, '\t\t\tbool due = (changes->Entries[id].Changed == changes->Entries[id].Size && changes->Time - changes->Entries[id].Last >= value); if (due) {\n')
+FORMS = {'A': [A], 'B': [B], 'C': [C], 'AB': [A, B], 'AC': [A, C], 'BC': [B, C], 'ABC': [A, B, C]}

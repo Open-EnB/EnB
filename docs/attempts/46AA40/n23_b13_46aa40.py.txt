@@ -1,0 +1,20 @@
+HYPOTHESIS = ('N23 0x46AA40 Limit_Levels: the bool-local early-exit lever (0x7BCA70, 2026-12-05): the four neighbour && '
+              'tests through bool locals; the Visited test as a bool local and an early continue with its own pop')
+FILE = 'app/shared/land.cpp'
+SYMBOL = 'LandClass::Limit_Levels'
+ADDRESS = 0x46AA40
+
+P = 'Patches[next.J * GridWidth + next.I]->Visited'
+def nb(cond, name):
+    return ('\t\t\tif (%s && !%s) {\n' % (cond, P), '\t\t\tbool %s = (%s && !%s); if (%s) {\n' % (name, cond, P, name))
+N1 = nb('next.I < GridWidth', 'right')
+N2 = nb('next.I >= 0', 'left')
+N3 = nb('next.J < GridWidth', 'down')
+N4 = nb('next.J >= 0', 'up')
+VT = '\t\tif (Patches[cell.J * GridWidth + cell.I]->Visited) {\n\t\t\tqueue.pop();\n\t\t} else {\n'
+V1 = (VT, '\t\tbool visited = Patches[cell.J * GridWidth + cell.I]->Visited; if (visited) {\n\t\t\tqueue.pop();\n\t\t} else {\n')
+V2 = (VT, '\t\tbool visited = Patches[cell.J * GridWidth + cell.I]->Visited; if (visited) {\n\t\t\tqueue.pop(); continue;\n\t\t} {\n')
+V3 = (VT, '\t\tif (Patches[cell.J * GridWidth + cell.I]->Visited) {\n\t\t\tqueue.pop(); continue;\n\t\t} {\n')
+NALL = [N1, N2, N3, N4]
+FORMS = {'n1': [N1], 'n2': [N2], 'n3': [N3], 'n4': [N4], 'nall': NALL,
+         'v1': [V1], 'v2': [V2], 'v3': [V3], 'v2_nall': [V2] + NALL, 'v1_nall': [V1] + NALL, 'v3_nall': [V3] + NALL}

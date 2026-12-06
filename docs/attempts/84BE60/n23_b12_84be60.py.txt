@@ -1,0 +1,22 @@
+HYPOTHESIS = ('N23 0x84BE60 String_To_Value: the bool-local early-exit lever (0x7BCA70, 2026-12-05): ours keeps a zero in '
+              'ebx where the client keeps value; the name test through a bool local, as an early continue, or both')
+FILE = 'app/common/target_generator_summary.cpp'
+SYMBOL = 'String_To_Value'
+ADDRESS = 0x84BE60
+
+T = ('\t\t\tif (_stricmp(entry.Name.c_str(), it->c_str()) == 0) {\n'
+     '\t\t\t\t*value = (TargetGeneratorSummaryBF)(*value | entry.Flag);\n'
+     '\t\t\t\tfound = true;\n'
+     '\t\t\t\tbreak;\n'
+     '\t\t\t}\n')
+def f(head, tail='\t\t\t}\n'):
+    return [(T, head + '\t\t\t\t*value = (TargetGeneratorSummaryBF)(*value | entry.Flag);\n\t\t\t\tfound = true;\n\t\t\t\tbreak;\n' + tail)]
+FORMS = {
+    'bool': f('\t\t\tbool match = (_stricmp(entry.Name.c_str(), it->c_str()) == 0); if (match) {\n'),
+    'cont': f('\t\t\tif (_stricmp(entry.Name.c_str(), it->c_str()) != 0) continue; {\n'),
+    'bool_cont': f('\t\t\tbool match = (_stricmp(entry.Name.c_str(), it->c_str()) == 0); if (!match) continue; {\n'),
+    'bool_found_first': [(T, '\t\t\tbool match = (_stricmp(entry.Name.c_str(), it->c_str()) == 0); if (match) {\n'
+                            '\t\t\t\tfound = true;\n\t\t\t\t*value = (TargetGeneratorSummaryBF)(*value | entry.Flag);\n\t\t\t\tbreak;\n\t\t\t}\n')],
+    'bool_differs': f('\t\t\tbool differs = (_stricmp(entry.Name.c_str(), it->c_str()) != 0); if (!differs) {\n'),
+    'int_cmp': f('\t\t\tint cmp = _stricmp(entry.Name.c_str(), it->c_str()); if (cmp == 0) {\n'),
+}

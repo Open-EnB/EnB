@@ -1,0 +1,23 @@
+HYPOTHESIS = ('N23 0x42F3A0 Handle_Event: the bool-local early-exit lever (0x7BCA70, 2026-12-05): each early-return '
+              'test in a bool local, so VC6 drops ours ebx zero register for the client\'s edi')
+FILE = 'app/input/unknown_42f360.cpp'
+SYMBOL = 'InputUnknownAE71D0Class::Handle_Event'
+ADDRESS = 0x42F3A0
+
+S0 = '\t\tif (State == 0) {\n\t\t\treturn false;\n'
+A = (S0, '\t\tbool idle = (State == 0); if (idle) {\n\t\t\treturn false;\n')
+C0 = '\t\tcase 0:\n\t\t\tif (State == 0) {\n'
+B = (C0, '\t\tcase 0:\n\t\t\tbool fresh; fresh = (State == 0); if (fresh) {\n')
+B2 = (C0, '\t\tcase 0:\n\t\t\t{ bool fresh = (State == 0); if (fresh) {\n')
+AC = '\t\t\tif (!Active) {\n'
+C = (AC, '\t\t\tbool active = Active; if (!active) {\n')
+D = ('\t\t\t\tif (State == 2) {\n\t\t\t\t\tTrack_Mouse(-1);\n', '\t\t\t\tbool dragging = (State == 2); if (dragging) {\n\t\t\t\t\tTrack_Mouse(-1);\n')
+TH = '\t\t\t\tif (dx * dx + dy * dy > DragThresholdSquared) {\n'
+E = (TH, '\t\t\t\tbool moved = (dx * dx + dy * dy > DragThresholdSquared); if (moved) {\n')
+CL = '\t\t\t\t\tif (event->Unknown0C - PressTime > ClickTime) {\n'
+F = (CL, '\t\t\t\t\tbool held = (event->Unknown0C - PressTime > ClickTime); if (held) {\n')
+MI = '\tbool mine = (event->Key == Button);\n\tint action;\n\tif (mine) {\n'
+FORMS = {
+    'A': [A], 'C': [C], 'D': [D], 'E': [E], 'F': [F],
+    'AC': [A, C], 'ACD': [A, C, D], 'ACDE': [A, C, D, E], 'ACDEF': [A, C, D, E, F], 'CD': [C, D], 'AF': [A, F],
+}

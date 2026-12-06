@@ -1,0 +1,14 @@
+HYPOTHESIS = ('N23 0x621390: the bool-local test lever (0x7BCA70, 2026-12-05): the decal tests in bool locals, to move '
+              'the zero register from ebp (last) to the client\'s edi')
+FILE = 'app/client/ui_shipcust.cpp'
+SYMBOL = 'Unknown620D20Class::Unknown_621390'
+ADDRESS = 0x621390
+
+T1 = '\tif (decal > 0) {\n\t\tdecal--;\n\t} else if (decal >= 0) {\n'
+A = (T1, '\tbool positive = (decal > 0); if (positive) {\n\t\tdecal--;\n\t} else if (decal >= 0) {\n')
+B = (T1, '\tif (decal > 0) {\n\t\tdecal--;\n\t} else { bool zero = (decal >= 0); if (zero) {\n')
+AB = (T1, '\tbool positive = (decal > 0); if (positive) {\n\t\tdecal--;\n\t} else { bool zero = (decal >= 0); if (zero) {\n')
+C = (T1, '\tbool positive = (decal > 0); bool zero = (decal >= 0); if (positive) {\n\t\tdecal--;\n\t} else if (zero) {\n')
+CL = '\t\tdecal = 0x7FFFFFF;\n\t}\n\tDecalStruct one;\n'
+CLB = (CL, '\t\tdecal = 0x7FFFFFF;\n\t} }\n\tDecalStruct one;\n')
+FORMS = {'A': [A], 'B': [B, CLB], 'AB': [AB, CLB], 'C': [C]}

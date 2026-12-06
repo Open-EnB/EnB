@@ -1,0 +1,10 @@
+HYPOTHESIS = ('N23 0x7C0440: the bool-local early-exit lever (0x7BCA70, 2026-12-05): the && early return through a bool '
+              'local (skip / visible polarity)')
+FILE = 'app/client/starmap_pip.cpp'
+SYMBOL = 'StarmapPIPClass::Unknown_7C0440'
+ADDRESS = 0x7C0440
+
+T = '\tif (!Unknown50 && !Unknown_7C1350()) {\n'
+A = (T, '\tbool hidden = (!Unknown50 && !Unknown_7C1350()); if (hidden) {\n')
+B = (T, '\tbool visible = (Unknown50 || Unknown_7C1350()); if (!visible) {\n')
+FORMS = {'A': [A], 'B': [B]}
