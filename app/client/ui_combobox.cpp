@@ -439,7 +439,7 @@ void ComboboxInterface::Update_Drop_Down()
 				Deactivate();
 				drop->Set_Hidden(0);
 				if ((int)Items.size() > NumRows) {
-					Slider->Attach(Unknown_497300(Mesh->Peek_Object()), false, 0);
+					Slider->Attach(Create_Peek(Mesh->Peek_Object()), false, 0);
 					Slider->Set_Range((float)(Items.size() - NumRows + 1), 1.0f, true);
 					Slider->Enable(true);
 					Slider->Unknown_66FD80(false);
@@ -466,7 +466,7 @@ void ComboboxInterface::Update_Drop_Down()
 				}
 				if ((int)Items.size() > NumRows) {
 					Slider->Unknown_66E3A0();
-					Slider->Attach(Unknown_497300(Mesh->Peek_Object()), false, 0);
+					Slider->Attach(Create_Peek(Mesh->Peek_Object()), false, 0);
 					Slider->Set_Range((float)(Items.size() - NumRows + 1), 1.0f, true);
 					Slider->Enable(true);
 					Slider->Set_Value((float)TopItem, 0);

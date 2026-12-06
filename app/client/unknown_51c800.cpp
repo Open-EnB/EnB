@@ -3,12 +3,12 @@
 // dynamic_window_render_object.cpp (0x51C930), so a dynamic_window_*.cpp named between them alphabetically.
 #include "unknown_51c800.h"
 #include "fontsys.h"
-#include "..\shared\ro_funcs.h"	// Unknown_497300
+#include "..\shared\ro_funcs.h"	// the render-object helpers
 
 
 // 0x51C800 (the deleting destructor 0x51C8C0, the destructor 0x51C8F0 and slot +0x58 0x51C910 follow: the header's)
 Unknown51C800Class::Unknown51C800Class(FontSys *text, unsigned int flags) :
 	DynamicWindowRenderObjectClass(flags)
 {
-	Set_Render_Object(Unknown_497300(text));
+	Set_Render_Object(Create_Peek(text));
 }

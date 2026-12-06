@@ -138,7 +138,7 @@ void JobsInterface::One_Time()
 	Unknown0F8[1]->Enable(false);
 	Unknown0F8[1]->Unknown_8C(true);
 	ListSlider = new GadgetSlider(false);
-	ListSlider->Attach(Unknown_497300(InterfaceMesh->Peek_Mesh_Object()), 0, 0);
+	ListSlider->Attach(Create_Peek(InterfaceMesh->Peek_Mesh_Object()), 0, 0);
 	Unknown64.Unknown_6870E0(ListSlider, 0x16, View, 1, 0);
 	Unknown_5BB4F0(ListSlider);
 	Unknown0B0 = Create_NEW(new UIInvRobjStripClass(Client->As_Space_Client(), InterfaceMesh->Peek_Object(), 1, "JNEWS00.C00", 0x12));

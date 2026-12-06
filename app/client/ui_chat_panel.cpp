@@ -503,7 +503,7 @@ void ChatPanelInterface::One_Time()
 void ChatPanelInterface::Activate()
 {
 	InterfaceSortScopeClass sort(this);
-	AvatarPip->Initialize(Client->As_Space_Client(), Unknown_497300(Buttons[5]->Peek_Render_Obj()), 0);
+	AvatarPip->Initialize(Client->As_Space_Client(), Create_Peek(Buttons[5]->Peek_Render_Obj()), 0);
 	ChatInt->Activate();
 	ChatPanelUIBase::Activate();
 	UIViewClass *view = View;

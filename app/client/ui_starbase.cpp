@@ -53,7 +53,7 @@
 
 
 
-#include "..\shared\ro_funcs.h"	// Unknown_496C00, Unknown_496AE0, Unknown_497300 (ro_funcs.cpp)
+#include "..\shared\ro_funcs.h"	// Unknown_496C00, Unknown_496AE0 (ro_funcs.cpp)
 #include "..\input\input.h"	// Unknown_42ECF0 / Unknown_42EC60 (input.cpp)
 
 
@@ -1219,7 +1219,7 @@ void StarbaseInterface::Unknown_8C() {
 		UnknownB0->Unknown_69EB20(UnknownC0.D->Avatar->Unknown_787A90(), 1, true);
 		if (Unknown1B0 && UnknownC0.B >= 0) {
 			RenderObjClass *model = ((RenderObjGadgetClass *)Unknown13C[UnknownC0.B]->Unknown14)->RObj;
-			UnknownB0->Unknown_69F540(Unknown_497300(model), "vb_blackmkt.vb_blackmkt-2", 0, false, false);
+			UnknownB0->Unknown_69F540(Create_Peek(model), "vb_blackmkt.vb_blackmkt-2", 0, false, false);
 			Unknown1B0 = false;
 		}
 		UnknownC0.A = -1;
@@ -1666,7 +1666,7 @@ void StarbaseInterface::Activate()
 		} else {
 			_snprintf(anim, sizeof(anim), "%sa.%sa-1", Unknown_B8A978[column], Unknown_B8A978[column]);
 		}
-		UnknownB0->Unknown_69F540(Unknown_497300(InterfaceMesh->Peek_Object()), anim, 1, true, false);
+		UnknownB0->Unknown_69F540(Create_Peek(InterfaceMesh->Peek_Object()), anim, 1, true, false);
 	}
 	int view;
 	switch (Room) {
@@ -2510,7 +2510,7 @@ void StarbaseInterface::Unknown_63B630(int type, int index)
 			UnknownC0.D->Avatar->Unknown_786E60();
 			Unknown_63D2F0(UnknownC0.B);
 			if (RoomInfo->Find_NPC(UnknownC0.B)->Booth == StarbaseNPCClass::BOOTH_BLACKMKT) {
-				UnknownB0->Unknown_69F540(Unknown_497300(((RenderObjGadgetClass *)Unknown13C[UnknownC0.B]->Unknown14)->Peek_Render_Obj()), "vb_blackmkt.vb_blackmkt-1", 0, false, false);
+				UnknownB0->Unknown_69F540(Create_Peek(((RenderObjGadgetClass *)Unknown13C[UnknownC0.B]->Unknown14)->Peek_Render_Obj()), "vb_blackmkt.vb_blackmkt-1", 0, false, false);
 				Unknown1B0 = true;
 			}
 			UnknownB0->Unknown_69CBE0();

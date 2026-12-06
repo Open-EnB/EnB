@@ -520,7 +520,7 @@ AvatarCreationInterface::AvatarCreationInterface(UIViewClass *view, LayerClass &
 	Unknown08C->Unknown_67A250();
 	Unknown08C->Unknown_67ACE0(0);
 	Unknown08C->Unknown_67AB20(0, "fe_avatar00");
-	RefCountPtr<RenderObjClass> model = Unknown_497300(Unknown08C->Peek_Model());
+	RefCountPtr<RenderObjClass> model = Create_Peek(Unknown08C->Peek_Model());	// NAME 2 builder: the render object it peeks
 	Unknown08C->SceneCamera->Set_Clip_Planes(1.0f, 500.0f);
 	if (Unknown08C->ViewRObjs[1] == NULL) {
 		Unknown08C->Unknown_67AB20(1, "FE01C");
@@ -586,7 +586,7 @@ AvatarCreationInterface::AvatarCreationInterface(UIViewClass *view, LayerClass &
 	if (!keep && !back) {
 		Unknown_Set_Palette("fa_skin_color.tga");
 		Unknown_557950(2, 1, 0);
-		Unknown_Set_Palette("fa_avatar_color.tga"); Unknown08C->Peek_Model();	// device (D302): dead-read x1, holds 0x553AF0 (two units after this site: the env map's Get_Desc() is one)
+		Unknown_Set_Palette("fa_avatar_color.tga");
 		Unknown_557950(0, 1, 0);
 		Unknown_557950(1, 1, 0);
 		Unknown_557950(3, 1, 0);
@@ -906,7 +906,7 @@ void AvatarCreationInterface::Unknown_556290()
 // 0x556630
 void AvatarCreationInterface::Unknown_556630(int tab, bool on)
 {
-	RefCountPtr<RenderObjClass> model = Unknown_497300(Unknown08C->Peek_Model());
+	RefCountPtr<RenderObjClass> model = Create_Peek(Unknown08C->Peek_Model());	// NAME 2 builder: the render object it peeks
 	int i;
 	switch (tab) {
 		case 0:
@@ -993,7 +993,7 @@ void AvatarCreationInterface::Unknown_556B20(int tab)
 		return;
 	}
 	Unknown088 = tab;
-	RefCountPtr<RenderObjClass> model = Unknown_497300(Unknown08C->Peek_Model());
+	RefCountPtr<RenderObjClass> model = Create_Peek(Unknown08C->Peek_Model());	// NAME 2 builder: the render object it peeks
 	RefCountPtr<RenderObjClass> frame = Create_Get(model->Get_Sub_Object_By_Name("FRAME_COLOR"));
 	switch (tab) {
 		case 0:
@@ -1035,7 +1035,7 @@ void AvatarCreationInterface::Unknown_556B20(int tab)
 			Unknown094->Unknown_88();
 			Unknown094->Unknown_8C();
 			{ AvatarClass *avatar = (AvatarClass *)Unknown094->Peek_Model(); avatar->Set_Head_Mode(false);	// NAME 2 builder
-			} frame.Peek();	// device (D302): dead-read x1, holds 0x556B20; a dead Peek() (D130; not the client's): it spends VC6's inline budget, so the palette helper's copies call their ~RefCountPtr out of line (six before the head-mode setter took the flag)
+			}
 			break;
 	}
 }
@@ -1166,7 +1166,7 @@ void AvatarCreationInterface::Unknown_559900()
 	char name[64];
 	char texture[64];
 	Unknown_559F30();
-	RefCountPtr<RenderObjClass> model = Unknown_497300(Unknown08C->Peek_Model());
+	RefCountPtr<RenderObjClass> model = Create_Peek(Unknown08C->Peek_Model());	// NAME 2 builder: the render object it peeks
 	RefCountPtr<AvatarClass> desc = Create_Peek(Unknown08C->Peek_Unknown194());
 
 
@@ -1203,7 +1203,7 @@ void AvatarCreationInterface::Unknown_559900()
 // 0x55AFD0
 void AvatarCreationInterface::Update_Gender_Text()
 {
-	RefCountPtr<RenderObjClass> model = Unknown_497300(Unknown08C->Peek_Model());
+	RefCountPtr<RenderObjClass> model = Create_Peek(Unknown08C->Peek_Model());	// NAME 2 builder: the render object it peeks
 	RefCountPtr<AvatarClass> desc = Create_Peek(Unknown08C->Peek_Unknown194());
 	FontSys *text = TheFontManager->Get_Style("male_fe_avatar00", model.Peek());
 	if (Unknown08C->Peek_Unknown194()->Desc.Gender == 1) {
@@ -1302,7 +1302,7 @@ void AvatarCreationInterface::Unknown_55B540(int zoom)
 	Unknown_55A550(1, 0, 0, 0);
 }
 
-static inline RefCountPtr<RenderObjClass> Unknown_55BAC0_Model(RenderObjClass *robj) { robj->Num_Refs(); robj->Num_Refs(); return(Unknown_497300(robj)); }	// NAME 1 neutral [robj 2]: (D10). device (D302): dead-read x2 (inline layer), holds 0x55BAC0; 0x55BAC0's inline layer over 0x497300; the two dead Num_Refs() reads are a budget device (D272, provisional: not known to be the client's): with them the third temporary's and the model's ~RefCountPtr stay out of line as the client's (0x40E2D2), with one or none the third temporary's is inline (attempts.py show 0x55BAC0)
+static inline RefCountPtr<RenderObjClass> Unknown_55BAC0_Model(RenderObjClass *robj) { robj->Num_Refs(); robj->Num_Refs(); return(Create_Peek(robj)); }	// NAME 1 neutral [robj 2]: (D10). device (D302): dead-read x2 (inline layer), holds 0x55BAC0; 0x55BAC0's inline layer over 0x497300; the two dead Num_Refs() reads are a budget device (D272, provisional: not known to be the client's): with them the third temporary's and the model's ~RefCountPtr stay out of line as the client's (0x40E2D2), with one or none the third temporary's is inline (attempts.py show 0x55BAC0)
 // 0x55BAC0 (each model through gd_robj.h's Peek_Render_Obj() and the layer above; every block the same if / else of two Rotate_Y calls, as ui_avatar_cust.cpp's 0x550A10)
 void AvatarCreationInterface::Unknown_55BAC0()
 {
@@ -1346,11 +1346,11 @@ void AvatarCreationInterface::Unknown_55BAC0()
 		Unknown124[14]->Update_Flash_Transform();
 	}
 }
-static inline RefCountPtr<RenderObjClass> Unknown_Palette_Model(RenderObjClass *robj) { return(Unknown_497300(robj)); }	// NAME 1 neutral [robj 2]: (D10). device (D302): inline-layer, holds 0x554E80 0x557290; Set_Palette's inline layer over 0x497300, no dead reads: with it 0x557290's four inlined palettes call the palette's and the model's ~RefCountPtr 0x4740B0 out of line as the client (B36); likely a header inline over 0x497300 (0x55BAC0's layer above is the same with two budget reads, which the palette sites do not take)
+
 // 0x55C350 (after the FAIL_IFs of 0x55C280, lines 2207 / 2211, in the client; no caller: 0x556B20 inlines it)
 void AvatarCreationInterface::Unknown_Set_Palette(const char *name)
 {
-	RefCountPtr<RenderObjClass> model = Unknown_Palette_Model(Unknown08C->Peek_Model());
+	RefCountPtr<RenderObjClass> model = Create_Peek(Unknown08C->Peek_Model());	// NAME 2 builder: the render object it peeks
 	RefCountPtr<RenderObjClass> palette = Create_Get(model->Get_Sub_Object_By_Name("COLOR_PALETTE"));
 	TextureClass *texture = WW3DAssetManager::Get_Instance()->Get_Texture(name, MIP_LEVELS_ALL, WW3D_FORMAT_UNKNOWN, true);
 	if (texture) {
@@ -1549,7 +1549,7 @@ void AvatarCreationInterface::Unknown_55B9A0(int arg)
 //
 void AvatarCreationInterface::Unknown_5582A0()
 {
-	RefCountPtr<RenderObjClass> model = Unknown_497300(Unknown08C->Peek_Model());
+	RefCountPtr<RenderObjClass> model = Create_Peek(Unknown08C->Peek_Model());	// NAME 2 builder: the render object it peeks
 	RefCountPtr<AvatarClass> desc = Create_Peek(Unknown08C->Peek_Unknown194());
 	AvatarDescriptionClass old(desc->Desc);
 	Unknown08C->Unknown_67C270(Unknown184, 7, old.Gender);
@@ -1606,7 +1606,7 @@ void AvatarCreationInterface::Unknown_5582A0()
 // 0x557950
 void AvatarCreationInterface::Unknown_557950(int which, bool keep, bool stored)
 {
-	RefCountPtr<RenderObjClass> model = Unknown_497300(Unknown08C->Peek_Model());
+	RefCountPtr<RenderObjClass> model = Create_Peek(Unknown08C->Peek_Model());	// NAME 2 builder: the render object it peeks
 	RefCountPtr<AvatarClass> avatar = Create_Peek(Unknown08C->Peek_Unknown194());
 	if (avatar.Peek() != NULL) {
 
@@ -1779,7 +1779,7 @@ void AvatarCreationInterface::Unknown_55A1F0(int arg)
 		x = WWMath::Max(x, box.Center.X - box.Extent.X);
 		y = WWMath::Min(y, box.Center.Y + box.Extent.Y);
 		y = WWMath::Max(y, box.Center.Y - box.Extent.Y);
-		RefCountPtr<RenderObjClass> model = Unknown_497300(Unknown08C->Peek_Model());
+		RefCountPtr<RenderObjClass> model = Create_Peek(Unknown08C->Peek_Model());	// NAME 2 builder: the render object it peeks
 		int bone = model->Get_Sub_Object_Bone_Index(pull->Pull);
 		model->Capture_Bone(bone);
 		Matrix3D tm = pull->Pull->Get_Transform();
@@ -1853,7 +1853,7 @@ void AvatarCreationInterface::Unknown_55A550(int a, bool random, float c, float 
 	}
 	top = box.Center.Y - box.Extent.Y; left = box.Center.X - box.Extent.X;
 	width = box.Extent.X * 2.0f; height = box.Extent.Y * 2.0f;
-	RefCountPtr<RenderObjClass> model = Unknown_497300(Unknown08C->Peek_Model());
+	RefCountPtr<RenderObjClass> model = Create_Peek(Unknown08C->Peek_Model());	// NAME 2 builder: the render object it peeks
 	int bone = model->Get_Sub_Object_Bone_Index(pull->Pull);
 	model->Capture_Bone(bone);
 	Matrix3D tm = pull->Pull->Get_Transform();
@@ -1916,7 +1916,7 @@ void AvatarCreationInterface::Unknown_55BFB0()
 		return;
 	}
 	RefCountPtr<AvatarClass> desc = Create_Peek(Unknown08C->Peek_Unknown194());
-	RefCountPtr<RenderObjClass> model = Unknown_497300(Unknown08C->Peek_Model());
+	RefCountPtr<RenderObjClass> model = Create_Peek(Unknown08C->Peek_Model());	// NAME 2 builder: the render object it peeks
 	int base = UIAvatrWeightBase[desc->Desc.Race * 2 + desc->Desc.Gender]; int range = UIAvatrWeightRange[desc->Desc.Race * 2 + desc->Desc.Gender];
 	int lbs = (int)((range * Unknown164.X) + (range * Unknown164.Y) + base);
 	int hbase = UIAvatrHeightBase[desc->Desc.Race * 2 + desc->Desc.Gender]; int hrange = UIAvatrHeightRange[desc->Desc.Race * 2 + desc->Desc.Gender]; int inches = (int)((hrange * Unknown164.Y) + hbase);

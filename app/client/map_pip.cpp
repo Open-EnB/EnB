@@ -234,7 +234,7 @@ bool MapPIPClass::Unknown_0C(bool on)
 
 bool MapPIPClass::Update_Viewport(const RefCountPtr<RenderObjClass> &vp)
 {
-	if (!Unknown_7BACD0(Unknown_497300(vp->Get_Container()), true)) {
+	if (!Unknown_7BACD0(Create_Peek(vp->Get_Container()), true)) {
 		return(false);
 	}
 	if (Unknown48) {

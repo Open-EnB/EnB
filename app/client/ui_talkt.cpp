@@ -42,7 +42,7 @@
 
 #include "..\shared\unknown_4a1590.h"
 #include "..\input\input.h"	// Clear_Input_Queue (0x42EB20)
-#include "..\shared\ro_funcs.h"	// Unknown_497300 (ro_funcs.cpp)
+#include "..\shared\ro_funcs.h"	// the render-object helpers (ro_funcs.cpp)
 #include "control_key_list.h"	// ControlKeyListClass: InterfaceMemberClass +0x4C (Add 0x721E60, Remove 0x721EF0), keyed by kernel.h's KernelEventClass
 
 
@@ -846,7 +846,7 @@ void TalkTreeInterface::Unknown_64E7A0()
 			break;
 		}
 		if (Buttons[lp]->Is_Hovered_Front()) {
-			bttn_obj = Unknown_497300(Buttons[lp]->Peek_Render_Obj());
+			bttn_obj = Create_Peek(Buttons[lp]->Peek_Render_Obj());
 			active = lp - 1;
 			break;
 		}

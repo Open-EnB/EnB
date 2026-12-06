@@ -865,7 +865,7 @@ void GadgetClass::Start_Flashing(bool indicator, UIViewClass *view)
 	}
 	if (model) {
 		SceneClass *scene = model->Peek_Scene();
-		LocalInterfaceSort sort(Unknown_497300(model));
+		LocalInterfaceSort sort(Create_Peek(model));	// NAME 2 builder: the sort it holds for the scope
 		Flash = new GadgetFlashStruct;
 		Flash->Clone = model->Clone();
 		model->Add_Ref();

@@ -53,7 +53,7 @@
 
 
 
-#include "..\shared\ro_funcs.h"	// Unknown_496C00, Unknown_496AE0, Unknown_497300 (ro_funcs.cpp)
+#include "..\shared\ro_funcs.h"	// Unknown_496C00, Unknown_496AE0 (ro_funcs.cpp)
 #include "..\input\input.h"	// Unknown_42ECF0 / Unknown_42EC60 (input.cpp)
 
 

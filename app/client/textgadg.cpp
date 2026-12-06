@@ -16,7 +16,7 @@
 #include "ww3d.h"
 #include "..\shared\g_assert.h"
 #include "..\shared\auth_product.h"
-#include "..\shared\ro_funcs.h"	// Unknown_497300
+#include "..\shared\ro_funcs.h"	// the render-object helpers
 
 
 
@@ -335,7 +335,7 @@ void TextGadgetClass::Activate(bool on)
 FontSysEditGadget::FontSysEditGadget(InterfaceMemberClass *iface, int length, const char *string_name, RenderObjClass *model, unsigned int flags, const char *chars) :  // NAME 1 neutral [iface 2, length 2, model 2, flags 2, chars 2]
 	TextGadgetClass(length, flags, chars),
 	Text(NULL),
-	Model(Unknown_497300(model)),
+	Model(Create_Peek(model)),
 	Cursor(NULL),
 	Unknown50(' '),
 	Unknown51(' '),

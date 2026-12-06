@@ -228,7 +228,7 @@ ClassSelectInterface::ClassSelectInterface(UIViewClass *view, LayerClass &layer)
 	}
 
 	Slider = new GadgetSlider(false, &layer);
-	((GadgetSlider *)Slider)->Attach(Unknown_497300(model), 0, 0);
+	((GadgetSlider *)Slider)->Attach(Create_Peek(model), 0, 0);
 	Unknown64.Unknown_6870E0(Slider, 0x1A, View, 1, 0);
 
 	KeyList.Add(KernelEventClass(0x1B), (void *)0x10);
@@ -584,7 +584,7 @@ void ClassSelectInterface::Unknown_5779D0()
 void ClassSelectInterface::Unknown_577B80()
 {
 	RenderObjClass *robj = CharacterView->ViewRObjs[1];
-	RefCountPtr<RenderObjClass> model = Unknown_497300(robj);
+	RefCountPtr<RenderObjClass> model = Create_Peek(robj);	// NAME 2 builder: the render object it peeks
 	for (int i = 0; i < 9; i++) {
 		char buf[64];
 		_snprintf(buf, sizeof(buf), "%s03", Unknown_82F3C0(i));
@@ -1123,7 +1123,7 @@ void ClassSelectInterface::Update_Planet_Rotation()
 	Descriptions.size();
 	float frame = (float)((float)WW3D::Get_Frame_Time() * 0.001f);
 	Matrix3D tm(true);
-	RefCountPtr<RenderObjClass> model = Unknown_497300(Planet_Of(this));
+	RefCountPtr<RenderObjClass> model = Create_Peek(Planet_Of(this));	// NAME 2 builder: the render object it peeks
 	int bone = model->Get_Bone_Index("planet");
 	Enable_Buttons(true); float angle;
 	if (PlanetTurnTimeLeft > 0.0f) {

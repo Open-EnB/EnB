@@ -1686,7 +1686,7 @@ void GalaxyMapRenderGateClass::Unknown_7ACEF0(INIClass &ini)
 		const char *name = "IntraGateLine";
 		Intra = (From->Data->Unknown10 == To->Data->Unknown10);
 		if (!Intra) { name = "InterGateLine"; }
-		((GalaxyMapLineRObj *)Get_Line().operator->())->Unknown_7B3F00(ini, name, To->Get_Color(color, Intra), Unknown_497300(From->Peek_RObj()), Unknown_497300(To->Peek_RObj()));
+		((GalaxyMapLineRObj *)Get_Line().operator->())->Unknown_7B3F00(ini, name, To->Get_Color(color, Intra), Create_Peek(From->Peek_RObj()), Create_Peek(To->Peek_RObj()));
 	}
 }
 

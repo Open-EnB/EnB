@@ -70,7 +70,7 @@ void StringEntryInterface::One_Time()
 	}
 	Entry->Set_Text("", 0);
 	Unknown64.Unknown_6870E0(Entry, 6, View, 1, 0);
-	GadgetClass *back = new MovableUIBackGadget(Unknown_497300(InterfaceMesh->Peek_Mesh_Object()), Vector3(0.0f, 0.0f, 0.0f));	// NAME 1: neutral (D10)
+	GadgetClass *back = new MovableUIBackGadget(Create_Peek(InterfaceMesh->Peek_Mesh_Object()), Vector3(0.0f, 0.0f, 0.0f));	// NAME 1: neutral (D10)
 	Unknown64.Unknown_6870E0(back, 7, View, 1, 0);
 	Initialize();
 }

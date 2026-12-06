@@ -131,7 +131,7 @@ void AvatarDialogInterface::One_Time()
 		Talk[j] = Create_Peek(TheFontManager->Get_Style(name, InterfaceMesh->Peek_Object()));
 	}
 	Split = new FontSplitStringClass(Talk[0]->Font);
-	GadgetClass *gadget = new UIBackGadget(Unknown_497300(InterfaceMesh->Peek_Mesh_Object()));
+	GadgetClass *gadget = new UIBackGadget(Create_Peek(InterfaceMesh->Peek_Mesh_Object()));	// NAME 2 builder: the back gadget it makes
 	Unknown64.Unknown_6870E0(gadget, 0xB, View, 1, 0);
 	Pip = new AvatarPipClass;
 	Initialize();

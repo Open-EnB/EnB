@@ -166,7 +166,7 @@ void GadgetSlider::Attach(const RefCountPtr<RenderObjClass> &object, bool is_hor
 	sprintf(buf, "slider_%02d_regio", bone_idx);
 	WheelRegion = Create_Get(object->Get_Sub_Object_By_Name(buf));
 	if (WheelRegion == NULL) {
-		WheelRegion = (object->Get_Container() != NULL) ? Unknown_497300(object->Get_Container()) : object;
+		WheelRegion = (object->Get_Container() != NULL) ? Create_Peek(object->Get_Container()) : object;
 	}
 
 

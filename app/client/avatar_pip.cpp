@@ -228,7 +228,7 @@ bool AvatarPipClass::Update_Avatar(const char *name, unsigned id, AvatarClass *a
 			} else if (!Model) {
 				ClientObjectClass *co = Client->Find_Object(avatar_id);
 				if (co) {
-					RenderObjClass *robj = co->RenderObject; Set_Model(Unknown_497300(robj));
+					RenderObjClass *robj = co->RenderObject; Set_Model(Create_Peek(robj));	// NAME 1 neutral: the type's name
 				}
 			}
 		}
