@@ -1,0 +1,96 @@
+HYPOTHESIS = ('N6 batch r4 (0x7BB570, shape; the Update_Labels lesson): the copy the client writes three times '
+              '(Mouse, JumpStart, NotTarget each through a 0x18-byte temporary at esp+0x24, X by fld / fstp) as one '
+              'inline helper with a by-value GutterColorStruct parameter (or return): the inlined call gives each '
+              'copy a join label (VC6 cross-jumps join blocks), one blink tail after the switch. Helpers sit in the '
+              'blank run before the constructor, the function keeps its line count (FAIL_IF 209 inlined)')
+FILE = 'app/client/radar_data.cpp'
+SYMBOL = 'RadarDataClass::Update_Color'
+ADDRESS = 0x7BB570
+
+NLINES = 41    # 'void RadarDataClass::Update_Color()' .. '}'
+TOP = '#include "..\\shared\\auth_product.h"\n' + '\n' * 10   # inside the 49-line blank run
+
+
+def fn(body):
+    lines = ['void RadarDataClass::Update_Color()', '{'] + body.strip('\n').split('\n')
+    pad = NLINES - 1 - len(lines)
+    assert pad >= 0, pad
+    return '\n'.join(lines + [''] * pad + ['}']) + '\n'
+
+
+HEAD = '''	ClientObjectClass *co = Peek_Client_Object();
+	SpaceClientClass *client = Peek_Space_Client();
+	if (client && co && client->Unknown_74D8B0(co)) {
+		Update_Gutter_Colors();
+	}
+
+	GutterColorStruct color;
+	switch (State) {
+		case 2:
+		{
+			color = Colors.Target;
+			float t = (float)fabs((float)(int)(Get_Milliseconds() % 1000) * 0.001f - 0.5f) * 2.0f;
+			Color.X = (color.Color2.X - color.Color1.X) * t + color.Color1.X;
+			Color.Y = (color.Color2.Y - color.Color1.Y) * t + color.Color1.Y;
+			Color.Z = (color.Color2.Z - color.Color1.Z) * t + color.Color1.Z;
+			return;
+		}
+'''
+CASES_SET = '''		case 1:
+			Set_Colors(color, Colors.Mouse);
+			break;
+		case 0:
+			if (Peek_Client_Object() && Peek_Client_Object()->Is_Rescue_Beacon_Active()) {
+				Set_Colors(color, Colors.JumpStart);
+			} else {
+				Set_Colors(color, Colors.NotTarget);
+			}
+			break;
+	}
+'''
+CASES_RET = CASES_SET.replace('Set_Colors(color, Colors.Mouse)', 'color = Copy_Colors(Colors.Mouse)').replace(
+    'Set_Colors(color, Colors.JumpStart)', 'color = Copy_Colors(Colors.JumpStart)').replace(
+    'Set_Colors(color, Colors.NotTarget)', 'color = Copy_Colors(Colors.NotTarget)')
+TAIL_IF = '''	if ((int)(Get_Milliseconds() % 2000) > 1000) Color = color.Color1;
+	else Color = color.Color2;
+'''
+TAIL_TERN = '	Color = ((int)(Get_Milliseconds() % 2000) > 1000) ? color.Color1 : color.Color2;\n'
+C1_OWN = '''		case 1:
+			Set_Colors(color, Colors.Mouse);
+			if ((int)(Get_Milliseconds() % 2000) > 1000) Color = color.Color1;
+			else Color = color.Color2;
+			return;
+'''
+
+H_SET = 'static inline void Set_Colors(GutterColorStruct &color, GutterColorStruct c) { color = c; }\n'
+H_SETR = 'static inline void Set_Colors(GutterColorStruct &color, const GutterColorStruct &c) { color = c; }\n'
+H_SETL = 'static inline void Set_Colors(GutterColorStruct &color, const GutterColorStruct &c) { GutterColorStruct t = c; color = t; }\n'
+H_RET = 'static inline GutterColorStruct Copy_Colors(GutterColorStruct c) { return(c); }\n'
+
+
+def form(helper, body):
+    # the helper replaces one blank line of the top run: line count kept
+    return [(TOP, TOP.replace('\n' * 10, '\n' + helper + '\n' * 8)), fn(body)]
+
+
+def whole(helper, body):
+    return [(TOP, TOP.replace('\n' * 10, '\n' + helper + '\n' * 8)), ('@@FN@@', fn(body))]
+
+
+FORMS = {}
+for hn, h, cases in (('set', H_SET, CASES_SET), ('setref', H_SETR, CASES_SET), ('setloc', H_SETL, CASES_SET),
+                     ('ret', H_RET, CASES_RET)):
+    for tn, tail in (('if', TAIL_IF), ('tern', TAIL_TERN)):
+        FORMS[f'{hn}_{tn}'] = (h, HEAD + cases + tail)
+    if hn != 'ret':
+        own = cases.split('\t\tcase 0:')[1]
+        FORMS[f'{hn}_c1own'] = (h, HEAD + C1_OWN + '\t\tcase 0:' + own + TAIL_TERN)
+
+# trybatch: a list of hunks; the definition goes in as a hunk replacing the current one (read at run time)
+import os
+_src = open(os.path.join(os.path.dirname(__file__), '..', '..', FILE), encoding='latin1').read()
+_a = _src.index('void RadarDataClass::Update_Color()\n')
+_b = _src.index('\n}\n', _a) + 3
+CUR = _src[_a:_b]
+assert CUR.count('\n') == NLINES, CUR.count('\n')
+FORMS = {k: [(TOP, TOP.replace('\n' * 10, '\n' + h + '\n' * 8)), (CUR, fn(b))] for k, (h, b) in FORMS.items()}
