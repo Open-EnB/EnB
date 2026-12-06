@@ -25,6 +25,7 @@
 #include <string>
 #include <list>
 #include <vector>
+#include "active_iterators.h"
 #include <hash_map.h>
 
 class AttributeInfo;
@@ -77,53 +78,6 @@ struct AttribModValuesStruct  // NAME 2: what it holds
 	float Max;																			// +0x14 type 5: the smallest  // NAME 2: what it holds
 };
 
-// The iterators walking one of an attribute's lists, moved on when their element is removed. Advance and Invalidate
-// walk with while loops: as for loops VC6 inlines Advance less in AttributeDirectory::Detach_Callback 0x4D5000 and Invalidate
-// less in ~AttributeInfo 0x4D6620 than the client (HL1, 2026-10-29)
-template <class IT>
-class AttribIteratorListClass : public std::vector<IT *>  // NAME 2: what it holds
-{
-public:
-	void Advance(const IT &it)														// NAME 2: what it does
-	{
-		std::vector<IT *>::iterator i = begin();
-		while (i != end()) {
-			if (*i != 0 && **i == it) {
-				++(**i);
-			}
-			++i;
-		}
-	}
-	void Invalidate()																	// NAME 2: what it does
-	{
-		std::vector<IT *>::iterator i = begin();
-		while (i != end()) {
-			if (*i != 0) {
-				*i = 0;
-			}
-			++i;
-		}
-	}
-	bool Pop_Back()																	// NAME 3 agree qwen+sonnet: what it does
-	{
-		if (empty()) {
-			return false;
-		}
-		IT *it = back();
-		pop_back();
-		return it != 0;
-	}
-	bool Pop()																			// NAME 2: what it does
-	{
-		if (empty()) {
-			return false;
-		}
-		IT *it = back();
-		erase(end() - 1);
-		return it != 0;
-	}
-};
-
 struct AttributeInfoHash  // NAME 2: what it does
 {
 	size_t operator()(AttributeInfo *info) const { return (size_t)info; }
@@ -155,9 +109,9 @@ public:
 	std::string Name;																	// +0x00  // NAME 2: what it holds
 	AttribModValuesStruct Sums;													// +0x10  // NAME 3 agree qwen+sonnet; was Values: what it holds
 	ModList Mods;																		// +0x28  // NAME 2: what it holds
-	AttribIteratorListClass<ModList::iterator> ActiveModIterators;				// +0x34  // NAME 3 agree qwen+sonnet; was ModIterators: what it holds
+	ActiveIteratorsClass<ModList> ActiveModIterators;				// +0x34  // NAME 3 agree qwen+sonnet; was ModIterators: what it holds
 	CallbackList Callbacks;															// +0x44  // NAME 3 agree qwen+sonnet: what it holds
-	AttribIteratorListClass<CallbackList::iterator> ActiveCallbackIterators;	// +0x50  // NAME 3 agree qwen+sonnet; was CallbackIterators: what it holds
+	ActiveIteratorsClass<CallbackList> ActiveCallbackIterators;	// +0x50  // NAME 3 agree qwen+sonnet; was CallbackIterators: what it holds
 	std::hash_map<AttributeInfo *, int, AttributeInfoHash> Updates;		// +0x60: recalculated after this one, with a count  // NAME 2: what it holds
 	float Value;																		// +0x78  // NAME 2: what it holds
 };

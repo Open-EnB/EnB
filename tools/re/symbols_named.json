@@ -1742,13 +1742,15 @@
  },
  {
   "address": "0x4D6510",
-  "symbol": "??1?$AttribIteratorListClass@Viterator@?$list@PAVAttribModClass@@V?$allocator@PAVAttribModClass@@@std@@@std@@@@QAE@XZ",
-  "evidence": "AttribDir::~AttribDir 0x4D4490 (also 0x4D6360, 0x4D6620) (attrib_dir.cpp): unwind funclet 0xAA81AB 'mov ecx, dword ptr [ebp - 0x18]; add ecx, 0x34; jmp' reaches it, the same state's funclet in the object jumps to this symbol, and its body matches at 0x4D6510 (funclet-only callers, objmatch's tie-break never proposes it); FD 2026-11-15"
+  "symbol": "??1?$ActiveIteratorsClass@V?$list@PAVAttribModClass@@V?$allocator@PAVAttribModClass@@@std@@@std@@@@QAE@XZ",
+  "evidence": "one template ActiveIteratorsClass for callback_manager.cpp, event.cpp and attrib_dir.cpp (builder FN, run 2026-12-06); earlier: AttribDir::~AttribDir 0x4D4490 (also 0x4D6360, 0x4D6620) (attrib_dir.cpp): unwind funclet 0xAA81AB 'mov ecx, dword ptr [ebp - 0x18]; add ecx, 0x34; jmp' reaches it, the same state's funclet in the object jumps to this symbol, and its body matches at 0x4D6510 (funclet-only callers, objmatch's tie-break never proposes it); FD 2026-11-15",
+  "replaces": "??1?$AttribIteratorListClass@Viterator@?$list@PAVAttribModClass@@V?$allocator@PAVAttribModClass@@@std@@@std@@@@QAE@XZ"
  },
  {
   "address": "0x4D6550",
-  "symbol": "??1?$AttribIteratorListClass@Viterator@?$list@PAVAttribCallbackClass@@V?$allocator@PAVAttribCallbackClass@@@std@@@std@@@@QAE@XZ",
-  "evidence": "AttribDir::~AttribDir 0x4D4490 (also 0x4D6360, 0x4D6620) (attrib_dir.cpp): unwind funclet 0xAA81C1 'mov ecx, dword ptr [ebp - 0x18]; add ecx, 0x50; jmp' reaches it, the same state's funclet in the object jumps to this symbol, and its body matches at 0x4D6550 (funclet-only callers, objmatch's tie-break never proposes it); FD 2026-11-15"
+  "symbol": "??1?$ActiveIteratorsClass@V?$list@PAVAttribCallbackClass@@V?$allocator@PAVAttribCallbackClass@@@std@@@std@@@@QAE@XZ",
+  "evidence": "one template ActiveIteratorsClass for callback_manager.cpp, event.cpp and attrib_dir.cpp (builder FN, run 2026-12-06); earlier: AttribDir::~AttribDir 0x4D4490 (also 0x4D6360, 0x4D6620) (attrib_dir.cpp): unwind funclet 0xAA81C1 'mov ecx, dword ptr [ebp - 0x18]; add ecx, 0x50; jmp' reaches it, the same state's funclet in the object jumps to this symbol, and its body matches at 0x4D6550 (funclet-only callers, objmatch's tie-break never proposes it); FD 2026-11-15",
+  "replaces": "??1?$AttribIteratorListClass@Viterator@?$list@PAVAttribCallbackClass@@V?$allocator@PAVAttribCallbackClass@@@std@@@std@@@@QAE@XZ"
  },
  {
   "address": "0x4D90C0",
@@ -37787,5 +37789,17 @@
   "evidence": "thunk order probable (builder IN 2026-12-06: the name lands in the slot's window); symbols_named replaces row for the source rename",
   "replaces": "j_?Unknown_6F5D70@ClientObjectClass@@QAE_NXZ",
   "kind": "thunk"
+ },
+ {
+  "address": "0x4D9C50",
+  "symbol": "?Erasing@?$ActiveIteratorsClass@V?$list@PAVAttribModClass@@V?$allocator@PAVAttribModClass@@@std@@@std@@@@QAEXABViterator@?$list@PAVAttribModClass@@V?$allocator@PAVAttribModClass@@@std@@@std@@@Z",
+  "evidence": "one template ActiveIteratorsClass for callback_manager.cpp, event.cpp and attrib_dir.cpp (builder FN, run 2026-12-06)",
+  "replaces": "?Advance@?$AttribIteratorListClass@Viterator@?$list@PAVAttribModClass@@V?$allocator@PAVAttribModClass@@@std@@@std@@@@QAEXABViterator@?$list@PAVAttribModClass@@V?$allocator@PAVAttribModClass@@@std@@@std@@@Z"
+ },
+ {
+  "address": "0x4D9CA0",
+  "symbol": "?Invalidate@?$ActiveIteratorsClass@V?$list@PAVAttribCallbackClass@@V?$allocator@PAVAttribCallbackClass@@@std@@@std@@@@QAEXXZ",
+  "evidence": "one template ActiveIteratorsClass for callback_manager.cpp, event.cpp and attrib_dir.cpp (builder FN, run 2026-12-06)",
+  "replaces": "?Invalidate@?$AttribIteratorListClass@Viterator@?$list@PAVAttribCallbackClass@@V?$allocator@PAVAttribCallbackClass@@@std@@@std@@@@QAEXXZ"
  }
 ]
