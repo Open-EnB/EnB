@@ -1,7 +1,5 @@
 // Earth & Beyond client (reconstruction)
-/*
-**	Original location: e:\build\beta\G\app\client\client.cpp (client 0x726100-0x728450). ClientClass (client.h). The asserts sit on the client's lines (D25). Notes at the end.
-*/
+// Original location: e:\build\beta\G\app\client\client.cpp (client 0x726100-0x728450). ClientClass (client.h). The asserts sit on the client's lines (D25). Notes at the end.
 #include <windows.h>
 #include <mmsystem.h>
 #include "client.h"
@@ -11,6 +9,8 @@
 #include "..\shared\spln_db.h"
 #include "..\shared\g_assert.h"
 #include "wwaudio.h"
+#include "rendobj.h"
+// (rendobj.h: co.h no longer brings it; scene.h needs the class)
 #include "scene.h"
 #include <stdlib.h>
 #include "..\shared\px.h"

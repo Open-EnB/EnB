@@ -6,8 +6,8 @@
 #include "..\shared\auxdata\aux_roots.h"
 #include "co_data.h"
 #include "rendobj.h"
+#include "client_lego_root.h"
 #include "sphere.h"
-#include "vector3.h"
 #include "ini.h"
 #include <stdio.h>
 #include <string.h>

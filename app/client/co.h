@@ -35,7 +35,7 @@
 #include "..\shared\accel.h"
 #include "ref_ptr.h"
 #include "sphere.h"
-#include "client_lego_root.h"
+class ClientLegoRootClass;	// client_lego_root.h, which co.cpp includes after the aux data: co's object emits ~RefCountPtr<ClientLegoRootClass> 0x700A70 and ~vector<LegoIdentifierClass> 0x700AA0 as ClientObjectClass's members, ~RefCountPtr<LegoClass> 0x700BC0 after DeltaTemplate<int>'s
 #include "..\shared\g_assert.h"
 
 class RenderObjClass;
