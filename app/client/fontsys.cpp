@@ -423,7 +423,7 @@ static inline void Pass_Vertex_Color(FontSys *f, float r, float g, float b, floa
 **	text rectangle +0x420 and the screen rectangle +0x430, and the underline quad from +0x2E0's "_" (Underline).
 **	Colours +0x494 / +0x4A4 / +0x4B4 are floats r, g, b, a (0x6D5170); FontStyleColorStructs (fontsys.h).
 */
-// NOT EXACT 0x6D64C0: written from the client's code (0x6D64C0) for the POC; PT5->PT9->FC->B3->GN18->N28->F4: masked residue 1404 -> 148 -> 19 (regs 8, raw 347, 1507/1507 rows, frame 0xBC / 0xE4): Unknown_6D8650() inlined, WWMath::Max for w / h, always.h max / min for the timer clamps (+0x294 / +0x2A4), strip_w, the clip limits and right, swap.h's swap for the y / v swap, the shader declared at its site, Get_Effect_Phase() at the effect tests, qw before qx and u_end before u_start, 2 dead reads after site 7; every call and inline expansion is the client's (inlineprof), the zero register and the early returns too; left: the strip loop's head (0x6D6ED6 k * size in eax, pos_x loaded before sx's multiply), texture read before height (0x6D6A36), +0x444 read before colour[2]'s store (0x6D6CD1), the underline texture in eax (0x6D768B), frame 0xBC / 0xE4
+// NOT EXACT 0x6D64C0: written from the client's code (0x6D64C0) for the POC; PT5->PT9->FC->B3->GN18->N28->F4: masked residue 1404 -> 148 -> 7 (regs 6, raw 338, 1507/1507 rows, frame 0xC0 / 0xE4): Unknown_6D8650() inlined, WWMath::Max for w / h, always.h max / min for the timer clamps (+0x294 / +0x2A4), strip_w, the clip limits and right, swap.h's swap for the y / v swap, the shader declared at its site, Get_Effect_Phase() at the effect tests, qw before qx and u_end before u_start, 2 dead reads after site 7, the position a Vector3, k * size written in strip_w's difference, the underline's texture in a local; every call and inline expansion is the client's (inlineprof), the zero register and the early returns too; left: three scheduling rows (0x6D6A2E width stored and texture read before height, 0x6D6CD1 +0x444 read before colour[2]'s store, 0x6D6EF1 strip_w's fild before the k * height imul) and the frame: 0xC0 / 0xE4, the client keeps right [esp+0xe8], screen_x 0xec, the clip limits 0xac-0xb8 and top / bottom 0xa4 / 0xa8 in slots of their own (0xe4 and 0xf0 unused beside them) where ours packs them by liveness
 void FontSys::Update_Text(int unknown)
 {
 	WWPROFILE("FontSys::Update_Text");
@@ -431,8 +431,8 @@ void FontSys::Update_Text(int unknown)
 	float *target = &TargetColor.Color.X;		// r, g, b, a it moves to  // NAME 2 builder [target 2]
 	float *second = &SecondColor.Color.X;		// the second pass's r, g, b  // NAME 2 builder [second 2]
 	float *offset = (float *)&Unknown488;		// +0x488: an offset added to the position (floats)
-	float pos_x = 0.0f;
-	float pos_y = 0.0f;
+	Vector3 pos(0.0f, 0.0f, 0.0f);	// NAME 2 builder [pos 2]: the text's place, set with unknown == 1 only (a Vector3: the client zeroes [esp+0xcc] and 0xd0, leaves 0xd4 unused, and loads X before sx's multiply at 0x6D6F6E)
+
 	int i;
 
 	if (unknown == 1) {
@@ -453,8 +453,8 @@ void FontSys::Update_Text(int unknown)
 
 
 
-		pos_x = at.X;
-		pos_y = at.Y;
+		pos = at;
+
 		Transform[0][3] = at.X;
 		Transform[1][3] = at.Y;
 		Transform[2][3] = at.Z;
@@ -577,7 +577,7 @@ void FontSys::Update_Text(int unknown)
 			float fheight = (float)height;
 			float strip_v = fheight * step;
 			int strip_x = k * size;
-			int strip_w = min(width - strip_x, size);	// always.h's by-value min (0x6D6EE5: the difference stored, then size over it): with it the client's zero register (ebx from 0x6D6507) and merged early returns
+			int strip_w = min(width - k * size, size);	// always.h's by-value min (0x6D6EE5: the difference stored, then size over it): with it the client's zero register (ebx from 0x6D6507) and merged early returns
 
 
 
@@ -594,8 +594,8 @@ void FontSys::Update_Text(int unknown)
 			}
 			float sx = (float)Width * (1.0f / 640.0f);
 			float sy = (float)Height * (1.0f / 480.0f);
-			int screen_x = (int)(pos_x * sx + px * Scale);
-			int screen_y = (int)(sy * pos_y + top * Scale);
+			int screen_x = (int)(pos.X * sx + px * Scale);
+			int screen_y = (int)(sy * pos.Y + top * Scale);
 			int clip_l = (int)(Unknown430[0] * sx);
 			int clip_r = (int)(Unknown430[1] * sx);
 			int clip_t = (int)(Unknown430[2] * sy);
@@ -683,7 +683,7 @@ void FontSys::Update_Text(int unknown)
 					float v2 = (float)Font->Get_Height() / size2;
 					float u_a = u2 * 0.2f;
 					float u_b = u2 * 0.8f;
-					Set_Texture(UnderlineTexture.Texture);
+					TextureClass *line = UnderlineTexture.Texture; Set_Texture(line);	// NAME 2 builder [line 2]: the underline's texture, read into a local before the call (0x6D768B: in eax, loaded as Get_Height's result is stored)
 					float drop = fheight * 0.083333336f;
 					Begin_Tri_Strip();
 					Location(x, y_low - drop, 0.0f);
