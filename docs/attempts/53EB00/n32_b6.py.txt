@@ -1,0 +1,20 @@
+HYPOTHESIS = 'N32 b6 DIAGNOSTIC ONLY (never committed, D302): the sums own-size threshold: k dead accessor reads inside both sums (does a slightly costlier sum stay out of line?)'
+FILE = 'app/client/frameint.cpp'
+SYMBOL = 'FrameInterfaceClass::Update_Render'
+ADDRESS = 0x53EB00
+
+S_OLD = "\tint size=0; for (int i=0;i<MAX_ALLOC_SIZE/ALLOC_STEP;++i) { FastCriticalSectionClass::LockClass lock(CriticalSections[i]); size+=allocators[i].Get_Allocated_Size(); } return size;\n"
+N_OLD = "{\tint count=0; for (int i=0;i<MAX_ALLOC_SIZE/ALLOC_STEP;++i) { FastCriticalSectionClass::LockClass lock(CriticalSections[i]); count+=allocators[i].Get_Allocation_Count(); } return count; }\n"
+D = 'Get_Total_Actual_Memory_Usage(); '
+
+def k_reads(k):
+    return [(S_OLD, '\t' + D * k + S_OLD[1:]), (N_OLD, '{\t' + D * k + N_OLD[2:])]
+
+def k_loop(k):
+    return [(S_OLD, S_OLD.replace('size+=', D * k + 'size+=')), (N_OLD, N_OLD.replace('count+=', D * k + 'count+='))]
+
+FORMS = {}
+for k in (1, 2, 4, 8, 16):
+    FORMS['top%d' % k] = k_reads(k)
+for k in (1, 4):
+    FORMS['loop%d' % k] = k_loop(k)

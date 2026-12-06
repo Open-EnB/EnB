@@ -187,10 +187,9 @@ void FrameInterfaceClass::Deactivate()
 
 
 
-// inlined into slot +0x60 (no copy of its own in the client): the memory statistics page, drawn with the client's text
-inline void FrameInterfaceClass::Render_Memory_Statistics()
+// inlined into slot +0x60 (no copy of its own in the client): the memory statistics page's text
+inline void FrameInterfaceClass::Build_Memory_Statistics(StringClass &text)
 {
-	StringClass text;	// NAME 2 builder: the page
 	unsigned frame_allocs = FastAllocatorGeneral::Get_Allocator()->UnknownE20[2];	// NAME 2 builder: 'Frame: %d (%d)' second
 	unsigned frame_count = FastAllocatorGeneral::Get_Allocator()->UnknownE20[0];	// NAME 2 builder: 'Frame: %d (%d)' first
 	unsigned malloc_size = FastAllocatorGeneral::Get_Allocator()->AllocatedWithMalloc;	// NAME 2 builder: 'Mallocs' megabytes
@@ -238,9 +237,6 @@ inline void FrameInterfaceClass::Render_Memory_Statistics()
 			text += line;
 		}
 	}
-	((SpaceClientClass *)Client)->Text->Draw_Text(text);
-	WWMemoryLogClass::Reset_Counters();
-	FastAllocatorGeneral::Get_Allocator()->Unknown_Reset_Statistics();
 }
 
 // 0x53EB00 NOT EXACT (D64): not byte-exact (attempts.py show 0x53EB00)
@@ -253,7 +249,11 @@ void FrameInterfaceClass::Update_Render()
 	float rate = 1.0f / ((float)frame_time * 0.001f); FrameRate = FrameRate * 0.9f + rate * 0.1f;
 
 	if (((SpaceClientClass *)Client)->Unknown14EC == 4) {
-		Render_Memory_Statistics();
+		StringClass text;	// NAME 2 builder: the page
+		Build_Memory_Statistics(text);
+		((SpaceClientClass *)Client)->Text->Draw_Text(text);
+		WWMemoryLogClass::Reset_Counters();
+		FastAllocatorGeneral::Get_Allocator()->Unknown_Reset_Statistics();
 	}
 
 	if (((SpaceClientClass *)Client)->Unknown14EC == 1) {
@@ -311,14 +311,15 @@ bool FrameInterfaceClass::Process_Input(int key)
 **	(defined here after slot +0x60, not inlined into it without a pragma), <string>'s guarded initialiser 0x53F2F0 and the closing thunks 0x53F320 / 0x53F330. The class name follows the file (D24).
 **	The client's display mode (SpaceClientClass +0x14EC) picks what slot +0x60 draws with the client's text (+0x13C4): 4 the
 **	memory statistics, 1 the frame rate and the free texture memory.
-**	The memory statistics page (display mode 4) is an inline member, Render_Memory_Statistics, called by slot +0x60 (N32,
-**	2026-12-05): the client's nesting shows it whole, not one site: the two sums 0x53F200 / 0x53F250 and the category loop's
-**	StringClass(int, bool) 0x53F1C0 and += 0x510BE0 are out of line in it while the FPS block after it inlines the same
-**	helpers; written out in slot +0x60 VC6 inlines all four (no budget form short of 16 dead reads sends the sums out), as the
-**	page it calls them as the client does, with the client's frame (0x20); this replaced the category-line layers
-**	Frame_Memory_Line / Frame_Display_Memory_Line (D302 devices). The client calls Store_Length out of line only in the
-**	second FPS += (the FPS lines written out, D20 2026-12-03). The reciprocal is a named float
-**	local (the client computes it before loading FrameRate). The include order (texture.h after the dx8 headers,
-**	fastallocator.h before wwmemlog.h) set the two texture differences' call order (right operand first) while the page was
-**	written out in slot +0x60, as in sbaseview.cpp 0x6A1180 (B30); as the inline page the order is left operand first.
+**	The memory statistics page (display mode 4): slot +0x60 owns its text, draws it and resets the counters; an inline member,
+**	Build_Memory_Statistics, builds the text (the totals' Format and the category loop) (N32, 2026-12-05). The client's
+**	nesting shows the member whole, not one site: the two sums 0x53F200 / 0x53F250 and the category loop's StringClass(int,
+**	bool) 0x53F1C0 and += 0x510BE0 are out of line in it while the FPS block after it inlines the same helpers; written out in
+**	slot +0x60 VC6 inlines all four (no budget form short of 16 dead reads sends the sums out). With the whole page in the
+**	member (text, draw, resets) the FPS block's Draw_Text spends the first FPS += nested Store_Length (out of line) and the
+**	two texture differences call their left operand first; with the text, draw and resets in the slot both are the client's.
+**	This replaced the category-line layers Frame_Memory_Line / Frame_Display_Memory_Line (D302 devices). The client calls
+**	Store_Length out of line only in the second FPS += (the FPS lines written out, D20 2026-12-03). The reciprocal is a named
+**	float local (the client computes it before loading FrameRate). The Bal. difference's operand order (the client calls
+**	Get_Free_Count first) follows the unit's key parity (NX1, 2026-11-30).
 */

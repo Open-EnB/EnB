@@ -1,0 +1,74 @@
+HYPOTHESIS = 'N32 b11: both display blocks show a one-level-deeper nesting signature (loop StringClass(int,bool) / += out, sums out, FPS Get_Length out): each page as one inline member called from slot +0x60 (Ob2 and Ob1)'
+FILE = 'app/client/frameint.cpp'
+SYMBOL = 'FrameInterfaceClass::Update_Render'
+ADDRESS = 0x53EB00
+
+SRC = open(FILE).read().split('\n')
+start = [k for k, l in enumerate(SRC) if l.startswith('void FrameInterfaceClass::Update_Render()')][0]
+def find(prefix, after=start):
+    return [k for k in range(after, len(SRC)) if SRC[k].startswith(prefix)][0]
+m_if = find('\tif (((SpaceClientClass *)Client)->Unknown14EC == 4) {')
+f_if = find('\tif (((SpaceClientClass *)Client)->Unknown14EC == 1) {')
+m_end = f_if - 2          # the memory block's closing brace
+assert SRC[m_end] == '\t}', repr(SRC[m_end])
+f_end = find('\t}', f_if + 1)
+blank0 = [k for k in range(0, start) if SRC[k].startswith('static inline void Frame_Memory_Line')][0] - 1
+# blank area: lines blank0-? .. blank0 are blank
+assert SRC[blank0] == ''
+
+def dedent(lines):
+    return [l[1:] if l.startswith('\t') else l for l in lines]
+
+MEM_BODY = SRC[m_if + 1:m_end]          # inside the memory if
+FPS_BODY = SRC[f_if + 1:f_end]
+MEM_IF = SRC[m_if:m_end + 1]
+FPS_IF = SRC[f_if:f_end + 1]
+
+def make(mem, fps, with_if, mem_flat=False):
+    out = list(SRC)
+    helpers = []
+    # replace bodies by calls, keeping line counts
+    if fps:
+        a, b = (f_if, f_end + 1) if with_if else (f_if + 1, f_end)
+        n = b - a
+        call = '\tShow_Frame_Rate();' if with_if else '\t\tShow_Frame_Rate();'
+        out[a:b] = [call] + [''] * (n - 1)
+        body = FPS_IF if with_if else ['\t' + l for l in dedent(FPS_BODY)]
+        helpers += ['inline void FrameInterfaceClass::Show_Frame_Rate()', '{'] + (body if not with_if else body) + ['}']
+    if mem:
+        a, b = (m_if, m_end + 1) if with_if else (m_if + 1, m_end)
+        n = b - a
+        call = '\tShow_Memory();' if with_if else '\t\tShow_Memory();'
+        out[a:b] = [call] + [''] * (n - 1)
+        body = MEM_IF if with_if else ['\t' + l for l in dedent(MEM_BODY)]
+        helpers = ['inline void FrameInterfaceClass::Show_Memory()', '{'] + body + ['}'] + helpers
+    if mem_flat:
+        helpers = [l if 'Frame_Display_Memory_Line(text, i, memory);' not in l else l.replace('Frame_Display_Memory_Line(text, i, memory);',
+                   'StringClass line; line.Format("%s : %2.2fMb\\n", WWMemoryLogClass::Get_Category_Name(i), (float)memory / (1024.0f * 1024.0f)); text += line;') for l in helpers]
+    k = len(helpers)
+    # put the helpers in the blank area right before the file-static layers (consume k blank lines)
+    assert all(x == '' for x in out[blank0 - k + 1:blank0 + 1])
+    out[blank0 - k + 1:blank0 + 1] = helpers
+    return '\n'.join(out)
+
+H = 'app/client/frameint.h'
+HOLD = "\tvirtual bool Process_Input(int key);"
+def decl(mem, fps):
+    extra = ''
+    if mem: extra += '\tvoid Show_Memory();\n'
+    if fps: extra += '\tvoid Show_Frame_Rate();\n'
+    return (H, HOLD, extra + HOLD)
+
+def form(mem, fps, with_if, mem_flat=False):
+    new = make(mem, fps, with_if, mem_flat)
+    return [(FILE, '\n'.join(SRC), new), decl(mem, fps)]
+
+FORMS = {
+    'mem': form(True, False, False),
+    'fps': form(False, True, False),
+    'both': form(True, True, False),
+    'both_if': form(True, True, True),
+    'both_flat': form(True, True, False, True),
+    'mem_flat': form(True, False, False, True),
+    'both_if_flat': form(True, True, True, True),
+}
