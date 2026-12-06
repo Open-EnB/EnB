@@ -1,0 +1,187 @@
+# ===== .work/F1/e16.py (F1, run 2026-12-05; on the landed residue-2 form, the two rows left at 0x68E602) =====
+import sys, os
+NL = chr(10); TAB = chr(9)
+FILE = 'app/client/inv_render.cpp'
+ADDRESS = 0x68E360
+SYMBOL = ''
+HYPOTHESIS = "0x68E360 (r30): what keeps the 0x36 test on the dword: a register-class state (no byte lvalue to narrow to), state's declaration point, the three item words read in another order of declaration"
+_TEXT = open(FILE, encoding='utf-8').read()
+STATE = TAB + "unsigned state = data->Get_Item_State(slot);" + NL
+MOVED = TAB + "unsigned moved = data->Get_Effect_Validity(slot);" + NL
+KIND = TAB + "unsigned kind = data->Get_Effect_Targets(slot);" + NL
+for s in (STATE, MOVED, KIND):
+    assert _TEXT.count(s) == 1, s
+assert _TEXT.count(STATE + MOVED + KIND) == 1
+FORMS = {
+    'register': [(STATE, TAB + "register unsigned state = data->Get_Item_State(slot);" + NL)],
+    'decl_split': [(STATE + MOVED + KIND, TAB + "unsigned state, moved, kind; state = data->Get_Item_State(slot);" + NL + TAB + "moved = data->Get_Effect_Validity(slot);" + NL + TAB + "kind = data->Get_Effect_Targets(slot);" + NL)],
+    'decl_rev': [(STATE + MOVED + KIND, TAB + "unsigned kind, moved, state; state = data->Get_Item_State(slot);" + NL + TAB + "moved = data->Get_Effect_Validity(slot);" + NL + TAB + "kind = data->Get_Effect_Targets(slot);" + NL)],
+    'volatile_no': [(STATE, TAB + "unsigned int state = (unsigned int)data->Get_Item_State(slot);" + NL)],
+}
+
+# ===== .work/F1/e17.py (F1, run 2026-12-05; on the landed residue-2 form, the two rows left at 0x68E602) =====
+import sys, os
+NL = chr(10); TAB = chr(9)
+FILE = 'app/client/inv_render.cpp'
+ADDRESS = 0x68E360
+SYMBOL = ''
+HYPOTHESIS = "0x68E360 (r30, diagnostic): ours loads state's low byte (the front end narrowed state & 0x36 to a byte test), the client loads the dword and tests al (a dword test the back end narrowed on the register): the 0x36 mask not a front-end constant (a variable, an inline's parameter or return)"
+_TEXT = open(FILE, encoding='utf-8').read()
+T3, T4 = TAB * 3, TAB * 4
+def lines(*rows):
+    return "".join(r + NL for r in rows)
+ARM = lines(T3 + "if (!(state & 0x36)) {", T4 + "mode = (state & 0x800) ? 1 : 2;", T3 + "} else {", T4 + "mode = 0;", T3 + "}", T3 + "break;")
+HEAD = "// 0x68E360" + NL + "void Unknown68DC20Class::Update_Render(bool force)" + NL
+MODE = TAB + "int mode;" + NL
+for s in (ARM, HEAD, MODE):
+    assert _TEXT.count(s) == 1, s
+def arm(*rows):
+    new = lines(*rows)
+    return [(ARM, new + NL * (ARM.count(NL) - new.count(NL)))]
+def head(text):
+    return [(HEAD, text + NL + "void Unknown68DC20Class::Update_Render(bool force)" + NL)]
+REST = (T4 + "mode = (state & 0x800) ? 1 : 2;", T3 + "} else { mode = 0; }", T3 + "break;")
+FORMS = {
+    'any_mask': head("static inline bool F1_Any(unsigned bits, unsigned mask) { return((bits & mask) != 0); }") + arm(T3 + "if (!F1_Any(state, 0x36)) {", *REST),
+    'any_both': head("static inline bool F1_Any(unsigned bits, unsigned mask) { return((bits & mask) != 0); }")
+                + arm(T3 + "if (!F1_Any(state, 0x36)) {", T4 + "mode = F1_Any(state, 0x800) ? 1 : 2;", T3 + "} else { mode = 0; }", T3 + "break;"),
+    'mask_local': arm(T3 + "{ unsigned mask = 0x36; if (!(state & mask)) {", T4 + "mode = (state & 0x800) ? 1 : 2;", T3 + "} else { mode = 0; } }", T3 + "break;"),
+    'mask_fn': head("static inline unsigned F1_Mask() { return(0x36); }") + arm(T3 + "if (!(state & F1_Mask())) {", *REST),
+    'bits_value': head("static inline unsigned F1_Bits(unsigned bits, unsigned mask) { return(bits & mask); }") + arm(T3 + "if (!F1_Bits(state, 0x36)) {", *REST),
+    'bits_value_both': head("static inline unsigned F1_Bits(unsigned bits, unsigned mask) { return(bits & mask); }")
+                + arm(T3 + "if (!F1_Bits(state, 0x36)) {", T4 + "mode = F1_Bits(state, 0x800) ? 1 : 2;", T3 + "} else { mode = 0; }", T3 + "break;"),
+    'blocked_local': [(MODE, TAB + "int mode; unsigned blocked;" + NL)] + arm(T3 + "blocked = state & 0x36;", T3 + "if (!blocked) {", *REST),
+    'cmp_eq': arm(T3 + "if ((state & 0x36) == 0u) {", *REST),
+    'mask_wide': arm(T3 + "if (!(state & 0x00000036UL)) {", *REST),
+}
+
+# ===== .work/F1/e18.py (F1, run 2026-12-05; on the landed residue-2 form, the two rows left at 0x68E602) =====
+import sys, os
+NL = chr(10); TAB = chr(9)
+FILE = 'app/client/inv_render.cpp'
+ADDRESS = 0x68E360
+SYMBOL = ''
+HYPOTHESIS = "0x68E360 (r30): the client's one dword load of state is a CSE of a memory operand: state (and moved: both in memory at adjacent slots, stored to the adjacent Unknown80 / Unknown84, while kind sits in edi) is not a register candidate there: members of a struct local, or an address-taken local (diagnostic)"
+_TEXT = open(FILE, encoding='utf-8').read()
+HEAD = "// 0x68E360" + NL + "void Unknown68DC20Class::Update_Render(bool force)" + NL
+STATE = TAB + "unsigned state = data->Get_Item_State(slot);" + NL
+MOVED = TAB + "unsigned moved = data->Get_Effect_Validity(slot);" + NL
+USES_S = ["if (!(state & 0x36)) {" + NL, "mode = (state & 0x800) ? 1 : 2;" + NL, TAB + "if (Unknown80 != state) {" + NL, "bool on = (state & 1) != 0; bool was", TAB + "Unknown80 = state;" + NL]
+USES_M = ["if (!(moved & 0x3F8)) {" + NL, "Unknown84 == moved) && !update) {" + NL, TAB + "Unknown84 = moved;" + NL]
+for s in [HEAD, STATE, MOVED] + USES_S + USES_M:
+    assert _TEXT.count(s) == 1, s
+def head(text):
+    return [(HEAD, text + NL + "void Unknown68DC20Class::Update_Render(bool force)" + NL)]
+def uses(rows, old, new):
+    return [(r, r.replace(old, new)) for r in rows]
+PAIR = "struct F1Shown { unsigned State; unsigned Moved; };"
+BOTH = (head(PAIR) + [(STATE, TAB + "F1Shown shown; shown.State = data->Get_Item_State(slot);" + NL), (MOVED, TAB + "shown.Moved = data->Get_Effect_Validity(slot);" + NL)]
+        + uses(USES_S, "state", "shown.State") + uses(USES_M, "moved", "shown.Moved"))
+ONE = (head("struct F1State { unsigned Bits; };") + [(STATE, TAB + "F1State state; state.Bits = data->Get_Item_State(slot);" + NL)]
+       + [(r, r.replace("state &", "state.Bits &").replace("!= state", "!= state.Bits").replace("= state;", "= state.Bits;")) for r in USES_S])
+FORMS = {
+    'struct_both': BOTH,
+    'struct_state': ONE,
+    'addr_state': [(STATE, TAB + "unsigned state = data->Get_Item_State(slot); unsigned *f1_address = &state;" + NL)],
+    'addr_both': [(STATE, TAB + "unsigned state = data->Get_Item_State(slot); unsigned *f1_address = &state;" + NL), (MOVED, TAB + "unsigned moved = data->Get_Effect_Validity(slot); unsigned *f1_moved = &moved;" + NL)],
+    'array_both': ([(STATE, TAB + "unsigned shown[2]; shown[0] = data->Get_Item_State(slot);" + NL), (MOVED, TAB + "shown[1] = data->Get_Effect_Validity(slot);" + NL)]
+                   + uses(USES_S, "state", "shown[0]") + uses(USES_M, "moved", "shown[1]")),
+}
+
+# ===== .work/F1/e19.py (F1, run 2026-12-05; on the landed residue-2 form, the two rows left at 0x68E602) =====
+import sys, os
+sys.path.insert(0, os.path.join(os.getcwd(), '.work', 'F1'))
+import e18
+from e18 import *
+HYPOTHESIS = "0x68E360 (r30): the client's eax is one variable from the load to the and (mode_masked's shape, e14): a copy of state that copy propagation could not fold because state is memory-resident there (a struct member, an address-taken local): e18's forms with the copy (the mode itself, a block local)"
+T3, T4 = TAB * 3, TAB * 4
+def lines(*rows):
+    return "".join(r + NL for r in rows)
+ARM = lines(T3 + "if (!(state & 0x36)) {", T4 + "mode = (state & 0x800) ? 1 : 2;", T3 + "} else {", T4 + "mode = 0;", T3 + "}", T3 + "break;")
+assert e18._TEXT.count(ARM) == 1
+def arm(src, *rows):
+    new = lines(*rows).replace("STATE", src)
+    return [(ARM, new + NL * (ARM.count(NL) - new.count(NL)))]
+MODE_COPY = (T3 + "mode = STATE;", T3 + "if (!(mode & 0x36)) {", T4 + "mode = (mode & 0x800) ? 1 : 2;", T3 + "} else { mode = 0; }", T3 + "break;")
+BITS_COPY = (T3 + "{ unsigned bits = STATE;", T3 + "if (!(bits & 0x36)) {", T4 + "mode = (bits & 0x800) ? 1 : 2;", T3 + "} else { mode = 0; } }", T3 + "break;")
+def without_arm(form):
+    return [(o, n) for o, n in form if not (o in ARM)]
+ADDR = [(STATE, TAB + "unsigned state = data->Get_Item_State(slot); unsigned *f1_address = &state;" + NL)]
+FORMS = {
+    'addr_mode': ADDR + arm("state", *MODE_COPY),
+    'addr_bits': ADDR + arm("state", *BITS_COPY),
+    'struct_mode': without_arm(e18.ONE) + arm("state.Bits", *MODE_COPY),
+    'struct_bits': without_arm(e18.ONE) + arm("state.Bits", *BITS_COPY),
+    'pair_mode': without_arm(e18.BOTH) + arm("shown.State", *MODE_COPY),
+    'pair_bits': without_arm(e18.BOTH) + arm("shown.State", *BITS_COPY),
+}
+
+# ===== .work/F1/e20.py (F1, run 2026-12-05; on the landed residue-2 form, the two rows left at 0x68E602) =====
+import sys, os
+NL = chr(10); TAB = chr(9)
+FILE = 'app/client/inv_render.cpp'
+ADDRESS = 0x68E360
+SYMBOL = ''
+HYPOTHESIS = "0x68E360 (r30): the client's eax is one value from the dword load to the and, so a copy of state that copy propagation did not fold (e14 mode_masked gives the shape with one and too many): a copy of another width (a zero-extended 64-bit value keeps the dword load: its low half), or a copy with a second reaching definition"
+_TEXT = open(FILE, encoding='utf-8').read()
+T3, T4 = TAB * 3, TAB * 4
+def lines(*rows):
+    return "".join(r + NL for r in rows)
+ARM = lines(T3 + "if (!(state & 0x36)) {", T4 + "mode = (state & 0x800) ? 1 : 2;", T3 + "} else {", T4 + "mode = 0;", T3 + "}", T3 + "break;")
+HEAD = "// 0x68E360" + NL + "void Unknown68DC20Class::Update_Render(bool force)" + NL
+STATE = TAB + "unsigned state = data->Get_Item_State(slot);" + NL
+for s in (ARM, HEAD, STATE):
+    assert _TEXT.count(s) == 1, s
+def arm(*rows):
+    new = lines(*rows)
+    return [(ARM, new + NL * (ARM.count(NL) - new.count(NL)))]
+def head(text):
+    return [(HEAD, text + NL + "void Unknown68DC20Class::Update_Render(bool force)" + NL)]
+FORMS = {
+    'wide_local': arm(T3 + "{ unsigned __int64 bits = state; if (!(bits & 0x36)) {", T4 + "mode = (bits & 0x800) ? 1 : 2;", T3 + "} else { mode = 0; } }", T3 + "break;"),
+    'wide_cast': arm(T3 + "if (!((unsigned __int64)state & 0x36)) {", T4 + "mode = ((unsigned __int64)state & 0x800) ? 1 : 2;", T3 + "} else { mode = 0; }", T3 + "break;"),
+    'wide_mask': arm(T3 + "if (!(state & 0x36i64)) {", T4 + "mode = (state & 0x800i64) ? 1 : 2;", T3 + "} else { mode = 0; }", T3 + "break;"),
+    'wide_helper': head("static inline int F1_Mode(unsigned __int64 bits) { if (bits & 0x36) return(0); return((bits & 0x800) ? 1 : 2); }") + arm(T3 + "mode = F1_Mode(state);", T3 + "break;"),
+    'signed_wide': arm(T3 + "{ __int64 bits = (int)state; if (!(bits & 0x36)) {", T4 + "mode = (bits & 0x800) ? 1 : 2;", T3 + "} else { mode = 0; } }", T3 + "break;"),
+    'ref_helper': head("static inline int F1_Mode(const unsigned &bits) { if (bits & 0x36) return(0); return((bits & 0x800) ? 1 : 2); }") + arm(T3 + "mode = F1_Mode(state);", T3 + "break;"),
+    'mod_helper': head("static inline int F1_Mode(unsigned bits) { if (bits & 0x36) return(0); bits &= 0x800; return(bits ? 1 : 2); }") + arm(T3 + "mode = F1_Mode(state);", T3 + "break;"),
+    'second_def': arm(T3 + "{ unsigned bits = state; if (type == 17) bits = state;", T3 + "if (!(bits & 0x36)) {", T4 + "mode = (bits & 0x800) ? 1 : 2;", T3 + "} else { mode = 0; } }", T3 + "break;"),
+}
+
+# ===== .work/F1/e21.py (F1, run 2026-12-05; on the landed residue-2 form, the two rows left at 0x68E602) =====
+import sys, os
+NL = chr(10); TAB = chr(9)
+FILE = 'app/client/inv_render.cpp'
+ADDRESS = 0x68E360
+SYMBOL = ''
+HYPOTHESIS = "0x68E360 (r30): state's eax piece reaches the and only if the mode does not hold eax there when the pieces are formed: the mode's priority (e8: its assignment structure moves the allocation), so the count of its zero stores: the default falling into case -1, one zero store for the devices' two elses, the elses through a goto to case -1's store"
+_TEXT = open(FILE, encoding='utf-8').read()
+T2, T3, T4, T5 = TAB * 2, TAB * 3, TAB * 4, TAB * 5
+def lines(*rows):
+    return "".join(r + NL for r in rows)
+ARM = lines(T3 + "if (!(state & 0x36)) {", T4 + "mode = (state & 0x800) ? 1 : 2;", T3 + "} else {", T4 + "mode = 0;", T3 + "}", T3 + "break;")
+DEV = lines(T4 + "if (!(moved & 0x3F8)) {", T5 + "mode = ((kind & 0x34) != 0) ? 2 : 0;", T4 + "} else {", T5 + "mode = 0;", T4 + "}", T3 + "} else {", T4 + "mode = 0;", T3 + "}", T3 + "break;")
+REST = lines(T2 + "case -1:", T3 + "mode = 0;", T3 + "break;", T2 + "default:", T3 + "G_ASSERT(0);", T3 + "mode = 0;", T3 + "break;", TAB + "}")
+for s in (ARM, DEV, REST):
+    assert _TEXT.count(s) == 1, s
+def same(old, *rows):
+    new = lines(*rows)
+    assert new.count(NL) <= old.count(NL), new
+    return [(old, new + NL * (old.count(NL) - new.count(NL)))]
+FALL = [(REST, lines(T2 + "default:", "", "", "", T3 + "G_ASSERT(0);", T2 + "case -1:", T3 + "mode = 0; break;", TAB + "}"))]
+FALL_LABEL = [(REST, lines(T2 + "default:", "", "", "", T3 + "G_ASSERT(0);", T2 + "case -1:", T3 + "zero: mode = 0; break;", TAB + "}"))]
+REST_LABEL = [(REST, lines(T2 + "case -1:", T3 + "zero: mode = 0;", T3 + "break;", T2 + "default:", T3 + "G_ASSERT(0);", T3 + "goto zero;", "", TAB + "}"))]
+DEV_ONE = same(DEV, T4 + "if (!(moved & 0x3F8)) {", T5 + "mode = ((kind & 0x34) != 0) ? 2 : 0;", T5 + "break;", T4 + "}", T3 + "}", T3 + "mode = 0;", T3 + "break;")
+DEV_GOTO = same(DEV, T4 + "if (moved & 0x3F8) goto zero;", T4 + "mode = ((kind & 0x34) != 0) ? 2 : 0;", T3 + "} else {", T4 + "goto zero;", T3 + "}", T3 + "break;")
+ARM_GOTO = same(ARM, T3 + "if (state & 0x36) goto zero;", T3 + "mode = (state & 0x800) ? 1 : 2;", T3 + "break;")
+FORMS = {
+    'fall': FALL,
+    'dev_one': DEV_ONE,
+    'fall_dev_one': FALL + DEV_ONE,
+    'goto_all': ARM_GOTO + DEV_GOTO + FALL_LABEL,
+    'goto_arm': ARM_GOTO + FALL_LABEL,
+    'goto_dev': DEV_GOTO + FALL_LABEL,
+    'goto_all_rest': ARM_GOTO + DEV_GOTO + REST_LABEL,
+    'goto_arm_rest': ARM_GOTO + REST_LABEL,
+}
+
