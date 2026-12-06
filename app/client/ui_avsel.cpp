@@ -429,7 +429,7 @@ void AvatarSelectionInterface::Update_Render()
 	}
 }
 
-// (cases 7 and 8 are if / else arms under one return true each, with their own copy of the FE01C block, and the function ends in return false: VC6 then loads 1 per case, holds -1 in esi and the key in ebx, and cross-jumps the copies as the client)
+// (cases 7 and 8 are if / else arms under one return true each, with the FE01C block as the uncalled 0x55F680, inlined in both, and the function ends in return false: VC6 then loads 1 per case, holds -1 in esi and the key in ebx, and cross-jumps the copies as the client)
 // 0x55D060
 bool AvatarSelectionInterface::Process_Input(int key)
 {
@@ -487,18 +487,18 @@ bool AvatarSelectionInterface::Process_Input(int key)
 							LoginTask->Unknown_5C();
 						} else {
 							CharacterView->Set_Avatar_Description(LoginTask->Get_Avatar_Descs()[LoginTask->Get_Selected()]);
-							CharacterView->Set_Ship_Desc(LoginTask->ShipDescs[LoginTask->Selected]); CharacterView->Get_Previous_Mode(); CharacterView->Get_Previous_Mode(); CharacterView->Get_Previous_Mode();	// the copy's layer and dead reads: the budget then calls 0x55D8A0 as the client
+							CharacterView->Set_Ship_Desc(LoginTask->ShipDescs[LoginTask->Selected]);
 							CharacterView->Unknown_67ACE0(1);
 							CharacterView->Unknown1CC[1] = true;
 							CharacterView->Unknown1CC[2] = true;
 							LoginTask->Go_Next_Step();
 						}
 					} else {
-						if (CharacterView->Unknown_67AD30(1, "FE01C.FE01C-1")) {
-							CharacterView->Unknown_67AE60(1);
-						}
-						Unknown0FD = true;
-						Disable_Buttons();
+						Unknown_55F680();
+
+
+
+
 					}
 				}
 				return true;
@@ -512,11 +512,11 @@ bool AvatarSelectionInterface::Process_Input(int key)
 					Unknown_8C();
 				} else {
 					Unknown08C = 8;
-					if (CharacterView->Unknown_67AD30(1, "FE01C.FE01C-1")) {
-						CharacterView->Unknown_67AE60(1);
-					}
-					Unknown0FD = true;
-					Disable_Buttons();
+					Unknown_55F680();
+
+
+
+
 				}
 				return true;
 

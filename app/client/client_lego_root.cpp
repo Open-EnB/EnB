@@ -99,7 +99,7 @@ void ClientLegoRootClass::On_Aux_Data_Changed(void)
 
 
 
-// 0x732880: the early return on a null lego threads its test to the epilogue as the client; the four dead max_size() reads are a budget device (D272: without them the data string's _Eos / _Grow / _Tidy inline where the client calls them)
+// 0x732880: the early return on a null lego threads its test to the epilogue as the client; the client and the attachment's fields through their accessors (DZ 2026-12-06: the four dead max_size() reads went)
 void ClientLegoRootClass::Update_Attachment(unsigned int aux_data_index)
 {
 	FAIL_IF(!AuxData) return;
@@ -144,9 +144,9 @@ void ClientLegoRootClass::Update_Attachment(unsigned int aux_data_index)
 	} else if (attachment->Assets.Is_Changed()) {
 		lego = Find(id);
 		if (lego) {
-			ClientClass *client = Object->Client;
+			ClientClass *client = Object->Get_Client();
 			FAIL_IF(!client) return;
-			LegoModelInfoStruct model = Unknown_729770(client, attachment->Assets.Value, Get_Scale());
+			LegoModelInfoStruct model = Unknown_729770(client, attachment->Assets.Get_Value(), Get_Scale());
 			if (!model.Model || model.AssetId < 0) {
 				Remove(id);
 				return;
@@ -160,7 +160,7 @@ void ClientLegoRootClass::Update_Attachment(unsigned int aux_data_index)
 		data_changed = true;
 	}
 	if (create) {
-		ClientClass *client = Object->Client;
+		ClientClass *client = Object->Get_Client();
 
 
 
@@ -173,7 +173,7 @@ void ClientLegoRootClass::Update_Attachment(unsigned int aux_data_index)
 
 		G_ASSERT(client);
 		if (client) {
-			lego = Unknown_7294D0(id, attachment->Type.Value, attachment->Assets.Value, client, Get_Scale());
+			lego = Unknown_7294D0(id, attachment->Type.Get_Value(), attachment->Assets.Get_Value(), client, Get_Scale());
 			if (!lego) {
 				return;
 			}
@@ -187,10 +187,10 @@ void ClientLegoRootClass::Update_Attachment(unsigned int aux_data_index)
 		return;
 	}
 	if (data_changed) {
-		std::allocator<char>().max_size();
-		std::allocator<char>().max_size();
-		std::allocator<char>().max_size();
-		std::allocator<char>().max_size();
+
+
+
+
 		std::string data(attachment->Data.Get());
 		lego->Unknown_3C((int)&data);	// the client passes a std::string (client_lego_impl.h declares the slot with an int: symbols.json's name)
 	}

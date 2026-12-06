@@ -850,7 +850,7 @@ bool ShipCustomizeInterface::Process_Input(int key)
 			SoundLibrary::Play_2D_Sound("ButtonClick02.wav", 2);
 			ShipPreview->Unknown_8C(); break;
 	}
-	return(false); Gadgets.size();	// device (D302): dead-read, holds 0x623080 (measured 2026-12-06: reduced 18 -> 1 via Unknown_624D70/DF0/E20/AE0 + break; removing the last read loses 0x623080, 25 rows in case 0x19 r88..r91)
+	return(InterfaceMemberClass::Process_Input(key));
 }
 
 

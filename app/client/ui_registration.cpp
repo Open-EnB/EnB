@@ -538,7 +538,7 @@ bool RegistrationInterface::Process_Input(int key)
 		case 0x16:
 			if (UnknownD4 == 10) {
 				Unknown_5F9460();
-				return false;
+				return InterfaceMemberClass::Process_Input(key);
 			}
 			break;
 		case 0x2A:
@@ -550,12 +550,12 @@ bool RegistrationInterface::Process_Input(int key)
 			{
 				Unknown384 = Unknown108[0x29].Combo->Get_Selected();
 				Unknown270 = Unknown578[Unknown384];
-				const char *text = Unknown578[Unknown384].Unknown34.c_str();
-				ManagedFontClass *font = TheFontManager->Find(DialogRenderObj.Peek());
-				if (font) {
-					font->Unknown_6D0A70("WRAP_LABEL_DESC_RG_F1", text);
-					return false;
-				}
+				Unknown_5F84E0("WRAP_LABEL_DESC_RG_F1", Unknown578[Unknown384].Unknown34.c_str());
+
+
+
+
+
 			}
 			break;
 		case 0x30:
@@ -572,8 +572,8 @@ bool RegistrationInterface::Process_Input(int key)
 			}
 			break;
 	}
-	UnknownF8.size(); UnknownF8.size(); UnknownF8.size();  // device (D302): dead-read x3, holds 0x5F1A10 (D272: the client's 0x2F / 0x30 sites cut as its own; Get_Selected() stands for a fourth; Is_Active() for Active spends nothing: 2 reads lose it)
-	return false;
+
+	return InterfaceMemberClass::Process_Input(key);
 }
 
 

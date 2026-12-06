@@ -381,7 +381,7 @@ static const float UIAvatarCustTilt = 0.75f;			// 0xAEF674 (+0xC0 / +0xC4)  // N
 static const float UIAvatarCustRise = 1.0f;				// 0xAEF678 (+0xC8)  // NAME 1: neutral (D10)
 
 // The window's FlashingGadgetEvent callback: SignalBaseClass::MemberCallback (vtable 0xAEF758 over 0xAEDB58), as ui_avatr.cpp's
-typedef SignalBaseClass::MemberCallback<GadgetClass, StarbaseAvatarCreationInterface, void (StarbaseAvatarCreationInterface::*)(FlashingGadgetEvent *, GadgetClass *), FlashingGadgetEvent> UIAvatarCustCallbackClass;	// NAME 1 [UIAvatarCustCallbackClass]: neutral (D10)
+// (SignalMap's template connect builds it in One_Time)
 
 // 0x54B7B0
 StarbaseAvatarCreationInterface::StarbaseAvatarCreationInterface(UIViewClass *view, LayerClass &layer) :	// a reference: retail's ...@PAVUIViewClass@@AAVLayerClass@@@Z (thunk order, IM3 / N1)
@@ -463,8 +463,8 @@ StarbaseAvatarCreationInterface::~StarbaseAvatarCreationInterface()
 
 // The window made (slot +0x54, as ui_avatr.cpp's constructor 0x553AF0): the player's avatar, its look kept at +0xC0,
 // the tattoo offset (the client copies one Vector3 into +0x30C..+0x314: u, v and the zoom, one member since),
-// the buttons, the turn arrows hidden, the ShipPip, both palettes (four dead Peek() after the second, D272: their
-// ~RefCountPtr out of line as the client's 0x4740B0), the callback, the title and STARBASE_REQUEST (0x551C80 inline)
+// the buttons, the turn arrows hidden, the ShipPip, both palettes (their ~RefCountPtr out of line as the client's
+// 0x4740B0: the uncalled 0x54EE40 called, the callback through SignalMap's template connect), the callback, the title and STARBASE_REQUEST (0x551C80 inline)
 // 0x54BD30
 void StarbaseAvatarCreationInterface::One_Time()
 {
@@ -522,20 +522,20 @@ void StarbaseAvatarCreationInterface::One_Time()
 	Unknown_54DA50();
 	Unknown_54D8A0();
 	Unknown_5513E0("fa_skin_color.tga");
-	Unknown_5513E0("fa_avatar_color.tga"); Avatar.Peek(); Avatar.Peek(); Avatar.Peek();	// device (D302): dead-read x3, holds 0x54BD30 (four units after this site: the title's Get_Desc() is one)
+	Unknown_5513E0("fa_avatar_color.tga");
 	Avatar->Unknown_780810(client->Peek_Environment_Map_Manager());
 	Avatar->Unknown232 = true;
 	ShipPip->Unknown_84(Avatar);
-	Unknown_54DC20(Unknown0B0, true);
-	if (ShipPip) {
-		ShipPip->Enable(true);
-	}
+	Unknown_54EE40();
+
+
+
 	Initialize();
 	Change_View(Get_View(), true);
 	Unknown_54DFE0(2);
-	void (StarbaseAvatarCreationInterface::*function)(FlashingGadgetEvent *, GadgetClass *) = &StarbaseAvatarCreationInterface::Unknown_551320;
-	SignalMap *notifier = &GadgetClass::Get_Signal_Map();
-	notifier->connect(NULL, new UIAvatarCustCallbackClass(this, function));
+	GadgetClass::Get_Signal_Map().connect((GadgetClass *)NULL, this, &StarbaseAvatarCreationInterface::Unknown_551320);
+
+
 	FontSys *title = TheFontManager->Get_Style("title_buy_avatar00", InterfaceMesh->Peek_Object());
 	if (title) {
 		title->Change_Text(Avatar->Get_Desc()->Get_Full_Name().c_str(), 0);

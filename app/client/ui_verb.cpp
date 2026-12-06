@@ -371,7 +371,7 @@ void VerbInterface::Add_Verb_Button(VerbEnum verb)
 
 
 
-	G_ASSERT(!Is_Active()); Buttons.size();	// (dead: VC6's inline budget, the button's constructor)
+	G_ASSERT(!Is_Active());
 	UIVerbButtonClass *vb = Find_Button(verb);
 	if (vb == NULL) {
 		char name[128];
@@ -402,7 +402,7 @@ void VerbInterface::Add_Verb_Button(VerbEnum verb)
 			Unknown_496AE0(robj, 0);
 			vb = new UIVerbButtonClass(verb, robj, Layer);
 			Buttons.push_back(vb);
-			Unknown64.Unknown_6870E0(vb, Verb_Type(verb), View, 1, 1);
+			Get_Unknown64().Unknown_6870E0(vb, Verb_Type(verb), Get_View(), 1, 1);
 			vb->Unknown2C_06 = 0;
 			robj->Release_Ref();
 			sprintf(text, "%s.%s-%d", scan_obj->Get_Name(), scan_obj->Get_Name(), ButtonCount);

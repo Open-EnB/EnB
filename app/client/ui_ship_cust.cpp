@@ -402,7 +402,7 @@ bool StarbaseShipCustomizeInterface::Process_Input(int key)
 			break;
 		case 0x32:
 			if (Page == 1) {
-				Desc.Parts[Unknown30C].Settings[Unknown310].Metal = METAL_NONE;
+				*Unknown_61D230() = METAL_NONE;
 				Update_Button_States();
 			}
 			Unknown_61F180();
@@ -410,8 +410,8 @@ bool StarbaseShipCustomizeInterface::Process_Input(int key)
 		case 0x1A:
 		{
 			SoundLibrary::Play_2D_Sound("Login_Mouse_Click", 2);
-			FontSys *style = TheFontManager->Get_Style("NAME_buy_ship04", InterfaceMesh->Peek_Object());
-			if (style != NULL && style->Is_Shown()) { style->Set_Hidden(1); }
+			Unknown_61AD30("NAME_buy_ship04", false);
+
 			char *text = NameGadget->Get_Text();
 			if (text != NULL && strlen(text) != 0) {
 				NameGadget->Set_Text(text, 0);
@@ -431,7 +431,7 @@ bool StarbaseShipCustomizeInterface::Process_Input(int key)
 			ShipPreview->Unknown_8C();
 			break;
 	}
-	return(false); Gadgets.size(); Gadgets.size(); Gadgets.size();	// device (D302): dead-read, holds 0x619470 (measured 2026-12-06: reduced 13 -> 3 via Unknown_61B0F0/B130, *Unknown_61D230() at case 0x11..0x13, style->Is_Shown(), and break; removing the last 3 loses 0x619470)
+	return(InterfaceMemberClass::Process_Input(key));
 }
 
 

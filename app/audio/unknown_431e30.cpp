@@ -59,10 +59,10 @@ void Unknown431E30Class::Load_INI()
 		}
 		int sector = ini.Get_Int(section, "Sector", 0);
 		int track = ini.Get_Int(section, "DefaultMusic", 1);
-		SectorMusicMap[sector] = track; SectorMusicMap.size();	// device (D302): dead-read, holds 0x4322B0 0x433410 0x42A6C0 (the client calls operator[]'s find_or_insert 0x433410 out of line here)
+		SectorMusicMap[sector] = track;
 		music++;
 	}
-	float volume = OptionManagerClass::Instance->Get_Float("Sound_Music") * 0.01F;
+	float volume = OptionManagerClass::Get_Instance()->Get_Float("Sound_Music") * 0.01F;
 	WWAudioClass::Get_Instance()->Set_Music_Volume(volume);
 }
 

@@ -187,7 +187,7 @@ void TreeMenuInterface::Update_Render()
 }
 
 
-// 0x655460: one dead Items.Count() read after the Toggle site (D272) puts Next_Sibling (0x655DE0) out of line in the inlined Open / Close loops, as the client calls it
+// 0x655460: falls through to InterfaceMemberClass::Process_Input(key) (0x5156D0, inlined)
 bool TreeMenuInterface::Process_Input(int key)  // NAME 2 builder [key 2]
 {
 	switch (key) {
@@ -216,13 +216,13 @@ bool TreeMenuInterface::Process_Input(int key)  // NAME 2 builder [key 2]
 							return(true);
 						}
 					}
-					Toggle(item); Items.Count();
+					Toggle(item);
 					SoundLibrary::Play_2D_Sound("TextClick01.wav", 2);
 					return(true);
 				}
 			}
 	}
-	return(false);
+	return(InterfaceMemberClass::Process_Input(key));
 }
 
 
