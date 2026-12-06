@@ -229,8 +229,8 @@ MemoryListenerClass::MemoryListenerClass() :
 {
 }
 
-unsigned short MemoryListenerClass::Get_Port() { return(PortNumber); }
-bool MemoryListenerClass::Is_Listening() { return(PortNumber != 0); }
+
+
 
 MemoryListenerClass::~MemoryListenerClass()
 {

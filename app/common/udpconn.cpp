@@ -523,7 +523,6 @@ bool UDPConnectionClass::Send_Packet(VirtualPacketClass *source)
 	return(ok);
 }
 
-
 VirtualPacketClass *UDPConnectionClass::Receive_Packet()
 {
 	if (Con == 0) {
@@ -567,19 +566,16 @@ CordMgrTask::CordMgrTask()
 	Mgr = new CordMgr;
 }
 
-
 CordMgrTask::~CordMgrTask()
 {
 	delete Mgr;
 	Mgr = 0;
 }
 
-
 bool CordMgrTask::Should_Delete()
 {
 	return(false);
 }
-
 
 CordMgrTask *CordMgrTask::Init()
 {
@@ -590,13 +586,11 @@ CordMgrTask *CordMgrTask::Init()
 	return(Task);
 }
 
-
 CordMgr *CordMgrTask::Get_Mgr()
 {
 	Init();
 	return(Mgr);
 }
-
 
 void CordMgrTask::Shutdown_Task()
 {
@@ -605,19 +599,16 @@ void CordMgrTask::Shutdown_Task()
 	}
 }
 
-
 void CordMgrTask::Run()
 {
 	WWPROFILE("CordMgr::Run");
 	Mgr->Pump();
 }
 
-
 int CordMgrTask::Get_Run_Interval()
 {
 	return(100);
 }
-
 
 // UDPConnectionManagerClass (vtable 0xB08934): a ConnectionManagerClass over the process's CordMgr
 // Init_CordMgr inlined: the task, the CordMgr (0x95C bytes with its key pair) and TheCordMgr
@@ -630,6 +621,17 @@ UDPConnectionManagerClass::~UDPConnectionManagerClass()
 {
 }
 
+// 0x82E1D0 (between the manager and the listener in the client; here last, so the listener's
+// assert lines stay): the CordMgr's pending messages, 0 without one (ClientTask::Run)
+int Unknown_82E1D0()
+{
+	int pending = 0;
+	if (TheCordMgr) {
+		pending = TheCordMgr->Pending_Messages();
+	}
+	return(pending);
+}
+
 // UDPListenerClass (vtable 0xB08958): handshakes arriving on a port of the CordMgr
 // Init_CordMgr inlined, as in UDPConnectionManagerClass's constructor
 UDPListenerClass::UDPListenerClass() :
@@ -640,13 +642,11 @@ UDPListenerClass::UDPListenerClass() :
 	Mgr = TheCordMgr;
 }
 
-bool UDPListenerClass::Is_Listening() { return(PortNumber != 0); }
-unsigned short UDPListenerClass::Get_Port() { return(PortNumber); }
+
+
 
 UDPListenerClass::~UDPListenerClass()
 {
-
-
 
 
 
@@ -781,16 +781,16 @@ ConnectionClass *UDPListenerClass::Accept()
 	return(0);
 }
 
-// 0x82E1D0 (between the manager and the listener in the client; here last, so the listener's
-// assert lines stay): the CordMgr's pending messages, 0 without one (ClientTask::Run)
-int Unknown_82E1D0()
-{
-	int pending = 0;
-	if (TheCordMgr) {
-		pending = TheCordMgr->Pending_Messages();
-	}
-	return(pending);
-}
+
+
+
+
+
+
+
+
+
+
 
 /*
 **	Reconstruction notes (udpconn.cpp, PARTIAL)
