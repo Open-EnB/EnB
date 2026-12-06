@@ -232,6 +232,7 @@ class Pair:
         self.windows = sorted(windows.items())    # [(index, frozenset)], index 0 = the uniform window
         self.late = late
         self.starts = sorted(set(starts)) if starts is not None else None   # bisected: where each region starts
+        self.base = []      # deficits taken as already made (solve --base): [(index, keys)]
 
     def region(self, q):
         """(window, sure) for a deficit at index q; (None, False) when it falls between two different windows.
@@ -254,13 +255,16 @@ class Pair:
         return None, False
 
     def exact_now(self):
+        if self.base:
+            return self.verdict([]) == 'exact'
         return 0 in self.windows[0][1]
 
     def touches(self, q):
         return self.late or self.defidx is None or q < self.defidx
 
     def verdict(self, deficits):
-        """'exact' | 'not' | 'unknown' for DEFICITS [(index, keys)] of its unit."""
+        """'exact' | 'not' | 'unknown' for DEFICITS [(index, keys)] of its unit (after the base deficits)."""
+        deficits = list(self.base) + list(deficits)
         mine = [(q, m) for q, m in deficits if self.touches(q) and m % 64]
         if not mine:
             return 'exact' if 0 in self.windows[0][1] else 'not'
@@ -379,6 +383,76 @@ def solve_pairs(pairs, units, groups, top=60):
     return out
 
 
+def solve_greedy(pairs, units, groups, rounds=12):
+    """Header deficits added one group at a time, each the one fixing the most more pairs with none broken (every
+    header of a group tried): [(header, m, fixed so far, unknown so far)]."""
+    chosen, steps = {}, []
+    base_f = set()
+    for _ in range(rounds):
+        best = None
+        for f0, b0, u0, m, hs in groups:
+            if b0:
+                continue
+            for h in hs[:6]:
+                trial = dict(chosen)
+                trial[h] = (trial.get(h, 0) + m) % 64
+                f, b, u = score(pairs, evaluate(pairs, units, trial))
+                if b:
+                    continue
+                key = (len(f), -len(u))
+                if len(f) > len(base_f) and (best is None or key > best[0]):
+                    best = (key, h, m, trial, f, u)
+        if best is None:
+            break
+        _, h, m, chosen, f, u = best
+        base_f = set(f)
+        steps.append((h, m, f, u))
+    return steps
+
+
+def solve_beam(pairs, units, groups, width=30, depth=8):
+    """Header deficit sets by beam search over the clean groups (each group by its first header; a header chosen
+    twice adds its keys): [(fixed, unknown, [(header, m)])], most fixed first, then fewest unknown and headers."""
+    opts = [(hs[0], m) for f, b, u, m, hs in groups if not b]
+    beam, best = [()], {}
+    for _ in range(depth):
+        nxt = {}
+        for sel in beam:
+            for o in opts:
+                if o in sel:
+                    continue
+                t = tuple(sorted(sel + (o,)))
+                if t in nxt:
+                    continue
+                d = defaultdict(int)
+                for h, m in t:
+                    d[h] = (d[h] + m) % 64
+                f, b, u = score(pairs, evaluate(pairs, units, d))
+                if b:
+                    continue
+                nxt[t] = (len(f), -len(u), -len(t), f, u)
+        ranked = sorted(nxt.items(), key=lambda kv: kv[1][:3], reverse=True)[:width]
+        if not ranked:
+            break
+        beam = [t for t, _ in ranked]
+        for t, r in ranked:
+            key = frozenset((p.stem, p.addr) for p in r[3])
+            if key not in best or len(t) < len(best[key][2]):
+                best[key] = (r[3], r[4], list(t))
+    return sorted(best.values(), key=lambda r: (-len(r[0]), len(r[1]), len(r[2])))
+
+
+def per_target(pairs, groups):
+    """{(stem, addr): [(m, headers, other pairs fixed)]} of the clean groups fixing each not-exact pair."""
+    out = defaultdict(list)
+    for f, b, u, m, hs in groups:
+        if b:
+            continue
+        for p in f:
+            out[(p.stem, p.addr)].append((m, hs, [q for q in f if q is not p]))
+    return out
+
+
 def group_singles(singles):
     """solve_singles' rows grouped by effect: [(fixed, broken, unknown, m, [headers])], the solve_singles order."""
     out, at = [], {}
@@ -492,13 +566,18 @@ class Measurer:
                 ins = [(resolve(p, lines, bounds, srcmap), n) for p, n in parse_variant(v)]
                 where[v] = ins
                 texts[f'{self.stem}_k{j:02d}'] = render(lines, ins, f'{k + j:03d}')
-            objs, text = ks.compile_texts(self.rel, texts, self.work)
+            # a folder of this process's own: two runs on one unit (a bisect and a confirm) would delete each other's
+            # objects in a shared src/obj
+            objs, text = ks.compile_texts(self.rel, texts, os.path.join(self.work, f'run{os.getpid()}'))
             for j, v in enumerate(batch):
                 o = objs.get(f'{self.stem}_k{j:02d}')
                 if not o:
                     print(f'{v}: no object {ks.errors_of(text)}', flush=True)
                     raise SystemExit(f'keymap: variant {v} did not compile: {ks.errors_of(text)}')
                 self.res[v] = {'at': where[v], 'exact': sorted(ks.exact_set(o, self.rel))}
+            disk = _jload(self.path, {})      # another run's results on this unit are kept (last writer merges)
+            disk.update(self.res)
+            self.res = disk
             _jsave(self.path, self.res)
 
 
@@ -583,7 +662,7 @@ def _bisect(a):
     if True:     # inside cmd_bisect's lease
         m.run([f'0:{n}' for n in full] + [f'i{def_of[ad]}:{n}' for ad in addrs for n in full])
         bounds = unit['bounds']
-        ns_of, intervals, positions_of = {}, [], {}
+        ns_of, intervals = {}, []
         last = max(def_of.values()) if addrs else 0
         positions = [(0, '0')] + [(b[0], str(k + 1)) for k, b in enumerate(bounds) if 0 < b[0] < last]
         positions += [(def_of[ad], f'i{def_of[ad]}') for ad in addrs]
@@ -870,6 +949,9 @@ def cmd_solve(a):
     pairs = [p for p in pairs if p.stem in units]
     lines = []
     say = lines.append
+    if a.base:
+        apply_base(pairs, units, a.base)
+        say(f'base: {a.base} taken as made (exact now / fixed / broken are relative to it)')
     tg = [p for p in pairs if p.kind == 'target']
     now = [p for p in tg if 0 in p.windows[0][1]]
     say(f'pairs: {len(tg)} targets ({len(now)} exact at 0 already), {len(pairs) - len(tg)} fragile')
@@ -886,6 +968,18 @@ def cmd_solve(a):
             + ', '.join(f'{p.addr}{"*" if p.kind == "target" else ""}' for p in ps) + ')')
         if not any(not p.exact_now() for p in ps):
             continue
+        ms = main_start(_cached(('unit', stem), lambda: _jload(os.path.join(OUT, stem, 'unit.json'), {})))
+        local = {}
+        for mm in range(1, 64):
+            vs = [q.verdict([(ms, mm)]) for q in ps]
+            if 'unknown' not in vs and all(v == 'exact' for v, q in zip(vs, ps) if q.exact_now()):
+                n_fixed = sum(1 for v, q in zip(vs, ps) if v == 'exact' and not q.exact_now())
+                if n_fixed:
+                    local.setdefault(n_fixed, []).append(mm)
+        if local:
+            top_n = max(local)
+            say(f'  - in the .cpp after its includes (its own missing declarations): +{fmt_w(frozenset(local[top_n]))} '
+                f'fixes {top_n} of {sum(1 for q in ps if not q.exact_now())}')
         best = [g for g in group_singles(solve_singles(ps, {stem: units[stem]})) if not g[1]]
         if best:
             top = len(best[0][0])
@@ -916,6 +1010,34 @@ def cmd_solve(a):
     for f, b, u, m, hs in shared[:a.top]:
         say(f'- +{m} at {fmt_headers(hs)}: files {", ".join(sorted({p.stem for p in f}))} ({len(f)} pairs; '
             f'unknown {len(u)})')
+    say('')
+    say('## Per target: the clean single header deficits that fix it (by keys; headers in include order, latest last)')
+    pt = per_target(pairs, groups)
+    for p in pairs:
+        if p.exact_now():
+            continue
+        rows = pt.get((p.stem, p.addr), [])
+        say(f'- {p.stem} {p.addr}: ' + ('none' if not rows else ''))
+        by_m = defaultdict(list)
+        for m, hs, others in rows:
+            by_m[m].append((hs, others))
+        for m in sorted(by_m)[:6]:
+            hs = sorted({h for x, _ in by_m[m] for h in x}, key=lambda h: units[p.stem].get(h, (0, 0))[1])
+            others = sorted({f'{q.stem} {q.addr}' for _, o in by_m[m] for q in o})
+            say(f'  - +{m}: {len(hs)} headers, the latest {short(hs[-1])}'
+                + (f'; also fixes {", ".join(others)}' if others else ''))
+    steps = solve_greedy(pairs, units, groups)
+    say('')
+    say('## Greedy: header deficits added one at a time (most more pairs fixed, none broken)')
+    for h, m, f, u in steps:
+        say(f'- +{m} at {short(h)}: {len(f)} fixed so far; unknown {len(u)}')
+    if steps:
+        say(f'  fixed: {", ".join(f"{p.stem} {p.addr}" for p in steps[-1][2])}')
+    say('')
+    say('## Beam search over header deficits (the largest sets of fixed pairs, none broken)')
+    for f, u, sel in solve_beam(pairs, units, groups)[:5]:
+        say(f'- fixes {len(f)}, unknown {len(u)}: ' + ', '.join(f'{base(h)}={m}' for h, m in sel)
+            + f' -> {", ".join(f"{p.stem} {p.addr}" for p in f)}')
     combos = solve_pairs(pairs, units, groups)
     say('')
     say('## Two-header deficits (from the clean groups; distinct sets of fixed pairs)')
@@ -980,6 +1102,32 @@ def confirm_variants(spec, raw):
         if terms:
             out[st] = ','.join(f'i{i}:{k}' for i, k in sorted(terms))
     return out
+
+
+def spec_rows(spec):
+    """confirm's SPEC as candidate rows (check_candidates' form)."""
+    cands = []
+    for part in spec.split(','):
+        name, k = part.rsplit('=', 1)
+        name = name.strip().lower()
+        if name.endswith('.cpp'):
+            cands.append({'header': '', 'keys': 0, 'guard': None, 'elsewhere': [(name[:-4], int(k))]})
+        else:
+            cands.append({'header': name, 'keys': int(k), 'guard': None, 'elsewhere': []})
+    return cands
+
+
+def apply_base(pairs, units, spec):
+    """Take SPEC's deficits as made: each pair's base deficits (the verdicts and 'exact now' then start from them)."""
+    for p in pairs:
+        u = _cached(('unit', p.stem), lambda: _jload(os.path.join(OUT, p.stem, 'unit.json'), {}))
+        spans = units[p.stem]
+        for c in spec_rows(spec):
+            for h in [h for h in spans if c['header'] and base(h) == c['header']][:1]:
+                p.base.append((spans[h][1], c['keys'] % 64))
+            for st, k in c['elsewhere']:
+                if st == p.stem:
+                    p.base.append((main_start(u), k % 64))
 
 
 def cmd_predict(a):
@@ -1075,6 +1223,7 @@ def parser():
     s = sub.add_parser('solve')
     s.add_argument('--targets', default=TARGETS)
     s.add_argument('--candidates')
+    s.add_argument('--base', help="deficits taken as made first (confirm's form name.h=K,...)")
     s.add_argument('--top', type=int, default=15)
     s.add_argument('--md')
     s.add_argument('--libs', action='store_true', help="the libraries' headers too (default: app/ only)")
