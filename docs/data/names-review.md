@@ -10,8 +10,8 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 5 | the client names it (a string, RTTI, an assert, `__FILE__`, the thunk order) | 3816 | 644 |
 | 4 | unused | 0 | 0 |
 | 3 | two models agree, and the name follows the conventions | 6116 | 0 |
-| 2 | one namer's description of what it is or does | 10031 | 3072 |
-| 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 17146 | 4643 |
+| 2 | one namer's description of what it is or does | 10032 | 3072 |
+| 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 17145 | 4643 |
 
 ## For review (score 3 and below)
 
@@ -7413,7 +7413,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_82F3C0` | `app/client/ui_attrb.cpp:249` | untagged neutral name |
 | 1 | `Unknown_82F350` | `app/client/ui_attrb.cpp:249` | untagged neutral name |
 | 1 | `Unknown_10` | `app/client/ui_attrb.cpp:311` | untagged neutral name |
-| 1 | `Unknown_Get_Set_Field` | `app/client/ui_attrb.cpp:402` | untagged neutral name |
 | 1 | `ui_attrb.h` | `app/client/ui_attrb.h:4` | provisional header name for ui_attrb.cpp |
 | 1 | `view` | `app/client/ui_attrb.h:25` | neutral: parameter of Change_View |
 | 1 | `arg` | `app/client/ui_attrb.h:25` | neutral: parameter of Change_View |
@@ -10408,7 +10407,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `PDACargoInterface::Update_Render` | `app/client/ui_pda_cargo.cpp:267` | neutral |
 | 1 | `PDACargoInterface::Change_View` | `app/client/ui_pda_cargo.cpp:276` | neutral |
 | 1 | `PDACargoInterface::Unknown_5D0A20` | `app/client/ui_pda_cargo.cpp:288` | neutral |
-| 1 | `Unknown_Get_Set_Field` | `app/client/ui_pda_cargo.cpp:301` | untagged neutral name |
 | 1 | `PDACargoInterface::Unknown_5D0D20` | `app/client/ui_pda_cargo.cpp:317` | neutral |
 | 1 | `Unknown_74D990` | `app/client/ui_pda_cargo.cpp:340` | untagged neutral name |
 | 1 | `ui_pda_cargo.h` | `app/client/ui_pda_cargo.h:4` | provisional header name for ui_pda_cargo.cpp |
@@ -15763,6 +15761,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `t` | `app/shared/auxdata/auxdata.h:162` | neutral: a filler name |
 | 1 | `t` | `app/shared/auxdata/auxdata.h:173` | neutral |
 | 1 | `t` | `app/shared/auxdata/auxdata.h:173` | neutral: parameter of t |
+| 1 | `t` | `app/shared/auxdata/auxdata.h:195` | neutral: a filler name |
 | 1 | `DeltaUnknownGlobal` | `app/shared/auxdata/delta.cpp:5` | untagged neutral name |
 | 1 | `UnknownGlobal` | `app/shared/auxdata/delta.cpp:5` | untagged neutral name |
 | 1 | `Unknown78` | `app/shared/auxdata/delta.cpp:11` | untagged neutral name |
@@ -25228,9 +25227,10 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `Find_Changed` | `app/shared/auxdata/auxdata.h:171` | builder: Find_Valid's twin for the changed state, named in its family; its one copy 0x5EEBA0 cannot be tested in the thunk order (its type has no retail name); was Unknown_Find_Changed_Field_By_Name |
 | 2 | `root` | `app/shared/auxdata/auxdata.h:171` | builder: parameter of Find_Changed |
 | 2 | `name` | `app/shared/auxdata/auxdata.h:171` | builder: parameter of Find_Changed |
-| 2 | `Unknown_Get_Set_Field` | `app/shared/auxdata/auxdata.h:193` | builder: the set find's result, one inline level up |
-| 2 | `root` | `app/shared/auxdata/auxdata.h:193` | builder: parameter of Unknown_Get_Set_Field |
-| 2 | `name` | `app/shared/auxdata/auxdata.h:193` | builder: parameter of Unknown_Get_Set_Field |
+| 2 | `Find_Valid_Or_Default` | `app/shared/auxdata/auxdata.h:193` | builder: the set field or the default |
+| 2 | `root` | `app/shared/auxdata/auxdata.h:193` | builder: parameter of Find_Valid_Or_Default |
+| 2 | `name` | `app/shared/auxdata/auxdata.h:193` | builder: parameter of Find_Valid_Or_Default |
+| 2 | `def` | `app/shared/auxdata/auxdata.h:193` | builder: parameter of Find_Valid_Or_Default |
 | 2 | `bitset.h` | `app/shared/auxdata/bitset.h:16` | d24: header name assumed from the client's bitset.cpp |
 | 2 | `Swap` | `app/shared/auxdata/bitset.h:26` | describes what it does |
 | 2 | `Is_Set` | `app/shared/auxdata/bitset.h:30` | describes what it does |

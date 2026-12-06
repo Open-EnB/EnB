@@ -3265,6 +3265,7 @@
 "0xC4163C"
 ],
 "data:?UnknownGlobal@?$DeltaTemplate@M@@2HA": [
+"0xC416AC",
 "0xC416F0"
 ],
 "data:?UnknownGlobal@?$DeltaTemplate@UInvSlotStruct@@@@2HA": [
@@ -3328,7 +3329,8 @@
 "0xC41564"
 ],
 "data:?UnknownGlobal@?$DeltaTemplate@_N@@2HA": [
-"0xC416AC"
+"0xC416AC",
+"0xC416F0"
 ],
 "data:?UnknownGlobal@DeltaContainer@@2HA": [
 "0xBE3A74"
