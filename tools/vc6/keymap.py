@@ -53,6 +53,7 @@ import os
 import re
 import shutil
 import sys
+import time
 from collections import defaultdict
 from itertools import combinations
 
@@ -543,7 +544,13 @@ def _jsave(path, obj):
     tmp = path + '.tmp'
     with open(tmp, 'w') as f:
         json.dump(obj, f, indent=0)
-    os.replace(tmp, path)
+    for k in range(40):     # Windows refuses the replace while another process reads PATH (a report, a second run)
+        try:
+            return os.replace(tmp, path)
+        except PermissionError:
+            if k == 39:
+                raise
+            time.sleep(0.5)
 
 
 class Measurer:
