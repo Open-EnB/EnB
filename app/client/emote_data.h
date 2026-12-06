@@ -38,7 +38,7 @@ public:
 	bool Has_Pending_Emote();							// 0x7E7A40 (co.cpp's per-frame update tests it for the player's object)	// NAME 3 agree qwen+sonnet; was Unknown_7E7A40
 	bool Unknown_7E7A70();							// 0x7E7A70 (co.cpp's engine sounds 0x6FDBD0: true turns the thrust on)
 
-	enum EmoteType { EMOTE_NONE = 7 };				// NAME 3 agree qwen+sonnet [EmoteType]: assumed; the client's deque copies 0x7E6570, 0x7E7B10, 0x7E7CD0, 0x7E7D70 are this file's own, not deque<int>'s 0x756xxx
+	enum EmoteType { EMOTE_WAVE, EMOTE_LOOP, EMOTE_DIVE, EMOTE_RIGHT_ROLL, EMOTE_LEFT_ROLL, EMOTE_SPIN_RIGHT, EMOTE_SPIN_LEFT, EMOTE_NONE };	// pktriggeremote.h's EmoteNames in order ('Wave' ... 'Spin Left'), 0x7E70A0's switch 0-6  // NAME 2 builder [EMOTE_WAVE, EMOTE_LOOP, EMOTE_DIVE, EMOTE_RIGHT_ROLL, EMOTE_LEFT_ROLL, EMOTE_SPIN_RIGHT, EMOTE_SPIN_LEFT]: those strings; NAME 3 agree qwen+sonnet [EmoteType]: assumed; the client's deque copies 0x7E6570, 0x7E7B10, 0x7E7CD0, 0x7E7D70 are this file's own, not deque<int>'s 0x756xxx
 	std::deque<EmoteType> EmoteQueue;					// +0x08 (the emotes still to play)  // NAME 3 agree qwen+sonnet; was Queue: what it holds
 	unsigned int StartTime;							// +0x38 (the client's time when the emote began)  // NAME 3 agree qwen+sonnet: what it holds
 	int CurrentEmote;										// +0x3C (the playing emote, 7 none)  // NAME 3 agree qwen+sonnet; was Emote: what it holds

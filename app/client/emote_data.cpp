@@ -30,7 +30,7 @@ static const float WaveAngle = 0.25f; static const float LoopRadiusScale = 2.0f;
 EmoteDataClass::EmoteDataClass(ClientObjectClass *co) :
 	ClientObjectDataClass(co),
 	StartTime(0),
-	CurrentEmote(7),
+	CurrentEmote(EMOTE_NONE),
 	Enabled(true)
 {
 }
@@ -94,7 +94,7 @@ void EmoteDataClass::Unknown_7E6860()
 	if (!Enabled) {
 		return;
 	}
-	if (CurrentEmote == 7) {
+	if (CurrentEmote == EMOTE_NONE) {
 		if (EmoteQueue.empty()) {
 			return;
 		}
@@ -111,19 +111,19 @@ void EmoteDataClass::Unknown_7E6860()
 	unsigned int elapsed = Peek_Client()->CurrentTime - StartTime;
 	float t;	// NAME 3 agree qwen+sonnet
 	switch (CurrentEmote) {
-		case 0:
+		case EMOTE_WAVE:
 			t = elapsed / WaveTime;
 			break;
-		case 1:
-		case 2:
+		case EMOTE_LOOP:
+		case EMOTE_DIVE:
 			t = elapsed / LoopTime;
 			break;
-		case 3:
-		case 4:
+		case EMOTE_RIGHT_ROLL:
+		case EMOTE_LEFT_ROLL:
 			t = elapsed / RollTime;
 			break;
-		case 5:
-		case 6:
+		case EMOTE_SPIN_RIGHT:
+		case EMOTE_SPIN_LEFT:
 			t = elapsed / SpinTime;
 			break;
 		default:
@@ -160,10 +160,10 @@ Matrix3D EmoteDataClass::Get_Emote_Transform(float t)
 	Vector3 pos, x(0.0f, 0.0f, 0.0f), y, z;
 
 	switch (CurrentEmote) {
-		case 0:
+		case EMOTE_WAVE:
 			tm.Rotate_X(WWMath::Sin(t * 12.566371f) * WaveAngle);
 			break;
-		case 1:
+		case EMOTE_LOOP:
 		{
 			float radius = Peek_Client_Object()->Get_Radius() * LoopRadiusScale;
 			float s = WWMath::Sin((t - 0.25f) * 6.2831855f);
@@ -179,7 +179,7 @@ Matrix3D EmoteDataClass::Get_Emote_Transform(float t)
 			tm.Set(x, y, z, pos);
 			break;
 		}
-		case 2:
+		case EMOTE_DIVE:
 		{
 			float radius = Peek_Client_Object()->Get_Radius() * LoopRadiusScale;
 			float s = WWMath::Sin((0.25f - t) * 6.2831855f);
@@ -195,16 +195,16 @@ Matrix3D EmoteDataClass::Get_Emote_Transform(float t)
 			tm.Set(x, y, z, pos);
 			break;
 		}
-		case 3:
+		case EMOTE_RIGHT_ROLL:
 			tm.Rotate_X(t * 6.2831855f);
 			break;
-		case 4:
+		case EMOTE_LEFT_ROLL:
 			tm.Rotate_X(t * -6.2831855f);
 			break;
-		case 5:
+		case EMOTE_SPIN_RIGHT:
 			tm.Rotate_Z(t * -12.566371f);
 			break;
-		case 6:
+		case EMOTE_SPIN_LEFT:
 			tm.Rotate_Z(t * 12.566371f);
 			break;
 	}
@@ -213,7 +213,7 @@ Matrix3D EmoteDataClass::Get_Emote_Transform(float t)
 
 void EmoteDataClass::Unknown_7E7620()
 {
-	CurrentEmote = 7;
+	CurrentEmote = EMOTE_NONE;
 	Unknown_7E79D0();
 	unsigned id = Peek_Client_Object()->GameID;
 	if (id == ((SpaceClientClass *)Unknown_18())->AvatarID) {
@@ -229,7 +229,7 @@ void EmoteDataClass::Enable()
 void EmoteDataClass::Disable()
 {
 	Enabled = false;
-	CurrentEmote = 7;
+	CurrentEmote = EMOTE_NONE;
 	Unknown_7E79D0();
 }
 
@@ -306,12 +306,12 @@ void EmoteDataClass::Unknown_7E79D0()
 
 bool EmoteDataClass::Has_Pending_Emote()
 {
-	return((CurrentEmote == 7 && !EmoteQueue.empty()) ? true : false);
+	return((CurrentEmote == EMOTE_NONE && !EmoteQueue.empty()) ? true : false);
 }
 
 bool EmoteDataClass::Unknown_7E7A70()
 {
-	return(CurrentEmote == 1 || CurrentEmote == 2);
+	return(CurrentEmote == EMOTE_LOOP || CurrentEmote == EMOTE_DIVE);
 }
 
 /*
