@@ -229,24 +229,24 @@ void Unknown620D20Class::Unknown_6211D0(EnvMapManagerClass *environmentmapmanage
 
 
 
-// NOT EXACT: register-only (explain.py, the same 77 instructions; behaviour the client's, FN 2026-12-04)
+// The stepped decal in a variable of its own (index): VC6 then ranks the zero over this and the manager as the client (zero edi, this ebx, manager ebp)
 // @0x621390
 void Unknown620D20Class::Unknown_621390(int decal, DecalLibraryClass *decalmaterialmanager)
 {
 	std::vector<DecalStruct> decals;
 	G_ASSERT(decalmaterialmanager != NULL);/*@L237*/
-	if (decal > 0) {
-		decal--;
+	int index = decal; if (decal > 0) {
+		index = decal - 1;
 	} else if (decal >= 0) {
-		decal = 0x7FFFFFF;
+		index = 0x7FFFFFF;
 	}
 	DecalStruct one;
 	one.Unknown00 = 1;
-	one.Unknown04 = decal;
+	one.Unknown04 = index;
 	one.Unknown08.Set(1.0f, 1.0f, 1.0f, 1.0f);
 	decals.push_back(one);
 	one.Unknown00 = 2;
-	one.Unknown04 = decal;
+	one.Unknown04 = index;
 	one.Unknown08.Set(1.0f, 1.0f, 1.0f, 1.0f);
 	decals.push_back(one);
 	Unknown_80E8C0(HullModel.Peek(), decals, decalmaterialmanager);
