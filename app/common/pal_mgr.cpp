@@ -142,16 +142,10 @@ void Sample_Secret_Palette(int palette, float u, float v, Vector3 *rgb)	// NAME 
 	Sample_Palette(Secret_Palettes[palette], u, v, rgb);
 }
 
-// 0x848C80: the next object's only function, here by position (D137, provisional)
-#include "..\packets\relationship.h"
-RelationshipClass::RelationshipClass() : Reaction((MobReactionType) 1), IsAttacking(false)
-{
-}
-
 /*
 **	Reconstruction notes:
 **	- Client object: e:\build\beta\G\app\Common\pal_mgr.cpp (0x848130-0x848C61), after
-**	  unknown_847d20.cpp's <string> ctype guard (0x848100) and before prof.cpp (0x848C80-0x848FA0).
+**	  unknown_847d20.cpp's <string> ctype guard (0x848100) and before relationship.cpp (0x848C80) and prof.cpp (0x848CA0-0x848FA0).
 **	- 0x848130 / 0x8481C0: Public_Palettes / Secret_Palettes static initialisers (.CRT$XCU).
 **	- 0x848250: Load_Palettes (reads palette_public.ini and palette_secret.ini PAL%02d Image entries).
 **	- 0x848450: Load_Palette_Image (static helper; asserts on lines 68, 69, 70, 74).
@@ -160,7 +154,4 @@ RelationshipClass::RelationshipClass() : Reaction((MobReactionType) 1), IsAttack
 **	  Secret_Palettes; asserts on lines 130-132, 139-141).
 **	- 0x848B80, 0x848BB0, 0x848BD0, 0x848C10, 0x848C50: std::vector<PaletteImageClass *>
 **	  instantiations (size, _Destroy, _Ucopy, _Ufill, std::_Construct).
-**	- 0x848C80: RelationshipClass::RelationshipClass (pk_player_object_relationship.h), the one
-**	  function between this object and prof.cpp; its own object's file is unknown, so it sits here by
-**	  position (D137, provisional; callers in uiscan, radar, co and the RELATIONSHIP packet).
 */

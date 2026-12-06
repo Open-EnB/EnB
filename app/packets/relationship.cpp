@@ -1,11 +1,15 @@
 // Earth & Beyond client (reconstruction): notes at the end of the file
 #include "relationship.h"
 
+// 0x848C80
+RelationshipClass::RelationshipClass() : Reaction((MobReactionType) 1), IsAttacking(false)	// NAME 3 agree qwen+sonnet: the class's
+{
+}
+
 /*
-**	This file is a reconstruction for the exact build (D286): a skeleton translation unit, the file's own header
-**	and nothing else, as Westwood kept beside a header-only class (Renegade's statemachine.cpp, ww3d2's
-**	prim_anim.cpp). Retail's rich header counts 47 more C++ objects than our link, objects with no code, data,
-**	initialiser or assert of their own (docs/binary.md 5.4, 5.5); the header has no .cpp in our tree.
-**	Original location: PROVISIONAL (D137): the object is empty, so the image cannot confirm the name; it compiles to
-**	no section but its directives (checked at its landing), and app.lib never pulls it into the one client build.
+**	Reconstruction notes
+**	client.exe 0x848C80, an object of its own: it stands behind the std::vector instances (0x848B80-0x848C50) that end
+**	pal_mgr.obj and before prof.cpp's first function 0x848CA0.
+**	Original location: PROVISIONAL (D137): no string names the file. The object's place, between app\Common's pal_mgr.cpp and
+**	prof.cpp, says app\Common and a name from pal to pro; this file was an empty skeleton of the exact build (D286) before.
 */
