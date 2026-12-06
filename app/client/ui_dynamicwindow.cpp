@@ -30,7 +30,7 @@ DynamicWindowInterface::DynamicWindowInterface(ClientClass *client, const char *
 	}
 	MainWindow = Create_NEW(new DynamicWindowClass(name, 4));
 	MainWindow->Set_Level(level);
-	MainGadget = new DynamicWindowGadgetClass(MainWindow, 0x55, 3, false);
+	MainGadget = new DynamicWindowGadgetClass(MainWindow, GadgetClass::LEFTPRESS | GadgetClass::LEFTRELEASE | GadgetClass::RIGHTPRESS | GadgetClass::RIGHTRELEASE, 3, false);
 	MainGadget->Set_Sort_Order(1000);
 	MainGadget->Set_Dynamic_Object(MainWindow);
 	Unknown64.Unknown_6870E0(MainGadget, 0xFFFFFF, View, 1, 1);

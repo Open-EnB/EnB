@@ -76,12 +76,12 @@ TreeMenuInterface::TreeMenuInterface(UIMeshClass &mesh, UIViewClass *view, Layer
 			break;
 		}
 		UITreeMLineStruct *line = Lines.Uninitialized_Add();
-		line->Desc = new ButtonGadgetClass(&mesh, name, layer, 0x55, 5);
+		line->Desc = new ButtonGadgetClass(&mesh, name, layer, GadgetClass::LEFTPRESS | GadgetClass::LEFTRELEASE | GadgetClass::RIGHTPRESS | GadgetClass::RIGHTRELEASE, 5);
 		Unknown64.Unknown_6870E0(line->Desc, id++, view, 1, 0);
 
 		sprintf(name, "PM%02d", i);
 		G_ASSERT(mesh.Get_Bone_Index(name));
-		line->PlusMinus = new ButtonGadgetClass(&mesh, name, layer, 0x55, 4);
+		line->PlusMinus = new ButtonGadgetClass(&mesh, name, layer, GadgetClass::LEFTPRESS | GadgetClass::LEFTRELEASE | GadgetClass::RIGHTPRESS | GadgetClass::RIGHTRELEASE, 4);
 		Unknown64.Unknown_6870E0(line->PlusMinus, id++, view, 1, 0);
 
 		sprintf(name, format, i);

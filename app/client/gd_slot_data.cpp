@@ -64,7 +64,7 @@
 
 
 SlotDataGadget::SlotDataGadget(SlotDataInterface *slot_iface, SlotDataRenderClass *slot_render) :	// NAME 5 thunk A [slot_iface 2 builder, slot_render 2 builder]: the class's; the asserts' members
-	UIMeshGadgetClass(slot_render->Mesh, 0xE55), SlotIFace(slot_iface), SlotRender(slot_render), ReportEvents(true)
+	UIMeshGadgetClass(slot_render->Mesh, GadgetClass::LEFTPRESS | GadgetClass::LEFTRELEASE | GadgetClass::RIGHTPRESS | GadgetClass::RIGHTRELEASE | GadgetClass::SHIFTHELD | GadgetClass::CTRLHELD | GadgetClass::ALTHELD), SlotIFace(slot_iface), SlotRender(slot_render), ReportEvents(true)
 {
 	G_ASSERT(SlotIFace);
 	FAIL_IF(!SlotRender) return;

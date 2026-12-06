@@ -53,7 +53,7 @@ void WebInterface::One_Time()
 		RefCountPtr<RenderObjClass> robj = Create_Get(InterfaceMesh->Peek_Object()->Get_Sub_Object_By_Name(Unknown_B8C58C[id]));
 		if (robj) {
 			Unknown_496AE0(robj.Peek(), 0);
-			Unknown0AC[id] = new ButtonGadgetClass(robj.Peek(), 0x55, 3);
+			Unknown0AC[id] = new ButtonGadgetClass(robj.Peek(), GadgetClass::LEFTPRESS | GadgetClass::LEFTRELEASE | GadgetClass::RIGHTPRESS | GadgetClass::RIGHTRELEASE, 3);
 			Unknown64.Unknown_6870E0(Unknown0AC[id], id + 1, View, 1, 0);
 			Unknown_5BB4F0(Unknown0AC[id]);
 		}

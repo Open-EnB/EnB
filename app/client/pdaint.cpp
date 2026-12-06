@@ -86,7 +86,7 @@ void PDAInterface::One_Time()
 	for (int i = 0; i < NUM_BUTTONS; i++) {
 		RenderObjClass *robj = InterfaceMesh->Get_Sub_Object_By_Name(PDAButtonNames[i]);
 		Unknown_496AE0(robj, 0);
-		Buttons[i] = new ButtonGadgetClass(robj, 0x55, 3);
+		Buttons[i] = new ButtonGadgetClass(robj, GadgetClass::LEFTPRESS | GadgetClass::LEFTRELEASE | GadgetClass::RIGHTPRESS | GadgetClass::RIGHTRELEASE, 3);
 		robj->Release_Ref();
 		Unknown64.Unknown_6870E0(Buttons[i], i + 1, NULL, 1, 0);
 		GadgetClass::Set_Tooltip(Buttons[i], "UI_CPIT", PDAButtonNames[i]);

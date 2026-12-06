@@ -400,7 +400,7 @@ UIScutBarClass::UIScutBarClass(ShortcutInterface *owner, UIMeshClass *mesh, Laye
 	for (lp = 0; lp < NUM_SHORTCUT_BUTTONS; lp++) {
 		sprintf(name, "bttn_%d_%02d", bar, lp);
 		RenderObjClass *object = mesh->Get_Sub_Object_By_Name(name);
-		ProxyButtons[lp] = new UIScutProxyGadgetClass(this, object, *layer, 0x55, lp);
+		ProxyButtons[lp] = new UIScutProxyGadgetClass(this, object, *layer, GadgetClass::LEFTPRESS | GadgetClass::LEFTRELEASE | GadgetClass::RIGHTPRESS | GadgetClass::RIGHTRELEASE, lp);
 		GadgetClass::Set_Tooltip(ProxyButtons[lp], "UI_SCUT", "SHORTCUTS");
 		Get_Owner()->Unknown64.Unknown_6870E0(ProxyButtons[lp], FirstId + lp, Get_Owner()->Get_View(), 1, 0);
 		object->Release_Ref();
@@ -961,7 +961,7 @@ void UIScutBarClass::Unknown_00(ObserverSubjectClass *subject, void *event)
 
 
 UIScutBankGadgetClass::UIScutBankGadgetClass(int bar, UIMeshClass *mesh, LayerClass *layer) :
-	ButtonGadgetClass(NULL, *layer, 0x55, 4),
+	ButtonGadgetClass(NULL, *layer, GadgetClass::LEFTPRESS | GadgetClass::LEFTRELEASE | GadgetClass::RIGHTPRESS | GadgetClass::RIGHTRELEASE, 4),
 	Group(0)
 {
 	for (int lp = 0; lp < NUM_GROUPS; lp++) {

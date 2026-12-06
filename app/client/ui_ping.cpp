@@ -98,7 +98,7 @@ void PingInterface::One_Time()
 	RefCountPtr<RenderObjClass> color = Create_Get(Mesh->Get_Sub_Object_By_Name("color"));
 	if (color) {
 		Unknown_496AE0(color.Peek(), 0);
-		Button = new ButtonGadgetClass(color.Peek(), 0x55, 3);
+		Button = new ButtonGadgetClass(color.Peek(), GadgetClass::LEFTPRESS | GadgetClass::LEFTRELEASE | GadgetClass::RIGHTPRESS | GadgetClass::RIGHTRELEASE, 3);
 		Unknown64.Unknown_6870E0(Button, 1, View, 1, 0);
 		Button->Unknown2C_0A = true;
 		GadgetClass::Set_Tooltip(Button, "UI_PING", "PING");

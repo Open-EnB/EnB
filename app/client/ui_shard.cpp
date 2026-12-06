@@ -106,14 +106,14 @@ ShardInterface::ShardInterface(UIViewClass *view, LayerClass &layer) :	// NAME 5
 	for (i = 0; i < 10; i++) {
 		RenderObjClass *sub = model->Get_Sub_Object_By_Name(Unknown_B8901C[i]);
 		Unknown_496AE0(sub, 0);
-		Buttons[i] = new ButtonGadgetClass(sub, layer, 0x55, 3);
+		Buttons[i] = new ButtonGadgetClass(sub, layer, GadgetClass::LEFTPRESS | GadgetClass::LEFTRELEASE | GadgetClass::RIGHTPRESS | GadgetClass::RIGHTRELEASE, 3);
 		Unknown64.Unknown_6870E0(Buttons[i], i + 1, View, 1, 1);
 		sub->Release_Ref();
 	}
 	for (i = 0; i < 2; i++) {
 		RenderObjClass *sub = model->Get_Sub_Object_By_Name(Arrow_Names[i]);
 		Unknown_496AE0(sub, 0);
-		Arrows[i] = new ButtonGadgetClass(sub, layer, 0x55, 3);
+		Arrows[i] = new ButtonGadgetClass(sub, layer, GadgetClass::LEFTPRESS | GadgetClass::LEFTRELEASE | GadgetClass::RIGHTPRESS | GadgetClass::RIGHTRELEASE, 3);
 		Unknown64.Unknown_6870E0(Arrows[i], i + 13, View, 1, 1);
 		sub->Release_Ref();
 	}

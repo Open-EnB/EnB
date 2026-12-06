@@ -7,14 +7,14 @@
 
 
 CheckGadgetClass::CheckGadgetClass(RenderObjClass *robj, LayerClass &layer, unsigned int flags) :
-	ButtonGadgetClass(robj, layer, 0x11, flags),
+	ButtonGadgetClass(robj, layer, GadgetClass::LEFTPRESS | GadgetClass::RIGHTPRESS, flags),
 	Checked(false)
 {
 	Update_Texture();
 }
 
 CheckGadgetClass::CheckGadgetClass(RenderObjClass *robj, unsigned int flags) :
-	ButtonGadgetClass(robj, 0x11, flags),
+	ButtonGadgetClass(robj, GadgetClass::LEFTPRESS | GadgetClass::RIGHTPRESS, flags),
 	Checked(false)
 {
 	Update_Texture();

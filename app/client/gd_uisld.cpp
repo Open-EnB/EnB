@@ -10,7 +10,7 @@
 #include "..\shared\g_assert.h"
 
 UISliderGadget::UISliderGadget(RenderObjClass *screen, const char *pull, const char *bar, const LayerClass *layer, bool horizontal, float extra) :
-	UIMeshGadgetClass(screen->Get_Sub_Object_By_Name(bar), *(LayerClass *)layer, 0x77),
+	UIMeshGadgetClass(screen->Get_Sub_Object_By_Name(bar), *(LayerClass *)layer, GadgetClass::LEFTPRESS | GadgetClass::LEFTHELD | GadgetClass::LEFTRELEASE | GadgetClass::RIGHTPRESS | GadgetClass::RIGHTHELD | GadgetClass::RIGHTRELEASE),
 	Pull(NULL),
 	Screen(screen),
 	IsHorizontal(horizontal),
@@ -48,7 +48,7 @@ UISliderGadget::UISliderGadget(RenderObjClass *screen, const char *pull, const c
 
 
 UISliderGadget::UISliderGadget(RenderObjClass *screen, const char *pull, const char *bar, bool horizontal, float extra) :
-	UIMeshGadgetClass(screen->Get_Sub_Object_By_Name(bar), 0x77),
+	UIMeshGadgetClass(screen->Get_Sub_Object_By_Name(bar), GadgetClass::LEFTPRESS | GadgetClass::LEFTHELD | GadgetClass::LEFTRELEASE | GadgetClass::RIGHTPRESS | GadgetClass::RIGHTHELD | GadgetClass::RIGHTRELEASE),
 	Pull(NULL),
 	Screen(screen),
 	IsHorizontal(horizontal),

@@ -210,7 +210,7 @@ ClassSelectInterface::ClassSelectInterface(UIViewClass *view, LayerClass &layer)
 		if (Unknown_B7DBCC[i].Name != NULL) {
 			RefCountPtr<RenderObjClass> sub = Create_Get(model->Get_Sub_Object_By_Name(Unknown_B7DBCC[i].Name));
 			Unknown_496AE0(sub.Peek(), 0);
-			GadgetClass *&slot = Buttons[i]; slot = new ButtonGadgetClass(sub.Peek(), layer, 0x55, 3);  // NAME 1 [slot]: neutral
+			GadgetClass *&slot = Buttons[i]; slot = new ButtonGadgetClass(sub.Peek(), layer, GadgetClass::LEFTPRESS | GadgetClass::LEFTRELEASE | GadgetClass::RIGHTPRESS | GadgetClass::RIGHTRELEASE, 3);  // NAME 1 [slot]: neutral
 			Unknown64.Unknown_6870E0(slot, i + 1, View, 1, 0);
 		}
 	}
@@ -219,7 +219,7 @@ ClassSelectInterface::ClassSelectInterface(UIViewClass *view, LayerClass &layer)
 		if (Unknown_B7DC44[i].Name != NULL) {
 			RefCountPtr<RenderObjClass> sub = Create_Get(model->Get_Sub_Object_By_Name(Unknown_B7DC44[i].Name));
 			Unknown_496AE0(sub.Peek(), 0);
-			SkillGadgets[i] = new ButtonGadgetClass(sub.Peek(), layer, 0x55, 3);
+			SkillGadgets[i] = new ButtonGadgetClass(sub.Peek(), layer, GadgetClass::LEFTPRESS | GadgetClass::LEFTRELEASE | GadgetClass::RIGHTPRESS | GadgetClass::RIGHTRELEASE, 3);
 			Unknown64.Unknown_6870E0(SkillGadgets[i], i + 0x11, View, 1, 0);
 			if (Unknown_B7DC44[i].SubObject != NULL) {
 				FontSys *style = TheFontManager->Get_Style(Unknown_B7DC44[i].SubObject, model); ((RenderObjGadgetClass *)SkillGadgets[i])->Set_Font_Style(style);

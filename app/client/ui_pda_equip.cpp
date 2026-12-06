@@ -134,13 +134,13 @@ void PDAEquipInterface::One_Time()
 	}
 	RefCountPtr<RenderObjClass> robj;
 	robj = Create_Get(InterfaceMesh->Get_Sub_Object_By_Name("skills01"));
-	UIMeshGadgetClass *stats = new UIMeshGadgetClass(robj.Peek(), 0x11);
+	UIMeshGadgetClass *stats = new UIMeshGadgetClass(robj.Peek(), GadgetClass::LEFTPRESS | GadgetClass::RIGHTPRESS);
 	stats->Unknown_65FFC0(1, (GadgetClass *)first);
 	Unknown64.Unknown_6870E0(stats, 0x10, View, 1, 0);
 	stats->Unknown5C_03 = 0;
 	GadgetClass::Set_Tooltip(stats, "UI_PDA_EQUIP", "STATS_PANEL");
 	robj = Create_Get(InterfaceMesh->Get_Sub_Object_By_Name("exit"));
-	Exit = new ButtonGadgetClass(robj.Peek(), 0x55, 3);
+	Exit = new ButtonGadgetClass(robj.Peek(), GadgetClass::LEFTPRESS | GadgetClass::LEFTRELEASE | GadgetClass::RIGHTPRESS | GadgetClass::RIGHTRELEASE, 3);
 	Exit->Unknown_65FFC0(1, (GadgetClass *)first);
 	GadgetClass::Set_Tooltip(Exit, "UI_PDA_EQUIP", "EXIT");
 	Unknown64.Unknown_6870E0(Exit, 0x11, View, 1, 1);

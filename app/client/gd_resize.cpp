@@ -5,7 +5,7 @@
 #include "..\shared\g_assert.h"
 
 ResizeGadget::ResizeGadget(const RefCountPtr<RenderObjClass> &robj) :
-	UIMeshGadgetClass(robj.Peek(), 0x77),
+	UIMeshGadgetClass(robj.Peek(), GadgetClass::LEFTPRESS | GadgetClass::LEFTHELD | GadgetClass::LEFTRELEASE | GadgetClass::RIGHTPRESS | GadgetClass::RIGHTHELD | GadgetClass::RIGHTRELEASE),
 	Origin(0.0f, 0.0f),
 	Unknown68(0.0f, 0.0f),
 	Unknown70(0.0f, 0.0f),

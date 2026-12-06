@@ -50,7 +50,7 @@ extern const int TooltipWidth;	// 0xB0804C: 40, the tooltip's width (read as an 
 
 // 0x662DC0
 AttributeSkillsGadget::AttributeSkillsGadget() :
-	ButtonGadgetClass((RenderObjClass *)NULL, 5, 3),
+	ButtonGadgetClass((RenderObjClass *)NULL, GadgetClass::LEFTPRESS | GadgetClass::LEFTRELEASE, 3),
 	Unknown6C(-1),
 	Unknown88(-1),
 	Unknown104(0),

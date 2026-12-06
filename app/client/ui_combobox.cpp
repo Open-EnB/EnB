@@ -35,7 +35,7 @@ inline void ComboboxInterface::Update_Text_Field() { if (!Has_Label()) TextField
 
 // 0x578120
 UIComboBoxTextClass::UIComboBoxTextClass(UIMeshClass *mesh, const char *bone, LayerClass *layer, int width) :
-	UIMeshGadgetClass((RenderObjClass *)NULL, *layer, 5),
+	UIMeshGadgetClass((RenderObjClass *)NULL, *layer, GadgetClass::LEFTPRESS | GadgetClass::LEFTRELEASE),
 	IsHovered(false),
 	Selected(false),
 	Layer(layer),
@@ -49,7 +49,7 @@ UIComboBoxTextClass::UIComboBoxTextClass(UIMeshClass *mesh, const char *bone, La
 
 // 0x578210
 UIComboBoxTextClass::UIComboBoxTextClass(UIMeshClass *mesh, const char *bone, int width) :
-	UIMeshGadgetClass((RenderObjClass *)NULL, 5),
+	UIMeshGadgetClass((RenderObjClass *)NULL, GadgetClass::LEFTPRESS | GadgetClass::LEFTRELEASE),
 	IsHovered(false),
 	Selected(false),
 	Mesh(mesh),
@@ -258,9 +258,9 @@ void ComboboxInterface::Init(SpaceClientClass *client)
 		Rows.push_back(row);
 	}
 	if (client) {
-		ArrowButton = new ButtonGadgetClass(Mesh, "ARROWBOX00", 5, 3);
+		ArrowButton = new ButtonGadgetClass(Mesh, "ARROWBOX00", GadgetClass::LEFTPRESS | GadgetClass::LEFTRELEASE, 3);
 	} else {
-		ArrowButton = new ButtonGadgetClass(Mesh, "ARROWBOX00", *Layer, 5, 3);
+		ArrowButton = new ButtonGadgetClass(Mesh, "ARROWBOX00", *Layer, GadgetClass::LEFTPRESS | GadgetClass::LEFTRELEASE, 3);
 	}
 	ArrowButton->Set_Sort_Order(-2);
 	Unknown_496AE0(ArrowButton->RObj, false);

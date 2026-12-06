@@ -154,7 +154,7 @@ bool ChatWindowInterface::Load_Interface_Mesh(const char *name, const char *ini)
 	TextBox = Create_Get(InterfaceMesh->Get_Sub_Object_By_Name("TEXTBOX"));
 	RefCountPtr<RenderObjClass> dest_box = Create_Get(InterfaceMesh->Get_Sub_Object_By_Name("DEST_BOX"));
 	if (dest_box) {
-		DestButton = new ButtonGadgetClass(dest_box.Peek(), 0x55, 3);
+		DestButton = new ButtonGadgetClass(dest_box.Peek(), GadgetClass::LEFTPRESS | GadgetClass::LEFTRELEASE | GadgetClass::RIGHTPRESS | GadgetClass::RIGHTRELEASE, 3);
 		Unknown64.Unknown_6870E0(DestButton, 1, View, true, true);
 		int bone = InterfaceMesh->Get_Sub_Object_Bone_Index(dest_box.Peek());
 		InterfaceMesh->Add_Sub_Object_To_Bone(DestBttnText.Peek(), bone);

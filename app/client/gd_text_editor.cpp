@@ -26,7 +26,7 @@
 #include "gadget.h"
 // @0x671300
 Unknown_671300Class::Unknown_671300Class(RenderObjClass *robj, int bar_model, const LayerClass &layer, int scroll_x, int scroll_y, int flags) :
-	ButtonGadgetClass(robj, layer, 0x77, flags),
+	ButtonGadgetClass(robj, layer, GadgetClass::LEFTPRESS | GadgetClass::LEFTHELD | GadgetClass::LEFTRELEASE | GadgetClass::RIGHTPRESS | GadgetClass::RIGHTHELD | GadgetClass::RIGHTRELEASE, flags),
 	Unknown64(false), Unknown65(false), MiddleButtonHeld(false), UVController(NULL), ScrollTime(0), Unknown70(0), IsScrolling(false),
 	Unknown78(scroll_x), ScrollV(scroll_y)
 {
@@ -36,7 +36,7 @@ Unknown_671300Class::Unknown_671300Class(RenderObjClass *robj, int bar_model, co
 }
 // @0x671410
 Unknown_671300Class::Unknown_671300Class(RenderObjClass *robj, int bar_model, int scroll_x, int scroll_y, int flags) :
-	ButtonGadgetClass(robj, 0x77, flags),
+	ButtonGadgetClass(robj, GadgetClass::LEFTPRESS | GadgetClass::LEFTHELD | GadgetClass::LEFTRELEASE | GadgetClass::RIGHTPRESS | GadgetClass::RIGHTHELD | GadgetClass::RIGHTRELEASE, flags),
 	Unknown64(false), Unknown65(false), MiddleButtonHeld(false), UVController(NULL), ScrollTime(0), Unknown70(0), IsScrolling(false),
 	Unknown78(scroll_x), ScrollV(scroll_y)
 {
@@ -117,7 +117,7 @@ void Unknown_671300Class::Unknown_671740(bool on, float speed)
 }
 // @0x671790
 TextEditorGadget::TextEditorGadget(InterfaceMemberClass *iface, const RefCountPtr<RenderObjClass> &model, const char *font, GadgetSlider *slider, int maxlen, const char *text) :  // NAME 2 builder [slider 2]
-	RenderObjGadgetClass(NULL, 0x105),
+	RenderObjGadgetClass(NULL, GadgetClass::LEFTPRESS | GadgetClass::LEFTRELEASE | GadgetClass::KEYBOARD),
 	Unknown60(true),
 	Edit(NULL),
 	Font(font),

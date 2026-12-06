@@ -219,10 +219,10 @@ void MFDInterface::One_Time()
 		G_ASSERT(robj);
 		GadgetClass *gadget;
 		if (i == 1) {
-			gadget = Gadgets[1] = new ButtonGadgetClass(robj, Layer, 0x1055, 0);
+			gadget = Gadgets[1] = new ButtonGadgetClass(robj, Layer, GadgetClass::LEFTPRESS | GadgetClass::LEFTRELEASE | GadgetClass::RIGHTPRESS | GadgetClass::RIGHTRELEASE | GadgetClass::WHEEL, 0);
 			gadget->Set_Sort_Order(1);
 		} else {
-			gadget = Gadgets[i] = new ButtonGadgetClass(robj, Layer, 0x55, 0);
+			gadget = Gadgets[i] = new ButtonGadgetClass(robj, Layer, GadgetClass::LEFTPRESS | GadgetClass::LEFTRELEASE | GadgetClass::RIGHTPRESS | GadgetClass::RIGHTRELEASE, 0);
 		}
 		GadgetClass::Set_Tooltip(gadget, "UI_MFD", UIMFDButtonNames[i]);
 		robj->Release_Ref();

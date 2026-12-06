@@ -173,28 +173,28 @@ void TalkTreeInterface::One_Time()
 	NPCTextSplit = new FontSplitStringClass(NPCLines[0]->Font);
 	for (int i = 0; i < ANSWER_COUNT; i++) {
 		sprintf(name, "ANSWER%02d", i);
-		Buttons[i + 1] = new ButtonGadgetClass(InterfaceMesh, name, 0x55, 4);
+		Buttons[i + 1] = new ButtonGadgetClass(InterfaceMesh, name, GadgetClass::LEFTPRESS | GadgetClass::LEFTRELEASE | GadgetClass::RIGHTPRESS | GadgetClass::RIGHTRELEASE, 4);
 		Unknown64.Unknown_6870E0(Buttons[i + 1], i + 1, View, 1, 0);
 	}
-	ButtonGadgetClass *button = new ButtonGadgetClass(InterfaceMesh, "MORE", 0x55, 4);
+	ButtonGadgetClass *button = new ButtonGadgetClass(InterfaceMesh, "MORE", GadgetClass::LEFTPRESS | GadgetClass::LEFTRELEASE | GadgetClass::RIGHTPRESS | GadgetClass::RIGHTRELEASE, 4);
 	Buttons[BTTN_MORE] = button;
 	sprintf(name, "More_%s", Mesh_Names[Mode]);
 	button->Set_Font_Style(TheFontManager->Get_Style(name, InterfaceMesh->Peek_Mesh_Object()));
 	Unknown64.Unknown_6870E0(button, BTTN_MORE, View, 1, 0);
 	GadgetClass::Set_Tooltip(Buttons[BTTN_MORE], "UI_TALKTREE", "MORE");
-	button = new ButtonGadgetClass(InterfaceMesh, "SKILL", 0x55, 4);
+	button = new ButtonGadgetClass(InterfaceMesh, "SKILL", GadgetClass::LEFTPRESS | GadgetClass::LEFTRELEASE | GadgetClass::RIGHTPRESS | GadgetClass::RIGHTRELEASE, 4);
 	Buttons[BTTN_SKILL] = button;
 	sprintf(name, "Skill_%s", Mesh_Names[Mode]);
 	button->Set_Font_Style(TheFontManager->Get_Style(name, InterfaceMesh->Peek_Mesh_Object()));
 	Unknown64.Unknown_6870E0(button, BTTN_SKILL, View, 1, 0);
 	GadgetClass::Set_Tooltip(Buttons[BTTN_SKILL], "UI_TALKTREE", "SKILLS");
-	button = new ButtonGadgetClass(InterfaceMesh, "TRADE", 0x55, 4);
+	button = new ButtonGadgetClass(InterfaceMesh, "TRADE", GadgetClass::LEFTPRESS | GadgetClass::LEFTRELEASE | GadgetClass::RIGHTPRESS | GadgetClass::RIGHTRELEASE, 4);
 	Buttons[BTTN_TRADE] = button;
 	sprintf(name, "Trade_%s", Mesh_Names[Mode]);
 	button->Set_Font_Style(TheFontManager->Get_Style(name, InterfaceMesh->Peek_Mesh_Object()));
 	Unknown64.Unknown_6870E0(button, BTTN_TRADE, View, 1, 0);
 	GadgetClass::Set_Tooltip(Buttons[BTTN_TRADE], "UI_TALKTREE", "TRADE");
-	Buttons[BTTN_EXIT] = new ButtonGadgetClass(InterfaceMesh, "EXIT", 0x55, 3);
+	Buttons[BTTN_EXIT] = new ButtonGadgetClass(InterfaceMesh, "EXIT", GadgetClass::LEFTPRESS | GadgetClass::LEFTRELEASE | GadgetClass::RIGHTPRESS | GadgetClass::RIGHTRELEASE, 3);
 	Unknown64.Unknown_6870E0(Buttons[BTTN_EXIT], BTTN_EXIT, View, 1, 0);
 	GadgetClass::Set_Tooltip(Buttons[BTTN_EXIT], "UI_TALKTREE", "EXIT");
 	RefCountPtr<RenderObjClass> frame = Create_Peek(InterfaceMesh->Get_Sub_Object_By_Name("frame01"));	// 0x64C134: Create_Peek (0x497300 adds a reference)

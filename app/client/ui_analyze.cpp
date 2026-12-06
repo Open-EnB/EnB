@@ -130,7 +130,7 @@ void UIAnalyzeClass::One_Time()
 	for (int id = 1; id < 7; id++) {
 		RefCountPtr<RenderObjClass> robj = Create_Get(InterfaceMesh->Peek_Object()->Get_Sub_Object_By_Name(Unknown_B79660[id]));
 		Unknown_496AE0(robj.Peek(), 0);
-		Buttons[id] = new ButtonGadgetClass(robj.Peek(), Unknown0AC, 0x55, 3);
+		Buttons[id] = new ButtonGadgetClass(robj.Peek(), Unknown0AC, GadgetClass::LEFTPRESS | GadgetClass::LEFTRELEASE | GadgetClass::RIGHTPRESS | GadgetClass::RIGHTRELEASE, 3);
 		Unknown64.Unknown_6870E0(Buttons[id], id, View, 1, 0);
 		Unknown_5BB4F0(Buttons[id]);
 	}

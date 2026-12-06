@@ -12,7 +12,7 @@
 // (byte-exact since +0xD8 / +0xE0..+0xE8 / +0xFC / +0x100 became ints and +0x10C an AABoxClass)
 // @0x66DFC0
 GadgetSlider::GadgetSlider(bool arg, LayerClass *layer) :
-	RenderObjGadgetClass(NULL, 0x1077),
+	RenderObjGadgetClass(NULL, GadgetClass::LEFTPRESS | GadgetClass::LEFTHELD | GadgetClass::LEFTRELEASE | GadgetClass::RIGHTPRESS | GadgetClass::RIGHTHELD | GadgetClass::RIGHTRELEASE | GadgetClass::WHEEL),
 	SliderObject(NULL),
 	MinArrow(NULL),
 	MaxArrow(NULL),

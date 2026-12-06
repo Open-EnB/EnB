@@ -115,7 +115,7 @@ bool SkillInfoInterface::Unknown_94()
 			label = Create_NEW(new Unknown51C800Class((FontSys *)robj.Peek(), 6));
 			Add_Element(label, row++);
 			skill_sub = Create_Get(robj->Get_Sub_Object_By_Name("SKILL"));
-			ButtonGadgetClass *button = new ButtonGadgetClass(skill_sub.Peek(), 5, 3);
+			ButtonGadgetClass *button = new ButtonGadgetClass(skill_sub.Peek(), GadgetClass::LEFTPRESS | GadgetClass::LEFTRELEASE, 3);
 			GadgetClass::Set_Tooltip(button, "UI_SKILL_INFO", "ABILITY", ability->Description.c_str());
 			Add_Gadget(button, id++, -1);
 			circle = Create_NEW(WW3DAssetManager::Get_Instance()->Create_Render_Obj("tsi01a_circle"));

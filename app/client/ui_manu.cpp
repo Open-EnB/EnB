@@ -399,7 +399,7 @@ void ManufacturingInterface::One_Time()
 		RefCountPtr<RenderObjClass> robj = Create_Get(InterfaceMesh->Peek_Object()->Get_Sub_Object_By_Name(Unknown_B81850[id - 1]));
 		if (robj) {
 			Unknown_496AE0(robj.Peek(), 0);
-			button = new ButtonGadgetClass(robj.Peek(), Layer, 0x55, 3);
+			button = new ButtonGadgetClass(robj.Peek(), Layer, GadgetClass::LEFTPRESS | GadgetClass::LEFTRELEASE | GadgetClass::RIGHTPRESS | GadgetClass::RIGHTRELEASE, 3);
 			Unknown64.Unknown_6870E0(button, id, View, 1, 0);
 			Unknown_5BB4F0(button);
 		}
@@ -415,7 +415,7 @@ void ManufacturingInterface::One_Time()
 
 	for (int row = 0; row < 10; row++) {
 		char name[64]; sprintf(name, "desc%02d", row);
-		RowButtons[row] = new ButtonGadgetClass(InterfaceMesh, name, Layer, 0x55, 3);
+		RowButtons[row] = new ButtonGadgetClass(InterfaceMesh, name, Layer, GadgetClass::LEFTPRESS | GadgetClass::LEFTRELEASE | GadgetClass::RIGHTPRESS | GadgetClass::RIGHTRELEASE, 3);
 		Unknown64.Unknown_6870E0(RowButtons[row], row + 8, View, 1, 0);
 		Unknown_5BB4F0(RowButtons[row]);
 	}
@@ -449,7 +449,7 @@ void ManufacturingInterface::One_Time()
 			RefCountPtr<RenderObjClass> robj = Create_Get(InterfaceMesh->Peek_Object()->Get_Sub_Object_By_Name(buffer));
 			if (robj) {
 				Unknown_496AE0(robj.Peek(), 0);
-				CategoryColumns[k]->Buttons[i] = new ButtonGadgetClass(robj.Peek(), Layer, 0x55, 3);
+				CategoryColumns[k]->Buttons[i] = new ButtonGadgetClass(robj.Peek(), Layer, GadgetClass::LEFTPRESS | GadgetClass::LEFTRELEASE | GadgetClass::RIGHTPRESS | GadgetClass::RIGHTRELEASE, 3);
 				CategoryColumns[k]->Buttons[i]->Set_Sort_Order(-1);
 				Unknown64.Unknown_6870E0(CategoryColumns[k]->Buttons[i], Unknown_B818A8[k] + i, View, 1, 1);
 				Unknown_5BB4F0(CategoryColumns[k]->Buttons[i]);

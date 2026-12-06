@@ -52,7 +52,7 @@ ChatReplyInterface::ChatReplyInterface(SpaceClientClass *client) :  // NAME 5 th
 	Window->Set_Level(8);
 	Section = Create_NEW(new DynamicWindowClass("SYMBOL_CHAT_SECTION", 1));
 	Window->Add_Object(Section.Peek(), 0);
-	Gadget = new DynamicWindowGadgetClass(Window.Peek(), 0x55, 3, false);
+	Gadget = new DynamicWindowGadgetClass(Window.Peek(), GadgetClass::LEFTPRESS | GadgetClass::LEFTRELEASE | GadgetClass::RIGHTPRESS | GadgetClass::RIGHTRELEASE, 3, false);
 	Unknown64.Unknown_6870E0(Gadget, 0, View, true, true);
 }
 
@@ -94,7 +94,7 @@ void ChatReplyInterface::Build_Options(std::list<std::string> &names, int arg)
 		Section->Add_Object(option->Window.Peek(), i);
 		option->Text = Create_NEW(new Unknown51C800Class(text.Peek(), 6));
 		option->Window->Add_Object(option->Text.Peek(), 0);
-		option->Gadget = new DynamicWindowGadgetClass(option->Window.Peek(), 0x55, 3, false);
+		option->Gadget = new DynamicWindowGadgetClass(option->Window.Peek(), GadgetClass::LEFTPRESS | GadgetClass::LEFTRELEASE | GadgetClass::RIGHTPRESS | GadgetClass::RIGHTRELEASE, 3, false);
 		Unknown64.Unknown_6870E0(option->Gadget, i, View, true, true);
 		option->Gadget->Set_Sort_Order(-1001);
 		Options.push_back(option);

@@ -727,7 +727,7 @@ void StarbaseInterface::One_Time()
 			if (npc->Unknown1C) {
 				Unknown13C[i] = new UIStarbaseUnknownCCClass;
 				Unknown13C[i]->AmbientAvatar = Create_NEW(Unknown_642740(npc));
-				Unknown13C[i]->Unknown14 = new ButtonGadgetClass(Unknown13C[i]->AmbientAvatar->BodyObj.Peek(), UnknownB0->Get_Unknown80(), 5, 0);
+				Unknown13C[i]->Unknown14 = new ButtonGadgetClass(Unknown13C[i]->AmbientAvatar->BodyObj.Peek(), UnknownB0->Get_Unknown80(), GadgetClass::LEFTPRESS | GadgetClass::LEFTRELEASE, 0);
 				Unknown13C[i]->Unknown14->Unknown2C_0A = true;
 				Unknown13C[i]->Unknown14->Set_Last_Sort_Group(true);
 				Unknown64.Unknown_6870E0(Unknown13C[i]->Unknown14, i + 2, View, true, true);
@@ -742,7 +742,7 @@ void StarbaseInterface::One_Time()
 				robj = Create_NEW(WW3DAssetManager::Get_Instance()->Create_Render_Obj(Unknown_B8AA18[npc->Get_Booth_Index()]));
 				Unknown_496AE0(robj.Peek(), false);
 				InterfaceMesh->Peek_Object()->Add_Sub_Object_To_Bone(robj.Peek(), name);
-				Unknown13C[i]->Unknown14 = new ButtonGadgetClass(robj.Peek(), UnknownB0->Get_Unknown80(), 5, 0);
+				Unknown13C[i]->Unknown14 = new ButtonGadgetClass(robj.Peek(), UnknownB0->Get_Unknown80(), GadgetClass::LEFTPRESS | GadgetClass::LEFTRELEASE, 0);
 				Unknown13C[i]->Unknown14->Unknown2C_0A = true;
 				Unknown64.Unknown_6870E0(Unknown13C[i]->Unknown14, i + 2, View, true, false);
 			} else {
@@ -752,7 +752,7 @@ void StarbaseInterface::One_Time()
 					Matrix3D tm = InterfaceMesh->Peek_Object()->Get_Bone_Transform(name); Unknown13C[i]->Avatar->Unknown330 = tm;
 					Unknown13C[i]->Avatar->Unknown_77E3D0(1);
 					Unknown13C[i]->Avatar->Unknown_785F20(true);
-					Unknown13C[i]->Unknown14 = new ButtonGadgetClass(Unknown13C[i]->Avatar->BodyObj.Peek(), UnknownB0->Get_Unknown80(), 5, 0);
+					Unknown13C[i]->Unknown14 = new ButtonGadgetClass(Unknown13C[i]->Avatar->BodyObj.Peek(), UnknownB0->Get_Unknown80(), GadgetClass::LEFTPRESS | GadgetClass::LEFTRELEASE, 0);
 					Unknown13C[i]->Unknown14->Unknown2C_0A = true;
 					Unknown13C[i]->Unknown14->Set_Last_Sort_Group(true);
 					Unknown64.Unknown_6870E0(Unknown13C[i]->Unknown14, i + 2, View, true, true);
@@ -796,7 +796,7 @@ void StarbaseInterface::One_Time()
 					if (wall) ExtraBones->Add_Sub_Object_To_Bone(icon.Peek(), name); else InterfaceMesh->Peek_Object()->Add_Sub_Object_To_Bone(icon.Peek(), name);
 					Unknown194.push_back(icon);
 				}
-				UnknownF8[i] = new ButtonGadgetClass(Unknown108[i].Peek(), Layer, 5, 3);
+				UnknownF8[i] = new ButtonGadgetClass(Unknown108[i].Peek(), Layer, GadgetClass::LEFTPRESS | GadgetClass::LEFTRELEASE, 3);
 				UnknownF8[i]->Unknown2C_0A = true;
 				UnknownF8[i]->Set_Last_Sort_Group(true);
 				Unknown64.Unknown_6870E0(UnknownF8[i], i + 0x11, View, true, false);
@@ -812,7 +812,7 @@ void StarbaseInterface::One_Time()
 				if (Unknown128[i]) {
 					Unknown_496AE0(Unknown128[i].Peek(), false);
 					InterfaceMesh->Peek_Object()->Add_Sub_Object_To_Bone(Unknown128[i].Peek(), Unknown_B8AA3C[Room * 4 + i]);
-					Unknown118[i] = new ButtonGadgetClass(Unknown128[i].Peek(), Layer, 5, 3);
+					Unknown118[i] = new ButtonGadgetClass(Unknown128[i].Peek(), Layer, GadgetClass::LEFTPRESS | GadgetClass::LEFTRELEASE, 3);
 					Unknown118[i]->Unknown2C_0A = true;
 					Unknown118[i]->Enable(false);
 					Unknown118[i]->Set_Last_Sort_Group(true);
@@ -865,7 +865,7 @@ void StarbaseInterface::One_Time()
 
 
 			extents->Scale(0.6f, 0.6f, 0.6f);
-			Unknown180 = new ButtonGadgetClass(extents.Peek(), Layer, 5, 3);
+			Unknown180 = new ButtonGadgetClass(extents.Peek(), Layer, GadgetClass::LEFTPRESS | GadgetClass::LEFTRELEASE, 3);
 			Unknown180->Unknown2C_0A = true;
 			Unknown180->Set_Last_Sort_Group(true);
 			Unknown64.Unknown_6870E0(Unknown180, 1, View, true, true);
@@ -2789,7 +2789,7 @@ void StarbaseInterface::Unknown_63CA50(int id, const Matrix3D &transform, int fl
 	UnknownB0->Unknown_6A1880(savatar->NameTag, 0);
 	savatar->Unknown_633180();
 	UnknownD4[id] = savatar;
-	savatar->Unknown14 = new ButtonGadgetClass(savatar->Avatar->BodyObj.Peek(), UnknownB0->Get_Unknown80(), 5, 0);
+	savatar->Unknown14 = new ButtonGadgetClass(savatar->Avatar->BodyObj.Peek(), UnknownB0->Get_Unknown80(), GadgetClass::LEFTPRESS | GadgetClass::LEFTRELEASE, 0);
 	savatar->Unknown14->Unknown2C_0A = true;
 	savatar->Unknown14->Set_Last_Sort_Group(true);
 	Unknown64.Unknown_6870E0(savatar->Unknown14, id + 100, View, true, true);
@@ -3498,7 +3498,7 @@ void StarbaseInterface::Unknown_640360()
 				G_ASSERT(ExtraBones);
 				extents = Unknown184;
 			}
-			Unknown180 = new ButtonGadgetClass(extents.Peek(), Layer, 5, 3);
+			Unknown180 = new ButtonGadgetClass(extents.Peek(), Layer, GadgetClass::LEFTPRESS | GadgetClass::LEFTRELEASE, 3);
 			Unknown180->Set_Last_Sort_Group(true);
 			Unknown180->Unknown2C_0A = true;
 			Unknown64.Unknown_6870E0(Unknown180, 1, View, true, true);
