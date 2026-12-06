@@ -715,7 +715,7 @@ msg 273 COLORIZATION (17) size 138: cpacket.cpp's handler
 msg 274 DECAL (16) size 58: cpacket.cpp's handler
 gen Unknown_80EAF0
 msg 275 NAME_DECAL (178) size 52: cpacket.cpp's handler
-gen Unknown_80FF20
+gen Update_Name_Decal
 msg 276 RELATIONSHIP (137) size 13: cpacket.cpp's handler
 msg 277 ADVANCED_POSITIONAL_UPDATE (62) size 46: cpacket.cpp's handler
 msg 278 AUX_DATA (27) size 2261: cpacket.cpp's handler
@@ -914,7 +914,7 @@ msg 376 COLORIZATION (17) size 138: cpacket.cpp's handler
 msg 377 DECAL (16) size 58: cpacket.cpp's handler
 gen Unknown_80EAF0
 msg 378 NAME_DECAL (178) size 52: cpacket.cpp's handler
-gen Unknown_80FF20
+gen Update_Name_Decal
 msg 379 RELATIONSHIP (137) size 13: cpacket.cpp's handler
 msg 380 ADVANCED_POSITIONAL_UPDATE (62) size 50: cpacket.cpp's handler
 msg 381 AUX_DATA (27) size 181: cpacket.cpp's handler

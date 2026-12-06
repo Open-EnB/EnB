@@ -131,11 +131,11 @@ void LineDisplayInterface::Add_Line_3(const char *text, int display_time, const 
 void LineDisplayInterface::Show_Ephemeral(const char *type) { Trace("stub UILineDisplayClass::Show_Ephemeral '%s'", type ? type : "(null)"); }
 void LineDisplayInterface::Flush_Lines() { Trace("stub UILineDisplayClass::Flush_Lines"); }
 
-// shiputils.cpp is compiled into clienttest (clienttest.py's APP) with its real 0x80FF20 renamed: the real one builds a
+// shiputils.cpp is compiled into clienttest (clienttest.py's APP) with its real 0x80FF20 Update_Name_Decal renamed: the real one builds a
 // Font32Bit from ship_font.tga (SurfaceClass -> DX8Wrapper::_Create_DX8_Surface), which needs a device
-void Unknown_80FF20(RenderObjClass *, const char *, float *)
+void Update_Name_Decal(RenderObjClass *, const char *, const Vector3 &)
 {
-	Trace("gen Unknown_80FF20");	// the line gen_stubs.py's stand-in wrote
+	Trace("gen Update_Name_Decal");	// was Unknown_80FF20 until 579da845b named it
 }
 
 // ui_talkt.cpp (compiled in, its 0x64EED0 renamed): the real one would close the fake object's ActiveUI
