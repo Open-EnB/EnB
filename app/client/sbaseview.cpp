@@ -67,7 +67,7 @@ SBaseViewChannelStruct::~SBaseViewChannelStruct()
 	Anim = NULL;
 	Model = NULL;
 }
-
+inline SimpleSceneClass *StarbaseViewClass::Unknown_5C() { return(Unknown70.Peek()); }	// 0x69B070 (inline: the client emits it with the vtable's inline slots, after 0x69B050)
 // 0x69AD30
 StarbaseViewClass::StarbaseViewClass(ClientTaskClass *task, int arg) :
 	Unknown65B810ViewClass(task, 4),
@@ -103,11 +103,11 @@ StarbaseViewClass::StarbaseViewClass(ClientTaskClass *task, int arg) :
 	Unknown_BE67BC->Load("fa_sbase.ini");
 }
 
-// 0x69B070
-SimpleSceneClass *StarbaseViewClass::Unknown_5C()
-{
-	return(Unknown70.Peek());
-}
+
+
+
+
+
 
 // 0x69B0C0
 StarbaseViewClass::~StarbaseViewClass()
