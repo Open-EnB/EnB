@@ -31,7 +31,7 @@
 #include "..\..\ww3d2\rendobj.h"
 #include "..\common\lego_identifier.h"
 
-class INIClass;
+
 class LegoParentClass;
 
 // A bone of an asset that a child lego can hang on (a "knob"): reference counted.

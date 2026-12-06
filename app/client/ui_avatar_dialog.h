@@ -14,7 +14,7 @@ class AvatarDescriptionClass;
 class AvatarPipClass;
 class ButtonGadgetClass;
 class AvatarClass;
-class RenderObjClass;
+
 class FontSplitStringClass;
 class FontSys;
 

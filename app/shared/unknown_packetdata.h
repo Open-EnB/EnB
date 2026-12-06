@@ -24,7 +24,7 @@
 // The wire interface 0xAEB9EC (three pure slots) is pk.h's Unknown_PacketDataClass (P-T5-2)
 #include "..\packets\packet_data.h"
 
-class Vector3;
+
 
 // The KV encoder's typed adds and the visitor's slots are kv_encoder_base.h's KVEncoderBaseClass and
 // delta.h's KVEncoderClass (D104; LoginKVVisitorClass until 2026-10-28)

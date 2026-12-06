@@ -15,7 +15,7 @@ class WarpButtonClass;	// acticon.h's
 class ThrustButtonClass;
 class Unknown_671300Class;
 class IncapacitanceDetailsPacket;
-class AvatarDescriptionClass;
+
 class FontSys;
 class CockpitInterface;
 
@@ -57,7 +57,7 @@ class UIPowerClass;	// ui_power.h's power gauges (+0xD0, constructor 0x5DBFC0)
 
 
 // The hulk (+0xC8) and harvest (+0xCC) windows (0xE4 bytes, constructor 0x5850E0 with 2 / 4): ui_cpit_inv.h's (O15)
-class CockpitInventoryInterface;
+
 
 
 
