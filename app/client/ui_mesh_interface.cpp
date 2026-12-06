@@ -6,7 +6,7 @@
 #include "ui_mesh_interface.h"
 
 // 0x5BB250
-MeshInterfaceClass::MeshInterfaceClass(UIMeshClass *mesh, UIViewClass *view, const LayerClass &layer) :  // NAME 5 thunk confirmed
+MeshInterfaceClass::MeshInterfaceClass(UIMeshClass *mesh, UIViewClass *view, LayerClass &layer) :  // NAME 5 thunk confirmed
 	InterfaceMemberClass(view, layer.Peek_Scene()),
 	InterfaceMesh(mesh),
 	Layer(layer)

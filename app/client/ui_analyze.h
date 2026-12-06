@@ -26,7 +26,7 @@ enum
 class UIAnalyzeClass : public MeshInterfaceClass	// NAME 3 agree qwen+sonnet: (2 d24) / class-from-file (D24) for app\client\ui_analyze.cpp
 {
 public:
-	UIAnalyzeClass(StarbaseViewClass *view, const LayerClass &layer);	// 0x5435D0 (0x11C bytes: sbaseview.cpp's 0x69F8F0 case 6)  // NAME 3 agree qwen+sonnet [view 1 neutral, layer 1 neutral]: as ui_manu.cpp's
+	UIAnalyzeClass(StarbaseViewClass *view, LayerClass &layer);	// 0x5435D0 (0x11C bytes: sbaseview.cpp's 0x69F8F0 case 6)  // NAME 3 agree qwen+sonnet [view 1 neutral, layer 1 neutral]: as ui_manu.cpp's  // NAME 5 thunk probable (sigpass 2026-12-05): LayerClass & (not const): passes it to MeshInterfaceClass
 	virtual ~UIAnalyzeClass();							// 0x5437C0 (G_ASSERT 'State == UI_CLOSED', l.116; deleting 0x543790)
 	virtual void One_Time();							// 0x5439F0 (the buttons, the three sub-windows, the icons)  // NAME 5 thunk confirmed; was Unknown_54: 6 of 8 hierarchy slots land, chance 4.6e-9 (FS 2026-12-04); hash-identical to Use_Time: the code (the base calls the set-up slot +0x10, MFDInterface's is a set-up body) chooses
 	virtual void Activate();							// 0x544090  // NAME 2 d24: override of the NAME 5 virtual

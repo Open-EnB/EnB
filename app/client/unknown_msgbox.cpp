@@ -50,7 +50,7 @@ ViewUnknown34MessageStruct::~ViewUnknown34MessageStruct()
 }
 
 // 0x5875C0
-DialogBoxInterface::DialogBoxInterface(UIViewClass *view, const LayerClass &layer) :  // NAME 5 thunk confirmed
+DialogBoxInterface::DialogBoxInterface(UIViewClass *view, LayerClass &layer) :  // NAME 5 thunk confirmed
 	InterfaceMemberClass(view, layer.Peek_Scene()),
 	HasOptions(false),
 	FollowMouse(false),

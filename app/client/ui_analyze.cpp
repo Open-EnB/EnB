@@ -79,7 +79,7 @@ static const float Unknown_AEF0EC = 2.0f;			// NAME 1: neutral (D10): what 0x546
 
 
 // @0x5435D0
-UIAnalyzeClass::UIAnalyzeClass(StarbaseViewClass *view, const LayerClass &layer) :
+UIAnalyzeClass::UIAnalyzeClass(StarbaseViewClass *view, LayerClass &layer) :
 	MeshInterfaceClass(new UIMeshClass("TSM02A", true), (UIViewClass *)view, layer),
 	Unknown0AC(layer),
 	Unknown0D0(view),

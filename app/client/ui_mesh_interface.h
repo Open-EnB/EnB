@@ -22,7 +22,7 @@ class MeshInterfaceClass : public InterfaceMemberClass  // NAME 5 thunk confirme
 {
 public:
 	MeshInterfaceClass(UIMeshClass *mesh, SpaceClientClass *client);	// 0x5BB320 (the mesh at +0x84, the client to 0x540D30)  // NAME 5 thunk confirmed [mesh 2, client 2]
-	MeshInterfaceClass(UIMeshClass *mesh, UIViewClass *view, const LayerClass &layer);	// 0x5BB250 (the view and the layer's scene to 0x540A90, the layer copied)  // NAME 5 thunk confirmed [mesh 2, view 2, layer 2]
+	MeshInterfaceClass(UIMeshClass *mesh, UIViewClass *view, LayerClass &layer);	// 0x5BB250 (the view and the layer's scene to 0x540A90, the layer copied)  // NAME 5 thunk confirmed [mesh 2, view 2, layer 2]  // NAME 5 thunk probable (sigpass 2026-12-05): ptrcv AB>AA: non-const LayerClass &; BuffInterface (0x5608D0) with it lands on order
 	virtual ~MeshInterfaceClass();						// +0x00 0x5BB3B0 (deletes the mesh; the deleting destructor 0x5BB2F0)  // NAME 5 thunk confirmed
 	virtual void Activate();							// +0x58 0x5BB550 (activates: the mesh's model into the layer's scene, then InterfaceMemberClass's, under a sort scope)  // NAME 2 d24: override of the NAME 5 virtual
 	virtual void Deactivate();							// +0x5C 0x5BB5E0 (deactivates: the model out of its scene, then InterfaceMemberClass's; the group window's destructor calls it first)	// NAME 5 thunk confirmed; was Unknown_5C: override of the slot the rows name (0x40182F, 0x403D5A, 0x40508D)

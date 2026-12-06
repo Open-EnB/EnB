@@ -208,7 +208,7 @@ void Get_Lock_States(SpaceClientClass *sclient, bool *lock_speed, bool *lock_ori
 
 
 // 0x57D830
-CockpitInterface::CockpitInterface(MainViewClass *view, const LayerClass &layer) :
+CockpitInterface::CockpitInterface(MainViewClass *view, LayerClass &layer) :
 	MeshInterfaceClass(new UIMeshClass("TSI01A", true), view, layer),
 	ViewButton(NULL),
 	WarpButton(NULL),
