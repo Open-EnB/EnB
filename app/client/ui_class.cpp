@@ -1114,12 +1114,12 @@ void ClassSelectInterface::Unknown_576A80()
 
 
 // Unknown_60, every frame: the planet turned toward UnknownE8, the class's dialog when it arrives, the moons
-static inline RenderObjClass *Planet_Of(ClassSelectInterface *c) { return c->CharacterView->ViewRObjs[1]; }	// NAME 1: neutral (D10)
+static inline RenderObjClass *Planet_Of(ClassSelectInterface *c) { return c->CharacterView->ViewRObjs[1]; }	// device (D302): inline-helper, holds 0x576AC0 (N36 2026-12-06: written out at the site residue 19, with the reads gone too 67)  // NAME 1: neutral (D10)
 
 // @0x576AC0
 void ClassSelectInterface::Update_Planet_Rotation()
 {
-	Descriptions.size();
+	Descriptions.size();	// device (D302): dead-read x2 (with line 1123), holds 0x576AC0 (N36 2026-12-06 measure: without them residue 58, one kept 58)
 	Descriptions.size();
 	float frame = (float)((float)WW3D::Get_Frame_Time() * 0.001f);
 	Matrix3D tm(true);

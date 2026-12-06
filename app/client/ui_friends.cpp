@@ -154,7 +154,7 @@ void FriendsInterface::Activate()
 		for (it = PlayersInfo.begin(); it != PlayersInfo.end(); it++) {
 			delete *it;
 		}
-		PlayersInfo.clear(); Unknown0B0.Peek(); Unknown0B0.Peek(); Unknown0B0.Peek(); Unknown0B0.Peek(); Unknown0B0.Peek(); Unknown0B0.Peek(); Unknown0B0.Peek(); Unknown0B0.Peek();	// device (D302): dead-read x8, holds 0x58FBA0 (the client's Clear_Players 0x5906C0 in place of the loop and clear() does not stand for them, D10)
+		PlayersInfo.clear(); Unknown0B0.Peek(); Unknown0B0.Peek(); Unknown0B0.Peek(); Unknown0B0.Peek(); Unknown0B0.Peek(); Unknown0B0.Peek(); Unknown0B0.Peek(); Unknown0B0.Peek();	// device (D302): dead-read x8, holds 0x58FBA0 0x5922E0 0x592710 (N36 2026-12-06 measure) (the client's Clear_Players 0x5906C0 in place of the loop and clear() does not stand for them, D10)
 		Unknown_590810();
 		Top = -1;
 		Setup_List_Slider(0);

@@ -1239,7 +1239,7 @@ void SpaceClientClass::Unknown_744560(int arg)	// NAME 1 neutral: a placeholder 
 {
 
 	const DeltaTemplate<int> *t = Find_Valid<DeltaTemplate<int> >(AuxData, "ClientSendUITriggers");	// NAME 1 neutral: the ClientSendUITriggers field (a filler name)
-	if (t && t->Is_Valid() && t->Get_Value() > 0) {	// device (D302): dead-read (the doubled Is_Valid() test: the set find has made it), holds 0x744560 (without it Cast is inline: residue 7)
+	if (t && t->Is_Valid() && t->Get_Value() > 0) {	// device (D302): dead-read (the doubled Is_Valid() test: the set find has made it), holds 0x744560 (without it Cast is inline: residue 7; N36 2026-12-06: Find + Is_Valid() written out, flat or nested, also 7)
 		Send_Packet(&UITriggerPacketClass(Get_Avatar_ID(), arg));
 	}
 }

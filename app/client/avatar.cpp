@@ -868,7 +868,7 @@ void AvatarClass::Unknown_77F000(int num)
 {
 	char name[64];
 	char head_name[32];
-	int i;
+
 	Desc.Head_Type = (char)num;
 	if (BodyObj == NULL) {
 		return;
