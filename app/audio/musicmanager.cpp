@@ -256,6 +256,74 @@ void MusicManagerClass::Fade_Out()
 	}
 }
 
+// @0x43AE30
+// (found set after the Sector store in Queue_Sector_Themes, which is inline here: -1 in ebx then found in bl, 0 in ebp as the client; the silence test as if (SilenceEndTime == 0) { switch } else, its code after the switch; cases 1, 2, 3 in order, so case 3 cross-jumps into case 2's tail)
+void MusicManagerClass::Update(int type, int level, int race, int theme_race)
+{
+	if (SectorMusic != NULL) {
+		if (SectorMusic->Is_Playing() == true) {
+			return;
+		}
+		if (SectorMusic != NULL) {
+			SectorMusic->Stop(true);
+			SectorMusic->Release_Ref();
+			SectorMusic = NULL;
+		}
+	}
+	if (!IsLoaded) {
+		Load_Themes(race);
+	}
+	Level = level;
+	Set_Music_Type(type);
+	ArgvClass argv;
+	if (argv.Find("-NOMUSIC") != NULL) {
+		return;
+	}
+	if (CurrentMusicType == MUSIC_TYPE_NONE) {
+		return;
+	}
+	if (!Enabled) {
+		return;
+	}
+	if (Sector != -1) {
+		Queue_Sector_Themes();
+	}
+	if (SilenceEndTime == 0) {
+	switch (MusicLists[CurrentMusicType].Update(FadeIn[CurrentMusicType])) {
+		case 1:
+			if (SectorThemeSector != -1) {
+				if (!Queue_Sector_Theme(SectorThemeSector)) {
+					Queue_Themes(CurrentMusicType, theme_race);
+				}
+			} else {
+				Queue_Themes(CurrentMusicType, theme_race);
+			}
+			break;
+		case 2:
+			SilenceEndTime = TheRandom(SilenceMin, SilenceMax) + Get_Milliseconds();
+			if (CurrentMusicType == MUSIC_TYPE_STARGATE) {
+				Enabled = false;
+			}
+			break;
+		case 3:
+			if (SectorThemeSector != -1) {
+				if (!Queue_Sector_Theme(SectorThemeSector)) {
+					Queue_Themes(CurrentMusicType, theme_race);
+				}
+			} else {
+				Queue_Themes(CurrentMusicType, theme_race);
+			}
+			SilenceEndTime = TheRandom(SilenceMin, SilenceMax) + Get_Milliseconds();
+			if (CurrentMusicType == MUSIC_TYPE_STARGATE) {
+				Enabled = false;
+			}
+			break;
+	}
+	} else if (timeGetTime() > SilenceEndTime) {
+		SilenceEndTime = 0;
+	}
+}
+
 // @0x43B190
 const char *MusicManagerClass::Get_Current_Name()
 {
@@ -498,74 +566,6 @@ void MusicManagerClass::Queue_Sector_Themes()
 
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 // @0x43B860
 bool MusicManagerClass::Queue_Sector_Theme(int sector)
 {
@@ -631,73 +631,73 @@ void MusicManagerClass::Stop_Music_Sound()
 	}
 }
 
-// @0x43AE30
-// (found set after the Sector store in Queue_Sector_Themes, which is inline here: -1 in ebx then found in bl, 0 in ebp as the client; the silence test as if (SilenceEndTime == 0) { switch } else, its code after the switch; cases 1, 2, 3 in order, so case 3 cross-jumps into case 2's tail)
-void MusicManagerClass::Update(int type, int level, int race, int theme_race)
-{
-	if (SectorMusic != NULL) {
-		if (SectorMusic->Is_Playing() == true) {
-			return;
-		}
-		if (SectorMusic != NULL) {
-			SectorMusic->Stop(true);
-			SectorMusic->Release_Ref();
-			SectorMusic = NULL;
-		}
-	}
-	if (!IsLoaded) {
-		Load_Themes(race);
-	}
-	Level = level;
-	Set_Music_Type(type);
-	ArgvClass argv;
-	if (argv.Find("-NOMUSIC") != NULL) {
-		return;
-	}
-	if (CurrentMusicType == MUSIC_TYPE_NONE) {
-		return;
-	}
-	if (!Enabled) {
-		return;
-	}
-	if (Sector != -1) {
-		Queue_Sector_Themes();
-	}
-	if (SilenceEndTime == 0) {
-	switch (MusicLists[CurrentMusicType].Update(FadeIn[CurrentMusicType])) {
-		case 1:
-			if (SectorThemeSector != -1) {
-				if (!Queue_Sector_Theme(SectorThemeSector)) {
-					Queue_Themes(CurrentMusicType, theme_race);
-				}
-			} else {
-				Queue_Themes(CurrentMusicType, theme_race);
-			}
-			break;
-		case 2:
-			SilenceEndTime = TheRandom(SilenceMin, SilenceMax) + Get_Milliseconds();
-			if (CurrentMusicType == MUSIC_TYPE_STARGATE) {
-				Enabled = false;
-			}
-			break;
-		case 3:
-			if (SectorThemeSector != -1) {
-				if (!Queue_Sector_Theme(SectorThemeSector)) {
-					Queue_Themes(CurrentMusicType, theme_race);
-				}
-			} else {
-				Queue_Themes(CurrentMusicType, theme_race);
-			}
-			SilenceEndTime = TheRandom(SilenceMin, SilenceMax) + Get_Milliseconds();
-			if (CurrentMusicType == MUSIC_TYPE_STARGATE) {
-				Enabled = false;
-			}
-			break;
-	}
-	} else if (timeGetTime() > SilenceEndTime) {
-		SilenceEndTime = 0;
-	}
-}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 /*
 Reconstruction notes:
