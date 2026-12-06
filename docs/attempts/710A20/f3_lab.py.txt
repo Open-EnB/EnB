@@ -27,6 +27,8 @@ m = re.search(r'\n(\w[^\n]*\b' + CLASS + '::' + FUNC + r'\(([^\n]*)\)[^\n]*)\n\{
 head, params, body = m.group(1), m.group(2), m.group(3)
 if 'BODY' in spec:
     body = spec['BODY']
+for sa, sb in spec.get('SUBST', []):
+    body = body.replace(sa, sb)
 ret = head.split(CLASS + '::')[0]
 allnames = ['base'] + list(FORMS)
 tag = os.path.splitext(os.path.basename(sys.argv[1]))[0]
@@ -56,7 +58,9 @@ def run(names, part):
     out.append('struct TS : public %s {' % CLASS)
     for i, n in enumerate(names):
         out.append('\t%sV%d(%s);' % (ret, i, params))
+    out.append(spec.get('MEMBERS', ''))
     out.append('};')
+    out.append(spec.get('DEFS', ''))
     for i, n in enumerate(names):
         bd = body
         pre = ''

@@ -255,7 +255,7 @@ class PlanetNode : public StateNode	// NAME 5 thunk A; was PlanetOrbitNodeClass:
 public:
 	PlanetNode(PlanetPositionalUpdatePacketClass *packet, ClientClass *client);	// 0x713520  // NAME 5 thunk A [packet 1, client 1]: the class's name; what postate's state passes
 	virtual void Get_State(unsigned int time, Vector3 *position, Quaternion *orientation, Vector3 *velocity, float *speed, Vector3 *rotrate, bool predict);	// +0x1C 0x713670  // NAME 5 thunk probable [time 2 builder, position 5 assert, orientation 5 assert, velocity 5 assert, speed 5 assert, rotrate 5 assert, predict 2 builder]; was Unknown_1C: as the base's
-	bool Get_Orbit_Center(int time, int unknown, Vector3 *result);	// 0x7135F0 (the orbit object's position; no callers in the client)  // NAME 3 agree qwen+sonnet [time 1 neutral, unknown 1 neutral, result 1 neutral]; was Unknown_7135F0: neutral
+	bool Get_Orbit_Center(int time, int unknown, Vector3 *result);	// 0x7135F0 (the orbit object's position; no callers in the client: Get_State 0x713670 holds its inlined copy)  // NAME 3 agree qwen+sonnet [time 1 neutral, unknown 1 neutral, result 1 neutral]; was Unknown_7135F0: neutral
 
 	int Time;				// +0x04 (the packet's TimeStamp)  // NAME 2: what it holds
 	ClientClass *Client;	// +0x08  // NAME 2: what the state passes
