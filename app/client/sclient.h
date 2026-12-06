@@ -45,7 +45,7 @@ class Font3DInstanceClass;
 class FileClass;
 class RefCountClass;
 class LayerClass;
-class StarmapPIPClass;	// starmap_pip.h: what the PDA's +0xA8 object's 0x7C8DB0 returns (its +0xA0)
+
 #include "..\shared\referral.h"	// the referral rewards SClient 0x751460 sums (ReferralRewardsClass, BuddyRewardStruct)
 
 
@@ -63,7 +63,7 @@ class StarmapPIPClass;	// starmap_pip.h: what the PDA's +0xA8 object's 0x7C8DB0 
 
 class MainViewClass;
 class CameraClass;
-class SceneClass;
+
 class LandClass;
 class SimpleSceneClass;
 class DazzleLayerClass;
@@ -78,8 +78,8 @@ struct ScriptedMovieEffectStruct	// NAME 1: neutral (D10)
 class LightClass;
 class StarFieldClass;
 class OrbitalManagerClass;
-class Vector4;
-class MainViewOrbitalCallbackClass;
+
+
 class GutterRadarClass;
 class MainViewDazzleHandlerClass;
 class WWProfileIterator;
@@ -100,7 +100,7 @@ class SClientUnknown12C4Class;	// NAME 1: neutral (D10): the elements of SpaceCl
 class DecalLibraryClass;	// NAME 1: neutral (D10): 0xB8 bytes, destructor 0x618A50; decal.cpp's 0x75BE00 loads the decal INIs into it
 class EnvMapManagerClass;	// NAME 2 d24: by convention (D24) from the client's env_map_manager.cpp: 0x24 bytes, an INIClass at +0x14; env_map_manager.cpp's 0x760360 loads 'envmaps.ini' into it
 class SClientUnknown12BCClass;	// NAME 1: neutral (D10): what SpaceClientClass +0x12BC points to (a virtual destructor)
-class FontSys;					// fontmanager.h: the text objects (CLIENT_DAMAGE 100 makes them, cpacket.cpp; constructor 0x6D47C0)
+
 class SectorSoundClass;		// audio\sectorsound.h: what SpaceClientClass +0x1330 points to (0x58 bytes, destructor 0x43C560)
 class ProjDecalManagerClass;		// NAME 2 d24: class-from-file (D24) for proj_decal_manager.cpp (0x763050 loads 'proj_dec.ini' into it; 0x10 bytes, one vector)
 class AvatarClass;	// avatar.h: the values of SpaceClientClass +0x1394 (0x77B870's 0x384 bytes)
@@ -211,7 +211,7 @@ public:
 
 // view.cpp's view (0x14 bytes; constructor 0x6B4480, destructor 0x6B45D0): UIViewClass's base, as far as uiview.cpp
 // calls it
-class UIViewClass; class CharacterViewClass; class StarbaseViewClass; class Movie3DViewClass; class Unknown65B810ViewClass;	// what slots +0x20 / +0x28 / +0x30 / +0x34 return
+class CharacterViewClass; class StarbaseViewClass; class Movie3DViewClass; class Unknown65B810ViewClass;	// what slots +0x20 / +0x28 / +0x30 / +0x34 return
 class ViewClass			// NAME 2 d24: class-from-file (D24) for view.cpp
 {
 public:
@@ -330,11 +330,11 @@ public:
 
 class RadarSystemClass;
 
-class PDAInterface;	// pdaint.h (included at the end)
+
 // ui_scan.cpp's scanner (the cockpit's +0xD4): ui_scan.h
 class ScannerInterface;
 
-class IncapacitanceDetailsPacket;
+
 class UIMeshClass;
 // The interface base of the mesh windows (MeshInterfaceClass, 0xAC bytes; constructors 0x5BB320 / 0x5BB250): moved to its own
 // header (interim placement, D137), included here where its view stood, for ui_cpit.h and ui_talkt.h below
@@ -372,17 +372,17 @@ public:
 	HeightMapClass *Unknown90;						// +0x90: LandClass::Field
 };
 
-class MainViewClass;
-class INIClass;
+
+
 
 #include "..\shared\orbitalmanager.h"	// orbitalmanager.cpp's manager (the main view's +0x140, 0x1D4 bytes; WE4, 2026-11-07)
 
-// what the main view's scene (0x75ECF0) holds at +0x98, as far as Update calls it
-class MainViewSceneUnknown98Class	// NAME 1: neutral (D10)
-{
-public:
-	void Unknown_493D00(const Vector3 &dir);			// 0x493D00 (Update: minus the sun's direction)  // NAME 1 [dir]: what Update passes
-};
+
+
+
+
+
+
 
 
 // what the main view's +0x48 points to (0x28 bytes, constructor 0x6E2BD0; slot +0x14 calls its +0x34): the camera
@@ -690,7 +690,7 @@ public:
 	bool IsBlank;										// +0x69	// NAME 3 agree qwen+sonnet; was Unknown69
 };
 
-class Movie3DViewClass;	// mv3dview.h: the 3-D movie view (constructor 0x7EEF90, 0x2A8 bytes; SpaceClientClass 0x74BC20 makes it, 0x74BD10 deletes it)
+
 
 
 
