@@ -298,7 +298,7 @@ void PDACargoInterface::Update_Credits(bool all)
 	MoneyType money;	// NAME 2 builder
 	const DeltaMoney *field;	// NAME 2 builder
 	if (all) {
-		field = Unknown_Get_Set_Field<DeltaMoney>(aux, "Money");
+		field = Find_Valid_Or_Default<DeltaMoney>(aux, "Money");
 	} else {
 		field = Find_Changed<DeltaMoney>(aux, "Money");
 	}

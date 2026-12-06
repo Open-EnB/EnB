@@ -6,7 +6,7 @@
 **	The aux-data root AuxDataClass (auxdata.cpp's object 0x4A3B40-0x4A4780; the class's name by the thunk order) and
 **	the aux-data lookup the client inlines in its callers (186 sites, co.cpp's 0x6F58B0, 0x6F5E40,
 **	0x6F5ED0, ...): the root's Lookup finds the named field, the field's per-class global at +0x04
-**	tests its type (the bool field's 0xC416AC) and the assert catches a mismatch. The helper's name is ours (D24). Unknown_Get_Set_Field at the end is a marked device (D302), not the client's as far as known.
+**	tests its type (the bool field's 0xC416AC) and the assert catches a mismatch. The helper's name is ours (D24). Find_Valid_Or_Default at the end is a marked device (D302), not the client's as far as known.
 */
 
 
@@ -181,18 +181,19 @@ template<class C> inline const C *Find_Changed(AuxDataClass *root, const AuxData
 // gets ONE decorated name from VC6 for all its instantiations, and a file that uses two types runs the last one's body at every site, inline copies
 // included. The removed Unknown_Is_Field_Changed<C> did that in co.cpp: IsInPVP's test cast to DeltaString. The finds are safe: they return C *.)
 
-// One more inline level over the set find, the name built by the caller (the literal at the call). PROVISIONAL, a device:
-// what the client's code is at its three sites is not known. client.exe shows the level only through the inline count: at
-// ui_pda_cargo 0x5D0A50 (Money) and ui_attrb 0x547FD0 (XPDebt), two of the three Update_*(bool all) functions,
-// the set find sits one level deeper than the changed find beside it (direct: 0x5D0A50 res 37, 0x547FD0 res 49; the third, ui_attrb 0x547C20, takes the set find direct since Find converts its root, C29). The
-// unthreaded NULL merge they show (xor eax, eax; test eax, eax) is no evidence for a layer by itself: it is at 6 of
-// the client's 123 set tests and comes from the result being stored or joined (ui_scan 0x60F8C5 has it with the direct
-// find). In place of the three _By_String twins (not the client's: none of its 25 out-of-line copies takes a string;
-// removed 2026-12-03) and of ui_attrb.cpp's two class-local getters. Open: what real code the level is (not a money
-// setter: MoneyType::Set closes ui_ptrade 0x5E3340 but none of these; the lead is the idiom, a set / changed pair picked by `all`).
-template<class C> inline const C *Unknown_Get_Set_Field(AuxDataClass *root, const AuxDataName &name)	// device (D302): inline-helper, holds 0x5D0A50 0x547FD0 (provisional: one more inline level over the set find; client.exe shows the level only through the count)	// NAME 2 builder [root 2, name 2]: the set find's result, one inline level up
+// The set field under root, else def (NULL by default): the set find one inline level up, the name built by the caller (the literal at the call).
+// Its name is ours: client.exe shows this level only through the inline count (no out-of-line copy, so no thunk slot to test a name on: every caller of the
+// out-of-line Find / Find_Valid / Find_Changed copies is a plain function). At ui_pda_cargo 0x5D0A50 (Money) and ui_attrb 0x547FD0 (XPDebt), two of
+// the three Update_*(bool all) functions, the set find sits one level deeper than the changed find beside it (direct: res 37 / 49; the third, ui_attrb
+// 0x547C20, takes the set find direct), and at ui_cpit 0x57D6C0 the LockSpeed cast lies one level down (direct: res 17) while Get_Lock_States stays
+// out of Process_Input 0x5806E0 only with the level's third parameter (the level without it: 0x5806E0 lost). N38 2026-12-06 measured 30 picker forms
+// (set / changed by a flag, inline or not; none holds the three) and the pass-throughs: this one holds all three, with each Update's early return
+// after its if / else (0x547FD0 now as 0x5D0A50 and 0x547C20). A device (D302) until client evidence names the level: inline-helper, holds 0x5D0A50
+// 0x547FD0 0x57D6C0 0x5806E0; in place of Unknown_Get_Set_Field and 0x57D6C0's dead read.
+template<class C> inline const C *Find_Valid_Or_Default(AuxDataClass *root, const AuxDataName &name, const C *def = NULL)	// device (D302): inline-helper, holds 0x5D0A50 0x547FD0 0x57D6C0 0x5806E0 (N38: one level over the set find with a third parameter; client.exe shows the level only through the count)	// NAME 2 builder [root 2, name 2, def 2]: the set field or the default
 {
-	return(Find_Valid<C>(root, name));
+	const C *t = Find_Valid<C>(root, name);	// NAME 1 neutral: a filler name
+	return(t ? t : def);
 }
 
 #endif //__AUXDATA_H

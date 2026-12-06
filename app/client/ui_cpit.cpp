@@ -136,12 +136,12 @@ void Get_Lock_States(SpaceClientClass *sclient, bool *lock_speed, bool *lock_ori
 	if (avatar && avatar->AuxData) {
 		{
 
-			const DeltaTemplate<bool> *t = Find_Valid<DeltaTemplate<bool> >(avatar->AuxData, "LockSpeed");  // NAME 1 neutral: the field the aux lookup found (named by its type)
-			if (t) *lock_speed = t->Get_Value(); ((DeltaContainer *)avatar->AuxData)->Items.size();	// device (D302): dead-read x1, holds 0x57D6C0 0x5806E0 (without it the LockSpeed Cast inlines, res 17. N37 2026-12-06: the client reaches Find<bool> here only through a template level: its safe_cast<bool> 0x584FF0 lies after the ctype guard 0x584FC0 and 0x585090 numbers bool with float / int, so N36's LockOrient Find + Is_Valid() (exact, but a direct Find<bool> instantiates safe_cast<bool> a round early, in its own $E) is not its form; one more level at the LockSpeed find only (auxdata.h's Unknown_Get_Set_Field) is exact but VC6 then inlines this function into 0x5806E0; a constant-flag set / changed picker level there keeps all three (a probe, invented): the missing source is a level at LockSpeed's find, not yet known)
+			const DeltaTemplate<bool> *t = Find_Valid_Or_Default<DeltaTemplate<bool> >(avatar->AuxData, "LockSpeed");  // NAME 1 neutral: the field the aux lookup found (named by its type)
+			if (t) *lock_speed = t->Get_Value();	// (N38 2026-12-06: both finds through auxdata.h's Find_Valid_Or_Default, the marked level that also holds ui_pda_cargo 0x5D0A50 and ui_attrb 0x547FD0: it replaces this line's dead Items.size() read; the client reaches Find<bool> through a template level (N37: safe_cast<bool> 0x584FF0 after the ctype guard, 0x585090 numbering bool with float / int), and its third parameter keeps this function out of Process_Input 0x5806E0)
 		}
 		{
 
-			const DeltaTemplate<bool> *t = Find_Valid<DeltaTemplate<bool> >(avatar->AuxData, "LockOrient");  // NAME 1 neutral: the field the aux lookup found (named by its type)
+			const DeltaTemplate<bool> *t = Find_Valid_Or_Default<DeltaTemplate<bool> >(avatar->AuxData, "LockOrient");  // NAME 1 neutral: the field the aux lookup found (named by its type)
 			if (t) *lock_orient = t->Get_Value();
 		}
 	}

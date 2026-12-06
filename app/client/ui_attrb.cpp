@@ -399,11 +399,11 @@ void AttributesInterface::Update_XP_Debt(bool all)
 	AuxDataClass *aux = (AuxDataClass *)Get_Client()->As_Space_Client()->AuxData;	// NAME 2 builder: the space client's aux data root
 	const DeltaTemplate<int> *debt;  // NAME 2 builder
 	if (all) {
-		debt = Unknown_Get_Set_Field<DeltaTemplate<int> >(aux, "XPDebt");
+		debt = Find_Valid_Or_Default<DeltaTemplate<int> >(aux, "XPDebt");
 	} else {
 		debt = Find_Changed<DeltaTemplate<int> >(aux, "XPDebt");
-		if (!debt) return;
 	}
+	if (!all && !debt) return;
 	char text[64];
 	int value = debt ? debt->Get_Value() : 0;	// NAME 2 builder: the debt's value (0 without the field)
 	if (value > 0) {
@@ -429,7 +429,7 @@ void AttributesInterface::Update_XP_Debt(bool all)
 **	AuxDataName), plain roots elsewhere; 0x547570 reads the id through ClientClass::Get_Avatar_ID(); 0x5477C0 takes the
 **	experience display's +0x04 into a local before the compare (the inline getter costs the third find's inlining);
 **	auto_inline(off) around 0x547E40 keeps it out of 0x5472F0 / 0x5473F0 as the client has it (0x547FD0 stays out of line there through its Get_Client() read, D1). 0x547FD0
-**	finds its valid field through auxdata.h's marked level over the set find (a device: Unknown_Get_Set_Field); 0x547C20 takes the set find direct, its early return after the if / else as ui_pda_cargo 0x5D0A50's (C29: Find converts its root, one inline unit). PS (run 2026-11-18): the object ends at 0x54825F (CRT
+**	finds its valid field through auxdata.h's marked level over the set find (a device: Find_Valid_Or_Default), its early return after the if / else (N38); 0x547C20 takes the set find direct, its early return after the if / else as ui_pda_cargo 0x5D0A50's (C29: Find converts its root, one inline unit). PS (run 2026-11-18): the object ends at 0x54825F (CRT
 **	entries 223-225: permstr.h's static, <string>'s initialiser 0x548190, the numbering 0x548210); permstr.h's static
 **	0x548260 opens the next object, so the skill panel below now lives in ui_attrb_skill_panel.cpp. Then the skill panel at ui_attrb_skills.cpp's
 **	+0xFC (SkillInfoPanelInterface): the constructor 0x5482B0, the deleting destructor 0x548410, the destructor 0x548440, slots
