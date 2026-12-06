@@ -207,8 +207,8 @@ void RadarDataClass::Update_Gutter_Colors()
 {
 	SpaceClientClass *client = Peek_Space_Client();
 	FAIL_IF(!client) return;
-	Is_Group_Member(); Is_Group_Member(); Is_Group_Member(); Is_Group_Member(); Is_Group_Member(); Is_Group_Member(); Is_Group_Member(); Colors = Unknown_70B0A0(client, Peek_Client_Object());	// (no code: spends the budget that keeps 0x70AC60 out of line in 0x7BB1D0: 7 to 9 do)
-	Peek_Client()->ObjectsChanged = true;
+	Colors = Unknown_70B0A0(client, Peek_Client_Object());
+	Peek_Client()->Set_Objects_Changed(true);	// (the inline setter is the one unit after the copy that leaves 0x70AC60 out of line four times in 0x7BB1D0 and once in 0x7BBC00)
 }
 
 // @0x7BBA90
@@ -220,12 +220,12 @@ void RadarDataClass::On_Relationship_Changed(PlayerObjectRelationshipChangeEvent
 
 	FAIL_IF(object != Peek_Client_Object()) return;
 	Update_Gutter_Colors(); }
-// One dead Is_Group_Member() read after the Update_Gutter_Colors site (D272): the last GutterColorStruct copy goes out of line (0x70AC60) as the client calls it
+// (Update_Gutter_Colors inline: its last GutterColorStruct copy is the out-of-line 0x70AC60, the three before it inline)
 // @0x7BBC00
 void RadarDataClass::On_Group_Changed(ClientGroupEvent *event, ClientObjectClass *object)
 {
 	FAIL_IF(object != Peek_Client_Object()) return;
-	Update_Gutter_Colors(); Is_Group_Member();
+	Update_Gutter_Colors();
 	Update_Group_Member();
 }
 

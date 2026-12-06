@@ -154,7 +154,7 @@ public:
 	const char *Get_Guild_Rank_Name();						// 0x7283B0: Get_Ship()'s aux data +0x39C4, GuildRankName (FAIL_IF l.435)  // NAME 5 thunk probable; was Unknown_7283B0
 	bool Unknown_7283F0();								// 0x7283F0: Get_Ship()'s 0x700400 (FAIL_IF l.443)
 	bool Get_Objects_Changed();							// 0x728430: reads and clears ObjectsChanged  // NAME 2: what it does
-
+	void Set_Objects_Changed(bool flag) { ObjectsChanged = flag; }	// (inline: the unit radar_data.cpp's Update_Gutter_Colors ends in, 0x7BB1D0 / 0x7BBC00's inline count)  // NAME 2 builder [flag 2]: what it does
 	int Unknown04;										// +0x04 (the constructor leaves it)
 	PxList *Px;											// +0x08  // NAME 2 builder: px.cpp's
 	PxProcessList *PxProcess;							// +0x0C  // NAME 2 builder: px_process.cpp's
