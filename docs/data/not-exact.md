@@ -7,7 +7,7 @@ comment. The function is the next signature after a comment at column 0, otherwi
 above the line (best effort: check the line). Regenerate with `python tools/re/notexact.py`;
 edit the comments in the code, not this file.
 
-165 entries in 93 files.
+164 entries in 93 files.
 
 | File:line | Function | Form | Comment |
 |---|---|---|---|
@@ -69,7 +69,6 @@ edit the comments in the code, not this file.
 | `app/client/shortcut_range_gauge.cpp:67` | `ShortcutRangeGauge::Update` | marker | NOT EXACT: order-only (explain.py: the same 224 instructions; the product's two factors commute, behaviour the client's, FN 2026-12-04); the turn's product takes 1 - distance / range before the frame time (6 rows) 0x6A4020 |
 | `app/client/skill_data_peek.cpp:149` | `SkillDataPeekClass::Get_Affiliations` | marker | NOT EXACT: 0x6A57B5 has mov byte ptr [ebx + ecx], 0 where this has [ecx + ebx] (register-only, three forms of the return) 0x6A5730 |
 | `app/client/starmap_pip.cpp:278` | `StarmapPIPClass::Unknown_7C0440` | marker | NOT EXACT: order-only (residue 2): the else block's Unknown60 = 0 store sits after the saved fs load in the client; a named layer (the client re-takes its address) and Position through a reference (X read through the address) @0x7C0440 |
-| `app/client/tasks/tsk_login.cpp:271` | `LoginTaskClass::Run` | marker | NOT EXACT: register-only (the final Process_Packets call loads the vtable in edx, the client eax; attempts.py show 0x767F50) |
 | `app/client/tasks/tsk_login.cpp:644` | `LoginTaskClass::Go_Next_Step` | marker | NOT EXACT: register-only (the client keeps 1 in ebx from before the jump table for every flag store and step 1, as Go_Back_Step; step 1 stored before the flag and step 5 without the step check as in the client; attempts.py show 0x769500) 0x769500 |
 | `app/client/tasks/tsk_login.cpp:711` | `LoginTaskClass::Go_Back_Step` | marker | NOT EXACT: register-only (0.46; the client keeps 1 in ebx for the flag and step 1; the cases' order and step 1's stores are the client's block layout; attempts.py show 0x769680) |
 | `app/client/ui_avatar_dialog.cpp:140` | `AvatarDialogInterface::Activate` | marker | NOT EXACT: register (the client keeps this in edi and the button pointer / the space client in esi, ours the other way round; tried: an early return, a 5-based loop, a button pointer, the space client declared first) 0x552980 |
