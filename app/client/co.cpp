@@ -1061,7 +1061,7 @@ bool ClientObjectClass::Unknown_6F5A40()
 }
 
 // 0x6F5A60
-bool ClientObjectClass::Unknown_6F5A60() { if (Type == OBJECT_TYPE_PLANET) return(true); return(false); }  // NAME 1 neutral: a type test
+bool ClientObjectClass::Is_Planet() { if (Type == OBJECT_TYPE_PLANET) return(true); return(false); }  // NAME 5 thunk probable: the declaration's
 
 // 0x6F5A80
 bool ClientObjectClass::Is_Component()
@@ -1079,15 +1079,15 @@ bool ClientObjectClass::Unknown_6F5AD0() { if (Type == OBJECT_TYPE_UNKNOWN_6) re
 // 0x6F5AF0
 bool ClientObjectClass::Unknown_6F5AF0() { if (Type == OBJECT_TYPE_UNKNOWN_7) return(true); return(false); }  // NAME 1 neutral: a type test
 // 0x6F5B10
-bool ClientObjectClass::Unknown_6F5B10() { if (Type == OBJECT_TYPE_LIGHT) return(true); return(false); }  // NAME 1 neutral: a type test
+bool ClientObjectClass::Is_Light() { if (Type == OBJECT_TYPE_LIGHT) return(true); return(false); }  // NAME 5 thunk probable: the declaration's
 // 0x6F5B30
-bool ClientObjectClass::Unknown_6F5B30() { if (Type == OBJECT_TYPE_MISSILE) return(true); return(false); }  // NAME 1 neutral: a type test
+bool ClientObjectClass::Is_Missile() { if (Type == OBJECT_TYPE_MISSILE) return(true); return(false); }  // NAME 5 thunk probable: the declaration's
 // 0x6F5B50
-bool ClientObjectClass::Unknown_6F5B50() { if (Type == OBJECT_TYPE_NEBULA) return(true); return(false); }  // NAME 1 neutral: a type test
+bool ClientObjectClass::Is_Nebula() { if (Type == OBJECT_TYPE_NEBULA) return(true); return(false); }  // NAME 5 thunk probable: the declaration's
 // 0x6F5B70
 bool ClientObjectClass::Is_Stargate() { if (Type == OBJECT_TYPE_GATE) return(true); return(false); }
 // 0x6F5B90
-bool ClientObjectClass::Unknown_6F5B90() { if (Type == OBJECT_TYPE_STARBASE) return(true); return(false); }  // NAME 1 neutral: a type test
+bool ClientObjectClass::Is_Starbase() { if (Type == OBJECT_TYPE_STARBASE) return(true); return(false); }  // NAME 5 thunk probable: the declaration's
 // 0x6F5BB0
 bool ClientObjectClass::Unknown_6F5BB0() { if (Type == OBJECT_TYPE_UNKNOWN_13) return(true); return(false); }  // NAME 1 neutral: a type test
 // 0x6F5BD0
@@ -1172,9 +1172,9 @@ bool ClientObjectClass::Unknown_6F5D90()
 // 0x6F5DC0
 bool ClientObjectClass::Unknown_6F5DC0() { if (Type == OBJECT_TYPE_UNKNOWN_28) return(true); return(false); }  // NAME 1 neutral: a type test
 // 0x6F5DE0
-int ClientObjectClass::Unknown_6F5DE0() { return(Type == OBJECT_TYPE_DECO); }  // NAME 1 neutral: a type test
+bool ClientObjectClass::Is_Decoration() { return(Type == OBJECT_TYPE_DECO); }  // NAME 5 thunk probable: the declaration's
 // 0x6F5E00
-int ClientObjectClass::Unknown_6F5E00() { return(Type == OBJECT_TYPE_MANUFACTURING_LAB); }  // NAME 1 neutral: a type test
+bool ClientObjectClass::Is_Manufacturing_Lab() const { return(Type == OBJECT_TYPE_MANUFACTURING_LAB); }  // NAME 5 thunk probable: the declaration's
 // 0x6F5E20
 bool ClientObjectClass::Is_Harvestable() { return(Type == OBJECT_TYPE_HARVESTABLE); }
 

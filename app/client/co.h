@@ -222,16 +222,16 @@ public:
 	bool Is_Targetable();	// NAME 5 thunk probable; was Unknown_6F5980
 	bool Is_Ship();	// NAME 5 thunk probable; was Unknown_6F5A10
 	bool Unknown_6F5A40();
-	bool Unknown_6F5A60();
+	bool Is_Planet();	// NAME 5 thunk probable; was Unknown_6F5A60: the name was picked from the type's icon or aux root, chance 0.0003
 	bool Is_Component();								// 0x6F5A80 type 4 or 35  // NAME 2 builder: cpacket.cpp's G_ASSERT text 'obj->Is_Component()' (0xB956F4)
 	bool Unknown_6F5AB0();
 	bool Unknown_6F5AD0();
 	bool Unknown_6F5AF0();
-	bool Unknown_6F5B10();
-	bool Unknown_6F5B30();
-	bool Unknown_6F5B50();
+	bool Is_Light();	// NAME 5 thunk probable; was Unknown_6F5B10: the name was picked from the type's icon or aux root, chance 0.0004
+	bool Is_Missile();	// NAME 5 thunk probable; was Unknown_6F5B30: the name was picked from the type's icon or aux root, chance 0.0002
+	bool Is_Nebula();	// NAME 5 thunk probable; was Unknown_6F5B50: the name was picked from the type's icon or aux root, chance 0.0003
 	bool Is_Stargate();	// NAME 3 agree qwen+sonnet; was Unknown_6F5B70
-	bool Unknown_6F5B90();
+	bool Is_Starbase();	// NAME 5 thunk probable; was Unknown_6F5B90: the name was picked from the type's icon or aux root, chance 0.0002
 	bool Unknown_6F5BB0();
 	bool Unknown_6F5BD0();
 	private: bool Is_In_Space(); public:	// NAME 5: thunk order probable, binary.md 5.11
@@ -245,8 +245,8 @@ public:
 	bool Unknown_6F5D50();
 	bool Unknown_6F5D70();
 	bool Unknown_6F5D90();
-	int Unknown_6F5DE0();
-	int Unknown_6F5E00();
+	bool Is_Decoration();	// NAME 5 thunk probable; was Unknown_6F5DE0: the name was picked from the type's icon or aux root, chance 0.001
+	bool Is_Manufacturing_Lab() const;	// NAME 5 thunk probable; was Unknown_6F5E00: the name was picked from the type's icon or aux root, chance 0.0004
 	bool Is_Harvestable();								// 0x6F5E20 (Type == 38)  // NAME 5 thunk probable; was Unknown_6F5E20: chance 0.004 (SL, run 2026-12-04); bool: the name hits only so, and the caller tests al
 	void Unknown_6FC950(bool value);					// 0x6FC950  // NAME 1 [value]: neutral
 	bool Unknown_6FC970();								// 0x6FC970
