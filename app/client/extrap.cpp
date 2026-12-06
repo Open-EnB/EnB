@@ -894,7 +894,6 @@ ShipState::ShipState(AdvancedPositionalUpdatePacketClass *packet)
 }
 
 
-// NOT EXACT: 0x710A20 order (residue 3): the turn's spill to the stack (the client stores Unknown80 + Unknown50 once in a float slot and reloads it for Unknown4C; every float form stays on the FPU, a double turn gives the client's theta code but keeps the turn on the FPU, N26); the tilt reads Row[2][1] through WW3D's Get_Y_Vector().Z (the client's fld before the product, N8)
 void ShipState::Tick()
 {
 	Transform.Translate_X(Speed);
@@ -930,8 +929,9 @@ void ShipState::Tick()
 		}
 	}
 	if (Unknown48 || Unknown7C) {
+		float turn = Unknown80 + Unknown50;
 		Transform.In_Place_Pre_Rotate_Z(Unknown80 + Unknown50);
-		Unknown4C += Unknown80 + Unknown50;
+		Unknown4C += turn;
 	}
 	if (Unknown88) {
 		Unknown8C = Unknown90 * Unknown8C - Transform.Get_Y_Vector().Z / 2048.0f;
@@ -1985,5 +1985,7 @@ void FormationNode::Get_State(unsigned int time, Vector3 *position, Quaternion *
 **	Forms that mattered: WW's Equal_Within_Epsilon before Slerp, In_Place_Pre_Rotate_Z for the turn,
 **	`float turn = Unknown80; turn += Unknown50;`, WWMath::Min / Max for the speed, assignment (not
 **	initialisation) of returned Vectors where the client copies them, end_time (the parameter) in 0x7119B0,
-**	Get_X / Get_Y_Vector().Z for the tilt corrections' Row[2][k] (0x710A20; identical in 0x711050).
+**	Get_X / Get_Y_Vector().Z for the tilt corrections' Row[2][k] (0x710A20; identical in 0x711050), the
+**	forward turn as a named float beside the same sum passed to In_Place_Pre_Rotate_Z (0x710A20: VC6 shares the
+**	sum, hands the FPU value to the inline and homes the named float in memory, the client's fst [esp+4]).
 */

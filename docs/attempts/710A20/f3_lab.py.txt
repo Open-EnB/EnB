@@ -1,0 +1,150 @@
+# lab.py SPEC.py [--show FORM,..|all] [--dump FORM,..] [--top N] [--chunk K]
+# Compile variants of one extrap.cpp function as members of a derived scratch class in one scratch unit (seconds
+# per run on F3's leased VM, the app's flags, sync and __FILE__ alias as verify's), and diff each against the
+# client's function (instruction text, relocations and branch targets masked; stack slots NOT masked: raw rows).
+# SPEC.py defines CLASS, FUNC, ADDRESS, LENGTH, FORMS = {name: [(old, new), ...]}; optional PRE (text before
+# the class), FLAGS, REGIONS = {name: (lo, hi)} (client address ranges: diff rows counted per region).
+# ('@PRE', text) in a form puts text before that form's function.  Diagnostic tool: nothing here is committed.
+import sys, os, re, difflib, runpy
+sys.path.insert(0, 'tools/re'); sys.path.insert(0, 'tools/vc6')
+HOST = open('.work/F3/host.txt').read().strip()
+os.environ['ENB_VC6_HOSTS'] = HOST
+spec = runpy.run_path(sys.argv[1])
+
+
+def opt(name, default=None):
+    return sys.argv[sys.argv.index(name) + 1] if name in sys.argv else default
+
+
+show = (opt('--show') or '').split(',')
+dump = (opt('--dump') or '').split(',')
+top = int(opt('--top', '0'))
+chunk = int(opt('--chunk', '40'))
+CLASS, FUNC, ADDRESS, FORMS = spec['CLASS'], spec['FUNC'], spec['ADDRESS'], spec['FORMS']
+REGIONS = spec.get('REGIONS', {})
+src = open('app/client/extrap.cpp', encoding='latin-1').read()
+m = re.search(r'\n(\w[^\n]*\b' + CLASS + '::' + FUNC + r'\(([^\n]*)\)[^\n]*)\n\{\n(.*?)\n\}\n', src, re.S)
+head, params, body = m.group(1), m.group(2), m.group(3)
+if 'BODY' in spec:
+    body = spec['BODY']
+ret = head.split(CLASS + '::')[0]
+allnames = ['base'] + list(FORMS)
+tag = os.path.splitext(os.path.basename(sys.argv[1]))[0]
+import vc6, importer, libdefs
+from objmatch import CoffObject, demangle
+import objdiff
+from clientimage import ClientImage
+img = ClientImage()
+REPO = os.getcwd()
+app = libdefs.APP_LIBS['app']
+L = spec['LENGTH']
+right = [x for x in objdiff.client_lines(img, ADDRESS, L) if x[0] - ADDRESS < L]
+
+
+def nrm(t):
+    t = re.sub(r'^(j\w+|call) .*', r'\1 <b>', t)
+    t = re.sub(r'\[(0x)?[0-9a-f]+\]', '[REL]', t)
+    return re.sub(r'\b0x[0-9a-f]{6,}\b', 'REL', t)
+
+
+b = [nrm(t) for _, _, t in right]
+res = {}
+
+
+def run(names, part):
+    out = src.splitlines()[1:10] + [spec.get('PRE', '')]
+    out.append('struct TS : public %s {' % CLASS)
+    for i, n in enumerate(names):
+        out.append('\t%sV%d(%s);' % (ret, i, params))
+    out.append('};')
+    for i, n in enumerate(names):
+        bd = body
+        pre = ''
+        for old, new in FORMS.get(n, []):
+            if old == '@PRE':
+                pre += new + '\n'
+                continue
+            if bd.count(old) != 1:
+                print('ANCHOR PROBLEM', n, repr(old[:60]), bd.count(old)); sys.exit(1)
+            bd = bd.replace(old, new)
+        out.append(pre + '%sTS::V%d(%s)\n{\n%s\n}\n' % (ret, i, params, bd))
+    stem = 'zz_f3lab_%s_%d' % (tag, part)
+    cpp = '.work/F3/t/%s.cpp' % stem
+    open(cpp, 'w', encoding='latin-1', newline='\n').write('\n'.join(out))
+    objp = '.work/F3/t/obj/%s.obj' % stem
+    if os.path.exists(objp):
+        os.remove(objp)
+    try:
+        rc, text = vc6.compile_sources([os.path.abspath(cpp)], [os.path.join(REPO, 'app', 'client')] + importer.tree_includes(), defines=app['defines'],
+                                       out=os.path.abspath('.work/F3/t/obj'),
+                                       flags='/nologo /c /MT /W3 /O2 /Ob2 /GX ' + spec.get('FLAGS', ''),
+                                       extra_sync=[d for d, _, _ in os.walk(os.path.join(REPO, 'app'))] + importer.late_sync(),
+                                       source_alias=(REPO, app['file_root']))
+    finally:
+        os.remove(cpp)
+    open('.work/F3/t/%s.cl.log' % stem, 'w').write(text)
+    errs = [l for l in text.splitlines() if ' error ' in l]
+    if errs:
+        print('\n'.join(errs[:8]))
+        # which forms: line numbers are not mapped; report and go on with what compiled
+    if not os.path.exists(objp):
+        print('no object for part', part, names[:3]); return
+    obj = CoffObject(objp)
+    funcs = {demangle(f[0]): f for f in obj.functions()}
+    for i, n in enumerate(names):
+        key = [k for k in funcs if re.search(r'TS::V%d\b' % i, k)]
+        if not key:
+            print('%-28s MISSING' % n); continue
+        name, sec, s, e = funcs[key[0]]
+        left = objdiff.obj_lines(obj, sec, s, e)
+        while left and left[-1][2].strip() in ('nop', 'int3'):
+            left.pop()
+        a = [nrm(t) for _, _, t in left]
+        sm = difflib.SequenceMatcher(None, a, b, autojunk=False)
+        rows = []
+        reg = dict((r, 0) for r in REGIONS)
+        for op, i1, i2, j1, j2 in sm.get_opcodes():
+            if op == 'equal':
+                continue
+            anchor = right[min(j1, len(right) - 1)][0]
+            for k in range(max(i2 - i1, j2 - j1)):
+                l = left[i1 + k] if i1 + k < i2 else None
+                rr = right[j1 + k] if j1 + k < j2 else None
+                rows.append('    %-40s | %s' % (('%4x %s' % (l[0], l[2])) if l else '', ('%06x %s' % (rr[0], rr[2])) if rr else ''))
+                for r, (lo, hi) in REGIONS.items():
+                    if lo <= anchor < hi:
+                        reg[r] += 1
+        res[n] = (len(rows), len(left), tuple(a), rows, reg)
+        if n in dump:
+            open('.work/F3/t/%s.%s.dis' % (tag, n), 'w').write('\n'.join('%4x %s' % (l[0], l[2]) for l in left))
+
+
+rest = allnames[1:]
+part = 0
+first = True
+while first or rest:
+    names = (['base'] if first else []) + rest[:chunk]
+    rest = rest[chunk:]
+    first = False
+    run(names, part)
+    part += 1
+seen = {}
+order = [n for n in allnames if n in res]
+if top:
+    order.sort(key=lambda n: (res[n][0], allnames.index(n)))
+shown = 0
+tsv = open('.work/F3/t/%s.res.tsv' % tag, 'w')
+for n in order:
+    k, nl, code, rows, reg = res[n]
+    same = seen.get(code)
+    seen.setdefault(code, n)
+    rs = ' '.join('%s %d' % (r, v) for r, v in reg.items())
+    line = '%-34s diff %3d rows %3d %s%s' % (n, k, nl, rs, ('  = ' + same) if same else '')
+    tsv.write(line + '\n')
+    if top and (same or shown >= top) and n != 'base':
+        continue
+    shown += 1
+    print(line)
+    if n in show or 'all' in show:
+        print('\n'.join(rows))
+print('%d forms, %d distinct codes' % (len(order), len(seen)))
