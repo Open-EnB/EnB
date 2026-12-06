@@ -553,9 +553,18 @@ class Measurer:
         self.rel = rel.replace('\\', '/')
         self.stem, self.work = work_of(self.rel)
         self.path = os.path.join(self.work, 'measure.json')
-        self.res = {} if fresh else _jload(self.path, {})
-        self.unit = None
-        self.uni = _jload(os.path.join(ks.OUT, self.stem, 'shift.json'), {})
+        self.fresh = fresh
+        self.res, self.uni, self.unit, self.key = {}, {}, None, None
+
+    def open(self):
+        """Preprocess the unit (on the leased VM); keep only the saved results measured on this same text."""
+        if self.key is None:
+            self.unit = load_unit(self.rel, self.work)
+            self.key = ks.unit_key(self.rel, self.unit[0])
+            self.res = ks.keyed_results(self.path, self.key, self.fresh)
+            uni = os.path.join(ks.OUT, self.stem, 'shift.json')
+            self.uni = _jload(uni, {}) if ks.saved_key(uni) == self.key and not self.fresh else {}
+        return self.unit
 
     def exact(self, v):
         """The exact addresses of variant V (measure.json, or keyshift's shift.json for 0:N), None if unmeasured."""
@@ -567,13 +576,11 @@ class Measurer:
 
     def run(self, variants):
         import verify
+        lines, bounds, srcmap = self.open()
         todo = [v for v in dict.fromkeys(variants) if self.exact(v) is None]
         if not todo:
             return
         verify.image()
-        if self.unit is None:
-            self.unit = load_unit(self.rel, self.work)
-        lines, bounds, srcmap = self.unit
         for k in range(0, len(todo), ks.BATCH):
             batch = todo[k:k + ks.BATCH]
             texts, where = {}, {}
@@ -664,8 +671,9 @@ def _bisect(a):
     else:
         with open(a.targets) as f:
             addrs = [ad for st, ad, _ in parse_targets(f.read()) if st == m.stem]
-    m.unit = load_unit(m.rel, m.work)
-    lines_, _, srcmap_ = m.unit
+    lines_, _, srcmap_ = m.open()
+    if unit.get('key') != m.key:
+        raise SystemExit(f'keymap bisect: {m.stem} was located on another text: run keymap.py locate again')
     for ad in addrs:
         if ad in unit['defs']:
             unit['defs'][ad]['index'] = top_before(unit['defs'][ad]['index'], lines_, srcmap_)
@@ -673,7 +681,7 @@ def _bisect(a):
     def_of = {ad: unit['defs'][ad]['index'] if ad in unit['defs'] else unit['n_lines'] for ad in addrs}
     full = list(range(64))
     out_path = os.path.join(m.work, 'bisect.json')
-    out = _jload(out_path, {})
+    out = ks.keyed_results(out_path, m.key)
     if True:     # inside cmd_bisect's lease
         m.run([f'0:{n}' for n in full] + [f'i{def_of[ad]}:{n}' for ad in addrs for n in full])
         bounds = unit['bounds']
@@ -772,7 +780,10 @@ def cmd_locate(a):
         names = proc_names(f)
     exact = match_obj(obj, rel)
     upath = os.path.join(work, 'unit.json')
+    key = ks.unit_key(rel, lines)
     unit = _jload(upath, {'defs': {}})
+    if unit.get('key') != key:
+        unit = {'defs': {}, 'key': key}
     unit['rel'] = rel
     unit['n_lines'] = len(lines)
     unit['bounds'] = bounds
@@ -805,6 +816,11 @@ def load_pairs(targets_path):
         uni = _jload(os.path.join(ks.OUT, stem, 'shift.json'), {})
         meas = _jload(os.path.join(OUT, stem, 'measure.json'), {})
         unit = _jload(os.path.join(OUT, stem, 'unit.json'), {})
+        saved = [ks.saved_key(os.path.join(ks.OUT, stem, 'shift.json')) if uni else unit.get('key'),
+                 ks.saved_key(os.path.join(OUT, stem, 'measure.json')) if meas else unit.get('key')]
+        if unit and any(k != unit.get('key') for k in saved):
+            raise SystemExit(f'keymap: {stem}: shift.json, measure.json and unit.json are of different texts: '
+                             'measure it again')
         w0 = {int(v.split(':')[1]) for v, ex in uni.items() if re.match(r'^0:\d+$', v) and addr in ex}
         n0 = {int(v.split(':')[1]) for v in uni if re.match(r'^0:\d+$', v)}
         for v, r in meas.items():
@@ -1348,7 +1364,9 @@ def cmd_confirm(a):
     with ks.vms(a, 1):
         for st, v in variants.items():
             m = Measurer(raw[st]['rel'])
-            lines, _, srcmap = m.unit = load_unit(m.rel, m.work)
+            lines, _, srcmap = m.open()
+            if raw[st].get('key') != m.key:
+                raise SystemExit(f'keymap confirm: {st} was located on another text: run keymap.py locate again')
             v = ','.join(f'i{top_before(int(t.split(":")[0][1:]), lines, srcmap)}:{t.split(":")[1]}'
                          for t in v.split(','))
             m.run(['0:0', v])

@@ -2,8 +2,10 @@
 
     python -m unittest discover -s tools/vc6 -p "test_keyshift.py"
 """
+import json
 import os
 import sys
+import tempfile
 import unittest
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -115,6 +117,32 @@ class ProfileTests(unittest.TestCase):
         # marker cost 4: cumulative = key - 100 - 4 * index
         self.assertEqual([r[1] for r in rows], [0, 0, 12, 18])
         self.assertEqual([r[2] for r in rows], [0, 12, 6, 0])
+
+
+class CacheKeyTests(unittest.TestCase):
+    def test_key_follows_text_and_flags_not_the_checkout(self):
+        a, b = 'C:' + chr(92) + 'r' + chr(92) + 'K1', 'C:' + chr(92) + 'r' + chr(92) + 'K2'
+        line = '#line 1 "%s' + chr(92) * 2 + 'x.h"'
+        ka, kb = [keyshift.text_key([line % r.replace(chr(92), chr(92) * 2), 'int a;'], '/O2', r) for r in (a, b)]
+        self.assertEqual(ka, kb)
+        self.assertNotEqual(keyshift.text_key(['int a;'], '/O2'), keyshift.text_key(['int b;'], '/O2'))
+        self.assertNotEqual(keyshift.text_key(['int a;'], '/O2'), keyshift.text_key(['int a;'], '/O1'))
+
+    def test_results_of_another_text_are_dropped(self):
+        with tempfile.TemporaryDirectory(dir=keyshift.REPO) as d:
+            path = os.path.join(d, 'shift.json')
+
+            def save():
+                with open(path, 'w') as f:
+                    json.dump({'0:0': ['0x401000']}, f)
+            save()      # results from before the keys: no .key file
+            self.assertEqual(keyshift.keyed_results(path, 'k1'), {})
+            save()
+            self.assertEqual(keyshift.keyed_results(path, 'k1'), {'0:0': ['0x401000']})
+            self.assertEqual(keyshift.keyed_results(path, 'k2'), {})      # an edit or a rebase
+            self.assertFalse(os.path.exists(path))
+            save()
+            self.assertEqual(keyshift.keyed_results(path, 'k2', fresh=True), {})
 
 
 if __name__ == '__main__':
