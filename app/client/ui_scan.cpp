@@ -723,7 +723,7 @@ void ScannerInterface::Unknown_60EFE0(ClientObjectClass *object)
 	FAIL_IF(!sclient) return;
 	GutterColorsClass colors = Unknown_70B0A0(sclient, object);
 	GutterColorStruct color = colors.Target;
-	ConFont->Change_Color(color.Color1);
+	ConFont->Change_Color(color.first);
 }
 
 TargetSelectClass *ScannerInterface::Get_Targeting()	// @0x60F110 (out of line, no caller; inline in 0x60E300): the cockpit's targeting, through the client

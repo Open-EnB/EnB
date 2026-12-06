@@ -61,8 +61,8 @@ void GutterColorsClass::Read_Color(INISection *section, const std::string &name,
 		color_2_entry = color_1_entry;
 	}
 	FAIL_IF(!color_1_entry) {
-		color.Color1.Set(0.66f, 0.66f, 0.66f);
-		color.Color2.Set(0.66f, 0.66f, 0.66f);
+		color.first.Set(0.66f, 0.66f, 0.66f);
+		color.second.Set(0.66f, 0.66f, 0.66f);
 		return;
 	}
 

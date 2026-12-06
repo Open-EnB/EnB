@@ -13709,9 +13709,9 @@
  },
  {
   "address": "0x70A2E0",
-  "symbol": "?Read_Color@GutterColorsClass@@QAEXPAUINISection@@ABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AAUGutterColorStruct@@@Z",
-  "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was GutterColorSetStruct::Read_Color",
-  "replaces": "?Read_Color@GutterColorSetStruct@@QAEXPAUINISection@@ABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AAUGutterColorStruct@@@Z"
+  "symbol": "?Read_Color@GutterColorsClass@@QAEXPAUINISection@@ABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AAU?$pair@VVector3@@V1@@4@@Z",
+  "evidence": "the gutter's two colours are a std::pair<Vector3, Vector3>: its constructors 0x70CDF0 / 0x70CE10 stand among the object's template instances (builder FN, run 2026-12-06); earlier: agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was GutterColorSetStruct::Read_Color",
+  "replaces": "?Read_Color@GutterColorsClass@@QAEXPAUINISection@@ABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AAUGutterColorStruct@@@Z"
  },
  {
   "address": "0x70A540",
@@ -37567,5 +37567,29 @@
   "evidence": "the watch is a template: its members stand among the instances behind the harvestable object's last function (builder FN, run 2026-12-06)",
   "replaces": "??_7UIMFDExtendedContextWatchClass@@6B@",
   "kind": "vtable"
+ },
+ {
+  "address": "0x70AC60",
+  "symbol": "??4?$pair@VVector3@@V1@@std@@QAEAAU01@ABU01@@Z",
+  "evidence": "the gutter's two colours are a std::pair<Vector3, Vector3>: its constructors 0x70CDF0 / 0x70CE10 stand among the object's template instances (builder FN, run 2026-12-06)",
+  "replaces": "??4GutterColorStruct@@QAEAAU0@ABU0@@Z"
+ },
+ {
+  "address": "0x70B390",
+  "symbol": "??0?$pair@VVector3@@V1@@std@@QAE@ABU01@@Z",
+  "evidence": "the gutter's two colours are a std::pair<Vector3, Vector3>: its constructors 0x70CDF0 / 0x70CE10 stand among the object's template instances (builder FN, run 2026-12-06)",
+  "replaces": "??0GutterColorStruct@@QAE@ABU0@@Z"
+ },
+ {
+  "address": "0x70CDF0",
+  "symbol": "??0?$pair@VVector3@@V1@@std@@QAE@XZ",
+  "evidence": "the gutter's two colours are a std::pair<Vector3, Vector3>: its constructors 0x70CDF0 / 0x70CE10 stand among the object's template instances (builder FN, run 2026-12-06)",
+  "replaces": "??0GutterColorStruct@@QAE@XZ"
+ },
+ {
+  "address": "0x70CE10",
+  "symbol": "??0?$pair@VVector3@@V1@@std@@QAE@ABVVector3@@0@Z",
+  "evidence": "the gutter's two colours are a std::pair<Vector3, Vector3>: its constructors 0x70CDF0 / 0x70CE10 stand among the object's template instances (builder FN, run 2026-12-06)",
+  "replaces": "??0GutterColorStruct@@QAE@ABVVector3@@0@Z"
  }
 ]
