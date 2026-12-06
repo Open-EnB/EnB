@@ -1239,6 +1239,9 @@
 "?Next@WWProfileIterator@@QAEXXZ": [
 "0x9EB9D0"
 ],
+"?Normalize@Quaternion@@QAEXXZ": [
+"0x8D1C20"
+],
 "?Normalize_Coordinates@WW3D@@SAXHHAAM0@Z": [
 "0x918260"
 ],

@@ -27,7 +27,7 @@ public:
 	void Set_Elevation_Offset(float offset);			// 0x79BEC0  // NAME 3 agree qwen+sonnet: the manager's
 	void Unknown_79BEF0(bool hidden);					// 0x79BEF0 (SpaceClientClass::Init passes CurrentCameraMode == 0)  // NAME 3 agree qwen+sonnet [hidden]: what it passes to 0x6F3BF0
 	void Set_Target_ID(int id);						// 0x79BF40 (the followed object's id)	// NAME 5 thunk probable [id 1]; was Unknown_79BF40
-	void Unknown_79BFC0(ClientObjectClass *obj, Quaternion *des_quat, Vector3 *des_pos);	// NOT EXACT 0x79BFC0  // NAME 1 neutral [des_quat 2, des_pos 2, obj 2]: the parameters after its FAIL_IFs; what the function is for is not settled
+	void Unknown_79BFC0(ClientObjectClass *obj, Quaternion *des_quat, Vector3 *des_pos);	// 0x79BFC0  // NAME 1 neutral [des_quat 2, des_pos 2, obj 2]: the parameters after its FAIL_IFs; what the function is for is not settled
 
 	float Heading;										// +0x08  // NAME 3 agree qwen+sonnet: sclient.cpp's
 	float Distance;										// +0x0C  // NAME 3 agree qwen+sonnet: sclient.cpp's
