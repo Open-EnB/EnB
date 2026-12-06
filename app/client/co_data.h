@@ -52,7 +52,7 @@ template<class T>
 class ClientObjectDataAccessClass  // NAME 3 agree qwen+sonnet: neutral (D10), the per-type access
 {
 public:
-	// The binder's Has, Get and Bind inline (Bind's Make_Value_Map too: the type name in esi, the type's map in edi). The dead
+	// 0x79E300 (radar) and its four twins: the binder's Has, Get and Bind inline (Bind's Make_Value_Map too). The dead
 	// Get_Game_ID read is not the client's: with the one in the binder's Bind it gives the client's inlining (the type map's
 	// (n, hash, equal) constructor 0x79E6E0, the const_iterator conversions 0x7A0920 and the value map's constructor 0x7A2140
 	// called); no form tried without them does (docs/attempts/0x79E300)
