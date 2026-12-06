@@ -5,7 +5,7 @@
 **	and key/value slots of the description, its parts and their settings. */
 #include "kv_encoder_base.h"
 #include "kv_encoder.h"
-#define UNKNOWN_PACKETDATA_BODIES
+// (shipcust_desc.h declares the metal pair's converters for every file: no guard macro)
 #include "shipcust_desc.h"
 #include "auxdata\linearbu.h"
 #include <stdio.h>

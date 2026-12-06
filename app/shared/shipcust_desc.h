@@ -29,7 +29,7 @@
 #include "..\common\race.h"
 #include "..\common\prof.h"
 enum ShipCustomizationMetal { METAL_NONE = -1, METAL_CHROME, METAL_BRONZE, METAL_COPPER };	// NAME 5: its pairs' type name; NAME 2 [METAL_*]: the converters' names
-#ifdef UNKNOWN_PACKETDATA_BODIES	// the converters the key/value pair template calls (shipcust_desc.cpp only)
+// the converters the key/value pair template calls (shipcust_desc.cpp's, lines 384 and 401)
 class LinearBuffer;
 char *Value_To_String(char *buf, int size, const ShipCustomizationMetal &value);	// 0x4F6970 (line 384)
 bool String_To_Value(const char *text, ShipCustomizationMetal *value);			// 0x4F6A00 (line 401)
@@ -40,7 +40,7 @@ inline const char *Type_Name(ShipCustomizationMetal) { return "ShipCustomization
 
 
 
-#endif
+
 
 // A colour setting (0x20 bytes, vtable 0xAEC91C over 0xAEADC8; constructor 0x618500 inline), two in
 // each part. Its assignment is the implicit one (0x4F6230 copies the race's defaults with it).
