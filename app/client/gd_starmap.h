@@ -26,7 +26,7 @@ class StarmapGadgetClass : public PIPSceneGadget  // NAME 5 thunk confirmed; was
 public:
 	StarmapGadgetClass(StarmapPIPClass *pip);			// 0x7B4700 (G_ASSERT 'StarmapPIP' l.60)  // NAME 5 thunk confirmed [pip 2]
 	protected: virtual ~StarmapGadgetClass(); public:			// +0x00 0x7B47C0 (deleting 0x7B4790)  // NAME 5 thunk confirmed: protected virtual destructor (MAE; its scalar deleting destructor with it), NS-6 slots 3 of 3
-	virtual bool Unknown_2C(KernelEventClass *event, float x, float y, unsigned int mask);	// +0x2C 0x7B47F0 (FAIL_IF '!StarmapPIP' l.75: buttons 1 / 5 hold the gadget; a click targets the hovered object or centres the map, a drag pans or zooms)  // NAME 1 [event, x, y, mask]: GadgetClass's
+	virtual bool Action(KernelEventClass *event, float x, float y, unsigned int mask);	// +0x2C 0x7B47F0 (FAIL_IF '!StarmapPIP' l.75: buttons 1 / 5 hold the gadget; a click targets the hovered object or centres the map, a drag pans or zooms)  // NAME 1 [event, x, y, mask]: GadgetClass's
 
 	void Unknown_7B4BD0();								// 0x7B4BD0 (FAIL_IF '!StarmapPIP' l.153: the map centred on Position)
 	void Unknown_7B4C50();								// 0x7B4C50 (the first button's drag: the map panned by the pointer's move)

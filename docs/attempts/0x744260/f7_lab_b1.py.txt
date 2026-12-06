@@ -1,0 +1,122 @@
+# F7 (run 2026-12-05, Fable high) lab batch b1, 45 forms on the tree before de23dc6ac: tools/re/lab.py spec (common part, then the forms). shape_H2 / H6 / H7 = the client (2 raw rows: the two masked pushes).
+# ---- from common.py
+CLASS = 'SpaceClientClass'
+FUNC = 'Process_AI'
+ADDRESS = 0x744260
+LENGTH = 0x260
+FILE = 'app/client/sclient.cpp'
+REGIONS = {'obj': (0x744260, 0x7442e6), 'eff': (0x7442e6, 0x7443e4), 'hlp': (0x7443e4, 0x744434), 'thr': (0x744434, 0x7444c0)}
+PRE = '''#define private public
+#define protected public
+struct MVX : public MainViewClass { void SRS(bool on) { RenderStars = on; } bool GRS() { return RenderStars; } };
+extern void *F7_probe; extern int F7_probei;
+'''
+MEMBERS = '''
+	MainViewClass *GMV() { return MainView; }
+	UIViewClass *GCV() { return CurrentView; }
+	StarbaseViewClass *GSV() { return StarbaseView; }
+	CameraManagerClass *GCM() { return CameraManager; }
+	int GDM() { return DebrisMode; }
+	HashListClass<EffectClass *> *GEL() { return &EffectList; }
+	HashListClass<EffectClass *> &GELR() { return EffectList; }
+	void H1(); void H2(); void H3(); void H4(); void H5(); void H6(); void H7(); void H8(); void H9();
+'''
+HB = '''	MainView->Set_Debris_Mode(DebrisMode);
+	MainView->Set_Debris_Density(1.0f);
+	MainView->Unknown_513600(0);
+	MainView->RenderStars = true;
+	MainView->Unknown_64()->Set_Fog_Enable(false);
+'''
+def hv(name, subs):
+    b = HB
+    for o, n in subs:
+        assert b.count(o) >= 1, o
+        b = b.replace(o, n)
+    return 'void TS::%s()\n{\n%s}\n' % (name, b)
+DEFS = ('\nvoid SpaceClientClass::Unknown_7456B0()\n{\n' + HB + '}\n'
+    + hv('H1', [('MainView->', 'GMV()->')])
+    + hv('H2', [('MainView->RenderStars = true', '((MVX *)MainView)->SRS(true)')])
+    + hv('H3', [('MainView->RenderStars = true', '((MVX *)MainView)->SRS(true)'), ('MainView->', 'GMV()->'), ('(MVX *)MainView', '(MVX *)GMV()')])
+    + hv('H4', [('(DebrisMode)', '(GDM())')])
+    + hv('H5', [('\tMainView->Unknown_64()->Set_Fog_Enable(false);', '\tSceneClass *scene = MainView->Unknown_64();\n\tscene->Set_Fog_Enable(false);')])
+    + hv('H6', [('MainView->RenderStars', 'GMV()->RenderStars')])
+    + hv('H7', [('MainView->RenderStars', 'GMV()->RenderStars'), ('MainView->Unknown_64', 'GMV()->Unknown_64')])
+    + hv('H8', [('MainView->Unknown_64', 'GMV()->Unknown_64')])
+    + hv('H9', [('MainView->RenderStars = true', 'MainView->RenderStars = 1')])
+)
+DEV = '\tWWPROFILE("SClient::Process_AI"); InfluenceList.First_Valid();\n'
+NODEV = '\tWWPROFILE("SClient::Process_AI");\n'
+OBJ = ('\tHashNodeClass<ClientObjectClass *> *node = ObjectList.First_Valid();\t// NAME 2 builder\n'
+       '\twhile (node && node->Next()) {\n'
+       '\t\tnode->Get_Record()->Unknown_20();\n'
+       '\t\tnode = node->Next();\n'
+       '\t}\n')
+CAM = ('\tif (!CurrentView || CurrentView != StarbaseView) {\n'
+       '\t\tCameraManager->Unknown_799E40();\n'
+       '\t}\n')
+EOLD = ('\tHashNodeClass<EffectClass *> *enode = EffectList.First_Valid(); HashNodeClass<EffectClass *> *next;\t// NAME 2 builder [enode, next]\n'
+        '\tif (enode) {\n'
+        '\t\twhile ((next = enode->Next()) != NULL) {\n'
+        '\t\t\tEffectClass *effect = enode->Get_Record();\t// NAME 2 builder\n'
+        '\t\t\tif (!effect->Unknown_6E6AD0()) {\n'
+        '\t\t\t\tEffectList.Remove(enode);\n'
+        '\t\t\t\tUnknown_6E6A90(effect);\n'
+        '\t\t\t}\n'
+        '\t\t\tenode = next;\n'
+        '\t\t}\n'
+        '\t}\n')
+SHAPE = ('\tHashNodeClass<EffectClass *> *enode = EffectList.First_Valid();\n'
+         '\twhile (enode && enode->Next()) {\n'
+         '\t\tHashNodeClass<EffectClass *> *next = enode->Next();\n'
+         '\t\tEffectClass *effect = enode->Get_Record();\n'
+         '\t\tif (!effect->Unknown_6E6AD0()) {\n'
+         '\t\t\tEffectList.Remove(enode);\n'
+         '\t\t\tUnknown_6E6A90(effect);\n'
+         '\t\t}\n'
+         '\t\tenode = next;\n'
+         '\t}\n')
+HELP = '\tUnknown_7456B0();\n'
+POS = '\tVector3 position = (MainView->Unknown_7C())->Get_Position();\t// NAME 2 builder: the main view camera\'s position\n'
+RFV = '\tHashNodeClass<Unknown86CRecordClass *> *rnode = InfluenceList.First_Valid();\t// NAME 2 builder\n'
+RLOOP = ('\twhile (rnode && rnode->Next()) {\n'
+         '\t\tHashNodeClass<Unknown86CRecordClass *> *next = rnode->Next();\t// NAME 2 builder\n'
+         '\t\tUnknown86CRecordClass *record = rnode->Get_Record();\t// NAME 2 builder\n'
+         '\t\tif (!record->Unknown_08(position)) {\n'
+         '\t\t\tInfluenceList.Remove(rnode);\n'
+         '\t\t\tdelete record;\n'
+         '\t\t}\n'
+         '\t\trnode = next;\n'
+         '\t}\n')
+def sh(s, *subs):
+    for o, n in subs:
+        assert s.count(o) == 1, (o, s.count(o))
+        s = s.replace(o, n)
+    return s
+RN = chr(9) * 2 + 'rnode = next;' + chr(10)
+
+# ---- from b1.py
+FORMS = {}
+FORMS['shape'] = [(EOLD, SHAPE)]
+FORMS['shape_nodev'] = [(EOLD, SHAPE), (DEV, NODEV)]
+FORMS['base_nodev'] = [(DEV, NODEV)]
+for i in range(1, 10):
+    FORMS['base_H%d' % i] = [(HELP, '\tH%d();\n' % i)]
+    FORMS['shape_H%d' % i] = [(EOLD, SHAPE), (HELP, '\tH%d();\n' % i)]
+    FORMS['shape_nodev_H%d' % i] = [(EOLD, SHAPE), (HELP, '\tH%d();\n' % i), (DEV, NODEV)]
+# probes (diagnostic only)
+FORMS['shape_P_this_loop'] = [(EOLD, sh(SHAPE, ('\t\tEffectClass *effect = enode->Get_Record();\n', '\t\tEffectClass *effect = enode->Get_Record(); F7_probe = this;\n')))]
+FORMS['shape_P_this_rm'] = [(EOLD, sh(SHAPE, ('\t\t\tUnknown_6E6A90(effect);\n', '\t\t\tUnknown_6E6A90(effect); F7_probe = this;\n')))]
+FORMS['shape_P_mv_loop'] = [(EOLD, sh(SHAPE, ('\t\tEffectClass *effect = enode->Get_Record();\n', '\t\tEffectClass *effect = enode->Get_Record(); F7_probe = MainView;\n')))]
+FORMS['shape_P_this_thr'] = [(EOLD, SHAPE), (RN, RN[:-1] + ' F7_probe = this;' + chr(10))]
+FORMS['shape_P_this_obj'] = [(EOLD, SHAPE), (OBJ, sh(OBJ, ('\t\tnode = node->Next();\n', '\t\tnode = node->Next(); F7_probe = this;\n')))]
+FORMS['shape_P_effect'] = [(EOLD, sh(SHAPE, ('\t\tenode = next;\n', '\t\tenode = next; F7_probe = effect;\n')))]
+# accessors in the body
+FORMS['shape_acc_cam'] = [(EOLD, SHAPE), (CAM, '\tif (!GCV() || GCV() != GSV()) {\n\t\tGCM()->Unknown_799E40();\n\t}\n')]
+FORMS['shape_acc_pos'] = [(EOLD, SHAPE), (POS, '\tVector3 position = (GMV()->Unknown_7C())->Get_Position();\n')]
+FORMS['shape_acc_all'] = [(EOLD, SHAPE), (CAM, '\tif (!GCV() || GCV() != GSV()) {\n\t\tGCM()->Unknown_799E40();\n\t}\n'), (POS, '\tVector3 position = (GMV()->Unknown_7C())->Get_Position();\n')]
+FORMS['base_acc_all'] = [(CAM, '\tif (!GCV() || GCV() != GSV()) {\n\t\tGCM()->Unknown_799E40();\n\t}\n'), (POS, '\tVector3 position = (GMV()->Unknown_7C())->Get_Position();\n')]
+FORMS['shape_acc_all_nodev'] = FORMS['shape_acc_all'] + [(DEV, NODEV)]
+FORMS['shape_gel'] = [(EOLD, sh(SHAPE, ('EffectList.Remove', 'GEL()->Remove')))]
+FORMS['shape_gelr'] = [(EOLD, sh(SHAPE, ('EffectList.Remove', 'GELR().Remove')))]
+FORMS['shape_gelr2'] = [(EOLD, sh(SHAPE, ('EffectList.Remove', 'GELR().Remove'), ('EffectList.First_Valid', 'GELR().First_Valid')))]
+

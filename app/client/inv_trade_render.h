@@ -16,13 +16,13 @@
 
 #include "inv_render.h"
 
-class FontSys;
+class FontSys; class SlotDataRenderClass; class SlotDataInterface;
 class ManagedFontClass;
 
 class InvTradeRenderClass : public InventoryRenderClass	// NAME 2 d24: class-from-file (D24) for app\Client\inv_trade_render.cpp
 {
 public:
-	InvTradeRenderClass();													// 0x68FB60 ('fa_ce02a.ini')
+	protected: InvTradeRenderClass(); friend SlotDataRenderClass *Unknown_6A90A0(int kind, SlotDataInterface *iface, RenderObjClass *robj); public:													// 0x68FB60 ('fa_ce02a.ini')  // NAME 5 thunk probable: protected constructor (MAE slot, family 1 of 707) with the factory 0x6A90A0 as friend
 	virtual ~InvTradeRenderClass();											// +0x04 0x68FC80 (deleting 0x68FC50)
 	virtual void *Unknown_24() { return(this); }							// +0x24 0x68FC30
 	virtual void Update_Render(bool force);									// +0x2C 0x68FE10  // NAME 5: thunk order confirmed, binary.md 5.11

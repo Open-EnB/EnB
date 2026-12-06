@@ -1,0 +1,350 @@
+HYPOTHESIS = ('N8 0x713670 batch 1 (lever: the thunk order\'s signature, bc4d06542 made time unsigned int: '
+              '(float)(time - Time) became an unsigned->float conversion (fild qword, frame 0x60, residue 6 -> 13); '
+              'the client does sub; mov [time slot], eax; fild dword: a signed int difference). Cast forms, and the '
+              'cast combined with X1\'s Translate(center[0..2]) order fix, whose budget the cast may move')
+FILE = 'app/client/extrap.cpp'
+SYMBOL = 'PlanetNode::Get_State'
+ADDRESS = 0x713670
+
+NL = '\n'
+I = '\t\t\t'
+DT = '\tfloat dt = (float)(time - Time);\n'
+T1 = I + 'transform.Translate(center);\n'
+T2 = I + 'transform.Translate(Vector3(OrbitDistance, 0.0f, 0.0f));\n'
+
+DT_A = '\tfloat dt = (float)(int)(time - Time);\n'
+DT_B = '\tfloat dt = (float)((int)time - Time);\n'
+DT_C = '\tint elapsed = time - Time; float dt = (float)elapsed;\n'
+DT_D = '\tfloat dt = (float)(time - (unsigned int)Time);\n'
+DT_E = '\tfloat dt = (int)(time - Time);\n'
+
+
+def f(dt, t1=None, t2=None):
+    out = [(DT, dt)]
+    if t1:
+        out.append((T1, I + t1 + NL))
+    if t2:
+        out.append((T2, I + t2 + NL))
+    return out
+
+
+IDX = 'transform.Translate(center[0], center[1], center[2]);'
+XYZ = 'transform.Translate(center.X, center.Y, center.Z);'
+F3 = 'transform.Translate(OrbitDistance, 0.0f, 0.0f);'
+TX = 'transform.Translate_X(OrbitDistance);'
+
+FORMS = {
+    'a_int_cast': f(DT_A),
+    'b_int_time': f(DT_B),
+    'c_elapsed': f(DT_C),
+    'd_unsigned_ctrl': f(DT_D),
+    'e_int_implicit': f(DT_E),
+    'f_a_idx': f(DT_A, IDX),
+    'g_a_xyz': f(DT_A, XYZ),
+    'h_a_idx_f3': f(DT_A, IDX, F3),
+    'i_a_idx_tx': f(DT_A, IDX, TX),
+    'j_c_idx': f(DT_C, IDX),
+    'k_b_idx': f(DT_B, IDX),
+}
+
+HYPOTHESIS = ('N8 0x713670 batch 2 (lever 3, Westwood math types: the client keeps x = center.X - point.X in v.X\'s '
+              'own slot [esp+0x2c] and copies it to v.Y (mov eax,[2c]; mov [30],eax): the difference is a Vector3 '
+              '(center - point) and the tangent is built in place from its members; on the int-cast dt of batch 1)')
+FILE = 'app/client/extrap.cpp'
+SYMBOL = 'PlanetNode::Get_State'
+ADDRESS = 0x713670
+
+DT = '\tfloat dt = (float)(time - Time);\n'
+DT_A = '\tfloat dt = (float)(int)(time - Time);\n'
+
+VEL = ('\t\tfloat x = center.X - point.X;\n'
+       '\t\tfloat y = center.Y - point.Y; Vector3 v;\n'
+       '\t\tif (OrbitRate > 0.0f) {\n'
+       '\t\t\tv.Set(-y, x, 0.0f);\n'
+       '\t\t} else {\n'
+       '\t\t\tv.Set(y, -x, 0.0f);\n'
+       '\t\t}\n'
+       '\t\t*velocity = v * OrbitRate;\n')
+
+
+def vel(decl, a, b, tail='*velocity = v * OrbitRate;'):
+    return ('\t\t' + decl + '\n'
+            '\t\t\n'
+            '\t\tif (OrbitRate > 0.0f) {\n'
+            '\t\t\t' + a + '\n'
+            '\t\t} else {\n'
+            '\t\t\t' + b + '\n'
+            '\t\t}\n'
+            '\t\t' + tail + '\n')
+
+
+def f(v):
+    return [(DT, DT_A), (VEL, v)]
+
+
+SA = 'v.Set(-v.Y, v.X, 0.0f);'
+SB = 'v.Set(v.Y, -v.X, 0.0f);'
+MUL2 = '*velocity = OrbitRate * v;'
+MUL3 = 'v *= OrbitRate; *velocity = v;'
+
+FORMS = {
+    'a_sub': f(vel('Vector3 v = center - point;', SA, SB)),
+    'b_sub_kv': f(vel('Vector3 v = center - point;', SA, SB, MUL2)),
+    'c_sub_mul_eq': f(vel('Vector3 v = center - point;', SA, SB, MUL3)),
+    'd_ctor_xy0': f(vel('Vector3 v(center.X - point.X, center.Y - point.Y, 0.0f);', SA, SB)),
+    'e_copy_sub_eq': f(vel('Vector3 v = center; v -= point;', SA, SB)),
+    'f_sub_fields': f(vel('Vector3 v = center - point;', 'float x = v.X; v.X = -v.Y; v.Y = x; v.Z = 0.0f;',
+                          'float x = v.X; v.X = v.Y; v.Y = -x; v.Z = 0.0f;')),
+    'g_sub_ctor': f(vel('Vector3 v = center - point;', 'v = Vector3(-v.Y, v.X, 0.0f);', 'v = Vector3(v.Y, -v.X, 0.0f);')),
+    'h_ctor_kv': f(vel('Vector3 v(center.X - point.X, center.Y - point.Y, 0.0f);', SA, SB, MUL2)),
+}
+
+HYPOTHESIS = ('N8 0x713670 batch 3 (lever 3, Westwood math types; batch 2 put y in memory too): the client keeps '
+              'x in v.X\'s slot [esp+0x2c] and y on the FPU, k (OrbitRate) in the dead predict slot: x as v.X itself, '
+              'declaration orders of x / y / v, v at the function top')
+FILE = 'app/client/extrap.cpp'
+SYMBOL = 'PlanetNode::Get_State'
+ADDRESS = 0x713670
+
+DT = '\tfloat dt = (float)(time - Time);\n'
+DT_A = '\tfloat dt = (float)(int)(time - Time);\n'
+PT = '\tVector3 point(0.0f, 0.0f, 0.0f);\n'
+
+VEL = ('\t\tfloat x = center.X - point.X;\n'
+       '\t\tfloat y = center.Y - point.Y; Vector3 v;\n'
+       '\t\tif (OrbitRate > 0.0f) {\n'
+       '\t\t\tv.Set(-y, x, 0.0f);\n'
+       '\t\t} else {\n'
+       '\t\t\tv.Set(y, -x, 0.0f);\n'
+       '\t\t}\n'
+       '\t\t*velocity = v * OrbitRate;\n')
+
+
+def vel(l1, l2, a, b, tail='*velocity = v * OrbitRate;'):
+    return ('\t\t' + l1 + '\n'
+            '\t\t' + l2 + '\n'
+            '\t\tif (OrbitRate > 0.0f) {\n'
+            '\t\t\t' + a + '\n'
+            '\t\t} else {\n'
+            '\t\t\t' + b + '\n'
+            '\t\t}\n'
+            '\t\t' + tail + '\n')
+
+
+def f(v, extra=()):
+    return [(DT, DT_A)] + list(extra) + [(VEL, v)]
+
+
+VX = 'Vector3 v; v.X = center.X - point.X;'
+FY = 'float y = center.Y - point.Y;'
+FX = 'float x = center.X - point.X;'
+SA = 'v.Set(-y, x, 0.0f);'
+SB = 'v.Set(y, -x, 0.0f);'
+
+FORMS = {
+    'i_vx_member': f(vel(VX, FY, 'v.Set(-y, v.X, 0.0f);', 'v.Set(y, -v.X, 0.0f);')),
+    'k1_v_first': f(vel('Vector3 v; ' + FX, FY, SA, SB)),
+    'k2_y_first': f(vel(FY + ' ' + FX, 'Vector3 v;', SA, SB)),
+    'l_v_top': f(vel(FX, FY, SA, SB), [(PT, PT + '\tVector3 v;\n')]),
+    'm_i_kv': f(vel(VX, FY, 'v.Set(-y, v.X, 0.0f);', 'v.Set(y, -v.X, 0.0f);', '*velocity = OrbitRate * v;')),
+    'n_x_v_y': f(vel(FX + ' Vector3 v;', FY, SA, SB)),
+    'o_set_fields': f(vel(VX, FY, 'v.Y = v.X; v.X = -y; v.Z = 0.0f;', 'v.Y = -v.X; v.X = y; v.Z = 0.0f;')),
+    'p_vec3_xy': f(vel('Vector3 v;', 'float x = center.X - point.X; float y = center.Y - point.Y;', SA, SB)),
+}
+
+HYPOTHESIS = ('N8 0x713670 batch 4 (raw rows: the client homes x in [esp+0x2c] (v.X, the quaternion temp) and k in the '
+              'dead predict slot; ours puts x there: x / y with a wider scope so their lifetime meets predict\'s)')
+FILE = 'app/client/extrap.cpp'
+SYMBOL = 'PlanetNode::Get_State'
+ADDRESS = 0x713670
+
+DT = '\tfloat dt = (float)(time - Time);\n'
+DT_A = '\tfloat dt = (float)(int)(time - Time);\n'
+
+X1 = '\t\tfloat x = center.X - point.X;\n'
+Y1 = '\t\tfloat y = center.Y - point.Y; Vector3 v;\n'
+TR = '\tMatrix3D transform = Matrix3D::Identity;\n'
+
+
+def f(*extra):
+    return [(DT, DT_A)] + list(extra)
+
+
+FORMS = {
+    'q1_x_top': f((DT_A if False else TR, TR + '\tfloat x;\n'), (X1, '\t\tx = center.X - point.X;\n')),
+    'q2_xy_top': f((TR, TR + '\tfloat x, y;\n'), (X1, '\t\tx = center.X - point.X;\n'), (Y1, '\t\ty = center.Y - point.Y; Vector3 v;\n')),
+    'q3_x_first': f((DT, DT_A), ) if False else [(DT, DT_A + '\tfloat x;\n'), (X1, '\t\tx = center.X - point.X;\n')],
+    'q4_xv_top': f((TR, TR + '\tfloat x; Vector3 v;\n'), (X1, '\t\tx = center.X - point.X;\n'), (Y1, '\t\tfloat y = center.Y - point.Y;\n')),
+    'q5_v_top': f((TR, TR + '\tVector3 v;\n'), (Y1, '\t\tfloat y = center.Y - point.Y;\n')),
+    'q6_y_top': f((TR, TR + '\tfloat y;\n'), (Y1, '\t\ty = center.Y - point.Y; Vector3 v;\n')),
+}
+
+HYPOTHESIS = ('N8 0x713670 batch 5 (X1 found Translate(center[0], center[1], center[2]) gives the client\'s x87 order '
+              'in Rotate_Z(angle) but under-spends so Rotate_Z(-angle) re-inlines; lever 3: the other Westwood math '
+              'sites written through their WW3D operators (Vector3 temporaries / Set(const Vector3 &) / operator=), '
+              'real forms that may spend the difference; on the int-cast dt)')
+FILE = 'app/client/extrap.cpp'
+SYMBOL = 'PlanetNode::Get_State'
+ADDRESS = 0x713670
+
+DT = '\tfloat dt = (float)(time - Time);\n'
+DT_A = '\tfloat dt = (float)(int)(time - Time);\n'
+I = '\t\t\t'
+T1 = I + 'transform.Translate(center);\n'
+IDX = I + 'transform.Translate(center[0], center[1], center[2]);\n'
+SA = '\t\t\tv.Set(-y, x, 0.0f);\n'
+SB = '\t\t\tv.Set(y, -x, 0.0f);\n'
+SA2 = '\t\t\tv = Vector3(-y, x, 0.0f);\n'
+SB2 = '\t\t\tv = Vector3(y, -x, 0.0f);\n'
+VM = '\t\t*velocity = v * OrbitRate;\n'
+RR = '\t\trotrate->Set(0.0f, 0.0f, 0.0f);\n'
+POS = '\t\t\t*position = point;\n'
+U0 = '\t\t\tUnknown0C = point;\n'
+PU = '\t\t\tpoint = Unknown0C;\n'
+CEN = '\t\t\tcenter = object->PositionalState->Predict_Position(time);\n'
+GT = '\t\t\tpoint = transform.Get_Translation();\n'
+
+
+def f(*extra, idx=True):
+    out = [(DT, DT_A)]
+    if idx:
+        out.append((T1, IDX))
+    return out + list(extra)
+
+
+FORMS = {
+    'a_idx': f(),
+    's1_vctor': f((SA, SA2), (SB, SB2)),
+    's2_rr_ctor': f((RR, '\t\t*rotrate = Vector3(0.0f, 0.0f, 0.0f);\n')),
+    's3_s1_s2': f((SA, SA2), (SB, SB2), (RR, '\t\t*rotrate = Vector3(0.0f, 0.0f, 0.0f);\n')),
+    's4_vel_set': f((VM, '\t\tvelocity->Set(v * OrbitRate);\n')),
+    's5_pos_set': f((POS, '\t\t\tposition->Set(point);\n')),
+    's6_u0_set': f((U0, '\t\t\tUnknown0C.Set(point);\n')),
+    's7_cen_set': f((CEN, '\t\t\tcenter.Set(object->PositionalState->Predict_Position(time));\n')),
+    's8_pu_set': f((PU, '\t\t\tpoint.Set(Unknown0C);\n')),
+    's9_gt_set': f((GT, '\t\t\tpoint.Set(transform.Get_Translation());\n')),
+    's10_all_set': f((POS, '\t\t\tposition->Set(point);\n'), (U0, '\t\t\tUnknown0C.Set(point);\n'),
+                     (VM, '\t\tvelocity->Set(v * OrbitRate);\n')),
+    'c_s1_noidx': f((SA, SA2), (SB, SB2), idx=False),
+    'c_s3_noidx': f((SA, SA2), (SB, SB2), (RR, '\t\t*rotrate = Vector3(0.0f, 0.0f, 0.0f);\n'), idx=False),
+}
+
+HYPOTHESIS = ('N8 0x713670 batch 6 (lever 3: X1\'s order-giving three-float Translate under-spends; the Vector3 '
+              'constructor form Translate(Vector3(center[0..2])) / (center.X..) builds the same arguments through '
+              'WW3D\'s Vector3 temporaries, more inline expansions at the same site; on the int-cast dt)')
+FILE = 'app/client/extrap.cpp'
+SYMBOL = 'PlanetNode::Get_State'
+ADDRESS = 0x713670
+
+DT = '\tfloat dt = (float)(time - Time);\n'
+DT_A = '\tfloat dt = (float)(int)(time - Time);\n'
+I = '\t\t\t'
+T1 = I + 'transform.Translate(center);\n'
+T2 = I + 'transform.Translate(Vector3(OrbitDistance, 0.0f, 0.0f));\n'
+
+
+def f(t1, t2=None):
+    out = [(DT, DT_A), (T1, I + t1 + '\n')]
+    if t2:
+        out.append((T2, I + t2 + '\n'))
+    return out
+
+
+FORMS = {
+    'u1_v3_idx': f('transform.Translate(Vector3(center[0], center[1], center[2]));'),
+    'u2_v3_xyz': f('transform.Translate(Vector3(center.X, center.Y, center.Z));'),
+    'u3_idx_off_idx': f('transform.Translate(center[0], center[1], center[2]);',
+                        'Vector3 offset(OrbitDistance, 0.0f, 0.0f); transform.Translate(offset[0], offset[1], offset[2]);'),
+    'u4_v3_idx_f3': f('transform.Translate(Vector3(center[0], center[1], center[2]));',
+                      'transform.Translate(OrbitDistance, 0.0f, 0.0f);'),
+    'u5_idx_v3v3': f('transform.Translate(center[0], center[1], center[2]);',
+                     'transform.Translate(Vector3(Vector3(OrbitDistance, 0.0f, 0.0f)));'),
+    'u6_cvec_idx': f('const Vector3 &c = center; transform.Translate(c[0], c[1], c[2]);'),
+    'u7_v3_copy': f('Vector3 c = center; transform.Translate(c[0], c[1], c[2]);'),
+}
+
+HYPOTHESIS = ('N8 0x713670 batch 7 (the coordinator\'s N6 lever: a computation the client repeats (the angle at time, '
+              'dt * rate + angle, for the orbit and the spin) written once as a file-scope inline helper with by-value '
+              'parameters; the inlined copies move registers and the budget), alone and with X1\'s three-float '
+              'Translate; on the int-cast dt)')
+FILE = 'app/client/extrap.cpp'
+SYMBOL = 'PlanetNode::Get_State'
+ADDRESS = 0x713670
+
+DT = '\tfloat dt = (float)(time - Time);\n'
+DT_A = '\tfloat dt = (float)(int)(time - Time);\n'
+HEAD = '\n// NOT EXACT: 0x713670'
+A1 = '\t\t\tfloat angle = dt * OrbitRate + OrbitAngle;\n'
+A2 = '\t\ttransform.Rotate_Z(dt * RotateRate + RotateAngle);\n'
+T1 = '\t\t\ttransform.Translate(center);\n'
+IDX = '\t\t\ttransform.Translate(center[0], center[1], center[2]);\n'
+H1 = '\nstatic inline float Angle_At(float angle, float rate, float dt) { return(dt * rate + angle); }\n'
+H2 = '\nstatic inline float Angle_At(float dt, float rate, float angle) { return(dt * rate + angle); }\n'
+H3 = '\nstatic inline float Angle_At(const float &angle, const float &rate, float dt) { return(dt * rate + angle); }\n'
+
+
+def f(h, a1, a2, idx=False):
+    out = [(DT, DT_A), (HEAD, h + HEAD), (A1, '\t\t\tfloat angle = ' + a1 + ';\n'),
+           (A2, '\t\ttransform.Rotate_Z(' + a2 + ');\n')]
+    if idx:
+        out.append((T1, IDX))
+    return out
+
+
+O1 = 'Angle_At(OrbitAngle, OrbitRate, dt)'
+R1 = 'Angle_At(RotateAngle, RotateRate, dt)'
+O2 = 'Angle_At(dt, OrbitRate, OrbitAngle)'
+R2 = 'Angle_At(dt, RotateRate, RotateAngle)'
+
+FORMS = {
+    'w1': f(H1, O1, R1),
+    'w2': f(H2, O2, R2),
+    'w3_ref': f(H3, O1, R1),
+    'w1_idx': f(H1, O1, R1, True),
+    'w2_idx': f(H2, O2, R2, True),
+    'w3_idx': f(H3, O1, R1, True),
+    'w4_orbit_only': f(H1, O1, 'dt * RotateRate + RotateAngle'),
+    'w4_idx': f(H1, O1, 'dt * RotateRate + RotateAngle', True),
+}
+
+HYPOTHESIS = ('N8 0x713670 batch 8 (raw rows of the velocity: the client puts the inlined operator* copy of OrbitRate '
+              'in the dead predict slot and x in [esp+0x2c]; ours x in predict\'s slot. Lever: a Vector3 temporary '
+              'per arm with the product in each arm, VC6 merging the identical tails; on the tree\'s int-cast dt)')
+FILE = 'app/client/extrap.cpp'
+SYMBOL = 'PlanetNode::Get_State'
+ADDRESS = 0x713670
+
+VEL = ('\t\tfloat x = center.X - point.X;\n'
+       '\t\tfloat y = center.Y - point.Y; Vector3 v;\n'
+       '\t\tif (OrbitRate > 0.0f) {\n'
+       '\t\t\tv.Set(-y, x, 0.0f);\n'
+       '\t\t} else {\n'
+       '\t\t\tv.Set(y, -x, 0.0f);\n'
+       '\t\t}\n'
+       '\t\t*velocity = v * OrbitRate;\n')
+
+
+def arms(a, b, l2='float y = center.Y - point.Y;', tail=''):
+    return [(VEL, '\t\tfloat x = center.X - point.X;\n'
+                  '\t\t' + l2 + '\n'
+                  '\t\tif (OrbitRate > 0.0f) {\n'
+                  '\t\t\t' + a + '\n'
+                  '\t\t} else {\n'
+                  '\t\t\t' + b + '\n'
+                  '\t\t}\n'
+                  '\t\t' + tail + '\n')]
+
+
+FORMS = {
+    'z1_tmp_vk': arms('*velocity = Vector3(-y, x, 0.0f) * OrbitRate;', '*velocity = Vector3(y, -x, 0.0f) * OrbitRate;'),
+    'z2_tmp_kv': arms('*velocity = OrbitRate * Vector3(-y, x, 0.0f);', '*velocity = OrbitRate * Vector3(y, -x, 0.0f);'),
+    'z3_local_vk': arms('Vector3 v(-y, x, 0.0f); *velocity = v * OrbitRate;', 'Vector3 v(y, -x, 0.0f); *velocity = v * OrbitRate;'),
+    'z4_set_vk': arms('v.Set(-y, x, 0.0f); *velocity = v * OrbitRate;', 'v.Set(y, -x, 0.0f); *velocity = v * OrbitRate;',
+                      'float y = center.Y - point.Y; Vector3 v;'),
+    'z5_ternary': [(VEL, '\t\tfloat x = center.X - point.X;\n'
+                         '\t\tfloat y = center.Y - point.Y;\n'
+                         '\t\t*velocity = ((OrbitRate > 0.0f) ? Vector3(-y, x, 0.0f) : Vector3(y, -x, 0.0f)) * OrbitRate;\n'
+                         '\n\n\n\n\n')],
+    'z6_tmp_set': arms('velocity->Set(Vector3(-y, x, 0.0f) * OrbitRate);', 'velocity->Set(Vector3(y, -x, 0.0f) * OrbitRate);'),
+}
+

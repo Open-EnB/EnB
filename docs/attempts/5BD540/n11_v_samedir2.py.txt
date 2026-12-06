@@ -1,0 +1,42 @@
+HYPOTHESIS = ('Get_Value 0x5BD540 / Set_Same_Dir 0x5BDDF0: the Self heading from a temporary matrix (dies at the full '
+              'expression, so its slot can be shared with the inlined Set_Dir matrix as the client standalone) and '
+              'written in place (so Get_Value inlines it as the client). Line count kept (asserts below).')
+FILE = 'app/client/ui_mfd.cpp'
+SYMBOL = ''
+ADDRESS = 0x5BD540
+
+CUR = ('\t\tUIMFDValueStruct self;\t// NAME 2 builder: the direction value for Self\n'
+       '\t\tself.Target = value.Self;\n'
+       '\t\tself.Flags = 0;\n'
+       '\t\tSet_Dir(self);\n'
+       '\t\tint self_dir = self.Int;\t// NAME 2 builder: Self\'s heading in degrees\n')
+
+SETDIR = ('\tMatrix3D m = value.Target->Unknown_28(true);\n'
+          '\tvalue.Int = (int)(atan2(m[0][0], m[1][0]) * MFD_RAD_TO_DEG + 360.0) % 360;\n')
+SETDIR_X = ('\tVector3 x = value.Target->Unknown_28(true).Get_X_Vector();\n'
+            '\tvalue.Int = (int)(atan2(x.X, x.Y) * MFD_RAD_TO_DEG + 360.0) % 360;\n')
+
+HEAD = '(int)(atan2(m[0][0], m[1][0]) * MFD_RAD_TO_DEG + 360.0) % 360'
+HEADX = '(int)(atan2(x.X, x.Y) * MFD_RAD_TO_DEG + 360.0) % 360'
+
+
+def body(*lines):
+    lines = list(lines)
+    while len(lines) < 5:
+        lines.append('')
+    return ''.join('\t\t' + l + '\n' if l else '\n' for l in lines)
+
+
+INPLACE = body('Matrix3D m = value.Self->Unknown_28(true);', 'int self_dir = ' + HEAD + ';')
+XTEMP = body('Vector3 x = value.Self->Unknown_28(true).Get_X_Vector();', 'int self_dir = ' + HEADX + ';')
+XPTR = body('Vector3 x;', 'value.Self->Unknown_28(true).Get_X_Vector(&x);', 'int self_dir = ' + HEADX + ';')
+
+FORMS = {
+    'inplace': [(CUR, INPLACE)],
+    'xtemp': [(CUR, XTEMP)],
+    'xptr': [(CUR, XPTR)],
+    'xtemp_setdirx': [(CUR, XTEMP), (SETDIR, SETDIR_X)],
+    'inplace_setdirx': [(CUR, INPLACE), (SETDIR, SETDIR_X)],
+    'self_setdirx': [(SETDIR, SETDIR_X)],
+    'xptr_setdirx': [(CUR, XPTR), (SETDIR, SETDIR_X)],
+}

@@ -3667,9 +3667,9 @@
  },
  {
   "address": "0x56CCB0",
-  "symbol": "?Create_Get@@YA?AV?$RefCountPtr@VChatPanelUIBase@@@@PAVChatPanelUIBase@@@Z",
-  "evidence": "byte-exact here in the tree's objects (verify 2026-11-17); the exact name it replaces matches no object since the source's retype (stale-name scan .work/sn/stale_scan.py, SN, 2026-11-17)",
-  "replaces": "?Create_Get@@YA?AV?$RefCountPtr@VUIChatPanelWindowClass@@@@PAVUIChatPanelWindowClass@@@Z"
+  "symbol": "?Create_NEW@@YA?AV?$RefCountPtr@VChatPanelUIBase@@@@PAVChatPanelUIBase@@@Z",
+  "evidence": "byte-exact here in the tree's objects (verify 2026-11-17); the exact name it replaces matches no object since the source's retype (stale-name scan .work/sn/stale_scan.py, SN, 2026-11-17); Create_NEW, not Create_Get: templfind.py propagate G20, the rule lands 19 of 23 Create_Get slots (chance 5.6e-66; N24, run 2026-12-05)",
+  "replaces": "?Create_Get@@YA?AV?$RefCountPtr@VChatPanelUIBase@@@@PAVChatPanelUIBase@@@Z"
  },
  {
   "address": "0x56F420",
@@ -16885,9 +16885,9 @@
  },
  {
   "address": "0x7C9590",
-  "symbol": "?Create_Get@@YA?AV?$RefCountPtr@VDynamicWindowInterface@@@@PAVDynamicWindowInterface@@@Z",
-  "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was Create_Get; thunk order (FS, run 2026-12-04): class DynamicWindowInterface (was DynamicWindowInterfaceClass) lands in 10 of 24 slots, chance 1.2e-19 (proven)",
-  "replaces": "?Create_Get@@YA?AV?$RefCountPtr@VDynamicWindowInterfaceClass@@@@PAVDynamicWindowInterfaceClass@@@Z"
+  "symbol": "?Create_NEW@@YA?AV?$RefCountPtr@VDynamicWindowInterface@@@@PAVDynamicWindowInterface@@@Z",
+  "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was Create_Get; thunk order (FS, run 2026-12-04): class DynamicWindowInterface (was DynamicWindowInterfaceClass) lands in 10 of 24 slots, chance 1.2e-19 (proven); Create_NEW<DynamicWindowInterface>: type test Create_NEW<K>: DynamicWindowInterface lands (chance 0.00098) (N24, run 2026-12-05)",
+  "replaces": "?Create_Get@@YA?AV?$RefCountPtr@VDynamicWindowInterface@@@@PAVDynamicWindowInterface@@@Z"
  },
  {
   "address": "0x7C95C0",
@@ -26195,10 +26195,10 @@
  },
  {
   "address": "0x56CDD0",
-  "symbol": "?Create_Get@@YA?AV?$RefCountPtr@VInterfaceMemberClass@@@@PAVInterfaceMemberClass@@@Z",
-  "evidence": "thunk order (FS, run 2026-12-04): class InterfaceMemberClass (was InterfaceClass) lands in 11 of 18 slots, chance 6.2e-20 (proven)",
+  "symbol": "?Create_NEW@@YA?AV?$RefCountPtr@VChatReplyInterface@@@@PAVChatReplyInterface@@@Z",
+  "evidence": "thunk order (FS, run 2026-12-04): class InterfaceMemberClass (was InterfaceClass) lands in 11 of 18 slots, chance 6.2e-20 (proven); Create_NEW<ChatReplyInterface>: type test Create_NEW<K> over the class names: ChatReplyInterface lands (chance 0.0012; the cast to InterfaceMemberClass at ui_chat_panel.cpp's site dropped) (N24, run 2026-12-05)",
   "kind": "function",
-  "replaces": "?Create_Get@@YA?AV?$RefCountPtr@VInterfaceClass@@@@PAVInterfaceClass@@@Z"
+  "replaces": "?Create_Get@@YA?AV?$RefCountPtr@VInterfaceMemberClass@@@@PAVInterfaceMemberClass@@@Z"
  },
  {
   "address": "0x56CE00",
@@ -26860,10 +26860,10 @@
  },
  {
   "address": "0x5921C0",
-  "symbol": "?Create_Get@@YA?AV?$RefCountPtr@VStringEntryInterface@@@@PAVStringEntryInterface@@@Z",
-  "evidence": "thunk order (FS, run 2026-12-04): class StringEntryInterface (was UIStringEntryClass) lands in 7 of 8 slots, chance 2.6e-16 (proven)",
+  "symbol": "?Create_NEW@@YA?AV?$RefCountPtr@VStringEntryInterface@@@@PAVStringEntryInterface@@@Z",
+  "evidence": "thunk order (FS, run 2026-12-04): class StringEntryInterface (was UIStringEntryClass) lands in 7 of 8 slots, chance 2.6e-16 (proven); Create_NEW, not Create_Get: templfind.py propagate G20, the rule lands 19 of 23 Create_Get slots (chance 5.6e-66; N24, run 2026-12-05)",
   "kind": "function",
-  "replaces": "?Create_Get@@YA?AV?$RefCountPtr@VUIStringEntryClass@@@@PAVUIStringEntryClass@@@Z"
+  "replaces": "?Create_Get@@YA?AV?$RefCountPtr@VStringEntryInterface@@@@PAVStringEntryInterface@@@Z"
  },
  {
   "address": "0x5921F0",
@@ -28638,10 +28638,10 @@
  },
  {
   "address": "0x5D5F70",
-  "symbol": "?Create_Get@@YA?AV?$RefCountPtr@VPetitionPlayerEntryInterface@@@@PAVPetitionPlayerEntryInterface@@@Z",
-  "evidence": "thunk order (FS, run 2026-12-04): class PetitionPlayerEntryInterface (was UIPetitionPlayerEntryClass) lands in 6 of 10 slots, chance 1.4e-11 (proven)",
+  "symbol": "?Create_NEW@@YA?AV?$RefCountPtr@VPetitionPlayerEntryInterface@@@@PAVPetitionPlayerEntryInterface@@@Z",
+  "evidence": "thunk order (FS, run 2026-12-04): class PetitionPlayerEntryInterface (was UIPetitionPlayerEntryClass) lands in 6 of 10 slots, chance 1.4e-11 (proven); Create_NEW, not Create_Get: templfind.py propagate G20, the rule lands 19 of 23 Create_Get slots (chance 5.6e-66; N24, run 2026-12-05)",
   "kind": "function",
-  "replaces": "?Create_Get@@YA?AV?$RefCountPtr@VUIPetitionPlayerEntryClass@@@@PAVUIPetitionPlayerEntryClass@@@Z"
+  "replaces": "?Create_Get@@YA?AV?$RefCountPtr@VPetitionPlayerEntryInterface@@@@PAVPetitionPlayerEntryInterface@@@Z"
  },
  {
   "address": "0x5D5FA0",
@@ -31025,31 +31025,31 @@
  },
  {
   "address": "0x6A2760",
-  "symbol": "?Create_Get@@YA?AV?$RefCountPtr@VRefineryInterface@@@@PAVRefineryInterface@@@Z",
-  "evidence": "thunk order (FS, run 2026-12-04): class RefineryInterface (was UIRefineryClass) lands in 8 of 17 slots, chance 1.9e-16 (proven)",
+  "symbol": "?Create_NEW@@YA?AV?$RefCountPtr@VRefineryInterface@@@@PAVRefineryInterface@@@Z",
+  "evidence": "thunk order (FS, run 2026-12-04): class RefineryInterface (was UIRefineryClass) lands in 8 of 17 slots, chance 1.9e-16 (proven); Create_NEW, not Create_Get: templfind.py propagate G20, the rule lands 19 of 23 Create_Get slots (chance 5.6e-66; N24, run 2026-12-05)",
   "kind": "function",
-  "replaces": "?Create_Get@@YA?AV?$RefCountPtr@VUIRefineryClass@@@@PAVUIRefineryClass@@@Z"
+  "replaces": "?Create_Get@@YA?AV?$RefCountPtr@VRefineryInterface@@@@PAVRefineryInterface@@@Z"
  },
  {
   "address": "0x6A2840",
-  "symbol": "?Create_Get@@YA?AV?$RefCountPtr@VManufacturingInterface@@@@PAVManufacturingInterface@@@Z",
-  "evidence": "thunk order (FS, run 2026-12-04): class ManufacturingInterface (was UIManuClass) lands in 6 of 21 slots, chance 2.6e-10 (proven)",
+  "symbol": "?Create_NEW@@YA?AV?$RefCountPtr@VManufacturingInterface@@@@PAVManufacturingInterface@@@Z",
+  "evidence": "thunk order (FS, run 2026-12-04): class ManufacturingInterface (was UIManuClass) lands in 6 of 21 slots, chance 2.6e-10 (proven); Create_NEW, not Create_Get: templfind.py propagate G20, the rule lands 19 of 23 Create_Get slots (chance 5.6e-66; N24, run 2026-12-05)",
   "kind": "function",
-  "replaces": "?Create_Get@@YA?AV?$RefCountPtr@VUIManuClass@@@@PAVUIManuClass@@@Z"
+  "replaces": "?Create_Get@@YA?AV?$RefCountPtr@VManufacturingInterface@@@@PAVManufacturingInterface@@@Z"
  },
  {
   "address": "0x6A2920",
-  "symbol": "?Create_Get@@YA?AV?$RefCountPtr@VJobsInterface@@@@PAVJobsInterface@@@Z",
-  "evidence": "thunk order (FS, run 2026-12-04): class JobsInterface (was UIJobsClass) lands in 9 of 22 slots, chance 2.6e-18 (proven)",
+  "symbol": "?Create_NEW@@YA?AV?$RefCountPtr@VJobsInterface@@@@PAVJobsInterface@@@Z",
+  "evidence": "thunk order (FS, run 2026-12-04): class JobsInterface (was UIJobsClass) lands in 9 of 22 slots, chance 2.6e-18 (proven); Create_NEW, not Create_Get: templfind.py propagate G20, the rule lands 19 of 23 Create_Get slots (chance 5.6e-66; N24, run 2026-12-05)",
   "kind": "function",
-  "replaces": "?Create_Get@@YA?AV?$RefCountPtr@VUIJobsClass@@@@PAVUIJobsClass@@@Z"
+  "replaces": "?Create_Get@@YA?AV?$RefCountPtr@VJobsInterface@@@@PAVJobsInterface@@@Z"
  },
  {
   "address": "0x6A2990",
-  "symbol": "?Create_Get@@YA?AV?$RefCountPtr@VWebInterface@@@@PAVWebInterface@@@Z",
-  "evidence": "thunk order (FS, run 2026-12-04): class WebInterface (was Unknown65A020Class) lands in 8 of 8 slots, chance 4.6e-16 (proven)",
+  "symbol": "?Create_NEW@@YA?AV?$RefCountPtr@VWebInterface@@@@PAVWebInterface@@@Z",
+  "evidence": "thunk order (FS, run 2026-12-04): class WebInterface (was Unknown65A020Class) lands in 8 of 8 slots, chance 4.6e-16 (proven); Create_NEW, not Create_Get: templfind.py propagate G20, the rule lands 19 of 23 Create_Get slots (chance 5.6e-66; N24, run 2026-12-05)",
   "kind": "function",
-  "replaces": "?Create_Get@@YA?AV?$RefCountPtr@VUnknown65A020Class@@@@PAVUnknown65A020Class@@@Z"
+  "replaces": "?Create_Get@@YA?AV?$RefCountPtr@VWebInterface@@@@PAVWebInterface@@@Z"
  },
  {
   "address": "0x6A3D60",
@@ -31788,10 +31788,10 @@
  },
  {
   "address": "0x81D570",
-  "symbol": "?Create_Get@@YA?AV?$RefCountPtr@VGuildListInterface@@@@PAVGuildListInterface@@@Z",
-  "evidence": "thunk order (FS, run 2026-12-04): class GuildListInterface (was UIGuildListClass) lands in 7 of 12 slots, chance 8.6e-15 (proven)",
+  "symbol": "?Create_NEW@@YA?AV?$RefCountPtr@VGuildListInterface@@@@PAVGuildListInterface@@@Z",
+  "evidence": "thunk order (FS, run 2026-12-04): class GuildListInterface (was UIGuildListClass) lands in 7 of 12 slots, chance 8.6e-15 (proven); Create_NEW, not Create_Get: templfind.py propagate G20, the rule lands 19 of 23 Create_Get slots (chance 5.6e-66; N24, run 2026-12-05)",
   "kind": "function",
-  "replaces": "?Create_Get@@YA?AV?$RefCountPtr@VUIGuildListClass@@@@PAVUIGuildListClass@@@Z"
+  "replaces": "?Create_Get@@YA?AV?$RefCountPtr@VGuildListInterface@@@@PAVGuildListInterface@@@Z"
  },
  {
   "address": "0x81D5E0",
@@ -35349,10 +35349,10 @@
  },
  {
   "address": "0x56CBE0",
-  "symbol": "?Create_Get@@YA?AV?$RefCountPtr@VComboboxInterface@@@@PAVComboboxInterface@@@Z",
-  "evidence": "thunk order (NS, run 2026-12-04): class ComboboxInterface (was UIComboBoxClass) lands in 11 of 27 slots, chance 3.3e-24 over 7,682 (proven)",
+  "symbol": "?Create_NEW@@YA?AV?$RefCountPtr@VComboboxInterface@@@@PAVComboboxInterface@@@Z",
+  "evidence": "thunk order (NS, run 2026-12-04): class ComboboxInterface (was UIComboBoxClass) lands in 11 of 27 slots, chance 3.3e-24 over 7,682 (proven); Create_NEW, not Create_Get: templfind.py propagate G20, the rule lands 19 of 23 Create_Get slots (chance 5.6e-66; N24, run 2026-12-05)",
   "kind": "function",
-  "replaces": "?Create_Get@@YA?AV?$RefCountPtr@VUIComboBoxClass@@@@PAVUIComboBoxClass@@@Z"
+  "replaces": "?Create_Get@@YA?AV?$RefCountPtr@VComboboxInterface@@@@PAVComboboxInterface@@@Z"
  },
  {
   "address": "0x56CC10",

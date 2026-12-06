@@ -1,0 +1,932 @@
+# F5 (run 2026-12-05, Fable high): MainViewClass::Update 0x50F1B0, the lab specs of the round and what each measured.
+# Run from the repo root: python .work/F5/run.py .work/F5/sNN.py   (copy the pieces below to .work/F5/ first: common.py,
+# run.py, sig2.py; each spec starts with exec(open('.work/F5/common.py').read())). run.py dumps every form with
+# tools/re/lab.py and prints, per form, the raw rows, the rows in the light loop and sig2.rowsig:
+#     len2 / r2 r1 r0      offset's Length2 term order, then the three rows of frame * offset in evaluation order
+# The client is  XZY / XZY ZYX XZY ; the tree is  XZY / XZY XZY XZY  (loop 9, masked residue 4). No form reached the
+# client's rows. sig2 labels offset's three slots by address: a form that scatters offset over the frame (the
+# three-float ctor / Set forms of s10, s11, s24) is mislabelled, its "three different rows" are not real.
+#
+# What the round measured (evaluation order r2 r1 r0; "X first" = X,Z,Y, "X last" = Z,Y,X):
+#  * r2 and r1 always carry the same order; only r0 (Matrix3D's Row[0]) leaves the other two. Seen: (all X first),
+#    (r2 r1 X last, r0 X first), (r2 r1 X first, r0 X last), (all X last) and their rotations. The client has r1 alone
+#    X last. In about 4,400 natural forms and 4,000 diagnostic ones r1 never left r2.
+#  * The odd row follows Row[0] itself: not the order the rows are written in (s14 wr), not the order they are read in
+#    (s13 mul), not the components put in it (s13 set), not its W term (s25), not offset 0 of the local (s20), not
+#    direct reads of dir / side / up / frame elements (s4, s8, s23). Only a product and a Set written from a pointer to
+#    row 1 (s28, s29: bothMid) made r1 the odd row, and only under a hand-written offset test in the order Z,Y,X.
+#  * Symbol keys do not matter here: 63 extra typedefs / unused locals at six places (s16, s17), 70 empty inline calls
+#    (s15) and residue.py's 64 uniform shifts all leave the function's code unchanged.
+#  * Referenced-but-dead float locals (freed candidate numbers, reused last-in first-out) turn only the leaves created
+#    late: the colour Length2 (n = 3..7, again 24..28) and the final dir Length2 (n = 8, 9, 29, 30, 40, 41, 72, 73);
+#    never offset's sum or the rows, up to n = 90 (s18, s22, s30).
+#  * Offset's term order follows how offset is copied (member or operator[] per component, s7 / s10 / s27) and a
+#    hand-written test (s12); the frame's form (Set, ctor, ctor with a named zero, Matrix3D(false) + Set, assignment,
+#    s5 / s14 / s19) moves r2 r1 together or r0 alone.
+#  * Nearest: offset.X = light_offset.X; offset[1] = light_offset[1]; offset[2] = light_offset[2] with
+#    Matrix3D frame(false); frame.Set(...) gives  XZY / ZYX ZYX XZY , loop 6: r1 and r0 as the client, r2 (the row kept
+#    in memory) X last where the client has it first; its product operand order is the client's. Not landed: it trades
+#    one wrong row for another and Matrix3D(false) is not evidenced.
+#
+# spec      forms  kind        what                                                              rows seen
+# s1          41   natural     inline helpers for the frame / the product                        XZY x3; ZYX ZYX XZY (9)
+# s2          82   natural     loop locals declared ahead, shared variables                      XZY x3
+# s3 s4 s8         diagnostic  direct reads of offset / dir / side / up leaves                   rows never move
+# s5           3   natural     the starbase view's text (named zero, ctor)                       XZY x3, final dir Length2 X,Z,Y
+# s6         959   natural     sun / sky / ambient / fill / diffuse forms x Set / ctor           XZY x3
+# s7          64   natural     N31's b11 grid (offset per component) re-measured                 X drifts one way only
+# s9          35   natural     frame written row by row / by element / 12 floats                 XZY x3; r0 alone; all ZYX
+# s10       1727   natural     offset forms x colour forms x fill forms x frame forms            no r1-alone form
+# s11        323   natural     offset / colour read as float arrays                              no r1-alone form
+# s12        450   natural     both Length2 tests written out, every term order                  r2 r1 follow the test, r0 apart
+# s13         51   diagnostic  product rows permuted / Set components permuted                   the odd row stays Row[0]
+# s14         48   mixed       rows written in each order; Matrix3D(false / true), copy, assign  the odd row stays Row[0]
+# s15        160   diagnostic  1..70 empty inline calls ahead                                    no change at all
+# s16 s17    756   diagnostic  1..63 typedefs / unused locals at six places                      no change at all
+# s18        138   diagnostic  dead floats / dead Vector3s at five places                        colour and final dir only
+# s19        749   diagnostic  dead floats x offset forms x frame forms                          no r1-alone form
+# s20         27   diagnostic  frame inside a wrapper / over a Vector4 buffer                    the odd row stays Row[0]
+# s22        121   diagnostic  dead floats in the r0-odd context                                 rows fixed
+# s23         70   diagnostic  direct reads in the r0-odd context                                rows fixed
+# s24         19   diagnostic  (mislabelled context, see above)
+# s25         68   diagnostic  W term in none / one / all rows, pos components permuted          no change at all
+# s26        399   natural     the product statement's forms x frame forms x offset forms        no r1-alone form
+# s27        256   natural     offset per component, member or index on each side                no r1-alone form
+# s28 s29    342   diagnostic  Set and product from a pointer to row 0 / 1 / 2                   XYZ / XYZ YXZ XYZ (bothMid, hZYX)
+# s30        181   diagnostic  1..90 dead floats, base text and sibling text                     rows fixed
+# m1..m8           micro       scratch bodies: 3-term sums and dot products against leaf age     in f5_micro.py.txt
+
+# ============================== common.py ==============================
+# common pieces for F5's lab specs on MainViewClass::Update 0x50F1B0 (anchors read from the tree's text by line number)
+import os
+REPO = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))) if '__file__' in dir() else '.'
+SRC = open('app/client/mainview.cpp', encoding='latin-1').read().split('\n')
+def L(a, b=None):
+    """lines a..b (1-based, inclusive) joined with their newlines"""
+    b = b or a
+    return '\n'.join(SRC[a - 1:b]) + '\n'
+CLASS = 'MainViewClass'; FUNC = 'Update'; ADDRESS = 0x50F1B0; LENGTH = 0xE7A
+FILE = 'app/client/mainview.cpp'
+PRE = '#define private public\n#define protected public\n'
+REGIONS = {'loop': (0x50F9E0, 0x50FE60), 'r49': (0x50FD2F, 0x50FDC3)}
+COLOR = L(1053); OFFSET = L(1054); DIRDECL = L(1055); SWITCH = L(1056, 1061)
+TEST = L(1069)
+BLOCK = L(1070, 1080)          # Vector3 side ... dir = dir + frame * offset;
+NORM = L(1081)
+FRAME = L(1079); PROD = L(1080)
+CROSS = L(1070, 1078)
+assert 'Vector4 color' in COLOR and 'Vector3 offset' in OFFSET and 'frame.Set' in FRAME and 'frame * offset' in PROD and 'Length2' in TEST
+T4 = '\t\t\t\t'
+def one(text):
+    """text on one line (keeps the line count: the lab does not need it, the tree does)"""
+    return ' '.join(x.strip() for x in text.strip().split('\n'))
+
+# ============================== run.py ==============================
+"""F5: run tools/re/lab.py on a spec with every form dumped, then print per form: rows, loop rows and the x87 operand
+stream signature of the light loop (the offset slots 0x14/0x18/0x1C as X/Y/Z in fld / fmul order, the colour slots
+0x4C..0x58 as x/y/z/w): the client's is  wxyz|XYZ? ... see CLIENT below.  usage: run.py SPEC [--all]"""
+import os, re, runpy, subprocess, sys
+spec = sys.argv[1]
+tag = os.path.splitext(os.path.basename(spec))[0]
+names = ['base'] + list(runpy.run_path(spec)['FORMS'])
+log = '.work/log/F5-lab-%s.log' % tag
+for f in os.listdir('.work/lab') if os.path.isdir('.work/lab') else []:
+    if f.startswith(tag + '.') and f.endswith('.dis'):
+        os.remove(os.path.join('.work/lab', f))
+with open(log, 'w') as fh:
+    subprocess.call([sys.executable, 'tools/re/lab.py', spec, '--dump', ','.join(names)], stdout=fh, stderr=subprocess.STDOUT)
+OFF = {0x14: 'X', 0x18: 'Y', 0x1c: 'Z', 0x20: '1', 0x24: '2', 0x28: '3', 0x38: '4', 0x3c: '5', 0x40: '6', 0x5c: '7', 0x60: '8', 0x64: '9', 0x44: 'p', 0x48: 'q', 0x10: 'r', 0xcc: 'a', 0xd0: 'b', 0xd4: 'c'}
+COL = {0x4c: 'x', 0x50: 'y', 0x54: 'z', 0x58: 'w'}
+def sig(lines):
+    # from the second Get_Light_Color call (the jump table dispatch `jmp dword ptr [edi*4` marks the loop's switch)
+    out = []
+    start = None
+    for i, l in enumerate(lines):
+        if re.search(r'cmp \w+, 3$', l):
+            start = i
+    if start is None:
+        return '?'
+    # the switch of the loop is the last table jump before the frame product; take from there
+    s = ''
+    for l in lines[start:]:
+        m = re.match(r'\s*[0-9a-f]+ (fld|fmul) dword ptr \[esp \+ (0x[0-9a-f]+)\]', l)
+        if m:
+            n = int(m.group(2), 16)
+            if n in OFF:
+                s += OFF[n]
+            elif n in COL:
+                s += COL[n]
+        elif re.match(r'\s*[0-9a-f]+ fcomp', l):
+            s += '|'
+    return s
+def client_sig():
+    sys.path.insert(0, 'tools/re')
+    out = subprocess.run([sys.executable, 'tools/re/client.py', 'dis', '0x50F1B0'], capture_output=True, text=True).stdout
+    lines = [re.sub(r'^([0-9A-F]+)\s+(\w+)\s+', lambda m: '%s %s ' % (m.group(1).lower(), m.group(2)), l) for l in out.splitlines()]
+    lines = [re.sub(r'\s+;.*$', '', l).rstrip() for l in lines]
+    return sig(lines)
+sys.path.insert(0, '.work/F5')
+import sig2
+CLIENT = client_sig()
+CLIENT2 = sig2.client()
+print('client rows', CLIENT2)
+print('client sig', CLIENT)
+res = {}
+for l in open('.work/lab/%s.res.tsv' % tag):
+    p = l.split()
+    res[p[0]] = l.rstrip()
+rows = []
+for n in names:
+    p = '.work/lab/%s.%s.dis' % (tag, n)
+    if not os.path.exists(p) or n not in res:
+        continue
+    _ls = open(p).read().splitlines()
+    s = sig2.rowsig(_ls) + '   ' + sig(_ls)
+    f = res[n].split()
+    rows.append((int(f[6]) if len(f) > 6 else 0, int(f[2]), n, s))
+    os.remove(p)
+rows.sort()
+seen = {}
+show_all = '--all' in sys.argv
+out = open('.work/log/F5-sig-%s.log' % tag, 'w')
+for loop, total, n, s in rows:
+    line = '%-34s rows %4d loop %3d  %s%s' % (n, total, loop, s, '  CLIENT-STREAM' if s == CLIENT2 + '   ' + CLIENT else ('  CLIENT-ROWS' if s.startswith(CLIENT2 + ' ') else ''))
+    out.write(line + '\n')
+    key = (loop, total, s)
+    if key in seen and not show_all:
+        seen[key] += 1
+        continue
+    seen[key] = 1
+    print(line)
+print('%d forms, %d distinct (rows, sig); full table .work/log/F5-sig-%s.log' % (len(rows), len(seen), tag))
+
+# ============================== sig2.py ==============================
+"""F5: layout-independent row signature for a lab dump of Update: offset's slots are the three [esp+N] written right
+after the loop's `cmp reg, 3`; prints  len2 / r2 r1 r0  (evaluation order) from the fld / fmul references to them."""
+import re, sys, subprocess
+def rowsig(lines):
+    start = None
+    for i, l in enumerate(lines):
+        if re.search(r'cmp \w+, 3$', l):
+            start = i
+    if start is None:
+        return '?'
+    slots = []
+    for l in lines[start + 1:start + 6]:
+        m = re.search(r'mov dword ptr \[esp \+ (0x[0-9a-f]+)\], e', l)
+        if m:
+            slots.append(int(m.group(1), 16))
+    if len(slots) != 3:
+        return '?slots'
+    M = dict(zip(sorted(slots), 'XYZ'))
+    s = ''
+    for l in lines[start:]:
+        m = re.match(r'\s*[0-9a-f]+ (fld|fmul) dword ptr \[esp \+ (0x[0-9a-f]+)\]', l)
+        if m and int(m.group(2), 16) in M:
+            s += M[int(m.group(2), 16)]
+    if len(s) < 15:
+        return '?' + s
+    l2 = s[0] + s[2] + s[4]
+    return '%s / %s %s %s%s' % (l2, s[6:9], s[9:12], s[12:15], (' +' + s[15:]) if len(s) > 15 else '')
+def client():
+    out = subprocess.run([sys.executable, 'tools/re/client.py', 'dis', '0x50F1B0'], capture_output=True, text=True).stdout
+    lines = [re.sub(r'^([0-9A-F]+)\s+(\w+)\s+', lambda m: '%s %s ' % (m.group(1).lower(), m.group(2)), l) for l in out.splitlines()]
+    return rowsig([re.sub(r'\s+;.*$', '', l).rstrip() for l in lines])
+if __name__ == '__main__':
+    print(client())
+
+# ============================== s1.py ==============================
+# F5 s1: the frame / product as an inline helper (the three sites 0x50F1B0, 0x6A0590, 0x6A1C90 share the text)
+exec(open('.work/F5/common.py').read())
+CR = '''	Vector3 side;
+	Vector3::Cross_Product(Vector3(0.0f, 0.0f, 1.0f), dir, &side);
+	if (side.Length2() < 0.0001f) {
+		Vector3::Cross_Product(Vector3(0.0f, 1.0f, 1.0f), dir, &side);
+	}
+	side.Normalize();
+	Vector3 up;
+	Vector3::Cross_Product(dir, side, &up);
+	up.Normalize();
+'''
+FR = {
+ 'set': '\tMatrix3D frame;\tframe.Set(dir, side, up, Vector3(0.0f, 0.0f, 0.0f));\n',
+ 'ctz': '\tVector3 zero(0.0f, 0.0f, 0.0f);\n\tMatrix3D frame(dir, side, up, zero);\n',
+ 'ctt': '\tMatrix3D frame(dir, side, up, Vector3(0.0f, 0.0f, 0.0f));\n',
+}
+DEFS = ''
+FORMS = {}
+def add(name, helper, call, replace=BLOCK):
+    global DEFS
+    for f, ft in FR.items():
+        hn = 'H_%s_%s' % (name, f)
+        DEFS += helper.replace('HN', hn).replace('CROSS', CR).replace('FRAME', ft) + '\n'
+        FORMS['%s_%s' % (name, f)] = [(replace, T4 + call.replace('HN', hn) + '\n')]
+# flat forms first
+for f, ft in FR.items():
+    if f != 'set':
+        FORMS['flat_' + f] = [(FRAME, T4 + one(ft) + '\n')]
+add('k1', 'inline void HN(Vector3 &dir, const Vector3 &offset)\n{\nCROSSFRAME\tdir = dir + frame * offset;\n}\n', 'HN(dir, offset);')
+add('k2', 'inline void HN(Vector3 &dir, const Vector3 &offset)\n{\nCROSSFRAME\tdir = dir + frame * offset;\n\tdir.Normalize();\n}\n', 'HN(dir, offset);', BLOCK + NORM)
+add('k3', 'inline Vector3 HN(const Vector3 &dir, const Vector3 &offset)\n{\nCROSSFRAME\treturn dir + frame * offset;\n}\n', 'dir = HN(dir, offset);')
+add('k4', 'inline Vector3 HN(const Vector3 &dir, const Vector3 &offset)\n{\nCROSSFRAME\treturn frame * offset;\n}\n', 'dir = dir + HN(dir, offset);')
+add('k4b', 'inline Vector3 HN(const Vector3 &dir, const Vector3 &offset)\n{\nCROSSFRAME\treturn frame * offset;\n}\n', 'dir += HN(dir, offset);')
+add('k5', 'inline Matrix3D HN(const Vector3 &dir)\n{\nCROSSFRAME\treturn frame;\n}\n', 'dir = dir + HN(dir) * offset;')
+add('k5b', 'inline Matrix3D HN(const Vector3 &dir)\n{\nCROSSFRAME\treturn frame;\n}\n', 'Matrix3D frame = HN(dir); dir = dir + frame * offset;')
+add('k5c', 'inline Matrix3D HN(const Vector3 &dir)\n{\nCROSSFRAME\treturn frame;\n}\n', 'Matrix3D frame(HN(dir)); dir = dir + frame * offset;')
+add('k8', 'inline Vector3 HN(Vector3 dir, Vector3 offset)\n{\nCROSSFRAME\treturn dir + frame * offset;\n}\n', 'dir = HN(dir, offset);')
+add('k8b', 'inline Vector3 HN(Vector3 dir, const Vector3 &offset)\n{\nCROSSFRAME\tdir = dir + frame * offset;\n\tdir.Normalize();\n\treturn dir;\n}\n', 'dir = HN(dir, offset);', BLOCK + NORM)
+add('k9', 'inline void HN(Vector3 &dir, const Vector3 &offset)\n{\n\tif (offset.Length2() > 0.0001f) {\nCROSSFRAME\tdir = dir + frame * offset;\n\tdir.Normalize();\n\t}\n}\n', 'HN(dir, offset);', TEST + BLOCK + NORM + '\t\t\t}\n')
+add('k10', 'inline void HN(const Vector3 &dir, const Vector3 &offset, Vector3 *out)\n{\nCROSSFRAME\t*out = dir + frame * offset;\n}\n', 'HN(dir, offset, &dir);')
+# frame-only helpers writing through a reference / pointer
+DEFS += 'inline void H_k6(const Vector3 &dir, Matrix3D &frame)\n{\n' + CR + '\tframe.Set(dir, side, up, Vector3(0.0f, 0.0f, 0.0f));\n}\n'
+FORMS['k6'] = [(BLOCK, T4 + 'Matrix3D frame; H_k6(dir, frame); dir = dir + frame * offset;\n')]
+DEFS += 'inline void H_k7(const Vector3 &dir, Matrix3D *frame)\n{\n' + CR + '\tframe->Set(dir, side, up, Vector3(0.0f, 0.0f, 0.0f));\n}\n'
+FORMS['k7'] = [(BLOCK, T4 + 'Matrix3D frame; H_k7(dir, &frame); dir = dir + frame * offset;\n')]
+
+# ============================== s2.py ==============================
+# F5 s2: fill / color one variable, ambient_fill / offset one variable (the client's slots 0x4C..0x58 and 0x14..0x1C
+# hold both), loop locals declared ahead of the loop (C style) in several orders
+exec(open('.work/F5/common.py').read())
+import itertools
+VIEW = L(1047); FILL = L(1048); FTEST = L(1049); AMB = L(1050); FOR = L(1052)
+assert 'Vector4 fill' in FILL and 'ambient_fill' in AMB and 'for (int k' in FOR and 'Vector3 view' in VIEW
+T2 = '\t\t'; T3 = '\t\t\t'
+ADD = L(1062)
+assert 'bool add' in ADD
+FORMS = {}
+# one colour variable
+FORMS['col1_init'] = [(FILL, T2 + 'Vector4 color = Orbitals->Get_Light_Color(4);\n'), (FTEST, FTEST.replace('fill', 'color')), (AMB, AMB.replace('fill.', 'color.')),
+                      (COLOR, T3 + 'color = Orbitals->Get_Light_Color(k);\n')]
+FORMS['col1_decl'] = [(FILL, T2 + 'Vector4 color;\tcolor = Orbitals->Get_Light_Color(4);\n'), (FTEST, FTEST.replace('fill', 'color')), (AMB, AMB.replace('fill.', 'color.')),
+                      (COLOR, T3 + 'color = Orbitals->Get_Light_Color(k);\n')]
+# colour declared ahead, fill kept
+FORMS['col_ahead'] = [(FILL, T2 + 'Vector4 color;\t' + FILL.strip() + '\n'), (COLOR, T3 + 'color = Orbitals->Get_Light_Color(k);\n')]
+FORMS['col_ahead2'] = [(FILL, FILL[:-1] + '\tVector4 color;\n'), (COLOR, T3 + 'color = Orbitals->Get_Light_Color(k);\n')]
+FORMS['col_before_for'] = [(FOR, T2 + 'Vector4 color;\n' + FOR), (COLOR, T3 + 'color = Orbitals->Get_Light_Color(k);\n')]
+# one vector variable for the ambient fill and the offset
+for nm in ('offset',):
+    a = AMB.replace('ambient_fill', nm)
+    FORMS['off1_inblock'] = [(AMB, a.replace('Vector3 ' + nm, nm + '.Set').replace(nm + '.Set(', nm + '.Set(')), (FILL, T2 + 'Vector3 offset;\t' + FILL.strip() + '\n'),
+                             (OFFSET, T3 + 'offset = Orbitals->Get_Light_Offset(k);\n')]
+    FORMS['off1_assign'] = [(AMB, T3 + 'offset = Vector3(fill.X, fill.Y, fill.Z);\tScene->Set_Ambient_Light(offset * fill.W);\n'), (FILL, T2 + 'Vector3 offset;\t' + FILL.strip() + '\n'),
+                            (OFFSET, T3 + 'offset = Orbitals->Get_Light_Offset(k);\n')]
+    FORMS['off1_members'] = [(AMB, T3 + 'offset.X = fill.X; offset.Y = fill.Y; offset.Z = fill.Z;\tScene->Set_Ambient_Light(offset * fill.W);\n'), (FILL, T2 + 'Vector3 offset;\t' + FILL.strip() + '\n'),
+                             (OFFSET, T3 + 'offset = Orbitals->Get_Light_Offset(k);\n')]
+# offset declared ahead only
+FORMS['off_ahead'] = [(FILL, T2 + 'Vector3 offset;\t' + FILL.strip() + '\n'), (OFFSET, T3 + 'offset = Orbitals->Get_Light_Offset(k);\n')]
+FORMS['off_before_for'] = [(FOR, T2 + 'Vector3 offset;\n' + FOR), (OFFSET, T3 + 'offset = Orbitals->Get_Light_Offset(k);\n')]
+# both
+for cn, cf in (('c1', FORMS['col1_init']), ('c2', FORMS['col_before_for'])):
+    for on in ('off1_inblock', 'off1_assign', 'off_ahead', 'off_before_for'):
+        fa, fb = cf, FORMS[on]
+        # merge: anchors FILL / FOR may collide
+        d = {}
+        ok = True
+        for o, n in fa + fb:
+            if o in d:
+                # combine the two replacements of the same anchor by hand
+                if o == FILL:
+                    d[o] = T2 + 'Vector3 offset;\t' + (fa[0][1].strip() if fa[0][0] == FILL else FILL.strip()) + '\n'
+                elif o == FOR:
+                    d[o] = T2 + 'Vector4 color;\n' + T2 + 'Vector3 offset;\n' + FOR
+                else:
+                    ok = False
+            else:
+                d[o] = n
+        if ok:
+            FORMS[cn + '_' + on] = list(d.items())
+# every loop local declared ahead of the loop, in each order
+DECL = {'c': 'Vector4 color;', 'o': 'Vector3 offset;', 'd': 'Vector3 dir;', 'a': 'bool add;'}
+ASG = [(COLOR, T3 + 'color = Orbitals->Get_Light_Color(k);\n'), (OFFSET, T3 + 'offset = Orbitals->Get_Light_Offset(k);\n'), (DIRDECL, '\n'), (ADD, T3 + 'add = false;\n')]
+for n in (2, 3, 4):
+    for sub in itertools.permutations('coda', n):
+        s = ''.join(sub)
+        asg = [x for x, c in zip(ASG, 'coda') if c in sub]
+        FORMS['ahead_' + s] = [(FOR, T2 + ' '.join(DECL[c] for c in sub) + '\n' + FOR)] + asg
+for sub in ('c', 'o', 'd', 'a'):
+    asg = [x for x, c in zip(ASG, 'coda') if c in sub]
+    FORMS['ahead_' + sub] = [(FOR, T2 + DECL[sub] + '\n' + FOR)] + asg
+# the loop counter ahead
+FORMS['k_ahead'] = [(FOR, T2 + 'int k;\n' + T2 + 'for (k = 0; k < 4; k++) {\n')]
+
+# ============================== s4.py ==============================
+# F5 s4 (diagnostic only, never committed): early direct reads of the matrix leaves (dir / side / up / frame declared at the
+# loop's top), to see whether a leaf's first appearance ahead of offset's moves row 1 alone
+exec(open('.work/F5/common.py').read())
+import itertools
+PRE += 'extern float F5_P, F5_Q, F5_R;\n'
+G = ['F5_P', 'F5_Q', 'F5_R']
+SIDE = L(1070); UP = L(1076)
+T3 = '\t\t\t'
+FORMS = {}
+def rd(exprs): return ' '.join('%s = %s;' % (G[i], e) for i, e in enumerate(exprs))
+DECLS = {
+ 'dir': ([(DIRDECL, '\n')], 'Vector3 dir;'),
+ 'side': ([(SIDE, '\n')], 'Vector3 side;'),
+ 'up': ([(UP, '\n')], 'Vector3 up;'),
+ 'frame': ([(FRAME, T4 + 'frame.Set(dir, side, up, Vector3(0.0f, 0.0f, 0.0f));\n')], 'Matrix3D frame;'),
+}
+for v, (edits, decl) in DECLS.items():
+    comps = ['X', 'Y', 'Z'] if v != 'frame' else ['[0].X', '[0].Y', '[0].Z', '[1].X', '[1].Y', '[1].Z', '[2].X', '[2].Y', '[2].Z']
+    sets = [[c] for c in comps]
+    if v != 'frame':
+        sets += [list(p) for p in itertools.permutations(comps, 2)] + [list(p) for p in itertools.permutations(comps, 3)]
+    else:
+        sets += [['[1].X', '[1].Y', '[1].Z'], ['[1].Z', '[1].Y', '[1].X'], ['[0].X', '[0].Y', '[0].Z'], ['[2].X', '[2].Y', '[2].Z'], ['[0].X', '[1].X', '[2].X'], ['[0].Y', '[1].Y', '[2].Y'], ['[0].Z', '[1].Z', '[2].Z']]
+    for cs in sets:
+        nm = v + '_' + ''.join(c.replace('[', '').replace('].', '') for c in cs)
+        r = rd([(v + c) if v == 'frame' else (v + '.' + c) for c in cs])
+        FORMS['top_' + nm] = edits + [(COLOR, T3 + decl + ' ' + r + '\n' + COLOR)]
+        FORMS['mid_' + nm] = edits + [(OFFSET, T3 + decl + ' ' + r + '\n' + OFFSET)]
+    FORMS['decl_' + v] = edits + [(COLOR, T3 + decl + '\n' + COLOR)]
+
+# ============================== s5.py ==============================
+# F5 s5: the siblings' text (0x6A0590 / 0x6A1C90, both exact): a named zero and the Matrix3D constructor
+exec(open('.work/F5/common.py').read())
+FORMS = {
+ 'ctz': [(FRAME, T4 + 'Vector3 zero(0.0f, 0.0f, 0.0f); Matrix3D frame(dir, side, up, zero);\n')],
+ 'ctt': [(FRAME, T4 + 'Matrix3D frame(dir, side, up, Vector3(0.0f, 0.0f, 0.0f));\n')],
+ 'setz': [(FRAME, T4 + 'Vector3 zero(0.0f, 0.0f, 0.0f); Matrix3D frame; frame.Set(dir, side, up, zero);\n')],
+}
+
+# ============================== s6.py ==============================
+# F5 s6: cross product of member / index / named / temporary forms over the whole function (the sums' term orders
+# follow function-wide state: micro m5 showed the fill block and the colour turn offset's sums)
+exec(open('.work/F5/common.py').read())
+import itertools
+SUN = L(940, 942); SKY = L(943, 945); AMB0 = L(925); AMB5 = L(991); FILLB = L(1050); DIFF = L(1064); INT = L(1065)
+assert 'sun[0]' in SUN and 'sky.X' in SKY and 'ambient(0.5f' in AMB0 and 'ambient(0.5f' in AMB5 and 'ambient_fill' in FILLB and 'Set_Diffuse' in DIFF
+T3 = '\t\t\t'; T5 = '\t\t\t\t\t'
+AX = {
+ 'E1': {'i': [], 'm': [(SUN, T4 + 'sun.X *= SeaColor.X;\n' + T4 + 'sun.Y *= SeaColor.Y;\n' + T4 + 'sun.Z *= SeaColor.Z;\n')]},
+ 'E2': {'m': [], 'i': [(SKY, T4 + 'sky[0] *= SeaColor.X;\n' + T4 + 'sky[1] *= SeaColor.Y;\n' + T4 + 'sky[2] *= SeaColor.Z;\n')]},
+ 'E3': {'n': [], 't': [(AMB0, T4 + 'Unknown110->Set_Ambient_Light(Vector3(0.5f, 0.5f, 0.5f));\n'), (AMB5, T3 + 'Unknown110->Set_Ambient_Light(Vector3(0.5f, 0.5f, 0.5f));\n')]},
+ 'A': {'b': [],
+       't': [(FILLB, T3 + 'Scene->Set_Ambient_Light(Vector3(fill.X, fill.Y, fill.Z) * fill.W);\n')],
+       'i': [(FILLB, T3 + 'Vector3 ambient_fill(fill[0], fill[1], fill[2]);\tScene->Set_Ambient_Light(ambient_fill * fill[3]);\n')],
+       'w': [(FILLB, T3 + 'Vector3 ambient_fill(fill.X, fill.Y, fill.Z);\tScene->Set_Ambient_Light(fill.W * ambient_fill);\n')],
+       'e': [(FILLB, T3 + 'Vector3 ambient_fill(fill.X, fill.Y, fill.Z);\tambient_fill *= fill.W;\tScene->Set_Ambient_Light(ambient_fill);\n')]},
+ 'C': {'b': [],
+       'n': [(DIFF, T4 + 'Vector3 diffuse(color.X, color.Y, color.Z);\tUnknown144[k]->Set_Diffuse(diffuse);\n')],
+       'i': [(DIFF, T4 + 'Unknown144[k]->Set_Diffuse(Vector3(color[0], color[1], color[2]));\n'), (INT, T4 + 'Unknown144[k]->Set_Intensity(color[3]);\n')]},
+ 'M': {'s': [], 'z': [(FRAME, T4 + 'Vector3 zero(0.0f, 0.0f, 0.0f); Matrix3D frame(dir, side, up, zero);\n')]},
+ 'O': {'l': [], 'a': [(OFFSET, T3 + 'Vector3 offset;\toffset = Orbitals->Get_Light_Offset(k);\n')]},
+ 'K': {'l': [], 'a': [(COLOR, T3 + 'Vector4 color;\tcolor = Orbitals->Get_Light_Color(k);\n')]},
+}
+FORMS = {}
+names = list(AX)
+for combo in itertools.product(*[AX[a].items() for a in names]):
+    nm = '_'.join(a + v for a, (v, _) in zip(names, combo))
+    ed = [e for _, (_, es) in zip(names, combo) for e in es]
+    if ed:
+        FORMS[nm] = ed
+
+# ============================== s7.py ==============================
+# F5 s7: N31's b11 grid again through the stream signature (offset copied per component from a named const reference,
+# member or index access per component, each order), plus the constructor / Set with mixed arguments
+exec(open('.work/F5/common.py').read())
+import itertools
+T3 = '\t\t\t'
+R = 'const Vector3 &light_offset = Orbitals->Get_Light_Offset(k);\t'
+FORMS = {}
+C = 'XYZ'
+def asg(i, acc):
+    return ('offset.%s = light_offset.%s;' % (C[i], C[i])) if acc == 'm' else ('offset[%d] = light_offset[%d];' % (i, i))
+for order in itertools.permutations(range(3)):
+    for accs in itertools.product('mi', repeat=3):
+        FORMS['g%s_%s' % (''.join(C[i] for i in order), ''.join(accs))] = [(OFFSET, T3 + R + 'Vector3 offset;\t' + ' '.join(asg(i, accs[i]) for i in order) + '\n')]
+for accs in itertools.product('mi', repeat=3):
+    args = ', '.join(('light_offset.%s' % C[i]) if accs[i] == 'm' else ('light_offset[%d]' % i) for i in range(3))
+    FORMS['ctor_' + ''.join(accs)] = [(OFFSET, T3 + R + 'Vector3 offset(' + args + ');\n')]
+    FORMS['set_' + ''.join(accs)] = [(OFFSET, T3 + R + 'Vector3 offset;\toffset.Set(' + args + ');\n')]
+
+# ============================== s8.py ==============================
+# F5 s8 (diagnostic only, never committed): direct reads of dir / side / up after their Normalize (the load nodes the
+# frame rows use), to see whether the age of a row's matrix leaf moves that row alone
+exec(open('.work/F5/common.py').read())
+import itertools
+PRE += 'extern float F5_P, F5_Q, F5_R;\n'
+G = ['F5_P', 'F5_Q', 'F5_R']
+DN = L(1068); SIDE = L(1070); SN = L(1075); UN = L(1078)
+assert 'dir.Normalize' in DN and 'side.Normalize' in SN and 'up.Normalize' in UN
+T3 = '\t\t\t'
+FORMS = {}
+def rd(v, cs): return ' '.join('%s = %s.%s;' % (G[i], v, c) for i, c in enumerate(cs))
+seqs = [''.join(p) for n in (1, 2, 3) for p in itertools.permutations('XYZ', n)]
+for cs in seqs:
+    FORMS['dn_' + cs] = [(DN + TEST, DN + T3 + rd('dir', cs) + '\n' + TEST)]
+    FORMS['dt_' + cs] = [(SIDE, T4 + rd('dir', cs) + '\n' + SIDE)]
+    FORMS['sn_' + cs] = [(SN, SN + T4 + rd('side', cs) + '\n')]
+    FORMS['un_' + cs] = [(UN, UN + T4 + rd('up', cs) + '\n')]
+
+# ============================== s9.py ==============================
+# F5 s9: how the frame is written (rows through Vector4::Set / elements / the 12-float forms, each row order), through
+# the stream signature: does the matrix side move one row's sum
+exec(open('.work/F5/common.py').read())
+import itertools
+FORMS = {}
+V = ['dir', 'side', 'up']
+C = 'XYZ'
+def rowset(i, acc):
+    if acc == 'i':
+        return 'frame[%d].Set(dir[%d], side[%d], up[%d], 0.0f);' % (i, i, i, i)
+    if acc == 'm':
+        return 'frame[%d].Set(dir.%s, side.%s, up.%s, 0.0f);' % (i, C[i], C[i], C[i])
+    if acc == 'e':
+        return ' '.join('frame[%d][%d] = %s[%d];' % (i, j, V[j], i) for j in range(3)) + ' frame[%d][3] = 0.0f;' % i
+    if acc == 'f':
+        return ' '.join('frame[%d].%s = %s.%s;' % (i, C[j], V[j], C[i]) for j in range(3)) + ' frame[%d].W = 0.0f;' % i
+    if acc == 'b':
+        return 'frame[%d].Set(dir[%d], side[%d], up[%d], 0.0f);' % (i, i, i, i)
+for acc in 'imefb':
+    for order in itertools.permutations(range(3)):
+        FORMS['rows_%s_%s' % (acc, ''.join(map(str, order)))] = [(FRAME, T4 + 'Matrix3D frame;\t' + ' '.join(rowset(i, acc) for i in order) + '\n')]
+A12 = ', '.join('%s.%s' % (V[j], C[i]) if j < 3 else '0.0f' for i in range(3) for j in range(4))
+FORMS['ctor12'] = [(FRAME, T4 + 'Matrix3D frame(' + A12 + ');\n')]
+FORMS['set12'] = [(FRAME, T4 + 'Matrix3D frame;\tframe.Set(' + A12 + ');\n')]
+A12i = ', '.join('%s[%d]' % (V[j], i) if j < 3 else '0.0f' for i in range(3) for j in range(4))
+FORMS['ctor12i'] = [(FRAME, T4 + 'Matrix3D frame(' + A12i + ');\n')]
+FORMS['set12i'] = [(FRAME, T4 + 'Matrix3D frame;\tframe.Set(' + A12i + ');\n')]
+FORMS['mat3'] = [(FRAME, T4 + 'Matrix3D frame;\tframe.Set(Matrix3(dir, side, up), Vector3(0.0f, 0.0f, 0.0f));\n')]
+
+# ============================== s10.py ==============================
+# F5 s10: cross of offset copy forms x colour copy forms x fill block forms x frame form, by the row signature
+exec(open('.work/F5/common.py').read())
+import itertools
+T3 = '\t\t\t'
+FILLB = L(1050)
+RO = 'const Vector3 &light_offset = Orbitals->Get_Light_Offset(k);\t'
+RC = 'const Vector4 &light_color = Orbitals->Get_Light_Color(k);\t'
+C3 = 'XYZ'; C4 = 'XYZW'
+def oasg(i, acc): return ('offset.%s = light_offset.%s;' % (C3[i], C3[i])) if acc == 'm' else ('offset[%d] = light_offset[%d];' % (i, i))
+def casg(i, acc): return ('color.%s = light_color.%s;' % (C4[i], C4[i])) if acc == 'm' else ('color[%d] = light_color[%d];' % (i, i))
+OFF = {'b': [], 'a': [(OFFSET, T3 + 'Vector3 offset;\toffset = Orbitals->Get_Light_Offset(k);\n')],
+       'c': [(OFFSET, T3 + RO + 'Vector3 offset(light_offset.X, light_offset.Y, light_offset.Z);\n')],
+       's': [(OFFSET, T3 + RO + 'Vector3 offset;\toffset.Set(light_offset.X, light_offset.Y, light_offset.Z);\n')]}
+for accs in itertools.product('mi', repeat=3):
+    if ''.join(accs) != 'iii':
+        OFF['g' + ''.join(accs)] = [(OFFSET, T3 + RO + 'Vector3 offset;\t' + ' '.join(oasg(i, accs[i]) for i in range(3)) + '\n')]
+for order in list(itertools.permutations(range(3)))[1:]:
+    OFF['o' + ''.join(C3[i] for i in order)] = [(OFFSET, T3 + RO + 'Vector3 offset;\t' + ' '.join(oasg(i, 'm') for i in order) + '\n')]
+COL = {'b': [], 'a': [(COLOR, T3 + 'Vector4 color;\tcolor = Orbitals->Get_Light_Color(k);\n')]}
+for accs in itertools.product('mi', repeat=4):
+    COL['g' + ''.join(accs)] = [(COLOR, T3 + RC + 'Vector4 color;\t' + ' '.join(casg(i, accs[i]) for i in range(4)) + '\n')]
+FIL = {'b': [], 't': [(FILLB, T3 + 'Scene->Set_Ambient_Light(Vector3(fill.X, fill.Y, fill.Z) * fill.W);\n')],
+       'i': [(FILLB, T3 + 'Vector3 ambient_fill(fill[0], fill[1], fill[2]);\tScene->Set_Ambient_Light(ambient_fill * fill[3]);\n')]}
+MAT = {'s': [], 'z': [(FRAME, T4 + 'Vector3 zero(0.0f, 0.0f, 0.0f); Matrix3D frame(dir, side, up, zero);\n')]}
+FORMS = {}
+for (on, o), (cn, c), (fn, f), (mn, m) in itertools.product(OFF.items(), COL.items(), FIL.items(), MAT.items()):
+    e = o + c + f + m
+    if e:
+        FORMS['O%s_C%s_F%s_M%s' % (on, cn, fn, mn)] = e
+
+# ============================== s11.py ==============================
+# F5 s11: offset / colour read as float arrays (the accessor's result as const float *: Vector3(const float[3]),
+# element reads through a float pointer), x frame form x fill form
+exec(open('.work/F5/common.py').read())
+import itertools
+T3 = '\t\t\t'
+FILLB = L(1050); FILL = L(1048)
+PO = 'const float *po = (const float *)&Orbitals->Get_Light_Offset(k);\t'
+PC = 'const float *pc = (const float *)&Orbitals->Get_Light_Color(k);\t'
+OFF = {
+ 'b': [],
+ 'fa': [(OFFSET, T3 + 'Vector3 offset((const float *)&Orbitals->Get_Light_Offset(k));\n')],
+ 'fp': [(OFFSET, T3 + PO + 'Vector3 offset(po);\n')],
+ 'fas': [(OFFSET, T3 + PO + 'Vector3 offset;\toffset = Vector3(po);\n')],
+ 'fe': [(OFFSET, T3 + PO + 'Vector3 offset(po[0], po[1], po[2]);\n')],
+ 'fm': [(OFFSET, T3 + PO + 'Vector3 offset;\toffset.X = po[0]; offset.Y = po[1]; offset.Z = po[2];\n')],
+ 'fi': [(OFFSET, T3 + PO + 'Vector3 offset;\toffset[0] = po[0]; offset[1] = po[1]; offset[2] = po[2];\n')],
+ 'fs': [(OFFSET, T3 + PO + 'Vector3 offset;\toffset.Set(po[0], po[1], po[2]);\n')],
+ 'fd': [(OFFSET, T3 + PO + 'Vector3 offset;\toffset.X = *po; offset.Y = *(po + 1); offset.Z = *(po + 2);\n')],
+}
+COL = {
+ 'b': [],
+ 'fa': [(COLOR, T3 + 'Vector4 color((const float *)&Orbitals->Get_Light_Color(k));\n')],
+ 'fp': [(COLOR, T3 + PC + 'Vector4 color(pc);\n')],
+ 'fe': [(COLOR, T3 + PC + 'Vector4 color(pc[0], pc[1], pc[2], pc[3]);\n')],
+ 'fm': [(COLOR, T3 + PC + 'Vector4 color;\tcolor.X = pc[0]; color.Y = pc[1]; color.Z = pc[2]; color.W = pc[3];\n')],
+ 'fs': [(COLOR, T3 + PC + 'Vector4 color;\tcolor.Set(pc[0], pc[1], pc[2], pc[3]);\n')],
+}
+FIL = {'b': [], 'f': [(FILL, '\t\tVector4 fill((const float *)&Orbitals->Get_Light_Color(4));\n')],
+       't': [(FILLB, T3 + 'Scene->Set_Ambient_Light(Vector3(fill.X, fill.Y, fill.Z) * fill.W);\n')]}
+MAT = {'s': [], 'z': [(FRAME, T4 + 'Vector3 zero(0.0f, 0.0f, 0.0f); Matrix3D frame(dir, side, up, zero);\n')]}
+FORMS = {}
+for (on, o), (cn, c), (fn, f), (mn, m) in itertools.product(OFF.items(), COL.items(), FIL.items(), MAT.items()):
+    e = o + c + f + m
+    if e:
+        FORMS['O%s_C%s_F%s_M%s' % (on, cn, fn, mn)] = e
+
+# ============================== s12.py ==============================
+# F5 s12: the two Length2 tests written out by hand (direct member references order the sums: micro m2), each term order,
+# x frame form
+exec(open('.work/F5/common.py').read())
+import itertools
+T3 = '\t\t\t'
+CTEST = L(1063)
+assert 'color.Length2()' in CTEST
+FTEST = L(1049)
+assert 'fill.Length2()' in FTEST
+def hand(v, comps):
+    return ' + '.join('%s.%s * %s.%s' % (v, c, v, c) for c in comps)
+OT = {'b': []}
+for p in itertools.permutations('XYZ'):
+    OT['h' + ''.join(p)] = [(TEST, TEST.replace('offset.Length2()', hand('offset', p)))]
+OT['dot'] = [(TEST, TEST.replace('offset.Length2()', 'Vector3::Dot_Product(offset, offset)'))]
+OT['dotop'] = [(TEST, TEST.replace('offset.Length2()', 'offset * offset'))]
+CT = {'b': []}
+for p in itertools.permutations('XYZW'):
+    CT['h' + ''.join(p)] = [(CTEST, CTEST.replace('color.Length2()', hand('color', p)))]
+MAT = {'s': [], 'z': [(FRAME, T4 + 'Vector3 zero(0.0f, 0.0f, 0.0f); Matrix3D frame(dir, side, up, zero);\n')]}
+FORMS = {}
+for (on, o), (cn, c), (mn, m) in itertools.product(OT.items(), CT.items(), MAT.items()):
+    e = o + c + m
+    if e:
+        FORMS['T%s_C%s_M%s' % (on, cn, mn)] = e
+
+# ============================== s13.py ==============================
+# F5 s13 (diagnostic, not natural): which row is the odd one follows what? custom product (rows permuted across the
+# Vector3 ctor's arguments) and custom Set (components permuted across the rows) in three contexts
+exec(open('.work/F5/common.py').read())
+import itertools
+T3 = '\t\t\t'
+RO = 'const Vector3 &light_offset = Orbitals->Get_Light_Offset(k);\t'
+def row(i): return '(A[%d].X*a.X + A[%d].Y*a.Y + A[%d].Z*a.Z + A[%d].W)' % (i, i, i, i)
+for p in itertools.permutations(range(3)):
+    n = ''.join(map(str, p))
+    PRE += 'inline Vector3 F5_Mul_%s(const Matrix3D &A, const Vector3 &a) { return Vector3(%s, %s, %s); }\n' % (n, row(p[0]), row(p[1]), row(p[2]))
+    PRE += 'inline void F5_Set_%s(Matrix3D &m, const Vector3 &x, const Vector3 &y, const Vector3 &z, const Vector3 &pos) { m[0].Set(x[%d],y[%d],z[%d],pos[%d]); m[1].Set(x[%d],y[%d],z[%d],pos[%d]); m[2].Set(x[%d],y[%d],z[%d],pos[%d]); }\n' % ((n,) + (p[0],) * 4 + (p[1],) * 4 + (p[2],) * 4)
+CTX = {'base': [],
+       'gmii': [(OFFSET, T3 + RO + 'Vector3 offset;\toffset.X = light_offset.X; offset[1] = light_offset[1]; offset[2] = light_offset[2];\n')],
+       'hZYX': [(TEST, TEST.replace('offset.Length2()', 'offset.Z * offset.Z + offset.Y * offset.Y + offset.X * offset.X'))],
+       'hXZY': [(TEST, TEST.replace('offset.Length2()', 'offset.X * offset.X + offset.Z * offset.Z + offset.Y * offset.Y'))]}
+FORMS = {}
+for cn, c in CTX.items():
+    if c:
+        FORMS['%s_lib' % cn] = c
+    for p in itertools.permutations(range(3)):
+        n = ''.join(map(str, p))
+        FORMS['%s_mul%s' % (cn, n)] = c + [(PROD, T4 + 'dir = dir + F5_Mul_%s(frame, offset);\n' % n)]
+        FORMS['%s_set%s' % (cn, n)] = c + [(FRAME, T4 + 'Matrix3D frame;\tF5_Set_%s(frame, dir, side, up, Vector3(0.0f, 0.0f, 0.0f));\n' % n)]
+
+# ============================== s14.py ==============================
+# F5 s14: (diagnostic) the odd row against the order the rows are written in; (natural) Matrix3D frame(1) / Make_Identity
+exec(open('.work/F5/common.py').read())
+import itertools
+T3 = '\t\t\t'
+RO = 'const Vector3 &light_offset = Orbitals->Get_Light_Offset(k);\t'
+for p in itertools.permutations(range(3)):
+    n = ''.join(map(str, p))
+    PRE += 'inline void F5_Wr_%s(Matrix3D &m, const Vector3 &x, const Vector3 &y, const Vector3 &z, const Vector3 &pos) { %s }\n' % (n, ' '.join('m[%d].Set(x[%d],y[%d],z[%d],pos[%d]);' % (i, i, i, i, i) for i in p))
+CTX = {'base': [],
+       'gmii': [(OFFSET, T3 + RO + 'Vector3 offset;\toffset.X = light_offset.X; offset[1] = light_offset[1]; offset[2] = light_offset[2];\n')],
+       'hZYX': [(TEST, TEST.replace('offset.Length2()', 'offset.Z * offset.Z + offset.Y * offset.Y + offset.X * offset.X'))]}
+Z = 'Vector3(0.0f, 0.0f, 0.0f)'
+NAT = {
+ 'id1set': 'Matrix3D frame(true); frame.Make_Identity();\tframe.Set(dir, side, up, %s);' % Z,
+ 'idtset': 'Matrix3D frame(true);\tframe.Set(dir, side, up, %s);' % Z,
+ 'mkidset': 'Matrix3D frame;\tframe.Make_Identity();\tframe.Set(dir, side, up, %s);' % Z,
+ 'id0set': 'Matrix3D frame(false);\tframe.Set(dir, side, up, %s);' % Z,
+ 'copyctor': 'Matrix3D frame = Matrix3D(dir, side, up, %s);' % Z,
+ 'ctor': 'Matrix3D frame(dir, side, up, %s);' % Z,
+ 'assign': 'Matrix3D frame;\tframe = Matrix3D(dir, side, up, %s);' % Z,
+ 'id1assign': 'Matrix3D frame(true);\tframe = Matrix3D(dir, side, up, %s);' % Z,
+ 'settr': 'Matrix3D frame;\tframe.Set(dir, side, up, %s);\tframe.Set_Translation(%s);' % (Z, Z),
+ 'postr': 'Matrix3D frame(%s);\tframe.Set(dir, side, up, %s);' % (Z, Z),
+}
+FORMS = {}
+for cn, c in CTX.items():
+    for p in itertools.permutations(range(3)):
+        n = ''.join(map(str, p))
+        FORMS['%s_wr%s' % (cn, n)] = c + [(FRAME, T4 + 'Matrix3D frame;\tF5_Wr_%s(frame, dir, side, up, %s);\n' % (n, Z))]
+    for nn, t in NAT.items():
+        FORMS['%s_%s' % (cn, nn)] = c + [(FRAME, T4 + t + '\n')]
+
+# ============================== s15.py ==============================
+# F5 s15 (diagnostic): n empty inline calls (one int parameter each) ahead of the frame / ahead of offset / ahead of the
+# product: do the rows rotate with the number of inline parameter symbols created ahead?
+exec(open('.work/F5/common.py').read())
+T3 = '\t\t\t'
+PRE += 'inline void F5_Nop(int a) {}\n'
+FORMS = {}
+for n in range(1, 71):
+    FORMS['fr%02d' % n] = [(FRAME, T4 + 'F5_Nop(k); ' * n + '\n' + FRAME)]
+    FORMS['of%02d' % n] = [(OFFSET, T3 + 'F5_Nop(k); ' * n + '\n' + OFFSET)]
+for n in range(1, 21):
+    FORMS['pr%02d' % n] = [(PROD, T4 + 'F5_Nop(k); ' * n + '\n' + PROD)]
+
+# ============================== s16.py ==============================
+# F5 s16 (diagnostic): n extra symbol keys (typedefs: 1 key each) at six places: ahead of the function (after the
+# includes), and inside it ahead of colour / offset / dir / side / frame. A local key shift, unlike residue.py's uniform one.
+exec(open('.work/F5/common.py').read())
+T3 = '\t\t\t'
+SIDE = L(1070)
+assert 'Vector3 side;' in SIDE
+VIEW = L(1047)
+assert 'Vector3 view' in VIEW
+BASEPRE = PRE
+FORMS = {}
+def tds(tag, n): return ' '.join('typedef int F5_%s_%d;' % (tag, i) for i in range(n))
+for n in range(1, 64):
+    FORMS['view%02d' % n] = [(VIEW, '\t\t' + tds('v', n) + '\n' + VIEW)]
+    FORMS['color%02d' % n] = [(COLOR, T3 + tds('c', n) + '\n' + COLOR)]
+    FORMS['offset%02d' % n] = [(OFFSET, T3 + tds('o', n) + '\n' + OFFSET)]
+    FORMS['dir%02d' % n] = [(DIRDECL, T3 + tds('d', n) + '\n' + DIRDECL)]
+    FORMS['side%02d' % n] = [(SIDE, T4 + tds('s', n) + '\n' + SIDE)]
+    FORMS['frame%02d' % n] = [(FRAME, T4 + tds('f', n) + '\n' + FRAME)]
+
+# ============================== s17.py ==============================
+# F5 s17 (diagnostic): as s16 with unused int locals (1 key each, workflow.md 3.4) at view / colour / offset / dir / side /
+# frame, and extern declarations at the function's top
+exec(open('.work/F5/common.py').read())
+T3 = '\t\t\t'
+SIDE = L(1070)
+VIEW = L(1047)
+FORMS = {}
+def loc(tag, n): return ' '.join('int f5_%s_%d;' % (tag, i) for i in range(n))
+def ext(tag, n): return ' '.join('extern int F5_%s_%d;' % (tag, i) for i in range(n))
+for n in range(1, 64):
+    FORMS['view%02d' % n] = [(VIEW, '\t\t' + loc('v', n) + '\n' + VIEW)]
+    FORMS['color%02d' % n] = [(COLOR, T3 + loc('c', n) + '\n' + COLOR)]
+    FORMS['offset%02d' % n] = [(OFFSET, T3 + loc('o', n) + '\n' + OFFSET)]
+    FORMS['dir%02d' % n] = [(DIRDECL, T3 + loc('d', n) + '\n' + DIRDECL)]
+    FORMS['side%02d' % n] = [(SIDE, T4 + loc('s', n) + '\n' + SIDE)]
+    FORMS['frame%02d' % n] = [(FRAME, T4 + loc('f', n) + '\n' + FRAME)]
+
+# ============================== s18.py ==============================
+# F5 s18 (diagnostic): n referenced-but-dead locals (candidates the optimizer frees) at five places: floats set to a
+# constant, floats copied from a live value, dead Vector3s
+exec(open('.work/F5/common.py').read())
+T3 = '\t\t\t'
+SIDE = L(1070)
+VIEW = L(1047)
+FORMS = {}
+def fl(tag, n): return ' '.join('float f5_%s_%d = 0.0f;' % (tag, i) for i in range(n))
+def fk(tag, n): return ' '.join('float f5_%s_%d = (float)k;' % (tag, i) for i in range(n))
+def v3(tag, n): return ' '.join('Vector3 f5_%s_%d(0.0f, 0.0f, 0.0f);' % (tag, i) for i in range(n))
+PL = {'view': (VIEW, '\t\t'), 'color': (COLOR, T3), 'offset': (OFFSET, T3), 'side': (SIDE, T4), 'frame': (FRAME, T4)}
+for pn, (anchor, ind) in PL.items():
+    for n in range(1, 13):
+        FORMS['%s_fl%02d' % (pn, n)] = [(anchor, ind + fl(pn, n) + '\n' + anchor)]
+        if pn != 'view':
+            FORMS['%s_fk%02d' % (pn, n)] = [(anchor, ind + fk(pn, n) + '\n' + anchor)]
+    for n in range(1, 7):
+        FORMS['%s_v3%02d' % (pn, n)] = [(anchor, ind + v3(pn, n) + '\n' + anchor)]
+
+# ============================== s19.py ==============================
+# F5 s19 (diagnostic): n dead float locals ahead of the loop (freed candidate numbers, reused last-in first-out by the
+# leaves created late) x offset copy forms x frame forms: can the freed count put row 1 alone out of step?
+exec(open('.work/F5/common.py').read())
+import itertools
+T3 = '\t\t\t'
+VIEW = L(1047)
+RO = 'const Vector3 &light_offset = Orbitals->Get_Light_Offset(k);\t'
+C3 = 'XYZ'
+def oasg(i, acc): return ('offset.%s = light_offset.%s;' % (C3[i], C3[i])) if acc == 'm' else ('offset[%d] = light_offset[%d];' % (i, i))
+OFF = {'b': [], 'a': [(OFFSET, T3 + 'Vector3 offset;\toffset = Orbitals->Get_Light_Offset(k);\n')],
+       'c': [(OFFSET, T3 + RO + 'Vector3 offset(light_offset.X, light_offset.Y, light_offset.Z);\n')]}
+for accs in itertools.product('mi', repeat=3):
+    if ''.join(accs) != 'iii':
+        OFF['g' + ''.join(accs)] = [(OFFSET, T3 + RO + 'Vector3 offset;\t' + ' '.join(oasg(i, accs[i]) for i in range(3)) + '\n')]
+Z = 'Vector3(0.0f, 0.0f, 0.0f)'
+MAT = {'s': [], 'f': [(FRAME, T4 + 'Matrix3D frame(false);\tframe.Set(dir, side, up, %s);\n' % Z)],
+       'z': [(FRAME, T4 + 'Vector3 zero(0.0f, 0.0f, 0.0f); Matrix3D frame(dir, side, up, zero);\n')],
+       'c': [(FRAME, T4 + 'Matrix3D frame(dir, side, up, %s);\n' % Z)],
+       'a': [(FRAME, T4 + 'Matrix3D frame;\tframe = Matrix3D(dir, side, up, %s);\n' % Z)]}
+FORMS = {}
+for (on, o), (mn, m), n in itertools.product(OFF.items(), MAT.items(), range(0, 15)):
+    e = o + m + ([(VIEW, '\t\t' + ' '.join('float f5_%d = 0.0f;' % i for i in range(n)) + '\n' + VIEW)] if n else [])
+    if e:
+        FORMS['O%s_M%s_n%02d' % (on, mn, n)] = e
+
+# ============================== s20.py ==============================
+# F5 s20 (diagnostic): is the odd row the one at offset 0 of its symbol? the frame inside a wrapper / over a Vector4
+# buffer so that row 0, row 1, row 2 or none sits at the symbol's offset 0
+exec(open('.work/F5/common.py').read())
+T3 = '\t\t\t'
+RO = 'const Vector3 &light_offset = Orbitals->Get_Light_Offset(k);\t'
+PRE += 'struct F5_W1 { Matrix3D m; };\nstruct F5_W2 { Vector4 pad; Matrix3D m; };\n'
+Z = 'Vector3(0.0f, 0.0f, 0.0f)'
+CTX = {'base': [],
+       'gmii': [(OFFSET, T3 + RO + 'Vector3 offset;\toffset.X = light_offset.X; offset[1] = light_offset[1]; offset[2] = light_offset[2];\n')],
+       'hZYX': [(TEST, TEST.replace('offset.Length2()', 'offset.Z * offset.Z + offset.Y * offset.Y + offset.X * offset.X'))],
+       'hYZX': [(TEST, TEST.replace('offset.Length2()', 'offset.Y * offset.Y + offset.Z * offset.Z + offset.X * offset.X'))]}
+W = {'lib': None,
+     'w1': ('F5_W1 w;\tw.m.Set(dir, side, up, %s);' % Z, 'dir = dir + w.m * offset;'),
+     'w2': ('F5_W2 w;\tw.m.Set(dir, side, up, %s);' % Z, 'dir = dir + w.m * offset;'),
+     'b0': ('Vector4 buf[4];\tMatrix3D &frame = *(Matrix3D *)buf;\tframe.Set(dir, side, up, %s);' % Z, None),
+     'bp1': ('Vector4 buf[4];\tMatrix3D &frame = *(Matrix3D *)(buf + 1);\tframe.Set(dir, side, up, %s);' % Z, None),
+     'bm1': ('Vector4 buf[4];\tMatrix3D &frame = *(Matrix3D *)(buf - 1);\tframe.Set(dir, side, up, %s);' % Z, None),
+     'bm2': ('Vector4 buf[4];\tMatrix3D &frame = *(Matrix3D *)(buf - 2);\tframe.Set(dir, side, up, %s);' % Z, None)}
+FORMS = {}
+for cn, c in CTX.items():
+    for wn, w in W.items():
+        e = list(c)
+        if w:
+            e.append((FRAME, T4 + w[0] + '\n'))
+            if w[1]:
+                e.append((PROD, T4 + w[1] + '\n'))
+        if e:
+            FORMS['%s_%s' % (cn, wn)] = e
+
+# ============================== s22.py ==============================
+# F5 s22 (diagnostic): the r0-odd context (hand-written offset test Y,Z,X) x n dead floats at five places: does the freed
+# count move the odd row?
+exec(open('.work/F5/common.py').read())
+T3 = '\t\t\t'
+SIDE = L(1070)
+VIEW = L(1047)
+H = [(TEST, TEST.replace('offset.Length2()', 'offset.Y * offset.Y + offset.Z * offset.Z + offset.X * offset.X'))]
+FORMS = {'h': H}
+def fl(tag, n): return ' '.join('float f5_%s_%d = 0.0f;' % (tag, i) for i in range(n))
+PL = {'view': (VIEW, '\t\t'), 'color': (COLOR, T3), 'offset': (OFFSET, T3), 'side': (SIDE, T4), 'frame': (FRAME, T4)}
+for pn, (anchor, ind) in PL.items():
+    for n in range(1, 25):
+        FORMS['h_%s%02d' % (pn, n)] = H + [(anchor, ind + fl(pn, n) + '\n' + anchor)]
+
+# ============================== s23.py ==============================
+# F5 s23 (diagnostic only): in the r0-odd context, direct reads of dir / side / up after their Normalize and of the
+# frame's elements after Set: does a direct reference move the odd row?
+exec(open('.work/F5/common.py').read())
+import itertools
+PRE += 'extern float F5_P, F5_Q, F5_R;\n'
+G = ['F5_P', 'F5_Q', 'F5_R']
+DN = L(1068); SIDE = L(1070); SN = L(1075); UN = L(1078)
+T3 = '\t\t\t'
+H = [(TEST, TEST.replace('offset.Length2()', 'offset.Y * offset.Y + offset.Z * offset.Z + offset.X * offset.X'))]
+FORMS = {'h': H}
+def rd(v, cs): return ' '.join('%s = %s.%s;' % (G[i], v, c) for i, c in enumerate(cs))
+seqs = [''.join(p) for n in (1, 2, 3) for p in itertools.permutations('XYZ', n)]
+for cs in seqs:
+    FORMS['h_dt_' + cs] = H + [(SIDE, T4 + rd('dir', cs) + '\n' + SIDE)]
+    FORMS['h_sn_' + cs] = H + [(SN, SN + T4 + rd('side', cs) + '\n')]
+    FORMS['h_un_' + cs] = H + [(UN, UN + T4 + rd('up', cs) + '\n')]
+for i in range(3):
+    for j in range(3):
+        FORMS['h_fa_%d%d' % (i, j)] = H + [(FRAME, FRAME + T4 + 'F5_P = frame[%d][%d];\n' % (i, j))]
+        FORMS['h_fb_%d%d' % (i, j)] = H + [(PROD, PROD + T4 + 'F5_P = frame[%d][%d];\n' % (i, j))]
+    FORMS['h_frow_%d' % i] = H + [(FRAME, FRAME + T4 + 'F5_P = frame[%d][0]; F5_Q = frame[%d][1]; F5_R = frame[%d][2];\n' % (i, i, i))]
+    FORMS['h_fcol_%d' % i] = H + [(FRAME, FRAME + T4 + 'F5_P = frame[0][%d]; F5_Q = frame[1][%d]; F5_R = frame[2][%d];\n' % (i, i, i))]
+
+# ============================== s25.py ==============================
+# F5 s25 (diagnostic): does the odd row come from the row's W term (the fourth operand of the sum, folded to nothing)?
+# custom products with W in none / one / all rows, custom Sets with pos components permuted or literal zeros per row
+exec(open('.work/F5/common.py').read())
+import itertools
+T3 = '\t\t\t'
+RO = 'const Vector3 &light_offset = Orbitals->Get_Light_Offset(k);\t'
+def row(i, w): return '(A[%d].X*a.X + A[%d].Y*a.Y + A[%d].Z*a.Z%s)' % (i, i, i, (' + A[%d].W' % i) if w else '')
+for ws in itertools.product((0, 1), repeat=3):
+    n = ''.join(map(str, ws))
+    PRE += 'inline Vector3 F5_MulW_%s(const Matrix3D &A, const Vector3 &a) { return Vector3(%s, %s, %s); }\n' % (n, row(0, ws[0]), row(1, ws[1]), row(2, ws[2]))
+for p in itertools.permutations(range(3)):
+    n = ''.join(map(str, p))
+    PRE += 'inline void F5_SetP_%s(Matrix3D &m, const Vector3 &x, const Vector3 &y, const Vector3 &z, const Vector3 &pos) { m[0].Set(x[0],y[0],z[0],pos[%d]); m[1].Set(x[1],y[1],z[1],pos[%d]); m[2].Set(x[2],y[2],z[2],pos[%d]); }\n' % ((n,) + p)
+for ws in itertools.product((0, 1), repeat=3):
+    n = ''.join(map(str, ws))
+    PRE += 'inline void F5_SetL_%s(Matrix3D &m, const Vector3 &x, const Vector3 &y, const Vector3 &z, const Vector3 &pos) { m[0].Set(x[0],y[0],z[0],%s); m[1].Set(x[1],y[1],z[1],%s); m[2].Set(x[2],y[2],z[2],%s); }\n' % ((n,) + tuple(('pos[%d]' % i) if ws[i] else '0.0f' for i in range(3)))
+Z = 'Vector3(0.0f, 0.0f, 0.0f)'
+CTX = {'base': [],
+       'gmiif': [(OFFSET, T3 + RO + 'Vector3 offset;\toffset.X = light_offset.X; offset[1] = light_offset[1]; offset[2] = light_offset[2];\n'), (FRAME, T4 + 'Matrix3D frame(false);\tframe.Set(dir, side, up, %s);\n' % Z)],
+       'hYZX': [(TEST, TEST.replace('offset.Length2()', 'offset.Y * offset.Y + offset.Z * offset.Z + offset.X * offset.X'))]}
+FORMS = {}
+for cn, c in CTX.items():
+    if c:
+        FORMS[cn] = c
+    cc = [e for e in c if e[0] != FRAME]
+    for ws in itertools.product((0, 1), repeat=3):
+        n = ''.join(map(str, ws))
+        FORMS['%s_mulW%s' % (cn, n)] = c + [(PROD, T4 + 'dir = dir + F5_MulW_%s(frame, offset);\n' % n)]
+        FORMS['%s_setL%s' % (cn, n)] = cc + [(FRAME, T4 + 'Matrix3D frame;\tF5_SetL_%s(frame, dir, side, up, %s);\n' % (n, Z))]
+    for p in itertools.permutations(range(3)):
+        n = ''.join(map(str, p))
+        FORMS['%s_setP%s' % (cn, n)] = cc + [(FRAME, T4 + 'Matrix3D frame;\tF5_SetP_%s(frame, dir, side, up, %s);\n' % (n, Z))]
+
+# ============================== s26.py ==============================
+# F5 s26: the product statement's forms (the vector argument, the sum's side, a named result, the out-parameter helpers)
+# x frame forms x offset forms
+exec(open('.work/F5/common.py').read())
+import itertools
+T3 = '\t\t\t'
+RO = 'const Vector3 &light_offset = Orbitals->Get_Light_Offset(k);\t'
+Z = 'Vector3(0.0f, 0.0f, 0.0f)'
+P = {
+ 'b': None,
+ 'pe': 'dir += frame * offset;',
+ 'rev': 'dir = frame * offset + dir;',
+ 'nm': 'Vector3 rotated = frame * offset;\tdir = dir + rotated;',
+ 'nmpe': 'Vector3 rotated = frame * offset;\tdir += rotated;',
+ 'nmrev': 'Vector3 rotated = frame * offset;\tdir = rotated + dir;',
+ 'v3': 'dir = dir + frame * Vector3(offset.X, offset.Y, offset.Z);',
+ 'v3i': 'dir = dir + frame * Vector3(offset[0], offset[1], offset[2]);',
+ 'cp': 'dir = dir + frame * Vector3(offset);',
+ 'ref': 'const Vector3 &local_offset = offset;\tdir = dir + frame * local_offset;',
+ 'hand': 'dir = Vector3(dir.X + (frame * offset).X, dir.Y + (frame * offset).Y, dir.Z + (frame * offset).Z);',
+ 'nmset': 'Vector3 rotated = frame * offset;\tdir.Set(dir.X + rotated.X, dir.Y + rotated.Y, dir.Z + rotated.Z);',
+ 'nmctor': 'Vector3 rotated = frame * offset;\tdir = Vector3(dir.X + rotated.X, dir.Y + rotated.Y, dir.Z + rotated.Z);',
+ 'add': 'Vector3::Add(dir, frame * offset, &dir);',
+ 'rot': 'Vector3 rotated;\tMatrix3D::Rotate_Vector(frame, offset, &rotated);\tdir = dir + rotated;',
+ 'rotpe': 'Vector3 rotated;\tMatrix3D::Rotate_Vector(frame, offset, &rotated);\tdir += rotated;',
+ 'tr': 'Vector3 rotated;\tMatrix3D::Transform_Vector(frame, offset, &rotated);\tdir = dir + rotated;',
+ 'trpe': 'Vector3 rotated;\tMatrix3D::Transform_Vector(frame, offset, &rotated);\tdir += rotated;',
+ 'mv': 'Vector3 rotated;\tframe.mulVector3(offset, rotated);\tdir = dir + rotated;',
+ 'mvpe': 'Vector3 rotated;\tframe.mulVector3(offset, rotated);\tdir += rotated;',
+}
+MAT = {'s': None, 'f': 'Matrix3D frame(false);\tframe.Set(dir, side, up, %s);' % Z,
+       'z': 'Vector3 zero(0.0f, 0.0f, 0.0f); Matrix3D frame(dir, side, up, zero);',
+       'c': 'Matrix3D frame(dir, side, up, %s);' % Z}
+OFF = {'b': None, 'a': 'Vector3 offset;\toffset = Orbitals->Get_Light_Offset(k);',
+       'gmii': RO + 'Vector3 offset;\toffset.X = light_offset.X; offset[1] = light_offset[1]; offset[2] = light_offset[2];',
+       'gimm': RO + 'Vector3 offset;\toffset[0] = light_offset[0]; offset.Y = light_offset.Y; offset.Z = light_offset.Z;',
+       'gmmm': RO + 'Vector3 offset;\toffset.X = light_offset.X; offset.Y = light_offset.Y; offset.Z = light_offset.Z;'}
+FORMS = {}
+for (pn, p), (mn, m), (on, o) in itertools.product(P.items(), MAT.items(), OFF.items()):
+    e = []
+    if o: e.append((OFFSET, T3 + o + '\n'))
+    if m: e.append((FRAME, T4 + m + '\n'))
+    if p: e.append((PROD, T4 + p + '\n'))
+    if e:
+        FORMS['P%s_M%s_O%s' % (pn, mn, on)] = e
+
+# ============================== s27.py ==============================
+# F5 s27: offset copied component by component, each side member or index (4 ways per component), x frame forms
+exec(open('.work/F5/common.py').read())
+import itertools
+T3 = '\t\t\t'
+RO = 'const Vector3 &light_offset = Orbitals->Get_Light_Offset(k);\t'
+C3 = 'XYZ'
+def side(v, i, acc): return ('%s.%s' % (v, C3[i])) if acc == 'm' else ('%s[%d]' % (v, i))
+Z = 'Vector3(0.0f, 0.0f, 0.0f)'
+MAT = {'s': None, 'f': 'Matrix3D frame(false);\tframe.Set(dir, side, up, %s);' % Z,
+       'z': 'Vector3 zero(0.0f, 0.0f, 0.0f); Matrix3D frame(dir, side, up, zero);',
+       'c': 'Matrix3D frame(dir, side, up, %s);' % Z}
+FORMS = {}
+for accs in itertools.product(['mm', 'mi', 'im', 'ii'], repeat=3):
+    o = RO + 'Vector3 offset;\t' + ' '.join('%s = %s;' % (side('offset', i, accs[i][0]), side('light_offset', i, accs[i][1])) for i in range(3))
+    for mn, m in MAT.items():
+        e = [(OFFSET, T3 + o + '\n')]
+        if m: e.append((FRAME, T4 + m + '\n'))
+        FORMS['O%s_M%s' % ('_'.join(accs), mn)] = e
+
+# ============================== s28.py ==============================
+# F5 s28 (diagnostic): is the odd row the one at offset 0 of the base pointer the inline code works from? product and
+# Set written from a pointer to row 1 (rows at -1, 0, +1) and to row 2
+exec(open('.work/F5/common.py').read())
+T3 = '\t\t\t'
+RO = 'const Vector3 &light_offset = Orbitals->Get_Light_Offset(k);\t'
+def row(b, i): return '(%s[%d].X*a.X + %s[%d].Y*a.Y + %s[%d].Z*a.Z + %s[%d].W)' % (b, i, b, i, b, i, b, i)
+for nm, base in (('Mid', 1), ('End', 2), ('Beg', 0)):
+    PRE += 'inline Vector3 F5_Mul%s(const Vector4 *r, const Vector3 &a) { return Vector3(%s, %s, %s); }\n' % (nm, row('r', 0 - base), row('r', 1 - base), row('r', 2 - base))
+    PRE += 'inline void F5_Set%s(Vector4 *r, const Vector3 &x, const Vector3 &y, const Vector3 &z, const Vector3 &pos) { r[%d].Set(x[0],y[0],z[0],pos[0]); r[%d].Set(x[1],y[1],z[1],pos[1]); r[%d].Set(x[2],y[2],z[2],pos[2]); }\n' % (nm, 0 - base, 1 - base, 2 - base)
+Z = 'Vector3(0.0f, 0.0f, 0.0f)'
+GM = (OFFSET, T3 + RO + 'Vector3 offset;\toffset.X = light_offset.X; offset[1] = light_offset[1]; offset[2] = light_offset[2];\n')
+CTX = {'base': [], 'gmii': [GM],
+       'hYZX': [(TEST, TEST.replace('offset.Length2()', 'offset.Y * offset.Y + offset.Z * offset.Z + offset.X * offset.X'))],
+       'hZYX': [(TEST, TEST.replace('offset.Length2()', 'offset.Z * offset.Z + offset.Y * offset.Y + offset.X * offset.X'))]}
+FORMS = {}
+for cn, c in CTX.items():
+    for nm, base in (('Mid', 1), ('End', 2), ('Beg', 0)):
+        for fr in ('s', 'f'):
+            decl = 'Matrix3D frame(false);' if fr == 'f' else 'Matrix3D frame;'
+            FORMS['%s_%s_mul%s' % (cn, fr, nm)] = c + [(FRAME, T4 + decl + '\tframe.Set(dir, side, up, %s);\n' % Z), (PROD, T4 + 'dir = dir + F5_Mul%s(&frame[%d], offset);\n' % (nm, base))]
+            FORMS['%s_%s_set%s' % (cn, fr, nm)] = c + [(FRAME, T4 + decl + '\tF5_Set%s(&frame[%d], dir, side, up, %s);\n' % (nm, base, Z))]
+            FORMS['%s_%s_both%s' % (cn, fr, nm)] = c + [(FRAME, T4 + decl + '\tF5_Set%s(&frame[%d], dir, side, up, %s);\n' % (nm, base, Z)), (PROD, T4 + 'dir = dir + F5_Mul%s(&frame[%d], offset);\n' % (nm, base))]
+
+# ============================== s29.py ==============================
+# F5 s29 (diagnostic): Set and product each written from a pointer to row 0 / 1 / 2 (9 pairs) x offset contexts
+exec(open('.work/F5/common.py').read())
+import itertools
+T3 = '\t\t\t'
+RO = 'const Vector3 &light_offset = Orbitals->Get_Light_Offset(k);\t'
+def row(b, i): return '(%s[%d].X*a.X + %s[%d].Y*a.Y + %s[%d].Z*a.Z + %s[%d].W)' % (b, i, b, i, b, i, b, i)
+B = (('Beg', 0), ('Mid', 1), ('End', 2))
+for nm, base in B:
+    PRE += 'inline Vector3 F5_Mul%s(const Vector4 *r, const Vector3 &a) { return Vector3(%s, %s, %s); }\n' % (nm, row('r', 0 - base), row('r', 1 - base), row('r', 2 - base))
+    PRE += 'inline void F5_Set%s(Vector4 *r, const Vector3 &x, const Vector3 &y, const Vector3 &z, const Vector3 &pos) { r[%d].Set(x[0],y[0],z[0],pos[0]); r[%d].Set(x[1],y[1],z[1],pos[1]); r[%d].Set(x[2],y[2],z[2],pos[2]); }\n' % (nm, 0 - base, 1 - base, 2 - base)
+Z = 'Vector3(0.0f, 0.0f, 0.0f)'
+C3 = 'XYZ'
+def oasg(i, acc): return ('offset.%s = light_offset.%s;' % (C3[i], C3[i])) if acc == 'm' else ('offset[%d] = light_offset[%d];' % (i, i))
+CTX = {'base': [], 'a': [(OFFSET, T3 + 'Vector3 offset;\toffset = Orbitals->Get_Light_Offset(k);\n')]}
+for accs in ('mii', 'imi', 'iim', 'mmi', 'mim', 'imm', 'mmm'):
+    CTX['g' + accs] = [(OFFSET, T3 + RO + 'Vector3 offset;\t' + ' '.join(oasg(i, accs[i]) for i in range(3)) + '\n')]
+for p in itertools.permutations('XYZ'):
+    CTX['h' + ''.join(p)] = [(TEST, TEST.replace('offset.Length2()', ' + '.join('offset.%s * offset.%s' % (c, c) for c in p)))]
+FORMS = {}
+for cn, c in CTX.items():
+    for (sn, sb), (mn, mb) in itertools.product(B, B):
+        for fr in ('s', 'f'):
+            decl = 'Matrix3D frame(false);' if fr == 'f' else 'Matrix3D frame;'
+            FORMS['%s_%s_S%s_M%s' % (cn, fr, sn, mn)] = c + [(FRAME, T4 + decl + '\tF5_Set%s(&frame[%d], dir, side, up, %s);\n' % (sn, sb, Z)), (PROD, T4 + 'dir = dir + F5_Mul%s(&frame[%d], offset);\n' % (mn, mb))]
+
+# ============================== s30.py ==============================
+# F5 s30 (diagnostic): n = 1..90 dead float locals ahead of the loop (freed candidate numbers reach the leaves created
+# late in creation order: colour at 3, the final dir at 8, offset at 19 ...) in the base text and the sibling text
+exec(open('.work/F5/common.py').read())
+VIEW = L(1047)
+FORMS = {}
+SIB = [(FRAME, T4 + 'Vector3 zero(0.0f, 0.0f, 0.0f); Matrix3D frame(dir, side, up, zero);\n')]
+def fl(n): return ' '.join('float f5_%d = 0.0f;' % i for i in range(n))
+for n in range(1, 91):
+    FORMS['b%02d' % n] = [(VIEW, '\t\t' + fl(n) + '\n' + VIEW)]
+    FORMS['z%02d' % n] = SIB + [(VIEW, '\t\t' + fl(n) + '\n' + VIEW)]
+FORMS['z00'] = SIB

@@ -1,0 +1,32 @@
+HYPOTHESIS = ('N35 diagnosis 2: with value heavy (probe at the end), which loop form loads the flag into the dying '
+              'cursor esi (client mov esi,[esi-8]; or eax,esi) where the probe form has eax / ecx')
+FILE = 'app/common/target_generator_summary.cpp'
+SYMBOL = 'String_To_Value'
+ADDRESS = 0x84BE60
+
+HEAD = ("// @0x84BE60\n", "extern void *g_probe; // @0x84BE60\n")
+RET = "\treturn(found);\n}\n\n// @0x84C060"
+PROBE = [HEAD, (RET, "\tg_probe = value; return(found);\n}\n\n// @0x84C060")]
+N = "sizeof(Unknown_BF3F90) / sizeof(Unknown_BF3F90[0])"
+INNER = "\t\tfor (unsigned int i = 0; i < " + N + "; i++) {\n"
+ENTRY = "\t\t\tconst TargetGeneratorFlagEntryStruct &entry = Unknown_BF3F90[i];\n"
+CMP = "\t\t\tif (_stricmp(entry.Name.c_str(), it->c_str()) == 0) {\n"
+OR = "\t\t\t\t*value = (TargetGeneratorSummaryBF)(*value | entry.Flag);\n"
+FOUNDT = "\t\t\t\tfound = true;\n"
+SPLIT = "\tSplit_String(list, Unknown_Pass(std::string(text)), The_Flag_Separator);\n"
+FOUND = "\tbool found = false;\n"
+OUTER = "\tfor (std::vector<std::string>::iterator it = list.begin(); it != list.end(); ++it) {\n"
+
+FORMS = {
+    'p_direct': PROBE + [(ENTRY, "\n"),
+                         (CMP, "\t\t\tif (_stricmp(Unknown_BF3F90[i].Name.c_str(), it->c_str()) == 0) {\n"),
+                         (OR, "\t\t\t\t*value = (TargetGeneratorSummaryBF)(*value | Unknown_BF3F90[i].Flag);\n")],
+    'p_entry_ptr': PROBE + [(ENTRY, "\t\t\tconst TargetGeneratorFlagEntryStruct *entry = &Unknown_BF3F90[i];\n"),
+                            (CMP, "\t\t\tif (_stricmp(entry->Name.c_str(), it->c_str()) == 0) {\n"),
+                            (OR, "\t\t\t\t*value = (TargetGeneratorSummaryBF)(*value | entry->Flag);\n")],
+    'p_nopass': PROBE + [(SPLIT, "\tSplit_String(list, std::string(text), The_Flag_Separator);\n")],
+    'p_found_first': PROBE + [(OR + FOUNDT, FOUNDT + OR)],
+    'p_i_outer': PROBE + [(OUTER, OUTER + "\t\tunsigned int i;\n"), (INNER, "\t\tfor (i = 0; i < " + N + "; i++) {\n")],
+    'p_i_top': PROBE + [(FOUND, FOUND + "\tunsigned int i;\n"), (INNER, "\t\tfor (i = 0; i < " + N + "; i++) {\n")],
+    'p_int_i': PROBE + [(INNER, "\t\tfor (int i = 0; i < " + N + "; i++) {\n")],
+}

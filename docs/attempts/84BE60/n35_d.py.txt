@@ -1,0 +1,11 @@
+HYPOTHESIS = ('N35 diagnosis 3 (never a form to keep: a key pad): is value against the zero a key tie (c2 breaks ties by '
+              'key % 64)? The siblings 0x4F58A0 / 0x835390 / 0x83D290 have the same source and the zero in ebx; a TU '
+              'tie-break would explain 0x84BE60 alone. n enumerators declared just before the function shift its keys')
+FILE = 'app/common/target_generator_summary.cpp'
+SYMBOL = 'String_To_Value'
+ADDRESS = 0x84BE60
+
+ANCHOR = "// @0x84BE40\n"
+FORMS = {}
+for n in list(range(1, 17)) + list(range(20, 64, 4)):
+    FORMS['k%02d' % n] = [(ANCHOR, "enum N35KeyShift { %s };\n" % ', '.join('N35K%d' % k for k in range(n)) + ANCHOR)]

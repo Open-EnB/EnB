@@ -1,0 +1,31 @@
+HYPOTHESIS = 'N32 b21: the page split between slot +0x60 and the inline member (the pool after the first FPS += is one unit short: more of the page as slot +0x60 own code): text / Draw_Text / resets in the slot, the statistics text built by the member'
+FILE = 'app/client/frameint.cpp'
+SYMBOL = 'FrameInterfaceClass::Update_Render'
+ADDRESS = 0x53EB00
+H = 'app/client/frameint.h'
+
+HEAD_OLD = "inline void FrameInterfaceClass::Render_Memory_Statistics()\n{\n\tStringClass text;\t// NAME 2 builder: the page\n"
+HEAD_NEW = "inline void FrameInterfaceClass::Render_Memory_Statistics(StringClass &text)\n{\n\n"
+DRAW = "\t((SpaceClientClass *)Client)->Text->Draw_Text(text);\n"
+RESETS = "\tWWMemoryLogClass::Reset_Counters();\n\tFastAllocatorGeneral::Get_Allocator()->Unknown_Reset_Statistics();\n}\n"
+CALL = "\t\tRender_Memory_Statistics();\n\t}\n"
+FWD = (H, "class SimpleSceneClass;\n", "class SimpleSceneClass;\nclass StringClass;\n")
+DECL = (H, "\tvoid Render_Memory_Statistics();", "\tvoid Render_Memory_Statistics(StringClass &text);")
+
+def f(*h):
+    return [(FILE, o, n) for o, n in h] + [FWD, DECL]
+
+FORMS = {
+    # the member builds the text; the slot owns text, draws and resets
+    'build': f((HEAD_OLD, HEAD_NEW), (DRAW + RESETS, "}\n\n\n\n"),
+               (CALL, "\t\tStringClass text; Render_Memory_Statistics(text); ((SpaceClientClass *)Client)->Text->Draw_Text(text); WWMemoryLogClass::Reset_Counters(); FastAllocatorGeneral::Get_Allocator()->Unknown_Reset_Statistics();\n\t}\n")),
+    # the member builds and draws; the slot owns text and resets
+    'build_draw': f((HEAD_OLD, HEAD_NEW), (RESETS, "}\n\n\n"),
+               (CALL, "\t\tStringClass text; Render_Memory_Statistics(text); WWMemoryLogClass::Reset_Counters(); FastAllocatorGeneral::Get_Allocator()->Unknown_Reset_Statistics();\n\t}\n")),
+    # the slot owns text only
+    'text_only': f((HEAD_OLD, HEAD_NEW),
+               (CALL, "\t\tStringClass text; Render_Memory_Statistics(text);\n\t}\n")),
+    # the member does all but the resets
+    'resets': [(FILE, RESETS, "}\n\n\n"),
+               (FILE, CALL, "\t\tRender_Memory_Statistics(); WWMemoryLogClass::Reset_Counters(); FastAllocatorGeneral::Get_Allocator()->Unknown_Reset_Statistics();\n\t}\n")],
+}

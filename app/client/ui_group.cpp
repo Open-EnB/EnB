@@ -553,7 +553,7 @@ void GroupMemberInfoClass::Show_Symbol(const char *text, float time, int index)
 		Unknown_496AE0(SymbolModel.Peek(), 0);
 		Unknown30->Add_Sub_Object_To_Bone(SymbolModel.Peek(), "icon");
 		if (Unknown1D) {
-			SymbolButton = new ButtonGadgetClass(SymbolModel.Peek(), 5, 3);
+			SymbolButton = new ButtonGadgetClass(SymbolModel.Peek(), GadgetClass::LEFTPRESS | GadgetClass::LEFTRELEASE, 3);
 			Get_Interface()->Unknown64.Unknown_6870E0(SymbolButton, index + 0x17, Get_Interface()->View, 1, 1);
 			SymbolButton->Set_Sort_Order(-1);
 			GadgetClass::Set_Tooltip(SymbolButton, "UI_GROUP", "CONTEXT");
@@ -658,7 +658,7 @@ void GroupInterface::One_Time()
 		}
 		if (model != NULL) {
 			Unknown_496AE0(model.Peek(), 0);
-			FormationButtons[i] = new ButtonGadgetClass(model.Peek(), Layer, 0x55, 3);
+			FormationButtons[i] = new ButtonGadgetClass(model.Peek(), Layer, GadgetClass::LEFTPRESS | GadgetClass::LEFTRELEASE | GadgetClass::RIGHTPRESS | GadgetClass::RIGHTRELEASE, 3);
 			if (Unknown_B7F4F4[i]) {
 				GadgetClass::Set_Tooltip(FormationButtons[i], "UI_FORMATION", Unknown_B7F4F4[i]);
 			}
@@ -733,7 +733,7 @@ bool GroupInterface::Process_Input(int key)
 {
 	SpaceClientClass *sclient = Client->As_Space_Client();	// NAME 2 builder: the space client (As_Space_Client)
 	G_ASSERT(sclient);
-	bool modifier = (Unknown_BE5F34 & 0x50) != 0;
+	bool modifier = (Unknown_BE5F34 & (GadgetClass::RIGHTPRESS | GadgetClass::RIGHTRELEASE)) != 0;  // NAME 2 builder: a right-button event (GadgetClass's RIGHTPRESS / RIGHTRELEASE)
 
 
 	switch (key) {
@@ -1033,7 +1033,7 @@ void GroupInterface::Unknown_595530()
 			_snprintf(bone, sizeof(bone), "group%02d", index);
 			InterfaceMesh->Peek_Object()->Add_Sub_Object_To_Bone(member->Unknown34.Peek(), bone);
 			RefCountPtr<RenderObjClass> frame = Create_Get(member->Unknown34->Get_Sub_Object_By_Name("group"));
-			member->InfoButton = new ButtonGadgetClass(frame.Peek(), Layer, 5, 3);
+			member->InfoButton = new ButtonGadgetClass(frame.Peek(), Layer, GadgetClass::LEFTPRESS | GadgetClass::LEFTRELEASE, 3);
 			member->InfoButton->Set_Sort_Order(-1);
 			Unknown64.Unknown_6870E0(member->InfoButton, index + 11, Get_View(), 1, 1);
 			Unknown_5BB4F0(member->InfoButton);
@@ -1041,7 +1041,7 @@ void GroupInterface::Unknown_595530()
 			if (Unknown0F1) {
 				member->InfoButton->Enable(false);
 			}
-			member->TargetButton = new ButtonGadgetClass(frame.Peek(), Layer, 0x50, 3);
+			member->TargetButton = new ButtonGadgetClass(frame.Peek(), Layer, GadgetClass::RIGHTPRESS | GadgetClass::RIGHTRELEASE, 3);
 			member->TargetButton->Set_Sort_Order(-1);
 			Unknown64.Unknown_6870E0(member->TargetButton, index + 17, Get_View(), 1, 1);
 			Unknown_5BB4F0(member->TargetButton);
@@ -1050,7 +1050,7 @@ void GroupInterface::Unknown_595530()
 			}
 			RefCountPtr<RenderObjClass> target = Create_Get(member->Unknown34->Get_Sub_Object_By_Name("p_intarget01"));
 			Unknown_496AE0(target.Peek(), 1);
-			member->Unknown48 = new ButtonGadgetClass(target.Peek(), Layer, 0x55, 3);
+			member->Unknown48 = new ButtonGadgetClass(target.Peek(), Layer, GadgetClass::LEFTPRESS | GadgetClass::LEFTRELEASE | GadgetClass::RIGHTPRESS | GadgetClass::RIGHTRELEASE, 3);
 			member->Unknown48->Set_Sort_Order(-1);
 			GadgetClass::Set_Tooltip(member->Unknown48, "UI_FORMATION", "ASSIST");
 			Unknown64.Unknown_6870E0(member->Unknown48, index + 41, Get_View(), 1, 1);
@@ -1060,7 +1060,7 @@ void GroupInterface::Unknown_595530()
 			}
 			target = Create_Get(member->Unknown34->Get_Sub_Object_By_Name("p_outtarget01"));
 			Unknown_496AE0(target.Peek(), 1);
-			member->HelpButton = new ButtonGadgetClass(target.Peek(), Layer, 0x55, 3);
+			member->HelpButton = new ButtonGadgetClass(target.Peek(), Layer, GadgetClass::LEFTPRESS | GadgetClass::LEFTRELEASE | GadgetClass::RIGHTPRESS | GadgetClass::RIGHTRELEASE, 3);
 			member->HelpButton->Set_Sort_Order(-1);
 			GadgetClass::Set_Tooltip(member->HelpButton, "UI_FORMATION", "HELP");
 			Unknown64.Unknown_6870E0(member->HelpButton, index + 29, Get_View(), 1, 1);
@@ -1070,7 +1070,7 @@ void GroupInterface::Unknown_595530()
 			}
 			target = Create_Get(member->Unknown34->Get_Sub_Object_By_Name("p_boot01"));
 			Unknown_496AE0(target.Peek(), 1);
-			member->BootButton = new ButtonGadgetClass(target.Peek(), Layer, 0x55, 3);
+			member->BootButton = new ButtonGadgetClass(target.Peek(), Layer, GadgetClass::LEFTPRESS | GadgetClass::LEFTRELEASE | GadgetClass::RIGHTPRESS | GadgetClass::RIGHTRELEASE, 3);
 			member->BootButton->Set_Sort_Order(-1);
 			Unknown64.Unknown_6870E0(member->BootButton, index + 35, Get_View(), 1, 1);
 			Unknown_5BB4F0(member->BootButton);

@@ -1,0 +1,20 @@
+HYPOTHESIS = ('N33 b4 on 0x769680 (callee-body lever): Set_Step stores its test\'s result as the flag (bool ok = '
+              'Step < 16 || force; if (ok) Unknown0014 = ok): out of line the result is 1 on both paths (the client\'s '
+              'immediate), inlined after the guard the CSE\'d Step < 16 is 1 in the head: the client\'s ebx = 1')
+FILE = 'app/client/tasks/tsk_login.cpp'
+SYMBOL = 'LoginTaskClass::Go_Next_Step'
+ADDRESS = 0x769500
+
+SS = '''	if (Step < 16 || force) {
+		Unknown0014 = true;
+		Step = step;
+	}
+}'''
+C278 = '\t\t\t\tStep = 1; Unknown0014 = true;\n\t\t\t\tbreak;\n\n\t\t\tdefault:\n\t\t\t\tG_ASSERT(!"Unknown state in LoginTaskClass::Go_Back_Step");'
+
+FORMS = {
+    'ok_bool': [(SS, '\tbool ok = Step < 16 || force;\n\tif (ok) {\n\t\tUnknown0014 = ok;\n\t\tStep = step;\n\t}\n}')],
+    'ok_int': [(SS, '\tint ok = Step < 16 || force;\n\tif (ok) {\n\t\tUnknown0014 = ok;\n\t\tStep = step;\n\t}\n}')],
+    'ok_cond': [(SS, '\tif (Step < 16 || force) {\n\t\tUnknown0014 = Step < 16 || force;\n\t\tStep = step;\n\t}\n}')],
+    'ok_assign': [(SS, '\tbool ok;\n\tif (ok = Step < 16 || force) {\n\t\tUnknown0014 = ok;\n\t\tStep = step;\n\t}\n}')],
+}

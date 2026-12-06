@@ -133,11 +133,11 @@ void VaultInterface::One_Time()	// NAME 1 neutral
 		RenderObjClass *robj = InterfaceMesh->Get_Sub_Object_By_Name(VaultButtonNames[i]);
 		Unknown_496AE0(robj, 0);
 		if (i + 37 == 38) {
-			Buttons3[i] = new ButtonGadgetClass(robj, 5, 3);
+			Buttons3[i] = new ButtonGadgetClass(robj, GadgetClass::LEFTPRESS | GadgetClass::LEFTRELEASE, 3);
 		} else if (i + 37 == 39) {
-			Buttons3[i] = new ButtonGadgetClass(robj, 0x50, 3);
+			Buttons3[i] = new ButtonGadgetClass(robj, GadgetClass::RIGHTPRESS | GadgetClass::RIGHTRELEASE, 3);
 		} else {
-			Buttons3[i] = new ButtonGadgetClass(robj, 0x55, 3);
+			Buttons3[i] = new ButtonGadgetClass(robj, GadgetClass::LEFTPRESS | GadgetClass::LEFTRELEASE | GadgetClass::RIGHTPRESS | GadgetClass::RIGHTRELEASE, 3);
 		}
 		GadgetClass::Set_Tooltip(Buttons3[i], "UI_VAULT", VaultButtonNames[i]);
 		Buttons3[i]->Set_Sort_Order(first);

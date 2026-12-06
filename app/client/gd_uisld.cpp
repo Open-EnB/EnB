@@ -10,7 +10,7 @@
 #include "..\shared\g_assert.h"
 
 UISliderGadget::UISliderGadget(RenderObjClass *screen, const char *pull, const char *bar, const LayerClass *layer, bool horizontal, float extra) :
-	UIMeshGadgetClass(screen->Get_Sub_Object_By_Name(bar), *(LayerClass *)layer, 0x77),
+	UIMeshGadgetClass(screen->Get_Sub_Object_By_Name(bar), *(LayerClass *)layer, GadgetClass::LEFTPRESS | GadgetClass::LEFTHELD | GadgetClass::LEFTRELEASE | GadgetClass::RIGHTPRESS | GadgetClass::RIGHTHELD | GadgetClass::RIGHTRELEASE),
 	Pull(NULL),
 	Screen(screen),
 	IsHorizontal(horizontal),
@@ -48,7 +48,7 @@ UISliderGadget::UISliderGadget(RenderObjClass *screen, const char *pull, const c
 
 
 UISliderGadget::UISliderGadget(RenderObjClass *screen, const char *pull, const char *bar, bool horizontal, float extra) :
-	UIMeshGadgetClass(screen->Get_Sub_Object_By_Name(bar), 0x77),
+	UIMeshGadgetClass(screen->Get_Sub_Object_By_Name(bar), GadgetClass::LEFTPRESS | GadgetClass::LEFTHELD | GadgetClass::LEFTRELEASE | GadgetClass::RIGHTPRESS | GadgetClass::RIGHTHELD | GadgetClass::RIGHTRELEASE),
 	Pull(NULL),
 	Screen(screen),
 	IsHorizontal(horizontal),
@@ -233,31 +233,31 @@ bool UISliderGadget::Is_Over(float x, float y)
 
 
 
-bool UISliderGadget::Unknown_2C(KernelEventClass *event, float x, float y, unsigned int mask)
+bool UISliderGadget::Action(KernelEventClass *event, float x, float y, unsigned int mask)	// NAME 2 builder [event 2, x 2, y 2, mask 2]; was Unknown_2C
 {
 	if (!Is_Enabled()) {
 		return(false);
 	}
 	Unknown0C8.X = x * 640.0f - 320.0f;
 	Unknown0C8.Y = (-480.0f * y) + 240.0f;
-	if (mask & 0x11) {
+	if (mask & (LEFTPRESS | RIGHTPRESS)) {
 		IsPressed = true;
 		if (!Unknown0BC) {
 			Unknown_675F00(Unknown0C8);
 		}
-		GadgetClass::Unknown_2C(event, x, y, mask);
-		Unknown_68();
+		GadgetClass::Action(event, x, y, mask);
+		Sticky_Acquire();
 		return(true);
 	}
 	if (Is_Held()) {
-		if (mask & 0x22) {
+		if (mask & (LEFTHELD | RIGHTHELD)) {
 			Unknown_675F00(Unknown0C8);
-			GadgetClass::Unknown_2C(event, x, y, mask);
+			GadgetClass::Action(event, x, y, mask);
 			return(true);
 		}
-		if (mask & 0x44) {
-			GadgetClass::Unknown_2C(event, x, y, mask);
-			Unknown_6C();
+		if (mask & (LEFTRELEASE | RIGHTRELEASE)) {
+			GadgetClass::Action(event, x, y, mask);
+			Sticky_Release();
 			IsPressed = false;
 			return(true);
 		}

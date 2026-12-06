@@ -5,13 +5,13 @@
 #include "control_keys_manager.h"
 #include "ww3d.h"
 #include "render2d.h"
+#include "fastallocator.h"
+#include "wwmemlog.h"
 #include "dx8wrapper.h"
 #include "dx8vertexbuffer.h"
 #include "dx8indexbuffer.h"
 #include "wwstring.h"
 #include "texture.h"
-#include "fastallocator.h"
-#include "wwmemlog.h"
 #include "..\shared\g_assert.h"
 #include "..\shared\message.h"
 #include "..\shared\auth_product.h"
@@ -187,13 +187,59 @@ void FrameInterfaceClass::Deactivate()
 
 
 
+// inlined into slot +0x60 (no copy of its own in the client): the memory statistics page's text
+inline void FrameInterfaceClass::Build_Memory_Statistics(StringClass &text)
+{
+	unsigned frame_allocs = FastAllocatorGeneral::Get_Allocator()->UnknownE20[2];	// NAME 2 builder: 'Frame: %d (%d)' second
+	unsigned frame_count = FastAllocatorGeneral::Get_Allocator()->UnknownE20[0];	// NAME 2 builder: 'Frame: %d (%d)' first
+	unsigned malloc_size = FastAllocatorGeneral::Get_Allocator()->AllocatedWithMalloc;	// NAME 2 builder: 'Mallocs' megabytes
+	unsigned malloc_count = FastAllocatorGeneral::Get_Allocator()->AllocatedWithMallocCount;	// NAME 2 builder: 'Mallocs: %d'
+	text.Format(
+		"Total: %3.3fMb\n\n"
+		"Count: %d\n"
+		"Size: %3.3fMb\n"
+		"Heap: %3.3fMb\n\n"
+		"Mallocs: %d (%3.3fMb)\n"
+		"FastAllocs: %d (%3.3fMb)\n\n"
+		"Frame: %d (%d)\n"
+		"Bal. %d\n\n"
+		"Textures: %d (%3.3fMb)\n"
+		"Thumbs: %d (%3.3fMb)\n"
+		"Frame: %d\n\n"
+		"VBs: %d (%3.3fMb)\n"
+		"IBs: %d (%3.3fMb)\n",
+		(float)(FastAllocatorGeneral::Get_Allocator()->Get_Total_Allocated_Size() + VertexBufferClass::Get_Total_Allocated_Memory() + IndexBufferClass::Get_Total_Allocated_Memory() + TextureClass::_Get_Total_Texture_Size()) / (1024.0f * 1024.0f),
+		FastAllocatorGeneral::Get_Allocator()->Get_Total_Allocation_Count(),
+		(float)FastAllocatorGeneral::Get_Allocator()->Get_Total_Allocated_Size() / (1024.0f * 1024.0f),
+		(float)FastAllocatorGeneral::Get_Allocator()->Get_Total_Heap_Size() / (1024.0f * 1024.0f),
+		malloc_count,
+		(float)malloc_size / (1024.0f * 1024.0f),
+		FastAllocatorGeneral::Get_Allocator()->Get_Fast_Allocation_Count(),
+		(float)FastAllocatorGeneral::Get_Allocator()->Get_Fast_Allocated_Size() / (1024.0f * 1024.0f),
+		frame_count,
+		frame_allocs,
+		WWMemoryLogClass::Get_Allocate_Count() - WWMemoryLogClass::Get_Free_Count(),
+		TextureClass::_Get_Total_Texture_Count() - TextureClass::_Get_Total_Locked_Surface_Count(),
+		(float)(TextureClass::_Get_Total_Texture_Size() - TextureClass::_Get_Total_Locked_Surface_Size()) / (1024.0f * 1024.0f),
+		TextureClass::_Get_Total_Locked_Surface_Count(),
+		(float)TextureClass::_Get_Total_Locked_Surface_Size() / (1024.0f * 1024.0f),
+		TextureBaseClass::Unknown_Get_Textures_Applied_Last_Frame(),
+		IndexBufferClass::Get_Total_Buffer_Count(),
+		(float)IndexBufferClass::Get_Total_Allocated_Memory() / (1024.0f * 1024.0f),
+		VertexBufferClass::Get_Total_Buffer_Count(),
+		(float)VertexBufferClass::Get_Total_Allocated_Memory() / (1024.0f * 1024.0f));
+	int count = WWMemoryLogClass::Get_Category_Count();	// NAME 2 builder: the categories
+	for (int i = 0; i < count; i++) {	// NAME 2 builder [i]: the category
+		unsigned memory = WWMemoryLogClass::Get_Current_Allocated_Memory(i);	// NAME 2 builder: the category's bytes
+		if (memory != 0) {
+			StringClass line;	// NAME 2 builder: the category's line
+			line.Format("%s : %2.2fMb\n", WWMemoryLogClass::Get_Category_Name(i), (float)memory / (1024.0f * 1024.0f));
+			text += line;
+		}
+	}
+}
 
-
-
-static inline void Frame_Memory_Line(StringClass &text, int i, unsigned memory) { StringClass line; line.Format("%s : %2.2fMb\n", WWMemoryLogClass::Get_Category_Name(i), (float)memory / (1024.0f * 1024.0f)); text += line; }	// device (D302): inline-layer, holds 0x53F1C0 0x510BE0 (with the layer below; the loop's StringClass(int, bool) and += out of line)	// NAME 2 builder [text 2, i 2, memory 2, line 2]: one memory category's line (name and megabytes) appended to the text
-static inline void Frame_Display_Memory_Line(StringClass &text, int i, unsigned memory) { Frame_Memory_Line(text, i, memory); }	// device (D302): inline-layer, holds 0x53F1C0 (one layer only: the loop's StringClass(int, bool) inlined)	// NAME 2 builder [text 2, i 2, memory 2]: the loop's call of the category line
-// slot +0x60's file-static layers above (the notes)
-// 0x53EB00 NOT EXACT (D64): not byte-exact (attempts.py show 0x53EB00)
+// 0x53EB00
 void FrameInterfaceClass::Update_Render()
 {
 	unsigned frame_time = WW3D::Get_Frame_Time();
@@ -203,54 +249,8 @@ void FrameInterfaceClass::Update_Render()
 	float rate = 1.0f / ((float)frame_time * 0.001f); FrameRate = FrameRate * 0.9f + rate * 0.1f;
 
 	if (((SpaceClientClass *)Client)->Unknown14EC == 4) {
-		StringClass text;
-		unsigned frame_allocs = FastAllocatorGeneral::Get_Allocator()->UnknownE20[2];
-		unsigned frame_count = FastAllocatorGeneral::Get_Allocator()->UnknownE20[0];
-		unsigned malloc_size = FastAllocatorGeneral::Get_Allocator()->AllocatedWithMalloc;
-		unsigned malloc_count = FastAllocatorGeneral::Get_Allocator()->AllocatedWithMallocCount;
-		text.Format(
-			"Total: %3.3fMb\n\n"
-			"Count: %d\n"
-			"Size: %3.3fMb\n"
-			"Heap: %3.3fMb\n\n"
-			"Mallocs: %d (%3.3fMb)\n"
-			"FastAllocs: %d (%3.3fMb)\n\n"
-			"Frame: %d (%d)\n"
-			"Bal. %d\n\n"
-			"Textures: %d (%3.3fMb)\n"
-			"Thumbs: %d (%3.3fMb)\n"
-			"Frame: %d\n\n"
-			"VBs: %d (%3.3fMb)\n"
-			"IBs: %d (%3.3fMb)\n",
-			(float)(FastAllocatorGeneral::Get_Allocator()->Get_Total_Allocated_Size() + VertexBufferClass::Get_Total_Allocated_Memory() + IndexBufferClass::Get_Total_Allocated_Memory() + TextureClass::_Get_Total_Texture_Size()) / (1024.0f * 1024.0f),
-			FastAllocatorGeneral::Get_Allocator()->Get_Total_Allocation_Count(),
-			(float)FastAllocatorGeneral::Get_Allocator()->Get_Total_Allocated_Size() / (1024.0f * 1024.0f),
-			(float)FastAllocatorGeneral::Get_Allocator()->Get_Total_Heap_Size() / (1024.0f * 1024.0f),
-			malloc_count,
-			(float)malloc_size / (1024.0f * 1024.0f),
-			FastAllocatorGeneral::Get_Allocator()->Get_Fast_Allocation_Count(),
-			(float)FastAllocatorGeneral::Get_Allocator()->Get_Fast_Allocated_Size() / (1024.0f * 1024.0f),
-			frame_count,
-			frame_allocs,
-			WWMemoryLogClass::Get_Allocate_Count() - WWMemoryLogClass::Get_Free_Count(),
-			TextureClass::_Get_Total_Texture_Count() - TextureClass::_Get_Total_Locked_Surface_Count(),
-			(float)(TextureClass::_Get_Total_Texture_Size() - TextureClass::_Get_Total_Locked_Surface_Size()) / (1024.0f * 1024.0f),
-			TextureClass::_Get_Total_Locked_Surface_Count(),
-			(float)TextureClass::_Get_Total_Locked_Surface_Size() / (1024.0f * 1024.0f),
-			TextureBaseClass::Unknown_Get_Textures_Applied_Last_Frame(),
-			IndexBufferClass::Get_Total_Buffer_Count(),
-			(float)IndexBufferClass::Get_Total_Allocated_Memory() / (1024.0f * 1024.0f),
-			VertexBufferClass::Get_Total_Buffer_Count(),
-			(float)VertexBufferClass::Get_Total_Allocated_Memory() / (1024.0f * 1024.0f));
-		int count = WWMemoryLogClass::Get_Category_Count();
-		for (int i = 0; i < count; i++) {
-			unsigned memory = WWMemoryLogClass::Get_Current_Allocated_Memory(i);
-			if (memory != 0) {
-				Frame_Display_Memory_Line(text, i, memory);
-
-
-			}
-		}
+		StringClass text;	// NAME 2 builder: the page
+		Build_Memory_Statistics(text);
 		((SpaceClientClass *)Client)->Text->Draw_Text(text);
 		WWMemoryLogClass::Reset_Counters();
 		FastAllocatorGeneral::Get_Allocator()->Unknown_Reset_Statistics();
@@ -311,11 +311,16 @@ bool FrameInterfaceClass::Process_Input(int key)
 **	(defined here after slot +0x60, not inlined into it without a pragma), <string>'s guarded initialiser 0x53F2F0 and the closing thunks 0x53F320 / 0x53F330. The class name follows the file (D24).
 **	The client's display mode (SpaceClientClass +0x14EC) picks what slot +0x60 draws with the client's text (+0x13C4): 4 the
 **	memory statistics, 1 the frame rate and the free texture memory.
-**	Slot +0x60's layers (B8, 2026-11-28): the category line (StringClass line, Format, +=) in Frame_Memory_Line under a
-**	one-line Frame_Display_Memory_Line (devices, D302: with the line written out or one layer the loop's StringClass(int, bool)
-**	0x53F1C0 and += 0x510BE0 calls are inlined); the client calls StringClass(int, bool) and += out of line only in the loop and
-**	Store_Length out of line only in the second FPS += (the FPS lines written out, D20 2026-12-03). The reciprocal is a named float
-**	local (the client computes it before loading FrameRate). The include order (texture.h after the dx8 headers,
-**	fastallocator.h before wwmemlog.h) sets the two texture differences' call order (right operand first), as in
-**	sbaseview.cpp 0x6A1180 (B30); measured through verify's compile path, trybatch's overlay breaks the tie the other way.
+**	The memory statistics page (display mode 4): slot +0x60 owns its text, draws it and resets the counters; an inline member,
+**	Build_Memory_Statistics, builds the text (the totals' Format and the category loop) (N32, 2026-12-05). The client's
+**	nesting shows the member whole, not one site: the two sums 0x53F200 / 0x53F250 and the category loop's StringClass(int,
+**	bool) 0x53F1C0 and += 0x510BE0 are out of line in it while the FPS block after it inlines the same helpers; written out in
+**	slot +0x60 VC6 inlines all four (no budget form short of 16 dead reads sends the sums out). With the whole page in the
+**	member (text, draw, resets) the FPS block's Draw_Text spends the first FPS += nested Store_Length (out of line) and the
+**	two texture differences call their left operand first; with the text, draw and resets in the slot both are the client's.
+**	This replaced the category-line layers Frame_Memory_Line / Frame_Display_Memory_Line (D302 devices). The client calls
+**	Store_Length out of line only in the second FPS += (the FPS lines written out, D20 2026-12-03). The reciprocal is a named
+**	float local (the client computes it before loading FrameRate). The Bal. difference's operand order (the client calls
+**	Get_Free_Count first) follows the unit's key parity (NX1, 2026-11-30): fastallocator.h and wwmemlog.h included before the
+**	dx8 headers give it (after them, one key short; measured through verify's compile path, N32 probe.py).
 */

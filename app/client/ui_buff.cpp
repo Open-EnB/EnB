@@ -43,7 +43,7 @@
 
 
 // 0x5608D0
-BuffInterface::BuffInterface(UIViewClass *view, const LayerClass &layer) : MeshInterfaceClass(new UIMeshClass("TSI02A", 1), view, layer), IsShown(0)  // NAME 2 builder
+BuffInterface::BuffInterface(UIViewClass *view, LayerClass &layer) : MeshInterfaceClass(new UIMeshClass("TSI02A", 1), view, layer), IsShown(0)  // NAME 2 builder
 {
 	SortMode = 2;
 	Unknown_BE67BC->Load("fc_buff.ini");

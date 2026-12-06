@@ -75,7 +75,7 @@ FactionPanelInterface::~FactionPanelInterface()  // NAME 5 thunk C: binary.md 5.
 
 void FactionPanelInterface::One_Time()  // NAME 1 neutral: placeholder or filler name, not examined in the class rename
 {
-	ExitButton = new ButtonGadgetClass(InterfaceMesh, "EXIT01", 0x55, 3);
+	ExitButton = new ButtonGadgetClass(InterfaceMesh, "EXIT01", GadgetClass::LEFTPRESS | GadgetClass::LEFTRELEASE | GadgetClass::RIGHTPRESS | GadgetClass::RIGHTRELEASE, 3);
 	Unknown64.Unknown_6870E0(ExitButton, 1, View, 1, 0);
 	WrapGroup = TheFontManager->Find(InterfaceMesh->Peek_Mesh_Object());
 	G_ASSERT(WrapGroup);

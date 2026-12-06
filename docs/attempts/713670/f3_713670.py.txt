@@ -1,0 +1,550 @@
+# F3 (run 2026-12-05, claude-fable-5-2): the lab specs of PlanetNode::Get_State 0x713670, run with
+# docs/attempts/710A20/f3_lab.py.txt (python lab.py SPEC.py [--show FORM]).  g1-g12 measure against the base before
+# Get_Orbit_Center was called (raw 17); g13 finds the call; g1, g4-g7 were rerun on the new base (their OLD text
+# and common_gs.py were adapted in place), g14-g16 find the offset / field-assignment velocity block (diff 0).
+
+# ===== common_gs.py =====
+MEMBERS = '\tbool Orbit_Center(int time, int unknown, Vector3 *result);'
+DEFS = ('bool TS::Orbit_Center(int time, int unknown, Vector3 *result)\n{\n\tif (OrbitID == 0) {\n\t\treturn(false);\n\t}\n'
+        '\tClientObjectClass *object = Client->Find_Object(OrbitID);\n\tif (object == 0) {\n\t\treturn(false);\n\t}\n'
+        '\t*result = object->PositionalState->Predict_Position(time);\n\treturn(true);\n}\n')
+SUBST = [('Get_Orbit_Center(', 'Orbit_Center(')]
+
+# ===== g0.py =====
+CLASS = 'PlanetNode'; FUNC = 'Get_State'; ADDRESS = 0x713670; LENGTH = 0x39f
+FORMS = {
+}
+
+# ===== g1.py =====
+CLASS = 'PlanetNode'; FUNC = 'Get_State'; ADDRESS = 0x713670; LENGTH = 0x39f
+exec(open('.work/F3/common_gs.py').read())
+X = '\t\tfloat x = center.X - point.X;\n'
+Y = '\t\tfloat y = center.Y - point.Y;\n\t\tVector3 v;\n'
+A = '\t\t\tv.Set(-y, x, 0.0f);\n'
+B = '\t\t\tv.Set(y, -x, 0.0f);\n'
+DX = 'center.X - point.X'
+DY = 'center.Y - point.Y'
+def f(x, y, a, b): return [(X, '\t\t' + x + '\n'), (Y, '\t\t' + y + '\n'), (A, '\t\t\t' + a + '\n'), (B, '\t\t\t' + b + '\n')]
+FORMS = {
+ # the Tick lesson: a named local and the expression written again
+ 'e1_expr_all': f('', 'Vector3 v;', 'v.Set(-(%s), %s, 0.0f);' % (DY, DX), 'v.Set(%s, -(%s), 0.0f);' % (DY, DX)),
+ 'e2_x_named_expr_used': f('float x = %s;' % DX, 'float y = %s; Vector3 v;' % DY, 'v.Set(-y, %s, 0.0f);' % DX, 'v.Set(y, -x, 0.0f);'),
+ 'e3_x_expr_both': f('float x = %s;' % DX, 'float y = %s; Vector3 v;' % DY, 'v.Set(-y, %s, 0.0f);' % DX, 'v.Set(y, -(%s), 0.0f);' % DX),
+ 'e4_y_named_x_expr': f('', 'float y = %s; Vector3 v;' % DY, 'v.Set(-y, %s, 0.0f);' % DX, 'v.Set(y, -(%s), 0.0f);' % DX),
+ 'e5_x_named_y_expr': f('float x = %s;' % DX, 'Vector3 v;', 'v.Set(-(%s), x, 0.0f);' % DY, 'v.Set(%s, -x, 0.0f);' % DY),
+ 'e6_x_expr_second': f('float x = %s;' % DX, 'float y = %s; Vector3 v;' % DY, 'v.Set(-y, x, 0.0f);', 'v.Set(y, -(%s), 0.0f);' % DX),
+ 'e7_y_expr_first': f('float x = %s;' % DX, 'float y = %s; Vector3 v;' % DY, 'v.Set(-(%s), x, 0.0f);' % DY, 'v.Set(y, -x, 0.0f);'),
+ 'e8_y_expr_second': f('float x = %s;' % DX, 'float y = %s; Vector3 v;' % DY, 'v.Set(-y, x, 0.0f);', 'v.Set(%s, -x, 0.0f);' % DY),
+ 'e9_all_named_all_expr': f('float x = %s;' % DX, 'float y = %s; Vector3 v;' % DY, 'v.Set(-(%s), %s, 0.0f);' % (DY, DX), 'v.Set(%s, -(%s), 0.0f);' % (DY, DX)),
+ 'e10_v_first': f('Vector3 v; float x = %s;' % DX, 'float y = %s;' % DY, 'v.Set(-y, x, 0.0f);', 'v.Set(y, -x, 0.0f);'),
+ 'e11_vx_field': f('Vector3 v; v.X = %s;' % DX, 'float y = %s;' % DY, 'v.Set(-y, %s, 0.0f);' % DX, 'v.Set(y, -(%s), 0.0f);' % DX),
+}
+
+# ===== g2.py =====
+CLASS = 'PlanetNode'; FUNC = 'Get_State'; ADDRESS = 0x713670; LENGTH = 0x39f
+AN = '\t\t\tfloat angle = dt * OrbitRate + OrbitAngle;\n'
+R1 = '\t\t\ttransform.Rotate_Z(angle);\n'
+R2 = '\t\t\ttransform.Rotate_Z(-angle);\n'
+E = 'dt * OrbitRate + OrbitAngle'
+def f(an, r1, r2): return [(AN, '\t\t\t' + an + '\n'), (R1, '\t\t\t' + r1 + '\n'), (R2, '\t\t\t' + r2 + '\n')]
+FORMS = {
+ 'a1_expr_first': f('float angle = %s;' % E, 'transform.Rotate_Z(%s);' % E, 'transform.Rotate_Z(-angle);'),
+ 'a2_expr_second': f('float angle = %s;' % E, 'transform.Rotate_Z(angle);', 'transform.Rotate_Z(-(%s));' % E),
+ 'a3_expr_both': f('', 'transform.Rotate_Z(%s);' % E, 'transform.Rotate_Z(-(%s));' % E),
+ 'a4_named_both_expr': f('float angle = %s;' % E, 'transform.Rotate_Z(%s);' % E, 'transform.Rotate_Z(-(%s));' % E),
+ 'a5_twodef': f('float angle = dt * OrbitRate; angle += OrbitAngle;', 'transform.Rotate_Z(angle);', 'transform.Rotate_Z(-angle);'),
+ 'a6_neg_named': f('float angle = %s; float back = -angle;' % E, 'transform.Rotate_Z(angle);', 'transform.Rotate_Z(back);'),
+ 'a7_neg_named_first': f('float back = -(%s);' % E, 'transform.Rotate_Z(-back);', 'transform.Rotate_Z(back);'),
+ 'a8_double': f('double angle = %s;' % E, 'transform.Rotate_Z(angle);', 'transform.Rotate_Z(-angle);'),
+ 'a9_expr_first_double': f('double angle = %s;' % E, 'transform.Rotate_Z(%s);' % E, 'transform.Rotate_Z(-angle);'),
+ 'a10_angle_copy': f('float angle = %s; float theta = angle;' % E, 'transform.Rotate_Z(theta);', 'transform.Rotate_Z(-angle);'),
+}
+
+# ===== g3.py =====
+import itertools
+CLASS = 'PlanetNode'; FUNC = 'Get_State'; ADDRESS = 0x713670; LENGTH = 0x39f
+REGIONS = {'rz': (0x7137e3, 0x713866), 'vel': (0x71396d, 0x7139df)}
+aC = '\tVector3 center(0.0f, 0.0f, 0.0f);\n'
+aP = '\tVector3 point(0.0f, 0.0f, 0.0f);\n'
+aI = '\tMatrix3D transform = Matrix3D::Identity;\n'
+aA = '\t\t\tfloat angle = dt * OrbitRate + OrbitAngle;\n'
+aT = '\t\t\ttransform.Translate(center);\n'
+aU = '\t\t\ttransform.Translate(Vector3(OrbitDistance, 0.0f, 0.0f));\n'
+aG = '\t\t\tpoint = transform.Get_Translation();\n'
+T = {'T0': 'transform.Translate(center);', 'T1': 'transform.Translate(center[0], center[1], center[2]);',
+     'T2': 'transform.Translate(center.X, center.Y, center.Z);', 'T3': 'transform.Translate(Vector3(center));'}
+U = {'U0': 'transform.Translate(Vector3(OrbitDistance, 0.0f, 0.0f));', 'U1': 'transform.Translate_X(OrbitDistance);',
+     'U2': 'transform.Translate(OrbitDistance, 0.0f, 0.0f);',
+     'U3': 'Vector3 offset(OrbitDistance, 0.0f, 0.0f); transform.Translate(offset);'}
+G = {'G0': 'point = transform.Get_Translation();', 'G1': 'transform.Get_Translation(&point);',
+     'G2': 'point.Set(transform[0][3], transform[1][3], transform[2][3]);',
+     'G3': 'point = Vector3(transform[0][3], transform[1][3], transform[2][3]);'}
+I = {'I0': 'Matrix3D transform = Matrix3D::Identity;', 'I3': 'Matrix3D transform; transform = Matrix3D::Identity;'}
+D = {'D0': None, 'D1': ('Vector3 center; center.Set(0.0f, 0.0f, 0.0f);', 'Vector3 point; point.Set(0.0f, 0.0f, 0.0f);')}
+A = {'A0': None, 'A1': 1}
+FORMS = {}
+for t, u, g, i, d, a in itertools.product(T, U, G, I, D, A):
+    f = []
+    if a == 'A1':
+        f.append((aA + aT, '\t\t\t' + T[t] + '\n\t\t\tfloat angle = dt * OrbitRate + OrbitAngle;\n'))
+    else:
+        f.append((aT, '\t\t\t' + T[t] + '\n'))
+    f.append((aU, '\t\t\t' + U[u] + '\n'))
+    f.append((aG, '\t\t\t' + G[g] + '\n'))
+    f.append((aI, '\t' + I[i] + '\n'))
+    if D[d]:
+        f.append((aC, '\t' + D[d][0] + '\n'))
+        f.append((aP, '\t' + D[d][1] + '\n'))
+    FORMS['_'.join((t, u, g, i, d, a))] = f
+
+# ===== g4.py =====
+CLASS = 'PlanetNode'; FUNC = 'Get_State'; ADDRESS = 0x713670; LENGTH = 0x39f
+exec(open('.work/F3/common_gs.py').read())
+REGIONS = {'rz': (0x7137e3, 0x713866), 'vel': (0x71396d, 0x7139df)}
+OLD = ('\t\tfloat x = center.X - point.X;\n'
+       '\t\tfloat y = center.Y - point.Y;\n\t\tVector3 v;\n'
+       '\t\tif (OrbitRate > 0.0f) {\n'
+       '\t\t\tv.Set(-y, x, 0.0f);\n'
+       '\t\t} else {\n'
+       '\t\t\tv.Set(y, -x, 0.0f);\n'
+       '\t\t}\n'
+       '\t\t*velocity = v * OrbitRate;\n')
+DX = 'center.X - point.X'
+DY = 'center.Y - point.Y'
+def f(decl, a, b, out='*velocity = v * OrbitRate;'):
+    return [(OLD, '\t\t%s\n\t\tif (OrbitRate > 0.0f) {\n\t\t\t%s\n\t\t} else {\n\t\t\t%s\n\t\t}\n\t\t%s\n' % (decl, a, b, out))]
+SA = 'v.Set(-v.Y, v.X, 0.0f);'
+SB = 'v.Set(v.Y, -v.X, 0.0f);'
+FORMS = {
+ 's1_vx_y': f('Vector3 v; v.X = %s; float y = %s;' % (DX, DY), 'v.Set(-y, v.X, 0.0f);', 'v.Set(y, -v.X, 0.0f);'),
+ 's2_diff': f('Vector3 v = center - point;', SA, SB),
+ 's3_ctor': f('Vector3 v(%s, %s, 0.0f);' % (DX, DY), SA, SB),
+ 's4_fields': f('Vector3 v; v.X = %s; v.Y = %s;' % (DX, DY), SA, SB),
+ 's5_diff_y': f('Vector3 v = center - point; float y = v.Y;', 'v.Set(-y, v.X, 0.0f);', 'v.Set(y, -v.X, 0.0f);'),
+ 's6_assign': f('Vector3 v; v.X = %s; float y = %s;' % (DX, DY), 'v.Y = v.X; v.X = -y; v.Z = 0.0f;', 'v.Y = -v.X; v.X = y; v.Z = 0.0f;'),
+ 's7_assign_z_after': f('Vector3 v; v.X = %s; float y = %s;' % (DX, DY), 'v.Y = v.X; v.X = -y;', 'v.Y = -v.X; v.X = y;', 'v.Z = 0.0f; *velocity = v * OrbitRate;'),
+ 's8_y_first': f('Vector3 v; float y = %s; v.X = %s;' % (DY, DX), 'v.Set(-y, v.X, 0.0f);', 'v.Set(y, -v.X, 0.0f);'),
+ 's9_x_then_v': f('float y = %s; Vector3 v; v.X = %s;' % (DY, DX), 'v.Set(-y, v.X, 0.0f);', 'v.Set(y, -v.X, 0.0f);'),
+ 's10_ctor_x': f('float y = %s; Vector3 v(%s, 0.0f, 0.0f);' % (DY, DX), 'v.Set(-y, v.X, 0.0f);', 'v.Set(y, -v.X, 0.0f);'),
+ 's11_ctor_x_y_after': f('Vector3 v(%s, 0.0f, 0.0f); float y = %s;' % (DX, DY), 'v.Set(-y, v.X, 0.0f);', 'v.Set(y, -v.X, 0.0f);'),
+ 's12_velocity_direct': f('velocity->X = %s; float y = %s;' % (DX, DY), 'velocity->Set(-y, velocity->X, 0.0f);', 'velocity->Set(y, -velocity->X, 0.0f);', '*velocity *= OrbitRate;'),
+ 's13_diff_assign': f('Vector3 v = center - point;', 'float y = v.Y; v.Y = v.X; v.X = -y; v.Z = 0.0f;', 'float y = v.Y; v.Y = -v.X; v.X = y; v.Z = 0.0f;'),
+ 's14_diff_tangent': f('Vector3 d = center - point; Vector3 v;', 'v.Set(-d.Y, d.X, 0.0f);', 'v.Set(d.Y, -d.X, 0.0f);'),
+ 's15_diff_mul_eq': f('Vector3 v = center - point;', SA, SB, 'v *= OrbitRate; *velocity = v;'),
+ 's16_x_y_mul_eq': f('float x = %s; float y = %s; Vector3 v;' % (DX, DY), 'v.Set(-y, x, 0.0f);', 'v.Set(y, -x, 0.0f);', 'v *= OrbitRate; *velocity = v;'),
+ 's17_velocity_set': f('float x = %s; float y = %s;' % (DX, DY), 'velocity->Set(-y, x, 0.0f);', 'velocity->Set(y, -x, 0.0f);', '*velocity *= OrbitRate;'),
+ 's18_tmp_ctor': f('float x = %s; float y = %s; Vector3 v;' % (DX, DY), 'v = Vector3(-y, x, 0.0f);', 'v = Vector3(y, -x, 0.0f);'),
+ 's19_rate_mul': f('float x = %s; float y = %s; Vector3 v;' % (DX, DY), 'v.Set(-y, x, 0.0f);', 'v.Set(y, -x, 0.0f);', '*velocity = OrbitRate * v;'),
+}
+
+# ===== g5.py =====
+CLASS = 'PlanetNode'; FUNC = 'Get_State'; ADDRESS = 0x713670; LENGTH = 0x39f
+exec(open('.work/F3/common_gs.py').read())
+REGIONS = {'rz': (0x7137e3, 0x713866), 'vel': (0x71396d, 0x7139df)}
+OLD = ('\t\tfloat x = center.X - point.X;\n'
+       '\t\tfloat y = center.Y - point.Y;\n\t\tVector3 v;\n'
+       '\t\tif (OrbitRate > 0.0f) {\n'
+       '\t\t\tv.Set(-y, x, 0.0f);\n'
+       '\t\t} else {\n'
+       '\t\t\tv.Set(y, -x, 0.0f);\n'
+       '\t\t}\n'
+       '\t\t*velocity = v * OrbitRate;\n')
+DX = 'center.X - point.X'
+DY = 'center.Y - point.Y'
+XY = 'float x = %s; float y = %s; Vector3 v;' % (DX, DY)
+def f(decl, test='OrbitRate > 0.0f', out='*velocity = v * OrbitRate;', a='v.Set(-y, x, 0.0f);', b='v.Set(y, -x, 0.0f);'):
+    return [(OLD, '\t\t%s\n\t\tif (%s) {\n\t\t\t%s\n\t\t} else {\n\t\t\t%s\n\t\t}\n\t\t%s\n' % (decl, test, a, b, out))]
+FORMS = {
+ 'r1_rate_all': f('float rate = OrbitRate; ' + XY, 'rate > 0.0f', '*velocity = v * rate;'),
+ 'r2_rate_mul_only': f('float rate = OrbitRate; ' + XY, 'OrbitRate > 0.0f', '*velocity = v * rate;'),
+ 'r3_rate_test_only': f('float rate = OrbitRate; ' + XY, 'rate > 0.0f', '*velocity = v * OrbitRate;'),
+ 'r4_rate_after_xy': f(XY + ' float rate = OrbitRate;', 'rate > 0.0f', '*velocity = v * rate;'),
+ 'r5_rate_after_xy_mul': f(XY + ' float rate = OrbitRate;', 'OrbitRate > 0.0f', '*velocity = v * rate;'),
+ 'r6_rate_ref': f('const float &rate = OrbitRate; ' + XY, 'rate > 0.0f', '*velocity = v * rate;'),
+ 'r7_rate_after_if': f(XY, 'OrbitRate > 0.0f', 'float rate = OrbitRate; *velocity = v * rate;'),
+ 'r8_rate_between': f('float x = %s; float rate = OrbitRate; float y = %s; Vector3 v;' % (DX, DY), 'rate > 0.0f', '*velocity = v * rate;'),
+ 'r9_rate_between_mul': f('float x = %s; float rate = OrbitRate; float y = %s; Vector3 v;' % (DX, DY), 'OrbitRate > 0.0f', '*velocity = v * rate;'),
+ 'r10_mul_eq': f(XY, 'OrbitRate > 0.0f', 'v *= OrbitRate; *velocity = v;'),
+ 'r11_scale': f(XY, 'OrbitRate > 0.0f', 'v.Scale(Vector3(OrbitRate, OrbitRate, OrbitRate)); *velocity = v;'),
+ 'r12_fields': f(XY, 'OrbitRate > 0.0f', 'v.X *= OrbitRate; v.Y *= OrbitRate; *velocity = v;'),
+ 'r13_fields_rate': f(XY, 'OrbitRate > 0.0f', 'float rate = OrbitRate; v.X *= rate; v.Y *= rate; *velocity = v;'),
+ 'r14_fields_rate_first': f('float rate = OrbitRate; ' + XY, 'rate > 0.0f', 'v.X *= rate; v.Y *= rate; *velocity = v;'),
+ 'r15_set_out': f(XY, 'OrbitRate > 0.0f', 'velocity->Set(v.X * OrbitRate, OrbitRate * v.Y, v.Z);'),
+ 'r16_xy_swapped_decl': f('float y = %s; float x = %s; Vector3 v;' % (DY, DX)),
+ 'r17_v_out_of_block': f('float x = %s; float y = %s;' % (DX, DY), a='Vector3 v(-y, x, 0.0f); *velocity = v * OrbitRate;', b='Vector3 v(y, -x, 0.0f); *velocity = v * OrbitRate;', out=''),
+ 'r18_abs_sign': f(XY, 'OrbitRate > 0.0f', '*velocity = v * OrbitRate;', a='v.Set(-y, x, 0.0f);', b='v.Set(-y, x, 0.0f); v = -v;'),
+}
+
+# ===== g6.py =====
+CLASS = 'PlanetNode'; FUNC = 'Get_State'; ADDRESS = 0x713670; LENGTH = 0x39f
+exec(open('.work/F3/common_gs.py').read())
+REGIONS = {'rz': (0x7137e3, 0x713866), 'vel': (0x71396d, 0x7139df)}
+OLD = ('\t\tfloat x = center.X - point.X;\n'
+       '\t\tfloat y = center.Y - point.Y;\n\t\tVector3 v;\n'
+       '\t\tif (OrbitRate > 0.0f) {\n'
+       '\t\t\tv.Set(-y, x, 0.0f);\n'
+       '\t\t} else {\n'
+       '\t\t\tv.Set(y, -x, 0.0f);\n'
+       '\t\t}\n'
+       '\t\t*velocity = v * OrbitRate;\n')
+DX = 'center.X - point.X'
+DY = 'center.Y - point.Y'
+def f(decl, a='v.Set(-y, x, 0.0f);', b='v.Set(y, -x, 0.0f);', out='*velocity = v * OrbitRate;', test='OrbitRate > 0.0f'):
+    return [(OLD, '\t\t%s\n\t\tif (%s) {\n\t\t\t%s\n\t\t} else {\n\t\t\t%s\n\t\t}\n\t\t%s\n' % (decl, test, a, b, out))]
+FORMS = {
+ 't1_temp_fields': f('float x = (center - point).X; float y = (center - point).Y; Vector3 v;'),
+ 't2_delta_xy': f('Vector3 d = center - point; float x = d.X; float y = d.Y; Vector3 v;'),
+ 't3_delta_block': f('float x, y; { Vector3 d = center - point; x = d.X; y = d.Y; } Vector3 v;'),
+ 't5_v_diff_xy': f('Vector3 v = center - point; float x = v.X; float y = v.Y;'),
+ 't6_v_ctor_xy': f('Vector3 v(%s, %s, 0.0f); float x = v.X; float y = v.Y;' % (DX, DY)),
+ 't7_v_fields_xy': f('Vector3 v; v.X = %s; v.Y = %s; float x = v.X; float y = v.Y;' % (DX, DY)),
+ 't8_v_set_xy': f('Vector3 v; v.Set(%s, %s, 0.0f); float x = v.X; float y = v.Y;' % (DX, DY)),
+ 't9_ctor_swap': f('Vector3 v(%s, %s, 0.0f);' % (DX, DY), 'float x = v.X; v.X = -v.Y; v.Y = x;', 'float x = v.X; v.X = v.Y; v.Y = -x;'),
+ 't10_fields_swap': f('Vector3 v; v.X = %s; v.Y = %s;' % (DX, DY), 'float x = v.X; v.X = -v.Y; v.Y = x;', 'float x = v.X; v.X = v.Y; v.Y = -x;', 'v.Z = 0.0f; *velocity = v * OrbitRate;'),
+ 't11_x_named_vx': f('Vector3 v; float x = v.X = %s; float y = %s;' % (DX, DY)),
+ 't12_vx_then_x': f('Vector3 v; v.X = %s; float x = v.X; float y = %s;' % (DX, DY)),
+ 't13_x_then_vx': f('Vector3 v; float x = %s; v.X = x; float y = %s;' % (DX, DY)),
+ 't14_x_then_vx_expr': f('Vector3 v; float x = %s; v.X = %s; float y = %s;' % (DX, DX, DY)),
+ 't15_vx_expr_x_used': f('Vector3 v; v.X = %s; float y = %s;' % (DX, DY), 'v.Set(-y, v.X, 0.0f);', 'v.Set(y, -v.X, 0.0f);'),
+ 't16_vy_first_set': f('Vector3 v; float x = %s; float y = %s; v.Y = x;' % (DX, DY), 'v.Set(-y, v.Y, 0.0f);', 'v.Set(y, -v.Y, 0.0f);'),
+ 't17_delta2_block': f('float x, y; { Vector2 d(%s, %s); x = d.X; y = d.Y; } Vector3 v;' % (DX, DY)),
+ 't18_out_param': f('Vector3 v; Vector3::Subtract(center, point, &v); float x = v.X; float y = v.Y;'),
+ 't19_out_param_d': f('Vector3 d; Vector3::Subtract(center, point, &d); float x = d.X; float y = d.Y; Vector3 v;'),
+ 't20_out_param_fields': f('Vector3 v; Vector3::Subtract(center, point, &v);', 'v.Set(-v.Y, v.X, 0.0f);', 'v.Set(v.Y, -v.X, 0.0f);'),
+}
+
+# ===== g7.py =====
+CLASS = 'PlanetNode'; FUNC = 'Get_State'; ADDRESS = 0x713670; LENGTH = 0x39f
+exec(open('.work/F3/common_gs.py').read())
+REGIONS = {'rz': (0x7137e3, 0x713866), 'vel': (0x71396d, 0x7139df)}
+OLD = ('\t\tfloat x = center.X - point.X;\n'
+       '\t\tfloat y = center.Y - point.Y;\n\t\tVector3 v;\n'
+       '\t\tif (OrbitRate > 0.0f) {\n'
+       '\t\t\tv.Set(-y, x, 0.0f);\n'
+       '\t\t} else {\n'
+       '\t\t\tv.Set(y, -x, 0.0f);\n'
+       '\t\t}\n'
+       '\t\t*velocity = v * OrbitRate;\n')
+DX = 'center.X - point.X'
+DY = 'center.Y - point.Y'
+def f(decl, a='v.Set(-y, x, 0.0f);', b='v.Set(y, -x, 0.0f);', out='*velocity = v * OrbitRate;', test='OrbitRate > 0.0f'):
+    return [(OLD, '\t\t%s\n\t\tif (%s) {\n\t\t\t%s\n\t\t} else {\n\t\t\t%s\n\t\t}\n\t\t%s\n' % (decl, test, a, b, out))]
+DA = 'v.Set(-d.Y, d.X, 0.0f);'
+DB = 'v.Set(d.Y, -d.X, 0.0f);'
+FORMS = {
+ 'u1_ctor0_xy': f('Vector3 d(%s, %s, 0.0f); float x = d.X; float y = d.Y; Vector3 v;' % (DX, DY)),
+ 'u2_fields_xy': f('Vector3 d; d.X = %s; d.Y = %s; float x = d.X; float y = d.Y; Vector3 v;' % (DX, DY)),
+ 'u3_ctor0_direct': f('Vector3 d(%s, %s, 0.0f); Vector3 v;' % (DX, DY), DA, DB),
+ 'u4_set0_direct': f('Vector3 d; d.Set(%s, %s, 0.0f); Vector3 v;' % (DX, DY), DA, DB),
+ 'u5_fields_direct': f('Vector3 d; d.X = %s; d.Y = %s; Vector3 v;' % (DX, DY), DA, DB),
+ 'u6_v_first_fields_direct': f('Vector3 v; Vector3 d; d.X = %s; d.Y = %s;' % (DX, DY), DA, DB),
+ 'u7_diff_direct': f('Vector3 d = center - point; Vector3 v;', DA, DB),
+ 'u8_ctor_cz': f('Vector3 d(%s, %s, center.Z); Vector3 v;' % (DX, DY), DA, DB),
+ 'u9_ctor0_xy_vfirst': f('Vector3 v; Vector3 d(%s, %s, 0.0f); float x = d.X; float y = d.Y;' % (DX, DY)),
+ 'u10_dx_only': f('Vector3 d; d.X = %s; float y = %s; Vector3 v;' % (DX, DY), 'v.Set(-y, d.X, 0.0f);', 'v.Set(y, -d.X, 0.0f);'),
+ 'u11_dx_only_x': f('Vector3 d; d.X = %s; float x = d.X; float y = %s; Vector3 v;' % (DX, DY)),
+ 'u12_ctor00': f('Vector3 d(%s, 0.0f, 0.0f); float y = %s; Vector3 v;' % (DX, DY), 'v.Set(-y, d.X, 0.0f);', 'v.Set(y, -d.X, 0.0f);'),
+ 'u13_fields_xy_tmp': f('Vector3 d; d.X = %s; d.Y = %s; Vector3 v;' % (DX, DY), 'v = Vector3(-d.Y, d.X, 0.0f);', 'v = Vector3(d.Y, -d.X, 0.0f);'),
+ 'u14_one_vector': f('Vector3 v; v.X = %s; v.Y = %s;' % (DX, DY), 'v = Vector3(-v.Y, v.X, 0.0f);', 'v = Vector3(v.Y, -v.X, 0.0f);'),
+ 'u15_point_sub': f('Vector3 d = center; d -= point; Vector3 v;', DA, DB),
+}
+
+# ===== g8.py =====
+exec(open('.work/F3/g3.py').read())
+FORMS = {k: v for k, v in FORMS.items() if k in ('T1_U0_G0_I0_D0_A0', 'T2_U0_G0_I0_D0_A0')}
+
+# ===== g9.py =====
+import itertools
+CLASS = 'PlanetNode'; FUNC = 'Get_State'; ADDRESS = 0x713670; LENGTH = 0x39f
+REGIONS = {'rz0': (0x7137ef, 0x713815), 'rz12': (0x713815, 0x713866), 'vel': (0x71396d, 0x7139df)}
+aDT = '\tfloat dt = (float)(int)(time - Time);\t// NAME 2 builder: the time since the packet\'s TimeStamp\n'
+aC = '\tVector3 center(0.0f, 0.0f, 0.0f);\n'
+aP = '\tVector3 point(0.0f, 0.0f, 0.0f);\n'
+aI = '\tMatrix3D transform = Matrix3D::Identity;\n'
+aA = '\t\t\tfloat angle = dt * OrbitRate + OrbitAngle;\n'
+aT = '\t\t\ttransform.Translate(center);\n'
+aR = '\t\t\ttransform.Rotate_Z(angle);\n'
+HEAD = aDT + aC + aP + aI
+DT = 'float dt = (float)(int)(time - Time);'
+CE = 'Vector3 center(0.0f, 0.0f, 0.0f);'
+PO = 'Vector3 point(0.0f, 0.0f, 0.0f);'
+I = {'I0': 'Matrix3D transform = Matrix3D::Identity;', 'I1': 'Matrix3D transform(true);',
+     'I2': 'Matrix3D transform; transform.Make_Identity();', 'I4': 'Matrix3D transform(Matrix3D::Identity);'}
+T = {'T0': 'transform.Translate(center);', 'T1': 'transform.Translate(center[0], center[1], center[2]);',
+     'T2': 'transform.Translate(center.X, center.Y, center.Z);'}
+ORD = {'dcpt': ('d', 'c', 'p', 't'), 'dtcp': ('d', 't', 'c', 'p'), 'tdcp': ('t', 'd', 'c', 'p'), 'cptd': ('c', 'p', 't', 'd'),
+       'cpdt': ('c', 'p', 'd', 't'), 'dpct': ('d', 'p', 'c', 't'), 'tcpd': ('t', 'c', 'p', 'd'), 'dctp': ('d', 'c', 't', 'p')}
+R = {'R0': 'transform.Rotate_Z(angle);', 'R1': 'Matrix3D &tm = transform; tm.Rotate_Z(angle);',
+     'R2': 'transform.Rotate_Z(dt * OrbitRate + OrbitAngle);'}
+FORMS = {}
+for i, t, o, r in itertools.product(I, T, ORD, R):
+    decl = {'d': DT, 'c': CE, 'p': PO, 't': I[i]}
+    f = [(HEAD, ''.join('\t' + decl[k] + '\n' for k in ORD[o])), (aT, '\t\t\t' + T[t] + '\n'), (aR, '\t\t\t' + R[r] + '\n')]
+    FORMS['_'.join((i, t, o, r))] = f
+
+# ===== g10.py =====
+CLASS = 'PlanetNode'; FUNC = 'Get_State'; ADDRESS = 0x713670; LENGTH = 0x39f
+REGIONS = {'rz0': (0x7137ef, 0x713815), 'rz12': (0x713815, 0x713866), 'vel': (0x71396d, 0x7139df)}
+PRE = ('struct F3HolderA { int pad; Matrix3D m; };\n'
+       'struct F3HolderB { Quaternion q; Matrix3D m; };\n'
+       'struct F3HolderC { Vector3 v; Matrix3D m; };\n')
+aI = '\tMatrix3D transform = Matrix3D::Identity;\n'
+aT = '\t\t\ttransform.Translate(center);\n'
+T1 = '\t\t\ttransform.Translate(center[0], center[1], center[2]);\n'
+def h(decl, t=None):
+    f = [(aI, '\t' + decl + '\n')]
+    if t:
+        f.append((aT, t))
+    return f
+FORMS = {
+ 'h1_pad_ref': h('F3HolderA holder; holder.m = Matrix3D::Identity; Matrix3D &transform = holder.m;'),
+ 'h1_pad_ref_T1': h('F3HolderA holder; holder.m = Matrix3D::Identity; Matrix3D &transform = holder.m;', T1),
+ 'h2_quat_ref': h('F3HolderB holder; holder.m = Matrix3D::Identity; Matrix3D &transform = holder.m;'),
+ 'h2_quat_ref_T1': h('F3HolderB holder; holder.m = Matrix3D::Identity; Matrix3D &transform = holder.m;', T1),
+ 'h3_array1': h('Matrix3D ms[2]; ms[1] = Matrix3D::Identity; Matrix3D &transform = ms[1];'),
+ 'h3_array1_T1': h('Matrix3D ms[2]; ms[1] = Matrix3D::Identity; Matrix3D &transform = ms[1];', T1),
+ 'h4_ptr': h('Matrix3D matrix = Matrix3D::Identity; Matrix3D *tp = &matrix; Matrix3D &transform = *tp;'),
+ 'h5_matrix4': h('Matrix4 m4(true); Matrix3D &transform = *(Matrix3D *)&m4;'),
+ 'T1_only': [(aT, T1)],
+}
+
+# ===== g11.py =====
+CLASS = 'PlanetNode'; FUNC = 'Get_State'; ADDRESS = 0x713670; LENGTH = 0x39f
+REGIONS = {'rz0': (0x7137ef, 0x713815), 'rz12': (0x713815, 0x713866), 'vel': (0x71396d, 0x7139df)}
+aT = '\t\t\ttransform.Translate(center);\n'
+aR2 = '\t\t\ttransform.Rotate_Z(-angle);\n'
+T1 = '\t\t\ttransform.Translate(center[0], center[1], center[2]);\n'
+T2 = '\t\t\ttransform.Translate(center.X, center.Y, center.Z);\n'
+FORMS = {}
+# diagnostic only (D302: never committed): how much top-level budget the three-float Translate leaves over
+for tn, t in (('T1', T1), ('T2', T2)):
+    for k in range(1, 9):
+        FORMS['%s_dead_gt_%d' % (tn, k)] = [(aT, t), (aR2, '\t\t\t' + 'transform.Get_Translation(); ' * k + '\n' + aR2)]
+        FORMS['%s_dead_len_%d' % (tn, k)] = [(aT, t), (aR2, '\t\t\t' + 'center.Length2(); ' * k + '\n' + aR2)]
+        FORMS['%s_dead_gt_before_T_%d' % (tn, k)] = [(aT, '\t\t\t' + 'transform.Get_Translation(); ' * k + '\n' + t)]
+
+# ===== g12.py =====
+import itertools, random, os
+CLASS = 'PlanetNode'; FUNC = 'Get_State'; ADDRESS = 0x713670; LENGTH = 0x39f
+REGIONS = {'rz0': (0x7137ef, 0x713815), 'rz12': (0x713815, 0x713866), 'vel': (0x71396d, 0x7139df)}
+aDT = '\tfloat dt = (float)(int)(time - Time);\t// NAME 2 builder: the time since the packet\'s TimeStamp\n'
+aC = '\tVector3 center(0.0f, 0.0f, 0.0f);\n'
+aP = '\tVector3 point(0.0f, 0.0f, 0.0f);\n'
+aI = '\tMatrix3D transform = Matrix3D::Identity;\n'
+HEAD = aDT + aC + aP + aI
+BLOCK = ('\t\t\tcenter = object->PositionalState->Predict_Position(time);\n'
+         '\t\t\tfloat angle = dt * OrbitRate + OrbitAngle;\n'
+         '\t\t\ttransform.Translate(center);\n'
+         '\t\t\ttransform.Rotate_Z(angle);\n'
+         '\t\t\ttransform.Translate(Vector3(OrbitDistance, 0.0f, 0.0f));\n'
+         '\t\t\ttransform.Rotate_Z(-angle);\n'
+         '\t\t\tpoint = transform.Get_Translation();\n')
+DT = 'float dt = (float)(int)(time - Time);'
+CE = {'C0': 'Vector3 center(0.0f, 0.0f, 0.0f);', 'C1': 'Vector3 center(0, 0, 0);', 'C2': 'Vector3 center; center.Set(0.0f, 0.0f, 0.0f);',
+      'C3': 'Vector3 center = Vector3(0.0f, 0.0f, 0.0f);'}
+PO = {'C0': 'Vector3 point(0.0f, 0.0f, 0.0f);', 'C1': 'Vector3 point(0, 0, 0);', 'C2': 'Vector3 point; point.Set(0.0f, 0.0f, 0.0f);',
+      'C3': 'Vector3 point = Vector3(0.0f, 0.0f, 0.0f);'}
+I = {'I0': 'Matrix3D transform = Matrix3D::Identity;', 'I3': 'Matrix3D transform; transform = Matrix3D::Identity;',
+     'I4': 'Matrix3D transform(Matrix3D::Identity);'}
+ORD = {'dcpt': 'dcpt', 'dtcp': 'dtcp', 'tdcp': 'tdcp', 'cptd': 'cptd', 'cpdt': 'cpdt', 'dpct': 'dpct', 'tcpd': 'tcpd', 'dctp': 'dctp',
+       'pcdt': 'pcdt', 'pctd': 'pctd', 'tpcd': 'tpcd', 'ctpd': 'ctpd'}
+PRED = 'object->PositionalState->Predict_Position(time)'
+P = {'P0': 'center = %s;' % PRED, 'P1': 'Vector3 predicted = %s; center = predicted;' % PRED, 'P2': 'center.Set(%s);' % PRED,
+     'P3': 'const Vector3 &predicted = %s; center = predicted;' % PRED}
+A = {'A0': 0, 'A1': 1, 'A2': 2, 'A3': 3}   # the angle: after the centre, after Translate, before the centre, split in two
+T = {'T0': 'transform.Translate(center);', 'T1': 'transform.Translate(center[0], center[1], center[2]);',
+     'T2': 'transform.Translate(center.X, center.Y, center.Z);', 'T4': 'Vector3 offset = center; transform.Translate(offset);',
+     'T5': 'transform.Translate(Vector3(center.X, center.Y, center.Z));'}
+U = {'U0': 'transform.Translate(Vector3(OrbitDistance, 0.0f, 0.0f));', 'U1': 'transform.Translate_X(OrbitDistance);',
+     'U2': 'transform.Translate(OrbitDistance, 0.0f, 0.0f);', 'U3': 'Vector3 radius(OrbitDistance, 0.0f, 0.0f); transform.Translate(radius);',
+     'U4': 'transform.Translate(Vector3(OrbitDistance, 0, 0));'}
+N = {'N0': 'transform.Rotate_Z(-angle);', 'N1': 'transform.Rotate_Z(-(dt * OrbitRate + OrbitAngle));'}
+G = {'G0': 'point = transform.Get_Translation();', 'G1': 'transform.Get_Translation(&point);',
+     'G2': 'point.Set(transform[0][3], transform[1][3], transform[2][3]);', 'G3': 'point.Set(transform.Get_Translation());'}
+AN = 'float angle = dt * OrbitRate + OrbitAngle;'
+random.seed(int(os.environ.get('LAB_SEED', '1')))
+COUNT = int(os.environ.get('LAB_COUNT', '600'))
+FORMS = {}
+while len(FORMS) < COUNT:
+    c = random.choice(list(CE)); i = random.choice(list(I)); o = random.choice(list(ORD)); p = random.choice(list(P))
+    a = random.choice(list(A)); t = random.choice(list(T)); u = random.choice(list(U)); n = random.choice(list(N)); g = random.choice(list(G))
+    name = '_'.join((c, i, o, p, a, t, u, n, g))
+    if name in FORMS:
+        continue
+    decl = {'d': DT, 'c': CE[c], 'p': PO[c], 't': I[i]}
+    lines = []
+    if a == 'A2':
+        lines.append(AN)
+    lines.append(P[p])
+    if a == 'A0':
+        lines.append(AN)
+    if a == 'A3':
+        lines.append('float angle = dt * OrbitRate;')
+    lines.append(T[t])
+    if a == 'A1':
+        lines.append(AN)
+    if a == 'A3':
+        lines.append('angle += OrbitAngle;')
+    lines += ['transform.Rotate_Z(angle);', U[u], N[n], G[g]]
+    FORMS[name] = [(HEAD, ''.join('\t' + decl[k] + '\n' for k in ORD[o])), (BLOCK, ''.join('\t\t\t' + l + '\n' for l in lines))]
+
+# ===== g13.py =====
+import itertools
+CLASS = 'PlanetNode'; FUNC = 'Get_State'; ADDRESS = 0x713670; LENGTH = 0x39f
+REGIONS = {'rz0': (0x7137ef, 0x713815), 'rz12': (0x713815, 0x713866), 'vel': (0x71396d, 0x7139df)}
+MEMBERS = '\tbool Orbit_Center(int time, int unknown, Vector3 *result);'
+DEFS = ('bool TS::Orbit_Center(int time, int unknown, Vector3 *result)\n{\n\tif (OrbitID == 0) {\n\t\treturn(false);\n\t}\n'
+        '\tClientObjectClass *object = Client->Find_Object(OrbitID);\n\tif (object == 0) {\n\t\treturn(false);\n\t}\n'
+        '\t*result = object->PositionalState->Predict_Position(time);\n\treturn(true);\n}\n')
+OLD = ('\t\tClientObjectClass *object;\n'
+       '\t\tif (OrbitID == 0 || (object = Client->Find_Object(OrbitID)) == 0) {\n'
+       '\t\t\tpoint = Unknown0C;\n'
+       '\t\t} else {\n'
+       '\t\t\tcenter = object->PositionalState->Predict_Position(time);\n'
+       '\t\t\tfloat angle = dt * OrbitRate + OrbitAngle;\n'
+       '\t\t\ttransform.Translate(center);\n'
+       '\t\t\ttransform.Rotate_Z(angle);\n'
+       '\t\t\ttransform.Translate(Vector3(OrbitDistance, 0.0f, 0.0f));\n'
+       '\t\t\ttransform.Rotate_Z(-angle);\n'
+       '\t\t\tpoint = transform.Get_Translation();\n'
+       '\t\t}\n')
+T = {'T0': 'transform.Translate(center);', 'T1': 'transform.Translate(center[0], center[1], center[2]);',
+     'T2': 'transform.Translate(center.X, center.Y, center.Z);'}
+U = {'U0': 'transform.Translate(Vector3(OrbitDistance, 0.0f, 0.0f));', 'U1': 'transform.Translate_X(OrbitDistance);',
+     'U2': 'transform.Translate(OrbitDistance, 0.0f, 0.0f);'}
+G = {'G0': 'point = transform.Get_Translation();', 'G1': 'transform.Get_Translation(&point);'}
+def orbit(t, u, g):
+    return ('\t\t\tfloat angle = dt * OrbitRate + OrbitAngle;\n\t\t\t%s\n\t\t\ttransform.Rotate_Z(angle);\n\t\t\t%s\n'
+            '\t\t\ttransform.Rotate_Z(-angle);\n\t\t\t%s\n' % (T[t], U[u], G[g]))
+FORMS = {}
+for t, u, g in itertools.product(T, U, G):
+    k = '_'.join((t, u, g))
+    FORMS['neg_' + k] = [(OLD, '\t\tif (!Orbit_Center(time, 0, &center)) {\n\t\t\tpoint = Unknown0C;\n\t\t} else {\n' + orbit(t, u, g) + '\t\t}\n')]
+    FORMS['pos_' + k] = [(OLD, '\t\tif (Orbit_Center(time, 0, &center)) {\n' + orbit(t, u, g) + '\t\t} else {\n\t\t\tpoint = Unknown0C;\n\t\t}\n')]
+    FORMS['flag_' + k] = [(OLD, '\t\tbool found = Orbit_Center(time, 0, &center);\n\t\tif (found) {\n' + orbit(t, u, g) + '\t\t} else {\n\t\t\tpoint = Unknown0C;\n\t\t}\n')]
+
+# ===== g14.py =====
+CLASS = 'PlanetNode'; FUNC = 'Get_State'; ADDRESS = 0x713670; LENGTH = 0x39f
+exec(open('.work/F3/common_gs.py').read())
+REGIONS = {'rz': (0x7137e3, 0x713866), 'vel': (0x71396d, 0x7139df)}
+PRE = ('inline Vector3 F3MulKA(float k, const Vector3 &a) { return Vector3((k * a.X), (k * a.Y), (k * a.Z)); }\n'
+       'inline Vector3 F3MulAK(const Vector3 &a, float k) { return Vector3((k * a.X), (k * a.Y), (k * a.Z)); }\n'
+       'inline Vector3 F3MulMixed(const Vector3 &a, float k) { return Vector3((a.X * k), (k * a.Y), (a.Z * k)); }\n')
+OLD = ('\t\tfloat x = center.X - point.X;\n'
+       '\t\tfloat y = center.Y - point.Y;\n\t\tVector3 v;\n'
+       '\t\tif (OrbitRate > 0.0f) {\n'
+       '\t\t\tv.Set(-y, x, 0.0f);\n'
+       '\t\t} else {\n'
+       '\t\t\tv.Set(y, -x, 0.0f);\n'
+       '\t\t}\n'
+       '\t\t*velocity = v * OrbitRate;\n')
+DX = 'center.X - point.X'
+DY = 'center.Y - point.Y'
+D = {'xy': 'float x = %s; float y = %s; Vector3 v;' % (DX, DY),
+     'u2': 'Vector3 d; d.X = %s; d.Y = %s; float x = d.X; float y = d.Y; Vector3 v;' % (DX, DY),
+     'u2v': 'Vector3 v; Vector3 d; d.X = %s; d.Y = %s; float x = d.X; float y = d.Y;' % (DX, DY)}
+O = {'vk': '*velocity = v * OrbitRate;', 'kv': '*velocity = OrbitRate * v;',
+     'ka': '*velocity = F3MulKA(OrbitRate, v);', 'ak': '*velocity = F3MulAK(v, OrbitRate);', 'mixed': '*velocity = F3MulMixed(v, OrbitRate);',
+     'set_mixed': 'velocity->Set(v.X * OrbitRate, OrbitRate * v.Y, v.Z);',
+     'set_k': 'velocity->Set(OrbitRate * v.X, OrbitRate * v.Y, v.Z);',
+     'rate_ka': 'float rate = OrbitRate; *velocity = F3MulKA(rate, v);',
+     'ctor_k': '*velocity = Vector3(OrbitRate * v.X, OrbitRate * v.Y, OrbitRate * v.Z);',
+     'scale': 'v.Scale(Vector3(OrbitRate, OrbitRate, OrbitRate)); *velocity = v;',
+     'muleq': 'v *= OrbitRate; *velocity = v;'}
+FORMS = {}
+for d in D:
+    for o in O:
+        FORMS[d + '_' + o] = [(OLD, '\t\t%s\n\t\tif (OrbitRate > 0.0f) {\n\t\t\tv.Set(-y, x, 0.0f);\n\t\t} else {\n\t\t\tv.Set(y, -x, 0.0f);\n\t\t}\n\t\t%s\n' % (D[d], O[o]))]
+
+# ===== g15.py =====
+import itertools
+CLASS = 'PlanetNode'; FUNC = 'Get_State'; ADDRESS = 0x713670; LENGTH = 0x39f
+exec(open('.work/F3/common_gs.py').read())
+REGIONS = {'rz': (0x7137e3, 0x713866), 'vel': (0x71396d, 0x7139df)}
+OLD = ('\t\tfloat x = center.X - point.X;\n'
+       '\t\tfloat y = center.Y - point.Y;\n\t\tVector3 v;\n'
+       '\t\tif (OrbitRate > 0.0f) {\n'
+       '\t\t\tv.Set(-y, x, 0.0f);\n'
+       '\t\t} else {\n'
+       '\t\t\tv.Set(y, -x, 0.0f);\n'
+       '\t\t}\n'
+       '\t\t*velocity = v * OrbitRate;\n')
+DX = 'center.X - point.X'
+DY = 'center.Y - point.Y'
+D = {'xy': 'float x = %s; float y = %s; Vector3 v;' % (DX, DY),
+     'vxy': 'Vector3 v; float x = %s; float y = %s;' % (DX, DY),
+     'u2': 'Vector3 d; d.X = %s; d.Y = %s; float x = d.X; float y = d.Y; Vector3 v;' % (DX, DY),
+     'arr': 'float d[2]; d[0] = %s; d[1] = %s; float x = d[0]; float y = d[1]; Vector3 v;' % (DX, DY),
+     'arr1': 'float d[1]; d[0] = %s; float x = d[0]; float y = %s; Vector3 v;' % (DX, DY),
+     'v2': 'Vector2 d; d.X = %s; d.Y = %s; float x = d.X; float y = d.Y; Vector3 v;' % (DX, DY)}
+S = {'set': ('v.Set(-y, x, 0.0f);', 'v.Set(y, -x, 0.0f);', '', ''),
+     'ctor': ('v = Vector3(-y, x, 0.0f);', 'v = Vector3(y, -x, 0.0f);', '', ''),
+     'fld': ('v.X = -y; v.Y = x; v.Z = 0.0f;', 'v.X = y; v.Y = -x; v.Z = 0.0f;', '', ''),
+     'fldza': ('v.X = -y; v.Y = x;', 'v.X = y; v.Y = -x;', '', 'v.Z = 0.0f; '),
+     'fldzb': ('v.X = -y; v.Y = x;', 'v.X = y; v.Y = -x;', 'v.Z = 0.0f; ', ''),
+     'idx': ('v[0] = -y; v[1] = x; v[2] = 0.0f;', 'v[0] = y; v[1] = -x; v[2] = 0.0f;', '', '')}
+O = {'vk': '*velocity = v * %s;', 'tmp': 'Vector3 scaled = v * %s; *velocity = scaled;',
+     'set': 'velocity->Set(v.X * %s, v.Y * %s, v.Z);', 'set3': 'velocity->Set(v.X * %s, v.Y * %s, v.Z * %s);',
+     'fld': 'velocity->X = v.X * %s; velocity->Y = v.Y * %s; velocity->Z = v.Z;',
+     'ctor': '*velocity = Vector3(v.X * %s, v.Y * %s, v.Z);', 'idx': '*velocity = Vector3(v[0] * %s, v[1] * %s, v[2]);',
+     'muleq': '*velocity = v; *velocity *= %s;'}
+R = {'m': ('', 'OrbitRate', 'OrbitRate'), 'r0': ('float rate = OrbitRate; ', 'rate', 'rate'), 'r1': ('', 'OrbitRate', 'rate'), 'r2': ('float rate = OrbitRate; ', 'OrbitRate', 'rate')}
+FORMS = {}
+for d, s, o, r in itertools.product(D, S, O, R):
+    pre, test, mul = R[r]
+    a, b, zb, za = S[s]
+    out = O[o].replace('%s', mul)
+    if r == 'r1':
+        out = 'float rate = OrbitRate; ' + out
+    FORMS['_'.join((d, s, o, r))] = [(OLD, '\t\t%s%s\n\t\t%sif (%s > 0.0f) {\n\t\t\t%s\n\t\t} else {\n\t\t\t%s\n\t\t}\n\t\t%s%s\n' % (pre, D[d], zb, test, a, b, za, out))]
+
+# ===== g16.py =====
+CLASS = 'PlanetNode'; FUNC = 'Get_State'; ADDRESS = 0x713670; LENGTH = 0x39f
+exec(open('.work/F3/common_gs.py').read())
+REGIONS = {'rz': (0x7137e3, 0x713866), 'vel': (0x71396d, 0x7139df)}
+OLD = ('\t\tfloat x = center.X - point.X;\n'
+       '\t\tfloat y = center.Y - point.Y;\n\t\tVector3 v;\n'
+       '\t\tif (OrbitRate > 0.0f) {\n'
+       '\t\t\tv.Set(-y, x, 0.0f);\n'
+       '\t\t} else {\n'
+       '\t\t\tv.Set(y, -x, 0.0f);\n'
+       '\t\t}\n'
+       '\t\t*velocity = v * OrbitRate;\n')
+DX = 'center.X - point.X'
+DY = 'center.Y - point.Y'
+def f(decl, a, b, out='*velocity = v * OrbitRate;', zb=''):
+    return [(OLD, '\t\t%s\n\t\t%sif (OrbitRate > 0.0f) {\n\t\t\t%s\n\t\t} else {\n\t\t\t%s\n\t\t}\n\t\t%s\n' % (decl, zb, a, b, out))]
+XA = 'v.X = -y; v.Y = x; v.Z = 0.0f;'
+XB = 'v.X = y; v.Y = -x; v.Z = 0.0f;'
+DA = 'v.X = -d.Y; v.Y = d.X; v.Z = 0.0f;'
+DB = 'v.X = d.Y; v.Y = -d.X; v.Z = 0.0f;'
+FORMS = {
+ 'ref_u2_fld': f('Vector3 d; d.X = %s; d.Y = %s; float x = d.X; float y = d.Y; Vector3 v;' % (DX, DY), XA, XB),
+ 'n1_d_fields_direct': f('Vector3 d; d.X = %s; d.Y = %s; Vector3 v;' % (DX, DY), DA, DB),
+ 'n1b_v_first': f('Vector3 v; Vector3 d; d.X = %s; d.Y = %s;' % (DX, DY), DA, DB),
+ 'n2_d_ctor0_direct': f('Vector3 d(%s, %s, 0.0f); Vector3 v;' % (DX, DY), DA, DB),
+ 'n2b_d_ctor0_zcopy': f('Vector3 d(%s, %s, 0.0f); Vector3 v;' % (DX, DY), 'v.X = -d.Y; v.Y = d.X; v.Z = d.Z;', 'v.X = d.Y; v.Y = -d.X; v.Z = d.Z;'),
+ 'n3_d_diff_direct': f('Vector3 d = center - point; Vector3 v;', DA, DB),
+ 'n3b_d_diff_xy': f('Vector3 d = center - point; float x = d.X; float y = d.Y; Vector3 v;', XA, XB),
+ 'n4_d_set_direct': f('Vector3 d; d.Set(%s, %s, 0.0f); Vector3 v;' % (DX, DY), DA, DB),
+ 'n5_one_vector': f('Vector3 v; v.X = %s; v.Y = %s; float y = v.Y;' % (DX, DY), 'v.Y = v.X; v.X = -y; v.Z = 0.0f;', 'v.Y = -v.X; v.X = y; v.Z = 0.0f;'),
+ 'n5b_one_vector_x': f('Vector3 v; v.X = %s; float y = %s;' % (DX, DY), 'v.Y = v.X; v.X = -y; v.Z = 0.0f;', 'v.Y = -v.X; v.X = y; v.Z = 0.0f;'),
+ 'n5c_one_vector_z_after': f('Vector3 v; v.X = %s; float y = %s;' % (DX, DY), 'v.Y = v.X; v.X = -y;', 'v.Y = -v.X; v.X = y;', 'v.Z = 0.0f; *velocity = v * OrbitRate;'),
+ 'n6_xy_fld': f('float x = %s; float y = %s; Vector3 v;' % (DX, DY), XA, XB),
+ 'n7_dx_only_y': f('Vector3 d; d.X = %s; float y = %s; Vector3 v;' % (DX, DY), 'v.X = -y; v.Y = d.X; v.Z = 0.0f;', 'v.X = y; v.Y = -d.X; v.Z = 0.0f;'),
+ 'n8_d_x_copy_y': f('Vector3 d; d.X = %s; d.Y = %s; float y = d.Y; Vector3 v;' % (DX, DY), 'v.X = -y; v.Y = d.X; v.Z = 0.0f;', 'v.X = y; v.Y = -d.X; v.Z = 0.0f;'),
+ 'n9_d_z_first': f('Vector3 d; d.X = %s; d.Y = %s; Vector3 v;' % (DX, DY), 'v.X = -d.Y; v.Y = d.X;', 'v.X = d.Y; v.Y = -d.X;', zb='v.Z = 0.0f; '),
+ 'n10_d_z_after': f('Vector3 d; d.X = %s; d.Y = %s; Vector3 v;' % (DX, DY), 'v.X = -d.Y; v.Y = d.X;', 'v.X = d.Y; v.Y = -d.X;', 'v.Z = 0.0f; *velocity = v * OrbitRate;'),
+ 'n11_d_v_zero_init': f('Vector3 d; d.X = %s; d.Y = %s; Vector3 v(0.0f, 0.0f, 0.0f);' % (DX, DY), 'v.X = -d.Y; v.Y = d.X;', 'v.X = d.Y; v.Y = -d.X;'),
+ 'n12_d_xyz': f('Vector3 d; d.X = %s; d.Y = %s; d.Z = 0.0f; Vector3 v;' % (DX, DY), 'v.X = -d.Y; v.Y = d.X; v.Z = d.Z;', 'v.X = d.Y; v.Y = -d.X; v.Z = d.Z;'),
+ 'n13_d_swap_in_place': f('Vector3 v; v.X = %s; v.Y = %s; v.Z = 0.0f;' % (DX, DY), 'float y = v.Y; v.Y = v.X; v.X = -y;', 'float y = v.Y; v.Y = -v.X; v.X = y;'),
+ 'n14_v2_direct': f('Vector2 d; d.X = %s; d.Y = %s; Vector3 v;' % (DX, DY), DA, DB),
+ 'n15_v2_ctor_direct': f('Vector2 d(%s, %s); Vector3 v;' % (DX, DY), DA, DB),
+ 'n16_d_fields_set': f('Vector3 d; d.X = %s; d.Y = %s; Vector3 v;' % (DX, DY), 'v.Set(-d.Y, d.X, 0.0f);', 'v.Set(d.Y, -d.X, 0.0f);'),
+}
+
+# ===== g17.py =====
+CLASS = 'PlanetNode'; FUNC = 'Get_State'; ADDRESS = 0x713670; LENGTH = 0x39f
+exec(open('.work/F3/common_gs.py').read())
+REGIONS = {'rz': (0x7137e3, 0x713866), 'vel': (0x71396d, 0x7139df)}
+FORMS = {}

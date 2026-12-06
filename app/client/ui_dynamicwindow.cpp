@@ -28,9 +28,9 @@ DynamicWindowInterface::DynamicWindowInterface(ClientClass *client, const char *
 	if (name == NULL || *name == '\0') {
 		name = "STANDARD_BLANK_WINDOW";
 	}
-	MainWindow = Create_Get(new DynamicWindowClass(name, 4));
+	MainWindow = Create_NEW(new DynamicWindowClass(name, 4));
 	MainWindow->Set_Level(level);
-	MainGadget = new DynamicWindowGadgetClass(MainWindow, 0x55, 3, false);
+	MainGadget = new DynamicWindowGadgetClass(MainWindow, GadgetClass::LEFTPRESS | GadgetClass::LEFTRELEASE | GadgetClass::RIGHTPRESS | GadgetClass::RIGHTRELEASE, 3, false);
 	MainGadget->Set_Sort_Order(1000);
 	MainGadget->Set_Dynamic_Object(MainWindow);
 	Unknown64.Unknown_6870E0(MainGadget, 0xFFFFFF, View, 1, 1);
@@ -379,7 +379,7 @@ void DynamicWindowInterface::Add_Text(const char *font_name, int row_index, unsi
 		_vsnprintf(text, 511, format, args);
 		va_end(args);
 	}
-	RefCountPtr<DynamicWindowTextClass> element = DynamicWindowTextClass::Create(font_name, text, flags | 6); element.Peek();
+	RefCountPtr<DynamicWindowTextClass> element = DynamicWindowTextClass::Create(font_name, text, flags | 6); element.Peek();	// device (D302): dead-read, holds 0x58B160 (N36 2026-12-06: without it residue 7, the conversion written out 7, this class's own Add_Element 19, a base-typed local 80)  // NAME 2 builder: the text element created
 	MainWindow->Add_Element(element, row_index);
 }
 

@@ -117,7 +117,7 @@ bool CockpitCameraGadgetClass::Is_Over(float x, float y)
 
 // The Shift arm's own tail copy keeps its +0x28 store apart from the Ctrl arm's (VC6 merges only the identical code after it, as the client's jmp to 0x50B0A8); the release block's camera pointer as a local gives its eax / edx vtable loads
 // @0x50ABC0
-bool CockpitCameraGadgetClass::Unknown_2C(KernelEventClass *event, float x, float y, unsigned int mask)
+bool CockpitCameraGadgetClass::Action(KernelEventClass *event, float x, float y, unsigned int mask)	// NAME 2 builder [event 2, mask 2, x 2, y 2]; was Unknown_2C
 {
 	if (!Unknown_42EE90() || !((SpaceClientClass *)Client)->Unknown_74B5E0()) return(false);
 	bool alt = Unknown_42EC60(0x12, 0);					// VK_MENU
@@ -142,7 +142,7 @@ bool CockpitCameraGadgetClass::Unknown_2C(KernelEventClass *event, float x, floa
 				y = bridge->Pitch;
 				Unknown44 = false;
 				CtrnValueHolderClass<unsigned int> holder(Unknown_BE5F34, 1);
-				Unknown_68();
+				Sticky_Acquire();
 			} else {
 				x = (0.5f - x) * speed + bridge->Yaw;
 				y = (y - 0.5f) * speed + bridge->Pitch;
@@ -153,7 +153,7 @@ bool CockpitCameraGadgetClass::Unknown_2C(KernelEventClass *event, float x, floa
 			bridge->Set_Pitch(y);
 		}
 	} else {
-		if (mask & 0x1000) {
+		if (mask & WHEEL) {
 			float zoom;
 			switch (event->Key) {
 				case 0x101: zoom = -0.5f; break;
@@ -174,7 +174,7 @@ bool CockpitCameraGadgetClass::Unknown_2C(KernelEventClass *event, float x, floa
 				Unknown44 = false;
 				y = 0;
 				CtrnValueHolderClass<unsigned int> holder(Unknown_BE5F34, 1);
-				Unknown_68();
+				Sticky_Acquire();
 			} else {
 				y = (y - 0.5f) * speed;
 			}
@@ -193,7 +193,7 @@ bool CockpitCameraGadgetClass::Unknown_2C(KernelEventClass *event, float x, floa
 				y = ((SpaceClientClass *)Client)->CameraManager->Get_Tilt();
 				Unknown44 = false;
 				CtrnValueHolderClass<unsigned int> holder(Unknown_BE5F34, 1);
-				Unknown_68();
+				Sticky_Acquire();
 			} else {
 				x = (0.5f - x) * speed + ((SpaceClientClass *)Client)->CameraManager->Get_Heading();
 				y = (y - 0.5f) * speed + ((SpaceClientClass *)Client)->CameraManager->Get_Tilt();
@@ -214,7 +214,7 @@ release:
 	Client->As_Space_Client()->Mouse->Unknown_515400();
 	Unknown44 = true;
 	CtrnValueHolderClass<unsigned int> holder(Unknown_BE5F34, 1);
-	Unknown_6C();
+	Sticky_Release();
 	return(false);
 }
 

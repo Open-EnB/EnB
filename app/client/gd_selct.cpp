@@ -77,25 +77,25 @@ bool SelectionGadgetClass::Is_Over(float x, float y)
 }
 
 // 0x66D1E0
-bool SelectionGadgetClass::Unknown_2C(KernelEventClass *event, float x, float y, unsigned int mask)  // NAME 1 neutral
+bool SelectionGadgetClass::Action(KernelEventClass *event, float x, float y, unsigned int mask)  // NAME 1 neutral
 {
 	if (!Enabled || Finished) {
 		return(false);
 	}
-	if (mask & 1) {
+	if (mask & LEFTPRESS) {
 		Armed = true;
-	} else if (mask & 4) {
+	} else if (mask & LEFTRELEASE) {
 		if (Armed) {
 			Finished = true;
 		}
-	} else if (mask & 0x10) {
+	} else if (mask & RIGHTPRESS) {
 		Armed = true;
-	} else if (mask & 0x40) {
+	} else if (mask & RIGHTRELEASE) {
 		if (Armed) {
 			Value = 0;
 			Finished = true;
 		}
-	} else if (mask & 0x100) {
+	} else if (mask & KEYBOARD) {
 		switch (event->Key) {
 			case 0x0D:
 				if ((bool)event->Up) {
@@ -135,7 +135,7 @@ bool SelectionGadgetClass::Unknown_2C(KernelEventClass *event, float x, float y,
 			}
 		}
 	}
-	GadgetClass::Unknown_2C(event, x, y, mask);
+	GadgetClass::Action(event, x, y, mask);
 	if (Armed) {
 		if (Finished) {
 			Enable(false);

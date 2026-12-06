@@ -1,0 +1,16 @@
+HYPOTHESIS = 'N32 b16 DIAGNOSTIC (never committed): which later spend keeps the first FPS += Store_Length out of line: statements after it removed one at a time'
+FILE = 'app/client/frameint.cpp'
+SYMBOL = 'FrameInterfaceClass::Update_Render'
+ADDRESS = 0x53EB00
+
+FPS2 = "\t\tline.Format(\"%d bytes free (AGP + Video)\\n\", DX8Wrapper::Get_Free_Texture_RAM()); text += line;\n"
+DRAW = "\t\t((SpaceClientClass *)Client)->Text->Draw_Text(text);\n\t}\n\n\tMessage_Stat"
+MSG = "\tMessage_Stat(\"Render\", \"\", __FILE__, __LINE__, 0, 0, \"Frame Rate = %4.0f\", FrameRate);\n"
+MEMCALL = "\t\tRender_Memory_Statistics();\n"
+FORMS = {
+    'no_append2': [(FPS2, "\t\tline.Format(\"%d bytes free (AGP + Video)\\n\", DX8Wrapper::Get_Free_Texture_RAM());\n")],
+    'no_line2': [(FPS2, "\n")],
+    'no_draw': [(DRAW, "\n\t}\n\n\tMessage_Stat")],
+    'no_msg': [(MSG, "\n")],
+    'no_page': [(MEMCALL, "\n")],
+}

@@ -1,0 +1,20 @@
+HYPOTHESIS = ('N23 0x43C780 Load_INI: the bool-local early-exit lever (0x7BCA70, 2026-12-05): each loop test in a '
+              'bool local, as an early continue, or both; the advance copied at the continue')
+FILE = 'app/audio/sectorsound.cpp'
+SYMBOL = 'SectorSoundClass::Load_INI'
+ADDRESS = 0x43C780
+
+T2 = '\t\tif (max_elevation != -9999.999f) {\n'
+T1 = '\t\tif (ini.Get_Float(section->Section, "MaxElevation", -9999.999f) != -9999.999f) {\n'
+T3 = '\t\t\tif (index != other && ElevationBands[other].MaxElevation < ElevationBands[index].MaxElevation && min_elevation < ElevationBands[other].MaxElevation) {\n'
+B2 = (T2, '\t\tbool valid = (max_elevation != -9999.999f); if (valid) {\n')
+C2 = (T2, '\t\tif (max_elevation == -9999.999f) continue; {\n')
+BC2 = (T2, '\t\tbool valid = (max_elevation != -9999.999f); if (!valid) continue; {\n')
+B1 = (T1, '\t\tbool counted = (ini.Get_Float(section->Section, "MaxElevation", -9999.999f) != -9999.999f); if (counted) {\n')
+C1 = (T1, '\t\tif (ini.Get_Float(section->Section, "MaxElevation", -9999.999f) == -9999.999f) continue; {\n')
+B3 = (T3, '\t\t\tbool lower = (index != other && ElevationBands[other].MaxElevation < ElevationBands[index].MaxElevation && min_elevation < ElevationBands[other].MaxElevation); if (lower) {\n')
+FORMS = {
+    'b2': [B2], 'c2': [C2], 'bc2': [BC2],
+    'b1': [B1], 'c1': [C1], 'b3': [B3],
+    'b1b2': [B1, B2], 'b1b2b3': [B1, B2, B3], 'b2b3': [B2, B3], 'bc2b1': [BC2, B1],
+}

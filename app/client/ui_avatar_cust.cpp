@@ -485,19 +485,19 @@ void StarbaseAvatarCreationInterface::One_Time()
 	for (i = 0; i < 14; i++) {
 		RefCountPtr<RenderObjClass> sub = Create_Get(InterfaceMesh->Peek_Object()->Get_Sub_Object_By_Name(UIAvatarCustParts[i].Button));
 		Unknown_496AE0(sub.Peek(), 0);
-		Unknown1CC[i] = (RenderObjGadgetClass *)new ButtonGadgetClass(sub.Peek(), *Unknown0AC, 0x55, 3);
+		Unknown1CC[i] = (RenderObjGadgetClass *)new ButtonGadgetClass(sub.Peek(), *Unknown0AC, GadgetClass::LEFTPRESS | GadgetClass::LEFTRELEASE | GadgetClass::RIGHTPRESS | GadgetClass::RIGHTRELEASE, 3);
 		Unknown64.Unknown_6870E0((GadgetClass *)Unknown1CC[i], i + 1, View, 1, 0);
 	}
 	for (i = 0; i < 15; i++) {
 		RefCountPtr<RenderObjClass> sub = Create_Get(InterfaceMesh->Peek_Object()->Get_Sub_Object_By_Name(UIAvatarCustParts[i + 14].Button));
 		Unknown_496AE0(sub.Peek(), 0);
-		Unknown204[i] = (RenderObjGadgetClass *)new ButtonGadgetClass(sub.Peek(), *Unknown0AC, 0x55, 3);
+		Unknown204[i] = (RenderObjGadgetClass *)new ButtonGadgetClass(sub.Peek(), *Unknown0AC, GadgetClass::LEFTPRESS | GadgetClass::LEFTRELEASE | GadgetClass::RIGHTPRESS | GadgetClass::RIGHTRELEASE, 3);
 		Unknown64.Unknown_6870E0((GadgetClass *)Unknown204[i], i + 0x10, View, 1, 0);
 	}
 	for (i = 0; i < 11; i++) {
 		RefCountPtr<RenderObjClass> sub = Create_Get(InterfaceMesh->Peek_Object()->Get_Sub_Object_By_Name(UIAvatarCustParts[i + 29].Button));
 		Unknown_496AE0(sub.Peek(), 0);
-		Unknown240[i] = (RenderObjGadgetClass *)new ButtonGadgetClass(sub.Peek(), *Unknown0AC, 0x55, 3);
+		Unknown240[i] = (RenderObjGadgetClass *)new ButtonGadgetClass(sub.Peek(), *Unknown0AC, GadgetClass::LEFTPRESS | GadgetClass::LEFTRELEASE | GadgetClass::RIGHTPRESS | GadgetClass::RIGHTRELEASE, 3);
 		Unknown64.Unknown_6870E0((GadgetClass *)Unknown240[i], i + 0x20, View, 1, 0);
 	}
 	{

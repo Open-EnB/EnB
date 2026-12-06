@@ -1,0 +1,28 @@
+HYPOTHESIS = 'N4 lever round 2b on 0x641FA0 (tree has the const_iterator walk): Peek_Render_Obj() accessor forms in the distance macros now that the walk spends less'
+FILE = 'app/client/ui_starbase.cpp'
+SYMBOL = 'StarbaseInterface::Unknown_641FA0'
+ADDRESS = 0x641FA0
+
+def acc(tail):
+    return ('\tif ((gadget) && ((RenderObjGadgetClass *)(gadget))->RObj && UnknownC0.D->Avatar) { \\\n'
+            '\t\tVector3 pos = ((RenderObjGadgetClass *)(gadget))->RObj->Get_Transform().Get_Translation(); \\\n' + tail,
+            '\tif ((gadget) && ((RenderObjGadgetClass *)(gadget))->Peek_Render_Obj() && UnknownC0.D->Avatar) { \\\n'
+            '\t\tVector3 pos = ((RenderObjGadgetClass *)(gadget))->Peek_Render_Obj()->Get_Transform().Get_Translation(); \\\n' + tail)
+
+M2 = acc('\t\tVector3 diff =')
+M1 = acc('\t\tVector3 apos =')
+TEST2 = ('\tif ((gadget) && ((RenderObjGadgetClass *)(gadget))->RObj && UnknownC0.D->Avatar) { \\\n'
+         '\t\tVector3 pos = ((RenderObjGadgetClass *)(gadget))->RObj->Get_Transform().Get_Translation(); \\\n\t\tVector3 diff =',
+         '\tif ((gadget) && ((RenderObjGadgetClass *)(gadget))->Peek_Render_Obj() && UnknownC0.D->Avatar) { \\\n'
+         '\t\tVector3 pos = ((RenderObjGadgetClass *)(gadget))->RObj->Get_Transform().Get_Translation(); \\\n\t\tVector3 diff =')
+POS2 = ('\tif ((gadget) && ((RenderObjGadgetClass *)(gadget))->RObj && UnknownC0.D->Avatar) { \\\n'
+         '\t\tVector3 pos = ((RenderObjGadgetClass *)(gadget))->RObj->Get_Transform().Get_Translation(); \\\n\t\tVector3 diff =',
+         '\tif ((gadget) && ((RenderObjGadgetClass *)(gadget))->RObj && UnknownC0.D->Avatar) { \\\n'
+         '\t\tVector3 pos = ((RenderObjGadgetClass *)(gadget))->Peek_Render_Obj()->Get_Transform().Get_Translation(); \\\n\t\tVector3 diff =')
+FORMS = {
+    'm2': [M2],
+    'm1': [M1],
+    'm12': [M1, M2],
+    'test2': [TEST2],
+    'pos2': [POS2],
+}

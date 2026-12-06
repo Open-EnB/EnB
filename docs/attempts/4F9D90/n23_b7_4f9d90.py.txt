@@ -1,0 +1,15 @@
+HYPOTHESIS = ('N23 0x4F9D90 Split: the bool-local test lever (0x7BCA70, 2026-12-05): the entry test, the cursor test '
+              '(the client zeroes skip between its compare and jne) and the too-wide test in bool locals')
+FILE = 'app/shared/split_string.cpp'
+SYMBOL = 'SplitStringClass::Split'
+ADDRESS = 0x4F9D90
+
+E0 = '\tif (text == NULL || *text == 0) {\n'
+E = (E0, '\tbool empty = (text == NULL || *text == 0); if (empty) {\n')
+C0 = '\t\tif (in == cursor_pos) {\n\t\t\tCursorLine = Lines.size();\n'
+C = (C0, '\t\tbool at_cursor = (in == cursor_pos); if (at_cursor) {\n\t\t\tCursorLine = Lines.size();\n')
+W0 = '\t\tif (width > 0.0f && char_width + line_width > width) {\n'
+W = (W0, '\t\tbool too_wide = (width > 0.0f && char_width + line_width > width); if (too_wide) {\n')
+N0 = '\t\t\tif (EscapedNewLines && in[0] == \'\\\' && in[1] == \'n\') {\n'
+N = (N0, '\t\t\tbool escaped = (EscapedNewLines && in[0] == \'\\\' && in[1] == \'n\'); if (escaped) {\n')
+FORMS = {'E': [E], 'C': [C], 'W': [W], 'N': [N], 'CW': [C, W], 'EC': [E, C], 'ECW': [E, C, W], 'ECWN': [E, C, W, N], 'WN': [W, N]}

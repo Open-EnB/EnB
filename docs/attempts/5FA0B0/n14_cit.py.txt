@@ -1,0 +1,12 @@
+HYPOTHESIS = 'N4 lever on 0x5FA0B0: const_iterator reads of the payment types (the inlined find / the loop)'
+FILE = 'app/client/ui_registration.cpp'
+SYMBOL = 'RegistrationInterface::Unknown_5FA0B0'
+ADDRESS = 0x5FA0B0
+LOOP = '\t\t\tfor (std::vector<int>::iterator type = (*it).PaymentTypes.begin(); type != (*it).PaymentTypes.end(); type++) {'
+FIND = '\t\t\t\t\tif (std::find(Unknown598.begin(), Unknown598.end(), *type) == Unknown598.end()) {'
+FORMS = {
+    'cit_type': [(LOOP, LOOP.replace('::iterator type', '::const_iterator type'))],
+    'cit_find': [(FIND, '\t\t\t\t\tstd::vector<int>::const_iterator f = std::find(Unknown598.begin(), Unknown598.end(), *type); if (f == Unknown598.end()) {')],
+    'cit_both': [(LOOP, LOOP.replace('::iterator type', '::const_iterator type')),
+                 (FIND, '\t\t\t\t\tstd::vector<int>::const_iterator f = std::find(Unknown598.begin(), Unknown598.end(), *type); if (f == Unknown598.end()) {')],
+}

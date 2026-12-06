@@ -1,0 +1,16 @@
+FILE = 'app/client/fontmanager.cpp'
+exec(open('../../run-2026-12-05/N4/d7_dead.py').read().split(chr(10) + 'FORMS = {')[0])
+HYPOTHESIS = ('N4 d8 (regain round: 0x6D28C0 dead read, 0x6D1010 inline_depth pragma) on top of the const_iterator forms')
+SYMBOL = 'FontManagerClass::Unknown_6D28C0'
+ADDRESS = 0x6D28C0
+B = PCIT + FCIT + s('\tstd::hash_map<std::string, FontSys *>::const_iterator it = Styles.find(name);\n\n') + f(nodead16())
+L28 = '\tPeek_Font(object)->Unknown_Set_Styles(value);'
+L10 = '\tFontSys *style = Get_Style(name);\n\tstyle->CurrentColor'
+assert SRC.count(L10) == 1
+FORMS = {
+    'b': B,
+    'n28_local': B + f(nodead28()) + [(FILE, L28, '\tManagedFontClass *font = Peek_Font(object); font->Unknown_Set_Styles(value);')],
+    'n28_this': B + f(nodead28()) + [(FILE, L28, '\tthis->Peek_Font(object)->Unknown_Set_Styles(value);')],
+    'n10_str': B + f(nodepth()) + [(FILE, L10, '\tFontSys *style = Get_Style(std::string(name));\n\tstyle->CurrentColor')],
+    'n10_strloc': B + f(nodepth()) + [(FILE, L10, '\tstd::string key = name; FontSys *style = Get_Style(key);\n\tstyle->CurrentColor')],
+}

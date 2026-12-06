@@ -1,0 +1,9 @@
+HYPOTHESIS = 'N4 lever on 0x84BE60: the split list walked through a const_iterator'
+FILE = 'app/common/target_generator_summary.cpp'
+SYMBOL = 'String_To_Value'
+ADDRESS = 0x84BE60
+LOOP = '\tfor (std::vector<std::string>::iterator it = list.begin(); it != list.end(); ++it) {'
+FORMS = {
+    'cit': [(LOOP, LOOP.replace('::iterator it', '::const_iterator it'))],
+    'cit_post': [(LOOP, LOOP.replace('::iterator it', '::const_iterator it').replace('++it)', 'it++)'))],
+}

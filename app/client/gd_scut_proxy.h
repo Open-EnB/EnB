@@ -37,7 +37,7 @@ public:
 	UIScutProxyGadgetClass(UIScutBarClass *owner, RenderObjClass *robj, const LayerClass &layer, unsigned int mask, int bttn_idx);	// 0x66C9C0 (ui_scut.cpp's 0x610F80: the bar, its 'bttn_%d_%02d' model, the layer, 0x55, the button)  // NAME 3 agree qwen+sonnet [owner 2 builder, robj 1 neutral, layer 1 neutral, mask 1 neutral, bttn_idx 2 builder]: the assert's 'Owner' / the base's / 0x611BD0's asserts
 	virtual ~UIScutProxyGadgetClass();									// +0x00 0x66CA60 (deleting 0x66CA30)
 	virtual UIScutProxyGadgetClass *As_UIScutProxyGadget() { return(this); }						// +0x14 0x66CA10 (inline; itself: 'are you a shortcut button')
-	virtual bool Unknown_2C(KernelEventClass *event, float x, float y, unsigned int mask);	// +0x2C 0x66CA80 (the base's; bit 0 makes this the bar's active shortcut, bit 2 clears it)  // NAME 1 [event, x, y, mask]: the base's
+	virtual bool Action(KernelEventClass *event, float x, float y, unsigned int mask);	// +0x2C 0x66CA80 (the base's; bit 0 makes this the bar's active shortcut, bit 2 clears it)	// NAME 2 builder [event 2, mask 2, x 2, y 2]; was Unknown_2C
 
 	void Set_Shortcut(GadgetClass *gadget);								// 0x66CB20 (ui_scut_gadgets.cpp's Create_Shortcut 0x614360: the gadget onto the bar at this button, 0x611BD0)  // NAME 2: what it does; NAME 1 [gadget]: what 0x614360 passes
 	void Unknown_66CB50();												// 0x66CB50 (ui_scut.cpp's 0x612430, every frame: the target's slot +0x84 with this button)

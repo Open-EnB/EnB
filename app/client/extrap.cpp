@@ -894,7 +894,6 @@ ShipState::ShipState(AdvancedPositionalUpdatePacketClass *packet)
 }
 
 
-// NOT EXACT: 0x710A20 order: the turn's spill to the stack (the client stores Unknown80 + Unknown50 once in a float slot and reloads it for Unknown4C)
 void ShipState::Tick()
 {
 	Transform.Translate_X(Speed);
@@ -930,11 +929,12 @@ void ShipState::Tick()
 		}
 	}
 	if (Unknown48 || Unknown7C) {
+		float turn = Unknown80 + Unknown50;	// NAME 2 builder
 		Transform.In_Place_Pre_Rotate_Z(Unknown80 + Unknown50);
-		Unknown4C += Unknown80 + Unknown50;
+		Unknown4C += turn;
 	}
 	if (Unknown88) {
-		float correction = Transform[2][1] / 2048.0f; Unknown8C = Unknown90 * Unknown8C - correction;
+		Unknown8C = Unknown90 * Unknown8C - Transform.Get_Y_Vector().Z / 2048.0f;
 		Transform.Rotate_X(Unknown8C);
 		if (fabs(Unknown8C) < 0.000001f) {
 			Unknown88 = false;
@@ -981,11 +981,11 @@ void ShipState::Reverse_Tick()
 	}
 	if (Unknown8C != 0.0f) {
 		Transform.Rotate_X(-Unknown8C);
-		Unknown8C = (Transform[2][1] * (1.0f / 2048.0f) + Unknown8C) / Unknown90;
+		Unknown8C = (Transform.Get_Y_Vector().Z * (1.0f / 2048.0f) + Unknown8C) / Unknown90;
 	}
 	if (Unknown98 != 0.0f) {
 		Transform.Rotate_Y(-Unknown98);
-		Unknown98 = (Unknown98 - Transform[2][0] * (1.0f / 2048.0f)) / Unknown9C;
+		Unknown98 = (Unknown98 - Transform.Get_X_Vector().Z * (1.0f / 2048.0f)) / Unknown9C;
 	}
 	if (Unknown48 || Unknown7C) {
 		float turn = Unknown80;
@@ -1665,25 +1665,37 @@ PlanetNode::PlanetNode(PlanetPositionalUpdatePacketClass *packet, ClientClass *c
 }
 
 
-// NOT EXACT: 0x713670 register (residue 6, rows 274/274; center / point declared before transform; Translate(Vector3(OrbitDist, 0, 0)) spends the budget so Rotate_Z(-angle) goes out of line (0x577940) as the client; left: x87 operand order in Rotate_Z)
+bool PlanetNode::Get_Orbit_Center(int time, int unknown, Vector3 *result)
+{
+	if (OrbitID == 0) {
+		return(false);
+	}
+	ClientObjectClass *object = Client->Find_Object(OrbitID);	// NAME 2 builder
+	if (object == 0) {
+		return(false);
+	}
+	*result = object->PositionalState->Predict_Position(time);
+	return(true);
+}
+
+
 void PlanetNode::Get_State(unsigned int time, Vector3 *position, Quaternion *orientation, Vector3 *velocity, float *speed, Vector3 *rotrate, bool predict)
 {
-	float dt = (float)(time - Time);
+	float dt = (float)(int)(time - Time);	// NAME 2 builder: the time since the packet's TimeStamp
 	Vector3 center(0.0f, 0.0f, 0.0f);
 	Vector3 point(0.0f, 0.0f, 0.0f);
 	Matrix3D transform = Matrix3D::Identity;
 	if (position || velocity) {
-		ClientObjectClass *object;
-		if (OrbitID == 0 || (object = Client->Find_Object(OrbitID)) == 0) {
-			point = Unknown0C;
-		} else {
-			center = object->PositionalState->Predict_Position(time);
+		bool found = Get_Orbit_Center(time, 0, &center);	// NAME 2 builder
+		if (found) {
 			float angle = dt * OrbitRate + OrbitAngle;
 			transform.Translate(center);
 			transform.Rotate_Z(angle);
 			transform.Translate(Vector3(OrbitDistance, 0.0f, 0.0f));
 			transform.Rotate_Z(-angle);
 			point = transform.Get_Translation();
+		} else {
+			point = Unknown0C;
 		}
 		if (!predict) {
 			Unknown0C = point;
@@ -1698,14 +1710,16 @@ void PlanetNode::Get_State(unsigned int time, Vector3 *position, Quaternion *ori
 		*orientation = Build_Quaternion(transform);
 	}
 	if (velocity) {
-		float x = center.X - point.X;
-		float y = center.Y - point.Y; Vector3 v;
+		Vector3 offset;	// NAME 2 builder: from the orbit point to the centre
+		offset.X = center.X - point.X;
+		offset.Y = center.Y - point.Y;
+		Vector3 tangent;	// NAME 2 builder; was v
 		if (OrbitRate > 0.0f) {
-			v.Set(-y, x, 0.0f);
+			tangent.X = -offset.Y; tangent.Y = offset.X; tangent.Z = 0.0f;
 		} else {
-			v.Set(y, -x, 0.0f);
+			tangent.X = offset.Y; tangent.Y = -offset.X; tangent.Z = 0.0f;
 		}
-		*velocity = v * OrbitRate;
+		*velocity = tangent * OrbitRate;
 	}
 	if (speed) {
 		*speed = OrbitRate * OrbitDistance;
@@ -1713,20 +1727,6 @@ void PlanetNode::Get_State(unsigned int time, Vector3 *position, Quaternion *ori
 	if (rotrate) {
 		rotrate->Set(0.0f, 0.0f, 0.0f);
 	}
-}
-
-
-bool PlanetNode::Get_Orbit_Center(int time, int unknown, Vector3 *result)
-{
-	if (OrbitID == 0) {
-		return(false);
-	}
-	ClientObjectClass *object = Client->Find_Object(OrbitID);
-	if (object == 0) {
-		return(false);
-	}
-	*result = object->PositionalState->Predict_Position(time);
-	return(true);
 }
 
 
@@ -1984,5 +1984,13 @@ void FormationNode::Get_State(unsigned int time, Vector3 *position, Quaternion *
 **	Every function of the window is written; the not-exact ones say why above them (docs/data/not-exact.md).
 **	Forms that mattered: WW's Equal_Within_Epsilon before Slerp, In_Place_Pre_Rotate_Z for the turn,
 **	`float turn = Unknown80; turn += Unknown50;`, WWMath::Min / Max for the speed, assignment (not
-**	initialisation) of returned Vectors where the client copies them, end_time (the parameter) in 0x7119B0.
+**	initialisation) of returned Vectors where the client copies them, end_time (the parameter) in 0x7119B0,
+**	Get_X / Get_Y_Vector().Z for the tilt corrections' Row[2][k] (0x710A20; identical in 0x711050), the
+**	forward turn as a named float beside the same sum passed to In_Place_Pre_Rotate_Z (0x710A20: VC6 shares the
+**	sum, hands the FPU value to the inline and homes the named float in memory, the client's fst [esp+4]),
+**	Get_Orbit_Center (0x7135F0, no callers left in the client) called by Get_State with its bool held in a
+**	local (0x713670: the inlined copy, center address-taken, gives Rotate_Z(angle)'s operand order), and the
+**	velocity's offset as two fields of a Vector3 with the tangent assigned field by field (offset.X takes the
+**	client's [esp+0x2c] where a named float spills to predict's dead slot; through Set() the product loads
+**	v.Y before the rate).
 */

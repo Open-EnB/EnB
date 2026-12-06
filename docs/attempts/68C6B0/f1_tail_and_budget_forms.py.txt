@@ -1,0 +1,826 @@
+# ===== .work/F1/common.py (F1, run 2026-12-05; python tools/re/trybatch.py run with common.py beside it) =====
+FILE = 'app/client/inv_render.cpp'
+SYMBOL = ''
+ADDRESS = 0x68C6B0
+DH = 'app/shared/duration.h'
+NL = chr(10)
+TAB = chr(9)
+
+_TEXT = open(FILE, encoding='utf-8').read()
+_SRC = _TEXT.split(NL)
+L1 = _SRC[0] + NL
+L142 = [l for l in _SRC if l.startswith('static inline void Set_Cannot_Use_Indicator')][0] + NL
+L143 = [l for l in _SRC if l.startswith('static inline void Unknown_Refresh')][0] + NL
+LAYERS = [(L142, NL), (L143, NL)]
+SITE = [l for l in _SRC if l.startswith(TAB * 2 + 'Unknown_Refresh(this, level, count, usable, item); CannotUseIndicator.Peek();')][0] + NL * 4
+PLAIN_SITE = (TAB * 2 + "Set_Level(level);" + NL + TAB * 2 + "Set_Count(count);" + NL
+              + TAB * 2 + "Set_Indicator(!usable, CannotUseIndicator);" + NL + TAB * 2 + "Unknown_68EB10(item);" + NL)
+PLAIN = [(SITE, PLAIN_SITE)] + LAYERS
+SUMDEF = [(L1, '#define __DURATION_SUM' + TAB + L1)]
+
+T3 = TAB * 3
+LEVELDECL = T3 + "int item_level = item->TechLevel;" + TAB + "// NAME 2 builder" + NL
+NOW = T3 + "DurationClass now(space_client->CurrentTime);  // NAME 2 builder" + NL
+TEST = T3 + "if (!force && NextRefreshTime.Time <= now.Time) {" + NL
+INV = T3 + "RefCountPtr<InvDataClass> inv_data = Create_Peek(Peek_Inv_Data());" + NL
+USABLE = T3 + "usable = Unknown_68C3E0(space_client, item, inv_data, slot);" + NL
+STORE = T3 + "NextRefreshTime = now.Time + _Unknown_BE6588.Time * 1000;" + NL
+LEVEL = T3 + "level = item_level;" + NL
+for s in (LEVELDECL, NOW, TEST, INV, USABLE, STORE, LEVEL):
+    assert _TEXT.count(s) == 1, s
+# the whole tail of the item block, for forms that restructure it (same line count: 9 lines)
+BLOCK = LEVELDECL + NOW + TEST + T3 + TAB + "goto done;" + NL + T3 + "}" + NL + INV + USABLE + STORE + LEVEL
+assert _TEXT.count(BLOCK) == 1
+
+_DH = open(DH, encoding='utf-8').read().split(NL)
+DPLUS = [l for l in _DH if l.startswith(TAB + 'template<class T> DurationClass operator+(const T &that) const')][0] + NL
+TOUCH = [('app/client/inv_trade_render.h', '#include "inv_render.h"', '#include "inv_render.h" '),
+         ('app/client/inv_render.h', 'duration.h"', 'duration.h" ')]
+def dh(text):
+    """add members to DurationClass under __DURATION_SUM (the same line as operator+, before it)"""
+    return [(DH, DPLUS, TAB + text + ' ' + DPLUS.lstrip(TAB))] + TOUCH
+def dh_plus(text):
+    """replace DurationClass's operator+ line"""
+    return [(DH, DPLUS, TAB + text + NL)] + TOUCH
+LE_TEXT = "bool operator<=(const DurationClass &that) const { return Time <= that.Time; }"
+LE = dh(LE_TEXT)
+
+# ===== .work/F1/p1.py (F1, run 2026-12-05; python tools/re/trybatch.py run with common.py beside it) =====
+import sys, os
+sys.path.insert(0, os.path.join(os.getcwd(), '.work', 'F1'))
+from common import *
+HYPOTHESIS = "0x68C6B0 (lever: real template spenders, N17's DurationClass operator+ member template and ClientClass::Get_Time, on the device-free form 27)"
+GT = [(NOW, "\t\t\tDurationClass now(space_client->Get_Time());\n")]
+GT2 = [(NOW, "\t\t\tDurationClass now = space_client->Get_Time();\n")]
+SUM = [(STORE, "\t\t\tNextRefreshTime = now + DurationClass(_Unknown_BE6588.Time * 1000);\n")]
+SUM2 = [(STORE, "\t\t\tNextRefreshTime = now + _Unknown_BE6588.Time * 1000;\n")]
+LET = [(TEST, "\t\t\tif (!force && NextRefreshTime <= now) {\n")] + LE
+D = SUMDEF
+FORMS = {
+    'plain': PLAIN,
+    'plain_def': PLAIN + D,
+    'gt': PLAIN + D + GT,
+    'gt2': PLAIN + D + GT2,
+    'sum': PLAIN + D + SUM,
+    'sum2': PLAIN + D + SUM2,
+    'gt_sum': PLAIN + D + GT + SUM,
+    'le': PLAIN + D + LET,
+    'gt_le': PLAIN + D + GT + LET,
+    'sum_le': PLAIN + D + SUM + LET,
+    'gt_sum_le': PLAIN + D + GT + SUM + LET,
+    'gt2_sum_le': PLAIN + D + GT2 + SUM + LET,
+}
+
+# ===== .work/F1/p2.py (F1, run 2026-12-05; python tools/re/trybatch.py run with common.py beside it) =====
+import sys, os
+sys.path.insert(0, os.path.join(os.getcwd(), '.work', 'F1'))
+from common import *
+HYPOTHESIS = "0x68C6B0 (lever: real template spenders): the interval's operator+ with now as the argument (the client adds now to the product), operator<= on the timer test, Get_Time"
+GT = [(NOW, "\t\t\tDurationClass now(space_client->Get_Time());\n")]
+SUM = [(STORE, "\t\t\tNextRefreshTime = now + DurationClass(_Unknown_BE6588.Time * 1000);\n")]
+RSUM = [(STORE, "\t\t\tNextRefreshTime = DurationClass(_Unknown_BE6588.Time * 1000) + now;\n")]
+CNOW = [(NOW, "\t\t\tconst DurationClass now(space_client->CurrentTime);\n")]
+LET = [(TEST, "\t\t\tif (!force && NextRefreshTime <= now) {\n")] + LE
+D = SUMDEF
+FORMS = {
+    "rsum_plain_site_base": PLAIN + D + RSUM,
+    'rsum': PLAIN + D + RSUM,
+    'rsum_gt': PLAIN + D + RSUM + GT,
+    'rsum_le': PLAIN + D + RSUM + LET,
+    'rsum_gt_le': PLAIN + D + RSUM + GT + LET,
+    'le': PLAIN + D + LET,
+    'gt_le': PLAIN + D + GT + LET,
+    'sum_le': PLAIN + D + SUM + LET,
+    'sum_gt_le': PLAIN + D + SUM + GT + LET,
+    'csum': PLAIN + D + SUM + CNOW,
+    'crsum': PLAIN + D + RSUM + CNOW,
+}
+
+# ===== .work/F1/p3.py (F1, run 2026-12-05; python tools/re/trybatch.py run with common.py beside it) =====
+import sys, os
+sys.path.insert(0, os.path.join(os.getcwd(), '.work', 'F1'))
+from common import *
+HYPOTHESIS = "0x68C6B0 (lever: real template spenders): the interval's operator+ with now as the argument (the client adds now to the product), operator<= on the timer test, Get_Time"
+GT = [(NOW, "\t\t\tDurationClass now(space_client->Get_Time());\n")]
+SUM = [(STORE, "\t\t\tNextRefreshTime = now + DurationClass(_Unknown_BE6588.Time * 1000);\n")]
+RSUM = [(STORE, "\t\t\tNextRefreshTime = DurationClass(_Unknown_BE6588.Time * 1000) + now;\n")]
+CNOW = [(NOW, "\t\t\tconst DurationClass now(space_client->CurrentTime);\n")]
+LET = [(TEST, "\t\t\tif (!force && NextRefreshTime <= now) {\n")] + LE
+D = SUMDEF
+FORMS = {
+    'rsum_le': PLAIN + D + RSUM + LET,
+    'rsum_gt_le': PLAIN + D + RSUM + GT + LET,
+    'le': PLAIN + D + LET,
+    'gt_le': PLAIN + D + GT + LET,
+    'sum_le': PLAIN + D + SUM + LET,
+    'sum_gt_le': PLAIN + D + SUM + GT + LET,
+}
+
+# ===== .work/F1/p4.py (F1, run 2026-12-05; python tools/re/trybatch.py run with common.py beside it) =====
+import sys, os
+sys.path.insert(0, os.path.join(os.getcwd(), '.work', 'F1'))
+from common import *
+HYPOTHESIS = "0x68C6B0 (lever: real template spenders): DurationClass operator<= on the timer test, N17's operator+ template for the store, with inv_data's block (the release before level)"
+GT = [(NOW, T3 + "DurationClass now(space_client->Get_Time());" + NL)]
+SUM_S = T3 + "NextRefreshTime = now + DurationClass(_Unknown_BE6588.Time * 1000);" + NL
+RSUM_S = T3 + "NextRefreshTime = DurationClass(_Unknown_BE6588.Time * 1000) + now;" + NL
+TEST_LE = T3 + "if (!force && NextRefreshTime <= now) {" + NL
+SUM = [(STORE, SUM_S)]
+RSUM = [(STORE, RSUM_S)]
+LET = [(TEST, TEST_LE)] + LE
+D = SUMDEF
+
+def block(test=TEST, store=STORE, now=NOW):
+    new = (LEVELDECL + now + test + T3 + TAB + "goto done;" + NL + T3 + "}" + NL
+           + T3 + "{ " + INV.lstrip(TAB) + USABLE + store.rstrip(NL) + " }" + NL + LEVEL)
+    return [(BLOCK, new)]
+
+FORMS = {
+    'le': PLAIN + D + LET,
+    'gt_le': PLAIN + D + GT + LET,
+    'rsum_le': PLAIN + D + RSUM + LET,
+    'dev_le': D + LET,
+    'blk': block(),
+    'blk_le': D + block(test=TEST_LE) + LE,
+    'blk_plain': PLAIN + block(),
+    'blk_plain_le': PLAIN + D + block(test=TEST_LE) + LE,
+    'blk_plain_sum': PLAIN + D + block(store=SUM_S),
+    'blk_plain_sum_le': PLAIN + D + block(test=TEST_LE, store=SUM_S) + LE,
+    'blk_sum': D + block(store=SUM_S),
+    'blk_sum_le': D + block(test=TEST_LE, store=SUM_S) + LE,
+}
+
+# ===== .work/F1/p5.py (F1, run 2026-12-05; python tools/re/trybatch.py run with common.py beside it) =====
+import sys, os
+sys.path.insert(0, os.path.join(os.getcwd(), '.work', 'F1'))
+from common import *
+import common
+_TEXT = common._TEXT
+HYPOTHESIS = "0x68C6B0: inv_data's block (the release before level, r29 exact) with candidate-order levers: two peek variables, key shifts, a bool for the early exit, if / else"
+
+def block(test=TEST, store=STORE, now=NOW, goto=None, tail=LEVEL, head=LEVELDECL):
+    g = goto or (T3 + TAB + "goto done;" + NL + T3 + "}" + NL)
+    new = (head + now + test + g
+           + T3 + "{ " + INV.lstrip(TAB) + USABLE + store.rstrip(NL) + " }" + NL + tail)
+    return [(BLOCK, new)]
+
+D2A = T3 + "data = Peek_Inv_Data()->Unknown_688850();" + NL
+D2B = T3 + "ItemTemplateClass *other = data->Get_Item(slot, false);" + TAB + "// NAME 2 builder: the other list's item template" + NL
+assert _TEXT.count(D2A) == 1 and _TEXT.count(D2B) == 1
+i = _TEXT.index(D2A)
+j = _TEXT.index(T3 + "int item_level")
+SECOND = _TEXT[i:j]
+TWO = [(SECOND, SECOND.replace("data = Peek_Inv_Data()->Unknown_688850();", "InvDataPeekClass *data2 = Peek_Inv_Data()->Unknown_688850();")
+        .replace("data->", "data2->"))]
+MARK = "// 0x68C6B0" + NL + "void InventoryRenderClass::Update_Render(bool force)" + NL
+assert _TEXT.count(MARK) == 1
+def shift(n):
+    return [(MARK, "enum { " + ", ".join("F1_KEY_%d_%d" % (n, k) for k in range(n)) + " };" + TAB + MARK)]
+BOOLT = T3 + "bool wait = !force && NextRefreshTime.Time <= now.Time; if (wait) {" + NL
+BOOLT2 = T3 + "bool expired = NextRefreshTime.Time <= now.Time; if (!force && expired) {" + NL
+# if / else: the block is the else arm
+IFELSE = (LEVELDECL + NOW + TEST + T3 + TAB + "goto done;" + NL
+          + T3 + "} else { " + INV.lstrip(TAB) + USABLE + STORE.rstrip(NL) + " }" + NL + NL + LEVEL)
+# positive test, the block is the then arm
+POS = (LEVELDECL + NOW + T3 + "if (force || !(NextRefreshTime.Time <= now.Time)) {" + NL
+       + T3 + TAB + INV.lstrip(TAB) + TAB + USABLE + TAB + STORE
+       + T3 + "} else goto done;" + NL + NL + LEVEL)
+assert IFELSE.count(NL) == BLOCK.count(NL) and POS.count(NL) == BLOCK.count(NL)
+FORMS = {
+    'blk': block(),
+    'blk_two': block() + TWO,
+    'two': TWO,
+    'blk_bool': block(test=BOOLT),
+    'blk_bool2': block(test=BOOLT2),
+    'blk_ifelse': [(BLOCK, IFELSE)],
+    'blk_pos': [(BLOCK, POS)],
+    'blk_k1': block() + shift(1),
+    'blk_k2': block() + shift(2),
+    'blk_k3': block() + shift(3),
+    'blk_k5': block() + shift(5),
+    'blk_k8': block() + shift(8),
+    'blk_k13': block() + shift(13),
+    'blk_k21': block() + shift(21),
+    'blk_k32': block() + shift(32),
+}
+
+# ===== .work/F1/p6.py (F1, run 2026-12-05; python tools/re/trybatch.py run with common.py beside it) =====
+import sys, os
+sys.path.insert(0, os.path.join(os.getcwd(), '.work', 'F1'))
+from common import *
+import common
+_TEXT = common._TEXT
+HYPOTHESIS = "0x68C6B0 (diagnostic): the release before level through an inline member holding inv_data and the timer store (named local, or a temporary argument), on the device-free and the device forms; a bare temporary argument"
+IH = 'app/client/inv_render.h'
+HANCHOR = TAB + "InvDataClass *Peek_Inv_Data();"
+assert open(IH, encoding='utf-8').read().count(HANCHOR) == 1
+def decl(params):
+    return [(IH, HANCHOR, TAB + "bool Unknown_Usable(%s);" % params + HANCHOR)] + TOUCH[:1]
+P3 = "class SpaceClientClass *space_client, ItemTemplateClass *item, int slot, %s now"
+P2 = "class SpaceClientClass *space_client, ItemTemplateClass *item, const RefCountPtr<InvDataClass> &data, int slot, %s now"
+SUMX = "NextRefreshTime = now.Time + _Unknown_BE6588.Time * 1000;"
+def h3(nowtype):
+    p = P3 % nowtype
+    body = ("inline bool InventoryRenderClass::Unknown_Usable(%s) { RefCountPtr<InvDataClass> inv_data = Create_Peek(Peek_Inv_Data()); "
+            "bool usable = Unknown_68C3E0(space_client, item, inv_data, slot); %s return(usable); }" % (p, SUMX))
+    return decl(p), body, "usable = Unknown_Usable(space_client, item, slot, now);"
+def h2(nowtype):
+    p = P2 % nowtype
+    body = ("inline bool InventoryRenderClass::Unknown_Usable(%s) { bool usable = Unknown_68C3E0(space_client, item, data, slot); %s return(usable); }" % (p, SUMX))
+    return decl(p), body, "usable = Unknown_Usable(space_client, item, Create_Peek(Peek_Inv_Data()), slot, now);"
+def site(call):
+    return [(BLOCK, LEVELDECL + NOW + TEST + T3 + TAB + "goto done;" + NL + T3 + "}" + NL + T3 + call + NL + NL + NL + LEVEL)]
+def plain(h):
+    d, body, call = h
+    return d + [(SITE, PLAIN_SITE), (L142, body + NL), (L143, NL)] + site(call)
+def dev(h):
+    d, body, call = h
+    return d + [(L142, body + " " + L142)] + site(call)
+TMP = [(BLOCK, LEVELDECL + NOW + TEST + T3 + TAB + "goto done;" + NL + T3 + "}" + NL + NL
+        + T3 + "usable = Unknown_68C3E0(space_client, item, Create_Peek(Peek_Inv_Data()), slot);" + NL + STORE + LEVEL)]
+INST = "enum { F1_SIZE = sizeof(RefCountPtr<InvDataClass>) };"
+def plain2(h):
+    d, body, call = h
+    return d + [(SITE, PLAIN_SITE), (L142, body + NL), (L143, INST + NL)] + site(call)
+def dev2(h):
+    d, body, call = h
+    return d + [(L142, INST + " " + body + " " + L142)] + site(call)
+FORMS = {
+    'h3_ref': plain(h3('const DurationClass &')),
+    'h3_val': plain(h3('DurationClass')),
+    'h2_ref': plain2(h2('const DurationClass &')),
+    'h2_val': plain2(h2('DurationClass')),
+    'h3_ref_dev': dev(h3('const DurationClass &')),
+    'h3_val_dev': dev(h3('DurationClass')),
+    'h2_ref_dev': dev2(h2('const DurationClass &')),
+    'h2_val_dev': dev2(h2('DurationClass')),
+    'tmp': [(SITE, PLAIN_SITE), (L142, INST + NL), (L143, NL)] + TMP,
+    'tmp_dev': [(L142, INST + " " + L142)] + TMP,
+}
+
+# ===== .work/F1/p7.py (F1, run 2026-12-05; python tools/re/trybatch.py run with common.py beside it) =====
+import sys, os
+sys.path.insert(0, os.path.join(os.getcwd(), '.work', 'F1'))
+from common import *
+import common
+_TEXT = common._TEXT
+HYPOTHESIS = "0x68C6B0: level as one variable assigned early (the late ebp load as a split live range's entry load), by its place; device and device-free sites"
+GOTO = T3 + TAB + "goto done;" + NL + T3 + "}" + NL
+LV = T3 + "level = item->TechLevel;" + NL
+def order(*parts):
+    new = "".join(parts)
+    new += NL * (BLOCK.count(NL) - new.count(NL))
+    assert new.count(NL) == BLOCK.count(NL), new
+    return [(BLOCK, new)]
+FORMS = {
+    'early': order(LV, NOW, TEST, GOTO, INV, USABLE, STORE),
+    'early_after_now': order(NOW, LV, TEST, GOTO, INV, USABLE, STORE),
+    'early_after_test': order(NOW, TEST, GOTO, LV, INV, USABLE, STORE),
+    'early_after_inv': order(NOW, TEST, GOTO, INV, LV, USABLE, STORE),
+    'mid': order(NOW, TEST, GOTO, INV, USABLE, LV, STORE),
+    'late': order(NOW, TEST, GOTO, INV, USABLE, STORE, LV),
+    'il_mid': order(LEVELDECL, NOW, TEST, GOTO, INV, USABLE, LEVEL, STORE),
+    'il_before_usable': order(LEVELDECL, NOW, TEST, GOTO, INV, LEVEL, USABLE, STORE),
+    'early_plain': PLAIN + order(LV, NOW, TEST, GOTO, INV, USABLE, STORE),
+    'early_blk': order(LV, NOW, TEST, GOTO, T3 + "{ " + INV.lstrip(TAB), USABLE, STORE.rstrip(NL) + " }" + NL),
+}
+
+# ===== .work/F1/p8.py (F1, run 2026-12-05; python tools/re/trybatch.py run with common.py beside it) =====
+import sys, os
+sys.path.insert(0, os.path.join(os.getcwd(), '.work', 'F1'))
+from common import *
+import common
+_TEXT = common._TEXT
+HYPOTHESIS = "0x68C6B0: level assigned early (one variable: r29's late load is its split range's entry load, exact) with DurationClass's real members for now (Get_Time, operator<=, N17's operator+ template): what keeps now.low in memory"
+GOTO = T3 + TAB + "goto done;" + NL + T3 + "}" + NL
+LV = T3 + "level = item->TechLevel;" + NL
+NOW_GT = T3 + "DurationClass now(space_client->Get_Time());" + NL
+NOW_GT2 = T3 + "DurationClass now = space_client->Get_Time();" + NL
+NOW_C = T3 + "const DurationClass now(space_client->CurrentTime);" + NL
+TEST_LE = T3 + "if (!force && NextRefreshTime <= now) {" + NL
+SUM_S = T3 + "NextRefreshTime = now + DurationClass(_Unknown_BE6588.Time * 1000);" + NL
+RSUM_S = T3 + "NextRefreshTime = DurationClass(_Unknown_BE6588.Time * 1000) + now;" + NL
+def early(now=NOW, test=TEST, store=STORE):
+    new = LV + now + test + GOTO + INV + USABLE + store
+    new += NL * (BLOCK.count(NL) - new.count(NL))
+    return [(BLOCK, new)]
+D = SUMDEF
+i = _TEXT.index(T3 + "data = Peek_Inv_Data()->Unknown_688850();" + NL)
+j = _TEXT.index(T3 + "int item_level")
+SECOND = _TEXT[i:j]
+TWO = [(SECOND, SECOND.replace("data = Peek_Inv_Data()->Unknown_688850();", "InvDataPeekClass *data2 = Peek_Inv_Data()->Unknown_688850();").replace("data->", "data2->"))]
+FORMS = {
+    'early': early(),
+    'e_gt': D + early(now=NOW_GT),
+    'e_gt2': D + early(now=NOW_GT2),
+    'e_le': D + LE + early(test=TEST_LE),
+    'e_sum': D + early(store=SUM_S),
+    'e_rsum': D + early(store=RSUM_S),
+    'e_gt_le': D + LE + early(now=NOW_GT, test=TEST_LE),
+    'e_gt_sum': D + early(now=NOW_GT, store=SUM_S),
+    'e_gt_le_sum': D + LE + early(now=NOW_GT, test=TEST_LE, store=SUM_S),
+    'e_gt2_le_sum': D + LE + early(now=NOW_GT2, test=TEST_LE, store=SUM_S),
+    'e_le_sum': D + LE + early(test=TEST_LE, store=SUM_S),
+    'e_two': early() + TWO,
+    'e_cnow': early(now=NOW_C),
+    'ep': PLAIN + early(),
+    'ep_sum': PLAIN + D + early(store=SUM_S),
+    'ep_gt_le_sum': PLAIN + D + LE + early(now=NOW_GT, test=TEST_LE, store=SUM_S),
+    'ep_gt2_le_sum': PLAIN + D + LE + early(now=NOW_GT2, test=TEST_LE, store=SUM_S),
+}
+
+# ===== .work/F1/p9.py (F1, run 2026-12-05; python tools/re/trybatch.py run with common.py beside it) =====
+import sys, os
+sys.path.insert(0, os.path.join(os.getcwd(), '.work', 'F1'))
+from common import *
+import common
+_TEXT = common._TEXT
+HYPOTHESIS = "0x68C6B0: early level (r29 exact) and what keeps now.low unpromoted: a named time local, a second local beside now, now as __int64; the mid copy (il_mid: r28's release and r29 exact) with one home"
+GOTO = T3 + TAB + "goto done;" + NL + T3 + "}" + NL
+LV = T3 + "level = item->TechLevel;" + NL
+def order(*parts):
+    new = "".join(parts)
+    new += NL * (BLOCK.count(NL) - new.count(NL))
+    assert new.count(NL) == BLOCK.count(NL), new
+    return [(BLOCK, new)]
+def now(text):
+    return T3 + text + NL
+N_UT = now("unsigned time = space_client->CurrentTime; DurationClass now(time);")
+N_IT = now("__int64 time = space_client->CurrentTime; DurationClass now(time);")
+N_DUMMY = now("int unused; DurationClass now(space_client->CurrentTime);")
+N_DUMMY0 = now("int unused = 0; DurationClass now(space_client->CurrentTime);")
+N_I64 = now("__int64 now = space_client->CurrentTime;")
+T_I64 = T3 + "if (!force && NextRefreshTime.Time <= now) {" + NL
+S_I64 = T3 + "NextRefreshTime = now + _Unknown_BE6588.Time * 1000;" + NL
+S_I64B = T3 + "NextRefreshTime.Time = now + _Unknown_BE6588.Time * 1000;" + NL
+N_U = now("unsigned now = space_client->CurrentTime;")
+S_U = T3 + "NextRefreshTime = (__int64)now + _Unknown_BE6588.Time * 1000;" + NL
+CIL = T3 + "const int item_level = item->TechLevel;" + NL
+FORMS = {
+    'e_ut': order(LV, N_UT, TEST, GOTO, INV, USABLE, STORE),
+    'e_it': order(LV, N_IT, TEST, GOTO, INV, USABLE, STORE),
+    'e_dummy': order(LV, N_DUMMY, TEST, GOTO, INV, USABLE, STORE),
+    'e_dummy0': order(LV, N_DUMMY0, TEST, GOTO, INV, USABLE, STORE),
+    'e_i64': order(LV, N_I64, T_I64, GOTO, INV, USABLE, S_I64),
+    'e_i64b': order(LV, N_I64, T_I64, GOTO, INV, USABLE, S_I64B),
+    'e_u': order(LV, N_U, T_I64, GOTO, INV, USABLE, S_U),
+    'e_il_adj': order(LEVELDECL, LEVEL, NOW, TEST, GOTO, INV, USABLE, STORE),
+    'e_now_first': order(NOW, LV, TEST, GOTO, INV, USABLE, STORE),
+    'il_mid': order(LEVELDECL, NOW, TEST, GOTO, INV, USABLE, LEVEL, STORE),
+    'il_mid_const': order(CIL, NOW, TEST, GOTO, INV, USABLE, LEVEL, STORE),
+    'il_after_test': order(LEVELDECL, NOW, TEST, GOTO, LEVEL, INV, USABLE, STORE),
+    'il_after_now': order(LEVELDECL, NOW, LEVEL, TEST, GOTO, INV, USABLE, STORE),
+    'il_mid_plain': PLAIN + order(LEVELDECL, NOW, TEST, GOTO, INV, USABLE, LEVEL, STORE),
+    'base_i64': order(LEVELDECL, N_I64, T_I64, GOTO, INV, USABLE, S_I64, LEVEL),
+}
+
+# ===== .work/F1/p10.py (F1, run 2026-12-05; python tools/re/trybatch.py run with common.py beside it) =====
+import sys, os
+sys.path.insert(0, os.path.join(os.getcwd(), '.work', 'F1'))
+from common import *
+import common
+_TEXT = common._TEXT
+HYPOTHESIS = "0x68C6B0: now of the file's destructor-bearing duration type (the statics' empty destructors 0x68EAC0 / 0x68FA10): a local with a destructor is memory-bound, which keeps now.low unpromoted under the early level"
+GOTO = T3 + TAB + "goto done;" + NL + T3 + "}" + NL
+LV = T3 + "level = item->TechLevel;" + NL
+def order(*parts):
+    new = "".join(parts)
+    new += NL * (BLOCK.count(NL) - new.count(NL))
+    assert new.count(NL) == BLOCK.count(NL), new
+    return [(BLOCK, new)]
+NZ = T3 + "ZeroDurationClass now(space_client->CurrentTime);" + NL
+FORMS = {
+    'z_early': order(LV, NZ, TEST, GOTO, INV, USABLE, STORE),
+    'z_early_plain': PLAIN + order(LV, NZ, TEST, GOTO, INV, USABLE, STORE),
+    'z_base': order(LEVELDECL, NZ, TEST, GOTO, INV, USABLE, STORE, LEVEL),
+    'z_plain': PLAIN + order(LEVELDECL, NZ, TEST, GOTO, INV, USABLE, STORE, LEVEL),
+    'z_now_first': order(NZ, LV, TEST, GOTO, INV, USABLE, STORE),
+    'z_il_mid': order(LEVELDECL, NZ, TEST, GOTO, INV, USABLE, LEVEL, STORE),
+}
+
+# ===== .work/F1/p11.py (F1, run 2026-12-05; python tools/re/trybatch.py run with common.py beside it) =====
+import sys, os
+sys.path.insert(0, os.path.join(os.getcwd(), '.work', 'F1'))
+from common import *
+import common
+_TEXT = common._TEXT
+HYPOTHESIS = "0x68C6B0: the early single level and the block form (both r29 exact, now.low registerized) under other declaration points of level / item / count / usable / slot (the allocator's tie order)"
+GOTO = T3 + TAB + "goto done;" + NL + T3 + "}" + NL
+LV = T3 + "level = item->TechLevel;" + NL
+def order(*parts):
+    new = "".join(parts)
+    new += NL * (BLOCK.count(NL) - new.count(NL))
+    assert new.count(NL) == BLOCK.count(NL), new
+    return [(BLOCK, new)]
+EARLY = order(LV, NOW, TEST, GOTO, INV, USABLE, STORE)
+BLK = order(LEVELDECL, NOW, TEST, GOTO, T3 + "{ " + INV.lstrip(TAB), USABLE, STORE.rstrip(NL) + " }" + NL, LEVEL)
+T1 = TAB
+D_SC = [l for l in common._SRC if l.startswith(T1 + "SpaceClientClass *space_client = Peek_Inv_Data()")][0] + NL
+D_SLOT = T1 + "int slot = Get_Slot();" + NL
+D_COUNT = [l for l in common._SRC if l.startswith(T1 + "int count = 0;")][0] + NL
+D_USABLE = T1 + "bool usable = true;" + NL
+D_ITEM = [l for l in common._SRC if l.startswith(T1 + "ItemTemplateClass *item = 0;")][0] + NL
+D_LEVEL = T1 + "int level = 0;" + NL
+DECLS = D_SC + D_SLOT + D_COUNT + D_USABLE + D_ITEM + D_LEVEL
+assert _TEXT.count(DECLS) == 1
+def decls(*parts):
+    new = "".join(parts)
+    assert new.count(NL) == DECLS.count(NL)
+    return [(DECLS, new)]
+PERMS = {
+    'lv1': decls(D_LEVEL, D_SC, D_SLOT, D_COUNT, D_USABLE, D_ITEM),
+    'lv2': decls(D_SC, D_LEVEL, D_SLOT, D_COUNT, D_USABLE, D_ITEM),
+    'lv3': decls(D_SC, D_SLOT, D_LEVEL, D_COUNT, D_USABLE, D_ITEM),
+    'lv4': decls(D_SC, D_SLOT, D_COUNT, D_LEVEL, D_USABLE, D_ITEM),
+    'lv5': decls(D_SC, D_SLOT, D_COUNT, D_USABLE, D_LEVEL, D_ITEM),
+    'slotlast': decls(D_SC, D_COUNT, D_USABLE, D_ITEM, D_LEVEL, D_SLOT),
+    'itemfirst': decls(D_SC, D_ITEM, D_SLOT, D_COUNT, D_USABLE, D_LEVEL),
+    'rev': decls(D_SC, D_LEVEL, D_ITEM, D_USABLE, D_COUNT, D_SLOT),
+}
+FORMS = {}
+for k, v in PERMS.items():
+    FORMS['e_' + k] = EARLY + v
+    FORMS['b_' + k] = BLK + v
+
+# ===== .work/F1/p12.py (F1, run 2026-12-05; python tools/re/trybatch.py run with common.py beside it) =====
+import sys, os
+sys.path.insert(0, os.path.join(os.getcwd(), '.work', 'F1'))
+from common import *
+import common
+_TEXT = common._TEXT
+HYPOTHESIS = "0x68C6B0: the early single level with now bound in memory (a const reference to the temporary), the store through a named sum, and the timer test as a positive if with no goto (does VC6 thread the fail path past the force test?)"
+GOTO = T3 + TAB + "goto done;" + NL + T3 + "}" + NL
+LV = T3 + "level = item->TechLevel;" + NL
+def order(*parts):
+    new = "".join(parts)
+    new += NL * (BLOCK.count(NL) - new.count(NL))
+    assert new.count(NL) == BLOCK.count(NL), new
+    return [(BLOCK, new)]
+D = SUMDEF
+N_REF_GT = T3 + "const DurationClass &now = space_client->Get_Time();" + NL
+N_REF_TMP = T3 + "const DurationClass &now = DurationClass(space_client->CurrentTime);" + NL
+POS = T3 + "if (force || NextRefreshTime.Time > now.Time) {" + NL
+END = T3 + "}" + NL
+S_NAMED = T3 + "DurationClass next(now.Time + _Unknown_BE6588.Time * 1000); NextRefreshTime = next;" + NL
+S_INT = T3 + "__int64 interval = _Unknown_BE6588.Time * 1000; NextRefreshTime = now.Time + interval;" + NL
+S_COPY = T3 + "DurationClass next(now); next.Time += _Unknown_BE6588.Time * 1000; NextRefreshTime = next;" + NL
+S_REV = T3 + "NextRefreshTime = _Unknown_BE6588.Time * 1000 + now.Time;" + NL
+FORMS = {
+    'e_ref_gt': D + order(LV, N_REF_GT, TEST, GOTO, INV, USABLE, STORE),
+    'e_ref_tmp': order(LV, N_REF_TMP, TEST, GOTO, INV, USABLE, STORE),
+    'b_ref_tmp': order(LEVELDECL, N_REF_TMP, TEST, GOTO, INV, USABLE, STORE, LEVEL),
+    'e_named': order(LV, NOW, TEST, GOTO, INV, USABLE, S_NAMED),
+    'e_int': order(LV, NOW, TEST, GOTO, INV, USABLE, S_INT),
+    'e_copy': order(LV, NOW, TEST, GOTO, INV, USABLE, S_COPY),
+    'e_rev': order(LV, NOW, TEST, GOTO, INV, USABLE, S_REV),
+    'e_pos': order(LV, NOW, POS, INV, USABLE, STORE, END),
+    'il_pos': order(LEVELDECL, NOW, POS, INV, USABLE, STORE, END, LEVEL),
+    'il_pos_in': order(LEVELDECL, NOW, POS, INV, USABLE, STORE, LEVEL, END),
+    'base_copy': order(LEVELDECL, NOW, TEST, GOTO, INV, USABLE, S_COPY, LEVEL),
+    'base_named': order(LEVELDECL, NOW, TEST, GOTO, INV, USABLE, S_NAMED, LEVEL),
+}
+
+# ===== .work/F1/p13.py (F1, run 2026-12-05; python tools/re/trybatch.py run with common.py beside it) =====
+import sys, os
+sys.path.insert(0, os.path.join(os.getcwd(), '.work', 'F1'))
+from common import *
+import common
+_TEXT = common._TEXT
+HYPOTHESIS = "0x68C6B0 (diagnostic, not a form to land): the device-free site with Set_Indicator / Get_Roman_Numeral kept out of line by auto_inline(off): does the plain call site give the client's bl copy of usable, or does that copy need a layer's bool parameter"
+SI = "// 0x68EAE0" + NL + "void InventoryRenderClass::Set_Indicator(bool on, const RefCountPtr<RenderObjClass> &robj)" + NL
+SI_END = TAB * 2 + "Remove_Sub_Object(robj.Peek());" + NL + TAB + "}" + NL + "}" + NL + NL + "// 0x68EB10" + NL
+RN = "// 0x68FA30" + NL + "const char *Get_Roman_Numeral(int value)" + NL
+assert _TEXT.count(SI) == 1 and _TEXT.count(SI_END) == 1 and _TEXT.count(RN) == 1
+NOINL_SI = [(SI, "#pragma auto_inline(off)" + NL + "void InventoryRenderClass::Set_Indicator(bool on, const RefCountPtr<RenderObjClass> &robj)" + NL),
+            (SI_END, TAB * 2 + "Remove_Sub_Object(robj.Peek());" + NL + TAB + "}" + NL + "}" + NL + "#pragma auto_inline(on)" + NL + "// 0x68EB10" + NL)]
+NOINL_RN = [(RN, "#pragma auto_inline(off)" + NL + "const char *Get_Roman_Numeral(int value)" + NL)]
+ONE = TAB * 2 + "Set_Level(level);" + NL + TAB * 2 + "Set_Count(count);" + NL + TAB * 2 + "Set_Cannot_Use_Indicator(this, usable);" + NL + TAB * 2 + "Unknown_68EB10(item);" + NL
+FORMS = {
+    'pl_noinl_si': PLAIN + NOINL_SI,
+    'pl_noinl_both': PLAIN + NOINL_SI + NOINL_RN,
+    'one_noinl_both': [(SITE, ONE), (L143, NL)] + NOINL_SI + NOINL_RN,
+    'dev_noinl_both': NOINL_SI + NOINL_RN,
+}
+
+# ===== .work/F1/p14.py (F1, run 2026-12-05; python tools/re/trybatch.py run with common.py beside it) =====
+import sys, os
+sys.path.insert(0, os.path.join(os.getcwd(), '.work', 'F1'))
+from common import *
+import common
+_TEXT = common._TEXT
+HYPOTHESIS = "0x68C6B0: p13 showed the plain site's code is the client's once the two callees stay out of line (no layer leaves a trace): one bool-parameter layer for Set_Indicator with N17's real operator+ template as the spender (no dead read), under the base / positive-if / early-level tails"
+GOTO = T3 + TAB + "goto done;" + NL + T3 + "}" + NL
+LV = T3 + "level = item->TechLevel;" + NL
+POS = T3 + "if (force || NextRefreshTime.Time > now.Time) {" + NL
+END = T3 + "}" + NL
+SUM_S = T3 + "NextRefreshTime = now + DurationClass(_Unknown_BE6588.Time * 1000);" + NL
+def order(*parts):
+    new = "".join(parts)
+    new += NL * (BLOCK.count(NL) - new.count(NL))
+    assert new.count(NL) == BLOCK.count(NL), new
+    return [(BLOCK, new)]
+ONE_SITE = TAB * 2 + "Set_Level(level);" + NL + TAB * 2 + "Set_Count(count);" + NL + TAB * 2 + "Set_Cannot_Use_Indicator(this, usable);" + NL + TAB * 2 + "Unknown_68EB10(item);" + NL
+ONE = [(SITE, ONE_SITE), (L143, NL)]
+TWO_SITE = TAB * 2 + "Unknown_Refresh(this, level, count, usable, item);" + NL * 4
+TWO = [(SITE, TWO_SITE)]
+D = SUMDEF
+BASE_SUM = order(LEVELDECL, NOW, TEST, GOTO, INV, USABLE, SUM_S, LEVEL)
+FORMS = {
+    'one': ONE,
+    'two': TWO,
+    'one_sum': ONE + D + BASE_SUM,
+    'two_sum': TWO + D + BASE_SUM,
+    'one_sum_pos': ONE + D + order(LEVELDECL, NOW, POS, INV, USABLE, SUM_S, END, LEVEL),
+    'one_sum_early': ONE + D + order(LV, NOW, TEST, GOTO, INV, USABLE, SUM_S),
+    'two_sum_pos': TWO + D + order(LEVELDECL, NOW, POS, INV, USABLE, SUM_S, END, LEVEL),
+    'plain_sum': PLAIN + D + BASE_SUM,
+    'dev_sum': D + BASE_SUM,
+}
+
+# ===== .work/F1/s1.py (F1, run 2026-12-05; python tools/re/trybatch.py run with common.py beside it) =====
+import sys, os
+sys.path.insert(0, os.path.join(os.getcwd(), '.work', 'F1'))
+from common import *
+from apply import block, IE
+HYPOTHESIS = "0x68C6B0: the device-free form with inv_data's block, at the 64 global key shifts (an enum of n enumerators on the unit's line 1): are its inline decisions and its allocation c1xx key ties"
+def top(n):
+    if not n:
+        return []
+    return [(L1, "enum { " + ", ".join("F1_G_%d_%d" % (n, k) for k in range(n)) + " };" + TAB + L1)]
+FORMS = {}
+for n in range(64):
+    FORMS['a%02d' % n] = PLAIN + block() + IE + top(n)
+
+# ===== .work/F1/s2.py (F1, run 2026-12-05; python tools/re/trybatch.py run with common.py beside it) =====
+import sys, os
+sys.path.insert(0, os.path.join(os.getcwd(), '.work', 'F1'))
+from common import *
+from apply import block, IE
+HYPOTHESIS = "0x68C6B0: the device-free form (no block), at the 64 global key shifts (an enum of n enumerators on the unit's line 1): are its inline decisions and its allocation c1xx key ties"
+def top(n):
+    if not n:
+        return []
+    return [(L1, "enum { " + ", ".join("F1_G_%d_%d" % (n, k) for k in range(n)) + " };" + TAB + L1)]
+FORMS = {}
+for n in range(64):
+    FORMS["b%02d" % n] = PLAIN + top(n)
+
+# ===== .work/F1/common2.py (F1, run 2026-12-05; p15 / p16 run on the landed goto-free tree) =====
+FILE = 'app/client/inv_render.cpp'
+SYMBOL = ''
+ADDRESS = 0x68C6B0
+DH = 'app/shared/duration.h'
+NL = chr(10)
+TAB = chr(9)
+
+_TEXT = open(FILE, encoding='utf-8').read()
+_SRC = _TEXT.split(NL)
+L1 = _SRC[0] + NL
+L142 = [l for l in _SRC if l.startswith('static inline void Set_Cannot_Use_Indicator')][0] + NL
+L143 = [l for l in _SRC if l.startswith('static inline void Unknown_Refresh')][0] + NL
+LAYERS = [(L142, NL), (L143, NL)]
+SITE = [l for l in _SRC if l.startswith(TAB * 2 + 'Unknown_Refresh(this, level, count, usable, item); CannotUseIndicator.Peek();')][0] + NL * 4
+PLAIN_SITE = (TAB * 2 + "Set_Level(level);" + NL + TAB * 2 + "Set_Count(count);" + NL
+              + TAB * 2 + "Set_Indicator(!usable, CannotUseIndicator);" + NL + TAB * 2 + "Unknown_68EB10(item);" + NL)
+PLAIN = [(SITE, PLAIN_SITE)] + LAYERS
+SUMDEF = [(L1, '#define __DURATION_SUM' + TAB + L1)]
+
+T3 = TAB * 3
+LEVELDECL = T3 + "int item_level = item->TechLevel;" + TAB + "// NAME 2 builder" + NL
+NOW = T3 + "DurationClass now(space_client->CurrentTime);  // NAME 2 builder" + NL
+TEST = T3 + "if (!force && NextRefreshTime.Time <= now.Time) {" + NL
+INV = T3 + "RefCountPtr<InvDataClass> inv_data = Create_Peek(Peek_Inv_Data());" + NL
+USABLE = T3 + "usable = Unknown_68C3E0(space_client, item, inv_data, slot);" + NL
+STORE = T3 + "NextRefreshTime = now.Time + _Unknown_BE6588.Time * 1000;" + NL
+LEVEL = T3 + "level = item_level;" + NL
+for s in (LEVELDECL, NOW, TEST, INV, USABLE, STORE, LEVEL):
+    pass  # (common2: the landed tree no longer has the goto form)
+# the whole tail of the item block, for forms that restructure it (same line count: 9 lines)
+BLOCK = LEVELDECL + NOW + TEST + T3 + TAB + "goto done;" + NL + T3 + "}" + NL + INV + USABLE + STORE + LEVEL
+pass
+
+_DH = open(DH, encoding='utf-8').read().split(NL)
+DPLUS = [l for l in _DH if l.startswith(TAB + 'template<class T> DurationClass operator+(const T &that) const')][0] + NL
+TOUCH = [('app/client/inv_trade_render.h', '#include "inv_render.h"', '#include "inv_render.h" '),
+         ('app/client/inv_render.h', 'duration.h"', 'duration.h" ')]
+def dh(text):
+    """add members to DurationClass under __DURATION_SUM (the same line as operator+, before it)"""
+    return [(DH, DPLUS, TAB + text + ' ' + DPLUS.lstrip(TAB))] + TOUCH
+def dh_plus(text):
+    """replace DurationClass's operator+ line"""
+    return [(DH, DPLUS, TAB + text + NL)] + TOUCH
+LE_TEXT = "bool operator<=(const DurationClass &that) const { return Time <= that.Time; }"
+LE = dh(LE_TEXT)
+
+# ===== .work/F1/p15.py (F1, run 2026-12-05; p15 / p16 run on the landed goto-free tree) =====
+import sys, os
+sys.path.insert(0, os.path.join(os.getcwd(), '.work', 'F1'))
+from common2 import *
+import common2 as common
+_TEXT = common._TEXT
+HYPOTHESIS = "0x68C6B0: the single early level in the positive if (r29 exact, slot / data swapped ebx / edi) with one more or one fewer named local elsewhere: does the count of small ranges coloured early turn the swap"
+POS = T3 + "if (force || NextRefreshTime.Time > now.Time) {" + NL
+T4 = TAB * 4
+LV = T3 + "level = item->TechLevel;" + NL
+INV4 = T4 + "RefCountPtr<InvDataClass> inv_data = Create_Peek(Peek_Inv_Data());" + NL
+USABLE4 = T4 + "usable = Unknown_68C3E0(space_client, item, inv_data, slot);" + NL
+STORE4 = T4 + "NextRefreshTime = now.Time + _Unknown_BE6588.Time * 1000;" + NL
+LEVEL4 = T4 + "level = item_level;" + NL
+CUR = LEVELDECL + NOW + POS + INV4 + USABLE4 + STORE4 + LEVEL4 + T3 + "}" + NL + NL
+assert _TEXT.count(CUR) == 1, "run on the landed tree"
+def tail(*parts):
+    new = "".join(parts)
+    new += NL * (CUR.count(NL) - new.count(NL))
+    assert new.count(NL) == CUR.count(NL)
+    return [(CUR, new)]
+EARLY = tail(LV, NOW, POS, INV4, USABLE4, STORE4, T3 + "}" + NL)
+E_INV = tail(LV, NOW, POS, T4 + "InvDataClass *inv = Peek_Inv_Data(); RefCountPtr<InvDataClass> inv_data = Create_Peek(inv);" + NL, USABLE4, STORE4, T3 + "}" + NL)
+E_OK = tail(LV, NOW, POS, INV4, T4 + "bool ok = Unknown_68C3E0(space_client, item, inv_data, slot); usable = ok;" + NL, STORE4, T3 + "}" + NL)
+E_INT = tail(LV, NOW, POS, INV4, USABLE4, T4 + "__int64 interval = _Unknown_BE6588.Time * 1000; NextRefreshTime = now.Time + interval;" + NL, T3 + "}" + NL)
+OTHER = T3 + "ItemTemplateClass *other = data->Get_Item(slot, false);" + TAB + "// NAME 2 builder: the other list's item template" + NL
+assert _TEXT.count(OTHER) == 1
+IFOTHER = T3 + "if (other) {" + NL
+assert _TEXT.count(IFOTHER) == 1
+NO_OTHER = [(OTHER, T3 + "bool found = data->Get_Item(slot, false) != 0;" + NL), (IFOTHER, T3 + "if (found) {" + NL)]
+COUNT1 = TAB * 2 + "if (item) {" + NL + T3 + "count = data->Get_Stack_Count(slot);" + NL
+assert _TEXT.count(COUNT1) == 1
+STACK = [(COUNT1, TAB * 2 + "if (item) {" + NL + T3 + "int stack = data->Get_Stack_Count(slot); count = stack;" + NL)]
+SLOTDECL = TAB + "int slot = Get_Slot();" + NL
+FORMS = {
+    'early': EARLY,
+    'e_inv': E_INV,
+    'e_ok': E_OK,
+    'e_int': E_INT,
+    'e_found': EARLY + NO_OTHER,
+    'e_stack': EARLY + STACK,
+    'e_slot_member': EARLY + [(SLOTDECL, TAB + "int slot = Unknown20;" + NL)],
+    'e_slot_const': EARLY + [(SLOTDECL, TAB + "const int slot = Get_Slot();" + NL)],
+    'base_inv': tail(LEVELDECL, NOW, POS, T4 + "InvDataClass *inv = Peek_Inv_Data(); RefCountPtr<InvDataClass> inv_data = Create_Peek(inv);" + NL, USABLE4, STORE4, LEVEL4, T3 + "}" + NL),
+}
+
+# ===== .work/F1/p16.py (F1, run 2026-12-05; p15 / p16 run on the landed goto-free tree) =====
+import sys, os
+sys.path.insert(0, os.path.join(os.getcwd(), '.work', 'F1'))
+from common2 import *
+import common2 as common
+_TEXT = common._TEXT
+HYPOTHESIS = "0x68C6B0: the level captured before inv_data's destructor and assigned after it (what an inline's return value does): live in the store's block, loaded after the release"
+POS = T3 + "if (force || NextRefreshTime.Time > now.Time) {" + NL
+T4 = TAB * 4
+INV4 = T4 + "RefCountPtr<InvDataClass> inv_data = Create_Peek(Peek_Inv_Data());" + NL
+USABLE4 = T4 + "usable = Unknown_68C3E0(space_client, item, inv_data, slot);" + NL
+STORE4 = T4 + "NextRefreshTime = now.Time + _Unknown_BE6588.Time * 1000;" + NL
+LEVEL4 = T4 + "level = item_level;" + NL
+CUR = LEVELDECL + NOW + POS + INV4 + USABLE4 + STORE4 + LEVEL4 + T3 + "}" + NL + NL
+assert _TEXT.count(CUR) == 1, "run on the landed tree"
+def tail(*parts):
+    new = "".join(parts)
+    new += NL * (CUR.count(NL) - new.count(NL))
+    assert new.count(NL) == CUR.count(NL), new
+    return [(CUR, new)]
+FORMS = {
+    'captured': tail(LEVELDECL, NOW, T3 + "int captured = 0; if (force || NextRefreshTime.Time > now.Time) {" + NL, INV4, USABLE4, STORE4, T4 + "captured = item_level;" + NL, T3 + "} level = captured;" + NL),
+    'captured_in': tail(LEVELDECL, NOW, POS, T4 + "int captured; { RefCountPtr<InvDataClass> inv_data = Create_Peek(Peek_Inv_Data());" + NL, USABLE4, STORE4, T4 + "captured = item_level; } level = captured;" + NL, T3 + "}" + NL),
+    'captured_first': tail(LEVELDECL, NOW, POS, T4 + "int captured; { RefCountPtr<InvDataClass> inv_data = Create_Peek(Peek_Inv_Data()); captured = item_level;" + NL, USABLE4, STORE4, T4 + "} level = captured;" + NL, T3 + "}" + NL),
+    'captured_direct': tail(NOW, POS, T4 + "int captured; { RefCountPtr<InvDataClass> inv_data = Create_Peek(Peek_Inv_Data());" + NL, USABLE4, STORE4, T4 + "captured = item->TechLevel; } level = captured;" + NL, T3 + "}" + NL),
+}
+
+# ===== .work/F1/land.py (F1, run 2026-12-05; p15 / p16 run on the landed goto-free tree) =====
+"""The code-identical natural spellings F1 lands (run from the worktree root on a clean inv_render.cpp):
+0x68C6B0's timer test as a positive if with no goto (VC6 threads the fail path past the force test itself),
+0x68E360's ReadyTime -= now through DurationClass::operator-= and the previous on-bit as a named bool.
+python .work/F1/land.py            apply to the tree
+(as a trybatch module: FORMS['land'] is the same hunks)"""
+import sys, os
+sys.path.insert(0, os.path.join(os.getcwd(), '.work', 'F1'))
+from common import *
+import common
+_TEXT = common._TEXT
+HYPOTHESIS = "inv_render.cpp: the three natural spellings together are code-identical in every function of the file"
+POS = T3 + "if (force || NextRefreshTime.Time > now.Time) {" + NL
+T4 = TAB * 4
+NEW_BLOCK = (LEVELDECL + NOW + POS + T4 + INV.lstrip(TAB) + T4 + USABLE.lstrip(TAB) + T4 + STORE.lstrip(TAB) + T4 + LEVEL.lstrip(TAB)
+             + T3 + "}" + NL + NL)
+assert NEW_BLOCK.count(NL) == BLOCK.count(NL)
+DONE = "done:" + NL + TAB + "SlotDataRenderClass::Update_Render(force);" + NL
+assert _TEXT.count(DONE) == 1
+ESUB = TAB * 2 + "DurationClass *ready = &ReadyTime; ready->Time -= now.Time;" + TAB + "// NAME 3 agree qwen+sonnet" + NL
+FIRST = TAB + "if (FirstUpdate && ((unsigned char)Unknown80 & 1) != on) {" + NL
+ON = TAB + "bool on = (state & 1) != 0;" + NL
+assert _TEXT.count(ESUB) == 1 and _TEXT.count(ON + FIRST) == 1
+GOTO_FREE = [(BLOCK, NEW_BLOCK), (DONE, NL + TAB + "SlotDataRenderClass::Update_Render(force);" + NL)]
+MINUS = [(ESUB, TAB * 2 + "ReadyTime -= now;" + NL)]
+WAS = [(ON + FIRST, TAB + "bool on = (state & 1) != 0; bool was = (Unknown80 & 1) != 0;" + TAB + "// NAME 2 builder [was]: the on bit of the state shown before" + NL
+        + TAB + "if (FirstUpdate && was != on) {" + NL)]
+FORMS = {
+    'goto_free': GOTO_FREE,
+    'minus': MINUS,
+    'was': WAS,
+    'land': GOTO_FREE + MINUS + WAS,
+}
+if __name__ == '__main__':
+    s = open(FILE, encoding='utf-8', newline='').read()
+    crlf = chr(13) + NL in s
+    if crlf:
+        s = s.replace(chr(13) + NL, NL)
+    for old, new in FORMS['land']:
+        assert s.count(old) == 1, old[:60]
+        assert old.count(NL) == new.count(NL)
+        s = s.replace(old, new)
+    if crlf:
+        s = s.replace(NL, chr(13) + NL)
+    open(FILE, 'w', encoding='utf-8', newline='').write(s)
+    print('applied')
+
+# ===== .work/F1/p17.py (F1, run 2026-12-05) =====
+import sys, os
+NL = chr(10); TAB = chr(9)
+FILE = 'app/client/inv_render.cpp'
+ADDRESS = 0x68C6B0
+SYMBOL = ''
+HYPOTHESIS = "0x68C6B0: 0x68E360's lesson (a local set on every path instead of initialised at its declaration: e8) for level: no initialiser, level = 0 in the else of the item and slot tests, with the single early level, the copy after the if, and the base copy"
+_TEXT = open(FILE, encoding='utf-8').read()
+T1, T2, T3, T4 = TAB, TAB * 2, TAB * 3, TAB * 4
+DECL = T1 + "int level = 0;" + NL
+IL = T3 + "int item_level = item->TechLevel;" + TAB + "// NAME 2 builder" + NL
+COPY = T4 + "level = item_level;" + NL + T3 + "}" + NL + NL + T2 + "}" + NL + T1 + "}" + NL + T1 + "if (force) {" + NL
+for s in (DECL, IL, COPY):
+    assert _TEXT.count(s) == 1, s
+def tail(copy_in, copy_after, item_else, slot_else):
+    return ((T4 + "level = item_level;" + NL if copy_in else NL) + T3 + "}" + NL + (T3 + "level = item_level;" if copy_after else "") + NL
+            + T2 + "}" + (" else { level = 0; }" if item_else else "") + NL + T1 + "}" + (" else { level = 0; }" if slot_else else "") + NL + T1 + "if (force) {" + NL)
+NOINIT = [(DECL, T1 + "int level;" + NL)]
+EARLY = [(IL, T3 + "level = item->TechLevel;" + NL)]
+FORMS = {
+    'early_every': NOINIT + EARLY + [(COPY, tail(0, 0, 1, 1))],
+    'early_item_else': EARLY + [(COPY, tail(0, 0, 1, 0))],
+    'early_slot_else': EARLY + [(COPY, tail(0, 0, 0, 1))],
+    'after_every': NOINIT + [(COPY, tail(0, 1, 1, 1))],
+    'base_every': NOINIT + [(COPY, tail(1, 0, 1, 1))],
+    'base_item_else': [(COPY, tail(1, 0, 1, 0))],
+    'early': EARLY + [(COPY, tail(0, 0, 0, 0))],
+    'after': [(COPY, tail(0, 1, 0, 0))],
+}
+# ===== .work/F1/p18.py (F1, run 2026-12-05) =====
+import sys, os
+sys.path.insert(0, os.path.join(os.getcwd(), '.work', 'F1'))
+from common2 import *
+import common2 as common
+_TEXT = common._TEXT
+HYPOTHESIS = "0x68C6B0 (diagnostic, not a form to land): the device-free site with the two callees held out of line by auto_inline(off) (p13: the client's site code), under the tails that load level after the release (single early level, copy after the if): do the devices distort the allocation, i.e. is the client's source plain + early with only the inline decision open"
+SI = "// 0x68EAE0" + NL + "void InventoryRenderClass::Set_Indicator(bool on, const RefCountPtr<RenderObjClass> &robj)" + NL
+SI_END = TAB * 2 + "Remove_Sub_Object(robj.Peek());" + NL + TAB + "}" + NL + "}" + NL + NL + "// 0x68EB10" + NL
+RN = "// 0x68FA30" + NL + "const char *Get_Roman_Numeral(int value)" + NL
+assert _TEXT.count(SI) == 1 and _TEXT.count(SI_END) == 1 and _TEXT.count(RN) == 1
+NOINL = [(SI, "#pragma auto_inline(off)" + NL + "void InventoryRenderClass::Set_Indicator(bool on, const RefCountPtr<RenderObjClass> &robj)" + NL),
+         (SI_END, TAB * 2 + "Remove_Sub_Object(robj.Peek());" + NL + TAB + "}" + NL + "}" + NL + "#pragma auto_inline(on)" + NL + "// 0x68EB10" + NL),
+         (RN, "#pragma auto_inline(off)" + NL + "const char *Get_Roman_Numeral(int value)" + NL)]
+T1, T2, T3_, T4 = TAB, TAB * 2, TAB * 3, TAB * 4
+IL = T3_ + "int item_level = item->TechLevel;" + TAB + "// NAME 2 builder" + NL
+COPY = T4 + "level = item_level;" + NL + T3_ + "}" + NL + NL
+assert _TEXT.count(IL) == 1 and _TEXT.count(COPY) == 1
+EARLY = [(IL, T3_ + "level = item->TechLevel;" + NL), (COPY, NL + T3_ + "}" + NL + NL)]
+AFTER = [(COPY, NL + T3_ + "}" + NL + T3_ + "level = item_level;" + NL)]
+FORMS = {
+    'pl_noinl': PLAIN + NOINL,
+    'pl_noinl_early': PLAIN + NOINL + EARLY,
+    'pl_noinl_after': PLAIN + NOINL + AFTER,
+    'dev_noinl_early': NOINL + EARLY,
+}
+# ===== .work/F1/p19.py (F1, run 2026-12-05; imports common2.py) =====
+import sys, os
+sys.path.insert(0, os.path.join(os.getcwd(), '.work', 'F1'))
+from common2 import *
+import common2 as common
+_TEXT = common._TEXT
+HYPOTHESIS = "0x68C6B0: the client keeps level in ebp (0) to the item test, stores TechLevel to a stack slot before the timer test and reloads ebp at the join after the release (0x68CA00): one level variable (r29 exact), with now.high in ebp between; ours then gives now.low ebp: the statement order of now and the level read, and the level read through the item pointer forms. Was: the single early level in the positive if (r29 exact, slot / data swapped ebx / edi) with one more or one fewer named local elsewhere: does the count of small ranges coloured early turn the swap"
+POS = T3 + "if (force || NextRefreshTime.Time > now.Time) {" + NL
+T4 = TAB * 4
+LV = T3 + "level = item->TechLevel;" + NL
+INV4 = [l + NL for l in _TEXT.split(NL) if l.startswith(T4 + "RefCountPtr<InvDataClass> inv_data = Create_Peek(Peek_Inv_Data());")][0]
+USABLE4 = T4 + "usable = Unknown_68C3E0(space_client, item, inv_data, slot);" + NL
+STORE4 = T4 + "NextRefreshTime = now.Time + _Unknown_BE6588.Time * 1000;" + NL
+LEVEL4 = T4 + "level = item_level;" + NL
+CUR = LEVELDECL + NOW + POS + INV4 + USABLE4 + STORE4 + LEVEL4 + T3 + "}" + NL + NL
+assert _TEXT.count(CUR) == 1, "run on the landed tree"
+def tail(*parts):
+    new = "".join(parts)
+    new += NL * (CUR.count(NL) - new.count(NL))
+    assert new.count(NL) == CUR.count(NL)
+    return [(CUR, new)]
+EARLY = tail(LV, NOW, POS, INV4, USABLE4, STORE4, T3 + "}" + NL)
+NOW_FIRST = tail(NOW, LV, POS, INV4, USABLE4, STORE4, T3 + "}" + NL)
+AFTER_NOW_FIRST = tail(NOW, LEVELDECL, POS, INV4, USABLE4, STORE4, T3 + "}" + NL, T3 + "level = item_level;" + NL)
+BASE_NOW_FIRST = tail(NOW, LEVELDECL, POS, INV4, USABLE4, STORE4, LEVEL4, T3 + "}" + NL)
+NOW_SPLIT = tail(LV, T3 + "DurationClass now; now.Time = space_client->CurrentTime;" + NL, POS, INV4, USABLE4, STORE4, T3 + "}" + NL)
+NOW_ASSIGN = tail(LV, T3 + "DurationClass now = space_client->CurrentTime;" + NL, POS, INV4, USABLE4, STORE4, T3 + "}" + NL)
+LEVEL_IN_TEST = tail(NOW, T3 + "if ((level = item->TechLevel, force) || NextRefreshTime.Time > now.Time) {" + NL, INV4, USABLE4, STORE4, T3 + "}" + NL)
+FORMS = {
+    'early': EARLY,
+    'now_first': NOW_FIRST,
+    'after_now_first': AFTER_NOW_FIRST,
+    'base_now_first': BASE_NOW_FIRST,
+    'now_split': NOW_SPLIT,
+    'now_assign': NOW_ASSIGN,
+    'level_in_test': LEVEL_IN_TEST,
+}

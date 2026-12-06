@@ -133,6 +133,10 @@ public:
 	virtual void Add_Unknown86C(Unknown86CRecordClass *record);	// +0x54 0x727B40
 	virtual Unknown86CRecordClass *Remove_Unknown86C(unsigned id);	// +0x58 0x727CA0
 
+#ifdef __DURATION_SUM	// mainview.cpp and ui_scan.cpp only (as duration.h's operator+): members every file saw would move aux_roots.cpp's SYMBOL_PAD windows
+	DurationClass Get_Time() { return(DurationClass(CurrentTime)); }	// (inline: the main view's Update 0x50F1B0, ui_scan's 0x60E6A0)  // NAME 2 builder: what it returns
+	DurationClass Get_Server_Time() { return(Get_Time() + ServerTimeOffset); }	// (inline: Update 0x50F1B0 calls the sum 0x514B00 out of line)  // NAME 2 builder: what it returns
+#endif
 	int Next_Local_ID() { return(--LocalIDCounter); }		// (inline: camctrl_land.cpp / camctrl_pland.cpp's starts keep the value in a register)  // NAME 3 agree qwen+sonnet: what it does
 	ClientObjectClass *Find_Object(unsigned id);		// 0x727070: the hash, then a check of the whole list (assert l.165)  // NAME 2: what it does
 	ClientObjectClass *Find_Object(const char *name);	// 0x727130  // NAME 2 builder [name 3 agree]: what it does
@@ -150,7 +154,7 @@ public:
 	const char *Get_Guild_Rank_Name();						// 0x7283B0: Get_Ship()'s aux data +0x39C4, GuildRankName (FAIL_IF l.435)  // NAME 5 thunk probable; was Unknown_7283B0
 	bool Unknown_7283F0();								// 0x7283F0: Get_Ship()'s 0x700400 (FAIL_IF l.443)
 	bool Get_Objects_Changed();							// 0x728430: reads and clears ObjectsChanged  // NAME 2: what it does
-
+	void Set_Objects_Changed(bool flag) { ObjectsChanged = flag; }	// (inline: the unit radar_data.cpp's Update_Gutter_Colors ends in, 0x7BB1D0 / 0x7BBC00's inline count)  // NAME 2 builder [flag 2]: what it does
 	int Unknown04;										// +0x04 (the constructor leaves it)
 	PxList *Px;											// +0x08  // NAME 2 builder: px.cpp's
 	PxProcessList *PxProcess;							// +0x0C  // NAME 2 builder: px_process.cpp's

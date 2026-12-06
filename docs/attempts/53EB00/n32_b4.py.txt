@@ -1,0 +1,17 @@
+HYPOTHESIS = 'N32 b4 DIAGNOSTIC ONLY (never committed, D302): the ladder of the sums cut: k dead inline reads before Format (how far is our budget from the client cut)'
+FILE = 'app/client/frameint.cpp'
+SYMBOL = 'FrameInterfaceClass::Update_Render'
+ADDRESS = 0x53EB00
+
+ANCHOR = "\t\tunsigned malloc_count = FastAllocatorGeneral::Get_Allocator()->AllocatedWithMallocCount;\n"
+def dead(k, stmt):
+    return [(ANCHOR, ANCHOR.rstrip('\n') + ' ' + ' '.join([stmt] * k) + '\n')]
+
+LEN = 'text.Get_Length();'
+ACC = 'FastAllocatorGeneral::Get_Allocator()->Get_Total_Actual_Memory_Usage();'
+
+FORMS = {}
+for k in (1, 2, 4, 8, 16, 32):
+    FORMS['len%d' % k] = dead(k, LEN)
+for k in (2, 8, 32):
+    FORMS['acc%d' % k] = dead(k, ACC)

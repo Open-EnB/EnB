@@ -1,0 +1,60 @@
+HYPOTHESIS = ('Get_Value 0x5BD540 at res 2 with no file loss (v_bits b_dir_max: 7-9 first, 14 last, Set_Dir and Set_SP_Max '
+              'set the flag through the asserts\' bitfield IsInt): the overload layer without (D302), the other setters\' '
+              'bit stores, and the empty cases\' places before case 6 (14 beside 13 as before).')
+import re
+FILE = 'app/client/ui_mfd.cpp'
+SYMBOL = ''
+ADDRESS = 0x5BD540
+
+SRC = open(FILE, encoding='utf-8').read()
+start = SRC.index('\tswitch (type) {\n', SRC.index('void MFDInterface::Get_Value('))
+end = SRC.index('\t}\n}\n', start)
+SWITCH = SRC[start:end]
+CASES = {}
+for m in re.finditer(r'\t\tcase (\d+):\n\t\t\t(.*)\n\t\t\tbreak;\n', SWITCH):
+    CASES[int(m.group(1))] = m.group(0)
+
+
+def sw(order, nov=False):
+    t = '\tswitch (type) {\n' + ''.join(CASES[c] for c in order)
+    if nov:
+        t = t.replace('Set_SP_Percent(value);', 'Set_SP_Percent(value, false);')
+    return t
+
+
+def at(fn, old, new, count=1):
+    s = SRC.index('void MFDInterface::' + fn + '(')
+    e = SRC.index('\n}\n', s)
+    body = SRC[s:e]
+    assert body.count(old) >= 1, (fn, old)
+    return (body, body.replace(old, new, count))
+
+
+DIR = at('Set_Dir', 'value.Flags |= 4;', 'value.IsInt = 1;')
+MAX = at('Set_SP_Max', 'value.Flags |= 4;', 'value.IsInt = 1;')
+VEL = at('Set_Vel', 'value.Flags |= 4;', 'value.IsInt = 1;')
+CUR = at('Set_SP_Cur', 'value.Flags |= 8;', 'value.IsFloat = 1;')
+PER8 = at('Set_SP_Percent', 'value.Flags |= 8;', 'value.IsFloat = 1;')
+PER4 = at('Set_SP_Percent', 'value.Flags |= 4;', 'value.IsInt = 1;')
+_p = at('Set_SP_Percent', 'value.Flags |= 8;', 'value.IsFloat = 1;')
+PER2 = (_p[0], _p[1].replace('value.Flags |= 4;', 'value.IsInt = 1;'))
+
+O_B = [7, 8, 9, 1, 2, 3, 4, 13, 5, 6, 10, 11, 12, 14]
+ORDERS = {
+    'b': O_B,
+    'a4': [1, 2, 3, 4, 7, 8, 9, 13, 5, 6, 10, 11, 12, 14],
+    'a13': [1, 2, 3, 4, 13, 7, 8, 9, 5, 6, 10, 11, 12, 14],
+    'a5': [1, 2, 3, 4, 13, 5, 7, 8, 9, 6, 10, 11, 12, 14],
+    'a13_14': [1, 2, 3, 4, 13, 14, 7, 8, 9, 5, 6, 10, 11, 12],
+    'b_14': [7, 8, 9, 1, 2, 3, 4, 13, 14, 5, 6, 10, 11, 12],
+    'a5_14': [1, 2, 3, 4, 13, 14, 5, 7, 8, 9, 6, 10, 11, 12],
+}
+
+FORMS = {}
+for on, o in ORDERS.items():
+    FORMS[on] = [(SWITCH, sw(o)), DIR, MAX]
+    FORMS[on + '_nov'] = [(SWITCH, sw(o, True)), DIR, MAX]
+for extra_name, extra in (('vel', [VEL]), ('cur', [CUR]), ('per8', [PER8]), ('per4', [PER4]), ('per2', [PER2]),
+                          ('vel_cur_per8', [VEL, CUR, PER8]), ('all', [VEL, CUR, PER2])):
+    FORMS['b_' + extra_name] = [(SWITCH, sw(O_B)), DIR, MAX] + extra
+    FORMS['b_nov_' + extra_name] = [(SWITCH, sw(O_B, True)), DIR, MAX] + extra

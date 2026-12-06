@@ -9,6 +9,7 @@
 #include "intrface.h"
 
 class SimpleSceneClass;
+class StringClass;
 
 // frameint.cpp's interface (0x90 bytes, tables 0xAEED2C / 0xAEED20 / 0xAEED14): the frame rate (the main view's
 // 0x50C690 makes it over its +0x24 scene and registers it). Every frame it smooths the rate, keeps its lowest and
@@ -23,6 +24,7 @@ public:
 	virtual void Activate();							// +0x58 0x53EAC0 (the base's)  // NAME 2 d24: override of the NAME 5 virtual
 	virtual void Deactivate();							// +0x5C 0x53EAE0 (the base's)	// NAME 5 thunk confirmed; was Unknown_5C: override of the slot the rows name (0x40182F, 0x403D5A, 0x40508D)
 	virtual void Update_Render();							// +0x60 0x53EB00 (the frame: the rate, the statistics, Message_Stat)  // NAME 5 thunk confirmed; was Unknown_60: 19 of 25 hierarchy slots land, chance 3.7e-20 (FS 2026-12-04); hash-identical to Kill_Clear_Gadget: the code (a per-frame update) chooses
+	void Build_Memory_Statistics(StringClass &text);	// (inline in frameint.cpp, no client copy: slot +0x60's display mode 4)  // NAME 2 builder [text 2]: what it builds (the 'Total: %3.3fMb' memory page)
 	virtual bool Process_Input(int key);					// +0x68 0x53F2A0 (key 0: the lowest and highest reset; G_ASSERT line 299 otherwise)  // NAME 2 d24 [key 3 agree]: InterfaceMemberClass's / override of the NAME 5 virtual
 
 	float FrameRate;									// +0x84 (nine tenths the last, one tenth this frame's)  // NAME 2: 'Frame Rate = %4.0f'

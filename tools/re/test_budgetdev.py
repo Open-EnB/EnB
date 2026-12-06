@@ -355,6 +355,17 @@ class AccuracyTest(unittest.TestCase):
                     if r['kind'] == 'inline-helper')
         self.assertEqual(hs, [('Fov', None, ['0x401000']), ('Px', None, ['0x401000'])])
 
+    def test_marked_helper_takes_no_address_from_its_line(self):      # N36: ui_starbase Find_Entry, pdaint
+        src = ('static inline M::const_iterator Find_Entry(M &map, unsigned int id) { return map.find(id); }'
+               '\t// device (D302): inline-helper, holds 0x401100\t// a layer: the find 0x401200 out of line\n'
+               '// the window (0x401300) put away (inlined in each of 0x401100\'s cases)\n'
+               'static inline bool Active(P *p, int i) { return(p->A(i)); }\t// the body inline  '
+               '// device (D302): inline-helper, holds 0x401100\n'
+               '// 0x401000\nvoid S::f()\n{\n\tFind_Entry(m, 1); Active(this, 1);\n}\n')
+        hs = sorted((r['function'], r['address'], r['found'].split(' ')[0])
+                    for r in self.scan(src, {0x401000, 0x401100, 0x401200, 0x401300}) if r['kind'] == 'inline-helper')
+        self.assertEqual(hs, [('Active', None, 'code:'), ('Find_Entry', None, 'code:')])
+
     def test_mark_count_covers_n_rows_on_its_line(self):
         body = '// 0x401000\nvoid S::Init()\n{\n\tA(this); B(0); C(1);\n}\n'
         three = ('static inline int A(S *c) { return(1); } static inline int B(int v) { return(v); } '

@@ -1,0 +1,39 @@
+HYPOTHESIS = ('N23 0x750F70: the bool-local early-exit lever (0x7BCA70, 2026-12-05): the starbase-view test in a bool '
+              'local, alone and with the if / else forms that join the end (which lost the client\'s zero edi before)')
+FILE = 'app/client/sclient.cpp'
+SYMBOL = 'SpaceClientClass::Unknown_750F70'
+ADDRESS = 0x750F70
+
+src = open(FILE, encoding='latin-1').read()
+i = src.index('\tif (CurrentView && CurrentView == StarbaseView) {\n\t\tif (!StarbaseView) return;')
+j = src.index('\tobject->Unknown_700820(color);\n', i) + len('\tobject->Unknown_700820(color);\n')
+OLD = src[i:j]
+L = OLD.split('\n')
+SB = L[2]   # the starbase assignment line
+BV = '\tbool in_starbase = (CurrentView && CurrentView == StarbaseView); if (in_starbase) {'
+A = [(L[0] + '\n', BV + '\n')] if src.count(L[0] + '\n') == 1 else None
+def form(head, sbtest, sbcall_tail, objpart):
+    lines = [head, sbtest[0], SB, sbtest[1]] + sbcall_tail + objpart
+    lines += [''] * (12 - len(lines))
+    return [(OLD, '\n'.join(lines) + '\n')]
+H0 = L[0]
+T_RET = ('\t\tif (!StarbaseView) return;', '\t\tif (!starbase) return;')
+T_BOOL = ('\t\tbool has_view = (StarbaseView != NULL); if (!has_view) return;', '\t\tbool has_starbase = (starbase != NULL); if (!has_starbase) return;')
+ELSE_IF = ['\t\tstarbase->Unknown_6425D0(sender.c_str(), color);', '\t} else {',
+           '\tClientObjectClass *object = Find_Object(sender.c_str());', '\tif (object) {',
+           '\t\tobject->Unknown_700820(color);', '\t}', '\t}']
+ELSE_RET = ['\t\tstarbase->Unknown_6425D0(sender.c_str(), color);', '\t} else {',
+           '\tClientObjectClass *object = Find_Object(sender.c_str());', '\tif (!object) {',
+           '\t\treturn;', '\t}', '\tobject->Unknown_700820(color); }']
+FORMS = {
+    'bool': [(H0 + '\n\t\tif (!StarbaseView) return;', BV + '\n\t\tif (!StarbaseView) return;')],
+    'else_if': form(H0, T_RET, ELSE_IF, []),
+    'else_ret': form(H0, T_RET, ELSE_RET, []),
+    'bool_else_if': form(BV, T_RET, ELSE_IF, []),
+    'bool_else_ret': form(BV, T_RET, ELSE_RET, []),
+    'bool_inner': form(BV, T_BOOL, L[4:12], []),
+    'bool_inner_else_if': form(BV, T_BOOL, ELSE_IF, []),
+    'inner': form(H0, T_BOOL, L[4:12], []),
+}
+for k, v in FORMS.items():
+    assert v[0][1].count('\n') == v[0][0].count('\n'), (k, v[0][0].count('\n'), v[0][1].count('\n'))

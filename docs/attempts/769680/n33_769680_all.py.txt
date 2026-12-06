@@ -1,0 +1,268 @@
+# ===== p1_680.py =====
+HYPOTHESIS = ('N33 probe p1 on 0x769680 (diagnostic only, never committed): blank one case / one inlined Set_Step at a '
+              'time, and N1-style extern stores, to find which part keeps VC6 from hoisting the constant 1 into ebx '
+              'before the jump table (the client keeps 1 in ebx for every flag store and step 1)')
+FILE = 'app/client/tasks/tsk_login.cpp'
+SYMBOL = 'LoginTaskClass::Go_Back_Step'
+ADDRESS = 0x769680
+
+C0 = '''			case 0:
+				LoginTaskClass::Set_Step(17, false);
+				break;
+'''
+C278 = '''			case 2:
+			case 7:
+			case 8:
+				Step = 1; Unknown0014 = true;
+				break;
+'''
+DEF = '''			default:
+				G_ASSERT(!"Unknown state in LoginTaskClass::Go_Back_Step");
+				Unknown0014 = true;
+				break;
+'''
+C5 = '''			case 5:
+				LoginTaskClass::Set_Step(6, false);
+				break;
+'''
+HEAD = '''		Previous_Step = Step;
+		switch (Step) {
+			case 0:
+				LoginTaskClass::Set_Step(17, false);'''
+TAIL = '''				G_ASSERT(!"Unknown state in LoginTaskClass::Go_Back_Step");
+				Unknown0014 = true;
+				break;
+		}
+	}
+}'''
+
+
+def blank(t):
+    return '\n' * t.count('\n')
+
+
+EXT = 'extern int N33_Probe;\n'
+FN = '// 0x769680\nvoid LoginTaskClass::Go_Back_Step()'
+
+FORMS = {
+    'no278': [(C278, blank(C278))],
+    '278flag': [(C278, '			case 2:\n			case 7:\n			case 8:\n				Unknown0014 = true;\n				break;\n')],
+    '278step': [(C278, '			case 2:\n			case 7:\n			case 8:\n				Step = 1;\n				break;\n')],
+    '278set': [(C278, '			case 2:\n			case 7:\n			case 8:\n				LoginTaskClass::Set_Step(1, false);\n				break;\n')],
+    '278flagfirst': [(C278, '			case 2:\n			case 7:\n			case 8:\n				Unknown0014 = true; Step = 1;\n				break;\n')],
+    'defnoassert': [(DEF, '			default:\n\n				Unknown0014 = true;\n				break;\n')],
+    'defnoflag': [(DEF, '			default:\n				G_ASSERT(!"Unknown state in LoginTaskClass::Go_Back_Step");\n\n				break;\n')],
+    'nodef': [(DEF, blank(DEF))],
+    'no0': [(C0, blank(C0))],
+    'no5': [(C5, blank(C5))],
+    'ext_head': [(FN, EXT + FN), (HEAD, HEAD.replace('Previous_Step = Step;', 'Previous_Step = Step; N33_Probe = 1;'))],
+    'ext_after': [(FN, EXT + FN), (TAIL, TAIL.replace('\t\t}\n\t}\n}', '\t\t}\n\t\tN33_Probe = 1;\n\t}\n}'))],
+    'ext_def': [(FN, EXT + FN), (DEF, DEF.replace('Unknown0014 = true;', 'Unknown0014 = true; N33_Probe = 1;'))],
+    'ext_278': [(FN, EXT + FN), (C278, C278.replace('Unknown0014 = true;', 'Unknown0014 = true; N33_Probe = 1;'))],
+}
+# ===== b1_680.py =====
+HYPOTHESIS = ('N33 b1 on 0x769680 (callee-body lever, N30): the constant 1 the client hoists into ebx needs uses VC6 '
+              'folds away after allocation; a materialised && guard (an inline bool helper / local / ?:) gives 1 / 0 '
+              'temporaries in the head, and Set_Step marked inline changes how its body is expanded')
+FILE = 'app/client/tasks/tsk_login.cpp'
+SYMBOL = 'LoginTaskClass::Go_Back_Step'
+ADDRESS = 0x769680
+
+G = '\tif (Step < 16 && Step != 10 && Step != 11 && Step != 9) {\n'
+FN = '// 0x769680\nvoid LoginTaskClass::Go_Back_Step()'
+HELP = ('static inline bool Can_Go_Back(int step) { return step < 16 && step != 10 && step != 11 && step != 9; }\n')
+HELP2 = ('static inline bool Can_Go_Back(int step) { if (step < 16 && step != 10 && step != 11 && step != 9) '
+         'return true; return false; }\n')
+SS = 'void LoginTaskClass::Set_Step(int step, bool force)\n{'
+
+FORMS = {
+    'boolfn': [(FN, HELP + FN), (G, '\tif (Can_Go_Back(Step)) {\n')],
+    'boolfn_if': [(FN, HELP2 + FN), (G, '\tif (Can_Go_Back(Step)) {\n')],
+    'boolfn_eq': [(FN, HELP + FN), (G, '\tif (Can_Go_Back(Step) == true) {\n')],
+    'boollocal': [(G, '\tbool ok = Step < 16 && Step != 10 && Step != 11 && Step != 9;\n\tif (ok) {\n')],
+    'intlocal': [(G, '\tint ok = Step < 16 && Step != 10 && Step != 11 && Step != 9;\n\tif (ok) {\n')],
+    'ternary': [(G, '\tif ((Step < 16 && Step != 10 && Step != 11 && Step != 9) ? true : false) {\n')],
+    'ss_inline': [(SS, 'inline ' + SS)],
+    'ss_inline_boolfn': [(SS, 'inline ' + SS), (FN, HELP + FN), (G, '\tif (Can_Go_Back(Step)) {\n')],
+}
+# ===== b2_680.py =====
+HYPOTHESIS = ('N33 b2 on 0x769680 (diagnostic: use weight): does a loop-shaped wrapper around the switch (weights its '
+              'uses of 1 higher) give the client\'s hoisted ebx = 1; and does the flag store count by its type '
+              '(an int-typed store of 1 in each case)')
+FILE = 'app/client/tasks/tsk_login.cpp'
+SYMBOL = 'LoginTaskClass::Go_Back_Step'
+ADDRESS = 0x769680
+
+SW = '\t\tswitch (Step) {\n\t\t\tcase 0:\n\t\t\t\tLoginTaskClass::Set_Step(17, false);'
+END = '''				G_ASSERT(!"Unknown state in LoginTaskClass::Go_Back_Step");
+				Unknown0014 = true;
+				break;
+		}
+	}
+}'''
+
+FORMS = {
+    'dowhile0': [(SW, '\t\tdo switch (Step) {\n\t\t\tcase 0:\n\t\t\t\tLoginTaskClass::Set_Step(17, false);'),
+                 (END, END.replace('\t\t}\n\t}\n}', '\t\t} while (0);\n\t}\n}'))],
+    'forbreak': [(SW, '\t\tfor (;;) { switch (Step) {\n\t\t\tcase 0:\n\t\t\t\tLoginTaskClass::Set_Step(17, false);'),
+                 (END, END.replace('\t\t}\n\t}\n}', '\t\t} break; }\n\t}\n}'))],
+    'whilefalse': [(SW, '\t\tdo { switch (Step) {\n\t\t\tcase 0:\n\t\t\t\tLoginTaskClass::Set_Step(17, false);'),
+                   (END, END.replace('\t\t}\n\t}\n}', '\t\t} } while (false);\n\t}\n}'))],
+}
+# ===== b3_680.py =====
+HYPOTHESIS = ('N33 b3 on 0x769680: in exact functions a callee-saved register holding 1 is nearly always a variable, '
+              'not a promoted constant (constscan3); a local 1 with a second definition (so VC6 does not propagate '
+              'it) used for every flag store and step 1 (diagnostic forms first)')
+FILE = 'app/client/tasks/tsk_login.cpp'
+SYMBOL = 'LoginTaskClass::Go_Back_Step'
+ADDRESS = 0x769680
+
+OLD = '''		Previous_Step = Step;
+		switch (Step) {
+			case 0:
+				LoginTaskClass::Set_Step(17, false);
+				break;
+
+			case 1:
+				LoginTaskClass::Set_Step(0, false);
+				break;
+
+			case 3:
+				LoginTaskClass::Set_Step(2, false);
+				break;
+
+			case 4:
+				LoginTaskClass::Set_Step(3, false);
+				break;
+
+			case 5:
+				LoginTaskClass::Set_Step(6, false);
+				break;
+
+			case 6:
+				LoginTaskClass::Set_Step(4, false);
+				break;
+
+			case 2:
+			case 7:
+			case 8:
+				Step = 1; Unknown0014 = true;
+				break;
+
+			default:
+				G_ASSERT(!"Unknown state in LoginTaskClass::Go_Back_Step");
+				Unknown0014 = true;
+				break;
+		}
+	}
+}'''
+
+
+def mk(decl, setf, s1, deff, after=''):
+    t = OLD.replace('\t\tPrevious_Step = Step;\n', '\t\tPrevious_Step = Step;\n' + decl)
+    for a, b in ((17, 0), (0, 1), (2, 3), (3, 4), (6, 5), (4, 6)):
+        t = t.replace(f'\t\t\t\tLoginTaskClass::Set_Step({a}, false);', setf.format(n=a))
+    t = t.replace('\t\t\t\tStep = 1; Unknown0014 = true;', s1)
+    t = t.replace('\t\t\t\tG_ASSERT(!"Unknown state in LoginTaskClass::Go_Back_Step");\n\t\t\t\tUnknown0014 = true;', deff)
+    t = t.replace('\t\t}\n\t}\n}', '\t\t}\n' + after + '\t}\n}')
+    return [(OLD, t)]
+
+
+SETD = '\t\t\t\tUnknown0014 = on; Step = {n};'
+SETS = '\t\t\t\tLoginTaskClass::Set_Step({n}, false);'
+DEF = '\t\t\t\tG_ASSERT(!"Unknown state in LoginTaskClass::Go_Back_Step");\n\t\t\t\tUnknown0014 = on;'
+DEF2 = '\t\t\t\tG_ASSERT(!"Unknown state in LoginTaskClass::Go_Back_Step");\n\t\t\t\ton = true; Unknown0014 = on;'
+
+FORMS = {
+    # bool local, every flag store through it, a second (same-value) def in the default
+    'b_direct_def2': mk('\t\tbool on = true;\n', SETD, '\t\t\t\tStep = on; Unknown0014 = on;', DEF2),
+    'i_direct_def2': mk('\t\tint on = 1;\n', SETD, '\t\t\t\tStep = on; Unknown0014 = on;', DEF2),
+    'i_direct_after': mk('\t\tint on = 1;\n', SETD, '\t\t\t\tStep = on; Unknown0014 = on;', DEF, '\t\ton = 0;\n'),
+    'b_set_def2': mk('\t\tbool on = true;\n', SETS, '\t\t\t\tStep = on; Unknown0014 = on;', DEF2),
+    'i_set_s1': mk('\t\tint on = 1;\n', SETS, '\t\t\t\tStep = on; Unknown0014 = on;', DEF2),
+    # a probe: the second def is a real change (0) on a path that reaches no use
+    'i_direct_ret0': mk('\t\tint on = 1;\n', SETD, '\t\t\t\tStep = on; Unknown0014 = on;',
+                        '\t\t\t\tG_ASSERT(!"Unknown state in LoginTaskClass::Go_Back_Step");\n\t\t\t\tUnknown0014 = on; on = 0;'),
+}
+# ===== b4_680.py =====
+HYPOTHESIS = ('N33 b4 on 0x769680 (callee-body lever): Set_Step stores its test\'s result as the flag (bool ok = '
+              'Step < 16 || force; if (ok) Unknown0014 = ok): out of line the result is 1 on both paths (the client\'s '
+              'immediate), inlined after the guard the CSE\'d Step < 16 is 1 in the head: the client\'s ebx = 1')
+FILE = 'app/client/tasks/tsk_login.cpp'
+SYMBOL = 'LoginTaskClass::Go_Back_Step'
+ADDRESS = 0x769680
+
+SS = '''	if (Step < 16 || force) {
+		Unknown0014 = true;
+		Step = step;
+	}
+}'''
+C278 = '\t\t\t\tStep = 1; Unknown0014 = true;\n\t\t\t\tbreak;\n\n\t\t\tdefault:\n\t\t\t\tG_ASSERT(!"Unknown state in LoginTaskClass::Go_Back_Step");'
+
+FORMS = {
+    'ok_bool': [(SS, '\tbool ok = Step < 16 || force;\n\tif (ok) {\n\t\tUnknown0014 = ok;\n\t\tStep = step;\n\t}\n}')],
+    'ok_int': [(SS, '\tint ok = Step < 16 || force;\n\tif (ok) {\n\t\tUnknown0014 = ok;\n\t\tStep = step;\n\t}\n}')],
+    'ok_cond': [(SS, '\tif (Step < 16 || force) {\n\t\tUnknown0014 = Step < 16 || force;\n\t\tStep = step;\n\t}\n}')],
+    'ok_assign': [(SS, '\tbool ok;\n\tif (ok = Step < 16 || force) {\n\t\tUnknown0014 = ok;\n\t\tStep = step;\n\t}\n}')],
+    'ok_bool_278set': [(SS, '\tbool ok = Step < 16 || force;\n\tif (ok) {\n\t\tUnknown0014 = ok;\n\t\tStep = step;\n\t}\n}'),
+                       (C278, C278.replace('Step = 1; Unknown0014 = true;', 'LoginTaskClass::Set_Step(1, false);'))],
+}
+# ===== b5_680.py =====
+HYPOTHESIS = ('N33 b5 on 0x769680: the function itself defined inline (an out-of-line COMDAT copy for the vtable '
+              'goes through VC6\'s inline-function path), alone and with Set_Step inline too')
+FILE = 'app/client/tasks/tsk_login.cpp'
+SYMBOL = 'LoginTaskClass::Go_Back_Step'
+ADDRESS = 0x769680
+
+GB = '// 0x769680\nvoid LoginTaskClass::Go_Back_Step()'
+SS = 'void LoginTaskClass::Set_Step(int step, bool force)\n{'
+
+FORMS = {
+    'gb_inline': [(GB, '// 0x769680\ninline void LoginTaskClass::Go_Back_Step()')],
+    'gb_ss_inline': [(GB, '// 0x769680\ninline void LoginTaskClass::Go_Back_Step()'), (SS, 'inline ' + SS)],
+    'gb_forceinline': [(GB, '// 0x769680\n__forceinline void LoginTaskClass::Go_Back_Step()')],
+}
+# ===== p2_680.py =====
+HYPOTHESIS = ('N33 probe p2 on 0x769680 (diagnostic only, never committed; D302: no dead store is kept): does a use of 1 '
+              'that VC6 later deletes (a dead local initialised to 1 in the head) still count for the ebx hoist, i.e. is '
+              'the client\'s invisible head use something removed after allocation')
+FILE = 'app/client/tasks/tsk_login.cpp'
+SYMBOL = 'LoginTaskClass::Go_Back_Step'
+ADDRESS = 0x769680
+
+H = '\t\tPrevious_Step = Step;\n\t\tswitch (Step) {\n\t\t\tcase 0:\n\t\t\t\tLoginTaskClass::Set_Step(17, false);'
+
+FORMS = {
+    'deadint': [(H, H.replace('Previous_Step = Step;', 'Previous_Step = Step; int dead = 1;'))],
+    'deadbool': [(H, H.replace('Previous_Step = Step;', 'Previous_Step = Step; bool dead = true;'))],
+    'deadtop': [('void LoginTaskClass::Go_Back_Step()\n{\n', 'void LoginTaskClass::Go_Back_Step()\n{\n\tbool dead = true;')],
+    'deadexpr': [(H, H.replace('Previous_Step = Step;', 'Previous_Step = Step; (void)(Step + 1);'))],
+    'headflag': [(H, H.replace('Previous_Step = Step;', 'Previous_Step = Step; Unknown0014 = true;'))],
+}
+# ===== p4_680.py =====
+HYPOTHESIS = ('N33 probe p4 on 0x769680 (diagnostic only, never committed; D302: no dead read is kept): is the client\'s '
+              'invisible use of 1 a read at the join that VC6 forwards from the cases\' flag stores and folds (an if on '
+              'the flag after the switch whose body a release build compiles out)')
+FILE = 'app/client/tasks/tsk_login.cpp'
+SYMBOL = 'LoginTaskClass::Go_Back_Step'
+ADDRESS = 0x769680
+
+END = '''				G_ASSERT(!"Unknown state in LoginTaskClass::Go_Back_Step");
+				Unknown0014 = true;
+				break;
+		}
+	}
+}'''
+
+
+def after(stmt):
+    return [(END, END.replace('\t\t}\n\t}\n}', '\t\t}\n' + stmt + '\t}\n}'))]
+
+
+FORMS = {
+    'if_flag': after('\t\tif (Unknown0014) ;\n'),
+    'if_flag_true': after('\t\tif (Unknown0014 == true) ;\n'),
+    'void_flag': after('\t\t(void)Unknown0014;\n'),
+    'if_flag_outer': [(END, END.replace('\t\t}\n\t}\n}', '\t\t}\n\t}\n\tif (Unknown0014) ;\n}'))],
+    'assert_flag': after('\t\tG_ASSERT(Unknown0014);\n'),
+}

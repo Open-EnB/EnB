@@ -1,0 +1,8 @@
+HYPOTHESIS = 'N4 lever on co_player_relationship: Unknown_70ADF0 (inlined in every relationship lookup) reads its find through a const_iterator'
+FILE = 'app/client/co_player_relationship.cpp'
+SYMBOL = 'Unknown_70B450'
+ADDRESS = 0x70B450
+OLD = '\tstd::hash_map<std::string, GutterColorsClass>::iterator it = GutterColorMap.find(name);'
+FORMS = {
+    'cit': [(OLD, OLD.replace('::iterator it', '::const_iterator it'))],
+}

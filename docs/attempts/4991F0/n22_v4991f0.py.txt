@@ -1,0 +1,28 @@
+HYPOTHESIS = ('N22 0x4991F0: the definition-order x87 lever (0x453F10 exact by it tonight): the divisor\'s term 0 loads '
+              'dir.X first, the client PlaneNormal.X; a memory*memory product loads the operand defined later first, so '
+              'give the plane normal a definition after dir (a copy / temporary of *normal, of *a)')
+FILE = 'app/shared/unknown_499180.cpp'
+SYMBOL = 'Unknown_4991F0'
+ADDRESS = 0x4991F0
+
+CALL = '\tif (!intersection.Intersect_Plane_Quick(result, *normal, *a)) {\n'
+HEAD = ('\tVector3 dir = *p2 - *p1;\n'
+        '\tfloat len_sq = dir.Length2();\n'
+        '\tdir.Normalize();\n'
+        '\tIntersectionClass intersection(p1, &dir, NULL);\n')
+
+
+def call(args):
+    return [(CALL, '\tif (!intersection.Intersect_Plane_Quick(result, ' + args + ')) {\n')]
+
+
+FORMS = {
+    'n1_tmp_normal': call('Vector3(*normal), *a'),
+    'n2_tmp_both': call('Vector3(*normal), Vector3(*a)'),
+    'n3_tmp_a': call('*normal, Vector3(*a)'),
+    'n4_local_after_dir': [(HEAD, HEAD.replace('\tIntersectionClass', '\tVector3 plane_normal = *normal;\n\tIntersectionClass', 1).replace('\tdir.Normalize();\n', '\tdir.Normalize();', 1))]
+                          + call('plane_normal, *a'),
+    'n5_ref_after_dir': [(HEAD, HEAD.replace('\tIntersectionClass', '\tconst Vector3 &plane_normal = *normal;\n\tIntersectionClass', 1).replace('\tdir.Normalize();\n', '\tdir.Normalize();', 1))]
+                         + call('plane_normal, *a'),
+    'n6_local_at_call': [(CALL, '\tVector3 plane_normal = *normal; if (!intersection.Intersect_Plane_Quick(result, plane_normal, *a)) {\n')],
+}

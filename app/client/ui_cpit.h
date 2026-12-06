@@ -86,7 +86,7 @@ void Get_Lock_States(SpaceClientClass *sclient, bool *lock_speed, bool *lock_ori
 class CockpitInterface : public MeshInterfaceClass  // NAME 5: thunk order A, binary.md 5.11
 {
 public:
-	CockpitInterface(MainViewClass *view, const LayerClass &layer);	// 0x57D830 (0x178 bytes; the main view's 0x50C690)  // NAME 1 [view, layer]: what 0x50C690 passes
+	CockpitInterface(MainViewClass *view, LayerClass &layer);	// 0x57D830 (0x178 bytes; the main view's 0x50C690)  // NAME 1 [view, layer]: what 0x50C690 passes  // NAME 5 thunk probable (sigpass 2026-12-05): LayerClass & (not const): passes it to MeshInterfaceClass
 	virtual ~CockpitInterface();								// 0x57EB80 (slot 0x57DC50)
 	virtual void One_Time();							// 0x57DD20 (G_ASSERT 'View->As_Main_View()' l.289; the main view calls it after construction)  // NAME 5 thunk confirmed; was Unknown_54: 6 of 8 hierarchy slots land, chance 4.6e-9 (FS 2026-12-04); hash-identical to Use_Time: the code (the base calls the set-up slot +0x10, MFDInterface's is a set-up body) chooses
 	virtual void Activate();							// 0x57F080 (the main view's 0x5141A0)  // NAME 5: thunk order probable, binary.md 5.11

@@ -1,0 +1,21 @@
+HYPOTHESIS = ('N23 0x6A34E0: the bool-local early-exit lever (0x7BCA70, 2026-12-05): the loop\'s two continue tests and '
+              'the hull test stored in bool locals first (skip / valid polarity)')
+FILE = 'app/client/ship_stats_display.cpp'
+SYMBOL = 'ShipStatsDisplayClass::Unknown_6A34E0'
+ADDRESS = 0x6A34E0
+
+T1 = '\t\tif (!field || !*field) continue;\n'
+T2 = '\t\tif (!base || !current || (!on && !base->Is_Changed() && !current->Is_Changed())) continue;\n'
+TH = '\t\tif (hull && max_hull && (hull->Is_Changed() || max_hull->Is_Changed() || on) && Fonts[0]) {\n'
+S1 = (T1, '\t\tbool skip = (!field || !*field); if (skip) continue;\n')
+V1 = (T1, '\t\tbool valid = (field && *field); if (!valid) continue;\n')
+S2 = (T2, '\t\tbool unchanged = (!base || !current || (!on && !base->Is_Changed() && !current->Is_Changed())); if (unchanged) continue;\n')
+V2 = (T2, '\t\tbool changed = (base && current && (on || base->Is_Changed() || current->Is_Changed())); if (!changed) continue;\n')
+H = (TH, '\t\tbool show = (hull && max_hull && (hull->Is_Changed() || max_hull->Is_Changed() || on) && Fonts[0]); if (show) {\n')
+TOP = '\tif (!Display || !Client) return;\n'
+T0 = (TOP, '\tbool ready = (Display && Client); if (!ready) return;\n')
+FORMS = {
+    'S1': [S1], 'V1': [V1], 'S2': [S2], 'V2': [V2], 'H': [H], 'T0': [T0],
+    'S1S2': [S1, S2], 'V1V2': [V1, V2], 'S1S2H': [S1, S2, H], 'V1V2H': [V1, V2, H], 'S2H': [S2, H], 'V2H': [V2, H],
+    'all_s': [T0, S1, S2, H], 'all_v': [T0, V1, V2, H],
+}

@@ -663,6 +663,12 @@
 "?Clear_Accounting_Callback@UDP@@SAXXZ": [
 "0x8C0600"
 ],
+"?Clear_Decal_Slot@MultiFixedPoolDecalSystemClass@@QAEXKK@Z": [
+"0x981D20"
+],
+"?Clear_Pool@MultiFixedPoolDecalSystemClass@@QAEXK@Z": [
+"0x981DA0"
+],
 "?Close@RawFileClass@@UAEXXZ": [
 "0x6843D0"
 ],
@@ -1239,6 +1245,9 @@
 "?Next@WWProfileIterator@@QAEXXZ": [
 "0x9EB9D0"
 ],
+"?Normalize@Quaternion@@QAEXXZ": [
+"0x8D1C20"
+],
 "?Normalize_Coordinates@WW3D@@SAXHHAAM0@Z": [
 "0x918260"
 ],
@@ -1430,6 +1439,9 @@
 ],
 "?Render@DynamicMeshClass@@UAEXAAVRenderInfoClass@@@Z": [
 "0x975E30"
+],
+"?Render@DynamicMeshModel@@QAEXAAVRenderInfoClass@@@Z": [
+"0x975480"
 ],
 "?Render@Line3DClass@@UAEXAAVRenderInfoClass@@@Z": [
 "0x943320"
@@ -1889,6 +1901,9 @@
 ],
 "?Unknown_Restore_Device@WW3D@@SA?AW4WW3DErrorType@@XZ": [
 "0x9179D0"
+],
+"?Unknown_Resume_All@WWAudioClass@@QAEXXZ": [
+"0x9F4720"
 ],
 "?Unlock@SurfaceClass@@QAEXXZ": [
 "0x94D7E0"
@@ -2967,6 +2982,9 @@
 "data:?LastRunTime@BandwidthAccountingClass@@2IA": [
 "0xBF4080"
 ],
+"data:?LeftStuckOn@@3PAVGadgetClass@@A": [
+"0xBE5F24"
+],
 "data:?Legacy_Meshes_Fogged@MeshClass@@2_NA": [
 "0xBBB084"
 ],
@@ -3062,6 +3080,9 @@
 ],
 "data:?RenderStates@DX8Wrapper@@1PAIA": [
 "0xBFF438"
+],
+"data:?RightStuckOn@@3PAVGadgetClass@@A": [
+"0xBE5F28"
 ],
 "data:?RotateZ90@Matrix3D@@2V1@B": [
 "0xBF92D0"
@@ -3250,6 +3271,7 @@
 "0xC4163C"
 ],
 "data:?UnknownGlobal@?$DeltaTemplate@M@@2HA": [
+"0xC416AC",
 "0xC416F0"
 ],
 "data:?UnknownGlobal@?$DeltaTemplate@UInvSlotStruct@@@@2HA": [
@@ -3313,7 +3335,8 @@
 "0xC41564"
 ],
 "data:?UnknownGlobal@?$DeltaTemplate@_N@@2HA": [
-"0xC416AC"
+"0xC416AC",
+"0xC416F0"
 ],
 "data:?UnknownGlobal@DeltaContainer@@2HA": [
 "0xBE3A74"
@@ -3498,11 +3521,8 @@
 "data:?Unknown_BE5F20@@3PAVSpaceClientClass@@A": [
 "0xBE5F20"
 ],
-"data:?Unknown_BE5F24@@3PAVGadgetClass@@A": [
-"0xBE5F24"
-],
-"data:?Unknown_BE5F28@@3PAVGadgetClass@@A": [
-"0xBE5F28"
+"data:?Unknown_BE5F30@@3PAVGadgetClass@@A": [
+"0xBE5F30"
 ],
 "data:?Unknown_BE5F34@@3IA": [
 "0xBE5F34"
@@ -4049,6 +4069,9 @@
 "0xAEA594",
 "0xAEA598"
 ],
+"data:__real@4@3ff8b439580000000000": [
+"0xB06098"
+],
 "data:__real@4@3ff8cccccd0000000000": [
 "0xB0608C"
 ],
@@ -4439,6 +4462,9 @@
 "data:__real@4@bff68888890000000000": [
 "0xAED20C"
 ],
+"data:__real@4@bff8b439580000000000": [
+"0xB0609C"
+],
 "data:__real@4@bff9cccccd0000000000": [
 "0xAEEEC8"
 ],
@@ -4496,6 +4522,9 @@
 ],
 "data:__real@4@c006e400000000000000": [
 "0xB0709C"
+],
+"data:__real@4@c006f000000000000000": [
+"0xB060A0"
 ],
 "data:__real@4@c0079a00000000000000": [
 "0xB070A0"
@@ -4563,6 +4592,9 @@
 "data:__real@8@3ffd860a920000000000": [
 "0xB05968"
 ],
+"data:__real@8@3ffdccccccccccccd000": [
+"0xB060A8"
+],
 "data:__real@8@3ffdeb851eb851eb8800": [
 "0xAF16B0"
 ],
@@ -4571,6 +4603,9 @@
 ],
 "data:__real@8@3ffe860a920000000000": [
 "0xAEF060"
+],
+"data:__real@8@3ffe9999999999999800": [
+"0xB060B8"
 ],
 "data:__real@8@3ffeaaaaaaaaaab41000": [
 "0xAEEC50"
@@ -4595,6 +4630,9 @@
 ],
 "data:__real@8@3fff8cccccccccccd000": [
 "0xAEF070"
+],
+"data:__real@8@3fff9c61aa0000000000": [
+"0xB024B0"
 ],
 "data:__real@8@3fffa0c49ba5e353f800": [
 "0xAEEC70"

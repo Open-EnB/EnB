@@ -40,12 +40,12 @@ bool ProxyGadgetClass::Is_Over(float x, float y)
 }
 
 
-bool ProxyGadgetClass::Unknown_2C(KernelEventClass *event, float x, float y, unsigned int mask)
+bool ProxyGadgetClass::Action(KernelEventClass *event, float x, float y, unsigned int mask)	// NAME 2 builder [event 2, mask 2, x 2, y 2]; was Unknown_2C
 {
 	if (Target) {
-		return(Target->Unknown_2C(event, x, y, mask));
+		return(Target->Action(event, x, y, mask));
 	}
-	return(ButtonGadgetClass::Unknown_2C(event, x, y, mask));
+	return(ButtonGadgetClass::Action(event, x, y, mask));
 }
 
 
@@ -106,15 +106,15 @@ void ProxyGadgetClass::Set_Sticky(bool on)
 {
 	G_ASSERT(!StickySave);
 	GadgetClass *gadget = on ? (Target ? (GadgetClass *)Target : this) : NULL;
-	GadgetClass *sticky = Unknown_BE5F24;
-	Unknown_BE5F24 = gadget;
+	GadgetClass *sticky = LeftStuckOn;	// NAME 2 builder
+	LeftStuckOn = gadget;
 	StickySave = sticky;
 }
 
 
 void ProxyGadgetClass::Restore_Sticky()
 {
-	Unknown_BE5F24 = StickySave;
+	LeftStuckOn = StickySave;
 	StickySave = NULL;
 }
 
@@ -156,7 +156,7 @@ void RObjProxyGadgetClass::Set_Target(RenderObjGadgetClass *target)
 		TargetModel->Remove();
 		TargetModel->Release_Ref();
 		TargetModel = NULL;
-		Mask = ProxyMask;
+		Flags = ProxyMask;
 	}
 	if (Target) {
 		TargetModel = Target->Peek_Render_Obj();
@@ -168,7 +168,7 @@ void RObjProxyGadgetClass::Set_Target(RenderObjGadgetClass *target)
 			TargetModel->Set_Transform(Peek_Render_Obj()->Get_Transform());
 			TargetModel->Add(Peek_Render_Obj()->Peek_Scene());
 		}
-		Mask = Target->Mask;
+		Flags = Target->Flags;
 	}
 }
 

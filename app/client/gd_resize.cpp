@@ -5,7 +5,7 @@
 #include "..\shared\g_assert.h"
 
 ResizeGadget::ResizeGadget(const RefCountPtr<RenderObjClass> &robj) :
-	UIMeshGadgetClass(robj.Peek(), 0x77),
+	UIMeshGadgetClass(robj.Peek(), GadgetClass::LEFTPRESS | GadgetClass::LEFTHELD | GadgetClass::LEFTRELEASE | GadgetClass::RIGHTPRESS | GadgetClass::RIGHTHELD | GadgetClass::RIGHTRELEASE),
 	Origin(0.0f, 0.0f),
 	Unknown68(0.0f, 0.0f),
 	Unknown70(0.0f, 0.0f),
@@ -59,33 +59,33 @@ ResizeGadget::~ResizeGadget()
 
 
 // 0x66BB10
-bool ResizeGadget::Unknown_2C(KernelEventClass *event, float x, float y, unsigned int mask)
+bool ResizeGadget::Action(KernelEventClass *event, float x, float y, unsigned int mask)	// NAME 2 builder [event 2, mask 2, x 2, y 2]; was Unknown_2C
 {
 	FAIL_IF(!Peek_Render_Obj()) {
 		return(false);
 	}
-	if (!GadgetClass::Unknown_2C(event, x, y, mask)) {
+	if (!GadgetClass::Action(event, x, y, mask)) {
 		return(false);
 	}
 	Vector2 pos(x * 640.0f - 320.0f, 240.0f - y * 480.0f);
-	if (mask & 0x10) {
-		Unknown_68();
+	if (mask & RIGHTPRESS) {
+		Sticky_Acquire();
 		return(true);
 	}
-	if ((mask & 0x40) && Unknown_BE5F28 == this) {
-		Unknown_6C();
+	if ((mask & RIGHTRELEASE) && RightStuckOn == this) {
+		Sticky_Release();
 		return(true);
 	}
-	if (mask & 1) {
+	if (mask & LEFTPRESS) {
 		Vector3 robjpos = RObj->Get_Position();
 		GrabOffset.Set(robjpos.X, robjpos.Y);
 		GrabOffset -= pos;
 		Unknown88 = true;
-		Unknown_68();
-	} else if ((mask & 4) && Unknown_BE5F24 == this) {
+		Sticky_Acquire();
+	} else if ((mask & LEFTRELEASE) && LeftStuckOn == this) {
 		Unknown88 = false;
-		Unknown_6C();
-	} else if (!(mask & 2) || Unknown_BE5F24 != this) {
+		Sticky_Release();
+	} else if (!(mask & LEFTHELD) || LeftStuckOn != this) {
 		return(false);
 	}
 	float ox = Origin.X;

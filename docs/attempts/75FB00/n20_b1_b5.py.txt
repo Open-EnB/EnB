@@ -1,0 +1,86 @@
+# N20 (run 2026-12-05, agy Gemini 4 Neon high, second opinion): 5 batches (b1-b5), 106 forms total
+# Best real form committed: boxt_pari -> residue 34 -> 28 (raw 28, frame 0x13c/0x13c, 465/465 rows, r7 exact, 0 devices)
+#
+# Key findings across b1-b5 (106 forms):
+# 1. Committed cut (34 -> 28, zero devices):
+#    AABoxIntersectionTestClass aabox_test(AABoxClass(points, 16), COLLISION_TYPE_3);
+#    + float params[3] = { (float)i, (float)j, (float)k };
+#    (AABoxClass(points, 16) temporary alone = 36, combined with params init = 28, frame 0x13c, 0x7601B0 out of line, r7 exact.)
+#    Site signatures (sig.py):
+#      CLIENT:           zvyAxA zvyvxA yAzvxv | xvyAzA xvzvyv xvzvyA
+#      base (34):        yAxAzA xAzvyv zvxAyA | zvyAxv zvyvxv xvyAzv
+#      boxt_pari (28):   xAyAzA xAzvyv zvyAxA | zvyAxA zvxAyv yAzvxA
+#      diag_for_incr(28):xAyAzA xvzvyv xvzvyA | zvyAxA zvyvxA yAzvxv  (= diag_goto_order; 35/36 swapped from CLIENT!)
+#      diag_bt_pi_v3_1:  xAyAzA zvyvxv zvxAyA | zvyAxA zvyvxA yAzvxv  (26 with 1 dead Vector3 at end, diagnostic only)
+# 2. F2's front-end AST-order hypothesis DISPROVED (b3):
+#    diag_goto_order (from.Compute_Point parsed above to.Compute_Point via goto) and diag_for_incr
+#    (from.Compute_Point in for-loop increment, parsed before loop body) BOTH still emit
+#    xAyAzA xvzvyv xvzvyA at site 1 and zvyAxA zvyvxA yAzvxv at site 2.
+# 3. LIFO single-site shift proved (b2, b4):
+#    if (0) { Vector3 _d; to.Compute_Point(params, &_d); } BEFORE site 1 = identical to base;
+#    BETWEEN site 1 and site 2 (counts 1..4) cycles ONLY site 1 on a 4-cycle while freezing site 2.
+# 4. Ruled out (identical to base, 34):
+#    - Global c1xx key % 64 shifts (diag_gshift_1, 2, 3, 4, 8, 16, 32)
+#    - Local int keys between calls (diag_midint_1, 2, 4, 8)
+#    - Prior functions in enbscene.cpp (diag_alone: Cast_Box alone in TU)
+#    - Moving the 4 includes to the top of enbscene.cpp (inc_top)
+#    - Cast_Box signatures: const RenderObjClass *ignore, non-const OBBoxClass &to/from (trybatch objs verified via explain.py)
+#    - Thunk slot 0x419236 (window 14862..14864): 0 hits across 15 names x 7 signatures x tier2_eval variants
+#    - Params hoisted across i/j/k loops, reversed assignment order, ptr arithmetic + ++count, obj_box declared first,
+#      else-branch inversion, while_ijk, bt_obj_out
+# 5. Other real forms tested (all >= 28 or frame 0x124):
+#    - box_temp (36), boxt_extv (52), boxt_extv_pari (34), bt_pi_en (36), bt_pi_eadd (34), bt_pa_eadd (40, r0=26 r7=14),
+#      bt_pi_radv (34, r0=26 r7=8), pa_radv (38), bt_pi_eset (54), bt_pa_eset (58), pa_eset (52), pa_eadd (52),
+#      bt_pi_itpb (40), bt_pa_itpb (42), bt_pi_itpb_ev (48), bt_pa_itpb_ev (48), bt_pi_tm (44), bt_pa_tm (48),
+#      bt_pi_tm_ev (50), bt_pi_cont (28), bt_pi_ovl (28), bt_ovl_ne (28), bt_ovl_neg (28), bt_pari_nocast (28),
+#      bt_ijk_out (28), bt_cnt_assign (28), bt_objbox_first (28), bt_cnt_pluseq (28), bt_rad_assign (28), bt_center_out (28),
+#      box_copyinit_pi (30), bt_pi_ref_fc (30), bt_pi_ref_fe (30), bt_pi_val_fc (48, frame 0x138), bt_pi_ship_peek (71),
+#      bt_eplus (64), bt_fijk (123, frame 0x124), bt_ptrs (144, frame 0x124), bt_pi_farg (120, frame 0x124),
+#      it_nofirst/it_while (145, frame 0x124), it_pb_nofirst/it_fordecl (142, frame 0x124), box_minmax (174, frame 0x124),
+#      box_cref_pa/pi (120/123, frame 0x124), bt_pi_ship_split (126, frame 0x124), bt_pi_corner_tmp (314, frame 0x124),
+#      hlp_aabox (230, frame 0x1b4), hlp_corner (247, frame 0x19c)
+
+HYPOTHESIS = 'N20 0x75FB00 winning form (boxt_pari: 34 -> 28) and key AST-order / LIFO diagnostics'
+FILE = 'app/client/enbscene.cpp'
+SYMBOL = 'ENBSceneClass::Cast_Box'
+ADDRESS = 0x75FB00
+
+PAR = (
+    '\t\t\t\tfloat params[3];\n'
+    '\t\t\t\tparams[0] = (float)i;\n'
+    '\t\t\t\tparams[1] = (float)j;\n'
+    '\t\t\t\tparams[2] = (float)k;\n'
+)
+PAR_I = '\t\t\t\tfloat params[3] = { (float)i, (float)j, (float)k };\n'
+BOX = (
+    '\tAABoxClass box(points, 16);\n'
+    '\tAABoxIntersectionTestClass aabox_test(box, COLLISION_TYPE_3);\n'
+)
+BOX_T = '\tAABoxIntersectionTestClass aabox_test(AABoxClass(points, 16), COLLISION_TYPE_3);\n'
+CALLS = (
+    '\t\t\t\tto.Compute_Point(params, &points[count]);\n'
+    '\t\t\t\tcount++;\n'
+    '\t\t\t\tfrom.Compute_Point(params, &points[count]);\n'
+    '\t\t\t\tcount++;\n'
+)
+
+FORMS = {
+    'boxt_pari': [(BOX, BOX_T), (PAR, PAR_I)],
+    'diag_goto_order': [(CALLS,
+        '\t\t\t\tgoto L_s1;\n'
+        '\t\t\tL_s2:\n'
+        '\t\t\t\tfrom.Compute_Point(params, &points[count]);\n'
+        '\t\t\t\tcount++;\n'
+        '\t\t\t\tgoto L_done;\n'
+        '\t\t\tL_s1:\n'
+        '\t\t\t\tto.Compute_Point(params, &points[count]);\n'
+        '\t\t\t\tcount++;\n'
+        '\t\t\t\tgoto L_s2;\n'
+        '\t\t\tL_done:;\n'
+    )],
+    'diag_cp_mid': [(
+        '\t\t\t\tto.Compute_Point(params, &points[count]);\n\t\t\t\tcount++;\n',
+        '\t\t\t\tto.Compute_Point(params, &points[count]);\n\t\t\t\tcount++;\n'
+        '\t\t\t\tif (0) { Vector3 _d1; to.Compute_Point(params, &_d1); }\n',
+    )],
+}

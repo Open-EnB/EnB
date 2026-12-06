@@ -71,14 +71,14 @@ public:
 class JobDeletePacketClass : public VirtualPacketClass  // NAME 5 thunk confirmed
 {
 public:
-	JobDeletePacketClass(int job_id);	// 0x896C80
+	JobDeletePacketClass(unsigned int job_id);	// 0x896C80  // NAME 5 thunk probable [job_id 2] (sigpass 2026-12-05): int arg H>I: unsigned like JobDescriptionPacketClass, whose Print uses %u as this one does
 	JobDeletePacketClass(PacketClass *raw);	// 0x896D10
 	virtual PacketClass *Encode();	// +0x04 0x896DA0  // NAME 5: thunk order confirmed, binary.md 5.11
 	virtual bool Process_Packet(void *client);	// +0x08 0x73A420 (cpacket.cpp)
 	virtual int Get_Data_Size();	// +0x0C 0x896E60
 	virtual int Get_Debug_String(char *buffer, int len);	// +0x10 0x896E80  // NAME 5 thunk confirmed [buffer 2, len 2]; was Print
 
-	int JobID;	// +0x0C  // NAME 2 gen: the client's Print text 'JobID='
+	unsigned int JobID;	// +0x0C  // NAME 2 gen: the client's Print text 'JobID='
 };
 
 // opcode 150 (0x0096, JOB_ACCEPT_REPLY): vtable 0xB0AF84, constructor 0x896F60, 0x18 bytes

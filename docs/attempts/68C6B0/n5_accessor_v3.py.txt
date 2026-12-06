@@ -1,0 +1,43 @@
+HYPOTHESIS = "0x68C6B0 (D302 lever): with the CannotUseIndicator accessor (Get_Roman_Numeral out of line, 18), Set_Indicator 0x68EAE0 spellings set its threshold"
+FILE = 'app/client/inv_render.cpp'
+SYMBOL = ''
+ADDRESS = 0x68C6B0
+
+_SRC = open(FILE, encoding='utf-8').read().split('\n')
+L142 = [l for l in _SRC if l.startswith('static inline void Set_Cannot_Use_Indicator')][0] + '\n'
+L143 = [l for l in _SRC if l.startswith('static inline void Unknown_Refresh')][0] + '\n'
+LAYERS = [(L142, '\n'), (L143, '\n')]
+
+SITE = "\t\tUnknown_Refresh(this, level, count, usable, item); CannotUseIndicator.Peek();\n\n\n\n"
+def site(ind):
+    return [(SITE, "\t\tSet_Level(level);\n\t\tSet_Count(count);\n\t\tUnknown_68EAE0(!usable, %s);\n\t\tUnknown_68EB10(item);\n" % ind)] + LAYERS
+PLAIN = site('CannotUseIndicator')
+
+H = 'app/client/inv_render.h'
+HDECL = "\tvoid Unknown_68EAE0(bool on, const RefCountPtr<RenderObjClass> &robj);"
+TOUCH = [('app/client/inv_trade_render.h', '#include "inv_render.h"', '#include "inv_render.h" ')]
+ACC_REF = TOUCH + [(H, HDECL, HDECL + " const RefCountPtr<RenderObjClass> &Get_Cannot_Use_Indicator() { return(CannotUseIndicator); }")]
+ACC_CREF = TOUCH + [(H, HDECL, HDECL + " const RefCountPtr<RenderObjClass> &Get_Cannot_Use_Indicator() const { return(CannotUseIndicator); }")]
+
+BODY = "\tif (on) {\n\t\tAdd_Sub_Object(robj.Peek());\n\t} else {\n\t\tRemove_Sub_Object(robj.Peek());\n\t}\n}\n"
+RET = [(BODY, "\tif (on) {\n\t\tAdd_Sub_Object(robj.Peek());\n\t\treturn;\n\t}\n\tRemove_Sub_Object(robj.Peek());\n}\n")]
+LOCAL = [(BODY, "\tRenderObjClass *obj = robj.Peek();\n\tif (on) {\n\t\tAdd_Sub_Object(obj);\n\t} else {\n\t\tRemove_Sub_Object(obj);\n\t}\n}")]
+EQTRUE = [(BODY, BODY.replace("if (on) {", "if (on == true) {"))]
+
+
+A = site('Get_Cannot_Use_Indicator()') + ACC_REF
+ENDRET = [(BODY, BODY[:-2] + "\treturn;\n}\n")]
+NEQ = [(BODY, BODY.replace("if (on) {", "if (on != false) {"))]
+INV = [(BODY, "\tif (!on) {\n\t\tRemove_Sub_Object(robj.Peek());\n\t} else {\n\t\tAdd_Sub_Object(robj.Peek());\n\t}\n}\n")]
+ELSERET = [(BODY, "\tif (on) {\n\t\tAdd_Sub_Object(robj.Peek());\n\t} else {\n\t\tRemove_Sub_Object(robj.Peek());\n\t\treturn;\n\t}\n}\n")]
+OBJ = [(BODY, "\tRenderObjClass *obj = robj.Peek();\n\tif (on) {\n\t\tAdd_Sub_Object(obj);\n\t} else {\n\t\tRemove_Sub_Object(obj);\n\t}\n}")]
+ARROW = [(BODY, BODY.replace("robj.Peek()", "robj.operator->()"))]
+FORMS = {
+    'acc': A,
+    'acc_endret': A + ENDRET,
+    'acc_neq': A + NEQ,
+    'acc_inv': A + INV,
+    'acc_elseret': A + ELSERET,
+    'acc_obj': A + OBJ,
+    'acc_arrow': A + ARROW,
+}

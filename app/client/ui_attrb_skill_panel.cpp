@@ -108,9 +108,9 @@ SkillInfoPanelInterface::~SkillInfoPanelInterface()  // NAME 5 thunk confirmed
 // @0x548610
 void SkillInfoPanelInterface::One_Time()
 {
-	ExitButton = new ButtonGadgetClass(InterfaceMesh, "EXIT", 0x55, 3);
+	ExitButton = new ButtonGadgetClass(InterfaceMesh, "EXIT", GadgetClass::LEFTPRESS | GadgetClass::LEFTRELEASE | GadgetClass::RIGHTPRESS | GadgetClass::RIGHTRELEASE, 3);
 	Unknown64.Unknown_6870E0(ExitButton, 1, View, 1, 0);
-	UpgradeButton = new ButtonGadgetClass(InterfaceMesh, "UPGRADE", 0x55, 3);
+	UpgradeButton = new ButtonGadgetClass(InterfaceMesh, "UPGRADE", GadgetClass::LEFTPRESS | GadgetClass::LEFTRELEASE | GadgetClass::RIGHTPRESS | GadgetClass::RIGHTRELEASE, 3);
 	Unknown64.Unknown_6870E0(UpgradeButton, 2, View, 1, 0);
 	UnknownBC = TheFontManager->Find(InterfaceMesh->Peek_Mesh_Object());
 	UnknownC0 = Create_Peek(TheFontManager->Get_Style("LVL_ATT", InterfaceMesh->Peek_Mesh_Object()));

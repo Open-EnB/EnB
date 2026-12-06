@@ -703,14 +703,14 @@ void LineDisplayInterface::Update_Mission_Messages()
 						}
 					} else if (delta_item->IsExpired.Is_Changed() && delta_item->IsExpired.Value) {
 						text = mission_name;
-						text += " Time Expired!"; text.size();	// (dead, D130: sends this append out of line, as the client's)
+						text += " Time Expired!";
 						Add_Line_3(text.c_str(), 5000, "MessageLine");
 						if (!sound) {
 							sound = "Mission_Failed";
 						}
 					} else if (delta_item->IsFailed.Is_Changed() && delta_item->IsFailed.Value) {
 						text = mission_name;
-						text += " Failed!"; text.size(); text.size();	// (dead, D130: the append's _Eos called, the assign's inlined, as the client's)
+						text += " Failed!";
 						Add_Line_3(text.c_str(), 5000, "MessageLine");
 						if (!sound) {
 							sound = "Mission_Failed";
@@ -791,8 +791,9 @@ RefCountPtr<LineDisplayTextClass> LineDisplayInterface::Find_Text(const char *na
 **	first call: once UnknownB8 is set (the first pass only sets it), each changed mission of Player.Missions gives
 **	"Completed Stage N of <name>.", "<name> Completed!", " Time Expired!", " Failed!" or "(stage/count) <stage text>" and
 **	a sound (Mission_New / _Updated / _Accomplished / _Failed). Forms that mattered: the find through a set-field
-**	layer (out of line as 0x5AA9D0), the Add_Line_3 / _7 wrappers, the stage item in a named local (registers), three
-**	dead size() reads (D130) after the expired / failed appends; Unknown_Strip_Tags is ui_missn.cpp's 0x5C69D0.
+**	layer (out of line as 0x5AA9D0), the Add_Line_3 / _7 wrappers, the stage item in a named local (registers); the
+**	three dead size() reads after the expired / failed appends were removed (N36, 2026-12-06: budgetdev measured them
+**	free, D302); Unknown_Strip_Tags is ui_missn.cpp's 0x5C69D0.
 **
 **	Layout (the constructor's stores, in initialiser-list order before the vtables): +0x84 Current, +0x88
 **	and +0x98 two std::vector<LineDisplayLineStruct *>, +0xA8 -1, +0xAC false, +0xAD true, +0xB8 false

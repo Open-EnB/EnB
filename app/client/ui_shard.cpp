@@ -106,14 +106,14 @@ ShardInterface::ShardInterface(UIViewClass *view, LayerClass &layer) :	// NAME 5
 	for (i = 0; i < 10; i++) {
 		RenderObjClass *sub = model->Get_Sub_Object_By_Name(Unknown_B8901C[i]);
 		Unknown_496AE0(sub, 0);
-		Buttons[i] = new ButtonGadgetClass(sub, layer, 0x55, 3);
+		Buttons[i] = new ButtonGadgetClass(sub, layer, GadgetClass::LEFTPRESS | GadgetClass::LEFTRELEASE | GadgetClass::RIGHTPRESS | GadgetClass::RIGHTRELEASE, 3);
 		Unknown64.Unknown_6870E0(Buttons[i], i + 1, View, 1, 1);
 		sub->Release_Ref();
 	}
 	for (i = 0; i < 2; i++) {
 		RenderObjClass *sub = model->Get_Sub_Object_By_Name(Arrow_Names[i]);
 		Unknown_496AE0(sub, 0);
-		Arrows[i] = new ButtonGadgetClass(sub, layer, 0x55, 3);
+		Arrows[i] = new ButtonGadgetClass(sub, layer, GadgetClass::LEFTPRESS | GadgetClass::LEFTRELEASE | GadgetClass::RIGHTPRESS | GadgetClass::RIGHTRELEASE, 3);
 		Unknown64.Unknown_6870E0(Arrows[i], i + 13, View, 1, 1);
 		sub->Release_Ref();
 	}
@@ -509,7 +509,7 @@ void ShardInterface::Unknown_617660(bool named)
 void ShardInterface::Unknown_6176F0()
 {
 	SortedGalaxies.clear();
-	SortedGalaxies.size(); SortedGalaxies.size();	// device (D302): dead-read x2, holds 0x6176F0
+	SortedGalaxies.size(); SortedGalaxies.size();	// device (D302): dead-read x2, holds 0x6176F0 0x5601B0 (N36 2026-12-06 measure; erase(begin, end), resize(0), an empty() / size() test and a pop_back loop for the clear all worse: residue 42-76)
 
 
 

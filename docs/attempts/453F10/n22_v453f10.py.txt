@@ -1,0 +1,36 @@
+HYPOTHESIS = ('N22 0x453F10: the definition-order x87 lever (FontSys::Render, 0x79BFC0): four edge products load the axis '
+              'component first, the client the extent; a memory*memory product loads the operand defined later first, so '
+              'define the extents after the axes (move the extent / pos assignments, read extent[k] in the edges)')
+FILE = 'app/shared/px_collision.cpp'
+SYMBOL = 'PxCollision::Unknown_453F10'
+ADDRESS = 0x453F10
+
+EXT = ('\textent[0] = abox.Extent;\n'
+       '\textent[1] = bbox.Extent;\n')
+POS = ('\tpos[0] = apos;\n'
+       '\tpos[1] = bpos;\n')
+AX = ('\taxis[0][0] = atm.Get_X_Vector();\n'
+      '\taxis[0][1] = atm.Get_Y_Vector();\n'
+      '\taxis[0][2] = atm.Get_Z_Vector();\n'
+      '\taxis[1][0] = btm.Get_X_Vector();\n'
+      '\taxis[1][1] = btm.Get_Y_Vector();\n'
+      '\taxis[1][2] = btm.Get_Z_Vector();\n')
+EDGE = ('\tedge[0][0] = abox.Extent.X * axis[0][0];\n'
+        '\tedge[0][1] = abox.Extent.Y * axis[0][1];\n'
+        '\tedge[0][2] = abox.Extent.Z * axis[0][2];\n'
+        '\tedge[1][0] = bbox.Extent.X * axis[1][0];\n'
+        '\tedge[1][1] = bbox.Extent.Y * axis[1][1];\n'
+        '\tedge[1][2] = bbox.Extent.Z * axis[1][2];\n')
+EDGE_EXT = EDGE.replace('abox.Extent', 'extent[0]').replace('bbox.Extent', 'extent[1]')
+BLOCK = EXT + POS + AX
+
+FORMS = {
+    'e1_ext_after_axes': [(BLOCK, POS + AX + EXT)],
+    'e2_ext_after_axes_read': [(BLOCK, POS + AX + EXT), (EDGE, EDGE_EXT)],
+    'e3_read_ext': [(EDGE, EDGE_EXT)],
+    'e4_pos_after_axes': [(BLOCK, EXT + AX + POS)],
+    'e5_axes_first': [(BLOCK, AX + EXT + POS)],
+    'e6_axes_first_read': [(BLOCK, AX + EXT + POS), (EDGE, EDGE_EXT)],
+    'e7_axes_pos_ext': [(BLOCK, AX + POS + EXT)],
+    'e8_axes_pos_ext_read': [(BLOCK, AX + POS + EXT), (EDGE, EDGE_EXT)],
+}

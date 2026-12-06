@@ -1,6 +1,7 @@
 __pycache__/
 *.pyc
 .work/
+.vscode/
 build/
 
 # the generated VC6 workspace (tools/vc6/dsp.py, D248) and the IDE build's files

@@ -25,7 +25,7 @@ class GadgetShipEquipPipClass : public PIPSceneGadget  // NAME 3 agree qwen+sonn
 public:
 	GadgetShipEquipPipClass(ShipEquipPipClass *pip);	// 0x66DA50  // NAME 3 agree qwen+sonnet [pip 3 agree]: the base's
 	virtual ~GadgetShipEquipPipClass();					// +0x00 0x66DAC0 (deleting 0x66DA90)
-	virtual bool Unknown_2C(KernelEventClass *event, float x, float y, unsigned int mask);	// +0x2C 0x66DB10 (FAIL_IF '!ShipPIP' l.61, G_ASSERT 'false' l.123: buttons 1 / 5 hold the gadget, a drag turns the ship, the wheel zooms)  // NAME 1 [event, x, y, mask]: GadgetClass's
+	virtual bool Action(KernelEventClass *event, float x, float y, unsigned int mask);	// +0x2C 0x66DB10 (FAIL_IF '!ShipPIP' l.61, G_ASSERT 'false' l.123: buttons 1 / 5 hold the gadget, a drag turns the ship, the wheel zooms)	// NAME 2 builder [event 2, mask 2, x 2, y 2]; was Unknown_2C
 	virtual bool Is_Over(float x, float y);			// +0x30 0x66DAE0 (the point kept, then the base's)  // NAME 1 [x, y]: GadgetClass's  // NAME 2 d24: override of the NAME 5 virtual
 
 	void Unknown_66DE10();								// 0x66DE10 (FAIL_IF '!ShipPIP' l.142: the first button's drag; inline in slot +0x2C, no caller)

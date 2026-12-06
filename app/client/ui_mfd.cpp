@@ -23,14 +23,14 @@
 
 
 #include "distance_calc_client.h"	// 0x7E6060 / 0x7E6130
-#define MFD_RAD_TO_DEG 57.29577791868204	// 0xAF3630  // NAME 2: what it holds
+// 0xAF3630 (57.29577791868204) is wwmath.h's RAD_TO_DEG(x) folded: 180.0 / (double)(float)WWMATH_PI (Set_Turn_To, Set_Dir)
 #include "targeting.h"	// SClient +0x12A4 (the FAIL_IF's '!targeting')
 #include "..\shared\auxdata\delta_numbering.h"	// 0x5BF3A0 numbers the float field's global
-// The compass heading of a transform, in degrees
-static inline int Get_Heading(const Matrix3D &m)	// NAME 3 agree qwen+sonnet: what it does
-{
-	return((int)(atan2(m[0][0], m[1][0]) * MFD_RAD_TO_DEG + 360.0) % 360);
-}
+
+
+
+
+
 #include "..\shared\auth_product.h"
 // 0xB82040 (the text before a line's value, by its type)
 static const char *UIMFDLabels[] = {	// NAME 2: what it holds
@@ -219,10 +219,10 @@ void MFDInterface::One_Time()
 		G_ASSERT(robj);
 		GadgetClass *gadget;
 		if (i == 1) {
-			gadget = Gadgets[1] = new ButtonGadgetClass(robj, Layer, 0x1055, 0);
+			gadget = Gadgets[1] = new ButtonGadgetClass(robj, Layer, GadgetClass::LEFTPRESS | GadgetClass::LEFTRELEASE | GadgetClass::RIGHTPRESS | GadgetClass::RIGHTRELEASE | GadgetClass::WHEEL, 0);
 			gadget->Set_Sort_Order(1);
 		} else {
-			gadget = Gadgets[i] = new ButtonGadgetClass(robj, Layer, 0x55, 0);
+			gadget = Gadgets[i] = new ButtonGadgetClass(robj, Layer, GadgetClass::LEFTPRESS | GadgetClass::LEFTRELEASE | GadgetClass::RIGHTPRESS | GadgetClass::RIGHTRELEASE, 0);
 		}
 		GadgetClass::Set_Tooltip(gadget, "UI_MFD", UIMFDButtonNames[i]);
 		robj->Release_Ref();
@@ -269,7 +269,7 @@ void MFDInterface::Deactivate()
 
 bool MFDInterface::Process_Input(int key)
 {
-	bool shift = ((Unknown_BE5F34 >> 4) & 1) != 0;
+	bool shift = (Unknown_BE5F34 & GadgetClass::RIGHTPRESS) != 0;	// NAME 2 builder
 	bool object = Object != NULL;
 	switch (key) {
 		case 1:
@@ -491,7 +491,7 @@ ClientObjectClass *MFDInterface::Unknown_5BD500()
 	return((ClientObjectClass *)((ClientClass *)Client)->Get_Avatar());
 }
 ClientObjectClass *MFDInterface::Unknown_5BD520() { return(Object); }
-// NOT EXACT: 0x5BCE50, register only: ours keeps line in ebx for the whole function (one more saved register), the client caches it in esi and reloads it from its slot after each inline string op
+// 0x5BCE50 exact: the time and turn arms store the shown value once, after their leaves (one statement per arm; VC6 copies the store into each leaf and reloads value.Int into the arm's register after a sprintf). With a store in every leaf line had five more uses and took ebx for the whole function (one more saved register, the string's zero in eax); with one per arm it stays in esi and is reloaded from its slot after each inline string op, as the client's (F6, run 2026-12-05)
 void MFDInterface::Update_Line(InfoLineStruct &line, bool force)
 {
 	UIMFDValueStruct value;
@@ -522,36 +522,31 @@ void MFDInterface::Update_Line(InfoLineStruct &line, bool force)
 		}
 		if (value.Int == -1) {
 			sprintf(text, "???");
-			*(int *)line.Text = value.Int;
 		} else {
 			int minutes = value.Int / 60;
 			if (minutes != 0) {
 				if (minutes < 60) {
 					sprintf(text, "%im%is", minutes, value.Int % 60);
-					*(int *)line.Text = value.Int;
 				} else {
 					strcpy(text, "+1hr");
-					*(int *)line.Text = value.Int;
 				}
 			} else {
 				sprintf(text, "%is", value.Int);
-				*(int *)line.Text = value.Int;
 			}
 		}
+		*(int *)line.Text = value.Int;
 	} else if (flags & 0x40) {
 		if (!force && *(int *)line.Text == value.Int) {
 			return;
 		}
 		if (value.Int > 0) {
 			sprintf(text, " %d >", value.Int);
-			*(int *)line.Text = value.Int;
 		} else if (value.Int < 0) {
 			sprintf(text, "< %d ", -value.Int);
-			*(int *)line.Text = value.Int;
 		} else {
 			strcpy(text, "< 0 >");
-			*(int *)line.Text = value.Int;
 		}
+		*(int *)line.Text = value.Int;
 	} else {
 		int allocated = flags & 1;
 		if (allocated == 0 && (flags & 2) == 0) {
@@ -580,7 +575,12 @@ void MFDInterface::Update_Line(InfoLineStruct &line, bool force)
 	line.Font->Change_Text(str.c_str(), 0);
 }
 
-// NOT EXACT: 0x5BD540, case 6 inlines Set_Same_Dir but calls Set_Dir for Self as well as Target (the client inlines the first heading); case 2's inlined Set_Turn_To schedules fmul before add eax, -180 (2 rows; the client adds first). Case 12 calls Set_SP_Percent through its inline one-argument overload, so the nested 0x5BE120 is called as the client does (49 -> 2). The cases without code (7-9: Set_Level, Set_Prof, Set_Race; 14: Set_Rel_Vel) leave no bytes, so the client's jump table does not fix their place among the ten with code (1 2 3 4 13 5 6 10 11 12): 14 stands beside 13 and 7-9 after the shield cases 10-12. Of the 22 placements (7-9 as a block at each of 11 slots x 14 after 13 or at the end) only this one and 7-9 between 11 and 12 with 14 at the end kept the function at two rows with the first heading written in place and the file's set find 0x5BF210 out of line as the client's; this one keeps the shield cases together (F4 m3 / m5)
+
+
+
+
+
+// 0x5BD540 exact. Case 2's inlined Set_Turn_To takes its degrees through wwmath.h's RAD_TO_DEG(angle), ((double)x)*180.0/WWMATH_PI: the cast and the folded quotient (0xAF3630 is 180.0 / (double)(float)pi) schedule add eax, -180 before the fmul as the client does; angle * the folded constant gives fmul first (F6, run 2026-12-05). The cases without code (7-9: Set_Level, Set_Prof, Set_Race; 14: Set_Rel_Vel) leave no bytes but move the nested inline cuts: 7-9 anywhere before case 6 and 14 after it give case 6 the client's first Set_Dir inline and its second out of line (Set_Same_Dir 0x5BDDF0 through two Set_Dir); Set_Dir 0x5BDD80 takes its degrees through RAD_TO_DEG too (the same constant) and stores its flag as Flags |= 4: that keeps case 11's Find_Valid 0x5BF210 out of line as the client's and case 12's nested 0x5BE120 called; with the macro and the asserts' bit (IsInt = 1) case 11 inlines it (69). Set_SP_Max's flag as the bit (the client's 'max.IsInt') or as Flags |= 4 gives the same code (N11, F6, run 2026-12-05)
 void MFDInterface::Get_Value(int type, UIMFDValueStruct &value)
 {
 	value.Flags = 0;
@@ -605,11 +605,17 @@ void MFDInterface::Get_Value(int type, UIMFDValueStruct &value)
 		case 4:
 			Set_ETA(value);
 			break;
+		case 7:
+			Set_Level(value);
+			break;
+		case 8:
+			Set_Prof(value);
+			break;
+		case 9:
+			Set_Race(value);
+			break;
 		case 13:
 			Set_Vel(value);
-			break;
-		case 14:
-			Set_Rel_Vel(value);
 			break;
 		case 5:
 			Set_Dir(value);
@@ -624,16 +630,10 @@ void MFDInterface::Get_Value(int type, UIMFDValueStruct &value)
 			Set_SP_Max(value);
 			break;
 		case 12:
-			Set_SP_Percent(value);
+			Set_SP_Percent(value, false);
 			break;
-		case 7:
-			Set_Level(value);
-			break;
-		case 8:
-			Set_Prof(value);
-			break;
-		case 9:
-			Set_Race(value);
+		case 14:
+			Set_Rel_Vel(value);
 			break;
 	}
 }
@@ -661,7 +661,7 @@ void MFDInterface::Set_Turn_To(UIMFDValueStruct &value)
 		float angle = (float)atan2(d.X, d.Y);
 		dir.Target = dir.Self;
 		Set_Dir(dir);
-		value.Int = (int)(angle * MFD_RAD_TO_DEG - (double)(dir.Int - 180) + 1440.0) % 360 - 180;
+		value.Int = (int)(RAD_TO_DEG(angle) - (double)(dir.Int - 180) + 1440.0) % 360 - 180;
 		value.Flags |= 0x40;
 	}
 }
@@ -697,7 +697,7 @@ void MFDInterface::Set_ETA(UIMFDValueStruct &value)
 void MFDInterface::Set_Dir(UIMFDValueStruct &value)
 {
 	Matrix3D m = value.Target->Unknown_28(true);
-	value.Int = (int)(atan2(m[0][0], m[1][0]) * MFD_RAD_TO_DEG + 360.0) % 360;
+	value.Int = (int)(RAD_TO_DEG(atan2(m[0][0], m[1][0])) + 360.0) % 360;
 	value.Flags |= 4;
 }
 
@@ -909,7 +909,7 @@ void MFDInterface::Set_SP_Max(UIMFDValueStruct &value)
 		const DeltaTemplate<float> *max = Find_Valid<DeltaTemplate<float> >(aux, "MaxShieldPower");	// NAME 2 [max 2]: what it holds
 		if (max != NULL) {
 			value.Int = (int)max->Value;
-			value.Flags |= 4;
+			value.IsInt = 1;
 		}
 	}
 }

@@ -16,7 +16,7 @@ class BuffInterface : public MeshInterfaceClass  // NAME 5: thunk order A, binar
 public:
 	enum { MAX_BUFFS = 15 };	// NAME 3 agree qwen+sonnet: the ship's BuffArray's count (the loops' 15)
 
-	BuffInterface(UIViewClass *view, const LayerClass &layer);	// 0x5608D0 (0xEC bytes; slot 0x5609E0)  // NAME 1 [view, layer]: the base 0x5BB250's (0x50C690 passes the main view)
+	BuffInterface(UIViewClass *view, LayerClass &layer);	// 0x5608D0 (0xEC bytes; slot 0x5609E0)  // NAME 1 [view, layer]: the base 0x5BB250's (0x50C690 passes the main view)  // NAME 5 thunk probable (sigpass 2026-12-05): LayerClass & (not const): on order with it
 	virtual ~BuffInterface();								// 0x560A10
 	virtual void Activate();							// 0x560B30 (the base's, once: Unknown_AC)	// NAME 5 thunk probable: override of the NAME 5 virtual
 	virtual void Deactivate();							// 0x560B60 (the base's, once)	// NAME 5 thunk confirmed; was Unknown_5C

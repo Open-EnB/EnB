@@ -1,0 +1,13 @@
+HYPOTHESIS = 'N4 lever: const_iterator for the Updates hash_map walk in AttributeInfo::Notify'
+FILE = 'app/shared/attrib_dir.cpp'
+SYMBOL = 'AttributeInfo::Notify'
+ADDRESS = 0x4D71D0
+OLD_END = '\tstd::hash_map<AttributeInfo *, int, AttributeInfoHash>::iterator end = Updates.end();\n\tfor (std::hash_map<AttributeInfo *, int, AttributeInfoHash>::iterator u = Updates.begin(); u != end; ++u) {'
+FORMS = {
+    'cit_both': [(OLD_END, '\tstd::hash_map<AttributeInfo *, int, AttributeInfoHash>::const_iterator end = Updates.end();\n\tfor (std::hash_map<AttributeInfo *, int, AttributeInfoHash>::const_iterator u = Updates.begin(); u != end; ++u) {')],
+    'cit_end': [(OLD_END, '\tstd::hash_map<AttributeInfo *, int, AttributeInfoHash>::const_iterator end = Updates.end();\n\tfor (std::hash_map<AttributeInfo *, int, AttributeInfoHash>::iterator u = Updates.begin(); u != end; ++u) {')],
+    'cit_u': [(OLD_END, '\tstd::hash_map<AttributeInfo *, int, AttributeInfoHash>::iterator end = Updates.end();\n\tfor (std::hash_map<AttributeInfo *, int, AttributeInfoHash>::const_iterator u = Updates.begin(); u != end; ++u) {')],
+    'cit_noend': [(OLD_END, '\t;\n\tfor (std::hash_map<AttributeInfo *, int, AttributeInfoHash>::const_iterator u = Updates.begin(); u != Updates.end(); ++u) {')],
+    'cit_cb': [('\tfor (CallbackList::iterator it = Callbacks.begin(); it != Callbacks.end(); ) {', '\tCallbackList::const_iterator cend = Callbacks.end();\n\tfor (CallbackList::iterator it = Callbacks.begin(); it != cend; ) {'),
+               (OLD_END + '\n', OLD_END.replace('::iterator', '::const_iterator') + '\n')],
+}

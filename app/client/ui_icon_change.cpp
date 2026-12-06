@@ -35,7 +35,7 @@ void IconChangeInterface::One_Time()
 			RefCountPtr<RenderObjClass> robj = Create_Get(InterfaceMesh->Get_Sub_Object_By_Name(Unknown_B802A0[i]));
 			if (robj) {
 				Unknown_496AE0(robj.Peek(), 0);
-				Buttons[i] = new ButtonGadgetClass(robj.Peek(), 0x55, 3);
+				Buttons[i] = new ButtonGadgetClass(robj.Peek(), GadgetClass::LEFTPRESS | GadgetClass::LEFTRELEASE | GadgetClass::RIGHTPRESS | GadgetClass::RIGHTRELEASE, 3);
 				Unknown64.Unknown_6870E0(Buttons[i], i + 1, View, 1, 0);
 			}
 		}

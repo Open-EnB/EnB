@@ -1,0 +1,49 @@
+HYPOTHESIS = ('Get_Value 0x5BD540 res 36 since #457 (Set_Same_Dir through two Set_Dir calls: 0x5BDDF0 exact, but '
+              'Get_Value case 6 calls both out of line where the client inlines the Self heading). Find the Set_Same_Dir '
+              'form exact standalone (one 0x30 matrix slot) that leaves the first heading inline in Get_Value.')
+FILE = 'app/client/ui_mfd.cpp'
+SYMBOL = ''
+ADDRESS = 0x5BD540
+
+CUR = ('\t\tUIMFDValueStruct self;\t// NAME 2 builder: the direction value for Self\n'
+       '\t\tself.Target = value.Self;\n'
+       '\t\tself.Flags = 0;\n'
+       '\t\tSet_Dir(self);\n'
+       '\t\tint self_dir = self.Int;\t// NAME 2 builder: Self\'s heading in degrees\n')
+
+HEAD = '(int)(atan2(m[0][0], m[1][0]) * MFD_RAD_TO_DEG + 360.0) % 360'
+
+
+def rep(new):
+    return [(CUR, new)]
+
+
+FORMS = {
+    # the pre-#457 form: heading written in place
+    'inplace': rep('\t\tMatrix3D m = value.Self->Unknown_28(true);\n'
+                   '\t\tint self_dir = ' + HEAD + ';\n'),
+    # block-scoped matrix: may share the slot with the inlined Set_Dir's matrix
+    'block': rep('\t\tint self_dir;\n'
+                 '\t\t{\n\t\t\tMatrix3D m = value.Self->Unknown_28(true);\n'
+                 '\t\t\tself_dir = ' + HEAD + ';\n\t\t}\n'),
+    'block_init': rep('\t\tint self_dir = 0;\n'
+                      '\t\t{\n\t\t\tMatrix3D m = value.Self->Unknown_28(true);\n'
+                      '\t\t\tself_dir = ' + HEAD + ';\n\t\t}\n'),
+    'cref': rep('\t\tconst Matrix3D &m = value.Self->Unknown_28(true);\n'
+                '\t\tint self_dir = ' + HEAD + ';\n'),
+    'helper': rep('\t\tint self_dir = Get_Heading(value.Self->Unknown_28(true));\n'),
+    # the self value as a copy of value
+    'selfcopy': rep('\t\tUIMFDValueStruct self = value;\n'
+                    '\t\tself.Target = value.Self;\n'
+                    '\t\tSet_Dir(self);\n'
+                    '\t\tint self_dir = self.Int;\n'),
+    'self_noflags': rep('\t\tUIMFDValueStruct self;\n'
+                        '\t\tself.Target = value.Self;\n'
+                        '\t\tSet_Dir(self);\n'
+                        '\t\tint self_dir = self.Int;\n'),
+    'self_flagsfirst': rep('\t\tUIMFDValueStruct self;\n'
+                           '\t\tself.Flags = 0;\n'
+                           '\t\tself.Target = value.Self;\n'
+                           '\t\tSet_Dir(self);\n'
+                           '\t\tint self_dir = self.Int;\n'),
+}

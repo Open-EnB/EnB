@@ -1,0 +1,17 @@
+HYPOTHESIS = "N2 c1: 0x6D5920 the coordinator's N6 lever: the repeated arms (the sort tails, the sub-object level test) as file-scope inline helpers with by-value parameters, line count kept"
+FILE = 'app/client/fontsys.cpp'
+SYMBOL = 'FontSys::Set_Container'
+ADDRESS = 0x6D5920
+C = "// NOT EXACT: register (attempts.csv): the client keeps i in ebp and spills this across the loop (14 rows)\n"
+T1 = "\t\t\t\tSet_Sort_Level(1);\n\t\t\t\tDisable_Sort();\n\t\t\t\tRenderObjClass::Set_Container(con);\n\t\t\t\treturn;\n"
+T2 = "\t\t\t\tSet_Sort_Level(level - 1);\n\t\t\t\tDisable_Sort();\n\t\t\t\tRenderObjClass::Set_Container(con);\n\t\t\t\treturn;\n"
+TAILH = "static inline void Sort_Below(FontSys *font, int level, RenderObjClass *con) { font->Set_Sort_Level(level); font->Disable_Sort(); font->RenderObjClass::Set_Container(con); }\n"
+TAILS = [(C, TAILH), (T1, "\t\t\t\tSort_Below(this, 1, con);\n\t\t\t\treturn;\n\n\n"), (T2, "\t\t\t\tSort_Below(this, level - 1, con);\n\t\t\t\treturn;\n\n\n")]
+LV_OLD = "\t\t\t\tif (sub->Class_ID() != 0x1000D) {\n\t\t\t\t\tint sub_level = sub->Get_Sort_Level();\n\t\t\t\t\tif (sub_level != SORT_LEVEL_NONE && (sub_level < level || level == SORT_LEVEL_NONE)) {\n\t\t\t\t\t\tlevel = sub_level;\n\t\t\t\t\t}\n\t\t\t\t}\n"
+LVH = "static inline int Lowest_Level(int level, int sub_level) { if (sub_level != SORT_LEVEL_NONE && (sub_level < level || level == SORT_LEVEL_NONE)) return sub_level; return level; }\n"
+LV = [(C, LVH), (LV_OLD, "\t\t\t\tif (sub->Class_ID() != 0x1000D) {\n\t\t\t\t\tlevel = Lowest_Level(level, sub->Get_Sort_Level());\n\n\n\n\t\t\t\t}\n")]
+FORMS = {
+    'tails': TAILS,
+    'level': LV,
+    'both': [(C, TAILH[:-1] + ' ' + LVH)] + TAILS[1:] + LV[1:],
+}

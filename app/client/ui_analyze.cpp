@@ -79,7 +79,7 @@ static const float Unknown_AEF0EC = 2.0f;			// NAME 1: neutral (D10): what 0x546
 
 
 // @0x5435D0
-UIAnalyzeClass::UIAnalyzeClass(StarbaseViewClass *view, const LayerClass &layer) :
+UIAnalyzeClass::UIAnalyzeClass(StarbaseViewClass *view, LayerClass &layer) :
 	MeshInterfaceClass(new UIMeshClass("TSM02A", true), (UIViewClass *)view, layer),
 	Unknown0AC(layer),
 	Unknown0D0(view),
@@ -130,7 +130,7 @@ void UIAnalyzeClass::One_Time()
 	for (int id = 1; id < 7; id++) {
 		RefCountPtr<RenderObjClass> robj = Create_Get(InterfaceMesh->Peek_Object()->Get_Sub_Object_By_Name(Unknown_B79660[id]));
 		Unknown_496AE0(robj.Peek(), 0);
-		Buttons[id] = new ButtonGadgetClass(robj.Peek(), Unknown0AC, 0x55, 3);
+		Buttons[id] = new ButtonGadgetClass(robj.Peek(), Unknown0AC, GadgetClass::LEFTPRESS | GadgetClass::LEFTRELEASE | GadgetClass::RIGHTPRESS | GadgetClass::RIGHTRELEASE, 3);
 		Unknown64.Unknown_6870E0(Buttons[id], id, View, 1, 0);
 		Unknown_5BB4F0(Buttons[id]);
 	}
@@ -138,13 +138,13 @@ void UIAnalyzeClass::One_Time()
 	GadgetClass::Set_Tooltip(Buttons[6], "UI_ANALYZE", "ICON_INV");
 	KeyList.Add(KernelEventClass(0x1B), (void *)1);
 	SpaceClientClass *sclient = Client->As_Space_Client();
-	Unknown0D4 = Create_Get(new UIInvRobjStripClass(sclient, InterfaceMesh->Peek_Object(), 6, "TSM02A.E%02d", 12));
+	Unknown0D4 = Create_NEW(new UIInvRobjStripClass(sclient, InterfaceMesh->Peek_Object(), 6, "TSM02A.E%02d", 12));
 	Unknown0D4->One_Time();
 	Unknown0D4->Change_View(View, 0);
-	ResultStrip = Create_Get(new UIInvRobjStripClass(sclient, InterfaceMesh->Peek_Object(), 1, "TSM02A.RESULT", 13));
+	ResultStrip = Create_NEW(new UIInvRobjStripClass(sclient, InterfaceMesh->Peek_Object(), 1, "TSM02A.RESULT", 13));
 	ResultStrip->One_Time();
 	ResultStrip->Change_View(View, 0);
-	OverStrip = Create_Get(new UIInvRobjStripClass(sclient, InterfaceMesh->Peek_Object(), 1, "TSM02A.OVER", 14));
+	OverStrip = Create_NEW(new UIInvRobjStripClass(sclient, InterfaceMesh->Peek_Object(), 1, "TSM02A.OVER", 14));
 	OverStrip->One_Time();
 	OverStrip->Change_View(View, 0);
 	char name[64];

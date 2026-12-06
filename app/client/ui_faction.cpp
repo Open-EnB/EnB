@@ -327,7 +327,7 @@ void FactionInterface::Unknown_Select(int index)
 
 // 0x58E210
 Unknown58E210Class::Unknown58E210Class(UIMeshClass *uimesh, int index) :
-	ButtonGadgetClass((RenderObjClass *)NULL, 5, 5),
+	ButtonGadgetClass((RenderObjClass *)NULL, GadgetClass::LEFTPRESS | GadgetClass::LEFTRELEASE, 5),
 	LoveBar(NULL),
 	HateBar(NULL)
 {

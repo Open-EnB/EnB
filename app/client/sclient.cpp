@@ -848,7 +848,7 @@ int SpaceClientClass::Do_Frame(bool focused)
 							Unknown_744240(event);
 						}
 					}
-				} while ((Unknown_BE5F34 & 0x1100) && i++ < 20);
+				} while ((Unknown_BE5F34 & (GadgetClass::KEYBOARD | GadgetClass::WHEEL)) && i++ < 20);
 			} else {
 				if (Unknown_42EA80(&event)) {
 					Unknown_42E8A0(&event);
@@ -1068,7 +1068,7 @@ void SpaceClientClass::Unknown_743440() {
 		do { event = GadgetClass::Process_Input(GadgetList);
 			if (!Unknown1270->Process_Event(&event) && (!CurrentView || !CurrentView->Get_Unknown04()->Process_Event(&event))) {
 				if (ScriptedMovieView) ScriptedMovieView->Unknown_802960(event); else Unknown_7436A0(event); }
-		} while ((Unknown_BE5F34 & 0x1100) && i++ < 20);
+		} while ((Unknown_BE5F34 & (GadgetClass::KEYBOARD | GadgetClass::WHEEL)) && i++ < 20);
 	} else { if (Unknown_42EA80(&event)) Unknown_42E8A0(&event);
 		if (!Unknown1270->Process_Event(&event) && (!CurrentView || !CurrentView->Get_Unknown04()->Process_Event(&event))) {
 			if (ScriptedMovieView) ScriptedMovieView->Unknown_802960(event); else Unknown_7436A0(event); } } }
@@ -1113,7 +1113,7 @@ bool SpaceClientClass::Unknown_7436A0(KernelEventClass event)
 				Select_Self();
 				return(true);
 			case 3:
-				if (!CurrentView || CurrentView != StarbaseView) {
+				if (!Is_In_Space()) {
 					BoolOptionStruct *option = OptionManagerClass::Instance->Find_Bool("Bridge_Mode");
 					if (CurrentCameraMode == 0) {
 						unsigned m = Unknown_75A5D0(); Print(0x17, "Camera set to 3rd person mode %i,", m);
@@ -1127,7 +1127,7 @@ bool SpaceClientClass::Unknown_7436A0(KernelEventClass event)
 				}
 				return(true);
 			case 4:
-				if (CurrentView && CurrentView == StarbaseView) {
+				if (Is_In_Space()) {
 					Unknown_74D990(0x17, "Cannot save camera in starbase.", 0);
 				} else if (CurrentCameraMode == 0) {
 					Unknown_74D990(0x17, "Cannot save camera in first person mode.", 0);
@@ -1148,7 +1148,7 @@ bool SpaceClientClass::Unknown_7436A0(KernelEventClass event)
 				break;
 			case 5:
 			case 6:
-				if (!CurrentView || CurrentView != StarbaseView) {
+				if (!Is_In_Space()) {
 					if (CurrentCameraMode == 0) {
 						Unknown28 = !Unknown28;
 						if (*(volatile unsigned *)&CurrentCameraMode == 0 && *(volatile bool *)&Unknown28) {	// device (D302): volatile-read x2, holds 0x7436A0 (provisional register pin, workflow.md 3.1.2)
@@ -1182,11 +1182,11 @@ void SpaceClientClass::Unknown_744240(KernelEventClass event)	// NAME 1 neutral:
 }
 #pragma auto_inline(on)
 
-// NOT EXACT: shape, 7 masked rows (the effect loop as if (enode) while ((next = enode->Next()) != NULL) gives the client's registers (N39, 10 -> 7); left: the back edge, where the client tests the new enode and jumps to the next load and ours rotates the next load, and eax / edx swapped in the inlined 0x7456B0; the dead First_Valid spends the inline budget so that the third list's Remove 0x7572E0 is called out of line, as the client's)
+// (F7: exact with every walk as while (node && node->Next()), 0x7456B0's RenderStars set through MainViewClass's inline Set_Render_Stars (inlined at depth two it gives the client's eax / edx and this in edi) and the starbase test as the client's own Is_In_Space 0x744B60 inlined: that expansion spends the inline budget the dead InfluenceList.First_Valid() stood for, so the third list's Remove 0x7572E0 is called out of line with no device)
 // 0x744260 (after 0x744240, the client's order: no assert line moves; no asserts of its own)
 void SpaceClientClass::Process_AI()	// NAME 5 string: WWPROFILE "SClient::Process_AI"
 {
-	WWPROFILE("SClient::Process_AI"); InfluenceList.First_Valid();
+	WWPROFILE("SClient::Process_AI");
 
 	// every object's per-frame update (co.cpp's slot +0x20 0x6F3C60)
 	HashNodeClass<ClientObjectClass *> *node = ObjectList.First_Valid();	// NAME 2 builder
@@ -1194,22 +1194,22 @@ void SpaceClientClass::Process_AI()	// NAME 5 string: WWPROFILE "SClient::Proces
 		node->Get_Record()->Unknown_20();
 		node = node->Next();
 	}
-	if (!CurrentView || CurrentView != StarbaseView) {
+	if (!Is_In_Space()) {
 		CameraManager->Unknown_799E40();
 	}
 
 	// the effects that are done: out of the list, then eff_o.cpp's 0x6E6A90
-	HashNodeClass<EffectClass *> *enode = EffectList.First_Valid(); HashNodeClass<EffectClass *> *next;	// NAME 2 builder [enode, next]
-	if (enode) {
-		while ((next = enode->Next()) != NULL) {
-			EffectClass *effect = enode->Get_Record();	// NAME 2 builder
-			if (!effect->Unknown_6E6AD0()) {
-				EffectList.Remove(enode);
-				Unknown_6E6A90(effect);
-			}
-			enode = next;
+	HashNodeClass<EffectClass *> *enode = EffectList.First_Valid();	// NAME 2 builder
+	while (enode && enode->Next()) {
+		HashNodeClass<EffectClass *> *next = enode->Next();	// NAME 2 builder
+		EffectClass *effect = enode->Get_Record();	// NAME 2 builder
+		if (!effect->Unknown_6E6AD0()) {
+			EffectList.Remove(enode);
+			Unknown_6E6A90(effect);
 		}
+		enode = next;
 	}
+
 
 	Unknown_7456B0();
 
@@ -1239,13 +1239,13 @@ void SpaceClientClass::Unknown_744560(int arg)	// NAME 1 neutral: a placeholder 
 {
 
 	const DeltaTemplate<int> *t = Find_Valid<DeltaTemplate<int> >(AuxData, "ClientSendUITriggers");	// NAME 1 neutral: the ClientSendUITriggers field (a filler name)
-	if (t && t->Is_Valid() && t->Get_Value() > 0) {	// device (D302): dead-read (the doubled Is_Valid() test: the set find has made it), holds 0x744560 (without it Cast is inline: residue 7)
+	if (t && t->Is_Valid() && t->Get_Value() > 0) {	// device (D302): dead-read (the doubled Is_Valid() test: the set find has made it), holds 0x744560 (without it Cast is inline: residue 7; N36 2026-12-06: Find + Is_Valid() written out, flat or nested, also 7)
 		Send_Packet(&UITriggerPacketClass(Get_Avatar_ID(), arg));
 	}
 }
 
 // 0xBB9C40: DX8Wrapper::_EnableTriangleDraw (DX8Wrapper::Draw 0x9252A0 reads it): both off while 0x744690 renders the first frames
-// NOT EXACT: order only (B97, 15 rows with registers masked): the client's copy of the camera's transform interleaves its loads and stores, ours copies row by row (as 0x7ECDC0's)
+// (N25: exact once the listener sits in an if (camera != NULL) block; the early-return form copied tm row by row)
 // 0x744690: ClientTaskClass::Render's frame: the loading view's while loading, else the current view's, then the listener
 void SpaceClientClass::Render()
 {
@@ -1296,28 +1296,28 @@ void SpaceClientClass::Render()
 		}
 	}
 	RenderObjClass *camera;	// NAME 2 builder
-	if (CurrentView && CurrentView == StarbaseView) {
+	if (Is_In_Space()) {
 		camera = (RenderObjClass *)Unknown12B8;
 		if (camera == NULL) camera = StarbaseView->Unknown6C.Peek();
 	} else {
 		camera = (RenderObjClass *)Unknown12B8;
 		if (camera == NULL) camera = MainView->Unknown_7C();
 	}
-	if (camera == NULL) {
-		return;
+	// the listener in a block (as mclient 0x7ECDC0): an early return on a NULL camera keeps VC6 from interleaving tm's copy
+	if (camera != NULL) {
+		Matrix3D tm = camera->Get_Transform();	// NAME 2 builder
+		if (camera->Class_ID() == RenderObjClass::CLASSID_CAMERA) {
+			tm.Rotate_X(-1.5707964f);
+			tm.Rotate_Z(1.5707964f);
+		}
+		SoundLibrary::Set_Listener_Transform(tm);
+		Unknown_74BFB0();
+		if (SectorSound) {
+			float z = tm[2][3];	// NAME 2 builder
+			SectorSound->Update(CurrentTime, z);
+		}
+		SoundLibrary::On_Frame_Update();
 	}
-	Matrix3D tm = camera->Get_Transform();	// NAME 2 builder
-	if (camera->Class_ID() == RenderObjClass::CLASSID_CAMERA) {
-		tm.Rotate_X(-1.5707964f);
-		tm.Rotate_Z(1.5707964f);
-	}
-	SoundLibrary::Set_Listener_Transform(tm);
-	Unknown_74BFB0();
-	if (SectorSound) {
-		float z = tm[2][3];	// NAME 2 builder
-		SectorSound->Update(CurrentTime, z);
-	}
-	SoundLibrary::On_Frame_Update();
 }
 
 
@@ -2096,7 +2096,7 @@ void SpaceClientClass::Unknown_744E50(CameraModuleSignal *signal, CameraModuleCl
 // 0x744E70
 void SpaceClientClass::Unknown_744E70(bool arg)	// NAME 1 neutral: a placeholder kept (sclient.h's; moved to the client's order only)
 {
-	if (!(CurrentView != NULL && CurrentView == StarbaseView) && !arg) {
+	if (!Is_In_Space() && !arg) {
 		ClientObjectClass *target = MainView->Get_Target_Object();	// NAME 2 builder
 
 
@@ -2299,7 +2299,7 @@ void SpaceClientClass::Unknown_7456B0()	// NAME 1 neutral: a placeholder kept (s
 	MainView->Set_Debris_Mode(DebrisMode);
 	MainView->Set_Debris_Density(1.0f);
 	MainView->Unknown_513600(0);
-	MainView->RenderStars = true;
+	MainView->Set_Render_Stars(true);
 	MainView->Unknown_64()->Set_Fog_Enable(false);
 }
 
@@ -3506,7 +3506,7 @@ bool SpaceClientClass::Handle_Command(const char *text)
 		Packet_008FClass packet(Get_Avatar_ID()); Connection->Send_Packet(&packet);	// NAME 2 builder: the packet it sends
 		return(true);
 	}
-	if (stricmp(text, "/starbase reset") == 0 && CurrentView && CurrentView == StarbaseView) {
+	if (stricmp(text, "/starbase reset") == 0 && Is_In_Space()) {
 		StarbaseInterface *starbase = (StarbaseInterface *)StarbaseView->Get_Starbase().Peek();	// NAME 2 builder: what it holds
 		starbase->Unknown_640150();
 		return(true);
@@ -4172,7 +4172,7 @@ void SpaceClientClass::Unknown_74BFB0()
 	if (ViewMode == 6) { type = -1;
 	} else if (CameraManager && CameraManager->Unknown_79B630()) { type = -1;
 	} else if (CameraManager && CameraManager->Unknown_79B650()) { type = 4;
-	} else if (CurrentView && CurrentView == StarbaseView) {
+	} else if (Is_In_Space()) {
 		type = 3; StarbaseViewClass *view = StarbaseView;	// NAME 2 builder: what it holds
 		if (view && view->Info) { theme_race = view->Info->Style; if (theme_race > 2) theme_race = 8; }
 	} else if (ViewMode == 1 || ViewMode == 5) { type = 2; }
@@ -4558,7 +4558,7 @@ bool SpaceClientClass::Unknown_74D8B0(ClientObjectClass *co)	// 0x74D8B0
 // its +0x174 object's +0x18C is set
 void SpaceClientClass::Unknown_74D950()	// NAME 1 neutral: a placeholder kept (sclient.h's; moved to the client's order only)
 {
-	if (CurrentView && CurrentView == StarbaseView && StarbaseView->Unknown174) {
+	if (Is_In_Space() && StarbaseView->Unknown174) {
 		StarbaseView->Unknown174->Unknown18C = true;
 	}
 }
@@ -5307,7 +5307,7 @@ void SpaceClientClass::Unknown_750F70(const char *name, int channel)	// NAME 1 n
 		return;
 	}
 	Vector3 color = Unknown13CC.Unknown_765DF0(channel);	// NAME 2 builder
-	if (CurrentView && CurrentView == StarbaseView) {
+	if (Is_In_Space()) {
 		if (!StarbaseView) return;
 		StarbaseInterface *starbase = (StarbaseInterface *)StarbaseView->Get_Starbase().Peek();	// NAME 2 builder: what it holds
 		if (!starbase) return;

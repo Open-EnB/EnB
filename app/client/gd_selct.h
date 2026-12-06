@@ -29,7 +29,7 @@ class SelectionGadgetClass : public RectangleGadgetClass  // NAME 5 thunk confir
 public:
 	SelectionGadgetClass(UIViewClass *view, int max);		// 0x66CC00 (the base's 0, 0, 1, 1, 0x1FF; the edit, the four rectangles and the text made)  // NAME 5 thunk confirmed [max 1, view 2]
 	protected: virtual ~SelectionGadgetClass(); public:						// +0x00 0x66D080 (deleting 0x66D050)  // NAME 5 thunk confirmed
-	virtual bool Unknown_2C(KernelEventClass *event, float x, float y, unsigned int mask);	// +0x2C 0x66D1E0 (the buttons and keys; the bar and the number follow the pointer or the typed number)  // NAME 1 [event, x, y, mask]: GadgetClass's
+	virtual bool Action(KernelEventClass *event, float x, float y, unsigned int mask);	// +0x2C 0x66D1E0 (the buttons and keys; the bar and the number follow the pointer or the typed number)  // NAME 1 [event, x, y, mask]: GadgetClass's
 	virtual bool Is_Over(float x, float y);			// +0x30 0x66D1B0 (every point while shown and not finished)  // NAME 1 [x, y]: GadgetClass's  // NAME 2 d24: override of the NAME 5 virtual
 	virtual void Enable(bool on);					// +0x40 0x66D520 (G_ASSERT 'font' l.369: on, at the pointer, the number reset to Max; off, the models out of the scene)  // NAME 2 d24 [on 3 agree]: GadgetClass's / override of the NAME 5 virtual
 

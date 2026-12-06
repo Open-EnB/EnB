@@ -1,0 +1,8 @@
+HYPOTHESIS = 'N4 lever on galaxy_map_render: Find_Item reads its find through a const_iterator (inlined in 0x7A8B70 via Create_Item and in others)'
+FILE = 'app/client/galaxy_map_render.cpp'
+SYMBOL = 'GalaxyMapRenderGateClass::Unknown_7AD090'
+ADDRESS = 0x7AD090
+OLD = '\tCONTAINER::iterator it = container.find(id);\n\tif (it != container.end()) {\n\t\tresult = (*it).second;'
+FORMS = {
+    'cit': [(OLD, OLD.replace('CONTAINER::iterator it', 'CONTAINER::const_iterator it'))],
+}

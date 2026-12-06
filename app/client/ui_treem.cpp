@@ -53,8 +53,8 @@
 
 
 
-TreeMenuInterface::TreeMenuInterface(UIMeshClass &mesh, UIViewClass *view, LayerClass *layer, const char *format, bool owns_strings) :  // NAME 5 thunk confirmed [mesh 2]
-	InterfaceMemberClass(view, layer->Scene),
+TreeMenuInterface::TreeMenuInterface(UIMeshClass &mesh, UIViewClass *view, LayerClass &layer, const char *format, bool owns_strings) :  // NAME 5 thunk confirmed [mesh 2]
+	InterfaceMemberClass(view, layer.Scene),
 	Lines(16),
 	Opened(NULL),
 	TopIndex(0),
@@ -76,12 +76,12 @@ TreeMenuInterface::TreeMenuInterface(UIMeshClass &mesh, UIViewClass *view, Layer
 			break;
 		}
 		UITreeMLineStruct *line = Lines.Uninitialized_Add();
-		line->Desc = new ButtonGadgetClass(&mesh, name, *layer, 0x55, 5);
+		line->Desc = new ButtonGadgetClass(&mesh, name, layer, GadgetClass::LEFTPRESS | GadgetClass::LEFTRELEASE | GadgetClass::RIGHTPRESS | GadgetClass::RIGHTRELEASE, 5);
 		Unknown64.Unknown_6870E0(line->Desc, id++, view, 1, 0);
 
 		sprintf(name, "PM%02d", i);
 		G_ASSERT(mesh.Get_Bone_Index(name));
-		line->PlusMinus = new ButtonGadgetClass(&mesh, name, *layer, 0x55, 4);
+		line->PlusMinus = new ButtonGadgetClass(&mesh, name, layer, GadgetClass::LEFTPRESS | GadgetClass::LEFTRELEASE | GadgetClass::RIGHTPRESS | GadgetClass::RIGHTRELEASE, 4);
 		Unknown64.Unknown_6870E0(line->PlusMinus, id++, view, 1, 0);
 
 		sprintf(name, format, i);
@@ -97,7 +97,7 @@ TreeMenuInterface::TreeMenuInterface(UIMeshClass &mesh, UIViewClass *view, Layer
 	PlusTexture = WW3DAssetManager::Get_Instance()->Get_Texture("IF_PLUS.TGA", MIP_LEVELS_1, WW3D_FORMAT_UNKNOWN, true);
 	NoneTexture = WW3DAssetManager::Get_Instance()->Get_Texture("IF_NONE.TGA", MIP_LEVELS_1, WW3D_FORMAT_UNKNOWN, true);
 
-	ScrollBar = new UISliderGadget(mesh.Peek_Object(), "pull_cargo01", "bar_cargo01", layer, 0, 0);
+	ScrollBar = new UISliderGadget(mesh.Peek_Object(), "pull_cargo01", "bar_cargo01", &layer, 0, 0);
 	Unknown64.Unknown_6870E0(ScrollBar, 1, view, 1, 0);
 }
 

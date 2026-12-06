@@ -111,7 +111,7 @@ void ToolTipClass::Update() {
 	if (CurGadget == NULL) {
 		return;
 	}
-	if (!Unknown0D && (Unknown_BE5F24 == gadget || Unknown_BE5F28 == gadget)) {
+	if (!Unknown0D && (LeftStuckOn == gadget || RightStuckOn == gadget)) {
 		Hide_Window();
 		ShowTime = Get_Milliseconds();
 		int delay = (gadget->Is_Unknown2C_06() ? 30 : 1200) * 2;

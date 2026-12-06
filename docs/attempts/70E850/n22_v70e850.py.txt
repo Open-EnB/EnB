@@ -1,0 +1,24 @@
+HYPOTHESIS = ('N22 0x70E850: the definition-order x87 lever (0x453F10 exact by it tonight): z.Y = dir.Z * y.X loads y.X '
+              'first, the client dir.Z; a memory*memory product loads the operand defined later first, so give the cross '
+              'product\'s first operand a definition after y_axis (a copy / temporary of dir)')
+FILE = 'app/client/co_subtypes.cpp'
+SYMBOL = 'Unknown70E5A0Class::Unknown_20'
+ADDRESS = 0x70E850
+
+Z = '\tVector3 z_axis = Vector3::Cross_Product(dir, y_axis);\n'
+AIM = '\taim = Matrix3D(dir, y_axis, z_axis, Vector3(0.0f, 0.0f, 0.0f));\n'
+Y = '\tVector3 y_axis(-dir.Y, dir.X, 0.0f);\n'
+
+FORMS = {
+    'z1_tmp_dir': [(Z, '\tVector3 z_axis = Vector3::Cross_Product(Vector3(dir), y_axis);\n')],
+    'z2_x_axis_copy': [(Z, '\tVector3 x_axis = dir; Vector3 z_axis = Vector3::Cross_Product(x_axis, y_axis);\n'),
+                       (AIM, AIM.replace('Matrix3D(dir,', 'Matrix3D(x_axis,'))],
+    'z3_x_axis_copy_cross_only': [(Z, '\tVector3 x_axis = dir; Vector3 z_axis = Vector3::Cross_Product(x_axis, y_axis);\n')],
+    'z4_tmp_y': [(Z, '\tVector3 z_axis = Vector3::Cross_Product(dir, Vector3(y_axis));\n')],
+    'z5_y_from_copy': [(Y, '\tVector3 x_axis = dir; Vector3 y_axis(-x_axis.Y, x_axis.X, 0.0f);\n'),
+                       (Z, '\tVector3 z_axis = Vector3::Cross_Product(x_axis, y_axis);\n'),
+                       (AIM, AIM.replace('Matrix3D(dir,', 'Matrix3D(x_axis,'))],
+    'z6_x_axis_after_y_all': [(Y, Y.rstrip('\n') + ' Vector3 x_axis = dir;\n'),
+                              (Z, '\tVector3 z_axis = Vector3::Cross_Product(x_axis, y_axis);\n'),
+                              (AIM, AIM.replace('Matrix3D(dir,', 'Matrix3D(x_axis,'))],
+}

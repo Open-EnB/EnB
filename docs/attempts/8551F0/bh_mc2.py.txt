@@ -1,0 +1,25 @@
+HYPOTHESIS = 'N9 round 2: buildHeader without the byte Cord_Put: memcpy at the entry-count byte and / or the quality byte, byte locals'
+FILE = 'app/wwudp/cordcon.cpp'
+SYMBOL = 'CordCon::buildHeader'
+ADDRESS = 0x8551F0
+
+OLDQ = 'at += Cord_Put(out + at, (unsigned char)Quality_);'
+OLDE = 'out[sizeof(CordHeader)] = (unsigned char)entries;'
+
+Q = {
+    'mcq': '{ unsigned char quality = (unsigned char)Quality_; memcpy(out + at, &quality, sizeof(quality)); at += sizeof(quality); }',
+    'lq': '{ unsigned char quality = (unsigned char)Quality_; out[at] = quality; at += sizeof(quality); }',
+    'idx': 'out[at++] = (unsigned char)Quality_;',
+}
+E = {
+    'mce': '{ unsigned char count = (unsigned char)entries; memcpy(out + sizeof(CordHeader), &count, sizeof(count)); }',
+    'mce2': 'memcpy(out + sizeof(CordHeader), &entries, 1);',
+    'le': '{ unsigned char count = (unsigned char)entries; out[sizeof(CordHeader)] = count; }',
+}
+
+FORMS = {}
+for q in Q:
+    for e in E:
+        FORMS['%s_%s' % (q, e)] = [(OLDE, E[e]), (OLDQ, Q[q])]
+FORMS['lq'] = [(OLDQ, Q['lq'])]
+FORMS['cg_mce'] = [(OLDE, E['mce'])]

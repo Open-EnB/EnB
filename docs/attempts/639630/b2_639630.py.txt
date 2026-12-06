@@ -1,0 +1,8 @@
+import sys
+sys.path.insert(0, '.work/N21')
+from dev import *
+HYPOTHESIS = 'N21 D302(d): ui_starbase.cpp devices removed (in place) measured on 0x639630'
+FILE = 'app/client/ui_starbase.cpp'
+SYMBOL = 'StarbaseInterface::Unknown_639630'
+ADDRESS = 0x639630
+FORMS = {'shown_t': shown_t, 'shown_a': shown_a}

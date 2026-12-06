@@ -1,0 +1,40 @@
+HYPOTHESIS = 'N7 m2 (D302 (d)): Render_Backdrop without Unknown_50D060_Helper: the view-mode test written in place (Client / Get_Client(), a bool local)'
+FILE = 'app/client/mainview.cpp'
+SYMBOL = 'MainViewClass::Render_Backdrop'
+ADDRESS = 0x50D060
+SRC = open(FILE).read().split('\n')
+_i = [k for k, l in enumerate(SRC) if l.startswith('static inline bool Unknown_50D060_Helper')][0]
+DROP = (SRC[_i] + '\n', '\n')
+CALL = '\tif (!Unknown_50D060_Helper(Client)) {'
+def c(e):
+    return (CALL, '\tif (' + e + ') {')
+E = '!(Client->ViewMode == 0 || (Client->ViewMode == 1 && Client->SwapBackdrop))'
+FORMS = {
+    'flat': [DROP, c(E)],
+    'flat_gc': [DROP, c(E.replace('Client->', 'Get_Client()->'))],
+    'flat_demorgan': [DROP, c('Client->ViewMode != 0 && (Client->ViewMode != 1 || !Client->SwapBackdrop)')],
+    'bool_local': [DROP, (CALL, '\tbool backdrop = Client->ViewMode == 0 || (Client->ViewMode == 1 && Client->SwapBackdrop);\tif (!backdrop) {')],
+}
+HYPOTHESIS = 'N7 m3: Render_Backdrop without Unknown_50D060_Helper; the client re-reads ViewMode (+0x136C) after the first test (flat CSEs it, 78/77 rows): the reads through SpaceClientClass::Get_Mode(), the class accessor'
+FILE = 'app/client/mainview.cpp'
+SYMBOL = 'MainViewClass::Render_Backdrop'
+ADDRESS = 0x50D060
+SRC = open(FILE).read().split('\n')
+_i = [k for k, l in enumerate(SRC) if l.startswith('static inline bool Unknown_50D060_Helper')][0]
+DROP = (SRC[_i] + '\n', '\n')
+CALL = '\tif (!Unknown_50D060_Helper(Client)) {'
+I1 = '\t\tif (Client->ViewMode != 1) {'
+I5 = '\t\t\tif (Client->ViewMode == 5) Camera'
+def c(e):
+    return (CALL, '\tif (' + e + ') {')
+E = '!(Client->ViewMode == 0 || (Client->ViewMode == 1 && Client->SwapBackdrop))'
+EG = '!(Client->Get_Mode() == 0 || (Client->Get_Mode() == 1 && Client->SwapBackdrop))'
+I1G = (I1, I1.replace('Client->ViewMode', 'Client->Get_Mode()'))
+I5G = (I5, I5.replace('Client->ViewMode', 'Client->Get_Mode()'))
+FORMS = {
+    'test_getmode': [DROP, c(EG)],
+    'inner_getmode': [DROP, c(E), I1G, I5G],
+    'all_getmode': [DROP, c(EG), I1G, I5G],
+    'inner1_getmode': [DROP, c(E), I1G],
+    'gc_inner_getmode': [DROP, c(E.replace('Client->', 'Get_Client()->')), (I1, I1.replace('Client->ViewMode', 'Get_Client()->Get_Mode()')), (I5, I5.replace('Client->ViewMode', 'Get_Client()->Get_Mode()'))],
+}

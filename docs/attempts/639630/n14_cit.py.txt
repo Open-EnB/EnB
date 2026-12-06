@@ -1,0 +1,19 @@
+HYPOTHESIS = 'N4 lever: const_iterator for the UnknownD4 walks in 0x639630'
+FILE = 'app/client/ui_starbase.cpp'
+SYMBOL = 'StarbaseInterface::Unknown_639630'
+ADDRESS = 0x639630
+A = ('\t\tUIStarbaseUnknownD4Map::iterator it;\t// NAME 2 builder\n\t\tfor (it = UnknownD4.begin(); it != UnknownD4.end(); ++it) {',
+     '\t\tUIStarbaseUnknownD4Map::const_iterator it;\t// NAME 2 builder\n\t\tfor (it = UnknownD4.begin(); it != UnknownD4.end(); ++it) {')
+B = ('\tUIStarbaseUnknownD4Map::iterator it;\t// NAME 2 builder\n\tfor (it = UnknownD4.begin(); it != UnknownD4.end(); it++) {',
+     None)
+import re
+def b_new():
+    return None
+FORMS = {
+    'cit_first': [A],
+}
+# the second walk: lines 1973..1977 (read in place to keep the hunk unique)
+src = open(FILE, encoding='latin-1').read().replace('\r\n', '\n').split('\n')
+blk = '\n'.join(src[1972:1977])
+FORMS['cit_second'] = [(blk, blk.replace('UIStarbaseUnknownD4Map::iterator it;', 'UIStarbaseUnknownD4Map::const_iterator it;'))]
+FORMS['cit_both'] = [A, FORMS['cit_second'][0]]

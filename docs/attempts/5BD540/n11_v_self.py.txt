@@ -1,0 +1,80 @@
+HYPOTHESIS = ('Get_Value 0x5BD540 x Set_Same_Dir 0x5BDDF0: the self value\'s spellings that keep 0x5BDDF0 exact (Set_Turn_To\'s '
+              'own `dir = value; dir.Target = dir.Self` form, a copy, no Flags store) crossed with the empty cases\' '
+              'places (7, 8, 9, 14 with or without their empty setter calls): the nested-inline cut that inlines case 6\'s '
+              'first Set_Dir and leaves case 11\'s Find_Valid 0x5BF210 out of line.')
+import re, itertools, os
+FILE = 'app/client/ui_mfd.cpp'
+SYMBOL = ''
+ADDRESS = 0x5BD540
+
+SRC = open(FILE, encoding='utf-8').read()
+start = SRC.index('\tswitch (type) {\n', SRC.index('void MFDInterface::Get_Value('))
+end = SRC.index('\t}\n}\n', start)
+SWITCH = SRC[start:end]
+CASES = {}
+for m in re.finditer(r'\t\tcase (\d+):\n\t\t\t(.*)\n\t\t\tbreak;\n', SWITCH):
+    CASES[int(m.group(1))] = m.group(0)
+assert len(CASES) == 14
+BEFORE = {0: 1, 1: 10, 2: 11, 3: 12}
+CODE = [1, 2, 3, 4, 13, 5, 6, 10, 11, 12]
+EMPTY = [7, 8, 9, 14]
+
+
+def order_k(bins):
+    present = EMPTY[:len(bins)]
+    absent = EMPTY[len(bins):]
+    out = []
+    for c in CODE:
+        for e, b in zip(present, bins):
+            if b < 4 and BEFORE[b] == c:
+                out.append(e)
+        out.append(c)
+    for e, b in zip(present, bins):
+        if b == 4:
+            out.append(e)
+    return out, absent
+
+
+def switch_k(bins):
+    o, absent = order_k(bins)
+    text = '\tswitch (type) {\n' + ''.join(CASES[c] for c in o)
+    for e in absent:
+        text += re.sub(r'\t\t\t.*\n\t\t\tbreak;', '\n\t\t\tbreak;', CASES[e])
+    return text
+
+
+CUR = ('\t\tUIMFDValueStruct self;\t// NAME 2 builder: the direction value for Self\n'
+       '\t\tself.Target = value.Self;\n'
+       '\t\tself.Flags = 0;\n'
+       '\t\tSet_Dir(self);\n'
+       '\t\tint self_dir = self.Int;\t// NAME 2 builder: Self\'s heading in degrees\n')
+
+
+def body(*lines):
+    lines = list(lines)
+    while len(lines) < 5:
+        lines.append('')
+    return ''.join('\t\t' + l + '\n' if l else '\n' for l in lines)
+
+
+SELF = {
+    's0': None,
+    'mir': body('UIMFDValueStruct self = value;', 'self.Target = self.Self;', 'Set_Dir(self);', 'int self_dir = self.Int;'),
+    'cpy': body('UIMFDValueStruct self = value;', 'self.Target = value.Self;', 'Set_Dir(self);', 'int self_dir = self.Int;'),
+    'nof': body('UIMFDValueStruct self;', 'self.Target = value.Self;', 'Set_Dir(self);', 'int self_dir = self.Int;'),
+}
+
+BINS = [tuple(int(c) for c in b) if b != '-' else () for b in os.environ.get('N11_BINS', '-,4,0,04,44,004,044,444,0004,0044,0444,4444').split(',')]
+
+FORMS = {}
+for sname, stext in SELF.items():
+    for bins in BINS:
+        reps = []
+        sw = switch_k(bins)
+        if sw != SWITCH:
+            reps.append((SWITCH, sw))
+        if stext is not None:
+            reps.append((CUR, stext))
+        if not reps:
+            continue
+        FORMS['%s_k%d_%s' % (sname, len(bins), ''.join(map(str, bins)))] = reps

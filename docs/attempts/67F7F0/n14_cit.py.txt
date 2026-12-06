@@ -1,0 +1,16 @@
+HYPOTHESIS = 'N4 lever on 0x67F7F0: const_iterator reads in the vector walks (end / the slot test)'
+FILE = 'app/client/chat_window.cpp'
+SYMBOL = 'ChatWindowClass::Resize_Fonts'
+ADDRESS = 0x67F7F0
+LOOP = '\tfor (std::vector< RefCountPtr<ChatWindowFont> >::iterator it = Fonts.begin(); it != Fonts.end(); ++it) {  // NAME 2 builder'
+TEST = '\t\t\t\tif (!Fonts[index].Peek()) {'
+FORMS = {
+    'cend': [(LOOP, '\tstd::vector< RefCountPtr<ChatWindowFont> >::const_iterator end = Fonts.end(); for (std::vector< RefCountPtr<ChatWindowFont> >::iterator it = Fonts.begin(); it != end; ++it) {  // NAME 2 builder')],
+    'cslot': [(TEST, '\t\t\t\tstd::vector< RefCountPtr<ChatWindowFont> >::const_iterator slot = Fonts.begin() + index; if (!slot->Peek()) {')],
+    'cslot_ref': [(TEST, '\t\t\t\tconst RefCountPtr<ChatWindowFont> &slot = Fonts[index]; if (!slot.Peek()) {')],
+    'cold': [('\t\tRefCountPtr<ChatWindowFont> &font = old[i];  // NAME 2 builder', '\t\tstd::vector< RefCountPtr<ChatWindowFont> >::iterator font = old.begin() + i;  // NAME 2 builder'),
+             ('\t\tif (font.Peek()) {', '\t\tif (font->Peek()) {'), ('\t\t\tif (font->Line.Peek()) {', '\t\t\tif ((*font)->Line.Peek()) {'),
+             ('\t\t\t\tunsigned int index = font->Line->ID % max_lines;', '\t\t\t\tunsigned int index = (*font)->Line->ID % max_lines;'),
+             ('\t\t\t\t\tFonts[index] = font;', '\t\t\t\t\tFonts[index] = *font;'),
+             ('\t\t\t\t\tfont->Set_Line(RefCountPtr<ChatLineData>());\n\t\t\t\t}\n\t\t\t}\n\t\t\tfont = NULL;', '\t\t\t\t\t(*font)->Set_Line(RefCountPtr<ChatLineData>());\n\t\t\t\t}\n\t\t\t}\n\t\t\t*font = NULL;')],
+}

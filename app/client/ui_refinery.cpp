@@ -107,7 +107,7 @@ void RefineryInterface::One_Time()
 		RefCountPtr<RenderObjClass> robj = Create_Get(InterfaceMesh->Peek_Object()->Get_Sub_Object_By_Name(Unknown_B85C38[id]));	// NAME 3 agree qwen+sonnet
 		if (robj) {
 			Unknown_496AE0(robj.Peek(), 0);
-			Unknown0BC[id] = new ButtonGadgetClass(robj.Peek(), Layer, 0x55, 3);
+			Unknown0BC[id] = new ButtonGadgetClass(robj.Peek(), Layer, GadgetClass::LEFTPRESS | GadgetClass::LEFTRELEASE | GadgetClass::RIGHTPRESS | GadgetClass::RIGHTRELEASE, 3);
 			Unknown64.Unknown_6870E0(Unknown0BC[id], id, View, 1, 0);
 			Unknown_5BB4F0(Unknown0BC[id]);
 		}
@@ -115,7 +115,7 @@ void RefineryInterface::One_Time()
 	char name[64];
 	for (int row = 0; row < 10; row++) {	// NAME 3 agree qwen+sonnet
 		_snprintf(name, sizeof(name), "desc%02d", row);
-		RowButtons[row] = new ButtonGadgetClass(InterfaceMesh, name, Layer, 0x55, 3);
+		RowButtons[row] = new ButtonGadgetClass(InterfaceMesh, name, Layer, GadgetClass::LEFTPRESS | GadgetClass::LEFTRELEASE | GadgetClass::RIGHTPRESS | GadgetClass::RIGHTRELEASE, 3);
 		Unknown64.Unknown_6870E0(RowButtons[row], row + 5, View, 1, 0);
 		Unknown_5BB4F0(RowButtons[row]);
 	}
@@ -126,10 +126,10 @@ void RefineryInterface::One_Time()
 	Unknown0B0->Attach(Unknown_497300(InterfaceMesh->Peek_Object()), 0, 1);
 	Unknown64.Unknown_6870E0(Unknown0B0, 15, View, 1, 0);
 	Unknown_5BB4F0(Unknown0B0);
-	Unknown0B4 = Create_Get(new UIInvRobjStripClass(Client->As_Space_Client(), InterfaceMesh->Peek_Object(), 6, "TSM03A.E%02d", 12));
+	Unknown0B4 = Create_NEW(new UIInvRobjStripClass(Client->As_Space_Client(), InterfaceMesh->Peek_Object(), 6, "TSM03A.E%02d", 12));
 	Unknown0B4->One_Time();
 	Unknown0B4->Change_View(View, 0);
-	ResultStrip = Create_Get(new UIInvRobjStripClass(Client->As_Space_Client(), InterfaceMesh->Peek_Object(), 1, "TSM03A.RESULT", 13));
+	ResultStrip = Create_NEW(new UIInvRobjStripClass(Client->As_Space_Client(), InterfaceMesh->Peek_Object(), 1, "TSM03A.RESULT", 13));
 	ResultStrip->One_Time();
 	ResultStrip->Change_View(View, 0);
 	RefCountPtr<RenderObjClass> tutorial = Create_Get(InterfaceMesh->Peek_Object()->Get_Sub_Object_By_Name("tutorial"));

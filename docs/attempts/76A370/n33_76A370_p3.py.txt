@@ -1,0 +1,44 @@
+HYPOTHESIS = ('N33 probe p3 on 0x76A370 (diagnostic only, never committed): the D130 device (three dead size() '
+              'reads) removed, then one inlined call blanked per form, to find which inlined callee keeps std::string '
+              'assign / ~string _Tidy inline where the client calls them (N30 lever: a callee body)')
+FILE = 'app/client/tasks/tsk_login.cpp'
+SYMBOL = 'LoginTaskClass::Unknown_76A370'
+ADDRESS = 0x76A370
+
+D1 = '\t\t\t\t\tUnknown_48(&info, &look, -1, 1); name.size();'
+D2 = '\t} Galaxies.size(); Galaxies.size();'
+LOOP = '''					for (std::string::iterator it = name.begin(); it != name.end(); it++) {
+						if (!isalpha(*it)) {
+							*it = 'X';
+						}
+					}
+'''
+APP = '\t\t\t\t\tname += Username;\n'
+SFN = '\t\t\t\t\tinfo.Set_First_Name(name.c_str(), 1);\n'
+C3 = '''			} else if (Unknown0020 == 2) {
+				Unknown_Debug_Print("LoginTask: Error creating temporary character.");
+				Show_Message("Couldn't create character for fast start.");
+			}'''
+LOOK = '\t\t\t\t\tShipCustomizationDesc look;'
+
+
+def blank(t):
+    return '\n' * t.count('\n')
+
+
+NODEV = [(D1, '\t\t\t\t\tUnknown_48(&info, &look, -1, 1);'), (D2, '\t}')]
+FORMS = {
+    'nodev': NODEV,
+    'nodev_noloop': NODEV + [(LOOP, blank(LOOP))],
+    'nodev_noappend': NODEV + [(APP, blank(APP))],
+    'nodev_nosetname': NODEV + [(SFN, blank(SFN))],
+    'nodev_nomsg': NODEV + [(C3, '\t\t\t} else if (Unknown0020 == 2) {\n\n\n\t\t\t}')],
+    'nodev_loop_index': NODEV + [(LOOP, '''					for (int i = 0; i < (int)name.size(); i++) {
+						if (!isalpha(name[i])) {
+							name[i] = 'X';
+						}
+					}
+''')],
+    'nodev_loop_preinc': NODEV + [(LOOP, LOOP.replace('it++', '++it'))],
+    'nodev_case2only': [(D1, '\t\t\t\t\tUnknown_48(&info, &look, -1, 1); name.size();'), (D2, '\t}')],
+}

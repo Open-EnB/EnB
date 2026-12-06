@@ -158,22 +158,22 @@ ViewButton::~ViewButton()
 
 
 
-bool ViewButton::Unknown_2C(KernelEventClass *event, float x, float y, unsigned int mask)  // NAME 1 neutral
+bool ViewButton::Action(KernelEventClass *event, float x, float y, unsigned int mask)  // NAME 1 neutral
 {
-	if (!(Mask & mask)) return(false);
+	if (!(Flags & mask)) return(false);
 	SpaceClientClass *sclient = View->Client;
 	LoginUnknown18Class *mouse = sclient->Mouse;
 	int shift = Unknown_42EC60(0x10, 0);				// VK_SHIFT
 	unsigned avatar = sclient->AvatarID;
 	if (mouse->DragObject) return(false);
-	GadgetClass::Unknown_2C(event, x, y, mask);
-	if ((mask & 1) || (mask & 0x10)) {
-		if (!Unknown_68()) return(false);
-	} else if (mask & 0x44) {
-		Unknown_6C();
+	GadgetClass::Action(event, x, y, mask);
+	if ((mask & LEFTPRESS) || (mask & RIGHTPRESS)) {
+		if (!Sticky_Acquire()) return(false);
+	} else if (mask & (LEFTRELEASE | RIGHTRELEASE)) {
+		Sticky_Release();
 	}
 	RadarSystemClass *radar = View->Radar; ClientObjectClass *hover = radar->Hover;	// NAME 3 agree qwen+sonnet [radar]: the view's Radar
-	bool turn = (!shift && ((mask & 0x20) || ((mask & 0x10) && hover == NULL)));
+	bool turn = (!shift && ((mask & RIGHTHELD) || ((mask & RIGHTPRESS) && hover == NULL)));  // NAME 2 builder: the view turns (right button held, or pressed off the hover)
 	bool lock_speed = false;
 	bool lock_orient = false;
 	Get_Lock_States(sclient, &lock_speed, &lock_orient);
@@ -232,7 +232,7 @@ bool ViewButton::Unknown_2C(KernelEventClass *event, float x, float y, unsigned 
 	if (hover != NULL) {
 		if (hover->GameID != sclient->AvatarID) {
 			mouse->Set_Cursor(2);
-			if (mask & 1) {
+			if (mask & LEFTPRESS) {
 				TargetSelectClass *targeting = sclient->Targeting;
 				FAIL_IF(!targeting) return(true);
 				targeting->Select_Object(hover);
@@ -240,7 +240,7 @@ bool ViewButton::Unknown_2C(KernelEventClass *event, float x, float y, unsigned 
 			}
 		} else {
 			mouse->Set_Cursor(2);
-			if (mask & 1) {
+			if (mask & LEFTPRESS) {
 				sclient->Select_Self();
 			}
 		}
@@ -248,11 +248,11 @@ bool ViewButton::Unknown_2C(KernelEventClass *event, float x, float y, unsigned 
 	return(true);
 }
 
-bool ViewButton::Unknown_34(KernelEventClass *event, float x, float y, unsigned int mask)  // NAME 1 neutral
+bool ViewButton::Clicked_On(KernelEventClass *event, float x, float y, unsigned int mask)
 {
-	bool result = GadgetClass::Unknown_34(event, x, y, mask);
-	if (!result && (mask & 0x44)) {
-		Unknown_2C(event, x, y, mask & 0x44);
+	bool result = GadgetClass::Clicked_On(event, x, y, mask);  // NAME 2 builder
+	if (!result && (mask & (LEFTRELEASE | RIGHTRELEASE))) {
+		Action(event, x, y, mask & (LEFTRELEASE | RIGHTRELEASE));
 		return(false);
 	}
 	return(result);

@@ -1,0 +1,25 @@
+# N28 (run 2026-12-05, agy Gemini 4 Neon high): forms for FontSys::Update_Text 0x6D64C0
+# Committed cut (clamps_pre): masked 158 -> 148, regs 94 -> 78, raw 485 -> 468, rows 1505/1507 (0 lost; FontSys::Render stays 0/0 exact).
+# Replaces the 3 timer clamps (Unknown274[8] x2, Unknown274[12+i]) with always.h max(0/1, ...).
+# Also tested: early-exit bool locals (bool_skip 158, bool_delay 160, no_ret2 1172), post-shader clamps
+# (strip_w, clip4, right, vt stay 148; rows regresses to 197), ShaderClass at line 568 (142, regs 71, loses 0x46C620),
+# dropping Peek_Model() x2 (259..548, loses 0x6D8080/0x6D80A0), Approach with WWMath::Max/Min (148).
+
+HYPOTHESIS = (
+    "N28 (2026-12-05, agy Neon): replace FontSys::Update_Text timer clamps with always.h max(0/1, ...) "
+    "cuts residue 158 -> 148 (regs 94 -> 78, raw 485 -> 468, 0 lost)"
+)
+FILE = 'app/client/fontsys.cpp'
+SYMBOL = 'FontSys::Update_Text'
+ADDRESS = 0x6D64C0
+
+FORMS = {
+    'clamps_pre': [
+        ('\t\t\t\tUnknown274[8] = Unknown274[8] - elapsed < 0 ? 0 : Unknown274[8] - elapsed;\n',
+         '\t\t\t\tUnknown274[8] = max(0, Unknown274[8] - elapsed);\n'),
+        ('\t\t\t\tUnknown274[8] = Unknown274[8] - elapsed < 1 ? 1 : Unknown274[8] - elapsed;\n',
+         '\t\t\t\tUnknown274[8] = max(1, Unknown274[8] - elapsed);\n'),
+        ('\t\t\tUnknown274[12 + i] = left < 0 ? 0 : left;\n',
+         '\t\t\tUnknown274[12 + i] = max(0, left);\n'),
+    ],
+}

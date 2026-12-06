@@ -1,0 +1,77 @@
+HYPOTHESIS = 'N15 b4: N6 by-value inline helpers on loop 2: the advance the client repeats in three arms (node by value) and the validity test (co, valid by value), on base, plain3 and X2 ec1'
+FILE = 'app/client/radar_system.cpp'
+SYMBOL = 'RadarSystemClass::Unknown_7BCA70'
+ADDRESS = 0x7BCA70
+
+IF_OLD = '\t\tif (co->Unknown_24().Is_Valid() && valid) {'
+EC_BASE = '\t\tif (!(co->Unknown_24().Is_Valid() && valid)) { node = node->Next_Valid(); continue; } {'
+END_OLD = '\t\t}\n\t\tnode = node->Next_Valid();\n\t} while (node);'
+TR = '\t\t}\n\t\tnode = node->Next_Valid(); if (node == NULL) break;\n\t} while (true);'
+RD_OLD = '\t\t\t\t\tnode = node->Next_Valid();\n\t\t\t\t\tcontinue;'
+RD_P = '\t\t\t\t\tnode = node->Next_Valid(); if (node == NULL) break;\n\t\t\t\t\tcontinue;'
+EC1 = '\t\tif (!(co->Unknown_24().Is_Valid() && valid)) { node = node->Next_Valid(); if (node == NULL) break; continue; } {'
+
+HOOK = '#include "..\\shared\\auth_product.h"\n\n\n'
+HK = '#include "..\\shared\\auth_product.h"\n\n'
+H_NEXT = HK + 'static inline HashNodeClass<ClientObjectClass *> *Next_Object(HashNodeClass<ClientObjectClass *> *node) { return(node->Next_Valid()); }\n'
+H_SHOWN = HK + 'static inline bool Is_Shown_Object(ClientObjectClass *co, bool valid) { return(co->Unknown_24().Is_Valid() && valid); }\n'
+
+N_END = '\t\t}\n\t\tnode = Next_Object(node);\n\t} while (node);'
+N_TR = '\t\t}\n\t\tnode = Next_Object(node); if (node == NULL) break;\n\t} while (true);'
+N_RD = '\t\t\t\t\tnode = Next_Object(node);\n\t\t\t\t\tcontinue;'
+N_RD_P = '\t\t\t\t\tnode = Next_Object(node); if (node == NULL) break;\n\t\t\t\t\tcontinue;'
+N_EC_BASE = '\t\tif (!(co->Unknown_24().Is_Valid() && valid)) { node = Next_Object(node); continue; } {'
+N_EC1 = '\t\tif (!(co->Unknown_24().Is_Valid() && valid)) { node = Next_Object(node); if (node == NULL) break; continue; } {'
+
+FORMS = {
+    'base_next': [(HOOK, H_NEXT), (END_OLD, N_END), (RD_OLD, N_RD)],
+    'p3_next': [(HOOK, H_NEXT), (IF_OLD, N_EC_BASE), (END_OLD, N_END), (RD_OLD, N_RD)],
+    'p3_next_inv': [(HOOK, H_NEXT), (IF_OLD, N_EC_BASE)],
+    'p3_next_end': [(HOOK, H_NEXT), (IF_OLD, EC_BASE), (END_OLD, N_END)],
+    'ec1_next': [(HOOK, H_NEXT), (IF_OLD, N_EC1), (END_OLD, N_TR), (RD_OLD, N_RD_P)],
+    'ec1_next_inv': [(HOOK, H_NEXT), (IF_OLD, N_EC1), (END_OLD, TR), (RD_OLD, RD_P)],
+    'ec1_next_end': [(HOOK, H_NEXT), (IF_OLD, EC1), (END_OLD, N_TR), (RD_OLD, RD_P)],
+    'base_shown': [(HOOK, H_SHOWN), (IF_OLD, '\t\tif (Is_Shown_Object(co, valid)) {')],
+    'p3_shown': [(HOOK, H_SHOWN), (IF_OLD, '\t\tif (!Is_Shown_Object(co, valid)) { node = node->Next_Valid(); continue; } {')],
+    'ec1_shown': [(HOOK, H_SHOWN), (IF_OLD, '\t\tif (!Is_Shown_Object(co, valid)) { node = node->Next_Valid(); if (node == NULL) break; continue; } {'), (END_OLD, TR), (RD_OLD, RD_P)],
+}
+
+HYPOTHESIS = 'N15 b5: controls for b4 p3_shown (exact): is the by-value helper the cause (N2 caution: identical code from other helper shapes = budget effect, not evidence)'
+FILE = 'app/client/radar_system.cpp'
+SYMBOL = 'RadarSystemClass::Unknown_7BCA70'
+ADDRESS = 0x7BCA70
+
+IF_OLD = '\t\tif (co->Unknown_24().Is_Valid() && valid) {'
+HEAD_OLD = '\tif (node) do {'
+END_OLD = '\t\t}\n\t\tnode = node->Next_Valid();\n\t} while (node);'
+
+HOOK = '#include "..\\shared\\auth_product.h"\n\n\n'
+HK = '#include "..\\shared\\auth_product.h"\n\n'
+
+def helper(text):
+    return (HOOK, HK + text + '\n')
+
+H_SHOWN = helper('static inline bool Is_Shown_Object(ClientObjectClass *co, bool valid) { return(co->Unknown_24().Is_Valid() && valid); }')
+H_REF = helper('static inline bool Is_Shown_Object(ClientObjectClass *co, const bool &valid) { return(co->Unknown_24().Is_Valid() && valid); }')
+H_PREF = helper('static inline bool Is_Shown_Object(ClientObjectClass * const &co, bool valid) { return(co->Unknown_24().Is_Valid() && valid); }')
+H_POS = helper('static inline bool Is_Valid_Position(ClientObjectClass *co) { return(co->Unknown_24().Is_Valid()); }')
+H_FI = helper('static __forceinline bool Is_Shown_Object(ClientObjectClass *co, bool valid) { return(co->Unknown_24().Is_Valid() && valid); }')
+H_IF = helper('static inline bool Is_Shown_Object(ClientObjectClass *co, bool valid) { if (co->Unknown_24().Is_Valid() && valid) { return(true); } return(false); }')
+
+INV = '\t\tif (!Is_Shown_Object(co, valid)) { node = node->Next_Valid(); continue; } {'
+INV_POS = '\t\tif (!(Is_Valid_Position(co) && valid)) { node = node->Next_Valid(); continue; } {'
+INV_LOCAL = '\t\tbool shown = co->Unknown_24().Is_Valid() && valid; if (!shown) { node = node->Next_Valid(); continue; } {'
+INV_ELSE_OLD = '\t\t\t}\n\t\t}\n\t\tnode = node->Next_Valid();\n\t} while (node);'
+INV_ELSE_NEW = '\t\t\t}\n\t\t} else { node = node->Next_Valid(); continue; }\n\t\tnode = node->Next_Valid();\n\t} while (node);'
+
+FORMS = {
+    'p3_shown': [H_SHOWN, (IF_OLD, INV)],
+    'ref_valid': [H_REF, (IF_OLD, INV)],
+    'ref_co': [H_PREF, (IF_OLD, INV)],
+    'pos_only': [H_POS, (IF_OLD, INV_POS)],
+    'forceinline': [H_FI, (IF_OLD, INV)],
+    'if_body': [H_IF, (IF_OLD, INV)],
+    'local_shown': [(IF_OLD, INV_LOCAL)],
+    'w3_shown': [H_SHOWN, (IF_OLD, INV), (HEAD_OLD, '\twhile (node) {'), (END_OLD, '\t\t}\n\t\tnode = node->Next_Valid();\n\t}')],
+    'else_shown': [H_SHOWN, (IF_OLD, '\t\tif (Is_Shown_Object(co, valid)) {'), (INV_ELSE_OLD, INV_ELSE_NEW)],
+}

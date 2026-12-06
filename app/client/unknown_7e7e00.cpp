@@ -7,14 +7,14 @@
 
 
 CheckGadgetClass::CheckGadgetClass(RenderObjClass *robj, LayerClass &layer, unsigned int flags) :
-	ButtonGadgetClass(robj, layer, 0x11, flags),
+	ButtonGadgetClass(robj, layer, GadgetClass::LEFTPRESS | GadgetClass::RIGHTPRESS, flags),
 	Checked(false)
 {
 	Update_Texture();
 }
 
 CheckGadgetClass::CheckGadgetClass(RenderObjClass *robj, unsigned int flags) :
-	ButtonGadgetClass(robj, 0x11, flags),
+	ButtonGadgetClass(robj, GadgetClass::LEFTPRESS | GadgetClass::RIGHTPRESS, flags),
 	Checked(false)
 {
 	Update_Texture();
@@ -24,10 +24,10 @@ CheckGadgetClass::~CheckGadgetClass()
 {
 }
 
-bool CheckGadgetClass::Unknown_2C(KernelEventClass *event, float x, float y, unsigned int mask)  // NAME 1 neutral
+bool CheckGadgetClass::Action(KernelEventClass *event, float x, float y, unsigned int mask)  // NAME 1 neutral
 {
-	if (Is_Enabled() && (mask & 0x11) != 0) {
-		ButtonGadgetClass::Unknown_2C(event, x, y, mask);
+	if (Is_Enabled() && (mask & (LEFTPRESS | RIGHTPRESS)) != 0) {
+		ButtonGadgetClass::Action(event, x, y, mask);
 		Checked = !Checked;
 		Update_Texture();
 		return(true);

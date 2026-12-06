@@ -1,0 +1,13 @@
+HYPOTHESIS = 'N21 on 0x63DFE0 (budget spent by real code after the find, D302): the trade interface tested through its Is_Active() accessor (as Unknown1F8 is), the chat name through AvatarClass::Get_Desc() (inline, out-of-line copy 0x559490): one inline level each, the same code'
+FILE = 'app/client/ui_starbase.cpp'
+SYMBOL = 'StarbaseInterface::Unknown_63DFE0'
+ADDRESS = 0x63DFE0
+ACT = ('if (view && view->PTrade && !view->PTrade->Active) {', 'if (view && view->PTrade && !view->PTrade->Is_Active()) {')
+DESC = ('sclient->ChatPanel->Unknown_5658B0(savatar->Avatar->Desc.First_Name);', 'sclient->ChatPanel->Unknown_5658B0(savatar->Avatar->Get_Desc()->First_Name);')
+PEEK = ('if (savatar->Avatar) {\n\t\t\t\t\t\tsclient->ChatPanel', 'if (savatar->Avatar.Peek()) {\n\t\t\t\t\t\tsclient->ChatPanel')
+FORMS = {
+    'is_active': [ACT],
+    'get_desc': [DESC],
+    'both': [ACT, DESC],
+    'both_peek': [ACT, DESC, PEEK],
+}

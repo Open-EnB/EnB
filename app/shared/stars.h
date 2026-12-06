@@ -49,7 +49,7 @@ public:
 // NAME 2: draws the first max_polys polygons (0x481B70)
 	void		Render(RenderInfoClass &rinfo, unsigned int max_polys);
 // NAME 2: reads one ini section (0x481DB0, assert 'section')
-	bool		Load(const INIClass &ini, const char *section);
+	bool		Load(INIClass &ini, const char *section);  // NAME 5 thunk probable (sigpass 2026-12-05): ptrcv AB>AA: INIClass & (not const)
 // NAME 2: polygons of all its stars (inlined in 0x4829E0 / 0x482D80)
 	int		Get_Num_Polys(void) const		{ return Quads ? NumStars << 1 : NumStars; }
 

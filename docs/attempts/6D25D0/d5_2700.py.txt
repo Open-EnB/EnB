@@ -1,0 +1,23 @@
+FILE = 'app/client/fontmanager.cpp'
+exec(open('../../run-2026-12-05/N4/d4_cit.py').read().split(chr(10) + 'FORMS = {')[0])
+HYPOTHESIS = ('N4 d5 (regain round for the Peek_Font removal): Find over a const_iterator, no Peek_Font / pragma; '
+              '0x6D2700 forms that might leave Find out of line there (no dead code)')
+SYMBOL = 'FontManagerClass::Unknown_6D2700'
+ADDRESS = 0x6D2700
+BASE = FCIT + nopf_noprag()
+S0 = '\tRefCountPtr<FontSys> style;\n\tRenderObjClass *key = object.Peek();\n\tManagedFontClass *font = Find(key);\n\tif (font) {\n'
+S1 = '\t\tstyle = Create_Peek(font->Get_Style(name));\n'
+S2 = '\tif (style) {\n\t\treturn style;\n\t}\n'
+for s in (S0, S1, S2): assert SRC.count(s) == 1, s
+def g(a, b): return BASE + [(FILE, a, b)]
+FORMS = {
+    'fcit': BASE,
+    'late_style': g(S0, '\tRenderObjClass *key = object.Peek();\n\tManagedFontClass *font = Find(key);\n\tRefCountPtr<FontSys> style;\n\tif (font) {\n'),
+    'ne_null': g(S0, S0.replace('if (font)', 'if (font != NULL)')),
+    'const_key': g(S0, S0.replace('RenderObjClass *key', 'RenderObjClass *const key')),
+    'found_local': g(S1, '\t\tFontSys *found = font->Get_Style(name); style = Create_Peek(found);\n'),
+    'flat_ret': g(S2, '\tif (style) return style;\n\n\n'),
+    'not_style': g(S2, '\tif (!style) {\n\t\tG_ASSERT(0); return DebugFont;\n\t}\n'),
+    'tern_font': g(S0 + S1 + '\t}\n', '\tRefCountPtr<FontSys> style;\n\tRenderObjClass *key = object.Peek();\n\tManagedFontClass *font = Find(key);\n\tif (font != NULL)\n'
+                    '\t\tstyle = Create_Peek(font->Get_Style(name));\n\n'),
+}

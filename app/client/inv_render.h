@@ -41,7 +41,7 @@ public:
 	InvDataClass *Peek_Inv_Data();											// 0x68D620  // NAME 2 builder: the assert '!Peek_Inv_Data()->Get_Client()'
 	void Set_Level(int value);											// 0x68D700 (the level's text)	// NAME 5 thunk probable [value 1]; was Unknown_68D700
 	int Unknown_68D7E0(int slot);											// 0x68D7E0  // NAME 1 [slot]: neutral
-	void Unknown_68EAE0(bool on, const RefCountPtr<RenderObjClass> &robj);	// 0x68EAE0 (onto or off the container)  // NAME 1 [on, robj]: neutral
+	void Set_Indicator(bool on, const RefCountPtr<RenderObjClass> &robj);	// 0x68EAE0 (onto or off the container; the client's is protected, ?Set_Indicator@InventoryRenderClass@@IAEX_NABV?$RefCountPtr@VRenderObjClass@@@@@Z: public here for 0x68C6B0's file-static layer)  // NAME 5 thunk probable [on 1, robj 1]; was Unknown_68EAE0
 	void Unknown_68EB10(ItemTemplateClass *item);							// 0x68EB10  // NAME 1 neutral [item 3 agree]: neutral (D10)
 
 	FontSys *LevelFont;														// +0x2C ('INVENTORY_LEVEL')  // NAME 3 agree qwen+sonnet; was LevelText: its string template

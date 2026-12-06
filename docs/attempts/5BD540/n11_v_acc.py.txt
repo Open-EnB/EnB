@@ -1,0 +1,50 @@
+HYPOTHESIS = ('Get_Value 0x5BD540: the client\'s own accessors beside it (0x5BD500 the avatar, 0x5BD520 Object, both called '
+              'by the MFD items) read the value\'s Self / Target, inlined here: two more inline expansions (budget, '
+              'evidence-backed: the functions exist next to Get_Value). Crossed with the empty cases\' places.')
+import re, os
+FILE = 'app/client/ui_mfd.cpp'
+SYMBOL = ''
+ADDRESS = int(os.environ.get('N11_ADDR', '0x5BD540'), 16)
+
+SRC = open(FILE, encoding='utf-8').read()
+start = SRC.index('\tswitch (type) {\n', SRC.index('void MFDInterface::Get_Value('))
+end = SRC.index('\t}\n}\n', start)
+SWITCH = SRC[start:end]
+CASES = {}
+for m in re.finditer(r'\t\tcase (\d+):\n\t\t\t(.*)\n\t\t\tbreak;\n', SWITCH):
+    CASES[int(m.group(1))] = m.group(0)
+BEFORE = {0: 1, 1: 10, 2: 11, 3: 12}
+CODE = [1, 2, 3, 4, 13, 5, 6, 10, 11, 12]
+EMPTY = [7, 8, 9, 14]
+
+
+def switch_k(bins):
+    out = []
+    for c in CODE:
+        for e, b in zip(EMPTY, bins):
+            if b < 4 and BEFORE[b] == c:
+                out.append(e)
+        out.append(c)
+    for e, b in zip(EMPTY, bins):
+        if b == 4:
+            out.append(e)
+    return '\tswitch (type) {\n' + ''.join(CASES[c] for c in out)
+
+
+SELF = '\tvalue.Self = ((ClientClass *)Client)->Get_Avatar();\n'
+TARG = '\tvalue.Target = Object;\n'
+SELF_A = '\tvalue.Self = Unknown_5BD500();\n'
+TARG_A = '\tvalue.Target = Unknown_5BD520();\n'
+assert SELF in SRC and TARG in SRC
+
+ACC = {'self': [(SELF, SELF_A)], 'targ': [(TARG, TARG_A)], 'both': [(SELF, SELF_A), (TARG, TARG_A)]}
+ORDERS = {'base': None, 'o0001': (0, 0, 0, 1), 'o0014': (0, 0, 1, 4), 'o0044': (0, 0, 4, 4), 'o0011': (0, 0, 1, 1),
+          'o0012': (0, 0, 1, 2), 'o0003': (0, 0, 0, 3), 'o0033': (0, 0, 3, 3), 'o0004': (0, 0, 0, 4), 'o0000': (0, 0, 0, 0)}
+
+FORMS = {}
+for an, reps in ACC.items():
+    for on, bins in ORDERS.items():
+        r = list(reps)
+        if bins is not None:
+            r = [(SWITCH, switch_k(bins))] + r
+        FORMS[an + '_' + on] = r

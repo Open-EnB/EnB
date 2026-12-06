@@ -64,7 +64,7 @@
 
 
 SlotDataGadget::SlotDataGadget(SlotDataInterface *slot_iface, SlotDataRenderClass *slot_render) :	// NAME 5 thunk A [slot_iface 2 builder, slot_render 2 builder]: the class's; the asserts' members
-	UIMeshGadgetClass(slot_render->Mesh, 0xE55), SlotIFace(slot_iface), SlotRender(slot_render), ReportEvents(true)
+	UIMeshGadgetClass(slot_render->Mesh, GadgetClass::LEFTPRESS | GadgetClass::LEFTRELEASE | GadgetClass::RIGHTPRESS | GadgetClass::RIGHTRELEASE | GadgetClass::SHIFTHELD | GadgetClass::CTRLHELD | GadgetClass::ALTHELD), SlotIFace(slot_iface), SlotRender(slot_render), ReportEvents(true)
 {
 	G_ASSERT(SlotIFace);
 	FAIL_IF(!SlotRender) return;
@@ -188,27 +188,27 @@ bool SlotDataGadget::Is_Over(float x, float y)
 
 
 
-bool SlotDataGadget::Unknown_2C(KernelEventClass *event, float x, float y, unsigned int mask)
+bool SlotDataGadget::Action(KernelEventClass *event, float x, float y, unsigned int mask)	// NAME 2 builder [event 2, x 2, y 2, mask 2]; was Unknown_2C
 {
 	bool handled = false;
 	if (Is_Enabled()) {
-		if (mask & 0x11) {
+		if (mask & (LEFTPRESS | RIGHTPRESS)) {
 			Unknown_66C2D0();
-			GadgetClass::Unknown_2C(event, x, y, mask);
-			Unknown_68();
+			GadgetClass::Action(event, x, y, mask);
+			Sticky_Acquire();
 			handled = true;
 			if (SlotRender) {
 				SlotRender->Unknown_3C();
 			}
 		}
-		if (((mask & 4) && Unknown_BE5F24 == this) || ((mask & 0x40) && Unknown_BE5F28 == this)) {
+		if (((mask & LEFTRELEASE) && LeftStuckOn == this) || ((mask & RIGHTRELEASE) && RightStuckOn == this)) {
 			Unknown_66C360();
-			GadgetClass::Unknown_2C(event, x, y, mask);
-			Unknown_6C();
+			GadgetClass::Action(event, x, y, mask);
+			Sticky_Release();
 			handled = true;
 		}
-		if (((mask & 2) && Unknown_BE5F24 == this) || ((mask & 0x20) && Unknown_BE5F28 == this)) {
-			GadgetClass::Unknown_2C(event, x, y, mask);
+		if (((mask & LEFTHELD) && LeftStuckOn == this) || ((mask & RIGHTHELD) && RightStuckOn == this)) {
+			GadgetClass::Action(event, x, y, mask);
 			handled = true;
 		}
 		if (handled && ReportEvents) {

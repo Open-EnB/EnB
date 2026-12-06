@@ -1,0 +1,38 @@
+import re
+HYPOTHESIS = ("N30 probe batch p1 on 0x767F50 (diagnostic only, never committed): remove one part of Run at a time "
+              "to find which part makes VC6 put the final Process_Packets vtable in edx (client eax)")
+FILE = 'app/client/tasks/tsk_login.cpp'
+SYMBOL = 'LoginTaskClass::Run'
+ADDRESS = 0x767F50
+
+src = open(FILE, encoding='latin-1').read().replace('\r\n', '\n')
+start = src.index('void LoginTaskClass::Run()')
+end = src.index('\n}\n', start) + 3
+body = src[start:end]
+
+def cut(a, b_incl):
+    i = body.index(a)
+    j = body.index(b_incl, i) + len(b_incl)
+    return body[i:j]
+
+sw = cut('\tswitch (Step) {', '\n\t}\n')
+mb = cut('\tif (CharacterView && CharacterView->Unknown34', '\n\t}\n')
+lost = cut('\tif (Connected && (GlobalConnection', '\n\t}\n')
+head = cut('\tif (Unknown0014) {', '\n\t}\n')
+mouse = '\tif (Mouse) {\n\t\tMouse->Update();\n\t}\n'
+poll = '\tUnknown_7CA2D0()->Unknown_7CB6F0(0);\n'
+prof = '\tWWPROFILE("LoginTask::Run");\n'
+
+def blank(t):
+    return '\n' * t.count('\n')
+
+FORMS = {
+    'noswitch': [(sw, blank(sw))],
+    'nomsgbox': [(mb, blank(mb))],
+    'nolost': [(lost, blank(lost))],
+    'nohead': [(head, blank(head))],
+    'nomouse': [(mouse, blank(mouse))],
+    'nopoll': [(poll, blank(poll))],
+    'noprof': [(prof, blank(prof))],
+    'only16': [(sw, '\tswitch (Step) {\n\t\tcase 16:\n\t\t\tStart_Game();\n\t\t\tbreak;\n\t}\n' + blank(sw)[:-5])],
+}

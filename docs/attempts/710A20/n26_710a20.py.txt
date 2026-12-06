@@ -1,0 +1,226 @@
+# ---- N26 batch b1 (trybatch .work/N26/b1_710a20.py)
+HYPOTHESIS = ('N26 0x710A20 batch 1 (Opus high, round two of 2026-12-05): tonight\'s levers new to Tick: (1) the turn as '
+              'a struct field (a Vector3 / Vector2 local or temporary that VC6 keeps in memory: the client\'s [esp+4]), '
+              '(3) the turn block\'s early-exit test as a bool local (0x7BCA70), alone and with the struct forms')
+FILE = 'app/client/extrap.cpp'
+SYMBOL = 'ShipState::Tick'
+ADDRESS = 0x710A20
+
+TURN = ('\t\tTransform.In_Place_Pre_Rotate_Z(Unknown80 + Unknown50);\n'
+        '\t\tUnknown4C += Unknown80 + Unknown50;\n')
+IF = '\tif (Unknown48 || Unknown7C) {\n'
+BOOL = '\tbool turning = Unknown48 || Unknown7C; if (turning) {\n'
+
+
+def t(a, b):
+    return (IF + TURN, IF + '\t\t' + a + '\n\t\t' + b + '\n')
+
+
+def tb(a, b):
+    return (IF + TURN, BOOL + '\t\t' + a + '\n\t\t' + b + '\n')
+
+
+FORMS = {
+    'b1_bool': [(IF + TURN, BOOL + TURN)],
+    'b2_bool_named': [tb('float turn = Unknown80 + Unknown50; Transform.In_Place_Pre_Rotate_Z(turn);', 'Unknown4C += turn;')],
+    'v1_vec3_ctor': [t('Vector3 spin(0.0f, 0.0f, Unknown80 + Unknown50); Transform.In_Place_Pre_Rotate_Z(spin.Z);', 'Unknown4C += spin.Z;')],
+    'v2_vec3_field': [t('Vector3 spin; spin.Z = Unknown80 + Unknown50; Transform.In_Place_Pre_Rotate_Z(spin.Z);', 'Unknown4C += spin.Z;')],
+    'v3_vec3_x': [t('Vector3 spin(Unknown80 + Unknown50, 0.0f, 0.0f); Transform.In_Place_Pre_Rotate_Z(spin.X);', 'Unknown4C += spin.X;')],
+    'v4_vec2': [t('Vector2 spin(Unknown80 + Unknown50, 0.0f); Transform.In_Place_Pre_Rotate_Z(spin.X);', 'Unknown4C += spin.X;')],
+    'v5_vec3_idx': [t('Vector3 spin; spin[2] = Unknown80 + Unknown50; Transform.In_Place_Pre_Rotate_Z(spin[2]);', 'Unknown4C += spin[2];')],
+    'v6_vec3_set': [t('Vector3 spin; spin.Set(0.0f, 0.0f, Unknown80 + Unknown50); Transform.In_Place_Pre_Rotate_Z(spin.Z);', 'Unknown4C += spin.Z;')],
+    'v7_vec3_heading_first': [t('Vector3 spin(0.0f, 0.0f, Unknown80 + Unknown50); Transform.In_Place_Pre_Rotate_Z(spin.Z);', 'Unknown4C = Unknown4C + spin.Z;')],
+    'v8_bool_vec3': [tb('Vector3 spin(0.0f, 0.0f, Unknown80 + Unknown50); Transform.In_Place_Pre_Rotate_Z(spin.Z);', 'Unknown4C += spin.Z;')],
+    'v9_vec3_xyz_rates': [t('Vector3 spin(0.0f, 0.0f, Unknown80); spin.Z += Unknown50; Transform.In_Place_Pre_Rotate_Z(spin.Z);', 'Unknown4C += spin.Z;')],
+    'v10_vec2_y': [t('Vector2 spin(0.0f, Unknown80 + Unknown50); Transform.In_Place_Pre_Rotate_Z(spin.Y);', 'Unknown4C += spin.Y;')],
+}
+# ---- N26 batch b2 (trybatch .work/N26/b2_710a20.py)
+HYPOTHESIS = ('N26 0x710A20 batch 2: the client\'s turn is stored like the inlined WWMath::Clamp value parameter '
+              '(fst [esp+4] at its first load, the same slot): a value whose live range crosses a block boundary. '
+              'The turn defined before the turn block\'s test (lever 1, definition order; with lever 3\'s bool '
+              'local), and an inline helper holding the test with the turn as its by-value parameter')
+FILE = 'app/client/extrap.cpp'
+SYMBOL = 'ShipState::Tick'
+ADDRESS = 0x710A20
+
+TURN = ('\t\tTransform.In_Place_Pre_Rotate_Z(Unknown80 + Unknown50);\n'
+        '\t\tUnknown4C += Unknown80 + Unknown50;\n')
+IF = '\tif (Unknown48 || Unknown7C) {\n'
+OLD = IF + TURN
+HEAD = '\n\n// NOT EXACT: 0x710A20 order'
+
+
+CLOSE = chr(9) + chr(125) + chr(10)
+
+
+def three(a, b, c):
+    return [(OLD, a + '\n' + b + '\n' + c + '\n')]
+
+
+HELPER = ('\nstatic inline void Apply_Turn(Matrix3D &transform, float &heading, bool turning, float angle) { if (turning) { '
+          'transform.In_Place_Pre_Rotate_Z(angle); heading += angle; } }\n// NOT EXACT: 0x710A20 order')
+HELPER2 = ('\nstatic inline void Apply_Turn(Matrix3D &transform, float &heading, float angle) { '
+           'transform.In_Place_Pre_Rotate_Z(angle); heading += angle; }\n// NOT EXACT: 0x710A20 order')
+FORMS = {
+    'd1_turn_before_test': three('\tfloat turn = Unknown80 + Unknown50; if (Unknown48 || Unknown7C) {',
+                                 '\t\tTransform.In_Place_Pre_Rotate_Z(turn);', '\t\tUnknown4C += turn;'),
+    'd2_bool_turn_before': three('\tbool turning = Unknown48 || Unknown7C; float turn = Unknown80 + Unknown50; if (turning) {',
+                                 '\t\tTransform.In_Place_Pre_Rotate_Z(turn);', '\t\tUnknown4C += turn;'),
+    'd3_turn_bool_before': three('\tfloat turn = Unknown80 + Unknown50; bool turning = Unknown48 || Unknown7C; if (turning) {',
+                                 '\t\tTransform.In_Place_Pre_Rotate_Z(turn);', '\t\tUnknown4C += turn;'),
+    'd4_turn_before_eq': three('\tfloat turn = Unknown80 + Unknown50; if (Unknown48 || Unknown7C) {',
+                               '\t\tTransform.In_Place_Pre_Rotate_Z(turn);', '\t\tUnknown4C = Unknown4C + turn;'),
+    'd5_turn_before_spin': [(OLD, IF + TURN), ('\tif (Unknown7C) {\n\t\tUnknown80 *= ImpartedSpinDecay;\n',
+                             '\tif (Unknown7C) {\n\t\tUnknown80 *= ImpartedSpinDecay;\n')],
+    'h1_helper_test': [(HEAD, HELPER), (OLD + CLOSE, '\tApply_Turn(Transform, Unknown4C, Unknown48 || Unknown7C, Unknown80 + Unknown50);\n\n\n\n')],
+    'h2_helper_bool': [(HEAD, HELPER), (OLD + CLOSE, '\tbool turning = Unknown48 || Unknown7C;\n\tApply_Turn(Transform, Unknown4C, turning, Unknown80 + Unknown50);\n\n\n')],
+    'h3_turn_before_helper': [(HEAD, HELPER2), (OLD, '\tfloat turn = Unknown80 + Unknown50; if (Unknown48 || Unknown7C) {\n'
+                                                     '\t\tApply_Turn(Transform, Unknown4C, turn);\n\n')],
+}
+del FORMS['d5_turn_before_spin']
+# ---- N26 batch b3 (trybatch .work/N26/b3_710a20.py)
+HYPOTHESIS = ('N26 0x710A20 batch 3: batch 2 showed VC6 keeps a named turn on the FPU even across a block boundary '
+              '(d1), so the client\'s memory-homed turn is an allocation choice: the function\'s other named float '
+              'locals compete for the x87 stack. The spin / pitch / roll updates as named float locals (the client '
+              'keeps each stored value on the FPU, fst then fabs / fld st0), with the named turn and with the base\'s '
+              'expression twice (lever 1: x87 definition order / named locals)')
+FILE = 'app/client/extrap.cpp'
+SYMBOL = 'ShipState::Tick'
+ADDRESS = 0x710A20
+
+TURN = ('\t\tTransform.In_Place_Pre_Rotate_Z(Unknown80 + Unknown50);\n'
+        '\t\tUnknown4C += Unknown80 + Unknown50;\n')
+NAMED = [(TURN, '\t\tfloat turn = Unknown80 + Unknown50; Transform.In_Place_Pre_Rotate_Z(turn);\n'
+                '\t\tUnknown4C += turn;\n')]
+SPIN = ('\t\tUnknown80 *= ImpartedSpinDecay;\n'
+        '\t\tif (fabs(Unknown80) < 0.000001f) {\n')
+SPIN_L = [(SPIN, '\t\tfloat spin = Unknown80 * ImpartedSpinDecay; Unknown80 = spin;\n'
+                 '\t\tif (fabs(spin) < 0.000001f) {\n')]
+PITCH = ('\t\tUnknown8C = Unknown90 * Unknown8C - Transform.Get_Y_Vector().Z / 2048.0f;\n'
+         '\t\tTransform.Rotate_X(Unknown8C);\n'
+         '\t\tif (fabs(Unknown8C) < 0.000001f) {\n')
+PITCH_L = [(PITCH, '\t\tfloat pitch = Unknown90 * Unknown8C - Transform.Get_Y_Vector().Z / 2048.0f; Unknown8C = pitch;\n'
+                   '\t\tTransform.Rotate_X(pitch);\n'
+                   '\t\tif (fabs(pitch) < 0.000001f) {\n')]
+ROLL = ('\t\tUnknown98 *= Unknown9C;\n'
+        '\t\tTransform.Rotate_Y(Unknown98);\n'
+        '\t\tif (fabs(Unknown98) < 0.000001f) {\n')
+ROLL_L = [(ROLL, '\t\tfloat roll = Unknown98 * Unknown9C; Unknown98 = roll;\n'
+                 '\t\tTransform.Rotate_Y(roll);\n'
+                 '\t\tif (fabs(roll) < 0.000001f) {\n')]
+SPEED = ('\t\tSpeed += Unknown44;\n')
+FORMS = {
+    'n0_named': NAMED,
+    's1_spin': SPIN_L,
+    's2_spin_named': SPIN_L + NAMED,
+    'p1_pitch': PITCH_L,
+    'p2_pitch_named': PITCH_L + NAMED,
+    'r1_roll_named': ROLL_L + NAMED,
+    'a1_all': SPIN_L + PITCH_L + ROLL_L,
+    'a2_all_named': SPIN_L + PITCH_L + ROLL_L + NAMED,
+    'a3_spin_pitch_named': SPIN_L + PITCH_L + NAMED,
+}
+# ---- N26 batch b4 (trybatch .work/N26/b4_710a20.py)
+HYPOTHESIS = ('N26 0x710A20 batch 4: the client\'s [esp+4] is In_Place_Pre_Rotate_Z\'s theta homed in memory and reused '
+              'for the heading, so theta is a converted copy of the turn, not the turn itself (lever 2: the exact '
+              'parameter types): the turn as a double (theta a float conversion), a register-class float, and the '
+              'heading sum in double')
+FILE = 'app/client/extrap.cpp'
+SYMBOL = 'ShipState::Tick'
+ADDRESS = 0x710A20
+
+TURN = ('\t\tTransform.In_Place_Pre_Rotate_Z(Unknown80 + Unknown50);\n'
+        '\t\tUnknown4C += Unknown80 + Unknown50;\n')
+
+
+def t(a, b):
+    return [(TURN, '\t\t' + a + '\n\t\t' + b + '\n')]
+
+
+FORMS = {
+    'c1_double_cast': t('double turn = Unknown80 + Unknown50; Transform.In_Place_Pre_Rotate_Z((float)turn);', 'Unknown4C += (float)turn;'),
+    'c2_double': t('double turn = Unknown80 + Unknown50; Transform.In_Place_Pre_Rotate_Z(turn);', 'Unknown4C += turn;'),
+    'c3_double_sum_cast': t('double turn = (double)Unknown80 + Unknown50; Transform.In_Place_Pre_Rotate_Z((float)turn);', 'Unknown4C = (float)(Unknown4C + turn);'),
+    'c4_register': t('register float turn = Unknown80 + Unknown50; Transform.In_Place_Pre_Rotate_Z(turn);', 'Unknown4C += turn;'),
+    'c5_float_double_heading': t('float turn = Unknown80 + Unknown50; Transform.In_Place_Pre_Rotate_Z(turn);', 'Unknown4C = (float)((double)Unknown4C + turn);'),
+    'c6_double_member_sum': t('Transform.In_Place_Pre_Rotate_Z((float)((double)Unknown80 + Unknown50));', 'Unknown4C += (float)((double)Unknown80 + Unknown50);'),
+}
+# ---- N26 batch b5 (trybatch .work/N26/b5_710a20.py)
+HYPOTHESIS = ('N26 0x710A20 batch 5 (diagnostic + lever 1): batch 4\'s double turn gave the client\'s theta / cos code '
+              'with the turn kept on the FPU (res 4): the client\'s turn is a float homed in memory. Re-measure N8\'s '
+              'shared function-scope variable (turn with the heading / tilt difference) for where the turn goes, and '
+              'a float turn read through a converted theta (the double sum stored to a float local)')
+FILE = 'app/client/extrap.cpp'
+SYMBOL = 'ShipState::Tick'
+ADDRESS = 0x710A20
+
+TOP = 'void ShipState::Tick()\n{\n\tTransform.Translate_X(Speed);\n'
+D1 = '\t\tfloat diff = Unknown54 - Unknown4C;\n'
+TURN = ('\t\tTransform.In_Place_Pre_Rotate_Z(Unknown80 + Unknown50);\n'
+        '\t\tUnknown4C += Unknown80 + Unknown50;\n')
+D2 = '\t\tfloat diff = Unknown64 - CurrentTilt;\n'
+
+
+def top(decl):
+    return (TOP, 'void ShipState::Tick()\n{\n\t' + decl + ' Transform.Translate_X(Speed);\n')
+
+
+def turn(name):
+    return (TURN, '\t\t' + name + ' = Unknown80 + Unknown50;\n'
+            '\t\tTransform.In_Place_Pre_Rotate_Z(' + name + '); Unknown4C += ' + name + ';\n')
+
+
+FORMS = {
+    'z_r2_head_turn': [top('float diff;'), (D1, '\t\tdiff = Unknown54 - Unknown4C;\n'), turn('diff')],
+    'z_r3_turn_tilt': [top('float diff;'), turn('diff'), (D2, '\t\tdiff = Unknown64 - CurrentTilt;\n')],
+    'e1_double_sum_float': [(TURN, '\t\tdouble sum = (double)Unknown80 + Unknown50; float turn = (float)sum;\n'
+                                   '\t\tTransform.In_Place_Pre_Rotate_Z(turn); Unknown4C += turn;\n')],
+    'e2_double_arg_float_heading': [(TURN, '\t\tdouble sum = Unknown80 + Unknown50; float turn = sum;\n'
+                                           '\t\tTransform.In_Place_Pre_Rotate_Z(sum); Unknown4C += turn;\n')],
+}
+# ---- N26 batch b6 (trybatch .work/N26/b6_710a20.py)
+HYPOTHESIS = ('N26 0x710A20 batch 6 (lever 1, definition order): the heading update written before the rotation (the '
+              'client\'s add after the rotation reading the turn from memory would be VC6 moving the store past the '
+              'inlined rows), with the turn named / as the expression, and the add with its operands swapped')
+FILE = 'app/client/extrap.cpp'
+SYMBOL = 'ShipState::Tick'
+ADDRESS = 0x710A20
+
+TURN = ('\t\tTransform.In_Place_Pre_Rotate_Z(Unknown80 + Unknown50);\n'
+        '\t\tUnknown4C += Unknown80 + Unknown50;\n')
+
+
+def t(a, b):
+    return [(TURN, '\t\t' + a + '\n\t\t' + b + '\n')]
+
+
+FORMS = {
+    'o1_heading_first_expr': t('Unknown4C += Unknown80 + Unknown50;', 'Transform.In_Place_Pre_Rotate_Z(Unknown80 + Unknown50);'),
+    'o2_heading_first_named': t('float turn = Unknown80 + Unknown50; Unknown4C += turn;', 'Transform.In_Place_Pre_Rotate_Z(turn);'),
+    'o3_named_swapped_add': t('float turn = Unknown80 + Unknown50; Transform.In_Place_Pre_Rotate_Z(turn);', 'Unknown4C = turn + Unknown4C;'),
+    'o4_heading_first_named_eq': t('float turn = Unknown80 + Unknown50; Unknown4C = Unknown4C + turn;', 'Transform.In_Place_Pre_Rotate_Z(turn);'),
+}
+# ---- N26 batch b7 (trybatch .work/N26/b7_710a20.py)
+HYPOTHESIS = ('N26 0x710A20 batch 7 (diagnostic for lever 2, the parameter\'s exact type): batch 4\'s double turn gives the '
+              'client\'s theta / cos code because theta is a value distinct from the turn; a float turn with theta '
+              'made distinct (a conversion or unary operator on the argument): is the float turn then homed in memory?')
+FILE = 'app/client/extrap.cpp'
+SYMBOL = 'ShipState::Tick'
+ADDRESS = 0x710A20
+
+TURN = ('\t\tTransform.In_Place_Pre_Rotate_Z(Unknown80 + Unknown50);\n'
+        '\t\tUnknown4C += Unknown80 + Unknown50;\n')
+
+
+def t(arg, heading='Unknown4C += turn;'):
+    return [(TURN, '\t\tfloat turn = Unknown80 + Unknown50; Transform.In_Place_Pre_Rotate_Z(' + arg + ');\n\t\t' + heading + '\n')]
+
+
+FORMS = {
+    'w1_double_arg': t('(double)turn'),
+    'w2_unary_plus': t('+turn'),
+    'w3_times_one': t('turn * 1.0f'),
+    'w4_float_cast': t('(float)turn'),
+    'w5_neg_neg': t('-(-turn)'),
+    'w6_double_arg_heading_double': t('(double)turn', 'Unknown4C += (double)turn;'),
+}

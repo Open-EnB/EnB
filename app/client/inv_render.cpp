@@ -139,7 +139,7 @@ void Unknown68C5A0Class::Clear()
 {
 	Usable = true;
 }
-static inline void Set_Cannot_Use_Indicator(InventoryRenderClass *render, bool usable) { render->Unknown_68EAE0(!usable, render->CannotUseIndicator); }	// device (D302): inline-helper, holds near miss 0x68C6B0 (res 8)	// 0x68C6B0's inline layer (D246: the client calls 0x68EAE0 there, inlines it in 0x68E360)  // NAME 3 agree qwen+sonnet [render 2, usable 2]; was Unknown_Cannot_Use: neutral (D10)
+static inline void Set_Cannot_Use_Indicator(InventoryRenderClass *render, bool usable) { render->Set_Indicator(!usable, render->CannotUseIndicator); }	// device (D302): inline-helper, holds near miss 0x68C6B0 (res 8; 27 without both layers and the dead read; N5 2026-12-05)	// 0x68C6B0's inline layer (D246: the client calls 0x68EAE0 there, inlines it in 0x68E360)  // NAME 3 agree qwen+sonnet [render 2, usable 2]; was Unknown_Cannot_Use: neutral (D10)
 static inline void Unknown_Refresh(InventoryRenderClass *render, int level, int count, bool usable, ItemTemplateClass *item) { render->Set_Level(level); render->Set_Count(count); Set_Cannot_Use_Indicator(render, usable); render->Unknown_68EB10(item); }	// device (D302): inline-helper, holds near miss 0x68C6B0 (res 8)	// 0x68C6B0's inline layer  // NAME 1 neutral [render 2, level 2, count 2, usable 2, item 3 agree]: neutral (D10)
 
 
@@ -182,7 +182,7 @@ void InventoryRenderClass::Update_Render(bool force)
 	FAIL_IF(!Peek_Inv_Data()->Get_Client()) return;
 	SpaceClientClass *space_client = Peek_Inv_Data()->Get_Client()->As_Space_Client();	// NAME 3 agree qwen+sonnet: its slot
 	int slot = Get_Slot();
-	int count = 0;	// NAME 1 [count, usable, item, level, data, other, item_level, now, inv_data, done]: neutral
+	int count = 0;	// NAME 1 [count, usable, item, level, data, other, item_level, now]: neutral
 	bool usable = true;
 	ItemTemplateClass *item = 0;	// NAME 3 agree qwen+sonnet
 	int level = 0;
@@ -210,22 +210,22 @@ void InventoryRenderClass::Update_Render(bool force)
 			}
 			int item_level = item->TechLevel;	// NAME 2 builder
 			DurationClass now(space_client->CurrentTime);  // NAME 2 builder
-			if (!force && NextRefreshTime.Time <= now.Time) {
-				goto done;
+			if (force || NextRefreshTime.Time > now.Time) {
+				RefCountPtr<InvDataClass> inv_data = Create_Peek(Peek_Inv_Data());	// NAME 2 builder: the inventory data, held for the usable test
+				usable = Unknown_68C3E0(space_client, item, inv_data, slot);
+				NextRefreshTime = now.Time + _Unknown_BE6588.Time * 1000;
+				level = item_level;
 			}
-			RefCountPtr<InvDataClass> inv_data = Create_Peek(Peek_Inv_Data());
-			usable = Unknown_68C3E0(space_client, item, inv_data, slot);
-			NextRefreshTime = now.Time + _Unknown_BE6588.Time * 1000;
-			level = item_level;
+
 		}
 	}
 	if (force) {
-		Unknown_Refresh(this, level, count, usable, item); CannotUseIndicator.Peek();
+		Unknown_Refresh(this, level, count, usable, item); CannotUseIndicator.Peek();	// device (D302): dead read, holds near miss 0x68C6B0 (res 8; 18 without it: Set_Indicator 0x68EAE0 inlines; N5 2026-12-05)
 
 
 
 	}
-done:
+
 	SlotDataRenderClass::Update_Render(force);
 }
 
@@ -628,12 +628,12 @@ Unknown68DC20Class::~Unknown68DC20Class()
 
 
 
-// NOT EXACT: 0x68E360, masked residue 15 rows: register only: ours evaluates the two sound ternaries into eax for one merged call, the client pushes the literals in each branch
+// NOT EXACT: 0x68E360, masked residue 2 rows (was 15): the sounds are if / else calls (the client pushes each literal in its branch) and the gauge mode is set on every path of the switch (one shared xor eax, eax); left, register only: at the weapons' test ours loads state's low byte for 0x36 and the dword again for 0x800, the client loads the dword once (mov eax, [state]; test al, 0x36; and eax, 0x800)
 // 0x68E360
 void Unknown68DC20Class::Update_Render(bool force)
 {
 	static ZeroDurationClass _Zero;	// 0xBE65A8  // NAME 1: neutral (D10)
-	DurationClass previous = ReadyTime;	// NAME 1 [previous, flag, sclient, slot, target, self, data, state, moved, kind, type, ammo, weapon, device, now, done, on, wrong, sound]: neutral
+	DurationClass previous = ReadyTime;	// NAME 1 [previous, flag, sclient, slot, target, self, data, state, moved, kind, type, ammo, weapon, device, now, done, wrong, sound]: neutral
 	ReadyTime = _Zero;
 	Distance = -1.0f;
 	bool flag = false;
@@ -644,11 +644,11 @@ void Unknown68DC20Class::Update_Render(bool force)
 	int slot = Unknown20;
 	if (slot == -1) {
 		if (force) {
-			Unknown_68EAE0(false, OnIndicator);
-			Unknown_68EAE0(false, ValidityIndicator);
-			Unknown_68EAE0(false, OutOfAmmoIndicator);
-			Unknown_68EAE0(false, WrongTargetTypeIndicator);
-			Unknown_68EAE0(false, RechargeIndicator);
+			Set_Indicator(false, OnIndicator);
+			Set_Indicator(false, ValidityIndicator);
+			Set_Indicator(false, OutOfAmmoIndicator);
+			Set_Indicator(false, WrongTargetTypeIndicator);
+			Set_Indicator(false, RechargeIndicator);
 		}
 		return;
 	}
@@ -690,11 +690,6 @@ void Unknown68DC20Class::Update_Render(bool force)
 
 
 
-
-
-
-
-
 	switch (type) {
 		case 1:
 		case 5:
@@ -706,7 +701,8 @@ void Unknown68DC20Class::Update_Render(bool force)
 			Unknown70 = data->Get_Target_Range(slot);
 			if (!(state & 0x36)) {
 				mode = (state & 0x800) ? 1 : 2;
-				goto have;
+			} else {
+				mode = 0;
 			}
 			break;
 		case 0:
@@ -723,22 +719,26 @@ void Unknown68DC20Class::Update_Render(bool force)
 				}
 				if (!(moved & 0x3F8)) {
 					mode = ((kind & 0x34) != 0) ? 2 : 0;
-					goto have;
+				} else {
+					mode = 0;
 				}
+			} else {
+				mode = 0;
 			}
 			break;
 		case -1:
+			mode = 0;
 			break;
 		default:
 			G_ASSERT(0);
+			mode = 0;
 			break;
 	}
-	mode = 0;
-have:
+
 	RangeGauge->Update(Distance, Unknown70, mode, flag);
 	DurationClass now(sclient->CurrentTime);  // NAME 2 builder
 	ReadyTime = data->Get_Ready_Time(slot);
-	bool update = force;	// NAME 1 [update, on]: neutral
+	bool update = force;	// NAME 1 [update]: neutral
 	bool done;
 	if (ReadyTime.Time <= now.Time || (ReadyTime == _Zero)) {
 		ReadyTime = _Zero;
@@ -747,7 +747,7 @@ have:
 		}
 		done = true;
 	} else {
-		DurationClass *ready = &ReadyTime; ready->Time -= now.Time;	// NAME 3 agree qwen+sonnet
+		ReadyTime -= now;
 		if (previous == _Zero) {
 			update = true;
 		}
@@ -759,8 +759,8 @@ have:
 	if ((!device || Unknown84 == moved) && !update) {
 		return;
 	}
-	bool on = (state & 1) != 0;
-	if (FirstUpdate && ((unsigned char)Unknown80 & 1) != on) {
+	bool on = (state & 1) != 0; bool was = (Unknown80 & 1) != 0;	// NAME 2 builder [on, was]: the state's on bit, now and in the state shown before
+	if (FirstUpdate && was != on) {
 		FirstUpdate = false;
 		switch (type) {
 			case 1:
@@ -769,35 +769,35 @@ have:
 			case 15:
 			case 16:
 			case 17:
-				SoundLibrary::Play_2D_Sound(on ? "shortcut_activate_weapon.wav" : "shortcut_deactivate_weapon.wav", 2);
+				if (on) SoundLibrary::Play_2D_Sound("shortcut_activate_weapon.wav", 2); else SoundLibrary::Play_2D_Sound("shortcut_deactivate_weapon.wav", 2);
 				break;
 			case 0:
 			case 12:
-				SoundLibrary::Play_2D_Sound(on ? "shortcut_activate_ability_sn_1.wav" : "shortcut_deactivate_ability.wav", 2);
+				if (on) SoundLibrary::Play_2D_Sound("shortcut_activate_ability_sn_1.wav", 2); else SoundLibrary::Play_2D_Sound("shortcut_deactivate_ability.wav", 2);
 				break;
 		}
 	}
 	Unknown80 = state;
 	Unknown84 = moved;
-	Unknown_68EAE0(on != 0, OnIndicator);
-	Unknown_68EAE0((Unknown80 & 8) == 8, OutOfAmmoIndicator);
-	Unknown_68EAE0(!done, RechargeIndicator);
+	Set_Indicator(on, OnIndicator);
+	Set_Indicator((Unknown80 & 8) == 8, OutOfAmmoIndicator);
+	Set_Indicator(!done, RechargeIndicator);
 	bool ready = false;	// NAME 3 agree qwen+sonnet: neutral
 	bool wrong = false;
 	if (weapon) {
 		ready = (Unknown80 & 0x680) == 0;
-		wrong = ((Unknown80 >> 1) & 1) != 0;
+		wrong = (Unknown80 & 2) != 0;
 	} else if (device) {
 		unsigned flags = data->Get_Effect_Validity(slot);	// NAME 1 [flags]: neutral
 		ready = (flags == 0 && ReadyTime == _Zero);
 		wrong = (flags & 0x70) != 0;
 	}
-	Unknown_68EAE0(!ready, ValidityIndicator);
-	Unknown_68EAE0(wrong, WrongTargetTypeIndicator);
+	Set_Indicator(!ready, ValidityIndicator);
+	Set_Indicator(wrong, WrongTargetTypeIndicator);
 }
 
 // 0x68EAE0
-void InventoryRenderClass::Unknown_68EAE0(bool on, const RefCountPtr<RenderObjClass> &robj)
+void InventoryRenderClass::Set_Indicator(bool on, const RefCountPtr<RenderObjClass> &robj)
 {
 	if (on) {
 		Add_Sub_Object(robj.Peek());

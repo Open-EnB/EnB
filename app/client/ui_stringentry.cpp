@@ -55,7 +55,7 @@ void StringEntryInterface::One_Time()
 	for (int i = 0; i < 4; i++) {
 		RefCountPtr<RenderObjClass> robj = Create_Get(InterfaceMesh->Peek_Mesh_Object()->Get_Sub_Object_By_Name(Unknown_B8BA54[i]));	// NAME 3 agree qwen+sonnet
 		Unknown_496AE0(robj.Peek(), 0);
-		Buttons[i] = new ButtonGadgetClass(robj.Peek(), 0x55, 3);
+		Buttons[i] = new ButtonGadgetClass(robj.Peek(), GadgetClass::LEFTPRESS | GadgetClass::LEFTRELEASE | GadgetClass::RIGHTPRESS | GadgetClass::RIGHTRELEASE, 3);
 		Unknown64.Unknown_6870E0(Buttons[i], i + 1, View, 1, 0);
 		Buttons[i]->Set_Sort_Order(-1001);
 		GadgetClass::Set_Tooltip(Buttons[i], "UI_STRINGENTRY", Unknown_B8BA54[i]);

@@ -130,7 +130,7 @@ void MissionInterface::One_Time()
 	for (int i = 0; i < MISSIONS_PER_PAGE; i++) {
 		char name[32];
 		sprintf(name, "HIGHLIGHT%02d", i);
-		ButtonGadgetClass *highlight = new ButtonGadgetClass(InterfaceMesh, name, 0x55, 3);
+		ButtonGadgetClass *highlight = new ButtonGadgetClass(InterfaceMesh, name, GadgetClass::LEFTPRESS | GadgetClass::LEFTRELEASE | GadgetClass::RIGHTPRESS | GadgetClass::RIGHTRELEASE, 3);	// NAME 2 builder
 		UnknownD8[i + 1] = highlight;
 		Unknown64.Unknown_6870E0(highlight, i + 1, View, 1, 0);
 		Unknown_5BB4F0(highlight);
@@ -153,7 +153,7 @@ void MissionInterface::One_Time()
 
 	RenderObjClass *forfeit = DescriptionPanel->Get_Sub_Object_By_Name("FORFEIT");
 	FAIL_IF(!forfeit) return;
-	ButtonGadgetClass *button = new ButtonGadgetClass(forfeit, 0x55, 5);
+	ButtonGadgetClass *button = new ButtonGadgetClass(forfeit, GadgetClass::LEFTPRESS | GadgetClass::LEFTRELEASE | GadgetClass::RIGHTPRESS | GadgetClass::RIGHTRELEASE, 5);	// NAME 2 builder
 	UnknownD8[4] = button;
 	Unknown64.Unknown_6870E0(button, 4, View, 1, 0);
 	Unknown_5BB4F0(button);

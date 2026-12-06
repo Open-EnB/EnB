@@ -16,8 +16,8 @@
 #include "..\..\wwlib\nstrdup.h"
 #include "..\..\wwlib\ref_ptr.h"
 #include "..\shared\g_assert.h"
-GadgetClass *Unknown_BE5F24 = NULL;
-GadgetClass *Unknown_BE5F28 = NULL;
+GadgetClass *LeftStuckOn = NULL;	// NAME 2 builder (RA's StuckOn); was Unknown_BE5F24
+GadgetClass *RightStuckOn = NULL;	// NAME 2 builder (RA's StuckOn); was Unknown_BE5F28
 GadgetClass *LastEventGadget = NULL;		// 0xBE5F2C (slot +0x2C: the last gadget an event went to)  // NAME 3 agree qwen+sonnet; was Unknown_BE5F2C: neutral (D10)
 GadgetClass *Unknown_BE5F30 = NULL;		// 0xBE5F30 (0x65F780: the gadget under the pointer)  // NAME 1: neutral (D10)
 unsigned int Unknown_BE5F34 = 0;		// 0xBE5F34 (slot +0x2C: its mask)  // NAME 1: neutral (D10)
@@ -76,9 +76,9 @@ GadgetClass::GadgetClass(unsigned int mask) :
 	Id(Unknown_B8C9E0++),
 	Unknown08(NULL),
 	Unknown0C(0),
-	Mask(mask),
+	Flags(mask),
 	Unknown14(NULL),
-	Owner(NULL),
+	Peer(NULL),
 	Unknown1C(0),
 	Flash(NULL),
 	Unknown24(NULL),
@@ -297,10 +297,10 @@ void GadgetClass::Set_Tooltip_Name(GadgetClass *gadget, const char *format, ...)
 	}
 }
 
-bool GadgetClass::Unknown_2C(KernelEventClass *event, float x, float y, unsigned int mask)
+bool GadgetClass::Action(KernelEventClass *event, float x, float y, unsigned int mask)	// NAME 2 builder [event 2, x 2, y 2, mask 2]
 {
-	if (Owner) {
-		Owner->Unknown_44(mask, event, this);
+	if (Peer) {
+		Peer->Peer_To_Peer(mask, event, this);
 	}
 	event->Key = (unsigned short)Id;
 	Unknown_BE5F34 = mask;
@@ -308,18 +308,18 @@ bool GadgetClass::Unknown_2C(KernelEventClass *event, float x, float y, unsigned
 	return(true);
 }
 
-bool GadgetClass::Unknown_34(KernelEventClass *event, float x, float y, unsigned int mask)
+bool GadgetClass::Clicked_On(KernelEventClass *event, float x, float y, unsigned int mask)
 {
-	mask &= Mask;
+	mask &= Flags;
 	if (Unknown28 > 0.0f) {
 		Unknown28 -= WW3D::Get_Frame_Time() * 0.001f;
 		Unknown28 = (0.0f > Unknown28) ? 0.0f : Unknown28;
 	}
-	if (mask & 1) {
+	if (mask & LEFTPRESS) {
 		Toggle_Unknown2C_00();
 	}
 	if (mask) {
-		return(Unknown_2C(event, x, y, mask));
+		return(Action(event, x, y, mask));
 	}
 	return(false);
 }
@@ -425,17 +425,17 @@ void GadgetClass::Enable(bool on)
 {
 	Enabled = on;
 	if (!on) {
-		if (Unknown_BE5F24 == this) {
-			Unknown_BE5F24 = NULL;
+		if (LeftStuckOn == this) {
+			LeftStuckOn = NULL;
 		}
-		if (Unknown_BE5F28 == this) {
-			Unknown_BE5F28 = NULL;
+		if (RightStuckOn == this) {
+			RightStuckOn = NULL;
 		}
 		Stop_Flashing();
 	}
 }
 
-// NOT EXACT 0x65F780: shape / order (masked residue 13 rows, 0x101/0x102 inline instead of after 0x42EC60 and the client's second cmp ax,bp in both Up tests; written from the client's 0x65F780 for the proof-of-concept client: the input's next event to the
+// 0x65F780 (the button bits as Westwood's GadgetClass::Input (C&C / Red Alert) sets its LEFTPRESS / RIGHTPRESS / LEFTRELEASE / RIGHTRELEASE flags, one if per bit testing the key and the release bit together: the client's repeated cmp ax,bp and the wheel test reached only for other keys; the input's next event to the
 // manager's gadgets: the held gadget first, then every gadget under the pointer)
 KernelEventClass GadgetClass::Process_Input(GadgetListManagerClass *manager)
 {
@@ -462,31 +462,25 @@ KernelEventClass GadgetClass::Process_Input(GadgetListManagerClass *manager)
 
 	unsigned int mask = 0;	// NAME 3 agree qwen+sonnet
 	if (event.Key != 0) {
-		if (event.Key == 1) {
-			if (!(event.Flags & 0x1000)) { mask |= 1; }
-			if (event.Flags & 0x1000) { mask |= 4; }	// (the client tests Up twice)
-		} else if (event.Key == 2) {
-			if (!(event.Flags & 0x1000)) { mask |= 0x10; }
-			if (event.Flags & 0x1000) { mask |= 0x40; }
-		}
-		if (mask == 0) {
-			if (event.Key == 0x101 || event.Key == 0x102) {
-				mask = 0x1000;
-			} else { mask = 0x100; }
-		}
+		if (event.Key == 1 && !(event.Flags & 0x1000)) { mask |= LEFTPRESS; }
+		if (event.Key == 2 && !(event.Flags & 0x1000)) { mask |= RIGHTPRESS; }
+		if (event.Key == 1 && (event.Flags & 0x1000)) { mask |= LEFTRELEASE; }
+		if (event.Key == 2 && (event.Flags & 0x1000)) { mask |= RIGHTRELEASE; }
+		if (event.Key == 0x101 || event.Key == 0x102) { mask |= WHEEL; }
+		if (mask == 0) { mask = KEYBOARD; }
 		if (event.Is_Shift()) {
-			mask |= 0x200;
+			mask |= SHIFTHELD;
 		}
 		if (event.Is_Ctrl()) {
-			mask |= 0x400;
+			mask |= CTRLHELD;
 		}
 		if ((bool)event.Alt) {
-			mask |= 0x800;
+			mask |= ALTHELD;
 		}
 	}
 	if (event.Key == 0 || event.Key == 1 || event.Key == 2 || event.Key == 0x10 || event.Key == 0x11 || event.Key == 0x12) {
-		if (Unknown_42EC60(1, 0)) { mask |= 2; } else { mask |= 8; }
-		if (Unknown_42EC60(2, 0)) { mask |= 0x20; } else { mask |= 0x80; }
+		if (Unknown_42EC60(1, 0)) { mask |= LEFTHELD; } else { mask |= LEFTUP; }
+		if (Unknown_42EC60(2, 0)) { mask |= RIGHTHELD; } else { mask |= RIGHTUP; }
 	}
 
 	GadgetClass *handled = NULL;
@@ -494,23 +488,23 @@ KernelEventClass GadgetClass::Process_Input(GadgetListManagerClass *manager)
 	bool front = false;
 	GadgetClass *held = NULL;
 	GadgetClass **sticky = NULL;
-	if ((mask & 5) && Unknown_BE5F24) {
-		sticky = &Unknown_BE5F24;
-	} else if ((mask & 0x50) && Unknown_BE5F28) {
-		sticky = &Unknown_BE5F28;
-	} else if ((mask & 2) && Unknown_BE5F24) {
-		sticky = &Unknown_BE5F24;
-	} else if ((mask & 0x20) && Unknown_BE5F28) {
-		sticky = &Unknown_BE5F28;
-	} else if ((mask & 8) && Unknown_BE5F24) {
-		sticky = &Unknown_BE5F24;
-	} else if ((mask & 0x80) && Unknown_BE5F28) {
-		sticky = &Unknown_BE5F28;
+	if ((mask & (LEFTPRESS | LEFTRELEASE)) && LeftStuckOn) {
+		sticky = &LeftStuckOn;
+	} else if ((mask & (RIGHTPRESS | RIGHTRELEASE)) && RightStuckOn) {
+		sticky = &RightStuckOn;
+	} else if ((mask & LEFTHELD) && LeftStuckOn) {
+		sticky = &LeftStuckOn;
+	} else if ((mask & RIGHTHELD) && RightStuckOn) {
+		sticky = &RightStuckOn;
+	} else if ((mask & LEFTUP) && LeftStuckOn) {
+		sticky = &LeftStuckOn;
+	} else if ((mask & RIGHTUP) && RightStuckOn) {
+		sticky = &RightStuckOn;
 	}
 	if (sticky && *sticky) {
 		held = *sticky;
 		(*sticky)->Is_Over(x, y);
-		(*sticky)->Unknown_34(&event, x, y, mask);
+		(*sticky)->Clicked_On(&event, x, y, mask);
 		if (*sticky) {
 			handled = *sticky;
 			front = true;
@@ -551,7 +545,7 @@ KernelEventClass GadgetClass::Process_Input(GadgetListManagerClass *manager)
 						gadget->Start_Flashing(false, NULL);
 					}
 				}
-				if (gadget->Unknown_34(&event, x, y, mask)) {
+				if (gadget->Clicked_On(&event, x, y, mask)) {
 					handled = gadget;
 					if (handled) {
 						if (gadget->Flash) {
@@ -564,17 +558,23 @@ KernelEventClass GadgetClass::Process_Input(GadgetListManagerClass *manager)
 			}
 		} else {
 			gadget->Unknown2C_02 = false;
-			if (!handled && (gadget->Mask & mask & 0x100) && gadget->Enabled && gadget->Unknown_34(&event, x, y, mask)) {
+			if (!handled && (gadget->Flags & mask & KEYBOARD) && gadget->Enabled && gadget->Clicked_On(&event, x, y, mask)) {
 				handled = gadget;
 			}
 		}
 	}
 	manager->GadgetsUnderPointer.swap(_under);
-	if (handled && (mask & 0x1111) && manager->Has_Gadgets(handled->Unknown08)) {
+	if (handled && (mask & (LEFTPRESS | RIGHTPRESS | KEYBOARD | WHEEL)) && manager->Has_Gadgets(handled->Unknown08)) {
 		Get_Signal_Map().emit((void *)handled->Unknown08, GadgetGroupToFrontEvent(handled->Unknown08));
 	}
 	return(event);
 }
+
+
+
+
+
+
 
 
 
@@ -749,11 +749,11 @@ void GadgetClass::Unknown_58(GadgetListManagerClass *manager)
 	manager->Remove_Gadget(this);
 	Unknown08 = NULL;
 	InList = false;
-	if (Unknown_BE5F24 == this) {
-		Unknown_BE5F24 = NULL;
+	if (LeftStuckOn == this) {
+		LeftStuckOn = NULL;
 	}
-	if (Unknown_BE5F28 == this) {
-		Unknown_BE5F28 = NULL;
+	if (RightStuckOn == this) {
+		RightStuckOn = NULL;
 	}
 	if (LastEventGadget == this) {
 		LastEventGadget = NULL;
@@ -761,15 +761,15 @@ void GadgetClass::Unknown_58(GadgetListManagerClass *manager)
 	}
 }
 
-bool GadgetClass::Unknown_68()
+bool GadgetClass::Sticky_Acquire()
 {
 	GadgetClass **sticky;
-	if (Unknown_BE5F34 & 0x10) {
-		sticky = &Unknown_BE5F28;
-	} else if (Unknown_BE5F34 & 0x0F) {
-		sticky = &Unknown_BE5F24;
-	} else if (Unknown_BE5F34 & 0xF0) {
-		sticky = &Unknown_BE5F28;
+	if (Unknown_BE5F34 & RIGHTPRESS) {
+		sticky = &RightStuckOn;
+	} else if (Unknown_BE5F34 & (LEFTPRESS | LEFTHELD | LEFTRELEASE | LEFTUP)) {
+		sticky = &LeftStuckOn;
+	} else if (Unknown_BE5F34 & (RIGHTPRESS | RIGHTHELD | RIGHTRELEASE | RIGHTUP)) {
+		sticky = &RightStuckOn;
 	} else {
 		return(false);
 	}
@@ -787,15 +787,15 @@ bool GadgetClass::Unknown_68()
 
 
 
-void GadgetClass::Unknown_6C()
+void GadgetClass::Sticky_Release()
 {
 	GadgetClass **sticky;
-	if (Unknown_BE5F34 & 0x40) {
-		sticky = &Unknown_BE5F28;
-	} else if (Unknown_BE5F34 & 0x0F) {
-		sticky = &Unknown_BE5F24;
-	} else if (Unknown_BE5F34 & 0xF0) {
-		sticky = &Unknown_BE5F28;
+	if (Unknown_BE5F34 & RIGHTRELEASE) {
+		sticky = &RightStuckOn;
+	} else if (Unknown_BE5F34 & (LEFTPRESS | LEFTHELD | LEFTRELEASE | LEFTUP)) {
+		sticky = &LeftStuckOn;
+	} else if (Unknown_BE5F34 & (RIGHTPRESS | RIGHTHELD | RIGHTRELEASE | RIGHTUP)) {
+		sticky = &RightStuckOn;
 	} else {
 		return;
 	}
@@ -809,11 +809,11 @@ void GadgetClass::Unknown_6C()
 
 void GadgetClass::Delete()
 {
-	if (Unknown_BE5F24) {
-		Unknown_BE5F24->Unknown_6C();
+	if (LeftStuckOn) {
+		LeftStuckOn->Sticky_Release();
 	}
-	if (Unknown_BE5F28) {
-		Unknown_BE5F28->Unknown_6C();
+	if (RightStuckOn) {
+		RightStuckOn->Sticky_Release();
 	}
 }
 
@@ -880,7 +880,7 @@ void GadgetClass::Start_Flashing(bool indicator, UIViewClass *view)
 			Unknown_496AE0(Flash->Clone, 0);
 			HAnimClass *anim = model->Peek_Animation();
 			if (anim) {
-				Flash->Clone->Set_Animation(anim, frame, 0);
+				Flash->Clone->Set_Animation(anim, frame, RenderObjClass::ANIM_MODE_MANUAL);
 			}
 			Flash->Clone->Add(scene);
 			if (indicator) {
@@ -1029,7 +1029,7 @@ void GadgetClass::Toggle_Unknown2C_00()
 
 
 
-static inline bool Is_Hovered_Front(GadgetClass *gadget) { return((bool)(gadget->Is_Mouse_Over() ? gadget->Unknown2C_03 : 0)); }	// (inline: one word load, as ui_talkt.cpp's)  // NAME 3 agree qwen+sonnet; was Is_Unknown2C_02_03: neutral (D10)
+static inline bool Is_Hovered_Front(GadgetClass *gadget) { return((bool)(gadget->Is_Mouse_Over() ? gadget->Unknown2C_03 : 0)); }	// device (D302): inline-helper, holds 0x65F780	// (written out: Update_Flash identical, Process_Input's two reloads after the inlined Stop_Flashing swap in verify; inline: one word load, as ui_talkt.cpp's)  // NAME 3 agree qwen+sonnet; was Is_Unknown2C_02_03: neutral (D10)
 // 0x6609A0 (the flash's frame: a one-second pulse unless the gadget is held under the pointer)
 void GadgetClass::Update_Flash()
 {

@@ -1,0 +1,32 @@
+HYPOTHESIS = ('N35: the first style loop pointer one weighted reference short after the call (N29 probe). '
+              'Forms that give the pointer IV a second occurrence of the table element: const tables (the reload '
+              'after the call foldable), the element read again in the latch, a for-increment that names the element')
+FILE = 'app/client/ui_ship_cust.cpp'
+SYMBOL = 'StarbaseShipCustomizeInterface::Start_Recustomize'
+ADDRESS = 0x61F250
+
+HULL = 'static const char *HullStyleNames[3] = {'
+WING = 'static const char *WingStyleNames[3] = {'
+L1 = "\tfor (i = 0; i < 3; i++) {\n\t\tUnknown_61AD30(HullStyleNames[i], i == Desc.Hull_Style);\n\t}\n\tfor (i = 0; i < 3; i++) {\n\t\tUnknown_61AD30(WingStyleNames[i], i == Desc.Wing_Style);\n\t}\n}\n\n// @0x61F690"
+L1H = "\tfor (i = 0; i < 3; i++) {\n\t\tUnknown_61AD30(HullStyleNames[i], i == Desc.Hull_Style);\n\t}\n"
+TAIL = "\tfor (i = 0; i < 3; i++) {\n\t\tUnknown_61AD30(WingStyleNames[i], i == Desc.Wing_Style);\n\t}\n}\n\n// @0x61F690"
+
+
+def first(body):
+    return [(L1, body + TAIL)]
+
+
+FORMS = {
+    'const_both': [(HULL, 'static const char *const HullStyleNames[3] = {'), (WING, 'static const char *const WingStyleNames[3] = {')],
+    'const_hull': [(HULL, 'static const char *const HullStyleNames[3] = {')],
+    # the element named through a reference to the slot, used after the call
+    'name_ref_on': first("\tfor (i = 0; i < 3; i++) {\n\t\tconst char *const &name = HullStyleNames[i];\n\t\tUnknown_61AD30(name, i == Desc.Hull_Style);\n\t}\n"),
+    # pointer stepped beside i, both in the for
+    'ptr_and_i': first("\tconst char **name = HullStyleNames;\n\tfor (i = 0; i < 3; i++, name++) {\n\t\tUnknown_61AD30(*name, i == Desc.Hull_Style);\n\t}\n"),
+    # a while loop testing the index, the element read then the index stepped
+    'while_post': first("\ti = 0;\n\twhile (i < 3) {\n\t\tUnknown_61AD30(HullStyleNames[i], i == Desc.Hull_Style);\n\t\ti++;\n\t}\n"),
+    # the bool through a ternary
+    'on_ternary': first("\tfor (i = 0; i < 3; i++) {\n\t\tUnknown_61AD30(HullStyleNames[i], (i == Desc.Hull_Style) ? true : false);\n\t}\n"),
+    # the hull loop over the table's size
+    'sizeof_int': first("\tfor (i = 0; i < (int)(sizeof(HullStyleNames) / sizeof(HullStyleNames[0])); i++) {\n\t\tUnknown_61AD30(HullStyleNames[i], i == Desc.Hull_Style);\n\t}\n"),
+}

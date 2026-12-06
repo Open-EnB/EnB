@@ -1,0 +1,56 @@
+HYPOTHESIS = ('N4 d1 (D302 (d)): fontmanager.cpp devices removed one by one and together: Peek_Font -> Find with '
+              'auto_inline pragma gone; the dead reads in 0x6D1600 / 0x6D28C0; the inline_depth pragma; lines kept')
+FILE = 'app/client/fontmanager.cpp'
+SYMBOL = 'FontManagerClass::Get_Style'
+ADDRESS = 0x6D25D0
+
+SRC = open(FILE, encoding='latin-1').read()
+i = SRC.index('inline ManagedFontClass *FontManagerClass::Peek_Font')
+j = SRC.index('}\n', i) + 2
+PF = SRC[i:j]
+PF_BLANK = '\n' * PF.count('\n')
+assert PF.count('\n') == 6, PF
+
+def nopf():
+    out = [(PF, PF_BLANK)]
+    for k in ('Peek_Font(object)->Unknown_6D0390', 'Peek_Font(object)->Unknown_6D0550',
+              'Peek_Font(object)->Change_Style_Text', 'ManagedFontClass *font = Peek_Font(object);',
+              'Peek_Font(object)->Unknown_Set_Styles', 'return Peek_Font(object.Peek());'):
+        assert SRC.count(k) == 1, k
+        out.append((k, k.replace('Peek_Font', 'Find')))
+    return out
+
+PRAG1 = '#pragma auto_inline(off)\t// device'
+i1 = SRC.index(PRAG1); e1 = SRC.index('\n', i1)
+PRAG1L = SRC[i1:e1]
+PRAG2 = '#pragma auto_inline(on)\n'
+def noprag():
+    return [(PRAG1L, ''), (PRAG2, '\n')]
+
+DEAD28 = ' Fonts.end();\t// device (D302): dead-read x1'
+k28 = SRC.index(DEAD28); e28 = SRC.index('\n', k28)
+DEAD28L = SRC[k28:e28]
+def nodead28():
+    return [(DEAD28L, '')]
+
+D16 = '\tStyles.size();\t// device (D302): dead-read x2'
+k16 = SRC.index(D16); e16 = SRC.index('\n', k16)
+D16L = SRC[k16:e16] + '\n\tStyles.size();\n'
+assert SRC.count(D16L) == 1
+def nodead16():
+    return [(D16L, '\n\n')]
+
+DP1 = '#pragma inline_depth(0)\t// device'
+kd = SRC.index(DP1); ed = SRC.index('\n', kd)
+DP1L = SRC[kd:ed]
+def nodepth():
+    return [(DP1L, ''), ('#pragma inline_depth()\n', '\n')]
+
+FORMS = {
+    'nopf_noprag': nopf() + noprag(),
+    'nopf_noprag_nod28': nopf() + noprag() + nodead28(),
+    'nod28': nodead28(),
+    'nod16': nodead16(),
+    'nodepth': nodepth(),
+    'all': nopf() + noprag() + nodead28() + nodead16() + nodepth(),
+}

@@ -70,24 +70,24 @@ StarmapGadgetClass::~StarmapGadgetClass()  // NAME 5 thunk confirmed
 
 
 
-bool StarmapGadgetClass::Unknown_2C(KernelEventClass *event, float x, float y, unsigned int mask)  // NAME 1 neutral
+bool StarmapGadgetClass::Action(KernelEventClass *event, float x, float y, unsigned int mask)  // NAME 1 neutral
 {
 	FAIL_IF(!StarmapPIP) return(false);
 	if (Is_Enabled()) {
-		if (mask & 0x11) {
-			PIPSceneGadget::Unknown_2C(event, x, y, mask);
-			Unknown_68();
+		if (mask & (LEFTPRESS | RIGHTPRESS)) {
+			PIPSceneGadget::Action(event, x, y, mask);
+			Sticky_Acquire();
 			if (!StarmapPIP->Unknown_7C1060()) {
-				Set_Cursor((mask & 1) ? 0x18 : 0x16);
+				Set_Cursor((mask & LEFTPRESS) ? 0x18 : 0x16);
 			}
 			WrapPosition = Position;
 			return(true);
 		}
-		if (((mask & 4) && Unknown_BE5F24 == this) || ((mask & 0x40) && Unknown_BE5F28 == this)) {
-			PIPSceneGadget::Unknown_2C(event, x, y, mask);
-			Unknown_6C();
+		if (((mask & LEFTRELEASE) && LeftStuckOn == this) || ((mask & RIGHTRELEASE) && RightStuckOn == this)) {
+			PIPSceneGadget::Action(event, x, y, mask);
+			Sticky_Release();
 			if (!WrapPointer) {
-				if (mask & 4) {
+				if (mask & LEFTRELEASE) {
 					StarmapPIP->Unknown_7C0FA0();
 				} else if (!StarmapPIP->Unknown_7C10D0()) {
 					Unknown_7B4BD0();
@@ -98,17 +98,17 @@ bool StarmapGadgetClass::Unknown_2C(KernelEventClass *event, float x, float y, u
 			Set_Cursor(2);
 			return(true);
 		}
-		if (((mask & 2) && Unknown_BE5F24 == this) || ((mask & 0x20) && Unknown_BE5F28 == this)) {
-			PIPSceneGadget::Unknown_2C(event, x, y, mask);
-			if (mask & 2) {
+		if (((mask & LEFTHELD) && LeftStuckOn == this) || ((mask & RIGHTHELD) && RightStuckOn == this)) {
+			PIPSceneGadget::Action(event, x, y, mask);
+			if (mask & LEFTHELD) {
 				Unknown_7B4C50();
 			} else {
 				Unknown_7B4D80();
 			}
 			return(true);
 		}
-		if ((mask & 8) && Unknown_BE5F24) {
-			PIPSceneGadget::Unknown_2C(event, x, y, mask);
+		if ((mask & LEFTUP) && LeftStuckOn) {
+			PIPSceneGadget::Action(event, x, y, mask);
 			return(true);
 		}
 	}

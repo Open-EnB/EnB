@@ -111,7 +111,7 @@ SymbolChatInterface::SymbolChatInterface(SpaceClientClass *client) :  // NAME 5 
 		Sections[i] = Create_NEW(new DynamicWindowClass("SYMBOL_CHAT_SECTION", 1));
 		Window->Add_Object(Sections[i].Peek(), i);
 	}
-	Gadget = new DynamicWindowGadgetClass(Window.Peek(), 0x55, 3, false);
+	Gadget = new DynamicWindowGadgetClass(Window.Peek(), GadgetClass::LEFTPRESS | GadgetClass::LEFTRELEASE | GadgetClass::RIGHTPRESS | GadgetClass::RIGHTRELEASE, 3, false);
 	Unknown64.Unknown_6870E0(Gadget, 0, View, true, true);
 	Gadget->Set_Sort_Order(-1);
 }
@@ -171,7 +171,7 @@ void SymbolChatInterface::Unknown_64A9B0()
 				Sections[category]->Add_Object(option->Window.Peek(), i + 1);
 				option->Text = Create_NEW(new Unknown51C800Class(text.Peek(), 6));
 				option->Window->Add_Object(option->Text.Peek(), 0);
-				option->Gadget = new DynamicWindowGadgetClass(option->Window.Peek(), 5, 3, false);
+				option->Gadget = new DynamicWindowGadgetClass(option->Window.Peek(), GadgetClass::LEFTPRESS | GadgetClass::LEFTRELEASE, 3, false);
 				Unknown64.Unknown_6870E0(option->Gadget, count + 1, View, true, true);
 				option->Gadget->Set_Sort_Order(-1);
 				option->Unknown0C = nstrdup(symbol_asset);

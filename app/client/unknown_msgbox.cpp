@@ -50,7 +50,7 @@ ViewUnknown34MessageStruct::~ViewUnknown34MessageStruct()
 }
 
 // 0x5875C0
-DialogBoxInterface::DialogBoxInterface(UIViewClass *view, const LayerClass &layer) :  // NAME 5 thunk confirmed
+DialogBoxInterface::DialogBoxInterface(UIViewClass *view, LayerClass &layer) :  // NAME 5 thunk confirmed
 	InterfaceMemberClass(view, layer.Peek_Scene()),
 	HasOptions(false),
 	FollowMouse(false),
@@ -81,7 +81,7 @@ DialogBoxInterface::DialogBoxInterface(UIViewClass *view, const LayerClass &laye
 	Info = new DynamicWindowClass("DIALOG_BOX_INFO", 2);
 	Unknown_497240(Info->Get_Render_Object().Peek(), false);
 	Window->Add_Object(Info, 0);
-	Gadget = new DynamicWindowGadgetClass(Window, 0x55, 3, false);
+	Gadget = new DynamicWindowGadgetClass(Window, GadgetClass::LEFTPRESS | GadgetClass::LEFTRELEASE | GadgetClass::RIGHTPRESS | GadgetClass::RIGHTRELEASE, 3, false);
 	Gadget->Set_First_Sort_Group(true);
 	Unknown64.Unknown_6870E0(Gadget, 0, View, 1, 1);
 }
@@ -154,7 +154,7 @@ void DialogBoxInterface::Unknown_587D50()  // NAME 1 neutral
 				if (key.Key != 0x1B && key.Key != 0x0D) {
 					Keys[OptionCount].Flags = 0x400;
 				}
-				OptionGadgets[OptionCount] = new DynamicWindowGadgetClass(Options[OptionCount], 0x55, 3, true);
+				OptionGadgets[OptionCount] = new DynamicWindowGadgetClass(Options[OptionCount], GadgetClass::LEFTPRESS | GadgetClass::LEFTRELEASE | GadgetClass::RIGHTPRESS | GadgetClass::RIGHTRELEASE, 3, true);
 				OptionGadgets[OptionCount]->Set_Sort_Order(-1002);
 				OptionGadgets[OptionCount]->Set_First_Sort_Group(true);
 				Unknown64.Unknown_6870E0(OptionGadgets[OptionCount], OptionCount + 1, View, 1, 1);
@@ -323,7 +323,7 @@ void DialogBoxInterface::Unknown_588A70(const char *type, bool follow_mouse, con
 	}
 	// (three statement-level inline units after the flush keep the appends' _Eos and the flush's ~message / _Freefront
 	// out of line as in the client: the two Is_Active() tests are two; one dead read of the queue's front is the third)
-	Queue.front();	// device (D302): dead-read x1, holds 0x588A70
+	Queue.front();	// device (D302): dead-read x1, holds 0x588A70 0x42A940 (N36 2026-12-06 measure)
 
 
 	FollowMouse = follow_mouse;

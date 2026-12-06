@@ -366,15 +366,15 @@ Vector3 SteeringClass::Arrive(const SteeringVehicleStruct &vehicle, const Vector
 // 0x447CC0
 void SteeringClass::Encode(KVEncoderBaseClass *encoder)
 {
-	encoder->Add(0x3FF, "ObstacleTicks", &ObstacleTicks);
-	encoder->Add(0x3FF, "ObstacleComfort", &ObstacleComfort);
-	encoder->Add(0x3FF, "SeparationRadius", &SeparationRadius);
-	encoder->Add(0x3FF, "CollisionTicks", &CollisionTicks);
-	encoder->Add(0x3FF, "CollisionComfort", &CollisionComfort);
-	encoder->Add_Typed(0x3FF, "UseTerrainAvoid", &UseTerrainAvoid);
-	encoder->Add(0x3FF, "SlowDist", &SlowDist);
-	encoder->Add_Typed(0x3FF, "FollowUsesPursue", &FollowUsesPursue);
-	encoder->Add_Typed(0x3FF, "FollowPredictArrival", &FollowPredictArrival);
+	encoder->Add_Pointer(0x3FF, "ObstacleTicks", &ObstacleTicks);
+	encoder->Add_Pointer(0x3FF, "ObstacleComfort", &ObstacleComfort);
+	encoder->Add_Pointer(0x3FF, "SeparationRadius", &SeparationRadius);
+	encoder->Add_Pointer(0x3FF, "CollisionTicks", &CollisionTicks);
+	encoder->Add_Pointer(0x3FF, "CollisionComfort", &CollisionComfort);
+	encoder->Add_Pointer(0x3FF, "UseTerrainAvoid", &UseTerrainAvoid);
+	encoder->Add_Pointer(0x3FF, "SlowDist", &SlowDist);
+	encoder->Add_Pointer(0x3FF, "FollowUsesPursue", &FollowUsesPursue);
+	encoder->Add_Pointer(0x3FF, "FollowPredictArrival", &FollowPredictArrival);
 }
 
 // 0x447DD0
@@ -435,27 +435,8 @@ SteeringTurnOutputStruct SteeringTurnClass::Turn(const Vector3 &desired, const S
 	return result;
 }
 
-// 0x448260
-void KVEncoderBaseClass::Add(int mask, const char *name, float *value)
-{
-	bool even;
-	bool odd;
-	Unknown_Test(mask, even, odd);
-	if (even || odd) {
-		List->Add(new KVPairTemplateClass<float>(Make_Key(name), new KVPointerAccessorClass<float>(value), even, odd));
-	}
-}
-
-// 0x448390
-template<class T> void KVEncoderBaseClass::Add_Typed(int mask, const char *name, T *value)
-{
-	bool even;
-	bool odd;
-	Unknown_Test(mask, even, odd);
-	if (even || odd) {
-		List->Add(new KVPairTemplateClass<T>(Make_Key(name), new KVPointerAccessorClass<T>(value), even, odd));
-	}
-}
+// 0x448260 / 0x448390: KVEncoderBaseClass::Add_Pointer<float> / <bool>, kv_encoder_base.h's member template
+// instanced here (Encode is their first caller in link order)
 
 /*
 **	Reconstruction notes (2026-11-13, builder O17)
@@ -478,10 +459,10 @@ template<class T> void KVEncoderBaseClass::Add_Typed(int mask, const char *name,
 **	  FollowPredictArrival and UseTerrainAvoid true, FollowUsesPursue false); UseTerrainAvoid is read nowhere.
 **	* The encoder's typed adds 0x448260 (float; kv_encoder.cpp's Add_Vector3_Elements calls it) and 0x448390
 **	  (bool; shipcust_desc.cpp's IsMatte and Encode call it) are compiled here, as avatar_desc.cpp's int and char
-**	  adds are there. The bool one is kv_encoder_base.h's member template Add_Typed, defined here out of the
-**	  class (its instance links shipcust_desc.cpp's call): a plain Add(int, const char *, bool *) overload in the
-**	  header matched as well but flipped ui_group.cpp's symbol-table sensitive 0x597080 and the send pad
-**	  (verify 2026-11-13), so the header stays as it was. This object's template instances follow, KVPairTemplateClass<float> / <bool> 0x4484C0-
+**	  adds are there: all of them are instances of kv_encoder_base.h's one member template Add_Pointer, COMDATs
+**	  in the tail of their first caller's object (N34, 2026-12-05: before, a plain float overload and a bool
+**	  Add_Typed defined here out of the class, the same body each; one plain bool overload in the header had
+**	  flipped ui_group.cpp's symbol-table sensitive 0x597080 and the send pad, verify 2026-11-13). This object's template instances follow, KVPairTemplateClass<float> / <bool> 0x4484C0-
 **	  0x448800, 0x4488B0-0x4489C0, 0x448B10 / 0x448B60, and KVPointerAccessorClass<float> / <bool> 0x448640-
 **	  0x448870, 0x448960 / 0x448A40, 0x448A70-0x448AE0.
 **	* SteeringTurnClass (0x447DD0, 0x447E20): the constructor stores the three angles and cos() of each (the

@@ -210,7 +210,7 @@ ClassSelectInterface::ClassSelectInterface(UIViewClass *view, LayerClass &layer)
 		if (Unknown_B7DBCC[i].Name != NULL) {
 			RefCountPtr<RenderObjClass> sub = Create_Get(model->Get_Sub_Object_By_Name(Unknown_B7DBCC[i].Name));
 			Unknown_496AE0(sub.Peek(), 0);
-			GadgetClass *&slot = Buttons[i]; slot = new ButtonGadgetClass(sub.Peek(), layer, 0x55, 3);  // NAME 1 [slot]: neutral
+			GadgetClass *&slot = Buttons[i]; slot = new ButtonGadgetClass(sub.Peek(), layer, GadgetClass::LEFTPRESS | GadgetClass::LEFTRELEASE | GadgetClass::RIGHTPRESS | GadgetClass::RIGHTRELEASE, 3);  // NAME 1 [slot]: neutral
 			Unknown64.Unknown_6870E0(slot, i + 1, View, 1, 0);
 		}
 	}
@@ -219,7 +219,7 @@ ClassSelectInterface::ClassSelectInterface(UIViewClass *view, LayerClass &layer)
 		if (Unknown_B7DC44[i].Name != NULL) {
 			RefCountPtr<RenderObjClass> sub = Create_Get(model->Get_Sub_Object_By_Name(Unknown_B7DC44[i].Name));
 			Unknown_496AE0(sub.Peek(), 0);
-			SkillGadgets[i] = new ButtonGadgetClass(sub.Peek(), layer, 0x55, 3);
+			SkillGadgets[i] = new ButtonGadgetClass(sub.Peek(), layer, GadgetClass::LEFTPRESS | GadgetClass::LEFTRELEASE | GadgetClass::RIGHTPRESS | GadgetClass::RIGHTRELEASE, 3);
 			Unknown64.Unknown_6870E0(SkillGadgets[i], i + 0x11, View, 1, 0);
 			if (Unknown_B7DC44[i].SubObject != NULL) {
 				FontSys *style = TheFontManager->Get_Style(Unknown_B7DC44[i].SubObject, model); ((RenderObjGadgetClass *)SkillGadgets[i])->Set_Font_Style(style);
@@ -1114,12 +1114,12 @@ void ClassSelectInterface::Unknown_576A80()
 
 
 // Unknown_60, every frame: the planet turned toward UnknownE8, the class's dialog when it arrives, the moons
-static inline RenderObjClass *Planet_Of(ClassSelectInterface *c) { return c->CharacterView->ViewRObjs[1]; }	// NAME 1: neutral (D10)
+static inline RenderObjClass *Planet_Of(ClassSelectInterface *c) { return c->CharacterView->ViewRObjs[1]; }	// device (D302): inline-helper, holds 0x576AC0 (N36 2026-12-06: written out at the site residue 19, with the reads gone too 67)  // NAME 1 neutral [c 1]: (D10)
 
 // @0x576AC0
 void ClassSelectInterface::Update_Planet_Rotation()
 {
-	Descriptions.size();
+	Descriptions.size();	// device (D302): dead-read x2 (with line 1123), holds 0x576AC0 (N36 2026-12-06 measure: without them residue 58, one kept 58)
 	Descriptions.size();
 	float frame = (float)((float)WW3D::Get_Frame_Time() * 0.001f);
 	Matrix3D tm(true);

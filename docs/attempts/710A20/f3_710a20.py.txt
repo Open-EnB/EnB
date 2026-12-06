@@ -1,0 +1,103 @@
+# ---- F3 (run 2026-12-05 night, Fable high): lab specs for .work/F3/lab.py (a scratch unit of derived-class copies of
+# the function, one member per form, compiled with the app flags on one VM in ~5 s and diffed against the client;
+# the tool is stashed in docs/attempts/710A20/f3_lab.py.txt). Raw rows (slots not masked).
+# ---- s0.py
+CLASS = 'ShipState'; FUNC = 'Tick'; ADDRESS = 0x710A20; LENGTH = 0x4ec
+T = '\t\tTransform.In_Place_Pre_Rotate_Z(Unknown80 + Unknown50);\n\t\tUnknown4C += Unknown80 + Unknown50;\n'
+def t(x): return [(T, '\t\t' + x + '\n')]
+FORMS = {
+ 'named': t('float turn = Unknown80 + Unknown50; Transform.In_Place_Pre_Rotate_Z(turn); Unknown4C += turn;'),
+ 'volatile': t('volatile float turn = Unknown80 + Unknown50; Transform.In_Place_Pre_Rotate_Z(turn); Unknown4C += turn;'),
+ 'double': t('double turn = Unknown80 + Unknown50; Transform.In_Place_Pre_Rotate_Z(turn); Unknown4C += turn;'),
+ 'twodef': t('float turn = Unknown80; turn += Unknown50; Transform.In_Place_Pre_Rotate_Z(turn); Unknown4C += turn;'),
+}
+# ---- s1.py (m1 is the exact form: 0 rows)
+CLASS = 'ShipState'; FUNC = 'Tick'; ADDRESS = 0x710A20; LENGTH = 0x4ec
+T = '\t\tTransform.In_Place_Pre_Rotate_Z(Unknown80 + Unknown50);\n\t\tUnknown4C += Unknown80 + Unknown50;\n'
+def t(x): return [(T, '\t\t' + x + '\n')]
+R = 'Transform.In_Place_Pre_Rotate_Z'
+FORMS = {
+ 'm1': t('float turn = Unknown80 + Unknown50; %s(Unknown80 + Unknown50); Unknown4C += turn;' % R),
+ 'm3': t('float turn = Unknown80 + Unknown50; %s(turn); Unknown4C += Unknown80 + Unknown50;' % R),
+ 'm4': t('float spin = Unknown80; float rate = Unknown50; %s(spin + rate); Unknown4C += spin + rate;' % R),
+ 'm5': t('float spin = Unknown80; %s(spin + Unknown50); Unknown4C += spin + Unknown50;' % R),
+ 'm6': t('float rate = Unknown50; %s(Unknown80 + rate); Unknown4C += Unknown80 + rate;' % R),
+ 'm7': t('float spin = Unknown80; float rate = Unknown50; float turn = spin + rate; %s(turn); Unknown4C += turn;' % R),
+ 'm8': t('float turn = Unknown80 + Unknown50; float angle = turn; %s(angle); Unknown4C += turn;' % R),
+ 'm9': t('float turn = Unknown80 + Unknown50; %s(turn); Unknown4C = turn + Unknown4C;' % R),
+ 'm10': t('float heading = Unknown4C; %s(Unknown80 + Unknown50); Unknown4C = heading + Unknown80 + Unknown50;' % R),
+ 'm11': t('float heading = Unknown4C; float turn = Unknown80 + Unknown50; %s(turn); Unknown4C = heading + turn;' % R),
+ 'm12': t('float turn = Unknown80 + Unknown50; float heading = Unknown4C + turn; %s(turn); Unknown4C = heading;' % R),
+ 'm13': t('float turn = Unknown80 + Unknown50; float c = cosf(turn); float s = sinf(turn); %s(s, c); Unknown4C += turn;' % R),
+ 'm14': t('float turn = Unknown80 + Unknown50; %s(sinf(turn), cosf(turn)); Unknown4C += turn;' % R),
+ 'm15': t('%s(sinf(Unknown80 + Unknown50), cosf(Unknown80 + Unknown50)); Unknown4C += Unknown80 + Unknown50;' % R),
+}
+# ---- r0.py (Reverse_Tick 0x711050: the plain sum loads Unknown50 first; the tree form stays)
+CLASS = 'ShipState'; FUNC = 'Reverse_Tick'; ADDRESS = 0x711050
+T = '\t\tfloat turn = Unknown80;\n\t\tturn += Unknown50;\n'
+def t(x): return [(T, '\t\t' + x + '\n')]
+FORMS = {
+ 'simple': t('float turn = Unknown80 + Unknown50;'),
+ 'simple_swapped': t('float turn = Unknown50 + Unknown80;'),
+ 'double': t('double turn = Unknown80 + Unknown50;'),
+ 'expr_twice': [(T + '\t\tTransform.In_Place_Pre_Rotate_Z(-turn);\n\t\tUnknown4C -= turn;\n',
+                 '\t\tTransform.In_Place_Pre_Rotate_Z(-(Unknown80 + Unknown50));\n\t\tUnknown4C -= Unknown80 + Unknown50;\n')],
+}
+# ---- scratch unit t1.cpp (which statement between the two sums stops VC6 sharing them)
+#include "matrix3d.h"
+#include <math.h>
+struct S {
+	int vt; int Time; Matrix3D Transform; float Speed; float f3c; bool f40; float f44; bool f48; float H; float B; float f54[11]; float A;
+	void T1(); void T2(); void T3(); void T4(); void T5(); void T6(); void T7(); void T8();
+};
+// base form
+void S::T1() { if (f48 || f40) { Transform.In_Place_Pre_Rotate_Z(A + B); H += A + B; } }
+// only member stores between
+void S::T2() { if (f48 || f40) { Transform[0][0] = A + B; Transform[1][0] = Speed; H += A + B; } }
+// cos / sin only between
+void S::T3() { if (f48 || f40) { float c = cosf(A + B); float s = sinf(A + B); Speed = c * s; H += A + B; } }
+// the two-float overload
+void S::T4() { if (f48 || f40) { Transform.In_Place_Pre_Rotate_Z(sinf(A + B), cosf(A + B)); H += A + B; } }
+// direct double cos
+void S::T5() { if (f48 || f40) { float c = (float)cos(A + B); Speed = c; H += A + B; } }
+// stores through plain members between
+void S::T6() { if (f48 || f40) { Speed = A + B; f3c = f44; H += A + B; } }
+// named turn
+void S::T7() { if (f48 || f40) { float turn = A + B; Transform.In_Place_Pre_Rotate_Z(turn); H += turn; } }
+// stores through Vector4 members between
+void S::T8() { if (f48 || f40) { Transform[0].X = A + B; Transform[1].X = Speed; H += A + B; } }
+# ---- scratch unit t2.cpp
+#include "matrix3d.h"
+#include <math.h>
+struct V { float X, Y, Z, W; float &operator[](int i) { return (&X)[i]; } };
+struct M2 {
+	V Row[3];
+	void Set(float v) { Row[1].X = v; }
+	void SetI(float v) { Row[1][0] = v; }
+	void Rot(float theta) {
+		float c = cosf(theta), s = sinf(theta);
+		float tmp1 = Row[0].X, tmp2 = Row[1].X;
+		Row[0].X = (float)(c*tmp1 - s*tmp2);
+		Row[1].X = (float)(s*tmp1 + c*tmp2);
+		tmp1 = Row[0].Y; tmp2 = Row[1].Y;
+		Row[0].Y = (float)(c*tmp1 - s*tmp2);
+		Row[1].Y = (float)(s*tmp1 + c*tmp2);
+		tmp1 = Row[0].Z; tmp2 = Row[1].Z;
+		Row[0].Z = (float)(c*tmp1 - s*tmp2);
+		Row[1].Z = (float)(s*tmp1 + c*tmp2);
+	}
+};
+struct S {
+	int vt; int Time; Matrix3D Transform; float Speed; float f3c; bool f40; float f44; bool f48; float H; float B; float Arr[4]; M2 m; float A;
+	void T9(); void T10(); void T12(float *p); void T13(); void T14(); void T15(); void T16(); void T17(); void T18(); void T19();
+};
+void S::T9() { Speed = A + B; Transform[1][0] = f44; H += A + B; }
+void S::T10() { Speed = A + B; f3c = f44; H += A + B; }
+void S::T12(float *p) { Speed = A + B; *p = f44; H += A + B; }
+void S::T13() { Speed = A + B; m.Row[1].X = f44; H += A + B; }
+void S::T14() { Speed = A + B; Arr[1] = f44; H += A + B; }
+void S::T15() { Speed = A + B; m.Set(f44); H += A + B; }
+void S::T16() { Speed = A + B; m.SetI(f44); H += A + B; }
+void S::T17() { m.Rot(A + B); H += A + B; }
+void S::T18() { Speed = A + B; m.Row[1][0] = f44; H += A + B; }
+void S::T19() { Speed = A + B; Transform.Translate_X(f44); H += A + B; }

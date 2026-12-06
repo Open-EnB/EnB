@@ -1,4 +1,4 @@
-// Earth & Beyond client (reconstruction): app\client\ui_scan.cpp, the cockpit's scanner (per the client's asserts)
+#define __DURATION_SUM	// Earth & Beyond client (reconstruction): app\client\ui_scan.cpp, the cockpit's scanner (per the client's asserts)
 #include "..\shared\auxdata\permstr.h"	// PermStringInit: the client's CRT stretch opens with it
 #include <string.h>
 #include <string>
@@ -183,7 +183,7 @@ void ScannerInterface::One_Time()
 
 
 		G_ASSERT(robj);
-		GadgetClass *gadget = Buttons[i] = new ButtonGadgetClass(robj, Layer, 0x55, 3);
+		GadgetClass *gadget = Buttons[i] = new ButtonGadgetClass(robj, Layer, GadgetClass::LEFTPRESS | GadgetClass::LEFTRELEASE | GadgetClass::RIGHTPRESS | GadgetClass::RIGHTRELEASE, 3);	// NAME 2 builder
 		GadgetClass::Set_Tooltip(gadget, "UI_SCAN", UIScanButtonNames[i]);
 		robj->Release_Ref();
 		Unknown64.Unknown_6870E0(gadget, i + 5, View, 1, 0);
@@ -222,8 +222,8 @@ void ScannerInterface::One_Time()
 
 
 	G_ASSERT(robj);
-	ConFont = Create_Get(new FontSys("MFD_CON", robj, NULL));
-	FactionFont = Create_Get(new FontSys("MFD_FACTION", robj, NULL));
+	ConFont = Create_NEW(new FontSys("MFD_CON", robj, NULL));
+	FactionFont = Create_NEW(new FontSys("MFD_FACTION", robj, NULL));
 	int level = robj->Get_Sort_Level();
 
 	if (level == 0) {
@@ -306,16 +306,16 @@ void ScannerInterface::Deactivate()
 // @0x60E300
 bool ScannerInterface::Process_Input(int key)
 {
-	bool modifier = (Unknown_BE5F34 & 0x70) != 0;
-	bool control = (Unknown_BE5F34 & 0x800) != 0;
+	bool modifier = (Unknown_BE5F34 & (GadgetClass::RIGHTPRESS | GadgetClass::RIGHTHELD | GadgetClass::RIGHTRELEASE)) != 0;  // NAME 2 builder: a right-button event (RIGHTPRESS / RIGHTHELD / RIGHTRELEASE)
+	bool alt = (Unknown_BE5F34 & GadgetClass::ALTHELD) != 0;  // NAME 2 builder; was control: the alt key held (ALTHELD, the event's Alt bit)
 	bool next;
 	bool plain;
 	switch ((unsigned)key - 5u) {
 		case 1: next = false; plain = !modifier; break;
 		case 2: next = true; plain = !modifier; break;
 		default:
-			if (Unknown_BE5EB0.Key == 0x101) { next = true; plain = !control; }
-			else if (Unknown_BE5EB0.Key == 0x102) { next = false; plain = !control; }
+			if (Unknown_BE5EB0.Key == 0x101) { next = true; plain = !alt; }
+			else if (Unknown_BE5EB0.Key == 0x102) { next = false; plain = !alt; }
 			else return(MFDInterface::Process_Input(key));
 	}
 
@@ -541,7 +541,7 @@ UIScanThreatClass::~UIScanThreatClass()
 #include "co_player_relationship.h"
 
 
-static inline DurationClass Scan_Clock(ClientClass *client) { return(DurationClass(client->CurrentTime)); }	// not the client's name: the client clock as a value-returning one-line layer (0x60E6A0 takes the argument slot's address, its return slot, before the +0x10BC load)  device (D302): inline-helper, holds 0x60E6A0 (without it res 5)  // NAME 1 neutral [client 2 builder]: a filler layer name (D10)
+
 
 
 #include "..\..\ww3d2\assetmgr.h"
@@ -552,7 +552,7 @@ template DeltaTemplate<DurationClass> *Find<DeltaTemplate<DurationClass> >(Delta
 template DeltaString *Find<DeltaString>(DeltaContainer *root, const AuxDataName &name);	// (instantiated here, under auto_inline(off): the client calls it out of line, 0x514BD0)
 // The interrupt display: the 'tsi08c' model on the scanner's 'BONE_INTER' bone, its progress display (+0x2C) and
 // the ability's name on 'MFD_INTERRUPT'; the faction line hidden meanwhile
-// Exact (W3e 2026-11-29): the clock through Scan_Clock (its return slot gives the client's mov eax, esp before the +0x10BC load), the
+// Exact (W3e 2026-11-29): the clock through ClientClass::Get_Time (its return slot gives the client's mov eax, esp before the +0x10BC load), the
 // fallback name as assign(s, strlen(s)) (0x42D050), the ClientClass local for the clock read (S1); the finds out of line as the client
 // (0x610290, 0x514BD0); the time read through 0x60ECD0 (the time field's Get_Value, delta_template.h, D3 2026-11-22)
 // @0x60E6A0
@@ -585,7 +585,7 @@ void ScannerInterface::Unknown_60E6A0(ClientObjectClass *object)
 		ClientObjectClass *target = Object;
 		if (!target || !target->AuxData) return;
 		InterruptInfo->ProgressDisplay->Unknown_59E600();
-		{ ClientClass *client = Client; InterruptInfo->ProgressDisplay->Set_Start_Time(Scan_Clock(client)); }	// NAME 2 builder: the client
+		{ ClientClass *client = Client; InterruptInfo->ProgressDisplay->Set_Start_Time(client->Get_Time()); }	// NAME 2 builder: the client
 		const DeltaTemplate<DurationClass> *time = Find_Valid<DeltaTemplate<DurationClass> >(target->AuxData, "InterruptibleActivationTime");  // NAME 2 builder
 		if (time) {
 			InterruptInfo->ProgressDisplay->Set_Activation_Time(time->Get_Value());
@@ -617,7 +617,7 @@ void ScannerInterface::Unknown_60E6A0(ClientObjectClass *object)
 			{ std::string &text = InterruptInfo->AbilityName; text.assign("Unknown Skill", strlen("Unknown Skill")); }
 		}
 		if (!InterruptInfo->InterruptFont) {
-			InterruptInfo->InterruptFont = Create_Get(new FontSys("MFD_INTERRUPT", robj, NULL));
+			InterruptInfo->InterruptFont = Create_NEW(new FontSys("MFD_INTERRUPT", robj, NULL));
 			InterruptInfo->Get_Interrupt_Font()->Set_Sort_Level(8);
 		}
 		InterruptInfo->Get_Interrupt_Font()->Change_Text(InterruptInfo->AbilityName.c_str(), 0);
@@ -1093,6 +1093,10 @@ void UIScanThreatClass::Set_Sort_Level(int sort_level)
 **	that form (0.43 -> 0.46) but costs aux_roots 8 pairs and slot_data_render 0x6A7C00, so duration.h keeps the implicit one.
 **	0x60ECD0 (lea eax, [ecx+0x88]) is the time field's value accessor Get_Value, out of line in 0x60E6A0: delta_template.h
 **	declares it in the class and defines it inline after (in class it lost skill_data 0x6A4F40's window; D3, 2026-11-22).
+**
+**	N17 (run 2026-12-05): the clock layer 0x60E6A0 needs is ClientClass::Get_Time (client.h), the accessor the main
+**	view's Update 0x50F1B0 sums the server offset onto: the file-static Scan_Clock (a D302 device) is gone. client.h
+**	declares it under __DURATION_SUM (defined on this file's line 1, as mainview.cpp's line 2: aux_roots.cpp's pad).
 **
 **	TL3 (2026-11-08): 0x60FEE0 (the threat's clear-and-hide; exact) after 0x60F1A0 under the same auto_inline(off), its
 **	G_ASSERT on l.1055; its body after the assert is TL2's inline Unknown_Clear, then +0x14's Change_Text('') / Set_Hidden(1)

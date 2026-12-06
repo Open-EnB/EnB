@@ -85,7 +85,7 @@ RadarDataClass::~RadarDataClass()
 	Unknown_4F7EF0().Remove(ClientObject, this, &RadarDataClass::On_Group_Changed, ClientGroupEvent());
 }
 
-// NOT EXACT: block layout (case 1 owns a copy of the blink tail: generated between case 1 and case 0 it gives case 0's copies the client's registers and the client's layout, case 2, case 1, tail, case 0; the client has one tail, case 0's JumpStart cross-jumping into case 1's last store, where VC6 keeps our two copies apart; the post-switch copy as one conditional expression: 47 -> 44, N39)
+// The switch only picks the colours; a bool local says which animation follows it (VC6 threads the flag away: each case jumps straight to its animation, and case 1's copy takes the registers that follow case 2's copy, not its modulo, as the client's does)
 // @0x7BB570
 void RadarDataClass::Update_Color()
 {
@@ -96,24 +96,18 @@ void RadarDataClass::Update_Color()
 	}
 
 	GutterColorStruct color;
+	bool pulse = false;	// NAME 2 builder: state 2 blends the two colours by a triangle wave; the others blink
 	switch (State) {
 		case 2:
-		{
 			color = Colors.Target;
-			float t = (float)fabs((float)(int)(Get_Milliseconds() % 1000) * 0.001f - 0.5f) * 2.0f;
-			Color.X = (color.Color2.X - color.Color1.X) * t + color.Color1.X;
-			Color.Y = (color.Color2.Y - color.Color1.Y) * t + color.Color1.Y;
-			Color.Z = (color.Color2.Z - color.Color1.Z) * t + color.Color1.Z;
-			return;
-		}
+			pulse = true;
+			break;
 		case 1:
 		{
 			GutterColorStruct c = Colors.Mouse;
 			color = c;
+			break;
 		}
-			if ((int)(Get_Milliseconds() % 2000) > 1000) Color = color.Color1;
-			else Color = color.Color2;
-			return;
 		case 0:
 			if (Peek_Client_Object() && Peek_Client_Object()->Is_Rescue_Beacon_Active()) {
 				GutterColorStruct c = Colors.JumpStart;
@@ -124,9 +118,15 @@ void RadarDataClass::Update_Color()
 			}
 			break;
 	}
-	Color = ((int)(Get_Milliseconds() % 2000) > 1000) ? color.Color1 : color.Color2;
-
-
+	if (pulse) {
+		float t = (float)fabs((float)(int)(Get_Milliseconds() % 1000) * 0.001f - 0.5f) * 2.0f;	// NAME 2 builder
+		Color.X = (color.Color2.X - color.Color1.X) * t + color.Color1.X;
+		Color.Y = (color.Color2.Y - color.Color1.Y) * t + color.Color1.Y;
+		Color.Z = (color.Color2.Z - color.Color1.Z) * t + color.Color1.Z;
+	} else {
+		if ((int)(Get_Milliseconds() % 2000) > 1000) Color = color.Color1;
+		else Color = color.Color2;
+	}
 }
 
 // @0x7BB8C0
@@ -207,8 +207,8 @@ void RadarDataClass::Update_Gutter_Colors()
 {
 	SpaceClientClass *client = Peek_Space_Client();
 	FAIL_IF(!client) return;
-	Is_Group_Member(); Is_Group_Member(); Is_Group_Member(); Is_Group_Member(); Is_Group_Member(); Is_Group_Member(); Is_Group_Member(); Colors = Unknown_70B0A0(client, Peek_Client_Object());	// (no code: spends the budget that keeps 0x70AC60 out of line in 0x7BB1D0: 7 to 9 do)
-	Peek_Client()->ObjectsChanged = true;
+	Colors = Unknown_70B0A0(client, Peek_Client_Object());
+	Peek_Client()->Set_Objects_Changed(true);	// (the inline setter is the one unit after the copy that leaves 0x70AC60 out of line four times in 0x7BB1D0 and once in 0x7BBC00)
 }
 
 // @0x7BBA90
@@ -220,12 +220,12 @@ void RadarDataClass::On_Relationship_Changed(PlayerObjectRelationshipChangeEvent
 
 	FAIL_IF(object != Peek_Client_Object()) return;
 	Update_Gutter_Colors(); }
-// One dead Is_Group_Member() read after the Update_Gutter_Colors site (D272): the last GutterColorStruct copy goes out of line (0x70AC60) as the client calls it
+// (Update_Gutter_Colors inline: its last GutterColorStruct copy is the out-of-line 0x70AC60, the three before it inline)
 // @0x7BBC00
 void RadarDataClass::On_Group_Changed(ClientGroupEvent *event, ClientObjectClass *object)
 {
 	FAIL_IF(object != Peek_Client_Object()) return;
-	Update_Gutter_Colors(); Is_Group_Member();
+	Update_Gutter_Colors();
 	Update_Group_Member();
 }
 

@@ -86,7 +86,7 @@ void PDAInterface::One_Time()
 	for (int i = 0; i < NUM_BUTTONS; i++) {
 		RenderObjClass *robj = InterfaceMesh->Get_Sub_Object_By_Name(PDAButtonNames[i]);
 		Unknown_496AE0(robj, 0);
-		Buttons[i] = new ButtonGadgetClass(robj, 0x55, 3);
+		Buttons[i] = new ButtonGadgetClass(robj, GadgetClass::LEFTPRESS | GadgetClass::LEFTRELEASE | GadgetClass::RIGHTPRESS | GadgetClass::RIGHTRELEASE, 3);
 		robj->Release_Ref();
 		Unknown64.Unknown_6870E0(Buttons[i], i + 1, NULL, 1, 0);
 		GadgetClass::Set_Tooltip(Buttons[i], "UI_CPIT", PDAButtonNames[i]);
@@ -195,17 +195,17 @@ void PDAInterface::Update_Render()
 	}
 }
 // the chat panel's window (0x694AA0) put away when a PDA window opens (inlined in each of 0x693E70's cases)
-static inline bool PDA_Window_Active(PDAInterface *pda, int index) { RefCountPtr<InterfaceMemberClass> window = pda->Unknown_6956C0(index); if (window) { return(window->Is_Active()); } return(false); }	// 0x695C50's body inline (cases 7 / 9: the release inline on the found path, out of line on the other)  // NAME 1 neutral [pda 2, index 2, window 2]: neutral (D10)
-// the window's own close, called with the raw pointer of a temporary: the client keeps it in esi and the temporary
-// alive until the call returns (EH state set around Unknown_5C), each expansion in its own stack slots
-inline void PDA_Close_Window(ChatPanelUIBase *window) { window->Close(); }	// NAME 1 [PDA_Close_Window, window]: neutral (D10)
+static inline bool PDA_Window_Active(PDAInterface *pda, int index) { RefCountPtr<InterfaceMemberClass> window = pda->Unknown_6956C0(index); if (window) { return(window->Is_Active()); } return(false); }	// 0x695C50's body inline (cases 7 / 9: the release inline on the found path, out of line on the other)  // device (D302): inline-helper, holds 0x693E70 (N27: 0x695C50 calls there instead: 18 -> 414, ~RefCountPtr<ChatPanelUIBase> 0x56CCE0 lost)  // NAME 1 neutral [pda 2, index 2, window 2]: neutral (D10)
+// the window closed through the raw pointer of a temporary: the client keeps it in esi and the temporary alive until
+// the close returns (EH state set around Unknown_5C), each expansion in its own stack slots
+
 // a macro, not a function: as an inline function the client's budget for the 25 releases runs out (ours called
 // 18 of them out of line, __forceinline 4); a named RefCountPtr local in a macro shared one slot across the cases
-#define PDA_Close_Chat_Window(chat) { if (chat->Unknown_694AA0()) { PDA_Close_Window(chat->Unknown_694AA0().Peek()); } }	// NAME 1: neutral (D10)
+#define PDA_Close_Chat_Window(chat) { if (chat->Unknown_694AA0()) { chat->Unknown_694AA0().Peek()->Close(); } }	// NAME 1: neutral (D10)
 
 
 
-// 0x693E70 (NOT EXACT: layout (0.94): the client has one play block, right after case 10's inner else, that every other path jumps to (eax = the name); ours keeps a second copy after the switch. The 40 name is one label in case 1: the client's cases 2 and 3/8 jump to its block)
+// 0x693E70 (NOT EXACT: two early return(true) exits (the top test, case 9) jump to the play block's epilogue where the client keeps their own copies. One play block, right after case 10's inner else as the client's, from the default as a bool local tested after the switch (N27: 44 -> 18). The 40 name is one label in case 1: the client's cases 2 and 3/8 jump to its block)
 bool PDAInterface::Process_Input(int key)
 {
 	if (!UnknownBC) {
@@ -213,7 +213,7 @@ bool PDAInterface::Process_Input(int key)
 	}
 	SpaceClientClass *sc = Get_Client()->As_Space_Client(); ChatPanelInterface *chat = sc->ChatPanel.Peek();	// through a local: the Peek straight off the call left an add eax, 0x127C the client lacks
 	SpaceClientClass *client = Get_Client()->As_Space_Client();	// NAME 3 agree qwen+sonnet
-	const char *sound;
+	const char *sound; bool handled = true;	// NAME 2 builder [sound, handled]: the wav played; false only for a key the PDA does not take
 	switch (key) {
 	case 1:
 		if (Unknown_695C50(4)) {
@@ -238,14 +238,14 @@ play40:
 			if (Character->Unknown_574220(0)) Unknown_695A00(2, true);
 			else {
 				Character->Unknown_5742B0(0);
-				sound = "SR_scifielectronic42.wav";
-				{ AudibleSoundClass *audible = SoundLibrary::Play_2D_Sound(sound, 0);
-				if (audible) {
-					audible->Set_Pan(0.5f);
-					audible->Play(true);
-					audible->Release_Ref();
-				} }
-				return(true);
+
+
+
+
+
+
+
+
 			}
 		} else {
 			Character->Unknown_5742B0(0);
@@ -331,7 +331,7 @@ play40:
 	case 4:
 		if (chat) {
 			if (chat->Unknown_694AA0()) {
-				PDA_Close_Window(chat->Unknown_694AA0().Peek());
+				chat->Unknown_694AA0().Peek()->Close();
 
 
 			} else {
@@ -347,9 +347,9 @@ play40:
 		}
 		break;
 	default:
-		return(false);
+		handled = false;
 	}
-	sound = "SR_scifielectronic42.wav";
+	if (!handled) return(false); sound = "SR_scifielectronic42.wav";
 play:
 	AudibleSoundClass *audible = SoundLibrary::Play_2D_Sound(sound, 0);
 	if (audible) {
@@ -637,7 +637,7 @@ bool PDAInterface::Unknown_695A00(int index, bool arg)
 	return(true);
 }
 
-#pragma auto_inline(off)	// 0x695C50 (0x693E70 and 0x695D70 call it out of line)
+#pragma auto_inline(off)	// 0x695C50 (0x693E70 and 0x695D70 call it out of line)  // device (D302): auto-inline, holds 0x693E70 0x56CCE0 (N27, 2026-12-05: without it 0x693E70 18 -> 187, ~RefCountPtr<ChatPanelUIBase> lost; 0x695D70 stays exact; no body form of 0x695C50 (reference-bound, condition-declared, ternary, Peek-and) nor the chat close as an inline / __forceinline / static function replaces it)
 bool PDAInterface::Unknown_695C50(int index)
 {
 	RefCountPtr<InterfaceMemberClass> window = Unknown_6956C0(index);  // NAME 2 builder

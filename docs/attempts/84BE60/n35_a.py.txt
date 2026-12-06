@@ -1,0 +1,101 @@
+HYPOTHESIS = ('N35: value one weighted reference short (N29 probe). Lever (d)/(c): the match recorded in the inner loop '
+              '(a bool local, an index, an entry pointer) and the or done after the inner loop, VC6 threading the test; '
+              'the flag read through the dying cursor (client mov esi,[esi-8]). Probe p_end for the diagnosis only.')
+FILE = 'app/common/target_generator_summary.cpp'
+SYMBOL = 'String_To_Value'
+ADDRESS = 0x84BE60
+
+HEAD = ("// @0x84BE60\n", "extern void *g_probe; // @0x84BE60\n")
+RET = "\treturn(found);\n}\n\n// @0x84C060"
+
+LOOP = (
+    "\tfor (std::vector<std::string>::iterator it = list.begin(); it != list.end(); ++it) {\n"
+    "\t\tfor (unsigned int i = 0; i < sizeof(Unknown_BF3F90) / sizeof(Unknown_BF3F90[0]); i++) {\n"
+    "\t\t\tconst TargetGeneratorFlagEntryStruct &entry = Unknown_BF3F90[i];\n"
+    "\t\t\tif (_stricmp(entry.Name.c_str(), it->c_str()) == 0) {\n"
+    "\t\t\t\t*value = (TargetGeneratorSummaryBF)(*value | entry.Flag);\n"
+    "\t\t\t\tfound = true;\n"
+    "\t\t\t\tbreak;\n"
+    "\t\t\t}\n"
+    "\t\t}\n"
+    "\t}\n")
+
+N = "sizeof(Unknown_BF3F90) / sizeof(Unknown_BF3F90[0])"
+OUT = "\tfor (std::vector<std::string>::iterator it = list.begin(); it != list.end(); ++it) {\n"
+
+
+def loop(body):
+    return [(LOOP, OUT + body + "\t}\n")]
+
+
+FORMS = {
+    'p_end': [HEAD, (RET, "\tg_probe = value; return(found);\n}\n\n// @0x84C060")],
+    # a bool local set in the inner loop, the or after it through the index
+    'match_index': loop(
+        "\t\tbool match = false;\n"
+        "\t\tunsigned int i;\n"
+        "\t\tfor (i = 0; i < " + N + "; i++) {\n"
+        "\t\t\tif (_stricmp(Unknown_BF3F90[i].Name.c_str(), it->c_str()) == 0) {\n"
+        "\t\t\t\tmatch = true;\n"
+        "\t\t\t\tbreak;\n"
+        "\t\t\t}\n"
+        "\t\t}\n"
+        "\t\tif (match) {\n"
+        "\t\t\t*value = (TargetGeneratorSummaryBF)(*value | Unknown_BF3F90[i].Flag);\n"
+        "\t\t\tfound = true;\n"
+        "\t\t}\n"),
+    # the index tested after the loop
+    'index_test': loop(
+        "\t\tunsigned int i;\n"
+        "\t\tfor (i = 0; i < " + N + "; i++) {\n"
+        "\t\t\tif (_stricmp(Unknown_BF3F90[i].Name.c_str(), it->c_str()) == 0) {\n"
+        "\t\t\t\tbreak;\n"
+        "\t\t\t}\n"
+        "\t\t}\n"
+        "\t\tif (i < " + N + ") {\n"
+        "\t\t\t*value = (TargetGeneratorSummaryBF)(*value | Unknown_BF3F90[i].Flag);\n"
+        "\t\t\tfound = true;\n"
+        "\t\t}\n"),
+    # the found entry as a pointer (found-or-null)
+    'entry_ptr': loop(
+        "\t\tconst TargetGeneratorFlagEntryStruct *match = NULL;\n"
+        "\t\tfor (unsigned int i = 0; i < " + N + "; i++) {\n"
+        "\t\t\tif (_stricmp(Unknown_BF3F90[i].Name.c_str(), it->c_str()) == 0) {\n"
+        "\t\t\t\tmatch = &Unknown_BF3F90[i];\n"
+        "\t\t\t\tbreak;\n"
+        "\t\t\t}\n"
+        "\t\t}\n"
+        "\t\tif (match != NULL) {\n"
+        "\t\t\t*value = (TargetGeneratorSummaryBF)(*value | match->Flag);\n"
+        "\t\t\tfound = true;\n"
+        "\t\t}\n"),
+    # the flag captured in the inner loop, a bool local tested after it
+    'match_flag': loop(
+        "\t\tbool match = false;\n"
+        "\t\tunsigned int flag;\n"
+        "\t\tfor (unsigned int i = 0; i < " + N + "; i++) {\n"
+        "\t\t\tif (_stricmp(Unknown_BF3F90[i].Name.c_str(), it->c_str()) == 0) {\n"
+        "\t\t\t\tflag = Unknown_BF3F90[i].Flag;\n"
+        "\t\t\t\tmatch = true;\n"
+        "\t\t\t\tbreak;\n"
+        "\t\t\t}\n"
+        "\t\t}\n"
+        "\t\tif (match) {\n"
+        "\t\t\t*value = (TargetGeneratorSummaryBF)(*value | flag);\n"
+        "\t\t\tfound = true;\n"
+        "\t\t}\n"),
+    # the or in the inner loop, the found flag set after it from a bool local
+    'match_found_after': loop(
+        "\t\tbool match = false;\n"
+        "\t\tfor (unsigned int i = 0; i < " + N + "; i++) {\n"
+        "\t\t\tconst TargetGeneratorFlagEntryStruct &entry = Unknown_BF3F90[i];\n"
+        "\t\t\tif (_stricmp(entry.Name.c_str(), it->c_str()) == 0) {\n"
+        "\t\t\t\t*value = (TargetGeneratorSummaryBF)(*value | entry.Flag);\n"
+        "\t\t\t\tmatch = true;\n"
+        "\t\t\t\tbreak;\n"
+        "\t\t\t}\n"
+        "\t\t}\n"
+        "\t\tif (match) {\n"
+        "\t\t\tfound = true;\n"
+        "\t\t}\n"),
+}

@@ -111,7 +111,7 @@ void JobsInterface::One_Time()
 		RefCountPtr<RenderObjClass> robj = Create_Get(InterfaceMesh->Peek_Object()->Get_Sub_Object_By_Name(Unknown_B8077C[id]));
 		if (robj) {
 			Unknown_496AE0(robj.Peek(), 0);
-			Unknown0F8[id] = new ButtonGadgetClass(robj.Peek(), 0x55, 3);
+			Unknown0F8[id] = new ButtonGadgetClass(robj.Peek(), GadgetClass::LEFTPRESS | GadgetClass::LEFTRELEASE | GadgetClass::RIGHTPRESS | GadgetClass::RIGHTRELEASE, 3);
 			Unknown64.Unknown_6870E0(Unknown0F8[id], id, View, 1, 0);
 			Unknown_5BB4F0(Unknown0F8[id]);
 		}
@@ -123,7 +123,7 @@ void JobsInterface::One_Time()
 	char name[64];
 	for (int i = 0; i < 10; i++) {
 		_snprintf(name, sizeof(name), "name%02d", i + 1);
-		RowButtons[i] = new ButtonGadgetClass(InterfaceMesh, name, 0x55, 3);
+		RowButtons[i] = new ButtonGadgetClass(InterfaceMesh, name, GadgetClass::LEFTPRESS | GadgetClass::LEFTRELEASE | GadgetClass::RIGHTPRESS | GadgetClass::RIGHTRELEASE, 3);
 		Unknown64.Unknown_6870E0(RowButtons[i], i + 12, View, 1, 0);
 		Unknown_5BB4F0(RowButtons[i]);
 		_snprintf(name, sizeof(name), "Type%02d_JNEWS00", i + 1);
@@ -141,7 +141,7 @@ void JobsInterface::One_Time()
 	ListSlider->Attach(Unknown_497300(InterfaceMesh->Peek_Mesh_Object()), 0, 0);
 	Unknown64.Unknown_6870E0(ListSlider, 0x16, View, 1, 0);
 	Unknown_5BB4F0(ListSlider);
-	Unknown0B0 = Create_Get(new UIInvRobjStripClass(Client->As_Space_Client(), InterfaceMesh->Peek_Object(), 1, "JNEWS00.C00", 0x12));
+	Unknown0B0 = Create_NEW(new UIInvRobjStripClass(Client->As_Space_Client(), InterfaceMesh->Peek_Object(), 1, "JNEWS00.C00", 0x12));
 	Unknown0B0->One_Time();
 	KeyList.Add(KernelEventClass(0x1B), (void *)2);
 	RefCountPtr<RenderObjClass> tutorial = Create_Get(InterfaceMesh->Peek_Object()->Get_Sub_Object_By_Name("tutorial"));

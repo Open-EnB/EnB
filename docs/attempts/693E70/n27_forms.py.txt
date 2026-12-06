@@ -1,0 +1,80 @@
+FILE = 'app/client/pdaint.cpp'
+SYMBOL = 'PDAInterface::Process_Input'
+ADDRESS = 0x693E70
+HYPOTHESIS = ('0x693E70 N27 batch 4 (lever: a bool local for an early-exit test, run 2026-12-05): the default\'s '
+	'return(false) as a bool local tested after the switch, with and without case 10\'s own play copy')
+DEF_OLD = '\tdefault:\n\t\treturn(false);\n\t}\n\tsound = "SR_scifielectronic42.wav";\nplay:\n'
+DEF_NEW = '\tdefault:\n\t\tknown = false;\n\t}\n\tif (!known) return(false); sound = "SR_scifielectronic42.wav";\nplay:\n'
+DECL = [('\tconst char *sound;\n\tswitch (key) {', '\tconst char *sound; bool known = true;\n\tswitch (key) {')]
+C10_OLD = ('\t\t\t\tsound = "SR_scifielectronic42.wav";\n\t\t\t\t{ AudibleSoundClass *audible = SoundLibrary::Play_2D_Sound(sound, 0);\n'
+	'\t\t\t\tif (audible) {\n\t\t\t\t\taudible->Set_Pan(0.5f);\n\t\t\t\t\taudible->Play(true);\n\t\t\t\t\taudible->Release_Ref();\n\t\t\t\t} }\n\t\t\t\treturn(true);\n')
+C10_NEW = '\t\t\t\t\n\n\n\n\n\n\n\n'
+B1 = DECL + [(DEF_OLD, DEF_NEW)]
+FORMS = {
+	'b1': B1,
+	'b2': B1 + [(C10_OLD, C10_NEW)],
+	'b3': DECL + [(DEF_OLD, '\tdefault:\n\t\tknown = false;\n\t}\n\tif (known) { sound = "SR_scifielectronic42.wav";\nplay:\n'),
+		('\t\taudible->Release_Ref();\n\t}\n\treturn(true);\n}\n', '\t\taudible->Release_Ref();\n\t} }\n\treturn(known);\n}\n')],
+}
+import importlib.util
+_s = importlib.util.spec_from_file_location('p4', 'C:/EnBDevelopment/EnB/.work/wt/N27/.work/N27/p4.py')
+P = importlib.util.module_from_spec(_s); _s.loader.exec_module(P)
+FILE, SYMBOL, ADDRESS = P.FILE, P.SYMBOL, P.ADDRESS
+HYPOTHESIS = ('0x693E70 N27 batch 6: b2 (bool local, one play block) with return(false) textually last as the client\'s '
+	'last ret (0x6947F1), so the early return(true) exits keep their own epilogues')
+B2 = P.FORMS['b2']
+MID_OLD = '\tif (!known) return(false); sound = "SR_scifielectronic42.wav";\nplay:\n'
+END_OLD = '\t\taudible->Release_Ref();\n\t}\n\treturn(true);\n}\n'
+FORMS = {
+	'e1': B2 + [(MID_OLD, '\tif (known) { sound = "SR_scifielectronic42.wav";\nplay:\n'),
+		(END_OLD, '\t\taudible->Release_Ref();\n\t}\n\treturn(true); }\n\treturn(false);\n}\n')],
+	'e4': B2 + [(MID_OLD, '\tif (!known) goto bad; sound = "SR_scifielectronic42.wav";\nplay:\n'),
+		(END_OLD, '\t\taudible->Release_Ref();\n\t}\n\treturn(true);\nbad:\n\treturn(false);\n}\n')],
+	'e5': B2 + [(MID_OLD, '\tif (known) { sound = "SR_scifielectronic42.wav";\nplay:\n'),
+		(END_OLD, '\t\taudible->Release_Ref();\n\t}\n\t}\n\treturn(known);\n}\n')],
+}
+import importlib.util
+_s = importlib.util.spec_from_file_location('p4', 'C:/EnBDevelopment/EnB/.work/wt/N27/.work/N27/p4.py')
+P = importlib.util.module_from_spec(_s); _s.loader.exec_module(P)
+FILE, SYMBOL, ADDRESS = P.FILE, P.SYMBOL, P.ADDRESS
+HYPOTHESIS = ('0x693E70 N27 batch 7: batch 6\'s e1 / e5 with the line count kept (the play block in if (known), '
+	'return(false) or return(known) last), and e5 with the default returning at once')
+B2 = P.FORMS['b2']
+MID_OLD = '\tif (!known) return(false); sound = "SR_scifielectronic42.wav";\nplay:\n'
+END_OLD = '\t\taudible->Release_Ref();\n\t}\n\treturn(true);\n}\n'
+IFK = (MID_OLD, '\tif (known) { sound = "SR_scifielectronic42.wav";\nplay:\n')
+FORMS = {
+	'e1L': B2 + [IFK, (END_OLD, '\t\taudible->Release_Ref();\n\t}\n\treturn(true); } return(false);\n}\n')],
+	'e5L': B2 + [IFK, (END_OLD, '\t\taudible->Release_Ref();\n\t} }\n\treturn(known);\n}\n')],
+	'e5T': B2 + [IFK, (END_OLD, '\t\taudible->Release_Ref();\n\t} return(true); }\n\treturn(known);\n}\n')],
+}
+FILE = 'app/client/pdaint.cpp'
+SYMBOL = 'PDAInterface::Process_Input'
+ADDRESS = 0x693E70
+HYPOTHESIS = ('0x693E70 N27 batch 9 (from the bool-local form, res 18): the play block written in case 10\'s inner else '
+	'(where the client lays it out) so its return(true) is not the textually last return; the post-switch code a goto into it')
+C10_OLD = '\t\t\t\tCharacter->Unknown_5742B0(0);\n\n\n\n\n\n\n\n\n\t\t\t}\n'
+C10_NEW = ('\t\t\t\tCharacter->Unknown_5742B0(0);\n\t\t\t\tsound = "SR_scifielectronic42.wav";\nplay:\n'
+	'\t\t\t\t{ AudibleSoundClass *audible = SoundLibrary::Play_2D_Sound(sound, 0);\n\t\t\t\tif (audible) {\n'
+	'\t\t\t\t\taudible->Set_Pan(0.5f);\n\t\t\t\t\taudible->Play(true);\n\t\t\t\t\taudible->Release_Ref();\n\t\t\t\t} }\n'
+	'\t\t\t\treturn(true);\n\t\t\t}\n')
+TAIL_OLD = ('\tdefault:\n\t\thandled = false;\n\t}\n\tif (!handled) return(false); sound = "SR_scifielectronic42.wav";\nplay:\n'
+	'\tAudibleSoundClass *audible = SoundLibrary::Play_2D_Sound(sound, 0);\n\tif (audible) {\n\t\taudible->Set_Pan(0.5f);\n'
+	'\t\taudible->Play(true);\n\t\taudible->Release_Ref();\n\t}\n\treturn(true);\n}\n')
+def tail(default, after):
+	t = '\tdefault:\n\t\t' + default + '\n\t}\n\t' + after + '\n'
+	return t + '\n' * (TAIL_OLD.count('\n') - t.count('\n') - 1) + '}\n'
+def form(default, after):
+	return [(C10_OLD, C10_NEW), (TAIL_OLD, tail(default, after))]
+# C10_NEW adds 1 line (play: label); TAIL keeps count; drop one blank to compensate below
+FORMS = {
+	'h1': form('return(false);', 'sound = "SR_scifielectronic42.wav"; goto play;'),
+	'h2': form('handled = false;', 'if (!handled) return(false); sound = "SR_scifielectronic42.wav"; goto play;'),
+	'h3': form('handled = false;', 'if (handled) { sound = "SR_scifielectronic42.wav"; goto play; } return(false);'),
+	'h4': form('handled = false;', 'if (handled) { sound = "SR_scifielectronic42.wav"; goto play; } return(handled);'),
+}
+def _fix(f):
+	(a, b), (c, d) = f
+	d = d.replace('\n\n}\n', '\n}\n', 1) if '\n\n}\n' in d else d
+	return [(a, b), (c, d)]
+FORMS = {k: _fix(v) for k, v in FORMS.items()}

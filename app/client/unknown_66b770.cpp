@@ -29,7 +29,7 @@ void Unknown_66B770Class::Enable(bool on)
 	} else {
 		if ((Unknown60 & 2) == 2) {
 			Unknown_66C2D0();
-		} else if ((Unknown60 & 1) == 1 && (Unknown_BE5F24 == this || Unknown_BE5F28 == this)) {
+		} else if ((Unknown60 & 1) == 1 && (LeftStuckOn == this || RightStuckOn == this)) {
 			Unknown_66C360();
 		}
 		if ((Unknown60 & 4) == 4) {
@@ -40,32 +40,32 @@ void Unknown_66B770Class::Enable(bool on)
 }
 
 // 0x66B910
-bool Unknown_66B770Class::Unknown_2C(KernelEventClass *event, float x, float y, unsigned int mask)
+bool Unknown_66B770Class::Action(KernelEventClass *event, float x, float y, unsigned int mask)	// NAME 2 builder [event 2, mask 2, x 2, y 2]; was Unknown_2C
 {
 	if (!Is_Enabled()) {
 		return(false);
 	}
-	if (mask & 0x11) {
-		GadgetClass::Unknown_2C(event, x, y, mask);
+	if (mask & (LEFTPRESS | RIGHTPRESS)) {
+		GadgetClass::Action(event, x, y, mask);
 		do {
-			if (mask & 1) {
-				if (!(Mask & 4)) break;
+			if (mask & LEFTPRESS) {
+				if (!(Flags & LEFTRELEASE)) break;
 			} else {
-				if (!(Mask & 0x40)) break;
+				if (!(Flags & RIGHTRELEASE)) break;
 			}
-			Unknown_68();
+			Sticky_Acquire();
 			if ((Unknown60 & 1) == 1) {
 				Unknown_66C2D0();
 			}
 		} while (0);
-	} else if (((mask & 4) && Unknown_BE5F24 == this) || ((mask & 0x40) && Unknown_BE5F28 == this)) {
+	} else if (((mask & LEFTRELEASE) && LeftStuckOn == this) || ((mask & RIGHTRELEASE) && RightStuckOn == this)) {
 		if ((Unknown60 & 1) == 1) {
 			Unknown_66C360();
 		}
-		GadgetClass::Unknown_2C(event, x, y, mask);
-		Unknown_6C();
-	} else if (((mask & 2) && Unknown_BE5F24 == this) || ((mask & 0x20) && Unknown_BE5F28 == this) || (mask & 0x1000)) {
-		GadgetClass::Unknown_2C(event, x, y, mask);
+		GadgetClass::Action(event, x, y, mask);
+		Sticky_Release();
+	} else if (((mask & LEFTHELD) && LeftStuckOn == this) || ((mask & RIGHTHELD) && RightStuckOn == this) || (mask & WHEEL)) {
+		GadgetClass::Action(event, x, y, mask);
 	} else {
 		return(false);
 	}

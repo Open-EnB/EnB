@@ -1,0 +1,42 @@
+HYPOTHESIS = ('Get_Value 0x5BD540 res 2 (case 2\'s inlined Set_Turn_To: fmul before add eax, -180; the client adds '
+              'first). The IsInt bit store moved the nested cuts (36 -> 2): the other flags (0x10, 0x20, 0x40) as bits '
+              'of the same bitfield struct, stored as bits in Set_Dist / Set_ETA / Set_Turn_To / Set_Same_Dir.')
+FILE = 'app/client/ui_mfd.cpp'
+SYMBOL = ''
+ADDRESS = 0x5BD540
+H = 'app/client/ui_mfd.h'
+
+ISF = "\t\t\tunsigned int IsFloat : 1;\t\t\t\t\t// 8  // NAME 5: the client's assert 'per.IsFloat'\n"
+HDR = (H, ISF, ISF + '\t\t\tunsigned int Bit10 : 1; unsigned int Bit20 : 1; unsigned int Bit40 : 1;\n')
+
+SRC = open(FILE, encoding='utf-8').read()
+
+
+def at(fn, old, new):
+    s = SRC.index('void MFDInterface::' + fn + '(')
+    e = SRC.index('\n}\n', s)
+    body = SRC[s:e]
+    assert body.count(old) == 1, (fn, old)
+    return (body, body.replace(old, new))
+
+
+T40 = at('Set_Turn_To', 'value.Flags |= 0x40;', 'value.Bit40 = 1;')
+T10 = at('Set_Dist', 'value.Flags |= 0x10;', 'value.Bit10 = 1;')
+T20 = at('Set_ETA', 'value.Flags |= 0x20;', 'value.Bit20 = 1;')
+SD = at('Set_Same_Dir', 'value.Flags = (value.Flags & ~4) | 0x40;', 'value.IsInt = 0; value.Bit40 = 1;')
+SD2 = at('Set_Same_Dir', 'value.Flags = (value.Flags & ~4) | 0x40;', 'value.Bit40 = 1; value.IsInt = 0;')
+
+FORMS = {
+    't20_t40': [HDR, T20, T40],
+    't10_t40': [HDR, T10, T40],
+    't10_t20_t40_sd2': [HDR, AT10, AT20, AT40, SD2] if False else [HDR, T10, T20, T40, SD2],
+    'hdr': [HDR],
+    't40': [HDR, T40],
+    't10': [HDR, T10],
+    't20': [HDR, T20],
+    'sd': [HDR, SD],
+    'sd2': [HDR, SD2],
+    't40_sd': [HDR, T40, SD],
+    't10_t20_t40': [HDR, T10, T20, T40],
+    'all': [HDR, T10, T20, T40, SD],
+}

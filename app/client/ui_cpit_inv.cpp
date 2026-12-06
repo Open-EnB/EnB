@@ -101,7 +101,7 @@ void CockpitInventoryInterface::One_Time()
 	RefCountPtr<RenderObjClass> robj = Create_Peek(Mesh->Peek_Object());
 	FAIL_IF(!robj) return;
 	Create_Slots(robj.Peek(), "PSI09A.s%02d", 8);
-	Unknown0D8 = new ButtonGadgetClass(Mesh, "X_SPECIALS", 0x55, 3);
+	Unknown0D8 = new ButtonGadgetClass(Mesh, "X_SPECIALS", GadgetClass::LEFTPRESS | GadgetClass::LEFTRELEASE | GadgetClass::RIGHTPRESS | GadgetClass::RIGHTRELEASE, 3);
 	GadgetClass::Set_Tooltip(Unknown0D8, "UI_CPIT", "X_SPECIALS");
 	Unknown64.Unknown_6870E0(Unknown0D8, 9, View, 1, 0);
 	Slider = new GadgetInvSlider(this, NULL);

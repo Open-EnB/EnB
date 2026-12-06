@@ -31,7 +31,7 @@ void Unknown_812390(RenderObjClass *robj, std::vector<ColorizationRegionStruct> 
 // The decals by slot (0x18 bytes each, 16 slots: DecalStruct's layout, the slot in +0x00, 0x7FFFFFF in +0x04 for none)
 #define MAX_NUM_DECAL_SLOTS 16	// NAME 2 builder: the FAIL_IF's 'slot_id >= MAX_NUM_DECAL_SLOTS'
 
-static void Unknown_Assign(Unknown619280Class &d, const Unknown619280Class &s) { d = s; }	// device (D302): inline-helper, holds 0x80EAF0 0x75DA20 0x812390	// (inline: 0x80EAF0 calls operator= 0x75DA20 out of line one layer down)  // NAME 1 [d 1, s 1]: neutral (D10)
+
 // A mesh named '[prefix.]decalNN' gets slot NN's material (an empty slot's from the library, else the slot's decal
 // tinted by its colour): the mesh made unique, its passes, two texture stages, shader and vertex material replaced and
 // its material info rebuilt; anything else recurses over its sub-objects
@@ -60,7 +60,7 @@ static void (Unknown_80EAF0)(RenderObjClass *robj, DecalStruct *slots, DecalLibr
 				slot_id = MAX_NUM_DECAL_SLOTS - 1;
 			}
 			Unknown619280Class mat_desc;
-			Unknown_Assign(mat_desc, decal_ini->DefaultMaterial);
+			decal_ini->Get_Default_Material(&mat_desc);	// the library's inline (operator= 0x75DA20 out of line one layer down)
 			if (slots[slot_id].Unknown04 != 0x7FFFFFF) {
 				decal_ini->Get_Decal_Material(slots[slot_id].Unknown04, slots[slot_id].Unknown08, &mat_desc);
 			}
@@ -339,12 +339,12 @@ void Unknown_80FCE0(RenderObjClass *robj, std::vector<ColorizationRegionStruct> 
 	Unknown_80FD10(robj, regions, env_maps->Unknown10, skin);
 }
 
-static float Clamp_01(float value)	// NAME 3 agree qwen+sonnet; was Unknown_Clamp01: neutral (D10): inline in 0x80E8C0
-{
-	if (value < 0.0f) return 0.0f;
-	if (value > 1.0f) return 1.0f;
-	return value;
-}
+
+
+
+
+
+
 
 
 
@@ -435,10 +435,10 @@ void Unknown_80E8C0(RenderObjClass *model, std::vector<DecalStruct> &decals, Dec
 		}
 		slots[slot] = decals[i];
 		slots[slot].Unknown00 = slot;
-		slots[slot].Unknown08.X = Clamp_01(slots[slot].Unknown08.X);
-		slots[slot].Unknown08.Y = Clamp_01(slots[slot].Unknown08.Y);
-		slots[slot].Unknown08.Z = Clamp_01(slots[slot].Unknown08.Z);
-		slots[slot].Unknown08.W = Clamp_01(slots[slot].Unknown08.W);
+		slots[slot].Unknown08.X = WWMath::Clamp(slots[slot].Unknown08.X);
+		slots[slot].Unknown08.Y = WWMath::Clamp(slots[slot].Unknown08.Y);
+		slots[slot].Unknown08.Z = WWMath::Clamp(slots[slot].Unknown08.Z);
+		slots[slot].Unknown08.W = WWMath::Clamp(slots[slot].Unknown08.W);
 	}
 	Unknown_80EAF0(model, slots, decal_ini);
 }
@@ -525,7 +525,7 @@ void Play_State_Animation(RenderObjClass *robj, int state, float fraction)	// NA
 		char anim_name[512];
 		_snprintf(anim_name, sizeof(anim_name), "%s.%s-%d", name, name, state);
 		RefCountPtr<HAnimClass> anim = Create_Get(WW3DAssetManager::Get_Instance()->Get_HAnim(anim_name));
-		if (anim) robj->Set_Animation(anim.Peek(), (anim->Get_Num_Frames() - 1) * fraction, 2);
+		if (anim) robj->Set_Animation(anim.Peek(), (anim->Get_Num_Frames() - 1) * fraction, RenderObjClass::ANIM_MODE_ONCE);
 	}
 	int subs = robj->Get_Num_Sub_Objects();
 	for (int i = 0; i < subs; i++) { RefCountPtr<RenderObjClass> sub = Create_Get(robj->Get_Sub_Object(i)); Play_State_Animation(sub.Peek(), state, fraction); }
@@ -722,7 +722,7 @@ int Update_Damage_Particles(RenderObjClass *robj, int *levels, int hull_level, C
 							RefCountPtr<HAnimClass> anim = Create_Get(AssetManager->Get_HAnim("dam01_02a.dam01_02a-1"));
 							if (anim) {
 								float frame = (float)Unknown_BDADC8(0, anim->Get_Num_Frames() - 1);
-								damage->Set_Animation(anim.Peek(), frame, 1);
+								damage->Set_Animation(anim.Peek(), frame, RenderObjClass::ANIM_MODE_LOOP);
 							}
 							robj->Add_Sub_Object_To_Bone(damage.Peek(), i);
 						}
@@ -735,7 +735,7 @@ int Update_Damage_Particles(RenderObjClass *robj, int *levels, int hull_level, C
 						RefCountPtr<HAnimClass> anim = Create_Get(AssetManager->Get_HAnim("dam01_01a.dam01_01a-1"));
 						if (anim) {
 							float frame = (float)Unknown_BDADC8(0, anim->Get_Num_Frames() - 1);
-							damage->Set_Animation(anim.Peek(), frame, 1);
+							damage->Set_Animation(anim.Peek(), frame, RenderObjClass::ANIM_MODE_LOOP);
 						}
 						robj->Add_Sub_Object_To_Bone(damage.Peek(), i);
 					}

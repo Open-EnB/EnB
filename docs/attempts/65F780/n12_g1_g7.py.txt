@@ -1,0 +1,454 @@
+# ===== .work/N12/g1.py =====
+HYPOTHESIS = ('N12 0x65F780 batch 1 (lever: N6 2026-12-05, a test the client repeats in several arms written once as an '
+              'inline helper with by-value parameters, gutter_data 0x7B63C0): keys 1 and 2 run the same down / up test '
+              'with other bits; one helper with the flags (or the up bit) and the two bits by value')
+FILE = 'app/client/gadget.cpp'
+SYMBOL = 'GadgetClass::Process_Input'
+ADDRESS = 0x65F780
+
+ARMS = ("\t\tif (event.Key == 1) {\n"
+        "\t\t\tif (!(event.Flags & 0x1000)) { mask |= 1; }\n"
+        "\t\t\tif (event.Flags & 0x1000) { mask |= 4; }\t// (the client tests Up twice)\n"
+        "\t\t} else if (event.Key == 2) {\n"
+        "\t\t\tif (!(event.Flags & 0x1000)) { mask |= 0x10; }\n"
+        "\t\t\tif (event.Flags & 0x1000) { mask |= 0x40; }\n"
+        "\t\t}\n")
+ANCHOR = "}\n\n// NOT EXACT 0x65F780"
+
+
+def form(helper, call1, call2):
+    arms = ("\t\tif (event.Key == 1) {\n"
+            "\t\t\t" + call1 + "\n\n"
+            "\t\t} else if (event.Key == 2) {\n"
+            "\t\t\t" + call2 + "\n\n"
+            "\t\t}\n")
+    return [(ANCHOR, "}\n" + helper + "\n// NOT EXACT 0x65F780"), (ARMS, arms)]
+
+
+T = '{ if (!(%s & 0x1000)) { %s } if (%s & 0x1000) { %s } %s}'
+H = {}
+# flags by value, bits by value, result returned
+H['us_ret'] = ('static inline unsigned int Button_Bits(unsigned short flags, unsigned int down, unsigned int up) '
+               '{ unsigned int bits = 0; if (!(flags & 0x1000)) { bits |= down; } if (flags & 0x1000) { bits |= up; } return(bits); }',
+               'mask |= Button_Bits(event.Flags, 1, 4);', 'mask |= Button_Bits(event.Flags, 0x10, 0x40);')
+H['us_ret_asg'] = (H['us_ret'][0], 'mask = Button_Bits(event.Flags, 1, 4);', 'mask = Button_Bits(event.Flags, 0x10, 0x40);')
+H['int_ret'] = (H['us_ret'][0].replace('unsigned short flags', 'int flags'), H['us_ret'][1], H['us_ret'][2])
+H['ui_ret'] = (H['us_ret'][0].replace('unsigned short flags', 'unsigned int flags'), H['us_ret'][1], H['us_ret'][2])
+# mask by value in and out
+H['mask_val'] = ('static inline unsigned int Add_Button(unsigned int mask, unsigned short flags, unsigned int down, unsigned int up) '
+                 '{ if (!(flags & 0x1000)) { mask |= down; } if (flags & 0x1000) { mask |= up; } return(mask); }',
+                 'mask = Add_Button(mask, event.Flags, 1, 4);', 'mask = Add_Button(mask, event.Flags, 0x10, 0x40);')
+# mask by reference, flags and bits by value
+H['mask_ref'] = ('static inline void Add_Button(unsigned int &mask, unsigned short flags, unsigned int down, unsigned int up) '
+                 '{ if (!(flags & 0x1000)) { mask |= down; } if (flags & 0x1000) { mask |= up; } }',
+                 'Add_Button(mask, event.Flags, 1, 4);', 'Add_Button(mask, event.Flags, 0x10, 0x40);')
+# the event by const reference, the bits by value
+H['ev_ref'] = ('static inline unsigned int Button_Bits(const KernelEventClass &event, unsigned int down, unsigned int up) '
+               '{ unsigned int bits = 0; if (!(event.Flags & 0x1000)) { bits |= down; } if (event.Flags & 0x1000) { bits |= up; } return(bits); }',
+               'mask |= Button_Bits(event, 1, 4);', 'mask |= Button_Bits(event, 0x10, 0x40);')
+H['ev_ref_up'] = ('static inline unsigned int Button_Bits(const KernelEventClass &event, unsigned int down, unsigned int up) '
+                  '{ unsigned int bits = 0; if (!event.Up) { bits |= down; } if (event.Up) { bits |= up; } return(bits); }',
+                  'mask |= Button_Bits(event, 1, 4);', 'mask |= Button_Bits(event, 0x10, 0x40);')
+# the up bit by value
+H['up_us'] = ('static inline unsigned int Button_Bits(unsigned short up_bit, unsigned int down, unsigned int up) '
+              '{ unsigned int bits = 0; if (!up_bit) { bits |= down; } if (up_bit) { bits |= up; } return(bits); }',
+              'mask |= Button_Bits(event.Flags & 0x1000, 1, 4);', 'mask |= Button_Bits(event.Flags & 0x1000, 0x10, 0x40);')
+H['up_bool'] = ('static inline unsigned int Button_Bits(bool released, unsigned int down, unsigned int up) '
+                '{ unsigned int bits = 0; if (!released) { bits |= down; } if (released) { bits |= up; } return(bits); }',
+                'mask |= Button_Bits(event.Is_Up(), 1, 4);', 'mask |= Button_Bits(event.Is_Up(), 0x10, 0x40);')
+H['up_bool_and'] = (H['up_bool'][0], 'mask |= Button_Bits((event.Flags & 0x1000) != 0, 1, 4);',
+                    'mask |= Button_Bits((event.Flags & 0x1000) != 0, 0x10, 0x40);')
+H['up_int'] = (H['up_us'][0].replace('unsigned short up_bit', 'int up_bit'), H['up_us'][1], H['up_us'][2])
+# the event by value
+H['ev_val'] = (H['ev_ref'][0].replace('const KernelEventClass &event', 'KernelEventClass event'), H['ev_ref'][1], H['ev_ref'][2])
+# flags by value, the two tests as else (one test) for control
+H['us_else'] = ('static inline unsigned int Button_Bits(unsigned short flags, unsigned int down, unsigned int up) '
+                '{ if (!(flags & 0x1000)) { return(down); } return(up); }',
+                'mask |= Button_Bits(event.Flags, 1, 4);', 'mask |= Button_Bits(event.Flags, 0x10, 0x40);')
+
+FORMS = {k: form(*v) for k, v in H.items()}
+# ===== .work/N12/g2.py =====
+HYPOTHESIS = ('N12 0x65F780 batch 2 (lever: N6 2026-12-05 by-value inline parameters; FB6 0x43BAC8: VC6 keeps a repeated '
+              'compare when the two tests are different trees that meet only after copy propagation): each Up test '
+              'through its own inline call with the flags by value, so each test reads its own parameter copy; the '
+              'kept tail (K) and the else-if wheel tail (N: the client tests 0x101 / 0x102 only after key 2)')
+FILE = 'app/client/gadget.cpp'
+SYMBOL = 'GadgetClass::Process_Input'
+ADDRESS = 0x65F780
+
+BASE = ("\t\tif (event.Key == 1) {\n"
+        "\t\t\tif (!(event.Flags & 0x1000)) { mask |= 1; }\n"
+        "\t\t\tif (event.Flags & 0x1000) { mask |= 4; }\t// (the client tests Up twice)\n"
+        "\t\t} else if (event.Key == 2) {\n"
+        "\t\t\tif (!(event.Flags & 0x1000)) { mask |= 0x10; }\n"
+        "\t\t\tif (event.Flags & 0x1000) { mask |= 0x40; }\n"
+        "\t\t}\n"
+        "\t\tif (mask == 0) {\n"
+        "\t\t\tif (event.Key == 0x101 || event.Key == 0x102) {\n"
+        "\t\t\t\tmask = 0x1000;\n"
+        "\t\t\t} else { mask = 0x100; }\n"
+        "\t\t}\n")
+ANCHOR = "}\n\n// NOT EXACT 0x65F780"
+
+TAIL_K = ("\t\t}\n"
+          "\t\tif (mask == 0) {\n"
+          "\t\t\tif (event.Key == 0x101 || event.Key == 0x102) {\n"
+          "\t\t\t\tmask = 0x1000;\n"
+          "\t\t\t} else { mask = 0x100; }\n"
+          "\t\t}\n")
+TAIL_N = ("\t\t} else if (event.Key == 0x101 || event.Key == 0x102) {\n"
+          "\t\t\tmask = 0x1000;\n"
+          "\t\t}\n"
+          "\t\tif (mask == 0) {\n"
+          "\t\t\tmask = 0x100;\n"
+          "\t\t}\n")
+
+HELPERS = {
+    # one helper per test, the flags by value: a parameter copy per call
+    'down_up': ('static inline bool Is_Pressed(unsigned short flags) { return(!(flags & 0x1000)); } '
+                'static inline bool Is_Released(unsigned short flags) { return((flags & 0x1000) != 0); }',
+                'if (Is_Pressed(event.Flags)) { mask |= %(d)s; }', 'if (Is_Released(event.Flags)) { mask |= %(u)s; }'),
+    'int_bit': ('static inline int Up_Bit(unsigned short flags) { return(flags & 0x1000); }',
+                'if (!Up_Bit(event.Flags)) { mask |= %(d)s; }', 'if (Up_Bit(event.Flags)) { mask |= %(u)s; }'),
+    'us_bit': ('static inline unsigned short Up_Bit(unsigned short flags) { return(flags & 0x1000); }',
+               'if (!Up_Bit(event.Flags)) { mask |= %(d)s; }', 'if (Up_Bit(event.Flags)) { mask |= %(u)s; }'),
+    'add_ref': ('static inline void Add_Down(unsigned int &mask, unsigned short flags, unsigned int bit) '
+                '{ if (!(flags & 0x1000)) { mask |= bit; } } '
+                'static inline void Add_Up(unsigned int &mask, unsigned short flags, unsigned int bit) '
+                '{ if (flags & 0x1000) { mask |= bit; } }',
+                'Add_Down(mask, event.Flags, %(d)s);', 'Add_Up(mask, event.Flags, %(u)s);'),
+    'add_val': ('static inline unsigned int Add_Down(unsigned int mask, unsigned short flags, unsigned int bit) '
+                '{ if (!(flags & 0x1000)) { mask |= bit; } return(mask); } '
+                'static inline unsigned int Add_Up(unsigned int mask, unsigned short flags, unsigned int bit) '
+                '{ if (flags & 0x1000) { mask |= bit; } return(mask); }',
+                'mask = Add_Down(mask, event.Flags, %(d)s);', 'mask = Add_Up(mask, event.Flags, %(u)s);'),
+    # the first test written out, the second through the by-value helper (and the reverse)
+    'up_only': ('static inline void Add_Up(unsigned int &mask, unsigned short flags, unsigned int bit) '
+                '{ if (flags & 0x1000) { mask |= bit; } }',
+                'if (!(event.Flags & 0x1000)) { mask |= %(d)s; }', 'Add_Up(mask, event.Flags, %(u)s);'),
+    'down_only': ('static inline void Add_Down(unsigned int &mask, unsigned short flags, unsigned int bit) '
+                  '{ if (!(flags & 0x1000)) { mask |= bit; } }',
+                  'Add_Down(mask, event.Flags, %(d)s);', 'if (event.Flags & 0x1000) { mask |= %(u)s; }'),
+    'up_only_val': ('static inline unsigned int Add_Up(unsigned int mask, unsigned short flags, unsigned int bit) '
+                    '{ if (flags & 0x1000) { mask |= bit; } return(mask); }',
+                    'if (!(event.Flags & 0x1000)) { mask |= %(d)s; }', 'mask = Add_Up(mask, event.Flags, %(u)s);'),
+    # the event by value per call
+    'ev_val': ('static inline bool Is_Released(KernelEventClass e) { return((e.Flags & 0x1000) != 0); }',
+               'if (!Is_Released(event)) { mask |= %(d)s; }', 'if (Is_Released(event)) { mask |= %(u)s; }'),
+}
+
+
+def form(helper, t1, t2, tail):
+    s = ("\t\tif (event.Key == 1) {\n"
+         "\t\t\t" + t1 % {'d': '1', 'u': '4'} + "\n"
+         "\t\t\t" + t2 % {'d': '1', 'u': '4'} + "\n"
+         "\t\t} else if (event.Key == 2) {\n"
+         "\t\t\t" + t1 % {'d': '0x10', 'u': '0x40'} + "\n"
+         "\t\t\t" + t2 % {'d': '0x10', 'u': '0x40'} + "\n")
+    s += TAIL_K if tail == 'K' else TAIL_N
+    assert s.count('\n') == BASE.count('\n')
+    return [(ANCHOR, "}\n" + helper + "\n// NOT EXACT 0x65F780"), (BASE, s)]
+
+
+FORMS = {}
+for k, v in HELPERS.items():
+    for t in 'KN':
+        FORMS['%s_%s' % (k, t)] = form(v[0], v[1], v[2], t)
+# the else-if tail alone (W11a's chain3) as a reference
+FORMS['plain_N'] = [(BASE, BASE[:BASE.index("\t\t}\n\t\tif (mask == 0)")] + TAIL_N)]
+# ===== .work/N12/g3.py =====
+HYPOTHESIS = ('N12 0x65F780 batch 3 (lever: N6 2026-12-05, the same test repeated per arm; the source family: Westwood '
+              'GadgetClass::Input of C&C / Red Alert, whose flags are this mask bit for bit (LEFTPRESS 1, LEFTHELD 2, '
+              'LEFTRELEASE 4, LEFTUP 8, RIGHT* 0x10-0x80, KEYBOARD 0x100), sets each button bit in its own if testing '
+              'the key and the release bit together (if (key == KN_LMOUSE) flags |= LEFTPRESS; ... '
+              'if (key && !flags) flags |= KEYBOARD). Each Up test then sits behind its own key test, so VC6 threads '
+              'the key and keeps the second cmp ax,bp, and the wheel test is reached only for keys other than 1 / 2')
+FILE = 'app/client/gadget.cpp'
+SYMBOL = 'GadgetClass::Process_Input'
+ADDRESS = 0x65F780
+
+BASE = ("\t\tif (event.Key == 1) {\n"
+        "\t\t\tif (!(event.Flags & 0x1000)) { mask |= 1; }\n"
+        "\t\t\tif (event.Flags & 0x1000) { mask |= 4; }\t// (the client tests Up twice)\n"
+        "\t\t} else if (event.Key == 2) {\n"
+        "\t\t\tif (!(event.Flags & 0x1000)) { mask |= 0x10; }\n"
+        "\t\t\tif (event.Flags & 0x1000) { mask |= 0x40; }\n"
+        "\t\t}\n"
+        "\t\tif (mask == 0) {\n"
+        "\t\t\tif (event.Key == 0x101 || event.Key == 0x102) {\n"
+        "\t\t\t\tmask = 0x1000;\n"
+        "\t\t\t} else { mask = 0x100; }\n"
+        "\t\t}\n")
+N = BASE.count('\n')
+
+DOWN = '!(event.Flags & 0x1000)'
+UP = '(event.Flags & 0x1000)'
+DOWN_B = '!event.Up'
+UP_B = 'event.Up'
+
+
+def lines(*ls):
+    s = ''.join('\t\t' + l + '\n' for l in ls)
+    assert s.count('\n') <= N, s
+    return s + '\n' * (N - s.count('\n'))
+
+
+def bits(order, down, up):
+    t = {
+        'l_dn': 'if (event.Key == 1 && %s) { mask |= 1; }' % down,
+        'r_dn': 'if (event.Key == 2 && %s) { mask |= 0x10; }' % down,
+        'l_up': 'if (event.Key == 1 && %s) { mask |= 4; }' % up,
+        'r_up': 'if (event.Key == 2 && %s) { mask |= 0x40; }' % up,
+    }
+    return [t[k] for k in order]
+
+
+RA = ('l_dn', 'r_dn', 'l_up', 'r_up')
+PER = ('l_dn', 'l_up', 'r_dn', 'r_up')
+WHEEL_OR = 'if (event.Key == 0x101 || event.Key == 0x102) { mask |= 0x1000; }'
+WHEEL_EQ = 'if (event.Key == 0x101 || event.Key == 0x102) { mask = 0x1000; }'
+KB_Z = 'if (mask == 0) { mask = 0x100; }'
+KB_NOT = 'if (!mask) { mask |= 0x100; }'
+KB_KEY = 'if (event.Key && !mask) { mask |= 0x100; }'
+
+FORMS = {}
+for oname, order in (('ra', RA), ('per', PER)):
+    for uname, (d, u) in (('m', (DOWN, UP)), ('b', (DOWN_B, UP_B))):
+        for wname, w in (('or', WHEEL_OR), ('eq', WHEEL_EQ)):
+            for kname, k in (('z', KB_Z), ('key', KB_KEY)):
+                if uname == 'b' and (wname, kname) != ('or', 'z'):
+                    continue
+                FORMS['%s_%s_%s_%s' % (oname, uname, wname, kname)] = [(BASE, lines(*(bits(order, d, u) + [w, k])))]
+# the wheel before the buttons, and the RA order with the KEYBOARD test as !mask
+FORMS['ra_m_wfirst'] = [(BASE, lines(WHEEL_OR, *(bits(RA, DOWN, UP) + [KB_Z])))]
+FORMS['ra_m_or_not'] = [(BASE, lines(*(bits(RA, DOWN, UP) + [WHEEL_OR, KB_NOT])))]
+# nested key tests, the up tests repeated (the key test written once per bit)
+FORMS['ra_nest'] = [(BASE, lines('if (event.Key == 1) { if (%s) { mask |= 1; } }' % DOWN,
+                                 'if (event.Key == 2) { if (%s) { mask |= 0x10; } }' % DOWN,
+                                 'if (event.Key == 1) { if (%s) { mask |= 4; } }' % UP,
+                                 'if (event.Key == 2) { if (%s) { mask |= 0x40; } }' % UP,
+                                 WHEEL_OR, KB_Z))]
+# ===== .work/N12/g4.py =====
+HYPOTHESIS = ('N12 0x65F780 batch 4: batch 3\'s Red Alert form (each button bit in its own if, key and release bit '
+              'together) cut the residue 13 -> 2; left an order-only swap of two reloads after _under\'s insert (manager '
+              'and gadget, 0x65FC79). Forms around it: where the KEYBOARD test and the Shift / Ctrl / Alt tests sit '
+              'against if (key) (Red Alert: if (key && !flags) flags |= KEYBOARD after the key block), the mask\'s type '
+              'and declaration place')
+FILE = 'app/client/gadget.cpp'
+SYMBOL = 'GadgetClass::Process_Input'
+ADDRESS = 0x65F780
+
+BASE = ("\tunsigned int mask = 0;\t// NAME 3 agree qwen+sonnet\n"
+        "\tif (event.Key != 0) {\n"
+        "\t\tif (event.Key == 1) {\n"
+        "\t\t\tif (!(event.Flags & 0x1000)) { mask |= 1; }\n"
+        "\t\t\tif (event.Flags & 0x1000) { mask |= 4; }\t// (the client tests Up twice)\n"
+        "\t\t} else if (event.Key == 2) {\n"
+        "\t\t\tif (!(event.Flags & 0x1000)) { mask |= 0x10; }\n"
+        "\t\t\tif (event.Flags & 0x1000) { mask |= 0x40; }\n"
+        "\t\t}\n"
+        "\t\tif (mask == 0) {\n"
+        "\t\t\tif (event.Key == 0x101 || event.Key == 0x102) {\n"
+        "\t\t\t\tmask = 0x1000;\n"
+        "\t\t\t} else { mask = 0x100; }\n"
+        "\t\t}\n"
+        "\t\tif (event.Is_Shift()) {\n"
+        "\t\t\tmask |= 0x200;\n"
+        "\t\t}\n"
+        "\t\tif (event.Is_Ctrl()) {\n"
+        "\t\t\tmask |= 0x400;\n"
+        "\t\t}\n"
+        "\t\tif ((bool)event.Alt) {\n"
+        "\t\t\tmask |= 0x800;\n"
+        "\t\t}\n"
+        "\t}\n")
+N = BASE.count('\n')
+MASK = "unsigned int mask = 0;\t// NAME 3 agree qwen+sonnet"
+BITS = ["if (event.Key == 1 && !(event.Flags & 0x1000)) { mask |= 1; }",
+        "if (event.Key == 2 && !(event.Flags & 0x1000)) { mask |= 0x10; }",
+        "if (event.Key == 1 && (event.Flags & 0x1000)) { mask |= 4; }",
+        "if (event.Key == 2 && (event.Flags & 0x1000)) { mask |= 0x40; }",
+        "if (event.Key == 0x101 || event.Key == 0x102) { mask |= 0x1000; }"]
+MODS = ["if (event.Is_Shift()) { mask |= 0x200; }",
+        "if (event.Is_Ctrl()) { mask |= 0x400; }",
+        "if ((bool)event.Alt) { mask |= 0x800; }"]
+
+
+def body(rows):
+    s = ''.join('\t' * d + l + '\n' for d, l in rows)
+    assert s.count('\n') <= N, s
+    return s + '\n' * (N - s.count('\n'))
+
+
+def ra(mask=MASK, kb='in', mods='in', key='event.Key != 0'):
+    rows = [(1, mask), (1, 'if (%s) {' % key)] + [(2, b) for b in BITS]
+    if kb == 'in':
+        rows += [(2, 'if (mask == 0) { mask = 0x100; }')]
+        if mods == 'in':
+            rows += [(2, m) for m in MODS] + [(1, '}')]
+        else:
+            rows += [(1, '}'), (1, 'if (%s) {' % key)] + [(2, m) for m in MODS] + [(1, '}')]
+    else:
+        rows += [(1, '}'), (1, 'if (event.Key && !mask) { mask |= 0x100; }')]
+        if mods == 'block':
+            rows += [(1, 'if (%s) {' % key)] + [(2, m) for m in MODS] + [(1, '}')]
+        else:
+            rows += [(1, m.replace('if (', 'if (event.Key && ')) for m in MODS]
+    return [(BASE, body(rows))]
+
+
+FORMS = {
+    'ra': ra(),
+    'ra_key': ra(key='event.Key'),
+    'kb_out_block': ra(kb='out', mods='block'),
+    'kb_out_and': ra(kb='out', mods='and'),
+    'mods_block': ra(mods='block'),
+    'int_mask': ra(mask='int mask = 0;'),
+    'ul_mask': ra(mask='unsigned long mask = 0;'),
+    'us_mask': ra(mask='unsigned short mask = 0;'),
+    'unsigned_mask': ra(mask='unsigned mask = 0;'),
+}
+# flat: no key block at all (key 0 matches no bit)
+_flat = [(1, MASK)] + [(1, b) for b in BITS] + [(1, 'if (event.Key && !mask) { mask |= 0x100; }')] + \
+        [(1, 'if (event.Key) {')] + [(2, m) for m in MODS] + [(1, '}')]
+FORMS['flat_block'] = [(BASE, body(_flat))]
+# the mask declared at the top of the function (Red Alert declares flags with the other locals)
+FORMS['mask_top'] = [(BASE, ra()[0][1].replace(MASK, 'mask = 0;', 1)),
+                     ("\tLastEventGadget = NULL;\n", "\tunsigned int mask;\tLastEventGadget = NULL;\n")]
+# ===== .work/N12/g5.py =====
+HYPOTHESIS = ('N12 0x65F780 batch 5 (tree = batch 3\'s Red Alert form, residue 2): the order-only swap is the two reloads '
+              'after the inlined Stop_Flashing\'s emit (client: manager into esi, then handled into edi). VC6 reloads by '
+              'its variable ranking, which the new mask code moved: forms that change the ranks of handled / gadget / '
+              'manager with real uses (the flash calls through handled, as the client\'s own handled = gadget copy in '
+              'edi suggests) and the declaration order of the loop\'s locals')
+FILE = 'app/client/gadget.cpp'
+SYMBOL = 'GadgetClass::Process_Input'
+ADDRESS = 0x65F780
+
+FL = ("\t\t\t\t\t\tif (gadget->Flash) {\n"
+      "\t\t\t\t\t\t\tgadget->Stop_Flashing();\n"
+      "\t\t\t\t\t\t} else {\n"
+      "\t\t\t\t\t\t\tgadget->Start_Flashing(false, NULL);\n"
+      "\t\t\t\t\t\t}\n")
+
+
+def fl(a, b, c):
+    return [(FL, FL.replace('gadget->Flash', a + '->Flash').replace('gadget->Stop', b + '->Stop')
+             .replace('gadget->Start', c + '->Start'))]
+
+
+DECL = ("\tGadgetClass *handled = NULL;\n"
+        "\tbool over = false;\n"
+        "\tbool front = false;\n"
+        "\tGadgetClass *held = NULL;\n"
+        "\tGadgetClass **sticky = NULL;\n")
+D = {'handled': "\tGadgetClass *handled = NULL;\n", 'over': "\tbool over = false;\n", 'front': "\tbool front = false;\n",
+     'held': "\tGadgetClass *held = NULL;\n", 'sticky': "\tGadgetClass **sticky = NULL;\n"}
+
+
+def decl(*order):
+    return [(DECL, ''.join(D[k] for k in order))]
+
+
+FORMS = {
+    'fl_hhh': fl('handled', 'handled', 'handled'),
+    'fl_ghh': fl('gadget', 'handled', 'handled'),
+    'fl_hgg': fl('handled', 'gadget', 'gadget'),
+    'fl_ghg': fl('gadget', 'handled', 'gadget'),
+    'fl_hhg': fl('handled', 'handled', 'gadget'),
+    'd_held_first': decl('held', 'handled', 'over', 'front', 'sticky'),
+    'd_sticky_first': decl('sticky', 'handled', 'over', 'front', 'held'),
+    'd_over_front_first': decl('over', 'front', 'handled', 'held', 'sticky'),
+    'd_held_sticky_first': decl('held', 'sticky', 'handled', 'over', 'front'),
+    'd_handled_last': decl('over', 'front', 'held', 'sticky', 'handled'),
+    'd_handled_held': decl('handled', 'held', 'over', 'front', 'sticky'),
+}
+# ===== .work/N12/g6.py =====
+HYPOTHESIS = ('N12 0x65F780 batch 6 (tree = Red Alert form, residue 2, order-only reload swap after the inlined '
+              'Stop_Flashing): Red Alert\'s Input reads the key into a local (KeyNumType key) and tests each key in its '
+              'own if; forms: the key as a local, the wheel keys as two ifs, the flash guard on gadget, the button test '
+              'with !key')
+FILE = 'app/client/gadget.cpp'
+SYMBOL = 'GadgetClass::Process_Input'
+ADDRESS = 0x65F780
+
+MASKBLK = ("\tunsigned int mask = 0;\t// NAME 3 agree qwen+sonnet\n"
+           "\tif (event.Key != 0) {\n"
+           "\t\tif (event.Key == 1 && !(event.Flags & 0x1000)) { mask |= 1; }\n"
+           "\t\tif (event.Key == 2 && !(event.Flags & 0x1000)) { mask |= 0x10; }\n"
+           "\t\tif (event.Key == 1 && (event.Flags & 0x1000)) { mask |= 4; }\n"
+           "\t\tif (event.Key == 2 && (event.Flags & 0x1000)) { mask |= 0x40; }\n"
+           "\t\tif (event.Key == 0x101 || event.Key == 0x102) { mask |= 0x1000; }\n"
+           "\t\tif (mask == 0) { mask = 0x100; }\n"
+           "\n")
+BTN = "\tif (event.Key == 0 || event.Key == 1 || event.Key == 2 || event.Key == 0x10 || event.Key == 0x11 || event.Key == 0x12) {\n"
+WHEEL = "\t\tif (event.Key == 0x101 || event.Key == 0x102) { mask |= 0x1000; }\n"
+WHEEL2 = ("\t\tif (event.Key == 0x101) { mask |= 0x1000; }\n"
+          "\t\tif (event.Key == 0x102) { mask |= 0x1000; }\n")
+IFH = ("\t\t\t\t\thandled = gadget;\n"
+       "\t\t\t\t\tif (handled) {\n")
+
+
+def keyloc(t, btn=True):
+    m = MASKBLK.replace("\tunsigned int mask = 0;\t// NAME 3 agree qwen+sonnet\n",
+                        "\tunsigned int mask = 0;\t// NAME 3 agree qwen+sonnet\n\t%s key = event.Key;\n" % t)
+    m = m.replace('event.Key', 'key').replace('key = key;', 'key = event.Key;')
+    m = m[:-1]  # drop the trailing blank line: the declaration took it
+    out = [(MASKBLK, m)]
+    if btn:
+        out.append((BTN, BTN.replace('event.Key', 'key')))
+    return out
+
+
+FORMS = {
+    'if_gadget': [(IFH, IFH.replace('if (handled)', 'if (gadget)'))],
+    'wheel2': [(WHEEL + "\t\tif (mask == 0) { mask = 0x100; }\n\n",
+                WHEEL2 + "\t\tif (mask == 0) { mask = 0x100; }\n")],
+    'btn_not': [(BTN, BTN.replace('event.Key == 0 ||', '!event.Key ||'))],
+    'key_us': keyloc('unsigned short'),
+    'key_us_mask': keyloc('unsigned short', False),
+    'key_int': keyloc('int'),
+    'key_ui': keyloc('unsigned int'),
+}
+FORMS['wheel2_if_gadget'] = FORMS['wheel2'] + FORMS['if_gadget']
+# ===== .work/N12/g7.py =====
+HYPOTHESIS = ('N12 0x65F780 batch 7 (tree = Red Alert form, residue 2, order-only reload swap after the inlined '
+              'Stop_Flashing; the old form had that order right): the old form\'s wheel / KEYBOARD tail on the new '
+              'button bits (VC6 threads the mask == 0 test on every path, so the mask code can stay exact while the '
+              'block / temp numbering moves back), and other spellings of the tail')
+FILE = 'app/client/gadget.cpp'
+SYMBOL = 'GadgetClass::Process_Input'
+ADDRESS = 0x65F780
+
+TAIL = ("\t\tif (event.Key == 0x101 || event.Key == 0x102) { mask |= 0x1000; }\n"
+        "\t\tif (mask == 0) { mask = 0x100; }\n"
+        "\n")
+W = '(event.Key == 0x101 || event.Key == 0x102)'
+BITS = ("\t\tif (event.Key == 1 && !(event.Flags & 0x1000)) { mask |= 1; }\n"
+        "\t\tif (event.Key == 2 && !(event.Flags & 0x1000)) { mask |= 0x10; }\n"
+        "\t\tif (event.Key == 1 && (event.Flags & 0x1000)) { mask |= 4; }\n"
+        "\t\tif (event.Key == 2 && (event.Flags & 0x1000)) { mask |= 0x40; }\n")
+NEST = ("\t\tif (event.Key == 1) { if (!(event.Flags & 0x1000)) { mask |= 1; } }\n"
+        "\t\tif (event.Key == 2) { if (!(event.Flags & 0x1000)) { mask |= 0x10; } }\n"
+        "\t\tif (event.Key == 1) { if (event.Flags & 0x1000) { mask |= 4; } }\n"
+        "\t\tif (event.Key == 2) { if (event.Flags & 0x1000) { mask |= 0x40; } }\n")
+
+
+def t(*ls):
+    s = ''.join('\t\t' + l + '\n' for l in ls)
+    assert s.count('\n') <= 3
+    return s + '\n' * (3 - s.count('\n'))
+
+
+TAILS = {
+    'old': t('if (mask == 0) {', '\tif %s { mask = 0x1000; } else { mask = 0x100; }' % W, '}'),
+    'old_or': t('if (!mask) {', '\tif %s { mask |= 0x1000; } else { mask |= 0x100; }' % W, '}'),
+    'tern': t('if (mask == 0) { mask = %s ? 0x1000 : 0x100; }' % W),
+    'else_kb': t('if %s { mask |= 0x1000; } else if (mask == 0) { mask = 0x100; }' % W),
+    'kb_first': t('if (mask == 0) { mask = 0x100; }', 'if %s { mask = 0x1000; }' % W),
+}
+FORMS = {}
+for k, v in TAILS.items():
+    FORMS[k] = [(TAIL, v)]
+FORMS['nest_old'] = [(BITS + TAIL, NEST + TAILS['old'])]
+FORMS['nest_else_kb'] = [(BITS + TAIL, NEST + TAILS['else_kb'])]

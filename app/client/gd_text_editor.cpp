@@ -26,7 +26,7 @@
 #include "gadget.h"
 // @0x671300
 Unknown_671300Class::Unknown_671300Class(RenderObjClass *robj, int bar_model, const LayerClass &layer, int scroll_x, int scroll_y, int flags) :
-	ButtonGadgetClass(robj, layer, 0x77, flags),
+	ButtonGadgetClass(robj, layer, GadgetClass::LEFTPRESS | GadgetClass::LEFTHELD | GadgetClass::LEFTRELEASE | GadgetClass::RIGHTPRESS | GadgetClass::RIGHTHELD | GadgetClass::RIGHTRELEASE, flags),
 	Unknown64(false), Unknown65(false), MiddleButtonHeld(false), UVController(NULL), ScrollTime(0), Unknown70(0), IsScrolling(false),
 	Unknown78(scroll_x), ScrollV(scroll_y)
 {
@@ -36,7 +36,7 @@ Unknown_671300Class::Unknown_671300Class(RenderObjClass *robj, int bar_model, co
 }
 // @0x671410
 Unknown_671300Class::Unknown_671300Class(RenderObjClass *robj, int bar_model, int scroll_x, int scroll_y, int flags) :
-	ButtonGadgetClass(robj, 0x77, flags),
+	ButtonGadgetClass(robj, GadgetClass::LEFTPRESS | GadgetClass::LEFTHELD | GadgetClass::LEFTRELEASE | GadgetClass::RIGHTPRESS | GadgetClass::RIGHTHELD | GadgetClass::RIGHTRELEASE, flags),
 	Unknown64(false), Unknown65(false), MiddleButtonHeld(false), UVController(NULL), ScrollTime(0), Unknown70(0), IsScrolling(false),
 	Unknown78(scroll_x), ScrollV(scroll_y)
 {
@@ -53,21 +53,21 @@ Unknown_671300Class::~Unknown_671300Class()
 	}
 }
 // @0x671570
-bool Unknown_671300Class::Unknown_2C(KernelEventClass *event, float x, float y, unsigned int mask)
+bool Unknown_671300Class::Action(KernelEventClass *event, float x, float y, unsigned int mask)	// NAME 2 builder [event 2, mask 2, x 2, y 2]; was Unknown_2C
 {
 	if (Is_Enabled()) {
-		if (mask & 0x11) {
-			Unknown_66B770Class::Unknown_2C(event, x, y, mask);
+		if (mask & (LEFTPRESS | RIGHTPRESS)) {
+			Unknown_66B770Class::Action(event, x, y, mask);
 			Unknown64 = true;
 			return true;
 		}
-		if (mask & 0x22) {
-			Unknown_66B770Class::Unknown_2C(event, x, y, mask);
+		if (mask & (LEFTHELD | RIGHTHELD)) {
+			Unknown_66B770Class::Action(event, x, y, mask);
 			Unknown65 = true;
 			return true;
 		}
-		if (mask & 0x44) {
-			Unknown_66B770Class::Unknown_2C(event, x, y, mask);
+		if (mask & (LEFTRELEASE | RIGHTRELEASE)) {
+			Unknown_66B770Class::Action(event, x, y, mask);
 			MiddleButtonHeld = true;
 			return true;
 		}
@@ -117,7 +117,7 @@ void Unknown_671300Class::Unknown_671740(bool on, float speed)
 }
 // @0x671790
 TextEditorGadget::TextEditorGadget(InterfaceMemberClass *iface, const RefCountPtr<RenderObjClass> &model, const char *font, GadgetSlider *slider, int maxlen, const char *text) :  // NAME 2 builder [slider 2]
-	RenderObjGadgetClass(NULL, 0x105),
+	RenderObjGadgetClass(NULL, GadgetClass::LEFTPRESS | GadgetClass::LEFTRELEASE | GadgetClass::KEYBOARD),
 	Unknown60(true),
 	Edit(NULL),
 	Font(font),
@@ -176,7 +176,7 @@ void TextEditorGadget::Change_Render_Obj(RenderObjClass *robj)  // NAME 5 thunk 
 		if (top == NULL) {
 			top = object;
 		}
-		RefCountPtr<FontSys> first = Create_Get(new FontSys(Font.c_str(), top, NULL));
+		RefCountPtr<FontSys> first = Create_NEW(new FontSys(Font.c_str(), top, NULL));	// NAME 2 builder: the first text line
 		Lines.push_back(first);
 		Split->Set_Font(first->Font);
 		float width = 0;
@@ -193,7 +193,7 @@ void TextEditorGadget::Change_Render_Obj(RenderObjClass *robj)  // NAME 5 thunk 
 		float y = 0;
 		first->Set_Offset(0, 0);
 		for (rows--; rows > 0; rows--) {
-			first = Create_Get(new FontSys(Font.c_str(), top, NULL));
+			first = Create_NEW(new FontSys(Font.c_str(), top, NULL));
 			Lines.push_back(first);
 			y -= height;
 			first->Set_Offset(0, y * 480.0f);
@@ -219,9 +219,9 @@ bool TextEditorGadget::Is_Over(float x, float y)
 }
 
 // @0x672120
-bool TextEditorGadget::Unknown_2C(KernelEventClass *event, float x, float y, unsigned int mask)
+bool TextEditorGadget::Action(KernelEventClass *event, float x, float y, unsigned int mask)	// NAME 2 builder [event 2, mask 2, x 2, y 2]; was Unknown_2C
 {
-	if (Unknown_BE5F24 == this) {
+	if (LeftStuckOn == this) {
 		if (SliderHeld) {
 			SliderHeld = false;
 			return true;
@@ -229,7 +229,7 @@ bool TextEditorGadget::Unknown_2C(KernelEventClass *event, float x, float y, uns
 		if (!event->Is_Up()) {
 			SoundLibrary::Play_2D_Sound("fontclick.wav", 2);
 		}
-		if (mask & 0x100) {
+		if (mask & KEYBOARD) {
 			if (!event->Is_Up()) {
 				switch (event->Key) {
 					case 0x26:
@@ -260,21 +260,21 @@ bool TextEditorGadget::Unknown_2C(KernelEventClass *event, float x, float y, uns
 						break;
 				}
 			}
-			GadgetClass::Unknown_2C(event, x, y, mask);
+			GadgetClass::Action(event, x, y, mask);
 			return true;
 		}
-		if (mask & 5) {
-			GadgetClass::Unknown_2C(event, x, y, mask);
+		if (mask & (LEFTPRESS | LEFTRELEASE)) {
+			GadgetClass::Action(event, x, y, mask);
 			if (!RenderObjGadgetClass::Is_Over(x, y) || Unknown_6735A0(x, y)) {
 				Drop_Focus();
-			} else if (mask & 1) {
+			} else if (mask & LEFTPRESS) {
 				Unknown_6732F0(x, y);
 			}
 		}
 		return true;
 	}
-	if (mask & 1) {
-		GadgetClass::Unknown_2C(event, x, y, mask);
+	if (mask & LEFTPRESS) {
+		GadgetClass::Action(event, x, y, mask);
 		SoundLibrary::Play_2D_Sound("fontclick.wav", 2);
 		Unknown_6732F0(x, y);
 		Lines.size();		// device (D302): dead-read x1, holds 0x672120 (Take_Focus's inlined 0x672A60 out of line as in the client; Has_Focus() for the focus tests or Set_First_Text(false) in Take_Focus do not stand for it, D10)
@@ -284,9 +284,9 @@ bool TextEditorGadget::Unknown_2C(KernelEventClass *event, float x, float y, uns
 	return false;
 }
 // @0x6725B0
-bool TextEditorGadget::Unknown_68()
+bool TextEditorGadget::Sticky_Acquire()
 {
-	if (GadgetClass::Unknown_68()) {
+	if (GadgetClass::Sticky_Acquire()) {
 		for (std::vector<RefCountPtr<FontSys> >::iterator it = Lines.begin(); it != Lines.end(); it++) {
 			RefCountPtr<FontSys> line = *it;
 			line->Set_Has_Focus(true);
@@ -297,9 +297,9 @@ bool TextEditorGadget::Unknown_68()
 }
 
 // @0x672680
-void TextEditorGadget::Unknown_6C()
+void TextEditorGadget::Sticky_Release()
 {
-	GadgetClass::Unknown_6C();
+	GadgetClass::Sticky_Release();
 	for (std::vector<RefCountPtr<FontSys> >::iterator it = Lines.begin(); it != Lines.end(); it++) {
 		RefCountPtr<FontSys> line = *it;
 		line->Set_Has_Focus(false);
@@ -413,7 +413,7 @@ void TextEditorGadget::Update_Lines(bool split)
 		}
 		index++;
 	}
-	if (!shown || Unknown_BE5F24 != this) {
+	if (!shown || LeftStuckOn != this) {
 		Cursor->Hide();
 	}
 }
@@ -520,11 +520,11 @@ bool TextEditorGadget::Cursor_End()
 // @0x673150
 void TextEditorGadget::Take_Focus()
 {
-	if (Unknown_BE5F24 != this && Unknown_BE5F24 == NULL) {
-		if ((Unknown_BE5F34 & 0xF) == 0) {
+	if (LeftStuckOn != this && LeftStuckOn == NULL) {
+		if ((Unknown_BE5F34 & (LEFTPRESS | LEFTHELD | LEFTRELEASE | LEFTUP)) == 0) {
 			Unknown_BE5F34 = 1;
 		}
-		Unknown_68();
+		Sticky_Acquire();
 		Unknown_A8 = Unknown_42EE00(true);
 		if (Unknown60) {
 			Edit->Clear();
@@ -538,8 +538,8 @@ void TextEditorGadget::Take_Focus()
 // @0x673240
 void TextEditorGadget::Drop_Focus()
 {
-	if (Unknown_BE5F24 == this) {
-		Unknown_6C();
+	if (LeftStuckOn == this) {
+		Sticky_Release();
 		Unknown_42EE00(Unknown_A8);
 	}
 }
@@ -547,16 +547,16 @@ void TextEditorGadget::Drop_Focus()
 // @0x673280
 bool TextEditorGadget::Has_Focus()
 {
-	return Unknown_BE5F24 == this;
+	return LeftStuckOn == this;
 }
 
 // @0x6732A0
 bool TextEditorGadget::Unknown_6732A0()
 {
-	if (Unknown_BE5F24 != this) {
+	if (LeftStuckOn != this) {
 		Unknown_BE5F34 = 1;
 		Delete();
-		Unknown_68();
+		Sticky_Acquire();
 		Unknown_A8 = Unknown_42EE00(true);
 		return true;
 	}
@@ -587,7 +587,7 @@ void TextEditorGadget::Unknown_6732F0(float x, float y)
 	if (line) {
 		length = strlen(line);
 	}
-	RefCountPtr<FontSys> measure = Create_Get(new FontSys(Font.c_str(), 0, NULL));
+	RefCountPtr<FontSys> measure = Create_NEW(new FontSys(Font.c_str(), 0, NULL));	// NAME 2 builder: a text line used only to measure
 	int column = 0;
 	char buffer[1025];
 	for (int i = 1; i < length; i++) {

@@ -50,7 +50,7 @@ class TextGadgetClass : public GadgetClass  // NAME 5: thunk order A, binary.md 
 public:
 	TextGadgetClass(int length, unsigned int flags, const char *chars);	// 0x6AA000 (two StringEditClass of the length)  // NAME 1 neutral [length 1, flags 1, chars 1, TextGadgetClass 2]: what FontSysEditGadget passes (StringEditClass's)
 	protected: virtual ~TextGadgetClass(); public:										// +0x00 0x6AA140 (deleting 0x6AA110)  // NAME 5: thunk order confirmed, binary.md 5.11
-	virtual bool Unknown_2C(KernelEventClass *event, float x, float y, unsigned int mask);	// +0x2C 0x6AA200 (the keys: tab, enter, escape, the rest to the edit buffer)
+	virtual bool Action(KernelEventClass *event, float x, float y, unsigned int mask);	// +0x2C 0x6AA200 (the keys: tab, enter, escape, the rest to the edit buffer)	// NAME 2 builder [event 2, x 2, y 2, mask 2]; was Unknown_2C
 	virtual bool Is_Over(float x, float y) { return(false); }		// +0x30 0x65C920 (folded)  // NAME 5: thunk order confirmed, binary.md 5.11
 	virtual void Activate(bool on);									// +0x74 0x6AA720 (G_ASSERT '_ActiveUI == this': the input focus)  // NAME 5 thunk confirmed [on 2]; was Unknown_74: NS3 2026-12-04: +0x74 TextGadgetClass / FontSysEditGadget, 2 of 2 members land, chance 9.5e-4 over 1,130 names (joint with the class 5.5e-6)
 
@@ -97,7 +97,7 @@ public:
 	bool Unknown5C;														// +0x5C (the password's: stars)
 	AABoxClass Box;														// +0x60 (the model's named sub-object's bounding box)  // NAME 2: what it holds
 	float Unknown78;													// +0x78 (the text's x inside the box)
-	unsigned int Flags;													// +0x7C (the constructor's)  // NAME 3 agree qwen+sonnet: neutral (D10)
+	unsigned int TextFlags;													// +0x7C (the constructor's)  // NAME 2 builder; was Flags: as RA's EditClass::TextFlags (EDIT.H), so that GadgetClass::Flags stays visible
 };
 
 #endif // __TEXTGADG_H

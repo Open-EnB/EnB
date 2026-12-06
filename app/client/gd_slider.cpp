@@ -12,7 +12,7 @@
 // (byte-exact since +0xD8 / +0xE0..+0xE8 / +0xFC / +0x100 became ints and +0x10C an AABoxClass)
 // @0x66DFC0
 GadgetSlider::GadgetSlider(bool arg, LayerClass *layer) :
-	RenderObjGadgetClass(NULL, 0x1077),
+	RenderObjGadgetClass(NULL, GadgetClass::LEFTPRESS | GadgetClass::LEFTHELD | GadgetClass::LEFTRELEASE | GadgetClass::RIGHTPRESS | GadgetClass::RIGHTHELD | GadgetClass::RIGHTRELEASE | GadgetClass::WHEEL),
 	SliderObject(NULL),
 	MinArrow(NULL),
 	MaxArrow(NULL),
@@ -316,13 +316,13 @@ bool GadgetSlider::Is_Over(float x, float y)
 				HoverPart = 5;
 			}
 		}
-		if (Unknown_BE5F24 == this) {
+		if (LeftStuckOn == this) {
 			return(true);
 		}
-		if (Unknown_BE5F24 == NULL) {
+		if (LeftStuckOn == NULL) {
 			return(true);
 		}
-		if (!Unknown_BE5F24->As_SlotDataGadget()) {
+		if (!LeftStuckOn->As_SlotDataGadget()) {
 			return(true);
 		}
 		if (Unknown_B8D444 + LastMoveTicks >= now) {
@@ -414,14 +414,14 @@ bool GadgetSlider::Is_Over(float x, float y)
 // @0x66F330
 // The body inside `if (Is_Enabled())` with one return(false) after it: the failed test jumps into
 // the assert path's epilogue, as in the client (an early return(false) keeps its own epilogue).
-bool GadgetSlider::Unknown_2C(KernelEventClass *event, float x, float y, unsigned int mask)
+bool GadgetSlider::Action(KernelEventClass *event, float x, float y, unsigned int mask)	// NAME 2 builder [event 2, x 2, y 2, mask 2]; was Unknown_2C
 {
 	if (Is_Enabled()) {
 		unsigned int now = Get_Milliseconds();
 		int delay = Unknown_B8D434;
-		if (mask & 0x11) {
-			GadgetClass::Unknown_2C(event, x, y, mask);
-			Unknown_68();
+		if (mask & (LEFTPRESS | RIGHTPRESS)) {
+			GadgetClass::Action(event, x, y, mask);
+			Sticky_Acquire();
 			delay = Unknown_B8D430;
 			PressedPart = HoverPart;
 			UnknownFC = now;
@@ -448,10 +448,10 @@ bool GadgetSlider::Unknown_2C(KernelEventClass *event, float x, float y, unsigne
 				Vector3 color = Unknown_9C();
 				Unknown_496110(PressedObject.Peek(), color.X, color.Y, color.Z);
 			}
-		} else if (Unknown_BE5F24 == this ? true : Unknown_BE5F28 == this) {
-			if (mask & 0x44) {
-				GadgetClass::Unknown_2C(event, x, y, mask);
-				Unknown_6C();
+		} else if (LeftStuckOn == this ? true : RightStuckOn == this) {
+			if (mask & (LEFTRELEASE | RIGHTRELEASE)) {
+				GadgetClass::Action(event, x, y, mask);
+				Sticky_Release();
 				if (PressedObject != NULL) {
 					Vector3 color = Unknown_A0();
 					Unknown_496110(PressedObject.Peek(), color.X, color.Y, color.Z);
@@ -459,11 +459,11 @@ bool GadgetSlider::Unknown_2C(KernelEventClass *event, float x, float y, unsigne
 				}
 				return(true);
 			}
-			if (mask & 0x22) {
+			if (mask & (LEFTHELD | RIGHTHELD)) {
 				Is_Over(x, y);
-				GadgetClass::Unknown_2C(event, x, y, mask);
+				GadgetClass::Action(event, x, y, mask);
 			}
-		} else if (mask & 0x1000) {
+		} else if (mask & WHEEL) {
 			switch (event->Key) {
 				case 0x101:
 					Set_Value(Value - 1.0f, false);
@@ -479,7 +479,7 @@ bool GadgetSlider::Unknown_2C(KernelEventClass *event, float x, float y, unsigne
 					G_ASSERT(false);
 					return(false);
 			}
-			GadgetClass::Unknown_2C(event, x, y, mask);
+			GadgetClass::Action(event, x, y, mask);
 			return(true);
 		}
 
@@ -853,7 +853,7 @@ void GadgetSlider::Unknown_670300()
 {
 	FAIL_IF(!Thumb) return;
 
-	Thumb->Set_Animation(ThumbAnim.Peek(), Get_Thumb_Frame(), 0);
+	Thumb->Set_Animation(ThumbAnim.Peek(), Get_Thumb_Frame(), RenderObjClass::ANIM_MODE_MANUAL);
 	float offset;
 	if (MaxValue > 0.0f) {
 		offset = Value / MaxValue * ThumbTravel;

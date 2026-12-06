@@ -1,0 +1,35 @@
+HYPOTHESIS = ('N4 d2 (D302 (d), Peek_Font layer): Find as the one function (no Peek_Font, no auto_inline pragma): '
+              'explicit inline / placement / the 0x6D2700 key forms, measured on 0x6D2700 (the client calls Find out of line there)')
+FILE = 'app/client/fontmanager.cpp'
+SYMBOL = 'FontManagerClass::Unknown_6D2700'
+ADDRESS = 0x6D2700
+
+import re
+exec(open('../../run-2026-12-05/N4/d1_devices.py').read().split('FORMS = {')[0].replace("FILE = 'app/client/fontmanager.cpp'", ''))
+
+FIND = ('ManagedFontClass *FontManagerClass::Find(RenderObjClass *object)\n{\n'
+        '\tstd::hash_map<RenderObjClass *, ManagedFontClass *>::iterator it = Fonts.find(object);\n'
+        '\tif (it == Fonts.end()) return NULL;\n\treturn it->second;\n}\n')
+assert SRC.count(FIND) == 1
+FIND_BLANK = '\n' * FIND.count('\n')
+PFBODY = PF  # 6 lines, same count as FIND
+assert FIND.count('\n') == 6
+
+def nopf_only():
+    return nopf()[1:]  # the call renames, not the blanking
+
+def find_at_pf(inline):
+    return nopf_only() + noprag() + [(PF, ('inline ' if inline else '') + FIND), (FIND, FIND_BLANK)]
+
+KEY = '\tRenderObjClass *key = object.Peek();\n\tManagedFontClass *font = Find(key);\n'
+assert SRC.count(KEY) == 1
+
+FORMS = {
+    'base_nopf': nopf() + noprag(),
+    'find_inline_end': nopf() + noprag() + [(FIND, 'inline ' + FIND)],
+    'find_at_pf_inline': find_at_pf(True),
+    'find_at_pf': find_at_pf(False),
+    'nopf_nokey': nopf() + noprag() + [(KEY, '\n\tManagedFontClass *font = Find(object.Peek());\n')],
+    'find_inline_end_nokey': nopf() + noprag() + [(FIND, 'inline ' + FIND), (KEY, '\n\tManagedFontClass *font = Find(object.Peek());\n')],
+    'find_force_end': nopf() + noprag() + [(FIND, '__forceinline ' + FIND)],
+}

@@ -455,7 +455,7 @@ void VerbInterface::Clear_Buttons()
 
 
 UIVerbButtonClass::UIVerbButtonClass(VerbEnum verb, RenderObjClass *robj, const LayerClass &layer) :
-	ButtonGadgetClass(robj, layer, 0x55, 3),
+	ButtonGadgetClass(robj, layer, GadgetClass::LEFTPRESS | GadgetClass::LEFTRELEASE | GadgetClass::RIGHTPRESS | GadgetClass::RIGHTRELEASE, 3),
 	HasFlashed(false)
 {
 	Set_Verb(verb);

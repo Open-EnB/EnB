@@ -3,7 +3,7 @@
 #include "dynamic_window_render_object.h"
 
 DynamicWindowElementGadgetClass::DynamicWindowElementGadgetClass(DynamicWindowElement &element) :
-	GadgetClass(0x55),
+	GadgetClass(LEFTPRESS | LEFTRELEASE | RIGHTPRESS | RIGHTRELEASE),
 	Element(&element)
 {
 }

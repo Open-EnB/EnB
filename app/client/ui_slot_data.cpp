@@ -311,7 +311,7 @@ void SlotDataInterface::Unknown_64()
 // 0x62E8B0
 bool SlotDataInterface::Unknown_98(SlotDataGadget *gadget, KernelEventClass *event, unsigned int mask)
 {
-	bool right = (mask & 0xF0) != 0;
+	bool right = (mask & (GadgetClass::RIGHTPRESS | GadgetClass::RIGHTHELD | GadgetClass::RIGHTRELEASE | GadgetClass::RIGHTUP)) != 0;  // NAME 2 builder: a right-button event (any RIGHT* flag)
 	if (right) {
 		bool up = event->Up;
 		if (up && Unknown_A0(gadget)) {

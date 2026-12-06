@@ -15,22 +15,22 @@ ThrustButtonClass::ThrustButtonClass(RenderObjClass *robj, int unknown1, const L
 // @0x673F60
 ThrustButtonClass::~ThrustButtonClass() {}
 // @0x673F80
-bool ThrustButtonClass::Unknown_2C(KernelEventClass *event, float x, float y, unsigned int mask)
+bool ThrustButtonClass::Action(KernelEventClass *event, float x, float y, unsigned int mask)	// NAME 2 builder [event 2, mask 2, x 2, y 2]; was Unknown_2C
 {
 	if (Is_Enabled()) {
-		if (mask & 0x11) {
-			ButtonGadgetClass::Unknown_2C(event, x, y, mask);
+		if (mask & (LEFTPRESS | RIGHTPRESS)) {
+			ButtonGadgetClass::Action(event, x, y, mask);
 			Unknown84 = 0;
 			if (Unknown80 == 0 || Unknown80 == 2) Unknown64 = true;
 			return(true);
 		}
-		if (mask & 0x22) {
-			ButtonGadgetClass::Unknown_2C(event, x, y, mask);
+		if (mask & (LEFTHELD | RIGHTHELD)) {
+			ButtonGadgetClass::Action(event, x, y, mask);
 			if (Unknown80 == 1) Unknown84 += WW3D::Get_Frame_Time() * 0.001f;
 			return(true);
 		}
-		if (mask & 0x44) {
-			ButtonGadgetClass::Unknown_2C(event, x, y, mask);
+		if (mask & (LEFTRELEASE | RIGHTRELEASE)) {
+			ButtonGadgetClass::Action(event, x, y, mask);
 			Unknown84 = 0;
 			if (Unknown80 == 0 || Unknown80 == 1) MiddleButtonHeld = true;
 			return(true);
@@ -50,9 +50,9 @@ void ThrustButtonClass::Unknown_674120(bool on) { if (on) { Unknown80 = 1; } els
 // @0x674160
 void ThrustButtonClass::Unknown_674160(bool on) { if (on) { Unknown80 = 2; } else { Unknown80 = 0; } }
 // @0x6741A0
-UIBackGadget::UIBackGadget(UIMeshClass *mesh, const char *name) : UIMeshGadgetClass(mesh, name, 0x10FF) { Unknown5C_03 = false; Set_Sort_Order(1000); }
+UIBackGadget::UIBackGadget(UIMeshClass *mesh, const char *name) : UIMeshGadgetClass(mesh, name, GadgetClass::LEFTPRESS | GadgetClass::LEFTHELD | GadgetClass::LEFTRELEASE | GadgetClass::LEFTUP | GadgetClass::RIGHTPRESS | GadgetClass::RIGHTHELD | GadgetClass::RIGHTRELEASE | GadgetClass::RIGHTUP | GadgetClass::WHEEL) { Unknown5C_03 = false; Set_Sort_Order(1000); }	// NAME 2 builder
 // @0x674260
-UIBackGadget::UIBackGadget(const RefCountPtr<RenderObjClass> &model) : UIMeshGadgetClass(model.Peek(), 0x10FF) { Unknown5C_03 = false; Set_Sort_Order(1000); }
+UIBackGadget::UIBackGadget(const RefCountPtr<RenderObjClass> &model) : UIMeshGadgetClass(model.Peek(), GadgetClass::LEFTPRESS | GadgetClass::LEFTHELD | GadgetClass::LEFTRELEASE | GadgetClass::LEFTUP | GadgetClass::RIGHTPRESS | GadgetClass::RIGHTHELD | GadgetClass::RIGHTRELEASE | GadgetClass::RIGHTUP | GadgetClass::WHEEL) { Unknown5C_03 = false; Set_Sort_Order(1000); }	// NAME 2 builder
 // @0x6742F0
 UIBackGadget::~UIBackGadget() {}
 class RenderObjTargetClass : public Unknown_AFB794Class { public:	// NAME 3 agree qwen+sonnet [render_object 2 builder, position 1 neutral, Object 1 neutral]; was Unknown_AFB77CClass: neutral (D10): the target over a model (table 0xAFB77C) / 0x6744E0's FAIL_IF / neutral
@@ -108,25 +108,25 @@ MovableUIBackGadget::~MovableUIBackGadget()
 }
 
 // @0x6748F0
-bool MovableUIBackGadget::Unknown_2C(KernelEventClass *event, float x, float y, unsigned int mask)
+bool MovableUIBackGadget::Action(KernelEventClass *event, float x, float y, unsigned int mask)	// NAME 2 builder [event 2, mask 2, x 2, y 2]; was Unknown_2C
 {
-	if (GadgetClass::Unknown_2C(event, x, y, mask)) {
+	if (GadgetClass::Action(event, x, y, mask)) {
 		if (Unknown60 == NULL) {
 			return(true);
 		}
-		if (mask & 1) {
+		if (mask & LEFTPRESS) {
 			Unknown64 = false;
 			Unknown68 = Vector3(x, y, 0);
 			Unknown74 = Unknown60->Get_Position();
-			Unknown_68();
+			Sticky_Acquire();
 			return(true);
 		}
-		if ((mask & 4) && Unknown_BE5F24 == this) {
+		if ((mask & LEFTRELEASE) && LeftStuckOn == this) {
 			Unknown64 = false;
-			Unknown_6C();
+			Sticky_Release();
 			return(true);
 		}
-		if ((mask & 2) && Unknown_BE5F24 == this) {
+		if ((mask & LEFTHELD) && LeftStuckOn == this) {
 			Vector3 delta(x, y, 0);
 			delta -= Unknown68;
 			delta.X *= 640.0f;

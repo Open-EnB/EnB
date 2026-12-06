@@ -509,6 +509,12 @@ def defining_units(spec, read):
     """The source files whose last built object defines the function (by the build's symbols.txt), and failing
     that the ones that carry ADDRESS's own marker at a definition."""
     import libdefs
+    sym = spec['symbol']
+    if spec['file'].lower().endswith(SOURCE_EXT) and '::' in sym:
+        # FILE itself defines Class::Method by its qualified name: keep FILE (not another class's same-named method)
+        qual = re.compile(r'(^|[^\w:])' + r'\s*::\s*'.join(re.escape(x.strip()) for x in sym.split('::')) + r'\s*\(', re.M)
+        if qual.search(read(spec['file'])):
+            return [spec['file']], []
     lib = libdefs.lib_of(os.path.join(REPO, spec['file']))
     index = lib_index(lib)
     texts = texts_for(read, spec['file'])

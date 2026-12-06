@@ -14,7 +14,7 @@
 #include "unknown_fontsound.h"
 #include "..\..\ww3d2\shader.h"
 #include "wwprofile.h"
-
+#include "..\..\wwlib\swap.h"
 // 0x6D47C0 (exact with the Wait read cached in a local and StringInfo::operator='s per-loop counters)
 FontSys::FontSys(const char *name, RenderObjClass *object, const char *text) :
 	DynamicMeshClass(2, 4),
@@ -357,7 +357,7 @@ void FontSys::Unknown_6D5F40(ShaderClass &shader)
 
 // 0x6D60C0: the delay before the text shows (+0x26C ms, counted in +0x270); true while it lasts. Plays Info.SoundOn when it ends
 // (or at once without one) unless +0x440 says otherwise. The hidden bit is RenderObjClass's (+0x18; FontSys's Bits +0x2BC shadows it).
-// NOT EXACT: inline-budget (attempts.csv): the client's first Play copy calls Get_Length / Store_Length out of line, its second operator=
+// Exact with the hide / show through Unknown_6D5EF0 and the last test through Get_Effect_Phase() / Is_Shown() (the inline units that cut the two Play copies as the client's)
 bool FontSys::Unknown_6D60C0()
 {
 	if (Unknown274[6] == 0) {
@@ -370,26 +370,26 @@ bool FontSys::Unknown_6D60C0()
 	if (time < delay) {
 		Unknown274[0] = time;
 		time += frame;
-		RenderObjClass::Bits &= ~IS_NOT_HIDDEN;
+		Unknown_6D5EF0(true);
 		Unknown270 = time;
 		if (time < delay) {
 			return true;
 		}
 	}
 	if (delay > 0) {
-		if (SoundEnabled) {
-			RenderObjClass::Set_Hidden(false);
-		}
+		Unknown_6D5EF0(false);
+
+
 		Unknown270 = time - delay;
 		Unknown274[0] -= delay;
 		ShowDelay = 0;
 		Unknown274[1] = 0;
-		if (Unknown440 == 0 && SoundEnabled) {
+		if (Get_Effect_Phase() == 0 && Is_Shown()) {
 			TheFontSoundManager->Play(Info.SoundOn);
 		}
 		return false;
 	}
-	if (Unknown440 == 0 && time == 0 && SoundEnabled) {
+	if (Get_Effect_Phase() == 0 && time == 0 && Is_Shown()) {
 		TheFontSoundManager->Play(Info.SoundOn);
 	}
 	if (Unknown274[6] != 0) {
@@ -423,16 +423,16 @@ static inline void Pass_Vertex_Color(FontSys *f, float r, float g, float b, floa
 **	text rectangle +0x420 and the screen rectangle +0x430, and the underline quad from +0x2E0's "_" (Underline).
 **	Colours +0x494 / +0x4A4 / +0x4B4 are floats r, g, b, a (0x6D5170); FontStyleColorStructs (fontsys.h).
 */
-// NOT EXACT 0x6D64C0: written from the client's code (0x6D64C0) for the POC; PT5->PT9->FC->B3->GN18: masked residue 1404 -> 145 (regs 81 -> 69, 1507/1507 rows, frame 0xB4 / 0xE4): Unknown_6D8650() inlined (r4 0/0, drops dead reads in text refresh and Pass_Vertex_Color), WWMath::Max for w / h (fimul + max at 0x6D72BD..0x6D7316), v_low swapped first, 2 dead reads after site 7; left: ebx zero-register contest vs WWProfile flag in bl, early returns' merge, frame 0xB4 / 0xE4
+// NOT EXACT 0x6D64C0: written from the client's code (0x6D64C0) for the POC; PT5->PT9->FC->B3->GN18->N28->F4: masked residue 1404 -> 148 -> 3 (regs 2, raw 145, 1507/1507 rows, frame 0xE4 / 0xE4): Unknown_6D8650() inlined, WWMath::Max for w / h, always.h max / min for the timer clamps (+0x294 / +0x2A4), strip_w, the clip limits and right, swap.h's swap for the y / v swap, the shader declared at its site, Get_Effect_Phase() at the effect tests, qw before qx and u_end before u_start, the position a Vector3, the strip's screen position / limits / clip / rect as int arrays (the client's frame) with vt through WWMath::Min(1.0f, vt), the last colour step held in a local across the pass loop's start value, 2 dead reads after site 7; every call and inline expansion is the client's (inlineprof), the zero register and the early returns too; left: 3 rows in one scheduling region (0x6D6A2E: the client stores width before size's fild and reads the texture before height; no order of the five statements gives it) and the slots inside the frame: the client's r1-r3 share 0x6c / 0x88 / 0x8c with the Vector3 at and the 64-bit temporary (its rect is no array; ours has rect[4] at 0xe4-0xf0 where the client has left, right, screen x, screen y), without rect[4] the frame is 0xD4 and the residue 7 (docs/attempts/6D64C0/f4_forms.py.txt, b22-b29)
 void FontSys::Update_Text(int unknown)
 {
-	ShaderClass shader; WWPROFILE("FontSys::Update_Text");	// NAME 2 builder [shader 2]: the pass shader (Unknown_6D5F40 fills it, Set_Shader takes it); declared first, the client calls its Reset 0x46C620 out of line
+	WWPROFILE("FontSys::Update_Text");
 	float *color = &CurrentColor.Color.X;		// r, g, b, a now (through float pointers: the client reloads each channel as VC6 does only so; members, references or Vector3::operator[] keep them in registers, 2026-12-05)  // NAME 2 builder [color 2]
 	float *target = &TargetColor.Color.X;		// r, g, b, a it moves to  // NAME 2 builder [target 2]
 	float *second = &SecondColor.Color.X;		// the second pass's r, g, b  // NAME 2 builder [second 2]
 	float *offset = (float *)&Unknown488;		// +0x488: an offset added to the position (floats)
-	float pos_x = 0.0f;
-	float pos_y = 0.0f;
+	Vector3 pos(0.0f, 0.0f, 0.0f);	// NAME 2 builder [pos 2]: the text's place, set with unknown == 1 only (a Vector3: the client zeroes [esp+0xcc] and 0xd0, leaves 0xd4 unused, and loads X before sx's multiply at 0x6D6F6E)
+
 	int i;
 
 	if (unknown == 1) {
@@ -453,8 +453,8 @@ void FontSys::Update_Text(int unknown)
 
 
 
-		pos_x = at.X;
-		pos_y = at.Y;
+		pos = at;
+
 		Transform[0][3] = at.X;
 		Transform[1][3] = at.Y;
 		Transform[2][3] = at.Z;
@@ -493,11 +493,11 @@ void FontSys::Update_Text(int unknown)
 			if (Unknown274[12 + i] > 0) {
 				Update_Effect(Effects[5][i]);
 			}
-			if (Unknown440 == 0) {
+			if (Get_Effect_Phase() == 0) {
 				Update_Effect(Effects[0][i]);
-			} else if (Unknown440 == 1) {
+			} else if (Get_Effect_Phase() == 1) {
 				Update_Effect(Effects[1][i]);
-			} else if (Unknown440 == 2) {
+			} else if (Get_Effect_Phase() == 2) {
 				Update_Effect(Effects[2][i]);
 			}
 		}
@@ -512,15 +512,15 @@ void FontSys::Update_Text(int unknown)
 		int elapsed = Unknown270 - Unknown274[0];
 		if (Unknown274[8] > 0) {
 			if (IsComplete) {
-				Unknown274[8] = Unknown274[8] - elapsed < 0 ? 0 : Unknown274[8] - elapsed;
+				Unknown274[8] = max(0, Unknown274[8] - elapsed);
 			} else {
-				Unknown274[8] = Unknown274[8] - elapsed < 1 ? 1 : Unknown274[8] - elapsed;
+				Unknown274[8] = max(1, Unknown274[8] - elapsed);
 			}
 
 		}
 		for (i = 0; i < 4; i++) {
 			int left = Unknown274[12 + i] - elapsed;
-			Unknown274[12 + i] = left < 0 ? 0 : left;
+			Unknown274[12 + i] = max(0, left);
 		}
 		TheFontSoundManager->Update();
 		Unknown_6CCE60();
@@ -565,11 +565,11 @@ void FontSys::Update_Text(int unknown)
 	Unknown4C5 = true;
 	Unknown4C8[0] = polys;
 	Reset_Mesh_Counters();
-	Unknown_6D5F40(shader); Set_Shader(shader);
+	ShaderClass shader; Unknown_6D5F40(shader); Set_Shader(shader);	// NAME 2 builder [shader 2]: the pass shader (Unknown_6D5F40 fills it, Set_Shader takes it), declared where the client constructs it (0x6D6B99)
 	color[0] = Approach(color[0], target[0], 1.0f);		// the colour steps to the target, 1 a frame
 	color[1] = Approach(color[1], target[1], 1.0f);
-	color[2] = Approach(color[2], target[2], 1.0f);
-	for (int pass = Unknown444; pass >= 0; pass--) {
+	float blue = Approach(color[2], target[2], 1.0f); int pass = Unknown444; color[2] = blue;	// NAME 2 builder [blue 2, pass 2]: the last step's value held while the pass loop's start value is read, then stored: the client's order (0x6D6CD1 +0x444 loaded, 0x6D6CD7 the fstp to +0x49C); pass: the layer drawn, 1 the second colour's copy under the text, 0 the text
+	for (; pass >= 0; pass--) {
 		if (pass) Pass_Vertex_Color(this, second[0], second[1], second[2], WWMath::Min(color[3], Unknown2F4[2]));
 		else Pass_Vertex_Color(this, color[0], color[1], color[2], WWMath::Min(color[3], Unknown2F4[2]));
 		int done = 0;
@@ -577,10 +577,10 @@ void FontSys::Update_Text(int unknown)
 			float fheight = (float)height;
 			float strip_v = fheight * step;
 			int strip_x = k * size;
-			int strip_w = width - strip_x;
-			if (strip_w >= size) {
-				strip_w = size;
-			}
+			int strip_w = min(width - k * size, size);	// NAME 2 builder [strip_w 2]: the strip's width in texels; always.h's by-value min (0x6D6EE5: the difference stored, then size over it): with it the client's zero register (ebx from 0x6D6507) and merged early returns
+			int screen[2], limit[2], span[2], clip[4], rect[4];	// NAME 2 builder [screen 2, limit 2, span 2, clip 2, rect 2]: the strip on the screen (x, y), its left / right and top / bottom limits, Unknown430 and TextRect scaled (l, r, t, b); arrays: the client's frame 0xE4 (its 0xe4 left and 0xf0 screen y allocated and never used, the values in registers)
+
+
 			float u_size = (float)strip_w * step;
 			float v0 = (float)(k * height) * step;
 			float px;
@@ -594,52 +594,52 @@ void FontSys::Update_Text(int unknown)
 			}
 			float sx = (float)Width * (1.0f / 640.0f);
 			float sy = (float)Height * (1.0f / 480.0f);
-			int screen_x = (int)(pos_x * sx + px * Scale);
-			int screen_y = (int)(sy * pos_y + top * Scale);
-			int clip_l = (int)(Unknown430[0] * sx);
-			int clip_r = (int)(Unknown430[1] * sx);
-			int clip_t = (int)(Unknown430[2] * sy);
-			int clip_b = (int)(Unknown430[3] * sy);
-			int r0 = (int)(TextRect[0] * Scale);
-			int r1 = (int)(TextRect[1] * Scale);
-			int r2 = (int)(TextRect[2] * Scale);
-			int r3 = (int)(TextRect[3] * Scale);
+			screen[0] = (int)(pos.X * sx + px * Scale);	// x
+			screen[1] = (int)(sy * pos.Y + top * Scale);	// y
+			clip[0] = (int)(Unknown430[0] * sx);
+			clip[1] = (int)(Unknown430[1] * sx);
+			clip[2] = (int)(Unknown430[2] * sy);
+			clip[3] = (int)(Unknown430[3] * sy);
+			rect[0] = (int)(TextRect[0] * Scale);
+			rect[1] = (int)(TextRect[1] * Scale);
+			rect[2] = (int)(TextRect[2] * Scale);
+			rect[3] = (int)(TextRect[3] * Scale);
 			int c = (int)(done * Scale);
-			int v = c - screen_x + clip_l;
-			int left = (int)((float)(r0 > v ? r0 : v) / Scale);
-			v = c - screen_x + clip_r;
-			int right = (int)((float)(r1 < v ? r1 : v) / Scale);
-			v = screen_y - clip_t;
-			int top_limit = (int)((float)(r2 > v ? r2 : v) / Scale);
-			v = screen_y - clip_b;
-			int bottom_limit = (int)((float)(r3 < v ? r3 : v) / Scale);
-			if (right <= left + 1) {
-				right = left + 1;
-			}
-			if (done <= right && done + strip_w >= left) {
-				int qx = (int)px;
-				int qw = strip_w;
-				float u_start = 0.0f;
-				float u_end = u_size;
-				if (left > done) {
-					int cut = left - done;
+			int v = c - screen[0] + clip[0];	// NAME 1 neutral: a filler; a clip edge on the strip's own axis, set again for each of the four limits
+			limit[0] = (int)((float)max(rect[0], v) / Scale);	// left
+			v = c - screen[0] + clip[1];
+			limit[1] = (int)((float)min(rect[1], v) / Scale);	// right
+			v = screen[1] - clip[2];
+			span[0] = (int)((float)max(rect[2], v) / Scale);	// top
+			v = screen[1] - clip[3];
+			span[1] = (int)((float)min(rect[3], v) / Scale);	// bottom
+			limit[1] = max(limit[1], limit[0] + 1);	// the clip limits and this through always.h's by-value max / min (0x6D7078-0x6D7138: the first argument stored to a temporary, the second over it), the swap through swap.h: the 7 inline units after the shader's constructor with which the client calls ShaderClass::Reset 0x46C620 (5 or 6 keep it inline, 10 lose a Convert_Color_Clamp call)
+
+
+			if (done <= limit[1] && done + strip_w >= limit[0]) {
+				int qw = strip_w;		// NAME 2 builder [qw 2]: the quad's width in texels; qw before qx, u_end before u_start: the client's order (0x6D715B strip_w copied before the ftol, 0x6D7174 u_end stored before u_start's 0); with it limit[1] lives in its home slot ([esp+0xe8]) and done is reloaded as there
+				int qx = (int)px;	// NAME 2 builder
+				float u_end = u_size;	// NAME 2 builder
+				float u_start = 0.0f;	// NAME 2 builder
+				if (limit[0] > done) {
+					int cut = limit[0] - done;	// NAME 2 builder
 					qx += cut;
 					qw -= cut;
 					u_start = ((float)cut / (float)strip_w) * u_size;
 				}
-				if (qw + done > right) {
-					qw = right - done;
+				if (qw + done > limit[1]) {
+					qw = limit[1] - done;
 					u_end = (float)qw * step;
 				}
-				int qy = (int)(top - (float)top_limit);
-				float vt = (float)top_limit / fheight;
-				int rows = bottom_limit - top_limit;
+				int qy = (int)(top - (float)span[0]);	// NAME 2 builder
+				float vt = (float)span[0] / fheight;	// NAME 2 builder
+				int rows = span[1] - span[0];	// NAME 2 builder
 				rows = rows < 0 ? 0 : rows;		// as ?: (the client's sets / dec / and at 0x6D71FE)
 
 
-				if (1.0f < vt) {		// 1.0f loaded first (0x6D7208)
-					vt = 1.0f;
-				}
+				vt = WWMath::Min(1.0f, vt);		// 1.0f first, as the client loads it (0x6D7208); one inline unit: with the arrays ShaderClass::Reset 0x46C620 is called only with it
+
+
 				float va = vt * strip_v + v0;
 				float v_size = ((float)rows / fheight) * strip_v;
 				float xs = (640.0f / (float)Width * Scale) * Unknown2F4[0];
@@ -658,8 +658,8 @@ void FontSys::Update_Text(int unknown)
 				float y_high = y - lift;
 				float y_low = (y - h) + lift;
 				if (y_low > y_high) {
-					float t = y_high; y_high = y_low; y_low = t;
-					t = v_low; v_low = v_high; v_high = t;
+					swap(y_low, y_high);
+					swap(v_high, v_low);	// v_high first: its value is live on the x87 stack and v_low goes through ecx (0x6D736C)
 				}
 				Set_Texture(texture);
 				Begin_Tri_Strip();
@@ -676,14 +676,14 @@ void FontSys::Update_Text(int unknown)
 				UV(u_end, v_high);
 				End_Vertex();
 				End_Tri_Strip();
-				float size2;	// NAME 2 builder: the underline cell's size
-				if (Underline && !IsBlank && (size2 = (float)UnderlineTexture.Size) > 0.0f) {	// the underline: +0x2E0's "_" cell, stretched
-
+				if (Underline && !IsBlank) {	// the underline: +0x2E0's "_" cell, stretched
+				int cell = UnderlineTexture.Size; float size2 = (float)cell;	// NAME 2 builder [cell 2, size2 2]: the underline cell's size as read and as a float (the client copies +0x2E0 to a slot before the fild, 0x6D7639: an int local; converted straight from the member the residue is 78)
+				if (size2 > 0.0f) {
 					float u2 = (float)Font->String_Pixel_Width("_") / size2;
 					float v2 = (float)Font->Get_Height() / size2;
 					float u_a = u2 * 0.2f;
 					float u_b = u2 * 0.8f;
-					Set_Texture(UnderlineTexture.Texture);
+					TextureClass *line = UnderlineTexture.Texture; Set_Texture(line);	// NAME 2 builder [line 2]: the underline's texture, read into a local before the call (0x6D768B: in eax, loaded as Get_Height's result is stored)
 					float drop = fheight * 0.083333336f;
 					Begin_Tri_Strip();
 					Location(x, y_low - drop, 0.0f);
@@ -699,7 +699,7 @@ void FontSys::Update_Text(int unknown)
 					UV(u_b, 0.0f);
 					End_Vertex();
 					End_Tri_Strip();
-				}
+				} }
 			}
 			done += strip_w;
 		}
@@ -906,7 +906,7 @@ void FontSys::Update_Text(int unknown)
 
 
 
-// NOT EXACT: frame (attempts.csv): the client keeps y on the x87 stack (no home), its frame 0x84 against 0x88
+// 0x6D8270: draws the text: places it on a pixel centre (a Vector3 in pixels built after the scales: the client's frame 0x84, x87 order)
 void FontSys::Render(RenderInfoClass &rinfo)
 {
 	Unknown4C4 = false;
@@ -919,24 +919,20 @@ void FontSys::Render(RenderInfoClass &rinfo)
 		Vector3 pos = Get_Position();
 		Update_Text(true);
 		if (PolyCount != 0 && Is_Not_Hidden_At_All() && Unknown270 >= ShowDelay) {
-			float x = Transform.Get_X_Translation();
-			float y = Transform.Get_Y_Translation();
 			Matrix3D tm = Transform;
-			if (Unknown4DC > 1.0f) x *= Unknown4DC;
-			if (Unknown4E0 > 1.0f) y *= Unknown4E0;
+			Vector3 translation = tm.Get_Translation();	// NAME 2 builder [translation 2]: the text's place, scaled up by +0x4DC / +0x4E0
+			if (Unknown4DC > 1.0f) translation.X *= Unknown4DC;
+			if (Unknown4E0 > 1.0f) translation.Y *= Unknown4E0;
 			float sx = 640.0f / (float)Width;
 			float sy = 480.0f / (float)Height;
-			float px = x / sx;
-			float py = y / sy;
-			px = floor(px) + 0.5;
-			py = floor(py) + 0.5;
-			x = px * sx;
-			y = py * sy;
-			if (Unknown4DC > 1.0f) x /= Unknown4DC;
-			if (Unknown4E0 > 1.0f) y /= Unknown4E0;
-			tm.Set_X_Translation(x);
-			tm.Set_Y_Translation(y);
-			tm.Set_Z_Translation(0.001f);
+			Vector3 pixel(translation.X / sx, translation.Y / sy, 0.001f);	// NAME 2 builder [pixel 2]: the place in screen pixels, snapped to a pixel's centre and scaled back (defined after sx: the client's fld X; fmul sx at 0x6D8415)
+			pixel.X = floor(pixel.X) + 0.5;
+			pixel.Y = floor(pixel.Y) + 0.5;
+			pixel.X *= sx;
+			pixel.Y *= sy;
+			if (Unknown4DC > 1.0f) pixel.X /= Unknown4DC;
+			if (Unknown4E0 > 1.0f) pixel.Y /= Unknown4E0;
+			tm.Set_Translation(pixel);
 			DX8Wrapper::Set_Transform(D3DTS_WORLD, tm);
 			Model->Render(rinfo);
 		}

@@ -268,7 +268,7 @@ void LoginTaskClass::Render()
 
 
 
-// NOT EXACT: register-only (the final Process_Packets call loads the vtable in edx, the client eax; attempts.py show 0x767F50)
+
 
 
 
@@ -955,7 +955,7 @@ void LoginTaskClass::Kill_Kernel()
 {
 	Unknown_Debug_Print("LoginTask: killing kernel and exiting the game");
 	Done = true;
-	Kernel->Quit = true;
+	Get_Kernel()->Quit = true;	// through the accessor: Run 0x767F50 inlines this function, and only this form gives Run's final call the client's eax
 }
 
 

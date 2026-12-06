@@ -1,0 +1,12 @@
+HYPOTHESIS = 'N32 b7 DIAGNOSTIC: frameint.cpp under /Ob1 (only inline-declared functions expanded): the plain sums stay out of line structurally, as the client has them'
+FILE = 'app/client/frameint.cpp'
+SYMBOL = 'FrameInterfaceClass::Update_Render'
+ADDRESS = 0x53EB00
+FLAGS = '/nologo /c /MT /W3 /O2 /Ob1 /GX'
+
+FT = ("\tif (frame_time <= 1) {\n\t\tframe_time = 1;\n\t}\n", "\tif (frame_time <= 1)\n\t\tframe_time = 1;\n\n")
+LAYERS_OLD = "\t\t\t\tFrame_Display_Memory_Line(text, i, memory);\n"
+FORMS = {
+    'noop': [FT],
+    'one_layer': [(LAYERS_OLD, "\t\t\t\tFrame_Memory_Line(text, i, memory);\n")],
+}

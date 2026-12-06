@@ -1,0 +1,66 @@
+"""N32 probe: frameint.cpp include-order variants compiled through verify's compile path (verify.compile_objects,
+the tree file rewritten per variant and restored), 0x53EB00's masked residue and exactness per variant.
+Run from the worktree:  python .work/N32/probe.py"""
+import io, os, subprocess, sys
+REPO = os.getcwd()
+sys.path[:0] = [os.path.join(REPO, 'tools', 'vc6'), os.path.join(REPO, 'tools', 're')]
+os.environ.setdefault('ENB_AGENT', 'N32')
+import vc6, verify
+from vc6lock import pool_lease
+
+FILE = os.path.join(REPO, 'app', 'client', 'frameint.cpp')
+ORIG = io.open(FILE, encoding='utf-8', newline='').read()
+INC = ('#include "frameint.h"\n#include "sclient.h"\n#include "control_keys_manager.h"\n#include "ww3d.h"\n'
+       '#include "render2d.h"\n#include "dx8wrapper.h"\n#include "dx8vertexbuffer.h"\n#include "dx8indexbuffer.h"\n'
+       '#include "wwstring.h"\n#include "texture.h"\n#include "fastallocator.h"\n#include "wwmemlog.h"\n')
+assert ORIG.count(INC) == 1
+
+def order(*names):
+    return ''.join('#include "%s"\n' % n for n in names)
+
+BASE = ['frameint.h', 'sclient.h', 'control_keys_manager.h', 'ww3d.h', 'render2d.h', 'dx8wrapper.h', 'dx8vertexbuffer.h',
+        'dx8indexbuffer.h', 'wwstring.h', 'texture.h', 'fastallocator.h', 'wwmemlog.h']
+def move(name, before):
+    l = [x for x in BASE if x != name]
+    l.insert(l.index(before), name)
+    return l
+def move_block(names, before):
+    l = [x for x in BASE if x not in names]
+    i = l.index(before)
+    return l[:i] + list(names) + l[i:]
+
+VARIANTS = {
+    'base': BASE,
+    'fa_mem_before_dx8wrapper': move_block(['fastallocator.h', 'wwmemlog.h'], 'dx8wrapper.h'),
+    'fa_mem_before_ww3d': move_block(['fastallocator.h', 'wwmemlog.h'], 'ww3d.h'),
+    'fa_mem_before_render2d': move_block(['fastallocator.h', 'wwmemlog.h'], 'render2d.h'),
+    'mem_before_fa': move('wwmemlog.h', 'fastallocator.h'),
+    'fa_before_texture': move('fastallocator.h', 'texture.h'),
+    'fa_mem_before_vb': move_block(['fastallocator.h', 'wwmemlog.h'], 'dx8vertexbuffer.h'),
+    'fa_mem_before_ib': move_block(['fastallocator.h', 'wwmemlog.h'], 'dx8indexbuffer.h'),
+}
+only = sys.argv[1:]
+
+def measure(obj):
+    r = subprocess.run([sys.executable, os.path.join(REPO, 'tools', 're', 'explain.py'), obj,
+                        'FrameInterfaceClass::Update_Render', '0x53EB00'], capture_output=True, text=True,
+                       env=dict(os.environ, PYTHONIOENCODING='utf-8'))
+    for l in r.stdout.splitlines():
+        if l.startswith('masked residue'):
+            return l.split(':')[1].split('rows')[0].strip()
+    return '?' + r.stdout[:80] + r.stderr[-200:]
+
+try:
+    with pool_lease(1, None):
+        vc6.use_host(vc6.hosts()[0])
+        for name, inc in VARIANTS.items():
+            if only and name not in only:
+                continue
+            text = ORIG.replace(INC, order(*inc))
+            io.open(FILE, 'w', encoding='utf-8', newline='').write(text)
+            out = os.path.join(REPO, '.work', 'N32', 'probe', name)
+            objs, log = verify.compile_objects([FILE], out)
+            obj = [o for o in objs if o.lower().endswith('frameint.obj')]
+            print('%-28s %s' % (name, measure(obj[0]) if obj else 'COMPILE FAILED ' + log[-300:]), flush=True)
+finally:
+    io.open(FILE, 'w', encoding='utf-8', newline='').write(ORIG)

@@ -1,0 +1,23 @@
+HYPOTHESIS = "N2 p1: 0x6D60C0 the coordinator's N6 lever: the test / Play repeated in two arms written once as a file-scope inline helper with by-value parameters (line count kept: the helper on the NOT EXACT comment line)"
+FILE = 'app/client/fontsys.cpp'
+SYMBOL = 'FontSys::Unknown_6D60C0'
+ADDRESS = 0x6D60C0
+C = "// NOT EXACT: inline-budget (attempts.csv): the client's first Play copy calls Get_Length / Store_Length out of line, its second operator=\n"
+S1 = "\t\tif (Unknown440 == 0 && SoundEnabled) {\n\t\t\tTheFontSoundManager->Play(Info.SoundOn);\n\t\t}\n"
+S2 = "\tif (Unknown440 == 0 && time == 0 && SoundEnabled) {\n\t\tTheFontSoundManager->Play(Info.SoundOn);\n\t}\n"
+def H(defn, s1, s2):
+    return [(C, defn + '\n'), (S1, s1), (S2, s2)]
+SND = 'static inline void Play_Sound(FontSoundStruct sound) { TheFontSoundManager->Play(sound); }'
+ST = 'static inline void Play_On(int state, bool enabled, const FontSoundStruct &sound) { if (state == 0 && enabled) TheFontSoundManager->Play(sound); }'
+STV = 'static inline void Play_On(int state, bool enabled, FontSoundStruct sound) { if (state == 0 && enabled) TheFontSoundManager->Play(sound); }'
+CND = 'static inline void Play_If(bool play, const FontSoundStruct &sound) { if (play) TheFontSoundManager->Play(sound); }'
+STT = 'static inline void Play_On(int state, int time, bool enabled, const FontSoundStruct &sound) { if (state == 0 && time == 0 && enabled) TheFontSoundManager->Play(sound); }'
+FORMS = {
+    'snd_val': H(SND, "\t\tif (Unknown440 == 0 && SoundEnabled) {\n\t\t\tPlay_Sound(Info.SoundOn);\n\t\t}\n", "\tif (Unknown440 == 0 && time == 0 && SoundEnabled) {\n\t\tPlay_Sound(Info.SoundOn);\n\t}\n"),
+    'state_ref': H(ST, "\t\tPlay_On(Unknown440, SoundEnabled, Info.SoundOn);\n\n\n", "\tif (time == 0) {\n\t\tPlay_On(Unknown440, SoundEnabled, Info.SoundOn);\n\t}\n"),
+    'state_val': H(STV, "\t\tPlay_On(Unknown440, SoundEnabled, Info.SoundOn);\n\n\n", "\tif (time == 0) {\n\t\tPlay_On(Unknown440, SoundEnabled, Info.SoundOn);\n\t}\n"),
+    'state_time': H(STT, "\t\tPlay_On(Unknown440, 0, SoundEnabled, Info.SoundOn);\n\n\n", "\tPlay_On(Unknown440, time, SoundEnabled, Info.SoundOn);\n\n\n"),
+    'cond': H(CND, "\t\tPlay_If(Unknown440 == 0 && SoundEnabled, Info.SoundOn);\n\n\n", "\tPlay_If(Unknown440 == 0 && time == 0 && SoundEnabled, Info.SoundOn);\n\n\n"),
+    'snd_val_s2': H(SND, S1, "\tif (Unknown440 == 0 && time == 0 && SoundEnabled) {\n\t\tPlay_Sound(Info.SoundOn);\n\t}\n"),
+    'snd_val_s1': H(SND, "\t\tif (Unknown440 == 0 && SoundEnabled) {\n\t\t\tPlay_Sound(Info.SoundOn);\n\t\t}\n", S2),
+}

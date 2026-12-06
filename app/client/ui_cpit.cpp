@@ -136,12 +136,12 @@ void Get_Lock_States(SpaceClientClass *sclient, bool *lock_speed, bool *lock_ori
 	if (avatar && avatar->AuxData) {
 		{
 
-			const DeltaTemplate<bool> *t = Find_Valid<DeltaTemplate<bool> >(avatar->AuxData, "LockSpeed");  // NAME 1 neutral: the field the aux lookup found (named by its type)
-			if (t) *lock_speed = t->Get_Value(); ((DeltaContainer *)avatar->AuxData)->Items.size();	// device (D302): dead-read x1, holds 0x57D6C0 (it lacks one inline call: with none its first Cast inlines)
+			const DeltaTemplate<bool> *t = Find_Valid_Or_Default<DeltaTemplate<bool> >(avatar->AuxData, "LockSpeed");  // NAME 1 neutral: the field the aux lookup found (named by its type)
+			if (t) *lock_speed = t->Get_Value();	// (N38 2026-12-06: both finds through auxdata.h's Find_Valid_Or_Default, the marked level that also holds ui_pda_cargo 0x5D0A50 and ui_attrb 0x547FD0: it replaces this line's dead Items.size() read; the client reaches Find<bool> through a template level (N37: safe_cast<bool> 0x584FF0 after the ctype guard, 0x585090 numbering bool with float / int), and its third parameter keeps this function out of Process_Input 0x5806E0)
 		}
 		{
 
-			const DeltaTemplate<bool> *t = Find_Valid<DeltaTemplate<bool> >(avatar->AuxData, "LockOrient");  // NAME 1 neutral: the field the aux lookup found (named by its type)
+			const DeltaTemplate<bool> *t = Find_Valid_Or_Default<DeltaTemplate<bool> >(avatar->AuxData, "LockOrient");  // NAME 1 neutral: the field the aux lookup found (named by its type)
 			if (t) *lock_orient = t->Get_Value();
 		}
 	}
@@ -208,7 +208,7 @@ void Get_Lock_States(SpaceClientClass *sclient, bool *lock_speed, bool *lock_ori
 
 
 // 0x57D830
-CockpitInterface::CockpitInterface(MainViewClass *view, const LayerClass &layer) :
+CockpitInterface::CockpitInterface(MainViewClass *view, LayerClass &layer) :
 	MeshInterfaceClass(new UIMeshClass("TSI01A", true), view, layer),
 	ViewButton(NULL),
 	WarpButton(NULL),
@@ -708,13 +708,13 @@ bool CockpitInterface::Process_Input(int key)
 	switch (key) {
 		case 2:
 			if (WarpButton->Is_Enabled()) {
-				WarpButton->Unknown_2C(&KernelEventClass(), 0, 0, 1);
+				WarpButton->Action(&KernelEventClass(), 0, 0, 1);
 				break;
 			}
 			break;
 		case 3:
 			if (WarpButton->Is_Enabled()) {
-				WarpButton->Unknown_2C(&KernelEventClass(), 0, 0, 4);
+				WarpButton->Action(&KernelEventClass(), 0, 0, 4);
 				break;
 			}
 			break;

@@ -77,18 +77,18 @@ ChatGadgetClass::~ChatGadgetClass()
 }
 
 // 0x65CA10
-bool ChatGadgetClass::Unknown_2C(KernelEventClass *event, float x, float y, unsigned int mask)
+bool ChatGadgetClass::Action(KernelEventClass *event, float x, float y, unsigned int mask)	// NAME 2 builder [event 2, x 2, y 2, mask 2]; was Unknown_2C
 {
 	SpaceClientClass *sclient = Client->As_Space_Client();	// NAME 2 builder: the space client (As_Space_Client)
 	if (sclient->LoadingView != NULL && sclient->LoadingView->IsLoading) {
 		return(true);
 	}
-	if (!(mask & 0x100)) {
+	if (!(mask & KEYBOARD)) {
 		return(false);
 	}
 	if (!Active) {
 		if (Unknown_65DE90(event)) {
-			GadgetClass::Unknown_2C(event, x, y, mask);
+			GadgetClass::Action(event, x, y, mask);
 			return(true);
 		}
 		return(false);
@@ -151,7 +151,7 @@ bool ChatGadgetClass::Unknown_2C(KernelEventClass *event, float x, float y, unsi
 				break;
 		}
 	}
-	GadgetClass::Unknown_2C(event, x, y, mask);
+	GadgetClass::Action(event, x, y, mask);
 	return(true);
 }
 

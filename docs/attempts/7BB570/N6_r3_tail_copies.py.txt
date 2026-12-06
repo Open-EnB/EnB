@@ -1,0 +1,27 @@
+HYPOTHESIS = ('N6 batch r3 (0x7BB570, tail merge): the client = case 1 owning a blink tail (head + then kept) and the '
+              'post-switch copy (else kept), merged by VC6 cross-jumping; W5 never merged: look at whether the two '
+              'copies compile to identical blocks (registers) in each source shape of the copies')
+FILE = 'app/client/radar_data.cpp'
+SYMBOL = 'RadarDataClass::Update_Color'
+ADDRESS = 0x7BB570
+
+C1 = ('\t\t\tif ((int)(Get_Milliseconds() % 2000) > 1000) Color = color.Color1;\n'
+      '\t\t\telse Color = color.Color2;\n\t\t\treturn;\n')
+POST = '\tColor = ((int)(Get_Milliseconds() % 2000) > 1000) ? color.Color1 : color.Color2;\n'
+
+IFELSE = '\tif ((int)(Get_Milliseconds() % 2000) > 1000) Color = color.Color1;\n\telse Color = color.Color2;\n'
+IFRET = ('\tif ((int)(Get_Milliseconds() % 2000) > 1000) {\n\t\tColor = color.Color1;\n\t\treturn;\n\t}\n'
+         '\tColor = color.Color2;\n')
+C1_IFRET = ('\t\t\tif ((int)(Get_Milliseconds() % 2000) > 1000) {\n\t\t\t\tColor = color.Color1;\n\t\t\t\treturn;\n\t\t\t}\n'
+            '\t\t\tColor = color.Color2;\n\t\t\treturn;\n')
+C1_TERN = '\t\t\tColor = ((int)(Get_Milliseconds() % 2000) > 1000) ? color.Color1 : color.Color2;\n\t\t\treturn;\n'
+C1_NOTEMP = ('\t\t{\n\t\t\tGutterColorStruct c = Colors.Mouse;\n\t\t\tcolor = c;\n\t\t}\n')
+
+FORMS = {
+    'w5ss': [(POST, IFELSE)],
+    'w5ss_ret': [(POST, IFELSE + '\treturn;\n')],
+    'ifret_both': [(C1, C1_IFRET), (POST, IFRET)],
+    'tern_both': [(C1, C1_TERN)],
+    'ifret_post': [(POST, IFRET)],
+    'c1ifret_postif': [(C1, C1_IFRET), (POST, IFELSE)],
+}

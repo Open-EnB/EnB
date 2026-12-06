@@ -314,9 +314,9 @@ class UIManuTechLevelButtonClass : public CheckGadgetClass	// NAME 1: neutral (D
 {
 public:
 	UIManuTechLevelButtonClass(RenderObjClass *robj, LayerClass *layer, ManufacturingInterface *owner, int tech_level) : CheckGadgetClass(robj, *layer, 0x55), Owner(owner), TechLevel(tech_level) {}  // NAME 1 neutral [robj 1, layer 1, owner 1, tech_level 2]: neutral
-	virtual bool Unknown_2C(KernelEventClass *event, float x, float y, unsigned int mask)	// +0x2C 0x5B6680: 0x5B67C0 when it toggled (inline: emitted after 0x5B6410)
+	virtual bool Action(KernelEventClass *event, float x, float y, unsigned int mask)	// +0x2C 0x5B6680: 0x5B67C0 when it toggled (inline: emitted after 0x5B6410)	// NAME 2 builder [event 2, x 2, y 2, mask 2]; was Unknown_2C
 	{
-		bool result = CheckGadgetClass::Unknown_2C(event, x, y, mask);  // NAME 2 builder
+		bool result = CheckGadgetClass::Action(event, x, y, mask);  // NAME 2 builder
 		if (result) {
 			Owner->Set_Tech_Level_Filter(TechLevel, Checked, USER_INPUT);
 		}
@@ -330,9 +330,9 @@ class UIManuAllLevelsButtonClass : public CheckGadgetClass	// NAME 1: neutral (D
 {
 public:
 	UIManuAllLevelsButtonClass(RenderObjClass *robj, LayerClass *layer, ManufacturingInterface *owner) : CheckGadgetClass(robj, *layer, 0x55), Owner(owner) {}  // NAME 1 neutral [robj 1, layer 1, owner 1]: neutral
-	virtual bool Unknown_2C(KernelEventClass *event, float x, float y, unsigned int mask)	// +0x2C 0x5B6720: 0x5B6A80 when it toggled (inline: emitted after 0x5B6410)
+	virtual bool Action(KernelEventClass *event, float x, float y, unsigned int mask)	// +0x2C 0x5B6720: 0x5B6A80 when it toggled (inline: emitted after 0x5B6410)	// NAME 2 builder [event 2, x 2, y 2, mask 2]; was Unknown_2C
 	{
-		bool result = CheckGadgetClass::Unknown_2C(event, x, y, mask);  // NAME 2 builder
+		bool result = CheckGadgetClass::Action(event, x, y, mask);  // NAME 2 builder
 		if (result) {
 			Owner->Unknown_5B6A80(Checked, USER_INPUT);
 		}
@@ -399,7 +399,7 @@ void ManufacturingInterface::One_Time()
 		RefCountPtr<RenderObjClass> robj = Create_Get(InterfaceMesh->Peek_Object()->Get_Sub_Object_By_Name(Unknown_B81850[id - 1]));
 		if (robj) {
 			Unknown_496AE0(robj.Peek(), 0);
-			button = new ButtonGadgetClass(robj.Peek(), Layer, 0x55, 3);
+			button = new ButtonGadgetClass(robj.Peek(), Layer, GadgetClass::LEFTPRESS | GadgetClass::LEFTRELEASE | GadgetClass::RIGHTPRESS | GadgetClass::RIGHTRELEASE, 3);
 			Unknown64.Unknown_6870E0(button, id, View, 1, 0);
 			Unknown_5BB4F0(button);
 		}
@@ -415,7 +415,7 @@ void ManufacturingInterface::One_Time()
 
 	for (int row = 0; row < 10; row++) {
 		char name[64]; sprintf(name, "desc%02d", row);
-		RowButtons[row] = new ButtonGadgetClass(InterfaceMesh, name, Layer, 0x55, 3);
+		RowButtons[row] = new ButtonGadgetClass(InterfaceMesh, name, Layer, GadgetClass::LEFTPRESS | GadgetClass::LEFTRELEASE | GadgetClass::RIGHTPRESS | GadgetClass::RIGHTRELEASE, 3);
 		Unknown64.Unknown_6870E0(RowButtons[row], row + 8, View, 1, 0);
 		Unknown_5BB4F0(RowButtons[row]);
 	}
@@ -437,10 +437,10 @@ void ManufacturingInterface::One_Time()
 	ListSlider->Attach(Create_Peek(InterfaceMesh->Peek_Object()), 0, 1);
 	Unknown64.Unknown_6870E0(ListSlider, 0x35, View, 1, 0);
 	SpaceClientClass *sclient = Client->As_Space_Client();
-	Unknown0B4 = Create_Get(new UIInvRobjStripClass(sclient, InterfaceMesh->Peek_Object(), 6, "TSM01A.E%02d", 12));
+	Unknown0B4 = Create_NEW(new UIInvRobjStripClass(sclient, InterfaceMesh->Peek_Object(), 6, "TSM01A.E%02d", 12));
 	Unknown0B4->One_Time();
 	Unknown0B4->Change_View(View, 0);
-	ResultStrip = Create_Get(new UIInvRobjStripClass(sclient, InterfaceMesh->Peek_Object(), 1, "TSM01A.RESULT", 13));
+	ResultStrip = Create_NEW(new UIInvRobjStripClass(sclient, InterfaceMesh->Peek_Object(), 1, "TSM01A.RESULT", 13));
 	char buffer[64];
 	for (int k = 0; k < 3; k++) {
 		CategoryColumns[k] = new CategoryColumnClass(k);
@@ -449,7 +449,7 @@ void ManufacturingInterface::One_Time()
 			RefCountPtr<RenderObjClass> robj = Create_Get(InterfaceMesh->Peek_Object()->Get_Sub_Object_By_Name(buffer));
 			if (robj) {
 				Unknown_496AE0(robj.Peek(), 0);
-				CategoryColumns[k]->Buttons[i] = new ButtonGadgetClass(robj.Peek(), Layer, 0x55, 3);
+				CategoryColumns[k]->Buttons[i] = new ButtonGadgetClass(robj.Peek(), Layer, GadgetClass::LEFTPRESS | GadgetClass::LEFTRELEASE | GadgetClass::RIGHTPRESS | GadgetClass::RIGHTRELEASE, 3);
 				CategoryColumns[k]->Buttons[i]->Set_Sort_Order(-1);
 				Unknown64.Unknown_6870E0(CategoryColumns[k]->Buttons[i], Unknown_B818A8[k] + i, View, 1, 1);
 				Unknown_5BB4F0(CategoryColumns[k]->Buttons[i]);
@@ -465,7 +465,7 @@ void ManufacturingInterface::One_Time()
 	}
 	ResultStrip->One_Time();
 	ResultStrip->Change_View(View, 0);
-	OverStrip = Create_Get(new UIInvRobjStripClass(sclient, InterfaceMesh->Peek_Object(), 1, "TSM01A.OVER", 14));
+	OverStrip = Create_NEW(new UIInvRobjStripClass(sclient, InterfaceMesh->Peek_Object(), 1, "TSM01A.OVER", 14));
 	OverStrip->One_Time();
 	OverStrip->Change_View(View, 0);
 	RefCountPtr<RenderObjClass> tutorial = Create_Get(InterfaceMesh->Peek_Object()->Get_Sub_Object_By_Name("tutorial"));

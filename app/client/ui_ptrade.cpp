@@ -102,7 +102,7 @@ class UIPTradeCreditsGadgetClass : public UIBackGadget	// NAME 3 agree qwen+sonn
 {
 public:
 	UIPTradeCreditsGadgetClass(const RefCountPtr<RenderObjClass> &model, RefCountPtr<StringEntryInterface> credits);	// 0x5E3F40  // NAME 3 agree qwen+sonnet [model 1 neutral, credits 1 neutral]: what the set-up passes
-	virtual bool Unknown_34(KernelEventClass *event, float x, float y, unsigned int mask);	// +0x34 0x5E3EF0 (the base's, false while the credits entry is Active)  // NAME 1 [event, x, y, mask]: the base's
+	virtual bool Clicked_On(KernelEventClass *event, float x, float y, unsigned int mask);	// +0x34 0x5E3EF0 (the base's, false while the credits entry is Active)  // NAME 2 builder [event 2, x 1 neutral, y 1 neutral, mask 2]; was Unknown_34: GadgetClass's Clicked_On (RA's)
 
 	RefCountPtr<StringEntryInterface> Credits;		// +0x60	// NAME 3 agree qwen+sonnet; was Unknown60
 };
@@ -117,7 +117,7 @@ void PlayerTradeInterface::One_Time()
 	for (int id = 1; id < 5; id++) {
 		RefCountPtr<RenderObjClass> robj = Create_NEW(InterfaceMesh->Peek_Object()->Get_Sub_Object_By_Name(Unknown_B850AC[id]));	// NAME 2 builder [robj 2]: the button's sub-object
 		Unknown_496AE0(robj.Peek(), 0);
-		Buttons[id - 1] = new ButtonGadgetClass(robj.Peek(), Layer, 0x55, 3);
+		Buttons[id - 1] = new ButtonGadgetClass(robj.Peek(), Layer, GadgetClass::LEFTPRESS | GadgetClass::LEFTRELEASE | GadgetClass::RIGHTPRESS | GadgetClass::RIGHTRELEASE, 3);
 		Unknown64.Unknown_6870E0(Buttons[id - 1], id, View, 1, 0);
 		Unknown_5BB4F0(Buttons[id - 1]);
 		if (Unknown_B850C4[id - 1]) {
@@ -131,13 +131,13 @@ void PlayerTradeInterface::One_Time()
 	GadgetClass::Set_Tooltip(Buttons[2], "UI_PTRADE", "CONFIRM");
 	GadgetClass::Set_Tooltip(Buttons[3], "UI_PTRADE", "CREDITS");
 	SpaceClientClass *sclient = Client->As_Space_Client();
-	Unknown0AC = Create_Get(new UIInvRobjStripClass(sclient, InterfaceMesh->Peek_Object(), 6, "TRADE00A.C%02d", 15));
+	Unknown0AC = Create_NEW(new UIInvRobjStripClass(sclient, InterfaceMesh->Peek_Object(), 6, "TRADE00A.C%02d", 15));
 	Unknown0AC->Set_Parent(this);
 	Unknown0AC->One_Time();
-	Unknown0B0 = Create_Get(new UIInvRobjStripClass(sclient, InterfaceMesh->Peek_Object(), 6, "TRADE00A.X%02d", 16));
+	Unknown0B0 = Create_NEW(new UIInvRobjStripClass(sclient, InterfaceMesh->Peek_Object(), 6, "TRADE00A.X%02d", 16));
 	Unknown0B0->Set_Parent(this);
 	Unknown0B0->One_Time();
-	CreditsEntry = Create_Get(new StringEntryInterface(sclient, 0, 9));
+	CreditsEntry = Create_NEW(new StringEntryInterface(sclient, 0, 9));
 	CreditsEntry->One_Time();
 	CreditsEntry->Unknown_64A270("Enter Amount of Credits");
 	GadgetClass *credits = new UIPTradeCreditsGadgetClass(Create_Peek(InterfaceMesh->Unknown_5E26D0()), CreditsEntry);
@@ -496,9 +496,9 @@ void PlayerTradeInterface::Unknown_5E3C90()
 
 
 // 0x5E3EF0
-bool UIPTradeCreditsGadgetClass::Unknown_34(KernelEventClass *event, float x, float y, unsigned int mask)
+bool UIPTradeCreditsGadgetClass::Clicked_On(KernelEventClass *event, float x, float y, unsigned int mask)
 {
-	if (GadgetClass::Unknown_34(event, x, y, mask)) {
+	if (GadgetClass::Clicked_On(event, x, y, mask)) {
 		return(Credits->Active ? false : true);
 	}
 	return(false);

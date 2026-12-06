@@ -868,7 +868,7 @@ void AvatarClass::Unknown_77F000(int num)
 {
 	char name[64];
 	char head_name[32];
-	int i;
+
 	Desc.Head_Type = (char)num;
 	if (BodyObj == NULL) {
 		return;
@@ -2358,7 +2358,7 @@ void AvatarClass::Unknown_783620(float time)
 		Unknown0D4[1] = 0.0f;
 		Unknown0DC[1] = -1;
 	} else if (Unknown0C0[0] != NULL) {
-		BodyObj->Set_Animation(Unknown0C0[0].Peek(), Unknown0CC[0], 0);
+		BodyObj->Set_Animation(Unknown0C0[0].Peek(), Unknown0CC[0], RenderObjClass::ANIM_MODE_MANUAL);
 		if (Unknown24C > 0 && Unknown_781B20() != NULL && Unknown0CC[0] > (float)Unknown24C) {
 			Unknown214 = true;
 		}

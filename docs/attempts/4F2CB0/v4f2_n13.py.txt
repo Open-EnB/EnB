@@ -1,0 +1,173 @@
+# ===== batch b4 (N13, run 2026-12-05) =====
+HYPOTHESIS = ('N13 batch 4 (probe): only the offset-0 copy is kept (z.X from rot[0][0]); is it the destination z+0 or the '
+              'source rot+0? P1/P2 permute the sources (probes only, wrong values); E1-E3 three float copies')
+FILE = 'app/shared/orbitalmanager.cpp'
+SYMBOL = ''
+ADDRESS = 0x4F2CB0
+
+ZB = '\tVector3 z;\n\trot.Get_X_Vector(&z);\n'
+YB = '\tVector3 y;\n\tVector3::Cross_Product(z, x, &y);\n'
+FORMS = {
+    'P1_swap01': [(ZB, '\tVector3 z(rot[1][0], rot[0][0], rot[2][0]);\n')],
+    'P2_src01': [(ZB, '\tVector3 z(rot[0][1], rot[1][0], rot[2][0]);\n')],
+    'E1_floats': [(ZB, '\tfloat zx = rot[0][0];\n\tfloat zy = rot[1][0];\n\tfloat zz = rot[2][0];\n\tVector3 z(zx, zy, zz);\n')],
+    'E2_floats_set': [(ZB + YB, '\tfloat zx = rot[0][0];\n\tfloat zy = rot[1][0];\n\tfloat zz = rot[2][0];\n'
+                       '\tVector3 z(zx, zy, zz);\n' + YB)],
+    'E3_rows': [(ZB, '\tVector4 &r0 = rot[0];\n\tVector4 &r1 = rot[1];\n\tVector4 &r2 = rot[2];\n\tVector3 z(r0.X, r1.X, r2.X);\n')],
+}
+
+# ===== batch b7 (N13, run 2026-12-05) =====
+HYPOTHESIS = 'N13 batch 7 (probes, wrong values): which copy VC6 keeps by source element / destination slot'
+FILE = 'app/shared/orbitalmanager.cpp'
+SYMBOL = ''
+ADDRESS = 0x4F2CB0
+ZB = '\tVector3 z;\n\trot.Get_X_Vector(&z);\n'
+FORMS = {
+    'P3_x_from_02': [(ZB, '\tVector3 z(rot[0][2], rot[1][0], rot[2][0]);\n')],
+    'P4_x_from_11': [(ZB, '\tVector3 z(rot[1][1], rot[1][0], rot[2][0]);\n')],
+    'P5_all_row0': [(ZB, '\tVector3 z(rot[0][0], rot[0][1], rot[0][2]);\n')],
+    'P6_ctor_base': [(ZB, '\tVector3 z(rot[0][0], rot[1][0], rot[2][0]);\n')],
+}
+
+# ===== batch b9 (N13, run 2026-12-05) =====
+HYPOTHESIS = ('N13 batch 9: VC6 keeps a copy whose source is the head (offset 0) of a symbol (probes P1/P3/P7: rot+0 '
+              'only, Rotate_Vector irrelevant); the client keeps all three, so each of z\'s sources may be a head: rows '
+              'copied by value (Vector4), or a by-value Vector3 parameter of an inline helper')
+FILE = 'app/shared/orbitalmanager.cpp'
+SYMBOL = ''
+ADDRESS = 0x4F2CB0
+ZB = '\tVector3 z;\n\trot.Get_X_Vector(&z);\n'
+YB = '\tVector3 y;\n\tVector3::Cross_Product(z, x, &y);\n'
+TM = '\tMatrix3D tm;\n\ttm.Set(x, y, z, pos);\n'
+FUNC = 'void OrbitalObject::Update(CameraClass *camera, float time)\n'
+H1 = ('static inline void Orbital_Up(Vector3 z, const Vector3 &x, Vector3 *y)\n{\n\tVector3::Cross_Product(z, x, y);\n}\n\n')
+FORMS = {
+    'E4_rowcopies': [(ZB, '\tVector4 r0 = rot[0];\n\tVector4 r1 = rot[1];\n\tVector4 r2 = rot[2];\n\tVector3 z(r0.X, r1.X, r2.X);\n')],
+    'E5_rowcopies_set': [(ZB, '\tVector4 r0 = rot[0];\n\tVector4 r1 = rot[1];\n\tVector4 r2 = rot[2];\n\tVector3 z;\n\tz.Set(r0.X, r1.X, r2.X);\n')],
+    'H1_up_byval': [(FUNC, H1 + FUNC), (YB, '\tVector3 y;\n\tOrbital_Up(z, x, &y);\n')],
+    'E6_zcopy': [(ZB, '\tVector3 zr;\n\trot.Get_X_Vector(&zr);\n\tVector3 z = zr;\n')],
+}
+
+# ===== batch b11 (N13, run 2026-12-05) =====
+HYPOTHESIS = ('N13 batch 11: heads fix r2 (E4/K1/K2 r2 masked 0) but break r1 (+12 rows, Matrix3D Row ctors not inlined: '
+              'inline budget). Pair the heads with cheaper r2 code (12-float Set / ctor, no operator[] x12)')
+FILE = 'app/shared/orbitalmanager.cpp'
+SYMBOL = ''
+ADDRESS = 0x4F2CB0
+ZB = '\tVector3 z;\n\trot.Get_X_Vector(&z);\n'
+SETB = '\tMatrix3D tm;\n\ttm.Set(x, y, z, pos);\n'
+S12 = '\tMatrix3D tm;\n\ttm.Set(x.X, y.X, z.X, pos.X, x.Y, y.Y, z.Y, pos.Y, x.Z, y.Z, z.Z, pos.Z);\n'
+C12 = '\tMatrix3D tm(x.X, y.X, z.X, pos.X, x.Y, y.Y, z.Y, pos.Y, x.Z, y.Z, z.Z, pos.Z);\n'
+K2 = ('\tVector3 r0(rot[0][0], rot[0][1], rot[0][2]);\n\tVector3 r1(rot[1][0], rot[1][1], rot[1][2]);\n'
+      '\tVector3 r2(rot[2][0], rot[2][1], rot[2][2]);\n\tVector3 z(r0.X, r1.X, r2.X);\n')
+E4 = '\tVector4 r0 = rot[0];\n\tVector4 r1 = rot[1];\n\tVector4 r2 = rot[2];\n\tVector3 z(r0.X, r1.X, r2.X);\n'
+K1 = '\tVector4 r1 = rot[1];\n\tVector4 r2 = rot[2];\n\tVector3 z(rot[0][0], r1.X, r2.X);\n'
+FORMS = {
+    'K2_s12': [(ZB, K2), (SETB, S12)],
+    'E4_s12': [(ZB, E4), (SETB, S12)],
+    'K1_s12': [(ZB, K1), (SETB, S12)],
+    'K2_c12': [(ZB, K2), (SETB, C12)],
+    'K1_c12': [(ZB, K1), (SETB, C12)],
+    'E4_c12': [(ZB, E4), (SETB, C12)],
+    'zctor_s12': [(ZB, '\tVector3 z(rot[0][0], rot[1][0], rot[2][0]);\n'), (SETB, S12)],
+}
+
+# ===== batch b13 (N13, run 2026-12-05) =====
+HYPOTHESIS = ('N13 batch 13: K1_s12 leaves the cross product\'s fmul operand order (ours x first, the client z first, as '
+              'base had with z propagated); z built by Set / members, y by value or written out per component')
+FILE = 'app/shared/orbitalmanager.cpp'
+SYMBOL = ''
+ADDRESS = 0x4F2CB0
+ZB = '\tVector3 z;\n\trot.Get_X_Vector(&z);\n'
+YB = '\tVector3 y;\n\tVector3::Cross_Product(z, x, &y);\n'
+SETB = '\tMatrix3D tm;\n\ttm.Set(x, y, z, pos);\n'
+S12 = '\tMatrix3D tm;\n\ttm.Set(x.X, y.X, z.X, pos.X, x.Y, y.Y, z.Y, pos.Y, x.Z, y.Z, z.Z, pos.Z);\n'
+K1 = '\tVector4 r1 = rot[1];\n\tVector4 r2 = rot[2];\n\tVector3 z(rot[0][0], r1.X, r2.X);\n'
+K1S = '\tVector4 r1 = rot[1];\n\tVector4 r2 = rot[2];\n\tVector3 z;\n\tz.Set(rot[0][0], r1.X, r2.X);\n'
+K1M = '\tVector4 r1 = rot[1];\n\tVector4 r2 = rot[2];\n\tVector3 z;\n\tz.X = rot[0][0];\n\tz.Y = r1.X;\n\tz.Z = r2.X;\n'
+YV = '\tVector3 y = Vector3::Cross_Product(z, x);\n'
+YE = '\tVector3 y;\n\ty.X = x.Z * z.Y - x.Y * z.Z;\n\ty.Y = x.X * z.Z - x.Z * z.X;\n\ty.Z = x.Y * z.X - x.X * z.Y;\n'
+YE2 = '\tVector3 y(x.Z * z.Y - x.Y * z.Z, x.X * z.Z - x.Z * z.X, x.Y * z.X - x.X * z.Y);\n'
+FORMS = {
+    'K1S_s12': [(ZB, K1S), (SETB, S12)],
+    'K1M_s12': [(ZB, K1M), (SETB, S12)],
+    'K1_yv_s12': [(ZB, K1), (YB, YV), (SETB, S12)],
+    'K1_ye_s12': [(ZB, K1), (YB, YE), (SETB, S12)],
+    'K1_ye2_s12': [(ZB, K1), (YB, YE2), (SETB, S12)],
+    'K1_cxz': [(ZB, K1), (YB, '\tVector3 y;\n\tVector3::Cross_Product(x, z, &y);\n\ty = -y;\n'), (SETB, S12)],
+}
+
+# ===== batch b16 (N13, run 2026-12-05) =====
+HYPOTHESIS = ('N13 batch 16: E4_s12 matches the client frame symbol for symbol (rot -112, down/y -124, $T -128, tmp/z -140); '
+              'left: the cross product loads x ($T temps of -dir) before z (named). Make z the temporary instead')
+FILE = 'app/shared/orbitalmanager.cpp'
+SYMBOL = ''
+ADDRESS = 0x4F2CB0
+ZB = '\tVector3 z;\n\trot.Get_X_Vector(&z);\n'
+YB = '\tVector3 y;\n\tVector3::Cross_Product(z, x, &y);\n'
+SETB = '\tMatrix3D tm;\n\ttm.Set(x, y, z, pos);\n'
+S12 = '\tMatrix3D tm;\n\ttm.Set(x.X, y.X, z.X, pos.X, x.Y, y.Y, z.Y, pos.Y, x.Z, y.Z, z.Z, pos.Z);\n'
+S12R = '\tMatrix3D tm;\n\ttm.Set(x.X, y.X, r0.X, pos.X, x.Y, y.Y, r1.X, pos.Y, x.Z, y.Z, r2.X, pos.Z);\n'
+ROWS = '\tVector4 r0 = rot[0];\n\tVector4 r1 = rot[1];\n\tVector4 r2 = rot[2];\n'
+FORMS = {
+    'T1_ztmp': [(ZB, ROWS), (YB, '\tVector3 y;\n\tVector3::Cross_Product(Vector3(r0.X, r1.X, r2.X), x, &y);\n'), (SETB, S12R)],
+    'T2_ztmp_yv': [(ZB, ROWS), (YB, '\tVector3 y = Vector3::Cross_Product(Vector3(r0.X, r1.X, r2.X), x);\n'), (SETB, S12R)],
+    'T3_zcref': [(ZB, ROWS + '\tconst Vector3 &z = Vector3(r0.X, r1.X, r2.X);\n'), (SETB, S12)],
+    'T4_zcopyinit': [(ZB, ROWS + '\tVector3 z = Vector3(r0.X, r1.X, r2.X);\n'), (SETB, S12)],
+    'T5_ycomp': [(ZB, ROWS), (YB, '\tVector3 y(r1.X * x.Z - r2.X * x.Y, r2.X * x.X - r0.X * x.Z, r0.X * x.Y - r1.X * x.X);\n'), (SETB, S12R)],
+    'T6_ycomp_set': [(ZB, ROWS), (YB, '\tVector3 y;\n\ty.X = r1.X * x.Z - r2.X * x.Y;\n\ty.Y = r2.X * x.X - r0.X * x.Z;\n\ty.Z = r0.X * x.Y - r1.X * x.X;\n'), (SETB, S12R)],
+}
+
+# ===== batch b19 (N13, run 2026-12-05) =====
+HYPOTHESIS = ('N13 batch 19: the cross product loads x\'s spilled temps before z (client z first): x built other ways '
+              '(Direction directly, *pdir, float locals, component negation)')
+FILE = 'app/shared/orbitalmanager.cpp'
+SYMBOL = ''
+ADDRESS = 0x4F2CB0
+XB = '\tVector3 x = -dir;\n'
+FORMS = {
+    'X1_member': [(XB, '\tVector3 x = -Direction;\n')],
+    'X2_pdir': [(XB, '\tVector3 x = -*pdir;\n')],
+    'X3_floats': [(XB, '\tfloat xx = -dir.X; float xy = -dir.Y; float xz = -dir.Z; Vector3 x(xx, xy, xz);\n')],
+    'X4_copy_neg': [(XB, '\tVector3 x = dir; x.X = -x.X; x.Y = -x.Y; x.Z = -x.Z;\n')],
+    'X5_copy_unary': [(XB, '\tVector3 x(dir); x = -x;\n')],
+    'X6_ctor_zyx': [(XB, '\tVector3 x; x.Z = -dir.Z; x.Y = -dir.Y; x.X = -dir.X;\n')],
+}
+
+# ===== batch b20 (N13, run 2026-12-05) =====
+HYPOTHESIS = ('N13 batch 20: VC6 orders the two memory leaves x.Z ($T) and z.Y (field of the aggregate z) x first; if '
+              'the client\'s z values are scalars (not a Vector3 aggregate) the leaves are two scalars: z as three floats')
+FILE = 'app/shared/orbitalmanager.cpp'
+SYMBOL = ''
+ADDRESS = 0x4F2CB0
+ZB = '\tVector3 z(row0.X, row1.X, row2.X);'
+YB = '\tVector3 y;\n\tVector3::Cross_Product(z, x, &y);\n'
+S12 = '\ttm.Set(x.X, y.X, z.X, pos.X, x.Y, y.Y, z.Y, pos.Y, x.Z, y.Z, z.Z, pos.Z);\n'
+S12F = '\ttm.Set(x.X, y.X, zx, pos.X, x.Y, y.Y, zy, pos.Y, x.Z, y.Z, zz, pos.Z);\n'
+FL = '\tfloat zx = row0.X, zy = row1.X, zz = row2.X;'
+YE = '\tVector3 y;\n\ty.X = zy * x.Z - zz * x.Y;\n\ty.Y = zz * x.X - zx * x.Z;\n\ty.Z = zx * x.Y - zy * x.X;\n'
+YE2 = '\tVector3 y(zy * x.Z - zz * x.Y, zz * x.X - zx * x.Z, zx * x.Y - zy * x.X);\n'
+FORMS = {
+    'Z1_floats_ye': [(ZB, FL), (YB, YE), (S12, S12F)],
+    'Z2_floats_ye2': [(ZB, FL), (YB, YE2), (S12, S12F)],
+    'Z3_floats_tmpcross': [(ZB, FL), (YB, '\tVector3 y;\n\tVector3::Cross_Product(Vector3(zx, zy, zz), x, &y);\n'), (S12, S12F)],
+    'Z4_floats_vec': [(ZB, FL + ' Vector3 z(zx, zy, zz);')],
+}
+
+# ===== batch b21 (N13, run 2026-12-05) =====
+HYPOTHESIS = ('N13 batch 21: float leaves (Z1) put the rot+0 head as the memory operand and load the other leaves first: '
+              'the client\'s z leaves load first, so z must keep its copies yet read as plain leaves: other z builds')
+FILE = 'app/shared/orbitalmanager.cpp'
+SYMBOL = ''
+ADDRESS = 0x4F2CB0
+ZB = '\tVector3 z(row0.X, row1.X, row2.X);'
+FORMS = {
+    'V1_assign': [(ZB, '\tVector3 z; z = Vector3(row0.X, row1.X, row2.X);')],
+    'V2_idx': [(ZB, '\tVector3 z(row0[0], row1[0], row2[0]);')],
+    'V3_const': [(ZB, '\tconst Vector3 z(row0.X, row1.X, row2.X);')],
+    'V4_set': [(ZB, '\tVector3 z; z.Set(row0.X, row1.X, row2.X);')],
+    'V5_memb_zyx': [(ZB, '\tVector3 z; z.Z = row2.X; z.Y = row1.X; z.X = row0.X;')],
+    'V6_copyinit_tmp': [(ZB, '\tVector3 z = Vector3(row0.X, row1.X, row2.X);')],
+    'V7_v4z': [(ZB, '\tVector4 z(row0.X, row1.X, row2.X, 0.0f);')],
+}
+

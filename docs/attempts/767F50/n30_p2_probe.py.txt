@@ -1,0 +1,23 @@
+exec(open('.work/N30/p1.py').read().split('FORMS = {')[0])
+HYPOTHESIS = ("N30 probe batch p2 on 0x767F50 (diagnostic only, never committed): which switch case makes the final vtable edx")
+caseA = cut('\t\tcase 0:', '\t\t\tbreak;\n')
+case7 = cut('\t\tcase 7:', '\t\t\tbreak;\n')
+case8 = cut('\t\tcase 8:', '\t\t\tbreak;\n')
+c16 = '\t\t\tStart_Game();\n'
+c17 = '\t\t\tKill_Kernel();\n'
+c18 = '\t\t\tUnknown_76A370();\n'
+def keep_labels_break(c):
+    lines = c.split('\n')
+    lab = [l for l in lines if l.strip().startswith('case ')]
+    new = '\n'.join(lab) + '\n\t\t\tbreak;\n'
+    return new + '\n' * (c.count('\n') - new.count('\n'))
+FORMS = {
+    'noA': [(caseA, keep_labels_break(caseA))],
+    'no7': [(case7, keep_labels_break(case7))],
+    'no8': [(case8, keep_labels_break(case8))],
+    'no16': [(c16, '\n')],
+    'no17': [(c17, '\n')],
+    'no18': [(c18, '\n')],
+    'noAfail': [(caseA, caseA.replace('FAIL_IF(!CharacterView) return;', ''))],
+    'no8fail': [(case8, case8.replace('FAIL_IF(!CharacterView) return;', ''))],
+}

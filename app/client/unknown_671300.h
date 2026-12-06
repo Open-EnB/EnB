@@ -24,7 +24,7 @@ public:
 	Unknown_671300Class(RenderObjClass *robj, int bar_model, const LayerClass &layer, int scroll_x, int scroll_y, int flags);	// 0x671300 (ButtonGadgetClass 0x675240 with 0x77)  // NAME 3 agree qwen+sonnet [bar_model, flags, scroll_x, scroll_y, robj 1 neutral, layer 1 neutral]; was unknown2, unknown3: neutral, the base's / was unknown1, unknown4
 	Unknown_671300Class(RenderObjClass *robj, int bar_model, int scroll_x, int scroll_y, int flags);	// 0x671410 (ButtonGadgetClass 0x675310 with 0x77)  // NAME 3 agree qwen+sonnet [bar_model, flags, scroll_x, scroll_y, robj 1 neutral]; was unknown2, unknown3: neutral, the base's / was unknown1, unknown4
 	virtual ~Unknown_671300Class();						// +0x00 0x6714F0 (deleting 0x6713E0)
-	virtual bool Unknown_2C(KernelEventClass *event, float x, float y, unsigned int mask);	// +0x2C 0x671570  // NAME 1 [event, x, y, mask]: the base's
+	virtual bool Action(KernelEventClass *event, float x, float y, unsigned int mask);	// +0x2C 0x671570	// NAME 2 builder [event 2, mask 2, x 2, y 2]; was Unknown_2C
 	virtual void Set_Alpha(float speed);				// +0xA4 0x671650  // NAME 3 agree qwen+sonnet [speed 3 agree]; was Unknown_A4: what 0x6716B0 does with it
 	virtual void Unknown_A8();							// +0xA8 0x671670
 	virtual void On_Frame_Update();							// +0xAC 0x6716B0 (the buff gadget's 0x665F20: every frame)	// NAME 3 agree qwen+sonnet; was Unknown_AC

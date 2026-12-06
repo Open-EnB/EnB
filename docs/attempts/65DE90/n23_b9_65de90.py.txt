@@ -1,0 +1,17 @@
+HYPOTHESIS = ('N23 0x65DE90: the bool-local early-exit lever (0x7BCA70, 2026-12-05; workflow: an || early-exit test the '
+              'client lays out inline comes from a bool local): case 1\'s Set_Channel test and the default\'s range tests')
+FILE = 'app/client/chatgadg.cpp'
+SYMBOL = 'ChatGadgetClass::Unknown_65DE90'
+ADDRESS = 0x65DE90
+
+C1 = '\t\t\tif (chatpanel == NULL || !chatpanel->Set_Channel(4)) break;\n'
+A = (C1, '\t\t\t{ bool set = (chatpanel != NULL && chatpanel->Set_Channel(4)); if (!set) break; }\n')
+A2 = (C1, '\t\t\t{ bool failed = (chatpanel == NULL || !chatpanel->Set_Channel(4)); if (failed) break; }\n')
+R1 = '\t\t\tif (key >= 0x15 && key <= 0x1D) {\n'
+B = (R1, '\t\t\tbool emote = (key >= 0x15 && key <= 0x1D); if (emote) {\n')
+R2 = '\t\t\tif (key < 0x0C || key > 0x14) {\n'
+C = (R2, '\t\t\tbool outside = (key < 0x0C || key > 0x14); if (outside) {\n')
+K = '\tif (key == -1) {\n'
+D = (K, '\tbool none = (key == -1); if (none) {\n')
+FORMS = {'A': [A], 'A2': [A2], 'B': [B], 'C': [C], 'D': [D], 'AB': [A, B], 'AC': [A, C], 'ABC': [A, B, C],
+         'A2BC': [A2, B, C], 'BC': [B, C], 'ABCD': [A, B, C, D]}

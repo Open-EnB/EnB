@@ -1,0 +1,9 @@
+HYPOTHESIS = 'N21 lever (budget spent by real code, D302): the found pair read through the const_iterator\'s operator-> (it->second) in the early-out test'
+FILE = 'app/client/ui_starbase.cpp'
+SYMBOL = 'StarbaseInterface::Unknown_63DFE0'
+ADDRESS = 0x63DFE0
+T = 'if (it == UnknownD4.end() || (savatar = (*it).second) == NULL) {'
+FORMS = {
+    'arrow': [(T, T.replace('(*it).second', 'it->second'))],
+    'arrow_ne': [(T, 'if (it == UnknownD4.end() || (savatar = it->second) == 0) {')],
+}

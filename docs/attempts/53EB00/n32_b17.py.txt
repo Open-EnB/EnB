@@ -1,0 +1,20 @@
+HYPOTHESIS = 'N32 b17: the FPS Draw_Text statement spends the first FPS += nested budget (b16: without it Store_Length inlines as the client has it): cheaper / other spellings of that statement'
+FILE = 'app/client/frameint.cpp'
+SYMBOL = 'FrameInterfaceClass::Update_Render'
+ADDRESS = 0x53EB00
+
+DRAW = "\t\t((SpaceClientClass *)Client)->Text->Draw_Text(text);\n\t}\n\n\tMessage_Stat"
+def d(stmt):
+    return [(DRAW, "\t\t" + stmt + "\n\t}\n\n\tMessage_Stat")]
+C1 = ("\tif (((SpaceClientClass *)Client)->Unknown14EC == 1) {\n", "\tif (((SpaceClientClass *)Get_Client())->Unknown14EC == 1) {\n")
+
+FORMS = {
+    'peek': d("((SpaceClientClass *)Client)->Text->Draw_Text(text.Peek_Buffer());"),
+    'cchar': d("((SpaceClientClass *)Client)->Text->Draw_Text((const char *)text);"),
+    'static_cast': d("static_cast<SpaceClientClass *>(Client)->Text->Draw_Text(text);"),
+    'color': d("((SpaceClientClass *)Client)->Text->Draw_Text(text, 0xFFFFFFFF);"),
+    'renderer': d("Render2DTextClass *renderer = ((SpaceClientClass *)Client)->Text; renderer->Draw_Text(text);"),
+    'diag_empty': d("((SpaceClientClass *)Client)->Text->Draw_Text(\"\");"),
+    'diag_noclient': d("((Render2DTextClass *)0)->Draw_Text(text);"),
+    'c1_peek': [C1] + d("((SpaceClientClass *)Client)->Text->Draw_Text(text.Peek_Buffer());"),
+}

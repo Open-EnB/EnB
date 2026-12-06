@@ -243,7 +243,7 @@ void StarmapInterface::One_Time()
 	for (int i = 0; i < 7; i++) {
 		RenderObjClass *robj = InterfaceMesh->Get_Sub_Object_By_Name(Unknown_B9F8B8[i]);
 		Unknown_496AE0(robj, false);
-		ButtonGadgetClass *button = new ButtonGadgetClass(robj, 0x55, 5);
+		ButtonGadgetClass *button = new ButtonGadgetClass(robj, GadgetClass::LEFTPRESS | GadgetClass::LEFTRELEASE | GadgetClass::RIGHTPRESS | GadgetClass::RIGHTRELEASE, 5);	// NAME 2 builder
 		Buttons[i] = button;
 		GadgetClass::Set_Tooltip(button, "UI_STARMAP", Unknown_B9F8B8[i]);
 		robj->Release_Ref();
@@ -251,7 +251,7 @@ void StarmapInterface::One_Time()
 	}
 	Unknown64.Unknown_6870E0(new BoundedUIBackGadget(InterfaceMesh), 9, View, 1, 0);
 	Unknown_7C8E00(Get_Min_Frame());
-	StarmapHowToWindow = Create_Get(new DynamicWindowInterface(Client, "STARMAP_HOW_TO", 2));
+	StarmapHowToWindow = Create_NEW(new DynamicWindowInterface(Client, "STARMAP_HOW_TO", 2));
 	StarmapHowToWindow->Add_Text("STARMAP_HOW_TO", 0, 0x10, "Starmap Click Controls:");
 	StarmapHowToWindow->Add_Text("STARMAP_HOW_TO", 1, 0x10, "   -Left click an object icon to select warp destination");
 	StarmapHowToWindow->Add_Text("STARMAP_HOW_TO", 2, 0x10, "   -Right click on map to center location");
@@ -261,7 +261,7 @@ void StarmapInterface::One_Time()
 	StarmapHowToWindow->Add_Text("STARMAP_HOW_TO", 6, 0x10, "   -Right drag on map to zoom in and out");
 	StarmapHowToWindow->UnknownA8 = false;
 	StarmapHowToWindow->Change_View(View, false);
-	GalaxyMapHowToWindow = Create_Get(new DynamicWindowInterface(Client, "STARMAP_HOW_TO", 2));
+	GalaxyMapHowToWindow = Create_NEW(new DynamicWindowInterface(Client, "STARMAP_HOW_TO", 2));
 	GalaxyMapHowToWindow->Add_Text("STARMAP_HOW_TO", 0, 0x10, "Galaxy Map Click Controls:");
 	GalaxyMapHowToWindow->Add_Text("STARMAP_HOW_TO", 1, 0x10, "   -Left click anywhere to zoom to a location");
 	GalaxyMapHowToWindow->Add_Text("STARMAP_HOW_TO", 2, 0x10, "   -Right click anywhere to zoom out from a location");
@@ -350,7 +350,7 @@ void StarmapInterface::Deactivate()
 // @0x7C8490
 bool StarmapInterface::Process_Input(int key)
 {
-	bool modified = (Unknown_BE5F34 & 0x70) != 0;
+	bool modified = (Unknown_BE5F34 & (GadgetClass::RIGHTPRESS | GadgetClass::RIGHTHELD | GadgetClass::RIGHTRELEASE)) != 0;  // NAME 2 builder: a right-button event (RIGHTPRESS / RIGHTHELD / RIGHTRELEASE)
 	switch (key) {
 	case 2:
 		SoundLibrary::Play_2D_Sound("TextClick03.wav", 2);
@@ -631,7 +631,7 @@ StarmapPIPClass *StarmapInterface::Get_Starmap_PIP(bool on)
 void StarmapInterface::Unknown_7C8E00(float frame)
 {
 	CurrentFrame = frame;
-	InterfaceMesh->Set_Animation(MeshAnim.Peek(), frame, 0);
+	InterfaceMesh->Set_Animation(MeshAnim.Peek(), frame, RenderObjClass::ANIM_MODE_MANUAL);
 	CurrentPip->Update_Viewport(Viewport);
 }
 
@@ -787,7 +787,7 @@ void StarmapInterface::Unknown_7C94C0(bool on)
 **
 **	Placement: the FAIL_IFs at lines 211-239, 301, 311, 581 and 694-703 name the file; 0x7C91A0 and 0x7C94C0 have no
 **	assert but 0x7C8980 and 0x7C8C20 call them (the only callers), and their data are this window's (+0xAC, +0xCC, +0xA8).
-**	The object runs 0x7C63D0-0x7C96E0: after the two come the COMDATs Create_Get 0x7C9590, Clear 0x7C95C0,
+**	The object runs 0x7C63D0-0x7C96E0: after the two come the COMDATs Create_NEW 0x7C9590, Clear 0x7C95C0,
 **	operator-> 0x7C9600, Create_Peek 0x7C9620 and the vtable's this-adjusters 0x7C96D0 / 0x7C96E0. The PermStringInit
 **	at 0xBE87E4 (0x7C6380, atexit 0x7C63B0) comes first in it, after targeting.cpp's <string> initialiser 0x7C6350.
 **

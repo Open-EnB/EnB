@@ -1,0 +1,16 @@
+HYPOTHESIS = 'N4 lever on 0x55F140: the galaxies list walk through a const_iterator, with and without the dead size() device (D302)'
+FILE = 'app/client/ui_avsel.cpp'
+SYMBOL = 'AvatarSelectionInterface::Unknown_55F140'
+ADDRESS = 0x55F140
+LOOP = '\tfor (std::list<LoginGalaxyClass>::iterator it = galaxies.begin(); it != galaxies.end(); it++) {'
+CLOOP = LOOP.replace('::iterator it', '::const_iterator it')
+DEAD = '\tgalaxies.size();\t// device (D302)'
+NODEAD = '\t;\t// device (D302)'
+FORMS = {
+    'cit': [(LOOP, CLOOP)],
+    'cit_nodead': [(LOOP, CLOOP), (DEAD, NODEAD)],
+    'nodead': [(DEAD, NODEAD)],
+    'cit_pre_nodead': [(LOOP, CLOOP.replace('it++)', '++it)')), (DEAD, NODEAD)],
+    'cit_decl_nodead': [(LOOP, '\tstd::list<LoginGalaxyClass>::const_iterator it;\n\tfor (it = galaxies.begin(); it != galaxies.end(); it++) {'), (DEAD + 'x', '')] if False else
+                       [(DEAD, '\tstd::list<LoginGalaxyClass>::const_iterator it;\t// device (D302)'), (LOOP, '\tfor (it = galaxies.begin(); it != galaxies.end(); it++) {')],
+}

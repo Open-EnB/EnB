@@ -1,0 +1,17 @@
+HYPOTHESIS = ('N23 0x769680 Go_Back_Step: the bool-local early-exit lever (0x7BCA70, 2026-12-05): the entry test in a '
+              'bool local / as an early return, to make VC6 keep the client\'s 1 in ebx')
+FILE = 'app/client/tasks/tsk_login.cpp'
+SYMBOL = 'LoginTaskClass::Go_Back_Step'
+ADDRESS = 0x769680
+
+T = '\tif (Step < 16 && Step != 10 && Step != 11 && Step != 9) {\n'
+C = 'Step < 16 && Step != 10 && Step != 11 && Step != 9'
+FORMS = {
+    'bool': [(T, '\tbool valid = (%s); if (valid) {\n' % C)],
+    'bool_ret': [(T, '\tbool valid = (%s); if (!valid) return; {\n' % C)],
+    'ret': [(T, '\tif (!(%s)) return; {\n' % C)],
+    'ret_or': [(T, '\tif (Step >= 16 || Step == 10 || Step == 11 || Step == 9) return; {\n')],
+    'bool_or': [(T, '\tbool skip = (Step >= 16 || Step == 10 || Step == 11 || Step == 9); if (!skip) {\n')],
+    'bool_ret_or': [(T, '\tbool skip = (Step >= 16 || Step == 10 || Step == 11 || Step == 9); if (skip) return; {\n')],
+    'bool16': [(T, '\tbool valid = Step < 16; if (valid && Step != 10 && Step != 11 && Step != 9) {\n')],
+}

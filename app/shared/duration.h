@@ -226,8 +226,9 @@ public:
 	bool operator<(const DurationClass &that) const { return Time < that.Time; }
 	bool operator>=(const DurationClass &that) const { return Time >= that.Time; }
 	DurationClass operator-(const DurationClass &that) const { return DurationClass(Time - that.Time); }
-#ifdef __DURATION_SUM	// mainview.cpp only: other files' declaration counts move aux_roots.cpp's SYMBOL_PAD windows (workflow.md 3.4)
-	DurationClass operator+(const DurationClass &that) const { return DurationClass(Time + that.Time); }	// 0x514B00 (out of line in MainViewClass::Update)
+#ifdef __DURATION_SUM	// mainview.cpp and ui_scan.cpp only: other files' declaration counts move aux_roots.cpp's SYMBOL_PAD windows (workflow.md 3.4)
+	DurationClass &operator+=(const DurationClass &that) { Time += that.Time; return *this; }	// NAME 2 builder [that 2]
+	template<class T> DurationClass operator+(const T &that) const { DurationClass result(*this); result += that; return result; }	// 0x514B00 (out of line in MainViewClass::Update, a template instance)  // NAME 2 builder [that 2, result 2]
 #endif
 };
 
@@ -252,8 +253,11 @@ public:
 **	and gives aux_roots 0x6FB1E0 back (DU, run 2026-11-15).
 **
 **	DurationClass::operator+ (0x514B00, out of line in MainViewClass::Update, its only copy) sits behind
-**	__DURATION_SUM, which only mainview.cpp defines: a member every file saw would move aux_roots.cpp's
+**	__DURATION_SUM, which only mainview.cpp and ui_scan.cpp define: a member every file saw would move aux_roots.cpp's
 **	SYMBOL_PAD windows (BG7, run 2026-11-19).
+**	It is a member template over operator+= (N17, run 2026-12-05): the client places 0x514B00 among mainview.obj's
+**	template instances, and VC6 keeps it out of line under ClientClass::Get_Server_Time only with its own nested
+**	inline call (a plain sum inlines, res 70).
 **
 **	Clamp_Int is the client's: MessageLinePacketClass's value constructor (0x89D760, pkmessageline's
 **	object) inlines a clamp whose FAIL_IF ('t > INT_MAX') reports ..\shared\duration.h, line 205

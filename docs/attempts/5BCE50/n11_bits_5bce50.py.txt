@@ -1,0 +1,30 @@
+HYPOTHESIS = ('Update_Line 0x5BCE50 register residue: the client\'s asserts name the value\'s flag bits (max.IsInt, '
+              'per.IsFloat); Get_Value\'s setters store IsInt (N11 36 -> 2). The arms\' tests as the bitfields '
+              '(value.IsInt / value.IsFloat) instead of the flags local change what VC6 keeps in registers.')
+FILE = 'app/client/ui_mfd.cpp'
+SYMBOL = ''
+ADDRESS = 0x5BCE50
+
+SRC = open(FILE, encoding='utf-8').read()
+s = SRC.index('void MFDInterface::Update_Line(')
+e = SRC.index('\n}\n', s)
+BODY = SRC[s:e]
+
+T4 = '\tif (flags & 4) {\n'
+T8 = '\t} else if (flags & 8) {\n'
+FL = '\tunsigned int flags = value.Flags;\n'
+assert T4 in BODY and T8 in BODY and FL in BODY
+
+
+def f(b):
+    return [(BODY, b)]
+
+
+B1 = BODY.replace(T4, '\tif (value.IsInt) {\n').replace(T8, '\t} else if (value.IsFloat) {\n')
+B2 = BODY.replace(T4, '\tif (value.IsInt) {\n')
+B3 = B1.replace(FL, '\n').replace('flags & ', 'value.Flags & ').replace('int allocated = value.Flags & 1;', 'int allocated = value.Flags & 1;')
+FORMS = {
+    'bits48': f(B1),
+    'bits4': f(B2),
+    'bits48_noloc': f(B3),
+}

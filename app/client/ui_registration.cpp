@@ -336,7 +336,7 @@ RegistrationInterface::RegistrationInterface(UIViewClass *view, LayerClass *laye
 	// +0x560 / +0x564 are Unknown478.UnknownE8 / UnknownEC: its constructor zeroes them
 
 {
-	UnknownD8.size(); switch (mode) {  // device (D302): dead-read, holds 0x5EF0B0 0x603BB0 0x603E90 (D272: two with the view read through Get_View() directly below)
+	UnknownD8.size(); switch (mode) {  // device (D302): dead-read, holds 0x5EF0B0 0x5F0660 0x603E90 (N36 2026-12-06 measure; 0x603BB0 before) (D272: two with the view read through Get_View() directly below)
 		case 3: UnknownD4 = 0x17;
 		Unknown11D = true;
 		Unknown1C8 = false;
@@ -891,7 +891,7 @@ void RegistrationInterface::Unknown_5F2B20(int id, const char *name, const char 
 	RenderObjClass *robj = !in_frame ? DialogRenderObj->Get_Sub_Object_By_Name(name) : UnknownBC->Peek_Model()->Get_Sub_Object_By_Name(name);
 	G_ASSERT(robj);
 	Unknown_496AE0(robj, false);
-	ButtonGadgetClass *gadget = new ButtonGadgetClass(robj, *Layer, 5, 3);
+	ButtonGadgetClass *gadget = new ButtonGadgetClass(robj, *Layer, GadgetClass::LEFTPRESS | GadgetClass::LEFTRELEASE, 3);	// NAME 2 builder
 	RegistrationButtonStruct button;
 	button.Gadget = gadget;
 	button.Name = name;
@@ -1730,7 +1730,7 @@ void RegistrationInterface::Unknown_5F3770(int state)
 				Unknown_5F2B20(0x2d,"LEFT_BUTTON","LEFT_BUTTON_RG_D4",0,0,0);
 				Unknown_5F2B20(6,"RIGHT_BUTTON","RIGHT_BUTTON_RG_D4",0,0,0);
 				Unknown_5F2B20(7,"MIDDLE_BUTTON","MIDDLE_BUTTON_RG_D4",0,0,0);
-				Unknown_5F3510(7, Unknown1D0); UnknownD8.begin(); UnknownD8.begin(); UnknownD8.begin(); UnknownD8.begin();  // device (D302): dead-read x4, holds 0x5F3770 0x604E70 0x604F50 with line 1815 (D272: exact 0x6092D0 cuts and 0x5F6D01..0x5F6D41 out of line)
+				Unknown_5F3510(7, Unknown1D0); UnknownD8.begin(); UnknownD8.begin(); UnknownD8.begin(); UnknownD8.begin();  // device (D302): dead-read x4, holds 0x5F3770 0x604E70 0x604F50 with line 1815 (N36 2026-12-06: measured "free" at trybatch's keys, where 0x5F3770 is not exact, but its residue 14 -> 526 without them) (D272: exact 0x6092D0 cuts and 0x5F6D01..0x5F6D41 out of line)
 				if (!Unknown1CD) {
 					if (!TutorialManagerClass::Get_Instance()->Is_Completed("REG13")) {
 						UnknownBC->Get_Unknown198()->Unknown_784C90("REG13", false);

@@ -136,11 +136,11 @@ void PDACargoInterface::One_Time()	// NAME 1 neutral
 		RenderObjClass *robj = InterfaceMesh->Get_Sub_Object_By_Name(CargoButtonNames[i]);
 		Unknown_496AE0(robj, 0);
 		if (i + 13 == 15) {
-			Buttons5[i] = new ButtonGadgetClass(robj, 5, 3);
+			Buttons5[i] = new ButtonGadgetClass(robj, GadgetClass::LEFTPRESS | GadgetClass::LEFTRELEASE, 3);
 		} else if (i + 13 == 16) {
-			Buttons5[i] = new ButtonGadgetClass(robj, 0x50, 3);
+			Buttons5[i] = new ButtonGadgetClass(robj, GadgetClass::RIGHTPRESS | GadgetClass::RIGHTRELEASE, 3);
 		} else {
-			Buttons5[i] = new ButtonGadgetClass(robj, 0x55, 3);
+			Buttons5[i] = new ButtonGadgetClass(robj, GadgetClass::LEFTPRESS | GadgetClass::LEFTRELEASE | GadgetClass::RIGHTPRESS | GadgetClass::RIGHTRELEASE, 3);
 		}
 		GadgetClass::Set_Tooltip(Buttons5[i], "UI_PDA_CARGO", CargoButtonNames[i]);
 		Buttons5[i]->Set_Sort_Order(first);
@@ -298,7 +298,7 @@ void PDACargoInterface::Update_Credits(bool all)
 	MoneyType money;	// NAME 2 builder
 	const DeltaMoney *field;	// NAME 2 builder
 	if (all) {
-		field = Unknown_Get_Set_Field<DeltaMoney>(aux, "Money");
+		field = Find_Valid_Or_Default<DeltaMoney>(aux, "Money");
 	} else {
 		field = Find_Changed<DeltaMoney>(aux, "Money");
 	}

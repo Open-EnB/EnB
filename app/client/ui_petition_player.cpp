@@ -130,7 +130,7 @@ bool PetitionPlayerInterface::Process_Input(int key)
 		default:
 			return(false);
 	}
-	Page = Create_Get(new PetitionPlayerEntryInterface(Client->As_Space_Client(), type));
+	Page = Create_NEW(new PetitionPlayerEntryInterface(Client->As_Space_Client(), type));
 	Page->Set_Parent(this);
 	Page->One_Time();
 	Page->Unknown_88(InterfaceMesh, "TRANS_BONE");
@@ -167,7 +167,7 @@ void PetitionPlayerInterface::Unknown_5D5F40()
 /*
 **	Notes.
 **	Object 0x5D5740-0x5D6027: the constructor 0x5D5740, the deleting destructor 0x5D57B0, the functions in the client's
-**	order, Create_Get<PetitionPlayerEntryInterface> 0x5D5F70, ~RefCountPtr<PetitionPlayerEntryInterface> 0x5D5FA0 (the
+**	order, Create_NEW<PetitionPlayerEntryInterface> 0x5D5F70, ~RefCountPtr<PetitionPlayerEntryInterface> 0x5D5FA0 (the
 **	unwind's), the guarded std::ctype<unsigned short>::id initialiser (the object's <string>), then the adjustor thunks
 **	0x5D6010 / 0x5D6020; ui_petition_entry.cpp's 0x5D5730 precedes it, ui_petition_player_entry.cpp's 0x5D6030 follows.
 **	No string names the file: the name follows the tooltips' section 'UI_PETITION_PLAYER' and the link order. The

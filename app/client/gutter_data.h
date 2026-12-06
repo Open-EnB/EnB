@@ -50,7 +50,6 @@ public:
 private:
 	void Update_Name_Label(ClientObjectClass *co);	// 0x7B50D0  // NAME 2: what it does
 	void Update_Guild_Label(ClientObjectClass *co);	// 0x7B54E0  // NAME 2: what it does
-	void Remove_Labels();				// inlined in 0x7B57D0, 0x7B5A60, 0x7B5FF0 and 0x7B63C0  // NAME 3 agree qwen+sonnet; was Remove_Labels_From_Scene: what it does
 	void Update_Labels();							// 0x7B63C0  // NAME 3 agree qwen+sonnet: what it does
 };
 

@@ -25,7 +25,7 @@ class ThrustButtonClass : public Unknown_671300Class	// NAME 3 agree qwen+sonnet
 public:
 	ThrustButtonClass(RenderObjClass *robj, int unknown1, const LayerClass &layer, int unknown2, int unknown3);	// 0x673EE0 (Unknown_671300Class with 3)  // NAME 1 [robj, unknown1, layer, unknown2, unknown3]: neutral, the base's
 	virtual ~ThrustButtonClass();						// +0x00 0x673F60 (deleting 0x673F30)
-	virtual bool Unknown_2C(KernelEventClass *event, float x, float y, unsigned int mask);	// +0x2C 0x673F80  // NAME 1 [event, x, y, mask]: the base's
+	virtual bool Action(KernelEventClass *event, float x, float y, unsigned int mask);	// +0x2C 0x673F80	// NAME 2 builder [event 2, mask 2, x 2, y 2]; was Unknown_2C
 	bool Unknown_6740E0(float seconds);					// 0x6740E0 (ui_cpit.cpp's 0x583790 passes 1.0f)  // NAME 3 agree qwen+sonnet [seconds]: what it is compared with
 	void Unknown_674120(bool on);						// 0x674120 (+0x80 = 1 or 0)  // NAME 3 agree qwen+sonnet [on]: neutral
 	void Unknown_674160(bool on);						// 0x674160 (+0x80 = 2 or 0)  // NAME 3 agree qwen+sonnet [on]: neutral
@@ -61,7 +61,7 @@ public:
 	MovableUIBackGadget(const RefCountPtr<RenderObjClass> &model, const Vector3 &offset);	// 0x674310 (the target: the model itself)  // NAME 1 [model, offset]: what it does with them
 	MovableUIBackGadget(const RefCountPtr<RenderObjClass> &model, const RefCountPtr<Unknown_AFB794Class> &target);	// 0x674740  // NAME 1 [model, target]: what it does with them
 	protected: virtual ~MovableUIBackGadget();						// +0x00 0x674860 (deleting 0x674710)  // NAME 5: thunk order confirmed, binary.md 5.11
-	public: virtual bool Unknown_2C(KernelEventClass *event, float x, float y, unsigned int mask);	// +0x2C 0x6748F0  // NAME 1 [event, x, y, mask]: the base's
+	public: virtual bool Action(KernelEventClass *event, float x, float y, unsigned int mask);	// +0x2C 0x6748F0	// NAME 2 builder [event 2, mask 2, x 2, y 2]; was Unknown_2C
 
 	RefCountPtr<Unknown_AFB794Class> Unknown60;			// +0x60 (the target)
 	bool Unknown64;										// +0x64 (it moved on the last event)

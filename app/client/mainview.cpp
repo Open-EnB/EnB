@@ -181,7 +181,7 @@ MainViewClass::~MainViewClass()
 {
 }
 
-// 0x50BA60: Init (exact: Get_Client() for the orbitals and the stars; its inline layer gives the lights' and stars' assignment order)
+// 0x50BA60: Init (exact: the orbitals and the stars read the client through Get_Client(), the class's own accessor, which gives the lights' and stars' assignment order)
 void MainViewClass::Init()
 {
 	UIViewClass::Init();
@@ -484,14 +484,14 @@ void MainViewClass::Unknown_50CF70()
 	Camera->Set_Depth_Range(zmin, zmax);
 }
 
-static inline bool Unknown_50D060_Helper(SpaceClientClass *client) { return client->ViewMode == 0 || (client->ViewMode == 1 && client->SwapBackdrop); }	// NAME 3 agree qwen+sonnet [client]; was c: neutral (D10)
+static inline bool Uses_Space_Backdrop(SpaceClientClass *client) { return client->ViewMode == 0 || (client->ViewMode == 1 && client->SwapBackdrop); }	// device (D302): inline-helper, holds 0x50D060 (N7: without it, 9 in-place forms through Client, Get_Client(), Get_Mode() or a bool local all lose the pair, res 16: the client rereads ViewMode after the test, ours CSEs it)	// NAME 2 builder [client 2]; was Unknown_50D060_Helper: what it tests (space mode, or planet mode with the swapped backdrop)
 void MainViewClass::Render_Backdrop()
 {
 	float old_near, old_far;
 	Camera->Get_Clip_Planes(old_near, old_far);
 	float zmin, zmax;
 	Camera->Get_Depth_Range(&zmin, &zmax);
-	if (!Unknown_50D060_Helper(Client)) {
+	if (!Uses_Space_Backdrop(Client)) {
 		if (Client->ViewMode != 1) {
 			if (Client->ViewMode == 5) Camera->Set_Depth_Range(Unknown_AECF20, Unknown_AECF1C);
 		} else Camera->Set_Depth_Range(Unknown_AECF00, Unknown_AECEFC);
@@ -797,7 +797,7 @@ WW3DErrorType MainViewClass::Render_Planet_Mode(float znear, float zfar)
 
 
 
-// the day / night colour: the value a quarter of the source's, plus a half (0x50EE60, out of line; Update inlines it)
+// the day / night colour: the value a quarter of the source's, plus a half (0x50EE60, out of line, no caller; Update 0x50F1B0 has no floor / ftol call, so it is not inlined there)
 Vector3 Unknown_50EE60(const Vector3 &source)
 {
 	Vector3 hsv;
@@ -892,17 +892,17 @@ Vector3 Unknown_50EE60(const Vector3 &source)
 
 
 
-// The clock the sky runs on (SpaceClientClass +0x10BC plus the server offset +0x10C0), two inline layers deep: the client calls // device (D302): inline-layer x2, holds 0x514B00
-// DurationClass::operator+ out of line (0x514B00, its only copy), as VC6 does at this depth (one layer inlines it)
-static inline DurationClass Get_Server_Time(SpaceClientClass *client) { return DurationClass((unsigned)client->CurrentTime) + client->ServerTimeOffset; }	// device (D302): inline-helper, holds 0x514B00	// NAME 3 agree qwen+sonnet [client 2]; was Unknown_Server_Time: neutral (D10)
-static inline DurationClass Unknown_Time(SpaceClientClass *client) { return Get_Server_Time(client); }	// device (D302): inline-helper, holds 0x514B00	// NAME 1 [client 2]: neutral (D10)
+// The clock the sky runs on: ClientClass::Get_Server_Time (client.h), whose sum calls DurationClass::operator+ out of line (0x514B00, a member template instance: see the notes)
+
+
+
 // NOT EXACT 0x50F1B0: 1.00 (masked 10 -> 4, raw 207 -> 9, frame 0xCC = client; 4 x87 rows left in r49 frame*offset Row 1; attempts.csv 0x50F1B0)
 void MainViewClass::Update(CameraClass *camera, bool under)
 {
 	WWPROFILE("MainView::Update");
 	SpaceClientClass *client = Get_Client();
 	FAIL_IF(!client) return;
-	DurationClass time = Unknown_Time(client);	float hours = (float)time.Get();	hours *= 2.777778e-07f;
+	DurationClass time = client->Get_Server_Time();	float hours = (float)time.Get();	hours *= 2.777778e-07f;	// NAME 2 builder [time 2, hours 2]
 	if (Get_Client()->DebugMode) {
 		float offset = Get_Client()->Unknown1390;	hours += offset;
 	}
@@ -2402,6 +2402,18 @@ void MainViewClass::Unknown_18(bool arg)
 **	colour as one Vector3 copy, the sun direction bound to a reference before the camera position (Orbitals in edi
 **	across Get_Position: the register choices of the whole function follow), fognear read first, the projector
 **	manager in a local, the debug hour offset in a local (loaded before the stored hours).
+**	N7 (run 2026-12-05): 0x514B00 sits among this object's template instances at its end (Create_Peek / Create_NEW /
+**	RefCountPtr dtors before it, Find<> after, in first-use order: Init, Update, 0x512400), where our link puts the plain
+**	inline operator+ right after Update (as the client does += 0x510BE0 after 0x510440): evidence that the client's
+**	operator+ is a template instance (a DurationTemplateClass member or a function template). As a template member
+**	(in or out of the class, over +=) VC6 still inlines it in place; with the two layers it is out of line but res 12.
+**	N17 (run 2026-12-05): the two file-static clock layers (D302 devices) are gone. Depth is not the cut
+**	(#pragma inline_depth(255) over them changed nothing): the nested budget is, and it cuts a sum whose
+**	body holds an inline call of its own. ClientClass::Get_Time / Get_Server_Time (client.h, the value-returning
+**	clock layer ui_scan.cpp's 0x60E6A0 also wants) with DurationClass's operator+ written over operator+= as a
+**	member template: res 4 as before, the copy placed among the template instances at the object's end, as the
+**	client's. Inlined (res 70) at one layer, flat, or with a plain sum; a plain operator+ over += or a forwarding
+**	wrapper is cut too but lands after Update (a plain inline); the template base's operator+ over += gives res 7.
 **	Render_Sea_Tint's shader is _PresetAdditiveSolidShader (0x511256 reads 0xC01134: its initialiser 0x93B300 writes
 **	0x84433), so the sea's tint adds to the scene instead of covering it (run 2026-11-21 PRESET).
 */
