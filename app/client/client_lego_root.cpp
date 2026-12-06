@@ -144,9 +144,9 @@ void ClientLegoRootClass::Update_Attachment(unsigned int aux_data_index)
 	} else if (attachment->Assets.Is_Changed()) {
 		lego = Find(id);
 		if (lego) {
-			ClientClass *client = Object->Get_Client();
+			ClientClass *client = Object->Get_Client();	// NAME 2 builder
 			FAIL_IF(!client) return;
-			LegoModelInfoStruct model = Unknown_729770(client, attachment->Assets.Get_Value(), Get_Scale());
+			LegoModelInfoStruct model = Unknown_729770(client, attachment->Assets.Get_Value(), Get_Scale());	// NAME 2 builder
 			if (!model.Model || model.AssetId < 0) {
 				Remove(id);
 				return;
@@ -160,7 +160,7 @@ void ClientLegoRootClass::Update_Attachment(unsigned int aux_data_index)
 		data_changed = true;
 	}
 	if (create) {
-		ClientClass *client = Object->Get_Client();
+		ClientClass *client = Object->Get_Client();	// NAME 2 builder
 
 
 

@@ -62,7 +62,7 @@ void Unknown431E30Class::Load_INI()
 		SectorMusicMap[sector] = track;
 		music++;
 	}
-	float volume = OptionManagerClass::Get_Instance()->Get_Float("Sound_Music") * 0.01F;
+	float volume = OptionManagerClass::Get_Instance()->Get_Float("Sound_Music") * 0.01F;	// NAME 2 builder
 	WWAudioClass::Get_Instance()->Set_Music_Volume(volume);
 }
 

@@ -1271,7 +1271,7 @@ void ChatPanelInterface::Unknown_567760()
 void ChatPanelInterface::Set_Default_Channel(int channel)
 {
 	DefaultChannel = channel;
-	IntOptionStruct *option = OptionManagerClass::Get_Instance()->Find_Int("Chat_Default_Channel");
+	IntOptionStruct *option = OptionManagerClass::Get_Instance()->Find_Int("Chat_Default_Channel");	// NAME 2 builder
 	if (option) option->Set_Value(channel);
 }
 
@@ -1493,7 +1493,7 @@ void ChatPanelInterface::Unknown_5689D0(int index)
 
 
 				}
-				StringOptionStruct *label = OptionManagerClass::Get_Instance()->Find_String("Channel_Label");
+				StringOptionStruct *label = OptionManagerClass::Get_Instance()->Find_String("Channel_Label");	// NAME 2 builder
 				if (label) label->Set_Value(Unknown1F4.c_str()); Get_View();	// device (D302): dead-read, holds 0x5689D0 (one of three left with Get_Instance() and Set_Value() here and in Set_Default_Channel)
 			} else if (chosen && !strcmp(Unknown1F4.c_str(), "")) {
 				_snprintf(buffer, sizeof(buffer), "Defaulting chat channel to %s.", name.c_str());
@@ -1502,7 +1502,7 @@ void ChatPanelInterface::Unknown_5689D0(int index)
 
 
 				Unknown1F4 = name;
-				StringOptionStruct *label = OptionManagerClass::Get_Instance()->Find_String("Channel_Label");
+				StringOptionStruct *label = OptionManagerClass::Get_Instance()->Find_String("Channel_Label");	// NAME 2 builder
 				if (label) label->Set_Value(Unknown1F4.c_str());
 			}
 			Combos[0]->Change_View(Get_View(), 1);

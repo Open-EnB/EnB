@@ -81,7 +81,7 @@ ChatWindowSplitInterface::~ChatWindowSplitInterface()
 {
 	std::string name; name = OptionPrefix;
 	name += "Size";
-	IntOptionStruct *option = OptionManagerClass::Get_Instance()->Find_Int(name.c_str());
+	IntOptionStruct *option = OptionManagerClass::Get_Instance()->Find_Int(name.c_str());	// NAME 2 builder
 	if (option) {
 		option->Set_Value(SizeHandle.Unknown08);
 	} else {
@@ -231,7 +231,7 @@ bool ChatWindowSplitInterface::Process_Input(int key)
 			if (mask & GadgetClass::RIGHTPRESS) {
 				std::string name; name = OptionPrefix;
 				name += "Size";
-				int def = OptionManagerClass::Get_Instance()->Get_Default_Int(name.c_str());
+				int def = OptionManagerClass::Get_Instance()->Get_Default_Int(name.c_str());	// NAME 2 builder
 				if (SizeHandle.Unknown08 == def) {
 					Unknown_5732A0(SizeHandle.Unknown0C, SplitHandle.Unknown08);
 				} else {
@@ -242,9 +242,9 @@ bool ChatWindowSplitInterface::Process_Input(int key)
 			break;
 		case 0x66:
 			if (mask & GadgetClass::RIGHTPRESS) {
-				std::string name; name = OptionPrefix;
+				std::string name; name = OptionPrefix;	// NAME 2 builder
 				name += "Split";
-				int def = OptionManagerClass::Get_Instance()->Get_Default_Int(name.c_str());
+				int def = OptionManagerClass::Get_Instance()->Get_Default_Int(name.c_str());	// NAME 2 builder
 				if (SplitHandle.Unknown08 == def) {
 					Unknown_5732A0(SizeHandle.Unknown08, SplitHandle.Unknown0C);
 				} else {

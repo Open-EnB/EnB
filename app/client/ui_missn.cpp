@@ -573,7 +573,7 @@ void MissionInterface::Select_Mission(int new_mission)
 		text += "\n\n";
 	}
 	text += "Mission Steps:\n";
-	int count = mission->StageCount.Get_Value();
+	int count = mission->StageCount.Get_Value();	// NAME 2 builder
 	for (int i = 0; i < count; i++) {
 		const char *step = (i < 20) ? ((DeltaMissionStage *)mission->Stages.Items[i])->Text.Get() : "Error: Designer exceeded MAX_STAGES";	// NAME 2 builder
 		if (!step || !*step) break;

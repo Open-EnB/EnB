@@ -1234,7 +1234,7 @@ bool FontInitStruct::Save_Fonts(FontDatabaseClass *fdb)
 {
 	FAIL_IF(!fdb) return false;
 	for (int i = 0; i < MAXFONTS; i++) {
-		StringOptionStruct *option = OptionManagerClass::Get_Instance()->Find_String(FontID[i]);
+		StringOptionStruct *option = OptionManagerClass::Get_Instance()->Find_String(FontID[i]);	// NAME 2 builder
 		if (option != NULL) {
 			std::string text(option->Value);
 			int length = Name.length();
