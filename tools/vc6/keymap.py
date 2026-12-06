@@ -666,6 +666,10 @@ def _bisect(a):
         last = max(def_of.values()) if addrs else 0
         positions = [(0, '0')] + [(b[0], str(k + 1)) for k, b in enumerate(bounds) if 0 < b[0] < last]
         positions += [(def_of[ad], f'i{def_of[ad]}') for ad in addrs]
+        main = srcmap_main(srcmap_)     # the unit's own top-level points too: a used symbol of the .cpp is found
+        positions += [(i, f'i{i}') for i, (f, ln, top) in enumerate(srcmap_)
+                      if 0 < i < last and f == main and ln is not None and lines_[i].strip()
+                      and is_top(i, lines_, srcmap_)]
         positions = sorted(dict((i, n) for i, n in sorted(positions, key=lambda x: (x[0], x[1] != '0'))).items())
         pos_index = {name: i for i, (_, name) in enumerate(positions)}
         for ad in addrs:
@@ -1130,6 +1134,167 @@ def apply_base(pairs, units, spec):
                     p.base.append((main_start(u), k % 64))
 
 
+def describe(unit, idx):
+    """A faithful index as `file:line` when it is an include boundary (unit.json's bounds), else `index N`."""
+    if idx == 0:
+        return 'the unit start'
+    if idx >= unit.get('n_lines', 1 << 40):
+        return 'the unit end'
+    for b in unit.get('bounds', []):
+        if b[0] == idx:
+            return f'{short(b[1])}:{b[2]}'
+    for ad, d in unit.get('defs', {}).items():
+        if d['index'] == idx:
+            return f'the definition of {ad} ({short(d["file"] or "")}:{d["line"]})'
+    stem = os.path.splitext(os.path.basename(unit.get('rel', '')))[0].lower()
+    for r in load_defkeys(stem) or []:
+        if r[0] == idx:
+            return f'{short(unit.get("rel", ""))}:{r[1]} `{r[4][:60]}`'
+    return f'index {idx}'
+
+
+def segment_of(unit, idx):
+    """`file from line L` of the include segment that starts at boundary IDX (where a used symbol is declared)."""
+    for b in unit.get('bounds', []):
+        if b[0] == idx:
+            return f'{short(b[1])} from line {b[2]}'
+    return 'the code from ' + describe(unit, idx)
+
+
+def slot_rows(pairs, units, spec):
+    """Per SPEC entry: (entry, alike headers, [(pair, region lo, region hi, window, late)]) for the pairs it fixes."""
+    heads = sorted({h for u in units.values() for h in u if ours(h)})
+    groups = group_singles(solve_singles(pairs, units, heads))
+    out = []
+    for c in spec_rows(spec):
+        if not c['header']:
+            continue
+        g = [g for g in groups if g[3] == c['keys'] % 64 and any(base(h) == c['header'] for h in g[4])]
+        rows = []
+        if g:
+            for p in g[0][0]:
+                h = next(h for h in units[p.stem] if base(h) == c['header'])
+                q = units[p.stem][h][1]
+                starts = p.starts or [0]
+                lo = max(x for x in starts if x <= q)
+                nxt = [x for x in starts if x > q]
+                hi = min(nxt) if nxt else (p.defidx if p.defidx is not None and not p.late else None)
+                w, _ = p.region(q)
+                rows.append((p, lo, hi, w, p.late or p.defidx is None))
+        out.append((c, g[0][4] if g else [], rows))
+    return out
+
+
+def defkeys_rows(text_rows, keys):
+    """[(index, line, cumulative, segment, text)] from the marked points TEXT_ROWS [(marker, index, line, text)] and
+    the markers' first labels KEYS {marker: key} (marker 0 and 1 adjacent at the top: their difference is one
+    marker's own cost)."""
+    if 0 not in keys or 1 not in keys:
+        raise SystemExit('keymap defkeys: calibration markers not read')
+    cost, base_ = keys[1] - keys[0], keys[0]
+    rows = [(i, ln, keys[k] - base_ - cost * k, t) for k, i, ln, t in text_rows if k in keys]
+    return [(i, ln, cum, (nxt[2] - cum) if nxt else 0, t) for (i, ln, cum, t), nxt in zip(rows, rows[1:] + [None])]
+
+
+def cmd_defkeys(a):
+    """The key count of every top-level declaration / definition of the unit's own .cpp (a marker before each):
+    .work/keymap/<stem>/defkeys.tsv. A block's count is what moving it above a pair's window would add there."""
+    vc6, libdefs, _ = ks._libs()
+    rel = a.file.replace('\\', '/')
+    stem, work = work_of(rel)
+    with ks.vms(a, 1):
+        lines, bounds, srcmap = load_unit(rel, work)
+        main = srcmap_main(srcmap)
+        pts = [i for i, (f, ln, top) in enumerate(srcmap)
+               if f == main and ln is not None and lines[i].strip() and is_top(i, lines, srcmap)]
+        at = {i: k + 2 for k, i in enumerate(pts)}
+        out = [ks.MARK % 0, ks.MARK % 1]
+        for i, line in enumerate(lines):
+            if i in at:
+                out.append(ks.MARK % at[i])
+            out.append(line)
+        end = len(pts) + 2
+        out.append(ks.MARK % end)
+        mdir = os.path.join(work, 'defk')
+        shutil.rmtree(mdir, ignore_errors=True)
+        os.makedirs(mdir)
+        mpath = os.path.join(mdir, stem + '_defk.cpp')
+        with open(mpath, 'w', encoding='latin1', newline='\n') as f:
+            f.write('\n'.join(out))
+        with vc6.vm_lock():
+            vc6.sync([mdir])
+            stamp = ks._stamp()
+            objdir = f'{vc6.WORK}{ks.BS}ks_{stamp}'
+            cmd = [libdefs.flags_for([os.path.join(REPO, rel.replace('/', os.sep))]), '/FAs',
+                   f'/Fa"{objdir}{ks.BS}{stem}.asm"', f'/Fo"{objdir}{ks.BS}{stem}.obj"',
+                   f'/Tp "{vc6.under_root(mpath)[0]}"']
+            rsp = ks._rsp(cmd, stamp)
+            got = os.path.join(work, 'defkout')
+            shutil.rmtree(got, ignore_errors=True)
+            ctext = ks._run_and_fetch([f'mkdir "{objdir}"', f'cl @"{rsp}"'], objdir, f'{stem}.asm', stamp, got)
+            vc6.ssh(f'cmd /c del "{rsp}"', check=False)
+    asm = os.path.join(got, stem + '.asm')
+    if not os.path.exists(asm):
+        raise SystemExit('keymap defkeys: no listing\n' + ctext[-2000:])
+    with open(asm, encoding='latin1') as f:
+        keys = ks.marker_keys(f)
+    marks = [(at[i], i, srcmap[i][1], lines[i].strip()[:90]) for i in pts] + [(end, len(lines), None, '(end)')]
+    rows = defkeys_rows([(0, 0, 0, '(calibration)'), (1, 0, 0, '(start)')] + marks, keys)
+    path = os.path.join(work, 'defkeys.tsv')
+    with open(path, 'w', encoding='utf-8', newline='\n') as f:
+        f.write('index\tline\tcumulative\tsegment\ttext\n')
+        for r in rows[2:]:
+            f.write('\t'.join(str(x) for x in r) + '\n')
+    print(f'keymap defkeys {rel}: {len(pts)} points -> {path}')
+    return 0
+
+
+def load_defkeys(stem):
+    path = os.path.join(OUT, stem, 'defkeys.tsv')
+    if not os.path.exists(path):
+        return None
+    out = []
+    with open(path, encoding='utf-8') as f:
+        for line in f.read().splitlines()[1:]:
+            i, ln, cum, seg, t = line.split('\t', 4)
+            out.append((int(i), None if ln == 'None' else int(ln), int(cum), int(seg), t))
+    return out
+
+
+def cmd_slots(a):
+    """Per slot of SPEC: the alternative headers, and per pair it fixes the window an added declaration must sit in
+    (after the last used symbol below it, before the next one), and whether moving existing code could do it."""
+    pairs, units, _ = load_pairs(a.targets)
+    pairs = [p for p in pairs if p.stem in units]
+    for c, hs, rows in slot_rows(pairs, units, a.spec):
+        print(f'### {c["header"]} +{c["keys"] % 64}')
+        print(f'- alike headers ({len(hs)}): ' + ', '.join(short(h) for h in hs))
+        for p, lo, hi, w, late in rows:
+            u = _cached(('unit', p.stem), lambda: _jload(os.path.join(OUT, p.stem, 'unit.json'), {}))
+            bis = _jload(os.path.join(OUT, p.stem, 'bisect.json'), {}).get(p.addr, {})
+            brk = {b[1]: b[0] for b in bis.get('breaks', [])}     # region start -> the probe before it
+
+            def used(x):
+                return f'the used symbols in {segment_of(u, brk[x])} (before {describe(u, x)})'
+            after = 'the unit start' if lo == 0 else used(lo)
+            before = ('its own code (it compiles at the unit end)' if hi is None
+                      else used(hi) if hi in brk else describe(u, hi))
+            how = ('compiled at the unit end (measured: keys after its last line move it): a move inside the unit '
+                   'counts only where it crosses a break (+k above, -k below); otherwise it takes keys added (or '
+                   'removed: -k)' if late else
+                   'a declaration or definition of k = m mod 64 keys moved from below its definition to this window '
+                   'works as well as an added one')
+            print(f'- {p.stem} {p.addr} (window there {fmt_w(w) if w is not None else "?"}): after {after}; '
+                  f'before {before}. {how}.')
+            dk = load_defkeys(p.stem)
+            if dk and not late and w is not None and p.defidx is not None:
+                below = [r for r in dk if r[0] > p.defidx and r[3] and r[3] % 64 in w]
+                if below:
+                    print(f'  blocks below its definition whose key count is in the window ({len(below)}; nearest '
+                          'first): ' + '; '.join(f'line {r[1]} ({r[3]} keys) {r[4][:50]}' for r in below[:6]))
+    return 0
+
+
 def cmd_predict(a):
     """The solver's verdict per pair for SPEC (confirm's form), from the measured windows; no VM."""
     pairs, units, _ = load_pairs(a.targets)
@@ -1209,6 +1374,12 @@ def parser():
     b.add_argument('--full', action='store_true', help='also the full window inside every middle region')
     b.add_argument('--targets', default=TARGETS)
     vm_args(b)
+    dk = sub.add_parser('defkeys')
+    dk.add_argument('file')
+    vm_args(dk)
+    sl = sub.add_parser('slots')
+    sl.add_argument('spec')
+    sl.add_argument('--targets', default=TARGETS)
     pr = sub.add_parser('predict')
     pr.add_argument('spec', help='name.h=K,x.cpp=K,...')
     pr.add_argument('--targets', default=TARGETS)
@@ -1232,7 +1403,7 @@ def parser():
 
 def main(argv=None):
     a = parser().parse_args(argv)
-    return {'measure': cmd_measure, 'locate': cmd_locate, 'bisect': cmd_bisect, 'confirm': cmd_confirm, 'predict': cmd_predict, 'windows': cmd_windows, 'solve': cmd_solve}[a.cmd](a)
+    return {'measure': cmd_measure, 'locate': cmd_locate, 'bisect': cmd_bisect, 'confirm': cmd_confirm, 'predict': cmd_predict, 'slots': cmd_slots, 'defkeys': cmd_defkeys, 'windows': cmd_windows, 'solve': cmd_solve}[a.cmd](a)
 
 
 if __name__ == '__main__':

@@ -88,6 +88,15 @@ class ConfirmTests(unittest.TestCase):
         self.assertEqual(v, {'x': 'i7:1,i9:3,i9:62', 'y': 'i6:1'})
 
 
+class DefkeysTests(unittest.TestCase):
+    def test_rows_take_the_marker_cost_off(self):
+        # markers cost 3 keys each; blocks of 5 and 7 keys follow the two calibration markers
+        keys = {0: 100, 1: 103, 2: 106, 3: 114, 4: 124}
+        rows = keymap.defkeys_rows([(0, 0, 0, 'cal'), (1, 0, 0, 'start'), (2, 10, 1, 'a'), (3, 20, 2, 'b'),
+                                    (4, 30, None, 'end')], keys)
+        self.assertEqual([(r[0], r[2], r[3]) for r in rows[2:]], [(10, 0, 5), (20, 5, 7), (30, 12, 0)])
+
+
 class SolverTests(unittest.TestCase):
     def pairs(self):
         W = frozenset
