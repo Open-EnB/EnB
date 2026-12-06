@@ -758,7 +758,7 @@ bit8 CordCon::examinePacket(unsigned char *data, int datalen)
 			return false;
 		}
 	}
-	int total = 0;
+	int total = 0;	// device (D302): dead-store, holds 0x8514D0 (the client's frame has its slot: without it frame 0x20 against 0x24, residue 0 -> 93, file -1; N9 2026-12-05)  // NAME 2 builder: the blocks' payload bytes summed
 	unsigned char frag;
 	while (pos < datalen) {
 		unsigned short size;
@@ -964,10 +964,10 @@ bit8 CordCon::examinePacket(unsigned char *data, int datalen)
 
 
 
-inline int __stdcall CordCon::Cord_Put(unsigned char *out, unsigned char value) { *out = value; return 1; }	// NAME 2 builder [out 2, value 2]: placeholder, the byte Cord_Get's mirror (buildHeader 0x8551F0's quality byte: residue 31 -> 2; written directly the client's inline budget is not met)
-// The block's type and fragment-index bytes are read through an inlined byte reader. The client's inline budget evidences an inlined call at exactly those two sites: only with both does CordMessage's scalar deleting dtor (0x84F1D0, push 0) stay out of line after the resend erase in handlePacket (subset diagnosis, attempts.py show 0x851AE0); the ack-count and resend-count reads carry no budget and are direct. The client has no copy and no name: the short and sequence readers (0x854C20 / 0x854C90) are overloads of one unknown name (thunk order), so the byte reader is taken as a third overload of it, inline and so never emitted (a proposal: the other two are out of line, and an out-of-line third would have its own thunk slot).
-inline int __stdcall CordCon::Cord_Get(const unsigned char *in, unsigned char *value) { *value = *in; return 1; }	// NAME 2 builder [in 2, value 2]; was Read_Byte: placeholder, a proposal-grade third overload of the get name (neutral at 0x851AE0, 6 = 6)
-// 0x851AE0 NOT EXACT: register (residue 5 with the Cord_* CordCon's static members (4 before the byte Cord_Put was added, 6 as free functions; 6 with the byte Cord_Get defined in the class, cg1 2026-12-05), the byte Cord_Get at the type and fragment-index reads only (11 with every read direct), 14 before the counter was read through CordHeader and swapped in place: the ack-loop preheader; the ReceiveList loops read wlib's LinkedList length() (all five; 6 only with seq a uint32, as ArrayList<uint32>::addTail takes it); attempts.py show 0x851AE0; explain.py's relocation row is flush through its thunk 0x406B54; behaviour the client's, the file's notes)
+inline int __stdcall CordCon::Cord_Put(unsigned char *out, unsigned char value) { *out = value; return 1; }	// device (D302): inline-helper, holds 0x8551F0 (no client address; without it residue 2 -> 31 written directly, 26 through a byte local or memcpy, either byte of the tail, N9 2026-12-05: attempts.py show 0x8551F0)  // NAME 2 builder [out 2, value 2]: placeholder, the writer of buildHeader 0x8551F0's quality byte
+// The block's type and fragment-index bytes (handlePacket) are read by memcpy into their locals: the client's inline budget needs both reads to spend as a call does (only then does CordMessage's scalar deleting dtor 0x84F1D0 stay out of line after the resend erase; direct reads 11), and keeps the fragment index in memory as an address-taken local.
+// The type and fragment-index bytes of handlePacket are read with memcpy into their locals, as wnet's PacketClass reads a field (packet.cpp: memcpy(field, curbuf, FIELD_HEADER_SIZE)); the byte Cord_Get (no client address, a D302 inline-helper device; was Read_Byte) is gone: residue 5 = 5 (N9, 2026-12-05).
+// 0x851AE0 NOT EXACT: register (residue 5 with the Cord_* CordCon's static members (4 before the byte Cord_Put was added, 6 as free functions), the type and fragment-index bytes read by memcpy into their locals (5, as the byte Cord_Get it replaced, N9; 11 with every read direct; the client keeps the fragment index in memory, [esp+0x88], as an address-taken local), 14 before the counter was read through CordHeader and swapped in place: the ack-loop preheader; the ReceiveList loops read wlib's LinkedList length() (all five; 6 only with seq a uint32, as ArrayList<uint32>::addTail takes it); attempts.py show 0x851AE0; explain.py's relocation row is flush through its thunk 0x406B54; behaviour the client's, the file's notes)
 bit8 CordCon::handlePacket(unsigned char *data, int datalen)
 {
 	WWPROFILE("CordCon::handlePacket");
@@ -1174,7 +1174,7 @@ bit8 CordCon::handlePacket(unsigned char *data, int datalen)
 		pos += Cord_Get(data + pos, &seq);
 		unsigned int first = seq;	// NAME 2 builder: the first fragment's seq
 		unsigned char type;
-		pos += Cord_Get(data + pos, &type);
+		memcpy(&type, data + pos, sizeof(type)); pos += sizeof(type);
 		if (channel >= Channels_.size()) {
 			Add_Channels((int)((channel - Channels_.size()) + 3) & ~1);
 		}
@@ -1186,7 +1186,7 @@ bit8 CordCon::handlePacket(unsigned char *data, int datalen)
 		int frag;	// NAME 2 builder: the fragment index
 		unsigned char fragindex;	// NAME 2 builder; was fb: the fragment index byte as read
 		if (isfrag) {
-			pos += Cord_Get(data + pos, &fragindex);
+			memcpy(&fragindex, data + pos, sizeof(fragindex)); pos += sizeof(fragindex);
 			frag = fragindex;
 			first = seq - frag;
 			if (size <= (frag + 1) * CORD_FRAGMENT_SIZE) {

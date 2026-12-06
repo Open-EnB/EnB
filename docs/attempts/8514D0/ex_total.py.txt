@@ -1,0 +1,10 @@
+HYPOTHESIS = 'N9: examinePacket without the dead-store total (set, never read: budgetdev dead-store row)'
+FILE = 'app/wwudp/cordcon.cpp'
+SYMBOL = 'CordCon::examinePacket'
+ADDRESS = 0x8514D0
+
+FORMS = {
+    'nototal': [('\tint total = 0;\n\tunsigned char frag;', '\n\tunsigned char frag;'),
+                ('\t\ttotal += len;\n\t\tif (len != size', '\n\t\tif (len != size')],
+    'noinc': [('\t\ttotal += len;\n\t\tif (len != size', '\n\t\tif (len != size')],
+}

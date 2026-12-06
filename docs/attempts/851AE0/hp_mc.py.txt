@@ -1,0 +1,21 @@
+HYPOTHESIS = 'N9: the byte Cord_Get (no client address, D302 inline-helper) replaced at the type / fragment-index reads by Kettler wnet forms: memcpy into the local (packet.cpp memcpy(field, curbuf, ...)) or a cast read with pos += sizeof'
+FILE = 'app/wwudp/cordcon.cpp'
+SYMBOL = 'CordCon::handlePacket'
+ADDRESS = 0x851AE0
+
+C = 'pos += Cord_Get(data + pos, &type);'
+D = 'pos += Cord_Get(data + pos, &fragindex);'
+
+STY = {
+    'cg': lambda v: 'pos += Cord_Get(data + pos, &%s);' % v,
+    'mc': lambda v: 'memcpy(&%s, data + pos, sizeof(%s)); pos += sizeof(%s);' % (v, v, v),
+    'm1': lambda v: 'memcpy(&%s, data + pos, 1); pos++;' % v,
+    'kp': lambda v: '%s = *((unsigned char *)(data + pos)); pos += sizeof(unsigned char);' % v,
+}
+
+FORMS = {}
+for c in STY:
+    for d in STY:
+        if c == 'cg' and d == 'cg':
+            continue
+        FORMS['C%s_D%s' % (c, d)] = [(C, STY[c]('type')), (D, STY[d]('fragindex'))]
