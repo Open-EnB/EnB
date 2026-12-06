@@ -403,7 +403,7 @@ void SpaceClientClass::Load_INIs()
 	INIUsers++;
 }
 
-static inline PxProcessList *Unknown_Px_Process(SpaceClientClass *client) { return(client->PxProcess); } static inline void Unknown_Set_FOV(CameraManagerClass *cm, float fov) { cm->FOV = fov; }	// device (D302): inline-helper x2, holds 0x741180 0x741BB0 (SpaceClientClass::Init 0x741180: PxProcess and CameraManager->FOV through inline accessors (the client's registers at Load_INIs / ChatPanel / FOV / Font; the direct forms res 5 / 14, Shutdown loses its pair))  // NAME 1 [Unknown_Px_Process, Unknown_Set_FOV, client, cm, fov]: neutral
+static inline PxProcessList *Unknown_Px_Process(SpaceClientClass *client) { return(client->PxProcess); }	// device (D302): inline-helper x1, holds 0x741180 0x741BB0 (SpaceClientClass::Init 0x741180: PxProcess and CameraManager->FOV (camera_manager.h's Set_FOV) through inline accessors (the client's registers at Load_INIs / ChatPanel / FOV / Font; the direct forms res 5 / 14, Shutdown loses its pair))  // NAME 1 [Unknown_Px_Process, client]: neutral
 // 0x741180
 void SpaceClientClass::Init()
 {
@@ -475,7 +475,7 @@ void SpaceClientClass::Init()
 	CameraManager->Set_Tilt(mode.Tilt);
 	CameraManager->Set_Elevation_Offset(mode.ElevationOffset);
 	CameraManager->Unknown_79B4B0(CurrentCameraMode == 0);
-	Unknown_Set_FOV(CameraManager, mode.FOV);	// fld / fstp in the client (inline setter)
+	CameraManager->Set_FOV(mode.FOV);	// fld / fstp in the client (inline setter)
 	Unknown_744C10();
 
 	MusicManager = new MusicManagerClass;
@@ -1075,7 +1075,7 @@ void SpaceClientClass::Unknown_743440() {
 
 #include "option.h"
 #include "..\packets\pkmove.h"
-static std::string &Unknown_Module() { static std::string module("sclient"); return module; } static inline float Unknown_Get_FOV(CameraManagerClass *cm) { return cm->FOV; } static void Unknown_Register_Key(const std::string &module, const char *name, int id) { ControlKeysManager::Register_Key(module, name, id); }	// device (D302): inline-helper x3, holds 0x7436A0 (Unknown_Module, Unknown_Get_FOV, Unknown_Register_Key: each written at its site loses it)	// 0x7436A0's module static, FOV FPU read, and first-four-key layer  // NAME 1 [Unknown_Module, Unknown_Get_FOV, Unknown_Register_Key, cm, module, name, id]: neutral (D10)
+static std::string &Unknown_Module() { static std::string module("sclient"); return module; } static void Unknown_Register_Key(const std::string &module, const char *name, int id) { ControlKeysManager::Register_Key(module, name, id); }	// device (D302): inline-helper x2, holds 0x7436A0 (Unknown_Module, Unknown_Register_Key: each written at its site loses it; the FOV read is camera_manager.h's Get_FOV)	// 0x7436A0's module static, FOV FPU read, and first-four-key layer  // NAME 1 [Unknown_Module, Unknown_Register_Key, module, name, id]: neutral (D10)
 // 0x7436A0: exact via Unknown_Module, Unknown_Get_FOV, Get_Avatar_ID, Get_Current_Camera_Mode, named m in case 3, wrapped if/else in case 5/6
 // 0x7436A0 (Do_Frame: an event no dispatcher took; the module 'sclient' keys, registered on the first call)
 bool SpaceClientClass::Unknown_7436A0(KernelEventClass event)
@@ -1137,7 +1137,7 @@ bool SpaceClientClass::Unknown_7436A0(KernelEventClass event)
 					mode.Distance = CameraManager->Get_Distance();
 					mode.Heading = CameraManager->Get_Heading();
 					mode.ElevationOffset = CameraManager->Get_Elevation_Offset();
-					mode.FOV = Unknown_Get_FOV(CameraManager);
+					mode.FOV = CameraManager->Get_FOV();
 					if (Unknown_745490()) {
 						Print(0x17, "Camera Slot %i Saved: H%.2f, T:%.2f, D:%.2f FOV:%.2f EO:%.2f", CurrentCameraMode, mode.Heading, mode.Tilt, mode.Distance, mode.FOV, mode.ElevationOffset);
 						return(true);
