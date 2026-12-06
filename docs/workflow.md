@@ -182,6 +182,7 @@ VARIANTS.py [--record]`: every form compiled lock-free on pool VMs, a <= 30-line
 identical code, the best form's regions; tools/re/README.md). In large x87 functions the masked residue swings: two forms that
 each helped can score worse combined; compare diffs by hand. The whole-function res can jump into the thousands while the per-region
 sums improve: read the region list, not the total (0x474B30).
+For a stuck function's many small source forms, `python tools/re/lab.py SPEC [--section NAME] [--top N]` compiles them all as derived-class members of one scratch unit on one leased VM (~5 s for 20 forms, 27 s for 500) and ranks them by raw rows against the client (F3's lab, tools/re/README.md); a ranking only, confirm the best with trybatch / verify.
 
 **Two-attempt stop rule.** After two failed attempts on a register-only or order-only residue,
 record it (`attempts.py record ADDR ... --status parked --blocker register|order --forms N

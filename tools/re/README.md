@@ -134,6 +134,8 @@ regions with a residue (both sides cut at aligned calls). `--slots` adds the /FA
 evidence, which attempts.py's D271 progress test prefers to the score. Everything else (compiler output, every
 form's regions, the best form's region diffs) is in the batch's `trybatch.log`. `regions OBJ SYMBOL ADDR [--show K]`
 and `slots OBJ LISTING SYMBOL ADDR` run the two measures on an object you have. Tests: `test_trybatch.py` (no VM).
+
+`lab.py SPEC [--section NAME] [--pool K | --host USER@IP] [--top N] [--show FORM,..]` (T2, run 2026-12-05; F3's lab): N source forms of one function as derived-class members of one scratch unit on a leased VM, each diffed raw (stack slots unmasked) against the client; ~5 s for 20 forms, 27 s for 500; ranked table (form, raw rows, instructions, regions); SPEC format in its docstring; a ranking tool, trybatch / verify decide. Validated on ShipState::Tick 0x710A20 (F3's s1 stash: m1 0 rows, base 3, m11 12).
 TB2's fixes (run 2026-11-19): a switch's jump / byte tables end the code on both sides (explain.py) and print apart
 (`switch ... table`, equal or different; `TABLES` on a form whose tables differ; on a masked-exact form ended by behaudit's tables check: `= copy` a reordered layout reaching the same code, codegen; `= BODY cases ...` a value reaching another body, a behaviour bug; `= unknown`), never as residue; `BRANCH` flags a
 form whose masked residue is 0 but whose jumps differ (short vs near, another target row, code length); `ASSERT-TEXT`
