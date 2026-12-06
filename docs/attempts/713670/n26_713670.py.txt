@@ -1,0 +1,99 @@
+# ---- N26 batch g1 (trybatch .work/N26/g1_713670.py)
+HYPOTHESIS = ('N26 0x713670 batch 1 (Opus high, round two of 2026-12-05): the velocity\'s x is homed in v.X\'s slot '
+              '[esp+0x2c] beside v.Y [0x30] and v.Z [0x34]: x is v.X (the difference written into the Vector3 that Set '
+              'then overwrites; v.Y forwarded on the FPU, its store dead), lever 1 (struct member reads, definition '
+              'order); and lever 3 (the early-exit tests as bool locals)')
+FILE = 'app/client/extrap.cpp'
+SYMBOL = 'PlanetNode::Get_State'
+ADDRESS = 0x713670
+
+VEL = ('\t\tfloat x = center.X - point.X;\n'
+       '\t\tfloat y = center.Y - point.Y; Vector3 v;\n'
+       '\t\tif (OrbitRate > 0.0f) {\n'
+       '\t\t\tv.Set(-y, x, 0.0f);\n'
+       '\t\t} else {\n'
+       '\t\t\tv.Set(y, -x, 0.0f);\n'
+       '\t\t}\n')
+
+
+def vel(a, b, s1, s2):
+    return [(VEL, '\t\t' + a + '\n\t\t' + b + '\n\t\tif (OrbitRate > 0.0f) {\n\t\t\t' + s1 + '\n\t\t} else {\n\t\t\t' + s2 + '\n\t\t}\n')]
+
+
+POS = '\tif (position || velocity) {\n'
+ORB = '\t\tif (OrbitID == 0 || (object = Client->Find_Object(OrbitID)) == 0) {\n'
+FORMS = {
+    'g1_ctor_setv': vel('Vector3 v(center.X - point.X, center.Y - point.Y, 0.0f);', '',
+                        'v.Set(-v.Y, v.X, 0.0f);', 'v.Set(v.Y, -v.X, 0.0f);'),
+    'g2_vx_y': vel('Vector3 v; v.X = center.X - point.X;', 'float y = center.Y - point.Y;',
+                   'v.Set(-y, v.X, 0.0f);', 'v.Set(y, -v.X, 0.0f);'),
+    'g3_vx_vy': vel('Vector3 v; v.X = center.X - point.X;', 'v.Y = center.Y - point.Y;',
+                    'v.Set(-v.Y, v.X, 0.0f);', 'v.Set(v.Y, -v.X, 0.0f);'),
+    'g4_copy_sub': vel('Vector3 v = center;', 'v.X -= point.X; v.Y -= point.Y;',
+                       'v.Set(-v.Y, v.X, 0.0f);', 'v.Set(v.Y, -v.X, 0.0f);'),
+    'g5_ctor_swap': vel('Vector3 v(center.X - point.X, center.Y - point.Y, 0.0f);', '',
+                        'float x = v.X; v.X = -v.Y; v.Y = x;', 'float x = v.X; v.X = v.Y; v.Y = -x;'),
+    'g6_ctor_y_first': vel('Vector3 v(center.X - point.X, center.Y - point.Y, 0.0f);', 'float y = v.Y;',
+                           'v.Set(-y, v.X, 0.0f);', 'v.Set(y, -v.X, 0.0f);'),
+    'g7_vx_y_ctor': vel('Vector3 v(center.X - point.X, 0.0f, 0.0f);', 'float y = center.Y - point.Y;',
+                        'v.Set(-y, v.X, 0.0f);', 'v.Set(y, -v.X, 0.0f);'),
+    'b1_bool_pos': [(POS, '\tbool located = position || velocity; if (located) {\n')],
+    'b2_bool_orbit': [(ORB, '\t\tbool orbiting = OrbitID != 0 && (object = Client->Find_Object(OrbitID)) != 0; if (!orbiting) {\n')],
+}
+# ---- N26 batch g2 (trybatch .work/N26/g2_713670.py)
+HYPOTHESIS = ('N26 0x713670 batch 2: the client\'s velocity x sits at [esp+0x2c], the first word of the 12-byte area '
+              'Get_Translation\'s temporary and v use ([0x30] v.Y, [0x34] v.Z): x is the X of a separate difference '
+              'struct (a Vector2 / Vector3 delta, 8 or 12 bytes, so no 4-byte parameter slot fits it, where ours puts '
+              'a float x in predict\'s dead slot); lever 1 (struct member reads through a local copy) and lever 2 '
+              '(Westwood\'s Vector2 / Vector3 operators)')
+FILE = 'app/client/extrap.cpp'
+SYMBOL = 'PlanetNode::Get_State'
+ADDRESS = 0x713670
+
+VEL = ('\t\tfloat x = center.X - point.X;\n'
+       '\t\tfloat y = center.Y - point.Y; Vector3 v;\n'
+       '\t\tif (OrbitRate > 0.0f) {\n'
+       '\t\t\tv.Set(-y, x, 0.0f);\n'
+       '\t\t} else {\n'
+       '\t\t\tv.Set(y, -x, 0.0f);\n'
+       '\t\t}\n')
+
+
+def vel(a, b, s1='v.Set(-delta.Y, delta.X, 0.0f);', s2='v.Set(delta.Y, -delta.X, 0.0f);'):
+    return [(VEL, '\t\t' + a + '\n\t\t' + b + '\n\t\tif (OrbitRate > 0.0f) {\n\t\t\t' + s1 + '\n\t\t} else {\n\t\t\t' + s2 + '\n\t\t}\n')]
+
+
+FORMS = {
+    'd1_vec2_ctor': vel('Vector2 delta(center.X - point.X, center.Y - point.Y);', 'Vector3 v;'),
+    'd2_vec3_sub': vel('Vector3 delta = center - point;', 'Vector3 v;'),
+    'd3_vec3_ctor': vel('Vector3 delta(center.X - point.X, center.Y - point.Y, 0.0f);', 'Vector3 v;'),
+    'd4_vec2_fields': vel('Vector2 delta; delta.X = center.X - point.X;', 'delta.Y = center.Y - point.Y; Vector3 v;'),
+    'd5_array': vel('float delta[2]; delta[0] = center.X - point.X;', 'delta[1] = center.Y - point.Y; Vector3 v;',
+                    'v.Set(-delta[1], delta[0], 0.0f);', 'v.Set(delta[1], -delta[0], 0.0f);'),
+    'd6_v_first_vec2': vel('Vector3 v;', 'Vector2 delta(center.X - point.X, center.Y - point.Y);'),
+    'd7_vec3_copy_sub': vel('Vector3 delta = center;', 'delta -= point; Vector3 v;'),
+    'd8_vec2_xy_locals': vel('Vector2 delta(center.X - point.X, center.Y - point.Y);', 'float x = delta.X; float y = delta.Y; Vector3 v;',
+                             'v.Set(-y, x, 0.0f);', 'v.Set(y, -x, 0.0f);'),
+    'd9_vec3_sub_xy': vel('Vector3 delta = center - point;', 'float x = delta.X; float y = delta.Y; Vector3 v;',
+                          'v.Set(-y, x, 0.0f);', 'v.Set(y, -x, 0.0f);'),
+    'd10_vec2_ctor_ctor': vel('Vector2 delta(center.X - point.X, center.Y - point.Y);', 'Vector3 v;',
+                              'v = Vector3(-delta.Y, delta.X, 0.0f);', 'v = Vector3(delta.Y, -delta.X, 0.0f);'),
+}
+# ---- N26 batch g3 (trybatch .work/N26/g3_713670.py)
+HYPOTHESIS = ('N26 0x713670 batch 3 (lever 1: definition order of the product\'s operands; lever 2: Westwood\'s Vector3 '
+              'operator signatures): ours puts x and the operator* copy of OrbitRate in one slot (predict\'s), the client '
+              'gives OrbitRate\'s copy that slot and x v.X\'s: the product as operator*= then a copy, scalar-first '
+              'operator*(float, const Vector3 &), and a named rate defined before / after x')
+FILE = 'app/client/extrap.cpp'
+SYMBOL = 'PlanetNode::Get_State'
+ADDRESS = 0x713670
+
+X = '\t\tfloat x = center.X - point.X;\n'
+PROD = '\t\t*velocity = v * OrbitRate;\n'
+FORMS = {
+    'm1_times_eq': [(PROD, '\t\tv *= OrbitRate; *velocity = v;\n')],
+    'm2_scalar_first': [(PROD, '\t\t*velocity = OrbitRate * v;\n')],
+    'm3_rate_first': [(X, '\t\tfloat rate = OrbitRate; float x = center.X - point.X;\n'), (PROD, '\t\t*velocity = v * rate;\n')],
+    'm4_rate_after_x': [(X, '\t\tfloat x = center.X - point.X; float rate = OrbitRate;\n'), (PROD, '\t\t*velocity = v * rate;\n')],
+    'm5_times_eq_rate_first': [(X, '\t\tfloat rate = OrbitRate; float x = center.X - point.X;\n'), (PROD, '\t\tv *= rate; *velocity = v;\n')],
+}

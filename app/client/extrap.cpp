@@ -894,7 +894,7 @@ ShipState::ShipState(AdvancedPositionalUpdatePacketClass *packet)
 }
 
 
-// NOT EXACT: 0x710A20 order (residue 3): the turn's spill to the stack (the client stores Unknown80 + Unknown50 once in a float slot and reloads it for Unknown4C); the tilt reads Row[2][1] through WW3D's Get_Y_Vector().Z (the client's fld before the product, N8)
+// NOT EXACT: 0x710A20 order (residue 3): the turn's spill to the stack (the client stores Unknown80 + Unknown50 once in a float slot and reloads it for Unknown4C; every float form stays on the FPU, a double turn gives the client's theta code but keeps the turn on the FPU, N26); the tilt reads Row[2][1] through WW3D's Get_Y_Vector().Z (the client's fld before the product, N8)
 void ShipState::Tick()
 {
 	Transform.Translate_X(Speed);
@@ -1665,7 +1665,7 @@ PlanetNode::PlanetNode(PlanetPositionalUpdatePacketClass *packet, ClientClass *c
 }
 
 
-// NOT EXACT: 0x713670 register (residue 6, rows 274/274; dt from the signed difference (time is unsigned: the client's fild dword); center / point declared before transform; Translate(Vector3(OrbitDist, 0, 0)) spends the budget so Rotate_Z(-angle) goes out of line (0x577940) as the client; left: x87 operand order in Rotate_Z)
+// NOT EXACT: 0x713670 register (residue 6, rows 274/274; dt from the signed difference (time is unsigned: the client's fild dword); center / point declared before transform; Translate(Vector3(OrbitDist, 0, 0)) spends the budget so Rotate_Z(-angle) goes out of line (0x577940) as the client; left: x87 operand order in Rotate_Z; raw: the velocity's x takes predict's dead slot where the client's takes [esp+0x2c], the free first word of v's area, N26)
 void PlanetNode::Get_State(unsigned int time, Vector3 *position, Quaternion *orientation, Vector3 *velocity, float *speed, Vector3 *rotrate, bool predict)
 {
 	float dt = (float)(int)(time - Time);	// NAME 2 builder: the time since the packet's TimeStamp
