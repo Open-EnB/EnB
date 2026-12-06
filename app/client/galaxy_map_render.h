@@ -35,67 +35,67 @@ class GalaxyMapSystemIteratorClass;
 
 #include "galaxy_map_robj.h"	// GalaxyMapRObjClass, GalaxyMapLineRObjClass (galaxy_map_robj.cpp's)
 
+class GalaxyMapRenderItemClass;
+class GalaxyMapRenderSystemClass;
+class GalaxyMapRenderSectorClass;
+class GalaxyMapRenderGateClass;
 
+// The renderer (GalaxyMapPIPClass's, 0xC0 bytes)
+class GalaxyMapRendererClass  // NAME 3 agree qwen+sonnet; was GalaxyMapRenderClass: (2 d24) / class-from-file (D24) for app\Client\galaxy_map_render.cpp
+{
+public:
+	GalaxyMapRendererClass(GalaxyMapClient *map);	// 0x7A6020 (G_ASSERT 'GalaxyMap')  // NAME 2 [map]: the assert's
+	~GalaxyMapRendererClass();							// 0x7A64F0
 
+	void Clear();								// 0x7A6750	// NAME 3 agree qwen+sonnet; was Unknown_7A6750
+	void Load_Ini();									// 0x7A69D0  // NAME 2: reads galaxy_map_c.ini's [Render]
+	bool Has_Pick();								// 0x7A6A70	// NAME 3 agree qwen+sonnet; was Unknown_7A6A70
+	void Unknown_7A6AB0(const RefCountPtr<SceneClass> &scene, const RefCountPtr<CameraClass> &camera);	// 0x7A6AB0  // NAME 1 [scene, camera]: what the caller passes
+	void Unknown_7A6DD0();								// 0x7A6DD0
+	bool Unknown_7A7070(bool arg);						// 0x7A7070 (FAIL_IF '!GalaxyMap')  // NAME 1 [arg]: neutral
+	void Unknown_7A72C0(float x, float y);				// 0x7A72C0 (FAIL_IF '!Camera')  // NAME 1 [x, y]: neutral
+	void Unknown_7A7450();								// 0x7A7450
+	bool Unknown_7A7560();								// 0x7A7560
+	void Unknown_7A7D70(bool changed);					// 0x7A7D70  // NAME 1 [changed]: what the callers pass
+	void Unknown_7A83D0(SphereClass &sphere, bool arg);	// 0x7A83D0 (no return value: ret 8 without eax)  // NAME 1 [sphere, arg]: neutral
+	bool Set_Home_Sector(int arg);						// 0x7A8770 (the aux data's SectorNum)  // NAME 3 agree qwen+sonnet [arg 1 neutral]; was Unknown_7A8770: what the caller passes
+	bool Get_Home_Bounds(SphereClass &sphere);				// 0x7A89A0 (true with the home sector, else Bounds)  // NAME 3 agree qwen+sonnet [sphere 1 neutral]; was Unknown_7A89A0: neutral
+	void Unknown_7A8B70();								// 0x7A8B70 (FAIL_IF '!GalaxyMap')
+	void Unknown_7A9500();								// 0x7A9500 (FAIL_IF '!sys_rend')
+	void Unknown_7A97A0(const SphereClass &sphere);		// 0x7A97A0  // NAME 1 [sphere]: what it reads
+	bool Unknown_7A9840();								// 0x7A9840
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+	GalaxyMapClient *GalaxyMap;					// +0x00  // NAME 2 builder: the FAIL_IF's
+	int HomeSectorID;										// +0x04  // NAME 3 agree qwen+sonnet; was SectorNum: the aux data's, 0x7A8770
+	RefCountPtr<RenderObjClass> HomeSectorRObj;			// +0x08  // NAME 2 builder: the FAIL_IF's
+	RefCountPtr<SceneClass> Scene;						// +0x0C  // NAME 3 agree qwen+sonnet: the FAIL_IF's '!scene'
+	RefCountPtr<CameraClass> Camera;					// +0x10  // NAME 3 agree qwen+sonnet: the FAIL_IF's
+	Vector2 Unknown14;									// +0x14 (0x53FD10)
+	Vector2 Unknown1C;									// +0x1C (0x53FD10)
+	int Version;										// +0x24  // NAME 1: GalaxyMapClient's Version, last seen
+	unsigned int NextUpdateTime;								// +0x28: the time of the next update	// NAME 3 agree qwen+sonnet; was Unknown28
+	std::hash_map<int, RefCountPtr<GalaxyMapRenderSystemClass> > Systems;	// +0x2C  // NAME 3 agree qwen+sonnet: what it holds
+	std::hash_map<int, RefCountPtr<GalaxyMapRenderSectorClass> > Sectors;	// +0x44  // NAME 2: what it holds
+	std::hash_map<int, RefCountPtr<GalaxyMapRenderGateClass> > Gates;		// +0x5C  // NAME 2: what it holds
+	std::vector<RefCountPtr<GalaxyMapRenderItemClass> > UpdateList;			// +0x74  // NAME 3 agree qwen+sonnet; was Updates: 0x7A7070 calls Update on them
+	Vector3 Point;										// +0x84: the pointer on the map's plane
+	RefCountPtr<GalaxyMapRenderSystemClass> PickedSystem;	// +0x90  // NAME 2: 0x7A7560
+	RefCountPtr<GalaxyMapRenderSectorClass> PickedSector;	// +0x94  // NAME 2: 0x7A7560
+	RefCountPtr<GalaxyMapRenderGateClass> PickedGate;		// +0x98  // NAME 2: 0x7A7560
+	Vector3 GateHoverPoint;							// +0x9C  // NAME 3 agree qwen+sonnet; was PickedGatePoint: 0x7A7560
+	SphereClass Bounds;									// +0xA8 (0x7A9500; 0x53FCA0 writes the radius)  // NAME 2: what 0x7A9500 stores
+	float MaxSystemRadius;									// +0xB8 (1.0f; 0x7A9500: the largest system radius)	// NAME 3 agree qwen+sonnet; was UnknownB8
+	float SystemZoomMinRadius;							// +0xBC (10.0f)  // NAME 2 builder: the ini's
+};
 
 // The base of the map's items (table 0xB0593C; 8 bytes; its destructor 0x7A9CC0 is implicit)
 class GalaxyMapRenderItemClass : public RefCountClass  // NAME 1: what it is
 {
 public:
-	virtual void Release_Item() { Remove_From_Scene(); }	// +0x08 0x7A9920  // NAME 1: what it does
+	virtual void Release_Item();							// +0x08 0x7A9920  // NAME 1: what it does
 	virtual RenderObjClass *Peek_RObj() = 0;				// +0x0C  // NAME 2: 0x7A9940 adds it to the scene
 	virtual RefCountPtr<GalaxyMapDataClass> Get_Data() = 0;	// +0x10  // NAME 2: 0x7B1090 reads its Get_Hash_ID
 	virtual bool Needs_Update() { return(false); }			// +0x14 0x7A9B60  // NAME 1: 0x7A8B70 lists those that do
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 
 
@@ -202,7 +202,7 @@ class GalaxyMapRenderMeshClass : public GalaxyMapRenderItemClass  // NAME 1: wha
 public:
 	GalaxyMapRenderMeshClass();								// 0x7A9B20 (out of line: an uncalled copy)
 	virtual ~GalaxyMapRenderMeshClass() { GalaxyMapRenderMeshClass::Release_Item(); }	// 0x7A9C00 (deleting 0x7A9BD0)
-	virtual void Release_Item() { Remove_From_Scene(); RObj = NULL; }	// +0x08 0x7A9CE0
+	virtual void Release_Item();							// +0x08 0x7A9CE0
 	virtual RenderObjClass *Peek_RObj() { return(RObj.Peek()); }	// +0x0C 0x7A9BB0
 
 	bool Set_RObj(const char *name);						// 0x7A9D20
@@ -249,8 +249,8 @@ public:
 	GalaxyMapRenderSectorClass(const RefCountPtr<GalaxyMapSectorClass> &data);	// 0x7AAF20
 	virtual ~GalaxyMapRenderSectorClass();					// 0x7AB3A0 (deleting 0x7AB370)
 	virtual void Release_Item();							// +0x08 0x7AB5B0
-	virtual RefCountPtr<GalaxyMapDataClass> Get_Data() { return(Data); }	// +0x10 0x7AB340
 	virtual bool Needs_Update() { return(IsPlanet); }			// +0x14 0x7AB320
+	virtual RefCountPtr<GalaxyMapDataClass> Get_Data() { return(Data); }	// +0x10 0x7AB340
 	virtual void Update();									// +0x18 0x7ABC60 (FAIL_IF '!robj')
 	virtual bool Add_To_Scene(const RefCountPtr<SceneClass> &scene);	// +0x1C 0x7ABB80 (FAIL_IF '!scene')
 	virtual SceneClass *Remove_From_Scene();				// +0x20 0x7ABC10
@@ -279,8 +279,8 @@ class GalaxyMapRenderLineClass : public GalaxyMapRenderItemClass  // NAME 1: wha
 public:
 	GalaxyMapRenderLineClass();								// 0x7AA1B0
 	virtual ~GalaxyMapRenderLineClass() { GalaxyMapRenderLineClass::Release_Item(); }	// 0x7AA300 (deleting 0x7AA2D0)
-	virtual void Release_Item() { Remove_From_Scene(); Line = NULL; }	// +0x08 0x7AA3C0
-	virtual RenderObjClass *Peek_RObj() { return(Line.Peek()); }	// +0x0C 0x7AA400
+	virtual void Release_Item();							// +0x08 0x7AA3C0
+	virtual RenderObjClass *Peek_RObj();					// +0x0C 0x7AA400
 
 	RefCountPtr<GalaxyMapLineRObj> Line;				// +0x08  // NAME 2 builder: the FAIL_IF's '!line'
 	RefCountPtr<GalaxyMapLineRObj> &Get_Line();			// 0x7AD070 (out of line in the client)
@@ -308,54 +308,6 @@ public:
 	RefCountPtr<GalaxyMapRenderSectorClass> To;				// +0x14  // NAME 2 builder: the FAIL_IF's
 	bool Intra;												// +0x18 (both sectors in one system)  // NAME 2: 'IntraGateLine'
 	bool Flipped;											// +0x19  // NAME 1: which end is the near one
-};
-
-// The renderer (GalaxyMapPIPClass's, 0xC0 bytes)
-class GalaxyMapRendererClass  // NAME 3 agree qwen+sonnet; was GalaxyMapRenderClass: (2 d24) / class-from-file (D24) for app\Client\galaxy_map_render.cpp
-{
-public:
-	GalaxyMapRendererClass(GalaxyMapClient *map);	// 0x7A6020 (G_ASSERT 'GalaxyMap')  // NAME 2 [map]: the assert's
-	~GalaxyMapRendererClass();							// 0x7A64F0
-
-	void Clear();								// 0x7A6750	// NAME 3 agree qwen+sonnet; was Unknown_7A6750
-	void Load_Ini();									// 0x7A69D0  // NAME 2: reads galaxy_map_c.ini's [Render]
-	bool Has_Pick();								// 0x7A6A70	// NAME 3 agree qwen+sonnet; was Unknown_7A6A70
-	void Unknown_7A6AB0(const RefCountPtr<SceneClass> &scene, const RefCountPtr<CameraClass> &camera);	// 0x7A6AB0  // NAME 1 [scene, camera]: what the caller passes
-	void Unknown_7A6DD0();								// 0x7A6DD0
-	bool Unknown_7A7070(bool arg);						// 0x7A7070 (FAIL_IF '!GalaxyMap')  // NAME 1 [arg]: neutral
-	void Unknown_7A72C0(float x, float y);				// 0x7A72C0 (FAIL_IF '!Camera')  // NAME 1 [x, y]: neutral
-	void Unknown_7A7450();								// 0x7A7450
-	bool Unknown_7A7560();								// 0x7A7560
-	void Unknown_7A7D70(bool changed);					// 0x7A7D70  // NAME 1 [changed]: what the callers pass
-	void Unknown_7A83D0(SphereClass &sphere, bool arg);	// 0x7A83D0 (no return value: ret 8 without eax)  // NAME 1 [sphere, arg]: neutral
-	bool Set_Home_Sector(int arg);						// 0x7A8770 (the aux data's SectorNum)  // NAME 3 agree qwen+sonnet [arg 1 neutral]; was Unknown_7A8770: what the caller passes
-	bool Get_Home_Bounds(SphereClass &sphere);				// 0x7A89A0 (true with the home sector, else Bounds)  // NAME 3 agree qwen+sonnet [sphere 1 neutral]; was Unknown_7A89A0: neutral
-	void Unknown_7A8B70();								// 0x7A8B70 (FAIL_IF '!GalaxyMap')
-	void Unknown_7A9500();								// 0x7A9500 (FAIL_IF '!sys_rend')
-	void Unknown_7A97A0(const SphereClass &sphere);		// 0x7A97A0  // NAME 1 [sphere]: what it reads
-	bool Unknown_7A9840();								// 0x7A9840
-
-	GalaxyMapClient *GalaxyMap;					// +0x00  // NAME 2 builder: the FAIL_IF's
-	int HomeSectorID;										// +0x04  // NAME 3 agree qwen+sonnet; was SectorNum: the aux data's, 0x7A8770
-	RefCountPtr<RenderObjClass> HomeSectorRObj;			// +0x08  // NAME 2 builder: the FAIL_IF's
-	RefCountPtr<SceneClass> Scene;						// +0x0C  // NAME 3 agree qwen+sonnet: the FAIL_IF's '!scene'
-	RefCountPtr<CameraClass> Camera;					// +0x10  // NAME 3 agree qwen+sonnet: the FAIL_IF's
-	Vector2 Unknown14;									// +0x14 (0x53FD10)
-	Vector2 Unknown1C;									// +0x1C (0x53FD10)
-	int Version;										// +0x24  // NAME 1: GalaxyMapClient's Version, last seen
-	unsigned int NextUpdateTime;								// +0x28: the time of the next update	// NAME 3 agree qwen+sonnet; was Unknown28
-	std::hash_map<int, RefCountPtr<GalaxyMapRenderSystemClass> > Systems;	// +0x2C  // NAME 3 agree qwen+sonnet: what it holds
-	std::hash_map<int, RefCountPtr<GalaxyMapRenderSectorClass> > Sectors;	// +0x44  // NAME 2: what it holds
-	std::hash_map<int, RefCountPtr<GalaxyMapRenderGateClass> > Gates;		// +0x5C  // NAME 2: what it holds
-	std::vector<RefCountPtr<GalaxyMapRenderItemClass> > UpdateList;			// +0x74  // NAME 3 agree qwen+sonnet; was Updates: 0x7A7070 calls Update on them
-	Vector3 Point;										// +0x84: the pointer on the map's plane
-	RefCountPtr<GalaxyMapRenderSystemClass> PickedSystem;	// +0x90  // NAME 2: 0x7A7560
-	RefCountPtr<GalaxyMapRenderSectorClass> PickedSector;	// +0x94  // NAME 2: 0x7A7560
-	RefCountPtr<GalaxyMapRenderGateClass> PickedGate;		// +0x98  // NAME 2: 0x7A7560
-	Vector3 GateHoverPoint;							// +0x9C  // NAME 3 agree qwen+sonnet; was PickedGatePoint: 0x7A7560
-	SphereClass Bounds;									// +0xA8 (0x7A9500; 0x53FCA0 writes the radius)  // NAME 2: what 0x7A9500 stores
-	float MaxSystemRadius;									// +0xB8 (1.0f; 0x7A9500: the largest system radius)	// NAME 3 agree qwen+sonnet; was UnknownB8
-	float SystemZoomMinRadius;							// +0xBC (10.0f)  // NAME 2 builder: the ini's
 };
 
 #endif // __GALAXY_MAP_RENDER_H
