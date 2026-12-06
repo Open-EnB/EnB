@@ -37,7 +37,7 @@ public:
 	virtual bool Close_Dialog();						// +0xA8 0x5D55E0 (FAIL_IF '!Confirm': Confirm released, the details editor on)  // NAME 3 agree qwen+sonnet: what it does
 	virtual bool Has_Text(bool warn);					// +0xAC 0x5D4FD0 (subject and details typed, more than 3 printable characters each; else 'PETITION_ENTRY_NO_DATA' when warn)  // NAME 1 [Has_Text, warn]: what it does
 
-	void Get_Message(std::string &subject, std::string &details);	// 0x5D5200 (ui_petition_player_entry.cpp 0x5D6550, ui_petition_stuck.cpp 0x5D7420)  // NAME 1 [Get_Message, subject, details]: what it does
+	void Get_Message(std::string &subject, std::string &details) const;	// 0x5D5200 (ui_petition_player_entry.cpp 0x5D6550, ui_petition_stuck.cpp 0x5D7420)  // NAME 1 [Get_Message, subject, details]: what it does  // NAME 5 thunk probable (sigpass 2026-12-05): const A>B: it only reads its editors
 	static bool Has_Printable(const char *text, unsigned int count);	// 0x5D5670 (more than count characters above ' '; ui_petition_player_entry.cpp calls it, 0x5D4FD0 inlines it)  // NAME 3 agree qwen+sonnet [text, Has_Printable 1 neutral, count 1 neutral]: what it does
 	// (Get_Client: InterfaceMemberClass's inline; the pages' FAIL_IFs '!Get_Client()', 0x5D6550 / 0x5D7420, as CharacterInfoInterface's)
 

@@ -21,7 +21,7 @@ public:
 	~ShortcutRangeGauge();							// 0x6A3F10  // NAME 5 thunk probable
 	void Update(float distance, float range, int state, bool arg);	// 0x6A4020: hidden unless state and a range; the frame and the turn from distance / range  // NAME 3 agree qwen+sonnet [distance 1 neutral, range 1 neutral, state 1 neutral, arg 1 neutral]; was Unknown_6A4020: neutral (D10)
 	void Unknown_6A43D0(int mode);						// 0x6A43D0: the sound for mode (1: none)  // NAME 1 [Unknown_6A43D0, mode]: neutral (D10)
-	void Stop_Sound();								// 0x6A4500 (no callers: inlined by the others): the sound stopped  // NAME 3 agree qwen+sonnet; was Unknown_6A4500: neutral (D10)
+	protected: void Stop_Sound(); public:								// 0x6A4500 (no callers: inlined by the others): the sound stopped  // NAME 3 agree qwen+sonnet; was Unknown_6A4500: neutral (D10)  // NAME 5 thunk probable (sigpass 2026-12-05): access Q>I
 
 	RefCountPtr<RenderObjClass> RenderObject;			// +0x00 ('if_targ')  // NAME 5: the FAIL_IF '!RenderObject'
 	Unknown4A13F0Class *Unknown04;						// +0x04 (its frames)  // NAME 1: neutral (D10)

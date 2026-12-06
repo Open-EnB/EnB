@@ -20,7 +20,7 @@ char *ChatEditStream::Unknown_00()
 }
 
 // 0x4C43F0
-int ChatEditStream::Get_Size()
+int ChatEditStream::Get_Size() const
 {
 	return(Size);
 }

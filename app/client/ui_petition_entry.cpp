@@ -270,7 +270,7 @@ bool PetitionEntryInterface::Has_Text(bool warn)
 }
 
 // 0x5D5200
-void PetitionEntryInterface::Get_Message(std::string &subject, std::string &details)
+void PetitionEntryInterface::Get_Message(std::string &subject, std::string &details) const
 {
 	subject = SubjectEditor->Get_Text();
 	details = DetailsEditor->Get_Text();

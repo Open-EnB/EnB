@@ -91,7 +91,7 @@ void StarClass::Render(RenderInfoClass &rinfo, unsigned int max_polys)  // NAME 
 
 
 // 0x481DB0
-bool StarClass::Load(const INIClass &ini, const char *section)  // NAME 2 builder [ini 2, section 2]
+bool StarClass::Load(INIClass &ini, const char *section)  // NAME 2 builder [ini 2, section 2]
 {
 	FAIL_IF(!section) return false;
 	FAIL_IF(!*section) return false;
