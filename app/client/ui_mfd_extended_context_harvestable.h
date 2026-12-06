@@ -6,7 +6,7 @@
 #include <list>
 #include <vector>
 #include "ui_mfd_extended_context_strings.h"
-#include "ui_mfd_extended_context.h"	// UIMFDExtendedContextWatchClass, Unknown_5BF790
+#include "ui_mfd_extended_context.h"	// UIMFDExtendedContextWatchClass
 #include "inv_data_peek.h"	// InvDataPeekClass (Peek)
 
 class ClientClass;
@@ -16,6 +16,7 @@ class UIMFDExtendedContextHarvestableClass : public UIMFDExtendedContextStringsC
 {
 public:
 	UIMFDExtendedContextHarvestableClass(ClientObjectClass *co, MFDInterface *owner);	// 0x5BFB00	// NAME 3 agree qwen+sonnet
+	static RefCountPtr<UIMFDExtendedContextClass> Create(ClientObjectClass *self, ClientObjectClass *co, MFDInterface *owner);	// 0x5BF790 ('0 == co', l.45)  // NAME 1 neutral [self 2, co 5 assert, owner 2]: what the Watch template calls (Create misses the thunk order); was Unknown_5BF790
 	virtual ~UIMFDExtendedContextHarvestableClass();	// 0x5BFDD0 (deleting 0x5BFDA0)
 	virtual void Unknown_08();							// 0x5BFF10
 	virtual void Unknown_0C();							// 0x5BFF30

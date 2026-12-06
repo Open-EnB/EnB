@@ -21346,9 +21346,9 @@
  },
  {
   "address": "0x5C0B70",
-  "symbol": "?Create@UIMFDExtendedContextWatchClass@@SA?AV?$RefCountPtr@VUIMFDExtendedContextWatchClass@@@@PBVDeltaContainer@@PAVClientObjectClass@@1PAVMFDInterface@@@Z",
-  "evidence": "C29 (run 2026-12-03 eve): auxdata.h's finds, rtti.h's cast and the lookup class under the client's names and signatures (T1's thunk order test: Find / Find_Valid return const T * from an AuxDataClass * root, safe_cast a free template, DeltaLookup::Is_Valid); the source's name of the same function",
-  "replaces": "?Create@UIMFDExtendedContextWatchClass@@SA?AV?$RefCountPtr@VUIMFDExtendedContextWatchClass@@@@PAVDeltaContainer@@PAVClientObjectClass@@1PAVMFDInterface@@@Z"
+  "symbol": "?Create@?$UIMFDExtendedContextWatchClass@VUIMFDExtendedContextHarvestableClass@@@@SA?AV?$RefCountPtr@V?$UIMFDExtendedContextWatchClass@VUIMFDExtendedContextHarvestableClass@@@@@@PBVDeltaContainer@@PAVClientObjectClass@@1PAVMFDInterface@@@Z",
+  "evidence": "the watch is a template: its members stand among the instances behind the harvestable object's last function (builder FN, run 2026-12-06); earlier: C29 (run 2026-12-03 eve): auxdata.h's finds, rtti.h's cast and the lookup class under the client's names and signatures (T1's thunk order test: Find / Find_Valid return const T * from an AuxDataClass * root, safe_cast a free template, DeltaLookup::Is_Valid); the source's name of the same function",
+  "replaces": "?Create@UIMFDExtendedContextWatchClass@@SA?AV?$RefCountPtr@VUIMFDExtendedContextWatchClass@@@@PBVDeltaContainer@@PAVClientObjectClass@@1PAVMFDInterface@@@Z"
  },
  {
   "address": "0x5C7000",
@@ -37512,5 +37512,60 @@
   "symbol": "?Erasing@?$ActiveIteratorsClass@V?$list@UCallbackEntry@CallbackManager@@V?$allocator@UCallbackEntry@CallbackManager@@@std@@@std@@@@QAEXABViterator@?$list@UCallbackEntry@CallbackManager@@V?$allocator@UCallbackEntry@CallbackManager@@@std@@@std@@@Z",
   "evidence": "Pop and Erasing stand among the std instances behind callback_manager.obj's last function: a template (builder FN, run 2026-12-06)",
   "replaces": "?Erasing@ActiveIteratorsClass@CallbackManager@@QAEXABViterator@?$list@UCallbackEntry@CallbackManager@@V?$allocator@UCallbackEntry@CallbackManager@@@std@@@std@@@Z"
+ },
+ {
+  "address": "0x5BF790",
+  "symbol": "?Create@UIMFDExtendedContextHarvestableClass@@SA?AV?$RefCountPtr@VUIMFDExtendedContextClass@@@@PAVClientObjectClass@@0PAVMFDInterface@@@Z",
+  "evidence": "the watch is a template: its members stand among the instances behind the harvestable object's last function (builder FN, run 2026-12-06)",
+  "replaces": "?Unknown_5BF790@@YA?AV?$RefCountPtr@VUIMFDExtendedContextClass@@@@PAVClientObjectClass@@0PAVMFDInterface@@@Z"
+ },
+ {
+  "address": "0x5C0C80",
+  "symbol": "?Unknown_08@?$UIMFDExtendedContextWatchClass@VUIMFDExtendedContextHarvestableClass@@@@UAEXXZ",
+  "evidence": "the watch is a template: its members stand among the instances behind the harvestable object's last function (builder FN, run 2026-12-06)",
+  "replaces": "?Unknown_08@UIMFDExtendedContextWatchClass@@UAEXXZ"
+ },
+ {
+  "address": "0x5C0CB0",
+  "symbol": "?Unknown_0C@?$UIMFDExtendedContextWatchClass@VUIMFDExtendedContextHarvestableClass@@@@UAEXXZ",
+  "evidence": "the watch is a template: its members stand among the instances behind the harvestable object's last function (builder FN, run 2026-12-06)",
+  "replaces": "?Unknown_0C@UIMFDExtendedContextWatchClass@@UAEXXZ"
+ },
+ {
+  "address": "0x5C0CE0",
+  "symbol": "?Unknown_10@?$UIMFDExtendedContextWatchClass@VUIMFDExtendedContextHarvestableClass@@@@UAEXXZ",
+  "evidence": "the watch is a template: its members stand among the instances behind the harvestable object's last function (builder FN, run 2026-12-06)",
+  "replaces": "?Unknown_10@UIMFDExtendedContextWatchClass@@UAEXXZ"
+ },
+ {
+  "address": "0x5C0D30",
+  "symbol": "?Update_Context@?$UIMFDExtendedContextWatchClass@VUIMFDExtendedContextHarvestableClass@@@@QAEXXZ",
+  "evidence": "the watch is a template: its members stand among the instances behind the harvestable object's last function (builder FN, run 2026-12-06)",
+  "replaces": "?Update_Context@UIMFDExtendedContextWatchClass@@QAEXXZ"
+ },
+ {
+  "address": "0x5C0EB0",
+  "symbol": "?Create_NEW@@YA?AV?$RefCountPtr@V?$UIMFDExtendedContextWatchClass@VUIMFDExtendedContextHarvestableClass@@@@@@PAV?$UIMFDExtendedContextWatchClass@VUIMFDExtendedContextHarvestableClass@@@@@Z",
+  "evidence": "the watch is a template: its members stand among the instances behind the harvestable object's last function (builder FN, run 2026-12-06)",
+  "replaces": "?Create_NEW@@YA?AV?$RefCountPtr@VUIMFDExtendedContextWatchClass@@@@PAVUIMFDExtendedContextWatchClass@@@Z"
+ },
+ {
+  "address": "0x5C0EE0",
+  "symbol": "??_G?$UIMFDExtendedContextWatchClass@VUIMFDExtendedContextHarvestableClass@@@@UAEPAXI@Z",
+  "evidence": "the watch is a template: its members stand among the instances behind the harvestable object's last function (builder FN, run 2026-12-06)",
+  "replaces": "??_GUIMFDExtendedContextWatchClass@@UAEPAXI@Z"
+ },
+ {
+  "address": "0x5C0F10",
+  "symbol": "??1?$UIMFDExtendedContextWatchClass@VUIMFDExtendedContextHarvestableClass@@@@UAE@XZ",
+  "evidence": "the watch is a template: its members stand among the instances behind the harvestable object's last function (builder FN, run 2026-12-06)",
+  "replaces": "??1UIMFDExtendedContextWatchClass@@UAE@XZ"
+ },
+ {
+  "address": "0xAF395C",
+  "symbol": "??_7?$UIMFDExtendedContextWatchClass@VUIMFDExtendedContextHarvestableClass@@@@6B@",
+  "evidence": "the watch is a template: its members stand among the instances behind the harvestable object's last function (builder FN, run 2026-12-06)",
+  "replaces": "??_7UIMFDExtendedContextWatchClass@@6B@",
+  "kind": "vtable"
  }
 ]

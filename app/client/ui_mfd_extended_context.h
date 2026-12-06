@@ -27,11 +27,11 @@ class ClientObjectClass;
 
 
 
-RefCountPtr<UIMFDExtendedContextClass> Unknown_5BF790(ClientObjectClass *self, ClientObjectClass *co, MFDInterface *owner);	// 0x5BF790 (ui_mfd_extended_context_harvestable.cpp's '0 == co', l.45)  // NAME 1: neutral (D10)
+// The Watch is a template over the panel it makes: the harvestable object emits its members 0x5C0B70-0x5C0F10 among the instances behind its last function
 
 // The panel kept while an object's 'HarvestableResources' has no contents yet (0x20 bytes, vtable 0xAF395C): it makes the
 // real panel, ExtendedContext, once the field is set and drops it when it empties
-class UIMFDExtendedContextWatchClass : public UIMFDExtendedContextClass	// NAME 3 agree qwen+sonnet: neutral (D10)
+template <class CONTEXT> class UIMFDExtendedContextWatchClass : public UIMFDExtendedContextClass	// NAME 3 agree qwen+sonnet: neutral (D10)
 {
 public:
 	UIMFDExtendedContextWatchClass(const DeltaContainer *field, ClientObjectClass *self, ClientObjectClass *co, MFDInterface *owner) :	// NAME 2 builder [field 2, self 2, co 2, owner 2]
@@ -46,7 +46,7 @@ public:
 
 
 	// 0x5C0B70
-	static RefCountPtr<UIMFDExtendedContextWatchClass> Create(const DeltaContainer *field, ClientObjectClass *self, ClientObjectClass *co, MFDInterface *owner);	// NAME 2 builder [field 2, self 2, co 2, owner 2]: what it holds
+	static RefCountPtr<UIMFDExtendedContextWatchClass<CONTEXT> > Create(const DeltaContainer *field, ClientObjectClass *self, ClientObjectClass *co, MFDInterface *owner);	// NAME 2 builder [field 2, self 2, co 2, owner 2]: what it holds
 
 	virtual void Unknown_08();							// 0x5C0C80
 	virtual void Unknown_0C();							// 0x5C0CB0
@@ -60,15 +60,15 @@ public:
 	bool Shown;											// +0x1C  // NAME 2: what it holds
 };
 
-inline RefCountPtr<UIMFDExtendedContextWatchClass> UIMFDExtendedContextWatchClass::Create(const DeltaContainer *field, ClientObjectClass *self, ClientObjectClass *co, MFDInterface *owner)
+template <class CONTEXT> RefCountPtr<UIMFDExtendedContextWatchClass<CONTEXT> > UIMFDExtendedContextWatchClass<CONTEXT>::Create(const DeltaContainer *field, ClientObjectClass *self, ClientObjectClass *co, MFDInterface *owner)
 {
 	FAIL_IF(0 == co) {
 		return(NULL);
 	}
-	return(Create_NEW(new UIMFDExtendedContextWatchClass(field, self, co, owner)));
+	return(Create_NEW(new UIMFDExtendedContextWatchClass<CONTEXT>(field, self, co, owner)));
 }
 
-inline void UIMFDExtendedContextWatchClass::Unknown_08()
+template <class CONTEXT> void UIMFDExtendedContextWatchClass<CONTEXT>::Unknown_08()
 {
 	Update_Context();
 	Shown = true;
@@ -77,7 +77,7 @@ inline void UIMFDExtendedContextWatchClass::Unknown_08()
 	}
 }
 
-inline void UIMFDExtendedContextWatchClass::Unknown_0C()
+template <class CONTEXT> void UIMFDExtendedContextWatchClass<CONTEXT>::Unknown_0C()
 {
 	Update_Context();
 	Shown = false;
@@ -86,7 +86,7 @@ inline void UIMFDExtendedContextWatchClass::Unknown_0C()
 	}
 }
 
-inline void UIMFDExtendedContextWatchClass::Unknown_10()
+template <class CONTEXT> void UIMFDExtendedContextWatchClass<CONTEXT>::Unknown_10()
 {
 	Update_Context();
 	if (ExtendedContext != NULL) {
@@ -104,11 +104,11 @@ inline void UIMFDExtendedContextWatchClass::Unknown_10()
 
 
 
-inline void UIMFDExtendedContextWatchClass::Update_Context()
+template <class CONTEXT> void UIMFDExtendedContextWatchClass<CONTEXT>::Update_Context()
 {
 	if (Field->Is_Valid()) {
 		if (ExtendedContext == NULL) {
-			MFDInterface *owner = Owner; ExtendedContext = Unknown_5BF790(Self, CO, owner);
+			MFDInterface *owner = Owner; ExtendedContext = CONTEXT::Create(Self, CO, owner);
 
 
 
