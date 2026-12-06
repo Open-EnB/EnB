@@ -8636,54 +8636,54 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_66FD80` | `app/client/ui_combobox.cpp:429` | untagged neutral name |
 | 1 | `Unknown_497300` | `app/client/ui_combobox.cpp:442` | untagged neutral name |
 | 1 | `Unknown_42ECF0` | `app/client/ui_combobox.cpp:611` | untagged neutral name |
-| 1 | `UIComboBoxTextClass` | `app/client/ui_combobox.h:26` | neutral (D10): what the box makes of it |
+| 1 | `UIComboBoxTextClass` | `app/client/ui_combobox.h:25` | neutral (D10): what the box makes of it |
+| 1 | `mesh` | `app/client/ui_combobox.h:28` | the members they set |
+| 1 | `bone` | `app/client/ui_combobox.h:28` | the members they set |
+| 1 | `layer` | `app/client/ui_combobox.h:28` | the members they set |
+| 1 | `width` | `app/client/ui_combobox.h:28` | the members they set |
 | 1 | `mesh` | `app/client/ui_combobox.h:29` | the members they set |
 | 1 | `bone` | `app/client/ui_combobox.h:29` | the members they set |
-| 1 | `layer` | `app/client/ui_combobox.h:29` | the members they set |
 | 1 | `width` | `app/client/ui_combobox.h:29` | the members they set |
-| 1 | `mesh` | `app/client/ui_combobox.h:30` | the members they set |
-| 1 | `bone` | `app/client/ui_combobox.h:30` | the members they set |
-| 1 | `width` | `app/client/ui_combobox.h:30` | the members they set |
-| 1 | `text` | `app/client/ui_combobox.h:35` | neutral: parameter of Set_Text |
-| 1 | `Set_Hover_Only` | `app/client/ui_combobox.h:36` | the member it sets |
-| 1 | `on` | `app/client/ui_combobox.h:36` | neutral |
-| 1 | `Layer` | `app/client/ui_combobox.h:40` | its type |
-| 1 | `ComboboxInterface` | `app/client/ui_combobox.h:53` | neutral: the members they set |
-| 1 | `owner` | `app/client/ui_combobox.h:53` | neutral: parameter of ComboboxInterface |
-| 1 | `layer` | `app/client/ui_combobox.h:53` | neutral: parameter of ComboboxInterface |
-| 1 | `model` | `app/client/ui_combobox.h:53` | neutral: parameter of ComboboxInterface |
-| 1 | `name` | `app/client/ui_combobox.h:53` | neutral: parameter of ComboboxInterface |
-| 1 | `select_key` | `app/client/ui_combobox.h:53` | neutral: parameter of ComboboxInterface |
-| 1 | `toggle_key` | `app/client/ui_combobox.h:53` | neutral: parameter of ComboboxInterface |
-| 1 | `width` | `app/client/ui_combobox.h:53` | neutral: parameter of ComboboxInterface |
-| 1 | `max_rows` | `app/client/ui_combobox.h:53` | neutral: parameter of ComboboxInterface |
-| 1 | `style` | `app/client/ui_combobox.h:53` | neutral: parameter of ComboboxInterface |
-| 1 | `ComboboxInterface` | `app/client/ui_combobox.h:54` | neutral: the members they set |
-| 1 | `owner` | `app/client/ui_combobox.h:54` | neutral: parameter of ComboboxInterface |
-| 1 | `client` | `app/client/ui_combobox.h:54` | neutral: parameter of ComboboxInterface |
-| 1 | `model` | `app/client/ui_combobox.h:54` | neutral: parameter of ComboboxInterface |
-| 1 | `name` | `app/client/ui_combobox.h:54` | neutral: parameter of ComboboxInterface |
-| 1 | `select_key` | `app/client/ui_combobox.h:54` | neutral: parameter of ComboboxInterface |
-| 1 | `toggle_key` | `app/client/ui_combobox.h:54` | neutral: parameter of ComboboxInterface |
-| 1 | `width` | `app/client/ui_combobox.h:54` | neutral: parameter of ComboboxInterface |
-| 1 | `max_rows` | `app/client/ui_combobox.h:54` | neutral: parameter of ComboboxInterface |
-| 1 | `style` | `app/client/ui_combobox.h:54` | neutral: parameter of ComboboxInterface |
-| 1 | `key` | `app/client/ui_combobox.h:59` | InterfaceMemberClass's |
-| 1 | `view` | `app/client/ui_combobox.h:60` | neutral: parameter of Change_View |
-| 1 | `arg` | `app/client/ui_combobox.h:60` | neutral: parameter of Change_View |
-| 1 | `client` | `app/client/ui_combobox.h:62` | what the second constructor passes (its client, 0x578C6A: [esp+0x28], not its owner) |
-| 1 | `Unknown_57A310` | `app/client/ui_combobox.h:63` | untagged neutral name |
-| 1 | `index` | `app/client/ui_combobox.h:66` | neutral |
-| 1 | `text` | `app/client/ui_combobox.h:67` | neutral: parameter of Select_By_Text |
-| 1 | `text` | `app/client/ui_combobox.h:69` | neutral: parameter of Add_Item |
-| 1 | `items` | `app/client/ui_combobox.h:70` | neutral |
-| 1 | `on` | `app/client/ui_combobox.h:73` | neutral |
-| 1 | `text` | `app/client/ui_combobox.h:75` | neutral: parameter of Set_Label |
-| 1 | `on` | `app/client/ui_combobox.h:77` | neutral |
-| 1 | `Set_Hover_Only` | `app/client/ui_combobox.h:78` | the rows' member it sets |
-| 1 | `first` | `app/client/ui_combobox.h:78` | neutral |
-| 1 | `last` | `app/client/ui_combobox.h:78` | neutral |
-| 1 | `Layer` | `app/client/ui_combobox.h:92` | its type |
+| 1 | `text` | `app/client/ui_combobox.h:34` | neutral: parameter of Set_Text |
+| 1 | `Set_Hover_Only` | `app/client/ui_combobox.h:35` | the member it sets |
+| 1 | `on` | `app/client/ui_combobox.h:35` | neutral |
+| 1 | `Layer` | `app/client/ui_combobox.h:39` | its type |
+| 1 | `ComboboxInterface` | `app/client/ui_combobox.h:51` | neutral: the members they set |
+| 1 | `owner` | `app/client/ui_combobox.h:51` | neutral: parameter of ComboboxInterface |
+| 1 | `layer` | `app/client/ui_combobox.h:51` | neutral: parameter of ComboboxInterface |
+| 1 | `model` | `app/client/ui_combobox.h:51` | neutral: parameter of ComboboxInterface |
+| 1 | `name` | `app/client/ui_combobox.h:51` | neutral: parameter of ComboboxInterface |
+| 1 | `select_key` | `app/client/ui_combobox.h:51` | neutral: parameter of ComboboxInterface |
+| 1 | `toggle_key` | `app/client/ui_combobox.h:51` | neutral: parameter of ComboboxInterface |
+| 1 | `width` | `app/client/ui_combobox.h:51` | neutral: parameter of ComboboxInterface |
+| 1 | `max_rows` | `app/client/ui_combobox.h:51` | neutral: parameter of ComboboxInterface |
+| 1 | `style` | `app/client/ui_combobox.h:51` | neutral: parameter of ComboboxInterface |
+| 1 | `ComboboxInterface` | `app/client/ui_combobox.h:52` | neutral: the members they set |
+| 1 | `owner` | `app/client/ui_combobox.h:52` | neutral: parameter of ComboboxInterface |
+| 1 | `client` | `app/client/ui_combobox.h:52` | neutral: parameter of ComboboxInterface |
+| 1 | `model` | `app/client/ui_combobox.h:52` | neutral: parameter of ComboboxInterface |
+| 1 | `name` | `app/client/ui_combobox.h:52` | neutral: parameter of ComboboxInterface |
+| 1 | `select_key` | `app/client/ui_combobox.h:52` | neutral: parameter of ComboboxInterface |
+| 1 | `toggle_key` | `app/client/ui_combobox.h:52` | neutral: parameter of ComboboxInterface |
+| 1 | `width` | `app/client/ui_combobox.h:52` | neutral: parameter of ComboboxInterface |
+| 1 | `max_rows` | `app/client/ui_combobox.h:52` | neutral: parameter of ComboboxInterface |
+| 1 | `style` | `app/client/ui_combobox.h:52` | neutral: parameter of ComboboxInterface |
+| 1 | `key` | `app/client/ui_combobox.h:57` | InterfaceMemberClass's |
+| 1 | `view` | `app/client/ui_combobox.h:58` | neutral: parameter of Change_View |
+| 1 | `arg` | `app/client/ui_combobox.h:58` | neutral: parameter of Change_View |
+| 1 | `client` | `app/client/ui_combobox.h:60` | what the second constructor passes (its client, 0x578C6A: [esp+0x28], not its owner) |
+| 1 | `Unknown_57A310` | `app/client/ui_combobox.h:61` | untagged neutral name |
+| 1 | `index` | `app/client/ui_combobox.h:64` | neutral |
+| 1 | `text` | `app/client/ui_combobox.h:65` | neutral: parameter of Select_By_Text |
+| 1 | `text` | `app/client/ui_combobox.h:67` | neutral: parameter of Add_Item |
+| 1 | `items` | `app/client/ui_combobox.h:68` | neutral |
+| 1 | `on` | `app/client/ui_combobox.h:71` | neutral |
+| 1 | `text` | `app/client/ui_combobox.h:73` | neutral: parameter of Set_Label |
+| 1 | `on` | `app/client/ui_combobox.h:75` | neutral |
+| 1 | `Set_Hover_Only` | `app/client/ui_combobox.h:76` | the rows' member it sets |
+| 1 | `first` | `app/client/ui_combobox.h:76` | neutral |
+| 1 | `last` | `app/client/ui_combobox.h:76` | neutral |
+| 1 | `Layer` | `app/client/ui_combobox.h:90` | its type |
 | 1 | `Unknown_B7E4D4` | `app/client/ui_commands.cpp:21` | neutral (D10) |
 | 1 | `Unknown2C_0A` | `app/client/ui_commands.cpp:56` | untagged neutral name |
 | 1 | `Unknown_66C360` | `app/client/ui_commands.cpp:76` | untagged neutral name |
@@ -21208,39 +21208,39 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `ComboboxInterface::ComboboxInterface` | `app/client/ui_combobox.cpp:124` | builder |
 | 2 | `ComboboxInterface::ComboboxInterface` | `app/client/ui_combobox.cpp:155` | builder |
 | 2 | `ui_combobox.h` | `app/client/ui_combobox.h:5` | d24: header name by convention (D24) from the client's ui_combobox.cpp |
-| 2 | `Is_Over` | `app/client/ui_combobox.h:32` | d24: override of the NAME 5 virtual |
-| 2 | `Init` | `app/client/ui_combobox.h:34` | describes what it does |
-| 2 | `Selected` | `app/client/ui_combobox.h:39` | what Update_Rows sets |
-| 2 | `Text` | `app/client/ui_combobox.h:41` | what it shows |
-| 2 | `Mesh` | `app/client/ui_combobox.h:42` | what Init reads the bone from |
-| 2 | `Width` | `app/client/ui_combobox.h:43` | what slot +0x30 compares x with |
-| 2 | `Bone` | `app/client/ui_combobox.h:44` | the bone index it holds |
-| 2 | `Activate` | `app/client/ui_combobox.h:56` | d24: override of the NAME 5 virtual |
-| 2 | `Process_Input` | `app/client/ui_combobox.h:59` | d24: override of the NAME 5 virtual |
-| 2 | `Init` | `app/client/ui_combobox.h:62` | describes what it does |
-| 2 | `Update_Drop_Down` | `app/client/ui_combobox.h:64` | describes what it does |
-| 2 | `Select` | `app/client/ui_combobox.h:66` | describes what it does |
-| 2 | `Add_Items` | `app/client/ui_combobox.h:70` | describes what it does |
-| 2 | `Scroll_To_Selected` | `app/client/ui_combobox.h:72` | describes what it does |
-| 2 | `Enable` | `app/client/ui_combobox.h:73` | describes what it does |
-| 2 | `Hide_Arrow` | `app/client/ui_combobox.h:77` | describes what it does |
-| 2 | `Is_Pointer_Over` | `app/client/ui_combobox.h:79` | describes what it does |
-| 2 | `Mesh` | `app/client/ui_combobox.h:85` | its type and use |
-| 2 | `AttachBone` | `app/client/ui_combobox.h:86` | builder: the assert's |
-| 2 | `Anim` | `app/client/ui_combobox.h:89` | its type and use |
-| 2 | `DropAnim` | `app/client/ui_combobox.h:91` | what Update_Drop_Down sets its frame from |
-| 2 | `Width` | `app/client/ui_combobox.h:93` | what Init does with it |
-| 2 | `NumRows` | `app/client/ui_combobox.h:95` | what Add_Item counts |
-| 2 | `SelectKey` | `app/client/ui_combobox.h:97` | when the owner gets it |
-| 2 | `ToggleKey` | `app/client/ui_combobox.h:98` | when the owner gets it |
-| 2 | `State` | `app/client/ui_combobox.h:99` | what Update_Drop_Down switches on |
-| 2 | `RowsShown` | `app/client/ui_combobox.h:100` | what Update_Drop_Down animates |
-| 2 | `Slider` | `app/client/ui_combobox.h:103` | its type |
-| 2 | `TopItem` | `app/client/ui_combobox.h:104` | what Update_Rows reads |
-| 2 | `Selected` | `app/client/ui_combobox.h:105` | what Select / Select_By_Text set |
-| 2 | `Get_Selected` | `app/client/ui_combobox.h:106` | what it returns |
-| 2 | `Rows` | `app/client/ui_combobox.h:108` | what they are |
-| 2 | `ArrowHidden` | `app/client/ui_combobox.h:110` | what Hide_Arrow sets |
+| 2 | `Is_Over` | `app/client/ui_combobox.h:31` | d24: override of the NAME 5 virtual |
+| 2 | `Init` | `app/client/ui_combobox.h:33` | describes what it does |
+| 2 | `Selected` | `app/client/ui_combobox.h:38` | what Update_Rows sets |
+| 2 | `Text` | `app/client/ui_combobox.h:40` | what it shows |
+| 2 | `Mesh` | `app/client/ui_combobox.h:41` | what Init reads the bone from |
+| 2 | `Width` | `app/client/ui_combobox.h:42` | what slot +0x30 compares x with |
+| 2 | `Bone` | `app/client/ui_combobox.h:43` | the bone index it holds |
+| 2 | `Activate` | `app/client/ui_combobox.h:54` | d24: override of the NAME 5 virtual |
+| 2 | `Process_Input` | `app/client/ui_combobox.h:57` | d24: override of the NAME 5 virtual |
+| 2 | `Init` | `app/client/ui_combobox.h:60` | describes what it does |
+| 2 | `Update_Drop_Down` | `app/client/ui_combobox.h:62` | describes what it does |
+| 2 | `Select` | `app/client/ui_combobox.h:64` | describes what it does |
+| 2 | `Add_Items` | `app/client/ui_combobox.h:68` | describes what it does |
+| 2 | `Scroll_To_Selected` | `app/client/ui_combobox.h:70` | describes what it does |
+| 2 | `Enable` | `app/client/ui_combobox.h:71` | describes what it does |
+| 2 | `Hide_Arrow` | `app/client/ui_combobox.h:75` | describes what it does |
+| 2 | `Is_Pointer_Over` | `app/client/ui_combobox.h:77` | describes what it does |
+| 2 | `Mesh` | `app/client/ui_combobox.h:83` | its type and use |
+| 2 | `AttachBone` | `app/client/ui_combobox.h:84` | builder: the assert's |
+| 2 | `Anim` | `app/client/ui_combobox.h:87` | its type and use |
+| 2 | `DropAnim` | `app/client/ui_combobox.h:89` | what Update_Drop_Down sets its frame from |
+| 2 | `Width` | `app/client/ui_combobox.h:91` | what Init does with it |
+| 2 | `NumRows` | `app/client/ui_combobox.h:93` | what Add_Item counts |
+| 2 | `SelectKey` | `app/client/ui_combobox.h:95` | when the owner gets it |
+| 2 | `ToggleKey` | `app/client/ui_combobox.h:96` | when the owner gets it |
+| 2 | `State` | `app/client/ui_combobox.h:97` | what Update_Drop_Down switches on |
+| 2 | `RowsShown` | `app/client/ui_combobox.h:98` | what Update_Drop_Down animates |
+| 2 | `Slider` | `app/client/ui_combobox.h:101` | its type |
+| 2 | `TopItem` | `app/client/ui_combobox.h:102` | what Update_Rows reads |
+| 2 | `Selected` | `app/client/ui_combobox.h:103` | what Select / Select_By_Text set |
+| 2 | `Get_Selected` | `app/client/ui_combobox.h:104` | what it returns |
+| 2 | `Rows` | `app/client/ui_combobox.h:106` | what they are |
+| 2 | `ArrowHidden` | `app/client/ui_combobox.h:108` | what Hide_Arrow sets |
 | 2 | `Desc` | `app/client/ui_commands.h:22` | builder: the ini key |
 | 2 | `client` | `app/client/ui_commands.h:30` | builder: parameter of CommandsInterface |
 | 2 | `Activate` | `app/client/ui_commands.h:33` | d24: override of the NAME 5 virtual |
@@ -29901,30 +29901,30 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 3 | `PlanetTurnTimeLeft` | `app/client/ui_class.h:58` | agree qwen+sonnet; was UnknownEC |
 | 3 | `MoonAngle` | `app/client/ui_class.h:59` | agree qwen+sonnet; was UnknownF0 |
 | 3 | `TheOpenComboBox` | `app/client/ui_combobox.cpp:25` | agree qwen+sonnet; was Unknown_BE5BC4: neutral (D10): the open combo box (.bss 0xBE5BC4, before ui_cpit.cpp's 0xBE5BD0) (0x57A330 sets it while the list is down) |
-| 3 | `Set_Text` | `app/client/ui_combobox.h:35` | agree qwen+sonnet: describes what it does / neutral |
-| 3 | `IsHovered` | `app/client/ui_combobox.h:38` | agree qwen+sonnet; was Hover: what slot +0x30 sets |
-| 3 | `HoverOnly` | `app/client/ui_combobox.h:45` | agree qwen+sonnet: what slot +0x30 does with it |
-| 3 | `Update_Rows` | `app/client/ui_combobox.h:65` | agree qwen+sonnet: describes what it does |
-| 3 | `Select_By_Text` | `app/client/ui_combobox.h:67` | agree qwen+sonnet; was Select_Text: describes what it does / neutral |
-| 3 | `Toggle_Drop_Down` | `app/client/ui_combobox.h:68` | agree qwen+sonnet: describes what it does |
-| 3 | `Add_Item` | `app/client/ui_combobox.h:69` | agree qwen+sonnet: describes what it does / neutral |
-| 3 | `Clear_Items` | `app/client/ui_combobox.h:71` | agree qwen+sonnet: describes what it does |
-| 3 | `Close_Drop_Down` | `app/client/ui_combobox.h:74` | agree qwen+sonnet: describes what it does |
-| 3 | `Set_Label` | `app/client/ui_combobox.h:75` | agree qwen+sonnet: describes what it does / neutral |
-| 3 | `Has_Label` | `app/client/ui_combobox.h:76` | agree qwen+sonnet: describes what it does |
-| 3 | `Get_Item_Text` | `app/client/ui_combobox.h:81` | agree qwen+sonnet: describes what it does |
-| 3 | `Get_Selected_Text` | `app/client/ui_combobox.h:82` | agree qwen+sonnet: what it returns |
-| 3 | `Update_Text_Field` | `app/client/ui_combobox.h:83` | agree qwen+sonnet; was Show_Selected: describes what it does |
-| 3 | `Model` | `app/client/ui_combobox.h:87` | agree qwen+sonnet: what the constructors are given |
-| 3 | `Style` | `app/client/ui_combobox.h:88` | agree qwen+sonnet: neutral |
-| 3 | `WidthAnim` | `app/client/ui_combobox.h:90` | agree qwen+sonnet: what Init sets its frame from |
-| 3 | `MaxRows` | `app/client/ui_combobox.h:94` | agree qwen+sonnet: what Init and Add_Item do with it |
-| 3 | `Owner` | `app/client/ui_combobox.h:96` | agree qwen+sonnet: what the constructors are given |
-| 3 | `ArrowButton` | `app/client/ui_combobox.h:101` | agree qwen+sonnet; was Arrow: its sub-object's name |
-| 3 | `TextField` | `app/client/ui_combobox.h:102` | agree qwen+sonnet: its bone's name |
-| 3 | `Items` | `app/client/ui_combobox.h:107` | agree qwen+sonnet: what the rows show |
-| 3 | `Label` | `app/client/ui_combobox.h:109` | agree qwen+sonnet: what Set_Label shows |
-| 3 | `TheOpenComboBox` | `app/client/ui_combobox.h:113` | agree qwen+sonnet; was Unknown_BE5BC4: neutral (D10) |
+| 3 | `Set_Text` | `app/client/ui_combobox.h:34` | agree qwen+sonnet: describes what it does / neutral |
+| 3 | `IsHovered` | `app/client/ui_combobox.h:37` | agree qwen+sonnet; was Hover: what slot +0x30 sets |
+| 3 | `HoverOnly` | `app/client/ui_combobox.h:44` | agree qwen+sonnet: what slot +0x30 does with it |
+| 3 | `Update_Rows` | `app/client/ui_combobox.h:63` | agree qwen+sonnet: describes what it does |
+| 3 | `Select_By_Text` | `app/client/ui_combobox.h:65` | agree qwen+sonnet; was Select_Text: describes what it does / neutral |
+| 3 | `Toggle_Drop_Down` | `app/client/ui_combobox.h:66` | agree qwen+sonnet: describes what it does |
+| 3 | `Add_Item` | `app/client/ui_combobox.h:67` | agree qwen+sonnet: describes what it does / neutral |
+| 3 | `Clear_Items` | `app/client/ui_combobox.h:69` | agree qwen+sonnet: describes what it does |
+| 3 | `Close_Drop_Down` | `app/client/ui_combobox.h:72` | agree qwen+sonnet: describes what it does |
+| 3 | `Set_Label` | `app/client/ui_combobox.h:73` | agree qwen+sonnet: describes what it does / neutral |
+| 3 | `Has_Label` | `app/client/ui_combobox.h:74` | agree qwen+sonnet: describes what it does |
+| 3 | `Get_Item_Text` | `app/client/ui_combobox.h:79` | agree qwen+sonnet: describes what it does |
+| 3 | `Get_Selected_Text` | `app/client/ui_combobox.h:80` | agree qwen+sonnet: what it returns |
+| 3 | `Update_Text_Field` | `app/client/ui_combobox.h:81` | agree qwen+sonnet; was Show_Selected: describes what it does |
+| 3 | `Model` | `app/client/ui_combobox.h:85` | agree qwen+sonnet: what the constructors are given |
+| 3 | `Style` | `app/client/ui_combobox.h:86` | agree qwen+sonnet: neutral |
+| 3 | `WidthAnim` | `app/client/ui_combobox.h:88` | agree qwen+sonnet: what Init sets its frame from |
+| 3 | `MaxRows` | `app/client/ui_combobox.h:92` | agree qwen+sonnet: what Init and Add_Item do with it |
+| 3 | `Owner` | `app/client/ui_combobox.h:94` | agree qwen+sonnet: what the constructors are given |
+| 3 | `ArrowButton` | `app/client/ui_combobox.h:99` | agree qwen+sonnet; was Arrow: its sub-object's name |
+| 3 | `TextField` | `app/client/ui_combobox.h:100` | agree qwen+sonnet: its bone's name |
+| 3 | `Items` | `app/client/ui_combobox.h:105` | agree qwen+sonnet: what the rows show |
+| 3 | `Label` | `app/client/ui_combobox.h:107` | agree qwen+sonnet: what Set_Label shows |
+| 3 | `TheOpenComboBox` | `app/client/ui_combobox.h:111` | agree qwen+sonnet; was Unknown_BE5BC4: neutral (D10) |
 | 3 | `Command` | `app/client/ui_commands.h:21` | agree qwen+sonnet: the ini key |
 | 3 | `Load_Commands` | `app/client/ui_commands.h:38` | agree qwen+sonnet; was Unknown_57C480 |
 | 3 | `count` | `app/client/ui_commands.h:39` | agree: parameter of x57C080 |
