@@ -1,0 +1,135 @@
+HYPOTHESIS = 'N7 b1 (D302 (d)): MainViewClass::Update without the Unknown_Time / Get_Server_Time layers; the clock written in place, through the real Get_Client() accessor, or one layer'
+FILE = 'app/client/mainview.cpp'
+SYMBOL = 'MainViewClass::Update'
+ADDRESS = 0x50F1B0
+
+SRC = open(FILE).read().split('\n')
+L895, L896, L897, L898 = SRC[894] + '\n', SRC[895] + '\n', SRC[896] + '\n', SRC[897] + '\n'
+CALL = '\tDurationClass time = Unknown_Time(client);'
+DROP2 = (L895 + L896 + L897 + L898, '\n\n\n\n')
+DROP1 = (L898, '\n')
+def call(e):
+    return (CALL, '\tDurationClass time = ' + e + ';')
+
+FLAT = 'DurationClass((unsigned)client->CurrentTime) + client->ServerTimeOffset'
+GC = 'DurationClass((unsigned)Get_Client()->CurrentTime) + Get_Client()->ServerTimeOffset'
+GC1 = 'DurationClass((unsigned)Get_Client()->CurrentTime) + client->ServerTimeOffset'
+GC2 = 'DurationClass((unsigned)client->CurrentTime) + Get_Client()->ServerTimeOffset'
+NOCAST = 'DurationClass(client->CurrentTime) + client->ServerTimeOffset'
+
+FORMS = {
+    'flat': [DROP2, call(FLAT)],
+    'flat_nocast': [DROP2, call(NOCAST)],
+    'getclient_both': [DROP2, call(GC)],
+    'getclient_first': [DROP2, call(GC1)],
+    'getclient_second': [DROP2, call(GC2)],
+    'one_layer': [DROP1, call('Get_Server_Time(client)')],
+    'unnamed': [DROP2, (CALL + '\tfloat hours = (float)time.Get();', '\tfloat hours = (float)(' + FLAT + ').Get();')],
+    'unnamed_gc': [DROP2, (CALL + '\tfloat hours = (float)time.Get();', '\tfloat hours = (float)(' + GC + ').Get();')],
+}
+HYPOTHESIS = 'N7 b2: 0x514B00 sits among mainview.obj\'s template instances at the object\'s end (Create_Peek / Create_NEW / RefCountPtr dtors before it, Find<> after, in first-use order: Init, Update, 0x512400), not after its caller as the plain inline COMDAT += 0x510BE0: operator+ is a member of the template DurationTemplateClass, the clock written in place without the two layers'
+FILE = 'app/client/mainview.cpp'
+SYMBOL = 'MainViewClass::Update'
+ADDRESS = 0x50F1B0
+H = 'app/shared/duration.h'
+SRC = open(FILE).read().split('\n')
+L895, L896, L897, L898 = SRC[894] + '\n', SRC[895] + '\n', SRC[896] + '\n', SRC[897] + '\n'
+CALL = '\tDurationClass time = Unknown_Time(client);'
+DROP2 = (L895 + L896 + L897 + L898, '\n\n\n\n')
+DROP1 = (L898, '\n')
+HS = open(H).read().split('\n')
+TBLANK = '\n'.join(HS[38:45]) + '\n'
+TPL = TBLANK.replace('\n\n\n\n\n\n', '\n\n#ifdef __DURATION_SUM\n\tDurationTemplateClass operator+(const DurationTemplateClass &that) const { return DurationTemplateClass(Time + that.Time); }\n#endif\n\n', 1)
+DSUM = ('#ifdef __DURATION_SUM\t// mainview.cpp only', None)
+DS_OLD = '\n'.join(HS[228:231]) + '\n'
+def h_tpl():
+    return [(H, TBLANK, TPL), (H, DS_OLD, '\n\n\n')]
+FLAT = 'DurationClass((unsigned)client->CurrentTime) + client->ServerTimeOffset'
+def call(decl, e):
+    return (CALL, '\t' + decl + ' time = ' + e + ';')
+FORMS = {
+    'tpl_flat_ms': h_tpl() + [DROP2, call('MillisecondsClass', FLAT)],
+    'tpl_flat_unnamed': h_tpl() + [DROP2, (CALL + '\tfloat hours = (float)time.Get();', '\tfloat hours = (float)(' + FLAT + ').Get();')],
+    'tpl_layers_ms': h_tpl() + [(L897, L897.replace('static inline DurationClass Get_Server_Time', 'static inline MillisecondsClass Get_Server_Time')), (L898, L898.replace('static inline DurationClass Unknown_Time', 'static inline MillisecondsClass Unknown_Time')), call('MillisecondsClass', 'Unknown_Time(client)')],
+    'tpl_flat_both': [(H, TBLANK, TPL), DROP2, call('MillisecondsClass', FLAT)],
+}
+HYPOTHESIS = 'N7 b3: operator+ a member of DurationTemplateClass declared in the class, defined out of class (not inline) after it: a template member instantiated at the TU end (0x514B00 among the object\'s template instances), clock in place without the layers'
+FILE = 'app/client/mainview.cpp'
+SYMBOL = 'MainViewClass::Update'
+ADDRESS = 0x50F1B0
+H = 'app/shared/duration.h'
+SRC = open(FILE).read().split('\n')
+L895, L896, L897, L898 = SRC[894] + '\n', SRC[895] + '\n', SRC[896] + '\n', SRC[897] + '\n'
+CALL = '\tDurationClass time = Unknown_Time(client);'
+DROP2 = (L895 + L896 + L897 + L898, '\n\n\n\n')
+HS = open(H).read().split('\n')
+TBLANK = '\n'.join(HS[38:45]) + '\n'
+DECL = TBLANK.replace('\n\n\n\n\n\n', '\n\n#ifdef __DURATION_SUM\n\tDurationTemplateClass operator+(const DurationTemplateClass &that) const;\n#endif\n\n', 1)
+DS_OLD = '\n'.join(HS[228:232]) + '\n'
+assert DS_OLD.startswith('#ifdef __DURATION_SUM') and DS_OLD.endswith('};\n'), DS_OLD
+DEF_T = '#ifdef __DURATION_SUM\ntemplate<int UNIT> DurationTemplateClass<UNIT> DurationTemplateClass<UNIT>::operator+(const DurationTemplateClass<UNIT> &that) const { return DurationTemplateClass<UNIT>(Time + that.Time); }\n#endif\n'
+DEF_I = DEF_T.replace('template<int UNIT> Dur', 'template<int UNIT> inline Dur')
+FLAT = 'DurationClass((unsigned)client->CurrentTime) + client->ServerTimeOffset'
+def call(decl, e):
+    return (CALL, '\t' + decl + ' time = ' + e + ';')
+def hdr(d):
+    return [(H, TBLANK, DECL), (H, DS_OLD, '\n\n\n};\n' + d)]
+FORMS = {
+    'outdef_ms': hdr(DEF_T) + [DROP2, call('MillisecondsClass', FLAT)],
+    'outdef_unnamed': hdr(DEF_T) + [DROP2, (CALL + '\tfloat hours = (float)time.Get();', '\tfloat hours = (float)(' + FLAT + ').Get();')],
+    'outdef_inline_ms': hdr(DEF_I) + [DROP2, call('MillisecondsClass', FLAT)],
+}
+HYPOTHESIS = 'N7 b4: operator+ a template member (0x514B00 among the template instances at the object end; our plain inline sits after Update in our map) whose body the inliner weighs more: over operator+=, a named result; clock in place without the layers'
+FILE = 'app/client/mainview.cpp'
+SYMBOL = 'MainViewClass::Update'
+ADDRESS = 0x50F1B0
+H = 'app/shared/duration.h'
+SRC = open(FILE).read().split('\n')
+L895, L896, L897, L898 = SRC[894] + '\n', SRC[895] + '\n', SRC[896] + '\n', SRC[897] + '\n'
+CALL = '\tDurationClass time = Unknown_Time(client);'
+DROP2 = (L895 + L896 + L897 + L898, '\n\n\n\n')
+HS = open(H).read().split('\n')
+TBLANK = '\n'.join(HS[38:45]) + '\n'
+DS_OLD = '\n'.join(HS[228:231]) + '\n'
+PE = '\tDurationTemplateClass &operator+=(const DurationTemplateClass &that) { Time += that.Time; return *this; }\n'
+def tpl(*lines):
+    body = '#ifdef __DURATION_SUM\n' + ''.join(lines) + '#endif\n'
+    n = body.count('\n')
+    new = '\n' + HS[39] + '\n' + body + '\n' * (5 - n)
+    assert new.count('\n') == TBLANK.count('\n'), (new.count('\n'), TBLANK.count('\n'))
+    return [(H, TBLANK, new), (H, DS_OLD, '\n\n\n')]
+FLAT = 'DurationClass((unsigned)client->CurrentTime) + client->ServerTimeOffset'
+TIME = (CALL, '\tMillisecondsClass time = ' + FLAT + ';')
+FORMS = {
+    'pluseq_named': tpl(PE, '\tDurationTemplateClass operator+(const DurationTemplateClass &that) const { DurationTemplateClass result(*this); result += that; return result; }\n') + [DROP2, TIME],
+    'pluseq_temp': tpl(PE, '\tDurationTemplateClass operator+(const DurationTemplateClass &that) const { return DurationTemplateClass(*this) += that; }\n') + [DROP2, TIME],
+    'named_sum': tpl('\tDurationTemplateClass operator+(const DurationTemplateClass &that) const { DurationTemplateClass result(Time + that.Time); return result; }\n') + [DROP2, TIME],
+    'pluseq_named_dc': tpl(PE, '\tDurationTemplateClass operator+(const DurationTemplateClass &that) const { DurationTemplateClass result(*this); result += that; return result; }\n') + [DROP2, (CALL, '\tDurationClass time; time.Time = (' + FLAT + ').Time;')],
+}
+HYPOTHESIS = 'N7 b5: the clock through ClientClass inline accessors (a real class; ui_scan.cpp 0x60E6A0 needs the same value-returning layer around DurationClass(CurrentTime)): Get_Time() alone, or Get_Server_Time() over it, replacing the two file-static layers'
+FILE = 'app/client/mainview.cpp'
+SYMBOL = 'MainViewClass::Update'
+ADDRESS = 0x50F1B0
+H = 'app/client/client.h'
+SRC = open(FILE).read().split('\n')
+L895, L896, L897, L898 = SRC[894] + '\n', SRC[895] + '\n', SRC[896] + '\n', SRC[897] + '\n'
+CALL = '\tDurationClass time = Unknown_Time(client);'
+DROP2 = (L895 + L896 + L897 + L898, '\n\n\n\n')
+ANCH = '\tint Next_Local_ID() { return(--LocalIDCounter); }'
+GT = '\tDurationClass Get_Time() { return(DurationClass(CurrentTime)); }\n'
+GTC = '\tDurationClass Get_Time() const { return(DurationClass(CurrentTime)); }\n'
+GST = '#ifdef __DURATION_SUM\n\tDurationClass Get_Server_Time() { return(Get_Time() + ServerTimeOffset); }\n#endif\n'
+GST_D = '#ifdef __DURATION_SUM\n\tDurationClass Get_Server_Time() { return(DurationClass(CurrentTime) + ServerTimeOffset); }\n#endif\n'
+SCL = ('app/client/sclient.h', '#include "client.h"', '#include "client.h" ')
+def hdr(t):
+    return (H, ANCH, t + ANCH)
+def call(e):
+    return (CALL, '\tDurationClass time = ' + e + ';')
+FORMS = {
+    'get_time': [SCL, hdr(GT), DROP2, call('client->Get_Time() + client->ServerTimeOffset')],
+    'get_time_const': [SCL, hdr(GTC), DROP2, call('client->Get_Time() + client->ServerTimeOffset')],
+    'get_time_gc': [SCL, hdr(GT), DROP2, call('Get_Client()->Get_Time() + Get_Client()->ServerTimeOffset')],
+    'server_time_2': [SCL, hdr(GT + GST), DROP2, call('client->Get_Server_Time()')],
+    'server_time_1': [SCL, hdr(GT + GST_D), DROP2, call('client->Get_Server_Time()')],
+    'server_time_2_gc': [SCL, hdr(GT + GST), DROP2, call('Get_Client()->Get_Server_Time()')],
+}

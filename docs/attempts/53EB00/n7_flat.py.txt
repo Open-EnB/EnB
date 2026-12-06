@@ -1,0 +1,22 @@
+HYPOTHESIS = 'N7 f1 (D302 (d)): Update_Render without the Frame_Memory_Line / Frame_Display_Memory_Line layers: the category line written in the loop (the client has no callee there); plain forms of the line'
+FILE = 'app/client/frameint.cpp'
+SYMBOL = 'FrameInterfaceClass::Update_Render'
+ADDRESS = 0x53EB00
+SRC = open(FILE).read().split('\n')
+_i = [k for k, l in enumerate(SRC) if l.startswith('static inline void Frame_Memory_Line')][0]
+L180, L181 = SRC[_i] + '\n', SRC[_i + 1] + '\n'
+assert L180.startswith('static inline void Frame_Memory_Line') and L181.startswith('static inline void Frame_Display_Memory_Line')
+DROP = (L180 + L181, '\n\n')
+CALL = '\t\t\t\tFrame_Display_Memory_Line(text, i, memory);\n\n\n'
+def body(*lines):
+    s = ''.join('\t\t\t\t' + l + '\n' for l in lines)
+    s += '\n' * (3 - len(lines))
+    return (CALL, s)
+FMT = 'line.Format("%s : %2.2fMb\\n", WWMemoryLogClass::Get_Category_Name(i), (float)memory / (1024.0f * 1024.0f));'
+FORMS = {
+    'flat3': [DROP, body('StringClass line;', FMT, 'text += line;')],
+    'flat1': [DROP, body('StringClass line; ' + FMT + ' text += line;')],
+    'flat_ctor0': [DROP, body('StringClass line(0, false);', FMT, 'text += line;')],
+    'flat_mul': [DROP, body('StringClass line;', FMT.replace('(float)memory / (1024.0f * 1024.0f)', '(float)memory * (1.0f / (1024.0f * 1024.0f))'), 'text += line;')],
+    'one_layer': [(L181, '\n'), (CALL, CALL.replace('Frame_Display_Memory_Line', 'Frame_Memory_Line'))],
+}

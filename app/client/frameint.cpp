@@ -190,8 +190,8 @@ void FrameInterfaceClass::Deactivate()
 
 
 
-static inline void Frame_Memory_Line(StringClass &text, int i, unsigned memory) { StringClass line; line.Format("%s : %2.2fMb\n", WWMemoryLogClass::Get_Category_Name(i), (float)memory / (1024.0f * 1024.0f)); text += line; }	// device (D302): inline-layer, holds 0x53F1C0 0x510BE0 (with the layer below; the loop's StringClass(int, bool) and += out of line)	// NAME 2 builder [text 2, i 2, memory 2, line 2]: one memory category's line (name and megabytes) appended to the text
-static inline void Frame_Display_Memory_Line(StringClass &text, int i, unsigned memory) { Frame_Memory_Line(text, i, memory); }	// device (D302): inline-layer, holds 0x53F1C0 (one layer only: the loop's StringClass(int, bool) inlined)	// NAME 2 builder [text 2, i 2, memory 2]: the loop's call of the category line
+static inline void Frame_Memory_Line(StringClass &text, int i, unsigned memory) { StringClass line; line.Format("%s : %2.2fMb\n", WWMemoryLogClass::Get_Category_Name(i), (float)memory / (1024.0f * 1024.0f)); text += line; }	// device (D302): inline-layer, holds 0x53F1C0 0x510BE0 (with the layer below; the loop's StringClass(int, bool) and += out of line; N7: the line written in the loop, 4 forms, res 160 -> 254, both pairs lost)	// NAME 2 builder [text 2, i 2, memory 2, line 2]: one memory category's line (name and megabytes) appended to the text
+static inline void Frame_Display_Memory_Line(StringClass &text, int i, unsigned memory) { Frame_Memory_Line(text, i, memory); }	// device (D302): inline-layer, holds 0x53F1C0 (one layer only: the loop's StringClass(int, bool) inlined; N7: res 160 -> 171)	// NAME 2 builder [text 2, i 2, memory 2]: the loop's call of the category line
 // slot +0x60's file-static layers above (the notes)
 // 0x53EB00 NOT EXACT (D64): not byte-exact (attempts.py show 0x53EB00)
 void FrameInterfaceClass::Update_Render()
