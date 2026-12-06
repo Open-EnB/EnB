@@ -58,7 +58,7 @@ public:
 	// called); without the two the frame is 0x4C and the conversions inline
 	static T *Get(ClientObjectClass *co, bool create)  // 0x79E300 (radar), 0x79E8B0 (gutter), 0x79EC90 (starmap), 0x79F070 (navigation), 0x79F450 (emote)  // NAME 2 builder [co 2 builder, create 2 builder]: what it does
 	{
-		DataBinderClass<const ClientObjectClass *> &binder = DataBinderClass<const ClientObjectClass *>::Instance();
+		DataBinderClass<const ClientObjectClass *> &binder = DataBinderClass<const ClientObjectClass *>::Instance();  // NAME 2 builder
 		if (binder.Has(co, DataBinderType<T>())) {
 			return(binder.Get(co, DataBinderType<T>()));
 		}
@@ -75,7 +75,7 @@ public:
 	// and Remove get fresh type objects (the client's one-byte temporaries, Has's in the dead argument's slot)
 	static bool Remove(ClientObjectClass *co)  // NAME 3 agree qwen+sonnet: what it does
 	{
-		DataBinderClass<const ClientObjectClass *> &binder = DataBinderClass<const ClientObjectClass *>::Instance();
+		DataBinderClass<const ClientObjectClass *> &binder = DataBinderClass<const ClientObjectClass *>::Instance();  // NAME 2 builder
 		if (binder.Has(co, DataBinderType<T>())) {
 			T *data = binder.Get(co, DataBinderType<T>());
 			binder.Remove(co, DataBinderType<T>());

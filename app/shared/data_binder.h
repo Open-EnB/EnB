@@ -83,21 +83,21 @@ public:
 	template<class T>
 	bool Has(const KEY &key, const DataBinderType<T> &type) const  // NAME 2: what it does
 	{
-		std::hash_map<KEY, T *, pointer_hash> *value_map = Get_Value_Map(type);
+		std::hash_map<KEY, T *, pointer_hash> *value_map = Get_Value_Map(type);  // NAME 2 builder
 		if (value_map == 0) {
 			return(false);
 		}
-		std::hash_map<KEY, T *, pointer_hash>::const_iterator it = value_map->find(key);
+		std::hash_map<KEY, T *, pointer_hash>::const_iterator it = value_map->find(key);  // NAME 2 builder
 		return(it != value_map->end());
 	}
 
 	template<class T>
 	T *const &Get(const KEY &key, const DataBinderType<T> &type) const  // NAME 2: what it does
 	{
-		std::hash_map<KEY, T *, pointer_hash> *value_map = Get_Value_Map(type);
+		std::hash_map<KEY, T *, pointer_hash> *value_map = Get_Value_Map(type);  // NAME 5 assert: the G_ASSERT's 'value_map' (0xB9E750)
 
 		G_ASSERT(value_map);
-		std::hash_map<KEY, T *, pointer_hash>::const_iterator it = value_map->find(key);
+		std::hash_map<KEY, T *, pointer_hash>::const_iterator it = value_map->find(key);  // NAME 5 assert: the G_ASSERT's 'it != value_map->end()' (0xB9E734)
 		G_ASSERT(it != value_map->end());
 		return((*it).second);
 	}
@@ -107,7 +107,7 @@ public:
 	template<class T>
 	void Bind(const KEY &key, T *data)  // NAME 2: what it does
 	{
-		std::hash_map<KEY, T *, pointer_hash> *value_map = Make_Value_Map(DataBinderType<T>());
+		std::hash_map<KEY, T *, pointer_hash> *value_map = Make_Value_Map(DataBinderType<T>());  // NAME 2 builder
 		(*value_map)[key] = data;
 		Types.size();	// device (D302): dead-read x1, holds 0x79E300 0x79E8B0 0x79EC90 0x79F070 0x79F450 (without it: frame 0x4C, basic_string::assign called)
 	}
@@ -120,8 +120,8 @@ public:
 	std::hash_map<KEY, T *, pointer_hash> *Make_Value_Map(const DataBinderType<T> &)  // NAME 2: what it does
 	{
 		const char *name = typeid(T *).name();
-		std::hash_map<KEY, T *, pointer_hash> *found = (std::hash_map<KEY, T *, pointer_hash> *)Types[name];
-		std::hash_map<KEY, T *, pointer_hash> *value_map;
+		std::hash_map<KEY, T *, pointer_hash> *found = (std::hash_map<KEY, T *, pointer_hash> *)Types[name];  // NAME 2 builder
+		std::hash_map<KEY, T *, pointer_hash> *value_map;  // NAME 2 builder
 		if (found == 0) {
 			value_map = new std::hash_map<KEY, T *, pointer_hash>;
 			Types[name] = value_map;
@@ -135,7 +135,7 @@ public:
 	template<class T>
 	void Remove(const KEY &key, const DataBinderType<T> &type)  // NAME 2: what it does
 	{
-		std::hash_map<KEY, T *, pointer_hash> *value_map = Get_Value_Map(type);
+		std::hash_map<KEY, T *, pointer_hash> *value_map = Get_Value_Map(type);  // NAME 2 builder
 		if (value_map != 0) {
 			value_map->erase(key);
 			if (value_map->size() == 0) {

@@ -29,9 +29,9 @@ template<> inline hashtable<pair<const ClientObjectClass * const, EmoteDataClass
 }
 
 template<>
-DataBinderClass<const ClientObjectClass *> &DataBinderClass<const ClientObjectClass *>::Instance()
+DataBinderClass<const ClientObjectClass *> &DataBinderClass<const ClientObjectClass *>::Instance()  // NAME 2 builder
 {
-	static DataBinderClass<const ClientObjectClass *> binder;
+	static DataBinderClass<const ClientObjectClass *> binder;  // NAME 2 builder
 	return(binder);
 }
 
