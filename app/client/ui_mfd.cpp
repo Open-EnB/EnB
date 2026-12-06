@@ -491,7 +491,7 @@ ClientObjectClass *MFDInterface::Unknown_5BD500()
 	return((ClientObjectClass *)((ClientClass *)Client)->Get_Avatar());
 }
 ClientObjectClass *MFDInterface::Unknown_5BD520() { return(Object); }
-// NOT EXACT: 0x5BCE50, register only: ours keeps line in ebx for the whole function (one more saved register), the client caches it in esi and reloads it from its slot after each inline string op
+// 0x5BCE50 exact: the time and turn arms store the shown value once, after their leaves (one statement per arm; VC6 copies the store into each leaf and reloads value.Int into the arm's register after a sprintf). With a store in every leaf line had five more uses and took ebx for the whole function (one more saved register, the string's zero in eax); with one per arm it stays in esi and is reloaded from its slot after each inline string op, as the client's (F6, run 2026-12-05)
 void MFDInterface::Update_Line(InfoLineStruct &line, bool force)
 {
 	UIMFDValueStruct value;
@@ -522,36 +522,31 @@ void MFDInterface::Update_Line(InfoLineStruct &line, bool force)
 		}
 		if (value.Int == -1) {
 			sprintf(text, "???");
-			*(int *)line.Text = value.Int;
 		} else {
 			int minutes = value.Int / 60;
 			if (minutes != 0) {
 				if (minutes < 60) {
 					sprintf(text, "%im%is", minutes, value.Int % 60);
-					*(int *)line.Text = value.Int;
 				} else {
 					strcpy(text, "+1hr");
-					*(int *)line.Text = value.Int;
 				}
 			} else {
 				sprintf(text, "%is", value.Int);
-				*(int *)line.Text = value.Int;
 			}
 		}
+		*(int *)line.Text = value.Int;
 	} else if (flags & 0x40) {
 		if (!force && *(int *)line.Text == value.Int) {
 			return;
 		}
 		if (value.Int > 0) {
 			sprintf(text, " %d >", value.Int);
-			*(int *)line.Text = value.Int;
 		} else if (value.Int < 0) {
 			sprintf(text, "< %d ", -value.Int);
-			*(int *)line.Text = value.Int;
 		} else {
 			strcpy(text, "< 0 >");
-			*(int *)line.Text = value.Int;
 		}
+		*(int *)line.Text = value.Int;
 	} else {
 		int allocated = flags & 1;
 		if (allocated == 0 && (flags & 2) == 0) {
@@ -579,6 +574,11 @@ void MFDInterface::Update_Line(InfoLineStruct &line, bool force)
 	str += text;
 	line.Font->Change_Text(str.c_str(), 0);
 }
+
+
+
+
+
 
 // 0x5BD540 exact. Case 2's inlined Set_Turn_To takes its degrees through wwmath.h's RAD_TO_DEG(angle), ((double)x)*180.0/WWMATH_PI: the cast and the folded quotient (0xAF3630 is 180.0 / (double)(float)pi) schedule add eax, -180 before the fmul as the client does; angle * the folded constant gives fmul first (F6, run 2026-12-05). The cases without code (7-9: Set_Level, Set_Prof, Set_Race; 14: Set_Rel_Vel) leave no bytes but move the nested inline cuts: 7-9 anywhere before case 6 and 14 after it give case 6 the client's first Set_Dir inline and its second out of line (Set_Same_Dir 0x5BDDF0 through two Set_Dir); Set_Dir 0x5BDD80 takes its degrees through RAD_TO_DEG too (the same constant) and stores its flag as Flags |= 4: that keeps case 11's Find_Valid 0x5BF210 out of line as the client's and case 12's nested 0x5BE120 called; with the macro and the asserts' bit (IsInt = 1) case 11 inlines it (69). Set_SP_Max's flag as the bit (the client's 'max.IsInt') or as Flags |= 4 gives the same code (N11, F6, run 2026-12-05)
 void MFDInterface::Get_Value(int type, UIMFDValueStruct &value)

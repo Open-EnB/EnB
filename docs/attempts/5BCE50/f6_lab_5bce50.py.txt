@@ -1,0 +1,409 @@
+# F6 (run 2026-12-05): lab forms of Update_Line 0x5BCE50 (python tools/re/lab.py on each section saved as its own file beside ullab.py; regs.py reads the --dump listings).
+# Most forms are diagnostics (stores removed, extra returns, probes): they measure what keeps line in ebx and never go in the tree. lab_ul9 one_20_40 is the exact form.
+# ---- ullab.py
+# F6 lab helper: MFDInterface::Update_Line 0x5BCE50. Forms are whole bodies built from pieces (form = [(BODY0, body)]).
+CLASS = 'MFDInterface'
+FUNC = 'Update_Line'
+ADDRESS = 0x5BCE50
+LENGTH = 0x517
+FILE = 'app/client/ui_mfd.cpp'
+NL = chr(10)
+TAB = chr(9)
+import os, re
+SRC = open(os.path.join(os.getcwd(), FILE), encoding='latin-1').read()
+_a = SRC.index('void MFDInterface::Update_Line(')
+_a = SRC.index('{' + NL, _a) + 2
+BODY0 = SRC[_a:SRC.index(NL + '}' + NL, _a)]
+_a = SRC.index('static const char *UIMFDLabels[]')
+PRE = SRC[_a:SRC.index('};', _a) + 2]
+
+DECL = ['UIMFDValueStruct value;', 'char text[0x40];', 'Get_Value(line.Type, value);', 'unsigned int flags = value.Flags;']
+
+A4 = '''if (flags & 4) {
+	if (!force && *(int *)line.Text == value.Int) {
+		return;
+	}
+	sprintf(text, "%d", value.Int);
+	*(int *)line.Text = value.Int;
+}'''
+A8 = '''if (flags & 8) {
+	if (!force && *(float *)line.Text == value.Float) {
+		return;
+	}
+	sprintf(text, "%3.0f", value.Float);
+	*(float *)line.Text = value.Float;
+}'''
+A10 = '''if (flags & 0x10) {
+	if (!force && *(float *)line.Text == value.Float) {
+		return;
+	}
+	sprintf(text, "%.2fk", value.Float * 0.001f);
+	*(float *)line.Text = value.Float;
+}'''
+A20 = '''if (flags & 0x20) {
+	if (!force && *(int *)line.Text == value.Int) {
+		return;
+	}
+	if (value.Int == -1) {
+		sprintf(text, "???");
+		*(int *)line.Text = value.Int;
+	} else {
+		int minutes = value.Int / 60;
+		if (minutes != 0) {
+			if (minutes < 60) {
+				sprintf(text, "%im%is", minutes, value.Int % 60);
+				*(int *)line.Text = value.Int;
+			} else {
+				strcpy(text, "+1hr");
+				*(int *)line.Text = value.Int;
+			}
+		} else {
+			sprintf(text, "%is", value.Int);
+			*(int *)line.Text = value.Int;
+		}
+	}
+}'''
+A40 = '''if (flags & 0x40) {
+	if (!force && *(int *)line.Text == value.Int) {
+		return;
+	}
+	if (value.Int > 0) {
+		sprintf(text, " %d >", value.Int);
+		*(int *)line.Text = value.Int;
+	} else if (value.Int < 0) {
+		sprintf(text, "< %d ", -value.Int);
+		*(int *)line.Text = value.Int;
+	} else {
+		strcpy(text, "< 0 >");
+		*(int *)line.Text = value.Int;
+	}
+}'''
+AS = '''{
+	int allocated = flags & 1;
+	if (allocated == 0 && (flags & 2) == 0) {
+		return;
+	}
+	if (!force && strcmp(line.Text, value.String) == 0) {
+		if (allocated != 0) {
+			delete [] (char *)value.String;
+		}
+		return;
+	}
+	strncpy(line.Text, value.String, 0x3F);
+	strncpy(text, value.String, 0x3F);
+	line.Text[0x3F] = 0;
+	text[0x3F] = 0;
+	if (value.Flags & 1) {
+		delete [] (char *)value.String;
+		value.String = NULL;
+	}
+}'''
+TAIL = ['std::string str("");',
+        'if (strcmp(UIMFDLabels[line.Type], " ") != 0) {',
+        TAB + 'str = UIMFDLabels[line.Type];',
+        '}',
+        'str += text;',
+        'line.Font->Change_Text(str.c_str(), 0);']
+
+
+def chain(arms):
+    return ' else '.join(arms)
+
+
+def body(decl=DECL, arms=(A4, A8, A10, A20, A40, AS), tail=TAIL):
+    lines = list(decl) + chain(arms).split(NL) + list(tail)
+    return NL.join(TAB + l for l in lines)
+
+
+class Lab:
+    def __init__(self):
+        self.forms = {}
+
+    def add(self, name, text):
+        assert name not in self.forms, name
+        self.forms[name] = [(BODY0, text)]
+# ---- regs.py
+"""F6: per lab dump, what ebx / esi hold: the first instruction that writes ebx, whether line (the first argument)
+is loaded into esi or ebx at the top, the zero register, the count of pushes in the prologue."""
+import glob
+import os
+import re
+import sys
+
+pat = sys.argv[1]
+for f in sorted(glob.glob(pat)):
+    ins = [l.split(None, 1)[1].strip() for l in open(f) if len(l.split(None, 1)) == 2]
+    top = ins[:16]
+    pushes = [i.split()[1] for i in top if i.startswith('push e') and i.split()[1] in ('ebx', 'ebp', 'esi', 'edi')]
+    line = ''
+    for i in top:
+        m = re.match(r'mov (e\w\w), dword ptr \[esp \+ 0x7[0-9a-f]\]', i)
+        if m:
+            line = m.group(1)
+            break
+    ebxw = [i for i in ins if re.match(r'(mov|xor|lea|and) ebx,', i)]
+    reloads = len([i for i in ins if re.match(r'mov esi, dword ptr \[esp \+ 0x(7|8)[0-9a-f]\]', i)])
+    zero = [i for i in ins if re.match(r'xor (ebx|ebp|esi|edi), \1', i)]
+    imm0 = len([i for i in ins if re.search(r'\], 0$', i)])
+    print('%-38s pushes %-16s line %-4s esi-reloads %d imm0 %d zero %s ebx<- %s' % (
+        os.path.basename(f).split('.', 1)[1][:-4], ','.join(pushes), line, reloads, imm0, zero[:1], ebxw[:1]))
+# ---- lab_ul1.py
+import os, sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from ullab import *
+L = Lab()
+ALL = [A4, A8, A10, A20, A40, AS]
+L.add('full', body())
+# bisect: which arms keep line in ebx
+L.add('none', body(arms=['if (flags == 0) { return; }']))
+L.add('a4', body(arms=[A4]))
+L.add('a8', body(arms=[A8]))
+L.add('a20', body(arms=[A20]))
+L.add('a40', body(arms=[A40]))
+L.add('as', body(arms=[AS[1:-1]]))
+L.add('a4_a8', body(arms=[A4, A8]))
+L.add('a4_a8_a10', body(arms=[A4, A8, A10]))
+L.add('a4_a8_a10_a20', body(arms=[A4, A8, A10, A20]))
+L.add('a4_a8_a10_a20_a40', body(arms=[A4, A8, A10, A20, A40]))
+L.add('a4_as', body(arms=[A4, AS]))
+L.add('a20_as', body(arms=[A20, AS]))
+L.add('a40_as', body(arms=[A40, AS]))
+L.add('a4_a8_as', body(arms=[A4, A8, AS]))
+L.add('no_a4', body(arms=[A8, A10, A20, A40, AS]))
+L.add('no_a8', body(arms=[A4, A10, A20, A40, AS]))
+L.add('no_a10', body(arms=[A4, A8, A20, A40, AS]))
+L.add('no_a20', body(arms=[A4, A8, A10, A40, AS]))
+L.add('no_a40', body(arms=[A4, A8, A10, A20, AS]))
+L.add('no_as', body(arms=[A4, A8, A10, A20, A40]))
+FORMS = L.forms
+# ---- lab_ul2.py
+import os, sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from ullab import *
+L = Lab()
+ALL = [A4, A8, A10, A20, A40, AS]
+L.add('full', body())
+# S1: returns as goto done, the tail in a block
+G = [a.replace('return;', 'goto done;') for a in ALL]
+L.add('goto_blk', body(arms=G, tail=['{'] + [TAB + t for t in TAIL] + ['}', 'done: ;']))
+L.add('goto_blk2', body(arms=G, tail=['{'] + [TAB + t for t in TAIL] + ['}', 'done:', 'return;']))
+# S2: tests nested (if changed { format } else return)
+def nest(a):
+    a = a.replace('if (!force && *(int *)line.Text == value.Int) {\n\t\treturn;\n\t}', 'if (force || *(int *)line.Text != value.Int) {', 1)
+    a = a.replace('if (!force && *(float *)line.Text == value.Float) {\n\t\treturn;\n\t}', 'if (force || *(float *)line.Text != value.Float) {', 1)
+    assert a.count('if (force ||') == 1, a
+    k = a.rindex('}')
+    return a[:k] + '} else {\n\t\treturn;\n\t}\n}'
+N = [nest(a) for a in ALL[:5]] + [AS]
+L.add('nest', body(arms=N))
+# S3: tail first-declared string
+L.add('str_top', body(decl=DECL[:2] + ['std::string str("");'] + DECL[2:], tail=TAIL[1:]))
+# S4: all arms inside a block returning through a flag
+L.add('retvoid', body(arms=[a.replace('return;', 'return;') for a in ALL]))
+# S5: force tested once outside: two chains
+# S6: type switch instead of chain: flags tested as value.Flags each time
+L.add('noflags', body(decl=DECL[:3], arms=[a.replace('flags', 'value.Flags') for a in ALL]))
+# S7: the string arm first
+L.add('as_first_neg', body(arms=['if ((flags & 0x7C) == 0) ' + AS, A4, A8, A10, A20, A40]))
+# S8: value.Int in a local per arm
+L.add('a20_local', body(arms=[A4, A8, A10, A20.replace('if (value.Int == -1) {', 'int seconds = value.Int;\n\tif (seconds == -1) {').replace('value.Int / 60', 'seconds / 60').replace('value.Int % 60', 'seconds % 60'), A40, AS]))
+# S9: stores before sprintf
+def store_first(a):
+    import re
+    return re.sub(r'(\t+)((?:sprintf|strcpy)\([^\n]*\);)\n(\t+)(\*\((?:int|float) \*\)line\.Text = value\.(?:Int|Float);)', r'\1\4\n\3\2', a)
+L.add('store_first', body(arms=[store_first(a) for a in ALL]))
+# S10: one store after the chain is impossible (string arm) - but for the five numeric arms a common store by memcpy of 4 bytes
+FORMS = L.forms
+# ---- lab_ul3.py
+import os, sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from ullab import *
+L = Lab()
+ALL = [A4, A8, A10, A20, A40, AS]
+L.add('full', body())
+# diagnostics only (never for the tree): something else holds ebx for the whole function
+for n in (1, 2, 4, 8, 16):
+    L.add('probe_int_%d' % n, body(decl=DECL + ['int probe = UnknownE4;'], tail=TAIL + ['UnknownE4 = probe;'] * n))
+    L.add('probe_bool_%d' % n, body(decl=DECL + ['bool probe = UnknownDC;'], tail=TAIL + ['UnknownDC = probe;'] * n))
+    L.add('probe_this_%d' % n, body(tail=TAIL + ['UnknownE4++;'] * n))
+FORMS = L.forms
+# ---- lab_ul4.py
+import os, sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from ullab import *
+L = Lab()
+ALL = [A4, A8, A10, A20, A40, AS]
+NONE = ['if (flags == 0) { return; }']
+BLK = lambda cond: ['if (%s) {' % cond] + [TAB + t for t in TAIL] + ['}']
+L.add('full', body())
+L.add('none', body(arms=NONE))
+for cn, c in (('font', 'line.Font'), ('force', 'force'), ('flags', 'flags & 0x7F'), ('type', 'line.Type < 15')):
+    L.add('none_if_' + cn, body(arms=NONE, tail=BLK(c)))
+    L.add('full_if_' + cn, body(tail=BLK(c)))
+    L.add('a4_if_' + cn, body(arms=[A4], tail=BLK(c)))
+# arms that fall through with a flag instead of returning (the tail under the flag)
+def flagged(a):
+    return a.replace('return;', 'show = false;')
+# (not equivalent code: the arms would still format; diagnostic only)
+L.add('diag_show', body(decl=DECL + ['bool show = true;'], arms=[flagged(a) for a in ALL], tail=BLK('show')))
+FORMS = L.forms
+# ---- lab_ul5.py
+import os, re, sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from ullab import *
+L = Lab()
+ALL = [A4, A8, A10, A20, A40, AS]
+L.add('full', body())
+# diagnostics only: how many uses of line keep it in ebx, and what the zero does without it
+STORE = re.compile(r'\n\t+\*\((?:int|float) \*\)line\.Text = value\.(?:Int|Float);')
+def nostore(a, keep=0):
+    out, k = a, 0
+    def rep(m):
+        nonlocal k
+        k += 1
+        return m.group(0) if k <= keep else ''
+    return STORE.sub(rep, a)
+def nocmp(a):
+    a = a.replace('if (!force && *(int *)line.Text == value.Int) {', 'if (!force && UnknownE4 == value.Int) {')
+    return a.replace('if (!force && *(float *)line.Text == value.Float) {', 'if (!force && *(float *)&UnknownE4 == value.Float) {')
+L.add('nostore', body(arms=[nostore(a) for a in ALL]))
+L.add('nocmp', body(arms=[nocmp(a) for a in ALL]))
+L.add('nostore_nocmp', body(arms=[nocmp(nostore(a)) for a in ALL]))
+AS2 = AS.replace('strcmp(line.Text, value.String)', 'strcmp(text, value.String)').replace('strncpy(line.Text, value.String, 0x3F);\n', '').replace('line.Text[0x3F] = 0;\n', '')
+L.add('nostore_nocmp_nostr', body(arms=[nocmp(nostore(a)) for a in ALL[:5]] + [AS2]))
+L.add('nostr', body(arms=ALL[:5] + [AS2]))
+for k in range(1, 6):
+    arms = [nostore(a) if i >= k else a for i, a in enumerate(ALL)]
+    L.add('store_first_%d_arms' % k, body(arms=arms))
+    arms = [nocmp(a) if i >= k else a for i, a in enumerate(ALL)]
+    L.add('cmp_first_%d_arms' % k, body(arms=arms))
+FORMS = L.forms
+# ---- lab_ul6.py
+import itertools, os, re, sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from ullab import *
+L = Lab()
+ALL = [A4, A8, A10, A20, A40, AS]
+L.add('full', body())
+# diagnostics only: which of the eight stores (and the string arm's three uses) keep line in ebx
+STORE = re.compile(r'\n\t+\*\((?:int|float) \*\)line\.Text = value\.(?:Int|Float);')
+TEXT = body()
+POS = [m.span() for m in STORE.finditer(TEXT)]
+assert len(POS) == 10, len(POS)
+def without(idx):
+    t = TEXT
+    for i in sorted(idx, reverse=True):
+        a, b = POS[i]
+        t = t[:a] + t[b:]
+    return t
+# stores: 0 A4, 1 A8, 2 A10, 3 '???', 4 %im%is, 5 +1hr (strcpy), 6 %is, 7.. A40: ' %d >' is 7? (A40 has three: 7 8 9 would be 10 stores)
+for i in range(10):
+    L.add('no_%d' % i, without([i]))
+for a, b in itertools.combinations(range(10), 2):
+    L.add('no_%d_%d' % (a, b), without([a, b]))
+for k in range(3, 10):
+    L.add('no_first_%d' % k, without(range(k)))
+    L.add('no_last_%d' % k, without(range(10 - k, 10)))
+FORMS = L.forms
+# ---- lab_ul7.py
+import itertools, os, re, sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from ullab import *
+L = Lab()
+ALL = [A4, A8, A10, A20, A40, AS]
+L.add('full', body())
+# diagnostics only: does the cost of ebx grow with the number of returns?
+for k in (1, 2, 3, 4, 6, 8, 12):
+    L.add('ret_top_%d' % k, body(decl=DECL + ['if (flags == 0x%x00) { return; }' % (i + 1) for i in range(k)]))
+    L.add('ret_arm_%d' % k, body(arms=['if (flags & 0x%x00) { if (force) { return; } text[0] = 0; }' % (1 << i) for i in range(k)] + ALL))
+# fewer returns at the boundary (stores 5..9 removed gives esi with 8 returns)
+STORE = re.compile(r'\n\t+\*\((?:int|float) \*\)line\.Text = value\.(?:Int|Float);')
+TEXT = body()
+POS = [m.span() for m in STORE.finditer(TEXT)]
+def without(idx, t=TEXT):
+    for i in sorted(idx, reverse=True):
+        a, b = POS[i]
+        t = t[:a] + t[b:]
+    return t
+RET = '''if (!force && *(int *)line.Text == value.Int) {
+			return;
+		}'''
+t5 = without(range(5, 10))
+L.add('no_last_5', t5)
+# the same with the compares' returns folded away (no return in the numeric arms: they format always)
+t = t5
+for ty, m in (('int', 'Int'), ('float', 'Float')):
+    t = re.sub(r'\n\t+if \(!force && \*\(%s \*\)line\.Text == value\.%s\) \{\n\t+return;\n\t+\}' % (ty, m),
+               '\n\t\tif (!force && *(%s *)line.Text == value.%s) {\n\t\t\ttext[1] = 0;\n\t\t}' % (ty, m), t)
+L.add('no_last_5_noret', t)
+t = without(range(6, 10))
+L.add('no_last_4', t)
+for ty, m in (('int', 'Int'), ('float', 'Float')):
+    t = re.sub(r'\n\t+if \(!force && \*\(%s \*\)line\.Text == value\.%s\) \{\n\t+return;\n\t+\}' % (ty, m),
+               '\n\t\tif (!force && *(%s *)line.Text == value.%s) {\n\t\t\ttext[1] = 0;\n\t\t}' % (ty, m), t)
+L.add('no_last_4_noret', t)
+FORMS = L.forms
+# ---- lab_ul8.py
+import itertools, os, re, sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from ullab import *
+L = Lab()
+ALL = [A4, A8, A10, A20, A40, AS]
+L.add('full', body())
+# diagnostics only: do the returns of an inlined helper count against ebx as the function's own returns do?
+PRE = PRE + NL
+for k in (2, 4, 8, 12, 16):
+    PRE += 'static inline int Probe%d(int x) { %s return 0; }' % (k, ' '.join('if (x == 0x%x00) return %d;' % (i + 1, i + 3) for i in range(k))) + NL
+    L.add('helper_ret_%d' % k, body(decl=DECL + ['text[1] = (char)Probe%d(flags);' % k]))
+    L.add('manual_%d' % k, body(decl=DECL + ['int probe = 0;'] + ['if (flags == 0x%x00) probe = %d;' % (i + 1, i + 3) for i in range(k)] + ['text[1] = (char)probe;']))
+# a helper with one return, called k times
+PRE += 'static inline bool Same(bool force, int a, int b) { return !force && a == b; }' + NL
+PRE += 'static inline bool Same2(bool force, int a, int b) { if (force) return false; return a == b; }' + NL
+PRE += 'static inline bool Same3(bool force, int a, int b) { if (force) { return false; } if (a == b) { return true; } return false; }' + NL
+def same(a, fn):
+    a = a.replace('if (!force && *(int *)line.Text == value.Int) {', 'if (%s(force, *(int *)line.Text, value.Int)) {' % fn)
+    return a
+for fn in ('Same', 'Same2', 'Same3'):
+    L.add('arms_' + fn, body(arms=[same(a, fn) for a in ALL]))
+FORMS = L.forms
+# ---- lab_ul9.py
+import itertools, os, re, sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from ullab import *
+L = Lab()
+L.add('full', body())
+# one store per arm (after the arm's leaves) instead of one per leaf
+STORE = re.compile(r'\n\t+\*\((?:int|float) \*\)line\.Text = value\.(?:Int|Float);')
+def one(a):
+    b = STORE.sub('', a)
+    assert b.endswith('}')
+    return b[:-1] + '\t*(int *)line.Text = value.Int;\n}'
+B20 = one(A20)
+B40 = one(A40)
+L.add('one_20', body(arms=[A4, A8, A10, B20, A40, AS]))
+L.add('one_40', body(arms=[A4, A8, A10, A20, B40, AS]))
+L.add('one_20_40', body(arms=[A4, A8, A10, B20, B40, AS]))
+# the -1 leaf with its own store, the rest of arm 0x20 shared
+B20b = A20.replace('''			if (minutes < 60) {
+				sprintf(text, "%im%is", minutes, value.Int % 60);
+				*(int *)line.Text = value.Int;
+			} else {
+				strcpy(text, "+1hr");
+				*(int *)line.Text = value.Int;
+			}
+		} else {
+			sprintf(text, "%is", value.Int);
+			*(int *)line.Text = value.Int;
+		}''', '''			if (minutes < 60) {
+				sprintf(text, "%im%is", minutes, value.Int % 60);
+			} else {
+				strcpy(text, "+1hr");
+			}
+		} else {
+			sprintf(text, "%is", value.Int);
+		}
+		*(int *)line.Text = value.Int;''')
+assert B20b != A20
+L.add('one_20b', body(arms=[A4, A8, A10, B20b, A40, AS]))
+L.add('one_20b_40', body(arms=[A4, A8, A10, B20b, B40, AS]))
+FORMS = L.forms
