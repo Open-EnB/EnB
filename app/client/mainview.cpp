@@ -484,7 +484,7 @@ void MainViewClass::Unknown_50CF70()
 	Camera->Set_Depth_Range(zmin, zmax);
 }
 
-static inline bool Uses_Space_Backdrop(SpaceClientClass *client) { return client->ViewMode == 0 || (client->ViewMode == 1 && client->SwapBackdrop); }	// device (D302): inline-helper, holds 0x50D060 (N7: without it, 9 in-place forms through Client, Get_Client(), Get_Mode() or a bool local all lose the pair, res 16: the client rereads ViewMode after the test, ours CSEs it)	// NAME 2 builder [client]: what it tests (space mode, or planet mode with the swapped backdrop); was Unknown_50D060_Helper
+static inline bool Uses_Space_Backdrop(SpaceClientClass *client) { return client->ViewMode == 0 || (client->ViewMode == 1 && client->SwapBackdrop); }	// device (D302): inline-helper, holds 0x50D060 (N7: without it, 9 in-place forms through Client, Get_Client(), Get_Mode() or a bool local all lose the pair, res 16: the client rereads ViewMode after the test, ours CSEs it)	// NAME 2 builder [client 2]; was Unknown_50D060_Helper: what it tests (space mode, or planet mode with the swapped backdrop)
 void MainViewClass::Render_Backdrop()
 {
 	float old_near, old_far;
