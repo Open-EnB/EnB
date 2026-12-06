@@ -198,7 +198,7 @@ protected:
 		return(def);
 	}
 	// the money field's (DeltaMoney: its value at +0x88), out of line
-	template<class T> T Peek_Object(int slot, int field, T def)  // NAME 2: describes what it does
+	MoneyType Peek_Object(int slot, int field, MoneyType def)  // 0x689E20 (no template: inv_data_peek.obj emits it after Get_Price, its first caller)  // NAME 2 builder [slot 2, field 2, def 2]: describes what it does
 	{
 		DeltaItem *d = Get_Field(slot, field);  // NAME 1 neutral [d]
 		if (d) {
