@@ -90,8 +90,8 @@ void Unknown_74CA90(const char *ini);					// 0x74CA90 (sclient.cpp's attributed 
 
 
 
-
-
+#include "..\shared\auxdata\auxdata.h"			// Find: 0x74BFB0 (l.4183), 0x744560
+#include "..\shared\auxdata\aux_ship_player.h"			// (after auxdata.h: its Type_Name(int) for kv_pair.h, C2665 without); above proj_decal_manager.h: the client emits DeltaTemplate<HullPreviewStatusEnum> 0x755C60 before ~vector<ProjectedDecalAssetClass> 0x755CE0
 
 #include "proj_decal_manager.h"						// ProjectedDecalAssetClass, ProjDecalManagerClass
 
@@ -1227,9 +1227,9 @@ void SpaceClientClass::Process_AI()	// NAME 5 string: WWPROFILE "SClient::Proces
 	}
 }
 
-#include "..\shared\auxdata\auxdata.h"			// Find: 0x74BFB0 (l.4183), 0x744560
 
-#include "..\shared\auxdata\aux_ship_player.h"			// (after auxdata.h: its Type_Name(int) for kv_pair.h, C2665 without)
+
+
 
 #include "..\packets\pkuitrigger.h"						// UiTriggerPacketClass (UI_TRIGGER 101): 0x744560 (defined here, after auxdata.h: Find)
 // 0x744560: the client calls safe_cast<DeltaTemplate<int> > out of line in auxdata.h's Find, reached through its set find Find_Valid: one to three inline calls after the find hold it there, and nothing in the bytes says which the client's is (the packet's constructor 0x8AB800 has this one caller; a by-reference Send_Packet does it too but loses seven functions as the tree's send form: attempts.py show 0x744560)
