@@ -62,7 +62,7 @@ UNITS = {
     'co': {'src': 'app/client/co.cpp', 'enum': 'CoSymbolPadType', 'prefix': 'CO_PAD_', 'holder': 'app/client/co.cpp',
            'sets': 'auxpad-sets.json'},
     'send': {'src': 'app/client/sclient.cpp', 'enum': 'AuxRootsSendSymbolPadType', 'prefix': 'AUX_ROOTS_SEND_PAD_',
-             'holder': 'app/client/aux_roots_send.h', 'sets': 'sendpad-sets.json'},
+             'holder': 'app/shared/auxdata/aux_roots_send.h', 'sets': 'sendpad-sets.json'},
 }
 PAD_ENUMS = tuple(u['enum'] for u in UNITS.values())
 
@@ -505,7 +505,7 @@ def set_pad(name, n):
         text = f.read().decode('latin-1')
     with open(sendpad.H, 'wb') as f:
         f.write(sendpad.with_pad(text, n).encode('latin-1'))
-    print(f'keyshift: AuxRootsSendSymbolPadType holds {n} (app/client/aux_roots_send.h)')
+    print(f'keyshift: AuxRootsSendSymbolPadType holds {n} (app/shared/auxdata/aux_roots_send.h)')
     return 0
 
 

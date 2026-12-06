@@ -1,7 +1,7 @@
 // Earth & Beyond client (reconstruction): app\Client\postate.cpp. Notes at the end of the file.
 #include "postate.h"
 #include "..\shared\auxdata\auxdata.h"
-#include "aux_roots_types.h"
+#include "..\shared\auxdata\aux_roots_types.h"
 #include "..\packets\pkupdate.h"
 #include "..\shared\g_assert.h"
 #include "sclient.h"

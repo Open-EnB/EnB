@@ -23,7 +23,7 @@
 #include "..\shared\duration.h"
 #include "..\shared\money.h"
 #include "..\shared\g_assert.h"
-#include "aux_roots_item.h"
+#include "..\shared\auxdata\aux_roots_item.h"
 
 class ClientClass;
 class ItemTemplateClass;	// client.h's item template (Get_Item's)

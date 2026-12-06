@@ -1267,7 +1267,7 @@ void Unknown_7C3220Class::Set_Name(std::string name)
 }
 
 #include "..\shared\auxdata\auxdata.h"
-#include "aux_group.h"					// DeltaGroupContainer (0x7C2850)
+#include "..\shared\auxdata\aux_group.h"					// DeltaGroupContainer (0x7C2850)
 // The set GroupInfo field: a layer of its own (with the find in Is_Group_Member itself, Is_Group_Member's id and member locals stop its expansion in 0x7C2850, whose Find_Set_Field 0x7C30E0 is out of line); Is_Group_Member's Get_Game_ID() and Get_Value() send Cast out of line in 0x7C2760, as the client's.
 
 static const DeltaGroupContainer *Get_Group_Info(AuxDataClass *aux) { return(Find_Valid<DeltaGroupContainer>(aux, "GroupInfo")); }	// device (D302): inline-helper, holds 0x7C2850 0x7C2760 0x7C30E0 (one codeless level over the set find; GM 2026-12-04: without it and the member through Get_Item 0x7C2850 holds and 0x7C2760 inlines its safe_cast, res 5; one more statement in Is_Group_Member and 0x7C2850 stops inlining it; the same level as the space client's inline member with the NULL test: 0x7C2760 exact, 0x7C2850 res 49; not a house form of the find: target_find 0x7C43A0 loses under it)	// NAME 3 agree qwen+sonnet [aux 2]; was Find_Group: describes what it does

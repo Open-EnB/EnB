@@ -130,7 +130,7 @@ void DeltaVisitorClass::Visit_Children(DeltaContainer *delta)
 **	* Get_Milliseconds 0x4A3B40, the aux-data clock (TicksFirst 0xB72FF8, TicksStart 0xBE3A6C).
 **	* AuxDataClass (vtable 0xAEAB88, size 0xA0): constructor 0x4A3BD0 (int, name: the int at
 **	  +0x9C), destructor 0x4A3D30 (deleting 0x4A3D00). The 10 roots of the CREATE factory 0x6F6000
-**	  and the Player root 0x752510 derive from it (app/client/aux_roots.h and the headers it includes).
+**	  and the Player root 0x752510 derive from it (app/shared/auxdata/aux_roots.h and the headers it includes).
 **	* DeltaContainer::Decode 0x4A3FA0: the encoding byte picks the record form (0) or the tree
 **	  form (encode.cpp). The packet entry 0x7364C0 calls it on the root.
 **	* DeltaVisitorClass::Visit_Children 0x4B0860 (another object, unattributed).

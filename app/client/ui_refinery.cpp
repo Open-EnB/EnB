@@ -203,7 +203,7 @@ void RefineryInterface::Deactivate()
 	sclient->Unknown_744560(0x1E);
 }
 
-#include "formula_entry.h"	// FormulaEntryClass, UIManuListClass, UIManuComponentsClass, UIManuTechLevelFilterClass (after auxdata.h; it includes aux_manu.h)
+#include "..\shared\auxdata\formula_entry.h"	// FormulaEntryClass, UIManuListClass, UIManuComponentsClass, UIManuTechLevelFilterClass (after auxdata.h; it includes aux_manu.h)
 
 
 

@@ -598,7 +598,7 @@ void StarbaseInterface::Unknown_641B70()
 #include "postate.h"
 #include "coltest.h"
 #include "random.h"
-#include "aux_group.h"
+#include "..\shared\auxdata\aux_group.h"
 #include "..\shared\auxdata\auxdata.h"
 #include "..\main\unknown_4441e0.h"	// TheRandom 0xBDBB84, The_Camera_Random 0xBDB1C0
 // The docking sounds by the starbase's column +0x18 (0xB8A8B0: 0x6415B0)

@@ -3,7 +3,7 @@
 #include "eff_o.h"
 #include "client.h"
 #include "..\shared\auxdata\auxdata.h"
-#include "aux_roots.h"
+#include "..\shared\auxdata\aux_roots.h"
 #include "co_data.h"
 #include "rendobj.h"
 #include "sphere.h"
@@ -1242,9 +1242,9 @@ AuxDataClass *ClientObjectClass::Unknown_Create_Aux_Root(int type, int unknown)	
 	return 0;
 }
 
-#include "aux_item.h"	// Ship.Inventory.Cargo.N (0x6FA150): the item family's constructor
+#include "..\shared\auxdata\aux_item.h"	// Ship.Inventory.Cargo.N (0x6FA150): the item family's constructor
 
-#include "aux_buff.h"	// Ship.BuffArray.N.Elements.N (0x707430): the buff family's constructor
+#include "..\shared\auxdata\aux_buff.h"	// Ship.BuffArray.N.Elements.N (0x707430): the buff family's constructor
 // (end of the aux-data roots' constructors and the CREATE factory)
 
 

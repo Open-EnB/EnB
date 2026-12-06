@@ -2,7 +2,7 @@
 #include "starmap_pip_support.h"
 #include "..\shared\g_assert.h"
 #include "vector3.h"
-#include "aux_group.h"	// the group constructors (0x7C3E20 / 0x7C3E50 number them)
+#include "..\shared\auxdata\aux_group.h"	// the group constructors (0x7C3E20 / 0x7C3E50 number them)
 #include <string.h>
 #include "starmap_pip.h"
 #include "sclient.h"

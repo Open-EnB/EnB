@@ -218,7 +218,7 @@ bool FactionInterface::Process_Input(int key)
 
 
 #include "..\shared\auxdata\auxdata.h"
-#include "aux_player.h"				// (after auxdata.h, as ui_buff.cpp)
+#include "..\shared\auxdata\aux_player.h"				// (after auxdata.h, as ui_buff.cpp)
 
 // A field under root that is set (+0x70), else NULL (auxdata.h's Find_Valid); and one changed since (+0x70 above 1): auxdata.h's Find_Changed
 

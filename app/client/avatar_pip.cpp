@@ -17,7 +17,7 @@
 #include "sphere.h"
 #include "aabox.h"
 #include "wwmath.h"
-#include "aux_player.h"	// the player's constructors (0x7E49C0 / 0x7E4A30 number them)
+#include "..\shared\auxdata\aux_player.h"	// the player's constructors (0x7E49C0 / 0x7E4A30 number them)
 #include "..\shared\ro_funcs.h"
 // (the set-field find by an AuxDataName: auxdata.h's Find_Valid; BD3, was this file's copy Unknown_Find_Valid)
 #include "..\shared\auth_product.h"

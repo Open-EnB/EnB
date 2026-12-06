@@ -10,7 +10,7 @@ CREATE factory 0x6F6000's ten, the Player root 0x752510 and the Hull root SpaceC
 inline); `schema` writes them without the positions (vt, ctors, at, defaults), `check` compares them with the
 committed schema (exit 1 when they differ).
 
-`layout` reads the members of the classes the two top headers see (TOPS: app/client/aux_roots.h, co.cpp's list of the
+`layout` reads the members of the classes the two top headers see (TOPS: app/shared/auxdata/aux_roots.h, co.cpp's list of the
 CREATE factory's roots with their families, and aux_roots_send.h, the Hull and Player roots with theirs; each and the
 aux_*.h headers it includes: member lines `\tTYPE NAME;\t// +0xOFF`, OFF the client's offset), compiles a probe of
 offsetof(class, member) for each (as tools/vc6/layout.py; a build VM: vc6.py's host) and lists the classes with a
@@ -21,7 +21,7 @@ Since AX4 (2026-12-03) the headers are plain per-family source: aux_roots_<famil
 an object numbers the families its own .cpp includes), aux_roots.h / aux_roots_ship.h / aux_roots_hull.h /
 aux_player.h the roots; no AUX_CTORS_* / AUX_ROOTS_ALL gate is left.
 Until 2026-12-03 (R1, the coordinator's call C2 on AX's study) this file also generated those classes (then
-app/client/aux_roots*.h, aux_group_ctors.h, aux_formation.h), co.cpp's CREATE factory and the roots' constructors,
+app/shared/auxdata/aux_roots*.h, aux_group_ctors.h, aux_formation.h), co.cpp's CREATE factory and the roots' constructors,
 three family constructors in aux_item.h / aux_manu.h / aux_buff.h, and stubs/aux_roots_stubs.cpp. Every function it
 wrote was byte-exact and nothing was left to extract (`check`), so the files are hand-maintained source since. The
 placement tables their notes cite by name (SPLITS, GROUP_VTS, MEMBER_OOC, SEND_OOC, INCLASS_ROOT_DTOR, ...) and the
@@ -40,7 +40,7 @@ REPO = os.path.dirname(os.path.dirname(HERE))
 sys.path.insert(0, HERE)
 CLIENT = os.path.join(os.environ.get('ENB_RETAIL_INSTALL') or r'C:\Program Files (x86)\EA GAMES\Earth & Beyond', 'release', 'client.exe')
 SCHEMA = os.path.join(REPO, 'docs', 'data', 'client-auxdata.json')
-OUT_DIR = os.path.join(REPO, 'app', 'client')
+OUT_DIR = os.path.join(REPO, 'app', 'shared', 'auxdata')
 TOPS = ('aux_roots.h', 'aux_roots_send.h')    # co's roots with their families; Hull's and Player's with theirs
 
 CLASS = re.compile(r'^(?:class|struct) (\w+)\b[^;]*$')
@@ -145,7 +145,7 @@ def main():
     ap.add_argument('root', nargs='?')
     ap.add_argument('--client', default=CLIENT)
     ap.add_argument('--schema', default=SCHEMA)
-    ap.add_argument('--out', default=OUT_DIR, help='layout: the directory holding the aux headers (default app/client)')
+    ap.add_argument('--out', default=OUT_DIR, help='layout: the directory holding the aux headers (default app/shared/auxdata)')
     a = ap.parse_args()
     if a.cmd == 'layout':
         layout(a.out)

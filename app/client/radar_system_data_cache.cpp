@@ -1,5 +1,5 @@
 // radar_system_data_cache.cpp: one object's cached view for a radar pass (0x7BDFC0-0x7BE590); notes at the end
-#include "aux_decoration.h"	// RadarRange (0x7BE6xx reads it; T<bool>, T<float> numbered: CRT entry 656)
+#include "..\shared\auxdata\aux_decoration.h"	// RadarRange (0x7BE6xx reads it; T<bool>, T<float> numbered: CRT entry 656)
 #include <string>
 #include <float.h>
 #include "radar_system_data_cache.h"

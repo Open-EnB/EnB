@@ -55,7 +55,7 @@
 #include "..\packets\pkwarpindex.h"
 #include "..\packets\pkrequesttime.h"
 #include "wwmath.h"
-#include "aux_roots_player.h"
+#include "..\shared\auxdata\aux_roots_player.h"
 #include "..\shared\auxdata\linearbu.h"
 #include "..\shared\spln_db.h"
 #include "wwprofile.h"

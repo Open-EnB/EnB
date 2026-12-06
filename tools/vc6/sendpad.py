@@ -1,4 +1,4 @@
-"""Sweep and set the symbol pad in app/client/aux_roots_send.h (AuxRootsSendSymbolPadType; workflow.md 3.4).
+"""Sweep and set the symbol pad in app/shared/auxdata/aux_roots_send.h (AuxRootsSendSymbolPadType; workflow.md 3.4).
 
 Every declaration sclient.cpp sees moves the window of pad values that keep its padded constructors and
 0x74D990 exact (sclient 0x758210, 0x702240, 0x74D990 ...). Any edit to a header sclient.cpp includes can
@@ -45,7 +45,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.dirname(os.path.dirname(HERE))
 sys.path.insert(0, HERE)
 
-H = os.path.join(REPO, 'app', 'client', 'aux_roots_send.h')
+H = os.path.join(REPO, 'app', 'shared', 'auxdata', 'aux_roots_send.h')
 CPP = os.path.join(REPO, 'app', 'client', 'sclient.cpp')
 APP = os.path.join(REPO, 'app')
 WATCH = ['0x74D990', '0x758210', '0x702240', '0x742B60', '0x743380', '0x744B60', '0x744560']

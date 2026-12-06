@@ -19,7 +19,7 @@
 #include "fontmanager.h"
 #include "local_interface_sort.h"
 #include "texture.h"
-#include "aux_roots_types.h"
+#include "..\shared\auxdata\aux_roots_types.h"
 #include "..\shared\auxdata\auxdata.h"
 #include "..\shared\g_assert.h"
 #include "ship_stats_display.h"

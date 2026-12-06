@@ -4,7 +4,7 @@
 #include <string.h>
 #include <math.h>
 #include "ui_mount.h"
-#include "aux_roots_types.h"
+#include "..\shared\auxdata\aux_roots_types.h"
 #include "client.h"
 #include "co.h"
 #include "local_interface_sort.h"

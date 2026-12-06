@@ -11,7 +11,7 @@
 #include "..\..\wwmath\sphere.h"
 #include "..\..\wwmath\matrix3d.h"
 
-#include "aux_roots_types.h"	// ProjectedDecalClass
+#include "..\shared\auxdata\aux_roots_types.h"	// ProjectedDecalClass
 
 // @0x763050
 void ProjDecalManagerClass::Load(const char *ini_filename)

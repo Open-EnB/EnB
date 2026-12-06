@@ -657,7 +657,7 @@ void FriendsInterface::Add_Target_As_Friend()
 }
 
 #include "..\shared\auxdata\auxdata.h"
-#include "aux_group.h"				// (after auxdata.h: its Type_Name(int) for kv_pair.h, C2665 without)
+#include "..\shared\auxdata\aux_group.h"				// (after auxdata.h: its Type_Name(int) for kv_pair.h, C2665 without)
 
 // 0x591C30's lookup through auxdata.h's Find_Valid and its id through client.h's Get_Unknown1138() (BD1: the client's inline cuts, the find 0x5927E0 out of line,
 // without the invented one-level find and its dead read); the member's name read through delta_string.h's inline Get() keeps the name's _Eos out of line as in the client (NX7: it stands for the dead PlayersInfo.size() the loop held it with, D272)

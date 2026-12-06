@@ -88,7 +88,7 @@ class FontSys : public RefCountClass {};	// ui_line_display.h's text objects, co
 #include "..\..\..\app\packets\pkfindmember.h"
 #include "..\..\..\app\packets\pkclientchat.h"
 #include "..\..\..\app\packets\pkguildranknamesrequestclient.h"
-#include "..\..\..\app\client\aux_roots_types.h"
+#include "..\..\..\app\shared\auxdata\aux_roots_types.h"
 #include "..\..\..\app\client\co_subtypes.h"
 #include "..\..\..\app\client\postate.h"
 #include "..\..\..\app\client\extrap.h"

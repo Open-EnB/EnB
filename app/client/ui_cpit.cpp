@@ -16,7 +16,7 @@
 #include "matinfo.h"
 #include "option.h"
 #include "..\shared\auxdata\auxdata.h"
-#include "aux_roots_types.h"				// (after auxdata.h: its Type_Name(int) for kv_pair.h, C2665 without)
+#include "..\shared\auxdata\aux_roots_types.h"				// (after auxdata.h: its Type_Name(int) for kv_pair.h, C2665 without)
 #include "..\shared\g_assert.h"
 #include "control_keys_manager.h"
 #include "fontmanager.h"	// FontSys, FontManagerClass (0xBE67C4) and fontdatabase.h's FontStringFilesClass (0xBE67BC)

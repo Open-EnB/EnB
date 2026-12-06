@@ -174,7 +174,7 @@ void AttributeSkillsInterface::One_Time()
 
 
 #include "..\shared\auxdata\auxdata.h"
-#include "aux_skill.h"				// (after auxdata.h, as ui_buff.cpp)
+#include "..\shared\auxdata\aux_skill.h"				// (after auxdata.h, as ui_buff.cpp)
 // The set and changed fields through auxdata.h's finds, the name a temporary; the value through Get_Value() and the panel's flag through Is_Active(): the find is called out of line in both branches, as the client's
 
 
