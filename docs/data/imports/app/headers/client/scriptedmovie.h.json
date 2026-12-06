@@ -1,0 +1,4 @@
+{
+ "copy": "reconstructed",
+ "description": "The scripted movie view and its actions, commands and objects, out of sclient.h (RefCountPtr<Font3DInstanceClass> is first named by SpaceClientClass: sclient's COMDAT order)"
+}

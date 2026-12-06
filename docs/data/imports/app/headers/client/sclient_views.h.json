@@ -1,0 +1,4 @@
+{
+ "copy": "reconstructed",
+ "description": "The views, interfaces and dialogs SpaceClientClass holds, out of sclient.h (StarbaseViewClass is declared before SpaceClientClass: sbaseview's COMDAT order); provisional name (D137)"
+}
