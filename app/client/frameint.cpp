@@ -190,11 +190,11 @@ void FrameInterfaceClass::Deactivate()
 // inlined into slot +0x60 (no copy of its own in the client): the memory statistics page, drawn with the client's text
 inline void FrameInterfaceClass::Render_Memory_Statistics()
 {
-	StringClass text;
-	unsigned frame_allocs = FastAllocatorGeneral::Get_Allocator()->UnknownE20[2];
-	unsigned frame_count = FastAllocatorGeneral::Get_Allocator()->UnknownE20[0];
-	unsigned malloc_size = FastAllocatorGeneral::Get_Allocator()->AllocatedWithMalloc;
-	unsigned malloc_count = FastAllocatorGeneral::Get_Allocator()->AllocatedWithMallocCount;
+	StringClass text;	// NAME 2 builder: the page
+	unsigned frame_allocs = FastAllocatorGeneral::Get_Allocator()->UnknownE20[2];	// NAME 2 builder: 'Frame: %d (%d)' second
+	unsigned frame_count = FastAllocatorGeneral::Get_Allocator()->UnknownE20[0];	// NAME 2 builder: 'Frame: %d (%d)' first
+	unsigned malloc_size = FastAllocatorGeneral::Get_Allocator()->AllocatedWithMalloc;	// NAME 2 builder: 'Mallocs' megabytes
+	unsigned malloc_count = FastAllocatorGeneral::Get_Allocator()->AllocatedWithMallocCount;	// NAME 2 builder: 'Mallocs: %d'
 	text.Format(
 		"Total: %3.3fMb\n\n"
 		"Count: %d\n"
@@ -229,11 +229,11 @@ inline void FrameInterfaceClass::Render_Memory_Statistics()
 		(float)IndexBufferClass::Get_Total_Allocated_Memory() / (1024.0f * 1024.0f),
 		VertexBufferClass::Get_Total_Buffer_Count(),
 		(float)VertexBufferClass::Get_Total_Allocated_Memory() / (1024.0f * 1024.0f));
-	int count = WWMemoryLogClass::Get_Category_Count();
-	for (int i = 0; i < count; i++) {
-		unsigned memory = WWMemoryLogClass::Get_Current_Allocated_Memory(i);
+	int count = WWMemoryLogClass::Get_Category_Count();	// NAME 2 builder: the categories
+	for (int i = 0; i < count; i++) {	// NAME 2 builder [i]: the category
+		unsigned memory = WWMemoryLogClass::Get_Current_Allocated_Memory(i);	// NAME 2 builder: the category's bytes
 		if (memory != 0) {
-			StringClass line;
+			StringClass line;	// NAME 2 builder: the category's line
 			line.Format("%s : %2.2fMb\n", WWMemoryLogClass::Get_Category_Name(i), (float)memory / (1024.0f * 1024.0f));
 			text += line;
 		}
