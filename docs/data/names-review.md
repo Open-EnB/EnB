@@ -9,9 +9,9 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 |---|---|---|---|
 | 5 | the client names it (a string, RTTI, an assert, `__FILE__`, the thunk order) | 3816 | 644 |
 | 4 | unused | 0 | 0 |
-| 3 | two models agree, and the name follows the conventions | 6117 | 0 |
-| 2 | one namer's description of what it is or does | 10000 | 3072 |
-| 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 17148 | 4648 |
+| 3 | two models agree, and the name follows the conventions | 6116 | 0 |
+| 2 | one namer's description of what it is or does | 10003 | 3072 |
+| 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 17144 | 4644 |
 
 ## For review (score 3 and below)
 
@@ -4009,8 +4009,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `other` | `app/client/inv_render.cpp:185` | neutral |
 | 1 | `item_level` | `app/client/inv_render.cpp:185` | neutral |
 | 1 | `now` | `app/client/inv_render.cpp:185` | neutral |
-| 1 | `inv_data` | `app/client/inv_render.cpp:185` | neutral |
-| 1 | `done` | `app/client/inv_render.cpp:185` | neutral |
 | 1 | `Unknown_688830` | `app/client/inv_render.cpp:190` | untagged neutral name |
 | 1 | `Unknown_688850` | `app/client/inv_render.cpp:200` | untagged neutral name |
 | 1 | `Unknown_34` | `app/client/inv_render.cpp:233` | untagged neutral name |
@@ -4050,13 +4048,11 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `device` | `app/client/inv_render.cpp:636` | neutral |
 | 1 | `now` | `app/client/inv_render.cpp:636` | neutral |
 | 1 | `done` | `app/client/inv_render.cpp:636` | neutral |
-| 1 | `on` | `app/client/inv_render.cpp:636` | neutral |
 | 1 | `wrong` | `app/client/inv_render.cpp:636` | neutral |
 | 1 | `sound` | `app/client/inv_render.cpp:636` | neutral |
 | 1 | `Unknown_7E6060` | `app/client/inv_render.cpp:659` | untagged neutral name |
 | 1 | `Unknown_6F5A40` | `app/client/inv_render.cpp:661` | untagged neutral name |
 | 1 | `update` | `app/client/inv_render.cpp:741` | neutral |
-| 1 | `on` | `app/client/inv_render.cpp:741` | neutral |
 | 1 | `flags` | `app/client/inv_render.cpp:791` | neutral |
 | 1 | `type` | `app/client/inv_render.cpp:812` | neutral |
 | 1 | `texture` | `app/client/inv_render.cpp:812` | neutral |
@@ -19454,6 +19450,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `other` | `app/client/inv_render.cpp:201` | builder: the other list's item template |
 | 2 | `item_level` | `app/client/inv_render.cpp:211` | builder |
 | 2 | `now` | `app/client/inv_render.cpp:212` | builder |
+| 2 | `inv_data` | `app/client/inv_render.cpp:214` | builder: the inventory data, held for the usable test |
 | 2 | `data` | `app/client/inv_render.cpp:237` | builder: what it holds |
 | 2 | `value` | `app/client/inv_render.cpp:257` | builder: parameter of Unknown_Has_Value |
 | 2 | `data` | `app/client/inv_render.cpp:264` | builder: what it holds |
@@ -19464,6 +19461,8 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `data` | `app/client/inv_render.cpp:665` | builder: what it holds |
 | 2 | `type` | `app/client/inv_render.cpp:670` | builder: the item type |
 | 2 | `now` | `app/client/inv_render.cpp:739` | builder |
+| 2 | `on` | `app/client/inv_render.cpp:762` | builder: the state's on bit, now and in the state shown before |
+| 2 | `was` | `app/client/inv_render.cpp:762` | builder: the state's on bit, now and in the state shown before |
 | 2 | `category` | `app/client/inv_render.cpp:875` | builder: the field it reads; was group |
 | 2 | `subcategory` | `app/client/inv_render.cpp:876` | builder: the field it reads; was kind |
 | 2 | `flags` | `app/client/inv_render.cpp:877` | builder: the field it reads; was sub_kind |
@@ -28640,7 +28639,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 3 | `item` | `app/client/inv_render.cpp:266` | agree qwen+sonnet |
 | 3 | `item` | `app/client/inv_render.cpp:396` | agree qwen+sonnet |
 | 3 | `item` | `app/client/inv_render.cpp:669` | agree qwen+sonnet |
-| 3 | `ready` | `app/client/inv_render.cpp:750` | agree qwen+sonnet |
 | 3 | `ready` | `app/client/inv_render.cpp:785` | agree qwen+sonnet: neutral |
 | 3 | `one_second` | `app/client/inv_render.cpp:1027` | agree qwen+sonnet; was _One: neutral (D10) |
 | 3 | `Get_Filter` | `app/client/inv_render.h:40` | agree qwen+sonnet: what 0x68EB10 compares it with |
