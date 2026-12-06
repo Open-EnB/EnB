@@ -3,7 +3,7 @@
 #include "..\..\wwlib\ini.h"
 #include "..\..\wwlib\wwstring.h"
 #include "..\shared\auxdata\aux_lego.h"	// the lego constructors (0x731490 numbers them); <stdio.h> through aux_roots.h
-namespace std { template<> inline hashtable<pair<int const, RefCountPtr<LegoBoneMapClass> >, int, hash<int >, select1st<pair<int const, RefCountPtr<LegoBoneMapClass> > >, equal_to<int >, allocator<RefCountPtr<LegoBoneMapClass> > >::hashtable(size_type __n, const hasher &__hf, const key_equal &__eql); }  // device (D302): inline-helper, holds 0x72D5F0; Not the client's source (its sgistl form is unknown: P-L21-1, attempts row 0x71DCE0): the hashtable constructor flat gives the client's out-of-line hash_map() 0x72E560 (reserve's size() inlined: the B form)  // NAME 2 builder [hashtable]: the SGI STL hashtable constructor's own names (libs/sgistl)
+
 static const char *_Attach_Bone = "ATTACH";  // NAME 3 agree qwen+sonnet: neutral (D10), 0xB95070
 static std::hash_map<int, RefCountPtr<LegoBoneMapClass> > _Global_Bone_Maps;  // 0xBE7D28: the client's assert (a file static: the asserts name it unqualified in the bone map's constructor too)
 static INIClass *_CBASSET_INI = NULL;  // 0xBE7D44: the client's asserts
@@ -59,10 +59,10 @@ static INIClass *_CBASSET_INI = NULL;  // 0xBE7D44: the client's asserts
 
 
 
-
-
-
-
+// 0x729BD0
+LegoClass::~LegoClass(void)
+{
+}
 
 void ClientLegoImplClass::Init_Bone_Maps(const std::string &filename)
 {

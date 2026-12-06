@@ -61,10 +61,6 @@ public:
 	virtual const Matrix3D &Get_Transform(void) const = 0;			// +0x4C  // NAME 2: what it returns
 };
 
-inline LegoClass::~LegoClass(void)
-{
-}
-
 // LegoSplitStruct (where one identifier sits relative to another): lego_identifier.h
 
 // What a lego's parent is told (vtable 0xB02F7C, both slots pure).
