@@ -1,0 +1,38 @@
+HYPOTHESIS = ('N22 0x796920 batch 2: on t1 (the tail\'s Vector3(0, c, s) as a named local: rows the client\'s, but the '
+              'midpoint sum loads Unknown30 first): the midpoint\'s operand order / spelling and its definition point')
+FILE = 'app/client/camctrl_takeoff.cpp'
+SYMBOL = 'TakeoffCameraControllerClass::Unknown_796920'
+ADDRESS = 0x796920
+
+DIST = ('\tfloat distance = CameraManagerClass::Unknown_79B6B0();\n'
+        '\tfloat angle = The_Camera_Random.Get_Float() * 360.0f; angle *= (WWMATH_PI / 180.0f);\n')
+LOOK = '\tlookat.Obj_Look_At((Unknown24 + Unknown30) * 0.5f, Unknown30, 0.0f);\n'
+SC = ('\tfloat s = WWMath::Sin(angle);\n'
+      '\tfloat c = WWMath::Cos(angle); s = s * distance * 1.5f; c = c * distance * 1.5f;\n')
+CP = '\tVector3 camera_position = lookat * Vector3(0.0f, c, s);'
+OFF = '\tVector3 camera_position = lookat * offset;'
+OFFL = 'Vector3 offset(0.0f, c, s); '
+T1 = [(SC, SC.rstrip('\n') + ' ' + OFFL + '\n'), (CP, OFF)]
+
+
+def look(expr):
+    return T1 + [(LOOK, '\tlookat.Obj_Look_At(' + expr + ', Unknown30, 0.0f);\n')]
+
+
+MID = 'Vector3 mid = (Unknown24 + Unknown30) * 0.5f; '
+LOOKM = '\tlookat.Obj_Look_At(mid, Unknown30, 0.0f);\n'
+
+FORMS = {
+    'u1_sum_swap': look('(Unknown30 + Unknown24) * 0.5f'),
+    'u2_k_first': look('0.5f * (Unknown24 + Unknown30)'),
+    'u3_k_first_swap': look('0.5f * (Unknown30 + Unknown24)'),
+    'u4_ctor_sum': look('Vector3(Unknown24 + Unknown30) * 0.5f'),
+    'u5_transform_vector': [(SC, SC.rstrip('\n') + ' ' + OFFL + '\n'),
+                            (CP, '\tVector3 camera_position; Matrix3D::Transform_Vector(lookat, offset, &camera_position);')],
+    'u6_mid_before_dist': T1 + [(DIST, '\t' + MID + DIST[1:]), (LOOK, LOOKM)],
+    'u7_mid_only_before_dist': [(DIST, '\t' + MID + DIST[1:]), (LOOK, LOOKM)],
+    'u8_off_braced': [(SC, SC.rstrip('\n') + ' ' + OFFL + '\n'), (CP, OFF)],
+    'u9_sum_swap_noff': [(LOOK, '\tlookat.Obj_Look_At((Unknown30 + Unknown24) * 0.5f, Unknown30, 0.0f);\n')],
+    'u10_off_const': [(SC, SC.rstrip('\n') + ' const Vector3 offset(0.0f, c, s);\n'), (CP, OFF)],
+}
+del FORMS['u8_off_braced']

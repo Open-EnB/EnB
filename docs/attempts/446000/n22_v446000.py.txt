@@ -1,0 +1,35 @@
+HYPOTHESIS = ('N22 0x446000: the definition-order x87 lever (0x453F10 exact by it tonight): Normalize\'s and the scale\'s '
+              'fmuls load oolen / k first, the client the component; a memory*memory product loads the operand defined later '
+              'first, so the components get a definition after oolen / k: the copying free Normalize, the scale as a new '
+              'Vector3 (local or temporary)')
+FILE = 'app/shared/unknown_445740.cpp'
+SYMBOL = 'SteeringClass::Avoid_Obstacles'
+ADDRESS = 0x446000
+
+NORM = '\t\tavoid.Normalize();\n'
+SCALE = ('\tavoid *= -MaxSpeed;\n'
+         '\tVector3 result;\n'
+         '\tMatrix3D::Rotate_Vector(vehicle.Transform, avoid, &result);\n')
+N1 = [(NORM, '\t\tavoid = Normalize(avoid);\n')]
+
+
+def sc(s):
+    return [(SCALE, s)]
+
+
+S_TMP = sc('\n\tVector3 result;\n\tMatrix3D::Rotate_Vector(vehicle.Transform, avoid * -MaxSpeed, &result);\n')
+S_LOC = sc('\tVector3 scaled = avoid * -MaxSpeed;\n\tVector3 result;\n\tMatrix3D::Rotate_Vector(vehicle.Transform, scaled, &result);\n')
+S_KF = sc('\tavoid = -MaxSpeed * avoid;\n\tVector3 result;\n\tMatrix3D::Rotate_Vector(vehicle.Transform, avoid, &result);\n')
+S_AS = sc('\tavoid = avoid * -MaxSpeed;\n\tVector3 result;\n\tMatrix3D::Rotate_Vector(vehicle.Transform, avoid, &result);\n')
+
+FORMS = {
+    'v1_free_norm': N1,
+    'v2_tmp': S_TMP,
+    'v3_loc': S_LOC,
+    'v4_kfirst': S_KF,
+    'v5_assign': S_AS,
+    'v6_norm_tmp': N1 + S_TMP,
+    'v7_norm_loc': N1 + S_LOC,
+    'v8_norm_kfirst': N1 + S_KF,
+    'v9_norm_assign': N1 + S_AS,
+}

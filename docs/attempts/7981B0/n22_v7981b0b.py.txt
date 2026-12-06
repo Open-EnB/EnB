@@ -1,0 +1,40 @@
+HYPOTHESIS = ('N22 0x7981B0 batch 2: the definition-order lever on one itself (row 2 of frame * one loads one.Z / one.Y '
+              'first in the client): one read through a reference / copy, its scaling as assignments, first declared early, '
+              'camera before frame')
+FILE = 'app/client/unknown_7979a0.cpp'
+SYMBOL = 'WarpCameraControllerClass::Unknown_7981B0'
+ADDRESS = 0x7981B0
+
+PROD = ('\tVector3 first = frame * one;\n'
+        '\tVector3 second = frame * two;\n'
+        '\tVector3 camera = Client->CameraManager->Position;\n')
+SCALE = ('\tone.Y *= 1.25f;\n'
+         '\tone.Z *= 1.25f;\n')
+DIR = ('\tMatrix3D tm = Client->Get_Avatar()->Unknown_28(true);\n'
+       '\tClientObjectClass *dest = Client->Find_Object(((NavigationListClass &)Client->MainView->Radar->Get_Target_Path()).Get_Current());\n'
+       '\tVector3 dir;\n'
+       '\tif (dest) {\n'
+       '\t\tVector3 target = dest->Unknown_24();\n'
+       '\t\tdir = target - tm.Get_Translation();\n'
+       '\t} else {\n'
+       '\t\tdir = tm.Get_X_Vector();\n'
+       '\t}\n'
+       '\tfloat angle = (The_Camera_Random.Get_Float() - 0.5f) * 0.62831855f;\n'
+       '\tfloat back = angle + 3.1415927f;\n')
+FRAME = ('\ttwo.Scale(Vector3(1.0f, 1.25f, 1.25f));\n\n'
+         '\tMatrix3D frame = Unknown_82ECB0(dir, tm.Get_Translation());\n')
+
+FORMS = {
+    'a1_first_decl_top': [(DIR, DIR.replace('\tVector3 dir;\n', '\tVector3 dir;\n\tVector3 first;\n')),
+                          (PROD, PROD.replace('Vector3 first =', 'first ='))],
+    'a2_camera_before_frame': [(FRAME, '\ttwo.Scale(Vector3(1.0f, 1.25f, 1.25f));\n\n\tVector3 camera = Client->CameraManager->Position;\n'
+                                       '\tMatrix3D frame = Unknown_82ECB0(dir, tm.Get_Translation());\n'),
+                               (PROD, '\tVector3 first = frame * one;\n\tVector3 second = frame * two;\n')],
+    'a3_scale_assign': [(SCALE, '\tone.Y = one.Y * 1.25f;\n\tone.Z = one.Z * 1.25f;\n')],
+    'a4_scale_assign_rev': [(SCALE, '\tone.Y = 1.25f * one.Y;\n\tone.Z = 1.25f * one.Z;\n')],
+    'a5_one_ref': [(PROD, PROD.replace('frame * one;', 'frame * (const Vector3 &)one;'))],
+    'a6_one_ctor_copy': [(PROD, PROD.replace('frame * one;', 'frame * Vector3(one);'))],
+    'a7_first_ctor': [(PROD, PROD.replace('Vector3 first = frame * one;', 'Vector3 first(frame * one);'))],
+    'a9_two_before_one_scale': [(SCALE + '\ttwo.Scale(Vector3(1.0f, 1.25f, 1.25f));\n',
+                                 '\tone.Y *= 1.25f;\n\ttwo.Scale(Vector3(1.0f, 1.25f, 1.25f));\n\tone.Z *= 1.25f;\n')],
+}

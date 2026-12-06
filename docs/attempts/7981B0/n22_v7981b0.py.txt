@@ -1,0 +1,37 @@
+HYPOTHESIS = ('N22 0x7981B0: the definition-order x87 lever (FontSys::Render, 0x79BFC0): row 2 of frame * one loads '
+              'one.Z / one.Y first in the client; move the definitions of one, camera, first relative to frame')
+FILE = 'app/client/unknown_7979a0.cpp'
+SYMBOL = 'WarpCameraControllerClass::Unknown_7981B0'
+ADDRESS = 0x7981B0
+
+PROD = ('\tVector3 first = frame * one;\n'
+        '\tVector3 second = frame * two;\n'
+        '\tVector3 camera = Client->CameraManager->Position;\n')
+SCALE = ('\tone.Y *= 1.25f;\n'
+         '\tone.Z *= 1.25f;\n'
+         '\ttwo.Scale(Vector3(1.0f, 1.25f, 1.25f));\n')
+FRAME = '\tMatrix3D frame = Unknown_82ECB0(dir, tm.Get_Translation());\n'
+
+
+def prod(s):
+    return [(PROD, s)]
+
+
+FORMS = {
+    'p1_camera_first': prod('\tVector3 camera = Client->CameraManager->Position;\n\tVector3 first = frame * one;\n\tVector3 second = frame * two;\n'),
+    'p2_camera_mid': prod('\tVector3 first = frame * one;\n\tVector3 camera = Client->CameraManager->Position;\n\tVector3 second = frame * two;\n'),
+    'p3_transform': prod('\tVector3 first;\n\tMatrix3D::Transform_Vector(frame, one, &first);\n\tVector3 second = frame * two;\n\tVector3 camera = Client->CameraManager->Position;\n'),
+    'p4_camera_ref': prod('\tVector3 first = frame * one;\n\tVector3 second = frame * two;\n\tconst Vector3 &camera = Client->CameraManager->Position;\n'),
+    'p5_first_decl_top': prod('\tfirst = frame * one;\n\tVector3 second = frame * two;\n\tVector3 camera = Client->CameraManager->Position;\n')
+                         + [('\tVector3 dir;\n', '\tVector3 dir;\n\tVector3 first;\n')],
+    'p6_camera_before_frame': prod('\tVector3 first = frame * one;\n\tVector3 second = frame * two;\n')
+                              + [(FRAME, '\tVector3 camera = Client->CameraManager->Position;\n' + FRAME)],
+    's1_one_scale_late': [(SCALE, '\ttwo.Scale(Vector3(1.0f, 1.25f, 1.25f));\n\tone.Y *= 1.25f;\n\tone.Z *= 1.25f;\n')],
+    's2_one_scale_fn': [(SCALE, '\tone.Scale(Vector3(1.0f, 1.25f, 1.25f));\n\ttwo.Scale(Vector3(1.0f, 1.25f, 1.25f));\n')],
+    's3_one_copy': [(SCALE, SCALE + '\tVector3 one_scaled = one;\n'), (PROD, PROD.replace('frame * one', 'frame * one_scaled'))],
+    's4_frame_copy_after': [(PROD, '\tVector3 first = frame * one;\n\tVector3 second = frame * two;\n\tVector3 camera = Client->CameraManager->Position;\n'),
+                            ('\tVector3 one(0.0f, c * range, s * range);\n', '\tVector3 one(0.0f, c * range, s * range);\n')],
+    'p7_frame_ref': prod('\tconst Matrix3D &m = frame;\n\tVector3 first = m * one;\n\tVector3 second = frame * two;\n\tVector3 camera = Client->CameraManager->Position;\n'),
+    'p8_second_first_decl': prod('\tVector3 second = frame * two;\n\tVector3 first = frame * one;\n\tVector3 camera = Client->CameraManager->Position;\n'),
+}
+del FORMS['s4_frame_copy_after']

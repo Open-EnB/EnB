@@ -1,0 +1,36 @@
+HYPOTHESIS = ('N22 0x796920: the definition-order x87 lever (FontSys::Render, 0x79BFC0): the tail\'s lookat * Vector3(0, c, s) '
+              'as a Vector3 local (fixes the row order, X3 found) with the midpoint (Unknown24 + Unknown30) * 0.5f as a Vector3 local '
+              'defined before / after it; sin / cos inside the constructor (right-to-left: sin first)')
+FILE = 'app/client/camctrl_takeoff.cpp'
+SYMBOL = 'TakeoffCameraControllerClass::Unknown_796920'
+ADDRESS = 0x796920
+
+DIST = '\tfloat distance = CameraManagerClass::Unknown_79B6B0();\n'
+ANG = '\tfloat angle = The_Camera_Random.Get_Float() * 360.0f; angle *= (WWMATH_PI / 180.0f);\n'
+LOOK = '\tlookat.Obj_Look_At((Unknown24 + Unknown30) * 0.5f, Unknown30, 0.0f);\n'
+SC = ('\tfloat s = WWMath::Sin(angle);\n'
+      '\tfloat c = WWMath::Cos(angle); s = s * distance * 1.5f; c = c * distance * 1.5f;\n')
+CP = '\tVector3 camera_position = lookat * Vector3(0.0f, c, s);'
+OFF = '\tVector3 camera_position = lookat * offset;'
+
+LOOKM = '\tlookat.Obj_Look_At(mid, Unknown30, 0.0f);\n'
+MID = 'Vector3 mid = (Unknown24 + Unknown30) * 0.5f; '
+OFFL = 'Vector3 offset(0.0f, c, s); '
+
+
+def sc_off():
+    return (SC, SC.rstrip('\n') + ' ' + OFFL + '\n')
+
+
+FORMS = {
+    't1_off': [sc_off(), (CP, OFF)],
+    't2_off_mid_before_dist': [sc_off(), (CP, OFF), (DIST, '\t' + MID + DIST[1:]), (LOOK, LOOKM)],
+    't3_off_mid_at_look': [sc_off(), (CP, OFF), (LOOK, '\t' + MID + LOOKM[1:])],
+    't8_off_mid_after_angle': [sc_off(), (CP, OFF), (ANG, ANG.rstrip('\n') + ' ' + MID + '\n'), (LOOK, LOOKM)],
+    't9_mid_only_at_look': [(LOOK, '\t' + MID + LOOKM[1:])],
+    't10_mid_only_before_dist': [(DIST, '\t' + MID + DIST[1:]), (LOOK, LOOKM)],
+    't4_off_trig_ctor': [(SC, '\tVector3 offset(0.0f, WWMath::Cos(angle) * distance * 1.5f, WWMath::Sin(angle) * distance * 1.5f);\n\n'), (CP, OFF)],
+    't5_trig_inline': [(SC, '\n\n'), (CP, '\tVector3 camera_position = lookat * Vector3(0.0f, WWMath::Cos(angle) * distance * 1.5f, WWMath::Sin(angle) * distance * 1.5f);')],
+    't6_off_decl_early': [(LOOK, '\tVector3 offset; ' + LOOK[1:]), (SC, SC.rstrip('\n') + ' offset.Y = c; offset.Z = s;\n'), (CP, OFF)],
+    't11_off_sc_vec': [(SC, '\tVector3 offset(0.0f, WWMath::Cos(angle), WWMath::Sin(angle));\n\toffset.Y *= distance * 1.5f; offset.Z *= distance * 1.5f;\n'), (CP, OFF)],
+}
