@@ -27,8 +27,8 @@ class DynamicWindowMoveGadgetClass : public MovableUIBackGadget  // NAME 3 agree
 {
 public:
 	DynamicWindowMoveGadgetClass(const RefCountPtr<RenderObjClass> &model, const RefCountPtr<Unknown_AFB794Class> &target, GadgetClass *gadget);	// 0x51AE00  // NAME 3 agree qwen+sonnet [gadget 3 agree]: neutral
-	virtual ~DynamicWindowMoveGadgetClass() {}								// 0x51AEC0 (deleting 0x51AE90)
-	virtual bool Is_Over(float x, float y) { return(UnknownA4->Is_Over(x, y)); }		// +0x30 0x51AEE0  // NAME 2 d24: override of the NAME 5 virtual
+	virtual ~DynamicWindowMoveGadgetClass();								// 0x51AEC0 (deleting 0x51AE90)
+	virtual bool Is_Over(float x, float y);		// +0x30 0x51AEE0  // NAME 2 d24: override of the NAME 5 virtual
 
 	GadgetClass *UnknownA4;																	// +0xA4 (the window's gadget)  // NAME 1: neutral (D10)
 };
