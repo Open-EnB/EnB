@@ -13,6 +13,7 @@ struct HtmlLinkStruct  // NAME 1: element of the view's +0x14 list
 	ArrayList<char> Data;  // +0x000  // NAME 2: Add_Data appends to it and keeps it NUL-terminated
 	char Name[257];  // +0x00C  // NAME 2: 0x770860 compares it with its first argument
 	char MimeType[257];  // +0x10D  // NAME 3 agree qwen+sonnet: 0x770860's second argument copied in (0x76E9D0 passes Get_Mime_Type's result; Parse compares it with "image/gif") (257: the copy in 0x7789F0 moves 0x40 dwords and a byte)
+	~HtmlLinkStruct(void) {}  // NAME 2 builder: the struct's; 0x770430, user-declared: the client emits it between Clear 0x7702A0 and Open 0x770460; the implicit one comes after Add_Data
 };
 
 class HTMLViewer  // NAME 5: thunk order A, binary.md 5.11

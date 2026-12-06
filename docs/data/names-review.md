@@ -10,7 +10,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 5 | the client names it (a string, RTTI, an assert, `__FILE__`, the thunk order) | 3817 | 644 |
 | 4 | unused | 0 | 0 |
 | 3 | two models agree, and the name follows the conventions | 6115 | 0 |
-| 2 | one namer's description of what it is or does | 10073 | 3072 |
+| 2 | one namer's description of what it is or does | 10074 | 3072 |
 | 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 17148 | 4638 |
 
 ## For review (score 3 and below)
@@ -3759,11 +3759,11 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Get_Unknown13C` | `app/client/html/htmlview.cpp:1538` | untagged neutral name |
 | 1 | `Get_Unknown138` | `app/client/html/htmlview.cpp:1543` | untagged neutral name |
 | 1 | `HtmlLinkStruct` | `app/client/html/htmlview.h:11` | element of the view's +0x14 list |
-| 1 | `unknown` | `app/client/html/htmlview.h:34` | untagged neutral name |
-| 1 | `Get_Unknown13C` | `app/client/html/htmlview.h:42` | untagged neutral name |
-| 1 | `Get_Unknown138` | `app/client/html/htmlview.h:43` | untagged neutral name |
-| 1 | `Unknown138` | `app/client/html/htmlview.h:61` | untagged neutral name |
-| 1 | `Unknown13C` | `app/client/html/htmlview.h:62` | untagged neutral name |
+| 1 | `unknown` | `app/client/html/htmlview.h:35` | untagged neutral name |
+| 1 | `Get_Unknown13C` | `app/client/html/htmlview.h:43` | untagged neutral name |
+| 1 | `Get_Unknown138` | `app/client/html/htmlview.h:44` | untagged neutral name |
+| 1 | `Unknown138` | `app/client/html/htmlview.h:62` | untagged neutral name |
+| 1 | `Unknown13C` | `app/client/html/htmlview.h:63` | untagged neutral name |
 | 1 | `ret` | `app/client/html/image/gifload.cpp:19` | reconstructed decoder word accumulator; zero initialization preserves retail BSS ordering |
 | 1 | `Unknown124` | `app/client/html/image/gifload.cpp:530` | untagged neutral name |
 | 1 | `Unknown128` | `app/client/html/image/gifload.cpp:531` | untagged neutral name |
@@ -19219,15 +19219,16 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `attributes` | `app/client/html/htmlview.cpp:799` | builder |
 | 2 | `Data` | `app/client/html/htmlview.h:13` | Add_Data appends to it and keeps it NUL-terminated |
 | 2 | `Name` | `app/client/html/htmlview.h:14` | 0x770860 compares it with its first argument |
-| 2 | `Clear` | `app/client/html/htmlview.h:24` | Links and Blocks emptied (the blocks deleted) |
-| 2 | `Open` | `app/client/html/htmlview.h:25` | Clear, url kept, handed to the loader |
-| 2 | `Add_Data` | `app/client/html/htmlview.h:31` | appends to the link named name (made with mimetype if missing; 0x76E9D0 passes Get_Mime_Type's result); render: Layout and Render |
-| 2 | `Parse` | `app/client/html/htmlview.h:33` | lays link's data out from offset into block (a cell recursively); returns the characters it used (to its </td>) |
-| 2 | `Render` | `app/client/html/htmlview.h:35` | draws every block clipped to the rectangle |
-| 2 | `Click` | `app/client/html/htmlview.h:38` | opens the 'Anchor.HREF' of the item under x, y |
-| 2 | `Surf` | `app/client/html/htmlview.h:52` | Set_Surface; Lock / Stride / Get_Width / Get_Height, GetDC (HV1's UnknownHtmlDrawClass) |
-| 2 | `Dirty` | `app/client/html/htmlview.h:57` | Update returns and clears it (a byte tested, not a bool) |
-| 2 | `Url` | `app/client/html/htmlview.h:58` | Open's strcpy; 259 bytes up to +0x130 |
+| 2 | `HtmlLinkStruct` | `app/client/html/htmlview.h:16` | builder: the struct's; 0x770430, user-declared: the client emits it between Clear 0x7702A0 and Open 0x770460; the implicit one comes after Add_Data |
+| 2 | `Clear` | `app/client/html/htmlview.h:25` | Links and Blocks emptied (the blocks deleted) |
+| 2 | `Open` | `app/client/html/htmlview.h:26` | Clear, url kept, handed to the loader |
+| 2 | `Add_Data` | `app/client/html/htmlview.h:32` | appends to the link named name (made with mimetype if missing; 0x76E9D0 passes Get_Mime_Type's result); render: Layout and Render |
+| 2 | `Parse` | `app/client/html/htmlview.h:34` | lays link's data out from offset into block (a cell recursively); returns the characters it used (to its </td>) |
+| 2 | `Render` | `app/client/html/htmlview.h:36` | draws every block clipped to the rectangle |
+| 2 | `Click` | `app/client/html/htmlview.h:39` | opens the 'Anchor.HREF' of the item under x, y |
+| 2 | `Surf` | `app/client/html/htmlview.h:53` | Set_Surface; Lock / Stride / Get_Width / Get_Height, GetDC (HV1's UnknownHtmlDrawClass) |
+| 2 | `Dirty` | `app/client/html/htmlview.h:58` | Update returns and clears it (a byte tested, not a bool) |
+| 2 | `Url` | `app/client/html/htmlview.h:59` | Open's strcpy; 259 bytes up to +0x130 |
 | 2 | `Build_Colors` | `app/client/html/image/gifload.cpp:31` | palette conversion loop; reload the current surface for each pixel |
 | 2 | `image` | `app/client/html/image/gifload.cpp:31` | palette conversion loop; reload the current surface for each pixel |
 | 2 | `i` | `app/client/html/image/gifload.cpp:31` | palette conversion loop; reload the current surface for each pixel |
@@ -28492,19 +28493,19 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 3 | `Alpha16` | `app/client/html/htmlview.cpp:1691` | agree qwen+sonnet: 0xC4153C, the 16-bit (555) blend's alpha & 0xFF |
 | 3 | `InvAlpha16` | `app/client/html/htmlview.cpp:1692` | agree qwen+sonnet: 0xC4154C, 0xFF - Alpha16 (assigned first) |
 | 3 | `MimeType` | `app/client/html/htmlview.h:15` | agree qwen+sonnet: 0x770860's second argument copied in (0x76E9D0 passes Get_Mime_Type's result; Parse compares it with "image/gif") (257: the copy in 0x7789F0 moves 0x40 dwords and a byte) |
-| 3 | `Update` | `app/client/html/htmlview.h:27` | agree qwen+sonnet: polls the loader; returns and clears Dirty |
-| 3 | `Set_Surface` | `app/client/html/htmlview.h:28` | agree qwen+sonnet: Surf = surface, then Layout |
-| 3 | `Layout` | `app/client/html/htmlview.h:32` | agree qwen+sonnet: one block the surface's size for Url's link, then Parse |
-| 3 | `Add_Text` | `app/client/html/htmlview.h:34` | agree qwen+sonnet: lays text out in lines of items (asserts 'maxlength > 0', 'cptr_in') |
-| 3 | `Draw_Block` | `app/client/html/htmlview.h:36` | agree qwen+sonnet: the background (BackgroundPointer image tiles or BackgroundColorref) and the visible items |
-| 3 | `Draw_Item` | `app/client/html/htmlview.h:37` | agree qwen+sonnet: by its Type: Text (wrapped TextOut), HR / Table / Cell (bevels), LI (a filled box), Image |
-| 3 | `Hit_Test` | `app/client/html/htmlview.h:39` | agree qwen+sonnet: the item under x, y: its index, its href (type 2) or none (1) |
-| 3 | `Get_Title` | `app/client/html/htmlview.h:44` | agree qwen+sonnet: the first block's 'Title' attribute, else "" |
-| 3 | `Loader` | `app/client/html/htmlview.h:53` | agree qwen+sonnet: Set_Loader |
-| 3 | `Blocks` | `app/client/html/htmlview.h:54` | agree qwen+sonnet: owned (Clear deletes them) |
-| 3 | `Images` | `app/client/html/htmlview.h:56` | agree qwen+sonnet: Find_Image |
-| 3 | `ScrollX` | `app/client/html/htmlview.h:59` | agree qwen+sonnet: Render's first argument (also given to the first block's Set_X); zeroed by Clear |
-| 3 | `ScrollY` | `app/client/html/htmlview.h:60` | agree qwen+sonnet: Render's second argument; zeroed by Clear |
+| 3 | `Update` | `app/client/html/htmlview.h:28` | agree qwen+sonnet: polls the loader; returns and clears Dirty |
+| 3 | `Set_Surface` | `app/client/html/htmlview.h:29` | agree qwen+sonnet: Surf = surface, then Layout |
+| 3 | `Layout` | `app/client/html/htmlview.h:33` | agree qwen+sonnet: one block the surface's size for Url's link, then Parse |
+| 3 | `Add_Text` | `app/client/html/htmlview.h:35` | agree qwen+sonnet: lays text out in lines of items (asserts 'maxlength > 0', 'cptr_in') |
+| 3 | `Draw_Block` | `app/client/html/htmlview.h:37` | agree qwen+sonnet: the background (BackgroundPointer image tiles or BackgroundColorref) and the visible items |
+| 3 | `Draw_Item` | `app/client/html/htmlview.h:38` | agree qwen+sonnet: by its Type: Text (wrapped TextOut), HR / Table / Cell (bevels), LI (a filled box), Image |
+| 3 | `Hit_Test` | `app/client/html/htmlview.h:40` | agree qwen+sonnet: the item under x, y: its index, its href (type 2) or none (1) |
+| 3 | `Get_Title` | `app/client/html/htmlview.h:45` | agree qwen+sonnet: the first block's 'Title' attribute, else "" |
+| 3 | `Loader` | `app/client/html/htmlview.h:54` | agree qwen+sonnet: Set_Loader |
+| 3 | `Blocks` | `app/client/html/htmlview.h:55` | agree qwen+sonnet: owned (Clear deletes them) |
+| 3 | `Images` | `app/client/html/htmlview.h:57` | agree qwen+sonnet: Find_Image |
+| 3 | `ScrollX` | `app/client/html/htmlview.h:60` | agree qwen+sonnet: Render's first argument (also given to the first block's Set_X); zeroed by Clear |
+| 3 | `ScrollY` | `app/client/html/htmlview.h:61` | agree qwen+sonnet: Render's second argument; zeroed by Clear |
 | 3 | `Height` | `app/client/html/image/gifload.cpp:63` | agree qwen+sonnet; was palette_bits: global color-table size exponent from the GIF descriptor |
 | 3 | `Build_Pixel` | `app/client/html/image/gifload.h:7` | agree qwen+sonnet: a pixel of surface's format (Build_Hicolor_Pixel with the surface's own shifts for 2 bytes per pixel, 0x00RRGGBB for 3 / 4); Set_Data's palette |
 | 3 | `HtmlGifImageClass` | `app/client/html/image/gifload.h:13` | agree qwen+sonnet: gifload.cpp's image ('GIF87a'; 'image/gif' links) |
