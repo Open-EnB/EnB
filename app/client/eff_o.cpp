@@ -240,7 +240,7 @@ void EffectClass::Unknown_0C(unsigned duration)
 		StartLink->Unknown_0C(duration);
 	}
 }
-
+void EffectClass::Unknown_6E6F90(unsigned duration) { if (CycleTime == 0 || duration == (unsigned)-1) { Duration = duration; } else if (duration == 0) { Duration = CycleTime; } else { Duration = (duration / CycleTime) * CycleTime; if (duration > Duration) { Duration += CycleTime; } } }	// 0x6E6F90
 // 0x6E6FE0
 void EffectClass::Unknown_6E6FE0()
 {
@@ -881,11 +881,11 @@ TrackingUnaryEffectClass::TrackingUnaryEffectClass(ClientClass *client, unsigned
 	Set_Flag(0x80, true);
 }
 
-// 0x6E9360
-Vector3 TrackingUnaryEffectClass::Unknown_08(const Vector3 &)
-{
-	return(SourceTransform.Get_Translation());
-}
+// (0x6E9360, slot +0x08, is inline: eff_o.h)
+
+
+
+
 
 
 
