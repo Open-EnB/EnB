@@ -894,7 +894,7 @@ ShipState::ShipState(AdvancedPositionalUpdatePacketClass *packet)
 }
 
 
-// NOT EXACT: 0x710A20 order: the turn's spill to the stack (the client stores Unknown80 + Unknown50 once in a float slot and reloads it for Unknown4C)
+// NOT EXACT: 0x710A20 order (residue 3): the turn's spill to the stack (the client stores Unknown80 + Unknown50 once in a float slot and reloads it for Unknown4C); the tilt reads Row[2][1] through WW3D's Get_Y_Vector().Z (the client's fld before the product, N8)
 void ShipState::Tick()
 {
 	Transform.Translate_X(Speed);
@@ -934,7 +934,7 @@ void ShipState::Tick()
 		Unknown4C += Unknown80 + Unknown50;
 	}
 	if (Unknown88) {
-		float correction = Transform[2][1] / 2048.0f; Unknown8C = Unknown90 * Unknown8C - correction;
+		Unknown8C = Unknown90 * Unknown8C - Transform.Get_Y_Vector().Z / 2048.0f;
 		Transform.Rotate_X(Unknown8C);
 		if (fabs(Unknown8C) < 0.000001f) {
 			Unknown88 = false;
@@ -981,11 +981,11 @@ void ShipState::Reverse_Tick()
 	}
 	if (Unknown8C != 0.0f) {
 		Transform.Rotate_X(-Unknown8C);
-		Unknown8C = (Transform[2][1] * (1.0f / 2048.0f) + Unknown8C) / Unknown90;
+		Unknown8C = (Transform.Get_Y_Vector().Z * (1.0f / 2048.0f) + Unknown8C) / Unknown90;
 	}
 	if (Unknown98 != 0.0f) {
 		Transform.Rotate_Y(-Unknown98);
-		Unknown98 = (Unknown98 - Transform[2][0] * (1.0f / 2048.0f)) / Unknown9C;
+		Unknown98 = (Unknown98 - Transform.Get_X_Vector().Z * (1.0f / 2048.0f)) / Unknown9C;
 	}
 	if (Unknown48 || Unknown7C) {
 		float turn = Unknown80;
@@ -1665,10 +1665,10 @@ PlanetNode::PlanetNode(PlanetPositionalUpdatePacketClass *packet, ClientClass *c
 }
 
 
-// NOT EXACT: 0x713670 register (residue 6, rows 274/274; center / point declared before transform; Translate(Vector3(OrbitDist, 0, 0)) spends the budget so Rotate_Z(-angle) goes out of line (0x577940) as the client; left: x87 operand order in Rotate_Z)
+// NOT EXACT: 0x713670 register (residue 6, rows 274/274; dt from the signed difference (time is unsigned: the client's fild dword); center / point declared before transform; Translate(Vector3(OrbitDist, 0, 0)) spends the budget so Rotate_Z(-angle) goes out of line (0x577940) as the client; left: x87 operand order in Rotate_Z)
 void PlanetNode::Get_State(unsigned int time, Vector3 *position, Quaternion *orientation, Vector3 *velocity, float *speed, Vector3 *rotrate, bool predict)
 {
-	float dt = (float)(time - Time);
+	float dt = (float)(int)(time - Time);	// NAME 2 builder: the time since the packet's TimeStamp
 	Vector3 center(0.0f, 0.0f, 0.0f);
 	Vector3 point(0.0f, 0.0f, 0.0f);
 	Matrix3D transform = Matrix3D::Identity;
@@ -1984,5 +1984,6 @@ void FormationNode::Get_State(unsigned int time, Vector3 *position, Quaternion *
 **	Every function of the window is written; the not-exact ones say why above them (docs/data/not-exact.md).
 **	Forms that mattered: WW's Equal_Within_Epsilon before Slerp, In_Place_Pre_Rotate_Z for the turn,
 **	`float turn = Unknown80; turn += Unknown50;`, WWMath::Min / Max for the speed, assignment (not
-**	initialisation) of returned Vectors where the client copies them, end_time (the parameter) in 0x7119B0.
+**	initialisation) of returned Vectors where the client copies them, end_time (the parameter) in 0x7119B0,
+**	Get_X / Get_Y_Vector().Z for the tilt corrections' Row[2][k] (0x710A20; identical in 0x711050).
 */

@@ -1,0 +1,115 @@
+HYPOTHESIS = ('N8 0x710A20 batch 1: lever 2 (D302): extrap.cpp\'s two devices removed (Set_Target_Speed, Negate_Float) '
+              'alone and together, what Tick and the file need without them; lever 3 (Westwood math types): the tilt\'s '
+              'Transform[2][1] read as WW3D\'s own accessor Get_Y_Vector().Z (Row[2][1]), with the reverse step\'s '
+              '* (1.0f / 2048.0f) form and the definition orders')
+FILE = 'app/client/extrap.cpp'
+SYMBOL = 'ShipState::Tick'
+ADDRESS = 0x710A20
+
+STS1 = '\t\tSet_Target_Speed(motion, *speed * 100.0f);\n'
+STS2 = '\tSet_Target_Speed(this, packet->SetSpeed * 100.0f);\n'
+NEG = 'Vector3(0.0f, 0.0f, Negate_Float(TractorSpeed))'
+TILT = '\t\tfloat correction = Transform[2][1] / 2048.0f; Unknown8C = Unknown90 * Unknown8C - correction;\n'
+
+
+def tilt(s):
+    return [(TILT, '\t\t' + s + '\n')]
+
+
+DEV1 = [(STS1, '\t\tmotion->Unknown3C = *speed * 100.0f;\n'), (STS2, '\tUnknown3C = packet->SetSpeed * 100.0f;\n')]
+DEV2 = [(NEG, 'Vector3(0.0f, 0.0f, -TractorSpeed)')]
+
+FORMS = {
+    'd1_no_settarget': DEV1,
+    'd2_no_negate': DEV2,
+    'd3_no_devices': DEV1 + DEV2,
+    't1_gy_corr': tilt('float correction = Transform.Get_Y_Vector().Z / 2048.0f; Unknown8C = Unknown90 * Unknown8C - correction;'),
+    't2_gy_inline': tilt('Unknown8C = Unknown90 * Unknown8C - Transform.Get_Y_Vector().Z / 2048.0f;'),
+    't3_gy_mulk': tilt('Unknown8C = Unknown90 * Unknown8C - Transform.Get_Y_Vector().Z * (1.0f / 2048.0f);'),
+    't4_gy_corr_mulk': tilt('float correction = Transform.Get_Y_Vector().Z * (1.0f / 2048.0f); Unknown8C = Unknown90 * Unknown8C - correction;'),
+    't5_gy_swap': tilt('Unknown8C = Unknown8C * Unknown90 - Transform.Get_Y_Vector().Z / 2048.0f;'),
+    't6_gy_idx': tilt('Unknown8C = Unknown90 * Unknown8C - Transform.Get_Y_Vector()[2] / 2048.0f;'),
+    't7_gy_local': tilt('Vector3 y_axis = Transform.Get_Y_Vector(); Unknown8C = Unknown90 * Unknown8C - y_axis.Z / 2048.0f;'),
+    't8_gy_out': tilt('Vector3 y_axis; Transform.Get_Y_Vector(&y_axis); Unknown8C = Unknown90 * Unknown8C - y_axis.Z / 2048.0f;'),
+    't9_rev_form': tilt('Unknown8C = Unknown90 * Unknown8C - Transform[2][1] * (1.0f / 2048.0f);'),
+    't10_gy_neg_add': tilt('Unknown8C = Unknown90 * Unknown8C + (-1.0f / 2048.0f) * Transform.Get_Y_Vector().Z;'),
+}
+HYPOTHESIS = ('N8 0x710A20 batch 2, on batch 1\'s tilt (Get_Y_Vector().Z, res 3 = the turn only): the coordinator\'s '
+              'N6 lever (a computation the client repeats, written once as a file-scope inline helper with by-value '
+              'parameters: the inlined parameter copy is memory-homed): the turn sum Unknown80 + Unknown50 used at '
+              'the rotation and the heading; and Reverse_Tick\'s two Transform[2][k] reads as Get_X / Get_Y_Vector().Z '
+              '(the same accessor at the sibling, its pair kept?)')
+FILE = 'app/client/extrap.cpp'
+SYMBOL = 'ShipState::Tick'
+ADDRESS = 0x710A20
+
+TILT = '\t\tfloat correction = Transform[2][1] / 2048.0f; Unknown8C = Unknown90 * Unknown8C - correction;\n'
+TILT2 = '\t\tUnknown8C = Unknown90 * Unknown8C - Transform.Get_Y_Vector().Z / 2048.0f;\n'
+HEAD = '\n// NOT EXACT: 0x710A20 order'
+TURN = ('\t\tTransform.In_Place_Pre_Rotate_Z(Unknown80 + Unknown50);\n'
+        '\t\tUnknown4C += Unknown80 + Unknown50;\n')
+REV1 = '\t\tUnknown8C = (Transform[2][1] * (1.0f / 2048.0f) + Unknown8C) / Unknown90;\n'
+REV2 = '\t\tUnknown98 = (Unknown98 - Transform[2][0] * (1.0f / 2048.0f)) / Unknown9C;\n'
+
+ADD = '\nstatic inline float Add_Angles(float a, float b) { return(a + b); }\n'
+ADDREF = '\nstatic inline float Add_Angles(const float &a, const float &b) { return(a + b); }\n'
+ROT = '\nstatic inline void Turn(Matrix3D &m, float angle) { m.In_Place_Pre_Rotate_Z(angle); }\n'
+HEADING = '\nstatic inline void Add_Heading(float &heading, float angle) { heading += angle; }\n'
+
+
+def f(*extra):
+    return [(TILT, TILT2)] + list(extra)
+
+
+FORMS = {
+    'a_tilt': f(),
+    'b_add_twice': f((HEAD, ADD + HEAD), (TURN, '\t\tTransform.In_Place_Pre_Rotate_Z(Add_Angles(Unknown80, Unknown50));\n'
+                                                '\t\tUnknown4C += Add_Angles(Unknown80, Unknown50);\n')),
+    'c_add_once': f((HEAD, ADD + HEAD), (TURN, '\t\tfloat turn = Add_Angles(Unknown80, Unknown50);\n'
+                                               '\t\tTransform.In_Place_Pre_Rotate_Z(turn); Unknown4C += turn;\n')),
+    'd_addref_twice': f((HEAD, ADDREF + HEAD), (TURN, '\t\tTransform.In_Place_Pre_Rotate_Z(Add_Angles(Unknown80, Unknown50));\n'
+                                                      '\t\tUnknown4C += Add_Angles(Unknown80, Unknown50);\n')),
+    'e_heading': f((HEAD, HEADING + HEAD), (TURN, '\t\tTransform.In_Place_Pre_Rotate_Z(Unknown80 + Unknown50);\n'
+                                                  '\t\tAdd_Heading(Unknown4C, Unknown80 + Unknown50);\n')),
+    'f_rot_heading': f((HEAD, ROT + HEADING + HEAD), (TURN, '\t\tTurn(Transform, Unknown80 + Unknown50);\n'
+                                                            '\t\tAdd_Heading(Unknown4C, Unknown80 + Unknown50);\n')),
+    'g_rev_gv': f((REV1, '\t\tUnknown8C = (Transform.Get_Y_Vector().Z * (1.0f / 2048.0f) + Unknown8C) / Unknown90;\n'),
+                  (REV2, '\t\tUnknown98 = (Unknown98 - Transform.Get_X_Vector().Z * (1.0f / 2048.0f)) / Unknown9C;\n')),
+    'h_rev_gv_div': f((REV1, '\t\tUnknown8C = (Transform.Get_Y_Vector().Z / 2048.0f + Unknown8C) / Unknown90;\n'),
+                      (REV2, '\t\tUnknown98 = (Unknown98 - Transform.Get_X_Vector().Z / 2048.0f) / Unknown9C;\n')),
+}
+HYPOTHESIS = ('N8 0x710A20 batch 3, on the tree\'s Get_Y_Vector tilt (res 3 = the turn): the client\'s turn is a '
+              'memory-homed float (fst [esp+4], the first use forwarded, the heading reloads it); one function-scope '
+              'float reused for the heading difference, the turn and / or the tilt difference (a variable with '
+              'definitions in several blocks is not kept on the FPU stack); lines kept')
+FILE = 'app/client/extrap.cpp'
+SYMBOL = 'ShipState::Tick'
+ADDRESS = 0x710A20
+
+TOP = 'void ShipState::Tick()\n{\n\tTransform.Translate_X(Speed);\n'
+D1 = '\t\tfloat diff = Unknown54 - Unknown4C;\n'
+TURN = ('\t\tTransform.In_Place_Pre_Rotate_Z(Unknown80 + Unknown50);\n'
+        '\t\tUnknown4C += Unknown80 + Unknown50;\n')
+D2 = '\t\tfloat diff = Unknown64 - CurrentTilt;\n'
+
+
+def top(decl):
+    return (TOP, 'void ShipState::Tick()\n{\n\t' + decl + ' Transform.Translate_X(Speed);\n')
+
+
+def turn(name):
+    return (TURN, '\t\t' + name + ' = Unknown80 + Unknown50;\n'
+            '\t\tTransform.In_Place_Pre_Rotate_Z(' + name + '); Unknown4C += ' + name + ';\n')
+
+
+FORMS = {
+    'r1_all3': [top('float diff;'), (D1, '\t\tdiff = Unknown54 - Unknown4C;\n'), turn('diff'),
+                (D2, '\t\tdiff = Unknown64 - CurrentTilt;\n')],
+    'r2_head_turn': [top('float diff;'), (D1, '\t\tdiff = Unknown54 - Unknown4C;\n'), turn('diff')],
+    'r3_turn_tilt': [top('float diff;'), turn('diff'), (D2, '\t\tdiff = Unknown64 - CurrentTilt;\n')],
+    'r4_turn_top': [top('float turn;'), turn('turn')],
+    'r5_all3_angle': [top('float angle;'), (D1, '\t\tangle = Unknown54 - Unknown4C;\n'.replace('angle', 'angle')),
+                      turn('angle'), (D2, '\t\tangle = Unknown64 - CurrentTilt;\n')],
+}
+FORMS['r5_all3_angle'] = None
+del FORMS['r5_all3_angle']
