@@ -1,0 +1,671 @@
+{
+  "claim": 467,
+  "address": "0x5B3E00",
+  "model": "gpt-6.2-astra",
+  "accountable": "vessellaj",
+  "source": "app/client/ui_manu.cpp",
+  "baseline": "a13bc24e15a912fbb0713714e0514121e2f2ad8a",
+  "baseline_source_sha256": "f7c3857809be6293f35800cf2752049746c47ca150ae14e7ecfda90e52fd0472",
+  "retail_sha256": "249f852496f341c00361be95b66e7c0becc2c39e7cba026f9227e38b602651c4",
+  "prior_forms": 94,
+  "new_experimental_forms": 7,
+  "experimental_form_cap": 10,
+  "replay": "Start with the named baseline file. For each record use its parent source, apply its line edits from last to first (zero-based line start and number removed), then check the entire source SHA-256.",
+  "records": [
+    {
+      "id": "control",
+      "parent": "baseline",
+      "stage": "control",
+      "source_sha256": "f7c3857809be6293f35800cf2752049746c47ca150ae14e7ecfda90e52fd0472",
+      "edits": [],
+      "hypothesis": "Unchanged master control to determine all stack homes, bound raw differences and existing sibling pairs.",
+      "compiler_invocations": 1,
+      "body_bytes": [
+        913,
+        1000
+      ],
+      "instructions": 284,
+      "differing_rows": 123,
+      "raw_differing_rows": 154,
+      "frame": "0x48",
+      "file_address_gains": [],
+      "file_address_losses": []
+    },
+    {
+      "id": "typed-all",
+      "parent": "control",
+      "stage": "experiment",
+      "source_sha256": "4788b466a02c2c864e80a26d076f0592fdec2fb179500660edd07338982b46a6",
+      "edits": [
+        {
+          "start": 1073,
+          "remove": 2,
+          "insert": [
+            "\t\tDeltaPrimaryCategoryClass *level1 = ((const UIManuCategoriesClass *)tree)->Get_Item(a);\n",
+            "\t\tint count = level1->Categories.Get_Size();\n"
+          ]
+        },
+        {
+          "start": 1088,
+          "remove": 2,
+          "insert": [
+            "\t\tItemCategoryData *level2 = ((const UIManuCategoriesClass *)tree)->Get_Item(a)->Categories.Get_Item(b);\n",
+            "\t\tint count = level2->Subcategories.Get_Size();\n"
+          ]
+        },
+        {
+          "start": 1103,
+          "remove": 2,
+          "insert": [
+            "\t\tItemSubcategoryData *item = ((const UIManuCategoriesClass *)tree)->Get_Item(a)->Categories.Get_Item(b)->Subcategories.Get_Item(c);\n",
+            "\t\tint count3 = item->Get_Size();\n"
+          ]
+        },
+        {
+          "start": 1106,
+          "remove": 1,
+          "insert": [
+            "\t\t\tif (item->Visible.Get_Value()) {\n"
+          ]
+        },
+        {
+          "start": 1125,
+          "remove": 1,
+          "insert": [
+            "\tint count = categories->Get_Size();\n"
+          ]
+        },
+        {
+          "start": 1151,
+          "remove": 1,
+          "insert": [
+            "\tcount = categories->Get_Item(Unknown0B80[0])->Categories.Get_Size();\n"
+          ]
+        },
+        {
+          "start": 1176,
+          "remove": 1,
+          "insert": [
+            "\tcount = categories->Get_Item(Unknown0B80[0])->Categories.Get_Item(Unknown0B80[1])->Subcategories.Get_Size();\n"
+          ]
+        }
+      ],
+      "hypothesis": "Use the real typed category arrays, their Get_Size counts and the item Visible getter in all three emptiness helpers and the caller. The original client calls the leaf Items.size out of line only at the last inlined test. The three-stage walk and its repeated visible check remain the same.",
+      "compiler_invocations": 1,
+      "body_bytes": [
+        913,
+        1000
+      ],
+      "instructions": 284,
+      "differing_rows": 123,
+      "raw_differing_rows": 154,
+      "frame": "0x48",
+      "file_address_gains": [],
+      "file_address_losses": []
+    },
+    {
+      "id": "reread-leaf",
+      "parent": "typed-all",
+      "stage": "experiment",
+      "source_sha256": "47fd4ee8bbff6b2d13b51893e7eff102e90bf2c8911e044e70e4126875e4d17d",
+      "edits": [
+        {
+          "start": 1103,
+          "remove": 2,
+          "insert": [
+            "\t\tint count3 = ((const UIManuCategoriesClass *)tree)->Get_Item(a)->Categories.Get_Item(b)->Subcategories.Get_Item(c)->Get_Size();\n",
+            "\n"
+          ]
+        },
+        {
+          "start": 1106,
+          "remove": 1,
+          "insert": [
+            "\t\t\tif (((const UIManuCategoriesClass *)tree)->Get_Item(a)->Categories.Get_Item(b)->Subcategories.Get_Item(c)->Visible.Get_Value()) {\n"
+          ]
+        }
+      ],
+      "hypothesis": "At 0x5B4108 retail repeats the complete walk after the vector size call and reads Visible at +0x230. Express the two underlying field uses directly so that the inliner sees both live chains instead of keeping one item pointer local, while a standalone inlined size can still coalesce them.",
+      "compiler_invocations": 1,
+      "body_bytes": [
+        1000,
+        1000
+      ],
+      "instructions": 302,
+      "differing_rows": 0,
+      "raw_differing_rows": 23,
+      "frame": "0x48",
+      "file_address_gains": [],
+      "file_address_losses": []
+    },
+    {
+      "id": "array-find",
+      "parent": "reread-leaf",
+      "stage": "experiment",
+      "source_sha256": "99f48a08b22a490a4f2b5c11cdaa94840e6c3b2d107c965a797a75a43a578cd7",
+      "edits": [
+        {
+          "start": 1118,
+          "remove": 1,
+          "insert": [
+            "\tconst DeltaItemArrayClass<DeltaPrimaryCategoryClass> *categories = Find_Valid<DeltaItemArrayClass<DeltaPrimaryCategoryClass> >(TargetAuxData, \"PrimaryCategories\");\t// NAME 2 builder: the 'PrimaryCategories' field, when set\n"
+          ]
+        }
+      ],
+      "hypothesis": "The call at 0x5B3E23 resolves to Find for DeltaItemArrayClass<DeltaPrimaryCategoryClass> at 0x5467F0. Bind Find_Valid to that real root array type and inspect both CALL resolution and allocation of the two swapped stack homes.",
+      "compiler_invocations": 1,
+      "body_bytes": [
+        1000,
+        1000
+      ],
+      "instructions": 302,
+      "differing_rows": 0,
+      "raw_differing_rows": 23,
+      "frame": "0x48",
+      "file_address_gains": [],
+      "file_address_losses": []
+    },
+    {
+      "id": "shared-index",
+      "parent": "array-find",
+      "stage": "experiment",
+      "source_sha256": "9be321349d57677f373594271f77d525f4df7b9e332ffc27b747cb6fc56a47d8",
+      "edits": [
+        {
+          "start": 1123,
+          "remove": 1,
+          "insert": [
+            "\tint i; int found = 0;\n"
+          ]
+        },
+        {
+          "start": 1126,
+          "remove": 2,
+          "insert": [
+            "\tfor (i = 0; i < count; i++) {\n",
+            "\t\tif (!Is_Category_Empty(tree, i)) {\n"
+          ]
+        },
+        {
+          "start": 1129,
+          "remove": 1,
+          "insert": [
+            "\t\t\tpick = i;\n"
+          ]
+        },
+        {
+          "start": 1155,
+          "remove": 2,
+          "insert": [
+            "\tfor (i = 0; i < count; i++) {\n",
+            "\t\tif (!Is_Subcategory_Empty(tree, Unknown0B80[0], i)) {\n"
+          ]
+        },
+        {
+          "start": 1158,
+          "remove": 1,
+          "insert": [
+            "\t\t\tpick = i;\n"
+          ]
+        },
+        {
+          "start": 1180,
+          "remove": 3,
+          "insert": [
+            "\tfor (i = 0; i < count; i++) {\n",
+            "\t\tif (!Unknown_5B3D70(tree, Unknown0B80[0], Unknown0B80[1], i)) {\n",
+            "\t\t\tpick = i;\n"
+          ]
+        }
+      ],
+      "hypothesis": "The first and third scans both use the same retail stack home at +0x18, while the selected member at +0x1C can later share the final filter bool. Use one scan counter declared before found and pick and assigned at the three loop heads.",
+      "compiler_invocations": 1,
+      "body_bytes": [
+        968,
+        1000
+      ],
+      "instructions": 290,
+      "differing_rows": 105,
+      "raw_differing_rows": 114,
+      "frame": "0x48",
+      "file_address_gains": [],
+      "file_address_losses": []
+    },
+    {
+      "id": "first-index",
+      "parent": "array-find",
+      "stage": "experiment",
+      "source_sha256": "eeafb7129af1972b1f272d1079029ac2f090978bc2fb9202f1832712770e98bc",
+      "edits": [
+        {
+          "start": 1123,
+          "remove": 1,
+          "insert": [
+            "\tint a = 0; int found = 0;\n"
+          ]
+        },
+        {
+          "start": 1126,
+          "remove": 1,
+          "insert": [
+            "\tfor (; a < count; a++) {\n"
+          ]
+        }
+      ],
+      "hypothesis": "Keep independent pass indices, since the shared-counter experiment changed the register map. Initialize the first index before found and pick, giving the actual index storage its first use before the retained pick. Test whether its home and the later reused inner count and third index move together.",
+      "compiler_invocations": 1,
+      "body_bytes": [
+        977,
+        1000
+      ],
+      "instructions": 295,
+      "differing_rows": 92,
+      "raw_differing_rows": 255,
+      "frame": "0x48",
+      "file_address_gains": [],
+      "file_address_losses": []
+    },
+    {
+      "id": "stage-scopes",
+      "parent": "array-find",
+      "stage": "experiment",
+      "source_sha256": "6a368aa78dc01d12374c4cf6e897008d538491dc0e05067a07cc4135ff85e2e3",
+      "edits": [
+        {
+          "start": 1123,
+          "remove": 1,
+          "insert": [
+            "\t{ int found = 0;\n"
+          ]
+        },
+        {
+          "start": 1147,
+          "remove": 1,
+          "insert": [
+            "\t} CurrentLevel = 1;\n"
+          ]
+        },
+        {
+          "start": 1149,
+          "remove": 3,
+          "insert": [
+            "\t{ int pick = -1;\n",
+            "\tint found = 0;\n",
+            "\tint count = categories->Get_Item(Unknown0B80[0])->Categories.Get_Size();\n"
+          ]
+        },
+        {
+          "start": 1172,
+          "remove": 1,
+          "insert": [
+            "\t} CurrentLevel = 2;\n"
+          ]
+        },
+        {
+          "start": 1174,
+          "remove": 3,
+          "insert": [
+            "\t{ int pick = -1;\n",
+            "\tint found = 0;\n",
+            "\tint count = categories->Get_Item(Unknown0B80[0])->Categories.Get_Item(Unknown0B80[1])->Subcategories.Get_Size();\n"
+          ]
+        },
+        {
+          "start": 1192,
+          "remove": 1,
+          "insert": [
+            "\t} CurrentLevel = 3;\n"
+          ]
+        }
+      ],
+      "hypothesis": "The three passes independently reset all selection state, and the final filter flag shares the native selection slot. Give each scan and its commit the lexical scope of its own count, picked index and number of visible entries, ending the scope before the next filter update.",
+      "compiler_invocations": 1,
+      "body_bytes": [
+        1000,
+        1000
+      ],
+      "instructions": 302,
+      "differing_rows": 0,
+      "raw_differing_rows": 37,
+      "frame": "0x48",
+      "file_address_gains": [],
+      "file_address_losses": []
+    },
+    {
+      "id": "stage-pick",
+      "parent": "array-find",
+      "stage": "experiment",
+      "source_sha256": "3437a2c51cd4418b6ea89dccbd09816ed64b6f211630f580456fe7cfb19bc1ee",
+      "edits": [
+        {
+          "start": 1124,
+          "remove": 2,
+          "insert": [
+            "\tint count; { int pick = -1;\n",
+            "\tcount = categories->Get_Size();\n"
+          ]
+        },
+        {
+          "start": 1147,
+          "remove": 1,
+          "insert": [
+            "\t} CurrentLevel = 1;\n"
+          ]
+        },
+        {
+          "start": 1149,
+          "remove": 1,
+          "insert": [
+            "\t{ int pick = -1;\n"
+          ]
+        },
+        {
+          "start": 1172,
+          "remove": 1,
+          "insert": [
+            "\t} CurrentLevel = 2;\n"
+          ]
+        },
+        {
+          "start": 1174,
+          "remove": 1,
+          "insert": [
+            "\t{ int pick = -1;\n"
+          ]
+        },
+        {
+          "start": 1192,
+          "remove": 1,
+          "insert": [
+            "\t} CurrentLevel = 3;\n"
+          ]
+        }
+      ],
+      "hypothesis": "The full stage scopes recovered the native slot for all three picks and the final filter boolean, but gave differing homes to found and count. Scope the selected index in each stage and retain the function-wide found and count lifetimes that used their native homes in the array-find form.",
+      "compiler_invocations": 1,
+      "body_bytes": [
+        1000,
+        1000
+      ],
+      "instructions": 302,
+      "differing_rows": 0,
+      "raw_differing_rows": 0,
+      "frame": "0x48",
+      "file_address_gains": [
+        "0x5b3e00"
+      ],
+      "file_address_losses": []
+    },
+    {
+      "id": "final-verified",
+      "parent": "stage-pick",
+      "stage": "same-token verification",
+      "source_sha256": "ff4df6cf14992a4a0eaeb739d9d2cb308022210a89d398bd408fa615fb5e0005",
+      "edits": [
+        {
+          "start": 1103,
+          "remove": 2,
+          "insert": [
+            "\t\tint count3 = ((const UIManuCategoriesClass *)tree)->Get_Item(a)->Categories.Get_Item(b)\n",
+            "\t\t\t->Subcategories.Get_Item(c)->Get_Size();\n"
+          ]
+        },
+        {
+          "start": 1106,
+          "remove": 1,
+          "insert": [
+            "\t\t\tif (((const UIManuCategoriesClass *)tree)->Get_Item(a)->Categories.Get_Item(b)\n",
+            "\t\t\t\t->Subcategories.Get_Item(c)->Visible.Get_Value()) {\n"
+          ]
+        },
+        {
+          "start": 1114,
+          "remove": 1,
+          "insert": [
+            "// 0x5B3E00: advance through the manufacturing category levels while each has a single visible choice.\n"
+          ]
+        },
+        {
+          "start": 1117,
+          "remove": 2,
+          "insert": [
+            "\tconst DeltaItemArrayClass<DeltaPrimaryCategoryClass> *categories =\n",
+            "\t\tFind_Valid<DeltaItemArrayClass<DeltaPrimaryCategoryClass> >(TargetAuxData, \"PrimaryCategories\");\t// NAME 2 builder: the 'PrimaryCategories' field, when set\n"
+          ]
+        },
+        {
+          "start": 1124,
+          "remove": 6,
+          "insert": [
+            "\tint count;\n",
+            "\t{\n",
+            "\t\tint pick = -1;\t// NAME 2 builder: the selected index at this level\n",
+            "\t\tcount = categories->Get_Size();\n",
+            "\t\tfor (int a = 0; a < count; a++) {\n",
+            "\t\t\tif (!Is_Category_Empty(tree, a)) {\n",
+            "\t\t\t\tfound++;\n",
+            "\t\t\t\tpick = a;\n",
+            "\t\t\t}\n"
+          ]
+        },
+        {
+          "start": 1131,
+          "remove": 0,
+          "insert": [
+            "\n",
+            "\t\tif (found == 0) {\n",
+            "\t\t\tUnknown0B80[0] = -2;\n",
+            "\t\t\treturn;\n",
+            "\t\t}\n",
+            "\t\tif (found != 1) {\n",
+            "\t\t\treturn;\n",
+            "\t\t}\n",
+            "\t\tCurrentLevel = 0;\n",
+            "\t\tUnknown_5B2BD0(true);\n",
+            "\t\tUnknown0B80[0] = pick;\n",
+            "\t\tUpdate_Category_Icon(0);\n"
+          ]
+        },
+        {
+          "start": 1132,
+          "remove": 0,
+          "insert": [
+            "\tCurrentLevel = 1;\n",
+            "\tUpdate_Filter_Buttons();\n",
+            "\t{\n",
+            "\t\tint pick = -1;\t// NAME 2 builder: the selected index at this level\n",
+            "\t\tfound = 0;\n",
+            "\t\tcount = categories->Get_Item(Unknown0B80[0])->Categories.Get_Size();\n",
+            "\n",
+            "\t\tfor (int b = 0; b < count; b++) {\n",
+            "\t\t\tif (!Is_Subcategory_Empty(tree, Unknown0B80[0], b)) {\n",
+            "\t\t\t\tfound++;\n",
+            "\t\t\t\tpick = b;\n",
+            "\t\t\t}\n",
+            "\t\t}\n"
+          ]
+        },
+        {
+          "start": 1134,
+          "remove": 0,
+          "insert": [
+            "\t\tif (found != 1) {\n",
+            "\t\t\treturn;\n",
+            "\t\t}\n",
+            "\t\tUnknown_5B2BD0(true);\n",
+            "\t\tUnknown0B80[1] = pick;\n",
+            "\t\tUpdate_Category_Icon(1);\n",
+            "\t}\n",
+            "\tCurrentLevel = 2;\n",
+            "\tUpdate_Filter_Buttons();\n",
+            "\t{\n",
+            "\t\tint pick = -1;\t// NAME 2 builder: the selected index at this level\n",
+            "\t\tfound = 0;\n",
+            "\t\tcount = categories->Get_Item(Unknown0B80[0])->Categories.Get_Item(Unknown0B80[1])\n",
+            "\t\t\t->Subcategories.Get_Size();\n"
+          ]
+        },
+        {
+          "start": 1136,
+          "remove": 3,
+          "insert": [
+            "\t\tfor (int c = 0; c < count; c++) {\n",
+            "\t\t\tif (!Unknown_5B3D70(tree, Unknown0B80[0], Unknown0B80[1], c)) {\n",
+            "\t\t\t\tpick = c;\n",
+            "\t\t\t\tfound++;\n",
+            "\t\t\t}\n",
+            "\t\t}\n",
+            "\t\tif (found != 1) {\n",
+            "\t\t\treturn;\n",
+            "\t\t}\n",
+            "\t\tUnknown_5B2BD0(true);\n",
+            "\t\tUnknown0B80[2] = pick;\n",
+            "\t\tUpdate_Category_Icon(2);\n"
+          ]
+        },
+        {
+          "start": 1140,
+          "remove": 53,
+          "insert": [
+            "\tCurrentLevel = 3;\n"
+          ]
+        },
+        {
+          "start": 1869,
+          "remove": 1,
+          "insert": [
+            "**\t0x5B4680, 0x5B4850, 0x5B4B10, 0x5B5320 and 0x5B67C0 compile but are not exact (see their NOT\n"
+          ]
+        }
+      ],
+      "hypothesis": "Token-identical final formatting. Delimit and indent the three selected-index scopes, keep following asserts on their original lines, tag the retained local names and replace obsolete mismatch comments.",
+      "compiler_invocations": 1,
+      "body_bytes": [
+        1000,
+        1000
+      ],
+      "instructions": 302,
+      "differing_rows": 0,
+      "raw_differing_rows": 0,
+      "frame": "0x48",
+      "file_address_gains": [
+        "0x5b3e00"
+      ],
+      "file_address_losses": []
+    },
+    {
+      "id": "coordinator-name-tags",
+      "parent": "final-verified",
+      "stage": "coordinator-verification",
+      "source_sha256": "a608cd5cd1030cf50753408f7b940d1b8bad9adadc5afe2e704ee1ef11003232",
+      "edits": [
+        {
+          "start": 1073,
+          "remove": 2,
+          "insert": [
+            "\t\tDeltaPrimaryCategoryClass *level1 = ((const UIManuCategoriesClass *)tree)->Get_Item(a);\t// NAME 2 builder: selected primary category\n",
+            "\t\tint count = level1->Categories.Get_Size();\t// NAME 2 builder: child category count\n"
+          ]
+        },
+        {
+          "start": 1088,
+          "remove": 2,
+          "insert": [
+            "\t\tItemCategoryData *level2 = ((const UIManuCategoriesClass *)tree)->Get_Item(a)->Categories.Get_Item(b);\t// NAME 2 builder: selected category\n",
+            "\t\tint count = level2->Subcategories.Get_Size();\t// NAME 2 builder: child subcategory count\n"
+          ]
+        },
+        {
+          "start": 1103,
+          "remove": 1,
+          "insert": [
+            "\t\tint count3 = ((const UIManuCategoriesClass *)tree)->Get_Item(a)->Categories.Get_Item(b)\t// NAME 2 builder: selected subcategory child count\n"
+          ]
+        },
+        {
+          "start": 1118,
+          "remove": 2,
+          "insert": [
+            "\tconst DeltaItemArrayClass<DeltaPrimaryCategoryClass> *categories =\t// NAME 2 builder: the 'PrimaryCategories' field, when set\n",
+            "\t\tFind_Valid<DeltaItemArrayClass<DeltaPrimaryCategoryClass> >(TargetAuxData, \"PrimaryCategories\");\n"
+          ]
+        },
+        {
+          "start": 1125,
+          "remove": 1,
+          "insert": [
+            "\tint count;\t// NAME 2 builder: number of entries at the current category level\n"
+          ]
+        },
+        {
+          "start": 1129,
+          "remove": 1,
+          "insert": [
+            "\t\tfor (int a = 0; a < count; a++) {\t// NAME 1 neutral [a]: existing primary-category scan index\n"
+          ]
+        },
+        {
+          "start": 1155,
+          "remove": 1,
+          "insert": [
+            "\t\tfor (int b = 0; b < count; b++) {\t// NAME 1 neutral [b]: existing category scan index\n"
+          ]
+        },
+        {
+          "start": 1179,
+          "remove": 1,
+          "insert": [
+            "\t\tfor (int c = 0; c < count; c++) {\t// NAME 1 neutral [c]: existing subcategory scan index\n"
+          ]
+        }
+      ],
+      "hypothesis": "Required declaration name tags only, verified through canonical full-app compilation.",
+      "body_bytes": [
+        1000,
+        1000
+      ],
+      "instructions": 302,
+      "differing_rows": 0,
+      "raw_differing_rows": 0,
+      "frame": "0x48",
+      "file_address_gains": [
+        "0x5b3e00"
+      ],
+      "file_address_losses": [],
+      "verification_revision": "6bb5989d5a43ccabbd879e93373d000e5a5c247b",
+      "compilation_method": "Canonical full-app builds, counted separately from isolated research"
+    }
+  ],
+  "findings": [
+    "Using the typed accessors alone retained every target byte from the baseline. Expressing the count and Visible reads with separate category traversals restored the third-pass vector::size call at 0x5B40FD and all 302 instruction shapes. The loop still tests item visibility for each child, as retail does.",
+    "The exact Find specialization at 0x5467F0 takes the real category-array type. With the proper call binding in place, 23 stack-displacement operands still differed.",
+    "Three separate selected-index lifetimes with shared count and found locals reproduced the retail stack slots. The third-stage selected index and the subsequent filter flag share the same home.",
+    "All previous file/address pairs were preserved. In 0x5B2BD0 the two vector::size relocation names changed to the real DeltaItem-pointer specialization at the same retail address, 0x4A58C0. Its code stayed exact; the other common procedure bodies apart from the target did not change."
+  ],
+  "verification": {
+    "unique_address_gain": [
+      "0x5B3E00"
+    ],
+    "unique_address_loss": [],
+    "body_bytes": 1000,
+    "instructions": 302,
+    "alignment_nops": 8,
+    "relocations": 14,
+    "exception_frame": false,
+    "first_claim_467_match_retained": "0x5B2FE0",
+    "matched_category_helpers": [
+      "0x5B3B90",
+      "0x5B3CA0",
+      "0x5B3D70"
+    ]
+  },
+  "isolated_research_compiler_invocations": 9,
+  "compiler_count_note": "Nine isolated builds: control, seven changed forms, final formatting verification. Canonical final name-tag verification is separate.",
+  "baseline_reconstruction": {
+    "tree_revision": "81f351ff113cb94285754b188e209297f967f45d",
+    "source_archive": "docs/attempts/5B2FE0/claim467-typed-category.json",
+    "record_id": "required-name-tag",
+    "source_sha256": "f7c3857809be6293f35800cf2752049746c47ca150ae14e7ecfda90e52fd0472",
+    "note": "This reconstructs the experimental a13 source without fetching an unmerged commit; other runtime sources and headers are unchanged between that tree and a13."
+  }
+}
