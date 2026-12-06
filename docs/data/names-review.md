@@ -10,8 +10,8 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 5 | the client names it (a string, RTTI, an assert, `__FILE__`, the thunk order) | 3816 | 644 |
 | 4 | unused | 0 | 0 |
 | 3 | two models agree, and the name follows the conventions | 6115 | 0 |
-| 2 | one namer's description of what it is or does | 10032 | 3072 |
-| 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 17137 | 4640 |
+| 2 | one namer's description of what it is or does | 10029 | 3072 |
+| 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 17132 | 4638 |
 
 ## For review (score 3 and below)
 
@@ -5067,7 +5067,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown24` | `app/client/sbaseview.cpp:269` | untagged neutral name |
 | 1 | `Unknown28` | `app/client/sbaseview.cpp:269` | untagged neutral name |
 | 1 | `Unknown_6A1180` | `app/client/sbaseview.cpp:284` | untagged neutral name |
-| 1 | `Unknown_Avatar_ID` | `app/client/sbaseview.cpp:290` | neutral: (D10), as ui_cpit.cpp's |
 | 1 | `Unknown_64CF90` | `app/client/sbaseview.cpp:300` | untagged neutral name |
 | 1 | `Unknown_639030` | `app/client/sbaseview.cpp:303` | untagged neutral name |
 | 1 | `Unknown_64CFF0` | `app/client/sbaseview.cpp:315` | untagged neutral name |
@@ -7034,7 +7033,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Select_Nearest_200` | `app/client/target_find.h:63` | neutral (D10) |
 | 1 | `Unknown_BE67BC` | `app/client/target_reticle.cpp:36` | untagged neutral name |
 | 1 | `Unknown_496AE0` | `app/client/target_reticle.cpp:88` | untagged neutral name |
-| 1 | `c` | `app/client/target_reticle.cpp:274` | neutral: a one-letter alias of Client |
 | 1 | `Unknown_7E6060` | `app/client/target_reticle.cpp:283` | untagged neutral name |
 | 1 | `Unknown_6D5B10` | `app/client/target_reticle.cpp:307` | untagged neutral name |
 | 1 | `Unknown_6D8650` | `app/client/target_reticle.cpp:308` | untagged neutral name |
@@ -8730,7 +8728,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown174` | `app/client/ui_cpit.cpp:366` | untagged neutral name |
 | 1 | `Unknown_497300` | `app/client/ui_cpit.cpp:370` | untagged neutral name |
 | 1 | `Unknown_28` | `app/client/ui_cpit.cpp:371` | untagged neutral name |
-| 1 | `Unknown_Player_ID` | `app/client/ui_cpit.cpp:386` | neutral: neutral (D10) |
 | 1 | `Unknown_BE5BD0` | `app/client/ui_cpit.cpp:395` | neutral (D10) |
 | 1 | `Unknown_582190` | `app/client/ui_cpit.cpp:446` | untagged neutral name |
 | 1 | `Unknown_584110` | `app/client/ui_cpit.cpp:449` | untagged neutral name |
@@ -8770,6 +8767,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `t` | `app/client/ui_cpit.cpp:1463` | neutral: the MinSpeed field, a filler |
 | 1 | `t` | `app/client/ui_cpit.cpp:1463` | neutral: parameter of t |
 | 1 | `Unknown_7BD980` | `app/client/ui_cpit.cpp:1616` | untagged neutral name |
+| 1 | `Get_Unknown1138` | `app/client/ui_cpit.cpp:1617` | untagged neutral name |
 | 1 | `Unknown_79B2B0` | `app/client/ui_cpit.cpp:1630` | untagged neutral name |
 | 1 | `t` | `app/client/ui_cpit.cpp:1743` | neutral: the IsAutoFollowing field, a filler |
 | 1 | `t` | `app/client/ui_cpit.cpp:1743` | neutral: parameter of t |
@@ -9290,7 +9288,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `key` | `app/client/ui_guild_list.h:25` | InterfaceMemberClass's |
 | 1 | `view` | `app/client/ui_guild_list.h:26` | neutral: parameter of Change_View |
 | 1 | `arg` | `app/client/ui_guild_list.h:26` | neutral: parameter of Change_View |
-| 1 | `Unknown_Avatar_ID` | `app/client/ui_hot_keys.cpp:24` | neutral: (D10), as ui_cpit.cpp's |
 | 1 | `ui_hot_keys.h` | `app/client/ui_hot_keys.h:4` | provisional header name for ui_hot_keys.cpp |
 | 1 | `Unknown_B802A0` | `app/client/ui_icon_change.cpp:15` | neutral (D10) |
 | 1 | `Unknown_496AE0` | `app/client/ui_icon_change.cpp:37` | untagged neutral name |
@@ -10586,7 +10583,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `unknown0B4` | `app/client/ui_petition_stuck.h:14` | neutral: parameter of PetitionStuckInterface |
 | 1 | `Unknown_A0` | `app/client/ui_petition_stuck.h:16` | neutral |
 | 1 | `Unknown0B4` | `app/client/ui_petition_stuck.h:18` | untagged neutral name |
-| 1 | `UIPing_Peek_Model` | `app/client/ui_ping.cpp:27` | neutral |
 | 1 | `Unknown0AC` | `app/client/ui_ping.cpp:39` | untagged neutral name |
 | 1 | `Unknown0B0` | `app/client/ui_ping.cpp:40` | untagged neutral name |
 | 1 | `Unknown0B4` | `app/client/ui_ping.cpp:41` | untagged neutral name |
@@ -12784,7 +12780,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Windows` | `app/client/ui_test.h:30` | what it holds |
 | 1 | `Files` | `app/client/ui_test.h:31` | what it holds |
 | 1 | `Unknown_B8BE98` | `app/client/ui_trade.cpp:61` | neutral (D10) |
-| 1 | `Get_Slider_Value` | `app/client/ui_trade.cpp:65` | neutral (D10) |
 | 1 | `Unknown34` | `app/client/ui_trade.cpp:66` | untagged neutral name |
 | 1 | `Unknown_5896C0` | `app/client/ui_trade.cpp:66` | untagged neutral name |
 | 1 | `Unknown174` | `app/client/ui_trade.cpp:66` | untagged neutral name |
@@ -20150,7 +20145,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `Find_NPC` | `app/client/sbase_info.h:106` | what it does |
 | 2 | `Type` | `app/client/sbase_info.h:108` | the assert's 'room_type' |
 | 2 | `NPCs` | `app/client/sbase_info.h:122` | the assert's 'npc' |
-| 2 | `client` | `app/client/sbaseview.cpp:290` | builder: parameter of Unknown_Avatar_ID |
 | 2 | `client` | `app/client/sbaseview.cpp:407` | builder: the space client (As_Space_Client) |
 | 2 | `model` | `app/client/sbaseview.cpp:490` | builder: the model taken out of its scene |
 | 2 | `client` | `app/client/sbaseview.cpp:1075` | builder: the space client (As_Space_Client) |
@@ -21237,7 +21231,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `Rows` | `app/client/ui_commands.h:50` | what they are |
 | 2 | `view` | `app/client/ui_cpit.cpp:284` | builder: the cockpit's main view |
 | 2 | `sclient` | `app/client/ui_cpit.cpp:300` | builder: the space client (As_Space_Client) |
-| 2 | `client` | `app/client/ui_cpit.cpp:386` | builder: parameter of Unknown_Player_ID |
 | 2 | `loading` | `app/client/ui_cpit.cpp:1071` | builder: the space client's LoadingView |
 | 2 | `choice` | `app/client/ui_cpit.cpp:1102` | builder |
 | 2 | `cpit` | `app/client/ui_cpit.cpp:1251` | builder: parameter of avatar |
@@ -21473,7 +21466,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `Set_Quadrant_Damage` | `app/client/ui_hdamg.h:47` | builder: what it does |
 | 2 | `index` | `app/client/ui_hdamg.h:47` | builder: parameter of Set_Quadrant_Damage |
 | 2 | `damage` | `app/client/ui_hdamg.h:47` | builder: parameter of Set_Quadrant_Damage |
-| 2 | `client` | `app/client/ui_hot_keys.cpp:24` | builder: parameter of Unknown_Avatar_ID |
 | 2 | `client` | `app/client/ui_hot_keys.h:17` | builder: parameter of HotKeysInterface |
 | 2 | `Process_Input` | `app/client/ui_hot_keys.h:19` | d24: InterfaceMemberClass's / override of the NAME 5 virtual |
 | 2 | `ui_icon_change.h` | `app/client/ui_icon_change.h:3` | builder; was unknown_59dea0.h: by convention from its class IconChangeInterface (thunk order) and its place in retail's object order (between ui_hot_keys and ui_interrupt) |
@@ -22513,11 +22505,11 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `layer` | `app/client/ui_test.h:22` | builder: parameter of TestInterfaceClass |
 | 2 | `Activate` | `app/client/ui_test.h:25` | d24: override of the NAME 5 virtual |
 | 2 | `Process_Input` | `app/client/ui_test.h:28` | d24: override of the NAME 5 virtual |
-| 2 | `slider` | `app/client/ui_trade.cpp:65` | builder: parameter of Get_Slider_Value |
 | 2 | `proxy` | `app/client/ui_trade.cpp:173` | builder |
 | 2 | `button` | `app/client/ui_trade.cpp:201` | builder |
 | 2 | `cargo` | `app/client/ui_trade.cpp:273` | builder |
 | 2 | `window` | `app/client/ui_trade.cpp:291` | builder |
+| 2 | `value` | `app/client/ui_trade.cpp:300` | builder: the slider's position, set back after the refilter |
 | 2 | `item` | `app/client/ui_trade.cpp:315` | builder: the slot's item template |
 | 2 | `aux` | `app/client/ui_trade.cpp:692` | builder |
 | 2 | `money` | `app/client/ui_trade.cpp:695` | builder |

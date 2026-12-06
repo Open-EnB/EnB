@@ -297,7 +297,7 @@ void TradeInterface::Update_Render()
 	}
 	if (RebuildFrames > 0 || (cargo && cargo->Unknown_59FE10()->Unknown_18())) {
 		InvDataClass *inv = Unknown_59FE10();
-		float value = Slider->Get_Value();
+		float value = Slider->Get_Value();	// NAME 2 builder: the slider's position, set back after the refilter
 		if (SelectedCategory == -3) {
 			Show_Buy_Back();
 		} else {
