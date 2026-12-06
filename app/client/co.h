@@ -154,8 +154,8 @@ enum ObjectTypeEnum	// NAME 2 builder: what it lists
 	OBJECT_TYPE_BUILDING = 24,	// NAME 2 builder: 'g_build.tga'
 	OBJECT_TYPE_HULK = 25,	// NAME 2 builder: HulkAuxDataClass in 0x6F6000, 'g_dead.tga'
 	OBJECT_TYPE_MINE = 27,	// NAME 2 builder: 'g_mine.tga'
-	OBJECT_TYPE_UNKNOWN_28 = 28,	// NAME 1 neutral: the value 0x6F5DC0 tests
-	OBJECT_TYPE_UNKNOWN_29 = 29,	// NAME 1 neutral: the value 0x6F5D90 tests
+	OBJECT_TYPE_TURRET = 28,	// NAME 2 builder: attached, it turns its parent's bone toward SET_TARGET's target (Is_Turret)
+	OBJECT_TYPE_UNKNOWN_29 = 29,	// NAME 1 neutral: an attached part, the other value 0x6F5D90 tests
 	OBJECT_TYPE_UNKNOWN_33 = 33,	// NAME 1 neutral: the value 0x70B3D0 tests
 	OBJECT_TYPE_RESOURCE = 34,	// NAME 2 builder: 'g_resrce.tga'
 	OBJECT_TYPE_DRONE = 35,	// NAME 2 builder: 'g_drone.tga'
@@ -198,7 +198,7 @@ public:
 	bool Unknown_6FFC80(std::string &text);				// 0x6FFC80 (co.cpp; 0x6FF7A0 when Owner, Name, Rank or Title changed)  // NAME 1 [text]: passed on to 0x6FF7A0
 	void Get_Display_Name(std::string &text);				// 0x6FF7A0 (co.cpp, not rebuilt)  // NAME 3 agree qwen+sonnet [text 1 neutral]; was Unknown_6FF7A0: neutral
 	RenderObjClass *Get_Render_Object();					// 0x6F3BC0 (co.cpp; cpacket.cpp's DECAL 16 releases the model it returns)  // NAME 5: thunk order probable, binary.md 5.11
-	bool Unknown_6F5DC0();								// 0x6F5DC0 (co.cpp; cpacket.cpp's SET_TARGET 25 tests it)
+	bool Is_Turret();								// 0x6F5DC0 (co.cpp; cpacket.cpp's SET_TARGET 25 tests it)  // NAME 5 thunk probable; was Unknown_6F5DC0: what type 28 does (OT's survey)
 	void Set_Decal_Name(std::string name) { DecalName = name; }	// 0x736140 (out of line in cpacket.cpp's object, after NAME_DECAL 178, its only caller)  // NAME 2: what it does
 	std::string Get_Decal_Name() { return(DecalName); }	// 0x5D1F60 (out of line in ui_pda_equip.cpp's object, after 0x5D1CA0, its only caller)  // NAME 2: Set_Decal_Name's pair
 	void Unknown_6FEF70(SubPartsPacket *packet);		// 0x6FEF70 (cpacket.cpp's SUBPARTS 180): the sub parts' legos on the +0xB4 object  // NAME 1 [packet]: the handler's packet
@@ -244,7 +244,7 @@ public:
 	bool Unknown_6F5D30();
 	bool Unknown_6F5D50();
 	bool Unknown_6F5D70();
-	bool Unknown_6F5D90();
+	bool Is_Attachment();	// NAME 5 thunk probable; was Unknown_6F5D90: MainViewClass leaves both types out of the scene (OT's survey)
 	bool Is_Decoration();	// NAME 5 thunk probable; was Unknown_6F5DE0: the name was picked from the type's icon or aux root, chance 0.001
 	bool Is_Manufacturing_Lab() const;	// NAME 5 thunk probable; was Unknown_6F5E00: the name was picked from the type's icon or aux root, chance 0.0004
 	bool Is_Harvestable();								// 0x6F5E20 (Type == 38)  // NAME 5 thunk probable; was Unknown_6F5E20: chance 0.004 (SL, run 2026-12-04); bool: the name hits only so, and the caller tests al

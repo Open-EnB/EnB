@@ -886,7 +886,7 @@ bool SetTargetPacketClass::Process_Packet(void *instance)
 	SpaceClientClass *sclient = (SpaceClientClass *)instance;
 	ClientObjectClass *target = sclient->Find_Object(TargetID);
 	ClientObjectClass *object = sclient->Find_Object(Unknown10);
-	if (Unknown10 != -1 && object && object->Unknown_6F5DC0()) {
+	if (Unknown10 != -1 && object && object->Is_Turret()) {
 		((Unknown70E5A0Class *)object)->Set_Target(TargetID);
 	}
 	return(true);

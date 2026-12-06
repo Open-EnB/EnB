@@ -141,7 +141,7 @@ GutterColorsClass Unknown_70B0A0(SpaceClientClass *client, ClientObjectClass *ob
 
 bool Unknown_70B3D0(ClientObjectClass *object)	// NAME 1 [Unknown_70B3D0]: false for the seven object types Neutral skips (0x7C4940's caller)
 {
-	switch (object->Type) { case OBJECT_TYPE_NPC: case OBJECT_TYPE_PC: case OBJECT_TYPE_CAPITAL: case OBJECT_TYPE_GATE: case OBJECT_TYPE_STARBASE: case OBJECT_TYPE_UNKNOWN_28: case OBJECT_TYPE_UNKNOWN_33: return(false); }
+	switch (object->Type) { case OBJECT_TYPE_NPC: case OBJECT_TYPE_PC: case OBJECT_TYPE_CAPITAL: case OBJECT_TYPE_GATE: case OBJECT_TYPE_STARBASE: case OBJECT_TYPE_TURRET: case OBJECT_TYPE_UNKNOWN_33: return(false); }
 	return(true);
 }
 

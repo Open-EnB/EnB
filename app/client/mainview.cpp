@@ -2244,7 +2244,7 @@ void MainViewClass::Add_Object(ClientObjectClass *object)
 	RenderObjClass *model = object->RenderObject;
 	if (model) {
 		model->Set_User_Data(object);
-		if (!object->Unknown_6F5D90()) model->Add(Unknown_64());
+		if (!object->Is_Attachment()) model->Add(Unknown_64());
 		model->Set_Transform(Matrix3D(true));
 	}
 }
@@ -2261,7 +2261,7 @@ void MainViewClass::Remove_Object(ClientObjectClass *object)
 		G_ASSERT(object);
 		return;
 	}
-	if (object->RenderObject && !object->Unknown_6F5D90()) object->RenderObject->Remove();
+	if (object->RenderObject && !object->Is_Attachment()) object->RenderObject->Remove();
 }
 
 int MainViewClass::Unknown_514400()

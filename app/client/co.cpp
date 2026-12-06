@@ -1158,10 +1158,10 @@ bool ClientObjectClass::Unknown_6F5D50() { if (Type == OBJECT_TYPE_UNKNOWN_23) r
 bool ClientObjectClass::Unknown_6F5D70() { if (Type == OBJECT_TYPE_BUILDING) return(true); return(false); }  // NAME 1 neutral: a type test
 
 // 0x6F5D90
-bool ClientObjectClass::Unknown_6F5D90()
+bool ClientObjectClass::Is_Attachment()
 {
 	switch (Type) {
-		case OBJECT_TYPE_UNKNOWN_28:
+		case OBJECT_TYPE_TURRET:
 			return(true);
 		case OBJECT_TYPE_UNKNOWN_29:
 			return(true);
@@ -1170,7 +1170,7 @@ bool ClientObjectClass::Unknown_6F5D90()
 }
 
 // 0x6F5DC0
-bool ClientObjectClass::Unknown_6F5DC0() { if (Type == OBJECT_TYPE_UNKNOWN_28) return(true); return(false); }  // NAME 1 neutral: a type test
+bool ClientObjectClass::Is_Turret() { if (Type == OBJECT_TYPE_TURRET) return(true); return(false); }  // NAME 5 thunk probable: the declaration's
 // 0x6F5DE0
 bool ClientObjectClass::Is_Decoration() { return(Type == OBJECT_TYPE_DECO); }  // NAME 5 thunk probable: the declaration's
 // 0x6F5E00
