@@ -1,0 +1,33 @@
+HYPOTHESIS = ("N30 b1 on 0x767F50 (register residue: the final Process_Packets vtable in edx, client eax). Probes p1/p2 "
+              "(diagnostic, never committed) show the inlined Kill_Kernel of case 17 alone decides it (without it: eax). "
+              "Forms of case 17 / Kill_Kernel's body: literal statements, Get_Kernel(), a kernel local, store order, chained store")
+FILE = 'app/client/tasks/tsk_login.cpp'
+SYMBOL = 'LoginTaskClass::Run'
+ADDRESS = 0x767F50
+
+KK = ('void LoginTaskClass::Kill_Kernel()\n{\n'
+      '\tUnknown_Debug_Print("LoginTask: killing kernel and exiting the game");\n'
+      '\tDone = true;\n'
+      '\tKernel->Quit = true;\n}\n')
+C17 = '\t\t\tKill_Kernel();\n'
+
+
+def kk(*lines):
+    assert len(lines) <= 3
+    body = ''.join('\t' + l + '\n' for l in lines)
+    return [(KK, 'void LoginTaskClass::Kill_Kernel()\n{\n' + body + '}\n' + '\n' * (3 - len(lines)))]
+
+
+PRINT = 'Unknown_Debug_Print("LoginTask: killing kernel and exiting the game");'
+FORMS = {
+    'getkernel': kk(PRINT, 'Done = true;', 'Get_Kernel()->Quit = true;'),
+    'kernlocal': kk('KernelClass *kernel = Kernel; ' + PRINT, 'Done = true;', 'kernel->Quit = true;'),
+    'kernlocal2': kk(PRINT, 'KernelClass *kernel = Kernel; Done = true;', 'kernel->Quit = true;'),
+    'order': kk(PRINT, 'Kernel->Quit = true;', 'Done = true;'),
+    'chain': kk(PRINT, 'Done = Kernel->Quit = true;'),
+    'chain2': kk(PRINT, 'Kernel->Quit = Done = true;'),
+    'thisdone': kk(PRINT, 'this->Done = true;', 'this->Kernel->Quit = true;'),
+    'boolloc': kk(PRINT, 'bool quit = true; Done = quit;', 'Kernel->Quit = quit;'),
+    'literal': [(C17, '\t\t\tUnknown_Debug_Print("LoginTask: killing kernel and exiting the game"); Done = true; Kernel->Quit = true;\n')],
+    'litget': [(C17, '\t\t\tUnknown_Debug_Print("LoginTask: killing kernel and exiting the game"); Done = true; Get_Kernel()->Quit = true;\n')],
+}
