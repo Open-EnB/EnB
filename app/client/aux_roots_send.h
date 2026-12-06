@@ -40,8 +40,4 @@ HullPreviewAuxDataClass::HullPreviewAuxDataClass(int unknown) :	// NAME 2 d24 [u
 
 #include "aux_player.h"
 
-// VC6 symbol pad (not the client's code): sclient.cpp's copy of 0x758210 matches only when the count of
-// the declarations it sees falls in a window (set by tools/vc6/sendpad.py or keyshift.py set send N)
-enum AuxRootsSendSymbolPadType { };	// NAME 1: a build aid (SC1)
-
 #endif //__AUX_ROOTS_SEND_H

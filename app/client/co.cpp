@@ -2683,6 +2683,3 @@ template DeltaStatsContainer *safe_cast<DeltaStatsContainer>(DeltaItem *);	// th
 **	dead-code devices still in this file carry a 'device (D302)' mark on their line (D16, 2026-12-03:
 **	0x6F3ED0's auto_inline pair; 0x6FEAC0's dead find went with Is_Organic's Get_Value(), 0x6FFC80's dead reads with the member Is_String_Field_Changed, 0x6FCB70's with 0x6F5140's Vector3 temporaries and SpaceClientClass::Get_Unknown1320(), run 2026-12-03 eve).
 */
-// VC6 symbol pad (not the client's code): the aux-data constructors (the roots' block above) match only when the
-// count of the declarations this file sees falls in a window of a cycle of 64 (tools/vc6/auxpad.py set N)
-enum CoSymbolPadType { CO_PAD_00, CO_PAD_01 };	// NAME 1: a build aid (HX1)
