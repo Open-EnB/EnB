@@ -44,8 +44,8 @@ struct RegistrationErrorStruct  // NAME 1 [RegistrationErrorStruct]: neutral (D1
 // 'credit-card' types 0x7D4530 reads
 struct RegistrationUnknown5A8Struct  // NAME 1 [RegistrationUnknown5A8Struct]: neutral (D10)
 {
-	int Unknown00;				// +0x00: the 'type' attribute
-	std::string Unknown04;		// +0x04: the text
+	int Unknown00;				// +0x00: the 'type' attribute  // NAME 1 neutral
+	std::string Unknown04;		// +0x04: the text  // NAME 1 neutral
 };
 
 // The 0x5C-byte entries of the interface's vector +0x578 (0x5F9C90 shows the ones whose id list holds +0x38C)

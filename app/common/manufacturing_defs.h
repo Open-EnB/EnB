@@ -103,12 +103,12 @@ enum UnknownB01394Enum	// vtable 0xB01394, 4 bytes
 };
 // NAME 1: the value type of the leaf vtable 0xB013EC (its KVPair's Get_Type_Name 0x708800 says 'int'; no name in Net-7 or C#): the lab's mode (names 0xBAEF30)
 // (the client's FAIL_IF 'mode < MODE_NONE || mode > MODE_DISMANTLE')
-enum UnknownB013ECEnum	// vtable 0xB013EC, 4 bytes
+enum UnknownB013ECEnum	// vtable 0xB013EC, 4 bytes  // NAME 1 neutral: the lab's mode, no client text names the type
 {
-	MODE_NONE = 0,
+	MODE_NONE = 0,  // NAME 5 assert: 'mode < MODE_NONE || mode > MODE_DISMANTLE'
 	MODE_MANUFACTURE,		// NAME 3 agree qwen+sonnet: the name table
 	MODE_ANALYZE,			// NAME 3 agree qwen+sonnet: the name table
-	MODE_DISMANTLE,
+	MODE_DISMANTLE,  // NAME 5 assert: 'mode < MODE_NONE || mode > MODE_DISMANTLE'
 	MODE_REFINING,			// NAME 3 agree qwen+sonnet; was MODE_REFINE: the name table
 	MODE_COUNT				// String_To_Value's bound (it reads one past the table)  // NAME 1: by analogy with MANUFACTURING_VALIDITY_COUNT
 };

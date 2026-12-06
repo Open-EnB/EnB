@@ -60,7 +60,7 @@ static INIClass *_CBASSET_INI = NULL;  // 0xBE7D44: the client's asserts
 
 
 // 0x729BD0
-LegoClass::~LegoClass(void)
+LegoClass::~LegoClass(void)  // NAME 5 rtti: a destructor, its class LegoClass
 {
 }
 

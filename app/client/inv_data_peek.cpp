@@ -254,7 +254,7 @@ DurationClass InvDataPeekClass::Get_Ready_Time(int slot)
 float InvDataPeekClass::Get_Target_Range(int slot) { return(Get_Field_Value(slot, 6, 0.0f)); }
 
 // 0x68A840
-ItemStateEnum InvDataPeekClass::Get_Item_State(int slot) { return(Get_Field_Value(slot, 7, ITEM_STATE_NONE)); }
+ItemStateEnum InvDataPeekClass::Get_Item_State(int slot) { return(Get_Field_Value(slot, 7, ITEM_STATE_NONE)); }  // NAME 2 builder [slot 2]: as the header
 
 
 

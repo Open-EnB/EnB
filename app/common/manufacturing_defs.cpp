@@ -414,7 +414,7 @@ inline ManufacturingModeBitFlag &operator|=(ManufacturingModeBitFlag &value, uns
 // 0x845AA0
 bool String_To_Value(const char *text, ManufacturingModeBitFlag *value)
 {
-	ManufacturingModeBitFlag flags = MODE_NONE_BF;
+	ManufacturingModeBitFlag flags = MODE_NONE_BF;  // NAME 2 builder
 	std::vector<std::string> list;
 	String_Tokenize(text, "|", list);
 	if (list.size() == 0) return(false);
@@ -433,7 +433,7 @@ bool String_To_Value(const char *text, ManufacturingModeBitFlag *value)
 // 0x845D40
 char *Value_To_String(char *buf, int size, ManufacturingModeBitFlag value) {
 	std::string text;
-	for (unsigned int flag = MODE_REFINING_BF; flag != 0; flag <<= 1) {
+	for (unsigned int flag = MODE_REFINING_BF; flag != 0; flag <<= 1) {  // NAME 2 builder
 		if (value & flag) {
 			char name[64];
 			Value_To_String(name, sizeof(name) - 1, Bit_Flag_To_Mode((ManufacturingModeBitFlag)flag));

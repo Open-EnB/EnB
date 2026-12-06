@@ -143,8 +143,8 @@ public:
 class LegoKnobClass : public RefCountClass  // NAME 1 [LegoKnobClass]: neutral (D10), the client's 'knob' locals
 {
 public:
-	LegoKnobClass(std::string bone_name, int bone_index);			// 0x72DE40
-	virtual ~LegoKnobClass(void);									// 0x72E020: declared (the client's stores the vtable first)
+	LegoKnobClass(std::string bone_name, int bone_index);			// 0x72DE40  // NAME 1 neutral [bone_name 2, bone_index 2]: a constructor, as its class
+	virtual ~LegoKnobClass(void);									// 0x72E020: declared (the client's stores the vtable first)  // NAME 1 neutral: a destructor, as its class
 
 	std::string BoneName;											// +0x08: what Add_Sub_Object_To_Bone gets  // NAME 3 agree qwen+sonnet: what it holds
 	int BoneIndex;													// +0x18: what Capture_Bone / Release_Bone get  // NAME 3 agree qwen+sonnet: what it holds
@@ -154,9 +154,9 @@ public:
 class LegoBoneMapClass : public RefCountClass  // NAME 1 [LegoBoneMapClass]: neutral (D10), the client's 'BoneMap' member
 {
 public:
-	LegoBoneMapClass(int asset_id);									// 0x72D5F0: cbasset.ini's BASE-n section and its Mount sections
-	virtual ~LegoBoneMapClass(void);								// 0x72DC10
-	RefCountPtr<LegoKnobClass> Find_Knob(const std::string &bone_name);	// 0x72DDA0  // NAME 3 agree qwen+sonnet; was Get_Knob: what it returns
+	LegoBoneMapClass(int asset_id);									// 0x72D5F0: cbasset.ini's BASE-n section and its Mount sections  // NAME 1 neutral [asset_id 2]: a constructor, as its class
+	virtual ~LegoBoneMapClass(void);								// 0x72DC10  // NAME 1 neutral: a destructor, as its class
+	RefCountPtr<LegoKnobClass> Find_Knob(const std::string &bone_name);	// 0x72DDA0  // NAME 3 agree qwen+sonnet [bone_name 2 builder]; was Get_Knob: what it returns
 
 	std::hash_map<std::string, RefCountPtr<LegoKnobClass> > Knobs;	// +0x08  // NAME 3 agree qwen+sonnet: what it holds
 	float Radius;													// +0x20: the asset's own radius  // NAME 2: what it holds
