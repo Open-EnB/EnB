@@ -1113,7 +1113,7 @@ bool SpaceClientClass::Unknown_7436A0(KernelEventClass event)
 				Select_Self();
 				return(true);
 			case 3:
-				if (!CurrentView || CurrentView != StarbaseView) {
+				if (!Is_In_Space()) {
 					BoolOptionStruct *option = OptionManagerClass::Instance->Find_Bool("Bridge_Mode");
 					if (CurrentCameraMode == 0) {
 						unsigned m = Unknown_75A5D0(); Print(0x17, "Camera set to 3rd person mode %i,", m);
@@ -1127,7 +1127,7 @@ bool SpaceClientClass::Unknown_7436A0(KernelEventClass event)
 				}
 				return(true);
 			case 4:
-				if (CurrentView && CurrentView == StarbaseView) {
+				if (Is_In_Space()) {
 					Unknown_74D990(0x17, "Cannot save camera in starbase.", 0);
 				} else if (CurrentCameraMode == 0) {
 					Unknown_74D990(0x17, "Cannot save camera in first person mode.", 0);
@@ -1148,7 +1148,7 @@ bool SpaceClientClass::Unknown_7436A0(KernelEventClass event)
 				break;
 			case 5:
 			case 6:
-				if (!CurrentView || CurrentView != StarbaseView) {
+				if (!Is_In_Space()) {
 					if (CurrentCameraMode == 0) {
 						Unknown28 = !Unknown28;
 						if (*(volatile unsigned *)&CurrentCameraMode == 0 && *(volatile bool *)&Unknown28) {	// device (D302): volatile-read x2, holds 0x7436A0 (provisional register pin, workflow.md 3.1.2)
@@ -1296,7 +1296,7 @@ void SpaceClientClass::Render()
 		}
 	}
 	RenderObjClass *camera;	// NAME 2 builder
-	if (CurrentView && CurrentView == StarbaseView) {
+	if (Is_In_Space()) {
 		camera = (RenderObjClass *)Unknown12B8;
 		if (camera == NULL) camera = StarbaseView->Unknown6C.Peek();
 	} else {
@@ -2096,7 +2096,7 @@ void SpaceClientClass::Unknown_744E50(CameraModuleSignal *signal, CameraModuleCl
 // 0x744E70
 void SpaceClientClass::Unknown_744E70(bool arg)	// NAME 1 neutral: a placeholder kept (sclient.h's; moved to the client's order only)
 {
-	if (!(CurrentView != NULL && CurrentView == StarbaseView) && !arg) {
+	if (!Is_In_Space() && !arg) {
 		ClientObjectClass *target = MainView->Get_Target_Object();	// NAME 2 builder
 
 
@@ -3506,7 +3506,7 @@ bool SpaceClientClass::Handle_Command(const char *text)
 		Packet_008FClass packet(Get_Avatar_ID()); Connection->Send_Packet(&packet);	// NAME 2 builder: the packet it sends
 		return(true);
 	}
-	if (stricmp(text, "/starbase reset") == 0 && CurrentView && CurrentView == StarbaseView) {
+	if (stricmp(text, "/starbase reset") == 0 && Is_In_Space()) {
 		StarbaseInterface *starbase = (StarbaseInterface *)StarbaseView->Get_Starbase().Peek();	// NAME 2 builder: what it holds
 		starbase->Unknown_640150();
 		return(true);
@@ -4172,7 +4172,7 @@ void SpaceClientClass::Unknown_74BFB0()
 	if (ViewMode == 6) { type = -1;
 	} else if (CameraManager && CameraManager->Unknown_79B630()) { type = -1;
 	} else if (CameraManager && CameraManager->Unknown_79B650()) { type = 4;
-	} else if (CurrentView && CurrentView == StarbaseView) {
+	} else if (Is_In_Space()) {
 		type = 3; StarbaseViewClass *view = StarbaseView;	// NAME 2 builder: what it holds
 		if (view && view->Info) { theme_race = view->Info->Style; if (theme_race > 2) theme_race = 8; }
 	} else if (ViewMode == 1 || ViewMode == 5) { type = 2; }
@@ -4558,7 +4558,7 @@ bool SpaceClientClass::Unknown_74D8B0(ClientObjectClass *co)	// 0x74D8B0
 // its +0x174 object's +0x18C is set
 void SpaceClientClass::Unknown_74D950()	// NAME 1 neutral: a placeholder kept (sclient.h's; moved to the client's order only)
 {
-	if (CurrentView && CurrentView == StarbaseView && StarbaseView->Unknown174) {
+	if (Is_In_Space() && StarbaseView->Unknown174) {
 		StarbaseView->Unknown174->Unknown18C = true;
 	}
 }
@@ -5307,7 +5307,7 @@ void SpaceClientClass::Unknown_750F70(const char *name, int channel)	// NAME 1 n
 		return;
 	}
 	Vector3 color = Unknown13CC.Unknown_765DF0(channel);	// NAME 2 builder
-	if (CurrentView && CurrentView == StarbaseView) {
+	if (Is_In_Space()) {
 		if (!StarbaseView) return;
 		StarbaseInterface *starbase = (StarbaseInterface *)StarbaseView->Get_Starbase().Peek();	// NAME 2 builder: what it holds
 		if (!starbase) return;
