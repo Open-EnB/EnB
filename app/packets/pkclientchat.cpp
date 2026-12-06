@@ -378,6 +378,6 @@ int ClientChatErrorPacketClass::Get_Debug_String(char *buffer, int len)  // NAME
 **	  count again before the second) and 166 (three strings, "" by default) by builder P4 (2026-10-26),
 **	  10 of 10 exact. 163's
 **	  0x878D90 (it sets the buffer from another object's virtual +4 and member +4) is not rebuilt.
-**	* The file name is provisional (no assert names it). Not rebuilt yet: opcode 164, 166 (vectors of strings)
-**	  (declared in pk_classes.h).
+**	* The file name is provisional (no assert names it).
+**
 */

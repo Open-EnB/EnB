@@ -539,5 +539,5 @@ int RemoveEffectPacketClass::Get_Debug_String(char *buffer, int)  // NAME 5 thun
 **	  and HSVShift are the client's data (0xB0A394, the static 0xBF4150): compared from memory, not as
 **	  constants. The value constructors take the times as 64-bit spans (duration.h's Get, its
 **	  FAIL_IF on line 190).
-**	* Not rebuilt yet: opcode 11, 12, 13, 14 (declared in pk_classes.h).
+**
 */

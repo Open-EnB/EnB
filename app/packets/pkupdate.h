@@ -3,8 +3,8 @@
 **	This file is a reconstruction from the retail client.exe (SHA-256 249f8524...51c4).
 **	Original location: e:\build\beta\G\app\packets\pkupdate.h (the .cpp named by an assert)
 **
-**	The packet classes of client 0x8ABA80-0x8AE7E0 rebuilt so far (opcode 64, 62, 63); the file's other classes
-**	are still declared in pk_classes.h.
+**	The packet classes of client 0x8ABA80-0x8AE7E0 (opcode 64, 62, 63).
+**
 */
 
 

@@ -3,8 +3,8 @@
 **	This file is a reconstruction from the retail client.exe (SHA-256 249f8524...51c4).
 **	Original location: e:\build\beta\G\app\packets\pkclientchat.h (the name provisional: see the .cpp)
 **
-**	The packet classes of client 0x8785B0-0x87A910 rebuilt so far (opcode 51, 163, 165, 164, 166); the file's other
-**	classes (164, 166) are still declared in pk_classes.h.
+**	The packet classes of client 0x8785B0-0x87A910 (opcode 51, 163, 165, 164, 166).
+**
 */
 
 

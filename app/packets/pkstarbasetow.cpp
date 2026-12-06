@@ -113,5 +113,5 @@ int StarbaseTowPacketClass::Get_Debug_String(char *buffer, int)  // NAME 5 thunk
 **	  pkemit.py): members from the raw message's Get / Build's Add (sizes) and Print (types,
 **	  names: 'Name=%d'), the constructors' stores in the initialiser list.
 **	* The file name is provisional (provisional, pk + its first named class's name).
-**	* Not rebuilt yet: opcode 79 (declared in pk_classes.h).
+**
 */

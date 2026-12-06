@@ -77,5 +77,5 @@ int CTAResponsePacketClass::Get_Debug_String(char *buffer, int len)  // NAME 5 t
 **	  pkemit.py): members from the raw message's Get / Build's Add (sizes) and Print (types,
 **	  names: 'Name=%d'), the constructors' stores in the initialiser list.
 **	* The file name is provisional (provisional, pk + its first named class's name).
-**	* Not rebuilt yet: opcode 189 (declared in pk_classes.h).
+**
 */

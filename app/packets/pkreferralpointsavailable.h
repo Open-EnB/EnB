@@ -3,8 +3,8 @@
 **	This file is a reconstruction from the retail client.exe (SHA-256 249f8524...51c4).
 **	Original location: e:\build\beta\G\app\packets\pkreferralpointsavailable.h (the name provisional: see the .cpp)
 **
-**	The packet classes of client 0x878030-0x878250 rebuilt so far (opcode 233); the file's other classes
-**	are still declared in pk_classes.h.
+**	The packet classes of client 0x878030-0x878250 (opcode 233).
+**
 */
 
 
