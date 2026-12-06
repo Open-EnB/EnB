@@ -145,13 +145,13 @@ enum ObjectTypeEnum	// NAME 2 builder: what it lists
 	OBJECT_TYPE_UNKNOWN_15 = 15,	// NAME 1 neutral: the value 0x6F5BF0 tests
 	OBJECT_TYPE_UNKNOWN_16 = 16,	// NAME 1 neutral: the value 0x6F5C20 tests
 	OBJECT_TYPE_UNKNOWN_17 = 17,	// NAME 1 neutral: the value 0x6F5C50 tests
-	OBJECT_TYPE_UNKNOWN_18 = 18,	// NAME 1 neutral: the value 0x6F5C80 tests
-	OBJECT_TYPE_UNKNOWN_19 = 19,	// NAME 1 neutral: the value 0x6F5CA0 tests
-	OBJECT_TYPE_UNKNOWN_20 = 20,	// NAME 1 neutral: the value 0x6F5CD0 tests
+	OBJECT_TYPE_PLANET_ORE = 18,	// NAME 2 builder: its test Is_Planet_Ore (0x6F5C80)
+	OBJECT_TYPE_PLANET_MOBILE_UNIT = 19,	// NAME 2 builder: its test Is_Planet_Mobile_Unit (0x6F5CA0)
+	OBJECT_TYPE_PLANET_VEHICLE = 20,	// NAME 2 builder: its test Is_Planet_Vehicle (0x6F5CD0)
 	OBJECT_TYPE_UNKNOWN_21 = 21,	// NAME 1 neutral: the value 0x6F5D00 tests
 	OBJECT_TYPE_UNKNOWN_22 = 22,	// NAME 1 neutral: the value 0x6F5D30 tests
-	OBJECT_TYPE_UNKNOWN_23 = 23,	// NAME 1 neutral: the value 0x6F5D50 tests
-	OBJECT_TYPE_BUILDING = 24,	// NAME 2 builder: 'g_build.tga'
+	OBJECT_TYPE_PLANET_ROVER = 23,	// NAME 2 builder: its test Is_Planet_Rover (0x6F5D50)
+	OBJECT_TYPE_PLANET_STRUCTURE = 24,	// NAME 2 builder: its test Is_Planet_Structure (0x6F5D70); 'g_build.tga'
 	OBJECT_TYPE_HULK = 25,	// NAME 2 builder: HulkAuxDataClass in 0x6F6000, 'g_dead.tga'
 	OBJECT_TYPE_MINE = 27,	// NAME 2 builder: 'g_mine.tga'
 	OBJECT_TYPE_TURRET = 28,	// NAME 2 builder: attached, it turns its parent's bone toward SET_TARGET's target (Is_Turret); the Red Dragon raid's parts? (user's recollection: a base destroyed part by part, its turrets firing back; basset.ini BASE-1989..1994 'For use with cap ship in RD uber encounter')
@@ -237,13 +237,13 @@ public:
 	private: bool Is_In_Space(); public:	// NAME 5 thunk probable: binary.md 5.11; in doubt: it tests the types 15 to 24, which fits the name badly
 	bool Unknown_6F5C20();
 	bool Unknown_6F5C50();
-	bool Unknown_6F5C80();
-	bool Unknown_6F5CA0();
-	bool Unknown_6F5CD0();
+	bool Is_Planet_Ore();	// NAME 5 thunk probable; was Unknown_6F5C80: one of five hits in the tree of types 15..24, the words from 'Create_Planet_Rover', 'GameEditorPlanetUnitTypes'
+	bool Is_Planet_Mobile_Unit();	// NAME 5 thunk probable; was Unknown_6F5CA0: one of five hits in the tree of types 15..24, the words from 'Create_Planet_Rover', 'GameEditorPlanetUnitTypes'
+	bool Is_Planet_Vehicle();	// NAME 5 thunk probable; was Unknown_6F5CD0: one of five hits in the tree of types 15..24, the words from 'Create_Planet_Rover', 'GameEditorPlanetUnitTypes'
 	bool Unknown_6F5D00();
 	bool Unknown_6F5D30();
-	bool Unknown_6F5D50();
-	bool Unknown_6F5D70();
+	bool Is_Planet_Rover();	// NAME 5 thunk probable; was Unknown_6F5D50: one of five hits in the tree of types 15..24, the words from 'Create_Planet_Rover', 'GameEditorPlanetUnitTypes'
+	bool Is_Planet_Structure();	// NAME 5 thunk probable; was Unknown_6F5D70: one of five hits in the tree of types 15..24, the words from 'Create_Planet_Rover', 'GameEditorPlanetUnitTypes'
 	bool Is_Attachment();	// NAME 5 thunk probable; was Unknown_6F5D90: MainViewClass leaves both types out of the scene (OT's survey)
 	bool Is_Decoration();	// NAME 5 thunk probable; was Unknown_6F5DE0: the name was picked from the type's icon or aux root, chance 0.001
 	bool Is_Manufacturing_Lab() const;	// NAME 5 thunk probable; was Unknown_6F5E00: the name was picked from the type's icon or aux root, chance 0.0004

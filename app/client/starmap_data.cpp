@@ -330,7 +330,7 @@ const char *Unknown_7BF4C0(ClientObjectClass *co)
 		case OBJECT_TYPE_MINE: return("m_mine");
 		case OBJECT_TYPE_DRONE: return("m_drone");
 		case OBJECT_TYPE_DECO: return("m_deco");
-		case OBJECT_TYPE_BUILDING: return("m_build");
+		case OBJECT_TYPE_PLANET_STRUCTURE: return("m_build");
 		case OBJECT_TYPE_HULK: break;
 		default:
 

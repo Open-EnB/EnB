@@ -603,7 +603,7 @@ const char *Get_Icon_Name(ClientObjectClass *co)
 		case OBJECT_TYPE_MINE: return("g_mine.tga");
 		case OBJECT_TYPE_DRONE: return("g_drone.tga");
 		case OBJECT_TYPE_DECO: return("g_deco.tga");
-		case OBJECT_TYPE_BUILDING: return("g_build.tga");
+		case OBJECT_TYPE_PLANET_STRUCTURE: return("g_build.tga");
 		default:
 
 

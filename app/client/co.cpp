@@ -1026,7 +1026,7 @@ bool ClientObjectClass::Is_Targetable()
 		case OBJECT_TYPE_ITEM:
 		case OBJECT_TYPE_GATE:
 		case OBJECT_TYPE_STARBASE:
-		case OBJECT_TYPE_BUILDING:
+		case OBJECT_TYPE_PLANET_STRUCTURE:
 		case OBJECT_TYPE_HULK:
 		case OBJECT_TYPE_RESOURCE:
 		case OBJECT_TYPE_DRONE:
@@ -1096,7 +1096,7 @@ bool ClientObjectClass::Unknown_6F5BD0() { if (Type == OBJECT_TYPE_UNKNOWN_14) r
 // 0x6F5BF0
 bool ClientObjectClass::Is_In_Space()
 {
-	if (Type >= OBJECT_TYPE_UNKNOWN_15 && Type <= OBJECT_TYPE_BUILDING) {
+	if (Type >= OBJECT_TYPE_UNKNOWN_15 && Type <= OBJECT_TYPE_PLANET_STRUCTURE) {
 		return(true);
 	}
 	return(false);
@@ -1105,7 +1105,7 @@ bool ClientObjectClass::Is_In_Space()
 // 0x6F5C20
 bool ClientObjectClass::Unknown_6F5C20()
 {
-	if (Type >= OBJECT_TYPE_UNKNOWN_16 && Type <= OBJECT_TYPE_UNKNOWN_18) {
+	if (Type >= OBJECT_TYPE_UNKNOWN_16 && Type <= OBJECT_TYPE_PLANET_ORE) {
 		return(true);
 	}
 	return(false);
@@ -1114,28 +1114,28 @@ bool ClientObjectClass::Unknown_6F5C20()
 // 0x6F5C50
 bool ClientObjectClass::Unknown_6F5C50()
 {
-	if (Type >= OBJECT_TYPE_UNKNOWN_17 && Type <= OBJECT_TYPE_UNKNOWN_18) {
+	if (Type >= OBJECT_TYPE_UNKNOWN_17 && Type <= OBJECT_TYPE_PLANET_ORE) {
 		return(true);
 	}
 	return(false);
 }
 
 // 0x6F5C80
-bool ClientObjectClass::Unknown_6F5C80() { if (Type == OBJECT_TYPE_UNKNOWN_18) return(true); return(false); }  // NAME 1 neutral: a type test
+bool ClientObjectClass::Is_Planet_Ore() { if (Type == OBJECT_TYPE_PLANET_ORE) return(true); return(false); }  // NAME 5 thunk probable: the declaration's
 
 // 0x6F5CA0
-bool ClientObjectClass::Unknown_6F5CA0()
+bool ClientObjectClass::Is_Planet_Mobile_Unit()
 {
-	if (Type >= OBJECT_TYPE_UNKNOWN_19 && Type <= OBJECT_TYPE_UNKNOWN_23) {
+	if (Type >= OBJECT_TYPE_PLANET_MOBILE_UNIT && Type <= OBJECT_TYPE_PLANET_ROVER) {
 		return(true);
 	}
 	return(false);
 }
 
 // 0x6F5CD0
-bool ClientObjectClass::Unknown_6F5CD0()
+bool ClientObjectClass::Is_Planet_Vehicle()
 {
-	if (Type >= OBJECT_TYPE_UNKNOWN_20 && Type <= OBJECT_TYPE_UNKNOWN_23) {
+	if (Type >= OBJECT_TYPE_PLANET_VEHICLE && Type <= OBJECT_TYPE_PLANET_ROVER) {
 		return(true);
 	}
 	return(false);
@@ -1144,7 +1144,7 @@ bool ClientObjectClass::Unknown_6F5CD0()
 // 0x6F5D00
 bool ClientObjectClass::Unknown_6F5D00()
 {
-	if (Type >= OBJECT_TYPE_UNKNOWN_21 && Type <= OBJECT_TYPE_UNKNOWN_23) {
+	if (Type >= OBJECT_TYPE_UNKNOWN_21 && Type <= OBJECT_TYPE_PLANET_ROVER) {
 		return(true);
 	}
 	return(false);
@@ -1153,9 +1153,9 @@ bool ClientObjectClass::Unknown_6F5D00()
 // 0x6F5D30
 bool ClientObjectClass::Unknown_6F5D30() { if (Type == OBJECT_TYPE_UNKNOWN_22) return(true); return(false); }  // NAME 1 neutral: a type test
 // 0x6F5D50
-bool ClientObjectClass::Unknown_6F5D50() { if (Type == OBJECT_TYPE_UNKNOWN_23) return(true); return(false); }  // NAME 1 neutral: a type test
+bool ClientObjectClass::Is_Planet_Rover() { if (Type == OBJECT_TYPE_PLANET_ROVER) return(true); return(false); }  // NAME 5 thunk probable: the declaration's
 // 0x6F5D70
-bool ClientObjectClass::Unknown_6F5D70() { if (Type == OBJECT_TYPE_BUILDING) return(true); return(false); }  // NAME 1 neutral: a type test
+bool ClientObjectClass::Is_Planet_Structure() { if (Type == OBJECT_TYPE_PLANET_STRUCTURE) return(true); return(false); }  // NAME 5 thunk probable: the declaration's
 
 // 0x6F5D90
 bool ClientObjectClass::Is_Attachment()
