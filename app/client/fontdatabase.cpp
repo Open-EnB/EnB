@@ -140,7 +140,7 @@ FontDatabaseClass::~FontDatabaseClass()
 
 void FontDatabaseClass::Clear_Infos()
 {
-	for (std::vector<FontInitStruct *>::iterator it = Infos.begin(); it != Infos.end(); it++) {
+	for (std::vector<FontInitStruct *>::iterator it = Infos.begin(); it != Infos.end(); it++) {	// NAME 2 builder
 		delete *it;
 	}
 	Infos.clear();
@@ -149,11 +149,11 @@ void FontDatabaseClass::Clear_Infos()
 
 void FontDatabaseClass::Clear_Tables()
 {
-	for (std::hash_map<std::string, ColorInfoStruct *>::iterator color = Colors.begin(); color != Colors.end(); ++color) {
+	for (std::hash_map<std::string, ColorInfoStruct *>::iterator color = Colors.begin(); color != Colors.end(); ++color) {	// NAME 2 builder
 		delete (*color).second;
 	}
 	Colors.clear();
-	for (std::hash_map<std::string, EffectInfoStruct *>::iterator effect = Effects.begin(); effect != Effects.end(); ++effect) {
+	for (std::hash_map<std::string, EffectInfoStruct *>::iterator effect = Effects.begin(); effect != Effects.end(); ++effect) {	// NAME 2 builder
 		delete (*effect).second;
 	}
 	Effects.clear();
@@ -162,7 +162,7 @@ void FontDatabaseClass::Clear_Tables()
 
 void FontDatabaseClass::Clear_Strings()
 {
-	for (std::hash_map<std::string, StringInfo *>::iterator str = Strings.begin(); str != Strings.end(); ++str) {
+	for (std::hash_map<std::string, StringInfo *>::iterator str = Strings.begin(); str != Strings.end(); ++str) {	// NAME 2 builder
 		delete (*str).second;
 	}
 	Strings.clear();
