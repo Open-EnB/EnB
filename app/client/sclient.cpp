@@ -403,13 +403,13 @@ void SpaceClientClass::Load_INIs()
 	INIUsers++;
 }
 
-static inline PxProcessList *Unknown_Px_Process(SpaceClientClass *client) { return(client->PxProcess); }	// device (D302): inline-helper x1, holds 0x741180 0x741BB0 (SpaceClientClass::Init 0x741180: PxProcess and CameraManager->FOV (camera_manager.h's Set_FOV) through inline accessors (the client's registers at Load_INIs / ChatPanel / FOV / Font; the direct forms res 5 / 14, Shutdown loses its pair))  // NAME 1 [Unknown_Px_Process, client]: neutral
+// (the process list: client.h's inline ClientClass::Get_Px_Process, 0x741180 0x741BB0)
 // 0x741180
 void SpaceClientClass::Init()
 {
 	Unknown_BE67BC->Load(0);
 	VerbManager = new VerbManagerClass(this);
-	PxProcessList::Push(Unknown_Px_Process(this));
+	PxProcessList::Push(Get_Px_Process());
 	MeshClass::Legacy_Meshes_Fogged = false;
 	Unknown_745350();
 	Unknown13CC.Load_From_Options();
@@ -518,7 +518,7 @@ void SpaceClientClass::Shutdown()
 	// (0x74C9D0 inlined: the talk tree back to the space one)
 
 	Unknown_742530(0);
-	PxProcessList::Push(Unknown_Px_Process(this));
+	PxProcessList::Push(Get_Px_Process());
 
 	// two empty frames
 	SimpleSceneClass *scene = new SimpleSceneClass;
