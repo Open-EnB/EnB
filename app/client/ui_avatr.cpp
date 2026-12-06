@@ -1551,7 +1551,7 @@ void AvatarCreationInterface::Unknown_5582A0()
 {
 	RefCountPtr<RenderObjClass> model = Create_Peek(Unknown08C->Peek_Model());	// NAME 2 builder: the render object it peeks
 	RefCountPtr<AvatarClass> desc = Create_Peek(Unknown08C->Peek_Unknown194());
-	AvatarDescriptionClass old(*desc->Get_Desc());
+	AvatarDescriptionClass old(*desc->Get_Desc());	// NAME 2 builder: the description before the switch
 	Unknown08C->Unknown_67C270(Unknown184, 7, old.Gender);
 	Vector2 *v164 = &Unknown164;
 	Unknown08C->Unknown_67C310(v164, old.Gender);
@@ -1567,7 +1567,7 @@ void AvatarCreationInterface::Unknown_5582A0()
 		Unknown08C->Unknown_67C2E0(v164, Unknown1CC.Gender);
 		Unknown08C->Unknown_67C340(v170, Unknown1CC.Gender);
 	} else {
-		AvatarDescriptionClass copy(*desc->Get_Desc());
+		AvatarDescriptionClass copy(*desc->Get_Desc());	// NAME 2 builder: the description in the other gender
 		Unknown08C->Unknown_67A3F0();
 		Unknown08C->Unknown_67A440(&copy, true);
 		Unknown_559900();
