@@ -571,7 +571,7 @@ ShipCustomizeInterface::ShipCustomizeInterface(UIViewClass *view, LayerClass *la
 			CharacterView->Queue_Speech(std::string("1492_00_300se.mp3"));
 			CharacterView->Queue_Speech(std::string("1492_00_301se.mp3"));
 			CharacterView->Queue_Speech(std::string("1492_00_302se.mp3")); CharacterView->Queue_Speech(std::string("1492_00_303se.mp3"));
-			TutorialManagerClass::Get_Instance()->Set_Completed("ShipCreationGeometry"); Gadgets.max_size(); Gadgets.max_size(); Gadgets.max_size(); Gadgets.max_size();	// device (D302): dead-read, holds 0x622180 0x619320
+			TutorialManagerClass::Get_Instance()->Set_Completed("ShipCreationGeometry"); Gadgets.max_size(); Gadgets.max_size(); Gadgets.max_size(); Gadgets.max_size();	// device (D302): dead-read, holds 0x622180 0x619320 (measured 2026-12-06: removing loses 0x622180 0x619320; Unknown_624D70/DF0/E20 replaces L588's 6 size() reads for 0x61FB60 but 0x619320 still inlines at L562)
 		}
 	}
 	CharacterView->Peek_Environment_Map_Manager()->Unknown_760770(100005, true);
@@ -585,7 +585,7 @@ ShipCustomizeInterface::ShipCustomizeInterface(UIViewClass *view, LayerClass *la
 	ShipPreview->Unknown_80C540(Vector2(640.0f, 480.0f), Vector3(0.0f, 0.0f, 0.0f), 0x1C);
 	Unknown64.Unknown_6870E0(ShipPreview, 0x34, View, 1, 0);
 	CharacterView->Unknown_67A8D0(true);
-	DecalLibrary = new DecalLibraryClass; Gadgets.size(); Gadgets.size(); Gadgets.size(); Gadgets.size(); Gadgets.size(); Gadgets.size();	// device (D302): dead-read, holds 0x622180 0x61FB60 0x619320; dead reads (6 with the environment maps read through Peek_Environment_Map_Manager() above, NX6; 7 with the member read directly) (D272): they spend VC6's inline budget so the decal library's inlined constructor calls SwatchArray's vector constructor 0x61FB60 out of line and, with the four after the tutorial block, the Desc copy calls ShipCustPartClass::operator= 0x619320 out of line, as the client's
+	DecalLibrary = new DecalLibraryClass; Gadgets.size(); Gadgets.size(); Gadgets.size(); Gadgets.size(); Gadgets.size(); Gadgets.size();	// device (D302): dead-read, holds 0x622180 0x61FB60 0x619320 (measured 2026-12-06: removing loses 0x622180 0x61FB60 0x619320; Unknown_624D70/DF0/E20 keeps 0x61FB60 out of line at 0 size() reads but 0x619320 at L562 still inlines)
 	DecalLibrary->Load("decal_textures.ini", "decal_swatches.ini", "secret_decal_textures.ini");
 	KeyList.Add(KernelEventClass(0x1B), (void *)0x1C);
 	Unknown_621790(CharacterView->Peek_Environment_Map_Manager(), Unknown264, DecalLibrary);
@@ -678,28 +678,28 @@ bool ShipCustomizeInterface::Process_Input(int key)
 			Unknown218 = 5;
 			Unknown213 = true;
 			CharacterView->Stop_Speech();
-			return(false);
+			break;
 		case 2:
 			SoundLibrary::Play_2D_Sound("ButtonClick02.wav", 2);
 			Unknown_6257A0(key);
 			Unknown218 = 5;
 			Unknown213 = true;
 			CharacterView->Stop_Speech();
-			return(false);
+			break;
 		case 3:
 			SoundLibrary::Play_2D_Sound("ButtonClick02.wav", 2);
 			Unknown_6257A0(key);
 			Unknown218 = 5;
 			Unknown213 = true;
 			CharacterView->Stop_Speech();
-			return(false);
+			break;
 		case 4:
 			SoundLibrary::Play_2D_Sound("ButtonClick02.wav", 2);
 			Unknown_6257A0(key);
 			Unknown218 = 5;
 			Unknown213 = true;
 			CharacterView->Stop_Speech();
-			return(false);
+			break;
 		case 5:
 			SoundLibrary::Play_2D_Sound("Login_Mouse_Click", 2);
 			Unknown218 = 5;
@@ -724,133 +724,133 @@ bool ShipCustomizeInterface::Process_Input(int key)
 			SoundLibrary::Play_2D_Sound("ButtonClick02.wav", 2);
 			if (++Desc.Hull_Style >= 3) { Desc.Hull_Style = 0; }
 			Unknown_6277A0();
-			Unknown_621790(CharacterView->Peek_Environment_Map_Manager(), Unknown264, DecalLibrary);
-			if (ShipPreview->Unknown054.Peek() == NULL) { ShipPreview->Unknown_7C(HullModel); } else { ShipPreview->Unknown_84(HullModel); }
-			return(false);
+			Unknown_624D70();
+
+			break;
 		case 7:
 			SoundLibrary::Play_2D_Sound("ButtonClick02.wav", 2);
 			if (--Desc.Hull_Style < 0) { Desc.Hull_Style = 2; }
 			Unknown_6277A0();
-			Unknown_621790(CharacterView->Peek_Environment_Map_Manager(), Unknown264, DecalLibrary);
-			if (ShipPreview->Unknown054.Peek() == NULL) { ShipPreview->Unknown_7C(HullModel); } else { ShipPreview->Unknown_84(HullModel); }
-			return(false);
+			Unknown_624D70();
+
+			break;
 		case 10:
 			SoundLibrary::Play_2D_Sound("ButtonClick02.wav", 2);
 			if (++Desc.Wing_Style >= 3) { Desc.Wing_Style = 0; }
 			Unknown_6277A0();
-			Unknown_621790(CharacterView->Peek_Environment_Map_Manager(), Unknown264, DecalLibrary);
-			if (ShipPreview->Unknown054.Peek() == NULL) { ShipPreview->Unknown_7C(HullModel); } else { ShipPreview->Unknown_84(HullModel); }
-			return(false);
+			Unknown_624D70();
+
+			break;
 		case 9:
 			SoundLibrary::Play_2D_Sound("ButtonClick02.wav", 2);
 			if (--Desc.Wing_Style < 0) { Desc.Wing_Style = 2; }
 			Unknown_6277A0();
-			Unknown_621790(CharacterView->Peek_Environment_Map_Manager(), Unknown264, DecalLibrary);
-			if (ShipPreview->Unknown054.Peek() == NULL) { ShipPreview->Unknown_7C(HullModel); } else { ShipPreview->Unknown_84(HullModel); }
-			return(false);
+			Unknown_624D70();
+
+			break;
 		case 0x11:
 			SoundLibrary::Play_2D_Sound("ButtonClick02.wav", 2);
 			*Unknown_6271A0() = false;
 			Unknown_6257A0(key);
-			Unknown_6211D0(CharacterView->Peek_Environment_Map_Manager());
-			Unknown_621390(Unknown264, DecalLibrary);
+			Unknown_624DF0();
+			Unknown_624E20();
 			Unknown_6277A0();
-			return(false);
+			break;
 		case 0x10:
 			SoundLibrary::Play_2D_Sound("ButtonClick02.wav", 2);
 			*Unknown_6271A0() = true;
 			Unknown_6257A0(key);
-			Unknown_6211D0(CharacterView->Peek_Environment_Map_Manager());
-			Unknown_621390(Unknown264, DecalLibrary);
+			Unknown_624DF0();
+			Unknown_624E20();
 			Unknown_6277A0();
-			return(false);
+			break;
 		case 0x12: case 0x13: case 0x14:
 			SoundLibrary::Play_2D_Sound("ButtonClick02.wav", 2);
 			*Unknown_6271D0() = (ShipCustomizationMetal)(key - 0x12);
-			Unknown_6211D0(CharacterView->Peek_Environment_Map_Manager());
+			Unknown_624DF0();
 			Unknown_6277A0();
-			return(false);
+			break;
 		case 0x17:
 			SoundLibrary::Play_2D_Sound("ButtonClick02.wav", 2);
 			SelectedPart = 0;
 			Unknown_6257A0(key);
 			Unknown_625260();
 			Unknown_6277A0();
-			return(false);
+			break;
 		case 0x18:
 			SoundLibrary::Play_2D_Sound("ButtonClick02.wav", 2);
 			SelectedPart = 2;
 			Unknown_6257A0(key);
 			Unknown_625260();
 			Unknown_6277A0();
-			return(false);
+			break;
 		case 0x19:
 			SoundLibrary::Play_2D_Sound("ButtonClick02.wav", 2);
 			SelectedPart = 1;
 			Unknown_6257A0(key);
 			Unknown_625260();
 			Unknown_6277A0();
-			return(false);
+			break;
 		case 0x1A:
 			SoundLibrary::Play_2D_Sound("ButtonClick02.wav", 2);
 			SelectedPart = 3;
 			Unknown_6257A0(key);
 			Unknown_625260();
 			Unknown_6277A0();
-			return(false);
+			break;
 		case 0x15:
 			SoundLibrary::Play_2D_Sound("ButtonClick02.wav", 2);
 			SelectedSetting = 0;
 			Unknown_6257A0(key);
 			Unknown_625260();
 			Unknown_6277A0();
-			return(false);
+			break;
 		case 0x16:
 			SoundLibrary::Play_2D_Sound("ButtonClick02.wav", 2);
 			SelectedSetting = 1;
 			Unknown_6257A0(key);
 			Unknown_625260();
 			Unknown_6277A0();
-			return(false);
+			break;
 		case 0x0B:
 			SoundLibrary::Play_2D_Sound("ButtonClick02.wav", 2);
 			Randomize();
-			return(false);
+			break;
 		case 0x1D: case 0x1E: case 0x1F: case 0x20: case 0x21: case 0x22: case 0x23: case 0x24: case 0x25: case 0x26: case 0x27: case 0x28:
 			SoundLibrary::Play_2D_Sound("ButtonClick02.wav", 2);
 			Unknown264 = Unknown260 - 0x1D + key;
 			Update_Decal_Textures();
-			Unknown_621390(Unknown264, DecalLibrary); return(false);
+			Unknown_624E20(); break;
 		case 0x29:
 			if (Unknown260 != 0) { Unknown260--; }
 			Update_Decal_Textures();
-			Unknown_6277A0(); return(false);
+			Unknown_6277A0(); break;
 		case 0x2A:
 			if ((unsigned int)Unknown260 < DecalLibrary->TextureArray.size() - 9) { Unknown260++; }
 			Update_Decal_Textures();
-			Unknown_6277A0(); return(false);
+			Unknown_6277A0(); break;
 		case 0x33:
-			if (Page != 1) { return(false); }
+			if (Page != 1) { break; }
 			*Unknown_6271D0() = METAL_NONE;
-			Unknown_6277A0(); return(false);
+			Unknown_6277A0(); break;
 		case 0x1B:
 		{
 			SoundLibrary::Play_2D_Sound("Login_Mouse_Click", 2);
-			FontSys *style = TheFontManager->Get_Style("NAME_fa_ship04", CharacterView->Peek_Model());
-			if (style != NULL && style->SoundEnabled) { style->Set_Hidden(1); }
+			Unknown_624AE0("NAME_fa_ship04", false);
+
 			char *text = NameGadget->Get_Text();
 			if (text != NULL && strlen(text) != 0) { NameGadget->Set_Text(text, 0); } else { NameGadget->Set_Text(NULL, 0); }
 			NameGadget->Activate(true);
-			delete text; return(false);
+			delete text; break;
 		}
 		case 0x31:
 			SoundLibrary::Play_2D_Sound("ButtonClick02.wav", 2);
-			ShipPreview->Unknown_88(); return(false);
+			ShipPreview->Unknown_88(); break;
 		case 0x32:
 			SoundLibrary::Play_2D_Sound("ButtonClick02.wav", 2);
-			ShipPreview->Unknown_8C(); return(false);
+			ShipPreview->Unknown_8C(); break;
 	}
-	return(false); Gadgets.size(); Gadgets.size(); Gadgets.size(); Gadgets.size(); Gadgets.size(); Gadgets.size(); Gadgets.size(); Gadgets.size(); Gadgets.size(); Gadgets.size(); Gadgets.size(); Gadgets.size(); Gadgets.size(); Gadgets.size(); Gadgets.size(); Gadgets.size(); Gadgets.size(); Gadgets.size();	// device (D302): dead-read, holds 0x623080; dead reads (D130; not the client's): 18 here and one after case 0x10's 0x6257A0 spend VC6's inline budget so the inlined 0x6257A0 copies keep the client's mix (the second Gadgets[] inline only at 0x17 / 0x18)
+	return(false); Gadgets.size();	// device (D302): dead-read, holds 0x623080 (measured 2026-12-06: reduced 18 -> 1 via Unknown_624D70/DF0/E20/AE0 + break; removing the last read loses 0x623080, 25 rows in case 0x19 r88..r91)
 }
 
 
