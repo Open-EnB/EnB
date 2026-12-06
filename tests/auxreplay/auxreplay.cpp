@@ -44,7 +44,7 @@
 
 // ------------------------------------------------------------------------- what a decode touched
 
-// The decoders notify a field's parents (Unknown_3C updated, Unknown_40 defaulted, Unknown_44
+// The decoders notify a field's parents (On_Read updated, On_Validate defaulted, On_Invalidate
 // cleared) up to the root. A compound's whole state reaches the root before its fields' (updated)
 // or after them (defaulted, cleared), so a field whose ancestor is listed is dropped, and a
 // compound removes its listed fields: the lists end up as the message gave them.
@@ -115,9 +115,9 @@ template<class R> class Tracked : public R
 public:
 	Tracked(int unknown) : R(unknown) {}
 	Tracked() {}		// Player (its constructor takes nothing)
-	virtual void Unknown_3C(DeltaItem *delta) { R::Unknown_3C(delta); Touched.Note(0, delta); Bump(delta); }
-	virtual void Unknown_40(DeltaItem *delta) { R::Unknown_40(delta); Touched.Note(1, delta); }
-	virtual void Unknown_44(DeltaItem *delta) { R::Unknown_44(delta); Touched.Note(2, delta); }
+	virtual void On_Read(DeltaItem *delta) { R::On_Read(delta); Touched.Note(0, delta); Bump(delta); }
+	virtual void On_Validate(DeltaItem *delta) { R::On_Validate(delta); Touched.Note(1, delta); }
+	virtual void On_Invalidate(DeltaItem *delta) { R::On_Invalidate(delta); Touched.Note(2, delta); }
 };
 
 // The factory 0x6F6000's cases (co.cpp's Unknown_Create_Aux_Root) with tracked roots
