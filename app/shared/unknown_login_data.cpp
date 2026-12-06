@@ -5,8 +5,8 @@
 */
 
 
-
-#define UNKNOWN_PACKETDATA_BODIES
+#include "kv_encoder_base.h"
+#include "kv_encoder.h"
 #include "unknown_login_data.h"
 #include "auxdata\linearbu.h"
 #include <winsock.h>

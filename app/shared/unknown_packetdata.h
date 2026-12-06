@@ -16,21 +16,10 @@
 #ifndef UNKNOWN_PACKETDATA_H  // NAME 1 [unknown_packetdata.h]: neutral file name (D10)
 #define UNKNOWN_PACKETDATA_H
 
-#ifdef UNKNOWN_PACKETDATA_BODIES	// the key/value adds' bodies: unknown_login_data.cpp only (kerneltest's stand-ins
-								// and tsk_login.cpp see the declaration; the KV headers pulled app.lib objects into kerneltest)
-#include "kv_encoder_base.h"
-#include "strconv_lib.h"
-#include "kv_encoder.h"	// KVEncoderClass (the bodies only: kv_encoder.h reaches permstr.h)
-// strconv_lib.cpp's converters for the character slot's pairs (here, not in strconv_lib.h: a new
-// overload there moves aux_roots.cpp's inlining, the header canary 0x6FB1E0)
-char *Value_To_String(char *buf, int size, long value);					// 0x4A34D0 (the "long" pairs)
-bool String_To_Value(const char *text, long *value);					// 0x4A3500
-char *Value_To_String(char *buf, int size, __int64 value);				// 0x4A3A80 (the "quad" pairs)
-bool String_To_Value(const char *text, __int64 *value);					// 0x4A3AB0
-inline const char *Type_Name(long) { return "long"; }					// 0x8C1190  // NAME 2 builder: the pairs' type-name overload
-inline const char *Type_Name(__int64) { return "quad"; }				// 0x8C0F70  // NAME 2 builder: the pairs' type-name overload
-
-#endif
+// The key/value headers (kv_encoder.h reaches permstr.h) are included by the .cpp files that define pairs
+// (avatar_desc.cpp, shipcust_desc.cpp, unknown_login_data.cpp), not here: kerneltest's stand-ins and
+// tsk_login.cpp include this header, and the KV headers pulled app.lib objects into kerneltest. The long /
+// __int64 converters the character slot's pairs call are strconv_lib.h's.
 
 // The wire interface 0xAEB9EC (three pure slots) is pk.h's Unknown_PacketDataClass (P-T5-2)
 #include "..\packets\packet_data.h"

@@ -2,9 +2,9 @@
 /*
 **	Original location: e:\build\beta\G\app\shared\shipcust_desc.cpp (client 0x4F6160-0x4F9740)
 **	ShipCustomizationDesc (shipcust_desc.h), partly rebuilt: the race and profession setters, the wire
-**	and key/value slots of the description, its parts and their settings.
-*/
-
+**	and key/value slots of the description, its parts and their settings. */
+#include "kv_encoder_base.h"
+#include "kv_encoder.h"
 #define UNKNOWN_PACKETDATA_BODIES
 #include "shipcust_desc.h"
 #include "auxdata\linearbu.h"

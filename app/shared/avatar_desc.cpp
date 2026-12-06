@@ -2,10 +2,10 @@
 /*
 **	Original location: e:\build\beta\G\app\shared\avatar_desc.cpp (client 0x4BEB50-0x4C45B0)
 **	AvatarDescriptionClass (avatar_desc.h), partly rebuilt: the constructors, the wire and key/value slots,
-**	Clear. The asserted loader 0x4C05D0 and the rest of the window are not yet (notes at the end).
-*/
+**	Clear. The asserted loader 0x4C05D0 and the rest of the window are not yet (notes at the end). */
 
-#define UNKNOWN_PACKETDATA_BODIES	// kv_encoder_base.h's typed adds (D104)
+#include "kv_encoder_base.h"	// the typed adds (D104)
+#include "kv_encoder.h"
 #include "avatar_desc.h"
 #include "auxdata\linearbu.h"
 #include "kv_encoder.h"

@@ -43,6 +43,10 @@ bool String_To_Value(const char *text, char *value);						// 0x4A3310 (sscanf "%
 char *Value_To_String(char *buf, int size, const Vector3 &value);		// 0x4A3750  // NAME 2 builder [buf 2, size 2, value 1]: as the pairs'
 char *Value_To_String(char *buf, int size, const Matrix3D &value);		// 0x4A3850  // NAME 2 builder [buf 2, size 2, value 1]: as the pairs'
 bool String_To_Value(const char *text, Matrix3D *value);					// 0x4A3990  // NAME 2 builder [text 2, value 1]: as the pairs'
+char *Value_To_String(char *buf, int size, long value);					// 0x4A34D0 (the "long" pairs)  // NAME 2 builder [buf 2, size 2, value 1]: as the pairs'
+bool String_To_Value(const char *text, long *value);					// 0x4A3500  // NAME 2 builder [text 2, value 1]: as the pairs'
+char *Value_To_String(char *buf, int size, __int64 value);				// 0x4A3A80 (the "quad" pairs)  // NAME 2 builder [buf 2, size 2, value 1]: as the pairs'
+bool String_To_Value(const char *text, __int64 *value);					// 0x4A3AB0  // NAME 2 builder [text 2, value 1]: as the pairs'
 
 // The money pair's are MoneyType's own (money.cpp: 0x4F0AB0, 0x4F0BE0, 0x4F0640, called from the pair
 // 0x4A7600-0x4A7670 with the value pushed: 0x4F0BE0 takes the address of its stack argument as this)
@@ -56,5 +60,7 @@ inline const char *Type_Name(int) { return "int"; }	// NAME 2 builder: the pairs
 inline const char *Type_Name(bool) { return "bool"; }	// NAME 2 builder: the pairs' type-name overload (kv_pair.h's Get_Type_Name passes the value)
 inline const char *Type_Name(float) { return "float"; }	// NAME 2 builder: the pairs' type-name overload (kv_pair.h's Get_Type_Name passes the value)
 inline const char *Type_Name(unsigned int) { return "unsigned int"; }	// NAME 2 builder: the pairs' type-name overload (kv_pair.h's Get_Type_Name passes the value)
+inline const char *Type_Name(long) { return "long"; }					// 0x8C1190  // NAME 2 builder: the pairs' type-name overload
+inline const char *Type_Name(__int64) { return "quad"; }				// 0x8C0F70  // NAME 2 builder: the pairs' type-name overload
 
 #endif //__STRCONV_LIB_H
