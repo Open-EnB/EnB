@@ -28,7 +28,7 @@ DynamicWindowInterface::DynamicWindowInterface(ClientClass *client, const char *
 	if (name == NULL || *name == '\0') {
 		name = "STANDARD_BLANK_WINDOW";
 	}
-	MainWindow = Create_Get(new DynamicWindowClass(name, 4));
+	MainWindow = Create_NEW(new DynamicWindowClass(name, 4));
 	MainWindow->Set_Level(level);
 	MainGadget = new DynamicWindowGadgetClass(MainWindow, 0x55, 3, false);
 	MainGadget->Set_Sort_Order(1000);

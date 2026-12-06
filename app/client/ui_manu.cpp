@@ -437,10 +437,10 @@ void ManufacturingInterface::One_Time()
 	ListSlider->Attach(Create_Peek(InterfaceMesh->Peek_Object()), 0, 1);
 	Unknown64.Unknown_6870E0(ListSlider, 0x35, View, 1, 0);
 	SpaceClientClass *sclient = Client->As_Space_Client();
-	Unknown0B4 = Create_Get(new UIInvRobjStripClass(sclient, InterfaceMesh->Peek_Object(), 6, "TSM01A.E%02d", 12));
+	Unknown0B4 = Create_NEW(new UIInvRobjStripClass(sclient, InterfaceMesh->Peek_Object(), 6, "TSM01A.E%02d", 12));
 	Unknown0B4->One_Time();
 	Unknown0B4->Change_View(View, 0);
-	ResultStrip = Create_Get(new UIInvRobjStripClass(sclient, InterfaceMesh->Peek_Object(), 1, "TSM01A.RESULT", 13));
+	ResultStrip = Create_NEW(new UIInvRobjStripClass(sclient, InterfaceMesh->Peek_Object(), 1, "TSM01A.RESULT", 13));
 	char buffer[64];
 	for (int k = 0; k < 3; k++) {
 		CategoryColumns[k] = new CategoryColumnClass(k);
@@ -465,7 +465,7 @@ void ManufacturingInterface::One_Time()
 	}
 	ResultStrip->One_Time();
 	ResultStrip->Change_View(View, 0);
-	OverStrip = Create_Get(new UIInvRobjStripClass(sclient, InterfaceMesh->Peek_Object(), 1, "TSM01A.OVER", 14));
+	OverStrip = Create_NEW(new UIInvRobjStripClass(sclient, InterfaceMesh->Peek_Object(), 1, "TSM01A.OVER", 14));
 	OverStrip->One_Time();
 	OverStrip->Change_View(View, 0);
 	RefCountPtr<RenderObjClass> tutorial = Create_Get(InterfaceMesh->Peek_Object()->Get_Sub_Object_By_Name("tutorial"));

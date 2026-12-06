@@ -222,8 +222,8 @@ void ScannerInterface::One_Time()
 
 
 	G_ASSERT(robj);
-	ConFont = Create_Get(new FontSys("MFD_CON", robj, NULL));
-	FactionFont = Create_Get(new FontSys("MFD_FACTION", robj, NULL));
+	ConFont = Create_NEW(new FontSys("MFD_CON", robj, NULL));
+	FactionFont = Create_NEW(new FontSys("MFD_FACTION", robj, NULL));
 	int level = robj->Get_Sort_Level();
 
 	if (level == 0) {
@@ -617,7 +617,7 @@ void ScannerInterface::Unknown_60E6A0(ClientObjectClass *object)
 			{ std::string &text = InterruptInfo->AbilityName; text.assign("Unknown Skill", strlen("Unknown Skill")); }
 		}
 		if (!InterruptInfo->InterruptFont) {
-			InterruptInfo->InterruptFont = Create_Get(new FontSys("MFD_INTERRUPT", robj, NULL));
+			InterruptInfo->InterruptFont = Create_NEW(new FontSys("MFD_INTERRUPT", robj, NULL));
 			InterruptInfo->Get_Interrupt_Font()->Set_Sort_Level(8);
 		}
 		InterruptInfo->Get_Interrupt_Font()->Change_Text(InterruptInfo->AbilityName.c_str(), 0);

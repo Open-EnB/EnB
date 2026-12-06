@@ -176,7 +176,7 @@ void TextEditorGadget::Change_Render_Obj(RenderObjClass *robj)  // NAME 5 thunk 
 		if (top == NULL) {
 			top = object;
 		}
-		RefCountPtr<FontSys> first = Create_Get(new FontSys(Font.c_str(), top, NULL));
+		RefCountPtr<FontSys> first = Create_NEW(new FontSys(Font.c_str(), top, NULL));	// NAME 2 builder: the first text line
 		Lines.push_back(first);
 		Split->Set_Font(first->Font);
 		float width = 0;
@@ -193,7 +193,7 @@ void TextEditorGadget::Change_Render_Obj(RenderObjClass *robj)  // NAME 5 thunk 
 		float y = 0;
 		first->Set_Offset(0, 0);
 		for (rows--; rows > 0; rows--) {
-			first = Create_Get(new FontSys(Font.c_str(), top, NULL));
+			first = Create_NEW(new FontSys(Font.c_str(), top, NULL));
 			Lines.push_back(first);
 			y -= height;
 			first->Set_Offset(0, y * 480.0f);
@@ -587,7 +587,7 @@ void TextEditorGadget::Unknown_6732F0(float x, float y)
 	if (line) {
 		length = strlen(line);
 	}
-	RefCountPtr<FontSys> measure = Create_Get(new FontSys(Font.c_str(), 0, NULL));
+	RefCountPtr<FontSys> measure = Create_NEW(new FontSys(Font.c_str(), 0, NULL));	// NAME 2 builder: a text line used only to measure
 	int column = 0;
 	char buffer[1025];
 	for (int i = 1; i < length; i++) {

@@ -174,12 +174,12 @@ void GuildInterface::One_Time()
 			NameFonts[i] = Create_Peek(TheFontManager->Get_Style(Format_String("name%02d_TSI35a", i).c_str(), Interface_Mesh()));
 			LocationFonts[i] = Create_Peek(TheFontManager->Get_Style(Format_String("LOCATION%02d_TSI35a", i).c_str(), Interface_Mesh()));
 		}
-		GuildListWindow = Create_Get(new GuildListInterface(Client->As_Space_Client()));
+		GuildListWindow = Create_NEW(new GuildListInterface(Client->As_Space_Client()));
 		GuildListWindow->One_Time();
-		LongEntry = Create_Get(new StringEntryInterface(Client->As_Space_Client(), 2, 0xFE));
+		LongEntry = Create_NEW(new StringEntryInterface(Client->As_Space_Client(), 2, 0xFE));
 		LongEntry->One_Time();
 		LongEntry->ConvertText = false;
-		ShortEntry = Create_Get(new StringEntryInterface(Client->As_Space_Client(), 1, 0x14));
+		ShortEntry = Create_NEW(new StringEntryInterface(Client->As_Space_Client(), 1, 0x14));
 		ShortEntry->One_Time();
 		ShortEntry->ConvertText = true;
 		Slider = Add_Slider(0x17, 0);

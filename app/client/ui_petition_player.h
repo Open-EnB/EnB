@@ -26,7 +26,7 @@ public:
 	void Unknown_5D5F00(int key);						// 0x5D5F00 (buttons 2-6 on but key's; inlined into 0x5D5B70)  // NAME 3 agree qwen+sonnet [key]: Unknown_68's
 	void Unknown_5D5F40();								// 0x5D5F40 (buttons 2-6 on; inlined into 0x5D5A90)  // NAME 1 neutral
 
-	RefCountPtr<PetitionPlayerEntryInterface> Page;		// +0xA8 (the page a button opened; released when its Closed is set; its own instance: Create_Get 0x5D5F70 and the temporary's ~RefCountPtr 0x5D5FA0, not ChatPanelUIBase's 0x56CCE0)  // NAME 2: what it holds
+	RefCountPtr<PetitionPlayerEntryInterface> Page;		// +0xA8 (the page a button opened; released when its Closed is set; its own instance: Create_NEW 0x5D5F70 and the temporary's ~RefCountPtr 0x5D5FA0, not ChatPanelUIBase's 0x56CCE0)  // NAME 2: what it holds
 	GadgetClass *Buttons[7];							// +0xAC (by id; [0] unused)  // NAME 3 agree qwen+sonnet: what they are
 };
 

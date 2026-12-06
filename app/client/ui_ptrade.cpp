@@ -131,13 +131,13 @@ void PlayerTradeInterface::One_Time()
 	GadgetClass::Set_Tooltip(Buttons[2], "UI_PTRADE", "CONFIRM");
 	GadgetClass::Set_Tooltip(Buttons[3], "UI_PTRADE", "CREDITS");
 	SpaceClientClass *sclient = Client->As_Space_Client();
-	Unknown0AC = Create_Get(new UIInvRobjStripClass(sclient, InterfaceMesh->Peek_Object(), 6, "TRADE00A.C%02d", 15));
+	Unknown0AC = Create_NEW(new UIInvRobjStripClass(sclient, InterfaceMesh->Peek_Object(), 6, "TRADE00A.C%02d", 15));
 	Unknown0AC->Set_Parent(this);
 	Unknown0AC->One_Time();
-	Unknown0B0 = Create_Get(new UIInvRobjStripClass(sclient, InterfaceMesh->Peek_Object(), 6, "TRADE00A.X%02d", 16));
+	Unknown0B0 = Create_NEW(new UIInvRobjStripClass(sclient, InterfaceMesh->Peek_Object(), 6, "TRADE00A.X%02d", 16));
 	Unknown0B0->Set_Parent(this);
 	Unknown0B0->One_Time();
-	CreditsEntry = Create_Get(new StringEntryInterface(sclient, 0, 9));
+	CreditsEntry = Create_NEW(new StringEntryInterface(sclient, 0, 9));
 	CreditsEntry->One_Time();
 	CreditsEntry->Unknown_64A270("Enter Amount of Credits");
 	GadgetClass *credits = new UIPTradeCreditsGadgetClass(Create_Peek(InterfaceMesh->Unknown_5E26D0()), CreditsEntry);

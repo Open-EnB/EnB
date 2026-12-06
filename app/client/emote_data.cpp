@@ -105,7 +105,7 @@ void EmoteDataClass::Unknown_7E6860()
 		if (Peek_Client_Object() != 0 && Peek_Client_Object()->Unknown_6F5A40()) {
 			SoundLibrary::Play_2D_Sound(EmoteSounds[CurrentEmote], 2);
 		} else {
-			Sound = Create_Get(SoundLibrary::Play_3D_Sound(EmoteSounds[CurrentEmote], Matrix3D(true), 1, 1.0f));
+			Sound = Create_NEW(SoundLibrary::Play_3D_Sound(EmoteSounds[CurrentEmote], Matrix3D(true), 1, 1.0f));
 		}
 	}
 	unsigned int elapsed = Peek_Client()->CurrentTime - StartTime;
@@ -329,7 +329,7 @@ bool EmoteDataClass::Unknown_7E7A70()
 **	of pktriggeremote.h's static EmoteSounds, after its EmoteNames 0xBA13BC (emote_data.h includes it;
 **	retail's .data has the 9 copies of both, binary.md 5.10).
 **	The template instances after the file's functions: std::deque<EmoteType>'s destructor 0x7E6570,
-**	operator*(Matrix3D, Matrix3D) 0x7E6E40, Create_Get 0x7E7AA0 and ~RefCountPtr<Sound3DClass>
+**	operator*(Matrix3D, Matrix3D) 0x7E6E40, Create_NEW 0x7E7AA0 and ~RefCountPtr<Sound3DClass>
 **	0x7E7AD0, deque's _Buyback 0x7E7B10, _Freefront 0x7E7CD0, _Growmap 0x7E7D70 and its iterator's
 **	constructor 0x7E7E00. 0x7E79D0 is inlined by the destructor, 0x7E6860, 0x7E7620 and 0x7E7700;
 **	0x7E7620 has no caller (0x7E6860 inlines it).

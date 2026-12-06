@@ -79,7 +79,7 @@ void PlayerOptionsInterface::One_Time()
 		}
 		Slider = Add_Slider(0xE, 0);
 		Slider->Attach(InterfaceMesh, 0, 0);
-		IgnoreEntry = Create_Get(new StringEntryInterface(Client->As_Space_Client(), 1, 0x14));
+		IgnoreEntry = Create_NEW(new StringEntryInterface(Client->As_Space_Client(), 1, 0x14));
 		IgnoreEntry->One_Time();
 		IgnoreEntry->ConvertText = true;
 		IgnoreEntry->Unknown_64A270("Ignore Player");

@@ -19,7 +19,7 @@ class FriendsInterface;		// ui_friends.h's (+0xDC)
 class GuildInterface;			// ui_guild.cpp's (+0xE0)
 class RadioListInterface;		// ui_radio_list.h's (+0xE4)
 class RadioAdminInterface;		// ui_radio_admin.h's (+0xE8)
-
+class ChatReplyInterface;		// unknown_56e170.h's (+0x1E8)
 #include "ui_combobox.h"	// ComboboxInterface: the panel's combos (Combo[]; was UIChatComboClass, P-TG4-1)
 
 
@@ -139,7 +139,7 @@ public:
 	std::string Unknown158[3];							// +0x158
 	std::string ReplyNames[5];							// +0x188	// NAME 3 agree qwen+sonnet; was Unknown188
 	std::string Unknown1D8;								// +0x1D8
-	RefCountPtr<InterfaceMemberClass> ReplyList;							// +0x1E8	// NAME 3 agree qwen+sonnet; was Unknown1E8
+	RefCountPtr<ChatReplyInterface> ReplyList;							// +0x1E8 (a RefCountPtr<ChatReplyInterface>, not <InterfaceMemberClass>: the panel's Create_NEW 0x56CDD0 is the ChatReplyInterface friend, thunk order 0.0012, N24 2026-12-05)	// NAME 3 agree qwen+sonnet; was Unknown1E8
 	int ReplyListMode;										// +0x1EC	// NAME 3 agree qwen+sonnet; was Unknown1EC
 	bool Unknown1F0;									// +0x1F0
 	std::string Unknown1F4;								// +0x1F4

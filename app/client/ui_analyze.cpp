@@ -138,13 +138,13 @@ void UIAnalyzeClass::One_Time()
 	GadgetClass::Set_Tooltip(Buttons[6], "UI_ANALYZE", "ICON_INV");
 	KeyList.Add(KernelEventClass(0x1B), (void *)1);
 	SpaceClientClass *sclient = Client->As_Space_Client();
-	Unknown0D4 = Create_Get(new UIInvRobjStripClass(sclient, InterfaceMesh->Peek_Object(), 6, "TSM02A.E%02d", 12));
+	Unknown0D4 = Create_NEW(new UIInvRobjStripClass(sclient, InterfaceMesh->Peek_Object(), 6, "TSM02A.E%02d", 12));
 	Unknown0D4->One_Time();
 	Unknown0D4->Change_View(View, 0);
-	ResultStrip = Create_Get(new UIInvRobjStripClass(sclient, InterfaceMesh->Peek_Object(), 1, "TSM02A.RESULT", 13));
+	ResultStrip = Create_NEW(new UIInvRobjStripClass(sclient, InterfaceMesh->Peek_Object(), 1, "TSM02A.RESULT", 13));
 	ResultStrip->One_Time();
 	ResultStrip->Change_View(View, 0);
-	OverStrip = Create_Get(new UIInvRobjStripClass(sclient, InterfaceMesh->Peek_Object(), 1, "TSM02A.OVER", 14));
+	OverStrip = Create_NEW(new UIInvRobjStripClass(sclient, InterfaceMesh->Peek_Object(), 1, "TSM02A.OVER", 14));
 	OverStrip->One_Time();
 	OverStrip->Change_View(View, 0);
 	char name[64];

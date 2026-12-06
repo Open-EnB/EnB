@@ -709,9 +709,9 @@ void TradeInterface::Unknown_652670()
 {
 	SpaceClientClass *client = Client->As_Space_Client();
 	if (Unknown150.empty()) {
-		Unknown150.push_back(Create_Get(new InvDataClass(1, client)));
-		Unknown150.push_back(Create_Get(new InvDataClass(2, client)));
-		Unknown150.push_back(Create_Get(new InvDataClass(3, client)));
+		Unknown150.push_back(Create_NEW(new InvDataClass(1, client)));
+		Unknown150.push_back(Create_NEW(new InvDataClass(2, client)));
+		Unknown150.push_back(Create_NEW(new InvDataClass(3, client)));
 	}
 }
 

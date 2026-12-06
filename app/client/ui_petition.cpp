@@ -99,7 +99,7 @@ bool PetitionInterface::Process_Input(int key)
 		case 2:
 			if (!Page) {
 				Deactivate();
-				Page = Create_Get(new PopupBrowserInterface(Client->As_Space_Client(), 0, "Knowledgebase", NULL));
+				Page = Create_NEW(new PopupBrowserInterface(Client->As_Space_Client(), 0, "Knowledgebase", NULL));
 				Page->One_Time();
 				Page->Change_View(View, 1);
 				SoundLibrary::Play_2D_Sound("Roll_Select02b.wav", 2);
@@ -108,7 +108,7 @@ bool PetitionInterface::Process_Input(int key)
 		case 3:
 			if (!Page) {
 				Deactivate();
-				Page = Create_Get(new PopupBrowserInterface(Client->As_Space_Client(), 2, "Bug Submission", NULL));
+				Page = Create_NEW(new PopupBrowserInterface(Client->As_Space_Client(), 2, "Bug Submission", NULL));
 				Page->One_Time();
 				Page->Change_View(View, 1);
 				SoundLibrary::Play_2D_Sound("Roll_Select02b.wav", 2);
@@ -117,7 +117,7 @@ bool PetitionInterface::Process_Input(int key)
 		case 4:
 			if (!Page) {
 				Deactivate();
-				Page = Create_Get(new PopupBrowserInterface(Client->As_Space_Client(), 1, "Tech Support", NULL));
+				Page = Create_NEW(new PopupBrowserInterface(Client->As_Space_Client(), 1, "Tech Support", NULL));
 				Page->One_Time();
 				Page->Change_View(View, 1);
 				SoundLibrary::Play_2D_Sound("Roll_Select02b.wav", 2);
@@ -131,7 +131,7 @@ bool PetitionInterface::Process_Input(int key)
 			if (Page) {
 				return(true);
 			}
-			Page = Create_Get(new PetitionStuckInterface(Client->As_Space_Client(), (key == 6) ? 2 : 1));
+			Page = Create_NEW(new PetitionStuckInterface(Client->As_Space_Client(), (key == 6) ? 2 : 1));
 			Page->Set_Parent(this);
 			Page->One_Time();
 			Page->Unknown_88(InterfaceMesh, "TRANS_BONE");
@@ -144,7 +144,7 @@ bool PetitionInterface::Process_Input(int key)
 				return(true);
 			}
 			Deactivate();
-			Page = Create_Get(new PetitionPlayerInterface(Client->As_Space_Client()));
+			Page = Create_NEW(new PetitionPlayerInterface(Client->As_Space_Client()));
 			Page->Set_Parent(this);
 			Page->One_Time();
 			Page->Change_View(View, 1);

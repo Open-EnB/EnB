@@ -425,7 +425,7 @@ void StarbaseViewClass::Unknown_69D030(int index)
 		case 0:
 			if (!Unknown174) {
 				std::string name = Unknown_6A2120(0);
-				Unknown174 = Create_Get(new StarbaseInterface(this, Unknown80, 0, name.c_str()));
+				Unknown174 = Create_NEW(new StarbaseInterface(this, Unknown80, 0, name.c_str()));
 				Unknown174->One_Time();
 				Unknown_6B4940(Unknown174.Peek());
 				Client->As_Space_Client()->Unknown_74CA70();
@@ -436,7 +436,7 @@ void StarbaseViewClass::Unknown_69D030(int index)
 		case 1:
 			if (!Unknown178) {
 				std::string name = Unknown_6A2120(1);
-				Unknown178 = Create_Get(new StarbaseInterface(this, Unknown80, 1, name.c_str()));
+				Unknown178 = Create_NEW(new StarbaseInterface(this, Unknown80, 1, name.c_str()));
 				Unknown178->One_Time();
 				Unknown_6B4940(Unknown178.Peek());
 				Client->As_Space_Client()->Unknown_74CA70();
@@ -447,7 +447,7 @@ void StarbaseViewClass::Unknown_69D030(int index)
 		case 3:
 			if (!Unknown17C) {
 				std::string name = Unknown_6A2120(3);
-				Unknown17C = Create_Get(new StarbaseInterface(this, Unknown80, 3, name.c_str()));
+				Unknown17C = Create_NEW(new StarbaseInterface(this, Unknown80, 3, name.c_str()));
 				Unknown17C->One_Time();
 				Unknown_6B4940(Unknown17C.Peek());
 				Client->As_Space_Client()->Unknown_74CA70();
@@ -458,7 +458,7 @@ void StarbaseViewClass::Unknown_69D030(int index)
 		case 2:
 			if (!Unknown180) {
 				std::string name = Unknown_6A2120(2);
-				Unknown180 = Create_Get(new StarbaseInterface(this, Unknown80, 2, name.c_str()));
+				Unknown180 = Create_NEW(new StarbaseInterface(this, Unknown80, 2, name.c_str()));
 				Unknown180->One_Time();
 				Unknown_6B4940(Unknown180.Peek());
 				Client->As_Space_Client()->Unknown_74CA70();
@@ -964,7 +964,7 @@ void StarbaseViewClass::Unknown_69F540(const RefCountPtr<RenderObjClass> &model,
 {
 	if (model) {
 		Unknown_69F480(index);
-		Channels[index].Anim = Create_Get(WW3DAssetManager::Get_Instance()->Get_HAnim(name));
+		Channels[index].Anim = Create_NEW(WW3DAssetManager::Get_Instance()->Get_HAnim(name));
 		if (Channels[index].Anim) {
 			Channels[index].Model = model;
 			if (once) {
@@ -1039,7 +1039,7 @@ void StarbaseViewClass::Unknown_69F8F0(int type, int arg)
 	switch (type) {
 		case 5:
 			if (!Refinery) {
-				Refinery = Create_Get(new RefineryInterface(this, *Unknown7C));	// (ui_refinery.h)
+				Refinery = Create_NEW(new RefineryInterface(this, *Unknown7C));	// (ui_refinery.h)
 				Refinery->One_Time();
 				Unknown_6B4940(Refinery.Peek());
 				Refinery->Activate();
@@ -1050,7 +1050,7 @@ void StarbaseViewClass::Unknown_69F8F0(int type, int arg)
 			break;
 		case 6:
 			if (!Analyze) {
-				Analyze = Create_Get(new UIAnalyzeClass(this, *Unknown7C));	// (ui_analyze.h)
+				Analyze = Create_NEW(new UIAnalyzeClass(this, *Unknown7C));	// (ui_analyze.h)
 				Analyze->One_Time();
 				Unknown_6B4940(Analyze.Peek());
 				Analyze->Activate();
@@ -1061,7 +1061,7 @@ void StarbaseViewClass::Unknown_69F8F0(int type, int arg)
 			break;
 		case 7:
 			if (!Manufacturing) {
-				Manufacturing = Create_Get(new ManufacturingInterface(this, *Unknown7C));
+				Manufacturing = Create_NEW(new ManufacturingInterface(this, *Unknown7C));
 				Manufacturing->One_Time();
 				Unknown_6B4940(Manufacturing.Peek());
 				Manufacturing->Activate();
@@ -1074,7 +1074,7 @@ void StarbaseViewClass::Unknown_69F8F0(int type, int arg)
 		{
 			SpaceClientClass *client = Client->As_Space_Client();	// NAME 2 builder: the space client (As_Space_Client)
 			if (!Unknown190) {
-				Unknown190 = Create_Get(new TalkTreeInterface(client, 1));
+				Unknown190 = Create_NEW(new TalkTreeInterface(client, 1));
 				Unknown190->One_Time();
 				Unknown190->Change_View(this, false);
 				Client->As_Space_Client()->Unknown_74CA70();
@@ -1088,7 +1088,7 @@ void StarbaseViewClass::Unknown_69F8F0(int type, int arg)
 		}
 		case 8:
 			if (!Jobs) {
-				Jobs = Create_Get(new JobsInterface(Client->As_Space_Client()));
+				Jobs = Create_NEW(new JobsInterface(Client->As_Space_Client()));
 				Jobs->One_Time();
 				Jobs->Change_View(this, true);
 				Client->As_Space_Client()->Unknown_74CA70();
@@ -1106,7 +1106,7 @@ void StarbaseViewClass::Unknown_69F8F0(int type, int arg)
 				client->ChatPanel->Unknown_568690();
 			}
 			if (!Unknown198) {
-				Unknown198 = Create_Get(new WebInterface(Client->As_Space_Client()));
+				Unknown198 = Create_NEW(new WebInterface(Client->As_Space_Client()));
 				Unknown198->One_Time();
 				Unknown198->Change_View(this, true);
 				Client->As_Space_Client()->Unknown_74CA70();
@@ -1124,7 +1124,7 @@ void StarbaseViewClass::Unknown_69F8F0(int type, int arg)
 				client->ChatPanel->Unknown_568690();
 			}
 			if (!AvatarUI) {
-				AvatarUI = Create_Get(new StarbaseAvatarCreationInterface(this, *Unknown7C));
+				AvatarUI = Create_NEW(new StarbaseAvatarCreationInterface(this, *Unknown7C));
 				AvatarUI->One_Time();
 				Unknown_6B4940(AvatarUI.Peek());
 				AvatarUI->Change_View(this, true);
@@ -1147,7 +1147,7 @@ void StarbaseViewClass::Unknown_69F8F0(int type, int arg)
 				client->ChatPanel->Unknown_568690();
 			}
 			if (!ShipUI) {
-				ShipUI = Create_Get(new StarbaseShipCustomizeInterface(this, *Unknown7C));
+				ShipUI = Create_NEW(new StarbaseShipCustomizeInterface(this, *Unknown7C));
 				Unknown_6B4940(ShipUI.Peek());
 				ShipUI->One_Time();
 				ShipUI->Change_View(this, true);
@@ -1365,7 +1365,7 @@ void StarbaseViewClass::Unknown_6A1000(const char *name)
 		Unknown1C0->Stop();
 		Unknown1C0 = NULL;
 	}
-	Unknown1C0 = Create_Get(SoundLibrary::Play_2D_Sound(name, 1));
+	Unknown1C0 = Create_NEW(SoundLibrary::Play_2D_Sound(name, 1));
 	if (Unknown1C0) {
 		Unknown1C0->Set_Loop_Count(0);
 	}

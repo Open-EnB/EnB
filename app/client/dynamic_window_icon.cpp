@@ -70,7 +70,7 @@ void DynamicWindowIconClass::Set_Texture(const RefCountPtr<TextureClass> &textur
 
 RefCountPtr<RenderObjClass> DynamicWindowIconClass::Create_Render_Object(const std::string &texture_name, const Vector2 &size)
 {
-	RefCountPtr<TextureClass> texture = Create_Get(WW3DAssetManager::Get_Instance()->Get_Texture(texture_name.c_str(), MIP_LEVELS_ALL, WW3D_FORMAT_UNKNOWN, true));
+	RefCountPtr<TextureClass> texture = Create_NEW(WW3DAssetManager::Get_Instance()->Get_Texture(texture_name.c_str(), MIP_LEVELS_ALL, WW3D_FORMAT_UNKNOWN, true));	// NAME 2 builder: the icon texture
 	if (!texture) {
 		return NULL;
 	}
@@ -110,7 +110,7 @@ RefCountPtr<RenderObjClass> DynamicWindowIconClass::Create_Render_Object(const R
 **	Create_Render_Object 0x51A080 / 0x51A190 (as dynamic_window_toggle.cpp's: a two-triangle strip of the texture,
 **	size wide and high, centred), then the header and template instances: MeshMatDescClass::Get_UV_Array_By_Index
 **	0x51A4F0, UVBufferClass's destructors 0x51A5E0 / 0x51A610, DynamicMeshModel's Set_Single_Shader 0x51A650,
-**	Create_NEW<DynamicWindowIconClass> 0x51A690, Create_Get<TextureClass> 0x51A6F0, Create_NEW<DynamicMeshClass>
+**	Create_NEW<DynamicWindowIconClass> 0x51A690, Create_NEW<TextureClass> 0x51A6F0, Create_NEW<DynamicMeshClass>
 **	0x51A720 and ShareBufferClass<Vector2>'s destructors to 0x51A7AF. The class name is the file's (D24; no RTTI).
 **	The mesh's shader is _PresetAdditive2DShader (0x51A253 pushes 0xC01180: its initialiser 0x93B2B0 writes 0x94037),
 **	not Alpha2D (0xC01138), which the client reads only in Bitmap2DObjClass's constructors (run 2026-11-21 PRESET).

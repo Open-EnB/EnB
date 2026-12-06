@@ -130,7 +130,7 @@ void FriendsInterface::One_Time()
 		CheckButtons[1]->Set_Checked(RestrictedStatus);
 		Slider = Add_Slider(0x15, 0);
 		Slider->Attach(InterfaceMesh, 0, 0);
-		Unknown0B0 = Create_Get(new StringEntryInterface(Client->As_Space_Client(), 1, 0x14));
+		Unknown0B0 = Create_NEW(new StringEntryInterface(Client->As_Space_Client(), 1, 0x14));
 		Unknown0B0->One_Time();
 		Unknown0B0->ConvertText = true;
 		Unknown0B0->Unknown_64A270("Friend Player");
