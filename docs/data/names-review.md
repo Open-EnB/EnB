@@ -10,7 +10,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 5 | the client names it (a string, RTTI, an assert, `__FILE__`, the thunk order) | 3806 | 644 |
 | 4 | unused | 0 | 0 |
 | 3 | two models agree, and the name follows the conventions | 6131 | 0 |
-| 2 | one namer's description of what it is or does | 9661 | 3074 |
+| 2 | one namer's description of what it is or does | 9664 | 3074 |
 | 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 17330 | 4717 |
 
 ## For review (score 3 and below)
@@ -22538,10 +22538,13 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `buffer` | `app/client/unknown_6ca0c0.cpp:205` | builder: the text 0x6D8DC0 prints |
 | 2 | `bounds` | `app/client/unknown_6ca0c0.cpp:256` | builder: the attached sub-object's box; the client's 24-byte slot at [esp+0x24]: only Extent.X (0x30) is written (0x6CAE6B) and read (0x6CAE74); CYCLE's half shares the Center half |
 | 2 | `box` | `app/client/unknown_6ca0c0.cpp:259` | builder: the box's width on screen, 1.9 times its X extent |
+| 2 | `sum` | `app/client/unknown_6ca0c0.cpp:267` | builder: total wrap shift (width + box_width) |
 | 2 | `x` | `app/client/unknown_6ca0c0.cpp:286` | builder: the way left to the target, and where the text is; the client keeps y in pos.Y ([esp+0x40]) in both arms and reads Get_Position's result through eax (0x6CB00B) |
 | 2 | `y` | `app/client/unknown_6ca0c0.cpp:286` | builder: the way left to the target, and where the text is; the client keeps y in pos.Y ([esp+0x40]) in both arms and reads Get_Position's result through eax (0x6CB00B) |
 | 2 | `pos` | `app/client/unknown_6ca0c0.cpp:286` | builder: the way left to the target, and where the text is; the client keeps y in pos.Y ([esp+0x40]) in both arms and reads Get_Position's result through eax (0x6CB00B) |
+| 2 | `xs` | `app/client/unknown_6ca0c0.cpp:572` | builder: alias read keeps the client's reload after the direct store (0x6CBEC7) |
 | 2 | `buffer` | `app/client/unknown_6ca0c0.cpp:577` | builder: the text 0x6D8DC0 prints |
+| 2 | `dirty` | `app/client/unknown_6ca0c0.cpp:585` | builder: alias store pins Unknown4C5 = false below ~StringClass's lea (0x6CC097) |
 | 2 | `text` | `app/client/unknown_6ca0c0.cpp:629` | builder |
 | 2 | `buffer` | `app/client/unknown_6ca0c0.cpp:633` | builder: the text 0x6D8DC0 prints |
 | 2 | `EffectInfoStruct::EffectType` | `app/client/unknown_6ca0c0.h:7` | the client's ini words |

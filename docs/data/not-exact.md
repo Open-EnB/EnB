@@ -7,7 +7,7 @@ comment. The function is the next signature after a comment at column 0, otherwi
 above the line (best effort: check the line). Regenerate with `python tools/re/notexact.py`;
 edit the comments in the code, not this file.
 
-172 entries in 95 files.
+171 entries in 94 files.
 
 | File:line | Function | Form | Comment |
 |---|---|---|---|
@@ -144,7 +144,6 @@ edit the comments in the code, not this file.
 | `app/shared/landdmap.cpp:594` | `DisplacementMapLandClass::Unknown_468D50` | mention | NOT EXACT (0x468240, Matrox only, never run): the draw's helpers 0x468240, 0x468920 (0x468D50 and the draw 0x466F60 are exact). |
 | `app/shared/orbitalmanager.cpp:164` | `OrbitalObject::Update` | marker | NOT EXACT 0x4F2CB0: frame 0x90 equal, masked residue 10 rows: the client copies all of z out of rot (rot's slots then hold y), this form one of three |
 | `app/shared/proj_man.cpp:627` | `ProjectionManagerClass::Generate_Static_Shadow` | marker | NOT EXACT: 0x493620, 1 register row in the inlined Get_Static_Shadow_Tex_Mgr (mov eax,esi / test eax,eax). DEAD in retail: nothing that runs in client.exe calls or references it (callcount run 2026-12-05); retail's /incremental link kept it, our client's link drops it. |
-| `app/shared/px_collision.cpp:95` | `PxCollision::Unknown_453F10` | marker | NOT EXACT: order-only (masked 0, raw 8: four edge products' X terms load the axis component first where the client loads the extent; RT1's variant v5, the edge products scalar-first, self / other at the top, no delta local, Unknown24 stored once after the if (i) arms (NX5: masked 18 -> 0); attempts.py show 0x453F10). DEAD in retail: nothing that runs in client.exe calls or references it (callcount... |
 | `app/shared/split_string.cpp:28` | `SplitStringClass::Split` | marker | NOT EXACT 0x4F9D90: inline-budget (residue 104, was 201): the head has the client's registers (buf esi, this ebx: skip declared after the cursor test) and frame 0x40 (the block round the add-line code); left: the client zeroes skip between the cursor compare and its jne, stores the too-wide branch's first strlen(buf) in a slot (a named length flips out back into a register here), builds the fill c... |
 | `app/shared/spln_db.cpp:95` | `SplineDatabaseClass::Save` | marker | NOT EXACT: inline-budget (Save_Chunks inlined as the client, but GenericList::First_Valid called out of line in its entries loop) @0x484D00 DEAD in retail: nothing that runs in client.exe calls or references it (callcount run 2026-12-05); retail's /incremental link kept it, our client's link drops it. |
 | `app/shared/spln_db.cpp:487` | `SplineDatabaseClass::Get_Color_Curves` | marker | NOT EXACT 0x485440: inline-budget (the client calls HashListClass::Find out of line for _G only) |
