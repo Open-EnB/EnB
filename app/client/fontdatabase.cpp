@@ -1136,6 +1136,17 @@ FontStringFilesClass::FontStringFilesClass()
 	Load("fc_default.ini");
 }
 
+FontStringFilesClass::~FontStringFilesClass()
+{
+	Unload("fc_default.ini");
+	std::hash_map<std::string, StringFileEntryStruct *>::iterator it;
+	for (it = Files.begin(); it != Files.end(); ++it) {
+		StringFileEntryStruct *file = (*it).second;
+		fontDatabase->Unload_String_File(file->Name.c_str());
+		delete file;
+	}
+	Files.clear();
+}
 
 StringFileEntryStruct *FontStringFilesClass::Find(const char *name)
 {
@@ -1160,7 +1171,6 @@ void FontStringFilesClass::Load(const char *name)
 	}
 }
 
-
 void FontStringFilesClass::Unload(const char *name)
 {
 	if (name == NULL) return;
@@ -1175,7 +1185,6 @@ void FontStringFilesClass::Unload(const char *name)
 	}
 }
 
-
 int FontInitStruct::Find_Chat_Index(const char *chat_name)
 {
 	for (int i = 0; i < MAXFONTS; i++) {
@@ -1183,15 +1192,6 @@ int FontInitStruct::Find_Chat_Index(const char *chat_name)
 	}
 	return -1;
 }
-
-
-
-
-
-
-
-
-
 
 
 
@@ -1316,17 +1316,17 @@ bool FontInitStruct::Load_Saved_Font(unsigned int idx, FontDatabaseClass *fdb)
 	return false;
 }
 
-FontStringFilesClass::~FontStringFilesClass()
-{
-	Unload("fc_default.ini");
-	std::hash_map<std::string, StringFileEntryStruct *>::iterator it;
-	for (it = Files.begin(); it != Files.end(); ++it) {
-		StringFileEntryStruct *file = (*it).second;
-		fontDatabase->Unload_String_File(file->Name.c_str());
-		delete file;
-	}
-	Files.clear();
-}
+
+
+
+
+
+
+
+
+
+
+
 
 /*
 **	Reconstruction notes (fontdatabase.cpp)
