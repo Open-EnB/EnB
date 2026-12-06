@@ -419,9 +419,9 @@ bool GadgetSlider::Unknown_2C(KernelEventClass *event, float x, float y, unsigne
 	if (Is_Enabled()) {
 		unsigned int now = Get_Milliseconds();
 		int delay = Unknown_B8D434;
-		if (mask & 0x11) {
+		if (mask & (LEFTPRESS | RIGHTPRESS)) {
 			GadgetClass::Unknown_2C(event, x, y, mask);
-			Unknown_68();
+			Sticky_Acquire();
 			delay = Unknown_B8D430;
 			PressedPart = HoverPart;
 			UnknownFC = now;
@@ -449,9 +449,9 @@ bool GadgetSlider::Unknown_2C(KernelEventClass *event, float x, float y, unsigne
 				Unknown_496110(PressedObject.Peek(), color.X, color.Y, color.Z);
 			}
 		} else if (Unknown_BE5F24 == this ? true : Unknown_BE5F28 == this) {
-			if (mask & 0x44) {
+			if (mask & (LEFTRELEASE | RIGHTRELEASE)) {
 				GadgetClass::Unknown_2C(event, x, y, mask);
-				Unknown_6C();
+				Sticky_Release();
 				if (PressedObject != NULL) {
 					Vector3 color = Unknown_A0();
 					Unknown_496110(PressedObject.Peek(), color.X, color.Y, color.Z);
@@ -459,11 +459,11 @@ bool GadgetSlider::Unknown_2C(KernelEventClass *event, float x, float y, unsigne
 				}
 				return(true);
 			}
-			if (mask & 0x22) {
+			if (mask & (LEFTHELD | RIGHTHELD)) {
 				Is_Over(x, y);
 				GadgetClass::Unknown_2C(event, x, y, mask);
 			}
-		} else if (mask & 0x1000) {
+		} else if (mask & WHEEL) {
 			switch (event->Key) {
 				case 0x101:
 					Set_Value(Value - 1.0f, false);

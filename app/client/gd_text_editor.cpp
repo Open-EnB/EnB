@@ -56,17 +56,17 @@ Unknown_671300Class::~Unknown_671300Class()
 bool Unknown_671300Class::Unknown_2C(KernelEventClass *event, float x, float y, unsigned int mask)
 {
 	if (Is_Enabled()) {
-		if (mask & 0x11) {
+		if (mask & (LEFTPRESS | RIGHTPRESS)) {
 			Unknown_66B770Class::Unknown_2C(event, x, y, mask);
 			Unknown64 = true;
 			return true;
 		}
-		if (mask & 0x22) {
+		if (mask & (LEFTHELD | RIGHTHELD)) {
 			Unknown_66B770Class::Unknown_2C(event, x, y, mask);
 			Unknown65 = true;
 			return true;
 		}
-		if (mask & 0x44) {
+		if (mask & (LEFTRELEASE | RIGHTRELEASE)) {
 			Unknown_66B770Class::Unknown_2C(event, x, y, mask);
 			MiddleButtonHeld = true;
 			return true;
@@ -229,7 +229,7 @@ bool TextEditorGadget::Unknown_2C(KernelEventClass *event, float x, float y, uns
 		if (!event->Is_Up()) {
 			SoundLibrary::Play_2D_Sound("fontclick.wav", 2);
 		}
-		if (mask & 0x100) {
+		if (mask & KEYBOARD) {
 			if (!event->Is_Up()) {
 				switch (event->Key) {
 					case 0x26:
@@ -263,17 +263,17 @@ bool TextEditorGadget::Unknown_2C(KernelEventClass *event, float x, float y, uns
 			GadgetClass::Unknown_2C(event, x, y, mask);
 			return true;
 		}
-		if (mask & 5) {
+		if (mask & (LEFTPRESS | LEFTRELEASE)) {
 			GadgetClass::Unknown_2C(event, x, y, mask);
 			if (!RenderObjGadgetClass::Is_Over(x, y) || Unknown_6735A0(x, y)) {
 				Drop_Focus();
-			} else if (mask & 1) {
+			} else if (mask & LEFTPRESS) {
 				Unknown_6732F0(x, y);
 			}
 		}
 		return true;
 	}
-	if (mask & 1) {
+	if (mask & LEFTPRESS) {
 		GadgetClass::Unknown_2C(event, x, y, mask);
 		SoundLibrary::Play_2D_Sound("fontclick.wav", 2);
 		Unknown_6732F0(x, y);
@@ -284,9 +284,9 @@ bool TextEditorGadget::Unknown_2C(KernelEventClass *event, float x, float y, uns
 	return false;
 }
 // @0x6725B0
-bool TextEditorGadget::Unknown_68()
+bool TextEditorGadget::Sticky_Acquire()
 {
-	if (GadgetClass::Unknown_68()) {
+	if (GadgetClass::Sticky_Acquire()) {
 		for (std::vector<RefCountPtr<FontSys> >::iterator it = Lines.begin(); it != Lines.end(); it++) {
 			RefCountPtr<FontSys> line = *it;
 			line->Set_Has_Focus(true);
@@ -297,9 +297,9 @@ bool TextEditorGadget::Unknown_68()
 }
 
 // @0x672680
-void TextEditorGadget::Unknown_6C()
+void TextEditorGadget::Sticky_Release()
 {
-	GadgetClass::Unknown_6C();
+	GadgetClass::Sticky_Release();
 	for (std::vector<RefCountPtr<FontSys> >::iterator it = Lines.begin(); it != Lines.end(); it++) {
 		RefCountPtr<FontSys> line = *it;
 		line->Set_Has_Focus(false);
@@ -521,10 +521,10 @@ bool TextEditorGadget::Cursor_End()
 void TextEditorGadget::Take_Focus()
 {
 	if (Unknown_BE5F24 != this && Unknown_BE5F24 == NULL) {
-		if ((Unknown_BE5F34 & 0xF) == 0) {
+		if ((Unknown_BE5F34 & (LEFTPRESS | LEFTHELD | LEFTRELEASE | LEFTUP)) == 0) {
 			Unknown_BE5F34 = 1;
 		}
-		Unknown_68();
+		Sticky_Acquire();
 		Unknown_A8 = Unknown_42EE00(true);
 		if (Unknown60) {
 			Edit->Clear();
@@ -539,7 +539,7 @@ void TextEditorGadget::Take_Focus()
 void TextEditorGadget::Drop_Focus()
 {
 	if (Unknown_BE5F24 == this) {
-		Unknown_6C();
+		Sticky_Release();
 		Unknown_42EE00(Unknown_A8);
 	}
 }
@@ -556,7 +556,7 @@ bool TextEditorGadget::Unknown_6732A0()
 	if (Unknown_BE5F24 != this) {
 		Unknown_BE5F34 = 1;
 		Delete();
-		Unknown_68();
+		Sticky_Acquire();
 		Unknown_A8 = Unknown_42EE00(true);
 		return true;
 	}

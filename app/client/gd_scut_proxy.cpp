@@ -33,12 +33,12 @@ UIScutProxyGadgetClass::~UIScutProxyGadgetClass()
 bool UIScutProxyGadgetClass::Unknown_2C(KernelEventClass *event, float x, float y, unsigned int mask)
 {
 	if (RObjProxyGadgetClass::Unknown_2C(event, x, y, mask)) {
-		if (mask & 1) {
+		if (mask & LEFTPRESS) {
 			Owner->Owner->View->Unknown_44();
 			Owner->Set_Active_Shortcut(this);
 			return(true);
 		}
-		if (mask & 4) {
+		if (mask & LEFTRELEASE) {
 			Owner->Owner->View->Unknown_44();
 			Owner->Set_Active_Shortcut(NULL);
 		}

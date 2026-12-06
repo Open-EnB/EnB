@@ -75,38 +75,38 @@ bool GalaxyMapGadgetClass::Unknown_2C(KernelEventClass *event, float x, float y,
 {
 	FAIL_IF(!GalaxyMap) return(false);
 	if (Is_Enabled()) {
-		if (mask & 0x11) {
+		if (mask & (LEFTPRESS | RIGHTPRESS)) {
 			PIPSceneGadget::Unknown_2C(event, x, y, mask);
-			Unknown_68();
+			Sticky_Acquire();
 			if (!GalaxyMap->Unknown_53FE10()) {
-				Set_Cursor((mask & 1) ? 0x18 : 0x16);
+				Set_Cursor((mask & LEFTPRESS) ? 0x18 : 0x16);
 			}
 			WrapPosition = Position;
 			return(true);
 		}
-		if (((mask & 4) && Unknown_BE5F24 == this) || ((mask & 0x40) && Unknown_BE5F28 == this)) {
+		if (((mask & LEFTRELEASE) && Unknown_BE5F24 == this) || ((mask & RIGHTRELEASE) && Unknown_BE5F28 == this)) {
 			PIPSceneGadget::Unknown_2C(event, x, y, mask);
-			Unknown_6C();
+			Sticky_Release();
 			if (!WrapPointer) {
-				GalaxyMap->Unknown_53FDA0((mask & 0x40) == 0x40);
+				GalaxyMap->Unknown_53FDA0((mask & RIGHTRELEASE) == RIGHTRELEASE);
 			} else {
 				WrapPointer = false;
 			}
 			Set_Cursor(2);
 			return(true);
 		}
-		if (((mask & 2) && Unknown_BE5F24 == this) || ((mask & 0x20) && Unknown_BE5F28 == this)) {
+		if (((mask & LEFTHELD) && Unknown_BE5F24 == this) || ((mask & RIGHTHELD) && Unknown_BE5F28 == this)) {
 			PIPSceneGadget::Unknown_2C(event, x, y, mask);
 			if (Unknown_42EC60(0x11, 0)) {
 				Unknown_6692E0();
-			} else if (mask & 2) {
+			} else if (mask & LEFTHELD) {
 				Unknown_6693A0();
 			} else {
 				Unknown_669460();
 			}
 			return(true);
 		}
-		if ((mask & 8) && Unknown_BE5F24) {
+		if ((mask & LEFTUP) && Unknown_BE5F24) {
 			PIPSceneGadget::Unknown_2C(event, x, y, mask);
 			return(true);
 		}

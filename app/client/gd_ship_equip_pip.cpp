@@ -60,10 +60,10 @@ bool GadgetShipEquipPipClass::Unknown_2C(KernelEventClass *event, float x, float
 {
 	FAIL_IF(!ShipPIP) return(false);
 	if (Is_Enabled()) {
-		if (mask & 0x11) {
+		if (mask & (LEFTPRESS | RIGHTPRESS)) {
 			PIPSceneGadget::Unknown_2C(event, x, y, mask);
-			Unknown_68();
-			if (mask & 1) {
+			Sticky_Acquire();
+			if (mask & LEFTPRESS) {
 				Set_Cursor(0x18);
 			} else {
 				Set_Cursor(0x16);
@@ -71,23 +71,23 @@ bool GadgetShipEquipPipClass::Unknown_2C(KernelEventClass *event, float x, float
 			WrapPosition = Position;
 			return(true);
 		}
-		if (((mask & 4) && Unknown_BE5F24 == this) || ((mask & 0x40) && Unknown_BE5F28 == this)) {
+		if (((mask & LEFTRELEASE) && Unknown_BE5F24 == this) || ((mask & RIGHTRELEASE) && Unknown_BE5F28 == this)) {
 			PIPSceneGadget::Unknown_2C(event, x, y, mask);
-			Unknown_6C();
+			Sticky_Release();
 			Set_Cursor(2);
 			WrapPointer = false;
 			return(true);
 		}
-		if (((mask & 2) && Unknown_BE5F24 == this) || ((mask & 0x20) && Unknown_BE5F28 == this)) {
+		if (((mask & LEFTHELD) && Unknown_BE5F24 == this) || ((mask & RIGHTHELD) && Unknown_BE5F28 == this)) {
 			PIPSceneGadget::Unknown_2C(event, x, y, mask);
-			if (mask & 2) {
+			if (mask & LEFTHELD) {
 				Unknown_66DE10();
 			} else {
 				Unknown_66DED0();
 			}
 			return(true);
 		}
-		if ((mask & 8) && Unknown_BE5F24) {
+		if ((mask & LEFTUP) && Unknown_BE5F24) {
 			PIPSceneGadget::Unknown_2C(event, x, y, mask);
 			return(true);
 		}
@@ -111,7 +111,7 @@ bool GadgetShipEquipPipClass::Unknown_2C(KernelEventClass *event, float x, float
 
 
 
-		if (mask & 0x1000) {
+		if (mask & WHEEL) {
 			switch (event->Key) {
 				case 0x101:
 					ShipPIP->Zoom_Camera(0.05f);

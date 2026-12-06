@@ -17,7 +17,7 @@ public:
 	virtual ~UIStarbaseGadget6B6050Class();				// 0x6B60F0 (deleting 0x6B60C0)
 	virtual GadgetClass *Unknown_1C();					// +0x1C 0x6B60A0 (itself)
 	virtual bool Unknown_2C(KernelEventClass *event, float x, float y, unsigned int mask);	// +0x2C 0x6B6110 (a mask bit of its own, no event)
-	virtual bool Unknown_34(KernelEventClass *event, float x, float y, unsigned int mask);	// +0x34 0x6B6130 (bits 0x44 the base left: slot +0x2C, not handled)
+	virtual bool Clicked_On(KernelEventClass *event, float x, float y, unsigned int mask);	// +0x34 0x6B6130 (bits 0x44 the base left: slot +0x2C, not handled)  // NAME 2 builder [event 2, x 1 neutral, y 1 neutral, mask 2]; was Unknown_34: GadgetClass's Clicked_On (RA's)
 
 	StarbaseViewClass *View;							// +0x40	// NAME 3 agree qwen+sonnet; was Unknown40
 };

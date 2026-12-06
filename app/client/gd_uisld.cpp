@@ -240,24 +240,24 @@ bool UISliderGadget::Unknown_2C(KernelEventClass *event, float x, float y, unsig
 	}
 	Unknown0C8.X = x * 640.0f - 320.0f;
 	Unknown0C8.Y = (-480.0f * y) + 240.0f;
-	if (mask & 0x11) {
+	if (mask & (LEFTPRESS | RIGHTPRESS)) {
 		IsPressed = true;
 		if (!Unknown0BC) {
 			Unknown_675F00(Unknown0C8);
 		}
 		GadgetClass::Unknown_2C(event, x, y, mask);
-		Unknown_68();
+		Sticky_Acquire();
 		return(true);
 	}
 	if (Is_Held()) {
-		if (mask & 0x22) {
+		if (mask & (LEFTHELD | RIGHTHELD)) {
 			Unknown_675F00(Unknown0C8);
 			GadgetClass::Unknown_2C(event, x, y, mask);
 			return(true);
 		}
-		if (mask & 0x44) {
+		if (mask & (LEFTRELEASE | RIGHTRELEASE)) {
 			GadgetClass::Unknown_2C(event, x, y, mask);
-			Unknown_6C();
+			Sticky_Release();
 			IsPressed = false;
 			return(true);
 		}

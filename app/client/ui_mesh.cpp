@@ -374,7 +374,7 @@ void UIMeshClass::Remove_Gadget(GadgetClass *gadget)
 void UIMeshClass::Unknown_5B9A20(int id, bool on)
 {
 	for (SLNode<GadgetClass> *n = Gadgets.Head(); n != NULL; n = n->Next()) {
-		if (n->Data()->Get_Id() == id) {
+		if (n->Data()->Get_ID() == id) {
 			n->Data()->Enable(!on);
 		}
 	}

@@ -22,7 +22,7 @@ class CamCtlGadgetClass : public RectangleGadgetClass	// NAME 2 d24: class-from-
 public:
 	CamCtlGadgetClass(CamCtlControlClass *control, const Rect &outer, const Rect &inner);	// 0x65B930 (the asserts' outer / inner)  // NAME 2 builder [outer, inner]: the asserts'; NAME 1 [control]: what it holds
 	// (no destructor of its own: the implicit one 0x65BBE0, deleting 0x65BB90)
-	virtual bool Unknown_34(KernelEventClass *event, float x, float y, unsigned int mask);	// +0x34 0x65BC20 (the pointer in the band: the control's slot +0x00)  // NAME 1 [event, x, y, mask]: GadgetClass's
+	virtual bool Clicked_On(KernelEventClass *event, float x, float y, unsigned int mask);	// +0x34 0x65BC20 (the pointer in the band: the control's slot +0x00)  // NAME 2 builder [event 2, x 1 neutral, y 1 neutral, mask 2]; was Unknown_34: GadgetClass's Clicked_On (RA's)
 	virtual void Unknown_50() { Control->Unknown_04(); }	// +0x50 0x65BC00
 
 	CamCtlControlClass *Control;						// +0x40 the constructor's  // NAME 3 agree qwen+sonnet: what it holds

@@ -814,7 +814,7 @@ bool UIScutBarClass::On_Key(int key)
 			mouse->NestingCount++;
 			ProxyButtons[index]->Set_Sticky(false);
 			Matrix3D pos = shortcut->Get_Transform();
-			shortcut->Unknown_2C(&event, pos.Get_X_Translation(), pos.Get_Y_Translation(), ((shortcut->Mask & 1) | 0x1000));
+			shortcut->Unknown_2C(&event, pos.Get_X_Translation(), pos.Get_Y_Translation(), ((shortcut->Flags & GadgetClass::LEFTPRESS) | GadgetClass::WHEEL));
 			sclient->Unknown_743380(&event);
 			ProxyButtons[index]->Pressed = true;
 			ProxyButtons[index]->Restore_Sticky();
@@ -831,7 +831,7 @@ bool UIScutBarClass::On_Key(int key)
 			ProxyButtons[index]->Set_Sticky(true);
 			if (shortcut) {
 				Matrix3D pos = shortcut->Get_Transform();
-				shortcut->Unknown_2C(&event, pos.Get_X_Translation(), pos.Get_Y_Translation(), ((shortcut->Mask & 4) | 0x1000));
+				shortcut->Unknown_2C(&event, pos.Get_X_Translation(), pos.Get_Y_Translation(), ((shortcut->Flags & GadgetClass::LEFTRELEASE) | GadgetClass::WHEEL));
 			}
 			sclient->Unknown_743380(&event);
 			ProxyButtons[index]->Pressed = false;

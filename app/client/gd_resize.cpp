@@ -68,24 +68,24 @@ bool ResizeGadget::Unknown_2C(KernelEventClass *event, float x, float y, unsigne
 		return(false);
 	}
 	Vector2 pos(x * 640.0f - 320.0f, 240.0f - y * 480.0f);
-	if (mask & 0x10) {
-		Unknown_68();
+	if (mask & RIGHTPRESS) {
+		Sticky_Acquire();
 		return(true);
 	}
-	if ((mask & 0x40) && Unknown_BE5F28 == this) {
-		Unknown_6C();
+	if ((mask & RIGHTRELEASE) && Unknown_BE5F28 == this) {
+		Sticky_Release();
 		return(true);
 	}
-	if (mask & 1) {
+	if (mask & LEFTPRESS) {
 		Vector3 robjpos = RObj->Get_Position();
 		GrabOffset.Set(robjpos.X, robjpos.Y);
 		GrabOffset -= pos;
 		Unknown88 = true;
-		Unknown_68();
-	} else if ((mask & 4) && Unknown_BE5F24 == this) {
+		Sticky_Acquire();
+	} else if ((mask & LEFTRELEASE) && Unknown_BE5F24 == this) {
 		Unknown88 = false;
-		Unknown_6C();
-	} else if (!(mask & 2) || Unknown_BE5F24 != this) {
+		Sticky_Release();
+	} else if (!(mask & LEFTHELD) || Unknown_BE5F24 != this) {
 		return(false);
 	}
 	float ox = Origin.X;

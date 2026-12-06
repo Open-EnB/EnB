@@ -82,20 +82,20 @@ bool SelectionGadgetClass::Unknown_2C(KernelEventClass *event, float x, float y,
 	if (!Enabled || Finished) {
 		return(false);
 	}
-	if (mask & 1) {
+	if (mask & LEFTPRESS) {
 		Armed = true;
-	} else if (mask & 4) {
+	} else if (mask & LEFTRELEASE) {
 		if (Armed) {
 			Finished = true;
 		}
-	} else if (mask & 0x10) {
+	} else if (mask & RIGHTPRESS) {
 		Armed = true;
-	} else if (mask & 0x40) {
+	} else if (mask & RIGHTRELEASE) {
 		if (Armed) {
 			Value = 0;
 			Finished = true;
 		}
-	} else if (mask & 0x100) {
+	} else if (mask & KEYBOARD) {
 		switch (event->Key) {
 			case 0x0D:
 				if ((bool)event->Up) {

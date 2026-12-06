@@ -60,7 +60,25 @@ struct GadgetFlashStruct  // NAME 1: neutral (D10)
 class GadgetClass  // NAME 5: the client's RTTI .?AVGadgetClass@@
 {
 public:
-	GadgetClass(unsigned int mask);										// 0x65ED50 (+0x10; the id from the counter 0xB8C9E0)  // NAME 3 agree qwen+sonnet [mask]: slot +0x34 masks its argument with it
+	// The input flags (RA's GadgetClass::FlagEnum, REDALERT\GADGET.H:100-111: the client's bits are the same; 0x65F780 sets them
+	// as RA's GadgetClass::Input does), and E&B's own bits above KEYBOARD
+	typedef enum FlagEnum {													// NAME 2 builder [FlagEnum 2]: RA's
+		LEFTPRESS    = 0x0001,	// Left mouse button press.  // NAME 2 builder: RA's
+		LEFTHELD     = 0x0002,	// Left mouse button is being held down.  // NAME 2 builder: RA's
+		LEFTRELEASE  = 0x0004,	// Left mouse button released.  // NAME 2 builder: RA's
+		LEFTUP       = 0x0008,	// Left mouse button is being held up.  // NAME 2 builder: RA's
+		RIGHTPRESS   = 0x0010,	// Right mouse button press.  // NAME 2 builder: RA's
+		RIGHTHELD    = 0x0020,	// Right mouse button is being held down.  // NAME 2 builder: RA's
+		RIGHTRELEASE = 0x0040,	// Right mouse button released.  // NAME 2 builder: RA's
+		RIGHTUP      = 0x0080,	// Right mouse button is being held up.  // NAME 2 builder: RA's
+		KEYBOARD     = 0x0100,	// Keyboard input processing (maybe).  // NAME 2 builder: RA's (0x65F780: any other key)
+		SHIFTHELD    = 0x0200,	// E&B: the event's shift bit (0x65F780: Is_Shift)  // NAME 2 builder
+		CTRLHELD     = 0x0400,	// E&B: the event's ctrl bit (0x65F780: Is_Ctrl)  // NAME 2 builder
+		ALTHELD      = 0x0800,	// E&B: the event's alt bit (0x65F780: Alt)  // NAME 2 builder
+		WHEEL        = 0x1000	// E&B: a mouse wheel key, 0x101 / 0x102 (0x65F780)  // NAME 2 builder
+	} FlagEnum;
+
+	GadgetClass(unsigned int mask);										// 0x65ED50 (+0x10 Flags; the id from the counter 0xB8C9E0)  // NAME 2 builder [mask 2]: RA's GadgetClass(..., unsigned flags, ...) (REDALERT\GADGET.H)
 	protected: virtual ~GadgetClass(); public:												// +0x00 0x65EE60 (G_ASSERT 'Destroyed'; deleting 0x65EDD0)  // NAME 5: thunk order probable, binary.md 5.11
 	virtual void On_Destroy();											// +0x04 0x65EF90 (empty; Destroy calls it before the delete)	// NAME 5 thunk confirmed; was Unknown_04
 	virtual RenderObjGadgetClass *As_RObjGadget() { return(NULL); }		// +0x08 0x50A8C0 (the first of five 'are you a ...' slots, +0x08 to +0x1C: NULL here, the gadget itself in the class that is one; this one gd_robj.h's RenderObjGadgetClass, 0x51AD20)  // NAME 2: what it answers (D239: named after the client's FAIL_IF '!gadget->As_SlotDataShortcutGadget()' of the same family)
@@ -74,21 +92,21 @@ public:
 	virtual void Unknown_28(LayerClass *layer) {}						// +0x28 0x50A9C0 (the windows pass their layer)  // NAME 3 agree qwen+sonnet [layer]: what the windows pass
 	virtual bool Unknown_2C(KernelEventClass *event, float x, float y, unsigned int mask);	// +0x2C 0x65F4B0 (the event gets the id; the owner's slot +0x44)  // NAME 3 agree qwen+sonnet [event, mask, x 1 neutral, y 1 neutral]: what 0x65F780 passes
 	virtual bool Is_Over(float x, float y) = 0;						// +0x30 (pure; 0x65F780: the pointer over the gadget)  // NAME 1 [x, y]: what 0x65F780 passes  // NAME 5: thunk order confirmed, binary.md 5.11
-	virtual bool Unknown_34(KernelEventClass *event, float x, float y, unsigned int mask);	// +0x34 0x65F500 (mask &= +0x10, then slot +0x2C)  // NAME 3 agree qwen+sonnet [event, mask, x 1 neutral, y 1 neutral]: what 0x65F780 passes
+	virtual bool Clicked_On(KernelEventClass *event, float x, float y, unsigned int mask);	// +0x34 0x65F500 (flags &= Flags, then slot +0x2C)  // NAME 2 builder [event 2, x 1 neutral, y 1 neutral, mask 2]; was Unknown_34: RA's GadgetClass::Clicked_On, the same body (REDALERT\GADGET.CPP:193-215: flags &= Flags, then Action); thunk miss (the event type's name is unproven)
 	virtual int Unknown_38() { return(0); }								// +0x38 0x50A9E0
 	virtual int Unknown_3C(int arg) { return(0); }						// +0x3C 0x50AA00  // NAME 1 [arg]: neutral
 	virtual void Enable(bool on);									// +0x40 0x65F640 (bit 5 of +0x2C; off: the held gadgets and the flash cleared)  // NAME 1 [on]: neutral  // NAME 5: thunk order confirmed, binary.md 5.11
-	virtual void Unknown_44(unsigned int mask, KernelEventClass *event, GadgetClass *gadget) {}	// +0x44 0x50AA20 (slot +0x2C: an owned gadget's event)  // NAME 3 agree qwen+sonnet [event, mask, gadget 1 neutral]: what 0x65F4B0 passes
-	virtual void Set_Owner(GadgetClass *owner) { Owner = owner; }		// +0x48 0x50AA40  // NAME 3 agree qwen+sonnet: neutral (D10): the member it sets
-	virtual GadgetClass *Get_Owner() { return(Owner); }					// +0x4C 0x50AA60  // NAME 3 agree qwen+sonnet: neutral (D10): the member it returns
+	virtual void Peer_To_Peer(unsigned int mask, KernelEventClass *event, GadgetClass *gadget) {}	// +0x44 0x50AA20 (slot +0x2C: a peer gadget's event)  // NAME 2 builder [mask 2, event 2, gadget 2]; was Unknown_44: RA's GadgetClass::Peer_To_Peer(unsigned flags, KeyNumType &key, ControlClass &whom), the same arguments in the same order; thunk miss (the event type's name is unproven)
+	virtual void Set_Peer(GadgetClass *peer) { Peer = peer; }		// +0x48 0x50AA40  // NAME 5 thunk probable [peer 2]; was Set_Owner: RA's ControlClass::Make_Peer sets the same Peer
+	virtual GadgetClass *Peek_Peer() { return(Peer); }					// +0x4C 0x50AA60  // NAME 5 thunk probable; was Get_Owner
 	virtual void Unknown_50() {}										// +0x50 0x50AA80
 	virtual void Unknown_54(GadgetListManagerClass *manager, InterfaceMemberClass *iface);	// +0x54 0x6600F0 (FAIL_IF '!manager': onto the manager, 0x661700; 'InList')  // NAME 2 builder [manager 2, iface 2]: the FAIL_IF's
 	virtual void Unknown_58(GadgetListManagerClass *manager);			// +0x58 0x660140 (FAIL_IF '!manager': off the manager, 0x6617E0)  // NAME 2 [manager]: the FAIL_IF's
-	virtual int Get_Id() { return(Id); }								// +0x5C 0x50AAA0  // NAME 3 agree qwen+sonnet: neutral (D10): the member it returns
+	virtual int Get_ID() { return(Id); }								// +0x5C 0x50AAA0  // NAME 5 thunk probable; was Get_Id: RA's ControlClass::Get_ID
 	virtual bool Is_Enabled() const { return(Enabled); }					// +0x60 0x50AAC0 (bit 5 of +0x2C: slot +0x40's)  // NAME 2 builder: gd_key_press.cpp's FAIL_IF 'Is_Enabled()' l.135, where it calls this slot  // NAME 5: thunk order probable, binary.md 5.11
 	virtual void Get_Bounding_Box(AABoxClass &box) const;							// +0x64 0x6602F0 (zero)  // NAME 5 thunk [box 3 agree]: what it fills / thunk order probable, binary.md 5.11
-	virtual bool Unknown_68();											// +0x68 0x6601E0 (G_ASSERT '*sticky == NULL': held by the last event's buttons)
-	virtual void Unknown_6C();											// +0x6C 0x660250 (G_ASSERT '*sticky == this': released)
+	protected: virtual bool Sticky_Acquire();											// +0x68 0x6601E0 (G_ASSERT '*sticky == NULL': stuck on the last event's button)  // NAME 5 thunk confirmed; was Unknown_68: protected, as the client's ?Sticky_Acquire@GadgetClass@@MAE_NXZ (with TextEditorGadget's override); RA's Sticky_Process on LEFTPRESS
+	virtual void Sticky_Release(); public:											// +0x6C 0x660250 (G_ASSERT '*sticky == this': released)  // NAME 5 thunk confirmed; was Unknown_6C: protected, as the client's ?Sticky_Release@GadgetClass@@MAEXXZ (with TextEditorGadget's override); RA's Sticky_Process on LEFTRELEASE
 	virtual void Delete();											// +0x70 0x6602C0 (both held gadgets' slot +0x6C)  // NAME 5: thunk order probable, binary.md 5.11
 
 	static void Destroy(GadgetClass *del_me);							// 0x65EED0 (FAIL_IF '!del_me': DestroyGadgetEvent, slot +0x40 off, 'Destroyed', slot +0x04, deleted)  // NAME 2: describes what it does; NAME 2 [del_me]: the FAIL_IF's
@@ -121,9 +139,9 @@ public:
 	int Id;																// +0x04 (from the counter 0xB8C9E0; slot +0x5C)  // NAME 2: what slot +0x2C writes into the event
 	InterfaceMemberClass *Unknown08;											// +0x08 (slot +0x54's interface; 0x65F780 emits GadgetGroupToFrontEvent with it)  // NAME 2 builder
 	int Unknown0C;														// +0x0C (0x65FFA0 / 0x65FFC0)
-	unsigned int Mask;													// +0x10 (the constructor's; slot +0x34 masks with it)  // NAME 1: neutral (D10)
+	unsigned int Flags;													// +0x10 (the constructor's; slot +0x34 masks with it)  // NAME 2 builder; was Mask: RA's GadgetClass::Flags (the FlagEnum bits it accepts)
 	char *Unknown14;													// +0x14 (the tooltip's text: 0x65EFB0, 0x65F2D0; 0x65F320 returns it)
-	GadgetClass *Owner;													// +0x18 (slots +0x48 / +0x4C; slot +0x2C calls its +0x44)  // NAME 1: neutral (D10)
+	GadgetClass *Peer;													// +0x18 (slots +0x48 / +0x4C; slot +0x2C calls its +0x44)  // NAME 2 builder; was Owner: RA's ControlClass::Peer (set by Set_Peer, told by slot +0x2C, RA's Action)
 	int Unknown1C;														// +0x1C
 	GadgetFlashStruct *Flash;											// +0x20 (the asserts' '!Flash')  // NAME 3 agree qwen+sonnet: the asserts'
 	char *Unknown24;													// +0x24 (the tooltip's name, '%s_%s': 0x65F340)

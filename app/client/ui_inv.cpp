@@ -471,7 +471,7 @@ InvDataClass *InventoryInterface::Unknown_59FE10()
 bool InventoryInterface::Unknown_98(SlotDataGadget *slot_gadget, KernelEventClass *event, unsigned int mask)  // NAME 1 neutral
 {
 	bool down = event->Flags >> 12 & 1;	// NAME 1 neutral: bit 12 of the event's Flags (kernel.h calls the bit Up)
-	bool button = (mask & 0xF0) != 0;
+	bool button = (mask & (GadgetClass::RIGHTPRESS | GadgetClass::RIGHTHELD | GadgetClass::RIGHTRELEASE | GadgetClass::RIGHTUP)) != 0;  // NAME 2 builder: a right-button event (any RIGHT* flag)
 	int slot = slot_gadget->Get_Slot();
 	if (down && button && SlotDrag->State != 2) {
 		switch (SlotDrag->Unknown1C) {
@@ -481,7 +481,7 @@ bool InventoryInterface::Unknown_98(SlotDataGadget *slot_gadget, KernelEventClas
 				return(SlotDataInterface::Unknown_98(slot_gadget, event, mask));
 		}
 	}
-	if (mask & 0x1000) {
+	if (mask & GadgetClass::WHEEL) {
 		SlotDataGadget *gadget = slot_gadget;	// NAME 5 assert: the FAIL_IF '!gadget->As_SlotDataShortcutGadget()'
 		FAIL_IF(!gadget->As_SlotDataShortcutGadget()) return(false);
 		if (down) {

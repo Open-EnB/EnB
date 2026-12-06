@@ -25,7 +25,7 @@ bool KeyPressGadget::Is_Over(float x, float y)
 
 bool KeyPressGadget::Unknown_2C(KernelEventClass *event, float x, float y, unsigned int mask)
 {
-	if (mask & 0x100) {
+	if (mask & KEYBOARD) {
 		Event = *event;
 		if (Event.Is_Up()) {
 			Event.Flags ^= 0x1000;

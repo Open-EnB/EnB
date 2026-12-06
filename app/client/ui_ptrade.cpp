@@ -102,7 +102,7 @@ class UIPTradeCreditsGadgetClass : public UIBackGadget	// NAME 3 agree qwen+sonn
 {
 public:
 	UIPTradeCreditsGadgetClass(const RefCountPtr<RenderObjClass> &model, RefCountPtr<StringEntryInterface> credits);	// 0x5E3F40  // NAME 3 agree qwen+sonnet [model 1 neutral, credits 1 neutral]: what the set-up passes
-	virtual bool Unknown_34(KernelEventClass *event, float x, float y, unsigned int mask);	// +0x34 0x5E3EF0 (the base's, false while the credits entry is Active)  // NAME 1 [event, x, y, mask]: the base's
+	virtual bool Clicked_On(KernelEventClass *event, float x, float y, unsigned int mask);	// +0x34 0x5E3EF0 (the base's, false while the credits entry is Active)  // NAME 2 builder [event 2, x 1 neutral, y 1 neutral, mask 2]; was Unknown_34: GadgetClass's Clicked_On (RA's)
 
 	RefCountPtr<StringEntryInterface> Credits;		// +0x60	// NAME 3 agree qwen+sonnet; was Unknown60
 };
@@ -496,9 +496,9 @@ void PlayerTradeInterface::Unknown_5E3C90()
 
 
 // 0x5E3EF0
-bool UIPTradeCreditsGadgetClass::Unknown_34(KernelEventClass *event, float x, float y, unsigned int mask)
+bool UIPTradeCreditsGadgetClass::Clicked_On(KernelEventClass *event, float x, float y, unsigned int mask)
 {
-	if (GadgetClass::Unknown_34(event, x, y, mask)) {
+	if (GadgetClass::Clicked_On(event, x, y, mask)) {
 		return(Credits->Active ? false : true);
 	}
 	return(false);

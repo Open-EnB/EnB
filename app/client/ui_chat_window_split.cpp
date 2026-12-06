@@ -228,7 +228,7 @@ bool ChatWindowSplitInterface::Process_Input(int key)
 	unsigned int mask = Unknown_BE5F34;
 	switch (key) {
 		case 0x65:
-			if (mask & 0x10) {
+			if (mask & GadgetClass::RIGHTPRESS) {
 				std::string name; name = OptionPrefix;
 				name += "Size";
 				int def = OptionManagerClass::Instance->Get_Default_Int(name.c_str());
@@ -241,7 +241,7 @@ bool ChatWindowSplitInterface::Process_Input(int key)
 			}
 			break;
 		case 0x66:
-			if (mask & 0x10) {
+			if (mask & GadgetClass::RIGHTPRESS) {
 				std::string name; name.size(); name = OptionPrefix;
 				name += "Split";
 				int def = OptionManagerClass::Instance->Get_Default_Int(name.c_str());

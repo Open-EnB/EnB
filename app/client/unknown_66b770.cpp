@@ -45,26 +45,26 @@ bool Unknown_66B770Class::Unknown_2C(KernelEventClass *event, float x, float y, 
 	if (!Is_Enabled()) {
 		return(false);
 	}
-	if (mask & 0x11) {
+	if (mask & (LEFTPRESS | RIGHTPRESS)) {
 		GadgetClass::Unknown_2C(event, x, y, mask);
 		do {
-			if (mask & 1) {
-				if (!(Mask & 4)) break;
+			if (mask & LEFTPRESS) {
+				if (!(Flags & LEFTRELEASE)) break;
 			} else {
-				if (!(Mask & 0x40)) break;
+				if (!(Flags & RIGHTRELEASE)) break;
 			}
-			Unknown_68();
+			Sticky_Acquire();
 			if ((Unknown60 & 1) == 1) {
 				Unknown_66C2D0();
 			}
 		} while (0);
-	} else if (((mask & 4) && Unknown_BE5F24 == this) || ((mask & 0x40) && Unknown_BE5F28 == this)) {
+	} else if (((mask & LEFTRELEASE) && Unknown_BE5F24 == this) || ((mask & RIGHTRELEASE) && Unknown_BE5F28 == this)) {
 		if ((Unknown60 & 1) == 1) {
 			Unknown_66C360();
 		}
 		GadgetClass::Unknown_2C(event, x, y, mask);
-		Unknown_6C();
-	} else if (((mask & 2) && Unknown_BE5F24 == this) || ((mask & 0x20) && Unknown_BE5F28 == this) || (mask & 0x1000)) {
+		Sticky_Release();
+	} else if (((mask & LEFTHELD) && Unknown_BE5F24 == this) || ((mask & RIGHTHELD) && Unknown_BE5F28 == this) || (mask & WHEEL)) {
 		GadgetClass::Unknown_2C(event, x, y, mask);
 	} else {
 		return(false);

@@ -33,8 +33,8 @@ public:
 	virtual ~TextEditorGadget();					// +0x00 0x671B30 (deleting 0x671B00)
 	virtual bool Unknown_2C(KernelEventClass *event, float x, float y, unsigned int mask);	// +0x2C 0x672120 (the clicks and keys)  // NAME 1 [event, x, y, mask]: the base's
 	virtual bool Is_Over(float x, float y);			// +0x30 0x6720A0  // NAME 1 [x, y]: the base's  // NAME 5: thunk order confirmed, binary.md 5.11
-	virtual bool Unknown_68();							// +0x68 0x6725B0 (held: the lines' 0x6CE910 on)
-	virtual void Unknown_6C();							// +0x6C 0x672680 (released: off, the cursor hidden)
+	protected: virtual bool Sticky_Acquire();							// +0x68 0x6725B0 (held: the lines' 0x6CE910 on)  // NAME 5 thunk confirmed; was Unknown_68: protected, as the client's ?Sticky_Acquire@TextEditorGadget@@MAE_NXZ
+	virtual void Sticky_Release(); public:							// +0x6C 0x672680 (released: off, the cursor hidden)  // NAME 5 thunk confirmed; was Unknown_6C: protected, as the client's ?Sticky_Release@TextEditorGadget@@MAEXXZ
 	virtual void Add_Layer();							// +0x74 0x672740 (the cursor into the layer's scene)  // NAME 5 thunk probable; was Unknown_74: 4 of 4 hierarchy slots land, chance 5.4e-5 (FS 2026-12-04)
 	virtual void Remove_Layer();							// +0x78 0x6727E0 (the cursor out of it)  // NAME 5 thunk probable; was Unknown_78: 3 of 3 hierarchy slots land, ~4e-9 as Add_Layer's pair (FS 2026-12-04)
 	virtual void Change_Render_Obj(RenderObjClass *robj);	// +0x94 0x671CB0 (the lines made to fill the model)  // NAME 5 thunk confirmed [robj 2]; was Set_Render_Obj: NS2 2026-12-04: +0x94 family RenderObjGadgetClass / GaugeGadget / TextEditorGadget, 3 of 3 members land, chance 3.9e-10

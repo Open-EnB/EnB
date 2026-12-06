@@ -97,7 +97,7 @@ public:
 	bool Unknown5C;														// +0x5C (the password's: stars)
 	AABoxClass Box;														// +0x60 (the model's named sub-object's bounding box)  // NAME 2: what it holds
 	float Unknown78;													// +0x78 (the text's x inside the box)
-	unsigned int Flags;													// +0x7C (the constructor's)  // NAME 3 agree qwen+sonnet: neutral (D10)
+	unsigned int TextFlags;													// +0x7C (the constructor's)  // NAME 2 builder; was Flags: as RA's EditClass::TextFlags (EDIT.H), so that GadgetClass::Flags stays visible
 };
 
 #endif // __TEXTGADG_H

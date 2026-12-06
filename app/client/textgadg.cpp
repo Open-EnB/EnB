@@ -51,7 +51,7 @@ TextGadgetClass *TextGadgetClass::_ActiveUI = NULL;
 */
 
 TextGadgetClass::TextGadgetClass(int length, unsigned int flags, const char *chars) :
-	GadgetClass(0x100),
+	GadgetClass(KEYBOARD),
 	Edit(NULL),
 	PasswordEdit(NULL),
 	Dirty(false),
@@ -76,7 +76,7 @@ TextGadgetClass::~TextGadgetClass()
 
 bool TextGadgetClass::Unknown_2C(KernelEventClass *event, float x, float y, unsigned int mask)
 {
-	if ((mask & 0x100) && Active) {
+	if ((mask & KEYBOARD) && Active) {
 		if (!event->Is_Up()) {
 			switch (event->Key) {
 				case 9:
@@ -343,11 +343,11 @@ FontSysEditGadget::FontSysEditGadget(InterfaceMemberClass *iface, int length, co
 	Unknown58(1.0f),
 	Unknown5C(false),
 	Unknown78(0),
-	Flags(flags)
+	TextFlags(flags)
 {
 	G_ASSERT(string_name && *string_name);
 	Cursor = Unknown_685680(iface);
-	if (!(Flags & Unknown_B08CBC)) {
+	if (!(TextFlags & Unknown_B08CBC)) {
 		while (model->Get_Container() != NULL) {
 			model = model->Get_Container();
 		}
@@ -356,7 +356,7 @@ FontSysEditGadget::FontSysEditGadget(InterfaceMemberClass *iface, int length, co
 	RenderObjClass *sub = model->Get_Sub_Object_By_Name(Text->Info.Attach);
 	Box = sub->Get_Bounding_Box();
 	sub->Release_Ref();
-	if (Flags & Unknown_B08CB0) {
+	if (TextFlags & Unknown_B08CB0) {
 		Vector3 pos = Text->Get_Position();
 		Unknown78 = pos.X - (Box.Center.X - Box.Extent.X);
 	} else {
@@ -413,7 +413,7 @@ void FontSysEditGadget::Update()
 		if (Model) {
 			const AABoxClass &box = Model->Get_Bounding_Box(); string = Wrap_Text(print, box.Extent.X * Unknown58 * 2.0f, font, cursorpos);	// NAME 1 [box]: neutral (D10)
 		}
-		if (self->Flags & Unknown_B08CB8) {
+		if (self->TextFlags & Unknown_B08CB8) {
 			if (Active) {
 				int width;
 				int height;
@@ -436,10 +436,10 @@ void FontSysEditGadget::Update()
 		}
 		Text->Change_Text(string, 0);
 		Unknown54 = 0;
-		Cursor->Unknown_685AB0(Text, cursorpos, insert, (self->Flags & Unknown_B08CAC) != 0);
+		Cursor->Unknown_685AB0(Text, cursorpos, insert, (self->TextFlags & Unknown_B08CAC) != 0);
 	}
 	if (Active) {
-		if (Flags & Unknown_B08CC0) {
+		if (TextFlags & Unknown_B08CC0) {
 			unsigned int now = GetTickCount();
 			if (now - Unknown54 > GetCaretBlinkTime()) {
 				if (!Cursor->Is_Hidden() && Unknown54 != 0) {

@@ -18,18 +18,18 @@ ThrustButtonClass::~ThrustButtonClass() {}
 bool ThrustButtonClass::Unknown_2C(KernelEventClass *event, float x, float y, unsigned int mask)
 {
 	if (Is_Enabled()) {
-		if (mask & 0x11) {
+		if (mask & (LEFTPRESS | RIGHTPRESS)) {
 			ButtonGadgetClass::Unknown_2C(event, x, y, mask);
 			Unknown84 = 0;
 			if (Unknown80 == 0 || Unknown80 == 2) Unknown64 = true;
 			return(true);
 		}
-		if (mask & 0x22) {
+		if (mask & (LEFTHELD | RIGHTHELD)) {
 			ButtonGadgetClass::Unknown_2C(event, x, y, mask);
 			if (Unknown80 == 1) Unknown84 += WW3D::Get_Frame_Time() * 0.001f;
 			return(true);
 		}
-		if (mask & 0x44) {
+		if (mask & (LEFTRELEASE | RIGHTRELEASE)) {
 			ButtonGadgetClass::Unknown_2C(event, x, y, mask);
 			Unknown84 = 0;
 			if (Unknown80 == 0 || Unknown80 == 1) MiddleButtonHeld = true;
@@ -114,19 +114,19 @@ bool MovableUIBackGadget::Unknown_2C(KernelEventClass *event, float x, float y, 
 		if (Unknown60 == NULL) {
 			return(true);
 		}
-		if (mask & 1) {
+		if (mask & LEFTPRESS) {
 			Unknown64 = false;
 			Unknown68 = Vector3(x, y, 0);
 			Unknown74 = Unknown60->Get_Position();
-			Unknown_68();
+			Sticky_Acquire();
 			return(true);
 		}
-		if ((mask & 4) && Unknown_BE5F24 == this) {
+		if ((mask & LEFTRELEASE) && Unknown_BE5F24 == this) {
 			Unknown64 = false;
-			Unknown_6C();
+			Sticky_Release();
 			return(true);
 		}
-		if ((mask & 2) && Unknown_BE5F24 == this) {
+		if ((mask & LEFTHELD) && Unknown_BE5F24 == this) {
 			Vector3 delta(x, y, 0);
 			delta -= Unknown68;
 			delta.X *= 640.0f;

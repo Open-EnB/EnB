@@ -37,13 +37,13 @@ CamCtlGadgetClass::CamCtlGadgetClass(CamCtlControlClass *control, const Rect &ou
 }
 
 // @0x65BC20
-bool CamCtlGadgetClass::Unknown_34(KernelEventClass *event, float x, float y, unsigned int mask)
+bool CamCtlGadgetClass::Clicked_On(KernelEventClass *event, float x, float y, unsigned int mask)
 {
 	if ((x < InnerRect.X || x >= InnerRect.X + InnerRect.Width || y < InnerRect.Y || y >= InnerRect.Y + InnerRect.Height) &&
 		(x >= OuterRect.X && x < OuterRect.X + OuterRect.Width && y >= OuterRect.Y && y < OuterRect.Y + OuterRect.Height)) {
 		if (Unknown_BE5F28 == this || Unknown_BE5F28 == NULL) {
 			if (!Inside) {
-				Unknown_68();
+				Sticky_Acquire();
 				Inside = true;
 			}
 			float dx = 0.0f;
@@ -73,7 +73,7 @@ bool CamCtlGadgetClass::Unknown_34(KernelEventClass *event, float x, float y, un
 		}
 	} else if (Inside) {
 		Unknown_50();
-		Unknown_6C();
+		Sticky_Release();
 		Inside = false;
 		return(true);
 	}

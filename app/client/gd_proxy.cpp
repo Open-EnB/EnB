@@ -156,7 +156,7 @@ void RObjProxyGadgetClass::Set_Target(RenderObjGadgetClass *target)
 		TargetModel->Remove();
 		TargetModel->Release_Ref();
 		TargetModel = NULL;
-		Mask = ProxyMask;
+		Flags = ProxyMask;
 	}
 	if (Target) {
 		TargetModel = Target->Peek_Render_Obj();
@@ -168,7 +168,7 @@ void RObjProxyGadgetClass::Set_Target(RenderObjGadgetClass *target)
 			TargetModel->Set_Transform(Peek_Render_Obj()->Get_Transform());
 			TargetModel->Add(Peek_Render_Obj()->Peek_Scene());
 		}
-		Mask = Target->Mask;
+		Flags = Target->Flags;
 	}
 }
 

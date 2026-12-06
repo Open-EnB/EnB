@@ -40,7 +40,7 @@
 
 
 PIPSceneGadget::PIPSceneGadget(PIPSceneClass *pip) :
-	GadgetClass(0x1077),
+	GadgetClass(LEFTPRESS | LEFTHELD | LEFTRELEASE | RIGHTPRESS | RIGHTHELD | RIGHTRELEASE | WHEEL),
 	PIPScene(pip),
 	Position(0.0f, 0.0f),
 	WrapPosition(0.0f, 0.0f),

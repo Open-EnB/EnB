@@ -109,7 +109,7 @@ static const float Unknown_B07DC8 = 0.05f;								// type 0: the float parent's 
 
 // @0x80B2E0
 ShipPIPClass::ShipPIPClass(int type) :
-	GadgetClass(0x77),
+	GadgetClass(LEFTPRESS | LEFTHELD | LEFTRELEASE | RIGHTPRESS | RIGHTHELD | RIGHTRELEASE),
 	Type(type),
 	PIPView(NULL),
 	SortLevel(0),
@@ -464,8 +464,8 @@ bool ShipPIPClass::Unknown_2C(KernelEventClass *event, float x, float y, unsigne
 		return(false);
 	}
 	GadgetClass::Unknown_2C(event, x, y, mask);
-	if (!(mask & 0x11)) {
-		if ((mask & 4) && Unknown_BE5F24 == this || (mask & 0x40) && Unknown_BE5F28 == this) {
+	if (!(mask & (LEFTPRESS | RIGHTPRESS))) {
+		if ((mask & LEFTRELEASE) && Unknown_BE5F24 == this || (mask & RIGHTRELEASE) && Unknown_BE5F28 == this) {
 			if (Unknown_BE5F28 == this) {
 				LoginUnknown18Class *mouse = Unknown_80E7D0();
 				if (mouse) {
@@ -479,10 +479,10 @@ bool ShipPIPClass::Unknown_2C(KernelEventClass *event, float x, float y, unsigne
 				}
 				Unknown0E8 = true;
 			}
-			Unknown_6C();
+			Sticky_Release();
 			return(true);
 		}
-		if ((mask & 2) && Unknown_BE5F24 == this && !(mask & 0x20) && Unknown_BE5F28 != this && TurnSpeedX == 0.0f && TurnSpeedY == 0.0f) {
+		if ((mask & LEFTHELD) && Unknown_BE5F24 == this && !(mask & RIGHTHELD) && Unknown_BE5F28 != this && TurnSpeedX == 0.0f && TurnSpeedY == 0.0f) {
 
 			// the left drag: the camera turns round the model, with momentum
 			PointerX = (int)(x * 640.0f - TopLeft.X);
@@ -534,7 +534,7 @@ bool ShipPIPClass::Unknown_2C(KernelEventClass *event, float x, float y, unsigne
 			}
 			return(true);
 		}
-		if ((mask & 0x20) && Unknown_BE5F28 == this && (mask & 2) && Unknown_BE5F24 == this) {
+		if ((mask & RIGHTHELD) && Unknown_BE5F28 == this && (mask & LEFTHELD) && Unknown_BE5F24 == this) {
 
 			// both buttons: the pan
 			PointerX = (int)(x * 640.0f - TopLeft.X);
@@ -553,7 +553,7 @@ bool ShipPIPClass::Unknown_2C(KernelEventClass *event, float x, float y, unsigne
 			Unknown0A0 = PointerY;
 			return(true);
 		}
-		if ((mask & 0x20) && Unknown_BE5F28 == this) {
+		if ((mask & RIGHTHELD) && Unknown_BE5F28 == this) {
 
 			// the right drag: the zoom
 			PointerX = (int)(x * 640.0f - TopLeft.X);
@@ -577,7 +577,7 @@ bool ShipPIPClass::Unknown_2C(KernelEventClass *event, float x, float y, unsigne
 		}
 		return(false);
 	}
-	Unknown_68();
+	Sticky_Acquire();
 	PointerX = (int)(x * 640.0f - TopLeft.X);
 	PointerY = (int)(y * 480.0f - TopLeft.Y);
 	Unknown09C = PointerX;

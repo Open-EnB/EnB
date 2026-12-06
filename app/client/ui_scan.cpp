@@ -306,16 +306,16 @@ void ScannerInterface::Deactivate()
 // @0x60E300
 bool ScannerInterface::Process_Input(int key)
 {
-	bool modifier = (Unknown_BE5F34 & 0x70) != 0;
-	bool control = (Unknown_BE5F34 & 0x800) != 0;
+	bool modifier = (Unknown_BE5F34 & (GadgetClass::RIGHTPRESS | GadgetClass::RIGHTHELD | GadgetClass::RIGHTRELEASE)) != 0;  // NAME 2 builder: a right-button event (RIGHTPRESS / RIGHTHELD / RIGHTRELEASE)
+	bool alt = (Unknown_BE5F34 & GadgetClass::ALTHELD) != 0;  // NAME 2 builder; was control: the alt key held (ALTHELD, the event's Alt bit)
 	bool next;
 	bool plain;
 	switch ((unsigned)key - 5u) {
 		case 1: next = false; plain = !modifier; break;
 		case 2: next = true; plain = !modifier; break;
 		default:
-			if (Unknown_BE5EB0.Key == 0x101) { next = true; plain = !control; }
-			else if (Unknown_BE5EB0.Key == 0x102) { next = false; plain = !control; }
+			if (Unknown_BE5EB0.Key == 0x101) { next = true; plain = !alt; }
+			else if (Unknown_BE5EB0.Key == 0x102) { next = false; plain = !alt; }
 			else return(MFDInterface::Process_Input(key));
 	}
 

@@ -83,7 +83,7 @@ bool ChatGadgetClass::Unknown_2C(KernelEventClass *event, float x, float y, unsi
 	if (sclient->LoadingView != NULL && sclient->LoadingView->IsLoading) {
 		return(true);
 	}
-	if (!(mask & 0x100)) {
+	if (!(mask & KEYBOARD)) {
 		return(false);
 	}
 	if (!Active) {

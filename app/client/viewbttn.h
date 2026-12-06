@@ -44,7 +44,7 @@ public:
 	virtual ~ViewButton();							// +0x00 0x6B5800 (the option saved; 0x6B57D0)  // NAME 5 thunk confirmed
 	virtual GadgetClass *Unknown_18() { return(this); }	// +0x18 0x6B57B0
 	virtual bool Unknown_2C(KernelEventClass *event, float x, float y, unsigned int mask);	// +0x2C 0x6B58A0 (FAIL_IF '!targeting' l.237)  // NAME 1 [event, x, y, mask]: GadgetClass's
-	virtual bool Unknown_34(KernelEventClass *event, float x, float y, unsigned int mask);	// +0x34 0x6B5E40 (the base's; unanswered, mask 0x44 to slot +0x2C)  // NAME 1 [event, x, y, mask]: GadgetClass's
+	virtual bool Clicked_On(KernelEventClass *event, float x, float y, unsigned int mask);	// +0x34 0x6B5E40 (the base's; unanswered, mask 0x44 to slot +0x2C)  // NAME 2 builder [event 2, x 1 neutral, y 1 neutral, mask 2]; was Unknown_34: GadgetClass's Clicked_On (RA's)
 
 	bool Unknown_6B5E90();								// 0x6B5E90 (no caller: no throttle, or the cockpit's +0x144 set)  // NAME 1 neutral
 

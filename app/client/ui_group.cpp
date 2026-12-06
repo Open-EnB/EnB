@@ -733,7 +733,7 @@ bool GroupInterface::Process_Input(int key)
 {
 	SpaceClientClass *sclient = Client->As_Space_Client();	// NAME 2 builder: the space client (As_Space_Client)
 	G_ASSERT(sclient);
-	bool modifier = (Unknown_BE5F34 & 0x50) != 0;
+	bool modifier = (Unknown_BE5F34 & (GadgetClass::RIGHTPRESS | GadgetClass::RIGHTRELEASE)) != 0;  // NAME 2 builder: a right-button event (GadgetClass's RIGHTPRESS / RIGHTRELEASE)
 
 
 	switch (key) {

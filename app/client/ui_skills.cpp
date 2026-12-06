@@ -100,7 +100,7 @@ void SkillsInterface::One_Time()
 bool SkillsInterface::Unknown_98(SlotDataGadget *gadget, KernelEventClass *event, unsigned int mask)  // NAME 1 neutral
 {
 	bool up = event->Up;
-	bool right = (mask & 0xF0) != 0;
+	bool right = (mask & (GadgetClass::RIGHTPRESS | GadgetClass::RIGHTHELD | GadgetClass::RIGHTRELEASE | GadgetClass::RIGHTUP)) != 0;  // NAME 2 builder: a right-button event (any RIGHT* flag)
 	if (!up) {
 		SoundLibrary::Play_2D_Sound("TextClick03.wav", 2);
 	}
@@ -118,7 +118,7 @@ bool SkillsInterface::Unknown_98(SlotDataGadget *gadget, KernelEventClass *event
 		}
 	}
 	if (!SlotDataInterface::Unknown_98(gadget, event, mask) && !right) {
-		if (mask & 0x1000) {
+		if (mask & GadgetClass::WHEEL) {
 			if (up) {
 				Use_Ability((SlotDataGadget *)gadget->As_SlotDataShortcutGadget());
 				return(true);
