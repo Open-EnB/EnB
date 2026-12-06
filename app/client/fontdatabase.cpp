@@ -1234,7 +1234,7 @@ bool FontInitStruct::Save_Fonts(FontDatabaseClass *fdb)
 {
 	FAIL_IF(!fdb) return false;
 	for (int i = 0; i < MAXFONTS; i++) {
-		StringOptionStruct *option = OptionManagerClass::Instance->Find_String(FontID[i]);
+		StringOptionStruct *option = OptionManagerClass::Get_Instance()->Find_String(FontID[i]);
 		if (option != NULL) {
 			std::string text(option->Value);
 			int length = Name.length();
@@ -1265,10 +1265,10 @@ bool FontInitStruct::Save_Fonts(FontDatabaseClass *fdb)
 				}
 			}
 			option->Value = text.c_str();
-			text.size();	// device (D302): dead-read, holds 0x6C57B0
+
 		}
 	}
-	OptionManagerClass::Instance->Save();
+	OptionManagerClass::Get_Instance()->Save();
 	return true;
 }
 
@@ -1358,7 +1358,7 @@ FontStringFilesClass::~FontStringFilesClass()
 **	+0x98 value 0x6C42E0 / 0x6C4450 / 0x6C45B0, Get_Info 0x6C4720 (the INIT section for the current
 **	resolution: the last whose ResWidth / ResHeight fit), 0x6C47B0 (line 1096), 0x6C49C0, and FontInitStruct::Find_Chat_Index
 **	0x6C5730, Save_Fonts 0x6C57B0 (lines 1235 / 1261: the chat fonts' lines into their options' text, then
-**	option.cpp's 0x7F8EF0; two dead text.size() hold it, marked D302 devices: no statement form found) and Load_Saved_Font 0x6C5C60 (lines 1278-1308: the chat font's saved file through option.cpp's
+**	option.cpp's 0x7F8EF0; one dead text.size() holds it, a marked D302 device, with the options through Get_Instance()) and Load_Saved_Font 0x6C5C60 (lines 1278-1308: the chat font's saved file through option.cpp's
 **	0x7F95E0 and split_string.h's SplitStringClass 0x4F9BF0 (the text split into lines)); FontStringFilesClass (0xBE67BC: the string files in use, counted): Lower 0x6C4A80, the constructor
 **	0x6C4C80, Find 0x6C51A0, Load 0x6C52B0 (HL2: Find inlined, its find 0x6C62A0 and conversion 0x6C6370 called a level
 **	deeper), Unload 0x6C55B0 and the destructor 0x6C4F50 (written after Load_Saved_Font, past the

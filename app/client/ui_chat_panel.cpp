@@ -1002,7 +1002,7 @@ found:
 			} else {
 				Unknown1F4 = CurrentChannelName;
 			}
-			CurrentChannelName.size(); CurrentChannelName.size(); CurrentChannelName.size(); StringOptionStruct *label = OptionManagerClass::Instance->Find_String("Channel_Label");	// device (D302): dead-read, holds 0x565390; NAME 2 builder: the Channel_Label string option
+			CurrentChannelName.size(); CurrentChannelName.size(); StringOptionStruct *label = OptionManagerClass::Instance->Find_String("Channel_Label");	// device (D302): dead-read, holds 0x565390 (1: residue 8, with Get_Instance() too); NAME 2 builder: the Channel_Label string option
 			if (label) label->Value = Unknown1F4.c_str();
 			Unknown_5689D0(0);
 		}
@@ -1271,8 +1271,8 @@ void ChatPanelInterface::Unknown_567760()
 void ChatPanelInterface::Set_Default_Channel(int channel)
 {
 	DefaultChannel = channel;
-	IntOptionStruct *option = OptionManagerClass::Instance->Find_Int("Chat_Default_Channel");
-	if (option) option->Value = channel;
+	IntOptionStruct *option = OptionManagerClass::Get_Instance()->Find_Int("Chat_Default_Channel");
+	if (option) option->Set_Value(channel);
 }
 
 // 0x567970
@@ -1493,8 +1493,8 @@ void ChatPanelInterface::Unknown_5689D0(int index)
 
 
 				}
-				StringOptionStruct *label = OptionManagerClass::Instance->Find_String("Channel_Label");
-				if (label) label->Value = Unknown1F4.c_str(); Get_View(); Get_View(); Get_View();	// device (D302): dead-read, holds 0x5689D0
+				StringOptionStruct *label = OptionManagerClass::Get_Instance()->Find_String("Channel_Label");
+				if (label) label->Set_Value(Unknown1F4.c_str()); Get_View();	// device (D302): dead-read, holds 0x5689D0 (one of three left with Get_Instance() and Set_Value() here and in Set_Default_Channel)
 			} else if (chosen && !strcmp(Unknown1F4.c_str(), "")) {
 				_snprintf(buffer, sizeof(buffer), "Defaulting chat channel to %s.", name.c_str());
 				sclient->Unknown_74D990(0x13, buffer, 0);
@@ -1502,8 +1502,8 @@ void ChatPanelInterface::Unknown_5689D0(int index)
 
 
 				Unknown1F4 = name;
-				StringOptionStruct *label = OptionManagerClass::Instance->Find_String("Channel_Label");
-				if (label) label->Value = Unknown1F4.c_str();
+				StringOptionStruct *label = OptionManagerClass::Get_Instance()->Find_String("Channel_Label");
+				if (label) label->Set_Value(Unknown1F4.c_str());
 			}
 			Combos[0]->Change_View(Get_View(), 1);
 			break;

@@ -85,20 +85,20 @@ std::vector<ClientItemPropertySpecialLineStruct> ClientItemPropertySpecialSkillR
 
 
 
-// D272: the three dead Skill.max_size() reads after the Find are not the client's: they spend the inline budget so Cast 0x52F990 is called out of line as in the client
+// Level through Get_Value(): the inline call spends the budget that keeps Cast 0x52F990 out of line, as the client's (three dead reads before, D302)
 bool ClientItemPropertySpecialSkillRequirementClass::Is_Usable()
 {
 	AuxDataClass *aux_data = (AuxDataClass *)SpaceClient->AuxData;	// NAME 2 builder
 	FAIL_IF(!aux_data) return(false);
 
-	const DeltaItemArrayClass<DeltaSkill> *skills_aux_data = Find_Valid<DeltaItemArrayClass<DeltaSkill> >(aux_data, "RPGInfo.Skills"); Skill.max_size(); Skill.max_size(); Skill.max_size();	// dead reads (D272)  // NAME 2 builder
+	const DeltaItemArrayClass<DeltaSkill> *skills_aux_data = Find_Valid<DeltaItemArrayClass<DeltaSkill> >(aux_data, "RPGInfo.Skills");	// NAME 2 builder
 	FAIL_IF(!skills_aux_data) return(false);
 
 	int skill_index = SkillNamesDatabase::Find_Skill(Skill.c_str());
 	FAIL_IF(skill_index < 0) return(false);
 	FAIL_IF(skill_index >= (int)skills_aux_data->Get_Size()) return(false);
 	DeltaSkill *skill = (DeltaSkill *)skills_aux_data->Items[skill_index];	// NAME 2 builder
-	if (skill->Level.Value >= Level) return(true); return(false);
+	if (skill->Level.Get_Value() >= Level) return(true); return(false);
 }
 
 /*

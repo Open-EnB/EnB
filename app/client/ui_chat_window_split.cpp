@@ -81,7 +81,7 @@ ChatWindowSplitInterface::~ChatWindowSplitInterface()
 {
 	std::string name; name = OptionPrefix;
 	name += "Size";
-	IntOptionStruct *option = OptionManagerClass::Instance->Find_Int(name.c_str());
+	IntOptionStruct *option = OptionManagerClass::Get_Instance()->Find_Int(name.c_str());
 	if (option) {
 		option->Set_Value(SizeHandle.Unknown08);
 	} else {
@@ -90,7 +90,7 @@ ChatWindowSplitInterface::~ChatWindowSplitInterface()
 
 	name = OptionPrefix;
 	name += "Split";
-	option = OptionManagerClass::Instance->Find_Int(name.c_str());
+	option = OptionManagerClass::Get_Instance()->Find_Int(name.c_str());
 	if (option) {
 		option->Set_Value(SplitHandle.Unknown08);
 	} else {
@@ -104,7 +104,7 @@ ChatWindowSplitInterface::~ChatWindowSplitInterface()
 	}
 	delete UnknownEC;
 	UnknownEC = NULL;
-	name.size(); name.size(); name.size(); name.size();	// device (D302): dead-read, holds 0x572040 (without it verify loses 0x572040: the option-name assigns inline)
+
 }
 
 
@@ -231,7 +231,7 @@ bool ChatWindowSplitInterface::Process_Input(int key)
 			if (mask & GadgetClass::RIGHTPRESS) {
 				std::string name; name = OptionPrefix;
 				name += "Size";
-				int def = OptionManagerClass::Instance->Get_Default_Int(name.c_str());
+				int def = OptionManagerClass::Get_Instance()->Get_Default_Int(name.c_str());
 				if (SizeHandle.Unknown08 == def) {
 					Unknown_5732A0(SizeHandle.Unknown0C, SplitHandle.Unknown08);
 				} else {
@@ -242,9 +242,9 @@ bool ChatWindowSplitInterface::Process_Input(int key)
 			break;
 		case 0x66:
 			if (mask & GadgetClass::RIGHTPRESS) {
-				std::string name; name.size(); name = OptionPrefix;
+				std::string name; name = OptionPrefix;
 				name += "Split";
-				int def = OptionManagerClass::Instance->Get_Default_Int(name.c_str());
+				int def = OptionManagerClass::Get_Instance()->Get_Default_Int(name.c_str());
 				if (SplitHandle.Unknown08 == def) {
 					Unknown_5732A0(SizeHandle.Unknown08, SplitHandle.Unknown0C);
 				} else {
@@ -375,7 +375,7 @@ inline ChatWinSplitResizeStruct::~ChatWinSplitResizeStruct()
 **	'!AnimCombo' l.331: the values clamped, the frames set; slot 0x90 of the mesh is Update_Sub_Object_Transforms).
 **	Slot +0x68 0x572EE0 (the keys 0x65 / 0x66 with the event mask's 0x10 toggle the size / split between the
 **	option's default and the last value; W1: the case strings default-constructed then assigned, case 0x65 first
-**	for its EH state 0, and one dead size() in case 0x66 that sends its _Tidy out of line as the client's). The set-up 0x5723B0 (slot +0x54, G_ASSERT 'anim' ll.129 /
+**	for its EH state 0; the options through Get_Instance(), which sends case 0x66's _Tidy out of line as the client's). The set-up 0x5723B0 (slot +0x54, G_ASSERT 'anim' ll.129 /
 **	136; W1, 2026-11-08) is functional with a register-only residue: the kind's model by slot +0x98 with the names
 **	0xB7D938, the base's set-up, the animations '<model>.<model>-1' / '-2' given to the size / split handles, the
 **	resize gadgets on 'GIZMO_HORIZ01' and (split kinds) 'GIZMO_HORIZ' with their ranges, then the saved options.
