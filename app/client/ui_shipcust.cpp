@@ -1276,7 +1276,7 @@ void ShipCustomizeInterface::Enable_Buttons(bool on)	// NAME 5 thunk confirmed; 
 void ShipCustomizeInterface::Unknown_624AE0(const char *style, bool on)
 {
 	RenderObjClass *model = CharacterView->ViewRObjs[0]; FontSys *font = TheFontManager->Get_Style(style, model);
-	if (font != NULL) { int hidden = !on; bool now = !font->SoundEnabled; if (now != hidden) {
+	if (font != NULL) { int hidden = !on; if ((bool)(!font->SoundEnabled) != hidden) {
 		font->Set_Hidden(hidden); }
 	}
 }
@@ -2097,10 +2097,10 @@ void ShipCustomizeInterface::Update_Decal_Textures()
 {
 	Unknown_6259C0(2);
 
-	FontSys *none = TheFontManager->Get_Style("NONE_fa_ship03", CharacterView->Peek_Model());
-	if (none != NULL && none->SoundEnabled) {
-		none->Set_Hidden(1);
-	}
+	Unknown_624AE0("NONE_fa_ship03", false);
+
+
+
 	char name[0x14];
 	for (int i = 0; i < 10; i++) {
 		_snprintf(name, sizeof(name), "D%02d", i);
@@ -2110,10 +2110,10 @@ void ShipCustomizeInterface::Update_Decal_Textures()
 		}
 		if (Unknown260 + i == 0) {
 
-			none = TheFontManager->Get_Style("NONE_fa_ship03", CharacterView->Peek_Model());
-			if (none != NULL && !none->SoundEnabled) {
-				none->Set_Hidden(0);
-			}
+			Unknown_624AE0("NONE_fa_ship03", true);
+
+
+
 			Unknown_495FD0(sub, Unknown21C.Peek(), 0);
 		} else {
 			RefCountPtr<TextureClass> texture = DecalLibrary->Get_Texture(Unknown260 + i - 1);
@@ -2123,7 +2123,7 @@ void ShipCustomizeInterface::Update_Decal_Textures()
 			}
 		}
 		sub->Release_Ref();
-	} Gadgets.size();	// device (D302): dead-read, holds 0x6280E0; a dead read (D272; one is enough, 2026-11-19): it spends VC6's inline budget, so the inlined 0x6257A0 keeps its second Gadgets[] inline and calls the rest out of line as the client's (with one, not exact)
+	}
 }
 
 
