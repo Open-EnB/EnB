@@ -1,0 +1,17 @@
+HYPOTHESIS = 'N21 lever (budget spent by real code, D302): the found pair read through the const_iterator\'s operator-> (found->second), with Find_Entry or the find in place'
+FILE = 'app/client/ui_starbase.cpp'
+SYMBOL = 'StarbaseInterface::Unknown_63E770'
+ADDRESS = 0x63E770
+T1 = 'if (found != UnknownD4.end() && (*found).second) {'
+T2 = 'AvatarClass *avatar = (*found).second->Avatar.Peek();'
+A1 = T1.replace('(*found).second', 'found->second')
+A2 = T2.replace('(*found).second', 'found->second')
+FIND = ('= Find_Entry(UnknownD4, entry->ID);', '= UnknownD4.find(entry->ID);')
+FORMS = {
+    'arrow_both': [(T1, A1), (T2, A2)],
+    'arrow_test': [(T1, A1)],
+    'arrow_read': [(T2, A2)],
+    'arrow_both_find': [(T1, A1), (T2, A2), FIND],
+    'arrow_read_find': [(T2, A2), FIND],
+    'arrow_test_find': [(T1, A1), FIND],
+}

@@ -1,0 +1,14 @@
+HYPOTHESIS = 'N21 lever (budget spent by real code before the D4 loop, D302): the four first copies take the distance through wwmath\'s Vector3::Distance (one inline level more than (a - b).Length(), the same x87 code), so the D4 walk\'s hashtable::begin goes out of line as the client\'s'
+FILE = 'app/client/ui_starbase.cpp'
+SYMBOL = 'StarbaseInterface::Unknown_641FA0'
+ADDRESS = 0x641FA0
+M1 = '\t\tint distance = (int)(apos - pos).Length(); \\\n'
+M2 = '\t\tint distance = (int)WWMath::Sqrt(diff.X * diff.X + diff.Y * diff.Y + diff.Z * diff.Z); \\\n'
+FORMS = {
+    'dist1': [(M1, '\t\tint distance = (int)Vector3::Distance(apos, pos); \\\n')],
+    'dist1_quick_order': [(M1, '\t\tint distance = (int)Vector3::Distance(apos, pos); \\\n'),
+                          (M2, '\t\tint distance = (int)diff.Length(); \\\n')],
+    'dist1_len2': [(M1, '\t\tint distance = (int)Vector3::Distance(apos, pos); \\\n'),
+                   (M2, '\t\tint distance = (int)WWMath::Sqrt(diff.Length2()); \\\n')],
+    'len2_only': [(M2, '\t\tint distance = (int)WWMath::Sqrt(diff.Length2()); \\\n')],
+}

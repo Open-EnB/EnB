@@ -113,8 +113,8 @@ UIStarbaseUnknownCCClass::~UIStarbaseUnknownCCClass()
 		Unknown14 = NULL;
 	}
 }
-inline int StarbaseInterface::Unknown_Kind() { int c = 1; if (RoomInfo->Unknown0B) { c = 3; } else if (RoomInfo->Unknown0A) { c = 2; } return(c); }	// device (D302): inline-helper, holds 0x640810 0x6444A0  // NAME 1 neutral [c]: the room's light kind 1..3 (0x0B 3, 0x0A 2), what the kinds mean not shown
-inline StarbaseInfoClass *StarbaseInterface::Get_Info() { return(UnknownB0->Info); }	// device (D302): inline-helper, holds 0x6333E0 0x6366A0 0x640810 0x642740
+inline int StarbaseInterface::Unknown_Kind() { int c = 1; if (RoomInfo->Unknown0B) { c = 3; } else if (RoomInfo->Unknown0A) { c = 2; } return(c); }	// device (D302): inline-helper, holds 0x640810 0x6444A0 (N21 2026-12-05: read in place 0x640810 0 -> 206 and 0x6444A0 lost; 0x640D80's ternary in place 112)  // NAME 1 neutral [c]: the room's light kind 1..3 (0x0B 3, 0x0A 2), what the kinds mean not shown
+inline StarbaseInfoClass *StarbaseInterface::Get_Info() { return(UnknownB0->Info); }	// device (D302): inline-helper, holds 0x6333E0 0x6366A0 0x640810 0x642740 (N21 2026-12-05: UnknownB0->Info in place 9 / 4 / 12 / 102; as an inline StarbaseViewClass::Get_Info accessor all exact but 0x642740, 86)
 // 0x6333E0
 StarbaseInterface::StarbaseInterface(UIViewClass *view, LayerClass *layer, int index, const char *name) :
 	MeshInterfaceClass(new UIMeshClass(name, 1), view, *layer),
@@ -674,7 +674,7 @@ static const char *Unknown_B8ABBC[4][10] = {	// NAME 1: neutral (D10)
 	{ "tbar01", "jbar01", "pbar01", "nbar01", "nbar01", "nbar01", "nbar01", "nbar01", "nbar01", "nbar01" },
 };
 void Unknown_496DB0(RenderObjClass *robj);	// 0x496DB0 (ro_funcs.cpp, cdecl), as avatar.cpp's; StarbaseViewClass::Get_Unknown80 / SpaceClientClass::Peek_Environment_Map_Manager: the starbase view's +0x80 layer and the space client's map manager through inlines (0x634140's three NPC buttons and its NPC avatars take the client's registers so)  // NAME 1 neutral [Unknown_496DB0, robj]: avatar.cpp's; the layer helper and ro_funcs.cpp's function not named here
-inline UIStarbaseUnknownCCClass::UIStarbaseUnknownCCClass() : Unknown00(0), Avatar(NULL), AmbientAvatar(NULL), NameTag(NULL), Unknown10(NULL), Unknown14(0), Unknown18(0), Unknown1C(0), Unknown20(0), Unknown24(""), Unknown34(-1) {}	// device (D302): inline-helper, holds 0x63CA50 0x47CE60 (the class's constructor, inlined at the client's only new; out of line it loses both, D3)  // NAME 1 neutral: the placeholder class's constructor
+inline UIStarbaseUnknownCCClass::UIStarbaseUnknownCCClass() : Unknown00(0), Avatar(NULL), AmbientAvatar(NULL), NameTag(NULL), Unknown10(NULL), Unknown14(0), Unknown18(0), Unknown1C(0), Unknown20(0), Unknown24(""), Unknown34(-1) {}	// device (D302): inline-helper, holds 0x63CA50 0x47CE60 (the class's constructor, inlined at the client's only new; out of line it loses both, D3; N21 2026-12-05: in the class body in sbaseview.h the code is identical, but every other unit including the header then fails, RefCountPtr<AvatarClass> / <StarbaseAvatarClass> incomplete there)  // NAME 1 neutral: the placeholder class's constructor
 // NOT EXACT: 0x634140, shape (explain.py, 22 masked rows; behaviour the client's, from the pseudocode, SU1): the window's set-up (slot +0x54): the full-screen
 // gadget, the +0x1F8 interface, the player's avatar entry with its name and guild texts, the 14 NPC slots, the four
 // terminals, the four doors with their signs, the ship on the hangar's extents, the bar and table models and the
@@ -1614,9 +1614,9 @@ bool StarbaseInterface::Process_Input(int key)
 	return(false);
 }
 
-static inline int Unknown_Door_Leads_To(int room, int door) { return(Unknown_B8AB3C[room * 4 + door]); }	// device (D302): inline-helper, holds 0x6366A0	// the room a door of a room leads to (0x6366A0's door search: through this layer the allocator gives room edi and the door id edx, as the client)  // NAME 2 builder [Unknown_Door_Leads_To, room, door]: what it returns; the table's row (the room) and column (the door; 0x63FCB0 walks a room's four doors by Room * 4 + i)
-static inline void Unknown_Show_Ship(StarbaseInterface *ui, RenderObjClass *ship) { Matrix3D tm = ui->InterfaceMesh->Peek_Object()->Get_Bone_Transform("ship"); ((SceneClass *)ui->UnknownB0->Unknown70.Peek())->Add_Render_Object(ship); ui->UnknownB0->Unknown70.Peek()->Add_Light_Environment(ship); ship->Set_Transform(tm); }	// the 'ship' block of 0x6366A0, 0x640360 and 0x6415B0 (its Matrix3D local one level deep: the client's ??_H, Row[3]'s Vector4() 0x468E70 cut out of line, in 0x6366A0 / 0x640360)  // NAME 1: neutral (D10)
-// 0x6366A0 forms: the ship block through Unknown_Show_Ship gives the client's ??_H; the +0x138 store through a pointer local holds the UnknownB0 load after it; the door table read through Unknown_Door_Leads_To with Room in place gives the room load in the else and the client's edi / edx (NX8B); Get_Info() for the column, the map manager through a local, Unknown138 as one dword and the third-person test as one condition give the client's loads, its zero register ebp and its single toggle (O4, SB2)
+
+static inline void Unknown_Show_Ship(StarbaseInterface *ui, RenderObjClass *ship) { Matrix3D tm = ui->InterfaceMesh->Peek_Object()->Get_Bone_Transform("ship"); ((SceneClass *)ui->UnknownB0->Unknown70.Peek())->Add_Render_Object(ship); ui->UnknownB0->Unknown70.Peek()->Add_Light_Environment(ship); ship->Set_Transform(tm); }	// device (D302): inline-helper, holds 0x6366A0 0x640360 (N21 2026-12-05: in place 0x6366A0 0 -> 83, 0x640360 0 -> 48, 0x6415B0 unchanged)	// the 'ship' block of 0x6366A0, 0x640360 and 0x6415B0 (its Matrix3D local one level deep: the client's ??_H, Row[3]'s Vector4() 0x468E70 cut out of line, in 0x6366A0 / 0x640360)  // NAME 1 neutral [ui 2, ship 2, tm 2]: the hangar ship put at the room model's 'ship' bone; a file helper with no client address (D10)
+// 0x6366A0 forms: the ship block through Unknown_Show_Ship gives the client's ??_H; the +0x138 store through a pointer local holds the UnknownB0 load after it; the door table read into a local (leads_to) gives the room load in the else and the client's edi / edx (NX8B; N21: the file helper it replaced compiled the same); Get_Info() for the column, the map manager through a local, Unknown138 as one dword and the third-person test as one condition give the client's loads, its zero register ebp and its single toggle (O4, SB2)
 // 0x6366A0 (slot +0x58, the interface opened: the room's model in the view, the camera at the door the avatar came
 // through (or 'camera_3rd' on arrival), the ship and its animation in the hangar, the NPC slots, the parts, the fog)
 void StarbaseInterface::Activate()
@@ -1641,7 +1641,7 @@ void StarbaseInterface::Activate()
 		Unknown1AC = 4;
 	} else {
 		for (i = 0; i < 4; i++) {
-			if (Unknown_Door_Leads_To(Room, i) == UnknownB0->Unknown58) {
+			int leads_to = Unknown_B8AB3C[Room * 4 + i];	if (leads_to == UnknownB0->Unknown58) {	// NAME 2 builder: the room door i leads to (the room the avatar came from)
 				Unknown_63C080(Unknown_B8AB7C[Room * 4 + i], true, true);
 				UnknownB0->Unknown_69E510(UnknownC0.D->Avatar->Unknown_787A90());
 				break;
@@ -1773,7 +1773,7 @@ void StarbaseInterface::Unknown_6390A0()
 			if (npc->Booth >= StarbaseNPCClass::NO_BOOTH && npc->Booth <= StarbaseNPCClass::BOOTH_BLACKMKT) {
 				UnknownB0->Unknown_69F8F0(11, npc->Unknown04);
 				if (UnknownB0->Unknown190) {
-					UnknownB0->Unknown190->Set_NPC_Name(npc->Desc.Get_Full_Name().c_str()); UnknownC0.D->Avatar->Unknown318.size();	// device (D302): dead-read, holds 0x6390A0 (the client destroys the name string through _Tidy(true) out of line; a named name string or an explicit std::string temporary do not, D3)
+					UnknownB0->Unknown190->Set_NPC_Name(npc->Desc.Get_Full_Name().c_str()); UnknownC0.D->Avatar->Unknown318.size();	// device (D302): dead-read, holds 0x6390A0 (N21 2026-12-05: cut, 0x6390A0 0 -> 42; the client destroys the name string through _Tidy(true) out of line; a named name string or an explicit std::string temporary do not, D3)
 				}
 			}
 		} else if (UnknownC0.A >= 0) {
@@ -1868,7 +1868,7 @@ void StarbaseInterface::Unknown_6390A0()
 
 
 
-static inline bool Unknown_Is_Shown(GadgetClass *gadget) { return(gadget->Is_Mouse_Over() ? gadget->Unknown2C_04 : false); }	// (Unknown_Is_Shown: inline in 0x63A100 and 0x639630, bit 2 tested, bit 4 returned as the value: and eax, 1; test al, al)  // NAME 1 neutral [gadget 2]: (D10)
+static inline bool Unknown_Is_Shown(GadgetClass *gadget) { return(gadget->Is_Mouse_Over() ? gadget->Unknown2C_04 : false); }	// device (D302): inline-helper, holds 0x63A100 (N21 2026-12-05: in place as the ternary, through Is_Unknown2C_04(), a bool / int cast: 0x63A100 0 -> 1 register-only; as && 2-3; 0x639630 3 -> 8)	// (Unknown_Is_Shown: inline in 0x63A100 and 0x639630, bit 2 tested, bit 4 returned as the value: and eax, 1; test al, al)  // NAME 1 neutral [gadget 2]: (D10)
 // NOT EXACT: 0x639630, shape, mostly register (explain.py: 3 masked rows, 1 with registers masked; behaviour the client's; the lit loop's last Unknown_40(false) through ebp where the client loads ecx; frame 0x28 as the client; O4, UB)
 // 0x639630 (0x638390's frame: the doors', exit's, terminals', NPCs' and avatars' gadgets lit and their tooltips and
 // cursors while the own avatar stands within reach of them; all unlit while it cannot act)
@@ -2782,7 +2782,7 @@ void StarbaseInterface::Unknown_63CA50(int id, const Matrix3D &transform, int fl
 		// (Set_Color: +0x494's colour, then +0x4A4 copied from it)
 		savatar->Unknown34 = object->Get_Guild_Rank();
 	} else {
-		savatar->Unknown24 = ""; savatar->Avatar->Unknown318.size();	// device (D302): dead-read, holds 0x63CA50 (one, with the closing Message_Info's two Get_Desc() arguments; the client calls the string's assign out of line here; assign("") does not, D3)
+		savatar->Unknown24 = ""; savatar->Avatar->Unknown318.size();	// device (D302): dead-read, holds 0x63CA50 (N21 2026-12-05: cut, 0x63CA50 0 -> 141; one, with the closing Message_Info's two Get_Desc() arguments; the client calls the string's assign out of line here; assign("") does not, D3)
 	}
 	savatar->Unknown18 = flags;
 	if (flags & 1) savatar->Avatar->Unknown_784F60(true); else savatar->Avatar->Unknown_784F60(false);
@@ -3617,7 +3617,7 @@ void StarbaseInterface::Unknown_63BB10(GadgetClass *gadget)
 
 
 
-static inline EnvMapManagerClass *Unknown_Env_Maps(ClientClass *client) { return(client->As_Space_Client()->Peek_Environment_Map_Manager()); }	// device (D302): inline-helper, holds 0x642740	// (0x642740 reads the avatar's environment maps through this layer around As_Space_Client and SpaceClientClass::Peek_Environment_Map_Manager: read in place, the virtual call outside the layer, its arguments' registers and later temporaries are one step off the client's)  // NAME 1 neutral [client 2 builder]: neutral (D10)
+static inline EnvMapManagerClass *Unknown_Env_Maps(ClientClass *client) { return(client->As_Space_Client()->Peek_Environment_Map_Manager()); }	// device (D302): inline-helper, holds 0x642740 (N21 2026-12-05: in place 0 -> 86; the EnvironmentMapManager member read, with or without the view's Get_Info: lost)	// (0x642740 reads the avatar's environment maps through this layer around As_Space_Client and SpaceClientClass::Peek_Environment_Map_Manager: read in place, the virtual call outside the layer, its arguments' registers and later temporaries are one step off the client's)  // NAME 1 neutral [client 2 builder]: neutral (D10)
 // (0x642740) a lounge NPC's wandering avatar from '<race>starbase_ambient.ini', its section the NPC's first name: the walk points
 // Location%02d (OffsetBoneName / DestBoneName bones of ExtraBones), the idle actions Action%02d with their Chance%02d, ExtraName%02d and ExtraAnim%02d
 // 0x642740
@@ -3858,7 +3858,7 @@ void StarbaseInterface::Unknown_6417D0()
 
 
 
-static inline UIStarbaseUnknownD4Map::const_iterator Find_Entry(UIStarbaseUnknownD4Map &map, unsigned int id) { return map.find(id); }	// a layer (N2, run 2026-12-02): the find 0x643E60 and a const_iterator conversion 0x6439B0 out of line, as the client calls them in 0x63E770 (residue 20 -> 8, 0x6439B0 credited); a lever, not the client's source: there the conversion is end()'s, here find's (notes before 0x63E770)  // NAME 2 builder [map 2, id 2]
+static inline UIStarbaseUnknownD4Map::const_iterator Find_Entry(UIStarbaseUnknownD4Map &map, unsigned int id) { return map.find(id); }	// device (D302): inline-helper, holds 0x6439B0 (N21 2026-12-05: the find in place 0x63E770 8 -> 20 and the const_iterator conversion 0x6439B0 lost; with found->second the same)	// a layer (N2, run 2026-12-02): the find 0x643E60 and a const_iterator conversion 0x6439B0 out of line, as the client calls them in 0x63E770 (residue 20 -> 8, 0x6439B0 credited); a lever, not the client's source: there the conversion is end()'s, here find's (notes before 0x63E770)  // NAME 2 builder [map 2, id 2]
 // NOT EXACT: 0x63E770, inline-budget (explain.py: frame 0x1C against 0x24; behaviour the client's; the client calls find 0x643E60 and end()'s const_iterator conversion 0x6439B0 out of line, with find's const_iterator written in place; through Find_Entry ours calls find and the conversion of find's result out of line, end() inlined (frame 0x1C against 0x24, 8 masked rows); N2 2026-12-02: a const find (layer or const reference), an iterator-returning layer, the end() in its own layer or a test layer, 1-16 dead size() reads: all inline everything; BD4: iterator / const_iterator / last-first forms all give the same code; with the hand table order-only (SB1, O4))
 // 0x63E770
 void StarbaseInterface::Unknown_63E770()
@@ -4036,7 +4036,7 @@ void StarbaseInterface::Unknown_6425D0(const char *name, const Vector3 &color)
 
 
 
-static inline void Unknown_Set_2F4(FontSys *font, float value) { font->Unknown2F4[0] = value; font->Unknown4C5 = false; }	// (inline setter for FontSys::Unknown2F4[0] + Unknown4C5, as fontsys.h's Set_Alpha: keeps the FontSys * in eax across both stores in 0x63F490)  // NAME 1: neutral (D10)
+
 #include "unknown_585920.h"	// Unknown_585FD0: a point to the screen (cdecl)
 // (0.0f stored to [2][3] in both branches of screen.Z < 0.0f so VC6 keeps 0.0f on x87; WWMath::Min(2.0f, 25.0f/distance))
 // 0x63F490 (0x63AC60: an avatar's name tags put on the screen above its 'ROOTTRANSFORM' bone, sized by its distance from
@@ -4099,9 +4099,9 @@ void StarbaseInterface::Unknown_63F490(UIStarbaseUnknownCCClass *savatar)
 	Matrix3D camera_tm = UnknownB0->Unknown6C->Get_Transform();
 	float distance = (tm.Get_Translation() - camera_tm.Get_Translation()).Length();
 	float scale = WWMath::Min(2.0f, 25.0f / distance);
-	Unknown_Set_2F4(savatar->NameTag.Peek(), scale);
+	FontSys *tag = savatar->NameTag.Peek(); tag->Unknown2F4[0] = scale; tag->Unknown4C5 = false;	// NAME 2 builder: the avatar's name tag
 	if (savatar->Unknown10) {
-		Unknown_Set_2F4(savatar->Unknown10.Peek(), scale);
+		FontSys *text = savatar->Unknown10.Peek(); text->Unknown2F4[0] = scale; text->Unknown4C5 = false;	// NAME 2 builder: the second name text (+0x10)
 	}
 	bool hidden = Unknown_63F0D0(camera_tm.Get_Translation(), tm.Get_Translation());
 	if (scale < 0.5f || hidden) {

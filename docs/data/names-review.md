@@ -12632,7 +12632,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown1BC` | `app/client/ui_starbase.cpp:1550` | untagged neutral name |
 | 1 | `Unknown310` | `app/client/ui_starbase.cpp:1567` | untagged neutral name |
 | 1 | `Unknown30C` | `app/client/ui_starbase.cpp:1568` | untagged neutral name |
-| 1 | `Unknown_Show_Ship` | `app/client/ui_starbase.cpp:1618` | neutral (D10) |
+| 1 | `Unknown_Show_Ship` | `app/client/ui_starbase.cpp:1618` | neutral: the hangar ship put at the room model's 'ship' bone; a file helper with no client address (D10) |
 | 1 | `env` | `app/client/ui_starbase.cpp:1628` | neutral: restates EnvMapManagerClass |
 | 1 | `Unknown_760770` | `app/client/ui_starbase.cpp:1628` | untagged neutral name |
 | 1 | `Unknown_69DBA0` | `app/client/ui_starbase.cpp:1629` | untagged neutral name |
@@ -12707,10 +12707,9 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_641FA0` | `app/client/ui_starbase.cpp:3895` | untagged neutral name |
 | 1 | `Unknown2F4` | `app/client/ui_starbase.cpp:3923` | untagged neutral name |
 | 1 | `Unknown_6425D0` | `app/client/ui_starbase.cpp:4009` | untagged neutral name |
-| 1 | `Unknown_Set_2F4` | `app/client/ui_starbase.cpp:4039` | neutral (D10) |
-| 1 | `Unknown4C5` | `app/client/ui_starbase.cpp:4039` | untagged neutral name |
 | 1 | `Unknown_69CC10` | `app/client/ui_starbase.cpp:4052` | untagged neutral name |
 | 1 | `Unknown_585FD0` | `app/client/ui_starbase.cpp:4065` | untagged neutral name |
+| 1 | `Unknown4C5` | `app/client/ui_starbase.cpp:4102` | untagged neutral name |
 | 1 | `Unknown_6437A0` | `app/client/ui_starbase.cpp:4177` | untagged neutral name |
 | 1 | `unknown` | `app/client/ui_starbase.cpp:4177` | untagged neutral name |
 | 1 | `Unknown_74C530` | `app/client/ui_starbase.cpp:4181` | untagged neutral name |
@@ -22277,9 +22276,10 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `it` | `app/client/ui_starbase.cpp:1280` | builder |
 | 2 | `effect` | `app/client/ui_starbase.cpp:1357` | builder: holds Client->Get_Effect(Unknown220) |
 | 2 | `sclient` | `app/client/ui_starbase.cpp:1462` | builder |
-| 2 | `Unknown_Door_Leads_To` | `app/client/ui_starbase.cpp:1617` | builder: what it returns; the table's row (the room) and column (the door; 0x63FCB0 walks a room's four doors by Room * 4 + i) |
-| 2 | `room` | `app/client/ui_starbase.cpp:1617` | builder: what it returns; the table's row (the room) and column (the door; 0x63FCB0 walks a room's four doors by Room * 4 + i) |
-| 2 | `door` | `app/client/ui_starbase.cpp:1617` | builder: what it returns; the table's row (the room) and column (the door; 0x63FCB0 walks a room's four doors by Room * 4 + i) |
+| 2 | `ui` | `app/client/ui_starbase.cpp:1618` | builder: parameter of Unknown_Show_Ship |
+| 2 | `ship` | `app/client/ui_starbase.cpp:1618` | builder: parameter of Unknown_Show_Ship |
+| 2 | `tm` | `app/client/ui_starbase.cpp:1618` | builder: parameter of Unknown_Show_Ship |
+| 2 | `leads_to` | `app/client/ui_starbase.cpp:1644` | builder: the room door i leads to (the room the avatar came from) |
 | 2 | `gadget` | `app/client/ui_starbase.cpp:1871` | builder: parameter of Unknown_Is_Shown |
 | 2 | `sclient` | `app/client/ui_starbase.cpp:1879` | builder |
 | 2 | `it` | `app/client/ui_starbase.cpp:1901` | builder |
@@ -22322,6 +22322,8 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `savatar` | `app/client/ui_starbase.cpp:3994` | builder |
 | 2 | `it` | `app/client/ui_starbase.cpp:4011` | builder |
 | 2 | `savatar` | `app/client/ui_starbase.cpp:4013` | builder |
+| 2 | `tag` | `app/client/ui_starbase.cpp:4102` | builder: the avatar's name tag |
+| 2 | `text` | `app/client/ui_starbase.cpp:4104` | builder: the second name text (+0x10) |
 | 2 | `sclient` | `app/client/ui_starbase.cpp:4179` | builder |
 | 2 | `it` | `app/client/ui_starbase.cpp:4183` | builder |
 | 2 | `avatar` | `app/client/ui_starbase.cpp:4185` | builder |
