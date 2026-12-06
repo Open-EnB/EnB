@@ -52,17 +52,17 @@ template<class T>
 class ClientObjectDataAccessClass  // NAME 3 agree qwen+sonnet: neutral (D10), the per-type access
 {
 public:
-	// NOT EXACT 0x79E300: register-only (the type name in edi and the type's map in esi where the client's 0x79E300 has esi and
-	// edi; the calls and the frame are the client's; NOT EXACT 0x79E8B0 alike: the gutter's). The dead Get_Game_ID read is not the client's (D130): with
-	// the one in the binder's Bind it gives the client's inlining (NOT EXACT 0x79EC90 alike: the starmap's; the type map's (n, hash, equal) constructor
-	// 0x79E6E0, the const_iterator conversions 0x7A0920 and the value map's constructor 0x7A2140 called); NOT EXACT 0x79F070 alike: navigation's (Get_Navigation_Data 0x79DB20)
-	static T *Get(ClientObjectClass *co, bool create)  // 0x79E300 (radar) ...; NOT EXACT 0x79F450 alike: emote's (Get_Emote_Data 0x79DC90)  // NAME 2 builder [co 2 builder, create 2 builder]: what it does
+	// The binder's Has, Get and Bind inline (Bind's Make_Value_Map too: the type name in esi, the type's map in edi). The dead
+	// Get_Game_ID read is not the client's: with the one in the binder's Bind it gives the client's inlining (the type map's
+	// (n, hash, equal) constructor 0x79E6E0, the const_iterator conversions 0x7A0920 and the value map's constructor 0x7A2140
+	// called); without the two the frame is 0x4C and the conversions inline
+	static T *Get(ClientObjectClass *co, bool create)  // 0x79E300 (radar), 0x79E8B0 (gutter), 0x79EC90 (starmap), 0x79F070 (navigation), 0x79F450 (emote)  // NAME 2 builder [co 2 builder, create 2 builder]: what it does
 	{
 		DataBinderClass<const ClientObjectClass *> &binder = DataBinderClass<const ClientObjectClass *>::Instance();
 		if (binder.Has(co, DataBinderType<T>())) {
 			return(binder.Get(co, DataBinderType<T>()));
 		}
-		co->Get_Game_ID();
+		co->Get_Game_ID();	// device (D302): dead-read x1, holds 0x79E300 0x79E8B0 0x79EC90 0x79F070 0x79F450 (without it: the const_iterator conversions inline)
 		if (!create) {
 			return(0);
 		}

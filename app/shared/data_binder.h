@@ -102,25 +102,31 @@ public:
 		return((*it).second);
 	}
 
-	// Binds data to key. The dead size() read is not the client's (D130): it keeps the value map's pair
+	// Binds data to key. The dead size() read is not the client's: it keeps the value map's pair
 	// constructor 0x7A0A80 out of line in co_data.h's Get, as the client has it
 	template<class T>
 	void Bind(const KEY &key, T *data)  // NAME 2: what it does
 	{
 		std::hash_map<KEY, T *, pointer_hash> *value_map = Make_Value_Map(DataBinderType<T>());
 		(*value_map)[key] = data;
-		Types.size();
+		Types.size();	// device (D302): dead-read x1, holds 0x79E300 0x79E8B0 0x79EC90 0x79F070 0x79F450 (without it: frame 0x4C, basic_string::assign called)
 	}
 
-	// The type's map, made when the type has none (inline in co_data.h's Get: the client takes the name once)
+	// The type's map, made when the type has none (inline in co_data.h's Get: the client takes the name once).
+	// The found map has its own variable: VC6 gives esi to the heavier of the name and the map (references
+	// weighted by their block), and one variable for both the found and the made map outweighs the name, which
+	// the client has in esi (0x79E52E) with the map in edi
 	template<class T>
 	std::hash_map<KEY, T *, pointer_hash> *Make_Value_Map(const DataBinderType<T> &)  // NAME 2: what it does
 	{
 		const char *name = typeid(T *).name();
-		std::hash_map<KEY, T *, pointer_hash> *value_map = (std::hash_map<KEY, T *, pointer_hash> *)Types[name];
-		if (value_map == 0) {
+		std::hash_map<KEY, T *, pointer_hash> *found = (std::hash_map<KEY, T *, pointer_hash> *)Types[name];
+		std::hash_map<KEY, T *, pointer_hash> *value_map;
+		if (found == 0) {
 			value_map = new std::hash_map<KEY, T *, pointer_hash>;
 			Types[name] = value_map;
+		} else {
+			value_map = found;
 		}
 		return(value_map);
 	}
