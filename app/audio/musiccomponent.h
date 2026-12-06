@@ -13,6 +13,10 @@ public:
 	MusicComponentClass(const char *name, float fade_in, float fade_out);	// 0x4370C0 (G_ASSERT 'name', l.45; the times are seconds)  // NAME 3 agree qwen+sonnet [fade_in 2 builder, fade_out 2 builder]: the ini's FadeIn-NN, read twice
 	~MusicComponentClass();					// 0x437140 (G_ASSERT 'ThemeName', l.67)
 
+	const char *Get_Theme_Name() const { return(ThemeName); }	// NAME 2 builder: the member (inline at its two readers)
+	float Get_Fade_In() const { return(FadeIn); }			// NAME 2 builder: the member (inline: 0x437C30's budget shows both calls)
+	float Get_Fade_Out() const { return(FadeOut); }			// NAME 2 builder: the member (inline)
+
 	char *ThemeName;	// +0x00: nstrdup(name), the sound file's name (WWAudioClass::Create_Sound_Effect gets it)
 	float FadeIn;		// +0x04: milliseconds  // NAME 2: the ini's FadeIn-NN
 	float FadeOut;		// +0x08: milliseconds; the client reads FadeIn-NN for it as well  // NAME 2: the second time
