@@ -7,10 +7,10 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 
 | Score | Meaning | Names | Of them in the old form |
 |---|---|---|---|
-| 5 | the client names it (a string, RTTI, an assert, `__FILE__`, the thunk order) | 3806 | 644 |
+| 5 | the client names it (a string, RTTI, an assert, `__FILE__`, the thunk order) | 3809 | 644 |
 | 4 | unused | 0 | 0 |
 | 3 | two models agree, and the name follows the conventions | 6131 | 0 |
-| 2 | one namer's description of what it is or does | 9664 | 3074 |
+| 2 | one namer's description of what it is or does | 9682 | 3074 |
 | 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 17330 | 4717 |
 
 ## For review (score 3 and below)
@@ -16109,7 +16109,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Damage_Spread_Name` | `app/shared/damtype.h:59` | what it does |
 | 1 | `buffer` | `app/shared/damtype.h:59` | Bounded_Strcpy's |
 | 1 | `size` | `app/shared/damtype.h:59` | Bounded_Strcpy's |
-| 1 | `DataBinderType` | `app/shared/data_binder.h:30` | neutral (D10), an empty tag type |
+| 1 | `DataBinderType` | `app/shared/data_binder.h:37` | neutral (D10), an empty tag type |
 | 1 | `debug_view_statistic.h` | `app/shared/debug_view_statistic.h:4` | the .cpp's name (D137) |
 | 1 | `Unknown08` | `app/shared/definition_manager.h:37` | neutral placeholder (D10) |
 | 1 | `Unknown08` | `app/shared/definition_manager.h:221` | neutral placeholder (D10) |
@@ -18073,6 +18073,8 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `Get` | `app/client/co_data.h:59` | builder: what it does |
 | 2 | `co` | `app/client/co_data.h:59` | builder: parameter of Get |
 | 2 | `create` | `app/client/co_data.h:59` | builder: parameter of Get |
+| 2 | `binder` | `app/client/co_data.h:61` | builder |
+| 2 | `binder` | `app/client/co_data.h:78` | builder |
 | 2 | `Remove_Radar_Data` | `app/client/co_data.h:96` | what it does |
 | 2 | `Remove_Gutter_Data` | `app/client/co_data.h:98` | what it does |
 | 2 | `Remove_Starmap_Data` | `app/client/co_data.h:100` | what it does |
@@ -18476,6 +18478,8 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `robj` | `app/client/enbscene.cpp:53` | builder |
 | 2 | `dynamic_it` | `app/client/enbscene.cpp:178` | builder |
 | 2 | `static_it` | `app/client/enbscene.cpp:185` | builder |
+| 2 | `params` | `app/client/enbscene.cpp:210` | builder |
+| 2 | `aabox_test` | `app/client/enbscene.cpp:218` | builder |
 | 2 | `env_map_manager.h` | `app/client/env_map_manager.h:17` | builder: beside the client's env_map_manager.cpp |
 | 2 | `Name` | `app/client/env_map_manager.h:37` | what it holds |
 | 2 | `Load` | `app/client/env_map_manager.h:45` | what it does |
@@ -22622,6 +22626,8 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `hashtable` | `app/client/unknown_79d250.cpp:20` | builder: the SGI STL hashtable constructor's own names (libs/sgistl) |
 | 2 | `hashtable` | `app/client/unknown_79d250.cpp:23` | builder: the SGI STL hashtable constructor's own names (libs/sgistl) |
 | 2 | `hashtable` | `app/client/unknown_79d250.cpp:26` | builder: the SGI STL hashtable constructor's own names (libs/sgistl) |
+| 2 | `Instance` | `app/client/unknown_79d250.cpp:32` | builder |
+| 2 | `binder` | `app/client/unknown_79d250.cpp:34` | builder |
 | 2 | `callback` | `app/client/unknown_7cef30.cpp:355` | builder: parameter of SubsInterfaceClass::Unknown_7D47F0 |
 | 2 | `callback` | `app/client/unknown_7cef30.cpp:372` | builder: parameter of SubsInterfaceClass::Unknown_7D4E30 |
 | 2 | `callback` | `app/client/unknown_7cef30.cpp:400` | builder: parameter of SubsInterfaceClass::Unknown_7D5600 |
@@ -25531,15 +25537,23 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `Simple` | `app/shared/combo_ffactory.h:41` | describes what it holds |
 | 2 | `Mixes` | `app/shared/combo_ffactory.h:43` | describes what it holds |
 | 2 | `Get_Volatility_Multiplier` | `app/shared/damtype.h:48` | 'volatility_multiplier' (FAIL_IF, line 194) |
-| 2 | `Instance` | `app/shared/data_binder.h:40` | what it does |
+| 2 | `pointer` | `app/shared/data_binder.h:32` | builder: inlined everywhere, no slot |
+| 2 | `pointer` | `app/shared/data_binder.h:32` | builder: parameter of pointer |
+| 2 | `Instance` | `app/shared/data_binder.h:47` | what it does |
 | 2 | `Get_Value_Map` | `app/shared/data_binder.h:72` | what it does |
 | 2 | `Has` | `app/shared/data_binder.h:84` | what it does |
+| 2 | `value_map` | `app/shared/data_binder.h:86` | builder |
+| 2 | `it` | `app/shared/data_binder.h:90` | builder |
 | 2 | `Get` | `app/shared/data_binder.h:95` | what it does |
 | 2 | `Bind` | `app/shared/data_binder.h:108` | what it does |
-| 2 | `Make_Value_Map` | `app/shared/data_binder.h:117` | what it does |
-| 2 | `Remove` | `app/shared/data_binder.h:130` | what it does |
-| 2 | `Get_Value_Map` | `app/shared/data_binder.h:143` | what it does |
-| 2 | `Types` | `app/shared/data_binder.h:154` | what it holds |
+| 2 | `value_map` | `app/shared/data_binder.h:110` | builder |
+| 2 | `Make_Value_Map` | `app/shared/data_binder.h:120` | what it does |
+| 2 | `found` | `app/shared/data_binder.h:123` | builder |
+| 2 | `value_map` | `app/shared/data_binder.h:124` | builder |
+| 2 | `Remove` | `app/shared/data_binder.h:136` | what it does |
+| 2 | `value_map` | `app/shared/data_binder.h:138` | builder |
+| 2 | `Get_Value_Map` | `app/shared/data_binder.h:149` | what it does |
+| 2 | `Types` | `app/shared/data_binder.h:160` | what it holds |
 | 2 | `Display` | `app/shared/debug_view_statistic.h:16` | what it does |
 | 2 | `Reset` | `app/shared/debug_view_statistic.h:17` | what it does |
 | 2 | `Display_All` | `app/shared/debug_view_statistic.h:19` | what it does |
@@ -25969,6 +25983,10 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `SkyIntensityB` | `app/shared/orbitalmanager.cpp:59` | the INI key |
 | 2 | `hsv` | `app/shared/orbitalmanager.cpp:126` | builder: the HUE / SAT / VAL shift of the section |
 | 2 | `hsv` | `app/shared/orbitalmanager.cpp:126` | builder: parameter of hsv |
+| 2 | `row0` | `app/shared/orbitalmanager.cpp:177` | builder: copies of rot's rows (each X then heads its own symbol) |
+| 2 | `row1` | `app/shared/orbitalmanager.cpp:177` | builder: copies of rot's rows (each X then heads its own symbol) |
+| 2 | `row2` | `app/shared/orbitalmanager.cpp:177` | builder: copies of rot's rows (each X then heads its own symbol) |
+| 2 | `z` | `app/shared/orbitalmanager.cpp:178` | builder: the transform's Z axis, rot's X column |
 | 2 | `OrbitalManagerClass::Update` | `app/shared/orbitalmanager.cpp:516` | builder |
 | 2 | `SkyColor` | `app/shared/orbitalmanager.h:59` | the INI key |
 | 2 | `LightColor` | `app/shared/orbitalmanager.h:60` | the INI key |
@@ -32460,8 +32478,8 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 3 | `Get_Damage_Volatility` | `app/shared/damtype.h:47` | agree qwen+sonnet: 'DamageVolatility' |
 | 3 | `Get_Application_Interval` | `app/shared/damtype.h:49` | agree qwen+sonnet: 'ApplicationInterval' |
 | 3 | `Get_Application_Percentage` | `app/shared/damtype.h:50` | agree qwen+sonnet: 'ApplicationPercentage' |
-| 3 | `DataBinderClass` | `app/shared/data_binder.h:35` | agree qwen+sonnet: (2 d24) / by convention (D24) from the client's data_binder.h |
-| 3 | `TypeMapType` | `app/shared/data_binder.h:38` | agree qwen+sonnet: what it holds |
+| 3 | `DataBinderClass` | `app/shared/data_binder.h:42` | agree qwen+sonnet: (2 d24) / by convention (D24) from the client's data_binder.h |
+| 3 | `TypeMapType` | `app/shared/data_binder.h:45` | agree qwen+sonnet: what it holds |
 | 3 | `Reset_All` | `app/shared/debug_view_statistic.h:20` | agree qwen+sonnet: what it does |
 | 3 | `MedianStatisticClass` | `app/shared/debug_view_statistic.h:42` | agree qwen+sonnet; was DebugViewMedianStatistic: what it shows |
 | 3 | `Samples` | `app/shared/debug_view_statistic.h:52` | agree qwen+sonnet: what it holds |
@@ -33151,7 +33169,7 @@ The thunk order: retail's decorated name hashes into its slot of LINK's thunk ta
 
 | Evidence | Names |
 |---|---|
-| assert | 110 |
+| assert | 112 |
 | kind not stated (old form) | 644 |
 | rtti | 2 |
 | string | 295 |
@@ -33159,7 +33177,7 @@ The thunk order: retail's decorated name hashes into its slot of LINK's thunk ta
 | thunk A | 393 |
 | thunk B | 4 |
 | thunk C | 29 |
-| thunk confirmed | 1800 |
+| thunk confirmed | 1801 |
 | thunk confirmed agree qwen+sonnet | 1 |
 | thunk confirmed builder | 3 |
 | thunk probable | 468 |
