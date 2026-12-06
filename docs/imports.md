@@ -1703,7 +1703,7 @@ Base copy: reconstructed. Headers: 724 from reconstructed.
 | client/fonttexture.cpp | reconstructed | 6 | 0 | - | - | - |  |
 | shared/fp_ita.cpp | reconstructed | 9 | 0 | - | - | - |  |
 | shared/fp_tt.cpp | reconstructed | 7 | 0 | - | - | - |  |
-| client/frameint.cpp | reconstructed | 37 | 0 | - | - | - |  |
+| client/frameint.cpp | reconstructed | 36 | 0 | - | - | - |  |
 | shared/g_assert.cpp | reconstructed | 12 | 0 | - | - | - |  |
 | client/gadget.cpp | reconstructed | 65 | 0 | - | - | - |  |
 | client/gadget_collection_interface.cpp | reconstructed | 0 | 0 | - | - | - |  |
@@ -1823,7 +1823,7 @@ Base copy: reconstructed. Headers: 724 from reconstructed.
 | client/mv3dsnd.cpp | reconstructed | 27 | 0 | - | - | - |  |
 | client/mv3dview.cpp | reconstructed | 65 | 0 | - | - | - |  |
 | shared/auxdata/name.cpp | reconstructed | 16 | 0 | - | - | - |  |
-| client/nav_list_builder.cpp | reconstructed | 36 | 0 | - | - | - |  |
+| client/nav_list_builder.cpp | reconstructed | 37 | 0 | - | - | - |  |
 | client/nav_list_line_draw.cpp | reconstructed | 100 | 0 | - | - | - |  |
 | common/nav_type_enum.cpp | reconstructed | 3 | 0 | - | - | - |  |
 | client/navigation_data.cpp | reconstructed | 7 | 0 | - | - | - |  |
@@ -2083,7 +2083,7 @@ Base copy: reconstructed. Headers: 724 from reconstructed.
 | client/ui_avsel.cpp | reconstructed | 65 | 0 | - | - | - |  |
 | client/ui_bio.cpp | reconstructed | 34 | 0 | - | - | - |  |
 | client/ui_buff.cpp | reconstructed | 56 | 0 | - | - | - |  |
-| client/ui_chat_panel.cpp | reconstructed | 145 | 0 | - | - | - |  |
+| client/ui_chat_panel.cpp | reconstructed | 146 | 0 | - | - | - |  |
 | client/ui_chat_panel_base.cpp | reconstructed | 59 | 0 | - | - | - |  |
 | client/ui_chat_window.cpp | reconstructed | 76 | 0 | - | - | - |  |
 | client/ui_chat_window_split.cpp | reconstructed | 51 | 0 | - | - | - |  |
