@@ -1,0 +1,17 @@
+HYPOTHESIS = 'N4 lever round 2 on 0x641FA0: the const_iterator walk (frame 0x30 as the client) with its increment / declaration / distance-copy forms; the client calls hashtable::begin out of line'
+FILE = 'app/client/ui_starbase.cpp'
+SYMBOL = 'StarbaseInterface::Unknown_641FA0'
+ADDRESS = 0x641FA0
+OLD = '\t\tUIStarbaseUnknownD4Map::iterator it;\t// NAME 2 builder\n\t\tfor (it = UnknownD4.begin(); it != UnknownD4.end(); it++) {\n\t\t\tUIStarbaseUnknownCCClass *savatar = (*it).second;\t// NAME 2 builder\n\t\t\tFAIL_IF(!savatar) continue;\n\t\t\tGadgetClass *gadget = savatar->Unknown14;\n\t\t\tUNKNOWN_DISTANCE_2(gadget)'
+CIT = OLD.replace('::iterator it;', '::const_iterator it;')
+TOP_OLD = 'void StarbaseInterface::Unknown_641FA0()\n{\n\tint i;\n'
+FORMS = {
+    'cit': [(OLD, CIT)],
+    'cit_pre': [(OLD, CIT.replace('it++)', '++it)'))],
+    'cit_d1': [(OLD, CIT.replace('UNKNOWN_DISTANCE_2(gadget)', 'UNKNOWN_DISTANCE(gadget)'))],
+    'cit_top': [(TOP_OLD, 'void StarbaseInterface::Unknown_641FA0()\n{\n\tint i; UIStarbaseUnknownD4Map::const_iterator it;\n'),
+                (OLD, OLD.replace('\t\tUIStarbaseUnknownD4Map::iterator it;\t// NAME 2 builder\n', '\t\t;\t// NAME 2 builder\n'))],
+    'cit_top_first': [(TOP_OLD, 'void StarbaseInterface::Unknown_641FA0()\n{\n\tUIStarbaseUnknownD4Map::const_iterator it; int i;\n'),
+                (OLD, OLD.replace('\t\tUIStarbaseUnknownD4Map::iterator it;\t// NAME 2 builder\n', '\t\t;\t// NAME 2 builder\n'))],
+    'cit_pre_d1': [(OLD, CIT.replace('it++)', '++it)').replace('UNKNOWN_DISTANCE_2(gadget)', 'UNKNOWN_DISTANCE(gadget)'))],
+}

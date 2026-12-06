@@ -1,0 +1,18 @@
+HYPOTHESIS = 'N4 lever kin on 0x6A5730 (an inlined std::string(p) terminator through [ebx+ecx]): the static empty string and the field pointer forms move the inlined ctor\'s operand order'
+FILE = 'app/client/skill_data_peek.cpp'
+SYMBOL = 'SkillDataPeekClass::Get_Affiliations'
+ADDRESS = 0x6A5730
+HEAD = 'std::string SkillDataPeekClass::Get_Affiliations(int skill)\n{\n\tDeltaItem *d = Get_Field(skill, 4);  // NAME 1 neutral [d]\n'
+RET = '\t\tif (d->Unknown04 == DeltaString::UnknownGlobal) return(std::string(((DeltaString *)d)->Get()));\n'
+TAIL = '\tStatus = 2;\n\tstatic std::string empty("");\n\treturn(empty);\n}\n\n// 0x6A5970'
+FORMS = {
+    'static_top': [(HEAD, 'std::string SkillDataPeekClass::Get_Affiliations(int skill)\n{\n\tstatic std::string empty(""); DeltaItem *d = Get_Field(skill, 4);  // NAME 1 neutral [d]\n'),
+                   (TAIL, '\tStatus = 2;\n\t;\n\treturn(empty);\n}\n\n// 0x6A5970')],
+    'const_d': [(HEAD, HEAD.replace('\tDeltaItem *d', '\tconst DeltaItem *d')),
+                (RET, RET.replace('((DeltaString *)d)', '((const DeltaString *)d)'))],
+    'str_ptr': [(RET, '\t\tif (d->Unknown04 == DeltaString::UnknownGlobal) { const char *s = ((DeltaString *)d)->String; return(std::string(s, s + strlen(s))); }\n')],
+    'str_alloc': [(RET, '\t\tif (d->Unknown04 == DeltaString::UnknownGlobal) return(std::string(((DeltaString *)d)->Get(), std::allocator<char>()));\n')],
+    'str_assign': [(RET, '\t\tif (d->Unknown04 == DeltaString::UnknownGlobal) { std::string s; s = ((DeltaString *)d)->Get(); return(s); }\n')],
+    'str_named': [(RET, '\t\tif (d->Unknown04 == DeltaString::UnknownGlobal) { std::string s(((DeltaString *)d)->Get()); return(s); }\n')],
+    'empty_tmp': [(TAIL, '\tStatus = 2;\n\tstatic std::string empty("");\n\treturn(std::string(empty));\n}\n\n// 0x6A5970')],
+}

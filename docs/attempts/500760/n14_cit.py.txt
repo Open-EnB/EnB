@@ -1,0 +1,10 @@
+HYPOTHESIS = 'N4 lever on 0x500760: the Map find read through a const_iterator'
+FILE = 'app/shared/unique_design_id_lookup.cpp'
+SYMBOL = 'UniqueDesignIDLookupClass::Add_Identifier'
+ADDRESS = 0x500760
+D = '\tstd::hash_map<std::string, int>::iterator find_result;\n\tif ((find_result = Map.find(key)) != Map.end()) {'
+FORMS = {
+    'cit': [(D, D.replace('::iterator find_result', '::const_iterator find_result'))],
+    'cit_init': [(D, '\tstd::hash_map<std::string, int>::const_iterator find_result = Map.find(key);\n\tif (find_result != Map.end()) {')],
+    'it_init': [(D, '\tstd::hash_map<std::string, int>::iterator find_result = Map.find(key);\n\tif (find_result != Map.end()) {')],
+}
