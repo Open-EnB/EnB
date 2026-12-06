@@ -118,7 +118,7 @@ void AvatarFileClass::Save_Avatar(int slot, AvatarDescriptionClass *avatar, Ship
 			avatar->Write_Short(&buffer);
 			ship->Write_Short(&buffer);
 			name->Write(&buffer);
-			int checksum = Unknown_78D450((unsigned char *)buffer.Get_Buffer(), size);
+			int checksum = Unknown_78D450((unsigned char *)buffer.Get_Buffer(), size);	// NAME 2 builder
 			file.Write(&checksum, 4);
 			file.Write(buffer.Get_Buffer(), size);
 			file.Close();
