@@ -59,6 +59,7 @@ class GameEditorCreateCancelPacketClass : public VirtualPacketClass  // NAME 5: 
 public:
 	GameEditorCreateCancelPacketClass();	// 0x85FDF0
 	GameEditorCreateCancelPacketClass(PacketClass *raw);	// 0x85FE60
+	virtual ~GameEditorCreateCancelPacketClass();	// 0x85FEA0 (pkgeobj.obj emits it after the packet constructor)  // NAME 5 thunk A: the class's name
 	virtual PacketClass *Encode();	// +0x04 0x85FEC0  // NAME 5: thunk order confirmed, binary.md 5.11
 	virtual bool Process_Packet(void *client);	// +0x08 0x868220 (clientstub.cpp l.134)
 	virtual int Get_Data_Size();	// +0x0C 0x85FF50

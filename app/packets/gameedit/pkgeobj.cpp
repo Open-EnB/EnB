@@ -112,6 +112,10 @@ GameEditorCreateCancelPacketClass::GameEditorCreateCancelPacketClass(PacketClass
 {
 }
 
+GameEditorCreateCancelPacketClass::~GameEditorCreateCancelPacketClass()	// 0x85FEA0
+{
+}
+
 PacketClass *GameEditorCreateCancelPacketClass::Encode()
 {
 	PacketClass *raw = new PacketClass(30015, Get_Data_Size());
@@ -191,10 +195,6 @@ GameEditorTemplateCategoriesPacketClass::GameEditorTemplateCategoriesPacketClass
 {
 	raw->Get_Data(&Size, sizeof(Size));
 	Data = new char[Size];
-
-
-
-
 
 
 

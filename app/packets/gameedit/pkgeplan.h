@@ -53,6 +53,7 @@ class GameEditorRequestPlanetUnitDetailsPacketClass : public VirtualPacketClass 
 public:
 	GameEditorRequestPlanetUnitDetailsPacketClass(int unit_type);	// 0x8611F0
 	GameEditorRequestPlanetUnitDetailsPacketClass(PacketClass *raw);	// 0x861260
+	virtual ~GameEditorRequestPlanetUnitDetailsPacketClass();	// 0x8612F0 (pkgeplan.obj emits it after the packet constructor)  // NAME 5 thunk A: the class's name
 	virtual PacketClass *Encode();	// +0x04 0x861310  // NAME 5: thunk order confirmed, binary.md 5.11
 	virtual bool Process_Packet(void *client);	// +0x08 0x868310 (clientstub.cpp l.149)
 	virtual int Get_Data_Size();	// +0x0C 0x8613D0
