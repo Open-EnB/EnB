@@ -9,6 +9,7 @@
 #include <vector>
 #include "sclient.h"
 #include "..\..\wwlib\ref_ptr.h"
+#include "gd_uimesh.h"	// UIMeshGadgetClass: the text gadget's base
 
 class ButtonGadgetClass;		// gd_uimesh.h's button
 class FontSys;					// fontmanager.h
@@ -20,9 +21,7 @@ class ComboboxInterface;
 class UIComboBoxTextClass;
 
 // The text gadget (0x7C bytes, table 0xAF097C): a line of text on a bone of the box's mesh. The box's text field
-// and each row of its list. Declared where the includer has the gadgets (gd_uimesh.h before this header:
-// ui_chat_panel.cpp and cpacket.cpp still have their own views of GadgetClass, so this header cannot include it).
-#ifdef GD_UIMESH_H
+// and each row of its list.
 class UIComboBoxTextClass : public UIMeshGadgetClass	// NAME 1: neutral (D10): what the box makes of it
 {
 public:
@@ -44,7 +43,6 @@ public:
 	int Bone;											// +0x74 (the mesh's bone the text sits on, captured)  // NAME 2: the bone index it holds
 	bool HoverOnly;										// +0x78 (a row: highlighted only under the pointer, not as the selected one)  // NAME 3 agree qwen+sonnet: what slot +0x30 does with it
 };
-#endif
 
 // The combo box (0x118 bytes, table 0xAF0A58): an interface of its own on its owner's view
 class ComboboxInterface : public InterfaceMemberClass  // NAME 5 thunk confirmed; was UIComboBoxClass: 11 of 27 slots land, chance 3.3e-24 over 7,682 (NS 2026-12-04)
