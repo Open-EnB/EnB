@@ -92,7 +92,7 @@ void PxCollision::Unknown_453C20()
 }
 
 // 0x453F10
-// NOT EXACT: order-only (masked 0, raw 8: four edge products' X terms load the axis component first where the client loads the extent; RT1's variant v5, the edge products scalar-first, self / other at the top, no delta local, Unknown24 stored once after the if (i) arms (NX5: masked 18 -> 0); attempts.py show 0x453F10). DEAD in retail: nothing that runs in client.exe calls or references it (callcount run 2026-12-05); retail's /incremental link kept it, our client's link drops it.
+// The edge products read the extent[] copies, defined after the boxes: a memory*memory product loads the operand defined later first, so the extent is loaded before the axis component as in the client (N22, 2026-12-05; attempts.py show 0x453F10). DEAD in retail: nothing that runs in client.exe calls or references it (callcount run 2026-12-05); retail's /incremental link kept it, our client's link drops it.
 bool PxCollision::Unknown_453F10(const Vector3 &apos, const Vector3 &bpos)
 {
 	Matrix3D atm = A->Unknown_Dyn3C();
@@ -115,12 +115,12 @@ bool PxCollision::Unknown_453F10(const Vector3 &apos, const Vector3 &bpos)
 	axis[1][0] = btm.Get_X_Vector();
 	axis[1][1] = btm.Get_Y_Vector();
 	axis[1][2] = btm.Get_Z_Vector();
-	edge[0][0] = abox.Extent.X * axis[0][0];
-	edge[0][1] = abox.Extent.Y * axis[0][1];
-	edge[0][2] = abox.Extent.Z * axis[0][2];
-	edge[1][0] = bbox.Extent.X * axis[1][0];
-	edge[1][1] = bbox.Extent.Y * axis[1][1];
-	edge[1][2] = bbox.Extent.Z * axis[1][2];
+	edge[0][0] = extent[0].X * axis[0][0];
+	edge[0][1] = extent[0].Y * axis[0][1];
+	edge[0][2] = extent[0].Z * axis[0][2];
+	edge[1][0] = extent[1].X * axis[1][0];
+	edge[1][1] = extent[1].Y * axis[1][1];
+	edge[1][2] = extent[1].Z * axis[1][2];
 	float best = 100000.0f;
 	for (int i = 0; i < 2; i++) {
 		if (i == 1) {
@@ -335,7 +335,7 @@ PxObject::~PxObject()
 ** Unknown08 (negated when the mesh is B's). Its frame (0x588) needs the B-only case's locals at function scope.
 ** The ww3d2 inlines the client calls out of line follow it (CastResultStruct::Reset 0x4555B0, OBBoxClass's copy
 ** 0x4555F0, OBBoxClass::Transform 0x455680, update_bounding_box 0x455760, Vector3() 0x455590 for ??_H).
-** 0x453F10 (PX4, not exact; no caller) is the two boxes' separating-axis test on the six face axes: per axis the
+** 0x453F10 (PX4, exact since N22; no caller) is the two boxes' separating-axis test on the six face axes: per axis the
 ** overlap is the own extent minus the centres' distance plus the other box's projected half-edges; a negative one
 ** separates (false); the least one sets Unknown08 (pointing from A to B), Unknown14 (the other box's deepest
 ** corner), Unknown24 (the depth) and clears Unknown20. Not rebuilt: the std::string members 0x454590 / 0x4552B0.
