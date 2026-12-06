@@ -341,6 +341,11 @@ bool ComboboxInterface::Process_Input(int key)
 	return(InterfaceMemberClass::Process_Input(key));
 }
 
+// 0x57A310
+void ComboboxInterface::Unknown_57A310()  // NAME 1 neutral
+{
+}
+
 // 0x57A330
 void ComboboxInterface::Update_Drop_Down()
 {
@@ -427,11 +432,6 @@ void ComboboxInterface::Update_Drop_Down()
 			break;
 	}
 	drop->Release_Ref();
-}
-
-// 0x57A310
-void ComboboxInterface::Unknown_57A310()  // NAME 1 neutral
-{
 }
 
 // 0x57AAB0
