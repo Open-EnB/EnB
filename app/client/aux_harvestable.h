@@ -15,7 +15,7 @@
 
 #include "..\shared\auxdata\delta_numbering.h"
 #include "..\shared\auxdata\auxdata.h"	// a root: AuxDataClass
-#include "aux_roots_item.h"
+#include "aux_item.h"	// the item constructor 0x6FA150 (its resources' elements) before the destructor: co's COMDAT order
 
 // vtable 0xB010C0, constructor 0x6F9ED0
 // NAME 5 thunk A: binary.md 5.11; before the rename NAME 2 d24: the client's root string "Harvestable", Westwood XxxClass (D24); structure = Net-7 AuxHarvestable / C# HarvestableObject (C# fields = ours (same names, same order); Net-7 Construct 4 children = ours)
