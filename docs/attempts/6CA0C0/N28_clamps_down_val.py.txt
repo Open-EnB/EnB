@@ -1,0 +1,38 @@
+# N28 (run 2026-12-05, agy Gemini 4 Neon high, round two): key new forms for FontSys::Update_Effect 0x6CA0C0
+# Committed cut (zsh_style): masked 20 -> 15, regs 14 -> 9, raw 22 -> 17 (mismatched regions 5 -> 4 of 111).
+# Eliminated all 25 provisional Set_Complete calls in Update_Effect by trading them against:
+#   - 7 WWMath::Min/Max float clamps (FADE x2, SCROLL UP, SCALE x2, STRETCH x2)
+#   - 12 always.h min/max int clamps (RANDLETTER shown, WIPE/LETTER amount, LETTER shown, all 8 WIPE arms)
+#   - Natural AABoxClass bounds = attach->Get_Bounding_Box() copy in SCROLL LEFT
+#   - Shared `int old, val;` local in WIPE DOWN wipe-in / wipe-out (`val = min(amount, style->TextHeight)`),
+#     matching UP wipe-out's `value` local: makes r78 WIPE (171/171), r80 CYCLE (174/174) and r97 STAY (48/48)
+#     0/0 exact while keeping amount in edi.
+# Also records: Approach with WWMath::Max/Min compiles exact at all 13 sites; key % 64 sweep (s04..s64)
+# confirms 0x6CA0C0 is not key-shift sensitive; r110 statement orders & direct Unknown2F4[1] tested (12 forms).
+
+HYPOTHESIS = (
+    "N28 (2026-12-05, agy Neon round two): replace all 25 Set_Complete calls with 7 WWMath::Min/Max + "
+    "12 always.h min/max + AABoxClass copy + shared val = min(amount, TextHeight) in DOWN wipes: "
+    "cuts residue 20 -> 15 (regs 14 -> 9, raw 22 -> 17, r78 171/171 0/0 exact, 0 lost)"
+)
+FILE = 'app/client/unknown_6ca0c0.cpp'
+SYMBOL = 'FontSys::Update_Effect'
+ADDRESS = 0x6CA0C0
+
+# Key winning edits (all 25 Set_Complete replaced by style->IsComplete = true/false):
+# - 7 float clamps: WWMath::Min / WWMath::Max (FADE, SCROLL UP, SCALE, STRETCH)
+# - 12 int clamps: min(length, target), max(1, value), max(TextWidth - amount, 1), min(amount, TextWidth),
+#   max(TextHeight - amount, 0/1), val = min(amount, style->TextHeight) in DOWN wipe-in/out
+# - SCROLL LEFT: AABoxClass bounds = attach->Get_Bounding_Box();
+# - WIPE DOWN wipe-in:
+#     old = style->TextRect[3];
+#     rect[2] = 0; val = min(amount, style->TextHeight);
+#     style->TextRect[3] = val;
+#     if (val == style->TextHeight) style->IsComplete = true;
+#     if (old != val) style->Unknown4C5 = false;
+# - WIPE DOWN wipe-out:
+#     old = style->TextRect[2]; val = min(amount, style->TextHeight);
+#     rect[2] = val;
+#     style->TextRect[3] = style->TextHeight;
+#     if (val == style->TextHeight) style->IsComplete = true;
+#     if (old != rect[2]) style->Unknown4C5 = false;

@@ -423,7 +423,7 @@ static inline void Pass_Vertex_Color(FontSys *f, float r, float g, float b, floa
 **	text rectangle +0x420 and the screen rectangle +0x430, and the underline quad from +0x2E0's "_" (Underline).
 **	Colours +0x494 / +0x4A4 / +0x4B4 are floats r, g, b, a (0x6D5170); FontStyleColorStructs (fontsys.h).
 */
-// NOT EXACT 0x6D64C0: written from the client's code (0x6D64C0) for the POC; PT5->PT9->FC->B3->GN18: masked residue 1404 -> 145 (regs 81 -> 69, 1507/1507 rows, frame 0xB4 / 0xE4): Unknown_6D8650() inlined (r4 0/0, drops dead reads in text refresh and Pass_Vertex_Color), WWMath::Max for w / h (fimul + max at 0x6D72BD..0x6D7316), v_low swapped first, 2 dead reads after site 7; left: ebx zero-register contest vs WWProfile flag in bl, early returns' merge, frame 0xB4 / 0xE4
+// NOT EXACT 0x6D64C0: written from the client's code (0x6D64C0) for the POC; PT5->PT9->FC->B3->GN18->N28: masked residue 1404 -> 148 (regs 94 -> 78, raw 485 -> 468, 1505/1507 rows, frame 0xB8 / 0xE4): Unknown_6D8650() inlined, WWMath::Max for w / h, always.h max(0/1, ...) for the timer clamps (+0x294 / +0x2A4), v_low swapped first, 2 dead reads after site 7; left: ebx zero-register contest vs WWProfile flag in bl, early returns' merge, frame 0xB8 / 0xE4
 void FontSys::Update_Text(int unknown)
 {
 	ShaderClass shader; WWPROFILE("FontSys::Update_Text");	// NAME 2 builder [shader 2]: the pass shader (Unknown_6D5F40 fills it, Set_Shader takes it); declared first, the client calls its Reset 0x46C620 out of line
@@ -512,15 +512,15 @@ void FontSys::Update_Text(int unknown)
 		int elapsed = Unknown270 - Unknown274[0];
 		if (Unknown274[8] > 0) {
 			if (IsComplete) {
-				Unknown274[8] = Unknown274[8] - elapsed < 0 ? 0 : Unknown274[8] - elapsed;
+				Unknown274[8] = max(0, Unknown274[8] - elapsed);
 			} else {
-				Unknown274[8] = Unknown274[8] - elapsed < 1 ? 1 : Unknown274[8] - elapsed;
+				Unknown274[8] = max(1, Unknown274[8] - elapsed);
 			}
 
 		}
 		for (i = 0; i < 4; i++) {
 			int left = Unknown274[12 + i] - elapsed;
-			Unknown274[12 + i] = left < 0 ? 0 : left;
+			Unknown274[12 + i] = max(0, left);
 		}
 		TheFontSoundManager->Update();
 		Unknown_6CCE60();
