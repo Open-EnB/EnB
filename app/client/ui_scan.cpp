@@ -769,7 +769,7 @@ void ScannerInterface::Unknown_60F1A0(bool arg)
 					InterruptInfo->InterruptState = 2;
 					InterruptInfo->InterruptFont->Change_Text("Interrupted!", 0);
 					InterruptInfo->Unknown18 = true;
-					InterruptInfo->Unknown20 = DurationClass((unsigned int)(Get_Client())->CurrentTime);
+					InterruptInfo->Unknown20 = Get_Client()->Get_Time();
 				}
 				break;
 			case 3:
@@ -777,7 +777,7 @@ void ScannerInterface::Unknown_60F1A0(bool arg)
 					InterruptInfo->InterruptState = 3;
 					InterruptInfo->InterruptFont->Change_Text("Interruption Failed!", 0);
 					InterruptInfo->Unknown18 = true;
-					InterruptInfo->Unknown20 = DurationClass((unsigned int)(Get_Client())->CurrentTime);
+					InterruptInfo->Unknown20 = Get_Client()->Get_Time();
 				}
 				break;
 			case 4:
@@ -785,7 +785,7 @@ void ScannerInterface::Unknown_60F1A0(bool arg)
 					InterruptInfo->InterruptState = 4;
 					InterruptInfo->InterruptFont->Change_Text("Skill Activated!", 0);
 					InterruptInfo->Unknown18 = true;
-					InterruptInfo->Unknown20 = DurationClass((unsigned int)(Get_Client())->CurrentTime);
+					InterruptInfo->Unknown20 = Get_Client()->Get_Time();
 				}
 				break;
 			case 5:
@@ -793,7 +793,7 @@ void ScannerInterface::Unknown_60F1A0(bool arg)
 					InterruptInfo->InterruptState = 5;
 					InterruptInfo->InterruptFont->Change_Text("Skill Deactivated", 0);
 					InterruptInfo->Unknown18 = true;
-					InterruptInfo->Unknown20 = DurationClass((unsigned int)(Get_Client())->CurrentTime);
+					InterruptInfo->Unknown20 = Get_Client()->Get_Time();
 				}
 				break;
 			default:
@@ -809,7 +809,7 @@ void ScannerInterface::Unknown_60F1A0(bool arg)
 	}
 
 	if (InterruptInfo->ProgressDisplay) {
-		if (InterruptInfo->Unknown18 && DurationClass((unsigned int)(Get_Client())->CurrentTime) - InterruptInfo->Unknown20 >= UIScanInterruptDelay) {
+		if (InterruptInfo->Unknown18 && Get_Client()->Get_Time() - InterruptInfo->Unknown20 >= UIScanInterruptDelay) {
 			InterruptInfo->Unknown18 = false;
 			InterruptInfo->Unknown_Refresh();
 			expired = true;

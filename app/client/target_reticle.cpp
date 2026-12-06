@@ -271,7 +271,7 @@ void TargetReticleClass::Update(const Vector3 &pos, float size)
 
 			const DeltaInterpolator *percent = Find_Valid<DeltaInterpolator>(aux, "ShieldPercent");	// NAME 2 builder: the set ShieldPercent field (auxdata.h's set find: the find out of line, 0x5BF2B0, as the client)
 			if (percent != NULL) {
-				SpaceClientClass *c = Client; shield = percent->Get_Value(DurationClass(c->CurrentTime));  // NAME 1 neutral: a one-letter alias of Client
+				shield = percent->Get_Value(Client->Get_Time());
 			}
 		}
 

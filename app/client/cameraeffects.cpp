@@ -307,7 +307,7 @@ UnknownAFFE84Class::UnknownAFFE84Class(CameraEffectsClass *owner, float damage) 
 	if (max_power) power = max_power->Get_Value();
 	else power = damage * 4.0f;
 	float shield;
-	if (percent) shield = percent->Get_Value(DurationClass(client->CurrentTime));
+	if (percent) shield = percent->Get_Value(client->Get_Time());
 	else shield = 1.0f;
 	float low = shield * power * 0.15f;
 	float high = shield * power * 0.8f;

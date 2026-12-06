@@ -95,7 +95,7 @@ void BuffInterface::Unknown_560BC0(const BuffDataClass &info, int slot)
 
 	BuffInfoClass *buffinfo = buff_gadget->BuffInfo;
 	FAIL_IF(!buffinfo) return;
-	if (buff_gadget->Update_Info(info, DurationClass((unsigned int)Client->CurrentTime))) {
+	if (buff_gadget->Update_Info(info, Client->Get_Time())) {
 		bool good = buffinfo->IsGoodBuff;
 		buff_gadget->Unknown_666440(good);
 		Play_Buff_Sound(good);
