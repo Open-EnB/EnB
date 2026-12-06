@@ -269,7 +269,7 @@ void MFDInterface::Deactivate()
 
 bool MFDInterface::Process_Input(int key)
 {
-	bool shift = ((Unknown_BE5F34 >> 4) & 1) != 0;
+	bool shift = (Unknown_BE5F34 & GadgetClass::RIGHTPRESS) != 0;
 	bool object = Object != NULL;
 	switch (key) {
 		case 1:
