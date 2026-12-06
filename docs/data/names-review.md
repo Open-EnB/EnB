@@ -10,7 +10,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 5 | the client names it (a string, RTTI, an assert, `__FILE__`, the thunk order) | 3816 | 644 |
 | 4 | unused | 0 | 0 |
 | 3 | two models agree, and the name follows the conventions | 6120 | 0 |
-| 2 | one namer's description of what it is or does | 9744 | 3073 |
+| 2 | one namer's description of what it is or does | 9748 | 3073 |
 | 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 17272 | 4698 |
 
 ## For review (score 3 and below)
@@ -17859,6 +17859,8 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `Send_Packet` | `app/client/client.h:148` | builder: what it does |
 | 2 | `packet` | `app/client/client.h:148` | builder: parameter of Send_Packet |
 | 2 | `Get_Objects_Changed` | `app/client/client.h:156` | what it does |
+| 2 | `Set_Objects_Changed` | `app/client/client.h:157` | builder: what it does |
+| 2 | `flag` | `app/client/client.h:157` | builder: parameter of Set_Objects_Changed |
 | 2 | `Px` | `app/client/client.h:159` | builder: px.cpp's |
 | 2 | `PxProcess` | `app/client/client.h:160` | builder: px_process.cpp's |
 | 2 | `ObjectsChanged` | `app/client/client.h:201` | what it holds |
@@ -19995,6 +19997,8 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `Background` | `app/client/pt_data.h:80` | its ini section '%d\Background' |
 | 2 | `Explore` | `app/client/pt_data.h:83` | its ini key 'Explore' |
 | 2 | `idx` | `app/client/pt_data.h:93` | builder: parameter of Get_Record |
+| 2 | `pulse` | `app/client/radar_data.cpp:99` | builder: state 2 blends the two colours by a triangle wave; the others blink |
+| 2 | `t` | `app/client/radar_data.cpp:122` | builder |
 | 2 | `radar_data.h` | `app/client/radar_data.h:16` | d24: header name assumed from the client's radar_data.cpp |
 | 2 | `state` | `app/client/radar_data.h:34` | what 0x7BD6E0 / 0x7BD860 pass |
 | 2 | `Update_Group_Member` | `app/client/radar_data.h:35` | builder; was Unknown_7BB910: what it does (tryname miss: Update_Group_Member, Update_Group, Update_Group_Status) |

@@ -7,7 +7,7 @@ comment. The function is the next signature after a comment at column 0, otherwi
 above the line (best effort: check the line). Regenerate with `python tools/re/notexact.py`;
 edit the comments in the code, not this file.
 
-164 entries in 93 files.
+163 entries in 92 files.
 
 | File:line | Function | Form | Comment |
 |---|---|---|---|
@@ -57,7 +57,6 @@ edit the comments in the code, not this file.
 | `app/client/nlp.cpp:460` | `NLPClass::Unknown_78F050` | marker | NOT EXACT: shape (explain.py, masked residue 60; behaviour the client's, FN 2026-12-04: the client lays the mood loop before the gesture arm; attempts.py show 0x78F050) |
 | `app/client/pdaint.cpp:208` | `PDAInterface::Process_Input` | mention | NOT EXACT: two early return(true) exits (the top test, case 9) jump to the play block's epilogue where the client keeps their own copies. One play block, right after case 10's inner else as the client's, from the default as a bool local tested after the switch (N27: 44 -> 18). The 40 name is one label in case 1: the client's cases 2 and 3/8 jump to its block) |
 | `app/client/pdaint.cpp:747` | `PDAInterface::Unknown_695FE0` | mention | NOT EXACT: block order (the client puts the off branch's own return first: 0.59)) |
-| `app/client/radar_data.cpp:88` | `RadarDataClass::Update_Color` | marker | NOT EXACT: block layout (case 1 owns a copy of the blink tail: generated between case 1 and case 0 it gives case 0's copies the client's registers and the client's layout, case 2, case 1, tail, case 0; the client has one tail, case 0's JumpStart cross-jumping into case 1's last store, where VC6 keeps our two copies apart; the post-switch copy as one conditional expression: 47 -> 44, N39) @0x7BB570 |
 | `app/client/sbase_info.cpp:8` | `StarbaseNPCClass::StarbaseNPCClass` | mention | NOT EXACT 0x6974F0 (D64): not byte-exact (attempts.py show 0x6974F0). DEAD in retail: nothing that runs in client.exe calls or references it (callcount run 2026-12-05); retail's /incremental link kept it, our client's link drops it. |
 | `app/client/sclient.cpp:1185` | `SpaceClientClass::Process_AI` | marker | NOT EXACT: shape, 7 masked rows (the effect loop as if (enode) while ((next = enode->Next()) != NULL) gives the client's registers (N39, 10 -> 7); left: the back edge, where the client tests the new enode and jumps to the next load and ours rotates the next load, and eax / edx swapped in the inlined 0x7456B0; the dead First_Valid spends the inline budget so that the third list's Remove 0x7572E0 is... |
 | `app/client/sclient.cpp:2312` | `Unknown_Delete_Records` | marker | NOT EXACT: inline budget (masked residue 42, was 132): the third list through the Unknown_Delete_Records layer and the hash_map loop's postfix it++ (prefix ++ 0x757680 out of line) give the client's calls (hashtable::clear 0x757700 out of line as the client's, no dead read needed); left: the objects' Next_Valid, inline in the client, is called here (the effects' 0x7559E0 is called on both sides); ... |

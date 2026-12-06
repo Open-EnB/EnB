@@ -1988,7 +1988,7 @@ Base copy: reconstructed. Headers: 724 from reconstructed.
 | shared/px_process.cpp | reconstructed | 22 | 0 | - | - | - |  |
 | shared/px_wrapper.cpp | reconstructed | 26 | 0 | - | - | - |  |
 | common/race.cpp | reconstructed | 6 | 0 | - | - | - |  |
-| client/radar_data.cpp | reconstructed | 31 | 0 | - | - | - |  |
+| client/radar_data.cpp | reconstructed | 32 | 0 | - | - | - |  |
 | client/radar_icon_data.cpp | reconstructed | 21 | 0 | - | - | - |  |
 | client/radar_system.cpp | reconstructed | 40 | 0 | - | - | - |  |
 | client/radar_system_data_cache.cpp | reconstructed | 21 | 0 | - | - | - |  |
@@ -2035,7 +2035,7 @@ Base copy: reconstructed. Headers: 724 from reconstructed.
 | client/skill_render.cpp | reconstructed | 36 | 0 | - | - | - |  |
 | client/skillnam.cpp | reconstructed | 70 | 0 | - | - | - |  |
 | client/slot_data.cpp | reconstructed | 31 | 0 | - | - | - |  |
-| client/slot_data_render.cpp | reconstructed | 57 | 0 | - | - | - |  |
+| client/slot_data_render.cpp | reconstructed | 55 | 1 | - | - | - |  |
 | client/smouse.cpp | reconstructed | 16 | 0 | - | - | - |  |
 | client/soptions.cpp | reconstructed | 14 | 0 | - | - | - |  |
 | client/sound_manager.cpp | reconstructed | 22 | 0 | - | - | - |  |
