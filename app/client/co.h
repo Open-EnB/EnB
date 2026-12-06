@@ -29,7 +29,6 @@
 #include <vector>
 #include "vector3.h"
 #include "matrix3d.h"
-#include "decalsys.h"
 #include "..\packets\pkcolorization.h"
 #include "..\packets\pk_player_object_relationship.h"
 #include "..\common\lego_identifier.h"
@@ -45,7 +44,7 @@ class AudibleSoundClass; class AuxDataName;
 // co.cpp's +0xB4 object is the client's lego root (client_lego_root.h; 0x731FA0 makes it)
 // The +0xB4 object's source (cdecl; co.cpp's constructor assigns its result)
 class ClientObjectClass; class Unknown70E2E0Class;	// co_subtypes.h's (slot +0x44 returns it)
-class AuxDataClass;
+class AuxDataClass; class PositionalStateClass;
 RefCountPtr<ClientLegoRootClass> Unknown_731FA0(ClientObjectClass *object);	// 0x731FA0  // NAME 1 [object]: neutral
 
 
@@ -69,37 +68,6 @@ RefCountPtr<ClientLegoRootClass> Unknown_731FA0(ClientObjectClass *object);	// 0
 #include "..\common\guild_defs.h"	// GuildRankType, Get_Guild_Rank's return
 #include "unknown_73fa60.h"	// Unknown8CClass, co.cpp's +0x8C object (the destructor deletes it through its slot +0x00); UnknownAF0DD0Class
 
-// co.cpp's +0x98 object, the object's positional state (postate.cpp's states derive from it): vtable
-// 0xB00768, its slots +0x04-+0x14 pure (_purecall), +0x18-+0x2C inline (0x6F2D40-0x6F2E10, emitted with
-// co.cpp's default state); ADVANCED_POSITIONAL_UPDATE 62 asks a state's type (+0x04), whether it holds
-// a second state (+0x2C), that state (+0x28), and replaces it (+0x24)
-class PositionalStateClass							// NAME 5: emote_data.cpp's FAIL_IF text 0xBA1404 'PositionalStateClass::CLIENT_SIDE_PROCEDURAL'
-{
-public:
-	virtual ~PositionalStateClass() {}				// 0x6F2FB0 (scalar deleting), 0x6F2F90
-	enum { CLIENT_SIDE_PROCEDURAL = 14 }; virtual int Get_Type() = 0;	// +0x04 the state's type  // NAME 5 assert [Get_Type, CLIENT_SIDE_PROCEDURAL]: CLIENT_SIDE_PROCEDURAL = 14 is ClientSideProceduralPositionalStateClass's; the FAIL_IF text 0xBA1404 against the client's cmp eax, 0xE
-	virtual Matrix3D Get_Current_Transform(unsigned int time) = 0;	// NAME 5 thunk confirmed [time 2 builder]; was Unknown_08: the family (AP2, run 2026-12-04): Get_Current_Transform, Get_Current_Velocity and Get_Current_Rotation_Rate hit at ConstantPositionalStateClass's and ShipPositionalStateClass's slots, Get_Current_Position at the ship's, Predict_Position at two slots, Predict_Transform at one, each only with `unsigned int` (46 to 67 names tried per slot, 6 forms: a name at two slots by chance ~2e-4, the six together < 1e-9)
-	virtual Vector3 Get_Current_Position(unsigned int time) = 0;	// NAME 5 thunk confirmed [time 2 builder]; was Unknown_0C: Get_Current_Transform's note
-	virtual Vector3 Get_Current_Velocity(unsigned int time) = 0;	// +0x10 0x6F5050 passes the client's +0x10BC  // NAME 5 thunk confirmed [time 2 builder]; was Unknown_10: Get_Current_Transform's note
-	virtual Vector3 Get_Current_Rotation_Rate(unsigned int time) = 0;	// +0x14 0x6F3ED0 passes the client's +0x10BC  // NAME 5 thunk confirmed [time 2 builder]; was Unknown_14: Get_Current_Transform's note
-	virtual Vector3 Get_Current_Desired_Rotation(unsigned int time) { return(Vector3(0.0f, 0.0f, 0.0f)); }	// +0x18 0x6F2D40  // NAME 5 thunk probable [time 2 builder]; was Unknown_18: hits its slot (13 names x 2 forms, chance 0.005; AP2, run 2026-12-04), after the nodes' Get_Desired_Rotation, which the extrapolating state returns; unsigned as its family
-	virtual Vector3 Predict_Position(unsigned int time) { return(Get_Current_Position(time)); }		// +0x1C 0x6F2D70  // NAME 5 thunk confirmed [time 2 builder]; was Unknown_1C: Get_Current_Transform's note
-	virtual Matrix3D Predict_Transform(unsigned int time) { return(Get_Current_Transform(time)); }		// +0x20 0x6F2DA0  // NAME 5 thunk confirmed [time 2 builder]; was Unknown_20: Get_Current_Transform's note
-	virtual void Set_Old_State(PositionalStateClass *state) {}							// +0x24 0x6F2DD0  // NAME 5 thunk probable [state 2 builder]; was Unknown_24: 1 hit of 28 names tried, chance 0.0034 (AP2, run 2026-12-04); cpacket.cpp hands a wrapping state the new ship state
-	virtual PositionalStateClass *Get_Old_State() { return(0); }						// +0x28 0x6F2DF0  // NAME 5 thunk confirmed; was Unknown_28: hits at the three wrapping states' 0x7182A0, 0x718650 and 0x718E60 (3 of 4 slots; 67 names x 2 forms: chance < 1e-8; AP2, run 2026-12-04); Set_Old_State's reader
-	virtual bool Is_Client_Side() { return(false); }								// +0x2C 0x6F2E10  // NAME 5 thunk probable; was Unknown_2C: 1 hit of 25 names tried, chance 0.008 (AP2, run 2026-12-04); true in the states that wrap another (CLIENT_SIDE_PROCEDURAL's family)
-};
-
-// The default state co.cpp's constructor news (4 bytes, vtable 0xB006B8): type 0, no motion
-class UnknownB006B8Class : public PositionalStateClass	// NAME 1: neutral (D10), named by its vtable
-{
-public:
-	virtual int Get_Type() { return(0); }										// +0x04 0x6F2E30
-	virtual Matrix3D Get_Current_Transform(unsigned int time) { return(Matrix3D(true)); }		// +0x08 0x6F2E50  // NAME 5 thunk confirmed [time 2 builder]; was Unknown_08: the base's
-	virtual Vector3 Get_Current_Position(unsigned int time) { return(Vector3(0.0f, 0.0f, 0.0f)); }	// +0x0C 0x6F2EA0  // NAME 5 thunk confirmed [time 2 builder]; was Unknown_0C: the base's
-	virtual Vector3 Get_Current_Velocity(unsigned int time) { return(Vector3(0.0f, 0.0f, 0.0f)); }	// +0x10 0x6F2ED0  // NAME 5 thunk confirmed [time 2 builder]; was Unknown_10: the base's
-	virtual Vector3 Get_Current_Rotation_Rate(unsigned int time) { return(Vector3(0.0f, 0.0f, 0.0f)); }	// +0x14 0x6F2F00  // NAME 5 thunk confirmed [time 2 builder]; was Unknown_14: the base's
-};
 
 void Play_State_Animation(RenderObjClass *model, int state, float unknown);	// shiputils.cpp (cdecl; a float: ui_starbase.cpp's 0x634140 pushes 1.0f)  // NAME 1 [model, state, unknown]: co.cpp passes the model, 1 or 2, and 0
 
@@ -151,6 +119,8 @@ public:
 	} Buffer;											// +0x0C
 	Matrix3D Unknown1C;									// +0x1C identity
 };
+
+#include "decalsys.h"	// after UnknownB02C90Class: co's object emits its inline slots first (0x6F2C50, 0x6F2C70, then Generate_Decal_Id 0x6F2C90)
 
 
 // The object's own vtable 0xB0070C (slots +0x04-+0x18 the base's: ClientClass's destructor calls +0x08 before
@@ -310,6 +280,39 @@ public:
 	Vector3 MaskedColor;									// +0x178 (0x700820)	// NAME 3 agree qwen+sonnet; was Unknown178
 	bool Unknown184;									// +0x184 (the constructor's 1; 0x7009A0's state)
 	char Unknown185[0x188 - 0x185];						// +0x185 (CREATE allocates 0x188 bytes)
+};
+
+// (below ClientObjectClass: co's object emits its inline slots 0x6F2CC0-0x6F2D20 before the two states' 0x6F2D40-0x6F2F00)
+// co.cpp's +0x98 object, the object's positional state (postate.cpp's states derive from it): vtable
+// 0xB00768, its slots +0x04-+0x14 pure (_purecall), +0x18-+0x2C inline (0x6F2D40-0x6F2E10, emitted with
+// co.cpp's default state); ADVANCED_POSITIONAL_UPDATE 62 asks a state's type (+0x04), whether it holds
+// a second state (+0x2C), that state (+0x28), and replaces it (+0x24)
+class PositionalStateClass							// NAME 5: emote_data.cpp's FAIL_IF text 0xBA1404 'PositionalStateClass::CLIENT_SIDE_PROCEDURAL'
+{
+public:
+	virtual ~PositionalStateClass() {}				// 0x6F2FB0 (scalar deleting), 0x6F2F90
+	enum { CLIENT_SIDE_PROCEDURAL = 14 }; virtual int Get_Type() = 0;	// +0x04 the state's type  // NAME 5 assert [Get_Type, CLIENT_SIDE_PROCEDURAL]: CLIENT_SIDE_PROCEDURAL = 14 is ClientSideProceduralPositionalStateClass's; the FAIL_IF text 0xBA1404 against the client's cmp eax, 0xE
+	virtual Matrix3D Get_Current_Transform(unsigned int time) = 0;	// NAME 5 thunk confirmed [time 2 builder]; was Unknown_08: the family (AP2, run 2026-12-04): Get_Current_Transform, Get_Current_Velocity and Get_Current_Rotation_Rate hit at ConstantPositionalStateClass's and ShipPositionalStateClass's slots, Get_Current_Position at the ship's, Predict_Position at two slots, Predict_Transform at one, each only with `unsigned int` (46 to 67 names tried per slot, 6 forms: a name at two slots by chance ~2e-4, the six together < 1e-9)
+	virtual Vector3 Get_Current_Position(unsigned int time) = 0;	// NAME 5 thunk confirmed [time 2 builder]; was Unknown_0C: Get_Current_Transform's note
+	virtual Vector3 Get_Current_Velocity(unsigned int time) = 0;	// +0x10 0x6F5050 passes the client's +0x10BC  // NAME 5 thunk confirmed [time 2 builder]; was Unknown_10: Get_Current_Transform's note
+	virtual Vector3 Get_Current_Rotation_Rate(unsigned int time) = 0;	// +0x14 0x6F3ED0 passes the client's +0x10BC  // NAME 5 thunk confirmed [time 2 builder]; was Unknown_14: Get_Current_Transform's note
+	virtual Vector3 Get_Current_Desired_Rotation(unsigned int time) { return(Vector3(0.0f, 0.0f, 0.0f)); }	// +0x18 0x6F2D40  // NAME 5 thunk probable [time 2 builder]; was Unknown_18: hits its slot (13 names x 2 forms, chance 0.005; AP2, run 2026-12-04), after the nodes' Get_Desired_Rotation, which the extrapolating state returns; unsigned as its family
+	virtual Vector3 Predict_Position(unsigned int time) { return(Get_Current_Position(time)); }		// +0x1C 0x6F2D70  // NAME 5 thunk confirmed [time 2 builder]; was Unknown_1C: Get_Current_Transform's note
+	virtual Matrix3D Predict_Transform(unsigned int time) { return(Get_Current_Transform(time)); }		// +0x20 0x6F2DA0  // NAME 5 thunk confirmed [time 2 builder]; was Unknown_20: Get_Current_Transform's note
+	virtual void Set_Old_State(PositionalStateClass *state) {}							// +0x24 0x6F2DD0  // NAME 5 thunk probable [state 2 builder]; was Unknown_24: 1 hit of 28 names tried, chance 0.0034 (AP2, run 2026-12-04); cpacket.cpp hands a wrapping state the new ship state
+	virtual PositionalStateClass *Get_Old_State() { return(0); }						// +0x28 0x6F2DF0  // NAME 5 thunk confirmed; was Unknown_28: hits at the three wrapping states' 0x7182A0, 0x718650 and 0x718E60 (3 of 4 slots; 67 names x 2 forms: chance < 1e-8; AP2, run 2026-12-04); Set_Old_State's reader
+	virtual bool Is_Client_Side() { return(false); }								// +0x2C 0x6F2E10  // NAME 5 thunk probable; was Unknown_2C: 1 hit of 25 names tried, chance 0.008 (AP2, run 2026-12-04); true in the states that wrap another (CLIENT_SIDE_PROCEDURAL's family)
+};
+
+// The default state co.cpp's constructor news (4 bytes, vtable 0xB006B8): type 0, no motion
+class UnknownB006B8Class : public PositionalStateClass	// NAME 1: neutral (D10), named by its vtable
+{
+public:
+	virtual int Get_Type() { return(0); }										// +0x04 0x6F2E30
+	virtual Matrix3D Get_Current_Transform(unsigned int time) { return(Matrix3D(true)); }		// +0x08 0x6F2E50  // NAME 5 thunk confirmed [time 2 builder]; was Unknown_08: the base's
+	virtual Vector3 Get_Current_Position(unsigned int time) { return(Vector3(0.0f, 0.0f, 0.0f)); }	// +0x0C 0x6F2EA0  // NAME 5 thunk confirmed [time 2 builder]; was Unknown_0C: the base's
+	virtual Vector3 Get_Current_Velocity(unsigned int time) { return(Vector3(0.0f, 0.0f, 0.0f)); }	// +0x10 0x6F2ED0  // NAME 5 thunk confirmed [time 2 builder]; was Unknown_10: the base's
+	virtual Vector3 Get_Current_Rotation_Rate(unsigned int time) { return(Vector3(0.0f, 0.0f, 0.0f)); }	// +0x14 0x6F2F00  // NAME 5 thunk confirmed [time 2 builder]; was Unknown_14: the base's
 };
 
 #endif //__CO_H
