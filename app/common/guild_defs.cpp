@@ -26,7 +26,7 @@ bool String_To_Value(const char *buf, GuildRankType *value)
 		return(false);
 	}
 	if (!Is_Valid_Guild_Rank(v)) {
-		*value = (GuildRankType)GUILD_RANK_NONE;
+		*value = GUILD_RANK_NONE;
 	} else {
 		*value = (GuildRankType)v;
 	}

@@ -424,7 +424,7 @@ const char *ClientClass::Get_Guild_Name()
 GuildRankType ClientClass::Get_Guild_Rank()
 {
 	ClientObjectClass *ship = Get_Ship();
-	FAIL_IF(!ship) {return((GuildRankType)GUILD_RANK_NONE);}
+	FAIL_IF(!ship) {return(GUILD_RANK_NONE);}
 	return(ship->Get_Guild_Rank());
 }
 // (the client jumps to co.cpp's 0x6FFFA0)

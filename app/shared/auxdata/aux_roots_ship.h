@@ -239,7 +239,7 @@ inline ShipAuxDataClass::ShipAuxDataClass(int unknown) :  // NAME 5 thunk A [unk
 	EngineThrustState("EngineThrustState"),
 	EngineTrailType("EngineTrailType"),
 	GuildName("GuildName", ""),
-	GuildRank("GuildRank", (GuildRankType)-1),
+	GuildRank("GuildRank", GUILD_RANK_NONE),
 	GuildRankName("GuildRankName", ""),
 	SameGuildTagColor("SameGuildTagColor"),
 	OtherGuildTagColor("OtherGuildTagColor"),

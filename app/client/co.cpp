@@ -2447,8 +2447,8 @@ const char *ClientObjectClass::Get_Guild_Name()
 // 0x6FFF50
 GuildRankType ClientObjectClass::Get_Guild_Rank()
 {
-	if (!Is_Ship()) return((GuildRankType)GUILD_RANK_NONE);
-	ShipAuxDataClass *aux_data = (ShipAuxDataClass *)AuxData; FAIL_IF(!aux_data) return((GuildRankType)GUILD_RANK_NONE);	// NAME 5 assert: the FAIL_IF's '!aux_data'
+	if (!Is_Ship()) return(GUILD_RANK_NONE);
+	ShipAuxDataClass *aux_data = (ShipAuxDataClass *)AuxData; FAIL_IF(!aux_data) return(GUILD_RANK_NONE);	// NAME 5 assert: the FAIL_IF's '!aux_data'
 	return(aux_data->GuildRank.Value);
 }
 
