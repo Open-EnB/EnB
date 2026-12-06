@@ -458,12 +458,12 @@ bool ShipPIPClass::Is_Over(float x, float y)
 
 // NOT EXACT: res 16 (raw 16); both Translates are the client's (the first through the three-float overload, as 0x80CE10); remaining: eax vs ecx at 4 Unknown_80E7D0() sites
 // @0x80D5E0
-bool ShipPIPClass::Unknown_2C(KernelEventClass *event, float x, float y, unsigned int mask)
+bool ShipPIPClass::Action(KernelEventClass *event, float x, float y, unsigned int mask)
 {
 	if (!Is_Enabled()) {
 		return(false);
 	}
-	GadgetClass::Unknown_2C(event, x, y, mask);
+	GadgetClass::Action(event, x, y, mask);
 	if (!(mask & (LEFTPRESS | RIGHTPRESS))) {
 		if ((mask & LEFTRELEASE) && Unknown_BE5F24 == this || (mask & RIGHTRELEASE) && Unknown_BE5F28 == this) {
 			if (Unknown_BE5F28 == this) {

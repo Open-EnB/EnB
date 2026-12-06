@@ -233,7 +233,7 @@ bool UISliderGadget::Is_Over(float x, float y)
 
 
 
-bool UISliderGadget::Unknown_2C(KernelEventClass *event, float x, float y, unsigned int mask)
+bool UISliderGadget::Action(KernelEventClass *event, float x, float y, unsigned int mask)
 {
 	if (!Is_Enabled()) {
 		return(false);
@@ -245,18 +245,18 @@ bool UISliderGadget::Unknown_2C(KernelEventClass *event, float x, float y, unsig
 		if (!Unknown0BC) {
 			Unknown_675F00(Unknown0C8);
 		}
-		GadgetClass::Unknown_2C(event, x, y, mask);
+		GadgetClass::Action(event, x, y, mask);
 		Sticky_Acquire();
 		return(true);
 	}
 	if (Is_Held()) {
 		if (mask & (LEFTHELD | RIGHTHELD)) {
 			Unknown_675F00(Unknown0C8);
-			GadgetClass::Unknown_2C(event, x, y, mask);
+			GadgetClass::Action(event, x, y, mask);
 			return(true);
 		}
 		if (mask & (LEFTRELEASE | RIGHTRELEASE)) {
-			GadgetClass::Unknown_2C(event, x, y, mask);
+			GadgetClass::Action(event, x, y, mask);
 			Sticky_Release();
 			IsPressed = false;
 			return(true);

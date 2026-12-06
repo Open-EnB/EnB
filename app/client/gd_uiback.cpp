@@ -15,22 +15,22 @@ ThrustButtonClass::ThrustButtonClass(RenderObjClass *robj, int unknown1, const L
 // @0x673F60
 ThrustButtonClass::~ThrustButtonClass() {}
 // @0x673F80
-bool ThrustButtonClass::Unknown_2C(KernelEventClass *event, float x, float y, unsigned int mask)
+bool ThrustButtonClass::Action(KernelEventClass *event, float x, float y, unsigned int mask)
 {
 	if (Is_Enabled()) {
 		if (mask & (LEFTPRESS | RIGHTPRESS)) {
-			ButtonGadgetClass::Unknown_2C(event, x, y, mask);
+			ButtonGadgetClass::Action(event, x, y, mask);
 			Unknown84 = 0;
 			if (Unknown80 == 0 || Unknown80 == 2) Unknown64 = true;
 			return(true);
 		}
 		if (mask & (LEFTHELD | RIGHTHELD)) {
-			ButtonGadgetClass::Unknown_2C(event, x, y, mask);
+			ButtonGadgetClass::Action(event, x, y, mask);
 			if (Unknown80 == 1) Unknown84 += WW3D::Get_Frame_Time() * 0.001f;
 			return(true);
 		}
 		if (mask & (LEFTRELEASE | RIGHTRELEASE)) {
-			ButtonGadgetClass::Unknown_2C(event, x, y, mask);
+			ButtonGadgetClass::Action(event, x, y, mask);
 			Unknown84 = 0;
 			if (Unknown80 == 0 || Unknown80 == 1) MiddleButtonHeld = true;
 			return(true);
@@ -108,9 +108,9 @@ MovableUIBackGadget::~MovableUIBackGadget()
 }
 
 // @0x6748F0
-bool MovableUIBackGadget::Unknown_2C(KernelEventClass *event, float x, float y, unsigned int mask)
+bool MovableUIBackGadget::Action(KernelEventClass *event, float x, float y, unsigned int mask)
 {
-	if (GadgetClass::Unknown_2C(event, x, y, mask)) {
+	if (GadgetClass::Action(event, x, y, mask)) {
 		if (Unknown60 == NULL) {
 			return(true);
 		}

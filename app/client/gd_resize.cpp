@@ -59,12 +59,12 @@ ResizeGadget::~ResizeGadget()
 
 
 // 0x66BB10
-bool ResizeGadget::Unknown_2C(KernelEventClass *event, float x, float y, unsigned int mask)
+bool ResizeGadget::Action(KernelEventClass *event, float x, float y, unsigned int mask)
 {
 	FAIL_IF(!Peek_Render_Obj()) {
 		return(false);
 	}
-	if (!GadgetClass::Unknown_2C(event, x, y, mask)) {
+	if (!GadgetClass::Action(event, x, y, mask)) {
 		return(false);
 	}
 	Vector2 pos(x * 640.0f - 320.0f, 240.0f - y * 480.0f);

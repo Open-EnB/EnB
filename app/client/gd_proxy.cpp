@@ -40,12 +40,12 @@ bool ProxyGadgetClass::Is_Over(float x, float y)
 }
 
 
-bool ProxyGadgetClass::Unknown_2C(KernelEventClass *event, float x, float y, unsigned int mask)
+bool ProxyGadgetClass::Action(KernelEventClass *event, float x, float y, unsigned int mask)
 {
 	if (Target) {
-		return(Target->Unknown_2C(event, x, y, mask));
+		return(Target->Action(event, x, y, mask));
 	}
-	return(ButtonGadgetClass::Unknown_2C(event, x, y, mask));
+	return(ButtonGadgetClass::Action(event, x, y, mask));
 }
 
 

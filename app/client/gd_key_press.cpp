@@ -23,7 +23,7 @@ bool KeyPressGadget::Is_Over(float x, float y)
 	return(Is_Enabled() ? true : false);
 }
 
-bool KeyPressGadget::Unknown_2C(KernelEventClass *event, float x, float y, unsigned int mask)
+bool KeyPressGadget::Action(KernelEventClass *event, float x, float y, unsigned int mask)
 {
 	if (mask & KEYBOARD) {
 		Event = *event;

@@ -70,12 +70,12 @@ StarmapGadgetClass::~StarmapGadgetClass()  // NAME 5 thunk confirmed
 
 
 
-bool StarmapGadgetClass::Unknown_2C(KernelEventClass *event, float x, float y, unsigned int mask)  // NAME 1 neutral
+bool StarmapGadgetClass::Action(KernelEventClass *event, float x, float y, unsigned int mask)  // NAME 1 neutral
 {
 	FAIL_IF(!StarmapPIP) return(false);
 	if (Is_Enabled()) {
 		if (mask & (LEFTPRESS | RIGHTPRESS)) {
-			PIPSceneGadget::Unknown_2C(event, x, y, mask);
+			PIPSceneGadget::Action(event, x, y, mask);
 			Sticky_Acquire();
 			if (!StarmapPIP->Unknown_7C1060()) {
 				Set_Cursor((mask & LEFTPRESS) ? 0x18 : 0x16);
@@ -84,7 +84,7 @@ bool StarmapGadgetClass::Unknown_2C(KernelEventClass *event, float x, float y, u
 			return(true);
 		}
 		if (((mask & LEFTRELEASE) && Unknown_BE5F24 == this) || ((mask & RIGHTRELEASE) && Unknown_BE5F28 == this)) {
-			PIPSceneGadget::Unknown_2C(event, x, y, mask);
+			PIPSceneGadget::Action(event, x, y, mask);
 			Sticky_Release();
 			if (!WrapPointer) {
 				if (mask & LEFTRELEASE) {
@@ -99,7 +99,7 @@ bool StarmapGadgetClass::Unknown_2C(KernelEventClass *event, float x, float y, u
 			return(true);
 		}
 		if (((mask & LEFTHELD) && Unknown_BE5F24 == this) || ((mask & RIGHTHELD) && Unknown_BE5F28 == this)) {
-			PIPSceneGadget::Unknown_2C(event, x, y, mask);
+			PIPSceneGadget::Action(event, x, y, mask);
 			if (mask & LEFTHELD) {
 				Unknown_7B4C50();
 			} else {
@@ -108,7 +108,7 @@ bool StarmapGadgetClass::Unknown_2C(KernelEventClass *event, float x, float y, u
 			return(true);
 		}
 		if ((mask & LEFTUP) && Unknown_BE5F24) {
-			PIPSceneGadget::Unknown_2C(event, x, y, mask);
+			PIPSceneGadget::Action(event, x, y, mask);
 			return(true);
 		}
 	}

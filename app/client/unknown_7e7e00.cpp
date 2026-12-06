@@ -24,10 +24,10 @@ CheckGadgetClass::~CheckGadgetClass()
 {
 }
 
-bool CheckGadgetClass::Unknown_2C(KernelEventClass *event, float x, float y, unsigned int mask)  // NAME 1 neutral
+bool CheckGadgetClass::Action(KernelEventClass *event, float x, float y, unsigned int mask)  // NAME 1 neutral
 {
 	if (Is_Enabled() && (mask & (LEFTPRESS | RIGHTPRESS)) != 0) {
-		ButtonGadgetClass::Unknown_2C(event, x, y, mask);
+		ButtonGadgetClass::Action(event, x, y, mask);
 		Checked = !Checked;
 		Update_Texture();
 		return(true);

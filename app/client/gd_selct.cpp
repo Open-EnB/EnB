@@ -77,7 +77,7 @@ bool SelectionGadgetClass::Is_Over(float x, float y)
 }
 
 // 0x66D1E0
-bool SelectionGadgetClass::Unknown_2C(KernelEventClass *event, float x, float y, unsigned int mask)  // NAME 1 neutral
+bool SelectionGadgetClass::Action(KernelEventClass *event, float x, float y, unsigned int mask)  // NAME 1 neutral
 {
 	if (!Enabled || Finished) {
 		return(false);
@@ -135,7 +135,7 @@ bool SelectionGadgetClass::Unknown_2C(KernelEventClass *event, float x, float y,
 			}
 		}
 	}
-	GadgetClass::Unknown_2C(event, x, y, mask);
+	GadgetClass::Action(event, x, y, mask);
 	if (Armed) {
 		if (Finished) {
 			Enable(false);

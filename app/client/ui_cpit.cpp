@@ -708,13 +708,13 @@ bool CockpitInterface::Process_Input(int key)
 	switch (key) {
 		case 2:
 			if (WarpButton->Is_Enabled()) {
-				WarpButton->Unknown_2C(&KernelEventClass(), 0, 0, 1);
+				WarpButton->Action(&KernelEventClass(), 0, 0, 1);
 				break;
 			}
 			break;
 		case 3:
 			if (WarpButton->Is_Enabled()) {
-				WarpButton->Unknown_2C(&KernelEventClass(), 0, 0, 4);
+				WarpButton->Action(&KernelEventClass(), 0, 0, 4);
 				break;
 			}
 			break;

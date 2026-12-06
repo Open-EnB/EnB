@@ -40,13 +40,13 @@ void Unknown_66B770Class::Enable(bool on)
 }
 
 // 0x66B910
-bool Unknown_66B770Class::Unknown_2C(KernelEventClass *event, float x, float y, unsigned int mask)
+bool Unknown_66B770Class::Action(KernelEventClass *event, float x, float y, unsigned int mask)
 {
 	if (!Is_Enabled()) {
 		return(false);
 	}
 	if (mask & (LEFTPRESS | RIGHTPRESS)) {
-		GadgetClass::Unknown_2C(event, x, y, mask);
+		GadgetClass::Action(event, x, y, mask);
 		do {
 			if (mask & LEFTPRESS) {
 				if (!(Flags & LEFTRELEASE)) break;
@@ -62,10 +62,10 @@ bool Unknown_66B770Class::Unknown_2C(KernelEventClass *event, float x, float y, 
 		if ((Unknown60 & 1) == 1) {
 			Unknown_66C360();
 		}
-		GadgetClass::Unknown_2C(event, x, y, mask);
+		GadgetClass::Action(event, x, y, mask);
 		Sticky_Release();
 	} else if (((mask & LEFTHELD) && Unknown_BE5F24 == this) || ((mask & RIGHTHELD) && Unknown_BE5F28 == this) || (mask & WHEEL)) {
-		GadgetClass::Unknown_2C(event, x, y, mask);
+		GadgetClass::Action(event, x, y, mask);
 	} else {
 		return(false);
 	}

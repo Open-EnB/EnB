@@ -23,7 +23,7 @@ public:
 	Unknown_66B770Class(RenderObjClass *robj, const LayerClass &layer, unsigned int mask, unsigned int flags);	// 0x66B770  // NAME 1 [robj, layer, mask, flags]: the base's and what it does
 	Unknown_66B770Class(RenderObjClass *robj, unsigned int mask, unsigned int flags);	// 0x66B7E0  // NAME 1 [robj, mask, flags]: the base's and what it does
 	virtual ~Unknown_66B770Class();										// +0x00 0x66B820 (deleting 0x66B7B0)
-	virtual bool Unknown_2C(KernelEventClass *event, float x, float y, unsigned int mask);	// +0x2C 0x66B910 (presses and releases: the held gadgets, the highlight)  // NAME 1 [event, x, y, mask]: the base's
+	virtual bool Action(KernelEventClass *event, float x, float y, unsigned int mask);	// +0x2C 0x66B910 (presses and releases: the held gadgets, the highlight)  // NAME 1 [event, x, y, mask]: the base's
 	virtual void Enable(bool on);									// +0x40 0x66B840 (the modes applied, then the base's)  // NAME 1 [on]: the base's  // NAME 2 d24: override of the NAME 5 virtual
 
 	unsigned int Unknown60;												// +0x60: bit 0 highlight while held, bit 1 highlight while off, bit 2 hidden while off  // NAME 1: neutral (D10)

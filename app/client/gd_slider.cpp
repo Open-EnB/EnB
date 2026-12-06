@@ -414,13 +414,13 @@ bool GadgetSlider::Is_Over(float x, float y)
 // @0x66F330
 // The body inside `if (Is_Enabled())` with one return(false) after it: the failed test jumps into
 // the assert path's epilogue, as in the client (an early return(false) keeps its own epilogue).
-bool GadgetSlider::Unknown_2C(KernelEventClass *event, float x, float y, unsigned int mask)
+bool GadgetSlider::Action(KernelEventClass *event, float x, float y, unsigned int mask)
 {
 	if (Is_Enabled()) {
 		unsigned int now = Get_Milliseconds();
 		int delay = Unknown_B8D434;
 		if (mask & (LEFTPRESS | RIGHTPRESS)) {
-			GadgetClass::Unknown_2C(event, x, y, mask);
+			GadgetClass::Action(event, x, y, mask);
 			Sticky_Acquire();
 			delay = Unknown_B8D430;
 			PressedPart = HoverPart;
@@ -450,7 +450,7 @@ bool GadgetSlider::Unknown_2C(KernelEventClass *event, float x, float y, unsigne
 			}
 		} else if (Unknown_BE5F24 == this ? true : Unknown_BE5F28 == this) {
 			if (mask & (LEFTRELEASE | RIGHTRELEASE)) {
-				GadgetClass::Unknown_2C(event, x, y, mask);
+				GadgetClass::Action(event, x, y, mask);
 				Sticky_Release();
 				if (PressedObject != NULL) {
 					Vector3 color = Unknown_A0();
@@ -461,7 +461,7 @@ bool GadgetSlider::Unknown_2C(KernelEventClass *event, float x, float y, unsigne
 			}
 			if (mask & (LEFTHELD | RIGHTHELD)) {
 				Is_Over(x, y);
-				GadgetClass::Unknown_2C(event, x, y, mask);
+				GadgetClass::Action(event, x, y, mask);
 			}
 		} else if (mask & WHEEL) {
 			switch (event->Key) {
@@ -479,7 +479,7 @@ bool GadgetSlider::Unknown_2C(KernelEventClass *event, float x, float y, unsigne
 					G_ASSERT(false);
 					return(false);
 			}
-			GadgetClass::Unknown_2C(event, x, y, mask);
+			GadgetClass::Action(event, x, y, mask);
 			return(true);
 		}
 

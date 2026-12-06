@@ -26,7 +26,7 @@ public:
 	GadgetSlider(bool arg, LayerClass *layer = NULL);	// 0x66DFC0
 	protected: virtual ~GadgetSlider();							// +0x00 0x66E1D0 (deleting 0x66E1A0)  // NAME 5: thunk order confirmed, binary.md 5.11
 	public: virtual RenderObjClass *Unknown_24(Vector3 *position, float *frame, bool indicator);	// +0x24 0x66F8E0
-	virtual bool Unknown_2C(KernelEventClass *event, float x, float y, unsigned int mask);	// +0x2C 0x66F330
+	virtual bool Action(KernelEventClass *event, float x, float y, unsigned int mask);	// +0x2C 0x66F330
 	virtual bool Is_Over(float x, float y);			// +0x30 0x66EF00  // NAME 5: thunk order confirmed, binary.md 5.11
 	virtual void Enable(bool on);					// +0x40 0x66EDE0  // NAME 5: thunk order confirmed, binary.md 5.11
 	virtual void Add_Layer();							// +0x74 0x66F850  // NAME 5 thunk probable; was Unknown_74: 4 of 4 hierarchy slots land, chance 5.4e-5 (FS 2026-12-04)

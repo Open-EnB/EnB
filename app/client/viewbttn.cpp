@@ -158,7 +158,7 @@ ViewButton::~ViewButton()
 
 
 
-bool ViewButton::Unknown_2C(KernelEventClass *event, float x, float y, unsigned int mask)  // NAME 1 neutral
+bool ViewButton::Action(KernelEventClass *event, float x, float y, unsigned int mask)  // NAME 1 neutral
 {
 	if (!(Flags & mask)) return(false);
 	SpaceClientClass *sclient = View->Client;
@@ -166,7 +166,7 @@ bool ViewButton::Unknown_2C(KernelEventClass *event, float x, float y, unsigned 
 	int shift = Unknown_42EC60(0x10, 0);				// VK_SHIFT
 	unsigned avatar = sclient->AvatarID;
 	if (mouse->DragObject) return(false);
-	GadgetClass::Unknown_2C(event, x, y, mask);
+	GadgetClass::Action(event, x, y, mask);
 	if ((mask & LEFTPRESS) || (mask & RIGHTPRESS)) {
 		if (!Sticky_Acquire()) return(false);
 	} else if (mask & (LEFTRELEASE | RIGHTRELEASE)) {
@@ -252,7 +252,7 @@ bool ViewButton::Clicked_On(KernelEventClass *event, float x, float y, unsigned 
 {
 	bool result = GadgetClass::Clicked_On(event, x, y, mask);  // NAME 2 builder
 	if (!result && (mask & (LEFTRELEASE | RIGHTRELEASE))) {
-		Unknown_2C(event, x, y, mask & (LEFTRELEASE | RIGHTRELEASE));
+		Action(event, x, y, mask & (LEFTRELEASE | RIGHTRELEASE));
 		return(false);
 	}
 	return(result);

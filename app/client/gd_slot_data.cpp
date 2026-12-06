@@ -188,13 +188,13 @@ bool SlotDataGadget::Is_Over(float x, float y)
 
 
 
-bool SlotDataGadget::Unknown_2C(KernelEventClass *event, float x, float y, unsigned int mask)
+bool SlotDataGadget::Action(KernelEventClass *event, float x, float y, unsigned int mask)
 {
 	bool handled = false;
 	if (Is_Enabled()) {
 		if (mask & (LEFTPRESS | RIGHTPRESS)) {
 			Unknown_66C2D0();
-			GadgetClass::Unknown_2C(event, x, y, mask);
+			GadgetClass::Action(event, x, y, mask);
 			Sticky_Acquire();
 			handled = true;
 			if (SlotRender) {
@@ -203,12 +203,12 @@ bool SlotDataGadget::Unknown_2C(KernelEventClass *event, float x, float y, unsig
 		}
 		if (((mask & LEFTRELEASE) && Unknown_BE5F24 == this) || ((mask & RIGHTRELEASE) && Unknown_BE5F28 == this)) {
 			Unknown_66C360();
-			GadgetClass::Unknown_2C(event, x, y, mask);
+			GadgetClass::Action(event, x, y, mask);
 			Sticky_Release();
 			handled = true;
 		}
 		if (((mask & LEFTHELD) && Unknown_BE5F24 == this) || ((mask & RIGHTHELD) && Unknown_BE5F28 == this)) {
-			GadgetClass::Unknown_2C(event, x, y, mask);
+			GadgetClass::Action(event, x, y, mask);
 			handled = true;
 		}
 		if (handled && ReportEvents) {

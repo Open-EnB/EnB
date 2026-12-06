@@ -22,7 +22,7 @@ UIStarbaseGadget6B6050Class::~UIStarbaseGadget6B6050Class()
 }
 
 // @0x6B6110
-bool UIStarbaseGadget6B6050Class::Unknown_2C(KernelEventClass *event, float x, float y, unsigned int mask)
+bool UIStarbaseGadget6B6050Class::Action(KernelEventClass *event, float x, float y, unsigned int mask)
 {
 	if (mask & Flags) {
 		return(true);
@@ -35,7 +35,7 @@ bool UIStarbaseGadget6B6050Class::Clicked_On(KernelEventClass *event, float x, f
 {
 	bool handled = GadgetClass::Clicked_On(event, x, y, mask);  // NAME 2 builder
 	if (!handled && (mask & (LEFTRELEASE | RIGHTRELEASE))) {
-		Unknown_2C(event, x, y, mask & (LEFTRELEASE | RIGHTRELEASE));
+		Action(event, x, y, mask & (LEFTRELEASE | RIGHTRELEASE));
 		handled = false;
 	}
 	return(handled);

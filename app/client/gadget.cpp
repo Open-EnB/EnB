@@ -297,7 +297,7 @@ void GadgetClass::Set_Tooltip_Name(GadgetClass *gadget, const char *format, ...)
 	}
 }
 
-bool GadgetClass::Unknown_2C(KernelEventClass *event, float x, float y, unsigned int mask)
+bool GadgetClass::Action(KernelEventClass *event, float x, float y, unsigned int mask)
 {
 	if (Peer) {
 		Peer->Peer_To_Peer(mask, event, this);
@@ -319,7 +319,7 @@ bool GadgetClass::Clicked_On(KernelEventClass *event, float x, float y, unsigned
 		Toggle_Unknown2C_00();
 	}
 	if (mask) {
-		return(Unknown_2C(event, x, y, mask));
+		return(Action(event, x, y, mask));
 	}
 	return(false);
 }

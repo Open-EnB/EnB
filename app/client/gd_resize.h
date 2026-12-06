@@ -27,7 +27,7 @@ class ResizeGadget : public UIMeshGadgetClass  // NAME 5: thunk order A, binary.
 public:
 	ResizeGadget(const RefCountPtr<RenderObjClass> &robj);		// 0x66BA50 (mask 0x77)  // NAME 3 agree qwen+sonnet [robj]: neutral
 	protected: virtual ~ResizeGadget(); public:										// +0x00 0x66BAF0 (deleting 0x66BAC0)  // NAME 5: thunk order confirmed, binary.md 5.11
-	virtual bool Unknown_2C(KernelEventClass *event, float x, float y, unsigned int mask);	// +0x2C 0x66BB10 (FAIL_IF '!Peek_Render_Obj()' l.64: the drag)  // NAME 1 [event, x, y, mask]: the base's
+	virtual bool Action(KernelEventClass *event, float x, float y, unsigned int mask);	// +0x2C 0x66BB10 (FAIL_IF '!Peek_Render_Obj()' l.64: the drag)  // NAME 1 [event, x, y, mask]: the base's
 	virtual void Enable(bool on);									// +0x40 0x66BD60 (hidden while off)  // NAME 5 thunk [on 3 agree]: the base's / thunk order confirmed, binary.md 5.11
 	void Unknown_66BDA0();												// 0x66BDA0 (+0x60 from the model's position)
 	void Set_Min(float x, float y) { Unknown70.X = x; Unknown70.Y = y; }	// inline (ui_chat_window_split.cpp's set-up 0x5723B0 stores off the gadget)  // NAME 3 agree qwen+sonnet; was Set_Unknown70: neutral (D10)

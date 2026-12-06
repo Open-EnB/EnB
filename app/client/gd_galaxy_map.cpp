@@ -71,12 +71,12 @@ GalaxyMapGadgetClass::~GalaxyMapGadgetClass()
 
 
 
-bool GalaxyMapGadgetClass::Unknown_2C(KernelEventClass *event, float x, float y, unsigned int mask)  // NAME 1 neutral
+bool GalaxyMapGadgetClass::Action(KernelEventClass *event, float x, float y, unsigned int mask)  // NAME 1 neutral
 {
 	FAIL_IF(!GalaxyMap) return(false);
 	if (Is_Enabled()) {
 		if (mask & (LEFTPRESS | RIGHTPRESS)) {
-			PIPSceneGadget::Unknown_2C(event, x, y, mask);
+			PIPSceneGadget::Action(event, x, y, mask);
 			Sticky_Acquire();
 			if (!GalaxyMap->Unknown_53FE10()) {
 				Set_Cursor((mask & LEFTPRESS) ? 0x18 : 0x16);
@@ -85,7 +85,7 @@ bool GalaxyMapGadgetClass::Unknown_2C(KernelEventClass *event, float x, float y,
 			return(true);
 		}
 		if (((mask & LEFTRELEASE) && Unknown_BE5F24 == this) || ((mask & RIGHTRELEASE) && Unknown_BE5F28 == this)) {
-			PIPSceneGadget::Unknown_2C(event, x, y, mask);
+			PIPSceneGadget::Action(event, x, y, mask);
 			Sticky_Release();
 			if (!WrapPointer) {
 				GalaxyMap->Unknown_53FDA0((mask & RIGHTRELEASE) == RIGHTRELEASE);
@@ -96,7 +96,7 @@ bool GalaxyMapGadgetClass::Unknown_2C(KernelEventClass *event, float x, float y,
 			return(true);
 		}
 		if (((mask & LEFTHELD) && Unknown_BE5F24 == this) || ((mask & RIGHTHELD) && Unknown_BE5F28 == this)) {
-			PIPSceneGadget::Unknown_2C(event, x, y, mask);
+			PIPSceneGadget::Action(event, x, y, mask);
 			if (Unknown_42EC60(0x11, 0)) {
 				Unknown_6692E0();
 			} else if (mask & LEFTHELD) {
@@ -107,7 +107,7 @@ bool GalaxyMapGadgetClass::Unknown_2C(KernelEventClass *event, float x, float y,
 			return(true);
 		}
 		if ((mask & LEFTUP) && Unknown_BE5F24) {
-			PIPSceneGadget::Unknown_2C(event, x, y, mask);
+			PIPSceneGadget::Action(event, x, y, mask);
 			return(true);
 		}
 	}

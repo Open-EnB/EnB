@@ -53,21 +53,21 @@ Unknown_671300Class::~Unknown_671300Class()
 	}
 }
 // @0x671570
-bool Unknown_671300Class::Unknown_2C(KernelEventClass *event, float x, float y, unsigned int mask)
+bool Unknown_671300Class::Action(KernelEventClass *event, float x, float y, unsigned int mask)
 {
 	if (Is_Enabled()) {
 		if (mask & (LEFTPRESS | RIGHTPRESS)) {
-			Unknown_66B770Class::Unknown_2C(event, x, y, mask);
+			Unknown_66B770Class::Action(event, x, y, mask);
 			Unknown64 = true;
 			return true;
 		}
 		if (mask & (LEFTHELD | RIGHTHELD)) {
-			Unknown_66B770Class::Unknown_2C(event, x, y, mask);
+			Unknown_66B770Class::Action(event, x, y, mask);
 			Unknown65 = true;
 			return true;
 		}
 		if (mask & (LEFTRELEASE | RIGHTRELEASE)) {
-			Unknown_66B770Class::Unknown_2C(event, x, y, mask);
+			Unknown_66B770Class::Action(event, x, y, mask);
 			MiddleButtonHeld = true;
 			return true;
 		}
@@ -219,7 +219,7 @@ bool TextEditorGadget::Is_Over(float x, float y)
 }
 
 // @0x672120
-bool TextEditorGadget::Unknown_2C(KernelEventClass *event, float x, float y, unsigned int mask)
+bool TextEditorGadget::Action(KernelEventClass *event, float x, float y, unsigned int mask)
 {
 	if (Unknown_BE5F24 == this) {
 		if (SliderHeld) {
@@ -260,11 +260,11 @@ bool TextEditorGadget::Unknown_2C(KernelEventClass *event, float x, float y, uns
 						break;
 				}
 			}
-			GadgetClass::Unknown_2C(event, x, y, mask);
+			GadgetClass::Action(event, x, y, mask);
 			return true;
 		}
 		if (mask & (LEFTPRESS | LEFTRELEASE)) {
-			GadgetClass::Unknown_2C(event, x, y, mask);
+			GadgetClass::Action(event, x, y, mask);
 			if (!RenderObjGadgetClass::Is_Over(x, y) || Unknown_6735A0(x, y)) {
 				Drop_Focus();
 			} else if (mask & LEFTPRESS) {
@@ -274,7 +274,7 @@ bool TextEditorGadget::Unknown_2C(KernelEventClass *event, float x, float y, uns
 		return true;
 	}
 	if (mask & LEFTPRESS) {
-		GadgetClass::Unknown_2C(event, x, y, mask);
+		GadgetClass::Action(event, x, y, mask);
 		SoundLibrary::Play_2D_Sound("fontclick.wav", 2);
 		Unknown_6732F0(x, y);
 		Lines.size();		// device (D302): dead-read x1, holds 0x672120 (Take_Focus's inlined 0x672A60 out of line as in the client; Has_Focus() for the focus tests or Set_First_Text(false) in Take_Focus do not stand for it, D10)

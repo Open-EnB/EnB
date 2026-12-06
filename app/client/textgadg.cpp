@@ -74,7 +74,7 @@ TextGadgetClass::~TextGadgetClass()
 	delete PasswordEdit;
 }
 
-bool TextGadgetClass::Unknown_2C(KernelEventClass *event, float x, float y, unsigned int mask)
+bool TextGadgetClass::Action(KernelEventClass *event, float x, float y, unsigned int mask)
 {
 	if ((mask & KEYBOARD) && Active) {
 		if (!event->Is_Up()) {
@@ -106,7 +106,7 @@ bool TextGadgetClass::Unknown_2C(KernelEventClass *event, float x, float y, unsi
 					break;
 			}
 		}
-		GadgetClass::Unknown_2C(event, x, y, mask);
+		GadgetClass::Action(event, x, y, mask);
 		return(true);
 	}
 	return(false);
