@@ -27,7 +27,7 @@ void ExprMathLexerFactoryClass::Add_Operators(unsigned int flags, ExprLexerImpl 
 	if (flags & 1) {
 		ops->Add("+ - * / % div");
 	}
-	lexer->Add_Matcher(4, ops);
+	lexer->Add_Matcher(ExprLexerToken::TYPE_OPERATOR, ops);
 }
 
 
@@ -36,10 +36,10 @@ ExprLexer *ExprMathLexerFactoryClass::Create(unsigned int flags, int number_flag
 {
 	ExprLexerImpl *lexer = new ExprLexerImpl;
 	Add_Operators(flags, lexer);
-	lexer->Add_Matcher(3, new ExprLexerMatchList("( )"));
-	lexer->Add_Matcher(1, new ExprLexerMatchName(name_flags));
-	lexer->Add_Matcher(2, new ExprLexerMatchNumber(number_flags));
-	lexer->Add_Matcher(0, new ExprLexerMatchSpace);
+	lexer->Add_Matcher(ExprLexerToken::TYPE_PARENTHESIS, new ExprLexerMatchList("( )"));
+	lexer->Add_Matcher(ExprLexerToken::TYPE_NAME, new ExprLexerMatchName(name_flags));
+	lexer->Add_Matcher(ExprLexerToken::TYPE_NUMBER, new ExprLexerMatchNumber(number_flags));
+	lexer->Add_Matcher(ExprLexerToken::TYPE_SPACE, new ExprLexerMatchSpace);
 	return lexer;
 }
 

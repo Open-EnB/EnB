@@ -34,31 +34,31 @@ void ExprMathParserFactoryClass::Add_Operators(unsigned int flags, ExprMathParse
 	char prefix[32];	// NAME 2 builder [prefix]: the prefix operators, one group at level 0
 	prefix[0] = '\0';
 	if (flags & 8) {
-		parser->Add_Group(1, "||");
-		parser->Add_Group(1, "&&");
+		parser->Add_Group(ExprMathParserImplClass::GROUP_BINARY, "||");
+		parser->Add_Group(ExprMathParserImplClass::GROUP_BINARY, "&&");
 		strcat(prefix, "! ");
 	}
 	if (flags & 2) {
-		parser->Add_Group(1, "< > <= >= == !=");
+		parser->Add_Group(ExprMathParserImplClass::GROUP_BINARY, "< > <= >= == !=");
 	}
 	if (flags & 0x10) {
-		parser->Add_Group(1, "min max");
+		parser->Add_Group(ExprMathParserImplClass::GROUP_BINARY, "min max");
 		strcat(prefix, "abs sqrt ");
 	}
 	if (flags & 4) {
-		parser->Add_Group(1, "|");
-		parser->Add_Group(1, "^");
-		parser->Add_Group(1, "&");
-		parser->Add_Group(1, "<< >>");
+		parser->Add_Group(ExprMathParserImplClass::GROUP_BINARY, "|");
+		parser->Add_Group(ExprMathParserImplClass::GROUP_BINARY, "^");
+		parser->Add_Group(ExprMathParserImplClass::GROUP_BINARY, "&");
+		parser->Add_Group(ExprMathParserImplClass::GROUP_BINARY, "<< >>");
 		strcat(prefix, "~ ");
 	}
 	if (flags & 1) {
-		parser->Add_Group(1, "+ -");
-		parser->Add_Group(1, "* / % div");
+		parser->Add_Group(ExprMathParserImplClass::GROUP_BINARY, "+ -");
+		parser->Add_Group(ExprMathParserImplClass::GROUP_BINARY, "* / % div");
 		strcat(prefix, "+ - ");
 	}
 	if (strlen(prefix) != 0) {
-		parser->Add_Group(0, prefix);
+		parser->Add_Group(ExprMathParserImplClass::GROUP_PREFIX, prefix);
 	}
 }
 
@@ -76,7 +76,7 @@ ExprMathParser *ExprMathParserFactoryClass::Create(unsigned int flags)
 ExprMathTreeNode *ExprMathFactoryParserClass::Parse_Primary(ExprLexer *lex)
 {
 	ExprLexerToken token = Peek(lex);
-	if (token.Type == 2 || token.Type == 1 || token.Type == 5) {
+	if (token.Type == ExprLexerToken::TYPE_NUMBER || token.Type == ExprLexerToken::TYPE_NAME || token.Type == ExprLexerToken::TYPE_DELIMITED_NAME) {
 		ExprMathTreeNode *leaf = new ExprMathTreeNode(token);
 		lex->Next();
 		return leaf;

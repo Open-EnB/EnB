@@ -18,6 +18,18 @@
 class ExprLexerToken  // NAME 5: thunk order A, binary.md 5.11; NAME 2 builder [ExprLexerToken]: 0x14 bytes, a type and its text
 {
 public:
+	// The math lexer's and parser's token types: the values are the client's (stored and tested in its code), the enum and its grouping ours.
+	enum TokenType	// NAME 2 builder [TokenType]: the values of Type
+	{
+		TYPE_INVALID = -1,			// NAME 2 builder: the default token's (0x4C7620), tested by Is_Valid
+		TYPE_SPACE = 0,				// NAME 2 builder: ExprLexerMatchSpace's, skipped by the parser's Peek
+		TYPE_NAME = 1,				// NAME 2 builder: ExprLexerMatchName's, a variable
+		TYPE_NUMBER = 2,			// NAME 2 builder: ExprLexerMatchNumber's, a constant
+		TYPE_PARENTHESIS = 3,		// NAME 2 builder: the matcher list "( )"
+		TYPE_OPERATOR = 4,			// NAME 2 builder: the operators' matcher list
+		TYPE_DELIMITED_NAME = 5		// NAME 2 builder: a variable whose first and last characters are dropped (0x4D07E0, the builder's Visit_Leaf); no lexer in the client makes one
+	};
+
 	ExprLexerToken();										// 0x4C7620: type -1, the text from a global
 	ExprLexerToken(int type, const char *text);				// 0x4C7740
 	ExprLexerToken(int type, const std::string &text);		// 0x4C7850
@@ -28,7 +40,7 @@ public:
 
 	static const char *EmptyString;	// 0xB7459C ("")  // NAME 3 agree qwen+sonnet; was Invalid_Text: the default token's text
 
-	int Type;					// NAME 2 builder [Type]: 0 white space (skipped by the parser), 1 names, 2 numbers, 3 parentheses, 4 operators
+	int Type;					// NAME 2 builder [Type]: a TokenType in the math lexer
 	std::string Text;			// NAME 3 [Text]
 };
 

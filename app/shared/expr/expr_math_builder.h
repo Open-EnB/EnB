@@ -96,13 +96,13 @@ public:
 	{
 		const ExprLexerToken &token = node->Get_Token();
 		switch (token.Type) {
-			case 2:
+			case ExprLexerToken::TYPE_NUMBER:
 				m_result = m_factory->Create_Constant(token.Text);
 				break;
-			case 1:
+			case ExprLexerToken::TYPE_NAME:
 				m_result = m_factory->Create_Variable(token.Text);
 				break;
-			case 5:
+			case ExprLexerToken::TYPE_DELIMITED_NAME:
 				m_result = m_factory->Create_Variable(token.Text.substr(1, token.Text.size() - 2));
 				break;
 		}
@@ -139,7 +139,7 @@ public:
 		ExprMathBuildVisitorClass<T> visitor(m_factory);
 		tree->Accept(&visitor);
 		if (names != NULL) {
-			ExprMathTokenCollectorClass collector(1);
+			ExprMathTokenCollectorClass collector(ExprLexerToken::TYPE_NAME);	// NAME 2 builder: the tree's variable names
 			tree->Accept(&collector);
 			int count = collector.m_tokens.size();
 			for (int i = 0; i < count; i++) {

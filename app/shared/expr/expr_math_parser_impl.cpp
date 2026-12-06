@@ -111,7 +111,7 @@ fail:
 null_out:
 		return NULL;
 	}
-	if (m_groups[level].Type == 0) {
+	if (m_groups[level].Type == GROUP_PREFIX) {
 		return Parse_Unary(lex, level);
 	}
 	return Parse_Binary(lex, level);
@@ -159,7 +159,7 @@ ExprMathTreeNode *ExprMathParserImplClass::Parse_Binary(ExprLexer *lex, int leve
 ExprMathTreeNode *ExprMathParserImplClass::Parse_Primary(ExprLexer *lex)
 {
 	ExprLexerToken token = Peek(lex);
-	if (token.Type == 2 || token.Type == 1) {
+	if (token.Type == ExprLexerToken::TYPE_NUMBER || token.Type == ExprLexerToken::TYPE_NAME) {
 		ExprMathTreeNode *leaf = new ExprMathTreeNode(token);
 		lex->Next();
 		return leaf;
@@ -174,7 +174,7 @@ bool ExprMathParserImplClass::Is_Operator(const ExprLexerToken &token, int level
 	if (!token.Is_Valid()) {
 		return false;
 	}
-	if (token.Type != 4) {
+	if (token.Type != ExprLexerToken::TYPE_OPERATOR) {
 		return false;
 	}
 	std::vector<std::string> &ops = m_groups[level].Ops;
@@ -185,7 +185,7 @@ bool ExprMathParserImplClass::Is_Operator(const ExprLexerToken &token, int level
 // @0x4D1AC0
 ExprLexerToken ExprMathParserImplClass::Peek(ExprLexer *lex)
 {
-	while (lex->Get_Token().Type == 0) {
+	while (lex->Get_Token().Type == ExprLexerToken::TYPE_SPACE) {
 		lex->Next();
 	}
 	return lex->Get_Token();

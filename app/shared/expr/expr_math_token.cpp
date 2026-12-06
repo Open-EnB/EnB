@@ -7,7 +7,7 @@ const char *ExprLexerToken::EmptyString = "";
 
 // @0x4C7620
 ExprLexerToken::ExprLexerToken() :
-	Type(-1),
+	Type(TYPE_INVALID),
 	Text(EmptyString)
 {
 }
@@ -32,7 +32,7 @@ ExprLexerToken::ExprLexerToken(int type, const std::string &text) :
 // @0x4C79E0
 bool ExprLexerToken::Is_Valid() const
 {
-	return Type != -1 && Text != EmptyString;
+	return Type != TYPE_INVALID && Text != EmptyString;
 }
 
 

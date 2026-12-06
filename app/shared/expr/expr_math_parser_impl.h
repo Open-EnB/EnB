@@ -25,9 +25,15 @@
 class ExprMathParserImplClass : public ExprMathParser	// NAME 3 agree qwen+sonnet: from the file name
 {
 public:
+	enum GroupType	// NAME 2 builder [GroupType]: the values of OperatorGroupStruct::Type; the enum is ours
+	{
+		GROUP_PREFIX = 0,	// NAME 2 builder: Parse_Level (0x4D10E0) hands the level to Parse_Unary
+		GROUP_BINARY = 1	// NAME 2 builder: to Parse_Binary; the factory (0x4D0560) adds no other value
+	};
+
 	struct OperatorGroupStruct	// NAME 3 agree qwen+sonnet; was GroupStruct: 0x14 bytes, one precedence level
 	{
-		int Type;							// NAME 2 builder [Type]: 0 prefix (Parse_Unary), else binary (Parse_Binary)
+		int Type;							// NAME 2 builder [Type]: a GroupType
 		std::vector<std::string> Ops;		// NAME 2 builder [Ops]: from the argument 'ops'
 	};
 
