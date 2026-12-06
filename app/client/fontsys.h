@@ -19,7 +19,7 @@
 #include "fontstring.h"	// FontStringStruct (FontSys::Info)
 
 class StringInfo;  // NAME 5 thunk confirmed: a class (stl30k)
-class FontDatabaseClass;
+
 class Font32Bit;
 
 struct FontStyleColorStruct  // NAME 1 [FontStyleColorStruct]: neutral (D10): 16 bytes, a colour r, g, b (0..1) and its alpha (0x6D5170, Update_Text, 0x6CA0C0); not a Vector4: its copy is the client's inline cost (0x63AC60 holds only with it, 2026-12-05)

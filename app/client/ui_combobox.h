@@ -76,7 +76,7 @@ public:
 	void Set_Hover_Only(int first, int last);			// 0x57B5C0 (0x5689D0: 0 and the item count): the rows first..last-1  // NAME 1: the rows' member it sets; NAME 1 [first, last]: neutral
 	bool Is_Pointer_Over();								// 0x57B610 (the text field or, when down, a row)  // NAME 2: describes what it does
 
-	const char *Get_Item_Text(unsigned index) { return(index < Items.size() ? Items[index].c_str() : ""); }	// (inline: 0x57AC70, 0x57AD50)  // NAME 3 agree qwen+sonnet: describes what it does
+
 	const char *Get_Selected_Text() { return(Selected < Items.size() ? Items[Selected].c_str() : ""); }	// the selected item's text: the client's inlined copies (0x569A00, 0x5D0620) test the size before reading Selected  // NAME 3 agree qwen+sonnet: what it returns
 	// (the text field is set inline at four sites: 0x57AC70, 0x57AD50)
 

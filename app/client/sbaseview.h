@@ -19,14 +19,14 @@
 #include <list>		// the starbase interface's lists
 #include <hash_map.h>	// the +0xD4 table
 
-class JobListPacketClass;
-class JobDescriptionPacketClass;
-class JobAcceptReplyPacketClass;
+
+
+
 class LoungeNPCPacketClass;
 class AvatarDescriptionClass;
-class ShipCustomizationDesc;
-class ShipRecustomizationCostClass;
-class RecustomizationCostClass;
+
+
+
 class LayerClass;
 class AvatarClass;
 class StarbaseAvatarClass;	// NAME 1: neutral (D10)
@@ -38,7 +38,7 @@ class FontSys;
 // The starbase tables (sbase_info.h): the starbase LOUNGE_NPC describes, its rooms, their facilities (terminals) and NPCs
 class StarbaseInfoClass;
 class StarbaseRoomClass;
-class StarbaseFacilityClass;
+
 class StarbaseNPCClass;
 
 
@@ -229,16 +229,16 @@ class ManufacturingInterface;	// ui_manu.h: the starbase view's +0x18C (0x69F8F0
 
 
 
-class FontSys;	// fontsys.cpp's text object, a render object (sbaseview.cpp declares it)
+
 // ScriptedMovieViewerSettingsStruct (the view's +0x68): unknown_490900.h
 // ui_talkt.cpp's talk tree TalkTreeInterface (the view's +0x190): sclient.h
 // the view's +0x1B4: sbase_info.h's StarbaseInfoClass (0x6A2120 tests its rooms' +0x0A / +0x0B; the view's destructor 0x69B0C0 deletes it)
 
 class LightSceneClass;	// the +0x70 scene (unknown_761c80.h)
-class LightClass;
+
 class HAnimClass;
 class AudibleSoundClass;
-class LayerClass;
+
 // one of the starbase view's six animation channels (0x14 bytes at +0xF8; 0x69F480 / 0x69F710 / 0x69F850; the
 // constructor 0x69AC20 and destructor 0x69AC50 are the view's vector constructor's)
 struct SBaseViewChannelStruct	// NAME 1: neutral (D10)

@@ -10,7 +10,7 @@
 #include <vector>
 #include "..\..\wwlib\ref_ptr.h"
 
-class LightClass;
+
 class HAnimClass;
 class HMorphAnimClass;
 class AudibleSoundClass;
