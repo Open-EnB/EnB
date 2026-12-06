@@ -182,7 +182,7 @@ void InventoryRenderClass::Update_Render(bool force)
 	FAIL_IF(!Peek_Inv_Data()->Get_Client()) return;
 	SpaceClientClass *space_client = Peek_Inv_Data()->Get_Client()->As_Space_Client();	// NAME 3 agree qwen+sonnet: its slot
 	int slot = Get_Slot();
-	int count = 0;	// NAME 1 [count, usable, item, level, data, other, item_level, now, inv_data, done]: neutral
+	int count = 0;	// NAME 1 [count, usable, item, level, data, other, item_level, now]: neutral
 	bool usable = true;
 	ItemTemplateClass *item = 0;	// NAME 3 agree qwen+sonnet
 	int level = 0;
@@ -210,13 +210,13 @@ void InventoryRenderClass::Update_Render(bool force)
 			}
 			int item_level = item->TechLevel;	// NAME 2 builder
 			DurationClass now(space_client->CurrentTime);  // NAME 2 builder
-			if (!force && NextRefreshTime.Time <= now.Time) {
-				goto done;
+			if (force || NextRefreshTime.Time > now.Time) {
+				RefCountPtr<InvDataClass> inv_data = Create_Peek(Peek_Inv_Data());	// NAME 2 builder: the inventory data, held for the usable test
+				usable = Unknown_68C3E0(space_client, item, inv_data, slot);
+				NextRefreshTime = now.Time + _Unknown_BE6588.Time * 1000;
+				level = item_level;
 			}
-			RefCountPtr<InvDataClass> inv_data = Create_Peek(Peek_Inv_Data());
-			usable = Unknown_68C3E0(space_client, item, inv_data, slot);
-			NextRefreshTime = now.Time + _Unknown_BE6588.Time * 1000;
-			level = item_level;
+
 		}
 	}
 	if (force) {
@@ -225,7 +225,7 @@ void InventoryRenderClass::Update_Render(bool force)
 
 
 	}
-done:
+
 	SlotDataRenderClass::Update_Render(force);
 }
 
@@ -633,7 +633,7 @@ Unknown68DC20Class::~Unknown68DC20Class()
 void Unknown68DC20Class::Update_Render(bool force)
 {
 	static ZeroDurationClass _Zero;	// 0xBE65A8  // NAME 1: neutral (D10)
-	DurationClass previous = ReadyTime;	// NAME 1 [previous, flag, sclient, slot, target, self, data, state, moved, kind, type, ammo, weapon, device, now, done, on, wrong, sound]: neutral
+	DurationClass previous = ReadyTime;	// NAME 1 [previous, flag, sclient, slot, target, self, data, state, moved, kind, type, ammo, weapon, device, now, done, wrong, sound]: neutral
 	ReadyTime = _Zero;
 	Distance = -1.0f;
 	bool flag = false;
@@ -738,7 +738,7 @@ have:
 	RangeGauge->Update(Distance, Unknown70, mode, flag);
 	DurationClass now(sclient->CurrentTime);  // NAME 2 builder
 	ReadyTime = data->Get_Ready_Time(slot);
-	bool update = force;	// NAME 1 [update, on]: neutral
+	bool update = force;	// NAME 1 [update]: neutral
 	bool done;
 	if (ReadyTime.Time <= now.Time || (ReadyTime == _Zero)) {
 		ReadyTime = _Zero;
@@ -747,7 +747,7 @@ have:
 		}
 		done = true;
 	} else {
-		DurationClass *ready = &ReadyTime; ready->Time -= now.Time;	// NAME 3 agree qwen+sonnet
+		ReadyTime -= now;
 		if (previous == _Zero) {
 			update = true;
 		}
@@ -759,8 +759,8 @@ have:
 	if ((!device || Unknown84 == moved) && !update) {
 		return;
 	}
-	bool on = (state & 1) != 0;
-	if (FirstUpdate && ((unsigned char)Unknown80 & 1) != on) {
+	bool on = (state & 1) != 0; bool was = (Unknown80 & 1) != 0;	// NAME 2 builder [on, was]: the state's on bit, now and in the state shown before
+	if (FirstUpdate && was != on) {
 		FirstUpdate = false;
 		switch (type) {
 			case 1:

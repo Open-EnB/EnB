@@ -1,0 +1,340 @@
+# ===== .work/F1/common.py (F1, run 2026-12-05; python tools/re/trybatch.py run with common.py beside it) =====
+FILE = 'app/client/inv_render.cpp'
+SYMBOL = ''
+ADDRESS = 0x68C6B0
+DH = 'app/shared/duration.h'
+NL = chr(10)
+TAB = chr(9)
+
+_TEXT = open(FILE, encoding='utf-8').read()
+_SRC = _TEXT.split(NL)
+L1 = _SRC[0] + NL
+L142 = [l for l in _SRC if l.startswith('static inline void Set_Cannot_Use_Indicator')][0] + NL
+L143 = [l for l in _SRC if l.startswith('static inline void Unknown_Refresh')][0] + NL
+LAYERS = [(L142, NL), (L143, NL)]
+SITE = [l for l in _SRC if l.startswith(TAB * 2 + 'Unknown_Refresh(this, level, count, usable, item); CannotUseIndicator.Peek();')][0] + NL * 4
+PLAIN_SITE = (TAB * 2 + "Set_Level(level);" + NL + TAB * 2 + "Set_Count(count);" + NL
+              + TAB * 2 + "Set_Indicator(!usable, CannotUseIndicator);" + NL + TAB * 2 + "Unknown_68EB10(item);" + NL)
+PLAIN = [(SITE, PLAIN_SITE)] + LAYERS
+SUMDEF = [(L1, '#define __DURATION_SUM' + TAB + L1)]
+
+T3 = TAB * 3
+LEVELDECL = T3 + "int item_level = item->TechLevel;" + TAB + "// NAME 2 builder" + NL
+NOW = T3 + "DurationClass now(space_client->CurrentTime);  // NAME 2 builder" + NL
+TEST = T3 + "if (!force && NextRefreshTime.Time <= now.Time) {" + NL
+INV = T3 + "RefCountPtr<InvDataClass> inv_data = Create_Peek(Peek_Inv_Data());" + NL
+USABLE = T3 + "usable = Unknown_68C3E0(space_client, item, inv_data, slot);" + NL
+STORE = T3 + "NextRefreshTime = now.Time + _Unknown_BE6588.Time * 1000;" + NL
+LEVEL = T3 + "level = item_level;" + NL
+for s in (LEVELDECL, NOW, TEST, INV, USABLE, STORE, LEVEL):
+    assert _TEXT.count(s) == 1, s
+# the whole tail of the item block, for forms that restructure it (same line count: 9 lines)
+BLOCK = LEVELDECL + NOW + TEST + T3 + TAB + "goto done;" + NL + T3 + "}" + NL + INV + USABLE + STORE + LEVEL
+assert _TEXT.count(BLOCK) == 1
+
+_DH = open(DH, encoding='utf-8').read().split(NL)
+DPLUS = [l for l in _DH if l.startswith(TAB + 'template<class T> DurationClass operator+(const T &that) const')][0] + NL
+TOUCH = [('app/client/inv_trade_render.h', '#include "inv_render.h"', '#include "inv_render.h" '),
+         ('app/client/inv_render.h', 'duration.h"', 'duration.h" ')]
+def dh(text):
+    """add members to DurationClass under __DURATION_SUM (the same line as operator+, before it)"""
+    return [(DH, DPLUS, TAB + text + ' ' + DPLUS.lstrip(TAB))] + TOUCH
+def dh_plus(text):
+    """replace DurationClass's operator+ line"""
+    return [(DH, DPLUS, TAB + text + NL)] + TOUCH
+LE_TEXT = "bool operator<=(const DurationClass &that) const { return Time <= that.Time; }"
+LE = dh(LE_TEXT)
+
+# ===== .work/F1/apply.py (F1, run 2026-12-05; python tools/re/trybatch.py run with common.py beside it) =====
+"""Apply named hunk sets to the worktree's files: python .work/F1/apply.py NAME [NAME ...]
+(run from the worktree root on a clean inv_render.cpp / duration.h; restore with git checkout)."""
+import sys, os
+sys.path.insert(0, os.path.join(os.getcwd(), '.work', 'F1'))
+from common import *
+import common
+_TEXT = common._TEXT
+
+def block(test=TEST, store=STORE, now=NOW, tail=LEVEL, head=LEVELDECL):
+    new = (head + now + test + T3 + TAB + "goto done;" + NL + T3 + "}" + NL
+           + T3 + "{ " + INV.lstrip(TAB) + USABLE + store.rstrip(NL) + " }" + NL + tail)
+    return [(BLOCK, new)]
+
+W = TAB * 4 + 'SoundLibrary::Play_2D_Sound(on ? "shortcut_activate_weapon.wav" : "shortcut_deactivate_weapon.wav", 2);' + NL
+DV = TAB * 4 + 'SoundLibrary::Play_2D_Sound(on ? "shortcut_activate_ability_sn_1.wav" : "shortcut_deactivate_ability.wav", 2);' + NL
+def ie(a, b):
+    return TAB * 4 + 'if (on) SoundLibrary::Play_2D_Sound("%s", 2); else SoundLibrary::Play_2D_Sound("%s", 2);' % (a, b) + NL
+IE = [(W, ie("shortcut_activate_weapon.wav", "shortcut_deactivate_weapon.wav")),
+      (DV, ie("shortcut_activate_ability_sn_1.wav", "shortcut_deactivate_ability.wav"))]
+ENOW = TAB + "DurationClass now(sclient->CurrentTime);  // NAME 2 builder" + NL
+ECMP = TAB + "if (ReadyTime.Time <= now.Time || (ReadyTime == _Zero)) {" + NL
+ESUB = TAB * 2 + "DurationClass *ready = &ReadyTime; ready->Time -= now.Time;" + TAB + "// NAME 3 agree qwen+sonnet" + NL
+SETS = {
+    'plain': PLAIN,
+    'blk': block(),
+    'ie': IE,
+    'def': SUMDEF,
+    'me': [(ESUB, TAB * 2 + "ReadyTime -= now;" + NL)],
+}
+
+def apply(hunks):
+    for h in hunks:
+        f, old, new = (FILE,) + tuple(h) if len(h) == 2 else h
+        s = open(f, encoding='utf-8', newline='').read()
+        crlf = chr(13) + NL in s
+        if crlf:
+            s = s.replace(chr(13) + NL, NL)
+        assert s.count(old) == 1, (f, old[:60], s.count(old))
+        s = s.replace(old, new)
+        if crlf:
+            s = s.replace(NL, chr(13) + NL)
+        open(f, 'w', encoding='utf-8', newline='').write(s)
+
+if __name__ == '__main__':
+    for name in sys.argv[1:]:
+        apply(SETS[name])
+        print('applied', name)
+
+# ===== .work/F1/e1.py (F1, run 2026-12-05; python tools/re/trybatch.py run with common.py beside it) =====
+import sys, os
+sys.path.insert(0, os.path.join(os.getcwd(), '.work', 'F1'))
+from common import *
+import common
+_TEXT = common._TEXT
+HYPOTHESIS = "0x68E360 (lever: DurationClass's real members, N17's Get_Time accessor / operator<= / operator-= through this, with the if / else sounds)"
+ADDRESS = 0x68E360
+ENOW = TAB + "DurationClass now(sclient->CurrentTime);  // NAME 2 builder" + NL
+ECMP = TAB + "if (ReadyTime.Time <= now.Time || (ReadyTime == _Zero)) {" + NL
+ESUB = TAB * 2 + "DurationClass *ready = &ReadyTime; ready->Time -= now.Time;" + TAB + "// NAME 3 agree qwen+sonnet" + NL
+W = TAB * 4 + 'SoundLibrary::Play_2D_Sound(on ? "shortcut_activate_weapon.wav" : "shortcut_deactivate_weapon.wav", 2);' + NL
+DV = TAB * 4 + 'SoundLibrary::Play_2D_Sound(on ? "shortcut_activate_ability_sn_1.wav" : "shortcut_deactivate_ability.wav", 2);' + NL
+for s in (ENOW, ECMP, ESUB, W, DV):
+    assert _TEXT.count(s) == 1, s
+def ie(a, b):
+    return TAB * 4 + 'if (on) SoundLibrary::Play_2D_Sound("%s", 2); else SoundLibrary::Play_2D_Sound("%s", 2);' % (a, b) + NL
+IE = [(W, ie("shortcut_activate_weapon.wav", "shortcut_deactivate_weapon.wav")),
+      (DV, ie("shortcut_activate_ability_sn_1.wav", "shortcut_deactivate_ability.wav"))]
+D = SUMDEF
+GT = D + [(ENOW, TAB + "DurationClass now(sclient->Get_Time());" + NL)]
+LET = D + [(ECMP, TAB + "if (ReadyTime <= now || (ReadyTime == _Zero)) {" + NL)] + LE
+ME = [(ESUB, TAB * 2 + "ReadyTime -= now;" + NL)]
+FORMS = {
+    'def': D,
+    'gt': GT,
+    'le': LET,
+    'me': ME,
+    'gt_le': GT + LET[1:],
+    'le_me': LET + ME,
+    'gt_le_me': GT + LET[1:] + ME,
+    'ie': IE,
+    'ie_gt': IE + GT,
+    'ie_le': IE + LET,
+    'ie_me': IE + ME,
+    'ie_gt_le_me': IE + GT + LET[1:] + ME,
+}
+
+# ===== .work/F1/e2.py (F1, run 2026-12-05; python tools/re/trybatch.py run with common.py beside it) =====
+import sys, os
+sys.path.insert(0, os.path.join(os.getcwd(), '.work', 'F1'))
+from common import *
+import common
+_TEXT = common._TEXT
+HYPOTHESIS = "0x68E360: the if / else sounds (the client's pushes and state load) under key shifts (an enum of n enumerators before the function): is its rotation a c1xx key tie"
+ADDRESS = 0x68E360
+W = TAB * 4 + 'SoundLibrary::Play_2D_Sound(on ? "shortcut_activate_weapon.wav" : "shortcut_deactivate_weapon.wav", 2);' + NL
+DV = TAB * 4 + 'SoundLibrary::Play_2D_Sound(on ? "shortcut_activate_ability_sn_1.wav" : "shortcut_deactivate_ability.wav", 2);' + NL
+def ie(a, b):
+    return TAB * 4 + 'if (on) SoundLibrary::Play_2D_Sound("%s", 2); else SoundLibrary::Play_2D_Sound("%s", 2);' % (a, b) + NL
+IE = [(W, ie("shortcut_activate_weapon.wav", "shortcut_deactivate_weapon.wav")),
+      (DV, ie("shortcut_activate_ability_sn_1.wav", "shortcut_deactivate_ability.wav"))]
+MARK = "// 0x68E360" + NL + "void Unknown68DC20Class::Update_Render(bool force)" + NL
+assert _TEXT.count(MARK) == 1
+def shift(n):
+    return [(MARK, "enum { " + ", ".join("F1_KEY_%d_%d" % (n, k) for k in range(n)) + " };" + TAB + MARK)]
+FORMS = {'ie': IE}
+for n in (1, 2, 3, 4, 5, 6, 7, 8, 11, 16, 24, 32, 48):
+    FORMS['ie_k%d' % n] = IE + shift(n)
+
+# ===== .work/F1/e3.py (F1, run 2026-12-05; python tools/re/trybatch.py run with common.py beside it) =====
+import sys, os
+sys.path.insert(0, os.path.join(os.getcwd(), '.work', 'F1'))
+from common import *
+import common
+_TEXT = common._TEXT
+HYPOTHESIS = "0x68E360: the client compiles a real ternary argument to the eax select (0x611F60, 0x7B9DC0), so its per-arm pushes are two calls: a ternary of two calls (a result temporary per site, as the select form has), a default mode argument"
+ADDRESS = 0x68E360
+W = TAB * 4 + 'SoundLibrary::Play_2D_Sound(on ? "shortcut_activate_weapon.wav" : "shortcut_deactivate_weapon.wav", 2);' + NL
+DV = TAB * 4 + 'SoundLibrary::Play_2D_Sound(on ? "shortcut_activate_ability_sn_1.wav" : "shortcut_deactivate_ability.wav", 2);' + NL
+WA, WD = "shortcut_activate_weapon.wav", "shortcut_deactivate_weapon.wav"
+DA, DD = "shortcut_activate_ability_sn_1.wav", "shortcut_deactivate_ability.wav"
+P = 'SoundLibrary::Play_2D_Sound("%s"%s)'
+def both(fmt, arg=', 2'):
+    return [(W, TAB * 4 + fmt % (P % (WA, arg), P % (WD, arg)) + NL), (DV, TAB * 4 + fmt % (P % (DA, arg), P % (DD, arg)) + NL)]
+SH = 'app/audio/soundlib.h'
+DECL = "static AudibleSoundClass *Play_2D_Sound(const char *name, int mode);"
+DEF = [(SH, DECL, "static AudibleSoundClass *Play_2D_Sound(const char *name, int mode = 2);")]
+BOOL_ON = TAB + "bool on = (state & 1) != 0;" + NL
+assert _TEXT.count(BOOL_ON) == 1
+FORMS = {
+    'ie': both('if (on) %s; else %s;'),
+    'tc': both('on ? %s : %s;'),
+    'tc_void': both('(void)(on ? %s : %s);'),
+    'tc_local': both('{ AudibleSoundClass *sound = on ? %s : %s; }'),
+    'tc_not': [(W, TAB * 4 + '!on ? %s : %s;' % (P % (WD, ', 2'), P % (WA, ', 2')) + NL), (DV, TAB * 4 + '!on ? %s : %s;' % (P % (DD, ', 2'), P % (DA, ', 2')) + NL)],
+    'ie_def': both('if (on) %s; else %s;', '') + DEF,
+    'tc_def': both('on ? %s : %s;', '') + DEF,
+    'tern_def': [(W, W.replace(', 2);', ');')), (DV, DV.replace(', 2);', ');'))] + DEF,
+    'ie_w_tc_d': [(W, TAB * 4 + 'if (on) %s; else %s;' % (P % (WA, ', 2'), P % (WD, ', 2')) + NL), (DV, TAB * 4 + 'on ? %s : %s;' % (P % (DA, ', 2'), P % (DD, ', 2')) + NL)],
+    'tc_w_ie_d': [(W, TAB * 4 + 'on ? %s : %s;' % (P % (WA, ', 2'), P % (WD, ', 2')) + NL), (DV, TAB * 4 + 'if (on) %s; else %s;' % (P % (DA, ', 2'), P % (DD, ', 2')) + NL)],
+    'tc_w': [(W, TAB * 4 + 'on ? %s : %s;' % (P % (WA, ', 2'), P % (WD, ', 2')) + NL)],
+    'tc_d': [(DV, TAB * 4 + 'on ? %s : %s;' % (P % (DA, ', 2'), P % (DD, ', 2')) + NL)],
+}
+
+# ===== .work/F1/e4.py (F1, run 2026-12-05; python tools/re/trybatch.py run with common.py beside it) =====
+import sys, os
+sys.path.insert(0, os.path.join(os.getcwd(), '.work', 'F1'))
+from common import *
+import common
+_TEXT = common._TEXT
+HYPOTHESIS = "0x68E360: RX's dword bit compare gave the ternaries per-arm pushes, the byte cast lost them: the old-bit compare as a bool (named local, nested if, spellings) under the ternary sounds"
+ADDRESS = 0x68E360
+ON = TAB + "bool on = (state & 1) != 0;" + NL
+IF = TAB + "if (FirstUpdate && ((unsigned char)Unknown80 & 1) != on) {" + NL
+FU = TAB * 2 + "FirstUpdate = false;" + NL
+assert _TEXT.count(ON) == 1 and _TEXT.count(IF) == 1 and _TEXT.count(IF + FU) == 1
+END = TAB + "}" + NL + TAB + "Unknown80 = state;" + NL
+assert _TEXT.count(END) == 1
+def cmp(expr):
+    return [(IF, TAB + "if (FirstUpdate && %s) {" % expr + NL)]
+FORMS = {
+    'dword': cmp("((Unknown80 & 1) != 0) != on"),
+    'dword_rev': cmp("on != ((Unknown80 & 1) != 0)"),
+    'boolcast': cmp("(bool)(Unknown80 & 1) != on"),
+    'eq1': cmp("((Unknown80 & 1) == 1) != on"),
+    'notnot': cmp("!!(Unknown80 & 1) != on"),
+    'tern': cmp("((Unknown80 & 1) ? true : false) != on"),
+    'was_before': [(ON + IF, ON.rstrip(NL) + " bool was = (Unknown80 & 1) != 0;" + NL + TAB + "if (FirstUpdate && was != on) {" + NL)],
+    'was_nested': [(IF, TAB + "if (FirstUpdate) { bool was = (Unknown80 & 1) != 0; if (was != on) {" + NL), (END, TAB + "} }" + NL + TAB + "Unknown80 = state;" + NL)],
+    'xor': cmp("(((Unknown80 ^ state) & 1) != 0)"),
+    'xor2': cmp("((Unknown80 ^ state) & 1)"),
+    'char_on': [(ON, TAB + "char on = (char)(state & 1);" + NL)],
+    'uchar_on': [(ON, TAB + "unsigned char on = (unsigned char)state & 1;" + NL)],
+    'dword_on_int': [(ON, TAB + "int on = state & 1;" + NL), (IF, TAB + "if (FirstUpdate && (int)(Unknown80 & 1) != on) {" + NL)],
+}
+
+# ===== .work/F1/e5.py (F1, run 2026-12-05; python tools/re/trybatch.py run with common.py beside it) =====
+import sys, os
+sys.path.insert(0, os.path.join(os.getcwd(), '.work', 'F1'))
+from common import *
+import common
+_TEXT = common._TEXT
+HYPOTHESIS = "0x68E360: the if / else sounds (the client's per-arm pushes, r36 near exact) with natural spellings of the rest of the tail and of type / mode: which one brings the allocation back (sclient edi, zero register ebp)"
+ADDRESS = 0x68E360
+W = TAB * 4 + 'SoundLibrary::Play_2D_Sound(on ? "shortcut_activate_weapon.wav" : "shortcut_deactivate_weapon.wav", 2);' + NL
+DV = TAB * 4 + 'SoundLibrary::Play_2D_Sound(on ? "shortcut_activate_ability_sn_1.wav" : "shortcut_deactivate_ability.wav", 2);' + NL
+def ie(a, b):
+    return TAB * 4 + 'if (on) SoundLibrary::Play_2D_Sound("%s", 2); else SoundLibrary::Play_2D_Sound("%s", 2);' % (a, b) + NL
+IE = [(W, ie("shortcut_activate_weapon.wav", "shortcut_deactivate_weapon.wav")),
+      (DV, ie("shortcut_activate_ability_sn_1.wav", "shortcut_deactivate_ability.wav"))]
+def line(prefix):
+    hits = [l for l in common._SRC if l.startswith(prefix)]
+    assert len(hits) == 1, (prefix, len(hits))
+    return hits[0] + NL
+TYPE = line(TAB + "int type = item ? item->ItemType : -1;")
+ON = line(TAB + "bool on = (state & 1) != 0;")
+FIRST = line(TAB + "if (FirstUpdate && ((unsigned char)Unknown80 & 1) != on) {")
+SI_ON = line(TAB + "Set_Indicator(on != 0, OnIndicator);")
+SI_AMMO = line(TAB + "Set_Indicator((Unknown80 & 8) == 8, OutOfAmmoIndicator);")
+UPD = line(TAB + "bool update = force;")
+RET = line(TAB + "if ((!device || Unknown84 == moved) && !update) {")
+CHG = line(TAB + "if (Unknown80 != state) {")
+WRONG = line(TAB * 2 + "wrong = ((Unknown80 >> 1) & 1) != 0;")
+READY = line(TAB * 2 + "ready = (Unknown80 & 0x680) == 0;")
+FLAGSREADY = line(TAB * 2 + "ready = (flags == 0 && ReadyTime == _Zero);")
+def one(old, new):
+    assert new.count(NL) == old.count(NL)
+    return [(old, new)]
+P = {
+    'type_if': one(TYPE, TAB + "int type = -1; if (item) type = item->ItemType;" + NL),
+    'type_ifelse': one(TYPE, TAB + "int type; if (item) type = item->ItemType; else type = -1;" + NL),
+    'type_neg': one(TYPE, TAB + "int type = !item ? -1 : item->ItemType;" + NL),
+    'si_on': one(SI_ON, TAB + "Set_Indicator(on, OnIndicator);" + NL),
+    'si_ammo': one(SI_AMMO, TAB + "Set_Indicator((Unknown80 & 8) != 0, OutOfAmmoIndicator);" + NL),
+    'si_ammo_state': one(SI_AMMO, TAB + "Set_Indicator((state & 8) == 8, OutOfAmmoIndicator);" + NL),
+    'first_nested': one(FIRST, TAB + "if (FirstUpdate) if (((unsigned char)Unknown80 & 1) != on) {" + NL),
+    'first_was': one(FIRST, TAB + "bool was = (Unknown80 & 1) != 0; if (FirstUpdate && was != on) {" + NL),
+    'on_state': one(ON, TAB + "bool on = (state & 1) == 1;" + NL),
+    'on_tern': one(ON, TAB + "bool on = (state & 1) ? true : false;" + NL),
+    'wrong_and': one(WRONG, TAB * 2 + "wrong = (Unknown80 & 2) != 0;" + NL),
+    'ready_not': one(READY, TAB * 2 + "ready = !(Unknown80 & 0x680);" + NL),
+    'flags_if': one(FLAGSREADY, TAB * 2 + "if (flags == 0 && ReadyTime == _Zero) ready = true;" + NL),
+    'chg_or': one(CHG, TAB + "if (state != Unknown80) {" + NL),
+}
+FORMS = {'ie': IE}
+for k, v in P.items():
+    FORMS['ie_' + k] = IE + v
+
+# ===== .work/F1/e6.py (F1, run 2026-12-05; python tools/re/trybatch.py run with common.py beside it) =====
+import sys, os
+sys.path.insert(0, os.path.join(os.getcwd(), '.work', 'F1'))
+from common import *
+import common
+_TEXT = common._TEXT
+HYPOTHESIS = "0x68E360: the if / else sounds with other declaration points at the top (flag, slot, previous) and the mode as an initialised local without the goto: the edi / ebp choice of sclient and data"
+ADDRESS = 0x68E360
+W = TAB * 4 + 'SoundLibrary::Play_2D_Sound(on ? "shortcut_activate_weapon.wav" : "shortcut_deactivate_weapon.wav", 2);' + NL
+DV = TAB * 4 + 'SoundLibrary::Play_2D_Sound(on ? "shortcut_activate_ability_sn_1.wav" : "shortcut_deactivate_ability.wav", 2);' + NL
+def ie(a, b):
+    return TAB * 4 + 'if (on) SoundLibrary::Play_2D_Sound("%s", 2); else SoundLibrary::Play_2D_Sound("%s", 2);' % (a, b) + NL
+IE = [(W, ie("shortcut_activate_weapon.wav", "shortcut_deactivate_weapon.wav")),
+      (DV, ie("shortcut_activate_ability_sn_1.wav", "shortcut_deactivate_ability.wav"))]
+def line(prefix, n=1):
+    hits = [l for l in common._SRC if l.startswith(prefix)]
+    assert len(hits) == n, (prefix, len(hits))
+    return hits[0] + NL
+FLAG = TAB + "bool flag = false;" + NL
+FAIL1 = TAB + "FAIL_IF(!Peek_Inv_Data()->Get_Client()) return;" + NL
+SC = line(TAB + "SpaceClientClass *sclient = Peek_Inv_Data()->Get_Client()->As_Space_Client();")
+FAIL2 = TAB + "FAIL_IF(!sclient) return;" + NL
+UPD = TAB + "InventoryRenderClass::Update_Render(force);" + NL
+SLOT = TAB + "int slot = Unknown20;" + NL
+TOP = FLAG + FAIL1 + SC + FAIL2 + UPD + SLOT
+assert _TEXT.count(TOP) == 1
+TARGET = TAB + "ClientObjectClass *target = sclient->Get_Target();" + NL
+assert _TEXT.count(TARGET) == 1
+WEAPON = line(TAB + "bool weapon = false;")
+DEVICE = line(TAB + "bool device = false;")
+MODE = TAB + "int mode;" + NL
+assert _TEXT.count(WEAPON + DEVICE + MODE) == 1
+def top(*parts):
+    new = "".join(parts)
+    assert new.count(NL) == TOP.count(NL)
+    return [(TOP, new)]
+P = {
+    'flag_after_fail': top(FAIL1, SC, FAIL2, FLAG, UPD, SLOT),
+    'flag_after_slot': top(FAIL1, SC, FAIL2, UPD, SLOT, FLAG),
+    'slot_first': top(SLOT, FLAG, FAIL1, SC, FAIL2, UPD),
+    'slot_before_update': top(FLAG, FAIL1, SC, FAIL2, SLOT, UPD),
+    'flag_at_target': top(FAIL1, SC, FAIL2, UPD, SLOT.rstrip(NL) + " bool flag = false;" + NL, NL),
+    'slot_getter': top(FLAG, FAIL1, SC, FAIL2, UPD, TAB + "int slot = Get_Slot();" + NL),
+    'mode_decl_first': [(WEAPON + DEVICE + MODE, MODE + WEAPON + DEVICE)],
+    'bools_swapped': [(WEAPON + DEVICE + MODE, DEVICE + WEAPON + MODE)],
+}
+FORMS = {}
+for k, v in P.items():
+    FORMS['ie_' + k] = IE + v
+
+# ===== .work/F1/s3.py (F1, run 2026-12-05; python tools/re/trybatch.py run with common.py beside it) =====
+import sys, os
+sys.path.insert(0, os.path.join(os.getcwd(), '.work', 'F1'))
+from common import *
+from apply import IE
+HYPOTHESIS = "0x68E360: the if / else sounds at the 64 global key shifts (an enum of n enumerators on the unit's line 1): is the edi / ebp swap of sclient and data a c1xx key tie"
+ADDRESS = 0x68E360
+def top(n):
+    if not n:
+        return []
+    return [(L1, "enum { " + ", ".join("F1_G_%d_%d" % (n, k) for k in range(n)) + " };" + TAB + L1)]
+FORMS = {}
+for n in range(64):
+    FORMS["i%02d" % n] = IE + top(n)
+
