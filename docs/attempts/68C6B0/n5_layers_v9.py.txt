@@ -1,0 +1,36 @@
+HYPOTHESIS = "0x68C6B0 (D302 lever): the dead CannotUseIndicator.Peek() replaced by an inline accessor read in the Set_Indicator layer; one layer instead of two"
+FILE = 'app/client/inv_render.cpp'
+SYMBOL = ''
+ADDRESS = 0x68C6B0
+
+_SRC = open(FILE, encoding='utf-8').read().split('\n')
+L142 = [l for l in _SRC if l.startswith('static inline void Set_Cannot_Use_Indicator')][0] + '\n'
+L143 = [l for l in _SRC if l.startswith('static inline void Unknown_Refresh')][0] + '\n'
+LAYERS = [(L142, '\n'), (L143, '\n')]
+
+SITE = "\t\tUnknown_Refresh(this, level, count, usable, item); CannotUseIndicator.Peek();\n\n\n\n"
+def site(ind):
+    return [(SITE, "\t\tSet_Level(level);\n\t\tSet_Count(count);\n\t\tUnknown_68EAE0(!usable, %s);\n\t\tUnknown_68EB10(item);\n" % ind)] + LAYERS
+PLAIN = site('CannotUseIndicator')
+
+H = 'app/client/inv_render.h'
+HDECL = "\tvoid Unknown_68EAE0(bool on, const RefCountPtr<RenderObjClass> &robj);"
+TOUCH = [('app/client/inv_trade_render.h', '#include "inv_render.h"', '#include "inv_render.h" ')]
+ACC_REF = TOUCH + [(H, HDECL, HDECL + " const RefCountPtr<RenderObjClass> &Get_Cannot_Use_Indicator() { return(CannotUseIndicator); }")]
+ACC_CREF = TOUCH + [(H, HDECL, HDECL + " const RefCountPtr<RenderObjClass> &Get_Cannot_Use_Indicator() const { return(CannotUseIndicator); }")]
+
+BODY = "\tif (on) {\n\t\tAdd_Sub_Object(robj.Peek());\n\t} else {\n\t\tRemove_Sub_Object(robj.Peek());\n\t}\n}\n"
+RET = [(BODY, "\tif (on) {\n\t\tAdd_Sub_Object(robj.Peek());\n\t\treturn;\n\t}\n\tRemove_Sub_Object(robj.Peek());\n}\n")]
+LOCAL = [(BODY, "\tRenderObjClass *obj = robj.Peek();\n\tif (on) {\n\t\tAdd_Sub_Object(obj);\n\t} else {\n\t\tRemove_Sub_Object(obj);\n\t}\n}")]
+EQTRUE = [(BODY, BODY.replace("if (on) {", "if (on == true) {"))]
+
+
+SITE_NODEAD = [(SITE, "\t\tUnknown_Refresh(this, level, count, usable, item);\n\n\n\n")]
+L142_ACC = [(L142, L142.replace("render->Unknown_68EAE0(!usable, render->CannotUseIndicator);", "render->Unknown_68EAE0(!usable, render->Get_Cannot_Use_Indicator());"))]
+ONE_LAYER = lambda ind: [(SITE, "\t\tSet_Level(level);\n\t\tSet_Count(count);\n\t\tSet_Cannot_Use_Indicator(this, usable);\n\t\tUnknown_68EB10(item);\n")] + [(L143, '\n')]
+FORMS = {
+    'lay_nodead': SITE_NODEAD,
+    'lay_acc': SITE_NODEAD + L142_ACC + ACC_REF,
+    'onelayer': ONE_LAYER(None),
+    'onelayer_acc': ONE_LAYER(None) + L142_ACC + ACC_REF,
+}

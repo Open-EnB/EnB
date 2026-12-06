@@ -139,7 +139,7 @@ void Unknown68C5A0Class::Clear()
 {
 	Usable = true;
 }
-static inline void Set_Cannot_Use_Indicator(InventoryRenderClass *render, bool usable) { render->Unknown_68EAE0(!usable, render->CannotUseIndicator); }	// device (D302): inline-helper, holds near miss 0x68C6B0 (res 8)	// 0x68C6B0's inline layer (D246: the client calls 0x68EAE0 there, inlines it in 0x68E360)  // NAME 3 agree qwen+sonnet [render 2, usable 2]; was Unknown_Cannot_Use: neutral (D10)
+static inline void Set_Cannot_Use_Indicator(InventoryRenderClass *render, bool usable) { render->Set_Indicator(!usable, render->CannotUseIndicator); }	// device (D302): inline-helper, holds near miss 0x68C6B0 (res 8; 27 without both layers and the dead read; N5 2026-12-05)	// 0x68C6B0's inline layer (D246: the client calls 0x68EAE0 there, inlines it in 0x68E360)  // NAME 3 agree qwen+sonnet [render 2, usable 2]; was Unknown_Cannot_Use: neutral (D10)
 static inline void Unknown_Refresh(InventoryRenderClass *render, int level, int count, bool usable, ItemTemplateClass *item) { render->Set_Level(level); render->Set_Count(count); Set_Cannot_Use_Indicator(render, usable); render->Unknown_68EB10(item); }	// device (D302): inline-helper, holds near miss 0x68C6B0 (res 8)	// 0x68C6B0's inline layer  // NAME 1 neutral [render 2, level 2, count 2, usable 2, item 3 agree]: neutral (D10)
 
 
@@ -220,7 +220,7 @@ void InventoryRenderClass::Update_Render(bool force)
 		}
 	}
 	if (force) {
-		Unknown_Refresh(this, level, count, usable, item); CannotUseIndicator.Peek();
+		Unknown_Refresh(this, level, count, usable, item); CannotUseIndicator.Peek();	// device (D302): dead read, holds near miss 0x68C6B0 (res 8; 18 without it: Set_Indicator 0x68EAE0 inlines; N5 2026-12-05)
 
 
 
@@ -644,11 +644,11 @@ void Unknown68DC20Class::Update_Render(bool force)
 	int slot = Unknown20;
 	if (slot == -1) {
 		if (force) {
-			Unknown_68EAE0(false, OnIndicator);
-			Unknown_68EAE0(false, ValidityIndicator);
-			Unknown_68EAE0(false, OutOfAmmoIndicator);
-			Unknown_68EAE0(false, WrongTargetTypeIndicator);
-			Unknown_68EAE0(false, RechargeIndicator);
+			Set_Indicator(false, OnIndicator);
+			Set_Indicator(false, ValidityIndicator);
+			Set_Indicator(false, OutOfAmmoIndicator);
+			Set_Indicator(false, WrongTargetTypeIndicator);
+			Set_Indicator(false, RechargeIndicator);
 		}
 		return;
 	}
@@ -779,9 +779,9 @@ have:
 	}
 	Unknown80 = state;
 	Unknown84 = moved;
-	Unknown_68EAE0(on != 0, OnIndicator);
-	Unknown_68EAE0((Unknown80 & 8) == 8, OutOfAmmoIndicator);
-	Unknown_68EAE0(!done, RechargeIndicator);
+	Set_Indicator(on != 0, OnIndicator);
+	Set_Indicator((Unknown80 & 8) == 8, OutOfAmmoIndicator);
+	Set_Indicator(!done, RechargeIndicator);
 	bool ready = false;	// NAME 3 agree qwen+sonnet: neutral
 	bool wrong = false;
 	if (weapon) {
@@ -792,12 +792,12 @@ have:
 		ready = (flags == 0 && ReadyTime == _Zero);
 		wrong = (flags & 0x70) != 0;
 	}
-	Unknown_68EAE0(!ready, ValidityIndicator);
-	Unknown_68EAE0(wrong, WrongTargetTypeIndicator);
+	Set_Indicator(!ready, ValidityIndicator);
+	Set_Indicator(wrong, WrongTargetTypeIndicator);
 }
 
 // 0x68EAE0
-void InventoryRenderClass::Unknown_68EAE0(bool on, const RefCountPtr<RenderObjClass> &robj)
+void InventoryRenderClass::Set_Indicator(bool on, const RefCountPtr<RenderObjClass> &robj)
 {
 	if (on) {
 		Add_Sub_Object(robj.Peek());
