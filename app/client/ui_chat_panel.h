@@ -9,9 +9,9 @@
 #include "sclient.h"
 
 class RenderObjClass;
-class GadgetClass;			// gadget.cpp's
+
 class ButtonGadgetClass;	// gd_uimesh.h's (the panel's buttons, +0xA4: Add_Button's)
-class GadgetSlider;			// gd_slider.h's
+
 
 class AvatarPipClass;		// avatar_pip.h's (the panel's +0x110)
 class PlayerOptionsInterface;		// ui_playeropt.h's (the panel's +0xD8)

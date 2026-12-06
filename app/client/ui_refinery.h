@@ -12,7 +12,7 @@ class GadgetSlider;				// gd_slider.h's slider (+0xB0)
 class ButtonGadgetClass;		// gd_uimesh.h's buttons (+0xBC, +0xCC)
 class FontSys;					// fontmanager.h's text objects (+0xF4)
 class StarbaseViewClass;			// sbaseview.cpp's starbase view (+0xAC)
-class DeltaContainer;
+
 class UIManuListClass;			// ui_manu.cpp's formula list ('KnownFormula')
 
 // ui_refinery.cpp's refinery window (0xB08 bytes, tables 0xAF6DBC / 0xAF6DB0 / 0xAF6DA4; made by 0x69F8F0, sbaseview.cpp,

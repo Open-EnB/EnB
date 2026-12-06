@@ -32,7 +32,7 @@ class ComponentPositionalUpdatePacketClass;
 class AdvancedPositionalUpdatePacketClass;
 class FormationPositionalUpdatePacketClass;
 class SpaceClientClass;
-class DeltaContainer;
+
 
 
 // A state that forwards every slot to a second one (vtable 0xB026EC; no constructor call found in the client)

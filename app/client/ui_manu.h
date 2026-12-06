@@ -7,15 +7,15 @@
 #include "sclient.h"
 #include "ui_inv.h"		// UIInvRobjStripClass, the strips of slots
 #include "..\shared\duration.h"
-class GadgetClass;			// gadget.cpp's
+
 class CheckGadgetClass;	// the check buttons (the tech level filters at +0x11C)
 class FontSys;		// fontmanager.h's text objects (+0x16C, +0x194)
 class StarbaseViewClass;		// sbaseview.cpp's starbase view (+0xAC)
 class GadgetSlider;	// gd_slider.cpp's slider (+0xB0)
-class DeltaContainer;
+
 class ManufacturingInterface;
 class UIManuListClass;		// a formula list of the target item's aux data
-class AuxDataName;
+
 
 #include "ui_manu_util.h"	// CategoryColumnClass: what +0xC0..+0xC8 point to (ui_manu_util.cpp's)
 

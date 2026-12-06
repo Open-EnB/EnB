@@ -19,9 +19,9 @@
 #include "..\..\ww3d2\scene.h"
 #include "ref_ptr.h"
 
-class CameraClass;
-class GadgetClass;
-class UIViewClass;
+
+
+
 
 // the views' 2-D scene (UIViewClass +0x1C; 0xA0 bytes, constructor 0x6DA4D0)
 #include "interface_scene.h"

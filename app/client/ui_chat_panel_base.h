@@ -9,13 +9,13 @@
 #include "gd_uimesh.h"	// ButtonGadgetClass (Add_Button news one at 0x56D510)
 
 class RenderObjClass;
-class GadgetClass;			// gadget.cpp's
+
 class GadgetSlider;			// gd_slider.h's
 class UIBackGadget;			// gd_uiback.h's
 class MovableUIBackGadget;	// gd_uiback.h's
 class CheckGadgetClass;	// unknown_7e7e00.h's check box
 class GroupOptionsInterface;		// ui_groupopt.h's (slot +0x90's override returns it)
-class DestroyGadgetEvent;	class MovableUIBackGadgetMoved;	// gd_uiback.h's (0x56DEE0's event)
+class MovableUIBackGadgetMoved;	// gd_uiback.h's (0x56DEE0's event)
 
 // ui_chat_panel_base.cpp's class (0xA0 bytes; constructor 0x56D280 (the client to 0x540D30), destructor 0x56D300,
 // table 0xAF00B4, 40 slots): a window over one model. The model's sub-objects become its gadgets by name (0x56D510 a
