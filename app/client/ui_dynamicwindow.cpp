@@ -379,7 +379,7 @@ void DynamicWindowInterface::Add_Text(const char *font_name, int row_index, unsi
 		_vsnprintf(text, 511, format, args);
 		va_end(args);
 	}
-	RefCountPtr<DynamicWindowTextClass> element = DynamicWindowTextClass::Create(font_name, text, flags | 6); element.Peek();	// device (D302): dead-read, holds 0x58B160 (N36 2026-12-06: without it residue 7, the conversion written out 7, this class's own Add_Element 19, a base-typed local 80)
+	RefCountPtr<DynamicWindowTextClass> element = DynamicWindowTextClass::Create(font_name, text, flags | 6); element.Peek();	// device (D302): dead-read, holds 0x58B160 (N36 2026-12-06: without it residue 7, the conversion written out 7, this class's own Add_Element 19, a base-typed local 80)  // NAME 2 builder: the text element created
 	MainWindow->Add_Element(element, row_index);
 }
 
