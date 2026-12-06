@@ -1,0 +1,192 @@
+# ==== .work/N17/common.py
+FILE = 'app/client/mainview.cpp'
+SYMBOL = 'MainViewClass::Update'
+ADDRESS = 0x50F1B0
+SRC = open(FILE).read().split('\n')
+L894, L897, L898 = SRC[894] + '\n', SRC[896] + '\n', SRC[897] + '\n'
+assert L894.startswith('// The clock'), L894
+CALL = '\tDurationClass time = Unknown_Time(client);'
+DROP2 = (L894 + SRC[895] + '\n' + L897 + L898, '\n\n\n\n')
+DROP1 = (L898, '\n')
+TOUCH = (CALL, CALL + ' ')
+def call(e):
+    return (CALL, '\tDurationClass time = ' + e + ';')
+FLAT = 'DurationClass((unsigned)client->CurrentTime) + client->ServerTimeOffset'
+CH = 'app/client/client.h'
+ANCH = '\tint Next_Local_ID() { return(--LocalIDCounter); }'
+GT = '\tDurationClass Get_Time() { return(DurationClass(CurrentTime)); }\n'
+GST2 = '#ifdef __DURATION_SUM\n\tDurationClass Get_Server_Time() { return(Get_Time() + ServerTimeOffset); }\n#endif\n'
+GST3 = '#ifdef __DURATION_SUM\n\tDurationClass To_Server_Time(const DurationClass &time) { return(time + ServerTimeOffset); }\n\tDurationClass Get_Server_Time() { return(To_Server_Time(Get_Time())); }\n#endif\n'
+SCL = ('app/client/sclient.h', '#include "client.h"', '#include "client.h" ')
+def acc(g, gt=GT):
+    return [SCL, (CH, ANCH, gt + g + ANCH)]
+H = 'app/shared/duration.h'
+HS = open(H).read().split('\n')
+REST = HS[39] + '\n\n\n\n'
+assert REST.startswith('\t// (the rest of the class'), REST
+def tpl_line(line):
+    return (H, REST, HS[39] + '\n#ifdef __DURATION_SUM\n' + line + '\n#endif\n')
+TPL = tpl_line('\tDurationTemplateClass operator+(const DurationTemplateClass &that) const { return DurationTemplateClass(Time + that.Time); }')
+OLD = '\tDurationClass operator+(const DurationClass &that) const { return DurationClass(Time + that.Time); }'
+assert open(H).read().count(OLD) == 1
+CONV = '\tDurationClass(const MillisecondsClass &that) : MillisecondsClass(that) {}'
+NOOP = (H, OLD, CONV)
+WRAP = (H, OLD, CONV + '\n\tDurationClass operator+(const DurationClass &that) const { return MillisecondsClass::operator+(that); }')
+MT = (H, OLD, '\ttemplate<class T> DurationClass operator+(const T &that) const { return DurationClass(Time + that.Time); }')
+WT = (H, OLD, CONV + '\n\ttemplate<class T> DurationClass operator+(const T &that) const { return MillisecondsClass::operator+(that); }')
+UT = tpl_line('\ttemplate<int FROM> DurationTemplateClass operator+(const DurationTemplateClass<FROM> &that) const { return DurationTemplateClass(Time + DurationTemplateClass(that).Time); }')
+
+# ==== .work/N17/b1.py
+HYPOTHESIS = 'N17 b1: depth vs budget. inline_depth(255) over the two static layers (does depth cut operator+?), and the layers replaced by one layer / ClientClass accessors plus the real Get_Mode() accessor at the argument (910) and test sites (914, 1046) spending the nested budget'
+FILE = 'app/client/mainview.cpp'
+SYMBOL = 'MainViewClass::Update'
+ADDRESS = 0x50F1B0
+SRC = open(FILE).read().split('\n')
+L894, L897, L898 = SRC[894] + '\n', SRC[896] + '\n', SRC[897] + '\n'
+assert L894.startswith('// The clock'), L894
+CALL = '\tDurationClass time = Unknown_Time(client);'
+DROP2 = (L894 + SRC[895] + '\n' + L897 + L898, '\n\n\n\n')
+DROP1 = (L898, '\n')
+def call(e):
+    return (CALL, '\tDurationClass time = ' + e + ';')
+FLAT = 'DurationClass((unsigned)client->CurrentTime) + client->ServerTimeOffset'
+G910 = ('Orbitals->Update(camera, hours, Get_Client()->ViewMode == 1);', 'Orbitals->Update(camera, hours, Get_Client()->Get_Mode() == 1);')
+G914 = ('switch (Get_Client()->ViewMode) {', 'switch (Get_Client()->Get_Mode()) {')
+G1046 = ('\tif (Get_Client()->ViewMode == 0) {\n\t\tVector3 view', '\tif (Get_Client()->Get_Mode() == 0) {\n\t\tVector3 view')
+H = 'app/client/client.h'
+ANCH = '\tint Next_Local_ID() { return(--LocalIDCounter); }'
+GT = '\tDurationClass Get_Time() { return(DurationClass(CurrentTime)); }\n'
+GST = '#ifdef __DURATION_SUM\n\tDurationClass Get_Server_Time() { return(Get_Time() + ServerTimeOffset); }\n#endif\n'
+SCL = ('app/client/sclient.h', '#include "client.h"', '#include "client.h" ')
+ACC = [SCL, (H, ANCH, GT + GST + ANCH)]
+FORMS = {
+    'depth255': [(L894, '#pragma inline_depth(255)\n')],
+    'depth2': [(L894, '#pragma inline_depth(2)\n'), DROP1, call('Get_Server_Time(client)')],
+    'one_g910': [DROP1, call('Get_Server_Time(client)'), G910],
+    'one_gall': [DROP1, call('Get_Server_Time(client)'), G910, G914, G1046],
+    'flat_g910': [DROP2, call(FLAT), G910],
+    'flat_gall': [DROP2, call(FLAT), G910, G914, G1046],
+    'acc_g910': ACC + [DROP2, call('client->Get_Server_Time()'), G910],
+    'acc_gall': ACC + [DROP2, call('client->Get_Server_Time()'), G910, G914, G1046],
+    'acc_gc_gall': ACC + [DROP2, call('Get_Client()->Get_Server_Time()'), G910, G914, G1046],
+}
+
+# ==== .work/N17/b2.py
+HYPOTHESIS = 'N17 b2: b1 showed depth is not the cut (inline_depth(255) identical), the nested budget is, at depth 3 only. Natural depth-3 forms: ClientClass accessors Get_Server_Time -> To_Server_Time -> operator+, or a DurationClass operator+ wrapper over the template base operator+ (the template instance 0x514B00 at depth 3, placed at the object end)'
+FILE = 'app/client/mainview.cpp'
+SYMBOL = 'MainViewClass::Update'
+ADDRESS = 0x50F1B0
+SRC = open(FILE).read().split('\n')
+L894, L897, L898 = SRC[894] + '\n', SRC[896] + '\n', SRC[897] + '\n'
+assert L894.startswith('// The clock'), L894
+CALL = '\tDurationClass time = Unknown_Time(client);'
+DROP2 = (L894 + SRC[895] + '\n' + L897 + L898, '\n\n\n\n')
+DROP1 = (L898, '\n')
+def call(e):
+    return (CALL, '\tDurationClass time = ' + e + ';')
+FLAT = 'DurationClass((unsigned)client->CurrentTime) + client->ServerTimeOffset'
+CH = 'app/client/client.h'
+ANCH = '\tint Next_Local_ID() { return(--LocalIDCounter); }'
+GT = '\tDurationClass Get_Time() { return(DurationClass(CurrentTime)); }\n'
+GST2 = '#ifdef __DURATION_SUM\n\tDurationClass Get_Server_Time() { return(Get_Time() + ServerTimeOffset); }\n#endif\n'
+GST3 = '#ifdef __DURATION_SUM\n\tDurationClass To_Server_Time(const DurationClass &time) { return(time + ServerTimeOffset); }\n\tDurationClass Get_Server_Time() { return(To_Server_Time(Get_Time())); }\n#endif\n'
+SCL = ('app/client/sclient.h', '#include "client.h"', '#include "client.h" ')
+def acc(g):
+    return [SCL, (CH, ANCH, GT + g + ANCH)]
+H = 'app/shared/duration.h'
+HS = open(H).read().split('\n')
+REST = HS[39] + '\n\n\n\n'
+assert REST.startswith('\t// (the rest of the class'), REST
+TPL = (H, REST, HS[39] + '\n#ifdef __DURATION_SUM\n\tDurationTemplateClass operator+(const DurationTemplateClass &that) const { return DurationTemplateClass(Time + that.Time); }\n#endif\n')
+OLD = '\tDurationClass operator+(const DurationClass &that) const { return DurationClass(Time + that.Time); }'
+assert open(H).read().count(OLD) == 1
+CONV = '\tDurationClass(const MillisecondsClass &that) : MillisecondsClass(that) {}'
+NOOP = (H, OLD, CONV)
+WRAP = (H, OLD, CONV + '\n\tDurationClass operator+(const DurationClass &that) const { return MillisecondsClass::operator+(that); }')
+FORMS = {
+    'acc3_plain': acc(GST3) + [DROP2, call('client->Get_Server_Time()')],
+    'acc3_tpl': acc(GST3) + [TPL, NOOP, DROP2, call('client->Get_Server_Time()')],
+    'acc2_tpl': acc(GST2) + [TPL, NOOP, DROP2, call('client->Get_Server_Time()')],
+    'one_tpl': [TPL, NOOP, DROP1, call('Get_Server_Time(client)')],
+    'two_tpl': [TPL, NOOP],
+    'acc2_wrap': acc(GST2) + [TPL, WRAP, DROP2, call('client->Get_Server_Time()')],
+    'flat_wrap': [TPL, WRAP, DROP2, call(FLAT)],
+    'one_wrap': [TPL, WRAP, DROP1, call('Get_Server_Time(client)')],
+    'acc3_wrap': acc(GST3) + [TPL, WRAP, DROP2, call('client->Get_Server_Time()')],
+}
+
+# ==== .work/N17/b3.py
+HYPOTHESIS = 'N17 b3: b2 found ClientClass Get_Time / Get_Server_Time accessors with a DurationClass operator+ over the template base (acc2_wrap) or three accessor layers (acc3_plain) give res 4 without the static layers, but the cut copy is DurationClass::operator+ placed after Update, where the client 0x514B00 sits among the template instances: operator+ as a member template of DurationClass (or a unit template of the base), at each depth'
+exec(open('.work/N17/common.py').read())
+FORMS = {
+    'mt_flat': [MT, DROP2, call(FLAT)],
+    'mt_one': [MT, DROP1, call('Get_Server_Time(client)')],
+    'mt_two': [MT, TOUCH],
+    'mt_acc2': acc(GST2) + [MT, DROP2, call('client->Get_Server_Time()')],
+    'mt_acc3': acc(GST3) + [MT, DROP2, call('client->Get_Server_Time()')],
+    'tpl_two': [TPL, NOOP, TOUCH],
+    'wt_acc2': acc(GST2) + [TPL, WT, DROP2, call('client->Get_Server_Time()')],
+    'wt_one': [TPL, WT, DROP1, call('Get_Server_Time(client)')],
+    'ut_acc3': acc(GST3) + [UT, NOOP, DROP2, call('client->Get_Server_Time()')],
+    'ut_acc2': acc(GST2) + [UT, NOOP, DROP2, call('client->Get_Server_Time()')],
+}
+
+# ==== .work/N17/b4.py
+HYPOTHESIS = 'N17 b4: b3 put the cut operator+ among the template instances (mt_acc3, wt_acc2: res 4, no static layers) but each needs an invented layer (To_Server_Time, a forwarding wrapper). The canonical idiom gives the cut function its own nested inline: operator+ over operator+= in the template base (a real template instance) or in DurationClass, with ClientClass Get_Time / Get_Server_Time'
+exec(open('.work/N17/common.py').read())
+PE_T = '\tDurationTemplateClass &operator+=(const DurationTemplateClass &that) { Time += that.Time; return *this; }'
+OP_T_NAMED = '\tDurationTemplateClass operator+(const DurationTemplateClass &that) const { DurationTemplateClass result(*this); result += that; return result; }'
+OP_T_TEMP = '\tDurationTemplateClass operator+(const DurationTemplateClass &that) const { return DurationTemplateClass(*this) += that; }'
+OP_T_RET = '\tDurationTemplateClass operator+(const DurationTemplateClass &that) const { DurationTemplateClass result(*this); return result += that; }'
+def tpl2(a, b):
+    return (H, REST, HS[39] + '\n#ifdef __DURATION_SUM\n' + a + '\n' + b + '\n#endif')
+PE_D = '\tDurationClass &operator+=(const DurationClass &that) { Time += that.Time; return *this; }'
+OP_D_NAMED = '\tDurationClass operator+(const DurationClass &that) const { DurationClass result(*this); result += that; return result; }'
+OP_MT_NAMED = '\ttemplate<class T> DurationClass operator+(const T &that) const { DurationClass result(*this); result += that; return result; }'
+A2 = acc(GST2) + [DROP2, call('client->Get_Server_Time()')]
+FORMS = {
+    'pet_named_acc2': [tpl2(PE_T, OP_T_NAMED), NOOP] + A2,
+    'pet_temp_acc2': [tpl2(PE_T, OP_T_TEMP), NOOP] + A2,
+    'pet_ret_acc2': [tpl2(PE_T, OP_T_RET), NOOP] + A2,
+    'pet_named_one': [tpl2(PE_T, OP_T_NAMED), NOOP, DROP1, call('Get_Server_Time(client)')],
+    'pet_named_flat': [tpl2(PE_T, OP_T_NAMED), NOOP, DROP2, call(FLAT)],
+    'ped_named_acc2': [(H, OLD, PE_D + '\n' + OP_D_NAMED)] + A2,
+    'pemt_named_acc2': [(H, OLD, PE_D + '\n' + OP_MT_NAMED)] + A2,
+    'pemt_named_flat': [(H, OLD, PE_D + '\n' + OP_MT_NAMED), DROP2, call(FLAT)],
+}
+
+# ==== .work/N17/s1.py
+HYPOTHESIS = 'N17 s1 (proposal check for the Update fix): the ClientClass::Get_Time accessor Update needs also stands for ui_scan.cpp Scan_Clock layer (a D302 device holding 0x60E6A0): Set_Start_Time(client->Get_Time()) with the accessor under __DURATION_SUM (defined for this file only in the trial)'
+FILE = 'app/client/ui_scan.cpp'
+SYMBOL = 'ScannerInterface::Unknown_60E6A0'
+ADDRESS = 0x60E6A0
+SRC = open(FILE).read()
+FIRST = '// Earth & Beyond client (reconstruction): app\\client\\ui_scan.cpp, the cockpit\'s scanner (per the client\'s asserts)\n'
+assert SRC.startswith(FIRST)
+DEF = (FIRST, FIRST.rstrip('\n') + '\t#define __DURATION_SUM\n')
+DEF = (FIRST, '#define __DURATION_SUM\t' + FIRST)
+CH = 'app/client/client.h'
+ANCH = '\tint Next_Local_ID() { return(--LocalIDCounter); }'
+GT = '#ifdef __DURATION_SUM\n\tDurationClass Get_Time() { return(DurationClass(CurrentTime)); }\n\tDurationClass Get_Server_Time() { return(Get_Time() + ServerTimeOffset); }\n#endif\n'
+GT_CONST = GT.replace('Get_Time() {', 'Get_Time() const {')
+ACC = [('app/client/sclient.h', '#include "client.h"', '#include "client.h" '), (CH, ANCH, GT + ANCH)]
+ACCC = [('app/client/sclient.h', '#include "client.h"', '#include "client.h" '), (CH, ANCH, GT_CONST + ANCH)]
+USE = 'InterruptInfo->ProgressDisplay->Set_Start_Time(Scan_Clock(client));'
+FORMS = {
+    'get_time': [DEF] + ACC + [(USE, 'InterruptInfo->ProgressDisplay->Set_Start_Time(client->Get_Time());')],
+    'get_time_const': [DEF] + ACCC + [(USE, 'InterruptInfo->ProgressDisplay->Set_Start_Time(client->Get_Time());')],
+    'get_time_client': [DEF] + ACC + [(USE, 'InterruptInfo->ProgressDisplay->Set_Start_Time(Client->Get_Time());')],
+    'def_only': [DEF],
+}
+
+# ==== .work/N17/c1.py (the proposal patch confirmed: res 4, file check clean, 0x514B00 among the template instances)
+HYPOTHESIS = 'N17 c1: confirm the proposal patch as written (scratch copies of mainview.cpp, client.h, duration.h after apply.py): ClientClass Get_Time / Get_Server_Time under __DURATION_SUM, DurationClass operator+ a member template over operator+=, the two static layers gone'
+FILE = 'app/client/mainview.cpp'
+SYMBOL = 'MainViewClass::Update'
+ADDRESS = 0x50F1B0
+S = 'C:/Users/danie/AppData/Local/Temp/claude/s/706957857015/scratchpad/n17/'
+def whole(p):
+    return (p, open(p).read(), open(S + p).read())
+FORMS = {
+    'patch': [whole('app/client/mainview.cpp'), whole('app/client/client.h'), whole('app/shared/duration.h'), ('app/client/sclient.h', '#include "client.h"', '#include "client.h" ')],
+}

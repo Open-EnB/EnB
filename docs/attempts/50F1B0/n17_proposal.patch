@@ -1,0 +1,74 @@
+--- a/app/client/mainview.cpp
++++ b/app/client/mainview.cpp
+@@ -892,17 +892,17 @@
+ 
+ 
+ 
+-// The clock the sky runs on (SpaceClientClass +0x10BC plus the server offset +0x10C0), two inline layers deep: the client calls // device (D302): inline-layer x2, holds 0x514B00
+-// DurationClass::operator+ out of line (0x514B00, its only copy), as VC6 does at this depth (one layer inlines it)
+-static inline DurationClass Get_Server_Time(SpaceClientClass *client) { return DurationClass((unsigned)client->CurrentTime) + client->ServerTimeOffset; }	// device (D302): inline-helper, holds 0x514B00	// NAME 3 agree qwen+sonnet [client 2]; was Unknown_Server_Time: neutral (D10)
+-static inline DurationClass Unknown_Time(SpaceClientClass *client) { return Get_Server_Time(client); }	// device (D302): inline-helper, holds 0x514B00 (N7: 21 forms without the layers inline operator+, res 4 -> 70, frame 0xC0: in place, Get_Client(), ClientClass accessors, operator+ as a template member in or out of the class or over +=)	// NAME 1 [client 2]: neutral (D10)
++// The clock the sky runs on: ClientClass::Get_Server_Time (client.h), whose sum calls DurationClass::operator+ out of line (0x514B00, a member template instance: see the notes)
++
++
++
+ // NOT EXACT 0x50F1B0: 1.00 (masked 10 -> 4, raw 207 -> 9, frame 0xCC = client; 4 x87 rows left in r49 frame*offset Row 1; attempts.csv 0x50F1B0)
+ void MainViewClass::Update(CameraClass *camera, bool under)
+ {
+ 	WWPROFILE("MainView::Update");
+ 	SpaceClientClass *client = Get_Client();
+ 	FAIL_IF(!client) return;
+-	DurationClass time = Unknown_Time(client);	float hours = (float)time.Get();	hours *= 2.777778e-07f;
++	DurationClass time = client->Get_Server_Time();	float hours = (float)time.Get();	hours *= 2.777778e-07f;
+ 	if (Get_Client()->DebugMode) {
+ 		float offset = Get_Client()->Unknown1390;	hours += offset;
+ 	}
+@@ -2407,6 +2407,13 @@
+ **	inline operator+ right after Update (as the client does += 0x510BE0 after 0x510440): evidence that the client's
+ **	operator+ is a template instance (a DurationTemplateClass member or a function template). As a template member
+ **	(in or out of the class, over +=) VC6 still inlines it in place; with the two layers it is out of line but res 12.
++**	N17 (run 2026-12-05): the two file-static clock layers (D302 devices) are gone. Depth is not the cut
++**	(#pragma inline_depth(255) over them changed nothing): the nested budget is, and it cuts a sum whose
++**	body holds an inline call of its own. ClientClass::Get_Time / Get_Server_Time (client.h, the value-returning
++**	clock layer ui_scan.cpp's 0x60E6A0 also wants) with DurationClass's operator+ written over operator+= as a
++**	member template: res 4 as before, the copy placed among the template instances at the object's end, as the
++**	client's. Inlined (res 70) at one layer, flat, or with a plain sum; a plain operator+ over += or a forwarding
++**	wrapper is cut too but lands after Update (a plain inline); the template base's operator+ over += gives res 7.
+ **	Render_Sea_Tint's shader is _PresetAdditiveSolidShader (0x511256 reads 0xC01134: its initialiser 0x93B300 writes
+ **	0x84433), so the sea's tint adds to the scene instead of covering it (run 2026-11-21 PRESET).
+ */
+--- a/app/client/client.h
++++ b/app/client/client.h
+@@ -133,6 +133,10 @@
+ 	virtual void Add_Unknown86C(Unknown86CRecordClass *record);	// +0x54 0x727B40
+ 	virtual Unknown86CRecordClass *Remove_Unknown86C(unsigned id);	// +0x58 0x727CA0
+ 
++#ifdef __DURATION_SUM	// mainview.cpp only (as duration.h's operator+): members every file saw would move aux_roots.cpp's SYMBOL_PAD windows
++	DurationClass Get_Time() { return(DurationClass(CurrentTime)); }	// (inline: the main view's Update 0x50F1B0)  // NAME 2: what it returns
++	DurationClass Get_Server_Time() { return(Get_Time() + ServerTimeOffset); }	// (inline: Update 0x50F1B0 calls the sum 0x514B00 out of line)  // NAME 2: what it returns
++#endif
+ 	int Next_Local_ID() { return(--LocalIDCounter); }		// (inline: camctrl_land.cpp / camctrl_pland.cpp's starts keep the value in a register)  // NAME 3 agree qwen+sonnet: what it does
+ 	ClientObjectClass *Find_Object(unsigned id);		// 0x727070: the hash, then a check of the whole list (assert l.165)  // NAME 2: what it does
+ 	ClientObjectClass *Find_Object(const char *name);	// 0x727130  // NAME 2 builder [name 3 agree]: what it does
+--- a/app/shared/duration.h
++++ b/app/shared/duration.h
+@@ -227,7 +227,8 @@
+ 	bool operator>=(const DurationClass &that) const { return Time >= that.Time; }
+ 	DurationClass operator-(const DurationClass &that) const { return DurationClass(Time - that.Time); }
+ #ifdef __DURATION_SUM	// mainview.cpp only: other files' declaration counts move aux_roots.cpp's SYMBOL_PAD windows (workflow.md 3.4)
+-	DurationClass operator+(const DurationClass &that) const { return DurationClass(Time + that.Time); }	// 0x514B00 (out of line in MainViewClass::Update)
++	DurationClass &operator+=(const DurationClass &that) { Time += that.Time; return *this; }
++	template<class T> DurationClass operator+(const T &that) const { DurationClass result(*this); result += that; return result; }	// 0x514B00 (out of line in MainViewClass::Update, a template instance)
+ #endif
+ };
+ 
+@@ -254,6 +255,9 @@
+ **	DurationClass::operator+ (0x514B00, out of line in MainViewClass::Update, its only copy) sits behind
+ **	__DURATION_SUM, which only mainview.cpp defines: a member every file saw would move aux_roots.cpp's
+ **	SYMBOL_PAD windows (BG7, run 2026-11-19).
++**	It is a member template over operator+= (N17, run 2026-12-05): the client places 0x514B00 among mainview.obj's
++**	template instances, and VC6 keeps it out of line under ClientClass::Get_Server_Time only with its own nested
++**	inline call (a plain sum inlines, res 70).
+ **
+ **	Clamp_Int is the client's: MessageLinePacketClass's value constructor (0x89D760, pkmessageline's
+ **	object) inlines a clamp whose FAIL_IF ('t > INT_MAX') reports ..\shared\duration.h, line 205

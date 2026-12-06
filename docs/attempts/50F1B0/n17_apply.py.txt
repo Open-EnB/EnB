@@ -1,0 +1,68 @@
+"""N17: the clock through ClientClass Get_Time / Get_Server_Time and DurationClass's operator+ as a member
+template over operator+= (b4 pemt_named_acc2), the two static layers (D302 devices) removed. Line counts of
+mainview.cpp kept (asserts below the edit)."""
+import io
+
+def sub(path, old, new, count=1):
+    s = io.open(path, encoding='latin-1', newline='').read()
+    n = s.count(old)
+    assert n == count, (path, old[:60], n)
+    s = s.replace(old, new)
+    io.open(path, 'w', encoding='latin-1', newline='').write(s)
+
+MV = 'app/client/mainview.cpp'
+src = io.open(MV, encoding='latin-1', newline='').read()
+nl = '\r\n' if '\r\n' in src else '\n'
+lines = src.split(nl)
+assert lines[894].startswith('// The clock the sky runs on'), lines[894]
+assert lines[896].startswith('static inline DurationClass Get_Server_Time'), lines[896]
+assert lines[897].startswith('static inline DurationClass Unknown_Time'), lines[897]
+lines[894] = ('// The clock the sky runs on: ClientClass::Get_Server_Time (client.h), whose sum calls DurationClass::operator+ '
+              'out of line (0x514B00, a member template instance: see the notes)')
+lines[895] = lines[896] = lines[897] = ''
+src = nl.join(lines)
+old = '\tDurationClass time = Unknown_Time(client);'
+assert src.count(old) == 1
+src = src.replace(old, '\tDurationClass time = client->Get_Server_Time();')
+anchor = '**\tRender_Sea_Tint\'s shader is _PresetAdditiveSolidShader'
+assert src.count(anchor) == 1
+note = ('**\tN17 (run 2026-12-05): the two file-static clock layers (D302 devices) are gone. Depth is not the cut\n'
+        '**\t(#pragma inline_depth(255) over them changed nothing): the nested budget is, and it cuts a sum whose\n'
+        '**\tbody holds an inline call of its own. ClientClass::Get_Time / Get_Server_Time (client.h, the value-returning\n'
+        '**\tclock layer ui_scan.cpp\'s 0x60E6A0 also wants) with DurationClass\'s operator+ written over operator+= as a\n'
+        '**\tmember template: res 4 as before, the copy placed among the template instances at the object\'s end, as the\n'
+        '**\tclient\'s. Inlined (res 70) at one layer, flat, or with a plain sum; a plain operator+ over += or a forwarding\n'
+        '**\twrapper is cut too but lands after Update (a plain inline); the template base\'s operator+ over += gives res 7.\n')
+src = src.replace(anchor, note.replace('\n', nl) + anchor)
+io.open(MV, 'w', encoding='latin-1', newline='').write(src)
+
+CH = 'app/client/client.h'
+s = io.open(CH, encoding='latin-1', newline='').read()
+nl = '\r\n' if '\r\n' in s else '\n'
+anchor = '\tint Next_Local_ID() { return(--LocalIDCounter); }'
+assert s.count(anchor) == 1
+add = ('#ifdef __DURATION_SUM\t// mainview.cpp only (as duration.h\'s operator+): members every file saw would move aux_roots.cpp\'s SYMBOL_PAD windows' + nl +
+       '\tDurationClass Get_Time() { return(DurationClass(CurrentTime)); }	// (inline: the main view\'s Update 0x50F1B0)  // NAME 2: what it returns' + nl +
+       '\tDurationClass Get_Server_Time() { return(Get_Time() + ServerTimeOffset); }	// (inline: Update 0x50F1B0 calls the sum 0x514B00 out of line)  // NAME 2: what it returns' + nl +
+       '#endif' + nl)
+s = s.replace(anchor, add + anchor)
+io.open(CH, 'w', encoding='latin-1', newline='').write(s)
+
+H = 'app/shared/duration.h'
+s = io.open(H, encoding='latin-1', newline='').read()
+nl = '\r\n' if '\r\n' in s else '\n'
+old = '\tDurationClass operator+(const DurationClass &that) const { return DurationClass(Time + that.Time); }\t// 0x514B00 (out of line in MainViewClass::Update)'
+assert s.count(old) == 1, 'op+'
+new = ('\tDurationClass &operator+=(const DurationClass &that) { Time += that.Time; return *this; }' + nl +
+       '\ttemplate<class T> DurationClass operator+(const T &that) const { DurationClass result(*this); result += that; return result; }\t// 0x514B00 (out of line in MainViewClass::Update, a template instance)')
+s = s.replace(old, new)
+old_note = ('**\tDurationClass::operator+ (0x514B00, out of line in MainViewClass::Update, its only copy) sits behind' + nl +
+            '**\t__DURATION_SUM, which only mainview.cpp defines: a member every file saw would move aux_roots.cpp\'s' + nl +
+            '**\tSYMBOL_PAD windows (BG7, run 2026-11-19).')
+assert s.count(old_note) == 1, 'note'
+s = s.replace(old_note, old_note + nl +
+              '**\tIt is a member template over operator+= (N17, run 2026-12-05): the client places 0x514B00 among mainview.obj\'s' + nl +
+              '**\ttemplate instances, and VC6 keeps it out of line under ClientClass::Get_Server_Time only with its own nested' + nl +
+              '**\tinline call (a plain sum inlines, res 70).')
+io.open(H, 'w', encoding='latin-1', newline='').write(s)
+print('applied')
