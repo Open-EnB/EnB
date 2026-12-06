@@ -17,7 +17,18 @@
 #ifndef RACE_H  // NAME 2 d24 [race.h]: header name assumed from the client's race.cpp
 #define RACE_H
 
-enum RaceType {};			// NAME 3 agree qwen+sonnet: the client's Type_Name 'RaceType'
+enum RaceType	// NAME 3 agree qwen+sonnet: the client's Type_Name 'RaceType'
+{
+	RACE_TERRAN = 0,	// NAME 2 builder: 'Terran' of 0xBB06E0
+	RACE_JENQUAI,	// NAME 2 builder: 'Jenquai' of 0xBB06E0
+	RACE_PROGEN,	// NAME 2 builder: 'Progen' of 0xBB06E0
+	RACE_VRIX,	// NAME 2 builder: 'Vrix' of 0xBB06E0
+	RACE_GREY,	// NAME 2 builder: 'Grey' of 0xBB06E0
+	RACE_DARK_VRIX,	// NAME 2 builder: 'Dark Vrix' of 0xBB06E0
+	RACE_ELENDRI,	// NAME 2 builder: 'Elendri' of 0xBB06E0
+	RACE_GAME,	// NAME 2 builder: 'Game' of 0xBB06E0
+	RACE_OTHER	// NAME 2 builder: 'Other' of 0xBB06E0
+};
 enum RaceBitFieldType {};	// NAME 2 builder: the client's Type_Name 'RaceBitFieldType'
 
 extern char *RaceNames[];											// 0xBB06E0: Terran .. Other (ui_attrb.cpp's 0x547570 indexes it by race)	// NAME 3 agree qwen+sonnet

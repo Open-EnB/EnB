@@ -756,41 +756,41 @@ void ScannerInterface::Unknown_60F1A0(bool arg)
 	const DeltaTemplate<InterruptStateType> *state = Find_Valid<DeltaTemplate<InterruptStateType> >(object->AuxData, "InterruptState");  // NAME 2 builder
 	if (state) {
 		switch (state->Value) {
-			case 0:
+			case INTERRUPT_STATE_NONE:
 				break;
-			case 1:
-				if (InterruptInfo->InterruptState != 1) {
-					InterruptInfo->InterruptState = 1;
+			case INTERRUPT_STATE_POWERING_UP:
+				if (InterruptInfo->InterruptState != INTERRUPT_STATE_POWERING_UP) {
+					InterruptInfo->InterruptState = INTERRUPT_STATE_POWERING_UP;
 					Unknown_60E6A0(object);
 				}
 				break;
-			case 2:
-				if (InterruptInfo->InterruptState == 1) {
-					InterruptInfo->InterruptState = 2;
+			case INTERRUPT_STATE_INTERRUPTED:
+				if (InterruptInfo->InterruptState == INTERRUPT_STATE_POWERING_UP) {
+					InterruptInfo->InterruptState = INTERRUPT_STATE_INTERRUPTED;
 					InterruptInfo->InterruptFont->Change_Text("Interrupted!", 0);
 					InterruptInfo->Unknown18 = true;
 					InterruptInfo->Unknown20 = Get_Client()->Get_Time();
 				}
 				break;
-			case 3:
-				if (InterruptInfo->InterruptState == 1) {
-					InterruptInfo->InterruptState = 3;
+			case INTERRUPT_STATE_INTERRUPT_FAILED:
+				if (InterruptInfo->InterruptState == INTERRUPT_STATE_POWERING_UP) {
+					InterruptInfo->InterruptState = INTERRUPT_STATE_INTERRUPT_FAILED;
 					InterruptInfo->InterruptFont->Change_Text("Interruption Failed!", 0);
 					InterruptInfo->Unknown18 = true;
 					InterruptInfo->Unknown20 = Get_Client()->Get_Time();
 				}
 				break;
-			case 4:
-				if (InterruptInfo->InterruptState == 1) {
-					InterruptInfo->InterruptState = 4;
+			case INTERRUPT_STATE_ACTIVATED:
+				if (InterruptInfo->InterruptState == INTERRUPT_STATE_POWERING_UP) {
+					InterruptInfo->InterruptState = INTERRUPT_STATE_ACTIVATED;
 					InterruptInfo->InterruptFont->Change_Text("Skill Activated!", 0);
 					InterruptInfo->Unknown18 = true;
 					InterruptInfo->Unknown20 = Get_Client()->Get_Time();
 				}
 				break;
-			case 5:
-				if (InterruptInfo->InterruptState == 1) {
-					InterruptInfo->InterruptState = 5;
+			case INTERRUPT_STATE_DEACTIVATED:
+				if (InterruptInfo->InterruptState == INTERRUPT_STATE_POWERING_UP) {
+					InterruptInfo->InterruptState = INTERRUPT_STATE_DEACTIVATED;
 					InterruptInfo->InterruptFont->Change_Text("Skill Deactivated", 0);
 					InterruptInfo->Unknown18 = true;
 					InterruptInfo->Unknown20 = Get_Client()->Get_Time();
@@ -1033,7 +1033,7 @@ void UIScanThreatClass::Clear()
 		delete ProgressDisplay;
 		ProgressDisplay = NULL;
 	}
-	InterruptState = 0;
+	InterruptState = INTERRUPT_STATE_NONE;
 	AbilityName = "";
 	Unknown18 = false;
 }

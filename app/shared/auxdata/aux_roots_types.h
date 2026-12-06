@@ -57,7 +57,13 @@ inline char *Unknown_Hex_String(char *buf, int size, const unsigned char *data, 
 
 
 // NAME 5: the client's Get_Type_Name string 'WW3DLightAttenuationType' (KVPair vtable 0xB01B78, 0x708520 inline), leaf vtable 0xB0100C
-enum WW3DLightAttenuationType { UNKNOWN_B0100C_0 };	// vtable 0xB0100C, 4 bytes
+enum WW3DLightAttenuationType	// vtable 0xB0100C, 4 bytes
+{
+	LIGHT_ATTENUATION_NONE = 0,	// NAME 2 builder: 'None' of 0xBA89C8
+	LIGHT_ATTENUATION_3DSMAX,	// NAME 2 builder: '3DSMAX' of 0xBA89C8
+	LIGHT_ATTENUATION_OPENGL_SIMPLE,	// NAME 2 builder: 'OpenGLSimple' of 0xBA89C8
+	LIGHT_ATTENUATION_OPENGL_FULL	// NAME 2 builder: 'OpenGLFull' of 0xBA89C8
+};
 inline const char *Type_Name(WW3DLightAttenuationType) { return "WW3DLightAttenuationType"; }	// NAME 2 builder: the pairs' type-name overload (kv_pair.h's Get_Type_Name passes the value)
 bool String_To_Value(const char *text, WW3DLightAttenuationType *value);	// 0x82F180
 char *Value_To_String(char *buf, int size, WW3DLightAttenuationType value);	// 0x82F1D0

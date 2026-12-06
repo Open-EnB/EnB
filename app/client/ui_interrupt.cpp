@@ -24,7 +24,7 @@ Unknown59E2C0Class::Unknown59E2C0Class(RenderObjClass *robj, LayerClass *layer, 
 	SkillBar(NULL),
 	StartTime(0),
 	ActivationTime(0),
-	Unknown38((InterruptStateType)0),
+	Unknown38(INTERRUPT_STATE_NONE),
 	SkillProgress(0),
 	Unknown40(0)
 {
@@ -121,7 +121,7 @@ void Unknown59E2C0Class::Unknown_10()
 		if (InterruptBar->Is_Unknown2C_08()) {
 			GadgetClass::Set_Tooltip(InterruptBar, "UI_INTERRUPT", "INT_PROGRESS", (int)(Unknown40 * 100.0f));
 		}
-		if (Unknown38 == 1 || Unknown38 == 3) {
+		if (Unknown38 == INTERRUPT_STATE_POWERING_UP || Unknown38 == INTERRUPT_STATE_INTERRUPT_FAILED) {
 			G_ASSERT((ActivationTime - StartTime) > Millisecond(0));
 			SkillProgress = WWMath::Clamp((float)((double)(now - StartTime).Time / (double)(ActivationTime - StartTime).Time), 0.0f, 1.0f);
 		}

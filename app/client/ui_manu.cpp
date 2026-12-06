@@ -799,7 +799,7 @@ void ManufacturingInterface::Update_Buttons()
 	go = Create_Peek(TheFontManager->Get_Style(Unknown_B81868[0], InterfaceMesh->Peek_Mesh_Object()));
 
 	const DeltaTemplate<UnknownB01394Enum> *validity = Find_Valid<DeltaTemplate<UnknownB01394Enum> >(TargetAuxData, "Validity");	// NAME 2 builder: the 'Validity' field, when set
-	bool valid = (validity && validity->Get_Value() == 13) ? true : false;	// NAME 2 builder [valid 2]
+	bool valid = (validity && validity->Get_Value() == MANUFACTURING_VALIDITY_VALID) ? true : false;	// NAME 2 builder [valid 2]
 	if (Unknown0BA4 == 0 && valid) {
 		Unknown0CC[6]->Enable(true);
 		go->Set_Alpha(1.0f);
@@ -1534,24 +1534,24 @@ static std::string Get_Manufacture_Target_Name(AuxDataClass *auxdata, ClientClas
 static std::string Get_Validity_Message(int validity)	// NAME 3 agree qwen+sonnet [validity 1 neutral]; was Unknown_5B6060: neutral (D10) / the 'Validity' value
 {
 	switch (validity) {
-		case 4:
+		case MANUFACTURING_VALIDITY_INSUFFICIENT_CREDITS:
 			return("Missing sufficient credits");
-		case 6:
+		case MANUFACTURING_VALIDITY_INSUFFICIENT_CARGO:
 			return("Missing sufficient cargo room");
-		case 12:
+		case MANUFACTURING_VALIDITY_DUPLICATE_UNIQUE_ITEM:
 			return("Unique item already owned");
-		case 5:
+		case MANUFACTURING_VALIDITY_MISSING_COMPONENTS:
 			return("Missing required component(s)");
-		case 8:
+		case MANUFACTURING_VALIDITY_TOO_DIFFICULT:
 			return("Too difficult");
-		case 7:
+		case MANUFACTURING_VALIDITY_NOT_QUALIFIED:
 			return("Missing required skill level");
-		case 0:
-		case 13:
-		case 14:
-		case 15:
-		case 16:
-		case 17:
+		case MANUFACTURING_VALIDITY_NO_TARGET:
+		case MANUFACTURING_VALIDITY_VALID:
+		case MANUFACTURING_VALIDITY_ATTEMPT_TOTAL_FAILURE:
+		case MANUFACTURING_VALIDITY_ATTEMPT_NEAR_SUCCESS:
+		case MANUFACTURING_VALIDITY_ATTEMPT_NORMAL_SUCCESS:
+		case MANUFACTURING_VALIDITY_ATTEMPT_CRITICAL_SUCCESS:
 			return("");
 		default:
 			return("Unexpected error.");

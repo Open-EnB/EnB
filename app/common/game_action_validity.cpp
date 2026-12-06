@@ -66,18 +66,18 @@ struct GameActionValidityNameStruct	// NAME 1: what it is
 
 // 0xBF3390 (initialised by 0x83CFB0)
 static GameActionValidityNameStruct GameActionValidityNames[12] = {	// NAME 1: what it is
-	GameActionValidityNameStruct(0, "ok"),
-	GameActionValidityNameStruct(1, "range"),
-	GameActionValidityNameStruct(2, "energy"),
-	GameActionValidityNameStruct(4, "recycle"),
-	GameActionValidityNameStruct(8, "target"),
-	GameActionValidityNameStruct(0x10, "enemy"),
-	GameActionValidityNameStruct(0x20, "friend"),
-	GameActionValidityNameStruct(0x40, "group"),
-	GameActionValidityNameStruct(0x80, "active"),
-	GameActionValidityNameStruct(0x100, "other"),
-	GameActionValidityNameStruct(0x200, "error"),
-	GameActionValidityNameStruct(0x400, "resist"),
+	GameActionValidityNameStruct(GAME_ACTION_VALIDITY_OK, "ok"),
+	GameActionValidityNameStruct(GAME_ACTION_VALIDITY_RANGE, "range"),
+	GameActionValidityNameStruct(GAME_ACTION_VALIDITY_ENERGY, "energy"),
+	GameActionValidityNameStruct(GAME_ACTION_VALIDITY_RECYCLE, "recycle"),
+	GameActionValidityNameStruct(GAME_ACTION_VALIDITY_TARGET, "target"),
+	GameActionValidityNameStruct(GAME_ACTION_VALIDITY_ENEMY, "enemy"),
+	GameActionValidityNameStruct(GAME_ACTION_VALIDITY_FRIEND, "friend"),
+	GameActionValidityNameStruct(GAME_ACTION_VALIDITY_GROUP, "group"),
+	GameActionValidityNameStruct(GAME_ACTION_VALIDITY_ACTIVE, "active"),
+	GameActionValidityNameStruct(GAME_ACTION_VALIDITY_OTHER, "other"),
+	GameActionValidityNameStruct(GAME_ACTION_VALIDITY_ERROR, "error"),
+	GameActionValidityNameStruct(GAME_ACTION_VALIDITY_RESIST, "resist"),
 };
 
 // The bits' or (an inline layer the client spends budget on, as item_effect.cpp's)
@@ -96,7 +96,7 @@ const char *Type_Name(GameActionValidityBitFlag)
 // @0x83D290
 bool String_To_Value(const char *text, GameActionValidityBitFlag *value)
 {
-	*value = (GameActionValidityBitFlag)0;
+	*value = GAME_ACTION_VALIDITY_OK;
 	std::vector<std::string> list;	// NAME 1 [list, found, it, i, entry]: neutral
 	Split_String(list, std::string(text), GameActionValiditySeparator);
 	bool found = false;

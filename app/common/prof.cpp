@@ -25,7 +25,7 @@ bool String_To_Value(const char *text, ProfessionType *value)
 		}
 	}
 	if (stricmp(text, "Merchant") == 0) {
-		*value = (ProfessionType)1;
+		*value = PROFESSION_TRADESMAN;
 		return(true);
 	}
 	return(false);

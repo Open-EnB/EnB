@@ -81,7 +81,7 @@ class ItemTemplateClass;
 // The maker: ClientItemPropertySpecialMakerClass, client_item_property_special_maker.h (one line for two here and the #include)
 
 // The attributes and requirements 0x522860 makes
-enum { MODE_NONE_BF = 0 };																				// the mode flags' none (G_ASSERT 'mode_flags != MODE_NONE_BF')  // NAME 2 builder: the client's assert
+// (MODE_NONE_BF and the mode flags: manufacturing_defs.h's ManufacturingModeBitFlag)
 // ClientItemPropertySpecialLevelRequirementClass: client_item_property_special_level_requirement.h (one line for two here and the #include)
 // ClientItemPropertySpecialProfessionRequirementClass: client_item_property_special_profession_requirement.h (one line for two here and the #include)
 // ClientItemPropertySpecialRaceRequirementClass: client_item_property_special_race_requirement.h (one line for two here and the #include)

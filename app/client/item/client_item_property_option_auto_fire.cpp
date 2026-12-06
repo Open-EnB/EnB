@@ -25,7 +25,7 @@ ClientItemPropertyOptionAutoFireClass::~ClientItemPropertyOptionAutoFireClass()
 bool ClientItemPropertyOptionAutoFireClass::Unknown_14()
 {
 	InvDataPeekClass *peek = Data->Unknown_688830();	// NAME 1 [peek]: neutral
-	return((peek->Get_Item_State(Slot) & 0x2000) == 0x2000);
+	return((peek->Get_Item_State(Slot) & ITEM_STATE_AUTOFIRE) == ITEM_STATE_AUTOFIRE);
 }
 
 void ClientItemPropertyOptionAutoFireClass::Unknown_18(bool value)

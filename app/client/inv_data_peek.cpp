@@ -189,7 +189,7 @@ float InvDataPeekClass::Get_Effect_Range(int slot)
 EffectGeneratorUsageBF InvDataPeekClass::Get_Effect_Usage(int slot)
 {
 	DeltaItemEffectContainer *di = (DeltaItemEffectContainer *)Get_Field(slot, 13);  // NAME 1 neutral: the field the aux lookup found (named by its type)
-	if (!di) return((EffectGeneratorUsageBF)0);
+	if (!di) return(EFFECT_USAGE_NONE);
 	return(di->Usage.Value);
 }
 
@@ -197,7 +197,7 @@ EffectGeneratorUsageBF InvDataPeekClass::Get_Effect_Usage(int slot)
 TargetGeneratorSummaryBF InvDataPeekClass::Get_Effect_Targets(int slot)
 {
 	DeltaItemEffectContainer *di = (DeltaItemEffectContainer *)Get_Field(slot, 13);  // NAME 1 neutral: the field the aux lookup found (named by its type)
-	if (!di) return((TargetGeneratorSummaryBF)0);
+	if (!di) return(TARGET_SUMMARY_NONE);
 	return(di->Targets.Value);
 }
 
@@ -205,7 +205,7 @@ TargetGeneratorSummaryBF InvDataPeekClass::Get_Effect_Targets(int slot)
 GameActionValidityBitFlag InvDataPeekClass::Get_Effect_Validity(int slot)
 {
 	DeltaItemEffectContainer *di = (DeltaItemEffectContainer *)Get_Field(slot, 13);  // NAME 1 neutral: the field the aux lookup found (named by its type)
-	if (!di) return((GameActionValidityBitFlag)256);
+	if (!di) return(GAME_ACTION_VALIDITY_OTHER);
 	return(di->Validity.Value);
 }
 
@@ -254,7 +254,7 @@ DurationClass InvDataPeekClass::Get_Ready_Time(int slot)
 float InvDataPeekClass::Get_Target_Range(int slot) { return(Get_Field_Value(slot, 6, 0.0f)); }
 
 // 0x68A840
-ItemStateEnum InvDataPeekClass::Get_Item_State(int slot) { return(Get_Field_Value(slot, 7, (ItemStateEnum)0)); }
+ItemStateEnum InvDataPeekClass::Get_Item_State(int slot) { return(Get_Field_Value(slot, 7, ITEM_STATE_NONE)); }
 
 
 

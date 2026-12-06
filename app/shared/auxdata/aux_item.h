@@ -52,7 +52,7 @@ inline DeltaItemEffectContainer::DeltaItemEffectContainer(const char *name) :  /
 	Range("Range"),
 	Usage("Usage"),
 	Targets("Targets"),
-	Validity("Validity", (GameActionValidityBitFlag)256)
+	Validity("Validity", GAME_ACTION_VALIDITY_OTHER)
 {
 	Add(&Range);
 	Add(&Usage);

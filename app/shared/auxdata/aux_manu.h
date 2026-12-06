@@ -28,7 +28,7 @@ public:
 	ItemSubcategoryData(const char *name) :  // NAME 5 thunk A [name 2]
 		DeltaContainer(name),
 		Name("Name", ""),
-		ID("ID", (UnknownB0122CEnum)-1),
+		ID("ID", MFG_SUBCATEGORY_NONE),
 		Visible("Visible")
 	{
 		Add(&Name);
@@ -145,10 +145,10 @@ KnownFormulaData::KnownFormulaData(const char *name) :
 inline ManufacturingLabAuxData::ManufacturingLabAuxData(int unknown) :  // NAME 5 thunk A [unknown 2]
 	AuxDataClass(unknown, "ManufacturingLab"),
 	Name("Name", "Manufacturing Lab"),
-	Mode("Mode", (UnknownB013ECEnum)1),
+	Mode("Mode", MODE_MANUFACTURE),
 	Validity("Validity"),
 	FailureMessage("FailureMessage", ""),
-	Difficulty("Difficulty", (UnknownB0133CEnum)6),
+	Difficulty("Difficulty", MANUFACTURING_DIFFICULTY_IMPOSSIBLE),
 	ManufactureTarget("ManufactureTarget", 2),
 	ManufactureComponents("ManufactureComponents", 6),
 	ManufactureOverride("ManufactureOverride", 1),
@@ -157,7 +157,7 @@ inline ManufacturingLabAuxData::ManufacturingLabAuxData(int unknown) :  // NAME 
 	PrimaryCategories("PrimaryCategories", 2),
 	KnownFormula("KnownFormula", 500),
 	PreviousAttempts("PreviousAttempts", 15),
-	CurrentItemCategory("CurrentItemCategory", (UnknownB0122CEnum)-1),
+	CurrentItemCategory("CurrentItemCategory", MFG_SUBCATEGORY_NONE),
 	SuccessProbability("SuccessProbability", 1.0f),
 	CriticalSuccessProbability("CriticalSuccessProbability"),
 	ExpectedQuality("ExpectedQuality", 1.0f),

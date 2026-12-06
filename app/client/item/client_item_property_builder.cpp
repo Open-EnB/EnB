@@ -737,10 +737,10 @@ void ClientItemPropertyBuilderClass::Build_Attribute_Properties(UIItemExaminatio
 			G_ASSERT(mode_flags != MODE_NONE_BF);
 			if (mode_flags != MODE_NONE_BF) {
 				std::vector<std::string> modes;
-				if (mode_flags & 1) modes.push_back("Manufacturing");
-				if (mode_flags & 2) modes.push_back("Analyze");
-				if (mode_flags & 4) modes.push_back("Dismantle");
-				if (mode_flags & 8) modes.push_back("Refining");
+				if (mode_flags & MODE_MANUFACTURE_BF) modes.push_back("Manufacturing");
+				if (mode_flags & MODE_ANALYZE_BF) modes.push_back("Analyze");
+				if (mode_flags & MODE_DISMANTLE_BF) modes.push_back("Dismantle");
+				if (mode_flags & MODE_REFINING_BF) modes.push_back("Refining");
 				std::string text = String_Join(modes, ", ");
 				RefCountPtr<ClientItemPropertyClass> property = ClientItemPropertyAttributeStringClass::Create(6, "Mode", "", "Which activities this Override item benefits", 0, text);
 				RefCountPtr<const ClientItemPropertyClass> route = property; router.Route(route);
