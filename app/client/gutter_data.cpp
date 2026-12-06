@@ -25,16 +25,6 @@
 #include "..\input\input.h"
 const char *Get_Icon_Name(ClientObjectClass *co);		// 0x7B6A00
 #include "..\shared\auth_product.h"
-inline void GutterDataClass::Remove_Labels()
-{
-	if (NameLabel && NameLabel->Peek_Scene()) {
-		NameLabel->Remove();
-	}
-	if (GuildLabel && GuildLabel->Peek_Scene()) {
-		GuildLabel->Remove();
-	}
-}
-
 // @0x7B4F30
 GutterDataClass::GutterDataClass(ClientObjectClass *co) :
 	RadarIconDataClass(co, "gutter_icon"),
@@ -44,6 +34,16 @@ GutterDataClass::GutterDataClass(ClientObjectClass *co) :
 	ClickIndicator(NULL)
 {
 	RefCountPtr<TextureClass> icon = Create_NEW(WW3DAssetManager::Get_Instance()->Get_Texture(Get_Icon_Name(co), MIP_LEVELS_1, WW3D_FORMAT_UNKNOWN, true));
+
+
+
+
+
+
+
+
+
+
 
 
 
@@ -170,7 +170,12 @@ bool GutterDataClass::Add_To_Scene(const RefCountPtr<SimpleSceneClass> &scene)
 // @0x7B5A60
 bool GutterDataClass::Remove_From_Scene()
 {
-	Remove_Labels();
+	if (NameLabel && NameLabel->Peek_Scene()) {
+		NameLabel->Remove();
+	}
+	if (GuildLabel && GuildLabel->Peek_Scene()) {
+		GuildLabel->Remove();
+	}
 	if (ClickIndicator) {
 		ClickIndicator->Remove_From_Scene();
 	}
@@ -181,11 +186,6 @@ bool GutterDataClass::Remove_From_Scene()
 RefCountPtr<RenderObjClass> GutterDataClass::Get_Render_Obj()
 {
 	ClientObjectClass *co = Peek_Client_Object();
-
-
-
-
-
 
 
 
@@ -314,7 +314,12 @@ float GutterDataClass::Update(const Vector3 &pos, float size, bool on_screen, co
 // @0x7B5FF0
 void GutterDataClass::Hide()
 {
-	Remove_Labels();
+	if (NameLabel && NameLabel->Peek_Scene()) {
+		NameLabel->Remove();
+	}
+	if (GuildLabel && GuildLabel->Peek_Scene()) {
+		GuildLabel->Remove();
+	}
 	Remove_From_Scene();
 }
 
@@ -326,11 +331,6 @@ bool GutterDataClass::Set_Click_Indicator(bool turn_on, UIViewClass *view)
 		ClickIndicator = NULL;
 	}
 	if (turn_on) {
-
-
-
-
-
 
 
 
@@ -398,7 +398,12 @@ void GutterDataClass::Set_Icon_Scale(float scale)
 	}
 }
 
-// NOT EXACT: register (ours spills rdata and holds old_horizontal in ebp; the client the reverse: 11 rows); attempts.py show 0x7B63C0
+static inline int Pick_Justify(int old_justify, float pos, int low, int high)	// NAME 2 builder [Pick_Justify, old_justify, pos, low, high]: a label side with hysteresis (stays low up to 0.6, moves to high past 0.4); 0x7B63C0 has the test three times
+{
+	if (old_justify == low) return((pos > 0.6) ? high : low);
+	return((pos > 0.4) ? high : low);
+}
+
 // @0x7B63C0
 void GutterDataClass::Update_Labels()
 {
@@ -409,17 +414,17 @@ void GutterDataClass::Update_Labels()
 	ClientObjectClass *rdata_co = rdata->Peek_Client_Object();
 
 
-
-
-
-
-
 	FAIL_IF(!rdata_co) return;
 	const Vector3 &color = Get_Color();
 	Update_Name_Label(rdata_co);
 	Update_Guild_Label(rdata_co);
 	if ((rdata->State != 1) && (rdata->State != 2) && ((rdata_co->Type != 1) || !OnScreen)) {
-		Remove_Labels();
+		if (NameLabel && NameLabel->Peek_Scene()) {
+			NameLabel->Remove();
+		}
+		if (GuildLabel && GuildLabel->Peek_Scene()) {
+			GuildLabel->Remove();
+		}
 		return;
 	}
 	if (rdata_co->MaskTimer > 0.0f) {
@@ -465,14 +470,7 @@ void GutterDataClass::Update_Labels()
 		Unknown_42ECF0(&label_pos.X, &label_pos.Y);
 		float mouse_height = mouse->Unknown20;
 		label_pos.X -= mouse->HotSpotX * 0.5f; label_pos.Y += mouse_height * 0.5f;
-		horizontal = 3;
-		if (old_horizontal == horizontal) {
-			if (label_pos.X > 0.6) {
-				horizontal = 4;
-			}
-		} else if (label_pos.X > 0.4) {
-			horizontal = 4;
-		}
+		horizontal = Pick_Justify(old_horizontal, label_pos.X, 3, 4);
 		vertical = 1;
 		Vector3 extent = cursor->Get_Bounding_Box().Extent;
 		offset_x = (horizontal == 4) ? -0.001f : extent.X;
@@ -491,22 +489,8 @@ void GutterDataClass::Update_Labels()
 			label_pos.Y = needed - 240.0f;
 		}
 	} else {
-		horizontal = 3;
-		if (old_horizontal == horizontal) {
-			if (Position.X > 0.6) {
-				horizontal = 4;
-			}
-		} else if (Position.X > 0.4) {
-			horizontal = 4;
-		}
-		vertical = 1;
-		if (old_vertical == vertical) {
-			if (Position.Y > 0.6) {
-				vertical = 2;
-			}
-		} else if (Position.Y > 0.4) {
-			vertical = 2;
-		}
+		horizontal = Pick_Justify(old_horizontal, Position.X, 3, 4);
+		vertical = Pick_Justify(old_vertical, Position.Y, 1, 2);
 		offset_x = -0.011f;
 		if (horizontal != 4) {
 			offset_x = 0.011f;
@@ -529,6 +513,22 @@ void GutterDataClass::Update_Labels()
 // @0x7B6A00
 const char *Get_Icon_Name(ClientObjectClass *co)
 {
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 

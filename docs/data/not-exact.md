@@ -7,7 +7,7 @@ comment. The function is the next signature after a comment at column 0, otherwi
 above the line (best effort: check the line). Regenerate with `python tools/re/notexact.py`;
 edit the comments in the code, not this file.
 
-179 entries in 101 files.
+178 entries in 100 files.
 
 | File:line | Function | Form | Comment |
 |---|---|---|---|
@@ -49,7 +49,6 @@ edit the comments in the code, not this file.
 | `app/client/galaxy_map_render.cpp:823` | `GalaxyMapRendererClass::Unknown_7A8B70` | marker | NOT EXACT: masked residue 39 rows (frame 0x64, the client 0x60), no dead code: the iterator loops are for loops (the system render released before Next), the sector remove branch continues, the Attach_To_System result is a named bool (one named result gives the budget the 7 dead sums gave, removed under D302), the gate's item a named local; left: the insert's converting constructor (inline in the ... |
 | `app/client/galaxy_map_render.cpp:1699` | `GalaxyMapRenderGateClass::Unknown_7AD090` | marker | NOT EXACT: masked 51, frame 0x64 against the client's 0x68 (49 and 0x68 with a dead Peek_RObj() before line, removed under D302; attempts.py 0x7AD090); inline-budget (the client inlines name's ~RefCountPtr and so keeps the pointer in esi; ours calls it); the matrix (identity, Set_Translation, Rotate_Z(s, c)), the branch order and '!line' are the client's |
 | `app/client/galaxy_map_render.cpp:2019` | `GalaxyMapRenderGateClass::Get_Near_Sector` | mention | NOT EXACT (0x7A8B70 and others) is listed in docs/data/attempts.csv (inline budgets in the long members, 0x7A8B70 above all, and three order-only residues). GalaxyMapRenderGateClass's constructor 0x7AC870 stays out of line in its one caller, Create_Item<GalaxyMapRenderGateClass> 0x7B0E10 (`new T(data)`, non-null branch), without a pragma (BD5: identical object without it); Create_Item returns fals... |
-| `app/client/gutter_data.cpp:401` | `GutterDataClass::Update_Labels` | marker | NOT EXACT: register (ours spills rdata and holds old_horizontal in ebp; the client the reverse: 11 rows); attempts.py show 0x7B63C0 @0x7B63C0 |
 | `app/client/html/htmlview.cpp:469` | `HTMLViewer::Parse` | marker | NOT EXACT: 0x7710D0, register allocation (<li> / <body> add clamps, the <img> link count, the end loops, the <table> inset: each client form alone rotates block / fontheight / tagend from ebp / ebx / edi); budget and frame as the client's. DEAD in retail: nothing that runs in client.exe calls or references it (callcount run 2026-12-05); retail's /incremental link kept it, our client's link drops i... |
 | `app/client/html/htmlview.cpp:1331` | `HTMLViewer::Draw_Item` | marker | NOT EXACT: 0x7767A0, the text loop's setup loads are scheduled differently (the client holds item in esi before strlen). DEAD in retail: nothing that runs in client.exe calls or references it (callcount run 2026-12-05); retail's /incremental link kept it, our client's link drops it. |
 | `app/client/html/htmlview.cpp:1838` | `Get_Value` | mention | NOT EXACT: 0x7767A0 Draw_Item (its Text loop setup; one exit gives the late pushes); Hit_Test (its loop top) was too until it went exact; Render and Add_Text exact. |
