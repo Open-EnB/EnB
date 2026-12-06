@@ -176,8 +176,10 @@ def listing_flags(work):
 
 
 def rsp_text_of(cmd, work, srcs, listings=False):
-    """One cl response file: the flags, the object folder (and the listing folder), the sources."""
-    return '\r\n'.join(cmd + (listing_flags(work) if listings else []) + [f'/Fo"{work}\\obj\\\\"']
+    """One cl response file: the flags, the precompiled header's place (/YX only), the object folder (and the
+    listing folder), the sources."""
+    return '\r\n'.join(cmd + vc6.pch_options(cmd[0], work) + (listing_flags(work) if listings else [])
+                        + [f'/Fo"{work}\\obj\\\\"']
                         + [f'"{f}"' for f, _ in srcs]) + '\r\n'
 
 
