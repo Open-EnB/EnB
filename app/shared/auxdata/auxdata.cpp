@@ -25,7 +25,7 @@ unsigned int Get_Milliseconds()
 #include "policy.h"
 #include "unknown_changes.h"
 
-AuxDataClass::AuxDataClass(int unknown, const char *name) : DeltaContainer(name), Unknown9C(unknown)	// NAME 5 thunk A [unknown 1, name 2]
+AuxDataClass::AuxDataClass(int game_id, const char *name) : DeltaContainer(name), GameID(game_id)	// NAME 5 thunk A [game_id 2, name 2]
 {
 }
 
