@@ -14,7 +14,7 @@
 #include "wwmath.h"
 #include <math.h>
 #include "..\shared\g_assert.h"
-
+#include "robj2texture.h"	// Create_Projector_Render_Target
 
 static float	MIN_STATIC_SHADOW_COS_HALF_THETA		= cos(DEG_TO_RADF(10.0f)/2.0f);	// angle to allow shadow tex re-use
 

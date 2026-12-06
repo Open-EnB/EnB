@@ -18,7 +18,7 @@
 
 #include "pk.h"
 
-char *Sector_Type_To_String(int sector_type);	// 0x84A3B0 (app/common/sector_types.h; declared here too: pk_classes.h is pad-sensitive)  // NAME 3 agree qwen+sonnet; was Sector_Type_Name: what it returns
+
 
 // opcode 78 (0x004E, STARBASE_REQUEST): vtable 0xB0B868, constructor 0x8A2DF0, 0x18 bytes
 class StarbaseReqPacketClass : public VirtualPacketClass  // NAME 5: thunk order A, binary.md 5.11

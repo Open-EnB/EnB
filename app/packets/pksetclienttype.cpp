@@ -1,7 +1,7 @@
 // Earth & Beyond client (reconstruction): app\packets\pksetclienttype.cpp. Notes at the end of the file.
 #include "pksetclienttype.h"
 #include <stdio.h>
-
+#include "..\common\sector_types.h"	// Sector_Type_To_String
 SetClientTypePacketClass::SetClientTypePacketClass(int type) :
 	Type(type)
 {

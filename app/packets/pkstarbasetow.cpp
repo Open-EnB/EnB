@@ -1,7 +1,7 @@
 // Earth & Beyond client (reconstruction): app\packets\pkstarbasetow.cpp. Notes at the end of the file.
 #include "pkstarbasetow.h"
 #include <stdio.h>
-
+#include "..\common\sector_types.h"	// Sector_Type_To_String
 StarbaseReqPacketClass::StarbaseReqPacketClass(int player_id, unsigned char action, int starbase_id) :
 	PlayerID(player_id),
 	StarbaseID(starbase_id),

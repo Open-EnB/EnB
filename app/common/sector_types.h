@@ -24,7 +24,7 @@ enum SectorType {	// NAME 3 agree qwen+sonnet: the client's 'InvalidSectorType'
 
 bool String_To_Value(const char *buf, SectorType *s);	// 0x84A2A0: the type of a name (stricmp; FAIL_IF '!buf' l.36)  // NAME 2 builder: race.h's converters' names
 char *Value_To_String(char *buf, int size, SectorType s);	// 0x84A320: copies the type's name into buf (FAIL_IF '!buf' l.51)  // NAME 2 builder: race.h's converters' names
-char *Sector_Type_To_String(int s);							// 0x84A3B0: the type's name, 'InvalidSectorType' out of range (l.60; also declared by pksetclienttype.h / pkstarbasetow.h)  // NAME 3 agree qwen+sonnet; was Sector_Type_Name: what it returns
+char *Sector_Type_To_String(int s);							// 0x84A3B0: the type's name, 'InvalidSectorType' out of range (l.60)  // NAME 3 agree qwen+sonnet; was Sector_Type_Name: what it returns
 
 class UnknownSectorPairClass {	// NAME 1: neutral (D10): two words, constructed in sector_types.cpp (no caller in the client)
 public:

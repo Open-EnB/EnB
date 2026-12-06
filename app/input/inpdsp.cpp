@@ -2,7 +2,7 @@
 #include "inpdsp.h"
 #include <windows.h>
 #include "..\..\wwlib\ini.h"
-
+#include "inpkeys.h"	// the key names (0x42B610, 0x42B7E0)
 InputDispatcherClass::InputDispatcherClass()
 {
 }

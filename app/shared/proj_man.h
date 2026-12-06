@@ -38,9 +38,9 @@ class Matrix3D;
 class ProjectionManagerClass;
 class StaticShadowTexMgrClass;
 
-// The shadow render target maker the manager calls (0x498120, another file: DX8Wrapper::Create_Render_Target
-// in the first format the device supports)
-TextureClass * Create_Projector_Render_Target(int width,int height);	// NAME 2: Renegade's pscene_projectors.cpp helper
+
+
+
 
 /*
 ** ProjectionDefClass: how a caster's projector is set up (the asserts' "ProjectionDef"); only the members the
