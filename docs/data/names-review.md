@@ -9,9 +9,9 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 |---|---|---|---|
 | 5 | the client names it (a string, RTTI, an assert, `__FILE__`, the thunk order) | 3906 | 644 |
 | 4 | unused | 0 | 0 |
-| 3 | two models agree, and the name follows the conventions | 6094 | 0 |
-| 2 | one namer's description of what it is or does | 10632 | 3067 |
-| 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 17033 | 4602 |
+| 3 | two models agree, and the name follows the conventions | 6089 | 0 |
+| 2 | one namer's description of what it is or does | 10654 | 3067 |
+| 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 17034 | 4602 |
 
 ## For review (score 3 and below)
 
@@ -1314,9 +1314,9 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `LegoKnobClass` | `app/client/client_lego_impl.h:143` | neutral (D10), the client's 'knob' locals |
 | 1 | `LegoKnobClass` | `app/client/client_lego_impl.h:146` | neutral: a constructor, as its class |
 | 1 | `LegoKnobClass` | `app/client/client_lego_impl.h:147` | neutral: a destructor, as its class |
-| 1 | `LegoBoneMapClass` | `app/client/client_lego_impl.h:154` | neutral (D10), the client's 'BoneMap' member |
-| 1 | `LegoBoneMapClass` | `app/client/client_lego_impl.h:157` | neutral: a constructor, as its class |
-| 1 | `LegoBoneMapClass` | `app/client/client_lego_impl.h:158` | neutral: a destructor, as its class |
+| 1 | `LegoBoneMapClass` | `app/client/client_lego_impl.h:156` | neutral (D10), the client's 'BoneMap' member |
+| 1 | `LegoBoneMapClass` | `app/client/client_lego_impl.h:159` | neutral: a constructor, as its class |
+| 1 | `LegoBoneMapClass` | `app/client/client_lego_impl.h:160` | neutral: a destructor, as its class |
 | 1 | `Unknown_731FA0` | `app/client/client_lego_root.cpp:22` | untagged neutral name |
 | 1 | `Unknown_732690` | `app/client/client_lego_root.cpp:28` | untagged neutral name |
 | 1 | `Unknown_1C` | `app/client/client_lego_root.cpp:59` | untagged neutral name |
@@ -6735,59 +6735,59 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_75B170` | `app/client/sound_manager.cpp:79` | untagged neutral name |
 | 1 | `Unknown_75B2B0` | `app/client/sound_manager.cpp:88` | untagged neutral name |
 | 1 | `Unknown_75B320` | `app/client/sound_manager.cpp:97` | untagged neutral name |
-| 1 | `SoundManagerQueueEntryStruct` | `app/client/sound_manager.h:25` | neutral (D10) |
-| 1 | `name` | `app/client/sound_manager.h:38` | neutral: parameter of channel |
-| 1 | `Unknown_75AE30` | `app/client/sound_manager.h:38` | untagged neutral name |
-| 1 | `name` | `app/client/sound_manager.h:39` | neutral: parameter of channel |
-| 1 | `Unknown_75B0D0` | `app/client/sound_manager.h:39` | untagged neutral name |
-| 1 | `Unknown_75B170` | `app/client/sound_manager.h:40` | untagged neutral name |
-| 1 | `Unknown_75B2B0` | `app/client/sound_manager.h:41` | untagged neutral name |
-| 1 | `Unknown_75B320` | `app/client/sound_manager.h:42` | untagged neutral name |
+| 1 | `SoundManagerQueueEntryStruct` | `app/client/sound_manager.h:27` | neutral (D10) |
+| 1 | `name` | `app/client/sound_manager.h:41` | neutral: parameter of channel |
+| 1 | `Unknown_75AE30` | `app/client/sound_manager.h:41` | untagged neutral name |
+| 1 | `name` | `app/client/sound_manager.h:42` | neutral: parameter of channel |
+| 1 | `Unknown_75B0D0` | `app/client/sound_manager.h:42` | untagged neutral name |
+| 1 | `Unknown_75B170` | `app/client/sound_manager.h:43` | untagged neutral name |
+| 1 | `Unknown_75B2B0` | `app/client/sound_manager.h:44` | untagged neutral name |
+| 1 | `Unknown_75B320` | `app/client/sound_manager.h:45` | untagged neutral name |
 | 1 | `Unknown_764510` | `app/client/starbase_lights.cpp:22` | untagged neutral name |
 | 1 | `Unknown_764530` | `app/client/starbase_lights.cpp:28` | untagged neutral name |
 | 1 | `Unknown_764880` | `app/client/starbase_lights.cpp:74` | untagged neutral name |
 | 1 | `Unknown_764AB0` | `app/client/starbase_lights.cpp:99` | untagged neutral name |
 | 1 | `Unknown_764EA0` | `app/client/starbase_lights.cpp:154` | untagged neutral name |
 | 1 | `Unknown_764F60` | `app/client/starbase_lights.cpp:169` | untagged neutral name |
-| 1 | `Unknown_764530` | `app/client/starbase_lights.h:30` | untagged neutral name |
-| 1 | `a` | `app/client/starbase_lights.h:32` | neutral: parameter of Create_Light |
-| 1 | `b` | `app/client/starbase_lights.h:32` | neutral: parameter of Create_Light |
-| 1 | `c` | `app/client/starbase_lights.h:32` | neutral: parameter of Create_Light |
-| 1 | `index` | `app/client/starbase_lights.h:32` | neutral: parameter of Create_Light |
-| 1 | `a` | `app/client/starbase_lights.h:33` | neutral |
-| 1 | `b` | `app/client/starbase_lights.h:33` | neutral |
-| 1 | `c` | `app/client/starbase_lights.h:33` | neutral |
-| 1 | `index` | `app/client/starbase_lights.h:33` | neutral |
-| 1 | `light` | `app/client/starbase_lights.h:33` | neutral |
-| 1 | `Unknown_764880` | `app/client/starbase_lights.h:33` | untagged neutral name |
-| 1 | `a` | `app/client/starbase_lights.h:34` | neutral: parameter of Set_Light_Offset |
-| 1 | `b` | `app/client/starbase_lights.h:34` | neutral: parameter of Set_Light_Offset |
-| 1 | `c` | `app/client/starbase_lights.h:34` | neutral: parameter of Set_Light_Offset |
-| 1 | `index` | `app/client/starbase_lights.h:34` | neutral: parameter of Set_Light_Offset |
-| 1 | `point` | `app/client/starbase_lights.h:34` | neutral: parameter of Set_Light_Offset |
-| 1 | `a` | `app/client/starbase_lights.h:35` | neutral: parameter of Get_Ambient_Color |
-| 1 | `b` | `app/client/starbase_lights.h:35` | neutral: parameter of Get_Ambient_Color |
-| 1 | `c` | `app/client/starbase_lights.h:35` | neutral: parameter of Get_Ambient_Color |
-| 1 | `a` | `app/client/starbase_lights.h:36` | neutral: parameter of Set_Ambient_Color |
-| 1 | `b` | `app/client/starbase_lights.h:36` | neutral: parameter of Set_Ambient_Color |
-| 1 | `c` | `app/client/starbase_lights.h:36` | neutral: parameter of Set_Ambient_Color |
-| 1 | `color` | `app/client/starbase_lights.h:36` | neutral: parameter of Set_Ambient_Color |
-| 1 | `a` | `app/client/starbase_lights.h:37` | neutral |
-| 1 | `b` | `app/client/starbase_lights.h:37` | neutral |
-| 1 | `c` | `app/client/starbase_lights.h:37` | neutral |
-| 1 | `Unknown_764EA0` | `app/client/starbase_lights.h:37` | untagged neutral name |
-| 1 | `a` | `app/client/starbase_lights.h:38` | neutral |
-| 1 | `b` | `app/client/starbase_lights.h:38` | neutral |
-| 1 | `c` | `app/client/starbase_lights.h:38` | neutral |
-| 1 | `fill` | `app/client/starbase_lights.h:38` | neutral |
-| 1 | `Unknown_764F60` | `app/client/starbase_lights.h:38` | untagged neutral name |
-| 1 | `a` | `app/client/starbase_lights.h:39` | neutral (0x640D80's three values and the light) |
-| 1 | `b` | `app/client/starbase_lights.h:39` | neutral (0x640D80's three values and the light) |
-| 1 | `c` | `app/client/starbase_lights.h:39` | neutral (0x640D80's three values and the light) |
-| 1 | `index` | `app/client/starbase_lights.h:39` | neutral (0x640D80's three values and the light) |
-| 1 | `Unknown_764AB0` | `app/client/starbase_lights.h:39` | untagged neutral name |
-| 1 | `Unknown_764510` | `app/client/starbase_lights.h:44` | sets 0xBE82D0 |
-| 1 | `manager` | `app/client/starbase_lights.h:44` | neutral |
+| 1 | `Unknown_764530` | `app/client/starbase_lights.h:33` | untagged neutral name |
+| 1 | `a` | `app/client/starbase_lights.h:35` | neutral: parameter of Create_Light |
+| 1 | `b` | `app/client/starbase_lights.h:35` | neutral: parameter of Create_Light |
+| 1 | `c` | `app/client/starbase_lights.h:35` | neutral: parameter of Create_Light |
+| 1 | `index` | `app/client/starbase_lights.h:35` | neutral: parameter of Create_Light |
+| 1 | `a` | `app/client/starbase_lights.h:36` | neutral |
+| 1 | `b` | `app/client/starbase_lights.h:36` | neutral |
+| 1 | `c` | `app/client/starbase_lights.h:36` | neutral |
+| 1 | `index` | `app/client/starbase_lights.h:36` | neutral |
+| 1 | `light` | `app/client/starbase_lights.h:36` | neutral |
+| 1 | `Unknown_764880` | `app/client/starbase_lights.h:36` | untagged neutral name |
+| 1 | `a` | `app/client/starbase_lights.h:37` | neutral: parameter of Set_Light_Offset |
+| 1 | `b` | `app/client/starbase_lights.h:37` | neutral: parameter of Set_Light_Offset |
+| 1 | `c` | `app/client/starbase_lights.h:37` | neutral: parameter of Set_Light_Offset |
+| 1 | `index` | `app/client/starbase_lights.h:37` | neutral: parameter of Set_Light_Offset |
+| 1 | `point` | `app/client/starbase_lights.h:37` | neutral: parameter of Set_Light_Offset |
+| 1 | `a` | `app/client/starbase_lights.h:38` | neutral: parameter of Get_Ambient_Color |
+| 1 | `b` | `app/client/starbase_lights.h:38` | neutral: parameter of Get_Ambient_Color |
+| 1 | `c` | `app/client/starbase_lights.h:38` | neutral: parameter of Get_Ambient_Color |
+| 1 | `a` | `app/client/starbase_lights.h:39` | neutral: parameter of Set_Ambient_Color |
+| 1 | `b` | `app/client/starbase_lights.h:39` | neutral: parameter of Set_Ambient_Color |
+| 1 | `c` | `app/client/starbase_lights.h:39` | neutral: parameter of Set_Ambient_Color |
+| 1 | `color` | `app/client/starbase_lights.h:39` | neutral: parameter of Set_Ambient_Color |
+| 1 | `a` | `app/client/starbase_lights.h:40` | neutral |
+| 1 | `b` | `app/client/starbase_lights.h:40` | neutral |
+| 1 | `c` | `app/client/starbase_lights.h:40` | neutral |
+| 1 | `Unknown_764EA0` | `app/client/starbase_lights.h:40` | untagged neutral name |
+| 1 | `a` | `app/client/starbase_lights.h:41` | neutral |
+| 1 | `b` | `app/client/starbase_lights.h:41` | neutral |
+| 1 | `c` | `app/client/starbase_lights.h:41` | neutral |
+| 1 | `fill` | `app/client/starbase_lights.h:41` | neutral |
+| 1 | `Unknown_764F60` | `app/client/starbase_lights.h:41` | untagged neutral name |
+| 1 | `a` | `app/client/starbase_lights.h:42` | neutral (0x640D80's three values and the light) |
+| 1 | `b` | `app/client/starbase_lights.h:42` | neutral (0x640D80's three values and the light) |
+| 1 | `c` | `app/client/starbase_lights.h:42` | neutral (0x640D80's three values and the light) |
+| 1 | `index` | `app/client/starbase_lights.h:42` | neutral (0x640D80's three values and the light) |
+| 1 | `Unknown_764AB0` | `app/client/starbase_lights.h:42` | untagged neutral name |
+| 1 | `Unknown_764510` | `app/client/starbase_lights.h:47` | sets 0xBE82D0 |
+| 1 | `manager` | `app/client/starbase_lights.h:47` | neutral |
 | 1 | `Unknown_B9F38C` | `app/client/starmap_data.cpp:17` | neutral |
 | 1 | `Unknown_B9F390` | `app/client/starmap_data.cpp:18` | neutral |
 | 1 | `Unknown_7BF4C0` | `app/client/starmap_data.cpp:20` | untagged neutral name |
@@ -10689,6 +10689,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `RadioAdminInterface::Unknown_5E5290` | `app/client/ui_radio_admin.cpp:229` | neutral |
 | 1 | `Unknown224` | `app/client/ui_radio_admin.cpp:235` | untagged neutral name |
 | 1 | `RadioAdminInterface::Unknown_5E5360` | `app/client/ui_radio_admin.cpp:247` | neutral |
+| 1 | `Get_Unknown1138` | `app/client/ui_radio_admin.cpp:257` | untagged neutral name |
 | 1 | `Unknown24` | `app/client/ui_radio_admin.cpp:259` | untagged neutral name |
 | 1 | `Unknown_5682C0` | `app/client/ui_radio_admin.cpp:259` | untagged neutral name |
 | 1 | `Unknown14` | `app/client/ui_radio_admin.cpp:260` | untagged neutral name |
@@ -16241,7 +16242,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_462530` | `app/shared/projscen.cpp:230` | untagged neutral name |
 | 1 | `Unknown45DC80Class` | `app/shared/projscen.cpp:231` | untagged neutral name |
 | 1 | `Unknown2C` | `app/shared/px.cpp:280` | untagged neutral name |
-| 1 | `Unknown2C` | `app/shared/px.h:94` | only the constructor sets it |
+| 1 | `Unknown2C` | `app/shared/px.h:95` | only the constructor sets it |
 | 1 | `px_box_list.h` | `app/shared/px_box_list.h:12` | provisional header name (px_box_list.cpp's) |
 | 1 | `px_callback.h` | `app/shared/px_callback.h:11` | provisional header name (no string) |
 | 1 | `px_callback_accurate.h` | `app/shared/px_callback_accurate.h:13` | provisional header name (px_callback_accurate.cpp's) |
@@ -17088,8 +17089,12 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `musiccomponent.h` | `app/audio/musiccomponent.h:5` | musiccomponent.cpp is the client's; header name assumed |
 | 2 | `fade_in` | `app/audio/musiccomponent.h:13` | builder: parameter of MusicComponentClass |
 | 2 | `fade_out` | `app/audio/musiccomponent.h:13` | builder: parameter of MusicComponentClass |
-| 2 | `FadeIn` | `app/audio/musiccomponent.h:17` | the ini's FadeIn-NN |
-| 2 | `FadeOut` | `app/audio/musiccomponent.h:18` | the second time |
+| 2 | `Get_Theme_Name` | `app/audio/musiccomponent.h:16` | builder: the member (inline at its two readers) |
+| 2 | `Get_Fade_In` | `app/audio/musiccomponent.h:17` | builder: the member (inline: 0x437C30's budget shows both calls) |
+| 2 | `Get_Fade_Out` | `app/audio/musiccomponent.h:18` | builder: the member (inline) |
+| 2 | `FadeIn` | `app/audio/musiccomponent.h:21` | the ini's FadeIn-NN |
+| 2 | `FadeOut` | `app/audio/musiccomponent.h:22` | the second time |
+| 2 | `time` | `app/audio/musiclist.cpp:196` | builder |
 | 2 | `musiclist.h` | `app/audio/musiclist.h:5` | musiclist.cpp is the client's; header name assumed |
 | 2 | `ThemeType` | `app/audio/musiclist.h:22` | what it holds |
 | 2 | `Update` | `app/audio/musiclist.h:27` | what it does |
@@ -17568,6 +17573,10 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `Px` | `app/client/client.h:159` | builder: px.cpp's |
 | 2 | `PxProcess` | `app/client/client.h:160` | builder: px_process.cpp's |
 | 2 | `ObjectsChanged` | `app/client/client.h:201` | what it holds |
+| 2 | `knob` | `app/client/client_lego_impl.cpp:343` | builder |
+| 2 | `bone` | `app/client/client_lego_impl.cpp:695` | builder |
+| 2 | `bone` | `app/client/client_lego_impl.cpp:717` | builder |
+| 2 | `bone_index` | `app/client/client_lego_impl.cpp:748` | builder |
 | 2 | `hashtable` | `app/client/client_lego_impl.cpp:874` | builder: the SGI STL hashtable constructor's own names (libs/sgistl) |
 | 2 | `__n_buckets` | `app/client/client_lego_impl.cpp:874` | builder: the SGI STL hashtable constructor's own names (libs/sgistl) |
 | 2 | `client_lego_impl.h` | `app/client/client_lego_impl.h:21` | d24: header name assumed from the client's client_lego_impl.cpp |
@@ -17596,9 +17605,10 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `Transform` | `app/client/client_lego_impl.h:137` | what Get_Transform returns |
 | 2 | `bone_name` | `app/client/client_lego_impl.h:146` | builder: parameter of LegoKnobClass |
 | 2 | `bone_index` | `app/client/client_lego_impl.h:146` | builder: parameter of LegoKnobClass |
-| 2 | `asset_id` | `app/client/client_lego_impl.h:157` | builder: parameter of LegoBoneMapClass |
-| 2 | `bone_name` | `app/client/client_lego_impl.h:159` | builder: parameter of Find_Knob |
-| 2 | `Radius` | `app/client/client_lego_impl.h:162` | what it holds |
+| 2 | `Get_Bone_Index` | `app/client/client_lego_impl.h:149` | builder: what it returns |
+| 2 | `asset_id` | `app/client/client_lego_impl.h:159` | builder: parameter of LegoBoneMapClass |
+| 2 | `bone_name` | `app/client/client_lego_impl.h:161` | builder: parameter of Find_Knob |
+| 2 | `Radius` | `app/client/client_lego_impl.h:164` | what it holds |
 | 2 | `attachment` | `app/client/client_lego_root.cpp:109` | builder |
 | 2 | `client` | `app/client/client_lego_root.cpp:147` | builder |
 | 2 | `model` | `app/client/client_lego_root.cpp:149` | builder |
@@ -20733,13 +20743,15 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `GlobalZ` | `app/client/soptions.h:59` | builder: the INI entry 0x745080 writes |
 | 2 | `LastCameraMode` | `app/client/soptions.h:65` | what it holds |
 | 2 | `sound_manager.h` | `app/client/sound_manager.h:15` | builder: beside the client's sound_manager.cpp |
-| 2 | `Name` | `app/client/sound_manager.h:30` | what 0x75AE30 stores (nstrdup of its name) |
-| 2 | `SoundManagerClass` | `app/client/sound_manager.h:33` | d24: class-from-file (D24) for app\client\sound_manager.cpp |
-| 2 | `Queues` | `app/client/sound_manager.h:44` | what they hold |
-| 2 | `Sounds` | `app/client/sound_manager.h:45` | what they hold |
+| 2 | `Name` | `app/client/sound_manager.h:32` | what 0x75AE30 stores (nstrdup of its name) |
+| 2 | `SoundManagerClass` | `app/client/sound_manager.h:35` | d24: class-from-file (D24) for app\client\sound_manager.cpp |
+| 2 | `Get_Instance` | `app/client/sound_manager.h:40` | builder: option.h's and tutorial_manager.h's name |
+| 2 | `Queues` | `app/client/sound_manager.h:47` | what they hold |
+| 2 | `Sounds` | `app/client/sound_manager.h:48` | what they hold |
 | 2 | `splash.h` | `app/client/splash.h:15` | builder: after the class name 'Splash' (0x6A9E40's profile string) |
 | 2 | `starbase_lights.h` | `app/client/starbase_lights.h:16` | builder: its INI file's name |
-| 2 | `INI` | `app/client/starbase_lights.h:41` | env_map_manager.h's |
+| 2 | `Get_Instance` | `app/client/starbase_lights.h:31` | builder: option.h's and tutorial_manager.h's name |
+| 2 | `INI` | `app/client/starbase_lights.h:44` | env_map_manager.h's |
 | 2 | `SmallTextureSize` | `app/client/starmap_data.cpp:37` | what 0x7BEF50 uses it for |
 | 2 | `LargeTextureSize` | `app/client/starmap_data.cpp:38` | what 0x7BEF50 uses it for |
 | 2 | `PCIconSize` | `app/client/starmap_data.cpp:39` | what it holds |
@@ -22139,6 +22151,11 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `id` | `app/client/ui_ptrade.cpp:469` | builder: offered holds Unknown0E0.Amount, id the client's TradePartnerID, avatar holds sclient->AvatarID |
 | 2 | `avatar` | `app/client/ui_ptrade.cpp:469` | builder: offered holds Unknown0E0.Amount, id the client's TradePartnerID, avatar holds sclient->AvatarID |
 | 2 | `avatar` | `app/client/ui_ptrade.cpp:490` | builder: avatar holds Create_NEW(sclient->Get_Avatar_Object(the trade partner)) |
+| 2 | `packet` | `app/client/ui_radio_admin.cpp:257` | builder |
+| 2 | `packet` | `app/client/ui_radio_admin.cpp:266` | builder |
+| 2 | `packet` | `app/client/ui_radio_admin.cpp:275` | builder |
+| 2 | `packet` | `app/client/ui_radio_admin.cpp:284` | builder |
+| 2 | `packet` | `app/client/ui_radio_admin.cpp:293` | builder |
 | 2 | `client` | `app/client/ui_radio_admin.h:19` | builder: parameter of RadioAdminInterface |
 | 2 | `Activate` | `app/client/ui_radio_admin.h:22` | d24: override of the NAME 5 virtual |
 | 2 | `Process_Input` | `app/client/ui_radio_admin.h:25` | d24: override of the NAME 5 virtual |
@@ -22465,6 +22482,9 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `text` | `app/client/ui_starbase.cpp:3225` | builder: the second name text (+0x10) |
 | 2 | `group` | `app/client/ui_starbase.cpp:3357` | builder: the set GroupInfo field |
 | 2 | `ship_object` | `app/client/ui_starbase.cpp:3484` | builder: holds Client->Get_Ship() |
+| 2 | `light` | `app/client/ui_starbase.cpp:3529` | builder |
+| 2 | `color` | `app/client/ui_starbase.cpp:3536` | builder |
+| 2 | `fill` | `app/client/ui_starbase.cpp:3538` | builder |
 | 2 | `client` | `app/client/ui_starbase.cpp:3645` | builder |
 | 2 | `client` | `app/client/ui_starbase.cpp:3677` | builder: parameter of Unknown_Env_Maps |
 | 2 | `effect` | `app/client/ui_starbase.cpp:3820` | builder: the EffectClass its initialiser returns |
@@ -26666,21 +26686,24 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `Set_Self` | `app/shared/px.h:58` | builder: the dump's "Self" |
 | 2 | `Set_Test_Mask` | `app/shared/px.h:61` | builder: as above |
 | 2 | `Set_Corners` | `app/shared/px.h:62` | builder: PxList::Set_Corners |
-| 2 | `Wants` | `app/shared/px.h:64` | the filter every notification tests |
-| 2 | `Owner` | `app/shared/px.h:67` | the constructor's argument |
-| 2 | `High` | `app/shared/px.h:68` | 'new_high' |
-| 2 | `Low` | `app/shared/px.h:69` | 'new_low' |
-| 2 | `Self` | `app/shared/px.h:70` | builder: the dump's "Self" |
-| 2 | `Test` | `app/shared/px.h:71` | builder: the dump's "Test" |
-| 2 | `Mask` | `app/shared/px.h:72` | builder: the dump's "Mask" |
-| 2 | `PxList` | `app/shared/px.h:81` | builder: PxList is the client's (PxList::Insert) |
-| 2 | `Remove` | `app/shared/px.h:86` | Insert's opposite |
-| 2 | `Remove_All` | `app/shared/px.h:87` | what it does |
-| 2 | `Set_Self` | `app/shared/px.h:88` | builder: PxBox::Set_Self's |
-| 2 | `Set_Test_Mask` | `app/shared/px.h:89` | builder: as above |
-| 2 | `Dump` | `app/shared/px.h:91` | what it does |
-| 2 | `Is_Sorted` | `app/shared/px.h:92` | what it tests |
-| 2 | `Updating` | `app/shared/px.h:95` | what it marks |
+| 2 | `Get_Owner` | `app/shared/px.h:64` | builder: the member (inline at its eight readers: 0x44E470's budget shows the call) |
+| 2 | `Wants` | `app/shared/px.h:65` | the filter every notification tests |
+| 2 | `Owner` | `app/shared/px.h:68` | the constructor's argument |
+| 2 | `High` | `app/shared/px.h:69` | 'new_high' |
+| 2 | `Low` | `app/shared/px.h:70` | 'new_low' |
+| 2 | `Self` | `app/shared/px.h:71` | builder: the dump's "Self" |
+| 2 | `Test` | `app/shared/px.h:72` | builder: the dump's "Test" |
+| 2 | `Mask` | `app/shared/px.h:73` | builder: the dump's "Mask" |
+| 2 | `PxList` | `app/shared/px.h:82` | builder: PxList is the client's (PxList::Insert) |
+| 2 | `Remove` | `app/shared/px.h:87` | Insert's opposite |
+| 2 | `Remove_All` | `app/shared/px.h:88` | what it does |
+| 2 | `Set_Self` | `app/shared/px.h:89` | builder: PxBox::Set_Self's |
+| 2 | `Set_Test_Mask` | `app/shared/px.h:90` | builder: as above |
+| 2 | `Dump` | `app/shared/px.h:92` | what it does |
+| 2 | `Is_Sorted` | `app/shared/px.h:93` | what it tests |
+| 2 | `Updating` | `app/shared/px.h:96` | what it marks |
+| 2 | `owner` | `app/shared/px_box_list.cpp:94` | builder |
+| 2 | `owner` | `app/shared/px_box_list.cpp:109` | builder |
 | 2 | `owner` | `app/shared/px_box_list.h:27` | builder: parameter of PxBoxList |
 | 2 | `owner` | `app/shared/px_box_list.h:28` | as PxBox's |
 | 2 | `src` | `app/shared/px_box_list.h:28` | as PxBox's |
@@ -28096,10 +28119,10 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 3 | `Identifier` | `app/client/client_lego_impl.h:128` | agree qwen+sonnet: what it holds |
 | 3 | `AssetId` | `app/client/client_lego_impl.h:130` | agree qwen+sonnet: Init's asset_id (the client's assert 'asset_id < 0') |
 | 3 | `Scale` | `app/client/client_lego_impl.h:132` | agree qwen+sonnet: what Set_Scale sets |
-| 3 | `BoneName` | `app/client/client_lego_impl.h:149` | agree qwen+sonnet: what it holds |
-| 3 | `BoneIndex` | `app/client/client_lego_impl.h:150` | agree qwen+sonnet: what it holds |
-| 3 | `Find_Knob` | `app/client/client_lego_impl.h:159` | agree qwen+sonnet; was Get_Knob: what it returns |
-| 3 | `Knobs` | `app/client/client_lego_impl.h:161` | agree qwen+sonnet: what it holds |
+| 3 | `BoneName` | `app/client/client_lego_impl.h:151` | agree qwen+sonnet: what it holds |
+| 3 | `BoneIndex` | `app/client/client_lego_impl.h:152` | agree qwen+sonnet: what it holds |
+| 3 | `Find_Knob` | `app/client/client_lego_impl.h:161` | agree qwen+sonnet; was Get_Knob: what it returns |
+| 3 | `Knobs` | `app/client/client_lego_impl.h:163` | agree qwen+sonnet: what it holds |
 | 3 | `ClientLegoRootClass` | `app/client/client_lego_root.h:24` | agree qwen+sonnet: by convention (D24) from the client's client_lego_root.cpp |
 | 3 | `ClientLegoRootClass` | `app/client/client_lego_root.h:27` | agree qwen+sonnet |
 | 3 | `On_Aux_Data_Changed` | `app/client/client_lego_root.h:34` | agree qwen+sonnet; was Update: what it does |
@@ -29901,23 +29924,23 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 3 | `LandPolyBudget` | `app/client/soptions.h:56` | agree qwen+sonnet: the registry value's name |
 | 3 | `CurrentCameraMode` | `app/client/soptions.h:63` | agree qwen+sonnet; was CameraMode: the assert's 'cameramode' |
 | 3 | `TheSoundManager` | `app/client/sound_manager.cpp:132` | agree qwen+sonnet; was SoundManager: what it holds |
-| 3 | `channel` | `app/client/sound_manager.h:38` | agree qwen+sonnet: the assert's channel |
-| 3 | `channel` | `app/client/sound_manager.h:39` | agree qwen+sonnet: the assert's channel |
-| 3 | `channel` | `app/client/sound_manager.h:40` | agree qwen+sonnet: neutral |
-| 3 | `channel` | `app/client/sound_manager.h:41` | agree qwen+sonnet: neutral |
-| 3 | `TheSoundManager` | `app/client/sound_manager.h:48` | agree qwen+sonnet; was SoundManager: what it holds |
+| 3 | `TheSoundManager` | `app/client/sound_manager.h:22` | agree qwen+sonnet; was SoundManager: what it holds |
+| 3 | `channel` | `app/client/sound_manager.h:41` | agree qwen+sonnet: the assert's channel |
+| 3 | `channel` | `app/client/sound_manager.h:42` | agree qwen+sonnet: the assert's channel |
+| 3 | `channel` | `app/client/sound_manager.h:43` | agree qwen+sonnet: neutral |
+| 3 | `channel` | `app/client/sound_manager.h:44` | agree qwen+sonnet: neutral |
 | 3 | `type` | `app/client/splash.h:25` | agree qwen+sonnet: 0 / 2 an 'install%02da' model (2 adds 'demo-esrb01'), 1 'starmap%02da' |
 | 3 | `Camera` | `app/client/splash.h:29` | agree qwen+sonnet: a CameraClass (0x384 bytes) |
 | 3 | `Scene` | `app/client/splash.h:30` | agree qwen+sonnet: a SimpleSceneClass (0x98 bytes) |
 | 3 | `Model` | `app/client/splash.h:31` | agree qwen+sonnet: the asset manager's 'install%02da' / 'starmap%02da' |
 | 3 | `Rating` | `app/client/splash.h:32` | agree qwen+sonnet: 'demo-esrb01', a sub-object of Model (type 2) |
-| 3 | `StarbaseLightsManagerClass` | `app/client/starbase_lights.h:24` | agree qwen+sonnet; was Unknown_764480Class: neutral (D10) |
-| 3 | `Save_Lights` | `app/client/starbase_lights.h:31` | agree qwen+sonnet; was Unknown_764550 |
-| 3 | `Create_Light` | `app/client/starbase_lights.h:32` | agree qwen+sonnet; was Unknown_764570: neutral |
-| 3 | `Set_Light_Offset` | `app/client/starbase_lights.h:34` | agree qwen+sonnet; was Unknown_764C30: neutral |
-| 3 | `Get_Ambient_Color` | `app/client/starbase_lights.h:35` | agree qwen+sonnet; was Unknown_764CF0: neutral |
-| 3 | `Set_Ambient_Color` | `app/client/starbase_lights.h:36` | agree qwen+sonnet; was Unknown_764E20: neutral |
-| 3 | `TheStarbaseLightsManager` | `app/client/starbase_lights.h:45` | agree qwen+sonnet; was Unknown_BE82D0: neutral (D10) |
+| 3 | `TheStarbaseLightsManager` | `app/client/starbase_lights.h:24` | agree qwen+sonnet; was Unknown_BE82D0: neutral (D10) |
+| 3 | `StarbaseLightsManagerClass` | `app/client/starbase_lights.h:26` | agree qwen+sonnet; was Unknown_764480Class: neutral (D10) |
+| 3 | `Save_Lights` | `app/client/starbase_lights.h:34` | agree qwen+sonnet; was Unknown_764550 |
+| 3 | `Create_Light` | `app/client/starbase_lights.h:35` | agree qwen+sonnet; was Unknown_764570: neutral |
+| 3 | `Set_Light_Offset` | `app/client/starbase_lights.h:37` | agree qwen+sonnet; was Unknown_764C30: neutral |
+| 3 | `Get_Ambient_Color` | `app/client/starbase_lights.h:38` | agree qwen+sonnet; was Unknown_764CF0: neutral |
+| 3 | `Set_Ambient_Color` | `app/client/starbase_lights.h:39` | agree qwen+sonnet; was Unknown_764E20: neutral |
 | 3 | `Get_Position` | `app/client/starmap_data.h:38` | agree qwen+sonnet: the icon's position |
 | 3 | `LastPosition` | `app/client/starmap_data.h:40` | agree qwen+sonnet; was WorldPosition: what it holds |
 | 3 | `Texture` | `app/client/starmap_data.h:42` | agree qwen+sonnet: what it holds |
@@ -31222,11 +31245,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 3 | `chat` | `app/client/ui_radio_admin.cpp:234` | agree qwen+sonnet: neutral (D10) |
 | 3 | `sclient` | `app/client/ui_radio_admin.cpp:252` | agree qwen+sonnet: neutral (D10) |
 | 3 | `chat` | `app/client/ui_radio_admin.cpp:253` | agree qwen+sonnet: neutral (D10) |
-| 3 | `id` | `app/client/ui_radio_admin.cpp:257` | agree qwen+sonnet: neutral (D10) |
-| 3 | `id` | `app/client/ui_radio_admin.cpp:266` | agree qwen+sonnet: neutral (D10) |
-| 3 | `id` | `app/client/ui_radio_admin.cpp:275` | agree qwen+sonnet: neutral (D10) |
-| 3 | `id` | `app/client/ui_radio_admin.cpp:284` | agree qwen+sonnet: neutral (D10) |
-| 3 | `id` | `app/client/ui_radio_admin.cpp:293` | agree qwen+sonnet: neutral (D10) |
 | 3 | `sclient` | `app/client/ui_radio_admin.cpp:329` | agree qwen+sonnet: neutral (D10) |
 | 3 | `chat` | `app/client/ui_radio_admin.cpp:330` | agree qwen+sonnet: neutral (D10) |
 | 3 | `id` | `app/client/ui_radio_admin.cpp:331` | agree qwen+sonnet: neutral (D10) |
