@@ -10,8 +10,8 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 5 | the client names it (a string, RTTI, an assert, `__FILE__`, the thunk order) | 3819 | 646 |
 | 4 | unused | 0 | 0 |
 | 3 | two models agree, and the name follows the conventions | 6101 | 0 |
-| 2 | one namer's description of what it is or does | 10121 | 3075 |
-| 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 17081 | 4616 |
+| 2 | one namer's description of what it is or does | 10151 | 3074 |
+| 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 17075 | 4630 |
 
 ## For review (score 3 and below)
 
@@ -2990,14 +2990,11 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_7A5470` | `app/client/galaxy_map_render.cpp:1248` | untagged neutral name |
 | 1 | `Unknown_7B3440` | `app/client/galaxy_map_render.cpp:1266` | untagged neutral name |
 | 1 | `Unknown_7B3700` | `app/client/galaxy_map_render.cpp:1307` | untagged neutral name |
-| 1 | `Unknown24` | `app/client/galaxy_map_render.cpp:1317` | untagged neutral name |
 | 1 | `Unknown450` | `app/client/galaxy_map_render.cpp:1351` | untagged neutral name |
 | 1 | `Unknown_6D88F0` | `app/client/galaxy_map_render.cpp:1352` | untagged neutral name |
 | 1 | `Unknown_7A54F0` | `app/client/galaxy_map_render.cpp:1410` | untagged neutral name |
 | 1 | `Unknown_7AD090` | `app/client/galaxy_map_render.cpp:1523` | untagged neutral name |
 | 1 | `Unknown_6CE7D0` | `app/client/galaxy_map_render.cpp:1565` | untagged neutral name |
-| 1 | `Unknown0C` | `app/client/galaxy_map_render.cpp:1600` | untagged neutral name |
-| 1 | `Unknown10` | `app/client/galaxy_map_render.cpp:1603` | untagged neutral name |
 | 1 | `Unknown_7B3F00` | `app/client/galaxy_map_render.cpp:1689` | untagged neutral name |
 | 1 | `Unknown_7ADF80` | `app/client/galaxy_map_render.cpp:1930` | what it computes |
 | 1 | `GalaxyMapRenderItemClass` | `app/client/galaxy_map_render.h:66` | what it is |
@@ -3065,7 +3062,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown14` | `app/client/galaxy_map_render.h:343` | untagged neutral name |
 | 1 | `Unknown1C` | `app/client/galaxy_map_render.h:344` | untagged neutral name |
 | 1 | `Version` | `app/client/galaxy_map_render.h:345` | GalaxyMapClient's Version, last seen |
-| 1 | `Get_Unknown3C` | `app/client/galaxy_map_robj.cpp:59` | untagged neutral name |
 | 1 | `Unknown450` | `app/client/galaxy_map_robj.cpp:71` | untagged neutral name |
 | 1 | `Unknown_7B3770` | `app/client/galaxy_map_robj.cpp:87` | untagged neutral name |
 | 1 | `Unknown_7B3C60` | `app/client/galaxy_map_robj.cpp:99` | untagged neutral name |
@@ -13950,62 +13946,60 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown835C80Class` | `app/common/faction_and_reputation.h:103` | neutral (D10) |
 | 1 | `Get_Reaction` | `app/common/faction_and_reputation.h:108` | what it does |
 | 1 | `Limit` | `app/common/faction_and_reputation.h:110` | what it holds |
-| 1 | `Unknown3C` | `app/common/galaxy_map.cpp:260` | untagged neutral name |
-| 1 | `unknown20` | `app/common/galaxy_map.cpp:265` | untagged neutral name |
-| 1 | `unknown2c` | `app/common/galaxy_map.cpp:265` | untagged neutral name |
-| 1 | `unknown38` | `app/common/galaxy_map.cpp:265` | untagged neutral name |
-| 1 | `unknown3c` | `app/common/galaxy_map.cpp:265` | untagged neutral name |
-| 1 | `Unknown10` | `app/common/galaxy_map.cpp:310` | untagged neutral name |
-| 1 | `Unknown24` | `app/common/galaxy_map.cpp:311` | untagged neutral name |
-| 1 | `unknown10` | `app/common/galaxy_map.cpp:316` | untagged neutral name |
-| 1 | `unknown24` | `app/common/galaxy_map.cpp:316` | untagged neutral name |
-| 1 | `unknown28` | `app/common/galaxy_map.cpp:316` | untagged neutral name |
-| 1 | `Unknown0C` | `app/common/galaxy_map.cpp:357` | untagged neutral name |
 | 1 | `Unknown14` | `app/common/galaxy_map.cpp:359` | untagged neutral name |
-| 1 | `unknown0c` | `app/common/galaxy_map.cpp:364` | untagged neutral name |
 | 1 | `unknown14` | `app/common/galaxy_map.cpp:364` | untagged neutral name |
+| 1 | `Unknown10` | `app/common/galaxy_map.cpp:396` | untagged neutral name |
+| 1 | `unknown10` | `app/common/galaxy_map.cpp:401` | untagged neutral name |
+| 1 | `unknown24` | `app/common/galaxy_map.cpp:401` | untagged neutral name |
+| 1 | `Unknown24` | `app/common/galaxy_map.cpp:406` | untagged neutral name |
+| 1 | `space` | `app/common/galaxy_map.h:49` | neutral: what tells it from 6 not found |
 | 1 | `Get_Type` | `app/common/galaxy_map.h:163` | what it returns (the system's 5) |
-| 1 | `Get_Unknown3C` | `app/common/galaxy_map.h:198` | neutral (D10) |
-| 1 | `Unknown3C` | `app/common/galaxy_map.h:198` | untagged neutral name |
-| 1 | `Set` | `app/common/galaxy_map.h:200` | stores the members Read carries |
-| 1 | `hash_id` | `app/common/galaxy_map.h:200` | stores the members Read carries |
-| 1 | `name` | `app/common/galaxy_map.h:200` | stores the members Read carries |
-| 1 | `unknown20` | `app/common/galaxy_map.h:200` | untagged neutral name |
-| 1 | `unknown2c` | `app/common/galaxy_map.h:200` | untagged neutral name |
-| 1 | `unknown38` | `app/common/galaxy_map.h:200` | untagged neutral name |
-| 1 | `unknown3c` | `app/common/galaxy_map.h:200` | untagged neutral name |
-| 1 | `Name` | `app/common/galaxy_map.h:204` | a string on the wire (Read_String) |
-| 1 | `Unknown24` | `app/common/galaxy_map.h:216` | untagged neutral name |
-| 1 | `Unknown10` | `app/common/galaxy_map.h:221` | untagged neutral name |
-| 1 | `Set` | `app/common/galaxy_map.h:222` | as the system's |
-| 1 | `hash_id` | `app/common/galaxy_map.h:222` | as the system's |
-| 1 | `name` | `app/common/galaxy_map.h:222` | as the system's |
-| 1 | `unknown10` | `app/common/galaxy_map.h:222` | untagged neutral name |
-| 1 | `unknown24` | `app/common/galaxy_map.h:222` | untagged neutral name |
-| 1 | `unknown28` | `app/common/galaxy_map.h:222` | untagged neutral name |
-| 1 | `Name` | `app/common/galaxy_map.h:227` | a string on the wire, as the system's |
-| 1 | `Set` | `app/common/galaxy_map.h:243` | as the system's |
-| 1 | `unknown0c` | `app/common/galaxy_map.h:243` | untagged neutral name |
-| 1 | `unknown14` | `app/common/galaxy_map.h:243` | untagged neutral name |
-| 1 | `Unknown0C` | `app/common/galaxy_map.h:246` | untagged neutral name |
-| 1 | `Unknown14` | `app/common/galaxy_map.h:248` | untagged neutral name |
-| 1 | `Set` | `app/common/galaxy_map.h:262` | as the system's |
-| 1 | `hash_id` | `app/common/galaxy_map.h:262` | as the system's |
-| 1 | `name` | `app/common/galaxy_map.h:262` | as the system's |
-| 1 | `Name` | `app/common/galaxy_map.h:267` | a string on the wire, as the system's |
-| 1 | `Clear` | `app/common/galaxy_map.h:277` | empties AllData and the four maps |
-| 1 | `map` | `app/common/galaxy_map.h:306` | neutral: parameter of GalaxyMapSystemIteratorClass |
-| 1 | `It` | `app/common/galaxy_map.h:312` | the position |
-| 1 | `Current` | `app/common/galaxy_map.h:313` | the entry at It, NULL at the end |
-| 1 | `map` | `app/common/galaxy_map.h:320` | neutral: parameter of GalaxyMapSectorIteratorClass |
-| 1 | `It` | `app/common/galaxy_map.h:326` | the position |
-| 1 | `Current` | `app/common/galaxy_map.h:327` | the entry at It, NULL at the end |
-| 1 | `map` | `app/common/galaxy_map.h:334` | neutral: parameter of GalaxyMapGateIteratorClass |
-| 1 | `It` | `app/common/galaxy_map.h:340` | the position |
-| 1 | `Current` | `app/common/galaxy_map.h:341` | the entry at It, NULL at the end |
-| 1 | `map` | `app/common/galaxy_map.h:348` | neutral: parameter of GalaxyMapStarbaseIteratorClass |
-| 1 | `It` | `app/common/galaxy_map.h:354` | the position |
-| 1 | `Current` | `app/common/galaxy_map.h:355` | the entry at It, NULL at the end |
+| 1 | `Get_Type` | `app/common/galaxy_map.h:201` | the base's |
+| 1 | `Set` | `app/common/galaxy_map.h:208` | stores the members Read carries |
+| 1 | `hash_id` | `app/common/galaxy_map.h:208` | stores the members Read carries |
+| 1 | `name` | `app/common/galaxy_map.h:208` | stores the members Read carries |
+| 1 | `color` | `app/common/galaxy_map.h:208` | stores the members Read carries |
+| 1 | `position` | `app/common/galaxy_map.h:208` | stores the members Read carries |
+| 1 | `scale` | `app/common/galaxy_map.h:208` | stores the members Read carries |
+| 1 | `name_placement` | `app/common/galaxy_map.h:208` | stores the members Read carries |
+| 1 | `Name` | `app/common/galaxy_map.h:212` | a string on the wire (Read_String) |
+| 1 | `Get_Type` | `app/common/galaxy_map.h:224` | the base's |
+| 1 | `Set` | `app/common/galaxy_map.h:230` | as the system's |
+| 1 | `hash_id` | `app/common/galaxy_map.h:230` | as the system's |
+| 1 | `system_id` | `app/common/galaxy_map.h:230` | as the system's |
+| 1 | `name` | `app/common/galaxy_map.h:230` | as the system's |
+| 1 | `type` | `app/common/galaxy_map.h:230` | as the system's |
+| 1 | `position` | `app/common/galaxy_map.h:230` | as the system's |
+| 1 | `unused` | `app/common/galaxy_map.h:230` | as the system's |
+| 1 | `Name` | `app/common/galaxy_map.h:235` | a string on the wire, as the system's |
+| 1 | `Get_Type` | `app/common/galaxy_map.h:245` | the base's |
+| 1 | `Set` | `app/common/galaxy_map.h:253` | as the system's |
+| 1 | `from_sector_id` | `app/common/galaxy_map.h:253` | as the system's |
+| 1 | `to_sector_id` | `app/common/galaxy_map.h:253` | as the system's |
+| 1 | `unknown14` | `app/common/galaxy_map.h:253` | as the system's |
+| 1 | `Unknown14` | `app/common/galaxy_map.h:258` | untagged neutral name |
+| 1 | `Get_Type` | `app/common/galaxy_map.h:266` | the base's |
+| 1 | `Set` | `app/common/galaxy_map.h:272` | as the system's |
+| 1 | `hash_id` | `app/common/galaxy_map.h:272` | as the system's |
+| 1 | `name` | `app/common/galaxy_map.h:272` | as the system's |
+| 1 | `unknown10` | `app/common/galaxy_map.h:272` | untagged neutral name |
+| 1 | `unknown24` | `app/common/galaxy_map.h:272` | untagged neutral name |
+| 1 | `Unknown10` | `app/common/galaxy_map.h:276` | untagged neutral name |
+| 1 | `Name` | `app/common/galaxy_map.h:277` | a string on the wire, as the system's |
+| 1 | `Unknown24` | `app/common/galaxy_map.h:278` | untagged neutral name |
+| 1 | `Clear` | `app/common/galaxy_map.h:287` | empties AllData and the four maps |
+| 1 | `map` | `app/common/galaxy_map.h:316` | neutral: parameter of GalaxyMapSystemIteratorClass |
+| 1 | `It` | `app/common/galaxy_map.h:322` | the position |
+| 1 | `Current` | `app/common/galaxy_map.h:323` | the entry at It, NULL at the end |
+| 1 | `map` | `app/common/galaxy_map.h:330` | neutral: parameter of GalaxyMapSectorIteratorClass |
+| 1 | `It` | `app/common/galaxy_map.h:336` | the position |
+| 1 | `Current` | `app/common/galaxy_map.h:337` | the entry at It, NULL at the end |
+| 1 | `map` | `app/common/galaxy_map.h:344` | neutral: parameter of GalaxyMapGateIteratorClass |
+| 1 | `It` | `app/common/galaxy_map.h:350` | the position |
+| 1 | `Current` | `app/common/galaxy_map.h:351` | the entry at It, NULL at the end |
+| 1 | `map` | `app/common/galaxy_map.h:358` | neutral: parameter of GalaxyMapStarbaseIteratorClass |
+| 1 | `It` | `app/common/galaxy_map.h:364` | the position |
+| 1 | `Current` | `app/common/galaxy_map.h:365` | the entry at It, NULL at the end |
 | 1 | `result` | `app/common/game_action_validity.cpp:45` | neutral |
 | 1 | `GameActionValiditySeparator` | `app/common/game_action_validity.cpp:55` | what it is |
 | 1 | `GameActionValidityNameStruct` | `app/common/game_action_validity.cpp:58` | what it is |
@@ -14091,7 +14085,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `MemoryServerClass` | `app/common/memconn.h:71` | describes what it is |
 | 1 | `MemoryListenerClass` | `app/common/memconn.h:78` | describes what it is |
 | 1 | `MemoryConnectionFactoryClass` | `app/common/memconn.h:97` | describes what it is |
-| 1 | `NetworkINIClass` | `app/common/network_ini.h:11` | describes what it is (interim holder, D137) |
+| 1 | `NetworkINIClass` | `app/common/network_ini.h:10` | describes what it is (interim holder, D137) |
 | 1 | `OptionChoiceStruct` | `app/common/optdlg.cpp:19` | neutral (D10) |
 | 1 | `Display` | `app/common/optdlg.cpp:21` | neutral |
 | 1 | `Value` | `app/common/optdlg.cpp:22` | neutral |
@@ -18677,6 +18671,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `Grid` | `app/client/galaxy_map_pip.h:75` | builder: the FAIL_IF's |
 | 2 | `attached` | `app/client/galaxy_map_render.cpp:894` | builder |
 | 2 | `item` | `app/client/galaxy_map_render.cpp:909` | builder |
+| 2 | `pos` | `app/client/galaxy_map_render.cpp:1410` | builder |
 | 2 | `line` | `app/client/galaxy_map_render.cpp:1707` | builder: the gate's line render object |
 | 2 | `color` | `app/client/galaxy_map_render.cpp:1731` | builder |
 | 2 | `color` | `app/client/galaxy_map_render.cpp:1731` | builder: parameter of color |
@@ -22830,8 +22825,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `IsExternal` | `app/common/circbuff.h:42` | what it means |
 | 2 | `color_common.h` | `app/common/color_common.h:16` | d24: header name assumed from the client's color_common.cpp |
 | 2 | `Local_IP` | `app/common/connect.cpp:40` | what it holds |
-| 2 | `Is_Local` | `app/common/connect.cpp:42` | what it does |
-| 2 | `Get_Local_IP` | `app/common/connect.cpp:249` | what it does |
+| 2 | `Get_Local_IP` | `app/common/connect.cpp:241` | what it does |
 | 2 | `packet` | `app/common/connect.cpp:415` | builder |
 | 2 | `packet` | `app/common/connect.cpp:468` | builder |
 | 2 | `packet` | `app/common/connect.cpp:618` | builder |
@@ -22882,6 +22876,9 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `Is_Managed` | `app/common/connect.h:191` | what it does |
 | 2 | `Name` | `app/common/connect.h:198` | what it holds |
 | 2 | `Create_Connection_Manager` | `app/common/connect.h:207` | what it does |
+| 2 | `Get_Local_IP` | `app/common/connect.h:211` | builder: what it does |
+| 2 | `Is_Local` | `app/common/connect.h:213` | builder: what it does |
+| 2 | `name` | `app/common/connect.h:213` | builder: parameter of Is_Local |
 | 2 | `packet` | `app/common/dbgconn.cpp:76` | builder |
 | 2 | `packet` | `app/common/dbgconn.cpp:174` | builder |
 | 2 | `Record_Sent` | `app/common/dbgconn.cpp:210` | what it does |
@@ -22960,6 +22957,18 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `Joining` | `app/common/faction_and_reputation.h:39` | the client's text |
 | 2 | `InFormation` | `app/common/faction_and_reputation.h:40` | the client's text |
 | 2 | `Leader` | `app/common/faction_and_reputation.h:41` | the client's text |
+| 2 | `GalaxyMapMessageType` | `app/common/galaxy_map.h:36` | builder: what it holds |
+| 2 | `GALAXY_MAP_REQUEST_DATA` | `app/common/galaxy_map.h:38` | builder: what 0x7A4C50 sends |
+| 2 | `switched` | `app/common/galaxy_map.h:39` | builder: what sends it |
+| 2 | `remove` | `app/common/galaxy_map.h:40` | builder: its handler Remove_Data |
+| 2 | `bits` | `app/common/galaxy_map.h:41` | builder: what it carries |
+| 2 | `size` | `app/common/galaxy_map.h:42` | builder: what it carries |
+| 2 | `GALAXY_MAP_SYSTEM` | `app/common/galaxy_map.h:43` | builder: the system's Get_Type |
+| 2 | `space` | `app/common/galaxy_map.h:44` | builder: what it draws |
+| 2 | `planet` | `app/common/galaxy_map.h:45` | builder: what carries it; the client's sector type name 'SectorPlanet' |
+| 2 | `giant` | `app/common/galaxy_map.h:46` | builder: as GALAXY_MAP_PLANET ('SectorGasGiant') |
+| 2 | `GALAXY_MAP_GATE` | `app/common/galaxy_map.h:47` | builder: the gate's Get_Type |
+| 2 | `it` | `app/common/galaxy_map.h:48` | builder: the starbase's Get_Type |
 | 2 | `GalaxyMapDataClass` | `app/common/galaxy_map.h:153` | the map's 'AllData' (galaxy_map.h's asserts) holds them |
 | 2 | `NOT_IN_GALAXY_MAP` | `app/common/galaxy_map.h:156` | builder: the asserts' 'GalaxyMapID != NOT_IN_GALAXY_MAP' |
 | 2 | `Read` | `app/common/galaxy_map.h:164` | LinearBuffer::Read of GalaxyMapID |
@@ -22973,49 +22982,64 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `Get_Hash_ID` | `app/common/galaxy_map.h:170` | builder: galaxy_map.cpp's 'Systems.find(system->Get_Hash_ID())' |
 | 2 | `Is_In_Galaxy_Map` | `app/common/galaxy_map.h:172` | builder: the destructor's G_ASSERT |
 | 2 | `GalaxyMapID` | `app/common/galaxy_map.h:174` | builder: the asserts' |
+| 2 | `Get_Galaxy_Map_ID` | `app/common/galaxy_map.h:176` | builder: what it returns |
 | 2 | `Set_Galaxy_Map_ID` | `app/common/galaxy_map.h:180` | the assert's (line 180; Add_Data 0x836960) |
 | 2 | `Remove_From_Galaxy_Map` | `app/common/galaxy_map.h:185` | builder: the assert's (line 185; Remove_Data, the map's destructor) |
 | 2 | `GalaxyMapSystemClass` | `app/common/galaxy_map.h:189` | 0x7A4FC0 hands it to the map's Add_System 0x836F30 (FAIL_IF '!system') |
-| 2 | `Create` | `app/common/galaxy_map.h:201` | what it does |
-| 2 | `HashID` | `app/common/galaxy_map.h:203` | Get_Hash_ID's |
-| 2 | `GalaxyMapSectorClass` | `app/common/galaxy_map.h:212` | galaxy_map.cpp's 'Sectors.find(sector->Get_Hash_ID())' |
-| 2 | `Get_System_ID` | `app/common/galaxy_map.h:221` | builder: the key into the render map's systems |
-| 2 | `Create` | `app/common/galaxy_map.h:223` | as the system's |
-| 2 | `HashID` | `app/common/galaxy_map.h:225` | Get_Hash_ID's |
-| 2 | `GalaxyMapGateClass` | `app/common/galaxy_map.h:233` | galaxy_map.cpp's 'Gates.find(gate->Get_Hash_ID())' |
-| 2 | `Create` | `app/common/galaxy_map.h:244` | as the system's |
-| 2 | `GalaxyMapStarbaseClass` | `app/common/galaxy_map.h:252` | galaxy_map.cpp's 'starbase_it == Starbases.end()' |
-| 2 | `Create` | `app/common/galaxy_map.h:263` | as the system's |
-| 2 | `HashID` | `app/common/galaxy_map.h:265` | Get_Hash_ID's |
-| 2 | `GalaxyMapClass` | `app/common/galaxy_map.h:272` | holds AllData and the Systems / Sectors / Gates / Starbases of galaxy_map.cpp's asserts |
-| 2 | `Write` | `app/common/galaxy_map.h:279` | LinearBuffer::Write of MaxDataObjects, as the data's Write |
-| 2 | `Read` | `app/common/galaxy_map.h:280` | as the data's Read; grows AllData to MaxDataObjects |
-| 2 | `Remove_Data` | `app/common/galaxy_map.h:286` | FAIL_IF 'id >= AllData.size()', then the four maps' erase |
-| 2 | `Add_Data` | `app/common/galaxy_map.h:287` | Add_System's first call, before Systems[] |
-| 2 | `Get_Data` | `app/common/galaxy_map.h:289` | returns AllData[id] |
-| 2 | `Get_System` | `app/common/galaxy_map.h:290` | Systems.find |
-| 2 | `AllData` | `app/common/galaxy_map.h:294` | builder: the asserts' |
-| 2 | `Systems` | `app/common/galaxy_map.h:295` | builder: the asserts' |
-| 2 | `Sectors` | `app/common/galaxy_map.h:296` | builder: the asserts' |
-| 2 | `Gates` | `app/common/galaxy_map.h:297` | builder: the asserts' |
-| 2 | `Starbases` | `app/common/galaxy_map.h:298` | builder: the asserts' |
-| 2 | `MaxDataObjects` | `app/common/galaxy_map.h:299` | builder: Add_Data's FAIL_IF '(int)id >= MaxDataObjects' |
-| 2 | `Next` | `app/common/galaxy_map.h:307` | what it does |
-| 2 | `First` | `app/common/galaxy_map.h:308` | what it does |
-| 2 | `Reset` | `app/common/galaxy_map.h:309` | what it does |
-| 2 | `Map` | `app/common/galaxy_map.h:311` | what it walks |
-| 2 | `Next` | `app/common/galaxy_map.h:321` | what it does |
-| 2 | `First` | `app/common/galaxy_map.h:322` | what it does |
-| 2 | `Reset` | `app/common/galaxy_map.h:323` | what it does |
-| 2 | `Map` | `app/common/galaxy_map.h:325` | what it walks |
-| 2 | `Next` | `app/common/galaxy_map.h:335` | what it does |
-| 2 | `First` | `app/common/galaxy_map.h:336` | what it does |
-| 2 | `Reset` | `app/common/galaxy_map.h:337` | what it does |
-| 2 | `Map` | `app/common/galaxy_map.h:339` | what it walks |
-| 2 | `Next` | `app/common/galaxy_map.h:349` | what it does |
-| 2 | `First` | `app/common/galaxy_map.h:350` | what it does |
-| 2 | `Reset` | `app/common/galaxy_map.h:351` | what it does |
-| 2 | `Map` | `app/common/galaxy_map.h:353` | what it walks |
+| 2 | `NamePlacementType` | `app/common/galaxy_map.h:193` | builder: what it holds |
+| 2 | `NAME_LEFT` | `app/common/galaxy_map.h:194` | builder: 0x7B3770's offset |
+| 2 | `centred` | `app/common/galaxy_map.h:195` | builder: as NAME_LEFT |
+| 2 | `centred` | `app/common/galaxy_map.h:196` | builder: as NAME_LEFT |
+| 2 | `centred` | `app/common/galaxy_map.h:197` | builder: as NAME_LEFT |
+| 2 | `Get_Name_Placement` | `app/common/galaxy_map.h:206` | builder: what it returns; was Get_Unknown3C |
+| 2 | `Create` | `app/common/galaxy_map.h:209` | what it does |
+| 2 | `HashID` | `app/common/galaxy_map.h:211` | Get_Hash_ID's |
+| 2 | `NamePlacement` | `app/common/galaxy_map.h:216` | builder: GalaxyMapSystemRObj's Placement; was Unknown3C |
+| 2 | `GalaxyMapSectorClass` | `app/common/galaxy_map.h:220` | galaxy_map.cpp's 'Sectors.find(sector->Get_Hash_ID())' |
+| 2 | `Get_System_ID` | `app/common/galaxy_map.h:229` | builder: the key into the render map's systems |
+| 2 | `Create` | `app/common/galaxy_map.h:231` | as the system's |
+| 2 | `HashID` | `app/common/galaxy_map.h:233` | Get_Hash_ID's |
+| 2 | `SystemID` | `app/common/galaxy_map.h:234` | builder: Get_System_ID's; was Unknown10 |
+| 2 | `Type` | `app/common/galaxy_map.h:236` | builder: Get_Type's; was Unknown24 |
+| 2 | `Position` | `app/common/galaxy_map.h:237` | builder: what it holds; was NextUpdateTime |
+| 2 | `GalaxyMapGateClass` | `app/common/galaxy_map.h:241` | galaxy_map.cpp's 'Gates.find(gate->Get_Hash_ID())' |
+| 2 | `Get_From_Sector_ID` | `app/common/galaxy_map.h:251` | builder: the key of the gate's From |
+| 2 | `Get_To_Sector_ID` | `app/common/galaxy_map.h:252` | builder: the key of the gate's To |
+| 2 | `Create` | `app/common/galaxy_map.h:254` | as the system's |
+| 2 | `FromSectorID` | `app/common/galaxy_map.h:256` | builder: Link_Sectors finds From by it; was Unknown0C |
+| 2 | `ToSectorID` | `app/common/galaxy_map.h:257` | builder: Link_Sectors finds To by it; was Unknown10 |
+| 2 | `GalaxyMapStarbaseClass` | `app/common/galaxy_map.h:262` | galaxy_map.cpp's 'starbase_it == Starbases.end()' |
+| 2 | `Create` | `app/common/galaxy_map.h:273` | as the system's |
+| 2 | `HashID` | `app/common/galaxy_map.h:275` | Get_Hash_ID's |
+| 2 | `GalaxyMapClass` | `app/common/galaxy_map.h:282` | holds AllData and the Systems / Sectors / Gates / Starbases of galaxy_map.cpp's asserts |
+| 2 | `Write` | `app/common/galaxy_map.h:289` | LinearBuffer::Write of MaxDataObjects, as the data's Write |
+| 2 | `Read` | `app/common/galaxy_map.h:290` | as the data's Read; grows AllData to MaxDataObjects |
+| 2 | `Remove_Data` | `app/common/galaxy_map.h:296` | FAIL_IF 'id >= AllData.size()', then the four maps' erase |
+| 2 | `Add_Data` | `app/common/galaxy_map.h:297` | Add_System's first call, before Systems[] |
+| 2 | `Get_Data` | `app/common/galaxy_map.h:299` | returns AllData[id] |
+| 2 | `Get_System` | `app/common/galaxy_map.h:300` | Systems.find |
+| 2 | `AllData` | `app/common/galaxy_map.h:304` | builder: the asserts' |
+| 2 | `Systems` | `app/common/galaxy_map.h:305` | builder: the asserts' |
+| 2 | `Sectors` | `app/common/galaxy_map.h:306` | builder: the asserts' |
+| 2 | `Gates` | `app/common/galaxy_map.h:307` | builder: the asserts' |
+| 2 | `Starbases` | `app/common/galaxy_map.h:308` | builder: the asserts' |
+| 2 | `MaxDataObjects` | `app/common/galaxy_map.h:309` | builder: Add_Data's FAIL_IF '(int)id >= MaxDataObjects' |
+| 2 | `Next` | `app/common/galaxy_map.h:317` | what it does |
+| 2 | `First` | `app/common/galaxy_map.h:318` | what it does |
+| 2 | `Reset` | `app/common/galaxy_map.h:319` | what it does |
+| 2 | `Map` | `app/common/galaxy_map.h:321` | what it walks |
+| 2 | `Next` | `app/common/galaxy_map.h:331` | what it does |
+| 2 | `First` | `app/common/galaxy_map.h:332` | what it does |
+| 2 | `Reset` | `app/common/galaxy_map.h:333` | what it does |
+| 2 | `Map` | `app/common/galaxy_map.h:335` | what it walks |
+| 2 | `Next` | `app/common/galaxy_map.h:345` | what it does |
+| 2 | `First` | `app/common/galaxy_map.h:346` | what it does |
+| 2 | `Reset` | `app/common/galaxy_map.h:347` | what it does |
+| 2 | `Map` | `app/common/galaxy_map.h:349` | what it walks |
+| 2 | `Next` | `app/common/galaxy_map.h:359` | what it does |
+| 2 | `First` | `app/common/galaxy_map.h:360` | what it does |
+| 2 | `Reset` | `app/common/galaxy_map.h:361` | what it does |
+| 2 | `Map` | `app/common/galaxy_map.h:363` | what it walks |
 | 2 | `other` | `app/common/game_action_validity.cpp:24` | builder |
 | 2 | `other` | `app/common/game_action_validity.cpp:24` | builder: parameter of other |
 | 2 | `b` | `app/common/game_action_validity.cpp:37` | builder |
@@ -31587,7 +31611,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 3 | `Create_Connection` | `app/common/connect.cpp:78` | agree qwen+sonnet: what it does |
 | 3 | `Create_Connection` | `app/common/connect.cpp:114` | agree qwen+sonnet: what it does |
 | 3 | `Create_Connection` | `app/common/connect.cpp:163` | agree qwen+sonnet: what it does |
-| 3 | `Get_Host_Name` | `app/common/connect.cpp:241` | agree qwen+sonnet: what it does |
+| 3 | `Get_Host_Name` | `app/common/connect.cpp:254` | agree qwen+sonnet: what it does |
 | 3 | `ReadBuffer` | `app/common/connect.h:99` | agree qwen+sonnet: what it holds |
 | 3 | `NullConnectionClass` | `app/common/connect.h:119` | agree qwen+sonnet: what it does |
 | 3 | `CompositeListenerClass` | `app/common/connect.h:142` | agree qwen+sonnet: the client's log string |
@@ -31603,6 +31627,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 3 | `Create_Connection` | `app/common/connect.h:204` | agree qwen+sonnet: what it does |
 | 3 | `Create_Connection` | `app/common/connect.h:205` | agree qwen+sonnet: what it does |
 | 3 | `Create_Connection` | `app/common/connect.h:206` | agree qwen+sonnet: what it does |
+| 3 | `Get_Host_Name` | `app/common/connect.h:212` | agree qwen+sonnet: what it does |
 | 3 | `Log_Directory` | `app/common/dbgconn.cpp:15` | agree qwen+sonnet: what it holds |
 | 3 | `PacketStatsStruct` | `app/common/dbgconn.h:28` | agree qwen+sonnet: what it holds |
 | 3 | `ReceivedBytes` | `app/common/dbgconn.h:32` | agree qwen+sonnet: what it holds |
@@ -31643,24 +31668,23 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 3 | `Usage` | `app/common/effect_description.h:82` | agree qwen+sonnet: the client's enum |
 | 3 | `Flags` | `app/common/effect_description.h:83` | agree qwen+sonnet: what it is |
 | 3 | `NPCReactionType` | `app/common/faction_and_reputation.h:26` | agree qwen+sonnet: after the client's NPC_REACTION_COUNT, as MobReactionType |
-| 3 | `Color` | `app/common/galaxy_map.h:205` | agree qwen+sonnet; was Unknown20 |
-| 3 | `Position` | `app/common/galaxy_map.h:206` | agree qwen+sonnet; was Unknown2C |
-| 3 | `Scale` | `app/common/galaxy_map.h:207` | agree qwen+sonnet; was Unknown38 |
-| 3 | `NextUpdateTime` | `app/common/galaxy_map.h:229` | agree qwen+sonnet; was Unknown28 |
-| 3 | `Add_System` | `app/common/galaxy_map.h:282` | agree qwen+sonnet: FAIL_IF 'Systems.find(system->Get_Hash_ID()) != Systems.end()' |
-| 3 | `Add_Sector` | `app/common/galaxy_map.h:283` | agree qwen+sonnet: FAIL_IF 'Sectors.find(sector->Get_Hash_ID()) != Sectors.end()' |
-| 3 | `Add_Gate` | `app/common/galaxy_map.h:284` | agree qwen+sonnet: FAIL_IF 'Gates.find(gate->Get_Hash_ID()) != Gates.end()' |
-| 3 | `Add_Starbase` | `app/common/galaxy_map.h:285` | agree qwen+sonnet: FAIL_IF 'Starbases.find(starbase->Get_Hash_ID()) != Starbases.end()' |
-| 3 | `Get_Sector` | `app/common/galaxy_map.h:291` | agree qwen+sonnet: Sectors.find |
-| 3 | `Get_Starbase` | `app/common/galaxy_map.h:292` | agree qwen+sonnet: Starbases.find |
-| 3 | `GalaxyMapSystemIteratorClass` | `app/common/galaxy_map.h:303` | agree qwen+sonnet: an iterator over GalaxyMapClass's Systems |
-| 3 | `GalaxyMapSystemIteratorClass` | `app/common/galaxy_map.h:306` | agree qwen+sonnet: what it walks |
-| 3 | `GalaxyMapSectorIteratorClass` | `app/common/galaxy_map.h:317` | agree qwen+sonnet: an iterator over GalaxyMapClass's Sectors |
-| 3 | `GalaxyMapSectorIteratorClass` | `app/common/galaxy_map.h:320` | agree qwen+sonnet: what it walks |
-| 3 | `GalaxyMapGateIteratorClass` | `app/common/galaxy_map.h:331` | agree qwen+sonnet: an iterator over GalaxyMapClass's Gates |
-| 3 | `GalaxyMapGateIteratorClass` | `app/common/galaxy_map.h:334` | agree qwen+sonnet: what it walks |
-| 3 | `GalaxyMapStarbaseIteratorClass` | `app/common/galaxy_map.h:345` | agree qwen+sonnet: an iterator over GalaxyMapClass's Starbases |
-| 3 | `GalaxyMapStarbaseIteratorClass` | `app/common/galaxy_map.h:348` | agree qwen+sonnet: what it walks |
+| 3 | `Color` | `app/common/galaxy_map.h:213` | agree qwen+sonnet; was Unknown20 |
+| 3 | `Position` | `app/common/galaxy_map.h:214` | agree qwen+sonnet; was Unknown2C |
+| 3 | `Scale` | `app/common/galaxy_map.h:215` | agree qwen+sonnet; was Unknown38 |
+| 3 | `Add_System` | `app/common/galaxy_map.h:292` | agree qwen+sonnet: FAIL_IF 'Systems.find(system->Get_Hash_ID()) != Systems.end()' |
+| 3 | `Add_Sector` | `app/common/galaxy_map.h:293` | agree qwen+sonnet: FAIL_IF 'Sectors.find(sector->Get_Hash_ID()) != Sectors.end()' |
+| 3 | `Add_Gate` | `app/common/galaxy_map.h:294` | agree qwen+sonnet: FAIL_IF 'Gates.find(gate->Get_Hash_ID()) != Gates.end()' |
+| 3 | `Add_Starbase` | `app/common/galaxy_map.h:295` | agree qwen+sonnet: FAIL_IF 'Starbases.find(starbase->Get_Hash_ID()) != Starbases.end()' |
+| 3 | `Get_Sector` | `app/common/galaxy_map.h:301` | agree qwen+sonnet: Sectors.find |
+| 3 | `Get_Starbase` | `app/common/galaxy_map.h:302` | agree qwen+sonnet: Starbases.find |
+| 3 | `GalaxyMapSystemIteratorClass` | `app/common/galaxy_map.h:313` | agree qwen+sonnet: an iterator over GalaxyMapClass's Systems |
+| 3 | `GalaxyMapSystemIteratorClass` | `app/common/galaxy_map.h:316` | agree qwen+sonnet: what it walks |
+| 3 | `GalaxyMapSectorIteratorClass` | `app/common/galaxy_map.h:327` | agree qwen+sonnet: an iterator over GalaxyMapClass's Sectors |
+| 3 | `GalaxyMapSectorIteratorClass` | `app/common/galaxy_map.h:330` | agree qwen+sonnet: what it walks |
+| 3 | `GalaxyMapGateIteratorClass` | `app/common/galaxy_map.h:341` | agree qwen+sonnet: an iterator over GalaxyMapClass's Gates |
+| 3 | `GalaxyMapGateIteratorClass` | `app/common/galaxy_map.h:344` | agree qwen+sonnet: what it walks |
+| 3 | `GalaxyMapStarbaseIteratorClass` | `app/common/galaxy_map.h:355` | agree qwen+sonnet: an iterator over GalaxyMapClass's Starbases |
+| 3 | `GalaxyMapStarbaseIteratorClass` | `app/common/galaxy_map.h:358` | agree qwen+sonnet: what it walks |
 | 3 | `GameActionValidity` | `app/common/game_action_validity.h:19` | agree qwen+sonnet |
 | 3 | `GROUP_ACCESS_GROUP` | `app/common/group_common.h:20` | agree qwen+sonnet: its string |
 | 3 | `GROUP_ACCESS_RESTRICTED` | `app/common/group_common.h:21` | agree qwen+sonnet: its string |
