@@ -83,7 +83,7 @@ void RadarSystemClass::Clear_Paths(bool arg)
 	TargetPath->Clear();
 }
 
-// NOT EXACT: shape (27 masked rows: loop 2 as if (node) do { } while (node) with the invalid-position path sharing the loop-end advance gives the client's allocation (gutter in ebx and no zero register, the !rdata advance apart and joining at the store); the client has a third copy of the advance on the invalid-position path (0x7BCD22, 10 rows, node kept in edi), keeps node in edi from its definition where ours has esi and reloads at the loop head, and tests edi at the loop condition; with the third advance written out (node = node->Next_Valid(); continue;) the zero register comes back in ebx (68 rows as do-while, 73 as while))
+// Loop 2 holds the client's three advance copies (0x7BCD22 invalid position, 0x7BCE96 !rdata, 0x7BCF0E loop end): the validity test is a bool local; tested directly in the if, VC6 keeps a zero register in ebx (N15)
 // @0x7BCA70
 void RadarSystemClass::Unknown_7BCA70(GutterRadarClass *gutter, StarmapPIPClass *starmap, const RefCountPtr<RefCountClass> &scene)
 {
@@ -154,7 +154,7 @@ void RadarSystemClass::Unknown_7BCA70(GutterRadarClass *gutter, StarmapPIPClass 
 		}
 		node = Client->ObjectList.First_Valid();
 	}
-	if (node) do {
+	while (node) {
 		ClientObjectClass *co = node->Get_Record();
 
 
@@ -169,65 +169,65 @@ void RadarSystemClass::Unknown_7BCA70(GutterRadarClass *gutter, StarmapPIPClass 
 
 		FAIL_IF(!co) continue;
 		data_cache.Set_Object(co);
-		bool valid = data_cache.Get_Is_Targetable();
-		if (co->Unknown_24().Is_Valid() && valid) {
-
-
-
-			Unknown_7BDD50(data_cache, scene);
-			bool show_gutter = (gutter && Should_Show_In_Gutter(data_cache));
-			GutterDataClass *gdata = data_cache.Get_Gutter_Data(show_gutter);
-			bool label = Should_Show_On_Starmap(data_cache);
-			bool show_starmap = (starmap && label);
-			StarmapDataClass *sdata = data_cache.Get_Starmap_Data(label);
-			if (show_gutter || show_starmap) {
-				RadarDataClass *rdata = data_cache.Get_Radar_Data(true);
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-				FAIL_IF(!rdata) {
-					node = node->Next_Valid();
-					continue;
-				}
-				rdata->Update_Color();
-			}
-			if (show_gutter) {
-				gutter->Update(&data_cache);
-				GutterCount++;
-			} else if (gdata) {
-				gdata->Remove_From_Scene();
-			}
-			if (show_starmap) {
-				starmap->Update_Object(&data_cache);
-			} else if (sdata) {
-				sdata->Remove_From_Scene();
-			}
+		bool targetable = data_cache.Get_Is_Targetable();	// NAME 2 builder; was valid
+		bool valid = (co->Unknown_24().Is_Valid() && targetable);	// NAME 2 builder: a valid position and targetable
+		if (!valid) {
+			node = node->Next_Valid();
+			continue;
 		}
+		Unknown_7BDD50(data_cache, scene);
+		bool show_gutter = (gutter && Should_Show_In_Gutter(data_cache));	// NAME 2 builder
+		GutterDataClass *gdata = data_cache.Get_Gutter_Data(show_gutter);	// NAME 2 builder: as the client's rdata
+		bool wanted_on_starmap = Should_Show_On_Starmap(data_cache);	// NAME 2 builder; was label
+		bool show_starmap = (starmap && wanted_on_starmap);	// NAME 2 builder
+		StarmapDataClass *sdata = data_cache.Get_Starmap_Data(wanted_on_starmap);	// NAME 2 builder: as the client's rdata
+		if (show_gutter || show_starmap) {
+			RadarDataClass *rdata = data_cache.Get_Radar_Data(true);	// NAME 5 assert: FAIL_IF '!rdata' (0xB9EE08)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+			FAIL_IF(!rdata) {
+				node = node->Next_Valid();
+				continue;
+			}
+			rdata->Update_Color();
+		}
+		if (show_gutter) {
+			gutter->Update(&data_cache);
+			GutterCount++;
+		} else if (gdata) {
+			gdata->Remove_From_Scene();
+		}
+		if (show_starmap) {
+			starmap->Update_Object(&data_cache);
+		} else if (sdata) {
+			sdata->Remove_From_Scene();
+		}
+
 		node = node->Next_Valid();
-	} while (node);
+	}
 
 
 	if (mouse_target.Get_Target() && (Client->Get_Avatar()->Get_Game_ID() == mouse_target.Get_Target()->Get_Game_ID())) {
