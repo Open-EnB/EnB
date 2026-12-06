@@ -69,7 +69,7 @@ public:
 	// Clone, Get_Type_Name, Get_Value_String, Is_Changed, Update_Saved, then every pair's ??_G and ~ side by side, then
 	// every Set_Value (0x4A8770-0x4A8990; 0x4484C0-0x448B60 for two pairs; sclient's 0x759C10-0x75A200 for three, co's
 	// 0x708DC0-0x7099A0): VC6 emits an out-of-class ~ with Set_Value instead (measured on sclient's and co's objects, IN)
-	virtual ~KVPairTemplateClass() { delete Accessor; }
+	virtual ~KVPairTemplateClass() { delete Accessor; }	// NAME 2 builder: the class name
 	virtual KVPairClass *Clone() const	// NAME 3 agree qwen+sonnet
 	{
 		return new KVPairTemplateClass<T>(*this);

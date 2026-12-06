@@ -7,11 +7,11 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 
 | Score | Meaning | Names | Of them in the old form |
 |---|---|---|---|
-| 5 | the client names it (a string, RTTI, an assert, `__FILE__`, the thunk order) | 3817 | 644 |
+| 5 | the client names it (a string, RTTI, an assert, `__FILE__`, the thunk order) | 3819 | 646 |
 | 4 | unused | 0 | 0 |
-| 3 | two models agree, and the name follows the conventions | 6109 | 0 |
-| 2 | one namer's description of what it is or does | 10099 | 3072 |
-| 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 17119 | 4637 |
+| 3 | two models agree, and the name follows the conventions | 6101 | 0 |
+| 2 | one namer's description of what it is or does | 10121 | 3075 |
+| 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 17081 | 4616 |
 
 ## For review (score 3 and below)
 
@@ -864,10 +864,10 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_79B670` | `app/client/camera_manager.h:56` | untagged neutral name |
 | 1 | `Unknown_79B690` | `app/client/camera_manager.h:57` | untagged neutral name |
 | 1 | `Unknown_79B6B0` | `app/client/camera_manager.h:58` | untagged neutral name |
-| 1 | `Requests` | `app/client/camera_manager.h:63` | neutral |
-| 1 | `Unknown20` | `app/client/camera_manager.h:66` | untagged neutral name |
-| 1 | `Unknown24` | `app/client/camera_manager.h:67` | untagged neutral name |
-| 1 | `Unknown28` | `app/client/camera_manager.h:68` | untagged neutral name |
+| 1 | `Requests` | `app/client/camera_manager.h:65` | neutral |
+| 1 | `Unknown20` | `app/client/camera_manager.h:68` | untagged neutral name |
+| 1 | `Unknown24` | `app/client/camera_manager.h:69` | untagged neutral name |
+| 1 | `Unknown28` | `app/client/camera_manager.h:70` | untagged neutral name |
 | 1 | `CameraEffectsRandom` | `app/client/cameraeffects.cpp:16` | neutral (D10) |
 | 1 | `owner` | `app/client/cameraeffects.cpp:23` | neutral |
 | 1 | `Unknown_00` | `app/client/cameraeffects.cpp:25` | untagged neutral name |
@@ -1282,17 +1282,17 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `unused` | `app/client/client.h:126` | never read |
 | 1 | `Add_Unknown86C` | `app/client/client.h:133` | untagged neutral name |
 | 1 | `Remove_Unknown86C` | `app/client/client.h:134` | untagged neutral name |
-| 1 | `Find_Unknown86C` | `app/client/client.h:143` | untagged neutral name |
-| 1 | `Unknown_728180` | `app/client/client.h:148` | untagged neutral name |
-| 1 | `Unknown_7283F0` | `app/client/client.h:154` | untagged neutral name |
-| 1 | `Unknown04` | `app/client/client.h:157` | untagged neutral name |
-| 1 | `Unknown11` | `app/client/client.h:161` | untagged neutral name |
-| 1 | `Unknown10CC` | `app/client/client.h:171` | untagged neutral name |
-| 1 | `Unknown10D0` | `app/client/client.h:172` | untagged neutral name |
-| 1 | `Unknown10F9` | `app/client/client.h:183` | untagged neutral name |
-| 1 | `Unknown1118` | `app/client/client.h:192` | untagged neutral name |
-| 1 | `Unknown1128` | `app/client/client.h:194` | untagged neutral name |
-| 1 | `Unknown114C` | `app/client/client.h:203` | untagged neutral name |
+| 1 | `Find_Unknown86C` | `app/client/client.h:144` | untagged neutral name |
+| 1 | `Unknown_728180` | `app/client/client.h:149` | untagged neutral name |
+| 1 | `Unknown_7283F0` | `app/client/client.h:155` | untagged neutral name |
+| 1 | `Unknown04` | `app/client/client.h:158` | untagged neutral name |
+| 1 | `Unknown11` | `app/client/client.h:162` | untagged neutral name |
+| 1 | `Unknown10CC` | `app/client/client.h:172` | untagged neutral name |
+| 1 | `Unknown10D0` | `app/client/client.h:173` | untagged neutral name |
+| 1 | `Unknown10F9` | `app/client/client.h:184` | untagged neutral name |
+| 1 | `Unknown1118` | `app/client/client.h:193` | untagged neutral name |
+| 1 | `Unknown1128` | `app/client/client.h:195` | untagged neutral name |
+| 1 | `Unknown114C` | `app/client/client.h:204` | untagged neutral name |
 | 1 | `unknown` | `app/client/client_lego_impl.cpp:87` | untagged neutral name |
 | 1 | `Unknown50` | `app/client/client_lego_impl.cpp:101` | untagged neutral name |
 | 1 | `Unknown64` | `app/client/client_lego_impl.cpp:105` | untagged neutral name |
@@ -1331,54 +1331,54 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_B93AE4` | `app/client/co.cpp:39` | untagged neutral name |
 | 1 | `Unknown_B93AE8` | `app/client/co.cpp:40` | untagged neutral name |
 | 1 | `Unknown_B93AEC` | `app/client/co.cpp:41` | untagged neutral name |
-| 1 | `Unknown_6F3810` | `app/client/co.cpp:67` | untagged neutral name |
-| 1 | `Unknown158` | `app/client/co.cpp:69` | untagged neutral name |
-| 1 | `UnknownB02C90Class` | `app/client/co.cpp:84` | untagged neutral name |
-| 1 | `Unknown8C` | `app/client/co.cpp:87` | untagged neutral name |
-| 1 | `UnknownB8` | `app/client/co.cpp:97` | untagged neutral name |
-| 1 | `UnknownFC` | `app/client/co.cpp:100` | untagged neutral name |
-| 1 | `Unknown100` | `app/client/co.cpp:101` | untagged neutral name |
-| 1 | `Unknown118` | `app/client/co.cpp:102` | untagged neutral name |
-| 1 | `Unknown11C` | `app/client/co.cpp:103` | untagged neutral name |
-| 1 | `Unknown120` | `app/client/co.cpp:104` | untagged neutral name |
-| 1 | `Unknown124` | `app/client/co.cpp:105` | untagged neutral name |
-| 1 | `Unknown128` | `app/client/co.cpp:106` | untagged neutral name |
-| 1 | `Unknown144` | `app/client/co.cpp:107` | untagged neutral name |
-| 1 | `Unknown148` | `app/client/co.cpp:108` | untagged neutral name |
-| 1 | `Unknown14C` | `app/client/co.cpp:109` | untagged neutral name |
-| 1 | `Unknown150` | `app/client/co.cpp:110` | untagged neutral name |
-| 1 | `Unknown154` | `app/client/co.cpp:111` | untagged neutral name |
-| 1 | `Unknown170` | `app/client/co.cpp:112` | untagged neutral name |
-| 1 | `Unknown184` | `app/client/co.cpp:115` | untagged neutral name |
-| 1 | `UnknownB006B8Class` | `app/client/co.cpp:118` | untagged neutral name |
-| 1 | `UnknownB4` | `app/client/co.cpp:120` | untagged neutral name |
-| 1 | `Unknown_731FA0` | `app/client/co.cpp:120` | untagged neutral name |
-| 1 | `Unknown134` | `app/client/co.cpp:121` | untagged neutral name |
-| 1 | `Unknown_6F4590` | `app/client/co.cpp:121` | untagged neutral name |
-| 1 | `Unknown104` | `app/client/co.cpp:124` | untagged neutral name |
-| 1 | `Unknown_732690` | `app/client/co.cpp:165` | untagged neutral name |
-| 1 | `UnknownB007A4Class` | `app/client/co.cpp:296` | untagged neutral name |
-| 1 | `Unknown_6FCB70` | `app/client/co.cpp:316` | untagged neutral name |
+| 1 | `UnknownB02C90Class` | `app/client/co.cpp:45` | untagged neutral name |
+| 1 | `Unknown8C` | `app/client/co.cpp:48` | untagged neutral name |
+| 1 | `UnknownB8` | `app/client/co.cpp:58` | untagged neutral name |
+| 1 | `UnknownFC` | `app/client/co.cpp:61` | untagged neutral name |
+| 1 | `Unknown100` | `app/client/co.cpp:62` | untagged neutral name |
+| 1 | `Unknown118` | `app/client/co.cpp:63` | untagged neutral name |
+| 1 | `Unknown11C` | `app/client/co.cpp:64` | untagged neutral name |
+| 1 | `Unknown120` | `app/client/co.cpp:65` | untagged neutral name |
+| 1 | `Unknown124` | `app/client/co.cpp:66` | untagged neutral name |
+| 1 | `Unknown128` | `app/client/co.cpp:67` | untagged neutral name |
+| 1 | `Unknown144` | `app/client/co.cpp:68` | untagged neutral name |
+| 1 | `Unknown148` | `app/client/co.cpp:69` | untagged neutral name |
+| 1 | `Unknown14C` | `app/client/co.cpp:70` | untagged neutral name |
+| 1 | `Unknown150` | `app/client/co.cpp:71` | untagged neutral name |
+| 1 | `Unknown154` | `app/client/co.cpp:72` | untagged neutral name |
+| 1 | `Unknown170` | `app/client/co.cpp:73` | untagged neutral name |
+| 1 | `Unknown184` | `app/client/co.cpp:76` | untagged neutral name |
+| 1 | `UnknownB006B8Class` | `app/client/co.cpp:79` | untagged neutral name |
+| 1 | `UnknownB4` | `app/client/co.cpp:81` | untagged neutral name |
+| 1 | `Unknown_731FA0` | `app/client/co.cpp:81` | untagged neutral name |
+| 1 | `Unknown134` | `app/client/co.cpp:82` | untagged neutral name |
+| 1 | `Unknown_6F4590` | `app/client/co.cpp:82` | untagged neutral name |
+| 1 | `Unknown104` | `app/client/co.cpp:85` | untagged neutral name |
+| 1 | `Unknown158` | `app/client/co.cpp:89` | untagged neutral name |
+| 1 | `Unknown_732690` | `app/client/co.cpp:126` | untagged neutral name |
+| 1 | `UnknownB007A4Class` | `app/client/co.cpp:185` | untagged neutral name |
+| 1 | `Unknown_6FCB70` | `app/client/co.cpp:205` | untagged neutral name |
+| 1 | `Unknown_6F3810` | `app/client/co.cpp:217` | untagged neutral name |
 | 1 | `Unknown_6F3BF0` | `app/client/co.cpp:359` | untagged neutral name |
-| 1 | `Unknown_6F3ED0` | `app/client/co.cpp:368` | untagged neutral name |
-| 1 | `v` | `app/client/co.cpp:370` | neutral |
-| 1 | `Unknown_6F5A40` | `app/client/co.cpp:373` | untagged neutral name |
-| 1 | `Unknown_6F4290` | `app/client/co.cpp:376` | untagged neutral name |
-| 1 | `Unknown_6F4550` | `app/client/co.cpp:385` | untagged neutral name |
-| 1 | `Unknown_6F4570` | `app/client/co.cpp:387` | untagged neutral name |
-| 1 | `Unknown_6F45E0` | `app/client/co.cpp:392` | untagged neutral name |
-| 1 | `Unknown_20` | `app/client/co.cpp:425` | untagged neutral name |
-| 1 | `Unknown_79B670` | `app/client/co.cpp:430` | untagged neutral name |
-| 1 | `Unknown_79B2B0` | `app/client/co.cpp:431` | untagged neutral name |
-| 1 | `Unknown_7E6860` | `app/client/co.cpp:435` | untagged neutral name |
-| 1 | `Unknown_28` | `app/client/co.cpp:440` | untagged neutral name |
-| 1 | `Unknown_6FC9A0` | `app/client/co.cpp:446` | untagged neutral name |
-| 1 | `Unknown_6FD2C0` | `app/client/co.cpp:455` | untagged neutral name |
-| 1 | `Unknown_6FBEF0` | `app/client/co.cpp:458` | untagged neutral name |
-| 1 | `Unknown_6FF1D0` | `app/client/co.cpp:461` | untagged neutral name |
-| 1 | `Unknown_6F3FA0` | `app/client/co.cpp:489` | untagged neutral name |
-| 1 | `t` | `app/client/co.cpp:494` | neutral: the set field |
-| 1 | `Unknown_6FC970` | `app/client/co.cpp:497` | untagged neutral name |
+| 1 | `Unknown_20` | `app/client/co.cpp:374` | untagged neutral name |
+| 1 | `Unknown_79B670` | `app/client/co.cpp:379` | untagged neutral name |
+| 1 | `Unknown_79B2B0` | `app/client/co.cpp:380` | untagged neutral name |
+| 1 | `Unknown_7E6860` | `app/client/co.cpp:384` | untagged neutral name |
+| 1 | `Unknown_28` | `app/client/co.cpp:389` | untagged neutral name |
+| 1 | `Unknown_6FC9A0` | `app/client/co.cpp:395` | untagged neutral name |
+| 1 | `Unknown_6FD2C0` | `app/client/co.cpp:404` | untagged neutral name |
+| 1 | `Unknown_6FBEF0` | `app/client/co.cpp:407` | untagged neutral name |
+| 1 | `Unknown_6FF1D0` | `app/client/co.cpp:410` | untagged neutral name |
+| 1 | `Unknown_6F3ED0` | `app/client/co.cpp:435` | untagged neutral name |
+| 1 | `v` | `app/client/co.cpp:437` | neutral |
+| 1 | `Unknown_6F5A40` | `app/client/co.cpp:440` | untagged neutral name |
+| 1 | `Unknown_6F4290` | `app/client/co.cpp:443` | untagged neutral name |
+| 1 | `Unknown_6F3FA0` | `app/client/co.cpp:453` | untagged neutral name |
+| 1 | `Unknown_6F45E0` | `app/client/co.cpp:466` | untagged neutral name |
+| 1 | `Unknown_6F4550` | `app/client/co.cpp:522` | untagged neutral name |
+| 1 | `Unknown_6F4570` | `app/client/co.cpp:524` | untagged neutral name |
+| 1 | `t` | `app/client/co.cpp:562` | neutral: the set field |
+| 1 | `Unknown_6FC970` | `app/client/co.cpp:565` | untagged neutral name |
 | 1 | `Unknown_24` | `app/client/co.cpp:739` | untagged neutral name |
 | 1 | `Unknown_6F4E70` | `app/client/co.cpp:767` | untagged neutral name |
 | 1 | `Unknown_6F4F30` | `app/client/co.cpp:776` | untagged neutral name |
@@ -1395,34 +1395,34 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `robj` | `app/client/co.cpp:926` | neutral: a filler kept (the model the asset manager made) |
 | 1 | `Unknown_6F5850` | `app/client/co.cpp:1001` | untagged neutral name |
 | 1 | `Unknown_6F5880` | `app/client/co.cpp:1008` | untagged neutral name |
-| 1 | `Unknown_6F5A60` | `app/client/co.cpp:1055` | untagged neutral name |
-| 1 | `Unknown_6F5AB0` | `app/client/co.cpp:1067` | untagged neutral name |
-| 1 | `Unknown_6F5AD0` | `app/client/co.cpp:1069` | untagged neutral name |
-| 1 | `Unknown_6F5AF0` | `app/client/co.cpp:1071` | untagged neutral name |
-| 1 | `Unknown_6F5B10` | `app/client/co.cpp:1073` | untagged neutral name |
-| 1 | `Unknown_6F5B30` | `app/client/co.cpp:1075` | untagged neutral name |
-| 1 | `Unknown_6F5B50` | `app/client/co.cpp:1077` | untagged neutral name |
-| 1 | `Unknown_6F5B90` | `app/client/co.cpp:1081` | untagged neutral name |
-| 1 | `Unknown_6F5BB0` | `app/client/co.cpp:1083` | untagged neutral name |
-| 1 | `Unknown_6F5BD0` | `app/client/co.cpp:1085` | untagged neutral name |
-| 1 | `Unknown_6F5C20` | `app/client/co.cpp:1097` | untagged neutral name |
-| 1 | `Unknown_6F5C50` | `app/client/co.cpp:1106` | untagged neutral name |
-| 1 | `Unknown_6F5C80` | `app/client/co.cpp:1115` | untagged neutral name |
-| 1 | `Unknown_6F5CA0` | `app/client/co.cpp:1118` | untagged neutral name |
-| 1 | `Unknown_6F5CD0` | `app/client/co.cpp:1127` | untagged neutral name |
-| 1 | `Unknown_6F5D00` | `app/client/co.cpp:1136` | untagged neutral name |
-| 1 | `Unknown_6F5D30` | `app/client/co.cpp:1145` | untagged neutral name |
-| 1 | `Unknown_6F5D50` | `app/client/co.cpp:1147` | untagged neutral name |
-| 1 | `Unknown_6F5D70` | `app/client/co.cpp:1149` | untagged neutral name |
-| 1 | `Unknown_6F5D90` | `app/client/co.cpp:1152` | untagged neutral name |
-| 1 | `Unknown_6F5DC0` | `app/client/co.cpp:1164` | untagged neutral name |
-| 1 | `Unknown_6F5DE0` | `app/client/co.cpp:1166` | untagged neutral name |
-| 1 | `Unknown_6F5E00` | `app/client/co.cpp:1168` | untagged neutral name |
-| 1 | `t` | `app/client/co.cpp:1176` | neutral: the found field |
-| 1 | `t` | `app/client/co.cpp:1176` | neutral: parameter of t |
+| 1 | `Unknown_6F58B0` | `app/client/co.cpp:1010` | untagged neutral name |
+| 1 | `Unknown_6F5A60` | `app/client/co.cpp:1064` | untagged neutral name |
+| 1 | `Unknown_6F5AB0` | `app/client/co.cpp:1076` | untagged neutral name |
+| 1 | `Unknown_6F5AD0` | `app/client/co.cpp:1078` | untagged neutral name |
+| 1 | `Unknown_6F5AF0` | `app/client/co.cpp:1080` | untagged neutral name |
+| 1 | `Unknown_6F5B10` | `app/client/co.cpp:1082` | untagged neutral name |
+| 1 | `Unknown_6F5B30` | `app/client/co.cpp:1084` | untagged neutral name |
+| 1 | `Unknown_6F5B50` | `app/client/co.cpp:1086` | untagged neutral name |
+| 1 | `Unknown_6F5B90` | `app/client/co.cpp:1090` | untagged neutral name |
+| 1 | `Unknown_6F5BB0` | `app/client/co.cpp:1092` | untagged neutral name |
+| 1 | `Unknown_6F5BD0` | `app/client/co.cpp:1094` | untagged neutral name |
+| 1 | `Unknown_6F5C20` | `app/client/co.cpp:1106` | untagged neutral name |
+| 1 | `Unknown_6F5C50` | `app/client/co.cpp:1115` | untagged neutral name |
+| 1 | `Unknown_6F5C80` | `app/client/co.cpp:1124` | untagged neutral name |
+| 1 | `Unknown_6F5CA0` | `app/client/co.cpp:1127` | untagged neutral name |
+| 1 | `Unknown_6F5CD0` | `app/client/co.cpp:1136` | untagged neutral name |
+| 1 | `Unknown_6F5D00` | `app/client/co.cpp:1145` | untagged neutral name |
+| 1 | `Unknown_6F5D30` | `app/client/co.cpp:1154` | untagged neutral name |
+| 1 | `Unknown_6F5D50` | `app/client/co.cpp:1156` | untagged neutral name |
+| 1 | `Unknown_6F5D70` | `app/client/co.cpp:1158` | untagged neutral name |
+| 1 | `Unknown_6F5D90` | `app/client/co.cpp:1161` | untagged neutral name |
+| 1 | `Unknown_6F5DC0` | `app/client/co.cpp:1173` | untagged neutral name |
+| 1 | `Unknown_6F5DE0` | `app/client/co.cpp:1175` | untagged neutral name |
+| 1 | `Unknown_6F5E00` | `app/client/co.cpp:1177` | untagged neutral name |
 | 1 | `t` | `app/client/co.cpp:1185` | neutral: the found field |
 | 1 | `t` | `app/client/co.cpp:1185` | neutral: parameter of t |
-| 1 | `Unknown_6F58B0` | `app/client/co.cpp:1192` | untagged neutral name |
+| 1 | `t` | `app/client/co.cpp:1194` | neutral: the found field |
+| 1 | `t` | `app/client/co.cpp:1194` | neutral: parameter of t |
 | 1 | `Unknown_6F5F60` | `app/client/co.cpp:1201` | untagged neutral name |
 | 1 | `ClientObjectClass::Unknown_Create_Aux_Root` | `app/client/co.cpp:1215` | neutral: neutral (D10) |
 | 1 | `unknown` | `app/client/co.cpp:1215` | neutral: parameter of ClientObjectClass::Unknown_Create_Aux_Root |
@@ -1472,178 +1472,173 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_4F7EF0` | `app/client/co.cpp:2267` | untagged neutral name |
 | 1 | `Unknown_6FEF70` | `app/client/co.cpp:2274` | untagged neutral name |
 | 1 | `Unknown_7294D0` | `app/client/co.cpp:2291` | untagged neutral name |
-| 1 | `t` | `app/client/co.cpp:2329` | neutral: the set field |
-| 1 | `t` | `app/client/co.cpp:2329` | neutral: parameter of t |
-| 1 | `Unknown_6FFC80` | `app/client/co.cpp:2357` | untagged neutral name |
-| 1 | `Unknown_700400` | `app/client/co.cpp:2370` | untagged neutral name |
-| 1 | `t` | `app/client/co.cpp:2398` | neutral: the changed field |
-| 1 | `t` | `app/client/co.cpp:2398` | neutral: parameter of t |
-| 1 | `t` | `app/client/co.cpp:2419` | neutral: the found field |
-| 1 | `t` | `app/client/co.cpp:2419` | neutral: parameter of t |
+| 1 | `t` | `app/client/co.cpp:2327` | neutral: the changed field |
+| 1 | `t` | `app/client/co.cpp:2327` | neutral: parameter of t |
+| 1 | `t` | `app/client/co.cpp:2348` | neutral: the found field |
+| 1 | `t` | `app/client/co.cpp:2348` | neutral: parameter of t |
+| 1 | `t` | `app/client/co.cpp:2360` | neutral: the set field |
+| 1 | `t` | `app/client/co.cpp:2360` | neutral: parameter of t |
+| 1 | `t` | `app/client/co.cpp:2368` | neutral: the set field |
+| 1 | `t` | `app/client/co.cpp:2368` | neutral: parameter of t |
+| 1 | `Unknown_6FFC80` | `app/client/co.cpp:2390` | untagged neutral name |
 | 1 | `Unknown_6FFFF0` | `app/client/co.cpp:2466` | untagged neutral name |
-| 1 | `Unknown_7008B0` | `app/client/co.cpp:2491` | untagged neutral name |
+| 1 | `Unknown_700400` | `app/client/co.cpp:2487` | untagged neutral name |
 | 1 | `Unknown_700670` | `app/client/co.cpp:2508` | untagged neutral name |
 | 1 | `Unknown_700800` | `app/client/co.cpp:2567` | untagged neutral name |
 | 1 | `Unknown_700820` | `app/client/co.cpp:2571` | untagged neutral name |
-| 1 | `Unknown_7009A0` | `app/client/co.cpp:2595` | untagged neutral name |
-| 1 | `t` | `app/client/co.cpp:2612` | neutral: the set field |
-| 1 | `t` | `app/client/co.cpp:2612` | neutral: parameter of t |
-| 1 | `Unknown70E2E0Class` | `app/client/co.h:47` | untagged neutral name |
-| 1 | `object` | `app/client/co.h:49` | neutral |
-| 1 | `Unknown_731FA0` | `app/client/co.h:49` | untagged neutral name |
-| 1 | `UnknownB006B8Class` | `app/client/co.h:94` | neutral (D10), named by its vtable |
-| 1 | `model` | `app/client/co.h:104` | co.cpp passes the model, 1 or 2, and 0 |
-| 1 | `state` | `app/client/co.h:104` | co.cpp passes the model, 1 or 2, and 0 |
-| 1 | `unknown` | `app/client/co.h:104` | co.cpp passes the model, 1 or 2, and 0 |
-| 1 | `model` | `app/client/co.h:105` | what co.cpp passes |
-| 1 | `on` | `app/client/co.h:105` | what co.cpp passes |
-| 1 | `UnknownB02C90Class` | `app/client/co.h:112` | neutral (D10), named by its vtable |
-| 1 | `UnknownB02C90Class` | `app/client/co.h:115` | neutral: co.cpp passes the object itself |
-| 1 | `Unknown_04` | `app/client/co.h:117` | untagged neutral name |
-| 1 | `Unknown_08` | `app/client/co.h:118` | untagged neutral name |
-| 1 | `child` | `app/client/co.h:119` | what it does with them |
-| 1 | `slot` | `app/client/co.h:119` | what it does with them |
-| 1 | `child_slot` | `app/client/co.h:119` | what it does with them |
-| 1 | `Unknown_0C` | `app/client/co.h:119` | untagged neutral name |
-| 1 | `child` | `app/client/co.h:120` | what it does with them |
-| 1 | `slot` | `app/client/co.h:120` | what it does with them |
-| 1 | `child_slot` | `app/client/co.h:120` | what it does with them |
-| 1 | `Unknown_10` | `app/client/co.h:120` | untagged neutral name |
-| 1 | `parent` | `app/client/co.h:121` | what 0x725610 passes |
-| 1 | `slot` | `app/client/co.h:121` | what 0x725610 passes |
-| 1 | `child_slot` | `app/client/co.h:121` | what 0x725610 passes |
-| 1 | `Unknown_14` | `app/client/co.h:121` | untagged neutral name |
-| 1 | `center` | `app/client/co.h:122` | what it computes |
-| 1 | `radius` | `app/client/co.h:122` | what it computes |
-| 1 | `Unknown_725C60` | `app/client/co.h:122` | untagged neutral name |
-| 1 | `slot` | `app/client/co.h:124` | neutral: parameter of Get_Bone |
-| 1 | `Unknown_725BF0` | `app/client/co.h:125` | untagged neutral name |
-| 1 | `parent` | `app/client/co.h:126` | what 0x7257F0 passes |
-| 1 | `slot` | `app/client/co.h:126` | what 0x7257F0 passes |
-| 1 | `child_slot` | `app/client/co.h:126` | what 0x7257F0 passes |
-| 1 | `Unknown_18` | `app/client/co.h:126` | untagged neutral name |
-| 1 | `BufferStruct` | `app/client/co.h:132` | neutral (D10) |
-| 1 | `ElementStruct` | `app/client/co.h:133` | neutral (D10) |
-| 1 | `Unknown34` | `app/client/co.h:136` | untagged neutral name |
-| 1 | `Unknown38` | `app/client/co.h:137` | untagged neutral name |
-| 1 | `Unknown3C` | `app/client/co.h:138` | untagged neutral name |
-| 1 | `Unknown04` | `app/client/co.h:142` | untagged neutral name |
-| 1 | `Get` | `app/client/co.h:146` | neutral |
-| 1 | `Count` | `app/client/co.h:147` | neutral |
-| 1 | `Data` | `app/client/co.h:149` | neutral |
-| 1 | `Unknown1C` | `app/client/co.h:152` | untagged neutral name |
-| 1 | `Unknown_1C` | `app/client/co.h:164` | untagged neutral name |
-| 1 | `Unknown_20` | `app/client/co.h:165` | untagged neutral name |
-| 1 | `Unknown_24` | `app/client/co.h:166` | untagged neutral name |
-| 1 | `Unknown_28` | `app/client/co.h:167` | untagged neutral name |
-| 1 | `Unknown_2C` | `app/client/co.h:168` | untagged neutral name |
-| 1 | `value` | `app/client/co.h:170` | neutral: parameter of Set_Radius |
-| 1 | `Unknown_3C` | `app/client/co.h:172` | untagged neutral name |
-| 1 | `Unknown_40` | `app/client/co.h:173` | untagged neutral name |
-| 1 | `Unknown_44` | `app/client/co.h:174` | neutral: 0 here; the type-24 object 0x70E330 returns itself |
-| 1 | `Unknown_6FFFF0` | `app/client/co.h:179` | untagged neutral name |
-| 1 | `Unknown_6FF1D0` | `app/client/co.h:180` | untagged neutral name |
-| 1 | `Unknown_700400` | `app/client/co.h:185` | untagged neutral name |
-| 1 | `text` | `app/client/co.h:186` | passed on to 0x6FF7A0 |
-| 1 | `Unknown_6FFC80` | `app/client/co.h:186` | untagged neutral name |
-| 1 | `text` | `app/client/co.h:187` | neutral: parameter of Get_Display_Name |
-| 1 | `Unknown_6F5DC0` | `app/client/co.h:189` | untagged neutral name |
-| 1 | `packet` | `app/client/co.h:192` | the handler's packet |
-| 1 | `Unknown_6FEF70` | `app/client/co.h:192` | untagged neutral name |
-| 1 | `Unknown_6F3810` | `app/client/co.h:193` | untagged neutral name |
-| 1 | `Unknown_6F3ED0` | `app/client/co.h:194` | untagged neutral name |
-| 1 | `pos` | `app/client/co.h:195` | a Vector3 |
-| 1 | `Unknown_6F4E70` | `app/client/co.h:195` | untagged neutral name |
-| 1 | `pos` | `app/client/co.h:196` | a Vector3 |
-| 1 | `Unknown_6F4F30` | `app/client/co.h:196` | untagged neutral name |
-| 1 | `Unknown_6F4290` | `app/client/co.h:197` | untagged neutral name |
-| 1 | `tm` | `app/client/co.h:198` | a Matrix3D |
-| 1 | `Unknown_6F3FA0` | `app/client/co.h:198` | untagged neutral name |
-| 1 | `Unknown_6FBEF0` | `app/client/co.h:199` | untagged neutral name |
-| 1 | `Unknown_6F3BF0` | `app/client/co.h:200` | untagged neutral name |
-| 1 | `Unknown_6F45E0` | `app/client/co.h:201` | untagged neutral name |
-| 1 | `Unknown_6F4590` | `app/client/co.h:202` | untagged neutral name |
-| 1 | `Unknown_6F58B0` | `app/client/co.h:203` | untagged neutral name |
-| 1 | `Unknown_6F5F60` | `app/client/co.h:206` | untagged neutral name |
-| 1 | `Unknown_7008B0` | `app/client/co.h:207` | untagged neutral name |
-| 1 | `Unknown_6F5850` | `app/client/co.h:208` | untagged neutral name |
-| 1 | `Unknown_6F5880` | `app/client/co.h:209` | untagged neutral name |
-| 1 | `Unknown_6F5A40` | `app/client/co.h:212` | untagged neutral name |
-| 1 | `Unknown_6F5A60` | `app/client/co.h:213` | untagged neutral name |
-| 1 | `Unknown_6F5AB0` | `app/client/co.h:215` | untagged neutral name |
-| 1 | `Unknown_6F5AD0` | `app/client/co.h:216` | untagged neutral name |
-| 1 | `Unknown_6F5AF0` | `app/client/co.h:217` | untagged neutral name |
-| 1 | `Unknown_6F5B10` | `app/client/co.h:218` | untagged neutral name |
-| 1 | `Unknown_6F5B30` | `app/client/co.h:219` | untagged neutral name |
-| 1 | `Unknown_6F5B50` | `app/client/co.h:220` | untagged neutral name |
-| 1 | `Unknown_6F5B90` | `app/client/co.h:222` | untagged neutral name |
-| 1 | `Unknown_6F5BB0` | `app/client/co.h:223` | untagged neutral name |
-| 1 | `Unknown_6F5BD0` | `app/client/co.h:224` | untagged neutral name |
-| 1 | `Unknown_6F5C20` | `app/client/co.h:226` | untagged neutral name |
-| 1 | `Unknown_6F5C50` | `app/client/co.h:227` | untagged neutral name |
-| 1 | `Unknown_6F5C80` | `app/client/co.h:228` | untagged neutral name |
-| 1 | `Unknown_6F5CA0` | `app/client/co.h:229` | untagged neutral name |
-| 1 | `Unknown_6F5CD0` | `app/client/co.h:230` | untagged neutral name |
-| 1 | `Unknown_6F5D00` | `app/client/co.h:231` | untagged neutral name |
-| 1 | `Unknown_6F5D30` | `app/client/co.h:232` | untagged neutral name |
-| 1 | `Unknown_6F5D50` | `app/client/co.h:233` | untagged neutral name |
-| 1 | `Unknown_6F5D70` | `app/client/co.h:234` | untagged neutral name |
-| 1 | `Unknown_6F5D90` | `app/client/co.h:235` | untagged neutral name |
-| 1 | `Unknown_6F5DE0` | `app/client/co.h:236` | untagged neutral name |
-| 1 | `Unknown_6F5E00` | `app/client/co.h:237` | untagged neutral name |
-| 1 | `value` | `app/client/co.h:239` | neutral |
-| 1 | `Unknown_6FC950` | `app/client/co.h:239` | untagged neutral name |
-| 1 | `Unknown_6FC970` | `app/client/co.h:240` | untagged neutral name |
-| 1 | `Unknown_6FED30` | `app/client/co.h:241` | untagged neutral name |
-| 1 | `Unknown_700670` | `app/client/co.h:243` | untagged neutral name |
-| 1 | `Unknown_6F4550` | `app/client/co.h:244` | return type from xor eax, eax |
-| 1 | `Unknown_6F4570` | `app/client/co.h:245` | return type from or eax, -1 |
-| 1 | `Unknown_700800` | `app/client/co.h:246` | return type from xor eax, eax |
-| 1 | `position` | `app/client/co.h:247` | a Vector3 |
-| 1 | `Unknown_700820` | `app/client/co.h:247` | untagged neutral name |
-| 1 | `Unknown_6FC9A0` | `app/client/co.h:250` | untagged neutral name |
-| 1 | `Unknown_6FCB20` | `app/client/co.h:251` | untagged neutral name |
-| 1 | `Unknown_6FD2C0` | `app/client/co.h:252` | untagged neutral name |
-| 1 | `Unknown_6FD310` | `app/client/co.h:253` | neutral: the damage decals' update (not testable by thunk order) |
-| 1 | `Unknown_6FDBD0` | `app/client/co.h:254` | untagged neutral name |
-| 1 | `model` | `app/client/co.h:255` | what 0x6FDBD0 passes |
-| 1 | `Unknown_6FD7A0` | `app/client/co.h:255` | untagged neutral name |
-| 1 | `Unknown_6FE1E0` | `app/client/co.h:256` | untagged neutral name |
-| 1 | `Unknown8CClass` | `app/client/co.h:257` | untagged neutral name |
-| 1 | `Unknown_6F5090` | `app/client/co.h:257` | untagged neutral name |
-| 1 | `Unknown_7009A0` | `app/client/co.h:260` | untagged neutral name |
-| 1 | `Unknown_6FEEE0` | `app/client/co.h:262` | untagged neutral name |
-| 1 | `Unknown_6FCB70` | `app/client/co.h:264` | untagged neutral name |
-| 1 | `Unknown_Create_Aux_Root` | `app/client/co.h:265` | neutral: neutral (D10) |
-| 1 | `unknown` | `app/client/co.h:265` | neutral: parameter of Unknown_Create_Aux_Root |
-| 1 | `Unknown_6F5140` | `app/client/co.h:266` | neutral: a placeholder kept; the parameters are what CREATE passes |
-| 1 | `lego` | `app/client/co.h:267` | what eff_o.cpp's 0x6E8F80 passes |
-| 1 | `Unknown_6FED80` | `app/client/co.h:267` | untagged neutral name |
-| 1 | `Unknown80` | `app/client/co.h:271` | untagged neutral name |
-| 1 | `Unknown8C` | `app/client/co.h:273` | untagged neutral name |
-| 1 | `Unknown95` | `app/client/co.h:276` | untagged neutral name |
-| 1 | `UnknownB1` | `app/client/co.h:284` | untagged neutral name |
-| 1 | `UnknownB4` | `app/client/co.h:285` | untagged neutral name |
-| 1 | `UnknownB8` | `app/client/co.h:286` | untagged neutral name |
-| 1 | `UnknownFC` | `app/client/co.h:291` | untagged neutral name |
-| 1 | `Unknown100` | `app/client/co.h:292` | untagged neutral name |
-| 1 | `Unknown104` | `app/client/co.h:293` | untagged neutral name |
-| 1 | `Unknown118` | `app/client/co.h:294` | untagged neutral name |
-| 1 | `Unknown11C` | `app/client/co.h:295` | untagged neutral name |
-| 1 | `Unknown120` | `app/client/co.h:296` | untagged neutral name |
-| 1 | `Unknown124` | `app/client/co.h:297` | untagged neutral name |
-| 1 | `Unknown128` | `app/client/co.h:298` | untagged neutral name |
-| 1 | `Unknown129` | `app/client/co.h:299` | untagged neutral name |
-| 1 | `Unknown134` | `app/client/co.h:301` | untagged neutral name |
-| 1 | `Unknown144` | `app/client/co.h:302` | untagged neutral name |
-| 1 | `Unknown148` | `app/client/co.h:303` | untagged neutral name |
-| 1 | `Unknown14C` | `app/client/co.h:304` | untagged neutral name |
-| 1 | `Unknown150` | `app/client/co.h:305` | untagged neutral name |
-| 1 | `Unknown154` | `app/client/co.h:306` | untagged neutral name |
-| 1 | `Unknown158` | `app/client/co.h:307` | untagged neutral name |
-| 1 | `Unknown170` | `app/client/co.h:308` | untagged neutral name |
-| 1 | `Unknown184` | `app/client/co.h:311` | untagged neutral name |
-| 1 | `Unknown185` | `app/client/co.h:312` | untagged neutral name |
+| 1 | `Unknown_7008B0` | `app/client/co.cpp:2596` | untagged neutral name |
+| 1 | `Unknown_7009A0` | `app/client/co.cpp:2606` | untagged neutral name |
+| 1 | `Unknown70E2E0Class` | `app/client/co.h:46` | untagged neutral name |
+| 1 | `object` | `app/client/co.h:48` | neutral |
+| 1 | `Unknown_731FA0` | `app/client/co.h:48` | untagged neutral name |
+| 1 | `UnknownB02C90Class` | `app/client/co.h:80` | neutral (D10), named by its vtable |
+| 1 | `UnknownB02C90Class` | `app/client/co.h:83` | neutral: co.cpp passes the object itself |
+| 1 | `Unknown_04` | `app/client/co.h:85` | untagged neutral name |
+| 1 | `Unknown_08` | `app/client/co.h:86` | untagged neutral name |
+| 1 | `child` | `app/client/co.h:87` | what it does with them |
+| 1 | `slot` | `app/client/co.h:87` | what it does with them |
+| 1 | `child_slot` | `app/client/co.h:87` | what it does with them |
+| 1 | `Unknown_0C` | `app/client/co.h:87` | untagged neutral name |
+| 1 | `child` | `app/client/co.h:88` | what it does with them |
+| 1 | `slot` | `app/client/co.h:88` | what it does with them |
+| 1 | `child_slot` | `app/client/co.h:88` | what it does with them |
+| 1 | `Unknown_10` | `app/client/co.h:88` | untagged neutral name |
+| 1 | `parent` | `app/client/co.h:89` | what 0x725610 passes |
+| 1 | `slot` | `app/client/co.h:89` | what 0x725610 passes |
+| 1 | `child_slot` | `app/client/co.h:89` | what 0x725610 passes |
+| 1 | `Unknown_14` | `app/client/co.h:89` | untagged neutral name |
+| 1 | `center` | `app/client/co.h:90` | what it computes |
+| 1 | `radius` | `app/client/co.h:90` | what it computes |
+| 1 | `Unknown_725C60` | `app/client/co.h:90` | untagged neutral name |
+| 1 | `slot` | `app/client/co.h:92` | neutral: parameter of Get_Bone |
+| 1 | `Unknown_725BF0` | `app/client/co.h:93` | untagged neutral name |
+| 1 | `parent` | `app/client/co.h:94` | what 0x7257F0 passes |
+| 1 | `slot` | `app/client/co.h:94` | what 0x7257F0 passes |
+| 1 | `child_slot` | `app/client/co.h:94` | what 0x7257F0 passes |
+| 1 | `Unknown_18` | `app/client/co.h:94` | untagged neutral name |
+| 1 | `BufferStruct` | `app/client/co.h:100` | neutral (D10) |
+| 1 | `ElementStruct` | `app/client/co.h:101` | neutral (D10) |
+| 1 | `Unknown34` | `app/client/co.h:104` | untagged neutral name |
+| 1 | `Unknown38` | `app/client/co.h:105` | untagged neutral name |
+| 1 | `Unknown3C` | `app/client/co.h:106` | untagged neutral name |
+| 1 | `Unknown04` | `app/client/co.h:110` | untagged neutral name |
+| 1 | `Get` | `app/client/co.h:114` | neutral |
+| 1 | `Count` | `app/client/co.h:115` | neutral |
+| 1 | `Data` | `app/client/co.h:117` | neutral |
+| 1 | `Unknown1C` | `app/client/co.h:120` | untagged neutral name |
+| 1 | `Unknown_1C` | `app/client/co.h:134` | untagged neutral name |
+| 1 | `Unknown_20` | `app/client/co.h:135` | untagged neutral name |
+| 1 | `Unknown_24` | `app/client/co.h:136` | untagged neutral name |
+| 1 | `Unknown_28` | `app/client/co.h:137` | untagged neutral name |
+| 1 | `Unknown_2C` | `app/client/co.h:138` | untagged neutral name |
+| 1 | `value` | `app/client/co.h:140` | neutral: parameter of Set_Radius |
+| 1 | `Unknown_3C` | `app/client/co.h:142` | untagged neutral name |
+| 1 | `Unknown_40` | `app/client/co.h:143` | untagged neutral name |
+| 1 | `Unknown_44` | `app/client/co.h:144` | neutral: 0 here; the type-24 object 0x70E330 returns itself |
+| 1 | `Unknown_6FFFF0` | `app/client/co.h:149` | untagged neutral name |
+| 1 | `Unknown_6FF1D0` | `app/client/co.h:150` | untagged neutral name |
+| 1 | `Unknown_700400` | `app/client/co.h:155` | untagged neutral name |
+| 1 | `text` | `app/client/co.h:156` | passed on to 0x6FF7A0 |
+| 1 | `Unknown_6FFC80` | `app/client/co.h:156` | untagged neutral name |
+| 1 | `text` | `app/client/co.h:157` | neutral: parameter of Get_Display_Name |
+| 1 | `Unknown_6F5DC0` | `app/client/co.h:159` | untagged neutral name |
+| 1 | `packet` | `app/client/co.h:162` | the handler's packet |
+| 1 | `Unknown_6FEF70` | `app/client/co.h:162` | untagged neutral name |
+| 1 | `Unknown_6F3810` | `app/client/co.h:163` | untagged neutral name |
+| 1 | `Unknown_6F3ED0` | `app/client/co.h:164` | untagged neutral name |
+| 1 | `pos` | `app/client/co.h:165` | a Vector3 |
+| 1 | `Unknown_6F4E70` | `app/client/co.h:165` | untagged neutral name |
+| 1 | `pos` | `app/client/co.h:166` | a Vector3 |
+| 1 | `Unknown_6F4F30` | `app/client/co.h:166` | untagged neutral name |
+| 1 | `Unknown_6F4290` | `app/client/co.h:167` | untagged neutral name |
+| 1 | `tm` | `app/client/co.h:168` | a Matrix3D |
+| 1 | `Unknown_6F3FA0` | `app/client/co.h:168` | untagged neutral name |
+| 1 | `Unknown_6FBEF0` | `app/client/co.h:169` | untagged neutral name |
+| 1 | `Unknown_6F3BF0` | `app/client/co.h:170` | untagged neutral name |
+| 1 | `Unknown_6F45E0` | `app/client/co.h:171` | untagged neutral name |
+| 1 | `Unknown_6F4590` | `app/client/co.h:172` | untagged neutral name |
+| 1 | `Unknown_6F58B0` | `app/client/co.h:173` | untagged neutral name |
+| 1 | `Unknown_6F5F60` | `app/client/co.h:176` | untagged neutral name |
+| 1 | `Unknown_7008B0` | `app/client/co.h:177` | untagged neutral name |
+| 1 | `Unknown_6F5850` | `app/client/co.h:178` | untagged neutral name |
+| 1 | `Unknown_6F5880` | `app/client/co.h:179` | untagged neutral name |
+| 1 | `Unknown_6F5A40` | `app/client/co.h:182` | untagged neutral name |
+| 1 | `Unknown_6F5A60` | `app/client/co.h:183` | untagged neutral name |
+| 1 | `Unknown_6F5AB0` | `app/client/co.h:185` | untagged neutral name |
+| 1 | `Unknown_6F5AD0` | `app/client/co.h:186` | untagged neutral name |
+| 1 | `Unknown_6F5AF0` | `app/client/co.h:187` | untagged neutral name |
+| 1 | `Unknown_6F5B10` | `app/client/co.h:188` | untagged neutral name |
+| 1 | `Unknown_6F5B30` | `app/client/co.h:189` | untagged neutral name |
+| 1 | `Unknown_6F5B50` | `app/client/co.h:190` | untagged neutral name |
+| 1 | `Unknown_6F5B90` | `app/client/co.h:192` | untagged neutral name |
+| 1 | `Unknown_6F5BB0` | `app/client/co.h:193` | untagged neutral name |
+| 1 | `Unknown_6F5BD0` | `app/client/co.h:194` | untagged neutral name |
+| 1 | `Unknown_6F5C20` | `app/client/co.h:196` | untagged neutral name |
+| 1 | `Unknown_6F5C50` | `app/client/co.h:197` | untagged neutral name |
+| 1 | `Unknown_6F5C80` | `app/client/co.h:198` | untagged neutral name |
+| 1 | `Unknown_6F5CA0` | `app/client/co.h:199` | untagged neutral name |
+| 1 | `Unknown_6F5CD0` | `app/client/co.h:200` | untagged neutral name |
+| 1 | `Unknown_6F5D00` | `app/client/co.h:201` | untagged neutral name |
+| 1 | `Unknown_6F5D30` | `app/client/co.h:202` | untagged neutral name |
+| 1 | `Unknown_6F5D50` | `app/client/co.h:203` | untagged neutral name |
+| 1 | `Unknown_6F5D70` | `app/client/co.h:204` | untagged neutral name |
+| 1 | `Unknown_6F5D90` | `app/client/co.h:205` | untagged neutral name |
+| 1 | `Unknown_6F5DE0` | `app/client/co.h:206` | untagged neutral name |
+| 1 | `Unknown_6F5E00` | `app/client/co.h:207` | untagged neutral name |
+| 1 | `value` | `app/client/co.h:209` | neutral |
+| 1 | `Unknown_6FC950` | `app/client/co.h:209` | untagged neutral name |
+| 1 | `Unknown_6FC970` | `app/client/co.h:210` | untagged neutral name |
+| 1 | `Unknown_6FED30` | `app/client/co.h:211` | untagged neutral name |
+| 1 | `Unknown_700670` | `app/client/co.h:213` | untagged neutral name |
+| 1 | `Unknown_6F4550` | `app/client/co.h:214` | return type from xor eax, eax |
+| 1 | `Unknown_6F4570` | `app/client/co.h:215` | return type from or eax, -1 |
+| 1 | `Unknown_700800` | `app/client/co.h:216` | return type from xor eax, eax |
+| 1 | `position` | `app/client/co.h:217` | a Vector3 |
+| 1 | `Unknown_700820` | `app/client/co.h:217` | untagged neutral name |
+| 1 | `Unknown_6FC9A0` | `app/client/co.h:220` | untagged neutral name |
+| 1 | `Unknown_6FCB20` | `app/client/co.h:221` | untagged neutral name |
+| 1 | `Unknown_6FD2C0` | `app/client/co.h:222` | untagged neutral name |
+| 1 | `Unknown_6FD310` | `app/client/co.h:223` | neutral: the damage decals' update (not testable by thunk order) |
+| 1 | `Unknown_6FDBD0` | `app/client/co.h:224` | untagged neutral name |
+| 1 | `model` | `app/client/co.h:225` | what 0x6FDBD0 passes |
+| 1 | `Unknown_6FD7A0` | `app/client/co.h:225` | untagged neutral name |
+| 1 | `Unknown_6FE1E0` | `app/client/co.h:226` | untagged neutral name |
+| 1 | `Unknown8CClass` | `app/client/co.h:227` | untagged neutral name |
+| 1 | `Unknown_6F5090` | `app/client/co.h:227` | untagged neutral name |
+| 1 | `Unknown_7009A0` | `app/client/co.h:230` | untagged neutral name |
+| 1 | `Unknown_6FEEE0` | `app/client/co.h:232` | untagged neutral name |
+| 1 | `Unknown_6FCB70` | `app/client/co.h:234` | untagged neutral name |
+| 1 | `Unknown_Create_Aux_Root` | `app/client/co.h:235` | neutral: neutral (D10) |
+| 1 | `unknown` | `app/client/co.h:235` | neutral: parameter of Unknown_Create_Aux_Root |
+| 1 | `Unknown_6F5140` | `app/client/co.h:236` | neutral: a placeholder kept; the parameters are what CREATE passes |
+| 1 | `lego` | `app/client/co.h:237` | what eff_o.cpp's 0x6E8F80 passes |
+| 1 | `Unknown_6FED80` | `app/client/co.h:237` | untagged neutral name |
+| 1 | `Unknown80` | `app/client/co.h:241` | untagged neutral name |
+| 1 | `Unknown8C` | `app/client/co.h:243` | untagged neutral name |
+| 1 | `Unknown95` | `app/client/co.h:246` | untagged neutral name |
+| 1 | `UnknownB1` | `app/client/co.h:254` | untagged neutral name |
+| 1 | `UnknownB4` | `app/client/co.h:255` | untagged neutral name |
+| 1 | `UnknownB8` | `app/client/co.h:256` | untagged neutral name |
+| 1 | `UnknownFC` | `app/client/co.h:261` | untagged neutral name |
+| 1 | `Unknown100` | `app/client/co.h:262` | untagged neutral name |
+| 1 | `Unknown104` | `app/client/co.h:263` | untagged neutral name |
+| 1 | `Unknown118` | `app/client/co.h:264` | untagged neutral name |
+| 1 | `Unknown11C` | `app/client/co.h:265` | untagged neutral name |
+| 1 | `Unknown120` | `app/client/co.h:266` | untagged neutral name |
+| 1 | `Unknown124` | `app/client/co.h:267` | untagged neutral name |
+| 1 | `Unknown128` | `app/client/co.h:268` | untagged neutral name |
+| 1 | `Unknown129` | `app/client/co.h:269` | untagged neutral name |
+| 1 | `Unknown134` | `app/client/co.h:271` | untagged neutral name |
+| 1 | `Unknown144` | `app/client/co.h:272` | untagged neutral name |
+| 1 | `Unknown148` | `app/client/co.h:273` | untagged neutral name |
+| 1 | `Unknown14C` | `app/client/co.h:274` | untagged neutral name |
+| 1 | `Unknown150` | `app/client/co.h:275` | untagged neutral name |
+| 1 | `Unknown154` | `app/client/co.h:276` | untagged neutral name |
+| 1 | `Unknown158` | `app/client/co.h:277` | untagged neutral name |
+| 1 | `Unknown170` | `app/client/co.h:278` | untagged neutral name |
+| 1 | `Unknown184` | `app/client/co.h:281` | untagged neutral name |
+| 1 | `Unknown185` | `app/client/co.h:282` | untagged neutral name |
+| 1 | `UnknownB006B8Class` | `app/client/co.h:308` | neutral (D10), named by its vtable |
 | 1 | `Unknown_18` | `app/client/co_data.cpp:60` | untagged neutral name |
 | 1 | `Unknown_18` | `app/client/co_data.h:42` | the client's slot |
 | 1 | `Unknown_70CC40` | `app/client/co_player_relationship.cpp:12` | cpacket.cpp's RELATIONSHIP 137 handler |
@@ -3836,7 +3831,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_686DD0` | `app/client/intrlist.h:20` | neutral |
 | 1 | `robj` | `app/client/intrlist.h:20` | neutral: parameter of Unknown_686DD0 |
 | 1 | `Unknown_686F10` | `app/client/intrlist.h:23` | neutral: what intrface.cpp passes |
-| 1 | `Unknown_686F10` | `app/client/intrlist.h:24` | neutral: the int form, cast |
 | 1 | `List` | `app/client/intrlist.h:26` | neutral: its type |
 | 1 | `Unknown15C` | `app/client/inv_data.cpp:22` | untagged neutral name |
 | 1 | `Unknown_688830` | `app/client/inv_data.cpp:34` | untagged neutral name |
@@ -5397,7 +5391,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown1EF` | `app/client/sbaseview.h:370` | untagged neutral name |
 | 1 | `Unknown1F0` | `app/client/sbaseview.h:370` | untagged neutral name |
 | 1 | `Unknown_74CA90` | `app/client/sclient.cpp:38` | untagged neutral name |
-| 1 | `Unknown_RefCountPtr_Size` | `app/client/sclient.cpp:125` | not the client's: instantiates RefCountPtr<RefCountClass>, so 0x744C10's Create_Peek(RefCountClass *) 0x514960 is visible (VC6 injects a template's friends only once it is instantiated) |
 | 1 | `StarbaseViewClass::PTrade` | `app/client/sclient.cpp:128` | neutral (D10) |
 | 1 | `SClientCallbackBaseClass` | `app/client/sclient.cpp:262` | neutral (D10) |
 | 1 | `SClientCallbackClass` | `app/client/sclient.cpp:263` | neutral (D10) |
@@ -5438,11 +5431,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_817070` | `app/client/sclient.cpp:397` | untagged neutral name |
 | 1 | `Unknown_814620` | `app/client/sclient.cpp:398` | untagged neutral name |
 | 1 | `Unknown_70A7E0` | `app/client/sclient.cpp:400` | untagged neutral name |
-| 1 | `Unknown_Px_Process` | `app/client/sclient.cpp:406` | neutral |
-| 1 | `Unknown_Set_FOV` | `app/client/sclient.cpp:406` | neutral |
-| 1 | `client` | `app/client/sclient.cpp:406` | neutral |
-| 1 | `cm` | `app/client/sclient.cpp:406` | neutral |
-| 1 | `fov` | `app/client/sclient.cpp:406` | neutral |
 | 1 | `Unknown_BE67BC` | `app/client/sclient.cpp:410` | untagged neutral name |
 | 1 | `Unknown_745350` | `app/client/sclient.cpp:414` | untagged neutral name |
 | 1 | `Unknown13CC` | `app/client/sclient.cpp:415` | untagged neutral name |
@@ -5499,9 +5487,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_743440` | `app/client/sclient.cpp:1064` | untagged neutral name |
 | 1 | `if` | `app/client/sclient.cpp:1067` | neutral: the loop's counter |
 | 1 | `Unknown_Module` | `app/client/sclient.cpp:1078` | neutral (D10) |
-| 1 | `Unknown_Get_FOV` | `app/client/sclient.cpp:1078` | neutral (D10) |
 | 1 | `Unknown_Register_Key` | `app/client/sclient.cpp:1078` | neutral (D10) |
-| 1 | `cm` | `app/client/sclient.cpp:1078` | neutral (D10) |
 | 1 | `module` | `app/client/sclient.cpp:1078` | neutral (D10) |
 | 1 | `name` | `app/client/sclient.cpp:1078` | neutral (D10) |
 | 1 | `id` | `app/client/sclient.cpp:1078` | neutral (D10) |
@@ -5671,556 +5657,439 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `SClientUnknown12C4Class` | `app/client/sclient.cpp:5467` | untagged neutral name |
 | 1 | `Unknown_Copy_Root` | `app/client/sclient.cpp:5488` | neutral (D10) |
 | 1 | `Unknown_0C` | `app/client/sclient.cpp:5492` | untagged neutral name |
-| 1 | `LoginUnknown18Class` | `app/client/sclient.h:43` | untagged neutral name |
-| 1 | `ScriptedMovieEffectStruct` | `app/client/sclient.h:73` | neutral (D10) |
-| 1 | `SClientUnknown12C4Class` | `app/client/sclient.h:99` | neutral (D10): the elements of SpaceClientClass +0x12C4 |
-| 1 | `DecalLibraryClass` | `app/client/sclient.h:100` | neutral (D10): 0xB8 bytes, destructor 0x618A50; decal.cpp's 0x75BE00 loads the decal INIs into it |
-| 1 | `SClientUnknown12BCClass` | `app/client/sclient.h:102` | neutral (D10): what SpaceClientClass +0x12BC points to (a virtual destructor) |
-| 1 | `ViewUnknown34MessageStruct` | `app/client/sclient.h:154` | neutral (D10): a box queued while one is shown (0x10 bytes, 0x589140) |
-| 1 | `ViewUnknown34MessageStruct` | `app/client/sclient.h:156` | neutral: the class's constructor (its class name is neutral) |
-| 1 | `Type` | `app/client/sclient.h:158` | 0x588A70's argument |
-| 1 | `Text` | `app/client/sclient.h:159` | 0x588A70's argument |
-| 1 | `FollowMouse` | `app/client/sclient.h:160` | 0x588480 centres the box on the pointer |
-| 1 | `HideOnKey` | `app/client/sclient.h:161` | 0x588A20 hides the box instead of keeping the key |
-| 1 | `Width` | `app/client/sclient.h:162` | the text's split width (0x588DC0) |
-| 1 | `x` | `app/client/sclient.h:169` | slot +0x30's |
-| 1 | `y` | `app/client/sclient.h:169` | slot +0x30's |
-| 1 | `Unknown_5898F0` | `app/client/sclient.h:169` | untagged neutral name |
-| 1 | `type` | `app/client/sclient.h:171` | what the function does with them |
-| 1 | `follow_mouse` | `app/client/sclient.h:171` | what the function does with them |
-| 1 | `text` | `app/client/sclient.h:171` | what the function does with them |
-| 1 | `width` | `app/client/sclient.h:171` | what the function does with them |
-| 1 | `hide_on_key` | `app/client/sclient.h:171` | what the function does with them |
-| 1 | `flush` | `app/client/sclient.h:171` | what the function does with them |
-| 1 | `Unknown_588A70` | `app/client/sclient.h:171` | untagged neutral name |
-| 1 | `Is_HTML` | `app/client/sclient.h:172` | what it tests |
-| 1 | `type` | `app/client/sclient.h:174` | 0x588A70's |
-| 1 | `Unknown_5896C0` | `app/client/sclient.h:174` | untagged neutral name |
-| 1 | `Unknown_5890B0` | `app/client/sclient.h:176` | untagged neutral name |
-| 1 | `key` | `app/client/sclient.h:180` | InterfaceMemberClass's |
-| 1 | `Unknown_587D50` | `app/client/sclient.h:182` | untagged neutral name |
-| 1 | `Unknown_588340` | `app/client/sclient.h:183` | untagged neutral name |
-| 1 | `text` | `app/client/sclient.h:184` | neutral: parameter of Set_Message_Text |
-| 1 | `width` | `app/client/sclient.h:184` | neutral: parameter of Set_Message_Text |
-| 1 | `ini` | `app/client/sclient.h:186` | neutral: parameter of Get_Font_Name |
-| 1 | `HasOptions` | `app/client/sclient.h:190` | set when Option0 was found |
-| 1 | `FollowMouse` | `app/client/sclient.h:191` | as the message's |
-| 1 | `HideOnKey` | `app/client/sclient.h:192` | as the message's |
-| 1 | `OptionCount` | `app/client/sclient.h:194` | Option%d's count |
-| 1 | `Button` | `app/client/sclient.h:195` | tsk_login.h's 'button' |
-| 1 | `Window` | `app/client/sclient.h:196` | the section's |
-| 1 | `Info` | `app/client/sclient.h:197` | the section's |
-| 1 | `Gadget` | `app/client/sclient.h:198` | neutral |
-| 1 | `Headers` | `app/client/sclient.h:199` | dialogbox.ini's 'Header%d' |
-| 1 | `Options` | `app/client/sclient.h:200` | dialogbox.ini's 'Option%d' |
-| 1 | `OptionTexts` | `app/client/sclient.h:201` | neutral |
-| 1 | `OptionGadgets` | `app/client/sclient.h:202` | neutral |
-| 1 | `Keys` | `app/client/sclient.h:203` | the entries' |
-| 1 | `Queue` | `app/client/sclient.h:205` | what it holds |
-| 1 | `HTML` | `app/client/sclient.h:206` | Is_HTML's |
-| 1 | `URL` | `app/client/sclient.h:207` | what 0x7CAD00 gets |
-| 1 | `BrowserDelay` | `app/client/sclient.h:208` | what it counts |
-| 1 | `MaxLines` | `app/client/sclient.h:209` | the headers' count |
-| 1 | `arg` | `app/client/sclient.h:225` | neutral |
-| 1 | `Unknown_18` | `app/client/sclient.h:225` | untagged neutral name |
-| 1 | `Unknown_1C` | `app/client/sclient.h:226` | untagged neutral name |
-| 1 | `Unknown_20` | `app/client/sclient.h:227` | neutral: the view as an Unknown65B810ViewClass, or 0 (a cast slot; its class unnamed) |
-| 1 | `Unknown_28` | `app/client/sclient.h:229` | neutral: the character view or 0 |
-| 1 | `Unknown_2C` | `app/client/sclient.h:230` | untagged neutral name |
-| 1 | `Unknown_30` | `app/client/sclient.h:231` | neutral: the starbase view or 0 |
-| 1 | `Unknown_34` | `app/client/sclient.h:232` | neutral: the 3-D movie view or 0 |
-| 1 | `Unknown_38` | `app/client/sclient.h:233` | untagged neutral name |
-| 1 | `Unknown_3C` | `app/client/sclient.h:234` | neutral: a scene, 0 here |
-| 1 | `ini` | `app/client/sclient.h:235` | what 0x745080 passes |
-| 1 | `Unknown_6B4900` | `app/client/sclient.h:235` | untagged neutral name |
-| 1 | `Get_Unknown04` | `app/client/sclient.h:239` | neutral (D10): the member it returns |
-| 1 | `Unknown04` | `app/client/sclient.h:239` | untagged neutral name |
-| 1 | `task` | `app/client/sclient.h:254` | what the callers pass |
-| 1 | `arg` | `app/client/sclient.h:254` | what the callers pass |
-| 1 | `Unknown_3C` | `app/client/sclient.h:262` | neutral: the +0x24 scene |
-| 1 | `Unknown24` | `app/client/sclient.h:262` | untagged neutral name |
-| 1 | `Unknown_40` | `app/client/sclient.h:263` | untagged neutral name |
-| 1 | `Unknown_44` | `app/client/sclient.h:264` | neutral: the client's software mouse, 0 here |
-| 1 | `Unknown_48` | `app/client/sclient.h:265` | neutral: the +0x24 scene, as +0x3C |
-| 1 | `Unknown_4C` | `app/client/sclient.h:266` | neutral: the +0x28 camera |
-| 1 | `Unknown28` | `app/client/sclient.h:266` | untagged neutral name |
-| 1 | `Unknown_50` | `app/client/sclient.h:267` | neutral: the +0x1C scene |
-| 1 | `Unknown1C` | `app/client/sclient.h:267` | untagged neutral name |
-| 1 | `Unknown_54` | `app/client/sclient.h:268` | neutral: the +0x20 camera |
-| 1 | `Unknown20` | `app/client/sclient.h:268` | untagged neutral name |
-| 1 | `Unknown_65B570` | `app/client/sclient.h:271` | untagged neutral name |
-| 1 | `min` | `app/client/sclient.h:272` | CameraClass::Get_View_Plane's |
-| 1 | `max` | `app/client/sclient.h:272` | CameraClass::Get_View_Plane's |
-| 1 | `Unknown_65B610` | `app/client/sclient.h:272` | untagged neutral name |
-| 1 | `norm` | `app/client/sclient.h:273` | its counterpart in 0x65B6C0 |
-| 1 | `Unknown_65B650` | `app/client/sclient.h:273` | untagged neutral name |
-| 1 | `coords` | `app/client/sclient.h:274` | its counterpart in 0x65B650 |
-| 1 | `Unknown_65B6C0` | `app/client/sclient.h:274` | untagged neutral name |
-| 1 | `scene` | `app/client/sclient.h:275` | neutral: parameter of Add_PIP_Scene |
-| 1 | `camera` | `app/client/sclient.h:275` | neutral: parameter of Add_PIP_Scene |
-| 1 | `poly_budget` | `app/client/sclient.h:275` | neutral: parameter of Add_PIP_Scene |
-| 1 | `sort_level` | `app/client/sclient.h:275` | neutral: parameter of Add_PIP_Scene |
-| 1 | `scene` | `app/client/sclient.h:276` | neutral: parameter of Remove_PIP_Scene |
-| 1 | `Get_Unknown34` | `app/client/sclient.h:277` | neutral (D10): the member it returns |
-| 1 | `Unknown14` | `app/client/sclient.h:279` | untagged neutral name |
-| 1 | `Unknown18` | `app/client/sclient.h:280` | untagged neutral name |
-| 1 | `Unknown2C` | `app/client/sclient.h:285` | untagged neutral name |
-| 1 | `Unknown34` | `app/client/sclient.h:287` | neutral: parameter of Unknown34 |
-| 1 | `Unknown65B810ViewClass` | `app/client/sclient.h:297` | neutral (D10) |
-| 1 | `task` | `app/client/sclient.h:300` | what the main view passes |
-| 1 | `arg` | `app/client/sclient.h:300` | what the main view passes |
-| 1 | `Unknown_20` | `app/client/sclient.h:302` | neutral: the view as an Unknown65B810ViewClass, or 0 (a cast slot; its class unnamed) |
-| 1 | `Unknown_44` | `app/client/sclient.h:303` | neutral: the client's software mouse |
-| 1 | `task` | `app/client/sclient.h:323` | what SpaceClientClass::Init passes |
-| 1 | `Unknown4C` | `app/client/sclient.h:328` | untagged neutral name |
-| 1 | `MainViewUnknown13CClass` | `app/client/sclient.h:366` | neutral (D10) |
-| 1 | `Get_Unknown90` | `app/client/sclient.h:369` | neutral (D10): the member it returns |
-| 1 | `Unknown90` | `app/client/sclient.h:369` | untagged neutral name |
-| 1 | `MainViewSceneUnknown98Class` | `app/client/sclient.h:381` | neutral (D10) |
-| 1 | `dir` | `app/client/sclient.h:384` | what Update passes |
-| 1 | `Unknown_493D00` | `app/client/sclient.h:384` | untagged neutral name |
-| 1 | `view` | `app/client/sclient.h:395` | what the main view passes |
-| 1 | `client` | `app/client/sclient.h:395` | what the main view passes |
-| 1 | `type` | `app/client/sclient.h:397` | neutral: parameter of Add_Effect |
-| 1 | `amount` | `app/client/sclient.h:397` | neutral: parameter of Add_Effect |
-| 1 | `time` | `app/client/sclient.h:397` | neutral: parameter of Add_Effect |
-| 1 | `Unknown15` | `app/client/sclient.h:402` | untagged neutral name |
-| 1 | `client` | `app/client/sclient.h:450` | what both pass |
-| 1 | `on` | `app/client/sclient.h:452` | what the handler passes |
-| 1 | `Unknown_5E2F70` | `app/client/sclient.h:452` | untagged neutral name |
-| 1 | `Unknown_5E3050` | `app/client/sclient.h:452` | untagged neutral name |
-| 1 | `Unknown_5E3130` | `app/client/sclient.h:452` | untagged neutral name |
-| 1 | `key` | `app/client/sclient.h:457` | InterfaceMemberClass's |
-| 1 | `view` | `app/client/sclient.h:458` | neutral: parameter of Change_View |
-| 1 | `arg` | `app/client/sclient.h:458` | neutral: parameter of Change_View |
-| 1 | `name` | `app/client/sclient.h:459` | neutral |
-| 1 | `visible` | `app/client/sclient.h:459` | neutral |
-| 1 | `text` | `app/client/sclient.h:459` | neutral |
-| 1 | `Unknown_5E3210` | `app/client/sclient.h:459` | untagged neutral name |
-| 1 | `Unknown_5E3340` | `app/client/sclient.h:460` | untagged neutral name |
-| 1 | `on` | `app/client/sclient.h:461` | neutral: parameter of Enable_Buttons |
-| 1 | `Unknown_5E37F0` | `app/client/sclient.h:462` | untagged neutral name |
-| 1 | `Unknown_5E39F0` | `app/client/sclient.h:463` | untagged neutral name |
-| 1 | `Unknown_5E3C90` | `app/client/sclient.h:464` | untagged neutral name |
-| 1 | `Unknown0AC` | `app/client/sclient.h:466` | untagged neutral name |
-| 1 | `Unknown0B0` | `app/client/sclient.h:467` | untagged neutral name |
-| 1 | `Unknown0B8` | `app/client/sclient.h:469` | untagged neutral name |
-| 1 | `Unknown0E0` | `app/client/sclient.h:478` | neutral |
-| 1 | `MainViewUnknown1E0Class` | `app/client/sclient.h:493` | neutral (D10) |
-| 1 | `arg` | `app/client/sclient.h:543` | neutral |
-| 1 | `x` | `app/client/sclient.h:547` | what the body does with them |
-| 1 | `y` | `app/client/sclient.h:547` | what the body does with them |
-| 1 | `skip_avatar` | `app/client/sclient.h:547` | what the body does with them |
-| 1 | `arg4` | `app/client/sclient.h:547` | what the body does with them |
-| 1 | `Unknown_60` | `app/client/sclient.h:547` | untagged neutral name |
-| 1 | `Unknown_64` | `app/client/sclient.h:548` | untagged neutral name |
-| 1 | `Unknown_68` | `app/client/sclient.h:549` | untagged neutral name |
-| 1 | `Unknown110` | `app/client/sclient.h:549` | untagged neutral name |
-| 1 | `Unknown_6C` | `app/client/sclient.h:550` | untagged neutral name |
-| 1 | `Unknown_70` | `app/client/sclient.h:551` | untagged neutral name |
-| 1 | `Unknown118` | `app/client/sclient.h:551` | untagged neutral name |
-| 1 | `Unknown_74` | `app/client/sclient.h:552` | untagged neutral name |
-| 1 | `Unknown11C` | `app/client/sclient.h:552` | untagged neutral name |
-| 1 | `Unknown_78` | `app/client/sclient.h:553` | untagged neutral name |
-| 1 | `Unknown_7C` | `app/client/sclient.h:554` | neutral: the +0x12C camera, as +0x58 |
-| 1 | `Unknown_50CC10` | `app/client/sclient.h:558` | untagged neutral name |
-| 1 | `Unknown_50CE00` | `app/client/sclient.h:560` | untagged neutral name |
-| 1 | `Unknown_50CF70` | `app/client/sclient.h:561` | untagged neutral name |
-| 1 | `Unknown_510440` | `app/client/sclient.h:567` | untagged neutral name |
-| 1 | `index` | `app/client/sclient.h:568` | Enter_Child's |
-| 1 | `Unknown_5103F0` | `app/client/sclient.h:568` | untagged neutral name |
-| 1 | `camera` | `app/client/sclient.h:574` | what the callers pass |
-| 1 | `under` | `app/client/sclient.h:574` | what the callers pass |
-| 1 | `arg` | `app/client/sclient.h:575` | neutral: parameter of Render_Sea_Tint |
-| 1 | `Unknown_5141A0` | `app/client/sclient.h:577` | untagged neutral name |
-| 1 | `Unknown_5141E0` | `app/client/sclient.h:578` | untagged neutral name |
-| 1 | `Unknown_514220` | `app/client/sclient.h:579` | untagged neutral name |
-| 1 | `Unknown_512400` | `app/client/sclient.h:580` | untagged neutral name |
-| 1 | `Get_Unknown13C` | `app/client/sclient.h:582` | neutral (D10): the member it returns |
-| 1 | `base_asset` | `app/client/sclient.h:583` | SERVER_PARAMETERS 66's BackdropBaseAsset |
-| 1 | `Unknown_513540` | `app/client/sclient.h:583` | untagged neutral name |
-| 1 | `Unknown_513600` | `app/client/sclient.h:584` | neutral: what influence.cpp passes |
-| 1 | `target` | `app/client/sclient.h:585` | the scanner's |
-| 1 | `assessment` | `app/client/sclient.h:585` | the scanner's |
-| 1 | `sound` | `app/client/sclient.h:585` | the scanner's |
-| 1 | `level` | `app/client/sclient.h:585` | the scanner's |
-| 1 | `Unknown_513630` | `app/client/sclient.h:585` | untagged neutral name |
-| 1 | `Unknown_5136A0` | `app/client/sclient.h:586` | untagged neutral name |
-| 1 | `sector` | `app/client/sclient.h:587` | the packet's SectorNum |
-| 1 | `Unknown_513700` | `app/client/sclient.h:587` | untagged neutral name |
-| 1 | `sector` | `app/client/sclient.h:588` | the packet's SectorNum |
-| 1 | `Unknown_5137F0` | `app/client/sclient.h:588` | untagged neutral name |
-| 1 | `sector` | `app/client/sclient.h:589` | the packet's SectorNum |
-| 1 | `Unknown_513B90` | `app/client/sclient.h:589` | untagged neutral name |
-| 1 | `value` | `app/client/sclient.h:592` | neutral: parameter of Set_Debris_Density |
-| 1 | `arg` | `app/client/sclient.h:595` | neutral: parameter of Set_Debris_Spacing |
-| 1 | `arg` | `app/client/sclient.h:597` | neutral: parameter of Set_Debris_Size |
-| 1 | `arg` | `app/client/sclient.h:598` | neutral: parameter of Get_Debris_Color |
-| 1 | `arg` | `app/client/sclient.h:599` | neutral: parameter of Set_Debris_Color |
-| 1 | `arg` | `app/client/sclient.h:601` | neutral: parameter of Set_Debris_Alpha |
-| 1 | `arg` | `app/client/sclient.h:603` | neutral: parameter of Set_Debris_Min_Dist |
-| 1 | `arg` | `app/client/sclient.h:605` | neutral |
-| 1 | `Unknown_513F30` | `app/client/sclient.h:605` | untagged neutral name |
-| 1 | `file` | `app/client/sclient.h:606` | Printf_Indented's |
-| 1 | `indent` | `app/client/sclient.h:606` | Printf_Indented's |
-| 1 | `Unknown_513F60` | `app/client/sclient.h:606` | untagged neutral name |
-| 1 | `arg` | `app/client/sclient.h:607` | neutral |
-| 1 | `Unknown_513F80` | `app/client/sclient.h:607` | untagged neutral name |
-| 1 | `Unknown_513FA0` | `app/client/sclient.h:608` | untagged neutral name |
-| 1 | `Unknown_513FC0` | `app/client/sclient.h:609` | untagged neutral name |
-| 1 | `x` | `app/client/sclient.h:611` | neutral |
-| 1 | `y` | `app/client/sclient.h:611` | neutral |
-| 1 | `fx` | `app/client/sclient.h:611` | neutral |
-| 1 | `fy` | `app/client/sclient.h:611` | neutral |
-| 1 | `Unknown_512B10` | `app/client/sclient.h:611` | untagged neutral name |
-| 1 | `Unknown_514400` | `app/client/sclient.h:614` | untagged neutral name |
-| 1 | `Unknown_514450` | `app/client/sclient.h:615` | untagged neutral name |
-| 1 | `Unknown144` | `app/client/sclient.h:647` | untagged neutral name |
-| 1 | `Unknown164` | `app/client/sclient.h:649` | untagged neutral name |
-| 1 | `Unknown168` | `app/client/sclient.h:650` | untagged neutral name |
-| 1 | `Unknown16C` | `app/client/sclient.h:651` | untagged neutral name |
-| 1 | `Unknown1CC` | `app/client/sclient.h:658` | untagged neutral name |
-| 1 | `Unknown1D4` | `app/client/sclient.h:660` | untagged neutral name |
-| 1 | `Unknown1E0` | `app/client/sclient.h:663` | untagged neutral name |
-| 1 | `Unknown1E4` | `app/client/sclient.h:664` | untagged neutral name |
-| 1 | `source_sector` | `app/client/sclient.h:679` | the packet's fields |
-| 1 | `source_system` | `app/client/sclient.h:679` | the packet's fields |
-| 1 | `name` | `app/client/sclient.h:679` | the packet's fields |
-| 1 | `system` | `app/client/sclient.h:679` | the packet's fields |
-| 1 | `Unknown_691830` | `app/client/sclient.h:679` | untagged neutral name |
-| 1 | `Unknown_692160` | `app/client/sclient.h:681` | untagged neutral name |
-| 1 | `Unknown50` | `app/client/sclient.h:683` | untagged neutral name |
-| 1 | `Unknown54` | `app/client/sclient.h:684` | untagged neutral name |
-| 1 | `Unknown58` | `app/client/sclient.h:685` | untagged neutral name |
-| 1 | `Unknown5C` | `app/client/sclient.h:686` | untagged neutral name |
-| 1 | `Unknown60` | `app/client/sclient.h:687` | untagged neutral name |
-| 1 | `Unknown64` | `app/client/sclient.h:688` | untagged neutral name |
-| 1 | `ScriptedMovieInterfaceClass` | `app/client/sclient.h:712` | neutral (D10) |
-| 1 | `Unknown_00` | `app/client/sclient.h:715` | untagged neutral name |
-| 1 | `camera` | `app/client/sclient.h:716` | what 0x8023A0 passes |
-| 1 | `Unknown_04` | `app/client/sclient.h:716` | untagged neutral name |
-| 1 | `ScriptedMovieFadeClass` | `app/client/sclient.h:719` | neutral (D10) |
-| 1 | `time` | `app/client/sclient.h:723` | neutral |
-| 1 | `Unknown_80A5A0` | `app/client/sclient.h:723` | untagged neutral name |
-| 1 | `time` | `app/client/sclient.h:724` | neutral |
-| 1 | `from` | `app/client/sclient.h:724` | neutral |
-| 1 | `to` | `app/client/sclient.h:724` | neutral |
-| 1 | `Unknown_80A730` | `app/client/sclient.h:724` | untagged neutral name |
-| 1 | `ScriptedMovieObjectStruct` | `app/client/sclient.h:743` | neutral (D10) |
-| 1 | `Unknown08` | `app/client/sclient.h:744` | untagged neutral name |
-| 1 | `ScriptedMovieBoneObjectStruct` | `app/client/sclient.h:749` | neutral (D10) |
-| 1 | `Unknown_802930` | `app/client/sclient.h:765` | untagged neutral name |
-| 1 | `event` | `app/client/sclient.h:766` | what it gets |
-| 1 | `Unknown_802960` | `app/client/sclient.h:766` | untagged neutral name |
-| 1 | `Unknown_8027C0` | `app/client/sclient.h:767` | untagged neutral name |
-| 1 | `Unknown_801860` | `app/client/sclient.h:768` | untagged neutral name |
-| 1 | `Unknown_8019A0` | `app/client/sclient.h:769` | untagged neutral name |
-| 1 | `params` | `app/client/sclient.h:770` | neutral |
-| 1 | `Unknown_804A70` | `app/client/sclient.h:770` | untagged neutral name |
-| 1 | `Unknown_801AE0` | `app/client/sclient.h:771` | untagged neutral name |
-| 1 | `Unknown_801C40` | `app/client/sclient.h:772` | untagged neutral name |
-| 1 | `time` | `app/client/sclient.h:775` | neutral |
-| 1 | `Unknown_807520` | `app/client/sclient.h:775` | untagged neutral name |
-| 1 | `line` | `app/client/sclient.h:776` | neutral |
-| 1 | `Unknown_803310` | `app/client/sclient.h:776` | untagged neutral name |
-| 1 | `Unknown_802B20` | `app/client/sclient.h:777` | untagged neutral name |
-| 1 | `time` | `app/client/sclient.h:778` | what the fade gets |
-| 1 | `Unknown_8022C0` | `app/client/sclient.h:778` | untagged neutral name |
-| 1 | `time` | `app/client/sclient.h:779` | what the fade gets |
-| 1 | `Unknown_802330` | `app/client/sclient.h:779` | untagged neutral name |
-| 1 | `on` | `app/client/sclient.h:780` | neutral |
-| 1 | `Unknown_802900` | `app/client/sclient.h:781` | untagged neutral name |
-| 1 | `arg` | `app/client/sclient.h:782` | neutral |
-| 1 | `Unknown_802AD0` | `app/client/sclient.h:782` | untagged neutral name |
-| 1 | `Unknown_802D30` | `app/client/sclient.h:783` | untagged neutral name |
-| 1 | `Unknown_8099B0` | `app/client/sclient.h:783` | untagged neutral name |
-| 1 | `Unknown_809710` | `app/client/sclient.h:785` | untagged neutral name |
-| 1 | `Unknown_809730` | `app/client/sclient.h:786` | untagged neutral name |
-| 1 | `params` | `app/client/sclient.h:787` | neutral |
-| 1 | `params` | `app/client/sclient.h:788` | neutral |
-| 1 | `params` | `app/client/sclient.h:789` | neutral |
-| 1 | `params` | `app/client/sclient.h:790` | neutral |
-| 1 | `params` | `app/client/sclient.h:791` | neutral |
-| 1 | `params` | `app/client/sclient.h:792` | neutral |
-| 1 | `params` | `app/client/sclient.h:793` | neutral |
-| 1 | `params` | `app/client/sclient.h:794` | neutral |
-| 1 | `params` | `app/client/sclient.h:795` | neutral |
-| 1 | `params` | `app/client/sclient.h:796` | neutral |
-| 1 | `params` | `app/client/sclient.h:797` | neutral |
-| 1 | `params` | `app/client/sclient.h:799` | neutral |
-| 1 | `params` | `app/client/sclient.h:800` | neutral |
-| 1 | `params` | `app/client/sclient.h:801` | neutral |
-| 1 | `on` | `app/client/sclient.h:801` | neutral |
-| 1 | `params` | `app/client/sclient.h:802` | neutral |
-| 1 | `params` | `app/client/sclient.h:803` | neutral |
-| 1 | `params` | `app/client/sclient.h:804` | neutral |
-| 1 | `params` | `app/client/sclient.h:805` | neutral |
-| 1 | `Unknown_8051B0` | `app/client/sclient.h:805` | untagged neutral name |
-| 1 | `params` | `app/client/sclient.h:806` | neutral |
-| 1 | `params` | `app/client/sclient.h:807` | neutral |
-| 1 | `on` | `app/client/sclient.h:807` | neutral |
-| 1 | `params` | `app/client/sclient.h:808` | neutral |
-| 1 | `hide` | `app/client/sclient.h:808` | neutral |
-| 1 | `params` | `app/client/sclient.h:809` | neutral |
-| 1 | `params` | `app/client/sclient.h:810` | neutral: parameter of Turn_On_Damage_Particles |
-| 1 | `params` | `app/client/sclient.h:810` | neutral: parameter of Turn_On_Damage_Particles |
-| 1 | `params` | `app/client/sclient.h:810` | neutral: parameter of Turn_On_Damage_Particles |
-| 1 | `params` | `app/client/sclient.h:810` | neutral: parameter of Turn_On_Damage_Particles |
-| 1 | `params` | `app/client/sclient.h:810` | neutral: parameter of Turn_On_Damage_Particles |
-| 1 | `params` | `app/client/sclient.h:810` | neutral: parameter of Turn_On_Damage_Particles |
-| 1 | `params` | `app/client/sclient.h:810` | neutral: parameter of Turn_On_Damage_Particles |
-| 1 | `params` | `app/client/sclient.h:810` | neutral: parameter of Turn_On_Damage_Particles |
-| 1 | `params` | `app/client/sclient.h:810` | neutral: parameter of Turn_On_Damage_Particles |
-| 1 | `params` | `app/client/sclient.h:810` | neutral: parameter of Turn_On_Damage_Particles |
-| 1 | `params` | `app/client/sclient.h:810` | neutral: parameter of Turn_On_Damage_Particles |
-| 1 | `params` | `app/client/sclient.h:810` | neutral: parameter of Turn_On_Damage_Particles |
-| 1 | `params` | `app/client/sclient.h:810` | neutral: parameter of Turn_On_Damage_Particles |
-| 1 | `params` | `app/client/sclient.h:810` | neutral: parameter of Turn_On_Damage_Particles |
-| 1 | `params` | `app/client/sclient.h:810` | neutral: parameter of Turn_On_Damage_Particles |
-| 1 | `params` | `app/client/sclient.h:810` | neutral: parameter of Turn_On_Damage_Particles |
-| 1 | `params` | `app/client/sclient.h:810` | neutral: parameter of Turn_On_Damage_Particles |
-| 1 | `params` | `app/client/sclient.h:810` | neutral: parameter of Turn_On_Damage_Particles |
-| 1 | `params` | `app/client/sclient.h:810` | neutral: parameter of Turn_On_Damage_Particles |
-| 1 | `metal` | `app/client/sclient.h:810` | neutral: parameter of Turn_On_Damage_Particles |
-| 1 | `metal` | `app/client/sclient.h:810` | neutral: parameter of Turn_On_Damage_Particles |
-| 1 | `a` | `app/client/sclient.h:810` | neutral: parameter of Turn_On_Damage_Particles |
-| 1 | `b` | `app/client/sclient.h:810` | neutral: parameter of Turn_On_Damage_Particles |
-| 1 | `model` | `app/client/sclient.h:810` | neutral: parameter of Turn_On_Damage_Particles |
-| 1 | `model` | `app/client/sclient.h:810` | neutral: parameter of Turn_On_Damage_Particles |
-| 1 | `bone_name` | `app/client/sclient.h:810` | neutral: parameter of Turn_On_Damage_Particles |
-| 1 | `client` | `app/client/sclient.h:810` | neutral: parameter of Turn_On_Damage_Particles |
-| 1 | `robj` | `app/client/sclient.h:810` | neutral: parameter of Turn_On_Damage_Particles |
-| 1 | `bone_name` | `app/client/sclient.h:810` | neutral: parameter of Turn_On_Damage_Particles |
-| 1 | `Unknown6C` | `app/client/sclient.h:816` | untagged neutral name |
-| 1 | `Unknown6D` | `app/client/sclient.h:817` | untagged neutral name |
-| 1 | `Unknown6E` | `app/client/sclient.h:818` | untagged neutral name |
-| 1 | `Unknown6F` | `app/client/sclient.h:819` | untagged neutral name |
-| 1 | `Unknown70` | `app/client/sclient.h:819` | untagged neutral name |
-| 1 | `Unknown74` | `app/client/sclient.h:819` | untagged neutral name |
-| 1 | `Unknown78` | `app/client/sclient.h:819` | untagged neutral name |
-| 1 | `Unknown7C` | `app/client/sclient.h:820` | untagged neutral name |
-| 1 | `Unknown7D` | `app/client/sclient.h:821` | untagged neutral name |
-| 1 | `Unknown80` | `app/client/sclient.h:822` | untagged neutral name |
-| 1 | `Unknown88` | `app/client/sclient.h:824` | untagged neutral name |
-| 1 | `UnknownAC` | `app/client/sclient.h:825` | untagged neutral name |
-| 1 | `UnknownF0` | `app/client/sclient.h:829` | untagged neutral name |
-| 1 | `Unknown138` | `app/client/sclient.h:838` | untagged neutral name |
-| 1 | `Unknown140` | `app/client/sclient.h:840` | untagged neutral name |
-| 1 | `Unknown158` | `app/client/sclient.h:842` | untagged neutral name |
-| 1 | `Unknown159` | `app/client/sclient.h:842` | untagged neutral name |
-| 1 | `Unknown15C` | `app/client/sclient.h:842` | untagged neutral name |
-| 1 | `Unknown160` | `app/client/sclient.h:842` | untagged neutral name |
-| 1 | `Unknown169` | `app/client/sclient.h:845` | untagged neutral name |
-| 1 | `Unknown170` | `app/client/sclient.h:845` | untagged neutral name |
-| 1 | `Unknown171` | `app/client/sclient.h:846` | untagged neutral name |
-| 1 | `Unknown172` | `app/client/sclient.h:847` | untagged neutral name |
-| 1 | `Unknown173` | `app/client/sclient.h:847` | untagged neutral name |
-| 1 | `Unknown174` | `app/client/sclient.h:847` | untagged neutral name |
-| 1 | `Unknown764FD0Class` | `app/client/sclient.h:852` | neutral (D10) |
-| 1 | `index` | `app/client/sclient.h:857` | neutral |
-| 1 | `Unknown_765DF0` | `app/client/sclient.h:857` | untagged neutral name |
-| 1 | `index` | `app/client/sclient.h:859` | neutral: parameter of Unknown00 |
-| 1 | `color` | `app/client/sclient.h:859` | neutral: parameter of Unknown00 |
-| 1 | `Unknown_765540` | `app/client/sclient.h:859` | untagged neutral name |
-| 1 | `Unknown_765BE0` | `app/client/sclient.h:859` | untagged neutral name |
-| 1 | `task` | `app/client/sclient.h:867` | ClientTaskClass::Init passes this |
-| 1 | `Unknown_08` | `app/client/sclient.h:871` | untagged neutral name |
-| 1 | `text` | `app/client/sclient.h:877` | the chat line |
-| 1 | `text` | `app/client/sclient.h:878` | the chat line |
-| 1 | `Unknown_747510` | `app/client/sclient.h:878` | untagged neutral name |
-| 1 | `text` | `app/client/sclient.h:879` | the chat line |
-| 1 | `Unknown_745FF0` | `app/client/sclient.h:879` | untagged neutral name |
-| 1 | `text` | `app/client/sclient.h:880` | the chat line |
-| 1 | `Unknown_747C70` | `app/client/sclient.h:880` | untagged neutral name |
-| 1 | `text` | `app/client/sclient.h:881` | the chat line |
-| 1 | `Unknown_747FA0` | `app/client/sclient.h:881` | untagged neutral name |
-| 1 | `text` | `app/client/sclient.h:882` | the chat line |
-| 1 | `Unknown_749020` | `app/client/sclient.h:882` | untagged neutral name |
-| 1 | `text` | `app/client/sclient.h:883` | the chat line |
-| 1 | `Unknown_749590` | `app/client/sclient.h:883` | untagged neutral name |
-| 1 | `text` | `app/client/sclient.h:884` | the chat line |
-| 1 | `Unknown_749A70` | `app/client/sclient.h:884` | untagged neutral name |
-| 1 | `text` | `app/client/sclient.h:885` | the chat line |
-| 1 | `Unknown_749ED0` | `app/client/sclient.h:885` | untagged neutral name |
-| 1 | `view` | `app/client/sclient.h:894` | what it gets |
-| 1 | `Unknown_742530` | `app/client/sclient.h:894` | untagged neutral name |
-| 1 | `text` | `app/client/sclient.h:895` | the chat line; what 0x74ABC0 passes |
-| 1 | `reason` | `app/client/sclient.h:895` | the chat line; what 0x74ABC0 passes |
-| 1 | `quit` | `app/client/sclient.h:895` | the chat line; what 0x74ABC0 passes |
-| 1 | `Unknown_7429B0` | `app/client/sclient.h:895` | untagged neutral name |
-| 1 | `Unknown_743440` | `app/client/sclient.h:895` | untagged neutral name |
-| 1 | `Unknown_7472A0` | `app/client/sclient.h:895` | untagged neutral name |
-| 1 | `Unknown_747AF0` | `app/client/sclient.h:895` | untagged neutral name |
-| 1 | `Unknown_745080` | `app/client/sclient.h:895` | untagged neutral name |
-| 1 | `event` | `app/client/sclient.h:896` | what it gets |
-| 1 | `Unknown_743380` | `app/client/sclient.h:896` | untagged neutral name |
-| 1 | `event` | `app/client/sclient.h:897` | what it gets |
-| 1 | `Unknown_7436A0` | `app/client/sclient.h:897` | untagged neutral name |
-| 1 | `event` | `app/client/sclient.h:898` | what it gets |
-| 1 | `Unknown_744240` | `app/client/sclient.h:898` | untagged neutral name |
-| 1 | `Unknown_74EDB0` | `app/client/sclient.h:899` | untagged neutral name |
-| 1 | `Unknown_751660` | `app/client/sclient.h:900` | untagged neutral name |
-| 1 | `Unknown_74F5C0` | `app/client/sclient.h:901` | untagged neutral name |
-| 1 | `Unknown_7451D0` | `app/client/sclient.h:902` | untagged neutral name |
-| 1 | `Unknown_745350` | `app/client/sclient.h:903` | untagged neutral name |
-| 1 | `Unknown_744C10` | `app/client/sclient.h:904` | untagged neutral name |
-| 1 | `signal` | `app/client/sclient.h:906` | the callback's types (the client's RTTI 0xB9AC18) |
-| 1 | `camera` | `app/client/sclient.h:906` | the callback's types (the client's RTTI 0xB9AC18) |
-| 1 | `Unknown_744E50` | `app/client/sclient.h:906` | untagged neutral name |
-| 1 | `Unknown_7518A0` | `app/client/sclient.h:907` | untagged neutral name |
-| 1 | `index` | `app/client/sclient.h:908` | the record's |
-| 1 | `Unknown_7511A0` | `app/client/sclient.h:908` | untagged neutral name |
-| 1 | `Unknown_750C20` | `app/client/sclient.h:908` | untagged neutral name |
-| 1 | `Unknown_7555B0` | `app/client/sclient.h:909` | untagged neutral name |
-| 1 | `Unknown_755600` | `app/client/sclient.h:910` | untagged neutral name |
-| 1 | `Unknown_743290` | `app/client/sclient.h:911` | untagged neutral name |
-| 1 | `Unknown_74CA70` | `app/client/sclient.h:912` | untagged neutral name |
-| 1 | `Unknown_74D730` | `app/client/sclient.h:913` | untagged neutral name |
-| 1 | `Unknown_74D950` | `app/client/sclient.h:914` | untagged neutral name |
-| 1 | `id` | `app/client/sclient.h:916` | the packet's GameID |
-| 1 | `Unknown_74C530` | `app/client/sclient.h:916` | untagged neutral name |
-| 1 | `Unknown_74B5E0` | `app/client/sclient.h:917` | untagged neutral name |
-| 1 | `Unknown_74B600` | `app/client/sclient.h:918` | untagged neutral name |
-| 1 | `Unknown_74B640` | `app/client/sclient.h:919` | untagged neutral name |
-| 1 | `game_id` | `app/client/sclient.h:920` | the packet's fields |
-| 1 | `desc` | `app/client/sclient.h:920` | the packet's fields |
-| 1 | `Unknown_74C3B0` | `app/client/sclient.h:920` | untagged neutral name |
-| 1 | `Unknown_745750` | `app/client/sclient.h:921` | untagged neutral name |
-| 1 | `Unknown_745AA0` | `app/client/sclient.h:922` | untagged neutral name |
-| 1 | `Unknown_745B20` | `app/client/sclient.h:923` | untagged neutral name |
-| 1 | `Unknown_745B90` | `app/client/sclient.h:924` | untagged neutral name |
-| 1 | `Unknown_745C70` | `app/client/sclient.h:925` | untagged neutral name |
-| 1 | `Unknown_745D50` | `app/client/sclient.h:926` | untagged neutral name |
-| 1 | `Unknown_745DD0` | `app/client/sclient.h:927` | untagged neutral name |
-| 1 | `Unknown_745E40` | `app/client/sclient.h:928` | untagged neutral name |
-| 1 | `base_asset` | `app/client/sclient.h:929` | the packet's field |
-| 1 | `Unknown_745000` | `app/client/sclient.h:929` | untagged neutral name |
-| 1 | `sector` | `app/client/sclient.h:930` | the packet's field |
-| 1 | `Unknown_750A70` | `app/client/sclient.h:930` | untagged neutral name |
-| 1 | `type` | `app/client/sclient.h:931` | what it selects |
-| 1 | `Unknown_74BB50` | `app/client/sclient.h:931` | untagged neutral name |
-| 1 | `Unknown_74C690` | `app/client/sclient.h:932` | untagged neutral name |
-| 1 | `Unknown_745490` | `app/client/sclient.h:933` | untagged neutral name |
-| 1 | `co` | `app/client/sclient.h:936` | neutral: parameter of Is_PVP_Attackable |
-| 1 | `co` | `app/client/sclient.h:937` | the FAIL_IF's name |
-| 1 | `Unknown_74D8B0` | `app/client/sclient.h:937` | untagged neutral name |
-| 1 | `arg` | `app/client/sclient.h:939` | neutral |
-| 1 | `Unknown_74BC20` | `app/client/sclient.h:939` | untagged neutral name |
-| 1 | `Unknown_74BD10` | `app/client/sclient.h:940` | untagged neutral name |
-| 1 | `Unknown_74BD90` | `app/client/sclient.h:941` | neutral: what the scripted movie view's constructor gets |
-| 1 | `mode` | `app/client/sclient.h:942` | what it is |
-| 1 | `Unknown_74BF00` | `app/client/sclient.h:942` | untagged neutral name |
-| 1 | `arg` | `app/client/sclient.h:943` | neutral |
-| 1 | `Unknown_744E70` | `app/client/sclient.h:943` | untagged neutral name |
-| 1 | `id` | `app/client/sclient.h:945` | the table's key |
-| 1 | `Unknown_74C840` | `app/client/sclient.h:945` | untagged neutral name |
-| 1 | `name` | `app/client/sclient.h:946` | Find_Object's |
-| 1 | `Unknown_74C8D0` | `app/client/sclient.h:946` | untagged neutral name |
-| 1 | `id` | `app/client/sclient.h:947` | the table's key |
-| 1 | `Unknown_74C960` | `app/client/sclient.h:947` | untagged neutral name |
-| 1 | `tree` | `app/client/sclient.h:948` | what it holds |
-| 1 | `type` | `app/client/sclient.h:949` | what the handler passes |
-| 1 | `Unknown_745F30` | `app/client/sclient.h:949` | untagged neutral name |
-| 1 | `request` | `app/client/sclient.h:950` | what the flag does; what the handler passes |
-| 1 | `starbase_id` | `app/client/sclient.h:950` | what the flag does; what the handler passes |
-| 1 | `Unknown_74B680` | `app/client/sclient.h:950` | untagged neutral name |
-| 1 | `request` | `app/client/sclient.h:951` | what the flag does; what the handler passes |
-| 1 | `starbase_id` | `app/client/sclient.h:951` | what the flag does; what the handler passes |
-| 1 | `mode` | `app/client/sclient.h:951` | what the flag does; what the handler passes |
-| 1 | `Unknown_74BA30` | `app/client/sclient.h:951` | untagged neutral name |
-| 1 | `name` | `app/client/sclient.h:952` | what the handler passes |
-| 1 | `channel` | `app/client/sclient.h:952` | what the handler passes |
-| 1 | `Unknown_750F70` | `app/client/sclient.h:952` | untagged neutral name |
-| 1 | `color` | `app/client/sclient.h:953` | what the handler passes |
-| 1 | `text` | `app/client/sclient.h:953` | what the handler passes |
-| 1 | `a` | `app/client/sclient.h:953` | what the handler passes |
-| 1 | `Unknown_74D990` | `app/client/sclient.h:953` | untagged neutral name |
-| 1 | `message` | `app/client/sclient.h:954` | the packet's fields |
-| 1 | `id` | `app/client/sclient.h:954` | the packet's fields |
-| 1 | `type` | `app/client/sclient.h:954` | the packet's fields |
-| 1 | `Unknown_74E710` | `app/client/sclient.h:954` | untagged neutral name |
-| 1 | `type` | `app/client/sclient.h:955` | the packet's fields |
-| 1 | `id` | `app/client/sclient.h:955` | the packet's fields |
-| 1 | `Unknown_74EB00` | `app/client/sclient.h:955` | untagged neutral name |
-| 1 | `points_total` | `app/client/sclient.h:956` | the packet's fields |
-| 1 | `points_spent` | `app/client/sclient.h:956` | the packet's fields |
-| 1 | `Unknown_751460` | `app/client/sclient.h:956` | untagged neutral name |
-| 1 | `Unknown_750800` | `app/client/sclient.h:957` | untagged neutral name |
-| 1 | `a` | `app/client/sclient.h:958` | neutral |
-| 1 | `b` | `app/client/sclient.h:958` | neutral |
-| 1 | `c` | `app/client/sclient.h:958` | neutral |
-| 1 | `d` | `app/client/sclient.h:958` | neutral |
-| 1 | `Unknown_7517E0` | `app/client/sclient.h:958` | untagged neutral name |
-| 1 | `ranks` | `app/client/sclient.h:959` | the packet's field |
-| 1 | `Unknown_751850` | `app/client/sclient.h:959` | untagged neutral name |
-| 1 | `arg` | `app/client/sclient.h:960` | neutral |
-| 1 | `Unknown_745160` | `app/client/sclient.h:960` | untagged neutral name |
-| 1 | `Unknown_744560` | `app/client/sclient.h:960` | untagged neutral name |
-| 1 | `Unknown_745050` | `app/client/sclient.h:961` | untagged neutral name |
-| 1 | `Unknown_7456B0` | `app/client/sclient.h:962` | untagged neutral name |
-| 1 | `Unknown_74BFB0` | `app/client/sclient.h:963` | untagged neutral name |
-| 1 | `file` | `app/client/sclient.h:964` | Printf_Indented's |
-| 1 | `indent` | `app/client/sclient.h:964` | Printf_Indented's |
-| 1 | `Unknown_745EC0` | `app/client/sclient.h:964` | untagged neutral name |
-| 1 | `Unknown_74BF80` | `app/client/sclient.h:965` | untagged neutral name |
-| 1 | `object` | `app/client/sclient.h:966` | neutral |
-| 1 | `Unknown_74C370` | `app/client/sclient.h:966` | untagged neutral name |
-| 1 | `Unknown_74FA30` | `app/client/sclient.h:967` | untagged neutral name |
-| 1 | `Unknown_74FEC0` | `app/client/sclient.h:968` | untagged neutral name |
-| 1 | `Unknown_750210` | `app/client/sclient.h:969` | untagged neutral name |
-| 1 | `Unknown_750260` | `app/client/sclient.h:970` | untagged neutral name |
-| 1 | `Unknown_750B30` | `app/client/sclient.h:971` | untagged neutral name |
-| 1 | `text` | `app/client/sclient.h:972` | what it does with them |
-| 1 | `type` | `app/client/sclient.h:972` | what it does with them |
-| 1 | `value` | `app/client/sclient.h:972` | what it does with them |
-| 1 | `Unknown_74E580` | `app/client/sclient.h:972` | untagged neutral name |
-| 1 | `color` | `app/client/sclient.h:973` | what the handler passes |
-| 1 | `text` | `app/client/sclient.h:973` | what the handler passes |
-| 1 | `message_type` | `app/client/sclient.h:973` | what the handler passes |
-| 1 | `arg` | `app/client/sclient.h:973` | what the handler passes |
-| 1 | `Unknown_74DFF0` | `app/client/sclient.h:973` | untagged neutral name |
-| 1 | `Unknown119C` | `app/client/sclient.h:977` | untagged neutral name |
-| 1 | `Unknown11AC` | `app/client/sclient.h:978` | untagged neutral name |
-| 1 | `Unknown120C` | `app/client/sclient.h:979` | untagged neutral name |
-| 1 | `Unknown126C` | `app/client/sclient.h:980` | untagged neutral name |
-| 1 | `Unknown1270` | `app/client/sclient.h:981` | untagged neutral name |
-| 1 | `Unknown1288` | `app/client/sclient.h:987` | untagged neutral name |
-| 1 | `Bridge` | `app/client/sclient.h:988` | what it is |
-| 1 | `Unknown1298` | `app/client/sclient.h:991` | untagged neutral name |
-| 1 | `Unknown129C` | `app/client/sclient.h:992` | untagged neutral name |
-| 1 | `Unknown12AC` | `app/client/sclient.h:996` | untagged neutral name |
-| 1 | `Unknown12B0` | `app/client/sclient.h:997` | untagged neutral name |
-| 1 | `Unknown12B8` | `app/client/sclient.h:999` | untagged neutral name |
-| 1 | `Unknown12BC` | `app/client/sclient.h:1000` | untagged neutral name |
-| 1 | `Unknown12D4` | `app/client/sclient.h:1003` | untagged neutral name |
-| 1 | `Unknown1320` | `app/client/sclient.h:1005` | neutral: placeholders kept: the flag turns WW3D's overbright modify on at a model's load (0x6F5140) and goes to Create_Land and the environment maps |
-| 1 | `Unknown1320` | `app/client/sclient.h:1005` | neutral: parameter of Unknown1320 |
-| 1 | `Get_Unknown1320` | `app/client/sclient.h:1005` | neutral: parameter of Unknown1320 |
-| 1 | `Unknown1324` | `app/client/sclient.h:1006` | untagged neutral name |
-| 1 | `Unknown1328` | `app/client/sclient.h:1007` | untagged neutral name |
-| 1 | `Peek_Environment_Map_Manager` | `app/client/sclient.h:1010` | neutral (D10) |
-| 1 | `Unknown1334` | `app/client/sclient.h:1010` | untagged neutral name |
-| 1 | `Unknown1340` | `app/client/sclient.h:1013` | untagged neutral name |
-| 1 | `Unknown1358` | `app/client/sclient.h:1016` | untagged neutral name |
-| 1 | `Unknown1370` | `app/client/sclient.h:1023` | untagged neutral name |
-| 1 | `Unknown1374` | `app/client/sclient.h:1024` | untagged neutral name |
-| 1 | `Unknown1378` | `app/client/sclient.h:1025` | untagged neutral name |
-| 1 | `Unknown137C` | `app/client/sclient.h:1026` | untagged neutral name |
-| 1 | `Unknown1380` | `app/client/sclient.h:1027` | untagged neutral name |
-| 1 | `Unknown1388` | `app/client/sclient.h:1029` | untagged neutral name |
-| 1 | `Unknown138C` | `app/client/sclient.h:1030` | untagged neutral name |
-| 1 | `Unknown1390` | `app/client/sclient.h:1031` | untagged neutral name |
-| 1 | `Unknown1394` | `app/client/sclient.h:1032` | untagged neutral name |
-| 1 | `Unknown13B0` | `app/client/sclient.h:1034` | untagged neutral name |
-| 1 | `Unknown13BC` | `app/client/sclient.h:1037` | untagged neutral name |
-| 1 | `Unknown13C0` | `app/client/sclient.h:1038` | untagged neutral name |
-| 1 | `Unknown13C1` | `app/client/sclient.h:1039` | untagged neutral name |
-| 1 | `Unknown13CC` | `app/client/sclient.h:1042` | untagged neutral name |
-| 1 | `Unknown14EC` | `app/client/sclient.h:1043` | untagged neutral name |
-| 1 | `Unknown14F0` | `app/client/sclient.h:1044` | untagged neutral name |
-| 1 | `Unknown14F4` | `app/client/sclient.h:1045` | untagged neutral name |
-| 1 | `SClientMovieCallbackClass` | `app/client/sclient.h:1050` | neutral (D10) |
-| 1 | `object` | `app/client/sclient.h:1055` | neutral |
+| 1 | `Unknown764FD0Class` | `app/client/sclient.h:28` | neutral (D10) |
+| 1 | `index` | `app/client/sclient.h:33` | neutral |
+| 1 | `Unknown_765DF0` | `app/client/sclient.h:33` | untagged neutral name |
+| 1 | `index` | `app/client/sclient.h:35` | neutral: parameter of Unknown00 |
+| 1 | `color` | `app/client/sclient.h:35` | neutral: parameter of Unknown00 |
+| 1 | `Unknown_765540` | `app/client/sclient.h:35` | untagged neutral name |
+| 1 | `Unknown_765BE0` | `app/client/sclient.h:35` | untagged neutral name |
+| 1 | `task` | `app/client/sclient.h:43` | ClientTaskClass::Init passes this |
+| 1 | `Unknown_08` | `app/client/sclient.h:47` | untagged neutral name |
+| 1 | `text` | `app/client/sclient.h:53` | the chat line |
+| 1 | `text` | `app/client/sclient.h:54` | the chat line |
+| 1 | `Unknown_747510` | `app/client/sclient.h:54` | untagged neutral name |
+| 1 | `text` | `app/client/sclient.h:55` | the chat line |
+| 1 | `Unknown_745FF0` | `app/client/sclient.h:55` | untagged neutral name |
+| 1 | `text` | `app/client/sclient.h:56` | the chat line |
+| 1 | `Unknown_747C70` | `app/client/sclient.h:56` | untagged neutral name |
+| 1 | `text` | `app/client/sclient.h:57` | the chat line |
+| 1 | `Unknown_747FA0` | `app/client/sclient.h:57` | untagged neutral name |
+| 1 | `text` | `app/client/sclient.h:58` | the chat line |
+| 1 | `Unknown_749020` | `app/client/sclient.h:58` | untagged neutral name |
+| 1 | `text` | `app/client/sclient.h:59` | the chat line |
+| 1 | `Unknown_749590` | `app/client/sclient.h:59` | untagged neutral name |
+| 1 | `text` | `app/client/sclient.h:60` | the chat line |
+| 1 | `Unknown_749A70` | `app/client/sclient.h:60` | untagged neutral name |
+| 1 | `text` | `app/client/sclient.h:61` | the chat line |
+| 1 | `Unknown_749ED0` | `app/client/sclient.h:61` | untagged neutral name |
+| 1 | `view` | `app/client/sclient.h:70` | what it gets |
+| 1 | `Unknown_742530` | `app/client/sclient.h:70` | untagged neutral name |
+| 1 | `text` | `app/client/sclient.h:71` | the chat line; what 0x74ABC0 passes |
+| 1 | `reason` | `app/client/sclient.h:71` | the chat line; what 0x74ABC0 passes |
+| 1 | `quit` | `app/client/sclient.h:71` | the chat line; what 0x74ABC0 passes |
+| 1 | `Unknown_7429B0` | `app/client/sclient.h:71` | untagged neutral name |
+| 1 | `Unknown_743440` | `app/client/sclient.h:71` | untagged neutral name |
+| 1 | `Unknown_7472A0` | `app/client/sclient.h:71` | untagged neutral name |
+| 1 | `Unknown_747AF0` | `app/client/sclient.h:71` | untagged neutral name |
+| 1 | `Unknown_745080` | `app/client/sclient.h:71` | untagged neutral name |
+| 1 | `event` | `app/client/sclient.h:72` | what it gets |
+| 1 | `Unknown_743380` | `app/client/sclient.h:72` | untagged neutral name |
+| 1 | `event` | `app/client/sclient.h:73` | what it gets |
+| 1 | `Unknown_7436A0` | `app/client/sclient.h:73` | untagged neutral name |
+| 1 | `event` | `app/client/sclient.h:74` | what it gets |
+| 1 | `Unknown_744240` | `app/client/sclient.h:74` | untagged neutral name |
+| 1 | `Unknown_74EDB0` | `app/client/sclient.h:75` | untagged neutral name |
+| 1 | `Unknown_751660` | `app/client/sclient.h:76` | untagged neutral name |
+| 1 | `Unknown_74F5C0` | `app/client/sclient.h:77` | untagged neutral name |
+| 1 | `Unknown_7451D0` | `app/client/sclient.h:78` | untagged neutral name |
+| 1 | `Unknown_745350` | `app/client/sclient.h:79` | untagged neutral name |
+| 1 | `Unknown_744C10` | `app/client/sclient.h:80` | untagged neutral name |
+| 1 | `signal` | `app/client/sclient.h:82` | the callback's types (the client's RTTI 0xB9AC18) |
+| 1 | `camera` | `app/client/sclient.h:82` | the callback's types (the client's RTTI 0xB9AC18) |
+| 1 | `Unknown_744E50` | `app/client/sclient.h:82` | untagged neutral name |
+| 1 | `Unknown_7518A0` | `app/client/sclient.h:83` | untagged neutral name |
+| 1 | `index` | `app/client/sclient.h:84` | the record's |
+| 1 | `Unknown_7511A0` | `app/client/sclient.h:84` | untagged neutral name |
+| 1 | `Unknown_750C20` | `app/client/sclient.h:84` | untagged neutral name |
+| 1 | `Unknown_7555B0` | `app/client/sclient.h:85` | untagged neutral name |
+| 1 | `Unknown_755600` | `app/client/sclient.h:86` | untagged neutral name |
+| 1 | `Unknown_743290` | `app/client/sclient.h:87` | untagged neutral name |
+| 1 | `Unknown_74CA70` | `app/client/sclient.h:88` | untagged neutral name |
+| 1 | `Unknown_74D730` | `app/client/sclient.h:89` | untagged neutral name |
+| 1 | `Unknown_74D950` | `app/client/sclient.h:90` | untagged neutral name |
+| 1 | `id` | `app/client/sclient.h:92` | the packet's GameID |
+| 1 | `Unknown_74C530` | `app/client/sclient.h:92` | untagged neutral name |
+| 1 | `Unknown_74B5E0` | `app/client/sclient.h:93` | untagged neutral name |
+| 1 | `Unknown_74B600` | `app/client/sclient.h:94` | untagged neutral name |
+| 1 | `Unknown_74B640` | `app/client/sclient.h:95` | untagged neutral name |
+| 1 | `game_id` | `app/client/sclient.h:96` | the packet's fields |
+| 1 | `desc` | `app/client/sclient.h:96` | the packet's fields |
+| 1 | `Unknown_74C3B0` | `app/client/sclient.h:96` | untagged neutral name |
+| 1 | `Unknown_745750` | `app/client/sclient.h:97` | untagged neutral name |
+| 1 | `Unknown_745AA0` | `app/client/sclient.h:98` | untagged neutral name |
+| 1 | `Unknown_745B20` | `app/client/sclient.h:99` | untagged neutral name |
+| 1 | `Unknown_745B90` | `app/client/sclient.h:100` | untagged neutral name |
+| 1 | `Unknown_745C70` | `app/client/sclient.h:101` | untagged neutral name |
+| 1 | `Unknown_745D50` | `app/client/sclient.h:102` | untagged neutral name |
+| 1 | `Unknown_745DD0` | `app/client/sclient.h:103` | untagged neutral name |
+| 1 | `Unknown_745E40` | `app/client/sclient.h:104` | untagged neutral name |
+| 1 | `base_asset` | `app/client/sclient.h:105` | the packet's field |
+| 1 | `Unknown_745000` | `app/client/sclient.h:105` | untagged neutral name |
+| 1 | `sector` | `app/client/sclient.h:106` | the packet's field |
+| 1 | `Unknown_750A70` | `app/client/sclient.h:106` | untagged neutral name |
+| 1 | `type` | `app/client/sclient.h:107` | what it selects |
+| 1 | `Unknown_74BB50` | `app/client/sclient.h:107` | untagged neutral name |
+| 1 | `Unknown_74C690` | `app/client/sclient.h:108` | untagged neutral name |
+| 1 | `Unknown_745490` | `app/client/sclient.h:109` | untagged neutral name |
+| 1 | `co` | `app/client/sclient.h:112` | neutral: parameter of Is_PVP_Attackable |
+| 1 | `co` | `app/client/sclient.h:113` | the FAIL_IF's name |
+| 1 | `Unknown_74D8B0` | `app/client/sclient.h:113` | untagged neutral name |
+| 1 | `arg` | `app/client/sclient.h:115` | neutral |
+| 1 | `Unknown_74BC20` | `app/client/sclient.h:115` | untagged neutral name |
+| 1 | `Unknown_74BD10` | `app/client/sclient.h:116` | untagged neutral name |
+| 1 | `Unknown_74BD90` | `app/client/sclient.h:117` | neutral: what the scripted movie view's constructor gets |
+| 1 | `mode` | `app/client/sclient.h:118` | what it is |
+| 1 | `Unknown_74BF00` | `app/client/sclient.h:118` | untagged neutral name |
+| 1 | `arg` | `app/client/sclient.h:119` | neutral |
+| 1 | `Unknown_744E70` | `app/client/sclient.h:119` | untagged neutral name |
+| 1 | `id` | `app/client/sclient.h:121` | the table's key |
+| 1 | `Unknown_74C840` | `app/client/sclient.h:121` | untagged neutral name |
+| 1 | `name` | `app/client/sclient.h:122` | Find_Object's |
+| 1 | `Unknown_74C8D0` | `app/client/sclient.h:122` | untagged neutral name |
+| 1 | `id` | `app/client/sclient.h:123` | the table's key |
+| 1 | `Unknown_74C960` | `app/client/sclient.h:123` | untagged neutral name |
+| 1 | `tree` | `app/client/sclient.h:124` | what it holds |
+| 1 | `type` | `app/client/sclient.h:125` | what the handler passes |
+| 1 | `Unknown_745F30` | `app/client/sclient.h:125` | untagged neutral name |
+| 1 | `request` | `app/client/sclient.h:126` | what the flag does; what the handler passes |
+| 1 | `starbase_id` | `app/client/sclient.h:126` | what the flag does; what the handler passes |
+| 1 | `Unknown_74B680` | `app/client/sclient.h:126` | untagged neutral name |
+| 1 | `request` | `app/client/sclient.h:127` | what the flag does; what the handler passes |
+| 1 | `starbase_id` | `app/client/sclient.h:127` | what the flag does; what the handler passes |
+| 1 | `mode` | `app/client/sclient.h:127` | what the flag does; what the handler passes |
+| 1 | `Unknown_74BA30` | `app/client/sclient.h:127` | untagged neutral name |
+| 1 | `name` | `app/client/sclient.h:128` | what the handler passes |
+| 1 | `channel` | `app/client/sclient.h:128` | what the handler passes |
+| 1 | `Unknown_750F70` | `app/client/sclient.h:128` | untagged neutral name |
+| 1 | `color` | `app/client/sclient.h:129` | what the handler passes |
+| 1 | `text` | `app/client/sclient.h:129` | what the handler passes |
+| 1 | `a` | `app/client/sclient.h:129` | what the handler passes |
+| 1 | `Unknown_74D990` | `app/client/sclient.h:129` | untagged neutral name |
+| 1 | `message` | `app/client/sclient.h:130` | the packet's fields |
+| 1 | `id` | `app/client/sclient.h:130` | the packet's fields |
+| 1 | `type` | `app/client/sclient.h:130` | the packet's fields |
+| 1 | `Unknown_74E710` | `app/client/sclient.h:130` | untagged neutral name |
+| 1 | `type` | `app/client/sclient.h:131` | the packet's fields |
+| 1 | `id` | `app/client/sclient.h:131` | the packet's fields |
+| 1 | `Unknown_74EB00` | `app/client/sclient.h:131` | untagged neutral name |
+| 1 | `points_total` | `app/client/sclient.h:132` | the packet's fields |
+| 1 | `points_spent` | `app/client/sclient.h:132` | the packet's fields |
+| 1 | `Unknown_751460` | `app/client/sclient.h:132` | untagged neutral name |
+| 1 | `Unknown_750800` | `app/client/sclient.h:133` | untagged neutral name |
+| 1 | `a` | `app/client/sclient.h:134` | neutral |
+| 1 | `b` | `app/client/sclient.h:134` | neutral |
+| 1 | `c` | `app/client/sclient.h:134` | neutral |
+| 1 | `d` | `app/client/sclient.h:134` | neutral |
+| 1 | `Unknown_7517E0` | `app/client/sclient.h:134` | untagged neutral name |
+| 1 | `ranks` | `app/client/sclient.h:135` | the packet's field |
+| 1 | `Unknown_751850` | `app/client/sclient.h:135` | untagged neutral name |
+| 1 | `arg` | `app/client/sclient.h:136` | neutral |
+| 1 | `Unknown_745160` | `app/client/sclient.h:136` | untagged neutral name |
+| 1 | `Unknown_744560` | `app/client/sclient.h:136` | untagged neutral name |
+| 1 | `Unknown_745050` | `app/client/sclient.h:137` | untagged neutral name |
+| 1 | `Unknown_7456B0` | `app/client/sclient.h:138` | untagged neutral name |
+| 1 | `Unknown_74BFB0` | `app/client/sclient.h:139` | untagged neutral name |
+| 1 | `file` | `app/client/sclient.h:140` | Printf_Indented's |
+| 1 | `indent` | `app/client/sclient.h:140` | Printf_Indented's |
+| 1 | `Unknown_745EC0` | `app/client/sclient.h:140` | untagged neutral name |
+| 1 | `Unknown_74BF80` | `app/client/sclient.h:141` | untagged neutral name |
+| 1 | `object` | `app/client/sclient.h:142` | neutral |
+| 1 | `Unknown_74C370` | `app/client/sclient.h:142` | untagged neutral name |
+| 1 | `Unknown_74FA30` | `app/client/sclient.h:143` | untagged neutral name |
+| 1 | `Unknown_74FEC0` | `app/client/sclient.h:144` | untagged neutral name |
+| 1 | `Unknown_750210` | `app/client/sclient.h:145` | untagged neutral name |
+| 1 | `Unknown_750260` | `app/client/sclient.h:146` | untagged neutral name |
+| 1 | `Unknown_750B30` | `app/client/sclient.h:147` | untagged neutral name |
+| 1 | `text` | `app/client/sclient.h:148` | what it does with them |
+| 1 | `type` | `app/client/sclient.h:148` | what it does with them |
+| 1 | `value` | `app/client/sclient.h:148` | what it does with them |
+| 1 | `Unknown_74E580` | `app/client/sclient.h:148` | untagged neutral name |
+| 1 | `color` | `app/client/sclient.h:149` | what the handler passes |
+| 1 | `text` | `app/client/sclient.h:149` | what the handler passes |
+| 1 | `message_type` | `app/client/sclient.h:149` | what the handler passes |
+| 1 | `arg` | `app/client/sclient.h:149` | what the handler passes |
+| 1 | `Unknown_74DFF0` | `app/client/sclient.h:149` | untagged neutral name |
+| 1 | `Unknown119C` | `app/client/sclient.h:153` | untagged neutral name |
+| 1 | `Unknown11AC` | `app/client/sclient.h:154` | untagged neutral name |
+| 1 | `Unknown120C` | `app/client/sclient.h:155` | untagged neutral name |
+| 1 | `Unknown126C` | `app/client/sclient.h:156` | untagged neutral name |
+| 1 | `Unknown1270` | `app/client/sclient.h:157` | untagged neutral name |
+| 1 | `LoginUnknown18Class` | `app/client/sclient.h:158` | untagged neutral name |
+| 1 | `Unknown1288` | `app/client/sclient.h:163` | untagged neutral name |
+| 1 | `Bridge` | `app/client/sclient.h:164` | what it is |
+| 1 | `Unknown1298` | `app/client/sclient.h:167` | untagged neutral name |
+| 1 | `Unknown129C` | `app/client/sclient.h:168` | untagged neutral name |
+| 1 | `Unknown12AC` | `app/client/sclient.h:172` | untagged neutral name |
+| 1 | `Unknown12B0` | `app/client/sclient.h:173` | untagged neutral name |
+| 1 | `Unknown12B8` | `app/client/sclient.h:175` | untagged neutral name |
+| 1 | `SClientUnknown12BCClass` | `app/client/sclient.h:176` | untagged neutral name |
+| 1 | `Unknown12BC` | `app/client/sclient.h:176` | untagged neutral name |
+| 1 | `SClientUnknown12C4Class` | `app/client/sclient.h:178` | untagged neutral name |
+| 1 | `Unknown12D4` | `app/client/sclient.h:179` | untagged neutral name |
+| 1 | `Unknown1320` | `app/client/sclient.h:181` | neutral: placeholders kept: the flag turns WW3D's overbright modify on at a model's load (0x6F5140) and goes to Create_Land and the environment maps |
+| 1 | `Unknown1320` | `app/client/sclient.h:181` | neutral: parameter of Unknown1320 |
+| 1 | `Get_Unknown1320` | `app/client/sclient.h:181` | neutral: parameter of Unknown1320 |
+| 1 | `Unknown1324` | `app/client/sclient.h:182` | untagged neutral name |
+| 1 | `Unknown1328` | `app/client/sclient.h:183` | untagged neutral name |
+| 1 | `Peek_Environment_Map_Manager` | `app/client/sclient.h:186` | neutral (D10) |
+| 1 | `Unknown1334` | `app/client/sclient.h:186` | untagged neutral name |
+| 1 | `Unknown1340` | `app/client/sclient.h:189` | untagged neutral name |
+| 1 | `Unknown1358` | `app/client/sclient.h:192` | untagged neutral name |
+| 1 | `Unknown1370` | `app/client/sclient.h:199` | untagged neutral name |
+| 1 | `Unknown1374` | `app/client/sclient.h:200` | untagged neutral name |
+| 1 | `Unknown1378` | `app/client/sclient.h:201` | untagged neutral name |
+| 1 | `Unknown137C` | `app/client/sclient.h:202` | untagged neutral name |
+| 1 | `Unknown1380` | `app/client/sclient.h:203` | untagged neutral name |
+| 1 | `Unknown1388` | `app/client/sclient.h:205` | untagged neutral name |
+| 1 | `Unknown138C` | `app/client/sclient.h:206` | untagged neutral name |
+| 1 | `Unknown1390` | `app/client/sclient.h:207` | untagged neutral name |
+| 1 | `Unknown1394` | `app/client/sclient.h:208` | untagged neutral name |
+| 1 | `Unknown13B0` | `app/client/sclient.h:210` | untagged neutral name |
+| 1 | `Unknown13BC` | `app/client/sclient.h:213` | untagged neutral name |
+| 1 | `Unknown13C0` | `app/client/sclient.h:214` | untagged neutral name |
+| 1 | `Unknown13C1` | `app/client/sclient.h:215` | untagged neutral name |
+| 1 | `Unknown13CC` | `app/client/sclient.h:218` | untagged neutral name |
+| 1 | `Unknown14EC` | `app/client/sclient.h:219` | untagged neutral name |
+| 1 | `Unknown14F0` | `app/client/sclient.h:220` | untagged neutral name |
+| 1 | `Unknown14F4` | `app/client/sclient.h:221` | untagged neutral name |
+| 1 | `SClientMovieCallbackClass` | `app/client/sclient.h:226` | neutral (D10) |
+| 1 | `object` | `app/client/sclient.h:231` | neutral |
+| 1 | `Unknown_04` | `app/client/sclient.h:231` | untagged neutral name |
+| 1 | `sclient_views` | `app/client/sclient_views.h:12` | provisional (D137) |
+| 1 | `LoginUnknown18Class` | `app/client/sclient_views.h:34` | untagged neutral name |
+| 1 | `SClientUnknown12C4Class` | `app/client/sclient_views.h:82` | neutral (D10): the elements of SpaceClientClass +0x12C4 |
+| 1 | `DecalLibraryClass` | `app/client/sclient_views.h:83` | neutral (D10): 0xB8 bytes, destructor 0x618A50; decal.cpp's 0x75BE00 loads the decal INIs into it |
+| 1 | `SClientUnknown12BCClass` | `app/client/sclient_views.h:85` | neutral (D10): what SpaceClientClass +0x12BC points to (a virtual destructor) |
+| 1 | `ViewUnknown34MessageStruct` | `app/client/sclient_views.h:137` | neutral (D10): a box queued while one is shown (0x10 bytes, 0x589140) |
+| 1 | `ViewUnknown34MessageStruct` | `app/client/sclient_views.h:139` | neutral: the class's constructor (its class name is neutral) |
+| 1 | `Type` | `app/client/sclient_views.h:141` | 0x588A70's argument |
+| 1 | `Text` | `app/client/sclient_views.h:142` | 0x588A70's argument |
+| 1 | `FollowMouse` | `app/client/sclient_views.h:143` | 0x588480 centres the box on the pointer |
+| 1 | `HideOnKey` | `app/client/sclient_views.h:144` | 0x588A20 hides the box instead of keeping the key |
+| 1 | `Width` | `app/client/sclient_views.h:145` | the text's split width (0x588DC0) |
+| 1 | `x` | `app/client/sclient_views.h:152` | slot +0x30's |
+| 1 | `y` | `app/client/sclient_views.h:152` | slot +0x30's |
+| 1 | `Unknown_5898F0` | `app/client/sclient_views.h:152` | untagged neutral name |
+| 1 | `type` | `app/client/sclient_views.h:154` | what the function does with them |
+| 1 | `follow_mouse` | `app/client/sclient_views.h:154` | what the function does with them |
+| 1 | `text` | `app/client/sclient_views.h:154` | what the function does with them |
+| 1 | `width` | `app/client/sclient_views.h:154` | what the function does with them |
+| 1 | `hide_on_key` | `app/client/sclient_views.h:154` | what the function does with them |
+| 1 | `flush` | `app/client/sclient_views.h:154` | what the function does with them |
+| 1 | `Unknown_588A70` | `app/client/sclient_views.h:154` | untagged neutral name |
+| 1 | `Is_HTML` | `app/client/sclient_views.h:155` | what it tests |
+| 1 | `type` | `app/client/sclient_views.h:157` | 0x588A70's |
+| 1 | `Unknown_5896C0` | `app/client/sclient_views.h:157` | untagged neutral name |
+| 1 | `Unknown_5890B0` | `app/client/sclient_views.h:159` | untagged neutral name |
+| 1 | `key` | `app/client/sclient_views.h:163` | InterfaceMemberClass's |
+| 1 | `Unknown_587D50` | `app/client/sclient_views.h:165` | untagged neutral name |
+| 1 | `Unknown_588340` | `app/client/sclient_views.h:166` | untagged neutral name |
+| 1 | `text` | `app/client/sclient_views.h:167` | neutral: parameter of Set_Message_Text |
+| 1 | `width` | `app/client/sclient_views.h:167` | neutral: parameter of Set_Message_Text |
+| 1 | `ini` | `app/client/sclient_views.h:169` | neutral: parameter of Get_Font_Name |
+| 1 | `HasOptions` | `app/client/sclient_views.h:173` | set when Option0 was found |
+| 1 | `FollowMouse` | `app/client/sclient_views.h:174` | as the message's |
+| 1 | `HideOnKey` | `app/client/sclient_views.h:175` | as the message's |
+| 1 | `OptionCount` | `app/client/sclient_views.h:177` | Option%d's count |
+| 1 | `Button` | `app/client/sclient_views.h:178` | tsk_login.h's 'button' |
+| 1 | `Window` | `app/client/sclient_views.h:179` | the section's |
+| 1 | `Info` | `app/client/sclient_views.h:180` | the section's |
+| 1 | `Gadget` | `app/client/sclient_views.h:181` | neutral |
+| 1 | `Headers` | `app/client/sclient_views.h:182` | dialogbox.ini's 'Header%d' |
+| 1 | `Options` | `app/client/sclient_views.h:183` | dialogbox.ini's 'Option%d' |
+| 1 | `OptionTexts` | `app/client/sclient_views.h:184` | neutral |
+| 1 | `OptionGadgets` | `app/client/sclient_views.h:185` | neutral |
+| 1 | `Keys` | `app/client/sclient_views.h:186` | the entries' |
+| 1 | `Queue` | `app/client/sclient_views.h:188` | what it holds |
+| 1 | `HTML` | `app/client/sclient_views.h:189` | Is_HTML's |
+| 1 | `URL` | `app/client/sclient_views.h:190` | what 0x7CAD00 gets |
+| 1 | `BrowserDelay` | `app/client/sclient_views.h:191` | what it counts |
+| 1 | `MaxLines` | `app/client/sclient_views.h:192` | the headers' count |
+| 1 | `arg` | `app/client/sclient_views.h:208` | neutral |
+| 1 | `Unknown_18` | `app/client/sclient_views.h:208` | untagged neutral name |
+| 1 | `Unknown_1C` | `app/client/sclient_views.h:209` | untagged neutral name |
+| 1 | `Unknown_20` | `app/client/sclient_views.h:210` | neutral: the view as an Unknown65B810ViewClass, or 0 (a cast slot; its class unnamed) |
+| 1 | `Unknown_28` | `app/client/sclient_views.h:212` | neutral: the character view or 0 |
+| 1 | `Unknown_2C` | `app/client/sclient_views.h:213` | untagged neutral name |
+| 1 | `Unknown_30` | `app/client/sclient_views.h:214` | neutral: the starbase view or 0 |
+| 1 | `Unknown_34` | `app/client/sclient_views.h:215` | neutral: the 3-D movie view or 0 |
+| 1 | `Unknown_38` | `app/client/sclient_views.h:216` | untagged neutral name |
+| 1 | `Unknown_3C` | `app/client/sclient_views.h:217` | neutral: a scene, 0 here |
+| 1 | `ini` | `app/client/sclient_views.h:218` | what 0x745080 passes |
+| 1 | `Unknown_6B4900` | `app/client/sclient_views.h:218` | untagged neutral name |
+| 1 | `Get_Unknown04` | `app/client/sclient_views.h:222` | neutral (D10): the member it returns |
+| 1 | `Unknown04` | `app/client/sclient_views.h:222` | untagged neutral name |
+| 1 | `task` | `app/client/sclient_views.h:237` | what the callers pass |
+| 1 | `arg` | `app/client/sclient_views.h:237` | what the callers pass |
+| 1 | `Unknown_3C` | `app/client/sclient_views.h:245` | neutral: the +0x24 scene |
+| 1 | `Unknown24` | `app/client/sclient_views.h:245` | untagged neutral name |
+| 1 | `Unknown_40` | `app/client/sclient_views.h:246` | untagged neutral name |
+| 1 | `Unknown_44` | `app/client/sclient_views.h:247` | neutral: the client's software mouse, 0 here |
+| 1 | `Unknown_48` | `app/client/sclient_views.h:248` | neutral: the +0x24 scene, as +0x3C |
+| 1 | `Unknown_4C` | `app/client/sclient_views.h:249` | neutral: the +0x28 camera |
+| 1 | `Unknown28` | `app/client/sclient_views.h:249` | untagged neutral name |
+| 1 | `Unknown_50` | `app/client/sclient_views.h:250` | neutral: the +0x1C scene |
+| 1 | `Unknown1C` | `app/client/sclient_views.h:250` | untagged neutral name |
+| 1 | `Unknown_54` | `app/client/sclient_views.h:251` | neutral: the +0x20 camera |
+| 1 | `Unknown20` | `app/client/sclient_views.h:251` | untagged neutral name |
+| 1 | `Unknown_58` | `app/client/sclient_views.h:252` | untagged neutral name |
+| 1 | `Unknown_65B570` | `app/client/sclient_views.h:254` | untagged neutral name |
+| 1 | `min` | `app/client/sclient_views.h:255` | CameraClass::Get_View_Plane's |
+| 1 | `max` | `app/client/sclient_views.h:255` | CameraClass::Get_View_Plane's |
+| 1 | `Unknown_65B610` | `app/client/sclient_views.h:255` | untagged neutral name |
+| 1 | `norm` | `app/client/sclient_views.h:256` | its counterpart in 0x65B6C0 |
+| 1 | `Unknown_65B650` | `app/client/sclient_views.h:256` | untagged neutral name |
+| 1 | `coords` | `app/client/sclient_views.h:257` | its counterpart in 0x65B650 |
+| 1 | `Unknown_65B6C0` | `app/client/sclient_views.h:257` | untagged neutral name |
+| 1 | `scene` | `app/client/sclient_views.h:258` | neutral: parameter of Add_PIP_Scene |
+| 1 | `camera` | `app/client/sclient_views.h:258` | neutral: parameter of Add_PIP_Scene |
+| 1 | `poly_budget` | `app/client/sclient_views.h:258` | neutral: parameter of Add_PIP_Scene |
+| 1 | `sort_level` | `app/client/sclient_views.h:258` | neutral: parameter of Add_PIP_Scene |
+| 1 | `scene` | `app/client/sclient_views.h:259` | neutral: parameter of Remove_PIP_Scene |
+| 1 | `Get_Unknown34` | `app/client/sclient_views.h:260` | neutral (D10): the member it returns |
+| 1 | `Unknown14` | `app/client/sclient_views.h:262` | untagged neutral name |
+| 1 | `Unknown18` | `app/client/sclient_views.h:263` | untagged neutral name |
+| 1 | `Unknown2C` | `app/client/sclient_views.h:268` | untagged neutral name |
+| 1 | `Unknown34` | `app/client/sclient_views.h:270` | neutral: parameter of Unknown34 |
+| 1 | `Unknown65B810ViewClass` | `app/client/sclient_views.h:280` | neutral (D10) |
+| 1 | `task` | `app/client/sclient_views.h:283` | what the main view passes |
+| 1 | `arg` | `app/client/sclient_views.h:283` | what the main view passes |
+| 1 | `Unknown_20` | `app/client/sclient_views.h:285` | neutral: the view as an Unknown65B810ViewClass, or 0 (a cast slot; its class unnamed) |
+| 1 | `Unknown_44` | `app/client/sclient_views.h:286` | neutral: the client's software mouse |
+| 1 | `task` | `app/client/sclient_views.h:306` | what SpaceClientClass::Init passes |
+| 1 | `Unknown4C` | `app/client/sclient_views.h:311` | untagged neutral name |
+| 1 | `MainViewUnknown13CClass` | `app/client/sclient_views.h:349` | neutral (D10) |
+| 1 | `Get_Unknown90` | `app/client/sclient_views.h:352` | neutral (D10): the member it returns |
+| 1 | `Unknown90` | `app/client/sclient_views.h:352` | untagged neutral name |
+| 1 | `Unknown00` | `app/client/sclient_views.h:354` | untagged neutral name |
+| 1 | `view` | `app/client/sclient_views.h:378` | what the main view passes |
+| 1 | `client` | `app/client/sclient_views.h:378` | what the main view passes |
+| 1 | `type` | `app/client/sclient_views.h:380` | neutral: parameter of Add_Effect |
+| 1 | `amount` | `app/client/sclient_views.h:380` | neutral: parameter of Add_Effect |
+| 1 | `time` | `app/client/sclient_views.h:380` | neutral: parameter of Add_Effect |
+| 1 | `Unknown15` | `app/client/sclient_views.h:385` | untagged neutral name |
+| 1 | `client` | `app/client/sclient_views.h:433` | what both pass |
+| 1 | `on` | `app/client/sclient_views.h:435` | what the handler passes |
+| 1 | `Unknown_5E2F70` | `app/client/sclient_views.h:435` | untagged neutral name |
+| 1 | `Unknown_5E3050` | `app/client/sclient_views.h:435` | untagged neutral name |
+| 1 | `Unknown_5E3130` | `app/client/sclient_views.h:435` | untagged neutral name |
+| 1 | `key` | `app/client/sclient_views.h:440` | InterfaceMemberClass's |
+| 1 | `view` | `app/client/sclient_views.h:441` | neutral: parameter of Change_View |
+| 1 | `arg` | `app/client/sclient_views.h:441` | neutral: parameter of Change_View |
+| 1 | `name` | `app/client/sclient_views.h:442` | neutral |
+| 1 | `visible` | `app/client/sclient_views.h:442` | neutral |
+| 1 | `text` | `app/client/sclient_views.h:442` | neutral |
+| 1 | `Unknown_5E3210` | `app/client/sclient_views.h:442` | untagged neutral name |
+| 1 | `Unknown_5E3340` | `app/client/sclient_views.h:443` | untagged neutral name |
+| 1 | `on` | `app/client/sclient_views.h:444` | neutral: parameter of Enable_Buttons |
+| 1 | `Unknown_5E37F0` | `app/client/sclient_views.h:445` | untagged neutral name |
+| 1 | `Unknown_5E39F0` | `app/client/sclient_views.h:446` | untagged neutral name |
+| 1 | `Unknown_5E3C90` | `app/client/sclient_views.h:447` | untagged neutral name |
+| 1 | `Unknown0AC` | `app/client/sclient_views.h:449` | untagged neutral name |
+| 1 | `Unknown0B0` | `app/client/sclient_views.h:450` | untagged neutral name |
+| 1 | `Unknown0B8` | `app/client/sclient_views.h:452` | untagged neutral name |
+| 1 | `Unknown0E0` | `app/client/sclient_views.h:461` | neutral |
+| 1 | `MainViewUnknown1E0Class` | `app/client/sclient_views.h:476` | neutral (D10) |
+| 1 | `arg` | `app/client/sclient_views.h:526` | neutral |
+| 1 | `x` | `app/client/sclient_views.h:530` | what the body does with them |
+| 1 | `y` | `app/client/sclient_views.h:530` | what the body does with them |
+| 1 | `skip_avatar` | `app/client/sclient_views.h:530` | what the body does with them |
+| 1 | `arg4` | `app/client/sclient_views.h:530` | what the body does with them |
+| 1 | `Unknown_60` | `app/client/sclient_views.h:530` | untagged neutral name |
+| 1 | `Unknown_64` | `app/client/sclient_views.h:531` | untagged neutral name |
+| 1 | `Unknown_68` | `app/client/sclient_views.h:532` | untagged neutral name |
+| 1 | `Unknown110` | `app/client/sclient_views.h:532` | untagged neutral name |
+| 1 | `Unknown_6C` | `app/client/sclient_views.h:533` | untagged neutral name |
+| 1 | `Unknown_70` | `app/client/sclient_views.h:534` | untagged neutral name |
+| 1 | `Unknown118` | `app/client/sclient_views.h:534` | untagged neutral name |
+| 1 | `Unknown_74` | `app/client/sclient_views.h:535` | untagged neutral name |
+| 1 | `Unknown11C` | `app/client/sclient_views.h:535` | untagged neutral name |
+| 1 | `Unknown_78` | `app/client/sclient_views.h:536` | untagged neutral name |
+| 1 | `Unknown_7C` | `app/client/sclient_views.h:537` | neutral: the +0x12C camera, as +0x58 |
+| 1 | `Unknown_50CC10` | `app/client/sclient_views.h:541` | untagged neutral name |
+| 1 | `Unknown_50CE00` | `app/client/sclient_views.h:543` | untagged neutral name |
+| 1 | `Unknown_50CF70` | `app/client/sclient_views.h:544` | untagged neutral name |
+| 1 | `Unknown_510440` | `app/client/sclient_views.h:550` | untagged neutral name |
+| 1 | `index` | `app/client/sclient_views.h:551` | Enter_Child's |
+| 1 | `Unknown_5103F0` | `app/client/sclient_views.h:551` | untagged neutral name |
+| 1 | `camera` | `app/client/sclient_views.h:557` | what the callers pass |
+| 1 | `under` | `app/client/sclient_views.h:557` | what the callers pass |
+| 1 | `arg` | `app/client/sclient_views.h:558` | neutral: parameter of Render_Sea_Tint |
+| 1 | `Unknown_5141A0` | `app/client/sclient_views.h:560` | untagged neutral name |
+| 1 | `Unknown_5141E0` | `app/client/sclient_views.h:561` | untagged neutral name |
+| 1 | `Unknown_514220` | `app/client/sclient_views.h:562` | untagged neutral name |
+| 1 | `Unknown_512400` | `app/client/sclient_views.h:563` | untagged neutral name |
+| 1 | `Get_Unknown13C` | `app/client/sclient_views.h:565` | neutral (D10): the member it returns |
+| 1 | `base_asset` | `app/client/sclient_views.h:566` | SERVER_PARAMETERS 66's BackdropBaseAsset |
+| 1 | `Unknown_513540` | `app/client/sclient_views.h:566` | untagged neutral name |
+| 1 | `Unknown_513600` | `app/client/sclient_views.h:567` | neutral: what influence.cpp passes |
+| 1 | `target` | `app/client/sclient_views.h:568` | the scanner's |
+| 1 | `assessment` | `app/client/sclient_views.h:568` | the scanner's |
+| 1 | `sound` | `app/client/sclient_views.h:568` | the scanner's |
+| 1 | `level` | `app/client/sclient_views.h:568` | the scanner's |
+| 1 | `Unknown_513630` | `app/client/sclient_views.h:568` | untagged neutral name |
+| 1 | `Unknown_5136A0` | `app/client/sclient_views.h:569` | untagged neutral name |
+| 1 | `sector` | `app/client/sclient_views.h:570` | the packet's SectorNum |
+| 1 | `Unknown_513700` | `app/client/sclient_views.h:570` | untagged neutral name |
+| 1 | `sector` | `app/client/sclient_views.h:571` | the packet's SectorNum |
+| 1 | `Unknown_5137F0` | `app/client/sclient_views.h:571` | untagged neutral name |
+| 1 | `sector` | `app/client/sclient_views.h:572` | the packet's SectorNum |
+| 1 | `Unknown_513B90` | `app/client/sclient_views.h:572` | untagged neutral name |
+| 1 | `value` | `app/client/sclient_views.h:575` | neutral: parameter of Set_Debris_Density |
+| 1 | `arg` | `app/client/sclient_views.h:578` | neutral: parameter of Set_Debris_Spacing |
+| 1 | `arg` | `app/client/sclient_views.h:580` | neutral: parameter of Set_Debris_Size |
+| 1 | `arg` | `app/client/sclient_views.h:581` | neutral: parameter of Get_Debris_Color |
+| 1 | `arg` | `app/client/sclient_views.h:582` | neutral: parameter of Set_Debris_Color |
+| 1 | `arg` | `app/client/sclient_views.h:584` | neutral: parameter of Set_Debris_Alpha |
+| 1 | `arg` | `app/client/sclient_views.h:586` | neutral: parameter of Set_Debris_Min_Dist |
+| 1 | `arg` | `app/client/sclient_views.h:588` | neutral |
+| 1 | `Unknown_513F30` | `app/client/sclient_views.h:588` | untagged neutral name |
+| 1 | `file` | `app/client/sclient_views.h:589` | Printf_Indented's |
+| 1 | `indent` | `app/client/sclient_views.h:589` | Printf_Indented's |
+| 1 | `Unknown_513F60` | `app/client/sclient_views.h:589` | untagged neutral name |
+| 1 | `arg` | `app/client/sclient_views.h:590` | neutral |
+| 1 | `Unknown_513F80` | `app/client/sclient_views.h:590` | untagged neutral name |
+| 1 | `Unknown_513FA0` | `app/client/sclient_views.h:591` | untagged neutral name |
+| 1 | `Unknown_513FC0` | `app/client/sclient_views.h:592` | untagged neutral name |
+| 1 | `x` | `app/client/sclient_views.h:594` | neutral |
+| 1 | `y` | `app/client/sclient_views.h:594` | neutral |
+| 1 | `fx` | `app/client/sclient_views.h:594` | neutral |
+| 1 | `fy` | `app/client/sclient_views.h:594` | neutral |
+| 1 | `Unknown_512B10` | `app/client/sclient_views.h:594` | untagged neutral name |
+| 1 | `Unknown_514400` | `app/client/sclient_views.h:597` | untagged neutral name |
+| 1 | `Unknown_514450` | `app/client/sclient_views.h:598` | untagged neutral name |
+| 1 | `Unknown144` | `app/client/sclient_views.h:630` | untagged neutral name |
+| 1 | `Unknown164` | `app/client/sclient_views.h:632` | untagged neutral name |
+| 1 | `Unknown168` | `app/client/sclient_views.h:633` | untagged neutral name |
+| 1 | `Unknown16C` | `app/client/sclient_views.h:634` | untagged neutral name |
+| 1 | `Unknown1CC` | `app/client/sclient_views.h:641` | untagged neutral name |
+| 1 | `Unknown1D4` | `app/client/sclient_views.h:643` | untagged neutral name |
+| 1 | `Unknown1E0` | `app/client/sclient_views.h:646` | untagged neutral name |
+| 1 | `Unknown1E4` | `app/client/sclient_views.h:647` | untagged neutral name |
+| 1 | `Unknown_5C` | `app/client/sclient_views.h:661` | untagged neutral name |
+| 1 | `source_sector` | `app/client/sclient_views.h:662` | the packet's fields |
+| 1 | `source_system` | `app/client/sclient_views.h:662` | the packet's fields |
+| 1 | `name` | `app/client/sclient_views.h:662` | the packet's fields |
+| 1 | `system` | `app/client/sclient_views.h:662` | the packet's fields |
+| 1 | `Unknown_691830` | `app/client/sclient_views.h:662` | untagged neutral name |
+| 1 | `Unknown_692160` | `app/client/sclient_views.h:664` | untagged neutral name |
+| 1 | `Unknown50` | `app/client/sclient_views.h:666` | untagged neutral name |
+| 1 | `Unknown54` | `app/client/sclient_views.h:667` | untagged neutral name |
+| 1 | `Unknown58` | `app/client/sclient_views.h:668` | untagged neutral name |
+| 1 | `Unknown5C` | `app/client/sclient_views.h:669` | untagged neutral name |
+| 1 | `Unknown60` | `app/client/sclient_views.h:670` | untagged neutral name |
+| 1 | `Unknown64` | `app/client/sclient_views.h:671` | untagged neutral name |
 | 1 | `Unknown_7FFEA0` | `app/client/scriptedmovie.cpp:33` | neutral (D10): std::sort's order (0x8099B0) |
 | 1 | `Unknown_B07C3C` | `app/client/scriptedmovie.cpp:117` | neutral (D10) |
 | 1 | `Unknown_B07C40` | `app/client/scriptedmovie.cpp:118` | neutral (D10) |
@@ -6327,6 +6196,132 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_7FF830` | `app/client/scriptedmovie.cpp:3169` | untagged neutral name |
 | 1 | `Unknown_5E26D0` | `app/client/scriptedmovie.cpp:3225` | untagged neutral name |
 | 1 | `Unknown_80E8C0` | `app/client/scriptedmovie.cpp:3422` | untagged neutral name |
+| 1 | `ScriptedMovieEffectStruct` | `app/client/scriptedmovie.h:12` | neutral (D10) |
+| 1 | `ScriptedMovieInterfaceClass` | `app/client/scriptedmovie.h:24` | neutral (D10) |
+| 1 | `Unknown_00` | `app/client/scriptedmovie.h:27` | untagged neutral name |
+| 1 | `camera` | `app/client/scriptedmovie.h:28` | what 0x8023A0 passes |
+| 1 | `Unknown_04` | `app/client/scriptedmovie.h:28` | untagged neutral name |
+| 1 | `ScriptedMovieFadeClass` | `app/client/scriptedmovie.h:31` | neutral (D10) |
+| 1 | `time` | `app/client/scriptedmovie.h:35` | neutral |
+| 1 | `Unknown_80A5A0` | `app/client/scriptedmovie.h:35` | untagged neutral name |
+| 1 | `time` | `app/client/scriptedmovie.h:36` | neutral |
+| 1 | `from` | `app/client/scriptedmovie.h:36` | neutral |
+| 1 | `to` | `app/client/scriptedmovie.h:36` | neutral |
+| 1 | `Unknown_80A730` | `app/client/scriptedmovie.h:36` | untagged neutral name |
+| 1 | `ScriptedMovieObjectStruct` | `app/client/scriptedmovie.h:43` | neutral (D10) |
+| 1 | `Unknown08` | `app/client/scriptedmovie.h:44` | untagged neutral name |
+| 1 | `ScriptedMovieBoneObjectStruct` | `app/client/scriptedmovie.h:49` | neutral (D10) |
+| 1 | `Unknown_802930` | `app/client/scriptedmovie.h:65` | untagged neutral name |
+| 1 | `event` | `app/client/scriptedmovie.h:66` | what it gets |
+| 1 | `Unknown_802960` | `app/client/scriptedmovie.h:66` | untagged neutral name |
+| 1 | `Unknown_8027C0` | `app/client/scriptedmovie.h:67` | untagged neutral name |
+| 1 | `Unknown_801860` | `app/client/scriptedmovie.h:68` | untagged neutral name |
+| 1 | `Unknown_8019A0` | `app/client/scriptedmovie.h:69` | untagged neutral name |
+| 1 | `params` | `app/client/scriptedmovie.h:70` | neutral |
+| 1 | `Unknown_804A70` | `app/client/scriptedmovie.h:70` | untagged neutral name |
+| 1 | `Unknown_801AE0` | `app/client/scriptedmovie.h:71` | untagged neutral name |
+| 1 | `Unknown_801C40` | `app/client/scriptedmovie.h:72` | untagged neutral name |
+| 1 | `time` | `app/client/scriptedmovie.h:75` | neutral |
+| 1 | `Unknown_807520` | `app/client/scriptedmovie.h:75` | untagged neutral name |
+| 1 | `line` | `app/client/scriptedmovie.h:76` | neutral |
+| 1 | `Unknown_803310` | `app/client/scriptedmovie.h:76` | untagged neutral name |
+| 1 | `Unknown_802B20` | `app/client/scriptedmovie.h:77` | untagged neutral name |
+| 1 | `time` | `app/client/scriptedmovie.h:78` | what the fade gets |
+| 1 | `Unknown_8022C0` | `app/client/scriptedmovie.h:78` | untagged neutral name |
+| 1 | `time` | `app/client/scriptedmovie.h:79` | what the fade gets |
+| 1 | `Unknown_802330` | `app/client/scriptedmovie.h:79` | untagged neutral name |
+| 1 | `on` | `app/client/scriptedmovie.h:80` | neutral |
+| 1 | `Unknown_18` | `app/client/scriptedmovie.h:80` | untagged neutral name |
+| 1 | `Unknown_802900` | `app/client/scriptedmovie.h:81` | untagged neutral name |
+| 1 | `arg` | `app/client/scriptedmovie.h:82` | neutral |
+| 1 | `Unknown_802AD0` | `app/client/scriptedmovie.h:82` | untagged neutral name |
+| 1 | `Unknown_802D30` | `app/client/scriptedmovie.h:83` | untagged neutral name |
+| 1 | `Unknown_8099B0` | `app/client/scriptedmovie.h:83` | untagged neutral name |
+| 1 | `Unknown_809710` | `app/client/scriptedmovie.h:85` | untagged neutral name |
+| 1 | `Unknown_809730` | `app/client/scriptedmovie.h:86` | untagged neutral name |
+| 1 | `params` | `app/client/scriptedmovie.h:87` | neutral |
+| 1 | `params` | `app/client/scriptedmovie.h:88` | neutral |
+| 1 | `params` | `app/client/scriptedmovie.h:89` | neutral |
+| 1 | `params` | `app/client/scriptedmovie.h:90` | neutral |
+| 1 | `params` | `app/client/scriptedmovie.h:91` | neutral |
+| 1 | `params` | `app/client/scriptedmovie.h:92` | neutral |
+| 1 | `params` | `app/client/scriptedmovie.h:93` | neutral |
+| 1 | `params` | `app/client/scriptedmovie.h:94` | neutral |
+| 1 | `params` | `app/client/scriptedmovie.h:95` | neutral |
+| 1 | `params` | `app/client/scriptedmovie.h:96` | neutral |
+| 1 | `params` | `app/client/scriptedmovie.h:97` | neutral |
+| 1 | `params` | `app/client/scriptedmovie.h:99` | neutral |
+| 1 | `params` | `app/client/scriptedmovie.h:100` | neutral |
+| 1 | `params` | `app/client/scriptedmovie.h:101` | neutral |
+| 1 | `on` | `app/client/scriptedmovie.h:101` | neutral |
+| 1 | `params` | `app/client/scriptedmovie.h:102` | neutral |
+| 1 | `params` | `app/client/scriptedmovie.h:103` | neutral |
+| 1 | `params` | `app/client/scriptedmovie.h:104` | neutral |
+| 1 | `params` | `app/client/scriptedmovie.h:105` | neutral |
+| 1 | `Unknown_8051B0` | `app/client/scriptedmovie.h:105` | untagged neutral name |
+| 1 | `params` | `app/client/scriptedmovie.h:106` | neutral |
+| 1 | `params` | `app/client/scriptedmovie.h:107` | neutral |
+| 1 | `on` | `app/client/scriptedmovie.h:107` | neutral |
+| 1 | `params` | `app/client/scriptedmovie.h:108` | neutral |
+| 1 | `hide` | `app/client/scriptedmovie.h:108` | neutral |
+| 1 | `params` | `app/client/scriptedmovie.h:109` | neutral |
+| 1 | `params` | `app/client/scriptedmovie.h:110` | neutral: parameter of Turn_On_Damage_Particles |
+| 1 | `params` | `app/client/scriptedmovie.h:110` | neutral: parameter of Turn_On_Damage_Particles |
+| 1 | `params` | `app/client/scriptedmovie.h:110` | neutral: parameter of Turn_On_Damage_Particles |
+| 1 | `params` | `app/client/scriptedmovie.h:110` | neutral: parameter of Turn_On_Damage_Particles |
+| 1 | `params` | `app/client/scriptedmovie.h:110` | neutral: parameter of Turn_On_Damage_Particles |
+| 1 | `params` | `app/client/scriptedmovie.h:110` | neutral: parameter of Turn_On_Damage_Particles |
+| 1 | `params` | `app/client/scriptedmovie.h:110` | neutral: parameter of Turn_On_Damage_Particles |
+| 1 | `params` | `app/client/scriptedmovie.h:110` | neutral: parameter of Turn_On_Damage_Particles |
+| 1 | `params` | `app/client/scriptedmovie.h:110` | neutral: parameter of Turn_On_Damage_Particles |
+| 1 | `params` | `app/client/scriptedmovie.h:110` | neutral: parameter of Turn_On_Damage_Particles |
+| 1 | `params` | `app/client/scriptedmovie.h:110` | neutral: parameter of Turn_On_Damage_Particles |
+| 1 | `params` | `app/client/scriptedmovie.h:110` | neutral: parameter of Turn_On_Damage_Particles |
+| 1 | `params` | `app/client/scriptedmovie.h:110` | neutral: parameter of Turn_On_Damage_Particles |
+| 1 | `params` | `app/client/scriptedmovie.h:110` | neutral: parameter of Turn_On_Damage_Particles |
+| 1 | `params` | `app/client/scriptedmovie.h:110` | neutral: parameter of Turn_On_Damage_Particles |
+| 1 | `params` | `app/client/scriptedmovie.h:110` | neutral: parameter of Turn_On_Damage_Particles |
+| 1 | `params` | `app/client/scriptedmovie.h:110` | neutral: parameter of Turn_On_Damage_Particles |
+| 1 | `params` | `app/client/scriptedmovie.h:110` | neutral: parameter of Turn_On_Damage_Particles |
+| 1 | `params` | `app/client/scriptedmovie.h:110` | neutral: parameter of Turn_On_Damage_Particles |
+| 1 | `metal` | `app/client/scriptedmovie.h:110` | neutral: parameter of Turn_On_Damage_Particles |
+| 1 | `metal` | `app/client/scriptedmovie.h:110` | neutral: parameter of Turn_On_Damage_Particles |
+| 1 | `a` | `app/client/scriptedmovie.h:110` | neutral: parameter of Turn_On_Damage_Particles |
+| 1 | `b` | `app/client/scriptedmovie.h:110` | neutral: parameter of Turn_On_Damage_Particles |
+| 1 | `model` | `app/client/scriptedmovie.h:110` | neutral: parameter of Turn_On_Damage_Particles |
+| 1 | `model` | `app/client/scriptedmovie.h:110` | neutral: parameter of Turn_On_Damage_Particles |
+| 1 | `bone_name` | `app/client/scriptedmovie.h:110` | neutral: parameter of Turn_On_Damage_Particles |
+| 1 | `client` | `app/client/scriptedmovie.h:110` | neutral: parameter of Turn_On_Damage_Particles |
+| 1 | `robj` | `app/client/scriptedmovie.h:110` | neutral: parameter of Turn_On_Damage_Particles |
+| 1 | `bone_name` | `app/client/scriptedmovie.h:110` | neutral: parameter of Turn_On_Damage_Particles |
+| 1 | `Unknown6C` | `app/client/scriptedmovie.h:116` | untagged neutral name |
+| 1 | `Unknown6D` | `app/client/scriptedmovie.h:117` | untagged neutral name |
+| 1 | `Unknown6E` | `app/client/scriptedmovie.h:118` | untagged neutral name |
+| 1 | `Unknown6F` | `app/client/scriptedmovie.h:119` | untagged neutral name |
+| 1 | `Unknown70` | `app/client/scriptedmovie.h:119` | untagged neutral name |
+| 1 | `Unknown74` | `app/client/scriptedmovie.h:119` | untagged neutral name |
+| 1 | `Unknown78` | `app/client/scriptedmovie.h:119` | untagged neutral name |
+| 1 | `Unknown7C` | `app/client/scriptedmovie.h:120` | untagged neutral name |
+| 1 | `Unknown7D` | `app/client/scriptedmovie.h:121` | untagged neutral name |
+| 1 | `Unknown80` | `app/client/scriptedmovie.h:122` | untagged neutral name |
+| 1 | `Unknown88` | `app/client/scriptedmovie.h:124` | untagged neutral name |
+| 1 | `UnknownAC` | `app/client/scriptedmovie.h:125` | untagged neutral name |
+| 1 | `UnknownF0` | `app/client/scriptedmovie.h:129` | untagged neutral name |
+| 1 | `Unknown138` | `app/client/scriptedmovie.h:138` | untagged neutral name |
+| 1 | `Unknown140` | `app/client/scriptedmovie.h:140` | untagged neutral name |
+| 1 | `Unknown158` | `app/client/scriptedmovie.h:142` | untagged neutral name |
+| 1 | `Unknown159` | `app/client/scriptedmovie.h:142` | untagged neutral name |
+| 1 | `Unknown15C` | `app/client/scriptedmovie.h:142` | untagged neutral name |
+| 1 | `Unknown160` | `app/client/scriptedmovie.h:142` | untagged neutral name |
+| 1 | `Unknown164` | `app/client/scriptedmovie.h:143` | untagged neutral name |
+| 1 | `Unknown168` | `app/client/scriptedmovie.h:144` | untagged neutral name |
+| 1 | `Unknown169` | `app/client/scriptedmovie.h:145` | untagged neutral name |
+| 1 | `Unknown16C` | `app/client/scriptedmovie.h:145` | untagged neutral name |
+| 1 | `Unknown170` | `app/client/scriptedmovie.h:145` | untagged neutral name |
+| 1 | `Unknown171` | `app/client/scriptedmovie.h:146` | untagged neutral name |
+| 1 | `Unknown172` | `app/client/scriptedmovie.h:147` | untagged neutral name |
+| 1 | `Unknown173` | `app/client/scriptedmovie.h:147` | untagged neutral name |
+| 1 | `Unknown174` | `app/client/scriptedmovie.h:147` | untagged neutral name |
 | 1 | `Unknown_7FFD30` | `app/client/scriptedmovieline.cpp:33` | untagged neutral name |
 | 1 | `Unknown_7FFDC0` | `app/client/scriptedmovieline.cpp:50` | untagged neutral name |
 | 1 | `scriptedmovieline.h` | `app/client/scriptedmovieline.h:5` | provisional header name |
@@ -7008,9 +7003,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown0C` | `app/client/tasks/tsk_game.h:59` | untagged neutral name |
 | 1 | `Unknown7C` | `app/client/tasks/tsk_game.h:67` | untagged neutral name |
 | 1 | `UnknownA4` | `app/client/tasks/tsk_game.h:71` | untagged neutral name |
-| 1 | `Unknown_Log` | `app/client/tasks/tsk_game.h:78` | 0x7E5F90, the 'HANDOFF:INF' / 'LOGIN:INF' log |
-| 1 | `Unknown_82E1D0` | `app/client/tasks/tsk_game.h:79` | udpconn.cpp |
-| 1 | `Unknown_5FADE0` | `app/client/tasks/tsk_game.h:80` | ui_registration.cpp |
 | 1 | `BrowserType and its values` | `app/client/tasks/tsk_game.h:83` | after the browsers' names in 0x7C97B0 |
 | 1 | `IUnknown` | `app/client/tasks/tsk_game.h:95` | untagged neutral name |
 | 1 | `id` | `app/client/tasks/tsk_game.h:103` | the fields they set |
@@ -7106,41 +7098,13 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_4456C0` | `app/client/tasks/tsk_login.cpp:856` | untagged neutral name |
 | 1 | `Unknown_18` | `app/client/tasks/tsk_login.cpp:935` | untagged neutral name |
 | 1 | `Unknown_78` | `app/client/tasks/tsk_login.cpp:1225` | untagged neutral name |
-| 1 | `Unknown_00` | `app/client/tasks/tsk_login.h:46` | untagged neutral name |
-| 1 | `Unknown_04` | `app/client/tasks/tsk_login.h:47` | untagged neutral name |
-| 1 | `Unknown_08` | `app/client/tasks/tsk_login.h:48` | untagged neutral name |
-| 1 | `Unknown_0C` | `app/client/tasks/tsk_login.h:49` | untagged neutral name |
-| 1 | `Unknown_10` | `app/client/tasks/tsk_login.h:50` | untagged neutral name |
-| 1 | `Unknown_14` | `app/client/tasks/tsk_login.h:51` | untagged neutral name |
-| 1 | `Unknown_18` | `app/client/tasks/tsk_login.h:52` | untagged neutral name |
-| 1 | `Unknown_1C` | `app/client/tasks/tsk_login.h:53` | untagged neutral name |
-| 1 | `Unknown_20` | `app/client/tasks/tsk_login.h:54` | untagged neutral name |
-| 1 | `Unknown_24` | `app/client/tasks/tsk_login.h:55` | untagged neutral name |
-| 1 | `Unknown_28` | `app/client/tasks/tsk_login.h:56` | untagged neutral name |
-| 1 | `Unknown_2C` | `app/client/tasks/tsk_login.h:57` | untagged neutral name |
-| 1 | `Unknown_30` | `app/client/tasks/tsk_login.h:58` | untagged neutral name |
-| 1 | `Unknown_34` | `app/client/tasks/tsk_login.h:59` | untagged neutral name |
-| 1 | `Unknown_38` | `app/client/tasks/tsk_login.h:60` | untagged neutral name |
-| 1 | `Unknown_3C` | `app/client/tasks/tsk_login.h:61` | untagged neutral name |
-| 1 | `Unknown_40` | `app/client/tasks/tsk_login.h:62` | untagged neutral name |
-| 1 | `Unknown_44` | `app/client/tasks/tsk_login.h:63` | untagged neutral name |
-| 1 | `Unknown_4C` | `app/client/tasks/tsk_login.h:65` | untagged neutral name |
-| 1 | `Unknown_50` | `app/client/tasks/tsk_login.h:66` | untagged neutral name |
-| 1 | `Unknown_54` | `app/client/tasks/tsk_login.h:67` | untagged neutral name |
-| 1 | `Unknown_58` | `app/client/tasks/tsk_login.h:68` | untagged neutral name |
-| 1 | `Unknown_5C` | `app/client/tasks/tsk_login.h:69` | untagged neutral name |
-| 1 | `button` | `app/client/tasks/tsk_login.h:70` | 'OK', the message, 320 |
-| 1 | `text` | `app/client/tasks/tsk_login.h:70` | 'OK', the message, 320 |
-| 1 | `width` | `app/client/tasks/tsk_login.h:70` | 'OK', the message, 320 |
-| 1 | `Unknown_588A70` | `app/client/tasks/tsk_login.h:70` | untagged neutral name |
-| 1 | `Unknown_5890B0` | `app/client/tasks/tsk_login.h:72` | untagged neutral name |
-| 1 | `Unknown004` | `app/client/tasks/tsk_login.h:74` | untagged neutral name |
-| 1 | `Unknown07C` | `app/client/tasks/tsk_login.h:75` | untagged neutral name |
-| 1 | `Unknown07D` | `app/client/tasks/tsk_login.h:76` | untagged neutral name |
 | 1 | `Unknown_48` | `app/client/tasks/tsk_login.h:105` | neutral |
 | 1 | `a` | `app/client/tasks/tsk_login.h:105` | neutral: parameter of Unknown_48 |
 | 1 | `b` | `app/client/tasks/tsk_login.h:105` | neutral: parameter of Unknown_48 |
 | 1 | `c` | `app/client/tasks/tsk_login.h:105` | neutral: parameter of Unknown_48 |
+| 1 | `Unknown_4C` | `app/client/tasks/tsk_login.h:106` | untagged neutral name |
+| 1 | `Unknown_50` | `app/client/tasks/tsk_login.h:107` | untagged neutral name |
+| 1 | `Unknown_5C` | `app/client/tasks/tsk_login.h:110` | untagged neutral name |
 | 1 | `Unknown_64` | `app/client/tasks/tsk_login.h:112` | untagged neutral name |
 | 1 | `Galaxy_ID` | `app/client/tasks/tsk_login.h:119` | neutral: parameter of Is_Registered_Character |
 | 1 | `c` | `app/client/tasks/tsk_login.h:119` | neutral: parameter of Is_Registered_Character |
@@ -13768,22 +13732,24 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Is_Equal` | `app/client/unknown_signalbase.h:28` | what it does |
 | 1 | `Call` | `app/client/unknown_signalbase.h:29` | what it does |
 | 1 | `EventCallbackClass` | `app/client/unknown_signalbase.h:36` | neutral (D10) |
-| 1 | `Is_Same` | `app/client/unknown_signalbase.h:59` | what it does |
-| 1 | `Object` | `app/client/unknown_signalbase.h:62` | what it holds |
-| 1 | `Function` | `app/client/unknown_signalbase.h:63` | what it holds |
-| 1 | `CallbackList` | `app/client/unknown_signalbase.h:66` | neutral (D10) |
-| 1 | `IteratorVector` | `app/client/unknown_signalbase.h:67` | neutral (D10) |
-| 1 | `SignalHashMap` | `app/client/unknown_signalbase.h:68` | neutral (D10); the client's hashtable<pair<const unsigned int, list<CallbackClass *> >, ...>::find_or_insert 0x4F8F00 |
-| 1 | `Delete_All` | `app/client/unknown_signalbase.h:74` | what it does |
-| 1 | `Emit_To` | `app/client/unknown_signalbase.h:75` | what it does |
-| 1 | `Remove_From` | `app/client/unknown_signalbase.h:76` | what it does |
-| 1 | `Invalidate` | `app/client/unknown_signalbase.h:80` | what it does |
-| 1 | `Pop_Iterator` | `app/client/unknown_signalbase.h:90` | what it does |
-| 1 | `ActiveIterators` | `app/client/unknown_signalbase.h:100` | what it holds |
-| 1 | `Map` | `app/client/unknown_signalbase.h:114` | what it holds |
-| 1 | `Unknown_4F7F60` | `app/client/unknown_signalbase.h:117` | untagged neutral name |
-| 1 | `Map` | `app/client/unknown_signalbase.h:166` | what it holds |
-| 1 | `Unknown_4F7EF0` | `app/client/unknown_signalbase.h:169` | untagged neutral name |
+| 1 | `that` | `app/client/unknown_signalbase.h:51` | neutral: parameter of Is_Equal |
+| 1 | `Is_Same` | `app/client/unknown_signalbase.h:52` | what it does |
+| 1 | `Object` | `app/client/unknown_signalbase.h:55` | what it holds |
+| 1 | `Function` | `app/client/unknown_signalbase.h:56` | what it holds |
+| 1 | `CallbackList` | `app/client/unknown_signalbase.h:59` | neutral (D10) |
+| 1 | `IteratorVector` | `app/client/unknown_signalbase.h:60` | neutral (D10) |
+| 1 | `SignalHashMap` | `app/client/unknown_signalbase.h:61` | neutral (D10); the client's hashtable<pair<const unsigned int, list<CallbackClass *> >, ...>::find_or_insert 0x4F8F00 |
+| 1 | `Delete_All` | `app/client/unknown_signalbase.h:67` | what it does |
+| 1 | `Emit_To` | `app/client/unknown_signalbase.h:68` | what it does |
+| 1 | `Remove_From` | `app/client/unknown_signalbase.h:69` | what it does |
+| 1 | `Invalidate` | `app/client/unknown_signalbase.h:73` | what it does |
+| 1 | `Pop_Iterator` | `app/client/unknown_signalbase.h:83` | what it does |
+| 1 | `ActiveIterators` | `app/client/unknown_signalbase.h:93` | what it holds |
+| 1 | `that` | `app/client/unknown_signalbase.h:97` | neutral: parameter of Is_Equal |
+| 1 | `Map` | `app/client/unknown_signalbase.h:118` | what it holds |
+| 1 | `Unknown_4F7F60` | `app/client/unknown_signalbase.h:121` | untagged neutral name |
+| 1 | `Map` | `app/client/unknown_signalbase.h:170` | what it holds |
+| 1 | `Unknown_4F7EF0` | `app/client/unknown_signalbase.h:173` | untagged neutral name |
 | 1 | `Unknown38` | `app/client/user_click_indicator.cpp:61` | untagged neutral name |
 | 1 | `Unknown_496AE0` | `app/client/user_click_indicator.cpp:69` | untagged neutral name |
 | 1 | `Unknown_65B610` | `app/client/user_click_indicator.cpp:112` | untagged neutral name |
@@ -14225,6 +14191,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `UnknownSectorPairClass` | `app/common/sector_types.cpp:65` | untagged neutral name |
 | 1 | `Unknown00` | `app/common/sector_types.cpp:66` | untagged neutral name |
 | 1 | `Unknown04` | `app/common/sector_types.cpp:67` | untagged neutral name |
+| 1 | `s` | `app/common/sector_types.h:27` | neutral: parameter of Sector_Type_To_String |
 | 1 | `UnknownSectorPairClass` | `app/common/sector_types.h:29` | neutral (D10): two words, constructed in sector_types.cpp (no caller in the client) |
 | 1 | `a` | `app/common/sector_types.h:32` | neutral (D10) |
 | 1 | `b` | `app/common/sector_types.h:32` | neutral (D10) |
@@ -14393,7 +14360,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_429D90` | `app/input/inpdsp.h:55` | neutral (D10) |
 | 1 | `Unknown_429E50` | `app/input/inpdsp.h:56` | neutral (D10) |
 | 1 | `Unknown_429F60` | `app/input/inpdsp.h:57` | neutral (D10) |
-| 1 | `Unknown_42B610` | `app/input/inpdsp.h:67` | neutral (D10) |
 | 1 | `Unknown_42A1A0` | `app/input/inpdsp.h:68` | neutral (D10) |
 | 1 | `Unknown00` | `app/input/inpdsp.h:72` | untagged neutral name |
 | 1 | `Unknown08` | `app/input/inpdsp.h:73` | untagged neutral name |
@@ -14402,7 +14368,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown0B` | `app/input/inpdsp.h:76` | untagged neutral name |
 | 1 | `Is_08` | `app/input/inpdsp.h:78` | neutral (D10) |
 | 1 | `Is_0A` | `app/input/inpdsp.h:80` | neutral (D10) |
-| 1 | `Unknown_42B7E0` | `app/input/inpdsp.h:83` | neutral (D10) |
 | 1 | `Unknown_42A410` | `app/input/inpdsp.h:84` | neutral (D10) |
 | 1 | `Unknown_429D00` | `app/input/inpdsp.h:85` | neutral (D10) |
 | 1 | `Unknown_42B610` | `app/input/inpkeys.cpp:9` | untagged neutral name |
@@ -15700,14 +15665,10 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `aux_ship_player.h` | `app/shared/auxdata/aux_ship_player.h:9` | provisional file name and placement, D137 (the client's headers are not named by any string) |
 | 1 | `aux_shipinv.h` | `app/shared/auxdata/aux_shipinv.h:7` | provisional file name and placement, D137 (the client's headers are not named by any string) |
 | 1 | `aux_skill.h` | `app/shared/auxdata/aux_skill.h:9` | provisional file name and placement, D137 (the client's headers are not named by any string) |
-| 1 | `unknown` | `app/shared/auxdata/auxdata.cpp:28` | neutral: parameter of AuxDataClass::AuxDataClass |
-| 1 | `Unknown9C` | `app/shared/auxdata/auxdata.cpp:28` | untagged neutral name |
 | 1 | `Unknown98` | `app/shared/auxdata/auxdata.cpp:45` | untagged neutral name |
 | 1 | `UnknownSendRootClass::UnknownSendRootClass` | `app/shared/auxdata/auxdata.cpp:79` | neutral: the class's placeholder name |
 | 1 | `unknown` | `app/shared/auxdata/auxdata.cpp:79` | neutral: parameter of UnknownSendRootClass::UnknownSendRootClass |
 | 1 | `Unknown7C` | `app/shared/auxdata/auxdata.cpp:110` | untagged neutral name |
-| 1 | `unknown` | `app/shared/auxdata/auxdata.h:38` | neutral: parameter of AuxDataClass |
-| 1 | `Unknown9C` | `app/shared/auxdata/auxdata.h:45` | neutral: its use is not known |
 | 1 | `UnknownSendRootClass` | `app/shared/auxdata/auxdata.h:51` | neutral, after AuxDataClass; it adds the encoder's side (policy, change table) |
 | 1 | `UnknownSendRootClass` | `app/shared/auxdata/auxdata.h:55` | neutral: the class's placeholder name |
 | 1 | `unknown` | `app/shared/auxdata/auxdata.h:55` | neutral: parameter of UnknownSendRootClass |
@@ -15743,6 +15704,8 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `for` | `app/shared/auxdata/delta_item_array.h:42` | neutral: a filler name |
 | 1 | `Unknown04` | `app/shared/auxdata/delta_item_array.h:52` | untagged neutral name |
 | 1 | `DeltaDerivedItemArrayClass` | `app/shared/auxdata/delta_item_array.h:72` | neutral (no client name) |
+| 1 | `DeltaDerivedItemArrayClass` | `app/shared/auxdata/delta_item_array.h:76` | the class's (neutral) |
+| 1 | `DeltaDerivedItemArrayClass` | `app/shared/auxdata/delta_item_array.h:87` | the class's (neutral) |
 | 1 | `DeltaMoney::UnknownGlobal` | `app/shared/auxdata/delta_money.cpp:24` | neutral |
 | 1 | `Unknown04` | `app/shared/auxdata/delta_money.cpp:30` | untagged neutral name |
 | 1 | `delta_money.h` | `app/shared/auxdata/delta_money.h:5` | provisional file name (the specialisation's members are delta_money.cpp's) |
@@ -16206,28 +16169,27 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `scale` | `app/shared/money.cpp:138` | neutral: parameter of money |
 | 1 | `money` | `app/shared/money.cpp:138` | neutral: parameter of money |
 | 1 | `that` | `app/shared/money.h:35` | neutral: parameter of Set |
-| 1 | `money_operators.h` | `app/shared/money_operators.h:6` | provisional, money.cpp's stem and what it declares |
-| 1 | `money` | `app/shared/money_operators.h:11` | neutral: parameter of x4F04C0 |
-| 1 | `a` | `app/shared/money_operators.h:12` | neutral: parameter of x4F0500 |
-| 1 | `b` | `app/shared/money_operators.h:12` | neutral: parameter of x4F0500 |
-| 1 | `a` | `app/shared/money_operators.h:13` | neutral: parameter of x4F0540 |
-| 1 | `b` | `app/shared/money_operators.h:13` | neutral: parameter of x4F0540 |
-| 1 | `money` | `app/shared/money_operators.h:14` | neutral: parameter of x4F0580 |
-| 1 | `scale` | `app/shared/money_operators.h:14` | neutral: parameter of x4F0580 |
-| 1 | `scale` | `app/shared/money_operators.h:15` | neutral: parameter of x4F05C0 |
-| 1 | `money` | `app/shared/money_operators.h:15` | neutral: parameter of x4F05C0 |
-| 1 | `a` | `app/shared/money_operators.h:16` | neutral: parameter of x4F0600 |
-| 1 | `b` | `app/shared/money_operators.h:16` | neutral: parameter of x4F0600 |
-| 1 | `a` | `app/shared/money_operators.h:17` | neutral: parameter of x4F0640 |
-| 1 | `b` | `app/shared/money_operators.h:17` | neutral: parameter of x4F0640 |
-| 1 | `a` | `app/shared/money_operators.h:18` | neutral: parameter of x4F0680 |
-| 1 | `b` | `app/shared/money_operators.h:18` | neutral: parameter of x4F0680 |
-| 1 | `a` | `app/shared/money_operators.h:19` | neutral: parameter of x4F06C0 |
-| 1 | `b` | `app/shared/money_operators.h:19` | neutral: parameter of x4F06C0 |
-| 1 | `a` | `app/shared/money_operators.h:20` | neutral: parameter of x4F0700 |
-| 1 | `b` | `app/shared/money_operators.h:20` | neutral: parameter of x4F0700 |
-| 1 | `a` | `app/shared/money_operators.h:21` | neutral: parameter of x4F0740 |
-| 1 | `b` | `app/shared/money_operators.h:21` | neutral: parameter of x4F0740 |
+| 1 | `money` | `app/shared/money.h:51` | neutral: parameter of x4F04C0 |
+| 1 | `a` | `app/shared/money.h:52` | neutral: parameter of x4F0500 |
+| 1 | `b` | `app/shared/money.h:52` | neutral: parameter of x4F0500 |
+| 1 | `a` | `app/shared/money.h:53` | neutral: parameter of x4F0540 |
+| 1 | `b` | `app/shared/money.h:53` | neutral: parameter of x4F0540 |
+| 1 | `money` | `app/shared/money.h:54` | neutral: parameter of x4F0580 |
+| 1 | `scale` | `app/shared/money.h:54` | neutral: parameter of x4F0580 |
+| 1 | `scale` | `app/shared/money.h:55` | neutral: parameter of x4F05C0 |
+| 1 | `money` | `app/shared/money.h:55` | neutral: parameter of x4F05C0 |
+| 1 | `a` | `app/shared/money.h:56` | neutral: parameter of x4F0600 |
+| 1 | `b` | `app/shared/money.h:56` | neutral: parameter of x4F0600 |
+| 1 | `a` | `app/shared/money.h:57` | neutral: parameter of x4F0640 |
+| 1 | `b` | `app/shared/money.h:57` | neutral: parameter of x4F0640 |
+| 1 | `a` | `app/shared/money.h:58` | neutral: parameter of x4F0680 |
+| 1 | `b` | `app/shared/money.h:58` | neutral: parameter of x4F0680 |
+| 1 | `a` | `app/shared/money.h:59` | neutral: parameter of x4F06C0 |
+| 1 | `b` | `app/shared/money.h:59` | neutral: parameter of x4F06C0 |
+| 1 | `a` | `app/shared/money.h:60` | neutral: parameter of x4F0700 |
+| 1 | `b` | `app/shared/money.h:60` | neutral: parameter of x4F0700 |
+| 1 | `a` | `app/shared/money.h:61` | neutral: parameter of x4F0740 |
+| 1 | `b` | `app/shared/money.h:61` | neutral: parameter of x4F0740 |
 | 1 | `Unknown_49EA60` | `app/shared/observer.cpp:21` | untagged neutral name |
 | 1 | `Unknown_04` | `app/shared/observer.cpp:101` | untagged neutral name |
 | 1 | `Unknown_00` | `app/shared/observer.cpp:111` | untagged neutral name |
@@ -17466,8 +17428,11 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `cam` | `app/client/camera_manager.cpp:534` | builder |
 | 2 | `result` | `app/client/camera_manager.cpp:656` | builder |
 | 2 | `camera_manager.h` | `app/client/camera_manager.h:4` | d24: header name from camera_manager.cpp (D24) |
-| 2 | `State` | `app/client/camera_manager.h:65` | the FAIL_IF 'new_state == State' |
-| 2 | `FOV` | `app/client/camera_manager.h:71` | sclient.cpp's |
+| 2 | `Set_FOV` | `app/client/camera_manager.h:59` | builder: what it does |
+| 2 | `fov` | `app/client/camera_manager.h:59` | builder: parameter of Set_FOV |
+| 2 | `Get_FOV` | `app/client/camera_manager.h:60` | builder: what it returns |
+| 2 | `State` | `app/client/camera_manager.h:67` | the FAIL_IF 'new_state == State' |
+| 2 | `FOV` | `app/client/camera_manager.h:73` | sclient.cpp's |
 | 2 | `Get_Accel_Value` | `app/client/cameraeffects.cpp:69` | builder; was Unknown_Accel_Value: the form 0x6E3710 / 0x6E3B60 inline (an int time, converted after the test; AccelClass::Get_Value takes a float) |
 | 2 | `accel` | `app/client/cameraeffects.cpp:69` | builder: parameter of Get_Accel_Value |
 | 2 | `time` | `app/client/cameraeffects.cpp:69` | builder: parameter of Get_Accel_Value |
@@ -17629,19 +17594,20 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `Get_Effect` | `app/client/client.h:132` | what it does |
 | 2 | `Get_Time` | `app/client/client.h:136` | builder: what it returns |
 | 2 | `Get_Server_Time` | `app/client/client.h:137` | builder: what it returns |
-| 2 | `Get_Trade_Partner_ID` | `app/client/client.h:138` | builder: what it returns |
-| 2 | `Find_Object` | `app/client/client.h:140` | what it does |
-| 2 | `Find_Object` | `app/client/client.h:141` | builder: what it does |
-| 2 | `Find_Effect` | `app/client/client.h:142` | what it does |
-| 2 | `Get_Stats` | `app/client/client.h:146` | what it does |
-| 2 | `Send_Packet` | `app/client/client.h:147` | builder: what it does |
-| 2 | `packet` | `app/client/client.h:147` | builder: parameter of Send_Packet |
-| 2 | `Get_Objects_Changed` | `app/client/client.h:155` | what it does |
-| 2 | `Set_Objects_Changed` | `app/client/client.h:156` | builder: what it does |
-| 2 | `flag` | `app/client/client.h:156` | builder: parameter of Set_Objects_Changed |
-| 2 | `Px` | `app/client/client.h:158` | builder: px.cpp's |
-| 2 | `PxProcess` | `app/client/client.h:159` | builder: px_process.cpp's |
-| 2 | `ObjectsChanged` | `app/client/client.h:200` | what it holds |
+| 2 | `Get_Px_Process` | `app/client/client.h:138` | builder: what it returns |
+| 2 | `Get_Trade_Partner_ID` | `app/client/client.h:139` | builder: what it returns |
+| 2 | `Find_Object` | `app/client/client.h:141` | what it does |
+| 2 | `Find_Object` | `app/client/client.h:142` | builder: what it does |
+| 2 | `Find_Effect` | `app/client/client.h:143` | what it does |
+| 2 | `Get_Stats` | `app/client/client.h:147` | what it does |
+| 2 | `Send_Packet` | `app/client/client.h:148` | builder: what it does |
+| 2 | `packet` | `app/client/client.h:148` | builder: parameter of Send_Packet |
+| 2 | `Get_Objects_Changed` | `app/client/client.h:156` | what it does |
+| 2 | `Set_Objects_Changed` | `app/client/client.h:157` | builder: what it does |
+| 2 | `flag` | `app/client/client.h:157` | builder: parameter of Set_Objects_Changed |
+| 2 | `Px` | `app/client/client.h:159` | builder: px.cpp's |
+| 2 | `PxProcess` | `app/client/client.h:160` | builder: px_process.cpp's |
+| 2 | `ObjectsChanged` | `app/client/client.h:201` | what it holds |
 | 2 | `hashtable` | `app/client/client_lego_impl.cpp:6` | builder: the SGI STL hashtable constructor's own names (libs/sgistl) |
 | 2 | `hashtable` | `app/client/client_lego_impl.cpp:874` | builder: the SGI STL hashtable constructor's own names (libs/sgistl) |
 | 2 | `__n_buckets` | `app/client/client_lego_impl.cpp:874` | builder: the SGI STL hashtable constructor's own names (libs/sgistl) |
@@ -17679,12 +17645,12 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `Object` | `app/client/client_object_events.h:18` | what it holds |
 | 2 | `Old` | `app/client/client_object_events.h:19` | what it holds |
 | 2 | `New` | `app/client/client_object_events.h:20` | what it holds |
-| 2 | `tm` | `app/client/co.cpp:487` | builder: the transform now |
-| 2 | `changed` | `app/client/co.cpp:553` | builder: whether the X / Y clamp moved the position |
+| 2 | `facing` | `app/client/co.cpp:491` | builder |
+| 2 | `rotation` | `app/client/co.cpp:494` | builder: the rotation rate |
+| 2 | `axis` | `app/client/co.cpp:497` | builder: the transform's X axis |
+| 2 | `tm` | `app/client/co.cpp:555` | builder: the transform now |
+| 2 | `changed` | `app/client/co.cpp:621` | builder: whether the X / Y clamp moved the position |
 | 2 | `pos` | `app/client/co.cpp:741` | builder: the position now |
-| 2 | `facing` | `app/client/co.cpp:808` | builder |
-| 2 | `rotation` | `app/client/co.cpp:811` | builder: the rotation rate |
-| 2 | `axis` | `app/client/co.cpp:814` | builder: the transform's X axis |
 | 2 | `co.cpp` | `app/client/co.cpp:841` | the class id the handlers test |
 | 2 | `base_asset` | `app/client/co.cpp:860` | builder: parameter of Unknown_6F51D0 |
 | 2 | `client` | `app/client/co.cpp:860` | builder: parameter of Unknown_6F51D0 |
@@ -17703,10 +17669,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `view` | `app/client/co.cpp:1622` | builder |
 | 2 | `aux` | `app/client/co.cpp:1683` | builder: a light's aux root (CREATE type 8) |
 | 2 | `light` | `app/client/co.cpp:1684` | builder: its model, a ww3d2 light (+0x98 Intensity ... +0xC8 FarAttenStart) |
-| 2 | `Unknown_Get_Item` | `app/client/co.cpp:1730` | builder: what it does; the client's name is unknown (D198) |
-| 2 | `array` | `app/client/co.cpp:1730` | builder: parameter of Unknown_Get_Item |
-| 2 | `index` | `app/client/co.cpp:1730` | builder: parameter of Unknown_Get_Item |
-| 2 | `Items` | `app/client/co.cpp:1730` | builder: parameter of Unknown_Get_Item |
 | 2 | `co.cpp` | `app/client/co.cpp:1732` | builder: the FAIL_IF's name |
 | 2 | `sclient` | `app/client/co.cpp:1751` | builder: the client as its SpaceClientClass |
 | 2 | `arrays` | `app/client/co.cpp:1800` | builder |
@@ -17714,6 +17676,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `for` | `app/client/co.cpp:1817` | builder |
 | 2 | `for` | `app/client/co.cpp:1829` | builder |
 | 2 | `array` | `app/client/co.cpp:1848` | builder |
+| 2 | `decal` | `app/client/co.cpp:1854` | builder |
 | 2 | `points` | `app/client/co.cpp:2148` | builder: the hit points field |
 | 2 | `points` | `app/client/co.cpp:2148` | builder: parameter of points |
 | 2 | `max` | `app/client/co.cpp:2150` | builder: the maximum hit points field |
@@ -17722,80 +17685,80 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `levels` | `app/client/co.cpp:2213` | builder: parameter of levels |
 | 2 | `for` | `app/client/co.cpp:2217` | builder |
 | 2 | `client` | `app/client/co.cpp:2283` | builder: the object's client |
+| 2 | `name` | `app/client/co.cpp:2370` | builder: the picked Name / Owner text |
+| 2 | `title` | `app/client/co.cpp:2374` | builder: the title text |
+| 2 | `title` | `app/client/co.cpp:2374` | builder: parameter of title |
+| 2 | `rank` | `app/client/co.cpp:2378` | builder: the rank text |
+| 2 | `rank` | `app/client/co.cpp:2378` | builder: parameter of rank |
 | 2 | `guild` | `app/client/co.cpp:2469` | builder: the ship's guild name |
 | 2 | `own` | `app/client/co.cpp:2470` | builder: the player's own guild name |
 | 2 | `guild` | `app/client/co.cpp:2513` | builder: the ship's guild name |
 | 2 | `own_guild` | `app/client/co.cpp:2514` | builder: the player's own guild name |
-| 2 | `name` | `app/client/co.cpp:2617` | builder: the picked Name / Owner text |
-| 2 | `title` | `app/client/co.cpp:2621` | builder: the title text |
-| 2 | `title` | `app/client/co.cpp:2621` | builder: parameter of title |
-| 2 | `rank` | `app/client/co.cpp:2625` | builder: the rank text |
-| 2 | `rank` | `app/client/co.cpp:2625` | builder: parameter of rank |
 | 2 | `co.h` | `app/client/co.h:23` | d24: header name assumed from the client's co.cpp |
-| 2 | `time` | `app/client/co.h:81` | builder: parameter of Get_Current_Transform |
-| 2 | `time` | `app/client/co.h:82` | builder: parameter of Get_Current_Position |
-| 2 | `time` | `app/client/co.h:83` | builder: parameter of Get_Current_Velocity |
-| 2 | `time` | `app/client/co.h:84` | builder: parameter of Get_Current_Rotation_Rate |
-| 2 | `time` | `app/client/co.h:85` | builder: parameter of Get_Current_Desired_Rotation |
-| 2 | `time` | `app/client/co.h:86` | builder: parameter of Predict_Position |
-| 2 | `time` | `app/client/co.h:87` | builder: parameter of Predict_Transform |
-| 2 | `state` | `app/client/co.h:88` | builder: parameter of Set_Old_State |
-| 2 | `time` | `app/client/co.h:98` | builder: parameter of Get_Current_Transform |
-| 2 | `time` | `app/client/co.h:99` | builder: parameter of Get_Current_Position |
-| 2 | `time` | `app/client/co.h:100` | builder: parameter of Get_Current_Velocity |
-| 2 | `time` | `app/client/co.h:101` | builder: parameter of Get_Current_Rotation_Rate |
-| 2 | `owner` | `app/client/co.h:115` | builder: parameter of UnknownB02C90Class |
-| 2 | `base_asset` | `app/client/co.h:117` | what CREATE passes |
-| 2 | `Owner` | `app/client/co.h:128` | builder: the object the constructor is given (co.cpp's 0x6F2820 passes itself); was Unknown04 |
-| 2 | `Root` | `app/client/co.h:129` | builder: the root of the attached tree (0x725610 gives a child its parent's, 0x7257F0 a detached child its own Owner, 0x725AD0 takes its transform); was Unknown08 |
-| 2 | `Bone` | `app/client/co.h:134` | what it holds |
-| 2 | `Transform` | `app/client/co.h:135` | what it holds |
-| 2 | `Child` | `app/client/co.h:139` | 0x725120 detaches and deletes it |
-| 2 | `Add` | `app/client/co.h:143` | what it does |
-| 2 | `element` | `app/client/co.h:144` | what it does |
-| 2 | `index` | `app/client/co.h:144` | what it does |
-| 2 | `Radius` | `app/client/co.h:150` | what it holds |
-| 2 | `ClientObjectClass` | `app/client/co.h:159` | builder: the RTTI's .?AVClientObjectClass@@ for co.cpp's class, not tied to this layout by a vtable |
-| 2 | `client` | `app/client/co.h:162` | what CREATE passes |
-| 2 | `type` | `app/client/co.h:162` | what CREATE passes |
-| 2 | `id` | `app/client/co.h:162` | what CREATE passes |
-| 2 | `thrust` | `app/client/co.h:167` | what true adds |
-| 2 | `Get_Client` | `app/client/co.h:177` | builder: what it returns, as PDAInterface's and the views' Get_Client() |
-| 2 | `Get_Name` | `app/client/co.h:178` | Find_Object compares it with a name |
-| 2 | `text` | `app/client/co.h:179` | what it receives |
-| 2 | `text` | `app/client/co.h:181` | what it receives |
-| 2 | `Set_Decal_Name` | `app/client/co.h:190` | what it does |
-| 2 | `Get_Decal_Name` | `app/client/co.h:191` | Set_Decal_Name's pair |
-| 2 | `model` | `app/client/co.h:193` | what it is |
-| 2 | `hidden` | `app/client/co.h:200` | Set_Hidden's argument |
-| 2 | `Is_Component` | `app/client/co.h:214` | builder: cpacket.cpp's G_ASSERT text 'obj->Is_Component()' (0xB956F4) |
-| 2 | `color` | `app/client/co.h:243` | what it receives |
-| 2 | `Is_Rescue_Beacon_Active` | `app/client/co.h:248` | builder: the field it reads (thunk miss); was Unknown_700860 |
-| 2 | `visible` | `app/client/co.h:251` | what it toggles |
-| 2 | `Reset_Damage_State` | `app/client/co.h:259` | builder; was Unknown_6FEAC0 (no thunk slot: not testable against the thunk order) |
-| 2 | `on` | `app/client/co.h:260` | what it tests |
-| 2 | `force` | `app/client/co.h:260` | what it tests |
-| 2 | `model` | `app/client/co.h:263` | what CREATE passes |
-| 2 | `base_asset` | `app/client/co.h:263` | what CREATE passes |
-| 2 | `scale` | `app/client/co.h:263` | what CREATE passes |
-| 2 | `type` | `app/client/co.h:265` | builder: parameter of Unknown_Create_Aux_Root |
-| 2 | `base_asset` | `app/client/co.h:266` | builder: parameter of Unknown_6F5140 |
-| 2 | `client` | `app/client/co.h:266` | builder: parameter of Unknown_6F5140 |
-| 2 | `scale` | `app/client/co.h:266` | builder: parameter of Unknown_6F5140 |
-| 2 | `hsv` | `app/client/co.h:266` | builder: parameter of Unknown_6F5140 |
-| 2 | `Is_String_Field_Changed` | `app/client/co.h:268` | builder: the named DeltaString aux field changed (co.cpp, inline: the bool-only changed tests of string fields, 0x6FFC80, 0x700400's two) |
-| 2 | `name` | `app/client/co.h:268` | builder: parameter of Is_String_Field_Changed |
-| 2 | `Node` | `app/client/co.h:269` | what it is |
-| 2 | `Client` | `app/client/co.h:270` | what it holds |
-| 2 | `AuxData` | `app/client/co.h:272` | builder: the FAIL_IF's name |
-| 2 | `GameID` | `app/client/co.h:274` | builder: Get_Game_ID's |
-| 2 | `Type` | `app/client/co.h:275` | what it holds |
-| 2 | `Radius` | `app/client/co.h:278` | what it holds |
-| 2 | `RadiusAdjust` | `app/client/co.h:279` | builder: the INI key |
-| 2 | `Colorization` | `app/client/co.h:287` | what it holds |
-| 2 | `DecalName` | `app/client/co.h:288` | what NAME_DECAL stores in it |
-| 2 | `Sphere` | `app/client/co.h:289` | what it holds |
-| 2 | `Relationship` | `app/client/co.h:300` | what it holds |
+| 2 | `owner` | `app/client/co.h:83` | builder: parameter of UnknownB02C90Class |
+| 2 | `base_asset` | `app/client/co.h:85` | what CREATE passes |
+| 2 | `Owner` | `app/client/co.h:96` | builder: the object the constructor is given (co.cpp's 0x6F2820 passes itself); was Unknown04 |
+| 2 | `Root` | `app/client/co.h:97` | builder: the root of the attached tree (0x725610 gives a child its parent's, 0x7257F0 a detached child its own Owner, 0x725AD0 takes its transform); was Unknown08 |
+| 2 | `Bone` | `app/client/co.h:102` | what it holds |
+| 2 | `Transform` | `app/client/co.h:103` | what it holds |
+| 2 | `Child` | `app/client/co.h:107` | 0x725120 detaches and deletes it |
+| 2 | `Add` | `app/client/co.h:111` | what it does |
+| 2 | `element` | `app/client/co.h:112` | what it does |
+| 2 | `index` | `app/client/co.h:112` | what it does |
+| 2 | `Radius` | `app/client/co.h:118` | what it holds |
+| 2 | `ClientObjectClass` | `app/client/co.h:129` | builder: the RTTI's .?AVClientObjectClass@@ for co.cpp's class, not tied to this layout by a vtable |
+| 2 | `client` | `app/client/co.h:132` | what CREATE passes |
+| 2 | `type` | `app/client/co.h:132` | what CREATE passes |
+| 2 | `id` | `app/client/co.h:132` | what CREATE passes |
+| 2 | `thrust` | `app/client/co.h:137` | what true adds |
+| 2 | `Get_Client` | `app/client/co.h:147` | builder: what it returns, as PDAInterface's and the views' Get_Client() |
+| 2 | `Get_Name` | `app/client/co.h:148` | Find_Object compares it with a name |
+| 2 | `text` | `app/client/co.h:149` | what it receives |
+| 2 | `text` | `app/client/co.h:151` | what it receives |
+| 2 | `Set_Decal_Name` | `app/client/co.h:160` | what it does |
+| 2 | `Get_Decal_Name` | `app/client/co.h:161` | Set_Decal_Name's pair |
+| 2 | `model` | `app/client/co.h:163` | what it is |
+| 2 | `hidden` | `app/client/co.h:170` | Set_Hidden's argument |
+| 2 | `Is_Component` | `app/client/co.h:184` | builder: cpacket.cpp's G_ASSERT text 'obj->Is_Component()' (0xB956F4) |
+| 2 | `color` | `app/client/co.h:213` | what it receives |
+| 2 | `Is_Rescue_Beacon_Active` | `app/client/co.h:218` | builder: the field it reads (thunk miss); was Unknown_700860 |
+| 2 | `visible` | `app/client/co.h:221` | what it toggles |
+| 2 | `Reset_Damage_State` | `app/client/co.h:229` | builder; was Unknown_6FEAC0 (no thunk slot: not testable against the thunk order) |
+| 2 | `on` | `app/client/co.h:230` | what it tests |
+| 2 | `force` | `app/client/co.h:230` | what it tests |
+| 2 | `model` | `app/client/co.h:233` | what CREATE passes |
+| 2 | `base_asset` | `app/client/co.h:233` | what CREATE passes |
+| 2 | `scale` | `app/client/co.h:233` | what CREATE passes |
+| 2 | `type` | `app/client/co.h:235` | builder: parameter of Unknown_Create_Aux_Root |
+| 2 | `base_asset` | `app/client/co.h:236` | builder: parameter of Unknown_6F5140 |
+| 2 | `client` | `app/client/co.h:236` | builder: parameter of Unknown_6F5140 |
+| 2 | `scale` | `app/client/co.h:236` | builder: parameter of Unknown_6F5140 |
+| 2 | `hsv` | `app/client/co.h:236` | builder: parameter of Unknown_6F5140 |
+| 2 | `Is_String_Field_Changed` | `app/client/co.h:238` | builder: the named DeltaString aux field changed (co.cpp, inline: the bool-only changed tests of string fields, 0x6FFC80, 0x700400's two) |
+| 2 | `name` | `app/client/co.h:238` | builder: parameter of Is_String_Field_Changed |
+| 2 | `Node` | `app/client/co.h:239` | what it is |
+| 2 | `Client` | `app/client/co.h:240` | what it holds |
+| 2 | `AuxData` | `app/client/co.h:242` | builder: the FAIL_IF's name |
+| 2 | `GameID` | `app/client/co.h:244` | builder: Get_Game_ID's |
+| 2 | `Type` | `app/client/co.h:245` | what it holds |
+| 2 | `Radius` | `app/client/co.h:248` | what it holds |
+| 2 | `RadiusAdjust` | `app/client/co.h:249` | builder: the INI key |
+| 2 | `Colorization` | `app/client/co.h:257` | what it holds |
+| 2 | `DecalName` | `app/client/co.h:258` | what NAME_DECAL stores in it |
+| 2 | `Sphere` | `app/client/co.h:259` | what it holds |
+| 2 | `Relationship` | `app/client/co.h:270` | what it holds |
+| 2 | `time` | `app/client/co.h:295` | builder: parameter of Get_Current_Transform |
+| 2 | `time` | `app/client/co.h:296` | builder: parameter of Get_Current_Position |
+| 2 | `time` | `app/client/co.h:297` | builder: parameter of Get_Current_Velocity |
+| 2 | `time` | `app/client/co.h:298` | builder: parameter of Get_Current_Rotation_Rate |
+| 2 | `time` | `app/client/co.h:299` | builder: parameter of Get_Current_Desired_Rotation |
+| 2 | `time` | `app/client/co.h:300` | builder: parameter of Predict_Position |
+| 2 | `time` | `app/client/co.h:301` | builder: parameter of Predict_Transform |
+| 2 | `state` | `app/client/co.h:302` | builder: parameter of Set_Old_State |
+| 2 | `time` | `app/client/co.h:312` | builder: parameter of Get_Current_Transform |
+| 2 | `time` | `app/client/co.h:313` | builder: parameter of Get_Current_Position |
+| 2 | `time` | `app/client/co.h:314` | builder: parameter of Get_Current_Velocity |
+| 2 | `time` | `app/client/co.h:315` | builder: parameter of Get_Current_Rotation_Rate |
 | 2 | `co_data.h` | `app/client/co_data.h:19` | d24: header name assumed from the client's co_data.cpp |
 | 2 | `Remove_All` | `app/client/co_data.h:44` | what it does |
 | 2 | `Get` | `app/client/co_data.h:59` | builder: what it does |
@@ -18213,6 +18176,14 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `Curve` | `app/client/eff_seek.h:93` | what it is |
 | 2 | `inner` | `app/client/emote_data.cpp:141` | builder: the state under the client-side one |
 | 2 | `emote_data.h` | `app/client/emote_data.h:14` | d24: header name assumed from the client's emote_data.cpp |
+| 2 | `EMOTE_WAVE` | `app/client/emote_data.h:41` | builder: those strings, 7 for none |
+| 2 | `EMOTE_LOOP` | `app/client/emote_data.h:41` | builder: those strings, 7 for none |
+| 2 | `EMOTE_DIVE` | `app/client/emote_data.h:41` | builder: those strings, 7 for none |
+| 2 | `EMOTE_RIGHT_ROLL` | `app/client/emote_data.h:41` | builder: those strings, 7 for none |
+| 2 | `EMOTE_LEFT_ROLL` | `app/client/emote_data.h:41` | builder: those strings, 7 for none |
+| 2 | `EMOTE_SPIN_RIGHT` | `app/client/emote_data.h:41` | builder: those strings, 7 for none |
+| 2 | `EMOTE_SPIN_LEFT` | `app/client/emote_data.h:41` | builder: those strings, 7 for none |
+| 2 | `EMOTE_NONE` | `app/client/emote_data.h:41` | builder: those strings, 7 for none |
 | 2 | `Sound` | `app/client/emote_data.h:46` | what it holds |
 | 2 | `_Instances` | `app/client/enbdazzle.cpp:18` | builder: the FAIL_IF's |
 | 2 | `orbitals` | `app/client/enbdazzle.cpp:94` | builder |
@@ -20258,228 +20229,148 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `player` | `app/client/sclient.cpp:5501` | builder |
 | 2 | `hull` | `app/client/sclient.cpp:5504` | builder |
 | 2 | `sclient.h` | `app/client/sclient.h:21` | d24: header name assumed from the class |
-| 2 | `ID` | `app/client/sclient.h:75` | what Unknown_50 gets |
-| 2 | `EndTime` | `app/client/sclient.h:76` | what 0x807520 compares |
-| 2 | `CameraManagerClass` | `app/client/sclient.h:88` | d24: class-from-file (D24) for camera_manager.cpp (constructor 0x798D20, 0x4C bytes) |
-| 2 | `GroupInterface` | `app/client/sclient.h:90` | d24: class-from-file (D24) for ui_group.cpp (the main view's +0x1D8; cpacket.cpp: CLIENT_CHAT_EVENT 165) |
-| 2 | `LineDisplayInterface` | `app/client/sclient.h:91` | d24: class-from-file (D24) for ui_line_display.cpp (constructor 0x5A5410, 0x100 bytes) |
-| 2 | `PDAInterface` | `app/client/sclient.h:92` | d24: class-from-file (D24) for pdaint.cpp (constructor 0x693140, 0xC0 bytes) |
-| 2 | `HotKeysInterface` | `app/client/sclient.h:94` | d24: class-from-file (D24) for ui_hot_keys.cpp (constructor 0x59C6F0, 0x84 bytes) |
-| 2 | `SpaceTalkTreeInterface` | `app/client/sclient.h:95` | d24: class-from-file (D24) for ui_talkt_space.cpp (constructor 0x64F310, 0x184 bytes) |
-| 2 | `GalaxyMapClient` | `app/client/sclient.h:96` | d24: class-from-file (D24) for galaxy_map_client.cpp (constructor 0x7A4830, 0xCC bytes) |
-| 2 | `TargetSelectClass` | `app/client/sclient.h:97` | the asserts' 'targeting' (mainview.cpp, ui_mfd.cpp, ui_group.cpp); constructor 0x7C6120, 0x14 bytes |
-| 2 | `EnvMapManagerClass` | `app/client/sclient.h:101` | d24: by convention (D24) from the client's env_map_manager.cpp: 0x24 bytes, an INIClass at +0x14; env_map_manager.cpp's 0x760360 loads 'envmaps.ini' into it |
-| 2 | `ProjDecalManagerClass` | `app/client/sclient.h:105` | d24: class-from-file (D24) for proj_decal_manager.cpp (0x763050 loads 'proj_dec.ini' into it; 0x10 bytes, one vector) |
-| 2 | `view` | `app/client/sclient.h:167` | builder: parameter of DialogBoxInterface |
-| 2 | `layer` | `app/client/sclient.h:167` | builder: parameter of DialogBoxInterface |
-| 2 | `button` | `app/client/sclient.h:176` | tsk_login.h's |
-| 2 | `Activate` | `app/client/sclient.h:178` | d24: override of the NAME 5 virtual |
-| 2 | `Process_Input` | `app/client/sclient.h:180` | d24: override of the NAME 5 virtual |
-| 2 | `Layer` | `app/client/sclient.h:193` | what it is |
-| 2 | `Type` | `app/client/sclient.h:204` | what 0x74F5C0 compares |
-| 2 | `ViewClass` | `app/client/sclient.h:215` | d24: class-from-file (D24) for view.cpp |
-| 2 | `As_Main_View` | `app/client/sclient.h:228` | builder: ui_cpit.cpp's G_ASSERT 'View->As_Main_View()' |
-| 2 | `Unknown_6B4940` | `app/client/sclient.h:236` | builder: the FAIL_IF's |
-| 2 | `inter` | `app/client/sclient.h:236` | builder: parameter of Unknown_6B4940 |
-| 2 | `Unknown_6B4990` | `app/client/sclient.h:237` | builder: the FAIL_IF's |
-| 2 | `inter` | `app/client/sclient.h:237` | builder: parameter of Unknown_6B4990 |
-| 2 | `InterfaceObjects` | `app/client/sclient.h:242` | builder: the assert's |
-| 2 | `coords` | `app/client/sclient.h:273` | the FAIL_IF's |
-| 2 | `norm` | `app/client/sclient.h:274` | the FAIL_IF's |
-| 2 | `Unknown34` | `app/client/sclient.h:287` | builder |
-| 2 | `CameraEffects` | `app/client/sclient.h:290` | builder: the scripted movie's G_ASSERT 'CameraEffects' (0x808220) |
-| 2 | `Get_Client` | `app/client/sclient.h:305` | builder: the assert's |
-| 2 | `Client` | `app/client/sclient.h:306` | what it holds |
-| 2 | `CameraEffectsClass` | `app/client/sclient.h:392` | d24: class-from-file (D24) for cameraeffects.cpp (0x6E32E0's; the member's name CameraEffects) |
-| 2 | `View` | `app/client/sclient.h:399` | what it holds |
-| 2 | `Client` | `app/client/sclient.h:400` | what it holds |
-| 2 | `Process_Input` | `app/client/sclient.h:457` | d24: override of the NAME 5 virtual |
-| 2 | `PlayerPIP` | `app/client/sclient.h:471` | builder: the asserts' (line 145) |
-| 2 | `OtherPIP` | `app/client/sclient.h:472` | builder: the asserts' (line 146) |
-| 2 | `State` | `app/client/sclient.h:473` | builder: the destructor's G_ASSERT 'State == UI_CLOSED' (line 82) |
-| 2 | `MainViewClass` | `app/client/sclient.h:533` | d24: class-from-file (D24) for mainview.cpp |
-| 2 | `ctask` | `app/client/sclient.h:536` | the assert's |
-| 2 | `As_Main_View` | `app/client/sclient.h:544` | builder: ui_cpit.cpp's G_ASSERT |
-| 2 | `Add_Object` | `app/client/sclient.h:555` | its caller's |
-| 2 | `Remove_Object` | `app/client/sclient.h:556` | its caller's |
-| 2 | `znear` | `app/client/sclient.h:559` | builder: parameter of Get_Orbital_Clip_Planes |
-| 2 | `zfar` | `app/client/sclient.h:559` | builder: parameter of Get_Orbital_Clip_Planes |
-| 2 | `znear` | `app/client/sclient.h:560` | Set_Clip_Planes's |
-| 2 | `zfar` | `app/client/sclient.h:560` | Set_Clip_Planes's |
-| 2 | `znear` | `app/client/sclient.h:564` | builder: parameter of Render_Main_Scene |
-| 2 | `zfar` | `app/client/sclient.h:564` | builder: parameter of Render_Main_Scene |
-| 2 | `znear` | `app/client/sclient.h:565` | Set_Clip_Planes's |
-| 2 | `zfar` | `app/client/sclient.h:565` | Set_Clip_Planes's |
-| 2 | `Render_Initializing` | `app/client/sclient.h:570` | its profile label 'MainView::Render_Initializing' |
-| 2 | `Render_Gas_Giant_Mode` | `app/client/sclient.h:571` | its profile label |
-| 2 | `Render_Space_Mode` | `app/client/sclient.h:572` | its profile label |
-| 2 | `Render_Planet_Mode` | `app/client/sclient.h:573` | its profile label |
-| 2 | `Update` | `app/client/sclient.h:574` | its profile label 'MainView::Update' |
-| 2 | `Set_Camera` | `app/client/sclient.h:576` | what Init hands it |
-| 2 | `skybox` | `app/client/sclient.h:584` | builder: parameter of Unknown_513600 |
-| 2 | `mode` | `app/client/sclient.h:590` | builder: parameter of Set_Debris_Mode |
-| 2 | `newmode` | `app/client/sclient.h:610` | builder: parameter of On_View_Mode_Changed |
-| 2 | `oldmode` | `app/client/sclient.h:610` | builder: parameter of On_View_Mode_Changed |
-| 2 | `Set_Render_Stars` | `app/client/sclient.h:616` | builder |
-| 2 | `onoff` | `app/client/sclient.h:616` | builder: parameter of Set_Render_Stars |
-| 2 | `GraphicsDefault` | `app/client/sclient.h:617` | its option's |
-| 2 | `GraphicsGamma` | `app/client/sclient.h:618` | its option's |
-| 2 | `GraphicsLandPoly` | `app/client/sclient.h:619` | its option's |
-| 2 | `GraphicsLandDetail` | `app/client/sclient.h:620` | its option's |
-| 2 | `GraphicsSpacePoly` | `app/client/sclient.h:621` | its option's |
-| 2 | `GraphicsTextureSize` | `app/client/sclient.h:622` | its option's |
-| 2 | `GraphicsChanged` | `app/client/sclient.h:623` | what 0x514480 records |
-| 2 | `DefaultChanged` | `app/client/sclient.h:624` | what 0x514480 records |
-| 2 | `Gamma` | `app/client/sclient.h:625` | what it is set to |
-| 2 | `LandPolyBudget` | `app/client/sclient.h:626` | builder: the registry value's (soptions.h) |
-| 2 | `LandLOD` | `app/client/sclient.h:627` | builder: the registry value's (soptions.h) |
-| 2 | `PolyBudget` | `app/client/sclient.h:628` | builder: the registry value's (soptions.h) |
-| 2 | `TextureReduction` | `app/client/sclient.h:629` | builder: the registry value's (soptions.h) |
-| 2 | `Radar` | `app/client/sclient.h:630` | builder: the FAIL_IF's name |
-| 2 | `Intersection` | `app/client/sclient.h:632` | what it is |
-| 2 | `Scene` | `app/client/sclient.h:633` | what it is |
-| 2 | `DazzleLayer` | `app/client/sclient.h:639` | what it is |
-| 2 | `Camera` | `app/client/sclient.h:641` | what Set_Camera stores |
-| 2 | `StarField` | `app/client/sclient.h:643` | what it holds |
-| 2 | `Land` | `app/client/sclient.h:645` | builder: the FAIL_IF's name |
-| 2 | `Orbitals` | `app/client/sclient.h:646` | its class's (OrbitalManager::Update) |
-| 2 | `Lighting` | `app/client/sclient.h:652` | what it holds |
-| 2 | `SeaFogNear` | `app/client/sclient.h:653` | its ini key |
-| 2 | `SeaFogFar` | `app/client/sclient.h:654` | its ini key |
-| 2 | `SeaColor` | `app/client/sclient.h:655` | its ini keys |
-| 2 | `Wind` | `app/client/sclient.h:656` | its ini keys |
-| 2 | `Cpit` | `app/client/sclient.h:659` | d24: its file's (ui_cpit.cpp) |
-| 2 | `Group` | `app/client/sclient.h:661` | d24: its file's (ui_group.cpp) |
-| 2 | `ProfileIterator` | `app/client/sclient.h:665` | what it holds |
-| 2 | `LoadingViewClass` | `app/client/sclient.h:670` | d24: class-from-file (D24) for loadingview.cpp |
-| 2 | `ctask` | `app/client/sclient.h:673` | the assert's |
-| 2 | `Current` | `app/client/sclient.h:725` | what it holds |
-| 2 | `Target` | `app/client/sclient.h:726` | what it holds |
-| 2 | `Rate` | `app/client/sclient.h:727` | what it holds |
-| 2 | `Mesh` | `app/client/sclient.h:745` | builder: the asserts' '(*itor).Mesh' |
-| 2 | `Slot` | `app/client/sclient.h:746` | the user errors' 'Need slot number' |
-| 2 | `RenderObject` | `app/client/sclient.h:749` | builder: the asserts' |
-| 2 | `ClientID` | `app/client/sclient.h:749` | builder: the asserts' |
-| 2 | `Bone` | `app/client/sclient.h:749` | what it holds |
-| 2 | `ScriptedMovieCameraStruct` | `app/client/sclient.h:750` | builder: camera attachment and field of view for scripted movies |
-| 2 | `ScriptedMovieCameraStruct` | `app/client/sclient.h:752` | builder: default camera attachment |
-| 2 | `ScriptedMovieCameraStruct` | `app/client/sclient.h:753` | builder: copies camera fields without changing reference counts |
-| 2 | `source_camera` | `app/client/sclient.h:753` | builder: parameter of ScriptedMovieCameraStruct |
-| 2 | `this` | `app/client/sclient.h:754` | builder: @0x80B100; copies camera fields without changing reference counts |
-| 2 | `source_camera` | `app/client/sclient.h:754` | builder: parameter of this |
-| 2 | `RenderObject` | `app/client/sclient.h:755` | builder: the assert's 'CameraList[CurrentCameraIndex].RenderObject' |
-| 2 | `Bone` | `app/client/sclient.h:756` | Add_Sub_Object_To_Bone's argument |
-| 2 | `HFov` | `app/client/sclient.h:757` | Set_View_Plane's argument |
-| 2 | `VFov` | `app/client/sclient.h:758` | Set_View_Plane's argument |
-| 2 | `ScriptedMovieViewClass` | `app/client/sclient.h:761` | SpaceClientClass's member 'ScriptedMovieView' (G_ASSERT l.4127) |
-| 2 | `ScriptedMovieViewClass` | `app/client/sclient.h:764` | builder: what 0x74BD90 passes (filename: the constructor hands it to 0x8099B0 as a const char *; mclient.cpp passes its file name) |
-| 2 | `~ScriptedMovieViewClass` | `app/client/sclient.h:764` | builder: what 0x74BD90 passes (filename: the constructor hands it to 0x8099B0 as a const char *; mclient.cpp passes its file name) |
-| 2 | `task` | `app/client/sclient.h:764` | builder: parameter of ScriptedMovieViewClass |
-| 2 | `filename` | `app/client/sclient.h:764` | builder: parameter of ScriptedMovieViewClass |
-| 2 | `callback` | `app/client/sclient.h:764` | builder: parameter of ScriptedMovieViewClass |
-| 2 | `znear` | `app/client/sclient.h:771` | Set_Clip_Planes' |
-| 2 | `zfar` | `app/client/sclient.h:771` | Set_Clip_Planes' |
-| 2 | `znear` | `app/client/sclient.h:772` | Set_Clip_Planes' |
-| 2 | `zfar` | `app/client/sclient.h:772` | Set_Clip_Planes' |
-| 2 | `znear` | `app/client/sclient.h:773` | builder: parameter of Get_Orbital_Clip_Planes |
-| 2 | `zfar` | `app/client/sclient.h:773` | builder: parameter of Get_Orbital_Clip_Planes |
-| 2 | `Get_Client` | `app/client/sclient.h:774` | builder: the assert's |
-| 2 | `filename` | `app/client/sclient.h:783` | the assert's |
-| 2 | `Attach_Camera` | `app/client/sclient.h:787` | the user error's 'Attach_Camera' |
-| 2 | `Attach_To_Bone` | `app/client/sclient.h:788` | the user error's 'Attach_To_Bone' |
-| 2 | `Attach_Light_To_Bone` | `app/client/sclient.h:789` | the user error's 'Attach_Light_To_Bone' |
-| 2 | `Set_Light_Intensity` | `app/client/sclient.h:790` | the user error's 'Set_Light_Intensity' |
-| 2 | `Set_Light_Far_Attenuation` | `app/client/sclient.h:791` | the user error's 'Set_Light_Far_Attenuation' |
-| 2 | `Set_Light_Ambient_Color` | `app/client/sclient.h:792` | the user error's 'Set_Light_Ambient_Color' |
-| 2 | `Set_Light_Specular_Color` | `app/client/sclient.h:793` | the user error's 'Set_Light_Specular_Color' |
-| 2 | `Set_Light_Diffuse_Color` | `app/client/sclient.h:794` | the user error's 'Set_Light_Diffuse_Color' |
-| 2 | `Set_Camera_View_Plane` | `app/client/sclient.h:795` | the user error's 'Set_Camera_View_Plane' |
-| 2 | `Shake_Camera` | `app/client/sclient.h:796` | the user error's 'Shake_Camera' |
-| 2 | `Set_Ambient_Light` | `app/client/sclient.h:797` | the user error's 'Set_Ambient_Light' |
-| 2 | `Set_Screen_Fade_Color` | `app/client/sclient.h:799` | the user error's 'Set_Screen_Fade_Color' |
-| 2 | `Set_Screen_Fade_Opacity` | `app/client/sclient.h:800` | the user error's 'Set_Screen_Fade_Opacity' |
-| 2 | `Enable_Letterbox` | `app/client/sclient.h:801` | the user error's 'Enable_Letterbox' |
-| 2 | `Set_Clip_Plane` | `app/client/sclient.h:802` | the user error's 'Set_Clip_Plane' |
-| 2 | `Stop_Audio` | `app/client/sclient.h:803` | the user error's 'Stop_Audio' |
-| 2 | `Play_Animation` | `app/client/sclient.h:804` | the user error's 'Play_Animation' |
-| 2 | `Destroy_Object` | `app/client/sclient.h:806` | the user error's 'Destroy_Object' |
-| 2 | `Toggle_Engine_Trails` | `app/client/sclient.h:807` | the user error's 'Toggle_Engine_Trails' |
-| 2 | `Hide_Object` | `app/client/sclient.h:808` | the user error's 'Hide_Object' |
-| 2 | `Skip_Frames` | `app/client/sclient.h:809` | the user error's 'Skip_Frames' |
-| 2 | `value` | `app/client/sclient.h:810` | builder: parameter of Turn_On_Damage_Particles |
-| 2 | `on` | `app/client/sclient.h:810` | builder: parameter of Turn_On_Damage_Particles |
-| 2 | `ship` | `app/client/sclient.h:810` | builder: parameter of Turn_On_Damage_Particles |
-| 2 | `type` | `app/client/sclient.h:810` | builder: parameter of Turn_On_Damage_Particles |
-| 2 | `from_bone` | `app/client/sclient.h:810` | builder: parameter of Turn_On_Damage_Particles |
-| 2 | `ClientInterface` | `app/client/sclient.h:811` | builder: the assert's |
-| 2 | `ScriptedCamera` | `app/client/sclient.h:812` | builder: the asserts' 'ScriptedCamera' (0x802420, Attach_Camera) |
-| 2 | `ScriptedScene` | `app/client/sclient.h:813` | builder: the FAIL_IF's |
-| 2 | `Objects` | `app/client/sclient.h:814` | what it holds |
-| 2 | `ScriptedMovieViewerSettingsStruct` | `app/client/sclient.h:815` | builder: the asserts' (0x8008B0, 0x8012C0) |
-| 2 | `CurrentCameraIndex` | `app/client/sclient.h:823` | builder: the asserts' |
-| 2 | `MAX_LIGHTS_PER_SCENE` | `app/client/sclient.h:826` | builder: the FAIL_IFs' 'lightslot >= MAX_LIGHTS_PER_SCENE' ('Exceeding 4 lights per scene') |
-| 2 | `Lights` | `app/client/sclient.h:827` | builder: the FAIL_IFs' 'Lights[lightslot]' |
-| 2 | `Lines` | `app/client/sclient.h:828` | what it holds |
-| 2 | `BoneClientObjectList` | `app/client/sclient.h:830` | builder: the asserts' 'BoneClientObjectList[i]' |
-| 2 | `CameraList` | `app/client/sclient.h:831` | builder: the asserts' 'CameraList[CurrentCameraIndex]' |
-| 2 | `BackgroundScene` | `app/client/sclient.h:832` | builder: the asserts' (0x804800) |
-| 2 | `BackInterface` | `app/client/sclient.h:833` | builder: the asserts' (0x804800) |
-| 2 | `StarsScene` | `app/client/sclient.h:834` | builder: the asserts' 'StarsScene == NULL' (0x804A70) |
-| 2 | `Stars` | `app/client/sclient.h:835` | builder: the asserts' 'Stars == NULL' |
-| 2 | `OrbitalManagerClass` | `app/client/sclient.h:836` | builder: the assert's |
-| 2 | `OrbitalScene` | `app/client/sclient.h:837` | builder: the assert's |
-| 2 | `BackgroundDazzleLayer` | `app/client/sclient.h:839` | builder: the assert's |
-| 2 | `DecalMaterialManager` | `app/client/sclient.h:840` | builder: the assert's (0x8093D0) |
-| 2 | `Effects` | `app/client/sclient.h:841` | what it holds |
-| 2 | `Load_INIs` | `app/client/sclient.h:889` | what it does |
-| 2 | `Unload_INIs` | `app/client/sclient.h:890` | what it does |
-| 2 | `Print` | `app/client/sclient.h:893` | what it does |
-| 2 | `turn` | `app/client/sclient.h:922` | 0x717430's |
-| 2 | `tilt` | `app/client/sclient.h:922` | 0x717430's |
-| 2 | `move_direction` | `app/client/sclient.h:922` | 0x717430's |
-| 2 | `fixed_speed` | `app/client/sclient.h:922` | 0x717430's |
-| 2 | `level` | `app/client/sclient.h:923` | 0x7179A0's |
-| 2 | `auto_level` | `app/client/sclient.h:923` | 0x7179A0's |
-| 2 | `turn` | `app/client/sclient.h:924` | 0x717430's |
-| 2 | `tilt` | `app/client/sclient.h:925` | 0x717430's |
-| 2 | `turn` | `app/client/sclient.h:926` | 0x717430's |
-| 2 | `tilt` | `app/client/sclient.h:926` | 0x717430's |
-| 2 | `move_direction` | `app/client/sclient.h:928` | 0x717430's |
-| 2 | `fixed_speed` | `app/client/sclient.h:928` | 0x717430's |
-| 2 | `filename` | `app/client/sclient.h:941` | builder: parameter of Unknown_74BD90 |
-| 2 | `id` | `app/client/sclient.h:944` | builder: parameter of Get_Avatar_Object |
-| 2 | `reset` | `app/client/sclient.h:970` | true sets every sample name to NONE |
-| 2 | `elevation` | `app/client/sclient.h:971` | what SectorSoundClass::Update compares with the ini's MaxElevation |
-| 2 | `Get_Avatar_Description` | `app/client/sclient.h:975` | builder: what it returns |
-| 2 | `GadgetList` | `app/client/sclient.h:983` | builder: the current view's gadget list manager (gadget_list_manager.cpp's class); was Unknown1278 |
-| 2 | `ChatPanel` | `app/client/sclient.h:984` | d24: its file's |
-| 2 | `LineDisplay` | `app/client/sclient.h:985` | d24: its file's |
-| 2 | `PDAWindow` | `app/client/sclient.h:986` | what it is (the class took the name PDAInterface: thunk order) |
-| 2 | `HotKeys` | `app/client/sclient.h:989` | d24: its file's |
-| 2 | `VerbManager` | `app/client/sclient.h:990` | d24: its file's |
-| 2 | `GalaxyMap` | `app/client/sclient.h:993` | builder |
-| 2 | `GalaxyMap` | `app/client/sclient.h:993` | d24 : its file's: parameter of GalaxyMap |
-| 2 | `Get_Galaxy_Map` | `app/client/sclient.h:993` | builder : what it returns: parameter of GalaxyMap |
-| 2 | `Get_Target` | `app/client/sclient.h:994` | what it returns; +0x12A4 Init |
-| 2 | `Get_Target` | `app/client/sclient.h:994` | the asserts' |
-| 2 | `CameraManager` | `app/client/sclient.h:995` | d24: its file's |
-| 2 | `AuxData` | `app/client/sclient.h:1001` | builder: the assert's name |
-| 2 | `PlayerVarAuxData` | `app/client/sclient.h:1002` | builder: 0x7518A0's assert '!PlayerVarAuxData[lp]' |
-| 2 | `Ticket` | `app/client/sclient.h:1004` | builder |
-| 2 | `MusicManager` | `app/client/sclient.h:1008` | d24: its file's |
-| 2 | `SectorSound` | `app/client/sclient.h:1009` | what it holds |
-| 2 | `EnvironmentMapManager` | `app/client/sclient.h:1011` | builder: option.cpp's and scriptedmovie.cpp's asserts 'sclient->EnvironmentMapManager' |
-| 2 | `ProjDecalManager` | `app/client/sclient.h:1012` | d24: its file's |
-| 2 | `MainView` | `app/client/sclient.h:1015` | d24: its file's |
-| 2 | `LoadingView` | `app/client/sclient.h:1020` | d24: its file's |
-| 2 | `Get_Mode` | `app/client/sclient.h:1021` | builder: the assert's |
-| 2 | `ViewMode` | `app/client/sclient.h:1022` | what Do_Frame's asserts show |
-| 2 | `Task` | `app/client/sclient.h:1028` | what it holds |
-| 2 | `Get_Tractor_Target_ID` | `app/client/sclient.h:1035` | builder: parameter of TractorTargetID |
-| 2 | `Text` | `app/client/sclient.h:1040` | what it holds |
-| 2 | `Font` | `app/client/sclient.h:1041` | what it holds |
-| 2 | `Get_Client` | `app/client/sclient.h:1054` | what it returns |
-| 2 | `Client` | `app/client/sclient.h:1057` | what it holds |
+| 2 | `Load_INIs` | `app/client/sclient.h:65` | what it does |
+| 2 | `Unload_INIs` | `app/client/sclient.h:66` | what it does |
+| 2 | `Print` | `app/client/sclient.h:69` | what it does |
+| 2 | `turn` | `app/client/sclient.h:98` | 0x717430's |
+| 2 | `tilt` | `app/client/sclient.h:98` | 0x717430's |
+| 2 | `move_direction` | `app/client/sclient.h:98` | 0x717430's |
+| 2 | `fixed_speed` | `app/client/sclient.h:98` | 0x717430's |
+| 2 | `level` | `app/client/sclient.h:99` | 0x7179A0's |
+| 2 | `auto_level` | `app/client/sclient.h:99` | 0x7179A0's |
+| 2 | `turn` | `app/client/sclient.h:100` | 0x717430's |
+| 2 | `tilt` | `app/client/sclient.h:101` | 0x717430's |
+| 2 | `turn` | `app/client/sclient.h:102` | 0x717430's |
+| 2 | `tilt` | `app/client/sclient.h:102` | 0x717430's |
+| 2 | `move_direction` | `app/client/sclient.h:104` | 0x717430's |
+| 2 | `fixed_speed` | `app/client/sclient.h:104` | 0x717430's |
+| 2 | `filename` | `app/client/sclient.h:117` | builder: parameter of Unknown_74BD90 |
+| 2 | `id` | `app/client/sclient.h:120` | builder: parameter of Get_Avatar_Object |
+| 2 | `reset` | `app/client/sclient.h:146` | true sets every sample name to NONE |
+| 2 | `elevation` | `app/client/sclient.h:147` | what SectorSoundClass::Update compares with the ini's MaxElevation |
+| 2 | `Get_Avatar_Description` | `app/client/sclient.h:151` | builder: what it returns |
+| 2 | `GadgetList` | `app/client/sclient.h:159` | builder: the current view's gadget list manager (gadget_list_manager.cpp's class); was Unknown1278 |
+| 2 | `ChatPanel` | `app/client/sclient.h:160` | d24: its file's |
+| 2 | `LineDisplay` | `app/client/sclient.h:161` | d24: its file's |
+| 2 | `PDAWindow` | `app/client/sclient.h:162` | what it is (the class took the name PDAInterface: thunk order) |
+| 2 | `HotKeys` | `app/client/sclient.h:165` | d24: its file's |
+| 2 | `VerbManager` | `app/client/sclient.h:166` | d24: its file's |
+| 2 | `GalaxyMap` | `app/client/sclient.h:169` | builder |
+| 2 | `GalaxyMap` | `app/client/sclient.h:169` | d24 : its file's: parameter of GalaxyMap |
+| 2 | `Get_Galaxy_Map` | `app/client/sclient.h:169` | builder : what it returns: parameter of GalaxyMap |
+| 2 | `Get_Target` | `app/client/sclient.h:170` | what it returns; +0x12A4 Init |
+| 2 | `Get_Target` | `app/client/sclient.h:170` | the asserts' |
+| 2 | `CameraManager` | `app/client/sclient.h:171` | d24: its file's |
+| 2 | `AuxData` | `app/client/sclient.h:177` | builder: the assert's name |
+| 2 | `PlayerVarAuxData` | `app/client/sclient.h:178` | builder: 0x7518A0's assert '!PlayerVarAuxData[lp]' |
+| 2 | `Ticket` | `app/client/sclient.h:180` | builder |
+| 2 | `MusicManager` | `app/client/sclient.h:184` | d24: its file's |
+| 2 | `SectorSound` | `app/client/sclient.h:185` | what it holds |
+| 2 | `EnvironmentMapManager` | `app/client/sclient.h:187` | builder: option.cpp's and scriptedmovie.cpp's asserts 'sclient->EnvironmentMapManager' |
+| 2 | `ProjDecalManager` | `app/client/sclient.h:188` | d24: its file's |
+| 2 | `MainView` | `app/client/sclient.h:191` | d24: its file's |
+| 2 | `LoadingView` | `app/client/sclient.h:196` | d24: its file's |
+| 2 | `Get_Mode` | `app/client/sclient.h:197` | builder: the assert's |
+| 2 | `ViewMode` | `app/client/sclient.h:198` | what Do_Frame's asserts show |
+| 2 | `Task` | `app/client/sclient.h:204` | what it holds |
+| 2 | `Get_Tractor_Target_ID` | `app/client/sclient.h:211` | builder: parameter of TractorTargetID |
+| 2 | `Text` | `app/client/sclient.h:216` | what it holds |
+| 2 | `Font` | `app/client/sclient.h:217` | what it holds |
+| 2 | `Get_Client` | `app/client/sclient.h:230` | what it returns |
+| 2 | `Client` | `app/client/sclient.h:233` | what it holds |
+| 2 | `CameraManagerClass` | `app/client/sclient_views.h:71` | d24: class-from-file (D24) for camera_manager.cpp (constructor 0x798D20, 0x4C bytes) |
+| 2 | `GroupInterface` | `app/client/sclient_views.h:73` | d24: class-from-file (D24) for ui_group.cpp (the main view's +0x1D8; cpacket.cpp: CLIENT_CHAT_EVENT 165) |
+| 2 | `LineDisplayInterface` | `app/client/sclient_views.h:74` | d24: class-from-file (D24) for ui_line_display.cpp (constructor 0x5A5410, 0x100 bytes) |
+| 2 | `PDAInterface` | `app/client/sclient_views.h:75` | d24: class-from-file (D24) for pdaint.cpp (constructor 0x693140, 0xC0 bytes) |
+| 2 | `HotKeysInterface` | `app/client/sclient_views.h:77` | d24: class-from-file (D24) for ui_hot_keys.cpp (constructor 0x59C6F0, 0x84 bytes) |
+| 2 | `SpaceTalkTreeInterface` | `app/client/sclient_views.h:78` | d24: class-from-file (D24) for ui_talkt_space.cpp (constructor 0x64F310, 0x184 bytes) |
+| 2 | `GalaxyMapClient` | `app/client/sclient_views.h:79` | d24: class-from-file (D24) for galaxy_map_client.cpp (constructor 0x7A4830, 0xCC bytes) |
+| 2 | `TargetSelectClass` | `app/client/sclient_views.h:80` | the asserts' 'targeting' (mainview.cpp, ui_mfd.cpp, ui_group.cpp); constructor 0x7C6120, 0x14 bytes |
+| 2 | `EnvMapManagerClass` | `app/client/sclient_views.h:84` | d24: by convention (D24) from the client's env_map_manager.cpp: 0x24 bytes, an INIClass at +0x14; env_map_manager.cpp's 0x760360 loads 'envmaps.ini' into it |
+| 2 | `ProjDecalManagerClass` | `app/client/sclient_views.h:88` | d24: class-from-file (D24) for proj_decal_manager.cpp (0x763050 loads 'proj_dec.ini' into it; 0x10 bytes, one vector) |
+| 2 | `view` | `app/client/sclient_views.h:150` | builder: parameter of DialogBoxInterface |
+| 2 | `layer` | `app/client/sclient_views.h:150` | builder: parameter of DialogBoxInterface |
+| 2 | `button` | `app/client/sclient_views.h:159` | tsk_login.h's |
+| 2 | `Activate` | `app/client/sclient_views.h:161` | d24: override of the NAME 5 virtual |
+| 2 | `Process_Input` | `app/client/sclient_views.h:163` | d24: override of the NAME 5 virtual |
+| 2 | `Layer` | `app/client/sclient_views.h:176` | what it is |
+| 2 | `Type` | `app/client/sclient_views.h:187` | what 0x74F5C0 compares |
+| 2 | `ViewClass` | `app/client/sclient_views.h:198` | d24: class-from-file (D24) for view.cpp |
+| 2 | `As_Main_View` | `app/client/sclient_views.h:211` | builder: ui_cpit.cpp's G_ASSERT 'View->As_Main_View()' |
+| 2 | `Unknown_6B4940` | `app/client/sclient_views.h:219` | builder: the FAIL_IF's |
+| 2 | `inter` | `app/client/sclient_views.h:219` | builder: parameter of Unknown_6B4940 |
+| 2 | `Unknown_6B4990` | `app/client/sclient_views.h:220` | builder: the FAIL_IF's |
+| 2 | `inter` | `app/client/sclient_views.h:220` | builder: parameter of Unknown_6B4990 |
+| 2 | `InterfaceObjects` | `app/client/sclient_views.h:225` | builder: the assert's |
+| 2 | `coords` | `app/client/sclient_views.h:256` | the FAIL_IF's |
+| 2 | `norm` | `app/client/sclient_views.h:257` | the FAIL_IF's |
+| 2 | `Unknown34` | `app/client/sclient_views.h:270` | builder |
+| 2 | `CameraEffects` | `app/client/sclient_views.h:273` | builder: the scripted movie's G_ASSERT 'CameraEffects' (0x808220) |
+| 2 | `Get_Client` | `app/client/sclient_views.h:288` | builder: the assert's |
+| 2 | `Client` | `app/client/sclient_views.h:289` | what it holds |
+| 2 | `CameraEffectsClass` | `app/client/sclient_views.h:375` | d24: class-from-file (D24) for cameraeffects.cpp (0x6E32E0's; the member's name CameraEffects) |
+| 2 | `View` | `app/client/sclient_views.h:382` | what it holds |
+| 2 | `Client` | `app/client/sclient_views.h:383` | what it holds |
+| 2 | `Process_Input` | `app/client/sclient_views.h:440` | d24: override of the NAME 5 virtual |
+| 2 | `PlayerPIP` | `app/client/sclient_views.h:454` | builder: the asserts' (line 145) |
+| 2 | `OtherPIP` | `app/client/sclient_views.h:455` | builder: the asserts' (line 146) |
+| 2 | `State` | `app/client/sclient_views.h:456` | builder: the destructor's G_ASSERT 'State == UI_CLOSED' (line 82) |
+| 2 | `MainViewClass` | `app/client/sclient_views.h:516` | d24: class-from-file (D24) for mainview.cpp |
+| 2 | `ctask` | `app/client/sclient_views.h:519` | the assert's |
+| 2 | `As_Main_View` | `app/client/sclient_views.h:527` | builder: ui_cpit.cpp's G_ASSERT |
+| 2 | `Add_Object` | `app/client/sclient_views.h:538` | its caller's |
+| 2 | `Remove_Object` | `app/client/sclient_views.h:539` | its caller's |
+| 2 | `znear` | `app/client/sclient_views.h:542` | builder: parameter of Get_Orbital_Clip_Planes |
+| 2 | `zfar` | `app/client/sclient_views.h:542` | builder: parameter of Get_Orbital_Clip_Planes |
+| 2 | `znear` | `app/client/sclient_views.h:543` | Set_Clip_Planes's |
+| 2 | `zfar` | `app/client/sclient_views.h:543` | Set_Clip_Planes's |
+| 2 | `znear` | `app/client/sclient_views.h:547` | builder: parameter of Render_Main_Scene |
+| 2 | `zfar` | `app/client/sclient_views.h:547` | builder: parameter of Render_Main_Scene |
+| 2 | `znear` | `app/client/sclient_views.h:548` | Set_Clip_Planes's |
+| 2 | `zfar` | `app/client/sclient_views.h:548` | Set_Clip_Planes's |
+| 2 | `Render_Initializing` | `app/client/sclient_views.h:553` | its profile label 'MainView::Render_Initializing' |
+| 2 | `Render_Gas_Giant_Mode` | `app/client/sclient_views.h:554` | its profile label |
+| 2 | `Render_Space_Mode` | `app/client/sclient_views.h:555` | its profile label |
+| 2 | `Render_Planet_Mode` | `app/client/sclient_views.h:556` | its profile label |
+| 2 | `Update` | `app/client/sclient_views.h:557` | its profile label 'MainView::Update' |
+| 2 | `Set_Camera` | `app/client/sclient_views.h:559` | what Init hands it |
+| 2 | `skybox` | `app/client/sclient_views.h:567` | builder: parameter of Unknown_513600 |
+| 2 | `mode` | `app/client/sclient_views.h:573` | builder: parameter of Set_Debris_Mode |
+| 2 | `newmode` | `app/client/sclient_views.h:593` | builder: parameter of On_View_Mode_Changed |
+| 2 | `oldmode` | `app/client/sclient_views.h:593` | builder: parameter of On_View_Mode_Changed |
+| 2 | `Set_Render_Stars` | `app/client/sclient_views.h:599` | builder |
+| 2 | `onoff` | `app/client/sclient_views.h:599` | builder: parameter of Set_Render_Stars |
+| 2 | `GraphicsDefault` | `app/client/sclient_views.h:600` | its option's |
+| 2 | `GraphicsGamma` | `app/client/sclient_views.h:601` | its option's |
+| 2 | `GraphicsLandPoly` | `app/client/sclient_views.h:602` | its option's |
+| 2 | `GraphicsLandDetail` | `app/client/sclient_views.h:603` | its option's |
+| 2 | `GraphicsSpacePoly` | `app/client/sclient_views.h:604` | its option's |
+| 2 | `GraphicsTextureSize` | `app/client/sclient_views.h:605` | its option's |
+| 2 | `GraphicsChanged` | `app/client/sclient_views.h:606` | what 0x514480 records |
+| 2 | `DefaultChanged` | `app/client/sclient_views.h:607` | what 0x514480 records |
+| 2 | `Gamma` | `app/client/sclient_views.h:608` | what it is set to |
+| 2 | `LandPolyBudget` | `app/client/sclient_views.h:609` | builder: the registry value's (soptions.h) |
+| 2 | `LandLOD` | `app/client/sclient_views.h:610` | builder: the registry value's (soptions.h) |
+| 2 | `PolyBudget` | `app/client/sclient_views.h:611` | builder: the registry value's (soptions.h) |
+| 2 | `TextureReduction` | `app/client/sclient_views.h:612` | builder: the registry value's (soptions.h) |
+| 2 | `Radar` | `app/client/sclient_views.h:613` | builder: the FAIL_IF's name |
+| 2 | `Intersection` | `app/client/sclient_views.h:615` | what it is |
+| 2 | `Scene` | `app/client/sclient_views.h:616` | what it is |
+| 2 | `DazzleLayer` | `app/client/sclient_views.h:622` | what it is |
+| 2 | `Camera` | `app/client/sclient_views.h:624` | what Set_Camera stores |
+| 2 | `StarField` | `app/client/sclient_views.h:626` | what it holds |
+| 2 | `Land` | `app/client/sclient_views.h:628` | builder: the FAIL_IF's name |
+| 2 | `Orbitals` | `app/client/sclient_views.h:629` | its class's (OrbitalManager::Update) |
+| 2 | `Lighting` | `app/client/sclient_views.h:635` | what it holds |
+| 2 | `SeaFogNear` | `app/client/sclient_views.h:636` | its ini key |
+| 2 | `SeaFogFar` | `app/client/sclient_views.h:637` | its ini key |
+| 2 | `SeaColor` | `app/client/sclient_views.h:638` | its ini keys |
+| 2 | `Wind` | `app/client/sclient_views.h:639` | its ini keys |
+| 2 | `Cpit` | `app/client/sclient_views.h:642` | d24: its file's (ui_cpit.cpp) |
+| 2 | `Group` | `app/client/sclient_views.h:644` | d24: its file's (ui_group.cpp) |
+| 2 | `ProfileIterator` | `app/client/sclient_views.h:648` | what it holds |
+| 2 | `LoadingViewClass` | `app/client/sclient_views.h:653` | d24: class-from-file (D24) for loadingview.cpp |
+| 2 | `ctask` | `app/client/sclient_views.h:656` | the assert's |
 | 2 | `sclient` | `app/client/scriptedmovie.cpp:217` | builder: holds ClientInterface->Unknown_00()->As_Space_Client() |
 | 2 | `sclient` | `app/client/scriptedmovie.cpp:431` | builder: the space client (As_Space_Client) |
 | 2 | `model` | `app/client/scriptedmovie.cpp:1557` | builder: the sky box's model |
@@ -20494,6 +20385,87 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `DAMAGE_PARTICLES_3` | `app/client/scriptedmovie.cpp:3279` | builder: the FAIL_IF's text (0x808FD0); values from its tests |
 | 2 | `color` | `app/client/scriptedmovie.cpp:3362` | builder |
 | 2 | `DEFAULT_STRING_SIZE` | `app/client/scriptedmovie.cpp:3625` | builder: the assert's 'count < DEFAULT_STRING_SIZE' (0x200) |
+| 2 | `scriptedmovie.h` | `app/client/scriptedmovie.h:4` | d24: by convention (D24) from the client's scriptedmovie.cpp |
+| 2 | `ID` | `app/client/scriptedmovie.h:14` | what Unknown_50 gets |
+| 2 | `EndTime` | `app/client/scriptedmovie.h:15` | what 0x807520 compares |
+| 2 | `Current` | `app/client/scriptedmovie.h:37` | what it holds |
+| 2 | `Target` | `app/client/scriptedmovie.h:38` | what it holds |
+| 2 | `Rate` | `app/client/scriptedmovie.h:39` | what it holds |
+| 2 | `Mesh` | `app/client/scriptedmovie.h:45` | builder: the asserts' '(*itor).Mesh' |
+| 2 | `Slot` | `app/client/scriptedmovie.h:46` | the user errors' 'Need slot number' |
+| 2 | `RenderObject` | `app/client/scriptedmovie.h:49` | builder: the asserts' |
+| 2 | `ClientID` | `app/client/scriptedmovie.h:49` | builder: the asserts' |
+| 2 | `Bone` | `app/client/scriptedmovie.h:49` | what it holds |
+| 2 | `ScriptedMovieCameraStruct` | `app/client/scriptedmovie.h:50` | builder: camera attachment and field of view for scripted movies |
+| 2 | `ScriptedMovieCameraStruct` | `app/client/scriptedmovie.h:52` | builder: default camera attachment |
+| 2 | `ScriptedMovieCameraStruct` | `app/client/scriptedmovie.h:53` | builder: copies camera fields without changing reference counts |
+| 2 | `source_camera` | `app/client/scriptedmovie.h:53` | builder: parameter of ScriptedMovieCameraStruct |
+| 2 | `this` | `app/client/scriptedmovie.h:54` | builder: @0x80B100; copies camera fields without changing reference counts |
+| 2 | `source_camera` | `app/client/scriptedmovie.h:54` | builder: parameter of this |
+| 2 | `RenderObject` | `app/client/scriptedmovie.h:55` | builder: the assert's 'CameraList[CurrentCameraIndex].RenderObject' |
+| 2 | `Bone` | `app/client/scriptedmovie.h:56` | Add_Sub_Object_To_Bone's argument |
+| 2 | `HFov` | `app/client/scriptedmovie.h:57` | Set_View_Plane's argument |
+| 2 | `VFov` | `app/client/scriptedmovie.h:58` | Set_View_Plane's argument |
+| 2 | `ScriptedMovieViewClass` | `app/client/scriptedmovie.h:61` | SpaceClientClass's member 'ScriptedMovieView' (G_ASSERT l.4127) |
+| 2 | `ScriptedMovieViewClass` | `app/client/scriptedmovie.h:64` | builder: what 0x74BD90 passes (filename: the constructor hands it to 0x8099B0 as a const char *; mclient.cpp passes its file name) |
+| 2 | `~ScriptedMovieViewClass` | `app/client/scriptedmovie.h:64` | builder: what 0x74BD90 passes (filename: the constructor hands it to 0x8099B0 as a const char *; mclient.cpp passes its file name) |
+| 2 | `task` | `app/client/scriptedmovie.h:64` | builder: parameter of ScriptedMovieViewClass |
+| 2 | `filename` | `app/client/scriptedmovie.h:64` | builder: parameter of ScriptedMovieViewClass |
+| 2 | `callback` | `app/client/scriptedmovie.h:64` | builder: parameter of ScriptedMovieViewClass |
+| 2 | `znear` | `app/client/scriptedmovie.h:71` | Set_Clip_Planes' |
+| 2 | `zfar` | `app/client/scriptedmovie.h:71` | Set_Clip_Planes' |
+| 2 | `znear` | `app/client/scriptedmovie.h:72` | Set_Clip_Planes' |
+| 2 | `zfar` | `app/client/scriptedmovie.h:72` | Set_Clip_Planes' |
+| 2 | `znear` | `app/client/scriptedmovie.h:73` | builder: parameter of Get_Orbital_Clip_Planes |
+| 2 | `zfar` | `app/client/scriptedmovie.h:73` | builder: parameter of Get_Orbital_Clip_Planes |
+| 2 | `Get_Client` | `app/client/scriptedmovie.h:74` | builder: the assert's |
+| 2 | `filename` | `app/client/scriptedmovie.h:83` | the assert's |
+| 2 | `Attach_Camera` | `app/client/scriptedmovie.h:87` | the user error's 'Attach_Camera' |
+| 2 | `Attach_To_Bone` | `app/client/scriptedmovie.h:88` | the user error's 'Attach_To_Bone' |
+| 2 | `Attach_Light_To_Bone` | `app/client/scriptedmovie.h:89` | the user error's 'Attach_Light_To_Bone' |
+| 2 | `Set_Light_Intensity` | `app/client/scriptedmovie.h:90` | the user error's 'Set_Light_Intensity' |
+| 2 | `Set_Light_Far_Attenuation` | `app/client/scriptedmovie.h:91` | the user error's 'Set_Light_Far_Attenuation' |
+| 2 | `Set_Light_Ambient_Color` | `app/client/scriptedmovie.h:92` | the user error's 'Set_Light_Ambient_Color' |
+| 2 | `Set_Light_Specular_Color` | `app/client/scriptedmovie.h:93` | the user error's 'Set_Light_Specular_Color' |
+| 2 | `Set_Light_Diffuse_Color` | `app/client/scriptedmovie.h:94` | the user error's 'Set_Light_Diffuse_Color' |
+| 2 | `Set_Camera_View_Plane` | `app/client/scriptedmovie.h:95` | the user error's 'Set_Camera_View_Plane' |
+| 2 | `Shake_Camera` | `app/client/scriptedmovie.h:96` | the user error's 'Shake_Camera' |
+| 2 | `Set_Ambient_Light` | `app/client/scriptedmovie.h:97` | the user error's 'Set_Ambient_Light' |
+| 2 | `Set_Screen_Fade_Color` | `app/client/scriptedmovie.h:99` | the user error's 'Set_Screen_Fade_Color' |
+| 2 | `Set_Screen_Fade_Opacity` | `app/client/scriptedmovie.h:100` | the user error's 'Set_Screen_Fade_Opacity' |
+| 2 | `Enable_Letterbox` | `app/client/scriptedmovie.h:101` | the user error's 'Enable_Letterbox' |
+| 2 | `Set_Clip_Plane` | `app/client/scriptedmovie.h:102` | the user error's 'Set_Clip_Plane' |
+| 2 | `Stop_Audio` | `app/client/scriptedmovie.h:103` | the user error's 'Stop_Audio' |
+| 2 | `Play_Animation` | `app/client/scriptedmovie.h:104` | the user error's 'Play_Animation' |
+| 2 | `Destroy_Object` | `app/client/scriptedmovie.h:106` | the user error's 'Destroy_Object' |
+| 2 | `Toggle_Engine_Trails` | `app/client/scriptedmovie.h:107` | the user error's 'Toggle_Engine_Trails' |
+| 2 | `Hide_Object` | `app/client/scriptedmovie.h:108` | the user error's 'Hide_Object' |
+| 2 | `Skip_Frames` | `app/client/scriptedmovie.h:109` | the user error's 'Skip_Frames' |
+| 2 | `value` | `app/client/scriptedmovie.h:110` | builder: parameter of Turn_On_Damage_Particles |
+| 2 | `on` | `app/client/scriptedmovie.h:110` | builder: parameter of Turn_On_Damage_Particles |
+| 2 | `ship` | `app/client/scriptedmovie.h:110` | builder: parameter of Turn_On_Damage_Particles |
+| 2 | `type` | `app/client/scriptedmovie.h:110` | builder: parameter of Turn_On_Damage_Particles |
+| 2 | `from_bone` | `app/client/scriptedmovie.h:110` | builder: parameter of Turn_On_Damage_Particles |
+| 2 | `ClientInterface` | `app/client/scriptedmovie.h:111` | builder: the assert's |
+| 2 | `ScriptedCamera` | `app/client/scriptedmovie.h:112` | builder: the asserts' 'ScriptedCamera' (0x802420, Attach_Camera) |
+| 2 | `ScriptedScene` | `app/client/scriptedmovie.h:113` | builder: the FAIL_IF's |
+| 2 | `Objects` | `app/client/scriptedmovie.h:114` | what it holds |
+| 2 | `ScriptedMovieViewerSettingsStruct` | `app/client/scriptedmovie.h:115` | builder: the asserts' (0x8008B0, 0x8012C0) |
+| 2 | `CurrentCameraIndex` | `app/client/scriptedmovie.h:123` | builder: the asserts' |
+| 2 | `MAX_LIGHTS_PER_SCENE` | `app/client/scriptedmovie.h:126` | builder: the FAIL_IFs' 'lightslot >= MAX_LIGHTS_PER_SCENE' ('Exceeding 4 lights per scene') |
+| 2 | `Lights` | `app/client/scriptedmovie.h:127` | builder: the FAIL_IFs' 'Lights[lightslot]' |
+| 2 | `Lines` | `app/client/scriptedmovie.h:128` | what it holds |
+| 2 | `BoneClientObjectList` | `app/client/scriptedmovie.h:130` | builder: the asserts' 'BoneClientObjectList[i]' |
+| 2 | `CameraList` | `app/client/scriptedmovie.h:131` | builder: the asserts' 'CameraList[CurrentCameraIndex]' |
+| 2 | `BackgroundScene` | `app/client/scriptedmovie.h:132` | builder: the asserts' (0x804800) |
+| 2 | `BackInterface` | `app/client/scriptedmovie.h:133` | builder: the asserts' (0x804800) |
+| 2 | `StarsScene` | `app/client/scriptedmovie.h:134` | builder: the asserts' 'StarsScene == NULL' (0x804A70) |
+| 2 | `Stars` | `app/client/scriptedmovie.h:135` | builder: the asserts' 'Stars == NULL' |
+| 2 | `OrbitalManagerClass` | `app/client/scriptedmovie.h:136` | builder: the assert's |
+| 2 | `OrbitalScene` | `app/client/scriptedmovie.h:137` | builder: the assert's |
+| 2 | `BackgroundDazzleLayer` | `app/client/scriptedmovie.h:139` | builder: the assert's |
+| 2 | `DecalMaterialManager` | `app/client/scriptedmovie.h:140` | builder: the assert's (0x8093D0) |
+| 2 | `Effects` | `app/client/scriptedmovie.h:141` | what it holds |
 | 2 | `Frame` | `app/client/scriptedmovieline.h:17` | what the order compares |
 | 2 | `Text` | `app/client/scriptedmovieline.h:18` | what it holds |
 | 2 | `clamped` | `app/client/ship_pip.cpp:339` | builder: the distance clamped to the range |
@@ -22797,7 +22769,15 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `blue` | `app/client/unknown_screenfade.h:12` | builder: parameter of Set_Fade_Color |
 | 2 | `time` | `app/client/unknown_screenfade.h:12` | builder: parameter of Set_Fade_Color |
 | 2 | `SignalBaseClass` | `app/client/unknown_signalbase.h:17` | builder: the client's RTTI (the scope of MemberCallback) |
-| 2 | `emit` | `app/client/unknown_signalbase.h:143` | the typed form Save's call expands to |
+| 2 | `Is_Equal` | `app/client/unknown_signalbase.h:51` | the base's slot name, what it does |
+| 2 | `Call` | `app/client/unknown_signalbase.h:53` | the base's slot name, what it does |
+| 2 | `sender` | `app/client/unknown_signalbase.h:53` | builder: parameter of Call |
+| 2 | `event` | `app/client/unknown_signalbase.h:53` | builder: parameter of Call |
+| 2 | `Is_Equal` | `app/client/unknown_signalbase.h:97` | as declared above |
+| 2 | `Call` | `app/client/unknown_signalbase.h:105` | as declared above |
+| 2 | `sender` | `app/client/unknown_signalbase.h:105` | builder: parameter of Call |
+| 2 | `event` | `app/client/unknown_signalbase.h:105` | builder: parameter of Call |
+| 2 | `emit` | `app/client/unknown_signalbase.h:147` | the typed form Save's call expands to |
 | 2 | `user_click_indicator.h` | `app/client/user_click_indicator.h:15` | d24: header name assumed from the client's user_click_indicator.cpp |
 | 2 | `scene` | `app/client/user_click_indicator.h:33` | builder: parameter of Add_To_Scene |
 | 2 | `for` | `app/client/verbmanager.cpp:64` | builder: the walk over the game id's windows |
@@ -25205,15 +25185,18 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `DeltaRPGContainer::DeltaRPGContainer` | `app/shared/auxdata/aux_skill.h:66` | net7: the class's (its declaration's tag) |
 | 2 | `name` | `app/shared/auxdata/aux_skill.h:66` | builder: parameter of DeltaRPGContainer::DeltaRPGContainer |
 | 2 | `auxdata.cpp` | `app/shared/auxdata/auxdata.cpp:3` | d24: source name assumed from the client's auxdata.h and its class; the object 0x4A3B40-0x4A4780 has no assert and no __FILE__; AuxDataClass by the thunk order (binary.md 5.11: ??0AuxDataClass@@QAE@HPBD@Z bucket 6310 in slot 0x40A44D's window 6310-6315, ??_G 14896 in 14889-14901, ??_E 3 in 1-7), the file by the class and by its place right before bitset.cpp, the first of shared/auxdata's objects in the link |
+| 2 | `game_id` | `app/shared/auxdata/auxdata.cpp:28` | builder: parameter of AuxDataClass::AuxDataClass |
 | 2 | `name` | `app/shared/auxdata/auxdata.cpp:28` | builder: parameter of AuxDataClass::AuxDataClass |
 | 2 | `AuxDataClass::Encode` | `app/shared/auxdata/auxdata.cpp:36` | builder |
 | 2 | `policy` | `app/shared/auxdata/auxdata.cpp:36` | builder: parameter of AuxDataClass::Encode |
 | 2 | `changes` | `app/shared/auxdata/auxdata.cpp:36` | builder: parameter of AuxDataClass::Encode |
 | 2 | `count` | `app/shared/auxdata/auxdata.cpp:119` | builder |
+| 2 | `game_id` | `app/shared/auxdata/auxdata.h:38` | builder: parameter of AuxDataClass |
 | 2 | `name` | `app/shared/auxdata/auxdata.h:38` | builder: parameter of AuxDataClass |
 | 2 | `Encode` | `app/shared/auxdata/auxdata.h:43` | builder: describes what it does |
 | 2 | `policy` | `app/shared/auxdata/auxdata.h:43` | builder: parameter of Encode |
 | 2 | `changes` | `app/shared/auxdata/auxdata.h:43` | builder: parameter of Encode |
+| 2 | `GameID` | `app/shared/auxdata/auxdata.h:45` | what it holds |
 | 2 | `name` | `app/shared/auxdata/auxdata.h:55` | builder: parameter of UnknownSendRootClass |
 | 2 | `Initialize` | `app/shared/auxdata/auxdata.h:57` | d24: override of the NAME 5 virtual |
 | 2 | `Encode_Changes` | `app/shared/auxdata/auxdata.h:60` | builder: describes what it does |
@@ -25308,6 +25291,8 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `value` | `app/shared/auxdata/delta_array.h:29` | builder: parameter of DeltaArray |
 | 2 | `Get_Value` | `app/shared/auxdata/delta_array.h:32` | builder: describes what it does |
 | 2 | `index` | `app/shared/auxdata/delta_array.h:32` | builder: parameter of Get_Value |
+| 2 | `Get_Item` | `app/shared/auxdata/delta_array.h:34` | builder: describes what it does |
+| 2 | `index` | `app/shared/auxdata/delta_array.h:34` | builder: parameter of Get_Item |
 | 2 | `name` | `app/shared/auxdata/delta_array.h:60` | builder: parameter of DeltaArray |
 | 2 | `count` | `app/shared/auxdata/delta_array.h:60` | builder: parameter of DeltaArray |
 | 2 | `value` | `app/shared/auxdata/delta_array.h:60` | builder: parameter of DeltaArray |
@@ -25944,7 +25929,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `Set_Value_String` | `app/shared/kv_list_core.h:46` | describes what it does |
 | 2 | `Keep_Only` | `app/shared/kv_list_core.h:47` | describes what it does |
 | 2 | `Get_Count` | `app/shared/kv_list_core.h:49` | describes what it does |
-| 2 | `Get` | `app/shared/kv_list_core.h:50` | legacy unchecked helper; retail ownership unverified, writer uses Get_KV_Pair |
 | 2 | `Pairs` | `app/shared/kv_list_core.h:57` | describes what it does |
 | 2 | `Index` | `app/shared/kv_list_core.h:58` | describes what it does |
 | 2 | `kv_pair.h` | `app/shared/kv_pair.h:18` | d24: header name assumed from the client's kv_pair.cpp |
@@ -25953,6 +25937,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `Update_Saved` | `app/shared/kv_pair.h:37` | descriptive name of the vtable slot (D57) |
 | 2 | `Key` | `app/shared/kv_pair.h:39` | builder: after the assert's parameter key (kv_pair.cpp) |
 | 2 | `KVPairTemplateClass` | `app/shared/kv_pair.h:52` | after KVPairClass (D24) and its template role |
+| 2 | `KVPairTemplateClass` | `app/shared/kv_pair.h:72` | builder: the class name |
 | 2 | `Get_Value_String` | `app/shared/kv_pair.h:81` | builder: the slot's (D57) |
 | 2 | `buf` | `app/shared/kv_pair.h:81` | builder: parameter of Get_Value_String |
 | 2 | `size` | `app/shared/kv_pair.h:81` | builder: parameter of Get_Value_String |
@@ -26120,20 +26105,20 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `money` | `app/shared/money.h:41` | builder: describes what it does |
 | 2 | `money` | `app/shared/money.h:41` | builder: parameter of money |
 | 2 | `As_Unsigned_Int` | `app/shared/money.h:43` | describes what it does |
-| 2 | `Type_Name` | `app/shared/money.h:51` | describes what it does |
-| 2 | `String_To_Value` | `app/shared/money.h:52` | builder |
-| 2 | `Value_To_String` | `app/shared/money.h:53` | builder |
-| 2 | `x4F04C0` | `app/shared/money_operators.h:11` | builder |
-| 2 | `x4F0500` | `app/shared/money_operators.h:12` | builder |
-| 2 | `x4F0540` | `app/shared/money_operators.h:13` | builder |
-| 2 | `x4F0580` | `app/shared/money_operators.h:14` | builder |
-| 2 | `x4F05C0` | `app/shared/money_operators.h:15` | builder |
-| 2 | `x4F0600` | `app/shared/money_operators.h:16` | builder |
-| 2 | `x4F0640` | `app/shared/money_operators.h:17` | builder |
-| 2 | `x4F0680` | `app/shared/money_operators.h:18` | builder |
-| 2 | `x4F06C0` | `app/shared/money_operators.h:19` | builder |
-| 2 | `x4F0700` | `app/shared/money_operators.h:20` | builder |
-| 2 | `x4F0740` | `app/shared/money_operators.h:21` | builder |
+| 2 | `x4F04C0` | `app/shared/money.h:51` | builder |
+| 2 | `x4F0500` | `app/shared/money.h:52` | builder |
+| 2 | `x4F0540` | `app/shared/money.h:53` | builder |
+| 2 | `x4F0580` | `app/shared/money.h:54` | builder |
+| 2 | `x4F05C0` | `app/shared/money.h:55` | builder |
+| 2 | `x4F0600` | `app/shared/money.h:56` | builder |
+| 2 | `x4F0640` | `app/shared/money.h:57` | builder |
+| 2 | `x4F0680` | `app/shared/money.h:58` | builder |
+| 2 | `x4F06C0` | `app/shared/money.h:59` | builder |
+| 2 | `x4F0700` | `app/shared/money.h:60` | builder |
+| 2 | `x4F0740` | `app/shared/money.h:61` | builder |
+| 2 | `Type_Name` | `app/shared/money.h:65` | describes what it does |
+| 2 | `String_To_Value` | `app/shared/money.h:66` | builder |
+| 2 | `Value_To_String` | `app/shared/money.h:67` | builder |
 | 2 | `event` | `app/shared/observer.h:28` | builder: parameter of Notify_Observers |
 | 2 | `opposed_roll_odds.h` | `app/shared/opposed_roll_odds.h:14` | d24: the header of opposed_roll_odds.cpp |
 | 2 | `Opposed_Roll_Odds` | `app/shared/opposed_roll_odds.h:17` | d24: the file's name; [M, N]: the FAIL_IFs' |
@@ -26159,7 +26144,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `LightColor` | `app/shared/orbitalmanager.h:60` | the INI key |
 | 2 | `SkyEmissive` | `app/shared/orbitalmanager.h:61` | the INI key |
 | 2 | `ViewInterface` | `app/shared/orbitalmanager.h:66` | the client's assert 'ViewInterface' |
-| 2 | `Create_Projector_Render_Target` | `app/shared/proj_man.h:43` | Renegade's pscene_projectors.cpp helper |
 | 2 | `ProjectionDefClass` | `app/shared/proj_man.h:49` | the asserts' ProjectionDef |
 | 2 | `Get_NearZ` | `app/shared/proj_man.h:55` | Renegade's Shadow_NearZ |
 | 2 | `Additive` | `app/shared/proj_man.h:60` | Renegade's Shadow_Is_Additive |
@@ -27500,10 +27484,10 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 3 | `first_person` | `app/client/camera_manager.h:51` | agree qwen+sonnet; was first_mode: sclient.cpp's |
 | 3 | `Is_State_Allowed` | `app/client/camera_manager.h:52` | agree qwen+sonnet; was Unknown_79B4F0: neutral |
 | 3 | `state` | `app/client/camera_manager.h:52` | agree: parameter of Is_State_Allowed |
-| 3 | `Client` | `app/client/camera_manager.h:61` | agree qwen+sonnet: what it holds |
-| 3 | `ChaseModule` | `app/client/camera_manager.h:62` | agree qwen+sonnet; was Module: neutral |
-| 3 | `Position` | `app/client/camera_manager.h:69` | agree qwen+sonnet: neutral |
-| 3 | `Orientation` | `app/client/camera_manager.h:70` | agree qwen+sonnet: neutral |
+| 3 | `Client` | `app/client/camera_manager.h:63` | agree qwen+sonnet: what it holds |
+| 3 | `ChaseModule` | `app/client/camera_manager.h:64` | agree qwen+sonnet; was Module: neutral |
+| 3 | `Position` | `app/client/camera_manager.h:71` | agree qwen+sonnet: neutral |
+| 3 | `Orientation` | `app/client/camera_manager.h:72` | agree qwen+sonnet: neutral |
 | 3 | `CameraEffectClass` | `app/client/cameraeffects.cpp:20` | agree qwen+sonnet; was UnknownAFFE6CClass: neutral (D10) |
 | 3 | `TimedShakeEffectClass` | `app/client/cameraeffects.cpp:60` | agree qwen+sonnet; was UnknownAFFE74Class: neutral (D10) |
 | 3 | `Get_Camera_Effects` | `app/client/cameraeffects.cpp:256` | agree qwen+sonnet; was Unknown_6E34F0: neutral (D10) |
@@ -27607,38 +27591,38 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 3 | `Get_Avatar_ID` | `app/client/client.h:118` | agree qwen+sonnet: what it does |
 | 3 | `Set_Ship_ID` | `app/client/client.h:123` | agree qwen+sonnet: what it does (Get_Ship's id) |
 | 3 | `text` | `app/client/client.h:125` | agree: parameter of Handle_Command |
-| 3 | `Next_Local_ID` | `app/client/client.h:139` | agree qwen+sonnet: what it does |
-| 3 | `name` | `app/client/client.h:141` | agree: parameter of Find_Object |
-| 3 | `DebugMode` | `app/client/client.h:160` | agree qwen+sonnet: what it holds |
-| 3 | `Kernel` | `app/client/client.h:162` | agree qwen+sonnet: what it holds |
-| 3 | `RSLRegistry` | `app/client/client.h:163` | agree qwen+sonnet: mclient.cpp's G_ASSERT 'RSLRegistry' (l.83) |
-| 3 | `EffectList` | `app/client/client.h:165` | agree qwen+sonnet: what it holds |
-| 3 | `InfluenceList` | `app/client/client.h:166` | agree qwen+sonnet; was Unknown86CList |
-| 3 | `ItemTemplateList` | `app/client/client.h:167` | agree qwen+sonnet; was Unknown831340List |
-| 3 | `CurrentTime` | `app/client/client.h:168` | agree qwen+sonnet; was Unknown10BC |
-| 3 | `ServerTimeOffset` | `app/client/client.h:169` | agree qwen+sonnet; was Unknown10C0 |
-| 3 | `LagAccumulator` | `app/client/client.h:170` | agree qwen+sonnet; was Unknown10C8 |
-| 3 | `ZBand` | `app/client/client.h:173` | agree qwen+sonnet; was Unknown10D4 |
-| 3 | `MinBounds` | `app/client/client.h:175` | agree qwen+sonnet; was Unknown10DC |
-| 3 | `MaxBounds` | `app/client/client.h:177` | agree qwen+sonnet; was Unknown10E4 |
-| 3 | `FogNear` | `app/client/client.h:179` | agree qwen+sonnet; was Unknown10EC |
-| 3 | `FogFar` | `app/client/client.h:180` | agree qwen+sonnet; was Unknown10F0 |
-| 3 | `DebrisMode` | `app/client/client.h:181` | agree qwen+sonnet; was Unknown10F4 |
-| 3 | `LightBackdrop` | `app/client/client.h:182` | agree qwen+sonnet; was Unknown10F8 |
-| 3 | `SwapBackdrop` | `app/client/client.h:184` | agree qwen+sonnet; was Unknown10FA |
-| 3 | `BackdropFogNear` | `app/client/client.h:185` | agree qwen+sonnet; was Unknown10FC |
-| 3 | `BackdropFogFar` | `app/client/client.h:186` | agree qwen+sonnet; was Unknown1100 |
-| 3 | `MaxTilt` | `app/client/client.h:187` | agree qwen+sonnet; was Unknown1104 |
-| 3 | `AutoLevel` | `app/client/client.h:188` | agree qwen+sonnet; was Unknown1108 |
-| 3 | `ImpulseRate` | `app/client/client.h:189` | agree qwen+sonnet; was Unknown110C |
-| 3 | `DecayRates` | `app/client/client.h:190` | agree qwen+sonnet; was Unknown1110 |
-| 3 | `AvatarID` | `app/client/client.h:195` | agree qwen+sonnet: what it holds |
-| 3 | `ShipID` | `app/client/client.h:196` | agree qwen+sonnet: what it holds |
-| 3 | `TradePartnerID` | `app/client/client.h:197` | agree qwen+sonnet; was Unknown1134 |
-| 3 | `PlayerID` | `app/client/client.h:198` | agree qwen+sonnet; was Unknown1138 |
-| 3 | `LocalIDCounter` | `app/client/client.h:199` | agree qwen+sonnet; was Unknown113C |
-| 3 | `HeightMap` | `app/client/client.h:201` | agree qwen+sonnet; was Unknown1144 |
-| 3 | `SplineDatabase` | `app/client/client.h:202` | agree qwen+sonnet; was Splines: what it holds |
+| 3 | `Next_Local_ID` | `app/client/client.h:140` | agree qwen+sonnet: what it does |
+| 3 | `name` | `app/client/client.h:142` | agree: parameter of Find_Object |
+| 3 | `DebugMode` | `app/client/client.h:161` | agree qwen+sonnet: what it holds |
+| 3 | `Kernel` | `app/client/client.h:163` | agree qwen+sonnet: what it holds |
+| 3 | `RSLRegistry` | `app/client/client.h:164` | agree qwen+sonnet: mclient.cpp's G_ASSERT 'RSLRegistry' (l.83) |
+| 3 | `EffectList` | `app/client/client.h:166` | agree qwen+sonnet: what it holds |
+| 3 | `InfluenceList` | `app/client/client.h:167` | agree qwen+sonnet; was Unknown86CList |
+| 3 | `ItemTemplateList` | `app/client/client.h:168` | agree qwen+sonnet; was Unknown831340List |
+| 3 | `CurrentTime` | `app/client/client.h:169` | agree qwen+sonnet; was Unknown10BC |
+| 3 | `ServerTimeOffset` | `app/client/client.h:170` | agree qwen+sonnet; was Unknown10C0 |
+| 3 | `LagAccumulator` | `app/client/client.h:171` | agree qwen+sonnet; was Unknown10C8 |
+| 3 | `ZBand` | `app/client/client.h:174` | agree qwen+sonnet; was Unknown10D4 |
+| 3 | `MinBounds` | `app/client/client.h:176` | agree qwen+sonnet; was Unknown10DC |
+| 3 | `MaxBounds` | `app/client/client.h:178` | agree qwen+sonnet; was Unknown10E4 |
+| 3 | `FogNear` | `app/client/client.h:180` | agree qwen+sonnet; was Unknown10EC |
+| 3 | `FogFar` | `app/client/client.h:181` | agree qwen+sonnet; was Unknown10F0 |
+| 3 | `DebrisMode` | `app/client/client.h:182` | agree qwen+sonnet; was Unknown10F4 |
+| 3 | `LightBackdrop` | `app/client/client.h:183` | agree qwen+sonnet; was Unknown10F8 |
+| 3 | `SwapBackdrop` | `app/client/client.h:185` | agree qwen+sonnet; was Unknown10FA |
+| 3 | `BackdropFogNear` | `app/client/client.h:186` | agree qwen+sonnet; was Unknown10FC |
+| 3 | `BackdropFogFar` | `app/client/client.h:187` | agree qwen+sonnet; was Unknown1100 |
+| 3 | `MaxTilt` | `app/client/client.h:188` | agree qwen+sonnet; was Unknown1104 |
+| 3 | `AutoLevel` | `app/client/client.h:189` | agree qwen+sonnet; was Unknown1108 |
+| 3 | `ImpulseRate` | `app/client/client.h:190` | agree qwen+sonnet; was Unknown110C |
+| 3 | `DecayRates` | `app/client/client.h:191` | agree qwen+sonnet; was Unknown1110 |
+| 3 | `AvatarID` | `app/client/client.h:196` | agree qwen+sonnet: what it holds |
+| 3 | `ShipID` | `app/client/client.h:197` | agree qwen+sonnet: what it holds |
+| 3 | `TradePartnerID` | `app/client/client.h:198` | agree qwen+sonnet; was Unknown1134 |
+| 3 | `PlayerID` | `app/client/client.h:199` | agree qwen+sonnet; was Unknown1138 |
+| 3 | `LocalIDCounter` | `app/client/client.h:200` | agree qwen+sonnet; was Unknown113C |
+| 3 | `HeightMap` | `app/client/client.h:202` | agree qwen+sonnet; was Unknown1144 |
+| 3 | `SplineDatabase` | `app/client/client.h:203` | agree qwen+sonnet; was Splines: what it holds |
 | 3 | `_Attach_Bone` | `app/client/client_lego_impl.cpp:7` | agree qwen+sonnet: neutral (D10), 0xB95070 |
 | 3 | `BoneName` | `app/client/client_lego_impl.h:44` | agree qwen+sonnet: what it holds |
 | 3 | `BoneIndex` | `app/client/client_lego_impl.h:45` | agree qwen+sonnet: what it holds |
@@ -27658,15 +27642,15 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 3 | `On_Aux_Data_Changed` | `app/client/client_lego_root.h:34` | agree qwen+sonnet; was Update: what it does |
 | 3 | `Update_Attachment` | `app/client/client_lego_root.h:35` | agree qwen+sonnet: what it does |
 | 3 | `AttachmentIDs` | `app/client/client_lego_root.h:39` | agree qwen+sonnet; was Identifiers: what it holds |
-| 3 | `Get_World_Transform` | `app/client/co.h:123` | agree qwen+sonnet; was Unknown_725AD0 |
-| 3 | `Get_Bone` | `app/client/co.h:124` | agree qwen+sonnet; was Unknown_725A90: what type 28 passes |
-| 3 | `Get_Display_Name` | `app/client/co.h:187` | agree qwen+sonnet; was Unknown_6FF7A0: neutral |
-| 3 | `Is_Stargate` | `app/client/co.h:221` | agree qwen+sonnet; was Unknown_6F5B70 |
-| 3 | `Get_Bounding_Sphere` | `app/client/co.h:261` | agree qwen+sonnet; was Unknown_6FEC40 |
-| 3 | `IsHidden` | `app/client/co.h:283` | agree qwen+sonnet; was UnknownB0 |
-| 3 | `WarpState` | `app/client/co.h:290` | agree qwen+sonnet; was UnknownF8 |
-| 3 | `MaskTimer` | `app/client/co.h:309` | agree qwen+sonnet; was Unknown174 |
-| 3 | `MaskedColor` | `app/client/co.h:310` | agree qwen+sonnet; was Unknown178 |
+| 3 | `Get_World_Transform` | `app/client/co.h:91` | agree qwen+sonnet; was Unknown_725AD0 |
+| 3 | `Get_Bone` | `app/client/co.h:92` | agree qwen+sonnet; was Unknown_725A90: what type 28 passes |
+| 3 | `Get_Display_Name` | `app/client/co.h:157` | agree qwen+sonnet; was Unknown_6FF7A0: neutral |
+| 3 | `Is_Stargate` | `app/client/co.h:191` | agree qwen+sonnet; was Unknown_6F5B70 |
+| 3 | `Get_Bounding_Sphere` | `app/client/co.h:231` | agree qwen+sonnet; was Unknown_6FEC40 |
+| 3 | `IsHidden` | `app/client/co.h:253` | agree qwen+sonnet; was UnknownB0 |
+| 3 | `WarpState` | `app/client/co.h:260` | agree qwen+sonnet; was UnknownF8 |
+| 3 | `MaskTimer` | `app/client/co.h:279` | agree qwen+sonnet; was Unknown174 |
+| 3 | `MaskedColor` | `app/client/co.h:280` | agree qwen+sonnet; was Unknown178 |
 | 3 | `ClientObjectDataClass` | `app/client/co_data.h:34` | agree qwen+sonnet: (2 d24) / by convention (D24) from the client's co_data.cpp |
 | 3 | `ClientObjectDataClass` | `app/client/co_data.h:37` | agree qwen+sonnet |
 | 3 | `ClientObjectDataAccessClass` | `app/client/co_data.h:52` | agree qwen+sonnet: neutral (D10), the per-type access |
@@ -28662,7 +28646,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 3 | `Activate` | `app/client/intrlist.h:21` | agree qwen+sonnet; was Unknown_686E90 |
 | 3 | `Deactivate` | `app/client/intrlist.h:22` | agree qwen+sonnet; was Unknown_686EE0 |
 | 3 | `scene` | `app/client/intrlist.h:23` | agree: parameter of Unknown_686F10 |
-| 3 | `scene` | `app/client/intrlist.h:24` | agree: parameter of Unknown_686F10 |
 | 3 | `Set_Filter` | `app/client/inv_data.h:30` | agree qwen+sonnet; was Unknown_688870: neutral |
 | 3 | `Get_List_Name` | `app/client/inv_data.h:35` | agree qwen+sonnet; was Unknown_689100: neutral (D10) / neutral |
 | 3 | `InvType` | `app/client/inv_data.h:38` | agree qwen+sonnet; was Unknown50: neutral |
@@ -29216,62 +29199,62 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 3 | `Remove_Options` | `app/client/sbaseview.h:59` | agree qwen+sonnet; was Unknown_645A60 |
 | 3 | `Rebuild_Options` | `app/client/sbaseview.h:61` | agree qwen+sonnet; was Unknown_645CE0 |
 | 3 | `Process_Input` | `app/client/sbaseview.h:131` | agree qwen+sonnet; was Unknown_70: was Set_Control_Keys |
-| 3 | `Update_Browser` | `app/client/sclient.h:170` | agree qwen+sonnet; was Unknown_588870 |
-| 3 | `Set_Message_Text` | `app/client/sclient.h:184` | agree qwen+sonnet; was Unknown_588DC0: 0x588A70's |
-| 3 | `Queue_Message` | `app/client/sclient.h:185` | agree qwen+sonnet; was Unknown_589140: 0x588A70's |
-| 3 | `Get_Font_Name` | `app/client/sclient.h:186` | agree qwen+sonnet; was Unknown_589740: neutral |
-| 3 | `Pop_Message` | `app/client/sclient.h:187` | agree qwen+sonnet; was Unknown_5893F0 |
-| 3 | `ToolTip` | `app/client/sclient.h:286` | agree qwen+sonnet; was Unknown30 |
-| 3 | `ViewPlaneMin` | `app/client/sclient.h:288` | agree qwen+sonnet; was Unknown38 |
-| 3 | `ViewPlaneMax` | `app/client/sclient.h:289` | agree qwen+sonnet; was Unknown40 |
-| 3 | `Add_Effect` | `app/client/sclient.h:397` | agree qwen+sonnet; was Unknown_6E32E0: what Shake_Camera passes |
-| 3 | `CreditsEntry` | `app/client/sclient.h:468` | agree qwen+sonnet; was Unknown0B4 |
-| 3 | `Buttons` | `app/client/sclient.h:470` | agree qwen+sonnet; was Unknown0BC |
-| 3 | `CloseTimer` | `app/client/sclient.h:474` | agree qwen+sonnet; was Unknown0D8 |
-| 3 | `PDAWasOpen` | `app/client/sclient.h:475` | agree qwen+sonnet; was Unknown0DC |
-| 3 | `AwaitingConfirmation` | `app/client/sclient.h:476` | agree qwen+sonnet; was Unknown0DD |
-| 3 | `TradeConfirmed` | `app/client/sclient.h:477` | agree qwen+sonnet; was Unknown0DE |
-| 3 | `Render_Backdrop` | `app/client/sclient.h:562` | agree qwen+sonnet; was Unknown_50D060 |
-| 3 | `Render_Overlays` | `app/client/sclient.h:566` | agree qwen+sonnet; was Unknown_50D520 |
-| 3 | `Profile_Enter_Parent` | `app/client/sclient.h:569` | agree qwen+sonnet; was Unknown_510420 |
-| 3 | `Render_Sea_Tint` | `app/client/sclient.h:575` | agree qwen+sonnet; was Unknown_510D40: neutral |
-| 3 | `Set_Debris_Density` | `app/client/sclient.h:592` | agree qwen+sonnet; was Unknown_513D20: neutral |
-| 3 | `Get_Debris_Density` | `app/client/sclient.h:593` | agree qwen+sonnet; was Unknown_513D50 |
-| 3 | `Get_Debris_Spacing` | `app/client/sclient.h:594` | agree qwen+sonnet; was Unknown_513D70 |
-| 3 | `Set_Debris_Spacing` | `app/client/sclient.h:595` | agree qwen+sonnet; was Unknown_513D90: neutral |
-| 3 | `Get_Debris_Size` | `app/client/sclient.h:596` | agree qwen+sonnet; was Unknown_513DC0 |
-| 3 | `Set_Debris_Size` | `app/client/sclient.h:597` | agree qwen+sonnet; was Unknown_513DE0: neutral |
-| 3 | `Get_Debris_Color` | `app/client/sclient.h:598` | agree qwen+sonnet; was Unknown_513E10: neutral |
-| 3 | `Set_Debris_Color` | `app/client/sclient.h:599` | agree qwen+sonnet; was Unknown_513E40: neutral |
-| 3 | `Get_Debris_Alpha` | `app/client/sclient.h:600` | agree qwen+sonnet; was Unknown_513E70 |
-| 3 | `Set_Debris_Alpha` | `app/client/sclient.h:601` | agree qwen+sonnet; was Unknown_513E90: neutral |
-| 3 | `Get_Debris_Min_Dist` | `app/client/sclient.h:602` | agree qwen+sonnet; was Unknown_513EC0 |
-| 3 | `Set_Debris_Min_Dist` | `app/client/sclient.h:603` | agree qwen+sonnet; was Unknown_513EE0: neutral |
-| 3 | `Get_Debris_Max_Dist` | `app/client/sclient.h:604` | agree qwen+sonnet; was Unknown_513F10 |
-| 3 | `On_View_Mode_Changed` | `app/client/sclient.h:610` | agree qwen+sonnet; was Unknown_514010: its G_ASSERT's / newmode's counterpart |
-| 3 | `Unknown_514480` | `app/client/sclient.h:612` | agree qwen+sonnet; was Unknown_5146A0 |
-| 3 | `GutterRadar` | `app/client/sclient.h:631` | agree qwen+sonnet; was Unknown84 |
-| 3 | `StarScene` | `app/client/sclient.h:635` | agree qwen+sonnet; was Unknown114 |
-| 3 | `BridgeScene` | `app/client/sclient.h:638` | agree qwen+sonnet; was Unknown120 |
-| 3 | `DazzleHandler` | `app/client/sclient.h:640` | agree qwen+sonnet; was Unknown128 |
-| 3 | `RenderStars` | `app/client/sclient.h:642` | agree qwen+sonnet; was Unknown130 |
-| 3 | `Debris` | `app/client/sclient.h:644` | agree qwen+sonnet; was Unknown138 |
-| 3 | `BridgeLights` | `app/client/sclient.h:648` | agree qwen+sonnet; was Unknown154 |
-| 3 | `Sector` | `app/client/sclient.h:657` | agree qwen+sonnet; was Unknown1C8 |
-| 3 | `BackInterface` | `app/client/sclient.h:662` | agree qwen+sonnet; was Unknown1DC |
-| 3 | `IsLoading` | `app/client/sclient.h:689` | agree qwen+sonnet; was Unknown68 |
-| 3 | `IsBlank` | `app/client/sclient.h:690` | agree qwen+sonnet; was Unknown69 |
-| 3 | `End_Movie` | `app/client/sclient.h:784` | agree qwen+sonnet; was Unknown_806AD0 |
-| 3 | `Load_From_Options` | `app/client/sclient.h:856` | agree qwen+sonnet; was Unknown_765010 |
-| 3 | `Unknown00` | `app/client/sclient.h:859` | agree qwen+sonnet; was Unknown_765E40: what the constructor writes; 0x765540: the colours back into the options' 'Color_*' entries ('/setcolor', '/resetcolor' 0x747FA0); 0x765BE0: the default colours ('/resetcolor'); 0x765E40: colour 'index' (0..23) set, each part clamped to 0..1 ('/setcolor', 22 calls) / what it does with them |
-| 3 | `Select_Self` | `app/client/sclient.h:905` | agree qwen+sonnet; was Unknown_744D80 |
-| 3 | `Is_In_Space` | `app/client/sclient.h:915` | agree qwen+sonnet; was Unknown_744B60 |
-| 3 | `IsInitializing` | `app/client/sclient.h:976` | agree qwen+sonnet; was Unknown1198 |
-| 3 | `StarbaseView` | `app/client/sclient.h:1017` | agree qwen+sonnet; was Unknown135C |
-| 3 | `DockTargetID` | `app/client/sclient.h:1033` | agree qwen+sonnet; was Unknown13AC |
-| 3 | `TractorTargetID` | `app/client/sclient.h:1035` | agree qwen+sonnet; was Unknown13B4 |
-| 3 | `TractorTargetID` | `app/client/sclient.h:1035` | agree: parameter of TractorTargetID |
-| 3 | `LandTargetID` | `app/client/sclient.h:1036` | agree qwen+sonnet; was Unknown13B8 |
+| 3 | `Load_From_Options` | `app/client/sclient.h:32` | agree qwen+sonnet; was Unknown_765010 |
+| 3 | `Unknown00` | `app/client/sclient.h:35` | agree qwen+sonnet; was Unknown_765E40: what the constructor writes; 0x765540: the colours back into the options' 'Color_*' entries ('/setcolor', '/resetcolor' 0x747FA0); 0x765BE0: the default colours ('/resetcolor'); 0x765E40: colour 'index' (0..23) set, each part clamped to 0..1 ('/setcolor', 22 calls) / what it does with them |
+| 3 | `Select_Self` | `app/client/sclient.h:81` | agree qwen+sonnet; was Unknown_744D80 |
+| 3 | `Is_In_Space` | `app/client/sclient.h:91` | agree qwen+sonnet; was Unknown_744B60 |
+| 3 | `IsInitializing` | `app/client/sclient.h:152` | agree qwen+sonnet; was Unknown1198 |
+| 3 | `StarbaseView` | `app/client/sclient.h:193` | agree qwen+sonnet; was Unknown135C |
+| 3 | `DockTargetID` | `app/client/sclient.h:209` | agree qwen+sonnet; was Unknown13AC |
+| 3 | `TractorTargetID` | `app/client/sclient.h:211` | agree qwen+sonnet; was Unknown13B4 |
+| 3 | `TractorTargetID` | `app/client/sclient.h:211` | agree: parameter of TractorTargetID |
+| 3 | `LandTargetID` | `app/client/sclient.h:212` | agree qwen+sonnet; was Unknown13B8 |
+| 3 | `Update_Browser` | `app/client/sclient_views.h:153` | agree qwen+sonnet; was Unknown_588870 |
+| 3 | `Set_Message_Text` | `app/client/sclient_views.h:167` | agree qwen+sonnet; was Unknown_588DC0: 0x588A70's |
+| 3 | `Queue_Message` | `app/client/sclient_views.h:168` | agree qwen+sonnet; was Unknown_589140: 0x588A70's |
+| 3 | `Get_Font_Name` | `app/client/sclient_views.h:169` | agree qwen+sonnet; was Unknown_589740: neutral |
+| 3 | `Pop_Message` | `app/client/sclient_views.h:170` | agree qwen+sonnet; was Unknown_5893F0 |
+| 3 | `ToolTip` | `app/client/sclient_views.h:269` | agree qwen+sonnet; was Unknown30 |
+| 3 | `ViewPlaneMin` | `app/client/sclient_views.h:271` | agree qwen+sonnet; was Unknown38 |
+| 3 | `ViewPlaneMax` | `app/client/sclient_views.h:272` | agree qwen+sonnet; was Unknown40 |
+| 3 | `Add_Effect` | `app/client/sclient_views.h:380` | agree qwen+sonnet; was Unknown_6E32E0: what Shake_Camera passes |
+| 3 | `CreditsEntry` | `app/client/sclient_views.h:451` | agree qwen+sonnet; was Unknown0B4 |
+| 3 | `Buttons` | `app/client/sclient_views.h:453` | agree qwen+sonnet; was Unknown0BC |
+| 3 | `CloseTimer` | `app/client/sclient_views.h:457` | agree qwen+sonnet; was Unknown0D8 |
+| 3 | `PDAWasOpen` | `app/client/sclient_views.h:458` | agree qwen+sonnet; was Unknown0DC |
+| 3 | `AwaitingConfirmation` | `app/client/sclient_views.h:459` | agree qwen+sonnet; was Unknown0DD |
+| 3 | `TradeConfirmed` | `app/client/sclient_views.h:460` | agree qwen+sonnet; was Unknown0DE |
+| 3 | `Render_Backdrop` | `app/client/sclient_views.h:545` | agree qwen+sonnet; was Unknown_50D060 |
+| 3 | `Render_Overlays` | `app/client/sclient_views.h:549` | agree qwen+sonnet; was Unknown_50D520 |
+| 3 | `Profile_Enter_Parent` | `app/client/sclient_views.h:552` | agree qwen+sonnet; was Unknown_510420 |
+| 3 | `Render_Sea_Tint` | `app/client/sclient_views.h:558` | agree qwen+sonnet; was Unknown_510D40: neutral |
+| 3 | `Set_Debris_Density` | `app/client/sclient_views.h:575` | agree qwen+sonnet; was Unknown_513D20: neutral |
+| 3 | `Get_Debris_Density` | `app/client/sclient_views.h:576` | agree qwen+sonnet; was Unknown_513D50 |
+| 3 | `Get_Debris_Spacing` | `app/client/sclient_views.h:577` | agree qwen+sonnet; was Unknown_513D70 |
+| 3 | `Set_Debris_Spacing` | `app/client/sclient_views.h:578` | agree qwen+sonnet; was Unknown_513D90: neutral |
+| 3 | `Get_Debris_Size` | `app/client/sclient_views.h:579` | agree qwen+sonnet; was Unknown_513DC0 |
+| 3 | `Set_Debris_Size` | `app/client/sclient_views.h:580` | agree qwen+sonnet; was Unknown_513DE0: neutral |
+| 3 | `Get_Debris_Color` | `app/client/sclient_views.h:581` | agree qwen+sonnet; was Unknown_513E10: neutral |
+| 3 | `Set_Debris_Color` | `app/client/sclient_views.h:582` | agree qwen+sonnet; was Unknown_513E40: neutral |
+| 3 | `Get_Debris_Alpha` | `app/client/sclient_views.h:583` | agree qwen+sonnet; was Unknown_513E70 |
+| 3 | `Set_Debris_Alpha` | `app/client/sclient_views.h:584` | agree qwen+sonnet; was Unknown_513E90: neutral |
+| 3 | `Get_Debris_Min_Dist` | `app/client/sclient_views.h:585` | agree qwen+sonnet; was Unknown_513EC0 |
+| 3 | `Set_Debris_Min_Dist` | `app/client/sclient_views.h:586` | agree qwen+sonnet; was Unknown_513EE0: neutral |
+| 3 | `Get_Debris_Max_Dist` | `app/client/sclient_views.h:587` | agree qwen+sonnet; was Unknown_513F10 |
+| 3 | `On_View_Mode_Changed` | `app/client/sclient_views.h:593` | agree qwen+sonnet; was Unknown_514010: its G_ASSERT's / newmode's counterpart |
+| 3 | `Unknown_514480` | `app/client/sclient_views.h:595` | agree qwen+sonnet; was Unknown_5146A0 |
+| 3 | `GutterRadar` | `app/client/sclient_views.h:614` | agree qwen+sonnet; was Unknown84 |
+| 3 | `StarScene` | `app/client/sclient_views.h:618` | agree qwen+sonnet; was Unknown114 |
+| 3 | `BridgeScene` | `app/client/sclient_views.h:621` | agree qwen+sonnet; was Unknown120 |
+| 3 | `DazzleHandler` | `app/client/sclient_views.h:623` | agree qwen+sonnet; was Unknown128 |
+| 3 | `RenderStars` | `app/client/sclient_views.h:625` | agree qwen+sonnet; was Unknown130 |
+| 3 | `Debris` | `app/client/sclient_views.h:627` | agree qwen+sonnet; was Unknown138 |
+| 3 | `BridgeLights` | `app/client/sclient_views.h:631` | agree qwen+sonnet; was Unknown154 |
+| 3 | `Sector` | `app/client/sclient_views.h:640` | agree qwen+sonnet; was Unknown1C8 |
+| 3 | `BackInterface` | `app/client/sclient_views.h:645` | agree qwen+sonnet; was Unknown1DC |
+| 3 | `IsLoading` | `app/client/sclient_views.h:672` | agree qwen+sonnet; was Unknown68 |
+| 3 | `IsBlank` | `app/client/sclient_views.h:673` | agree qwen+sonnet; was Unknown69 |
+| 3 | `End_Movie` | `app/client/scriptedmovie.h:84` | agree qwen+sonnet; was Unknown_806AD0 |
 | 3 | `Set_Text` | `app/client/scriptedmovieline.h:14` | agree qwen+sonnet; was Unknown_7FFCB0: what the loader 0x8099B0 passes |
 | 3 | `Cursor` | `app/client/scriptedmovieline.h:19` | agree qwen+sonnet; was Unknown08 |
 | 3 | `ShipEquipPipClass` | `app/client/ship_equip_pip.h:17` | agree qwen+sonnet: (2 d24) / class-from-file (D24) for app\Client\ship_equip_pip.cpp |
@@ -29590,9 +29573,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 3 | `Is_Screenshot_Modifier` | `app/client/tasks/tsk_login.cpp:187` | agree qwen+sonnet; was Is_0C: neutral (D10) |
 | 3 | `password` | `app/client/tasks/tsk_login.cpp:975` | agree qwen+sonnet |
 | 3 | `password` | `app/client/tasks/tsk_login.cpp:1215` | agree qwen+sonnet |
-| 3 | `MessageBoxClass` | `app/client/tasks/tsk_login.h:43` | agree qwen+sonnet; was CharacterViewUnknown34Class: neutral (D10): what CharacterViewClass +0x34 points to |
-| 3 | `Is_HTML` | `app/client/tasks/tsk_login.h:71` | agree qwen+sonnet: what it tests |
-| 3 | `Type` | `app/client/tasks/tsk_login.h:77` | agree qwen+sonnet; was Unknown18C |
 | 3 | `mode` | `app/client/tasks/tsk_login.h:95` | agree qwen+sonnet: MenuTask passes 1, or 9 (0x5FAE70 and not 0x5FAD50) |
 | 3 | `Get_Run_Interval` | `app/client/tasks/tsk_login.h:101` | agree qwen+sonnet; was Get_Interval |
 | 3 | `Set_Step` | `app/client/tasks/tsk_login.h:111` | agree qwen+sonnet: what it does |
@@ -29908,9 +29888,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 3 | `Close_Drop_Down` | `app/client/ui_combobox.h:72` | agree qwen+sonnet: describes what it does |
 | 3 | `Set_Label` | `app/client/ui_combobox.h:73` | agree qwen+sonnet: describes what it does / neutral |
 | 3 | `Has_Label` | `app/client/ui_combobox.h:74` | agree qwen+sonnet: describes what it does |
-| 3 | `Get_Item_Text` | `app/client/ui_combobox.h:79` | agree qwen+sonnet: describes what it does |
 | 3 | `Get_Selected_Text` | `app/client/ui_combobox.h:80` | agree qwen+sonnet: what it returns |
-| 3 | `Update_Text_Field` | `app/client/ui_combobox.h:81` | agree qwen+sonnet; was Show_Selected: describes what it does |
 | 3 | `Model` | `app/client/ui_combobox.h:85` | agree qwen+sonnet: what the constructors are given |
 | 3 | `Style` | `app/client/ui_combobox.h:86` | agree qwen+sonnet: neutral |
 | 3 | `WidthAnim` | `app/client/ui_combobox.h:88` | agree qwen+sonnet: what Init sets its frame from |
@@ -30215,7 +30193,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 3 | `SlotObjects` | `app/client/ui_inv.h:72` | agree qwen+sonnet; was Robjs: the FAIL_IF's 'robj', plural |
 | 3 | `UIInvStripOfClass` | `app/client/ui_inv.h:82` | agree qwen+sonnet: neutral (D10) |
 | 3 | `UIInvRobjStripClass` | `app/client/ui_inv.h:88` | agree qwen+sonnet: neutral (D10) |
-| 3 | `CloseButtonSize` | `app/client/ui_item_examination.cpp:12` | agree qwen+sonnet: what it sizes |
+| 3 | `CloseButtonSize` | `app/client/ui_item_examination.cpp:13` | agree qwen+sonnet: what it sizes |
 | 3 | `UI_CLOSED` | `app/client/ui_item_examination.h:39` | agree qwen+sonnet: the FAIL_IF's |
 | 3 | `Item` | `app/client/ui_item_examination.h:41` | agree qwen+sonnet: neutral (D10) |
 | 3 | `Keys` | `app/client/ui_item_examination.h:42` | agree qwen+sonnet: neutral (D10) |
@@ -32318,7 +32296,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 3 | `BackdropBaseAsset` | `app/packets/pkserverparameters.h:49` | agree qwen+sonnet: (2 gen) / the client's Print text 'BackdropBaseAsset=' |
 | 3 | `SectorNum` | `app/packets/pkserverparameters.h:50` | agree qwen+sonnet: (2 gen) / the client's Print text 'SectorNum=' |
 | 3 | `Get_Type` | `app/packets/pkserverready.h:30` | agree qwen+sonnet: what it returns (the opcode Build sends), as SuperLinePacketClass's |
-| 3 | `Sector_Type_To_String` | `app/packets/pksetclienttype.h:20` | agree qwen+sonnet; was Sector_Type_Name: what it returns |
 | 3 | `SetBBoxPacketClass` | `app/packets/pksetzband.h:38` | agree qwen+sonnet |
 | 3 | `SetBBoxPacketClass` | `app/packets/pksetzband.h:41` | agree qwen+sonnet: the stores (no caller left) |
 | 3 | `SkillIndex` | `app/packets/pkskill.h:34` | agree qwen+sonnet: (2 gen) / the client's Print text 'SkillIndex=' |
@@ -32331,7 +32308,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 3 | `SplinePacketClass` | `app/packets/pkspline.h:23` | agree qwen+sonnet: (2 gen) / the client's Print text 'Spline {' |
 | 3 | `SplinePacketClass` | `app/packets/pkspline.h:26` | agree qwen+sonnet |
 | 3 | `RoomType` | `app/packets/pkstarbase_avatar_change.h:34` | agree qwen+sonnet: (2 gen) / the client's Print text 'RoomType=' |
-| 3 | `Sector_Type_To_String` | `app/packets/pkstarbasetow.h:21` | agree qwen+sonnet; was Sector_Type_Name: what it returns |
 | 3 | `PlayerID` | `app/packets/pkstarbasetow.h:34` | agree qwen+sonnet: (2 gen) / the client's Print text 'PlayerID=' |
 | 3 | `ExitMode` | `app/packets/pkstarbasetow.h:53` | agree qwen+sonnet: (2 gen) / the client's Print text 'ExitMode=' |
 | 3 | `StarbaseID1` | `app/packets/pkstarbasetow.h:67` | agree qwen+sonnet: (2 gen) / the client's Print text 'StarbaseID1=' |
@@ -33354,7 +33330,7 @@ The thunk order: retail's decorated name hashes into its slot of LINK's thunk ta
 | Evidence | Names |
 |---|---|
 | assert | 112 |
-| kind not stated (old form) | 644 |
+| kind not stated (old form) | 646 |
 | rtti | 2 |
 | string | 296 |
 | thunk | 34 |
@@ -33449,7 +33425,7 @@ The thunk order: retail's decorated name hashes into its slot of LINK's thunk ta
 | probable | `AAE_NXZ` | `app/client/ui_group.h:113` |
 | probable | `Accept_Connections` | `app/common/connect.h:184` |
 | probable | `Activate` | `app/client/pdaint.h:53` |
-| probable | `Activate` | `app/client/sclient.h:454` |
+| probable | `Activate` | `app/client/sclient_views.h:437` |
 | probable | `Activate` | `app/client/ui_attrb_skills.h:23` |
 | probable | `Activate` | `app/client/ui_bio.h:20` |
 | probable | `Activate` | `app/client/ui_buff.h:21` |
@@ -33475,7 +33451,7 @@ The thunk order: retail's decorated name hashes into its slot of LINK's thunk ta
 | probable | `Add_Layer` | `app/client/gd_text_editor.h:38` |
 | probable | `Add_Layer` | `app/client/gd_uimesh.h:35` |
 | probable | `Add_Layer` | `app/client/gd_uimesh.h:48` |
-| probable | `Add_PIP_Scene` | `app/client/sclient.h:275` |
+| probable | `Add_PIP_Scene` | `app/client/sclient_views.h:258` |
 | probable | `Add_Pairs` | `app/shared/auxdata/delta.h:80` |
 | probable | `Add_Pairs` | `app/shared/auxdata/delta.h:124` |
 | probable | `Add_Pairs` | `app/shared/auxdata/delta_interpolator.h:29` |
@@ -33518,8 +33494,8 @@ The thunk order: retail's decorated name hashes into its slot of LINK's thunk ta
 | probable | `Check_Mailslot` | `app/shared/spln_db.h:148` |
 | probable | `Clear_Paths` | `app/client/starmap_pip.h:104` |
 | probable | `Clear_Projectors` | `app/shared/land.h:176` |
-| probable | `Connect` | `app/client/client.h:144` |
 | probable | `Connect` | `app/client/client.h:145` |
+| probable | `Connect` | `app/client/client.h:146` |
 | probable | `Create` | `app/shared/lookup_table.h:105` |
 | probable | `Create_Definition` | `app/shared/definition_manager.h:102` |
 | probable | `Create_Definition` | `app/shared/ini_manager.h:35` |
@@ -33546,7 +33522,7 @@ The thunk order: retail's decorated name hashes into its slot of LINK's thunk ta
 | probable | `DynamicWindowElementGadgetClass` | `app/client/gd_dynamicelement.h:28` |
 | probable | `DynamicWindowElementGadgetClass` | `app/client/gd_dynamicelement.h:29` |
 | probable | `Emit_Group_Event` | `app/client/ui_group.h:117` |
-| probable | `Enable_Buttons` | `app/client/sclient.h:461` |
+| probable | `Enable_Buttons` | `app/client/sclient_views.h:444` |
 | probable | `Enable_Buttons` | `app/client/ui_avsel.h:35` |
 | probable | `Enable_Buttons` | `app/client/ui_class.h:34` |
 | probable | `Enable_Buttons` | `app/client/ui_login.h:30` |
@@ -33573,12 +33549,12 @@ The thunk order: retail's decorated name hashes into its slot of LINK's thunk ta
 | probable | `GameActionValidity` | `app/common/game_action_validity.h:16` |
 | probable | `GameActionValidity` | `app/common/game_action_validity.h:21` |
 | probable | `GameActionValidity::~GameActionValidity` | `app/common/game_action_validity.cpp:51` |
-| probable | `Get_Avatar_Object` | `app/client/sclient.h:944` |
+| probable | `Get_Avatar_Object` | `app/client/sclient.h:120` |
 | probable | `Get_Bone_Transform` | `app/client/ui_mesh.h:46` |
 | probable | `Get_Bone_Transform` | `app/client/ui_mesh.h:47` |
-| probable | `Get_Current_Desired_Rotation` | `app/client/co.h:85` |
+| probable | `Get_Current_Desired_Rotation` | `app/client/co.h:299` |
 | probable | `Get_Current_Desired_Rotation` | `app/client/postate.h:81` |
-| probable | `Get_Debris_Mode` | `app/client/sclient.h:591` |
+| probable | `Get_Debris_Mode` | `app/client/sclient_views.h:574` |
 | probable | `Get_Description` | `app/client/personality.h:43` |
 | probable | `Get_Duration` | `app/shared/rs_track.h:45` |
 | probable | `Get_Elasticity` | `app/shared/dynamic_obj.h:69` |
@@ -33595,12 +33571,12 @@ The thunk order: retail's decorated name hashes into its slot of LINK's thunk ta
 | probable | `Get_First_Name` | `app/shared/spln_db.h:145` |
 | probable | `Get_Flags` | `app/shared/rs_track.h:46` |
 | probable | `Get_Focus_Task` | `app/kernel/kernel.h:106` |
-| probable | `Get_Guild_Name` | `app/client/client.h:151` |
-| probable | `Get_Guild_Name` | `app/client/co.h:183` |
-| probable | `Get_Guild_Rank` | `app/client/client.h:152` |
-| probable | `Get_Guild_Rank` | `app/client/co.h:184` |
-| probable | `Get_Guild_Rank_Name` | `app/client/client.h:153` |
-| probable | `Get_Guild_Rank_Name` | `app/client/co.h:242` |
+| probable | `Get_Guild_Name` | `app/client/client.h:152` |
+| probable | `Get_Guild_Name` | `app/client/co.h:153` |
+| probable | `Get_Guild_Rank` | `app/client/client.h:153` |
+| probable | `Get_Guild_Rank` | `app/client/co.h:154` |
+| probable | `Get_Guild_Rank_Name` | `app/client/client.h:154` |
+| probable | `Get_Guild_Rank_Name` | `app/client/co.h:212` |
 | probable | `Get_ID` | `app/client/gadget.h:105` |
 | probable | `Get_ID` | `app/shared/rs_track.h:37` |
 | probable | `Get_Link` | `app/shared/rs_track.h:43` |
@@ -33610,8 +33586,8 @@ The thunk order: retail's decorated name hashes into its slot of LINK's thunk ta
 | probable | `Get_Milliseconds` | `app/shared/auxdata/unknown_root_time.h:9` |
 | probable | `Get_Next` | `app/shared/rs_track.h:42` |
 | probable | `Get_Next_Name` | `app/shared/spln_db.h:146` |
-| probable | `Get_Orbital_Clip_Planes` | `app/client/sclient.h:559` |
-| probable | `Get_Orbital_Clip_Planes` | `app/client/sclient.h:773` |
+| probable | `Get_Orbital_Clip_Planes` | `app/client/sclient_views.h:542` |
+| probable | `Get_Orbital_Clip_Planes` | `app/client/scriptedmovie.h:73` |
 | probable | `Get_Render_State` | `app/shared/rs_track.h:50` |
 | probable | `Get_Render_State` | `app/shared/rs_track.h:51` |
 | probable | `Get_Response` | `app/client/ui_avatar_dialog.h:48` |
@@ -33629,7 +33605,7 @@ The thunk order: retail's decorated name hashes into its slot of LINK's thunk ta
 | probable | `Get_State` | `app/client/extrap.h:289` |
 | probable | `Get_Sub_Object` | `app/shared/rs_track.h:226` |
 | probable | `Get_Target` | `app/shared/gclass.h:82` |
-| probable | `Get_Target_Object` | `app/client/sclient.h:546` |
+| probable | `Get_Target_Object` | `app/client/sclient_views.h:529` |
 | probable | `Get_Type` | `app/client/co_subtypes.h:35` |
 | probable | `Get_Type` | `app/shared/dynamic_obj.h:40` |
 | probable | `Get_Type` | `app/shared/kv_list_core.h:43` |
@@ -33647,7 +33623,7 @@ The thunk order: retail's decorated name hashes into its slot of LINK's thunk ta
 | probable | `Init` | `app/client/nlp.h:54` |
 | probable | `Intersect_Sphere_Quick` | `app/shared/rs_track.h:253` |
 | probable | `Is_Active` | `app/client/map_pip.h:60` |
-| probable | `Is_Client_Side` | `app/client/co.h:90` |
+| probable | `Is_Client_Side` | `app/client/co.h:304` |
 | probable | `Is_Client_Side` | `app/client/postate.h:215` |
 | probable | `Is_Client_Side` | `app/client/postate.h:239` |
 | probable | `Is_Client_Side` | `app/client/postate.h:262` |
@@ -33656,17 +33632,17 @@ The thunk order: retail's decorated name hashes into its slot of LINK's thunk ta
 | probable | `Is_Error` | `app/shared/expr/expr_lexer_impl.h:32` |
 | probable | `Is_Error` | `app/shared/expr/expr_math_lexer.h:42` |
 | probable | `Is_Focused_Task` | `app/kernel/kernel.h:105` |
-| probable | `Is_Group_Leader` | `app/client/sclient.h:935` |
+| probable | `Is_Group_Leader` | `app/client/sclient.h:111` |
 | probable | `Is_Group_Leader` | `app/client/ui_group.h:118` |
-| probable | `Is_Guilded` | `app/client/client.h:150` |
-| probable | `Is_Harvestable` | `app/client/co.h:238` |
-| probable | `Is_In_Group` | `app/client/sclient.h:934` |
-| probable | `Is_In_PVP` | `app/client/co.h:205` |
-| probable | `Is_Incapacitated` | `app/client/sclient.h:974` |
-| probable | `Is_PVP_Attackable` | `app/client/sclient.h:936` |
+| probable | `Is_Guilded` | `app/client/client.h:151` |
+| probable | `Is_Harvestable` | `app/client/co.h:208` |
+| probable | `Is_In_Group` | `app/client/sclient.h:110` |
+| probable | `Is_In_PVP` | `app/client/co.h:175` |
+| probable | `Is_Incapacitated` | `app/client/sclient.h:150` |
+| probable | `Is_PVP_Attackable` | `app/client/sclient.h:112` |
 | probable | `Is_Render_State_Activated` | `app/shared/rs_track.h:292` |
-| probable | `Is_Ship` | `app/client/co.h:211` |
-| probable | `Is_Targetable` | `app/client/co.h:210` |
+| probable | `Is_Ship` | `app/client/co.h:181` |
+| probable | `Is_Targetable` | `app/client/co.h:180` |
 | probable | `ItemTimerGauge` | `app/client/item_timer_gauge.h:22` |
 | probable | `ItemTimerGauge` | `app/client/item_timer_gauge.h:26` |
 | probable | `ItemTimerGauge::~ItemTimerGauge` | `app/client/item_timer_gauge.cpp:82` |
@@ -33745,13 +33721,13 @@ The thunk order: retail's decorated name hashes into its slot of LINK's thunk ta
 | probable | `Remove_Layer` | `app/client/gd_uimesh.h:36` |
 | probable | `Remove_Layer` | `app/client/gd_uimesh.h:49` |
 | probable | `Remove_Narrator` | `app/client/charview.h:117` |
-| probable | `Remove_PIP_Scene` | `app/client/sclient.h:276` |
+| probable | `Remove_PIP_Scene` | `app/client/sclient_views.h:259` |
 | probable | `Remove_Player` | `app/client/ui_friends.h:50` |
 | probable | `Remove_Player` | `app/client/ui_playeropt.h:45` |
 | probable | `Remove_Player` | `app/client/ui_radio_admin.h:39` |
 | probable | `Remove_Sub_Object` | `app/client/slot_data_render.h:67` |
 | probable | `Remove_Sub_Object` | `app/shared/rs_track.h:296` |
-| probable | `Render` | `app/client/sclient.h:891` |
+| probable | `Render` | `app/client/sclient.h:67` |
 | probable | `RenderStateBoneClass` | `app/shared/rs_track.h:127` |
 | probable | `RenderStateBoneClass` | `app/shared/rs_track.h:128` |
 | probable | `RenderStateEffectPassClass` | `app/shared/rs_track.h:149` |
@@ -33761,8 +33737,8 @@ The thunk order: retail's decorated name hashes into its slot of LINK's thunk ta
 | probable | `RenderStateLinkClass` | `app/shared/unknown_45a090.h:17` |
 | probable | `RenderStateListClass` | `app/shared/rs_track.h:30` |
 | probable | `RenderStateRenderObjClass` | `app/shared/rs_track.h:99` |
-| probable | `Render_Main_Scene` | `app/client/sclient.h:564` |
-| probable | `Render_Stars` | `app/client/sclient.h:563` |
+| probable | `Render_Main_Scene` | `app/client/sclient_views.h:547` |
+| probable | `Render_Stars` | `app/client/sclient_views.h:546` |
 | probable | `Restore_Shortcuts` | `app/client/ui_scut_gadgets.h:51` |
 | probable | `Reverse_Tick` | `app/client/extrap.h:98` |
 | probable | `SafePtrBase` | `app/shared/safe_ptr.h:15` |
@@ -33779,7 +33755,7 @@ The thunk order: retail's decorated name hashes into its slot of LINK's thunk ta
 | probable | `Set_Current_Color` | `app/client/ui_shipcust.h:104` |
 | probable | `Set_Current_Transform` | `app/client/postate.h:245` |
 | probable | `Set_Cursor_Position` | `app/common/stredit.h:39` |
-| probable | `Set_Debris_Mode` | `app/client/sclient.h:590` |
+| probable | `Set_Debris_Mode` | `app/client/sclient_views.h:573` |
 | probable | `Set_Emissive` | `app/client/gd_robj.h:56` |
 | probable | `Set_Emissive` | `app/client/gd_robj.h:57` |
 | probable | `Set_Emissive` | `app/client/ui_mesh.h:37` |
@@ -33801,7 +33777,7 @@ The thunk order: retail's decorated name hashes into its slot of LINK's thunk ta
 | probable | `Set_Link` | `app/shared/unknown_45a090.h:20` |
 | probable | `Set_Mapper` | `app/shared/rs_track.h:157` |
 | probable | `Set_Mask` | `app/client/slot_data_render.h:58` |
-| probable | `Set_Old_State` | `app/client/co.h:88` |
+| probable | `Set_Old_State` | `app/client/co.h:302` |
 | probable | `Set_Old_State` | `app/client/postate.h:214` |
 | probable | `Set_Old_State` | `app/client/postate.h:238` |
 | probable | `Set_Old_State` | `app/client/postate.h:304` |
@@ -33840,7 +33816,7 @@ The thunk order: retail's decorated name hashes into its slot of LINK's thunk ta
 | probable | `Stop_Flashing` | `app/client/gadget.h:125` |
 | probable | `Stop_Music` | `app/client/charview.h:130` |
 | probable | `Stop_Speech` | `app/client/charview.h:146` |
-| probable | `Stop_Warp_Effects` | `app/client/co.h:249` |
+| probable | `Stop_Warp_Effects` | `app/client/co.h:219` |
 | probable | `Strip_Spaces` | `app/client/ui_registration.h:218` |
 | probable | `TagSet` | `app/client/html/unknown_htmlattrib.h:12` |
 | probable | `TagSet` | `app/client/html/unknown_htmlattrib.h:15` |
@@ -33848,7 +33824,7 @@ The thunk order: retail's decorated name hashes into its slot of LINK's thunk ta
 | probable | `TagSet::TagSet` | `app/client/html/unknown_htmlattrib.cpp:16` |
 | probable | `TagSet::~TagSet` | `app/client/html/unknown_htmlattrib.cpp:20` |
 | probable | `Turn_Left` | `app/client/avatar.h:126` |
-| probable | `Turn_Off_Fog` | `app/client/sclient.h:798` |
+| probable | `Turn_Off_Fog` | `app/client/scriptedmovie.h:98` |
 | probable | `Turn_Right` | `app/client/avatar.h:125` |
 | probable | `Update` | `app/audio/ambientsoundmanager.h:75` |
 | probable | `Update` | `app/client/gd_text_editor.h:46` |
@@ -33870,7 +33846,7 @@ The thunk order: retail's decorated name hashes into its slot of LINK's thunk ta
 | probable | `Update_Highlights` | `app/client/ui_playeropt.h:37` |
 | probable | `Update_Name_Decal` | `app/client/shiputils.cpp:471` |
 | probable | `Update_Name_Decal` | `app/client/shiputils.h:27` |
-| probable | `Update_Radar` | `app/client/sclient.h:581` |
+| probable | `Update_Radar` | `app/client/sclient_views.h:564` |
 | probable | `Update_Selection` | `app/client/ui_avsel.h:34` |
 | probable | `Update_Slider` | `app/client/chat_window.h:76` |
 | probable | `Update_Target_Button` | `app/client/ui_playeropt.h:46` |
@@ -33909,15 +33885,15 @@ The thunk order: retail's decorated name hashes into its slot of LINK's thunk ta
 | probable | `update` | `app/client/camctrl_tractor.h:20` |
 | probable | `x492200` | `app/shared/proj_man.h:133` |
 | probable | `x4D5F10` | `app/shared/attrib_dir.h:287` |
-| probable | `x588A70` | `app/client/sclient.h:188` |
+| probable | `x588A70` | `app/client/sclient_views.h:171` |
 | probable | `x668EC0` | `app/client/gd_galaxy_map.h:28` |
 | probable | `x66ADA0` | `app/client/gd_pip_scene.h:31` |
 | probable | `x6E0AC0` | `app/client/linebox.h:45` |
 | probable | `x7E7EF0` | `app/client/unknown_7e7e00.h:28` |
-| probable (ClientClass 0x728300 hits too) | `Is_Guilded` | `app/client/co.h:182` |
+| probable (ClientClass 0x728300 hits too) | `Is_Guilded` | `app/client/co.h:152` |
 | probable (sigpass 2026-12-05) | `BuffInterface` | `app/client/ui_buff.h:19` |
 | probable (sigpass 2026-12-05) | `CockpitInterface` | `app/client/ui_cpit.h:89` |
-| probable (sigpass 2026-12-05) | `DialogBoxInterface` | `app/client/sclient.h:167` |
+| probable (sigpass 2026-12-05) | `DialogBoxInterface` | `app/client/sclient_views.h:150` |
 | probable (sigpass 2026-12-05) | `Get_Message` | `app/client/ui_petition_entry.h:40` |
 | probable (sigpass 2026-12-05) | `Get_Size` | `app/shared/chat_edit_stream.h:28` |
 | probable (sigpass 2026-12-05) | `Get_Size` | `app/shared/chat_edit_stream.h:48` |

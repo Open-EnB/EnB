@@ -1851,7 +1851,7 @@ void ClientObjectClass::Unknown_6FD310()
 				int size = Pools[pool].Size;
 				for (int slot = 0; slot < size; slot++) {
 					if (pool_changed[slot]) {
-						const ProjectedDecalClass &decal = array->Get_Value(slot);
+						const ProjectedDecalClass &decal = array->Get_Value(slot);	// NAME 2 builder
 						if (decal.ProjDecalAssetID >= 0) {
 							Generator_PoolID = pool;
 							Generator_SlotID = slot;
