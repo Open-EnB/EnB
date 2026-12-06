@@ -46,7 +46,7 @@ inline char *Unknown_Hex_String(char *buf, int size, const unsigned char *data, 
 
 // leaf vtable 0xB00A00's value type is wwmath's Vector3: its slot +0x00 0x703D50 builds KVPairTemplateClass<Vector3> (vtable 0xAEB484, kv_encoder.cpp's) with the accessor 0xB01B2C, whose Set 0x705FD0 compares with fld / fcomp (Vector3's operator!=)
 #include "vector3.h"
-inline const char *Type_Name(const Vector3 &) { return "Vector3"; }	// KVPairTemplateClass<Vector3>::Get_Type_Name 0x4B24F0  // NAME 2 builder: the pairs' type-name overload
+// (Vector3's Type_Name: strconv_lib.h, beside its converters)
 // its writer and reader are strconv_lib.h's (strconv_lib.cpp 0x4A3750 Value_To_String,
 // 0x4A3810 String_To_Value)
 
