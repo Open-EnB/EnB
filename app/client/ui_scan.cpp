@@ -1,4 +1,4 @@
-#define __DURATION_SUM	// Earth & Beyond client (reconstruction): app\client\ui_scan.cpp, the cockpit's scanner (per the client's asserts)
+// Earth & Beyond client (reconstruction): app\client\ui_scan.cpp, the cockpit's scanner (per the client's asserts)
 #include "..\shared\auxdata\permstr.h"	// PermStringInit: the client's CRT stretch opens with it
 #include <string.h>
 #include <string>
@@ -1096,7 +1096,7 @@ void UIScanThreatClass::Set_Sort_Level(int sort_level)
 **
 **	N17 (run 2026-12-05): the clock layer 0x60E6A0 needs is ClientClass::Get_Time (client.h), the accessor the main
 **	view's Update 0x50F1B0 sums the server offset onto: the file-static Scan_Clock (a D302 device) is gone. client.h
-**	declares it under __DURATION_SUM (defined on this file's line 1, as mainview.cpp's line 2: aux_roots.cpp's pad).
+**	declares it for every file (the __DURATION_SUM guard once defined on this file's line 1 is gone: H2, run 2026-12-06).
 **
 **	TL3 (2026-11-08): 0x60FEE0 (the threat's clear-and-hide; exact) after 0x60F1A0 under the same auto_inline(off), its
 **	G_ASSERT on l.1055; its body after the assert is TL2's inline Unknown_Clear, then +0x14's Change_Text('') / Set_Hidden(1)

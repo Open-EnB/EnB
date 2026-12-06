@@ -1,5 +1,5 @@
 #include "..\shared\auxdata\permstr.h"	// Earth & Beyond client (reconstruction): app\client\mainview.cpp (the client's __FILE__). Notes at the end of the file.
-#define __DURATION_SUM
+
 #include <string>
 #include <vector>
 #include "sclient.h"
@@ -2394,8 +2394,8 @@ void MainViewClass::Unknown_18(bool arg)
 **	BG7 (run 2026-11-19), Update 0x50F1B0 (0.37 -> 0.87, frame 0xCC as the client's): DurationClass::operator+
 **	0x514B00 is out of line because the clock sits two inline layers deep (Unknown_Time -> Get_Server_Time; one
 **	layer, a client.h accessor, an operator+ over operator+=, a member template or auto_inline all inline it);
-**	duration.h declares it only under __DURATION_SUM (money.h's guard, defined on this file's line 2, <stdio.h> moved
-**	below: aux_roots.cpp's pad). The light offset is rotated by a Matrix3D(dir, side, up, 0) (the client's 48-byte
+**	duration.h declares it for every file (its __DURATION_SUM guard, once defined on this file's line 2 for
+**	aux_roots.cpp's pad, is gone: H2, run 2026-12-06). The light offset is rotated by a Matrix3D(dir, side, up, 0) (the client's 48-byte
 **	slot at the frame's top, row 2 spilled at -0x1C, pos dead) after crosses written through Cross_Product(a, b, &r);
 **	the fill colour is a Vector4 copy (Length2, scaled as a Vector3); one vector carries the spot direction and the
 **	diffuse at the end; every flag read goes through Get_Client() (eax / cl as the client, +0.05). Then 0.95: the sky
