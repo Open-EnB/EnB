@@ -142,7 +142,7 @@ enum ObjectTypeEnum	// NAME 2 builder: what it lists
 	OBJECT_TYPE_STARBASE = 12,	// NAME 2 builder: 'g_sbase.tga'
 	OBJECT_TYPE_UNKNOWN_13 = 13,	// NAME 1 neutral: the value 0x6F5BB0 tests
 	OBJECT_TYPE_UNKNOWN_14 = 14,	// NAME 1 neutral: the value 0x6F5BD0 tests
-	OBJECT_TYPE_UNKNOWN_15 = 15,	// NAME 1 neutral: the value 0x6F5BF0 tests
+	OBJECT_TYPE_PLANET_UNIT = 15,	// NAME 2 builder: its test Is_Planet_Unit (0x6F5BF0)
 	OBJECT_TYPE_UNKNOWN_16 = 16,	// NAME 1 neutral: the value 0x6F5C20 tests
 	OBJECT_TYPE_UNKNOWN_17 = 17,	// NAME 1 neutral: the value 0x6F5C50 tests
 	OBJECT_TYPE_PLANET_ORE = 18,	// NAME 2 builder: its test Is_Planet_Ore (0x6F5C80)
@@ -234,7 +234,7 @@ public:
 	bool Is_Starbase();	// NAME 5 thunk probable; was Unknown_6F5B90: the name was picked from the type's icon or aux root, chance 0.0002
 	bool Unknown_6F5BB0();
 	bool Unknown_6F5BD0();
-	private: bool Is_In_Space(); public:	// NAME 5 thunk probable: binary.md 5.11; in doubt: it tests the types 15 to 24, which fits the name badly
+	bool Is_Planet_Unit();	// NAME 5 thunk probable; was Is_In_Space (private; the same hash bucket): the parent of the planet unit tests below (types 15..24), as the client's 'GameEditorPlanetUnitTypes'
 	bool Unknown_6F5C20();
 	bool Unknown_6F5C50();
 	bool Is_Planet_Ore();	// NAME 5 thunk probable; was Unknown_6F5C80: one of five hits in the tree of types 15..24, the words from 'Create_Planet_Rover', 'GameEditorPlanetUnitTypes'

@@ -1094,9 +1094,9 @@ bool ClientObjectClass::Unknown_6F5BB0() { if (Type == OBJECT_TYPE_UNKNOWN_13) r
 bool ClientObjectClass::Unknown_6F5BD0() { if (Type == OBJECT_TYPE_UNKNOWN_14) return(true); return(false); }  // NAME 1 neutral: a type test
 
 // 0x6F5BF0
-bool ClientObjectClass::Is_In_Space()
+bool ClientObjectClass::Is_Planet_Unit()
 {
-	if (Type >= OBJECT_TYPE_UNKNOWN_15 && Type <= OBJECT_TYPE_PLANET_STRUCTURE) {
+	if (Type >= OBJECT_TYPE_PLANET_UNIT && Type <= OBJECT_TYPE_PLANET_STRUCTURE) {
 		return(true);
 	}
 	return(false);

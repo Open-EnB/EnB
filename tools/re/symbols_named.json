@@ -10217,16 +10217,16 @@
  },
  {
   "address": "0x6F5BF0",
-  "symbol": "?Is_In_Space@ClientObjectClass@@AAE_NXZ",
-  "evidence": "thunk order probable (n2m1 single, slot 0x403D69, D290 (b) checks passed); R6 2026-11-28, symbols_named replaces row for the source rename",
-  "replaces": "?Unknown_6F5BF0@ClientObjectClass@@QAE_NXZ",
+  "symbol": "?Is_Planet_Unit@ClientObjectClass@@QAE_NXZ",
+  "evidence": "thunk order probable (builder IN 2026-12-06: the name lands in the slot's window); symbols_named replaces row for the source rename",
+  "replaces": "?Is_In_Space@ClientObjectClass@@AAE_NXZ",
   "kind": "function"
  },
  {
   "address": "0x403D69",
-  "symbol": "j_?Is_In_Space@ClientObjectClass@@AAE_NXZ",
-  "evidence": "thunk order probable (n2m1 single, slot 0x403D69, D290 (b) checks passed); R6 2026-11-28, symbols_named replaces row for the source rename",
-  "replaces": "j_?Unknown_6F5BF0@ClientObjectClass@@QAE_NXZ",
+  "symbol": "j_?Is_Planet_Unit@ClientObjectClass@@QAE_NXZ",
+  "evidence": "thunk order probable (builder IN 2026-12-06: the name lands in the slot's window); symbols_named replaces row for the source rename",
+  "replaces": "j_?Is_In_Space@ClientObjectClass@@AAE_NXZ",
   "kind": "thunk"
  },
  {
@@ -37591,5 +37591,201 @@
   "symbol": "??0?$pair@VVector3@@V1@@std@@QAE@ABVVector3@@0@Z",
   "evidence": "the gutter's two colours are a std::pair<Vector3, Vector3>: its constructors 0x70CDF0 / 0x70CE10 stand among the object's template instances (builder FN, run 2026-12-06)",
   "replaces": "??0GutterColorStruct@@QAE@ABVVector3@@0@Z"
+ },
+ {
+  "address": "0x6F5A60",
+  "symbol": "?Is_Planet@ClientObjectClass@@QAE_NXZ",
+  "evidence": "thunk order probable (builder IN 2026-12-06: the name lands in the slot's window); symbols_named replaces row for the source rename",
+  "replaces": "?Unknown_6F5A60@ClientObjectClass@@QAE_NXZ",
+  "kind": "function"
+ },
+ {
+  "address": "0x416FC7",
+  "symbol": "j_?Is_Planet@ClientObjectClass@@QAE_NXZ",
+  "evidence": "thunk order probable (builder IN 2026-12-06: the name lands in the slot's window); symbols_named replaces row for the source rename",
+  "replaces": "j_?Unknown_6F5A60@ClientObjectClass@@QAE_NXZ",
+  "kind": "thunk"
+ },
+ {
+  "address": "0x6F5B10",
+  "symbol": "?Is_Light@ClientObjectClass@@QAE_NXZ",
+  "evidence": "thunk order probable (builder IN 2026-12-06: the name lands in the slot's window); symbols_named replaces row for the source rename",
+  "replaces": "?Unknown_6F5B10@ClientObjectClass@@QAE_NXZ",
+  "kind": "function"
+ },
+ {
+  "address": "0x413F2A",
+  "symbol": "j_?Is_Light@ClientObjectClass@@QAE_NXZ",
+  "evidence": "thunk order probable (builder IN 2026-12-06: the name lands in the slot's window); symbols_named replaces row for the source rename",
+  "replaces": "j_?Unknown_6F5B10@ClientObjectClass@@QAE_NXZ",
+  "kind": "thunk"
+ },
+ {
+  "address": "0x6F5B30",
+  "symbol": "?Is_Missile@ClientObjectClass@@QAE_NXZ",
+  "evidence": "thunk order probable (builder IN 2026-12-06: the name lands in the slot's window); symbols_named replaces row for the source rename",
+  "replaces": "?Unknown_6F5B30@ClientObjectClass@@QAE_NXZ",
+  "kind": "function"
+ },
+ {
+  "address": "0x4034F9",
+  "symbol": "j_?Is_Missile@ClientObjectClass@@QAE_NXZ",
+  "evidence": "thunk order probable (builder IN 2026-12-06: the name lands in the slot's window); symbols_named replaces row for the source rename",
+  "replaces": "j_?Unknown_6F5B30@ClientObjectClass@@QAE_NXZ",
+  "kind": "thunk"
+ },
+ {
+  "address": "0x6F5B50",
+  "symbol": "?Is_Nebula@ClientObjectClass@@QAE_NXZ",
+  "evidence": "thunk order probable (builder IN 2026-12-06: the name lands in the slot's window); symbols_named replaces row for the source rename",
+  "replaces": "?Unknown_6F5B50@ClientObjectClass@@QAE_NXZ",
+  "kind": "function"
+ },
+ {
+  "address": "0x4194C0",
+  "symbol": "j_?Is_Nebula@ClientObjectClass@@QAE_NXZ",
+  "evidence": "thunk order probable (builder IN 2026-12-06: the name lands in the slot's window); symbols_named replaces row for the source rename",
+  "replaces": "j_?Unknown_6F5B50@ClientObjectClass@@QAE_NXZ",
+  "kind": "thunk"
+ },
+ {
+  "address": "0x6F5B90",
+  "symbol": "?Is_Starbase@ClientObjectClass@@QAE_NXZ",
+  "evidence": "thunk order probable (builder IN 2026-12-06: the name lands in the slot's window); symbols_named replaces row for the source rename",
+  "replaces": "?Unknown_6F5B90@ClientObjectClass@@QAE_NXZ",
+  "kind": "function"
+ },
+ {
+  "address": "0x40C92D",
+  "symbol": "j_?Is_Starbase@ClientObjectClass@@QAE_NXZ",
+  "evidence": "thunk order probable (builder IN 2026-12-06: the name lands in the slot's window); symbols_named replaces row for the source rename",
+  "replaces": "j_?Unknown_6F5B90@ClientObjectClass@@QAE_NXZ",
+  "kind": "thunk"
+ },
+ {
+  "address": "0x6F5DE0",
+  "symbol": "?Is_Decoration@ClientObjectClass@@QAE_NXZ",
+  "evidence": "thunk order probable (builder IN 2026-12-06: the name lands in the slot's window); symbols_named replaces row for the source rename",
+  "replaces": "?Unknown_6F5DE0@ClientObjectClass@@QAEHXZ",
+  "kind": "function"
+ },
+ {
+  "address": "0x408341",
+  "symbol": "j_?Is_Decoration@ClientObjectClass@@QAE_NXZ",
+  "evidence": "thunk order probable (builder IN 2026-12-06: the name lands in the slot's window); symbols_named replaces row for the source rename",
+  "replaces": "j_?Unknown_6F5DE0@ClientObjectClass@@QAEHXZ",
+  "kind": "thunk"
+ },
+ {
+  "address": "0x6F5E00",
+  "symbol": "?Is_Manufacturing_Lab@ClientObjectClass@@QBE_NXZ",
+  "evidence": "thunk order probable (builder IN 2026-12-06: the name lands in the slot's window); symbols_named replaces row for the source rename",
+  "replaces": "?Unknown_6F5E00@ClientObjectClass@@QAEHXZ",
+  "kind": "function"
+ },
+ {
+  "address": "0x404DE5",
+  "symbol": "j_?Is_Manufacturing_Lab@ClientObjectClass@@QBE_NXZ",
+  "evidence": "thunk order probable (builder IN 2026-12-06: the name lands in the slot's window); symbols_named replaces row for the source rename",
+  "replaces": "j_?Unknown_6F5E00@ClientObjectClass@@QAEHXZ",
+  "kind": "thunk"
+ },
+ {
+  "address": "0x6F5DC0",
+  "symbol": "?Is_Turret@ClientObjectClass@@QAE_NXZ",
+  "evidence": "thunk order probable (builder IN 2026-12-06: the name lands in the slot's window); symbols_named replaces row for the source rename",
+  "replaces": "?Unknown_6F5DC0@ClientObjectClass@@QAE_NXZ",
+  "kind": "function"
+ },
+ {
+  "address": "0x4159D3",
+  "symbol": "j_?Is_Turret@ClientObjectClass@@QAE_NXZ",
+  "evidence": "thunk order probable (builder IN 2026-12-06: the name lands in the slot's window); symbols_named replaces row for the source rename",
+  "replaces": "j_?Unknown_6F5DC0@ClientObjectClass@@QAE_NXZ",
+  "kind": "thunk"
+ },
+ {
+  "address": "0x6F5D90",
+  "symbol": "?Is_Attachment@ClientObjectClass@@QAE_NXZ",
+  "evidence": "thunk order probable (builder IN 2026-12-06: the name lands in the slot's window); symbols_named replaces row for the source rename",
+  "replaces": "?Unknown_6F5D90@ClientObjectClass@@QAE_NXZ",
+  "kind": "function"
+ },
+ {
+  "address": "0x40E42B",
+  "symbol": "j_?Is_Attachment@ClientObjectClass@@QAE_NXZ",
+  "evidence": "thunk order probable (builder IN 2026-12-06: the name lands in the slot's window); symbols_named replaces row for the source rename",
+  "replaces": "j_?Unknown_6F5D90@ClientObjectClass@@QAE_NXZ",
+  "kind": "thunk"
+ },
+ {
+  "address": "0x6F5C80",
+  "symbol": "?Is_Planet_Ore@ClientObjectClass@@QAE_NXZ",
+  "evidence": "thunk order probable (builder IN 2026-12-06: the name lands in the slot's window); symbols_named replaces row for the source rename",
+  "replaces": "?Unknown_6F5C80@ClientObjectClass@@QAE_NXZ",
+  "kind": "function"
+ },
+ {
+  "address": "0x402D83",
+  "symbol": "j_?Is_Planet_Ore@ClientObjectClass@@QAE_NXZ",
+  "evidence": "thunk order probable (builder IN 2026-12-06: the name lands in the slot's window); symbols_named replaces row for the source rename",
+  "replaces": "j_?Unknown_6F5C80@ClientObjectClass@@QAE_NXZ",
+  "kind": "thunk"
+ },
+ {
+  "address": "0x6F5CA0",
+  "symbol": "?Is_Planet_Mobile_Unit@ClientObjectClass@@QAE_NXZ",
+  "evidence": "thunk order probable (builder IN 2026-12-06: the name lands in the slot's window); symbols_named replaces row for the source rename",
+  "replaces": "?Unknown_6F5CA0@ClientObjectClass@@QAE_NXZ",
+  "kind": "function"
+ },
+ {
+  "address": "0x411D42",
+  "symbol": "j_?Is_Planet_Mobile_Unit@ClientObjectClass@@QAE_NXZ",
+  "evidence": "thunk order probable (builder IN 2026-12-06: the name lands in the slot's window); symbols_named replaces row for the source rename",
+  "replaces": "j_?Unknown_6F5CA0@ClientObjectClass@@QAE_NXZ",
+  "kind": "thunk"
+ },
+ {
+  "address": "0x6F5CD0",
+  "symbol": "?Is_Planet_Vehicle@ClientObjectClass@@QAE_NXZ",
+  "evidence": "thunk order probable (builder IN 2026-12-06: the name lands in the slot's window); symbols_named replaces row for the source rename",
+  "replaces": "?Unknown_6F5CD0@ClientObjectClass@@QAE_NXZ",
+  "kind": "function"
+ },
+ {
+  "address": "0x4100D7",
+  "symbol": "j_?Is_Planet_Vehicle@ClientObjectClass@@QAE_NXZ",
+  "evidence": "thunk order probable (builder IN 2026-12-06: the name lands in the slot's window); symbols_named replaces row for the source rename",
+  "replaces": "j_?Unknown_6F5CD0@ClientObjectClass@@QAE_NXZ",
+  "kind": "thunk"
+ },
+ {
+  "address": "0x6F5D50",
+  "symbol": "?Is_Planet_Rover@ClientObjectClass@@QAE_NXZ",
+  "evidence": "thunk order probable (builder IN 2026-12-06: the name lands in the slot's window); symbols_named replaces row for the source rename",
+  "replaces": "?Unknown_6F5D50@ClientObjectClass@@QAE_NXZ",
+  "kind": "function"
+ },
+ {
+  "address": "0x40DFD0",
+  "symbol": "j_?Is_Planet_Rover@ClientObjectClass@@QAE_NXZ",
+  "evidence": "thunk order probable (builder IN 2026-12-06: the name lands in the slot's window); symbols_named replaces row for the source rename",
+  "replaces": "j_?Unknown_6F5D50@ClientObjectClass@@QAE_NXZ",
+  "kind": "thunk"
+ },
+ {
+  "address": "0x6F5D70",
+  "symbol": "?Is_Planet_Structure@ClientObjectClass@@QAE_NXZ",
+  "evidence": "thunk order probable (builder IN 2026-12-06: the name lands in the slot's window); symbols_named replaces row for the source rename",
+  "replaces": "?Unknown_6F5D70@ClientObjectClass@@QAE_NXZ",
+  "kind": "function"
+ },
+ {
+  "address": "0x40E69C",
+  "symbol": "j_?Is_Planet_Structure@ClientObjectClass@@QAE_NXZ",
+  "evidence": "thunk order probable (builder IN 2026-12-06: the name lands in the slot's window); symbols_named replaces row for the source rename",
+  "replaces": "j_?Unknown_6F5D70@ClientObjectClass@@QAE_NXZ",
+  "kind": "thunk"
  }
 ]
