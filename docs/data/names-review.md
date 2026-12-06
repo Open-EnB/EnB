@@ -10,7 +10,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 5 | the client names it (a string, RTTI, an assert, `__FILE__`, the thunk order) | 3816 | 644 |
 | 4 | unused | 0 | 0 |
 | 3 | two models agree, and the name follows the conventions | 6120 | 0 |
-| 2 | one namer's description of what it is or does | 9748 | 3073 |
+| 2 | one namer's description of what it is or does | 9751 | 3073 |
 | 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 17272 | 4698 |
 
 ## For review (score 3 and below)
@@ -22183,6 +22183,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `event` | `app/client/ui_ship_cust.h:88` | builder: the FAIL_IFs' |
 | 2 | `gadget` | `app/client/ui_ship_cust.h:88` | builder: the FAIL_IFs' |
 | 2 | `ColorSliderTexture` | `app/client/ui_ship_cust.h:109` | builder: 0x61B760's G_ASSERT (l.1108) |
+| 2 | `index` | `app/client/ui_shipcust.cpp:238` | builder: the decal number made zero-based (0 becomes 0x7FFFFFF) |
 | 2 | `dst` | `app/client/ui_shipcust.cpp:1146` | builder: parameter of Copy_Desc |
 | 2 | `src` | `app/client/ui_shipcust.cpp:1146` | builder: parameter of Copy_Desc |
 | 2 | `index` | `app/client/ui_shipcust.cpp:1146` | builder: parameter of Copy_Desc |
@@ -22557,6 +22558,8 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `EffectInfoStruct::EffectType` | `app/client/unknown_6ca0c0.h:7` | the client's ini words |
 | 2 | `EffectInfoStruct::Direction` | `app/client/unknown_6ca0c0.h:33` | the client's ini words |
 | 2 | `font` | `app/client/unknown_6cce60.cpp:67` | builder |
+| 2 | `slot` | `app/client/unknown_6cce60.cpp:187` | builder: the effect's slot and the index clamped to 0..3 |
+| 2 | `clamped` | `app/client/unknown_6cce60.cpp:187` | builder: the effect's slot and the index clamped to 0..3 |
 | 2 | `c` | `app/client/unknown_6cce60.cpp:272` | builder: parameter of Set_Opaque_Color |
 | 2 | `r` | `app/client/unknown_6cce60.cpp:272` | builder: parameter of Set_Opaque_Color |
 | 2 | `g` | `app/client/unknown_6cce60.cpp:272` | builder: parameter of Set_Opaque_Color |
