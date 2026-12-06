@@ -1,0 +1,26 @@
+HYPOTHESIS = ('N35: on W3a refslot (client mov eax,esi; this / zero+projector swapped) the projector is one reference '
+              'short (N29 probe). Westwood forms with a projector reference and no code: SET_REF_OWNER (release: P), '
+              'NEW_REF, Renegade two-test texture form; and the refslot alone as control')
+FILE = 'app/shared/proj_man.cpp'
+SYMBOL = '?Generate_Static_Shadow@ProjectionManagerClass@@QAEXPAVProjectionSourceClass@@ABVVector3@@@Z'
+ADDRESS = 0x493620
+
+NEW_OLD = '\t\tStaticShadowTexMgr = new StaticShadowTexMgrClass;\n'
+REF = (NEW_OLD, '\t\tStaticShadowTexMgrClass *& slot = StaticShadowTexMgr; slot = new StaticShadowTexMgrClass;\n')
+PNEW = '\tTexProjectClass * shadow_projector = new TexProjectClass;\n'
+SIZE = '\tshadow_projector->Set_Texture_Size(128);\n'
+TEX = ('\tif (existing_texture != NULL) {\n'
+       '\t\tshadow_projector->Set_Texture(existing_texture);\n'
+       '\t} else {\n')
+TEX2 = ('\tif (existing_texture != NULL) {\n'
+        '\t\tshadow_projector->Set_Texture(existing_texture);\n'
+        '\t} if (existing_texture == NULL) {\n')
+
+FORMS = {
+    'refslot': [REF],
+    'ref_setowner': [REF, (SIZE, '\tSET_REF_OWNER(shadow_projector); shadow_projector->Set_Texture_Size(128);\n')],
+    'ref_newref': [REF, (PNEW, '\tTexProjectClass * shadow_projector = NEW_REF(TexProjectClass,());\n')],
+    'ref_twotests': [REF, (TEX, TEX2)],
+    'twotests': [(TEX, TEX2)],
+    'setowner': [(SIZE, '\tSET_REF_OWNER(shadow_projector); shadow_projector->Set_Texture_Size(128);\n')],
+}

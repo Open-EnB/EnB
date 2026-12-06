@@ -1,0 +1,34 @@
+HYPOTHESIS = ('N35: the first loop pointer and the inlined style parameter tie on weight; the tie breaks by creation order. '
+              'Forms: the first loop body written out (style / on as source locals, created before the IV) '
+              'instead of the inlined Unknown_61AD30, in both orders, one or both loops')
+FILE = 'app/client/ui_ship_cust.cpp'
+SYMBOL = 'StarbaseShipCustomizeInterface::Start_Recustomize'
+ADDRESS = 0x61F250
+
+L1 = "\tfor (i = 0; i < 3; i++) {\n\t\tUnknown_61AD30(HullStyleNames[i], i == Desc.Hull_Style);\n\t}\n\tfor (i = 0; i < 3; i++) {\n\t\tUnknown_61AD30(WingStyleNames[i], i == Desc.Wing_Style);\n\t}\n}\n\n// @0x61F690"
+TAIL = "\tfor (i = 0; i < 3; i++) {\n\t\tUnknown_61AD30(WingStyleNames[i], i == Desc.Wing_Style);\n\t}\n}\n\n// @0x61F690"
+END = "}\n\n// @0x61F690"
+
+BODY = ("\t\tRenderObjClass *model = InterfaceMesh->Peek_Object(); FontSys *font = TheFontManager->Get_Style(style, model);\n"
+        "\t\tif (font != NULL) { int hidden = !on; bool now = !font->SoundEnabled; if (now != hidden) {\n"
+        "\t\t\tfont->Set_Hidden(hidden); }\n\t\t}\n")
+
+
+def out(table, sel, order='so'):
+    if order == 'so':
+        decl = "\t\tconst char *style = %s[i]; bool on = i == Desc.%s;\n" % (table, sel)
+    else:
+        decl = "\t\tbool on = i == Desc.%s; const char *style = %s[i];\n" % (sel, table)
+    return "\tfor (i = 0; i < 3; i++) {\n" + decl + BODY + "\t}\n"
+
+
+FORMS = {
+    'out1_so': [(L1, out('HullStyleNames', 'Hull_Style') + TAIL)],
+    'out1_os': [(L1, out('HullStyleNames', 'Hull_Style', 'os') + TAIL)],
+    'out_both': [(L1, out('HullStyleNames', 'Hull_Style') + out('WingStyleNames', 'Wing_Style') + END)],
+    'out2_only': [(L1, "\tfor (i = 0; i < 3; i++) {\n\t\tUnknown_61AD30(HullStyleNames[i], i == Desc.Hull_Style);\n\t}\n" + out('WingStyleNames', 'Wing_Style') + END)],
+    'out1_direct': [(L1, "\tfor (i = 0; i < 3; i++) {\n\t\tbool on = i == Desc.Hull_Style;\n"
+                         "\t\tRenderObjClass *model = InterfaceMesh->Peek_Object(); FontSys *font = TheFontManager->Get_Style(HullStyleNames[i], model);\n"
+                         "\t\tif (font != NULL) { int hidden = !on; bool now = !font->SoundEnabled; if (now != hidden) {\n"
+                         "\t\t\tfont->Set_Hidden(hidden); }\n\t\t}\n\t}\n" + TAIL)],
+}

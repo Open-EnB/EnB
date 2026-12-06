@@ -1,0 +1,34 @@
+HYPOTHESIS = ('N35 diagnosis 4: the client loads the flag into the dying cursor esi (a global web, not a temp). With value '
+              'made heavy by the probe, which entry / flag variable spanning blocks gives it; each also without the probe')
+FILE = 'app/common/target_generator_summary.cpp'
+SYMBOL = 'String_To_Value'
+ADDRESS = 0x84BE60
+
+HEAD = ("// @0x84BE60\n", "extern void *g_probe; // @0x84BE60\n")
+RET = "\treturn(found);\n}\n\n// @0x84C060"
+PROBE = [HEAD, (RET, "\tg_probe = value; return(found);\n}\n\n// @0x84C060")]
+N = "sizeof(Unknown_BF3F90) / sizeof(Unknown_BF3F90[0])"
+FOUND = "\tbool found = false;\n"
+INNER = "\t\tfor (unsigned int i = 0; i < " + N + "; i++) {\n"
+ENTRY = "\t\t\tconst TargetGeneratorFlagEntryStruct &entry = Unknown_BF3F90[i];\n"
+CMP = "\t\t\tif (_stricmp(entry.Name.c_str(), it->c_str()) == 0) {\n"
+OR = "\t\t\t\t*value = (TargetGeneratorSummaryBF)(*value | entry.Flag);\n"
+
+FLAG_TOP = [(FOUND, FOUND + "\tunsigned int flag = 0;\n"),
+            (OR, "\t\t\t\tflag = entry.Flag; *value = (TargetGeneratorSummaryBF)(*value | flag);\n")]
+ENTRY_TOP = [(FOUND, FOUND + "\tconst TargetGeneratorFlagEntryStruct *entry = NULL;\n"),
+             (ENTRY, "\t\t\tentry = &Unknown_BF3F90[i];\n"),
+             (CMP, "\t\t\tif (_stricmp(entry->Name.c_str(), it->c_str()) == 0) {\n"),
+             (OR, "\t\t\t\t*value = (TargetGeneratorSummaryBF)(*value | entry->Flag);\n")]
+PTRLOOP = [(INNER, "\t\tfor (const TargetGeneratorFlagEntryStruct *entry = Unknown_BF3F90; entry < Unknown_BF3F90 + " + N + "; entry++) {\n"),
+           (ENTRY, "\n"),
+           (CMP, "\t\t\tif (_stricmp(entry->Name.c_str(), it->c_str()) == 0) {\n"),
+           (OR, "\t\t\t\t*value = (TargetGeneratorSummaryBF)(*value | entry->Flag);\n")]
+
+FORMS = {
+    'p_flag_top0': PROBE + FLAG_TOP,
+    'p_entry_top': PROBE + ENTRY_TOP,
+    'p_ptrloop': PROBE + PTRLOOP,
+    'flag_top0': FLAG_TOP,
+    'entry_top': ENTRY_TOP,
+}

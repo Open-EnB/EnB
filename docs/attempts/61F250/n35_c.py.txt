@@ -1,0 +1,20 @@
+HYPOTHESIS = ('N35: the first loop pointer one weighted reference short in the latch (N29 probe after the call): '
+              'loop tests that VC6 may normalise to the same jl but rewrite differently before the IV is made')
+FILE = 'app/client/ui_ship_cust.cpp'
+SYMBOL = 'StarbaseShipCustomizeInterface::Start_Recustomize'
+ADDRESS = 0x61F250
+
+L1 = "\tint i;\n\tfor (i = 0; i < 3; i++) {\n\t\tUnknown_61AD30(HullStyleNames[i], i == Desc.Hull_Style);\n\t}\n"
+
+
+def first(head):
+    return [(L1, "\tint i;\n" + head + "\t\tUnknown_61AD30(HullStyleNames[i], i == Desc.Hull_Style);\n\t}\n")]
+
+
+FORMS = {
+    'le2': first("\tfor (i = 0; i <= 2; i++) {\n"),
+    'gt_rev': first("\tfor (i = 0; 3 > i; i++) {\n"),
+    'plus1': first("\tfor (i = 0; i < 3; i += 1) {\n"),
+    'lt_minus': first("\tfor (i = 0; i - 3 < 0; i++) {\n"),
+    'ptr_cond': first("\tfor (i = 0; &HullStyleNames[i] < &HullStyleNames[3]; i++) {\n"),
+}

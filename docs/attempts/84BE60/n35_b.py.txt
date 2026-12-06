@@ -1,0 +1,24 @@
+HYPOTHESIS = ('N35 diagnosis: with value made heavy by the probe (p_end, residue 5: the flag in eax / *value in ecx where '
+              'the client has the flag in esi, a callee-saved register: a named variable), which flag form gives esi')
+FILE = 'app/common/target_generator_summary.cpp'
+SYMBOL = 'String_To_Value'
+ADDRESS = 0x84BE60
+
+HEAD = ("// @0x84BE60\n", "extern void *g_probe; // @0x84BE60\n")
+RET = "\treturn(found);\n}\n\n// @0x84C060"
+PROBE = [HEAD, (RET, "\tg_probe = value; return(found);\n}\n\n// @0x84C060")]
+OR = "\t\t\t\t*value = (TargetGeneratorSummaryBF)(*value | entry.Flag);\n"
+FOUND = "\tbool found = false;\n"
+OUTER = "\tfor (std::vector<std::string>::iterator it = list.begin(); it != list.end(); ++it) {\n"
+
+FORMS = {
+    'p_flag_int': PROBE + [(OR, "\t\t\t\tint flag = entry.Flag; *value = (TargetGeneratorSummaryBF)(*value | flag);\n")],
+    'p_flag_uint': PROBE + [(OR, "\t\t\t\tunsigned int flag = entry.Flag; *value = (TargetGeneratorSummaryBF)(*value | flag);\n")],
+    'p_flag_first': PROBE + [(OR, "\t\t\t\t*value = (TargetGeneratorSummaryBF)(entry.Flag | *value);\n")],
+    'p_flag_top': PROBE + [(FOUND, "\tbool found = false;\n\tunsigned int flag;\n"),
+                           (OR, "\t\t\t\tflag = entry.Flag; *value = (TargetGeneratorSummaryBF)(*value | flag);\n")],
+    'p_flag_outer': PROBE + [(OUTER, OUTER + "\t\tunsigned int flag;\n"),
+                             (OR, "\t\t\t\tflag = entry.Flag; *value = (TargetGeneratorSummaryBF)(*value | flag);\n")],
+    'p_bits': PROBE + [(OR, "\t\t\t\tunsigned int bits = *value | entry.Flag; *value = (TargetGeneratorSummaryBF)bits;\n")],
+    'p_old': PROBE + [(OR, "\t\t\t\tunsigned int old = *value; *value = (TargetGeneratorSummaryBF)(old | entry.Flag);\n")],
+}
