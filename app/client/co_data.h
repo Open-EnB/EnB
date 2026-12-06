@@ -24,12 +24,12 @@
 class ClientObjectClass;
 class ClientClass;
 
-// The registry's key: the client object's address
-__STL_BEGIN_NAMESPACE
-__STL_TEMPLATE_NULL struct hash<ClientObjectClass *> {
-	size_t operator()(ClientObjectClass *co) const { return((size_t)co); }
-};
-__STL_END_NAMESPACE
+// The registry's key is the client object's address, a `const ClientObjectClass *`: the client's decorated names
+// (the thunk order, binary.md 5.11) hold the value maps' pair as pair<const ClientObjectClass *const, T *>
+// (??0?$pair@QBVClientObjectClass@@PAV<T>@@@std@@QAE@ABQBVClientObjectClass@@ABQAV<T>@@@Z in all five windows)
+
+
+
 
 class ClientObjectDataClass  // NAME 3 agree qwen+sonnet: (2 d24) / by convention (D24) from the client's co_data.cpp
 {
@@ -58,7 +58,7 @@ public:
 	// 0x79E6E0, the const_iterator conversions 0x7A0920 and the value map's constructor 0x7A2140 called); NOT EXACT 0x79F070 alike: navigation's (Get_Navigation_Data 0x79DB20)
 	static T *Get(ClientObjectClass *co, bool create)  // 0x79E300 (radar) ...; NOT EXACT 0x79F450 alike: emote's (Get_Emote_Data 0x79DC90)  // NAME 2 builder [co 2 builder, create 2 builder]: what it does
 	{
-		DataBinderClass<ClientObjectClass *> &binder = DataBinderClass<ClientObjectClass *>::Instance();
+		DataBinderClass<const ClientObjectClass *> &binder = DataBinderClass<const ClientObjectClass *>::Instance();
 		if (binder.Has(co, DataBinderType<T>())) {
 			return(binder.Get(co, DataBinderType<T>()));
 		}
@@ -75,7 +75,7 @@ public:
 	// and Remove get fresh type objects (the client's one-byte temporaries, Has's in the dead argument's slot)
 	static bool Remove(ClientObjectClass *co)  // NAME 3 agree qwen+sonnet: what it does
 	{
-		DataBinderClass<ClientObjectClass *> &binder = DataBinderClass<ClientObjectClass *>::Instance();
+		DataBinderClass<const ClientObjectClass *> &binder = DataBinderClass<const ClientObjectClass *>::Instance();
 		if (binder.Has(co, DataBinderType<T>())) {
 			T *data = binder.Get(co, DataBinderType<T>());
 			binder.Remove(co, DataBinderType<T>());

@@ -25,6 +25,13 @@
 #include <hash_map.h>
 #include "g_assert.h"
 
+// The value maps' hasher, the key's address (the client's name by the thunk order: hashtable::resize of the five
+// value maps lands in all five windows with `Upointer_hash@@`, a global struct, as the HashFcn argument)
+struct pointer_hash  // NAME 5 thunk confirmed: five slots (0x7A3B50, 0x7A3D20, 0x7A3EF0, 0x7A40C0, 0x7A4290)
+{
+	size_t operator()(const void *pointer) const { return((size_t)pointer); }  // NAME 2 builder [pointer 2 builder]: inlined everywhere, no slot
+};
+
 // The binder's member templates take their type as an empty object passed by reference
 template<class T>
 struct DataBinderType  // NAME 1: neutral (D10), an empty tag type
@@ -59,45 +66,38 @@ public:
 
 
 
-
-
-
-
-
-
-
 	// The type's map, 0 when no value of the type is bound. 0x7A1050 (radar) and the next four: byte-exact
 	// (the name in a local and its implicit conversion: the client takes its length before the string's zero stores)
 	template<class T>
-	std::hash_map<KEY, T *> *Get_Value_Map(const DataBinderType<T> &) const  // NAME 2: what it does
+	std::hash_map<KEY, T *, pointer_hash> *Get_Value_Map(const DataBinderType<T> &) const  // NAME 2: what it does
 	{
 		const char *name = typeid(T *).name();
 		TypeMapType::const_iterator it = Types.find(name);
 		if (it == Types.end()) {
 			return(0);
 		}
-		return((std::hash_map<KEY, T *> *)(*it).second);
+		return((std::hash_map<KEY, T *, pointer_hash> *)(*it).second);
 	}
 
 	// Has 0x79F860 (radar) and the next four: byte-exact
 	template<class T>
 	bool Has(const KEY &key, const DataBinderType<T> &type) const  // NAME 2: what it does
 	{
-		std::hash_map<KEY, T *> *value_map = Get_Value_Map(type);
+		std::hash_map<KEY, T *, pointer_hash> *value_map = Get_Value_Map(type);
 		if (value_map == 0) {
 			return(false);
 		}
-		std::hash_map<KEY, T *>::const_iterator it = value_map->find(key);
+		std::hash_map<KEY, T *, pointer_hash>::const_iterator it = value_map->find(key);
 		return(it != value_map->end());
 	}
 
 	template<class T>
 	T *const &Get(const KEY &key, const DataBinderType<T> &type) const  // NAME 2: what it does
 	{
-		std::hash_map<KEY, T *> *value_map = Get_Value_Map(type);
+		std::hash_map<KEY, T *, pointer_hash> *value_map = Get_Value_Map(type);
 
 		G_ASSERT(value_map);
-		std::hash_map<KEY, T *>::const_iterator it = value_map->find(key);
+		std::hash_map<KEY, T *, pointer_hash>::const_iterator it = value_map->find(key);
 		G_ASSERT(it != value_map->end());
 		return((*it).second);
 	}
@@ -107,19 +107,19 @@ public:
 	template<class T>
 	void Bind(const KEY &key, T *data)  // NAME 2: what it does
 	{
-		std::hash_map<KEY, T *> *value_map = Make_Value_Map(DataBinderType<T>());
+		std::hash_map<KEY, T *, pointer_hash> *value_map = Make_Value_Map(DataBinderType<T>());
 		(*value_map)[key] = data;
 		Types.size();
 	}
 
 	// The type's map, made when the type has none (inline in co_data.h's Get: the client takes the name once)
 	template<class T>
-	std::hash_map<KEY, T *> *Make_Value_Map(const DataBinderType<T> &)  // NAME 2: what it does
+	std::hash_map<KEY, T *, pointer_hash> *Make_Value_Map(const DataBinderType<T> &)  // NAME 2: what it does
 	{
 		const char *name = typeid(T *).name();
-		std::hash_map<KEY, T *> *value_map = (std::hash_map<KEY, T *> *)Types[name];
+		std::hash_map<KEY, T *, pointer_hash> *value_map = (std::hash_map<KEY, T *, pointer_hash> *)Types[name];
 		if (value_map == 0) {
-			value_map = new std::hash_map<KEY, T *>;
+			value_map = new std::hash_map<KEY, T *, pointer_hash>;
 			Types[name] = value_map;
 		}
 		return(value_map);
@@ -129,7 +129,7 @@ public:
 	template<class T>
 	void Remove(const KEY &key, const DataBinderType<T> &type)  // NAME 2: what it does
 	{
-		std::hash_map<KEY, T *> *value_map = Get_Value_Map(type);
+		std::hash_map<KEY, T *, pointer_hash> *value_map = Get_Value_Map(type);
 		if (value_map != 0) {
 			value_map->erase(key);
 			if (value_map->size() == 0) {
@@ -140,14 +140,14 @@ public:
 	}
 
 	template<class T>
-	std::hash_map<KEY, T *> *Get_Value_Map(const DataBinderType<T> &)  // NAME 2: what it does
+	std::hash_map<KEY, T *, pointer_hash> *Get_Value_Map(const DataBinderType<T> &)  // NAME 2: what it does
 	{
 		const char *name = typeid(T *).name();
 		TypeMapType::iterator it = Types.find(name);
 		if (it == Types.end()) {
 			return(0);
 		}
-		return((std::hash_map<KEY, T *> *)(*it).second);
+		return((std::hash_map<KEY, T *, pointer_hash> *)(*it).second);
 	}
 
 private:
