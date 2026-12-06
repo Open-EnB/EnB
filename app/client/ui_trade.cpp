@@ -95,7 +95,7 @@ inline void TradeInterface::Close_Box() { if (View && View->Unknown34) View->Unk
 
 
 // @0x650560
-TradeInterface::TradeInterface(SpaceClientClass *client) : InventoryInterface(client, 7), LastItemTypes(0), CategoryCount(0), SelectedCategory(-2), LastCargoSlot(-1),
+TradeInterface::TradeInterface(SpaceClientClass *client) : InventoryInterface(client, KIND_VENDOR_TRADE), LastItemTypes(0), CategoryCount(0), SelectedCategory(-2), LastCargoSlot(-1),
 	Slider(NULL), HighlightedSlot(-1), Unknown174(0), RebuildFrames(0) {
 	memset(Unknown0D4, 0, sizeof(Unknown0D4));
 	memset(HighlightProxies, 0, sizeof(HighlightProxies));

@@ -1814,10 +1814,10 @@ ClientObjectClass *MainViewClass::Unknown_60(float x, float y, bool skip_avatar,
 	while (node && node->Next()) {
 		ClientObjectClass *object = node->Get_Record();
 		switch (object->Type) {
-		case 0:
+		case OBJECT_TYPE_NPC:
 			if (skip_avatar && object->Get_Game_ID() == Get_Client()->Get_Avatar_ID()) break;
 			goto gen;
-		case 2: case 3: case 10:
+		case OBJECT_TYPE_CAPITAL: case OBJECT_TYPE_PLANET: case OBJECT_TYPE_NEBULA:
 			{
 				Vector3 dir = object->Unknown_24() - eye;
 				float dist2 = dir.X * dir.X + dir.Y * dir.Y + dir.Z * dir.Z;
@@ -1836,7 +1836,7 @@ ClientObjectClass *MainViewClass::Unknown_60(float x, float y, bool skip_avatar,
 				}
 			}
 			break;
-		case 5: case 6: case 7: case 8: case 9:
+		case OBJECT_TYPE_UNKNOWN_5: case OBJECT_TYPE_UNKNOWN_6: case OBJECT_TYPE_UNKNOWN_7: case OBJECT_TYPE_LIGHT: case OBJECT_TYPE_MISSILE:
 			break;
 		default: gen:
 			{

@@ -40,7 +40,7 @@ static Vector2i Unknown_BE5D28(0x100, 0x100);	// 0xBE5D28 (0x5D10A0), as starmap
 #include "..\shared\auxdata\delta_numbering.h"	// 0x5D32D0 numbers the int field's and the slot array's globals
 // @0x5D10C0
 PDAEquipInterface::PDAEquipInterface(SpaceClientClass *client) :
-	InventoryInterface(client, 11),
+	InventoryInterface(client, KIND_PDA_EQUIP),
 	ShipPip(NULL),
 	Unknown124(0), Unknown128(0), Unknown12C(0), Unknown130(0), Unknown134(0), Unknown138(0), Unknown13C(0), Unknown140(0), Unknown144(0),
 	StatsDisplay(NULL),

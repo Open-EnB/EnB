@@ -316,22 +316,22 @@ const char *Unknown_7BF4C0(ClientObjectClass *co)
 
 	FAIL_IF(!co) return("m_dead");
 	switch (co->Type) {
-		case 0: return("m_npc");
-		case 1: return("m_pc");
-		case 2: return("m_cap");
-		case 3: return("m_planet");
-		case 9: return("m_misile");
-		case 4: return("m_item");
-		case 10: return("m_nebula");
-		case 0x22:
-		case 0x26: return("m_resrce");
-		case 11: return("m_gate");
-		case 12: return("m_sbase");
-		case 0x1B: return("m_mine");
-		case 0x23: return("m_drone");
-		case 0x25: return("m_deco");
-		case 0x18: return("m_build");
-		case 0x19: break;
+		case OBJECT_TYPE_NPC: return("m_npc");
+		case OBJECT_TYPE_PC: return("m_pc");
+		case OBJECT_TYPE_CAPITAL: return("m_cap");
+		case OBJECT_TYPE_PLANET: return("m_planet");
+		case OBJECT_TYPE_MISSILE: return("m_misile");
+		case OBJECT_TYPE_ITEM: return("m_item");
+		case OBJECT_TYPE_NEBULA: return("m_nebula");
+		case OBJECT_TYPE_RESOURCE:
+		case OBJECT_TYPE_HARVESTABLE: return("m_resrce");
+		case OBJECT_TYPE_GATE: return("m_gate");
+		case OBJECT_TYPE_STARBASE: return("m_sbase");
+		case OBJECT_TYPE_MINE: return("m_mine");
+		case OBJECT_TYPE_DRONE: return("m_drone");
+		case OBJECT_TYPE_DECO: return("m_deco");
+		case OBJECT_TYPE_BUILDING: return("m_build");
+		case OBJECT_TYPE_HULK: break;
 		default:
 
 

@@ -298,10 +298,10 @@ void CockpitInterface::One_Time()
 	gadget->Unknown_65FFC0(-1, ViewButton);
 	Unknown64.Unknown_6870E0(gadget, 0x4D, View, 1, 0);
 	SpaceClientClass *sclient = Client->As_Space_Client();	// NAME 2 builder: the space client (As_Space_Client)
-	HulkUI = new CockpitInventoryInterface(this, sclient, 2);
+	HulkUI = new CockpitInventoryInterface(this, sclient, InventoryInterface::KIND_HULK_CARGO);
 	HulkUI->One_Time();
 	HulkUI->Change_View(View, 0);
-	HarvestUI = new CockpitInventoryInterface(this, sclient, 4);
+	HarvestUI = new CockpitInventoryInterface(this, sclient, InventoryInterface::KIND_HARVEST_CARGO);
 	HarvestUI->One_Time();
 	HarvestUI->Change_View(View, 0);
 	Scan = new ScannerInterface(View->As_Main_View(), &Layer);

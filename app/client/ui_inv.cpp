@@ -175,130 +175,130 @@ void InventoryInterface::One_Time()
 {
 	Unknown_BE67BC->Load("fc_inv.ini");
 	switch (Kind) {
-		case 0:
+		case KIND_SHIP_CARGO:
 			Name = "SHIP_CARGO";
 			UnknownB0 = -1;
-			InvType = 1;
+			InvType = INV_SHIP_CARGO;
 			AllowDrag = true;
 			UnknownC8 = 0x1000;
 			break;
-		case 1:
+		case KIND_SHIP_EQUIP:
 			Name = "SHIP_EQUIP";
-			InvType = 2;
+			InvType = INV_SHIP_EQUIP;
 			UnknownB0 = -1;
 			AllowDrag = true;
 			UnknownC8 = 0xFFFFFFFF;
 			break;
-		case 2:
+		case KIND_HULK_CARGO:
 			Name = "HULK_CARGO";
-			InvType = 6;
+			InvType = INV_HULK_CARGO;
 			UnknownB0 = -1;
 			DropTractors = true;
 			break;
-		case 3:
+		case KIND_HULK_EQUIP:
 			Name = "HULK_EQUIP";
-			InvType = 5;
+			InvType = INV_HULK_EQUIP;
 			UnknownB0 = -1;
 			DropTractors = true;
 			break;
-		case 4:
+		case KIND_HARVEST_CARGO:
 			Name = "HARVEST_CARGO";
-			InvType = 18;
+			InvType = INV_HARVEST;
 			UnknownB0 = -1;
 			DropTractors = true;
 			break;
-		case 5:
+		case KIND_COMMOD_EXCHANGE_CARGO:
 			Name = "COMMOD_EXCHANGE_CARGO";
-			InvType = 1;
+			InvType = INV_SHIP_CARGO;
 			ClickSelects = true;
 			AllowDrag = true;
 			break;
-		case 6:
+		case KIND_COMMOD_EXCHANGE_VENDOR:
 			Name = "COMMOD_EXCHANGE_VENDOR";
-			InvType = 4;
+			InvType = INV_VENDOR;
 			ClickSelects = true;
 			AllowDrag = true;
 			break;
-		case 7:
+		case KIND_VENDOR_TRADE:
 			Name = "VENDOR_TRADE";
 			UnknownB0 = -1;
-			InvType = 4;
+			InvType = INV_VENDOR;
 			ClickSelects = true;
 			AllowDrag = true;
 			break;
-		case 8:
+		case KIND_SHIP_EQUIP_CARGO:
 			Name = "SHIP_EQUIP_CARGO";
-			InvType = 1;
+			InvType = INV_SHIP_CARGO;
 			ClickSelects = true;
 			AllowDrag = true;
 			break;
-		case 9:
+		case KIND_SHIP_EQUIP_EQUIP:
 			Name = "SHIP_EQUIP_EQUIP";
-			InvType = 2;
+			InvType = INV_SHIP_EQUIP;
 			ClickSelects = true;
 			AllowDrag = true;
 			break;
-		case 10:
+		case KIND_PDA_CARGO:
 			Name = "PDA_CARGO";
 			UnknownB0 = -1;
-			InvType = 1;
+			InvType = INV_SHIP_CARGO;
 			UnknownC8 = 0x1000;
 			UnknownB8_3 = false;
 			AllowDrag = true;
 			break;
-		case 11:
+		case KIND_PDA_EQUIP:
 			Name = "PDA_EQUIP";
-			InvType = 2;
+			InvType = INV_SHIP_EQUIP;
 			UnknownB0 = -1;
 			AllowDrag = true;
 			UnknownC8 = 0xFFFFFFFF;
 			break;
-		case 12:
+		case KIND_MANUFACTURE_DISPLAY:
 			Name = "MANUFACTURE_DISPLAY";
-			InvType = 13;
+			InvType = INV_MANUFACTURE_COMPONENTS;
 			UnknownB0 = -1;
 			ClickSelects = false;
 			DropTractors = false;
 			AllowDrag = false;
 			break;
-		case 13:
+		case KIND_MANUFACTURE_SLOT:
 			Name = "MANUFACTURE_SLOT";
-			InvType = 12;
+			InvType = INV_MANUFACTURE_TARGET;
 			UnknownB0 = -1;
 			ClickSelects = false;
 			AllowDrag = true;
 			break;
-		case 14:
+		case KIND_MANUFACTURING_OVERRIDE:
 			Name = "MANUFACTURING_OVERRIDE";
-			InvType = 14;
+			InvType = INV_MANUFACTURE_OVERRIDE;
 			UnknownB0 = -1;
 			ClickSelects = false;
 			AllowDrag = true;
 			break;
-		case 15:
+		case KIND_PLAYER_TRADE_DISPLAY:
 			Name = "PLAYER_TRADE_DISPLAY";
 			UnknownB0 = -1;
-			InvType = 16;
+			InvType = INV_PLAYER_TRADE;
 			ClickSelects = false;
 			AllowDrag = true;
 			break;
-		case 16:
+		case KIND_TARGET_TRADE_DISPLAY:
 			Name = "TARGET_TRADE_DISPLAY";
 			UnknownB0 = -1;
-			InvType = 17;
+			InvType = INV_TARGET_TRADE;
 			ClickSelects = false;
 			AllowDrag = false;
 			break;
-		case 17:
+		case KIND_PLAYER_VAULT:
 			Name = "PLAYER_VAULT";
 			UnknownB0 = -1;
-			InvType = 3;
+			InvType = INV_VAULT;
 			AllowDrag = true;
 			break;
-		case 18:
+		case KIND_REWARD_SLOT:
 			Name = "REWARD_SLOT";
 			UnknownB0 = -1;
-			InvType = 19;
+			InvType = INV_REWARD;
 			ClickSelects = false;
 			AllowDrag = false;
 			break;
@@ -764,12 +764,12 @@ bool InventoryInterface::Handle_Drop(SlotDataGadget *slot_gadget)  // NAME 2 bui
 					int to_inv;
 					const char *to_name;
 					switch (InvType) {
-						case 3:
-							to_inv = 1;
+						case INV_VAULT:
+							to_inv = INV_SHIP_CARGO;
 							to_name = "cargo";
 							break;
-						case 1:
-							to_inv = 3;
+						case INV_SHIP_CARGO:
+							to_inv = INV_VAULT;
 							to_name = "vault";
 							break;
 						default:
@@ -989,7 +989,7 @@ bool InventoryInterface::Unknown_5A0EB0(int slot, int mode)  // NAME 1 neutral
 		}
 	}
 	bool all = (mode == 3 || SlotDrag->Unknown20);
-	if (InvType == 16) {
+	if (InvType == INV_PLAYER_TRADE) {
 		return(InvTransaction->Unknown_690AA0(16, slot, num, all, 1, -1));
 	}
 	return(InvTransaction->Unknown_690AA0(InvType, slot, num, all, 11, -1));

@@ -315,7 +315,7 @@ bool UIPetitionPlayerNameClass::Process_Input(int key)
 				SpaceClientClass *sclient = Client->As_Space_Client();	// NAME 2 builder: the FAIL_IF's
 				FAIL_IF(!sclient) return(true);
 				ClientObjectClass *target = sclient->Get_Target();	// NAME 3 agree qwen+sonnet: neutral (D10)
-				if (target && target->Type == 1) {
+				if (target && target->Type == OBJECT_TYPE_PC) {
 					SoundLibrary::Play_2D_Sound("fontclick.wav", 2);
 					const DeltaString *t = Find_Valid<DeltaString>(target->AuxData, "Owner");	// NAME 1: neutral (D10)
 					if (!t) {

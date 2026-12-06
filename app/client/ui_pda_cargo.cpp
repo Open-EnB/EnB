@@ -66,7 +66,7 @@ static const char *CargoFilterNames[] = {	// NAME 3 agree qwen+sonnet: neutral (
 // the option manager through its inline Get_Instance() spends the unit that sends FilterName("")'s _Eos out of line and inlines the Get_String assignment's, as the client (one unit anywhere between the two sites)
 // 0x5CF9B0
 PDACargoInterface::PDACargoInterface(SpaceClientClass *client, PDAInterface *pda) :	// NAME 5 thunk C
-	InventoryInterface(client, 10),
+	InventoryInterface(client, KIND_PDA_CARGO),
 	PDA(pda),
 	Slider(NULL),
 	SortIndex(0),

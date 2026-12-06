@@ -19,6 +19,27 @@ class Unknown65B810ViewClass;	// sclient.h's view (the client at +0x4C)
 class UIViewClass;		// sclient.h's
 class DialogBoxInterface;
 
+// An inventory's type: the cases of 0x689100 (inv_data.cpp). At file scope: two classes' asserts name its values unqualified
+// ('from_inv == INV_NONE' in InvTransactionClass, 'InvType != INV_NONE' in InventoryInterface).
+enum InvTypeEnum	// NAME 2 builder: what it lists
+{
+	INV_NONE = 0,	// NAME 5 assert: 'InvType != INV_NONE' (l.306)
+	INV_SHIP_CARGO = 1,	// NAME 2 builder: 'Inventory.Cargo' in 0x689100
+	INV_SHIP_EQUIP = 2,	// NAME 2 builder: 'Inventory.Equipped' in 0x689100
+	INV_VAULT = 3,	// NAME 2 builder: 'SecureInventory' in 0x689100
+	INV_VENDOR = 4,	// NAME 5 assert: 'InvType == INV_VENDOR' (l.543 / 570)
+	INV_HULK_EQUIP = 5,	// NAME 2 builder: 'Equipped' in 0x689100
+	INV_HULK_CARGO = 6,	// NAME 2 builder: 'Cargo' in 0x689100
+	INV_MANUFACTURE_TARGET = 12,	// NAME 2 builder: 'ManufactureTarget' in 0x689100
+	INV_MANUFACTURE_COMPONENTS = 13,	// NAME 2 builder: 'ManufactureComponents' in 0x689100
+	INV_MANUFACTURE_OVERRIDE = 14,	// NAME 2 builder: 'ManufactureOverride' in 0x689100
+	INV_PLAYER_TRADE = 16,	// NAME 2 builder: 'Inventory.PlayerTrade' in 0x689100
+	INV_TARGET_TRADE = 17,	// NAME 2 builder: 'Inventory.PlayerTrade' in 0x689100
+	INV_HARVEST = 18,	// NAME 2 builder: 'HarvestableResources' in 0x689100
+	INV_REWARD = 19,	// NAME 2 builder: 'RewardInventory' in 0x689100
+	INV_OVERFLOW = 20	// NAME 2 builder: 'OverflowInventory' in 0x689100
+};
+
 class InvTransactionClass	// NAME 3 agree qwen+sonnet: (2 d24) / class-from-file (D24) for app\Client\inv_transaction.cpp
 {
 public:

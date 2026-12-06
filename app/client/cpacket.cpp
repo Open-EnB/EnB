@@ -335,7 +335,7 @@ bool ConstantPositionalUpdatePacketClass::Process_Packet(void *instance)
 	if (object) {
 		if (!object->PositionalState) {
 			object->PositionalState = new ConstantPositionalStateClass(this);
-		} else if (object->PositionalState->Get_Type() != 1) {
+		} else if (object->PositionalState->Get_Type() != PositionalStateClass::CONSTANT) {
 			delete object->PositionalState;
 			object->PositionalState = new ConstantPositionalStateClass(this);
 		} else {
@@ -387,7 +387,7 @@ bool SimplePositionalUpdatePacketClass::Process_Packet(void *instance)
 	if (object) {
 		if (!object->PositionalState) {
 			object->PositionalState = new SimplePositionalStateClass(this);
-		} else if (object->PositionalState->Get_Type() != 3) {
+		} else if (object->PositionalState->Get_Type() != PositionalStateClass::SIMPLE) {
 			delete object->PositionalState;
 			object->PositionalState = new SimplePositionalStateClass(this);
 		} else {
@@ -421,11 +421,11 @@ bool AdvancedPositionalUpdatePacketClass::Process_Packet(void *instance)
 				sclient->Send_Packet(&RequestTimePacketClass());
 				requests = 0;
 			}
-			if (object->PositionalState && Positional_State(object->PositionalState)->Get_Type() == 4) {
+			if (object->PositionalState && Positional_State(object->PositionalState)->Get_Type() == PositionalStateClass::AVATAR) {
 				AvatarPositionalStateClass *motion = (AvatarPositionalStateClass *)object->PositionalState; motion->Unknown_717290(this, sclient->CurrentTime);	// NAME 2 builder: the object's avatar state
 			} else if (object->PositionalState && Positional_State(object->PositionalState)->Is_Client_Side()) {
 				PositionalStateClass *state = object->PositionalState->Get_Old_State();	// NAME 2 builder: the state under a client-side one
-				if (state && state->Get_Type() == 4) {
+				if (state && state->Get_Type() == PositionalStateClass::AVATAR) {
 					((AvatarPositionalStateClass *)state)->Unknown_717290(this, sclient->CurrentTime);
 				} else {
 					delete state;
@@ -436,11 +436,11 @@ bool AdvancedPositionalUpdatePacketClass::Process_Packet(void *instance)
 				object->PositionalState = new AvatarPositionalStateClass(sclient->CurrentTime, this);
 			} return(true);
 		} else {
-			if (object->PositionalState && object->PositionalState->Get_Type() == 8) {
+			if (object->PositionalState && object->PositionalState->Get_Type() == PositionalStateClass::SHIP) {
 				ShipPositionalStateClass *ship = (ShipPositionalStateClass *)object->PositionalState; ship->Update(sclient->CurrentTime, this);	// NAME 2 builder: the object's ship state
 			} else if (object->PositionalState && object->PositionalState->Is_Client_Side()) {
 				PositionalStateClass *state = object->PositionalState->Get_Old_State();	// NAME 2 builder: the state under a client-side one
-				if (state && state->Get_Type() == 8) {
+				if (state && state->Get_Type() == PositionalStateClass::SHIP) {
 					((ShipPositionalStateClass *)state)->Update(sclient->CurrentTime, this);
 				} else {
 					delete state;
@@ -465,7 +465,7 @@ bool PlanetPositionalUpdatePacketClass::Process_Packet(void *instance)
 	if (object) {
 		if (!object->PositionalState) {
 			object->PositionalState = new PlanetPositionalStateClass(this, sclient);
-		} else if (object->PositionalState->Get_Type() != 5) {
+		} else if (object->PositionalState->Get_Type() != PositionalStateClass::PLANET) {
 			delete object->PositionalState;
 			object->PositionalState = new PlanetPositionalStateClass(this, sclient);
 		} else {
@@ -586,7 +586,7 @@ bool ComponentPositionalUpdatePacketClass::Process_Packet(void *instance)
 	if (!obj) return(true);
 	G_ASSERT(obj->Is_Component());
 	if (!obj->Is_Component()) return(true);
-	if (obj->PositionalState && obj->PositionalState->Get_Type() == 11) {
+	if (obj->PositionalState && obj->PositionalState->Get_Type() == PositionalStateClass::COMPONENT) {
 		((ComponentPositionalStateClass *)obj->PositionalState)->Unknown_718080(this, sclient);
 	} else {
 		delete obj->PositionalState;
@@ -1153,11 +1153,11 @@ bool FormationPositionalUpdatePacketClass::Process_Packet(void *instance)
 				sclient->Send_Packet(&RequestTimePacketClass());
 				requests = 0;
 			}
-			if (object->PositionalState && object->PositionalState->Get_Type() == 4) {
+			if (object->PositionalState && object->PositionalState->Get_Type() == PositionalStateClass::AVATAR) {
 				((AvatarPositionalStateClass *)object->PositionalState)->Unknown_717400(this, sclient);
 			} else if (object->PositionalState && object->PositionalState->Is_Client_Side()) {
 				PositionalStateClass *state = object->PositionalState->Get_Old_State();	// NAME 2 builder: the state under a client-side one
-				if (state && state->Get_Type() == 4) {
+				if (state && state->Get_Type() == PositionalStateClass::AVATAR) {
 					((AvatarPositionalStateClass *)state)->Unknown_717400(this, sclient);
 				} else {
 					delete state;
@@ -1168,11 +1168,11 @@ bool FormationPositionalUpdatePacketClass::Process_Packet(void *instance)
 				object->PositionalState = new AvatarPositionalStateClass(sclient, this);
 			} return(true);
 		} else {
-			if (object->PositionalState && object->PositionalState->Get_Type() == 8) {
+			if (object->PositionalState && object->PositionalState->Get_Type() == PositionalStateClass::SHIP) {
 				((ShipPositionalStateClass *)object->PositionalState)->Unknown_716220(sclient, this);
 			} else if (object->PositionalState && object->PositionalState->Is_Client_Side()) {
 				PositionalStateClass *state = object->PositionalState->Get_Old_State();	// NAME 2 builder: the state under a client-side one
-				if (state && state->Get_Type() == 8) {
+				if (state && state->Get_Type() == PositionalStateClass::SHIP) {
 					((ShipPositionalStateClass *)state)->Unknown_716220(sclient, this);
 				} else {
 					delete state;

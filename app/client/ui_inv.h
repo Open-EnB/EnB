@@ -22,7 +22,29 @@ class InvDataClass;				// client_item_property_builder.h's (0x59FE10)
 class InventoryInterface : public SlotDataInterface  // NAME 5 thunk confirmed; was UIInvClass: 3 of 7 slots land, chance 7.4e-07 (FS 2026-12-04)
 {
 public:
-	enum { INV_NONE = 0, INV_VENDOR = 4 };				// InvType's (G_ASSERTs 'InvType != INV_NONE' l.306, 'InvType == INV_VENDOR' l.543 / 570)  // NAME 2 builder: the asserts'
+	// Kind's values: the cases of 0x59F470
+	enum
+	{
+		KIND_SHIP_CARGO = 0,	// NAME 2 builder: the kind's Name 'SHIP_CARGO'
+		KIND_SHIP_EQUIP,	// NAME 2 builder: the kind's Name 'SHIP_EQUIP'
+		KIND_HULK_CARGO,	// NAME 2 builder: the kind's Name 'HULK_CARGO'
+		KIND_HULK_EQUIP,	// NAME 2 builder: the kind's Name 'HULK_EQUIP'
+		KIND_HARVEST_CARGO,	// NAME 2 builder: the kind's Name 'HARVEST_CARGO'
+		KIND_COMMOD_EXCHANGE_CARGO,	// NAME 2 builder: the kind's Name 'COMMOD_EXCHANGE_CARGO'
+		KIND_COMMOD_EXCHANGE_VENDOR,	// NAME 2 builder: the kind's Name 'COMMOD_EXCHANGE_VENDOR'
+		KIND_VENDOR_TRADE,	// NAME 2 builder: the kind's Name 'VENDOR_TRADE'
+		KIND_SHIP_EQUIP_CARGO,	// NAME 2 builder: the kind's Name 'SHIP_EQUIP_CARGO'
+		KIND_SHIP_EQUIP_EQUIP,	// NAME 2 builder: the kind's Name 'SHIP_EQUIP_EQUIP'
+		KIND_PDA_CARGO,	// NAME 2 builder: the kind's Name 'PDA_CARGO'
+		KIND_PDA_EQUIP,	// NAME 2 builder: the kind's Name 'PDA_EQUIP'
+		KIND_MANUFACTURE_DISPLAY,	// NAME 2 builder: the kind's Name 'MANUFACTURE_DISPLAY'
+		KIND_MANUFACTURE_SLOT,	// NAME 2 builder: the kind's Name 'MANUFACTURE_SLOT'
+		KIND_MANUFACTURING_OVERRIDE,	// NAME 2 builder: the kind's Name 'MANUFACTURING_OVERRIDE'
+		KIND_PLAYER_TRADE_DISPLAY,	// NAME 2 builder: the kind's Name 'PLAYER_TRADE_DISPLAY'
+		KIND_TARGET_TRADE_DISPLAY,	// NAME 2 builder: the kind's Name 'TARGET_TRADE_DISPLAY'
+		KIND_PLAYER_VAULT,	// NAME 2 builder: the kind's Name 'PLAYER_VAULT'
+		KIND_REWARD_SLOT	// NAME 2 builder: the kind's Name 'REWARD_SLOT'
+	};
 // (the stand-in build's empty-window constructor went with it, 2026-11-21)
 
 

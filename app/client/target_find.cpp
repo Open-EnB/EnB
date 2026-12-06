@@ -251,7 +251,7 @@ unsigned TargetFindClass::Get_Flags(ClientObjectClass *co)
 	if (co->Relationship.IsAttacking) {
 		flags = TARGET_FIND_ATTACKING;
 	}
-	if (co->Type == 1) {
+	if (co->Type == OBJECT_TYPE_PC) {
 		flags |= TARGET_FIND_AVATAR;
 		if (co->GameID == Client->AvatarID) {
 			flags |= TARGET_FIND_SELF;

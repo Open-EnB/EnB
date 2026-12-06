@@ -17,7 +17,7 @@
 InvDataClass::InvDataClass(int inv_type, SpaceClientClass *client) :
 	SlotDataClass(client),
 	InvType(inv_type),
-	Items(client, Get_List_Name(inv_type, 0), inv_type == 2),
+	Items(client, Get_List_Name(inv_type, 0), inv_type == INV_SHIP_EQUIP),
 	Ammo(client, Get_List_Name(inv_type, 1), false),
 	Unknown15C((unsigned int)-1),
 	ItemTypes(0)
@@ -98,32 +98,32 @@ AuxDataClass *InvDataClass::Get_Aux_Data()
 	AuxDataClass *root = NULL;	// NAME 2 builder
 	ClientObjectClass *object = NULL;
 	switch (InvType) {
-		case 3:
-		case 19:
-		case 20:
+		case INV_VAULT:
+		case INV_REWARD:
+		case INV_OVERFLOW:
 			root = (AuxDataClass *)Get_Client()->AuxData;
 			break;
-		case 1:
-		case 2:
+		case INV_SHIP_CARGO:
+		case INV_SHIP_EQUIP:
 			object = Get_Client()->Get_Ship();
 			break;
-		case 4:
+		case INV_VENDOR:
 			root = (AuxDataClass *)Get_Client()->AuxData;
 			break;
-		case 5:
-		case 6:
-		case 18:
+		case INV_HULK_EQUIP:
+		case INV_HULK_CARGO:
+		case INV_HARVEST:
 			object = Get_Client()->Get_Target();
 			break;
-		case 12:
-		case 13:
-		case 14:
+		case INV_MANUFACTURE_TARGET:
+		case INV_MANUFACTURE_COMPONENTS:
+		case INV_MANUFACTURE_OVERRIDE:
 			object = Get_Client()->Unknown_74BF80();
 			break;
-		case 16:
+		case INV_PLAYER_TRADE:
 			object = Get_Client()->Get_Ship();
 			break;
-		case 17:
+		case INV_TARGET_TRADE:
 			object = Get_Client()->Find_Object(Get_Client()->Get_Trade_Partner_ID());
 			break;
 
@@ -316,26 +316,26 @@ const char *InvDataClass::Get_List_Name(int inv_type, int list)
 	switch (list) {
 		case 0:
 			switch (inv_type) {
-				case 1: return("Inventory.Cargo");
-				case 2: return("Inventory.Equipped");
-				case 3: return("SecureInventory");
-				case 4: return("VendorInventory");
-				case 5: return("Equipped");
-				case 6: return("Cargo");
-				case 18: return("HarvestableResources");
-				case 12: return("ManufactureTarget");
-				case 13: return("ManufactureComponents");
-				case 14: return("ManufactureOverride");
-				case 16:
-				case 17: return("Inventory.PlayerTrade");
-				case 19: return("RewardInventory");
-				case 20: return("OverflowInventory");
+				case INV_SHIP_CARGO: return("Inventory.Cargo");
+				case INV_SHIP_EQUIP: return("Inventory.Equipped");
+				case INV_VAULT: return("SecureInventory");
+				case INV_VENDOR: return("VendorInventory");
+				case INV_HULK_EQUIP: return("Equipped");
+				case INV_HULK_CARGO: return("Cargo");
+				case INV_HARVEST: return("HarvestableResources");
+				case INV_MANUFACTURE_TARGET: return("ManufactureTarget");
+				case INV_MANUFACTURE_COMPONENTS: return("ManufactureComponents");
+				case INV_MANUFACTURE_OVERRIDE: return("ManufactureOverride");
+				case INV_PLAYER_TRADE:
+				case INV_TARGET_TRADE: return("Inventory.PlayerTrade");
+				case INV_REWARD: return("RewardInventory");
+				case INV_OVERFLOW: return("OverflowInventory");
 			}
 			break;
 		case 1:
 			switch (inv_type) {
-				case 2: return("Inventory.Ammo");
-				case 1: case 3: case 4: case 5: case 6: case 12: case 13: case 14: case 16: case 17: case 18: case 19: case 20:
+				case INV_SHIP_EQUIP: return("Inventory.Ammo");
+				case INV_SHIP_CARGO: case INV_VAULT: case INV_VENDOR: case INV_HULK_EQUIP: case INV_HULK_CARGO: case INV_MANUFACTURE_TARGET: case INV_MANUFACTURE_COMPONENTS: case INV_MANUFACTURE_OVERRIDE: case INV_PLAYER_TRADE: case INV_TARGET_TRADE: case INV_HARVEST: case INV_REWARD: case INV_OVERFLOW:
 					return("");
 			}
 			break;

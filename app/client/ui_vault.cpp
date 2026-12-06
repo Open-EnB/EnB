@@ -60,7 +60,7 @@ static const char *VaultFilterNames[] = {	// NAME 3 agree qwen+sonnet: neutral (
 // the option manager through its inline Get_Instance() spends the unit that sends FilterName("")'s _Eos out of line and inlines the Get_String assignment's, as the client (one unit anywhere between the two sites)
 // 0x656FF0
 VaultInterface::VaultInterface(SpaceClientClass *client) :
-	InventoryInterface(client, 17),
+	InventoryInterface(client, KIND_PLAYER_VAULT),
 	SortIndex(0),
 	SortReverse(false), FilterName("")
 {

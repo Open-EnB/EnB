@@ -269,23 +269,23 @@ void EmoteDataClass::Unknown_7E7780()
 	Matrix3D tm(true);
 	if (state != 0) {
 		switch (state->Get_Type()) {
-			case 12:
-			case 13:
+			case PositionalStateClass::CLIENT_SIDE_LINEAR:
+			case PositionalStateClass::CLIENT_SIDE_HERMITE:
 			case PositionalStateClass::CLIENT_SIDE_PROCEDURAL:
 				G_ASSERT(0);
 				return;
-			case 0:
-			case 1:
-			case 2:
-			case 3:
-			case 4:
-			case 5:
-			case 6:
-			case 7:
-			case 8:
-			case 9:
-			case 10:
-			case 11:
+			case PositionalStateClass::UNKNOWN_0:
+			case PositionalStateClass::CONSTANT:
+			case PositionalStateClass::UNKNOWN_2:
+			case PositionalStateClass::SIMPLE:
+			case PositionalStateClass::AVATAR:
+			case PositionalStateClass::PLANET:
+			case PositionalStateClass::UNKNOWN_6:
+			case PositionalStateClass::UNKNOWN_7:
+			case PositionalStateClass::SHIP:
+			case PositionalStateClass::RELATIVE_STATE:
+			case PositionalStateClass::UNKNOWN_10:
+			case PositionalStateClass::COMPONENT:
 				tm = state->Get_Current_Transform(Peek_Client()->CurrentTime);
 				break;
 			default: G_ASSERT(0);

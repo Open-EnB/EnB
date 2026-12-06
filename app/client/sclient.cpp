@@ -2108,7 +2108,7 @@ void SpaceClientClass::Unknown_744E70(bool arg)	// NAME 1 neutral: a placeholder
 
 
 		FAIL_IF(!target) return;
-		if (target->Type == 1) {
+		if (target->Type == OBJECT_TYPE_PC) {
 			if (ChatPanel && ChatPanel->ChatInt) {
 				ChatPanel->ChatInt->Unknown_AC(true);
 			} return; } int id = target->Get_Game_ID();	// NAME 2 builder
@@ -2364,7 +2364,7 @@ void SpaceClientClass::Unknown_745750()	// NAME 1 neutral: a placeholder kept (s
 void SpaceClientClass::Unknown_745AA0(float *turn, float *tilt, int *move_direction, bool fixed_speed)	// NAME 1 neutral: a placeholder kept (sclient.h's; moved to the client's order only)
 {
 	ClientObjectClass *avatar = Get_Avatar();	// NAME 2 builder
-	if (avatar && avatar->PositionalState->Get_Type() == 4) {
+	if (avatar && avatar->PositionalState->Get_Type() == PositionalStateClass::AVATAR) {
 		AvatarPositionalStateClass *state = (AvatarPositionalStateClass *)avatar->PositionalState; state->Unknown_717430(&ZBand, avatar->AuxData, CurrentTime, turn, tilt, move_direction, fixed_speed);	// NAME 2 builder [state]
 	}
 }
@@ -2373,7 +2373,7 @@ void SpaceClientClass::Unknown_745AA0(float *turn, float *tilt, int *move_direct
 void SpaceClientClass::Unknown_745B20(bool level, bool auto_level)	// NAME 1 neutral: a placeholder kept (sclient.h's; moved to the client's order only)
 {
 	ClientObjectClass *avatar = Get_Avatar();	// NAME 2 builder
-	if (avatar && avatar->PositionalState->Get_Type() == 4) {
+	if (avatar && avatar->PositionalState->Get_Type() == PositionalStateClass::AVATAR) {
 		AvatarPositionalStateClass *state = (AvatarPositionalStateClass *)avatar->PositionalState; state->Unknown_7179A0(&ZBand, avatar->AuxData, CurrentTime, level, auto_level);	// NAME 2 builder [state]
 	}
 }
@@ -2402,7 +2402,7 @@ void SpaceClientClass::Unknown_745C70(float tilt)	// NAME 1 neutral: a placehold
 void SpaceClientClass::Unknown_745D50(float turn, float tilt)	// NAME 1 neutral: a placeholder kept (sclient.h's; moved to the client's order only)
 {
 	ClientObjectClass *avatar = Get_Avatar();	// NAME 2 builder
-	if (avatar && avatar->PositionalState->Get_Type() == 4) {
+	if (avatar && avatar->PositionalState->Get_Type() == PositionalStateClass::AVATAR) {
 		((AvatarPositionalStateClass *)avatar->PositionalState)->Unknown_717430(&ZBand, avatar->AuxData, CurrentTime, &turn, &tilt, NULL, false);
 	}
 }
@@ -2411,7 +2411,7 @@ void SpaceClientClass::Unknown_745D50(float turn, float tilt)	// NAME 1 neutral:
 void SpaceClientClass::Unknown_745DD0()	// NAME 1 neutral: a placeholder kept (sclient.h's; moved to the client's order only)
 {
 	ClientObjectClass *avatar = Get_Avatar();	// NAME 2 builder
-	if (avatar && avatar->PositionalState->Get_Type() == 4) {
+	if (avatar && avatar->PositionalState->Get_Type() == PositionalStateClass::AVATAR) {
 		((AvatarPositionalStateClass *)avatar->PositionalState)->Unknown_7179A0(&ZBand, avatar->AuxData, CurrentTime, true, true);
 	}
 }

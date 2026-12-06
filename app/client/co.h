@@ -123,6 +123,48 @@ public:
 #include "decalsys.h"	// after UnknownB02C90Class: co's object emits its inline slots first (0x6F2C50, 0x6F2C70, then Generate_Decal_Id 0x6F2C90)
 
 
+// An object's type (CREATE's, ClientObjectClass +0x94): every value the client's code tests it for. The names are the radar icons' (gutter_data.cpp) and the aux data roots' (the factory 0x6F6000).
+// PROVISIONAL place (D137): the server sends the type, so the client's enum was in a shared header.
+enum ObjectTypeEnum	// NAME 2 builder: what it lists
+{
+	OBJECT_TYPE_NPC = 0,	// NAME 2 builder: 'g_npc.tga'
+	OBJECT_TYPE_PC = 1,	// NAME 2 builder: 'g_pc.tga'
+	OBJECT_TYPE_CAPITAL = 2,	// NAME 2 builder: 'g_cap.tga'
+	OBJECT_TYPE_PLANET = 3,	// NAME 2 builder: 'g_planet.tga'
+	OBJECT_TYPE_ITEM = 4,	// NAME 2 builder: 'g_item.tga'
+	OBJECT_TYPE_UNKNOWN_5 = 5,	// NAME 1 neutral: the value 0x6F5AB0 tests
+	OBJECT_TYPE_UNKNOWN_6 = 6,	// NAME 1 neutral: the value 0x6F5AD0 tests
+	OBJECT_TYPE_UNKNOWN_7 = 7,	// NAME 1 neutral: the value 0x6F5AF0 tests
+	OBJECT_TYPE_LIGHT = 8,	// NAME 2 builder: LightAuxDataClass in 0x6F6000
+	OBJECT_TYPE_MISSILE = 9,	// NAME 2 builder: 'g_misile.tga'
+	OBJECT_TYPE_NEBULA = 10,	// NAME 2 builder: 'g_nebula.tga'
+	OBJECT_TYPE_GATE = 11,	// NAME 2 builder: 'g_gate.tga'
+	OBJECT_TYPE_STARBASE = 12,	// NAME 2 builder: 'g_sbase.tga'
+	OBJECT_TYPE_UNKNOWN_13 = 13,	// NAME 1 neutral: the value 0x6F5BB0 tests
+	OBJECT_TYPE_UNKNOWN_14 = 14,	// NAME 1 neutral: the value 0x6F5BD0 tests
+	OBJECT_TYPE_UNKNOWN_15 = 15,	// NAME 1 neutral: the value 0x6F5BF0 tests
+	OBJECT_TYPE_UNKNOWN_16 = 16,	// NAME 1 neutral: the value 0x6F5C20 tests
+	OBJECT_TYPE_UNKNOWN_17 = 17,	// NAME 1 neutral: the value 0x6F5C50 tests
+	OBJECT_TYPE_UNKNOWN_18 = 18,	// NAME 1 neutral: the value 0x6F5C80 tests
+	OBJECT_TYPE_UNKNOWN_19 = 19,	// NAME 1 neutral: the value 0x6F5CA0 tests
+	OBJECT_TYPE_UNKNOWN_20 = 20,	// NAME 1 neutral: the value 0x6F5CD0 tests
+	OBJECT_TYPE_UNKNOWN_21 = 21,	// NAME 1 neutral: the value 0x6F5D00 tests
+	OBJECT_TYPE_UNKNOWN_22 = 22,	// NAME 1 neutral: the value 0x6F5D30 tests
+	OBJECT_TYPE_UNKNOWN_23 = 23,	// NAME 1 neutral: the value 0x6F5D50 tests
+	OBJECT_TYPE_BUILDING = 24,	// NAME 2 builder: 'g_build.tga'
+	OBJECT_TYPE_HULK = 25,	// NAME 2 builder: HulkAuxDataClass in 0x6F6000, 'g_dead.tga'
+	OBJECT_TYPE_MINE = 27,	// NAME 2 builder: 'g_mine.tga'
+	OBJECT_TYPE_UNKNOWN_28 = 28,	// NAME 1 neutral: the value 0x6F5DC0 tests
+	OBJECT_TYPE_UNKNOWN_29 = 29,	// NAME 1 neutral: the value 0x6F5D90 tests
+	OBJECT_TYPE_UNKNOWN_33 = 33,	// NAME 1 neutral: the value 0x70B3D0 tests
+	OBJECT_TYPE_RESOURCE = 34,	// NAME 2 builder: 'g_resrce.tga'
+	OBJECT_TYPE_DRONE = 35,	// NAME 2 builder: 'g_drone.tga'
+	OBJECT_TYPE_DECO = 37,	// NAME 2 builder: 'g_deco.tga'
+	OBJECT_TYPE_HARVESTABLE = 38,	// NAME 2 builder: HarvestableAuxDataClass in 0x6F6000, 'g_resrce.tga'
+	OBJECT_TYPE_MANUFACTURING_LAB = 39,	// NAME 2 builder: ManufacturingLabAuxData in 0x6F6000
+	OBJECT_TYPE_UNKNOWN_41 = 41	// NAME 1 neutral: the value 0x6F6000 tests
+};
+
 // The object's own vtable 0xB0070C (slots +0x04-+0x18 the base's: ClientClass's destructor calls +0x08 before
 // the delete, CREATE 4 calls +0x04 with the BaseAsset, CREATE_ATTACHMENT 74 calls +0x0C), the decal system's
 // 0xB006F4 at +0x4C (its slot +0x00 the thunk 0x709E90, +0x10 the inline Generate_Decal_Id 0x6F2C90)
@@ -291,7 +333,27 @@ class PositionalStateClass							// NAME 5: emote_data.cpp's FAIL_IF text 0xBA14
 {
 public:
 	virtual ~PositionalStateClass() {}				// 0x6F2FB0 (scalar deleting), 0x6F2F90
-	enum { CLIENT_SIDE_PROCEDURAL = 14 }; virtual int Get_Type() = 0;	// +0x04 the state's type  // NAME 5 assert [Get_Type, CLIENT_SIDE_PROCEDURAL]: CLIENT_SIDE_PROCEDURAL = 14 is ClientSideProceduralPositionalStateClass's; the FAIL_IF text 0xBA1404 against the client's cmp eax, 0xE
+	// the states' types: the value each state class's Get_Type returns, and the cases 0-11 of emote_data.cpp's 0x7E7780
+	enum
+	{
+		UNKNOWN_0 = 0,	// NAME 1 neutral: the default state's, co.h's UnknownB006B8Class
+		CONSTANT,	// NAME 2 builder: its class
+		UNKNOWN_2,	// NAME 1 neutral: a case of 0x7E7780, no class returns it
+		SIMPLE,	// NAME 2 builder: its class
+		AVATAR,	// NAME 2 builder: its class
+		PLANET,	// NAME 2 builder: its class
+		UNKNOWN_6,	// NAME 1 neutral: a case of 0x7E7780, no class returns it
+		UNKNOWN_7,	// NAME 1 neutral: a case of 0x7E7780, no class returns it
+		SHIP,	// NAME 2 builder: its class
+		RELATIVE_STATE,	// NAME 2 builder: its class
+		UNKNOWN_10,	// NAME 1 neutral: a case of 0x7E7780, no class returns it
+		COMPONENT,	// NAME 2 builder: its class
+		CLIENT_SIDE_LINEAR,	// NAME 2 builder: its class
+		CLIENT_SIDE_HERMITE,	// NAME 2 builder: its class
+		CLIENT_SIDE_PROCEDURAL,	// NAME 5 assert: CLIENT_SIDE_PROCEDURAL = 14 is ClientSideProceduralPositionalStateClass's; the FAIL_IF text 0xBA1404 against the client's cmp eax, 0xE
+		BONE	// NAME 2 builder: its class
+	};
+	virtual int Get_Type() = 0;	// +0x04 the state's type  // NAME 5 assert: emote_data.cpp's FAIL_IF text 0xBA1404
 	virtual Matrix3D Get_Current_Transform(unsigned int time) = 0;	// NAME 5 thunk confirmed [time 2 builder]; was Unknown_08: the family (AP2, run 2026-12-04): Get_Current_Transform, Get_Current_Velocity and Get_Current_Rotation_Rate hit at ConstantPositionalStateClass's and ShipPositionalStateClass's slots, Get_Current_Position at the ship's, Predict_Position at two slots, Predict_Transform at one, each only with `unsigned int` (46 to 67 names tried per slot, 6 forms: a name at two slots by chance ~2e-4, the six together < 1e-9)
 	virtual Vector3 Get_Current_Position(unsigned int time) = 0;	// NAME 5 thunk confirmed [time 2 builder]; was Unknown_0C: Get_Current_Transform's note
 	virtual Vector3 Get_Current_Velocity(unsigned int time) = 0;	// +0x10 0x6F5050 passes the client's +0x10BC  // NAME 5 thunk confirmed [time 2 builder]; was Unknown_10: Get_Current_Transform's note
@@ -308,7 +370,7 @@ public:
 class UnknownB006B8Class : public PositionalStateClass	// NAME 1: neutral (D10), named by its vtable
 {
 public:
-	virtual int Get_Type() { return(0); }										// +0x04 0x6F2E30
+	virtual int Get_Type() { return(UNKNOWN_0); }										// +0x04 0x6F2E30
 	virtual Matrix3D Get_Current_Transform(unsigned int time) { return(Matrix3D(true)); }		// +0x08 0x6F2E50  // NAME 5 thunk confirmed [time 2 builder]; was Unknown_08: the base's
 	virtual Vector3 Get_Current_Position(unsigned int time) { return(Vector3(0.0f, 0.0f, 0.0f)); }	// +0x0C 0x6F2EA0  // NAME 5 thunk confirmed [time 2 builder]; was Unknown_0C: the base's
 	virtual Vector3 Get_Current_Velocity(unsigned int time) { return(Vector3(0.0f, 0.0f, 0.0f)); }	// +0x10 0x6F2ED0  // NAME 5 thunk confirmed [time 2 builder]; was Unknown_10: the base's
