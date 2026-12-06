@@ -54,8 +54,8 @@
 // Trap: a trybatch form on data_binder.h alone compiles the tree's header (co_data.h's quoted include finds its
 // tree neighbour): add no-op hunks on co_data.h and g_assert.h.
 //
-// Run 2026-12-05, builder N1 (Fable, high): EXACT (0x79E300 and its four twins), 232 forms in 10 trybatch batches
-// (variants in the N1b worktree's .work/N1/v_79e300_{ck,b,c,d,e,f,g,h,i,j}.py).
+// Run 2026-12-05, builder N1 (Fable, high): EXACT (0x79E300 and its four twins), 264 forms in 11 trybatch batches
+// (variants in the N1b worktree's .work/N1/v_79e300_{ck,b,c,d,e,f,g,h,i,j,k}.py).
 //
 // 1. The thunk order's names (lever b). The binder's key is 'const ClientObjectClass *' and the value maps hash
 //    with a global struct 'pointer_hash' (pair's constructor in 5 of 5 windows with QBV / ABQBV; hashtable::resize
@@ -107,3 +107,11 @@
 //    Lead for the next round: the missing cost is small and sits in the Has / Get path before Bind (one more
 //    basic block in Has does it); a form of Get_Value_Map's or Has's source with the client's code and one
 //    more inline unit would remove Bind's read.
+//
+// 5. D302, third round (batch k, --file-check; dead reads {Bind's off, Get's off, both off, both off + tag
+//    constructor}): the const Get_Value_Map found-first ('if (it != Types.end()) return(...); return(0);'), as a
+//    ternary (either order) or through a 'void *value_map = 0' local; Has with its body nested under
+//    'if (value_map != 0)'; the access Get with the create part nested under 'if (create)', inverted
+//    ('if (!binder.Has(..)) {..} return(binder.Get(..));') or as 'else if (!create)': none exact. Best: residue 8,
+//    frame 0x4C, 230 rows (Bind's read off; Has nested or the else-if form compile as the plain form there);
+//    every form with Get's read off stays at 194 rows or fewer, or 229 with the tag constructor.
