@@ -1,0 +1,17 @@
+HYPOTHESIS = 'N2 s1: 0x6D5170 the timer 4-loop earlier in the source (the client hoists its zero xor ecx above the +0x26C store: the loop preheader before ShowDelay), line count kept'
+FILE = 'app/client/fontsys.cpp'
+SYMBOL = 'FontSys::Unknown_6D5170'
+ADDRESS = 0x6D5170
+L = '\tfor (i = 0; i < 4; i++) Unknown274[12 + i] = 0; Unknown254[0]'
+CUT = (L, '\tUnknown254[0]')
+LOOP = 'for (i = 0; i < 4; i++) Unknown274[12 + i] = 0; '
+def before(anchor):
+    return (anchor, '\t' + LOOP + anchor[1:])
+FORMS = {
+    'before_showdelay': [CUT, before('\tShowDelay = 0;\n')],
+    'before_270': [CUT, before('\tUnknown270 = 0;\n')],
+    'before_2b4': [CUT, before('\t((UnknownFontSys2B4Struct *)&Width)->Init();\n')],
+    'before_430': [CUT, before('\t((UnknownFontSys430Struct *)Unknown430)->Set();\n')],
+    'after_2b4': [CUT, ('\t((UnknownFontSys2B4Struct *)&Width)->Init();\n', '\t((UnknownFontSys2B4Struct *)&Width)->Init(); ' + LOOP + '\n')],
+    'top': [CUT, ('\tUnknown4DC = 1.0f;\n', '\t' + LOOP + 'Unknown4DC = 1.0f;\n')],
+}

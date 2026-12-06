@@ -1,0 +1,61 @@
+HYPOTHESIS = 'N2 b1 (D302 devices lever): fontsys.cpp without its address-less inline layers and dead reads: Pass_Vertex_Color written out, Approach written out at Update_Text, the dead Peek_Model x2 removed, alone and together'
+FILE = 'app/client/fontsys.cpp'
+SYMBOL = 'FontSys::Update_Text'
+ADDRESS = 0x6D64C0
+
+R = [("End_Vertex(); Peek_Model(); Peek_Model();", "End_Vertex();")]
+P = [("\t\tif (pass) Pass_Vertex_Color(this, second[0], second[1], second[2], WWMath::Min(color[3], Unknown2F4[2]));\n\t\telse Pass_Vertex_Color(this, color[0], color[1], color[2], WWMath::Min(color[3], Unknown2F4[2]));\n",
+      "\t\tif (pass) Set_Vertex_Color(Vector4(second[0], second[1], second[2], WWMath::Min(color[3], Unknown2F4[2])));\n\t\telse Set_Vertex_Color(Vector4(color[0], color[1], color[2], WWMath::Min(color[3], Unknown2F4[2])));\n")]
+def appr(i):
+    return ("\tcolor[%d] = Approach(color[%d], target[%d], 1.0f);" % (i, i, i),
+            "\t{ float value = color[%d]; float goal = target[%d]; if (value > goal) { value -= 1.0f; if (goal > value) value = goal; } else if (value < goal) { value += 1.0f; if (goal < value) value = goal; } color[%d] = value; }" % (i, i, i))
+A = [appr(0), appr(1), appr(2)]
+def appr2(i):
+    return ("\tcolor[%d] = Approach(color[%d], target[%d], 1.0f);" % (i, i, i),
+            "\tif (color[%d] > target[%d]) { color[%d] -= 1.0f; if (target[%d] > color[%d]) color[%d] = target[%d]; } else if (color[%d] < target[%d]) { color[%d] += 1.0f; if (target[%d] < color[%d]) color[%d] = target[%d]; }" % ((i,) * 14))
+A2 = [appr2(0), appr2(1), appr2(2)]
+
+FORMS = {
+    'R': R,
+    'P': P,
+    'A': A,
+    'A2': A2,
+    'RP': R + P,
+    'RA': R + A,
+    'PA': P + A,
+    'RPA': R + P + A,
+    'RPA2': R + P + A2,
+}
+HYPOTHESIS = "N2 u1: 0x6D64C0 the coordinator's N6 lever: the clip computations the client repeats four times (scale, max / min, unscale) as file-scope inline helpers with by-value parameters, line count kept"
+FILE = 'app/client/fontsys.cpp'
+SYMBOL = 'FontSys::Update_Text'
+ADDRESS = 0x6D64C0
+A = 'static inline void Pass_Vertex_Color'
+def D(h): return (A, h + ' ' + A)
+UNS = 'static inline int Unscale(int value, float scale) { return (int)((float)value / scale); }'
+LOHI = 'static inline int Clip_Low(int limit, int value, float scale) { return (int)((float)(limit > value ? limit : value) / scale); } static inline int Clip_High(int limit, int value, float scale) { return (int)((float)(limit < value ? limit : value) / scale); }'
+SC = 'static inline int Scaled(float value, float scale) { return (int)(value * scale); }'
+L0 = ("int left = (int)((float)(r0 > v ? r0 : v) / Scale);", "int left = %s;")
+def clamps(fmt):
+    rows = [("int left = (int)((float)(r0 > v ? r0 : v) / Scale);", 'left', 'r0', '>'),
+            ("int right = (int)((float)(r1 < v ? r1 : v) / Scale);", 'right', 'r1', '<'),
+            ("int top_limit = (int)((float)(r2 > v ? r2 : v) / Scale);", 'top_limit', 'r2', '>'),
+            ("int bottom_limit = (int)((float)(r3 < v ? r3 : v) / Scale);", 'bottom_limit', 'r3', '<')]
+    return [(old, 'int %s = %s;' % (name, fmt(r, op))) for old, name, r, op in rows]
+U = clamps(lambda r, op: 'Unscale(%s %s v ? %s : v, Scale)' % (r, op, r))
+LH = clamps(lambda r, op: '%s(%s, v, Scale)' % ('Clip_Low' if op == '>' else 'Clip_High', r))
+def scaled():
+    out = []
+    for n, e in (('clip_l', 'Unknown430[0] * sx'), ('clip_r', 'Unknown430[1] * sx'), ('clip_t', 'Unknown430[2] * sy'), ('clip_b', 'Unknown430[3] * sy'),
+                 ('r0', 'TextRect[0] * Scale'), ('r1', 'TextRect[1] * Scale'), ('r2', 'TextRect[2] * Scale'), ('r3', 'TextRect[3] * Scale')):
+        a, b = e.split(' * ')
+        out.append(('int %s = (int)(%s);' % (n, e), 'int %s = Scaled(%s, %s);' % (n, a, b)))
+    return out
+S = scaled()
+FORMS = {
+    'unscale': [D(UNS)] + U,
+    'lowhigh': [D(LOHI)] + LH,
+    'scaled': [D(SC)] + S,
+    'scaled_unscale': [D(SC + ' ' + UNS)] + S + U,
+    'scaled_lowhigh': [D(SC + ' ' + LOHI)] + S + LH,
+}
