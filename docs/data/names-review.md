@@ -22297,6 +22297,8 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `MAX_FACILITY` | `app/client/ui_starbase.cpp:2900` | builder: the FAIL_IF's |
 | 2 | `sclient` | `app/client/ui_starbase.cpp:2971` | builder |
 | 2 | `it` | `app/client/ui_starbase.cpp:2972` | builder |
+| 2 | `savatar` | `app/client/ui_starbase.cpp:2973` | builder |
+| 2 | `target` | `app/client/ui_starbase.cpp:2985` | builder: the avatar the chosen option acts on |
 | 2 | `client` | `app/client/ui_starbase.cpp:3074` | builder |
 | 2 | `group` | `app/client/ui_starbase.cpp:3119` | builder: the set GroupInfo field |
 | 2 | `client` | `app/client/ui_starbase.cpp:3160` | builder |

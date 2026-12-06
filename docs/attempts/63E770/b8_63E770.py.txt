@@ -1,0 +1,17 @@
+HYPOTHESIS = 'N21 on 0x63E770 (the 0x63DFE0 form): the found avatar entry as a ternary pointer before the tests, with the find in place or through Find_Entry'
+FILE = 'app/client/ui_starbase.cpp'
+SYMBOL = 'StarbaseInterface::Unknown_63E770'
+ADDRESS = 0x63E770
+OLD = ('\t\tif (found != UnknownD4.end() && (*found).second) {\n'
+       '\t\t\tAvatarClass *avatar = (*found).second->Avatar.Peek();\t// NAME 2 builder\n')
+TERN = ('\t\tUIStarbaseUnknownCCClass *savatar = found != UnknownD4.end() ? (*found).second : NULL; if (savatar) {\n'
+        '\t\t\tAvatarClass *avatar = savatar->Avatar.Peek();\t// NAME 2 builder\n')
+TERN0 = ('\t\tUIStarbaseUnknownCCClass *savatar = found != UnknownD4.end() ? (*found).second : NULL; if (savatar != NULL) {\n'
+         '\t\t\tAvatarClass *avatar = savatar->Avatar.Peek();\t// NAME 2 builder\n')
+FIND = ('= Find_Entry(UnknownD4, entry->ID);', '= UnknownD4.find(entry->ID);')
+FORMS = {
+    'tern': [(OLD, TERN)],
+    'tern_find': [(OLD, TERN), FIND],
+    'tern_ne_find': [(OLD, TERN0), FIND],
+    'and_read_find': [(OLD, OLD.replace('(*found).second->Avatar.Peek()', 'savatar->Avatar.Peek()').replace('&& (*found).second) {', '&& (savatar = (*found).second) != NULL) {').replace('\t\tif (found', '\t\tUIStarbaseUnknownCCClass *savatar; if (found')), FIND],
+}

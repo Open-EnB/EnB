@@ -2959,7 +2959,7 @@ void StarbaseInterface::Unknown_63DCD0(int facility)
 }
 
 
-// NOT EXACT: 0x63DFE0, inline-budget (explain.py: 16 calls against 18; behaviour the client's; frame: 0x50 against the client's 0x54, its three early-out blocks kept in place with their own epilogues where ours merges two at the end; O4; case 3 before case 4: the client's EH states number case 3's packet temporary 0; D4 2026-11-24: every differing region codegen; BD4: over SGI's hash_map ours inlines both const_iterator conversions the client calls (0x6439B0), find called as the client's)
+// NOT EXACT: 0x63DFE0, inline-budget (explain.py: 16 calls against 18; behaviour the client's; frame: 0x44 against the client's 0x54; N21 2026-12-05: the found avatar as a ternary lays the left-the-area return in place as the client, the target id read before the switch as the client's ecx (residue 55 -> 22); left: the two const_iterator conversions 0x6439B0 the client calls; O4; case 3 before case 4: the client's EH states number case 3's packet temporary 0; D4 2026-11-24: every differing region codegen; BD4: over SGI's hash_map ours inlines both const_iterator conversions the client calls (0x6439B0), find called as the client's)
 // 0x63DFE0 (0x638390's frame: the symbol chat menu's chosen option for the avatar UnknownC0.C: 2 a chat to it, 3 a trade
 // (ACTION 20), 4 ACTION 10)
 void StarbaseInterface::Unknown_63DFE0()
@@ -2970,8 +2970,8 @@ void StarbaseInterface::Unknown_63DFE0()
 		}
 		SpaceClientClass *sclient = Client->As_Space_Client();	// NAME 2 builder
 		UIStarbaseUnknownD4Map::const_iterator it = UnknownD4.find(UnknownC0.C);	// NAME 2 builder
-		UIStarbaseUnknownCCClass *savatar;
-		if (it == UnknownD4.end() || (savatar = (*it).second) == NULL) {
+		UIStarbaseUnknownCCClass *savatar = it != UnknownD4.end() ? (*it).second : NULL;	// NAME 2 builder
+		if (savatar == NULL) {
 			sclient->Unknown_74D990(0x13, "The player you are interacting with has left the area.", 0);
 			Unknown1F8->Deactivate();
 			return;
@@ -2982,17 +2982,17 @@ void StarbaseInterface::Unknown_63DFE0()
 		}
 		int option = Unknown1F8->Unknown_645DC0();
 		if (option) {
-			switch (option) {
+			unsigned int target = savatar->Unknown00; switch (option) {	// NAME 2 builder: the avatar the chosen option acts on
 				case 3:
 					{
 						StarbaseViewClass *view = (StarbaseViewClass *)sclient->StarbaseView;
 						if (view && view->PTrade && !view->PTrade->Active) {
-							sclient->Send_Packet(&ActionPacketClass(sclient->Get_Avatar_ID(), 0x14, savatar->Unknown00, 0));
+							sclient->Send_Packet(&ActionPacketClass(sclient->Get_Avatar_ID(), 0x14, target, 0));
 						}
 					}
 					break;
 				case 4:
-					sclient->Send_Packet(&ActionPacketClass(sclient->Get_Avatar_ID(), 10, savatar->Unknown00, 0));
+					sclient->Send_Packet(&ActionPacketClass(sclient->Get_Avatar_ID(), 10, target, 0));
 					break;
 				case 2:
 					if (savatar->Avatar) {

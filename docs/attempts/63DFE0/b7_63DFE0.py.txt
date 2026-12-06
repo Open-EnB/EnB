@@ -1,0 +1,16 @@
+HYPOTHESIS = 'N21 on 0x63DFE0: the client loads savatar->Unknown00 into ecx before the switch dispatch (cases 3 and 4 push it): the target id read into a local before the switch'
+FILE = 'app/client/ui_starbase.cpp'
+SYMBOL = 'StarbaseInterface::Unknown_63DFE0'
+ADDRESS = 0x63DFE0
+SW = '\t\tif (option) {\n\t\t\tswitch (option) {\n'
+C3 = 'sclient->Send_Packet(&ActionPacketClass(sclient->Get_Avatar_ID(), 0x14, savatar->Unknown00, 0));'
+C4 = 'sclient->Send_Packet(&ActionPacketClass(sclient->Get_Avatar_ID(), 10, savatar->Unknown00, 0));'
+OLD = '\t\tUIStarbaseUnknownCCClass *savatar;\n\t\tif (it == UnknownD4.end() || (savatar = (*it).second) == NULL) {\n'
+ID = [(C3, C3.replace('savatar->Unknown00', 'target')), (C4, C4.replace('savatar->Unknown00', 'target'))]
+FORMS = {
+    'id_in_if': [(SW, '\t\tif (option) {\n\t\t\tunsigned int target = savatar->Unknown00;\n\t\t\tswitch (option) {\n'.replace('\n\t\t\tswitch', ' switch'))] + ID,
+    'id_int_in_if': [(SW, '\t\tif (option) {\n\t\t\tint target = savatar->Unknown00; switch (option) {\n')] + ID,
+    'id_before_option': [('\t\tint option = Unknown1F8->Unknown_645DC0();\n', '\t\tint option = Unknown1F8->Unknown_645DC0(); unsigned int target = savatar->Unknown00;\n')] + ID,
+    'id_in_if_tern': [(SW, '\t\tif (option) {\n\t\t\tunsigned int target = savatar->Unknown00; switch (option) {\n'),
+                      (OLD, '\t\tUIStarbaseUnknownCCClass *savatar = it != UnknownD4.end() ? (*it).second : NULL;\n\t\tif (savatar == NULL) {\n')] + ID,
+}
