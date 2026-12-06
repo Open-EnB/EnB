@@ -1,0 +1,47 @@
+HYPOTHESIS = ('TargetMFDInterface::Unknown_90 0x5BECF0 order residue (the case block\'s Font load hoisted above the lea). '
+              'Coordinator lever 2026-12-05 (N6, gutter_data 0x7B63C0): the pair the client repeats in each arm written '
+              'once as a file-scope inline helper with by-value parameters. Measure only (D302).')
+FILE = 'app/client/ui_mfd.cpp'
+SYMBOL = ''
+ADDRESS = 0x5BECF0
+
+ANCH = '// NOT EXACT: 0x5BECF0, the case block'
+H = ('static inline void Set_Types(MFDInterface *mfd, int first, int second) { mfd->Set_Type(mfd->InfoLines[0], first); '
+     'mfd->Set_Type(mfd->InfoLines[1], second); } ')
+HR = ('static inline void Set_Types(MFDInterface &mfd, int first, int second) { mfd.Set_Type(mfd.InfoLines[0], first); '
+      'mfd.Set_Type(mfd.InfoLines[1], second); } ')
+HL = ('static inline void Set_Types(MFDInterface::InfoLineStruct *lines, MFDInterface *mfd, int first, int second) { '
+      'mfd->Set_Type(lines[0], first); mfd->Set_Type(lines[1], second); } ')
+
+CASE = ('\t\t\t\tSet_Type(InfoLines[0], 1);\n'
+        '\t\t\t\tSet_Type(InfoLines[1], 3);\n')
+DEF = ('\t\t\t\tSet_Type(InfoLines[0], 0);\n'
+       '\t\t\t\tSet_Type(InfoLines[1], 0);\n')
+ELSE = ('\t\tSet_Type(InfoLines[0], 0);\n'
+        '\t\tSet_Type(InfoLines[1], 0);\n\t}\n}\n')
+
+SRC = open(FILE, encoding='utf-8').read()
+s = SRC.index('void TargetMFDInterface::Unknown_90()')
+e = SRC.index('\n}\n', s) + 3
+BODY = SRC[s:e]
+
+
+def form(pre, call, where=('case', 'def', 'else')):
+    b = BODY
+    if 'case' in where:
+        b = b.replace(CASE, '\t\t\t\t' + call % (1, 3) + '\n\n')
+    if 'def' in where:
+        b = b.replace(DEF, '\t\t\t\t' + call % (0, 0) + '\n\n')
+    if 'else' in where:
+        b = b.replace(ELSE, '\t\t' + call % (0, 0) + '\n\n\t}\n}\n')
+    assert b != BODY
+    return [(ANCH, pre + ANCH), (BODY, b)]
+
+
+FORMS = {
+    'ptr_all': form(H, 'Set_Types(this, %d, %d);'),
+    'ptr_case': form(H, 'Set_Types(this, %d, %d);', ('case',)),
+    'ptr_defelse': form(H, 'Set_Types(this, %d, %d);', ('def', 'else')),
+    'ref_all': form(HR, 'Set_Types(*this, %d, %d);'),
+    'lines_all': form(HL, 'Set_Types(InfoLines, this, %d, %d);'),
+}

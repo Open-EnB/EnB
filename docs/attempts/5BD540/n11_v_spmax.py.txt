@@ -1,0 +1,41 @@
+HYPOTHESIS = ('Get_Value 0x5BD540 with 7-9 first and 14 last (case 6\'s first Set_Dir inline as the client, res 6, '
+              'the Set_SP_Percent overload not needed): case 11 then inlines Find_Valid (Find 0x546710 called) where '
+              'the client calls 0x5BF210. Set_SP_Max / Set_SP_Percent spellings that keep 0x5BE330 / 0x5BDED0 exact.')
+import re, os
+FILE = 'app/client/ui_mfd.cpp'
+SYMBOL = ''
+ADDRESS = int(os.environ.get('N11_ADDR', '0x5BD540'), 16)
+
+SRC = open(FILE, encoding='utf-8').read()
+start = SRC.index('\tswitch (type) {\n', SRC.index('void MFDInterface::Get_Value('))
+end = SRC.index('\t}\n}\n', start)
+SWITCH = SRC[start:end]
+CASES = {}
+for m in re.finditer(r'\t\tcase (\d+):\n\t\t\t(.*)\n\t\t\tbreak;\n', SWITCH):
+    CASES[int(m.group(1))] = m.group(0)
+ORDER = [7, 8, 9, 1, 2, 3, 4, 13, 5, 6, 10, 11, 12, 14]
+SW_B = '\tswitch (type) {\n' + ''.join(CASES[c] for c in ORDER)
+SW_NOV = SW_B.replace('Set_SP_Percent(value);', 'Set_SP_Percent(value, false);')
+
+MAX_OLD = ('\tAuxDataClass *aux = value.Target->AuxData;\t// NAME 2 builder\n'
+           '\tif (aux != NULL) {\n'
+           '\t\tconst DeltaTemplate<float> *max = Find_Valid<DeltaTemplate<float> >(aux, "MaxShieldPower");')
+MAX_NOAUX = ('\n'
+             '\tif (value.Target->AuxData != NULL) {\n'
+             '\t\tconst DeltaTemplate<float> *max = Find_Valid<DeltaTemplate<float> >(value.Target->AuxData, "MaxShieldPower");')
+MAX_NOIF = ('\tAuxDataClass *aux = value.Target->AuxData;\n'
+            '\t{\n'
+            '\t\tconst DeltaTemplate<float> *max = Find_Valid<DeltaTemplate<float> >(aux, "MaxShieldPower");')
+VAL_OLD = '\t\t\tvalue.Int = (int)max->Value;\n'
+VAL_GET = '\t\t\tvalue.Int = (int)max->Get_Value();\n'
+
+assert MAX_OLD in SRC and VAL_OLD in SRC
+
+FORMS = {}
+for sw_name, sw in (('b', SW_B), ('nov', SW_NOV)):
+    base = [(SWITCH, sw)]
+    FORMS[sw_name] = base
+    FORMS[sw_name + '_noaux'] = base + [(MAX_OLD, MAX_NOAUX)]
+    FORMS[sw_name + '_noif'] = base + [(MAX_OLD, MAX_NOIF)]
+    FORMS[sw_name + '_get'] = base + [(VAL_OLD, VAL_GET)]
+    FORMS[sw_name + '_noaux_get'] = base + [(MAX_OLD, MAX_NOAUX), (VAL_OLD, VAL_GET)]

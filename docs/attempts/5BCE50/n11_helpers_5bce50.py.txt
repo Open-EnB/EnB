@@ -1,0 +1,66 @@
+HYPOTHESIS = ('Update_Line 0x5BCE50 register residue (line in ebx for the whole function; the client esi, reloaded from its '
+              'slot after each inline string op). Coordinator lever 2026-12-05 (N6, gutter_data 0x7B63C0): the test the '
+              'client repeats in every arm written once as a file-scope inline helper with by-value parameters (the '
+              'inlined parameter copies move values between registers and memory). Measure only (D302: an invented layer '
+              'lands only on the coordinator\'s call).')
+FILE = 'app/client/ui_mfd.cpp'
+SYMBOL = ''
+ADDRESS = 0x5BCE50
+
+ANCH = '// NOT EXACT: 0x5BCE50, register only'
+HI = ('static inline bool Same_Int(bool force, int old_value, int new_value) { return(!force && old_value == new_value); } '
+      'static inline bool Same_Float(bool force, float old_value, float new_value) { return(!force && old_value == new_value); } ')
+HIP = ('static inline bool Same_Int(bool force, const char *text, int new_value) { return(!force && *(int *)text == new_value); } '
+       'static inline bool Same_Float(bool force, const char *text, float new_value) { return(!force && *(float *)text == new_value); } ')
+HS = ('static inline void Show_Text(FontSys *font, int type, const char *text) { std::string str(""); '
+      'if (strcmp(UIMFDLabels[type], " ") != 0) { str = UIMFDLabels[type]; } str += text; font->Change_Text(str.c_str(), 0); } ')
+HSL = ('static inline void Show_Text(MFDInterface::InfoLineStruct &line, const char *text) { std::string str(""); '
+       'if (strcmp(UIMFDLabels[line.Type], " ") != 0) { str = UIMFDLabels[line.Type]; } str += text; line.Font->Change_Text(str.c_str(), 0); } ')
+HSET = 'static inline void Set_Int(char *text, int value) { *(int *)text = value; } '
+
+INT_T = '\t\tif (!force && *(int *)line.Text == value.Int) {\n'
+FLT_T = '\t\tif (!force && *(float *)line.Text == value.Float) {\n'
+INT_H = '\t\tif (Same_Int(force, *(int *)line.Text, value.Int)) {\n'
+FLT_H = '\t\tif (Same_Float(force, *(float *)line.Text, value.Float)) {\n'
+INT_HP = '\t\tif (Same_Int(force, line.Text, value.Int)) {\n'
+FLT_HP = '\t\tif (Same_Float(force, line.Text, value.Float)) {\n'
+
+TAIL = ('\tstd::string str("");\n'
+        '\tif (strcmp(UIMFDLabels[line.Type], " ") != 0) {\n'
+        '\t\tstr = UIMFDLabels[line.Type];\n'
+        '\t}\n'
+        '\tstr += text;\n'
+        '\tline.Font->Change_Text(str.c_str(), 0);')
+TAIL_HS = '\tShow_Text(line.Font, line.Type, text);\n\n\n\n\n'
+TAIL_HSL = '\tShow_Text(line, text);\n\n\n\n\n'
+STORE = '*(int *)line.Text = value.Int;'
+
+
+def ul(*reps, pre=''):
+    out = [(ANCH, pre + ANCH)] if pre else []
+    return out + list(reps)
+
+
+# the int test is in three arms, the float test in two: replace_all through repeated entries is not supported, so
+# the forms list each occurrence through a unique context below
+SRC = open(FILE, encoding='utf-8').read()
+body_start = SRC.index('void MFDInterface::Update_Line(')
+body_end = SRC.index('\n}\n', body_start)
+BODY = SRC[body_start:body_end]
+
+
+def body_form(new_body, pre):
+    return [(ANCH, pre + ANCH), (BODY, new_body)]
+
+
+FORMS = {
+    'same_both': body_form(BODY.replace(INT_T, INT_H).replace(FLT_T, FLT_H), HI),
+    'same_int': body_form(BODY.replace(INT_T, INT_H), HI),
+    'same_ptr': body_form(BODY.replace(INT_T, INT_HP).replace(FLT_T, FLT_HP), HIP),
+    'show_byval': body_form(BODY.replace(TAIL, TAIL_HS), HS),
+    'show_line': body_form(BODY.replace(TAIL, TAIL_HSL), HSL),
+    'same_show': body_form(BODY.replace(INT_T, INT_H).replace(FLT_T, FLT_H).replace(TAIL, TAIL_HS), HI + HS),
+    'setint': body_form(BODY.replace(STORE, 'Set_Int(line.Text, value.Int);'), HSET),
+}
+for k, v in FORMS.items():
+    assert v[1][0] != v[1][1], k

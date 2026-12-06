@@ -1,0 +1,68 @@
+HYPOTHESIS = ('Get_Value 0x5BD540: the empty cases 7, 8, 9, 14 with or without their (empty, inlined) setter calls, over five bins; and without the one-argument Set_SP_Percent layer (D302 lever 1)')
+import re, itertools
+FILE = 'app/client/ui_mfd.cpp'
+SYMBOL = ''
+ADDRESS = 0x5BD540
+
+SRC = open(FILE, encoding='utf-8').read()
+start = SRC.index('\tswitch (type) {\n', SRC.index('void MFDInterface::Get_Value('))
+end = SRC.index('\t}\n}\n', start)
+SWITCH = SRC[start:end]
+CASES = {}
+for m in re.finditer(r'\t\tcase (\d+):\n\t\t\t(.*)\n\t\t\tbreak;\n', SWITCH):
+    CASES[int(m.group(1))] = m.group(0)
+assert len(CASES) == 14
+# bins: 0 before case 1, 1 between 6 and 10, 2 between 10 and 11, 3 between 11 and 12, 4 after 12
+BEFORE = {0: 1, 1: 10, 2: 11, 3: 12}
+CODE = [1, 2, 3, 4, 13, 5, 6, 10, 11, 12]
+EMPTY = [7, 8, 9, 14]
+
+
+def order(bins):
+    out = []
+    for c in CODE:
+        for e, b in zip(EMPTY, bins):
+            if b < 4 and BEFORE[b] == c:
+                out.append(e)
+        out.append(c)
+    for e, b in zip(EMPTY, bins):
+        if b == 4:
+            out.append(e)
+    return out
+
+
+
+
+def order_k(bins):
+    # bins: one entry per present empty site (7, 8, 9, 14 in that order); the rest are labels with no call, at the end
+    present = EMPTY[:len(bins)]
+    absent = EMPTY[len(bins):]
+    out = []
+    for c in CODE:
+        for e, b in zip(present, bins):
+            if b < 4 and BEFORE[b] == c:
+                out.append(e)
+        out.append(c)
+    for e, b in zip(present, bins):
+        if b == 4:
+            out.append(e)
+    return out, absent
+
+
+def switch_k(bins, no_overload=False):
+    o, absent = order_k(bins)
+    text = '\tswitch (type) {\n' + ''.join(CASES[c] for c in o)
+    for e in absent:
+        text += re.sub(r'\t\t\t.*\n\t\t\tbreak;', '\n\t\t\tbreak;', CASES[e])
+    if no_overload:
+        text = text.replace('Set_SP_Percent(value);', 'Set_SP_Percent(value, false);')
+    return text
+
+
+FORMS = {}
+for k in range(4):
+    for bins in itertools.combinations_with_replacement(range(5), k):
+        FORMS['k%d_%s' % (k, ''.join(map(str, bins)))] = [(SWITCH, switch_k(bins))]
+for k in range(5):
+    for bins in itertools.combinations_with_replacement((0, 4), k):
+        FORMS['nov%d_%s' % (k, ''.join(map(str, bins)))] = [(SWITCH, switch_k(bins, True))]

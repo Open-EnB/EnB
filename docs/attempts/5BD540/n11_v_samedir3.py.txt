@@ -1,0 +1,48 @@
+HYPOTHESIS = ('Get_Value 0x5BD540 / Set_Same_Dir 0x5BDDF0: the client reads the Self matrix from the frame slot (not '
+              'through the returned pointer: Get_Heading(const Matrix3D &) loads [eax]) and shares the slot with the '
+              'inlined Set_Dir; in Get_Value the Self heading inlines at depth 2 where Set_Dir does not. The file\'s '
+              'existing Get_Heading device by value, or taking the object (an inline-instance matrix like Set_Dir\'s).')
+FILE = 'app/client/ui_mfd.cpp'
+SYMBOL = ''
+ADDRESS = 0x5BD540
+
+CUR = ('\t\tUIMFDValueStruct self;\t// NAME 2 builder: the direction value for Self\n'
+       '\t\tself.Target = value.Self;\n'
+       '\t\tself.Flags = 0;\n'
+       '\t\tSet_Dir(self);\n'
+       '\t\tint self_dir = self.Int;\t// NAME 2 builder: Self\'s heading in degrees\n')
+
+GH = ('static inline int Get_Heading(const Matrix3D &m)\t// NAME 3 agree qwen+sonnet: what it does\n'
+      '{\n'
+      '\treturn((int)(atan2(m[0][0], m[1][0]) * MFD_RAD_TO_DEG + 360.0) % 360);\n'
+      '}\n')
+GH_VAL = GH.replace('const Matrix3D &m', 'Matrix3D m')
+GH_OBJ = ('static inline int Get_Heading(ClientObjectClass *obj)\n'
+          '{\n'
+          '\tMatrix3D m = obj->Unknown_28(true); return((int)(atan2(m[0][0], m[1][0]) * MFD_RAD_TO_DEG + 360.0) % 360);\n'
+          '}\n')
+
+SETDIR = ('\tMatrix3D m = value.Target->Unknown_28(true);\n'
+          '\tvalue.Int = (int)(atan2(m[0][0], m[1][0]) * MFD_RAD_TO_DEG + 360.0) % 360;\n')
+
+
+def body(*lines):
+    lines = list(lines)
+    while len(lines) < 5:
+        lines.append('')
+    return ''.join('\t\t' + l + '\n' if l else '\n' for l in lines)
+
+
+USE_MAT = body('int self_dir = Get_Heading(value.Self->Unknown_28(true));')
+USE_OBJ = body('int self_dir = Get_Heading(value.Self);')
+SETDIR_MAT = '\n\tvalue.Int = Get_Heading(value.Target->Unknown_28(true));\n'
+SETDIR_OBJ = '\n\tvalue.Int = Get_Heading(value.Target);\n'
+
+FORMS = {
+    'val': [(GH, GH_VAL), (CUR, USE_MAT)],
+    'val_setdir': [(GH, GH_VAL), (CUR, USE_MAT), (SETDIR, SETDIR_MAT)],
+    'cref_setdir': [(CUR, USE_MAT), (SETDIR, SETDIR_MAT)],
+    'obj': [(GH, GH_OBJ), (CUR, USE_OBJ)],
+    'obj_setdir': [(GH, GH_OBJ), (CUR, USE_OBJ), (SETDIR, SETDIR_OBJ)],
+    'obj_fi': [(GH, GH_OBJ.replace('static inline', 'static __forceinline')), (CUR, USE_OBJ)],
+}

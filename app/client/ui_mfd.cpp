@@ -26,11 +26,11 @@
 #define MFD_RAD_TO_DEG 57.29577791868204	// 0xAF3630  // NAME 2: what it holds
 #include "targeting.h"	// SClient +0x12A4 (the FAIL_IF's '!targeting')
 #include "..\shared\auxdata\delta_numbering.h"	// 0x5BF3A0 numbers the float field's global
-// The compass heading of a transform, in degrees
-static inline int Get_Heading(const Matrix3D &m)	// NAME 3 agree qwen+sonnet: what it does
-{
-	return((int)(atan2(m[0][0], m[1][0]) * MFD_RAD_TO_DEG + 360.0) % 360);
-}
+
+
+
+
+
 #include "..\shared\auth_product.h"
 // 0xB82040 (the text before a line's value, by its type)
 static const char *UIMFDLabels[] = {	// NAME 2: what it holds
@@ -580,7 +580,7 @@ void MFDInterface::Update_Line(InfoLineStruct &line, bool force)
 	line.Font->Change_Text(str.c_str(), 0);
 }
 
-// NOT EXACT: 0x5BD540, case 6 inlines Set_Same_Dir but calls Set_Dir for Self as well as Target (the client inlines the first heading); case 2's inlined Set_Turn_To schedules fmul before add eax, -180 (2 rows; the client adds first). Case 12 calls Set_SP_Percent through its inline one-argument overload, so the nested 0x5BE120 is called as the client does (49 -> 2). The cases without code (7-9: Set_Level, Set_Prof, Set_Race; 14: Set_Rel_Vel) leave no bytes, so the client's jump table does not fix their place among the ten with code (1 2 3 4 13 5 6 10 11 12): 14 stands beside 13 and 7-9 after the shield cases 10-12. Of the 22 placements (7-9 as a block at each of 11 slots x 14 after 13 or at the end) only this one and 7-9 between 11 and 12 with 14 at the end kept the function at two rows with the first heading written in place and the file's set find 0x5BF210 out of line as the client's; this one keeps the shield cases together (F4 m3 / m5)
+// NOT EXACT: 0x5BD540, inline-budget: since Set_Same_Dir 0x5BDDF0 reads Self's heading through Set_Dir (#457, exact: the two inlined Set_Dir share one matrix slot) case 6 calls Set_Dir out of line twice where the client inlines the first (res 36; the heading written in place gave 2 but frame 0x60 in 0x5BDDF0). Case 12 calls Set_SP_Percent through its inline one-argument overload, so the nested 0x5BE120 is called as the client does. The cases without code (7-9: Set_Level, Set_Prof, Set_Race; 14: Set_Rel_Vel) leave no bytes, but their place moves the nested inline cuts: with 7-9 first and 14 last case 6 is the client's (res 6, the overload not needed) but case 11 then inlines Find_Valid and calls Find where the client calls 0x5BF210 (-1 pair); no placement of the four, with or without their calls, gives both (N11, run 2026-12-05). Case 2's inlined Set_Turn_To schedules fmul before add eax, -180 (2 rows)
 void MFDInterface::Get_Value(int type, UIMFDValueStruct &value)
 {
 	value.Flags = 0;
