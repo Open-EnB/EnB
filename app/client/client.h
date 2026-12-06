@@ -30,7 +30,7 @@
 class KernelClass;
 class HeightMapClass;
 class RenderObjClass;
-class SubPartsPacket;
+
 class VirtualPacketClass;
 class ConnectionClass;
 class SplineDatabaseClass;

@@ -45,7 +45,7 @@ class AudibleSoundClass; class AuxDataName;
 // co.cpp's +0xB4 object is the client's lego root (client_lego_root.h; 0x731FA0 makes it)
 // The +0xB4 object's source (cdecl; co.cpp's constructor assigns its result)
 class ClientObjectClass; class Unknown70E2E0Class;	// co_subtypes.h's (slot +0x44 returns it)
-class AuxDataClass; class DeltaContainer;
+class AuxDataClass;
 RefCountPtr<ClientLegoRootClass> Unknown_731FA0(ClientObjectClass *object);	// 0x731FA0  // NAME 1 [object]: neutral
 
 
@@ -102,7 +102,7 @@ public:
 };
 
 void Play_State_Animation(RenderObjClass *model, int state, float unknown);	// shiputils.cpp (cdecl; a float: ui_starbase.cpp's 0x634140 pushes 1.0f)  // NAME 1 [model, state, unknown]: co.cpp passes the model, 1 or 2, and 0
-void Set_Engine_Glow(RenderObjClass *model, bool on);	// (cdecl; co.cpp's 0x7008B0 passes the model and 0; the engine sounds 0x6FDBD0 push a bool's whole dword)  // NAME 1 [model, on]: what co.cpp passes
+
 class SubPartsPacket;
 class ClientClass;
 
