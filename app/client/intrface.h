@@ -52,15 +52,15 @@ public:
 };
 
 class KeysSavedEvent;
-class ControlKeysManager;
-class GadgetGroupToFrontEvent;
-struct InterfaceKeyEntryStruct;
 
-struct InterfaceRenderObjEntryStruct;
-class RenderObjClass;
+class GadgetGroupToFrontEvent;
+
+
+
+
 class SceneClass;
 
-#include "control_key_list.h"	// ControlKeyListClass / InterfaceKeyListClass (+0x4C)
+#include "control_key_list.h"	// ControlKeyListClass (+0x4C)
 
 #include "intrlist.h"	// InterfaceUnknown58Class (+0x58)
 
@@ -70,7 +70,7 @@ class InterfaceKeyHandlerClass;
 // (+0x44 / +0x48 gclass.cpp's two asserted functions), +0x64..+0x78 the one-line defaults 0x515690-0x515750
 // emitted next to smouse.cpp, +0x58 / +0x5C / +0x60 / +0x7C / +0x80 / +0x84 intrface.cpp's (activate /
 // deactivate). The views release them through the RefCountClass at +0x38 (dec [p+0x3C], then [[p+0x38]]'s slot 0)
-class SceneClass;
+
 class InterfaceMemberClass : public GClass, public RefCountClass  // NAME 5 thunk confirmed; was InterfaceClass: 11 of 18 slots land, chance 6.2e-20 (FS 2026-12-04)
 {
 public:

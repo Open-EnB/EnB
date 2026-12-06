@@ -59,7 +59,7 @@ void ControlKeyListClass::Deactivate(InputDispatcherClass *dispatcher, Interface
 /*
 **	Reconstruction notes
 **
-**	client.exe: InterfaceKeyListClass (control_keys_manager.h's ControlKeyListClass: Add 0x721E60,
+**	client.exe: ControlKeyListClass (control_keys_manager.h's ControlKeyListClass: Add 0x721E60,
 **	Remove 0x721EF0), an SList of key entries (0x14 bytes).
 **	0x721D50, 0x721D80, 0x721E60, 0x721EF0, 0x721F40, 0x721F80, 0x721FC0 exact. The entries' own functions
 **	(0x721C70-0x721CF0) are interface_key_entry.cpp's: the client's <string> initialiser 0x721D20 closes their object

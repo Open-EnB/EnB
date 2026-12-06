@@ -21,7 +21,7 @@ public:
 	void Activate();																	// 0x686E90 (activated)	// NAME 3 agree qwen+sonnet; was Unknown_686E90
 	void Deactivate();																	// 0x686EE0 (deactivated)	// NAME 3 agree qwen+sonnet; was Unknown_686EE0
 	void Unknown_686F10(SceneClass *scene);													// 0x686F10 (onto a new view: its scene)  // NAME 1 neutral [scene 3 agree]: what intrface.cpp passes
-	void Unknown_686F10(int scene) { Unknown_686F10((SceneClass *)scene); }	// NAME 1 neutral [scene 3 agree]: the int form, cast
+
 
 	SList<InterfaceRenderObjEntryStruct> List;												// +0x00 (0x0C bytes)  // NAME 1 neutral: its type
 };
