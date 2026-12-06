@@ -6,7 +6,7 @@
 GalaxyMapPacketClass::GalaxyMapPacketClass(int type, LinearBuffer &buffer, int channel) : Type(type), Data(0), Size(buffer.Get_Size()), Channel(channel)
 {
 	Data = new char[Size];
-	memcpy(Data, buffer.Buffer, Size);
+	memcpy(Data, buffer.Get_Buffer(), Size);
 }
 
 GalaxyMapPacketClass::GalaxyMapPacketClass(PacketClass *raw) : Type(-1), Data(0), Size(0), Channel(0)

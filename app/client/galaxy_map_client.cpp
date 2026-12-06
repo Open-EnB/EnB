@@ -181,7 +181,7 @@ void GalaxyMapClient::Unknown_7A52F0(LinearBuffer &buffer)
 		delete ExploredBits;
 		ExploredBits = NULL;
 	}
-	ExploredBits = new BitSet(data = buffer.Buffer, buffer.Get_Size());
+	ExploredBits = new BitSet(data = buffer.Get_Buffer(), buffer.Get_Size());
 	buffer.Skip(buffer.Get_Size());
 
 

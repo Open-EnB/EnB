@@ -111,16 +111,16 @@ void AvatarFileClass::Save_Avatar(int slot, AvatarDescriptionClass *avatar, Ship
 	LinearBuffer buffer(size, 0x400);
 	RawFileClass file;
 	bool ok = Get_File_Name(slot, path);
-	path.Peek_Buffer();
+
 	if (ok) {
 		file.Open(path, RawFileClass::WRITE);
 		if (file.Is_Open()) {
 			avatar->Write_Short(&buffer);
 			ship->Write_Short(&buffer);
 			name->Write(&buffer);
-			int checksum = Unknown_78D450((unsigned char *)buffer.Buffer, size);
+			int checksum = Unknown_78D450((unsigned char *)buffer.Get_Buffer(), size);
 			file.Write(&checksum, 4);
-			file.Write(buffer.Buffer, size);
+			file.Write(buffer.Get_Buffer(), size);
 			file.Close();
 		}
 	}
