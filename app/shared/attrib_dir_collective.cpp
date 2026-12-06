@@ -200,14 +200,14 @@ AttribFunctionModClass::~AttribFunctionModClass()
 {
 	ValueFunction = 0;
 }
-int AttribFunctionModClass::Get_Type() { return Type; }	// 0x4DBB40
+int AttribFunctionModClass::Get_Type() { return Type; }	// 0x4DBB40  // NAME 2 builder: the base's
 float AttribFunctionModClass::Get_Value()
 {
 	FAIL_IF(!ValueFunction) return 0;
 	return ValueFunction->Calculate();
 }
 
-void *AttribFunctionModClass::Get_Owner() { return Owner; }	// 0x4DBBA0
+void *AttribFunctionModClass::Get_Owner() { return Owner; }	// 0x4DBBA0  // NAME 2 builder: the base's
 
 
 

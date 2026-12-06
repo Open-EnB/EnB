@@ -11,9 +11,9 @@ template <class LIST> class ActiveIteratorsClass	// NAME 1: neutral (D10)
 {
 public:
 	// An element is erased: every iterator on it steps to the next (the managers' 0x49CC60)
-	void Erasing(const LIST::iterator &position)	// NAME 1: what it does
+	void Erasing(const LIST::iterator &position)	// NAME 1 neutral [position 2]: what it does
 	{
-		for (std::vector<LIST::iterator *>::iterator active = Iterators.begin(); active != Iterators.end(); ++active) {
+		for (std::vector<LIST::iterator *>::iterator active = Iterators.begin(); active != Iterators.end(); ++active) {  // NAME 2 builder
 			if (*active != NULL && **active == position) {
 				++(**active);
 			}
@@ -21,9 +21,9 @@ public:
 	}
 
 	// A list is destroyed: every iterator at its end is set NULL, so its walk stops (inline in 0x49BA30)
-	void Invalidate(const LIST::iterator &end)	// NAME 3 agree qwen+sonnet: what it does
+	void Invalidate(const LIST::iterator &end)	// NAME 3 agree qwen+sonnet [end 2]: what it does
 	{
-		for (std::vector<LIST::iterator *>::iterator active = Iterators.begin(); active != Iterators.end(); ++active) {
+		for (std::vector<LIST::iterator *>::iterator active = Iterators.begin(); active != Iterators.end(); ++active) {  // NAME 2 builder
 			if (*active != NULL && **active == end) {
 				*active = NULL;
 			}
@@ -39,7 +39,7 @@ public:
 		if (Iterators.empty()) {
 			return(false);
 		}
-		LIST::iterator *active = Iterators.back();
+		LIST::iterator *active = Iterators.back();  // NAME 2 builder
 		Iterators.pop_back();
 		return(active != NULL);
 	}

@@ -202,7 +202,7 @@ class GalaxyMapRenderMeshClass : public GalaxyMapRenderItemClass  // NAME 1: wha
 public:
 	GalaxyMapRenderMeshClass();								// 0x7A9B20 (out of line: an uncalled copy)
 	virtual ~GalaxyMapRenderMeshClass() { GalaxyMapRenderMeshClass::Release_Item(); }	// 0x7A9C00 (deleting 0x7A9BD0)
-	virtual void Release_Item();							// +0x08 0x7A9CE0
+	virtual void Release_Item();							// +0x08 0x7A9CE0  // NAME 1 neutral: the base's
 	virtual RenderObjClass *Peek_RObj() { return(RObj.Peek()); }	// +0x0C 0x7A9BB0
 
 	bool Set_RObj(const char *name);						// 0x7A9D20
@@ -279,8 +279,8 @@ class GalaxyMapRenderLineClass : public GalaxyMapRenderItemClass  // NAME 1: wha
 public:
 	GalaxyMapRenderLineClass();								// 0x7AA1B0
 	virtual ~GalaxyMapRenderLineClass() { GalaxyMapRenderLineClass::Release_Item(); }	// 0x7AA300 (deleting 0x7AA2D0)
-	virtual void Release_Item();							// +0x08 0x7AA3C0
-	virtual RenderObjClass *Peek_RObj();					// +0x0C 0x7AA400
+	virtual void Release_Item();							// +0x08 0x7AA3C0  // NAME 1 neutral: the base's
+	virtual RenderObjClass *Peek_RObj();					// +0x0C 0x7AA400  // NAME 2 builder: the base's
 
 	RefCountPtr<GalaxyMapLineRObj> Line;				// +0x08  // NAME 2 builder: the FAIL_IF's '!line'
 	RefCountPtr<GalaxyMapLineRObj> &Get_Line();			// 0x7AD070 (out of line in the client)

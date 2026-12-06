@@ -29,8 +29,8 @@ static float Unknown_B9E93C = 1.5f;	// .data 0xB9E93C: how near a gate line pick
 typedef std::hash_map<int, RefCountPtr<GalaxyMapRenderSystemClass> > RenderSystemsType;	// NAME 3 agree qwen+sonnet: what it holds
 typedef std::hash_map<int, RefCountPtr<GalaxyMapRenderSectorClass> > RenderSectorsType;	// NAME 3 agree qwen+sonnet: what it holds
 typedef std::hash_map<int, RefCountPtr<GalaxyMapRenderGateClass> > RenderGatesType;		// NAME 3 agree qwen+sonnet: what it holds
-static GalaxyMapRenderSystemClass *New_Item(const RefCountPtr<GalaxyMapSystemClass> &data) { return(new GalaxyMapRenderSystemClass(data)); }	// 0x7A9370 (static: called without a thunk)  // NAME 3 agree qwen+sonnet: what it does
-static GalaxyMapRenderSectorClass *New_Item(const RefCountPtr<GalaxyMapSectorClass> &data) { return(new GalaxyMapRenderSectorClass(data)); }	// 0x7A93F0 (static)
+static GalaxyMapRenderSystemClass *New_Item(const RefCountPtr<GalaxyMapSystemClass> &data) { return(new GalaxyMapRenderSystemClass(data)); }	// 0x7A9370 (static: called without a thunk)  // NAME 3 agree qwen+sonnet [data 2]: what it does
+static GalaxyMapRenderSectorClass *New_Item(const RefCountPtr<GalaxyMapSectorClass> &data) { return(new GalaxyMapRenderSectorClass(data)); }	// 0x7A93F0 (static)  // NAME 2 builder [data 2]: as the other overloads
 static GalaxyMapRenderGateClass *New_Item(const RefCountPtr<GalaxyMapGateClass> &data) { return(new GalaxyMapRenderGateClass(data)); }	// for Create_Item 0x7B0E10 (inlined there)  // NAME 3 agree qwen+sonnet: as the other overloads
 
 
@@ -1099,7 +1099,7 @@ GalaxyMapRenderMeshClass::GalaxyMapRenderMeshClass() :
 	Scale(1.0f, 1.0f, 1.0f)
 {
 }
-void GalaxyMapRenderMeshClass::Release_Item() { Remove_From_Scene(); RObj = NULL; }	// 0x7A9CE0
+void GalaxyMapRenderMeshClass::Release_Item() { Remove_From_Scene(); RObj = NULL; }	// 0x7A9CE0  // NAME 1 neutral: what it does
 bool GalaxyMapRenderMeshClass::Set_RObj(const char *name)
 {
 	RefCountPtr<RenderObjClass> robj;	// NAME 3 agree qwen+sonnet
@@ -1175,8 +1175,8 @@ GalaxyMapRenderLineClass::GalaxyMapRenderLineClass()
 {
 	Line = Create_NEW(new GalaxyMapLineRObj());
 }
-void GalaxyMapRenderLineClass::Release_Item() { Remove_From_Scene(); Line = NULL; }	// 0x7AA3C0
-RenderObjClass *GalaxyMapRenderLineClass::Peek_RObj() { return(Line.Peek()); }	// 0x7AA400
+void GalaxyMapRenderLineClass::Release_Item() { Remove_From_Scene(); Line = NULL; }	// 0x7AA3C0  // NAME 1 neutral: what it does
+RenderObjClass *GalaxyMapRenderLineClass::Peek_RObj() { return(Line.Peek()); }	// 0x7AA400  // NAME 2 builder: the base's
 GalaxyMapRenderSystemClass::GalaxyMapRenderSystemClass(const RefCountPtr<GalaxyMapSystemClass> &data) :
 	Data(data), Position(false)
 {

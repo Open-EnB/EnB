@@ -60,7 +60,7 @@ public:
 	bool Shown;											// +0x1C  // NAME 2: what it holds
 };
 
-template <class CONTEXT> RefCountPtr<UIMFDExtendedContextWatchClass<CONTEXT> > UIMFDExtendedContextWatchClass<CONTEXT>::Create(const DeltaContainer *field, ClientObjectClass *self, ClientObjectClass *co, MFDInterface *owner)
+template <class CONTEXT> RefCountPtr<UIMFDExtendedContextWatchClass<CONTEXT> > UIMFDExtendedContextWatchClass<CONTEXT>::Create(const DeltaContainer *field, ClientObjectClass *self, ClientObjectClass *co, MFDInterface *owner)  // NAME 2 builder [field 2, self 2, co 2, owner 2]: as declared
 {
 	FAIL_IF(0 == co) {
 		return(NULL);
@@ -68,7 +68,7 @@ template <class CONTEXT> RefCountPtr<UIMFDExtendedContextWatchClass<CONTEXT> > U
 	return(Create_NEW(new UIMFDExtendedContextWatchClass<CONTEXT>(field, self, co, owner)));
 }
 
-template <class CONTEXT> void UIMFDExtendedContextWatchClass<CONTEXT>::Unknown_08()
+template <class CONTEXT> void UIMFDExtendedContextWatchClass<CONTEXT>::Unknown_08()  // NAME 1 neutral: the base's slot
 {
 	Update_Context();
 	Shown = true;
@@ -77,7 +77,7 @@ template <class CONTEXT> void UIMFDExtendedContextWatchClass<CONTEXT>::Unknown_0
 	}
 }
 
-template <class CONTEXT> void UIMFDExtendedContextWatchClass<CONTEXT>::Unknown_0C()
+template <class CONTEXT> void UIMFDExtendedContextWatchClass<CONTEXT>::Unknown_0C()  // NAME 1 neutral: the base's slot
 {
 	Update_Context();
 	Shown = false;
@@ -86,7 +86,7 @@ template <class CONTEXT> void UIMFDExtendedContextWatchClass<CONTEXT>::Unknown_0
 	}
 }
 
-template <class CONTEXT> void UIMFDExtendedContextWatchClass<CONTEXT>::Unknown_10()
+template <class CONTEXT> void UIMFDExtendedContextWatchClass<CONTEXT>::Unknown_10()  // NAME 1 neutral: the base's slot
 {
 	Update_Context();
 	if (ExtendedContext != NULL) {
@@ -104,11 +104,11 @@ template <class CONTEXT> void UIMFDExtendedContextWatchClass<CONTEXT>::Unknown_1
 
 
 
-template <class CONTEXT> void UIMFDExtendedContextWatchClass<CONTEXT>::Update_Context()
+template <class CONTEXT> void UIMFDExtendedContextWatchClass<CONTEXT>::Update_Context()  // NAME 2 builder: what it does
 {
 	if (Field->Is_Valid()) {
 		if (ExtendedContext == NULL) {
-			MFDInterface *owner = Owner; ExtendedContext = CONTEXT::Create(Self, CO, owner);
+			MFDInterface *owner = Owner; ExtendedContext = CONTEXT::Create(Self, CO, owner);  // NAME 2 builder
 
 
 
