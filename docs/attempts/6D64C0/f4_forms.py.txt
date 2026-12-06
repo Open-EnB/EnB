@@ -1,0 +1,1337 @@
+# F4 (run 2026-12-05, Fable high): FontSys::Update_Text 0x6D64C0, every trybatch variants file of the round, in order.
+# Masked residue (trybatch res) on N28's form 148 -> 7 -> 5 landed (commits 46df45def, a997b6593 and the arrays' commit). Results per batch:
+#
+# b1  shader declared at its site x Get_Effect_Phase() at 0-3 effect tests (old base 158): site + >= 1 phase 142-144;
+#     phases with the shader first 1088.
+# b2  position as Vector2 / Vector3 / TPoint2D<float> (old base): v3 copy forms 156 with the frame +4, the rest 158-187.
+# b3  failed anchors (duplicate Justify lines).
+# b4  Get_Justify(i) at the origin tests x dead reads x Pass_Vertex_Color written out: j3 / j15 142, d1 / d0 / v1 1085-1150.
+# b5  Begin_Vertex() / Vertex() on the quads x dead reads x v: text quad Vertex() + 1 read = Begin_Vertex() + 2 reads = 142;
+#     all 8 or the underline quad 202-542; bb_d2_v1 the only form with Reset called, one Convert_Color_Clamp lost (1232).
+# b6  zero-initialised int locals at the top, switch on the phase: 150-206, i identical.
+# b7  always.h min / max at the strip loop's clamps (N28 base + shader site + phases): strip_w through min 83 (the zero
+#     register ebx and the merged early returns), rows through max 130-189, clip limits / right no change alone.
+# b8  on 83: the underline cell read into an int inside the test 78; `int cell = ...` before the test 83; v swap reversed
+#     alone 129; pos_x * sx's order identical; Vertex() / Begin_Vertex() on the text quad, Get_Justify no change.
+# b9  Begin_Vertex() per vertex (text quad all / none x each underline vertex) x reads 2 / 1 / 0: only all 8 + 2 reads
+#     calls Reset as the client (165, underline sites 1-2 lost); Begin_Vertex() before vertex 8 + 1 read = base's code.
+# b10 texture before height +1, qw before qx alone 86 (regs 40 -> 33), swap.h swap alone 78, strip_w in two steps 137.
+# b11 units between the shader's constructor and the underline: clip max / min (4) + right max (1) + swap (2) = 7 units,
+#     or Begin_Vertex() x 4 + clip (8), + right (9): Reset called, 71; 5-6 units keep Reset inline, 10-11 lose a
+#     Convert_Color_Clamp call; one read fewer 196-641.
+# b12 Begin_Vertex() on all 8 x clip / right / swap / Get_Justify x reads x v: 165 at best.
+# b13 std::_cpp_max / _cpp_min (by reference) at the clamps: right 85, clip 78-116, never under always.h's.
+# b14 v swap reversed (swap(v_high, v_low) or written out) on 71 without qw first: 123-130.
+# b15 position Vector3 on 71: 69 (frame +4); screen / left-right as int pairs or Vector2i no gain then.
+# b16 qw before qx + u_end before u_start + swap(v_high, v_low): 19 (regs 8, 1507 / 1507 rows); each alone 71-79.
+# b17 position Vector3 17, k * size written again in strip_w's difference 11, both 9; strip_x after strip_w 74-78;
+#     texture before height +1; pass declared at the top identical.
+# b18 underline texture in a local 7; size / width / step / texture / height orders all +1 (the registers right, width's
+#     store and size's fild still late); strip_w's float in a local, k * height in a local identical; v0 before u_size 15;
+#     pass loop init apart / while / do-while identical; Set_Texture moved among u / v 15-21.
+# b19 int arrays or Vector2i for (screen_x, screen_y), (left, right), (top_limit, bottom_limit), clip[4], in the loop
+#     or at the top (same code): each +2 masked rows (0x6D65EE fld / fadd operands flip), frame +4 each, clip 0;
+#     Vector2i for left / right 153-162; pos.Y * sy identical to sy * pos.Y.
+# b20 devices again on 7: one read fewer 58, none 581; Begin_Vertex() before vertex 8 + 1 read = base's code (identical);
+#     Vertex() on vertex 8 17-318; Pass_Vertex_Color written out 76 (2 reads), 1075 with the frame 0xE4 (1 read).
+# b21 (diagnostic, D302: not landable) address-taken locals: clip 7 (raw 338 -> 329, slots scattered where the client's
+#     are contiguous), screen 8, left / right 155.
+# b22 every choice of int arrays screen[2], limit[2], span[2], clip[4], rect[4] and the merges: all five, or
+#     limit[4] = (left, right, screen_x, screen_y) + span + clip + rect: frame 0xE4 = the client's, masked 12, raw
+#     338 -> 153 / 164; with limit[4] the top four slots are the client's (right 0xe8, screen_x 0xec); the client has no
+#     rect[4] (r1-r3 packed at 0x6c / 0x88 / 0x8c): without it 0xD4.
+# b23 the arrays at the function's top / in the pass loop / in the strip loop: same code; span address-taken +4.
+# b24 Unknown_6D8650()'s body in place or at declared at the top: no frame change, 11-22.
+# b25 b22's arrays put ShaderClass::Reset back inline (the 1506-row forms): + Begin_Vertex() before the first 1-3 text quad
+#     vertices: all five arrays (or limit[4] with the screen pair + span + clip + rect) 5 rows, frame 0xE4, raw 147 / 158;
+#     any set without rect[4] 7-11 with the frame short; 4 Begin_Vertex() 215.
+# b26 every other subset with rect[4] + one Begin_Vertex(): 7-11; under the arrays one dead read fewer 572-579, none 579;
+#     Begin_Vertex() before underline vertex 8 + 1 read = the 2 reads' code again (5 / 147); before 7 and 8 with no read 49.
+# b27 the five arrays' declaration order, all 120: one code (5 / 147).
+# b28 the one more unit as real code: vt through min(1.0f, vt) or WWMath::Min(1.0f, vt) = Begin_Vertex()'s code (5 / 147,
+#     LANDED with WWMath::Min); (vt, 1.0f) 8; rows through max 139-141; Get_Justify(i) at the origin tests 12-15.
+#
+# Left: 5 rows in two scheduling regions (0x6D69C9 width's store and the texture read against height, 0x6D6BC9 a load
+# before an fstp) and the slots inside the frame (raw 147): the client's r1-r3 share 0x6c / 0x88 / 0x8c with the Vector3 at
+# and the 64-bit temporary, so its rect is no array (ours has rect[4] on top, 0xe4-0xf0, where the client has left, right,
+# screen x, screen y); its span 0xa4, clip 0xac and the Vector3 at 0x68 do not share, ours share without rect[4].
+
+######## b1.py
+HYPOTHESIS = "F4 b1: 0x6D64C0 lever (1): Get_Effect_Phase() (the accessor 0x6D60C0 went exact with) at the effect loop's three tests, units after the refresh block's copies, x the shader declared at its site (the client's ShaderClass() at 0x6D6B99)"
+FILE = 'app/client/fontsys.cpp'
+SYMBOL = 'FontSys::Update_Text'
+ADDRESS = 0x6D64C0
+SH0 = '\tShaderClass shader; WWPROFILE("FontSys::Update_Text");'
+SH1 = '\tWWPROFILE("FontSys::Update_Text");'
+ST0 = '\tUnknown_6D5F40(shader); Set_Shader(shader);'
+ST1 = '\tShaderClass shader; Unknown_6D5F40(shader); Set_Shader(shader);'
+P0 = '\t\t\tif (Unknown440 == 0) {\n'
+P1 = '\t\t\t} else if (Unknown440 == 1) {\n'
+P2 = '\t\t\t} else if (Unknown440 == 2) {\n'
+G = 'Get_Effect_Phase()'
+FORMS = {}
+for sh in (0, 1):
+    for p in range(8):
+        f = []
+        if sh:
+            f += [(SH0, SH1), (ST0, ST1)]
+        if p & 1:
+            f.append((P0, P0.replace('Unknown440', G)))
+        if p & 2:
+            f.append((P1, P1.replace('Unknown440', G)))
+        if p & 4:
+            f.append((P2, P2.replace('Unknown440', G)))
+        if f:
+            FORMS['s%d_p%d' % (sh, p)] = f
+# the phase read once into a local through the accessor
+SW = P0 + '\t\t\t\tUpdate_Effect(Effects[0][i]);\n' + P1 + '\t\t\t\tUpdate_Effect(Effects[1][i]);\n' + P2 + '\t\t\t\tUpdate_Effect(Effects[2][i]);\n\t\t\t}\n'
+SW1 = ('\t\t\tswitch (Get_Effect_Phase()) {\n\t\t\t\tcase 0: Update_Effect(Effects[0][i]); break;\n\t\t\t\tcase 1: Update_Effect(Effects[1][i]); break;\n'
+       '\t\t\t\tcase 2: Update_Effect(Effects[2][i]); break;\n\t\t\t}\n\n\n')
+for sh in (0, 1):
+    f = [(SW, SW1)]
+    if sh:
+        f += [(SH0, SH1), (ST0, ST1)]
+    FORMS['s%d_switch' % sh] = f
+
+######## b2.py
+HYPOTHESIS = "F4 b2: 0x6D64C0 the position as one vector local: the client zeroes +0xCC / +0xD0 through its int zero register and leaves +0xD4 unused (a Vector3's Z); constructor / copy forms of Vector2 / Vector3 / TPoint2D<float>"
+FILE = 'app/client/fontsys.cpp'
+SYMBOL = 'FontSys::Update_Text'
+ADDRESS = 0x6D64C0
+D0 = '\tfloat pos_x = 0.0f;\n\tfloat pos_y = 0.0f;\n'
+A0 = '\t\tVector3 at = Unknown_6D8650();\n\n\n\n\n\n\t\tpos_x = at.X;\n\t\tpos_y = at.Y;\n\t\tTransform[0][3] = at.X;\n\t\tTransform[1][3] = at.Y;\n\t\tTransform[2][3] = at.Z;\n'
+U0 = '\t\t\tint screen_x = (int)(pos_x * sx + px * Scale);\n\t\t\tint screen_y = (int)(sy * pos_y + top * Scale);\n'
+assert open(FILE, encoding='utf-8').read().count(A0) == 1
+
+
+def form(decl, assign, x='pos.X', y='pos.Y'):
+    return [(D0, decl), (A0, assign), (U0, U0.replace('pos_x', x).replace('pos_y', y))]
+
+
+TR = '\t\tTransform[0][3] = at.X;\n\t\tTransform[1][3] = at.Y;\n\t\tTransform[2][3] = at.Z;\n'
+TRP = TR.replace('at.', 'pos.')
+AT = '\t\tVector3 at = Unknown_6D8650();\n\n\n\n\n\n'
+FORMS = {
+    'v2_mem': form('\tVector2 pos(0.0f, 0.0f);\n\n', AT + '\t\tpos.X = at.X;\n\t\tpos.Y = at.Y;\n' + TR),
+    'v2_set': form('\tVector2 pos(0.0f, 0.0f);\n\n', AT + '\t\tpos.Set(at.X, at.Y);\n\n' + TR),
+    'v2_int': form('\tVector2 pos(0, 0);\n\n', AT + '\t\tpos.X = at.X;\n\t\tpos.Y = at.Y;\n' + TR),
+    'v3_mem': form('\tVector3 pos(0.0f, 0.0f, 0.0f);\n\n', AT + '\t\tpos.X = at.X;\n\t\tpos.Y = at.Y;\n' + TR),
+    'v3_copy': form('\tVector3 pos(0.0f, 0.0f, 0.0f);\n\n', AT + '\t\tpos = at;\n\n' + TR),
+    'v3_copy_tp': form('\tVector3 pos(0.0f, 0.0f, 0.0f);\n\n', AT + '\t\tpos = at;\n\n' + TRP),
+    'v3_direct': form('\tVector3 pos(0.0f, 0.0f, 0.0f);\n\n', '\t\tpos = Unknown_6D8650();\n\n\n\n\n\n\n\n' + TRP),
+    'v3_int_direct': form('\tVector3 pos(0, 0, 0);\n\n', '\t\tpos = Unknown_6D8650();\n\n\n\n\n\n\n\n' + TRP),
+    'v3_tmp_copy': form('\tVector3 pos = Vector3(0.0f, 0.0f, 0.0f);\n\n', AT + '\t\tpos = at;\n\n' + TR),
+    'v3_set0': form('\tVector3 pos; pos.Set(0.0f, 0.0f, 0.0f);\n\n', AT + '\t\tpos = at;\n\n' + TR),
+    'v3_settr': form('\tVector3 pos(0.0f, 0.0f, 0.0f);\n\n', '\t\tpos = Unknown_6D8650();\n\n\n\n\n\n\n\n\t\tTransform.Set_Translation(pos);\n\n\n'),
+    'tp_mem': form('\tTPoint2D<float> pos(0, 0);\n\n', AT + '\t\tpos.X = at.X;\n\t\tpos.Y = at.Y;\n' + TR),
+    'tp_f': form('\tTPoint2D<float> pos(0.0f, 0.0f);\n\n', AT + '\t\tpos.X = at.X;\n\t\tpos.Y = at.Y;\n' + TR),
+    'f_copy': [(D0, '\tfloat pos_x = 0.0f;\n\tfloat pos_y = pos_x;\n')],
+    'f_i0': [(D0 + '\tint i;\n', '\tint i = 0;\n\tfloat pos_x = (float)i;\n\tfloat pos_y = (float)i;\n')],
+    'i_init': [('\tint i;\n\n\tif (unknown == 1) {', '\tint i = 0;\n\n\tif (unknown == 1) {')],
+}
+
+######## b4.py
+HYPOTHESIS = "F4 b4: 0x6D64C0 lever (1): with the shader at its site and Get_Effect_Phase() at the effect tests, the class's own Get_Justify(i) at the origin tests x the dead Peek_Model() reads (2 / 1 / 0) x Pass_Vertex_Color written out"
+FILE = 'app/client/fontsys.cpp'
+SYMBOL = 'FontSys::Update_Text'
+ADDRESS = 0x6D64C0
+SH0 = '\tShaderClass shader; WWPROFILE("FontSys::Update_Text");'
+SH1 = '\tWWPROFILE("FontSys::Update_Text");'
+ST0 = '\tUnknown_6D5F40(shader); Set_Shader(shader);'
+ST1 = '\tShaderClass shader; Unknown_6D5F40(shader); Set_Shader(shader);'
+P = ['\t\t\tif (Unknown440 == 0) {\n', '\t\t\t} else if (Unknown440 == 1) {\n', '\t\t\t} else if (Unknown440 == 2) {\n']
+BASE = [(SH0, SH1), (ST0, ST1)] + [(p, p.replace('Unknown440', 'Get_Effect_Phase()')) for p in P]
+J = ['\tif (Info.Justify[1] == 3) {\n\t\torigin_x = 0.0f;\n', '\t} else if (Info.Justify[1] == 4) {\n\t\torigin_x = (float)width;\n',
+     '\tif (Info.Justify[0] == 1) {\n\t\torigin_y = 0.0f;\n', '\t} else if (Info.Justify[0] == 2) {\n\t\torigin_y = (float)height;\n']
+JN = [J[0].replace('Info.Justify[1]', 'Get_Justify(1)'), J[1].replace('Info.Justify[1]', 'Get_Justify(1)'),
+      J[2].replace('Info.Justify[0]', 'Get_Justify(0)'), J[3].replace('Info.Justify[0]', 'Get_Justify(0)')]
+DR = '\t\t\t\t\tEnd_Vertex(); Peek_Model(); Peek_Model();\t// device'
+PV0 = '\t\tif (pass) Pass_Vertex_Color(this, second[0], second[1], second[2], WWMath::Min(color[3], Unknown2F4[2]));\n\t\telse Pass_Vertex_Color(this, color[0], color[1], color[2], WWMath::Min(color[3], Unknown2F4[2]));\n'
+PV1 = '\t\tif (pass) Set_Vertex_Color(Vector4(second[0], second[1], second[2], WWMath::Min(color[3], Unknown2F4[2])));\n\t\telse Set_Vertex_Color(Vector4(color[0], color[1], color[2], WWMath::Min(color[3], Unknown2F4[2])));\n'
+src = open(FILE, encoding='utf-8').read()
+assert src.count(DR) == 1 and src.count(PV0) == 1
+for a in J:
+    assert src.count(a) == 1, a
+FORMS = {}
+for jm in (1, 3, 5, 15):
+    for d in (2, 1, 0):
+        for pv in (0, 1):
+            f = list(BASE)
+            for k in range(4):
+                if jm & (1 << k):
+                    f.append((J[k], JN[k]))
+            if d != 2:
+                f.append((DR, '\t\t\t\t\tEnd_Vertex();' + ' Peek_Model();' * d + '\t// device'))
+            if pv:
+                f.append((PV0, PV1))
+            FORMS['j%d_d%d_v%d' % (jm, d, pv)] = f
+
+######## b5.py
+HYPOTHESIS = "F4 b5: 0x6D64C0 lever (1): DynamicMeshClass's own vertex API as the missing units: the empty Begin_Vertex() before each Location, or the Vertex(x, y, z, u, v) shortcut (by-value floats: the client's larger frame), x the dead Peek_Model() reads x Pass_Vertex_Color written out; the shader at its site, Get_Effect_Phase() at the effect tests"
+FILE = 'app/client/fontsys.cpp'
+SYMBOL = 'FontSys::Update_Text'
+ADDRESS = 0x6D64C0
+SH0 = '\tShaderClass shader; WWPROFILE("FontSys::Update_Text");'
+SH1 = '\tWWPROFILE("FontSys::Update_Text");'
+ST0 = '\tUnknown_6D5F40(shader); Set_Shader(shader);'
+ST1 = '\tShaderClass shader; Unknown_6D5F40(shader); Set_Shader(shader);'
+P = ['\t\t\tif (Unknown440 == 0) {\n', '\t\t\t} else if (Unknown440 == 1) {\n', '\t\t\t} else if (Unknown440 == 2) {\n']
+BASE = [(SH0, SH1), (ST0, ST1)] + [(p, p.replace('Unknown440', 'Get_Effect_Phase()')) for p in P]
+src = open(FILE, encoding='utf-8').read()
+T4 = '\t\t\t\t'
+T5 = '\t\t\t\t\t'
+# the eight vertices: (indent, x, y, u, v)
+V = [(T4, 'x', 'y_low', 'u_start', 'v_low'), (T4, 'x + w', 'y_low', 'u_end', 'v_low'), (T4, 'x', 'y_high', 'u_start', 'v_high'), (T4, 'x + w', 'y_high', 'u_end', 'v_high'),
+     (T5, 'x', 'y_low - drop', 'u_a', 'v2'), (T5, 'x + w', 'y_low - drop', 'u_b', 'v2'), (T5, 'x', 'y_high - drop', 'u_a', '0.0f'), (T5, 'x + w', 'y_high - drop', 'u_b', '0.0f')]
+DEV = ' Peek_Model(); Peek_Model();'
+i7 = src.index('End_Vertex(); Peek_Model(); Peek_Model();')
+TAIL7 = src[i7 + len('End_Vertex(); Peek_Model(); Peek_Model();'):src.index('\n', i7)]
+
+
+def old(k):
+    t, x, y, u, v = V[k]
+    end = 'End_Vertex();' + (DEV + TAIL7 if k == 6 else '')
+    return '%sLocation(%s, %s, 0.0f);\n%sUV(%s, %s);\n%s%s\n' % (t, x, y, t, u, v, t, end)
+
+
+for k in range(8):
+    assert src.count(old(k)) == 1, k
+
+
+def new(k, kind, d):
+    t, x, y, u, v = V[k]
+    dev = (' Peek_Model();' * d + TAIL7) if k == 6 else ''
+    if kind == 'b':
+        return '%sBegin_Vertex(); Location(%s, %s, 0.0f);\n%sUV(%s, %s);\n%sEnd_Vertex();%s\n' % (t, x, y, t, u, v, t, dev)
+    if kind == 'v':
+        return '%sVertex(%s, %s, 0.0f, %s, %s);%s\n\n\n' % (t, x, y, u, v, dev)
+    return '%sLocation(%s, %s, 0.0f);\n%sUV(%s, %s);\n%sEnd_Vertex();%s\n' % (t, x, y, t, u, v, t, dev)
+
+
+PV0 = '\t\tif (pass) Pass_Vertex_Color(this, second[0], second[1], second[2], WWMath::Min(color[3], Unknown2F4[2]));\n\t\telse Pass_Vertex_Color(this, color[0], color[1], color[2], WWMath::Min(color[3], Unknown2F4[2]));\n'
+PV1 = '\t\tif (pass) Set_Vertex_Color(Vector4(second[0], second[1], second[2], WWMath::Min(color[3], Unknown2F4[2])));\n\t\telse Set_Vertex_Color(Vector4(color[0], color[1], color[2], WWMath::Min(color[3], Unknown2F4[2])));\n'
+assert src.count(PV0) == 1
+FORMS = {}
+# kinds per quad: text quad (vertices 0-3), underline quad (4-7): n = none, b = Begin_Vertex, v = Vertex()
+for kq in ('bb', 'bn', 'nb', 'vv', 'vn', 'nv', 'vb', 'bv'):
+    for d in (2, 1, 0):
+        for pv in (0, 1):
+            f = list(BASE)
+            for k in range(8):
+                kind = kq[0] if k < 4 else kq[1]
+                n = new(k, kind, d)
+                if n != old(k):
+                    f.append((old(k), n))
+            if pv:
+                f.append((PV0, PV1))
+            FORMS['%s_d%d_v%d' % (kq, d, pv)] = f
+
+######## b6.py
+HYPOTHESIS = "F4 b6: 0x6D64C0 the client's zero register is defined after the profile (0x6D6507) and zeroes +0xCC / +0xD0 as ints: aggregate-initialised position forms (float[2] / float[3] / a two-float struct = { 0 }) and zero-initialised int locals living to the pass loop"
+FILE = 'app/client/fontsys.cpp'
+SYMBOL = 'FontSys::Update_Text'
+ADDRESS = 0x6D64C0
+D0 = '\tfloat pos_x = 0.0f;\n\tfloat pos_y = 0.0f;\n'
+A0 = '\t\tpos_x = at.X;\n\t\tpos_y = at.Y;\n'
+U0 = '\t\t\tint screen_x = (int)(pos_x * sx + px * Scale);\n\t\t\tint screen_y = (int)(sy * pos_y + top * Scale);\n'
+src = open(FILE, encoding='utf-8').read()
+for a in (D0, A0, U0):
+    assert src.count(a) == 1, a
+
+
+def form(decl, x, y):
+    return [(D0, decl), (A0, A0.replace('pos_x', x).replace('pos_y', y)), (U0, U0.replace('pos_x', x).replace('pos_y', y))]
+
+
+DN = '\t\tint done = 0;\n'
+KL = '\t\tfor (int k = 0; k < strips; k++) {\n'
+END = '\t\t\tdone += strip_w;\n\t\t}\n\t}\n}\n'
+assert src.count(DN) == 1 and src.count(KL) == 1 and src.count(END) == 1
+FORMS = {
+    'arr2_0': form('\tfloat pos[2] = { 0 };\n\n', 'pos[0]', 'pos[1]'),
+    'arr2_00': form('\tfloat pos[2] = { 0, 0 };\n\n', 'pos[0]', 'pos[1]'),
+    'arr2_f': form('\tfloat pos[2] = { 0.0f };\n\n', 'pos[0]', 'pos[1]'),
+    'arr3_0': form('\tfloat pos[3] = { 0 };\n\n', 'pos[0]', 'pos[1]'),
+    'arr3_000': form('\tfloat pos[3] = { 0, 0, 0 };\n\n', 'pos[0]', 'pos[1]'),
+    'st2_0': form('\tstruct { float X, Y; } pos = { 0 };\n\n', 'pos.X', 'pos.Y'),
+    'st3_0': form('\tstruct { float X, Y, Z; } pos = { 0 };\n\n', 'pos.X', 'pos.Y'),
+    'st2_00': form('\tstruct { float X, Y; } pos = { 0, 0 };\n\n', 'pos.X', 'pos.Y'),
+    'done_top': [(D0, '\tfloat pos_x = 0.0f; int done = 0;\n\tfloat pos_y = 0.0f;\n'), (DN, '\n'), (END, '\t\t\tdone += strip_w;\n\t\t} done = 0;\n\t}\n}\n')],
+    'k_top': [(D0, '\tfloat pos_x = 0.0f; int k = 0;\n\tfloat pos_y = 0.0f;\n'), (KL, '\t\tfor (; k < strips; k++) {\n'), (END, '\t\t\tdone += strip_w;\n\t\t} k = 0;\n\t}\n}\n')],
+    'i_top_first': [('\tint i;\n\n\tif (unknown == 1) {', '\tint i = 0;\n\n\tif (unknown == 1) {'), ('\t\tfor (i = 0; i < 4; i++) {\n\t\t\tif (Is_Mouse_Over()', '\t\tfor (; i < 4; i++) {\n\t\t\tif (Is_Mouse_Over()')],
+    'pass_top': [(D0, '\tfloat pos_x = 0.0f; int pass = 0;\n\tfloat pos_y = 0.0f;\n'), ('\tfor (int pass = Unknown444; pass >= 0; pass--) {', '\tfor (pass = Unknown444; pass >= 0; pass--) {')],
+    'quads_top': [(D0, '\tfloat pos_x = 0.0f; int quads = 0;\n\tfloat pos_y = 0.0f;\n'), ('\tint quads = 1; if (Unknown444 != 0) quads = 2;', '\tquads = 1; if (Unknown444 != 0) quads = 2;')],
+}
+
+######## b7.py
+HYPOTHESIS = "F4 b7: 0x6D64C0 lever (1): always.h's by-value min / max templates (N28's timer clamps are these) at the strip loop's clamps: the four clip limits, rows, right, strip_w; x the text quad plain (2 dead reads) or through Vertex() (1); the shader at its site, Get_Effect_Phase() at the effect tests"
+FILE = 'app/client/fontsys.cpp'
+SYMBOL = 'FontSys::Update_Text'
+ADDRESS = 0x6D64C0
+SH0 = '\tShaderClass shader; WWPROFILE("FontSys::Update_Text");'
+SH1 = '\tWWPROFILE("FontSys::Update_Text");'
+ST0 = '\tUnknown_6D5F40(shader); Set_Shader(shader);'
+ST1 = '\tShaderClass shader; Unknown_6D5F40(shader); Set_Shader(shader);'
+P = ['\t\t\tif (Unknown440 == 0) {\n', '\t\t\t} else if (Unknown440 == 1) {\n', '\t\t\t} else if (Unknown440 == 2) {\n']
+BASE = [(SH0, SH1), (ST0, ST1)] + [(p, p.replace('Unknown440', 'Get_Effect_Phase()')) for p in P]
+src = open(FILE, encoding='utf-8').read()
+T4 = '\t\t\t\t'
+V = [('x', 'y_low', 'u_start', 'v_low'), ('x + w', 'y_low', 'u_end', 'v_low'), ('x', 'y_high', 'u_start', 'v_high'), ('x + w', 'y_high', 'u_end', 'v_high')]
+VT = []
+for x, y, u, v in V:
+    o = '%sLocation(%s, %s, 0.0f);\n%sUV(%s, %s);\n%sEnd_Vertex();\n' % (T4, x, y, T4, u, v, T4)
+    assert src.count(o) == 1
+    VT.append((o, '%sVertex(%s, %s, 0.0f, %s, %s);\n\n\n' % (T4, x, y, u, v)))
+D2 = 'End_Vertex(); Peek_Model(); Peek_Model();'
+D1 = 'End_Vertex(); Peek_Model();'
+C1 = [('(float)(r0 > v ? r0 : v)', '(float)max(r0, v)'), ('(float)(r1 < v ? r1 : v)', '(float)min(r1, v)'),
+      ('(float)(r2 > v ? r2 : v)', '(float)max(r2, v)'), ('(float)(r3 < v ? r3 : v)', '(float)min(r3, v)')]
+C2 = [('\t\t\t\trows = rows < 0 ? 0 : rows;', '\t\t\t\trows = max(0, rows);')]
+C3 = [('\t\t\tif (right <= left + 1) {\n\t\t\t\tright = left + 1;\n\t\t\t}\n', '\t\t\tright = max(right, left + 1);\n\n\n')]
+C4 = [('\t\t\tint strip_w = width - strip_x;\n\t\t\tif (strip_w >= size) {\n\t\t\t\tstrip_w = size;\n\t\t\t}\n', '\t\t\tint strip_w = min(width - strip_x, size);\n\n\n\n')]
+for grp in (C1, C2, C3, C4):
+    for o, n in grp:
+        assert src.count(o) == 1, o
+FORMS = {}
+for t in ('n', 'v'):
+    for m in range(16):
+        f = list(BASE)
+        if t == 'v':
+            f += VT
+            f.append((D2, D1))
+        for bit, grp in ((1, C1), (2, C2), (4, C3), (8, C4)):
+            if m & bit:
+                f += grp
+        FORMS['%s_c%d' % (t, m)] = f
+
+######## b8.py
+HYPOTHESIS = "F4 b8: 0x6D64C0 on the 83 base (zero register and early returns right): the underline cell size through an int local (0x6D7639 copies +0x2E0 to a slot before fild), the swap's second half, pos_x * sx's operand order, always.h max / min at the clip limits and right, the text quad through Vertex() or Begin_Vertex(), Get_Justify at the origin tests"
+FILE = 'app/client/fontsys.cpp'
+SYMBOL = 'FontSys::Update_Text'
+ADDRESS = 0x6D64C0
+src = open(FILE, encoding='utf-8').read()
+T4 = '\t\t\t\t'
+V = [('x', 'y_low', 'u_start', 'v_low'), ('x + w', 'y_low', 'u_end', 'v_low'), ('x', 'y_high', 'u_start', 'v_high'), ('x + w', 'y_high', 'u_end', 'v_high')]
+VT = []
+BT = []
+for x, y, u, v in V:
+    o = '%sLocation(%s, %s, 0.0f);\n%sUV(%s, %s);\n%sEnd_Vertex();\n' % (T4, x, y, T4, u, v, T4)
+    assert src.count(o) == 1
+    VT.append((o, '%sVertex(%s, %s, 0.0f, %s, %s);\n\n\n' % (T4, x, y, u, v)))
+    BT.append((o, '%sBegin_Vertex(); Location(%s, %s, 0.0f);\n%sUV(%s, %s);\n%sEnd_Vertex();\n' % (T4, x, y, T4, u, v, T4)))
+D2 = 'End_Vertex(); Peek_Model(); Peek_Model();'
+D1 = 'End_Vertex(); Peek_Model();'
+D0 = 'End_Vertex();'
+C1 = [('(float)(r0 > v ? r0 : v)', '(float)max(r0, v)'), ('(float)(r1 < v ? r1 : v)', '(float)min(r1, v)'),
+      ('(float)(r2 > v ? r2 : v)', '(float)max(r2, v)'), ('(float)(r3 < v ? r3 : v)', '(float)min(r3, v)')]
+C4 = [('\t\t\tif (right <= left + 1) {\n\t\t\t\tright = left + 1;\n\t\t\t}\n', '\t\t\tright = max(right, left + 1);\n\n\n')]
+J = ['\tif (Info.Justify[1] == 3) {\n\t\torigin_x = 0.0f;\n', '\t} else if (Info.Justify[1] == 4) {\n\t\torigin_x = (float)width;\n',
+     '\tif (Info.Justify[0] == 1) {\n\t\torigin_y = 0.0f;\n', '\t} else if (Info.Justify[0] == 2) {\n\t\torigin_y = (float)height;\n']
+JJ = [(J[0], J[0].replace('Info.Justify[1]', 'Get_Justify(1)')), (J[1], J[1].replace('Info.Justify[1]', 'Get_Justify(1)')),
+      (J[2], J[2].replace('Info.Justify[0]', 'Get_Justify(0)')), (J[3], J[3].replace('Info.Justify[0]', 'Get_Justify(0)'))]
+A1 = [('\t\t\t\tfloat size2;\t', '\t\t\t\tfloat size2; int cell;\t'), ('(size2 = (float)UnderlineTexture.Size) > 0.0f', '(size2 = (float)(cell = UnderlineTexture.Size)) > 0.0f')]
+A2 = [('\t\t\t\tfloat size2;\t', '\t\t\t\tfloat size2; int cell = UnderlineTexture.Size;\t'), ('(size2 = (float)UnderlineTexture.Size) > 0.0f', '(size2 = (float)cell) > 0.0f')]
+SW = '\t\t\t\t\tt = v_low; v_low = v_high; v_high = t;\n'
+S1 = [(SW, '\t\t\t\t\tt = v_high; v_high = v_low; v_low = t;\n')]
+S2 = [(SW, '\t\t\t\t\tfloat t2 = v_low; v_low = v_high; v_high = t2;\n')]
+S3 = [(SW, '\t\t\t\t\tfloat t2 = v_high; v_high = v_low; v_low = t2;\n')]
+X = [('(int)(pos_x * sx + px * Scale)', '(int)(sx * pos_x + px * Scale)')]
+T = VT + [(D2, D1)]
+T0 = VT + [(D2, D0)]
+B = BT
+for grp in (C1, C4, JJ, A1, A2, S1, X, [(D2, D1)]):
+    for o, n in grp:
+        assert src.count(o) == 1, o
+FORMS = {'A1': A1, 'A2': A2, 'S1': S1, 'S2': S2, 'S3': S3, 'X': X, 'C1': C1, 'C4': C4, 'C1C4': C1 + C4, 'T': T, 'T0': T0, 'B': B, 'J': JJ, 'D1': [(D2, D1)],
+         'A1_S1': A1 + S1, 'A1_X': A1 + X, 'A1_C1C4': A1 + C1 + C4, 'A1_T': A1 + T, 'A1_J': A1 + JJ, 'A1_T_J': A1 + T + JJ, 'T_J': T + JJ, 'A1_T_C1C4': A1 + T + C1 + C4,
+         'A1_B': A1 + B, 'B_J': B + JJ}
+
+######## b9.py
+HYPOTHESIS = "F4 b9: 0x6D64C0 on the 78 base: the empty Begin_Vertex() per vertex (text quad all or none, each underline vertex on its own) x the dead Peek_Model() reads 2 / 1 / 0: units after the shader's constructor (Reset 0x46C620 called in the client) and between the underline's UV sites"
+FILE = 'app/client/fontsys.cpp'
+SYMBOL = 'FontSys::Update_Text'
+ADDRESS = 0x6D64C0
+src = open(FILE, encoding='utf-8').read()
+T4 = '\t\t\t\t'
+T5 = '\t\t\t\t\t'
+V = [(T4, 'x', 'y_low', 'u_start', 'v_low'), (T4, 'x + w', 'y_low', 'u_end', 'v_low'), (T4, 'x', 'y_high', 'u_start', 'v_high'), (T4, 'x + w', 'y_high', 'u_end', 'v_high'),
+     (T5, 'x', 'y_low - drop', 'u_a', 'v2'), (T5, 'x + w', 'y_low - drop', 'u_b', 'v2'), (T5, 'x', 'y_high - drop', 'u_a', '0.0f'), (T5, 'x + w', 'y_high - drop', 'u_b', '0.0f')]
+DEV = ' Peek_Model(); Peek_Model();'
+i7 = src.index('End_Vertex(); Peek_Model(); Peek_Model();')
+TAIL7 = src[i7 + len('End_Vertex(); Peek_Model(); Peek_Model();'):src.index('\n', i7)]
+
+
+def old(k):
+    t, x, y, u, v = V[k]
+    end = 'End_Vertex();' + (DEV + TAIL7 if k == 6 else '')
+    return '%sLocation(%s, %s, 0.0f);\n%sUV(%s, %s);\n%s%s\n' % (t, x, y, t, u, v, t, end)
+
+
+for k in range(8):
+    assert src.count(old(k)) == 1, k
+
+
+def new(k, b, d):
+    t, x, y, u, v = V[k]
+    dev = (' Peek_Model();' * d + TAIL7) if k == 6 else ''
+    return '%s%sLocation(%s, %s, 0.0f);\n%sUV(%s, %s);\n%sEnd_Vertex();%s\n' % (t, 'Begin_Vertex(); ' if b else '', x, y, t, u, v, t, dev)
+
+
+FORMS = {}
+for tq in (0, 1):
+    for um in range(16):
+        for d in (2, 1, 0):
+            f = []
+            for k in range(8):
+                b = tq if k < 4 else (um >> (k - 4)) & 1
+                n = new(k, b, d)
+                if n != old(k):
+                    f.append((old(k), n))
+            if f:
+                FORMS['t%d_u%d_d%d' % (tq, um, d)] = f
+
+######## b10.py
+HYPOTHESIS = "F4 b10: 0x6D64C0 on the 78 base, the client's own orders: the y / v swap through wwlib swap.h's by-reference swap (0x6D7364: temp = y_low, y_low = y_high, y_high = temp; temp = v_low, v_low = v_high, v_high = temp) or written out that way, texture read before height (0x6D6A36), qw copied before (int)px (0x6D715B), strip_w in two steps, right through always.h max"
+FILE = 'app/client/fontsys.cpp'
+SYMBOL = 'FontSys::Update_Text'
+ADDRESS = 0x6D64C0
+src = open(FILE, encoding='utf-8').read()
+
+
+def chk(grp):
+    for o, n in grp:
+        assert src.count(o) == 1, o
+    return grp
+
+
+INC = ('#include "wwprofile.h"\n\n', '#include "wwprofile.h"\n#include "..\\..\\wwlib\\swap.h"\n')
+SY = '\t\t\t\t\tfloat t = y_high; y_high = y_low; y_low = t;\n'
+SV = '\t\t\t\t\tt = v_low; v_low = v_high; v_high = t;\n'
+SWP = chk([INC, (SY, '\t\t\t\t\tswap(y_low, y_high);\n'), (SV, '\t\t\t\t\tswap(v_low, v_high);\n')])
+SWY = chk([INC, (SY, '\t\t\t\t\tswap(y_low, y_high);\n')])
+SWV = chk([INC, (SV, '\t\t\t\t\tswap(v_low, v_high);\n')])
+Y2 = chk([(SY, '\t\t\t\t\tfloat t = y_low; y_low = y_high; y_high = t;\n')])
+Y2S1 = Y2 + [(SV, '\t\t\t\t\tt = v_high; v_high = v_low; v_low = t;\n')]
+Y2S2 = Y2 + [(SV, '\t\t\t\t\tfloat t2 = v_low; v_low = v_high; v_high = t2;\n')]
+E1 = chk([('\tint height = TextHeight;\n\tTextureClass *texture = TextTexture.Texture;\n', '\tTextureClass *texture = TextTexture.Texture;\n\tint height = TextHeight;\n')])
+Q1 = chk([('\t\t\t\tint qx = (int)px;\n\t\t\t\tint qw = strip_w;\n', '\t\t\t\tint qw = strip_w;\n\t\t\t\tint qx = (int)px;\n')])
+i = src.index('\t\t\tint strip_w = min(width - strip_x, size);')
+j = src.index('\n', i)
+W0 = src[i:j]
+TAILW = W0[len('\t\t\tint strip_w = min(width - strip_x, size);'):]
+W1 = [(W0 + '\n\n', '\t\t\tint strip_w = width - strip_x;' + TAILW + '\n\t\t\tstrip_w = min(strip_w, size);\n')]
+R1 = chk([('\t\t\tif (right <= left + 1) {\n\t\t\t\tright = left + 1;\n\t\t\t}\n', '\t\t\tright = max(right, left + 1);\n\n\n')])
+FORMS = {'E1': E1, 'Q1': Q1, 'W1': W1, 'R1': R1, 'SWP': SWP, 'SWY': SWY, 'SWV': SWV, 'Y2': Y2, 'Y2S1': Y2S1, 'Y2S2': Y2S2,
+         'E1_SWP': E1 + SWP, 'E1_Q1': E1 + Q1, 'E1_Q1_SWP': E1 + Q1 + SWP, 'E1_Q1_R1': E1 + Q1 + R1, 'E1_Q1_R1_SWP': E1 + Q1 + R1 + SWP,
+         'E1_Q1_W1_SWP': E1 + Q1 + W1 + SWP, 'E1_Q1_W1_R1_SWP': E1 + Q1 + W1 + R1 + SWP, 'Q1_R1': Q1 + R1, 'SWP_R1': SWP + R1, 'SWP_Q1': SWP + Q1,
+         'SWP_W1': SWP + W1, 'E1_Y2': E1 + Y2, 'E1_Q1_Y2': E1 + Q1 + Y2, 'E1_Q1_R1_Y2': E1 + Q1 + R1 + Y2}
+
+######## b11.py
+HYPOTHESIS = "F4 b11: 0x6D64C0 on the 78 base: real inline units between the shader's constructor and the underline (b9: 8 Begin_Vertex() put Reset 0x46C620 out of line as the client, the 4 on the underline cost its UV sites): Begin_Vertex() on the text quad x always.h max / min at the clip limits (4) x max at right (1) x swap.h's swap (2) x the dead Peek_Model() reads 2 / 1 / 0"
+FILE = 'app/client/fontsys.cpp'
+SYMBOL = 'FontSys::Update_Text'
+ADDRESS = 0x6D64C0
+src = open(FILE, encoding='utf-8').read()
+
+
+def chk(grp):
+    for o, n in grp:
+        assert src.count(o) == 1, o
+    return grp
+
+
+T4 = '\t\t\t\t'
+V = [('x', 'y_low', 'u_start', 'v_low'), ('x + w', 'y_low', 'u_end', 'v_low'), ('x', 'y_high', 'u_start', 'v_high'), ('x + w', 'y_high', 'u_end', 'v_high')]
+BT = []
+for x, y, u, v in V:
+    o = '%sLocation(%s, %s, 0.0f);\n%sUV(%s, %s);\n%sEnd_Vertex();\n' % (T4, x, y, T4, u, v, T4)
+    BT.append((o, '%sBegin_Vertex(); Location(%s, %s, 0.0f);\n%sUV(%s, %s);\n%sEnd_Vertex();\n' % (T4, x, y, T4, u, v, T4)))
+chk(BT)
+D2 = 'End_Vertex(); Peek_Model(); Peek_Model();'
+DD = {2: [], 1: chk([(D2, 'End_Vertex(); Peek_Model();')]), 0: [(D2, 'End_Vertex();')]}
+C1 = chk([('(float)(r0 > v ? r0 : v)', '(float)max(r0, v)'), ('(float)(r1 < v ? r1 : v)', '(float)min(r1, v)'),
+          ('(float)(r2 > v ? r2 : v)', '(float)max(r2, v)'), ('(float)(r3 < v ? r3 : v)', '(float)min(r3, v)')])
+R1 = chk([('\t\t\tif (right <= left + 1) {\n\t\t\t\tright = left + 1;\n\t\t\t}\n', '\t\t\tright = max(right, left + 1);\n\n\n')])
+INC = ('#include "wwprofile.h"\n\n', '#include "wwprofile.h"\n#include "..\\..\\wwlib\\swap.h"\n')
+SY = '\t\t\t\t\tfloat t = y_high; y_high = y_low; y_low = t;\n'
+SV = '\t\t\t\t\tt = v_low; v_low = v_high; v_high = t;\n'
+SWP = chk([INC, (SY, '\t\t\t\t\tswap(y_low, y_high);\n'), (SV, '\t\t\t\t\tswap(v_low, v_high);\n')])
+FORMS = {}
+for t in (0, 1):
+    for c in (0, 1):
+        for r in (0, 1):
+            for s in (0, 1):
+                for d in (2, 1, 0):
+                    f = (BT if t else []) + (C1 if c else []) + (R1 if r else []) + (SWP if s else []) + DD[d]
+                    if f:
+                        FORMS['t%d_c%d_r%d_s%d_d%d' % (t, c, r, s, d)] = f
+
+######## b12.py
+HYPOTHESIS = "F4 b12: 0x6D64C0 on the 78 base, the vertex API as written (Begin_Vertex() before every Location, all 8) x real units: always.h max / min at the clip limits, max at right, swap.h's swap, Get_Justify at the origin tests x the devices: dead Peek_Model() reads 2 / 1 / 0, Pass_Vertex_Color written out"
+FILE = 'app/client/fontsys.cpp'
+SYMBOL = 'FontSys::Update_Text'
+ADDRESS = 0x6D64C0
+src = open(FILE, encoding='utf-8').read()
+
+
+def chk(grp):
+    for o, n in grp:
+        assert src.count(o) == 1, o
+    return grp
+
+
+T4 = '\t\t\t\t'
+T5 = '\t\t\t\t\t'
+V = [(T4, 'x', 'y_low', 'u_start', 'v_low'), (T4, 'x + w', 'y_low', 'u_end', 'v_low'), (T4, 'x', 'y_high', 'u_start', 'v_high'), (T4, 'x + w', 'y_high', 'u_end', 'v_high'),
+     (T5, 'x', 'y_low - drop', 'u_a', 'v2'), (T5, 'x + w', 'y_low - drop', 'u_b', 'v2'), (T5, 'x', 'y_high - drop', 'u_a', '0.0f'), (T5, 'x + w', 'y_high - drop', 'u_b', '0.0f')]
+BV = chk([('%sLocation(%s, %s, 0.0f);\n' % (t, x, y), '%sBegin_Vertex(); Location(%s, %s, 0.0f);\n' % (t, x, y)) for t, x, y, u, v in V])
+D2 = 'End_Vertex(); Peek_Model(); Peek_Model();'
+DD = {2: [], 1: chk([(D2, 'End_Vertex(); Peek_Model();')]), 0: [(D2, 'End_Vertex();')]}
+C1 = chk([('(float)(r0 > v ? r0 : v)', '(float)max(r0, v)'), ('(float)(r1 < v ? r1 : v)', '(float)min(r1, v)'),
+          ('(float)(r2 > v ? r2 : v)', '(float)max(r2, v)'), ('(float)(r3 < v ? r3 : v)', '(float)min(r3, v)')])
+R1 = chk([('\t\t\tif (right <= left + 1) {\n\t\t\t\tright = left + 1;\n\t\t\t}\n', '\t\t\tright = max(right, left + 1);\n\n\n')])
+INC = ('#include "wwprofile.h"\n\n', '#include "wwprofile.h"\n#include "..\\..\\wwlib\\swap.h"\n')
+SY = '\t\t\t\t\tfloat t = y_high; y_high = y_low; y_low = t;\n'
+SV = '\t\t\t\t\tt = v_low; v_low = v_high; v_high = t;\n'
+SWP = chk([INC, (SY, '\t\t\t\t\tswap(y_low, y_high);\n'), (SV, '\t\t\t\t\tswap(v_low, v_high);\n')])
+J = ['\tif (Info.Justify[1] == 3) {\n\t\torigin_x = 0.0f;\n', '\t} else if (Info.Justify[1] == 4) {\n\t\torigin_x = (float)width;\n',
+     '\tif (Info.Justify[0] == 1) {\n\t\torigin_y = 0.0f;\n', '\t} else if (Info.Justify[0] == 2) {\n\t\torigin_y = (float)height;\n']
+JJ = chk([(J[0], J[0].replace('Info.Justify[1]', 'Get_Justify(1)')), (J[1], J[1].replace('Info.Justify[1]', 'Get_Justify(1)')),
+          (J[2], J[2].replace('Info.Justify[0]', 'Get_Justify(0)')), (J[3], J[3].replace('Info.Justify[0]', 'Get_Justify(0)'))])
+PV0 = '\t\tif (pass) Pass_Vertex_Color(this, second[0], second[1], second[2], WWMath::Min(color[3], Unknown2F4[2]));\n\t\telse Pass_Vertex_Color(this, color[0], color[1], color[2], WWMath::Min(color[3], Unknown2F4[2]));\n'
+PV1 = '\t\tif (pass) Set_Vertex_Color(Vector4(second[0], second[1], second[2], WWMath::Min(color[3], Unknown2F4[2])));\n\t\telse Set_Vertex_Color(Vector4(color[0], color[1], color[2], WWMath::Min(color[3], Unknown2F4[2])));\n'
+PV = chk([(PV0, PV1)])
+FORMS = {}
+for c in (0, 1):
+    for r in (0, 1):
+        for s in (0, 1):
+            for j in (0, 1):
+                for d in (2, 1, 0):
+                    for v in (0, 1):
+                        FORMS['c%d_r%d_s%d_j%d_d%d_v%d' % (c, r, s, j, d, v)] = BV + (C1 if c else []) + (R1 if r else []) + (SWP if s else []) + (JJ if j else []) + DD[d] + (PV if v else [])
+
+######## b13.py
+HYPOTHESIS = "F4 b13: 0x6D64C0 on the 78 base: the clamps through <algorithm>'s by-reference std::_cpp_max / _cpp_min (attrib_dir.cpp's form; the client keeps right in a home slot [esp+0xe8], stored at each definition and reloaded after calls, as an address-taken local, and has unused slots beside it) against always.h's by-value max / min and the written-out forms; x swap.h's swap"
+FILE = 'app/client/fontsys.cpp'
+SYMBOL = 'FontSys::Update_Text'
+ADDRESS = 0x6D64C0
+src = open(FILE, encoding='utf-8').read()
+
+
+def chk(grp):
+    for o, n in grp:
+        assert src.count(o) == 1, o
+    return grp
+
+
+L1 = src[:src.index('\n') + 1]
+ALG = [(L1, '#include <algorithm>\n')]
+T3 = '\t\t\t'
+CL = [T3 + 'int v = c - screen_x + clip_l;\n' + T3 + 'int left = (int)((float)(r0 > v ? r0 : v) / Scale);\n',
+      T3 + 'v = c - screen_x + clip_r;\n' + T3 + 'int right = (int)((float)(r1 < v ? r1 : v) / Scale);\n',
+      T3 + 'v = screen_y - clip_t;\n' + T3 + 'int top_limit = (int)((float)(r2 > v ? r2 : v) / Scale);\n',
+      T3 + 'v = screen_y - clip_b;\n' + T3 + 'int bottom_limit = (int)((float)(r3 < v ? r3 : v) / Scale);\n']
+C1 = chk([('(float)(r0 > v ? r0 : v)', '(float)max(r0, v)'), ('(float)(r1 < v ? r1 : v)', '(float)min(r1, v)'),
+          ('(float)(r2 > v ? r2 : v)', '(float)max(r2, v)'), ('(float)(r3 < v ? r3 : v)', '(float)min(r3, v)')])
+CS = [('(float)(r0 > v ? r0 : v)', '(float)std::_cpp_max(v, r0)'), ('(float)(r1 < v ? r1 : v)', '(float)std::_cpp_min(v, r1)'),
+      ('(float)(r2 > v ? r2 : v)', '(float)std::_cpp_max(v, r2)'), ('(float)(r3 < v ? r3 : v)', '(float)std::_cpp_min(v, r3)')]
+CE = chk([(CL[0], T3 + 'int left = (int)((float)std::_cpp_max(c - screen_x + clip_l, r0) / Scale);\n\n'),
+          (CL[1], T3 + 'int right = (int)((float)std::_cpp_min(c - screen_x + clip_r, r1) / Scale);\n\n'),
+          (CL[2], T3 + 'int top_limit = (int)((float)std::_cpp_max(screen_y - clip_t, r2) / Scale);\n\n'),
+          (CL[3], T3 + 'int bottom_limit = (int)((float)std::_cpp_min(screen_y - clip_b, r3) / Scale);\n\n')])
+CA = [(CL[0], T3 + 'int left = (int)((float)max(r0, c - screen_x + clip_l) / Scale);\n\n'),
+      (CL[1], T3 + 'int right = (int)((float)min(r1, c - screen_x + clip_r) / Scale);\n\n'),
+      (CL[2], T3 + 'int top_limit = (int)((float)max(r2, screen_y - clip_t) / Scale);\n\n'),
+      (CL[3], T3 + 'int bottom_limit = (int)((float)min(r3, screen_y - clip_b) / Scale);\n\n')]
+RO = '\t\t\tif (right <= left + 1) {\n\t\t\t\tright = left + 1;\n\t\t\t}\n'
+R1 = chk([(RO, '\t\t\tright = max(right, left + 1);\n\n\n')])
+RS = [(RO, '\t\t\tright = std::_cpp_max(left + 1, right);\n\n\n')]
+WO = 'int strip_w = min(width - strip_x, size);'
+WS = chk([(WO, 'int strip_w = std::_cpp_min(size, width - strip_x);')])
+INC = ('#include "wwprofile.h"\n\n', '#include "wwprofile.h"\n#include "..\\..\\wwlib\\swap.h"\n')
+SY = '\t\t\t\t\tfloat t = y_high; y_high = y_low; y_low = t;\n'
+SV = '\t\t\t\t\tt = v_low; v_low = v_high; v_high = t;\n'
+SWP = chk([INC, (SY, '\t\t\t\t\tswap(y_low, y_high);\n'), (SV, '\t\t\t\t\tswap(v_low, v_high);\n')])
+CC = {'q': [], 'a': C1, 'b': CA, 's': CS, 'e': CE}
+RR = {'q': [], 'a': R1, 's': RS}
+FORMS = {}
+for c in 'qabse':
+    for r in 'qas':
+        for w in (0, 1):
+            for s in (0, 1):
+                f = CC[c] + RR[r] + (WS if w else []) + (SWP if s else [])
+                if c in 'se' or r == 's' or w:
+                    f = ALG + f
+                if f:
+                    FORMS['c%s_r%s_w%d_s%d' % (c, r, w, s)] = f
+
+######## b14.py
+HYPOTHESIS = "F4 b14: 0x6D64C0 on the 78 base: the v swap the other way round (0x6D7368: v_high's value is live on the x87 stack, v_low goes through ecx: temp = v_high, v_high = v_low, v_low = temp), through swap.h's swap or written out, x always.h max / min at the clip limits, max at right, Begin_Vertex() on the text quad; texture before height and qw before qx on the 71 form"
+FILE = 'app/client/fontsys.cpp'
+SYMBOL = 'FontSys::Update_Text'
+ADDRESS = 0x6D64C0
+src = open(FILE, encoding='utf-8').read()
+
+
+def chk(grp):
+    for o, n in grp:
+        assert src.count(o) == 1, o
+    return grp
+
+
+T4 = '\t\t\t\t'
+V = [('x', 'y_low', 'u_start', 'v_low'), ('x + w', 'y_low', 'u_end', 'v_low'), ('x', 'y_high', 'u_start', 'v_high'), ('x + w', 'y_high', 'u_end', 'v_high')]
+BT = chk([('%sLocation(%s, %s, 0.0f);\n%sUV(%s, %s);\n' % (T4, x, y, T4, u, v), '%sBegin_Vertex(); Location(%s, %s, 0.0f);\n%sUV(%s, %s);\n' % (T4, x, y, T4, u, v)) for x, y, u, v in V])
+C1 = chk([('(float)(r0 > v ? r0 : v)', '(float)max(r0, v)'), ('(float)(r1 < v ? r1 : v)', '(float)min(r1, v)'),
+          ('(float)(r2 > v ? r2 : v)', '(float)max(r2, v)'), ('(float)(r3 < v ? r3 : v)', '(float)min(r3, v)')])
+R1 = chk([('\t\t\tif (right <= left + 1) {\n\t\t\t\tright = left + 1;\n\t\t\t}\n', '\t\t\tright = max(right, left + 1);\n\n\n')])
+INC = ('#include "wwprofile.h"\n\n', '#include "wwprofile.h"\n#include "..\\..\\wwlib\\swap.h"\n')
+SY = '\t\t\t\t\tfloat t = y_high; y_high = y_low; y_low = t;\n'
+SV = '\t\t\t\t\tt = v_low; v_low = v_high; v_high = t;\n'
+SWP = chk([INC, (SY, '\t\t\t\t\tswap(y_low, y_high);\n'), (SV, '\t\t\t\t\tswap(v_low, v_high);\n')])
+SW2 = [INC, (SY, '\t\t\t\t\tswap(y_low, y_high);\n'), (SV, '\t\t\t\t\tswap(v_high, v_low);\n')]
+SW3 = [INC, (SY, '\t\t\t\t\tswap(y_high, y_low);\n'), (SV, '\t\t\t\t\tswap(v_high, v_low);\n')]
+YS = [(SY, '\t\t\t\t\tfloat t = y_low; y_low = y_high; y_high = t;\n'), (SV, '\t\t\t\t\tt = v_high; v_high = v_low; v_low = t;\n')]
+YM = [INC, (SY, '\t\t\t\t\tswap(y_low, y_high);\n'), (SV, '\t\t\t\t\tfloat t = v_high; v_high = v_low; v_low = t;\n')]
+E1 = chk([('\tint height = TextHeight;\n\tTextureClass *texture = TextTexture.Texture;\n', '\tTextureClass *texture = TextTexture.Texture;\n\tint height = TextHeight;\n')])
+Q1 = chk([('\t\t\t\tint qx = (int)px;\n\t\t\t\tint qw = strip_w;\n', '\t\t\t\tint qw = strip_w;\n\t\t\t\tint qx = (int)px;\n')])
+FORMS = {}
+for name, sw in (('s2', SW2), ('s3', SW3), ('ys', YS), ('ym', YM)):
+    for c in (0, 1):
+        for r in (0, 1):
+            for t in (0, 1):
+                FORMS['%s_c%d_r%d_t%d' % (name, c, r, t)] = sw + (C1 if c else []) + (R1 if r else []) + (BT if t else [])
+B71 = C1 + R1 + SWP
+FORMS['b71'] = B71
+FORMS['b71_e1'] = B71 + E1
+FORMS['b71_q1'] = B71 + Q1
+FORMS['b71_e1_q1'] = B71 + E1 + Q1
+
+######## b15.py
+HYPOTHESIS = "F4 b15: 0x6D64C0 on the 71 base, the client's unused slots as aggregates' fields: the position as a Vector3 ([esp+0xcc], 0xd0, unused 0xd4; b2's copy forms grew the frame by that slot), the screen place (0xec, unused 0xf0) and left / right (unused 0xe4, 0xe8: right stored at each definition, reloaded after calls) as int pairs (arrays or Vector2i)"
+FILE = 'app/client/fontsys.cpp'
+SYMBOL = 'FontSys::Update_Text'
+ADDRESS = 0x6D64C0
+import re
+src = open(FILE, encoding='utf-8').read()
+L1 = src[:src.index('\n') + 1]
+V2I = [(L1, '#include "..\\..\\wwmath\\vector2i.h"\n')]
+D0 = '\tfloat pos_x = 0.0f;\n\tfloat pos_y = 0.0f;\n'
+A0 = '\t\tVector3 at = Unknown_6D8650();\n\n\n\n\n\n\t\tpos_x = at.X;\n\t\tpos_y = at.Y;\n\t\tTransform[0][3] = at.X;\n\t\tTransform[1][3] = at.Y;\n\t\tTransform[2][3] = at.Z;\n'
+assert src.count(D0) == 1 and src.count(A0) == 1
+i0 = src.index('\t\t\tint screen_x = (int)(pos_x * sx + px * Scale);\n')
+i1 = src.index('\t\t\t\tint qy = (int)(top - (float)top_limit);\n')
+BLOCK = src[i0:i1]
+TR = '\t\tTransform[0][3] = at.X;\n\t\tTransform[1][3] = at.Y;\n\t\tTransform[2][3] = at.Z;\n'
+AT = '\t\tVector3 at = Unknown_6D8650();\n\n\n\n\n\n'
+POS = {
+    'p0': None,
+    'pc': ('\tVector3 pos(0.0f, 0.0f, 0.0f);\n\n', AT + '\t\tpos = at;\n\n' + TR),
+    'ps': ('\tVector3 pos; pos.Set(0.0f, 0.0f, 0.0f);\n\n', AT + '\t\tpos = at;\n\n' + TR),
+    'pm': ('\tVector3 pos(0.0f, 0.0f, 0.0f);\n\n', AT + '\t\tpos.X = at.X;\n\t\tpos.Y = at.Y;\n' + TR),
+    'pt': ('\tVector3 pos(0.0f, 0.0f, 0.0f);\n\n', AT + '\t\tpos = at;\n\n' + TR.replace('at.', 'pos.')),
+    'pz': ('\tVector3 pos(0, 0, 0);\n\n', AT + '\t\tpos = at;\n\n' + TR),
+}
+
+
+def block(p, sc, lr):
+    b = BLOCK
+    if p != 'p0':
+        b = b.replace('pos_x', 'pos.X').replace('pos_y', 'pos.Y')
+    if sc == 'sa':
+        b = b.replace('int screen_x = ', 'int screen[2]; screen[0] = ').replace('int screen_y = ', 'screen[1] = ')
+        b = re.sub(r'\bscreen_x\b', 'screen[0]', b)
+        b = re.sub(r'\bscreen_y\b', 'screen[1]', b)
+    elif sc == 'sv':
+        b = b.replace('int screen_x = ', 'Vector2i screen; screen.I = ').replace('int screen_y = ', 'screen.J = ')
+        b = re.sub(r'\bscreen_x\b', 'screen.I', b)
+        b = re.sub(r'\bscreen_y\b', 'screen.J', b)
+    if lr == 'la':
+        b = b.replace('int left = ', 'int limit[2]; limit[0] = ').replace('int right = ', 'limit[1] = ')
+        b = re.sub(r'\bleft\b', 'limit[0]', b)
+        b = re.sub(r'\bright\b', 'limit[1]', b)
+    elif lr == 'lv':
+        b = b.replace('int left = ', 'Vector2i limit; limit.I = ').replace('int right = ', 'limit.J = ')
+        b = re.sub(r'\bleft\b', 'limit.I', b)
+        b = re.sub(r'\bright\b', 'limit.J', b)
+    assert b.count('\n') == BLOCK.count('\n')
+    return b
+
+
+FORMS = {}
+for p in POS:
+    for sc in ('s0', 'sa', 'sv'):
+        for lr in ('l0', 'la', 'lv'):
+            if p not in ('p0', 'pc') and (sc != 's0' or lr != 'l0'):
+                continue
+            f = []
+            if POS[p]:
+                f += [(D0, POS[p][0]), (A0, POS[p][1])]
+            b = block(p, sc, lr)
+            if b != BLOCK:
+                f.append((BLOCK, b))
+            if sc == 'sv' or lr == 'lv':
+                f = V2I + f
+            if f:
+                FORMS['%s_%s_%s' % (p, sc, lr)] = f
+
+######## b16.py
+HYPOTHESIS = "F4 b16: 0x6D64C0 on the 71 base: qw copied before (int)px (b14's b71_q1: the clip block 0x6D712A-0x6D7204 then is the client's, right in its home slot, done reloaded, qw in esi; the text quad's registers move) x the v swap the client's way (v_high's value on the x87 stack, v_low through ecx) x u_end before u_start (0x6D7174) x texture before height"
+FILE = 'app/client/fontsys.cpp'
+SYMBOL = 'FontSys::Update_Text'
+ADDRESS = 0x6D64C0
+src = open(FILE, encoding='utf-8').read()
+
+
+def chk(grp):
+    for o, n in grp:
+        assert src.count(o) == 1, o
+    return grp
+
+
+SY = '\t\t\t\t\tswap(y_low, y_high);\n'
+SV = '\t\t\t\t\tswap(v_low, v_high);\n'
+SW = {'sp': [], 's2': chk([(SV, '\t\t\t\t\tswap(v_high, v_low);\n')]),
+      'ym': [(SV, '\t\t\t\t\tfloat t = v_high; v_high = v_low; v_low = t;\n')],
+      'ys': chk([(SY, '\t\t\t\t\tfloat t = y_low; y_low = y_high; y_high = t;\n'), (SV, '\t\t\t\t\tt = v_high; v_high = v_low; v_low = t;\n')])}
+E1 = chk([('\tint height = TextHeight;\n\tTextureClass *texture = TextTexture.Texture;\n', '\tTextureClass *texture = TextTexture.Texture;\n\tint height = TextHeight;\n')])
+QO = '\t\t\t\tint qx = (int)px;\n\t\t\t\tint qw = strip_w;\n\t\t\t\tfloat u_start = 0.0f;\n\t\t\t\tfloat u_end = u_size;\n'
+QQ = {(0, 1): '\t\t\t\tint qx = (int)px;\n\t\t\t\tint qw = strip_w;\n\t\t\t\tfloat u_end = u_size;\n\t\t\t\tfloat u_start = 0.0f;\n',
+      (1, 0): '\t\t\t\tint qw = strip_w;\n\t\t\t\tint qx = (int)px;\n\t\t\t\tfloat u_start = 0.0f;\n\t\t\t\tfloat u_end = u_size;\n',
+      (1, 1): '\t\t\t\tint qw = strip_w;\n\t\t\t\tint qx = (int)px;\n\t\t\t\tfloat u_end = u_size;\n\t\t\t\tfloat u_start = 0.0f;\n'}
+assert src.count(QO) == 1
+FORMS = {}
+for q in (0, 1):
+    for u in (0, 1):
+        for s in SW:
+            for e in (0, 1):
+                f = ([(QO, QQ[(q, u)])] if (q, u) != (0, 0) else []) + SW[s] + (E1 if e else [])
+                if f:
+                    FORMS['q%d_u%d_%s_e%d' % (q, u, s, e)] = f
+
+######## b17.py
+HYPOTHESIS = "F4 b17: 0x6D64C0 on the 19 base, the four regions left: the position as a Vector3 (fld pos.X, fmul st(1) at 0x6D6F6E; the unused slot [esp+0xd4]), texture read before height (0x6D6A36), strip_x after strip_w or k * size written twice (0x6D6ED6: k * size in eax, the difference in ecx), pass declared at the top (0x6D6CD1: +0x444 read before colour[2]'s store)"
+FILE = 'app/client/fontsys.cpp'
+SYMBOL = 'FontSys::Update_Text'
+ADDRESS = 0x6D64C0
+src = open(FILE, encoding='utf-8').read()
+
+
+def chk(grp):
+    for o, n in grp:
+        assert src.count(o) == 1, o
+    return grp
+
+
+D0 = '\tfloat pos_x = 0.0f;\n\tfloat pos_y = 0.0f;\n'
+A0 = '\t\tVector3 at = Unknown_6D8650();\n\n\n\n\n\n\t\tpos_x = at.X;\n\t\tpos_y = at.Y;\n\t\tTransform[0][3] = at.X;\n\t\tTransform[1][3] = at.Y;\n\t\tTransform[2][3] = at.Z;\n'
+U0 = '\t\t\tint screen_x = (int)(pos_x * sx + px * Scale);\n\t\t\tint screen_y = (int)(sy * pos_y + top * Scale);\n'
+U1 = U0.replace('pos_x', 'pos.X').replace('pos_y', 'pos.Y')
+TR = '\t\tTransform[0][3] = at.X;\n\t\tTransform[1][3] = at.Y;\n\t\tTransform[2][3] = at.Z;\n'
+AT = '\t\tVector3 at = Unknown_6D8650();\n\n\n\n\n\n'
+POS = {'p0': [],
+       'pc': chk([(D0, '\tVector3 pos(0.0f, 0.0f, 0.0f);\n\n'), (A0, AT + '\t\tpos = at;\n\n' + TR), (U0, U1)]),
+       'ps': [(D0, '\tVector3 pos; pos.Set(0.0f, 0.0f, 0.0f);\n\n'), (A0, AT + '\t\tpos = at;\n\n' + TR), (U0, U1)]}
+E1 = chk([('\tint height = TextHeight;\n\tTextureClass *texture = TextTexture.Texture;\n', '\tTextureClass *texture = TextTexture.Texture;\n\tint height = TextHeight;\n')])
+i = src.index('\t\t\tint strip_w = min(width - strip_x, size);')
+W0 = '\t\t\tint strip_x = k * size;\n' + src[i:src.index('\n', i) + 1]
+TAILW = src[i + len('\t\t\tint strip_w = min(width - strip_x, size);'):src.index('\n', i) + 1]
+assert src.count(W0) == 1
+XX = {'x0': [],
+      'x1': [(W0, '\t\t\tint strip_w = min(width - k * size, size);' + TAILW + '\t\t\tint strip_x = k * size;\n')],
+      'x2': [(W0, '\t\t\tint strip_x = k * size;\n\t\t\tint strip_w = min(width - k * size, size);' + TAILW)]}
+P2 = chk([('\tint i;\n\n\tif (unknown == 1) {', '\tint i, pass;\n\n\tif (unknown == 1) {'), ('\tfor (int pass = Unknown444; pass >= 0; pass--) {', '\tfor (pass = Unknown444; pass >= 0; pass--) {')])
+FORMS = {}
+for p in POS:
+    for e in (0, 1):
+        for x in XX:
+            for q in (0, 1):
+                f = POS[p] + (E1 if e else []) + XX[x] + (P2 if q else [])
+                if f:
+                    FORMS['%s_e%d_%s_q%d' % (p, e, x, q)] = f
+
+######## b18.py
+HYPOTHESIS = "F4 b18: 0x6D64C0 on the 9 base, the four regions left, each by statement order: size / width / step / texture / height (0x6D6A1E: width stored and size's fild before texture and height are read), strip_w's float kept in a local or v0 before u_size (0x6D6EF1 fild before the imul), the pass loop's init apart or as a while (0x6D6CD1), Set_Texture's place among the underline's u / v (0x6D768B texture in eax)"
+FILE = 'app/client/fontsys.cpp'
+SYMBOL = 'FontSys::Update_Text'
+ADDRESS = 0x6D64C0
+src = open(FILE, encoding='utf-8').read()
+
+
+def chk(grp):
+    for o, n in grp:
+        assert src.count(o) == 1, o
+    return grp
+
+
+SZ = '\tint size = TextTexture.Size;\n'
+WD = '\tint width = TextWidth;\n'
+HT = '\tint height = TextHeight;\n'
+TX = '\tTextureClass *texture = TextTexture.Texture;\n'
+ST = '\tfloat step = 1.0f / (float)size;\n'
+H0 = SZ + WD + HT + TX + ST
+E = {'e1': chk([(H0, SZ + WD + TX + HT + ST)]), 'e2': [(H0, SZ + WD + ST + TX + HT)], 'e3': [(H0, SZ + WD + TX + ST + HT)], 'e4': [(H0, SZ + ST + WD + TX + HT)]}
+i = src.index('\t\t\tint strip_w = min(width - k * size, size);')
+j = src.index('\n', i)
+W0 = src[i:j] + '\n\n\n\n\t\t\tfloat u_size = (float)strip_w * step;\n\t\t\tfloat v0 = (float)(k * height) * step;\n'
+assert src.count(W0) == 1
+US = '\t\t\t\t\tu_start = ((float)cut / (float)strip_w) * u_size;\n'
+G = {'g1': chk([(W0, src[i:j] + '\n\t\t\tfloat strip_wf = (float)strip_w;\n\n\n\t\t\tfloat u_size = strip_wf * step;\n\t\t\tfloat v0 = (float)(k * height) * step;\n'),
+                (US, '\t\t\t\t\tu_start = ((float)cut / strip_wf) * u_size;\n')]),
+     'g2': [(W0, src[i:j] + '\n\n\n\n\t\t\tfloat v0 = (float)(k * height) * step;\n\t\t\tfloat u_size = (float)strip_w * step;\n')],
+     'g3': [(W0, src[i:j] + '\n\t\t\tint strip_y = k * height;\n\n\n\t\t\tfloat u_size = (float)strip_w * step;\n\t\t\tfloat v0 = (float)strip_y * step;\n')],
+     'g4': [(W0, src[i:j] + '\n\n\n\n\t\t\tfloat u_size = (float)strip_w * step;\n\t\t\tint strip_y = k * height; float v0 = (float)strip_y * step;\n')]}
+F0 = '\tfor (int pass = Unknown444; pass >= 0; pass--) {\n'
+END = '\t\t\tdone += strip_w;\n\t\t}\n\t}\n}\n'
+assert src.count(END) == 1
+P = {'pb': chk([(F0, '\tint pass = Unknown444; for (; pass >= 0; pass--) {\n')]),
+     'pw': [(F0, '\tint pass = Unknown444; while (pass >= 0) {\n'), (END, '\t\t\tdone += strip_w;\n\t\t}\n\tpass--; }\n}\n')],
+     'pd': [(F0, '\tint pass = Unknown444; if (pass >= 0) do {\n'), (END, '\t\t\tdone += strip_w;\n\t\t}\n\t} while (--pass >= 0);\n}\n')]}
+T5 = '\t\t\t\t\t'
+U2 = T5 + 'float u2 = (float)Font->String_Pixel_Width("_") / size2;\n'
+V2 = T5 + 'float v2 = (float)Font->Get_Height() / size2;\n'
+UA = T5 + 'float u_a = u2 * 0.2f;\n'
+UB = T5 + 'float u_b = u2 * 0.8f;\n'
+SX = T5 + 'Set_Texture(UnderlineTexture.Texture);\n'
+DR = T5 + 'float drop = fheight * 0.083333336f;\n'
+S0 = U2 + V2 + UA + UB + SX + DR
+S = {'s1': chk([(S0, U2 + V2 + SX + UA + UB + DR)]), 's2': [(S0, U2 + V2 + UA + SX + UB + DR)], 's3': [(S0, U2 + V2 + UA + UB + DR + SX)],
+     's4': [(S0, U2 + V2 + UA + UB + T5 + 'TextureClass *line = UnderlineTexture.Texture; Set_Texture(line);\n' + DR)]}
+FORMS = {}
+for grp in (E, G, P, S):
+    FORMS.update(grp)
+FORMS['e2_g1'] = E['e2'] + G['g1']
+FORMS['e2_g2'] = E['e2'] + G['g2']
+FORMS['e2_s1'] = E['e2'] + S['s1']
+FORMS['e3_s1'] = E['e3'] + S['s1']
+
+######## b19.py
+HYPOTHESIS = "F4 b19: 0x6D64C0 on the 7 base, the frame (0xC0 / 0xE4): the client's dedicated slots with unused neighbours as aggregates: (left unused 0xe4, right 0xe8), (screen_x 0xec, screen_y unused 0xf0), the four clip limits 0xac-0xb8, (top_limit 0xa4, bottom_limit 0xa8): int arrays or Vector2i, declared in the loop or at the top; sy * pos.Y the other way round (0x6D6F86 fld sy, fmul pos.Y)"
+FILE = 'app/client/fontsys.cpp'
+SYMBOL = 'FontSys::Update_Text'
+ADDRESS = 0x6D64C0
+import re
+src = open(FILE, encoding='utf-8').read()
+L1 = src[:src.index('\n') + 1]
+V2I = [(L1, '#include "..\\..\\wwmath\\vector2i.h"\n')]
+i0 = src.index('\t\t\tint screen_x = (int)(pos.X * sx + px * Scale);\n')
+i1 = src.index('\t\t\t\tfloat va = vt * strip_v + v0;\n')
+BLOCK = src[i0:i1]
+TOP = '\tint i;\n\n\tif (unknown == 1) {'
+assert src.count(TOP) == 1
+
+
+def sub(b, decl, name, new):
+    b = b.replace('int %s = ' % name, decl + new + ' = ')
+    return re.sub(r'\b%s\b' % name, new, b)
+
+
+def block(sc, lr, cl, tb, y, top):
+    b = BLOCK
+    d = []
+    if y:
+        b = b.replace('(int)(sy * pos.Y + top * Scale)', '(int)(pos.Y * sy + top * Scale)')
+    if sc:
+        ty, a0, a1 = ('int screen[2]', 'screen[0]', 'screen[1]') if sc == 'a' else ('Vector2i screen', 'screen.I', 'screen.J')
+        b = sub(b, '' if top else ty + '; ', 'screen_x', a0)
+        b = sub(b, '', 'screen_y', a1)
+        d.append(ty)
+    if lr:
+        ty, a0, a1 = ('int limit[2]', 'limit[0]', 'limit[1]') if lr == 'a' else ('Vector2i limit', 'limit.I', 'limit.J')
+        b = sub(b, '' if top else ty + '; ', 'left', a0)
+        b = sub(b, '', 'right', a1)
+        d.append(ty)
+    if cl:
+        b = sub(b, '' if top else 'int clip[4]; ', 'clip_l', 'clip[0]')
+        b = sub(b, '', 'clip_r', 'clip[1]')
+        b = sub(b, '', 'clip_t', 'clip[2]')
+        b = sub(b, '', 'clip_b', 'clip[3]')
+        d.append('int clip[4]')
+    if tb:
+        ty, a0, a1 = ('int span[2]', 'span[0]', 'span[1]') if tb == 'a' else ('Vector2i span', 'span.I', 'span.J')
+        b = sub(b, '' if top else ty + '; ', 'top_limit', a0)
+        b = sub(b, '', 'bottom_limit', a1)
+        d.append(ty)
+    assert b.count('\n') == BLOCK.count('\n')
+    f = [(BLOCK, b)] if b != BLOCK else []
+    if top and d:
+        f.append((TOP, '\tint i; ' + '; '.join(d) + ';\n\n\tif (unknown == 1) {'))
+    if 'v' in (sc, lr, tb):
+        f = V2I + f
+    return f
+
+
+FORMS = {}
+for name, args in {
+    'y': ('', '', 0, '', 1, 0),
+    'sa': ('a', '', 0, '', 0, 0), 'sv': ('v', '', 0, '', 0, 0), 'la': ('', 'a', 0, '', 0, 0), 'lv': ('', 'v', 0, '', 0, 0),
+    'ca': ('', '', 1, '', 0, 0), 'ta': ('', '', 0, 'a', 0, 0), 'tv': ('', '', 0, 'v', 0, 0),
+    'sa_la': ('a', 'a', 0, '', 0, 0), 'sv_lv': ('v', 'v', 0, '', 0, 0), 'sa_la_ca': ('a', 'a', 1, '', 0, 0), 'sa_la_ca_ta': ('a', 'a', 1, 'a', 0, 0),
+    'sv_lv_ca_tv': ('v', 'v', 1, 'v', 0, 0), 'sv_lv_ca_tv_y': ('v', 'v', 1, 'v', 1, 0), 'sa_la_ca_ta_y': ('a', 'a', 1, 'a', 1, 0),
+    'T_sa': ('a', '', 0, '', 0, 1), 'T_la': ('', 'a', 0, '', 0, 1), 'T_ca': ('', '', 1, '', 0, 1), 'T_ta': ('', '', 0, 'a', 0, 1),
+    'T_sa_la': ('a', 'a', 0, '', 0, 1), 'T_sa_la_ca_ta': ('a', 'a', 1, 'a', 0, 1), 'T_sv_lv_ca_tv': ('v', 'v', 1, 'v', 0, 1), 'T_sa_la_ca_ta_y': ('a', 'a', 1, 'a', 1, 1),
+}.items():
+    FORMS[name] = block(*args)
+
+######## b20.py
+HYPOTHESIS = "F4 b20: 0x6D64C0 on the 7 base, the devices again (D302 (d): remove and measure): the two dead Peek_Model() reads after underline site 7 against real units there (Begin_Vertex() before vertex 8's Location, b9: one read's worth; the Vertex() shortcut), and Pass_Vertex_Color written out"
+FILE = 'app/client/fontsys.cpp'
+SYMBOL = 'FontSys::Update_Text'
+ADDRESS = 0x6D64C0
+src = open(FILE, encoding='utf-8').read()
+
+
+def chk(grp):
+    for o, n in grp:
+        assert src.count(o) == 1, o
+    return grp
+
+
+T5 = '\t\t\t\t\t'
+D2 = 'End_Vertex(); Peek_Model(); Peek_Model();'
+DD = {2: [], 1: chk([(D2, 'End_Vertex(); Peek_Model();')]), 0: [(D2, 'End_Vertex();')]}
+L8 = T5 + 'Location(x + w, y_high - drop, 0.0f);\n'
+L7 = T5 + 'Location(x, y_high - drop, 0.0f);\n'
+B8 = chk([(L8, T5 + 'Begin_Vertex(); Location(x + w, y_high - drop, 0.0f);\n')])
+B7 = chk([(L7, T5 + 'Begin_Vertex(); Location(x, y_high - drop, 0.0f);\n')])
+V8O = L8 + T5 + 'UV(u_b, 0.0f);\n' + T5 + 'End_Vertex();\n'
+V8 = chk([(V8O, T5 + 'Vertex(x + w, y_high - drop, 0.0f, u_b, 0.0f);\n\n\n')])
+ET = chk([(T5 + 'End_Vertex();\n' + T5 + 'End_Tri_Strip();\n', T5 + 'End_Vertex(); Peek_Model();\n' + T5 + 'End_Tri_Strip();\n')])
+PV0 = '\t\tif (pass) Pass_Vertex_Color(this, second[0], second[1], second[2], WWMath::Min(color[3], Unknown2F4[2]));\n\t\telse Pass_Vertex_Color(this, color[0], color[1], color[2], WWMath::Min(color[3], Unknown2F4[2]));\n'
+PV1 = '\t\tif (pass) Set_Vertex_Color(Vector4(second[0], second[1], second[2], WWMath::Min(color[3], Unknown2F4[2])));\n\t\telse Set_Vertex_Color(Vector4(color[0], color[1], color[2], WWMath::Min(color[3], Unknown2F4[2])));\n'
+PV = chk([(PV0, PV1)])
+FORMS = {'d1': DD[1], 'd0': DD[0], 'b8_d2': B8, 'b8_d1': B8 + DD[1], 'b8_d0': B8 + DD[0], 'b78_d1': B7 + B8 + DD[1], 'b78_d0': B7 + B8 + DD[0],
+         'v8_d1': V8 + DD[1], 'v8_d0': V8 + DD[0], 'v8_d2': V8, 'pv_d2': PV, 'pv_d1': PV + DD[1], 'pv_b8_d1': PV + B8 + DD[1], 'pv_b8_d2': PV + B8,
+         'pv_b78_d2': PV + B7 + B8, 'pv_b78_d1': PV + B7 + B8 + DD[1]}
+
+######## b21.py
+HYPOTHESIS = "F4 b21 (diagnostic only, nothing of it lands: D302): 0x6D64C0 on the 7 base, does an address-taken local reproduce the client's own slots with unused neighbours (right 0xe8 beside 0xe4, screen_x 0xec beside 0xf0, clip 0xac-0xb8, top / bottom 0xa4 / 0xa8)? The locals declared at the top and named by an unreachable call after a last return (workflow.md's address-taken diagnostic)"
+FILE = 'app/client/fontsys.cpp'
+SYMBOL = 'FontSys::Update_Text'
+ADDRESS = 0x6D64C0
+import re
+src = open(FILE, encoding='utf-8').read()
+i0 = src.index('\t\t\tint screen_x = (int)(pos.X * sx + px * Scale);\n')
+i1 = src.index('\t\t\t\tfloat va = vt * strip_v + v0;\n')
+BLOCK = src[i0:i1]
+TOP = '\tint i;\n\n\tif (unknown == 1) {'
+END = '\t\t\tdone += strip_w;\n\t\t}\n\t}\n}\n'
+assert src.count(TOP) == 1 and src.count(END) == 1
+
+
+def form(names):
+    b = BLOCK
+    for n in names:
+        assert ('int %s = ' % n) in b, n
+        b = b.replace('int %s = ' % n, '%s = ' % n)
+    return [(BLOCK, b), (TOP, '\tint i; int ' + ', '.join(names) + ';\n\n\tif (unknown == 1) {'),
+            (END, '\t\t\tdone += strip_w;\n\t\t}\n\t}\n\treturn; { extern void F4_Sink(int *, ...); F4_Sink(' + ', '.join('&' + n for n in names) + '); } }\n')]
+
+
+S = ['screen_x', 'screen_y']
+L = ['left', 'right']
+C = ['clip_l', 'clip_r', 'clip_t', 'clip_b']
+T = ['top_limit', 'bottom_limit']
+R = ['r0', 'r1', 'r2', 'r3']
+FORMS = {'a_s': form(S), 'a_l': form(L), 'a_sl': form(S + L), 'a_ls': form(L + S), 'a_c': form(C), 'a_t': form(T), 'a_slct': form(S + L + C + T),
+         'a_tcls': form(T + C + L + S), 'a_slctr': form(S + L + C + T + R), 'a_r': form(R)}
+
+######## b22.py
+HYPOTHESIS = "F4 b22: 0x6D64C0 on the 7 base, the frame (0xC0 / 0xE4) as int arrays in the code's own rect convention (l, r, t, b like +0x430 and TextRect): every choice of screen[2], limit[2] (left, right), span[2] (top, bottom), clip[4], rect[4] (r0-r3), and the 4-element merges (left, right, top, bottom) and (left, right, screen_x, screen_y); looking for the client's frame with the residue kept"
+FILE = 'app/client/fontsys.cpp'
+SYMBOL = 'FontSys::Update_Text'
+ADDRESS = 0x6D64C0
+import re
+src = open(FILE, encoding='utf-8').read()
+i0 = src.index('\t\t\tint screen_x = (int)(pos.X * sx + px * Scale);\n')
+i1 = src.index('\t\t\t\tfloat va = vt * strip_v + v0;\n')
+BLOCK = src[i0:i1]
+ANCH = '\t\t\tfloat sy = (float)Height * (1.0f / 480.0f);\n'
+assert src.count(ANCH) == 1
+
+
+def form(groups):
+    b = BLOCK
+    decl = []
+    for ty, names in groups:
+        arr = ty.split('[')[0].split()[-1]
+        decl.append(ty)
+        for k, n in enumerate(names):
+            assert ('int %s = ' % n) in b, n
+            b = b.replace('int %s = ' % n, '%s = ' % n)
+            b = re.sub(r'\b%s\b' % n, '%s[%d]' % (arr, k), b)
+    assert b.count('\n') == BLOCK.count('\n')
+    return [(BLOCK, b), (ANCH, ANCH[:-1] + ' ' + ' '.join(d + ';' for d in decl) + '\n')]
+
+
+S = ('int screen[2]', ['screen_x', 'screen_y'])
+L = ('int limit[2]', ['left', 'right'])
+T = ('int span[2]', ['top_limit', 'bottom_limit'])
+C = ('int clip[4]', ['clip_l', 'clip_r', 'clip_t', 'clip_b'])
+R = ('int rect[4]', ['r0', 'r1', 'r2', 'r3'])
+L4 = ('int limit[4]', ['left', 'right', 'top_limit', 'bottom_limit'])
+LS = ('int limit[4]', ['left', 'right', 'screen_x', 'screen_y'])
+FORMS = {}
+for m in range(1, 32):
+    g = [x for k, x in enumerate((S, L, T, C, R)) if m >> k & 1]
+    FORMS['m' + ''.join(n for k, n in enumerate('sltcr') if m >> k & 1)] = form(g)
+for name, g in {'L4': [L4], 'L4_s': [L4, S], 'L4_c': [L4, C], 'L4_sc': [L4, S, C], 'L4_scr': [L4, S, C, R], 'LS': [LS], 'LS_t': [LS, T], 'LS_c': [LS, C], 'LS_tc': [LS, T, C],
+                'LS_tcr': [LS, T, C, R]}.items():
+    FORMS[name] = form(g)
+
+######## b23.py
+HYPOTHESIS = "F4 b23: 0x6D64C0 on the 7 base, b22's arrays without rect[4]: limit[4] = (left, right, screen_x, screen_y) is the client's top four slots (0xe4-0xf0, b22 LS_tcr), clip[4] its 0xac-0xb8, span[2] its 0xa4 / 0xa8; the 4 slots still missing are span sharing with the Vector3 at and the 64-bit temporary: the arrays declared at the function's top, in the pass loop, or (diagnostic only, D302) address-taken"
+FILE = 'app/client/fontsys.cpp'
+SYMBOL = 'FontSys::Update_Text'
+ADDRESS = 0x6D64C0
+import re
+src = open(FILE, encoding='utf-8').read()
+i0 = src.index('\t\t\tint screen_x = (int)(pos.X * sx + px * Scale);\n')
+i1 = src.index('\t\t\t\tfloat va = vt * strip_v + v0;\n')
+BLOCK = src[i0:i1]
+ANCH = '\t\t\tfloat sy = (float)Height * (1.0f / 480.0f);\n'
+TOP = '\tint i;\n\n\tif (unknown == 1) {'
+PASS = '\t\tint done = 0;\n'
+END = '\t\t\tdone += strip_w;\n\t\t}\n\t}\n}\n'
+for a in (ANCH, TOP, PASS, END):
+    assert src.count(a) == 1, a
+LS = ('int limit[4]', ['left', 'right', 'screen_x', 'screen_y'])
+L = ('int limit[2]', ['left', 'right'])
+S = ('int screen[2]', ['screen_x', 'screen_y'])
+T = ('int span[2]', ['top_limit', 'bottom_limit'])
+C = ('int clip[4]', ['clip_l', 'clip_r', 'clip_t', 'clip_b'])
+
+
+def form(groups, where, taken=()):
+    b = BLOCK
+    decl = []
+    for ty, names in groups:
+        arr = ty.split('[')[0].split()[-1]
+        decl.append(ty + ';')
+        for k, n in enumerate(names):
+            assert ('int %s = ' % n) in b, n
+            b = b.replace('int %s = ' % n, '%s = ' % n)
+            b = re.sub(r'\b%s\b' % n, '%s[%d]' % (arr, k), b)
+    d = ' '.join(decl)
+    f = [(BLOCK, b)]
+    if where == 'k':
+        f.append((ANCH, ANCH[:-1] + ' ' + d + '\n'))
+    elif where == 'p':
+        f.append((PASS, PASS[:-1] + ' ' + d + '\n'))
+    else:
+        f.append((TOP, '\tint i; ' + d + '\n\n\tif (unknown == 1) {'))
+    if taken:
+        f.append((END, '\t\t\tdone += strip_w;\n\t\t}\n\t}\n\treturn; { extern void F4_Sink(int *, ...); F4_Sink(' + ', '.join(taken) + '); } }\n'))
+    return f
+
+
+FORMS = {}
+for w in 'kpt':
+    FORMS['LS_tc_' + w] = form([LS, T, C], w)
+    FORMS['pair_tc_' + w] = form([L, S, T, C], w)
+FORMS['LS_tc_t_aT'] = form([LS, T, C], 't', ['span'])
+FORMS['LS_tc_t_aTC'] = form([LS, T, C], 't', ['span', 'clip'])
+FORMS['LS_tc_t_aTCL'] = form([LS, T, C], 't', ['span', 'clip', 'limit'])
+FORMS['LS_tc_t_aL'] = form([LS, T, C], 't', ['limit'])
+FORMS['LS_tc_t_aC'] = form([LS, T, C], 't', ['clip'])
+FORMS['pair_tc_t_aTCLS'] = form([L, S, T, C], 't', ['span', 'clip', 'limit', 'screen'])
+
+######## b24.py
+HYPOTHESIS = "F4 b24: 0x6D64C0 on the 7 base, the frame's last 0x10: the client keeps the Vector3 at ([esp+0x68]), the 64-bit conversion temporary (0x88) and span (0xa4) apart where ours shares one region: Unknown_6D8650()'s body written in place (at a block-level local, not an inline call's temporary), at declared at the top, x the int arrays (limit[4] or pairs, span[2], clip[4])"
+FILE = 'app/client/fontsys.cpp'
+SYMBOL = 'FontSys::Update_Text'
+ADDRESS = 0x6D64C0
+import re
+src = open(FILE, encoding='utf-8').read()
+i0 = src.index('\t\t\tint screen_x = (int)(pos.X * sx + px * Scale);\n')
+i1 = src.index('\t\t\t\tfloat va = vt * strip_v + v0;\n')
+BLOCK = src[i0:i1]
+ANCH = '\t\t\tfloat sy = (float)Height * (1.0f / 480.0f);\n'
+A0 = '\t\tVector3 at = Unknown_6D8650();\n\n\n\n\n\n\t\tpos = at;\n'
+PD = '\tVector3 pos(0.0f, 0.0f, 0.0f);'
+assert src.count(A0) == 1 and src.count(ANCH) == 1 and src.count(PD) == 1
+LS = ('int limit[4]', ['left', 'right', 'screen_x', 'screen_y'])
+L = ('int limit[2]', ['left', 'right'])
+S = ('int screen[2]', ['screen_x', 'screen_y'])
+T = ('int span[2]', ['top_limit', 'bottom_limit'])
+C = ('int clip[4]', ['clip_l', 'clip_r', 'clip_t', 'clip_b'])
+
+
+def arrays(groups):
+    if not groups:
+        return []
+    b = BLOCK
+    decl = []
+    for ty, names in groups:
+        arr = ty.split('[')[0].split()[-1]
+        decl.append(ty + ';')
+        for k, n in enumerate(names):
+            b = b.replace('int %s = ' % n, '%s = ' % n)
+            b = re.sub(r'\b%s\b' % n, '%s[%d]' % (arr, k), b)
+    return [(BLOCK, b), (ANCH, ANCH[:-1] + ' ' + ' '.join(decl) + '\n')]
+
+
+AT = {'i': [],
+      'm': [(A0, '\t\tVector3 at;\n\t\tif (UseAbsolutePosition) {\n\t\t\tat = Unknown464 + Position + Unknown488;\n\t\t} else {\n\t\t\tat = Get_Position() + Position + Unknown488;\n\t\t}\n\t\tpos = at;\n')],
+      'n': [(A0, '\t\tVector3 at;\n\t\tif (UseAbsolutePosition) {\n\t\t\tat = Unknown464 + Position + Unknown488;\n\t\t} else {\n\t\t\tat = Get_Position() + Position + Unknown488;\n\t\t}\n\t\tpos = at;\n'),
+            (PD, '\tVector3 at; Vector3 pos(0.0f, 0.0f, 0.0f);')],
+      't': [(A0, '\t\tat = Unknown_6D8650();\n\n\n\n\n\n\t\tpos = at;\n'), (PD, '\tVector3 at; Vector3 pos(0.0f, 0.0f, 0.0f);')]}
+AT['n'][0] = (A0, AT['n'][0][1].replace('\t\tVector3 at;\n', '\n'))
+FORMS = {}
+for a in AT:
+    for name, g in (('none', []), ('LStc', [LS, T, C]), ('pairtc', [L, S, T, C]), ('c', [C])):
+        f = AT[a] + arrays(g)
+        if f:
+            FORMS['%s_%s' % (a, name)] = f
+
+######## b25.py
+HYPOTHESIS = "F4 b25: 0x6D64C0 on the 7 base, b22's int arrays put ShaderClass::Reset 0x46C620 back inline (their 1506-row forms: the 7 rows at 0x6D6B58), so the unit count after the shader's constructor moved: the array sets x Begin_Vertex() (dynamesh.h's empty inline, the mesh's own protocol) before the first n = 1..4 text quad vertices; all five arrays had 5 rows outside that region with the client's frame 0xE4"
+FILE = 'app/client/fontsys.cpp'
+SYMBOL = 'FontSys::Update_Text'
+ADDRESS = 0x6D64C0
+import re
+src = open(FILE, encoding='utf-8').read()
+i0 = src.index('\t\t\tint screen_x = (int)(pos.X * sx + px * Scale);')
+i1 = src.index('\t\t\t\tfloat va = vt * strip_v + v0;\n')
+BLOCK = src[i0:i1]
+ANCH = '\t\t\tfloat sy = (float)Height * (1.0f / 480.0f);\n'
+assert src.count(ANCH) == 1
+T4 = '\t\t\t\t'
+LOC = [T4 + 'Location(x, y_low, 0.0f);\n', T4 + 'Location(x + w, y_low, 0.0f);\n', T4 + 'Location(x, y_high, 0.0f);\n', T4 + 'Location(x + w, y_high, 0.0f);\n']
+for l in LOC:
+    assert src.count(l) == 1, l
+
+
+def form(groups, n):
+    b = BLOCK
+    decl = []
+    for ty, names in groups:
+        arr = ty.split('[')[0].split()[-1]
+        decl.append(ty)
+        for k, nm in enumerate(names):
+            assert ('int %s = ' % nm) in b, nm
+            b = b.replace('int %s = ' % nm, '%s = ' % nm)
+            b = re.sub(r'\b%s\b' % nm, '%s[%d]' % (arr, k), b)
+    assert b.count('\n') == BLOCK.count('\n')
+    f = [(BLOCK, b), (ANCH, ANCH[:-1] + ' ' + ' '.join(d + ';' for d in decl) + '\n')]
+    for l in LOC[:n]:
+        f.append((l, l.replace('Location(', 'Begin_Vertex(); Location(')))
+    return f
+
+
+S = ('int screen[2]', ['screen_x', 'screen_y'])
+L = ('int limit[2]', ['left', 'right'])
+T = ('int span[2]', ['top_limit', 'bottom_limit'])
+C = ('int clip[4]', ['clip_l', 'clip_r', 'clip_t', 'clip_b'])
+R = ('int rect[4]', ['r0', 'r1', 'r2', 'r3'])
+L4 = ('int limit[4]', ['left', 'right', 'top_limit', 'bottom_limit'])
+LS = ('int limit[4]', ['left', 'right', 'screen_x', 'screen_y'])
+SETS = {'sltcr': [S, L, T, C, R], 'q_tcr': [LS, T, C, R], 'ltcr': [L, T, C, R], 'stcr': [S, T, C, R], 'slcr': [S, L, C, R], 'sltc': [S, L, T, C],
+        'q_tc': [LS, T, C], 'slt': [S, L, T], 'lt': [L, T], 'sl': [S, L], 'q': [LS], 'f_scr': [L4, S, C, R], 'lc': [L, C], 'lr': [L, R]}
+FORMS = {}
+for name, g in SETS.items():
+    for n in range(1, 5):
+        FORMS['%s_b%d' % (name, n)] = form(g, n)
+
+######## b26.py
+HYPOTHESIS = "F4 b26: 0x6D64C0 on the 7 base, after b25 (int arrays + one Begin_Vertex() before the text quad's first vertex: 5 rows, frame 0xE4 = the client's): which arrays carry it (every subset with rect[4] not yet run, with b1), and the dead Peek_Model() reads again under the arrays (D302 (d)): 2 / 1 / 0 reads x Begin_Vertex() before underline vertex 8 / 7 x b1..b3"
+FILE = 'app/client/fontsys.cpp'
+SYMBOL = 'FontSys::Update_Text'
+ADDRESS = 0x6D64C0
+import re
+src = open(FILE, encoding='utf-8').read()
+i0 = src.index('\t\t\tint screen_x = (int)(pos.X * sx + px * Scale);')
+i1 = src.index('\t\t\t\tfloat va = vt * strip_v + v0;\n')
+BLOCK = src[i0:i1]
+ANCH = '\t\t\tfloat sy = (float)Height * (1.0f / 480.0f);\n'
+assert src.count(ANCH) == 1
+T4 = '\t\t\t\t'
+T5 = '\t\t\t\t\t'
+LOC = [T4 + 'Location(x, y_low, 0.0f);\n', T4 + 'Location(x + w, y_low, 0.0f);\n', T4 + 'Location(x, y_high, 0.0f);\n', T4 + 'Location(x + w, y_high, 0.0f);\n']
+D2 = 'End_Vertex(); Peek_Model(); Peek_Model();'
+DD = {2: [], 1: [(D2, 'End_Vertex(); Peek_Model();')], 0: [(D2, 'End_Vertex();')]}
+L8 = T5 + 'Location(x + w, y_high - drop, 0.0f);\n'
+L7 = T5 + 'Location(x, y_high - drop, 0.0f);\n'
+B8 = [(L8, T5 + 'Begin_Vertex(); Location(x + w, y_high - drop, 0.0f);\n')]
+B7 = [(L7, T5 + 'Begin_Vertex(); Location(x, y_high - drop, 0.0f);\n')]
+for l in LOC + [D2, L8, L7]:
+    assert src.count(l) == 1, l
+
+
+def form(groups, n, extra=()):
+    b = BLOCK
+    decl = []
+    for ty, names in groups:
+        arr = ty.split('[')[0].split()[-1]
+        decl.append(ty)
+        for k, nm in enumerate(names):
+            assert ('int %s = ' % nm) in b, nm
+            b = b.replace('int %s = ' % nm, '%s = ' % nm)
+            b = re.sub(r'\b%s\b' % nm, '%s[%d]' % (arr, k), b)
+    assert b.count('\n') == BLOCK.count('\n')
+    f = [(BLOCK, b), (ANCH, ANCH[:-1] + ' ' + ' '.join(d + ';' for d in decl) + '\n')]
+    for l in LOC[:n]:
+        f.append((l, l.replace('Location(', 'Begin_Vertex(); Location(')))
+    return f + list(extra)
+
+
+S = ('int screen[2]', ['screen_x', 'screen_y'])
+L = ('int limit[2]', ['left', 'right'])
+T = ('int span[2]', ['top_limit', 'bottom_limit'])
+C = ('int clip[4]', ['clip_l', 'clip_r', 'clip_t', 'clip_b'])
+R = ('int rect[4]', ['r0', 'r1', 'r2', 'r3'])
+L4 = ('int limit[4]', ['left', 'right', 'top_limit', 'bottom_limit'])
+LS = ('int limit[4]', ['left', 'right', 'screen_x', 'screen_y'])
+SETS = {'r': [R], 'sr': [S, R], 'tr': [T, R], 'cr': [C, R], 'slr': [S, L, R], 'str': [S, T, R], 'ltr': [L, T, R], 'scr': [S, C, R], 'lcr': [L, C, R],
+        'tcr': [T, C, R], 'sltr': [S, L, T, R], 'q_r': [LS, R], 'q_cr': [LS, C, R], 'q_tr': [LS, T, R], 'f_r': [L4, R], 'f_cr': [L4, C, R]}
+FORMS = {}
+for name, g in SETS.items():
+    FORMS['%s_b1' % name] = form(g, 1)
+for name, g in {'sltcr': [S, L, T, C, R], 'q_tcr': [LS, T, C, R]}.items():
+    for n in range(0, 4):
+        FORMS['%s_b%d_d1' % (name, n)] = form(g, n, DD[1])
+        FORMS['%s_b%d_d0' % (name, n)] = form(g, n, DD[0])
+        FORMS['%s_b%d_e8_d1' % (name, n)] = form(g, n, B8 + DD[1])
+        FORMS['%s_b%d_e8_d0' % (name, n)] = form(g, n, B8 + DD[0])
+        FORMS['%s_b%d_e78_d0' % (name, n)] = form(g, n, B7 + B8 + DD[0])
+    FORMS['%s_b0_e8_d2' % name] = form(g, 0, B8)
+
+######## b27.py
+HYPOTHESIS = "F4 b27: 0x6D64C0, b25's five int arrays + Begin_Vertex() before the text quad's first vertex (5 rows, frame 0xE4): the arrays' declaration order (all 120), for the client's slots (span 0xa4, clip 0xac, limit 0xe4, screen 0xec; raw rows)"
+FILE = 'app/client/fontsys.cpp'
+SYMBOL = 'FontSys::Update_Text'
+ADDRESS = 0x6D64C0
+import re, itertools
+src = open(FILE, encoding='utf-8').read()
+i0 = src.index('\t\t\tint screen_x = (int)(pos.X * sx + px * Scale);')
+i1 = src.index('\t\t\t\tfloat va = vt * strip_v + v0;\n')
+BLOCK = src[i0:i1]
+ANCH = '\t\t\tfloat sy = (float)Height * (1.0f / 480.0f);\n'
+assert src.count(ANCH) == 1
+T4 = '\t\t\t\t'
+LOC = T4 + 'Location(x, y_low, 0.0f);\n'
+assert src.count(LOC) == 1
+G = {'s': ('int screen[2]', ['screen_x', 'screen_y']), 'l': ('int limit[2]', ['left', 'right']), 't': ('int span[2]', ['top_limit', 'bottom_limit']),
+     'c': ('int clip[4]', ['clip_l', 'clip_r', 'clip_t', 'clip_b']), 'r': ('int rect[4]', ['r0', 'r1', 'r2', 'r3'])}
+
+
+def form(order):
+    b = BLOCK
+    decl = []
+    for key in order:
+        ty, names = G[key]
+        arr = ty.split('[')[0].split()[-1]
+        decl.append(ty)
+        for k, nm in enumerate(names):
+            b = b.replace('int %s = ' % nm, '%s = ' % nm)
+            b = re.sub(r'\b%s\b' % nm, '%s[%d]' % (arr, k), b)
+    return [(BLOCK, b), (ANCH, ANCH[:-1] + ' ' + ' '.join(d + ';' for d in decl) + '\n'), (LOC, LOC.replace('Location(', 'Begin_Vertex(); Location('))]
+
+
+FORMS = {}
+for p in itertools.permutations('sltcr'):
+    FORMS['o_' + ''.join(p)] = form(p)
+
+######## b28.py
+HYPOTHESIS = "F4 b28: 0x6D64C0, the five int arrays (frame 0xE4) need one more inline unit for ShaderClass::Reset's call (b25 used an empty Begin_Vertex()): a real one instead, computation the function already has, written through its helper: rows through always.h's max, vt through min / WWMath::Min, the origin tests through Get_Justify(i)"
+FILE = 'app/client/fontsys.cpp'
+SYMBOL = 'FontSys::Update_Text'
+ADDRESS = 0x6D64C0
+import re
+src = open(FILE, encoding='utf-8').read()
+i0 = src.index('\t\t\tint screen_x = (int)(pos.X * sx + px * Scale);')
+i1 = src.index('\t\t\t\tfloat va = vt * strip_v + v0;\n')
+BLOCK = src[i0:i1]
+ANCH = '\t\t\tfloat sy = (float)Height * (1.0f / 480.0f);\n'
+assert src.count(ANCH) == 1
+G = [('int screen[2]', ['screen_x', 'screen_y']), ('int limit[2]', ['left', 'right']), ('int span[2]', ['top_limit', 'bottom_limit']),
+     ('int clip[4]', ['clip_l', 'clip_r', 'clip_t', 'clip_b']), ('int rect[4]', ['r0', 'r1', 'r2', 'r3'])]
+ROWS = '\t\t\t\trows = rows < 0 ? 0 : rows;'
+VT = '\t\t\t\tif (1.0f < vt) {\t\t// 1.0f loaded first (0x6D7208)\n\t\t\t\t\tvt = 1.0f;\n\t\t\t\t}\n'
+assert BLOCK.count(ROWS) == 1 and BLOCK.count(VT) == 1, (BLOCK.count(ROWS), BLOCK.count(VT))
+J = [('\tif (Info.Justify[1] == 3) {\n\t\torigin_x = 0.0f;', '\tif (Get_Justify(1) == 3) {\n\t\torigin_x = 0.0f;'),
+     ('\t} else if (Info.Justify[1] == 4) {\n\t\torigin_x = (float)width;', '\t} else if (Get_Justify(1) == 4) {\n\t\torigin_x = (float)width;'),
+     ('\tif (Info.Justify[0] == 1) {\n\t\torigin_y = 0.0f;', '\tif (Get_Justify(0) == 1) {\n\t\torigin_y = 0.0f;'),
+     ('\t} else if (Info.Justify[0] == 2) {\n\t\torigin_y = (float)height;', '\t} else if (Get_Justify(0) == 2) {\n\t\torigin_y = (float)height;')]
+for o, n in J:
+    assert src.count(o) == 1, o
+
+
+def form(inner=(), outer=()):
+    b = BLOCK
+    decl = []
+    for ty, names in G:
+        arr = ty.split('[')[0].split()[-1]
+        decl.append(ty)
+        for k, nm in enumerate(names):
+            b = b.replace('int %s = ' % nm, '%s = ' % nm)
+            b = re.sub(r'\b%s\b' % nm, '%s[%d]' % (arr, k), b)
+    for o, n in inner:
+        assert b.count(o) == 1, o
+        b = b.replace(o, n)
+    return [(BLOCK, b), (ANCH, ANCH[:-1] + ' ' + ' '.join(d + ';' for d in decl) + '\n')] + list(outer)
+
+
+R1 = (ROWS, '\t\t\t\trows = max(rows, 0);')
+R2 = (ROWS, '\t\t\t\trows = max(0, rows);')
+V1 = (VT, '\t\t\t\tvt = min(vt, 1.0f);\n\n\n')
+V2 = (VT, '\t\t\t\tvt = min(1.0f, vt);\n\n\n')
+V3 = (VT, '\t\t\t\tvt = WWMath::Min(vt, 1.0f);\n\n\n')
+V4 = (VT, '\t\t\t\tvt = WWMath::Min(1.0f, vt);\n\n\n')
+FORMS = {'rmax1': form([R1]), 'rmax2': form([R2]), 'vmin1': form([V1]), 'vmin2': form([V2]), 'vmin3': form([V3]), 'vmin4': form([V4]),
+         'j1': form((), J[:1]), 'j2': form((), J[:2]), 'j3': form((), J[:3]), 'j4': form((), J), 'jy1': form((), J[2:3]), 'jy2': form((), J[2:]),
+         'rmax1_vmin1': form([R1, V1]), 'rmax2_vmin3': form([R2, V3]), 'rmax1_j1': form([R1], J[:1]), 'vmin3_j1': form([V3], J[:1])}
+
+######## b29.py
+HYPOTHESIS = "F4 b29: 0x6D64C0 on the arrays form (5 rows, frame 0xE4, raw 147): rect[4] is the one array the client's slots speak against (its r1-r3 share 0x6c / 0x88 / 0x8c with the Vector3 at and the 64-bit temporary): r0-r3 as scalars again, declared in place / at the function's top / at the pass loop / before the screen pair, for the scalars taking those slots first and span / clip then getting their own"
+FILE = 'app/client/fontsys.cpp'
+SYMBOL = 'FontSys::Update_Text'
+ADDRESS = 0x6D64C0
+import re
+src = open(FILE, encoding='utf-8').read()
+i0 = src.index('\t\t\tscreen[0] = (int)(pos.X * sx + px * Scale);')
+i1 = src.index('\t\t\t\tfloat va = vt * strip_v + v0;\n')
+BLOCK = src[i0:i1]
+DECL = '\t\t\tint screen[2], limit[2], span[2], clip[4], rect[4];'
+TOP = '\tint i;\n\n\tif (unknown == 1) {'
+PASS = '\t\tint done = 0;\n'
+for a in (DECL, TOP, PASS):
+    assert src.count(a) == 1, a
+RL = ['\t\t\trect[%d] = (int)(TextRect[%d] * Scale);\n' % (k, k) for k in range(4)]
+for l in RL:
+    assert BLOCK.count(l) == 1, l
+
+
+def scal(b, declare):
+    for k in range(4):
+        if declare:
+            b = b.replace('\t\t\trect[%d] = ' % k, '\t\t\tint r%d = ' % k)
+        b = b.replace('rect[%d]' % k, 'r%d' % k)
+    return b
+
+
+ND = DECL.replace(', rect[4]', '')
+MOVED = BLOCK
+for l in RL:
+    MOVED = MOVED.replace(l, '')
+MOVED = ''.join(RL) + MOVED
+SC = '\t\t\tscreen[0]'
+CL = '\t\t\tclip[0] = '
+MOVED2 = BLOCK
+for l in RL:
+    MOVED2 = MOVED2.replace(l, '')
+k = MOVED2.index(CL)
+MOVED2 = MOVED2[:k] + ''.join(RL) + MOVED2[k:]
+FORMS = {
+    'place': [(BLOCK, scal(BLOCK, True)), (DECL, ND)],
+    'top': [(BLOCK, scal(BLOCK, False)), (DECL, ND), (TOP, '\tint i; int r0, r1, r2, r3;\n\n\tif (unknown == 1) {')],
+    'top_first': [(BLOCK, scal(BLOCK, False)), (DECL, ND), (TOP, '\tint r0, r1, r2, r3; int i;\n\n\tif (unknown == 1) {')],
+    'pass': [(BLOCK, scal(BLOCK, False)), (DECL, ND), (PASS, PASS[:-1] + ' int r0, r1, r2, r3;\n')],
+    'strip': [(BLOCK, scal(BLOCK, False)), (DECL, 'int r0, r1, r2, r3; ' + ND.strip())],
+    'first': [(BLOCK, scal(MOVED, True)), (DECL, ND)],
+    'first_arr': [(BLOCK, MOVED)],
+    'mid': [(BLOCK, scal(MOVED2, True)), (DECL, ND)],
+    'mid_arr': [(BLOCK, MOVED2)],
+    'top_all': [(BLOCK, scal(BLOCK, False)), (DECL, ''), (TOP, '\tint i; int r0, r1, r2, r3; ' + ND.strip() + '\n\n\tif (unknown == 1) {')],
+    'arr_top': [(DECL, ''), (TOP, '\tint i; ' + DECL.strip() + '\n\n\tif (unknown == 1) {')],
+}

@@ -423,7 +423,7 @@ static inline void Pass_Vertex_Color(FontSys *f, float r, float g, float b, floa
 **	text rectangle +0x420 and the screen rectangle +0x430, and the underline quad from +0x2E0's "_" (Underline).
 **	Colours +0x494 / +0x4A4 / +0x4B4 are floats r, g, b, a (0x6D5170); FontStyleColorStructs (fontsys.h).
 */
-// NOT EXACT 0x6D64C0: written from the client's code (0x6D64C0) for the POC; PT5->PT9->FC->B3->GN18->N28->F4: masked residue 1404 -> 148 -> 7 (regs 6, raw 338, 1507/1507 rows, frame 0xC0 / 0xE4): Unknown_6D8650() inlined, WWMath::Max for w / h, always.h max / min for the timer clamps (+0x294 / +0x2A4), strip_w, the clip limits and right, swap.h's swap for the y / v swap, the shader declared at its site, Get_Effect_Phase() at the effect tests, qw before qx and u_end before u_start, 2 dead reads after site 7, the position a Vector3, k * size written in strip_w's difference, the underline's texture in a local; every call and inline expansion is the client's (inlineprof), the zero register and the early returns too; left: three scheduling rows (0x6D6A2E width stored and texture read before height, 0x6D6CD1 +0x444 read before colour[2]'s store, 0x6D6EF1 strip_w's fild before the k * height imul) and the frame: 0xC0 / 0xE4, the client keeps right [esp+0xe8], screen_x 0xec, the clip limits 0xac-0xb8 and top / bottom 0xa4 / 0xa8 in slots of their own (0xe4 and 0xf0 unused beside them) where ours packs them by liveness
+// NOT EXACT 0x6D64C0: written from the client's code (0x6D64C0) for the POC; PT5->PT9->FC->B3->GN18->N28->F4: masked residue 1404 -> 148 -> 5 (regs 4, raw 147, 1507/1507 rows, frame 0xE4 / 0xE4): Unknown_6D8650() inlined, WWMath::Max for w / h, always.h max / min for the timer clamps (+0x294 / +0x2A4), strip_w, the clip limits and right, swap.h's swap for the y / v swap, the shader declared at its site, Get_Effect_Phase() at the effect tests, qw before qx and u_end before u_start, the position a Vector3, the strip's screen position / limits / clip / rect as int arrays (the client's frame) with vt through WWMath::Min(1.0f, vt), 2 dead reads after site 7; every call and inline expansion is the client's (inlineprof), the zero register and the early returns too; left: 5 rows in two scheduling regions (0x6D69C9 width's store and the texture read against height, 0x6D6BC9 a load before an fstp) and the slots inside the frame: the client's r1-r3 share 0x6c / 0x88 / 0x8c with the Vector3 at and the 64-bit temporary (its rect is no array; ours has rect[4] at 0xe4-0xf0 where the client has left, right, screen x, screen y), without rect[4] the frame is 0xD4 and the residue 7 (docs/attempts/6D64C0/f4_forms.py.txt, b22-b29)
 void FontSys::Update_Text(int unknown)
 {
 	WWPROFILE("FontSys::Update_Text");
@@ -577,8 +577,8 @@ void FontSys::Update_Text(int unknown)
 			float fheight = (float)height;
 			float strip_v = fheight * step;
 			int strip_x = k * size;
-			int strip_w = min(width - k * size, size);	// always.h's by-value min (0x6D6EE5: the difference stored, then size over it): with it the client's zero register (ebx from 0x6D6507) and merged early returns
-
+			int strip_w = min(width - k * size, size);	// NAME 2 builder [strip_w 2]: the strip's width in texels; always.h's by-value min (0x6D6EE5: the difference stored, then size over it): with it the client's zero register (ebx from 0x6D6507) and merged early returns
+			int screen[2], limit[2], span[2], clip[4], rect[4];	// NAME 2 builder [screen 2, limit 2, span 2, clip 2, rect 2]: the strip on the screen (x, y), its left / right and top / bottom limits, Unknown430 and TextRect scaled (l, r, t, b); arrays: the client's frame 0xE4 (its 0xe4 left and 0xf0 screen y allocated and never used, the values in registers)
 
 
 			float u_size = (float)strip_w * step;
@@ -594,52 +594,52 @@ void FontSys::Update_Text(int unknown)
 			}
 			float sx = (float)Width * (1.0f / 640.0f);
 			float sy = (float)Height * (1.0f / 480.0f);
-			int screen_x = (int)(pos.X * sx + px * Scale);
-			int screen_y = (int)(sy * pos.Y + top * Scale);
-			int clip_l = (int)(Unknown430[0] * sx);
-			int clip_r = (int)(Unknown430[1] * sx);
-			int clip_t = (int)(Unknown430[2] * sy);
-			int clip_b = (int)(Unknown430[3] * sy);
-			int r0 = (int)(TextRect[0] * Scale);
-			int r1 = (int)(TextRect[1] * Scale);
-			int r2 = (int)(TextRect[2] * Scale);
-			int r3 = (int)(TextRect[3] * Scale);
+			screen[0] = (int)(pos.X * sx + px * Scale);	// x
+			screen[1] = (int)(sy * pos.Y + top * Scale);	// y
+			clip[0] = (int)(Unknown430[0] * sx);
+			clip[1] = (int)(Unknown430[1] * sx);
+			clip[2] = (int)(Unknown430[2] * sy);
+			clip[3] = (int)(Unknown430[3] * sy);
+			rect[0] = (int)(TextRect[0] * Scale);
+			rect[1] = (int)(TextRect[1] * Scale);
+			rect[2] = (int)(TextRect[2] * Scale);
+			rect[3] = (int)(TextRect[3] * Scale);
 			int c = (int)(done * Scale);
-			int v = c - screen_x + clip_l;
-			int left = (int)((float)max(r0, v) / Scale);
-			v = c - screen_x + clip_r;
-			int right = (int)((float)min(r1, v) / Scale);
-			v = screen_y - clip_t;
-			int top_limit = (int)((float)max(r2, v) / Scale);
-			v = screen_y - clip_b;
-			int bottom_limit = (int)((float)min(r3, v) / Scale);
-			right = max(right, left + 1);	// the clip limits and this through always.h's by-value max / min (0x6D7078-0x6D7138: the first argument stored to a temporary, the second over it), the swap through swap.h: the 7 inline units after the shader's constructor with which the client calls ShaderClass::Reset 0x46C620 (5 or 6 keep it inline, 10 lose a Convert_Color_Clamp call)
+			int v = c - screen[0] + clip[0];	// NAME 1 neutral: a filler; a clip edge on the strip's own axis, set again for each of the four limits
+			limit[0] = (int)((float)max(rect[0], v) / Scale);	// left
+			v = c - screen[0] + clip[1];
+			limit[1] = (int)((float)min(rect[1], v) / Scale);	// right
+			v = screen[1] - clip[2];
+			span[0] = (int)((float)max(rect[2], v) / Scale);	// top
+			v = screen[1] - clip[3];
+			span[1] = (int)((float)min(rect[3], v) / Scale);	// bottom
+			limit[1] = max(limit[1], limit[0] + 1);	// the clip limits and this through always.h's by-value max / min (0x6D7078-0x6D7138: the first argument stored to a temporary, the second over it), the swap through swap.h: the 7 inline units after the shader's constructor with which the client calls ShaderClass::Reset 0x46C620 (5 or 6 keep it inline, 10 lose a Convert_Color_Clamp call)
 
 
-			if (done <= right && done + strip_w >= left) {
-				int qw = strip_w;		// qw before qx, u_end before u_start: the client's order (0x6D715B strip_w copied before the ftol, 0x6D7174 u_end stored before u_start's 0); with it right lives in its home slot ([esp+0xe8]) and done is reloaded as there
-				int qx = (int)px;
-				float u_end = u_size;
-				float u_start = 0.0f;
-				if (left > done) {
-					int cut = left - done;
+			if (done <= limit[1] && done + strip_w >= limit[0]) {
+				int qw = strip_w;		// NAME 2 builder [qw 2]: the quad's width in texels; qw before qx, u_end before u_start: the client's order (0x6D715B strip_w copied before the ftol, 0x6D7174 u_end stored before u_start's 0); with it limit[1] lives in its home slot ([esp+0xe8]) and done is reloaded as there
+				int qx = (int)px;	// NAME 2 builder
+				float u_end = u_size;	// NAME 2 builder
+				float u_start = 0.0f;	// NAME 2 builder
+				if (limit[0] > done) {
+					int cut = limit[0] - done;	// NAME 2 builder
 					qx += cut;
 					qw -= cut;
 					u_start = ((float)cut / (float)strip_w) * u_size;
 				}
-				if (qw + done > right) {
-					qw = right - done;
+				if (qw + done > limit[1]) {
+					qw = limit[1] - done;
 					u_end = (float)qw * step;
 				}
-				int qy = (int)(top - (float)top_limit);
-				float vt = (float)top_limit / fheight;
-				int rows = bottom_limit - top_limit;
+				int qy = (int)(top - (float)span[0]);	// NAME 2 builder
+				float vt = (float)span[0] / fheight;	// NAME 2 builder
+				int rows = span[1] - span[0];	// NAME 2 builder
 				rows = rows < 0 ? 0 : rows;		// as ?: (the client's sets / dec / and at 0x6D71FE)
 
 
-				if (1.0f < vt) {		// 1.0f loaded first (0x6D7208)
-					vt = 1.0f;
-				}
+				vt = WWMath::Min(1.0f, vt);		// 1.0f first, as the client loads it (0x6D7208); one inline unit: with the arrays ShaderClass::Reset 0x46C620 is called only with it
+
+
 				float va = vt * strip_v + v0;
 				float v_size = ((float)rows / fheight) * strip_v;
 				float xs = (640.0f / (float)Width * Scale) * Unknown2F4[0];
