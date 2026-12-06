@@ -2825,7 +2825,7 @@
 "data:?AT_MIN_LOD@RenderObjClass@@2MB": [
 "0xB1155C"
 ],
-"data:?ActiveIterators@CallbackManager@@2VActiveIteratorsClass@1@A": [
+"data:?ActiveIterators@CallbackManager@@2V?$ActiveIteratorsClass@V?$list@UCallbackEntry@CallbackManager@@V?$allocator@UCallbackEntry@CallbackManager@@@std@@@std@@@@A": [
 "0xBE34E0"
 ],
 "data:?Allocator@?$AutoPoolClass@VCompoundRecordClass@@$0IA@@@0V?$ObjectPoolClass@VCompoundRecordClass@@$0IA@@@A": [
