@@ -257,19 +257,19 @@ RefCountPtr<GalaxyMapSystemClass> GalaxyMapSystemClass::Create()
 GalaxyMapSystemClass::GalaxyMapSystemClass() :
 	HashID(-1),
 	Scale(1.0f),
-	Unknown3C(3)
+	NamePlacement(NAME_BELOW)
 {
 }
 
 // 0x838050
-void GalaxyMapSystemClass::Set(int hash_id, const std::string &name, const Vector3 &unknown20, const Vector3 &unknown2c, float unknown38, int unknown3c)
+void GalaxyMapSystemClass::Set(int hash_id, const std::string &name, const Vector3 &color, const Vector3 &position, float scale, int name_placement)
 {
 	HashID = hash_id;
 	Name = name;
-	Color = unknown20;
-	Position = unknown2c;
-	Scale = unknown38;
-	Unknown3C = unknown3c;
+	Color = color;
+	Position = position;
+	Scale = scale;
+	NamePlacement = name_placement;
 }
 
 // 0x8381B0
@@ -283,7 +283,7 @@ void GalaxyMapSystemClass::Read(LinearBuffer *buffer)
 	buffer->Read(&Color, 12);
 	buffer->Read(&Position, 12);
 	buffer->Read(&Scale, 4);
-	buffer->Read(&Unknown3C, 4);
+	buffer->Read(&NamePlacement, 4);
 }
 
 // 0x838320
@@ -295,7 +295,7 @@ void GalaxyMapSystemClass::Write(LinearBuffer *buffer)
 	buffer->Write(&Color, 12);
 	buffer->Write(&Position, 12);
 	buffer->Write(&Scale, 4);
-	buffer->Write(&Unknown3C, 4);
+	buffer->Write(&NamePlacement, 4);
 }
 
 // 0x8383B0
@@ -307,19 +307,19 @@ RefCountPtr<GalaxyMapSectorClass> GalaxyMapSectorClass::Create()
 // 0x8384A0
 GalaxyMapSectorClass::GalaxyMapSectorClass() :
 	HashID(-1),
-	Unknown10(-1),
-	Unknown24(-1)
+	SystemID(-1),
+	Type(-1)
 {
 }
 
 // 0x8385F0
-void GalaxyMapSectorClass::Set(int hash_id, int unknown10, const std::string &name, int unknown24, const Vector3 &unknown28, int unused)
+void GalaxyMapSectorClass::Set(int hash_id, int system_id, const std::string &name, int type, const Vector3 &position, int unused)
 {
 	HashID = hash_id;
-	Unknown10 = unknown10;
+	SystemID = system_id;
 	Name = name;
-	Unknown24 = unknown24;
-	NextUpdateTime = unknown28;
+	Type = type;
+	Position = position;
 }
 
 // 0x838780
@@ -327,12 +327,12 @@ void GalaxyMapSectorClass::Read(LinearBuffer *buffer)
 {
 	buffer->Read(&GalaxyMapID, 4);
 	buffer->Read(&HashID, 4);
-	buffer->Read(&Unknown10, 4);
+	buffer->Read(&SystemID, 4);
 	char *name = buffer->Read_String();
 	Name = name;
 	delete name;
-	buffer->Read(&Unknown24, 4);
-	buffer->Read(&NextUpdateTime, 12);
+	buffer->Read(&Type, 4);
+	buffer->Read(&Position, 12);
 }
 
 // 0x8388E0
@@ -340,10 +340,10 @@ void GalaxyMapSectorClass::Write(LinearBuffer *buffer)
 {
 	buffer->Write(&GalaxyMapID, 4);
 	buffer->Write(&HashID, 4);
-	buffer->Write(&Unknown10, 4);
+	buffer->Write(&SystemID, 4);
 	buffer->Write_String(Name.c_str());
-	buffer->Write(&Unknown24, 4);
-	buffer->Write(&NextUpdateTime, 12);
+	buffer->Write(&Type, 4);
+	buffer->Write(&Position, 12);
 }
 
 // 0x838970
@@ -354,17 +354,17 @@ RefCountPtr<GalaxyMapGateClass> GalaxyMapGateClass::Create()
 
 // 0x838A60
 GalaxyMapGateClass::GalaxyMapGateClass() :
-	Unknown0C(0),
-	Unknown10(0),
+	FromSectorID(0),
+	ToSectorID(0),
 	Unknown14(UniqueDesignIDLookupClass::INVALID_ID)
 {
 }
 
 // 0x838B50
-void GalaxyMapGateClass::Set(int unknown0c, int unknown10, int unknown14)
+void GalaxyMapGateClass::Set(int from_sector_id, int to_sector_id, int unknown14)
 {
-	Unknown0C = unknown0c;
-	Unknown10 = unknown10;
+	FromSectorID = from_sector_id;
+	ToSectorID = to_sector_id;
 	Unknown14 = unknown14;
 }
 
@@ -372,8 +372,8 @@ void GalaxyMapGateClass::Set(int unknown0c, int unknown10, int unknown14)
 void GalaxyMapGateClass::Read(LinearBuffer *buffer)
 {
 	buffer->Read(&GalaxyMapID, 4);
-	buffer->Read(&Unknown0C, 4);
-	buffer->Read(&Unknown10, 4);
+	buffer->Read(&FromSectorID, 4);
+	buffer->Read(&ToSectorID, 4);
 	Unknown14 = UniqueDesignIDLookupClass::INVALID_ID;
 }
 
@@ -381,8 +381,8 @@ void GalaxyMapGateClass::Read(LinearBuffer *buffer)
 void GalaxyMapGateClass::Write(LinearBuffer *buffer)
 {
 	buffer->Write(&GalaxyMapID, 4);
-	buffer->Write(&Unknown0C, 4);
-	buffer->Write(&Unknown10, 4);
+	buffer->Write(&FromSectorID, 4);
+	buffer->Write(&ToSectorID, 4);
 }
 
 // 0x838C20

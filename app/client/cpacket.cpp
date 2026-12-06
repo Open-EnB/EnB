@@ -2358,25 +2358,25 @@ bool GalaxyMapPacketClass::Process_Packet(void *instance)
 	FAIL_IF(!map) return(true);
 	LinearBuffer buffer(Data, Size, 0x400, false);
 	switch (Type) {
-		case 2:
+		case GALAXY_MAP_REMOVE_DATA:
 			map->Remove_Data(buffer);
 			break;
-		case 4:
+		case GALAXY_MAP_LOCATION:
 			map->Unknown_7A4C50(sclient, buffer);
 			break;
-		case 5:
+		case GALAXY_MAP_SYSTEM:
 			map->Add_System(buffer);
 			break;
-		case 6:
-		case 7:
-		case 8:
-		case 11:
+		case GALAXY_MAP_SECTOR:
+		case GALAXY_MAP_PLANET:
+		case GALAXY_MAP_GAS_GIANT:
+		case GALAXY_MAP_SECTOR_11:
 			map->Add_Sector(buffer);
 			break;
-		case 9:
+		case GALAXY_MAP_GATE:
 			map->Add_Gate(buffer);
 			break;
-		case 3:
+		case GALAXY_MAP_EXPLORED:
 			map->Unknown_7A52F0(buffer);
 			break;
 

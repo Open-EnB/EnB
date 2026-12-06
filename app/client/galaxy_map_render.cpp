@@ -1314,13 +1314,13 @@ GalaxyMapRenderSectorClass::GalaxyMapRenderSectorClass(const RefCountPtr<GalaxyM
 {
 	const char *name;
 	bool big = false;
-	switch (data->Unknown24) {
-		case 6:
-		case 11:
+	switch (data->Type) {
+		case GALAXY_MAP_SECTOR:
+		case GALAXY_MAP_SECTOR_11:
 			name = "sm_sector";
 			break;
-		case 7:
-		case 8:
+		case GALAXY_MAP_PLANET:
+		case GALAXY_MAP_GAS_GIANT:
 			name = "sm_planet";
 			IsPlanet = true;
 			big = true;
@@ -1407,7 +1407,7 @@ void GalaxyMapRenderSectorClass::Update_Position(GalaxyMapClient *map, const Vec
 
 
 	FAIL_IF(!robj) { return; }
-	Vector3 pos = map->Unknown_7A54F0(Data->NextUpdateTime);
+	Vector3 pos = map->Unknown_7A54F0(Data->Position);	// NAME 2 builder
 	if (position) { *position = pos; }
 	pos += offset;
 	Matrix3D tm(pos);
@@ -1597,16 +1597,16 @@ bool GalaxyMapRenderGateClass::Link_Sectors(RenderSectorsType &sectors)
 	From = NULL;
 	To = NULL;
 	RefCountPtr<GalaxyMapRenderSectorClass> from;
-	int from_id = Data->Unknown0C;
-	if (!Find_Item(from, sectors, from_id)) { return(false); }
+	if (!Find_Item(from, sectors, Data->Get_From_Sector_ID())) { return(false); }
 	RefCountPtr<GalaxyMapRenderSectorClass> to;
-	int to_id = Data->Unknown10;
-	if (!Find_Item(to, sectors, to_id)) { return(false); }
+	if (!Find_Item(to, sectors, Data->Get_To_Sector_ID())) { return(false); }
 	From = from;
 	To = to;
 	From->Gates.push_back(Create_Peek(this));
 	return(true);
 }
+
+
 
 
 
@@ -1684,7 +1684,7 @@ void GalaxyMapRenderGateClass::Unknown_7ACEF0(INIClass &ini)
 	} else FAIL_IF(!To) {
 	} else {
 		const char *name = "IntraGateLine";
-		Intra = (From->Data->Unknown10 == To->Data->Unknown10);
+		Intra = (From->Data->SystemID == To->Data->SystemID);
 		if (!Intra) { name = "InterGateLine"; }
 		((GalaxyMapLineRObj *)Get_Line().operator->())->Unknown_7B3F00(ini, name, To->Get_Color(color, Intra), Create_Peek(From->Peek_RObj()), Create_Peek(To->Peek_RObj()));
 	}
