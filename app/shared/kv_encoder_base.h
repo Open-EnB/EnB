@@ -88,16 +88,14 @@ public:
 	// workflow.md 3.3)
 	// The typed adds the login objects' visitors call (D104: they were unknown_packetdata.h's
 	// LoginKVVisitorClass): a pair over a pointer to the member, kept when the mask has either bit class
-	void Add(int mask, const char *name, int *value);					// 0x4C2EB0 (in avatar_desc.cpp's run)
 	void Add(int mask, const char *name, char *buffer, int size);		// 0x4B4A70 (kv_encoder_base.cpp)
-	void Add(int mask, const char *name, char *value);					// 0x4C2FE0 (in avatar_desc.cpp's run)
 	void Add(int mask, const char *name, Vector3 *value);				// 0x4B2BB0 (kv_encoder.cpp)
 	void Add(int mask, const char *name, Matrix3D *value);				// 0x4B2CF0 (kv_encoder.cpp)
 	void Add(int mask, const char *name, AccelClass *value);				// 0x4B2E80 (kv_encoder.cpp)
-	void Add(int mask, const char *name, float *value);					// 0x448260 (the float pair's object, not in the tree)
-	template<class T> void Add_Typed(int mask, const char *name, T *value);	// the other typed adds (shipcust_desc.cpp's bool one)
-	// The adds over a pointer accessor (the character slot's 0x8C0C40 quad, 0x8C0D80 long; shipcust_desc.cpp's
-	// profession 0x4F6A80, race 0x4F6BB0, metal 0x4F6CE0)
+	// The adds over a pointer accessor, one member template: each instance is a COMDAT in the tail of the first
+	// object that calls it (unknown_445740.cpp's float 0x448260 and bool 0x448390; avatar_desc.cpp's int 0x4C2EB0
+	// and char 0x4C2FE0; the character slot's 0x8C0C40 quad, 0x8C0D80 long; shipcust_desc.cpp's profession
+	// 0x4F6A80, race 0x4F6BB0, metal 0x4F6CE0)
 	template<class T> void Add_Pointer(int mask, const char *name, T *value)	// NAME 3 agree qwen+sonnet: what it does
 	{
 		bool even;

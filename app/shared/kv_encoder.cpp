@@ -105,9 +105,9 @@ void KVFilterEncoderClass::Add_Matrix3D_Frame(int mask, const char *name, Matrix
 void KVEncoderClass::Add_Vector3_Elements(int mask, const char *name, Vector3 *value)
 {
 	Push_Prefix(name);
-	Add(mask, "X", &value->X);
-	Add(mask, "Y", &value->Y);
-	Add(mask, "Z", &value->Z);
+	Add_Pointer(mask, "X", &value->X);
+	Add_Pointer(mask, "Y", &value->Y);
+	Add_Pointer(mask, "Z", &value->Z);
 	Pop_Prefix();
 }
 
@@ -117,7 +117,7 @@ void KVEncoderClass::Add_Matrix3D_Elements(int mask, const char *name, Matrix3D 
 	Push_Prefix(name);
 	for (int column = 0; column < 4; column++) {
 		for (int row = 0; row < 3; row++) {
-			Add(mask, MatrixElementKeys[column * 3 + row], &(*value)[row][column]);
+			Add_Pointer(mask, MatrixElementKeys[column * 3 + row], &(*value)[row][column]);
 		}
 	}
 	Pop_Prefix();
@@ -131,9 +131,9 @@ void KVEncoderClass::Add_Accel_Elements(int mask, const char *name, AccelClass *
 	Unknown_Test(mask, even, odd);
 	if (even || odd) {
 		Push_Prefix(name);
-		Add(mask, "Target", &value->Target);
-		Add(mask, "Accel", &value->Accel);
-		Add(mask, "Current", &value->Current);
+		Add_Pointer(mask, "Target", &value->Target);
+		Add_Pointer(mask, "Accel", &value->Accel);
+		Add_Pointer(mask, "Current", &value->Current);
 		Pop_Prefix();
 	}
 }

@@ -304,26 +304,26 @@ void AvatarDescriptionClass::Add_Pairs(KVEncoderClass *object)  // NAME 5 thunk 
 
 	visitor->Add(0x3FF, "avatar_first_name", First_Name, sizeof(First_Name));
 	visitor->Add(0x3FF, "avatar_last_name", Last_Name, sizeof(Last_Name));
-	visitor->Add(0x3FF, "avatar_type", &Avatar_Type);
-	visitor->Add(0x3FF, "avatar_version", &Avatar_Version);
-	visitor->Add(0x3FF, "race", &Race);
-	visitor->Add(0x3FF, "profession", &Profession);
-	visitor->Add(0x3FF, "gender", &Gender);
-	visitor->Add(0x3FF, "mood_type", &Mood_Type);
-	visitor->Add(0x3FF, "personality", &Personality);
-	visitor->Add(0x3FF, "nlp", &NLP);
-	visitor->Add(0x3FF, "body_type", &Body_Type);
-	visitor->Add(0x3FF, "pants_type", &Pants_Type);
-	visitor->Add(0x3FF, "head_type", &Head_Type);
-	visitor->Add(0x3FF, "hair_num", &Hair_Num);
-	visitor->Add(0x3FF, "ear_num", &Ear_Num);
-	visitor->Add(0x3FF, "goggle_num", &Goggle_Num);
-	visitor->Add(0x3FF, "beard_num", &Beard_Num);
-	visitor->Add(0x3FF, "weapon_hip_num", &Weapon_Hip_Num);
-	visitor->Add(0x3FF, "weapon_unique_num", &Weapon_Unique_Num);
-	visitor->Add(0x3FF, "weapon_back_num", &Weapon_Back_Num);
-	visitor->Add(0x3FF, "head_texture_num", &Head_Texture_Num);
-	visitor->Add(0x3FF, "tattoo_texture_num", &Tattoo_Texture_Num);
+	visitor->Add_Pointer(0x3FF, "avatar_type", &Avatar_Type);
+	visitor->Add_Pointer(0x3FF, "avatar_version", &Avatar_Version);
+	visitor->Add_Pointer(0x3FF, "race", &Race);
+	visitor->Add_Pointer(0x3FF, "profession", &Profession);
+	visitor->Add_Pointer(0x3FF, "gender", &Gender);
+	visitor->Add_Pointer(0x3FF, "mood_type", &Mood_Type);
+	visitor->Add_Pointer(0x3FF, "personality", &Personality);
+	visitor->Add_Pointer(0x3FF, "nlp", &NLP);
+	visitor->Add_Pointer(0x3FF, "body_type", &Body_Type);
+	visitor->Add_Pointer(0x3FF, "pants_type", &Pants_Type);
+	visitor->Add_Pointer(0x3FF, "head_type", &Head_Type);
+	visitor->Add_Pointer(0x3FF, "hair_num", &Hair_Num);
+	visitor->Add_Pointer(0x3FF, "ear_num", &Ear_Num);
+	visitor->Add_Pointer(0x3FF, "goggle_num", &Goggle_Num);
+	visitor->Add_Pointer(0x3FF, "beard_num", &Beard_Num);
+	visitor->Add_Pointer(0x3FF, "weapon_hip_num", &Weapon_Hip_Num);
+	visitor->Add_Pointer(0x3FF, "weapon_unique_num", &Weapon_Unique_Num);
+	visitor->Add_Pointer(0x3FF, "weapon_back_num", &Weapon_Back_Num);
+	visitor->Add_Pointer(0x3FF, "head_texture_num", &Head_Texture_Num);
+	visitor->Add_Pointer(0x3FF, "tattoo_texture_num", &Tattoo_Texture_Num);
 	visitor->Add(0x3FF, "tattoo_offset", &Tattoo_Offset);
 	visitor->Add(0x3FF, "hair_color", &Hair_Color);
 	visitor->Add(0x3FF, "beard_color", &Beard_Color);
@@ -333,10 +333,10 @@ void AvatarDescriptionClass::Add_Pairs(KVEncoderClass *object)  // NAME 5 thunk 
 	visitor->Add(0x3FF, "shirt_secondary_color", &Shirt_Secondary_Color);
 	visitor->Add(0x3FF, "pants_primary_color", &Pants_Primary_Color);
 	visitor->Add(0x3FF, "pants_secondary_color", &Pants_Secondary_Color);
-	visitor->Add(0x3FF, "shirt_primary_metal", &Shirt_Primary_Metal);
-	visitor->Add(0x3FF, "shirt_secondary_metal", &Shirt_Secondary_Metal);
-	visitor->Add(0x3FF, "pants_primary_metal", &Pants_Primary_Metal);
-	visitor->Add(0x3FF, "pants_secondary_metal", &Pants_Secondary_Metal);
+	visitor->Add_Pointer(0x3FF, "shirt_primary_metal", &Shirt_Primary_Metal);
+	visitor->Add_Pointer(0x3FF, "shirt_secondary_metal", &Shirt_Secondary_Metal);
+	visitor->Add_Pointer(0x3FF, "pants_primary_metal", &Pants_Primary_Metal);
+	visitor->Add_Pointer(0x3FF, "pants_secondary_metal", &Pants_Secondary_Metal);
 	((KVEncoderBaseClass *)visitor)->Add_String(0x3FF, "body_weight", Make_Array_Accessor(Body_Weight, 5, ','));
 	((KVEncoderBaseClass *)visitor)->Add_String(0x3FF, "head_weight", Make_Array_Accessor(Head_Weight, 5, ','));
 }
@@ -1112,36 +1112,18 @@ inline const char *Type_Name(char) { return "char"; }	// (the pair's 0x4C3F00)  
 
 
 
-// 0x4C2EB0 (the encoder's typed adds, compiled here; the pairs' and accessors' bodies follow as
-// this object's template instances: int 0x4C3C50-0x4C3E00 and 0x4C4030 / 0x4C40E0 / 0x4C4290)
-void KVEncoderBaseClass::Add(int mask, const char *name, int *value)
-{
-	bool even;
-	bool odd;
-	Unknown_Test(mask, even, odd);
-	if (even || odd) {
-		List->Add(new KVPairTemplateClass<int>(Make_Key(name), new KVPointerAccessorClass<int>(value), even, odd));
-	}
-}
-
-// 0x4C2FE0 (char: 0x4C3E40-0x4C3FF0, 0x4C4110 / 0x4C41C0 / 0x4C42E0)
-void KVEncoderBaseClass::Add(int mask, const char *name, char *value)
-{
-	bool even;
-	bool odd;
-	Unknown_Test(mask, even, odd);
-	if (even || odd) {
-		List->Add(new KVPairTemplateClass<char>(Make_Key(name), new KVPointerAccessorClass<char>(value), even, odd));
-	}
-}
+// 0x4C2EB0 / 0x4C2FE0: KVEncoderBaseClass::Add_Pointer<int> / <char>, kv_encoder_base.h's member template
+// instanced here; the pairs' and accessors' bodies follow as this object's template instances: int
+// 0x4C3C50-0x4C3E00 and 0x4C4030 / 0x4C40E0 / 0x4C4290, char 0x4C3E40-0x4C3FF0, 0x4C4110 / 0x4C41C0 / 0x4C42E0
 
 /*
 **	Reconstruction notes
 **
 **	Not rebuilt yet (the assert 'strchr(buffer, Separator) == 0' is in the window's parser): the
 **	window's other functions 0x4C1020-0x4C45B0 (the INI sections' parser, '[%s]%s' / 'Name = %s%s').
-**	The typed adds 0x4C2EB0 / 0x4C2FE0 are KVEncoderBaseClass's, compiled here (kv_encoder_base.h
-**	declares them; 0x4F6750 calls the int one too); their pair and accessor template
+**	The typed adds 0x4C2EB0 / 0x4C2FE0 are KVEncoderBaseClass::Add_Pointer's instances, compiled here
+**	(0x4F6750 calls the int one too; the Vector3 keys call kv_encoder.cpp's plain Vector3 add: this object has
+**	no Vector3 pair instance); their pair and accessor template
 **	instances follow (0x4C3C50-0x4C4330). The array accessor's Get 0x4C32D0 / Set 0x4C34D0 are a plain
 **	float class's (kv_acc_array.h's notes: npos read from memory).
 **	Get_Facial_Feature's section is 'FacialFeature-%02d' (0x4C1AEC pushes 0xB742BC) (relocaudit.py, run 2026-11-21 PRESET).

@@ -153,10 +153,10 @@ void ShipCustomizationDesc::Add_Pairs(KVEncoderClass *object)	// NAME 5 thunk pr
 
 	visitor->Add_Pointer(0x3FF, "Profession", &Profession);
 	visitor->Add_Pointer(0x3FF, "Race", &Race);
-	visitor->Add(0x3FF, "TechLevel", &Tech_Level);
-	visitor->Add(0x3FF, "HullStyle", &Hull_Style);
-	visitor->Add(0x3FF, "WingStyle", &Wing_Style);
-	visitor->Add(0x3FF, "SelectedDecal", &Selected_Decal);
+	visitor->Add_Pointer(0x3FF, "TechLevel", &Tech_Level);
+	visitor->Add_Pointer(0x3FF, "HullStyle", &Hull_Style);
+	visitor->Add_Pointer(0x3FF, "WingStyle", &Wing_Style);
+	visitor->Add_Pointer(0x3FF, "SelectedDecal", &Selected_Decal);
 	visitor->Add(0x3FF, "ShipName", Ship_Name, 0x1A);
 	visitor->Add_Vector3(0x3FF, "ShipNameColor", &Ship_Name_Color);
 	for (int i = 0; i < 4; i++) {
@@ -183,7 +183,7 @@ void ShipCustSettingsClass::Add_Pairs(KVEncoderClass *object)  // NAME 5 thunk p
 	KVEncoderClass *visitor = object;
 
 	visitor->Add_Vector3(0x3FF, "Color", &Color);
-	visitor->Add_Typed(0x3FF, "IsMatte", &Is_Matte);
+	visitor->Add_Pointer(0x3FF, "IsMatte", &Is_Matte);
 	visitor->Add_Pointer(0x3FF, "Metal", &Metal);
 }
 
