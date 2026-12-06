@@ -423,27 +423,6 @@ ChatPanelInterface::~ChatPanelInterface()
 
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 // The loop runs i = 1..6 over the tables at [i - 1] (the client's three induction variables); the lag light reset through the client's 0x56BA40 (its body, inlined) and one dead Unknown1F4.size() read send string::assign 0x562D8E out of line (device D302)
 // @0x5629E0
 // 0x5629E0
@@ -631,6 +610,27 @@ void ChatPanelInterface::Change_View(UIViewClass *view, bool arg)
 		}
 	}
 }
+// 0x563760 (SpaceClientClass's 0x74D990): a chat line, logged to chat.log ('**' while the panel is inactive), kept in the
+// history (+0x13C) and shown by the chat window
+void ChatPanelInterface::Unknown_563760(int type, const std::string &text)
+{
+	if (text.length()) {
+		static RawFileClass log;
+		static int first = 1;
+		time_t now;
+		time(&now);
+		struct tm *local = localtime(&now);
+		if (first) {
+			first = 0;
+			log.Open("chat.log", 3);
+			log.Seek(0, 2);
+			log.Printf("\r\n\r\nLog Started at: %s\r\n", asctime(local));
+		}
+		log.Printf("%s(%d):%2d:%2d:%2d  %s\r\n", Active ? "  " : "**", type, local->tm_hour, local->tm_min, local->tm_sec, text.c_str());
+		ChatHistory->Unknown_67D780(type, text);
+		if (ChatInt) ChatInt->Unknown_B0();
+	}
+}
 // 0x5638E0
 bool ChatPanelInterface::Unknown_5638E0(const char *command)
 {
@@ -805,27 +805,27 @@ void ChatPanelInterface::Unknown_564400(bool on)
 	if (on) Buttons[5]->Set_Unknown14(NULL);
 }
 
-// 0x563760 (SpaceClientClass's 0x74D990): a chat line, logged to chat.log ('**' while the panel is inactive), kept in the
-// history (+0x13C) and shown by the chat window
-void ChatPanelInterface::Unknown_563760(int type, const std::string &text)
-{
-	if (text.length()) {
-		static RawFileClass log;
-		static int first = 1;
-		time_t now;
-		time(&now);
-		struct tm *local = localtime(&now);
-		if (first) {
-			first = 0;
-			log.Open("chat.log", 3);
-			log.Seek(0, 2);
-			log.Printf("\r\n\r\nLog Started at: %s\r\n", asctime(local));
-		}
-		log.Printf("%s(%d):%2d:%2d:%2d  %s\r\n", Active ? "  " : "**", type, local->tm_hour, local->tm_min, local->tm_sec, text.c_str());
-		ChatHistory->Unknown_67D780(type, text);
-		if (ChatInt) ChatInt->Unknown_B0();
-	}
-}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 // A device without bytes, not known to be the client's text (measured 2026-11-25, attempts.py show 0x5646A0): cases 2 and 3 share one ChatInt->Unknown_B4(ChatPrompts[Unknown148]) statement (goto show); with a copy in each of cases 0-3, which VC6 merges into the same single call, case 3's inlined "Group" _Eos stored [ecx+eax] where the client has [eax+ecx] (VC6 counts the copies before it merges them)
 // @0x5646A0
