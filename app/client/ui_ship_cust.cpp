@@ -2031,6 +2031,16 @@ void StarbaseShipCustomizeInterface::Unknown_61E730(FlashingGadgetEvent *event, 
 	}
 }
 
+void StarbaseShipCustomizeInterface::Unknown_61E860()
+{
+	InterfaceMesh->Load_Model(NULL, 0);
+}
+
+void StarbaseShipCustomizeInterface::Unknown_61E880(const char *name)
+{
+	InterfaceMesh->Load_Model(name, 1);
+}
+
 // @0x61E8B0
 int *StarbaseShipCustomizeInterface::Unknown_61E8B0() {	// NAME 1 neutral: returns client->Unknown_74C960(AvatarID), element type unnamed
 	SpaceClientClass *client = SBaseView->Client;
@@ -2176,16 +2186,6 @@ void StarbaseShipCustomizeInterface::Unknown_61F690()
 	SpaceClientClass *client = Client->As_Space_Client();
 	int id = client->PlayerID;	// NAME 3 agree qwen+sonnet
 	client->Send_Packet(&RecustomizeShipDonePacketClass(id, Desc));
-}
-
-void StarbaseShipCustomizeInterface::Unknown_61E860()
-{
-	InterfaceMesh->Load_Model(NULL, 0);
-}
-
-void StarbaseShipCustomizeInterface::Unknown_61E880(const char *name)
-{
-	InterfaceMesh->Load_Model(name, 1);
 }
 
 // Notes (CS21, 2026-11-05; SC1, 2026-11-05). The file is the client's ui_ship_cust.cpp (__FILE__ 0xB896B8; its
