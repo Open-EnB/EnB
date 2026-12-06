@@ -1121,7 +1121,7 @@ void LandClass::Compute_Sky_Light(unsigned char *red, unsigned char *green, unsi
 	}
 	float sky = sx * nx + (sy * ny + sz * nz);	// the client adds y and z first
 	// bounced light: the share grows with the ground's colour where the sky is hidden
-	float r = sky / (1.0f - (1.0f - sky) * color.X);
+	float r = sky / (1.0f - (1.0f - sky) * color.X);	// floats, not Vector3: a Vector3 grows the frame past the client's 0x24 (0x472F80)  // NAME 2 builder
 	float g = sky / (1.0f - (1.0f - sky) * color.Y);
 	float b = sky / (1.0f - (1.0f - sky) * color.Z);
 	// at least 1 / 512 (a double), then 0..1 to a byte as 256 x - 1: the low byte of x + 32768 as a float

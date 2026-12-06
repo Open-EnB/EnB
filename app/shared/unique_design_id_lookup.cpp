@@ -89,7 +89,7 @@ std::string UniqueDesignIDLookupClass::Get_Identifier(int id)
 
 
 
-// NOT EXACT: inline budget (residue 42; the early return gives the client's frame 0xC0), the client calls the pair constructor 0x5024A0 out of line in Map[identifier]
+// NOT EXACT: inline budget (residue 42; the early return gives the client's frame 0xC0), the client calls the pair constructor 0x5024A0 out of line in Map[identifier]. DEAD in retail: nothing that runs in client.exe calls or references it (callcount run 2026-12-05); retail's /incremental link kept it, our client's link drops it.
 void UniqueDesignIDLookupClass::Add_Identifier(unsigned int id, const std::string &identifier)
 {
 	std::string key(identifier);

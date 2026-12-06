@@ -17,7 +17,7 @@ bool Unknown_499180(Vector3 a, float slope, const Vector3 *b)	// NAME 1: neutral
 }
 
 // NOT EXACT: x87 operand order (masked residue 2, registers only: the divisor's first product loads (*RayDirection)[0] and multiplies by PlaneNormal[0] at 0x4992D3, the client the other way round; equal values); every sum's association and every other load is the client's; attempts.csv 0x4991F0
-// @0x4991F0
+// @0x4991F0 DEAD in retail: nothing that runs in client.exe calls or references it (callcount run 2026-12-05); retail's /incremental link kept it, our client's link drops it.
 bool Unknown_4991F0(Vector3 *a, const Vector3 *b, float *out_val, float dist_sq, Vector3 *normal, Vector3 *p1, Vector3 *p2)	// NAME 1: neutral (D10)
 {
 	Vector3 dir = *p2 - *p1;

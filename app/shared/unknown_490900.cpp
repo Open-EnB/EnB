@@ -30,7 +30,7 @@ ScriptedMovieViewerSettingsStruct::~ScriptedMovieViewerSettingsStruct()
 bool ScriptedMovieViewerSettingsStruct::Load_Settings(const char *name, const Vector3 &position)
 {
 	INIClass ini;
-	float rgb[3];
+	float rgb[3];	// floats, not Vector3: the client moves the parts as ints, a Vector3 local copies them through the FPU (0x4909D0)  // NAME 2 builder
 	if (!ini.Load(name)) {
 		return(false);
 	}

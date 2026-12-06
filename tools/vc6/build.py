@@ -128,6 +128,22 @@ def checked_flags():
                            '/D "DEBUG_CRASHING"', '/D "DEBUG_LOGGING"']
 
 
+# A call-count build (tools/vc6/callcount.py): with ENB_CALLCOUNT=LIST (a file of repository-relative source paths,
+# one a line) each listed file is compiled with /Gh, so every function it defines calls _penter on entry, and the
+# client link adds tools/vc6/callcount/penter.cpp, whose _penter counts the calls by return address. Build it into
+# its own folder (callcount.py build); never for matching.
+CALLCOUNT_DIR = os.path.join(REPO, 'tools', 'vc6', 'callcount')
+CALLCOUNT_SRC = os.path.join(CALLCOUNT_DIR, 'penter.cpp')
+
+
+def callcount_files():
+    """The repository-relative paths (lower case, '/') ENB_CALLCOUNT lists, or an empty set."""
+    path = os.environ.get('ENB_CALLCOUNT')
+    if not path:
+        return set()
+    return {l.strip().replace(BS, '/').lower() for l in open(path) if l.strip() and not l.startswith('#')}
+
+
 def compile_lines(lib, paths):
     """Batch lines that compile `paths` the way importer.compile_and_match does, into objdir."""
     app = I.APP_LIBS.get(lib)
@@ -144,8 +160,10 @@ def compile_lines(lib, paths):
     # one cl per flag set: FILE_FLAGS gives a file other flags than its library's (wwlib's rawfile.cpp, P-B2)
     assert len(srcs) == len(paths)
     by_flags = collections.OrderedDict()
+    counted = callcount_files()
     for p, f in zip(paths, srcs):
-        by_flags.setdefault(I.flags_of(p), []).append(f)
+        gh = ' /Gh' if os.path.relpath(p, REPO).replace(os.sep, '/').lower() in counted else ''
+        by_flags.setdefault(I.flags_of(p) + gh, []).append(f)
     tail = [f'/I "{f}"' for f, _ in incs] + [f'/D "{d}"' for d in defines] + checked_flags()[1]
     return dirs, setup, [([flags] + tail, group) for flags, group in by_flags.items()]
 
@@ -722,6 +740,9 @@ def _link_one(name, out, extra_srcs=(), force=False, extra_objs=(), extra_link=(
     pdir = os.path.join(REPO, prog['dir']) if prog.get('dir') else None
     srcs = sorted(os.path.join(pdir, f) for f in os.listdir(pdir) if f.lower().endswith(('.cpp', '.c'))) if pdir else []
     srcs += list(extra_srcs)
+    if os.environ.get('ENB_CALLCOUNT') and name == 'client':      # the call-count build's _penter (callcount.py)
+        srcs.append(CALLCOUNT_SRC)
+        extra_srcs = list(extra_srcs) + [CALLCOUNT_SRC]
     sdir = os.path.join(REPO, STUBS_DIR)
     stubs = sorted(os.path.join(sdir, f) for f in os.listdir(sdir) if f.lower().endswith(('.cpp', '.c'))) \
         if os.path.isdir(sdir) and prog.get('stubs', True) else []

@@ -46,10 +46,10 @@ void FontSys::Unknown_6CCE60()
 	}
 	if (Unknown254[1] > 0 && --Unknown254[1] == 0) {
 		ColorInfoStruct *&color = Colors[ColorIndex];
-		float *rgb = (float *)&TargetColor;	// floats r, g, b, a (fontsys.cpp's 0x6D5170)
-		rgb[0] = (float)color->RGB.X * 0.00392156f;
-		rgb[1] = (float)color->RGB.Y * 0.00392156f;
-		rgb[2] = (float)color->RGB.Z * 0.00392156f;
+		// the target colour: the current ini colour, 0..255 as 0..1
+		TargetColor.Color.X = (float)color->RGB.X * 0.00392156f;
+		TargetColor.Color.Y = (float)color->RGB.Y * 0.00392156f;
+		TargetColor.Color.Z = (float)color->RGB.Z * 0.00392156f;
 	}
 	if (Unknown254[3] > 0 && --Unknown254[3] == 0) {
 		Unknown274[4] = 0;
@@ -181,7 +181,7 @@ bool FontSys::Unknown_6CD6F0()
 // 0x6CD950: EffectTriggered[index] runs for time seconds (+0x2A4.., ms; the index clamped to 0..3 for the timer
 // only, as the client does) and the state its effect type keeps is reset.
 // NOT EXACT: registers (D64; attempts.csv): the cases in the client's body order, the clamp in its shape (the copy in
-// the else arm); VC6 gives the clamped slot edi and index ebp, the client the reverse (0x6CD950)
+// the else arm); VC6 gives the clamped slot edi and index ebp, the client the reverse (0x6CD950). DEAD in retail: nothing that runs in client.exe calls or references it (callcount run 2026-12-05); retail's /incremental link kept it, our client's link drops it.
 void FontSys::Trigger_Effect(int index, float time)
 {
 	int slot; if (index < 0) { slot = 0; } else { slot = index; if (index > 3) { slot = 3; } }
@@ -236,7 +236,7 @@ void FontSys::Unknown_6CDAB0(EffectInfoStruct *effect)
 			Position.Y = Info.Offset.Y * 480.0f;
 			break;
 		case 4:		// FADE
-			((float *)&CurrentColor)[3] = effect->Initial;
+			CurrentColor.Alpha = effect->Initial;
 			Unknown274[4] = 0;
 			break;
 		case 9:		// SCALE
@@ -269,7 +269,7 @@ void FontSys::Unknown_6CDAB0(EffectInfoStruct *effect)
 
 
 struct UnknownFontSys254Struct { int Unknown00[6]; int Unknown18; int Unknown1C; int Unknown20[16]; void Reset() { Unknown18 = 0; Unknown1C = 0; Unknown20[0] = 0; Unknown20[1] = 0; Unknown20[2] = 0; Unknown20[3] = 0; Unknown20[4] = 0; Unknown20[5] = 0; Unknown20[6] = 0; Unknown20[7] = 0; Unknown20[8] = 0; Unknown20[9] = 0; Unknown20[10] = 0; Unknown20[11] = 0; for (int k = 0; k < 4; k++) Unknown20[12 + k] = 0; Unknown00[0] = 0; Unknown00[1] = 0; Unknown00[2] = 0; Unknown00[3] = 0; Unknown00[4] = 0; Unknown00[5] = 0; } };	// NAME 1 [UnknownFontSys254Struct, Reset]: neutral (D10): FontSys +0x254..+0x2B0 as the sub-object the client resets through its own pointer (the stores 0x6D5170 repeats in this order; as this-> members VC6 keeps Change_Text's seven loads / stores below the earlier member stores); provisional view until fontsys.h holds it
-static inline void Set_Opaque_Color(FontStyleColorStruct *c, float r, float g, float b) { c->Color.Set(r, g, b); c->Unknown0C = 1.0f; }	// NAME 3 agree qwen+sonnet: what it does; the colour and its alpha through one pointer (the client schedules the alpha store above the three fstp: one base, no alias)
+static inline void Set_Opaque_Color(FontStyleColorStruct *c, float r, float g, float b) { c->Color.Set(r, g, b); c->Alpha = 1.0f; }	// NAME 3 agree qwen+sonnet [c 2, r 2, g 2, b 2]: what it does; the colour and its alpha through one pointer (the client schedules the alpha store above the three fstp: one base, no alias)
 // 0x6CDBC0: the client's profile label 'FontSys::Change_Text'. The new text (NULL or empty is " ") into +0x2F0 and Info.Text,
 // rendered into +0x2D0's texture when it changed, the text rectangle from the font. With unknown set the effects
 // start over (1: every effect state reset first; else, with EffectOff effects, the style only goes to state 2: the

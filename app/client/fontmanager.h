@@ -29,7 +29,7 @@
 #include "..\..\wwlib\point.h"
 #include "..\..\ww3d2\dynamesh.h"
 
-#include "fontsys.h"	// FontStyleColorStruct, Unknown_6D8B90Class, FontSys
+#include "fontsys.h"	// Unknown_6D8B90Class, FontSys
 
 class ManagedFontClass  // NAME 2 [ManagedFontClass]: what the manager holds per id (0x24 bytes; its +4 is the id)
 {

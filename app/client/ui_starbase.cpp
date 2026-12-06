@@ -275,8 +275,8 @@ void UIStarbaseUnknownCCClass::Unknown_6330E0(const Vector3 &color)
 	Unknown20 = 2.0f;
 	((FontSys *)NameTag.Peek())->Change_Text("\".....\"", 0);
 	FontSys *tag = (FontSys *)NameTag.Peek();
-	tag->CurrentColor.Color = color;
-	tag->TargetColor = tag->CurrentColor;
+	tag->Change_Color(color);
+
 	((FontSys *)NameTag.Peek())->Unknown_6D8A80(true);
 }
 
@@ -700,14 +700,14 @@ void StarbaseInterface::One_Time()
 		unsigned int id = Client->AvatarID;	// NAME 1 neutral: the client's AvatarID, a bare id
 		UnknownC0.D->Avatar = Create_NEW((AvatarClass *)Client->As_Space_Client()->Get_Avatar_Object(id));
 		UnknownC0.D->NameTag->Change_Text(UnknownC0.D->Avatar->Desc.First_Name, 0);
-		UnknownC0.D->NameTag->Set_Color(Vector3(0.33f, 0.33f, 0.99f));
+		UnknownC0.D->NameTag->Change_Color(Vector3(0.33f, 0.33f, 0.99f));
 		// (Set_Color: +0x494's colour, then +0x4A4 copied from it)
 		UnknownB0->Unknown_6A1880(UnknownC0.D->Unknown10, 3);
 		if (Client->Get_Guild_Name()) {
 			Client->Get_Avatar()->Unknown_6FFFF0(UnknownC0.D->Unknown24);
 			Vector3 color;
 			Client->Get_Avatar()->Unknown_700670(color);
-			UnknownC0.D->Unknown10->Set_Color(color);
+			UnknownC0.D->Unknown10->Change_Color(color);
 			// (Set_Color: +0x494's colour, then +0x4A4 copied from it)
 			UnknownC0.D->Unknown34 = Client->Get_Avatar()->Get_Guild_Rank();
 		} else {
@@ -2296,7 +2296,7 @@ void StarbaseInterface::Unknown_63AC60()
 				Client->Get_Avatar()->Unknown_6FFFF0(UnknownC0.D->Unknown24);
 				Vector3 color;
 				Client->Get_Avatar()->Unknown_700670(color);
-				UnknownC0.D->Unknown10->Set_Color(color);
+				UnknownC0.D->Unknown10->Change_Color(color);
 				UnknownC0.D->Unknown34 = Client->Get_Avatar()->Get_Guild_Rank();
 			} else {
 				UnknownC0.D->Unknown24 = "";
@@ -2330,9 +2330,9 @@ void StarbaseInterface::Unknown_63AC60()
 		savatar->Unknown_633040();
 		if (savatar->Unknown20 <= 0.0f) {
 			if (Unknown_641EB0(savatar)) {
-				savatar->NameTag->Set_Color(Vector3(0.66f, 0.0f, 0.66f));
+				savatar->NameTag->Change_Color(Vector3(0.66f, 0.0f, 0.66f));
 			} else {
-				savatar->NameTag->Set_Color(Vector3(0.33f, 0.33f, 0.99f));
+				savatar->NameTag->Change_Color(Vector3(0.33f, 0.33f, 0.99f));
 			}
 
 		}
@@ -2348,7 +2348,7 @@ void StarbaseInterface::Unknown_63AC60()
 					color.Set(0.33f, 0.33f, 0.99f);
 				}
 				object->Unknown_700670(color);
-				savatar->Unknown10->Set_Color(color);
+				savatar->Unknown10->Change_Color(color);
 				savatar->Unknown34 = object->Get_Guild_Rank();
 			} else {
 				savatar->Unknown24.assign("");
@@ -2778,7 +2778,7 @@ void StarbaseInterface::Unknown_63CA50(int id, const Matrix3D &transform, int fl
 		object->Unknown_6FFFF0(savatar->Unknown24);
 		Vector3 color(0.33f, 0.33f, 0.99f);
 		object->Unknown_700670(color);
-		savatar->Unknown10->Set_Color(color);
+		savatar->Unknown10->Change_Color(color);
 		// (Set_Color: +0x494's colour, then +0x4A4 copied from it)
 		savatar->Unknown34 = object->Get_Guild_Rank();
 	} else {
@@ -4016,8 +4016,8 @@ void StarbaseInterface::Unknown_6425D0(const char *name, const Vector3 &color)
 			savatar->Unknown20 = 2.0f;
 			((FontSys *)savatar->NameTag.Peek())->Change_Text("\".....\"", 0);
 			FontSys *tag = (FontSys *)savatar->NameTag.Peek();
-			tag->CurrentColor.Color = color;
-			tag->TargetColor = tag->CurrentColor;
+			tag->Change_Color(color);
+
 			((FontSys *)savatar->NameTag.Peek())->Unknown_6D8A80(true);
 			return;
 		}

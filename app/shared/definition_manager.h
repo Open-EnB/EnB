@@ -112,7 +112,7 @@ public:
 
 
 
-	// NOT EXACT 0x4EAFB0: shape (explain.py), two registers swapped in the inlined hashtable destructor and one EH state store more in ours (0x4EAFB0)
+	// NOT EXACT 0x4EAFB0: shape (explain.py), two registers swapped in the inlined hashtable destructor and one EH state store more in ours (0x4EAFB0). DEAD in retail: nothing that runs in client.exe calls or references it (callcount run 2026-12-05); retail's /incremental link kept it, our client's link drops it.
 	virtual ~DefinitionManagerClass()
 	{
 		Free_Unused();

@@ -93,7 +93,7 @@ bool SplineDatabaseClass::Load(const char *database_filename)
 }
 
 // NOT EXACT: inline-budget (Save_Chunks inlined as the client, but GenericList::First_Valid called out of line in its entries loop)
-// @0x484D00
+// @0x484D00 DEAD in retail: nothing that runs in client.exe calls or references it (callcount run 2026-12-05); retail's /incremental link kept it, our client's link drops it.
 bool SplineDatabaseClass::Save(const char *database_filename)
 {
 	if (!HasSplines) {
@@ -1729,7 +1729,7 @@ bool SplineDatabaseClass::Save_Header(ChunkSaveClass &csave)
 	return false;
 }
 
-// NOT EXACT 0x487F00 (Save_Entry, which inlines it): shape / inline budget (the client inlines Save_Curve's switch)
+// NOT EXACT 0x487F00 (Save_Entry, which inlines it): shape / inline budget (the client inlines Save_Curve's switch). DEAD in retail: nothing that runs in client.exe calls or references it (callcount run 2026-12-05); retail's /incremental link kept it, our client's link drops it.
 inline bool SplineDatabaseClass::Save_Entry_Data(ChunkSaveClass &csave, SplineEntryClass *entry, SplineEntryHeaderStruct &header)
 {
 	if (!csave.Write(&header, sizeof(header))) return false;

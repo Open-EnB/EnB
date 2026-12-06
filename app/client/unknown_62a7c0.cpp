@@ -40,7 +40,7 @@ ShieldGadgetClass::~ShieldGadgetClass()
 }
 
 // @0x62AA20
-// NOT EXACT (0.59, attempts.py 0x62AA20): the client holds the folded -0.29f in one float temporary (fld / fst) for the three offsets, ours stores it as immediates
+// NOT EXACT (0.59, attempts.py 0x62AA20): the client holds the folded -0.29f in one float temporary (fld / fst) for the three offsets, ours stores it as immediates. DEAD in retail: nothing that runs in client.exe calls or references it (callcount run 2026-12-05); retail's /incremental link kept it, our client's link drops it.
 void ShieldGadgetClass::Set_Object(ClientObjectClass *object)
 {
 	if (object != Object) {

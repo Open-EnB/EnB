@@ -1380,10 +1380,10 @@ void CharacterViewClass::Unknown_67C530()
 				info->Peek_Vertex_Material(0)->Set_Emissive(Unknown4C8);
 			}
 			if (ViewRObjs[4] && PlatformLights[1]) {
-				float r = (Unknown4C8.X < 0.5f) ? (Unknown4C8.X + 0.5f) * 0.5f : Unknown4C8.X;
-				float g = (Unknown4C8.Y < 0.5f) ? (Unknown4C8.Y + 0.5f) * 0.5f : Unknown4C8.Y;
-				float b = (Unknown4C8.Z < 0.5f) ? (Unknown4C8.Z + 0.5f) * 0.5f : Unknown4C8.Z;
-				PlatformLights[1]->Set_Diffuse(Vector3(r, g, b));
+				Vector3 color;	// NAME 2 builder: the platform light's diffuse colour, the glow lifted toward 0.5
+				color.X = (Unknown4C8.X < 0.5f) ? (Unknown4C8.X + 0.5f) * 0.5f : Unknown4C8.X;
+				color.Y = (Unknown4C8.Y < 0.5f) ? (Unknown4C8.Y + 0.5f) * 0.5f : Unknown4C8.Y;
+				color.Z = (Unknown4C8.Z < 0.5f) ? (Unknown4C8.Z + 0.5f) * 0.5f : Unknown4C8.Z; PlatformLights[1]->Set_Diffuse(color);
 			}
 		}
 	}

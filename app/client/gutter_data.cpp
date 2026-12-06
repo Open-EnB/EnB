@@ -128,7 +128,7 @@ void GutterDataClass::Update_Guild_Label(ClientObjectClass *co)
 		GuildLabel = Create_NEW(new FontSys("RADAR_NAME", 0, text.c_str()));
 		Vector3 color;
 		if (co->Unknown_700670(color)) {
-			GuildLabel->Set_Color(color);
+			GuildLabel->Change_Color(color);
 		}
 		GuildLabel->Set_Hidden(text.empty());
 	} else {
@@ -139,7 +139,7 @@ void GutterDataClass::Update_Guild_Label(ClientObjectClass *co)
 		GuildLabel->Change_Text(text.c_str(), 0);
 		Vector3 color;
 		if (co->Unknown_700670(color)) {
-			GuildLabel->Set_Color(color);
+			GuildLabel->Change_Color(color);
 		}
 		GuildLabel->Set_Hidden(text.empty());
 	}
@@ -424,9 +424,9 @@ void GutterDataClass::Update_Labels()
 	}
 	if (rdata_co->MaskTimer > 0.0f) {
 		Vector3 masked_color = rdata_co->MaskedColor;
-		NameLabel->Set_Color(masked_color);
+		NameLabel->Change_Color(masked_color);
 	} else {
-		NameLabel->Set_Color(color);
+		NameLabel->Change_Color(color);
 	}
 	if (rdata_co->Is_Rescue_Beacon_Active()) {
 		NameLabel->Unknown_6D8A80(true);
@@ -435,7 +435,7 @@ void GutterDataClass::Update_Labels()
 	}
 	Vector3 guild_color;
 	if (!rdata_co->Unknown_700670(guild_color)) {
-		GuildLabel->Set_Color(color);
+		GuildLabel->Change_Color(color);
 	}
 	if (!NameLabel->Peek_Scene()) {
 		NameLabel->Add(Get_Icon_RObj()->Peek_Scene());

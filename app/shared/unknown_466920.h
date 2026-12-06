@@ -20,7 +20,7 @@
 class Unknown_466920Class : public Line3DClass  // NAME 1: neutral (D10): its file is not known
 {
 public:
-	Unknown_466920Class(const Vector3 &start, const Vector3 &end, float width, float r, float g, float b, float opacity);	// 0x466920
+	Unknown_466920Class(const Vector3 &start, const Vector3 &end, float width, float r, float g, float b, float opacity);	// 0x466920  // NAME 1 neutral [start 2, end 2, width 2, r 2, g 2, b 2, opacity 2]: its class is not known (D10); floats, not Vector3: both callers (0x7B99C0, 0x7C3AC0) push each channel as Line3DClass's own (r, g, b) (a Vector3 by value loses 0x7C3AC0)
 	Unknown_466920Class(const Unknown_466920Class &src);	// 0x4669F0
 	Unknown_466920Class &operator=(const Unknown_466920Class &that);	// 0x466A40
 	virtual RenderObjClass *Clone() const;				// 0x466A80

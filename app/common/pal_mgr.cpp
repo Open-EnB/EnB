@@ -3,6 +3,7 @@
 #include <string.h>
 #include <vector>
 #include "pal_mgr.h"
+#include "vector3.h"
 #include "..\..\wwlib\ini.h"
 #include "..\..\wwlib\targa.h"
 #include "..\shared\g_assert.h"
@@ -60,7 +61,6 @@ void Load_Palettes(void)
 
 
 
-
 static void Load_Palette_Image(const char *filename, std::vector<PaletteImageClass *> &palettes)
 {
 	Targa targa;
@@ -82,7 +82,7 @@ void Unknown_848810(void)
 	Secret_Palettes.clear();
 }
 
-static inline void Sample_Palette(PaletteImageClass *pal, float u, float v, float *rgb)	// NAME 3 agree qwen+sonnet: what it does
+static inline void Sample_Palette(PaletteImageClass *pal, float u, float v, Vector3 *rgb)	// NAME 2 builder [pal 2, u 2, v 2, rgb 2]: what it does (was a 3 agree qwen+sonnet)
 {
 	int x = (int)(pal->Width * u);
 	int y = (int)(pal->Height * v);
@@ -99,12 +99,13 @@ static inline void Sample_Palette(PaletteImageClass *pal, float u, float v, floa
 		y = max_y;
 	}
 	int offset = (y * pal->Width + x) * 3;
-	float b = pal->Data[offset];
-	float g = pal->Data[offset + 1];
-	float r = pal->Data[offset + 2];
-	rgb[0] = r * (1.0f / 255.0f);
-	rgb[1] = g * (1.0f / 255.0f);
-	rgb[2] = b * (1.0f / 255.0f);
+	Vector3 color;	// NAME 2 builder: the texel, its bytes stored blue, green, red
+	color.Z = pal->Data[offset];
+	color.Y = pal->Data[offset + 1];
+	color.X = pal->Data[offset + 2];
+	rgb->X = color.X * (1.0f / 255.0f);
+	rgb->Y = color.Y * (1.0f / 255.0f);
+	rgb->Z = color.Z * (1.0f / 255.0f);
 }
 
 
@@ -124,8 +125,7 @@ static inline void Sample_Palette(PaletteImageClass *pal, float u, float v, floa
 
 
 
-
-void Unknown_8488A0(int palette, float u, float v, float *rgb)
+void Sample_Public_Palette(int palette, float u, float v, Vector3 *rgb)	// NAME 2 builder [palette 5 assert, u 2, v 2, rgb 5 assert]; was Unknown_8488A0
 {
 	FAIL_IF(!rgb) return;
 	FAIL_IF(palette < 0) return;
@@ -134,7 +134,7 @@ void Unknown_8488A0(int palette, float u, float v, float *rgb)
 }
 
 
-void Unknown_848A10(int palette, float u, float v, float *rgb)
+void Sample_Secret_Palette(int palette, float u, float v, Vector3 *rgb)	// NAME 2 builder [palette 5 assert, u 2, v 2, rgb 5 assert]; was Unknown_848A10
 {
 	FAIL_IF(!rgb) return;
 	FAIL_IF(palette < 0) return;

@@ -27,7 +27,7 @@ class Bar3DClass : public DynamicMeshClass  // NAME 3 agree qwen+sonnet: bar3d.c
 public:
 	Bar3DClass(float r0, float g0, float b0, float a0, float r1, float g1, float b1, float a1,
 		float height, float width, float height_scale, float width_scale, float offset, float offset_scale,
-		float percent, float rate);								// 0x6B7DE0: the filled part's emissive color and opacity, the empty part's, the minimum sizes, their growth with the distance, the height over the target  // NAME 3 agree qwen+sonnet [all parameters 2 builder 3 agree qwen+sonnet 3 agree qwen+sonnet]: what it does with them
+		float percent, float rate);								// 0x6B7DE0 (floats, not Vector4: the thunk order confirms ??0Bar3DClass@@QAE@MMMMMMMMMMMMMMMM@Z, slot 0x4044CB): the filled part's emissive color and opacity, the empty part's, the minimum sizes, their growth with the distance, the height over the target  // NAME 3 agree qwen+sonnet [r0 2, g0 2, b0 2, a0 2, r1 2, g1 2, b1 2, a1 2, height 2, width 2, height_scale 2, width_scale 2, offset 2, offset_scale 2, percent 2, rate 2]: what it does with them
 	Bar3DClass(const Bar3DClass &src);							// 0x6B8570
 	Bar3DClass &operator=(const Bar3DClass &that);				// 0x6B8650: G_ASSERT(0)
 	virtual ~Bar3DClass();										// 0x6B87E0

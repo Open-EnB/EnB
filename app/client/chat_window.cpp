@@ -483,7 +483,7 @@ bool ChatWindowFont::Unknown_680320(const char *indent, RefCountPtr<SceneClass> 
 	if (Line.Peek() && !Line->Unknown29) {
 		if (Line->Flags & 1) {
 			Line->Flags &= ~1;
-			Set_Color(Line->Color);
+			Change_Color(Line->Color);
 			const char *text = Line->Text.c_str();
 			while (*text == ' ') { text++; }
 			if (Line->Is_First()) {

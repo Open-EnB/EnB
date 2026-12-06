@@ -195,7 +195,7 @@ void ManagedFontClass::Set_Style_Color(const char *name, Vector3 color)
 {
 	FontSys *style = Get_Style(name);
 	style->CurrentColor.Color.X = color.X; style->CurrentColor.Color.Y = color.Y; style->CurrentColor.Color.Z = color.Z;
-	FontStyleColorStruct *c = &style->CurrentColor; style->TargetColor.Color.X = c->Color.X; style->TargetColor.Color.Y = c->Color.Y; style->TargetColor.Color.Z = c->Color.Z; style->TargetColor.Unknown0C = c->Unknown0C;
+	FontStyleColorStruct *c = &style->CurrentColor; style->TargetColor.Color.X = c->Color.X; style->TargetColor.Color.Y = c->Color.Y; style->TargetColor.Color.Z = c->Color.Z; style->TargetColor.Alpha = c->Alpha;	// NAME 2 builder [c 2]: the style's current colour, read back through a pointer
 }
 #pragma inline_depth()
 // 0x6D10B0 (exact with the colour typed as floats: the client copies the three dwords)
@@ -204,7 +204,7 @@ void ManagedFontClass::Unknown_6D10B0(const char *name, Vector3 color)
 	for (std::hash_map<std::string, FontSys *>::iterator it = Styles.begin(); it != Styles.end(); ++it) {
 		FontSys *style = it->second;
 		if (strcmp(name, style->Info.StringID) == 0) {
-			style->Set_Color(color);
+			style->Change_Color(color);
 		}
 	}
 }

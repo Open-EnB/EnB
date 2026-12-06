@@ -1502,7 +1502,7 @@ void GalaxyMapRenderSectorClass::Update_Color(bool invert)
 {
 	Vector3 color;
 	Set_Color(Get_Color(color, invert));
-	Name->Set_Color(color);
+	Name->Change_Color(color);
 }
 
 
@@ -1728,7 +1728,7 @@ float GalaxyMapRenderGateClass::Unknown_7AD090(bool show_inter, bool show_intra,
 			name->Set_Justify(0, 3);
 		}
 		name->Set_Transform(tm);
-		Vector3 color; name->Set_Color(To->Get_Color(color, false));
+		Vector3 color; name->Change_Color(To->Get_Color(color, false));	// NAME 2 builder [color 2]
 		if (!name->Peek_Scene()) { name->Add(Line->Peek_Scene()); }
 		name->Unknown_6CE7D0(0);
 	} else {

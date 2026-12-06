@@ -88,7 +88,7 @@ Vector3 SteeringClass::Evade(const SteeringVehicleStruct &vehicle, const Steerin
 }
 
 // NOT EXACT: order-only (explain.py: identical once stack slots are masked): Normalize's and the scale's four fmuls take their two stack operands in the other order (fld Y; fmul oolen / k in the client), every spelling compiles alike (forms in attempts.csv)
-// 0x446000
+// 0x446000 DEAD in retail: nothing that runs in client.exe calls or references it (callcount run 2026-12-05); retail's /incremental link kept it, our client's link drops it.
 Vector3 SteeringClass::Avoid_Obstacles(const SteeringVehicleStruct &vehicle, PxWrapper *proxim)
 {
 	std::vector<DynamicObjectClass *> &list = proxim->Unknown_4568E0();
@@ -313,7 +313,7 @@ Vector3 SteeringClass::Follow(const SteeringVehicleStruct &vehicle, const Steeri
 }
 
 // NOT EXACT: register (explain.py; 13 rows): ours keeps result.Z in edx for the second return, so its two return blocks stay apart where the client reloads it and shares one (forms in attempts.csv)
-// 0x447480
+// 0x447480 DEAD in retail: nothing that runs in client.exe calls or references it (callcount run 2026-12-05); retail's /incremental link kept it, our client's link drops it.
 Vector3 SteeringClass::Seek(const SteeringVehicleStruct &vehicle, const Vector3 &target, PxWrapper *proxim)
 {
 	Vector3 result;
@@ -346,7 +346,7 @@ Vector3 SteeringClass::Evade(const SteeringVehicleStruct &vehicle, const Steerin
 }
 
 // NOT EXACT: shape (explain.py): the client copies the result twice (a second local) and orders the length sums otherwise
-// 0x4479F0
+// 0x4479F0 DEAD in retail: nothing that runs in client.exe calls or references it (callcount run 2026-12-05); retail's /incremental link kept it, our client's link drops it.
 Vector3 SteeringClass::Pursue(const SteeringVehicleStruct &vehicle, const SteeringTargetStruct &target, PxWrapper *proxim)
 {
 	Vector3 result;
@@ -356,7 +356,7 @@ Vector3 SteeringClass::Pursue(const SteeringVehicleStruct &vehicle, const Steeri
 
 // NOT EXACT: shape (explain.py): the client copies the inlined result once more (Y through a temporary, Z moved
 // as an int through its slot) and sums the length X2 + Z2 + Y2
-// 0x447B30
+// 0x447B30 DEAD in retail: nothing that runs in client.exe calls or references it (callcount run 2026-12-05); retail's /incremental link kept it, our client's link drops it.
 Vector3 SteeringClass::Arrive(const SteeringVehicleStruct &vehicle, const Vector3 &target, PxWrapper *proxim, float distance)
 {
 	Vector3 result = Arrive(vehicle, target, distance);	// NAME 2 builder: what it holds

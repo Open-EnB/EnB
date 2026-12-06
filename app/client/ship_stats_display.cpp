@@ -163,9 +163,9 @@ void ShipStatsDisplayClass::Unknown_6A34E0(bool on)
 			int max_hp = (int)max_hull->Value;
 			Fonts[0]->Set_Text(0, "%d/%d", hp, max_hp);
 			if (hp >= max_hp / 2) {
-				Fonts[0]->Set_Color(Vector3(0.33f, 0.33f, 0.99f));
+				Fonts[0]->Change_Color(Vector3(0.33f, 0.33f, 0.99f));
 			} else {
-				Fonts[0]->Set_Color(Vector3(0.66f, 0.0f, 0.0f));
+				Fonts[0]->Change_Color(Vector3(0.66f, 0.0f, 0.0f));
 			}
 			if (UnknownC8) Values[0] = max_hp;
 			if (ChangeArrows[0]) {
@@ -216,13 +216,13 @@ void ShipStatsDisplayClass::Unknown_6A34E0(bool on)
 
 		FAIL_IF(!font) continue;
 		if (value == base_value) {
-			font->Set_Color(Vector3(0.33f, 0.33f, 0.99f));
+			font->Change_Color(Vector3(0.33f, 0.33f, 0.99f));
 		} else {
 			bool increased = value > base_value;
 			if (ShipDisplayFields.Get_Higher_Is_Better(lp) == increased) {
-				font->Set_Color(Vector3(0.0f, 1.0f, 0.0f));
+				font->Change_Color(Vector3(0.0f, 1.0f, 0.0f));
 			} else {
-				font->Set_Color(Vector3(0.66f, 0.0f, 0.0f));
+				font->Change_Color(Vector3(0.66f, 0.0f, 0.0f));
 			}
 		}
 		if (lp == 6 || lp == 7) {

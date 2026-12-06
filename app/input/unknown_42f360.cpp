@@ -12,7 +12,7 @@ InputUnknownAE71D0Class::InputUnknownAE71D0Class(unsigned short button, float th
 }
 
 // @0x42F3A0
-// NOT EXACT (0.49, attempts.py 0x42F3A0): ours keeps 0 in ebx (one more saved register), the client in edi
+// NOT EXACT (0.49, attempts.py 0x42F3A0): ours keeps 0 in ebx (one more saved register), the client in edi. DEAD in retail: nothing that runs in client.exe calls or references it (callcount run 2026-12-05); retail's /incremental link kept it, our client's link drops it.
 bool InputUnknownAE71D0Class::Handle_Event(KernelEventClass *event)
 {
 	bool mine = (event->Key == Button);

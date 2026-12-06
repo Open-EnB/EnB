@@ -80,7 +80,7 @@ RenderObjClass *LineBoxClass::Clone() const
 }
 
 // @0x6E0350
-// NOT EXACT: 0.93, scheduling: the client copies -extent.Z for the lower corners later, and loads NumLines before clearing the last loop's counter
+// NOT EXACT: 0.93, scheduling: the client copies -extent.Z for the lower corners later, and loads NumLines before clearing the last loop's counter. DEAD in retail: nothing that runs in client.exe calls or references it (callcount run 2026-12-05); retail's /incremental link kept it, our client's link drops it.
 void LineBoxClass::Render(RenderInfoClass &rinfo)
 {
 	Vector3 center;

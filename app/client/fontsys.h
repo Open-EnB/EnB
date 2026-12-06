@@ -22,11 +22,25 @@ class StringInfo;  // NAME 5 thunk confirmed: a class (stl30k)
 class FontDatabaseClass;
 class Font32Bit;
 
-struct FontStyleColorStruct  // NAME 1 [FontStyleColorStruct]: neutral (D10): 16 bytes, a color r, g, b (0..1) and its alpha (floats: 0x6D5170, Update_Text, 0x6CA0C0)
+struct FontStyleColorStruct  // NAME 1 [FontStyleColorStruct]: neutral (D10): 16 bytes, a colour r, g, b (0..1) and its alpha (0x6D5170, Update_Text, 0x6CA0C0); not a Vector4: its copy is the client's inline cost (0x63AC60 holds only with it, 2026-12-05)
 {
 	Vector3 Color;														// +0x00  // NAME 3 agree qwen+sonnet: what 0x6D1010 stores
-	float Unknown0C;													// +0x0C: the alpha (FADE's)  // NAME 1: neutral (D10)
+	float Alpha;														// +0x0C: the alpha (FADE's)  // NAME 2: what it holds; was Unknown0C
 };
+
+// Moves value toward target by step without passing it (the client's inlined pattern in every gradual font effect:
+// unknown_6ca0c0.cpp's fades and moves, Update_Text's colour, a step of 1 a frame).  // NAME 2: what it does
+inline float Approach(float value, float target, float step)	// NAME 2 builder [Approach 2, value 2, target 2, step 2]: what it does
+{
+	if (value > target) {
+		value -= step;
+		if (target > value) value = target;
+	} else if (value < target) {
+		value += step;
+		if (target < value) value = target;
+	}
+	return value;
+}
 
 class Unknown_6D8B90Class  // NAME 1 [Unknown_6D8B90Class]: neutral (D10): 16 bytes, a 32 x 32 texture; counted in 0xBE67CC (FontSys +0x2D0 / +0x2E0)
 {
@@ -67,7 +81,7 @@ public:
 	void Unknown_6D6390();													// 0x6D6390  // NAME 1 [Unknown_6D6390]: neutral (D10)
 	void Append_Ellipsis(StringClass &text) { if (Unknown406) { text += "..."; } }	// the client's shared "..." layer (+0x406 tested, then the += one inline level deep: the copy's Get_Length / Store_Length called out of line, or operator+= itself; the "..." string read at): 0x6CCE60 (0x6CCFE4), 0x6CE4E0 (0x6CE59F), 0x6CA0C0 (RANDLETTER 0x6CAC56, REVERT 0x6CC323), Update_Text 0x6D64C0 (0x6D6776)  // NAME 2 builder [text 2]: what it does
 	void Update_Text(int unknown);										// 0x6D64C0: the client's profile label 'FontSys::Update_Text'; int: it reads the argument as a dword and compares it with 1 (0x6D6500)  // NAME 2 builder: the client's label; NAME 1 [unknown]: neutral (D10)
-	void Set_Color(const Vector3 &color) { CurrentColor.Color = color; TargetColor = CurrentColor; }	// inlined in 0x6D10B0  // NAME 3 agree qwen+sonnet: describes what it does
+	void Change_Color(const Vector3 &color) { CurrentColor.Color = color; TargetColor = CurrentColor; }	// 0x7A8350 (out of line, the galaxy map's callers), inlined in 0x6D10B0  // NAME 5 thunk probable [color 2]: ?Change_Color@FontSys@@QAEXABVVector3@@@Z hashes into slot 0x41224C (Change_Text's sibling)
 	void Set_Alpha(float value) { Unknown2F4[2] = value; Unknown4C5 = false; }	// inline (ui_login.cpp, ui_avsel.cpp: a button's text 1.0, or 0.33 when off)  // NAME 3 agree qwen+sonnet; was Unknown_Set_2FC: neutral (D10), as ui_manu.cpp's
 	void Set_Complete(bool on) { IsComplete = on; }						// (inline: Is_Complete's setter; Update_Effect 0x6CA0C0 stores +0x404 through it at its 25 sites: the client's inline decisions, residue 264 -> 85)  // NAME 2 builder [on 2]: what it sets
 	void Clear_Revealed_Letters() { RevealedCount = 0; for (int i = 0; i < 0xFF; i++) LetterRevealed[i] = 0; }	// (inline; the byte loop: the client's rep stos with the lea first, as 0x6CE7D0 has it; memset loses 0x6CE7D0, FX: RANDLETTER's reveal state cleared, the pair 0x6CA0C0's STAY writes and unknown_6cce60.cpp writes twice in this order; one statement-level unit after STAY's copy, Update_Effect residue 85 -> 27)  // NAME 2 builder [i 1 neutral]: what it clears

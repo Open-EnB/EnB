@@ -466,7 +466,7 @@ static int Get_Value(int offset, Wstring &tag, Wstring &value);  // 0x7784D0	// 
 
 
 
-// NOT EXACT: 0x7710D0, register allocation (<li> / <body> add clamps, the <img> link count, the end loops, the <table> inset: each client form alone rotates block / fontheight / tagend from ebp / ebx / edi); budget and frame as the client's
+// NOT EXACT: 0x7710D0, register allocation (<li> / <body> add clamps, the <img> link count, the end loops, the <table> inset: each client form alone rotates block / fontheight / tagend from ebp / ebx / edi); budget and frame as the client's. DEAD in retail: nothing that runs in client.exe calls or references it (callcount run 2026-12-05); retail's /incremental link kept it, our client's link drops it.
 int HTMLViewer::Parse(HtmlLinkStruct *link, HtmlBlockClass *block, int offset)
 {
 	char *start;
@@ -1329,7 +1329,7 @@ bool HTMLViewer::Draw_Block(HtmlBlockClass *block, int x, int y, int width, int 
 }
 
 // NOT EXACT: 0x7767A0, the text loop's setup loads are scheduled differently (the client holds item
-// in esi before strlen)
+// in esi before strlen). DEAD in retail: nothing that runs in client.exe calls or references it (callcount run 2026-12-05); retail's /incremental link kept it, our client's link drops it.
 bool HTMLViewer::Draw_Item(HtmlBlockClass *block, HtmlItemStruct *item, int offx, int offy, int clipx, int clipy, int clipw, int cliph)
 {
 	if (Surf == NULL)
@@ -1483,7 +1483,7 @@ char *HTMLViewer::Click(int x, int y, int)
 	return NULL;
 }
 
-// 0x7772C0 (byte-exact per the app ledger; was not exact when the loop top reloaded this before i, the client i first); Click's twin
+// 0x7772C0 (byte-exact per the app ledger; was not exact when the loop top reloaded this before i, the client i first); Click's twin. DEAD in retail: nothing that runs in client.exe calls or references it (callcount run 2026-12-05); retail's /incremental link kept it, our client's link drops it.
 char *HTMLViewer::Hit_Test(int x, int y, int *type, int *index)
 {
 	for (int i = Blocks.length() - 1; i >= 0; i--) {

@@ -12,7 +12,7 @@ Line2DClass::Line2DClass(const Vector4 &color, const Vector2 &from, const Vector
 }
 
 // @0x6DFA50
-// NOT EXACT: frame only (masked residue 0): the client has no 8-byte end object (end.Y in from's dead parameter slot: frame 0x58, ours 0x5c); scalar x1 / y1 give the frame but VC6 then sinks y1 into dy (7 rows)
+// NOT EXACT: frame only (masked residue 0): the client has no 8-byte end object (end.Y in from's dead parameter slot: frame 0x58, ours 0x5c); scalar x1 / y1 give the frame but VC6 then sinks y1 into dy (7 rows). DEAD in retail: nothing that runs in client.exe calls or references it (callcount run 2026-12-05); retail's /incremental link kept it, our client's link drops it.
 void Line2DClass::Set(const Vector2 &from, const Vector2 &to, float width)
 {
 	Vector2 start(from.X * 2 - 1, 1 - from.Y * 2);

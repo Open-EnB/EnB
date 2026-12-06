@@ -38,7 +38,7 @@ FpTTClass::~FpTTClass()
 }
 
 // 0x449540
-// NOT EXACT: 0.82, frame (sub esp 0x48 against 0x44): the client shares stack slots between the target delta, the climb vector and the new axes; it keeps the pitch cos / sin on the FPU and the climb pair in memory
+// NOT EXACT: 0.82, frame (sub esp 0x48 against 0x44): the client shares stack slots between the target delta, the climb vector and the new axes; it keeps the pitch cos / sin on the FPU and the climb pair in memory. DEAD in retail: nothing that runs in client.exe calls or references it (callcount run 2026-12-05); retail's /incremental link kept it, our client's link drops it.
 int FpTTClass::Steer(const Vector3 &target, Matrix3D *transforms, float dist, float &yaw, float &pitch)
 {
 	Unknown2C = NULL;
@@ -317,7 +317,7 @@ int FpTTClass::Steer(const Vector3 &target, Matrix3D *transforms, float dist, fl
 
 
 // 0x449EA0
-// NOT EXACT: register (residue 80 of 785 rows; this in ebp, nearest in edi and frame 0x94 are the client's): the client keeps count in ebx and the obstacle list in a slot (ours the list in ebx), reads each obstacle's position from the stack temporary and picks other scratch registers for the dir = heading and x_axis copies. The client's own forms here: the two AvoidState arms each store Unknown2C and AvoidHeading (0x44A328 / 0x44A345, their own registers), and a second obstacle pointer lives in slot 0x54, set with nearest at 0x44A0E0 and the only receiver of Unknown_44AFD0 (forms in attempts.csv)
+// NOT EXACT: register (residue 80 of 785 rows; this in ebp, nearest in edi and frame 0x94 are the client's): the client keeps count in ebx and the obstacle list in a slot (ours the list in ebx), reads each obstacle's position from the stack temporary and picks other scratch registers for the dir = heading and x_axis copies. The client's own forms here: the two AvoidState arms each store Unknown2C and AvoidHeading (0x44A328 / 0x44A345, their own registers), and a second obstacle pointer lives in slot 0x54, set with nearest at 0x44A0E0 and the only receiver of Unknown_44AFD0 (forms in attempts.csv). DEAD in retail: nothing that runs in client.exe calls or references it (callcount run 2026-12-05); retail's /incremental link kept it, our client's link drops it.
 int FpTTClass::Unknown_08(const Vector3 &target, Matrix3D *transforms, float dist, float &yaw, float &pitch, PxWrapper &proxim, float radius, DynamicObjectClass *self, Vector3 *aims)
 {
 	G_ASSERT(proxim.Get_Avoidance());
