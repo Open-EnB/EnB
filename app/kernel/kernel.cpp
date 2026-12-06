@@ -159,7 +159,7 @@ bool KernelClass::Add_Task(KernelTaskClass *task)
 		}
 	}
 	Tasks.push_back(task);
-	task->Kernel = this;
+	task->Set_Kernel(this);
 	if (Current_Task == NULL && task->Accept_Focus()) {
 		Current_Task = task;
 	}
@@ -205,9 +205,9 @@ bool KernelClass::Remove_Task(KernelTaskClass *task)
 	if (task == *Iterator) {
 		Iterator = Tasks.erase(Iterator);
 	} else {
-		Tasks.remove(task); Tasks.size();	// the dead size() (D40) leaves the iterator's operator++(int) 0x444190 out of line, as the client calls it
+		Tasks.remove(task);
 	}
-	task->Kernel = NULL;
+	task->Set_Kernel(NULL);
 	if (task->Should_Delete()) {
 		if (task == Running_Task) {
 
