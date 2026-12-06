@@ -276,7 +276,7 @@ void VaultInterface::Change_Sort(bool reverse)
 		} else {
 			_snprintf(buffer, sizeof(buffer), "Sorting Vault by %s", sort_name.c_str());
 		}
-		Client->As_Space_Client()->Unknown_74D990(0, buffer, 0);
+		Client->As_Space_Client()->Unknown_74D990(CHAT_TYPE_CONTEXT, buffer, 0);
 		Client->Send_Packet(&InvSortPacketClass(Client->Get_Avatar_ID(), (InventoryEnum)3, sort1, sort2, sort3, SortReverse));
 		if (reverse) {
 			BoolOptionStruct *option = options->Find_Bool("Inv_Sort_Vault_Reverse");

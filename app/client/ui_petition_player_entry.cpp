@@ -330,7 +330,7 @@ bool UIPetitionPlayerNameClass::Process_Input(int key)
 					NameEditor->Set_Has_Text(true);
 					return(true);
 				}
-				sclient->Unknown_74D990(0x13, "Player target must be selected!", 0);
+				sclient->Unknown_74D990(CHAT_TYPE_ERROR_SYSTEM, "Player target must be selected!", 0);
 				SoundLibrary::Play_2D_Sound("failure_1.wav", 2);
 			}
 			return(true);

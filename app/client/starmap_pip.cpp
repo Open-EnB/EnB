@@ -130,19 +130,19 @@ void StarmapPIPClass::Unknown_24(bool modified)
 	switch (LabelMode) {
 		case 0:
 			LabelMode = 1;
-			((SpaceClientClass *)Client->As_Space_Client())->Unknown_74D990(0, "Starmap PIP will now display labels of your own ship and other group member ships only.", 0);
+			((SpaceClientClass *)Client->As_Space_Client())->Unknown_74D990(CHAT_TYPE_CONTEXT, "Starmap PIP will now display labels of your own ship and other group member ships only.", 0);
 			break;
 		case 1:
 			LabelMode = 2;
-			((SpaceClientClass *)Client->As_Space_Client())->Unknown_74D990(0, "Starmap PIP will now display labels of all visible ships.", 0);
+			((SpaceClientClass *)Client->As_Space_Client())->Unknown_74D990(CHAT_TYPE_CONTEXT, "Starmap PIP will now display labels of all visible ships.", 0);
 			break;
 		case 2:
 			LabelMode = 3;
-			((SpaceClientClass *)Client->As_Space_Client())->Unknown_74D990(0, "Starmap PIP will now display all visible labels in the sector.", 0);
+			((SpaceClientClass *)Client->As_Space_Client())->Unknown_74D990(CHAT_TYPE_CONTEXT, "Starmap PIP will now display all visible labels in the sector.", 0);
 			break;
 		case 3:
 			LabelMode = 0;
-			((SpaceClientClass *)Client->As_Space_Client())->Unknown_74D990(0, "Starmap PIP will now not display any labels.", 0);
+			((SpaceClientClass *)Client->As_Space_Client())->Unknown_74D990(CHAT_TYPE_CONTEXT, "Starmap PIP will now not display any labels.", 0);
 			break;
 	}
 	IntOptionStruct *option = OptionManagerClass::Instance->Find_Int("Starmap_Label");

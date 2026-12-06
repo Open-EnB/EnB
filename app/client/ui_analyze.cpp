@@ -560,7 +560,7 @@ void UIAnalyzeClass::Update_Changed_Texts()
 				break;
 		}
 		if (message) {
-			Client->As_Space_Client()->Unknown_74D990(0x11, (char *)message, 0);
+			Client->As_Space_Client()->Unknown_74D990(CHAT_TYPE_ERROR_CONTEXT, (char *)message, 0);
 		}
 	}
 }

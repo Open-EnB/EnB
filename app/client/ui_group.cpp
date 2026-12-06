@@ -1397,7 +1397,7 @@ void GroupInterface::Unknown_596E20(const char *text, bool leader)
 		char message[128];
 		_snprintf(message, sizeof(message), "<S>%d%s`%s", leader ? 1 : 0, name, text);
 		int id = Client->AvatarID;	// NAME 3 agree qwen+sonnet
-		Client->Send_Packet(&ClientChatPacketClass(id, message, 1, NULL));
+		Client->Send_Packet(&ClientChatPacketClass(id, message, CLIENT_CHAT_TO_GROUP, NULL));
 	}
 }
 

@@ -296,19 +296,19 @@ bool GuildInterface::Process_Input(int key)
 			return(true);
 		case 11:
 			SoundLibrary::Play_2D_Sound("Roll_Select02b.wav", 2);
-			Client->Send_Packet(&ClientChatPacketClass(Client->Get_Avatar_ID(), "/gc leave", 3, NULL));
+			Client->Send_Packet(&ClientChatPacketClass(Client->Get_Avatar_ID(), "/gc leave", CLIENT_CHAT_TO_LOCAL_AREA, NULL));
 			return(true);
 		case 6:
 			SoundLibrary::Play_2D_Sound("Roll_Select02b.wav", 2);
-			Client->Send_Packet(&ClientChatPacketClass(Client->Get_Avatar_ID(), "/gc disband", 3, NULL));
+			Client->Send_Packet(&ClientChatPacketClass(Client->Get_Avatar_ID(), "/gc disband", CLIENT_CHAT_TO_LOCAL_AREA, NULL));
 			return(true);
 		case 9:
 			SoundLibrary::Play_2D_Sound("Roll_Select02b.wav", 2);
-			Client->Send_Packet(&ClientChatPacketClass(Client->Get_Avatar_ID(), "/gc publicstats on", 3, NULL));
+			Client->Send_Packet(&ClientChatPacketClass(Client->Get_Avatar_ID(), "/gc publicstats on", CLIENT_CHAT_TO_LOCAL_AREA, NULL));
 			return(true);
 		case 10:
 			SoundLibrary::Play_2D_Sound("Roll_Select02b.wav", 2);
-			Client->Send_Packet(&ClientChatPacketClass(Client->Get_Avatar_ID(), "/gc publicstats off", 3, NULL));
+			Client->Send_Packet(&ClientChatPacketClass(Client->Get_Avatar_ID(), "/gc publicstats off", CLIENT_CHAT_TO_LOCAL_AREA, NULL));
 			return(true);
 		case 15:
 		case 16:
@@ -482,16 +482,16 @@ void GuildInterface::Unknown_81B610(int key)  // NAME 1 neutral
 		std::string name = SortedMembers[Selection]->Name;
 		switch (key) {
 			case 3:
-				Client->Send_Packet(&ClientChatPacketClass(Client->Get_Avatar_ID(), (char *)Format_String("/gc remove %s", name.c_str()).c_str(), 3, NULL));
+				Client->Send_Packet(&ClientChatPacketClass(Client->Get_Avatar_ID(), (char *)Format_String("/gc remove %s", name.c_str()).c_str(), CLIENT_CHAT_TO_LOCAL_AREA, NULL));
 				break;
 			case 4:
-				Client->Send_Packet(&ClientChatPacketClass(Client->Get_Avatar_ID(), (char *)Format_String("/gc promote %s", name.c_str()).c_str(), 3, NULL));
+				Client->Send_Packet(&ClientChatPacketClass(Client->Get_Avatar_ID(), (char *)Format_String("/gc promote %s", name.c_str()).c_str(), CLIENT_CHAT_TO_LOCAL_AREA, NULL));
 				break;
 			case 5:
-				Client->Send_Packet(&ClientChatPacketClass(Client->Get_Avatar_ID(), (char *)Format_String("/gc demote %s", name.c_str()).c_str(), 3, NULL));
+				Client->Send_Packet(&ClientChatPacketClass(Client->Get_Avatar_ID(), (char *)Format_String("/gc demote %s", name.c_str()).c_str(), CLIENT_CHAT_TO_LOCAL_AREA, NULL));
 				break;
 			case 12:
-				Client->Send_Packet(&ClientChatPacketClass(Client->Get_Avatar_ID(), (char *)Format_String("/gc contributions %s", name.c_str()).c_str(), 3, NULL));
+				Client->Send_Packet(&ClientChatPacketClass(Client->Get_Avatar_ID(), (char *)Format_String("/gc contributions %s", name.c_str()).c_str(), CLIENT_CHAT_TO_LOCAL_AREA, NULL));
 				if (GuildListWindow->Is_Active()) {
 					GuildListWindow->Deactivate();
 				}
@@ -551,7 +551,7 @@ void GuildInterface::Enable_Buttons(bool on)	// NAME 5 thunk confirmed; was Upda
 // 0x81BF40
 void GuildInterface::Request_Member_List()
 {
-	Client->Send_Packet(&ClientChatPacketClass(Client->Get_Avatar_ID(), "/gc list all", 3, NULL));
+	Client->Send_Packet(&ClientChatPacketClass(Client->Get_Avatar_ID(), "/gc list all", CLIENT_CHAT_TO_LOCAL_AREA, NULL));
 }
 
 // 0x81BFD0
@@ -640,22 +640,22 @@ void GuildInterface::Unknown_81CB90()
 		if (state == 2) {
 			switch (Unknown0C8) {
 				case 2:
-				Client->Send_Packet(&ClientChatPacketClass(Client->Get_Avatar_ID(), (char *)Format_String("/gc recruit %s", entry->Unknown_64A240()).c_str(), 3, NULL));
+				Client->Send_Packet(&ClientChatPacketClass(Client->Get_Avatar_ID(), (char *)Format_String("/gc recruit %s", entry->Unknown_64A240()).c_str(), CLIENT_CHAT_TO_LOCAL_AREA, NULL));
 					break;
 				case 13:
-				Client->Send_Packet(&ClientChatPacketClass(Client->Get_Avatar_ID(), (char *)Format_String("/gc stats %s", entry->Unknown_64A240()).c_str(), 3, NULL));
+				Client->Send_Packet(&ClientChatPacketClass(Client->Get_Avatar_ID(), (char *)Format_String("/gc stats %s", entry->Unknown_64A240()).c_str(), CLIENT_CHAT_TO_LOCAL_AREA, NULL));
 					if (GuildListWindow->Is_Active()) {
 						GuildListWindow->Deactivate();
 					}
 					break;
 				case 8:
-				Client->Send_Packet(&ClientChatPacketClass(Client->Get_Avatar_ID(), (char *)Format_String("/gc message %s", entry->Unknown_64A240()).c_str(), 3, NULL));
+				Client->Send_Packet(&ClientChatPacketClass(Client->Get_Avatar_ID(), (char *)Format_String("/gc message %s", entry->Unknown_64A240()).c_str(), CLIENT_CHAT_TO_LOCAL_AREA, NULL));
 					break;
 				case 7:
-				Client->Send_Packet(&ClientChatPacketClass(Client->Get_Avatar_ID(), (char *)Format_String("/gc tag %s \"%s\"", SortedMembers[Selection]->Name.c_str(), entry->Unknown_64A240()).c_str(), 3, NULL));
+				Client->Send_Packet(&ClientChatPacketClass(Client->Get_Avatar_ID(), (char *)Format_String("/gc tag %s \"%s\"", SortedMembers[Selection]->Name.c_str(), entry->Unknown_64A240()).c_str(), CLIENT_CHAT_TO_LOCAL_AREA, NULL));
 					break;
 				case 24:
-				Client->Send_Packet(&ClientChatPacketClass(Client->Get_Avatar_ID(), (char *)Format_String("/gc create %s", entry->Unknown_64A240()).c_str(), 3, NULL));
+				Client->Send_Packet(&ClientChatPacketClass(Client->Get_Avatar_ID(), (char *)Format_String("/gc create %s", entry->Unknown_64A240()).c_str(), CLIENT_CHAT_TO_LOCAL_AREA, NULL));
 					break;
 			}
 		}
@@ -673,7 +673,7 @@ void GuildInterface::Unknown_81CB90()
 void GuildInterface::Request_All_Contributions()
 {
 	for (int i = 0; i < (int)SortedMembers.size(); i++) {
-		Client->Send_Packet(&ClientChatPacketClass(Client->Get_Avatar_ID(), (char *)Format_String("/gc contributions %s", SortedMembers[i]->Name.c_str()).c_str(), 3, NULL));
+		Client->Send_Packet(&ClientChatPacketClass(Client->Get_Avatar_ID(), (char *)Format_String("/gc contributions %s", SortedMembers[i]->Name.c_str()).c_str(), CLIENT_CHAT_TO_LOCAL_AREA, NULL));
 	}
 }
 

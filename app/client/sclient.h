@@ -22,7 +22,7 @@
 #define SCLIENT_H
 
 #include "sclient_views.h"
-
+#include "..\common\color_common.h"	// ChatTypeEnum (0x74D990)
 // The 0x120 bytes at SpaceClientClass +0x13CC: 24 colours set to (1, 1, 1) by the out-of-line constructor 0x764FD0
 // (between proj_decal_manager.cpp and tsk_game.cpp; file unknown)
 class Unknown764FD0Class	// NAME 1: neutral (D10)

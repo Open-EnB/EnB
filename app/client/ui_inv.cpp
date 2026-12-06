@@ -493,7 +493,7 @@ bool InventoryInterface::Unknown_98(SlotDataGadget *slot_gadget, KernelEventClas
 		if (!down) return(true);
 		if (slot < 0) return(true);
 		if (Is_Busy()) {
-			Client->As_Space_Client()->Unknown_74D990(0x11, "Unable to tractor.  Dialog open.", 0);
+			Client->As_Space_Client()->Unknown_74D990(CHAT_TYPE_ERROR_CONTEXT, "Unable to tractor.  Dialog open.", 0);
 			SoundLibrary::Play_2D_Sound("On_Fail", 2);
 			return(true);
 		}
@@ -753,7 +753,7 @@ bool InventoryInterface::Handle_Drop(SlotDataGadget *slot_gadget)  // NAME 2 bui
 	if (!SlotDrag->Drop()) {
 		if (gadget->As_SlotDataShortcutGadget()) {
 			if (sclient->Is_Incapacitated()) {
-				sclient->Unknown_74D990(0x11, "Cannot perform action while incapacitated.", 0);
+				sclient->Unknown_74D990(CHAT_TYPE_ERROR_CONTEXT, "Cannot perform action while incapacitated.", 0);
 				return(true);
 			}
 			unsigned game_id; sclient->Send_Packet(&UseInventoryPacketClass(game_id = sclient->ShipID, InvType, from_slot));

@@ -193,12 +193,12 @@ bool ViewButton::Action(KernelEventClass *event, float x, float y, unsigned int 
 				IsMovingForward = false;
 			} else if (x > 0.25f && x < 0.75 && y > 0.2f && y < 0.8) {
 				if (!IsMovingForward) {
-					sclient->Send_Packet(&MovementPacketClass(sclient->Get_Avatar_ID(), 0));
+					sclient->Send_Packet(&MovementPacketClass(sclient->Get_Avatar_ID(), MOVE_TYPE_FORWARD));
 					sclient->Unknown_745E40(1, false);
 					IsMovingForward = true;
 				}
 			} else if (IsMovingForward) {
-				sclient->Send_Packet(&MovementPacketClass(sclient->Get_Avatar_ID(), 4));
+				sclient->Send_Packet(&MovementPacketClass(sclient->Get_Avatar_ID(), MOVE_TYPE_STOP));
 				sclient->Unknown_745E40(0, false);
 				IsMovingForward = false;
 			}
@@ -223,7 +223,7 @@ bool ViewButton::Action(KernelEventClass *event, float x, float y, unsigned int 
 		IsTurning = false;
 		if (IsMovingForward) {
 			if (ThrottleRightMouse && !Is_Cockpit_Moving(View) && !lock_speed) {
-				sclient->Send_Packet(&MovementPacketClass(sclient->Get_Avatar_ID(), 4));
+				sclient->Send_Packet(&MovementPacketClass(sclient->Get_Avatar_ID(), MOVE_TYPE_STOP));
 				sclient->Unknown_745E40(0, false);
 			}
 			IsMovingForward = false;

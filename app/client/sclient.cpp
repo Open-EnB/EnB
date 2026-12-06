@@ -757,7 +757,7 @@ void SpaceClientClass::Unknown_7429B0()
 		if (button == 1) {
 			dialog->Deactivate();
 			Unknown1378 = 0;
-			Send_Packet(&ClientChatPacketClass(Get_Avatar_ID(), "/resetship", 4, NULL));
+			Send_Packet(&ClientChatPacketClass(Get_Avatar_ID(), "/resetship", CLIENT_CHAT_TO_ENTIRE_SECTOR, NULL));
 
 			return;
 		} else if (button > 1) {
@@ -803,7 +803,7 @@ int SpaceClientClass::Do_Frame(bool focused)
 			MainView->Get_Unknown34()->Unknown_588A70("OK", 0, "Lost connection to server.", 0x140, 0, 0);
 		}
 		Unknown1388 = true;
-		Unknown_74D990(0x13, "Lost connection to server.", 0);
+		Unknown_74D990(CHAT_TYPE_ERROR_SYSTEM, "Lost connection to server.", 0);
 		delete Connection;
 		Connection = new BufferedConnectionClass(new NullConnectionClass);
 	} else {
@@ -1102,12 +1102,12 @@ bool SpaceClientClass::Unknown_7436A0(KernelEventClass event)
 			case -1:
 				break;
 			case 0:
-				Unknown_74D990(0x17, "Taking Screenshot...", 0);
+				Unknown_74D990(CHAT_TYPE_DEBUG, "Taking Screenshot...", 0);
 				WW3D::Make_Screen_Shot("ScreenShot", 1.3f, 2);
-				Unknown_74D990(0x17, "*SNAP* Done!", 0);
+				Unknown_74D990(CHAT_TYPE_DEBUG, "*SNAP* Done!", 0);
 				return(true);
 			case 1:
-				Connection->Send_Packet(&MovementPacketClass(Get_Avatar_ID(), 13));
+				Connection->Send_Packet(&MovementPacketClass(Get_Avatar_ID(), MOVE_TYPE_AUTOLEVEL_TOGGLE));
 				return(true);
 			case 2:
 				Select_Self();
@@ -1120,7 +1120,7 @@ bool SpaceClientClass::Unknown_7436A0(KernelEventClass event)
 						if (option) option->Set_Value(false);
 					} else {
 						Set_Camera_Mode(0);
-						Unknown_74D990(0x17, "Camera set to 1st person mode.", 0);
+						Unknown_74D990(CHAT_TYPE_DEBUG, "Camera set to 1st person mode.", 0);
 						if (option) option->Set_Value(true);
 					}
 					Select_Self();
@@ -1128,9 +1128,9 @@ bool SpaceClientClass::Unknown_7436A0(KernelEventClass event)
 				return(true);
 			case 4:
 				if (Is_In_Space()) {
-					Unknown_74D990(0x17, "Cannot save camera in starbase.", 0);
+					Unknown_74D990(CHAT_TYPE_DEBUG, "Cannot save camera in starbase.", 0);
 				} else if (CurrentCameraMode == 0) {
-					Unknown_74D990(0x17, "Cannot save camera in first person mode.", 0);
+					Unknown_74D990(CHAT_TYPE_DEBUG, "Cannot save camera in first person mode.", 0);
 				} else {
 					CameraModeStruct &mode = Get_Current_Camera_Mode();
 					mode.Tilt = CameraManager->Get_Tilt();
@@ -1152,9 +1152,9 @@ bool SpaceClientClass::Unknown_7436A0(KernelEventClass event)
 					if (CurrentCameraMode == 0) {
 						Unknown28 = !Unknown28;
 						if (*(volatile unsigned *)&CurrentCameraMode == 0 && *(volatile bool *)&Unknown28) {	// device (D302): volatile-read x2, holds 0x7436A0 (provisional register pin, workflow.md 3.1.2)
-							Unknown_74D990(0x17, "Camera set to 1st person mode with bridge.", 0);
+							Unknown_74D990(CHAT_TYPE_DEBUG, "Camera set to 1st person mode with bridge.", 0);
 						} else {
-							Unknown_74D990(0x17, "Camera set to 1st person mode without bridge.", 0);
+							Unknown_74D990(CHAT_TYPE_DEBUG, "Camera set to 1st person mode without bridge.", 0);
 						}
 						Select_Self();
 					} else {
@@ -2663,7 +2663,7 @@ bool SpaceClientClass::Unknown_745FF0(const char *text)
 				Connection->Send_Packet(&packet);
 			} else if (help) {
 				for (int i = 1; i < sizeof(ChatCommandHelp) / sizeof(ChatCommandHelp[0]) - 1; i++) {
-					Unknown_74D990(0x17, (char *)ChatCommandHelp[i], 0);
+					Unknown_74D990(CHAT_TYPE_DEBUG, (char *)ChatCommandHelp[i], 0);
 				}
 				ok = true;
 			}
@@ -2692,33 +2692,33 @@ bool SpaceClientClass::Unknown_7472A0(const char *text)
 			if (!Connection->Unknown_30(0, (int *)&value)) return(false);
 			char buffer[256];
 			sprintf(buffer, "Send latency = %u", value);
-			Unknown_74D990(0x17, buffer, 0);
+			Unknown_74D990(CHAT_TYPE_DEBUG, buffer, 0);
 			return(true);
 		}
 		if (strcmp(text, "/latency get recv") == 0) {
 			if (!Connection->Unknown_30(1, (int *)&value)) return(false);
 			char buffer[256];
 			sprintf(buffer, "Receive latency = %u", value);
-			Unknown_74D990(0x17, buffer, 0);
+			Unknown_74D990(CHAT_TYPE_DEBUG, buffer, 0);
 			return(true);
 		}
 		if (sscanf(text, "/latency set send = %u", &value) == 1) {
 			if (Connection->Unknown_30(2, (int *)&value)) {
-				Unknown_74D990(0x17, "ok", 0);
+				Unknown_74D990(CHAT_TYPE_DEBUG, "ok", 0);
 				return(true);
 			}
 			return(false);
 		}
 		if (sscanf(text, "/latency set recv = %u", &value) == 1) {
 			if (Connection->Unknown_30(3, (int *)&value)) {
-				Unknown_74D990(0x17, "ok", 0);
+				Unknown_74D990(CHAT_TYPE_DEBUG, "ok", 0);
 				return(true);
 			}
 			return(false);
 		}
 		if (sscanf(text, "/latency set waggle = %u", &value) == 1) {
 			State_Blend_Time = value;
-			Unknown_74D990(0x17, "ok", 0);
+			Unknown_74D990(CHAT_TYPE_DEBUG, "ok", 0);
 			return(true);
 		}
 	}
@@ -2758,7 +2758,7 @@ bool SpaceClientClass::Unknown_747510(const char *text)
 				Connection->Send_Packet(&ActionPacketClass(AvatarID, 10, target->Get_Game_ID(), 0));
 				return(true);
 			}
-			Unknown_74D990(0x11, "Cannot invite - no target.", 0);
+			Unknown_74D990(CHAT_TYPE_ERROR_CONTEXT, "Cannot invite - no target.", 0);
 			return(true);
 		}
 		if (strcmp(text, "/group accept") == 0) {
@@ -2775,7 +2775,7 @@ bool SpaceClientClass::Unknown_747510(const char *text)
 				Connection->Send_Packet(&ActionPacketClass(AvatarID, 15, target->Get_Game_ID(), 0));
 				return(true);
 			}
-			Unknown_74D990(0x11, "Target required.", 0);
+			Unknown_74D990(CHAT_TYPE_ERROR_CONTEXT, "Target required.", 0);
 			return(true);
 		}
 		if (strcmp(text, "/group disband") == 0) {
@@ -2787,8 +2787,8 @@ bool SpaceClientClass::Unknown_747510(const char *text)
 			return(true);
 		}
 		if (strcmp(text, "/group help") == 0) {
-			Unknown_74D990(6, "Usage: /group [invite | accept | refuse | disband | kick | help]", 0);
-			Unknown_74D990(6, "For commands that need an object to act on, the target is used.", 0);
+			Unknown_74D990(CHAT_TYPE_TIP, "Usage: /group [invite | accept | refuse | disband | kick | help]", 0);
+			Unknown_74D990(CHAT_TYPE_TIP, "For commands that need an object to act on, the target is used.", 0);
 			return(true);
 		}
 	}
@@ -2889,7 +2889,7 @@ bool SpaceClientClass::Unknown_747FA0(const char *text)
 	if (strncmp(text, "/resetcolor", 11) == 0) {
 		Unknown13CC.Unknown_765BE0();
 		Unknown13CC.Unknown_765540();
-		Unknown_74D990(0x13, "All text colors have been reset to default values.", 0);
+		Unknown_74D990(CHAT_TYPE_ERROR_SYSTEM, "All text colors have been reset to default values.", 0);
 		return(true);
 	}
 	if (strncmp(text, "/setcolor", 9) == 0) {
@@ -2905,82 +2905,82 @@ bool SpaceClientClass::Unknown_747FA0(const char *text)
 			float blue = atof(blue_text);
 			if (stricmp(type, "context") == 0) {
 				Unknown13CC.Set_Color(0, Vector3(red, green, blue));
-				Unknown_74D990(0, "This is the new (In Context) color.", 1);
+				Unknown_74D990(CHAT_TYPE_CONTEXT, "This is the new (In Context) color.", 1);
 			} else if (stricmp(type, "ooc") == 0) {
 				Unknown13CC.Set_Color(1, Vector3(red, green, blue));
-				Unknown_74D990(1, "This is the new (Out of Context) color.", 1);
+				Unknown_74D990(CHAT_TYPE_OOC, "This is the new (Out of Context) color.", 1);
 			} else if (stricmp(type, "broadcast") == 0) {
 				Unknown13CC.Set_Color(2, Vector3(red, green, blue));
-				Unknown_74D990(2, "This is the new Broadcast message color.", 1);
+				Unknown_74D990(CHAT_TYPE_BROADCAST, "This is the new Broadcast message color.", 1);
 			} else if (stricmp(type, "tell") == 0 || stricmp(type, "reply") == 0) {
 				Unknown13CC.Set_Color(3, Vector3(red, green, blue));
-				Unknown_74D990(3, "This is the new tell & reply color.", 1);
+				Unknown_74D990(CHAT_TYPE_TELL, "This is the new tell & reply color.", 1);
 			} else if (stricmp(type, "group") == 0) {
 				Unknown13CC.Set_Color(4, Vector3(red, green, blue));
-				Unknown_74D990(4, "This is the new group messaging color.", 1);
+				Unknown_74D990(CHAT_TYPE_GROUP, "This is the new group messaging color.", 1);
 			} else if (stricmp(type, "npc") == 0) {
 				Unknown13CC.Set_Color(5, Vector3(red, green, blue));
-				Unknown_74D990(5, "This is the new (NPC) color.", 1);
+				Unknown_74D990(CHAT_TYPE_NPC, "This is the new (NPC) color.", 1);
 			} else if (stricmp(type, "tip") == 0) {
 				Unknown13CC.Set_Color(6, Vector3(red, green, blue));
-				Unknown_74D990(6, "This is the new (Tip) color.", 1);
+				Unknown_74D990(CHAT_TYPE_TIP, "This is the new (Tip) color.", 1);
 			} else if (stricmp(type, "local") == 0) {
 				Unknown13CC.Set_Color(7, Vector3(red, green, blue));
-				Unknown_74D990(7, "This is the new local messaging color.", 1);
+				Unknown_74D990(CHAT_TYPE_LOCAL, "This is the new local messaging color.", 1);
 			} else if (stricmp(type, "guild") == 0) {
 				Unknown13CC.Set_Color(8, Vector3(red, green, blue));
-				Unknown_74D990(8, "This is the new guild messaging color.", 1);
+				Unknown_74D990(CHAT_TYPE_GUILD, "This is the new guild messaging color.", 1);
 			} else if (stricmp(type, "general") == 0) {
 				Unknown13CC.Set_Color(9, Vector3(red, green, blue));
-				Unknown_74D990(9, "This is the new general channel messaging color.", 1);
+				Unknown_74D990(CHAT_TYPE_GENERAL_CHANNEL, "This is the new general channel messaging color.", 1);
 			} else if (stricmp(type, "ooc_channel") == 0) {
 				Unknown13CC.Set_Color(10, Vector3(red, green, blue));
-				Unknown_74D990(10, "This is the new ooc channel messaging color.", 1);
+				Unknown_74D990(CHAT_TYPE_OOC_CHANNEL, "This is the new ooc channel messaging color.", 1);
 			} else if (stricmp(type, "new_player") == 0) {
 				Unknown13CC.Set_Color(11, Vector3(red, green, blue));
-				Unknown_74D990(11, "This is the new player channel messaging color.", 1);
+				Unknown_74D990(CHAT_TYPE_NEWBIE_CHANNEL, "This is the new player channel messaging color.", 1);
 			} else if (stricmp(type, "market") == 0) {
 				Unknown13CC.Set_Color(12, Vector3(red, green, blue));
-				Unknown_74D990(12, "This is the new market channel messaging color.", 1);
+				Unknown_74D990(CHAT_TYPE_MARKET_CHANNEL, "This is the new market channel messaging color.", 1);
 			} else if (stricmp(type, "private") == 0) {
 				Unknown13CC.Set_Color(13, Vector3(red, green, blue));
-				Unknown_74D990(13, "This is the new private channel messaging color.", 1);
+				Unknown_74D990(CHAT_TYPE_PRIVATE_CHANNEL, "This is the new private channel messaging color.", 1);
 			} else if (stricmp(type, "race") == 0) {
 				Unknown13CC.Set_Color(14, Vector3(red, green, blue));
-				Unknown_74D990(14, "This is the new race channel messaging color.", 1);
+				Unknown_74D990(CHAT_TYPE_RACE_CHANNEL, "This is the new race channel messaging color.", 1);
 			} else if (stricmp(type, "class") == 0) {
 				Unknown13CC.Set_Color(15, Vector3(red, green, blue));
-				Unknown_74D990(15, "This is the new class channel messaging color.", 1);
+				Unknown_74D990(CHAT_TYPE_CLASS_CHANNEL, "This is the new class channel messaging color.", 1);
 			} else if (stricmp(type, "echo") == 0) {
 				Unknown13CC.Set_Color(16, Vector3(red, green, blue));
-				Unknown_74D990(16, "This is the new (Echo) color.", 1);
+				Unknown_74D990(CHAT_TYPE_ECHO, "This is the new (Echo) color.", 1);
 			} else if (stricmp(type, "error_context") == 0) {
 				Unknown13CC.Set_Color(17, Vector3(red, green, blue));
-				Unknown_74D990(17, "This is the new (In Context Error) color.", 1);
+				Unknown_74D990(CHAT_TYPE_ERROR_CONTEXT, "This is the new (In Context Error) color.", 1);
 			} else if (stricmp(type, "error_ooc") == 0) {
 				Unknown13CC.Set_Color(18, Vector3(red, green, blue));
-				Unknown_74D990(18, "This is the new (Out of Context Error) color.", 1);
+				Unknown_74D990(CHAT_TYPE_ERROR_OOC, "This is the new (Out of Context Error) color.", 1);
 			} else if (stricmp(type, "error_system") == 0) {
 				Unknown13CC.Set_Color(19, Vector3(red, green, blue));
-				Unknown_74D990(19, "This is the new (System Error) color.", 1);
+				Unknown_74D990(CHAT_TYPE_ERROR_SYSTEM, "This is the new (System Error) color.", 1);
 			} else if (stricmp(type, "combat") == 0) {
 				Unknown13CC.Set_Color(20, Vector3(red, green, blue));
-				Unknown_74D990(20, "This is the new combat messaging color.", 1);
+				Unknown_74D990(CHAT_TYPE_COMBAT, "This is the new combat messaging color.", 1);
 			} else if (stricmp(type, "warning") == 0) {
 				Unknown13CC.Set_Color(21, Vector3(red, green, blue));
-				Unknown_74D990(21, "This is the new warning color.", 1);
+				Unknown_74D990(CHAT_TYPE_WARNING, "This is the new warning color.", 1);
 			} else {
-				Unknown_74D990(6, "Invalid type specified. No text colors have changed.", 1);
-				Unknown_74D990(6, "Usage: /setcolor <type> <red> <green> <blue>", 0);
-				Unknown_74D990(6, "type = context, ooc, broadcast, tell, group, npc, tip, local, guild, general, ooc_channel, new_player, market, private, race, class, echo, error_context, error_ooc, error_system, combat, warning.", 0);
-				Unknown_74D990(6, "red, green & blue = numbers between 0.0 and 1.0.", 0);
+				Unknown_74D990(CHAT_TYPE_TIP, "Invalid type specified. No text colors have changed.", 1);
+				Unknown_74D990(CHAT_TYPE_TIP, "Usage: /setcolor <type> <red> <green> <blue>", 0);
+				Unknown_74D990(CHAT_TYPE_TIP, "type = context, ooc, broadcast, tell, group, npc, tip, local, guild, general, ooc_channel, new_player, market, private, race, class, echo, error_context, error_ooc, error_system, combat, warning.", 0);
+				Unknown_74D990(CHAT_TYPE_TIP, "red, green & blue = numbers between 0.0 and 1.0.", 0);
 			}
 			Unknown13CC.Unknown_765540();
 			return(true);
 		}
-		Unknown_74D990(6, "Usage: /setcolor <type> <red> <green> <blue>", 0);
-		Unknown_74D990(6, "type = context, ooc, broadcast, tell, group, npc, tip, local, guild, general, ooc_channel, new_player, market, private, race, class, echo, error_context, error_ooc, error_system, combat, warning.", 0);
-		Unknown_74D990(6, "red, green & blue = numbers between 0.0 to 1.0.", 0);
+		Unknown_74D990(CHAT_TYPE_TIP, "Usage: /setcolor <type> <red> <green> <blue>", 0);
+		Unknown_74D990(CHAT_TYPE_TIP, "type = context, ooc, broadcast, tell, group, npc, tip, local, guild, general, ooc_channel, new_player, market, private, race, class, echo, error_context, error_ooc, error_system, combat, warning.", 0);
+		Unknown_74D990(CHAT_TYPE_TIP, "red, green & blue = numbers between 0.0 to 1.0.", 0);
 		return(true);
 	}
 	if (strncmp(text, "/seecolor", 9) == 0) {
@@ -2988,58 +2988,58 @@ bool SpaceClientClass::Unknown_747FA0(const char *text)
 		strtok(buffer, " \t");
 		char *type = strtok(NULL, " \t");
 		if (type == NULL) {
-			Unknown_74D990(6, "Usage: /seecolor <type>", 0);
-			Unknown_74D990(6, "type = context, ooc, broadcast, tell, group, npc, tip, local, guild, general, ooc_channel, new_player, market, private, race, class, echo, error_context, error_ooc, error_system, combat, warning.", 0);
+			Unknown_74D990(CHAT_TYPE_TIP, "Usage: /seecolor <type>", 0);
+			Unknown_74D990(CHAT_TYPE_TIP, "type = context, ooc, broadcast, tell, group, npc, tip, local, guild, general, ooc_channel, new_player, market, private, race, class, echo, error_context, error_ooc, error_system, combat, warning.", 0);
 			return(true);
 		}
 		if (stricmp(type, "context") == 0) {
-			Unknown_74D990(0, "This is the current (In Context) color.", 1);
+			Unknown_74D990(CHAT_TYPE_CONTEXT, "This is the current (In Context) color.", 1);
 		} else if (stricmp(type, "ooc") == 0) {
-			Unknown_74D990(1, "This is the current (Out of Context) color.", 1);
+			Unknown_74D990(CHAT_TYPE_OOC, "This is the current (Out of Context) color.", 1);
 		} else if (stricmp(type, "broadcast") == 0) {
-			Unknown_74D990(2, "This is the current Broadcast message color.", 1);
+			Unknown_74D990(CHAT_TYPE_BROADCAST, "This is the current Broadcast message color.", 1);
 		} else if (stricmp(type, "tell") == 0 || stricmp(type, "reply") == 0) {
-			Unknown_74D990(3, "This is the current tell & reply color.", 1);
+			Unknown_74D990(CHAT_TYPE_TELL, "This is the current tell & reply color.", 1);
 		} else if (stricmp(type, "group") == 0) {
-			Unknown_74D990(4, "This is the current group messaging color.", 1);
+			Unknown_74D990(CHAT_TYPE_GROUP, "This is the current group messaging color.", 1);
 		} else if (stricmp(type, "npc") == 0) {
-			Unknown_74D990(5, "This is the current (NPC) color.", 1);
+			Unknown_74D990(CHAT_TYPE_NPC, "This is the current (NPC) color.", 1);
 		} else if (stricmp(type, "tip") == 0) {
-			Unknown_74D990(6, "This is the current (Tip) color.", 1);
+			Unknown_74D990(CHAT_TYPE_TIP, "This is the current (Tip) color.", 1);
 		} else if (stricmp(type, "local") == 0) {
-			Unknown_74D990(7, "This is the current local messaging color.", 1);
+			Unknown_74D990(CHAT_TYPE_LOCAL, "This is the current local messaging color.", 1);
 		} else if (stricmp(type, "guild") == 0) {
-			Unknown_74D990(8, "This is the current guild messaging color.", 1);
+			Unknown_74D990(CHAT_TYPE_GUILD, "This is the current guild messaging color.", 1);
 		} else if (stricmp(type, "general") == 0) {
-			Unknown_74D990(9, "This is the current general channel messaging color.", 1);
+			Unknown_74D990(CHAT_TYPE_GENERAL_CHANNEL, "This is the current general channel messaging color.", 1);
 		} else if (stricmp(type, "ooc_channel") == 0) {
-			Unknown_74D990(10, "This is the current ooc channel messaging color.", 1);
+			Unknown_74D990(CHAT_TYPE_OOC_CHANNEL, "This is the current ooc channel messaging color.", 1);
 		} else if (stricmp(type, "new_player") == 0) {
-			Unknown_74D990(11, "This is the current new player channel messaging color.", 1);
+			Unknown_74D990(CHAT_TYPE_NEWBIE_CHANNEL, "This is the current new player channel messaging color.", 1);
 		} else if (stricmp(type, "market") == 0) {
-			Unknown_74D990(12, "This is the current market channel messaging color.", 1);
+			Unknown_74D990(CHAT_TYPE_MARKET_CHANNEL, "This is the current market channel messaging color.", 1);
 		} else if (stricmp(type, "private") == 0) {
-			Unknown_74D990(13, "This is the current private channel messaging color.", 1);
+			Unknown_74D990(CHAT_TYPE_PRIVATE_CHANNEL, "This is the current private channel messaging color.", 1);
 		} else if (stricmp(type, "race") == 0) {
-			Unknown_74D990(14, "This is the current race channelmessaging color.", 1);
+			Unknown_74D990(CHAT_TYPE_RACE_CHANNEL, "This is the current race channelmessaging color.", 1);
 		} else if (stricmp(type, "class") == 0) {
-			Unknown_74D990(15, "This is the current class channel messaging color.", 1);
+			Unknown_74D990(CHAT_TYPE_CLASS_CHANNEL, "This is the current class channel messaging color.", 1);
 		} else if (stricmp(type, "echo") == 0) {
-			Unknown_74D990(16, "This is the current (Echo) color.", 1);
+			Unknown_74D990(CHAT_TYPE_ECHO, "This is the current (Echo) color.", 1);
 		} else if (stricmp(type, "error_context") == 0) {
-			Unknown_74D990(17, "This is the current (In Context Error) color.", 1);
+			Unknown_74D990(CHAT_TYPE_ERROR_CONTEXT, "This is the current (In Context Error) color.", 1);
 		} else if (stricmp(type, "error_ooc") == 0) {
-			Unknown_74D990(18, "This is the current (Out of Context Error) color.", 1);
+			Unknown_74D990(CHAT_TYPE_ERROR_OOC, "This is the current (Out of Context Error) color.", 1);
 		} else if (stricmp(type, "error_system") == 0) {
-			Unknown_74D990(19, "This is the current (System Error) color.", 1);
+			Unknown_74D990(CHAT_TYPE_ERROR_SYSTEM, "This is the current (System Error) color.", 1);
 		} else if (stricmp(type, "combat") == 0) {
-			Unknown_74D990(20, "This is the current combat messaging color.", 1);
+			Unknown_74D990(CHAT_TYPE_COMBAT, "This is the current combat messaging color.", 1);
 		} else if (stricmp(type, "warning") == 0) {
-			Unknown_74D990(21, "This is the current warning color.", 1);
+			Unknown_74D990(CHAT_TYPE_WARNING, "This is the current warning color.", 1);
 		} else {
-			Unknown_74D990(6, "Invalid type specified.", 1);
-			Unknown_74D990(6, "Usage: /seecolor <type>", 0);
-			Unknown_74D990(6, "type = context, ooc, broadcast, tell, group, npc, tip, local, guild, general, ooc_channel, new_player, market, private, race, class, echo, error_context, error_ooc, error_system, combat, warning.", 0);
+			Unknown_74D990(CHAT_TYPE_TIP, "Invalid type specified.", 1);
+			Unknown_74D990(CHAT_TYPE_TIP, "Usage: /seecolor <type>", 0);
+			Unknown_74D990(CHAT_TYPE_TIP, "type = context, ooc, broadcast, tell, group, npc, tip, local, guild, general, ooc_channel, new_player, market, private, race, class, echo, error_context, error_ooc, error_system, combat, warning.", 0);
 		}
 		return(true);
 	}
@@ -3050,7 +3050,7 @@ bool SpaceClientClass::Unknown_747FA0(const char *text)
 bool SpaceClientClass::Unknown_749020(const char *text)
 {
 	if (strncmp(text, "/resethud", 9) == 0) {
-		Unknown_74D990(1, "Hud option values have been reset.", 0);
+		Unknown_74D990(CHAT_TYPE_OOC, "Hud option values have been reset.", 0);
 		OptionManagerClass::Instance->Find_Float("Gutter_Icon_Min_Distance")->Value = 1000.0f;
 		OptionManagerClass::Instance->Find_Float("Gutter_Icon_Max_Distance")->Value = 6000.0f;
 		OptionManagerClass::Instance->Find_Float("Gutter_Icon_Min_Scale")->Value = 0.5f;
@@ -3079,7 +3079,7 @@ bool SpaceClientClass::Unknown_749020(const char *text)
 					Print(0x13, "Current HUD minscale value is %0.2f.", min_scale);
 					return(true);
 				}
-				Unknown_74D990(0x13, "Invalid type specified.", 1);
+				Unknown_74D990(CHAT_TYPE_ERROR_SYSTEM, "Invalid type specified.", 1);
 			} else {
 				float value = atof(value_text);
 				if (stricmp(type, "closedist") == 0) {
@@ -3092,7 +3092,7 @@ bool SpaceClientClass::Unknown_749020(const char *text)
 						OptionManagerClass::Instance->Find_Float("Gutter_Icon_Min_Distance")->Value = value;
 						return(true);
 					}
-					Unknown_74D990(0x13, "closedist value out of range.", 1);
+					Unknown_74D990(CHAT_TYPE_ERROR_SYSTEM, "closedist value out of range.", 1);
 				} else if (stricmp(type, "fardist") == 0) {
 					if (value >= 100.0f && value <= 20000.0f) {
 						if (value <= close_dist) {
@@ -3103,23 +3103,23 @@ bool SpaceClientClass::Unknown_749020(const char *text)
 						OptionManagerClass::Instance->Find_Float("Gutter_Icon_Max_Distance")->Value = value;
 						return(true);
 					}
-					Unknown_74D990(0x13, "fardist value out of range.", 1);
+					Unknown_74D990(CHAT_TYPE_ERROR_SYSTEM, "fardist value out of range.", 1);
 				} else if (stricmp(type, "minscale") == 0) {
 					if (value >= 0.25f && value <= 1.0f) {
 						Print(0x13, "HUD minscale value is now set at %0.2f", value);
 						OptionManagerClass::Instance->Find_Float("Gutter_Icon_Min_Scale")->Value = value;
 						return(true);
 					}
-					Unknown_74D990(0x13, "minscale value out of range.", 1);
+					Unknown_74D990(CHAT_TYPE_ERROR_SYSTEM, "minscale value out of range.", 1);
 				} else {
-					Unknown_74D990(0x13, "Invalid type specified.", 1);
+					Unknown_74D990(CHAT_TYPE_ERROR_SYSTEM, "Invalid type specified.", 1);
 				}
 			}
 		}
-		Unknown_74D990(6, "Usage: /sethud <type> <value>", 0);
-		Unknown_74D990(6, "type = closedist, fardist, minscale", 0);
-		Unknown_74D990(6, "value = between 100 & 20000 for closedist, fardist", 0);
-		Unknown_74D990(6, "value = between 0.25 & 1.0 for minscale", 0);
+		Unknown_74D990(CHAT_TYPE_TIP, "Usage: /sethud <type> <value>", 0);
+		Unknown_74D990(CHAT_TYPE_TIP, "type = closedist, fardist, minscale", 0);
+		Unknown_74D990(CHAT_TYPE_TIP, "value = between 100 & 20000 for closedist, fardist", 0);
+		Unknown_74D990(CHAT_TYPE_TIP, "value = between 0.25 & 1.0 for minscale", 0);
 		return(true);
 	}
 	return(false);
@@ -3259,17 +3259,17 @@ bool SpaceClientClass::Unknown_749590(const char *text)
 	Safe_Strncpy(buffer, 512, text);
 	if ((int)strlen(buffer) <= skip) {
 		if (skip == 6) {
-			Unknown_74D990(6, "Usage: /tell <player> <message>.", 0);
+			Unknown_74D990(CHAT_TYPE_TIP, "Usage: /tell <player> <message>.", 0);
 		} else {
-			Unknown_74D990(6, "Usage: /t <player> <message>.", 0);
+			Unknown_74D990(CHAT_TYPE_TIP, "Usage: /t <player> <message>.", 0);
 		}
 		return(true);
 	}
 	std::vector<std::string> words;
 	Unknown_740050(buffer + skip, " ", 2, words);
 	if (words.size() != 2) {
-		if (skip == 6) Unknown_74D990(6, "Usage: /tell <player> <message>.", 0);
-		else Unknown_74D990(6, "Usage: /t <player> <message>.", 0);
+		if (skip == 6) Unknown_74D990(CHAT_TYPE_TIP, "Usage: /tell <player> <message>.", 0);
+		else Unknown_74D990(CHAT_TYPE_TIP, "Usage: /t <player> <message>.", 0);
 		return(true);
 	}
 	std::string name = Unknown_73FEF0(words[0].c_str());
@@ -3308,7 +3308,7 @@ bool SpaceClientClass::Unknown_749A70(const char *text)
 	Safe_Strncpy(buffer, 512, text);
 	if ((int)strlen(buffer) > skip) {
 		if (strcmp(ChatPanel->Unknown1D8.c_str(), "") == 0) {
-			Unknown_74D990(0x11, "Unable to reply - nothing to reply to.", 0);
+			Unknown_74D990(CHAT_TYPE_ERROR_CONTEXT, "Unable to reply - nothing to reply to.", 0);
 			return(true);
 		}
 		AvatarClass *avatar = Unknown_Player_Avatar(this, Get_Avatar_ID());
@@ -3385,13 +3385,13 @@ bool SpaceClientClass::Unknown_749ED0(const char *text)
 	}
 	if (valid) {
 		if (channel.length() == 0) {
-			Unknown_74D990(0x11, "Not monitoring that channel.", 0);
+			Unknown_74D990(CHAT_TYPE_ERROR_CONTEXT, "Not monitoring that channel.", 0);
 			monitoring = false;
 		}
 	} else if (strncmp(text, "/rad", 4) == 0 && (text[4] == '\0' || text[4] == ' ')) {
 		channel = ChatPanel->Unknown_5682C0();
 		if (channel.length() == 0) {
-			Unknown_74D990(0x11, "Not monitoring a private channel.", 0);
+			Unknown_74D990(CHAT_TYPE_ERROR_CONTEXT, "Not monitoring a private channel.", 0);
 			monitoring = false;
 		}
 		valid = true;
@@ -3406,12 +3406,12 @@ invalid:
 	std::vector<std::string> words;
 	Unknown_740050(buffer, " ", 2, words);
 	if (words.size() != 2) {
-		Unknown_74D990(0x11, "No message to send.", 0);
+		Unknown_74D990(CHAT_TYPE_ERROR_CONTEXT, "No message to send.", 0);
 		return(true);
 	}
 	std::string message = Unknown_73FEF0(words[1].c_str());
 	if (message.length() == 0) {
-		Unknown_74D990(0x11, "No message to send.", 0);
+		Unknown_74D990(CHAT_TYPE_ERROR_CONTEXT, "No message to send.", 0);
 		return(true);
 	}
 	ClientChatRequestPacketClass packet(0, Get_Unknown1138());
@@ -3467,11 +3467,11 @@ bool SpaceClientClass::Handle_Command(const char *text)
 		if (Unknown14EC != 1) {
 			Unknown14EC = 1;
 			Unknown05 = true;
-			Unknown_74D990(0x17, "FPS reporting enabled.", 0);
+			Unknown_74D990(CHAT_TYPE_DEBUG, "FPS reporting enabled.", 0);
 		} else {
 			Unknown14EC = 0;
 			Unknown05 = false;
-			Unknown_74D990(0x17, "FPS reporting disabled.", 0);
+			Unknown_74D990(CHAT_TYPE_DEBUG, "FPS reporting disabled.", 0);
 		}
 		return(true);
 	}
@@ -3517,9 +3517,9 @@ bool SpaceClientClass::Handle_Command(const char *text)
 			bool &decorations = ((bool *)land)[0x192];	// LandClass's DecorationsEnabled (protected)  // NAME 2 builder
 			decorations = !decorations;
 			if (decorations) {
-				Unknown_74D990(0x17, "Decoration rendering is on.", 0);
+				Unknown_74D990(CHAT_TYPE_DEBUG, "Decoration rendering is on.", 0);
 			} else {
-				Unknown_74D990(0x17, "Decoration rendering is off.", 0);
+				Unknown_74D990(CHAT_TYPE_DEBUG, "Decoration rendering is off.", 0);
 			}
 		}
 		return(true);
@@ -3528,7 +3528,7 @@ bool SpaceClientClass::Handle_Command(const char *text)
 		BoolOptionStruct *option = OptionManagerClass::Instance->Find_Bool("Show_Self_Name");	// NAME 2 builder
 		if (option) {
 			option->Set_Value(true);
-			Unknown_74D990(0x17, "Your own avatar name tag will now be displayed.", 0);
+			Unknown_74D990(CHAT_TYPE_DEBUG, "Your own avatar name tag will now be displayed.", 0);
 		}
 		return(true);
 	}
@@ -3536,7 +3536,7 @@ bool SpaceClientClass::Handle_Command(const char *text)
 		BoolOptionStruct *option = OptionManagerClass::Instance->Find_Bool("Show_Self_Name");	// NAME 2 builder
 		if (option) {
 			option->Set_Value(false);
-			Unknown_74D990(0x17, "Your own avatar name tag will now be hidden.", 0);
+			Unknown_74D990(CHAT_TYPE_DEBUG, "Your own avatar name tag will now be hidden.", 0);
 		}
 		return(true);
 	}
@@ -3544,11 +3544,11 @@ bool SpaceClientClass::Handle_Command(const char *text)
 	if (Unknown_749020(text)) return(true);
 	if (Unknown_749590(text)) return(true); if (Unknown_749A70(text)) return(true); if (Unknown_749ED0(text)) return(true);
 	if (text[0] == '/' && text[1] == 'g' && text[2] == ' ') {
-		Connection->Send_Packet(&ClientChatPacketClass(Get_Avatar_ID(), (char *)text + 3, 1, NULL));
+		Connection->Send_Packet(&ClientChatPacketClass(Get_Avatar_ID(), (char *)text + 3, CLIENT_CHAT_TO_GROUP, NULL));
 		return(true);
 	}
 	if (strnicmp(text, "/gu ", 4) == 0) {
-		Connection->Send_Packet(&ClientChatPacketClass(Get_Avatar_ID(), (char *)text + 4, 2, NULL));
+		Connection->Send_Packet(&ClientChatPacketClass(Get_Avatar_ID(), (char *)text + 4, CLIENT_CHAT_TO_GUILD, NULL));
 		return(true);
 	}
 	ClientObjectClass *ship;	// NAME 2 builder
@@ -3560,17 +3560,17 @@ bool SpaceClientClass::Handle_Command(const char *text)
 			radar->ShowObjectNames = !radar->ShowObjectNames;
 			if (radar->ShowObjectNames) {
 				Unknown_BE5F20 = this;
-				Unknown_74D990(0x17, "Showing of objects under mouse.", 0);
+				Unknown_74D990(CHAT_TYPE_DEBUG, "Showing of objects under mouse.", 0);
 			} else {
 				Unknown_BE5F20 = NULL;
-				Unknown_74D990(0x17, "No longer showing name of objects under mouse.", 0);
+				Unknown_74D990(CHAT_TYPE_DEBUG, "No longer showing name of objects under mouse.", 0);
 			}
 			return(true);
 		}
 	}
 	if (strcmp(text, "/texture_flush") == 0) {
 		WW3D::_Invalidate_Textures();
-		Unknown_74D990(0, "TEXTURES FLUSHED", 0);
+		Unknown_74D990(CHAT_TYPE_CONTEXT, "TEXTURES FLUSHED", 0);
 		return(true);
 	}
 	return(ClientClass::Handle_Command(text));
@@ -4061,15 +4061,15 @@ void SpaceClientClass::Unknown_74BB50(int type)	// NAME 1 neutral: a placeholder
 	if (Unknown138C) {
 		switch (type) {
 			case 1:
-				Unknown_74D990(0x13, "Logging off to desktop.", 0);
+				Unknown_74D990(CHAT_TYPE_ERROR_SYSTEM, "Logging off to desktop.", 0);
 				break;
 
 			case 2:
-				Unknown_74D990(0x13, "Logging off to login screen.", 0);
+				Unknown_74D990(CHAT_TYPE_ERROR_SYSTEM, "Logging off to login screen.", 0);
 				break;
 
 			case 3:
-				Unknown_74D990(0x13, "Logging off to character selection.", 0);
+				Unknown_74D990(CHAT_TYPE_ERROR_SYSTEM, "Logging off to character selection.", 0);
 				break;
 		}
 	}
@@ -4585,31 +4585,31 @@ void SpaceClientClass::Unknown_74D990(int color, char *text, int a)
 {
 	if (!text || !*text) return;
 	switch (color) {
-		case 17: if (OptionManagerClass::Instance->Get_Bool("Chat_Errors_IC")) SoundLibrary::Play_2D_Sound("Text_Error", 2); break;
-		case 19: if (OptionManagerClass::Instance->Get_Bool("Chat_Errors_System")) SoundLibrary::Play_2D_Sound("Text_Error", 2); break;
-		case 21: if (!OptionManagerClass::Instance->Get_Bool("Chat_Warnings")) SoundLibrary::Play_2D_Sound("Text_Warning", 2); break;
+		case CHAT_TYPE_ERROR_CONTEXT: if (OptionManagerClass::Instance->Get_Bool("Chat_Errors_IC")) SoundLibrary::Play_2D_Sound("Text_Error", 2); break;
+		case CHAT_TYPE_ERROR_SYSTEM: if (OptionManagerClass::Instance->Get_Bool("Chat_Errors_System")) SoundLibrary::Play_2D_Sound("Text_Error", 2); break;
+		case CHAT_TYPE_WARNING: if (!OptionManagerClass::Instance->Get_Bool("Chat_Warnings")) SoundLibrary::Play_2D_Sound("Text_Warning", 2); break;
 	}
 	ChatPanelInterface *chatpanel = ChatPanel.Peek();
 	FAIL_IF(!chatpanel) return;
 	std::string line("");
-	if (color == 0 || color == 17) {
+	if (color == CHAT_TYPE_CONTEXT || color == CHAT_TYPE_ERROR_CONTEXT) {
 		if (!(char)a) line = "COMPUTER: ";
-	} else if (color == 6) {
+	} else if (color == CHAT_TYPE_TIP) {
 		if (!(char)a) line = "TIP: ";
 		if (LineDisplay) LineDisplay->Add_Line_3(text, 3000, "MessageLine");
-	} else if (color == 21) {
+	} else if (color == CHAT_TYPE_WARNING) {
 		if (!(char)a) line = "WARNING: ";
 		if (LineDisplay) LineDisplay->Add_Line_3(text, 3000, "MessageLine");
-	} else if (color == 19) {
+	} else if (color == CHAT_TYPE_ERROR_SYSTEM) {
 		if (!(char)a) line = "SYSTEM: ";
-	} else if (color == 20) {
+	} else if (color == CHAT_TYPE_COMBAT) {
 		if (!(char)a) line = "OUTDATED MESSAGE TYPE: ";
-	} else if (color == 1) {
+	} else if (color == CHAT_TYPE_OOC) {
 		if (!(char)a) line = "OUTDATED MESSAGE TYPE: ";
-	} else if (color == 18) {
+	} else if (color == CHAT_TYPE_ERROR_OOC) {
 		if (!(char)a) line = "OUTDATED MESSAGE TYPE: ";
-	} else if (color == 3) {
-	} else if (color == 22) {
+	} else if (color == CHAT_TYPE_TELL) {
+	} else if (color == CHAT_TYPE_ATTENTION) {
 		if (LineDisplay) LineDisplay->Add_Line_3(text, 0, "QuickLine");
 		return;
 	}

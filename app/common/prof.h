@@ -24,6 +24,7 @@ enum ProfessionType	// NAME 3 agree qwen+sonnet: the client's Type_Name 'Profess
 	PROFESSION_EXPLORER,	// NAME 2 builder: 'Explorer' of 0xBB05E8
 	PROFESSION_OTHER	// NAME 2 builder: 'Other' of 0xBB05E8
 };
+#define MAX_PLAYER_PROFESSIONS	3	// NAME 5 assert: 'prof >= MAX_PLAYER_PROFESSIONS' (ui_groupfind.cpp, chartemplate.cpp)
 enum ProfessionBitFieldType {};	// NAME 2 builder: the client's Type_Name 'ProfessionBitFieldType'
 
 const char *Type_Name(ProfessionType value);								// 0x848CA0

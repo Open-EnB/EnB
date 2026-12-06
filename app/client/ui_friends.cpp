@@ -721,7 +721,7 @@ void FriendsInterface::Chat_With_Selected()
 	FriendsInfoClass *friend_info = PlayersInfo[Selection];
 	FAIL_IF(!friend_info) return;
 	if (strcmp(friend_info->Location.c_str(), "offline") == 0) {
-		sclient->Unknown_74D990(0x11, "Friend not online.", 0);
+		sclient->Unknown_74D990(CHAT_TYPE_ERROR_CONTEXT, "Friend not online.", 0);
 		return;
 	}
 	cpanel->Unknown_5658B0(friend_info->Name.c_str());

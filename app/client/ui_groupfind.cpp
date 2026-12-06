@@ -21,6 +21,8 @@
 #include "..\shared\g_assert.h"
 #include "..\..\wwlib\nstrdup.h"
 #include "..\shared\auth_product.h"
+#include "..\common\race.h"	// NUMBER_PLAYER_RACES
+#include "..\common\prof.h"	// MAX_PLAYER_PROFESSIONS
 
 
 
@@ -32,8 +34,6 @@
 
 
 
-#define NUMBER_PLAYER_RACES		3	// NAME 2 builder: the FAIL_IF 'race >= NUMBER_PLAYER_RACES' (compares with 3)
-#define MAX_PLAYER_PROFESSIONS	3	// NAME 2 builder: the FAIL_IF 'prof >= MAX_PLAYER_PROFESSIONS' (compares with 3)
 
 // The buttons' models and tooltips (0xB7FB40)
 static const char *Unknown_B7FB40[] = { "exit", "name", "rc", "level", NULL };	// NAME 1: neutral (D10)

@@ -473,9 +473,9 @@ void GalaxyMapPIPClass::Unknown_24(bool modified)
 		return;
 	}
 	if (map->Toggle_Show_All(Client)) {
-		Client->As_Space_Client()->Unknown_74D990(0, "Galaxymap PIP will now show the whole galaxy.", 0);
+		Client->As_Space_Client()->Unknown_74D990(CHAT_TYPE_CONTEXT, "Galaxymap PIP will now show the whole galaxy.", 0);
 	} else {
-		Client->As_Space_Client()->Unknown_74D990(0, "Galaxymap PIP will now show only areas that you have explored.", 0);
+		Client->As_Space_Client()->Unknown_74D990(CHAT_TYPE_CONTEXT, "Galaxymap PIP will now show only areas that you have explored.", 0);
 	}
 }
 

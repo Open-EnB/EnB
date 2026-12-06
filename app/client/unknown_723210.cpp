@@ -230,14 +230,14 @@ bool MoveActionClass::Execute(SpaceClientClass *client)
 	Time = RandomClass()(8000, 10000) + client->CurrentTime;
 	int move = (rand() % 12) - 1;
 	if (move == -1) {
-		client->Send_Packet(&MovementPacketClass(client->Get_Avatar_ID(), 1));
+		client->Send_Packet(&MovementPacketClass(client->Get_Avatar_ID(), MOVE_TYPE_BACKWARD));
 		client->Unknown_745E40(-1, false);
 	} else if (move == 0) {
 		return(true);
 	} else if (move == 1) {
 		return(true);
 	} else {
-		client->Send_Packet(&MovementPacketClass(client->Get_Avatar_ID(), 0));
+		client->Send_Packet(&MovementPacketClass(client->Get_Avatar_ID(), MOVE_TYPE_FORWARD));
 		client->Unknown_745E40(1, false);
 	}
 	return(true);

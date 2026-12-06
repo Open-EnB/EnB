@@ -1359,7 +1359,7 @@ bool SetClientTimePacketClass::Process_Packet(void *instance)
 	if (debug) {
 		char buffer[256];
 		sprintf(buffer, "rtt = %u  correction = %d", rtt.Get(), sclient->ServerTimeOffset.Get());
-		sclient->Unknown_74D990(0x17, buffer, 0);
+		sclient->Unknown_74D990(CHAT_TYPE_DEBUG, buffer, 0);
 	}
 	return(true);
 }
@@ -2147,12 +2147,12 @@ bool NoteContentPacketClass::Process_Packet(void *instance)
 	sclient->Print(6, "From: %s", Unknown10);
 	_snprintf(sent, sizeof(sent), "Sent: %s", ctime((time_t *)&Unknown0C));
 	sent[strlen(sent) - 1] = 0;
-	sclient->Unknown_74D990(6, sent, 0);
+	sclient->Unknown_74D990(CHAT_TYPE_TIP, sent, 0);
 	Wstring line;
 	Wstring text(Unknown54);
 	int pos = text.getToken(0, "\r\n", line);
 	while (pos != -1) {
-		sclient->Unknown_74D990(6, line.get(), 0);
+		sclient->Unknown_74D990(CHAT_TYPE_TIP, line.get(), 0);
 		pos = text.getToken(pos, "\r\n", line);
 	}
 	return(true);
@@ -2403,9 +2403,9 @@ bool NoteListPacketClass::Process_Packet(void *instance)
 		char buffer[128];
 		_snprintf(buffer, sizeof(buffer), "%3d : %s : %s", it->Unknown00, it->Unknown08, ctime((time_t *)&it->Unknown04));
 		buffer[strlen(buffer) - 1] = 0;
-		sclient->Unknown_74D990(6, buffer, 0);
+		sclient->Unknown_74D990(CHAT_TYPE_TIP, buffer, 0);
 	}
-	sclient->Unknown_74D990(6, "Usage: /mail read X or /mail delete X", 0);
+	sclient->Unknown_74D990(CHAT_TYPE_TIP, "Usage: /mail read X or /mail delete X", 0);
 	return(true);
 }
 
@@ -2525,26 +2525,26 @@ bool ClientChatEventPacketClass::Process_Packet(void *instance)
 	switch (Unknown0C) {
 		case 1:
 			_snprintf(buffer, sizeof(buffer), "%s logged in.", Unknown24.c_str());
-			sclient->Unknown_74D990(0, buffer, 0);
+			sclient->Unknown_74D990(CHAT_TYPE_CONTEXT, buffer, 0);
 			return(true);
 		case 2:
 			_snprintf(buffer, sizeof(buffer), "%s logged out.", from);
-			sclient->Unknown_74D990(0, buffer, 0);
+			sclient->Unknown_74D990(CHAT_TYPE_CONTEXT, buffer, 0);
 			return(true);
 		case 11:
 			_snprintf(buffer, sizeof(buffer), "%s removed channel %s.", from, chan);
 			break;
 		case 3:
 			if (!strnicmp(chan, "Sector", 6)) {
-				sclient->Unknown_74D990(2, (char *)text, 0);
+				sclient->Unknown_74D990(CHAT_TYPE_BROADCAST, (char *)text, 0);
 				sclient->Unknown_750F70(name, 2);
 			} else if (!strnicmp(chan, "Group", 5)) {
 				_snprintf(buffer, sizeof(buffer), "[%s] %s: %s", chan, from, text);
-				sclient->Unknown_74D990(4, buffer, 0);
+				sclient->Unknown_74D990(CHAT_TYPE_GROUP, buffer, 0);
 				sclient->Unknown_750F70(name, 4);
 			} else if (!strnicmp(chan, "Guild", 5)) {
 				_snprintf(buffer, sizeof(buffer), "[%s] %s: %s", chan, from, text);
-				sclient->Unknown_74D990(8, buffer, 0);
+				sclient->Unknown_74D990(CHAT_TYPE_GUILD, buffer, 0);
 				sclient->Unknown_750F70(name, 8);
 			} else {
 				_snprintf(buffer, sizeof(buffer), "[%s] %s: %s", chan, from, text);
@@ -2567,7 +2567,7 @@ bool ClientChatEventPacketClass::Process_Packet(void *instance)
 			}
 			return(true);
 		case 5:
-			sclient->Unknown_74D990(7, (char *)text, 0);
+			sclient->Unknown_74D990(CHAT_TYPE_LOCAL, (char *)text, 0);
 			sclient->Unknown_750F70(name, 7);
 			return(true);
 		case 4:
@@ -2588,7 +2588,7 @@ bool ClientChatEventPacketClass::Process_Packet(void *instance)
 					panel->Unknown_565D80(Unknown14.c_str());
 					_snprintf(buffer, sizeof(buffer), "%s (private): %s", from, Unknown54.c_str());
 				}
-				sclient->Unknown_74D990(3, buffer, 0);
+				sclient->Unknown_74D990(CHAT_TYPE_TELL, buffer, 0);
 				sclient->Unknown_750F70(name, 3);
 				SoundLibrary::Play_2D_Sound("private_message_beep", 2);
 				if (sclient->ChatPanel) {
@@ -2634,36 +2634,36 @@ bool ClientChatEventPacketClass::Process_Packet(void *instance)
 				d8->Unknown_5DA780(Get_Unknown54());
 			}
 			_snprintf(buffer, sizeof(buffer), "%s is now ignoring %s.", from, Unknown54.c_str());
-			sclient->Unknown_74D990(0, buffer, 0);
+			sclient->Unknown_74D990(CHAT_TYPE_CONTEXT, buffer, 0);
 			return(true);
 		case 20:
 			if (d8) {
 				d8->Remove_Player(Get_Unknown54());
 			}
 			_snprintf(buffer, sizeof(buffer), "%s is no longer ignoring %s.", from, text);
-			sclient->Unknown_74D990(0, buffer, 0);
+			sclient->Unknown_74D990(CHAT_TYPE_CONTEXT, buffer, 0);
 			return(true);
 		case 21:
 			if (dc) {
 				dc->Add_Friend(Get_Unknown54(), Get_Unknown64());
 			}
 			_snprintf(buffer, sizeof(buffer), "%s is now friends with %s.", from, text);
-			sclient->Unknown_74D990(0, buffer, 0);
+			sclient->Unknown_74D990(CHAT_TYPE_CONTEXT, buffer, 0);
 			return(true);
 		case 22:
 			if (dc) {
 				dc->Remove_Player(Get_Unknown54());
 			}
 			_snprintf(buffer, sizeof(buffer), "%s is no longer friends with %s.", Unknown24.c_str(), text);
-			sclient->Unknown_74D990(0, buffer, 0);
+			sclient->Unknown_74D990(CHAT_TYPE_CONTEXT, buffer, 0);
 			return(true);
 		case 27:
 			_snprintf(buffer, sizeof(buffer), "%s has been gagged by GM %s.", text, name);
-			sclient->Unknown_74D990(0, buffer, 0);
+			sclient->Unknown_74D990(CHAT_TYPE_CONTEXT, buffer, 0);
 			return(true);
 		case 28:
 			_snprintf(buffer, sizeof(buffer), "GM %s has removed the gag on %s.", name, text);
-			sclient->Unknown_74D990(0, buffer, 0);
+			sclient->Unknown_74D990(CHAT_TYPE_CONTEXT, buffer, 0);
 			return(true);
 		case 12:
 			_snprintf(buffer, sizeof(buffer), "[%s] %s invited %s.", chan, from, text);
@@ -2725,30 +2725,30 @@ bool ClientChatEventPacketClass::Process_Packet(void *instance)
 			break;
 		case 25:
 			_snprintf(buffer, sizeof(buffer), "Only members of your Friends List may see if you are online.");
-			sclient->Unknown_74D990(19, buffer, 0);
+			sclient->Unknown_74D990(CHAT_TYPE_ERROR_SYSTEM, buffer, 0);
 			return(true);
 		case 26:
 			_snprintf(buffer, sizeof(buffer), "All players may see you on their Friends List.");
-			sclient->Unknown_74D990(19, buffer, 0);
+			sclient->Unknown_74D990(CHAT_TYPE_ERROR_SYSTEM, buffer, 0);
 			return(true);
 		default:
 			return(true);
 	}
 	if (buffer[0]) {
 		if (!stricmp(chan, "General")) {
-			sclient->Unknown_74D990(9, buffer, 0);
+			sclient->Unknown_74D990(CHAT_TYPE_GENERAL_CHANNEL, buffer, 0);
 		} else if (!stricmp(chan, "Out of Context")) {
-			sclient->Unknown_74D990(10, buffer, 0);
+			sclient->Unknown_74D990(CHAT_TYPE_OOC_CHANNEL, buffer, 0);
 		} else if (!stricmp(chan, "Market")) {
-			sclient->Unknown_74D990(12, buffer, 0);
+			sclient->Unknown_74D990(CHAT_TYPE_MARKET_CHANNEL, buffer, 0);
 		} else if (!stricmp(chan, "New Players")) {
-			sclient->Unknown_74D990(11, buffer, 0);
+			sclient->Unknown_74D990(CHAT_TYPE_NEWBIE_CHANNEL, buffer, 0);
 		} else if (atoi(chan) > 0) {
-			sclient->Unknown_74D990(13, buffer, 0);
+			sclient->Unknown_74D990(CHAT_TYPE_PRIVATE_CHANNEL, buffer, 0);
 		} else if (!stricmp(chan, "Terran") || !stricmp(chan, "Jenquai") || !stricmp(chan, "Progen")) {
-			sclient->Unknown_74D990(14, buffer, 0);
+			sclient->Unknown_74D990(CHAT_TYPE_RACE_CHANNEL, buffer, 0);
 		} else {
-			sclient->Unknown_74D990(15, buffer, 0);
+			sclient->Unknown_74D990(CHAT_TYPE_CLASS_CHANNEL, buffer, 0);
 		}
 	}
 	return(true);
@@ -2869,18 +2869,18 @@ bool ClientChatListPacketClass::Process_Packet(void *instance)
 			goto done;
 	}
 	switch (Unknown0C) {
-		case 0: sclient->Unknown_74D990(0x17, "Friends:", 0); break;
-		case 1: sclient->Unknown_74D990(0x17, "Ignored:", 0); break;
+		case 0: sclient->Unknown_74D990(CHAT_TYPE_DEBUG, "Friends:", 0); break;
+		case 1: sclient->Unknown_74D990(CHAT_TYPE_DEBUG, "Ignored:", 0); break;
 		case 2: sclient->Print(0x17, "Members of channel %s:", Unknown10.c_str()); break;
-		case 3: sclient->Unknown_74D990(0x17, "Active channels:", 0); break;
-		case 4: sclient->Unknown_74D990(0x17, "Current channels:", 0); break;
+		case 3: sclient->Unknown_74D990(CHAT_TYPE_DEBUG, "Active channels:", 0); break;
+		case 4: sclient->Unknown_74D990(CHAT_TYPE_DEBUG, "Current channels:", 0); break;
 	}
 	{ std::vector<std::string> &names = Unknown20; if (names.size() != 0) {
 		for (std::vector<std::string>::iterator it = names.begin(); it != names.end(); it++) {
-			sclient->Unknown_74D990(0x17, (char *)it->c_str(), 0);
+			sclient->Unknown_74D990(CHAT_TYPE_DEBUG, (char *)it->c_str(), 0);
 		}
 	} else {
-		sclient->Unknown_74D990(0x17, "<none>", 0);
+		sclient->Unknown_74D990(CHAT_TYPE_DEBUG, "<none>", 0);
 	} }
 done:	return(true);
 }
@@ -3032,7 +3032,7 @@ bool ClientChatErrorPacketClass::Process_Packet(void *instance)
 			default: _snprintf(buffer, sizeof(buffer), "ERROR: error handling unknown request %d (%s)", Unknown10, error); break;
 		}
 		if (buffer[0]) {
-			sclient->Unknown_74D990(0x13, buffer, 0);
+			sclient->Unknown_74D990(CHAT_TYPE_ERROR_SYSTEM, buffer, 0);
 		}
 	} else {
 		switch (Unknown10) {
@@ -3046,7 +3046,7 @@ bool ClientChatErrorPacketClass::Process_Packet(void *instance)
 			case 20: _snprintf(buffer, sizeof(buffer), "Kicked %s from channel %s.", name, channel); break;
 		}
 		if (buffer[0]) {
-			sclient->Unknown_74D990(0x13, buffer, 0);
+			sclient->Unknown_74D990(CHAT_TYPE_ERROR_SYSTEM, buffer, 0);
 		}
 	}
 	return(true);

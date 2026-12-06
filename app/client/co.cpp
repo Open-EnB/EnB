@@ -1481,26 +1481,26 @@ void ClientObjectClass::Unknown_6FBEF0()
 
 			switch (WarpState) {
 				case 5:
-					((SpaceClientClass *)Get_Client()->As_Space_Client())->Unknown_74D990(0x11, "Engine unavailable. Please wait.", 0);
+					((SpaceClientClass *)Get_Client()->As_Space_Client())->Unknown_74D990(CHAT_TYPE_ERROR_CONTEXT, "Engine unavailable. Please wait.", 0);
 					SoundLibrary::Play_2D_Sound("On_Fail", 2);
 					break;
 				case 6:
 					if (Type == OBJECT_TYPE_PC) {
 						SoundLibrary::Play_2D_Sound("On_Fail", 2);
-						((SpaceClientClass *)Get_Client()->As_Space_Client())->Unknown_74D990(0x11, "Warp failed - local gravity interference.", 0);
+						((SpaceClientClass *)Get_Client()->As_Space_Client())->Unknown_74D990(CHAT_TYPE_ERROR_CONTEXT, "Warp failed - local gravity interference.", 0);
 					}
 					break;
 				case 7:
-					((SpaceClientClass *)Get_Client()->As_Space_Client())->Unknown_74D990(0x11, "Warp target lost.", 0);
+					((SpaceClientClass *)Get_Client()->As_Space_Client())->Unknown_74D990(CHAT_TYPE_ERROR_CONTEXT, "Warp target lost.", 0);
 					break;
 				case 8:
-					((SpaceClientClass *)Get_Client()->As_Space_Client())->Unknown_74D990(0, "Warp target reached.", 0);
+					((SpaceClientClass *)Get_Client()->As_Space_Client())->Unknown_74D990(CHAT_TYPE_CONTEXT, "Warp target reached.", 0);
 					break;
 				case 9:
-					((SpaceClientClass *)Get_Client()->As_Space_Client())->Unknown_74D990(0x11, "Warp followers disrupted.", 0);
+					((SpaceClientClass *)Get_Client()->As_Space_Client())->Unknown_74D990(CHAT_TYPE_ERROR_CONTEXT, "Warp followers disrupted.", 0);
 					break;
 				case 11:
-					((SpaceClientClass *)Get_Client()->As_Space_Client())->Unknown_74D990(0x11, "Warp interrupted - out of energy.", 0);
+					((SpaceClientClass *)Get_Client()->As_Space_Client())->Unknown_74D990(CHAT_TYPE_ERROR_CONTEXT, "Warp interrupted - out of energy.", 0);
 					break;
 			}
 		}

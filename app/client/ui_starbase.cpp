@@ -2416,7 +2416,7 @@ void StarbaseInterface::Unknown_63B630(int type, int index)
 			break;
 		case 0x11:
 			if (RoomInfo->Find_Facility(index)->Type == StarbaseFacilityClass::BROWSER && Unknown_7CA2D0()->Unknown34) {
-				Client->As_Space_Client()->Unknown_74D990(0x13, "Cannot activate web terminal while using the embedded browser feature", 0);
+				Client->As_Space_Client()->Unknown_74D990(CHAT_TYPE_ERROR_SYSTEM, "Cannot activate web terminal while using the embedded browser feature", 0);
 				Unknown_63B5A0();
 				return;
 			}
@@ -2993,7 +2993,7 @@ void StarbaseInterface::Unknown_63DFE0()
 		UIStarbaseUnknownD4Map::const_iterator it = UnknownD4.find(UnknownC0.C);	// NAME 2 builder
 		UIStarbaseUnknownCCClass *savatar = it != UnknownD4.end() ? (*it).second : NULL;	// NAME 2 builder
 		if (savatar == NULL) {
-			sclient->Unknown_74D990(0x13, "The player you are interacting with has left the area.", 0);
+			sclient->Unknown_74D990(CHAT_TYPE_ERROR_SYSTEM, "The player you are interacting with has left the area.", 0);
 			Unknown1F8->Deactivate();
 			return;
 		}

@@ -807,7 +807,7 @@ bool UIScutBarClass::On_Key(int key)
 		RenderObjGadgetClass *shortcut = ProxyButtons[index]->Target;
 		if (shortcut && !ProxyButtons[index]->Pressed) {
 			if (sclient->Is_Incapacitated()) {
-				sclient->Unknown_74D990(0x11, "Cannot perform action while incapacitated.", 0);
+				sclient->Unknown_74D990(CHAT_TYPE_ERROR_CONTEXT, "Cannot perform action while incapacitated.", 0);
 				return(true);
 			}
 			KernelEventClass event;

@@ -7,11 +7,11 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 
 | Score | Meaning | Names | Of them in the old form |
 |---|---|---|---|
-| 5 | the client names it (a string, RTTI, an assert, `__FILE__`, the thunk order) | 3906 | 644 |
+| 5 | the client names it (a string, RTTI, an assert, `__FILE__`, the thunk order) | 3908 | 644 |
 | 4 | unused | 0 | 0 |
 | 3 | two models agree, and the name follows the conventions | 6089 | 0 |
-| 2 | one namer's description of what it is or does | 10654 | 3067 |
-| 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 17034 | 4602 |
+| 2 | one namer's description of what it is or does | 10703 | 3067 |
+| 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 17035 | 4602 |
 
 ## For review (score 3 and below)
 
@@ -13798,13 +13798,13 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `textures` | `app/common/color_common.cpp:99` | neutral (D10) |
 | 1 | `swatches` | `app/common/color_common.cpp:100` | neutral (D10) |
 | 1 | `secret` | `app/common/color_common.cpp:101` | neutral (D10) |
-| 1 | `type` | `app/common/color_common.h:21` | neutral: parameter of Get_Chat_Color |
-| 1 | `color` | `app/common/color_common.h:21` | neutral: parameter of Get_Chat_Color |
-| 1 | `name` | `app/common/color_common.h:22` | neutral (D10) |
-| 1 | `type` | `app/common/color_common.h:22` | neutral (D10) |
-| 1 | `Unknown_831C80` | `app/common/color_common.h:22` | untagged neutral name |
-| 1 | `index` | `app/common/color_common.h:23` | neutral: parameter of Validate_Decal_Index |
-| 1 | `special` | `app/common/color_common.h:23` | neutral: parameter of Validate_Decal_Index |
+| 1 | `type` | `app/common/color_common.h:49` | neutral: parameter of Get_Chat_Color |
+| 1 | `color` | `app/common/color_common.h:49` | neutral: parameter of Get_Chat_Color |
+| 1 | `name` | `app/common/color_common.h:50` | neutral (D10) |
+| 1 | `type` | `app/common/color_common.h:50` | neutral (D10) |
+| 1 | `Unknown_831C80` | `app/common/color_common.h:50` | untagged neutral name |
+| 1 | `index` | `app/common/color_common.h:51` | neutral: parameter of Validate_Decal_Index |
+| 1 | `special` | `app/common/color_common.h:51` | neutral: parameter of Validate_Decal_Index |
 | 1 | `Unknown04` | `app/common/connect.cpp:10` | untagged neutral name |
 | 1 | `Unknown_Debug_Begin_Step` | `app/common/connect.cpp:168` | untagged neutral name |
 | 1 | `Set_Unknown04` | `app/common/connect.cpp:436` | untagged neutral name |
@@ -14744,32 +14744,32 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Add_Unknown20` | `app/packets/pkclientchat.cpp:306` | untagged neutral name |
 | 1 | `Add_Unknown30` | `app/packets/pkclientchat.cpp:311` | untagged neutral name |
 | 1 | `pkclientchat` | `app/packets/pkclientchat.h:16` | provisional, pk + the object's chat classes (CLIENT_CHAT 51 first) |
-| 1 | `unknown10` | `app/packets/pkclientchat.h:49` | untagged neutral name |
-| 1 | `unknown0c` | `app/packets/pkclientchat.h:49` | untagged neutral name |
-| 1 | `Unknown_878D90` | `app/packets/pkclientchat.h:57` | neutral: what 0x65CCD0 passes |
-| 1 | `stream` | `app/packets/pkclientchat.h:57` | neutral: parameter of Unknown_878D90 |
-| 1 | `Unknown0C` | `app/packets/pkclientchat.h:60` | untagged neutral name |
-| 1 | `Unknown10` | `app/packets/pkclientchat.h:61` | untagged neutral name |
-| 1 | `Unknown14` | `app/packets/pkclientchat.h:62` | untagged neutral name |
-| 1 | `Unknown24` | `app/packets/pkclientchat.h:63` | untagged neutral name |
-| 1 | `Unknown34` | `app/packets/pkclientchat.h:64` | untagged neutral name |
-| 1 | `Unknown44` | `app/packets/pkclientchat.h:65` | untagged neutral name |
-| 1 | `Unknown48` | `app/packets/pkclientchat.h:66` | untagged neutral name |
-| 1 | `Unknown4C` | `app/packets/pkclientchat.h:67` | untagged neutral name |
-| 1 | `Unknown54` | `app/packets/pkclientchat.h:88` | untagged neutral name |
-| 1 | `Unknown64` | `app/packets/pkclientchat.h:89` | untagged neutral name |
-| 1 | `Unknown74` | `app/packets/pkclientchat.h:90` | untagged neutral name |
-| 1 | `Unknown78` | `app/packets/pkclientchat.h:91` | untagged neutral name |
-| 1 | `Unknown7C` | `app/packets/pkclientchat.h:92` | untagged neutral name |
-| 1 | `Get_Unknown14` | `app/packets/pkclientchat.h:94` | neutral (D10): the member it returns |
-| 1 | `Get_Unknown54` | `app/packets/pkclientchat.h:95` | neutral (D10): the member it returns |
-| 1 | `Get_Unknown64` | `app/packets/pkclientchat.h:96` | neutral (D10): the member it returns |
-| 1 | `Unknown20` | `app/packets/pkclientchat.h:112` | untagged neutral name |
-| 1 | `Unknown30` | `app/packets/pkclientchat.h:113` | untagged neutral name |
-| 1 | `Add_Unknown20` | `app/packets/pkclientchat.h:115` | neutral (D10), as pkgroupserver's Add_Unknown18 |
-| 1 | `name` | `app/packets/pkclientchat.h:115` | neutral (D10), as pkgroupserver's Add_Unknown18 |
-| 1 | `Add_Unknown30` | `app/packets/pkclientchat.h:116` | neutral (D10) |
-| 1 | `name` | `app/packets/pkclientchat.h:116` | neutral (D10) |
+| 1 | `unknown10` | `app/packets/pkclientchat.h:58` | untagged neutral name |
+| 1 | `unknown0c` | `app/packets/pkclientchat.h:58` | untagged neutral name |
+| 1 | `Unknown_878D90` | `app/packets/pkclientchat.h:66` | neutral: what 0x65CCD0 passes |
+| 1 | `stream` | `app/packets/pkclientchat.h:66` | neutral: parameter of Unknown_878D90 |
+| 1 | `Unknown0C` | `app/packets/pkclientchat.h:69` | untagged neutral name |
+| 1 | `Unknown10` | `app/packets/pkclientchat.h:70` | untagged neutral name |
+| 1 | `Unknown14` | `app/packets/pkclientchat.h:71` | untagged neutral name |
+| 1 | `Unknown24` | `app/packets/pkclientchat.h:72` | untagged neutral name |
+| 1 | `Unknown34` | `app/packets/pkclientchat.h:73` | untagged neutral name |
+| 1 | `Unknown44` | `app/packets/pkclientchat.h:74` | untagged neutral name |
+| 1 | `Unknown48` | `app/packets/pkclientchat.h:75` | untagged neutral name |
+| 1 | `Unknown4C` | `app/packets/pkclientchat.h:76` | untagged neutral name |
+| 1 | `Unknown54` | `app/packets/pkclientchat.h:97` | untagged neutral name |
+| 1 | `Unknown64` | `app/packets/pkclientchat.h:98` | untagged neutral name |
+| 1 | `Unknown74` | `app/packets/pkclientchat.h:99` | untagged neutral name |
+| 1 | `Unknown78` | `app/packets/pkclientchat.h:100` | untagged neutral name |
+| 1 | `Unknown7C` | `app/packets/pkclientchat.h:101` | untagged neutral name |
+| 1 | `Get_Unknown14` | `app/packets/pkclientchat.h:103` | neutral (D10): the member it returns |
+| 1 | `Get_Unknown54` | `app/packets/pkclientchat.h:104` | neutral (D10): the member it returns |
+| 1 | `Get_Unknown64` | `app/packets/pkclientchat.h:105` | neutral (D10): the member it returns |
+| 1 | `Unknown20` | `app/packets/pkclientchat.h:121` | untagged neutral name |
+| 1 | `Unknown30` | `app/packets/pkclientchat.h:122` | untagged neutral name |
+| 1 | `Add_Unknown20` | `app/packets/pkclientchat.h:124` | neutral (D10), as pkgroupserver's Add_Unknown18 |
+| 1 | `name` | `app/packets/pkclientchat.h:124` | neutral (D10), as pkgroupserver's Add_Unknown18 |
+| 1 | `Add_Unknown30` | `app/packets/pkclientchat.h:125` | neutral (D10) |
+| 1 | `name` | `app/packets/pkclientchat.h:125` | neutral (D10) |
 | 1 | `pkclientship` | `app/packets/pkclientship.h:16` | provisional, pk + its first named class's name |
 | 1 | `Unknown_14` | `app/packets/pkcolorization.cpp:9` | untagged neutral name |
 | 1 | `Unknown00` | `app/packets/pkcolorization.cpp:20` | untagged neutral name |
@@ -15315,6 +15315,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `unknown0c` | `app/packets/pkmoderequest.h:24` | untagged neutral name |
 | 1 | `Unknown0C` | `app/packets/pkmoderequest.h:32` | untagged neutral name |
 | 1 | `pkmove` | `app/packets/pkmove.h:15` | provisional, pk + its class's name |
+| 1 | `MOVE_TYPE_UNKNOWN_3` | `app/packets/pkmove.h:27` | neutral: the cockpit's fast reverse sends it; no name in 0xBB56F4 |
 | 1 | `Unknown_14` | `app/packets/pknamedecal.cpp:10` | untagged neutral name |
 | 1 | `Unknown00` | `app/packets/pknamedecal.cpp:21` | untagged neutral name |
 | 1 | `Unknown04` | `app/packets/pknamedecal.cpp:22` | untagged neutral name |
@@ -21101,6 +21102,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `Number` | `app/client/ui_chat_panel.cpp:86` | what 0x565390 passes to atoi |
 | 2 | `modifier` | `app/client/ui_chat_panel.cpp:545` | builder |
 | 2 | `size` | `app/client/ui_chat_panel.cpp:1005` | builder: the Channel_Label string option |
+| 2 | `sclient` | `app/client/ui_chat_panel.cpp:1229` | builder |
 | 2 | `index` | `app/client/ui_chat_panel.cpp:1240` | builder |
 | 2 | `option` | `app/client/ui_chat_panel.cpp:1274` | builder |
 | 2 | `id` | `app/client/ui_chat_panel.cpp:1429` | builder: id the client's AvatarID, avatar holds sclient->Unknown_74C840(id) |
@@ -21412,8 +21414,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `Get_Group_Info` | `app/client/ui_group.h:126` | builder: what it returns |
 | 2 | `SymbolChatUI` | `app/client/ui_group.h:127` | builder: the FAIL_IF's |
 | 2 | `Members` | `app/client/ui_group.h:128` | builder: the asserts' |
-| 2 | `ui_groupfind.cpp` | `app/client/ui_groupfind.cpp:35` | builder: the FAIL_IF 'race >= NUMBER_PLAYER_RACES' (compares with 3) |
-| 2 | `ui_groupfind.cpp` | `app/client/ui_groupfind.cpp:36` | builder: the FAIL_IF 'prof >= MAX_PLAYER_PROFESSIONS' (compares with 3) |
 | 2 | `UIGroupFindPlayerInfoClass` | `app/client/ui_groupfind.h:17` | what PlayersInfo holds (the assert's 'PlayersInfo') |
 | 2 | `Name` | `app/client/ui_groupfind.h:23` | its style's |
 | 2 | `Level` | `app/client/ui_groupfind.h:25` | its style's |
@@ -22998,6 +22998,31 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `WritePtr` | `app/common/circbuff.h:41` | what it holds |
 | 2 | `IsExternal` | `app/common/circbuff.h:42` | what it means |
 | 2 | `color_common.h` | `app/common/color_common.h:16` | d24: header name assumed from the client's color_common.cpp |
+| 2 | `ChatTypeEnum` | `app/common/color_common.h:21` | builder: the name table 0xBA928C (0x831C80 gives the value of a name); a chat line's type, 0x74D990's first argument |
+| 2 | `CHAT_TYPE_CONTEXT` | `app/common/color_common.h:23` | builder: 'Context' of 0xBA928C |
+| 2 | `CHAT_TYPE_OOC` | `app/common/color_common.h:24` | builder: 'OOC' of 0xBA928C |
+| 2 | `CHAT_TYPE_BROADCAST` | `app/common/color_common.h:25` | builder: 'Broadcast' of 0xBA928C |
+| 2 | `CHAT_TYPE_TELL` | `app/common/color_common.h:26` | builder: 'Tell' of 0xBA928C |
+| 2 | `CHAT_TYPE_GROUP` | `app/common/color_common.h:27` | builder: 'Group' of 0xBA928C |
+| 2 | `CHAT_TYPE_NPC` | `app/common/color_common.h:28` | builder: 'NPC' of 0xBA928C |
+| 2 | `CHAT_TYPE_TIP` | `app/common/color_common.h:29` | builder: 'Tip' of 0xBA928C |
+| 2 | `CHAT_TYPE_LOCAL` | `app/common/color_common.h:30` | builder: 'Local' of 0xBA928C |
+| 2 | `CHAT_TYPE_GUILD` | `app/common/color_common.h:31` | builder: 'Guild' of 0xBA928C |
+| 2 | `CHAT_TYPE_GENERAL_CHANNEL` | `app/common/color_common.h:32` | builder: 'GeneralChannel' of 0xBA928C |
+| 2 | `CHAT_TYPE_OOC_CHANNEL` | `app/common/color_common.h:33` | builder: 'OOCChannel' of 0xBA928C |
+| 2 | `CHAT_TYPE_NEWBIE_CHANNEL` | `app/common/color_common.h:34` | builder: 'NewbieChannel' of 0xBA928C |
+| 2 | `CHAT_TYPE_MARKET_CHANNEL` | `app/common/color_common.h:35` | builder: 'MarketChannel' of 0xBA928C |
+| 2 | `CHAT_TYPE_PRIVATE_CHANNEL` | `app/common/color_common.h:36` | builder: 'PrivateChannel' of 0xBA928C |
+| 2 | `CHAT_TYPE_RACE_CHANNEL` | `app/common/color_common.h:37` | builder: 'RaceChannel' of 0xBA928C |
+| 2 | `CHAT_TYPE_CLASS_CHANNEL` | `app/common/color_common.h:38` | builder: 'ClassChannel' of 0xBA928C |
+| 2 | `CHAT_TYPE_ECHO` | `app/common/color_common.h:39` | builder: 'Echo' of 0xBA928C |
+| 2 | `CHAT_TYPE_ERROR_CONTEXT` | `app/common/color_common.h:40` | builder: 'ErrorContext' of 0xBA928C |
+| 2 | `CHAT_TYPE_ERROR_OOC` | `app/common/color_common.h:41` | builder: 'ErrorOOC' of 0xBA928C |
+| 2 | `CHAT_TYPE_ERROR_SYSTEM` | `app/common/color_common.h:42` | builder: 'ErrorSystem' of 0xBA928C |
+| 2 | `CHAT_TYPE_COMBAT` | `app/common/color_common.h:43` | builder: 'Combat' of 0xBA928C |
+| 2 | `CHAT_TYPE_WARNING` | `app/common/color_common.h:44` | builder: 'Warning' of 0xBA928C |
+| 2 | `CHAT_TYPE_ATTENTION` | `app/common/color_common.h:45` | builder: 'Attention' of 0xBA928C |
+| 2 | `CHAT_TYPE_DEBUG` | `app/common/color_common.h:46` | builder: 'Debug' of 0xBA928C |
 | 2 | `Local_IP` | `app/common/connect.cpp:40` | what it holds |
 | 2 | `Get_Local_IP` | `app/common/connect.cpp:241` | what it does |
 | 2 | `packet` | `app/common/connect.cpp:415` | builder |
@@ -23551,7 +23576,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `PROFESSION_TRADESMAN` | `app/common/prof.h:23` | builder: 'Tradesman' of 0xBB05E8 |
 | 2 | `PROFESSION_EXPLORER` | `app/common/prof.h:24` | builder: 'Explorer' of 0xBB05E8 |
 | 2 | `PROFESSION_OTHER` | `app/common/prof.h:25` | builder: 'Other' of 0xBB05E8 |
-| 2 | `ProfessionBitFieldType` | `app/common/prof.h:27` | builder: the client's Type_Name 'ProfessionBitFieldType' |
+| 2 | `ProfessionBitFieldType` | `app/common/prof.h:28` | builder: the client's Type_Name 'ProfessionBitFieldType' |
 | 2 | `race.h` | `app/common/race.h:17` | d24: header name assumed from the client's race.cpp |
 | 2 | `RACE_TERRAN` | `app/common/race.h:22` | builder: 'Terran' of 0xBB06E0 |
 | 2 | `RACE_JENQUAI` | `app/common/race.h:23` | builder: 'Jenquai' of 0xBB06E0 |
@@ -23562,7 +23587,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `RACE_ELENDRI` | `app/common/race.h:28` | builder: 'Elendri' of 0xBB06E0 |
 | 2 | `RACE_GAME` | `app/common/race.h:29` | builder: 'Game' of 0xBB06E0 |
 | 2 | `RACE_OTHER` | `app/common/race.h:30` | builder: 'Other' of 0xBB06E0 |
-| 2 | `RaceBitFieldType` | `app/common/race.h:32` | builder: the client's Type_Name 'RaceBitFieldType' |
+| 2 | `RaceBitFieldType` | `app/common/race.h:33` | builder: the client's Type_Name 'RaceBitFieldType' |
 | 2 | `recustomization_cost.h` | `app/common/recustomization_cost.h:18` | d24: header name assumed from the client's recustomization_cost.cpp |
 | 2 | `sector_types.h` | `app/common/sector_types.h:15` | d24: header name assumed from the client's sector_types.cpp |
 | 2 | `String_To_Value` | `app/common/sector_types.h:25` | builder: race.h's converters' names |
@@ -24106,21 +24131,27 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `len` | `app/packets/pkclientchat.cpp:316` | builder: parameter of ClientChatListPacketClass::Get_Debug_String |
 | 2 | `buffer` | `app/packets/pkclientchat.cpp:362` | builder: parameter of ClientChatErrorPacketClass::Get_Debug_String |
 | 2 | `len` | `app/packets/pkclientchat.cpp:362` | builder: parameter of ClientChatErrorPacketClass::Get_Debug_String |
-| 2 | `buffer` | `app/packets/pkclientchat.h:32` | builder: parameter of Get_Debug_String |
-| 2 | `len` | `app/packets/pkclientchat.h:32` | builder: parameter of Get_Debug_String |
-| 2 | `String` | `app/packets/pkclientchat.h:37` | gen: the client's Print text 'String=' |
-| 2 | `Size` | `app/packets/pkclientchat.h:38` | gen: the client's Print text 'Size=' |
-| 2 | `Type` | `app/packets/pkclientchat.h:39` | gen: the client's Print text 'Type=' |
-| 2 | `Target` | `app/packets/pkclientchat.h:40` | gen: the client's Print text 'Target=' |
-| 2 | `Owned` | `app/packets/pkclientchat.h:42` | what it means |
-| 2 | `buffer` | `app/packets/pkclientchat.h:55` | builder: parameter of Get_Debug_String |
-| 2 | `len` | `app/packets/pkclientchat.h:55` | builder: parameter of Get_Debug_String |
-| 2 | `buffer` | `app/packets/pkclientchat.h:80` | builder: parameter of Get_Debug_String |
-| 2 | `len` | `app/packets/pkclientchat.h:80` | builder: parameter of Get_Debug_String |
-| 2 | `buffer` | `app/packets/pkclientchat.h:108` | builder: parameter of Get_Debug_String |
-| 2 | `len` | `app/packets/pkclientchat.h:108` | builder: parameter of Get_Debug_String |
-| 2 | `buffer` | `app/packets/pkclientchat.h:128` | builder: parameter of Get_Debug_String |
-| 2 | `len` | `app/packets/pkclientchat.h:128` | builder: parameter of Get_Debug_String |
+| 2 | `ClientChatTypeEnum` | `app/packets/pkclientchat.h:22` | builder: the name table 0xBB363C (ClientChatPacketClass::Type) |
+| 2 | `CLIENT_CHAT_TO_TARGET` | `app/packets/pkclientchat.h:24` | builder: 'To_Target' of 0xBB363C |
+| 2 | `CLIENT_CHAT_TO_GROUP` | `app/packets/pkclientchat.h:25` | builder: 'To_Group' of 0xBB363C |
+| 2 | `CLIENT_CHAT_TO_GUILD` | `app/packets/pkclientchat.h:26` | builder: 'To_Guild' of 0xBB363C |
+| 2 | `CLIENT_CHAT_TO_LOCAL_AREA` | `app/packets/pkclientchat.h:27` | builder: 'To_Local_Area' of 0xBB363C |
+| 2 | `CLIENT_CHAT_TO_ENTIRE_SECTOR` | `app/packets/pkclientchat.h:28` | builder: 'To_Entire_Sector' of 0xBB363C |
+| 2 | `buffer` | `app/packets/pkclientchat.h:41` | builder: parameter of Get_Debug_String |
+| 2 | `len` | `app/packets/pkclientchat.h:41` | builder: parameter of Get_Debug_String |
+| 2 | `String` | `app/packets/pkclientchat.h:46` | gen: the client's Print text 'String=' |
+| 2 | `Size` | `app/packets/pkclientchat.h:47` | gen: the client's Print text 'Size=' |
+| 2 | `Type` | `app/packets/pkclientchat.h:48` | gen: the client's Print text 'Type=' |
+| 2 | `Target` | `app/packets/pkclientchat.h:49` | gen: the client's Print text 'Target=' |
+| 2 | `Owned` | `app/packets/pkclientchat.h:51` | what it means |
+| 2 | `buffer` | `app/packets/pkclientchat.h:64` | builder: parameter of Get_Debug_String |
+| 2 | `len` | `app/packets/pkclientchat.h:64` | builder: parameter of Get_Debug_String |
+| 2 | `buffer` | `app/packets/pkclientchat.h:89` | builder: parameter of Get_Debug_String |
+| 2 | `len` | `app/packets/pkclientchat.h:89` | builder: parameter of Get_Debug_String |
+| 2 | `buffer` | `app/packets/pkclientchat.h:117` | builder: parameter of Get_Debug_String |
+| 2 | `len` | `app/packets/pkclientchat.h:117` | builder: parameter of Get_Debug_String |
+| 2 | `buffer` | `app/packets/pkclientchat.h:137` | builder: parameter of Get_Debug_String |
+| 2 | `len` | `app/packets/pkclientchat.h:137` | builder: parameter of Get_Debug_String |
 | 2 | `buffer` | `app/packets/pkclientship.cpp:27` | builder: parameter of ClientShipPacketClass::Get_Debug_String |
 | 2 | `buffer` | `app/packets/pkclientship.h:30` | builder: parameter of Get_Debug_String |
 | 2 | `len` | `app/packets/pkclientship.h:30` | builder: parameter of Get_Debug_String |
@@ -24192,8 +24223,13 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `Type` | `app/packets/pkdamage.h:34` | gen: the client's Print text 'Type=' |
 | 2 | `buffer` | `app/packets/pkdebug.cpp:81` | builder: parameter of DebugPacketClass::Get_Debug_String |
 | 2 | `pkdebug.h` | `app/packets/pkdebug.h:16` | d24: by convention from the client's pkdebug.cpp (D24) |
-| 2 | `buffer` | `app/packets/pkdebug.h:30` | builder: parameter of Get_Debug_String |
-| 2 | `len` | `app/packets/pkdebug.h:30` | builder: parameter of Get_Debug_String |
+| 2 | `DebugCommandEnum` | `app/packets/pkdebug.h:23` | builder: the name table 0xBB3A74 (DebugPacketClass::DebugIdx) |
+| 2 | `DEBUG_COMMAND_SET_DEBUG_MODE` | `app/packets/pkdebug.h:25` | builder: 'Set_debug_mode' of 0xBB3A74, what 0x728240 sends |
+| 2 | `DEBUG_COMMAND_APPLY_DAMAGE` | `app/packets/pkdebug.h:26` | builder: 'Apply_damage' of 0xBB3A74 |
+| 2 | `DEBUG_COMMAND_SNOOP` | `app/packets/pkdebug.h:27` | builder: 'Snoop' of 0xBB3A74 |
+| 2 | `DEBUG_COMMAND_SET_SUPER_CLIENT` | `app/packets/pkdebug.h:28` | builder: 'Set_super_client' of 0xBB3A74, what 0x728010 sends |
+| 2 | `buffer` | `app/packets/pkdebug.h:40` | builder: parameter of Get_Debug_String |
+| 2 | `len` | `app/packets/pkdebug.h:40` | builder: parameter of Get_Debug_String |
 | 2 | `buffer` | `app/packets/pkdeletecharacter.cpp:37` | builder: parameter of DeleteCharacterPacketClass::Get_Debug_String |
 | 2 | `pkdeletecharacter.h` | `app/packets/pkdeletecharacter.h:16` | d24: by convention from its class DeleteCharacterPacketClass (thunk order) and its place in retail's object order (after pkcreatecharacter) |
 | 2 | `buffer` | `app/packets/pkdeletecharacter.h:30` | builder: parameter of Get_Debug_String |
@@ -24879,8 +24915,22 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `len` | `app/packets/pkmoderequest.h:29` | builder: parameter of Get_Debug_String |
 | 2 | `Mode` | `app/packets/pkmoderequest.h:33` | gen: the client's Print text 'Mode=' |
 | 2 | `buffer` | `app/packets/pkmove.cpp:47` | builder: parameter of MovementPacketClass::Get_Debug_String |
-| 2 | `buffer` | `app/packets/pkmove.h:29` | builder: parameter of Get_Debug_String |
-| 2 | `len` | `app/packets/pkmove.h:29` | builder: parameter of Get_Debug_String |
+| 2 | `MoveTypeEnum` | `app/packets/pkmove.h:22` | builder: the name table 0xBB56F4 (MovementPacketClass::MoveType) |
+| 2 | `MOVE_TYPE_FORWARD` | `app/packets/pkmove.h:24` | builder: 'Move_Forward' of 0xBB56F4 |
+| 2 | `MOVE_TYPE_BACKWARD` | `app/packets/pkmove.h:25` | builder: 'Move_Backward' of 0xBB56F4 |
+| 2 | `MOVE_TYPE_RUN` | `app/packets/pkmove.h:26` | builder: 'Move_Run' of 0xBB56F4 |
+| 2 | `MOVE_TYPE_STOP` | `app/packets/pkmove.h:28` | builder: 'Stop' of 0xBB56F4 |
+| 2 | `MOVE_TYPE_DEBUG_MOVE_FORWARD` | `app/packets/pkmove.h:29` | builder: 'Debug_Move_Forward' of 0xBB56F4 |
+| 2 | `MOVE_TYPE_DEBUG_MOVE_BACKWARD` | `app/packets/pkmove.h:30` | builder: 'Debug_Move_Backward' of 0xBB56F4 |
+| 2 | `MOVE_TYPE_DEBUG_STOP` | `app/packets/pkmove.h:31` | builder: 'Debug_Stop' of 0xBB56F4 |
+| 2 | `MOVE_TYPE_JUMP_FORWARD` | `app/packets/pkmove.h:32` | builder: 'Jump_Forward' of 0xBB56F4 |
+| 2 | `MOVE_TYPE_JUMP_BACKWARD` | `app/packets/pkmove.h:33` | builder: 'Jump_Backward' of 0xBB56F4 |
+| 2 | `MOVE_TYPE_JUMP_TO` | `app/packets/pkmove.h:34` | builder: 'Jump_To' of 0xBB56F4 |
+| 2 | `MOVE_TYPE_AUTOPILOT` | `app/packets/pkmove.h:35` | builder: 'Autopilot' of 0xBB56F4 |
+| 2 | `MOVE_TYPE_AUTOFOLLOW_TOGGLE` | `app/packets/pkmove.h:36` | builder: 'Autofollow toggle' of 0xBB56F4 |
+| 2 | `MOVE_TYPE_AUTOLEVEL_TOGGLE` | `app/packets/pkmove.h:37` | builder: 'Autolevel toggle' of 0xBB56F4 |
+| 2 | `buffer` | `app/packets/pkmove.h:49` | builder: parameter of Get_Debug_String |
+| 2 | `len` | `app/packets/pkmove.h:49` | builder: parameter of Get_Debug_String |
 | 2 | `buffer` | `app/packets/pknamedecal.cpp:47` | builder: parameter of DecalPacketClass::Get_Debug_String |
 | 2 | `buffer` | `app/packets/pknamedecal.cpp:80` | builder: parameter of NameDecalPacketClass::Get_Debug_String |
 | 2 | `buffer` | `app/packets/pknamedecal.h:43` | builder: parameter of Get_Debug_String |
@@ -32057,8 +32107,8 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 3 | `textures_ini` | `app/common/color_common.cpp:103` | agree qwen+sonnet: neutral (D10) |
 | 3 | `swatches_ini` | `app/common/color_common.cpp:104` | agree qwen+sonnet: neutral (D10) |
 | 3 | `secret_ini` | `app/common/color_common.cpp:105` | agree qwen+sonnet: neutral (D10) |
-| 3 | `Get_Chat_Color` | `app/common/color_common.h:21` | agree qwen+sonnet; was Unknown_831A70: neutral (D10) |
-| 3 | `Validate_Decal_Index` | `app/common/color_common.h:23` | agree qwen+sonnet; was Unknown_831CF0: neutral (D10): special also allows the swatches (< 0) and the secret textures (1000..) |
+| 3 | `Get_Chat_Color` | `app/common/color_common.h:49` | agree qwen+sonnet; was Unknown_831A70: neutral (D10) |
+| 3 | `Validate_Decal_Index` | `app/common/color_common.h:51` | agree qwen+sonnet; was Unknown_831CF0: neutral (D10): special also allows the swatches (< 0) and the secret textures (1000..) |
 | 3 | `Host_Name_Buffer` | `app/common/connect.cpp:38` | agree qwen+sonnet; was Host_Name: what it holds |
 | 3 | `Local_Address_Text` | `app/common/connect.cpp:39` | agree qwen+sonnet; was Local_Address: what it holds |
 | 3 | `Next_Probe_Port` | `app/common/connect.cpp:44` | agree qwen+sonnet; was Next_Port: what it holds |
@@ -32233,7 +32283,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 3 | `ProfessionType` | `app/common/prof.h:20` | agree qwen+sonnet: the client's Type_Name 'ProfessionType' |
 | 3 | `RaceNames` | `app/common/race.cpp:10` | agree qwen+sonnet: what it holds |
 | 3 | `RaceType` | `app/common/race.h:20` | agree qwen+sonnet: the client's Type_Name 'RaceType' |
-| 3 | `RaceNames` | `app/common/race.h:34` | agree qwen+sonnet |
+| 3 | `RaceNames` | `app/common/race.h:35` | agree qwen+sonnet |
 | 3 | `Is_Slot_Changed` | `app/common/recustomization_cost.h:43` | agree qwen+sonnet; was Unknown_8494C0: as 0x849360's |
 | 3 | `Is_Slot_Changed` | `app/common/recustomization_cost.h:66` | agree qwen+sonnet; was Unknown_849B90: as 0x849A30's |
 | 3 | `Is_Setting_Changed` | `app/common/recustomization_cost.h:67` | agree qwen+sonnet; was Unknown_84A150: neutral |
@@ -32485,12 +32535,12 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 3 | `AvatarID` | `app/packets/pkclientavatar.h:33` | agree qwen+sonnet: (2 gen) / the client's Print text 'AvatarID=' |
 | 3 | `Channel` | `app/packets/pkclientavatar.h:34` | agree qwen+sonnet; was Unknown10 |
 | 3 | `ChatTypeNames` | `app/packets/pkclientchat.cpp:8` | agree qwen+sonnet: what it holds |
-| 3 | `ClientChatPacketClass` | `app/packets/pkclientchat.h:23` | agree qwen+sonnet: Net-7's opcode name CLIENT_CHAT (the Net-7 opcode table; no structure check) |
-| 3 | `ClientChatPacketClass` | `app/packets/pkclientchat.h:26` | agree qwen+sonnet |
-| 3 | `GameID` | `app/packets/pkclientchat.h:36` | agree qwen+sonnet: (2 gen) / the client's Print text 'GameID=' |
-| 3 | `TargetSize` | `app/packets/pkclientchat.h:41` | agree qwen+sonnet: Target's Size |
-| 3 | `ClientChatRequestPacketClass` | `app/packets/pkclientchat.h:46` | agree qwen+sonnet: Net-7's opcode name CLIENT_CHAT_REQUEST (the Net-7 opcode table; no structure check) |
-| 3 | `ClientChatRequestPacketClass` | `app/packets/pkclientchat.h:49` | agree qwen+sonnet |
+| 3 | `ClientChatPacketClass` | `app/packets/pkclientchat.h:32` | agree qwen+sonnet: Net-7's opcode name CLIENT_CHAT (the Net-7 opcode table; no structure check) |
+| 3 | `ClientChatPacketClass` | `app/packets/pkclientchat.h:35` | agree qwen+sonnet |
+| 3 | `GameID` | `app/packets/pkclientchat.h:45` | agree qwen+sonnet: (2 gen) / the client's Print text 'GameID=' |
+| 3 | `TargetSize` | `app/packets/pkclientchat.h:50` | agree qwen+sonnet: Target's Size |
+| 3 | `ClientChatRequestPacketClass` | `app/packets/pkclientchat.h:55` | agree qwen+sonnet: Net-7's opcode name CLIENT_CHAT_REQUEST (the Net-7 opcode table; no structure check) |
+| 3 | `ClientChatRequestPacketClass` | `app/packets/pkclientchat.h:58` | agree qwen+sonnet |
 | 3 | `ColorizationHalfStruct` | `app/packets/pkcolorization.h:26` | agree qwen+sonnet: neutral (D10), half of a region |
 | 3 | `GameID` | `app/packets/pkcolorization.h:57` | agree qwen+sonnet: (2 gen) / the client's Print text 'GameID=' |
 | 3 | `Regions` | `app/packets/pkcolorization.h:58` | agree qwen+sonnet: (2 gen) / the client's Print text 'NumRegions=' |
@@ -32516,10 +32566,10 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 3 | `Source` | `app/packets/pkdamage.h:36` | agree qwen+sonnet: (2 gen) / the client's Print text 'Source=' |
 | 3 | `Victim` | `app/packets/pkdamage.h:37` | agree qwen+sonnet: (2 gen) / the client's Print text 'Victim=' |
 | 3 | `DebugCommandNames` | `app/packets/pkdebug.cpp:9` | agree qwen+sonnet; was DebugLabels: what it holds |
-| 3 | `DebugPacketClass` | `app/packets/pkdebug.h:22` | agree qwen+sonnet: Net-7's opcode name DEBUG (the Net-7 opcode table; no structure check) |
-| 3 | `DebugPacketClass` | `app/packets/pkdebug.h:25` | agree qwen+sonnet |
-| 3 | `GameID` | `app/packets/pkdebug.h:32` | agree qwen+sonnet: (2 gen) / the client's Print text 'GameID=' |
-| 3 | `UserData` | `app/packets/pkdebug.h:34` | agree qwen+sonnet: (2 gen) / the client's Print text 'UserData=' |
+| 3 | `DebugPacketClass` | `app/packets/pkdebug.h:32` | agree qwen+sonnet: Net-7's opcode name DEBUG (the Net-7 opcode table; no structure check) |
+| 3 | `DebugPacketClass` | `app/packets/pkdebug.h:35` | agree qwen+sonnet |
+| 3 | `GameID` | `app/packets/pkdebug.h:42` | agree qwen+sonnet: (2 gen) / the client's Print text 'GameID=' |
+| 3 | `UserData` | `app/packets/pkdebug.h:44` | agree qwen+sonnet: (2 gen) / the client's Print text 'UserData=' |
 | 3 | `name` | `app/packets/pkdeletecharacter.h:25` | agree qwen+sonnet; was unknown1c |
 | 3 | `DirLockRequestPacketClass` | `app/packets/pkdirlock.h:50` | agree qwen+sonnet: (2 gen) / the client's Print text 'DirLockRequest' |
 | 3 | `DirLockRequestPacketClass` | `app/packets/pkdirlock.h:53` | agree qwen+sonnet |
@@ -32690,8 +32740,8 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 3 | `MissionForfeitPacketClass` | `app/packets/pkmissionforfeit.h:25` | agree qwen+sonnet |
 | 3 | `ModeNames` | `app/packets/pkmodechange.cpp:5` | agree qwen+sonnet; was ModeChangeNames: what it holds |
 | 3 | `MoveTypeNames` | `app/packets/pkmove.cpp:5` | agree qwen+sonnet: what it holds |
-| 3 | `GameID` | `app/packets/pkmove.h:32` | agree qwen+sonnet: (2 gen) / the client's Print text 'GameID=' |
-| 3 | `MoveType` | `app/packets/pkmove.h:33` | agree qwen+sonnet: (2 gen) / the client's Print text 'MoveType=' |
+| 3 | `GameID` | `app/packets/pkmove.h:52` | agree qwen+sonnet: (2 gen) / the client's Print text 'GameID=' |
+| 3 | `MoveType` | `app/packets/pkmove.h:53` | agree qwen+sonnet: (2 gen) / the client's Print text 'MoveType=' |
 | 3 | `Decals` | `app/packets/pknamedecal.h:47` | agree qwen+sonnet: (2 gen) / the client's Print text 'NumDecals=' |
 | 3 | `Channel` | `app/packets/pknamedecal.h:48` | agree qwen+sonnet: Get_Channel returns it |
 | 3 | `NameDecalPacketClass` | `app/packets/pknamedecal.h:52` | agree qwen+sonnet |
@@ -33803,7 +33853,7 @@ The thunk order: retail's decorated name hashes into its slot of LINK's thunk ta
 
 | Evidence | Names |
 |---|---|
-| assert | 152 |
+| assert | 154 |
 | kind not stated (old form) | 644 |
 | rtti | 3 |
 | string | 303 |

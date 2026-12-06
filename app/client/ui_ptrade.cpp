@@ -470,7 +470,7 @@ void PlayerTradeInterface::Unknown_5E39F0()
 					Unknown_5E3340();
 				} else {
 					std::string text("Insufficient credits.");
-					Client->As_Space_Client()->Unknown_74D990(0x11, (char *)text.c_str(), 0);
+					Client->As_Space_Client()->Unknown_74D990(CHAT_TYPE_ERROR_CONTEXT, (char *)text.c_str(), 0);
 				}
 			}
 			CreditsEntry->Deactivate();

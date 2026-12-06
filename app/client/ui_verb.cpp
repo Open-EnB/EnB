@@ -182,7 +182,7 @@ bool VerbInterface::Process_Input(int event)
 				break;
 			case VERB_TRADE:
 				if (client->Get_Avatar_ID() == Get_Object()->Get_Game_ID()) {
-					client->Unknown_74D990(0x11, "Cannot trade with yourself.", 0);
+					client->Unknown_74D990(CHAT_TYPE_ERROR_CONTEXT, "Cannot trade with yourself.", 0);
 					SoundLibrary::Play_2D_Sound("SR_scifielectronic40.wav", 2);
 				} else if (!client->Is_In_Space() && client->MainView != NULL && client->MainView->Unknown1E4 != NULL && !client->MainView->Unknown1E4->Is_Active()) {
 					client->Send_Packet(&ActionPacketClass(client->Get_Avatar_ID(), 0x14, Get_Object()->Get_Game_ID(), 0));
@@ -219,9 +219,9 @@ bool VerbInterface::Process_Input(int event)
 				break;
 			case VERB_FOLLOW:
 				if (Get_Object() != NULL && Get_Object()->Get_Game_ID() == client->Get_Avatar_ID()) {
-					client->Unknown_74D990(0x11, "Cannot autofollow self.", 0);
+					client->Unknown_74D990(CHAT_TYPE_ERROR_CONTEXT, "Cannot autofollow self.", 0);
 				} else {
-					client->Send_Packet(&MovementPacketClass(client->Get_Avatar_ID(), 0xC));
+					client->Send_Packet(&MovementPacketClass(client->Get_Avatar_ID(), MOVE_TYPE_AUTOFOLLOW_TOGGLE));
 					SoundLibrary::Play_2D_Sound("SR_scifielectronic40.wav", 2);
 				}
 				break;
@@ -255,7 +255,7 @@ bool VerbInterface::Process_Input(int event)
 	}
 	char text[129];
 	Value_To_String(text, 128, verb);
-	client->Unknown_74D990(0x13, text, 0);
+	client->Unknown_74D990(CHAT_TYPE_ERROR_SYSTEM, text, 0);
 	return(false);
 }
 

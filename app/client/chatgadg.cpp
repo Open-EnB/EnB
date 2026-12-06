@@ -355,12 +355,12 @@ void ChatGadgetClass::Unknown_65CCD0()
 									char line[512] = "";
 									avatar->Get_Chat_Stream()->Get_Text(line);
 									
-									Client->Send_Packet(&ClientChatPacketClass(Client->Get_Avatar_ID(), line, 3, NULL));
+									Client->Send_Packet(&ClientChatPacketClass(Client->Get_Avatar_ID(), line, CLIENT_CHAT_TO_LOCAL_AREA, NULL));
 								}
 							}
 						} else {
 							
-							Client->Send_Packet(&ClientChatPacketClass(Client->Get_Avatar_ID(), text, 3, NULL));
+							Client->Send_Packet(&ClientChatPacketClass(Client->Get_Avatar_ID(), text, CLIENT_CHAT_TO_LOCAL_AREA, NULL));
 						}
 						break;
 					case 0:
@@ -374,17 +374,17 @@ void ChatGadgetClass::Unknown_65CCD0()
 									char line[512] = "";
 									avatar->Get_Chat_Stream()->Get_Text(line);
 									
-									Client->Send_Packet(&ClientChatPacketClass(Client->Get_Avatar_ID(), line, 4, NULL));
+									Client->Send_Packet(&ClientChatPacketClass(Client->Get_Avatar_ID(), line, CLIENT_CHAT_TO_ENTIRE_SECTOR, NULL));
 								}
 							}
 						} else {
 							
-							Client->Send_Packet(&ClientChatPacketClass(Client->Get_Avatar_ID(), text, 4, NULL));
+							Client->Send_Packet(&ClientChatPacketClass(Client->Get_Avatar_ID(), text, CLIENT_CHAT_TO_ENTIRE_SECTOR, NULL));
 						}
 						break;
 					case 4:
 						if (!strcmp(chatpanel->Unknown_5682C0().c_str(), "")) {
-							sclient->Unknown_74D990(0x11, "Not subscribed to any channels.", 0);
+							sclient->Unknown_74D990(CHAT_TYPE_ERROR_CONTEXT, "Not subscribed to any channels.", 0);
 						} else {
 							ClientChatRequestPacketClass packet(0, Client->Get_Unknown1138());
 							packet.Unknown24 = chatpanel->Unknown_5682C0();
@@ -394,7 +394,7 @@ void ChatGadgetClass::Unknown_65CCD0()
 						break;
 					case 5:
 						if (!strcmp(chatpanel->Unknown_568440().c_str(), "")) {
-							sclient->Unknown_74D990(0x11, "Not monitoring any public channels.", 0);
+							sclient->Unknown_74D990(CHAT_TYPE_ERROR_CONTEXT, "Not monitoring any public channels.", 0);
 						} else {
 							ClientChatRequestPacketClass packet(0, Client->Get_Unknown1138());
 							packet.Unknown24 = chatpanel->Unknown_568440();
@@ -405,17 +405,17 @@ void ChatGadgetClass::Unknown_65CCD0()
 					case 3:
 						if (Client->As_Space_Client()->Is_In_Group()) {
 							
-							Client->Send_Packet(&ClientChatPacketClass(Client->Get_Avatar_ID(), text, 1, NULL));
+							Client->Send_Packet(&ClientChatPacketClass(Client->Get_Avatar_ID(), text, CLIENT_CHAT_TO_GROUP, NULL));
 						} else {
-							Client->As_Space_Client()->Unknown_74D990(0x11, "Not in a group.", 0);
+							Client->As_Space_Client()->Unknown_74D990(CHAT_TYPE_ERROR_CONTEXT, "Not in a group.", 0);
 						}
 						break;
 					case 2:
 						if (Client->As_Space_Client()->Is_Guilded()) {
 							
-							Client->Send_Packet(&ClientChatPacketClass(Client->Get_Avatar_ID(), text, 2, NULL));
+							Client->Send_Packet(&ClientChatPacketClass(Client->Get_Avatar_ID(), text, CLIENT_CHAT_TO_GUILD, NULL));
 						} else {
-							Client->As_Space_Client()->Unknown_74D990(0x11, "Not in a guild.", 0);
+							Client->As_Space_Client()->Unknown_74D990(CHAT_TYPE_ERROR_CONTEXT, "Not in a guild.", 0);
 						}
 						break;
 				}
@@ -627,7 +627,7 @@ bool ChatGadgetClass::Unknown_65E250(int index)
 	ChatINI->Put_String(key.section, key.entry, text);
 	ChatINI->Save("chat.ini");
 	sprintf(message, "Quick message %s has been saved in %s.", key.entry, "chat.ini");
-	sclient->Unknown_74D990(0, message, 0);
+	sclient->Unknown_74D990(CHAT_TYPE_CONTEXT, message, 0);
 	return(true);
 }
 

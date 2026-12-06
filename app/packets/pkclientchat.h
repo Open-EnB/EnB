@@ -19,6 +19,15 @@
 #include "pk.h"
 #include <vector>
 
+enum ClientChatTypeEnum	// NAME 2 builder: the name table 0xBB363C (ClientChatPacketClass::Type)
+{
+	CLIENT_CHAT_TO_TARGET = 0,	// NAME 2 builder: 'To_Target' of 0xBB363C
+	CLIENT_CHAT_TO_GROUP,	// NAME 2 builder: 'To_Group' of 0xBB363C
+	CLIENT_CHAT_TO_GUILD,	// NAME 2 builder: 'To_Guild' of 0xBB363C
+	CLIENT_CHAT_TO_LOCAL_AREA,	// NAME 2 builder: 'To_Local_Area' of 0xBB363C
+	CLIENT_CHAT_TO_ENTIRE_SECTOR	// NAME 2 builder: 'To_Entire_Sector' of 0xBB363C
+};
+
 // opcode 51 (0x0033, CLIENT_CHAT): vtable 0xB09E10, constructor 0x8786E0, 0x20 bytes
 class ClientChatPacketClass : public VirtualPacketClass  // NAME 3 agree qwen+sonnet: Net-7's opcode name CLIENT_CHAT (the Net-7 opcode table; no structure check)
 {

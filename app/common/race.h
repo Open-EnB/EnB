@@ -29,6 +29,7 @@ enum RaceType	// NAME 3 agree qwen+sonnet: the client's Type_Name 'RaceType'
 	RACE_GAME,	// NAME 2 builder: 'Game' of 0xBB06E0
 	RACE_OTHER	// NAME 2 builder: 'Other' of 0xBB06E0
 };
+#define NUMBER_PLAYER_RACES		3	// NAME 5 assert: 'race >= NUMBER_PLAYER_RACES' (ui_groupfind.cpp, chartemplate.cpp)
 enum RaceBitFieldType {};	// NAME 2 builder: the client's Type_Name 'RaceBitFieldType'
 
 extern char *RaceNames[];											// 0xBB06E0: Terran .. Other (ui_attrb.cpp's 0x547570 indexes it by race)	// NAME 3 agree qwen+sonnet

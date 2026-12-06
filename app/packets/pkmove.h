@@ -17,6 +17,26 @@
 
 #include "pk.h"
 
+// The values the client sends (4 stops, 5 and 6 need the debug mode, 12 is the follow verb). The name table 0xBB56F4 has
+// no row for 3, and its missing comma joins 'Debug_Stop' and 'Jump_Forward'.
+enum MoveTypeEnum	// NAME 2 builder: the name table 0xBB56F4 (MovementPacketClass::MoveType)
+{
+	MOVE_TYPE_FORWARD = 0,	// NAME 2 builder: 'Move_Forward' of 0xBB56F4
+	MOVE_TYPE_BACKWARD,	// NAME 2 builder: 'Move_Backward' of 0xBB56F4
+	MOVE_TYPE_RUN,	// NAME 2 builder: 'Move_Run' of 0xBB56F4
+	MOVE_TYPE_UNKNOWN_3,	// NAME 1 neutral: the cockpit's fast reverse sends it; no name in 0xBB56F4
+	MOVE_TYPE_STOP,	// NAME 2 builder: 'Stop' of 0xBB56F4
+	MOVE_TYPE_DEBUG_MOVE_FORWARD,	// NAME 2 builder: 'Debug_Move_Forward' of 0xBB56F4
+	MOVE_TYPE_DEBUG_MOVE_BACKWARD,	// NAME 2 builder: 'Debug_Move_Backward' of 0xBB56F4
+	MOVE_TYPE_DEBUG_STOP,	// NAME 2 builder: 'Debug_Stop' of 0xBB56F4
+	MOVE_TYPE_JUMP_FORWARD,	// NAME 2 builder: 'Jump_Forward' of 0xBB56F4
+	MOVE_TYPE_JUMP_BACKWARD,	// NAME 2 builder: 'Jump_Backward' of 0xBB56F4
+	MOVE_TYPE_JUMP_TO,	// NAME 2 builder: 'Jump_To' of 0xBB56F4
+	MOVE_TYPE_AUTOPILOT,	// NAME 2 builder: 'Autopilot' of 0xBB56F4
+	MOVE_TYPE_AUTOFOLLOW_TOGGLE,	// NAME 2 builder: 'Autofollow toggle' of 0xBB56F4
+	MOVE_TYPE_AUTOLEVEL_TOGGLE	// NAME 2 builder: 'Autolevel toggle' of 0xBB56F4
+};
+
 // opcode 20 (0x0014, MOVE): vtable 0xB0B344, constructor 0x89D110, 0x14 bytes
 class MovementPacketClass : public VirtualPacketClass  // NAME 5: thunk order A, binary.md 5.11
 {

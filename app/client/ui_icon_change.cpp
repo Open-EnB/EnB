@@ -49,7 +49,7 @@ bool IconChangeInterface::Process_Input(int key)
 	switch (key) {
 		case 1:
 			SoundLibrary::Play_2D_Sound("Roll_Select02b.wav", 2);
-			Client->Send_Packet(&ClientChatPacketClass(Client->Get_Avatar_ID(), "/founder enable", 3, NULL));
+			Client->Send_Packet(&ClientChatPacketClass(Client->Get_Avatar_ID(), "/founder enable", CLIENT_CHAT_TO_LOCAL_AREA, NULL));
 			Deactivate();
 			break;
 		case 2:

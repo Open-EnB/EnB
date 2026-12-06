@@ -114,7 +114,7 @@ bool HotKeysInterface::Process_Input(int key)
 	}
 	switch (key) {
 		case 0:
-			Client->Send_Packet(&MovementPacketClass(Client->Get_Avatar_ID(), 12));
+			Client->Send_Packet(&MovementPacketClass(Client->Get_Avatar_ID(), MOVE_TYPE_AUTOFOLLOW_TOGGLE));
 			return(true);
 		case 1:
 			Client->Send_Packet(&ActionPacketClass(Client->Get_Avatar_ID(), 9, Client->Get_Avatar_ID(), 0));

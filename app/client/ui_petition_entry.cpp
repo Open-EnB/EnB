@@ -169,7 +169,7 @@ void PetitionEntryInterface::Update_Render()
 				break;
 			case USER_SELECT_YES:
 				{
-					Client->As_Space_Client()->Unknown_74D990(0x13, "Petition canceled.", 0);
+					Client->As_Space_Client()->Unknown_74D990(CHAT_TYPE_ERROR_SYSTEM, "Petition canceled.", 0);
 					int closed = Pending;
 					Deactivate();
 					Closed = closed;
