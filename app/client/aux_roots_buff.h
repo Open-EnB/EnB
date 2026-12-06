@@ -1,8 +1,8 @@
 // Earth & Beyond client (reconstruction)
 /*
 **	The buff classes (Ship.BuffArray: Element, Elements, Buff, Buffs; Buff's constructor in its class, where co's
-**	COMDAT order has T<bool>'s destructor 0x6F8C50), for the ship root's class. aux_buff.h adds the element's
-**	constructor.
+**	COMDAT order has T<bool>'s destructor 0x6F8C50), for the ship root's class, and the element's inline constructor
+**	before the Buff class (co's COMDAT order: 0x707430 and its ??_G / ~ before ??_GDeltaBuffClass 0x7076D0 / ~ 0x707700).
 **
 **	// NAME 1 [aux_roots_buff.h]: provisional file name and placement, D137 (the client's headers are not named by any string)
 */
@@ -29,6 +29,23 @@ public:
 	DeltaTemplate<bool> IsActive;	// +0x234  // NAME 5 string: the aux tree's field name
 	DeltaTemplate<DurationClass> ExpirationTime;	// +0x2C0  // NAME 5 string: the aux tree's field name
 };
+
+// Ship.BuffArray.N.Elements.N (0x707430)
+inline
+DeltaBuffElementContainer::DeltaBuffElementContainer(const char *name) :  // NAME 5 thunk A [name 2]
+	DeltaContainer(name),
+	SourceEntity("SourceEntity", ""),
+	SourceObject("SourceObject", ""),
+	Magnitude("Magnitude"),
+	IsActive("IsActive"),
+	ExpirationTime("ExpirationTime", 0)
+{
+	Add(&SourceEntity);
+	Add(&SourceObject);
+	Add(&Magnitude);
+	Add(&IsActive);
+	Add(&ExpirationTime);
+}
 
 // vtable 0xB01EBC: DeltaDerivedItemArrayClass<DeltaBuffElementContainer> on DeltaItemArrayClass<DeltaBuffElementContainer> (vtable 0xB01F18) with a vtable and per-class global of its own (e.g. Ship.BuffArray.N.Elements): the client builds the base, then stores the two
 // NAME 2 net7: Net-7 AuxElements at the same place in the tree, its child count differs (Net-7 Construct 4 children != ours 5)
