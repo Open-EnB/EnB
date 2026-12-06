@@ -1706,7 +1706,7 @@ Base copy: reconstructed. Headers: 727 from reconstructed.
 | client/fonttexture.cpp | reconstructed | 6 | 0 | - | - | - |  |
 | shared/fp_ita.cpp | reconstructed | 9 | 0 | - | - | - |  |
 | shared/fp_tt.cpp | reconstructed | 7 | 0 | - | - | - |  |
-| client/frameint.cpp | reconstructed | 37 | 0 | - | - | - |  |
+| client/frameint.cpp | reconstructed | 36 | 0 | - | - | - |  |
 | shared/g_assert.cpp | reconstructed | 12 | 0 | - | - | - |  |
 | client/gadget.cpp | reconstructed | 65 | 0 | - | - | - |  |
 | client/gadget_collection_interface.cpp | reconstructed | 0 | 0 | - | - | - |  |
@@ -2013,7 +2013,7 @@ Base copy: reconstructed. Headers: 727 from reconstructed.
 | shared/rs_track.cpp | reconstructed | 192 | 0 | - | - | - |  |
 | shared/safe_ptr.cpp | reconstructed | 5 | 0 | - | - | - |  |
 | client/sbase_info.cpp | reconstructed | 66 | 0 | - | - | - |  |
-| client/sbaseview.cpp | reconstructed | 159 | 0 | - | - | - |  |
+| client/sbaseview.cpp | reconstructed | 160 | 0 | - | - | - |  |
 | client/sclient.cpp | reconstructed | 618 | 0 | - | - | - |  |
 | client/scriptedmovie.cpp | reconstructed | 176 | 0 | - | - | - |  |
 | client/scriptedmovieline.cpp | reconstructed | 5 | 0 | - | - | - |  |
@@ -2026,7 +2026,7 @@ Base copy: reconstructed. Headers: 727 from reconstructed.
 | client/ship_pip.cpp | reconstructed | 62 | 0 | - | - | - |  |
 | client/ship_stats_display.cpp | reconstructed | 28 | 0 | - | - | - |  |
 | shared/shipcust_desc.cpp | reconstructed | 98 | 0 | - | - | - |  |
-| client/shiputils.cpp | reconstructed | 52 | 0 | - | - | - |  |
+| client/shiputils.cpp | reconstructed | 51 | 0 | - | - | - |  |
 | client/shortcut_range_gauge.cpp | reconstructed | 15 | 0 | - | - | - |  |
 | client/signal_list.cpp | reconstructed | 27 | 0 | - | - | - |  |
 | client/signal_map.cpp | reconstructed | 27 | 0 | - | - | - |  |
@@ -2144,7 +2144,7 @@ Base copy: reconstructed. Headers: 727 from reconstructed.
 | client/ui_option_control_keys.cpp | reconstructed | 56 | 0 | - | - | - |  |
 | client/ui_option_font.cpp | reconstructed | 53 | 0 | - | - | - |  |
 | client/ui_option_main.cpp | reconstructed | 34 | 0 | - | - | - |  |
-| client/ui_option_quit.cpp | reconstructed | 37 | 0 | - | - | - |  |
+| client/ui_option_quit.cpp | reconstructed | 38 | 0 | - | - | - |  |
 | client/ui_option_slider.cpp | reconstructed | 41 | 0 | - | - | - |  |
 | client/ui_pda_cargo.cpp | reconstructed | 66 | 0 | - | - | - |  |
 | client/ui_pda_equip.cpp | reconstructed | 66 | 0 | - | - | - |  |
