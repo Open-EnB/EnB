@@ -36,8 +36,8 @@ char *Value_To_String(char *buf, int size, char value);					// 0x4A32E0 ("%d")  
 bool String_To_Value(const char *text, char *value);						// 0x4A3310 (sscanf "%d", -128..127)  // NAME 2 builder [text 2, value 1]: as the pairs'
 char *Value_To_String(char *buf, int size, unsigned char value);		// 0x4A3380 ("%u", and 0xff)  // NAME 2 builder [buf 2, size 2, value 1]: as the pairs'
 bool String_To_Value(const char *text, unsigned char *value);			// 0x4A33C0 (sscanf "%u", <= 255)  // NAME 2 builder [text 2, value 1]: as the pairs'
-char *Value_To_String(char *buf, int size, int value);					// 0x4A3410 ("%d")
-bool String_To_Value(const char *text, int *value);						// 0x4A3440 (sscanf "%d")
+char *Value_To_String(char *buf, int size, int value);					// 0x4A3410 ("%d")  // NAME 2 builder [buf 2, size 2, value 1]: as the pairs'
+bool String_To_Value(const char *text, int *value);						// 0x4A3440 (sscanf "%d")  // NAME 2 builder [text 2, value 1]: as the pairs'
 char *Value_To_String(char *buf, int size, short value);					// 0x4A3470 ("%d", movsx word)  // NAME 2 builder [buf 2, size 2, value 1]: as the pairs'
 bool String_To_Value(const char *text, short *value);					// 0x4A34A0 (sscanf "%hd")  // NAME 2 builder [text 2, value 1]: as the pairs'
 char *Value_To_String(char *buf, int size, long value);					// 0x4A34D0 (the "long" pairs)  // NAME 2 builder [buf 2, size 2, value 1]: as the pairs'
@@ -59,12 +59,7 @@ bool String_To_Value(const char *text, __int64 *value);					// 0x4A3AB0  // NAME
 char *Value_To_String(char *buf, int size, unsigned __int64 value);		// 0x4A3AE0 (uncalled: the type by the pairs' order)  // NAME 2 builder [buf 2, size 2, value 1]: as the pairs'
 bool String_To_Value(const char *text, unsigned __int64 *value);		// 0x4A3B10 (uncalled)  // NAME 2 builder [text 2, value 1]: as the pairs'
 
-// The money pair's are MoneyType's own (money.cpp: 0x4F0AB0, 0x4F0BE0, 0x4F0640, called from the pair
-// 0x4A7600-0x4A7670 with the value pushed: 0x4F0BE0 takes the address of its stack argument as this)
-class MoneyType;
-const char *Type_Name(MoneyType);  // NAME 2: describes what it does
-char *Value_To_String(char *buf, int size, MoneyType value);	// NAME 2 builder
-bool String_To_Value(const char *text, MoneyType *value);	// NAME 2 builder
+// (the money pair's are money.h's: money.cpp defines them)
 
 // The pairs' type names (KVPairTemplateClass<T>::Get_Type_Name: float 0x448580, char 0x4C3F00, long 0x8C1190,
 // unsigned int 0x4A8830, __int64 0x8C0F70)

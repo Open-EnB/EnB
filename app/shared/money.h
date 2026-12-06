@@ -46,4 +46,10 @@ public:
 	__int64 Amount;			// +0x00 read and written as 8 bytes; the client's name (money.cpp's asserts, lines 38 and 60)
 };
 
+// The money pair's type name and converters (money.cpp 0x4F0AB0, 0x4F0AD0, 0x4F0BE0, in its order; called from the
+// pair 0x4A7600-0x4A7670 with the value pushed: 0x4F0BE0 takes the address of its stack argument as this)
+const char *Type_Name(MoneyType);  // NAME 2: describes what it does
+bool String_To_Value(const char *text, MoneyType *value);	// NAME 2 builder
+char *Value_To_String(char *buf, int size, MoneyType value);	// NAME 2 builder
+
 #endif //__MONEY_H
