@@ -272,7 +272,12 @@ def address_of(f, lines, known):
     named = re.search(r'_([0-9A-Fa-f]{6})$', f['name'])                        # then an Unknown_XXXXXX name
     if named and int(named.group(1), 16) in known and not marker:
         return int(named.group(1), 16), ' '.join(above)[:300], 'name'
-    for src, texts in (('marker', marker), ('above', above), ('own', [l.split('//', 1)[1] for l in own if '//' in l])):
+    own_c = [l.split('//', 1)[1] for l in own if '//' in l]
+    if '::' not in f['name'] and not f.get('in_class') and any(
+            mark_kind(m.group(1)) in ('inline-helper', 'inline-layer') for c in own_c for m in MARK.finditer(c)):
+        return None, ' '.join(above)[:300], None    # a free helper marked as one has no address: the addresses
+        # its comments name are its callers' / callees' (N36: ui_starbase.cpp Find_Entry, pdaint.cpp PDA_Window_Active)
+    for src, texts in (('marker', marker), ('above', above), ('own', own_c)):
         for text in texts:
             text = MARK_TEXT.sub('', text)      # a D302 mark's `holds ADDR` names the functions held, not this one
             for m in ADDR.finditer(text):
