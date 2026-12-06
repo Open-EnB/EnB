@@ -40,7 +40,21 @@
 #include "encode.h"
 #include "policy.h"
 #include "unknown_changes.h"
+#include "aux_encoder.h"	// the factory roots' policy and encode, shared with tests/auxspawn
 #include "..\duration.h"
+#include "stub_log.h"
+
+// The assert reporters: app.lib's (g_assert.cpp) tell a message server this program does not have, so a
+// failed assert would go unseen. auxreplay.py counts these lines.
+void G_Assert_Report(const char *expr, const char *file, int line)
+{
+	Stub_Log_Line("G_ASSERT failed: %s (%s %d)", expr, file, line);
+}
+
+void Fail_If_Report(const char *expr, const char *file, int line)
+{
+	Stub_Log_Line("FAIL_IF: %s (%s %d)", expr, file, line);
+}
 
 // ------------------------------------------------------------------------- what a decode touched
 
@@ -245,59 +259,17 @@ struct Object
 	DeltaChangeTableClass *Changes;
 };
 
-// the policy UnknownSendRootClass::Initialize (0x4A40B0) gives Player: one rule set, always
-// enabled, with "*" INCLUDE (the client's classes are local to auxdata.cpp)
-class HarnessAlwaysClass : public PolicyConditionClass
-{
-public:
-	virtual bool Evaluate(int, int) { return true; }
-	virtual void Attach(PolicyStateClass *, int) {}
-};
-
-class HarnessIncludeAllClass : public PolicyRuleSetClass
-{
-public:
-	HarnessIncludeAllClass() : Condition(Create_NEW((PolicyConditionClass *)new HarnessAlwaysClass))
-	{
-		Add_Rule(AuxDataName("*"), INCLUDE, -1);
-	}
-	HarnessIncludeAllClass(int) : Condition(Create_NEW((PolicyConditionClass *)new HarnessAlwaysClass))
-	{
-		// the factory's roots: the captures never update a whole root, so the fields below it get a
-		// rule of their own (value 1, which the harness clock always passes); the compile then gives
-		// the root DESCEND
-		Add_Rule(AuxDataName("*.*"), INCLUDE, 1);
-		Add_Rule(AuxDataName("*"), INCLUDE, -1);
-	}
-	virtual RefCountPtr<PolicyConditionClass> Get_Condition(int, int) { return Condition; }
-
-	RefCountPtr<PolicyConditionClass> Condition;
-};
-
-// a factory root's encoder state, as UnknownSendRootClass::Initialize makes Player's
+// a factory root's encoder state (aux_encoder.h), as UnknownSendRootClass::Initialize makes Player's
 static void Encoder_State(Object &o)
 {
 	o.Policy = 0;
 	o.Changes = 0;
 	if (o.Root != 0) {
 		o.Policy = new PolicyClass;
-		o.Policy->Add(new HarnessIncludeAllClass(0));
+		o.Policy->Add(new HarnessIncludeFieldsClass);
 		o.Policy->Bind(o.Policy->Create_State(0, 0), o.Root);
 		o.Changes = new DeltaChangeTableClass(o.Root);
 	}
-}
-
-// UnknownSendRootClass::Encode_Changes (0x4A4660) for a root with its policy and change table
-static LinearBuffer *Encode_Changes(AuxDataClass *root, PolicyClass *policy, DeltaChangeTableClass *changes, unsigned int time)
-{
-	changes->Time = time;
-	if (changes->Root->Dirty || changes->Delta->ChangeState != changes->Root->Stamp) {
-		changes->Scan();
-	}
-	if (changes->Entries[root->Unknown7C].Changed > 0) {
-		return root->Encode(policy, changes);
-	}
-	return 0;
 }
 
 // what the collector lists (for a message the encoder doesn't give back): run again on a copy of
