@@ -370,7 +370,7 @@ public:
 class UnknownB006B8Class : public PositionalStateClass	// NAME 1: neutral (D10), named by its vtable
 {
 public:
-	virtual int Get_Type() { return(UNKNOWN_0); }										// +0x04 0x6F2E30
+	virtual int Get_Type() { return(UNKNOWN_0); }										// +0x04 0x6F2E30  // NAME 5 assert: the base's
 	virtual Matrix3D Get_Current_Transform(unsigned int time) { return(Matrix3D(true)); }		// +0x08 0x6F2E50  // NAME 5 thunk confirmed [time 2 builder]; was Unknown_08: the base's
 	virtual Vector3 Get_Current_Position(unsigned int time) { return(Vector3(0.0f, 0.0f, 0.0f)); }	// +0x0C 0x6F2EA0  // NAME 5 thunk confirmed [time 2 builder]; was Unknown_0C: the base's
 	virtual Vector3 Get_Current_Velocity(unsigned int time) { return(Vector3(0.0f, 0.0f, 0.0f)); }	// +0x10 0x6F2ED0  // NAME 5 thunk confirmed [time 2 builder]; was Unknown_10: the base's

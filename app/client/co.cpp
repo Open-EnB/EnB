@@ -1005,7 +1005,7 @@ bool ClientObjectClass::Unknown_6F5850()
 	}
 	return(false);
 }
-bool ClientObjectClass::Unknown_6F5880() { if (Type >= OBJECT_TYPE_NPC && (Type <= OBJECT_TYPE_PC || Type == OBJECT_TYPE_HULK)) return(true); return(false); }	// 0x6F5880 (0x6F5850's twin; 0x6FCB70 calls it out of line)
+bool ClientObjectClass::Unknown_6F5880() { if (Type >= OBJECT_TYPE_NPC && (Type <= OBJECT_TYPE_PC || Type == OBJECT_TYPE_HULK)) return(true); return(false); }	// 0x6F5880 (0x6F5850's twin; 0x6FCB70 calls it out of line)  // NAME 1 neutral: a type test
 // 0x6F58B0
 bool ClientObjectClass::Unknown_6F58B0()
 {
@@ -1061,7 +1061,7 @@ bool ClientObjectClass::Unknown_6F5A40()
 }
 
 // 0x6F5A60
-bool ClientObjectClass::Unknown_6F5A60() { if (Type == OBJECT_TYPE_PLANET) return(true); return(false); }
+bool ClientObjectClass::Unknown_6F5A60() { if (Type == OBJECT_TYPE_PLANET) return(true); return(false); }  // NAME 1 neutral: a type test
 
 // 0x6F5A80
 bool ClientObjectClass::Is_Component()
@@ -1073,25 +1073,25 @@ bool ClientObjectClass::Is_Component()
 }
 
 // 0x6F5AB0
-bool ClientObjectClass::Unknown_6F5AB0() { if (Type == OBJECT_TYPE_UNKNOWN_5) return(true); return(false); }
+bool ClientObjectClass::Unknown_6F5AB0() { if (Type == OBJECT_TYPE_UNKNOWN_5) return(true); return(false); }  // NAME 1 neutral: a type test
 // 0x6F5AD0
-bool ClientObjectClass::Unknown_6F5AD0() { if (Type == OBJECT_TYPE_UNKNOWN_6) return(true); return(false); }
+bool ClientObjectClass::Unknown_6F5AD0() { if (Type == OBJECT_TYPE_UNKNOWN_6) return(true); return(false); }  // NAME 1 neutral: a type test
 // 0x6F5AF0
-bool ClientObjectClass::Unknown_6F5AF0() { if (Type == OBJECT_TYPE_UNKNOWN_7) return(true); return(false); }
+bool ClientObjectClass::Unknown_6F5AF0() { if (Type == OBJECT_TYPE_UNKNOWN_7) return(true); return(false); }  // NAME 1 neutral: a type test
 // 0x6F5B10
-bool ClientObjectClass::Unknown_6F5B10() { if (Type == OBJECT_TYPE_LIGHT) return(true); return(false); }
+bool ClientObjectClass::Unknown_6F5B10() { if (Type == OBJECT_TYPE_LIGHT) return(true); return(false); }  // NAME 1 neutral: a type test
 // 0x6F5B30
-bool ClientObjectClass::Unknown_6F5B30() { if (Type == OBJECT_TYPE_MISSILE) return(true); return(false); }
+bool ClientObjectClass::Unknown_6F5B30() { if (Type == OBJECT_TYPE_MISSILE) return(true); return(false); }  // NAME 1 neutral: a type test
 // 0x6F5B50
-bool ClientObjectClass::Unknown_6F5B50() { if (Type == OBJECT_TYPE_NEBULA) return(true); return(false); }
+bool ClientObjectClass::Unknown_6F5B50() { if (Type == OBJECT_TYPE_NEBULA) return(true); return(false); }  // NAME 1 neutral: a type test
 // 0x6F5B70
 bool ClientObjectClass::Is_Stargate() { if (Type == OBJECT_TYPE_GATE) return(true); return(false); }
 // 0x6F5B90
-bool ClientObjectClass::Unknown_6F5B90() { if (Type == OBJECT_TYPE_STARBASE) return(true); return(false); }
+bool ClientObjectClass::Unknown_6F5B90() { if (Type == OBJECT_TYPE_STARBASE) return(true); return(false); }  // NAME 1 neutral: a type test
 // 0x6F5BB0
-bool ClientObjectClass::Unknown_6F5BB0() { if (Type == OBJECT_TYPE_UNKNOWN_13) return(true); return(false); }
+bool ClientObjectClass::Unknown_6F5BB0() { if (Type == OBJECT_TYPE_UNKNOWN_13) return(true); return(false); }  // NAME 1 neutral: a type test
 // 0x6F5BD0
-bool ClientObjectClass::Unknown_6F5BD0() { if (Type == OBJECT_TYPE_UNKNOWN_14) return(true); return(false); }
+bool ClientObjectClass::Unknown_6F5BD0() { if (Type == OBJECT_TYPE_UNKNOWN_14) return(true); return(false); }  // NAME 1 neutral: a type test
 
 // 0x6F5BF0
 bool ClientObjectClass::Is_In_Space()
@@ -1121,7 +1121,7 @@ bool ClientObjectClass::Unknown_6F5C50()
 }
 
 // 0x6F5C80
-bool ClientObjectClass::Unknown_6F5C80() { if (Type == OBJECT_TYPE_UNKNOWN_18) return(true); return(false); }
+bool ClientObjectClass::Unknown_6F5C80() { if (Type == OBJECT_TYPE_UNKNOWN_18) return(true); return(false); }  // NAME 1 neutral: a type test
 
 // 0x6F5CA0
 bool ClientObjectClass::Unknown_6F5CA0()
@@ -1151,11 +1151,11 @@ bool ClientObjectClass::Unknown_6F5D00()
 }
 
 // 0x6F5D30
-bool ClientObjectClass::Unknown_6F5D30() { if (Type == OBJECT_TYPE_UNKNOWN_22) return(true); return(false); }
+bool ClientObjectClass::Unknown_6F5D30() { if (Type == OBJECT_TYPE_UNKNOWN_22) return(true); return(false); }  // NAME 1 neutral: a type test
 // 0x6F5D50
-bool ClientObjectClass::Unknown_6F5D50() { if (Type == OBJECT_TYPE_UNKNOWN_23) return(true); return(false); }
+bool ClientObjectClass::Unknown_6F5D50() { if (Type == OBJECT_TYPE_UNKNOWN_23) return(true); return(false); }  // NAME 1 neutral: a type test
 // 0x6F5D70
-bool ClientObjectClass::Unknown_6F5D70() { if (Type == OBJECT_TYPE_BUILDING) return(true); return(false); }
+bool ClientObjectClass::Unknown_6F5D70() { if (Type == OBJECT_TYPE_BUILDING) return(true); return(false); }  // NAME 1 neutral: a type test
 
 // 0x6F5D90
 bool ClientObjectClass::Unknown_6F5D90()
@@ -1170,11 +1170,11 @@ bool ClientObjectClass::Unknown_6F5D90()
 }
 
 // 0x6F5DC0
-bool ClientObjectClass::Unknown_6F5DC0() { if (Type == OBJECT_TYPE_UNKNOWN_28) return(true); return(false); }
+bool ClientObjectClass::Unknown_6F5DC0() { if (Type == OBJECT_TYPE_UNKNOWN_28) return(true); return(false); }  // NAME 1 neutral: a type test
 // 0x6F5DE0
-int ClientObjectClass::Unknown_6F5DE0() { return(Type == OBJECT_TYPE_DECO); }
+int ClientObjectClass::Unknown_6F5DE0() { return(Type == OBJECT_TYPE_DECO); }  // NAME 1 neutral: a type test
 // 0x6F5E00
-int ClientObjectClass::Unknown_6F5E00() { return(Type == OBJECT_TYPE_MANUFACTURING_LAB); }
+int ClientObjectClass::Unknown_6F5E00() { return(Type == OBJECT_TYPE_MANUFACTURING_LAB); }  // NAME 1 neutral: a type test
 // 0x6F5E20
 bool ClientObjectClass::Is_Harvestable() { return(Type == OBJECT_TYPE_HARVESTABLE); }
 
