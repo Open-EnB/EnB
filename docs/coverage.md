@@ -4,10 +4,10 @@ Functions named so far, by region and by the kind of evidence. "Exact" means pro
 
 | Region | Functions found | Named | Exact | vtable | strings | Named bytes (approx.) |
 |---|---|---|---|---|---|---|
-| app (E&B, 0x401000-0x8C1B50) | 19887 | 18566 | 16238 | 89 | 2239 | 3438 KB |
-| libraries (0x8C1B50-end) | 8031 | 7326 | 7280 | 1 | 45 | 1336 KB |
+| app (E&B, 0x401000-0x8C1B50) | 19887 | 18565 | 18497 | 42 | 26 | 3301 KB |
+| libraries (0x8C1B50-end) | 8031 | 7327 | 7282 | 1 | 44 | 1337 KB |
 
-Functions first named through vtables in this run: 130.
+Functions first named through vtables in this run: 43.
 
 | Compiler / linker output in the library region | Starts | Bytes |
 |---|---|---|
@@ -19,11 +19,11 @@ The /GX stub area holds 4416 frame-handler thunks; the function that installs ea
 | Runtime libraries (open entries of 0x8E3600-0x909300 and 0xA17E50-0xA420AC) | Open entries | Explained by the .lib | Bytes | Explained bytes |
 |---|---|---|---|---|
 | COMSUPP | 7 | 5 | 756 | 595 |
-| LIBCMT | 56 | 31 | 6276 | 1678 |
+| LIBCMT | 57 | 32 | 6287 | 1689 |
 | LIBCPMT | 66 | 66 | 7620 | 7620 |
 | d3dx8 | 4 | 3 | 143 | 41 |
 | none | 6 | 0 | 677 | 0 |
-| **all** | 139 | 105 | 15472 | 9934 |
+| **all** | 140 | 106 | 15483 | 9945 |
 
 "Explained by the .lib": the entry is tiled end to end by functions of the library objects (d3dx8, libcpmt, libcmt, comsupp; tools/re/rttile.py, docs/data/rtlib-tiling.json). They are Microsoft code, not the tree's: unproven by name only because the pieces are short, repeated or not at a verified start (docs/library-matching.md §3.7).
 
