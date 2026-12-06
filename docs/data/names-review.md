@@ -10,7 +10,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 5 | the client names it (a string, RTTI, an assert, `__FILE__`, the thunk order) | 3917 | 653 |
 | 4 | unused | 0 | 0 |
 | 3 | two models agree, and the name follows the conventions | 6089 | 0 |
-| 2 | one namer's description of what it is or does | 10841 | 3064 |
+| 2 | one namer's description of what it is or does | 10843 | 3064 |
 | 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 17037 | 4602 |
 
 ## For review (score 3 and below)
@@ -15697,7 +15697,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `UIManuTechLevelFilterClass` | `app/shared/auxdata/formula_entry.h:37` | neutral (D10) |
 | 1 | `Unknown_Set_Size` | `app/shared/auxdata/linearbu.cpp:279` | untagged neutral name |
 | 1 | `Unknown_Set_Size` | `app/shared/auxdata/linearbu.h:44` | untagged neutral name |
-| 1 | `Unknown04` | `app/shared/auxdata/linearbu.h:49` | untagged neutral name |
+| 1 | `Unknown04` | `app/shared/auxdata/linearbu.h:51` | untagged neutral name |
 | 1 | `Unknown10` | `app/shared/auxdata/lookup.cpp:28` | untagged neutral name |
 | 1 | `i` | `app/shared/auxdata/lookup.cpp:105` | neutral |
 | 1 | `i` | `app/shared/auxdata/lookup.h:41` | neutral: parameter of Find_Entry |
@@ -17258,6 +17258,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `avatar` | `app/client/avatar_file.cpp:108` | builder: parameter of AvatarFileClass::Save_Avatar |
 | 2 | `ship` | `app/client/avatar_file.cpp:108` | builder: parameter of AvatarFileClass::Save_Avatar |
 | 2 | `name` | `app/client/avatar_file.cpp:108` | builder: parameter of AvatarFileClass::Save_Avatar |
+| 2 | `checksum` | `app/client/avatar_file.cpp:121` | builder |
 | 2 | `size` | `app/client/avatar_file.cpp:135` | builder |
 | 2 | `avatar_file.h` | `app/client/avatar_file.h:17` | d24: by convention from its class AvatarFileClass (thunk order) and its place in retail's object order (between avatar and nlp) |
 | 2 | `Set_Name` | `app/client/avatar_file.h:35` | what it does |
@@ -26042,9 +26043,10 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `Skip` | `app/shared/auxdata/linearbu.h:39` | describes what it does |
 | 2 | `Grow` | `app/shared/auxdata/linearbu.h:40` | describes what it does |
 | 2 | `Get_Free` | `app/shared/auxdata/linearbu.h:46` | builder: what it returns |
-| 2 | `Size` | `app/shared/auxdata/linearbu.h:50` | builder: after the assert's parameter size (linearbu.cpp) |
-| 2 | `Pos` | `app/shared/auxdata/linearbu.h:53` | builder: after the assert's parameter pos (linearbu.cpp) |
-| 2 | `OwnsBuffer` | `app/shared/auxdata/linearbu.h:54` | describes what it does |
+| 2 | `Get_Buffer` | `app/shared/auxdata/linearbu.h:48` | builder: what it returns |
+| 2 | `Size` | `app/shared/auxdata/linearbu.h:52` | builder: after the assert's parameter size (linearbu.cpp) |
+| 2 | `Pos` | `app/shared/auxdata/linearbu.h:55` | builder: after the assert's parameter pos (linearbu.cpp) |
+| 2 | `OwnsBuffer` | `app/shared/auxdata/linearbu.h:56` | describes what it does |
 | 2 | `LookupBuilderClass` | `app/shared/auxdata/lookup.cpp:11` | describes what it does |
 | 2 | `LookupBuilderClass` | `app/shared/auxdata/lookup.cpp:14` | builder |
 | 2 | `lookup` | `app/shared/auxdata/lookup.cpp:14` | builder: parameter of LookupBuilderClass |
@@ -33177,9 +33179,9 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 3 | `Set_Size` | `app/shared/auxdata/linearbu.h:42` | agree qwen+sonnet: describes what it does |
 | 3 | `Get_Capacity` | `app/shared/auxdata/linearbu.h:43` | agree qwen+sonnet: describes what it does |
 | 3 | `Reallocate` | `app/shared/auxdata/linearbu.h:45` | agree qwen+sonnet; was Set_Capacity: describes what it does |
-| 3 | `Buffer` | `app/shared/auxdata/linearbu.h:48` | agree qwen+sonnet: describes what it does |
-| 3 | `Capacity` | `app/shared/auxdata/linearbu.h:51` | agree qwen+sonnet: after the assert's parameter capacity (linearbu.cpp) |
-| 3 | `GrowBy` | `app/shared/auxdata/linearbu.h:52` | agree qwen+sonnet: describes what it does |
+| 3 | `Buffer` | `app/shared/auxdata/linearbu.h:50` | agree qwen+sonnet: describes what it does |
+| 3 | `Capacity` | `app/shared/auxdata/linearbu.h:53` | agree qwen+sonnet: after the assert's parameter capacity (linearbu.cpp) |
+| 3 | `GrowBy` | `app/shared/auxdata/linearbu.h:54` | agree qwen+sonnet: describes what it does |
 | 3 | `Is_Changed` | `app/shared/auxdata/lookup.h:39` | agree qwen+sonnet; was Unknown_Test_70_Above_1 |
 | 3 | `Is_Changed` | `app/shared/auxdata/lookup.h:43` | agree qwen+sonnet; was Unknown_Test_70_Above_1 |
 | 3 | `Parts` | `app/shared/auxdata/name.h:55` | agree qwen+sonnet: describes what it does |
