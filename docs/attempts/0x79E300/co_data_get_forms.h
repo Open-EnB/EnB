@@ -53,3 +53,57 @@
 // or not inline. The swap is decided outside these texts: parked until a function-wide lever turns up.
 // Trap: a trybatch form on data_binder.h alone compiles the tree's header (co_data.h's quoted include finds its
 // tree neighbour): add no-op hunks on co_data.h and g_assert.h.
+//
+// Run 2026-12-05, builder N1 (Fable, high): EXACT (0x79E300 and its four twins), 232 forms in 10 trybatch batches
+// (variants in the N1b worktree's .work/N1/v_79e300_{ck,b,c,d,e,f,g,h,i,j}.py).
+//
+// 1. The thunk order's names (lever b). The binder's key is 'const ClientObjectClass *' and the value maps hash
+//    with a global struct 'pointer_hash' (pair's constructor in 5 of 5 windows with QBV / ABQBV; hashtable::resize
+//    in 5 of 5 with 'Upointer_hash@@' out of a dictionary search): 35 slots of the object on order. No code
+//    change (VC6 binds 'const KEY &' to a 'ClientObjectClass *' lvalue directly); operator() forms of pointer_hash
+//    (const void *, const void *const &, a template, casts) compile alike. Still off order, names not found (1-3
+//    token dictionaries, the client's own class vocabulary, template arguments PBV / PAV / V / with the hasher,
+//    non-template, public / private / protected): the binder class, its Instance / Has / Get / Remove /
+//    Get_Value_Map, the tag type, the access function 0x79E300 and the Get_ / Remove_ wrappers.
+//
+// 2. The register swap (the residue). Diagnostic batch f (never kept): a live reference to Bind's name, a store
+//    to an extern, placed in Make_Value_Map:
+//        right after the name's definition, or after the map lookup (before the 'if')   -> the client's esi / edi
+//        inside the 'if', or after it (before the return)                               -> the swap stays
+//        two of them after the 'if', or one inside and one after                        -> the client's esi / edi
+//        a store of the value map at the end                                            -> the swap stays
+//    So VC6 gives the first register (esi) to the heavier variable, references weighted by block: 1 before the
+//    branch, half inside the 'if' and after the join; a tie goes to the earlier symbol. Name: 2.5; one value-map
+//    variable: 3.5. Batch g then split the value map's variable:
+//        found (typed or void *) + value_map, 'if (found == 0) { made } else { value_map = found; }'   EXACT
+//        the same with the branches in the other order                                               EXACT
+//        two returns ('if (found != 0) return(found);' or a 'made' local returned in the if)         registers
+//                                                         right, frame 0x48 (the client 0x50)
+//        a 'made' local copied to value_map, 'Types[name] = value_map = new', the assignment's value,
+//        'void *value_map' cast at the return                                                        the swap stays
+//    (E14's 'void *found' form and the earlier early-return form differed from these: they kept one variable
+//    through the 'if' or changed the frame.)
+//
+// 3. The two dead reads (D302; they stay, marked as devices). On the exact form (batch h, 43 forms: dead reads
+//    {both off, Get's off, Bind's off} x tag {plain, constructor, constructor + passed through Bind, passed
+//    through Bind} x Make_Value_Map {found-else, two returns, one variable}): only the forms with both reads are
+//    exact (found-else, with or without the tag through Bind). Closest without one: Bind's off, residue 8, frame
+//    0x4C, 230 rows of 233 (the Has part's first const_iterator conversion inlines); both off with the tag's
+//    constructor: residue 14, frame 0x50, 229 rows (one conversion of the Has part and one of the Get part
+//    inline, edi pushed in the prologue); with the tag through Bind as well: 242 rows (Bind's string constructor
+//    inlines). Before the split (batches c, d, e): a tag destructor (frame 0x44), a tag local, a Name() layer,
+//    user-written binder constructor / destructor, 'it->second', the binder's Get by value, Has / Peek statics
+//    on the access class (frame 0x40), a Create static (Get then inlines into the wrappers and is not emitted):
+//    none gives the client's inlining without the reads.
+//
+// 4. D302, second round (batches i and j, --file-check). Bind without the Make_Value_Map layer (the same
+//    statements in Bind): frame 0x54 or 0x6C, never the client's. Has's last line as two returns
+//    ('if (it == value_map->end()) { return(false); } return(true);' or the mirror) with Get's read kept and
+//    Bind's off: residue 4, frame 0x50, 231 rows: it spends what Bind's read spends, but the comparison loses
+//    its setne (the client's 0x79E3ED) and Has's own instances are lost. Spellings that keep the setne
+//    ('!(it == end)', a bool local, a ternary, a bool cast, an end local, an explicit conversion) compile as
+//    the plain form: residue 8, frame 0x4C. With Get's read off every form has 194 rows or fewer of 233 and
+//    four EH states of six (a top-level callee out of line): Get's read is the larger of the two.
+//    Lead for the next round: the missing cost is small and sits in the Has / Get path before Bind (one more
+//    basic block in Has does it); a form of Get_Value_Map's or Has's source with the client's code and one
+//    more inline unit would remove Bind's read.

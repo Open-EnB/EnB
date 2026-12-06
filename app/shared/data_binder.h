@@ -109,7 +109,7 @@ public:
 	{
 		std::hash_map<KEY, T *, pointer_hash> *value_map = Make_Value_Map(DataBinderType<T>());  // NAME 2 builder
 		(*value_map)[key] = data;
-		Types.size();	// device (D302): dead-read x1, holds 0x79E300 0x79E8B0 0x79EC90 0x79F070 0x79F450 (without it: frame 0x4C, basic_string::assign called)
+		Types.size();	// device (D302): dead-read x1, holds 0x79E300 0x79E8B0 0x79EC90 0x79F070 0x79F450 (without it: frame 0x4C, the Has part's first const_iterator conversion inlines)
 	}
 
 	// The type's map, made when the type has none (inline in co_data.h's Get: the client takes the name once).

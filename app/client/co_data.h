@@ -55,14 +55,14 @@ public:
 	// The binder's Has, Get and Bind inline (Bind's Make_Value_Map too: the type name in esi, the type's map in edi). The dead
 	// Get_Game_ID read is not the client's: with the one in the binder's Bind it gives the client's inlining (the type map's
 	// (n, hash, equal) constructor 0x79E6E0, the const_iterator conversions 0x7A0920 and the value map's constructor 0x7A2140
-	// called); without the two the frame is 0x4C and the conversions inline
+	// called); no form tried without them does (docs/attempts/0x79E300)
 	static T *Get(ClientObjectClass *co, bool create)  // 0x79E300 (radar), 0x79E8B0 (gutter), 0x79EC90 (starmap), 0x79F070 (navigation), 0x79F450 (emote)  // NAME 2 builder [co 2 builder, create 2 builder]: what it does
 	{
 		DataBinderClass<const ClientObjectClass *> &binder = DataBinderClass<const ClientObjectClass *>::Instance();  // NAME 2 builder
 		if (binder.Has(co, DataBinderType<T>())) {
 			return(binder.Get(co, DataBinderType<T>()));
 		}
-		co->Get_Game_ID();	// device (D302): dead-read x1, holds 0x79E300 0x79E8B0 0x79EC90 0x79F070 0x79F450 (without it: the const_iterator conversions inline)
+		co->Get_Game_ID();	// device (D302): dead-read x1, holds 0x79E300 0x79E8B0 0x79EC90 0x79F070 0x79F450 (without it: 194 rows of 233, four EH states of six)
 		if (!create) {
 			return(0);
 		}
