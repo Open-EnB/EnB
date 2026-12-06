@@ -21,7 +21,7 @@ class CameraEffectClass	// NAME 3 agree qwen+sonnet; was UnknownAFFE6CClass: neu
 {
 public:
 	CameraEffectClass(CameraEffectsClass *owner);	// 0x6E3530 (SList's slot +0x10, 0x6E4250)  // NAME 1 [owner]: neutral
-	~CameraEffectClass() { Owner->Remove(this); }	// (inline in 0x6E2CC0: SList's slot +0x1C, 0x6E4440; not virtual)
+	~CameraEffectClass();							// 0x6E3560 (inline in 0x6E2CC0: SList's slot +0x1C, 0x6E4440; not virtual)
 	virtual bool Unknown_00() { return(false); }	// +0x00 (true while the effect still moves the camera)
 	CameraEffectsClass *Owner;						// +0x04
 };
@@ -270,7 +270,7 @@ CameraEffectClass::CameraEffectClass(CameraEffectsClass *owner) : Owner(owner)
 {
 	Owner->Add_Tail(this);
 }
-
+CameraEffectClass::~CameraEffectClass() { Owner->Remove(this); }	// 0x6E3560
 // 0x6E3590
 UnknownAFFE64Class::UnknownAFFE64Class(CameraEffectsClass *owner, const Vector3 &force) : CameraEffectClass(owner), Unknown08(force)
 {
@@ -280,6 +280,26 @@ UnknownAFFE64Class::UnknownAFFE64Class(CameraEffectsClass *owner, const Vector3 
 	}
 	Unknown14.Set(0.0f, true);
 	Unknown14.Set_Desired(1.0f, 0.0015f);
+}
+
+// 0x6E3710
+bool UnknownAFFE64Class::Unknown_00()
+{
+	float value = Get_Accel_Value(Unknown14, WW3D::Get_Frame_Time());
+	if (value >= 1.0f) {
+		return(false);
+	}
+	if (value <= 0.33f) {
+		value = value * 3.030303f;
+	} else {
+		value = 1.0 - (value - 0.33f) * 1.4925374f;
+	}
+	value = value * 10.0f;
+	Owner->Unknown18.X += value * Unknown08.X;
+	Owner->Unknown18.Y += value * Unknown08.Y;
+	Owner->Unknown18.Z += value * Unknown08.Z;
+	Owner->Unknown24 = true;
+	return(true);
 }
 
 // 0x6E37F0
@@ -324,26 +344,6 @@ UnknownAFFE84Class::UnknownAFFE84Class(CameraEffectsClass *owner, float damage) 
 		Unknown0C.Set_Desired(0.0f, rate);
 		Unknown08 = Unknown08 * 0.12f;
 	}
-}
-
-// 0x6E3710
-bool UnknownAFFE64Class::Unknown_00()
-{
-	float value = Get_Accel_Value(Unknown14, WW3D::Get_Frame_Time());
-	if (value >= 1.0f) {
-		return(false);
-	}
-	if (value <= 0.33f) {
-		value = value * 3.030303f;
-	} else {
-		value = 1.0 - (value - 0.33f) * 1.4925374f;
-	}
-	value = value * 10.0f;
-	Owner->Unknown18.X += value * Unknown08.X;
-	Owner->Unknown18.Y += value * Unknown08.Y;
-	Owner->Unknown18.Z += value * Unknown08.Z;
-	Owner->Unknown24 = true;
-	return(true);
 }
 
 // 0x6E3B60
