@@ -199,7 +199,7 @@ void ENBSceneClass::Apply_Projectors(CameraClass * camera)
 #include "..\..\wwmath\colmathinlines.h"
 
 // @0x75FB00
-// NOT EXACT: res 34 (explain.py: field-offset; x87 operand order only): the two inlined Compute_Point sites; the client's first site has the row order our second gets (sig.py, attempts.py show 0x75FB00). The box test through AABoxClass::Contains makes the Inverse_Transform_Vector rows the client's
+// NOT EXACT: res 28 (explain.py: field-offset; x87 operand order only): the two inlined Compute_Point sites; the client's first site has the row order our second gets (sig.py, attempts.py show 0x75FB00). AABoxClass(points, 16) temporary + params initialised cuts 34 -> 28 with frame 0x13c and r7 exact
 void ENBSceneClass::Cast_Box(const OBBoxClass &to, const OBBoxClass &from, const Vector3 &move, CastResultStruct *result, RenderObjClass *ignore, bool ship)
 {
 	Vector3 points[16];
@@ -207,10 +207,7 @@ void ENBSceneClass::Cast_Box(const OBBoxClass &to, const OBBoxClass &from, const
 	for (int i = -1; i <= 1; i += 2) {
 		for (int j = -1; j <= 1; j += 2) {
 			for (int k = -1; k <= 1; k += 2) {
-				float params[3];
-				params[0] = (float)i;
-				params[1] = (float)j;
-				params[2] = (float)k;
+				float params[3] = { (float)i, (float)j, (float)k };	// NAME 2 builder
 				to.Compute_Point(params, &points[count]);
 				count++;
 				from.Compute_Point(params, &points[count]);
@@ -218,8 +215,7 @@ void ENBSceneClass::Cast_Box(const OBBoxClass &to, const OBBoxClass &from, const
 			}
 		}
 	}
-	AABoxClass box(points, 16);
-	AABoxIntersectionTestClass aabox_test(box, COLLISION_TYPE_3);
+	AABoxIntersectionTestClass aabox_test(AABoxClass(points, 16), COLLISION_TYPE_3);	// NAME 2 builder
 	OBBoxCollisionTestClass obbox_test(to, move, result, COLLISION_TYPE_3);
 
 	RefMultiListIterator<RenderObjClass> it(&UnknownDC);
