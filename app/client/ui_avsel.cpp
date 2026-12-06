@@ -329,7 +329,7 @@ AvatarSelectionInterface::AvatarSelectionInterface(UIViewClass *view, LayerClass
 		strcpy(name, Unknown_B7B8E0[i]);
 		RenderObjClass *robj = model->Get_Sub_Object_By_Name(name);
 		Unknown_496AE0(robj, 0);
-		GadgetClass *gadget = new ButtonGadgetClass(robj, layer, 0x55, 3);
+		GadgetClass *gadget = new ButtonGadgetClass(robj, layer, GadgetClass::LEFTPRESS | GadgetClass::LEFTRELEASE | GadgetClass::RIGHTPRESS | GadgetClass::RIGHTRELEASE, 3);	// NAME 2 builder
 		Unknown09C[i] = gadget;
 		Unknown64.Unknown_6870E0(gadget, i + 1, View, 1, 1);
 		robj->Release_Ref();
@@ -339,7 +339,7 @@ AvatarSelectionInterface::AvatarSelectionInterface(UIViewClass *view, LayerClass
 	if (LoginTask->ReferralAvailable) {
 		RenderObjClass *robj = model->Get_Sub_Object_By_Name("click_me");
 		Unknown_496AE0(robj, 0);
-		ReferralButton = new ButtonGadgetClass(robj, layer, 0x55, 3);
+		ReferralButton = new ButtonGadgetClass(robj, layer, GadgetClass::LEFTPRESS | GadgetClass::LEFTRELEASE | GadgetClass::RIGHTPRESS | GadgetClass::RIGHTRELEASE, 3);
 		Unknown64.Unknown_6870E0(ReferralButton, 0x11, View, 1, 1);
 		robj->Release_Ref();
 	} else {
@@ -806,7 +806,7 @@ void AvatarSelectionInterface::Unknown_55E370(bool active)
 					sprintf(name, "DUDE%02d", i);
 					CharacterView->ViewRObjs[1]->Add_Sub_Object_To_Bone(Avatars[i], name);
 					Avatars[i]->Unknown_77E3D0(1);
-					AvatarGadgets[i] = new ButtonGadgetClass(Avatars[i]->Peek_Body_Obj(), *CharacterView->Get_Layer(), 0x55, 0);
+					AvatarGadgets[i] = new ButtonGadgetClass(Avatars[i]->Peek_Body_Obj(), *CharacterView->Get_Layer(), GadgetClass::LEFTPRESS | GadgetClass::LEFTRELEASE | GadgetClass::RIGHTPRESS | GadgetClass::RIGHTRELEASE, 0);
 					AvatarGadgets[i]->Unknown2C_0A = true;
 					AvatarGadgets[i]->Set_Last_Sort_Group(true);
 					Unknown64.Unknown_6870E0(AvatarGadgets[i], i + 11, View, 1, 1);
@@ -1164,7 +1164,7 @@ void AvatarSelectionInterface::Unknown_55F760()
 	for (int i = 0; i < 2; i++) {
 		RefCountPtr<RenderObjClass> robj = Create_Get(BuddyReferralUI->Get_Sub_Object_By_Name(Unknown_B7B958[i]));
 		Unknown_496AE0(robj.Peek(), 0);
-		ReferralButtons[i] = new ButtonGadgetClass(robj.Peek(), *Layer, 0x55, 3);
+		ReferralButtons[i] = new ButtonGadgetClass(robj.Peek(), *Layer, GadgetClass::LEFTPRESS | GadgetClass::LEFTRELEASE | GadgetClass::RIGHTPRESS | GadgetClass::RIGHTRELEASE, 3);
 		Unknown64.Unknown_6870E0(ReferralButtons[i], i + 1, View, 1, 0);
 	}
 	ReferralEditBox = new FontSysEditGadget(this, 20, "ENTRY_NAME_BUDDYREF1", BuddyReferralUI.Peek(), Unknown_B08CAC | Unknown_B08CBC | Unknown_B08CC0, 0);

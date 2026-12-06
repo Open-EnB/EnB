@@ -891,7 +891,7 @@ void RegistrationInterface::Unknown_5F2B20(int id, const char *name, const char 
 	RenderObjClass *robj = !in_frame ? DialogRenderObj->Get_Sub_Object_By_Name(name) : UnknownBC->Peek_Model()->Get_Sub_Object_By_Name(name);
 	G_ASSERT(robj);
 	Unknown_496AE0(robj, false);
-	ButtonGadgetClass *gadget = new ButtonGadgetClass(robj, *Layer, 5, 3);
+	ButtonGadgetClass *gadget = new ButtonGadgetClass(robj, *Layer, GadgetClass::LEFTPRESS | GadgetClass::LEFTRELEASE, 3);	// NAME 2 builder
 	RegistrationButtonStruct button;
 	button.Gadget = gadget;
 	button.Name = name;
