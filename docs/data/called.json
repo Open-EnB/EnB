@@ -1902,6 +1902,9 @@
 "?Unknown_Restore_Device@WW3D@@SA?AW4WW3DErrorType@@XZ": [
 "0x9179D0"
 ],
+"?Unknown_Resume_All@WWAudioClass@@QAEXXZ": [
+"0x9F4720"
+],
 "?Unlock@SurfaceClass@@QAEXXZ": [
 "0x94D7E0"
 ],

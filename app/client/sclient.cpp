@@ -1245,7 +1245,7 @@ void SpaceClientClass::Unknown_744560(int arg)	// NAME 1 neutral: a placeholder 
 }
 
 // 0xBB9C40: DX8Wrapper::_EnableTriangleDraw (DX8Wrapper::Draw 0x9252A0 reads it): both off while 0x744690 renders the first frames
-// NOT EXACT: order only (B97, 15 rows with registers masked): the client's copy of the camera's transform interleaves its loads and stores, ours copies row by row (as 0x7ECDC0's)
+// (N25: exact once the listener sits in an if (camera != NULL) block; the early-return form copied tm row by row)
 // 0x744690: ClientTaskClass::Render's frame: the loading view's while loading, else the current view's, then the listener
 void SpaceClientClass::Render()
 {
@@ -1303,21 +1303,21 @@ void SpaceClientClass::Render()
 		camera = (RenderObjClass *)Unknown12B8;
 		if (camera == NULL) camera = MainView->Unknown_7C();
 	}
-	if (camera == NULL) {
-		return;
+	// the listener in a block (as mclient 0x7ECDC0): an early return on a NULL camera keeps VC6 from interleaving tm's copy
+	if (camera != NULL) {
+		Matrix3D tm = camera->Get_Transform();	// NAME 2 builder
+		if (camera->Class_ID() == RenderObjClass::CLASSID_CAMERA) {
+			tm.Rotate_X(-1.5707964f);
+			tm.Rotate_Z(1.5707964f);
+		}
+		SoundLibrary::Set_Listener_Transform(tm);
+		Unknown_74BFB0();
+		if (SectorSound) {
+			float z = tm[2][3];	// NAME 2 builder
+			SectorSound->Update(CurrentTime, z);
+		}
+		SoundLibrary::On_Frame_Update();
 	}
-	Matrix3D tm = camera->Get_Transform();	// NAME 2 builder
-	if (camera->Class_ID() == RenderObjClass::CLASSID_CAMERA) {
-		tm.Rotate_X(-1.5707964f);
-		tm.Rotate_Z(1.5707964f);
-	}
-	SoundLibrary::Set_Listener_Transform(tm);
-	Unknown_74BFB0();
-	if (SectorSound) {
-		float z = tm[2][3];	// NAME 2 builder
-		SectorSound->Update(CurrentTime, z);
-	}
-	SoundLibrary::On_Frame_Update();
 }
 
 

@@ -5725,7 +5725,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_568690` | `app/client/sclient.cpp:1257` | untagged neutral name |
 | 1 | `Unknown_Resume_All` | `app/client/sclient.cpp:1295` | untagged neutral name |
 | 1 | `Unknown6C` | `app/client/sclient.cpp:1301` | untagged neutral name |
-| 1 | `Unknown_74BFB0` | `app/client/sclient.cpp:1315` | untagged neutral name |
+| 1 | `Unknown_74BFB0` | `app/client/sclient.cpp:1314` | untagged neutral name |
 | 1 | `Unknown_Chase_Flag` | `app/client/sclient.cpp:2061` | neutral: (D10) |
 | 1 | `SpaceClientClass::Unknown_744C10` | `app/client/sclient.cpp:2064` | neutral: a placeholder kept (sclient.h's; moved to the client's order only) |
 | 1 | `Unknown_78` | `app/client/sclient.cpp:2071` | untagged neutral name |
@@ -20186,8 +20186,8 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `sorting_draw` | `app/client/sclient.cpp:1278` | builder |
 | 2 | `on` | `app/client/sclient.cpp:1279` | builder |
 | 2 | `camera` | `app/client/sclient.cpp:1298` | builder |
-| 2 | `tm` | `app/client/sclient.cpp:1309` | builder |
-| 2 | `z` | `app/client/sclient.cpp:1317` | builder |
+| 2 | `tm` | `app/client/sclient.cpp:1308` | builder |
+| 2 | `z` | `app/client/sclient.cpp:1316` | builder |
 | 2 | `SpaceClientClass::Add_Object` | `app/client/sclient.cpp:2043` | builder: ClientClass's slot |
 | 2 | `object` | `app/client/sclient.cpp:2043` | builder: parameter of SpaceClientClass::Add_Object |
 | 2 | `SpaceClientClass::Remove_Object` | `app/client/sclient.cpp:2050` | builder: ClientClass's slot |
