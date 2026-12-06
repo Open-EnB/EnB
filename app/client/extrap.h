@@ -288,7 +288,7 @@ class FormationNode : public StateNode  // NAME 5: thunk order A, binary.md 5.11
 public:
 	FormationNode(ClientClass *client, FormationPositionalUpdatePacketClass *packet);	// 0x714340  // NAME 5 thunk probable [client 2 builder, packet 1 neutral]: what postate's state passes; ctors take ClientClass *, 3 of 70 slots, chance 9.6e-7 (S2); the member stays a SpaceClientClass *, so the init casts
 	virtual void Get_State(unsigned int time, Vector3 *position, Quaternion *orientation, Vector3 *velocity, float *speed, Vector3 *rotrate, bool predict);	// +0x1C 0x714410  // NAME 5 thunk probable [time 2 builder, position 5 assert, orientation 5 assert, velocity 5 assert, speed 5 assert, rotrate 5 assert, predict 2 builder]; was Unknown_1C: as the base's
-	virtual void Set_Motion(unsigned int time, float *speed, float *acceleration, float *turn_rate, float *tilt_rate);	// +0x20 0x7147B0  // NAME 2: as the base's  // NAME 5: thunk order probable, binary.md 5.11
+	virtual void Set_Motion(unsigned int time, float *speed, float *acceleration, float *turn_rate, float *tilt_rate);	// +0x20 0x7147B0  // NAME 5 thunk probable [time 2, speed 2, acceleration 2, turn_rate 2, tilt_rate 2]: as the base's
 	virtual void End_Tilt(unsigned int time, float rate);	// +0x24 0x7147D0  // NAME 5 assert [time 2 builder, rate 2 builder]: as the base's
 
 	SpaceClientClass *Client;		// +0x04  // NAME 2: what the state passes

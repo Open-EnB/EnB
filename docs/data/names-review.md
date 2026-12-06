@@ -7,10 +7,10 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 
 | Score | Meaning | Names | Of them in the old form |
 |---|---|---|---|
-| 5 | the client names it (a string, RTTI, an assert, `__FILE__`, the thunk order) | 3837 | 646 |
+| 5 | the client names it (a string, RTTI, an assert, `__FILE__`, the thunk order) | 3841 | 645 |
 | 4 | unused | 0 | 0 |
 | 3 | two models agree, and the name follows the conventions | 6097 | 0 |
-| 2 | one namer's description of what it is or does | 10432 | 3066 |
+| 2 | one namer's description of what it is or does | 10450 | 3065 |
 | 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 17043 | 4604 |
 
 ## For review (score 3 and below)
@@ -3943,7 +3943,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown70` | `app/client/inv_render.cpp:474` | untagged neutral name |
 | 1 | `Unknown80` | `app/client/inv_render.cpp:475` | untagged neutral name |
 | 1 | `Unknown84` | `app/client/inv_render.cpp:476` | untagged neutral name |
-| 1 | `Unknown_3C` | `app/client/inv_render.cpp:581` | untagged neutral name |
+| 1 | `Unknown68DC20Class::Unknown_3C` | `app/client/inv_render.cpp:581` | neutral: sets FirstUpdate |
 | 1 | `_Zero` | `app/client/inv_render.cpp:635` | neutral (D10) |
 | 1 | `previous` | `app/client/inv_render.cpp:636` | neutral |
 | 1 | `flag` | `app/client/inv_render.cpp:636` | neutral |
@@ -4002,7 +4002,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_68DA20` | `app/client/inv_render.h:65` | untagged neutral name |
 | 1 | `Unknown58` | `app/client/inv_render.h:67` | untagged neutral name |
 | 1 | `Unknown68DC20Class` | `app/client/inv_render.h:71` | neutral (D10) |
-| 1 | `Unknown_3C` | `app/client/inv_render.h:79` | untagged neutral name |
+| 1 | `Unknown_3C` | `app/client/inv_render.h:79` | neutral: sets FirstUpdate |
 | 1 | `Unknown70` | `app/client/inv_render.h:87` | untagged neutral name |
 | 1 | `Unknown80` | `app/client/inv_render.h:90` | untagged neutral name |
 | 1 | `Unknown84` | `app/client/inv_render.h:91` | untagged neutral name |
@@ -17237,6 +17237,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `delay` | `app/client/avatar.cpp:1695` | builder |
 | 2 | `anim` | `app/client/avatar.cpp:1775` | builder: the animation number of the tag |
 | 2 | `forward` | `app/client/avatar.cpp:3553` | inferred name for the X-axis/direction dot product |
+| 2 | `Get_Num_Sub_Objects` | `app/client/avatar.h:59` | builder: RenderObjClass's |
 | 2 | `Unknown0E8` | `app/client/avatar.h:194` | builder |
 | 2 | `PlayerNLP` | `app/client/avatar.h:195` | PlayerNLP != 0 assert |
 | 2 | `Set_Head_Mode` | `app/client/avatar.h:215` | builder; was Unknown_Inline_231: inline (no thunk slot), sets IsHeadMode and +0x214 = true (the client pairs the two stores at seven sites: the tab switches 0x556B20 / 0x54DFE0 and 0x54BD30 inline it) |
@@ -17395,6 +17396,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `Get_FOV` | `app/client/camera_manager.h:60` | builder: what it returns |
 | 2 | `State` | `app/client/camera_manager.h:67` | the FAIL_IF 'new_state == State' |
 | 2 | `FOV` | `app/client/camera_manager.h:73` | sclient.cpp's |
+| 2 | `CameraEffectClass` | `app/client/cameraeffects.cpp:24` | builder: the class's name |
 | 2 | `Get_Accel_Value` | `app/client/cameraeffects.cpp:69` | builder; was Unknown_Accel_Value: the form 0x6E3710 / 0x6E3B60 inline (an int time, converted after the test; AccelClass::Get_Value takes a float) |
 | 2 | `accel` | `app/client/cameraeffects.cpp:69` | builder: parameter of Get_Accel_Value |
 | 2 | `time` | `app/client/cameraeffects.cpp:69` | builder: parameter of Get_Accel_Value |
@@ -17403,6 +17405,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `field` | `app/client/cameraeffects.cpp:99` | builder: the Shake.Force* / Shake.Damage field (auxdata.h's finds, the name a literal) |
 | 2 | `camera` | `app/client/cameraeffects.cpp:134` | builder: the view's camera (slot +0x54) |
 | 2 | `self` | `app/client/cameraeffects.cpp:258` | builder: the space client (As_Space_Client) |
+| 2 | `CameraEffectClass::~CameraEffectClass` | `app/client/cameraeffects.cpp:273` | builder: the class's name |
 | 2 | `self` | `app/client/cameraeffects.cpp:314` | builder: the space client (As_Space_Client) |
 | 2 | `aux` | `app/client/cameraeffects.cpp:318` | builder |
 | 2 | `max_power` | `app/client/cameraeffects.cpp:323` | builder: the 'MaxShieldPower' field |
@@ -18195,6 +18198,11 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `Negate_Float` | `app/client/extrap.cpp:1858` | 0x7140E0's fchs right after the speed's fld (an inline layer; -x schedules it after the leas) |
 | 2 | `transform` | `app/client/extrap.cpp:1940` | builder: the leader's transform |
 | 2 | `move` | `app/client/extrap.cpp:1961` | builder: the leader's velocity |
+| 2 | `time` | `app/client/extrap.cpp:1975` | builder: parameter of FormationNode::Set_Motion |
+| 2 | `speed` | `app/client/extrap.cpp:1975` | builder: parameter of FormationNode::Set_Motion |
+| 2 | `acceleration` | `app/client/extrap.cpp:1975` | builder: parameter of FormationNode::Set_Motion |
+| 2 | `turn_rate` | `app/client/extrap.cpp:1975` | builder: parameter of FormationNode::Set_Motion |
+| 2 | `tilt_rate` | `app/client/extrap.cpp:1975` | builder: parameter of FormationNode::Set_Motion |
 | 2 | `extrap.h` | `app/client/extrap.h:19` | d24: header name assumed from the client's extrap.cpp |
 | 2 | `StateNode` | `app/client/extrap.h:35` | builder: the client's assert 'Bad function call! StateNode::Set_Motion()' |
 | 2 | `time` | `app/client/extrap.h:39` | builder: parameter of Get_Position |
@@ -18314,7 +18322,11 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `client` | `app/client/extrap.h:289` | builder: parameter of FormationNode |
 | 2 | `time` | `app/client/extrap.h:290` | builder: parameter of Get_State |
 | 2 | `predict` | `app/client/extrap.h:290` | builder: parameter of Get_State |
-| 2 | `Set_Motion` | `app/client/extrap.h:291` | as the base's |
+| 2 | `time` | `app/client/extrap.h:291` | builder: parameter of Set_Motion |
+| 2 | `speed` | `app/client/extrap.h:291` | builder: parameter of Set_Motion |
+| 2 | `acceleration` | `app/client/extrap.h:291` | builder: parameter of Set_Motion |
+| 2 | `turn_rate` | `app/client/extrap.h:291` | builder: parameter of Set_Motion |
+| 2 | `tilt_rate` | `app/client/extrap.h:291` | builder: parameter of Set_Motion |
 | 2 | `time` | `app/client/extrap.h:292` | builder: parameter of End_Tilt |
 | 2 | `rate` | `app/client/extrap.h:292` | builder: parameter of End_Tilt |
 | 2 | `Client` | `app/client/extrap.h:294` | what the state passes |
@@ -22998,6 +23010,8 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `raw` | `app/common/effect_description.cpp:85` | builder: parameter of EffectDescription::Read |
 | 2 | `EffectDescription::Set_Name` | `app/common/effect_description.cpp:120` | builder |
 | 2 | `name` | `app/common/effect_description.cpp:120` | builder: parameter of EffectDescription::Set_Name |
+| 2 | `text` | `app/common/effect_description.cpp:259` | builder: parameter of Fill_Values |
+| 2 | `values` | `app/common/effect_description.cpp:259` | builder: parameter of Fill_Values |
 | 2 | `EffectDescription::Set_Summary` | `app/common/effect_description.cpp:332` | builder |
 | 2 | `summary` | `app/common/effect_description.cpp:332` | builder: parameter of EffectDescription::Set_Summary |
 | 2 | `unknown` | `app/common/effect_description.h:35` | builder: parameter of EffectDescription |
@@ -23376,6 +23390,8 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `Set_Recv_Delay` | `app/common/memconn.h:61` | what it does |
 | 2 | `Clear_Pipe` | `app/common/memconn.h:62` | what it does |
 | 2 | `Connect` | `app/common/memconn.h:74` | what it does |
+| 2 | `Get_Port` | `app/common/memconn.h:83` | builder: what it returns |
+| 2 | `Is_Listening` | `app/common/memconn.h:84` | builder: what it returns |
 | 2 | `Clear_Pending` | `app/common/memconn.h:90` | what it does |
 | 2 | `Is_Listening` | `app/common/memconn.h:101` | what it does |
 | 2 | `Unregister_All` | `app/common/memconn.h:103` | what it does |
@@ -23480,6 +23496,8 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `Try_Connect` | `app/common/udpconn.h:70` | what it does |
 | 2 | `Send_Data` | `app/common/udpconn.h:72` | what it does |
 | 2 | `InRate` | `app/common/udpconn.h:78` | builder: the bytes in (Receive_Packet's samples) |
+| 2 | `Is_Listening` | `app/common/udpconn.h:111` | builder: what it returns |
+| 2 | `Get_Port` | `app/common/udpconn.h:112` | builder: what it returns |
 | 2 | `Mgr` | `app/common/udpconn.h:117` | what it holds |
 | 2 | `Init` | `app/common/udpconn.h:131` | what it does |
 | 2 | `Shutdown_Task` | `app/common/udpconn.h:133` | what it does |
@@ -33599,17 +33617,17 @@ The thunk order: retail's decorated name hashes into its slot of LINK's thunk ta
 | Evidence | Names |
 |---|---|
 | assert | 119 |
-| kind not stated (old form) | 646 |
+| kind not stated (old form) | 645 |
 | rtti | 3 |
 | string | 296 |
 | thunk | 34 |
 | thunk A | 396 |
 | thunk B | 4 |
 | thunk C | 29 |
-| thunk confirmed | 1809 |
+| thunk confirmed | 1812 |
 | thunk confirmed agree qwen+sonnet | 1 |
 | thunk confirmed builder | 3 |
-| thunk probable | 474 |
+| thunk probable | 476 |
 | thunk probable (ClientClass 0x728300 hits too) | 1 |
 | thunk probable (sigpass 2026-12-05) | 12 |
 | thunk probable (slot 0x40EE67, bucket 8133, 5 candidates tried) | 1 |
@@ -33804,6 +33822,7 @@ The thunk order: retail's decorated name hashes into its slot of LINK's thunk ta
 | probable | `Flash_Max_Arrow` | `app/client/gd_slider.h:43` |
 | probable | `Flash_Min_Arrow` | `app/client/gd_slider.h:42` |
 | probable | `FormationNode` | `app/client/extrap.h:289` |
+| probable | `FormationNode::Set_Motion` | `app/client/extrap.cpp:1975` |
 | probable | `GMEditInvInterfaceClass::Remove_All` | `app/client/ui_gm_edit_inv.cpp:296` |
 | probable | `GMEditInvInterfaceClass::Remove_Item` | `app/client/ui_gm_edit_inv.cpp:284` |
 | probable | `GMEditInvInterfaceClass::Update_Highlights` | `app/client/ui_gm_edit_inv.cpp:223` |
@@ -34047,6 +34066,7 @@ The thunk order: retail's decorated name hashes into its slot of LINK's thunk ta
 | probable | `Set_Link` | `app/shared/unknown_45a090.h:20` |
 | probable | `Set_Mapper` | `app/shared/rs_track.h:157` |
 | probable | `Set_Mask` | `app/client/slot_data_render.h:58` |
+| probable | `Set_Motion` | `app/client/extrap.h:291` |
 | probable | `Set_Old_State` | `app/client/co.h:302` |
 | probable | `Set_Old_State` | `app/client/postate.h:214` |
 | probable | `Set_Old_State` | `app/client/postate.h:238` |

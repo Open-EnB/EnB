@@ -108,8 +108,8 @@ class UDPListenerClass : public ConnectionSourceClass	// NAME 3 agree qwen+sonne
 public:
 	UDPListenerClass();												// 0x82E200	// NAME 3 agree qwen+sonnet
 	virtual ~UDPListenerClass();									// +0x00 0x82E360 / 0x82E390
-	virtual bool Is_Listening() { return(PortNumber != 0); }		// +0x04 0x82E320
-	virtual unsigned short Get_Port() { return(PortNumber); }		// +0x08 0x82E340
+	virtual bool Is_Listening() { return(PortNumber != 0); }		// +0x04 0x82E320  // NAME 2 builder: what it returns
+	virtual unsigned short Get_Port() { return(PortNumber); }		// +0x08 0x82E340  // NAME 2 builder: what it returns
 	virtual bool Listen(unsigned short port);						// +0x0C 0x82E470
 	virtual bool Stop();											// +0x10 0x82E530
 	virtual ConnectionClass *Accept();								// +0x14 0x82E5B0

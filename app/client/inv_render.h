@@ -76,7 +76,7 @@ public:
 	virtual bool Init(SlotDataClass *sd, RenderObjClass *robj);		// +0x08 0x68DCC0  // NAME 2 d24: override of the NAME 5 virtual
 	virtual const char *Unknown_28(std::string *string);					// +0x28 0x68F510
 	virtual void Update_Render(bool force);									// +0x2C 0x68E360  // NAME 2 d24: override of the NAME 5 virtual
-	virtual void Unknown_3C();												// +0x3C 0x68E340
+	virtual void Unknown_3C();												// +0x3C 0x68E340  // NAME 1 neutral: sets FirstUpdate
 
 	RefCountPtr<RenderObjClass> OnIndicator;	// +0x58  // NAME 2 builder: 0x68DCC0's assert
 	RefCountPtr<RenderObjClass> OutOfAmmoIndicator;	// +0x5C  // NAME 2 builder: 0x68DCC0's assert

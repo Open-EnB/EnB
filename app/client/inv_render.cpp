@@ -578,7 +578,7 @@ Unknown68DC20Class::~Unknown68DC20Class()
 }
 
 // 0x68E340
-void Unknown68DC20Class::Unknown_3C()
+void Unknown68DC20Class::Unknown_3C()  // NAME 1 neutral: sets FirstUpdate
 {
 	FirstUpdate = true;
 }

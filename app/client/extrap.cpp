@@ -1972,7 +1972,7 @@ void FormationNode::Get_State(unsigned int time, Vector3 *position, Quaternion *
 }
 
 // 0x7147B0
-void FormationNode::Set_Motion(unsigned int time, float *speed, float *acceleration, float *turn_rate, float *tilt_rate)
+void FormationNode::Set_Motion(unsigned int time, float *speed, float *acceleration, float *turn_rate, float *tilt_rate)  // NAME 5 thunk probable [time 2, speed 2, acceleration 2, turn_rate 2, tilt_rate 2]: as the base's
 {
 }
 

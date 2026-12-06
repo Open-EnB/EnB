@@ -21,7 +21,7 @@ class CameraEffectClass	// NAME 3 agree qwen+sonnet; was UnknownAFFE6CClass: neu
 {
 public:
 	CameraEffectClass(CameraEffectsClass *owner);	// 0x6E3530 (SList's slot +0x10, 0x6E4250)  // NAME 1 [owner]: neutral
-	~CameraEffectClass();							// 0x6E3560 (inline in 0x6E2CC0: SList's slot +0x1C, 0x6E4440; not virtual)
+	~CameraEffectClass();							// 0x6E3560 (inline in 0x6E2CC0: SList's slot +0x1C, 0x6E4440; not virtual)  // NAME 2 builder: the class's name
 	virtual bool Unknown_00() { return(false); }	// +0x00 (true while the effect still moves the camera)
 	CameraEffectsClass *Owner;						// +0x04
 };
@@ -270,7 +270,7 @@ CameraEffectClass::CameraEffectClass(CameraEffectsClass *owner) : Owner(owner)
 {
 	Owner->Add_Tail(this);
 }
-CameraEffectClass::~CameraEffectClass() { Owner->Remove(this); }	// 0x6E3560
+CameraEffectClass::~CameraEffectClass() { Owner->Remove(this); }	// 0x6E3560  // NAME 2 builder: the class's name
 // 0x6E3590
 UnknownAFFE64Class::UnknownAFFE64Class(CameraEffectsClass *owner, const Vector3 &force) : CameraEffectClass(owner), Unknown08(force)
 {
