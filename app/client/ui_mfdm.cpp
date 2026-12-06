@@ -712,7 +712,7 @@ void UIMFDPositionItemClass::Unknown_10()
 	Matrix3D tm = object->Unknown_28(true);
 	Vector3 x(tm[0][0], tm[1][0], tm[2][0]);
 	Vector3 y(tm[0][2], tm[1][2], tm[2][2]);
-	int heading = (int)(atan2(x.X, x.Y) * 57.29577791868204 + 360.0) % 360;
+	int heading = (int)(RAD_TO_DEG(atan2(x.X, x.Y)) + 360.0) % 360;
 	if (Heading != heading) {
 		Fonts[6]->Set_Text(0, "Heading:%d", heading);
 		Heading = heading;
