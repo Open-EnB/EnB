@@ -13,6 +13,7 @@
 #include <vector>
 #include "clienttest.h"
 #include "..\..\..\app\client\sclient.h"
+#include "..\..\..\app\client\client_lego_root.h"
 #include "..\..\..\app\client\ui_talkt.h"
 #define Unknown_563760 Clienttest_Unknown_563760	// as in sclient.cpp's object (clienttest.py build)
 #include "..\..\..\app\client\ui_chat_panel.h"
