@@ -193,7 +193,7 @@ void MusicListClass::Check_Fade_Out()
 	if (Music != NULL) {
 		ThemeType theme = Themes.front();
 		if (!IsFadingOut && CurrentComponent == theme.size()) {
-			int time = (int)theme[CurrentComponent - 1]->Get_Fade_Out();
+			int time = (int)theme[CurrentComponent - 1]->Get_Fade_Out();	// NAME 2 builder
 			int start = Music->Get_Duration() - time;
 			int position = Music->Get_Play_Position();
 			if (position >= start) {

@@ -340,7 +340,7 @@ Matrix3D ClientLegoImplClass::Get_Lego_Transform(const LegoIdentifierClass &id) 
 		if (!BoneMap) {
 			return RenderObject->Get_Transform();
 		}
-		RefCountPtr<LegoKnobClass> knob = BoneMap->Find_Knob(split.Name);
+		RefCountPtr<LegoKnobClass> knob = BoneMap->Find_Knob(split.Name);	// NAME 2 builder
 		if (!knob) {
 			return RenderObject->Get_Bone_Transform(split.Name.c_str());
 		}
@@ -692,7 +692,7 @@ void ClientLegoImplClass::Child_Moved(const LegoIdentifierClass &id)
 
 	const RefCountPtr<LegoKnobClass> &knob = entry.Knob;
 	FAIL_IF(!knob) return;
-	int bone = knob->Get_Bone_Index();
+	int bone = knob->Get_Bone_Index();	// NAME 2 builder
 	RenderObject->Release_Bone(bone);
 	RenderObject->Capture_Bone(bone);
 	RenderObject->Control_Bone(bone, child->Get_Transform());
@@ -714,7 +714,7 @@ void ClientLegoImplClass::Attach_Child(const RefCountPtr<LegoClass> &child, cons
 	FAIL_IF(!knob) return;
 	child->Unknown_18(Unknown65);
 	if (!render_object) return;
-	int bone = knob->Get_Bone_Index();
+	int bone = knob->Get_Bone_Index();	// NAME 2 builder
 	render_object->Capture_Bone(bone);
 	render_object->Control_Bone(bone, child->Get_Transform());
 	RefCountPtr<RenderObjClass> child_object = child->Get_Render_Object();
@@ -745,7 +745,7 @@ void ClientLegoImplClass::Detach_Child(const RefCountPtr<LegoClass> &child, cons
 	FAIL_IF(!child) return;
 	FAIL_IF(!knob) return;
 	if (render_object) {
-		int bone_index = knob->Get_Bone_Index();
+		int bone_index = knob->Get_Bone_Index();	// NAME 2 builder
 		render_object->Release_Bone(bone_index);
 		render_object->Remove_Sub_Object(child.Peek()->Get_Render_Object().Peek());
 		child->Clear_Parent();
