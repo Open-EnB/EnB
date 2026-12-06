@@ -1182,7 +1182,7 @@ void SpaceClientClass::Unknown_744240(KernelEventClass event)	// NAME 1 neutral:
 }
 #pragma auto_inline(on)
 
-// NOT EXACT: shape, 7 masked rows (the effect loop as if (enode) while ((next = enode->Next()) != NULL) gives the client's registers (N39, 10 -> 7); left: the back edge, where the client tests the new enode and jumps to the next load and ours rotates the next load, and eax / edx swapped in the inlined 0x7456B0; the dead First_Valid spends the inline budget so that the third list's Remove 0x7572E0 is called out of line, as the client's)
+// (F7: exact with every walk as while (node && node->Next()) and 0x7456B0's RenderStars set through MainViewClass's inline Set_Render_Stars: the setter inlined at depth two gives the client's eax / edx and this in edi; the dead First_Valid still spends the inline budget so that the third list's Remove 0x7572E0 is called out of line, as the client's)
 // 0x744260 (after 0x744240, the client's order: no assert line moves; no asserts of its own)
 void SpaceClientClass::Process_AI()	// NAME 5 string: WWPROFILE "SClient::Process_AI"
 {
@@ -1199,17 +1199,17 @@ void SpaceClientClass::Process_AI()	// NAME 5 string: WWPROFILE "SClient::Proces
 	}
 
 	// the effects that are done: out of the list, then eff_o.cpp's 0x6E6A90
-	HashNodeClass<EffectClass *> *enode = EffectList.First_Valid(); HashNodeClass<EffectClass *> *next;	// NAME 2 builder [enode, next]
-	if (enode) {
-		while ((next = enode->Next()) != NULL) {
-			EffectClass *effect = enode->Get_Record();	// NAME 2 builder
-			if (!effect->Unknown_6E6AD0()) {
-				EffectList.Remove(enode);
-				Unknown_6E6A90(effect);
-			}
-			enode = next;
+	HashNodeClass<EffectClass *> *enode = EffectList.First_Valid();	// NAME 2 builder
+	while (enode && enode->Next()) {
+		HashNodeClass<EffectClass *> *next = enode->Next();	// NAME 2 builder
+		EffectClass *effect = enode->Get_Record();	// NAME 2 builder
+		if (!effect->Unknown_6E6AD0()) {
+			EffectList.Remove(enode);
+			Unknown_6E6A90(effect);
 		}
+		enode = next;
 	}
+
 
 	Unknown_7456B0();
 
@@ -2299,7 +2299,7 @@ void SpaceClientClass::Unknown_7456B0()	// NAME 1 neutral: a placeholder kept (s
 	MainView->Set_Debris_Mode(DebrisMode);
 	MainView->Set_Debris_Density(1.0f);
 	MainView->Unknown_513600(0);
-	MainView->RenderStars = true;
+	MainView->Set_Render_Stars(true);
 	MainView->Unknown_64()->Set_Fog_Enable(false);
 }
 

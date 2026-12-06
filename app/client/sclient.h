@@ -613,7 +613,7 @@ public:
 	void Update_Settings();								// 0x5146D0 (Gamma and the budgets from the options or the defaults; WW3D::Set_Gamma, Set_Texture_Reduction)  // NAME 5: thunk order probable, binary.md 5.11
 	int Unknown_514400();								// 0x514400 (the cockpit's +0xDC)
 	void Unknown_514450();								// 0x514450 (sets the land's +0x136)
-
+	void Set_Render_Stars(bool onoff) { RenderStars = onoff; }	// (inline, no client address: 0x7456B0 sets +0x130 through it; inlined into Process_AI 0x744260 it gives the client's eax / edx there)  // NAME 2 builder [onoff 2]
 	bool GraphicsDefault;							// +0x50 (0x514480: the option 'Graphics_Default')  // NAME 2: its option's
 	float GraphicsGamma;								// +0x54 ('Graphics_Gamma', percent)  // NAME 2: its option's
 	float GraphicsLandPoly;							// +0x58 ('Graphics_Land_Poly')  // NAME 2: its option's
