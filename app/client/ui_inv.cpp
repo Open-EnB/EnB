@@ -72,10 +72,10 @@
 UIInvMeshStripClass::UIInvMeshStripClass(SpaceClientClass *client, UIMeshClass *model, int count, const char *format, int kind) :	// NAME 3 agree qwen+sonnet [client 1, model 1, count 2, format 2, kind 2]
 	UIInvStripClass(client, kind)
 {
-	for (int i = 0; i < count; i++) {
-		char name[32];
+	for (int i = 0; i < count; i++) {	// NAME 2 builder
+		char name[32];	// NAME 2 builder: the sub-object's
 		sprintf(name, format, i);
-		RenderObjClass *robj = model->Get_Sub_Object_By_Name(name);
+		RenderObjClass *robj = model->Get_Sub_Object_By_Name(name);	// NAME 1 neutral: the sub-object
 		Add(robj);
 		REF_PTR_RELEASE(robj);
 	}
@@ -85,10 +85,10 @@ UIInvMeshStripClass::UIInvMeshStripClass(SpaceClientClass *client, UIMeshClass *
 UIInvRobjStripClass::UIInvRobjStripClass(SpaceClientClass *client, RenderObjClass *model, int count, const char *format, int kind) :	// NAME 3 agree qwen+sonnet [client 1, model 1, count 2, format 2, kind 2]
 	UIInvStripClass(client, kind)
 {
-	for (int i = 0; i < count; i++) {
-		char name[32];
+	for (int i = 0; i < count; i++) {	// NAME 2 builder
+		char name[32];	// NAME 2 builder: the sub-object's
 		sprintf(name, format, i);
-		RenderObjClass *robj = model->Get_Sub_Object_By_Name(name);
+		RenderObjClass *robj = model->Get_Sub_Object_By_Name(name);	// NAME 1 neutral: the sub-object
 		Add(robj);
 		REF_PTR_RELEASE(robj);
 	}

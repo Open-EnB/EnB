@@ -532,7 +532,7 @@ public:
 	virtual SimpleSceneClass *Unknown_70() { return(Unknown118); }	// +0x70 0x50B860
 	virtual SimpleSceneClass *Unknown_74() { return(Unknown11C); }	// +0x74 0x50B880
 	virtual SimpleSceneClass *Unknown_78() { return(BridgeScene); }	// +0x78 0x50B8A0
-	virtual CameraClass *Unknown_58() { return(Camera); }	// +0x58 0x50B8C0 (mainview.obj emits it after +0x78)
+	virtual CameraClass *Unknown_58() { return(Camera); }	// +0x58 0x50B8C0 (mainview.obj emits it after +0x78)	// NAME 1 neutral: returns Camera; the slot is UIViewClass's
 	virtual CameraClass *Unknown_7C() { return(Camera); }	// +0x7C 0x50B8E0 (OBJECT_EFFECT 9 hands its result to Add_Effect's camera)  // NAME 1 neutral: the +0x12C camera, as +0x58
 	virtual void Add_Object(ClientObjectClass *object);		// +0x80 0x514270 SpaceClientClass::Add_Object  // NAME 2: its caller's
 	virtual void Remove_Object(ClientObjectClass *object);	// +0x84 0x514390 SpaceClientClass::Remove_Object  // NAME 2: its caller's

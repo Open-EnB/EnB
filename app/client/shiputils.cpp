@@ -22,9 +22,9 @@
 #include "font32bit.h"
 #include "fontmanager.h"
 #include "..\shared\auth_product.h"
-// No prototype for 0x80FCE0 here (defined below before any use in this file). 0x812390 is a tie-break pair: the order of
+// 0x812390 is a tie-break pair: the order of
 // its multi-material loop's two hoisted mapper loads (0x812F02 / 0x812F06) moves with the count of declarations above it
-static void Unknown_80FD10(RenderObjClass *robj, std::vector<ColorizationRegionStruct> &regions, int axis, const Vector3 *skin);
+static void Unknown_80FD10(RenderObjClass *robj, std::vector<ColorizationRegionStruct> &regions, int axis, const Vector3 *skin);	// NAME 1 neutral [robj 1, regions 2, axis 2, skin 2]: a SHIRT / ARM / HEAD / PANT mesh takes its region
 void Unknown_812390(RenderObjClass *robj, std::vector<ColorizationRegionStruct> &reg_mat_defs, unsigned current_region, int axis,
 	const Vector3 *skin);
 
@@ -161,7 +161,7 @@ static void Unknown_80F470(RenderObjClass *robj, std::vector<ColorizationRegionS
 		_MetalDatabase.Load("metal_equivalent_rgbs.ini");
 	}
 	int metal = reg_mat_defs[current_region].Primary.Unknown00;	// NAME 3 agree qwen+sonnet: metal_equivalent_rgbs.ini's 'Metal-%02d'
-	Vector3 color = reg_mat_defs[current_region].Primary.Unknown04;
+	Vector3 color = reg_mat_defs[current_region].Primary.Unknown04;	// NAME 2 builder
 	if (metal >= 0) {
 		char section[256];
 		sprintf(section, "Metal-%02d", metal);
@@ -297,7 +297,7 @@ static void Unknown_80F250(RenderObjClass *robj, std::vector<ColorizationRegionS
 // 0x80FD10: a mesh named (after its '.') SHIRT<digit>, ARM<digit> or HEAD... takes region 0, PANT<digit> region 1;
 // anything else that is not a mesh: each sub-object in turn
 // @0x80FD10
-static void Unknown_80FD10(RenderObjClass *robj, std::vector<ColorizationRegionStruct> &regions, int axis, const Vector3 *skin)
+static void Unknown_80FD10(RenderObjClass *robj, std::vector<ColorizationRegionStruct> &regions, int axis, const Vector3 *skin)	// NAME 1 neutral [robj 1, regions 2, axis 2, skin 2]: a SHIRT / ARM / HEAD / PANT mesh takes its region
 {
 	FAIL_IF(!robj) {
 		return;
@@ -445,14 +445,14 @@ void Unknown_80E8C0(RenderObjClass *model, std::vector<DecalStruct> &decals, Dec
 
 // 0x80F020 from region 0 with the environment-map manager's axis (+0x10)
 // @0x80EFF0
-void Unknown_80EFF0(RenderObjClass *model, std::vector<ColorizationRegionStruct> &regions, EnvMapManagerClass *unknown)
+void Unknown_80EFF0(RenderObjClass *model, std::vector<ColorizationRegionStruct> &regions, EnvMapManagerClass *unknown)	// NAME 1 neutral [model 1, regions 2, unknown 1]: 0x80F020 from region 0
 {
 	Unknown_80F020(model, regions, 0, unknown->Unknown10);
 }
 
 // The ship's colorization regions onto its model: 0x80F250 from region 0, outside any '~weap' bone (co.cpp's 0x6FCB70)
 // @0x80F220
-void Apply_Ship_Colorization(RenderObjClass *model, std::vector<ColorizationRegionStruct> &regions)	// NAME 2: what it does
+void Apply_Ship_Colorization(RenderObjClass *model, std::vector<ColorizationRegionStruct> &regions)	// NAME 2 builder [model 1, regions 2]: what it does
 {
 	Unknown_80F250(model, regions, 0, false);
 }
@@ -460,7 +460,7 @@ void Apply_Ship_Colorization(RenderObjClass *model, std::vector<ColorizationRegi
 // 0x80FCE0: 0x80FD10 with the environment-map manager's axis (+0x10)
 // @0x80FCE0
 void Unknown_80FCE0(RenderObjClass *robj, std::vector<ColorizationRegionStruct> &regions,
-	EnvMapManagerClass *env_maps, const Vector3 *skin)
+	EnvMapManagerClass *env_maps, const Vector3 *skin)	// NAME 1 neutral [robj 1, regions 2, env_maps 2, skin 2]: 0x80FD10 with the manager's axis
 {
 	Unknown_80FD10(robj, regions, env_maps->Unknown10, skin);
 }

@@ -240,7 +240,7 @@ void EffectClass::Unknown_0C(unsigned duration)
 		StartLink->Unknown_0C(duration);
 	}
 }
-void EffectClass::Unknown_6E6F90(unsigned duration) { if (CycleTime == 0 || duration == (unsigned)-1) { Duration = duration; } else if (duration == 0) { Duration = CycleTime; } else { Duration = (duration / CycleTime) * CycleTime; if (duration > Duration) { Duration += CycleTime; } } }	// 0x6E6F90
+void EffectClass::Unknown_6E6F90(unsigned duration) { if (CycleTime == 0 || duration == (unsigned)-1) { Duration = duration; } else if (duration == 0) { Duration = CycleTime; } else { Duration = (duration / CycleTime) * CycleTime; if (duration > Duration) { Duration += CycleTime; } } }	// 0x6E6F90	// NAME 1 neutral [duration 2]: sets Duration from it
 // 0x6E6FE0
 void EffectClass::Unknown_6E6FE0()
 {

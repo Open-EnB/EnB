@@ -459,7 +459,7 @@ static void Spawn_And_Damage()
 			{
 				ColorizationPacketClass *colors = (ColorizationPacketClass *)packet;
 				Check(colors->GameID == PLAYER_ID && colors->Regions.size() == 2
-					&& colors->Regions[1].second.Unknown04 == Vector3(0.25f, 0.5f, 0.75f), ORDER[k].Name, "its fields");
+					&& colors->Regions[1].Secondary.Unknown04 == Vector3(0.25f, 0.5f, 0.75f), ORDER[k].Name, "its fields");
 				break;
 			}
 			case 7:

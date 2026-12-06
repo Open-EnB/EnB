@@ -60,7 +60,7 @@ public:
 	void Set_Camera(CameraClass *camera);				// 0x6E6ED0 (Add_Effect's second: the camera at +0x50)  // NAME 5 thunk probable [camera 2 builder]; was Unknown_6E6ED0: chance 0.0024 (SL, run 2026-12-04)
 	void Unknown_6E6E30();								// 0x6E6E30 (cpacket.cpp's REMOVE_EFFECT 15)
 	bool Unknown_6E6AD0();								// 0x6E6AD0 (SpaceClientClass::Process_AI removes the effect when it is false)
-	void Unknown_6E6F90(unsigned duration);				// 0x6E6F90 (Duration from it, rounded up to CycleTime; a plain member: eff_o.obj emits it after 0x6E6F10, which inlines it)  // NAME 1 [duration]: what it sets
+	void Unknown_6E6F90(unsigned duration);				// 0x6E6F90 (Duration from it, rounded up to CycleTime; a plain member: eff_o.obj emits it after 0x6E6F10, which inlines it)  // NAME 1 neutral [duration 2]: what it sets
 	bool Is_Flag_Set(int bit) const { return(((Flags >> bit) & 1) != 0); }	// (0x6E7ED0 reads flags 9 / 10 through it: the extra expansions put its first inlined 0x6E6E30's callees out of line, as the client's)  // NAME 3 agree qwen+sonnet; was Get_Flag: what it does
 	void Set_Flag(unsigned flag, bool on) { if (on) Flags |= flag; else Flags &= ~flag; }	// 0x6E8090 (out of line in 0x6E7ED0)  // NAME 3 agree qwen+sonnet: what it does
 	void Unknown_6E6FE0();								// 0x6E6FE0 (the start link from StartLinkID)
@@ -185,7 +185,7 @@ class TrackingUnaryEffectClass : public UnaryEffectClass	// NAME 3 agree qwen+so
 {
 public:
 	TrackingUnaryEffectClass(ClientClass *client, unsigned id, unsigned start_time, unsigned duration, unsigned cycle_time);	// 0x6E9230 (flag 0x80 set)  // NAME 1 [client .. cycle_time]: the base's
-	virtual Vector3 Unknown_08(const Vector3 &position) { return(SourceTransform.Get_Translation()); }	// +0x08 0x6E9360 (inline: eff_o.obj emits it between the constructor and the deleting destructor)  // NAME 1 [position]: the base's
+	virtual Vector3 Unknown_08(const Vector3 &position) { return(SourceTransform.Get_Translation()); }	// +0x08 0x6E9360 (inline: eff_o.obj emits it between the constructor and the deleting destructor)  // NAME 1 neutral [position 2]: the base's
 };
 
 void Unknown_6E6A90(EffectClass *effect);
