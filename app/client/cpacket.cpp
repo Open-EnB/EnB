@@ -457,12 +457,12 @@ bool AdvancedPositionalUpdatePacketClass::Process_Packet(void *instance)
 
 // (the avatar branch returns at its end: the type-8 branch keeps its own Unknown_24 tail, as the client's)
 // 0x734740: ADVANCED 62's state handling without its checks and clock drift
-bool FormationPositionalUpdatePacketClass::Process_Packet(void *instance)
+bool FormationPositionalUpdatePacketClass::Process_Packet(void *instance)  // NAME 2 builder [instance 2]: the other packets' slot
 {
-	SpaceClientClass *sclient = (SpaceClientClass *)instance;
-	ClientObjectClass *object = sclient->Find_Object(GameID);
+	SpaceClientClass *sclient = (SpaceClientClass *)instance;  // NAME 2 builder
+	ClientObjectClass *object = sclient->Find_Object(GameID);  // NAME 2 builder
 	if (object) {
-		unsigned id = sclient->AvatarID;
+		unsigned id = sclient->AvatarID;  // NAME 2 builder
 		if (GameID == id) {
 			static int requests;	// 0xBE7D70  // NAME 1: what it counts
 			if (++requests > 32) {
@@ -863,14 +863,14 @@ bool ColorizationPacketClass::Process_Packet(void *instance)
 }
 
 // 0x735FC0
-bool NameDecalPacketClass::Process_Packet(void *instance)
+bool NameDecalPacketClass::Process_Packet(void *instance)  // NAME 5 [instance 2]: the WWPROFILE string
 {
 	WWPROFILE("NameDecalPacketClass::Process_Packet()");
-	SpaceClientClass *sclient = (SpaceClientClass *)instance;
-	ClientObjectClass *object = sclient->Find_Object(GameID);
+	SpaceClientClass *sclient = (SpaceClientClass *)instance;  // NAME 2 builder
+	ClientObjectClass *object = sclient->Find_Object(GameID);  // NAME 2 builder
 	if (object) {
 		object->Set_Decal_Name(Name);
-		RenderObjClass *model = object->Get_Render_Object();
+		RenderObjClass *model = object->Get_Render_Object();  // NAME 2 builder
 		if (model) {
 			Update_Name_Decal(model, Name, ColorRGB);
 			model->Release_Ref();
@@ -1073,11 +1073,11 @@ bool DialogPacketClass::Process_Packet(void *instance)
 // (0x736F10 MessageChatstreamPacketClass::Process_Packet reads the avatar's description through the inline AvatarClass::Get_Desc
 // and the player's avatar id through ClientClass::Get_Avatar_ID)
 // 0x736F10
-bool MessageChatstreamPacketClass::Process_Packet(void *instance)
+bool MessageChatstreamPacketClass::Process_Packet(void *instance)  // NAME 5 [instance 2]: the WWPROFILE string
 {
 	WWPROFILE("MessageChatstreamPacketClass::Process_Packet()");
 	SpaceClientClass *sclient = (SpaceClientClass *)instance;
-	AvatarClass *avatar = sclient->Unknown_74C840(ShipID);
+	AvatarClass *avatar = sclient->Unknown_74C840(ShipID);  // NAME 2 builder
 	if (avatar) {
 		avatar->Unknown_784B80(ChatString, Chatsize, true);
 		if (Color == 3 || Color == 4) {
@@ -1087,8 +1087,8 @@ bool MessageChatstreamPacketClass::Process_Packet(void *instance)
 			if (sclient->Get_Avatar_ID() != ShipID && avatar->Get_Chat_Stream()->Has_Text()) {
 				AvatarDescriptionClass &desc = *avatar->Get_Desc(); std::string name;	// NAME 2 builder [desc, name]: the avatar's description and its full name
 				desc.Get_Full_Name(name);
-				int len = Chatsize + name.size() + 16;
-				char *text = new char[len];
+				int len = Chatsize + name.size() + 16;  // NAME 2 builder
+				char *text = new char[len];  // NAME 2 builder
 				if (Color == 3) {
 					_snprintf(text, len, "%s (private): ", name.c_str());
 					if (sclient->ChatPanel) {
@@ -1365,11 +1365,11 @@ bool SetClientTimePacketClass::Process_Packet(void *instance)
 }
 
 // 0x737C10
-bool SplinePacketClass::Process_Packet(void *instance)
+bool SplinePacketClass::Process_Packet(void *instance)  // NAME 5 [instance 2]: the WWPROFILE string
 {
 	WWPROFILE("SplinePacketClass::Process_Packet()");
-	SpaceClientClass *sclient = (SpaceClientClass *)instance;
-	SplineDatabaseClass *splines = sclient->SplineDatabase;
+	SpaceClientClass *sclient = (SpaceClientClass *)instance;  // NAME 2 builder
+	SplineDatabaseClass *splines = sclient->SplineDatabase;  // NAME 2 builder
 	splines->Unpack(Block);
 	return(true);
 }
@@ -1635,7 +1635,7 @@ bool TalkTreeActionPacketClass::Process_Packet(void *instance)
 
 
 // 0x7387F0
-bool VerbListPacketClass::Process_Packet(void *instance)
+bool VerbListPacketClass::Process_Packet(void *instance)  // NAME 5 [instance 2]: the WWPROFILE string
 {
 	WWPROFILE("VerbListPacketClass::Process_Packet()");
 	SpaceClientClass *sclient = (SpaceClientClass *)instance;
@@ -1646,7 +1646,7 @@ bool VerbListPacketClass::Process_Packet(void *instance)
 }
 
 // 0x7388B0
-bool VerbUpdatePacketClass::Process_Packet(void *instance)
+bool VerbUpdatePacketClass::Process_Packet(void *instance)  // NAME 5 [instance 2]: the WWPROFILE string
 {
 	WWPROFILE("VerbUpdatePacketClass::Process_Packet()");
 	SpaceClientClass *sclient = (SpaceClientClass *)instance;
@@ -1909,11 +1909,11 @@ bool ClickIndicatorPacketClass::Process_Packet(void *instance)
 }
 
 // 0x739500
-bool FindMemberPacketClass::Process_Packet(void *instance)
+bool FindMemberPacketClass::Process_Packet(void *instance)  // NAME 5 [instance 2]: the WWPROFILE string
 {
 	WWPROFILE("FindMemberPacketClass::Process_Packet(void * instance)");
-	SpaceClientClass *sclient = (SpaceClientClass *)((ClientClass *)instance)->As_Space_Client();
-	ChatPanelInterface *panel = sclient->ChatPanel.Peek();
+	SpaceClientClass *sclient = (SpaceClientClass *)((ClientClass *)instance)->As_Space_Client();  // NAME 2 builder
+	ChatPanelInterface *panel = sclient->ChatPanel.Peek();  // NAME 2 builder
 	if (panel == NULL || panel->Get_UnknownF8() == NULL) return(true);
 	GroupOptionsInterface *find = panel->Get_UnknownF8().Peek()->Unknown_90();	// NAME 2 builder: the group window found
 	if (!find) return(true);
@@ -2071,13 +2071,13 @@ bool IncapacitanceRescueConfirmationPacket::Process_Packet(void *instance)
 }
 
 // 0x739DE0
-bool TradePacketClass::Process_Packet(void *instance)
+bool TradePacketClass::Process_Packet(void *instance)  // NAME 5 [instance 2]: the WWPROFILE string
 {
 	WWPROFILE("TradePacketClass::Process_Packet(void * instance)");
-	ClientClass *client = (ClientClass *)instance;
+	ClientClass *client = (ClientClass *)instance;  // NAME 2 builder
 	SpaceClientClass *sclient = client->As_Space_Client();	// NAME 2 builder: the space client (As_Space_Client)
-	StarbaseInterface *starbase = NULL;
-	PlayerTradeInterface *trade = NULL;
+	StarbaseInterface *starbase = NULL;  // NAME 2 builder
+	PlayerTradeInterface *trade = NULL;  // NAME 2 builder
 	if (sclient->Is_In_Space() && sclient->StarbaseView) {
 		trade = sclient->StarbaseView->PTrade.Peek();
 		starbase = (StarbaseInterface *)sclient->StarbaseView->Get_Starbase().Peek();
@@ -2086,7 +2086,7 @@ bool TradePacketClass::Process_Packet(void *instance)
 	}
 	if (!trade) return(true); {
 		switch ((unsigned char)Type) {
-			case 0: { int partner = PartnerID; client->TradePartnerID = partner; } trade->Activate(); if (starbase) starbase->Unknown_640110(8); break;
+			case 0: { int partner = PartnerID; client->TradePartnerID = partner; } trade->Activate(); if (starbase) starbase->Unknown_640110(8); break;  // NAME 2 builder
 			case 1: trade->Deactivate(); client->TradePartnerID = 0; if (starbase) starbase->Unknown_640110(0); break;
 			case 2: trade->Unknown_5E3130(); client->TradePartnerID = 0; if (starbase) starbase->Unknown_640110(0); break;
 			case 3: trade->Unknown_5E2F70(true); break;
@@ -2099,35 +2099,35 @@ bool TradePacketClass::Process_Packet(void *instance)
 }
 
 // 0x739FF0 (the GameID locals put the id in the dead 'this' register as the client does)
-bool CameraControlPacketClass::Process_Packet(void *instance)
+bool CameraControlPacketClass::Process_Packet(void *instance)  // NAME 5 [instance 2]: the WWPROFILE string
 {
 	WWPROFILE("CameraControlPacketClass::Process_Packet(void * instance)");
-	SpaceClientClass *sclient = (SpaceClientClass *)((ClientClass *)instance)->As_Space_Client();
+	SpaceClientClass *sclient = (SpaceClientClass *)((ClientClass *)instance)->As_Space_Client();  // NAME 2 builder
 	switch (Message) {
 		case 0:
 			sclient->CameraManager->Unknown_79B2B0(0x0C);
-			{ int id = GameID; sclient->DockTargetID = id; }
+			{ int id = GameID; sclient->DockTargetID = id; }  // NAME 2 builder
 			break;
 		case 1:
 			sclient->CameraManager->Unknown_79B2B0(0x0D);
-			{ int id = GameID; sclient->Unknown13B0 = id; }
+			{ int id = GameID; sclient->Unknown13B0 = id; }  // NAME 2 builder
 			break;
 		case 2:
 			sclient->CameraManager->Unknown_79B2B0(0);
 			break;
 		case 3:
 			sclient->CameraManager->Unknown_79B2B0(0x0F);
-			{ int id = GameID; sclient->TractorTargetID = id; }
+			{ int id = GameID; sclient->TractorTargetID = id; }  // NAME 2 builder
 			break;
 		case 4:
 			sclient->CameraManager->Unknown_79B2B0(6);
-			{ int id = GameID; sclient->Unknown13BC = id; }
+			{ int id = GameID; sclient->Unknown13BC = id; }  // NAME 2 builder
 			sclient->Get_Ship()->Unknown_6FC950(true);
 			sclient->Get_Ship()->Stop_Warp_Effects();
 			break;
 		case 5:
 			sclient->CameraManager->Unknown_79B2B0(0x0A);
-			{ int id = GameID; sclient->DockTargetID = id; }
+			{ int id = GameID; sclient->DockTargetID = id; }  // NAME 2 builder
 			sclient->Get_Ship()->Unknown_6FC950(true);
 			sclient->Get_Ship()->Stop_Warp_Effects();
 			SoundLibrary::Play_2D_Sound("Docking_Init", 2);
@@ -2410,18 +2410,18 @@ bool NoteListPacketClass::Process_Packet(void *instance)
 }
 
 // 0x73AF80
-bool NoteContentPacketClass::Process_Packet(void *instance)
+bool NoteContentPacketClass::Process_Packet(void *instance)  // NAME 5 [instance 2]: the WWPROFILE string
 {
 	WWPROFILE("NoteContentPacketClass::Process_Packet()");
-	SpaceClientClass *sclient = (SpaceClientClass *)instance;
-	char sent[128];
+	SpaceClientClass *sclient = (SpaceClientClass *)instance;  // NAME 2 builder
+	char sent[128];  // NAME 2 builder
 	sclient->Print(6, "From: %s", Unknown10);
 	_snprintf(sent, sizeof(sent), "Sent: %s", ctime((time_t *)&Unknown0C));
 	sent[strlen(sent) - 1] = 0;
 	sclient->Unknown_74D990(CHAT_TYPE_TIP, sent, 0);
-	Wstring line;
-	Wstring text(Unknown54);
-	int pos = text.getToken(0, "\r\n", line);
+	Wstring line;  // NAME 2 builder
+	Wstring text(Unknown54);  // NAME 2 builder
+	int pos = text.getToken(0, "\r\n", line);  // NAME 2 builder
 	while (pos != -1) {
 		sclient->Unknown_74D990(CHAT_TYPE_TIP, line.get(), 0);
 		pos = text.getToken(pos, "\r\n", line);

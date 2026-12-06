@@ -30,7 +30,7 @@ public:
 	private: KVStringPairClass(const KVStringPairClass &that); public:							// 0x4B8170 (line 44)  // NAME 5: thunk order confirmed, binary.md 5.11
 	virtual ~KVStringPairClass();													// +0x00 0x4B80E0 (deleting 0x4B80B0)
 	virtual KVPairClass *Clone() const;											// +0x04 0x4B8250
-	virtual const char *Get_Type_Name() const { return "char *"; }									// +0x08 0x4B8090
+	virtual const char *Get_Type_Name() const { return "char *"; }									// +0x08 0x4B8090  // NAME 2 builder
 	virtual char *Get_Value_String(char *buf, int size) const;				// +0x0C 0x4B8360
 	virtual bool Set_Value(const char *text);							// +0x10 0x4B83A0	// NAME 5 thunk probable; was Set_Value_String
 	virtual bool Is_Changed() const;												// +0x14 0x4B83D0

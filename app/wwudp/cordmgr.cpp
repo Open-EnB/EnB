@@ -1383,7 +1383,7 @@ bit8 CordMgr::Process_ACK1_Packet(uint8 *data, int len, sockaddr_in &from, UDP *
 			}
 			BigInt zero;
 			if (n != zero && e != zero && c->Key != 0) {
-				RSAKeyClass<MAX_UNIT_PRECISION> key;
+				RSAKeyClass<MAX_UNIT_PRECISION> key;  // NAME 2 builder
 				key.Modulus = n;
 				key.Exponent = e;
 				BigInt m;

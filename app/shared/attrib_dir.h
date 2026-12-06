@@ -46,9 +46,9 @@ class AttribModValueClass : public AttribModClass  // NAME 2: what it is
 {
 public:
 	AttribModValueClass(int type, float value, void *owner);										// 0x4D7620
-	virtual int Get_Type();									// 0x4D76F0
-	virtual float Get_Value();								// 0x4D7710
-	virtual void *Get_Owner();								// 0x4D7730
+	virtual int Get_Type();									// 0x4D76F0  // NAME 2 builder
+	virtual float Get_Value();								// 0x4D7710  // NAME 2 builder
+	virtual void *Get_Owner();								// 0x4D7730  // NAME 2 builder
 
 	int Type;																			// +0x04  // NAME 2: what it holds
 	float Value;																		// +0x08  // NAME 2: what it holds

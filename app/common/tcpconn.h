@@ -70,8 +70,8 @@ class TCPListenerClass : public ConnectionSourceClass	// NAME 1: after the file 
 public:
 	TCPListenerClass();												// 0x829E50: loads 'server_rsa_keyset.dat'
 	virtual ~TCPListenerClass();									// +0x00 0x82A2C0 / 0x82A2F0 (assert line 645)
-	virtual bool Is_Listening() { return(PortNumber != 0); }								// +0x04 0x82A280
-	virtual unsigned short Get_Port() { return(PortNumber); }								// +0x08 0x82A2A0
+	virtual bool Is_Listening() { return(PortNumber != 0); }								// +0x04 0x82A280  // NAME 2 builder
+	virtual unsigned short Get_Port() { return(PortNumber); }								// +0x08 0x82A2A0  // NAME 2 builder
 	virtual bool Listen(unsigned short port);						// +0x0C 0x82A470
 	virtual bool Stop();											// +0x10 0x82A650
 	virtual ConnectionClass *Accept();								// +0x14 0x82A6A0: Accept(true)

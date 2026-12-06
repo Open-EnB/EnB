@@ -58,7 +58,7 @@ class MinValueFunctionClass : public AttribValueFunctionClass  // NAME 3 agree q
 {
 public:
 	MinValueFunctionClass();																		// 0x4DAD50
-	virtual ~MinValueFunctionClass();														// 0x4DADC0
+	virtual ~MinValueFunctionClass();														// 0x4DADC0  // NAME 2 builder
 	virtual void Add(float value);																// 0x4DAE00
 	virtual void Remove(float value);															// 0x4DB010
 	virtual void Replace(float old_value, float new_value);								// 0x4DB0A0
@@ -75,7 +75,7 @@ class MaxValueFunctionClass : public AttribValueFunctionClass  // NAME 3 agree q
 {
 public:
 	MaxValueFunctionClass();																		// 0x4DB3B0
-	virtual ~MaxValueFunctionClass();														// 0x4DB420
+	virtual ~MaxValueFunctionClass();														// 0x4DB420  // NAME 2 builder
 	virtual void Add(float value);																// 0x4DB460
 	virtual void Remove(float value);															// 0x4DB670
 	virtual void Replace(float old_value, float new_value);								// 0x4DB700

@@ -787,9 +787,9 @@ AttribModValueClass::AttribModValueClass(int type, float value, void *owner) : T
 {
 }
 
-int AttribModValueClass::Get_Type() { return Type; }
-float AttribModValueClass::Get_Value() { return Value; }
-void *AttribModValueClass::Get_Owner() { return Owner; }
+int AttribModValueClass::Get_Type() { return Type; }  // NAME 2 builder
+float AttribModValueClass::Get_Value() { return Value; }  // NAME 2 builder
+void *AttribModValueClass::Get_Owner() { return Owner; }  // NAME 2 builder
 
 AttribIterator::AttribIterator(AttributeDirectory::AttributeMap::iterator cur, AttributeDirectory::AttributeMap::iterator end) : Cur(cur), End(end)
 {
@@ -986,7 +986,7 @@ void AttribInfoModIteratorClass::Lock_Next()
 
 void AttribInfoModIteratorClass::Unlock()
 {
-	bool ok = Info->ActiveModIterators.Pop();
+	bool ok = Info->ActiveModIterators.Pop();  // NAME 2 builder
 	G_ASSERT(ok);
 }
 
@@ -1016,7 +1016,7 @@ AttribDirModIteratorClass::AttribDirModIteratorClass(AttributeDirectory *dir) : 
 	Skip_Empty();
 }
 
-void AttribDirModIteratorClass::Next()
+void AttribDirModIteratorClass::Next()  // NAME 2 builder
 {
 	if (++ModCur == ModEnd) {
 		if (++MapCur != MapEnd) {

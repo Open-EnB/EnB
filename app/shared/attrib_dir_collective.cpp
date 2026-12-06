@@ -92,8 +92,8 @@ RefCountPtr<AttribValueFunctionClass> MinValueFunctionClass::Create()
 	return Create_NEW(new MinValueFunctionClass);
 }
 
-MinValueFunctionClass::MinValueFunctionClass() : Sorted(true) {}
-MinValueFunctionClass::~MinValueFunctionClass() {}
+MinValueFunctionClass::MinValueFunctionClass() : Sorted(true) {}  // NAME 2 builder
+MinValueFunctionClass::~MinValueFunctionClass() {}  // NAME 2 builder
 
 
 void MinValueFunctionClass::Add(float value)
@@ -143,8 +143,8 @@ RefCountPtr<AttribValueFunctionClass> MaxValueFunctionClass::Create()
 	return Create_NEW(new MaxValueFunctionClass);
 }
 
-MaxValueFunctionClass::MaxValueFunctionClass() : Sorted(true) {}
-MaxValueFunctionClass::~MaxValueFunctionClass() {}
+MaxValueFunctionClass::MaxValueFunctionClass() : Sorted(true) {}  // NAME 2 builder
+MaxValueFunctionClass::~MaxValueFunctionClass() {}  // NAME 2 builder
 
 
 void MaxValueFunctionClass::Add(float value)

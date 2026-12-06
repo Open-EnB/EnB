@@ -69,11 +69,11 @@ DynamicWindowMoveGadgetClass::DynamicWindowMoveGadgetClass(const RefCountPtr<Ren
 	Set_Sort_Order(1000);
 }
 
-DynamicWindowMoveGadgetClass::~DynamicWindowMoveGadgetClass()
+DynamicWindowMoveGadgetClass::~DynamicWindowMoveGadgetClass()  // NAME 2 builder
 {
 }
 
-bool DynamicWindowMoveGadgetClass::Is_Over(float x, float y)
+bool DynamicWindowMoveGadgetClass::Is_Over(float x, float y)  // NAME 2 builder [x 2, y 2]
 {
 	return(UnknownA4->Is_Over(x, y));
 }

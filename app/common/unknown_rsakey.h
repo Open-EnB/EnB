@@ -31,22 +31,22 @@ template <int PRECISION> class RSAKeyClass	// NAME 3 agree qwen+sonnet: what it 
 {
 public:
 	~RSAKeyClass() {}
-	Int<PRECISION> Encrypt(Int<PRECISION> m) const { return(m.exp_b_mod_c(Exponent, Modulus)); }	// inlined in 0x829180  // NAME 2: what it does
+	Int<PRECISION> Encrypt(Int<PRECISION> m) const { return(m.exp_b_mod_c(Exponent, Modulus)); }	// inlined in 0x829180  // NAME 2 [m 2]: what it does
 	// m = c^d mod n by the Chinese remainder theorem (p, q, d mod (p-1), d mod (q-1) and the two
 	// factors from Compute); inlined in Get_Completed_Connection 0x82AA10, its callees out of line there (0x82C0B0-0x82C220)
-	void Decrypt(Int<PRECISION> &m, const Int<PRECISION> &c) const	// NAME 2: what it does
+	void Decrypt(Int<PRECISION> &m, const Int<PRECISION> &c) const	// NAME 2 [m 2, c 2]: what it does
 	{
-		Int<PRECISION> quotient;
-		Int<PRECISION> cp;
-		Int<PRECISION> cq;
+		Int<PRECISION> quotient;  // NAME 2 builder
+		Int<PRECISION> cp;  // NAME 2 builder
+		Int<PRECISION> cq;  // NAME 2 builder
 		Int<PRECISION>::Unsigned_Divide(cp, quotient, c, PrimeP);
 		Int<PRECISION>::Unsigned_Divide(cq, quotient, c, PrimeQ);
-		Int<PRECISION> mp;
+		Int<PRECISION> mp;  // NAME 2 builder
 		mp = cp.exp_b_mod_c(Unknown500, PrimeP);
-		Int<PRECISION> mq;
+		Int<PRECISION> mq;  // NAME 2 builder
 		mq = cq.exp_b_mod_c(Unknown600, PrimeQ);
-		Int<PRECISION> tp;
-		Int<PRECISION> tq;
+		Int<PRECISION> tp;  // NAME 2 builder
+		Int<PRECISION> tq;  // NAME 2 builder
 		XMP_Prepare_Modulus(Modulus, PRECISION);
 		XMP_Mod_Mult(tp, mp, Unknown700, PRECISION);
 		XMP_Mod_Mult(tq, mq, Unknown800, PRECISION);
@@ -91,7 +91,7 @@ public:
 		if (buffer[0] != buffer[2] || buffer[1] != buffer[3]) {
 			return(false);
 		}
-		Int<PRECISION> u;
+		Int<PRECISION> u;  // NAME 2 builder
 		if (!Read_Number(file, PrivateExponent)) {
 			return(false);
 		}
@@ -110,7 +110,7 @@ public:
 	}
 
 	// One SSH1 number: u16 bits, then the bytes, big-endian (0x82C260; ignores this)
-	bool Read_Number(FileClass *file, Int<PRECISION> &number)	// NAME 2: what it does
+	bool Read_Number(FileClass *file, Int<PRECISION> &number)	// NAME 2 [file 2, number 2]: what it does
 	{
 		unsigned short bits;
 		unsigned char buffer[0x400];
@@ -130,15 +130,15 @@ public:
 	// q^(p-1), p^(q-1) mod n
 	void Compute()	// NAME 2: what it does
 	{
-		Int<PRECISION> t;
+		Int<PRECISION> t;  // NAME 2 builder
 		if (PrimeP < PrimeQ) {
 			t = PrimeP;
 			PrimeP = PrimeQ;
 			PrimeQ = t;
 		}
-		Int<PRECISION> p1 = PrimeP;
+		Int<PRECISION> p1 = PrimeP;  // NAME 2 builder
 		--p1;
-		Int<PRECISION> q1 = PrimeQ;
+		Int<PRECISION> q1 = PrimeQ;  // NAME 2 builder
 		--q1;
 		Int<PRECISION>::Unsigned_Divide(Unknown500, t, PrivateExponent, p1);
 		Int<PRECISION>::Unsigned_Divide(Unknown600, t, PrivateExponent, q1);
@@ -151,10 +151,10 @@ public:
 	Int<PRECISION> PrivateExponent;		// +0x200 the private part, the listener's (read from the key file)	// NAME 3 agree qwen+sonnet; was Unknown200
 	Int<PRECISION> PrimeP;		// +0x300	// NAME 3 agree qwen+sonnet; was Unknown300
 	Int<PRECISION> PrimeQ;		// +0x400	// NAME 3 agree qwen+sonnet; was Unknown400
-	Int<PRECISION> Unknown500;		// +0x500 (computed: 0x82C330)
-	Int<PRECISION> Unknown600;		// +0x600
-	Int<PRECISION> Unknown700;		// +0x700
-	Int<PRECISION> Unknown800;		// +0x800
+	Int<PRECISION> Unknown500;		// +0x500 (computed: 0x82C330)  // NAME 1 neutral
+	Int<PRECISION> Unknown600;		// +0x600  // NAME 1 neutral
+	Int<PRECISION> Unknown700;		// +0x700  // NAME 1 neutral
+	Int<PRECISION> Unknown800;		// +0x800  // NAME 1 neutral
 };
 
 #endif
