@@ -1,0 +1,369 @@
+{
+  "claim": 470,
+  "source": "app/client/fontsys.cpp",
+  "baseline": "ebb97efe8876bbcda9b1d8d56ee09df8a5aa7355",
+  "baseline_source_sha256": "a68a3ae990699a183e77cc11eba9c161167a88fb755761a9131e15be1502ffe4",
+  "target": "FontSys::Render",
+  "address": "0x6D8270",
+  "model": "gpt-6.2-astra",
+  "accountable": "vessellaj",
+  "prior_forms": 33,
+  "new_functional_forms": 10,
+  "cap": 10,
+  "actual_fresh_compiler_invocations": 11,
+  "replay": "Use the named baseline file, then apply each record to its parent text, from last edit to first, using zero-based line positions. Verify each resulting source SHA-256.",
+  "records": [
+    {
+      "id": "control",
+      "parent": "baseline",
+      "edits": [],
+      "source_sha256": "a68a3ae990699a183e77cc11eba9c161167a88fb755761a9131e15be1502ffe4",
+      "object_sha256": "297cf006c5295c1a52a87f9ad157679bf77036b2caf69b7cad2e93ed770a6f2a",
+      "hypothesis": "Unchanged master control to determine all stack homes, bound raw differences and existing sibling pairs.",
+      "compiler_invocations": 1,
+      "target_code_sha256": "3501ed4255aa24404039117947800e6ba17e1637b44dce94c46a17efa72b12b1",
+      "body_bytes": 746,
+      "instructions": 177,
+      "frame": "0x88",
+      "masked_rows": 33,
+      "raw_rows": 73,
+      "file_gains": [],
+      "file_losses": []
+    },
+    {
+      "id": "translation-vector",
+      "parent": "control",
+      "edits": [
+        {
+          "at": 921,
+          "remove": 2,
+          "insert": []
+        },
+        {
+          "at": 924,
+          "remove": 2,
+          "insert": [
+            "\t\t\tVector3 translation = tm.Get_Translation();\t// NAME 2 builder: the text translation adjusted to the pixel center\n",
+            "\t\t\tif (Unknown4DC > 1.0f) translation.X *= Unknown4DC;\n",
+            "\t\t\tif (Unknown4E0 > 1.0f) translation.Y *= Unknown4E0;\n"
+          ]
+        },
+        {
+          "at": 928,
+          "remove": 2,
+          "insert": [
+            "\t\t\tfloat px = translation.X / sx;\n",
+            "\t\t\tfloat py = translation.Y / sy;\n"
+          ]
+        },
+        {
+          "at": 932,
+          "remove": 7,
+          "insert": [
+            "\t\t\ttranslation.X = px * sx;\n",
+            "\t\t\ttranslation.Y = py * sy;\n",
+            "\t\t\tif (Unknown4DC > 1.0f) translation.X /= Unknown4DC;\n",
+            "\t\t\tif (Unknown4E0 > 1.0f) translation.Y /= Unknown4E0;\n",
+            "\t\t\ttranslation.Z = 0.001f;\n",
+            "\t\t\ttm.Set_Translation(translation);\n"
+          ]
+        }
+      ],
+      "source_sha256": "7d55ff333700b2ccd6ff1b0b3f2263770325b611f910f198968d301512f3866f",
+      "object_sha256": "22eb6f4a19fc9ad321a2c03c6b62c6e8e9f48b9ac74296c81941063bb3dc5f53",
+      "hypothesis": "The same-class Set_Transform and the exact co 6F4610/eff_robj 6EF250 use the Matrix3D translation vector. Carry one mutable Vector3 from the matrix copy through both conditional scales, both roundings and final writeback. Test the 0x84 frame and the copied Y value remaining on x87 at retail 6D8358.",
+      "compiler_invocations": 1,
+      "target_code_sha256": "e87d0b18a970ba646135754cb22d930946208fec4e667e1535a0dbf72b30e568",
+      "body_bytes": 754,
+      "instructions": 179,
+      "frame": "0x84",
+      "masked_rows": 19,
+      "raw_rows": 29,
+      "file_gains": [],
+      "file_losses": []
+    },
+    {
+      "id": "translation-inplace",
+      "parent": "translation-vector",
+      "edits": [
+        {
+          "at": 927,
+          "remove": 6,
+          "insert": [
+            "\t\t\ttranslation.X /= sx;\n",
+            "\t\t\ttranslation.Y /= sy;\n",
+            "\t\t\ttranslation.X = floor(translation.X) + 0.5;\n",
+            "\t\t\ttranslation.Y = floor(translation.Y) + 0.5;\n",
+            "\t\t\ttranslation.X *= sx;\n",
+            "\t\t\ttranslation.Y *= sy;\n"
+          ]
+        }
+      ],
+      "source_sha256": "6f1fee4c1859e22efafc1dc28c76e186433fc4d3f84f69a0174d4eaf781f48d1",
+      "object_sha256": "9e26fdaa868f0381375ea13a76314148255c10d979bf84532f28ebe72d63071a",
+      "hypothesis": "The vector form recovers the 0x84 frame and copied Y load, but VC6 merges the scalar px and py values across the floor calls; native commits both channel divisions to adjacent homes before either floor. Carry the actual translation vector through the pixel conversion too, as the point-coordinate floor assignments in ui_mount.cpp do; no independent scalar px/py.",
+      "compiler_invocations": 1,
+      "target_code_sha256": "356ce71cb24a70982cfbae05a67952d0f4c9157391a69b42c83bace25f95a321",
+      "body_bytes": 774,
+      "instructions": 185,
+      "frame": "0x84",
+      "masked_rows": 0,
+      "raw_rows": 2,
+      "file_gains": [],
+      "file_losses": []
+    },
+    {
+      "id": "scale-first",
+      "parent": "translation-inplace",
+      "edits": [
+        {
+          "at": 931,
+          "remove": 2,
+          "insert": [
+            "\t\t\ttranslation.X = sx * translation.X;\n",
+            "\t\t\ttranslation.Y = sy * translation.Y;\n"
+          ]
+        }
+      ],
+      "source_sha256": "ebed32d79b2cf58566a593cca414ed3fc904b33ab2ce37d6292e498e2e58154e",
+      "object_sha256": "a69b5bc3eeab3249d6329be77267adbe8df7acc0673040c9efcd8a1b4dc62ffa",
+      "hypothesis": "0x6D8415 loads the rounded X first and multiplies by sx, whereas the in-place assignment emits fld sx; fmul X. Express the world-coordinate reconstruction for both axes as scale times pixel coordinate. Keep all other arithmetic, 32-bit homes, and call order.",
+      "compiler_invocations": 1,
+      "target_code_sha256": "356ce71cb24a70982cfbae05a67952d0f4c9157391a69b42c83bace25f95a321",
+      "body_bytes": 774,
+      "instructions": 185,
+      "frame": "0x84",
+      "masked_rows": 0,
+      "raw_rows": 2,
+      "file_gains": [],
+      "file_losses": []
+    },
+    {
+      "id": "coordinate-first",
+      "parent": "translation-inplace",
+      "edits": [
+        {
+          "at": 931,
+          "remove": 2,
+          "insert": [
+            "\t\t\ttranslation.X = translation.X * sx;\n",
+            "\t\t\ttranslation.Y = translation.Y * sy;\n"
+          ]
+        }
+      ],
+      "source_sha256": "d5e4a3e24275874b510f0981baa53ee05a35db8741b0b4a00704b920fa903aea",
+      "object_sha256": "17f626a7145692c64a66b47a4d38a0a2b215c039e573ce69721e9489af8d16b6",
+      "hypothesis": "After the two floor calls, the client loads the X component of the projected translation before the scale. Use a full expression with the coordinate as the first operand for both axes, preserving native rounded-float homes. Direct expression versus C++ compound assignment is an x87 operand-order lever in workflow 3.1.2.",
+      "compiler_invocations": 1,
+      "target_code_sha256": "356ce71cb24a70982cfbae05a67952d0f4c9157391a69b42c83bace25f95a321",
+      "body_bytes": 774,
+      "instructions": 185,
+      "frame": "0x84",
+      "masked_rows": 0,
+      "raw_rows": 2,
+      "file_gains": [],
+      "file_losses": []
+    },
+    {
+      "id": "translation-output",
+      "parent": "translation-inplace",
+      "edits": [
+        {
+          "at": 922,
+          "remove": 1,
+          "insert": [
+            "\t\t\tVector3 translation;\t// NAME 2 builder: the text translation adjusted to the pixel center\n",
+            "\t\t\ttm.Get_Translation(&translation);\n"
+          ]
+        }
+      ],
+      "source_sha256": "49e70c73f60a08af6f854d02d695bc3123dc007215a7ddf3900502935663b82e",
+      "object_sha256": "22a4668196acfbe28169dd2e3fd81992da019ef0c2c979c64169b56bcf7651f8",
+      "hypothesis": "The constructor-backed getter matches the frame but VC6 selects scale before coordinate at the last X product regardless of source operand order. Use the actual output-argument overload of Get_Translation, which initializes X, Y and Z by member stores into the same live vector. This is the usage in ui_avatar_cust.cpp and camctrl_rescue.cpp and the specific member-store/constructor distinction shown to change x87 operand order in workflow 3.1.2.",
+      "compiler_invocations": 1,
+      "target_code_sha256": "c5417b9cc13a64125df1bf242eb8d4e519af8f14eb0626467739402ebfe92147",
+      "body_bytes": 788,
+      "instructions": 188,
+      "frame": "0x84",
+      "masked_rows": 14,
+      "raw_rows": 16,
+      "file_gains": [],
+      "file_losses": []
+    },
+    {
+      "id": "world-vector-scale",
+      "parent": "translation-inplace",
+      "edits": [
+        {
+          "at": 931,
+          "remove": 2,
+          "insert": [
+            "\t\t\ttranslation.Scale(Vector3(sx, sy, 1.0f));\n"
+          ]
+        }
+      ],
+      "source_sha256": "31762785776edcd93b666dffbb62dbd5ae8cc776d8541bea119cd6c7606544e2",
+      "object_sha256": "fab09bb290bf1f591f1a981390828bc2208471539f7c3db77ed9f577914ffcf0",
+      "hypothesis": "Source order of the coordinate and factor does not move the x87 operands. The renderer rescales a full translation vector by independent screen-to-world factors. Use actual Vector3::Scale(const Vector3&), called with real nonuniform factors in unknown_7979a0.cpp. Depth is unchanged by this scaling and explicitly set before the world matrix is written. Test if the genuine vector member operation changes which X operand VC6 loads after floor.",
+      "compiler_invocations": 1,
+      "target_code_sha256": "356ce71cb24a70982cfbae05a67952d0f4c9157391a69b42c83bace25f95a321",
+      "body_bytes": 774,
+      "instructions": 185,
+      "frame": "0x84",
+      "masked_rows": 0,
+      "raw_rows": 2,
+      "file_gains": [],
+      "file_losses": []
+    },
+    {
+      "id": "pixel-vector",
+      "parent": "translation-vector",
+      "edits": [
+        {
+          "at": 927,
+          "remove": 6,
+          "insert": [
+            "\t\t\tVector2 pixel(translation.X / sx, translation.Y / sy);\n",
+            "\t\t\tpixel.X = floor(pixel.X) + 0.5;\n",
+            "\t\t\tpixel.Y = floor(pixel.Y) + 0.5;\n",
+            "\t\t\ttranslation.X = pixel.X * sx;\n",
+            "\t\t\ttranslation.Y = pixel.Y * sy;\n"
+          ]
+        }
+      ],
+      "source_sha256": "a47f271aa3afa11a16c21351e507eb02924df7e07621ee8958cd7179f016c0d8",
+      "object_sha256": "d5763bbb25df1e9c60443e6256f7b248a0365080543ec39b005293772a55408d",
+      "hypothesis": "Retail rounds floating-point pixel coordinates stored together in [esp+0xC]/[esp+0x10] before the first floor call. Model that distinct two-dimensional pixel position as a Vector2 and keep the translation Vector3 in world units. This tests a separate pixel coordinate lifetime, including the required pre-call stores.",
+      "compiler_invocations": 1,
+      "target_code_sha256": "369352f4bf4eafb11686310fdbe497685599e2369abbad296f98f261aeb4c10a",
+      "body_bytes": 774,
+      "instructions": 185,
+      "frame": "0x84",
+      "masked_rows": 0,
+      "raw_rows": 57,
+      "file_gains": [],
+      "file_losses": []
+    },
+    {
+      "id": "set-world-position",
+      "parent": "translation-inplace",
+      "edits": [
+        {
+          "at": 931,
+          "remove": 2,
+          "insert": [
+            "\t\t\ttranslation.Set(translation.X * sx, translation.Y * sy, 0.001f);\n"
+          ]
+        },
+        {
+          "at": 935,
+          "remove": 1,
+          "insert": []
+        }
+      ],
+      "source_sha256": "77870ca8fe7cc3f679bc191f8b9ace35a2399fb8f9bec5411288f155206bea19",
+      "object_sha256": "d617ef8c80947fb89342a0a80942779c7da7e79398a7ea3eff11116b26d67e41",
+      "hypothesis": "Form 7 shows a distinct rounded pixel input changes the X product to retail ordering, but separate pixel storage shifts every frame home. Construct the world position as one 3-component value from the rounded pixel components with depth 0.001f, then apply existing conditional unscale. Use the same translation and its actual Set(x,y,z) member so its established stack slot survives the unit conversion.",
+      "compiler_invocations": 1,
+      "target_code_sha256": "356ce71cb24a70982cfbae05a67952d0f4c9157391a69b42c83bace25f95a321",
+      "body_bytes": 774,
+      "instructions": 185,
+      "frame": "0x84",
+      "masked_rows": 0,
+      "raw_rows": 2,
+      "file_gains": [],
+      "file_losses": []
+    },
+    {
+      "id": "new-world-position",
+      "parent": "set-world-position",
+      "edits": [
+        {
+          "at": 931,
+          "remove": 4,
+          "insert": [
+            "\t\t\tVector3 world(translation.X * sx, translation.Y * sy, 0.001f);\n",
+            "\t\t\tif (Unknown4DC > 1.0f) world.X /= Unknown4DC;\n",
+            "\t\t\tif (Unknown4E0 > 1.0f) world.Y /= Unknown4E0;\n",
+            "\t\t\ttm.Set_Translation(world);\n"
+          ]
+        }
+      ],
+      "source_sha256": "2aca1a7a670ecab57be8f69e24564c02157131e0e74b101eb2061dffb50555f8",
+      "object_sha256": "de64f4c8be219f2bc56e976b69ea663e6cba08081fcc2b5dc48839a11b1117ce",
+      "hypothesis": "Form 7 shows a distinct rounded pixel input changes the X product to retail ordering, but separate pixel storage shifts every frame home. Construct the world position as one 3-component value from the rounded pixel components with depth 0.001f, then apply existing conditional unscale. End use of the rounded vector at construction of a separate world-space result; source lifetime makes the rescale an input-to-new-output operation, unlike assigning values to those same components.",
+      "compiler_invocations": 1,
+      "target_code_sha256": "356ce71cb24a70982cfbae05a67952d0f4c9157391a69b42c83bace25f95a321",
+      "body_bytes": 774,
+      "instructions": 185,
+      "frame": "0x84",
+      "masked_rows": 0,
+      "raw_rows": 2,
+      "file_gains": [],
+      "file_losses": []
+    },
+    {
+      "id": "rounded-x",
+      "parent": "translation-inplace",
+      "edits": [
+        {
+          "at": 929,
+          "remove": 1,
+          "insert": [
+            "\t\t\tfloat rounded_x = floor(translation.X) + 0.5;\n"
+          ]
+        },
+        {
+          "at": 931,
+          "remove": 1,
+          "insert": [
+            "\t\t\ttranslation.X = rounded_x * sx;\n"
+          ]
+        }
+      ],
+      "source_sha256": "d56eabdb3f1ff67cc0ba0b00d8af4f25329e34c184ac73a932126742fca0c5c2",
+      "object_sha256": "7e9617c8eb4f84c83733ec8f2d591297d7dfc41140fe7fb390e89f6ae5fac482",
+      "hypothesis": "Native stores the first floor-plus-half as float before calling floor on Y (6D83FF), then loads that same rounded X first at 6D8415; rounded Y stays on x87. The real pixel stage in form 7 gave that operand order while its second coordinate disturbed homes. Name only the across-call rounded X value and keep Y in the translation vector; this models the asymmetric intermediate actually evidenced by the two calls.",
+      "compiler_invocations": 1,
+      "target_code_sha256": "13d1dd5d7ba58b3b2454f6cfb1f3d0ea97dbb1457eab0d2023dc61147f620f28",
+      "body_bytes": 774,
+      "instructions": 185,
+      "frame": "0x88",
+      "masked_rows": 0,
+      "raw_rows": 40,
+      "file_gains": [],
+      "file_losses": []
+    }
+  ],
+  "retail": {
+    "sha256": "249f852496f341c00361be95b66e7c0becc2c39e7cba026f9227e38b602651c4",
+    "body_bytes": 774,
+    "instructions": 185,
+    "frame": "0x84",
+    "binding_count": 36,
+    "alignment_bytes": 10,
+    "exception_frame": false
+  },
+  "findings": [
+    "The vector-valued Matrix3D::Get_Translation and Set_Translation reduced 73 raw rows to 29 and restored the native 0x84 frame. The prior 33 recorded forms already explored scalar matrix row reads, scalar/saved-position declaration order and output-only Vector3. They did not report carrying the input translation vector through conversion and writeback.",
+    "Dividing the same X/Y members into pixel space, applying both floors and scaling the two members back reduced 29 raw rows to 2. Form 2 has all 185 retail instruction shapes, each branch at its retail offset and the whole 774-byte function length. The only differing non-relocation bytes are the two stack displacements at 0x6D8418 and 0x6D841C. At 0x6D8415, retail loads rounded X from [esp+0x0C], then multiplies by the screen X scale at [esp+0x20]. The reconstruction loads those values in the opposite order.",
+    "Changing both explicit source operand orders, calling Vector3::Scale, using the three-component Set, or constructing a new world-space Vector3 emitted the same complete target body as form 2. Using the output-argument Get_Translation changes the input schedule and adds 14 raw rows relative to the best. A separate pixel Vector2 and a standalone rounded X local both select the retail product operand order, but assign extra stack storage: 57 and 40 raw rows respectively. No artificial arithmetic or data was used.",
+    "No new file/address pairs. All 141 original credited addresses survived each form. The near-match changed only Render among 146 common COFF functions. Its 36 locations bind to the proper calls, file and assertion text, real constants or independently recorded static data base and offsets. Both sides have no EH record. These diagnostics do not make the 2-byte difference a match.",
+    "Reopen when a genuine pixel-conversion API or source lifetime is independently evidenced that makes the rounded X an input to the rescale while letting it reuse the translation X home. No specific missing API or type has been demonstrated."
+  ],
+  "near_match": {
+    "remaining_byte_differences": [
+      "0x6d8418",
+      "0x6d841c"
+    ],
+    "binding_count": 36,
+    "common_procedures": 146,
+    "changed_common": [
+      "?Render@FontSys@@UAEXAAVRenderInfoClass@@@Z"
+    ],
+    "base_file_pairs": 141,
+    "candidate_file_pairs": 141,
+    "file_gains": [],
+    "file_losses": []
+  }
+}
