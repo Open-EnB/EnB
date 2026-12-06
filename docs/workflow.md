@@ -697,6 +697,8 @@ Find the row for what `explain.py` or the diff shows; the bullets after the tabl
 * **A bitfield store written as the client's asserts name the field costs less budget than `Flags |= mask`:** where the asserts name a field (an `IsInt` flag), store the bitfield member; a helper that does `Flags |= 4` spends more. It is not a general lever: turning flags that no assert names into bitfields cut nothing, and one setter went back to `Flags |= 4` once the rest was exact (mfd Get_Value 0x5BD540, together with the code-less case position, Shape below).
 * **An uncalled out-of-line neighbour is a helper the client inlines in your function:** call it by name instead of spelling its body (PlanetNode::Get_State calls the uncalled Get_Orbit_Center 0x7135F0, then the offset and tangent by fields: exact). The same for any small client function whose body you find written out by hand in a function held by a device: look it up (`client.py name`) and call it (Is_In_Space() 0x744B60 replaced a dead-read device in Process_AI and nine hand-spelled sites in sclient.cpp).
 * **An inline-budget unit placed after the copy site counts for the caller's nested copies; before it, or one inline level deeper, it does not** (radar_data): place the spender by its position relative to the copy, not by file order.
+* **Units after a constructor decide a later inline:** `ShaderClass::Reset` stays inline in `FontSys::Update_Text` with 5-6 units between the constructor and the call site and is called out of line with 7-9; an `int` array local shifts the count by one. Count the units between the two sites before choosing a spelling.
+* **A callee's parameter count is part of its inline cost:** a level over a find with a third parameter, even a constant or a default, stops a small caller (`Get_Lock_States`) from inlining into its own caller (0x5806E0); `inline` on a picker level changes nothing. The level's parameter list is a lever to measure, not a given.
 **Register-only, order-only** (two attempts, then the stop rule)
 
 * **Scratch registers turned by one from some statement on:** a pointer load with its own register in the client (`mov eax,[this+N]; lea edx,[ret]; push edx; mov ecx,[eax]` where ours reuses ecx, or argument / return-slot registers swapped): a named local pointer, or the class's inline accessor, at the first differing statement.
@@ -856,6 +858,7 @@ Find the row for what `explain.py` or the diff shows; the bullets after the tabl
 * **VC6 loads a byte only for a test-only byte reference:** a shared dword load before `test al` means the test read a register value. It forward-substitutes a single-use expression and folds copies globally, so naming a value earlier does not move its code.
 * **Operand order in an inlined `Matrix3D * Vector3` and the `Length2` sums follows how the multiplied vector was defined** (struct copy against member-by-member copy); one change re-keys every sum in the function. For operand-order near misses compare the `fld` / `fmul` / `fadd` memory-operand stream: masked residue 0 can hide wrong sums (0x50F1B0).
 * **A store through an inlined member's `this` stops VC6 sharing `this->A + this->B` across it,** even under /Oa. A float the client keeps in a struct temporary's slot (not a dead argument slot) is a field of a small struct local: set only the needed fields.
+* **An FP store the client emits after the next statement's load:** hold the value in a local and store it after that statement. `int x = m; float f = (float)x;` gives the same int-slot copy as a dead-store int set inside a test.
 **Shape: returns, tails, loops, switches**
 
 * **A flag `or` / `and` followed by `test` of the same register:** write a named `bool changed` set in a block (with an else) and tested after the join; VC6 keeps `test al,al` only when the `or` ends a block (co 0x6F4610).
@@ -1013,6 +1016,7 @@ Find the row for what `explain.py` or the diff shows; the bullets after the tabl
 * **A `case` with no code of its own takes its place from the client's jump table:** the note above (case labels in another order give identical code) holds for labels with code; the code-less labels' position (a code-less case, such as an empty inlined setter call, moves nested inline cuts by where it stands in the switch; a label with no call also changes the jump table), with the bitfield stores as the asserts name them, took Get_Value 0x5BD540 from 36 to 2.
 * **VC6's block order is canonical:** source arrangements of a one-tail switch (gotos, case order, the tail inside the switch) compile to one code, and a join block always follows all its predecessors. Cross-jumping runs before scheduling and merges only a block ending in `jmp L` into the block that falls into L: two jumpers to one label are not merged with each other, and nothing merges across a conditional jump. A `ret`-terminated block not entered by fallthrough is moved up behind the first unconditional `jmp` to it.
 * **An `||` test with an assignment moves the early-return block to the end:** `it == end() || (p = (*it).second) == NULL` puts the early return last; a ternary pointer keeps it in place (ui_starbase 0x63DFE0).
+* **A level returning through `?:` brings back the unthreaded null merge** (`xor eax,eax; test eax,eax`) where the client threads the null result into the caller's test: write the level as an `if` / `return` body.
 
 **Frame and stack slots**
 
@@ -1082,6 +1086,9 @@ Find the row for what `explain.py` or the diff shows; the bullets after the tabl
 * **A local in the slot of a dead argument:** declare it at its first assignment, block-scoped (`height` in 0x671CB0).
 * **Locals, flags and float setters:** read a flag through the member, not a cached local (register or frame allocation moves). The declaration point of a named struct local relative to an in-place operation moves allocation. A by-value float parameter of an inlined setter (`Vector3::Set`) gives `fld / fstp` copies where the client has a `mov`.
 * **A whole-object copy VC6 interleaves with its neighbours comes from a block-scoped local:** `Matrix3D tm` declared inside `if (camera != NULL) { ... }` (as mclient 0x7ECDC0 has it) gave SpaceClientClass::Render 0x744690; the same local at function scope does not interleave. Check the other exact functions for the pattern before writing a new form.
+* **`int` arrays of locals:** the elements stay in registers while the whole array gets frame slots, which reproduces slots the client allocates and never uses; their declaration order and place in the function change nothing.
+* **The declaration order of two scalars can move a third between a register and its home slot far downstream:** when a distant local flips, try swapping two unrelated declarations.
+* **A masked residue hides slot numbers and the frame size:** judge a Frame-class form by the frame size and the slot map near zero residue (`trybatch.py --slots`), not by the masked count.
 
 **Constructors, destructors, vtables**
 
@@ -1442,7 +1449,7 @@ Find the row for what `explain.py` or the diff shows; the bullets after the tabl
   concluding the function is not a template instance. The name leaves out the template arguments: one function template whose
   argument appears in neither its parameters nor its return type (`T *safe_cast(DeltaItem *)`, `Find<T>(root, name)`) has one
   decorated name for every instantiation, so one body serves all of them in a unit, and a relocation-masked exact pair can hide the
-  wrong type's cast: compare the type-id each call pushes, not only the pair.
+  wrong type's cast: compare the type-id each call pushes, not only the pair. A direct `Find<T>` call from plain code also instantiates `safe_cast<T>` early: its type-ID numbering moves into an earlier separate `$E` and `safe_cast<T>` lays out before the ctype guard (`trybatch --file-check` shows a lost `$E` plus a gained one); check where `safe_cast<T>` sits relative to the ctype guard before accepting a form that removes a template level.
 * **Identical template instances in one object's range need caller-evidence names;** `Create_Peek` binds after
   `RefCountPtr<T>` instantiates.
 * **A `reverse_iterator` against a `const_reverse_iterator` in one compare is C2678 in VC6's STL:** declare both ends with the same type.
