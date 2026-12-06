@@ -213,7 +213,7 @@ bool PDAInterface::Process_Input(int key)
 	}
 	SpaceClientClass *sc = Get_Client()->As_Space_Client(); ChatPanelInterface *chat = sc->ChatPanel.Peek();	// through a local: the Peek straight off the call left an add eax, 0x127C the client lacks
 	SpaceClientClass *client = Get_Client()->As_Space_Client();	// NAME 3 agree qwen+sonnet
-	const char *sound; bool handled = true;	// NAME 2 builder [handled]: false only for a key the PDA does not take
+	const char *sound; bool handled = true;	// NAME 2 builder [sound, handled]: the wav played; false only for a key the PDA does not take
 	switch (key) {
 	case 1:
 		if (Unknown_695C50(4)) {
