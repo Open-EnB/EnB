@@ -264,7 +264,7 @@ void FontSys::Update_Effect(EffectInfoStruct *effect)
 						style->Unknown4C5 = false;
 						style->ScrollDistance = move + style->ScrollDistance;
 						if (style->ScrollDistance > width) {
-							style->Position.X = width + box_width + style->Position.X;
+							float sum = width + box_width; style->Position.X = sum + style->Position.X;	// NAME 2 builder: total wrap shift (width + box_width)
 							style->ScrollDistance = (float)-box;
 						}
 					}
@@ -568,8 +568,8 @@ void FontSys::Update_Effect(EffectInfoStruct *effect)
 			float low = effect->Intensity;
 			if (low > spacing) spacing = low;
 		}
-		int &xs = style->Unknown448; xs = (int)spacing;
-		style->Font->Set_XSpacing(style->Unknown448);
+		style->Unknown448 = (int)spacing;
+		int &xs = style->Unknown448; style->Font->Set_XSpacing(xs);	// NAME 2 builder: alias read keeps the client's reload after the direct store (0x6CBEC7)
 		StringClass text(style->Info.Text);
 		style->Append_Ellipsis(text);
 
@@ -582,7 +582,7 @@ void FontSys::Update_Effect(EffectInfoStruct *effect)
 			Set_Complete(true);
 		}
 		style->Unknown254[5] = 2;
-		style->Unknown4C5 = false;
+		bool &dirty = style->Unknown4C5; dirty = false;	// NAME 2 builder: alias store pins Unknown4C5 = false below ~StringClass's lea (0x6CC097)
 		break;
 	}
 
@@ -682,6 +682,17 @@ void FontSys::Update_Effect(EffectInfoStruct *effect)
 **	fontmanager.h types as floats what this function reads and writes so: CurrentColor.Alpha (alpha), TargetColor
 **	(0..1), ScrollDistance (SCROLL's distance), Unknown488 (SHAKE's offset). 0x6CE4E0 (the font switch) is in unknown_6cce60.cpp.
 **
+**	N3 (run 2026-12-05, agy Neon): masked 24 -> 20, regs 18 -> 14, raw 26 -> 22 (mismatched regions 7 -> 5 of 111):
+**	STRETCH's Unknown448 stored directly then read through int &xs (r85 0x6CBEBB 2 -> 0: Font loads above the store
+**	and Unknown448 reloads after it), STRETCH's Unknown4C5 cleared through bool &dirty (r95 0x6CC089 2 -> 0: 254[5]
+**	stays above ~StringClass's lea, 4C5 below it), SCROLL LEFT's wrap shift summed in float sum = width + box_width
+**	(keeps r64 0x6CAED6 0/0). Devices measured: Approach (fontsys.h) is client-evidenced (inlined in place 399-562,
+**	FADE only 120, by-ref void 324; client 0x6CA2A4 spills target by value); head/tail Get_Length() removed 231.
+**	WWMath::Min / Max match all 7 float clamps (FADE / SCROLL UP / SCALE / STRETCH) byte-for-byte (spend 7 inline
+**	units, pushing RANDLETTER's Append_Ellipsis out of line unless Set_Complete calls are cut). r43/r46/r49: win20
+**	(after RANDLETTER) shifted FO_Live's window and k=1..6,11,13,15,17 oscillates (k=6 d flips, k=11 back, k=13
+**	L L L B B B exact, k=15 back, k=17 B B B L). Left (20): r43/r46/r49 13, r78 DOWN wipes 5 (171/171 regs 0 with
+**	TextRect[3] = amount and amount == TextHeight, amount esi vs edi), r110 0x6CC40B 2.
 **	FO (run 2026-12-04): the frame is the client's 0x38 (was 0x2C; masked 27 -> 24, raw 260 -> 26, the unwind funclets
 **	equal): SCROLL LEFT's box is an AABoxClass local whose Extent.X alone is written, the lone slot at [esp+0x30] of a
 **	24-byte object at 0x24 (0x6CAE6B / 0x6CAE74; a whole copy has the frame too but its two Vector3 copy expansions

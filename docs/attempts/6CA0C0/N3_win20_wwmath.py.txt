@@ -1,0 +1,57 @@
+# N3 (run 2026-12-05, agy Gemini 4 Neon high): key new forms for FontSys::Update_Effect 0x6CA0C0
+# Committed win20 cut: masked 24 -> 20, regs 18 -> 14, raw 26 -> 22 (mismatched regions 7 -> 5 of 111).
+# Also records Lever 1 (Approach, head/tail Get_Length) measurements, WWMath::Min/Max exactness,
+# r78 DOWN wipes exact structure (171/171, regs 0), and the oscillation of r43/r46/r49 on win20.
+
+HYPOTHESIS = (
+    "N3 (2026-12-05, agy Neon): win20 (r85 direct store + ref read, r95 bool &dirty alias store, "
+    "r64 float sum = width + box_width) cuts residue 24 -> 20 (regs 18 -> 14, raw 26 -> 22); "
+    "WWMath::Min/Max compiles exact at all 7 float clamps (spends 7 inline units); "
+    "Approach inlined in place = 399..562 (client-evidenced); head/tail Get_Length removed = 231."
+)
+FILE = 'app/client/unknown_6ca0c0.cpp'
+SYMBOL = 'FontSys::Update_Effect'
+ADDRESS = 0x6CA0C0
+
+# 1. Committed cut (res 24 -> 20, regs 18 -> 14, raw 26 -> 22):
+WIN20 = [
+    ('\t\t\t\t\t\t\tstyle->Position.X = width + box_width + style->Position.X;\n',
+     '\t\t\t\t\t\t\tfloat sum = width + box_width; style->Position.X = sum + style->Position.X;\n'),
+    ('\t\tint &xs = style->Unknown448; xs = (int)spacing;\n\t\tstyle->Font->Set_XSpacing(style->Unknown448);\n',
+     '\t\tstyle->Unknown448 = (int)spacing;\n\t\tint &xs = style->Unknown448; style->Font->Set_XSpacing(xs);\n'),
+    ('\t\tstyle->Unknown254[5] = 2;\n\t\tstyle->Unknown4C5 = false;\n',
+     '\t\tstyle->Unknown254[5] = 2;\n\t\tbool &dirty = style->Unknown4C5; dirty = false;\n'),
+]
+
+# 2. WWMath::Min / Max for all 7 float clamps (exact at all 7 sites; res 48 on win20 due to 7 extra inline units):
+WWMATH_CLAMPS = [
+    ('#include "..\\..\\wwmath\\aabox.h"\n', '#include "..\\..\\wwmath\\aabox.h"\n#include "..\\..\\wwmath\\wwmath.h"\n'),
+    ('\t\t\t\tfloat value = rate * (float)style->Unknown274[4] + effect->Initial;\n\t\t\t\tfloat high = effect->Intensity;\n\t\t\t\tif (high < value) value = high;\n\t\t\t\talpha = value;\n',
+     '\t\t\t\talpha = WWMath::Min(effect->Intensity, rate * (float)style->Unknown274[4] + effect->Initial);\n\n\n\n'),
+    ('\t\t\t\tfloat value = effect->Initial - rate * (float)style->Unknown274[4];\n\t\t\t\tfloat low = effect->Intensity;\n\t\t\t\tif (low > value) value = low;\n\t\t\t\talpha = value;\n',
+     '\t\t\t\talpha = WWMath::Max(effect->Intensity, effect->Initial - rate * (float)style->Unknown274[4]);\n\n\n\n'),
+    ('\t\t\t\tfloat y = step + style->Position.Y;\n\t\t\t\tfloat high = style->Unknown454;\n\t\t\t\tif (high < y) y = high;\n\t\t\t\tstyle->Position.Y = y;\n',
+     '\t\t\t\tstyle->Position.Y = WWMath::Min(style->Unknown454, step + style->Position.Y);\n\n\n\n'),
+    ('\t\t\t\tfloat value = rate * (float)style->Unknown274[5] + effect->Initial;\n\t\t\t\tfloat high = effect->Intensity;\n\t\t\t\tif (high < value) value = high;\n\t\t\t\tscale = value;\n',
+     '\t\t\t\tscale = WWMath::Min(effect->Intensity, rate * (float)style->Unknown274[5] + effect->Initial);\n\n\n\n'),
+    ('\t\t\t\tfloat value = effect->Initial - rate * (float)style->Unknown274[5];\n\t\t\t\tfloat low = effect->Intensity;\n\t\t\t\tif (low > value) value = low;\n\t\t\t\tscale = value;\n',
+     '\t\t\t\tscale = WWMath::Max(effect->Intensity, effect->Initial - rate * (float)style->Unknown274[5]);\n\n\n\n'),
+    ('\t\t\tspacing = rate * (float)style->Unknown274[10] + effect->Initial;\n\t\t\tfloat high = effect->Intensity;\n\t\t\tif (high < spacing) spacing = high;\n',
+     '\t\t\tspacing = WWMath::Min(effect->Intensity, rate * (float)style->Unknown274[10] + effect->Initial);\n\n\n'),
+    ('\t\t\tspacing = effect->Initial - rate * (float)style->Unknown274[10];\n\t\t\tfloat low = effect->Intensity;\n\t\t\tif (low > spacing) spacing = low;\n',
+     '\t\t\tspacing = WWMath::Max(effect->Intensity, effect->Initial - rate * (float)style->Unknown274[10]);\n\n\n'),
+]
+
+# 3. r78 DOWN wipes exact structure (rows 171/171, regs 0 in r78, total regs 13, amount esi vs edi):
+R78_DOWN_BOTH = [
+    ('\t\t\t\trect[3] = amount;\n\t\t\t\tif (amount == style->TextHeight) Set_Complete(true);\n',
+     '\t\t\t\tstyle->TextRect[3] = amount;\n\t\t\t\tif (amount == style->TextHeight) Set_Complete(true);\n'),
+    ('\t\t\t\tif (style->TextRect[2] == style->TextHeight) Set_Complete(true);\n',
+     '\t\t\t\tif (amount == style->TextHeight) Set_Complete(true);\n'),
+]
+
+FORMS = {
+    'win20': WIN20,
+    'wwmath_win20': WIN20 + WWMATH_CLAMPS,
+    'win20_r78': WIN20 + R78_DOWN_BOTH,
+}
