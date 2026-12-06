@@ -465,13 +465,21 @@ def _missing_local_file(text):
     return False
 
 
+def pch_options(flags, folder):
+    """The /Fp option of a cl line whose flags hold /YX (libdefs.LIB_FLAGS: wwshade), else none: the automatic
+    precompiled header goes into FOLDER, the run's own folder in the VM (without /Fp it is vc60.pch in the current
+    folder, which two runs would share). One cl for a library's files: each file replaces the header when its leading
+    includes differ, as in an MSDEV batch."""
+    return [f'/Fp"{folder}\\auto.pch"'] if '/YX' in flags.split() else []
+
+
 def _compile(srcs, incs, defines, flags, out, setup=()):
     # the thread is in the stamp: two threads compiling on one VM in the same millisecond shared
     # one object directory and tar (flagsweep.py's parallel jobs got each other's objects)
     stamp = time.strftime('%Y%m%d%H%M%S') + f'_{os.getpid()}_{threading.get_ident()}_{int(time.time() * 1000) % 1000}'
     objdir = f'{WORK}\\obj_{stamp}'
     cmd = [flags] + [f'/I "{f}"' for f, _ in incs] + [f'/D "{d}"' for d in defines]
-    cmd += [f'/Fo"{objdir}\\\\"'] + [f'"{f}"' for f, _ in srcs]
+    cmd += pch_options(flags, objdir) + [f'/Fo"{objdir}\\\\"'] + [f'"{f}"' for f, _ in srcs]
     cl = 'cl ' + ' '.join(cmd)
     if len(cl) > 8000:
         # past cmd.exe's 8191-character line and CreateProcess's 32767 (app's 664 sources made 32786:

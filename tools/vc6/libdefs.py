@@ -85,7 +85,13 @@ APP_LIBS = {
 # WWProfileSampleClass ("ShdMeshClass::Render", Start_Profile 0x9EA930, dtor 0x444160).
 # USE_WWSHADE in wwshade: neutral in the bytes (verify 138 before and after, none lost); set for
 # consistency with the project-wide define WW3D2 needs (e278d81).
-LIB_FLAGS = {'wwshade': '/nologo /c /MT /W3 /O2 /Ob1 /GX /D _MBCS /D ENABLE_WWPROFILE /D USE_WWSHADE',
+# /YX (automatic precompiled headers) in wwshade, a project option (coordinator, D246, 2026-12-06): VC6 emits the
+# inlines of precompiled headers after the file's own functions, the client's order in this library: functions out
+# of order 77 -> 2 (tools/re/fnorder.py), pairs 745 -> 747 with 0 lost (ShdDefClass 0xA0EC30, ShdMeshClass 0xA08F80).
+# Zero Hour's wwshade.dsp has /YX in two of its three /O2 configurations. The other libraries fit no /YX (ww3d2 22
+# out of order without, 276 with; wwaudio 0 / 155; wwmath 0 / 24; wwlib 0 / 23). One cl batch and one cl a file give
+# the same code and order here. vc6.pch_options places the .pch.
+LIB_FLAGS = {'wwshade': '/nologo /c /MT /W3 /O2 /Ob1 /GX /YX /D _MBCS /D ENABLE_WWPROFILE /D USE_WWSHADE',
              # ENABLE_WWPROFILE also in WWAudio (+32 pairs: WWAudioClass, SoundSceneClass, sound buffers) and WWMath (+1)
              'wwaudio': '/nologo /c /MT /W3 /O2 /Ob2 /D _MBCS /D ENABLE_WWPROFILE',
              'wwmath': '/nologo /c /MT /W3 /O2 /Ob2 /D ENABLE_WWPROFILE',
