@@ -1,0 +1,462 @@
+# ==== .work/N31/b1_probe.py
+HYPOTHESIS = ('0x50F1B0 N31 b1, lever 1 (N1 register-weight probe, diagnostic only, never committed): r49 row 1 of '
+              'frame * offset sums Z,Y,X (stack order) in the client, X,Z,Y in ours; probe stores of one leaf to an '
+              'extern change its weight / liveness to see which leaf decides the sum order')
+FILE = 'app/client/mainview.cpp'
+SYMBOL = 'MainViewClass::Update'
+ADDRESS = 0x50F1B0
+
+HEAD = '// NOT EXACT 0x50F1B0: 1.00'
+EXT = (HEAD, 'extern float N31_P; extern float N31_Q; ' + HEAD)
+FR = '\t\t\t\tMatrix3D frame;\tframe.Set(dir, side, up, Vector3(0.0f, 0.0f, 0.0f));\n'
+PROD = '\t\t\t\tdir = dir + frame * offset;\n'
+SIDE = '\t\t\t\tVector3 side;\t\t// the offset in the frame of dir and two perpendiculars\n'
+
+def before(s):
+    return [EXT, (FR, '\t\t\t\t' + s + FR[4:])]
+def after(s):
+    return [EXT, (PROD, PROD[:-1] + '\t' + s + '\n')]
+def top(s):
+    return [EXT, (SIDE, '\t\t\t\t' + s + SIDE[4:])]
+
+FORMS = {
+    'b_upY': before('N31_P = up.Y;\t'),
+    'b_sideY': before('N31_P = side.Y;\t'),
+    'b_dirY': before('N31_P = dir.Y;\t'),
+    'b_offX': before('N31_P = offset.X;\t'),
+    'b_offY': before('N31_P = offset.Y;\t'),
+    'b_offZ': before('N31_P = offset.Z;\t'),
+    'b_upY2': before('N31_P = up.Y; N31_Q = up.Y;\t'),
+    'b_dirY2': before('N31_P = dir.Y; N31_Q = dir.Y;\t'),
+    'a_upY': after('N31_P = up.Y;'),
+    'a_dirY': after('N31_P = dir.Y;'),
+    'a_offY': after('N31_P = offset.Y;'),
+    'a_offZ': after('N31_P = offset.Z;'),
+    't_offY': top('N31_P = offset.Y;\t'),
+    'swap_sum': [(PROD, '\t\t\t\tdir = frame * offset + dir;\n')],
+}
+
+# ==== .work/N31/b2_probe.py
+HYPOTHESIS = ('0x50F1B0 N31 b2, lever 1 probe (diagnostic only, never committed): the leaves of row 1 are the frame '
+              'element symbols (Row[1].X/Y/Z enregistered on the x87), not dir/side/up; probe stores of frame '
+              'elements (weights 1..3) to see whether their weight orders the row-1 sum (client Z,Y,X)')
+FILE = 'app/client/mainview.cpp'
+SYMBOL = 'MainViewClass::Update'
+ADDRESS = 0x50F1B0
+
+HEAD = '// NOT EXACT 0x50F1B0: 1.00'
+EXT = (HEAD, 'extern float N31_P; extern float N31_Q; extern float N31_R; extern float N31_S; extern float N31_T; extern float N31_U; ' + HEAD)
+FR = '\t\t\t\tMatrix3D frame;\tframe.Set(dir, side, up, Vector3(0.0f, 0.0f, 0.0f));\n'
+
+def after_set(s):
+    return [EXT, (FR, FR[:-1] + '\t' + s + '\n')]
+
+FORMS = {
+    'f1Z': after_set('N31_P = frame[1].Z;'),
+    'f1X': after_set('N31_P = frame[1].X;'),
+    'f1Y': after_set('N31_P = frame[1].Y;'),
+    'f1Z2Y1': after_set('N31_P = frame[1].Z; N31_Q = frame[1].Z; N31_R = frame[1].Y;'),
+    'f1Z3Y2X1': after_set('N31_P = frame[1].Z; N31_Q = frame[1].Z; N31_R = frame[1].Z; N31_S = frame[1].Y; N31_T = frame[1].Y; N31_U = frame[1].X;'),
+    'f1all': after_set('N31_P = frame[1].Z; N31_Q = frame[1].Y; N31_R = frame[1].X;'),
+    'f0Z': after_set('N31_P = frame[0].Z;'),
+    'f2Z': after_set('N31_P = frame[2].Z;'),
+}
+
+# ==== .work/N31/b3_probe.py
+HYPOTHESIS = ('0x50F1B0 N31 b3, lever 1 probe (diagnostic only, never committed): b1 found offset.X / offset.Y probes '
+              'reorder the rows (b_offX: row 0 Z,Y,X); map each offset component probe at 4 points to the rows orders')
+FILE = 'app/client/mainview.cpp'
+SYMBOL = 'MainViewClass::Update'
+ADDRESS = 0x50F1B0
+
+HEAD = '// NOT EXACT 0x50F1B0: 1.00'
+EXT = (HEAD, 'extern float N31_P; extern float N31_Q; ' + HEAD)
+FR = '\t\t\t\tMatrix3D frame;\tframe.Set(dir, side, up, Vector3(0.0f, 0.0f, 0.0f));\n'
+SIDE = '\t\t\t\tVector3 side;\t\t// the offset in the frame of dir and two perpendiculars\n'
+UP = '\t\t\t\tVector3 up;\n'
+NRM = '\t\t\t\tup.Normalize();\n'
+
+def at(line, s):
+    return [EXT, (line, line[:-1] + '\t' + s + '\n')]
+
+FORMS = {}
+for c in 'XYZ':
+    FORMS['p1_' + c] = at(SIDE, f'N31_P = offset.{c};')
+    FORMS['p2_' + c] = at(UP, f'N31_P = offset.{c};')
+    FORMS['p3_' + c] = at(NRM, f'N31_P = offset.{c};')
+    FORMS['p4_' + c] = at(FR, f'N31_P = offset.{c};')
+FORMS['p4_XZ'] = at(FR, 'N31_P = offset.X; N31_Q = offset.Z;')
+FORMS['p4_ZX'] = at(FR, 'N31_P = offset.Z; N31_Q = offset.X;')
+
+# ==== .work/N31/b4_cols.py
+HYPOTHESIS = ('0x50F1B0 N31 b4 (MV2 untried: Matrix3D::Set\'s copies in another order; lever 1 found the row sum order '
+              'follows definitions / weights): the frame written column by column (dir, side, up as columns, the '
+              'client\'s Set_X/Y/Z-vector shape) in each column order, W first or last, by element')
+FILE = 'app/client/mainview.cpp'
+SYMBOL = 'MainViewClass::Update'
+ADDRESS = 0x50F1B0
+import itertools
+FR = '\t\t\t\tMatrix3D frame;\tframe.Set(dir, side, up, Vector3(0.0f, 0.0f, 0.0f));\n'
+V = {0: 'dir', 1: 'side', 2: 'up'}
+def col(j):
+    v = V[j]
+    return ' '.join(f'frame[{i}][{j}] = {v}[{i}];' for i in range(3))
+W = 'frame[0][3] = frame[1][3] = frame[2][3] = 0.0f;'
+def form(order, wfirst):
+    body = ' '.join(col(j) for j in order)
+    body = (W + ' ' + body) if wfirst else (body + ' ' + W)
+    return [(FR, '\t\t\t\tMatrix3D frame;\t' + body + '\n')]
+FORMS = {}
+for order in itertools.permutations((0, 1, 2)):
+    FORMS['c' + ''.join(map(str, order)) + '_wl'] = form(order, False)
+FORMS['c012_wf'] = form((0, 1, 2), True)
+FORMS['c210_wf'] = form((2, 1, 0), True)
+# element-wise rows reversed within the row (up, side, dir)
+FORMS['rows_rev_elems'] = [(FR, '\t\t\t\tMatrix3D frame;\t' + ' '.join(f'frame[{i}][{j}] = {V[j]}[{i}];' for i in range(3) for j in (2, 1, 0)) + ' ' + W + '\n')]
+FORMS['identity_then_cols'] = [(FR, '\t\t\t\tMatrix3D frame(true);\t' + ' '.join(col(j) for j in (0, 1, 2)) + '\n')]
+
+# ==== .work/N31/b5_probe.py
+HYPOTHESIS = ('0x50F1B0 N31 b5, lever 1 probe sweep (diagnostic only, never committed): offset component probe '
+              'sequences (length 1-3) before the frame and after the product, looking for the client orders '
+              '(rows 2,1,0: X Z Y / Z Y X / X Z Y)')
+FILE = 'app/client/mainview.cpp'
+SYMBOL = 'MainViewClass::Update'
+ADDRESS = 0x50F1B0
+import itertools
+HEAD = '// NOT EXACT 0x50F1B0: 1.00'
+EXT = (HEAD, 'extern float N31_P; extern float N31_Q; extern float N31_R; ' + HEAD)
+FR = '\t\t\t\tMatrix3D frame;\tframe.Set(dir, side, up, Vector3(0.0f, 0.0f, 0.0f));\n'
+PROD = '\t\t\t\tdir = dir + frame * offset;\n'
+G = ['N31_P', 'N31_Q', 'N31_R']
+def stmts(seq):
+    return ' '.join(f'{G[i]} = offset.{c};' for i, c in enumerate(seq))
+FORMS = {}
+for n in (2, 3):
+    for seq in itertools.product('XYZ', repeat=n):
+        s = ''.join(seq)
+        FORMS['p4_' + s] = [EXT, (FR, FR[:-1] + '\t' + stmts(seq) + '\n')]
+for seq in itertools.product('XYZ', repeat=2):
+    s = ''.join(seq)
+    FORMS['a_' + s] = [EXT, (PROD, PROD[:-1] + '\t' + stmts(seq) + '\n')]
+FORMS['a_X'] = [EXT, (PROD, PROD[:-1] + '\tN31_P = offset.X;\n')]
+
+# ==== .work/N31/b6_nops.py
+HYPOTHESIS = ('0x50F1B0 N31 b6, diagnostic only (never committed, D272/D302): workflow 3.1 says the x87 order of inlined '
+              'matrix code is a per-function tie-break moved by the count of inline-expansion symbols; sweep k empty '
+              'inline expansions at the function top / before the light loop to see if any k gives row 1 Z,Y,X')
+FILE = 'app/client/mainview.cpp'
+SYMBOL = 'MainViewClass::Update'
+ADDRESS = 0x50F1B0
+HEAD = '// NOT EXACT 0x50F1B0: 1.00'
+EXT = (HEAD, 'static inline void N31_Nop() {} static inline float N31_Id(float x) { return x; } ' + HEAD)
+TOP = '\tWWPROFILE("MainView::Update");\n'
+LOOP = '\t\tfor (int k = 0; k < 4; k++) {\n'
+def ins(line, k, call='N31_Nop();'):
+    return [EXT, (line, line[:-1] + ' ' + ' '.join([call] * k) + '\n')]
+FORMS = {}
+for k in (1, 2, 3, 4, 5, 6, 8, 10, 12, 16):
+    FORMS[f'top{k:02d}'] = ins(TOP, k)
+for k in (1, 2, 3, 4, 6, 8):
+    FORMS[f'loop{k:02d}'] = ins(LOOP, k)
+
+# ==== .work/N31/b7_defs.py
+HYPOTHESIS = ('0x50F1B0 N31 b7, diagnostic (workflow 3.1: the count of definitions orders commutative x87 products; '
+              '0x718830 self-assignments with out-parameter Cross_Product): self-assignments of one Y / Z component '
+              'of dir / side / up before the frame, to see whether a definition count turns row 1 alone to Z,Y,X')
+FILE = 'app/client/mainview.cpp'
+SYMBOL = 'MainViewClass::Update'
+ADDRESS = 0x50F1B0
+FR = '\t\t\t\tMatrix3D frame;\tframe.Set(dir, side, up, Vector3(0.0f, 0.0f, 0.0f));\n'
+NRM = '\t\t\t\tup.Normalize();\n'
+def before(s):
+    return [(FR, '\t\t\t\t' + s + '\t' + FR[4:])]
+FORMS = {}
+for v in ('dir', 'side', 'up'):
+    for c in 'XYZ':
+        FORMS[f'sa_{v}{c}'] = before(f'{v}.{c} = {v}.{c};')
+FORMS['sa_Yall'] = before('dir.Y = dir.Y; side.Y = side.Y; up.Y = up.Y;')
+FORMS['sa_upYZ'] = before('up.Y = up.Y; up.Z = up.Z;')
+FORMS['sa_sideYZ'] = before('side.Y = side.Y; side.Z = side.Z;')
+FORMS['sa_upY_preN'] = [(NRM, '\t\t\t\tup.Y = up.Y;\t' + NRM[4:])]
+
+# ==== .work/N31/b8_locals.py
+HYPOTHESIS = ('0x50F1B0 N31 b8, lever 2 (N25: block-scoped / named locals change VC6 copy scheduling) with workflow '
+              '3.1 "x87 order of inlined matrix code is a per-function tie-break moved by the count of class-type '
+              'locals": add or drop one class-type local / block around the light loop and the frame, real forms only')
+FILE = 'app/client/mainview.cpp'
+SYMBOL = 'MainViewClass::Update'
+ADDRESS = 0x50F1B0
+FR = '\t\t\t\tMatrix3D frame;\tframe.Set(dir, side, up, Vector3(0.0f, 0.0f, 0.0f));\n'
+PROD = '\t\t\t\tdir = dir + frame * offset;\n'
+SPOT = '\t\t\tUnknown144[k]->Set_Spot_Direction(-dir);\n'
+DIFF = '\t\t\t\tUnknown144[k]->Set_Diffuse(Vector3(color.X, color.Y, color.Z));\n'
+FILL = '\t\t\tVector3 ambient_fill(fill.X, fill.Y, fill.Z);\tScene->Set_Ambient_Light(ambient_fill * fill.W);\n'
+SHD = '\t\tVector3 shadow_dir = -Orbitals->Unknown20;'
+VIEW = '\t\tVector3 view = camera->Get_Transform().Get_Z_Vector();'
+AMB5 = '\t\t\tVector3 ambient(0.5f, 0.5f, 0.5f);\tUnknown110->Set_Ambient_Light(ambient);\n'
+FORMS = {
+    'zero_named_in_set': [(FR, '\t\t\t\tVector3 zero(0.0f, 0.0f, 0.0f);\tMatrix3D frame;\tframe.Set(dir, side, up, zero);\n')],
+    'spot_named': [(SPOT, '\t\t\tVector3 spot = -dir;\tUnknown144[k]->Set_Spot_Direction(spot);\n')],
+    'diffuse_named': [(DIFF, '\t\t\t\tVector3 diffuse(color.X, color.Y, color.Z);\tUnknown144[k]->Set_Diffuse(diffuse);\n')],
+    'fill_temp': [(FILL, '\t\t\tScene->Set_Ambient_Light(Vector3(fill.X, fill.Y, fill.Z) * fill.W);\n')],
+    'fill_prod_named': [(FILL, '\t\t\tVector3 ambient_fill(fill.X, fill.Y, fill.Z);\tVector3 ambient_light = ambient_fill * fill.W;\tScene->Set_Ambient_Light(ambient_light);\n')],
+    'shadow_temp': [(SHD, '\t\t')],
+    'rot_named_block': [(PROD, '\t\t\t\t{ Vector3 rot = frame * offset;\tdir = dir + rot; }\n')],
+    'frame_block': [(FR, '\t\t\t\t{ Matrix3D frame;\tframe.Set(dir, side, up, Vector3(0.0f, 0.0f, 0.0f));\n'), (PROD, '\t\t\t\tdir = dir + frame * offset; }\n')],
+    'sum_named': [(PROD, '\t\t\t\tVector3 sum = dir + frame * offset;\tdir = sum;\n')],
+    'amb5_temp': [(AMB5, '\t\t\tUnknown110->Set_Ambient_Light(Vector3(0.5f, 0.5f, 0.5f));\n')],
+}
+# shadow_temp needs the call fixed
+FORMS['shadow_temp'] = [(SHD + '\tProjectionManagerClass *projectors = ((ENBSceneClass *)Scene)->ProjectionManager;\tprojectors->Set_Shadow_Light_Direction(shadow_dir);',
+                         '\t\tProjectionManagerClass *projectors = ((ENBSceneClass *)Scene)->ProjectionManager;\tprojectors->Set_Shadow_Light_Direction(-Orbitals->Unknown20);')]
+
+# ==== .work/N31/b9_offset.py
+HYPOTHESIS = ('0x50F1B0 N31 b9, from b1-b5 (lever 1 probe: only offset\'s component references reorder the rows of '
+              'frame * offset; 0x6A0590 fills its offset member by member and sums Z,Y,X): offset defined by '
+              'assignment, constructor from the reference\'s members, Set, or member by member in each order')
+FILE = 'app/client/mainview.cpp'
+SYMBOL = 'MainViewClass::Update'
+ADDRESS = 0x50F1B0
+import itertools
+OFF = '\t\t\tVector3 offset = Orbitals->Get_Light_Offset(k);\n'
+R = 'const Vector3 &light_offset = Orbitals->Get_Light_Offset(k);\t'
+def f(s):
+    return [(OFF, '\t\t\t' + s + '\n')]
+FORMS = {
+    'assign': f('Vector3 offset;\toffset = Orbitals->Get_Light_Offset(k);'),
+    'ctor_members': f(R + 'Vector3 offset(light_offset.X, light_offset.Y, light_offset.Z);'),
+    'set_members': f(R + 'Vector3 offset;\toffset.Set(light_offset.X, light_offset.Y, light_offset.Z);'),
+    'copy_ctor_ref': f(R + 'Vector3 offset(light_offset);'),
+}
+for order in itertools.permutations('XYZ'):
+    FORMS['mw_' + ''.join(order)] = f(R + 'Vector3 offset;\t' + ' '.join(f'offset.{c} = light_offset.{c};' for c in order))
+
+# ==== .work/N31/b10_mw.py
+HYPOTHESIS = ('0x50F1B0 N31 b10, from b9 (offset copied member by member X,Y,Z from a named const reference: row 1 '
+              'of frame * offset turns to the client\'s Z,Y,X, res 4 -> 3, but the color / offset Length2 and row 2 '
+              'orders move: VC6 keys the sums by def order): the same with color copied the same way, the reference '
+              'block-scoped (N25 lever), the copies declared at other points')
+FILE = 'app/client/mainview.cpp'
+SYMBOL = 'MainViewClass::Update'
+ADDRESS = 0x50F1B0
+COL = '\t\t\tVector4 color = Orbitals->Get_Light_Color(k);\n'
+OFF = '\t\t\tVector3 offset = Orbitals->Get_Light_Offset(k);\n'
+DIR = '\t\t\tVector3 dir;\n'
+R = 'const Vector3 &light_offset = Orbitals->Get_Light_Offset(k);\t'
+MW = 'offset.X = light_offset.X; offset.Y = light_offset.Y; offset.Z = light_offset.Z;'
+RC = 'const Vector4 &light_color = Orbitals->Get_Light_Color(k);\t'
+def cmw(order):
+    return ' '.join(f'color.{c} = light_color.{c};' for c in order)
+FORMS = {
+    'mw': [(OFF, '\t\t\t' + R + 'Vector3 offset;\t' + MW + '\n')],
+    'mw_col_xyzw': [(COL, '\t\t\t' + RC + 'Vector4 color;\t' + cmw('XYZW') + '\n'), (OFF, '\t\t\t' + R + 'Vector3 offset;\t' + MW + '\n')],
+    'mw_col_wxyz': [(COL, '\t\t\t' + RC + 'Vector4 color;\t' + cmw('WXYZ') + '\n'), (OFF, '\t\t\t' + R + 'Vector3 offset;\t' + MW + '\n')],
+    'mw_col_assign': [(COL, '\t\t\tVector4 color;\tcolor = Orbitals->Get_Light_Color(k);\n'), (OFF, '\t\t\t' + R + 'Vector3 offset;\t' + MW + '\n')],
+    'mw_block_ref': [(OFF, '\t\t\tVector3 offset;\t{ ' + R + MW + ' }\n')],
+    'mw_decl_top': [(COL, '\t\t\tVector3 offset;\t' + COL[3:]), (OFF, '\t\t\t' + R + MW + '\n')],
+    'mw_decl_top_block': [(COL, '\t\t\tVector3 offset;\t' + COL[3:]), (OFF, '\t\t\t{ ' + R + MW + ' }\n')],
+    'mw_index': [(OFF, '\t\t\t' + R + 'Vector3 offset;\toffset[0] = light_offset[0]; offset[1] = light_offset[1]; offset[2] = light_offset[2];\n')],
+    'mw_ptr': [(OFF, '\t\t\tconst Vector3 *light_offset = &Orbitals->Get_Light_Offset(k);\tVector3 offset;\toffset.X = light_offset->X; offset.Y = light_offset->Y; offset.Z = light_offset->Z;\n')],
+    'mw_dir_first': [(OFF, '\t\t\t' + R + 'Vector3 offset;\t' + MW + '\n'), (DIR, '\n')],
+}
+# mw_dir_first: dir declared before color
+FORMS['mw_dir_first'] = [(COL, '\t\t\tVector3 dir;\t' + COL[3:]), (OFF, '\t\t\t' + R + 'Vector3 offset;\t' + MW + '\n'), (DIR, '\n')]
+
+# ==== .work/N31/b11_mix.py
+HYPOTHESIS = ('0x50F1B0 N31 b11, diagnostic map from b9/b10 (offset.X = r.X copies key the sums differently from '
+              'offset[0] = r[0] copies, which compile as the struct copy): every order x member / index access per '
+              'component, to map which component definition keys which row')
+FILE = 'app/client/mainview.cpp'
+SYMBOL = 'MainViewClass::Update'
+ADDRESS = 0x50F1B0
+import itertools
+OFF = '\t\t\tVector3 offset = Orbitals->Get_Light_Offset(k);\n'
+R = 'const Vector3 &light_offset = Orbitals->Get_Light_Offset(k);\t'
+IDX = {'X': 0, 'Y': 1, 'Z': 2}
+FORMS = {}
+for order in itertools.permutations('XYZ'):
+    for kinds in itertools.product('mi', repeat=3):
+        if order == ('X', 'Y', 'Z') and kinds == ('m', 'm', 'm'):
+            pass
+        parts = []
+        for c, kd in zip(order, kinds):
+            parts.append(f'offset.{c} = light_offset.{c};' if kd == 'm' else f'offset[{IDX[c]}] = light_offset[{IDX[c]}];')
+        FORMS[''.join(order) + '_' + ''.join(kinds)] = [(OFF, '\t\t\t' + R + 'Vector3 offset;\t' + ' '.join(parts) + '\n')]
+
+# ==== .work/N31/b12_combo.py
+HYPOTHESIS = ('0x50F1B0 N31 b12, from b9-b11 (member copies of offset fix row 1 but re-key color / offset Length2 and '
+              'row 2): on top of the member copy, the tie-break movers of workflow 3.1 (empty inline expansions '
+              '[diagnostic], class-type locals, named temporaries) to bring the other sums back')
+FILE = 'app/client/mainview.cpp'
+SYMBOL = 'MainViewClass::Update'
+ADDRESS = 0x50F1B0
+HEAD = '// NOT EXACT 0x50F1B0: 1.00'
+EXT = (HEAD, 'static inline void N31_Nop() {} ' + HEAD)
+TOP = '\tWWPROFILE("MainView::Update");\n'
+OFF = '\t\t\tVector3 offset = Orbitals->Get_Light_Offset(k);\n'
+R = 'const Vector3 &light_offset = Orbitals->Get_Light_Offset(k);\t'
+MMM = (OFF, '\t\t\t' + R + 'Vector3 offset;\toffset.X = light_offset.X; offset.Y = light_offset.Y; offset.Z = light_offset.Z;\n')
+MMI = (OFF, '\t\t\t' + R + 'Vector3 offset;\toffset.X = light_offset.X; offset.Y = light_offset.Y; offset[2] = light_offset[2];\n')
+FR = '\t\t\t\tMatrix3D frame;\tframe.Set(dir, side, up, Vector3(0.0f, 0.0f, 0.0f));\n'
+PROD = '\t\t\t\tdir = dir + frame * offset;\n'
+SPOT = '\t\t\tUnknown144[k]->Set_Spot_Direction(-dir);\n'
+DIFF = '\t\t\t\tUnknown144[k]->Set_Diffuse(Vector3(color.X, color.Y, color.Z));\n'
+COL = '\t\t\tVector4 color = Orbitals->Get_Light_Color(k);\n'
+EXTRA = {
+    'zero': (FR, '\t\t\t\tVector3 zero(0.0f, 0.0f, 0.0f);\tMatrix3D frame;\tframe.Set(dir, side, up, zero);\n'),
+    'spot': (SPOT, '\t\t\tVector3 spot = -dir;\tUnknown144[k]->Set_Spot_Direction(spot);\n'),
+    'diff': (DIFF, '\t\t\t\tVector3 diffuse(color.X, color.Y, color.Z);\tUnknown144[k]->Set_Diffuse(diffuse);\n'),
+    'sum': (PROD, '\t\t\t\tVector3 sum = dir + frame * offset;\tdir = sum;\n'),
+    'colref': (COL, '\t\t\tconst Vector4 &light_color = Orbitals->Get_Light_Color(k);\tVector4 color = light_color;\n'),
+    'colidx': (COL, '\t\t\tconst Vector4 &light_color = Orbitals->Get_Light_Color(k);\tVector4 color;\tcolor[0] = light_color[0]; color[1] = light_color[1]; color[2] = light_color[2]; color[3] = light_color[3];\n'),
+}
+FORMS = {}
+for bn, b in (('mmm', MMM), ('mmi', MMI)):
+    for k in (1, 2, 3, 4, 6):
+        FORMS[f'{bn}_nop{k}'] = [b, EXT, (TOP, TOP[:-1] + ' ' + ' '.join(['N31_Nop();'] * k) + '\n')]
+    for en, e in EXTRA.items():
+        FORMS[f'{bn}_{en}'] = [b, e]
+
+# ==== .work/N31/b13_grid.py
+HYPOTHESIS = ('0x50F1B0 N31 b13, from b12 (offset member copies + color copied element by element through operator[] '
+              'from a named const reference: color Length2 and row 1 are the client\'s, offset Length2 and row 2 not): '
+              'every offset copy order x member/index access with that color copy')
+FILE = 'app/client/mainview.cpp'
+SYMBOL = 'MainViewClass::Update'
+ADDRESS = 0x50F1B0
+import itertools
+OFF = '\t\t\tVector3 offset = Orbitals->Get_Light_Offset(k);\n'
+R = 'const Vector3 &light_offset = Orbitals->Get_Light_Offset(k);\t'
+COL = '\t\t\tVector4 color = Orbitals->Get_Light_Color(k);\n'
+CI = (COL, '\t\t\tconst Vector4 &light_color = Orbitals->Get_Light_Color(k);\tVector4 color;\tcolor[0] = light_color[0]; color[1] = light_color[1]; color[2] = light_color[2]; color[3] = light_color[3];\n')
+IDX = {'X': 0, 'Y': 1, 'Z': 2}
+FORMS = {}
+for order in itertools.permutations('XYZ'):
+    for kinds in itertools.product('mi', repeat=3):
+        if 'm' not in kinds:
+            continue
+        parts = [f'offset.{c} = light_offset.{c};' if kd == 'm' else f'offset[{IDX[c]}] = light_offset[{IDX[c]}];' for c, kd in zip(order, kinds)]
+        FORMS[''.join(order) + '_' + ''.join(kinds)] = [CI, (OFF, '\t\t\t' + R + 'Vector3 offset;\t' + ' '.join(parts) + '\n')]
+
+# ==== .work/N31/b14_frame.py
+HYPOTHESIS = ('0x50F1B0 N31 b14, from b9-b13 (the sums\' term orders are rotations of one cyclic order, moved by how '
+              'the leaves were made: numbering, not weights): the frame / its zero made through other nodes '
+              '(identity first, unnamed temporary matrix, int / double zero literals, zero.Set) to move row 1 alone')
+FILE = 'app/client/mainview.cpp'
+SYMBOL = 'MainViewClass::Update'
+ADDRESS = 0x50F1B0
+FR = '\t\t\t\tMatrix3D frame;\tframe.Set(dir, side, up, Vector3(0.0f, 0.0f, 0.0f));\n'
+PROD = '\t\t\t\tdir = dir + frame * offset;\n'
+def fr(s):
+    return [(FR, '\t\t\t\t' + s + '\n')]
+FORMS = {
+    'ident_set': fr('Matrix3D frame(true);\tframe.Set(dir, side, up, Vector3(0.0f, 0.0f, 0.0f));'),
+    'make_ident_set': fr('Matrix3D frame;\tframe.Make_Identity();\tframe.Set(dir, side, up, Vector3(0.0f, 0.0f, 0.0f));'),
+    'int_zero': fr('Matrix3D frame;\tframe.Set(dir, side, up, Vector3(0, 0, 0));'),
+    'dbl_zero': fr('Matrix3D frame;\tframe.Set(dir, side, up, Vector3(0.0, 0.0, 0.0));'),
+    'zero_set': fr('Vector3 zero;\tzero.Set(0.0f, 0.0f, 0.0f);\tMatrix3D frame;\tframe.Set(dir, side, up, zero);'),
+    'copy_init': fr('Matrix3D frame = Matrix3D(dir, side, up, Vector3(0.0f, 0.0f, 0.0f));'),
+    'temp_matrix': [(FR, '\n'), (PROD, '\t\t\t\tdir = dir + Matrix3D(dir, side, up, Vector3(0.0f, 0.0f, 0.0f)) * offset;\n')],
+    'temp_matrix_pe': [(FR, '\n'), (PROD, '\t\t\t\tdir += Matrix3D(dir, side, up, Vector3(0.0f, 0.0f, 0.0f)) * offset;\n')],
+    'zero_ctor_named_set': fr('Vector3 zero(0.0f, 0.0f, 0.0f);\tMatrix3D frame(dir, side, up, zero);'),
+}
+
+# ==== .work/N31/b15_colgrid.py
+HYPOTHESIS = ('0x50F1B0 N31 b15, from b12/b13 (offset member copies + color element copies give the client\'s color '
+              'Length2 and rows 1 and 0; offset Length2 and row 2 left): every color element-copy order (index and '
+              'member access) with the offset member copy X,Y,Z')
+FILE = 'app/client/mainview.cpp'
+SYMBOL = 'MainViewClass::Update'
+ADDRESS = 0x50F1B0
+import itertools
+OFF = '\t\t\tVector3 offset = Orbitals->Get_Light_Offset(k);\n'
+R = 'const Vector3 &light_offset = Orbitals->Get_Light_Offset(k);\t'
+MMM = (OFF, '\t\t\t' + R + 'Vector3 offset;\toffset.X = light_offset.X; offset.Y = light_offset.Y; offset.Z = light_offset.Z;\n')
+COL = '\t\t\tVector4 color = Orbitals->Get_Light_Color(k);\n'
+I = {'X': 0, 'Y': 1, 'Z': 2, 'W': 3}
+FORMS = {}
+for order in itertools.permutations('XYZW'):
+    for kind in 'im':
+        parts = [f'color[{I[c]}] = light_color[{I[c]}];' if kind == 'i' else f'color.{c} = light_color.{c};' for c in order]
+        FORMS[kind + ''.join(order)] = [MMM, (COL, '\t\t\tconst Vector4 &light_color = Orbitals->Get_Light_Color(k);\tVector4 color;\t' + ' '.join(parts) + '\n')]
+
+# ==== .work/N31/rows.py (measure: run from the worktree on a trybatch dir / objects)
+"""For each form object of a trybatch dir: the fmul memory operands of frame * offset (rows 2, 1, 0 in order), as X/Y/Z of offset."""
+import glob, os, subprocess, sys, re
+root = sys.argv[1]
+for obj in sorted(glob.glob(os.path.join(root, '*', 'obj', 'mainview.obj'))):
+    out = subprocess.run([sys.executable, 'tools/re/objdiff.py', obj, 'MainViewClass::Update', '0x50F1B0'],
+                         capture_output=True, text=True).stdout.split('\n')
+    left = []
+    for l in out:
+        m = re.match(r'^[* ]\s+([0-9a-f]+) (.*?)\s*\|', l)
+        if m:
+            left.append(m.group(2).strip())
+    seq = []
+    for i in range(len(left) - 6):
+        if all(left[i + k].startswith('fld dword') for k in range(6)):
+            j = i + 6
+            ops = []
+            while j < len(left) and len(ops) < 9:
+                m = re.match(r'fmul dword ptr \[esp \+ (0x[0-9a-f]+)\]', left[j])
+                if m:
+                    ops.append(int(m.group(1), 16))
+                j += 1
+            seq = ops
+            break
+    # offset = the three addresses multiplied in row 1 (the middle three are all offset components in row 1)
+    off = sorted(set(seq[3:6])) if len(seq) >= 6 else []
+    names = {a: 'XYZ'[k] for k, a in enumerate(off)}
+    rows = [''.join(names.get(a, '?') for a in seq[r*3:r*3+3]) for r in range(3)]
+    print(f"{os.path.basename(os.path.dirname(os.path.dirname(obj))):12s} off@{hex(off[0]) if off else '?'} rows2,1,0: {' '.join(rows)}")
+
+# ==== .work/N31/sq.py (measure: run from the worktree on a trybatch dir / objects)
+"""Compare the x87 operand sequences (fld/fmul memory operands) of Update in each form object against the client.
+Prints per form the count of positions that differ from the client in the fld/fmul/fadd operand-address stream."""
+import glob, os, subprocess, sys, re
+root = sys.argv[1]
+def stream(lines, side):
+    out = []
+    for l in lines:
+        m = re.match(r'^[* ]\s+([0-9a-f]+) (.*?)\s*\|\s*(?:([0-9a-f]+) (.*))?$', l)
+        if not m:
+            continue
+        ins = (m.group(2) if side == 0 else (m.group(4) or '')).strip()
+        mm = re.match(r'(fld|fmul|fadd|fsub|fsubr|fst|fstp) dword ptr \[esp \+ (0x[0-9a-f]+)\]', ins)
+        if mm:
+            out.append(mm.group(1) + ':' + mm.group(2))
+    return out
+import difflib
+for obj in sorted(glob.glob(os.path.join(root, '*', 'obj', 'mainview.obj'))):
+    lines = subprocess.run([sys.executable, 'tools/re/objdiff.py', obj, 'MainViewClass::Update', '0x50F1B0'],
+                           capture_output=True, text=True).stdout.split('\n')
+    a, b = stream(lines, 0), stream(lines, 1)
+    sm = difflib.SequenceMatcher(None, a, b, autojunk=False)
+    bad = sum(max(i2 - i1, j2 - j1) for t, i1, i2, j1, j2 in sm.get_opcodes() if t != 'equal')
+    print(f"{os.path.basename(os.path.dirname(os.path.dirname(obj))):18s} x87 mem-operand stream diffs {bad:3d} (ours {len(a)}, client {len(b)})")
+
+# ==== .work/N31/sums.py (measure: run from the worktree on a trybatch dir / objects)
+"""Print the squared-operand sequence (fld [a]; fmul [a]) of Update for given objects and the client (Length2 sums order)."""
+import subprocess, sys, re
+def seqs(lines, side):
+    out, prev = [], None
+    for l in lines:
+        m = re.match(r'^[* ]\s+([0-9a-f]+) (.*?)\s*\|\s*(?:([0-9a-f]+) (.*))?$', l)
+        if not m:
+            continue
+        ins = (m.group(2) if side == 0 else (m.group(4) or '')).strip()
+        if not ins:
+            continue
+        a = re.match(r'fld dword ptr \[esp \+ (0x[0-9a-f]+)\]', ins)
+        b = re.match(r'fmul dword ptr \[esp \+ (0x[0-9a-f]+)\]', ins)
+        if b and prev == b.group(1):
+            out.append(b.group(1))
+        prev = a.group(1) if a else None
+    return out
+for i, obj in enumerate(sys.argv[1:]):
+    lines = subprocess.run([sys.executable, 'tools/re/objdiff.py', obj, 'MainViewClass::Update', '0x50F1B0'],
+                           capture_output=True, text=True).stdout.split('\n')
+    if i == 0:
+        print('client ', ' '.join(seqs(lines, 1)))
+    print(obj.split('/')[-3][:7], ' '.join(seqs(lines, 0)))
+
