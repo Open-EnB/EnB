@@ -243,3 +243,83 @@ FORMS = {
     'mode_cast_use': [(MODE, TAB + "unsigned mode;" + NL), (UPD, TAB + "RangeGauge->Update(Distance, Unknown70, (int)mode, flag);" + NL)],
 }
 
+# ===== .work/F1/e24.py (F1, run 2026-12-05; on the landed residue-2 form, the two rows left at 0x68E602) =====
+import sys, os
+NL = chr(10); TAB = chr(9)
+FILE = 'app/client/inv_render.cpp'
+ADDRESS = 0x68E360
+SYMBOL = ''
+HYPOTHESIS = "0x68E360 (r30, diagnostic only: other masks, not the client's): does a first test that cannot be narrowed to a byte share its dword load with the and of the next block (then the question is what keeps the client's 0x36 test wide), or is the load an allocator piece whatever the width"
+_TEXT = open(FILE, encoding='utf-8').read()
+T3, T4 = TAB * 3, TAB * 4
+def lines(*rows):
+    return "".join(r + NL for r in rows)
+ARM = lines(T3 + "if (!(state & 0x36)) {", T4 + "mode = (state & 0x800) ? 1 : 2;", T3 + "} else {", T4 + "mode = 0;", T3 + "}", T3 + "break;")
+assert _TEXT.count(ARM) == 1
+def arm(*rows):
+    new = lines(*rows)
+    return [(ARM, new + NL * (ARM.count(NL) - new.count(NL)))]
+def form(mask):
+    return arm(T3 + "if (!(state & %s)) {" % mask, T4 + "mode = (state & 0x800) ? 1 : 2;", T3 + "} else {", T4 + "mode = 0;", T3 + "}", T3 + "break;")
+FORMS = {
+    'mask_136': form("0x136"),
+    'mask_10036': form("0x10036"),
+    'mask_b6': form("0xB6"),
+}
+
+# ===== .work/F1/e25.py (F1, run 2026-12-05; on the landed residue-2 form, the two rows left at 0x68E602) =====
+import sys, os
+NL = chr(10); TAB = chr(9)
+FILE = 'app/client/inv_render.cpp'
+ADDRESS = 0x68E360
+SYMBOL = ''
+HYPOTHESIS = "0x68E360 (r30): e24 showed a first test that is not narrowed to a byte shares its dword load with the and (mask 0x136: the client's shape), so the client's 0x36 test reached c2 in a form its byte narrowing did not match and was merged later: single-bit tests through shifts or bitfields (the tail reads Unknown80's bit 1 as shr / and)"
+_TEXT = open(FILE, encoding='utf-8').read()
+T3, T4 = TAB * 3, TAB * 4
+def lines(*rows):
+    return "".join(r + NL for r in rows)
+ARM = lines(T3 + "if (!(state & 0x36)) {", T4 + "mode = (state & 0x800) ? 1 : 2;", T3 + "} else {", T4 + "mode = 0;", T3 + "}", T3 + "break;")
+HEAD = "// 0x68E360" + NL + "void Unknown68DC20Class::Update_Render(bool force)" + NL
+assert _TEXT.count(ARM) == 1 and _TEXT.count(HEAD) == 1
+def arm(*rows):
+    new = lines(*rows)
+    return [(ARM, new + NL * (ARM.count(NL) - new.count(NL)))]
+def head(text):
+    return [(HEAD, text + NL + "void Unknown68DC20Class::Update_Render(bool force)" + NL)]
+BITS = head("struct F1Bits { unsigned b0 : 1; unsigned b1 : 1; unsigned b2 : 1; unsigned b3 : 1; unsigned b4 : 1; unsigned b5 : 1; unsigned pad : 5; unsigned b11 : 1; };")
+ELSE = (T3 + "} else { mode = 0; }", T3 + "break;")
+SH = "if (!((state >> 1) & 1) && !((state >> 2) & 1) && !((state >> 4) & 1) && !((state >> 5) & 1)) {"
+BF = "{ F1Bits &bits = *(F1Bits *)&state; if (!bits.b1 && !bits.b2 && !bits.b4 && !bits.b5) {"
+FORMS = {
+    'shift_both': arm(T3 + SH, T4 + "mode = ((state >> 11) & 1) ? 1 : 2;", *ELSE),
+    'shift_first': arm(T3 + SH, T4 + "mode = (state & 0x800) ? 1 : 2;", *ELSE),
+    'shift_or': arm(T3 + "if (!(((state >> 1) | (state >> 2) | (state >> 4) | (state >> 5)) & 1)) {", T4 + "mode = (state & 0x800) ? 1 : 2;", *ELSE),
+    'bitfield_both': BITS + arm(T3 + BF, T4 + "mode = bits.b11 ? 1 : 2;", T3 + "} else { mode = 0; } }", T3 + "break;"),
+    'bitfield_first': BITS + arm(T3 + BF, T4 + "mode = (state & 0x800) ? 1 : 2;", T3 + "} else { mode = 0; } }", T3 + "break;"),
+    'bool_sum': arm(T3 + "if (!(((state & 2) != 0) | ((state & 4) != 0) | ((state & 0x10) != 0) | ((state & 0x20) != 0))) {", T4 + "mode = (state & 0x800) ? 1 : 2;", *ELSE),
+    'less_one': arm(T3 + "if ((state & 0x36) < 1) {", T4 + "mode = (state & 0x800) ? 1 : 2;", *ELSE),
+    'not_bool': arm(T3 + "if (!(bool)(state & 0x36)) {", T4 + "mode = (state & 0x800) ? 1 : 2;", *ELSE),
+}
+
+# ===== .work/F1/e26.py (F1, run 2026-12-05; on the landed residue-2 form, the two rows left at 0x68E602) =====
+import sys, os
+NL = chr(10); TAB = chr(9)
+FILE = 'app/client/inv_render.cpp'
+ADDRESS = 0x68E360
+SYMBOL = ''
+HYPOTHESIS = "0x68E360 (r30, diagnostic only: other second uses, not the client's): is ours' byte load before the fstp there because of the second use (a piece over both blocks whose first reference was narrowed), and does a byte second use share it. Was (other masks): does a first test that cannot be narrowed to a byte share its dword load with the and of the next block (then the question is what keeps the client's 0x36 test wide), or is the load an allocator piece whatever the width"
+_TEXT = open(FILE, encoding='utf-8').read()
+T3, T4 = TAB * 3, TAB * 4
+def lines(*rows):
+    return "".join(r + NL for r in rows)
+ARM = lines(T3 + "if (!(state & 0x36)) {", T4 + "mode = (state & 0x800) ? 1 : 2;", T3 + "} else {", T4 + "mode = 0;", T3 + "}", T3 + "break;")
+assert _TEXT.count(ARM) == 1
+def arm(*rows):
+    new = lines(*rows)
+    return [(ARM, new + NL * (ARM.count(NL) - new.count(NL)))]
+FORMS = {
+    'no_second': arm(T3 + "if (!(state & 0x36)) {", T4 + "mode = 1;", T3 + "} else {", T4 + "mode = 0;", T3 + "}", T3 + "break;"),
+    'byte_second': arm(T3 + "if (!(state & 0x36)) {", T4 + "mode = (state & 0x40) ? 1 : 2;", T3 + "} else {", T4 + "mode = 0;", T3 + "}", T3 + "break;"),
+    'value_second': arm(T3 + "if (!(state & 0x36)) {", T4 + "mode = state;", T3 + "} else {", T4 + "mode = 0;", T3 + "}", T3 + "break;"),
+}
+
