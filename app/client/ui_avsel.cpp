@@ -353,9 +353,9 @@ AvatarSelectionInterface::AvatarSelectionInterface(UIViewClass *view, LayerClass
 	Unknown0FC = true;
 	Disable_Buttons();
 	CharacterView->EnvironmentMapManager->Unknown_760770(100001, true);
-	void (AvatarSelectionInterface::*function)(FlashingGadgetEvent *, GadgetClass *) = &AvatarSelectionInterface::Unknown_55F6D0;
-	SignalMap *notifier = &GadgetClass::Get_Signal_Map();
-	notifier->connect(0, new UIAvselCallbackClass(this, function));
+	GadgetClass::Get_Signal_Map().connect((GadgetClass *)NULL, this, &AvatarSelectionInterface::Unknown_55F6D0);
+
+
 }
 
 // 0x55CCC0

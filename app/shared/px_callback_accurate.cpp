@@ -36,15 +36,15 @@ void PxCallbackAccurate::Overlap(PxBox *box, bool enter)
 {
 	if (enter) {
 		if (box->Self & 2) {
-			Tight_Enter((PxObject *)box->Owner);
+			Tight_Enter((PxObject *)box->Get_Owner());
 		} else {
-			Loose_Enter((PxObject *)box->Owner); Overlaps.end();	// device (D302): dead-read (with the one after Tight_Exit), holds 0x44E470 0x44F5D0
+			Loose_Enter((PxObject *)box->Get_Owner());
 		}
 	} else {
 		if (box->Self & 2) {
-			Tight_Exit((PxObject *)box->Owner); Overlaps.end();	// device (D302): dead-read (with the one after Loose_Enter), holds 0x44E470 0x44F5D0
+			Tight_Exit((PxObject *)box->Get_Owner());
 		} else {
-			Loose_Exit((PxObject *)box->Owner);
+			Loose_Exit((PxObject *)box->Get_Owner());
 		}
 	}
 }
@@ -218,18 +218,18 @@ PxAccurateBoxCallback::PxAccurateBoxCallback(PxObject *object, PxCallbackFunctio
 }
 
 // 0x44F5D0
-// (exact only with the dead Overlaps.end() after Overlap's Loose_Enter and Tight_Exit calls, D302 devices: they stand for budget the client spends elsewhere, so Activate 0x44EF80 is called out of line and Overlap's own copy still calls erase 0x450D60)
+// (Overlap inlined, as in On_Exit 0x44F6E0: the box's owner through PxBox::Get_Owner() leaves Activate 0x44EF80 and erase 0x450D60 out of line as the client's)
 void PxAccurateBox::On_Enter(PxBox *box)
 {
 	Callback->Overlap(box, true);
 }
 
 // 0x44F6E0
-// (the exit half of Overlap written out, Callback loaded once before the branch as the client's esi; exact only with three dead Overlaps.end() after Loose_Exit (D302 devices; 1, 2 or 4 miss): Deactivate out of line, Tight_Exit's Activate inline)
+// (Overlap inlined)
 void PxAccurateBox::On_Exit(PxBox *box)
 {
-	PxCallbackAccurate *cb = Callback;
-	if (box->Self & 2) { cb->Tight_Exit((PxObject *)box->Owner); } else { cb->Loose_Exit((PxObject *)box->Owner); cb->Overlaps.end(); cb->Overlaps.end(); cb->Overlaps.end(); }	// device (D302): dead-read x3, holds 0x44F6E0
+	Callback->Overlap(box, false);
+
 }
 // 0x44F8F0
 // (exact with Update's high corner as pos + Extent: the inlined copy's X sum then loads pos.X first, as the client)

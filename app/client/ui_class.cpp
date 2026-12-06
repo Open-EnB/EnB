@@ -244,9 +244,9 @@ ClassSelectInterface::ClassSelectInterface(UIViewClass *view, LayerClass &layer)
 		Unknown_Dialog("1492_00_346se.mp3");
 	}
 
-	void (ClassSelectInterface::*function)(FlashingGadgetEvent *, GadgetClass *) = &ClassSelectInterface::Unknown_577DA0;
-	SignalMap *notifier = &GadgetClass::Get_Signal_Map();
-	notifier->connect(NULL, new UIClassCallbackClass(this, function));
+	GadgetClass::Get_Signal_Map().connect((GadgetClass *)NULL, this, &ClassSelectInterface::Unknown_577DA0);
+
+
 
 	CharacterViewClass *cv = CharacterView; cv->ToolTip->NoDelayScale = true;
 }
