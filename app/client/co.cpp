@@ -2140,7 +2140,7 @@ void ClientObjectClass::Unknown_6FE1E0()
 		const DeltaInterpolator *t = Find_Valid<DeltaInterpolator>(AuxData, "ShieldPercent");	// NAME 1 neutral [t 1]: the found field
 
 		float shield;
-		if (t) shield = t->Get_Value(DurationClass((unsigned)Client->CurrentTime));
+		if (t) shield = t->Get_Value(Client->Get_Time());
 		else shield = 1.0f;
 		hull = WWMath::Clamp(1.0f - shield, 0.0f, 1.0f);
 	} else {
