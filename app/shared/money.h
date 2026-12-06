@@ -46,6 +46,20 @@ public:
 	__int64 Amount;			// +0x00 read and written as 8 bytes; the client's name (money.cpp's asserts, lines 38 and 60)
 };
 
+// money.cpp's free operators (0x4F04C0-0x4F0740, cdecl, out of line: the trade, avatar and ship customisation
+// windows, the inventory render and the money pair call them through their thunks)
+MoneyType operator-(const MoneyType &money);						// 0x4F04C0  // NAME 2 builder [money 1]
+MoneyType operator+(const MoneyType &a, const MoneyType &b);		// 0x4F0500  // NAME 2 builder [a 1, b 1]
+MoneyType operator-(const MoneyType &a, const MoneyType &b);		// 0x4F0540  // NAME 2 builder [a 1, b 1]
+MoneyType operator*(const MoneyType &money, float scale);			// 0x4F0580  // NAME 2 builder [money 1, scale 1]
+MoneyType operator*(float scale, const MoneyType &money);			// 0x4F05C0  // NAME 2 builder [scale 1, money 1]
+bool operator==(const MoneyType &a, const MoneyType &b);			// 0x4F0600  // NAME 2 builder [a 1, b 1]
+bool operator!=(const MoneyType &a, const MoneyType &b);			// 0x4F0640 (MoneyType has no member !=)  // NAME 2 builder [a 1, b 1]
+bool operator<(const MoneyType &a, const MoneyType &b);			// 0x4F0680  // NAME 2 builder [a 1, b 1]
+bool operator<=(const MoneyType &a, const MoneyType &b);			// 0x4F06C0  // NAME 2 builder [a 1, b 1]
+bool operator>(const MoneyType &a, const MoneyType &b);			// 0x4F0700  // NAME 2 builder [a 1, b 1]
+bool operator>=(const MoneyType &a, const MoneyType &b);			// 0x4F0740  // NAME 2 builder [a 1, b 1]
+
 // The money pair's type name and converters (money.cpp 0x4F0AB0, 0x4F0AD0, 0x4F0BE0, in its order; called from the
 // pair 0x4A7600-0x4A7670 with the value pushed: 0x4F0BE0 takes the address of its stack argument as this)
 const char *Type_Name(MoneyType);  // NAME 2: describes what it does

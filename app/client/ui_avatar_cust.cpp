@@ -179,7 +179,7 @@
 // The gadget events' callbacks (SignalBaseClass's, unknown_signalbase.h: vtable 0xAEDB58)
 #include "unknown_signalbase.h"
 
-#include "..\shared\money_operators.h"	// money.cpp's comparisons: == 0x4F0600, >= 0x4F0740
+// (money.cpp's free operators: money.h)	// money.cpp's comparisons: == 0x4F0600, >= 0x4F0740
 
 
 

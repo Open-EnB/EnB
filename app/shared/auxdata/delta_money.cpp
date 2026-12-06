@@ -7,10 +7,10 @@
 // (lines 7-64 hold the rest of the client's file, not rebuilt yet: the asserts below are on the
 // client's lines 69 and 86)
 
-// money.cpp's free comparisons: money_operators.h (not money.h: a declaration there moves co.cpp's aux pad)
+// money.cpp's free comparisons: money.h
 
 #include "..\strconv_lib.h"
-#include "..\money_operators.h"	// == 0x4F0600, != 0x4F0640 (the money pair's generic Is_Changed calls this !=)
+// (money.cpp's free operators: money.h)	// == 0x4F0600, != 0x4F0640 (the money pair's generic Is_Changed calls this !=)
 
 
 // The pair's generic bodies: its type name passes the value (0x4A7600, as the guild rank's 0x708240) and

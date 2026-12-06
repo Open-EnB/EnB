@@ -29,7 +29,7 @@
 class ZeroDurationClass : public DurationClass { public: ZeroDurationClass(__int64 time = 0) : DurationClass(time) {} ~ZeroDurationClass() {} };	// NAME 3 agree qwen+sonnet [ZeroDurationClass, ~Unknown68E360Class 1 neutral]; was Unknown68E360Class: neutral (D10)
 
 #include "..\shared\ro_funcs.h"	// ro_funcs.cpp's
-#include "..\shared\money_operators.h"	// operator!= (0x4F0640, money.cpp's inequality)
+// (money.cpp's free operators: money.h)	// operator!= (0x4F0640, money.cpp's inequality)
 
 
 #include "item\client_item_property_special.h"	// ClientItemSpecialProperty (0x68C680 asks Is_Usable)

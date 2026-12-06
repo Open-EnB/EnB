@@ -32,7 +32,7 @@
 
 
 
-#include "..\shared\money_operators.h"	// money.cpp's arithmetic and comparisons: + 0x4F0500, >= 0x4F0740, > 0x4F0700
+// (money.cpp's free operators: money.h)	// money.cpp's arithmetic and comparisons: + 0x4F0500, >= 0x4F0740, > 0x4F0700
 
 
 

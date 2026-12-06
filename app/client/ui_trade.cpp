@@ -21,7 +21,7 @@
 #include "..\shared\auth_product.h"
 
 #include "..\common\itemtype.h"	// Trade_Category_Names (0xBAE854): the categories' names ('Devices', ...)
-#include "..\shared\money_operators.h"	// money.cpp's operators: != 0x4F0640, < 0x4F0680, * 0x4F0580 / 0x4F05C0, + 0x4F0500
+// (money.cpp's free operators: money.h)	// money.cpp's operators: != 0x4F0640, < 0x4F0680, * 0x4F0580 / 0x4F05C0, + 0x4F0500
 
 
 
