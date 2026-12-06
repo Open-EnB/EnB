@@ -77,7 +77,7 @@ public:
 	void Unknown_5A3BC0(JobListPacketClass *packet);	// 0x5A3BC0 (JOB_LIST 147)  // NAME 3 agree qwen+sonnet [packet]: the handler's packet
 	void On_Job_Description(JobDescriptionPacketClass *packet);	// 0x5A3F10 (JOB_DESCRIPTION 148)  // NAME 3 agree qwen+sonnet [packet 3 agree]; was Unknown_5A3F10: the handler's packet
 	void On_Job_Accept_Reply(JobAcceptReplyPacketClass *packet);	// 0x5A3FB0 (JOB_ACCEPT_REPLY 150; FAIL_IF '!jobtitle', l.826)  // NAME 3 agree qwen+sonnet [packet 3 agree]; was Unknown_5A3FB0: the handler's packet
-	void Remove_Job(int job_id);					// (inline in 0x5A3FB0 / 0x5A4430) the job taken out of the list  // NAME 3 agree qwen+sonnet [job_id 3 agree]; was Unknown_Remove_Job: neutral (D10) / neutral
+	void Clear_Selection() { SelectedIndex = -1; SelectedJobId = 0; }	// (inline in 0x5A2050 / 0x5A4430: resets the selection)  // NAME 2 builder: resets SelectedIndex and SelectedJobId
 	void On_Job_Delete(int job_id);					// 0x5A4430 (JOB_DELETE 149)  // NAME 3 agree qwen+sonnet [job_id 3 agree]; was Unknown_5A4430: the packet's JobID
 	static int Get_Category_Button_ID(int category);			// 0x5A45A0 (cdecl; G_ASSERT(0), l.921): the category's button  // NAME 3 agree qwen+sonnet [category 3 agree]; was Unknown_5A45A0: neutral
 
