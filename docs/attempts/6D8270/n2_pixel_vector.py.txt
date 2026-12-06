@@ -1,0 +1,99 @@
+
+FILE = 'app/client/fontsys.cpp'
+SYMBOL = 'FontSys::Render'
+ADDRESS = 0x6D8270
+
+HEAD = '''void FontSys::Render(RenderInfoClass &rinfo)
+{
+	Unknown4C4 = false;
+	if (Unknown440 <= 2) {
+		G_ASSERT(SortLevel == SORT_LEVEL_NONE || !Model->Get_Flag(MeshGeometryClass::SORT));
+		if (WW3D::Are_Static_Sort_Lists_Enabled() && SortLevel != SORT_LEVEL_NONE) {
+			WW3D::Add_To_Static_Sort_List(this, SortLevel);
+			return;
+		}
+		Vector3 pos = Get_Position();
+		Update_Text(true);
+		if (PolyCount != 0 && Is_Not_Hidden_At_All() && Unknown270 >= ShowDelay) {
+'''
+TAIL = '''			DX8Wrapper::Set_Transform(D3DTS_WORLD, tm);
+			Model->Render(rinfo);
+		}
+		Transform.Set_Translation(pos);
+	}
+}
+'''
+TM = '\t\t\tMatrix3D tm = Transform;\n'
+TR = '\t\t\tVector3 translation = tm.Get_Translation();\n'
+SC = '\t\t\tif (Unknown4DC > 1.0f) translation.X *= Unknown4DC;\n\t\t\tif (Unknown4E0 > 1.0f) translation.Y *= Unknown4E0;\n'
+SXD = '\t\t\tfloat sx = 640.0f / (float)Width;\n\t\t\tfloat sy = 480.0f / (float)Height;\n'
+SXA = '\t\t\tsx = 640.0f / (float)Width;\n\t\t\tsy = 480.0f / (float)Height;\n'
+MID = '''			translation.X /= sx;
+			translation.Y /= sy;
+			translation.X = floor(translation.X) + 0.5;
+			translation.Y = floor(translation.Y) + 0.5;
+			translation.X *= sx;
+			translation.Y *= sy;
+'''
+END = '''			if (Unknown4DC > 1.0f) translation.X /= Unknown4DC;
+			if (Unknown4E0 > 1.0f) translation.Y /= Unknown4E0;
+			translation.Z = 0.001f;
+			tm.Set_Translation(translation);
+'''
+def F(body): return HEAD + body + TAIL
+B = TM + TR + SC + SXD + MID + END
+FORMS = {
+    'inplace': F(B),
+    'sx_before_tm': F('\t\t\tfloat sx;\n\t\t\tfloat sy;\n' + TM + TR + SC + SXA + MID + END),
+    'sx_before_tr': F(TM + '\t\t\tfloat sx;\n\t\t\tfloat sy;\n' + TR + SC + SXA + MID + END),
+    'sxonly_before_tm': F('\t\t\tfloat sx;\n' + TM + TR + SC + SXA.replace('\t\t\tsy =', '\t\t\tfloat sy =') + MID + END),
+    'sx_defined_first': F(SXD + TM + TR + SC + MID + END),
+    'sx_after_tm': F(TM + SXD + TR + SC + MID + END),
+    'tr_split': F(TM + '\t\t\tVector3 translation;\n' + SXD.replace('float sx', 'float sx').replace('', '') + '\t\t\ttranslation = tm.Get_Translation();\n' + SC + MID + END),
+    'sx_top': F(TM + TR + SC + SXD + MID + END).replace('{\n\tUnknown4C4 = false;\n', '{\n\tfloat sx;\n\tfloat sy;\n\tUnknown4C4 = false;\n', 1).replace(SXD, SXA),
+    'y_first_mul': F(TM + TR + SC + SXD + MID.replace('\t\t\ttranslation.X *= sx;\n\t\t\ttranslation.Y *= sy;\n', '\t\t\ttranslation.Y *= sy;\n\t\t\ttranslation.X *= sx;\n') + END),
+    'floor_y_first': F(TM + TR + SC + SXD + MID.replace('\t\t\ttranslation.X = floor(translation.X) + 0.5;\n\t\t\ttranslation.Y = floor(translation.Y) + 0.5;\n', '\t\t\ttranslation.Y = floor(translation.Y) + 0.5;\n\t\t\ttranslation.X = floor(translation.X) + 0.5;\n') + END),
+}
+
+SCAL = '''			x /= sx;
+			y /= sy;
+			x = floor(x) + 0.5;
+			y = floor(y) + 0.5;
+			x *= sx;
+			y *= sy;
+			if (Unknown4DC > 1.0f) x /= Unknown4DC;
+			if (Unknown4E0 > 1.0f) y /= Unknown4E0;
+'''
+XSC = '\t\t\tif (Unknown4DC > 1.0f) x *= Unknown4DC;\n\t\t\tif (Unknown4E0 > 1.0f) y *= Unknown4E0;\n'
+FORMS = {
+    'inplace': FORMS['inplace'],
+    's2_getxy_vec': F(TM + '\t\t\tfloat x = tm.Get_X_Translation();\n\t\t\tfloat y = tm.Get_Y_Translation();\n' + XSC + SXD + SCAL + '\t\t\ttm.Set_Translation(Vector3(x, y, 0.001f));\n'),
+    's3_tr_scal_vec': F(TM + TR + '\t\t\tfloat x = translation.X;\n\t\t\tfloat y = translation.Y;\n' + XSC + SXD + SCAL + '\t\t\ttm.Set_Translation(Vector3(x, y, 0.001f));\n'),
+    's3b_tr_scal_back': F(TM + TR + '\t\t\tfloat x = translation.X;\n\t\t\tfloat y = translation.Y;\n' + XSC + SXD + SCAL + '\t\t\ttranslation.X = x;\n\t\t\ttranslation.Y = y;\n\t\t\ttranslation.Z = 0.001f;\n\t\t\ttm.Set_Translation(translation);\n'),
+    's4_getxy_setxyz': F(TM + '\t\t\tfloat x = tm.Get_X_Translation();\n\t\t\tfloat y = tm.Get_Y_Translation();\n' + XSC + SXD + SCAL + '\t\t\ttm.Set_X_Translation(x);\n\t\t\ttm.Set_Y_Translation(y);\n\t\t\ttm.Set_Z_Translation(0.001f);\n'),
+    's5_tr_x_only': F(TM + TR + SC + SXD + '\t\t\tfloat x = translation.X / sx;\n\t\t\ttranslation.Y /= sy;\n\t\t\tx = floor(x) + 0.5;\n\t\t\ttranslation.Y = floor(translation.Y) + 0.5;\n\t\t\ttranslation.X = x * sx;\n\t\t\ttranslation.Y *= sy;\n' + END),
+    's6_tr_x_scal_all': F(TM + TR + '\t\t\tfloat x = translation.X;\n' + '\t\t\tif (Unknown4DC > 1.0f) x *= Unknown4DC;\n\t\t\tif (Unknown4E0 > 1.0f) translation.Y *= Unknown4E0;\n' + SXD + '\t\t\tx /= sx;\n\t\t\ttranslation.Y /= sy;\n\t\t\tx = floor(x) + 0.5;\n\t\t\ttranslation.Y = floor(translation.Y) + 0.5;\n\t\t\tx *= sx;\n\t\t\ttranslation.Y *= sy;\n\t\t\tif (Unknown4DC > 1.0f) x /= Unknown4DC;\n\t\t\tif (Unknown4E0 > 1.0f) translation.Y /= Unknown4E0;\n\t\t\ttranslation.X = x;\n\t\t\ttranslation.Z = 0.001f;\n\t\t\ttm.Set_Translation(translation);\n'),
+    's7_tr_in_x': F(TM + TR + SC + SXD + '\t\t\ttranslation.X /= sx;\n\t\t\ttranslation.Y /= sy;\n\t\t\tfloat x = floor(translation.X) + 0.5;\n\t\t\ttranslation.Y = floor(translation.Y) + 0.5;\n\t\t\ttranslation.X = x * sx;\n\t\t\ttranslation.Y *= sy;\n' + END),
+}
+
+HYPOTHESIS = 'N2 r3: Render: the translation vector defined after sx / sy (sx_after_tm put the product in the client order: the x87 loads the later-defined operand first); x / y scalars scaled first, the vector built from x / sx, y / sy'
+GXY = '\t\t\tfloat x = tm.Get_X_Translation();\n\t\t\tfloat y = tm.Get_Y_Translation();\n'
+GXYT = '\t\t\tfloat x = Transform.Get_X_Translation();\n\t\t\tfloat y = Transform.Get_Y_Translation();\n'
+TAILV = '''			translation.X = floor(translation.X) + 0.5;
+			translation.Y = floor(translation.Y) + 0.5;
+			translation.X *= sx;
+			translation.Y *= sy;
+			if (Unknown4DC > 1.0f) translation.X /= Unknown4DC;
+			if (Unknown4E0 > 1.0f) translation.Y /= Unknown4E0;
+'''
+SETV = '\t\t\ttm.Set_Translation(translation);\n'
+FORMS = {
+    'inplace': FORMS['inplace'],
+    't1_ctor_z': F(TM + GXY + XSC + SXD + '\t\t\tVector3 translation(x / sx, y / sy, 0.001f);\n' + TAILV + SETV),
+    't1b_ctor_z_T': F(GXYT + TM + XSC + SXD + '\t\t\tVector3 translation(x / sx, y / sy, 0.001f);\n' + TAILV + SETV),
+    't1c_ctor_z_T2': F(TM + GXYT + XSC + SXD + '\t\t\tVector3 translation(x / sx, y / sy, 0.001f);\n' + TAILV + SETV),
+    't2_ctor_zlate': F(TM + GXY + XSC + SXD + '\t\t\tVector3 translation(x / sx, y / sy, tm.Get_Z_Translation());\n' + TAILV + '\t\t\ttranslation.Z = 0.001f;\n' + SETV),
+    't3_get_then_div': F(TM + GXY + XSC + SXD + '\t\t\tVector3 translation = tm.Get_Translation();\n\t\t\ttranslation.X = x / sx;\n\t\t\ttranslation.Y = y / sy;\n' + TAILV + '\t\t\ttranslation.Z = 0.001f;\n' + SETV),
+    't4_ctor_xy_then_div': F(TM + GXY + XSC + SXD + '\t\t\tVector3 translation(x, y, 0.001f);\n\t\t\ttranslation.X /= sx;\n\t\t\ttranslation.Y /= sy;\n' + TAILV + SETV),
+    't5_vec_then_scalars': F(TM + TR + XSC.replace('x *=', 'translation.X *=').replace('y *=', 'translation.Y *=') + SXD + '\t\t\tVector3 pixel(translation.X / sx, translation.Y / sy, 0.001f);\n' + TAILV.replace('translation', 'pixel') + '\t\t\ttm.Set_Translation(pixel);\n'),
+}

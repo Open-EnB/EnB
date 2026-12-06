@@ -906,7 +906,7 @@ void FontSys::Update_Text(int unknown)
 
 
 
-// NOT EXACT: frame (attempts.csv): the client keeps y on the x87 stack (no home), its frame 0x84 against 0x88
+// 0x6D8270: draws the text: places it on a pixel centre (a Vector3 in pixels built after the scales: the client's frame 0x84, x87 order)
 void FontSys::Render(RenderInfoClass &rinfo)
 {
 	Unknown4C4 = false;
@@ -919,24 +919,20 @@ void FontSys::Render(RenderInfoClass &rinfo)
 		Vector3 pos = Get_Position();
 		Update_Text(true);
 		if (PolyCount != 0 && Is_Not_Hidden_At_All() && Unknown270 >= ShowDelay) {
-			float x = Transform.Get_X_Translation();
-			float y = Transform.Get_Y_Translation();
 			Matrix3D tm = Transform;
-			if (Unknown4DC > 1.0f) x *= Unknown4DC;
-			if (Unknown4E0 > 1.0f) y *= Unknown4E0;
+			Vector3 translation = tm.Get_Translation();	// NAME 2 builder [translation 2]: the text's place, scaled up by +0x4DC / +0x4E0
+			if (Unknown4DC > 1.0f) translation.X *= Unknown4DC;
+			if (Unknown4E0 > 1.0f) translation.Y *= Unknown4E0;
 			float sx = 640.0f / (float)Width;
 			float sy = 480.0f / (float)Height;
-			float px = x / sx;
-			float py = y / sy;
-			px = floor(px) + 0.5;
-			py = floor(py) + 0.5;
-			x = px * sx;
-			y = py * sy;
-			if (Unknown4DC > 1.0f) x /= Unknown4DC;
-			if (Unknown4E0 > 1.0f) y /= Unknown4E0;
-			tm.Set_X_Translation(x);
-			tm.Set_Y_Translation(y);
-			tm.Set_Z_Translation(0.001f);
+			Vector3 pixel(translation.X / sx, translation.Y / sy, 0.001f);	// NAME 2 builder [pixel 2]: the place in screen pixels, snapped to a pixel's centre and scaled back (defined after sx: the client's fld X; fmul sx at 0x6D8415)
+			pixel.X = floor(pixel.X) + 0.5;
+			pixel.Y = floor(pixel.Y) + 0.5;
+			pixel.X *= sx;
+			pixel.Y *= sy;
+			if (Unknown4DC > 1.0f) pixel.X /= Unknown4DC;
+			if (Unknown4E0 > 1.0f) pixel.Y /= Unknown4E0;
+			tm.Set_Translation(pixel);
 			DX8Wrapper::Set_Transform(D3DTS_WORLD, tm);
 			Model->Render(rinfo);
 		}

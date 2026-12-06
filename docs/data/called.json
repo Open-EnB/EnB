@@ -1431,6 +1431,9 @@
 "?Render@DynamicMeshClass@@UAEXAAVRenderInfoClass@@@Z": [
 "0x975E30"
 ],
+"?Render@DynamicMeshModel@@QAEXAAVRenderInfoClass@@@Z": [
+"0x975480"
+],
 "?Render@Line3DClass@@UAEXAAVRenderInfoClass@@@Z": [
 "0x943320"
 ],
