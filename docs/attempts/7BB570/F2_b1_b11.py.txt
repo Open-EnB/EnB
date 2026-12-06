@@ -1,0 +1,351 @@
+# F2 (run 2026-12-05, Fable high): the trybatch variant files of 0x7BB570, in order (common.py first). b7's flag_ret / flag_else is the exact form;
+# b1-b6 map VC6's block order and cross-jump rules, b8-b10 the file's two dead-read devices (b10's s_none: the inline setter holds all 32), b11 starmap_data.cpp.
+
+# ===== common.py =====
+# F2 (run 2026-12-05): shared pieces of the 0x7BB570 batches
+import os
+FILE = 'app/client/radar_data.cpp'
+SYMBOL = 'RadarDataClass::Update_Color'
+ADDRESS = 0x7BB570
+NLINES = 41    # 'void RadarDataClass::Update_Color()' .. '}'
+ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..')
+SRC = open(os.path.join(ROOT, FILE), encoding='latin1').read()
+_a = SRC.index('void RadarDataClass::Update_Color()\n')
+_b = SRC.index('\n}\n', _a) + 3
+CUR = SRC[_a:_b]
+assert CUR.count('\n') == NLINES, CUR.count('\n')
+TOP = '#include "..\\shared\\auth_product.h"\n' + '\n' * 10
+
+
+def fn(body, sig='void RadarDataClass::Update_Color()'):
+    lines = [sig, '{'] + body.strip('\n').split('\n')
+    pad = NLINES - 1 - len(lines)
+    assert pad >= 0, pad
+    return '\n'.join(lines + [''] * pad + ['}']) + '\n'
+
+
+def helper(h):
+    n = h.count('\n')
+    return (TOP, TOP.replace('\n' * 10, '\n' + h + '\n' * (9 - n)))
+
+
+HEAD = '''	ClientObjectClass *co = Peek_Client_Object();
+	SpaceClientClass *client = Peek_Space_Client();
+	if (client && co && client->Unknown_74D8B0(co)) {
+		Update_Gutter_Colors();
+	}
+
+	GutterColorStruct color;
+'''
+C2 = '''		case 2:
+		{
+			color = Colors.Target;
+			float t = (float)fabs((float)(int)(Get_Milliseconds() % 1000) * 0.001f - 0.5f) * 2.0f;
+			Color.X = (color.Color2.X - color.Color1.X) * t + color.Color1.X;
+			Color.Y = (color.Color2.Y - color.Color1.Y) * t + color.Color1.Y;
+			Color.Z = (color.Color2.Z - color.Color1.Z) * t + color.Color1.Z;
+			return;
+		}
+'''
+C1 = '''		case 1:
+		{
+			GutterColorStruct c = Colors.Mouse;
+			color = c;
+		}
+'''
+C0 = '''		case 0:
+			if (Peek_Client_Object() && Peek_Client_Object()->Is_Rescue_Beacon_Active()) {
+				GutterColorStruct c = Colors.JumpStart;
+				color = c;
+			} else {
+				GutterColorStruct c = Colors.NotTarget;
+				color = c;
+			}
+'''
+COND = '(int)(Get_Milliseconds() % 2000) > 1000'
+IFELSE = '	if (' + COND + ') Color = color.Color1;\n	else Color = color.Color2;\n'
+
+# compact spellings (same statements, fewer lines)
+C1 = '		case 1: { GutterColorStruct c = Colors.Mouse; color = c; }\n'
+C0 = ('		case 0:\n'
+      '			if (Peek_Client_Object() && Peek_Client_Object()->Is_Rescue_Beacon_Active()) { GutterColorStruct c = Colors.JumpStart; color = c; }\n'
+      '			else { GutterColorStruct c = Colors.NotTarget; color = c; }\n')
+
+# ===== b1.py =====
+import sys, os
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from common import *
+HYPOTHESIS = ('F2 batch b1 (0x7BB570): layout mechanics seen again on the objects (one tail, W1, in-switch tail with '
+              'goto, then-return in the switch with the else after it)')
+B = {}
+B['one_if'] = HEAD + '	switch (State) {\n' + C2 + C1 + '			break;\n' + C0 + '			break;\n	}\n' + IFELSE
+B['sw_goto'] = (HEAD + '	switch (State) {\n' + C2 + C1 + '		default:\n		blink:\n' + IFELSE + '			return;\n'
+                + C0 + '			goto blink;\n	}\n')
+B['sw_then_goto'] = (HEAD + '	switch (State) {\n' + C2 + C1 + '		default:\n		blink:\n'
+                     + '			if (' + COND + ') { Color = color.Color1; return; }\n			break;\n'
+                     + C0 + '			goto blink;\n	}\n	Color = color.Color2;\n')
+B['c0_first_goto'] = (HEAD + '	switch (State) {\n' + C0 + '			goto blink;\n' + C2 + C1 + '		default:\n		blink:\n' + IFELSE + '	}\n')
+B['order_012'] = HEAD + '	switch (State) {\n' + C0 + '			break;\n' + C1 + '			break;\n' + C2 + '	}\n' + IFELSE
+FORMS = {k: [(CUR, fn(b))] for k, b in B.items()}
+
+# ===== b2.py =====
+import sys, os
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from common import *
+HYPOTHESIS = ('F2 batch b2 (0x7BB570): W1b again on the objects (default-labelled copy after case 1 plus a second copy), '
+              'to read which then / else / head VC6 keeps when it merges')
+UCOND = 'Get_Milliseconds() % 2000 > 1000'
+def tail(cond, ind='	'):
+    return ind + 'if (' + cond + ') Color = color.Color1;\n' + ind + 'else Color = color.Color2;\n'
+SW = '	switch (State) {\n'
+B = {}
+# W1b: default-labelled copy after case 1 (return), case 0 breaks to the post-switch copy
+B['w1b_ss'] = HEAD + SW + C2 + C1 + '		default:\n' + tail(COND, '			') + '			return;\n' + C0 + '			break;\n	}\n' + tail(COND)
+B['w1b_us'] = HEAD + SW + C2 + C1 + '		default:\n' + tail(UCOND, '			') + '			return;\n' + C0 + '			break;\n	}\n' + tail(COND)
+B['w1b_su'] = HEAD + SW + C2 + C1 + '		default:\n' + tail(COND, '			') + '			return;\n' + C0 + '			break;\n	}\n' + tail(UCOND)
+# W5 (case 1 owns the copy, default goes to the post-switch one)
+B['w5_ss'] = HEAD + SW + C2 + C1 + tail(COND, '			') + '			return;\n' + C0 + '			break;\n	}\n' + tail(COND)
+B['w5_us'] = HEAD + SW + C2 + C1 + tail(UCOND, '			') + '			return;\n' + C0 + '			break;\n	}\n' + tail(COND)
+# W6: case 0 owns the copy (return), case 1 / default use the post-switch copy
+B['w6_ss'] = HEAD + SW + C2 + C0 + tail(COND, '			') + '			return;\n' + C1 + '			break;\n	}\n' + tail(COND)
+FORMS = {k: [(CUR, fn(b))] for k, b in B.items()}
+
+# ===== b3.py =====
+import sys, os
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from common import *
+HYPOTHESIS = ('F2 batch b3 (0x7BB570): two blink heads with one else (and one then) by construction: which copy VC6 '
+              'keeps when the shared part is single in the source')
+SW = '	switch (State) {\n'
+IFRET = '			if (' + COND + ') { Color = color.Color1; return; }\n'
+IFNOT = '			if (!(' + COND + ')) { Color = color.Color2; return; }\n'
+B = {}
+# 2 heads, 2 thens, 1 else: default -> T1
+B['q1'] = HEAD + SW + C2 + C1 + '		default:\n' + IFRET + '			break;\n' + C0 + IFRET + '			break;\n	}\n	Color = color.Color2;\n'
+# default -> c0's copy
+B['q1b'] = HEAD + SW + C2 + C1 + IFRET + '			break;\n' + C0 + '		default:\n' + IFRET + '			break;\n	}\n	Color = color.Color2;\n'
+# 2 heads, 1 then, 2 elses
+B['qm'] = HEAD + SW + C2 + C1 + '		default:\n' + IFNOT + '			break;\n' + C0 + IFNOT + '			break;\n	}\n	Color = color.Color1;\n'
+# 2 heads, 1 then, 1 else
+B['qh'] = (HEAD + SW + C2 + C1 + '		default:\n			if (' + COND + ') break;\n			goto other;\n' + C0
+           + '			if (' + COND + ') break;\n			goto other;\n	}\n	Color = color.Color1;\n	return;\nother:\n	Color = color.Color2;\n')
+# Q with the post-switch part as the full if / else for case 0 (T1 = then only, its else jumping into T2's else)
+B['q2'] = (HEAD + SW + C2 + C1 + '		default:\n' + IFRET + '			goto other;\n' + C0 + '			break;\n	}\n'
+           + '	if (' + COND + ') { Color = color.Color1; return; }\nother:\n	Color = color.Color2;\n')
+FORMS = {k: [(CUR, fn(b))] for k, b in B.items()}
+
+# ===== b4.py =====
+import sys, os
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from common import *
+HYPOTHESIS = ('F2 batch b4 (0x7BB570): two blink heads sharing one then and one else by construction (qh, residue 25): '
+              'the polarity / spelling of each head, for the then block to be pulled up to case 1 and case 0 to cross-jump into it')
+SW = '	switch (State) {\n'
+NOT_OTHER = '			if (!(' + COND + ')) goto other;\n			break;\n'
+IF_BREAK = '			if (' + COND + ') break;\n			goto other;\n'
+IF_THEN = '			if (' + COND + ') goto then_;\n			break;\n'
+POST_T = '	}\n	Color = color.Color1;\n	return;\nother:\n	Color = color.Color2;\n'
+POST_E = '	}\n	Color = color.Color2;\n	return;\nthen_:\n	Color = color.Color1;\n'
+B = {}
+B['qA'] = HEAD + SW + C2 + C1 + '		default:\n' + NOT_OTHER + C0 + NOT_OTHER + POST_T
+B['qB'] = HEAD + SW + C2 + C1 + '		default:\n' + IF_THEN + C0 + IF_THEN + POST_E
+B['qC'] = HEAD + SW + C2 + C1 + '		default:\n' + NOT_OTHER + C0 + IF_BREAK + POST_T
+B['qD'] = HEAD + SW + C2 + C1 + '		default:\n' + IF_BREAK + C0 + NOT_OTHER + POST_T
+B['qE'] = (HEAD + SW + C2 + C1 + '		default:\n			if (' + COND + ') {\n		then_:\n				Color = color.Color1;\n				return;\n			}\n'
+           + '		other:\n			Color = color.Color2;\n			return;\n' + C0 + '			if (' + COND + ') goto then_;\n			goto other;\n	}\n')
+FORMS = {k: [(CUR, fn(b))] for k, b in B.items()}
+
+# ===== b5.py =====
+import sys, os
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from common import *
+HYPOTHESIS = ('F2 batch b5 (0x7BB570): cross-jump rules on the one-tail form: one identical last statement in two or '
+              'three of the copies (case 1 and JumpStart jump to the tail, NotTarget falls into it)')
+SW = '	switch (State) {\n'
+S = ' color.Color2.Z = 0.0f;'
+C1S = C1.replace(' }\n', S + ' }\n')
+JS_OLD = 'GutterColorStruct c = Colors.JumpStart; color = c; }'
+NT_OLD = 'GutterColorStruct c = Colors.NotTarget; color = c; }'
+def c0(js, nt):
+    r = C0
+    if js: r = r.replace(JS_OLD, JS_OLD[:-1] + S.strip() + ' }')
+    if nt: r = r.replace(NT_OLD, NT_OLD[:-1] + S.strip() + ' }')
+    assert r != C0 or not (js or nt)
+    return r
+def one(c1, js, nt):
+    return HEAD + SW + C2 + (C1S if c1 else C1) + '			break;\n' + c0(js, nt) + '			break;\n	}\n' + IFELSE
+B = {}
+B['x1_c1_nt'] = one(1, 0, 1)
+B['x2_c1_js'] = one(1, 1, 0)
+B['x3_all'] = one(1, 1, 1)
+B['x4_js_nt'] = one(0, 1, 1)
+FORMS = {k: [(CUR, fn(b))] for k, b in B.items()}
+
+# ===== b6.py =====
+import sys, os
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from common import *
+HYPOTHESIS = ('F2 batch b6 (0x7BB570): probes of the pull-up (a block moved to the first jump to it): is the tail head '
+              'with its then block moved to case 1 when no block falls into it; three tail copies with a labelled first copy')
+SW = '	switch (State) {\n'
+def tail(ind='	'):
+    return ind + 'if (' + COND + ') Color = color.Color1;\n' + ind + 'else Color = color.Color2;\n'
+NT_OLD = 'GutterColorStruct c = Colors.NotTarget; color = c; }'
+JS_OLD = 'GutterColorStruct c = Colors.JumpStart; color = c; }'
+B = {}
+# probe only (not a candidate): NotTarget ends with a conditional return, so a return block sits before the tail
+B['y1_probe'] = HEAD + SW + C2 + C1 + '			break;\n' + C0.replace(NT_OLD, NT_OLD[:-1] + 'if (State == 5) return; }') + '			break;\n	}\n' + IFELSE
+# three copies: default-labelled after case 1, one per case 0 arm (returns)
+T3 = ' if (' + COND + ') Color = color.Color1; else Color = color.Color2; return; }'
+B['w3'] = (HEAD + SW + C2 + C1 + '		default:\n' + tail('			') + '			return;\n'
+           + C0.replace(JS_OLD, JS_OLD[:-1] + T3.strip()).replace(NT_OLD, NT_OLD[:-1] + T3.strip()) + '	}\n')
+# case 0's arms own copies, case 1 / default use the post-switch tail
+B['w3b'] = (HEAD + SW + C2 + C1 + '			break;\n'
+            + C0.replace(JS_OLD, JS_OLD[:-1] + T3.strip()).replace(NT_OLD, NT_OLD[:-1] + T3.strip()) + '	}\n' + IFELSE)
+# JumpStart owns a copy, NotTarget and case 1 / default share the labelled one
+B['w2js'] = (HEAD + SW + C2 + C1 + '		default:\n		blink:\n' + tail('			') + '			return;\n'
+             + C0.replace(JS_OLD, JS_OLD[:-1] + T3.strip()) + '			goto blink;\n	}\n')
+B['w2nt'] = (HEAD + SW + C2 + C1 + '		default:\n		blink:\n' + tail('			') + '			return;\n'
+             + C0.replace(NT_OLD, NT_OLD[:-1] + T3.strip()) + '			goto blink;\n	}\n')
+FORMS = {k: [(CUR, fn(b))] for k, b in B.items()}
+
+# ===== b7.py =====
+import sys, os
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from common import *
+HYPOTHESIS = ('F2 batch b7 (0x7BB570): the switch only picks the colours and the pulse (state 2) / blink choice is made '
+              'after it (register evidence: the client gives case 1 the registers that follow case 2 copy, not its '
+              'modulo; lever: a bool local / a second test that VC6 threads away)')
+SW = '	switch (State) {\n'
+LERP = ('		float t = (float)fabs((float)(int)(Get_Milliseconds() % 1000) * 0.001f - 0.5f) * 2.0f;\n'
+        '		Color.X = (color.Color2.X - color.Color1.X) * t + color.Color1.X;\n'
+        '		Color.Y = (color.Color2.Y - color.Color1.Y) * t + color.Color1.Y;\n'
+        '		Color.Z = (color.Color2.Z - color.Color1.Z) * t + color.Color1.Z;\n')
+CASES = C1 + '			break;\n' + C0 + '			break;\n	}\n'
+B = {}
+B['flag_ret'] = (HEAD + '	bool pulse = false;\n' + SW + '		case 2: color = Colors.Target; pulse = true; break;\n' + CASES
+                 + '	if (pulse) {\n' + LERP + '		return;\n	}\n' + IFELSE)
+B['flag_else'] = (HEAD + '	bool pulse = false;\n' + SW + '		case 2: color = Colors.Target; pulse = true; break;\n' + CASES
+                  + '	if (pulse) {\n' + LERP + '	} else {\n	' + IFELSE.replace('\n	else', '\n		else') + '	}\n')
+B['state_ret'] = (HEAD + SW + '		case 2: color = Colors.Target; break;\n' + CASES
+                  + '	if (State == 2) {\n' + LERP + '		return;\n	}\n' + IFELSE)
+B['local_ret'] = (HEAD.replace('	GutterColorStruct color;\n', '	GutterColorStruct color;\n	int state = State;\n')
+                  + '	switch (state) {\n' + '		case 2: color = Colors.Target; break;\n' + CASES
+                  + '	if (state == 2) {\n' + LERP + '		return;\n	}\n' + IFELSE)
+B['sw2'] = (HEAD + SW + '		case 2: color = Colors.Target; break;\n' + CASES
+            + SW + '		case 2:\n	' + LERP.replace('\n		', '\n			') + '		return;\n	}\n' + IFELSE)
+FORMS = {k: [(CUR, fn(b))] for k, b in B.items()}
+
+# ===== b8.py =====
+HYPOTHESIS = ('F2 batch b8 (0x7BB570 exact with the bool local): the file\'s D302 devices against the new form: '
+              'Update_Gutter_Colors\'s 7 dead Is_Group_Member() reads (hold 0x7BB1D0) and On_Group_Changed\'s one (holds 0x7BBC00)')
+FILE = 'app/client/radar_data.cpp'
+SYMBOL = 'RadarDataClass::Update_Color'
+ADDRESS = 0x7BB570
+R = 'Is_Group_Member(); '
+D7 = '\t' + R * 7 + 'Colors = Unknown_70B0A0('
+D1 = '\tUpdate_Gutter_Colors(); Is_Group_Member();\n'
+def reads(n):
+    return (D7, '\t' + R * n + 'Colors = Unknown_70B0A0(')
+FORMS = {
+    'no7': [reads(0)],
+    'no1': [(D1, '\tUpdate_Gutter_Colors();\n')],
+    'none': [reads(0), (D1, '\tUpdate_Gutter_Colors();\n')],
+    'r3': [reads(3)],
+    'r5': [reads(5)],
+}
+
+# ===== b9.py =====
+HYPOTHESIS = ('F2 batch b9 (radar_data.cpp devices, D302): inline setters as the units the dead Is_Group_Member() reads stand for: '
+              'Set_Group_Member in Update_Group_Member (after the Update_Gutter_Colors site of the constructor and On_Group_Changed), '
+              'a ClientClass setter for ObjectsChanged in Update_Gutter_Colors')
+FILE = 'app/client/radar_data.cpp'
+SYMBOL = 'RadarDataClass::Update_Color'
+ADDRESS = 0x7BB570
+H = 'app/client/radar_data.h'
+CH = 'app/client/client.h'
+R = 'Is_Group_Member(); '
+D7 = '\t' + R * 7 + 'Colors = Unknown_70B0A0('
+D1 = '\tUpdate_Gutter_Colors(); Is_Group_Member();\n'
+NO1 = (D1, '\tUpdate_Gutter_Colors();\n')
+def reads(n):
+    return (D7, '\t' + R * n + 'Colors = Unknown_70B0A0(')
+ACC = '\tbool Is_Group_Member() { return(GroupMember); }'
+SETG_H = (H, ACC, '\tvoid Set_Group_Member(bool flag) { GroupMember = flag; } bool Is_Group_Member() { return(GroupMember); }')
+SETG_C = ('\tGroupMember = Unknown_70BAC0(client, Peek_Client_Object());', '\tSet_Group_Member(Unknown_70BAC0(client, Peek_Client_Object()));')
+GETOC = '\tbool Get_Objects_Changed();'
+SETO_H = (CH, GETOC, '\tvoid Set_Objects_Changed(bool flag) { ObjectsChanged = flag; } bool Get_Objects_Changed();')
+SETO_C = ('\tPeek_Client()->ObjectsChanged = true;\n}\n\n// @0x7BBA90', '\tPeek_Client()->Set_Objects_Changed(true);\n}\n\n// @0x7BBA90')
+FORMS = {
+    'g1_setg_no1': [SETG_H, SETG_C, NO1],
+    'g2_setg_none': [SETG_H, SETG_C, NO1, reads(0)],
+    'g3_seto_none': [SETO_H, SETO_C, NO1, reads(0)],
+    'g4_both_none': [SETG_H, SETG_C, SETO_H, SETO_C, NO1, reads(0)],
+    'g5_seto_no7': [SETO_H, SETO_C, reads(0)],
+    'g6_both_r3': [SETG_H, SETG_C, SETO_H, SETO_C, NO1, reads(3)],
+}
+
+# ===== b10.py =====
+HYPOTHESIS = ('F2 batch b10 (radar_data.cpp devices, D302): what the dead Is_Group_Member() reads stand for: an inline '
+              'ClientClass setter for ObjectsChanged at the end of Update_Gutter_Colors (after the copy site, where '
+              'On_Group_Changed\'s read sits), and probes of where a unit counts (constructor top level after the site, '
+              'before the site in On_Group_Changed)')
+FILE = 'app/client/radar_data.cpp'
+SYMBOL = 'RadarDataClass::Update_Color'
+ADDRESS = 0x7BB570
+CH = 'app/client/client.h'
+R = 'Is_Group_Member(); '
+D7 = '\t' + R * 7 + 'Colors = Unknown_70B0A0('
+D1 = '\tUpdate_Gutter_Colors(); Is_Group_Member();\n'
+NO1 = (D1, '\tUpdate_Gutter_Colors();\n')
+NO7 = (D7, '\tColors = Unknown_70B0A0(')
+INC = '#include "radar_data.h"\n#include "sclient.h"\n#include "client.h"\n'
+SWAP = (INC, '#include "client.h"\n#include "radar_data.h"\n#include "sclient.h"\n')
+GETOC = '\tbool Get_Objects_Changed();'
+SETO_H = (CH, GETOC, '\tvoid Set_Objects_Changed(bool flag) { ObjectsChanged = flag; } bool Get_Objects_Changed();')
+SETO_C = ('\tPeek_Client()->ObjectsChanged = true;\n}\n\n// @0x7BBA90', '\tPeek_Client()->Set_Objects_Changed(true);\n}\n\n// @0x7BBA90')
+CT = '\tG_ASSERT(co);\n\tUpdate_Gutter_Colors();\n'
+
+
+def ctor(k):
+    return (CT, '\tG_ASSERT(co);\n\tUpdate_Gutter_Colors(); ' + R * k + '\n')
+
+
+FORMS = {
+    'ctl_swap': [SWAP],
+    's_none': [SWAP, SETO_H, SETO_C, NO1, NO7],
+    's_no7': [SWAP, SETO_H, SETO_C, NO7],
+    's_no1': [SWAP, SETO_H, SETO_C, NO1],
+    'p_ctor1': [NO7, ctor(1)],
+    'p_ctor2': [NO7, ctor(2)],
+    'p_ctor4': [NO7, ctor(4)],
+    'p_ctor7': [NO7, ctor(7)],
+    'p_ogc_before': [(D1, '\tIs_Group_Member(); Update_Gutter_Colors();\n')],
+}
+
+# ===== b11.py =====
+HYPOTHESIS = ('F2 batch b11 (starmap_data.cpp, second witness of the ObjectsChanged setter): radar_data.cpp is exact '
+              'without its 8 dead reads when Update_Gutter_Colors ends in an inline ClientClass setter; the same setter '
+              'at starmap_data.cpp\'s three sites against Update\'s dead Get_Color() (0x7BE970, budget-held, source unproven)')
+FILE = 'app/client/starmap_data.cpp'
+SYMBOL = 'StarmapDataClass::Update'
+ADDRESS = 0x7BE970
+CH = 'app/client/client.h'
+INC = '#include "starmap_data.h"\n#include "radar_system_data_cache.h"\n#include "navigation_data.h"\n#include "client.h"\n'
+SWAP = (INC, '#include "client.h"\n#include "starmap_data.h"\n#include "radar_system_data_cache.h"\n#include "navigation_data.h"\n')
+GETOC = '\tbool Get_Objects_Changed();'
+SETO_H = (CH, GETOC, '\tvoid Set_Objects_Changed(bool flag) { ObjectsChanged = flag; } bool Get_Objects_Changed();')
+S = 'Peek_Client()->ObjectsChanged = true;\n'
+N = 'Peek_Client()->Set_Objects_Changed(true);\n'
+A = ('\tSet_Icon(Unknown_7BF4C0(co));\n\t' + S + '}\n', '\tSet_Icon(Unknown_7BF4C0(co));\n\t' + N + '}\n')
+B = ('\t\t\t\tSet_Icon(Unknown_7BF4C0(co));\n\t\t\t\t' + S, '\t\t\t\tSet_Icon(Unknown_7BF4C0(co));\n\t\t\t\t' + N)
+C = ('\t\t\tSet_Icon("m_unknown");\n\t\t\t' + S, '\t\t\tSet_Icon("m_unknown");\n\t\t\t' + N)
+DEAD = ('\tGet_Color();\n\treturn(changed);\n', '\n\treturn(changed);\n')
+FORMS = {
+    'ctl_swap': [SWAP],
+    'ctl_nodead': [DEAD],
+    'set3_nodead': [SWAP, SETO_H, A, B, C, DEAD],
+    'set3_dead': [SWAP, SETO_H, A, B, C],
+    'set_update_nodead': [SWAP, SETO_H, B, C, DEAD],
+    'set_ctor_only': [SWAP, SETO_H, A],
+}
