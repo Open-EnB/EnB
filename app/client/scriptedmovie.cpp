@@ -1,7 +1,7 @@
 // Earth & Beyond client (reconstruction)
 #include <windows.h>
 #include "eff_o.h"
-#include "sclient.h"
+#include "scriptedmovie.h"
 #include "scriptedmovieline.h"
 #include "..\shared\g_assert.h"
 #include "..\..\ww3d2\scene.h"

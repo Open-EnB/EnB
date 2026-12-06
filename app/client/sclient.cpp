@@ -32,7 +32,7 @@
 #include "acticon.h"							// Load_Actions 0x6766E0, Unload_Actions 0x676A00
 #include "sbaseview.h"	// StarbaseViewClass: SpaceClientClass::StarbaseView's type (the view tests before l.4147's include)
 #include "skillnam.h"							// SkillNamesDatabase: 0x817070, Unload 0x816E60
-
+#include "scriptedmovie.h"						// ScriptedMovieViewClass: view mode 6
 #include "skill_ability_names.h"				// SkillAbilityNamesDatabase: 0x814620, Unload 0x814430
 
 void Unknown_74CA90(const char *ini);					// 0x74CA90 (sclient.cpp's attributed run): 'testeffects.ini'

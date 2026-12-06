@@ -3,7 +3,7 @@
 // end of the file.
 #include <windows.h>
 #include "eff_o.h"							// before client.h, which declares EffectObjectClass only as far as the lists need it
-#include "sclient.h"
+#include "scriptedmovie.h"
 #include "mclient.h"
 #include "argv.h"
 #include "nstrdup.h"
