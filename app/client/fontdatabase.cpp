@@ -138,6 +138,37 @@ FontDatabaseClass::~FontDatabaseClass()
 }
 
 
+void FontDatabaseClass::Clear_Infos()
+{
+	for (std::vector<FontInitStruct *>::iterator it = Infos.begin(); it != Infos.end(); it++) {
+		delete *it;
+	}
+	Infos.clear();
+}
+
+
+void FontDatabaseClass::Clear_Tables()
+{
+	for (std::hash_map<std::string, ColorInfoStruct *>::iterator color = Colors.begin(); color != Colors.end(); ++color) {
+		delete (*color).second;
+	}
+	Colors.clear();
+	for (std::hash_map<std::string, EffectInfoStruct *>::iterator effect = Effects.begin(); effect != Effects.end(); ++effect) {
+		delete (*effect).second;
+	}
+	Effects.clear();
+}
+
+
+void FontDatabaseClass::Clear_Strings()
+{
+	for (std::hash_map<std::string, StringInfo *>::iterator str = Strings.begin(); str != Strings.end(); ++str) {
+		delete (*str).second;
+	}
+	Strings.clear();
+}
+
+
 void FontDatabaseClass::Load_Init(INIClass &ini, char *section, FontInitStruct *info)
 {
 	int index = 0;
@@ -223,24 +254,6 @@ void FontDatabaseClass::Unknown_6BF910()
 	}
 }
 
-
-void FontDatabaseClass::Clear_Infos()
-{
-	for (std::vector<FontInitStruct *>::iterator it = Infos.begin(); it != Infos.end(); it++) {
-		delete *it;
-	}
-	Infos.clear();
-}
-
-
-void FontDatabaseClass::Clear_Strings()
-{
-	for (std::hash_map<std::string, StringInfo *>::iterator str = Strings.begin(); str != Strings.end(); ++str) {
-		delete (*str).second;
-	}
-	Strings.clear();
-}
-
 // (ColorInfoStruct / EffectInfoStruct: fontdatabase.h's; these blank lines keep the asserts' __LINE__ values)
 
 
@@ -273,19 +286,6 @@ void FontDatabaseClass::Clear_Strings()
 
 
 
-
-
-void FontDatabaseClass::Clear_Tables()
-{
-	for (std::hash_map<std::string, ColorInfoStruct *>::iterator color = Colors.begin(); color != Colors.end(); ++color) {
-		delete (*color).second;
-	}
-	Colors.clear();
-	for (std::hash_map<std::string, EffectInfoStruct *>::iterator effect = Effects.begin(); effect != Effects.end(); ++effect) {
-		delete (*effect).second;
-	}
-	Effects.clear();
-}
 
 
 void FontDatabaseClass::Unknown_6BFD00(const char *ini_name)
