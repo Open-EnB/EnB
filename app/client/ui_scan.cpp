@@ -47,23 +47,23 @@ ScannerInterface::ScannerInterface(UIViewClass *view, LayerClass *layer) :
 	memset(Buttons, 0, sizeof(Buttons));
 }
 
-// (exact with the threat's +0x14 / +0x30 as RefCountPtr members and a plain 'delete InterruptInfo', its null test the delete's own; TL1)
-// @0x60DF90
-ScannerInterface::~ScannerInterface()
-{
-	if (Object != NULL) {
-		Unknown_4F7EF0().Remove(Object, this, &ScannerInterface::On_Relationship_Change, PlayerObjectRelationshipChangeEvent());
-	}
-	REF_PTR_RELEASE(Verb);
-	delete InterruptInfo;
-	InterruptInfo = NULL;
 
 
-	if (UIMesh != NULL) {
-		delete UIMesh;
-		UIMesh = NULL;
-	}
-}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 // exact (W9b): the sort level a block-scoped local after the frame lookup (its ebp / edi rotation; a function-scope sort swaps them)
 // @0x60D8D0
@@ -276,6 +276,24 @@ void ScannerInterface::Create_Mesh()
 	}
 }
 
+// (exact with the threat's +0x14 / +0x30 as RefCountPtr members and a plain 'delete InterruptInfo', its null test the delete's own; TL1)
+// @0x60DF90
+ScannerInterface::~ScannerInterface()
+{
+	if (Object != NULL) {
+		Unknown_4F7EF0().Remove(Object, this, &ScannerInterface::On_Relationship_Change, PlayerObjectRelationshipChangeEvent());
+	}
+	REF_PTR_RELEASE(Verb);
+	delete InterruptInfo;
+	InterruptInfo = NULL;
+
+
+	if (UIMesh != NULL) {
+		delete UIMesh;
+		UIMesh = NULL;
+	}
+}
+
 // @0x60E1E0
 void ScannerInterface::Activate()
 {
@@ -302,7 +320,6 @@ void ScannerInterface::Deactivate()
 	}
 }
 
-
 // @0x60E300
 bool ScannerInterface::Process_Input(int key)
 {
@@ -318,8 +335,6 @@ bool ScannerInterface::Process_Input(int key)
 			else if (Unknown_BE5EB0.Key == 0x102) { next = false; plain = !alt; }
 			else return(MFDInterface::Process_Input(key));
 	}
-
-
 
 	TargetSelectClass *ts = Get_Targeting();
 	if (ts != NULL) {
@@ -339,21 +354,6 @@ bool ScannerInterface::Process_Input(int key)
 		}
 		return(true);
 	}
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 
 
@@ -519,20 +519,20 @@ void ScannerInterface::Unknown_88(ClientObjectClass *object)
 	}
 }
 
-// (inline in ScannerInterface's destructor 0x60DF90)
-UIScanThreatClass::~UIScanThreatClass()
-{
-	bool active = Owner->Is_Active();
-	if (active) {
-		Owner->Deactivate();
-	}
-	Unknown_60FEE0();
-	if (active) {
-		Owner->Activate();
-	}
 
 
-}
+
+
+
+
+
+
+
+
+
+
+
+
 
 #include "..\shared\auxdata\auxdata.h"
 #include "..\shared\auxdata\aux_faction.h"				// (after auxdata.h, as ui_faction.cpp)
@@ -841,7 +841,6 @@ void ScannerInterface::Unknown_60F1A0(bool arg)
 			Find_Changed<DeltaReputationContainer>((AuxDataClass *)aux_data, "Reputation") :
 			Find_Valid<DeltaReputationContainer>((AuxDataClass *)aux_data, "Reputation");
 
-
 		if (reputation) {
 			FactionFont->Set_Hidden(0);
 			FactionFont->Change_Text("", 0);
@@ -869,7 +868,6 @@ void ScannerInterface::Unknown_60F1A0(bool arg)
 	const DeltaTemplate<int> *tech = (!arg && !expired) ?  // NAME 2 builder
 		Find_Changed<DeltaTemplate<int> >(object->AuxData, "TechLevel") :
 		Find_Valid<DeltaTemplate<int> >(object->AuxData, "TechLevel");
-
 
 	if (tech && tech->Value) {
 		char text[128];
@@ -985,22 +983,24 @@ void ScannerInterface::Unknown_60F1A0(bool arg)
 
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
 // @0x60FBA0
 UIScanThreatClass::UIScanThreatClass(ScannerInterface *owner) : Owner(owner), AbilityName(""), Unknown18(false), Unknown20(0), InterruptState(0), ProgressDisplay(NULL)
 {
+}
+
+// (inline in ScannerInterface's destructor 0x60DF90)
+UIScanThreatClass::~UIScanThreatClass()
+{
+	bool active = Owner->Is_Active();
+	if (active) {
+		Owner->Deactivate();
+	}
+	Unknown_60FEE0();
+	if (active) {
+		Owner->Activate();
+	}
+
+
 }
 
 // @0x60FD50

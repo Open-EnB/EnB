@@ -156,16 +156,16 @@ RenderObjClass *UIMeshClass::Unknown_5E26D0()
 }
 
 
-// 0x5E2F70
-void PlayerTradeInterface::Unknown_5E2F70(bool on)
-{
-	AwaitingConfirmation = on;
-	RefCountPtr<FontSys> font = Create_Peek(TheFontManager->Get_Style("REC_CONFIRM_TRADE00", InterfaceMesh->Peek_Mesh_Object()));
-	if (font) {
-		if (AwaitingConfirmation) font->Change_Text("Awaiting Trade Confirmation", 0);
-		else font->Change_Text("", 0);
-	}
-}
+
+
+
+
+
+
+
+
+
+
 
 // 0x5E26F0
 void PlayerTradeInterface::Activate()
@@ -277,6 +277,17 @@ void PlayerTradeInterface::Change_View(UIViewClass *view, bool arg)
 	MeshInterfaceClass::Change_View(view, arg);
 }
 
+// 0x5E2F70
+void PlayerTradeInterface::Unknown_5E2F70(bool on)
+{
+	AwaitingConfirmation = on;
+	RefCountPtr<FontSys> font = Create_Peek(TheFontManager->Get_Style("REC_CONFIRM_TRADE00", InterfaceMesh->Peek_Mesh_Object()));
+	if (font) {
+		if (AwaitingConfirmation) font->Change_Text("Awaiting Trade Confirmation", 0);
+		else font->Change_Text("", 0);
+	}
+}
+
 // 0x5E3050
 void PlayerTradeInterface::Unknown_5E3050(bool on)
 {
@@ -296,17 +307,6 @@ void PlayerTradeInterface::Unknown_5E3130()
 	CloseTimer = 2.0f;
 	Enable_Buttons(false);
 }
-
-
-
-
-
-
-
-
-
-
-
 
 
 

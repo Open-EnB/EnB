@@ -225,12 +225,12 @@ extern const int Unknown_B8D43C;	// 0xB8D43C (2)  // NAME 1: neutral
 extern const int Unknown_B8D444;	// 0xB8D444 (1000: the hold before a drag follows another gadget)  // NAME 1: neutral
 extern const int Unknown_B8D448;	// 0xB8D448 (32: the drag's margin round the bar)  // NAME 1: neutral
 
-// 0x6705A0: the thumb animation's frame (its length past the least), emitted out of line after 0x670440
-float GadgetSlider::Get_Thumb_Frame()
-{
-	float frame = ThumbLength - MinimumThumbLength;  // NAME 2 builder
-	return((frame > 0.0f) ? frame : 0.0f);
-}
+
+
+
+
+
+
 
 // @0x66EDE0
 void GadgetSlider::Enable(bool on)
@@ -892,6 +892,13 @@ void GadgetSlider::Unknown_670440()
 		return;
 	}
 	Set_Value(0.0f, false);
+}
+
+// 0x6705A0: the thumb animation's frame (its length past the least), emitted out of line after 0x670440
+float GadgetSlider::Get_Thumb_Frame()
+{
+	float frame = ThumbLength - MinimumThumbLength;  // NAME 2 builder
+	return((frame > 0.0f) ? frame : 0.0f);
 }
 
 /*

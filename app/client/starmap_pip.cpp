@@ -155,90 +155,90 @@ void StarmapPIPClass::Unknown_24(bool modified)
 
 
 
-// @0x7C0AF0
-bool StarmapPIPClass::Unknown_0C(bool on)
-{
-	if (on) {
-		Unknown60 = Client->AvatarID;
-	} else {
-		Unknown_7C2280();
-	}
-	return(MapPIPClass::Unknown_0C(on));
-}
 
 
-// @0x7C0BC0
-bool StarmapPIPClass::Unknown_04(const RefCountPtr<InterfaceMemberClass> &iface_ptr, const RefCountPtr<RenderObjClass> &vp, int arg)  // NAME 1 neutral [arg 1]
-{
-	if (!MapPIPClass::Unknown_04(iface_ptr, vp, arg)) {
-		return(false);
-	}
-	XPos->Set_Sort_Level(Unknown48->Get_Sort_Level());
-	YPos->Set_Sort_Level(Unknown48->Get_Sort_Level());
-	ZPos->Set_Sort_Level(Unknown48->Get_Sort_Level());
-	Set_Coords_Mode(ShowCoords);
-	return(true);
-}
-
-// (the double compare is the client's fld X; fld Y; fcompp: a float compare gives fld X; fcomp Y)
-// @0x7C0C80
-bool StarmapPIPClass::Update_Viewport(const RefCountPtr<RenderObjClass> &vp)
-{
-	if (!MapPIPClass::Update_Viewport(vp)) {
-		return(false);
-	}
-	Unknown68.Z = ((double)ViewportSize.X > ViewportSize.Y) ? ViewportSize.X : ViewportSize.Y;
-	Unknown_7C1510(false);
-	Vector3 position(Rect.Left, Rect.Bottom, 0.0f);
-	XPos->Set_Position(position);
-	YPos->Set_Position(position);
-	ZPos->Set_Position(position);
-	return(true);
-}
 
 
-// @0x7C0D40
-bool StarmapPIPClass::Unknown_08()
-{
-	if (!MapPIPClass::Unknown_08()) {
-		return(false);
-	}
-	Set_Coords_Mode(ShowCoords);
-	return(true);
-}
 
 
-// @0x7C0D70
-void StarmapPIPClass::Unknown_14()
-{
-	MapPIPClass::Unknown_14();
-	Unknown50 = false;
-	Unknown51 = false;
-	if (ViewportGadget) {
-		ViewportGadget->Enable(false);
-	}
-	Unknown48->Set_Hidden(true);
-	Unknown4C->Set_Hidden(true);
-	MapMin.Set(FLT_MAX, FLT_MAX);
-	MapMax.Set(-FLT_MAX, -FLT_MAX);
-	HoverLabel->Set_Object(NULL);
-	TargetLabel->Set_Object(NULL);
-	for (std::vector<Unknown_7C3220Class *>::iterator it = Labels.begin(); it != Labels.end(); it++) {
-		delete *it;
-	}
-	Labels.clear();
-}
 
 
-// @0x7C0EA0
-void StarmapPIPClass::Unknown_7C0EA0(bool on)
-{
-	if (on) {
-		Unknown60 = Client->AvatarID;
-		return;
-	}
-	Unknown60 = 0;
-}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
@@ -381,7 +381,6 @@ void StarmapPIPClass::Update_Object(RadarSystemDataCacheClass *entry)
 	}
 }
 
-
 // @0x7C0910
 void StarmapPIPClass::Unknown_7C0910(ClientObjectClass *target, NavigationListBuilder *warp_path, NavigationListBuilder *target_path)
 {
@@ -404,89 +403,90 @@ void StarmapPIPClass::Unknown_7C0910(ClientObjectClass *target, NavigationListBu
 	MouseTarget = NULL;
 }
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+// @0x7C0AF0
+bool StarmapPIPClass::Unknown_0C(bool on)
+{
+	if (on) {
+		Unknown60 = Client->AvatarID;
+	} else {
+		Unknown_7C2280();
+	}
+	return(MapPIPClass::Unknown_0C(on));
+}
+
+
+// @0x7C0BC0
+bool StarmapPIPClass::Unknown_04(const RefCountPtr<InterfaceMemberClass> &iface_ptr, const RefCountPtr<RenderObjClass> &vp, int arg)  // NAME 1 neutral [arg 1]
+{
+	if (!MapPIPClass::Unknown_04(iface_ptr, vp, arg)) {
+		return(false);
+	}
+	XPos->Set_Sort_Level(Unknown48->Get_Sort_Level());
+	YPos->Set_Sort_Level(Unknown48->Get_Sort_Level());
+	ZPos->Set_Sort_Level(Unknown48->Get_Sort_Level());
+	Set_Coords_Mode(ShowCoords);
+	return(true);
+}
+
+// (the double compare is the client's fld X; fld Y; fcompp: a float compare gives fld X; fcomp Y)
+// @0x7C0C80
+bool StarmapPIPClass::Update_Viewport(const RefCountPtr<RenderObjClass> &vp)
+{
+	if (!MapPIPClass::Update_Viewport(vp)) {
+		return(false);
+	}
+	Unknown68.Z = ((double)ViewportSize.X > ViewportSize.Y) ? ViewportSize.X : ViewportSize.Y;
+	Unknown_7C1510(false);
+	Vector3 position(Rect.Left, Rect.Bottom, 0.0f);
+	XPos->Set_Position(position);
+	YPos->Set_Position(position);
+	ZPos->Set_Position(position);
+	return(true);
+}
+
+
+// @0x7C0D40
+bool StarmapPIPClass::Unknown_08()
+{
+	if (!MapPIPClass::Unknown_08()) {
+		return(false);
+	}
+	Set_Coords_Mode(ShowCoords);
+	return(true);
+}
+
+
+// @0x7C0D70
+void StarmapPIPClass::Unknown_14()
+{
+	MapPIPClass::Unknown_14();
+	Unknown50 = false;
+	Unknown51 = false;
+	if (ViewportGadget) {
+		ViewportGadget->Enable(false);
+	}
+	Unknown48->Set_Hidden(true);
+	Unknown4C->Set_Hidden(true);
+	MapMin.Set(FLT_MAX, FLT_MAX);
+	MapMax.Set(-FLT_MAX, -FLT_MAX);
+	HoverLabel->Set_Object(NULL);
+	TargetLabel->Set_Object(NULL);
+	for (std::vector<Unknown_7C3220Class *>::iterator it = Labels.begin(); it != Labels.end(); it++) {
+		delete *it;
+	}
+	Labels.clear();
+}
+
+
+// @0x7C0EA0
+void StarmapPIPClass::Unknown_7C0EA0(bool on)
+{
+	if (on) {
+		Unknown60 = Client->AvatarID;
+		return;
+	}
+	Unknown60 = 0;
+}
 
 
 

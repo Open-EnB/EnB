@@ -341,61 +341,6 @@ bool ComboboxInterface::Process_Input(int key)
 	return(InterfaceMemberClass::Process_Input(key));
 }
 
-// 0x57A310
-void ComboboxInterface::Unknown_57A310()  // NAME 1 neutral
-{
-}
-
-// 0x57AAB0
-void ComboboxInterface::Update_Rows()
-{
-	for (int i = 0; i < NumRows; i++) {
-		if (i <= RowsShown && RowsShown != 0.0f && i + TopItem < Items.size()) {
-			if (Rows[i]->Hidden) {
-				Rows[i]->Enable(true);
-				Rows[i]->Unknown_8C(false);
-			}
-			Rows[i]->Text->Change_Text(Items[i + TopItem].c_str(), 0);
-			if (i + TopItem == Selected) {
-				Rows[i]->Selected = true;
-			} else {
-				Rows[i]->Selected = false;
-			}
-		} else {
-			if (!(Rows[i]->Hidden)) {
-				Rows[i]->Enable(false);
-				Rows[i]->Unknown_8C(true);
-			}
-			Rows[i]->Text->Change_Text(" ", 0);
-		}
-	}
-}
-
-// 0x57AC70
-void ComboboxInterface::Select(int index)
-{
-	if (index >= (int)Items.size()) {
-		index = Items.size() - 1;
-	}
-	Selected = index;
-	if (!Has_Label()) TextField->Set_Text(Get_Selected_Text());
-	Owner->Process_Input(SelectKey);
-}
-
-// 0x57AD50
-void ComboboxInterface::Select_By_Text(const char *text)
-{
-	for (unsigned i = 0; i < Items.size(); i++) {
-		if (strncmp(text, Items[i].c_str(), strlen(text)) == 0) {
-			Selected = i;
-			if (!Has_Label()) TextField->Set_Text(Get_Selected_Text());
-			return;
-		}
-	}
-	Selected = 0;
-	if (!Has_Label()) TextField->Set_Text(Get_Selected_Text());
-}
-
 // 0x57A330
 void ComboboxInterface::Update_Drop_Down()
 {
@@ -482,6 +427,61 @@ void ComboboxInterface::Update_Drop_Down()
 			break;
 	}
 	drop->Release_Ref();
+}
+
+// 0x57A310
+void ComboboxInterface::Unknown_57A310()  // NAME 1 neutral
+{
+}
+
+// 0x57AAB0
+void ComboboxInterface::Update_Rows()
+{
+	for (int i = 0; i < NumRows; i++) {
+		if (i <= RowsShown && RowsShown != 0.0f && i + TopItem < Items.size()) {
+			if (Rows[i]->Hidden) {
+				Rows[i]->Enable(true);
+				Rows[i]->Unknown_8C(false);
+			}
+			Rows[i]->Text->Change_Text(Items[i + TopItem].c_str(), 0);
+			if (i + TopItem == Selected) {
+				Rows[i]->Selected = true;
+			} else {
+				Rows[i]->Selected = false;
+			}
+		} else {
+			if (!(Rows[i]->Hidden)) {
+				Rows[i]->Enable(false);
+				Rows[i]->Unknown_8C(true);
+			}
+			Rows[i]->Text->Change_Text(" ", 0);
+		}
+	}
+}
+
+// 0x57AC70
+void ComboboxInterface::Select(int index)
+{
+	if (index >= (int)Items.size()) {
+		index = Items.size() - 1;
+	}
+	Selected = index;
+	if (!Has_Label()) TextField->Set_Text(Get_Selected_Text());
+	Owner->Process_Input(SelectKey);
+}
+
+// 0x57AD50
+void ComboboxInterface::Select_By_Text(const char *text)
+{
+	for (unsigned i = 0; i < Items.size(); i++) {
+		if (strncmp(text, Items[i].c_str(), strlen(text)) == 0) {
+			Selected = i;
+			if (!Has_Label()) TextField->Set_Text(Get_Selected_Text());
+			return;
+		}
+	}
+	Selected = 0;
+	if (!Has_Label()) TextField->Set_Text(Get_Selected_Text());
 }
 
 // 0x57AE70

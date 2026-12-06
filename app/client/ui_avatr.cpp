@@ -1347,17 +1347,17 @@ void AvatarCreationInterface::Unknown_55BAC0()
 	}
 }
 
-// 0x55C350 (after the FAIL_IFs of 0x55C280, lines 2207 / 2211, in the client; no caller: 0x556B20 inlines it)
-void AvatarCreationInterface::Unknown_Set_Palette(const char *name)
-{
-	RefCountPtr<RenderObjClass> model = Create_Peek(Unknown08C->Peek_Model());	// NAME 2 builder: the render object it peeks
-	RefCountPtr<RenderObjClass> palette = Create_Get(model->Get_Sub_Object_By_Name("COLOR_PALETTE"));
-	TextureClass *texture = WW3DAssetManager::Get_Instance()->Get_Texture(name, MIP_LEVELS_ALL, WW3D_FORMAT_UNKNOWN, true);
-	if (texture) {
-		Unknown_495FD0(palette.Peek(), texture, 0);
-		texture->Release_Ref();
-	}
-}
+
+
+
+
+
+
+
+
+
+
+
 
 
 
@@ -2214,5 +2214,17 @@ void AvatarCreationInterface::Unknown_55C280(FlashingGadgetEvent *event, GadgetC
 		if (gadget == Unknown098[0] || gadget == Unknown098[1] || gadget == Unknown098[2] || gadget == Unknown098[3] || gadget == Unknown098[14] || gadget == Unknown098[15]) {
 			SoundLibrary::Play_2D_Sound("Login_Mouse_Over_Buttons", 2);
 		}
+	}
+}
+
+// 0x55C350 (after the FAIL_IFs of 0x55C280, lines 2207 / 2211, in the client; no caller: 0x556B20 inlines it)
+void AvatarCreationInterface::Unknown_Set_Palette(const char *name)
+{
+	RefCountPtr<RenderObjClass> model = Create_Peek(Unknown08C->Peek_Model());	// NAME 2 builder: the render object it peeks
+	RefCountPtr<RenderObjClass> palette = Create_Get(model->Get_Sub_Object_By_Name("COLOR_PALETTE"));
+	TextureClass *texture = WW3DAssetManager::Get_Instance()->Get_Texture(name, MIP_LEVELS_ALL, WW3D_FORMAT_UNKNOWN, true);
+	if (texture) {
+		Unknown_495FD0(palette.Peek(), texture, 0);
+		texture->Release_Ref();
 	}
 }
