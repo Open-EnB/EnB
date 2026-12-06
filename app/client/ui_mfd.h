@@ -80,9 +80,9 @@ public:
 	virtual void Update_Render();							// 0x5BC940  // NAME 5 thunk confirmed; was Unknown_60: 19 of 25 hierarchy slots land, chance 3.7e-20 (FS 2026-12-04); hash-identical to Kill_Clear_Gadget: the code (a per-frame update) chooses
 	virtual bool Process_Input(int key);					// 0x5BC5E0  // NAME 2 [key]: InterfaceMemberClass's  // NAME 2 d24: override of the NAME 5 virtual
 	virtual void Unknown_88(ClientObjectClass *object);	// +0x88 0x5BC9E0 ('0 == monitor'; slot +0x0C of the second base calls it with 0)  // NAME 2 [object]: what it holds
+	virtual void Unknown_Watch_0C() { Unknown_88(0); }	// second base's +0x0C 0x5BBB00
 	virtual int Unknown_8C() { return(5); }				// +0x8C 0x5BBB30
 	virtual void Unknown_90() = 0;						// +0x90 (0x5BE860 / 0x5BECF0: the two lines' types for the object)
-	virtual void Unknown_Watch_0C() { Unknown_88(0); }	// second base's +0x0C 0x5BBB00
 
 	void Add_Item(UIMFDItemClass *item);				// 0x5BBCF0  // NAME 2: what it does
 	void Set_RObj(RenderObjClass *robj);				// 0x5BBF20 (inlined into the constructor; G_ASSERT '!RObj')  // NAME 2 [Set_RObj]: what it does
