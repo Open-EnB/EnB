@@ -1663,6 +1663,24 @@ Find the row for what `explain.py` or the diff shows; the bullets after the tabl
   already 0x408C bytes.
 * **An inline member added on an existing header line** goes before the `// +0xNN` comment (after it, it is commented out and the compile shows no change).
 
+**Colours (the 2026-12-05 sweep)**
+
+* **Colours are Vector3 / Vector4 in every confirmed signature** (thunk order: FontSys::Change_Color, Set_Emissive,
+  Update_Name_Decal, DebrisInt, AvatarClass, DynamicMeshClass); no colour class exists. Keep another form only on
+  evidence, with a one-line reason at the declaration: a thunk name with floats (Bar3DClass, LineBoxClass), bytes,
+  or 0..255 ints the client loads with fild (ColorInfoStruct, influence).
+* **A `float *` over a colour can be the client's form:** through `float *color = &C.Color.X` VC6 reloads each
+  channel as the client does; struct members, references and Vector3::operator[] keep them in registers
+  (Update_Text 0x6D64C0: masked residue 158 -> 1094, no pair moved). Likewise `.Color[2]` and `.Color.Z` differ
+  (0x6CA0C0 +4 rows). Measure every NOT EXACT function's masked residue and frame before and after, not only pairs.
+* **Vector4's operator= spends less inline budget than a {Vector3; float} struct's implicit copy:** 0x63AC60 then
+  inlined string::assign and lost; FontStyleColorStruct stays the struct.
+* **A Vector3 local in place of `float x[3]`** filled by Get_Float copies through the FPU (fld / fstp) where the array
+  moves ints (0x4909D0 lost in 4 forms); in place of three float temporaries it can grow the frame by 4 with the same
+  masked residue (0x472F80: raw 17 -> 49).
+* **Pushed channels:** a caller that pushes each channel, or an inline setter that reads them back Z, Y, X
+  (0x53E220), keeps float parameters; a Vector3 by value has the same stack layout but other caller bytes.
+
 ### 3.4 Importer, verify and pairs
 
 Shared-tree effects on verify and commits (other builders' uncommitted work, the working ledger, commit_mine)
