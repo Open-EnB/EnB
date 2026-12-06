@@ -44,7 +44,7 @@ public:
 	class MemberCallback : public EventCallbackClass<EVENT>	// NAME 5: the client's RTTI
 	{
 	public:
-		MemberCallback(OBJECT *object, FUNC function);	// NAME 5: the class (the client's RTTI) [object 2, function 2]
+		MemberCallback(OBJECT *object, FUNC function);	// NAME 5: the class, in the client RTTI [object 2, function 2]
 		virtual const type_info &Sender_Type() const { return(typeid(SENDER)); }
 		// (no Event_Type of its own: sclient's object holds one, EventCallbackClass's 0x759420)
 		virtual const type_info &Type() const { return(typeid(this)); }
