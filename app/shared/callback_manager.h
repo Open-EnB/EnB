@@ -6,6 +6,7 @@
 
 #include <list>
 #include <vector>
+#include "active_iterators.h"
 
 // A timed callback (0x10 bytes in timer_manager.cpp, 0x4A0E60: the base's vtable 0xAEAA08, the destructor 0x4A0ED0,
 // slot +0x04 0x4A0EB0 'return true', slot +0x08 a shared 'return 0')
@@ -35,43 +36,7 @@ public:
 	// initializer 0x49B920, its atexit destructor 0x49B950 guarded by 0xBE34F0); erasing an element moves every
 	// iterator on it to the next one, and a walk that finds its own iterator NULL (its manager was destroyed
 	// meanwhile) stops
-	class ActiveIteratorsClass	// NAME 1: neutral (D10)
-	{
-	public:
-		// An element is erased: every iterator on it steps to the next (0x49CC60)
-		void Erasing(const CallbackList::iterator &position)	// NAME 1: what it does
-		{
-			for (std::vector<CallbackList::iterator *>::iterator active = Iterators.begin(); active != Iterators.end(); ++active) {
-				if (*active != NULL && **active == position) {
-					++(**active);
-				}
-			}
-		}
-
-		// A list is destroyed: every iterator at its end is set NULL, so its walk stops (inline in 0x49BA30)
-		void Invalidate(const CallbackList::iterator &end)	// NAME 3 agree qwen+sonnet: what it does
-		{
-			for (std::vector<CallbackList::iterator *>::iterator active = Iterators.begin(); active != Iterators.end(); ++active) {
-				if (*active != NULL && **active == end) {
-					*active = NULL;
-				}
-			}
-		}
-
-		// Takes the innermost walk's iterator off; false when it was invalidated meanwhile (0x49CBE0)
-		bool Pop()	// NAME 3 agree qwen+sonnet: what it does
-		{
-			if (Iterators.empty()) {
-				return(false);
-			}
-			CallbackList::iterator *active = Iterators.back();
-			Iterators.pop_back();
-			return(active != NULL);
-		}
-
-		std::vector<CallbackList::iterator *> Iterators;	// +0x00 (0x10 bytes)  // NAME 3 agree qwen+sonnet: what it holds
-	};
-	static ActiveIteratorsClass ActiveIterators;	// 0xBE34E0  // NAME 1: what it holds
+	static ActiveIteratorsClass<CallbackList> ActiveIterators;	// 0xBE34E0  // NAME 1: what it holds
 
 	// A position in the list (the assert's 'iter.Iter', 0x49C490)
 	struct Iterator	// NAME 2: the assert's variable 'iter' (its member is 'Iter')

@@ -37476,5 +37476,41 @@
   "symbol": "?Visit@Unknown68C5A0Class@@UAEXPAVClientItemSpecialProperty@@@Z",
   "evidence": "the visitor's slots are overloads of one name: VC6 gives overloaded virtuals the reverse of their declaration order, and the client emits 0x68C4A0-0x68C580, 0x530390-0x530490 in the reverse of the slots; FN, 2026-12-06",
   "replaces": "?Unknown_04@Unknown68C5A0Class@@UAEXPAVClientItemSpecialProperty@@@Z"
+ },
+ {
+  "address": "0x4E86C0",
+  "symbol": "??1?$ActiveIteratorsClass@V?$list@PAVListener@@V?$allocator@PAVListener@@@std@@@std@@@@QAE@XZ",
+  "evidence": "event.obj and callback_manager.obj emit one template (builder FN, run 2026-12-06: COMDAT order, 0x49CBE0 / 0x49CC60)",
+  "replaces": "??1Unknown4E8700Class@@QAE@XZ"
+ },
+ {
+  "address": "0x4E8700",
+  "symbol": "??0?$ActiveIteratorsClass@V?$list@PAVListener@@V?$allocator@PAVListener@@@std@@@std@@@@QAE@XZ",
+  "evidence": "event.obj and callback_manager.obj emit one template (builder FN, run 2026-12-06: COMDAT order, 0x49CBE0 / 0x49CC60)",
+  "replaces": "??0Unknown4E8700Class@@QAE@XZ"
+ },
+ {
+  "address": "0x49B980",
+  "symbol": "??1?$ActiveIteratorsClass@V?$list@UCallbackEntry@CallbackManager@@V?$allocator@UCallbackEntry@CallbackManager@@@std@@@std@@@@QAE@XZ",
+  "evidence": "Pop and Erasing stand among the std instances behind callback_manager.obj's last function: a template (builder FN, run 2026-12-06)",
+  "replaces": "??1ActiveIteratorsClass@CallbackManager@@QAE@XZ"
+ },
+ {
+  "address": "0x49B9C0",
+  "symbol": "??0?$ActiveIteratorsClass@V?$list@UCallbackEntry@CallbackManager@@V?$allocator@UCallbackEntry@CallbackManager@@@std@@@std@@@@QAE@XZ",
+  "evidence": "Pop and Erasing stand among the std instances behind callback_manager.obj's last function: a template (builder FN, run 2026-12-06)",
+  "replaces": "??0ActiveIteratorsClass@CallbackManager@@QAE@XZ"
+ },
+ {
+  "address": "0x49CBE0",
+  "symbol": "?Pop@?$ActiveIteratorsClass@V?$list@UCallbackEntry@CallbackManager@@V?$allocator@UCallbackEntry@CallbackManager@@@std@@@std@@@@QAE_NXZ",
+  "evidence": "Pop and Erasing stand among the std instances behind callback_manager.obj's last function: a template (builder FN, run 2026-12-06)",
+  "replaces": "?Pop@ActiveIteratorsClass@CallbackManager@@QAE_NXZ"
+ },
+ {
+  "address": "0x49CC60",
+  "symbol": "?Erasing@?$ActiveIteratorsClass@V?$list@UCallbackEntry@CallbackManager@@V?$allocator@UCallbackEntry@CallbackManager@@@std@@@std@@@@QAEXABViterator@?$list@UCallbackEntry@CallbackManager@@V?$allocator@UCallbackEntry@CallbackManager@@@std@@@std@@@Z",
+  "evidence": "Pop and Erasing stand among the std instances behind callback_manager.obj's last function: a template (builder FN, run 2026-12-06)",
+  "replaces": "?Erasing@ActiveIteratorsClass@CallbackManager@@QAEXABViterator@?$list@UCallbackEntry@CallbackManager@@V?$allocator@UCallbackEntry@CallbackManager@@@std@@@std@@@Z"
  }
 ]

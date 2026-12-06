@@ -1,0 +1,4 @@
+{
+ "copy": "reconstructed",
+ "description": "ActiveIteratorsClass: the iterators of the walks in progress over a list, one template for callback_manager.cpp and event.cpp (file PROVISIONAL, D137)"
+}
