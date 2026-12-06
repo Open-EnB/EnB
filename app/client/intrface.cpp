@@ -94,9 +94,9 @@ InterfaceMemberClass::InterfaceMemberClass(UIViewClass *view, SceneClass *scene)
 	GadgetClass::Get_Signal_Map().Add((void *)this, this, &InterfaceMemberClass::On_Gadget_Group_To_Front);
 }
 
-void InterfaceMemberClass::Update_Render()
-{
-}
+
+
+
 
 InterfaceMemberClass::InterfaceMemberClass(ClientClass *client) :
 	Client(client),
