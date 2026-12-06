@@ -896,7 +896,7 @@ void GalaxyMapRendererClass::Unknown_7A8B70()
 			Remove_Item(Sectors, RefCountPtr<GalaxyMapRenderItemClass>(render)); continue;
 		}
 		if (render->Needs_Update()) {
-			UpdateList.insert(UpdateList.end(), render);
+			UpdateList.push_back(render);
 		}
 
 
