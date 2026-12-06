@@ -31,6 +31,21 @@ window at a deficit position q is the measured window of the nearest measured po
 measured position after q has the same window (inferred: no used symbol declared between), else unknown. Deficits
 after a definition do not touch it. Several deficits before one pair: their sum, when all sit in one window region;
 else the pair is listed to be confirmed with a measure variant.
+
+  keymap.py slots SPEC / defkeys FILE / predict SPEC / confirm SPEC [STEM...]
+      slots: per deficit of SPEC its alike headers and, per pair it fixes, the window (after one used-symbol break,
+      before the next) a declaration must sit in; defkeys: every top-level block's key count of the unit's .cpp.
+
+What predict / solve stand for, and what they do not (calibrated against H1's verify, 2026-12-06):
+  * They model n OPAQUE keys (`extern int`s nothing uses) at a header's end, on the head the windows were measured
+    on. Re-measure after every landing: windows measured on an older head are a different map.
+  * A real change is opaque only if the pair's own code uses none of what it declares. A declaration the pair uses
+    (an overload its template calls, an inline it expands, a type it names) moves that symbol's own key and the
+    order of the symbols around it. No count of opaque keys stands for that, and predict is then wrong in both
+    directions (H1: strconv_lib.h's overload set, predicted 2 fixed / 2 broken, measured 4 fixed / 3 broken, other pairs).
+  * Keys inside a class or a header's middle equal keys at its end only when no used symbol is declared between.
+  So predict ranks positions and counts, which tells an evidence hunt where to look and how many keys to look for.
+  Only `confirm` (the measured virtual keys) or the real change through verify counts as a result.
 """
 import argparse
 import json
@@ -1297,7 +1312,8 @@ def cmd_slots(a):
 
 
 def cmd_predict(a):
-    """The solver's verdict per pair for SPEC (confirm's form), from the measured windows; no VM."""
+    """The solver's verdict per pair for SPEC (confirm's form), from the measured windows; no VM. SPEC is opaque
+    keys: see the module doc for what that does not cover (declarations the pairs use)."""
     pairs, units, _ = load_pairs(a.targets)
     pairs = [p for p in pairs if p.stem in units]
     cands = []
@@ -1382,7 +1398,7 @@ def parser():
     sl = sub.add_parser('slots')
     sl.add_argument('spec')
     sl.add_argument('--targets', default=TARGETS)
-    pr = sub.add_parser('predict')
+    pr = sub.add_parser('predict', help='verdicts for n opaque keys per header, no VM (not for used declarations)')
     pr.add_argument('spec', help='name.h=K,x.cpp=K,...')
     pr.add_argument('--targets', default=TARGETS)
     c = sub.add_parser('confirm')
