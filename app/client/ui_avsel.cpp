@@ -1082,12 +1082,12 @@ void AvatarSelectionInterface::Unknown_55F140()
 
 
 	std::list<LoginGalaxyClass> galaxies = LoginTask->Galaxies;
-	galaxies.size();	// device (D302): dead-read x1, holds 0x560160 0x5601B0 (it spends the budget so the FAIL_IF's ~list inlines
-				// erase(first, last) and calls it++ 0x5601B0 / erase(it) 0x560160 out of line; the race / profession through Get_Desc() are the other read's, code-identical, AV)
+	std::list<LoginGalaxyClass>::const_iterator it;	// NAME 2 builder (N14 2026-12-05: the walk's const_iterator declared here stands for the dead size() read that held 0x560160 0x5601B0, D302; code identical)
+				// (the FAIL_IF's ~list inlines erase(first, last) and calls it++ 0x5601B0 / erase(it) 0x560160 out of line, as the client; the race / profession through Get_Desc() are the other read's, code-identical, AV)
 	textptr = TheFontManager->Get_Style("fe12_Server_Title", CharacterView->Peek_Model());
 	FAIL_IF(!textptr) return;
 	textptr->Change_Text("", 0);
-	for (std::list<LoginGalaxyClass>::iterator it = galaxies.begin(); it != galaxies.end(); it++) {
+	for (it = galaxies.begin(); it != galaxies.end(); it++) {
 		if ((*it).ID == chars[SelectedSlot].Galaxy_ID && strlen((*it).Name)) {
 			float capacity = (unsigned int)(*it).Unknown58 * 0.9f;
 			if (capacity == 0.0f) {

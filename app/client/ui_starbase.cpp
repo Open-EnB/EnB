@@ -3964,7 +3964,7 @@ void StarbaseInterface::Unknown_63E2B0()
 		(gadget)->Set_Sort_Order(distance); \
 	}
 
-// NOT EXACT: 0x641FA0, register only (this in edi, the gadget in ebx: the client's are swapped; SB1)
+// NOT EXACT: 0x641FA0, inline-budget (the client calls hashtable::begin out of line, ours inlines it; this in edi, the gadget in ebx: the client's are swapped; SB1; N14 2026-12-05: the D4 walk through a const_iterator gives the client's frame 0x30, residue 69 -> 38)
 // 0x641FA0
 void StarbaseInterface::Unknown_641FA0()
 {
@@ -3989,7 +3989,7 @@ void StarbaseInterface::Unknown_641FA0()
 				UNKNOWN_DISTANCE(gadget)
 			}
 		}
-		UIStarbaseUnknownD4Map::iterator it;	// NAME 2 builder
+		UIStarbaseUnknownD4Map::const_iterator it;	// NAME 2 builder
 		for (it = UnknownD4.begin(); it != UnknownD4.end(); it++) {
 			UIStarbaseUnknownCCClass *savatar = (*it).second;	// NAME 2 builder
 			FAIL_IF(!savatar) continue;
