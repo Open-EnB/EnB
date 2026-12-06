@@ -316,13 +316,13 @@ bool GadgetSlider::Is_Over(float x, float y)
 				HoverPart = 5;
 			}
 		}
-		if (Unknown_BE5F24 == this) {
+		if (LeftStuckOn == this) {
 			return(true);
 		}
-		if (Unknown_BE5F24 == NULL) {
+		if (LeftStuckOn == NULL) {
 			return(true);
 		}
-		if (!Unknown_BE5F24->As_SlotDataGadget()) {
+		if (!LeftStuckOn->As_SlotDataGadget()) {
 			return(true);
 		}
 		if (Unknown_B8D444 + LastMoveTicks >= now) {
@@ -448,7 +448,7 @@ bool GadgetSlider::Action(KernelEventClass *event, float x, float y, unsigned in
 				Vector3 color = Unknown_9C();
 				Unknown_496110(PressedObject.Peek(), color.X, color.Y, color.Z);
 			}
-		} else if (Unknown_BE5F24 == this ? true : Unknown_BE5F28 == this) {
+		} else if (LeftStuckOn == this ? true : RightStuckOn == this) {
 			if (mask & (LEFTRELEASE | RIGHTRELEASE)) {
 				GadgetClass::Action(event, x, y, mask);
 				Sticky_Release();

@@ -302,7 +302,7 @@ void ShortcutGadgetsInterface::Clean()
 
 
 		FAIL_IF(!scut_gadg) continue;
-		if (!scut_gadg->Is_On_Shortcut_Bar() && Unknown_BE5F24 != scut_gadg && Unknown_BE5F28 != scut_gadg) {
+		if (!scut_gadg->Is_On_Shortcut_Bar() && LeftStuckOn != scut_gadg && RightStuckOn != scut_gadg) {
 			if (Delete_Shortcut(lp)) {
 				lp--;
 				size--;

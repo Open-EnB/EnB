@@ -465,14 +465,14 @@ bool ShipPIPClass::Action(KernelEventClass *event, float x, float y, unsigned in
 	}
 	GadgetClass::Action(event, x, y, mask);
 	if (!(mask & (LEFTPRESS | RIGHTPRESS))) {
-		if ((mask & LEFTRELEASE) && Unknown_BE5F24 == this || (mask & RIGHTRELEASE) && Unknown_BE5F28 == this) {
-			if (Unknown_BE5F28 == this) {
+		if ((mask & LEFTRELEASE) && LeftStuckOn == this || (mask & RIGHTRELEASE) && RightStuckOn == this) {
+			if (RightStuckOn == this) {
 				LoginUnknown18Class *mouse = Unknown_80E7D0();
 				if (mouse) {
 					mouse->Set_Cursor(2);
 				}
 			}
-			if (Unknown_BE5F24 == this) {
+			if (LeftStuckOn == this) {
 				LoginUnknown18Class *mouse = Unknown_80E7D0();
 				if (mouse) {
 					mouse->Set_Cursor(2);
@@ -482,7 +482,7 @@ bool ShipPIPClass::Action(KernelEventClass *event, float x, float y, unsigned in
 			Sticky_Release();
 			return(true);
 		}
-		if ((mask & LEFTHELD) && Unknown_BE5F24 == this && !(mask & RIGHTHELD) && Unknown_BE5F28 != this && TurnSpeedX == 0.0f && TurnSpeedY == 0.0f) {
+		if ((mask & LEFTHELD) && LeftStuckOn == this && !(mask & RIGHTHELD) && RightStuckOn != this && TurnSpeedX == 0.0f && TurnSpeedY == 0.0f) {
 
 			// the left drag: the camera turns round the model, with momentum
 			PointerX = (int)(x * 640.0f - TopLeft.X);
@@ -534,7 +534,7 @@ bool ShipPIPClass::Action(KernelEventClass *event, float x, float y, unsigned in
 			}
 			return(true);
 		}
-		if ((mask & RIGHTHELD) && Unknown_BE5F28 == this && (mask & LEFTHELD) && Unknown_BE5F24 == this) {
+		if ((mask & RIGHTHELD) && RightStuckOn == this && (mask & LEFTHELD) && LeftStuckOn == this) {
 
 			// both buttons: the pan
 			PointerX = (int)(x * 640.0f - TopLeft.X);
@@ -553,7 +553,7 @@ bool ShipPIPClass::Action(KernelEventClass *event, float x, float y, unsigned in
 			Unknown0A0 = PointerY;
 			return(true);
 		}
-		if ((mask & RIGHTHELD) && Unknown_BE5F28 == this) {
+		if ((mask & RIGHTHELD) && RightStuckOn == this) {
 
 			// the right drag: the zoom
 			PointerX = (int)(x * 640.0f - TopLeft.X);

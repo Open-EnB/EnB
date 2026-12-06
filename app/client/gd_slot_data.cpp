@@ -201,13 +201,13 @@ bool SlotDataGadget::Action(KernelEventClass *event, float x, float y, unsigned 
 				SlotRender->Unknown_3C();
 			}
 		}
-		if (((mask & LEFTRELEASE) && Unknown_BE5F24 == this) || ((mask & RIGHTRELEASE) && Unknown_BE5F28 == this)) {
+		if (((mask & LEFTRELEASE) && LeftStuckOn == this) || ((mask & RIGHTRELEASE) && RightStuckOn == this)) {
 			Unknown_66C360();
 			GadgetClass::Action(event, x, y, mask);
 			Sticky_Release();
 			handled = true;
 		}
-		if (((mask & LEFTHELD) && Unknown_BE5F24 == this) || ((mask & RIGHTHELD) && Unknown_BE5F28 == this)) {
+		if (((mask & LEFTHELD) && LeftStuckOn == this) || ((mask & RIGHTHELD) && RightStuckOn == this)) {
 			GadgetClass::Action(event, x, y, mask);
 			handled = true;
 		}

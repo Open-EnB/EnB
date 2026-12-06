@@ -1698,39 +1698,39 @@ void AvatarCreationInterface::Unknown_557290()
 // 0x556F80
 void AvatarCreationInterface::Unknown_556F80()
 { static const float turn = 2.0f; static const float pan = 0.75f; static const float zoom = 1.0f;
-	if (Unknown_BE5F24 == Unknown098[5] ? true : Unknown_BE5F28 == Unknown098[5]) {
+	if (LeftStuckOn == Unknown098[5] ? true : RightStuckOn == Unknown098[5]) {
 		Unknown094->Set_Turn_Speed_X(-turn);
-	} else if (Unknown_BE5F24 == Unknown098[6] ? true : Unknown_BE5F28 == Unknown098[6]) {
+	} else if (LeftStuckOn == Unknown098[6] ? true : RightStuckOn == Unknown098[6]) {
 		Unknown094->Set_Turn_Speed_X(turn);
 	} else {
 		Unknown094->TurnSpeedX = 0.0f;
 		Unknown094->TurnSpeedY = 0.0f;
 	}
-	if (Unknown_BE5F24 == Unknown098[13] ? true : Unknown_BE5F28 == Unknown098[13]) {
+	if (LeftStuckOn == Unknown098[13] ? true : RightStuckOn == Unknown098[13]) {
 		Unknown094->Set_Pan_Speed_X(-pan);
-	} else if (Unknown_BE5F24 == Unknown098[12] ? true : Unknown_BE5F28 == Unknown098[12]) {
+	} else if (LeftStuckOn == Unknown098[12] ? true : RightStuckOn == Unknown098[12]) {
 		Unknown094->Set_Pan_Speed_X(pan);
-	} else if (Unknown_BE5F24 == Unknown098[10] ? true : Unknown_BE5F28 == Unknown098[10]) {
+	} else if (LeftStuckOn == Unknown098[10] ? true : RightStuckOn == Unknown098[10]) {
 		Unknown094->Set_Pan_Speed_Y(-pan);
-	} else if (Unknown_BE5F24 == Unknown098[11] ? true : Unknown_BE5F28 == Unknown098[11]) {
+	} else if (LeftStuckOn == Unknown098[11] ? true : RightStuckOn == Unknown098[11]) {
 		Unknown094->Set_Pan_Speed_Y(pan);
 	} else {
 		Unknown094->PanSpeedX = 0.0f;
 		Unknown094->PanSpeedY = 0.0f;
 	}
-	if (Unknown_BE5F24 == Unknown098[7] ? true : Unknown_BE5F28 == Unknown098[7]) {
+	if (LeftStuckOn == Unknown098[7] ? true : RightStuckOn == Unknown098[7]) {
 		Unknown094->Set_Zoom_Speed(-zoom);
-	} else if (Unknown_BE5F24 == Unknown098[8] ? true : Unknown_BE5F28 == Unknown098[8]) {
+	} else if (LeftStuckOn == Unknown098[8] ? true : RightStuckOn == Unknown098[8]) {
 		Unknown094->Set_Zoom_Speed(zoom);
 	} else {
 		Unknown094->ZoomSpeed = 0.0f;
 	}
 	if (Unknown088 == 1) {
-		if (Unknown_BE5F24 == Unknown098[33] ? true : Unknown_BE5F28 == Unknown098[33]) {
+		if (LeftStuckOn == Unknown098[33] ? true : RightStuckOn == Unknown098[33]) {
 			Unknown_55B540(1);
 			return;
 		}
-		if (Unknown_BE5F24 == Unknown098[34] ? true : Unknown_BE5F28 == Unknown098[34]) {
+		if (LeftStuckOn == Unknown098[34] ? true : RightStuckOn == Unknown098[34]) {
 			Unknown_55B540(2);
 		}
 	}

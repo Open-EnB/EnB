@@ -16,8 +16,8 @@
 #include "..\..\wwlib\nstrdup.h"
 #include "..\..\wwlib\ref_ptr.h"
 #include "..\shared\g_assert.h"
-GadgetClass *Unknown_BE5F24 = NULL;
-GadgetClass *Unknown_BE5F28 = NULL;
+GadgetClass *LeftStuckOn = NULL;	// NAME 2 builder (RA's StuckOn); was Unknown_BE5F24
+GadgetClass *RightStuckOn = NULL;	// NAME 2 builder (RA's StuckOn); was Unknown_BE5F28
 GadgetClass *LastEventGadget = NULL;		// 0xBE5F2C (slot +0x2C: the last gadget an event went to)  // NAME 3 agree qwen+sonnet; was Unknown_BE5F2C: neutral (D10)
 GadgetClass *Unknown_BE5F30 = NULL;		// 0xBE5F30 (0x65F780: the gadget under the pointer)  // NAME 1: neutral (D10)
 unsigned int Unknown_BE5F34 = 0;		// 0xBE5F34 (slot +0x2C: its mask)  // NAME 1: neutral (D10)
@@ -425,11 +425,11 @@ void GadgetClass::Enable(bool on)
 {
 	Enabled = on;
 	if (!on) {
-		if (Unknown_BE5F24 == this) {
-			Unknown_BE5F24 = NULL;
+		if (LeftStuckOn == this) {
+			LeftStuckOn = NULL;
 		}
-		if (Unknown_BE5F28 == this) {
-			Unknown_BE5F28 = NULL;
+		if (RightStuckOn == this) {
+			RightStuckOn = NULL;
 		}
 		Stop_Flashing();
 	}
@@ -488,18 +488,18 @@ KernelEventClass GadgetClass::Process_Input(GadgetListManagerClass *manager)
 	bool front = false;
 	GadgetClass *held = NULL;
 	GadgetClass **sticky = NULL;
-	if ((mask & (LEFTPRESS | LEFTRELEASE)) && Unknown_BE5F24) {
-		sticky = &Unknown_BE5F24;
-	} else if ((mask & (RIGHTPRESS | RIGHTRELEASE)) && Unknown_BE5F28) {
-		sticky = &Unknown_BE5F28;
-	} else if ((mask & LEFTHELD) && Unknown_BE5F24) {
-		sticky = &Unknown_BE5F24;
-	} else if ((mask & RIGHTHELD) && Unknown_BE5F28) {
-		sticky = &Unknown_BE5F28;
-	} else if ((mask & LEFTUP) && Unknown_BE5F24) {
-		sticky = &Unknown_BE5F24;
-	} else if ((mask & RIGHTUP) && Unknown_BE5F28) {
-		sticky = &Unknown_BE5F28;
+	if ((mask & (LEFTPRESS | LEFTRELEASE)) && LeftStuckOn) {
+		sticky = &LeftStuckOn;
+	} else if ((mask & (RIGHTPRESS | RIGHTRELEASE)) && RightStuckOn) {
+		sticky = &RightStuckOn;
+	} else if ((mask & LEFTHELD) && LeftStuckOn) {
+		sticky = &LeftStuckOn;
+	} else if ((mask & RIGHTHELD) && RightStuckOn) {
+		sticky = &RightStuckOn;
+	} else if ((mask & LEFTUP) && LeftStuckOn) {
+		sticky = &LeftStuckOn;
+	} else if ((mask & RIGHTUP) && RightStuckOn) {
+		sticky = &RightStuckOn;
 	}
 	if (sticky && *sticky) {
 		held = *sticky;
@@ -749,11 +749,11 @@ void GadgetClass::Unknown_58(GadgetListManagerClass *manager)
 	manager->Remove_Gadget(this);
 	Unknown08 = NULL;
 	InList = false;
-	if (Unknown_BE5F24 == this) {
-		Unknown_BE5F24 = NULL;
+	if (LeftStuckOn == this) {
+		LeftStuckOn = NULL;
 	}
-	if (Unknown_BE5F28 == this) {
-		Unknown_BE5F28 = NULL;
+	if (RightStuckOn == this) {
+		RightStuckOn = NULL;
 	}
 	if (LastEventGadget == this) {
 		LastEventGadget = NULL;
@@ -765,11 +765,11 @@ bool GadgetClass::Sticky_Acquire()
 {
 	GadgetClass **sticky;
 	if (Unknown_BE5F34 & RIGHTPRESS) {
-		sticky = &Unknown_BE5F28;
+		sticky = &RightStuckOn;
 	} else if (Unknown_BE5F34 & (LEFTPRESS | LEFTHELD | LEFTRELEASE | LEFTUP)) {
-		sticky = &Unknown_BE5F24;
+		sticky = &LeftStuckOn;
 	} else if (Unknown_BE5F34 & (RIGHTPRESS | RIGHTHELD | RIGHTRELEASE | RIGHTUP)) {
-		sticky = &Unknown_BE5F28;
+		sticky = &RightStuckOn;
 	} else {
 		return(false);
 	}
@@ -791,11 +791,11 @@ void GadgetClass::Sticky_Release()
 {
 	GadgetClass **sticky;
 	if (Unknown_BE5F34 & RIGHTRELEASE) {
-		sticky = &Unknown_BE5F28;
+		sticky = &RightStuckOn;
 	} else if (Unknown_BE5F34 & (LEFTPRESS | LEFTHELD | LEFTRELEASE | LEFTUP)) {
-		sticky = &Unknown_BE5F24;
+		sticky = &LeftStuckOn;
 	} else if (Unknown_BE5F34 & (RIGHTPRESS | RIGHTHELD | RIGHTRELEASE | RIGHTUP)) {
-		sticky = &Unknown_BE5F28;
+		sticky = &RightStuckOn;
 	} else {
 		return;
 	}
@@ -809,11 +809,11 @@ void GadgetClass::Sticky_Release()
 
 void GadgetClass::Delete()
 {
-	if (Unknown_BE5F24) {
-		Unknown_BE5F24->Sticky_Release();
+	if (LeftStuckOn) {
+		LeftStuckOn->Sticky_Release();
 	}
-	if (Unknown_BE5F28) {
-		Unknown_BE5F28->Sticky_Release();
+	if (RightStuckOn) {
+		RightStuckOn->Sticky_Release();
 	}
 }
 

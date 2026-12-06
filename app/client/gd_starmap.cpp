@@ -83,7 +83,7 @@ bool StarmapGadgetClass::Action(KernelEventClass *event, float x, float y, unsig
 			WrapPosition = Position;
 			return(true);
 		}
-		if (((mask & LEFTRELEASE) && Unknown_BE5F24 == this) || ((mask & RIGHTRELEASE) && Unknown_BE5F28 == this)) {
+		if (((mask & LEFTRELEASE) && LeftStuckOn == this) || ((mask & RIGHTRELEASE) && RightStuckOn == this)) {
 			PIPSceneGadget::Action(event, x, y, mask);
 			Sticky_Release();
 			if (!WrapPointer) {
@@ -98,7 +98,7 @@ bool StarmapGadgetClass::Action(KernelEventClass *event, float x, float y, unsig
 			Set_Cursor(2);
 			return(true);
 		}
-		if (((mask & LEFTHELD) && Unknown_BE5F24 == this) || ((mask & RIGHTHELD) && Unknown_BE5F28 == this)) {
+		if (((mask & LEFTHELD) && LeftStuckOn == this) || ((mask & RIGHTHELD) && RightStuckOn == this)) {
 			PIPSceneGadget::Action(event, x, y, mask);
 			if (mask & LEFTHELD) {
 				Unknown_7B4C50();
@@ -107,7 +107,7 @@ bool StarmapGadgetClass::Action(KernelEventClass *event, float x, float y, unsig
 			}
 			return(true);
 		}
-		if ((mask & LEFTUP) && Unknown_BE5F24) {
+		if ((mask & LEFTUP) && LeftStuckOn) {
 			PIPSceneGadget::Action(event, x, y, mask);
 			return(true);
 		}

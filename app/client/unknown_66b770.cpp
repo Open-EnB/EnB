@@ -29,7 +29,7 @@ void Unknown_66B770Class::Enable(bool on)
 	} else {
 		if ((Unknown60 & 2) == 2) {
 			Unknown_66C2D0();
-		} else if ((Unknown60 & 1) == 1 && (Unknown_BE5F24 == this || Unknown_BE5F28 == this)) {
+		} else if ((Unknown60 & 1) == 1 && (LeftStuckOn == this || RightStuckOn == this)) {
 			Unknown_66C360();
 		}
 		if ((Unknown60 & 4) == 4) {
@@ -58,13 +58,13 @@ bool Unknown_66B770Class::Action(KernelEventClass *event, float x, float y, unsi
 				Unknown_66C2D0();
 			}
 		} while (0);
-	} else if (((mask & LEFTRELEASE) && Unknown_BE5F24 == this) || ((mask & RIGHTRELEASE) && Unknown_BE5F28 == this)) {
+	} else if (((mask & LEFTRELEASE) && LeftStuckOn == this) || ((mask & RIGHTRELEASE) && RightStuckOn == this)) {
 		if ((Unknown60 & 1) == 1) {
 			Unknown_66C360();
 		}
 		GadgetClass::Action(event, x, y, mask);
 		Sticky_Release();
-	} else if (((mask & LEFTHELD) && Unknown_BE5F24 == this) || ((mask & RIGHTHELD) && Unknown_BE5F28 == this) || (mask & WHEEL)) {
+	} else if (((mask & LEFTHELD) && LeftStuckOn == this) || ((mask & RIGHTHELD) && RightStuckOn == this) || (mask & WHEEL)) {
 		GadgetClass::Action(event, x, y, mask);
 	} else {
 		return(false);

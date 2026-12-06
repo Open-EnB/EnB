@@ -623,7 +623,7 @@ static const float Unknown_AF77B4 = 1.0f;	// NAME 1 [Unknown_AF77B4]: neutral (D
 static const float Unknown_AF77B8 = 1.0f;	// NAME 1 [Unknown_AF77B8]: neutral (D10)
 static const float Unknown_AF77BC = 1.0f;	// NAME 1 [Unknown_AF77BC]: neutral (D10)
 static void Set_Float(float &dst, float value) { dst = value; }	// device (D302): inline-helper, holds 0x61A4D0 0x6209D0; ship_pip.h's ShipPIPClass setters here (the other three callers' form, D28) inline _Min 0x6209D0 into 0x61A4D0's switch (res 21), zeros through them too 93	// NAME 3 agree qwen+sonnet [dst 2, value 2]: neutral (D10)
-static bool Is_Pressed(GadgetClass *gadget) { return Unknown_BE5F24 == gadget || Unknown_BE5F28 == gadget; } static bool Is_Pressed_Id(std::map<int, StarbaseShipCustGadgetStruct> &m, int k) { GadgetClass *g = m[k].Gadget; return Is_Pressed(g); }	// NAME 1 neutral [Is_Pressed 1, Is_Pressed_Id 1, gadget 2, m 2, k 2, g 1]: neutral (D10); device (D302): inline-helper, holds 0x61A4D0 0x6209D0
+static bool Is_Pressed(GadgetClass *gadget) { return LeftStuckOn == gadget || RightStuckOn == gadget; } static bool Is_Pressed_Id(std::map<int, StarbaseShipCustGadgetStruct> &m, int k) { GadgetClass *g = m[k].Gadget; return Is_Pressed(g); }	// NAME 1 neutral [Is_Pressed 1, Is_Pressed_Id 1, gadget 2, m 2, k 2, g 1]: neutral (D10); device (D302): inline-helper, holds 0x61A4D0 0x6209D0
 
 // @0x61A4D0
 void StarbaseShipCustomizeInterface::Unknown_61A4D0()

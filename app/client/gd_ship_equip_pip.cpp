@@ -71,14 +71,14 @@ bool GadgetShipEquipPipClass::Action(KernelEventClass *event, float x, float y, 
 			WrapPosition = Position;
 			return(true);
 		}
-		if (((mask & LEFTRELEASE) && Unknown_BE5F24 == this) || ((mask & RIGHTRELEASE) && Unknown_BE5F28 == this)) {
+		if (((mask & LEFTRELEASE) && LeftStuckOn == this) || ((mask & RIGHTRELEASE) && RightStuckOn == this)) {
 			PIPSceneGadget::Action(event, x, y, mask);
 			Sticky_Release();
 			Set_Cursor(2);
 			WrapPointer = false;
 			return(true);
 		}
-		if (((mask & LEFTHELD) && Unknown_BE5F24 == this) || ((mask & RIGHTHELD) && Unknown_BE5F28 == this)) {
+		if (((mask & LEFTHELD) && LeftStuckOn == this) || ((mask & RIGHTHELD) && RightStuckOn == this)) {
 			PIPSceneGadget::Action(event, x, y, mask);
 			if (mask & LEFTHELD) {
 				Unknown_66DE10();
@@ -87,7 +87,7 @@ bool GadgetShipEquipPipClass::Action(KernelEventClass *event, float x, float y, 
 			}
 			return(true);
 		}
-		if ((mask & LEFTUP) && Unknown_BE5F24) {
+		if ((mask & LEFTUP) && LeftStuckOn) {
 			PIPSceneGadget::Action(event, x, y, mask);
 			return(true);
 		}

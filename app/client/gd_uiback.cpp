@@ -121,12 +121,12 @@ bool MovableUIBackGadget::Action(KernelEventClass *event, float x, float y, unsi
 			Sticky_Acquire();
 			return(true);
 		}
-		if ((mask & LEFTRELEASE) && Unknown_BE5F24 == this) {
+		if ((mask & LEFTRELEASE) && LeftStuckOn == this) {
 			Unknown64 = false;
 			Sticky_Release();
 			return(true);
 		}
-		if ((mask & LEFTHELD) && Unknown_BE5F24 == this) {
+		if ((mask & LEFTHELD) && LeftStuckOn == this) {
 			Vector3 delta(x, y, 0);
 			delta -= Unknown68;
 			delta.X *= 640.0f;

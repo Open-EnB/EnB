@@ -72,7 +72,7 @@ bool ResizeGadget::Action(KernelEventClass *event, float x, float y, unsigned in
 		Sticky_Acquire();
 		return(true);
 	}
-	if ((mask & RIGHTRELEASE) && Unknown_BE5F28 == this) {
+	if ((mask & RIGHTRELEASE) && RightStuckOn == this) {
 		Sticky_Release();
 		return(true);
 	}
@@ -82,10 +82,10 @@ bool ResizeGadget::Action(KernelEventClass *event, float x, float y, unsigned in
 		GrabOffset -= pos;
 		Unknown88 = true;
 		Sticky_Acquire();
-	} else if ((mask & LEFTRELEASE) && Unknown_BE5F24 == this) {
+	} else if ((mask & LEFTRELEASE) && LeftStuckOn == this) {
 		Unknown88 = false;
 		Sticky_Release();
-	} else if (!(mask & LEFTHELD) || Unknown_BE5F24 != this) {
+	} else if (!(mask & LEFTHELD) || LeftStuckOn != this) {
 		return(false);
 	}
 	float ox = Origin.X;

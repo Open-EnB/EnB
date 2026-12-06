@@ -41,7 +41,7 @@ bool CamCtlGadgetClass::Clicked_On(KernelEventClass *event, float x, float y, un
 {
 	if ((x < InnerRect.X || x >= InnerRect.X + InnerRect.Width || y < InnerRect.Y || y >= InnerRect.Y + InnerRect.Height) &&
 		(x >= OuterRect.X && x < OuterRect.X + OuterRect.Width && y >= OuterRect.Y && y < OuterRect.Y + OuterRect.Height)) {
-		if (Unknown_BE5F28 == this || Unknown_BE5F28 == NULL) {
+		if (RightStuckOn == this || RightStuckOn == NULL) {
 			if (!Inside) {
 				Sticky_Acquire();
 				Inside = true;

@@ -197,9 +197,9 @@ public:
 	InterfaceMemberClass *Interface;											// +0x00  // NAME 1: neutral (D10)
 };
 
-extern GadgetClass *Unknown_BE5F24;										// 0xBE5F24 (held by the first button: slot +0x68)  // NAME 1: neutral (D10)
-extern GadgetClass *Unknown_BE5F28;										// 0xBE5F28 (held by the second button)  // NAME 1: neutral (D10)
-inline bool GadgetClass::Is_Held() { return(Unknown_BE5F24 == this || Unknown_BE5F28 == this); }
+extern GadgetClass *LeftStuckOn;										// 0xBE5F24 (held by the first button: slot +0x68)  // NAME 2 builder (RA's StuckOn); was Unknown_BE5F24
+extern GadgetClass *RightStuckOn;										// 0xBE5F28 (held by the second button)  // NAME 2 builder (RA's StuckOn); was Unknown_BE5F28
+inline bool GadgetClass::Is_Held() { return(LeftStuckOn == this || RightStuckOn == this); }	// NAME 2 builder
 
 extern KernelEventClass Unknown_BE5EB0;	// 0xBE5EB0 (gadget.cpp's 0x65F780: the last input event)  // NAME 1 [Unknown_BE5EB0]: neutral (D10)
 extern unsigned int Unknown_BE5F34;	// 0xBE5F34 (gadget.cpp's: the event mask; slot +0x2C, the key modifiers)  // NAME 1 [Unknown_BE5F34]: neutral (D10)

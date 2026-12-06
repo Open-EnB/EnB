@@ -106,15 +106,15 @@ void ProxyGadgetClass::Set_Sticky(bool on)
 {
 	G_ASSERT(!StickySave);
 	GadgetClass *gadget = on ? (Target ? (GadgetClass *)Target : this) : NULL;
-	GadgetClass *sticky = Unknown_BE5F24;
-	Unknown_BE5F24 = gadget;
+	GadgetClass *sticky = LeftStuckOn;	// NAME 2 builder
+	LeftStuckOn = gadget;
 	StickySave = sticky;
 }
 
 
 void ProxyGadgetClass::Restore_Sticky()
 {
-	Unknown_BE5F24 = StickySave;
+	LeftStuckOn = StickySave;
 	StickySave = NULL;
 }
 

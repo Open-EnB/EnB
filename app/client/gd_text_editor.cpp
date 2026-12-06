@@ -221,7 +221,7 @@ bool TextEditorGadget::Is_Over(float x, float y)
 // @0x672120
 bool TextEditorGadget::Action(KernelEventClass *event, float x, float y, unsigned int mask)	// NAME 2 builder [event 2, mask 2, x 2, y 2]; was Unknown_2C
 {
-	if (Unknown_BE5F24 == this) {
+	if (LeftStuckOn == this) {
 		if (SliderHeld) {
 			SliderHeld = false;
 			return true;
@@ -413,7 +413,7 @@ void TextEditorGadget::Update_Lines(bool split)
 		}
 		index++;
 	}
-	if (!shown || Unknown_BE5F24 != this) {
+	if (!shown || LeftStuckOn != this) {
 		Cursor->Hide();
 	}
 }
@@ -520,7 +520,7 @@ bool TextEditorGadget::Cursor_End()
 // @0x673150
 void TextEditorGadget::Take_Focus()
 {
-	if (Unknown_BE5F24 != this && Unknown_BE5F24 == NULL) {
+	if (LeftStuckOn != this && LeftStuckOn == NULL) {
 		if ((Unknown_BE5F34 & (LEFTPRESS | LEFTHELD | LEFTRELEASE | LEFTUP)) == 0) {
 			Unknown_BE5F34 = 1;
 		}
@@ -538,7 +538,7 @@ void TextEditorGadget::Take_Focus()
 // @0x673240
 void TextEditorGadget::Drop_Focus()
 {
-	if (Unknown_BE5F24 == this) {
+	if (LeftStuckOn == this) {
 		Sticky_Release();
 		Unknown_42EE00(Unknown_A8);
 	}
@@ -547,13 +547,13 @@ void TextEditorGadget::Drop_Focus()
 // @0x673280
 bool TextEditorGadget::Has_Focus()
 {
-	return Unknown_BE5F24 == this;
+	return LeftStuckOn == this;
 }
 
 // @0x6732A0
 bool TextEditorGadget::Unknown_6732A0()
 {
-	if (Unknown_BE5F24 != this) {
+	if (LeftStuckOn != this) {
 		Unknown_BE5F34 = 1;
 		Delete();
 		Sticky_Acquire();
