@@ -1,0 +1,37 @@
+FILE = 'app/client/fontmanager.cpp'
+exec(open('../../run-2026-12-05/N4/d1_devices.py').read().split('FORMS = {')[0].replace("FILE = 'app/client/fontmanager.cpp'", ''))
+HYPOTHESIS = ("N4 d4 (signature lever: Find const): d3's fb_cit (Find over a const_iterator) sent 0x6D25D0 exact; "
+              "Find as a const member (header + body), with and without Peek_Font")
+SYMBOL = 'FontManagerClass::Get_Style'
+ADDRESS = 0x6D25D0
+H = 'app/client/fontmanager.h'
+HS = open(H, encoding='latin-1').read()
+HD = '\tManagedFontClass *Find(RenderObjClass *object);'
+HP = '\tManagedFontClass *Peek_Font(RenderObjClass *object);'
+assert HS.count(HD) == 1 and HS.count(HP) == 1
+T = 'std::hash_map<RenderObjClass *, ManagedFontClass *>'
+IT = '\t%s::iterator it = Fonts.find(object);\n' % T
+CIT = '\t%s::const_iterator it = Fonts.find(object);\n' % T
+
+FD = 'ManagedFontClass *FontManagerClass::Find(RenderObjClass *object)\n{\n' + IT
+PD = PF.split('\n')[0] + '\n{\n' + IT
+assert SRC.count(FD) == 1 and SRC.count(PD) == 1
+
+def f(x):
+    return [(FILE, a, b) for a, b in x]
+def nopf_noprag():
+    return f(nopf() + noprag())
+FCONST = [(FILE, FD, FD.replace('(RenderObjClass *object)\n', '(RenderObjClass *object) const\n').replace('::iterator', '::const_iterator')),
+          (H, HD, HD.replace(');', ') const;'))]
+FCIT = [(FILE, FD, FD.replace('::iterator', '::const_iterator'))]
+PCIT = [(FILE, PD, PD.replace('::iterator', '::const_iterator'))]
+PCONST = [(FILE, PD, PD.replace('(RenderObjClass *object)', '(RenderObjClass *object) const').replace('::iterator', '::const_iterator')),
+          (H, HP, HP.replace(');', ') const;'))]
+FORMS = {
+    'pf_cit': PCIT,
+    'pf_const': PCONST,
+    'pf_const_fconst': PCONST + FCONST,
+    'fconst_only': FCONST,
+    'nopf_fcit': FCIT + nopf_noprag(),
+    'nopf_fconst': FCONST + nopf_noprag(),
+}

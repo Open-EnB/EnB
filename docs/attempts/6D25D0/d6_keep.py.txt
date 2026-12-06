@@ -1,0 +1,15 @@
+FILE = 'app/client/fontmanager.cpp'
+exec(open('../../run-2026-12-05/N4/d4_cit.py').read().split(chr(10) + 'FORMS = {')[0])
+HYPOTHESIS = ('N4 d6: Peek_Font and Find both over a const_iterator (the twins alike), devices kept; then each dead read / '
+              'the inline_depth pragma removed again on top (do the const_iterator forms free them?)')
+SYMBOL = 'FontManagerClass::Get_Style'
+ADDRESS = 0x6D25D0
+B = PCIT + FCIT
+FORMS = {
+    'pf_cit': PCIT,
+    'pf_fcit': B,
+    'pf_fcit_nod28': B + f(nodead28()),
+    'pf_fcit_nod16': B + f(nodead16()),
+    'pf_fcit_nodepth': B + f(nodepth()),
+    'pf_fcit_noprag': B + f(noprag()),
+}

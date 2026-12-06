@@ -1,0 +1,18 @@
+FILE = 'app/client/fontmanager.cpp'
+exec(open('../../run-2026-12-05/N4/d4_cit.py').read().split(chr(10) + 'FORMS = {')[0])
+HYPOTHESIS = ('N4 d7 (regain round for the dead reads of 0x6D1600 / the inline_depth pragma): the styles table iterator '
+              'as a const_iterator (d4\'s lever), no dead reads; on top of Peek_Font / Find over const_iterator')
+SYMBOL = 'ManagedFontClass::Get_Style'
+ADDRESS = 0x6D1600
+B = PCIT + FCIT
+SI = '\tstd::hash_map<std::string, FontSys *>::iterator it;\n\tit = Styles.find(name);\n'
+assert SRC.count(SI) == 1
+SIC = SI.replace('::iterator', '::const_iterator')
+def s(x): return [(FILE, SI, x)]
+FORMS = {
+    'cit_keep': B + s(SIC),
+    'cit_nod16': B + s(SIC) + f(nodead16()),
+    'cit_init_nod16': B + s('\tstd::hash_map<std::string, FontSys *>::const_iterator it = Styles.find(name);\n\n') + f(nodead16()),
+    'cit_nod16_nodepth': B + s(SIC) + f(nodead16()) + f(nodepth()),
+    'cit_keep_nodepth': B + s(SIC) + f(nodepth()),
+}

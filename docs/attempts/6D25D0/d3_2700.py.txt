@@ -1,0 +1,40 @@
+FILE = 'app/client/fontmanager.cpp'
+exec(open('../../run-2026-12-05/N4/d1_devices.py').read().split('FORMS = {')[0].replace("FILE = 'app/client/fontmanager.cpp'", ''))
+HYPOTHESIS = ('N4 d3 (D302 (d), Peek_Font layer gone): real forms that leave Find out of line in 0x6D2700 only: '
+              "Find's body forms (its inline cost) and 0x6D2700's own expression forms; no dead code")
+SYMBOL = 'FontManagerClass::Unknown_6D2700'
+ADDRESS = 0x6D2700
+
+FB = ('\tstd::hash_map<RenderObjClass *, ManagedFontClass *>::iterator it = Fonts.find(object);\n'
+      '\tif (it == Fonts.end()) return NULL;\n\treturn it->second;\n}\n#pragma auto_inline(on)')
+assert SRC.count(FB) == 1
+def fb(body):
+    assert body.count('\n') == 2
+    return [(FB, body + '\n}\n#pragma auto_inline(on)')]
+# noprag() blanks the pragma lines, so apply the body edit first
+B = nopf()
+def F(*e):
+    out = []
+    for x in e:
+        out += x
+    return out + B + noprag()
+
+S1 = '\t\tstyle = Create_Peek(font->Get_Style(name));\n'
+S2 = '\tif (style) {\n\t\treturn style;'
+S3 = '\tRenderObjClass *key = object.Peek();\n\tManagedFontClass *font = Find(key);\n'
+for s in (S1, S2, S3): assert SRC.count(s) == 1, s
+T = 'std::hash_map<RenderObjClass *, ManagedFontClass *>'
+FORMS = {
+    'nopf': F(),
+    'fb_ne': F(fb('\t%s::iterator it = Fonts.find(object);\n\tif (it != Fonts.end()) return it->second;\n\treturn NULL;' % T)),
+    'fb_tern': F(fb('\t%s::iterator it = Fonts.find(object);\n\treturn it != Fonts.end() ? it->second : NULL;\n' % T)),
+    'fb_tern_eq': F(fb('\t%s::iterator it = Fonts.find(object);\n\treturn it == Fonts.end() ? NULL : it->second;\n' % T)),
+    'fb_cit': F(fb('\t%s::const_iterator it = Fonts.find(object);\n\tif (it == Fonts.end()) return NULL;\n\treturn it->second;' % T)),
+    'fb_local': F(fb('\tManagedFontClass *font = NULL; %s::iterator it = Fonts.find(object);\n\tif (it != Fonts.end()) font = it->second;\n\treturn font;' % T)),
+    'fb_else': F(fb('\t%s::iterator it = Fonts.find(object);\n\tif (it == Fonts.end()) return NULL; else return it->second;\n' % T)),
+    'fb_decl': F(fb('\t%s::iterator it;\n\tit = Fonts.find(object); if (it == Fonts.end()) return NULL;\n\treturn it->second;' % T)),
+    's_str': F([(S1, '\t\tstyle = Create_Peek(font->Get_Style(std::string(name)));\n')]),
+    's_peek': F([(S2, '\tif (style.Peek()) {\n\t\treturn style;')]),
+    's_nn': F([(S2, '\tif (style != NULL) {\n\t\treturn style;')]),
+    's_key2': F([(S3, '\tManagedFontClass *font = Find(object.Peek());\n\n')]),
+}
