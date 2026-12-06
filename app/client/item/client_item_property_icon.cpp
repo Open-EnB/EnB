@@ -50,7 +50,7 @@ std::string ClientItemPropertyIconClass::Get_Tooltip()
 
 void ClientItemPropertyIconClass::Accept(ClientItemPropertyVisitorClass *visitor)
 {
-	visitor->Unknown_18(this);
+	visitor->Visit(this);
 }
 
 /*

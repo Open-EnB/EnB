@@ -26,7 +26,7 @@ std::string ClientItemPropertyNameClass::Get_Tooltip()
 
 void ClientItemPropertyNameClass::Accept(ClientItemPropertyVisitorClass *visitor)
 {
-	visitor->Unknown_1C(this);
+	visitor->Visit(this);
 }
 
 /*

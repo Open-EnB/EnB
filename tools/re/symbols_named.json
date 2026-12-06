@@ -1215,59 +1215,51 @@
  },
  {
   "address": "0x5379B0",
-  "symbol": "?Unknown_14@UIItemExaminationPropertyRouterClass@@UAEXPAVClientItemPropertyUnknown529810Class@@@Z",
-  "evidence": "the visitor slot retyped to the item property class the client passes (IP2, run 2026-11-08d: the property files 0x529810-0x52A82F, their Accept slots)",
-  "kind": "function",
-  "replaces": "?Unknown_14@UIItemExaminationPropertyRouterClass@@UAEXPAX@Z"
+  "symbol": "?Visit@UIItemExaminationPropertyRouterClass@@UAEXPAVClientItemPropertyCategoryClass@@@Z",
+  "evidence": "the visitor's slots are overloads of one name: VC6 gives overloaded virtuals the reverse of their declaration order, and the client emits 0x68C4A0-0x68C580, 0x530390-0x530490 in the reverse of the slots; FN, 2026-12-06; earlier: the visitor slot retyped to the item property class the client passes (IP2, run 2026-11-08d: the property files 0x529810-0x52A82F, their Accept slots); earlier: agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was UIItemExaminationPropertyRouterClass::Unknown_14",
+  "replaces": "?Unknown_14@UIItemExaminationPropertyRouterClass@@UAEXPAVClientItemPropertyCategoryClass@@@Z"
  },
  {
   "address": "0x537990",
-  "symbol": "?Unknown_1C@UIItemExaminationPropertyRouterClass@@UAEXPAVClientItemPropertyNameClass@@@Z",
-  "evidence": "the visitor slot retyped to the item property class the client passes (IP2, run 2026-11-08d: the property files 0x529810-0x52A82F, their Accept slots)",
-  "kind": "function",
-  "replaces": "?Unknown_1C@UIItemExaminationPropertyRouterClass@@UAEXPAVUIItemExaminationTitleNameClass@@@Z"
+  "symbol": "?Visit@UIItemExaminationPropertyRouterClass@@UAEXPAVClientItemPropertyNameClass@@@Z",
+  "evidence": "the visitor's slots are overloads of one name: VC6 gives overloaded virtuals the reverse of their declaration order, and the client emits 0x68C4A0-0x68C580, 0x530390-0x530490 in the reverse of the slots; FN, 2026-12-06; earlier: the visitor slot retyped to the item property class the client passes (IP2, run 2026-11-08d: the property files 0x529810-0x52A82F, their Accept slots)",
+  "replaces": "?Unknown_1C@UIItemExaminationPropertyRouterClass@@UAEXPAVClientItemPropertyNameClass@@@Z"
  },
  {
   "address": "0x5379D0",
-  "symbol": "?Unknown_18@UIItemExaminationPropertyRouterClass@@UAEXPAVClientItemPropertyIconClass@@@Z",
-  "evidence": "the visitor slot retyped to the item property class the client passes (IP2, run 2026-11-08d: the property files 0x529810-0x52A82F, their Accept slots)",
-  "kind": "function",
-  "replaces": "?Unknown_18@UIItemExaminationPropertyRouterClass@@UAEXPAUUIItemExaminationTitleIconStruct@@@Z"
+  "symbol": "?Visit@UIItemExaminationPropertyRouterClass@@UAEXPAVClientItemPropertyIconClass@@@Z",
+  "evidence": "the visitor's slots are overloads of one name: VC6 gives overloaded virtuals the reverse of their declaration order, and the client emits 0x68C4A0-0x68C580, 0x530390-0x530490 in the reverse of the slots; FN, 2026-12-06; earlier: the visitor slot retyped to the item property class the client passes (IP2, run 2026-11-08d: the property files 0x529810-0x52A82F, their Accept slots)",
+  "replaces": "?Unknown_18@UIItemExaminationPropertyRouterClass@@UAEXPAVClientItemPropertyIconClass@@@Z"
  },
  {
   "address": "0x537A10",
-  "symbol": "?Unknown_0C@UIItemExaminationPropertyRouterClass@@UAEXPAVClientItemPropertyDescriptionClass@@@Z",
-  "evidence": "the visitor slot retyped to the item property class the client passes (IP2, run 2026-11-08d: the property files 0x529810-0x52A82F, their Accept slots)",
-  "kind": "function",
-  "replaces": "?Unknown_0C@UIItemExaminationPropertyRouterClass@@UAEXPAUUIItemExaminationDescriptionPropertyStruct@@@Z"
+  "symbol": "?Visit@UIItemExaminationPropertyRouterClass@@UAEXPAVClientItemPropertyDescriptionClass@@@Z",
+  "evidence": "the visitor's slots are overloads of one name: VC6 gives overloaded virtuals the reverse of their declaration order, and the client emits 0x68C4A0-0x68C580, 0x530390-0x530490 in the reverse of the slots; FN, 2026-12-06; earlier: the visitor slot retyped to the item property class the client passes (IP2, run 2026-11-08d: the property files 0x529810-0x52A82F, their Accept slots); earlier: agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was UIItemExaminationPropertyRouterClass::Unknown_0C",
+  "replaces": "?Visit_Description@UIItemExaminationPropertyRouterClass@@UAEXPAVClientItemPropertyDescriptionClass@@@Z"
  },
  {
   "address": "0x68C4C0",
-  "symbol": "?Unknown_1C@Unknown68C5D0Class@@UAEXPAVClientItemPropertyNameClass@@@Z",
-  "evidence": "the visitor slot retyped to the item property class the client passes (IP2, run 2026-11-08d: the property files 0x529810-0x52A82F, their Accept slots)",
-  "kind": "function",
-  "replaces": "?Unknown_1C@Unknown68C5D0Class@@UAEXPAVUIItemExaminationTitleNameClass@@@Z"
+  "symbol": "?Visit@ItemPropertyVisitorBaseClass@@UAEXPAVClientItemPropertyNameClass@@@Z",
+  "evidence": "the visitor's slots are overloads of one name: VC6 gives overloaded virtuals the reverse of their declaration order, and the client emits 0x68C4A0-0x68C580, 0x530390-0x530490 in the reverse of the slots; FN, 2026-12-06; earlier: the visitor slot retyped to the item property class the client passes (IP2, run 2026-11-08d: the property files 0x529810-0x52A82F, their Accept slots); earlier: agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was Unknown68C5D0Class::Unknown_1C",
+  "replaces": "?Unknown_1C@ItemPropertyVisitorBaseClass@@UAEXPAVClientItemPropertyNameClass@@@Z"
  },
  {
   "address": "0x68C4E0",
-  "symbol": "?Unknown_18@Unknown68C5D0Class@@UAEXPAVClientItemPropertyIconClass@@@Z",
-  "evidence": "the visitor slot retyped to the item property class the client passes (IP2, run 2026-11-08d: the property files 0x529810-0x52A82F, their Accept slots)",
-  "kind": "function",
-  "replaces": "?Unknown_18@Unknown68C5D0Class@@UAEXPAUUIItemExaminationTitleIconStruct@@@Z"
+  "symbol": "?Visit@ItemPropertyVisitorBaseClass@@UAEXPAVClientItemPropertyIconClass@@@Z",
+  "evidence": "the visitor's slots are overloads of one name: VC6 gives overloaded virtuals the reverse of their declaration order, and the client emits 0x68C4A0-0x68C580, 0x530390-0x530490 in the reverse of the slots; FN, 2026-12-06; earlier: the visitor slot retyped to the item property class the client passes (IP2, run 2026-11-08d: the property files 0x529810-0x52A82F, their Accept slots); earlier: agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was Unknown68C5D0Class::Unknown_18",
+  "replaces": "?Unknown_18@ItemPropertyVisitorBaseClass@@UAEXPAVClientItemPropertyIconClass@@@Z"
  },
  {
   "address": "0x68C500",
-  "symbol": "?Unknown_14@Unknown68C5D0Class@@UAEXPAVClientItemPropertyUnknown529810Class@@@Z",
-  "evidence": "the visitor slot retyped to the item property class the client passes (IP2, run 2026-11-08d: the property files 0x529810-0x52A82F, their Accept slots)",
-  "kind": "function",
-  "replaces": "?Unknown_14@Unknown68C5D0Class@@UAEXPAX@Z"
+  "symbol": "?Visit@ItemPropertyVisitorBaseClass@@UAEXPAVClientItemPropertyCategoryClass@@@Z",
+  "evidence": "the visitor's slots are overloads of one name: VC6 gives overloaded virtuals the reverse of their declaration order, and the client emits 0x68C4A0-0x68C580, 0x530390-0x530490 in the reverse of the slots; FN, 2026-12-06; earlier: the visitor slot retyped to the item property class the client passes (IP2, run 2026-11-08d: the property files 0x529810-0x52A82F, their Accept slots); earlier: agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was Unknown68C5D0Class::Unknown_14; earlier: agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was ItemPropertyVisitorBaseClass::Unknown_14",
+  "replaces": "?Unknown_14@ItemPropertyVisitorBaseClass@@UAEXPAVClientItemPropertyCategoryClass@@@Z"
  },
  {
   "address": "0x68C540",
-  "symbol": "?Unknown_0C@Unknown68C5D0Class@@UAEXPAVClientItemPropertyDescriptionClass@@@Z",
-  "evidence": "the visitor slot retyped to the item property class the client passes (IP2, run 2026-11-08d: the property files 0x529810-0x52A82F, their Accept slots)",
-  "kind": "function",
-  "replaces": "?Unknown_0C@Unknown68C5D0Class@@UAEXPAUUIItemExaminationDescriptionPropertyStruct@@@Z"
+  "symbol": "?Visit@ItemPropertyVisitorBaseClass@@UAEXPAVClientItemPropertyDescriptionClass@@@Z",
+  "evidence": "the visitor's slots are overloads of one name: VC6 gives overloaded virtuals the reverse of their declaration order, and the client emits 0x68C4A0-0x68C580, 0x530390-0x530490 in the reverse of the slots; FN, 2026-12-06; earlier: the visitor slot retyped to the item property class the client passes (IP2, run 2026-11-08d: the property files 0x529810-0x52A82F, their Accept slots); earlier: agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was Unknown68C5D0Class::Unknown_0C",
+  "replaces": "?Unknown_0C@ItemPropertyVisitorBaseClass@@UAEXPAVClientItemPropertyDescriptionClass@@@Z"
  },
  {
   "address": "0x549760",
@@ -1319,9 +1311,9 @@
  },
  {
   "address": "0x5379F0",
-  "symbol": "?Unknown_10@UIItemExaminationPropertyRouterClass@@UAEXPAVClientItemPropertyTypeClass@@@Z",
-  "evidence": "X1 2026-11-11: the title subtitles stand-in is client_item_property_type.cpp's class (table 0xAEE14C, Accept 0x5302F0 calls the visitor's +0x10 with it); renamed from UIItemExaminationTitleSubtitlesClass",
-  "replaces": "?Unknown_10@UIItemExaminationPropertyRouterClass@@UAEXPAVUIItemExaminationTitleSubtitlesClass@@@Z"
+  "symbol": "?Visit@UIItemExaminationPropertyRouterClass@@UAEXPAVClientItemPropertyTypeClass@@@Z",
+  "evidence": "the visitor's slots are overloads of one name: VC6 gives overloaded virtuals the reverse of their declaration order, and the client emits 0x68C4A0-0x68C580, 0x530390-0x530490 in the reverse of the slots; FN, 2026-12-06; earlier: X1 2026-11-11: the title subtitles stand-in is client_item_property_type.cpp's class (table 0xAEE14C, Accept 0x5302F0 calls the visitor's +0x10 with it); renamed from UIItemExaminationTitleSubtitlesClass",
+  "replaces": "?Unknown_10@UIItemExaminationPropertyRouterClass@@UAEXPAVClientItemPropertyTypeClass@@@Z"
  },
  {
   "address": "0x53A2F0",
@@ -1331,9 +1323,9 @@
  },
  {
   "address": "0x68C520",
-  "symbol": "?Unknown_10@Unknown68C5D0Class@@UAEXPAVClientItemPropertyTypeClass@@@Z",
-  "evidence": "X1 2026-11-11: the title subtitles stand-in is client_item_property_type.cpp's class (table 0xAEE14C, Accept 0x5302F0 calls the visitor's +0x10 with it); renamed from UIItemExaminationTitleSubtitlesClass",
-  "replaces": "?Unknown_10@Unknown68C5D0Class@@UAEXPAVUIItemExaminationTitleSubtitlesClass@@@Z"
+  "symbol": "?Visit@ItemPropertyVisitorBaseClass@@UAEXPAVClientItemPropertyTypeClass@@@Z",
+  "evidence": "the visitor's slots are overloads of one name: VC6 gives overloaded virtuals the reverse of their declaration order, and the client emits 0x68C4A0-0x68C580, 0x530390-0x530490 in the reverse of the slots; FN, 2026-12-06; earlier: X1 2026-11-11: the title subtitles stand-in is client_item_property_type.cpp's class (table 0xAEE14C, Accept 0x5302F0 calls the visitor's +0x10 with it); renamed from UIItemExaminationTitleSubtitlesClass; earlier: agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was Unknown68C5D0Class::Unknown_10",
+  "replaces": "?Unknown_10@ItemPropertyVisitorBaseClass@@UAEXPAVClientItemPropertyTypeClass@@@Z"
  },
  {
   "address": "0x6BE8F0",
@@ -15602,57 +15594,27 @@
  },
  {
   "address": "0x68C4A0",
-  "symbol": "?Unknown_20@ItemPropertyVisitorBaseClass@@UAEXPAX@Z",
-  "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was Unknown68C5D0Class::Unknown_20",
-  "replaces": "?Unknown_20@Unknown68C5D0Class@@UAEXPAX@Z"
- },
- {
-  "address": "0x68C4C0",
-  "symbol": "?Unknown_1C@ItemPropertyVisitorBaseClass@@UAEXPAVClientItemPropertyNameClass@@@Z",
-  "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was Unknown68C5D0Class::Unknown_1C",
-  "replaces": "?Unknown_1C@Unknown68C5D0Class@@UAEXPAVClientItemPropertyNameClass@@@Z"
- },
- {
-  "address": "0x68C4E0",
-  "symbol": "?Unknown_18@ItemPropertyVisitorBaseClass@@UAEXPAVClientItemPropertyIconClass@@@Z",
-  "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was Unknown68C5D0Class::Unknown_18",
-  "replaces": "?Unknown_18@Unknown68C5D0Class@@UAEXPAVClientItemPropertyIconClass@@@Z"
- },
- {
-  "address": "0x68C500",
-  "symbol": "?Unknown_14@ItemPropertyVisitorBaseClass@@UAEXPAVClientItemPropertyUnknown529810Class@@@Z",
-  "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was Unknown68C5D0Class::Unknown_14",
-  "replaces": "?Unknown_14@Unknown68C5D0Class@@UAEXPAVClientItemPropertyUnknown529810Class@@@Z"
- },
- {
-  "address": "0x68C520",
-  "symbol": "?Unknown_10@ItemPropertyVisitorBaseClass@@UAEXPAVClientItemPropertyTypeClass@@@Z",
-  "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was Unknown68C5D0Class::Unknown_10",
-  "replaces": "?Unknown_10@Unknown68C5D0Class@@UAEXPAVClientItemPropertyTypeClass@@@Z"
- },
- {
-  "address": "0x68C540",
-  "symbol": "?Unknown_0C@ItemPropertyVisitorBaseClass@@UAEXPAVClientItemPropertyDescriptionClass@@@Z",
-  "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was Unknown68C5D0Class::Unknown_0C",
-  "replaces": "?Unknown_0C@Unknown68C5D0Class@@UAEXPAVClientItemPropertyDescriptionClass@@@Z"
+  "symbol": "?Visit@ItemPropertyVisitorBaseClass@@UAEXPAVClientItemPropertyClass@@@Z",
+  "evidence": "the visitor's slots are overloads of one name: VC6 gives overloaded virtuals the reverse of their declaration order, and the client emits 0x68C4A0-0x68C580, 0x530390-0x530490 in the reverse of the slots; FN, 2026-12-06; earlier: agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was Unknown68C5D0Class::Unknown_20",
+  "replaces": "?Unknown_20@ItemPropertyVisitorBaseClass@@UAEXPAX@Z"
  },
  {
   "address": "0x68C560",
-  "symbol": "?Unknown_08@ItemPropertyVisitorBaseClass@@UAEXPAVClientItemPropertyAttributeClass@@@Z",
-  "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was Unknown68C5D0Class::Unknown_08",
-  "replaces": "?Unknown_08@Unknown68C5D0Class@@UAEXPAVClientItemPropertyAttributeClass@@@Z"
+  "symbol": "?Visit@ItemPropertyVisitorBaseClass@@UAEXPAVClientItemPropertyAttributeClass@@@Z",
+  "evidence": "the visitor's slots are overloads of one name: VC6 gives overloaded virtuals the reverse of their declaration order, and the client emits 0x68C4A0-0x68C580, 0x530390-0x530490 in the reverse of the slots; FN, 2026-12-06; earlier: agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was Unknown68C5D0Class::Unknown_08",
+  "replaces": "?Unknown_08@ItemPropertyVisitorBaseClass@@UAEXPAVClientItemPropertyAttributeClass@@@Z"
  },
  {
   "address": "0x68C580",
-  "symbol": "?Unknown_00@ItemPropertyVisitorBaseClass@@UAEXPAVClientItemPropertyOptionClass@@@Z",
-  "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was Unknown68C5D0Class::Unknown_00",
-  "replaces": "?Unknown_00@Unknown68C5D0Class@@UAEXPAVClientItemPropertyOptionClass@@@Z"
+  "symbol": "?Visit@ItemPropertyVisitorBaseClass@@UAEXPAVClientItemPropertyOptionClass@@@Z",
+  "evidence": "the visitor's slots are overloads of one name: VC6 gives overloaded virtuals the reverse of their declaration order, and the client emits 0x68C4A0-0x68C580, 0x530390-0x530490 in the reverse of the slots; FN, 2026-12-06; earlier: agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was Unknown68C5D0Class::Unknown_00",
+  "replaces": "?Unknown_00@ItemPropertyVisitorBaseClass@@UAEXPAVClientItemPropertyOptionClass@@@Z"
  },
  {
   "address": "0x68C5D0",
-  "symbol": "?Unknown_04@ItemPropertyVisitorBaseClass@@UAEXPAVClientItemSpecialProperty@@@Z",
-  "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was Unknown68C5D0Class::Unknown_04",
-  "replaces": "?Unknown_04@Unknown68C5D0Class@@UAEXPAVClientItemSpecialProperty@@@Z"
+  "symbol": "?Visit@ItemPropertyVisitorBaseClass@@UAEXPAVClientItemSpecialProperty@@@Z",
+  "evidence": "the visitor's slots are overloads of one name: VC6 gives overloaded virtuals the reverse of their declaration order, and the client emits 0x68C4A0-0x68C580, 0x530390-0x530490 in the reverse of the slots; FN, 2026-12-06; earlier: agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was Unknown68C5D0Class::Unknown_04",
+  "replaces": "?Unknown_04@ItemPropertyVisitorBaseClass@@UAEXPAVClientItemSpecialProperty@@@Z"
  },
  {
   "address": "0x68EB10",
@@ -17913,24 +17875,6 @@
   "symbol": "?Clear@TagSet@@QAEXXZ",
   "evidence": "thunk order (FS, run 2026-12-04): the class name lands in its slots (probable, FS hits.tsv)",
   "replaces": "?Clear@HtmlAttributeClass@@QAEXXZ"
- },
- {
-  "address": "0x5379B0",
-  "symbol": "?Unknown_14@UIItemExaminationPropertyRouterClass@@UAEXPAVClientItemPropertyCategoryClass@@@Z",
-  "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was UIItemExaminationPropertyRouterClass::Unknown_14",
-  "replaces": "?Unknown_14@UIItemExaminationPropertyRouterClass@@UAEXPAVClientItemPropertyUnknown529810Class@@@Z"
- },
- {
-  "address": "0x537A10",
-  "symbol": "?Visit_Description@UIItemExaminationPropertyRouterClass@@UAEXPAVClientItemPropertyDescriptionClass@@@Z",
-  "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was UIItemExaminationPropertyRouterClass::Unknown_0C",
-  "replaces": "?Unknown_0C@UIItemExaminationPropertyRouterClass@@UAEXPAVClientItemPropertyDescriptionClass@@@Z"
- },
- {
-  "address": "0x68C500",
-  "symbol": "?Unknown_14@ItemPropertyVisitorBaseClass@@UAEXPAVClientItemPropertyCategoryClass@@@Z",
-  "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was ItemPropertyVisitorBaseClass::Unknown_14",
-  "replaces": "?Unknown_14@ItemPropertyVisitorBaseClass@@UAEXPAVClientItemPropertyUnknown529810Class@@@Z"
  },
  {
   "address": "0x429A20",
@@ -37448,5 +37392,89 @@
   "evidence": "the template instance became a plain class (ui_inv.obj emits its members before Add 0x59F060), FN, 2026-12-06",
   "replaces": "??_7?$UIInvStripOfClass@VRenderObjClass@@@@6BUnknownGadgetBase00Class@@@",
   "kind": "vtable"
+ },
+ {
+  "address": "0x530390",
+  "symbol": "?Visit@ClientItemPropertyVisitorClass@@UAEXPAVClientItemPropertyClass@@@Z",
+  "evidence": "the visitor's slots are overloads of one name: VC6 gives overloaded virtuals the reverse of their declaration order, and the client emits 0x68C4A0-0x68C580, 0x530390-0x530490 in the reverse of the slots; FN, 2026-12-06",
+  "replaces": "?Unknown_20@ClientItemPropertyVisitorClass@@UAEXPAX@Z"
+ },
+ {
+  "address": "0x5303B0",
+  "symbol": "?Visit@ClientItemPropertyVisitorClass@@UAEXPAVClientItemPropertyNameClass@@@Z",
+  "evidence": "the visitor's slots are overloads of one name: VC6 gives overloaded virtuals the reverse of their declaration order, and the client emits 0x68C4A0-0x68C580, 0x530390-0x530490 in the reverse of the slots; FN, 2026-12-06",
+  "replaces": "?Unknown_1C@ClientItemPropertyVisitorClass@@UAEXPAVClientItemPropertyNameClass@@@Z"
+ },
+ {
+  "address": "0x5303D0",
+  "symbol": "?Visit@ClientItemPropertyVisitorClass@@UAEXPAVClientItemPropertyIconClass@@@Z",
+  "evidence": "the visitor's slots are overloads of one name: VC6 gives overloaded virtuals the reverse of their declaration order, and the client emits 0x68C4A0-0x68C580, 0x530390-0x530490 in the reverse of the slots; FN, 2026-12-06",
+  "replaces": "?Unknown_18@ClientItemPropertyVisitorClass@@UAEXPAVClientItemPropertyIconClass@@@Z"
+ },
+ {
+  "address": "0x5303F0",
+  "symbol": "?Visit@ClientItemPropertyVisitorClass@@UAEXPAVClientItemPropertyCategoryClass@@@Z",
+  "evidence": "the visitor's slots are overloads of one name: VC6 gives overloaded virtuals the reverse of their declaration order, and the client emits 0x68C4A0-0x68C580, 0x530390-0x530490 in the reverse of the slots; FN, 2026-12-06",
+  "replaces": "?Unknown_14@ClientItemPropertyVisitorClass@@UAEXPAVClientItemPropertyCategoryClass@@@Z"
+ },
+ {
+  "address": "0x530410",
+  "symbol": "?Visit@ClientItemPropertyVisitorClass@@UAEXPAVClientItemPropertyTypeClass@@@Z",
+  "evidence": "the visitor's slots are overloads of one name: VC6 gives overloaded virtuals the reverse of their declaration order, and the client emits 0x68C4A0-0x68C580, 0x530390-0x530490 in the reverse of the slots; FN, 2026-12-06",
+  "replaces": "?Unknown_10@ClientItemPropertyVisitorClass@@UAEXPAVClientItemPropertyTypeClass@@@Z"
+ },
+ {
+  "address": "0x530430",
+  "symbol": "?Visit@ClientItemPropertyVisitorClass@@UAEXPAVClientItemPropertyDescriptionClass@@@Z",
+  "evidence": "the visitor's slots are overloads of one name: VC6 gives overloaded virtuals the reverse of their declaration order, and the client emits 0x68C4A0-0x68C580, 0x530390-0x530490 in the reverse of the slots; FN, 2026-12-06",
+  "replaces": "?Visit_Description@ClientItemPropertyVisitorClass@@UAEXPAVClientItemPropertyDescriptionClass@@@Z"
+ },
+ {
+  "address": "0x530450",
+  "symbol": "?Visit@ClientItemPropertyVisitorClass@@UAEXPAVClientItemPropertyAttributeClass@@@Z",
+  "evidence": "the visitor's slots are overloads of one name: VC6 gives overloaded virtuals the reverse of their declaration order, and the client emits 0x68C4A0-0x68C580, 0x530390-0x530490 in the reverse of the slots; FN, 2026-12-06",
+  "replaces": "?Unknown_08@ClientItemPropertyVisitorClass@@UAEXPAVClientItemPropertyAttributeClass@@@Z"
+ },
+ {
+  "address": "0x530470",
+  "symbol": "?Visit@ClientItemPropertyVisitorClass@@UAEXPAVClientItemSpecialProperty@@@Z",
+  "evidence": "the visitor's slots are overloads of one name: VC6 gives overloaded virtuals the reverse of their declaration order, and the client emits 0x68C4A0-0x68C580, 0x530390-0x530490 in the reverse of the slots; FN, 2026-12-06",
+  "replaces": "?Unknown_04@ClientItemPropertyVisitorClass@@UAEXPAVClientItemSpecialProperty@@@Z"
+ },
+ {
+  "address": "0x530490",
+  "symbol": "?Visit@ClientItemPropertyVisitorClass@@UAEXPAVClientItemPropertyOptionClass@@@Z",
+  "evidence": "the visitor's slots are overloads of one name: VC6 gives overloaded virtuals the reverse of their declaration order, and the client emits 0x68C4A0-0x68C580, 0x530390-0x530490 in the reverse of the slots; FN, 2026-12-06",
+  "replaces": "?Unknown_00@ClientItemPropertyVisitorClass@@UAEXPAVClientItemPropertyOptionClass@@@Z"
+ },
+ {
+  "address": "0x537960",
+  "symbol": "?Visit@UIItemExaminationPropertyRouterClass@@UAEXPAVClientItemPropertyClass@@@Z",
+  "evidence": "the visitor's slots are overloads of one name: VC6 gives overloaded virtuals the reverse of their declaration order, and the client emits 0x68C4A0-0x68C580, 0x530390-0x530490 in the reverse of the slots; FN, 2026-12-06",
+  "replaces": "?Unknown_20@UIItemExaminationPropertyRouterClass@@UAEXPAX@Z"
+ },
+ {
+  "address": "0x537A40",
+  "symbol": "?Visit@UIItemExaminationPropertyRouterClass@@UAEXPAVClientItemPropertyAttributeClass@@@Z",
+  "evidence": "the visitor's slots are overloads of one name: VC6 gives overloaded virtuals the reverse of their declaration order, and the client emits 0x68C4A0-0x68C580, 0x530390-0x530490 in the reverse of the slots; FN, 2026-12-06",
+  "replaces": "?Unknown_08@UIItemExaminationPropertyRouterClass@@UAEXPAVClientItemPropertyAttributeClass@@@Z"
+ },
+ {
+  "address": "0x537A60",
+  "symbol": "?Visit@UIItemExaminationPropertyRouterClass@@UAEXPAVClientItemSpecialProperty@@@Z",
+  "evidence": "the visitor's slots are overloads of one name: VC6 gives overloaded virtuals the reverse of their declaration order, and the client emits 0x68C4A0-0x68C580, 0x530390-0x530490 in the reverse of the slots; FN, 2026-12-06",
+  "replaces": "?Unknown_04@UIItemExaminationPropertyRouterClass@@UAEXPAVClientItemSpecialProperty@@@Z"
+ },
+ {
+  "address": "0x537A80",
+  "symbol": "?Visit@UIItemExaminationPropertyRouterClass@@UAEXPAVClientItemPropertyOptionClass@@@Z",
+  "evidence": "the visitor's slots are overloads of one name: VC6 gives overloaded virtuals the reverse of their declaration order, and the client emits 0x68C4A0-0x68C580, 0x530390-0x530490 in the reverse of the slots; FN, 2026-12-06",
+  "replaces": "?Unknown_00@UIItemExaminationPropertyRouterClass@@UAEXPAVClientItemPropertyOptionClass@@@Z"
+ },
+ {
+  "address": "0x68C680",
+  "symbol": "?Visit@Unknown68C5A0Class@@UAEXPAVClientItemSpecialProperty@@@Z",
+  "evidence": "the visitor's slots are overloads of one name: VC6 gives overloaded virtuals the reverse of their declaration order, and the client emits 0x68C4A0-0x68C580, 0x530390-0x530490 in the reverse of the slots; FN, 2026-12-06",
+  "replaces": "?Unknown_04@Unknown68C5A0Class@@UAEXPAVClientItemSpecialProperty@@@Z"
  }
 ]

@@ -39,15 +39,15 @@ public:
 class ClientItemPropertyVisitorClass  // NAME 1: neutral (D10)
 {
 public:
-	virtual void Unknown_00(ClientItemPropertyOptionClass *property);						// +0x00 (0x530490)  // NAME 1: neutral (D10); NAME 1 [property]: neutral
-	virtual void Unknown_04(ClientItemSpecialProperty *property);				// +0x04 (0x530470)  // NAME 1 neutral [property 2]: neutral (D10)
-	virtual void Unknown_08(ClientItemPropertyAttributeClass *property);					// +0x08 (0x530450)  // NAME 1: neutral (D10)
-	virtual void Visit_Description(ClientItemPropertyDescriptionClass *property);				// +0x0C (0x530430)  // NAME 3 agree qwen+sonnet; was Unknown_0C: neutral (D10)
-	virtual void Unknown_10(ClientItemPropertyTypeClass *property);				// +0x10 (0x530410)  // NAME 1: neutral (D10)
-	virtual void Unknown_14(ClientItemPropertyCategoryClass *property);				// +0x14 (0x5303F0)  // NAME 1: neutral (D10)
-	virtual void Unknown_18(ClientItemPropertyIconClass *property);					// +0x18 (0x5303D0)  // NAME 1: neutral (D10)
-	virtual void Unknown_1C(ClientItemPropertyNameClass *property);						// +0x1C (0x5303B0)  // NAME 1: neutral (D10)
-	virtual void Unknown_20(void *property);												// +0x20 (0x530390)  // NAME 1: neutral (D10)
+	virtual void Visit(ClientItemPropertyClass *property);		// +0x20 (0x530390)  // NAME 2 builder [property 2]: an overload (the client emits the empty bodies in the reverse of their slots); was Unknown_20
+	virtual void Visit(ClientItemPropertyNameClass *property);		// +0x1C (0x5303B0)  // NAME 2 builder [property 2]: an overload (the client emits the empty bodies in the reverse of their slots); was Unknown_1C
+	virtual void Visit(ClientItemPropertyIconClass *property);		// +0x18 (0x5303D0)  // NAME 2 builder [property 2]: an overload (the client emits the empty bodies in the reverse of their slots); was Unknown_18
+	virtual void Visit(ClientItemPropertyCategoryClass *property);		// +0x14 (0x5303F0)  // NAME 2 builder [property 2]: an overload (the client emits the empty bodies in the reverse of their slots); was Unknown_14
+	virtual void Visit(ClientItemPropertyTypeClass *property);		// +0x10 (0x530410)  // NAME 2 builder [property 2]: an overload (the client emits the empty bodies in the reverse of their slots); was Unknown_10
+	virtual void Visit(ClientItemPropertyDescriptionClass *property);		// +0x0C (0x530430)  // NAME 2 builder [property 2]: an overload (the client emits the empty bodies in the reverse of their slots); was Visit_Description (3 agree qwen+sonnet)
+	virtual void Visit(ClientItemPropertyAttributeClass *property);		// +0x08 (0x530450)  // NAME 2 builder [property 2]: an overload (the client emits the empty bodies in the reverse of their slots); was Unknown_08
+	virtual void Visit(ClientItemSpecialProperty *property);		// +0x04 (0x530470)  // NAME 2 builder [property 2]: an overload (the client emits the empty bodies in the reverse of their slots); was Unknown_04
+	virtual void Visit(ClientItemPropertyOptionClass *property);		// +0x00 (0x530490)  // NAME 2 builder [property 2]: an overload (the client emits the empty bodies in the reverse of their slots); was Unknown_00
 };
 
 // The router's own side (+0x00)
@@ -65,15 +65,15 @@ public:
 	virtual ~UIItemExaminationPropertyRouterClass();										// +0x08 0x5378C0 (deleting 0x537880)
 	virtual void Clear();																	// 0x5378E0 (the title and description cleared)
 	virtual void Route(const RefCountPtr<const ClientItemPropertyClass> &property);				// 0x537910
-	virtual void Unknown_00(ClientItemPropertyOptionClass *property);						// 0x537A80 (the options panel)  // NAME 1: neutral (D10)
-	virtual void Unknown_04(ClientItemSpecialProperty *property);				// 0x537A60 (the specials panel)  // NAME 1 neutral [property 2]: neutral (D10)
-	virtual void Unknown_08(ClientItemPropertyAttributeClass *property);					// 0x537A40 (the attributes panel)  // NAME 1: neutral (D10)
-	virtual void Visit_Description(ClientItemPropertyDescriptionClass *property);				// 0x537A10 (the description)  // NAME 3 agree qwen+sonnet; was Unknown_0C: neutral (D10)
-	virtual void Unknown_10(ClientItemPropertyTypeClass *property);				// 0x5379F0 (the title's subtitles)  // NAME 1: neutral (D10)
-	virtual void Unknown_14(ClientItemPropertyCategoryClass *property);				// 0x5379B0 (nothing)  // NAME 1: neutral (D10)
-	virtual void Unknown_18(ClientItemPropertyIconClass *property);					// 0x5379D0 (the title's icon)  // NAME 1: neutral (D10)
-	virtual void Unknown_1C(ClientItemPropertyNameClass *property);						// 0x537990 (the title's name)  // NAME 1: neutral (D10)
-	virtual void Unknown_20(void *property);												// 0x537960 (G_ASSERT '0')  // NAME 1: neutral (D10)
+	virtual void Visit(ClientItemPropertyClass *property);		// 0x537960 (G_ASSERT '0')  // NAME 2 builder [property 2]: an overload (the client emits the empty bodies in the reverse of their slots); was Unknown_20
+	virtual void Visit(ClientItemPropertyNameClass *property);		// 0x537990 (the title's name)  // NAME 2 builder [property 2]: an overload (the client emits the empty bodies in the reverse of their slots); was Unknown_1C
+	virtual void Visit(ClientItemPropertyIconClass *property);		// 0x5379D0 (the title's icon)  // NAME 2 builder [property 2]: an overload (the client emits the empty bodies in the reverse of their slots); was Unknown_18
+	virtual void Visit(ClientItemPropertyCategoryClass *property);		// 0x5379B0 (nothing)  // NAME 2 builder [property 2]: an overload (the client emits the empty bodies in the reverse of their slots); was Unknown_14
+	virtual void Visit(ClientItemPropertyTypeClass *property);		// 0x5379F0 (the title's subtitles)  // NAME 2 builder [property 2]: an overload (the client emits the empty bodies in the reverse of their slots); was Unknown_10
+	virtual void Visit(ClientItemPropertyDescriptionClass *property);		// 0x537A10 (the description)  // NAME 2 builder [property 2]: an overload (the client emits the empty bodies in the reverse of their slots); was Visit_Description (3 agree qwen+sonnet)
+	virtual void Visit(ClientItemPropertyAttributeClass *property);		// 0x537A40 (the attributes panel)  // NAME 2 builder [property 2]: an overload (the client emits the empty bodies in the reverse of their slots); was Unknown_08
+	virtual void Visit(ClientItemSpecialProperty *property);		// 0x537A60 (the specials panel)  // NAME 2 builder [property 2]: an overload (the client emits the empty bodies in the reverse of their slots); was Unknown_04
+	virtual void Visit(ClientItemPropertyOptionClass *property);		// 0x537A80 (the options panel)  // NAME 2 builder [property 2]: an overload (the client emits the empty bodies in the reverse of their slots); was Unknown_00
 
 protected:
 	ItemExaminationTitleClass &Title;														// +0x08  // NAME 1: the panel

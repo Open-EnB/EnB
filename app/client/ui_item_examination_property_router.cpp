@@ -59,46 +59,46 @@ void UIItemExaminationPropertyRouterClass::Route(const RefCountPtr<const ClientI
 
 
 
-void UIItemExaminationPropertyRouterClass::Unknown_20(void *property)
+void UIItemExaminationPropertyRouterClass::Visit(ClientItemPropertyClass *property)
 {
 	G_ASSERT(0);
 }
 
-void UIItemExaminationPropertyRouterClass::Unknown_1C(ClientItemPropertyNameClass *property)
+void UIItemExaminationPropertyRouterClass::Visit(ClientItemPropertyNameClass *property)
 {
 	Title.Set_Name(*property);
 }
 
-void UIItemExaminationPropertyRouterClass::Unknown_14(ClientItemPropertyCategoryClass *property)
+void UIItemExaminationPropertyRouterClass::Visit(ClientItemPropertyCategoryClass *property)
 {
 }
 
-void UIItemExaminationPropertyRouterClass::Unknown_18(ClientItemPropertyIconClass *property)
+void UIItemExaminationPropertyRouterClass::Visit(ClientItemPropertyIconClass *property)
 {
 	Title.Set_Icon(*property);
 }
 
-void UIItemExaminationPropertyRouterClass::Unknown_10(ClientItemPropertyTypeClass *property)
+void UIItemExaminationPropertyRouterClass::Visit(ClientItemPropertyTypeClass *property)
 {
 	Title.Set_Subtitles(*property);
 }
 
-void UIItemExaminationPropertyRouterClass::Visit_Description(ClientItemPropertyDescriptionClass *property)
+void UIItemExaminationPropertyRouterClass::Visit(ClientItemPropertyDescriptionClass *property)
 {
 	Description.Set_Description(property->Description);
 }
 
-void UIItemExaminationPropertyRouterClass::Unknown_08(ClientItemPropertyAttributeClass *property)
+void UIItemExaminationPropertyRouterClass::Visit(ClientItemPropertyAttributeClass *property)
 {
 	Attributes.Add_Attribute(property);
 }
 
-void UIItemExaminationPropertyRouterClass::Unknown_04(ClientItemSpecialProperty *property)	// NAME 2 builder
+void UIItemExaminationPropertyRouterClass::Visit(ClientItemSpecialProperty *property)	// NAME 2 builder
 {
 	Specials.Add_Special(property);
 }
 
-void UIItemExaminationPropertyRouterClass::Unknown_00(ClientItemPropertyOptionClass *property)
+void UIItemExaminationPropertyRouterClass::Visit(ClientItemPropertyOptionClass *property)
 {
 	Options.Add_Option(property);
 }

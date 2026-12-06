@@ -24,7 +24,7 @@ std::string ClientItemSpecialProperty::Get_Tooltip()
 
 void ClientItemSpecialProperty::Accept(ClientItemPropertyVisitorClass *visitor)	// NAME 2 builder [visitor 2]
 {
-	visitor->Unknown_04(this);
+	visitor->Visit(this);
 }
 
 /*

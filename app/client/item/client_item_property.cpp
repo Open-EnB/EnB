@@ -10,7 +10,7 @@ ClientItemPropertyClass::~ClientItemPropertyClass()
 
 void ClientItemPropertyClass::Accept(ClientItemPropertyVisitorClass *visitor)
 {
-	visitor->Unknown_20(this);
+	visitor->Visit(this);
 }
 
 /*
