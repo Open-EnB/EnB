@@ -7,10 +7,10 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 
 | Score | Meaning | Names | Of them in the old form |
 |---|---|---|---|
-| 5 | the client names it (a string, RTTI, an assert, `__FILE__`, the thunk order) | 3816 | 644 |
+| 5 | the client names it (a string, RTTI, an assert, `__FILE__`, the thunk order) | 3817 | 644 |
 | 4 | unused | 0 | 0 |
 | 3 | two models agree, and the name follows the conventions | 6115 | 0 |
-| 2 | one namer's description of what it is or does | 10029 | 3072 |
+| 2 | one namer's description of what it is or does | 10033 | 3072 |
 | 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 17132 | 4638 |
 
 ## For review (score 3 and below)
@@ -2604,8 +2604,8 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown04` | `app/client/fontdatabase.cpp:63` | untagged neutral name |
 | 1 | `Unknown_6BE520` | `app/client/fontdatabase.cpp:106` | untagged neutral name |
 | 1 | `Unknown_6C2080` | `app/client/fontdatabase.cpp:126` | untagged neutral name |
-| 1 | `Unknown98` | `app/client/fontdatabase.cpp:186` | untagged neutral name |
-| 1 | `Unknown_6BF910` | `app/client/fontdatabase.cpp:195` | untagged neutral name |
+| 1 | `Unknown98` | `app/client/fontdatabase.cpp:217` | untagged neutral name |
+| 1 | `Unknown_6BF910` | `app/client/fontdatabase.cpp:226` | untagged neutral name |
 | 1 | `Unknown_6BFD00` | `app/client/fontdatabase.cpp:291` | untagged neutral name |
 | 1 | `Get_Unknown98` | `app/client/fontdatabase.cpp:1068` | untagged neutral name |
 | 1 | `Unknown_6C49C0` | `app/client/fontdatabase.cpp:1118` | untagged neutral name |
@@ -5010,6 +5010,8 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown0B` | `app/client/sbase_info.h:116` | untagged neutral name |
 | 1 | `Unknown0C` | `app/client/sbase_info.h:117` | untagged neutral name |
 | 1 | `Unknown18` | `app/client/sbase_info.h:120` | untagged neutral name |
+| 1 | `Unknown_5C` | `app/client/sbaseview.cpp:70` | untagged neutral name |
+| 1 | `Unknown70` | `app/client/sbaseview.cpp:70` | untagged neutral name |
 | 1 | `Unknown65B810ViewClass` | `app/client/sbaseview.cpp:73` | untagged neutral name |
 | 1 | `Unknown50` | `app/client/sbaseview.cpp:74` | untagged neutral name |
 | 1 | `Unknown54` | `app/client/sbaseview.cpp:75` | untagged neutral name |
@@ -5034,8 +5036,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown1EF` | `app/client/sbaseview.cpp:96` | untagged neutral name |
 | 1 | `Unknown1F0` | `app/client/sbaseview.cpp:97` | untagged neutral name |
 | 1 | `Unknown_BE67BC` | `app/client/sbaseview.cpp:103` | untagged neutral name |
-| 1 | `Unknown_5C` | `app/client/sbaseview.cpp:107` | untagged neutral name |
-| 1 | `Unknown70` | `app/client/sbaseview.cpp:109` | untagged neutral name |
 | 1 | `Unknown6C` | `app/client/sbaseview.cpp:135` | untagged neutral name |
 | 1 | `Unknown78` | `app/client/sbaseview.cpp:139` | untagged neutral name |
 | 1 | `Unknown74` | `app/client/sbaseview.cpp:141` | untagged neutral name |
@@ -5334,7 +5334,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `task` | `app/client/sbaseview.h:269` | what the base / +0x1F4 get |
 | 1 | `arg` | `app/client/sbaseview.h:269` | what the base / +0x1F4 get |
 | 1 | `Unknown_30` | `app/client/sbaseview.h:275` | neutral: returns this (what the slot is for is not shown) |
-| 1 | `Unknown_5C` | `app/client/sbaseview.h:276` | untagged neutral name |
+| 1 | `Unknown_5C` | `app/client/sbaseview.h:276` | neutral: the views' +0x5C slot (the scene they render), placeholder shared by the hierarchy (charview, mv3dview, sclient, scriptedmovie); Get_Scene / Peek_Scene miss the thunk order |
 | 1 | `arg` | `app/client/sbaseview.h:277` | neutral |
 | 1 | `Unknown_18` | `app/client/sbaseview.h:277` | untagged neutral name |
 | 1 | `index` | `app/client/sbaseview.h:278` | neutral |
@@ -18474,6 +18474,10 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `Get_Char_Height` | `app/client/font32bit.h:31` | Get_Height scaled to the screen height (not Get_Height: VC6 groups the overload next to it) |
 | 2 | `Get_Line_Height` | `app/client/font32bit.h:32` | Get_Line_Spacing, scaled |
 | 2 | `Peek_Surface` | `app/client/font32bit.h:34` | Westwood's Peek_ style |
+| 2 | `for` | `app/client/fontdatabase.cpp:143` | builder |
+| 2 | `for` | `app/client/fontdatabase.cpp:152` | builder |
+| 2 | `for` | `app/client/fontdatabase.cpp:156` | builder |
+| 2 | `for` | `app/client/fontdatabase.cpp:165` | builder |
 | 2 | `length` | `app/client/fontdatabase.cpp:618` | builder: the name's length, for its buffer |
 | 2 | `text` | `app/client/fontdatabase.cpp:619` | builder: the name's text |
 | 2 | `c` | `app/client/fontdatabase.cpp:693` | builder: the character in hand and the cursor |
@@ -33305,7 +33309,7 @@ The thunk order: retail's decorated name hashes into its slot of LINK's thunk ta
 | assert | 112 |
 | kind not stated (old form) | 644 |
 | rtti | 2 |
-| string | 295 |
+| string | 296 |
 | thunk | 34 |
 | thunk A | 393 |
 | thunk B | 4 |
