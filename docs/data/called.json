@@ -3029,6 +3029,9 @@
 "data:?LastRunTime@BandwidthAccountingClass@@2IA": [
 "0xBF4080"
 ],
+"data:?LeftStuckOn@@3PAVGadgetClass@@A": [
+"0xBE5F24"
+],
 "data:?Legacy_Meshes_Fogged@MeshClass@@2_NA": [
 "0xBBB084"
 ],
@@ -3124,6 +3127,9 @@
 ],
 "data:?RenderStates@DX8Wrapper@@1PAIA": [
 "0xBFF438"
+],
+"data:?RightStuckOn@@3PAVGadgetClass@@A": [
+"0xBE5F28"
 ],
 "data:?RotateZ90@Matrix3D@@2V1@B": [
 "0xBF92D0"
@@ -3559,12 +3565,6 @@
 ],
 "data:?Unknown_BE5F20@@3PAVSpaceClientClass@@A": [
 "0xBE5F20"
-],
-"data:?Unknown_BE5F24@@3PAVGadgetClass@@A": [
-"0xBE5F24"
-],
-"data:?Unknown_BE5F28@@3PAVGadgetClass@@A": [
-"0xBE5F28"
 ],
 "data:?Unknown_BE5F30@@3PAVGadgetClass@@A": [
 "0xBE5F30"
