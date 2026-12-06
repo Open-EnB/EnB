@@ -341,6 +341,8 @@ def solve_singles(pairs, units, headers=None):
         headers = sorted({h for s in units.values() for h in s})
     out = []
     for h in headers:
+        if h.endswith(('.cpp', '.c')):
+            continue        # a unit's own file: its deficits are positions, not a header's
         users = [p for p in pairs if h in units[p.stem]]
         if not users:
             continue
@@ -353,17 +355,26 @@ def solve_singles(pairs, units, headers=None):
     return out
 
 
-def solve_pairs(pairs, units, singles, top=40):
-    """Two-header deficits built from the best clean singles: [(fixed, broken, unknown, ((h1, m1), (h2, m2)))]."""
-    clean = [s for s in singles if not s[1]][:top]
-    out = []
+def solve_pairs(pairs, units, groups, top=60):
+    """Two-header deficits from the best clean groups (group_singles' rows; every header of a group tried, the first
+    clean combination kept): [(fixed, broken, unknown, ((headers1, m1), (headers2, m2)))]."""
+    clean = [g for g in groups if not g[1]][:top]
+    out, seen = [], set()
     for a, b in combinations(clean, 2):
-        if a[3] == b[3]:
-            continue
-        v = evaluate(pairs, units, {a[3]: a[4], b[3]: b[4]})
-        f, br, u = score(pairs, v)
-        if not br and len(f) > max(len(a[0]), len(b[0])):
-            out.append((f, br, u, ((a[3], a[4]), (b[3], b[4]))))
+        best = None
+        for h1 in a[4][:6]:
+            for h2 in b[4][:6]:
+                if h1 == h2:
+                    continue
+                v = evaluate(pairs, units, {h1: a[3], h2: b[3]} if h1 != h2 else {h1: a[3] + b[3]})
+                f, br, u = score(pairs, v)
+                if not br and len(f) > max(len(a[0]), len(b[0])) and (best is None or len(f) > len(best[0])):
+                    best = (f, br, u)
+        if best:
+            key = frozenset((p.stem, p.addr) for p in best[0])
+            if key not in seen:
+                seen.add(key)
+                out.append(best + (((a[4], a[3]), (b[4], b[3])),))
     out.sort(key=lambda r: (-len(r[0]), len(r[2])))
     return out
 
@@ -717,8 +728,7 @@ def load_pairs(targets_path):
             if len(got) == 64:
                 w = frozenset(n for n, ok in got.items() if ok)
                 if idx >= unit.get('n_lines', 1 << 30):
-                    late = w != ALL and w != frozenset()
-                    continue
+                    late = w != ALL     # keys at the unit's very end move it: compiled there (a template instance)
                 windows[idx] = w
         d = unit.get('defs', {}).get(addr)
         bis = _jload(os.path.join(OUT, stem, 'bisect.json'), {}).get(addr)
@@ -733,7 +743,13 @@ def load_pairs(targets_path):
 
 
 def fmt_w(w):
-    return ks.fmt_runs(ks.windows(w)) if w != ALL else 'all'
+    if w == ALL:
+        return 'all'
+    for k in (2, 4, 8, 16):
+        for r in range(k):
+            if w and set(w) == {n for n in range(64) if n % k == r}:
+                return f'n = {r} mod {k}'
+    return ks.fmt_runs(ks.windows(w))
 
 
 def short(h):
@@ -754,28 +770,96 @@ def cmd_windows(a):
     return 0
 
 
+_CACHE = {}
+
+
+def _cached(key, make):
+    if key not in _CACHE:
+        _CACHE[key] = make()
+    return _CACHE[key]
+
+
+def _read(rel):
+    try:
+        with open(os.path.join(REPO, (rel or '').replace('/', os.sep)), encoding='latin1') as fh:
+            return fh.read()
+    except OSError:
+        return ''
+
+
 def check_candidates(pairs, units, cands):
     """(fixed, broken, unknown) with every candidate of CANDS applied (parse_candidate_rows' rows)."""
-    raw = {st: _jload(os.path.join(OUT, st, 'unit.json'), {}) for st in units}
+    raw = {st: _cached(('unit', st), lambda: _jload(os.path.join(OUT, st, 'unit.json'), {})) for st in units}
     deficits, extra, skip = defaultdict(int), defaultdict(list), defaultdict(set)
-    allh = {h for u in units.values() for h in u}
+    allh = _cached(('headers', id(units)), lambda: {h for u in units.values() for h in u})
     for c in cands:
         hs = [h for h in allh if base(h) == c['header']]
         for h in hs[:1]:
             deficits[h] += c['keys']
             if c['guard']:
                 for st, u in raw.items():
-                    try:
-                        with open(os.path.join(REPO, u['rel'].replace('/', os.sep)), encoding='latin1') as fh:
-                            if re.search(r'^\s*#\s*define\s+%s\b' % c['guard'], fh.read(), re.M):
-                                skip[st].add(h)
-                    except (OSError, KeyError):
-                        pass
+                    if _cached(('guard', st, c['guard']), lambda: bool(re.search(
+                            r'^\s*#\s*define\s+%s\b' % c['guard'], _read(u.get('rel')), re.M))):
+                        skip[st].add(h)
         for st, k in c['elsewhere']:
             if st in raw:
                 extra[st].append((main_start(raw[st]), k))
     v = evaluate(pairs, units, {h: m % 64 for h, m in deficits.items()}, extra, skip)
     return score(pairs, v)
+
+
+def windows_md(pairs):
+    """The per-pair table: uniform window, definition, the positions that matter (bisected breaks), region windows."""
+    out = ['| pair | kind | window (n keys at the unit start) | defined at | window changes between | region windows '
+           '(from the start) |', '|---|---|---|---|---|---|']
+    for p in pairs:
+        unit = _jload(os.path.join(OUT, p.stem, 'unit.json'), {})
+        bis = _jload(os.path.join(OUT, p.stem, 'bisect.json'), {}).get(p.addr)
+        d = unit.get('defs', {}).get(p.addr)
+        where = f'{short(d["file"] or "")}:{d["line"]}' if d else 'template instance (unit end)'
+        if bis is None:
+            brk, regs = 'not bisected', ''
+        elif not bis['breaks']:
+            brk, regs = 'none: position-free (same window at the start and before the definition)', ''
+        else:
+            names = []
+            for b in bis['breaks']:
+                lo = srcmap_file(unit, b[0]) if b[0] else 'unit start'
+                hi = srcmap_file(unit, b[1]) if not b[2].startswith('i') else 'the definition'
+                names.append(f'{short(lo)} .. {short(hi)}')
+            brk = '; '.join(names)
+            regs = ' / '.join(fmt_w(w) if (w := p.region(st)[0]) is not None else '?' for st in p.starts)
+        out.append(f'| {p.stem} {p.addr} | {p.kind} | {fmt_w(p.windows[0][1]) or "none"} | {where} | {brk} | {regs} |')
+    return out
+
+
+def candidate_search(pairs, units, cands, width=60, depth=8):
+    """Subsets of CANDS by beam search: [(fixed, broken, unknown, indexes)] with nothing broken, most fixed first
+    (fewest unknown, then fewest candidates)."""
+    seen, beam, best = set(), [()], {}
+    for _ in range(depth):
+        nxt = []
+        for sel in beam:
+            for i in range(len(cands)):
+                if i in sel:
+                    continue
+                t = tuple(sorted(sel + (i,)))
+                if t in seen:
+                    continue
+                seen.add(t)
+                f, b, u = check_candidates(pairs, units, [cands[j] for j in t])
+                if b:
+                    continue
+                nxt.append((len(f), -len(u), -len(t), t, f, u))
+        nxt.sort(key=lambda r: r[:3], reverse=True)
+        beam = [r[3] for r in nxt[:width]]
+        for r in nxt[:width]:
+            key = frozenset((p.stem, p.addr) for p in r[4])
+            if key not in best or len(r[3]) < len(best[key][3]):
+                best[key] = (r[4], [], r[5], r[3])
+        if not beam:
+            break
+    return sorted(best.values(), key=lambda r: (-len(r[0]), len(r[2]), len(r[3])))
 
 
 def cmd_solve(a):
@@ -790,12 +874,27 @@ def cmd_solve(a):
     now = [p for p in tg if 0 in p.windows[0][1]]
     say(f'pairs: {len(tg)} targets ({len(now)} exact at 0 already), {len(pairs) - len(tg)} fragile')
     say('')
-    say('## Per file: keys right after the includes that keep every pair of the file exact')
+    say('## Per pair: windows and the positions that matter')
+    lines.extend(windows_md(pairs))
+    say('')
+    say('## Per file: uniform keys (at the unit start) that keep every pair exact, and the best single deficit at '
+        'any header end of the unit (any header, the libraries\' and the SDK\'s too: where the window allows it)')
     for stem in sorted({p.stem for p in pairs}):
         ok = file_windows(pairs, stem)
         ps = [p for p in pairs if p.stem == stem]
-        say(f'- {stem}: {fmt_w(ok) if ok else "none"} ({len(ps)} pairs: '
+        say(f'- {stem}: uniform {fmt_w(ok) if ok else "none"} ({len(ps)} pairs: '
             + ', '.join(f'{p.addr}{"*" if p.kind == "target" else ""}' for p in ps) + ')')
+        if not any(not p.exact_now() for p in ps):
+            continue
+        best = [g for g in group_singles(solve_singles(ps, {stem: units[stem]})) if not g[1]]
+        if best:
+            top = len(best[0][0])
+            for f, b, u, m, hs in [g for g in best if len(g[0]) == top][:3]:
+                last = max(hs, key=lambda h: units[stem][h][1])
+                say(f'  - +{m} at any of {len(hs)} header ends, the latest {short(last)}: fixes {len(f)} of '
+                    f'{sum(1 for p in ps if not p.exact_now())}; unknown {len(u)}')
+        else:
+            say('  - no single header deficit fixes a pair without breaking another')
     singles = solve_singles(pairs, units, sorted({h for u in units.values() for h in u if ours(h, a.libs)}))
     groups = group_singles(singles)
     say('')
@@ -817,11 +916,12 @@ def cmd_solve(a):
     for f, b, u, m, hs in shared[:a.top]:
         say(f'- +{m} at {fmt_headers(hs)}: files {", ".join(sorted({p.stem for p in f}))} ({len(f)} pairs; '
             f'unknown {len(u)})')
-    combos = solve_pairs(pairs, units, singles)
+    combos = solve_pairs(pairs, units, groups)
     say('')
-    say('## Two-header deficits (from the clean singles)')
+    say('## Two-header deficits (from the clean groups; distinct sets of fixed pairs)')
     for f, b, u, ((h1, m1), (h2, m2)) in combos[:a.top]:
-        say(f'- {short(h1)} +{m1}, {short(h2)} +{m2}: fixes {len(f)}; unknown {len(u)}')
+        say(f'- +{m1} at {fmt_headers(h1, 2)} and +{m2} at {fmt_headers(h2, 2)}: fixes {len(f)} '
+            f'({", ".join(f"{p.stem} {p.addr}" for p in f)}); unknown {len(u)}')
     if a.candidates and os.path.exists(a.candidates):
         with open(a.candidates, encoding='utf-8') as fh:
             cands = parse_candidate_rows(fh.read())
@@ -841,6 +941,12 @@ def cmd_solve(a):
                 say(f'- together, {"+".join(level)} ({len(cs)}): fixes {len(f)} '
                     f'({", ".join(f"{p.stem} {p.addr}" for p in f)}); breaks {len(b)} '
                     f'({", ".join(f"{p.stem} {p.addr}" for p in b)}); unknown {len(u)}')
+        say('')
+        say('## Candidate subsets (beam search): the most pairs fixed with none broken')
+        for f, b, u, idx in candidate_search(pairs, units, cands)[:a.top]:
+            say(f'- fixes {len(f)}, unknown {len(u)}: '
+                + '; '.join(f'{cands[i]["header"]} {cands[i]["keys"]:+d} [{cands[i]["confidence"]}]' for i in idx)
+                + f' -> {", ".join(f"{p.stem} {p.addr}" for p in f)}')
     text = '\n'.join(lines)
     print(text)
     if a.md:
@@ -874,6 +980,31 @@ def confirm_variants(spec, raw):
         if terms:
             out[st] = ','.join(f'i{i}:{k}' for i, k in sorted(terms))
     return out
+
+
+def cmd_predict(a):
+    """The solver's verdict per pair for SPEC (confirm's form), from the measured windows; no VM."""
+    pairs, units, _ = load_pairs(a.targets)
+    pairs = [p for p in pairs if p.stem in units]
+    cands = []
+    for part in a.spec.split(','):
+        name, k = part.rsplit('=', 1)
+        name = name.strip().lower()
+        if name.endswith('.cpp'):
+            cands.append({'header': '', 'keys': 0, 'guard': None, 'elsewhere': [(name[:-4], int(k))]})
+        else:
+            cands.append({'header': name, 'keys': int(k), 'guard': None, 'elsewhere': []})
+    allh = {h for u in units.values() for h in u}
+    for c in cands:
+        if c['header'] and not any(base(h) == c['header'] for h in allh):
+            print(f'{c["header"]}: in no measured unit')
+    f, b, u = check_candidates(pairs, units, cands)
+    for p in pairs:
+        tag = 'FIXED' if p in f else 'BROKEN' if p in b else 'unknown' if p in u else \
+            ('exact' if p.exact_now() else '-----')
+        print(f'{p.stem:22s} {p.addr} {p.kind:8s} {tag}')
+    print(f'predict {a.spec}: fixed {len(f)}, broken {len(b)}, unknown {len(u)}')
+    return 0
 
 
 def cmd_confirm(a):
@@ -930,6 +1061,9 @@ def parser():
     b.add_argument('--full', action='store_true', help='also the full window inside every middle region')
     b.add_argument('--targets', default=TARGETS)
     vm_args(b)
+    pr = sub.add_parser('predict')
+    pr.add_argument('spec', help='name.h=K,x.cpp=K,...')
+    pr.add_argument('--targets', default=TARGETS)
     c = sub.add_parser('confirm')
     c.add_argument('spec', help='name.h=K,x.cpp=K,...')
     c.add_argument('stems', nargs='*')
@@ -949,7 +1083,7 @@ def parser():
 
 def main(argv=None):
     a = parser().parse_args(argv)
-    return {'measure': cmd_measure, 'locate': cmd_locate, 'bisect': cmd_bisect, 'confirm': cmd_confirm, 'windows': cmd_windows, 'solve': cmd_solve}[a.cmd](a)
+    return {'measure': cmd_measure, 'locate': cmd_locate, 'bisect': cmd_bisect, 'confirm': cmd_confirm, 'predict': cmd_predict, 'windows': cmd_windows, 'solve': cmd_solve}[a.cmd](a)
 
 
 if __name__ == '__main__':

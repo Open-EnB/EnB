@@ -119,7 +119,7 @@ class SolverTests(unittest.TestCase):
 
     def test_pairs_combine(self):
         pairs, units = self.pairs(), self.units()
-        combos = keymap.solve_pairs(pairs, units, keymap.solve_singles(pairs, units))
+        combos = keymap.solve_pairs(pairs, units, keymap.group_singles(keymap.solve_singles(pairs, units)))
         self.assertTrue(all(not c[1] for c in combos))
 
     def test_bisection(self):
