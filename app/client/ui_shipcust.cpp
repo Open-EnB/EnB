@@ -1143,7 +1143,7 @@ static const float Unknown_AF7950 = 1.0f;	// NAME 1 [Unknown_AF7950]: neutral (D
 static const float Unknown_AF7954 = 1.0f;	// NAME 1 [Unknown_AF7954]: neutral (D10)
 
 
-static void Copy_Desc(ShipCustomizationDesc &dst, const ShipCustomizationDesc &src) { dst = src; } static void Set_Decal(ShipCustomizationDesc &d, int index) { d.Selected_Decal = (index == 0) ? 0x7FFFFFF : index - 1; }	// NAME 1 neutral [Copy_Desc 1, Set_Decal 1, dst 2, src 2, d 1, index 2]: neutral (D10); Set_Decal is a layer of its own (0x624270 stores Selected_Decal before it loads CharacterView); device (D302): inline-helper, holds 0x624270 0x55D8A0
+static void Set_Decal(ShipCustomizationDesc &d, int index) { d.Selected_Decal = (index == 0) ? 0x7FFFFFF : index - 1; }	// NAME 1 neutral [Set_Decal 1, d 1, index 2]: neutral (D10); Set_Decal is a layer of its own (0x624270 stores Selected_Decal before it loads CharacterView); device (D302): inline-helper, holds 0x624270 0x55D8A0
 
 // @0x624270
 void ShipCustomizeInterface::Unknown_624270()
@@ -1165,8 +1165,8 @@ void ShipCustomizeInterface::Unknown_624270()
 				if (gadget->Is_Held()) {
 					ShipPreview->Set_Turn_Speed_Y(-Unknown_AF794C);
 				} else {
-					ShipPreview->TurnSpeedX = 0.0f;
-					ShipPreview->TurnSpeedY = 0.0f;
+					ShipPreview->Set_Turn_Speed_X(0.0f);
+					ShipPreview->Set_Turn_Speed_Y(0.0f);
 				}
 			}
 		}
@@ -1187,8 +1187,8 @@ void ShipCustomizeInterface::Unknown_624270()
 				if (gadget->Is_Held()) {
 					ShipPreview->Set_Pan_Speed_Y(Unknown_AF7950);
 				} else {
-					ShipPreview->PanSpeedX = 0.0f;
-					ShipPreview->PanSpeedY = 0.0f;
+					ShipPreview->Set_Pan_Speed_X(0.0f);
+					ShipPreview->Set_Pan_Speed_Y(0.0f);
 				}
 			}
 		}
@@ -1201,7 +1201,7 @@ void ShipCustomizeInterface::Unknown_624270()
 		if (gadget->Is_Held()) {
 			ShipPreview->Set_Zoom_Speed(Unknown_AF7954);
 		} else {
-			ShipPreview->ZoomSpeed = 0.0f;
+			ShipPreview->Set_Zoom_Speed(0.0f);
 		}
 	}
 	if (Unknown213) {
@@ -1227,7 +1227,7 @@ void ShipCustomizeInterface::Unknown_624270()
 	if (Unknown215) {
 		if (Unknown218 == 5) {
 			Set_Decal(Desc, Unknown264);
-			Copy_Desc(CharacterView->ShipDesc, Desc);
+			CharacterView->Set_Ship_Desc(Desc);
 			LoginTask->Go_Next_Step();
 		} else {
 			LoginTask->Go_Back_Step();
@@ -1249,7 +1249,7 @@ void ShipCustomizeInterface::Unknown_624270()
 	}
 
 
-	Gadgets.size(); Gadgets.size(); Gadgets.size(); Gadgets.size(); Gadgets.size(); Gadgets.size(); }	// device (D302): dead-read, holds 0x624270 0x55D8A0; dead reads (D130; not the client's; 6 since NX6 read the quit box through the inline Get_Message_Box()->Is_Active(), 11 with the members read directly): with the while loop and the file-static inlines they spend VC6's inline budget as the client does: map::insert out of line at the first four lookups, the step's _Inc 0x6296C0 out of line with the group-0 lookup through the inlined 0x625930 (its extra inline layer puts _Tree::begin 0x628F00 out of line too); 13-15 reads, 10-12 leave three lookups deep
+}
 
 
 // @0x6249D0
