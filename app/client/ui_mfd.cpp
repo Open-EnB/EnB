@@ -580,7 +580,7 @@ void MFDInterface::Update_Line(InfoLineStruct &line, bool force)
 	line.Font->Change_Text(str.c_str(), 0);
 }
 
-// NOT EXACT: 0x5BD540, inline-budget: since Set_Same_Dir 0x5BDDF0 reads Self's heading through Set_Dir (#457, exact: the two inlined Set_Dir share one matrix slot) case 6 calls Set_Dir out of line twice where the client inlines the first (res 36; the heading written in place gave 2 but frame 0x60 in 0x5BDDF0). Case 12 calls Set_SP_Percent through its inline one-argument overload, so the nested 0x5BE120 is called as the client does. The cases without code (7-9: Set_Level, Set_Prof, Set_Race; 14: Set_Rel_Vel) leave no bytes, but their place moves the nested inline cuts: with 7-9 first and 14 last case 6 is the client's (res 6, the overload not needed) but case 11 then inlines Find_Valid and calls Find where the client calls 0x5BF210 (-1 pair); no placement of the four, with or without their calls, gives both (N11, run 2026-12-05). Case 2's inlined Set_Turn_To schedules fmul before add eax, -180 (2 rows)
+// NOT EXACT: 0x5BD540, order only: case 2's inlined Set_Turn_To schedules fmul before add eax, -180 (2 rows; the client adds first). The cases without code (7-9: Set_Level, Set_Prof, Set_Race; 14: Set_Rel_Vel) leave no bytes but move the nested inline cuts: 7-9 anywhere before case 6 and 14 after it give case 6 the client's first Set_Dir inline and its second out of line (Set_Same_Dir 0x5BDDF0 through two Set_Dir); Set_Dir and Set_SP_Max set the flag through the asserts' bit (IsInt = 1, the client's 'max.IsInt'), which keeps case 11's Find_Valid 0x5BF210 out of line as the client's and case 12's nested 0x5BE120 called (36 -> 2; N11, run 2026-12-05). Either alone, or the bit in both arms of Set_SP_Percent, does not
 void MFDInterface::Get_Value(int type, UIMFDValueStruct &value)
 {
 	value.Flags = 0;
@@ -605,11 +605,17 @@ void MFDInterface::Get_Value(int type, UIMFDValueStruct &value)
 		case 4:
 			Set_ETA(value);
 			break;
+		case 7:
+			Set_Level(value);
+			break;
+		case 8:
+			Set_Prof(value);
+			break;
+		case 9:
+			Set_Race(value);
+			break;
 		case 13:
 			Set_Vel(value);
-			break;
-		case 14:
-			Set_Rel_Vel(value);
 			break;
 		case 5:
 			Set_Dir(value);
@@ -624,16 +630,10 @@ void MFDInterface::Get_Value(int type, UIMFDValueStruct &value)
 			Set_SP_Max(value);
 			break;
 		case 12:
-			Set_SP_Percent(value);
+			Set_SP_Percent(value, false);
 			break;
-		case 7:
-			Set_Level(value);
-			break;
-		case 8:
-			Set_Prof(value);
-			break;
-		case 9:
-			Set_Race(value);
+		case 14:
+			Set_Rel_Vel(value);
 			break;
 	}
 }
@@ -698,7 +698,7 @@ void MFDInterface::Set_Dir(UIMFDValueStruct &value)
 {
 	Matrix3D m = value.Target->Unknown_28(true);
 	value.Int = (int)(atan2(m[0][0], m[1][0]) * MFD_RAD_TO_DEG + 360.0) % 360;
-	value.Flags |= 4;
+	value.IsInt = 1;
 }
 
 // 0x5BDDF0: each Set_Dir fills the same 48-byte matrix slot. The first heading stays in EDI across the second call.
@@ -909,7 +909,7 @@ void MFDInterface::Set_SP_Max(UIMFDValueStruct &value)
 		const DeltaTemplate<float> *max = Find_Valid<DeltaTemplate<float> >(aux, "MaxShieldPower");	// NAME 2 [max 2]: what it holds
 		if (max != NULL) {
 			value.Int = (int)max->Value;
-			value.Flags |= 4;
+			value.IsInt = 1;
 		}
 	}
 }
