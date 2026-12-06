@@ -5,13 +5,13 @@
 #include "control_keys_manager.h"
 #include "ww3d.h"
 #include "render2d.h"
+#include "fastallocator.h"
+#include "wwmemlog.h"
 #include "dx8wrapper.h"
 #include "dx8vertexbuffer.h"
 #include "dx8indexbuffer.h"
 #include "wwstring.h"
 #include "texture.h"
-#include "fastallocator.h"
-#include "wwmemlog.h"
 #include "..\shared\g_assert.h"
 #include "..\shared\message.h"
 #include "..\shared\auth_product.h"
@@ -239,7 +239,7 @@ inline void FrameInterfaceClass::Build_Memory_Statistics(StringClass &text)
 	}
 }
 
-// 0x53EB00 NOT EXACT (D64): not byte-exact (attempts.py show 0x53EB00)
+// 0x53EB00
 void FrameInterfaceClass::Update_Render()
 {
 	unsigned frame_time = WW3D::Get_Frame_Time();
@@ -321,5 +321,6 @@ bool FrameInterfaceClass::Process_Input(int key)
 **	This replaced the category-line layers Frame_Memory_Line / Frame_Display_Memory_Line (D302 devices). The client calls
 **	Store_Length out of line only in the second FPS += (the FPS lines written out, D20 2026-12-03). The reciprocal is a named
 **	float local (the client computes it before loading FrameRate). The Bal. difference's operand order (the client calls
-**	Get_Free_Count first) follows the unit's key parity (NX1, 2026-11-30).
+**	Get_Free_Count first) follows the unit's key parity (NX1, 2026-11-30): fastallocator.h and wwmemlog.h included before the
+**	dx8 headers give it (after them, one key short; measured through verify's compile path, N32 probe.py).
 */
