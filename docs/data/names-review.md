@@ -10,8 +10,8 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 5 | the client names it (a string, RTTI, an assert, `__FILE__`, the thunk order) | 3817 | 644 |
 | 4 | unused | 0 | 0 |
 | 3 | two models agree, and the name follows the conventions | 6115 | 0 |
-| 2 | one namer's description of what it is or does | 10033 | 3072 |
-| 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 17132 | 4638 |
+| 2 | one namer's description of what it is or does | 10073 | 3072 |
+| 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 17148 | 4638 |
 
 ## For review (score 3 and below)
 
@@ -16898,11 +16898,27 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `unused` | `app/shared/spln_db.h:151` | ret 8 in the client (0x486C90) |
 | 1 | `unused` | `app/shared/spln_db.h:163` | the client's copy takes a second argument (ret 8) it never reads |
 | 1 | `Unknown_8B44E0` | `app/shared/strconv_lib.cpp:71` | untagged neutral name |
+| 1 | `value` | `app/shared/strconv_lib.h:33` | neutral: parameter of Value_To_String |
+| 1 | `value` | `app/shared/strconv_lib.h:34` | neutral: parameter of String_To_Value |
+| 1 | `value` | `app/shared/strconv_lib.h:35` | neutral: parameter of Value_To_String |
+| 1 | `value` | `app/shared/strconv_lib.h:36` | neutral: parameter of String_To_Value |
+| 1 | `value` | `app/shared/strconv_lib.h:37` | neutral: parameter of Value_To_String |
+| 1 | `value` | `app/shared/strconv_lib.h:38` | neutral: parameter of String_To_Value |
+| 1 | `value` | `app/shared/strconv_lib.h:39` | neutral: parameter of Value_To_String |
+| 1 | `value` | `app/shared/strconv_lib.h:40` | neutral: parameter of String_To_Value |
 | 1 | `value` | `app/shared/strconv_lib.h:41` | neutral: parameter of Value_To_String |
 | 1 | `value` | `app/shared/strconv_lib.h:42` | neutral: parameter of String_To_Value |
 | 1 | `value` | `app/shared/strconv_lib.h:43` | neutral: parameter of Value_To_String |
-| 1 | `value` | `app/shared/strconv_lib.h:44` | neutral: parameter of Value_To_String |
-| 1 | `value` | `app/shared/strconv_lib.h:45` | neutral: parameter of String_To_Value |
+| 1 | `value` | `app/shared/strconv_lib.h:44` | neutral: parameter of String_To_Value |
+| 1 | `value` | `app/shared/strconv_lib.h:45` | neutral: parameter of Value_To_String |
+| 1 | `value` | `app/shared/strconv_lib.h:46` | neutral: parameter of String_To_Value |
+| 1 | `value` | `app/shared/strconv_lib.h:53` | neutral: parameter of Value_To_String |
+| 1 | `value` | `app/shared/strconv_lib.h:55` | neutral: parameter of Value_To_String |
+| 1 | `value` | `app/shared/strconv_lib.h:56` | neutral: parameter of String_To_Value |
+| 1 | `value` | `app/shared/strconv_lib.h:57` | neutral: parameter of Value_To_String |
+| 1 | `value` | `app/shared/strconv_lib.h:58` | neutral: parameter of String_To_Value |
+| 1 | `value` | `app/shared/strconv_lib.h:59` | neutral: parameter of Value_To_String |
+| 1 | `value` | `app/shared/strconv_lib.h:60` | neutral: parameter of String_To_Value |
 | 1 | `string_value.h` | `app/shared/string_value.h:11` | neutral, what it declares (D10) |
 | 1 | `Unknown_BE39F4` | `app/shared/timer_manager.cpp:6` | neutral (D10) |
 | 1 | `Unknown_4A0F90` | `app/shared/timer_manager.cpp:79` | neutral (D10) |
@@ -25591,7 +25607,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `object` | `app/shared/avatar_desc.cpp:301` | builder: parameter of AvatarDescriptionClass::Add_Pairs |
 | 2 | `AvatarRaceNames` | `app/shared/avatar_desc.cpp:414` | what it holds |
 | 2 | `AvatarProfessionNames` | `app/shared/avatar_desc.cpp:415` | what it holds |
-| 2 | `Type_Name` | `app/shared/avatar_desc.cpp:1111` | builder: the pairs' type-name overload |
 | 2 | `avatar_desc.h` | `app/shared/avatar_desc.h:18` | d24: header name assumed from the client's avatar_desc.cpp |
 | 2 | `AvatarDefinitions` | `app/shared/avatar_desc.h:32` | what it holds |
 | 2 | `name` | `app/shared/avatar_desc.h:35` | Load_Defaults' |
@@ -26109,6 +26124,9 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `money` | `app/shared/money.h:41` | builder: describes what it does |
 | 2 | `money` | `app/shared/money.h:41` | builder: parameter of money |
 | 2 | `As_Unsigned_Int` | `app/shared/money.h:43` | describes what it does |
+| 2 | `Type_Name` | `app/shared/money.h:51` | describes what it does |
+| 2 | `String_To_Value` | `app/shared/money.h:52` | builder |
+| 2 | `Value_To_String` | `app/shared/money.h:53` | builder |
 | 2 | `x4F04C0` | `app/shared/money_operators.h:11` | builder |
 | 2 | `x4F0500` | `app/shared/money_operators.h:12` | builder |
 | 2 | `x4F0540` | `app/shared/money_operators.h:13` | builder |
@@ -26724,13 +26742,30 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `Free_Layers` | `app/shared/stars.h:81` | deletes the layers (0x482920) |
 | 2 | `Set_Budget` | `app/shared/stars.h:83` | the polygon budget at +0xA0 |
 | 2 | `Layers` | `app/shared/stars.h:88` | Layers (+0x8C), TotalPolys (+0x9C), Budget (+0xA0) |
-| 2 | `strconv_lib.h` | `app/shared/strconv_lib.h:22` | d24: header name assumed from the client's strconv_lib.cpp (D57) |
-| 2 | `Value_To_String` | `app/shared/strconv_lib.h:25` | describes what it does |
+| 2 | `strconv_lib.h` | `app/shared/strconv_lib.h:25` | d24: header name assumed from the client's strconv_lib.cpp (D57) |
 | 2 | `Value_To_String` | `app/shared/strconv_lib.h:29` | describes what it does |
-| 2 | `String_To_Value` | `app/shared/strconv_lib.h:30` | describes what it does |
-| 2 | `String_To_Value` | `app/shared/strconv_lib.h:36` | as the pairs' |
+| 2 | `Value_To_String` | `app/shared/strconv_lib.h:31` | describes what it does |
+| 2 | `String_To_Value` | `app/shared/strconv_lib.h:32` | describes what it does |
+| 2 | `Value_To_String` | `app/shared/strconv_lib.h:33` | builder: as the pairs' |
+| 2 | `buf` | `app/shared/strconv_lib.h:33` | builder: parameter of Value_To_String |
+| 2 | `size` | `app/shared/strconv_lib.h:33` | builder: parameter of Value_To_String |
+| 2 | `String_To_Value` | `app/shared/strconv_lib.h:34` | builder: as the pairs' |
+| 2 | `text` | `app/shared/strconv_lib.h:34` | builder: parameter of String_To_Value |
+| 2 | `Value_To_String` | `app/shared/strconv_lib.h:35` | builder: as the pairs' |
+| 2 | `buf` | `app/shared/strconv_lib.h:35` | builder: parameter of Value_To_String |
+| 2 | `size` | `app/shared/strconv_lib.h:35` | builder: parameter of Value_To_String |
+| 2 | `String_To_Value` | `app/shared/strconv_lib.h:36` | builder: as the pairs' |
 | 2 | `text` | `app/shared/strconv_lib.h:36` | builder: parameter of String_To_Value |
-| 2 | `value` | `app/shared/strconv_lib.h:36` | builder: parameter of String_To_Value |
+| 2 | `Value_To_String` | `app/shared/strconv_lib.h:37` | builder: as the pairs' |
+| 2 | `buf` | `app/shared/strconv_lib.h:37` | builder: parameter of Value_To_String |
+| 2 | `size` | `app/shared/strconv_lib.h:37` | builder: parameter of Value_To_String |
+| 2 | `String_To_Value` | `app/shared/strconv_lib.h:38` | builder: as the pairs' |
+| 2 | `text` | `app/shared/strconv_lib.h:38` | builder: parameter of String_To_Value |
+| 2 | `Value_To_String` | `app/shared/strconv_lib.h:39` | builder: as the pairs' |
+| 2 | `buf` | `app/shared/strconv_lib.h:39` | builder: parameter of Value_To_String |
+| 2 | `size` | `app/shared/strconv_lib.h:39` | builder: parameter of Value_To_String |
+| 2 | `String_To_Value` | `app/shared/strconv_lib.h:40` | builder: as the pairs' |
+| 2 | `text` | `app/shared/strconv_lib.h:40` | builder: parameter of String_To_Value |
 | 2 | `Value_To_String` | `app/shared/strconv_lib.h:41` | builder: as the pairs' |
 | 2 | `buf` | `app/shared/strconv_lib.h:41` | builder: parameter of Value_To_String |
 | 2 | `size` | `app/shared/strconv_lib.h:41` | builder: parameter of Value_To_String |
@@ -26739,18 +26774,41 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `Value_To_String` | `app/shared/strconv_lib.h:43` | builder: as the pairs' |
 | 2 | `buf` | `app/shared/strconv_lib.h:43` | builder: parameter of Value_To_String |
 | 2 | `size` | `app/shared/strconv_lib.h:43` | builder: parameter of Value_To_String |
-| 2 | `Value_To_String` | `app/shared/strconv_lib.h:44` | builder: as the pairs' |
-| 2 | `buf` | `app/shared/strconv_lib.h:44` | builder: parameter of Value_To_String |
-| 2 | `size` | `app/shared/strconv_lib.h:44` | builder: parameter of Value_To_String |
-| 2 | `String_To_Value` | `app/shared/strconv_lib.h:45` | builder: as the pairs' |
-| 2 | `text` | `app/shared/strconv_lib.h:45` | builder: parameter of String_To_Value |
-| 2 | `Type_Name` | `app/shared/strconv_lib.h:50` | describes what it does |
-| 2 | `Value_To_String` | `app/shared/strconv_lib.h:51` | builder |
-| 2 | `String_To_Value` | `app/shared/strconv_lib.h:52` | builder |
-| 2 | `Type_Name` | `app/shared/strconv_lib.h:55` | builder: the pairs' type-name overload (kv_pair.h's Get_Type_Name passes the value) |
-| 2 | `Type_Name` | `app/shared/strconv_lib.h:56` | builder: the pairs' type-name overload (kv_pair.h's Get_Type_Name passes the value) |
-| 2 | `Type_Name` | `app/shared/strconv_lib.h:57` | builder: the pairs' type-name overload (kv_pair.h's Get_Type_Name passes the value) |
-| 2 | `Type_Name` | `app/shared/strconv_lib.h:58` | builder: the pairs' type-name overload (kv_pair.h's Get_Type_Name passes the value) |
+| 2 | `String_To_Value` | `app/shared/strconv_lib.h:44` | builder: as the pairs' |
+| 2 | `text` | `app/shared/strconv_lib.h:44` | builder: parameter of String_To_Value |
+| 2 | `Value_To_String` | `app/shared/strconv_lib.h:45` | builder: as the pairs' |
+| 2 | `buf` | `app/shared/strconv_lib.h:45` | builder: parameter of Value_To_String |
+| 2 | `size` | `app/shared/strconv_lib.h:45` | builder: parameter of Value_To_String |
+| 2 | `String_To_Value` | `app/shared/strconv_lib.h:46` | builder: as the pairs' |
+| 2 | `text` | `app/shared/strconv_lib.h:46` | builder: parameter of String_To_Value |
+| 2 | `Value_To_String` | `app/shared/strconv_lib.h:53` | builder: as the pairs' |
+| 2 | `buf` | `app/shared/strconv_lib.h:53` | builder: parameter of Value_To_String |
+| 2 | `size` | `app/shared/strconv_lib.h:53` | builder: parameter of Value_To_String |
+| 2 | `String_To_Value` | `app/shared/strconv_lib.h:54` | as the pairs' |
+| 2 | `text` | `app/shared/strconv_lib.h:54` | builder: parameter of String_To_Value |
+| 2 | `value` | `app/shared/strconv_lib.h:54` | builder: parameter of String_To_Value |
+| 2 | `Value_To_String` | `app/shared/strconv_lib.h:55` | builder: as the pairs' |
+| 2 | `buf` | `app/shared/strconv_lib.h:55` | builder: parameter of Value_To_String |
+| 2 | `size` | `app/shared/strconv_lib.h:55` | builder: parameter of Value_To_String |
+| 2 | `String_To_Value` | `app/shared/strconv_lib.h:56` | builder: as the pairs' |
+| 2 | `text` | `app/shared/strconv_lib.h:56` | builder: parameter of String_To_Value |
+| 2 | `Value_To_String` | `app/shared/strconv_lib.h:57` | builder: as the pairs' |
+| 2 | `buf` | `app/shared/strconv_lib.h:57` | builder: parameter of Value_To_String |
+| 2 | `size` | `app/shared/strconv_lib.h:57` | builder: parameter of Value_To_String |
+| 2 | `String_To_Value` | `app/shared/strconv_lib.h:58` | builder: as the pairs' |
+| 2 | `text` | `app/shared/strconv_lib.h:58` | builder: parameter of String_To_Value |
+| 2 | `Value_To_String` | `app/shared/strconv_lib.h:59` | builder: as the pairs' |
+| 2 | `buf` | `app/shared/strconv_lib.h:59` | builder: parameter of Value_To_String |
+| 2 | `size` | `app/shared/strconv_lib.h:59` | builder: parameter of Value_To_String |
+| 2 | `String_To_Value` | `app/shared/strconv_lib.h:60` | builder: as the pairs' |
+| 2 | `text` | `app/shared/strconv_lib.h:60` | builder: parameter of String_To_Value |
+| 2 | `Type_Name` | `app/shared/strconv_lib.h:66` | builder: the pairs' type-name overload (kv_pair.h's Get_Type_Name passes the value) |
+| 2 | `Type_Name` | `app/shared/strconv_lib.h:67` | builder: the pairs' type-name overload (kv_pair.h's Get_Type_Name passes the value) |
+| 2 | `Type_Name` | `app/shared/strconv_lib.h:68` | builder: the pairs' type-name overload |
+| 2 | `Type_Name` | `app/shared/strconv_lib.h:69` | builder: the pairs' type-name overload (kv_pair.h's Get_Type_Name passes the value) |
+| 2 | `Type_Name` | `app/shared/strconv_lib.h:70` | builder: the pairs' type-name overload |
+| 2 | `Type_Name` | `app/shared/strconv_lib.h:71` | builder: the pairs' type-name overload (kv_pair.h's Get_Type_Name passes the value) |
+| 2 | `Type_Name` | `app/shared/strconv_lib.h:72` | builder: the pairs' type-name overload |
 | 2 | `Get` | `app/shared/string_value.h:20` | describes what it does |
 | 2 | `Set` | `app/shared/string_value.h:21` | describes what it does |
 | 2 | `Erase_Char` | `app/shared/symbol_substitution.cpp:98` | describes what it does (not in the client: a one-line layer, D272) |
@@ -26861,8 +26919,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `visitor` | `app/shared/unknown_login_data.h:73` | builder: parameter of Add_Pairs |
 | 2 | `new` | `app/shared/unknown_new.cpp:7` | builder: the standard placement form |
 | 2 | `p` | `app/shared/unknown_new.cpp:7` | builder: parameter of new |
-| 2 | `Type_Name` | `app/shared/unknown_packetdata.h:30` | builder: the pairs' type-name overload |
-| 2 | `Type_Name` | `app/shared/unknown_packetdata.h:31` | builder: the pairs' type-name overload |
 | 2 | `object` | `app/shared/unknown_px_callbacks.h:27` | builder: parameter of PxBoxCallback |
 | 2 | `callback` | `app/shared/unknown_px_callbacks.h:27` | builder: parameter of PxBoxCallback |
 | 2 | `extent` | `app/shared/unknown_px_callbacks.h:27` | builder: parameter of PxBoxCallback |
