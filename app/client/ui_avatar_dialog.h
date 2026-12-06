@@ -15,7 +15,7 @@ class AvatarPipClass;
 class ButtonGadgetClass;
 class AvatarClass;
 
-class FontSplitStringClass;
+class SplitStringFontClass;
 class FontSys;
 
 // The dialog (0x1B4 bytes, tables 0xAEF844 / 0xAEF838 / 0xAEF82C; constructor 0x551FB0, made by ui_cpit.cpp's 0x57DD20
@@ -53,7 +53,7 @@ public:
 	int Answer;											// +0xDC (the answer chosen, -1 none)  // NAME 2: what it holds
 	bool Unknown0E0;									// +0xE0 (an answer was chosen: slot +0x60 closes once the avatar is done)
 	RefCountPtr<AvatarClass> AvatarRObj;	// +0xE4 (0x552FC0 stores Create_NEW 0x53CF50's through the same-type operator=: the client reloads the source into ecx)  // NAME 2 builder: the FAIL_IF '!AvatarRObj'
-	FontSplitStringClass *Split;						// +0xE8 (the text's lines)  // NAME 2: what it does
+	SplitStringFontClass *Split;						// +0xE8 (the text's lines)  // NAME 2: what it does
 	std::string Text;									// +0xEC (the avatar's text)  // NAME 2: what it holds
 	std::string Answers[NUM_ANSWERS];					// +0xFC (0x553500)  // NAME 3 agree qwen+sonnet: what they hold
 	std::string Replies[NUM_ANSWERS];					// +0x14C (0x5537A0: said when its answer is chosen)  // NAME 3 agree qwen+sonnet: what they hold

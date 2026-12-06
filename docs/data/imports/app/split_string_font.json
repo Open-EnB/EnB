@@ -1,7 +1,7 @@
 {
  "ambiguous": [],
  "copy": "reconstructed",
- "description": "the object 0x4FA8F0-0x4FAC0F after split_string.cpp (its guarded static 0x4FABF0; no __FILE__, neutral name D10, placement provisional D137): FontSplitStringClass, all exact (LS1)",
+ "description": "the object 0x4FA8F0-0x4FAC0F after split_string.cpp (its guarded static 0x4FABF0; no __FILE__, file name from the class's thunk-order name, placement provisional D137): SplitStringFontClass, all exact (LS1)",
  "expected": {},
  "in_tree": [
   "0x42B320",
@@ -16,7 +16,7 @@
   "0x4FABF0"
  ],
  "merged": [],
- "name": "shared/unknown_font_split_string.cpp",
+ "name": "shared/split_string_font.cpp",
  "shared": [
   "0x42B320",
   "0x42F250",

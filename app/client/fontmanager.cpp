@@ -1,7 +1,7 @@
 // Earth & Beyond client (reconstruction): app\Client\fontmanager.cpp. Notes at the end of the file.
 #include "fontmanager.h"
 #include "..\..\wwlib\wwstring.h"
-#include "..\shared\unknown_font_split_string.h"
+#include "..\shared\split_string_font.h"
 #include <stdio.h>
 #include <math.h>
 ManagedFontClass::ManagedFontClass(RenderObjClass *object)
@@ -69,7 +69,7 @@ void ManagedFontClass::Create_Wrapped_Styles(StringInfo *def, RenderObjClass *ob
 	}
 	width -= font->font32Ptr->Get_Text_Width("...", 640.0f);
 
-	FontSplitStringClass split(font->font32Ptr, def->Text, width, 0);
+	SplitStringFontClass split(font->font32Ptr, def->Text, width, 0);	// NAME 2 builder
 	int count = split.Count();
 	float lines_height = (float)fabs(font_height * def->Spacing) * count;
 	for (int i = 0; i < count; i++) {
@@ -593,8 +593,8 @@ ManagedFontClass *FontManagerClass::Unknown_6D2AE0(const RefCountPtr<RenderObjCl
 **	The font is keyed by its render object's address: the constructor 0x6CE990 takes the object (its Get_Name
 **	is the font's name, its address the id) and loads the database's templates whose RenderObj is that name;
 **	StringInfo's implicit copy constructor 0x6CECC0 and the styles table's destructor 0x6CEBF0 follow it.
-**	0x6CF930 (LS1): a 'W' template's lines as styles, one each, through FontSplitStringClass
-**	(unknown_font_split_string.cpp) at the template's width less "..."'s; exact once the lines' bottom
+**	0x6CF930 (LS1): a 'W' template's lines as styles, one each, through SplitStringFontClass
+**	(split_string_font.cpp) at the template's width less "..."'s; exact once the lines' bottom
 **	is WWMath::Max(y, height - box + y) with height kept apart from the box (VC6 hoists only the
 **	difference into the loop's preheader; a precomputed total or a ternary leave fisub / fcom forms).
 **	The depth lever (workflow.md 3.1) made the destructor and 0x6D1C10 exact: the client calls the

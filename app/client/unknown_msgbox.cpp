@@ -14,7 +14,7 @@
 #include "..\input\input.h"
 #include "..\input\inpdsp.h"
 #include "..\audio\soundlib.h"
-#include "..\shared\unknown_font_split_string.h"
+#include "..\shared\split_string_font.h"
 #include "ini.h"
 #include "wwstring.h"
 #include "nstrdup.h"
@@ -345,7 +345,7 @@ void DialogBoxInterface::Set_Message_Text(const char *text, int width)
 {
 	RefCountPtr<FontSys> first = Unknown_589CA0(((DynamicWindowRenderObjectClass *)Headers[0])->Get_Render_Object());
 	RefCountPtr<Font32Bit> *font = &first->Font;	// (FontSys::Font held as a RefCountPtr: the client loads the font before the text through a local)
-	FontSplitStringClass split(*font, text, (float)width, 0);
+	SplitStringFontClass split(*font, text, (float)width, 0);	// NAME 2 builder
 	INIClass ini("dialogbox.ini");
 	unsigned int count = min(split.Count(), (unsigned int)MaxLines);
 	unsigned int i;

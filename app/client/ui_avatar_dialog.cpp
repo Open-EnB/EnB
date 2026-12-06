@@ -18,7 +18,7 @@
 #include "rendobj.h"
 #include "..\audio\soundlib.h"
 #include "..\shared\avatar_desc.h"
-#include "..\shared\unknown_font_split_string.h"
+#include "..\shared\split_string_font.h"
 #include "..\shared\g_assert.h"
 #include "..\shared\auth_product.h"
 #include "..\shared\ro_funcs.h"
@@ -130,7 +130,7 @@ void AvatarDialogInterface::One_Time()
 		_snprintf(name, sizeof(name), "Talk%02d_TLI01A_AV", j);
 		Talk[j] = Create_Peek(TheFontManager->Get_Style(name, InterfaceMesh->Peek_Object()));
 	}
-	Split = new FontSplitStringClass(Talk[0]->Font);
+	Split = new SplitStringFontClass(Talk[0]->Font);
 	GadgetClass *gadget = new UIBackGadget(Create_Peek(InterfaceMesh->Peek_Mesh_Object()));	// NAME 2 builder: the back gadget it makes
 	Unknown64.Unknown_6870E0(gadget, 0xB, View, 1, 0);
 	Pip = new AvatarPipClass;
@@ -328,7 +328,7 @@ void AvatarDialogInterface::Set_Text(std::string text)
 	if (talk) {
 		const AABoxClass &box = talk->Get_Bounding_Box();
 		float width = (box.Extent.X + box.Extent.X) * 0.95f;
-		Split->Split(Text.c_str(), width, 0);
+		Split->Split_String(Text.c_str(), width, 0);
 	}
 	for (int i = 0; i < 6; i++) {
 		const char *line = Split->Get(i);

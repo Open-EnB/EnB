@@ -2265,7 +2265,7 @@ slot	target	name	original	bucket	on_order	how	grade
 0x40472D	0x78E0E0	?Write@LoginNameDataClass@@UAE_NPAVLinearBuffer@@@Z	?Write@LoginNameDataClass@@UAE_NPAVLinearBufferClass@@@Z	14096	off	prop	
 0x404732	0x878390	??0CameraControlPacketClass@@QAE@PAVPacketClass@@@Z	??0CameraControlPacketClass@@QAE@PAVRawPacketClass@@@Z	2348	on	prop	confirmed
 0x404737	0x875A80	?Get@SubPartsPacket@@QAEABUSubPartStruct@@I@Z		5151	off		
-0x40473C	0x4FA790	?Get_Text_Width@SplitStringClass@@UAEMPBD@Z		10570	off		
+0x40473C	0x4FA790	?String_Width@SplitStringClass@@MAEMPBD@Z	?Get_Text_Width@SplitStringClass@@UAEMPBD@Z	2349	on	SS builder SS 2026-12-06 thunk-order names	confirmed
 0x404746	0x4AD890	?Split@AuxDataName@@ABEXXZ	?Split@NameClass@@QBEXXZ	2350	on	t2-class NameClass->AuxDataName chance 9.4e-11 S00	confirmed
 0x40474B	0x47F910	??_EOffsetRenderObjClass@@WBA@AEPAXI@Z		2350	on		confirmed
 0x404750	0x61AFC0	?Unknown_61AFC0@StarbaseShipCustomizeInterface@@QAEXXZ		3849	off		
@@ -2311,7 +2311,7 @@ slot	target	name	original	bucket	on_order	how	grade
 0x40485E	0x45D790	??_GEnvironmentMapperClass@@UAEPAXI@Z		2392	on		confirmed
 0x404863	0x5D56C0	?Create_NEW@@YA?AV?$RefCountPtr@VDialogBoxInterface@@@@PAVDialogBoxInterface@@@Z		2393	on	symbols run 2026-12-04 FR: symbols.json name in near part	confirmed
 0x40486D	0x709D60	??_G?$KVPairTemplateClass@UInvSlotStruct@@@@UAEPAXI@Z		1958	off		
-0x404872	0x4FAAC0	?Set_Font@FontSplitStringClass@@QAEXABV?$RefCountPtr@VFont32Bit@@@@@Z	?Set_Font@FontSplitStringClass@@QAEXABV?$RefCountPtr@VFont32Class@@@@@Z	1492	off	prop	
+0x404872	0x4FAAC0	?Set_Font@SplitStringFontClass@@QAEXABV?$RefCountPtr@VFont32Bit@@@@@Z	?Set_Font@FontSplitStringClass@@QAEXABV?$RefCountPtr@VFont32Class@@@@@Z	2394	on	prop; SS builder SS 2026-12-06 thunk-order names	confirmed
 0x404877	0x89B5F0	??_GManufactureSetItemCategoryPacketClass@@UAEPAXI@Z	??_GManufactureItemCatagoryPacket_122Class@@UAEPAXI@Z	2395	on	t2-class ManufactureItemCatagoryPacket_122Class->ManufactureSetItemCategoryPacketClass chance 1.1e-14 S13	confirmed
 0x40487C	0x818E40	?erase@?$vector@PAVSkillNameClass@@V?$allocator@PAVSkillNameClass@@@std@@@std@@QAEPAPAVSkillNameClass@@PAPAV3@0@Z		2858	off		
 0x404881	0x6BCF00	?Set_YSpacing@Font32Bit@@UAEHH@Z	?Set_YSpacing@Font32Class@@UAEHH@Z	2395	on	t2-class Font32Class->Font32Bit chance 8.6e-24 S04	confirmed
@@ -4744,7 +4744,7 @@ slot	target	name	original	bucket	on_order	how	grade
 0x4083FF	0x487900	?Reload@SplineDatabaseClass@@QAE_NXZ		11051	off		
 0x408404	0x871EE0	?Get_Data_Size@GMResetMissionRequestPacketClass@@UAEHXZ	?Get_Data_Size@GMResetMissionPacketClass@@UAEHXZ	4880	on	t2-class GMResetMissionPacketClass->GMResetMissionRequestPacketClass chance 6.7e-12 S07	confirmed
 0x408409	0x62A560	?_Construct@std@@YAXPAUColorizationRegionStruct@@ABU2@@Z		7340	off		
-0x40840E	0x4FA9C0	??_GFontSplitStringClass@@UAEPAXI@Z		2913	off		
+0x40840E	0x4FA9C0	??_ESplitStringFontClass@@UAEPAXI@Z	??_GFontSplitStringClass@@UAEPAXI@Z	4880	on	SS builder SS 2026-12-06 thunk-order names	confirmed
 0x408413	0x4A8550	?Clone@DurationAccessorClass@@UBEPAV?$KVAccessorClass@I@@XZ		5104	off		
 0x408418	0x7592A0	?Get@?$DeltaTemplateAccessorClass@W4ProfessionType@@@@UAEABW4ProfessionType@@XZ		8018	off		
 0x40841D	0x4A1E20	?Unknown_38@GClass@@UAEXPAV?$ContextDataNode@PAVGClass@@PAV1@@@@Z		7395	off		
@@ -8913,7 +8913,7 @@ slot	target	name	original	bucket	on_order	how	grade
 0x40EAED	0x8A39D0	?Get_Channel@StarbaseAvatarUpdatePacketClass@@UAEHXZ		8062	on		confirmed
 0x40EAF2	0x5B9A70	?Insert_Proc_Node@UIMeshClass@@AAEXHH_N@Z	?Unknown_5B9A70@UIMeshClass@@QAEXHH_N@Z	8063	on	t2-lmethod ?Unknown_5B9A70@UIMeshClass@@QAEXHH_N@Z -> Insert_Proc_Node; chance 0.029 n2m4	probable: single-slot t2-lmethod
 0x40EAF7	0x79B6D0	??1?$vector@PAVCameraControllerClass@@V?$allocator@PAVCameraControllerClass@@@std@@@std@@QAE@XZ		8063	on	symbols run 2026-12-04 TS: symbols.json name in near part	confirmed
-0x40EAFC	0x4FA800	?Get_Char_Width@SplitStringClass@@UAEMD@Z		6905	off		
+0x40EAFC	0x4FA800	?Char_Width@SplitStringClass@@MAEMD@Z	?Get_Char_Width@SplitStringClass@@UAEMD@Z	8063	on	SS builder SS 2026-12-06 thunk-order names	confirmed
 0x40EB01	0x5EBC30	?One_Time@RefineryInterface@@UAEXXZ	?One_Time@UIRefineryClass@@UAEXXZ	8064	on	symbols run 2026-12-04 TS2: symbols.json name in near part	confirmed
 0x40EB06	0x5C6ED0	?copy@std@@YAPAPAVDeltaMission@@PAPAV2@00@Z	?copy@std@@YAPAPAVDeltaMissionClass@@PAPAV2@00@Z	13356	off	prop	
 0x40EB0B	0x4D3380	?Visit_Unary@ExprMathPostfixPrinterClass@@UAEXPAVExprMathTreeUnary@@@Z	?Visit_Unary@ExprMathPostfixPrinterClass@@UAEXPAVExprMathUnaryClass@@@Z	3113	off	prop	
@@ -9389,7 +9389,7 @@ slot	target	name	original	bucket	on_order	how	grade
 0x40F673	0x462470	?Unknown_462470@RsTrackClass@@QAEXPAVProjectionDefClass@@PAVProjectionManagerClass@@@Z	?Unknown_462470@RsTrackClass@@QAEXPAVProjectionDefClass@@PAVProjectorManagerClass@@@Z	2632	off	prop	
 0x40F678	0x6DCD50	?Remove_PIP@InterfaceRenderClass@@QAEXPAUPIPSceneStruct@@@Z		12272	off		
 0x40F67D	0x6D9930	?Class_ID@Gauge3DClass@@UBEHXZ		8416	on	symbols run 2026-12-04 TS: symbols.json name in near part	confirmed
-0x40F682	0x4FAB30	?Get_Text_Width@FontSplitStringClass@@UAEMPBD@Z		6738	off		
+0x40F682	0x4FAB30	?String_Width@SplitStringFontClass@@MAEMPBD@Z	?Get_Text_Width@FontSplitStringClass@@UAEMPBD@Z	8417	on	SS builder SS 2026-12-06 thunk-order names	confirmed
 0x40F687	0x463BF0	?Sample@HeightMapClass@@QAE?AVVector3@@ABVVector2@@@Z	?Sample@HeightFieldClass@@QAE?AVVector3@@ABVVector2@@@Z	5466	off	prop	
 0x40F68C	0x6E2680	??_GRectangle3DClass@@UAEPAXI@Z	??_GRect3DClass@@UAEPAXI@Z	8418	on	t1c-suffix ours ??_GRect3DClass@@UAEPAXI@Z	confirmed
 0x40F691	0x5BEE60	??1?$vector@PAVUIMFDItemClass@@V?$allocator@PAVUIMFDItemClass@@@std@@@std@@QAE@XZ		6731	off		
@@ -10214,7 +10214,7 @@ slot	target	name	original	bucket	on_order	how	grade
 0x410AA0	0x51A650	?Set_Single_Shader@DynamicMeshModel@@QAEXVShaderClass@@H@Z		9247	on	symbols run 2026-12-04 TS: symbols.json name in near part	confirmed
 0x410AA5	0x864350	??_GGlobalCreateCharacterPacketClass@@UAEPAXI@Z		9248	on		confirmed
 0x410AAA	0x848DA0	?String_To_Value@@YA_NPBDPAW4ProfessionBitFieldType@@@Z		10460	off		
-0x410AAF	0x4FA9F0	??1FontSplitStringClass@@UAE@XZ		7081	off		
+0x410AAF	0x4FA9F0	??1SplitStringFontClass@@UAE@XZ	??1FontSplitStringClass@@UAE@XZ	9249	on	SS builder SS 2026-12-06 thunk-order names	confirmed
 0x410AB4	0x4806F0	?Set_LOD_Bias@ProxyRenderObjClass@@UAEXM@Z	?Set_LOD_Bias@ProxyRObj@@UAEXM@Z	9250	on	t2-class ProxyRObj->ProxyRenderObjClass chance 6.2e-109 C	confirmed
 0x410AB9	0x5C2470	??1UIMFDPIPItemClass@@UAE@XZ		14719	off		
 0x410ABE	0x5DDC90	??_EPlayerShipInterface@@WIE@AEPAXI@Z	??_EUnknown5DD960Class@@WIE@AEPAXI@Z	9253	on	symbols run 2026-12-04 FR: symbols.json name in near part	confirmed
@@ -11614,7 +11614,7 @@ slot	target	name	original	bucket	on_order	how	grade
 0x412CBA	0x7E54B0	??0?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@UFactionStruct@CFactionDatabaseClass@@@std@@QAE@ABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@1@ABUFactionStruct@CFactionDatabaseClass@@@Z		14700	off		
 0x412CBF	0x7701D0	??1HTMLViewer@@QAE@XZ	??1HtmlViewClass@@QAE@XZ	10621	on	t2-class HtmlViewClass->HTMLViewer chance 9e-10 S05	confirmed
 0x412CC4	0x708C60	?Get_Type_Name@?$KVPairTemplateClass@UProjectedDecalClass@@@@UBEPBDXZ		6890	off		
-0x412CC9	0x4FA9C0	??_GFontSplitStringClass@@UAEPAXI@Z		2913	off		
+0x412CC9	0x4FA9C0	??_GSplitStringFontClass@@UAEPAXI@Z	??_GFontSplitStringClass@@UAEPAXI@Z	10621	on	SS builder SS 2026-12-06 thunk-order names	confirmed
 0x412CCE	0x85D9F0	?Get_Data_Size@GameEditorAddPacketClass@@UAEHXZ	?Get_Data_Size@Packet_7533Class@@UAEHXZ	10622	on	t2-class Packet_7533Class->GameEditorAddPacketClass chance 1.6e-15 S04	confirmed
 0x412CD3	0x7511A0	?Unknown_7511A0@SpaceClientClass@@QAEXXZ	?Unknown_7511A0@SClient@@QAEXXZ	12788	off	prop	
 0x412CD8	0x462970	?Special_Render@RenderObjClass@@UAEXAAVSpecialRenderInfoClass@@@Z		10622	on		confirmed
@@ -14288,7 +14288,7 @@ slot	target	name	original	bucket	on_order	how	grade
 0x416EC8	0x4C55A0	?_Destroy@?$vector@U?$pair@HPAVExprLexerMatch@@@std@@V?$allocator@U?$pair@HPAVExprLexerMatch@@@std@@@2@@std@@IAEXPAU?$pair@HPAVExprLexerMatch@@@2@0@Z	?_Destroy@?$vector@U?$pair@HPAVExprLexerMatchClass@@@std@@V?$allocator@U?$pair@HPAVExprLexerMatchClass@@@std@@@2@@std@@IAEXPAU?$pair@HPAVExprLexerMatchClass@@@2@0@Z	12703	off	prop	
 0x416ECD	0x736BA0	?Process_Packet@PushMessageLinePacketClass@@UAE_NPAX@Z		13326	on		confirmed
 0x416ED2	0x611F60	?Unknown_611F60@UIScutBarClass@@QAEXH@Z		10420	off		
-0x416ED7	0x4FA8F0	??0FontSplitStringClass@@QAE@ABV?$RefCountPtr@VFont32Bit@@@@PBDMH@Z	??0FontSplitStringClass@@QAE@ABV?$RefCountPtr@VFont32Class@@@@PBDMH@Z	3375	off	prop	
+0x416ED7	0x4FA8F0	??0SplitStringFontClass@@QAE@ABV?$RefCountPtr@VFont32Bit@@@@PBDMI@Z	??0FontSplitStringClass@@QAE@ABV?$RefCountPtr@VFont32Class@@@@PBDMH@Z	13326	on	prop; SS builder SS 2026-12-06 thunk-order names	confirmed
 0x416EDC	0x5DB140	??_EPopupBrowserInterface@@UAEPAXI@Z	??_GUIPopupBrowserClass@@UAEPAXI@Z	13327	on	t2-class UIPopupBrowserClass->PopupBrowserInterface chance 7.6e-12 S02	confirmed
 0x416EE1	0x461BA0	?Cast_OBBox@RenderStateTrackerClass@@UAE_NAAVOBBoxCollisionTestClass@@@Z	?Cast_OBBox@RsTrackClass@@UAE_NAAVOBBoxCollisionTestClass@@@Z	13328	on	symbols run 2026-12-04 TS: symbols.json name in near part	confirmed
 0x416EE6	0x89EAE0	?Encode@NavigationPacketClass@@UAEPAVPacketClass@@XZ	?Build@NavigationPacketClass@@UAEPAVRawPacketClass@@XZ	13329	on	prop; sigaudit Build -> Encode	confirmed
@@ -15392,6 +15392,7 @@ slot	target	name	original	bucket	on_order	how	grade
 0x418A20	0x8233B0	??_EStreamConnectionClass@@UAEPAXI@Z		14498	on		confirmed
 0x418A25	0x603EC0	??1?$vector@HV?$allocator@H@std@@@std@@QAE@XZ		8119	off		
 0x418A2A	0x88D710	?Encode@GuildPlayerPermissionsPacket@@UAEPAVPacketClass@@XZ	?Build@GuildPlayerPermissionsPacket@@UAEPAVRawPacketClass@@XZ	14501	on	prop; sigaudit Build -> Encode	confirmed
+0x418A2F	0x4F9D90	?Split_String@SplitStringClass@@QAE_NPBDMI@Z		14501	on	SS builder SS 2026-12-06 thunk-order names	confirmed
 0x418A34	0x6C61A0	?find@?$hash_map@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAUStringInfo@@U?$hash@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@U?$equal_to@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@PAUStringInfo@@@2@@std@@QAE?AU?$__hashtable_iterator@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAUStringInfo@@@std@@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@U?$hash@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@U?$_Select1st@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAUStringInfo@@@std@@@2@U?$equal_to@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@PAUStringInfo@@@2@@2@ABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@@Z	?find@?$hash_map@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAUFontStringStruct@@U?$hash@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@U?$equal_to@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@PAUFontStringStruct@@@2@@std@@QAE?AU?$_Hashtable_iterator@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAUFontStringStruct@@@std@@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@U?$hash@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@U?$_Select1st@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAUFontStringStruct@@@std@@@2@U?$equal_to@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@PAUFontStringStruct@@@2@@2@ABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@@Z	14504	on	prop; stl30 SGI STL 3.0 spelling (identifier swap)	confirmed
 0x418A43	0x7E1C80	?Slot12@Sub14CImplClass@@UAEPBDH@Z		1994	off		
 0x418A48	0x886F10	?Get_Data_Size@FindPlayerRequestPacketClass@@UAEHXZ		14505	on		confirmed

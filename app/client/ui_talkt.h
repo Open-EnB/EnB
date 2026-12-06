@@ -9,7 +9,7 @@ class TalkTreePacketClass;
 struct TalkTreeResponseStruct;
 class ButtonGadgetClass;
 class FontSys;
-class FontSplitStringClass;
+class SplitStringFontClass;
 class AudibleSoundClass;
 class TradeInterface;
 class DynamicWindowClass;
@@ -56,7 +56,7 @@ public:
 	RefCountPtr<FontSys> NPCLines[6];			// +0xF8  // NAME 2 builder: the G_ASSERT's 'NPCLines[lp]'
 	RefCountPtr<FontSys> NPCName;				// +0x110  // NAME 2 builder: the FAIL_IF's '!NPCName'
 	RefCountPtr<FontSys> ReplyFont;					// +0x114 ('Reply_%s')  // NAME 3 agree qwen+sonnet; was Reply: the style's name
-	FontSplitStringClass *NPCTextSplit;				// +0x118  // NAME 3 agree qwen+sonnet; was NPCSplit: what it holds
+	SplitStringFontClass *NPCTextSplit;				// +0x118  // NAME 3 agree qwen+sonnet; was NPCSplit: what it holds
 	std::string NpcSoundFileName;						// +0x11C (TALK_TREE's NPCSoundFileName)  // NAME 3 agree qwen+sonnet; was SpeechFile: what it holds
 	RefCountPtr<AudibleSoundClass> NPCSpeechHandle;	// +0x12C  // NAME 2 builder: the FAIL_IF's 'NPCSpeechHandle'
 	std::string NPCText;						// +0x130  // NAME 2: what it holds

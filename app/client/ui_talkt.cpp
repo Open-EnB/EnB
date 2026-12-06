@@ -19,7 +19,7 @@
 #include "local_interface_sort.h"
 #include "..\audio\soundlib.h"
 #include "..\packets\pktalktreeaction.h"
-#include "..\shared\unknown_font_split_string.h"
+#include "..\shared\split_string_font.h"
 #include "..\shared\g_assert.h"
 #include "..\shared\auth_product.h"
 
@@ -170,7 +170,7 @@ void TalkTreeInterface::One_Time()
 
 		G_ASSERT(NPCLines[lp]);
 	}
-	NPCTextSplit = new FontSplitStringClass(NPCLines[0]->Font);
+	NPCTextSplit = new SplitStringFontClass(NPCLines[0]->Font);
 	for (int i = 0; i < ANSWER_COUNT; i++) {
 		sprintf(name, "ANSWER%02d", i);
 		Buttons[i + 1] = new ButtonGadgetClass(InterfaceMesh, name, GadgetClass::LEFTPRESS | GadgetClass::LEFTRELEASE | GadgetClass::RIGHTPRESS | GadgetClass::RIGHTRELEASE, 4);
@@ -398,7 +398,7 @@ void TalkTreeInterface::Process_Packet(TalkTreePacketClass *packet)
 	}
 	Clear_Responses(Responses);
 	packet->Swap_Responses(Responses);
-	NPCTextSplit->Split(packet->NPCSay.c_str(), (float)NPCLineWidth, 0);
+	NPCTextSplit->Split_String(packet->NPCSay.c_str(), (float)NPCLineWidth, 0);
 	if (NPCSpeechHandle) { NPCSpeechHandle->Stop(true); NPCSpeechHandle = NULL; } NpcSoundFileName.erase();	// Unknown_64E640, written inline
 	NpcSoundFileName = packet->NPCSoundFileName;
 	Unknown_64DB20(true);
@@ -777,7 +777,7 @@ bool TalkTreeInterface::Unknown_64DF80(bool clear)
 		FAIL_IF(!font) continue;
 		if (lp < count) {
 			TalkTreeResponseStruct &entry = Responses[lp];
-			FontSplitStringClass split(font->Font, entry.Text.c_str(), (float)AnswerLineWidth, 0);
+			SplitStringFontClass split(font->Font, entry.Text.c_str(), (float)AnswerLineWidth, 0);	// NAME 2 builder
 			std::string text(split.Get(0));	// NAME 3 agree qwen+sonnet
 			if (split.Count() > 1) {
 				Unknown16C[lp] = true;
@@ -884,7 +884,7 @@ void TalkTreeInterface::Unknown_64E7A0()
 
 
 	FAIL_IF(!font) return;
-	const TalkTreeResponseStruct &response = Responses[Unknown174];	FontSplitStringClass split(font->Font, response.Text.c_str(), (float)AnswerLineWidth, 0);
+	const TalkTreeResponseStruct &response = Responses[Unknown174];	SplitStringFontClass split(font->Font, response.Text.c_str(), (float)AnswerLineWidth, 0);	// NAME 2 builder [split 2]
 	int count = split.Count();
 	for (int i = 0; i < count; i++) {
 		if (!font) {

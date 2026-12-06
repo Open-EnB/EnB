@@ -62,7 +62,7 @@
 
 
 
-#include "..\shared\unknown_font_split_string.h"	// FontSplitStringClass: the text wrapper Add_Line splits a text with (0x2C bytes, constructor 0x4FA8F0)
+#include "..\shared\split_string_font.h"	// SplitStringFontClass: the text wrapper Add_Line splits a text with (0x2C bytes, constructor 0x4FA8F0)
 
 
 
@@ -479,8 +479,8 @@ void LineDisplayInterface::Add_Line(const char *text, int display_time, const ch
 	}
 	RefCountPtr<LineDisplayTextClass> font_text = Find_Text(font);
 	if (font_text) {
-		FontSplitStringClass *wrap = new FontSplitStringClass(font_text->Font);
-		wrap->Split(text, 575.0f, 0);
+		SplitStringFontClass *wrap = new SplitStringFontClass(font_text->Font);	// NAME 2 builder
+		wrap->Split_String(text, 575.0f, 0);
 		int count = wrap->Count();
 		if (!count) {
 			return;

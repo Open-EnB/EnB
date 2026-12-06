@@ -15,7 +15,7 @@
 #include "layer.h"
 #include "scene.h"
 #include "..\common\stredit.h"
-#include "..\shared\unknown_font_split_string.h"
+#include "..\shared\split_string_font.h"
 #include "..\kernel\kernel.h"
 #include "..\audio\soundlib.h"
 #include "..\input\input.h"
@@ -142,7 +142,7 @@ TextEditorGadget::TextEditorGadget(InterfaceMemberClass *iface, const RefCountPt
 	}
 	Cursor = Unknown_685680(iface, RefCountPtr<RenderObjClass>());
 	Edit = new StringEditClass(maxlen, text, TEXT_GADGET_FLAGS, NULL);
-	Split = new FontSplitStringClass(RefCountPtr<Font32Bit>());
+	Split = new SplitStringFontClass(RefCountPtr<Font32Bit>());
 	Split->Set_Escaped_New_Lines(false);
 	Split->Set_Trim_Last(false);
 	Split->Set_Trim_Lines(false);
@@ -378,7 +378,7 @@ void TextEditorGadget::Update_Lines(bool split)
 {
 	if (split) {
 		char *text = Edit->Get_String();
-		Split->Split(text, (float)Width, Edit->Cursor - Edit->String);
+		Split->Split_String(text, (float)Width, Edit->Cursor - Edit->String);
 		delete text;
 		CursorLine = Split->CursorLine;
 		CursorColumn = Split->CursorColumn;
