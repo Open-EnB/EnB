@@ -1,0 +1,956 @@
+#!/usr/bin/env python3
+"""keymap.py: the key-deficit map of the residue-held pairs and a cross-file solver for it.
+
+c2 breaks some optimizer ties by c1xx key % 64 (docs/workflow.md 3.4, "The pads and the key residue"); a declaration our
+headers lack at position p shifts the key of every symbol made after p in that unit. keyshift.py measures the uniform
+window (n keys at the unit's start); this tool measures where a pair's window depends on the position of the shift,
+and solves for deficits (header or position, keys mod 64) that make the most residue-held pairs exact while every pair
+exact now stays exact.
+
+  keymap.py measure FILE VARIANT... [--host IP | --pool K] [--fresh]
+      like keyshift.py shift, with positions inside the unit too. A VARIANT is a comma list of POS:N (N keys, `extern
+      int` declarations, inserted before POS). POS: an include boundary (profile.tsv's index; 0 the unit's start; E its
+      end), iIDX (a line index of the faithful text, at top level), @LINE (the first top-level point at or after LINE
+      of the unit's own .cpp) or @NAME#LINE (the same in the file whose base name is NAME). Results (exact address ->
+      symbol per variant, each POS's resolved index) accumulate in .work/keymap/<stem>/measure.json.
+  keymap.py locate FILE N [--host IP | --pool K]
+      compiles the unit with N keys at its start (an N in the window of the pairs to be found), /FAs: records per exact
+      address its symbol and the faithful-text index of its definition (its first `; LINE :` listing line), and the
+      unit's include boundaries, in .work/keymap/<stem>/unit.json.
+  keymap.py windows [STEM...]
+      per target pair (targets.txt) its window at every measured position, the definition index, and whether the
+      window is position-free (the same at the unit's start and just before the definition).
+  keymap.py solve [--targets FILE] [--candidates FILE] [--top K] [--md OUT]
+      the solver: single deficits (header end, keys mod 64) ranked by pairs fixed with none of the pairs exact now
+      broken, then pairs of them; per file the deficits right after its includes that fix all its pairs; a candidate
+      list (HEADER KEYS per line, or E1's markdown table: a .h name and a signed key count on one line) is checked
+      against the measured windows. --md writes the keymap.md report.
+
+Windows: keyshift.py's shift.json (0:N variants, the uniform window) and measure.json's single-POS variants. A pair's
+window at a deficit position q is the measured window of the nearest measured position at or before q when the next
+measured position after q has the same window (inferred: no used symbol declared between), else unknown. Deficits
+after a definition do not touch it. Several deficits before one pair: their sum, when all sit in one window region;
+else the pair is listed to be confirmed with a measure variant.
+"""
+import argparse
+import json
+import os
+import re
+import shutil
+import sys
+from collections import defaultdict
+from itertools import combinations
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+if HERE not in sys.path:
+    sys.path.insert(0, HERE)
+import keyshift as ks  # noqa: E402
+
+REPO = ks.REPO
+OUT = os.path.join(REPO, '.work', 'keymap')
+TARGETS = os.path.join(REPO, '.work', 'run-2026-12-06', 'targets.txt')
+ALL = frozenset(range(64))
+
+
+# ---------------------------------------------------------------- the text side (pure; tested)
+
+def base(path):
+    return re.split(r'[\\/]', path)[-1].lower()
+
+
+def is_top(i, lines, srcmap):
+    """Index I is a clean place for a declaration: top level (srcmap) and the text before it ends a declaration
+    (faithful's statement tracking does not see `inline`, `template <...>` or a return type on its own line)."""
+    if i >= len(lines):
+        return True
+    if i < 0 or not srcmap[i][2]:
+        return False
+    j = i - 1
+    while j >= 0 and not lines[j].strip():
+        j -= 1
+    if j < 0:
+        return True
+    prev = lines[j].rstrip()
+    return prev.lstrip().startswith('#') or prev.endswith((';', '}', '{'))
+
+
+def top_before(i, lines, srcmap):
+    """The nearest clean index at or before I."""
+    i = min(i, len(lines))
+    while i > 0 and not is_top(i, lines, srcmap):
+        i -= 1
+    return i
+
+
+def resolve(pos, lines, bounds, srcmap):
+    """POS (see measure) -> an index of LINES (insert before it)."""
+    if pos == 'E':
+        return len(lines)
+    if pos[0] == 'i':
+        idx = int(pos[1:])
+        if not (0 <= idx <= len(lines)) or not is_top(idx, lines, srcmap):
+            raise SystemExit(f'keymap: index {idx} is not at top level')
+        return idx
+    if pos[0] == '@':
+        spec = pos[1:]
+        if '#' in spec:
+            name, line = spec.rsplit('#', 1)
+            want = lambda f: f is not None and base(f) == name.lower()  # noqa: E731
+        else:
+            main = srcmap_main(srcmap)
+            name, line = main, spec
+            want = lambda f: f == main  # noqa: E731
+        line = int(line)
+        for i, (f, ln, top) in enumerate(srcmap):
+            if top and ln is not None and ln >= line and want(f) and is_top(i, lines, srcmap):
+                return i
+        raise SystemExit(f'keymap: no top-level point at or after {name} line {line}')
+    k = int(pos)
+    return 0 if k == 0 else bounds[k - 1][0]
+
+
+def srcmap_main(srcmap):
+    return next(f for f, _, _ in srcmap if f is not None)
+
+
+def parse_variant(variant):
+    out = []
+    for part in variant.split(','):
+        pos, n = part.rsplit(':', 1)
+        out.append((pos, int(n)))
+    return out
+
+
+def render(lines, inserts, vid):
+    """LINES with n `extern int` declarations before each index of INSERTS [(index, n)]."""
+    at = defaultdict(list)
+    for j, (idx, n) in enumerate(inserts):
+        if n:
+            at[idx].append(' '.join(f'extern int KMAP_{vid}_{j}_{i:03d};' for i in range(n)))
+    out = []
+    for i, line in enumerate(lines):
+        out.extend(at.get(i, ()))
+        out.append(line)
+    out.extend(at.get(len(lines), ()))
+    return '\n'.join(out)
+
+
+def listing_defs(asm_lines, shift_lines=0):
+    """{symbol: faithful index of its first listed source line} of a /FAs listing (SHIFT_LINES lines inserted above)."""
+    defs, cur = {}, None
+    for l in asm_lines:
+        m = re.match(r'^(\S+)\s+PROC NEAR', l)
+        if m:
+            cur = m.group(1)
+            continue
+        if cur is not None:
+            m = re.match(r'^; (\d+)\s*:', l)
+            if m:
+                defs.setdefault(cur, int(m.group(1)) - 1 - shift_lines)
+                cur = None
+            elif ' ENDP' in l:
+                cur = None
+    return defs
+
+
+def proc_names(asm_lines):
+    """{symbol: demangled name} of a /FAs listing's PROC lines."""
+    out = {}
+    for l in asm_lines:
+        m = re.match(r'^(\S+)\s+PROC NEAR\s*;\s*(.*?)(?:, COMDAT)?\s*$', l)
+        if m:
+            out[m.group(1)] = m.group(2)
+    return out
+
+
+def find_by_name(name, lines, srcmap):
+    """The top-level index before the first line defining NAME (A::B, qualified in the text, or B inside class A's
+    body); None when not found. A heuristic for functions the listing gives no source line (EH prologues)."""
+    name = re.sub(r'<.*>', '', name)
+    parts = name.split('::')
+    if len(parts) < 2:
+        return None
+    cls, fn = parts[-2], parts[-1]
+    fn_rx = re.escape(fn).replace(r'\ ', r'\s*')
+    rx = re.compile(r'\b%s\s*::\s*%s\s*\(' % (re.escape(cls), fn_rx))
+    hit = next((i for i, l in enumerate(lines) if rx.search(l)), None)
+    if hit is None:
+        crx = re.compile(r'\b(class|struct)\s+%s\b[^;]*$' % re.escape(cls))
+        start = next((i for i, l in enumerate(lines) if crx.search(l) and srcmap[i][2]), None)
+        if start is None:
+            return None
+        frx = re.compile(r'(^|[^\w~:])%s\s*\(' % fn_rx)
+        hit = next((i for i in range(start, len(lines)) if frx.search(lines[i])), None)
+        if hit is None:
+            return None
+        return start
+    while hit > 0 and not srcmap[hit][2]:
+        hit -= 1
+    return hit
+
+
+def norm(path):
+    """A header's identity across units: backslashes single, `..` resolved, lower case."""
+    import ntpath
+    return ntpath.normpath(path.replace('\\\\', '\\').replace('/', '\\')).lower()
+
+
+def header_spans(bounds, n_lines):
+    """{file (lowercased path): (first entry index, exit index)}: exit is the boundary after the file's last segment."""
+    spans = {}
+    for k, (idx, f, _) in enumerate(bounds):
+        nxt = bounds[k + 1][0] if k + 1 < len(bounds) else n_lines
+        f = norm(f)
+        if f in spans:
+            spans[f] = (spans[f][0], nxt)
+        else:
+            spans[f] = (idx, nxt)
+    return spans
+
+
+def parse_targets(text):
+    """[(stem, address, 'target'|'fragile')] of targets.txt."""
+    out, kind = [], None
+    for line in text.splitlines():
+        if line.startswith('NOT EXACT'):
+            kind = 'target'
+        elif line.startswith('exact now'):
+            kind = 'fragile'
+        else:
+            m = re.match(r'^\s+(\w+) (0x[0-9A-F]+)\b', line)
+            if m and kind:
+                out.append((m.group(1), m.group(2), kind))
+    return out
+
+
+class Pair:
+    """One residue-sensitive pair: its windows by deficit position."""
+
+    def __init__(self, stem, addr, kind, defidx, windows, late=False, starts=None):
+        self.stem, self.addr, self.kind = stem, addr, kind
+        self.defidx = defidx                      # faithful index of its definition (None: unknown -> unit's end)
+        self.windows = sorted(windows.items())    # [(index, frozenset)], index 0 = the uniform window
+        self.late = late
+        self.starts = sorted(set(starts)) if starts is not None else None   # bisected: where each region starts
+
+    def region(self, q):
+        """(window, sure) for a deficit at index q; (None, False) when it falls between two different windows.
+        Bisected pairs: the window measured inside q's region (sure), None when the region has no full window."""
+        if self.starts is not None:
+            lo = max(x for x in self.starts if x <= q)
+            hi = min([x for x in self.starts if x > q] + [1 << 40])
+            got = [w for idx, w in self.windows if lo <= idx < hi]
+            return (got[0], True) if got else (None, False)
+        prev = nxt = None
+        for idx, w in self.windows:
+            if idx <= q:
+                prev = (idx, w)
+            elif nxt is None:
+                nxt = (idx, w)
+        if prev is None:
+            return None, False
+        if nxt is None or nxt[1] == prev[1] or prev[0] == q:
+            return prev[1], prev[0] == q
+        return None, False
+
+    def exact_now(self):
+        return 0 in self.windows[0][1]
+
+    def touches(self, q):
+        return self.late or self.defidx is None or q < self.defidx
+
+    def verdict(self, deficits):
+        """'exact' | 'not' | 'unknown' for DEFICITS [(index, keys)] of its unit."""
+        mine = [(q, m) for q, m in deficits if self.touches(q) and m % 64]
+        if not mine:
+            return 'exact' if 0 in self.windows[0][1] else 'not'
+        ws = set()
+        for q, _ in mine:
+            w, _ = self.region(q)
+            if w is None:
+                return 'unknown'
+            ws.add(w)
+        if len(ws) > 1:
+            return 'unknown'
+        return 'exact' if sum(m for _, m in mine) % 64 in ws.pop() else 'not'
+
+
+def evaluate(pairs, units, deficits, extra=None, skip=None):
+    """DEFICITS {header (norm path): keys}: {(stem, addr): verdict} over PAIRS. EXTRA {stem: [(index, keys)]}: deficits
+    at positions of one unit; SKIP {stem: set of headers}: headers whose deficit that unit does not see (a guard the
+    unit already defines)."""
+    res = {}
+    for p in pairs:
+        spans = units[p.stem]
+        d = [(spans[h][1], m) for h, m in deficits.items() if h in spans and h not in (skip or {}).get(p.stem, ())]
+        d += (extra or {}).get(p.stem, [])
+        res[(p.stem, p.addr)] = p.verdict(d)
+    return res
+
+
+def parse_candidate_rows(text):
+    """E1's TSV (header, declaration, keys, evidence, confidence, ..., keys_elsewhere) or `HEADER KEYS` lines:
+    [{'header', 'keys', 'guard', 'elsewhere': [(stem, keys)], 'confidence', 'what'}]."""
+    rows = []
+    lines = text.splitlines()
+    if lines and lines[0].startswith('header\t'):
+        cols = lines[0].split('\t')
+        for line in lines[1:]:
+            r = dict(zip(cols, line.split('\t')))
+            if not r.get('header') or not re.match(r'^-?\d+$', r.get('keys', '').strip()):
+                continue
+            g = re.search(r'#ifn?def (\w+)', r.get('declaration', ''))
+            rows.append({'header': base(r['header']), 'keys': int(r['keys']), 'guard': g.group(1) if g else None,
+                         'elsewhere': [(m.group(1).lower(), int(m.group(2))) for m in
+                                       re.finditer(r'(\w+)\.cpp\S*\s+([+-]\d+)', r.get('keys_elsewhere', '') or '')],
+                         'confidence': r.get('confidence', ''), 'what': r.get('declaration', '')[:70]})
+        return rows
+    return [{'header': h, 'keys': k, 'guard': None, 'elsewhere': [], 'confidence': '', 'what': ''}
+            for h, k in parse_candidates(text)]
+
+
+def main_start(unit):
+    """The faithful index where the unit's own file resumes after its last include (its definitions start)."""
+    main = norm(unit['bounds'][0][1]) if unit.get('bounds') else None
+    idx = 0
+    for b in unit.get('bounds', []):
+        if norm(b[1]) == main:
+            idx = b[0]
+    return idx
+
+
+def score(pairs, verdicts):
+    """(fixed: not exact now and exact after, broken: exact now and not after, unknown)."""
+    fixed = [p for p in pairs if not p.exact_now() and verdicts[(p.stem, p.addr)] == 'exact']
+    broken = [p for p in pairs if p.exact_now() and verdicts[(p.stem, p.addr)] == 'not']
+    unknown = [p for p in pairs if verdicts[(p.stem, p.addr)] == 'unknown']
+    return fixed, broken, unknown
+
+
+def ours(h, libs=False):
+    """A header of the tree (app/, or with LIBS the EA-derived libraries too), not an SDK / compiler header."""
+    h = h.lower().replace('\\\\', '\\').replace('/', '\\')
+    if '\\app\\' in h:
+        return True
+    return libs and not any(x in h for x in ('\\vc98\\', '\\sdk', 'dxsdk', '\\stlport'))
+
+
+def solve_singles(pairs, units, headers=None):
+    """[(fixed, broken, unknown, header, m)] for every header of the units and m in 1..63."""
+    if headers is None:
+        headers = sorted({h for s in units.values() for h in s})
+    out = []
+    for h in headers:
+        users = [p for p in pairs if h in units[p.stem]]
+        if not users:
+            continue
+        for m in range(1, 64):
+            v = evaluate(users, units, {h: m})
+            f, b, u = score(users, v)
+            if f:
+                out.append((f, b, u, h, m))
+    out.sort(key=lambda r: (len(r[1]) > 0, -len(r[0]), len(r[2]), len(r[1]), r[3], r[4]))
+    return out
+
+
+def solve_pairs(pairs, units, singles, top=40):
+    """Two-header deficits built from the best clean singles: [(fixed, broken, unknown, ((h1, m1), (h2, m2)))]."""
+    clean = [s for s in singles if not s[1]][:top]
+    out = []
+    for a, b in combinations(clean, 2):
+        if a[3] == b[3]:
+            continue
+        v = evaluate(pairs, units, {a[3]: a[4], b[3]: b[4]})
+        f, br, u = score(pairs, v)
+        if not br and len(f) > max(len(a[0]), len(b[0])):
+            out.append((f, br, u, ((a[3], a[4]), (b[3], b[4]))))
+    out.sort(key=lambda r: (-len(r[0]), len(r[2])))
+    return out
+
+
+def group_singles(singles):
+    """solve_singles' rows grouped by effect: [(fixed, broken, unknown, m, [headers])], the solve_singles order."""
+    out, at = [], {}
+    for f, b, u, h, m in singles:
+        key = (m, frozenset((p.stem, p.addr) for p in f), frozenset((p.stem, p.addr) for p in b),
+               frozenset((p.stem, p.addr) for p in u))
+        if key in at:
+            out[at[key]][4].append(h)
+        else:
+            at[key] = len(out)
+            out.append((f, b, u, m, [h]))
+    return out
+
+
+def fmt_headers(hs, k=4):
+    names = [short(h) for h in hs]
+    return ', '.join(names[:k]) + (f' (+{len(names) - k} more)' if len(names) > k else '')
+
+
+def file_windows(pairs, stem):
+    """keys right after the unit's includes (uniform for every pair defined in the .cpp) that keep all its pairs."""
+    ok = set(ALL)
+    for p in pairs:
+        if p.stem == stem:
+            ok &= p.windows[0][1]
+    return ok
+
+
+def parse_candidates(text):
+    """[(header base name, keys)] from `HEADER KEYS` lines or a markdown table row holding a .h name and a count."""
+    out = []
+    for line in text.splitlines():
+        m = re.search(r'([\w./\\-]+\.h)\b[^0-9+-]*?([+-]?\d+)\s*(?:keys?)?', line)
+        if m:
+            out.append((base(m.group(1)), int(m.group(2))))
+    return out
+
+
+# ---------------------------------------------------------------- the VM side
+
+def work_of(rel):
+    stem = os.path.splitext(os.path.basename(rel))[0].lower()
+    w = os.path.join(OUT, stem)
+    os.makedirs(w, exist_ok=True)
+    return stem, w
+
+
+def load_unit(rel, work):
+    srcmap = []
+    lines, bounds, _ = ks.faithful(ks.preprocess(rel, work), keep_pads=False, srcmap=srcmap)
+    return lines, bounds, srcmap
+
+
+def match_obj(obj, rel):
+    """verify.credit's match of one object, with symbols: {address '0x..': symbol} of the exact ones."""
+    import verify
+    path = os.path.join(REPO, rel.replace('/', os.sep))
+    app = verify.APP_LIBS.get(verify.lib_of(path))
+    res = verify.match_objects(verify.image(), [obj], app and app['region'], callers=True, extern_called=None,
+                               called_out={}, jobs=int(os.environ.get('ENB_MATCH_JOBS') or 1))
+    return {'0x%X' % int(r['addresses'][0], 16) if isinstance(r['addresses'][0], str) else '0x%X' % r['addresses'][0]:
+            r['symbol'] for r in res if r['status'] == 'exact'}
+
+
+def _jload(path, default):
+    if os.path.exists(path):
+        with open(path) as f:
+            return json.load(f)
+    return default
+
+
+def _jsave(path, obj):
+    tmp = path + '.tmp'
+    with open(tmp, 'w') as f:
+        json.dump(obj, f, indent=0)
+    os.replace(tmp, path)
+
+
+class Measurer:
+    """One unit's faithful text, measured variant by variant on the leased VM; results cached in measure.json."""
+
+    def __init__(self, rel, fresh=False):
+        self.rel = rel.replace('\\', '/')
+        self.stem, self.work = work_of(self.rel)
+        self.path = os.path.join(self.work, 'measure.json')
+        self.res = {} if fresh else _jload(self.path, {})
+        self.unit = None
+        self.uni = _jload(os.path.join(ks.OUT, self.stem, 'shift.json'), {})
+
+    def exact(self, v):
+        """The exact addresses of variant V (measure.json, or keyshift's shift.json for 0:N), None if unmeasured."""
+        if v in self.res:
+            return self.res[v]['exact']
+        if re.match(r'^0:\d+$', v) and v in self.uni:
+            return self.uni[v]
+        return None
+
+    def run(self, variants):
+        import verify
+        todo = [v for v in dict.fromkeys(variants) if self.exact(v) is None]
+        if not todo:
+            return
+        verify.image()
+        if self.unit is None:
+            self.unit = load_unit(self.rel, self.work)
+        lines, bounds, srcmap = self.unit
+        for k in range(0, len(todo), ks.BATCH):
+            batch = todo[k:k + ks.BATCH]
+            texts, where = {}, {}
+            for j, v in enumerate(batch):
+                ins = [(resolve(p, lines, bounds, srcmap), n) for p, n in parse_variant(v)]
+                where[v] = ins
+                texts[f'{self.stem}_k{j:02d}'] = render(lines, ins, f'{k + j:03d}')
+            objs, text = ks.compile_texts(self.rel, texts, self.work)
+            for j, v in enumerate(batch):
+                o = objs.get(f'{self.stem}_k{j:02d}')
+                if not o:
+                    print(f'{v}: no object {ks.errors_of(text)}', flush=True)
+                    raise SystemExit(f'keymap: variant {v} did not compile: {ks.errors_of(text)}')
+                self.res[v] = {'at': where[v], 'exact': sorted(ks.exact_set(o, self.rel))}
+            _jsave(self.path, self.res)
+
+
+def cmd_measure(a):
+    m = Measurer(a.file, a.fresh)
+    for v in a.variants:
+        parse_variant(v)
+    with ks.vms(a, 1):
+        m.run(a.variants)
+    watch = [w.upper().replace('0X', '0x') for w in (a.watch.split(',') if a.watch else [])]
+    for v in a.variants:
+        ex = m.exact(v)
+        if ex is not None:
+            print(f'{v:28s} {len(ex):4d} ' + ' '.join(w if w in ex else '-' * len(w) for w in watch), flush=True)
+    return 0
+
+
+def spread(ns, k):
+    """At most K of the sorted NS, evenly spread (both ends kept)."""
+    ns = sorted(ns)
+    if len(ns) <= k:
+        return ns
+    return sorted({ns[round(i * (len(ns) - 1) / (k - 1))] for i in range(k)})
+
+
+def bisect_plan(positions, sig, ns_of, intervals):
+    """One round of the breadth-first bisection: (probes {pos name: set of n}, intervals still open, breaks found).
+    POSITIONS: [(index, name)] sorted; SIG(addr, i) -> the tuple of exactness at positions[i] over the addr's samples
+    (None: not measured); INTERVALS: [(addr, lo, hi)] with SIG different at lo and hi."""
+    probes, open_, breaks = defaultdict(set), [], []
+    for addr, lo, hi in intervals:
+        if hi - lo <= 1:
+            breaks.append((addr, lo, hi))
+            continue
+        mid = (lo + hi) // 2
+        if sig(addr, mid) is None:
+            probes[positions[mid][1]].update(ns_of[addr])
+        open_.append((addr, lo, hi))
+    return probes, open_, breaks
+
+
+def bisect_step(positions, sig, intervals):
+    """After the probes of bisect_plan were measured: the intervals split at their middles."""
+    out = []
+    for addr, lo, hi in intervals:
+        mid = (lo + hi) // 2
+        s = sig(addr, mid)
+        if s != sig(addr, lo):
+            out.append((addr, lo, mid))
+        if s != sig(addr, hi):
+            out.append((addr, mid, hi))
+    return out
+
+
+def cmd_bisect(a):
+    with ks.vms(a, 1):      # the whole run on the leased VM (preprocessing too)
+        return _bisect(a)
+
+
+def _bisect(a):
+    """Per target pair of FILE: the full window at the unit's start and just before its definition; where they differ,
+    the include boundaries where the window changes (bisection on the n where the two differ)."""
+    m = Measurer(a.file)
+    unit = _jload(os.path.join(m.work, 'unit.json'), {})
+    if 'defs' not in unit:
+        raise SystemExit('keymap bisect: run keymap.py locate first')
+    if a.addrs:
+        addrs = [x.upper().replace('0X', '0x') for x in a.addrs.split(',')]
+    else:
+        with open(a.targets) as f:
+            addrs = [ad for st, ad, _ in parse_targets(f.read()) if st == m.stem]
+    m.unit = load_unit(m.rel, m.work)
+    lines_, _, srcmap_ = m.unit
+    for ad in addrs:
+        if ad in unit['defs']:
+            unit['defs'][ad]['index'] = top_before(unit['defs'][ad]['index'], lines_, srcmap_)
+    _jsave(os.path.join(m.work, 'unit.json'), unit)
+    def_of = {ad: unit['defs'][ad]['index'] if ad in unit['defs'] else unit['n_lines'] for ad in addrs}
+    full = list(range(64))
+    out_path = os.path.join(m.work, 'bisect.json')
+    out = _jload(out_path, {})
+    if True:     # inside cmd_bisect's lease
+        m.run([f'0:{n}' for n in full] + [f'i{def_of[ad]}:{n}' for ad in addrs for n in full])
+        bounds = unit['bounds']
+        ns_of, intervals, positions_of = {}, [], {}
+        last = max(def_of.values()) if addrs else 0
+        positions = [(0, '0')] + [(b[0], str(k + 1)) for k, b in enumerate(bounds) if 0 < b[0] < last]
+        positions += [(def_of[ad], f'i{def_of[ad]}') for ad in addrs]
+        positions = sorted(dict((i, n) for i, n in sorted(positions, key=lambda x: (x[0], x[1] != '0'))).items())
+        pos_index = {name: i for i, (_, name) in enumerate(positions)}
+        for ad in addrs:
+            d = def_of[ad]
+            w0 = {n for n in full if ad in m.exact(f'0:{n}')}
+            wd = {n for n in full if ad in m.exact(f'i{d}:{n}')}
+            diff = sorted(set(full) - (w0 & wd) - (set(full) - w0 - wd))
+            ns_of[ad] = spread(diff, a.samples)
+            out[ad] = {'w0': sorted(w0), 'wdef': sorted(wd), 'def': d, 'samples': ns_of[ad], 'breaks': []}
+            if diff:
+                intervals.append((ad, 0, pos_index[f'i{d}']))
+
+        def sig(ad, i):
+            r = [m.exact(f'{positions[i][1]}:{n}') for n in ns_of[ad]]
+            return None if any(x is None for x in r) else tuple(ad in x for x in r)
+
+        rounds = 0
+        while intervals:
+            probes, intervals, found = bisect_plan(positions, sig, ns_of, intervals)
+            for ad, lo, hi in found:
+                out[ad]['breaks'].append([positions[lo][0], positions[hi][0], positions[hi][1],
+                                          list(sig(ad, lo)), list(sig(ad, hi))])
+            m.run([f'{p}:{n}' for p, ns in probes.items() for n in sorted(ns)])
+            intervals = bisect_step(positions, sig, intervals)
+            rounds += 1
+            print(f'round {rounds}: {len(probes)} probes, {len(intervals)} open, '
+                  f'{sum(len(o["breaks"]) for o in out.values())} breaks', flush=True)
+        if a.full:
+            want = []
+            for ad in addrs:
+                for br in out[ad]['breaks'][:-1]:
+                    want += [f'{br[2]}:{n}' for n in full]
+            m.run(want)
+        _jsave(out_path, out)
+    for ad in addrs:
+        o = out[ad]
+        print(f'{m.stem} {ad}: w0 {fmt_w(frozenset(o["w0"]))}; before def ({o["def"]}) {fmt_w(frozenset(o["wdef"]))}; '
+              f'breaks at {[ (b[2], short(srcmap_file(unit, b[1]))) for b in o["breaks"]]}')
+    return 0
+
+
+def srcmap_file(unit, idx):
+    """The file of the include boundary at faithful index IDX (unit.json's bounds), or the unit's own file."""
+    for b in unit['bounds']:
+        if b[0] == idx:
+            return b[1]
+    return unit.get('rel', '')
+
+
+def cmd_locate(a):
+    import verify
+    vc6, libdefs, _ = ks._libs()
+    rel = a.file.replace('\\', '/')
+    stem, work = work_of(rel)
+    verify.image()
+    with ks.vms(a, 1):
+        lines, bounds, srcmap = load_unit(rel, work)
+        text = render(lines, [(0, a.n)], 'L')
+        mdir = os.path.join(work, 'loc')
+        shutil.rmtree(mdir, ignore_errors=True)
+        os.makedirs(mdir)
+        mpath = os.path.join(mdir, stem + '_loc.cpp')
+        with open(mpath, 'w', encoding='latin1', newline='\n') as f:
+            f.write(text)
+        with vc6.vm_lock():
+            vc6.sync([mdir])
+            stamp = ks._stamp()
+            objdir = f'{vc6.WORK}{ks.BS}ks_{stamp}'
+            cmd = [libdefs.flags_for([os.path.join(REPO, rel.replace('/', os.sep))]), '/FAs',
+                   f'/Fa"{objdir}{ks.BS}{stem}.asm"', f'/Fo"{objdir}{ks.BS}{stem}.obj"',
+                   f'/Tp "{vc6.under_root(mpath)[0]}"']
+            rsp = ks._rsp(cmd, stamp)
+            got = os.path.join(work, 'locout')
+            shutil.rmtree(got, ignore_errors=True)
+            ctext = ks._run_and_fetch([f'mkdir "{objdir}"', f'cl @"{rsp}"'], objdir, f'{stem}.asm {stem}.obj', stamp,
+                                      got)
+            vc6.ssh(f'cmd /c del "{rsp}"', check=False)
+    asm, obj = os.path.join(got, stem + '.asm'), os.path.join(got, stem + '.obj')
+    if not (os.path.exists(asm) and os.path.exists(obj)):
+        raise SystemExit('keymap locate: no listing / object\n' + ctext[-2000:])
+    with open(asm, encoding='latin1') as f:
+        defs = listing_defs(f, shift_lines=1 if a.n else 0)
+    with open(asm, encoding='latin1') as f:
+        names = proc_names(f)
+    exact = match_obj(obj, rel)
+    upath = os.path.join(work, 'unit.json')
+    unit = _jload(upath, {'defs': {}})
+    unit['rel'] = rel
+    unit['n_lines'] = len(lines)
+    unit['bounds'] = bounds
+    for ad, sym in exact.items():
+        how = 'listing'
+        i = defs.get(sym)
+        if i is None and sym in names:
+            i, how = find_by_name(names[sym], lines, srcmap), 'name'
+        if i is None:
+            continue
+        i = top_before(i, lines, srcmap)
+        f_, ln, _ = srcmap[i] if 0 <= i < len(srcmap) else (None, None, None)
+        unit['defs'][ad] = {'symbol': sym, 'name': names.get(sym), 'index': i, 'file': f_, 'line': ln, 'how': how}
+    _jsave(upath, unit)
+    print(f'keymap locate {rel} at {a.n}: {len(exact)} exact, {len(unit["defs"])} definitions located -> {upath}')
+    for w in (a.watch.split(',') if a.watch else []):
+        w = w.upper().replace('0X', '0x')
+        print(' ', w, unit['defs'].get(w, 'not located'))
+    return 0
+
+
+# ---------------------------------------------------------------- the solver side
+
+def load_pairs(targets_path):
+    """(pairs, units {stem: header spans}, notes) from targets.txt, keyshift's shift.json and keymap's files."""
+    with open(targets_path) as f:
+        tg = parse_targets(f.read())
+    pairs, units, notes = [], {}, {}
+    for stem, addr, kind in tg:
+        uni = _jload(os.path.join(ks.OUT, stem, 'shift.json'), {})
+        meas = _jload(os.path.join(OUT, stem, 'measure.json'), {})
+        unit = _jload(os.path.join(OUT, stem, 'unit.json'), {})
+        w0 = {int(v.split(':')[1]) for v, ex in uni.items() if re.match(r'^0:\d+$', v) and addr in ex}
+        n0 = {int(v.split(':')[1]) for v in uni if re.match(r'^0:\d+$', v)}
+        for v, r in meas.items():
+            if re.match(r'^0:\d+$', v):
+                n0.add(int(v.split(':')[1]))
+                if addr in r['exact']:
+                    w0.add(int(v.split(':')[1]))
+        if len(n0) < 64:
+            notes[(stem, addr)] = f'uniform window from {len(n0)} of 64 shifts'
+        windows = {0: frozenset(w0)}
+        bypos = defaultdict(dict)
+        for v, r in meas.items():
+            terms = parse_variant(v)
+            if len(terms) != 1 or terms[0][0] == '0':
+                continue
+            idx = r['at'][0][0]
+            bypos[idx][terms[0][1]] = addr in r['exact']
+        late = False
+        for idx, got in bypos.items():
+            if len(got) == 64:
+                w = frozenset(n for n, ok in got.items() if ok)
+                if idx >= unit.get('n_lines', 1 << 30):
+                    late = w != ALL and w != frozenset()
+                    continue
+                windows[idx] = w
+        d = unit.get('defs', {}).get(addr)
+        bis = _jload(os.path.join(OUT, stem, 'bisect.json'), {}).get(addr)
+        starts = None
+        if bis is not None:
+            starts = [0] + [b[1] for b in bis['breaks']]
+            windows.setdefault(bis['def'], frozenset(bis['wdef']))
+        pairs.append(Pair(stem, addr, kind, d['index'] if d else None, windows, late, starts))
+        if 'bounds' in unit and stem not in units:
+            units[stem] = header_spans([tuple(b) for b in unit['bounds']], unit['n_lines'])
+    return pairs, units, notes
+
+
+def fmt_w(w):
+    return ks.fmt_runs(ks.windows(w)) if w != ALL else 'all'
+
+
+def short(h):
+    h = h.replace('\\\\', '\\')
+    m = re.search(r'\\(app|wwlib|ww3d2|wwmath|wwaudio|wwdebug|wwsaveload|wwshade|wnet|wlib|include|sdk)\\(.*)$', h, re.I)
+    return (m.group(1) + '/' + m.group(2).replace('\\', '/')) if m else base(h)
+
+
+def cmd_windows(a):
+    pairs, units, notes = load_pairs(a.targets)
+    for p in pairs:
+        if a.stems and p.stem not in a.stems:
+            continue
+        ws = '; '.join(f'{("i%d" % i) if i else "0"}: {fmt_w(w)}' for i, w in p.windows)
+        free = len({w for _, w in p.windows}) == 1
+        print(f'{p.stem:22s} {p.addr} {p.kind:8s} def {p.defidx} {"late " if p.late else ""}'
+              f'{"position-free" if free and len(p.windows) > 1 else ""} | {ws} {notes.get((p.stem, p.addr), "")}')
+    return 0
+
+
+def check_candidates(pairs, units, cands):
+    """(fixed, broken, unknown) with every candidate of CANDS applied (parse_candidate_rows' rows)."""
+    raw = {st: _jload(os.path.join(OUT, st, 'unit.json'), {}) for st in units}
+    deficits, extra, skip = defaultdict(int), defaultdict(list), defaultdict(set)
+    allh = {h for u in units.values() for h in u}
+    for c in cands:
+        hs = [h for h in allh if base(h) == c['header']]
+        for h in hs[:1]:
+            deficits[h] += c['keys']
+            if c['guard']:
+                for st, u in raw.items():
+                    try:
+                        with open(os.path.join(REPO, u['rel'].replace('/', os.sep)), encoding='latin1') as fh:
+                            if re.search(r'^\s*#\s*define\s+%s\b' % c['guard'], fh.read(), re.M):
+                                skip[st].add(h)
+                    except (OSError, KeyError):
+                        pass
+        for st, k in c['elsewhere']:
+            if st in raw:
+                extra[st].append((main_start(raw[st]), k))
+    v = evaluate(pairs, units, {h: m % 64 for h, m in deficits.items()}, extra, skip)
+    return score(pairs, v)
+
+
+def cmd_solve(a):
+    pairs, units, notes = load_pairs(a.targets)
+    missing = sorted({p.stem for p in pairs} - set(units))
+    if missing:
+        print('no unit.json (keymap locate) for:', ', '.join(missing))
+    pairs = [p for p in pairs if p.stem in units]
+    lines = []
+    say = lines.append
+    tg = [p for p in pairs if p.kind == 'target']
+    now = [p for p in tg if 0 in p.windows[0][1]]
+    say(f'pairs: {len(tg)} targets ({len(now)} exact at 0 already), {len(pairs) - len(tg)} fragile')
+    say('')
+    say('## Per file: keys right after the includes that keep every pair of the file exact')
+    for stem in sorted({p.stem for p in pairs}):
+        ok = file_windows(pairs, stem)
+        ps = [p for p in pairs if p.stem == stem]
+        say(f'- {stem}: {fmt_w(ok) if ok else "none"} ({len(ps)} pairs: '
+            + ', '.join(f'{p.addr}{"*" if p.kind == "target" else ""}' for p in ps) + ')')
+    singles = solve_singles(pairs, units, sorted({h for u in units.values() for h in u if ours(h, a.libs)}))
+    groups = group_singles(singles)
+    say('')
+    say(f'## Single header deficits (keys mod 64 at a header\'s end), top {a.top}, none broken')
+    say('Headers with the same effect on every measured pair are one row (their count, the first few by name).')
+    shown = 0
+    for f, b, u, m, hs in groups:
+        if b:
+            continue
+        say(f'- +{m} at {fmt_headers(hs)}: fixes {len(f)} ({", ".join(f"{p.stem} {p.addr}" for p in f)}); '
+            f'unknown {len(u)}{(" (" + ", ".join(f"{p.stem} {p.addr}" for p in u) + ")") if u else ""}')
+        shown += 1
+        if shown >= a.top:
+            break
+    say('')
+    say('## Shared headers: clean deficits fixing pairs in more than one file')
+    shared = [g for g in groups if not g[1] and len({p.stem for p in g[0]}) > 1]
+    shared.sort(key=lambda g: (-len({p.stem for p in g[0]}), -len(g[0]), len(g[2])))
+    for f, b, u, m, hs in shared[:a.top]:
+        say(f'- +{m} at {fmt_headers(hs)}: files {", ".join(sorted({p.stem for p in f}))} ({len(f)} pairs; '
+            f'unknown {len(u)})')
+    combos = solve_pairs(pairs, units, singles)
+    say('')
+    say('## Two-header deficits (from the clean singles)')
+    for f, b, u, ((h1, m1), (h2, m2)) in combos[:a.top]:
+        say(f'- {short(h1)} +{m1}, {short(h2)} +{m2}: fixes {len(f)}; unknown {len(u)}')
+    if a.candidates and os.path.exists(a.candidates):
+        with open(a.candidates, encoding='utf-8') as fh:
+            cands = parse_candidate_rows(fh.read())
+        say('')
+        say(f'## Candidates ({os.path.basename(a.candidates)}): {len(cands)}, each alone, then by confidence together')
+        say('(header +keys at its end in every unit including it; `x.cpp -k` at x.cpp\'s first definition; a retired '
+            'guard only in units not defining it)')
+        for c in cands:
+            f, b, u = check_candidates(pairs, units, [c])
+            say(f'- {c["header"]} {c["keys"]:+d} [{c["confidence"]}] {c["what"]}: fixes {len(f)} '
+                f'({", ".join(f"{p.stem} {p.addr}" for p in f)}); breaks {len(b)} '
+                f'({", ".join(f"{p.stem} {p.addr}" for p in b)}); unknown {len(u)}')
+        for level in (('proven',), ('proven', 'probable'), ('proven', 'probable', 'weak')):
+            cs = [c for c in cands if c['confidence'] in level]
+            if cs:
+                f, b, u = check_candidates(pairs, units, cs)
+                say(f'- together, {"+".join(level)} ({len(cs)}): fixes {len(f)} '
+                    f'({", ".join(f"{p.stem} {p.addr}" for p in f)}); breaks {len(b)} '
+                    f'({", ".join(f"{p.stem} {p.addr}" for p in b)}); unknown {len(u)}')
+    text = '\n'.join(lines)
+    print(text)
+    if a.md:
+        with open(a.md, 'w', encoding='utf-8', newline='\n') as fh:
+            fh.write(text + '\n')
+    return 0
+
+
+def confirm_variants(spec, raw):
+    """SPEC `name.h=K,x.cpp=K,...` -> {stem: variant} for the units of RAW {stem: unit.json} it touches: a header's
+    keys at its end (a clean index at or before its exit), a .cpp's keys at its first definition (main_start), keys
+    mod 64 (a negative count: removed declarations)."""
+    want = []
+    for part in spec.split(','):
+        name, k = part.rsplit('=', 1)
+        want.append((name.strip().lower(), int(k)))
+    out = {}
+    for st, u in raw.items():
+        if 'bounds' not in u:
+            continue
+        spans = header_spans([tuple(b) for b in u['bounds']], u['n_lines'])
+        terms = []
+        for name, k in want:
+            if name.endswith('.cpp'):
+                if name[:-4] == st:
+                    terms.append((main_start(u), k % 64))
+                continue
+            hs = [h for h in spans if base(h) == name]
+            if hs:
+                terms.append((spans[hs[0]][1], k % 64))
+        if terms:
+            out[st] = ','.join(f'i{i}:{k}' for i, k in sorted(terms))
+    return out
+
+
+def cmd_confirm(a):
+    """Measure a deficit set in every target unit it touches: per pair exact now / exact with the deficits."""
+    with open(a.targets) as f:
+        tg = parse_targets(f.read())
+    stems = sorted({st for st, _, _ in tg} if not a.stems else set(a.stems))
+    raw = {st: _jload(os.path.join(OUT, st, 'unit.json'), {}) for st in stems}
+    variants = confirm_variants(a.spec, raw)
+    fixed = broken = 0
+    with ks.vms(a, 1):
+        for st, v in variants.items():
+            m = Measurer(raw[st]['rel'])
+            lines, _, srcmap = m.unit = load_unit(m.rel, m.work)
+            v = ','.join(f'i{top_before(int(t.split(":")[0][1:]), lines, srcmap)}:{t.split(":")[1]}'
+                         for t in v.split(','))
+            m.run(['0:0', v])
+            for st2, ad, kind in tg:
+                if st2 != st:
+                    continue
+                was, now = ad in m.exact('0:0'), ad in m.exact(v)
+                fixed += (not was and now)
+                broken += (was and not now)
+                print(f'{st:22s} {ad} {kind:8s} {"exact" if was else "-----"} -> {"exact" if now else "-----"}  ({v})',
+                      flush=True)
+    print(f'confirm {a.spec}: fixed {fixed}, broken {broken}, units {len(variants)}')
+    return 0
+
+
+def parser():
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    sub = ap.add_subparsers(dest='cmd', required=True)
+
+    def vm_args(p):
+        g = p.add_mutually_exclusive_group()
+        g.add_argument('--host', metavar='IP')
+        g.add_argument('--pool', type=int, metavar='K')
+        p.add_argument('--holder-pid', type=int)
+    m = sub.add_parser('measure')
+    m.add_argument('file')
+    m.add_argument('variants', nargs='+')
+    m.add_argument('--watch')
+    m.add_argument('--fresh', action='store_true')
+    vm_args(m)
+    lo = sub.add_parser('locate')
+    lo.add_argument('file')
+    lo.add_argument('n', type=int)
+    lo.add_argument('--watch')
+    vm_args(lo)
+    b = sub.add_parser('bisect')
+    b.add_argument('file')
+    b.add_argument('--addrs')
+    b.add_argument('--samples', type=int, default=8)
+    b.add_argument('--full', action='store_true', help='also the full window inside every middle region')
+    b.add_argument('--targets', default=TARGETS)
+    vm_args(b)
+    c = sub.add_parser('confirm')
+    c.add_argument('spec', help='name.h=K,x.cpp=K,...')
+    c.add_argument('stems', nargs='*')
+    c.add_argument('--targets', default=TARGETS)
+    vm_args(c)
+    w = sub.add_parser('windows')
+    w.add_argument('stems', nargs='*')
+    w.add_argument('--targets', default=TARGETS)
+    s = sub.add_parser('solve')
+    s.add_argument('--targets', default=TARGETS)
+    s.add_argument('--candidates')
+    s.add_argument('--top', type=int, default=15)
+    s.add_argument('--md')
+    s.add_argument('--libs', action='store_true', help="the libraries' headers too (default: app/ only)")
+    return ap
+
+
+def main(argv=None):
+    a = parser().parse_args(argv)
+    return {'measure': cmd_measure, 'locate': cmd_locate, 'bisect': cmd_bisect, 'confirm': cmd_confirm, 'windows': cmd_windows, 'solve': cmd_solve}[a.cmd](a)
+
+
+if __name__ == '__main__':
+    raise SystemExit(main())

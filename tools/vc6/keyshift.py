@@ -77,7 +77,7 @@ def pad_line_re(enums=PAD_ENUMS):
     return re.compile(r'^enum (%s) \{[^}]*\};[^\n]*$' % '|'.join(re.escape(e) for e in enums), re.M)
 
 
-def faithful(text, keep_pads=True):
+def faithful(text, keep_pads=True, srcmap=None):
     """(lines, bounds, stats): cl /P text rewritten so that compiling it gives every symbol the real file's c1xx key.
 
     Measured (PAD, inckeys*.py; cmpkeys.py checked every function's first label of co.cpp and sclient.cpp): the real
@@ -87,7 +87,9 @@ def faithful(text, keep_pads=True):
     and one declaration (`extern int PADFILE_n;`, one key; `typedef int` inside a class) put where each file is first
     entered. bounds[k - 1] = (index in lines, file, line) of include boundary k (a change of file at brace depth 0;
     a shift inserted there precedes the file's key, as a declaration before the #include would). stats counts the
-    first entries by brace kind ('skipped': entered mid-statement, no dummy)."""
+    first entries by brace kind ('skipped': entered mid-statement, no dummy). SRCMAP (a list) gets one row per line of
+    the result: (file, source line, at top level: brace depth 0 and no statement open); dummies and dropped #line
+    directives get (file, None, False). keymap.py places keys at definition boundaries with it."""
     if not keep_pads:
         text = pad_line_re().sub('', text)
     out, bounds, stack, stmt = [], [], [], []
@@ -128,7 +130,11 @@ def faithful(text, keep_pads=True):
                     n += 1
             cur = f
             out.append('')
+            if srcmap is not None:
+                srcmap.extend([(f, None, False)] * (len(out) - len(srcmap)))
+            srcline = int(m.group(1))
             continue
+        top = not stack and not stmt
         if not line.lstrip().startswith('#'):
             if cur == main and not main_keyed and line.strip():
                 main_keyed = True
@@ -157,6 +163,9 @@ def faithful(text, keep_pads=True):
                 else:
                     stmt.append(t)
         out.append(line)
+        if srcmap is not None:
+            srcmap.append((cur, srcline, top))
+        srcline += 1
     stats['files'] = len(seen)
     return out, bounds, stats
 
