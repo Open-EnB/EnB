@@ -417,7 +417,7 @@ bool BridgeInterface::Set_View(int view)
 		std::string name = std::string(BridgeName) + "." + BridgeName + anim.AnimName;
 		Mesh->Unknown70 |= 1;
 		Mesh->Queue_Animation(0, view, name.c_str(), false, 1, anim.Reverse, 0, -1);
-		name.size();	// (dead, D130: the client's register allocation keeps &anim in ebx)
+		name.size();	// device (D302): dead-read, holds 0x53C670 (N36 2026-12-06: without it residue 97, as with the name direct-initialised, the transition through a pointer or a const reference, or the c_str() in a local; the name built by appends 164) (D130: the client's register allocation keeps &anim in ebx)
 	} else {
 		View = view;
 		ViewReached = view;
