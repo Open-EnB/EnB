@@ -218,7 +218,7 @@ public:
 	ArrayList<CordListenSocketClass> ListenSockets_;	// +0x4C NAME 2: the sockets handshakes arrive on
 
 	int MaxPerSocket_;									// +0x58 NAME 2: the connections one data socket takes (Connect: 8 at first, one less while the socket buffers of MaxPerSocket_ << 14 bytes can't be had)
-	RSAKeyClass ServerKey;								// +0x5C the server's key pair (0x856D80 loads it: 0x85AFB0); 0x95C bytes in all  // NAME 3 agree qwen+sonnet; was KeyPair: what it holds
+	RSAKeyClass<MAX_UNIT_PRECISION> ServerKey;								// +0x5C the server's key pair (0x856D80 loads it: 0x85AFB0); 0x95C bytes in all  // NAME 3 agree qwen+sonnet; was KeyPair: what it holds
 };
 
 #endif

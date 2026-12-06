@@ -70,8 +70,8 @@ class TCPListenerClass : public ConnectionSourceClass	// NAME 1: after the file 
 public:
 	TCPListenerClass();												// 0x829E50: loads 'server_rsa_keyset.dat'
 	virtual ~TCPListenerClass();									// +0x00 0x82A2C0 / 0x82A2F0 (assert line 645)
-	virtual bool Is_Listening();									// +0x04 0x82A280
-	virtual unsigned short Get_Port();								// +0x08 0x82A2A0
+	virtual bool Is_Listening() { return(PortNumber != 0); }								// +0x04 0x82A280
+	virtual unsigned short Get_Port() { return(PortNumber); }								// +0x08 0x82A2A0
 	virtual bool Listen(unsigned short port);						// +0x0C 0x82A470
 	virtual bool Stop();											// +0x10 0x82A650
 	virtual ConnectionClass *Accept();								// +0x14 0x82A6A0: Accept(true)
@@ -83,7 +83,7 @@ public:
 	SOCKET Socket;							// +0x04 (S: the asserts)
 	unsigned short PortNumber;				// +0x08 (S: the asserts)
 	std::list<TCPConnectionClass *> PendingConnections;		// +0x0C  // NAME 3 agree qwen+sonnet; was Pending: what it holds
-	RSAKeyClass KeyPair;					// +0x18 the server's key pair (constructor 0x829E50)  // NAME 2: what it holds
+	RSAKeyClass<MAX_UNIT_PRECISION> KeyPair;					// +0x18 the server's key pair (constructor 0x829E50)  // NAME 2: what it holds
 };
 
 #endif

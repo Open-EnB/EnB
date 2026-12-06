@@ -2461,8 +2461,9 @@
  },
  {
   "address": "0x82B0C0",
-  "symbol": "??1RSAKeyClass@@QAE@XZ",
-  "evidence": "CordMgr::CordMgr 0x856970 (also 0x857590, 0x856D80, 0x829180, 0x829E50, 0x82A2F0) (cordmgr.cpp): unwind funclet 0xAD8184 'mov ecx, dword ptr [ebp - 0x510]; add ecx, 0x5c; jmp' reaches it, the same state's funclet in the object jumps to this symbol, and its body matches at 0x82B0C0 (funclet-only callers, objmatch's tie-break never proposes it; short: no pair until D188 takes funclet evidence); FD 2026-11-15"
+  "symbol": "??1?$RSAKeyClass@$0EA@@@QAE@XZ",
+  "evidence": "a template: the client emits its functions among tcpconn.obj's std instances (builder FN, run 2026-12-06); earlier: CordMgr::CordMgr 0x856970 (also 0x857590, 0x856D80, 0x829180, 0x829E50, 0x82A2F0) (cordmgr.cpp): unwind funclet 0xAD8184 'mov ecx, dword ptr [ebp - 0x510]; add ecx, 0x5c; jmp' reaches it, the same state's funclet in the object jumps to this symbol, and its body matches at 0x82B0C0 (funclet-only callers, objmatch's tie-break never proposes it; short: no pair until D188 takes funclet evidence); FD 2026-11-15",
+  "replaces": "??1RSAKeyClass@@QAE@XZ"
  },
  {
   "address": "0x50B2C0",
@@ -37801,5 +37802,23 @@
   "symbol": "?Invalidate@?$ActiveIteratorsClass@V?$list@PAVAttribCallbackClass@@V?$allocator@PAVAttribCallbackClass@@@std@@@std@@@@QAEXXZ",
   "evidence": "one template ActiveIteratorsClass for callback_manager.cpp, event.cpp and attrib_dir.cpp (builder FN, run 2026-12-06)",
   "replaces": "?Invalidate@?$AttribIteratorListClass@Viterator@?$list@PAVAttribCallbackClass@@V?$allocator@PAVAttribCallbackClass@@@std@@@std@@@@QAEXXZ"
+ },
+ {
+  "address": "0x82C260",
+  "symbol": "?Read_Number@?$RSAKeyClass@$0EA@@@QAE_NPAVFileClass@@AAV?$Int@$0EA@@@@Z",
+  "evidence": "a template: the client emits its functions among tcpconn.obj's std instances (builder FN, run 2026-12-06)",
+  "replaces": "?Read_Number@RSAKeyClass@@QAE_NPAVFileClass@@AAV?$Int@$0EA@@@@Z"
+ },
+ {
+  "address": "0x82C330",
+  "symbol": "?Compute@?$RSAKeyClass@$0EA@@@QAEXXZ",
+  "evidence": "a template: the client emits its functions among tcpconn.obj's std instances (builder FN, run 2026-12-06)",
+  "replaces": "?Compute@RSAKeyClass@@QAEXXZ"
+ },
+ {
+  "address": "0x85AFB0",
+  "symbol": "?Load@?$RSAKeyClass@$0EA@@@QAE_NPAVFileClass@@@Z",
+  "evidence": "a template: the client emits its functions among tcpconn.obj's std instances (builder FN, run 2026-12-06)",
+  "replaces": "?Load@RSAKeyClass@@QAE_NPAVFileClass@@@Z"
  }
 ]
