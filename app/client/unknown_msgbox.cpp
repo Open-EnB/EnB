@@ -323,7 +323,7 @@ void DialogBoxInterface::Unknown_588A70(const char *type, bool follow_mouse, con
 	}
 	// (three statement-level inline units after the flush keep the appends' _Eos and the flush's ~message / _Freefront
 	// out of line as in the client: the two Is_Active() tests are two; one dead read of the queue's front is the third)
-	Queue.front();	// device (D302): dead-read x1, holds 0x588A70
+	Queue.front();	// device (D302): dead-read x1, holds 0x588A70 0x42A940 (N36 2026-12-06 measure)
 
 
 	FollowMouse = follow_mouse;

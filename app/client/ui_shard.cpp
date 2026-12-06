@@ -509,7 +509,7 @@ void ShardInterface::Unknown_617660(bool named)
 void ShardInterface::Unknown_6176F0()
 {
 	SortedGalaxies.clear();
-	SortedGalaxies.size(); SortedGalaxies.size();	// device (D302): dead-read x2, holds 0x6176F0
+	SortedGalaxies.size(); SortedGalaxies.size();	// device (D302): dead-read x2, holds 0x6176F0 0x5601B0 (N36 2026-12-06 measure; erase(begin, end), resize(0), an empty() / size() test and a pop_back loop for the clear all worse: residue 42-76)
 
 
 
