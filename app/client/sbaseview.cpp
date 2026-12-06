@@ -13,8 +13,8 @@
 #include "..\audio\soundlib.h"
 #include "..\..\ww3d2\camera.h"
 #include "fontdatabase.h"
-#include "fontmanager.h"
 #include "ui_group.h"
+#include "fontmanager.h"	// (after sclient.h: the client emits RefCountPtr<CameraClass>'s release 0x6A2530 before RefCountPtr<FontSys>'s 0x6A2570)
 #include "local_interface_sort.h"
 #include "..\..\ww3d2\light.h"
 #include <string>
