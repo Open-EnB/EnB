@@ -1,0 +1,202 @@
+# F6 (run 2026-12-05): lab forms of Get_Value 0x5BD540, case 2 (python tools/re/lab.py on each section saved as its own file beside gvlab.py)
+# ---- gvlab.py (helper)
+# F6 lab helper: Get_Value 0x5BD540, case 2's inlined Set_Turn_To. Each form calls its own inline TS member T<i>
+# in place of Set_Turn_To; Set_Dir is the base's (out of line), as in the client's case 2.
+CLASS = 'MFDInterface'
+FUNC = 'Get_Value'
+ADDRESS = 0x5BD540
+LENGTH = 0x33C
+FILE = 'app/client/ui_mfd.cpp'
+REGIONS = {'c2': (0x5BD59D, 0x5BD64C)}
+NL = chr(10)
+TAB = chr(9)
+
+HEAD0 = ['Vector3 d = value.Target->Unknown_24();',
+         'Vector3 s = value.Self->Unknown_24();',
+         'd -= s;']
+COPY0 = ['UIMFDValueStruct dir = value;',
+         'float angle = (float)atan2(d.X, d.Y);',
+         'dir.Target = dir.Self;',
+         'Set_Dir(dir);']
+FLAG = 'value.Flags |= 0x40;'
+
+
+def tail(expr, pre=(), flag_first=False):
+    st = list(pre) + ['value.Int = (int)(%s) %% 360 - 180;' % expr]
+    return ([FLAG] + st) if flag_first else (st + [FLAG])
+
+
+class Lab:
+    def __init__(self):
+        self.members = ''
+        self.forms = {}
+        self.n = 0
+
+    def add(self, name, lines, guard='value.Target != value.Self', raw=None):
+        body = raw if raw is not None else ('if (%s) {' % guard + NL + ''.join(TAB * 3 + l + NL for l in lines) + TAB * 2 + '}')
+        self.members += TAB + 'void T%d(UIMFDValueStruct &value) {' % self.n + NL + TAB * 2 + body + NL + TAB + '}' + NL
+        assert name not in self.forms, name
+        self.forms[name] = [('Set_Turn_To(value);', 'T%d(value);' % self.n)]
+        self.n += 1
+# ---- lab_gv1.py (30 spellings of the tail: all fmul first)
+# F6 lab spec: Get_Value 0x5BD540, case 2's inlined Set_Turn_To (fmul before add eax, -180).
+# Each form calls its own inline TS member T<i> in place of Set_Turn_To; Set_Dir is the base's (out of line).
+CLASS = 'MFDInterface'
+FUNC = 'Get_Value'
+ADDRESS = 0x5BD540
+LENGTH = 0x33C
+FILE = 'app/client/ui_mfd.cpp'
+REGIONS = {'c2': (0x5BD59D, 0x5BD64C)}
+
+HEAD = '''if (value.Target != value.Self) {
+		Vector3 d = value.Target->Unknown_24();
+		Vector3 s = value.Self->Unknown_24();
+		d -= s;
+'''
+COPY = {
+    'c0': '''UIMFDValueStruct dir = value;
+		float angle = (float)atan2(d.X, d.Y);
+		dir.Target = dir.Self;
+		Set_Dir(dir);
+''',
+}
+K = 'MFD_RAD_TO_DEG'
+TAILS = {
+    't0': 'value.Int = (int)(angle * K - (double)(dir.Int - 180) + 1440.0) % 360 - 180;\n\t\tvalue.Flags |= 0x40;',
+    't_nocast': 'value.Int = (int)(angle * K - (dir.Int - 180) + 1440.0) % 360 - 180;\n\t\tvalue.Flags |= 0x40;',
+    't_heading': 'int heading = dir.Int;\n\t\tvalue.Int = (int)(angle * K - (double)(heading - 180) + 1440.0) % 360 - 180;\n\t\tvalue.Flags |= 0x40;',
+    't_rel': 'int rel = dir.Int - 180;\n\t\tvalue.Int = (int)(angle * K - (double)rel + 1440.0) % 360 - 180;\n\t\tvalue.Flags |= 0x40;',
+    't_rel2': 'int rel = dir.Int;\n\t\trel -= 180;\n\t\tvalue.Int = (int)(angle * K - (double)rel + 1440.0) % 360 - 180;\n\t\tvalue.Flags |= 0x40;',
+    't_dirsub': 'dir.Int -= 180;\n\t\tvalue.Int = (int)(angle * K - (double)dir.Int + 1440.0) % 360 - 180;\n\t\tvalue.Flags |= 0x40;',
+    't_valint': 'value.Int = dir.Int - 180;\n\t\tvalue.Int = (int)(angle * K - (double)value.Int + 1440.0) % 360 - 180;\n\t\tvalue.Flags |= 0x40;',
+    't_deg': 'double deg = angle * K;\n\t\tvalue.Int = (int)(deg - (double)(dir.Int - 180) + 1440.0) % 360 - 180;\n\t\tvalue.Flags |= 0x40;',
+    't_degf': 'float deg = angle * K;\n\t\tvalue.Int = (int)(deg - (double)(dir.Int - 180) + 1440.0) % 360 - 180;\n\t\tvalue.Flags |= 0x40;',
+    't_muleq': 'angle *= K;\n\t\tvalue.Int = (int)(angle - (double)(dir.Int - 180) + 1440.0) % 360 - 180;\n\t\tvalue.Flags |= 0x40;',
+    't_flagfirst': 'value.Flags |= 0x40;\n\t\tvalue.Int = (int)(angle * K - (double)(dir.Int - 180) + 1440.0) % 360 - 180;',
+    't_turn': 'int turn = (int)(angle * K - (double)(dir.Int - 180) + 1440.0) % 360 - 180;\n\t\tvalue.Int = turn;\n\t\tvalue.Flags |= 0x40;',
+    't_turn2': 'int turn = (int)(angle * K - (double)(dir.Int - 180) + 1440.0);\n\t\tvalue.Int = turn % 360 - 180;\n\t\tvalue.Flags |= 0x40;',
+    't_dbl': 'double turn = angle * K - (double)(dir.Int - 180) + 1440.0;\n\t\tvalue.Int = (int)turn % 360 - 180;\n\t\tvalue.Flags |= 0x40;',
+    't_kfirst': 'value.Int = (int)(K * angle - (double)(dir.Int - 180) + 1440.0) % 360 - 180;\n\t\tvalue.Flags |= 0x40;',
+    't_plus': 'value.Int = (int)(angle * K + (double)(180 - dir.Int) + 1440.0) % 360 - 180;\n\t\tvalue.Flags |= 0x40;',
+    't_paren': 'value.Int = (int)(angle * K - ((double)(dir.Int - 180) - 1440.0)) % 360 - 180;\n\t\tvalue.Flags |= 0x40;',
+    't_sum2': 'value.Int = (int)(angle * K + 1440.0 - (double)(dir.Int - 180)) % 360 - 180;\n\t\tvalue.Flags |= 0x40;',
+    't_minus': 'value.Int = (int)(angle * K - (double)(dir.Int + -180) + 1440.0) % 360 - 180;\n\t\tvalue.Flags |= 0x40;',
+    't_fcast': 'value.Int = (int)((double)angle * K - (double)(dir.Int - 180) + 1440.0) % 360 - 180;\n\t\tvalue.Flags |= 0x40;',
+    't_long': 'value.Int = (long)(angle * K - (double)(dir.Int - 180) + 1440.0) % 360 - 180;\n\t\tvalue.Flags |= 0x40;',
+    't_uns': 'value.Int = (int)(angle * K - (double)(dir.Int - 180u) + 1440.0) % 360 - 180;\n\t\tvalue.Flags |= 0x40;',
+    't_blk': '{\n\t\tint heading = dir.Int - 180;\n\t\tvalue.Int = (int)(angle * K - (double)heading + 1440.0) % 360 - 180;\n\t\t}\n\t\tvalue.Flags |= 0x40;',
+    't_cint': 'const int heading = dir.Int;\n\t\tvalue.Int = (int)(angle * K - (double)(heading - 180) + 1440.0) % 360 - 180;\n\t\tvalue.Flags |= 0x40;',
+    't_ref': 'const int &heading = dir.Int;\n\t\tvalue.Int = (int)(angle * K - (double)(heading - 180) + 1440.0) % 360 - 180;\n\t\tvalue.Flags |= 0x40;',
+    't_two': 'value.Int = (int)(angle * K - (double)(dir.Int - 180) + 1440.0);\n\t\tvalue.Int = value.Int % 360 - 180;\n\t\tvalue.Flags |= 0x40;',
+    't_ang2': 'float turn = angle * K - (double)(dir.Int - 180);\n\t\tvalue.Int = (int)(turn + 1440.0) % 360 - 180;\n\t\tvalue.Flags |= 0x40;',
+    't_dblheading': 'double heading = (double)(dir.Int - 180);\n\t\tvalue.Int = (int)(angle * K - heading + 1440.0) % 360 - 180;\n\t\tvalue.Flags |= 0x40;',
+    't_fheading': 'float heading = (float)(dir.Int - 180);\n\t\tvalue.Int = (int)(angle * K - heading + 1440.0) % 360 - 180;\n\t\tvalue.Flags |= 0x40;',
+}
+MEMBERS = ''
+FORMS = {}
+i = 0
+for cn, c in COPY.items():
+    for tn, t in TAILS.items():
+        name = '%s_%s' % (cn, tn)
+        MEMBERS += '\tvoid T%d(UIMFDValueStruct &value) {\n\t%s\t\t%s\t\t%s\n\t}\n\t}\n' % (i, HEAD, c, t.replace('K', K))
+        FORMS[name] = [('Set_Turn_To(value);', 'T%d(value);' % i)]
+        i += 1
+# ---- lab_gv2.py (RAD_TO_DEG spellings: r2d = the client)
+import os, sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from gvlab import *
+L = Lab()
+B = HEAD0 + COPY0
+R = '(dir.Int - 180)'
+L.add('t0', B + tail('angle * MFD_RAD_TO_DEG - (double)(dir.Int - 180) + 1440.0'))
+L.add('r2d', B + tail('RAD_TO_DEG(angle) - (double)(dir.Int - 180) + 1440.0'))
+L.add('r2d_nc', B + tail('RAD_TO_DEG(angle) - (dir.Int - 180) + 1440.0'))
+L.add('r2d_exp', B + tail('angle * 180.0 / WWMATH_PI - (dir.Int - 180) + 1440.0'))
+L.add('r2d_par', B + tail('angle * (180.0 / WWMATH_PI) - (dir.Int - 180) + 1440.0'))
+L.add('r2d_div', B + tail('angle / (WWMATH_PI / 180.0) - (dir.Int - 180) + 1440.0'))
+L.add('r2d_div2', B + tail('angle / WWMATH_PI * 180.0 - (dir.Int - 180) + 1440.0'))
+L.add('r2d_180f', B + tail('180.0 * angle / WWMATH_PI - (dir.Int - 180) + 1440.0'))
+L.add('r2d_loc', B + tail('deg - (dir.Int - 180) + 1440.0', pre=['double deg = RAD_TO_DEG(angle);']))
+L.add('r2d_360', B + tail('RAD_TO_DEG(angle) - (dir.Int - 180) + 360.0 * 4'))
+L.add('r2d_m180', B + tail('RAD_TO_DEG(angle) - dir.Int + 180 + 1440.0'))
+L.add('r2d_m180b', B + tail('RAD_TO_DEG(angle) - (dir.Int - 180.0) + 1440.0'))
+L.add('r2df', B + tail('RAD_TO_DEGF(angle) - (dir.Int - 180) + 1440.0'))
+L.add('r2d_atan', HEAD0 + ['UIMFDValueStruct dir = value;', 'float angle = (float)RAD_TO_DEG(atan2(d.X, d.Y));', 'dir.Target = dir.Self;', 'Set_Dir(dir);']
+      + tail('angle - (dir.Int - 180) + 1440.0'))
+MEMBERS = L.members
+FORMS = L.forms
+# ---- tb_gv_r2d.py (trybatch: Set_Turn_To / Set_Dir)
+HYPOTHESIS = ('Get_Value 0x5BD540 res 2 (case 2: fmul before add eax, -180): the degrees through wwmath.h\'s '
+              'RAD_TO_DEG(x) = ((double)x)*180.0/WWMATH_PI (the constant 0xAF3630 is 180.0 / (double)(float)pi): '
+              'the cast and the folded quotient schedule the add first (F6 lab: lab_gv2 r2d).')
+FILE = 'app/client/ui_mfd.cpp'
+SYMBOL = ''
+ADDRESS = 0x5BD540
+
+T = ('value.Int = (int)(angle * MFD_RAD_TO_DEG - (double)(dir.Int - 180) + 1440.0) % 360 - 180;',
+     'value.Int = (int)(RAD_TO_DEG(angle) - (double)(dir.Int - 180) + 1440.0) % 360 - 180;')
+D = ('value.Int = (int)(atan2(m[0][0], m[1][0]) * MFD_RAD_TO_DEG + 360.0) % 360;',
+     'value.Int = (int)(RAD_TO_DEG(atan2(m[0][0], m[1][0])) + 360.0) % 360;')
+
+FORMS = {
+    'turn': [T],
+    'turn_dir': [T, D],
+    'dir': [D],
+}
+# ---- tb_gv_dir.py (trybatch: Set_Dir through the macro x flag stores x code-less cases)
+HYPOTHESIS = ('Get_Value 0x5BD540 exact with RAD_TO_DEG in Set_Turn_To: Set_Dir 0x5BDD80 through the same macro '
+              '(alone it sends case 11\'s Find_Valid inline, 71) against the flag stores (IsInt = 1 or Flags |= 4 '
+              'in Set_Dir / Set_SP_Max) and the place of the code-less cases 7-9 and 14.')
+FILE = 'app/client/ui_mfd.cpp'
+SYMBOL = ''
+ADDRESS = 0x5BD540
+NL = chr(10)
+TAB = chr(9)
+
+D = ('value.Int = (int)(atan2(m[0][0], m[1][0]) * MFD_RAD_TO_DEG + 360.0) % 360;',
+     'value.Int = (int)(RAD_TO_DEG(atan2(m[0][0], m[1][0])) + 360.0) % 360;')
+F1 = ('% 360;' + NL + TAB + 'value.IsInt = 1;', '% 360;' + NL + TAB + 'value.Flags |= 4;')
+F2 = ('max->Value;' + NL + TAB * 3 + 'value.IsInt = 1;', 'max->Value;' + NL + TAB * 3 + 'value.Flags |= 4;')
+
+
+def case(n, f):
+    return TAB * 2 + 'case %d:' % n + NL + TAB * 3 + '%s(value);' % f + NL + TAB * 3 + 'break;' + NL
+
+
+E789 = case(7, 'Set_Level') + case(8, 'Set_Prof') + case(9, 'Set_Race')
+E14 = case(14, 'Set_Rel_Vel')
+C13 = case(13, 'Set_Vel')
+C6 = case(6, 'Set_Same_Dir')
+C12 = TAB * 2 + 'case 12:' + NL + TAB * 3 + 'Set_SP_Percent(value, false);' + NL + TAB * 3 + 'break;' + NL
+
+
+def order(p789, p14):
+    # remove both blocks, then put them back (two hunks on the switch: its text from case 7 to the closing brace)
+    src = open(FILE, encoding='utf-8').read()
+    a = src.index(E789 + C13)
+    b = src.index(E14, a) + len(E14)
+    old = src[a:b]
+    new = old.replace(E789, '').replace(E14, '')
+    if p789 == 'a6':
+        new = new.replace(C6, C6 + E789)
+    elif p789 == 'end':
+        new = new + E789
+    else:
+        new = E789 + new
+    if p14 == 'a13':
+        new = new.replace(C13, C13 + E14)
+    else:
+        new = new + E14
+    return (old, new)
+
+
+FORMS = {}
+for f1 in (0, 1):
+    for f2 in (0, 1):
+        for p789 in ('cur', 'a6', 'end'):
+            for p14 in ('last', 'a13'):
+                h = [D] + ([F1] if f1 else []) + ([F2] if f2 else [])
+                o = order(p789, p14)
+                if o[0] != o[1]:
+                    h.append(o)
+                FORMS['d%s%s_%s_%s' % ('_f1' if f1 else '', '_f2' if f2 else '', p789, p14)] = h
