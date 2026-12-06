@@ -676,9 +676,9 @@ void FontSys::Update_Text(int unknown)
 				UV(u_end, v_high);
 				End_Vertex();
 				End_Tri_Strip();
-				float size2; int cell;	// NAME 2 builder [size2 2, cell 2]: the underline cell's size, as a float and as read (the client copies +0x2E0 to a slot before the fild, 0x6D7639)
-				if (Underline && !IsBlank && (size2 = (float)(cell = UnderlineTexture.Size)) > 0.0f) {	// the underline: +0x2E0's "_" cell, stretched
-
+				if (Underline && !IsBlank) {	// the underline: +0x2E0's "_" cell, stretched
+				int cell = UnderlineTexture.Size; float size2 = (float)cell;	// NAME 2 builder [cell 2, size2 2]: the underline cell's size as read and as a float (the client copies +0x2E0 to a slot before the fild, 0x6D7639: an int local; converted straight from the member the residue is 78)
+				if (size2 > 0.0f) {
 					float u2 = (float)Font->String_Pixel_Width("_") / size2;
 					float v2 = (float)Font->Get_Height() / size2;
 					float u_a = u2 * 0.2f;
@@ -699,7 +699,7 @@ void FontSys::Update_Text(int unknown)
 					UV(u_b, 0.0f);
 					End_Vertex();
 					End_Tri_Strip();
-				}
+				} }
 			}
 			done += strip_w;
 		}

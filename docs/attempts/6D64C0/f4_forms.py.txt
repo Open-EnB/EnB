@@ -50,6 +50,11 @@
 # b27 the five arrays' declaration order, all 120: one code (5 / 147).
 # b28 the one more unit as real code: vt through min(1.0f, vt) or WWMath::Min(1.0f, vt) = Begin_Vertex()'s code (5 / 147,
 #     LANDED with WWMath::Min); (vt, 1.0f) 8; rows through max 139-141; Get_Justify(i) at the origin tests 12-15.
+# b29 r0-r3 as scalars again under the other four arrays, declared in place / at the top / at the pass loop: 7, frame 0xD4;
+#     the rect lines moved before the screen pair or the clip 37-40.
+# b30 the underline's int local cell was set in the test and never read (budgetdev: a dead store, the preflight refused it):
+#     the test split in two ifs with cell read for size2 between them, or the comma form: the same code (5 / 147, the split
+#     LANDED); without cell 78; cell before the whole test 10-14; cell read for u2 / v2 6.
 #
 # Left: 5 rows in two scheduling regions (0x6D69C9 width's store and the texture read against height, 0x6D6BC9 a load
 # before an fstp) and the slots inside the frame (raw 147): the client's r1-r3 share 0x6c / 0x88 / 0x8c with the Vector3 at
@@ -1334,4 +1339,42 @@ FORMS = {
     'mid_arr': [(BLOCK, MOVED2)],
     'top_all': [(BLOCK, scal(BLOCK, False)), (DECL, ''), (TOP, '\tint i; int r0, r1, r2, r3; ' + ND.strip() + '\n\n\tif (unknown == 1) {')],
     'arr_top': [(DECL, ''), (TOP, '\tint i; ' + DECL.strip() + '\n\n\tif (unknown == 1) {')],
+}
+
+######## b30.py
+HYPOTHESIS = "F4 b30: 0x6D64C0 on the arrays form (5 rows): the underline's int local cell is set in the test and never read (budgetdev: a dead store, D302: it may not land): forms where the int copy the client makes before its fild (0x6D7639) is read: the comma form, the test split in two ifs with cell and size2 declared between, cell read for u2 / v2, and the form without cell"
+FILE = 'app/client/fontsys.cpp'
+SYMBOL = 'FontSys::Update_Text'
+ADDRESS = 0x6D64C0
+src = open(FILE, encoding='utf-8').read()
+a = src.index('\t\t\t\tfloat size2; int cell;')
+b = src.index('\n', a) + 1
+D0 = src[a:b]
+c = src.index('\n', b) + 1
+I0 = src[b:c]
+assert I0.startswith('\t\t\t\tif (Underline && !IsBlank && (size2 = (float)(cell = UnderlineTexture.Size)) > 0.0f) {'), I0[:120]
+END = '\t\t\t\t\tEnd_Tri_Strip();\n\t\t\t\t}\n\t\t\t}\n\t\t\tdone += strip_w;\n'
+U2 = '\t\t\t\t\tfloat u2 = (float)Font->String_Pixel_Width("_") / size2;\n'
+V2 = '\t\t\t\t\tfloat v2 = (float)Font->Get_Height() / size2;\n'
+for x in (END, U2, V2):
+    assert src.count(x) == 1, x
+T4 = '\t\t\t\t'
+FORMS = {
+    'comma': [(I0, T4 + 'if (Underline && !IsBlank && (cell = UnderlineTexture.Size, size2 = (float)cell) > 0.0f) {\n')],
+    'comma2': [(I0, T4 + 'if (Underline && !IsBlank && (cell = UnderlineTexture.Size, (size2 = (float)cell) > 0.0f)) {\n')],
+    'split': [(D0, T4 + 'if (Underline && !IsBlank) { int cell = UnderlineTexture.Size; float size2 = (float)cell;\n'), (I0, T4 + 'if (size2 > 0.0f) {\n'),
+              (END, END.replace('\t\t\t\t}\n\t\t\t}\n', '\t\t\t\t} }\n\t\t\t}\n'))],
+    'split2': [(D0, T4 + 'if (Underline && !IsBlank) { int cell = UnderlineTexture.Size; float size2;\n'), (I0, T4 + 'if ((size2 = (float)cell) > 0.0f) {\n'),
+               (END, END.replace('\t\t\t\t}\n\t\t\t}\n', '\t\t\t\t} }\n\t\t\t}\n'))],
+    'split3': [(D0, T4 + 'if (Underline && !IsBlank) { int cell = UnderlineTexture.Size;\n'), (I0, T4 + 'if ((float)cell > 0.0f) { float size2 = (float)cell;\n'),
+               (END, END.replace('\t\t\t\t}\n\t\t\t}\n', '\t\t\t\t} }\n\t\t\t}\n'))],
+    'split4': [(D0, T4 + 'if (Underline && !IsBlank) { float size2 = (float)UnderlineTexture.Size;\n'), (I0, T4 + 'if (size2 > 0.0f) {\n'),
+               (END, END.replace('\t\t\t\t}\n\t\t\t}\n', '\t\t\t\t} }\n\t\t\t}\n'))],
+    'split5': [(D0, T4 + 'if (Underline && !IsBlank) { int cell = UnderlineTexture.Size;\n'), (I0, T4 + 'if (cell > 0) { float size2 = (float)cell;\n'),
+               (END, END.replace('\t\t\t\t}\n\t\t\t}\n', '\t\t\t\t} }\n\t\t\t}\n'))],
+    'use_v2': [(V2, V2.replace('/ size2', '/ (float)cell'))],
+    'use_u2': [(U2, U2.replace('/ size2', '/ (float)cell'))],
+    'nocell': [(D0, T4 + 'float size2;\n'), (I0, T4 + 'if (Underline && !IsBlank && (size2 = (float)UnderlineTexture.Size) > 0.0f) {\n')],
+    'before': [(D0, T4 + 'int cell = UnderlineTexture.Size; float size2 = (float)cell;\n'), (I0, T4 + 'if (Underline && !IsBlank && size2 > 0.0f) {\n')],
+    'before2': [(D0, T4 + 'int cell = UnderlineTexture.Size; float size2;\n'), (I0, T4 + 'if (Underline && !IsBlank && (size2 = (float)cell) > 0.0f) {\n')],
 }
