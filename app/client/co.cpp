@@ -1725,9 +1725,9 @@ void ClientObjectClass::Unknown_6FCB20(bool visible)
 	}
 }
 
-// delta_array.h's item accessor (its G_ASSERT on that header's line 93, inline in the damage decals 0x6FD310), written
-// here with the client's file string for the assert, 0xB80078 (the header's own Get_Value names the path this tree includes it by)
-template<class T> static inline const DeltaTemplate<T> *Unknown_Get_Item(const DeltaArray<T> *array, unsigned index) { const std::vector<DeltaItem *> &Items = array->Items; if (!(index < Items.size())) G_Assert_Report("index < Items.size()", "..\\shared/auxdata/delta_array.h", 93); return((DeltaTemplate<T> *)Items[index]); }	// NAME 2 builder [array 2, index 2, Items 2]: what it does; the client's name is unknown (D198)
+// (0x6FD310 and 0x6FE1E0 read the decal and damage arrays through delta_array.h's Get_Value: its G_ASSERT on
+// that header's line 93, the client's string 0xB80078, inline in 0x6FD310 as in inv_data_peek's 0x68AB80)
+
 // the decal pools of co.cpp's decal system (the constructor's MultiFixedPoolDecalSystemClass(3, ...))
 #define NUM_DAMAGE_POOLS 3	// NAME 2 builder: the FAIL_IF's name
 #include "proj_decal_manager.h"
@@ -1851,7 +1851,7 @@ void ClientObjectClass::Unknown_6FD310()
 				int size = Pools[pool].Size;
 				for (int slot = 0; slot < size; slot++) {
 					if (pool_changed[slot]) {
-						const ProjectedDecalClass &decal = Unknown_Get_Item(array, slot)->Value;
+						const ProjectedDecalClass &decal = array->Get_Value(slot);
 						if (decal.ProjDecalAssetID >= 0) {
 							Generator_PoolID = pool;
 							Generator_SlotID = slot;
@@ -2161,7 +2161,7 @@ void ClientObjectClass::Unknown_6FE1E0()
 
 		if (t) {
 			for (int i = 0; i < 4; i++) {
-				quadrant[i] = 1.0f - WWMath::Clamp(Unknown_Get_Item(t, i)->Value, 0.0f, 1.0f);
+				quadrant[i] = 1.0f - WWMath::Clamp(t->Get_Value(i), 0.0f, 1.0f);
 			}
 		} else {
 			for (int i = 0; i < 4; i++) quadrant[i] = 0.0f;
