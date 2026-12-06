@@ -11,7 +11,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 4 | unused | 0 | 0 |
 | 3 | two models agree, and the name follows the conventions | 6116 | 0 |
 | 2 | one namer's description of what it is or does | 10032 | 3072 |
-| 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 17145 | 4643 |
+| 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 17143 | 4643 |
 
 ## For review (score 3 and below)
 
@@ -15830,7 +15830,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `unknown_root_time.h` | `app/shared/auxdata/unknown_root_time.h:5` | provisional, auxdata.cpp's stem and the clock it declares |
 | 1 | `Unknown0C` | `app/shared/avatar_desc.cpp:51` | untagged neutral name |
 | 1 | `Unknown_4BE9D0` | `app/shared/avatar_desc.cpp:776` | untagged neutral name |
-| 1 | `Unknown_Test` | `app/shared/avatar_desc.cpp:1121` | untagged neutral name |
 | 1 | `Unknown_PacketDataClass` | `app/shared/avatar_desc.h:29` | untagged neutral name |
 | 1 | `convert` | `app/shared/avatar_desc.h:51` | neutral: parameter of Set_First_Name |
 | 1 | `Unknown0C` | `app/shared/avatar_desc.h:68` | untagged neutral name |
@@ -16929,7 +16928,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_4568E0` | `app/shared/unknown_445740.cpp:94` | untagged neutral name |
 | 1 | `Unknown_Dyn54` | `app/shared/unknown_445740.cpp:107` | untagged neutral name |
 | 1 | `Unknown04` | `app/shared/unknown_445740.cpp:112` | untagged neutral name |
-| 1 | `Unknown_Test` | `app/shared/unknown_445740.cpp:443` | untagged neutral name |
 | 1 | `unknown_445740.h` | `app/shared/unknown_445740.h:6` | provisional header name (D137: the client names neither file) |
 | 1 | `SteeringVehicleStruct` | `app/shared/unknown_445740.h:17` | what the behaviours read of it |
 | 1 | `Transform` | `app/shared/unknown_445740.h:19` | its type |
@@ -25935,7 +25933,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `x4B40F0` | `app/shared/kv_encoder_base.h:64` | describes what it does |
 | 2 | `Add_String` | `app/shared/kv_encoder_base.h:74` | builder: describes what it does (D38) |
 | 2 | `mask` | `app/shared/kv_encoder_base.h:74` | builder: parameter of Add_String |
-| 2 | `List` | `app/shared/kv_encoder_base.h:113` | describes what it does |
+| 2 | `List` | `app/shared/kv_encoder_base.h:111` | describes what it does |
 | 2 | `pair` | `app/shared/kv_list.cpp:85` | builder |
 | 2 | `Get_KV_Pair` | `app/shared/kv_list.h:71` | checked vector access |
 | 2 | `kv_list_core.h` | `app/shared/kv_list_core.h:23` | builder: inferred declaration-header split |
@@ -32730,7 +32728,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 3 | `Set_Flags` | `app/shared/kv_encoder_base.h:68` | agree qwen+sonnet: describes what it does |
 | 3 | `Push_Flags` | `app/shared/kv_encoder_base.h:69` | agree qwen+sonnet: describes what it does |
 | 3 | `Pop_Flags` | `app/shared/kv_encoder_base.h:70` | agree qwen+sonnet: describes what it does |
-| 3 | `Add_Pointer` | `app/shared/kv_encoder_base.h:101` | agree qwen+sonnet: what it does |
+| 3 | `Add_Pointer` | `app/shared/kv_encoder_base.h:99` | agree qwen+sonnet: what it does |
 | 3 | `KVListClass` | `app/shared/kv_list_core.h:35` | agree qwen+sonnet: (2 d24) / by convention (D24) from the client's file kv_list.cpp |
 | 3 | `KeyEqual` | `app/shared/kv_list_core.h:52` | agree qwen+sonnet: describes what it does (the SGI documentation's eqstr) |
 | 3 | `KVPairClass` | `app/shared/kv_pair.h:25` | agree qwen+sonnet: (2 d24) / by convention (D24) from the client's file kv_pair.cpp |
