@@ -783,13 +783,13 @@ float AttribShadowClass::Get_Base()
 
 
 
-
-
-
-
 AttribModValueClass::AttribModValueClass(int type, float value, void *owner) : Type(type), Value(value), Owner(owner)
 {
 }
+
+int AttribModValueClass::Get_Type() { return Type; }
+float AttribModValueClass::Get_Value() { return Value; }
+void *AttribModValueClass::Get_Owner() { return Owner; }
 
 AttribIterator::AttribIterator(AttributeDirectory::AttributeMap::iterator cur, AttributeDirectory::AttributeMap::iterator end) : Cur(cur), End(end)
 {
@@ -1016,6 +1016,16 @@ AttribDirModIteratorClass::AttribDirModIteratorClass(AttributeDirectory *dir) : 
 	Skip_Empty();
 }
 
+void AttribDirModIteratorClass::Next()
+{
+	if (++ModCur == ModEnd) {
+		if (++MapCur != MapEnd) {
+			Skip_Empty();
+		}
+	}
+}
+
+
 void AttribDirModIteratorClass::Skip_Empty()
 {
 	while (MapCur != MapEnd) {
@@ -1025,16 +1035,6 @@ void AttribDirModIteratorClass::Skip_Empty()
 			return;
 		}
 		++MapCur;
-	}
-}
-
-
-void AttribDirModIteratorClass::Next()
-{
-	if (++ModCur == ModEnd) {
-		if (++MapCur != MapEnd) {
-			Skip_Empty();
-		}
 	}
 }
 
