@@ -7,11 +7,11 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 
 | Score | Meaning | Names | Of them in the old form |
 |---|---|---|---|
-| 5 | the client names it (a string, RTTI, an assert, `__FILE__`, the thunk order) | 3881 | 645 |
+| 5 | the client names it (a string, RTTI, an assert, `__FILE__`, the thunk order) | 3906 | 644 |
 | 4 | unused | 0 | 0 |
 | 3 | two models agree, and the name follows the conventions | 6094 | 0 |
-| 2 | one namer's description of what it is or does | 10626 | 3067 |
-| 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 17069 | 4602 |
+| 2 | one namer's description of what it is or does | 10632 | 3067 |
+| 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 17033 | 4602 |
 
 ## For review (score 3 and below)
 
@@ -1400,29 +1400,15 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_6F5850` | `app/client/co.cpp:1001` | untagged neutral name |
 | 1 | `ClientObjectClass::Unknown_6F5880` | `app/client/co.cpp:1008` | neutral: a type test |
 | 1 | `Unknown_6F58B0` | `app/client/co.cpp:1010` | untagged neutral name |
-| 1 | `ClientObjectClass::Unknown_6F5A60` | `app/client/co.cpp:1064` | neutral: a type test |
 | 1 | `ClientObjectClass::Unknown_6F5AB0` | `app/client/co.cpp:1076` | neutral: a type test |
 | 1 | `ClientObjectClass::Unknown_6F5AD0` | `app/client/co.cpp:1078` | neutral: a type test |
 | 1 | `ClientObjectClass::Unknown_6F5AF0` | `app/client/co.cpp:1080` | neutral: a type test |
-| 1 | `ClientObjectClass::Unknown_6F5B10` | `app/client/co.cpp:1082` | neutral: a type test |
-| 1 | `ClientObjectClass::Unknown_6F5B30` | `app/client/co.cpp:1084` | neutral: a type test |
-| 1 | `ClientObjectClass::Unknown_6F5B50` | `app/client/co.cpp:1086` | neutral: a type test |
-| 1 | `ClientObjectClass::Unknown_6F5B90` | `app/client/co.cpp:1090` | neutral: a type test |
 | 1 | `ClientObjectClass::Unknown_6F5BB0` | `app/client/co.cpp:1092` | neutral: a type test |
 | 1 | `ClientObjectClass::Unknown_6F5BD0` | `app/client/co.cpp:1094` | neutral: a type test |
 | 1 | `Unknown_6F5C20` | `app/client/co.cpp:1106` | untagged neutral name |
 | 1 | `Unknown_6F5C50` | `app/client/co.cpp:1115` | untagged neutral name |
-| 1 | `ClientObjectClass::Unknown_6F5C80` | `app/client/co.cpp:1124` | neutral: a type test |
-| 1 | `Unknown_6F5CA0` | `app/client/co.cpp:1127` | untagged neutral name |
-| 1 | `Unknown_6F5CD0` | `app/client/co.cpp:1136` | untagged neutral name |
 | 1 | `Unknown_6F5D00` | `app/client/co.cpp:1145` | untagged neutral name |
 | 1 | `ClientObjectClass::Unknown_6F5D30` | `app/client/co.cpp:1154` | neutral: a type test |
-| 1 | `ClientObjectClass::Unknown_6F5D50` | `app/client/co.cpp:1156` | neutral: a type test |
-| 1 | `ClientObjectClass::Unknown_6F5D70` | `app/client/co.cpp:1158` | neutral: a type test |
-| 1 | `Unknown_6F5D90` | `app/client/co.cpp:1161` | untagged neutral name |
-| 1 | `ClientObjectClass::Unknown_6F5DC0` | `app/client/co.cpp:1173` | neutral: a type test |
-| 1 | `ClientObjectClass::Unknown_6F5DE0` | `app/client/co.cpp:1175` | neutral: a type test |
-| 1 | `ClientObjectClass::Unknown_6F5E00` | `app/client/co.cpp:1177` | neutral: a type test |
 | 1 | `t` | `app/client/co.cpp:1185` | neutral: the found field |
 | 1 | `t` | `app/client/co.cpp:1185` | neutral: parameter of t |
 | 1 | `t` | `app/client/co.cpp:1194` | neutral: the found field |
@@ -1535,19 +1521,13 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `OBJECT_TYPE_UNKNOWN_7` | `app/client/co.h:137` | neutral: the value 0x6F5AF0 tests |
 | 1 | `OBJECT_TYPE_UNKNOWN_13` | `app/client/co.h:143` | neutral: the value 0x6F5BB0 tests |
 | 1 | `OBJECT_TYPE_UNKNOWN_14` | `app/client/co.h:144` | neutral: the value 0x6F5BD0 tests |
-| 1 | `OBJECT_TYPE_UNKNOWN_15` | `app/client/co.h:145` | neutral: the value 0x6F5BF0 tests |
 | 1 | `OBJECT_TYPE_UNKNOWN_16` | `app/client/co.h:146` | neutral: the value 0x6F5C20 tests |
 | 1 | `OBJECT_TYPE_UNKNOWN_17` | `app/client/co.h:147` | neutral: the value 0x6F5C50 tests |
-| 1 | `OBJECT_TYPE_UNKNOWN_18` | `app/client/co.h:148` | neutral: the value 0x6F5C80 tests |
-| 1 | `OBJECT_TYPE_UNKNOWN_19` | `app/client/co.h:149` | neutral: the value 0x6F5CA0 tests |
-| 1 | `OBJECT_TYPE_UNKNOWN_20` | `app/client/co.h:150` | neutral: the value 0x6F5CD0 tests |
 | 1 | `OBJECT_TYPE_UNKNOWN_21` | `app/client/co.h:151` | neutral: the value 0x6F5D00 tests |
 | 1 | `OBJECT_TYPE_UNKNOWN_22` | `app/client/co.h:152` | neutral: the value 0x6F5D30 tests |
-| 1 | `OBJECT_TYPE_UNKNOWN_23` | `app/client/co.h:153` | neutral: the value 0x6F5D50 tests |
-| 1 | `OBJECT_TYPE_UNKNOWN_28` | `app/client/co.h:157` | neutral: the value 0x6F5DC0 tests |
-| 1 | `OBJECT_TYPE_UNKNOWN_29` | `app/client/co.h:158` | neutral: the value 0x6F5D90 tests |
+| 1 | `OBJECT_TYPE_UNKNOWN_29` | `app/client/co.h:158` | neutral: an attached part, the other value 0x6F5D90 tests; the Red Dragon raid's parts? (user's recollection: a base destroyed part by part, its turrets firing back; basset.ini BASE-1989..1994 'For use with cap ship in RD uber encounter') |
 | 1 | `OBJECT_TYPE_UNKNOWN_33` | `app/client/co.h:159` | neutral: the value 0x70B3D0 tests |
-| 1 | `OBJECT_TYPE_UNKNOWN_41` | `app/client/co.h:165` | neutral: the value 0x6F6000 tests |
+| 1 | `OBJECT_TYPE_UNKNOWN_41` | `app/client/co.h:165` | neutral: the value 0x6F6000 tests; an invisible area such as a gravity well? (user's recollection; Net-7's data uses 41 for it; the client never places its model) |
 | 1 | `Unknown_1C` | `app/client/co.h:176` | untagged neutral name |
 | 1 | `Unknown_20` | `app/client/co.h:177` | untagged neutral name |
 | 1 | `Unknown_24` | `app/client/co.h:178` | untagged neutral name |
@@ -1563,7 +1543,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `text` | `app/client/co.h:198` | passed on to 0x6FF7A0 |
 | 1 | `Unknown_6FFC80` | `app/client/co.h:198` | untagged neutral name |
 | 1 | `text` | `app/client/co.h:199` | neutral: parameter of Get_Display_Name |
-| 1 | `Unknown_6F5DC0` | `app/client/co.h:201` | untagged neutral name |
 | 1 | `packet` | `app/client/co.h:204` | the handler's packet |
 | 1 | `Unknown_6FEF70` | `app/client/co.h:204` | untagged neutral name |
 | 1 | `Unknown_6F3810` | `app/client/co.h:205` | untagged neutral name |
@@ -1585,28 +1564,15 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_6F5850` | `app/client/co.h:220` | untagged neutral name |
 | 1 | `Unknown_6F5880` | `app/client/co.h:221` | untagged neutral name |
 | 1 | `Unknown_6F5A40` | `app/client/co.h:224` | untagged neutral name |
-| 1 | `Unknown_6F5A60` | `app/client/co.h:225` | untagged neutral name |
 | 1 | `Unknown_6F5AB0` | `app/client/co.h:227` | untagged neutral name |
 | 1 | `Unknown_6F5AD0` | `app/client/co.h:228` | untagged neutral name |
 | 1 | `Unknown_6F5AF0` | `app/client/co.h:229` | untagged neutral name |
-| 1 | `Unknown_6F5B10` | `app/client/co.h:230` | untagged neutral name |
-| 1 | `Unknown_6F5B30` | `app/client/co.h:231` | untagged neutral name |
-| 1 | `Unknown_6F5B50` | `app/client/co.h:232` | untagged neutral name |
-| 1 | `Unknown_6F5B90` | `app/client/co.h:234` | untagged neutral name |
 | 1 | `Unknown_6F5BB0` | `app/client/co.h:235` | untagged neutral name |
 | 1 | `Unknown_6F5BD0` | `app/client/co.h:236` | untagged neutral name |
 | 1 | `Unknown_6F5C20` | `app/client/co.h:238` | untagged neutral name |
 | 1 | `Unknown_6F5C50` | `app/client/co.h:239` | untagged neutral name |
-| 1 | `Unknown_6F5C80` | `app/client/co.h:240` | untagged neutral name |
-| 1 | `Unknown_6F5CA0` | `app/client/co.h:241` | untagged neutral name |
-| 1 | `Unknown_6F5CD0` | `app/client/co.h:242` | untagged neutral name |
 | 1 | `Unknown_6F5D00` | `app/client/co.h:243` | untagged neutral name |
 | 1 | `Unknown_6F5D30` | `app/client/co.h:244` | untagged neutral name |
-| 1 | `Unknown_6F5D50` | `app/client/co.h:245` | untagged neutral name |
-| 1 | `Unknown_6F5D70` | `app/client/co.h:246` | untagged neutral name |
-| 1 | `Unknown_6F5D90` | `app/client/co.h:247` | untagged neutral name |
-| 1 | `Unknown_6F5DE0` | `app/client/co.h:248` | untagged neutral name |
-| 1 | `Unknown_6F5E00` | `app/client/co.h:249` | untagged neutral name |
 | 1 | `value` | `app/client/co.h:251` | neutral |
 | 1 | `Unknown_6FC950` | `app/client/co.h:251` | untagged neutral name |
 | 1 | `Unknown_6FC970` | `app/client/co.h:252` | untagged neutral name |
@@ -1848,7 +1814,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_80EFF0` | `app/client/cpacket.cpp:858` | untagged neutral name |
 | 1 | `Unknown_74C530` | `app/client/cpacket.cpp:871` | untagged neutral name |
 | 1 | `Unknown10` | `app/client/cpacket.cpp:888` | untagged neutral name |
-| 1 | `Unknown_6F5DC0` | `app/client/cpacket.cpp:889` | untagged neutral name |
 | 1 | `Unknown_74D990` | `app/client/cpacket.cpp:928` | untagged neutral name |
 | 1 | `Get_Unknown34` | `app/client/cpacket.cpp:963` | untagged neutral name |
 | 1 | `Unknown_588A70` | `app/client/cpacket.cpp:963` | untagged neutral name |
@@ -4442,7 +4407,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_5141A0` | `app/client/mainview.cpp:2190` | untagged neutral name |
 | 1 | `Unknown_5141E0` | `app/client/mainview.cpp:2197` | untagged neutral name |
 | 1 | `Unknown_514220` | `app/client/mainview.cpp:2204` | untagged neutral name |
-| 1 | `Unknown_6F5D90` | `app/client/mainview.cpp:2247` | untagged neutral name |
 | 1 | `Unknown_514400` | `app/client/mainview.cpp:2267` | untagged neutral name |
 | 1 | `UnknownDC` | `app/client/mainview.cpp:2269` | untagged neutral name |
 | 1 | `Unknown_514450` | `app/client/mainview.cpp:2277` | untagged neutral name |
@@ -17716,9 +17680,15 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `OBJECT_TYPE_NEBULA` | `app/client/co.h:140` | builder: 'g_nebula.tga' |
 | 2 | `OBJECT_TYPE_GATE` | `app/client/co.h:141` | builder: 'g_gate.tga' |
 | 2 | `OBJECT_TYPE_STARBASE` | `app/client/co.h:142` | builder: 'g_sbase.tga' |
-| 2 | `OBJECT_TYPE_BUILDING` | `app/client/co.h:154` | builder: 'g_build.tga' |
+| 2 | `OBJECT_TYPE_PLANET_UNIT` | `app/client/co.h:145` | builder: its test Is_Planet_Unit (0x6F5BF0) |
+| 2 | `OBJECT_TYPE_PLANET_ORE` | `app/client/co.h:148` | builder: its test Is_Planet_Ore (0x6F5C80) |
+| 2 | `OBJECT_TYPE_PLANET_MOBILE_UNIT` | `app/client/co.h:149` | builder: its test Is_Planet_Mobile_Unit (0x6F5CA0) |
+| 2 | `OBJECT_TYPE_PLANET_VEHICLE` | `app/client/co.h:150` | builder: its test Is_Planet_Vehicle (0x6F5CD0) |
+| 2 | `OBJECT_TYPE_PLANET_ROVER` | `app/client/co.h:153` | builder: its test Is_Planet_Rover (0x6F5D50) |
+| 2 | `OBJECT_TYPE_PLANET_STRUCTURE` | `app/client/co.h:154` | builder: its test Is_Planet_Structure (0x6F5D70); 'g_build.tga' |
 | 2 | `OBJECT_TYPE_HULK` | `app/client/co.h:155` | builder: HulkAuxDataClass in 0x6F6000, 'g_dead.tga' |
 | 2 | `OBJECT_TYPE_MINE` | `app/client/co.h:156` | builder: 'g_mine.tga' |
+| 2 | `OBJECT_TYPE_TURRET` | `app/client/co.h:157` | builder: attached, it turns its parent's bone toward SET_TARGET's target (Is_Turret); the Red Dragon raid's parts? (user's recollection: a base destroyed part by part, its turrets firing back; basset.ini BASE-1989..1994 'For use with cap ship in RD uber encounter') |
 | 2 | `OBJECT_TYPE_RESOURCE` | `app/client/co.h:160` | builder: 'g_resrce.tga' |
 | 2 | `OBJECT_TYPE_DRONE` | `app/client/co.h:161` | builder: 'g_drone.tga' |
 | 2 | `OBJECT_TYPE_DECO` | `app/client/co.h:162` | builder: 'g_deco.tga' |
@@ -33816,7 +33786,7 @@ The thunk order: retail's decorated name hashes into its slot of LINK's thunk ta
 | Evidence | Names |
 |---|---|
 | assert | 152 |
-| kind not stated (old form) | 645 |
+| kind not stated (old form) | 644 |
 | rtti | 3 |
 | string | 303 |
 | thunk | 34 |
@@ -33826,7 +33796,7 @@ The thunk order: retail's decorated name hashes into its slot of LINK's thunk ta
 | thunk confirmed | 1812 |
 | thunk confirmed agree qwen+sonnet | 1 |
 | thunk confirmed builder | 3 |
-| thunk probable | 476 |
+| thunk probable | 502 |
 | thunk probable (ClientClass 0x728300 hits too) | 1 |
 | thunk probable (sigpass 2026-12-05) | 12 |
 | thunk probable (slot 0x40EE67, bucket 8133, 5 candidates tried) | 1 |
@@ -33981,6 +33951,17 @@ The thunk order: retail's decorated name hashes into its slot of LINK's thunk ta
 | probable | `Check_Mailslot` | `app/shared/spln_db.h:148` |
 | probable | `Clear_Paths` | `app/client/starmap_pip.h:104` |
 | probable | `Clear_Projectors` | `app/shared/land.h:176` |
+| probable | `ClientObjectClass::Is_Decoration` | `app/client/co.cpp:1175` |
+| probable | `ClientObjectClass::Is_Light` | `app/client/co.cpp:1082` |
+| probable | `ClientObjectClass::Is_Manufacturing_Lab` | `app/client/co.cpp:1177` |
+| probable | `ClientObjectClass::Is_Missile` | `app/client/co.cpp:1084` |
+| probable | `ClientObjectClass::Is_Nebula` | `app/client/co.cpp:1086` |
+| probable | `ClientObjectClass::Is_Planet` | `app/client/co.cpp:1064` |
+| probable | `ClientObjectClass::Is_Planet_Ore` | `app/client/co.cpp:1124` |
+| probable | `ClientObjectClass::Is_Planet_Rover` | `app/client/co.cpp:1156` |
+| probable | `ClientObjectClass::Is_Planet_Structure` | `app/client/co.cpp:1158` |
+| probable | `ClientObjectClass::Is_Starbase` | `app/client/co.cpp:1090` |
+| probable | `ClientObjectClass::Is_Turret` | `app/client/co.cpp:1173` |
 | probable | `Connect` | `app/client/client.h:145` |
 | probable | `Connect` | `app/client/client.h:146` |
 | probable | `Create` | `app/shared/lookup_table.h:105` |
@@ -34111,11 +34092,13 @@ The thunk order: retail's decorated name hashes into its slot of LINK's thunk ta
 | probable | `Init` | `app/client/nlp.h:54` |
 | probable | `Intersect_Sphere_Quick` | `app/shared/rs_track.h:253` |
 | probable | `Is_Active` | `app/client/map_pip.h:60` |
+| probable | `Is_Attachment` | `app/client/co.h:247` |
 | probable | `Is_Client_Side` | `app/client/co.h:366` |
 | probable | `Is_Client_Side` | `app/client/postate.h:215` |
 | probable | `Is_Client_Side` | `app/client/postate.h:239` |
 | probable | `Is_Client_Side` | `app/client/postate.h:262` |
 | probable | `Is_Client_Side` | `app/client/postate.h:305` |
+| probable | `Is_Decoration` | `app/client/co.h:248` |
 | probable | `Is_Double_Clicked` | `app/client/gadget.h:127` |
 | probable | `Is_Error` | `app/shared/expr/expr_lexer_impl.h:32` |
 | probable | `Is_Error` | `app/shared/expr/expr_math_lexer.h:54` |
@@ -34127,10 +34110,23 @@ The thunk order: retail's decorated name hashes into its slot of LINK's thunk ta
 | probable | `Is_In_Group` | `app/client/sclient.h:110` |
 | probable | `Is_In_PVP` | `app/client/co.h:217` |
 | probable | `Is_Incapacitated` | `app/client/sclient.h:150` |
+| probable | `Is_Light` | `app/client/co.h:230` |
+| probable | `Is_Manufacturing_Lab` | `app/client/co.h:249` |
+| probable | `Is_Missile` | `app/client/co.h:231` |
+| probable | `Is_Nebula` | `app/client/co.h:232` |
 | probable | `Is_PVP_Attackable` | `app/client/sclient.h:112` |
+| probable | `Is_Planet` | `app/client/co.h:225` |
+| probable | `Is_Planet_Mobile_Unit` | `app/client/co.h:241` |
+| probable | `Is_Planet_Ore` | `app/client/co.h:240` |
+| probable | `Is_Planet_Rover` | `app/client/co.h:245` |
+| probable | `Is_Planet_Structure` | `app/client/co.h:246` |
+| probable | `Is_Planet_Unit` | `app/client/co.h:237` |
+| probable | `Is_Planet_Vehicle` | `app/client/co.h:242` |
 | probable | `Is_Render_State_Activated` | `app/shared/rs_track.h:292` |
 | probable | `Is_Ship` | `app/client/co.h:223` |
+| probable | `Is_Starbase` | `app/client/co.h:234` |
 | probable | `Is_Targetable` | `app/client/co.h:222` |
+| probable | `Is_Turret` | `app/client/co.h:201` |
 | probable | `ItemTimerGauge` | `app/client/item_timer_gauge.h:22` |
 | probable | `ItemTimerGauge` | `app/client/item_timer_gauge.h:26` |
 | probable | `ItemTimerGauge::~ItemTimerGauge` | `app/client/item_timer_gauge.cpp:82` |
