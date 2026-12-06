@@ -135,6 +135,7 @@ public:
 
 	DurationClass Get_Time() { return(DurationClass(CurrentTime)); }	// (inline: the main view's Update 0x50F1B0, ui_scan's 0x60E6A0)  // NAME 2 builder: what it returns
 	DurationClass Get_Server_Time() { return(Get_Time() + ServerTimeOffset); }	// (inline: Update 0x50F1B0 calls the sum 0x514B00 out of line)  // NAME 2 builder: what it returns
+	int Get_Trade_Partner_ID() { return(TradePartnerID); }	// (inline: the starbase view's Process 0x69C8F0 loads it before the As_Space_Client call)  // NAME 2 builder: what it returns
 	int Next_Local_ID() { return(--LocalIDCounter); }		// (inline: camctrl_land.cpp / camctrl_pland.cpp's starts keep the value in a register)  // NAME 3 agree qwen+sonnet: what it does
 	ClientObjectClass *Find_Object(unsigned id);		// 0x727070: the hash, then a check of the whole list (assert l.165)  // NAME 2: what it does
 	ClientObjectClass *Find_Object(const char *name);	// 0x727130  // NAME 2 builder [name 3 agree]: what it does

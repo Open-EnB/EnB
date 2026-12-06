@@ -224,7 +224,7 @@ void PlayerTradeInterface::Update_Render()
 	Unknown_5E39F0();
 	Unknown_5E37F0();
 	PlayerPIP->Update_Avatar(0, Client->AvatarID, 0);
-	OtherPIP->Update_Avatar(0, Client->TradePartnerID, 0);
+	OtherPIP->Update_Avatar(0, Client->Get_Trade_Partner_ID(), 0);
 	MeshInterfaceClass::Update_Render();
 	if (CloseTimer > 0.0f) {
 		CloseTimer -= WW3D::Get_Frame_Time() * 0.001f;
@@ -487,7 +487,7 @@ void PlayerTradeInterface::Unknown_5E3C90()
 	const char *text = font->Unknown_6D87D0();
 	if (text && *text && *text != ' ') return;
 	SpaceClientClass *sclient = Client->As_Space_Client();
-	int id = Client->TradePartnerID; RefCountPtr<AvatarClass> avatar = Create_NEW(sclient->Get_Avatar_Object(id));	// NAME 2 builder [id, avatar]: id the client's TradePartnerID, avatar holds Create_NEW(sclient->Get_Avatar_Object(id))
+	RefCountPtr<AvatarClass> avatar = Create_NEW(sclient->Get_Avatar_Object(Client->Get_Trade_Partner_ID()));	// NAME 2 builder [avatar]: avatar holds Create_NEW(sclient->Get_Avatar_Object(the trade partner))
 	if (!avatar) return;
 	std::string name;
 	avatar->Desc.Get_Full_Name(name);

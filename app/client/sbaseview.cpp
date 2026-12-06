@@ -286,10 +286,10 @@ int StarbaseViewClass::Render(bool on)
 	return(0);
 }
 
-// the client reads these through inline functions: as plain member reads 0x69C8F0 loads them in another order
+// the client reads these through inline functions (ClientClass::Get_Trade_Partner_ID, MeshInterfaceClass::Get_Interface_Mesh too): as plain member reads 0x69C8F0 loads them in another order
 inline unsigned Unknown_Avatar_ID(SpaceClientClass *client) { return(((ClientClass *)client->As_Space_Client())->AvatarID); }	// NAME 1 neutral [client 2 builder]: (D10), as ui_cpit.cpp's
-inline int Unknown_1134(SpaceClientClass *client) { return(client->TradePartnerID); }	// NAME 1: neutral (D10)
-inline UIMeshClass *Unknown_84(MeshInterfaceClass *starbase) { return(starbase->InterfaceMesh); }	// NAME 1 neutral [starbase 1]: the starbase's InterfaceMesh (was int)
+
+
 
 // 0x69C8F0: the base's frame, then the talk interface's choice, the pending view change, the sounds, the trade
 // and the group window
@@ -331,10 +331,10 @@ void StarbaseViewClass::Process()
 	}
 	Unknown_6A1B80();
 	if (Client && Starbase) {
-		StarbaseSound.Update(Client->CurrentTime, Unknown_84(Starbase.Peek()));
+		StarbaseSound.Update(Client->CurrentTime, Starbase.Peek()->Get_Interface_Mesh());
 	}
 	if (Unknown64 && Unknown64->Is_Active() && PTrade && PTrade->Is_Active()) {
-		((ClientClass *)Client->As_Space_Client())->Send_Packet(&ActionPacketClass(Unknown_Avatar_ID(Client), 22, Unknown_1134(Client), 0));
+		((ClientClass *)Client->As_Space_Client())->Send_Packet(&ActionPacketClass(Unknown_Avatar_ID(Client), 22, Client->Get_Trade_Partner_ID(), 0));
 		PTrade->Deactivate();
 	}
 	if ((Unknown64 && Unknown64->Is_Active()) || (Unknown190 && (Unknown190->Is_Active() || Unknown190->Unknown_64EEA0())) || (PTrade && PTrade->Is_Active())) {
