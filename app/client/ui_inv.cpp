@@ -64,35 +64,35 @@
 
 
 // (the stand-in table 0x59FE30 and 0x5A05B0 called slot +0xA4 through went, 2026-12-02: slot_gadget is gd_slot_data.h's SlotDataGadget; blank lines keep the asserts' __LINE__ values)
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 #include "ui_mesh.h"	// the strips' models
 #include "rendobj.h"
 #include "..\shared\ro_funcs.h"	// Unknown_496AE0 (ro_funcs.cpp)
 
+// 0x59EA30 (the model's sub-objects named by the format and the index, each kept for the set-up: Add inline, its FAIL_IF l.108)
+UIInvMeshStripClass::UIInvMeshStripClass(SpaceClientClass *client, UIMeshClass *model, int count, const char *format, int kind) :	// NAME 3 agree qwen+sonnet [client 1, model 1, count 2, format 2, kind 2]
+	UIInvStripClass(client, kind)
+{
+	for (int i = 0; i < count; i++) {
+		char name[32];
+		sprintf(name, format, i);
+		RenderObjClass *robj = model->Get_Sub_Object_By_Name(name);
+		Add(robj);
+		REF_PTR_RELEASE(robj);
+	}
+}
 
-
+// 0x59EDC0
+UIInvRobjStripClass::UIInvRobjStripClass(SpaceClientClass *client, RenderObjClass *model, int count, const char *format, int kind) :	// NAME 3 agree qwen+sonnet [client 1, model 1, count 2, format 2, kind 2]
+	UIInvStripClass(client, kind)
+{
+	for (int i = 0; i < count; i++) {
+		char name[32];
+		sprintf(name, format, i);
+		RenderObjClass *robj = model->Get_Sub_Object_By_Name(name);
+		Add(robj);
+		REF_PTR_RELEASE(robj);
+	}
+}
 
 
 
@@ -996,33 +996,15 @@ bool InventoryInterface::Unknown_5A0EB0(int slot, int mode)  // NAME 1 neutral
 }
 
 
-// 0x59EA30 (MODEL = UIMeshClass), 0x59EDC0 (MODEL = RenderObjClass): the model's sub-objects named by the format and
-// the index, each kept for the set-up (Add inline: its FAIL_IF l.108)
-template<class MODEL>
-UIInvStripOfClass<MODEL>::UIInvStripOfClass(SpaceClientClass *client, MODEL *model, int count, const char *format, int kind) :	// NAME 3 agree qwen+sonnet
-	UIInvStripClass(client, kind)
-{
-	for (int i = 0; i < count; i++) {
-		char name[32];
-		sprintf(name, format, i);
-		RenderObjClass *robj = model->Get_Sub_Object_By_Name(name);
-		Add(robj);
-		REF_PTR_RELEASE(robj);
-	}
-}
-
-template class UIInvStripOfClass<UIMeshClass>;
-template class UIInvStripOfClass<RenderObjClass>;
-
-
 /*
 **	Notes (UI1, 2026-11-09).
 **	The object runs from 0x59E9B0 (its static initialisers) to 0x5A1110; 0x59E970 before it is the interrupt
 **	display's (ui_scan.h's Unknown59E2C0Class, constructor 0x59E2C0), not this file's. The strips (L9, 2026-11-11):
-**	UIInvStripClass and the template over it, 0x59EA30-0x59F2C0, with the vector helpers 0x5A0FC0-0x5A1060 Add
-**	uses and the adjustor thunks 0x5A10C0-0x5A1110 of the three tables. The template's constructor is defined at
-**	the end of the file and instantiated there for both models: VC6 compiles templates at the end of the file, so
-**	the constructors inline Add (l.108) and InventoryInterface's constructor though both come later in the client's order.
+**	UIInvStripClass and the two classes over it, 0x59EA30-0x59F2C0, with the vector helpers 0x5A0FC0-0x5A1060 Add
+**	uses and the adjustor thunks 0x5A10C0-0x5A1110 of the three tables. The two are plain classes (FN, 2026-12-06), not a
+**	template's instances: the object emits both constructors, their deleting destructors and destructors before Add
+**	(0x59EA30-0x59EF70), where a template's go behind the file's last function. VC6 inlines Add and
+**	InventoryInterface's constructor in them though both are defined later.
 **	The inline slots +0x90 and +0xA8 are emitted elsewhere (0x5851A0, 0x5851C0). 0x5A0450's second loop counts the
 **	second list by the first one's Count, as the client does.
 */

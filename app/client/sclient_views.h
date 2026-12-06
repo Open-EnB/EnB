@@ -420,8 +420,7 @@ class BuffInterface;
 // ui_ptrade.cpp's player trade interface: the main view's +0x1E4 (0x50C690 makes it, then its slot +0x7C with the view) and the starbase view's +0x1A4 (TRADE 31; 0x69B5E0)
 // (over the base 0x5BB320 with a 'TRADE00A' mesh, 'fa_trade00a.ini'; tables 0xAF64CC / 0xAF64C0 / 0xAF64B4; destructor 0x5E1D80;
 // laid out from the constructor and the set-up 0x5E1FA0, PT1 2026-11-05; interim placement in sclient.h, D137)
-template<class MODEL> class UIInvStripOfClass;
-typedef UIInvStripOfClass<RenderObjClass> UIInvRobjStripClass;	// ui_inv.h's strip of slots (+0xAC, +0xB0)
+class UIInvRobjStripClass;	// ui_inv.h's strip of slots (+0xAC, +0xB0)
 class AvatarPipClass;		// avatar_pip.cpp's (+0xCC, +0xD0: 0x3C bytes each)
 
 // The credits entry the trade window holds at +0xB4: ui_stringentry.cpp's text entry (0xD0 bytes, constructor 0x649890, 'TRADE01A')
