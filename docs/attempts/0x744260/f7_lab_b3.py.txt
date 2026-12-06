@@ -1,0 +1,94 @@
+# F7 lab batch b3, 2734 forms on de23dc6ac without the dead First_Valid: dead spends by size and place (diagnostic, D302: never committed), a grid of real forms, inline layers. Only the Remove layer (lay1 / lay2) and a dead First_Valid before the third walk hold.
+# ---- from common2.py
+CLASS = 'SpaceClientClass'
+FUNC = 'Process_AI'
+ADDRESS = 0x744260
+LENGTH = 0x260
+FILE = 'app/client/sclient.cpp'
+REGIONS = {'obj': (0x744260, 0x7442e6), 'eff': (0x7442e6, 0x7443e4), 'hlp': (0x7443e4, 0x744434), 'thr': (0x744434, 0x7444c0)}
+T = chr(9); N = chr(10)
+PRE = '''#define private public
+#define protected public
+extern void *F7_probe; extern int F7_probei;
+'''
+MEMBERS = '''
+	MainViewClass *GMV() { return MainView; }
+	UIViewClass *GCV() { return CurrentView; }
+	StarbaseViewClass *GSV() { return StarbaseView; }
+	CameraManagerClass *GCM() { return CameraManager; }
+	int GDM() { return DebrisMode; }
+	void H1(); void H2(); void H3(); void H4(); void H5(); void H6(); void H7(); void H8(); void H9();
+'''
+HB = '''	MainView->Set_Debris_Mode(DebrisMode);
+	MainView->Set_Debris_Density(1.0f);
+	MainView->Unknown_513600(0);
+	MainView->Set_Render_Stars(true);
+	MainView->Unknown_64()->Set_Fog_Enable(false);
+'''
+HELPERS = {}
+def hv(name, subs):
+    b = HB
+    for o, n in subs:
+        assert b.count(o) >= 1, o
+        b = b.replace(o, n)
+    HELPERS[name] = b
+    return 'void TS::%s()\n{\n%s}\n' % (name, b)
+DEFS0 = '\nvoid SpaceClientClass::Unknown_7456B0()\n{\n' + HB + '}\n'
+DEV = T + 'WWPROFILE("SClient::Process_AI"); InfluenceList.First_Valid();' + N
+NODEV = T + 'WWPROFILE("SClient::Process_AI");' + N
+CAM = (T + 'if (!CurrentView || CurrentView != StarbaseView) {' + N + T*2 + 'CameraManager->Unknown_799E40();' + N)
+HELP = T + 'Unknown_7456B0();' + N
+POS = 'Vector3 position = (MainView->Unknown_7C())->Get_Position();'
+EREM = T*3 + 'EffectList.Remove(enode);' + N
+RREM = T*3 + 'InfluenceList.Remove(rnode);' + N
+RN = T*2 + 'rnode = next;' + N
+
+# ---- from b3.py
+import itertools
+MEMBERS += '''
+	void RemInf(HashNodeClass<Unknown86CRecordClass *> *n) { InfluenceList.Remove(n); }
+	void RemInfD(HashNodeClass<Unknown86CRecordClass *> *n, Unknown86CRecordClass *r) { InfluenceList.Remove(n); delete r; }
+	HashNodeClass<Unknown86CRecordClass *> *FirstInf() { return InfluenceList.First_Valid(); }
+	HashNodeClass<EffectClass *> *FirstEff() { return EffectList.First_Valid(); }
+	HashNodeClass<ClientObjectClass *> *FirstObj() { return ObjectList.First_Valid(); }
+	void RemEff(HashNodeClass<EffectClass *> *n) { EffectList.Remove(n); }
+'''
+DEFS = (DEFS0 + hv('H1', [('MainView->', 'GMV()->')]) + hv('H2', [('(DebrisMode)', '(GDM())')]) + hv('H3', [('(DebrisMode)', '(GDM())'), ('MainView->', 'GMV()->')])
+        + hv('H4', [(T + 'MainView->Unknown_64()->Set_Fog_Enable(false);', T + 'SceneClass *scene = MainView->Unknown_64();' + N + T + 'scene->Set_Fog_Enable(false);')])
+        + hv('H5', [('MainView->Unknown_64', 'GMV()->Unknown_64')]) + hv('H6', [('MainView->Set_Render', 'GMV()->Set_Render')]))
+F = {}
+nd = [(DEV, NODEV)]
+F['nodev'] = nd
+# diagnostic dead spends of several sizes and places (never committed: D302)
+dead = {'gmv': 'GMV();', 'gmv2': 'GMV(); GCV();', 'gmv4': 'GMV(); GCV(); GSV(); GCM();', 'num': 'InfluenceList.Num_Records();', 'first': 'InfluenceList.First();',
+        'fvobj': 'ObjectList.First_Valid();', 'fveff': 'EffectList.First_Valid();', 'fv': 'InfluenceList.First_Valid();', 'fv2': 'InfluenceList.First_Valid(); InfluenceList.First_Valid();'}
+for k, v in dead.items():
+    F['dead_top_' + k] = [(DEV, NODEV[:-1] + ' ' + v + N)]
+    F['dead_prehelp_' + k] = nd + [(HELP, T + v + N + HELP)]
+    F['dead_posthelp_' + k] = nd + [(HELP, HELP + T + v + N)]
+    F['dead_end_' + k] = nd + [(RN + T + '}', RN + T + '}' + N + T + v + N)]
+    F['dead_inthr_' + k] = nd + [(RN, RN[:-1] + ' ' + v + N)]
+# real forms
+opts = {
+ 'cam': [None, [(POS, 'CameraClass *camera = MainView->Unknown_7C(); Vector3 position = camera->Get_Position();')], [(POS, 'Vector3 position = (GMV()->Unknown_7C())->Get_Position();')]],
+ 'eb': [None, [('if (!effect->Unknown_6E6AD0()) {', 'bool done = effect->Unknown_6E6AD0(); if (!done) {')]],
+ 'rb': [None, [('if (!record->Unknown_08(position)) {', 'bool keep = record->Unknown_08(position); if (!keep) {')]],
+ 'acc': [None, [(CAM, CAM.replace('CurrentView', 'GCV()').replace('StarbaseView', 'GSV()').replace('CameraManager', 'GCM()'))]],
+ 'hlp': [None] + [[(HELP, T + 'H%d();' % i + N)] for i in range(1, 7)],
+ 'obj': [None, [(T*2 + 'node->Get_Record()->Unknown_20();', T*2 + 'ClientObjectClass *object = node->Get_Record(); object->Unknown_20();')]],
+ 'lay': [None, [(RREM, T*3 + 'RemInf(rnode);' + N)], [(RREM + T*3 + 'delete record;' + N, T*3 + 'RemInfD(rnode, record);' + N)],
+         [('InfluenceList.First_Valid();' + T, 'FirstInf();' + T)], [('= EffectList.First_Valid();', '= FirstEff();')], [('= ObjectList.First_Valid();', '= FirstObj();')],
+         [('= EffectList.First_Valid();', '= FirstEff();'), ('= ObjectList.First_Valid();', '= FirstObj();'), ('InfluenceList.First_Valid();' + T, 'FirstInf();' + T)],
+         [(EREM, T*3 + 'RemEff(enode);' + N)]],
+}
+keys = list(opts)
+for combo in itertools.product(*[range(len(opts[k])) for k in keys]):
+    if not any(combo):
+        continue
+    subs = list(nd)
+    for k, c in zip(keys, combo):
+        if opts[k][c]:
+            subs += opts[k][c]
+    F['r_' + '_'.join('%s%d' % (k, c) for k, c in zip(keys, combo) if c)] = subs
+FORMS = F
+

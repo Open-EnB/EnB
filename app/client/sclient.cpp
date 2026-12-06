@@ -1182,11 +1182,11 @@ void SpaceClientClass::Unknown_744240(KernelEventClass event)	// NAME 1 neutral:
 }
 #pragma auto_inline(on)
 
-// (F7: exact with every walk as while (node && node->Next()) and 0x7456B0's RenderStars set through MainViewClass's inline Set_Render_Stars: the setter inlined at depth two gives the client's eax / edx and this in edi; the dead First_Valid still spends the inline budget so that the third list's Remove 0x7572E0 is called out of line, as the client's)
+// (F7: exact with every walk as while (node && node->Next()), 0x7456B0's RenderStars set through MainViewClass's inline Set_Render_Stars (inlined at depth two it gives the client's eax / edx and this in edi) and the starbase test as the client's own Is_In_Space 0x744B60 inlined: that expansion spends the inline budget the dead InfluenceList.First_Valid() stood for, so the third list's Remove 0x7572E0 is called out of line with no device)
 // 0x744260 (after 0x744240, the client's order: no assert line moves; no asserts of its own)
 void SpaceClientClass::Process_AI()	// NAME 5 string: WWPROFILE "SClient::Process_AI"
 {
-	WWPROFILE("SClient::Process_AI"); InfluenceList.First_Valid();
+	WWPROFILE("SClient::Process_AI");
 
 	// every object's per-frame update (co.cpp's slot +0x20 0x6F3C60)
 	HashNodeClass<ClientObjectClass *> *node = ObjectList.First_Valid();	// NAME 2 builder
@@ -1194,7 +1194,7 @@ void SpaceClientClass::Process_AI()	// NAME 5 string: WWPROFILE "SClient::Proces
 		node->Get_Record()->Unknown_20();
 		node = node->Next();
 	}
-	if (!CurrentView || CurrentView != StarbaseView) {
+	if (!Is_In_Space()) {
 		CameraManager->Unknown_799E40();
 	}
 

@@ -1,0 +1,62 @@
+# F7 lab batch b4 on de23dc6ac: the starbase test as the client's Is_In_Space 0x744B60 inlined: exact without the dead First_Valid (pred_nodev).
+# ---- from common2.py
+CLASS = 'SpaceClientClass'
+FUNC = 'Process_AI'
+ADDRESS = 0x744260
+LENGTH = 0x260
+FILE = 'app/client/sclient.cpp'
+REGIONS = {'obj': (0x744260, 0x7442e6), 'eff': (0x7442e6, 0x7443e4), 'hlp': (0x7443e4, 0x744434), 'thr': (0x744434, 0x7444c0)}
+T = chr(9); N = chr(10)
+PRE = '''#define private public
+#define protected public
+extern void *F7_probe; extern int F7_probei;
+'''
+MEMBERS = '''
+	MainViewClass *GMV() { return MainView; }
+	UIViewClass *GCV() { return CurrentView; }
+	StarbaseViewClass *GSV() { return StarbaseView; }
+	CameraManagerClass *GCM() { return CameraManager; }
+	int GDM() { return DebrisMode; }
+	void H1(); void H2(); void H3(); void H4(); void H5(); void H6(); void H7(); void H8(); void H9();
+'''
+HB = '''	MainView->Set_Debris_Mode(DebrisMode);
+	MainView->Set_Debris_Density(1.0f);
+	MainView->Unknown_513600(0);
+	MainView->Set_Render_Stars(true);
+	MainView->Unknown_64()->Set_Fog_Enable(false);
+'''
+HELPERS = {}
+def hv(name, subs):
+    b = HB
+    for o, n in subs:
+        assert b.count(o) >= 1, o
+        b = b.replace(o, n)
+    HELPERS[name] = b
+    return 'void TS::%s()\n{\n%s}\n' % (name, b)
+DEFS0 = '\nvoid SpaceClientClass::Unknown_7456B0()\n{\n' + HB + '}\n'
+DEV = T + 'WWPROFILE("SClient::Process_AI"); InfluenceList.First_Valid();' + N
+NODEV = T + 'WWPROFILE("SClient::Process_AI");' + N
+CAM = (T + 'if (!CurrentView || CurrentView != StarbaseView) {' + N + T*2 + 'CameraManager->Unknown_799E40();' + N)
+HELP = T + 'Unknown_7456B0();' + N
+POS = 'Vector3 position = (MainView->Unknown_7C())->Get_Position();'
+EREM = T*3 + 'EffectList.Remove(enode);' + N
+RREM = T*3 + 'InfluenceList.Remove(rnode);' + N
+RN = T*2 + 'rnode = next;' + N
+
+# ---- from b4.py
+import itertools
+DEFS = DEFS0 + '''
+bool SpaceClientClass::Is_In_Space()
+{
+	if (CurrentView != NULL && CurrentView == StarbaseView) return(true); return(false);
+}
+'''
+CAMIF = T + 'if (!CurrentView || CurrentView != StarbaseView) {' + N
+nd = [(DEV, NODEV)]
+FORMS = {
+ 'nodev': nd,
+ 'pred': [(CAMIF, T + 'if (!Is_In_Space()) {' + N)],
+ 'pred_nodev': nd + [(CAMIF, T + 'if (!Is_In_Space()) {' + N)],
+ 'pred_false_nodev': nd + [(CAMIF, T + 'if (Is_In_Space() == false) {' + N)],
+}
+
