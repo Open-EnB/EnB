@@ -92,11 +92,11 @@ public:
 class GalaxyMapRenderItemClass : public RefCountClass  // NAME 1: what it is
 {
 public:
+	GalaxyMapRenderItemClass() {}							// 0x7AB2D0
 	virtual void Release_Item();							// +0x08 0x7A9920  // NAME 1: what it does
 	virtual RenderObjClass *Peek_RObj() = 0;				// +0x0C  // NAME 2: 0x7A9940 adds it to the scene
 	virtual RefCountPtr<GalaxyMapDataClass> Get_Data() = 0;	// +0x10  // NAME 2: 0x7B1090 reads its Get_Hash_ID
 	virtual bool Needs_Update() { return(false); }			// +0x14 0x7A9B60  // NAME 1: 0x7A8B70 lists those that do
-
 
 
 
