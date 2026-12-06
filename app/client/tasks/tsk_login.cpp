@@ -49,7 +49,7 @@ static char *LOGIN_PASSWORD_DEFAULT = "";			// 0xB9B9E4  // NAME 3 agree qwen+so
 // Unknown_7228C0: mousetbl.h, included above
 #include "..\..\audio\soundlib.h"
 static bool Unknown_BE82D4 = false;				// NAME 1 [Unknown_BE82D4]: neutral (D10): set once Unknown_7E5F70 ran
-
+#include "..\ui_registration.h"	// Unknown_5FADE0
 // 0x767240
 LoginTaskClass::LoginTaskClass() :
 	InputDispatcher(NULL), CharacterView(NULL), Unknown0014(false), Mouse(NULL), Done(false), Unknown001D(false),

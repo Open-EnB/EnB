@@ -46,9 +46,9 @@ ClientTaskClass::~ClientTaskClass()
 }
 
 #include "..\..\audio\soundlib.h"	// SoundLibraryClass::Apply_Volumes 0x43FD70 (Init)
-
-
-
+#include "..\unknown_log.h"	// Unknown_Log (0x7E5F90)
+#include "..\..\common\udpconn.h"	// Unknown_82E1D0 (Run)
+#include "..\ui_registration.h"	// Unknown_5FADE0
 
 
 

@@ -1386,7 +1386,7 @@ bool SetClientTimePacketClass::Process_Packet(void *instance)
 
 
 
-
+#include "unknown_log.h"	// Unknown_Log (0x7E5F90)
 
 
 // (exact once ClientClass +0x10C0 is a DurationClass: its operator= stores the halves where the client does)
