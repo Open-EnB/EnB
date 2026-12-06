@@ -185,7 +185,7 @@ int JobDescriptionPacketClass::Get_Debug_String(char *buffer, int len)  // NAME 
 	return(_snprintf(buffer, len, "%s {JobID: %u StillAvail: %s Title: %s Description: %s}", "JobDescription", JobID, StillAvail ? "yes" : "no", Title, Description));
 }
 
-JobDeletePacketClass::JobDeletePacketClass(unsigned int job_id) : JobID(job_id)
+JobDeletePacketClass::JobDeletePacketClass(unsigned int job_id) : JobID(job_id)  // NAME 5 thunk probable [job_id 2]
 {
 }
 
