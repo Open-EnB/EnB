@@ -20,12 +20,15 @@
 #include "vector3.h"
 
 class LightClass;
+class StarbaseLightsManagerClass;
+extern StarbaseLightsManagerClass *TheStarbaseLightsManager;			// NAME 3 agree qwen+sonnet; was Unknown_BE82D0: neutral (D10)
 
 class StarbaseLightsManagerClass	// NAME 3 agree qwen+sonnet; was Unknown_764480Class: neutral (D10)
 {
 public:
 	StarbaseLightsManagerClass();
 	~StarbaseLightsManagerClass();
+	static StarbaseLightsManagerClass *Get_Instance() { return(TheStarbaseLightsManager); }	// (inline at every reader; 0x764510 sets it: 0x646A00's budget shows the call)  // NAME 2 builder: option.h's and tutorial_manager.h's name
 
 	void Unknown_764530();								// 0x764530 (ui_starbase.cpp 0x646A00, before the lights are read)
 	void Save_Lights();								// 0x764550 (ui_starbase.cpp 0x646E00, after the lights are stored: the INI saved)	// NAME 3 agree qwen+sonnet; was Unknown_764550
@@ -42,6 +45,5 @@ public:
 };
 
 void Unknown_764510(StarbaseLightsManagerClass *manager);	// NAME 1 [Unknown_764510]: sets 0xBE82D0  // NAME 1 [manager]: neutral
-extern StarbaseLightsManagerClass *TheStarbaseLightsManager;			// NAME 3 agree qwen+sonnet; was Unknown_BE82D0: neutral (D10)
 
 #endif

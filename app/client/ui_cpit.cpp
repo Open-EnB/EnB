@@ -1880,9 +1880,9 @@ void CockpitInterface::Unknown_583DC0(FontSys *text, FontSys *header, int inflic
 		} else {
 			InterfaceMesh->Peek_Object()->Add_Sub_Object_To_Bone((RenderObjClass *)header, "shield_bar0");
 		}
-		DamageEffects.push_back(*(RenderObjClass **)&header); DamageEffects.size();	// device (D302): dead-read x1, holds 0x583DC0 0x584F90
+		DamageEffects.push_back(*(RenderObjClass **)&header);
 		if (inflicted == 3) {
-			TheSoundManager->Unknown_75B0D0(Unknown_BE5BD0.c_str(), 1);
+			SoundManagerClass::Get_Instance()->Unknown_75B0D0(Unknown_BE5BD0.c_str(), 1);
 		}
 	}
 }

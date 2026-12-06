@@ -1561,9 +1561,9 @@ bool SoundPacketClass::Process_Packet(void *instance)
 {
 	WWPROFILE("SoundPacketClass::Process_Packet(void * instance)");
 	if (Queue) {
-		TheSoundManager->Unknown_75AE30(SoundName, Channel);
+		SoundManagerClass::Get_Instance()->Unknown_75AE30(SoundName, Channel);
 	} else {
-		TheSoundManager->Unknown_75B0D0(SoundName, Channel);
+		SoundManagerClass::Get_Instance()->Unknown_75B0D0(SoundName, Channel);
 	}
 	return(true);
 }
@@ -1574,16 +1574,16 @@ bool SoundCommandPacketClass::Process_Packet(void *instance)
 	WWPROFILE("SoundCommandPacketClass::Process_Packet(void * instance)");
 	switch (Command) {
 		case 0:
-			TheSoundManager->Unknown_75B2B0(Channel);
+			SoundManagerClass::Get_Instance()->Unknown_75B2B0(Channel);
 			break;
 		case 1:
-			TheSoundManager->Unknown_75B2B0(Channel);
-			TheSoundManager->Unknown_75B170(Channel);
+			SoundManagerClass::Get_Instance()->Unknown_75B2B0(Channel);
+			SoundManagerClass::Get_Instance()->Unknown_75B170(Channel);
 			break;
 		case 2:
 			for (int channel = 0; channel < 16; channel++) {
-				TheSoundManager->Unknown_75B2B0(channel);
-				TheSoundManager->Unknown_75B170(channel);
+				SoundManagerClass::Get_Instance()->Unknown_75B2B0(channel);
+				SoundManagerClass::Get_Instance()->Unknown_75B170(channel);
 			}
 			break;
 	}

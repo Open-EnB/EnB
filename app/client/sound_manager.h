@@ -18,6 +18,8 @@
 #include <deque>
 
 class AudibleSoundClass;
+class SoundManagerClass;
+extern SoundManagerClass *TheSoundManager;	// 0xBE82A4 (sound_manager.cpp)  // NAME 3 agree qwen+sonnet; was SoundManager: what it holds
 
 #define NUM_CHANNELS	16	// the asserts' name; the constructor's array counts
 
@@ -35,6 +37,7 @@ class SoundManagerClass	// NAME 2 d24: class-from-file (D24) for app\client\soun
 public:
 	SoundManagerClass();															// 0x75AB10
 	~SoundManagerClass();															// 0x75AC50
+	static SoundManagerClass *Get_Instance() { return(TheSoundManager); }			// (inline at every reader: 0x583DC0's budget shows the call)  // NAME 2 builder: option.h's and tutorial_manager.h's name
 	void Unknown_75AE30(const char *name, int channel);								// 0x75AE30 (queued on the channel)  // NAME 3 agree qwen+sonnet [channel, name 1 neutral]: the assert's channel
 	void Unknown_75B0D0(const char *name, int channel);								// 0x75B0D0 (the channel's sound stopped, name played)  // NAME 3 agree qwen+sonnet [channel, name 1 neutral]: the assert's channel
 	void Unknown_75B170(int channel);												// 0x75B170  // NAME 3 agree qwen+sonnet [channel]: neutral
@@ -44,7 +47,5 @@ public:
 	std::deque<SoundManagerQueueEntryStruct *> Queues[NUM_CHANNELS];				// +0x000 (0x30 bytes each; 0x75AB50 / 0x75AB70)  // NAME 2: what they hold
 	AudibleSoundClass *Sounds[NUM_CHANNELS];										// +0x300 (Play_2D_Sound's, 0x75B0D0)  // NAME 2: what they hold
 };
-
-extern SoundManagerClass *TheSoundManager;	// 0xBE82A4 (sound_manager.cpp)  // NAME 3 agree qwen+sonnet; was SoundManager: what it holds
 
 #endif //SOUND_MANAGER_H

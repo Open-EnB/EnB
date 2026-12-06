@@ -822,7 +822,7 @@ void StarbaseAvatarCreationInterface::Unknown_54DFE0(int mode)
 			ShipPip->Unknown_88();
 			ShipPip->Unknown_8C();
 			{ AvatarClass *avatar = Avatar.Peek(); avatar->Set_Head_Mode(false);	// NAME 2 builder
-			} Avatar.Peek();	// device (D302): dead-read x1, holds 0x54DFE0; a dead Peek() (D130; not the client's): it spends VC6's inline budget, so the helper's second copy calls its ~RefCountPtr out of line (two before the head-mode setter took the flag)
+			}
 			break;
 	}
 }

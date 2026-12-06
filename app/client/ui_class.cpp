@@ -613,8 +613,8 @@ void ClassSelectInterface::Unknown_576A80()
 // @0x576AC0
 void ClassSelectInterface::Update_Planet_Rotation()
 {
-	Descriptions.size();	// device (D302): dead-read x2 (with line 1123), holds 0x576AC0 (N36 2026-12-06 measure: without them residue 58, one kept 58)
-	Descriptions.size();
+
+
 	float frame = (float)((float)WW3D::Get_Frame_Time() * 0.001f);
 	Matrix3D tm(true);
 	RefCountPtr<RenderObjClass> model = Create_Peek(Planet_Of(this));	// NAME 2 builder: the render object it peeks

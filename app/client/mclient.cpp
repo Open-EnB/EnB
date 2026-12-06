@@ -191,7 +191,7 @@ int MovieClientClass::Do_Frame(bool focused)
 	if (!focused) {
 		return(0);
 	}
-	TheSoundManager->Unknown_75B320();
+	SoundManagerClass::Get_Instance()->Unknown_75B320();
 	if (!View->Unknown172) {
 		View->Process();
 		return(0);
