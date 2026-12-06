@@ -10,7 +10,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 5 | the client names it (a string, RTTI, an assert, `__FILE__`, the thunk order) | 3816 | 644 |
 | 4 | unused | 0 | 0 |
 | 3 | two models agree, and the name follows the conventions | 6120 | 0 |
-| 2 | one namer's description of what it is or does | 9756 | 3073 |
+| 2 | one namer's description of what it is or does | 9761 | 3073 |
 | 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 17272 | 4698 |
 
 ## For review (score 3 and below)
@@ -2557,7 +2557,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown75` | `app/client/extrap.cpp:1222` | untagged neutral name |
 | 1 | `Unknown_712170` | `app/client/extrap.cpp:1292` | untagged neutral name |
 | 1 | `Unknown_7132F0` | `app/client/extrap.cpp:1556` | untagged neutral name |
-| 1 | `unknown` | `app/client/extrap.cpp:1719` | untagged neutral name |
+| 1 | `unknown` | `app/client/extrap.cpp:1668` | untagged neutral name |
 | 1 | `x` | `app/client/extrap.cpp:1859` | neutral: parameter of Negate_Float |
 | 1 | `s` | `app/client/extrap.cpp:1868` | neutral |
 | 1 | `Unknown18` | `app/client/extrap.cpp:1912` | untagged neutral name |
@@ -18454,7 +18454,12 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `motion` | `app/client/extrap.cpp:778` | builder: Current as the ship's state |
 | 2 | `motion` | `app/client/extrap.cpp:808` | builder: Current as the ship's state |
 | 2 | `imparted` | `app/client/extrap.cpp:846` | what it holds |
-| 2 | `dt` | `app/client/extrap.cpp:1671` | builder: the time since the packet's TimeStamp |
+| 2 | `turn` | `app/client/extrap.cpp:932` | builder |
+| 2 | `object` | `app/client/extrap.cpp:1673` | builder |
+| 2 | `dt` | `app/client/extrap.cpp:1684` | builder: the time since the packet's TimeStamp |
+| 2 | `found` | `app/client/extrap.cpp:1689` | builder |
+| 2 | `offset` | `app/client/extrap.cpp:1713` | builder: from the orbit point to the centre |
+| 2 | `tangent` | `app/client/extrap.cpp:1716` | builder; was v |
 | 2 | `Negate_Float` | `app/client/extrap.cpp:1859` | 0x7140E0's fchs right after the speed's fld (an inline layer; -x schedules it after the leas) |
 | 2 | `transform` | `app/client/extrap.cpp:1941` | builder: the leader's transform |
 | 2 | `move` | `app/client/extrap.cpp:1962` | builder: the leader's velocity |

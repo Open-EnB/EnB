@@ -7,7 +7,7 @@ comment. The function is the next signature after a comment at column 0, otherwi
 above the line (best effort: check the line). Regenerate with `python tools/re/notexact.py`;
 edit the comments in the code, not this file.
 
-160 entries in 90 files.
+158 entries in 90 files.
 
 | File:line | Function | Form | Comment |
 |---|---|---|---|
@@ -26,8 +26,6 @@ edit the comments in the code, not this file.
 | `app/client/eff_seek.cpp:110` | `SpiralSeekEffectClass::Unknown_1C` | marker | NOT EXACT: shape (the frame 0xB0, the sine's slot and the kept product radius * s are the client's; the client has point above rate above direction where this has rate, direction, point, and it stores point.X before rate.X from the FPU stack, 0x6F0E3D); attempts.py show 0x6F0D40 0x6F0D40 |
 | `app/client/emote_data.cpp:156` | `EmoteDataClass::Get_Emote_Transform` | marker | NOT EXACT 0x7E70A0: frame (3 masked rows: the client's frame has 4 more bytes of locals (case 2 packs 5 scalar slots) and x's Normalize consumes 1/len at its Z product; attempts.py show 0x7E70A0) |
 | `app/client/enbscene.cpp:202` | `ENBSceneClass::Cast_Box` | marker | NOT EXACT: res 28 (explain.py: field-offset; x87 operand order only): the two inlined Compute_Point sites; the client's first site has the row order our second gets (sig.py, attempts.py show 0x75FB00). AABoxClass(points, 16) temporary + params initialised cuts 34 -> 28 with frame 0x13c and r7 exact |
-| `app/client/extrap.cpp:897` | `ShipState::Tick` | marker | NOT EXACT: 0x710A20 order (residue 3): the turn's spill to the stack (the client stores Unknown80 + Unknown50 once in a float slot and reloads it for Unknown4C; every float form stays on the FPU, a double turn gives the client's theta code but keeps the turn on the FPU, N26); the tilt reads Row[2][1] through WW3D's Get_Y_Vector().Z (the client's fld before the product, N8) |
-| `app/client/extrap.cpp:1668` | `PlanetNode::Get_State` | marker | NOT EXACT: 0x713670 register (residue 6, rows 274/274; dt from the signed difference (time is unsigned: the client's fild dword); center / point declared before transform; Translate(Vector3(OrbitDist, 0, 0)) spends the budget so Rotate_Z(-angle) goes out of line (0x577940) as the client; left: x87 operand order in Rotate_Z; raw: the velocity's x takes predict's dead slot where the client's takes [... |
 | `app/client/extrap.cpp:1821` | `ComponentState::ComponentState` | marker | NOT EXACT: 0x713D70 scheduling: the epilogue's load of the saved EH link comes after `pop edi` in the client, before the last stores here |
 | `app/client/font32bit.cpp:119` | `Font32Bit::Make_Proportional` | marker | NOT EXACT 0x6BC120: (D64) register allocation: masked 75 (34 with the fallback behind a file-local layer, a D302 device: removed, C5); left: the client keeps x0 and this in memory (its frame 0x3C, ours 0x38) and MinXSpacing in esi |
 | `app/client/fontdatabase.cpp:751` | `FontDatabaseClass::Remove_String` | marker | NOT EXACT 0x6C3030: inline-budget, one row: at the inlined erase's second delete_node site the client calls the pair's ??_G(0) as at the first, ours inlines ~pair (push 1; call _Tidy); the deletion form is right (HT: dead reads after the erase collapse it). DEAD in retail: nothing that runs in client.exe calls or references it (callcount run 2026-12-05); retail's /incremental link kept it, our cli... |
