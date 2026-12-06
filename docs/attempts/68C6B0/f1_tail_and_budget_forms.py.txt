@@ -787,3 +787,40 @@ FORMS = {
     'pl_noinl_after': PLAIN + NOINL + AFTER,
     'dev_noinl_early': NOINL + EARLY,
 }
+# ===== .work/F1/p19.py (F1, run 2026-12-05; imports common2.py) =====
+import sys, os
+sys.path.insert(0, os.path.join(os.getcwd(), '.work', 'F1'))
+from common2 import *
+import common2 as common
+_TEXT = common._TEXT
+HYPOTHESIS = "0x68C6B0: the client keeps level in ebp (0) to the item test, stores TechLevel to a stack slot before the timer test and reloads ebp at the join after the release (0x68CA00): one level variable (r29 exact), with now.high in ebp between; ours then gives now.low ebp: the statement order of now and the level read, and the level read through the item pointer forms. Was: the single early level in the positive if (r29 exact, slot / data swapped ebx / edi) with one more or one fewer named local elsewhere: does the count of small ranges coloured early turn the swap"
+POS = T3 + "if (force || NextRefreshTime.Time > now.Time) {" + NL
+T4 = TAB * 4
+LV = T3 + "level = item->TechLevel;" + NL
+INV4 = [l + NL for l in _TEXT.split(NL) if l.startswith(T4 + "RefCountPtr<InvDataClass> inv_data = Create_Peek(Peek_Inv_Data());")][0]
+USABLE4 = T4 + "usable = Unknown_68C3E0(space_client, item, inv_data, slot);" + NL
+STORE4 = T4 + "NextRefreshTime = now.Time + _Unknown_BE6588.Time * 1000;" + NL
+LEVEL4 = T4 + "level = item_level;" + NL
+CUR = LEVELDECL + NOW + POS + INV4 + USABLE4 + STORE4 + LEVEL4 + T3 + "}" + NL + NL
+assert _TEXT.count(CUR) == 1, "run on the landed tree"
+def tail(*parts):
+    new = "".join(parts)
+    new += NL * (CUR.count(NL) - new.count(NL))
+    assert new.count(NL) == CUR.count(NL)
+    return [(CUR, new)]
+EARLY = tail(LV, NOW, POS, INV4, USABLE4, STORE4, T3 + "}" + NL)
+NOW_FIRST = tail(NOW, LV, POS, INV4, USABLE4, STORE4, T3 + "}" + NL)
+AFTER_NOW_FIRST = tail(NOW, LEVELDECL, POS, INV4, USABLE4, STORE4, T3 + "}" + NL, T3 + "level = item_level;" + NL)
+BASE_NOW_FIRST = tail(NOW, LEVELDECL, POS, INV4, USABLE4, STORE4, LEVEL4, T3 + "}" + NL)
+NOW_SPLIT = tail(LV, T3 + "DurationClass now; now.Time = space_client->CurrentTime;" + NL, POS, INV4, USABLE4, STORE4, T3 + "}" + NL)
+NOW_ASSIGN = tail(LV, T3 + "DurationClass now = space_client->CurrentTime;" + NL, POS, INV4, USABLE4, STORE4, T3 + "}" + NL)
+LEVEL_IN_TEST = tail(NOW, T3 + "if ((level = item->TechLevel, force) || NextRefreshTime.Time > now.Time) {" + NL, INV4, USABLE4, STORE4, T3 + "}" + NL)
+FORMS = {
+    'early': EARLY,
+    'now_first': NOW_FIRST,
+    'after_now_first': AFTER_NOW_FIRST,
+    'base_now_first': BASE_NOW_FIRST,
+    'now_split': NOW_SPLIT,
+    'now_assign': NOW_ASSIGN,
+    'level_in_test': LEVEL_IN_TEST,
+}

@@ -185,3 +185,61 @@ FORMS = {
     'goto_arm_rest': ARM_GOTO + REST_LABEL,
 }
 
+# ===== .work/F1/e22.py (F1, run 2026-12-05; on the landed residue-2 form, the two rows left at 0x68E602) =====
+import sys, os
+NL = chr(10); TAB = chr(9)
+FILE = 'app/client/inv_render.cpp'
+ADDRESS = 0x68E360
+SYMBOL = ''
+HYPOTHESIS = "0x68E360 (r30): the copy of state made in another block than its two uses (before the switch, or before the arm's call), where a block-local copy propagation would not fold it"
+_TEXT = open(FILE, encoding='utf-8').read()
+T2, T3, T4 = TAB * 2, TAB * 3, TAB * 4
+def lines(*rows):
+    return "".join(r + NL for r in rows)
+ARM = lines(T3 + "weapon = true;", T3 + "Unknown70 = data->Get_Target_Range(slot);", T3 + "if (!(state & 0x36)) {", T4 + "mode = (state & 0x800) ? 1 : 2;", T3 + "} else {", T4 + "mode = 0;", T3 + "}", T3 + "break;")
+MODE = TAB + "int mode;" + NL
+SW = TAB + "switch (type) {" + NL + T2 + "case 1:" + NL
+for s in (ARM, MODE, SW):
+    assert _TEXT.count(s) == 1, s
+def arm(*rows):
+    new = lines(*rows)
+    return [(ARM, new + NL * (ARM.count(NL) - new.count(NL)))]
+USE_MODE = (T3 + "if (!(mode & 0x36)) {", T4 + "mode = (mode & 0x800) ? 1 : 2;", T3 + "} else { mode = 0; }", T3 + "break;")
+USE_BITS = (T3 + "if (!(bits & 0x36)) {", T4 + "mode = (bits & 0x800) ? 1 : 2;", T3 + "} else { mode = 0; }", T3 + "break;")
+W2 = (T3 + "weapon = true;", T3 + "Unknown70 = data->Get_Target_Range(slot);")
+FORMS = {
+    'mode_init': [(MODE, TAB + "int mode = state;" + NL)] + arm(*(W2 + USE_MODE)),
+    'bits_init': [(MODE, TAB + "int mode; unsigned bits = state;" + NL)] + arm(*(W2 + USE_BITS)),
+    'mode_before_call': arm(T3 + "mode = state;", *(W2 + USE_MODE)),
+    'bits_before_call': [(MODE, TAB + "int mode; unsigned bits;" + NL)] + arm(T3 + "bits = state;", *(W2 + USE_BITS)),
+    'mode_between': arm(T3 + "weapon = true;", T3 + "mode = state;", T3 + "Unknown70 = data->Get_Target_Range(slot);", *USE_MODE),
+    'range_local': arm(T3 + "weapon = true;", T3 + "{ float range = data->Get_Target_Range(slot); mode = state; Unknown70 = range; }", *USE_MODE),
+}
+
+# ===== .work/F1/e23.py (F1, run 2026-12-05; on the landed residue-2 form, the two rows left at 0x68E602) =====
+import sys, os
+NL = chr(10); TAB = chr(9)
+FILE = 'app/client/inv_render.cpp'
+ADDRESS = 0x68E360
+SYMBOL = ''
+HYPOTHESIS = "0x68E360 (r30): state's eax piece against the mode's: the two values' priorities through the mode's type and declaration point and the switch's selector"
+_TEXT = open(FILE, encoding='utf-8').read()
+MODE = TAB + "int mode;" + NL
+WEAPON = TAB + "bool weapon = false;" + NL
+DEVICE = TAB + "bool device = false;" + NL
+TYPE = [l + NL for l in _TEXT.split(NL) if l.startswith(TAB + "int type = item ? item->ItemType : -1;")]
+SW = TAB + "switch (type) {" + NL + TAB * 2 + "case 1:" + NL + TAB * 2 + "case 5:" + NL
+UPD = TAB + "RangeGauge->Update(Distance, Unknown70, mode, flag);" + NL
+assert len(TYPE) == 1
+for s in (MODE, WEAPON, DEVICE, SW, UPD, WEAPON + DEVICE + MODE):
+    assert _TEXT.count(s) == 1, s
+FORMS = {
+    'unsigned_mode': [(MODE, TAB + "unsigned mode;" + NL)],
+    'mode_first': [(WEAPON + DEVICE + MODE, TAB + "int mode; bool weapon = false;" + NL + DEVICE + NL)],
+    'mode_mid': [(WEAPON + DEVICE + MODE, WEAPON + TAB + "int mode; bool device = false;" + NL + NL)],
+    'mode_before_type': [(TYPE[0], TAB + "int mode; " + TYPE[0].lstrip(TAB)), (MODE, NL)],
+    'char_mode': [(MODE, TAB + "char mode;" + NL)],
+    'switch_expr': [(SW, TAB + "switch (item ? item->ItemType : -1) {" + NL + TAB * 2 + "case 1:" + NL + TAB * 2 + "case 5:" + NL)],
+    'mode_cast_use': [(MODE, TAB + "unsigned mode;" + NL), (UPD, TAB + "RangeGauge->Update(Distance, Unknown70, (int)mode, flag);" + NL)],
+}
+
