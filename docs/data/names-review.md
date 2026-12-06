@@ -10,7 +10,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 5 | the client names it (a string, RTTI, an assert, `__FILE__`, the thunk order) | 3816 | 644 |
 | 4 | unused | 0 | 0 |
 | 3 | two models agree, and the name follows the conventions | 6117 | 0 |
-| 2 | one namer's description of what it is or does | 9998 | 3073 |
+| 2 | one namer's description of what it is or does | 10000 | 3073 |
 | 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 17148 | 4648 |
 
 ## For review (score 3 and below)
@@ -20201,7 +20201,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `on` | `app/client/sclient.cpp:962` | builder: parameter of SpaceClientClass::Set_Debug_Mode |
 | 2 | `node` | `app/client/sclient.cpp:1192` | builder |
 | 2 | `enode` | `app/client/sclient.cpp:1202` | builder |
-| 2 | `next` | `app/client/sclient.cpp:1202` | builder |
+| 2 | `next` | `app/client/sclient.cpp:1204` | builder |
 | 2 | `effect` | `app/client/sclient.cpp:1205` | builder |
 | 2 | `position` | `app/client/sclient.cpp:1217` | builder: the main view camera's position |
 | 2 | `rnode` | `app/client/sclient.cpp:1218` | builder |
@@ -20390,6 +20390,8 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `mode` | `app/client/sclient.h:590` | builder: parameter of Set_Debris_Mode |
 | 2 | `newmode` | `app/client/sclient.h:610` | builder: parameter of On_View_Mode_Changed |
 | 2 | `oldmode` | `app/client/sclient.h:610` | builder: parameter of On_View_Mode_Changed |
+| 2 | `Set_Render_Stars` | `app/client/sclient.h:616` | builder |
+| 2 | `onoff` | `app/client/sclient.h:616` | builder: parameter of Set_Render_Stars |
 | 2 | `GraphicsDefault` | `app/client/sclient.h:617` | its option's |
 | 2 | `GraphicsGamma` | `app/client/sclient.h:618` | its option's |
 | 2 | `GraphicsLandPoly` | `app/client/sclient.h:619` | its option's |
