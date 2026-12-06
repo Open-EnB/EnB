@@ -14,7 +14,7 @@
 #include "unknown_fontsound.h"
 #include "..\..\ww3d2\shader.h"
 #include "wwprofile.h"
-
+#include "..\..\wwlib\swap.h"
 // 0x6D47C0 (exact with the Wait read cached in a local and StringInfo::operator='s per-loop counters)
 FontSys::FontSys(const char *name, RenderObjClass *object, const char *text) :
 	DynamicMeshClass(2, 4),
@@ -423,10 +423,10 @@ static inline void Pass_Vertex_Color(FontSys *f, float r, float g, float b, floa
 **	text rectangle +0x420 and the screen rectangle +0x430, and the underline quad from +0x2E0's "_" (Underline).
 **	Colours +0x494 / +0x4A4 / +0x4B4 are floats r, g, b, a (0x6D5170); FontStyleColorStructs (fontsys.h).
 */
-// NOT EXACT 0x6D64C0: written from the client's code (0x6D64C0) for the POC; PT5->PT9->FC->B3->GN18->N28: masked residue 1404 -> 148 (regs 94 -> 78, raw 485 -> 468, 1505/1507 rows, frame 0xB8 / 0xE4): Unknown_6D8650() inlined, WWMath::Max for w / h, always.h max(0/1, ...) for the timer clamps (+0x294 / +0x2A4), v_low swapped first, 2 dead reads after site 7; left: ebx zero-register contest vs WWProfile flag in bl, early returns' merge, frame 0xB8 / 0xE4
+// NOT EXACT 0x6D64C0: written from the client's code (0x6D64C0) for the POC; PT5->PT9->FC->B3->GN18->N28->F4: masked residue 1404 -> 148 -> 19 (regs 8, raw 347, 1507/1507 rows, frame 0xBC / 0xE4): Unknown_6D8650() inlined, WWMath::Max for w / h, always.h max / min for the timer clamps (+0x294 / +0x2A4), strip_w, the clip limits and right, swap.h's swap for the y / v swap, the shader declared at its site, Get_Effect_Phase() at the effect tests, qw before qx and u_end before u_start, 2 dead reads after site 7; every call and inline expansion is the client's (inlineprof), the zero register and the early returns too; left: the strip loop's head (0x6D6ED6 k * size in eax, pos_x loaded before sx's multiply), texture read before height (0x6D6A36), +0x444 read before colour[2]'s store (0x6D6CD1), the underline texture in eax (0x6D768B), frame 0xBC / 0xE4
 void FontSys::Update_Text(int unknown)
 {
-	ShaderClass shader; WWPROFILE("FontSys::Update_Text");	// NAME 2 builder [shader 2]: the pass shader (Unknown_6D5F40 fills it, Set_Shader takes it); declared first, the client calls its Reset 0x46C620 out of line
+	WWPROFILE("FontSys::Update_Text");
 	float *color = &CurrentColor.Color.X;		// r, g, b, a now (through float pointers: the client reloads each channel as VC6 does only so; members, references or Vector3::operator[] keep them in registers, 2026-12-05)  // NAME 2 builder [color 2]
 	float *target = &TargetColor.Color.X;		// r, g, b, a it moves to  // NAME 2 builder [target 2]
 	float *second = &SecondColor.Color.X;		// the second pass's r, g, b  // NAME 2 builder [second 2]
@@ -493,11 +493,11 @@ void FontSys::Update_Text(int unknown)
 			if (Unknown274[12 + i] > 0) {
 				Update_Effect(Effects[5][i]);
 			}
-			if (Unknown440 == 0) {
+			if (Get_Effect_Phase() == 0) {
 				Update_Effect(Effects[0][i]);
-			} else if (Unknown440 == 1) {
+			} else if (Get_Effect_Phase() == 1) {
 				Update_Effect(Effects[1][i]);
-			} else if (Unknown440 == 2) {
+			} else if (Get_Effect_Phase() == 2) {
 				Update_Effect(Effects[2][i]);
 			}
 		}
@@ -565,7 +565,7 @@ void FontSys::Update_Text(int unknown)
 	Unknown4C5 = true;
 	Unknown4C8[0] = polys;
 	Reset_Mesh_Counters();
-	Unknown_6D5F40(shader); Set_Shader(shader);
+	ShaderClass shader; Unknown_6D5F40(shader); Set_Shader(shader);	// NAME 2 builder [shader 2]: the pass shader (Unknown_6D5F40 fills it, Set_Shader takes it), declared where the client constructs it (0x6D6B99)
 	color[0] = Approach(color[0], target[0], 1.0f);		// the colour steps to the target, 1 a frame
 	color[1] = Approach(color[1], target[1], 1.0f);
 	color[2] = Approach(color[2], target[2], 1.0f);
@@ -577,10 +577,10 @@ void FontSys::Update_Text(int unknown)
 			float fheight = (float)height;
 			float strip_v = fheight * step;
 			int strip_x = k * size;
-			int strip_w = width - strip_x;
-			if (strip_w >= size) {
-				strip_w = size;
-			}
+			int strip_w = min(width - strip_x, size);	// always.h's by-value min (0x6D6EE5: the difference stored, then size over it): with it the client's zero register (ebx from 0x6D6507) and merged early returns
+
+
+
 			float u_size = (float)strip_w * step;
 			float v0 = (float)(k * height) * step;
 			float px;
@@ -606,21 +606,21 @@ void FontSys::Update_Text(int unknown)
 			int r3 = (int)(TextRect[3] * Scale);
 			int c = (int)(done * Scale);
 			int v = c - screen_x + clip_l;
-			int left = (int)((float)(r0 > v ? r0 : v) / Scale);
+			int left = (int)((float)max(r0, v) / Scale);
 			v = c - screen_x + clip_r;
-			int right = (int)((float)(r1 < v ? r1 : v) / Scale);
+			int right = (int)((float)min(r1, v) / Scale);
 			v = screen_y - clip_t;
-			int top_limit = (int)((float)(r2 > v ? r2 : v) / Scale);
+			int top_limit = (int)((float)max(r2, v) / Scale);
 			v = screen_y - clip_b;
-			int bottom_limit = (int)((float)(r3 < v ? r3 : v) / Scale);
-			if (right <= left + 1) {
-				right = left + 1;
-			}
+			int bottom_limit = (int)((float)min(r3, v) / Scale);
+			right = max(right, left + 1);	// the clip limits and this through always.h's by-value max / min (0x6D7078-0x6D7138: the first argument stored to a temporary, the second over it), the swap through swap.h: the 7 inline units after the shader's constructor with which the client calls ShaderClass::Reset 0x46C620 (5 or 6 keep it inline, 10 lose a Convert_Color_Clamp call)
+
+
 			if (done <= right && done + strip_w >= left) {
+				int qw = strip_w;		// qw before qx, u_end before u_start: the client's order (0x6D715B strip_w copied before the ftol, 0x6D7174 u_end stored before u_start's 0); with it right lives in its home slot ([esp+0xe8]) and done is reloaded as there
 				int qx = (int)px;
-				int qw = strip_w;
-				float u_start = 0.0f;
 				float u_end = u_size;
+				float u_start = 0.0f;
 				if (left > done) {
 					int cut = left - done;
 					qx += cut;
@@ -658,8 +658,8 @@ void FontSys::Update_Text(int unknown)
 				float y_high = y - lift;
 				float y_low = (y - h) + lift;
 				if (y_low > y_high) {
-					float t = y_high; y_high = y_low; y_low = t;
-					t = v_low; v_low = v_high; v_high = t;
+					swap(y_low, y_high);
+					swap(v_high, v_low);	// v_high first: its value is live on the x87 stack and v_low goes through ecx (0x6D736C)
 				}
 				Set_Texture(texture);
 				Begin_Tri_Strip();
@@ -676,8 +676,8 @@ void FontSys::Update_Text(int unknown)
 				UV(u_end, v_high);
 				End_Vertex();
 				End_Tri_Strip();
-				float size2;	// NAME 2 builder: the underline cell's size
-				if (Underline && !IsBlank && (size2 = (float)UnderlineTexture.Size) > 0.0f) {	// the underline: +0x2E0's "_" cell, stretched
+				float size2; int cell;	// NAME 2 builder [size2 2, cell 2]: the underline cell's size, as a float and as read (the client copies +0x2E0 to a slot before the fild, 0x6D7639)
+				if (Underline && !IsBlank && (size2 = (float)(cell = UnderlineTexture.Size)) > 0.0f) {	// the underline: +0x2E0's "_" cell, stretched
 
 					float u2 = (float)Font->String_Pixel_Width("_") / size2;
 					float v2 = (float)Font->Get_Height() / size2;
