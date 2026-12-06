@@ -59,7 +59,7 @@ CharacterInfoInterface::CharacterInfoInterface(SpaceClientClass *client) :
 	PendingTab(1)
 {
 	for (int i = 1; i < MAX_BUTTONS; i++) {
-		ButtonGadgetClass *button = new ButtonGadgetClass(InterfaceMesh, ButtonNames[i], GadgetClass::LEFTPRESS | GadgetClass::LEFTRELEASE | GadgetClass::RIGHTPRESS | GadgetClass::RIGHTRELEASE, 3);
+		ButtonGadgetClass *button = new ButtonGadgetClass(InterfaceMesh, ButtonNames[i], GadgetClass::LEFTPRESS | GadgetClass::LEFTRELEASE | GadgetClass::RIGHTPRESS | GadgetClass::RIGHTRELEASE, 3);	// NAME 2 builder
 		Buttons[i] = button;
 		Unknown64.Unknown_6870E0(button, i, View, 1, 0);
 		Unknown_5BB4F0(button);

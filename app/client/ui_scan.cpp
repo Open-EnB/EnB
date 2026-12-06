@@ -183,7 +183,7 @@ void ScannerInterface::One_Time()
 
 
 		G_ASSERT(robj);
-		GadgetClass *gadget = Buttons[i] = new ButtonGadgetClass(robj, Layer, GadgetClass::LEFTPRESS | GadgetClass::LEFTRELEASE | GadgetClass::RIGHTPRESS | GadgetClass::RIGHTRELEASE, 3);
+		GadgetClass *gadget = Buttons[i] = new ButtonGadgetClass(robj, Layer, GadgetClass::LEFTPRESS | GadgetClass::LEFTRELEASE | GadgetClass::RIGHTPRESS | GadgetClass::RIGHTRELEASE, 3);	// NAME 2 builder
 		GadgetClass::Set_Tooltip(gadget, "UI_SCAN", UIScanButtonNames[i]);
 		robj->Release_Ref();
 		Unknown64.Unknown_6870E0(gadget, i + 5, View, 1, 0);

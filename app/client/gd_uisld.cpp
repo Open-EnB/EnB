@@ -233,7 +233,7 @@ bool UISliderGadget::Is_Over(float x, float y)
 
 
 
-bool UISliderGadget::Action(KernelEventClass *event, float x, float y, unsigned int mask)
+bool UISliderGadget::Action(KernelEventClass *event, float x, float y, unsigned int mask)	// NAME 2 builder [event 2, x 2, y 2, mask 2]; was Unknown_2C
 {
 	if (!Is_Enabled()) {
 		return(false);

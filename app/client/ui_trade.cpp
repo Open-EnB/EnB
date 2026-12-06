@@ -170,7 +170,7 @@ void TradeInterface::One_Time()
 			RenderObjClass *robj = InterfaceMesh->Get_Sub_Object_By_Name(name);
 			FAIL_IF(!robj) continue;
 			Unknown_496AE0(robj, false);
-			ProxyGadgetClass *proxy = HighlightProxies[i] = new ProxyGadgetClass(robj, LayerClass(), GadgetClass::LEFTPRESS | GadgetClass::LEFTRELEASE | GadgetClass::RIGHTPRESS | GadgetClass::RIGHTRELEASE);
+			ProxyGadgetClass *proxy = HighlightProxies[i] = new ProxyGadgetClass(robj, LayerClass(), GadgetClass::LEFTPRESS | GadgetClass::LEFTRELEASE | GadgetClass::RIGHTPRESS | GadgetClass::RIGHTRELEASE);	// NAME 2 builder
 
 			robj->Release_Ref();
 			proxy->Set_Target(bttn);
@@ -198,7 +198,7 @@ void TradeInterface::One_Time()
 			RenderObjClass *robj = InterfaceMesh->Get_Sub_Object_By_Name(Unknown_B8BE98[i]);
 			FAIL_IF(!robj) continue;
 			Unknown_496AE0(robj, false);
-			ButtonGadgetClass *button = new ButtonGadgetClass(robj, GadgetClass::LEFTPRESS | GadgetClass::LEFTRELEASE | GadgetClass::RIGHTPRESS | GadgetClass::RIGHTRELEASE, 4);
+			ButtonGadgetClass *button = new ButtonGadgetClass(robj, GadgetClass::LEFTPRESS | GadgetClass::LEFTRELEASE | GadgetClass::RIGHTPRESS | GadgetClass::RIGHTRELEASE, 4);	// NAME 2 builder
 			Unknown0D4[i] = button;
 			button->Set_Sort_Order(id);
 			robj->Release_Ref(); Unknown64.Unknown_6870E0(button, i + 6, View, 1, 0);

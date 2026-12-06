@@ -96,7 +96,7 @@ ButtonGadgetClass *ChatPanelUIBase::Add_Button(int id, const char *bttn_name, co
 	RefCountPtr<RenderObjClass> robj = Create_Get(InterfaceMesh->Get_Sub_Object_By_Name(bttn_name));
 	FAIL_IF(!robj) return(NULL);
 	Unknown_496AE0(robj.Peek(), false);
-	ButtonGadgetClass *gadget = new ButtonGadgetClass(robj.Peek(), GadgetClass::LEFTPRESS | GadgetClass::LEFTRELEASE | GadgetClass::RIGHTPRESS | GadgetClass::RIGHTRELEASE, 3);
+	ButtonGadgetClass *gadget = new ButtonGadgetClass(robj.Peek(), GadgetClass::LEFTPRESS | GadgetClass::LEFTRELEASE | GadgetClass::RIGHTPRESS | GadgetClass::RIGHTRELEASE, 3);	// NAME 2 builder
 	Unknown64.Unknown_6870E0(gadget, id, View, true, false);
 	if (text != NULL) {
 		FontSys *style = TheFontManager->Get_Style(text, InterfaceMesh.Peek());

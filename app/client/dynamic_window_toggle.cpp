@@ -110,7 +110,7 @@ void ToggleButtonDynamicWindow::Set_State(int state)
 
 RefCountPtr<RenderObjClass> ToggleButtonDynamicWindow::Create_Render_Object(const std::string &texture_name, const Vector2 &size)
 {
-	RefCountPtr<TextureClass> texture = Create_NEW(WW3DAssetManager::Get_Instance()->Get_Texture(texture_name.c_str(), MIP_LEVELS_ALL, WW3D_FORMAT_UNKNOWN, true));
+	RefCountPtr<TextureClass> texture = Create_NEW(WW3DAssetManager::Get_Instance()->Get_Texture(texture_name.c_str(), MIP_LEVELS_ALL, WW3D_FORMAT_UNKNOWN, true));	// NAME 2 builder
 	if (!texture) {
 		return NULL;
 	}

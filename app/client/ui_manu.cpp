@@ -314,7 +314,7 @@ class UIManuTechLevelButtonClass : public CheckGadgetClass	// NAME 1: neutral (D
 {
 public:
 	UIManuTechLevelButtonClass(RenderObjClass *robj, LayerClass *layer, ManufacturingInterface *owner, int tech_level) : CheckGadgetClass(robj, *layer, 0x55), Owner(owner), TechLevel(tech_level) {}  // NAME 1 neutral [robj 1, layer 1, owner 1, tech_level 2]: neutral
-	virtual bool Action(KernelEventClass *event, float x, float y, unsigned int mask)	// +0x2C 0x5B6680: 0x5B67C0 when it toggled (inline: emitted after 0x5B6410)
+	virtual bool Action(KernelEventClass *event, float x, float y, unsigned int mask)	// +0x2C 0x5B6680: 0x5B67C0 when it toggled (inline: emitted after 0x5B6410)	// NAME 2 builder [event 2, x 2, y 2, mask 2]; was Unknown_2C
 	{
 		bool result = CheckGadgetClass::Action(event, x, y, mask);  // NAME 2 builder
 		if (result) {
@@ -330,7 +330,7 @@ class UIManuAllLevelsButtonClass : public CheckGadgetClass	// NAME 1: neutral (D
 {
 public:
 	UIManuAllLevelsButtonClass(RenderObjClass *robj, LayerClass *layer, ManufacturingInterface *owner) : CheckGadgetClass(robj, *layer, 0x55), Owner(owner) {}  // NAME 1 neutral [robj 1, layer 1, owner 1]: neutral
-	virtual bool Action(KernelEventClass *event, float x, float y, unsigned int mask)	// +0x2C 0x5B6720: 0x5B6A80 when it toggled (inline: emitted after 0x5B6410)
+	virtual bool Action(KernelEventClass *event, float x, float y, unsigned int mask)	// +0x2C 0x5B6720: 0x5B6A80 when it toggled (inline: emitted after 0x5B6410)	// NAME 2 builder [event 2, x 2, y 2, mask 2]; was Unknown_2C
 	{
 		bool result = CheckGadgetClass::Action(event, x, y, mask);  // NAME 2 builder
 		if (result) {

@@ -31,7 +31,7 @@ class TextEditorGadget : public RenderObjGadgetClass  // NAME 5: thunk order A, 
 public:
 	TextEditorGadget(InterfaceMemberClass *iface, const RefCountPtr<RenderObjClass> &model, const char *font, GadgetSlider *slider, int maxlen, const char *text);	// 0x671790  // NAME 1 neutral [iface 1, model 1, font 1, maxlen 1, text 1, slider 2]: what the windows pass
 	virtual ~TextEditorGadget();					// +0x00 0x671B30 (deleting 0x671B00)
-	virtual bool Action(KernelEventClass *event, float x, float y, unsigned int mask);	// +0x2C 0x672120 (the clicks and keys)  // NAME 1 [event, x, y, mask]: the base's
+	virtual bool Action(KernelEventClass *event, float x, float y, unsigned int mask);	// +0x2C 0x672120 (the clicks and keys)	// NAME 2 builder [event 2, mask 2, x 2, y 2]; was Unknown_2C
 	virtual bool Is_Over(float x, float y);			// +0x30 0x6720A0  // NAME 1 [x, y]: the base's  // NAME 5: thunk order confirmed, binary.md 5.11
 	protected: virtual bool Sticky_Acquire();							// +0x68 0x6725B0 (held: the lines' 0x6CE910 on)  // NAME 5 thunk confirmed; was Unknown_68: protected, as the client's ?Sticky_Acquire@TextEditorGadget@@MAE_NXZ
 	virtual void Sticky_Release(); public:							// +0x6C 0x672680 (released: off, the cursor hidden)  // NAME 5 thunk confirmed; was Unknown_6C: protected, as the client's ?Sticky_Release@TextEditorGadget@@MAEXXZ

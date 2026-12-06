@@ -243,7 +243,7 @@ void StarmapInterface::One_Time()
 	for (int i = 0; i < 7; i++) {
 		RenderObjClass *robj = InterfaceMesh->Get_Sub_Object_By_Name(Unknown_B9F8B8[i]);
 		Unknown_496AE0(robj, false);
-		ButtonGadgetClass *button = new ButtonGadgetClass(robj, GadgetClass::LEFTPRESS | GadgetClass::LEFTRELEASE | GadgetClass::RIGHTPRESS | GadgetClass::RIGHTRELEASE, 5);
+		ButtonGadgetClass *button = new ButtonGadgetClass(robj, GadgetClass::LEFTPRESS | GadgetClass::LEFTRELEASE | GadgetClass::RIGHTPRESS | GadgetClass::RIGHTRELEASE, 5);	// NAME 2 builder
 		Buttons[i] = button;
 		GadgetClass::Set_Tooltip(button, "UI_STARMAP", Unknown_B9F8B8[i]);
 		robj->Release_Ref();

@@ -25,7 +25,7 @@ MenuInterfaceClass::~MenuInterfaceClass()
 // 0x5B7C40
 void MenuInterfaceClass::One_Time()
 {
-	ButtonGadgetClass *button = new ButtonGadgetClass(InterfaceMesh, "MU01A.OPTION1", Layer, GadgetClass::LEFTPRESS | GadgetClass::LEFTRELEASE, 3);
+	ButtonGadgetClass *button = new ButtonGadgetClass(InterfaceMesh, "MU01A.OPTION1", Layer, GadgetClass::LEFTPRESS | GadgetClass::LEFTRELEASE, 3);	// NAME 2 builder
 	Unknown64.Unknown_6870E0(button, 1, View, 1, 0);
 	Unknown_5BB4F0(button);
 	button = new ButtonGadgetClass(InterfaceMesh, "MU01A.OPTION2", Layer, GadgetClass::LEFTPRESS | GadgetClass::LEFTRELEASE, 3);

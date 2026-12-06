@@ -53,7 +53,7 @@ Unknown_671300Class::~Unknown_671300Class()
 	}
 }
 // @0x671570
-bool Unknown_671300Class::Action(KernelEventClass *event, float x, float y, unsigned int mask)
+bool Unknown_671300Class::Action(KernelEventClass *event, float x, float y, unsigned int mask)	// NAME 2 builder [event 2, mask 2, x 2, y 2]; was Unknown_2C
 {
 	if (Is_Enabled()) {
 		if (mask & (LEFTPRESS | RIGHTPRESS)) {
@@ -219,7 +219,7 @@ bool TextEditorGadget::Is_Over(float x, float y)
 }
 
 // @0x672120
-bool TextEditorGadget::Action(KernelEventClass *event, float x, float y, unsigned int mask)
+bool TextEditorGadget::Action(KernelEventClass *event, float x, float y, unsigned int mask)	// NAME 2 builder [event 2, mask 2, x 2, y 2]; was Unknown_2C
 {
 	if (Unknown_BE5F24 == this) {
 		if (SliderHeld) {

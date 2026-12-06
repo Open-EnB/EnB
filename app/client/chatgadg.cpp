@@ -77,7 +77,7 @@ ChatGadgetClass::~ChatGadgetClass()
 }
 
 // 0x65CA10
-bool ChatGadgetClass::Action(KernelEventClass *event, float x, float y, unsigned int mask)
+bool ChatGadgetClass::Action(KernelEventClass *event, float x, float y, unsigned int mask)	// NAME 2 builder [event 2, x 2, y 2, mask 2]; was Unknown_2C
 {
 	SpaceClientClass *sclient = Client->As_Space_Client();	// NAME 2 builder: the space client (As_Space_Client)
 	if (sclient->LoadingView != NULL && sclient->LoadingView->IsLoading) {

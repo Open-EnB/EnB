@@ -129,14 +129,14 @@ inline void UIPTPplClass::Create_Buttons()
 		for (j = 0; j < Rows.size(); j++) {
 			sprintf(name, "B%02d", j);
 			RenderObjClass *robj = ListScreen->Get_Sub_Object_By_Name(name);
-			GadgetClass *button = new ButtonGadgetClass(robj, Layer, GadgetClass::LEFTPRESS | GadgetClass::LEFTRELEASE | GadgetClass::RIGHTPRESS | GadgetClass::RIGHTRELEASE, 0);
+			GadgetClass *button = new ButtonGadgetClass(robj, Layer, GadgetClass::LEFTPRESS | GadgetClass::LEFTRELEASE | GadgetClass::RIGHTPRESS | GadgetClass::RIGHTRELEASE, 0);	// NAME 2 builder
 			robj->Release_Ref();
 			Unknown64.Unknown_6870E0(button, j + 6, View, 1, 0);
 		}
 		for (j = 0; j < 4; j++) {
 			sprintf(name, "S%02d", j);
 			RenderObjClass *robj = ListScreen->Get_Sub_Object_By_Name(name);
-			GadgetClass *button = new ButtonGadgetClass(robj, Layer, GadgetClass::LEFTPRESS | GadgetClass::LEFTRELEASE | GadgetClass::RIGHTPRESS | GadgetClass::RIGHTRELEASE, 0);
+			GadgetClass *button = new ButtonGadgetClass(robj, Layer, GadgetClass::LEFTPRESS | GadgetClass::LEFTRELEASE | GadgetClass::RIGHTPRESS | GadgetClass::RIGHTRELEASE, 0);	// NAME 2 builder
 			robj->Release_Ref();
 			Unknown64.Unknown_6870E0(button, j + 2, View, 1, 0);
 		}

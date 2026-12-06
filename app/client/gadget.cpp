@@ -297,7 +297,7 @@ void GadgetClass::Set_Tooltip_Name(GadgetClass *gadget, const char *format, ...)
 	}
 }
 
-bool GadgetClass::Action(KernelEventClass *event, float x, float y, unsigned int mask)
+bool GadgetClass::Action(KernelEventClass *event, float x, float y, unsigned int mask)	// NAME 2 builder [event 2, x 2, y 2, mask 2]
 {
 	if (Peer) {
 		Peer->Peer_To_Peer(mask, event, this);

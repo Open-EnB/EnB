@@ -134,7 +134,7 @@ void PDAEquipInterface::One_Time()
 	}
 	RefCountPtr<RenderObjClass> robj;
 	robj = Create_Get(InterfaceMesh->Get_Sub_Object_By_Name("skills01"));
-	UIMeshGadgetClass *stats = new UIMeshGadgetClass(robj.Peek(), GadgetClass::LEFTPRESS | GadgetClass::RIGHTPRESS);
+	UIMeshGadgetClass *stats = new UIMeshGadgetClass(robj.Peek(), GadgetClass::LEFTPRESS | GadgetClass::RIGHTPRESS);	// NAME 2 builder
 	stats->Unknown_65FFC0(1, (GadgetClass *)first);
 	Unknown64.Unknown_6870E0(stats, 0x10, View, 1, 0);
 	stats->Unknown5C_03 = 0;

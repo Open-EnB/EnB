@@ -29,7 +29,7 @@ PublicTerminalInterface::PublicTerminalInterface(UIViewClass *view, LayerClass &
 {
 	for (int i = 1; i < MAX_BUTTONS; i++) {
 		int flags = (i != 4) ? 3 : 0;
-		ButtonGadgetClass *button = new ButtonGadgetClass(InterfaceMesh, Unknown_B84C30[i], Layer, GadgetClass::LEFTPRESS | GadgetClass::LEFTRELEASE | GadgetClass::RIGHTPRESS | GadgetClass::RIGHTRELEASE, flags);
+		ButtonGadgetClass *button = new ButtonGadgetClass(InterfaceMesh, Unknown_B84C30[i], Layer, GadgetClass::LEFTPRESS | GadgetClass::LEFTRELEASE | GadgetClass::RIGHTPRESS | GadgetClass::RIGHTRELEASE, flags);	// NAME 2 builder
 		Buttons[i] = button;
 		Unknown64.Unknown_6870E0(button, i, View, 1, 0);
 		Unknown_5BB4F0(button);

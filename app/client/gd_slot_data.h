@@ -51,7 +51,7 @@ public:
 	virtual SlotDataGadget *As_SlotDataGadget() { return(this); }						// +0x10 0x670740 (itself)
 	virtual void Update_Tooltip(bool current);									// +0x20 0x670990 (the tooltip from the render)  // NAME 5 thunk confirmed [current 2 builder]; was Unknown_20: with GadgetClass's 0x50A980, joint chance 3.2e-6
 	virtual RenderObjClass *Unknown_24(Vector3 *position, float *frame, bool indicator);	// +0x24 0x670CF0
-	virtual bool Action(KernelEventClass *event, float x, float y, unsigned int mask);	// +0x2C 0x670B20 (highlight, press, report to SlotIFace)
+	virtual bool Action(KernelEventClass *event, float x, float y, unsigned int mask);	// +0x2C 0x670B20 (highlight, press, report to SlotIFace)	// NAME 2 builder [event 2, x 2, y 2, mask 2]; was Unknown_2C
 	virtual bool Is_Over(float x, float y);							// +0x30 0x670AF0  // NAME 5: thunk order confirmed, binary.md 5.11
 	virtual void Enable(bool on);									// +0x40 0x670AB0  // NAME 5: thunk order confirmed, binary.md 5.11
 	virtual void Set_Texture(class TextureClass *texture);				// +0x90 0x670D20 (G_ASSERT 'false')  // NAME 5: thunk order confirmed, binary.md 5.11

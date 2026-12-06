@@ -22,7 +22,7 @@ UIStarbaseGadget6B6050Class::~UIStarbaseGadget6B6050Class()
 }
 
 // @0x6B6110
-bool UIStarbaseGadget6B6050Class::Action(KernelEventClass *event, float x, float y, unsigned int mask)
+bool UIStarbaseGadget6B6050Class::Action(KernelEventClass *event, float x, float y, unsigned int mask)	// NAME 2 builder [event 2, x 2, y 2, mask 2]; was Unknown_2C
 {
 	if (mask & Flags) {
 		return(true);

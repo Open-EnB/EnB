@@ -176,7 +176,7 @@ void TalkTreeInterface::One_Time()
 		Buttons[i + 1] = new ButtonGadgetClass(InterfaceMesh, name, GadgetClass::LEFTPRESS | GadgetClass::LEFTRELEASE | GadgetClass::RIGHTPRESS | GadgetClass::RIGHTRELEASE, 4);
 		Unknown64.Unknown_6870E0(Buttons[i + 1], i + 1, View, 1, 0);
 	}
-	ButtonGadgetClass *button = new ButtonGadgetClass(InterfaceMesh, "MORE", GadgetClass::LEFTPRESS | GadgetClass::LEFTRELEASE | GadgetClass::RIGHTPRESS | GadgetClass::RIGHTRELEASE, 4);
+	ButtonGadgetClass *button = new ButtonGadgetClass(InterfaceMesh, "MORE", GadgetClass::LEFTPRESS | GadgetClass::LEFTRELEASE | GadgetClass::RIGHTPRESS | GadgetClass::RIGHTRELEASE, 4);	// NAME 2 builder
 	Buttons[BTTN_MORE] = button;
 	sprintf(name, "More_%s", Mesh_Names[Mode]);
 	button->Set_Font_Style(TheFontManager->Get_Style(name, InterfaceMesh->Peek_Mesh_Object()));

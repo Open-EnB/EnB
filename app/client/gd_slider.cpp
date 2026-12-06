@@ -414,7 +414,7 @@ bool GadgetSlider::Is_Over(float x, float y)
 // @0x66F330
 // The body inside `if (Is_Enabled())` with one return(false) after it: the failed test jumps into
 // the assert path's epilogue, as in the client (an early return(false) keeps its own epilogue).
-bool GadgetSlider::Action(KernelEventClass *event, float x, float y, unsigned int mask)
+bool GadgetSlider::Action(KernelEventClass *event, float x, float y, unsigned int mask)	// NAME 2 builder [event 2, x 2, y 2, mask 2]; was Unknown_2C
 {
 	if (Is_Enabled()) {
 		unsigned int now = Get_Milliseconds();
