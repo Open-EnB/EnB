@@ -66,10 +66,10 @@ public:
 	FontSys(StringInfo def, RenderObjClass *object, const char *text);	// 0x6D4C70: from a string template (0x6CE990)  // NAME 1 [def, object]: neutral (D10)
 	// ~FontSys: implicit, 0x67F230 (no vptr stores, Font released as a member: EH state 1), 0x6D4C40 its deleting form
 
+	virtual bool Is_Complete(void) { return IsComplete; }					// 0x67EEE0  // NAME 2: RenderObjClass's
 	virtual int Class_ID(void) const { return 0x1000D; }					// 0x67EF00  // NAME 2: RenderObjClass's
 	virtual const char *Get_Name(void) const { return "FontSys"; }		// 0x67EF20  // NAME 3 agree qwen+sonnet: RenderObjClass's
 	virtual void Set_Hidden(int onoff) { SoundEnabled = (onoff == 0); RenderObjClass::Set_Hidden(onoff); }	// 0x67EF40  // NAME 3 agree qwen+sonnet: RenderObjClass's
-	virtual bool Is_Complete(void) { return IsComplete; }					// 0x67EEE0  // NAME 2: RenderObjClass's
 	virtual void Render(RenderInfoClass &rinfo);							// 0x6D8270  // NAME 2: RenderObjClass's
 	virtual void Set_Container(RenderObjClass *con);						// 0x6D5920  // NAME 2: RenderObjClass's
 	virtual void Set_Transform(const Matrix3D &m);						// 0x6D87F0  // NAME 2: RenderObjClass's
