@@ -7,7 +7,7 @@ comment. The function is the next signature after a comment at column 0, otherwi
 above the line (best effort: check the line). Regenerate with `python tools/re/notexact.py`;
 edit the comments in the code, not this file.
 
-158 entries in 90 files.
+157 entries in 89 files.
 
 | File:line | Function | Form | Comment |
 |---|---|---|---|
@@ -33,7 +33,6 @@ edit the comments in the code, not this file.
 | `app/client/fontsys.cpp:182` | `FontSys::Set_Container` | marker | NOT EXACT: register (attempts.csv): the client keeps i in ebp and spills this across the loop (14 rows) |
 | `app/client/fontsys.cpp:360` | `FontSys::Unknown_6D60C0` | marker | NOT EXACT: inline-budget (attempts.csv): the client's first Play copy calls Get_Length / Store_Length out of line, its second operator= |
 | `app/client/fontsys.cpp:426` | `FontSys::Update_Text` | marker | NOT EXACT 0x6D64C0: written from the client's code (0x6D64C0) for the POC; PT5->PT9->FC->B3->GN18->N28: masked residue 1404 -> 148 (regs 94 -> 78, raw 485 -> 468, 1505/1507 rows, frame 0xB8 / 0xE4): Unknown_6D8650() inlined, WWMath::Max for w / h, always.h max(0/1, ...) for the timer clamps (+0x294 / +0x2A4), v_low swapped first, 2 dead reads after site 7; left: ebx zero-register contest vs WWProf... |
-| `app/client/frameint.cpp:196` | `FrameInterfaceClass::Update_Render` | mention | NOT EXACT (D64): not byte-exact (attempts.py show 0x53EB00) |
 | `app/client/galaxy_map_render.cpp:823` | `GalaxyMapRendererClass::Unknown_7A8B70` | marker | NOT EXACT: masked residue 39 rows (frame 0x64, the client 0x60), no dead code: the iterator loops are for loops (the system render released before Next), the sector remove branch continues, the Attach_To_System result is a named bool (one named result gives the budget the 7 dead sums gave, removed under D302), the gate's item a named local; left: the insert's converting constructor (inline in the ... |
 | `app/client/galaxy_map_render.cpp:1699` | `GalaxyMapRenderGateClass::Unknown_7AD090` | marker | NOT EXACT: masked 51, frame 0x64 against the client's 0x68 (49 and 0x68 with a dead Peek_RObj() before line, removed under D302; attempts.py 0x7AD090); inline-budget (the client inlines name's ~RefCountPtr and so keeps the pointer in esi; ours calls it); the matrix (identity, Set_Translation, Rotate_Z(s, c)), the branch order and '!line' are the client's |
 | `app/client/galaxy_map_render.cpp:2019` | `GalaxyMapRenderGateClass::Get_Near_Sector` | mention | NOT EXACT (0x7A8B70 and others) is listed in docs/data/attempts.csv (inline budgets in the long members, 0x7A8B70 above all, and three order-only residues). GalaxyMapRenderGateClass's constructor 0x7AC870 stays out of line in its one caller, Create_Item<GalaxyMapRenderGateClass> 0x7B0E10 (`new T(data)`, non-null branch), without a pragma (BD5: identical object without it); Create_Item returns fals... |

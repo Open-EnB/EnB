@@ -10,7 +10,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 5 | the client names it (a string, RTTI, an assert, `__FILE__`, the thunk order) | 3816 | 644 |
 | 4 | unused | 0 | 0 |
 | 3 | two models agree, and the name follows the conventions | 6117 | 0 |
-| 2 | one namer's description of what it is or does | 9996 | 3073 |
+| 2 | one namer's description of what it is or does | 9998 | 3073 |
 | 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 17148 | 4648 |
 
 ## For review (score 3 and below)
@@ -2814,12 +2814,12 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `UIManuListClass` | `app/client/formula_entry.h:23` | neutral (D10) |
 | 1 | `UIManuComponentsClass` | `app/client/formula_entry.h:30` | neutral (D10) |
 | 1 | `UIManuTechLevelFilterClass` | `app/client/formula_entry.h:37` | neutral (D10) |
-| 1 | `Unknown14EC` | `app/client/frameint.cpp:205` | untagged neutral name |
-| 1 | `UnknownE20` | `app/client/frameint.cpp:207` | untagged neutral name |
-| 1 | `Unknown_Get_Textures_Applied_Last_Frame` | `app/client/frameint.cpp:240` | untagged neutral name |
+| 1 | `UnknownE20` | `app/client/frameint.cpp:193` | untagged neutral name |
+| 1 | `Unknown_Get_Textures_Applied_Last_Frame` | `app/client/frameint.cpp:226` | untagged neutral name |
+| 1 | `Unknown14EC` | `app/client/frameint.cpp:251` | untagged neutral name |
 | 1 | `Unknown_Reset_Statistics` | `app/client/frameint.cpp:256` | untagged neutral name |
-| 1 | `view` | `app/client/frameint.h:20` | what 0x50C690 passes |
-| 1 | `scene` | `app/client/frameint.h:20` | what 0x50C690 passes |
+| 1 | `view` | `app/client/frameint.h:21` | what 0x50C690 passes |
+| 1 | `scene` | `app/client/frameint.h:21` | what 0x50C690 passes |
 | 1 | `Unknown_BE5F30` | `app/client/gadget.cpp:22` | neutral (D10) |
 | 1 | `Unknown_BE5F34` | `app/client/gadget.cpp:23` | neutral (D10) |
 | 1 | `Unknown_BE5F38` | `app/client/gadget.cpp:25` | neutral (D10) |
@@ -18646,19 +18646,21 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `line` | `app/client/fontsys_cursor.h:35` | the FAIL_IF's '!line' |
 | 2 | `iface` | `app/client/fontsys_cursor.h:42` | builder: parameter of Unknown_685680 |
 | 2 | `formula_entry.h` | `app/client/formula_entry.h:5` | builder: named after its first class, the plan's canonical name |
-| 2 | `Frame_Memory_Line` | `app/client/frameint.cpp:193` | builder: one memory category's line (name and megabytes) appended to the text |
-| 2 | `text` | `app/client/frameint.cpp:193` | builder: parameter of Frame_Memory_Line |
-| 2 | `i` | `app/client/frameint.cpp:193` | builder: parameter of Frame_Memory_Line |
-| 2 | `memory` | `app/client/frameint.cpp:193` | builder: parameter of Frame_Memory_Line |
-| 2 | `line` | `app/client/frameint.cpp:193` | builder: parameter of Frame_Memory_Line |
-| 2 | `Frame_Display_Memory_Line` | `app/client/frameint.cpp:194` | builder: the loop's call of the category line |
-| 2 | `text` | `app/client/frameint.cpp:194` | builder: parameter of Frame_Display_Memory_Line |
-| 2 | `i` | `app/client/frameint.cpp:194` | builder: parameter of Frame_Display_Memory_Line |
-| 2 | `memory` | `app/client/frameint.cpp:194` | builder: parameter of Frame_Display_Memory_Line |
-| 2 | `FrameInterfaceClass` | `app/client/frameint.h:17` | d24: class-from-file (D24) for frameint.cpp, as backint.cpp's BackgroundInt |
-| 2 | `Activate` | `app/client/frameint.h:23` | d24: override of the NAME 5 virtual |
-| 2 | `Process_Input` | `app/client/frameint.h:26` | d24: InterfaceMemberClass's / override of the NAME 5 virtual |
-| 2 | `FrameRate` | `app/client/frameint.h:28` | 'Frame Rate = %4.0f' |
+| 2 | `frame_allocs` | `app/client/frameint.cpp:193` | builder: 'Frame: %d (%d)' second |
+| 2 | `frame_count` | `app/client/frameint.cpp:194` | builder: 'Frame: %d (%d)' first |
+| 2 | `malloc_size` | `app/client/frameint.cpp:195` | builder: 'Mallocs' megabytes |
+| 2 | `malloc_count` | `app/client/frameint.cpp:196` | builder: 'Mallocs: %d' |
+| 2 | `count` | `app/client/frameint.cpp:231` | builder: the categories |
+| 2 | `i` | `app/client/frameint.cpp:232` | builder: the category |
+| 2 | `memory` | `app/client/frameint.cpp:233` | builder: the category's bytes |
+| 2 | `line` | `app/client/frameint.cpp:235` | builder: the category's line |
+| 2 | `text` | `app/client/frameint.cpp:252` | builder: the page |
+| 2 | `FrameInterfaceClass` | `app/client/frameint.h:18` | d24: class-from-file (D24) for frameint.cpp, as backint.cpp's BackgroundInt |
+| 2 | `Activate` | `app/client/frameint.h:24` | d24: override of the NAME 5 virtual |
+| 2 | `Build_Memory_Statistics` | `app/client/frameint.h:27` | builder: what it builds (the 'Total: %3.3fMb' memory page) |
+| 2 | `text` | `app/client/frameint.h:27` | builder: parameter of Build_Memory_Statistics |
+| 2 | `Process_Input` | `app/client/frameint.h:28` | d24: InterfaceMemberClass's / override of the NAME 5 virtual |
+| 2 | `FrameRate` | `app/client/frameint.h:30` | 'Frame Rate = %4.0f' |
 | 2 | `LeftStuckOn` | `app/client/gadget.cpp:19` | builder (RA's StuckOn); was Unknown_BE5F24 |
 | 2 | `RightStuckOn` | `app/client/gadget.cpp:20` | builder (RA's StuckOn); was Unknown_BE5F28 |
 | 2 | `GadgetClass::Action` | `app/client/gadget.cpp:300` | builder |
@@ -28064,9 +28066,9 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 3 | `Interface` | `app/client/fontsys_cursor.h:39` | agree qwen+sonnet; was Iface: what it holds |
 | 3 | `Unknown_685680` | `app/client/fontsys_cursor.h:42` | agree qwen+sonnet: what 0x6AA810 passes |
 | 3 | `FormulaEntryClass` | `app/client/formula_entry.h:11` | agree qwen+sonnet; was UIManuEntryClass: neutral (D10) |
-| 3 | `key` | `app/client/frameint.h:26` | agree: parameter of Process_Input |
-| 3 | `MinFrameRate` | `app/client/frameint.h:29` | agree qwen+sonnet: what it keeps |
-| 3 | `MaxFrameRate` | `app/client/frameint.h:30` | agree qwen+sonnet: what it keeps |
+| 3 | `key` | `app/client/frameint.h:28` | agree: parameter of Process_Input |
+| 3 | `MinFrameRate` | `app/client/frameint.h:31` | agree qwen+sonnet: what it keeps |
+| 3 | `MaxFrameRate` | `app/client/frameint.h:32` | agree qwen+sonnet: what it keeps |
 | 3 | `LastEventGadget` | `app/client/gadget.cpp:21` | agree qwen+sonnet; was Unknown_BE5F2C: neutral (D10) |
 | 3 | `LastTooltipName` | `app/client/gadget.cpp:24` | agree qwen+sonnet; was Unknown_BE5EC4: neutral (D10) |
 | 3 | `event` | `app/client/gadget.cpp:442` | agree qwen+sonnet |
