@@ -16,10 +16,14 @@
 #define WEAPONTYPE_H
 
 // Its names (0xBB1358): Beam, Projectile, Missile, Area Effect.
-enum WeaponType  // NAME 2: the client's file name weapontype.cpp
+enum WeaponType	// NAME 2: the client's file name weapontype.cpp
 {
-	WEAPON_TYPE_FIRST = 0,	// the client's FAIL_IF 'a < WEAPON_TYPE_FIRST'
-	MAX_TYPE_WEAPON = 4		// the client's FAIL_IF 'a >= MAX_TYPE_WEAPON'
+	WEAPON_TYPE_FIRST = 0,	// NAME 5 assert: 'a < WEAPON_TYPE_FIRST'
+	WEAPON_TYPE_BEAM = WEAPON_TYPE_FIRST,	// NAME 2 builder: 'Beam' of 0xBB1358
+	WEAPON_TYPE_PROJECTILE,	// NAME 2 builder: 'Projectile' of 0xBB1358
+	WEAPON_TYPE_MISSILE,	// NAME 2 builder: 'Missile' of 0xBB1358
+	WEAPON_TYPE_AREA_EFFECT,	// NAME 2 builder: 'Area Effect' of 0xBB1358
+	MAX_TYPE_WEAPON	// NAME 5 assert: 'a >= MAX_TYPE_WEAPON'
 };
 
 bool String_To_Value(const char *text, WeaponType *value);		// 0x84C5D0 (asserts on an unknown name)
