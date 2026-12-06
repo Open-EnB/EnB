@@ -91,7 +91,7 @@ PxBoxOwnerList::~PxBoxOwnerList()
 // 0x44DC50
 void PxBoxOwnerList::On_Enter(PxBox *box)
 {
-	DynamicObjectClass *owner = ((PxObject *)box->Get_Owner())->Owner;
+	DynamicObjectClass *owner = ((PxObject *)box->Get_Owner())->Owner;	// NAME 2 builder
 	std::vector<DynamicObjectClass *>::iterator it = std::lower_bound(Owners.begin(), Owners.end(), owner);
 	FAIL_IF((it != Owners.end()) && (*it == owner)) return;
 	Owners.insert(it, owner);
@@ -106,7 +106,7 @@ void PxBoxOwnerList::On_Enter(PxBox *box)
 // 0x44DEB0
 void PxBoxOwnerList::On_Exit(PxBox *box)
 {
-	DynamicObjectClass *owner = ((PxObject *)box->Get_Owner())->Owner;
+	DynamicObjectClass *owner = ((PxObject *)box->Get_Owner())->Owner;	// NAME 2 builder
 	std::vector<DynamicObjectClass *>::iterator it = std::lower_bound(Owners.begin(), Owners.end(), owner);
 	FAIL_IF((it == Owners.end()) || (*it != owner)) return;
 	Owners.erase(it);

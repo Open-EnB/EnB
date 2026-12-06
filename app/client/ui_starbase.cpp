@@ -3526,16 +3526,16 @@ void StarbaseInterface::Unknown_640810()
 			break;
 		}
 		Matrix3D tm = InterfaceMesh->Peek_Object()->Get_Bone_Transform(name);
-		LightClass *light = StarbaseLightsManagerClass::Get_Instance()->Create_Light(a, room, c, i);
+		LightClass *light = StarbaseLightsManagerClass::Get_Instance()->Create_Light(a, room, c, i);	// NAME 2 builder
 		light->Set_Transform(tm);
 		((SceneClass *)UnknownB0->Unknown70.Peek())->Add_Render_Object(light);
 		Lights.push_back(light);
 		i++;
 	}
 	if (i) {
-		Vector3 color = StarbaseLightsManagerClass::Get_Instance()->Get_Ambient_Color(a, room, c);
+		Vector3 color = StarbaseLightsManagerClass::Get_Instance()->Get_Ambient_Color(a, room, c);	// NAME 2 builder
 		UnknownB0->Unknown70.Peek()->Set_Ambient_Color(color);
-		float fill = StarbaseLightsManagerClass::Get_Instance()->Unknown_764EA0(a, room, c);
+		float fill = StarbaseLightsManagerClass::Get_Instance()->Unknown_764EA0(a, room, c);	// NAME 2 builder
 		UnknownB0->Unknown70.Peek()->Set_Fill_Intensity(fill);
 	} else {
 		Matrix3D tm(true);

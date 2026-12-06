@@ -37,7 +37,7 @@ class SoundManagerClass	// NAME 2 d24: class-from-file (D24) for app\client\soun
 public:
 	SoundManagerClass();															// 0x75AB10
 	~SoundManagerClass();															// 0x75AC50
-	static SoundManagerClass *Get_Instance() { return(TheSoundManager); }			// (inline at every reader: 0x583DC0's budget shows the call)  // NAME 2 builder: option.h's and tutorial_manager.h's name
+	static SoundManagerClass *Get_Instance() { return(TheSoundManager); }			// (inline at every member call but sclient.cpp's: 0x583DC0's budget shows the call)  // NAME 2 builder: option.h's and tutorial_manager.h's name
 	void Unknown_75AE30(const char *name, int channel);								// 0x75AE30 (queued on the channel)  // NAME 3 agree qwen+sonnet [channel, name 1 neutral]: the assert's channel
 	void Unknown_75B0D0(const char *name, int channel);								// 0x75B0D0 (the channel's sound stopped, name played)  // NAME 3 agree qwen+sonnet [channel, name 1 neutral]: the assert's channel
 	void Unknown_75B170(int channel);												// 0x75B170  // NAME 3 agree qwen+sonnet [channel]: neutral
