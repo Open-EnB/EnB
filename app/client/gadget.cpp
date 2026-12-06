@@ -435,7 +435,7 @@ void GadgetClass::Enable(bool on)
 	}
 }
 
-// NOT EXACT 0x65F780: shape / order (masked residue 13 rows, 0x101/0x102 inline instead of after 0x42EC60 and the client's second cmp ax,bp in both Up tests; written from the client's 0x65F780 for the proof-of-concept client: the input's next event to the
+// 0x65F780 (the button bits as Westwood's GadgetClass::Input (C&C / Red Alert) sets its LEFTPRESS / RIGHTPRESS / LEFTRELEASE / RIGHTRELEASE flags, one if per bit testing the key and the release bit together: the client's repeated cmp ax,bp and the wheel test reached only for other keys; the input's next event to the
 // manager's gadgets: the held gadget first, then every gadget under the pointer)
 KernelEventClass GadgetClass::Process_Input(GadgetListManagerClass *manager)
 {
@@ -462,18 +462,12 @@ KernelEventClass GadgetClass::Process_Input(GadgetListManagerClass *manager)
 
 	unsigned int mask = 0;	// NAME 3 agree qwen+sonnet
 	if (event.Key != 0) {
-		if (event.Key == 1) {
-			if (!(event.Flags & 0x1000)) { mask |= 1; }
-			if (event.Flags & 0x1000) { mask |= 4; }	// (the client tests Up twice)
-		} else if (event.Key == 2) {
-			if (!(event.Flags & 0x1000)) { mask |= 0x10; }
-			if (event.Flags & 0x1000) { mask |= 0x40; }
-		}
-		if (mask == 0) {
-			if (event.Key == 0x101 || event.Key == 0x102) {
-				mask = 0x1000;
-			} else { mask = 0x100; }
-		}
+		if (event.Key == 1 && !(event.Flags & 0x1000)) { mask |= 1; }
+		if (event.Key == 2 && !(event.Flags & 0x1000)) { mask |= 0x10; }
+		if (event.Key == 1 && (event.Flags & 0x1000)) { mask |= 4; }
+		if (event.Key == 2 && (event.Flags & 0x1000)) { mask |= 0x40; }
+		if (event.Key == 0x101 || event.Key == 0x102) { mask |= 0x1000; }
+		if (mask == 0) { mask = 0x100; }
 		if (event.Is_Shift()) {
 			mask |= 0x200;
 		}
@@ -575,6 +569,12 @@ KernelEventClass GadgetClass::Process_Input(GadgetListManagerClass *manager)
 	}
 	return(event);
 }
+
+
+
+
+
+
 
 
 
@@ -1029,7 +1029,7 @@ void GadgetClass::Toggle_Unknown2C_00()
 
 
 
-static inline bool Is_Hovered_Front(GadgetClass *gadget) { return((bool)(gadget->Is_Mouse_Over() ? gadget->Unknown2C_03 : 0)); }	// (inline: one word load, as ui_talkt.cpp's)  // NAME 3 agree qwen+sonnet; was Is_Unknown2C_02_03: neutral (D10)
+static inline bool Is_Hovered_Front(GadgetClass *gadget) { return((bool)(gadget->Is_Mouse_Over() ? gadget->Unknown2C_03 : 0)); }	// device (D302): inline-helper, holds 0x65F780	// (written out: Update_Flash identical, Process_Input's two reloads after the inlined Stop_Flashing swap in verify; inline: one word load, as ui_talkt.cpp's)  // NAME 3 agree qwen+sonnet; was Is_Unknown2C_02_03: neutral (D10)
 // 0x6609A0 (the flash's frame: a one-second pulse unless the gadget is held under the pointer)
 void GadgetClass::Update_Flash()
 {

@@ -2868,7 +2868,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_42E8A0` | `app/client/gadget.cpp:447` | untagged neutral name |
 | 1 | `Unknown_42ECF0` | `app/client/gadget.cpp:456` | untagged neutral name |
 | 1 | `Unknown04` | `app/client/gadget.cpp:456` | untagged neutral name |
-| 1 | `Unknown_42EC60` | `app/client/gadget.cpp:488` | untagged neutral name |
+| 1 | `Unknown_42EC60` | `app/client/gadget.cpp:482` | untagged neutral name |
 | 1 | `Unknown_65FFC0` | `app/client/gadget.cpp:587` | untagged neutral name |
 | 1 | `GadgetClass::Unknown_54` | `app/client/gadget.cpp:738` | neutral |
 | 1 | `Unknown_58` | `app/client/gadget.cpp:746` | untagged neutral name |
