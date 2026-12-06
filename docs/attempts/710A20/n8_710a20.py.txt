@@ -113,3 +113,32 @@ FORMS = {
 }
 FORMS['r5_all3_angle'] = None
 del FORMS['r5_all3_angle']
+HYPOTHESIS = ('N8 0x710A20 batch 4, on the tree (res 3 = the turn): the client = our base plus one fst [esp+4] of the '
+              'argument value as it is computed, reloaded for the heading: an assignment inside the argument '
+              '(In_Place_Pre_Rotate_Z(turn = Unknown80 + Unknown50)), the assignment\'s value is the argument and '
+              'the variable is read again later; lines kept')
+FILE = 'app/client/extrap.cpp'
+SYMBOL = 'ShipState::Tick'
+ADDRESS = 0x710A20
+
+TOP = 'void ShipState::Tick()\n{\n\tTransform.Translate_X(Speed);\n'
+TURN = ('\t\tTransform.In_Place_Pre_Rotate_Z(Unknown80 + Unknown50);\n'
+        '\t\tUnknown4C += Unknown80 + Unknown50;\n')
+
+
+def top(decl):
+    return (TOP, 'void ShipState::Tick()\n{\n\t' + decl + ' Transform.Translate_X(Speed);\n')
+
+
+FORMS = {
+    'x1_assign_arg': [(TURN, '\t\tfloat turn; Transform.In_Place_Pre_Rotate_Z(turn = Unknown80 + Unknown50);\n'
+                             '\t\tUnknown4C += turn;\n')],
+    'x2_assign_arg_top': [top('float turn;'), (TURN, '\t\tTransform.In_Place_Pre_Rotate_Z(turn = Unknown80 + Unknown50);\n'
+                                                     '\t\tUnknown4C += turn;\n')],
+    'x3_assign_arg_swap': [(TURN, '\t\tfloat turn; Transform.In_Place_Pre_Rotate_Z(turn = Unknown50 + Unknown80);\n'
+                                  '\t\tUnknown4C += turn;\n')],
+    'x4_assign_init_arg': [(TURN, '\t\tfloat turn = 0.0f; Transform.In_Place_Pre_Rotate_Z(turn = Unknown80 + Unknown50);\n'
+                                  '\t\tUnknown4C += turn;\n')],
+    'x5_heading_assign': [(TURN, '\t\tfloat turn; Transform.In_Place_Pre_Rotate_Z(turn = Unknown80 + Unknown50);\n'
+                                 '\t\tUnknown4C = Unknown4C + turn;\n')],
+}
