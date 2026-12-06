@@ -666,10 +666,11 @@ def _bisect(a):
         last = max(def_of.values()) if addrs else 0
         positions = [(0, '0')] + [(b[0], str(k + 1)) for k, b in enumerate(bounds) if 0 < b[0] < last]
         positions += [(def_of[ad], f'i{def_of[ad]}') for ad in addrs]
-        main = srcmap_main(srcmap_)     # the unit's own top-level points too: a used symbol of the .cpp is found
-        positions += [(i, f'i{i}') for i, (f, ln, top) in enumerate(srcmap_)
-                      if 0 < i < last and f == main and ln is not None and lines_[i].strip()
-                      and is_top(i, lines_, srcmap_)]
+        if getattr(a, 'cpp_points', False):     # the unit's own top-level points too: a used symbol of the .cpp
+            main = srcmap_main(srcmap_)
+            positions += [(i, f'i{i}') for i, (f, ln, top) in enumerate(srcmap_)
+                          if 0 < i < last and f == main and ln is not None and lines_[i].strip()
+                          and is_top(i, lines_, srcmap_)]
         positions = sorted(dict((i, n) for i, n in sorted(positions, key=lambda x: (x[0], x[1] != '0'))).items())
         pos_index = {name: i for i, (_, name) in enumerate(positions)}
         for ad in addrs:
@@ -1372,6 +1373,7 @@ def parser():
     b.add_argument('--addrs')
     b.add_argument('--samples', type=int, default=8)
     b.add_argument('--full', action='store_true', help='also the full window inside every middle region')
+    b.add_argument('--cpp-points', action='store_true', help="also bisect over the .cpp's own top-level lines")
     b.add_argument('--targets', default=TARGETS)
     vm_args(b)
     dk = sub.add_parser('defkeys')
