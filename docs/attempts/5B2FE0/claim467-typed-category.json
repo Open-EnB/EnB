@@ -1,0 +1,166 @@
+{
+  "claim": 467,
+  "baseline": "81f351ff113cb94285754b188e209297f967f45d",
+  "source": "app/client/ui_manu.cpp",
+  "baseline_sha256": "c1006f84d0cd310a23e7dbab4c4bd7465f9152131b1c80e37b1bb0f652aa46a4",
+  "address": "0x5B2FE0",
+  "retail_sha256": "249f852496f341c00361be95b66e7c0becc2c39e7cba026f9227e38b602651c4",
+  "model": "gpt-6.2-astra",
+  "accountable": "vessellaj",
+  "historical_forms": 39,
+  "new_experimental_forms": 1,
+  "experimental_form_cap": 11,
+  "replay": "Each record starts from the claimed baseline source. Apply its zero-based line edits in reverse order, replacing remove lines at start with insert. Input SHA-256 is over the complete LF source.",
+  "records": [
+    {
+      "stage": "baseline",
+      "id": "control",
+      "source_sha256": "c1006f84d0cd310a23e7dbab4c4bd7465f9152131b1c80e37b1bb0f652aa46a4",
+      "edits": [],
+      "hypothesis": "Unchanged master control to determine all stack homes, bound raw differences and existing sibling pairs.",
+      "fresh_compiler_invocations": 1,
+      "raw_differing_rows": 8,
+      "body_bytes": [
+        475,
+        475
+      ],
+      "frame": "0x4c",
+      "object_address_count": 152,
+      "object_symbol_address_count": 154,
+      "gained": [],
+      "lost": []
+    },
+    {
+      "stage": "experiment",
+      "id": "typed-category",
+      "source_sha256": "360980e5963a77a8fa8fb582148a95ec9ed2014d62ae13d64b9db3ecd65beb5b",
+      "edits": [
+        {
+          "start": 948,
+          "remove": 1,
+          "insert": [
+            "\t\t\tint id = categories->Get_Item(a)->Categories.Get_Item(b)->Subcategories.Get_Item(c)->ID.Get_Value();\n"
+          ]
+        }
+      ],
+      "hypothesis": "Real category array getters at three levels and the typed ID getter may allow the EAX walk to continue while the independent client and vtable are loaded before the virtual call.",
+      "fresh_compiler_invocations": 1,
+      "raw_differing_rows": 0,
+      "body_bytes": [
+        475,
+        475
+      ],
+      "frame": "0x4c",
+      "object_address_count": 153,
+      "object_symbol_address_count": 155,
+      "gained": [
+        [
+          "?Unknown_5B2FE0@ManufacturingInterface@@QAEXXZ",
+          "0x5b2fe0"
+        ]
+      ],
+      "lost": []
+    },
+    {
+      "stage": "comment-only verification",
+      "id": "final-verified",
+      "source_sha256": "994423ad34966159385def15119697dc3c6b60799c51ac9d7ec37e7ccdea1079",
+      "edits": [
+        {
+          "start": 938,
+          "remove": 1,
+          "insert": [
+            "// 0x5B2FE0: send the selected manufacturing subcategory ID to the server.\n"
+          ]
+        },
+        {
+          "start": 948,
+          "remove": 1,
+          "insert": [
+            "\t\t\tint id = categories->Get_Item(a)->Categories.Get_Item(b)->Subcategories.Get_Item(c)->ID.Get_Value();\n"
+          ]
+        },
+        {
+          "start": 1868,
+          "remove": 1,
+          "insert": [
+            "**\tThe constructor, destructor, slots +0x54 / +0x58 / +0x5C / +0x60 / +0x68, 0x5B2480, 0x5B2BD0,\n"
+          ]
+        }
+      ],
+      "hypothesis": "Comment-only verification of the winning typed category form. Remove the obsolete NOT EXACT marker and target from the old footer; retain all original line numbers.",
+      "fresh_compiler_invocations": 1,
+      "raw_differing_rows": 0,
+      "body_bytes": [
+        475,
+        475
+      ],
+      "frame": "0x4c",
+      "object_address_count": 153,
+      "object_symbol_address_count": 155,
+      "gained": [
+        [
+          "?Unknown_5B2FE0@ManufacturingInterface@@QAEXXZ",
+          "0x5b2fe0"
+        ]
+      ],
+      "lost": []
+    },
+    {
+      "stage": "coordinator-verification",
+      "id": "required-name-tag",
+      "source_sha256": "f7c3857809be6293f35800cf2752049746c47ca150ae14e7ecfda90e52fd0472",
+      "edits": [
+        {
+          "start": 938,
+          "remove": 1,
+          "insert": [
+            "// 0x5B2FE0: send the selected manufacturing subcategory ID to the server.\n"
+          ]
+        },
+        {
+          "start": 948,
+          "remove": 1,
+          "insert": [
+            "\t\t\tint id = categories->Get_Item(a)->Categories.Get_Item(b)->Subcategories.Get_Item(c)->ID.Get_Value();\t// NAME 2 builder: selected manufacturing subcategory identifier\n"
+          ]
+        },
+        {
+          "start": 1868,
+          "remove": 1,
+          "insert": [
+            "**\tThe constructor, destructor, slots +0x54 / +0x58 / +0x5C / +0x60 / +0x68, 0x5B2480, 0x5B2BD0,\n"
+          ]
+        }
+      ],
+      "hypothesis": "Final name tag only; canonical build independently verifies the same functional form.",
+      "raw_differing_rows": 0,
+      "body_bytes": [
+        475,
+        475
+      ],
+      "frame": "0x4c",
+      "object_address_count": 153,
+      "object_symbol_address_count": 155,
+      "gained": [
+        "0x5B2FE0"
+      ],
+      "lost": [],
+      "verification_revision": "1cd4b69c315e3f7178bf70de77669753f725ddd9",
+      "compilation_method": "canonical full-app verification, outside isolated research count"
+    }
+  ],
+  "observation": "The single changed form uses the three real category-array reads and the final ID getter together. The client and vtable loads now overlap the EAX item walk. Individual getter effects were not tested.",
+  "verification": {
+    "body_bytes": 475,
+    "body_instructions": 131,
+    "alignment_nops": 5,
+    "function_and_exception_relocations": 26,
+    "eh_unwind_states": 1,
+    "changed_procedure_sections": 1,
+    "procedure_sections": 159,
+    "source_path_note": "The assert uses the same named auxdata.h, with different full path spelling. Its exact sibling uses the same retail literal address; all linked operands match."
+  },
+  "isolated_research_compiler_invocations": 3,
+  "compiler_count_note": "Three isolated research builds: unchanged control, one functional experiment, and a comment-only repeat. Canonical full-app baseline/candidate verification is separate."
+}
