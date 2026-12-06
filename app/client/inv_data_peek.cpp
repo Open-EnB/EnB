@@ -298,7 +298,7 @@ const InvSlotStruct *InvDataPeekClass::Get_Mount(int slot)
 	if ((unsigned int)slot < SlotCount) {
 		if (Mounts) {
 			const InvSlotStruct *m = &Mounts->Get_Value(slot);	// NAME 1 neutral: a filler name
-			Status = (Mounts->Items[slot]->Is_Changed()) ? 0 : 1;
+			Status = Mounts->Get_Item(slot)->Is_Changed() ? 0 : 1;
 			return(m);
 		}
 		Status = 1;

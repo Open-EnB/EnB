@@ -30,8 +30,8 @@ public:
 	~DeltaArray();  // NAME 5 thunk A
 
 	const T &Get_Value(unsigned int index) const;	// (inline: inv_data_peek.cpp 0x68AB80)  // NAME 2 builder [index 2]: describes what it does
-
-
+	// the field itself, unchecked (inline, for its Is_Changed(): co.cpp 0x6FD310, inv_data_peek.cpp 0x68AB80): 0x6FD310 reaches the field's class through it, where co's object has DeltaTemplate<ProjectedDecalClass>'s members 0x7054C0-0x705710
+	const DeltaTemplate<T> *Get_Item(unsigned int index) const { return((DeltaTemplate<T> *)Items[index]); }	// NAME 2 builder [index 2]: describes what it does
 	static int UnknownGlobal;	// the per-class global at +0x04 (float: 0xC415DC)
 };
 

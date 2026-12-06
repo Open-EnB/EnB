@@ -1804,7 +1804,7 @@ void ClientObjectClass::Unknown_6FD310()
 
 		arrays[0] = t;
 		if (t) {
-			for (int i = 0; i < 15; i++) spot_changed[i] = t->Items[i]->Is_Changed();	// NAME 2 builder [i 1]
+			for (int i = 0; i < 15; i++) spot_changed[i] = t->Get_Item(i)->Is_Changed();	// NAME 2 builder [i 1]
 		} else {
 			memset(spot_changed, 0, sizeof(spot_changed));
 		}
@@ -1814,7 +1814,7 @@ void ClientObjectClass::Unknown_6FD310()
 
 		arrays[1] = t;
 		if (t) {
-			for (int i = 0; i < 10; i++) line_changed[i] = t->Items[i]->Is_Changed();	// NAME 2 builder [i 1]
+			for (int i = 0; i < 10; i++) line_changed[i] = t->Get_Item(i)->Is_Changed();	// NAME 2 builder [i 1]
 		} else {
 			memset(line_changed, 0, sizeof(line_changed));
 		}
@@ -1826,7 +1826,7 @@ void ClientObjectClass::Unknown_6FD310()
 
 		arrays[2] = t;
 		if (t) {
-			for (int i = 0; i < 5; i++) blotch_changed[i] = t->Items[i]->Is_Changed();	// NAME 2 builder [i 1]
+			for (int i = 0; i < 5; i++) blotch_changed[i] = t->Get_Item(i)->Is_Changed();	// NAME 2 builder [i 1]
 		} else {
 			memset(blotch_changed, 0, sizeof(blotch_changed));
 		}
