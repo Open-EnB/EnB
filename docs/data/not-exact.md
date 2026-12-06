@@ -7,7 +7,7 @@ comment. The function is the next signature after a comment at column 0, otherwi
 above the line (best effort: check the line). Regenerate with `python tools/re/notexact.py`;
 edit the comments in the code, not this file.
 
-178 entries in 100 files.
+176 entries in 99 files.
 
 | File:line | Function | Form | Comment |
 |---|---|---|---|
@@ -42,7 +42,6 @@ edit the comments in the code, not this file.
 | `app/client/fontsys.cpp:182` | `FontSys::Set_Container` | marker | NOT EXACT: register (attempts.csv): the client keeps i in ebp and spills this across the loop (14 rows) |
 | `app/client/fontsys.cpp:360` | `FontSys::Unknown_6D60C0` | marker | NOT EXACT: inline-budget (attempts.csv): the client's first Play copy calls Get_Length / Store_Length out of line, its second operator= |
 | `app/client/fontsys.cpp:426` | `FontSys::Update_Text` | marker | NOT EXACT 0x6D64C0: written from the client's code (0x6D64C0) for the POC; PT5->PT9->FC->B3->GN18: masked residue 1404 -> 145 (regs 81 -> 69, 1507/1507 rows, frame 0xB4 / 0xE4): Unknown_6D8650() inlined (r4 0/0, drops dead reads in text refresh and Pass_Vertex_Color), WWMath::Max for w / h (fimul + max at 0x6D72BD..0x6D7316), v_low swapped first, 2 dead reads after site 7; left: ebx zero-register ... |
-| `app/client/fontsys.cpp:909` | `FontSys::Render` | marker | NOT EXACT: frame (attempts.csv): the client keeps y on the x87 stack (no home), its frame 0x84 against 0x88 |
 | `app/client/frameint.cpp:196` | `FrameInterfaceClass::Update_Render` | mention | NOT EXACT (D64): not byte-exact (attempts.py show 0x53EB00) |
 | `app/client/gadget.cpp:438` | `GadgetClass::Process_Input` | marker | NOT EXACT 0x65F780: shape / order (masked residue 13 rows, 0x101/0x102 inline instead of after 0x42EC60 and the client's second cmp ax,bp in both Up tests; written from the client's 0x65F780 for the proof-of-concept client: the input's next event to the manager's gadgets: the held gadget first, then every gadget under the pointer) |
 | `app/client/galaxy_map_render.cpp:823` | `GalaxyMapRendererClass::Unknown_7A8B70` | marker | NOT EXACT: masked residue 39 rows (frame 0x64, the client 0x60), no dead code: the iterator loops are for loops (the system render released before Next), the sector remove branch continues, the Attach_To_System result is a named bool (one named result gives the budget the 7 dead sums gave, removed under D302), the gate's item a named local; left: the insert's converting constructor (inline in the ... |

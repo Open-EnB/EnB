@@ -7,11 +7,11 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 
 | Score | Meaning | Names | Of them in the old form |
 |---|---|---|---|
-| 5 | the client names it (a string, RTTI, an assert, `__FILE__`, the thunk order) | 3790 | 644 |
+| 5 | the client names it (a string, RTTI, an assert, `__FILE__`, the thunk order) | 3805 | 644 |
 | 4 | unused | 0 | 0 |
-| 3 | two models agree, and the name follows the conventions | 6134 | 0 |
-| 2 | one namer's description of what it is or does | 9627 | 3074 |
-| 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 17334 | 4720 |
+| 3 | two models agree, and the name follows the conventions | 6132 | 0 |
+| 2 | one namer's description of what it is or does | 9643 | 3074 |
+| 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 17332 | 4718 |
 
 ## For review (score 3 and below)
 
@@ -2723,12 +2723,12 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_6D8650` | `app/client/fontsys.cpp:450` | untagged neutral name |
 | 1 | `Unknown_6CD6F0` | `app/client/fontsys.cpp:490` | untagged neutral name |
 | 1 | `Unknown_6CCE60` | `app/client/fontsys.cpp:526` | untagged neutral name |
-| 1 | `Unknown464` | `app/client/fontsys.cpp:952` | untagged neutral name |
-| 1 | `Unknown_6D8780` | `app/client/fontsys.cpp:959` | untagged neutral name |
-| 1 | `Unknown_6D87D0` | `app/client/fontsys.cpp:966` | untagged neutral name |
-| 1 | `Unknown_6D88F0` | `app/client/fontsys.cpp:991` | untagged neutral name |
-| 1 | `Unknown_6D89C0` | `app/client/fontsys.cpp:1015` | untagged neutral name |
-| 1 | `Unknown_6D8A80` | `app/client/fontsys.cpp:1028` | untagged neutral name |
+| 1 | `Unknown464` | `app/client/fontsys.cpp:948` | untagged neutral name |
+| 1 | `Unknown_6D8780` | `app/client/fontsys.cpp:955` | untagged neutral name |
+| 1 | `Unknown_6D87D0` | `app/client/fontsys.cpp:962` | untagged neutral name |
+| 1 | `Unknown_6D88F0` | `app/client/fontsys.cpp:987` | untagged neutral name |
+| 1 | `Unknown_6D89C0` | `app/client/fontsys.cpp:1011` | untagged neutral name |
+| 1 | `Unknown_6D8A80` | `app/client/fontsys.cpp:1024` | untagged neutral name |
 | 1 | `fontsys.h` | `app/client/fontsys.h:11` | neutral, what it declares (D10) |
 | 1 | `FontStyleColorStruct` | `app/client/fontsys.h:25` | neutral (D10): 16 bytes, a colour r, g, b (0..1) and its alpha (0x6D5170, Update_Text, 0x6CA0C0); not a Vector4: its copy is the client's inline cost (0x63AC60 holds only with it, 2026-12-05) |
 | 1 | `Unknown_6D8B90Class` | `app/client/fontsys.h:45` | neutral (D10): 16 bytes, a 32 x 32 texture; counted in 0xBE67CC (FontSys +0x2D0 / +0x2E0) |
@@ -3868,11 +3868,11 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_700400` | `app/client/gutter_data.cpp:135` | untagged neutral name |
 | 1 | `Unknown_7283F0` | `app/client/gutter_data.cpp:135` | untagged neutral name |
 | 1 | `Unknown_6B3F50` | `app/client/gutter_data.cpp:382` | untagged neutral name |
-| 1 | `LoginUnknown18Class` | `app/client/gutter_data.cpp:447` | untagged neutral name |
-| 1 | `Unknown_18` | `app/client/gutter_data.cpp:451` | untagged neutral name |
-| 1 | `Unknown_42ECF0` | `app/client/gutter_data.cpp:465` | untagged neutral name |
-| 1 | `Unknown20` | `app/client/gutter_data.cpp:466` | untagged neutral name |
-| 1 | `Unknown_6D5B10` | `app/client/gutter_data.cpp:484` | untagged neutral name |
+| 1 | `LoginUnknown18Class` | `app/client/gutter_data.cpp:452` | untagged neutral name |
+| 1 | `Unknown_18` | `app/client/gutter_data.cpp:456` | untagged neutral name |
+| 1 | `Unknown_42ECF0` | `app/client/gutter_data.cpp:470` | untagged neutral name |
+| 1 | `Unknown20` | `app/client/gutter_data.cpp:471` | untagged neutral name |
+| 1 | `Unknown_6D5B10` | `app/client/gutter_data.cpp:482` | untagged neutral name |
 | 1 | `Set_Sort_Group` | `app/client/gutter_data.h:38` | what it does; the first is never read |
 | 1 | `unused` | `app/client/gutter_data.h:38` | what it does; the first is never read |
 | 1 | `group` | `app/client/gutter_data.h:38` | what it does; the first is never read |
@@ -4123,7 +4123,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `slot` | `app/client/inv_render.cpp:124` | neutral: parameter of Unknown_68C3E0 |
 | 1 | `visitor` | `app/client/inv_render.cpp:126` | neutral |
 | 1 | `info` | `app/client/inv_render.cpp:127` | neutral |
-| 1 | `Unknown_68EAE0` | `app/client/inv_render.cpp:142` | untagged neutral name |
 | 1 | `Unknown_Refresh` | `app/client/inv_render.cpp:143` | neutral: neutral (D10) |
 | 1 | `Unknown_68EB10` | `app/client/inv_render.cpp:143` | untagged neutral name |
 | 1 | `Unknown68C5A0Class::Unknown_04` | `app/client/inv_render.cpp:172` | neutral |
@@ -4212,9 +4211,8 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `value` | `app/client/inv_render.h:42` | neutral: parameter of Set_Level |
 | 1 | `slot` | `app/client/inv_render.h:43` | neutral |
 | 1 | `Unknown_68D7E0` | `app/client/inv_render.h:43` | untagged neutral name |
-| 1 | `on` | `app/client/inv_render.h:44` | neutral |
-| 1 | `robj` | `app/client/inv_render.h:44` | neutral |
-| 1 | `Unknown_68EAE0` | `app/client/inv_render.h:44` | untagged neutral name |
+| 1 | `on` | `app/client/inv_render.h:44` | neutral: parameter of Set_Indicator |
+| 1 | `robj` | `app/client/inv_render.h:44` | neutral: parameter of Set_Indicator |
 | 1 | `Unknown_68EB10` | `app/client/inv_render.h:45` | neutral: neutral (D10) |
 | 1 | `Unknown34` | `app/client/inv_render.h:49` | untagged neutral name |
 | 1 | `Unknown54` | `app/client/inv_render.h:53` | untagged neutral name |
@@ -4247,6 +4245,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `suffix` | `app/client/inv_trade_render.cpp:150` | neutral |
 | 1 | `Unknown_6902E0` | `app/client/inv_trade_render.cpp:150` | untagged neutral name |
 | 1 | `name` | `app/client/inv_trade_render.cpp:153` | neutral |
+| 1 | `Unknown_6A90A0` | `app/client/inv_trade_render.h:25` | untagged neutral name |
 | 1 | `Unknown_24` | `app/client/inv_trade_render.h:27` | untagged neutral name |
 | 1 | `robj` | `app/client/inv_trade_render.h:30` | neutral |
 | 1 | `index` | `app/client/inv_trade_render.h:30` | neutral |
@@ -4600,7 +4599,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown54` | `app/client/mainview.cpp:452` | untagged neutral name |
 | 1 | `Unknown_50CE00` | `app/client/mainview.cpp:455` | untagged neutral name |
 | 1 | `Unknown_50CF70` | `app/client/mainview.cpp:474` | untagged neutral name |
-| 1 | `Unknown_50D060_Helper` | `app/client/mainview.cpp:487` | untagged neutral name |
 | 1 | `Unknown05` | `app/client/mainview.cpp:576` | untagged neutral name |
 | 1 | `Unknown_750260` | `app/client/mainview.cpp:577` | untagged neutral name |
 | 1 | `Unknown_510440` | `app/client/mainview.cpp:578` | untagged neutral name |
@@ -9427,7 +9425,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_81B610` | `app/client/ui_guild.h:42` | untagged neutral name |
 | 1 | `on` | `app/client/ui_guild.h:43` | neutral: parameter of rights |
 | 1 | `ranks` | `app/client/ui_guild.h:44` | neutral: parameter of lines |
-| 1 | `rank` | `app/client/ui_guild.h:45` | neutral: parameter of Find_Rank_Number |
+| 1 | `rank` | `app/client/ui_guild.h:45` | neutral: parameter of slot |
 | 1 | `Unknown_81CB90` | `app/client/ui_guild.h:49` | neutral |
 | 1 | `line` | `app/client/ui_guild.h:50` | neutral: parameter of Request_All_Contributions |
 | 1 | `name` | `app/client/ui_guild.h:50` | neutral: parameter of Request_All_Contributions |
@@ -18499,6 +18497,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `motion` | `app/client/extrap.cpp:778` | builder: Current as the ship's state |
 | 2 | `motion` | `app/client/extrap.cpp:808` | builder: Current as the ship's state |
 | 2 | `imparted` | `app/client/extrap.cpp:846` | what it holds |
+| 2 | `dt` | `app/client/extrap.cpp:1671` | builder: the time since the packet's TimeStamp |
 | 2 | `Negate_Float` | `app/client/extrap.cpp:1859` | 0x7140E0's fchs right after the speed's fld (an inline layer; -x schedules it after the leas) |
 | 2 | `transform` | `app/client/extrap.cpp:1941` | builder: the leader's transform |
 | 2 | `move` | `app/client/extrap.cpp:1962` | builder: the leader's velocity |
@@ -18673,8 +18672,11 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `Time` | `app/client/fontdatabase.h:206` | the ini key |
 | 2 | `c` | `app/client/fontmanager.cpp:198` | builder: the style's current colour, read back through a pointer |
 | 2 | `c` | `app/client/fontmanager.cpp:198` | builder: parameter of c |
+| 2 | `it` | `app/client/fontmanager.cpp:380` | builder |
 | 2 | `FontManagerClass::Peek_Font` | `app/client/fontmanager.cpp:489` | builder: Find's body inline; object the render object the fonts are keyed by |
 | 2 | `object` | `app/client/fontmanager.cpp:489` | builder: parameter of FontManagerClass::Peek_Font |
+| 2 | `it` | `app/client/fontmanager.cpp:491` | builder |
+| 2 | `it` | `app/client/fontmanager.cpp:570` | builder |
 | 2 | `fontmanager.h` | `app/client/fontmanager.h:17` | d24: header name assumed from the client's fontmanager.cpp |
 | 2 | `ManagedFontClass` | `app/client/fontmanager.h:34` | what the manager holds per id (0x24 bytes; its +4 is the id) |
 | 2 | `object` | `app/client/fontmanager.h:38` | the render object Create_Wrapped_Styles gets |
@@ -18733,6 +18735,10 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `second` | `app/client/fontsys.cpp:432` | builder |
 | 2 | `second` | `app/client/fontsys.cpp:432` | builder: parameter of second |
 | 2 | `size2` | `app/client/fontsys.cpp:679` | builder: the underline cell's size |
+| 2 | `translation` | `app/client/fontsys.cpp:923` | builder: the text's place, scaled up by +0x4DC / +0x4E0 |
+| 2 | `translation` | `app/client/fontsys.cpp:923` | builder: parameter of translation |
+| 2 | `pixel` | `app/client/fontsys.cpp:928` | builder: the place in screen pixels, snapped to a pixel's centre and scaled back (defined after sx: the client's fld X; fmul sx at 0x6D8415) |
+| 2 | `pixel` | `app/client/fontsys.cpp:928` | builder: parameter of pixel |
 | 2 | `Alpha` | `app/client/fontsys.h:28` | what it holds; was Unknown0C |
 | 2 | `frame` | `app/client/fontsys.h:32` | what it does |
 | 2 | `Approach` | `app/client/fontsys.h:33` | builder: what it does |
@@ -19110,6 +19116,11 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `Enable` | `app/client/gd_uisld.h:34` | d24: override of the NAME 5 virtual |
 | 2 | `Pull` | `app/client/gd_uisld.h:45` | the sub-object's name |
 | 2 | `PullTransform` | `app/client/gd_uisld.h:48` | as Pull |
+| 2 | `Pick_Justify` | `app/client/gutter_data.cpp:401` | builder: a label side with hysteresis (stays low up to 0.6, moves to high past 0.4); 0x7B63C0 has the test three times |
+| 2 | `old_justify` | `app/client/gutter_data.cpp:401` | builder: a label side with hysteresis (stays low up to 0.6, moves to high past 0.4); 0x7B63C0 has the test three times |
+| 2 | `pos` | `app/client/gutter_data.cpp:401` | builder: a label side with hysteresis (stays low up to 0.6, moves to high past 0.4); 0x7B63C0 has the test three times |
+| 2 | `low` | `app/client/gutter_data.cpp:401` | builder: a label side with hysteresis (stays low up to 0.6, moves to high past 0.4); 0x7B63C0 has the test three times |
+| 2 | `high` | `app/client/gutter_data.cpp:401` | builder: a label side with hysteresis (stays low up to 0.6, moves to high past 0.4); 0x7B63C0 has the test three times |
 | 2 | `gutter_data.h` | `app/client/gutter_data.h:16` | d24: header name assumed from the client's gutter_data.cpp |
 | 2 | `Remove_From_Scene` | `app/client/gutter_data.h:34` | what it does |
 | 2 | `Get_Render_Obj` | `app/client/gutter_data.h:35` | what it returns |
@@ -19569,6 +19580,8 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `ui` | `app/client/local_interface_sort.h:51` | builder: parameter of InterfaceSortScopeClass |
 | 2 | `InterfaceSortScopeClass` | `app/client/local_interface_sort.h:52` | builder: LocalInterfaceSort's |
 | 2 | `ui` | `app/client/local_interface_sort.h:52` | builder: parameter of InterfaceSortScopeClass |
+| 2 | `Uses_Space_Backdrop` | `app/client/mainview.cpp:487` | builder; was Unknown_50D060_Helper: what it tests (space mode, or planet mode with the swapped backdrop) |
+| 2 | `client` | `app/client/mainview.cpp:487` | builder: parameter of Uses_Space_Backdrop |
 | 2 | `sclient` | `app/client/mainview.cpp:552` | builder: the space client (As_Space_Client) |
 | 2 | `client` | `app/client/mainview.cpp:897` | builder: parameter of Get_Server_Time |
 | 2 | `client` | `app/client/mainview.cpp:898` | builder: parameter of Unknown_Time |
@@ -24179,6 +24192,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `len` | `app/packets/pkjoblist.cpp:97` | builder: parameter of JobListPacketClass::Get_Debug_String |
 | 2 | `buffer` | `app/packets/pkjoblist.cpp:183` | builder: parameter of JobDescriptionPacketClass::Get_Debug_String |
 | 2 | `len` | `app/packets/pkjoblist.cpp:183` | builder: parameter of JobDescriptionPacketClass::Get_Debug_String |
+| 2 | `job_id` | `app/packets/pkjoblist.cpp:188` | builder: parameter of JobDeletePacketClass::JobDeletePacketClass |
 | 2 | `buffer` | `app/packets/pkjoblist.cpp:209` | builder: parameter of JobDeletePacketClass::Get_Debug_String |
 | 2 | `len` | `app/packets/pkjoblist.cpp:209` | builder: parameter of JobDeletePacketClass::Get_Debug_String |
 | 2 | `buffer` | `app/packets/pkjoblist.cpp:239` | builder: parameter of JobAcceptReplyPacketClass::Get_Debug_String |
@@ -28229,8 +28243,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 3 | `IsPressed` | `app/client/gd_uisld.h:51` | agree qwen+sonnet; was Unknown0A9 |
 | 3 | `TrackLength` | `app/client/gd_uisld.h:55` | agree qwen+sonnet; was Length: what 0x6755E0 computes |
 | 3 | `ClickIndicator` | `app/client/gutter_data.h:48` | agree qwen+sonnet; was Indicator: what it holds |
-| 3 | `Remove_Labels` | `app/client/gutter_data.h:53` | agree qwen+sonnet; was Remove_Labels_From_Scene: what it does |
-| 3 | `Update_Labels` | `app/client/gutter_data.h:54` | agree qwen+sonnet: what it does |
+| 3 | `Update_Labels` | `app/client/gutter_data.h:53` | agree qwen+sonnet: what it does |
 | 3 | `GutterRadarClass` | `app/client/gutter_radar.h:29` | agree qwen+sonnet: (2 d24) / class-from-file (D24) for gutter_radar.cpp |
 | 3 | `GutterRadarClass` | `app/client/gutter_radar.h:32` | agree qwen+sonnet: what it stores |
 | 3 | `Scene` | `app/client/gutter_radar.h:44` | agree qwen+sonnet: what it holds |
@@ -28643,7 +28656,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 3 | `BridgeNear` | `app/client/mainview.cpp:79` | agree qwen+sonnet: neutral (D10): the bridge scene's clip planes (0xAECF48 / 0xAECF44) |
 | 3 | `BackdropNear` | `app/client/mainview.cpp:412` | agree qwen+sonnet; was Unknown114Near: neutral (D10): the +0x114 scene's (0xAECF40 / 0xAECF3C) |
 | 3 | `BackdropFar` | `app/client/mainview.cpp:413` | agree qwen+sonnet; was Unknown114Far: neutral (D10) |
-| 3 | `client` | `app/client/mainview.cpp:487` | agree qwen+sonnet; was c: neutral (D10) |
 | 3 | `Get_Server_Time` | `app/client/mainview.cpp:897` | agree qwen+sonnet; was Unknown_Server_Time: neutral (D10) |
 | 3 | `view` | `app/client/mainview.cpp:1047` | agree qwen+sonnet |
 | 3 | `view` | `app/client/mainview.cpp:1231` | agree qwen+sonnet |
@@ -29098,7 +29110,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 3 | `has_skin_material` | `app/client/shiputils.cpp:1009` | agree qwen+sonnet; was skin_material_present: as primary_material_present, '~SK' |
 | 3 | `Set_Engine_Glow` | `app/client/shiputils.h:34` | agree qwen+sonnet: what it does with them |
 | 3 | `Update` | `app/client/shortcut_range_gauge.h:22` | agree qwen+sonnet; was Unknown_6A4020: neutral (D10) |
-| 3 | `Stop_Sound` | `app/client/shortcut_range_gauge.h:24` | agree qwen+sonnet; was Unknown_6A4500: neutral (D10) |
+| 3 | `stopped` | `app/client/shortcut_range_gauge.h:24` | agree qwen+sonnet; was Unknown_6A4500: neutral (D10) |
 | 3 | `Frame` | `app/client/shortcut_range_gauge.h:28` | agree qwen+sonnet: what Unknown04 gets |
 | 3 | `Angle` | `app/client/shortcut_range_gauge.h:29` | agree qwen+sonnet: what it holds |
 | 3 | `Sound` | `app/client/shortcut_range_gauge.h:30` | agree qwen+sonnet: what it holds |
@@ -33132,8 +33144,9 @@ The thunk order: retail's decorated name hashes into its slot of LINK's thunk ta
 | thunk confirmed | 1800 |
 | thunk confirmed agree qwen+sonnet | 1 |
 | thunk confirmed builder | 3 |
-| thunk probable | 465 |
+| thunk probable | 468 |
 | thunk probable (ClientClass 0x728300 hits too) | 1 |
+| thunk probable (sigpass 2026-12-05) | 12 |
 | thunk probable (slot 0x40EE67, bucket 8133, 5 candidates tried) | 1 |
 | thunk probable agree qwen+sonnet | 9 |
 
@@ -33321,7 +33334,6 @@ The thunk order: retail's decorated name hashes into its slot of LINK's thunk ta
 | probable | `Enable_Buttons` | `app/client/ui_shard.h:34` |
 | probable | `Fill_Country_Combo` | `app/client/ui_registration.h:204` |
 | probable | `Fill_Year_Combo` | `app/client/ui_registration.h:205` |
-| probable | `Find_Rank_Number` | `app/client/ui_guild.h:45` |
 | probable | `Find_Static_Sort_List` | `app/client/intrface.h:93` |
 | probable | `Flash_Max_Arrow` | `app/client/gd_slider.h:43` |
 | probable | `Flash_Min_Arrow` | `app/client/gd_slider.h:42` |
@@ -33437,6 +33449,7 @@ The thunk order: retail's decorated name hashes into its slot of LINK's thunk ta
 | probable | `ItemTimerGauge` | `app/client/item_timer_gauge.h:22` |
 | probable | `ItemTimerGauge` | `app/client/item_timer_gauge.h:26` |
 | probable | `ItemTimerGauge::~ItemTimerGauge` | `app/client/item_timer_gauge.cpp:82` |
+| probable | `JobDeletePacketClass::JobDeletePacketClass` | `app/packets/pkjoblist.cpp:188` |
 | probable | `Load_Default_Palette` | `app/client/deffont.h:29` |
 | probable | `LoginPacketClass` | `app/packets/pklogin.h:25` |
 | probable | `LoginPacketClass::LoginPacketClass` | `app/packets/pklogin.cpp:7` |
@@ -33555,6 +33568,7 @@ The thunk order: retail's decorated name hashes into its slot of LINK's thunk ta
 | probable | `Set_Has_Focus` | `app/client/fontsys.h:96` |
 | probable | `Set_Highlight` | `app/client/galaxy_map_robj.h:40` |
 | probable | `Set_Icon_Scale` | `app/client/gutter_data.h:43` |
+| probable | `Set_Indicator` | `app/client/inv_render.h:44` |
 | probable | `Set_Key_Repeat` | `app/input/input.h:86` |
 | probable | `Set_Key_Repeat` | `app/input/input.h:99` |
 | probable | `Set_Key_Repeat` | `app/input/w32kbd.h:31` |
@@ -33650,6 +33664,7 @@ The thunk order: retail's decorated name hashes into its slot of LINK's thunk ta
 | probable | `closed` | `app/client/ui_gm_view_missions.h:37` |
 | probable | `gadget` | `app/client/dynamic_window_move.cpp:34` |
 | probable | `in` | `app/audio/musicmanager.h:35` |
+| probable | `ini` | `app/client/inv_trade_render.h:25` |
 | probable | `list` | `app/client/ui_gm_edit_inv.h:38` |
 | probable | `list` | `app/client/ui_gm_view_missions.h:36` |
 | probable | `lit` | `app/client/ui_gm_edit_inv.h:34` |
@@ -33666,6 +33681,7 @@ The thunk order: retail's decorated name hashes into its slot of LINK's thunk ta
 | probable | `released` | `app/audio/musiclist.h:29` |
 | probable | `s` | `app/kernel/kernel.h:107` |
 | probable | `size` | `app/client/dynamic_window_toggle.h:51` |
+| probable | `slot` | `app/client/ui_guild.h:45` |
 | probable | `sorted` | `app/client/ui_radio_list.h:31` |
 | probable | `update` | `app/client/camctrl_tractor.h:20` |
 | probable | `x492200` | `app/shared/proj_man.h:133` |
@@ -33676,6 +33692,18 @@ The thunk order: retail's decorated name hashes into its slot of LINK's thunk ta
 | probable | `x6E0AC0` | `app/client/linebox.h:45` |
 | probable | `x7E7EF0` | `app/client/unknown_7e7e00.h:28` |
 | probable (ClientClass 0x728300 hits too) | `Is_Guilded` | `app/client/co.h:182` |
+| probable (sigpass 2026-12-05) | `BuffInterface` | `app/client/ui_buff.h:19` |
+| probable (sigpass 2026-12-05) | `CockpitInterface` | `app/client/ui_cpit.h:89` |
+| probable (sigpass 2026-12-05) | `DialogBoxInterface` | `app/client/sclient.h:167` |
+| probable (sigpass 2026-12-05) | `Get_Message` | `app/client/ui_petition_entry.h:40` |
+| probable (sigpass 2026-12-05) | `Get_Size` | `app/shared/chat_edit_stream.h:28` |
+| probable (sigpass 2026-12-05) | `Get_Size` | `app/shared/chat_edit_stream.h:48` |
+| probable (sigpass 2026-12-05) | `Load` | `app/shared/stars.h:52` |
+| probable (sigpass 2026-12-05) | `MeshInterfaceClass` | `app/client/ui_mesh_interface.h:25` |
+| probable (sigpass 2026-12-05) | `TreeMenuInterface` | `app/client/ui_treem.h:55` |
+| probable (sigpass 2026-12-05) | `UIAnalyzeClass` | `app/client/ui_analyze.h:29` |
+| probable (sigpass 2026-12-05) | `slot` | `app/client/ui_guild.h:45` |
+| probable (sigpass 2026-12-05) | `stopped` | `app/client/shortcut_range_gauge.h:24` |
 | probable (slot 0x40EE67, bucket 8133, 5 candidates tried) | `Switch_Font` | `app/client/fontsys.h:113` |
 | probable agree qwen+sonnet | `AdditionalIterations` | `app/client/ui_refinery.h:35` |
 | probable agree qwen+sonnet | `CheckGadgetClass` | `app/client/unknown_7e7e00.h:26` |
