@@ -1128,6 +1128,17 @@ void MainViewClass::Update(CameraClass *camera, bool under)
 
 
 
+// 0x5103F0 / 0x510420: the profile display's child and parent commands (out of address order, after 0x510440)
+void MainViewClass::Unknown_5103F0(int index)
+{
+	if (index > -1) ProfileIterator->Enter_Child(index);
+}
+
+void MainViewClass::Profile_Enter_Parent()
+{
+	ProfileIterator->Enter_Parent();
+}
+
 // 0xBFAE3C is WW3D::SyncTime (WW3D::Sync 0x918200 writes it): read inline through WW3D::Get_Sync_Time (ww3d.h above)
 // Renegade's console.cpp profile display (Commando, CConsoleClass's profile text), as
 // the client has it: SpaceClientClass's Unknown14EC == 3 shows it, every 250 ms rebuilt from the profile iterator (+0x1E8)
@@ -1204,17 +1215,6 @@ void MainViewClass::Unknown_510440()
 			profile_string += working_string;
 		}
 	}
-}
-
-// 0x5103F0 / 0x510420: the profile display's child and parent commands (out of address order, after 0x510440)
-void MainViewClass::Unknown_5103F0(int index)
-{
-	if (index > -1) ProfileIterator->Enter_Child(index);
-}
-
-void MainViewClass::Profile_Enter_Parent()
-{
-	ProfileIterator->Enter_Parent();
 }
 
 
