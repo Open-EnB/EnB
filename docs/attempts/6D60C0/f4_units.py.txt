@@ -1,0 +1,80 @@
+HYPOTHESIS = "F4 a1: 0x6D60C0 lever (1): the class's own inline accessor Is_Shown() for the SoundEnabled reads (unit count / position around the two Play copies), RenderObjClass::Set_Hidden for the bit stores"
+FILE = 'app/client/fontsys.cpp'
+SYMBOL = 'FontSys::Unknown_6D60C0'
+ADDRESS = 0x6D60C0
+A = "\t\tif (SoundEnabled) {\n\t\t\tRenderObjClass::Set_Hidden(false);"
+B = "\t\tif (Unknown440 == 0 && SoundEnabled) {\n\t\t\tTheFontSoundManager->Play(Info.SoundOn);"
+C = "\tif (Unknown440 == 0 && time == 0 && SoundEnabled) {"
+H1 = "\t\tRenderObjClass::Bits &= ~IS_NOT_HIDDEN;"
+A2 = A.replace('SoundEnabled', 'Is_Shown()')
+B2 = B.replace('SoundEnabled', 'Is_Shown()')
+C2 = C.replace('SoundEnabled', 'Is_Shown()')
+FORMS = {}
+for m in range(1, 8):
+    f = []
+    if m & 1: f.append((A, A2))
+    if m & 2: f.append((B, B2))
+    if m & 4: f.append((C, C2))
+    FORMS['acc%d' % m] = f
+    FORMS['acc%d_bits' % m] = f + [("\t\t\tRenderObjClass::Set_Hidden(false);", "\t\t\tRenderObjClass::Bits |= IS_NOT_HIDDEN;")]
+    FORMS['acc%d_hid' % m] = f + [(H1, "\t\tRenderObjClass::Set_Hidden(true);")]
+HYPOTHESIS = "F4 a2: 0x6D60C0 lever (1): the hide / show through the class's own Unknown_6D5EF0(onoff) (defined above, 0x6D5EF0: Set_Hidden only while SoundEnabled or hiding) x Is_Shown() at the Play tests"
+FILE = 'app/client/fontsys.cpp'
+SYMBOL = 'FontSys::Unknown_6D60C0'
+ADDRESS = 0x6D60C0
+A = "\t\tif (SoundEnabled) {\n\t\t\tRenderObjClass::Set_Hidden(false);\n\t\t}\n"
+B = "\t\tif (Unknown440 == 0 && SoundEnabled) {\n\t\t\tTheFontSoundManager->Play(Info.SoundOn);"
+C = "\tif (Unknown440 == 0 && time == 0 && SoundEnabled) {"
+H1 = "\t\tRenderObjClass::Bits &= ~IS_NOT_HIDDEN;"
+HEAD = {'b': None, 'h': "\t\tRenderObjClass::Set_Hidden(true);", 'u': "\t\tUnknown_6D5EF0(true);", 'v': "\t\tSet_Hidden(true);"}
+BLOCK = {'s': None, 'u': "\t\tUnknown_6D5EF0(false);\n\n\n", 'a': "\t\tif (Is_Shown()) {\n\t\t\tRenderObjClass::Set_Hidden(false);\n\t\t}\n", 'b': "\t\tif (SoundEnabled) {\n\t\t\tRenderObjClass::Bits |= IS_NOT_HIDDEN;\n\t\t}\n"}
+FORMS = {}
+for hk, hv in HEAD.items():
+    for bk, bv in BLOCK.items():
+        for m in range(4):
+            f = []
+            if hv: f.append((H1, hv))
+            if bv: f.append((A, bv))
+            if m & 1: f.append((B, B.replace('SoundEnabled', 'Is_Shown()')))
+            if m & 2: f.append((C, C.replace('SoundEnabled', 'Is_Shown()')))
+            if f: FORMS['%s%s%d' % (hk, bk, m)] = f
+HYPOTHESIS = "F4 a3 (diagnostic): 0x6D60C0 an accessor for +0x440 (read by galaxy_map_robj / ui_line_display / ui_starbase from outside) at the Play tests x the hide / show units x Is_Shown() at the last test"
+FILE = 'app/client/fontsys.cpp'
+SYMBOL = 'FontSys::Unknown_6D60C0'
+ADDRESS = 0x6D60C0
+F = FILE
+HDR = 'app/client/fontsys.h'
+TOP = open(FILE, encoding='utf-8').read().split('\n', 1)[0] + '\n'
+HA = "\tbool Is_Shown() { return(SoundEnabled); }"
+A = "\t\tif (SoundEnabled) {\n\t\t\tRenderObjClass::Set_Hidden(false);\n\t\t}\n"
+B = "\t\tif (Unknown440 == 0 && SoundEnabled) {\n\t\t\tTheFontSoundManager->Play(Info.SoundOn);"
+C = "\tif (Unknown440 == 0 && time == 0 && SoundEnabled) {"
+H1 = "\t\tRenderObjClass::Bits &= ~IS_NOT_HIDDEN;"
+HEAD = {'b': None, 'h': "\t\tRenderObjClass::Set_Hidden(true);", 'u': "\t\tUnknown_6D5EF0(true);"}
+BLOCK = {'s': None, 'u': "\t\tUnknown_6D5EF0(false);\n\n\n"}
+FORMS = {}
+for hk, bk in (('b', 's'), ('h', 's'), ('h', 'u'), ('u', 'u')):
+    hv = HEAD[hk]
+    bv = BLOCK[bk]
+    for c in (0, 1):
+        for g in (1, 2, 3):
+            f = [(HDR, HA, "\tint Get_State() { return(Unknown440); } " + HA[1:]), (F, TOP, '#include "fontsys.h"\n')]
+            if hv:
+                f.append((F, H1, hv))
+            if bv:
+                f.append((F, A, bv))
+            b2 = B
+            c2 = C
+            if c:
+                c2 = c2.replace('SoundEnabled', 'Is_Shown()')
+            if g & 1:
+                b2 = b2.replace('Unknown440', 'Get_State()')
+            if g & 2:
+                c2 = c2.replace('Unknown440', 'Get_State()')
+            if b2 != B:
+                f.append((F, B, b2))
+            if c2 != C:
+                f.append((F, C, c2))
+            FORMS['%s%s_c%d_g%d' % (hk, bk, c, g)] = f
+# control: the include moved alone
+FORMS['ctl_inc'] = [(F, TOP, '#include "fontsys.h"\n')]

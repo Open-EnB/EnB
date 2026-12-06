@@ -357,7 +357,7 @@ void FontSys::Unknown_6D5F40(ShaderClass &shader)
 
 // 0x6D60C0: the delay before the text shows (+0x26C ms, counted in +0x270); true while it lasts. Plays Info.SoundOn when it ends
 // (or at once without one) unless +0x440 says otherwise. The hidden bit is RenderObjClass's (+0x18; FontSys's Bits +0x2BC shadows it).
-// NOT EXACT: inline-budget (attempts.csv): the client's first Play copy calls Get_Length / Store_Length out of line, its second operator=
+// Exact with the hide / show through Unknown_6D5EF0 and the last test through Get_Effect_Phase() / Is_Shown() (the inline units that cut the two Play copies as the client's)
 bool FontSys::Unknown_6D60C0()
 {
 	if (Unknown274[6] == 0) {
@@ -370,26 +370,26 @@ bool FontSys::Unknown_6D60C0()
 	if (time < delay) {
 		Unknown274[0] = time;
 		time += frame;
-		RenderObjClass::Bits &= ~IS_NOT_HIDDEN;
+		Unknown_6D5EF0(true);
 		Unknown270 = time;
 		if (time < delay) {
 			return true;
 		}
 	}
 	if (delay > 0) {
-		if (SoundEnabled) {
-			RenderObjClass::Set_Hidden(false);
-		}
+		Unknown_6D5EF0(false);
+
+
 		Unknown270 = time - delay;
 		Unknown274[0] -= delay;
 		ShowDelay = 0;
 		Unknown274[1] = 0;
-		if (Unknown440 == 0 && SoundEnabled) {
+		if (Get_Effect_Phase() == 0 && Is_Shown()) {
 			TheFontSoundManager->Play(Info.SoundOn);
 		}
 		return false;
 	}
-	if (Unknown440 == 0 && time == 0 && SoundEnabled) {
+	if (Get_Effect_Phase() == 0 && time == 0 && Is_Shown()) {
 		TheFontSoundManager->Play(Info.SoundOn);
 	}
 	if (Unknown274[6] != 0) {

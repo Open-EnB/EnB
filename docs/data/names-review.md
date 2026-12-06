@@ -18620,7 +18620,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `Set_Complete` | `app/client/fontsys.h:86` | builder: what it sets |
 | 2 | `on` | `app/client/fontsys.h:86` | builder: parameter of Set_Complete |
 | 2 | `Clear_Revealed_Letters` | `app/client/fontsys.h:87` | builder: what it clears |
-| 2 | `Is_Shown` | `app/client/fontsys.h:88` | builder: what it tells |
+| 2 | `Get_Effect_Phase` | `app/client/fontsys.h:88` | builder: what it tells |
 | 2 | `Change_Text` | `app/client/fontsys.h:91` | builder: the client's label |
 | 2 | `vertical` | `app/client/fontsys.h:101` | 1 / 2 and 3 / 4 |
 | 2 | `horizontal` | `app/client/fontsys.h:101` | 1 / 2 and 3 / 4 |
