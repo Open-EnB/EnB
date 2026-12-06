@@ -1544,7 +1544,7 @@ Base copy: reconstructed. Headers: 724 from reconstructed.
 | File | From | In tree | Ambiguous | R | G | Z | Merged functions |
 |---|---|---|---|---|---|---|---|
 | shared/accel.cpp | reconstructed | 14 | 0 | - | - | - |  |
-| client/acticon.cpp | reconstructed | 40 | 0 | - | - | - |  |
+| client/acticon.cpp | reconstructed | 41 | 0 | - | - | - |  |
 | audio/ambientsoundmanager.cpp | reconstructed | 70 | 0 | - | - | - |  |
 | shared/attrib_dir.cpp | reconstructed | 147 | 0 | - | - | - |  |
 | shared/attrib_dir_collective.cpp | reconstructed | 125 | 0 | - | - | - |  |
@@ -1552,7 +1552,7 @@ Base copy: reconstructed. Headers: 724 from reconstructed.
 | client/avatar.cpp | reconstructed | 268 | 0 | - | - | - |  |
 | shared/avatar_desc.cpp | reconstructed | 86 | 0 | - | - | - |  |
 | client/avatar_file.cpp | reconstructed | 24 | 0 | - | - | - |  |
-| client/avatar_pip.cpp | reconstructed | 33 | 0 | - | - | - |  |
+| client/avatar_pip.cpp | reconstructed | 34 | 0 | - | - | - |  |
 | common/average.cpp | reconstructed | 0 | 0 | - | - | - |  |
 | client/backint.cpp | reconstructed | 32 | 0 | - | - | - |  |
 | wwudp/bandwidthaccounting.cpp | reconstructed | 33 | 0 | - | - | - |  |
@@ -1705,14 +1705,14 @@ Base copy: reconstructed. Headers: 724 from reconstructed.
 | shared/fp_tt.cpp | reconstructed | 7 | 0 | - | - | - |  |
 | client/frameint.cpp | reconstructed | 36 | 0 | - | - | - |  |
 | shared/g_assert.cpp | reconstructed | 12 | 0 | - | - | - |  |
-| client/gadget.cpp | reconstructed | 64 | 0 | - | - | - |  |
+| client/gadget.cpp | reconstructed | 65 | 0 | - | - | - |  |
 | client/gadget_collection_interface.cpp | reconstructed | 0 | 0 | - | - | - |  |
 | client/gadget_list_manager.cpp | reconstructed | 50 | 0 | - | - | - |  |
 | common/galaxy_map.cpp | reconstructed | 177 | 0 | - | - | - |  |
 | client/galaxy_map_client.cpp | reconstructed | 24 | 0 | - | - | - |  |
 | client/galaxy_map_focal_point.cpp | reconstructed | 13 | 0 | - | - | - |  |
 | client/galaxy_map_pip.cpp | reconstructed | 36 | 0 | - | - | - |  |
-| client/galaxy_map_render.cpp | reconstructed | 242 | 1 | - | - | - |  |
+| client/galaxy_map_render.cpp | reconstructed | 243 | 1 | - | - | - |  |
 | client/galaxy_map_robj.cpp | reconstructed | 141 | 0 | - | - | - |  |
 | common/game_action_validity.cpp | reconstructed | 28 | 0 | - | - | - |  |
 | client/gauge3d.cpp | reconstructed | 115 | 0 | - | - | - |  |
@@ -1732,7 +1732,7 @@ Base copy: reconstructed. Headers: 724 from reconstructed.
 | client/gd_scut_proxy.cpp | reconstructed | 41 | 0 | - | - | - |  |
 | client/gd_selct.cpp | reconstructed | 27 | 0 | - | - | - |  |
 | client/gd_ship_equip_pip.cpp | reconstructed | 25 | 0 | - | - | - |  |
-| client/gd_slider.cpp | reconstructed | 51 | 0 | - | - | - |  |
+| client/gd_slider.cpp | reconstructed | 52 | 0 | - | - | - |  |
 | client/gd_slot_data.cpp | reconstructed | 50 | 0 | - | - | - |  |
 | client/gd_starmap.cpp | reconstructed | 29 | 0 | - | - | - |  |
 | client/gd_text_editor.cpp | reconstructed | 89 | 0 | - | - | - |  |
@@ -1747,7 +1747,7 @@ Base copy: reconstructed. Headers: 724 from reconstructed.
 | client/gutter_data.cpp | reconstructed | 35 | 0 | - | - | - |  |
 | client/gutter_radar.cpp | reconstructed | 12 | 0 | - | - | - |  |
 | shared/heightfield.cpp | reconstructed | 27 | 0 | - | - | - |  |
-| client/html/htmlview.cpp | reconstructed | 44 | 0 | - | - | - |  |
+| client/html/htmlview.cpp | reconstructed | 45 | 0 | - | - | - |  |
 | client/icon.cpp | reconstructed | 5 | 0 | - | - | - |  |
 | client/html/image/image.cpp | reconstructed | 18 | 0 | - | - | - |  |
 | client/influence.cpp | reconstructed | 43 | 0 | - | - | - |  |
@@ -1804,7 +1804,7 @@ Base copy: reconstructed. Headers: 724 from reconstructed.
 | client/mainview.cpp | reconstructed | 132 | 0 | - | - | - |  |
 | client/manufacturing_category_ui_util.cpp | reconstructed | 13 | 0 | - | - | - |  |
 | common/manufacturing_defs.cpp | reconstructed | 32 | 0 | - | - | - |  |
-| client/map_pip.cpp | reconstructed | 23 | 0 | - | - | - |  |
+| client/map_pip.cpp | reconstructed | 24 | 0 | - | - | - |  |
 | client/mclient.cpp | reconstructed | 26 | 0 | - | - | - |  |
 | common/memconn.cpp | reconstructed | 41 | 0 | - | - | - |  |
 | client/meshsnd.cpp | reconstructed | 20 | 0 | - | - | - |  |
@@ -2061,7 +2061,7 @@ Base copy: reconstructed. Headers: 724 from reconstructed.
 | client/target_reticle.cpp | reconstructed | 21 | 0 | - | - | - |  |
 | client/targeting.cpp | reconstructed | 23 | 0 | - | - | - |  |
 | common/tcpconn.cpp | reconstructed | 68 | 0 | - | - | - |  |
-| client/textgadg.cpp | reconstructed | 48 | 0 | - | - | - |  |
+| client/textgadg.cpp | reconstructed | 49 | 0 | - | - | - |  |
 | client/time_mgr.cpp | reconstructed | 6 | 0 | - | - | - |  |
 | shared/time_string_format.cpp | reconstructed | 29 | 0 | - | - | - |  |
 | shared/timer_manager.cpp | reconstructed | 14 | 0 | - | - | - |  |
@@ -2077,21 +2077,21 @@ Base copy: reconstructed. Headers: 724 from reconstructed.
 | client/ui_attrb.cpp | reconstructed | 56 | 0 | - | - | - |  |
 | client/ui_attrb_skill_panel.cpp | reconstructed | 47 | 0 | - | - | - |  |
 | client/ui_attrb_skills.cpp | reconstructed | 68 | 0 | - | - | - |  |
-| client/ui_avatar_cust.cpp | reconstructed | 113 | 0 | - | - | - |  |
-| client/ui_avatar_dialog.cpp | reconstructed | 58 | 0 | - | - | - |  |
+| client/ui_avatar_cust.cpp | reconstructed | 114 | 0 | - | - | - |  |
+| client/ui_avatar_dialog.cpp | reconstructed | 59 | 0 | - | - | - |  |
 | client/ui_avatr.cpp | reconstructed | 93 | 0 | - | - | - |  |
 | client/ui_avsel.cpp | reconstructed | 65 | 0 | - | - | - |  |
 | client/ui_bio.cpp | reconstructed | 34 | 0 | - | - | - |  |
 | client/ui_buff.cpp | reconstructed | 56 | 0 | - | - | - |  |
-| client/ui_chat_panel.cpp | reconstructed | 145 | 0 | - | - | - |  |
+| client/ui_chat_panel.cpp | reconstructed | 146 | 0 | - | - | - |  |
 | client/ui_chat_panel_base.cpp | reconstructed | 59 | 0 | - | - | - |  |
 | client/ui_chat_window.cpp | reconstructed | 76 | 0 | - | - | - |  |
 | client/ui_chat_window_split.cpp | reconstructed | 51 | 0 | - | - | - |  |
 | client/ui_cinfo.cpp | reconstructed | 47 | 0 | - | - | - |  |
-| client/ui_class.cpp | reconstructed | 82 | 0 | - | - | - |  |
-| client/ui_combobox.cpp | reconstructed | 104 | 0 | - | - | - |  |
+| client/ui_class.cpp | reconstructed | 83 | 0 | - | - | - |  |
+| client/ui_combobox.cpp | reconstructed | 105 | 0 | - | - | - |  |
 | client/ui_commands.cpp | reconstructed | 64 | 0 | - | - | - |  |
-| client/ui_cpit.cpp | reconstructed | 135 | 0 | - | - | - |  |
+| client/ui_cpit.cpp | reconstructed | 136 | 0 | - | - | - |  |
 | client/ui_cpit_inv.cpp | reconstructed | 38 | 0 | - | - | - |  |
 | client/ui_debug_light.cpp | reconstructed | 44 | 0 | - | - | - |  |
 | client/ui_dynamicwindow.cpp | reconstructed | 70 | 0 | - | - | - |  |
@@ -2118,10 +2118,10 @@ Base copy: reconstructed. Headers: 724 from reconstructed.
 | client/ui_item_examination_property_router.cpp | reconstructed | 17 | 0 | - | - | - |  |
 | client/ui_item_examination_specials.cpp | reconstructed | 42 | 0 | - | - | - |  |
 | client/ui_item_examination_title.cpp | reconstructed | 28 | 0 | - | - | - |  |
-| client/ui_jobs.cpp | reconstructed | 95 | 0 | - | - | - |  |
+| client/ui_jobs.cpp | reconstructed | 96 | 0 | - | - | - |  |
 | client/ui_line_display.cpp | reconstructed | 115 | 0 | - | - | - |  |
 | client/ui_log.cpp | reconstructed | 62 | 1 | - | - | - |  |
-| client/ui_login.cpp | reconstructed | 68 | 0 | - | - | - |  |
+| client/ui_login.cpp | reconstructed | 69 | 0 | - | - | - |  |
 | client/ui_manu.cpp | reconstructed | 153 | 1 | - | - | - |  |
 | client/ui_manu_util.cpp | reconstructed | 12 | 0 | - | - | - |  |
 | client/ui_mesh.cpp | reconstructed | 109 | 0 | - | - | - |  |
@@ -2143,7 +2143,7 @@ Base copy: reconstructed. Headers: 724 from reconstructed.
 | client/ui_option_quit.cpp | reconstructed | 37 | 0 | - | - | - |  |
 | client/ui_option_slider.cpp | reconstructed | 41 | 0 | - | - | - |  |
 | client/ui_pda_cargo.cpp | reconstructed | 66 | 0 | - | - | - |  |
-| client/ui_pda_equip.cpp | reconstructed | 65 | 0 | - | - | - |  |
+| client/ui_pda_equip.cpp | reconstructed | 66 | 0 | - | - | - |  |
 | client/ui_petition.cpp | reconstructed | 42 | 0 | - | - | - |  |
 | client/ui_petition_avatar_pip.cpp | reconstructed | 39 | 0 | - | - | - |  |
 | client/ui_petition_entry.cpp | reconstructed | 48 | 1 | - | - | - |  |
@@ -2167,7 +2167,7 @@ Base copy: reconstructed. Headers: 724 from reconstructed.
 | client/ui_radio_join.cpp | reconstructed | 49 | 0 | - | - | - |  |
 | client/ui_radio_list.cpp | reconstructed | 70 | 0 | - | - | - |  |
 | client/ui_radio_main.cpp | reconstructed | 54 | 0 | - | - | - |  |
-| client/ui_refinery.cpp | reconstructed | 96 | 0 | - | - | - |  |
+| client/ui_refinery.cpp | reconstructed | 97 | 0 | - | - | - |  |
 | client/ui_registration.cpp | reconstructed | 316 | 0 | - | - | - |  |
 | client/ui_scan.cpp | reconstructed | 93 | 0 | - | - | - |  |
 | client/ui_scut.cpp | reconstructed | 91 | 0 | - | - | - |  |
@@ -2181,11 +2181,11 @@ Base copy: reconstructed. Headers: 724 from reconstructed.
 | client/ui_slot_data.cpp | reconstructed | 83 | 0 | - | - | - |  |
 | client/ui_slot_info.cpp | reconstructed | 37 | 0 | - | - | - |  |
 | client/ui_slot_scut.cpp | reconstructed | 43 | 0 | - | - | - |  |
-| client/ui_starbase.cpp | reconstructed | 181 | 0 | - | - | - |  |
+| client/ui_starbase.cpp | reconstructed | 182 | 0 | - | - | - |  |
 | client/ui_starbase_light.cpp | reconstructed | 54 | 0 | - | - | - |  |
 | client/ui_starmap.cpp | reconstructed | 62 | 0 | - | - | - |  |
 | client/ui_string_list.cpp | reconstructed | 45 | 0 | - | - | - |  |
-| client/ui_stringentry.cpp | reconstructed | 40 | 0 | - | - | - |  |
+| client/ui_stringentry.cpp | reconstructed | 41 | 0 | - | - | - |  |
 | client/ui_symbolchat.cpp | reconstructed | 48 | 0 | - | - | - |  |
 | client/ui_talkt.cpp | reconstructed | 93 | 0 | - | - | - |  |
 | client/ui_talkt_space.cpp | reconstructed | 34 | 0 | - | - | - |  |
@@ -2223,7 +2223,7 @@ Base copy: reconstructed. Headers: 724 from reconstructed.
 | shared/unknown_4fb810.cpp | reconstructed | 29 | 0 | - | - | - |  |
 | client/unknown_514cc0.cpp | reconstructed | 23 | 0 | - | - | - |  |
 | client/unknown_515640.cpp | reconstructed | 30 | 0 | - | - | - |  |
-| client/unknown_51c800.cpp | reconstructed | 7 | 0 | - | - | - |  |
+| client/unknown_51c800.cpp | reconstructed | 8 | 0 | - | - | - |  |
 | client/unknown_56e170.cpp | reconstructed | 54 | 0 | - | - | - |  |
 | client/unknown_585920.cpp | reconstructed | 23 | 0 | - | - | - |  |
 | client/unknown_58b680.cpp | reconstructed | 41 | 0 | - | - | - |  |
