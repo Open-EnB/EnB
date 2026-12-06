@@ -1798,26 +1798,26 @@ void ShipCustomizeInterface::Set_Page(int page)
 			Unknown_624B50(0x30, "ZOOM_OUT", NULL, 0, 0);
 			Unknown_624B50(0x31, "PAN", NULL, 0, 0);
 			Unknown_624B50(0x32, "TURN", NULL, 0, 0);
-			Unknown_6257A0(2); Gadgets.size(); Gadgets.size(); Gadgets.size(); Gadgets.size();	// device (D302): dead-read, holds 0x625A60; dead reads (D272): with case 3's three and the one at the end
+			Unknown_6257A0(2);
 			Unknown_627FA0();
-			{
-				int last = DecalLibrary->TextureArray.size() - 9;
-				int first = Unknown264;
-				if (first < 0) {
-					first = 0;
-				} else if (first > last) {
-					first = last;
-				}
-				Unknown260 = first;
-			}
+			Unknown260 = WWMath::Clamp_Int(Unknown264, 0, DecalLibrary->TextureArray.size() - 9);
+
+
+
+
+
+
+
+
+
 			Update_Decal_Textures();
 			Unknown_6277A0();
 			CharacterView->Stop_Speech();
-			if (TutorialManagerClass::TheTutorialManager->Is_Completed("ShipCreationDecal")) {
+			if (TutorialManagerClass::Get_Instance()->Is_Completed("ShipCreationDecal")) {
 				break;
 			}
 			CharacterView->Queue_Speech(std::string("1492_00_311se.mp3"));
-			TutorialManagerClass::TheTutorialManager->Set_Completed("ShipCreationDecal");
+			TutorialManagerClass::Get_Instance()->Set_Completed("ShipCreationDecal");
 			break;
 
 		case 3:
@@ -1837,13 +1837,13 @@ void ShipCustomizeInterface::Set_Page(int page)
 			Unknown_624B50(0x30, "ZOOM_OUT", NULL, 0, 0);
 			Unknown_624B50(0x31, "PAN", NULL, 0, 0);
 			Unknown_624B50(0x32, "TURN", NULL, 0, 0);
-			Unknown_6257A0(3); Gadgets.size(); Gadgets.size(); Gadgets.size();	// device (D302): dead-read, holds 0x625A60; dead reads (D272): with case 2's four and the one at the end, the client's mix (case 0's 0x6259C0 out of line, case 3's _Grow inline)
+			Unknown_6257A0(3);
 			NameGadget = new FontSysEditGadget(this, 0x19, "NAME_fa_ship04", CharacterView->Peek_Model(), TEXT_GADGET_FLAGS | Unknown_B08CB8, 0);
 			NameGadget->Unknown78 = 10.0f;
 			NameGadget->Unknown_28(Layer);
 			if (strlen(Desc.Ship_Name) != 0) {
 				FontSys *style = TheFontManager->Get_Style("NAME_fa_ship04", CharacterView->Peek_Model());
-				if (style != NULL && style->SoundEnabled) {
+				if (style != NULL && style->Is_Shown()) {
 					style->Set_Hidden(1);
 				}
 				NameGadget->Set_Text(Desc.Ship_Name, 0);
@@ -1851,11 +1851,11 @@ void ShipCustomizeInterface::Set_Page(int page)
 			Unknown64.Unknown_6870E0(NameGadget, 0x36, View, 1, 0);
 			Unknown_625440();
 			CharacterView->Stop_Speech();
-			if (TutorialManagerClass::TheTutorialManager->Is_Completed("ShipCreationName")) {
+			if (TutorialManagerClass::Get_Instance()->Is_Completed("ShipCreationName")) {
 				break;
 			}
 			CharacterView->Queue_Speech(std::string("1492_00_312se.mp3"));
-			TutorialManagerClass::TheTutorialManager->Set_Completed("ShipCreationName");
+			TutorialManagerClass::Get_Instance()->Set_Completed("ShipCreationName");
 			break;
 	}
 
@@ -1863,7 +1863,7 @@ void ShipCustomizeInterface::Set_Page(int page)
 
 	InterfaceMemberClass::Activate();
 	Activate();
-	TheDX8MeshRenderer.Invalidate(); Gadgets.size();	// device (D302): dead-read, holds 0x625A60; dead read (D272): with case 2's four and case 3's three (0x624D00's loop-test begin() out of line as the client's)
+	TheDX8MeshRenderer.Invalidate();
 }
 
 
