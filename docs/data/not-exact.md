@@ -7,7 +7,7 @@ comment. The function is the next signature after a comment at column 0, otherwi
 above the line (best effort: check the line). Regenerate with `python tools/re/notexact.py`;
 edit the comments in the code, not this file.
 
-156 entries in 89 files.
+154 entries in 89 files.
 
 | File:line | Function | Form | Comment |
 |---|---|---|---|
@@ -79,8 +79,6 @@ edit the comments in the code, not this file.
 | `app/client/ui_manu.cpp:135` | `ManufacturingInterface::~ManufacturingInterface` | marker | NOT EXACT 0x5AFCD0: register (the loop's two pointers in edi / ebp the other way round) |
 | `app/client/ui_manu.cpp:478` | `ManufacturingInterface::Update_Render` | marker | NOT EXACT: inline budget (in its inlined 0x5B3640 the client calls the first 'PreviousAttempts' set find 0x5B6DB0 out of line, ours that find's 0x5B70C0 with the set test inline; two register pairs before it) (0x5B1230) |
 | `app/client/ui_manu.cpp:545` | `ManufacturingInterface::Process_Input` | marker | NOT EXACT: inline budget (in its inlined 0x5B3640 the client calls the first 'PreviousAttempts' set find 0x5B6DB0 and the second site's 0x5B3580 out of line, ours inlines one level more at each; the inlined 0x5B1ED0 before it is the client's) (0x5B16C0) |
-| `app/client/ui_mfd.cpp:494` | `MFDInterface::Update_Line` | marker | NOT EXACT: 0x5BCE50, register only: ours keeps line in ebx for the whole function (one more saved register), the client caches it in esi and reloads it from its slot after each inline string op |
-| `app/client/ui_mfd.cpp:583` | `MFDInterface::Get_Value` | marker | NOT EXACT: 0x5BD540, order only: case 2's inlined Set_Turn_To schedules fmul before add eax, -180 (2 rows; the client adds first). The cases without code (7-9: Set_Level, Set_Prof, Set_Race; 14: Set_Rel_Vel) leave no bytes but move the nested inline cuts: 7-9 anywhere before case 6 and 14 after it give case 6 the client's first Set_Dir inline and its second out of line (Set_Same_Dir 0x5BDDF0 throu... |
 | `app/client/ui_mfd.cpp:983` | `TargetMFDInterface::Unknown_90` | marker | NOT EXACT: 0x5BECF0, the case block's first load of each line's Font comes before the 'lea' ([esi+0x128]) where the client loads it after the stores ([edi+0x40]); the duplicated default and the zero in ebx do match (attempts.csv) |
 | `app/client/ui_mfd_extended_context_harvestable.cpp:189` | `UIMFDExtendedContextHarvestableClass::Get_Line_Text` | marker | NOT EXACT: 0x5C0350: VC6 merges the five return("") tails; the client repeats each in place and keeps 0 in ebp 0x5C0350 |
 | `app/client/ui_petition_entry.cpp:44` | `PetitionEntryInterface::One_Time` | marker | NOT EXACT: register (the two FontSysEditGadget setters give the client's one load per call; left: the Entry_Field00 Create_Get's vtable / result registers, the FontSysEditGadget constructor's flags / model registers, the first Unknown_6870E0's view in eax (client edx); GV3) 0x5D4890 |
