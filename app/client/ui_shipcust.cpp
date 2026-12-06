@@ -1288,7 +1288,7 @@ void ShipCustomizeInterface::Unknown_624B50(int id, const char *name, const char
 {
 	RenderObjClass *sub = CharacterView->ViewRObjs[0]->Get_Sub_Object_By_Name(name);
 	Unknown_496AE0(sub, 0);
-	GadgetClass *button = new ButtonGadgetClass(sub, *Layer, 5, 3);
+	GadgetClass *button = new ButtonGadgetClass(sub, *Layer, GadgetClass::LEFTPRESS | GadgetClass::LEFTRELEASE, 3);	// NAME 2 builder
 	ShipCustGadgetStruct entry;
 	entry.Gadget = button;
 	entry.Name = name;

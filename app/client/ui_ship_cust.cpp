@@ -773,7 +773,7 @@ void StarbaseShipCustomizeInterface::Unknown_61ADA0(int id, const char *name, co
 {
 	RenderObjClass *sub = InterfaceMesh->Peek_Object()->Get_Sub_Object_By_Name(name);
 	Unknown_496AE0(sub, 0);
-	GadgetClass *button = new ButtonGadgetClass(sub, *Layer, 5, 3);
+	GadgetClass *button = new ButtonGadgetClass(sub, *Layer, GadgetClass::LEFTPRESS | GadgetClass::LEFTRELEASE, 3);	// NAME 2 builder
 	StarbaseShipCustGadgetStruct entry;
 	entry.Gadget = button;
 	entry.Name = name;

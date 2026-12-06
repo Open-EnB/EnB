@@ -109,7 +109,7 @@ void AvatarDialogInterface::One_Time()
 	for (int id = 1; id < 10; id++) {
 		RefCountPtr<RenderObjClass> robj = Create_Get(InterfaceMesh->Peek_Object()->Get_Sub_Object_By_Name(Unknown_B7AD28[id]));	// NAME 3 agree qwen+sonnet
 		Unknown_496AE0(robj.Peek(), 0);
-		Buttons[id] = new ButtonGadgetClass(robj.Peek(), Layer, 0x55, 3);
+		Buttons[id] = new ButtonGadgetClass(robj.Peek(), Layer, GadgetClass::LEFTPRESS | GadgetClass::LEFTRELEASE | GadgetClass::RIGHTPRESS | GadgetClass::RIGHTRELEASE, 3);
 		Unknown64.Unknown_6870E0(Buttons[id], id, View, 1, 0);
 		Unknown_5BB4F0(Buttons[id]);
 		if (Unknown_B7AD54[id - 1]) {
