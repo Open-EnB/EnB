@@ -11,7 +11,6 @@
 */
 
 
-
 #if defined(_MSC_VER)
 #pragma once
 #endif
@@ -20,6 +19,7 @@
 #define CONNECT_H
 #include "..\shared\g_assert.h"
 #include "circbuff.h"
+#include "network_ini.h"
 #include <vector>
 #include <list>
 class VirtualPacketClass;
@@ -205,5 +205,11 @@ ConnectionClass *Create_Connection(const char *server_type, bool connect);		// 0
 ConnectionClass *Create_Connection(const char *name, unsigned short port, bool encrypt, bool log, const char *server_type, bool connect);	// 0x821450  // NAME 3 agree qwen+sonnet: what it does
 ConnectionClass *Create_Connection(unsigned long ip, unsigned short port, bool encrypt, bool connect);	// 0x821400  // NAME 3 agree qwen+sonnet: what it does
 ConnectionManagerClass *Create_Connection_Manager(const char *server_type);	// 0x822F10: listening on network.ini's port, or the first free one from 3500  // NAME 2: what it does
+
+// This host (connect.cpp). External in the client: the first two are kept out of line there with no caller, and
+// Get_Local_IP, the first of them, inlines Get_Host_Name, which follows it: declared before both
+unsigned long Get_Local_IP();		// 0x821890: this host's address, asked once (host order)  // NAME 2 builder: what it does
+const char *Get_Host_Name();		// 0x821900: this host's name, asked once  // NAME 3 agree qwen+sonnet: what it does
+bool Is_Local(const char *name);	// 0x821930: whether name is this host: its address, its name, localhost or 127.0.0.1  // NAME 2 builder [name 2]: what it does
 
 #endif

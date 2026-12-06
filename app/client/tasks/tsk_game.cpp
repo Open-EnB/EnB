@@ -8,7 +8,7 @@
 #include "tsk_login.h"
 #include "..\sclient.h"
 #include "..\..\common\connect.h"
-#include "..\..\common\network_ini.h"
+
 #include "..\..\packets\pk.h"
 #include "..\..\shared\g_assert.h"
 #include "..\..\..\wwlib\argv.h"
