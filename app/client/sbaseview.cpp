@@ -13,6 +13,7 @@
 #include "..\audio\soundlib.h"
 #include "..\..\ww3d2\camera.h"
 #include "fontdatabase.h"
+#include "sbaseview.h"	// after fastallocator.h, before texture.h: in another order 0x6A1180 calls a difference's right operand first (B30)
 #include "ui_group.h"
 #include "fontmanager.h"	// (after sclient.h: the client emits RefCountPtr<CameraClass>'s release 0x6A2530 before RefCountPtr<FontSys>'s 0x6A2570)
 #include "local_interface_sort.h"
@@ -36,11 +37,10 @@
 #include "unknown_761c80.h"	// LightSceneClass
 #include "ui_refinery.h"	// RefineryInterface (+0x184, 0x69F8F0)
 #include "ui_analyze.h"	// UIAnalyzeClass (+0x188, 0x69F8F0: the dismantling window)
-
 #include "sbase_info.h"	// StarbaseInfoClass (+0x1B4; LOUNGE_NPC 0x6A0FD0, 0x6A2120)
 #include "ui_avatar_cust.h"	// AvatarUI (+0x19C, 0x69F8F0)
 #include "render2d.h"	// SClient's Text (0x6A1180)
-#include "sbaseview.h"	// after fastallocator.h, before texture.h: in another order 0x6A1180 calls a difference's right operand first (B30)
+#include "sclient.h"
 #include "dx8vertexbuffer.h"	// the VB totals (0x6A1180)
 #include "dx8indexbuffer.h"	// the IB totals (0x6A1180)
 #include "wwstring.h"

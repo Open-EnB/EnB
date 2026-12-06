@@ -10,7 +10,7 @@
 #ifndef SBASEVIEW_H  // NAME 1 [sbaseview]: provisional, the view's file (sbaseview.cpp, D24)
 #define SBASEVIEW_H
 
-#include "sclient.h"
+#include "sclient_views.h"
 #include "ui_line_display.h"
 #include "ref_ptr.h"
 #include "vector3.h"

@@ -4,7 +4,7 @@
 #ifndef UI_SCUT_H  // NAME 1 [ui_scut.h]: provisional header name for ui_scut.cpp
 #define UI_SCUT_H
 
-#include "sclient.h"
+#include "sclient_views.h"
 #include "..\shared\observer.h"
 class GadgetClass;			// gadget.cpp's
 class RenderObjClass;

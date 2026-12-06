@@ -4,7 +4,7 @@
 #ifndef UI_JOBS_H  // NAME 1 [ui_jobs.h]: provisional header name for ui_jobs.cpp
 #define UI_JOBS_H
 
-#include "sclient.h"
+#include "sclient_views.h"
 #include "ui_inv.h"		// UIInvRobjStripClass, the strips of slots
 #include "..\..\wwlib\ref_ptr.h"
 #include <string>

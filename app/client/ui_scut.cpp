@@ -4,6 +4,7 @@
 #include <algorithm>
 #include <vector>
 #include "ui_scut.h"
+#include "sclient.h"	// SpaceClientClass (the header above has the views only)
 #include "client.h"
 #include "..\audio\soundlib.h"
 #include "rendobj.h"
@@ -13,7 +14,6 @@
 #include "matrix3d.h"
 #include "..\shared\auth_product.h"
 #include "fontmanager.h"	// FontManagerClass (0xBE67C4; Add 0x6D1D80) over fontdatabase.h's FontStringFilesClass (0xBE67BC)
-
 
 
 

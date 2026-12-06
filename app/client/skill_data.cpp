@@ -1,6 +1,7 @@
 // Earth & Beyond client (reconstruction): app\client\skill_data.cpp, a slot's data for a skill
 // (the client's file per its asserts, 'e:\build\beta\G\app\Client\skill_data.cpp' at 0xB91300). Notes at the end.
 #include "skill_data.h"
+#include "sclient.h"	// SpaceClientClass (the header above has the views only)
 #include "..\shared\auxdata\aux_skill.h"
 #include "..\shared\auth_product.h"
 #include "skillnam.h"	// SkillNamesDatabase
@@ -9,7 +10,6 @@
 // (the set-field find by an AuxDataName: auxdata.h's Find_Valid; BD3, was this file's copy Unknown_Find_Valid)
 // (+0x10BC of the client: the time, ClientClass::CurrentTime in client.h; skill_render.cpp reads it the same way)
 // (a line in place of the removed local declaration UnknownClientTime, 2026-12-02: the asserts below keep the client's __LINE__ values)
-
 // 0x6A45D0
 SkillDataClass::SkillDataClass(SpaceClientClass *client) :
 	SlotDataClass(client),

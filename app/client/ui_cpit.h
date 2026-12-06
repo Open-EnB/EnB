@@ -5,7 +5,7 @@
 #define UI_CPIT_H
 
 #include <list>
-#include "sclient.h"
+#include "sclient_views.h"
 
 class SpaceClientClass;
 class ClientObjectClass;

@@ -4,7 +4,7 @@
 #ifndef UI_WEB_H  // NAME 2 builder [ui_web.h]; was unknown_65a020.h: by convention from its class WebInterface (thunk order) and its place in retail's object order (between ui_verb and uiview)
 #define UI_WEB_H
 
-#include "sclient.h"
+#include "sclient_views.h"
 
 class ButtonGadgetClass;		// gd_uimesh.h's buttons (+0xAC)
 
