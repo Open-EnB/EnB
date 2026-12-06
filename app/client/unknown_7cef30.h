@@ -7,7 +7,7 @@
 #include <vector>
 
 class SubsRequestClass;
-class RegistrationCallbackClass;
+#include "registration_callback.h"	// RegistrationCallbackClass (the download object 0x7E1E40 includes it alone)
 
 class Sub14CClass {  // NAME 1 [Sub14CClass]: vtable 0xAF7130 (0x5F03B0, _purecall, the shared 0x5F0170 / 0x5F0280 / 0x5F02A0)
 public:
@@ -30,8 +30,6 @@ public:
 	virtual std::string Get_Root_Element() = 0;  // NAME 3 agree qwen+sonnet; was Slot16: slot 0x40, the reply's root element (0x7D1AC0: "" when there is none; 0x7E15B0)
 };
 
-#include "registration_callback.h"	// RegistrationCallbackClass (the download object 0x7E1E40 includes it alone)
-
 // What the reply reader 0x7D1AC0 returns (0x5FB9F0 assigns it member by member to +0x390)
 struct RegistrationErrorStruct  // NAME 1 [RegistrationErrorStruct]: neutral (D10)
 {
@@ -40,6 +38,14 @@ struct RegistrationErrorStruct  // NAME 1 [RegistrationErrorStruct]: neutral (D1
 	short Unknown10;			// +0x10: the error number ('%s\n(%d)'; -1: none)
 	std::string Unknown14;		// +0x14: the error text
 	std::string Unknown24;		// +0x24
+};
+
+// The 0x14-byte entries of the interface's vector +0x5A8 (0x5F9A90 hands their text to the combo box 0x22): the
+// 'credit-card' types 0x7D4530 reads
+struct RegistrationUnknown5A8Struct  // NAME 1 [RegistrationUnknown5A8Struct]: neutral (D10)
+{
+	int Unknown00;				// +0x00: the 'type' attribute
+	std::string Unknown04;		// +0x04: the text
 };
 
 // The 0x5C-byte entries of the interface's vector +0x578 (0x5F9C90 shows the ones whose id list holds +0x38C)
@@ -148,14 +154,6 @@ struct RegistrationUnknown568Struct  // NAME 1 [RegistrationUnknown568Struct]: n
 	SubsPricingOptionStruct PricingOption;	// +0x50 '/pricing-option'
 	std::vector<SubsGameFeatureStruct> GameFeatures;	// +0xD4 'game-feature-list/game-feature'
 	std::vector<SubsCouponStruct> Coupons;	// +0xE4 'coupon-list/coupon'
-};
-
-// The 0x14-byte entries of the interface's vector +0x5A8 (0x5F9A90 hands their text to the combo box 0x22): the
-// 'credit-card' types 0x7D4530 reads
-struct RegistrationUnknown5A8Struct  // NAME 1 [RegistrationUnknown5A8Struct]: neutral (D10)
-{
-	int Unknown00;				// +0x00: the 'type' attribute
-	std::string Unknown04;		// +0x04: the text
 };
 
 // The 'login-reply' (0x30 bytes; 0x7D1620 reads it, 0x7D3000 returns it)
