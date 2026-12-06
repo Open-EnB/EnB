@@ -1,5 +1,5 @@
 # F4 (run 2026-12-05, Fable high): FontSys::Update_Text 0x6D64C0, every trybatch variants file of the round, in order.
-# Masked residue (trybatch res) on N28's form 148 -> 7 -> 5 landed (commits 46df45def, a997b6593 and the arrays' commit). Results per batch:
+# Masked residue (trybatch res) on N28's form 148 -> 7 -> 5 -> 3 landed (commits 46df45def, a997b6593, 3bcd9f412, 8a0d38539, 2315ce6d5). Results per batch:
 #
 # b1  shader declared at its site x Get_Effect_Phase() at 0-3 effect tests (old base 158): site + >= 1 phase 142-144;
 #     phases with the shader first 1088.
@@ -55,11 +55,17 @@
 # b30 the underline's int local cell was set in the test and never read (budgetdev: a dead store, the preflight refused it):
 #     the test split in two ifs with cell read for size2 between them, or the comma form: the same code (5 / 147, the split
 #     LANDED); without cell 78; cell before the whole test 10-14; cell read for u2 / v2 6.
+# b31 r31 (0x6D6CD1: +0x444 loaded for the pass loop before the last colour step is stored): the step's value in a local, the start
+#     value read, the value stored: 3 rows (LANDED); the start value read before the step 8, before the earlier steps 57-109;
+#     both in the loop's initialiser 5; the steps in a loop over the three 153.
+# b32 r25 (0x6D6A2E) on that: every order of width / height / texture / step (and with size's float in a local): 3 at best
+#     (the landed order and the others with height before the texture), texture before height 4, the rest 7-8.
+# b33 width / height (and size) as an int array, both element orders, x six statement orders: 3 at best, raw 145 -> 223.
 #
-# Left: 5 rows in two scheduling regions (0x6D69C9 width's store and the texture read against height, 0x6D6BC9 a load
-# before an fstp) and the slots inside the frame (raw 147): the client's r1-r3 share 0x6c / 0x88 / 0x8c with the Vector3 at
+# Left: 3 rows in one scheduling region (0x6D6A2E: the client stores width to its slot 0x60 before size's fild and loads / stores the
+# texture before height) and the slots inside the frame (raw 145): the client's r1-r3 share 0x6c / 0x88 / 0x8c with early values
 # and the 64-bit temporary, so its rect is no array (ours has rect[4] on top, 0xe4-0xf0, where the client has left, right,
-# screen x, screen y); its span 0xa4, clip 0xac and the Vector3 at 0x68 do not share, ours share without rect[4].
+# screen x, screen y); its span 0xa4 and clip 0xac share with nothing, ours share without rect[4].
 
 ######## b1.py
 HYPOTHESIS = "F4 b1: 0x6D64C0 lever (1): Get_Effect_Phase() (the accessor 0x6D60C0 went exact with) at the effect loop's three tests, units after the refresh block's copies, x the shader declared at its site (the client's ShaderClass() at 0x6D6B99)"
@@ -1378,3 +1384,97 @@ FORMS = {
     'before': [(D0, T4 + 'int cell = UnderlineTexture.Size; float size2 = (float)cell;\n'), (I0, T4 + 'if (Underline && !IsBlank && size2 > 0.0f) {\n')],
     'before2': [(D0, T4 + 'int cell = UnderlineTexture.Size; float size2;\n'), (I0, T4 + 'if (Underline && !IsBlank && (size2 = (float)cell) > 0.0f) {\n')],
 }
+
+######## b31.py
+HYPOTHESIS = "F4 b31: 0x6D64C0 on the arrays form (5 rows): r31 (0x6D6CD1: the client loads +0x444 for the pass loop before it stores the last colour step, ours after): the loop's start value read before / among the colour steps, in the last step's own statement (diagnostic for the order), the steps in a loop over the three"
+FILE = 'app/client/fontsys.cpp'
+SYMBOL = 'FontSys::Update_Text'
+ADDRESS = 0x6D64C0
+src = open(FILE, encoding='utf-8').read()
+C0 = '\tcolor[0] = Approach(color[0], target[0], 1.0f);'
+C1 = '\tcolor[1] = Approach(color[1], target[1], 1.0f);\n'
+C2 = '\tcolor[2] = Approach(color[2], target[2], 1.0f);\n'
+FOR = '\tfor (int pass = Unknown444; pass >= 0; pass--) {\n'
+for x in (C0, C1, C2, FOR):
+    assert src.count(x) == 1, x
+F2 = '\tfor (; pass >= 0; pass--) {\n'
+FORMS = {
+    'p0': [(C0, '\tint pass = Unknown444; color[0] = Approach(color[0], target[0], 1.0f);'), (FOR, F2)],
+    'p1': [(C1, '\tint pass = Unknown444; ' + C1[1:]), (FOR, F2)],
+    'p2': [(C2, '\tint pass = Unknown444; ' + C2[1:]), (FOR, F2)],
+    'p3': [(C2, C2[:-1] + ' int pass = Unknown444;\n'), (FOR, F2)],
+    'init': [(C2, '\n'), (FOR, '\tfor (int pass = (color[2] = Approach(color[2], target[2], 1.0f), Unknown444); pass >= 0; pass--) {\n')],
+    'init2': [(C2, '\tint pass;\n'), (FOR, '\tfor (color[2] = Approach(color[2], target[2], 1.0f), pass = Unknown444; pass >= 0; pass--) {\n')],
+    'tmp': [(C2, '\tfloat blue = Approach(color[2], target[2], 1.0f); int pass = Unknown444; color[2] = blue;\n'), (FOR, F2)],
+    'loop': [(C0, '\tfor (i = 0; i < 3; i++) color[i] = Approach(color[i], target[i], 1.0f);'), (C1, '\n'), (C2, '\n')],
+    'count': [(FOR, '\tint passes = Unknown444; for (int pass = passes; pass >= 0; pass--) {\n')],
+}
+
+######## b32.py
+HYPOTHESIS = "F4 b32: 0x6D64C0 on the arrays form + b31's tmp (3 rows left, all r25 0x6D6A2E: the client stores width before size's fild, loads and stores the texture before height): the same device as tmp, the statements' own order with size's float in a local: size, width, (float)size, texture, height, step in every order that keeps size first"
+FILE = 'app/client/fontsys.cpp'
+SYMBOL = 'FontSys::Update_Text'
+ADDRESS = 0x6D64C0
+import itertools
+src = open(FILE, encoding='utf-8').read()
+C2 = '\tcolor[2] = Approach(color[2], target[2], 1.0f);\n'
+FOR = '\tfor (int pass = Unknown444; pass >= 0; pass--) {\n'
+TMP = [(C2, '\tfloat blue = Approach(color[2], target[2], 1.0f); int pass = Unknown444; color[2] = blue;\n'), (FOR, '\tfor (; pass >= 0; pass--) {\n')]
+HEAD = ('\tint size = TextTexture.Size;\n\tint width = TextWidth;\n\tint height = TextHeight;\n\tTextureClass *texture = TextTexture.Texture;\n'
+        '\tfloat step = 1.0f / (float)size;\n')
+assert src.count(HEAD) == 1 and src.count(C2) == 1 and src.count(FOR) == 1
+ST = {'w': 'int width = TextWidth;', 'h': 'int height = TextHeight;', 't': 'TextureClass *texture = TextTexture.Texture;', 'f': 'float fsize = (float)size;',
+      's': 'float step = 1.0f / (float)size;'}
+FORMS = {'tmp': TMP}
+# with size's float in a local: w, f, t, h in every order, the step last or right after f
+for p in itertools.permutations('wfth'):
+    body = '\tint size = TextTexture.Size; ' + ' '.join(ST[k] for k in p) + '\n\n\n\n\tfloat step = 1.0f / fsize;\n'
+    FORMS['f_' + ''.join(p)] = TMP + [(HEAD, body)]
+# without the local: w, t, h, s in every order
+for p in itertools.permutations('wths'):
+    if ''.join(p) == 'whts':
+        continue
+    body = '\tint size = TextTexture.Size; ' + ' '.join(ST[k] for k in p) + '\n\n\n\n\n'
+    FORMS['s_' + ''.join(p)] = TMP + [(HEAD, body)]
+
+######## b33.py
+HYPOTHESIS = "F4 b33: 0x6D64C0 on the 3-row form: r25 (0x6D6A2E): the client stores width to its slot (0x60, beside height's 0x5c) at its own statement, before size's fild, where ours stores it late as a conversion temporary: as the strip's arrays showed, an aggregate's element is stored where it is set: width / height (and size) as an int array, in both element orders, x the statement orders"
+FILE = 'app/client/fontsys.cpp'
+SYMBOL = 'FontSys::Update_Text'
+ADDRESS = 0x6D64C0
+import re
+src = open(FILE, encoding='utf-8').read()
+HEAD = ('\tint size = TextTexture.Size;\n\tint width = TextWidth;\n\tint height = TextHeight;\n\tTextureClass *texture = TextTexture.Texture;\n'
+        '\tfloat step = 1.0f / (float)size;\n')
+END = '\t\t\tdone += strip_w;\n\t\t}\n\t}\n}\n'
+assert src.count(HEAD) == 1 and src.count(END) == 1
+i0 = src.index(HEAD)
+i1 = src.index(END) + len(END)
+BODY = src[i0:i1]
+ST = {'z': 'int size = TextTexture.Size;', 'w': 'int width = TextWidth;', 'h': 'int height = TextHeight;', 't': 'TextureClass *texture = TextTexture.Texture;',
+      's': 'float step = 1.0f / (float)size;'}
+
+
+def form(order, arr):
+    head = '\t' + ' '.join(ST[k] for k in order) + '\n\n\n\n\n'
+    b = BODY.replace(HEAD, head)
+    decl = ''
+    if arr:
+        name, names = arr
+        decl = 'int %s[%d]; ' % (name, len(names))
+        for k, nm in enumerate(names):
+            assert ('int %s = ' % nm) in b, nm
+            b = b.replace('int %s = ' % nm, '%s = ' % nm)
+            b = re.sub(r'\b%s\b' % nm, '%s[%d]' % (name, k), b)
+        b = '\t' + decl + b[1:]
+    return [(BODY, b)]
+
+
+ARR = {'n': None, 'wh': ('extent', ['width', 'height']), 'hw': ('extent', ['height', 'width']), 'zw': ('extent', ['size', 'width']),
+       'hwz': ('extent', ['height', 'width', 'size']), 'zwh': ('extent', ['size', 'width', 'height']), 'w1': ('extent', ['width']), 'h1': ('extent', ['height'])}
+FORMS = {}
+for o in ('zwhts', 'zwsth', 'zwths', 'zwtsh', 'zhwts', 'zwhst'):
+    for a in ARR:
+        if o == 'zwhts' and a == 'n':
+            continue
+        FORMS['%s_%s' % (o, a)] = form(o, ARR[a])
