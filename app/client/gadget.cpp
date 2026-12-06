@@ -880,7 +880,7 @@ void GadgetClass::Start_Flashing(bool indicator, UIViewClass *view)
 			Unknown_496AE0(Flash->Clone, 0);
 			HAnimClass *anim = model->Peek_Animation();
 			if (anim) {
-				Flash->Clone->Set_Animation(anim, frame, 0);
+				Flash->Clone->Set_Animation(anim, frame, RenderObjClass::ANIM_MODE_MANUAL);
 			}
 			Flash->Clone->Add(scene);
 			if (indicator) {

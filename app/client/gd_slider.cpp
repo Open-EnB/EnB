@@ -853,7 +853,7 @@ void GadgetSlider::Unknown_670300()
 {
 	FAIL_IF(!Thumb) return;
 
-	Thumb->Set_Animation(ThumbAnim.Peek(), Get_Thumb_Frame(), 0);
+	Thumb->Set_Animation(ThumbAnim.Peek(), Get_Thumb_Frame(), RenderObjClass::ANIM_MODE_MANUAL);
 	float offset;
 	if (MaxValue > 0.0f) {
 		offset = Value / MaxValue * ThumbTravel;

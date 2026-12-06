@@ -525,7 +525,7 @@ void Play_State_Animation(RenderObjClass *robj, int state, float fraction)	// NA
 		char anim_name[512];
 		_snprintf(anim_name, sizeof(anim_name), "%s.%s-%d", name, name, state);
 		RefCountPtr<HAnimClass> anim = Create_Get(WW3DAssetManager::Get_Instance()->Get_HAnim(anim_name));
-		if (anim) robj->Set_Animation(anim.Peek(), (anim->Get_Num_Frames() - 1) * fraction, 2);
+		if (anim) robj->Set_Animation(anim.Peek(), (anim->Get_Num_Frames() - 1) * fraction, RenderObjClass::ANIM_MODE_ONCE);
 	}
 	int subs = robj->Get_Num_Sub_Objects();
 	for (int i = 0; i < subs; i++) { RefCountPtr<RenderObjClass> sub = Create_Get(robj->Get_Sub_Object(i)); Play_State_Animation(sub.Peek(), state, fraction); }
@@ -722,7 +722,7 @@ int Update_Damage_Particles(RenderObjClass *robj, int *levels, int hull_level, C
 							RefCountPtr<HAnimClass> anim = Create_Get(AssetManager->Get_HAnim("dam01_02a.dam01_02a-1"));
 							if (anim) {
 								float frame = (float)Unknown_BDADC8(0, anim->Get_Num_Frames() - 1);
-								damage->Set_Animation(anim.Peek(), frame, 1);
+								damage->Set_Animation(anim.Peek(), frame, RenderObjClass::ANIM_MODE_LOOP);
 							}
 							robj->Add_Sub_Object_To_Bone(damage.Peek(), i);
 						}
@@ -735,7 +735,7 @@ int Update_Damage_Particles(RenderObjClass *robj, int *levels, int hull_level, C
 						RefCountPtr<HAnimClass> anim = Create_Get(AssetManager->Get_HAnim("dam01_01a.dam01_01a-1"));
 						if (anim) {
 							float frame = (float)Unknown_BDADC8(0, anim->Get_Num_Frames() - 1);
-							damage->Set_Animation(anim.Peek(), frame, 1);
+							damage->Set_Animation(anim.Peek(), frame, RenderObjClass::ANIM_MODE_LOOP);
 						}
 						robj->Add_Sub_Object_To_Bone(damage.Peek(), i);
 					}

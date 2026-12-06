@@ -265,7 +265,7 @@ void StarbaseAvatarClass::Play_Idle_Animation()
 				IdleModel = Create_Get(WW3DAssetManager::Get_Instance()->Create_Render_Obj(Unknown388[i].Model.c_str()));
 				BodyObj->Add_Sub_Object(IdleModel.Peek());
 				IdleAnim = Create_Get(WW3DAssetManager::Get_Instance()->Get_HAnim(Unknown388[i].Motion.c_str()));
-				IdleModel->Set_Animation(IdleAnim.Peek(), 0.0f, 2);
+				IdleModel->Set_Animation(IdleAnim.Peek(), 0.0f, RenderObjClass::ANIM_MODE_ONCE);
 			}
 			if (HeadMorph && (Unknown0C0[0] || Unknown0C0[1])) {
 				HeadMorph->Release_Keys();

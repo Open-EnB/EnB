@@ -751,7 +751,7 @@ void CharacterViewClass::Unknown_67ADD0(int type)
 {
 	if (Animations[type].Anim) {
 		Animations[type].Mode = 1;
-		ViewRObjs[type]->Set_Animation(Animations[type].Anim, 0.0f, 1);
+		ViewRObjs[type]->Set_Animation(Animations[type].Anim, 0.0f, RenderObjClass::ANIM_MODE_LOOP);
 	}
 }
 
@@ -791,10 +791,10 @@ void CharacterViewClass::Unknown_67AED0(int type, bool first)
 	if (ViewRObjs[type]) {
 		if (Animations[type].Anim) {
 			if (first) {
-				ViewRObjs[type]->Set_Animation(Animations[type].Anim, 0.0f, 0);
+				ViewRObjs[type]->Set_Animation(Animations[type].Anim, 0.0f, RenderObjClass::ANIM_MODE_MANUAL);
 				return;
 			}
-			ViewRObjs[type]->Set_Animation(Animations[type].Anim, (float)(Animations[type].Anim->Get_Num_Frames() - 1), 0);
+			ViewRObjs[type]->Set_Animation(Animations[type].Anim, (float)(Animations[type].Anim->Get_Num_Frames() - 1), RenderObjClass::ANIM_MODE_MANUAL);
 		}
 	}
 }
@@ -1004,9 +1004,9 @@ void CharacterViewClass::Unknown_67AF70(float time)
 				}
 			}
 			if (anim.Reverse) {
-				ViewRObjs[i]->Set_Animation(anim.Anim, last - anim.Frame, 0);
+				ViewRObjs[i]->Set_Animation(anim.Anim, last - anim.Frame, RenderObjClass::ANIM_MODE_MANUAL);
 			} else {
-				ViewRObjs[i]->Set_Animation(anim.Anim, anim.Frame, 0);
+				ViewRObjs[i]->Set_Animation(anim.Anim, anim.Frame, RenderObjClass::ANIM_MODE_MANUAL);
 			}
 		}
 	}

@@ -631,7 +631,7 @@ StarmapPIPClass *StarmapInterface::Get_Starmap_PIP(bool on)
 void StarmapInterface::Unknown_7C8E00(float frame)
 {
 	CurrentFrame = frame;
-	InterfaceMesh->Set_Animation(MeshAnim.Peek(), frame, 0);
+	InterfaceMesh->Set_Animation(MeshAnim.Peek(), frame, RenderObjClass::ANIM_MODE_MANUAL);
 	CurrentPip->Update_Viewport(Viewport);
 }
 
