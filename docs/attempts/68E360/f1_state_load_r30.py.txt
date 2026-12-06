@@ -323,3 +323,25 @@ FORMS = {
     'value_second': arm(T3 + "if (!(state & 0x36)) {", T4 + "mode = state;", T3 + "} else {", T4 + "mode = 0;", T3 + "}", T3 + "break;"),
 }
 
+# ===== .work/F1/e27.py (F1, run 2026-12-05; on the landed residue-2 form, the two rows left at 0x68E602) =====
+import sys, os
+NL = chr(10); TAB = chr(9)
+FILE = 'app/client/inv_render.cpp'
+ADDRESS = 0x68E360
+SYMBOL = ''
+HYPOTHESIS = "0x68E360 (r30): the 0x800 value named before the 0x36 test (a dword reference to state in the test's block, used in the next). Was (other masks): does a first test that cannot be narrowed to a byte share its dword load with the and of the next block (then the question is what keeps the client's 0x36 test wide), or is the load an allocator piece whatever the width"
+_TEXT = open(FILE, encoding='utf-8').read()
+T3, T4 = TAB * 3, TAB * 4
+def lines(*rows):
+    return "".join(r + NL for r in rows)
+ARM = lines(T3 + "if (!(state & 0x36)) {", T4 + "mode = (state & 0x800) ? 1 : 2;", T3 + "} else {", T4 + "mode = 0;", T3 + "}", T3 + "break;")
+assert _TEXT.count(ARM) == 1
+def arm(*rows):
+    new = lines(*rows)
+    return [(ARM, new + NL * (ARM.count(NL) - new.count(NL)))]
+FORMS = {
+    'lit_bool': arm(T3 + "{ bool lit = (state & 0x800) != 0;", T3 + "if (!(state & 0x36)) {", T4 + "mode = lit ? 1 : 2;", T3 + "} else { mode = 0; } }", T3 + "break;"),
+    'lit_bits': arm(T3 + "{ unsigned lit = state & 0x800;", T3 + "if (!(state & 0x36)) {", T4 + "mode = lit ? 1 : 2;", T3 + "} else { mode = 0; } }", T3 + "break;"),
+    'lit_mode': arm(T3 + "mode = state & 0x800;", T3 + "if (!(state & 0x36)) {", T4 + "mode = mode ? 1 : 2;", T3 + "} else { mode = 0; }", T3 + "break;"),
+    'lit_int': arm(T3 + "{ int lit = (state & 0x800) ? 1 : 2;", T3 + "if (!(state & 0x36)) {", T4 + "mode = lit;", T3 + "} else { mode = 0; } }", T3 + "break;"),
+}
