@@ -235,7 +235,7 @@ void Unknown620D20Class::Unknown_621390(int decal, DecalLibraryClass *decalmater
 {
 	std::vector<DecalStruct> decals;
 	G_ASSERT(decalmaterialmanager != NULL);/*@L237*/
-	int index = decal; if (decal > 0) {
+	int index = decal; if (decal > 0) {	// NAME 2 builder [index]: the decal number made zero-based (0 becomes 0x7FFFFFF)
 		index = decal - 1;
 	} else if (decal >= 0) {
 		index = 0x7FFFFFF;

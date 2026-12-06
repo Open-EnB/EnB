@@ -184,7 +184,7 @@ bool FontSys::Unknown_6CD6F0()
 // assigned from it VC6 weighs index over slot: index edi, slot ebp, as the client). DEAD in retail: nothing that runs in client.exe calls or references it (callcount run 2026-12-05); retail's /incremental link kept it, our client's link drops it.
 void FontSys::Trigger_Effect(int index, float time)
 {
-	int slot; if (index < 0) { slot = 0; } else { int clamped = index; if (index > 3) { clamped = 3; } slot = clamped; }
+	int slot; if (index < 0) { slot = 0; } else { int clamped = index; if (index > 3) { clamped = 3; } slot = clamped; }	// NAME 2 builder [slot, clamped]: the effect's slot and the index clamped to 0..3
 	Unknown274[12 + slot] = (int)(time * 1000.0f);
 	EffectInfoStruct *effect = Effects[5][index];
 	if (effect == NULL) {
