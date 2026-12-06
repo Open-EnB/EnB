@@ -25,7 +25,7 @@ template<class T> inline T Unknown_Clamp(T val, T lo, T hi) { if (val < lo) retu
 ComboboxInterface *TheOpenComboBox;	// NAME 3 agree qwen+sonnet; was Unknown_BE5BC4: neutral (D10): the open combo box (.bss 0xBE5BC4, before ui_cpit.cpp's 0xBE5BD0) (0x57A330 sets it while the list is down)
 
 // (the header's inline: the text field shows the selected item unless it shows a label)
-inline void ComboboxInterface::Update_Text_Field() { if (!Has_Label()) TextField->Set_Text(Get_Item_Text(Selected)); }
+inline void ComboboxInterface::Update_Text_Field() { if (!Has_Label()) TextField->Set_Text(Get_Selected_Text()); }
 
 #include "..\input\input.h"
 
@@ -319,7 +319,7 @@ void ComboboxInterface::Change_View(UIViewClass *view, bool arg)
 	InterfaceMemberClass::Change_View(view, arg);
 }
 
-// NOT EXACT: register (9 rows: the client computes Select's index in edx and copies it to edi for Get_Item_Text; ours uses edi throughout); one dead Items.size() (D272) after the second Toggle_Drop_Down calls Scroll_To_Selected 0x57B2F0 and size() as the client
+// The text field through Get_Selected_Text (its own read of Selected: the client's edx -> edi copy after Select's clamp); one dead Items.size() (D272) after the second Toggle_Drop_Down calls Scroll_To_Selected 0x57B2F0 and size() as the client (without it 110)
 // 0x57A060
 bool ComboboxInterface::Process_Input(int key)
 {
