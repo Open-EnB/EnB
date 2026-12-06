@@ -93,8 +93,8 @@ FriendsInterface::~FriendsInterface()
 	if (Slider) {
 		Slider->Attach(RefCountPtr<RenderObjClass>(), 0, 0);
 	}
-	OptionManagerClass *options = OptionManagerClass::Instance;
-	if (options) {
+	if (OptionManagerClass::Get_Instance()) {
+		OptionManagerClass *options = OptionManagerClass::Get_Instance();	// NAME 2 builder: the option manager instance
 		BoolOptionStruct *option = options->Find_Bool("RestrictedStatus");
 		if (option && option->Get_Value() != RestrictedStatus) {
 			option->Set_Value(RestrictedStatus);
@@ -143,18 +143,18 @@ void FriendsInterface::One_Time()
 	}
 }
 
-// The vector's clear() (one layer over erase) with eight dead Unknown0B0.Peek() reads (D272; 8-12 exact, swept; the fewest kept, BD1): the erase 0x592640 out of line as the client; 0x591350 inline (the packet destroyed before 0x591030)
+// 0x58FBA0: clears both containers via Clear_Players() / Unknown_590810() (twin of GuildInterface::Activate 0x819FB0)
 // 0x58FBA0
 void FriendsInterface::Activate()
 {
 	if (!Is_Active()) {
 		InterfaceSortScopeClass sort(this);
 		ChatPanelUIBase::Activate();
-		std::vector<FriendsInfoClass *>::iterator it;
-		for (it = PlayersInfo.begin(); it != PlayersInfo.end(); it++) {
-			delete *it;
-		}
-		PlayersInfo.clear(); Unknown0B0.Peek(); Unknown0B0.Peek(); Unknown0B0.Peek(); Unknown0B0.Peek(); Unknown0B0.Peek(); Unknown0B0.Peek(); Unknown0B0.Peek(); Unknown0B0.Peek();	// device (D302): dead-read x8, holds 0x58FBA0 0x5922E0 0x592710 (N36 2026-12-06 measure) (the client's Clear_Players 0x5906C0 in place of the loop and clear() does not stand for them, D10)
+		Clear_Players();
+
+
+
+
 		Unknown_590810();
 		Top = -1;
 		Setup_List_Slider(0);
@@ -342,7 +342,7 @@ void FriendsInterface::Clear_Players()	// NAME 5 thunk confirmed; was Clear_Play
 	for (it = PlayersInfo.begin(); it != PlayersInfo.end(); it++) {
 		delete *it;
 	}
-	PlayersInfo.erase(PlayersInfo.begin(), PlayersInfo.end());
+	PlayersInfo.clear();
 }
 
 // 0x590810
