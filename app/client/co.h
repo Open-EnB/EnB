@@ -154,15 +154,15 @@ enum ObjectTypeEnum	// NAME 2 builder: what it lists
 	OBJECT_TYPE_BUILDING = 24,	// NAME 2 builder: 'g_build.tga'
 	OBJECT_TYPE_HULK = 25,	// NAME 2 builder: HulkAuxDataClass in 0x6F6000, 'g_dead.tga'
 	OBJECT_TYPE_MINE = 27,	// NAME 2 builder: 'g_mine.tga'
-	OBJECT_TYPE_TURRET = 28,	// NAME 2 builder: attached, it turns its parent's bone toward SET_TARGET's target (Is_Turret)
-	OBJECT_TYPE_UNKNOWN_29 = 29,	// NAME 1 neutral: an attached part, the other value 0x6F5D90 tests
+	OBJECT_TYPE_TURRET = 28,	// NAME 2 builder: attached, it turns its parent's bone toward SET_TARGET's target (Is_Turret); the Red Dragon raid's parts? (user's recollection: a base destroyed part by part, its turrets firing back; basset.ini BASE-1989..1994 'For use with cap ship in RD uber encounter')
+	OBJECT_TYPE_UNKNOWN_29 = 29,	// NAME 1 neutral: an attached part, the other value 0x6F5D90 tests; the Red Dragon raid's parts? (user's recollection: a base destroyed part by part, its turrets firing back; basset.ini BASE-1989..1994 'For use with cap ship in RD uber encounter')
 	OBJECT_TYPE_UNKNOWN_33 = 33,	// NAME 1 neutral: the value 0x70B3D0 tests
 	OBJECT_TYPE_RESOURCE = 34,	// NAME 2 builder: 'g_resrce.tga'
 	OBJECT_TYPE_DRONE = 35,	// NAME 2 builder: 'g_drone.tga'
 	OBJECT_TYPE_DECO = 37,	// NAME 2 builder: 'g_deco.tga'
 	OBJECT_TYPE_HARVESTABLE = 38,	// NAME 2 builder: HarvestableAuxDataClass in 0x6F6000, 'g_resrce.tga'
 	OBJECT_TYPE_MANUFACTURING_LAB = 39,	// NAME 2 builder: ManufacturingLabAuxData in 0x6F6000
-	OBJECT_TYPE_UNKNOWN_41 = 41	// NAME 1 neutral: the value 0x6F6000 tests
+	OBJECT_TYPE_UNKNOWN_41 = 41	// NAME 1 neutral: the value 0x6F6000 tests; an invisible area such as a gravity well? (user's recollection; Net-7's data uses 41 for it; the client never places its model)
 };
 
 // The object's own vtable 0xB0070C (slots +0x04-+0x18 the base's: ClientClass's destructor calls +0x08 before
