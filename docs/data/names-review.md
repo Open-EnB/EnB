@@ -10,7 +10,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 5 | the client names it (a string, RTTI, an assert, `__FILE__`, the thunk order) | 3819 | 646 |
 | 4 | unused | 0 | 0 |
 | 3 | two models agree, and the name follows the conventions | 6101 | 0 |
-| 2 | one namer's description of what it is or does | 10151 | 3074 |
+| 2 | one namer's description of what it is or does | 10163 | 3074 |
 | 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 17075 | 4630 |
 
 ## For review (score 3 and below)
@@ -25820,6 +25820,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `ExprLexerMatchNumber` | `app/shared/expr/expr_lexer_matchers.h:19` | builder: lexer type 2 |
 | 2 | `ExprLexerMatchName` | `app/shared/expr/expr_lexer_matchers.h:31` | builder: lexer type 1 |
 | 2 | `ExprLexerMatchSpace` | `app/shared/expr/expr_lexer_matchers.h:42` | builder: lexer type 0 |
+| 2 | `collector` | `app/shared/expr/expr_math_builder.h:142` | builder: the tree's variable names |
 | 2 | `ExprMathArithmeticOpsClass` | `app/shared/expr/expr_math_eval_impl.h:297` | builder: flag 1 |
 | 2 | `ExprMathFunctionOpsClass` | `app/shared/expr/expr_math_eval_impl.h:328` | builder: flag 0x10 |
 | 2 | `ExprMathCompareOpsClass` | `app/shared/expr/expr_math_eval_impl.h:353` | builder: flag 2 |
@@ -25829,9 +25830,17 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `expr_math_int.h` | `app/shared/expr/expr_math_int.h:16` | d24: header name assumed from the client's expr_math_int.cpp |
 | 2 | `expr_math_lexer.h` | `app/shared/expr/expr_math_lexer.h:13` | builder: interim header, named after expr_math_lexer_factory.cpp |
 | 2 | `ExprLexerToken` | `app/shared/expr/expr_math_lexer.h:18` | builder: 0x14 bytes, a type and its text |
-| 2 | `Type` | `app/shared/expr/expr_math_lexer.h:31` | builder: 0 white space (skipped by the parser), 1 names, 2 numbers, 3 parentheses, 4 operators |
-| 2 | `Has_Token` | `app/shared/expr/expr_math_lexer.h:41` | builder: the current token is valid |
-| 2 | `Reset` | `app/shared/expr/expr_math_lexer.h:45` | builder: back to the source's start |
+| 2 | `TokenType` | `app/shared/expr/expr_math_lexer.h:22` | builder: the values of Type |
+| 2 | `TYPE_INVALID` | `app/shared/expr/expr_math_lexer.h:24` | builder: the default token's (0x4C7620), tested by Is_Valid |
+| 2 | `TYPE_SPACE` | `app/shared/expr/expr_math_lexer.h:25` | builder: ExprLexerMatchSpace's, skipped by the parser's Peek |
+| 2 | `TYPE_NAME` | `app/shared/expr/expr_math_lexer.h:26` | builder: ExprLexerMatchName's, a variable |
+| 2 | `TYPE_NUMBER` | `app/shared/expr/expr_math_lexer.h:27` | builder: ExprLexerMatchNumber's, a constant |
+| 2 | `TYPE_PARENTHESIS` | `app/shared/expr/expr_math_lexer.h:28` | builder: the matcher list "( )" |
+| 2 | `TYPE_OPERATOR` | `app/shared/expr/expr_math_lexer.h:29` | builder: the operators' matcher list |
+| 2 | `TYPE_DELIMITED_NAME` | `app/shared/expr/expr_math_lexer.h:30` | builder: a variable whose first and last characters are dropped (0x4D07E0, the builder's Visit_Leaf); no lexer in the client makes one |
+| 2 | `Type` | `app/shared/expr/expr_math_lexer.h:43` | builder: a TokenType in the math lexer |
+| 2 | `Has_Token` | `app/shared/expr/expr_math_lexer.h:53` | builder: the current token is valid |
+| 2 | `Reset` | `app/shared/expr/expr_math_lexer.h:57` | builder: back to the source's start |
 | 2 | `expr_math_lexer_factory.h` | `app/shared/expr/expr_math_lexer_factory.h:14` | d24: header name assumed from the client's expr_math_lexer_factory.cpp |
 | 2 | `Add_Operators` | `app/shared/expr/expr_math_lexer_factory.h:28` | builder: 'lexer' from the assert |
 | 2 | `expr_math_parser.h` | `app/shared/expr/expr_math_parser.h:13` | d24: header name assumed from expr_math_parser_impl.cpp |
@@ -25841,9 +25850,12 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `Add_Operators` | `app/shared/expr/expr_math_parser_factory.h:28` | builder: 'parser' from the assert |
 | 2 | `tree` | `app/shared/expr/expr_math_parser_impl.cpp:96` | builder: the parenthesised subtree |
 | 2 | `expr_math_parser_impl.h` | `app/shared/expr/expr_math_parser_impl.h:17` | d24: header name assumed from the client's expr_math_parser_impl.cpp |
-| 2 | `Type` | `app/shared/expr/expr_math_parser_impl.h:30` | builder: 0 prefix (Parse_Unary), else binary (Parse_Binary) |
-| 2 | `Ops` | `app/shared/expr/expr_math_parser_impl.h:31` | builder: from the argument 'ops' |
-| 2 | `Peek` | `app/shared/expr/expr_math_parser_impl.h:45` | builder: skips type-0 tokens |
+| 2 | `GroupType` | `app/shared/expr/expr_math_parser_impl.h:28` | builder: the values of OperatorGroupStruct::Type; the enum is ours |
+| 2 | `GROUP_PREFIX` | `app/shared/expr/expr_math_parser_impl.h:30` | builder: Parse_Level (0x4D10E0) hands the level to Parse_Unary |
+| 2 | `GROUP_BINARY` | `app/shared/expr/expr_math_parser_impl.h:31` | builder: to Parse_Binary; the factory (0x4D0560) adds no other value |
+| 2 | `Type` | `app/shared/expr/expr_math_parser_impl.h:36` | builder: a GroupType |
+| 2 | `Ops` | `app/shared/expr/expr_math_parser_impl.h:37` | builder: from the argument 'ops' |
+| 2 | `Peek` | `app/shared/expr/expr_math_parser_impl.h:51` | builder: skips type-0 tokens |
 | 2 | `expr_math_tree.h` | `app/shared/expr/expr_math_tree.h:17` | d24: header name assumed from the client's expr_math_tree.cpp |
 | 2 | `ExprMathTreeNode` | `app/shared/expr/expr_math_tree.h:26` | d24: class-from-file (D24) |
 | 2 | `fp_ita.h` | `app/shared/fp_ita.h:15` | d24: the header of fp_ita.cpp |
@@ -32698,14 +32710,14 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 3 | `Add_Matcher` | `app/shared/expr/expr_lexer_impl.h:37` | agree qwen+sonnet: 'm' from the assert; the lexer deletes it |
 | 3 | `m_matchers` | `app/shared/expr/expr_lexer_impl.h:40` | agree qwen+sonnet: m_ as the asserts' m |
 | 3 | `m_token` | `app/shared/expr/expr_lexer_impl.h:43` | agree qwen+sonnet: as ExprMathTreeNode's |
-| 3 | `Is_Valid` | `app/shared/expr/expr_math_lexer.h:25` | agree qwen+sonnet: type != -1 and the text differs from EmptyString |
-| 3 | `EmptyString` | `app/shared/expr/expr_math_lexer.h:29` | agree qwen+sonnet; was Invalid_Text: the default token's text |
-| 3 | `Set_Source` | `app/shared/expr/expr_math_lexer.h:44` | agree qwen+sonnet: 'source' from the assert |
+| 3 | `Is_Valid` | `app/shared/expr/expr_math_lexer.h:37` | agree qwen+sonnet: type != -1 and the text differs from EmptyString |
+| 3 | `EmptyString` | `app/shared/expr/expr_math_lexer.h:41` | agree qwen+sonnet; was Invalid_Text: the default token's text |
+| 3 | `Set_Source` | `app/shared/expr/expr_math_lexer.h:56` | agree qwen+sonnet: 'source' from the assert |
 | 3 | `ExprMathLexerFactoryClass` | `app/shared/expr/expr_math_lexer_factory.h:20` | agree qwen+sonnet: class-from-file (D24) |
 | 3 | `Parse` | `app/shared/expr/expr_math_parser.h:25` | agree qwen+sonnet: lex from the assert '!lex' |
 | 3 | `ExprMathParserFactoryClass` | `app/shared/expr/expr_math_parser_factory.h:20` | agree qwen+sonnet: class-from-file (D24) |
 | 3 | `ExprMathParserImplClass` | `app/shared/expr/expr_math_parser_impl.h:25` | agree qwen+sonnet: from the file name |
-| 3 | `OperatorGroupStruct` | `app/shared/expr/expr_math_parser_impl.h:28` | agree qwen+sonnet; was GroupStruct: 0x14 bytes, one precedence level |
+| 3 | `OperatorGroupStruct` | `app/shared/expr/expr_math_parser_impl.h:34` | agree qwen+sonnet; was GroupStruct: 0x14 bytes, one precedence level |
 | 3 | `m_token` | `app/shared/expr/expr_math_tree.h:36` | agree qwen+sonnet: m_ as the asserts' m_left / m_child |
 | 3 | `Steer` | `app/shared/fp_ita.h:29` | agree qwen+sonnet; was Unknown_04: what fp_tt.cpp's does with them |
 | 3 | `Get_Angles` | `app/shared/fp_ita.h:31` | agree qwen+sonnet; was Unknown_0C: the angles fp_tt.cpp's returns |
@@ -33654,7 +33666,7 @@ The thunk order: retail's decorated name hashes into its slot of LINK's thunk ta
 | probable | `Is_Client_Side` | `app/client/postate.h:305` |
 | probable | `Is_Double_Clicked` | `app/client/gadget.h:127` |
 | probable | `Is_Error` | `app/shared/expr/expr_lexer_impl.h:32` |
-| probable | `Is_Error` | `app/shared/expr/expr_math_lexer.h:42` |
+| probable | `Is_Error` | `app/shared/expr/expr_math_lexer.h:54` |
 | probable | `Is_Focused_Task` | `app/kernel/kernel.h:105` |
 | probable | `Is_Group_Leader` | `app/client/sclient.h:111` |
 | probable | `Is_Group_Leader` | `app/client/ui_group.h:118` |
