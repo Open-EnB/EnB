@@ -276,6 +276,11 @@ void LinearNode::Get_State(unsigned int time, Vector3 *position, Quaternion *ori
 	}
 }
 
+// 0x70F4C0
+Vector3 LinearNode::Get_Desired_Rotation(unsigned int time)
+{
+	return(Vector3(0.0f, 0.0f, 0.0f));
+}
 
 SimulationNode::SimulationNode() :
 	Current(0),
@@ -284,7 +289,6 @@ SimulationNode::SimulationNode() :
 	Unknown10(0)
 {
 }
-
 
 SimulationNode::~SimulationNode()
 {
@@ -306,7 +310,6 @@ SimulationNode::~SimulationNode()
 	}
 }
 
-
 // 0x70F630
 void SimulationNode::Get_State(unsigned int time, Vector3 *position, Quaternion *orientation, Vector3 *velocity, float *speed, Vector3 *rotrate, bool predict)
 {
@@ -326,9 +329,6 @@ void SimulationNode::Get_State(unsigned int time, Vector3 *position, Quaternion 
 		motion->Update(time);
 		if (position) {
 			*position = motion->Get_Matrix().Get_Translation();
-
-
-
 
 
 
@@ -1223,19 +1223,6 @@ HermiteNode::HermiteNode(StateNode *start, StateNode *end, unsigned int start_ti
 }
 
 
-StateNode *HermiteNode::Compact(unsigned int time)
-{
-	if (time >= EndTime) {
-		StateNode *end = EndState;
-		EndState = 0;
-		delete this;
-		return(end);
-	}
-	StartState = StartState->Compact(time);
-	return(this);
-}
-
-
 HermiteNode::~HermiteNode()
 {
 	if (StartState) {
@@ -1246,6 +1233,19 @@ HermiteNode::~HermiteNode()
 		delete EndState;
 		EndState = 0;
 	}
+}
+
+
+StateNode *HermiteNode::Compact(unsigned int time)
+{
+	if (time >= EndTime) {
+		StateNode *end = EndState;
+		EndState = 0;
+		delete this;
+		return(end);
+	}
+	StartState = StartState->Compact(time);
+	return(this);
 }
 
 
@@ -1832,12 +1832,6 @@ ComponentState::ComponentState(ComponentPositionalUpdatePacketClass *packet, Cli
 }
 
 
-Vector3 ComponentState::Get_Rotation_Rate()
-{
-	return(Vector3(0.0f, 0.0f, 0.0f));
-}
-
-
 ComponentState::ComponentState(const ComponentState &other) :
 	SimState(other)
 {
@@ -1847,6 +1841,11 @@ ComponentState::ComponentState(const ComponentState &other) :
 	TractorSpeed = other.TractorSpeed;
 	TractorID = other.TractorID;
 	Client = other.Client;
+}
+
+// 0x713FF0
+ComponentState::~ComponentState()
+{
 }
 
 
@@ -1970,6 +1969,16 @@ void FormationNode::Get_State(unsigned int time, Vector3 *position, Quaternion *
 	if (rotrate) {
 		*rotrate = state->Get_Current_Rotation_Rate(Client->CurrentTime);
 	}
+}
+
+// 0x7147B0
+void FormationNode::Set_Motion(unsigned int time, float *speed, float *acceleration, float *turn_rate, float *tilt_rate)
+{
+}
+
+// 0x7147D0
+void FormationNode::End_Tilt(unsigned int time, float rate)
+{
 }
 
 /*
