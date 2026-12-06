@@ -1,0 +1,347 @@
+# F5 (run 2026-12-05): the micro specs (scratch bodies, lab.py BODY) behind f5_forms.py.txt: how VC6 orders a
+# three-term float sum and a dot product against the age of its leaves. Runners: mrun.py + mrows.py (stream
+# decoder), mrun2.py (sig2 signature); common.py and sig2.py are in f5_forms.py.txt.
+
+# ============================== mrun.py ==============================
+"""F5: run a scratch lab spec with every form dumped and print each form's fld/fmul memory operand stream.
+usage: mrun.py SPEC"""
+import os, re, runpy, subprocess, sys
+spec = sys.argv[1]
+tag = os.path.splitext(os.path.basename(spec))[0]
+names = ['base'] + list(runpy.run_path(spec)['FORMS'])
+with open('.work/log/F5-lab-%s.log' % tag, 'w') as fh:
+    subprocess.call([sys.executable, 'tools/re/lab.py', spec, '--dump', ','.join(names)], stdout=fh, stderr=subprocess.STDOUT)
+out = open('.work/log/F5-m-%s.log' % tag, 'w')
+for n in names:
+    p = '.work/lab/%s.%s.dis' % (tag, n)
+    if not os.path.exists(p):
+        continue
+    s = []
+    for l in open(p):
+        m = re.match(r'\s*[0-9a-f]+ (fld|fmul|fadd|fsub|fsubr|fstp|fst) (dword ptr \[(.*?)\]|st\(\d\))', l)
+        if m:
+            s.append('%s %s' % (m.group(1), m.group(3) or m.group(2)))
+    os.remove(p)
+    line = '%-12s %s' % (n, '; '.join(s))
+    out.write(line + '\n')
+out.close()
+
+# ============================== mrun2.py ==============================
+"""F5: run a micro (scratch) lab spec with every form dumped; print each form's sig2 row signature."""
+import os, re, runpy, subprocess, sys
+sys.path.insert(0, '.work/F5')
+import sig2
+spec = sys.argv[1]
+tag = os.path.splitext(os.path.basename(spec))[0]
+names = ['base'] + list(runpy.run_path(spec)['FORMS'])
+with open('.work/log/F5-lab-%s.log' % tag, 'w') as fh:
+    subprocess.call([sys.executable, 'tools/re/lab.py', spec, '--dump', ','.join(names)], stdout=fh, stderr=subprocess.STDOUT)
+out = open('.work/log/F5-m2-%s.log' % tag, 'w')
+for n in names:
+    p = '.work/lab/%s.%s.dis' % (tag, n)
+    if not os.path.exists(p):
+        continue
+    out.write('%-28s %s\n' % (n, sig2.rowsig(open(p).read().splitlines())))
+    os.remove(p)
+out.close()
+
+# ============================== mrows.py ==============================
+"""decode a micro loop's stream: the offset Length2 order and the three row orders (the last compare-less run of
+Length2-like and row-like groups before the final normalise)"""
+import re, sys
+tag = sys.argv[1]
+for l in open('.work/log/F5-m-%s.log' % tag):
+    n, rest = l.split(None, 1)
+    ops = rest.strip().split('; ')
+    # find the frame row stores: three consecutive 'fstp esp + A' with A, A+4, A+8 >= 0x60 twice (rows 1 and 2 in memory) is fragile:
+    # instead locate the first 'fld st(2)' after which rows follow
+    idx = [i for i, x in enumerate(ops) if x == 'fld st(2)']
+    if not idx:
+        print('%-16s ?' % n); continue
+    i = idx[-1]
+    # row 0 (stack): fmul m ; fld st(2) ; fmul m ; fmul m
+    r0 = [ops[i - 1], ops[i + 1], ops[i + 2]]
+    rest2 = [x for x in ops[i + 3:] if x.startswith('fmul esp') or x.startswith('fld esp')]
+    r1 = rest2[0:6]; r2 = rest2[6:12]
+    try:
+        offs = sorted({int(x.split('+')[1], 16) for x in r0})
+    except Exception:
+        offs = []
+    if len(offs) != 3:
+        print('%-16s ?? %s' % (n, r0)); continue
+    M = {o: 'XYZ'[j] for j, o in enumerate(offs)}
+    def dec(seq):
+        return ''.join(M.get(int(x.split('+')[1], 16), '') for x in seq)
+    # offset Length2: the first fmul triple over the offset slots
+    fm = [int(x.split('+')[1], 16) for x in ops[:i] if x.startswith('fmul esp')]
+    l2 = ''
+    for j in range(len(fm) - 2):
+        if set(fm[j:j + 3]) == set(offs):
+            l2 = ''.join(M[o] for o in fm[j:j + 3]); break
+    print('%-16s len2 %s  r0 %s  r1 %s  r2 %s' % (n, l2, dec(r0), dec(r1), dec(r2)))
+
+# ============================== fit8.py ==============================
+import itertools, re
+LV = ['aX', 'aY', 'aZ', 'bX', 'bY', 'bZ']
+obs = {}
+for l in open('.work/log/F5-m8-dec.log'):
+    p = l.split()
+    n, seq = p[0], p[1:]
+    if len(seq) != 6 or '?' in seq:
+        continue
+    reads = re.findall(r'[ab][XYZ]', n[1:]) if n != 'base' else []
+    prods = [(seq[i], seq[i + 1]) for i in (0, 2, 4)]
+    obs[tuple(reads)] = prods
+print(len(obs), 'observations')
+best = []
+for W in itertools.permutations(LV):
+    for prod_rule in ('older', 'newer'):
+        for K in ('min', 'max', 'sum', 'a', 'b'):
+            for direction in ('asc', 'desc'):
+                okp = oks = okall = 0
+                for reads, prods in obs.items():
+                    order = list(reads) + [x for x in W if x not in reads]
+                    ident = {x: i for i, x in enumerate(order)}
+                    pred = []
+                    for c in 'XYZ':
+                        a, b = 'a' + c, 'b' + c
+                        first, second = (a, b) if (ident[a] < ident[b]) == (prod_rule == 'older') else (b, a)
+                        k = {'min': min(ident[a], ident[b]), 'max': max(ident[a], ident[b]), 'sum': ident[a] + ident[b], 'a': ident[a], 'b': ident[b]}[K]
+                        pred.append((k, c, (first, second)))
+                    pred.sort(key=lambda t: (t[0], 'XYZ'.index(t[1])), reverse=(direction == 'desc'))
+                    pp = [t[2] for t in pred]
+                    sp = [t[1] for t in pred]
+                    so = [p[0][1] for p in prods]
+                    po = {p[0][1]: p for p in prods}
+                    a_ok = all(po[t[1]] == t[2] for t in pred)
+                    s_ok = sp == so
+                    okp += a_ok; oks += s_ok; okall += (a_ok and s_ok)
+                best.append((okall, okp, oks, W, prod_rule, K, direction))
+best.sort(reverse=True)
+for b in best[:8]:
+    print(b)
+best.sort(key=lambda t: -t[1]); print('best products', best[0])
+best.sort(key=lambda t: -t[2]); print('best sums', best[0])
+
+# ============================== fit8b.py ==============================
+import itertools, re, collections
+obs = {}
+for l in open('.work/log/F5-m8-dec.log'):
+    p = l.split()
+    n, seq = p[0], p[1:]
+    if len(seq) != 6 or '?' in seq: continue
+    reads = re.findall(r'[ab][XYZ]', n[1:]) if n != 'base' else []
+    obs[tuple(reads)] = [(seq[i], seq[i + 1]) for i in (0, 2, 4)]
+# product rule: features per component
+st = collections.Counter()
+for reads, prods in obs.items():
+    anya = any(r[0] == 'a' for r in reads)
+    for f, s in prods:
+        c = f[1]
+        ia = reads.index('a' + c) if 'a' + c in reads else None
+        ib = reads.index('b' + c) if 'b' + c in reads else None
+        first_a_read = next((i for i, r in enumerate(reads) if r[0] == 'a'), None)
+        if ia is None and ib is None: rel = 'none'
+        elif ia is None: rel = 'b-only' + ('/a-sym-before' if first_a_read is not None and first_a_read < ib else '/a-sym-after' if first_a_read is not None else '/no-a')
+        elif ib is None: rel = 'a-only'
+        else: rel = 'a<b' if ia < ib else 'b<a'
+        if rel == 'none': rel += '/anya' if anya else '/noa'
+        st[(rel, f[0])] += 1
+for k in sorted(st): print(k, st[k])
+
+# ============================== m1.py ==============================
+# F5 m1 (scratch, diagnostic): the term order of Vector3::Length2 against the number of other reads of X / Y / Z
+exec(open('.work/F5/common.py').read())
+import itertools
+PRE += 'extern const Vector3 &F5_Ref(int); extern void F5_Use(const Vector3 &); extern float F5_G[16];\n'
+BODY = '\tVector3 v = F5_Ref(0);\n\tF5_Use(v);\n\tF5_G[0] = v.Length2();\n//EXTRA\n'
+FORMS = {}
+for x, y, z in itertools.product(range(4), repeat=3):
+    ex = ''
+    i = 1
+    for c, n in (('X', x), ('Y', y), ('Z', z)):
+        for _ in range(n):
+            ex += '\tF5_G[%d] = v.%s;\n' % (i, c); i += 1
+    FORMS['u%d%d%d' % (x, y, z)] = [('//EXTRA\n', ex)]
+
+# ============================== m2.py ==============================
+# F5 m2 (scratch, diagnostic): Length2 term order against reads before / after it, in each statement order
+exec(open('.work/F5/common.py').read())
+import itertools
+PRE += 'extern const Vector3 &F5_Ref(int); extern void F5_Use(const Vector3 &); extern float F5_G[16];\n'
+BODY = '\tVector3 v = F5_Ref(0);\n\tF5_Use(v);\n//BEFORE\n\tF5_G[0] = v.Length2();\n//AFTER\n'
+FORMS = {}
+def reads(seq, base):
+    return ''.join('\tF5_G[%d] = v.%s;\n' % (base + i, c) for i, c in enumerate(seq))
+seqs = ['']
+for n in (1, 2, 3):
+    seqs += [''.join(p) for p in itertools.permutations('XYZ', n)]
+for b in seqs:
+    for a in seqs:
+        FORMS['b%s_a%s' % (b, a)] = [('//BEFORE\n', reads(b, 1)), ('//AFTER\n', reads(a, 5))]
+
+# ============================== m3.py ==============================
+# F5 m3 (scratch, diagnostic): Update's light loop alone
+exec(open('.work/F5/common.py').read())
+PRE += 'extern const Vector3 &F5_Ref(int); extern const Vector4 &F5_Ref4(int); extern void F5_Use(const Vector3 &); extern float F5_G[16];\n'
+BLOCKTXT = L(1069, 1082)
+BODY = ('\tVector3 sun = F5_Ref(5); Vector3 view = F5_Ref(6);\n//TOP\n\tfor (int k = 0; k < 4; k++) {\n//COLOR\n\t\tVector3 offset = F5_Ref(k);\n' + L(1055, 1061) +
+        '//MID\n' + L(1068) + BLOCKTXT + '\t\tF5_Use(-dir);\n\t}\n')
+FORMS = {
+ 'nosw': [(L(1056, 1061), '\t\t\tdir = sun;\n')],
+ 'color': [('//COLOR\n', '\t\tVector4 color = F5_Ref4(k);\n'), ('//MID\n', '\t\tif (color.Length2() > 0.0001f) { F5_Use(Vector3(color.X, color.Y, color.Z)); F5_G[0] = color.W; }\n')],
+ 'fill': [('//TOP\n', '\tVector4 fill = F5_Ref4(4);\n\tif (fill.Length2() > 0.0001f) {\n\t\tVector3 ambient_fill(fill.X, fill.Y, fill.Z);\tF5_Use(ambient_fill * fill.W);\n\t}\n')],
+ 'fillcolor': [('//TOP\n', '\tVector4 fill = F5_Ref4(4);\n\tif (fill.Length2() > 0.0001f) {\n\t\tVector3 ambient_fill(fill.X, fill.Y, fill.Z);\tF5_Use(ambient_fill * fill.W);\n\t}\n'),
+               ('//COLOR\n', '\t\tVector4 color = F5_Ref4(k);\n'), ('//MID\n', '\t\tif (color.Length2() > 0.0001f) { F5_Use(Vector3(color.X, color.Y, color.Z)); F5_G[0] = color.W; }\n')],
+}
+
+# ============================== m4.py ==============================
+# F5 m4 (scratch, diagnostic): the period of the Length2 term order against k other leaves created ahead
+exec(open('.work/F5/common.py').read())
+PRE += 'extern const Vector3 &F5_Ref(int); extern void F5_Use(const Vector3 &); extern float F5_G[64]; extern void F5_F(float); extern int F5_I[64];\n'
+BODY = '//AHEAD\n\tVector3 v = F5_Ref(0);\n\tF5_Use(v);\n\tF5_G[0] = v.Length2();\n//AFTER\n'
+FORMS = {}
+for k in range(0, 25):
+    # k float locals, each defined from a global and used after the sum
+    FORMS['fl%02d' % k] = [('//AHEAD\n', ''.join('\tfloat s%d = F5_G[%d];\n' % (i, i + 1) for i in range(k))), ('//AFTER\n', ''.join('\tF5_F(s%d);\n' % i for i in range(k)))]
+    # k global float reads ahead
+    FORMS['gl%02d' % k] = [('//AHEAD\n', ''.join('\tF5_F(F5_G[%d]);\n' % (i + 1) for i in range(k)))]
+    # k int locals
+    FORMS['in%02d' % k] = [('//AHEAD\n', ''.join('\tint n%d = F5_I[%d];\n' % (i, i + 1) for i in range(k))), ('//AFTER\n', ''.join('\tF5_I[%d] = n%d;\n' % (i + 30, i) for i in range(k)))]
+    # another vector's components read directly
+for k in range(0, 13):
+    FORMS['vc%02d' % k] = [('//AHEAD\n', '\tVector3 w0 = F5_Ref(1); Vector3 w1 = F5_Ref(2); Vector3 w2 = F5_Ref(3); Vector3 w3 = F5_Ref(4);\n' +
+                            ''.join('\tF5_F(w%d.%s);\n' % (i // 3, 'XYZ'[i % 3]) for i in range(k)))]
+
+# ============================== m5.py ==============================
+# F5 m5 (scratch, diagnostic): which piece of the fill block / the colour ahead of the loop body turns offset's sums
+exec(open('.work/F5/common.py').read())
+import itertools
+PRE += 'extern const Vector3 &F5_Ref(int); extern const Vector4 &F5_Ref4(int); extern void F5_Use(const Vector3 &); extern float F5_G[16]; extern void F5_F(float);\n'
+BLOCKTXT = L(1069, 1082)
+BODY = ('\tVector3 sun = F5_Ref(5); Vector3 view = F5_Ref(6);\n//TOP\n\tfor (int k = 0; k < 4; k++) {\n//COLOR\n\t\tVector3 offset = F5_Ref(k);\n' + L(1055, 1061) +
+        '//MID\n' + L(1068) + BLOCKTXT + '\t\tF5_Use(-dir);\n\t}\n')
+TOPS = {
+ 't0': '',
+ 'tcopy': '\tVector4 fill = F5_Ref4(4);\n\tF5_F(fill.W);\n',
+ 'tlen': '\tVector4 fill = F5_Ref4(4);\n\tif (fill.Length2() > 0.0001f) {\n\t\tF5_F(1.0f);\n\t}\n',
+ 'tlen3': '\tVector3 fill = F5_Ref(4);\n\tif (fill.Length2() > 0.0001f) {\n\t\tF5_F(1.0f);\n\t}\n',
+ 'tfull': '\tVector4 fill = F5_Ref4(4);\n\tif (fill.Length2() > 0.0001f) {\n\t\tVector3 ambient_fill(fill.X, fill.Y, fill.Z);\tF5_Use(ambient_fill * fill.W);\n\t}\n',
+ 'tamb': '\tVector4 fill = F5_Ref4(4);\n\t{\n\t\tVector3 ambient_fill(fill.X, fill.Y, fill.Z);\tF5_Use(ambient_fill * fill.W);\n\t}\n',
+ 'tambn': '\tVector4 fill = F5_Ref4(4);\n\tif (fill.Length2() > 0.0001f) {\n\t\tVector3 ambient_fill(fill.X, fill.Y, fill.Z);\tF5_Use(ambient_fill);\n\t}\n',
+}
+COLS = {
+ 'c0': ('', ''),
+ 'ccopy': ('\t\tVector4 color = F5_Ref4(k);\n', '\t\tF5_F(color.W);\n'),
+ 'clen': ('\t\tVector4 color = F5_Ref4(k);\n', '\t\tif (color.Length2() > 0.0001f) { F5_F(1.0f); }\n'),
+ 'clen3': ('\t\tVector3 color = F5_Ref(k + 8);\n', '\t\tif (color.Length2() > 0.0001f) { F5_F(1.0f); }\n'),
+ 'cfull': ('\t\tVector4 color = F5_Ref4(k);\n', '\t\tif (color.Length2() > 0.0001f) { F5_Use(Vector3(color.X, color.Y, color.Z)); F5_G[0] = color.W; }\n'),
+ 'cuse': ('\t\tVector4 color = F5_Ref4(k);\n', '\t\t{ F5_Use(Vector3(color.X, color.Y, color.Z)); F5_G[0] = color.W; }\n'),
+}
+FORMS = {}
+for (tn, t), (cn, (c1, c2)) in itertools.product(TOPS.items(), COLS.items()):
+    FORMS[tn + '_' + cn] = [('//TOP\n', t), ('//COLOR\n', c1), ('//MID\n', c2)]
+
+# ============================== m6.py ==============================
+# F5 m6 (scratch, diagnostic): the stride of the row orders against how offset and the matrix are made
+exec(open('.work/F5/common.py').read())
+import itertools
+PRE += 'extern const Vector3 &F5_Ref(int); extern const Vector4 &F5_Ref4(int); extern void F5_Use(const Vector3 &); extern float F5_G[16]; extern void F5_F(float); extern Vector3 F5_V; struct F5S { int a; Vector3 Off[4]; const Vector3 &Get(int k) { return Off[k]; } }; extern F5S *F5_O;\n'
+BLOCKTXT = L(1069, 1082)
+BODY = ('\tVector3 sun = F5_Ref(5); Vector3 view = F5_Ref(6);\n//TOP\n\tfor (int k = 0; k < 4; k++) {\n//COLOR\n//OFFSET\n' + L(1055, 1061) +
+        '//MID\n' + L(1068) + BLOCKTXT + '\t\tF5_Use(-dir);\n\t}\n')
+TOP = '\tVector4 fill = F5_Ref4(4);\n\tif (fill.Length2() > 0.0001f) {\n\t\tVector3 ambient_fill(fill.X, fill.Y, fill.Z);\tF5_Use(ambient_fill * fill.W);\n\t}\n'
+C1 = '\t\tVector4 color = F5_Ref4(k);\n'; C2 = '\t\tif (color.Length2() > 0.0001f) { F5_Use(Vector3(color.X, color.Y, color.Z)); F5_G[0] = color.W; }\n'
+OFFS = {
+ 'local': '\t\tVector3 offset = F5_Ref(k);\n',
+ 'ref': '\t\tconst Vector3 &offset = F5_Ref(k);\n',
+ 'refo': '\t\tconst Vector3 &offset = F5_O->Get(k);\n',
+ 'localo': '\t\tVector3 offset = F5_O->Get(k);\n',
+ 'localoff': '\t\tVector3 offset = F5_O->Off[k];\n',
+ 'refoff': '\t\tconst Vector3 &offset = F5_O->Off[k];\n',
+ 'memb': '\t\tconst Vector3 &r = F5_Ref(k); Vector3 offset; offset.X = r.X; offset.Y = r.Y; offset.Z = r.Z;\n',
+ 'ctor3': '\t\tconst Vector3 &r = F5_Ref(k); Vector3 offset(r.X, r.Y, r.Z);\n',
+ 'set3': '\t\tconst Vector3 &r = F5_Ref(k); Vector3 offset; offset.Set(r.X, r.Y, r.Z);\n',
+ 'set': '\t\tVector3 offset; offset.Set(F5_Ref(k));\n',
+ 'asg': '\t\tVector3 offset; offset = F5_Ref(k);\n',
+ 'idx': '\t\tconst Vector3 &r = F5_Ref(k); Vector3 offset; offset[0] = r[0]; offset[1] = r[1]; offset[2] = r[2];\n',
+ 'ctoridx': '\t\tconst Vector3 &r = F5_Ref(k); Vector3 offset(r[0], r[1], r[2]);\n',
+ 'ptr': '\t\tconst Vector3 *po = &F5_Ref(k); Vector3 offset = *po;\n',
+ 'two': '\t\tVector3 o1 = F5_Ref(k); Vector3 offset = o1;\n',
+}
+MATS = {
+ 'set': FRAME,
+ 'ctz': T4 + 'Vector3 zero(0.0f, 0.0f, 0.0f); Matrix3D frame(dir, side, up, zero);\n',
+ 'ctt': T4 + 'Matrix3D frame(dir, side, up, Vector3(0.0f, 0.0f, 0.0f));\n',
+}
+PRODS = {
+ 'op': PROD,
+ 'named': T4 + 'Vector3 rot = frame * offset; dir = dir + rot;\n',
+ 'pluseq': T4 + 'dir += frame * offset;\n',
+ 'rotst': T4 + 'Vector3 rot; Matrix3D::Rotate_Vector(frame, offset, &rot); dir = dir + rot;\n',
+ 'rotmem': T4 + 'dir = dir + frame.Rotate_Vector(offset);\n',
+ 'swap': T4 + 'dir = frame * offset + dir;\n',
+}
+FORMS = {}
+for ctx in ('plain', 'fc'):
+    for (on, o), (mn, m), (pn, p) in itertools.product(OFFS.items(), MATS.items(), PRODS.items()):
+        e = [('//OFFSET\n', o), (FRAME, m), (PROD, p)]
+        if ctx == 'fc':
+            e += [('//TOP\n', TOP), ('//COLOR\n', C1), ('//MID\n', C2)]
+        FORMS['%s_%s_%s_%s' % (ctx, on, mn, pn)] = e
+
+# ============================== m7.py ==============================
+# F5 m7 (scratch, diagnostic): three dot products in a row; what between them turns the next one's term order
+exec(open('.work/F5/common.py').read())
+PRE += ('extern const Vector3 &F5_Ref(int); extern void F5_Use(const Vector3 &); extern float F5_G[64]; extern void F5_F(float); extern int F5_I[64];\n'
+        'inline float F5_Dot(const Vector3 &a, const Vector3 &b) { return a.X*b.X + a.Y*b.Y + a.Z*b.Z; }\n'
+        'inline float F5_Dot4(const Vector4 &a, const Vector3 &b) { return a.X*b.X + a.Y*b.Y + a.Z*b.Z + a.W; }\n')
+HEAD = '\tVector3 a = F5_Ref(0); Vector3 b = F5_Ref(1); Vector3 c = F5_Ref(2); Vector3 d = F5_Ref(3); Vector3 e = F5_Ref(4);\n\tF5_Use(a); F5_Use(b); F5_Use(c); F5_Use(d); F5_Use(e);\n'
+BODY = HEAD + '//S0\n//B0\n//S1\n//B1\n//S2\n//B2\n//S3\n'
+def sums(kind, n=4):
+    out = []
+    for i, v in enumerate('acde'[:n]):
+        if kind == 'direct':
+            out.append('\tF5_G[%d] = %s.X*b.X + %s.Y*b.Y + %s.Z*b.Z;\n' % (i, v, v, v))
+        elif kind == 'inline':
+            out.append('\tF5_G[%d] = F5_Dot(%s, b);\n' % (i, v))
+        elif kind == 'len2':
+            out.append('\tF5_G[%d] = %s.Length2();\n' % (i, v))
+        elif kind == 'call':
+            out.append('\tF5_F(F5_Dot(%s, b));\n' % v)
+    return out
+FORMS = {}
+BETW = {
+ 'none': '',
+ 'f1': '\tF5_F(1.0f);\n',
+ 'gread': '\tF5_F(F5_G[40]);\n',
+ 'gcopy': '\tF5_G[41] = F5_G[40];\n',
+ 'icopy': '\tF5_I[41] = F5_I[40];\n',
+ 'prod1': '\tF5_G[41] = F5_G[40] * F5_G[42];\n',
+ 'prod2': '\tF5_G[41] = F5_G[40] * F5_G[42]; F5_G[43] = F5_G[44] * F5_G[45];\n',
+ 'sum2': '\tF5_G[41] = F5_G[40] + F5_G[42];\n',
+ 'leafb': '\tF5_G[41] = b.X;\n',
+ 'leafnew': '\tF5_G[41] = e.Y;\n',
+ 'if': '\tif (F5_I[40]) F5_F(2.0f);\n',
+}
+for kind in ('direct', 'inline', 'len2', 'call'):
+    s = sums(kind)
+    for bn, bt in BETW.items():
+        FORMS['%s_%s' % (kind, bn)] = [('//S0\n', s[0]), ('//S1\n', s[1]), ('//S2\n', s[2]), ('//S3\n', s[3]), ('//B0\n', bt), ('//B1\n', bt.replace('4', '5')), ('//B2\n', bt.replace('4', '6'))]
+
+# ============================== m8.py ==============================
+# F5 m8 (scratch, diagnostic): a.X*b.X + a.Y*b.Y + a.Z*b.Z against the order of earlier direct reads of the six leaves
+exec(open('.work/F5/common.py').read())
+import itertools
+PRE += 'extern const Vector3 &F5_Ref(int); extern void F5_Use(const Vector3 &); extern float F5_G[64];\n'
+BODY = '\tVector3 a = F5_Ref(0); Vector3 b = F5_Ref(1);\n\tF5_Use(a); F5_Use(b);\n//READS\n\tF5_G[0] = a.X*b.X + a.Y*b.Y + a.Z*b.Z;\n'
+LV = ['a.X', 'a.Y', 'a.Z', 'b.X', 'b.Y', 'b.Z']
+FORMS = {}
+for n in (1, 2, 3):
+    for p in itertools.permutations(range(6), n):
+        FORMS['r' + ''.join(LV[i].replace('.', '') for i in p)] = [('//READS\n', ''.join('\tF5_G[%d] = %s;\n' % (j + 1, LV[i]) for j, i in enumerate(p)))]
+import random
+random.seed(5)
+perms = list(itertools.permutations(range(6)))
+for p in random.sample(perms, 120):
+    FORMS['r' + ''.join(LV[i].replace('.', '') for i in p)] = [('//READS\n', ''.join('\tF5_G[%d] = %s;\n' % (j + 1, LV[i]) for j, i in enumerate(p)))]

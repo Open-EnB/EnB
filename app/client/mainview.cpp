@@ -797,7 +797,7 @@ WW3DErrorType MainViewClass::Render_Planet_Mode(float znear, float zfar)
 
 
 
-// the day / night colour: the value a quarter of the source's, plus a half (0x50EE60, out of line; Update inlines it)
+// the day / night colour: the value a quarter of the source's, plus a half (0x50EE60, out of line, no caller; Update 0x50F1B0 has no floor / ftol call, so it is not inlined there)
 Vector3 Unknown_50EE60(const Vector3 &source)
 {
 	Vector3 hsv;
