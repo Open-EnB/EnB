@@ -93,9 +93,9 @@ class AttribFunctionModClass : public AttribModClass  // NAME 2: what it is
 public:
 	AttribFunctionModClass(const RefCountPtr<AttribValueFunctionClass> &function, int type, void *owner);	// 0x4DB990
 	virtual ~AttribFunctionModClass();															// 0x4DBAA0
-	virtual int Get_Type() { return Type; }													// 0x4DBB40
+	virtual int Get_Type();																		// 0x4DBB40
 	virtual float Get_Value();																		// 0x4DBB60
-	virtual void *Get_Owner() { return Owner; }												// 0x4DBBA0
+	virtual void *Get_Owner();																// 0x4DBBA0
 
 	RefCountPtr<AttribValueFunctionClass> ValueFunction;									// +0x04
 	int Type;																							// +0x08  // NAME 2: as AttribModValueClass
