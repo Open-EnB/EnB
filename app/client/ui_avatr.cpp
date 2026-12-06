@@ -1302,8 +1302,8 @@ void AvatarCreationInterface::Unknown_55B540(int zoom)
 	Unknown_55A550(1, 0, 0, 0);
 }
 
-static inline RefCountPtr<RenderObjClass> Unknown_55BAC0_Model(RenderObjClass *robj) { robj->Num_Refs(); robj->Num_Refs(); return(Create_Peek(robj)); }	// NAME 1 neutral [robj 2]: (D10). device (D302): dead-read x2 (inline layer), holds 0x55BAC0; 0x55BAC0's inline layer over 0x497300; the two dead Num_Refs() reads are a budget device (D272, provisional: not known to be the client's): with them the third temporary's and the model's ~RefCountPtr stay out of line as the client's (0x40E2D2), with one or none the third temporary's is inline (attempts.py show 0x55BAC0)
-// 0x55BAC0 (each model through gd_robj.h's Peek_Render_Obj() and the layer above; every block the same if / else of two Rotate_Y calls, as ui_avatar_cust.cpp's 0x550A10)
+// Unknown_55BAC0: each model through gd_robj.h's Peek_Render_Obj() and ref_ptr.h's Create_Peek (0x497300); every block picks between two Rotate_Y calls with a conditional
+// 0x55BAC0 (an if / else of the same two calls inlines the third temporary's ~RefCountPtr, which the client calls)
 void AvatarCreationInterface::Unknown_55BAC0()
 {
 	if (Unknown088 != 2) {
@@ -1312,36 +1312,36 @@ void AvatarCreationInterface::Unknown_55BAC0()
 	float time = WW3D::Get_Frame_Time() * 0.001f;
 	float slow = time * 0.3f;
 	float fast = time + time;
-	RefCountPtr<RenderObjClass> model = Unknown_55BAC0_Model(Unknown124[12]->Peek_Render_Obj());
+	RefCountPtr<RenderObjClass> model = Create_Peek(Unknown124[12]->Peek_Render_Obj());	// NAME 2 builder: the metal button's render object
 	if (model) {
 		Matrix3D tm = model->Get_Transform();
-		if (Unknown1BC.Metal == 0) {
-			tm.Rotate_Y(fast);
-		} else {
-			tm.Rotate_Y(slow);
-		}
+		(Unknown1BC.Metal == 0) ? tm.Rotate_Y(fast) : tm.Rotate_Y(slow);
+
+
+
+
 		model->Set_Transform(tm);
 		Unknown124[12]->Update_Flash_Transform();
 	}
-	model = Unknown_55BAC0_Model(Unknown124[13]->Peek_Render_Obj());
+	model = Create_Peek(Unknown124[13]->Peek_Render_Obj());
 	if (model) {
 		Matrix3D tm = model->Get_Transform();
-		if (Unknown1BC.Metal == 1) {
-			tm.Rotate_Y(fast);
-		} else {
-			tm.Rotate_Y(slow);
-		}
+		(Unknown1BC.Metal == 1) ? tm.Rotate_Y(fast) : tm.Rotate_Y(slow);
+
+
+
+
 		model->Set_Transform(tm);
 		Unknown124[13]->Update_Flash_Transform();
 	}
-	model = Unknown_55BAC0_Model(Unknown124[14]->Peek_Render_Obj());
+	model = Create_Peek(Unknown124[14]->Peek_Render_Obj());
 	if (model) {
 		Matrix3D tm = model->Get_Transform();
-		if (Unknown1BC.Metal == 2) {
-			tm.Rotate_Y(fast);
-		} else {
-			tm.Rotate_Y(slow);
-		}
+		(Unknown1BC.Metal == 2) ? tm.Rotate_Y(fast) : tm.Rotate_Y(slow);
+
+
+
+
 		model->Set_Transform(tm);
 		Unknown124[14]->Update_Flash_Transform();
 	}
@@ -1546,18 +1546,18 @@ void AvatarCreationInterface::Unknown_55B9A0(int arg)
 // 0x5582A0 (the gender button: the offsets saved for the old
 // gender; the other gender's avatar kept at +0x1CC comes back (+0x2D8), or the first time a copy of this one
 // in the other gender with the palettes' default colours; the old description is then kept at +0x1CC)
-//
+// (the avatars' descriptions through Get_Desc(): with the member read directly the last ~RefCountPtr<AvatarClass> is called, the client inlines it)
 void AvatarCreationInterface::Unknown_5582A0()
 {
 	RefCountPtr<RenderObjClass> model = Create_Peek(Unknown08C->Peek_Model());	// NAME 2 builder: the render object it peeks
 	RefCountPtr<AvatarClass> desc = Create_Peek(Unknown08C->Peek_Unknown194());
-	AvatarDescriptionClass old(desc->Desc);
+	AvatarDescriptionClass old(*desc->Get_Desc());
 	Unknown08C->Unknown_67C270(Unknown184, 7, old.Gender);
 	Vector2 *v164 = &Unknown164;
 	Unknown08C->Unknown_67C310(v164, old.Gender);
 	Vector3 *v170 = &Unknown170;
 	Unknown08C->Unknown_67C380(v170, old.Gender);
-	desc->Desc.Gender = (desc->Desc.Gender == 0);
+	desc->Get_Desc()->Gender = (desc->Get_Desc()->Gender == 0);
 	Update_Gender_Text();
 	if (Unknown2D8) {
 		Unknown08C->Unknown_67A3F0();
@@ -1567,7 +1567,7 @@ void AvatarCreationInterface::Unknown_5582A0()
 		Unknown08C->Unknown_67C2E0(v164, Unknown1CC.Gender);
 		Unknown08C->Unknown_67C340(v170, Unknown1CC.Gender);
 	} else {
-		AvatarDescriptionClass copy(desc->Desc);
+		AvatarDescriptionClass copy(*desc->Get_Desc());
 		Unknown08C->Unknown_67A3F0();
 		Unknown08C->Unknown_67A440(&copy, true);
 		Unknown_559900();
@@ -1594,7 +1594,7 @@ void AvatarCreationInterface::Unknown_5582A0()
 	avatar->Unknown232 = true;
 	Unknown094->Unknown_84(avatar);
 	Unknown08C->Stop_Speech();
-	if (avatar->Desc.Gender == 1) {
+	if (avatar->Get_Desc()->Gender == 1) {
 		Unknown08C->Queue_Speech("1492_00_350se.mp3");
 	} else {
 		Unknown08C->Queue_Speech("1492_00_349se.mp3");
