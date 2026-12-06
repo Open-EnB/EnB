@@ -7,7 +7,7 @@ comment. The function is the next signature after a comment at column 0, otherwi
 above the line (best effort: check the line). Regenerate with `python tools/re/notexact.py`;
 edit the comments in the code, not this file.
 
-153 entries in 89 files.
+151 entries in 87 files.
 
 | File:line | Function | Form | Comment |
 |---|---|---|---|
@@ -162,5 +162,3 @@ edit the comments in the code, not this file.
 | `ww3d2/ww3d.cpp:2080` | `WW3D::Set_Gamma` | marker | NOT EXACT 0x9182C0 (register-only: the rectangle block's load order and registers, 5 masked rows; attempts.py show 0x9182C0) EnB: WW3D::Update_Movie_Capture (line 1570 at the freeze): E&B moves the window rectangle to the origin after GetWindowRect, as in its Make_Screen_Shot (0x918B68: the size into right / bottom, left and top zeroed before |
 | `ww3d2/ww3d.cpp:2083` | `WW3D::Set_Gamma` | mention | NOT EXACT 0x918B20 (register-only: the same 5-row block as Make_Screen_Shot's 0x918403; attempts.py show 0x918B20) EnB: Line 119 at the freeze: #include "unknown_jpeg.h" (JPEGWriterClass, Make_Screen_Shot's JPG case), on a blank line EnB: Line 1688 at the freeze: Zero Hour's (0x918DA0 with _Invalidate_Textures inlined, 0x918E60), placed as the client orders them EnB: WW3D::On_Deactivate_App (line ... |
 | `wwlib/unknown_jpeg.cpp:288` | `JPEGWriterClass::Encode_Component` | marker | NOT EXACT 0x9E3BD0: register (the outer loop bound: the client counts blocks_y - 1 from a copy, lea eax, [esi-1], ours decrements esi; the row / column pointer slots swapped; attempts.py show 0x9E3BD0) |
-| `wwshade/shddef.cpp:218` | `ShdDefClass::Load_Variables` | mention | NOT EXACT 0xA0EC30: the client's StringClass(const TCHAR *) calls _mbslen (wwshade built with _MBCS, docs/library-matching.md); with _MBCS it differs only in a null test the client keeps after the call |
-| `wwshade/shdmesh.cpp:645` | `ShdMeshClass::Peek_Sub_Mesh` | mention | NOT EXACT 0xA08F80: the client's StringClass(const TCHAR *) calls _mbslen (wwshade built with _MBCS, docs/library-matching.md), ours inlines strlen |
