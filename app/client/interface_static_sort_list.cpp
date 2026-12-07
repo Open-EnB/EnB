@@ -191,15 +191,15 @@ static bool Unknown_BE67E0;  // 0xBE67E0 (.bss, never written: every render obje
 
 
 
-
-
-
-
-
-
-
-
-
+InterfaceStaticSortListClass::InterfaceStaticSortListClass() :
+	LastRenderObj(NULL),
+	PIPPolyBudget(0)
+{
+	FrontInterface = Create_NEW(new InterfaceRenderClass(NULL, 0));
+	BackInterface = Create_NEW(new InterfaceRenderClass(NULL, 0));
+	InterfaceVector.push_back(BackInterface);
+	InterfaceVector.push_back(FrontInterface);
+}
 
 InterfaceStaticSortListClass::~InterfaceStaticSortListClass()
 {

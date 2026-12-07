@@ -1759,8 +1759,8 @@ Base copy: reconstructed. Headers: 727 from reconstructed.
 | input/inpkeys.cpp | reconstructed | 51 | 0 | - | - | - |  |
 | input/input.cpp | reconstructed | 47 | 0 | - | - | - |  |
 | client/interface_key_entry.cpp | reconstructed | 5 | 0 | - | - | - |  |
-| client/interface_scene.cpp | reconstructed | 69 | 0 | - | - | - |  |
-| client/interface_static_sort_list.cpp | reconstructed | 81 | 0 | - | - | - |  |
+| client/interface_scene.cpp | reconstructed | 27 | 0 | - | - | - |  |
+| client/interface_static_sort_list.cpp | reconstructed | 96 | 0 | - | - | - |  |
 | common/interrupt_defs.cpp | reconstructed | 2 | 0 | - | - | - |  |
 | client/intrface.cpp | reconstructed | 67 | 0 | - | - | - |  |
 | client/intrlist.cpp | reconstructed | 59 | 0 | - | - | - |  |

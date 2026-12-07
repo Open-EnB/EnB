@@ -9,7 +9,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 |---|---|---|---|
 | 5 | the client names it (a string, RTTI, an assert, `__FILE__`, the thunk order) | 3956 | 652 |
 | 4 | unused | 0 | 0 |
-| 3 | two models agree, and the name follows the conventions | 6089 | 0 |
+| 3 | two models agree, and the name follows the conventions | 6090 | 0 |
 | 2 | one namer's description of what it is or does | 11447 | 3063 |
 | 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 16335 | 4444 |
 
@@ -3413,7 +3413,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `poly_budget` | `app/client/interface_static_sort_list.h:79` | neutral |
 | 1 | `sort_level` | `app/client/interface_static_sort_list.h:79` | neutral |
 | 1 | `Render` | `app/client/interface_static_sort_list.h:88` | neutral |
-| 1 | `Render` | `app/client/interface_static_sort_list.h:118` | neutral |
+| 1 | `Render` | `app/client/interface_static_sort_list.h:110` | neutral |
 | 1 | `Unknown70` | `app/client/intrface.cpp:71` | untagged neutral name |
 | 1 | `Unknown78` | `app/client/intrface.cpp:73` | untagged neutral name |
 | 1 | `Unknown_50` | `app/client/intrface.cpp:82` | untagged neutral name |
@@ -18835,15 +18835,15 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `index` | `app/client/interface_static_sort_list.h:53` | builder: parameter of InterfaceRenderClass |
 | 2 | `PIPScenes` | `app/client/interface_static_sort_list.h:69` | the asserts' 'find == PIPScenes.end()' |
 | 2 | `PIPSceneStruct` | `app/client/interface_static_sort_list.h:76` | the asserts' pip_scene |
-| 2 | `ui` | `app/client/interface_static_sort_list.h:119` | builder: parameter of Add_Interface |
-| 2 | `ui` | `app/client/interface_static_sort_list.h:120` | builder: parameter of Remove_Interface |
-| 2 | `ui` | `app/client/interface_static_sort_list.h:121` | builder: parameter of Interface_To_Front |
-| 2 | `ui` | `app/client/interface_static_sort_list.h:122` | builder: parameter of Set_Current_Interface |
-| 2 | `robj` | `app/client/interface_static_sort_list.h:129` | builder: parameter of Find_Interface |
-| 2 | `InterfaceVector` | `app/client/interface_static_sort_list.h:134` | the asserts' |
-| 2 | `LastInterface` | `app/client/interface_static_sort_list.h:138` | the asserts' |
-| 2 | `PIPScenes` | `app/client/interface_static_sort_list.h:139` | the asserts' |
-| 2 | `PIPPolyBudget` | `app/client/interface_static_sort_list.h:140` | the asserts' |
+| 2 | `ui` | `app/client/interface_static_sort_list.h:111` | builder: parameter of Add_Interface |
+| 2 | `ui` | `app/client/interface_static_sort_list.h:112` | builder: parameter of Remove_Interface |
+| 2 | `ui` | `app/client/interface_static_sort_list.h:113` | builder: parameter of Interface_To_Front |
+| 2 | `ui` | `app/client/interface_static_sort_list.h:114` | builder: parameter of Set_Current_Interface |
+| 2 | `robj` | `app/client/interface_static_sort_list.h:121` | builder: parameter of Find_Interface |
+| 2 | `InterfaceVector` | `app/client/interface_static_sort_list.h:126` | the asserts' |
+| 2 | `LastInterface` | `app/client/interface_static_sort_list.h:130` | the asserts' |
+| 2 | `PIPScenes` | `app/client/interface_static_sort_list.h:131` | the asserts' |
+| 2 | `PIPPolyBudget` | `app/client/interface_static_sort_list.h:132` | the asserts' |
 | 2 | `manager` | `app/client/intrface.cpp:197` | builder: holds ControlKeysManager::Get((SpaceClientClass *)(Client ? Client->As_Space_Client() : 0)) |
 | 2 | `manager` | `app/client/intrface.cpp:228` | builder: holds ControlKeysManager::Get((SpaceClientClass *)(Client ? Client->As_Space_Client() : 0)) |
 | 2 | `keep` | `app/client/intrface.cpp:278` | builder |
@@ -29171,23 +29171,24 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 3 | `InterfaceMapType` | `app/client/interface_static_sort_list.h:100` | agree qwen+sonnet: neutral |
 | 3 | `RenderObjMapType` | `app/client/interface_static_sort_list.h:101` | agree qwen+sonnet: neutral |
 | 3 | `PIPSceneMapType` | `app/client/interface_static_sort_list.h:102` | agree qwen+sonnet: neutral |
-| 3 | `Add_Interface` | `app/client/interface_static_sort_list.h:119` | agree qwen+sonnet: neutral |
-| 3 | `Remove_Interface` | `app/client/interface_static_sort_list.h:120` | agree qwen+sonnet: neutral |
-| 3 | `Interface_To_Front` | `app/client/interface_static_sort_list.h:121` | agree qwen+sonnet: neutral |
-| 3 | `Set_Current_Interface` | `app/client/interface_static_sort_list.h:122` | agree qwen+sonnet: neutral |
-| 3 | `Set_Current_Front` | `app/client/interface_static_sort_list.h:123` | agree qwen+sonnet: neutral |
-| 3 | `Set_Current_Back` | `app/client/interface_static_sort_list.h:124` | agree qwen+sonnet: neutral |
-| 3 | `Add_Render_Object` | `app/client/interface_static_sort_list.h:125` | agree qwen+sonnet: neutral |
-| 3 | `Remove_Render_Object` | `app/client/interface_static_sort_list.h:126` | agree qwen+sonnet: neutral |
-| 3 | `Add_PIP_Scene` | `app/client/interface_static_sort_list.h:127` | agree qwen+sonnet: neutral |
-| 3 | `Remove_PIP_Scene` | `app/client/interface_static_sort_list.h:128` | agree qwen+sonnet: neutral |
-| 3 | `Find_Interface` | `app/client/interface_static_sort_list.h:129` | agree qwen+sonnet: neutral |
-| 3 | `CurrentInterface` | `app/client/interface_static_sort_list.h:131` | agree qwen+sonnet: the asserts' |
-| 3 | `FrontInterface` | `app/client/interface_static_sort_list.h:132` | agree qwen+sonnet: the asserts' |
-| 3 | `BackInterface` | `app/client/interface_static_sort_list.h:133` | agree qwen+sonnet: neutral (FrontInterface's opposite) |
-| 3 | `InterfaceMap` | `app/client/interface_static_sort_list.h:135` | agree qwen+sonnet: the asserts' |
-| 3 | `RenderObjMap` | `app/client/interface_static_sort_list.h:136` | agree qwen+sonnet: the asserts' |
-| 3 | `LastRenderObj` | `app/client/interface_static_sort_list.h:137` | agree qwen+sonnet: neutral |
+| 3 | `InterfaceStaticSortListClass` | `app/client/interface_static_sort_list.h:104` | agree qwen+sonnet: constructor |
+| 3 | `Add_Interface` | `app/client/interface_static_sort_list.h:111` | agree qwen+sonnet: neutral |
+| 3 | `Remove_Interface` | `app/client/interface_static_sort_list.h:112` | agree qwen+sonnet: neutral |
+| 3 | `Interface_To_Front` | `app/client/interface_static_sort_list.h:113` | agree qwen+sonnet: neutral |
+| 3 | `Set_Current_Interface` | `app/client/interface_static_sort_list.h:114` | agree qwen+sonnet: neutral |
+| 3 | `Set_Current_Front` | `app/client/interface_static_sort_list.h:115` | agree qwen+sonnet: neutral |
+| 3 | `Set_Current_Back` | `app/client/interface_static_sort_list.h:116` | agree qwen+sonnet: neutral |
+| 3 | `Add_Render_Object` | `app/client/interface_static_sort_list.h:117` | agree qwen+sonnet: neutral |
+| 3 | `Remove_Render_Object` | `app/client/interface_static_sort_list.h:118` | agree qwen+sonnet: neutral |
+| 3 | `Add_PIP_Scene` | `app/client/interface_static_sort_list.h:119` | agree qwen+sonnet: neutral |
+| 3 | `Remove_PIP_Scene` | `app/client/interface_static_sort_list.h:120` | agree qwen+sonnet: neutral |
+| 3 | `Find_Interface` | `app/client/interface_static_sort_list.h:121` | agree qwen+sonnet: neutral |
+| 3 | `CurrentInterface` | `app/client/interface_static_sort_list.h:123` | agree qwen+sonnet: the asserts' |
+| 3 | `FrontInterface` | `app/client/interface_static_sort_list.h:124` | agree qwen+sonnet: the asserts' |
+| 3 | `BackInterface` | `app/client/interface_static_sort_list.h:125` | agree qwen+sonnet: neutral (FrontInterface's opposite) |
+| 3 | `InterfaceMap` | `app/client/interface_static_sort_list.h:127` | agree qwen+sonnet: the asserts' |
+| 3 | `RenderObjMap` | `app/client/interface_static_sort_list.h:128` | agree qwen+sonnet: the asserts' |
+| 3 | `LastRenderObj` | `app/client/interface_static_sort_list.h:129` | agree qwen+sonnet: neutral |
 | 3 | `scene` | `app/client/intrface.cpp:82` | agree qwen+sonnet |
 | 3 | `scene` | `app/client/intrface.cpp:180` | agree qwen+sonnet |
 | 3 | `scene` | `app/client/intrface.cpp:280` | agree qwen+sonnet |
