@@ -6,9 +6,9 @@ CreatePacketClass::CreatePacketClass(int game_id, short base_asset, char type, f
 	GameID(game_id), Scale(scale), BaseAsset(base_asset), Type(type), HSV(hsv)
 {
 	if (channel == -1) {
-		Unknown24 = Unknown_14(GameID, Type);
+		Unknown24 = Get_Object_Channel(GameID, Type);
 	} else {
-		Unknown24 = Unknown_14(channel, Type);
+		Unknown24 = Get_Object_Channel(channel, Type);
 	}
 }
 
@@ -52,6 +52,6 @@ int CreatePacketClass::Get_Debug_String(char *buffer, int)  // NAME 5 thunk conf
 **	  names: 'Name=%d'), the constructors' stores in the initialiser list.
 **	* The sending constructor 0x87F920 (no caller left): HSV a Vector3 (the client copies it as one
 **	  struct after the initialiser list's stores), its fifth argument unused, the channel if / else around
-**	  two Unknown_14 calls (a ?: form loads the argument before the push).
+**	  two Get_Object_Channel calls (a ?: form loads the argument before the push).
 **	* The file name is provisional (provisional, pk + its first named class's name).
 */

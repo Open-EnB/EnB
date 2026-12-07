@@ -244,7 +244,7 @@ void RadioMainInterface::Unknown_5EA370()
 		Client->As_Space_Client()->Unknown_74D990(CHAT_TYPE_ERROR_SYSTEM, "Another request is pending. Cannot create a new channel.", 0);
 		return;
 	}
-	int id = Client->PlayerID;	// NAME 1: neutral (D10)
+	int id = Client->Get_Unknown1138();	// NAME 1: neutral (D10)
 	ClientChatRequestPacketClass packet(4, id);
 
 	packet.Unknown24 = std::string("");
@@ -257,7 +257,7 @@ void RadioMainInterface::Unknown_5EA550()
 {
 	SpaceClientClass *sclient = Client->As_Space_Client();	// NAME 1: neutral (D10)
 	ChatPanelInterface *chat = sclient->ChatPanel.Peek();	// NAME 1: neutral (D10)
-	int id = Client->PlayerID;	// NAME 1: neutral (D10)
+	int id = Client->Get_Unknown1138();	// NAME 1: neutral (D10)
 	ClientChatRequestPacketClass packet(0x15, id);
 	packet.Unknown34 = std::string("none");
 	packet.Unknown24 = chat->Unknown_5682C0();
@@ -274,7 +274,7 @@ void RadioMainInterface::Leave_Channel()
 		return;
 	}
 	if (chat->Unknown_5682C0() != "") {
-		int id = Client->PlayerID;	// NAME 1: neutral (D10)
+		int id = Client->Get_Unknown1138();	// NAME 1: neutral (D10)
 		ClientChatRequestPacketClass packet(7, id);
 		packet.Unknown24 = chat->Unknown_5682C0();
 		Client->Send_Packet(&packet);

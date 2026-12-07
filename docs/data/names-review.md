@@ -10,8 +10,8 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 5 | the client names it (a string, RTTI, an assert, `__FILE__`, the thunk order) | 3956 | 652 |
 | 4 | unused | 0 | 0 |
 | 3 | two models agree, and the name follows the conventions | 6090 | 0 |
-| 2 | one namer's description of what it is or does | 11447 | 3063 |
-| 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 16335 | 4444 |
+| 2 | one namer's description of what it is or does | 11450 | 3063 |
+| 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 16331 | 4446 |
 
 ## For review (score 3 and below)
 
@@ -2541,6 +2541,8 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_7A5400` | `app/client/galaxy_map_client.cpp:194` | untagged neutral name |
 | 1 | `Unknown_7A5470` | `app/client/galaxy_map_client.cpp:204` | untagged neutral name |
 | 1 | `Unknown_7A54F0` | `app/client/galaxy_map_client.cpp:213` | untagged neutral name |
+| 1 | `channel` | `app/client/galaxy_map_client.cpp:227` | neutral (D10) |
+| 1 | `Get_Unknown1138` | `app/client/galaxy_map_client.cpp:227` | untagged neutral name |
 | 1 | `sclient` | `app/client/galaxy_map_client.h:33` | neutral: parameter of buffer |
 | 1 | `Unknown_7A4C50` | `app/client/galaxy_map_client.h:33` | untagged neutral name |
 | 1 | `Unknown_7A52F0` | `app/client/galaxy_map_client.h:38` | untagged neutral name |
@@ -4664,6 +4666,8 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_69F540` | `app/client/sbaseview.cpp:963` | untagged neutral name |
 | 1 | `Unknown_69F850` | `app/client/sbaseview.cpp:1014` | untagged neutral name |
 | 1 | `Unknown_69F8F0` | `app/client/sbaseview.cpp:1036` | untagged neutral name |
+| 1 | `id` | `app/client/sbaseview.cpp:1085` | neutral (D10) |
+| 1 | `Get_Unknown1138` | `app/client/sbaseview.cpp:1085` | untagged neutral name |
 | 1 | `Unknown_5685C0` | `app/client/sbaseview.cpp:1102` | untagged neutral name |
 | 1 | `Unknown_568690` | `app/client/sbaseview.cpp:1106` | untagged neutral name |
 | 1 | `Unknown_88` | `app/client/sbaseview.cpp:1165` | untagged neutral name |
@@ -5409,10 +5413,8 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `name` | `app/client/sclient.h:128` | what the handler passes |
 | 1 | `channel` | `app/client/sclient.h:128` | what the handler passes |
 | 1 | `Unknown_750F70` | `app/client/sclient.h:128` | untagged neutral name |
-| 1 | `color` | `app/client/sclient.h:129` | what the handler passes |
-| 1 | `text` | `app/client/sclient.h:129` | what the handler passes |
-| 1 | `a` | `app/client/sclient.h:129` | what the handler passes |
-| 1 | `Unknown_74D990` | `app/client/sclient.h:129` | untagged neutral name |
+| 1 | `text` | `app/client/sclient.h:129` | neutral: parameter of Unknown_74D990 |
+| 1 | `a` | `app/client/sclient.h:129` | neutral: parameter of Unknown_74D990 |
 | 1 | `message` | `app/client/sclient.h:130` | the packet's fields |
 | 1 | `id` | `app/client/sclient.h:130` | the packet's fields |
 | 1 | `type` | `app/client/sclient.h:130` | the packet's fields |
@@ -7109,6 +7111,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_74C530` | `app/client/ui_avatar_cust.cpp:964` | untagged neutral name |
 | 1 | `Unknown_74C3B0` | `app/client/ui_avatar_cust.cpp:965` | untagged neutral name |
 | 1 | `Unknown_6435E0` | `app/client/ui_avatar_cust.cpp:968` | untagged neutral name |
+| 1 | `Get_Unknown1138` | `app/client/ui_avatar_cust.cpp:970` | untagged neutral name |
 | 1 | `UIAvatrUnknown2ECStruct` | `app/client/ui_avatar_cust.cpp:998` | untagged neutral name |
 | 1 | `Unknown_585D10` | `app/client/ui_avatar_cust.cpp:1000` | untagged neutral name |
 | 1 | `Unknown08` | `app/client/ui_avatar_cust.cpp:1051` | untagged neutral name |
@@ -7118,6 +7121,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_588A70` | `app/client/ui_avatar_cust.cpp:2266` | untagged neutral name |
 | 1 | `Unknown_5890B0` | `app/client/ui_avatar_cust.cpp:2280` | untagged neutral name |
 | 1 | `Unknown_8493F0` | `app/client/ui_avatar_cust.cpp:2320` | untagged neutral name |
+| 1 | `id` | `app/client/ui_avatar_cust.cpp:2335` | neutral (D10) |
 | 1 | `ui_avatar_cust.h` | `app/client/ui_avatar_cust.h:3` | provisional header name for ui_avatar_cust.cpp |
 | 1 | `UIAvatrUnknown2ECStruct` | `app/client/ui_avatar_cust.h:21` | untagged neutral name |
 | 1 | `view` | `app/client/ui_avatar_cust.h:68` | what 0x69F8F0 passes |
@@ -7950,6 +7954,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_74D990` | `app/client/ui_cpit.cpp:1115` | untagged neutral name |
 | 1 | `CockpitInterface::Unknown_581CE0` | `app/client/ui_cpit.cpp:1159` | neutral |
 | 1 | `Unknown_581E60` | `app/client/ui_cpit.cpp:1182` | untagged neutral name |
+| 1 | `Get_Unknown1138` | `app/client/ui_cpit.cpp:1189` | untagged neutral name |
 | 1 | `Unknown_581F90` | `app/client/ui_cpit.cpp:1192` | untagged neutral name |
 | 1 | `Unknown_744560` | `app/client/ui_cpit.cpp:1209` | untagged neutral name |
 | 1 | `Unknown_5820C0` | `app/client/ui_cpit.cpp:1224` | untagged neutral name |
@@ -7967,7 +7972,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `t` | `app/client/ui_cpit.cpp:1463` | neutral: the MinSpeed field, a filler |
 | 1 | `t` | `app/client/ui_cpit.cpp:1463` | neutral: parameter of t |
 | 1 | `Unknown_7BD980` | `app/client/ui_cpit.cpp:1616` | untagged neutral name |
-| 1 | `Get_Unknown1138` | `app/client/ui_cpit.cpp:1617` | untagged neutral name |
 | 1 | `Unknown_79B2B0` | `app/client/ui_cpit.cpp:1630` | untagged neutral name |
 | 1 | `t` | `app/client/ui_cpit.cpp:1743` | neutral: the IsAutoFollowing field, a filler |
 | 1 | `t` | `app/client/ui_cpit.cpp:1743` | neutral: parameter of t |
@@ -8204,6 +8208,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_590E50` | `app/client/ui_friends.cpp:191` | untagged neutral name |
 | 1 | `Unknown_6F5A40` | `app/client/ui_friends.cpp:195` | untagged neutral name |
 | 1 | `Unknown_64A2B0` | `app/client/ui_friends.cpp:219` | untagged neutral name |
+| 1 | `Get_Unknown1138` | `app/client/ui_friends.cpp:239` | untagged neutral name |
 | 1 | `Unknown_5908B0` | `app/client/ui_friends.cpp:254` | untagged neutral name |
 | 1 | `Unknown_591C30` | `app/client/ui_friends.cpp:265` | untagged neutral name |
 | 1 | `FriendsInterface::Change_View` | `app/client/ui_friends.cpp:282` | neutral |
@@ -8214,7 +8219,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_64A240` | `app/client/ui_friends.cpp:449` | untagged neutral name |
 | 1 | `Unknown14` | `app/client/ui_friends.cpp:452` | untagged neutral name |
 | 1 | `FriendsInterface::Unknown_5913E0` | `app/client/ui_friends.cpp:606` | neutral |
-| 1 | `Get_Unknown1138` | `app/client/ui_friends.cpp:652` | untagged neutral name |
 | 1 | `Unknown_74D990` | `app/client/ui_friends.cpp:724` | untagged neutral name |
 | 1 | `Unknown_5658B0` | `app/client/ui_friends.cpp:727` | untagged neutral name |
 | 1 | `Unknown_744E70` | `app/client/ui_friends.cpp:728` | untagged neutral name |
@@ -9351,6 +9355,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_Strip_Tags` | `app/client/ui_missn.cpp:455` | untagged neutral name |
 | 1 | `Unknown_744560` | `app/client/ui_missn.cpp:542` | untagged neutral name |
 | 1 | `Unknown_5890B0` | `app/client/ui_missn.cpp:669` | untagged neutral name |
+| 1 | `Get_Unknown1138` | `app/client/ui_missn.cpp:693` | untagged neutral name |
 | 1 | `Unknown_5C6960` | `app/client/ui_missn.cpp:719` | untagged neutral name |
 | 1 | `ui_missn.h` | `app/client/ui_missn.h:4` | provisional header name for ui_missn.cpp |
 | 1 | `MAX_GADGETS` | `app/client/ui_missn.h:26` | the constructor clears 5 (+0xD8..+0xE8) |
@@ -9429,6 +9434,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `OptionChannelInterface::Unknown_5C92D0` | `app/client/ui_option_channel.cpp:169` | neutral |
 | 1 | `Unknown_5689D0` | `app/client/ui_option_channel.cpp:222` | untagged neutral name |
 | 1 | `id` | `app/client/ui_option_channel.cpp:229` | neutral (D10) |
+| 1 | `Get_Unknown1138` | `app/client/ui_option_channel.cpp:229` | untagged neutral name |
 | 1 | `Unknown24` | `app/client/ui_option_channel.cpp:231` | untagged neutral name |
 | 1 | `Unknown34` | `app/client/ui_option_channel.cpp:232` | untagged neutral name |
 | 1 | `id` | `app/client/ui_option_channel.cpp:239` | neutral (D10) |
@@ -9801,6 +9807,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_42ECF0` | `app/client/ui_playeropt.cpp:248` | untagged neutral name |
 | 1 | `Unknown_64A220` | `app/client/ui_playeropt.cpp:273` | untagged neutral name |
 | 1 | `Unknown_64A240` | `app/client/ui_playeropt.cpp:276` | untagged neutral name |
+| 1 | `Get_Unknown1138` | `app/client/ui_playeropt.cpp:277` | untagged neutral name |
 | 1 | `Unknown14` | `app/client/ui_playeropt.cpp:279` | untagged neutral name |
 | 1 | `Unknown_5DA600` | `app/client/ui_playeropt.cpp:412` | untagged neutral name |
 | 1 | `Unknown_5DA780` | `app/client/ui_playeropt.cpp:424` | untagged neutral name |
@@ -10064,6 +10071,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `password` | `app/client/ui_radio_entry.cpp:227` | neutral (D10) |
 | 1 | `verify` | `app/client/ui_radio_entry.cpp:228` | neutral (D10) |
 | 1 | `Unknown_6D0A70` | `app/client/ui_radio_entry.cpp:233` | untagged neutral name |
+| 1 | `Get_Unknown1138` | `app/client/ui_radio_entry.cpp:257` | untagged neutral name |
 | 1 | `Unknown24` | `app/client/ui_radio_entry.cpp:259` | untagged neutral name |
 | 1 | `Unknown_5682C0` | `app/client/ui_radio_entry.cpp:259` | untagged neutral name |
 | 1 | `Unknown34` | `app/client/ui_radio_entry.cpp:260` | untagged neutral name |
@@ -10095,6 +10103,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_74D990` | `app/client/ui_radio_join.cpp:167` | untagged neutral name |
 | 1 | `Unknown_5682C0` | `app/client/ui_radio_join.cpp:170` | untagged neutral name |
 | 1 | `id` | `app/client/ui_radio_join.cpp:171` | neutral (D10) |
+| 1 | `Get_Unknown1138` | `app/client/ui_radio_join.cpp:171` | untagged neutral name |
 | 1 | `Unknown24` | `app/client/ui_radio_join.cpp:173` | untagged neutral name |
 | 1 | `id` | `app/client/ui_radio_join.cpp:176` | neutral (D10) |
 | 1 | `Unknown34` | `app/client/ui_radio_join.cpp:179` | untagged neutral name |
@@ -10114,6 +10123,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown0C0` | `app/client/ui_radio_list.cpp:181` | untagged neutral name |
 | 1 | `Unknown_42ECF0` | `app/client/ui_radio_list.cpp:213` | untagged neutral name |
 | 1 | `RadioListInterface::Unknown_5E85F0` | `app/client/ui_radio_list.cpp:236` | neutral |
+| 1 | `Get_Unknown1138` | `app/client/ui_radio_list.cpp:246` | untagged neutral name |
 | 1 | `Unknown24` | `app/client/ui_radio_list.cpp:248` | untagged neutral name |
 | 1 | `Unknown_8C` | `app/client/ui_radio_list.cpp:289` | untagged neutral name |
 | 1 | `Unknown_5682C0` | `app/client/ui_radio_list.cpp:303` | untagged neutral name |
@@ -10162,6 +10172,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `chat` | `app/client/ui_radio_main.cpp:242` | neutral (D10) |
 | 1 | `Unknown_74D990` | `app/client/ui_radio_main.cpp:244` | untagged neutral name |
 | 1 | `id` | `app/client/ui_radio_main.cpp:247` | neutral (D10) |
+| 1 | `Get_Unknown1138` | `app/client/ui_radio_main.cpp:247` | untagged neutral name |
 | 1 | `Unknown24` | `app/client/ui_radio_main.cpp:250` | untagged neutral name |
 | 1 | `sclient` | `app/client/ui_radio_main.cpp:258` | neutral (D10) |
 | 1 | `chat` | `app/client/ui_radio_main.cpp:259` | neutral (D10) |
@@ -10995,6 +11006,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_588A70` | `app/client/ui_ship_cust.cpp:2106` | untagged neutral name |
 | 1 | `Unknown_5890B0` | `app/client/ui_ship_cust.cpp:2120` | untagged neutral name |
 | 1 | `Unknown_849AC0` | `app/client/ui_ship_cust.cpp:2141` | untagged neutral name |
+| 1 | `Get_Unknown1138` | `app/client/ui_ship_cust.cpp:2149` | untagged neutral name |
 | 1 | `ui_ship_cust.h` | `app/client/ui_ship_cust.h:3` | provisional header name for ui_ship_cust.cpp |
 | 1 | `StarbaseShipCustGadgetStruct` | `app/client/ui_ship_cust.h:32` | neutral (D10) |
 | 1 | `Selected` | `app/client/ui_ship_cust.h:40` | as ui_shipcust.h's |
@@ -11860,6 +11872,8 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_64EDC0` | `app/client/ui_talkt.cpp:280` | untagged neutral name |
 | 1 | `Unknown_5B9830` | `app/client/ui_talkt.cpp:331` | untagged neutral name |
 | 1 | `Unknown_5B9930` | `app/client/ui_talkt.cpp:332` | untagged neutral name |
+| 1 | `id` | `app/client/ui_talkt.cpp:337` | neutral (D10) |
+| 1 | `Get_Unknown1138` | `app/client/ui_talkt.cpp:337` | untagged neutral name |
 | 1 | `Unknown_64E640` | `app/client/ui_talkt.cpp:339` | untagged neutral name |
 | 1 | `Unknown_64D100` | `app/client/ui_talkt.cpp:340` | untagged neutral name |
 | 1 | `v` | `app/client/ui_talkt.cpp:357` | neutral: parameter of Clear_Responses |
@@ -11871,6 +11885,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_64D360` | `app/client/ui_talkt.cpp:505` | untagged neutral name |
 | 1 | `Unknown_64D3E0` | `app/client/ui_talkt.cpp:530` | untagged neutral name |
 | 1 | `Unknown00` | `app/client/ui_talkt.cpp:609` | untagged neutral name |
+| 1 | `id` | `app/client/ui_talkt.cpp:626` | neutral (D10) |
 | 1 | `Unknown_64E7A0` | `app/client/ui_talkt.cpp:637` | untagged neutral name |
 | 1 | `Unknown_64` | `app/client/ui_talkt.cpp:641` | untagged neutral name |
 | 1 | `Unknown_64DD50` | `app/client/ui_talkt.cpp:713` | untagged neutral name |
@@ -13920,25 +13935,21 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_PacketDataClass` | `app/packets/pk.cpp:1091` | untagged neutral name |
 | 1 | `Unknown_8B4510` | `app/packets/pk.cpp:1098` | untagged neutral name |
 | 1 | `Unknown_8B4560` | `app/packets/pk.cpp:1192` | untagged neutral name |
-| 1 | `Unknown_14` | `app/packets/pk.cpp:1342` | untagged neutral name |
 | 1 | `PacketHeaderClass` | `app/packets/pk.h:38` | describes what it is |
 | 1 | `Unknown_Set_Size` | `app/packets/pk.h:54` | untagged neutral name |
 | 1 | `Unknown2A` | `app/packets/pk.h:70` | untagged neutral name |
 | 1 | `Unknown_PacketDataClass` | `app/packets/pk.h:74` | untagged neutral name |
-| 1 | `Unknown_14` | `app/packets/pk.h:114` | neutral: use not shown |
-| 1 | `a` | `app/packets/pk.h:114` | neutral: parameter of Unknown_14 |
-| 1 | `b` | `app/packets/pk.h:114` | neutral: parameter of Unknown_14 |
+| 1 | `a` | `app/packets/pk.h:114` | neutral: parameter of Get_Object_Channel |
+| 1 | `b` | `app/packets/pk.h:114` | neutral: parameter of Get_Object_Channel |
 | 1 | `Unknown_Create_Packet` | `app/packets/pk.h:127` | neutral: what it does |
 | 1 | `Unknown_869790` | `app/packets/pk.h:130` | neutral: neutral (D10) |
 | 1 | `pk_classes.h` | `app/packets/pk_classes.h:15` | provisional file name (D37) |
-| 1 | `Unknown_14` | `app/packets/pk_player_object_relationship.cpp:12` | untagged neutral name |
 | 1 | `Unknown_8743C0` | `app/packets/pk_player_object_relationship.cpp:85` | neutral (D10) |
 | 1 | `ReactionUpdateVectorIteratorClass` | `app/packets/pk_player_object_relationship.cpp:152` | neutral (D10): what it does |
 | 1 | `AttackerUpdateVectorIteratorClass` | `app/packets/pk_player_object_relationship.cpp:244` | neutral (D10): what it does |
 | 1 | `ReactionUpdateStruct` | `app/packets/pk_player_object_relationship.h:45` | neutral (D10): what it holds |
 | 1 | `ReactionUpdateIteratorClass` | `app/packets/pk_player_object_relationship.h:55` | neutral (D10): what it does |
 | 1 | `AttackerUpdateIteratorClass` | `app/packets/pk_player_object_relationship.h:63` | neutral (D10): what it does |
-| 1 | `Unknown_14` | `app/packets/pk_sub_parts.cpp:29` | untagged neutral name |
 | 1 | `unknown14` | `app/packets/pkaction.cpp:5` | untagged neutral name |
 | 1 | `unknown18` | `app/packets/pkaction.cpp:5` | untagged neutral name |
 | 1 | `Unknown14` | `app/packets/pkaction.cpp:8` | untagged neutral name |
@@ -13948,16 +13959,13 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `unknown18` | `app/packets/pkaction.h:26` | untagged neutral name |
 | 1 | `Unknown14` | `app/packets/pkaction.h:35` | untagged neutral name |
 | 1 | `Unknown18` | `app/packets/pkaction.h:36` | untagged neutral name |
-| 1 | `Unknown_14` | `app/packets/pkauxdata.cpp:11` | untagged neutral name |
 | 1 | `pkauxdata` | `app/packets/pkauxdata.h:16` | provisional, pk + its first named class's name |
 | 1 | `unknown14` | `app/packets/pkbroadcast.cpp:7` | untagged neutral name |
 | 1 | `Unknown14` | `app/packets/pkbroadcast.cpp:8` | untagged neutral name |
 | 1 | `unknown14` | `app/packets/pkbroadcast.h:24` | untagged neutral name |
 | 1 | `Unknown14` | `app/packets/pkbroadcast.h:35` | untagged neutral name |
-| 1 | `Unknown_14` | `app/packets/pkcameracontrol.cpp:8` | untagged neutral name |
 | 1 | `pkcameracontrol` | `app/packets/pkcameracontrol.h:16` | provisional, pk + its first named class's name |
 | 1 | `Unknown24` | `app/packets/pkchangebaseasset.cpp:9` | untagged neutral name |
-| 1 | `Unknown_14` | `app/packets/pkchangebaseasset.cpp:9` | untagged neutral name |
 | 1 | `pkchangebaseasset` | `app/packets/pkchangebaseasset.h:16` | provisional, pk + its first named class's name |
 | 1 | `Unknown24` | `app/packets/pkchangebaseasset.h:32` | untagged neutral name |
 | 1 | `Unknown0C` | `app/packets/pkchatbasicrequest.cpp:6` | untagged neutral name |
@@ -14019,7 +14027,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown04` | `app/packets/pkchatstream.cpp:16` | untagged neutral name |
 | 1 | `pkclickindicator` | `app/packets/pkclickindicator.h:16` | provisional, pk + its first named class's name |
 | 1 | `Unknown0D` | `app/packets/pkclickindicator.h:33` | untagged neutral name |
-| 1 | `Unknown_14` | `app/packets/pkclientavatar.cpp:8` | untagged neutral name |
 | 1 | `pkclientavatar` | `app/packets/pkclientavatar.h:16` | provisional, pk + its first named class's name |
 | 1 | `unknown10` | `app/packets/pkclientchat.cpp:95` | untagged neutral name |
 | 1 | `unknown0c` | `app/packets/pkclientchat.cpp:95` | untagged neutral name |
@@ -14070,7 +14077,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Add_Unknown30` | `app/packets/pkclientchat.h:125` | neutral (D10) |
 | 1 | `name` | `app/packets/pkclientchat.h:125` | neutral (D10) |
 | 1 | `pkclientship` | `app/packets/pkclientship.h:16` | provisional, pk + its first named class's name |
-| 1 | `Unknown_14` | `app/packets/pkcolorization.cpp:9` | untagged neutral name |
 | 1 | `Unknown00` | `app/packets/pkcolorization.cpp:20` | untagged neutral name |
 | 1 | `Unknown04` | `app/packets/pkcolorization.cpp:21` | untagged neutral name |
 | 1 | `pkcolorization` | `app/packets/pkcolorization.h:15` | provisional, pk + its class's name |
@@ -14082,7 +14088,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `ConfirmedActionEnum` | `app/packets/pkconfirmedaction.h:21` | neutral placeholder (D10) |
 | 1 | `CONFIRMED_ACTION_NONE` | `app/packets/pkconfirmedaction.h:23` | neutral placeholder (D10) |
 | 1 | `Unknown24` | `app/packets/pkcreate.cpp:9` | untagged neutral name |
-| 1 | `Unknown_14` | `app/packets/pkcreate.cpp:9` | untagged neutral name |
 | 1 | `pkcreate` | `app/packets/pkcreate.h:16` | provisional, pk + its first named class's name |
 | 1 | `unknown` | `app/packets/pkcreate.h:26` | untagged neutral name |
 | 1 | `Unknown24` | `app/packets/pkcreate.h:32` | untagged neutral name |
@@ -14092,7 +14097,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown0C` | `app/packets/pkcreateattachment.cpp:8` | untagged neutral name |
 | 1 | `Unknown18` | `app/packets/pkcreateattachment.cpp:11` | untagged neutral name |
 | 1 | `Unknown1C` | `app/packets/pkcreateattachment.cpp:12` | untagged neutral name |
-| 1 | `Unknown_14` | `app/packets/pkcreateattachment.cpp:12` | untagged neutral name |
 | 1 | `pkcreateattachment` | `app/packets/pkcreateattachment.h:16` | provisional, pk + its first named class's name |
 | 1 | `unknown0c` | `app/packets/pkcreateattachment.h:25` | untagged neutral name |
 | 1 | `unknown18` | `app/packets/pkcreateattachment.h:25` | untagged neutral name |
@@ -14517,7 +14521,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown178` | `app/packets/pkincapacitancerequest.h:84` | neutral (D10) |
 | 1 | `Unknown188` | `app/packets/pkincapacitancerequest.h:85` | neutral (D10) |
 | 1 | `unknown` | `app/packets/pkincapacitancerequest.h:92` | neutral (D10) |
-| 1 | `Unknown_14` | `app/packets/pkinitrenderstate.cpp:7` | untagged neutral name |
 | 1 | `Unknown14` | `app/packets/pkinitrenderstate.cpp:38` | untagged neutral name |
 | 1 | `pkinitrenderstate` | `app/packets/pkinitrenderstate.h:16` | provisional, pk + its first named class's name |
 | 1 | `game_id` | `app/packets/pkinitrenderstate.h:25` | its fields |
@@ -14615,7 +14618,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown0C` | `app/packets/pkmoderequest.h:32` | untagged neutral name |
 | 1 | `pkmove` | `app/packets/pkmove.h:15` | provisional, pk + its class's name |
 | 1 | `MOVE_TYPE_UNKNOWN_3` | `app/packets/pkmove.h:27` | neutral: the cockpit's fast reverse sends it; no name in 0xBB56F4 |
-| 1 | `Unknown_14` | `app/packets/pknamedecal.cpp:10` | untagged neutral name |
 | 1 | `Unknown00` | `app/packets/pknamedecal.cpp:21` | untagged neutral name |
 | 1 | `Unknown04` | `app/packets/pknamedecal.cpp:22` | untagged neutral name |
 | 1 | `Unknown08` | `app/packets/pknamedecal.cpp:23` | untagged neutral name |
@@ -14626,7 +14628,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown04` | `app/packets/pknamedecal.h:30` | untagged neutral name |
 | 1 | `Unknown08` | `app/packets/pknamedecal.h:31` | untagged neutral name |
 | 1 | `Unknown3C` | `app/packets/pknamedecal.h:61` | untagged neutral name |
-| 1 | `Unknown_14` | `app/packets/pknavdelete.cpp:14` | untagged neutral name |
 | 1 | `pknavdelete` | `app/packets/pknavdelete.h:16` | provisional, pk + its first named class's name |
 | 1 | `unknown10` | `app/packets/pknote.cpp:5` | neutral: parameter of NotePacketClass::NotePacketClass |
 | 1 | `unknown18` | `app/packets/pknote.cpp:5` | neutral: parameter of NotePacketClass::NotePacketClass |
@@ -14669,7 +14670,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `pkoption` | `app/packets/pkoption.h:16` | provisional, pk + its first named class's name |
 | 1 | `Unknown15` | `app/packets/pkoption.h:35` | untagged neutral name |
 | 1 | `pkpetitionstuck` | `app/packets/pkpetitionstuck.h:15` | provisional, pk + its class's name |
-| 1 | `Unknown_14` | `app/packets/pkpointeffect.cpp:23` | untagged neutral name |
 | 1 | `unknown34` | `app/packets/pkpointeffect.cpp:157` | untagged neutral name |
 | 1 | `unknown36` | `app/packets/pkpointeffect.cpp:157` | untagged neutral name |
 | 1 | `Unknown34` | `app/packets/pkpointeffect.cpp:165` | untagged neutral name |
@@ -14731,7 +14731,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown0C` | `app/packets/pkregistrationresult.h:31` | untagged neutral name |
 | 1 | `Unknown10` | `app/packets/pkregistrationresult.h:32` | untagged neutral name |
 | 1 | `Unknown58` | `app/packets/pkregistrationresult.h:33` | untagged neutral name |
-| 1 | `Unknown_14` | `app/packets/pkremove.cpp:8` | untagged neutral name |
 | 1 | `pkremove` | `app/packets/pkremove.h:16` | provisional, pk + its first named class's name |
 | 1 | `unknown10` | `app/packets/pkrequesttarget.cpp:62` | untagged neutral name |
 | 1 | `Unknown10` | `app/packets/pkrequesttarget.cpp:62` | untagged neutral name |
@@ -14837,7 +14836,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `pktilt` | `app/packets/pktilt.h:16` | provisional, pk + its first named class's name |
 | 1 | `pktrade` | `app/packets/pktrade.h:16` | provisional, pk + its first named class's name |
 | 1 | `Unknown11` | `app/packets/pktrade.h:36` | untagged neutral name |
-| 1 | `Unknown_14` | `app/packets/pktriggeremote.cpp:51` | untagged neutral name |
 | 1 | `pktriggeremote` | `app/packets/pktriggeremote.h:15` | provisional, pk + its first class's name |
 | 1 | `pkturn` | `app/packets/pkturn.h:16` | provisional, pk + its first named class's name |
 | 1 | `pkuitrigger` | `app/packets/pkuitrigger.h:16` | provisional, pk + its first named class's name |
@@ -14848,10 +14846,8 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown1C` | `app/packets/pkunknown_867010.h:36` | untagged neutral name |
 | 1 | `pkunknown_873a00` | `app/packets/pkunknown_873a00.h:15` | provisional, neutral (D10): the object's first address |
 | 1 | `Unknown_PacketDataClass` | `app/packets/pkunknown_873a00.h:23` | untagged neutral name |
-| 1 | `Unknown_14` | `app/packets/pkunknown_877640.cpp:8` | untagged neutral name |
 | 1 | `Unknown_PacketDataClass` | `app/packets/pkunknown_877640.cpp:17` | untagged neutral name |
 | 1 | `pkunknown_877640` | `app/packets/pkunknown_877640.h:15` | provisional, neutral (D10): the object's first address |
-| 1 | `Unknown_14` | `app/packets/pkupdate.cpp:13` | untagged neutral name |
 | 1 | `pkverbrequest` | `app/packets/pkverbrequest.h:16` | provisional, pk + its first named class's name |
 | 1 | `game_id` | `app/packets/pkverbrequest.h:62` | the members' |
 | 1 | `drops` | `app/packets/pkverbrequest.h:62` | the members' |
@@ -19887,6 +19883,8 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `fixed_speed` | `app/client/sclient.h:104` | 0x717430's |
 | 2 | `filename` | `app/client/sclient.h:117` | builder: parameter of Unknown_74BD90 |
 | 2 | `id` | `app/client/sclient.h:120` | builder: parameter of Get_Avatar_Object |
+| 2 | `Unknown_74D990` | `app/client/sclient.h:129` | builder: was color (what MESSAGE_STRING passes) |
+| 2 | `chat_type` | `app/client/sclient.h:129` | builder: parameter of Unknown_74D990 |
 | 2 | `reset` | `app/client/sclient.h:146` | true sets every sample name to NONE |
 | 2 | `elevation` | `app/client/sclient.h:147` | what SectorSoundClass::Update compares with the ini's MaxElevation |
 | 2 | `Get_Avatar_Description` | `app/client/sclient.h:151` | builder: what it returns |
@@ -23934,6 +23932,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `Get_Data_Size` | `app/packets/pk.h:112` | what it returns |
 | 2 | `buffer` | `app/packets/pk.h:113` | builder: parameter of Get_Debug_String |
 | 2 | `len` | `app/packets/pk.h:113` | builder: parameter of Get_Debug_String |
+| 2 | `Get_Object_Channel` | `app/packets/pk.h:114` | builder: returns object channel; no thunk slot (tryname.py); was Get_Object_Channel |
 | 2 | `Connection` | `app/packets/pk.h:120` | what it holds |
 | 2 | `Serial` | `app/packets/pk.h:121` | what it holds |
 | 2 | `Next_Serial` | `app/packets/pk.h:122` | what it holds |

@@ -4581,10 +4581,10 @@ void SpaceClientClass::Unknown_74D950()	// NAME 1 neutral: a placeholder kept (s
 
 // 0x74D990: a message on the chat (the chat panel's 0x563760) with its type's prefix unless 'a' (6, 21: also on
 // the line display; 22: the line display only); errors and warnings sound when their option says so
-void SpaceClientClass::Unknown_74D990(int color, char *text, int a)
+void SpaceClientClass::Unknown_74D990(int chat_type, char *text, int a)
 {
 	if (!text || !*text) return;
-	switch (color) {
+	switch (chat_type) {
 		case CHAT_TYPE_ERROR_CONTEXT: if (OptionManagerClass::Instance->Get_Bool("Chat_Errors_IC")) SoundLibrary::Play_2D_Sound("Text_Error", 2); break;
 		case CHAT_TYPE_ERROR_SYSTEM: if (OptionManagerClass::Instance->Get_Bool("Chat_Errors_System")) SoundLibrary::Play_2D_Sound("Text_Error", 2); break;
 		case CHAT_TYPE_WARNING: if (!OptionManagerClass::Instance->Get_Bool("Chat_Warnings")) SoundLibrary::Play_2D_Sound("Text_Warning", 2); break;
@@ -4592,29 +4592,29 @@ void SpaceClientClass::Unknown_74D990(int color, char *text, int a)
 	ChatPanelInterface *chatpanel = ChatPanel.Peek();
 	FAIL_IF(!chatpanel) return;
 	std::string line("");
-	if (color == CHAT_TYPE_CONTEXT || color == CHAT_TYPE_ERROR_CONTEXT) {
+	if (chat_type == CHAT_TYPE_CONTEXT || chat_type == CHAT_TYPE_ERROR_CONTEXT) {
 		if (!(char)a) line = "COMPUTER: ";
-	} else if (color == CHAT_TYPE_TIP) {
+	} else if (chat_type == CHAT_TYPE_TIP) {
 		if (!(char)a) line = "TIP: ";
 		if (LineDisplay) LineDisplay->Add_Line_3(text, 3000, "MessageLine");
-	} else if (color == CHAT_TYPE_WARNING) {
+	} else if (chat_type == CHAT_TYPE_WARNING) {
 		if (!(char)a) line = "WARNING: ";
 		if (LineDisplay) LineDisplay->Add_Line_3(text, 3000, "MessageLine");
-	} else if (color == CHAT_TYPE_ERROR_SYSTEM) {
+	} else if (chat_type == CHAT_TYPE_ERROR_SYSTEM) {
 		if (!(char)a) line = "SYSTEM: ";
-	} else if (color == CHAT_TYPE_COMBAT) {
+	} else if (chat_type == CHAT_TYPE_COMBAT) {
 		if (!(char)a) line = "OUTDATED MESSAGE TYPE: ";
-	} else if (color == CHAT_TYPE_OOC) {
+	} else if (chat_type == CHAT_TYPE_OOC) {
 		if (!(char)a) line = "OUTDATED MESSAGE TYPE: ";
-	} else if (color == CHAT_TYPE_ERROR_OOC) {
+	} else if (chat_type == CHAT_TYPE_ERROR_OOC) {
 		if (!(char)a) line = "OUTDATED MESSAGE TYPE: ";
-	} else if (color == CHAT_TYPE_TELL) {
-	} else if (color == CHAT_TYPE_ATTENTION) {
+	} else if (chat_type == CHAT_TYPE_TELL) {
+	} else if (chat_type == CHAT_TYPE_ATTENTION) {
 		if (LineDisplay) LineDisplay->Add_Line_3(text, 0, "QuickLine");
 		return;
 	}
 	line += text;
-	chatpanel->Unknown_563760(color, line);
+	chatpanel->Unknown_563760(chat_type, line);
 }
 
 // 0x74DF70 (cdecl): printf into a line of the chat panel (0x74D990)

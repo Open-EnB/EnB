@@ -43,7 +43,7 @@ public:
 	short EffectDescID;	// +0x1A  // NAME 2 gen: the client's Print text 'EffectDescID='
 	float Scale;	// +0x1C (flag 3; 1 by default)  // NAME 2 gen: the client's Print text 'Scale='
 	Vector3 HSVShift;	// +0x20 (flags 4, 5, 6; DefaultHSVShift by default)  // NAME 2 gen: the client's Print text 'HSVShift='
-	int Channel;	// +0x2C (VirtualPacketClass::Unknown_14 of GameID; not read from the message)  // NAME 2: Get_Channel returns it
+	int Channel;	// +0x2C (VirtualPacketClass::Get_Object_Channel of GameID; not read from the message)  // NAME 2: Get_Channel returns it
 };
 
 // opcode 10 (0x000A, POINT_EFFECT): vtable 0xB0A408, constructor 0x8834D0, 0x34 bytes
@@ -96,7 +96,7 @@ public:
 	float Scale;	// +0x48 (flag 7; 1 by default)  // NAME 2 gen: the client's Print text 'Scale='
 	Vector3 HSVShift;	// +0x4C (flags 8, 9, 10; DefaultHSVShift by default)  // NAME 2 gen: the client's Print text 'HSVShift='
 	float Speedup;	// +0x58 (flag 11; 1 by default)  // NAME 2 gen: the client's Print text 'Speedup='
-	int Channel;	// +0x5C (VirtualPacketClass::Unknown_14 of TargetGameID; not read from the message)  // NAME 2: Get_Channel returns it
+	int Channel;	// +0x5C (VirtualPacketClass::Get_Object_Channel of TargetGameID; not read from the message)  // NAME 2: Get_Channel returns it
 };
 
 // opcode 12 (0x000C, ?): vtable 0xB0A46C, constructor 0x884790, 0x5C bytes
@@ -124,7 +124,7 @@ public:
 	float Scale;	// +0x44  // NAME 2 gen: the client's Print text 'Scale='
 	Vector3 HSVShift;	// +0x48  // NAME 2 gen: the client's Print text 'HSVShift='
 	float Speedup;	// +0x54  // NAME 2 gen: the client's Print text 'Speedup='
-	int Channel;	// +0x58 (VirtualPacketClass::Unknown_14 of SourceGameID; not read from the message)  // NAME 2: Get_Channel returns it
+	int Channel;	// +0x58 (VirtualPacketClass::Get_Object_Channel of SourceGameID; not read from the message)  // NAME 2: Get_Channel returns it
 };
 
 // opcode 13 (0x000D, ?): vtable 0xB0A49C, constructor 0x884FC0, 0x54 bytes
@@ -149,7 +149,7 @@ public:
 	float Scale;	// +0x3C  // NAME 2 gen: the client's Print text 'Scale='
 	Vector3 HSVShift;	// +0x40  // NAME 2 gen: the client's Print text 'HSVShift='
 	float Speedup;	// +0x4C  // NAME 2 gen: the client's Print text 'Speedup='
-	int Channel;	// +0x50 (VirtualPacketClass::Unknown_14 of SourceGameID; not read from the message)  // NAME 2: Get_Channel returns it
+	int Channel;	// +0x50 (VirtualPacketClass::Get_Object_Channel of SourceGameID; not read from the message)  // NAME 2: Get_Channel returns it
 };
 
 // opcode 14 (0x000E, OBJECT_TO_OBJECT_LINKED_EFFECT): vtable 0xB0A4CC, constructor 0x885750, 0x60 bytes
@@ -178,7 +178,7 @@ public:
 	float Scale;	// +0x48  // NAME 2 gen: the client's Print text 'Scale='
 	Vector3 HSVShift;	// +0x4C  // NAME 2 gen: the client's Print text 'HSVShift='
 	float Speedup;	// +0x58  // NAME 2 gen: the client's Print text 'Speedup='
-	int Channel;	// +0x5C (VirtualPacketClass::Unknown_14 of TargetGameID; not read from the message)  // NAME 2: Get_Channel returns it
+	int Channel;	// +0x5C (VirtualPacketClass::Get_Object_Channel of TargetGameID; not read from the message)  // NAME 2: Get_Channel returns it
 };
 
 // opcode 15 (0x000F, REMOVE_EFFECT): vtable 0xB0A4FC, constructor 0x885E30, 0x14 bytes

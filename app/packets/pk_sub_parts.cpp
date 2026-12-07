@@ -10,7 +10,7 @@
 //
 // Layout (0x24 bytes, vtable 0xB09BE4):
 //	+0x0C	GameID (-1 when the raw constructor starts)
-//	+0x10	Channel: VirtualPacketClass::Unknown_14 of the game id for a packet made here, -1 for a
+//	+0x10	Channel: VirtualPacketClass::Get_Object_Channel of the game id for a packet made here, -1 for a
 //			received one (Get_Channel returns it)
 //	+0x14	SubParts, a std::vector<SubPartStruct> (0x14 bytes each: a std::string and an int)
 //
@@ -26,7 +26,7 @@
 
 SubPartsPacket::SubPartsPacket(int game_id) :
 	GameID(game_id),
-	Channel(Unknown_14(game_id, -1))
+	Channel(Get_Object_Channel(game_id, -1))
 {
 }
 

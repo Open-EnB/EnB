@@ -5,7 +5,7 @@
 
 RemovePacketClass::RemovePacketClass(int game_id, int channel) : GameID(game_id)
 {
-	Channel = Unknown_14(game_id, channel);
+	Channel = Get_Object_Channel(game_id, channel);
 }
 
 RemovePacketClass::RemovePacketClass(PacketClass *raw)

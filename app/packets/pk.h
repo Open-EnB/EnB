@@ -111,7 +111,7 @@ public:
 	virtual bool Process_Packet(void *client);			// +0x08 0x52B240 (SpaceClientClass *)
 	virtual int Get_Data_Size();						// +0x0C 0x52B270  // NAME 2: what it returns
 	virtual int Get_Debug_String(char *buffer, int len);			// +0x10 0x52B2A0: the packet as text (snprintf)  // NAME 5 thunk confirmed [buffer 2, len 2]; was Print: 248 of the 271 slots (the 270 overrides and the base) land as Get_Debug_String(char *, int), one name among 3.6M x 8 signatures; Print with any of 2.2M two-argument signatures: 0 (run 2026-12-04 PK)
-	virtual int Unknown_14(int a, int b);				// +0x14 0x86F010 (pk.cpp l.1344)  // NAME 1 neutral [a 1, b 1]: use not shown
+	virtual int Get_Object_Channel(int a, int b);		// +0x14 0x86F010 (pk.cpp l.1344)  // NAME 2 builder [a 1 neutral, b 1 neutral]: returns object channel; no thunk slot (tryname.py); was Get_Object_Channel
 	virtual int Get_Channel() { return(-1); }			// +0x18 0x52B2D0  // NAME 5 thunk confirmed: the base's slot (1 candidate, 2.4e-4 expected by chance) and 49 overrides on order
 	virtual int Get_Priority() { return(0); }			// +0x1C 0x52B2F0  // NAME 5 thunk confirmed: the base's slot (2 candidates, 4.9e-4 expected by chance) and 37 overrides on order
 	virtual bool Is_Reliable() { return(true); }		// +0x20 0x52B310  // NAME 5 thunk confirmed: the base's slot (1 candidate, 2.4e-4 expected by chance)

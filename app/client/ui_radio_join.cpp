@@ -168,12 +168,12 @@ void RadioSelectInterface::Unknown_5EB2F0()  // NAME 1 neutral
 		return;
 	}
 	if (chat->Unknown_5682C0() != "") {
-		int id = Client->PlayerID;	// NAME 1: neutral (D10)
+		int id = Client->Get_Unknown1138();	// NAME 1: neutral (D10)
 		ClientChatRequestPacketClass packet(7, id);
 		packet.Unknown24 = chat->Unknown_5682C0();
 		Client->Send_Packet(&packet);
 	}
-	int id = Client->PlayerID;	// NAME 1: neutral (D10)
+	int id = Client->Get_Unknown1138();	// NAME 1: neutral (D10)
 	ClientChatRequestPacketClass packet(6, id);
 	packet.Unknown24 = std::string(Entry->Get_Text());
 	packet.Unknown34 = std::string("");

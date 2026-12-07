@@ -236,7 +236,7 @@ bool FriendsInterface::Process_Input(int key)
 			CheckButtons[1]->Set_Checked(false);
 			if (RestrictedStatus) {
 				RestrictedStatus = false;
-				int id = Client->PlayerID; Client->Send_Packet(&ClientChatRequestPacketClass(0x1D, id));	// NAME 2 builder: the client's PlayerID
+				int id = Client->Get_Unknown1138(); Client->Send_Packet(&ClientChatRequestPacketClass(0x1D, id));	// NAME 2 builder: the client's PlayerID
 			}
 			return(true);
 		case 11:
@@ -245,7 +245,7 @@ bool FriendsInterface::Process_Input(int key)
 			CheckButtons[1]->Set_Checked(true);
 			if (!RestrictedStatus) {
 				RestrictedStatus = true;
-				int id = Client->PlayerID; Client->Send_Packet(&ClientChatRequestPacketClass(0x1C, id));	// NAME 2 builder: the client's PlayerID
+				int id = Client->Get_Unknown1138(); Client->Send_Packet(&ClientChatRequestPacketClass(0x1C, id));	// NAME 2 builder: the client's PlayerID
 			}
 			return(true);
 		case 6:
@@ -447,7 +447,7 @@ void FriendsInterface::Unknown_590E50()
 		if (state) {
 			int length;
 			if (state == 2 && (length = strlen(Unknown0B0->Unknown_64A240())) != 0) {
-				int id = Client->PlayerID;	// NAME 2 builder: the client's PlayerID
+				int id = Client->Get_Unknown1138();	// NAME 2 builder: the client's PlayerID
 	ClientChatRequestPacketClass packet(8, id);
 				packet.Unknown14 = std::string(Unknown0B0->Unknown_64A240());
 				Client->Send_Packet(&packet);
@@ -585,7 +585,7 @@ void FriendsInterface::Remove_Selected_Friend()
 	int list_size = PlayersInfo.size();
 	FAIL_IF(Selection < 0 || Selection >= list_size) return;
 	FriendsInfoClass *info = PlayersInfo[Selection];
-	int id = Client->PlayerID;	// NAME 2 builder: the client's PlayerID
+	int id = Client->Get_Unknown1138();	// NAME 2 builder: the client's PlayerID
 	ClientChatRequestPacketClass packet(9, id);
 	packet.Unknown14 = std::string(info->Name.c_str());
 	Client->Send_Packet(&packet);
@@ -594,7 +594,7 @@ void FriendsInterface::Remove_Selected_Friend()
 // 0x591350
 void FriendsInterface::Request_Friend_List()
 {
-	int id = Client->PlayerID;	// NAME 2 builder: the client's PlayerID
+	int id = Client->Get_Unknown1138();	// NAME 2 builder: the client's PlayerID
 	ClientChatRequestPacketClass packet(0x18, id);
 	Client->Send_Packet(&packet);
 }

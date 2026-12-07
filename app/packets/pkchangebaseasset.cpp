@@ -6,7 +6,7 @@
 ChangeBaseAssetPacketClass::ChangeBaseAssetPacketClass(int game_id, int base_asset, float scale, const Vector3 &hsv_shift) :
 	GameID(game_id), BaseAsset(base_asset), Scale(scale), HSVShift(hsv_shift)
 {
-	Unknown24 = Unknown_14(GameID, -1);
+	Unknown24 = Get_Object_Channel(GameID, -1);
 }
 
 ChangeBaseAssetPacketClass::ChangeBaseAssetPacketClass(PacketClass *raw)

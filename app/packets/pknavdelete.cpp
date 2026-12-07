@@ -11,7 +11,7 @@ NavigationPacketClass::NavigationPacketClass(int game_id, float signature, bool 
 	IsHuge(is_huge),
 	Channel(-1)
 {
-	Channel = Unknown_14(game_id, -1);
+	Channel = Get_Object_Channel(game_id, -1);
 }
 
 NavigationPacketClass::NavigationPacketClass(PacketClass *raw) :
@@ -52,7 +52,7 @@ int NavigationPacketClass::Get_Debug_String(char *buffer, int)  // NAME 5 thunk 
 
 NavDeletePacketClass::NavDeletePacketClass(int game_id) : GameID(game_id), Channel(-1)
 {
-	Channel = Unknown_14(game_id, -1);
+	Channel = Get_Object_Channel(game_id, -1);
 }
 
 NavDeletePacketClass::NavDeletePacketClass(PacketClass *raw) : GameID(0), Channel(-1)
@@ -88,5 +88,5 @@ int NavDeletePacketClass::Get_Debug_String(char *buffer, int)  // NAME 5 thunk c
 **	* The file name is provisional (provisional, pk + its first named class's name).
 **	* Opcode 153 (NAVIGATION) and NavDelete's value constructor written by hand (builder P3,
 **	  2026-10-26), 6 of 6 exact in appfile.py match: the value constructors set the channel from
-**	  VirtualPacketClass::Unknown_14 of their game_id argument after the initialiser's -1.
+**	  VirtualPacketClass::Get_Object_Channel of their game_id argument after the initialiser's -1.
 */

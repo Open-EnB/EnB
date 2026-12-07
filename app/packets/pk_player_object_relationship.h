@@ -38,7 +38,7 @@ public:
 	int ObjectID;	// +0x0C (-1 by default)  // NAME 2 gen: the client's Print text 'ObjectID='
 	RelationshipClass Relationship;	// +0x10  // NAME 3 agree qwen+sonnet: what it holds
 	int Priority;	// +0x18 (-63 by default; not read from the message)  // NAME 2: Get_Priority returns it
-	int Channel;	// +0x1C (VirtualPacketClass::Unknown_14 of ObjectID; -1 by default)  // NAME 3 agree qwen+sonnet: Get_Channel returns it
+	int Channel;	// +0x1C (VirtualPacketClass::Get_Object_Channel of ObjectID; -1 by default)  // NAME 3 agree qwen+sonnet: Get_Channel returns it
 };
 
 // One reaction of opcode 138: 8 bytes (the id in network order, the reaction as its 4 bytes)

@@ -61,7 +61,7 @@ public:
 	Vector3 Position;	// +0x14  // NAME 2 builder: the client's assert 'Position.Is_Valid()'
 	Quaternion Orientation;	// +0x20  // NAME 2 builder: the client's assert 'Orientation.Is_Valid()'
 	Vector3 Velocity;	// +0x30  // NAME 3 agree qwen+sonnet: the client's assert 'Velocity.Is_Valid()'
-	int Channel;	// +0x3C (VirtualPacketClass::Unknown_14 of GameID in the value constructor; not in the message)  // NAME 2: Get_Channel returns it
+	int Channel;	// +0x3C (VirtualPacketClass::Get_Object_Channel of GameID in the value constructor; not in the message)  // NAME 2: Get_Channel returns it
 	int Priority;	// +0x40 (not in the message)  // NAME 2: Get_Priority returns it
 };
 
@@ -99,7 +99,7 @@ public:
 	int GameID;	// +0x0C  // NAME 2 gen: the client's Print text 'GameID='
 	int LeaderID;	// +0x10  // NAME 3 agree qwen+sonnet: (2 gen) / the client's Print text 'LeaderID='
 	Vector3 Offset;	// +0x14  // NAME 3 agree qwen+sonnet: (2 gen) / the client's Print text 'Offset='
-	int Channel;	// +0x20 (VirtualPacketClass::Unknown_14 of GameID in the value constructor; not in the message)  // NAME 2: what it holds, as 8's
+	int Channel;	// +0x20 (VirtualPacketClass::Get_Object_Channel of GameID in the value constructor; not in the message)  // NAME 2: what it holds, as 8's
 };
 
 // opcode 62 (0x003E, ADVANCED_POSITIONAL_UPDATE): vtable 0xB0C11C, constructor 0x8ACAB0, 0x74 bytes
@@ -150,7 +150,7 @@ public:
 	float ImpartedPitch;	// +0x60 (flag 7) (named by the client's assert)
 	unsigned int MovementID;	// +0x64  // NAME 3 agree qwen+sonnet: (2 gen) / the client's Print text 'MovementID='
 	unsigned int UpdatePeriod;	// +0x68 (flag 8; 500 by default)  // NAME 3 agree qwen+sonnet: (2 gen) / the client's Print text 'UpdatePeriod='
-	int Channel;	// +0x6C (VirtualPacketClass::Unknown_14 of GameID; not read from the message)  // NAME 2: Get_Channel returns it
+	int Channel;	// +0x6C (VirtualPacketClass::Get_Object_Channel of GameID; not read from the message)  // NAME 2: Get_Channel returns it
 	int Priority;	// +0x70 (not read from the message)  // NAME 2: Get_Priority returns it
 };
 

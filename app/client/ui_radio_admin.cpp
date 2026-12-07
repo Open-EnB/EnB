@@ -328,7 +328,7 @@ void RadioAdminInterface::Unknown_5E5B10()
 {
 	SpaceClientClass *sclient = Client->As_Space_Client();	// NAME 3 agree qwen+sonnet: neutral (D10)
 	ChatPanelInterface *chat = sclient->ChatPanel.Peek();	// NAME 3 agree qwen+sonnet: neutral (D10)
-	int id = Client->PlayerID;	// NAME 3 agree qwen+sonnet: neutral (D10)
+	int id = Client->Get_Unknown1138();	// NAME 3 agree qwen+sonnet: neutral (D10)
 	ClientChatRequestPacketClass packet(0x1B, id);
 	packet.Unknown24 = chat->Unknown_5682C0();
 	Client->Send_Packet(&packet);

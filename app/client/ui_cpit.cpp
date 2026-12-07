@@ -1186,7 +1186,7 @@ void CockpitInterface::Unknown_581E60()
 
 
 	FAIL_IF(!current_target) return;
-	Client->Send_Packet(&SkillStringRqPacketClass(Client->PlayerID, 0));
+	Client->Send_Packet(&SkillStringRqPacketClass(Client->Get_Unknown1138(), 0));
 }
 // 0x581F90
 void CockpitInterface::Unknown_581F90(ClientObjectClass *hulk)

@@ -48,7 +48,7 @@ NotifyEmotePacketClass::NotifyEmotePacketClass(int game_id, int emote) :
 	Emote(emote),
 	Channel(-1)
 {
-	Channel = Unknown_14(game_id, -1);
+	Channel = Get_Object_Channel(game_id, -1);
 }
 
 NotifyEmotePacketClass::NotifyEmotePacketClass(PacketClass *raw) :

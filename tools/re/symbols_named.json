@@ -37820,5 +37820,11 @@
   "symbol": "?Load@?$RSAKeyClass@$0EA@@@QAE_NPAVFileClass@@@Z",
   "evidence": "a template: the client emits its functions among tcpconn.obj's std instances (builder FN, run 2026-12-06)",
   "replaces": "?Load@RSAKeyClass@@QAE_NPAVFileClass@@@Z"
+ },
+ {
+  "address": "0x86F010",
+  "symbol": "?Get_Object_Channel@VirtualPacketClass@@UAEHHH@Z",
+  "evidence": "builder name (D292 2): returns object channel; tryname.py found no thunk slot; was VirtualPacketClass::Unknown_14",
+  "replaces": "?Unknown_14@VirtualPacketClass@@UAEHHH@Z"
  }
 ]

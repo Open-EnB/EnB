@@ -8,7 +8,7 @@ AuxDataPacketClass::AuxDataPacketClass(int game_id, const void *data, int size) 
 	Data = new char[size];
 	Size = size;
 	memcpy(Data, data, Size);
-	Channel = Unknown_14(GameID, -1);
+	Channel = Get_Object_Channel(GameID, -1);
 }
 
 AuxDataPacketClass::AuxDataPacketClass(PacketClass *raw)
@@ -65,7 +65,7 @@ AuxDataPlayerVarPacketClass::AuxDataPlayerVarPacketClass(PacketClass *raw) : Aux
 **	  and Process_Packet, cpacket.cpp's). Get_Channel, Get_Type and Get_Name are inline (emitted
 **	  before each class's scalar deleting destructor, where the vtable is first used).
 **	* Build takes its opcode from Get_Type. The constructor from fields sets Channel through
-**	  VirtualPacketClass::Unknown_14(GameID, -1); the one from the message leaves it unset.
+**	  VirtualPacketClass::Get_Object_Channel(GameID, -1); the one from the message leaves it unset.
 **	* Print is not byte-exact: the client loads Size before the first dword of Data; Get_Name in a local
 **	  puts its call first as the client's (attempts.py show 0x8770A0).
 */
