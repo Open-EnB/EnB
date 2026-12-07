@@ -2769,7 +2769,7 @@ are alphabetical; add a note under its file's heading (merge with what is there)
   init list (CreateAttachment is exact with every store in the body); members that are Vector3 / Vector2 /
   Quaternion copy as one struct (the Print text names them); `?:` around a call argument is if / else. No member
   named like a windows.h macro (NameDecal `RGB` -> `ColorRGB`: udpreplay builds the app as one TU). Explicit
-  empty virtual destructors: see §3.1.2, declared or implicit destructor.
+  empty virtual destructors: see §3.1.2, declared or implicit destructor. Packet classes with two constructors whose retail `~dtor` sits after the second constructor need an explicit empty `virtual ~Packet();` defined right after the second constructor (preserving any `G_ASSERT` line numbers below via blank-line padding), and moving `Get_Type()` out of line after `Encode()` matches retail COMDAT order.
 
 #### aux headers (aux_<family>.h, aux_roots_<family>.h; auxextract)
 
@@ -3074,6 +3074,7 @@ are alphabetical; add a note under its file's heading (merge with what is there)
   `map<string,string>` instances 0x6B15E0, 0x6B1A40, 0x6B1EC0, 0x6B1F40, 0x6B1FC0 belong to the window object 0x6AF220: exact settings_store code calls
   them out of line as the client does, so the window's file must hold them.
 * A new name in a widely included header (even `friend struct X;` in kernel.h) can move fragile order-only functions in other files (settings_store 0x7CB8F0): reach test access through a derived class instead.
+* **ATL dual dispatch (2026-12-07):** `GameDispatchClass` uses `GameDispatchBaseClass` + `ATL_NO_VTABLE` + `CComObject<GameDispatchClass>` backed by a checked-in MIDL-generated `[dual]` `IGameDispatch` header (`app/client/gamedispatch.idl` / `gamedispatch.h`), keeping `LIBID_EGAMEDISPATCHLib` (`0xB07290`) and exact dispatch/Release/QI COMDATs without introducing hand-rolled `IDispatch` vtables or touching `tsk_game.h` include order.
 
 #### sgistl hash_map (attrib_dir.cpp, ini_manager.cpp)
 
