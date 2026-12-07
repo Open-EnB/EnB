@@ -215,6 +215,6 @@ bool ShdDefClass::Load_Variables (ChunkLoadClass &cload)
 }
 
 
-// EnB: ShdDefClass::ShdDefClass(uint32) (line 45 at the freeze): NOT EXACT 0xA0EC30: the client's StringClass(const TCHAR *)
-//       calls _mbslen (wwshade built with _MBCS, docs/library-matching.md); with _MBCS it differs only in a null test the
-//       client keeps after the call
+// EnB: ShdDefClass::ShdDefClass(uint32) (line 45 at the freeze): 0xA0EC30: the client's StringClass(const TCHAR *)
+//       calls _mbslen (wwshade built with _MBCS, docs/library-matching.md); exact with
+//       wwshade's /YX

@@ -8526,6 +8526,9 @@
 "??0RenderObjClass@@QAE@ABV0@@Z": [
 "0x941970"
 ],
+"??0RenderObjClass@@QAE@XZ": [
+"0x941880"
+],
 "??0WriteLockClass@IndexBufferClass@@QAE@PAV1@@Z": [
 "0x951160"
 ],
@@ -8720,6 +8723,9 @@
 ],
 "_D3DXCreateCubeTextureFromFileA@12": [
 "0x8E54DA"
+],
+"__mbslen": [
+"0xA2BCAB"
 ],
 "__snprintf": [
 "0xA26513"

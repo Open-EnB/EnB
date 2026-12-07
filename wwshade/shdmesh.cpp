@@ -642,5 +642,5 @@ ShdSubMeshClass * ShdMeshClass::Peek_Sub_Mesh(int i) const
 //       ssmesh->Load_W3D (0xA0A60A) is followed by i++ (0xA0A60D); its frame is one StringClass smaller (0x16C)
 // EnB: ShdMeshClass::Load_W3D (line 614 at the freeze): ShdMeshClass::Load_W3D ends with the collision type and hidden
 //       bit (0xA0A380: no cast-shadow or translucency loops); no Init_From_Legacy_Mesh
-// EnB: ShdMeshClass::ShdMeshClass (line 49 at the freeze): NOT EXACT 0xA08F80: the client's StringClass(const TCHAR *)
-//       calls _mbslen (wwshade built with _MBCS, docs/library-matching.md), ours inlines strlen
+// EnB: ShdMeshClass::ShdMeshClass (line 49 at the freeze): 0xA08F80: the client's StringClass(const TCHAR *)
+//       calls _mbslen (wwshade built with _MBCS, docs/library-matching.md); exact with _MBCS and /YX
