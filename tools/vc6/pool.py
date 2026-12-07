@@ -10,7 +10,9 @@ demand, leased to agents, stopped when idle.
                                                  up to S seconds (1800; 0: exit at once) in a
                                                  first-come-first-served queue
     python pool.py release --agent NAME | VM...  end leases (VMs keep running until stop-idle)
-    python pool.py stop-idle [--minutes M]       shut down unleased VMs idle for M minutes (10)
+    python pool.py stop-idle [--minutes M]       shut down unleased VMs idle for M minutes (10);
+                                                 every idle stop compacts the VM's disk, and one still
+                                                 over RESET_GB (25) starts over from the base
     python pool.py reclaim [--max-age H] [--prune [--keep K]]
                                                  release orphaned leases, stop idle free VMs,
                                                  report unsafe ones, optionally destroy spare
@@ -79,11 +81,13 @@ MEM_POLL = 10                   # seconds between its checks
 MAX_AGE = 8                     # hours after which any lease counts as orphaned
 KEEP = 2                        # free stopped VMs `--prune` keeps
 IDLE_MIN = 10                   # minutes a free running VM may idle before reclaim stops it
+RESET_GB = 25                   # a free stopped clone whose compacted disk is larger starts over from the base
 
 
 # ---------------------------------------------------------------- PowerShell / Hypervisor
 
 IS_WIN = sys.platform == 'win32'
+DISK_CARE = IS_WIN              # maintain_disk knows Hyper-V's disks only
 
 
 def ps(script, check=True):
@@ -645,6 +649,51 @@ def destroy_vm(v):
     print(f'destroyed {n}')
 
 
+def disk_gb(v):
+    return sum(d.get('Size') or 0 for d in v['Disks']) / 2**30
+
+
+def compact_disk(v):
+    """Give the blocks the guest has freed back to the host (about a second; needs no elevation)."""
+    ps(f'Optimize-VHD -Path {q(v["Disks"][0]["Path"])} -Mode Quick')
+
+
+def reset_disk(v):
+    """Replace the stopped VM's disk with an empty differencing child of the base. The VM stays, with its MAC address.
+    The new disk is made beside the old one and renamed over it, so the VM never lacks a disk."""
+    disk = v['Disks'][0]['Path']         # checked() proved it is a differencing child in POOL_DIR
+    new = os.path.join(POOL_DIR, v['Name'] + '.new.vhdx')
+    if os.path.exists(new):
+        os.remove(new)                   # an interrupted reset's
+    ps(f'New-VHD -Path {q(new)} -ParentPath {q(BASE)} -Differencing | Out-Null')
+    os.replace(new, disk)
+    # attaching it again gives the VM's own account access to the new file
+    ps(f'Get-VMHardDiskDrive -VMName {q(v["Name"])} | Set-VMHardDiskDrive -Path {q(disk)}')
+
+
+def maintain_disk(name):
+    """Compact a free stopped clone's disk; still over RESET_GB, reset it to the base. A clone's history is worth
+    nothing (every lease sends the tree again) and grows: 1,221 old worktrees, 2.5 million files in one clone
+    (2026-12-06). Not a reset at every stop: a fresh clone's first boot writes about 6 GB. The caller marked the VM
+    busy. A failure is reported and leaves the VM as it is for the next time."""
+    if not DISK_CARE:
+        return
+    try:
+        v = checked(get_vm(name))
+        if v['State'] != 'Off':
+            return
+        was = disk_gb(v)
+        compact_disk(v)
+        size = disk_gb(get_vm(name))
+        print(f'reclaim: {name} disk {was:.1f} GB, compacted {size:.1f} GB', file=sys.stderr)
+        if size > RESET_GB:
+            reset_disk(checked(get_vm(name)))
+            checked(get_vm(name))
+            print(f'reclaim: {name} disk reset to the base (over {RESET_GB} GB)', file=sys.stderr)
+    except (Exception, SystemExit) as e:
+        print(f'reclaim: {name} disk maintenance failed: {e}', file=sys.stderr)
+
+
 def is_free(state, v):
     s = state.get(v['Name'], {})
     return not s.get('agent') and not busy_live(s) and not safety(v)
@@ -679,8 +728,8 @@ def run_marked(work, names, gone=()):
 
 def tidy(idle_min, keep=None, exclude=()):
     """Among free pool VMs not in exclude: report unsafe ones (never touched), stop running ones
-    idle for idle_min minutes, and with keep set destroy stopped ones beyond the keep
-    lowest-numbered. Free entries of VMs that no longer exist are dropped. Takes the lock to decide
+    idle for idle_min minutes, maintain the disks of those and of stopped ones over RESET_GB
+    (maintain_disk), and with keep set destroy stopped ones beyond the keep lowest-numbered. Free entries of VMs that no longer exist are dropped. Takes the lock to decide
     and mark; stops and destroys without it. Call without the lock."""
     with Lock():
         state = load()
@@ -707,20 +756,27 @@ def tidy(idle_min, keep=None, exclude=()):
         if keep is not None:
             spare = [v for v in vms if v['State'] == 'Off' and v['Name'] not in exclude and is_free(state, v)]
             doomed = spare[keep:]
+        big = [v['Name'] for v in vms if v['State'] == 'Off' and v['Name'] not in exclude and is_free(state, v)
+               and v not in doomed and disk_gb(v) > RESET_GB] if DISK_CARE else []
         for n in stop:
             mark_busy(state, n, 'stopping')
+        for n in big:
+            mark_busy(state, n, 'maintaining')
         for v in doomed:
             mark_busy(state, v['Name'], 'destroying')
         save(state)
-    if not (stop or doomed):
+    if not (stop or doomed or big):
         return
 
     def work():
         for n in stop:
             stop_vm(n)
+            maintain_disk(n)
+        for n in big:
+            maintain_disk(n)
         for v in doomed:
             destroy_vm(v)
-    run_marked(work, stop + [v['Name'] for v in doomed], gone=[v['Name'] for v in doomed])
+    run_marked(work, stop + big + [v['Name'] for v in doomed], gone=[v['Name'] for v in doomed])
 
 
 # ---------------------------------------------------------------- commands
