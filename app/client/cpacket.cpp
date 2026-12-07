@@ -1079,7 +1079,7 @@ bool MessageChatstreamPacketClass::Process_Packet(void *instance)  // NAME 5 [in
 	SpaceClientClass *sclient = (SpaceClientClass *)instance;
 	AvatarClass *avatar = sclient->Unknown_74C840(ShipID);  // NAME 2 builder
 	if (avatar) {
-		avatar->Unknown_784B80(ChatString, Chatsize, true);
+		avatar->Play_Chat_Stream(ChatString, Chatsize, true);
 		if (Color == 3 || Color == 4) {
 			if (sclient->Get_Avatar_ID() != ShipID && sclient->ChatPanel) {
 				sclient->ChatPanel->Unknown_563910(ShipID, false);
@@ -2576,7 +2576,7 @@ bool ClientChatEventPacketClass::Process_Packet(void *instance)
 				ClientObjectClass *object;
 				unsigned id;
 				if (Unknown78 && (object = sclient->Find_Object(name)) != NULL && (avatar = sclient->Unknown_74C840(id = object->GameID)) != NULL) {
-					avatar->Unknown_784B80(Unknown74, Unknown78, true);
+					avatar->Play_Chat_Stream(Unknown74, Unknown78, true);
 					if (sclient->AvatarID == id) return(true);
 					if (sclient->ChatPanel) {
 						sclient->ChatPanel->Unknown_563910(id, false);
@@ -3436,7 +3436,7 @@ bool RecustomizeAvatarStartPacketClass::Process_Packet(void *instance)
 	StarbaseAvatarCreationInterface *avatar_ui = sclient->StarbaseView->AvatarUI.Peek();	// NAME 2 builder: what it holds
 
 	FAIL_IF(!avatar_ui) return(true);
-	avatar_ui->Unknown_551C40(Cost);
+	avatar_ui->Set_Recustomization_Cost(Cost);
 	return(true);
 }
 

@@ -185,7 +185,7 @@ void AvatarDialogInterface::Deactivate()
 void AvatarDialogInterface::Update_Render()
 {
 	Pip->Update_Avatar(NULL, 0, AvatarRObj.Peek());
-	if (Unknown0E0 && Pip->Avatar->Unknown220) {
+	if (Unknown0E0 && Pip->Avatar->IsSpeaking) {
 		Deactivate();
 	}
 	MeshInterfaceClass::Update_Render();

@@ -10332,16 +10332,16 @@
  },
  {
   "address": "0x786B60",
-  "symbol": "?Set_Pickable@AvatarClass@@QAEX_N@Z",
-  "evidence": "thunk order probable (n2m1 single, slot 0x402509, D290 (b) checks passed); R6 2026-11-28, symbols_named replaces row for the source rename",
-  "replaces": "?Unknown_786B60@AvatarClass@@QAEX_N@Z",
+  "symbol": "?Move_Forward@AvatarClass@@QAEX_N@Z",
+  "evidence": "thunk order confirmed (slot 0x402509 bk 875, paired with Move_Backward 0x786BF0; replaces Set_Pickable collision)",
+  "replaces": "?Set_Pickable@AvatarClass@@QAEX_N@Z",
   "kind": "function"
  },
  {
   "address": "0x402509",
-  "symbol": "j_?Set_Pickable@AvatarClass@@QAEX_N@Z",
-  "evidence": "thunk order probable (n2m1 single, slot 0x402509, D290 (b) checks passed); R6 2026-11-28, symbols_named replaces row for the source rename",
-  "replaces": "j_?Unknown_786B60@AvatarClass@@QAEX_N@Z",
+  "symbol": "j_?Move_Forward@AvatarClass@@QAEX_N@Z",
+  "evidence": "thunk order confirmed (slot 0x402509 bk 875, paired with Move_Backward 0x786BF0; replaces Set_Pickable collision)",
+  "replaces": "j_?Set_Pickable@AvatarClass@@QAEX_N@Z",
   "kind": "thunk"
  },
  {

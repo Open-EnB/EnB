@@ -3201,8 +3201,8 @@ bool SpaceClientClass::Unknown_749020(const char *text)
 static inline AvatarClass *Unknown_Player_Avatar(SpaceClientClass *client, unsigned id) {	// NAME 2: what it does (the callers pass Get_Avatar_ID())
 	std::hash_map<unsigned, AvatarClass *>::const_iterator it = client->Unknown1394.find(id);
 	if (it != client->Unknown1394.end() && (*it).second) {
-		AvatarClass *object = (*it).second->Unknown_77E3F0();
-		EnvMapManagerClass *env = client->EnvironmentMapManager; object->Unknown_780810(env);
+		AvatarClass *object = (*it).second->Ensure_Loaded_Add_Ref();	// NAME 1 neutral
+		EnvMapManagerClass *env = client->EnvironmentMapManager; object->Apply_Appearance_Colors(env);	// NAME 1 neutral
 		return(object); }
 	return(NULL); }
 
@@ -3276,7 +3276,7 @@ bool SpaceClientClass::Unknown_749590(const char *text)
 	std::string message = Unknown_73FEF0(words[1].c_str());
 	AvatarClass *avatar = Unknown_Player_Avatar(this, Get_Avatar_ID());
 	if (avatar) {
-		avatar->Unknown_781760(message.c_str());
+		avatar->Say_Text(message.c_str());
 		int id = PlayerID; ClientChatRequestPacketClass packet(1, id);
 		packet.Unknown14 = name;
 		packet.Unknown_878D90(avatar->Get_Chat_Stream());
@@ -3314,7 +3314,7 @@ bool SpaceClientClass::Unknown_749A70(const char *text)
 		AvatarClass *avatar = Unknown_Player_Avatar(this, Get_Avatar_ID());
 		if (avatar) {
 			char *message = buffer + skip;
-			avatar->Unknown_781760(message);
+			avatar->Say_Text(message);
 			int id = PlayerID; ClientChatRequestPacketClass packet(1, id);
 			packet.Unknown14 = std::string(ChatPanel->Unknown1D8.c_str());
 			packet.Unknown_878D90(avatar->Get_Chat_Stream());
@@ -4292,8 +4292,8 @@ AvatarClass *SpaceClientClass::Get_Avatar_Object(unsigned id)
 {
 	std::hash_map<unsigned, AvatarClass *>::iterator it = Unknown1394.find(id);
 	if (it != Unknown1394.end() && (*it).second) {
-		AvatarClass *object = (*it).second->Unknown_77E3F0();
-		object->Unknown_780810(EnvironmentMapManager);
+		AvatarClass *object = (*it).second->Ensure_Loaded_Add_Ref();	// NAME 1 neutral
+		object->Apply_Appearance_Colors(EnvironmentMapManager);
 		return(object);
 	}
 	return(NULL);
@@ -4304,8 +4304,8 @@ AvatarClass *SpaceClientClass::Unknown_74C840(unsigned id)
 {
 	std::hash_map<unsigned, AvatarClass *>::iterator it = Unknown1394.find(id);
 	if (it != Unknown1394.end() && (*it).second) {
-		AvatarClass *object = (*it).second->Unknown_77E610();
-		object->Unknown_780810(EnvironmentMapManager);
+		AvatarClass *object = (*it).second->Ensure_Loaded();	// NAME 1 neutral
+		object->Apply_Appearance_Colors(EnvironmentMapManager);
 		return(object);
 	}
 	return(NULL);

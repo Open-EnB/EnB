@@ -327,7 +327,7 @@ void ChatGadgetClass::Unknown_65CCD0()
 						{
 							AvatarClass *avatar = (AvatarClass *)sclient->Unknown_74C840(Client->Get_Avatar_ID());
 							if (avatar != NULL) {
-								avatar->Unknown_781760(text);
+								avatar->Say_Text(text);
 								ClientChatRequestPacketClass packet(1, Client->Get_Unknown1138());
 								packet.Unknown14 = std::string(chatpanel->Unknown_565BA0());
 								packet.Unknown_878D90((ChatEditStream *)avatar->Get_Chat_Stream());
@@ -348,7 +348,7 @@ void ChatGadgetClass::Unknown_65CCD0()
 						if (sclient->Is_In_Space()) {
 							AvatarClass *avatar = sclient->Unknown_74C840(Client->Get_Avatar_ID());
 							if (avatar != NULL) {
-								((AvatarClass *)avatar)->Unknown_781760(text);
+								((AvatarClass *)avatar)->Say_Text(text);
 								
 								Client->Send_Packet(&ChatstreamPacketClass(Client->Get_Avatar_ID(), (ChatEditStream *)avatar->Get_Chat_Stream(), 1, NULL));
 								if (avatar->Get_Chat_Stream()->Has_Text()) {
@@ -367,7 +367,7 @@ void ChatGadgetClass::Unknown_65CCD0()
 						if (sclient->Is_In_Space()) {
 							AvatarClass *avatar = sclient->Unknown_74C840(Client->Get_Avatar_ID());
 							if (avatar != NULL) {
-								((AvatarClass *)avatar)->Unknown_781760(text);
+								((AvatarClass *)avatar)->Say_Text(text);
 								
 								Client->Send_Packet(&ChatstreamPacketClass(Client->Get_Avatar_ID(), (ChatEditStream *)avatar->Get_Chat_Stream(), 1, NULL));
 								if (avatar->Get_Chat_Stream()->Has_Text()) {

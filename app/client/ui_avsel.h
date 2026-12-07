@@ -25,39 +25,41 @@ public:
 	virtual ~AvatarSelectionInterface();				// 0x55CCC0 (0x55CC90 the deleting one)
 	virtual void Update_Render();							// +0x60 0x55CEA0 (every frame)  // NAME 5 thunk confirmed; was Unknown_60: 19 of 25 hierarchy slots land, chance 3.7e-20 (FS 2026-12-04); hash-identical to Kill_Clear_Gadget: the code (a per-frame update) chooses
 	virtual bool Process_Input(int key);					// +0x68 0x55D060 (the events: the buttons 1-17, the referral dialog's)  // NAME 1 [key]: InterfaceMemberClass's  // NAME 2 d24: override of the NAME 5 virtual
-	virtual void Unknown_88();							// +0x88 0x55EBD0
-	virtual void Unknown_8C();							// +0x8C 0x55ECB0
-	void Unknown_55D9C0();								// 0x55D9C0 (the referral's result, every frame)
+protected:
+	virtual void Zoom_In();								// +0x88 0x55EBD0  // NAME 5 thunk confirmed; was Unknown_88
+	virtual void Zoom_Out();							// +0x8C 0x55ECB0  // NAME 5 thunk confirmed; was Unknown_8C
+public:
+	void Update_Referral_Result();						// 0x55D9C0 (the referral's result, every frame)  // NAME 2 builder; was Unknown_55D9C0
 	void Update_Highlight();								// 0x55E070 ('Avatar_Highlight', every frame)	// NAME 3 agree qwen+sonnet; was Unknown_55E070
-	void Unknown_55E2E0(int text, const char *string, bool selected);	// 0x55E2E0 (FAIL_IF '!textptr', line 769)  // NAME 1 [text, string, selected]: neutral
-	void Unknown_55E370(bool active);					// 0x55E370 (G_ASSERT 'chars', line 782: the five slots' avatars and names)  // NAME 1 [active]: neutral
+	void Set_Slot_Text(int text, const char *string, bool selected);	// 0x55E2E0 (FAIL_IF '!textptr', line 769)  // NAME 2 builder [text 1 neutral, string 1 neutral, selected 2]; was Unknown_55E2E0
+	void Update_Avatars(bool active);					// 0x55E370 (G_ASSERT 'chars', line 782: the five slots' avatars and names)  // NAME 2 builder [active 2]; was Unknown_55E370
 	void Update_Selection();								// 0x55E8E0	// NAME 5 thunk probable; was Unknown_55E8E0
 	void Enable_Buttons();								// 0x55ED20 (the buttons lit)	// NAME 5 thunk probable; was Unknown_55ED20
 	void Disable_Buttons();								// 0x55EF90 (the buttons dimmed)	// NAME 5 thunk probable; was Unknown_55EF90
-	void Unknown_55F140();								// 0x55F140 (the selected character's texts)
-	void Unknown_55F680();								// 0x55F680
-	void Unknown_55F6D0(FlashingGadgetEvent *event, GadgetClass *sender);	// 0x55F6D0 (the FlashingGadgetEvent callback: 'Login_Mouse_Over_Buttons')  // NAME 1: neutral (D10); NAME 1 [sender]: neutral
-	void Unknown_55F760();								// 0x55F760 (G_ASSERT 'BuddyReferralUI', line 1160)
-	void Unknown_55FBB0();								// 0x55FBB0 (G_ASSERT 'BuddyReferralUI', line 1215)
-	void Unknown_55FDC0(bool enabled);						// 0x55FDC0 (the referral dialog's buttons)  // NAME 3 agree qwen+sonnet [enabled]; was on: neutral
-	void Unknown_55FE50(bool enabled);						// 0x55FE50 ('click_me', the referral button and text shown)  // NAME 3 agree qwen+sonnet [enabled]; was on: neutral
+	void Update_Character_Info();						// 0x55F140 (the selected character's texts)  // NAME 2 builder; was Unknown_55F140
+	void Start_Exit_Animation();						// 0x55F680  // NAME 2 builder; was Unknown_55F680
+	void On_Button_Flash(FlashingGadgetEvent *event, GadgetClass *sender);	// 0x55F6D0 (the FlashingGadgetEvent callback: 'Login_Mouse_Over_Buttons')  // NAME 2 builder [event 2, sender 2]; was Unknown_55F6D0
+	void Open_Referral_Dialog();						// 0x55F760 (G_ASSERT 'BuddyReferralUI', line 1160)  // NAME 2 builder; was Unknown_55F760
+	void Close_Referral_Dialog();						// 0x55FBB0 (G_ASSERT 'BuddyReferralUI', line 1215)  // NAME 2 builder; was Unknown_55FBB0
+	void Enable_Referral_Buttons(bool enabled);			// 0x55FDC0 (the referral dialog's buttons)  // NAME 2 builder [enabled 3 agree]; was Unknown_55FDC0
+	void Show_Referral_Button(bool enabled);			// 0x55FE50 ('click_me', the referral button and text shown)  // NAME 2 builder [enabled 3 agree]; was Unknown_55FE50
 
 	CharacterViewClass *CharacterView;				// +0x84 (the view's slot +0x28)	// NAME 3 agree qwen+sonnet; was Unknown084
 	LoginTaskClass *LoginTask;							// +0x88 (the character view's task)	// NAME 3 agree qwen+sonnet; was Unknown088
-	int Unknown08C;										// +0x8C
+	int PendingAction;									// +0x8C  // NAME 2 builder; was Unknown08C
 	int SelectedSlot;										// +0x90 (the selected slot, -1 for none)	// NAME 3 agree qwen+sonnet; was Unknown090
 	bool Unknown094;									// +0x94
 	bool Unknown095;									// +0x95
 	bool Unknown096;									// +0x96
 	bool Unknown097;									// +0x97
 	bool Unknown098;									// +0x98
-	GadgetClass *Unknown09C[8];							// +0x9C (Unknown_B7B8E0's buttons)
+	GadgetClass *Buttons[8];							// +0x9C (Unknown_B7B8E0's buttons)  // NAME 2 builder; was Unknown09C
 	AvatarClass *Avatars[5];					// +0xBC (the five avatars)	// NAME 3 agree qwen+sonnet; was Unknown0BC
 	GadgetClass *AvatarGadgets[5];							// +0xD0	// NAME 3 agree qwen+sonnet; was Unknown0D0
 	bool SlotUsed[5];									// +0xE4	// NAME 3 agree qwen+sonnet; was Unknown0E4
 	float DeleteCountdown;									// +0xEC (slot +0x60: a countdown, then +0xF4 is selected)	// NAME 3 agree qwen+sonnet; was Unknown0EC
-	float Unknown0F0;									// +0xF0 (slot +0x60: a countdown, 30 after a selection)
-	int Unknown0F4;										// +0xF4
+	float CooldownTimer;								// +0xF0 (slot +0x60: a countdown, 30 after a selection)  // NAME 2 builder; was Unknown0F0
+	int DeletingSlot;									// +0xF4  // NAME 2 builder; was Unknown0F4
 	bool Unknown0F8;									// +0xF8
 	bool Unknown0F9;									// +0xF9
 	bool Unknown0FA;									// +0xFA

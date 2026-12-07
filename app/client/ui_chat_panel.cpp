@@ -658,7 +658,7 @@ void ChatPanelInterface::Unknown_563910(unsigned id, bool flag)
 		Unknown11C = id;
 		RefCountPtr<AvatarClass> avatar = AvatarPip->Avatar;
 		if (avatar) {
-			avatar->Unknown_77E3D0(1);
+			avatar->Set_Update_Mode(1);
 			if (avatar->Get_Desc()) AvatarName = avatar->Get_Desc()->First_Name;
 		}
 		Unknown_564030(Unknown120);
@@ -670,7 +670,7 @@ void ChatPanelInterface::Unknown_563910(unsigned id, bool flag)
 			AvatarPip->Update_Avatar(0, Unknown118, 0);
 			RefCountPtr<AvatarClass> avatar = AvatarPip->Avatar;
 			if (avatar) {
-				avatar->Unknown_77E3D0(2);
+				avatar->Set_Update_Mode(2);
 				if (avatar->Get_Desc()) AvatarName = avatar->Get_Desc()->First_Name;
 			}
 			Unknown_564030(Unknown120);
@@ -684,7 +684,7 @@ void ChatPanelInterface::Unknown_563C50()
 	SpaceClientClass *sclient = Client->As_Space_Client();
 	RefCountPtr<AvatarClass> object = AvatarPip->Avatar;
 	if (Unknown118) {
-		if (!sclient->Find_Object(Unknown118) || (object && !object->Unknown204)) {
+		if (!sclient->Find_Object(Unknown118) || (object && !object->UpdateMode)) {
 			AvatarPip->Unknown_7E4350();
 			Unknown114->Set_Hidden(1);
 			if (Unknown118 == Unknown11C) {
@@ -2153,7 +2153,7 @@ void ChatPanelInterface::Unknown_569A00()
 	if (sclient->Is_In_Space()) {
 		for (i = 0; i < 33; i++) {
 			if (!strcmp(AvatarEmoteTable[i][gender], text.c_str()) && avatar) {
-				avatar->Unknown_781760(AvatarEmoteTable[i][2]);
+				avatar->Say_Text(AvatarEmoteTable[i][2]);
 				int id = Client->AvatarID;	// NAME 2 builder: the client's AvatarID
 				Client->Send_Packet(&ChatstreamPacketClass(id, avatar->Get_Chat_Stream(), 1, NULL));
 				return;

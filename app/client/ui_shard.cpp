@@ -98,7 +98,7 @@ ShardInterface::ShardInterface(UIViewClass *view, LayerClass &layer) :	// NAME 5
 		CharacterView->Unknown_67B4F0(0);
 	}
 	CharacterView->Create_Narrator();
-	if (CharacterView->NarratorRObj->Unknown_7863E0()) {
+	if (CharacterView->NarratorRObj->Is_Avatar_Hidden()) {
 		CharacterView->Unknown_67A8D0(0);
 	}
 	Unknown_BE67BC->Load("fa_fe02a.ini");
@@ -247,7 +247,7 @@ bool ShardInterface::Process_Input(int key)
 			}
 			NameGadget->Activate(false);
 			NarratorOutroRunning = true;
-			CharacterView->NarratorRObj->Unknown_784E00();
+			CharacterView->NarratorRObj->Stop_Tutorial();
 			CharacterView->Unknown_67A8D0(1);
 			Disable_Buttons();
 			return true;
@@ -273,7 +273,7 @@ void ShardInterface::Unknown_616A10()
 	if (NarratorIntroRunning && CharacterView->Unknown_67AEA0(0)) {
 		NarratorIntroRunning = false;
 		Enable_Buttons();
-		CharacterView->NarratorRObj->Unknown_784C90("ChooseShard", false);
+		CharacterView->NarratorRObj->Start_Tutorial("ChooseShard", false);
 	}
 	if (CharacterView->NarratorRObj->Is_Tutorial_Done("AllGood")) {
 		if (CharacterView->Unknown_67AD30(0, "FE02A.FE02A-2")) {
@@ -304,18 +304,18 @@ void ShardInterface::Unknown_616A10()
 			Unknown_617660(false);
 			NameSet = false;
 			switch (LoginTask->Error) {
-				case 8: CharacterView->NarratorRObj->Unknown_784C90("NameTaken", true); break;
-				case 9: CharacterView->NarratorRObj->Unknown_784C90("NameWithNumbers", true); break;
-				case 10: CharacterView->NarratorRObj->Unknown_784C90("NameTooShort", true); break;
-				case 11: CharacterView->NarratorRObj->Unknown_784C90("NameNoVowels", true); break;
-				case 12: CharacterView->NarratorRObj->Unknown_784C90("NameRepeatCharacters", true); break;
-				case 13: CharacterView->NarratorRObj->Unknown_784C90("NameRestricted", true); break;
+				case 8: CharacterView->NarratorRObj->Start_Tutorial("NameTaken", true); break;
+				case 9: CharacterView->NarratorRObj->Start_Tutorial("NameWithNumbers", true); break;
+				case 10: CharacterView->NarratorRObj->Start_Tutorial("NameTooShort", true); break;
+				case 11: CharacterView->NarratorRObj->Start_Tutorial("NameNoVowels", true); break;
+				case 12: CharacterView->NarratorRObj->Start_Tutorial("NameRepeatCharacters", true); break;
+				case 13: CharacterView->NarratorRObj->Start_Tutorial("NameRestricted", true); break;
 			}
 			Clear_Result(LoginTask);
 		} else {
 			if (LoginTask->Unknown001D) {
 				Clear_Result(LoginTask);
-				CharacterView->NarratorRObj->Unknown_784C90("AllGood", true);
+				CharacterView->NarratorRObj->Start_Tutorial("AllGood", true);
 			}
 		}
 	}

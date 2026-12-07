@@ -547,7 +547,7 @@ void CharacterViewClass::Unknown_67A440(AvatarDescriptionClass *desc, bool copy)
 		}
 		G_ASSERT(AvatarRObj);
 		if (AvatarRObj) {
-			AvatarRObj->Unknown_77E3D0(1);
+			AvatarRObj->Set_Update_Mode(1);
 			AvatarRObj->Set_Head_Mode(false);
 
 			AvatarRObj->Unknown232 = true;
@@ -570,7 +570,7 @@ void CharacterViewClass::Unknown_67A440(AvatarDescriptionClass *desc, bool copy)
 void CharacterViewClass::Remove_Narrator()
 {
 	if (NarratorRObj) {
-		NarratorRObj->Unknown_784E00();
+		NarratorRObj->Stop_Tutorial();
 		NarratorRObj->Remove();
 		NarratorRObj->Release_Ref();
 		NarratorRObj = NULL;
@@ -588,13 +588,13 @@ void CharacterViewClass::Create_Narrator()
 		G_ASSERT(NarratorRObj);
 		if (NarratorRObj) {
 			ViewRObjs[4]->Add_Sub_Object_To_Bone(NarratorRObj, "NARRATOR");
-			NarratorRObj->Unknown_77E3D0(1);
+			NarratorRObj->Set_Update_Mode(1);
 		}
 		Unknown19C = true;
 		Unknown19D = true;
-		NarratorRObj->Unknown_786370(true);
+		NarratorRObj->Hide_Avatar(true);
 		if (NarratorRObj && Unknown19C && Unknown19C == Unknown19D) {
-			NarratorRObj->Unknown_784A50("/walk_on", 1, 1);
+			NarratorRObj->Play_Chat_Command("/walk_on", 1, 1);
 			Unknown22C = 3;
 			Unknown19D = false;
 		}
@@ -607,9 +607,9 @@ void CharacterViewClass::Unknown_67A8D0(bool off)
 {
 	if (NarratorRObj && Unknown19C != off && Unknown19C == Unknown19D) {
 		if (off) {
-			NarratorRObj->Unknown_784A50("/walk_off", 1, 0);
+			NarratorRObj->Play_Chat_Command("/walk_off", 1, 0);
 		} else {
-			NarratorRObj->Unknown_784A50("/walk_on", 1, 1);
+			NarratorRObj->Play_Chat_Command("/walk_on", 1, 1);
 			Unknown22C = 3;
 		}
 		Unknown19D = off;
@@ -621,7 +621,7 @@ void CharacterViewClass::Unknown_67A8D0(bool off)
 void CharacterViewClass::Unknown_67A960()
 {
 	if (NarratorRObj && Unknown19C == true) {
-		NarratorRObj->Unknown_784C90("Idle0", 1);
+		NarratorRObj->Start_Tutorial("Idle0", 1);
 		Unknown22C = 3;
 		Unknown19E = true;
 	}
@@ -832,8 +832,8 @@ void CharacterViewClass::Unknown_67AF70(float time)
 void CharacterViewClass::Unknown_67B090()
 {
 	if (Unknown19C != Unknown19D) {
-		if (Unknown19D == true && NarratorRObj->Unknown220) {
-			NarratorRObj->Unknown_786370(true);
+		if (Unknown19D == true && NarratorRObj->IsSpeaking) {
+			NarratorRObj->Hide_Avatar(true);
 			Unknown19C = Unknown19D;
 		}
 		if (Unknown19D == false) {
@@ -841,7 +841,7 @@ void CharacterViewClass::Unknown_67B090()
 				Unknown22C--;
 				return;
 			}
-			NarratorRObj->Unknown_786370(false);
+			NarratorRObj->Hide_Avatar(false);
 			Unknown19C = Unknown19D;
 		}
 	}
@@ -851,16 +851,16 @@ void CharacterViewClass::Unknown_67B090()
 void CharacterViewClass::Unknown_67B120()
 {
 	if (Unknown19E) {
-		if (NarratorRObj->Unknown_7863E0()) {
+		if (NarratorRObj->Is_Avatar_Hidden()) {
 			if (Unknown22C) {
 				Unknown22C--;
 				return;
 			}
-			NarratorRObj->Unknown_786370(false);
+			NarratorRObj->Hide_Avatar(false);
 			return;
 		}
-		if (NarratorRObj->Unknown220) {
-			NarratorRObj->Unknown_786370(true);
+		if (NarratorRObj->IsSpeaking) {
+			NarratorRObj->Hide_Avatar(true);
 			Unknown19E = false;
 		}
 	}
@@ -923,7 +923,7 @@ void CharacterViewClass::Unknown_67B320()
 			if (ViewRObjs[4]) {
 				ViewRObjs[4]->Remove_Sub_Object(PlatformAvatars[i]);
 			}
-			PlatformAvatars[i]->Unknown_788EF0();
+			PlatformAvatars[i]->Clear_Teleport_Effect();
 			PlatformAvatars[i]->Release_Ref();
 			PlatformAvatars[i] = NULL;
 		}
@@ -941,7 +941,7 @@ void CharacterViewClass::Unknown_67B390(int race, int profession)
 				if (ViewRObjs[4]) {
 					ViewRObjs[4]->Remove_Sub_Object(PlatformAvatars[i]);
 				}
-				PlatformAvatars[i]->Unknown_788EF0();
+				PlatformAvatars[i]->Clear_Teleport_Effect();
 				PlatformAvatars[i]->Release_Ref();
 				PlatformAvatars[i] = NULL;
 			}
@@ -951,8 +951,8 @@ void CharacterViewClass::Unknown_67B390(int race, int profession)
 			PlatformAvatars[i]->Add_Ref();
 			if (PlatformAvatars[i]) {
 				ViewRObjs[4]->Add_Sub_Object_To_Bone(PlatformAvatars[i], bones[i]);
-				PlatformAvatars[i]->Unknown_77E3D0(1);
-				PlatformAvatars[i]->Unknown_7896B0(4);
+				PlatformAvatars[i]->Set_Update_Mode(1);
+				PlatformAvatars[i]->Trigger_Teleport(4);
 				PlatformAvatars[i]->Set_Head_Mode(false);
 				PlatformAvatars[i]->Unknown232 = true;
 			}
