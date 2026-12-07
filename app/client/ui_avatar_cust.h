@@ -14,19 +14,51 @@ class StarbaseViewClass;
 class UIViewClass;
 class LayerClass;
 class GadgetClass;
-class RenderObjGadgetClass;		// gd_robj.h's (the buttons at +0x1CC / +0x204 / +0x240: their slot +0x8C, the model at +0x30)
+class ButtonGadgetClass;		// gd_uimesh.h's (Buttons[40] at +0x1CC)  // NAME 2 builder
 class FlashingGadgetEvent;
 class ShipPIPClass;	// ship_pip.h
 class AvatarClass;	// avatar.h
 class UIAvatrUnknown2ECStruct;
 class UIAvatrPullClass;
 
-// Two floats the window keeps seven of (+0x320, 0.5 each: the constructor's loop)
-struct UIAvatarCustPairStruct	// NAME 1: neutral (D10)
+enum AvatarCustMode	// NAME 2 builder
 {
-	void Set(float x, float y) { Unknown00 = x; Unknown04 = y; }	// NAME 1 [Set, x, y]: neutral
-	float Unknown00;									// +0x00
-	float Unknown04;									// +0x04
+	CUST_MODE_HEAD = 1,	// NAME 2 builder
+	CUST_MODE_BODY = 2,	// NAME 2 builder
+	CUST_MODE_NONE = 3,	// NAME 2 builder
+};
+enum AvatarCustButtonId	// NAME 2 builder: preserves 0x0F and 0x1F gaps
+{
+	AVCUST_BTN_HEAD_MODE = 1,	// NAME 2 builder
+	AVCUST_BTN_BODY_MODE = 2,	// NAME 2 builder
+	AVCUST_BTN_TURN = 3,	// NAME 2 builder
+	AVCUST_BTN_PAN = 8,	// NAME 2 builder
+	AVCUST_BTN_CONFIRM = 0x0D,	// NAME 2 builder
+	AVCUST_BTN_CANCEL = 0x0E,	// NAME 2 builder
+	AVCUST_BTN_HAIR_LEFT = 0x10,	// NAME 2 builder
+	AVCUST_BTN_HAIR_RIGHT = 0x11,	// NAME 2 builder
+	AVCUST_BTN_BEARD_LEFT = 0x12,	// NAME 2 builder
+	AVCUST_BTN_BEARD_RIGHT = 0x13,	// NAME 2 builder
+	AVCUST_BTN_TATTOO_LEFT = 0x14,	// NAME 2 builder
+	AVCUST_BTN_TATTOO_RIGHT = 0x15,	// NAME 2 builder
+	AVCUST_BTN_EYE_LEFT = 0x16,	// NAME 2 builder
+	AVCUST_BTN_EYE_RIGHT = 0x17,	// NAME 2 builder
+	AVCUST_BTN_EAR_LEFT = 0x18,	// NAME 2 builder
+	AVCUST_BTN_EAR_RIGHT = 0x19,	// NAME 2 builder
+	AVCUST_BTN_HAIR_COLOR = 0x1A,	// NAME 2 builder
+	AVCUST_BTN_EYE_COLOR = 0x1B,	// NAME 2 builder
+	AVCUST_BTN_SKIN_COLOR = 0x1C,	// NAME 2 builder
+	AVCUST_BTN_BODY_TYPE_LEFT = 0x20,	// NAME 2 builder
+	AVCUST_BTN_BODY_TYPE_RIGHT = 0x21,	// NAME 2 builder
+	AVCUST_BTN_PANTS_TYPE_LEFT = 0x22,	// NAME 2 builder
+	AVCUST_BTN_PANTS_TYPE_RIGHT = 0x23,	// NAME 2 builder
+	AVCUST_BTN_SHIRT_PRIMARY_COLOR = 0x24,	// NAME 2 builder
+	AVCUST_BTN_SHIRT_SECONDARY_COLOR = 0x25,	// NAME 2 builder
+	AVCUST_BTN_PANTS_PRIMARY_COLOR = 0x26,	// NAME 2 builder
+	AVCUST_BTN_PANTS_SECONDARY_COLOR = 0x27,	// NAME 2 builder
+	AVCUST_BTN_METAL_CHROME = 0x28,	// NAME 2 builder
+	AVCUST_BTN_METAL_BRONZE = 0x29,	// NAME 2 builder
+	AVCUST_BTN_METAL_COPPER = 0x2A,	// NAME 2 builder
 };
 
 // The avatar customisation window (ui_avatar_cust.cpp's __FILE__), as far as this file's functions so far use it
@@ -85,9 +117,7 @@ public:
 	ShipPIPClass *ShipPip;					// +0xB8 (ship_pip.cpp's gadget)	// NAME 3 agree qwen+sonnet; was Unknown0B8
 	RefCountPtr<AvatarClass> Avatar;	// +0xBC (a RefCountPtr: the destructor 0x54BAB0 releases it twice, by hand and as a member)	// NAME 3 agree qwen+sonnet; was Unknown0BC
 	AvatarDescriptionClass OriginalDesc;				// +0xC0 (the old look: 0x551BF0)  // NAME 2 builder; was Unknown0C0
-	RenderObjGadgetClass *Unknown1CC[14];					// +0x1CC ([0] on in mode 1, [1] in mode 2)
-	RenderObjGadgetClass *Unknown204[15];					// +0x204 ([10]-[12]: parts 0-2)
-	RenderObjGadgetClass *Unknown240[11];					// +0x240 ([4]-[7]: parts 3-6; [8]-[10] the metal models' gadgets)
+	ButtonGadgetClass *Buttons[40];						// +0x1CC (UIAvatarCustParts' 40 gadgets: 0..13 shared, 14..28 head, 29..39 body)  // NAME 2 builder; was Unknown1CC/Unknown204/Unknown240
 	Matrix3D MetalTransforms[3];						// +0x26C (the models' turning frames; the constructor's loop)  // NAME 2 builder; was Unknown26C
 	UIAvatrPullClass *Unknown2FC;			// +0x2FC
 	Vector2 Unknown300;									// +0x300 (0.5, 0.5)
@@ -96,7 +126,7 @@ public:
 	float MaxZoom;									// +0x318 (the zoom's largest)	// NAME 3 agree qwen+sonnet; was Unknown318
 
 	UIAvatrPullClass *ColorPull;			// +0x31C	// NAME 3 agree qwen+sonnet; was Unknown31C
-	UIAvatarCustPairStruct ColorOffsets[7];				// +0x320 (0.5, 0.5 each: the constructor's loop)  // NAME 2 builder; was Unknown320
+	Vector2 ColorOffsets[NUM_COLOR_PARTS];					// +0x320 (0.5, 0.5 each: the constructor's loop)  // NAME 2 builder; was UIAvatarCustPairStruct
 	int CurrentPart;										// +0x358 (the part, 0-6)	// NAME 3 agree qwen+sonnet; was Unknown358
 	int MetalIndex;										// +0x35C	// NAME 3 agree qwen+sonnet; was Unknown35C
 	bool Unknown360;									// +0x360

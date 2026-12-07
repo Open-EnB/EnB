@@ -88,9 +88,9 @@ AvatarClass::AvatarClass(AvatarDescriptionClass *desc, bool a, bool b, EnvMapMan
 	  PlayerNLP(NULL),
 	  Desc(*desc),
 	  UpdateMode(0),
-	  AnimState(0),
-	  WalkState(2),
-	  PostureState(0),
+	  AnimState(ANIM_STATE_IDLE),
+	  WalkState(WALK_STATE_STOPPED),
+	  PostureState(POSTURE_STANDING),
 	  Unknown214(false),
 	  Unknown215(false),
 	  Unknown218(0.0f),
@@ -139,7 +139,7 @@ AvatarClass::AvatarClass(AvatarDescriptionClass *desc, bool a, bool b, EnvMapMan
 	  Unknown36C(false),
 	  Unknown378(-100.0f),
 	  Unknown37C(0.0f),
-	  TeleportMode(0)
+	  TeleportMode(TELEPORT_NONE)
 {
 	for (int i = 0; i < 2; i++) {
 		Unknown0C0[i] = NULL;
@@ -2421,9 +2421,9 @@ void AvatarClass::Unknown_1C4()
 			float scale = Unknown2FC * 4.0f;
 			turn *= scale;
 		}
-		if (MoveFlags & 4) {
+		if (MoveFlags & AVATAR_MOVE_TURN_LEFT) {
 			Unknown330.Rotate_Z(turn);
-		} else if (MoveFlags & 8) {
+		} else if (MoveFlags & AVATAR_MOVE_TURN_RIGHT) {
 			Unknown330.Rotate_Z(-turn);
 		}
 		float pitch = pitch_rate * Unknown300 * time;
@@ -2431,13 +2431,13 @@ void AvatarClass::Unknown_1C4()
 			pitch = 0.0f;
 		}
 
-		if (MoveFlags & 0x10) {
+		if (MoveFlags & AVATAR_MOVE_TILT_UP) {
 			pitch = Unknown30C - pitch;
 			if (pitch <= -0.8f) {
 				pitch = -0.8f;
 			}
 			Unknown30C = pitch;
-		} else if (MoveFlags & 0x20) {
+		} else if (MoveFlags & AVATAR_MOVE_TILT_DOWN) {
 			pitch = pitch + Unknown30C;
 			if (pitch >= 0.4f) {
 				pitch = 0.4f;
@@ -2445,9 +2445,9 @@ void AvatarClass::Unknown_1C4()
 			Unknown30C = pitch;
 		}
 		float yaw = turn_rate * Unknown304 * time;
-		if (MoveFlags & 0x40) {
+		if (MoveFlags & AVATAR_MOVE_ORBIT_LEFT) {
 			Unknown310 = Unknown310 - yaw;
-		} else if (MoveFlags & 0x80) {
+		} else if (MoveFlags & AVATAR_MOVE_ORBIT_RIGHT) {
 			Unknown310 = yaw + Unknown310;
 		}
 		if (MoveFlags & 1) {
@@ -3266,7 +3266,7 @@ void AvatarClass::Move_Forward(bool keep)
 	if (!keep) {
 		Stop_Forward_Backward_Inline();
 	}
-	MoveFlags |= 1;
+	MoveFlags |= AVATAR_MOVE_FORWARD;
 }
 
 // 0x786BF0
@@ -3275,7 +3275,7 @@ void AvatarClass::Move_Backward(bool keep)
 	if (!keep) {
 		Stop_Forward_Backward_Inline();
 	}
-	MoveFlags |= 2;
+	MoveFlags |= AVATAR_MOVE_BACKWARD;
 }
 
 // 0x786C70
@@ -3286,54 +3286,54 @@ void AvatarClass::Stop_Forward_Backward()
 
 
 
-	MoveFlags &= 0xFFFC;
+	MoveFlags &= AVATAR_MOVE_CLEAR_FORWARD_BACK;
 }
 
 // 0x786CC0
 void AvatarClass::Turn_Right(float rate)
 {
-	MoveFlags = (MoveFlags & 0xFFF3) | 8;
+	MoveFlags = (MoveFlags & AVATAR_MOVE_CLEAR_TURN) | AVATAR_MOVE_TURN_RIGHT;
 	Unknown2FC = rate;
 }
 
 // 0x786CF0
 void AvatarClass::Turn_Left(float rate)
 {
-	MoveFlags = (MoveFlags & 0xFFF3) | 4;
+	MoveFlags = (MoveFlags & AVATAR_MOVE_CLEAR_TURN) | AVATAR_MOVE_TURN_LEFT;
 	Unknown2FC = rate;
 }
 
 // 0x786D20
 void AvatarClass::Stop_Turn()
 {
-	MoveFlags &= 0xFFF3;
+	MoveFlags &= AVATAR_MOVE_CLEAR_TURN;
 }
 
 // 0x786D40
 void AvatarClass::Tilt_Up(float rate)
 {
-	MoveFlags = (MoveFlags & 0xFFCF) | 0x10;
+	MoveFlags = (MoveFlags & AVATAR_MOVE_CLEAR_TILT) | AVATAR_MOVE_TILT_UP;
 	Unknown300 = rate;
 }
 
 // 0x786D70
 void AvatarClass::Tilt_Down(float rate)
 {
-	MoveFlags = (MoveFlags & 0xFFCF) | 0x20;
+	MoveFlags = (MoveFlags & AVATAR_MOVE_CLEAR_TILT) | AVATAR_MOVE_TILT_DOWN;
 	Unknown300 = rate;
 }
 
 // 0x786DA0
 void AvatarClass::Stop_Tilt()
 {
-	MoveFlags &= 0xFFCF;
+	MoveFlags &= AVATAR_MOVE_CLEAR_TILT;
 }
 
 // 0x786DC0
 void AvatarClass::Orbit_Left(float rate)
 {
 	if (Unknown2F5) {
-		MoveFlags = (MoveFlags & 0xFF3F) | 0x40;
+		MoveFlags = (MoveFlags & AVATAR_MOVE_CLEAR_ORBIT) | AVATAR_MOVE_ORBIT_LEFT;
 		Unknown304 = rate;
 	}
 }
@@ -3342,7 +3342,7 @@ void AvatarClass::Orbit_Left(float rate)
 void AvatarClass::Orbit_Right(float rate)
 {
 	if (Unknown2F5) {
-		MoveFlags = (MoveFlags & 0xFF3F) | 0x80;
+		MoveFlags = (MoveFlags & AVATAR_MOVE_CLEAR_ORBIT) | AVATAR_MOVE_ORBIT_RIGHT;
 		Unknown304 = rate;
 	}
 }
@@ -3350,7 +3350,7 @@ void AvatarClass::Orbit_Right(float rate)
 // 0x786E40
 void AvatarClass::Stop_Orbit()
 {
-	MoveFlags &= 0xFF3F;
+	MoveFlags &= AVATAR_MOVE_CLEAR_ORBIT;
 }
 
 // 0x786E60
@@ -3558,15 +3558,15 @@ void AvatarClass::Update_Path_Movement()
 			&& dist <= 10.0f) {
 			bool full = false;
 			if (fabs(side) < 0.5) {
-				if (MoveFlags & 1) {
+				if (MoveFlags & AVATAR_MOVE_FORWARD) {
 					if (dist < 10.0f) {
 						Stop_Forward_Backward_Inline();
-						MoveFlags |= 2;
+						MoveFlags |= AVATAR_MOVE_BACKWARD;
 					} else {
 						full = true;
 					}
 				} else {
-					MoveFlags |= 2;
+					MoveFlags |= AVATAR_MOVE_BACKWARD;
 				}
 			}
 			if (side < 0.0f) {
@@ -3585,9 +3585,9 @@ void AvatarClass::Update_Path_Movement()
 			return;
 		}
 		if (fabs(side) < 0.5) {
-			if (MoveFlags & 2) {
-				Stop_Forward_Backward_Inline(); MoveFlags |= 1;
-			} else { MoveFlags |= 1; }
+			if (MoveFlags & AVATAR_MOVE_BACKWARD) {
+				Stop_Forward_Backward_Inline(); MoveFlags |= AVATAR_MOVE_FORWARD;
+			} else { MoveFlags |= AVATAR_MOVE_FORWARD; }
 
 		}
 		if (side < 0.0f) {
@@ -3642,7 +3642,7 @@ void AvatarClass::Clear_Teleport_Effect()
 	if (Unknown374) {
 		Unknown374 = NULL;
 	}
-	TeleportMode = 0;
+	TeleportMode = TELEPORT_NONE;
 	Unknown378 = -100.0f;
 	Unknown37C = 0.0f;
 }
@@ -3671,13 +3671,13 @@ void AvatarClass::Start_Teleport_Effect(int mode)
 		return;
 	}
 	switch (mode) {
-		case 1:
+		case TELEPORT_BEAM_OUT:
 			Unknown370 = Create_NEW(WW3DAssetManager::Get_Instance()->Create_Render_Obj("av_tele01"));
 			Unknown374 = Create_Get(WW3DAssetManager::Get_Instance()->Get_HAnim("av_tele01a.Av_tele01a-1"));
 			Unknown378 = 0.7f;
 			Unknown37C = 3.2f;
 			break;
-		case 2:
+		case TELEPORT_BEAM_IN:
 			Unknown370 = Create_NEW(WW3DAssetManager::Get_Instance()->Create_Render_Obj("av_tele03"));
 			Unknown374 = Create_Get(WW3DAssetManager::Get_Instance()->Get_HAnim("av_tele03a.Av_tele03a-1"));
 			Hide_Avatar(true);
@@ -3689,13 +3689,13 @@ void AvatarClass::Start_Teleport_Effect(int mode)
 			Unknown378 = 0.5f;
 			Unknown37C = 1.0f;
 			break;
-		case 3:
+		case TELEPORT_DISAPPEAR:
 			Unknown370 = Create_NEW(WW3DAssetManager::Get_Instance()->Create_Render_Obj("av_tele02"));
 			Unknown374 = Create_Get(WW3DAssetManager::Get_Instance()->Get_HAnim("av_tele02a.Av_tele02a-1"));
 			Unknown378 = 0.5f;
 			Unknown37C = 1.0f;
 			break;
-		case 4:
+		case TELEPORT_APPEAR:
 			Unknown370 = Create_NEW(WW3DAssetManager::Get_Instance()->Create_Render_Obj("av_tele04"));
 			Unknown374 = Create_Get(WW3DAssetManager::Get_Instance()->Get_HAnim("av_tele04a.Av_tele04a-1"));
 			Hide_Avatar(true);
@@ -3750,14 +3750,14 @@ void AvatarClass::Trigger_Teleport(int mode)
 // (the teardown written in both branches)
 void AvatarClass::Update_Teleport_Effect()
 {
-	if (TeleportMode == 0) {
+	if (TeleportMode == TELEPORT_NONE) {
 		return;
 	}
 	if (Unknown370 != NULL && Unknown374 != NULL) {
 		Unknown37C -= (float)WW3D::Get_Frame_Time() * 0.001f;
 		if (Unknown37C <= Unknown378) {
 			Unknown378 = -100.0f;
-			if (TeleportMode == 2 || TeleportMode == 4) {
+			if (TeleportMode == TELEPORT_BEAM_IN || TeleportMode == TELEPORT_APPEAR) {
 				if (BodyObj) BodyObj->Set_Hidden(0);
 				if (HeadObj) HeadObj->Set_Hidden(0);
 			} else {
@@ -3774,7 +3774,7 @@ void AvatarClass::Update_Teleport_Effect()
 			if (Unknown374) {
 				Unknown374 = NULL;
 			}
-			TeleportMode = 0;
+			TeleportMode = TELEPORT_NONE;
 			Unknown378 = -100.0f;
 			Unknown37C = 0.0f;
 		}
@@ -3787,7 +3787,7 @@ void AvatarClass::Update_Teleport_Effect()
 		if (Unknown374) {
 			Unknown374 = NULL;
 		}
-		TeleportMode = 0;
+		TeleportMode = TELEPORT_NONE;
 		Unknown378 = -100.0f;
 		Unknown37C = 0.0f;
 	}

@@ -474,8 +474,8 @@ static int UIAvatrEnvMaps[3] = { 100003, 100004, 100002 };	// 0xB7B128: the envi
 // 0x553AF0
 AvatarCreationInterface::AvatarCreationInterface(UIViewClass *view, LayerClass &layer, bool keep) :
 	InterfaceMemberClass(view, layer.Peek_Scene()),
-	Unknown084((UIMeshClass *)&layer),
-	CurrentTab(3),
+	Layer(&layer),
+	CurrentTab(TAB_NONE),
 	CharacterView(NULL),
 	LoginTask(NULL),
 	ShipPip(NULL),
@@ -487,7 +487,7 @@ AvatarCreationInterface::AvatarCreationInterface(UIViewClass *view, LayerClass &
 
 	MaxZoom(1.0f),
 	ColorPull(NULL),
-	PartSelection(0, -1),
+	PartSelection(PART_HAIR, AVATAR_METAL_NONE),
 
 	Unknown1C4(0),
 	Unknown1C5(false),
@@ -507,9 +507,9 @@ AvatarCreationInterface::AvatarCreationInterface(UIViewClass *view, LayerClass &
 	int i;
 
 
-	for (i = 0; i < 16; i++) Unknown098[i] = NULL;
-	for (i = 0; i < 19; i++) Unknown0D8[i] = NULL;
-	for (i = 0; i < 15; i++) Unknown124[i] = NULL;
+	for (i = 0; i < 16; i++) Buttons[i] = NULL;
+	for (i = 0; i < 19; i++) Buttons[i + 16] = NULL;
+	for (i = 0; i < 15; i++) Buttons[i + 35] = NULL;
 	for (i = 0; i < 7; i++) {
 		ColorOffsets[i] = Vector2(0.5f, 0.5f);
 
@@ -535,20 +535,20 @@ AvatarCreationInterface::AvatarCreationInterface(UIViewClass *view, LayerClass &
 	for (i = 0; i < 16; i++) {
 		RefCountPtr<RenderObjClass> sub = Create_Get(model->Get_Sub_Object_By_Name(UIAvatrParts[i].Button));
 		Unknown_496AE0(sub.Peek(), 0);
-		Unknown098[i] = new ButtonGadgetClass(sub.Peek(), layer, GadgetClass::LEFTPRESS | GadgetClass::LEFTRELEASE | GadgetClass::RIGHTPRESS | GadgetClass::RIGHTRELEASE, 3);
-		Unknown64.Unknown_6870E0(Unknown098[i], i + 1, View, 1, 0);
+		Buttons[i] = new ButtonGadgetClass(sub.Peek(), layer, GadgetClass::LEFTPRESS | GadgetClass::LEFTRELEASE | GadgetClass::RIGHTPRESS | GadgetClass::RIGHTRELEASE, 3);
+		Unknown64.Unknown_6870E0(Buttons[i], i + 1, View, 1, 0);
 	}
 	for (i = 0; i < 19; i++) {
 		RefCountPtr<RenderObjClass> sub = Create_Get(model->Get_Sub_Object_By_Name(UIAvatrParts[i + 16].Button));
 		Unknown_496AE0(sub.Peek(), 0);
-		Unknown0D8[i] = new ButtonGadgetClass(sub.Peek(), layer, GadgetClass::LEFTPRESS | GadgetClass::LEFTRELEASE | GadgetClass::RIGHTPRESS | GadgetClass::RIGHTRELEASE, 3);
-		Unknown64.Unknown_6870E0(Unknown0D8[i], i + 18, View, 1, 0);
+		Buttons[i + 16] = new ButtonGadgetClass(sub.Peek(), layer, GadgetClass::LEFTPRESS | GadgetClass::LEFTRELEASE | GadgetClass::RIGHTPRESS | GadgetClass::RIGHTRELEASE, 3);
+		Unknown64.Unknown_6870E0(Buttons[i + 16], i + 18, View, 1, 0);
 	}
 	for (i = 0; i < 15; i++) {
 		RefCountPtr<RenderObjClass> sub = Create_Get(model->Get_Sub_Object_By_Name(UIAvatrParts[i + 35].Button));
 		Unknown_496AE0(sub.Peek(), 0);
-		Unknown124[i] = new ButtonGadgetClass(sub.Peek(), layer, GadgetClass::LEFTPRESS | GadgetClass::LEFTRELEASE | GadgetClass::RIGHTPRESS | GadgetClass::RIGHTRELEASE, 3);
-		Unknown64.Unknown_6870E0(Unknown124[i], i + 38, View, 1, 0);
+		Buttons[i + 35] = new ButtonGadgetClass(sub.Peek(), layer, GadgetClass::LEFTPRESS | GadgetClass::LEFTRELEASE | GadgetClass::RIGHTPRESS | GadgetClass::RIGHTRELEASE, 3);
+		Unknown64.Unknown_6870E0(Buttons[i + 35], i + 38, View, 1, 0);
 	}
 	{
 		RefCountPtr<RenderObjClass> sub = Create_Get(model->Get_Sub_Object_By_Name("turn_down"));
@@ -565,10 +565,10 @@ AvatarCreationInterface::AvatarCreationInterface(UIViewClass *view, LayerClass &
 		RefCountPtr<AvatarClass> desc = Create_Peek(CharacterView->Peek_Unknown194());	// NAME 2 builder
 		ShipPip = new ShipPIPClass(1);
 		ShipPip->Unknown_74(desc->Desc.Race);
-		ShipPip->Unknown_80C220((ViewClass *)CharacterView);
+		ShipPip->Unknown_80C220(CharacterView);
 		ShipPip->Unknown_65FFC0(1, NULL);
 		ShipPip->Unknown_80C540(Vector2(640.0f, 480.0f), Vector3(0.0f, 0.0f, 0.0f), 0x1C);
-		Unknown64.Unknown_6870E0((GadgetClass *)ShipPip, 0x36, View, 1, 0);
+		Unknown64.Unknown_6870E0(ShipPip, 0x36, View, 1, 0);
 		ShipPip->Unknown_7C(Create_Peek(CharacterView->Peek_Unknown194()));
 
 
@@ -634,7 +634,7 @@ AvatarCreationInterface::~AvatarCreationInterface()
 	}
 	ShipPip->Unknown_80();
 	ShipPip->Unknown_80C180();
-	Unknown64.Remove_Gadget((GadgetClass *)ShipPip);
+	Unknown64.Remove_Gadget(ShipPip);
 	Destroy_Choosers();
 	TheFontManager->Remove(CharacterView->Peek_Model());
 	Unknown_BE67BC->Unload("fa_fe_avatar00.ini");
@@ -661,10 +661,10 @@ void AvatarCreationInterface::Update_Render()
 		Show_Tab_Gadgets(0, true);
 		if (ShipPip) ShipPip->Enable(true);
 	}
-	if (CurrentTab == 2) {
-		Update_Morph_Pull(0);
-	} else if (CurrentTab == 1) {
-		Update_Morph_Pull(1);
+	if (CurrentTab == TAB_BODY) {
+		Update_Morph_Pull(MORPH_PULL_BODY);
+	} else if (CurrentTab == TAB_HEAD) {
+		Update_Morph_Pull(MORPH_PULL_HEAD);
 	}
 	Update_Morph_Text();
 	Update_Color();
@@ -688,18 +688,18 @@ bool AvatarCreationInterface::Process_Input(int key)
 	}
 	RefCountPtr<AvatarClass> desc = Create_Peek(CharacterView->Peek_Unknown194());	// NAME 2 builder
 	switch (key) {
-		case 4:
+		case AVATR_BTN_RANDOM:
 			Randomize_Avatar();
 			ShipPip->Unknown_84(desc);
 			SoundLibrary::Play_2D_Sound("Login_Mouse_Click", 2);
 			return(true);
-		case 1:
+		case AVATR_BTN_GENDER_TAB:
 			Switch_Gender();
-			Select_Tab(0);
+			Select_Tab(TAB_GENDER);
 			SoundLibrary::Play_2D_Sound("Login_Mouse_Click", 2);
 			return(true);
-		case 2:
-			Select_Tab(1);
+		case AVATR_BTN_HEAD_TAB:
+			Select_Tab(TAB_HEAD);
 			Update_Buttons();
 			SoundLibrary::Play_2D_Sound("Login_Mouse_Click", 2);
 			CharacterView->Stop_Speech();
@@ -710,8 +710,8 @@ bool AvatarCreationInterface::Process_Input(int key)
 				TutorialManagerClass::TheTutorialManager->Set_Completed("AvatarCreationHead");
 			}
 			return(true);
-		case 3:
-			Select_Tab(2);
+		case AVATR_BTN_BODY_TAB:
+			Select_Tab(TAB_BODY);
 			Update_Buttons();
 			SoundLibrary::Play_2D_Sound("Login_Mouse_Click", 2);
 			CharacterView->Stop_Speech();
@@ -722,7 +722,7 @@ bool AvatarCreationInterface::Process_Input(int key)
 				TutorialManagerClass::TheTutorialManager->Set_Completed("AvatarCreationBody");
 			}
 			return(true);
-		case 0xF:
+		case AVATR_BTN_CONFIRM:
 			Save_Description();
 			CharacterView->Unknown_67A3F0();
 			CharacterView->Unknown_67ACE0(1);
@@ -731,7 +731,7 @@ bool AvatarCreationInterface::Process_Input(int key)
 			SoundLibrary::Play_2D_Sound("Login_Mouse_Click", 2);
 			CharacterView->Stop_Speech();
 			return(true);
-		case 0x10:
+		case AVATR_BTN_EXIT:
 			CharacterView->Unknown_67A3F0();
 			CharacterView->Unknown_67ACE0(1);
 			CharacterView->Unknown_67ACE0(4);
@@ -741,108 +741,108 @@ bool AvatarCreationInterface::Process_Input(int key)
 			SoundLibrary::Play_2D_Sound("Login_Mouse_Click", 2);
 			CharacterView->Stop_Speech();
 			return(true);
-		case 0x3A:
+		case AVATR_BTN_OPTION:
 			CharacterView->Unknown_67B270();
 			Unknown1C5 = true;
 			CharacterView->Stop_Speech();
 			SoundLibrary::Play_2D_Sound("Login_Mouse_Click", 2);
 			return(true);
-		case 5:
+		case AVATR_BTN_TURN:
 			ShipPip->Unknown_8C();
 			SoundLibrary::Play_2D_Sound("ButtonClick02.wav", 2); return(true);
-		case 0xA:
+		case AVATR_BTN_PAN:
 			ShipPip->Unknown_88();
 			SoundLibrary::Play_2D_Sound("ButtonClick02.wav", 2); return(true);
-		case 0x12:
-			Cycle_Hair(1);
+		case AVATR_BTN_HAIR_LEFT:
+			Cycle_Hair(CYCLE_PREV);
 			SoundLibrary::Play_2D_Sound("ButtonClick02.wav", 2); return(true);
-		case 0x13:
-			Cycle_Hair(2);
+		case AVATR_BTN_HAIR_RIGHT:
+			Cycle_Hair(CYCLE_NEXT);
 			SoundLibrary::Play_2D_Sound("ButtonClick02.wav", 2); return(true);
-		case 0x14:
-			Cycle_Beard(1);
+		case AVATR_BTN_BEARD_LEFT:
+			Cycle_Beard(CYCLE_PREV);
 			SoundLibrary::Play_2D_Sound("ButtonClick02.wav", 2); return(true);
-		case 0x15:
-			Cycle_Beard(2);
+		case AVATR_BTN_BEARD_RIGHT:
+			Cycle_Beard(CYCLE_NEXT);
 			SoundLibrary::Play_2D_Sound("ButtonClick02.wav", 2); return(true);
-		case 0x16:
+		case AVATR_BTN_HEAD_LEFT:
 			HeadChooser->Unknown_585CC0(); desc->Load_Head(HeadChooser->Get_Value()); desc->Apply_Appearance_Colors(CharacterView->Peek_Environment_Map_Manager());
 			ShipPip->Unknown_84(desc); SoundLibrary::Play_2D_Sound("ButtonClick02.wav", 2); return(true);
-		case 0x17:
+		case AVATR_BTN_HEAD_RIGHT:
 			HeadChooser->Unknown_585C90(); desc->Load_Head(HeadChooser->Get_Value()); desc->Apply_Appearance_Colors(CharacterView->Peek_Environment_Map_Manager());
 			ShipPip->Unknown_84(desc); SoundLibrary::Play_2D_Sound("ButtonClick02.wav", 2); return(true);
-		case 0x18:
+		case AVATR_BTN_FACE_LEFT:
 			FaceChooser->Unknown_585CC0(); desc->Set_Face_Texture(FaceChooser->Get_Value());
 			ShipPip->Unknown_84(desc); SoundLibrary::Play_2D_Sound("ButtonClick02.wav", 2); return(true);
-		case 0x19:
+		case AVATR_BTN_FACE_RIGHT:
 			FaceChooser->Unknown_585C90(); desc->Set_Face_Texture(FaceChooser->Get_Value());
 			ShipPip->Unknown_84(desc); SoundLibrary::Play_2D_Sound("ButtonClick02.wav", 2); return(true);
-		case 0x1A:
+		case AVATR_BTN_TATTOO_LEFT:
 			TattooChooser->Unknown_585CC0(); desc->Set_Tattoo_Texture(TattooChooser->Get_Value()); Update_Facial_Feature();
 			ShipPip->Unknown_84(desc); SoundLibrary::Play_2D_Sound("ButtonClick02.wav", 2); return(true);
-		case 0x1B:
+		case AVATR_BTN_TATTOO_RIGHT:
 			TattooChooser->Unknown_585C90(); desc->Set_Tattoo_Texture(TattooChooser->Get_Value()); Update_Facial_Feature();
 			ShipPip->Unknown_84(desc); SoundLibrary::Play_2D_Sound("ButtonClick02.wav", 2); return(true);
-		case 0x1C:
+		case AVATR_BTN_EYE_LEFT:
 			GoggleChooser->Unknown_585CC0(); desc->Set_Goggles(GoggleChooser->Get_Value(), 1); TheDX8MeshRenderer.Invalidate();
 			desc->Apply_Appearance_Colors(CharacterView->Peek_Environment_Map_Manager()); ShipPip->Unknown_84(desc); SoundLibrary::Play_2D_Sound("ButtonClick02.wav", 2); return(true);
-		case 0x1D:
+		case AVATR_BTN_EYE_RIGHT:
 			GoggleChooser->Unknown_585C90(); desc->Set_Goggles(GoggleChooser->Get_Value(), 1); TheDX8MeshRenderer.Invalidate();
 			desc->Apply_Appearance_Colors(CharacterView->Peek_Environment_Map_Manager()); ShipPip->Unknown_84(desc); SoundLibrary::Play_2D_Sound("ButtonClick02.wav", 2); return(true);
-		case 0x1E:
+		case AVATR_BTN_EAR_LEFT:
 			EarChooser->Unknown_585CC0(); desc->Set_Ear(EarChooser->Get_Value(), 1); TheDX8MeshRenderer.Invalidate();
 			desc->Apply_Appearance_Colors(CharacterView->Peek_Environment_Map_Manager()); ShipPip->Unknown_84(desc); SoundLibrary::Play_2D_Sound("ButtonClick02.wav", 2); return(true);
-		case 0x1F:
+		case AVATR_BTN_EAR_RIGHT:
 			EarChooser->Unknown_585C90(); desc->Set_Ear(EarChooser->Get_Value(), 1); TheDX8MeshRenderer.Invalidate();
 			desc->Apply_Appearance_Colors(CharacterView->Peek_Environment_Map_Manager()); ShipPip->Unknown_84(desc); SoundLibrary::Play_2D_Sound("ButtonClick02.wav", 2); return(true);
-		case 0x20:
-		case 0x21:
+		case AVATR_BTN_HAIR_COLOR:
+		case AVATR_BTN_EYE_COLOR:
 			Set_Palette("fa_avatar_color.tga");
 			Select_Color_Part(key);
 			SoundLibrary::Play_2D_Sound("ButtonClick02.wav", 2); return(true);
-		case 0x22:
+		case AVATR_BTN_SKIN_COLOR:
 			Set_Palette("fa_skin_color.tga");
 			Select_Color_Part(key);
 			SoundLibrary::Play_2D_Sound("ButtonClick02.wav", 2); return(true);
-		case 0x26:
-			Cycle_Body_Type(1);
+		case AVATR_BTN_BODY_TYPE_LEFT:
+			Cycle_Body_Type(CYCLE_PREV);
 			SoundLibrary::Play_2D_Sound("ButtonClick02.wav", 2); return(true);
-		case 0x27:
-			Cycle_Body_Type(2);
+		case AVATR_BTN_BODY_TYPE_RIGHT:
+			Cycle_Body_Type(CYCLE_NEXT);
 			SoundLibrary::Play_2D_Sound("ButtonClick02.wav", 2); return(true);
-		case 0x28:
-			Cycle_Pants_Type(1);
+		case AVATR_BTN_PANTS_TYPE_LEFT:
+			Cycle_Pants_Type(CYCLE_PREV);
 			SoundLibrary::Play_2D_Sound("ButtonClick02.wav", 2); return(true);
-		case 0x29:
-			Cycle_Pants_Type(2);
+		case AVATR_BTN_PANTS_TYPE_RIGHT:
+			Cycle_Pants_Type(CYCLE_NEXT);
 			SoundLibrary::Play_2D_Sound("ButtonClick02.wav", 2); return(true);
-		case 0x2A:
-		case 0x2B:
-		case 0x2C:
-		case 0x2D:
+		case AVATR_BTN_SHIRT_PRIMARY_COLOR:
+		case AVATR_BTN_SHIRT_SECONDARY_COLOR:
+		case AVATR_BTN_PANTS_PRIMARY_COLOR:
+		case AVATR_BTN_PANTS_SECONDARY_COLOR:
 			Select_Color_Part(key);
 			SoundLibrary::Play_2D_Sound("ButtonClick02.wav", 2); return(true);
-		case 0x2E:
-			Move_Pull(0, false, 0.0f, 0.05f);
+		case AVATR_BTN_MOVE_UP:
+			Move_Pull(MORPH_PULL_BODY, false, 0.0f, 0.05f);
 			SoundLibrary::Play_2D_Sound("ButtonClick02.wav", 2); return(true);
-		case 0x2F:
-			Move_Pull(0, false, 0.0f, -0.05f);
+		case AVATR_BTN_MOVE_DOWN:
+			Move_Pull(MORPH_PULL_BODY, false, 0.0f, -0.05f);
 			SoundLibrary::Play_2D_Sound("ButtonClick02.wav", 2); return(true);
-		case 0x30:
-			Move_Pull(0, false, -0.05f, 0.0f);
+		case AVATR_BTN_MOVE_LEFT:
+			Move_Pull(MORPH_PULL_BODY, false, -0.05f, 0.0f);
 			SoundLibrary::Play_2D_Sound("ButtonClick02.wav", 2); return(true);
-		case 0x31:
-			Move_Pull(0, false, 0.05f, 0.0f);
+		case AVATR_BTN_MOVE_RIGHT:
+			Move_Pull(MORPH_PULL_BODY, false, 0.05f, 0.0f);
 			SoundLibrary::Play_2D_Sound("ButtonClick02.wav", 2); return(true);
-		case 0x32:
-			Set_Metal(0);
+		case AVATR_BTN_METAL_CHROME:
+			Set_Metal(AVATAR_METAL_CHROME);
 			SoundLibrary::Play_2D_Sound("ButtonClick02.wav", 2); return(true);
-		case 0x33:
-			Set_Metal(1);
+		case AVATR_BTN_METAL_BRONZE:
+			Set_Metal(AVATAR_METAL_BRONZE);
 			SoundLibrary::Play_2D_Sound("ButtonClick02.wav", 2);
 			return(true);
-		case 0x34:
-			Set_Metal(2);
+		case AVATR_BTN_METAL_COPPER:
+			Set_Metal(AVATAR_METAL_COPPER);
 			SoundLibrary::Play_2D_Sound("ButtonClick02.wav", 2); return(true);
 		default:
 			return(false);
@@ -870,7 +870,7 @@ void AvatarCreationInterface::Create_Color_Pull()
 	ColorPull = new UIAvatrPullClass;
 	RenderObjClass *palette = CharacterView->Peek_Model()->Get_Sub_Object_By_Name("COLOR_PALETTE");	// NAME 2 builder
 	Unknown_496AE0(palette, 0);
-	ColorPull->Gadget = new Unknown_671300Class(palette, 0, *(LayerClass *)Unknown084, 0, 0, 0);
+	ColorPull->Gadget = new Unknown_671300Class(palette, 0, *Layer, 0, 0, 0);
 	ColorPull->Gadget->Unknown2C_0A = 1;
 	ColorPull->Unknown_5859A0();
 	palette->Release_Ref();
@@ -887,7 +887,7 @@ void AvatarCreationInterface::Create_Morph_Pulls()
 	HeadPull = new UIAvatrPullClass;
 	RefCountPtr<RenderObjClass> area = Create_Get(CharacterView->Peek_Model()->Get_Sub_Object_By_Name("BODY_AREA"));	// NAME 2 builder
 	Unknown_496AE0(area.Peek(), 0);
-	BodyPull->Gadget = new Unknown_671300Class(area.Peek(), 0, *(LayerClass *)Unknown084, 0, 0, 0);
+	BodyPull->Gadget = new Unknown_671300Class(area.Peek(), 0, *Layer, 0, 0, 0);
 	BodyPull->Gadget->Unknown2C_0A = 1;
 	BodyPull->Unknown_5859A0();
 	BodyPull->Pull = CharacterView->Peek_Model()->Get_Sub_Object_By_Name("BODY_PULL");
@@ -895,7 +895,7 @@ void AvatarCreationInterface::Create_Morph_Pulls()
 	Unknown64.Unknown_6870E0(BodyPull->Gadget, 0x37, View, 1, 1);
 	area = Create_Get(CharacterView->Peek_Model()->Get_Sub_Object_By_Name("HEAD_AREA"));
 	Unknown_496AE0(area.Peek(), 0);
-	HeadPull->Gadget = new Unknown_671300Class(area.Peek(), 0, *(LayerClass *)Unknown084, 0, 0, 0);
+	HeadPull->Gadget = new Unknown_671300Class(area.Peek(), 0, *Layer, 0, 0, 0);
 	HeadPull->Gadget->Unknown2C_0A = 1;
 	HeadPull->Unknown_5859A0();
 	HeadPull->Pull = CharacterView->Peek_Model()->Get_Sub_Object_By_Name("HEAD_PULL");
@@ -929,8 +929,8 @@ void AvatarCreationInterface::Show_Tab_Gadgets(int tab, bool on)
 		case 1:
 			{
 				for (i = 16; i < 35; i++) {
-					Unknown0D8[i - 16]->Enable(on);
-					Unknown0D8[i - 16]->Unknown_8C(!on);
+					Buttons[i]->Enable(on);
+					Buttons[i]->Unknown_8C(!on);
 					if (UIAvatrParts[i].Text) {
 						FontSys *text = TheFontManager->Get_Style(UIAvatrParts[i].Text, model.Peek());
 						if (text) text->Set_Hidden(!on);
@@ -948,10 +948,10 @@ void AvatarCreationInterface::Show_Tab_Gadgets(int tab, bool on)
 				}
 				RefCountPtr<AvatarClass> desc = Create_Peek(CharacterView->Peek_Unknown194());	// NAME 2 builder
 				if (desc->Desc.Gender == 1) {
-					Unknown0D8[2]->Enable(false);
-					Unknown0D8[2]->Unknown_8C(true);
-					Unknown0D8[3]->Enable(false);
-					Unknown0D8[3]->Unknown_8C(true);
+					Buttons[18]->Enable(false);
+					Buttons[18]->Unknown_8C(true);
+					Buttons[19]->Enable(false);
+					Buttons[19]->Unknown_8C(true);
 					FontSys *text = TheFontManager->Get_Style("beard_fe_avatar00", model.Peek());
 					if (text) text->Set_Hidden(true);
 				}
@@ -959,8 +959,8 @@ void AvatarCreationInterface::Show_Tab_Gadgets(int tab, bool on)
 			break;
 		case 2:
 			for (i = 35; i < 50; i++) {
-				Unknown124[i - 35]->Enable(on);
-				Unknown124[i - 35]->Unknown_8C(!on);
+				Buttons[i]->Enable(on);
+				Buttons[i]->Unknown_8C(!on);
 				if (UIAvatrParts[i].Text) {
 					FontSys *text = TheFontManager->Get_Style(UIAvatrParts[i].Text, model.Peek());
 					if (text) text->Set_Hidden(!on);
@@ -1044,40 +1044,40 @@ void AvatarCreationInterface::Select_Tab(int tab)
 // 0x556F80
 void AvatarCreationInterface::Update_Held_Buttons()
 { static const float turn = 2.0f; static const float pan = 0.75f; static const float zoom = 1.0f;
-	if (LeftStuckOn == Unknown098[5] ? true : RightStuckOn == Unknown098[5]) {
+	if (LeftStuckOn == Buttons[5] ? true : RightStuckOn == Buttons[5]) {
 		ShipPip->Set_Turn_Speed_X(-turn);
-	} else if (LeftStuckOn == Unknown098[6] ? true : RightStuckOn == Unknown098[6]) {
+	} else if (LeftStuckOn == Buttons[6] ? true : RightStuckOn == Buttons[6]) {
 		ShipPip->Set_Turn_Speed_X(turn);
 	} else {
 		ShipPip->TurnSpeedX = 0.0f;
 		ShipPip->TurnSpeedY = 0.0f;
 	}
-	if (LeftStuckOn == Unknown098[13] ? true : RightStuckOn == Unknown098[13]) {
+	if (LeftStuckOn == Buttons[13] ? true : RightStuckOn == Buttons[13]) {
 		ShipPip->Set_Pan_Speed_X(-pan);
-	} else if (LeftStuckOn == Unknown098[12] ? true : RightStuckOn == Unknown098[12]) {
+	} else if (LeftStuckOn == Buttons[12] ? true : RightStuckOn == Buttons[12]) {
 		ShipPip->Set_Pan_Speed_X(pan);
-	} else if (LeftStuckOn == Unknown098[10] ? true : RightStuckOn == Unknown098[10]) {
+	} else if (LeftStuckOn == Buttons[10] ? true : RightStuckOn == Buttons[10]) {
 		ShipPip->Set_Pan_Speed_Y(-pan);
-	} else if (LeftStuckOn == Unknown098[11] ? true : RightStuckOn == Unknown098[11]) {
+	} else if (LeftStuckOn == Buttons[11] ? true : RightStuckOn == Buttons[11]) {
 		ShipPip->Set_Pan_Speed_Y(pan);
 	} else {
 		ShipPip->PanSpeedX = 0.0f;
 		ShipPip->PanSpeedY = 0.0f;
 	}
-	if (LeftStuckOn == Unknown098[7] ? true : RightStuckOn == Unknown098[7]) {
+	if (LeftStuckOn == Buttons[7] ? true : RightStuckOn == Buttons[7]) {
 		ShipPip->Set_Zoom_Speed(-zoom);
-	} else if (LeftStuckOn == Unknown098[8] ? true : RightStuckOn == Unknown098[8]) {
+	} else if (LeftStuckOn == Buttons[8] ? true : RightStuckOn == Buttons[8]) {
 		ShipPip->Set_Zoom_Speed(zoom);
 	} else {
 		ShipPip->ZoomSpeed = 0.0f;
 	}
-	if (CurrentTab == 1) {
-		if (LeftStuckOn == Unknown098[33] ? true : RightStuckOn == Unknown098[33]) {
-			Zoom_Tattoo(1);
+	if (CurrentTab == TAB_HEAD) {
+		if (LeftStuckOn == Buttons[33] ? true : RightStuckOn == Buttons[33]) {
+			Zoom_Tattoo(CYCLE_PREV);
 			return;
 		}
-		if (LeftStuckOn == Unknown098[34] ? true : RightStuckOn == Unknown098[34]) {
-			Zoom_Tattoo(2);
+		if (LeftStuckOn == Buttons[34] ? true : RightStuckOn == Buttons[34]) {
+			Zoom_Tattoo(CYCLE_NEXT);
 		}
 	}
 }
@@ -1488,10 +1488,10 @@ void AvatarCreationInterface::Update_Morph_Pull(int which)
 		pull = HeadPull;
 	}
 
-	if (((Unknown_671300Class *)pull->Gadget)->Unknown64 != 0) {
+	if (pull->Gadget->Unknown64 != 0) {
 		pull->Unknown08 = true;
 	}
-	Unknown_671300Class *gadget = (Unknown_671300Class *)pull->Gadget;
+	Unknown_671300Class *gadget = pull->Gadget;	// NAME 1 neutral
 	if ((gadget->Unknown64 || gadget->Unknown65) && pull->Unknown08) {
 		AABoxClass box;
 		gadget->Get_Bounding_Box(box);
@@ -1524,7 +1524,7 @@ void AvatarCreationInterface::Update_Morph_Pull(int which)
 	} else {
 		pull->Unknown08 = false;
 	}
-	((Unknown_671300Class *)pull->Gadget)->Clear_Button_Flags();
+	pull->Gadget->Clear_Button_Flags();
 }
 
 // A pull's point moved by (c, d), kept in 0 .. 1, or a random one (a bool: the client tests the low byte), in
@@ -1585,10 +1585,10 @@ void AvatarCreationInterface::Move_Pull(int which, bool random, float dx, float 
 void AvatarCreationInterface::Update_Color()
 {
 
-	if (((Unknown_671300Class *)ColorPull->Gadget)->Unknown64) {
+	if (ColorPull->Gadget->Unknown64) {
 		ColorPull->Unknown08 = true;
 	}
-	if ((((Unknown_671300Class *)ColorPull->Gadget)->Unknown64 || ((Unknown_671300Class *)ColorPull->Gadget)->Unknown65) && ColorPull->Unknown08) {
+	if ((ColorPull->Gadget->Unknown64 || ColorPull->Gadget->Unknown65) && ColorPull->Unknown08) {
 		AABoxClass box;
 		ColorPull->Gadget->Get_Bounding_Box(box);
 		float x;
@@ -1629,7 +1629,7 @@ void AvatarCreationInterface::Update_Color()
 	} else {
 		ColorPull->Unknown08 = false;
 	}
-	((Unknown_671300Class *)ColorPull->Gadget)->Clear_Button_Flags();
+	ColorPull->Gadget->Clear_Button_Flags();
 }
 
 // The colour pull's marker onto the chosen part's point (+0x184), in ui_avatar_cust.cpp's 0x54FFC0 form
@@ -1668,29 +1668,29 @@ void AvatarCreationInterface::Select_Color_Part(int id)
 {
 	RefCountPtr<AvatarClass> desc = Create_Peek(CharacterView->Peek_Unknown194());	// NAME 2 builder
 	switch (id) {
-		case 0x20:
-			PartSelection.Part = 0;
+		case AVATR_BTN_HAIR_COLOR:
+			PartSelection.Part = PART_HAIR;
 			break;
-		case 0x21:
-			PartSelection.Part = 1;
+		case AVATR_BTN_EYE_COLOR:
+			PartSelection.Part = PART_EYE;
 			break;
-		case 0x22:
-			PartSelection.Part = 2;
+		case AVATR_BTN_SKIN_COLOR:
+			PartSelection.Part = PART_SKIN;
 			break;
-		case 0x2A:
-			PartSelection.Part = 3;
+		case AVATR_BTN_SHIRT_PRIMARY_COLOR:
+			PartSelection.Part = PART_SHIRT_PRIMARY;
 			PartSelection.Metal = desc->Desc.Shirt_Primary_Metal;
 			break;
-		case 0x2B:
-			PartSelection.Part = 4;
+		case AVATR_BTN_SHIRT_SECONDARY_COLOR:
+			PartSelection.Part = PART_SHIRT_SECONDARY;
 			PartSelection.Metal = desc->Desc.Shirt_Secondary_Metal;
 			break;
-		case 0x2C:
-			PartSelection.Part = 5;
+		case AVATR_BTN_PANTS_PRIMARY_COLOR:
+			PartSelection.Part = PART_PANTS_PRIMARY;
 			PartSelection.Metal = desc->Desc.Pants_Primary_Metal;
 			break;
-		case 0x2D:
-			PartSelection.Part = 6;
+		case AVATR_BTN_PANTS_SECONDARY_COLOR:
+			PartSelection.Part = PART_PANTS_SECONDARY;
 			PartSelection.Metal = desc->Desc.Pants_Secondary_Metal;
 			break;
 	}
@@ -1719,10 +1719,10 @@ void AvatarCreationInterface::Update_Facial_Feature()
 		if (!(MaxZoom > 1.0f)) {
 			zoom = false;
 		}
-		Unknown0D8[17]->Enable(zoom);
-		Unknown0D8[17]->Unknown_8C(!zoom);
-		Unknown0D8[18]->Enable(zoom);
-		Unknown0D8[18]->Unknown_8C(!zoom);
+		Buttons[33]->Enable(zoom);
+		Buttons[33]->Unknown_8C(!zoom);
+		Buttons[34]->Enable(zoom);
+		Buttons[34]->Unknown_8C(!zoom);
 		if (!zoom) {
 			TattooOffset.Z = 1.0f;
 		}
@@ -1739,15 +1739,15 @@ void AvatarCreationInterface::Zoom_Tattoo(int zoom)
 	if (zoom == 1) {
 		TattooOffset.Z = WWMath::Max(TattooOffset.Z - step, 0.5f);
 		if (TattooOffset.Z == 0.5f) {
-			Unknown0D8[17]->Enable(false);
+			Buttons[33]->Enable(false);
 		}
-		Unknown0D8[18]->Enable(true);
+		Buttons[34]->Enable(true);
 	} else if (zoom == 2) {
 		TattooOffset.Z = WWMath::Min(step + TattooOffset.Z, MaxZoom);
 		if (TattooOffset.Z == MaxZoom) {
-			Unknown0D8[18]->Enable(false);
+			Buttons[34]->Enable(false);
 		}
-		Unknown0D8[17]->Enable(true);
+		Buttons[33]->Enable(true);
 	}
 	Move_Pull(1, 0, 0, 0);
 }
@@ -1757,16 +1757,16 @@ void AvatarCreationInterface::Zoom_Tattoo(int zoom)
 // 0x55B650
 void AvatarCreationInterface::Update_Buttons()
 {
-	if (CurrentTab == 0) { Unknown098[0]->IsSelected = 1; Unknown098[0]->Start_Flashing(false, NULL); } else { Unknown098[0]->IsSelected = 0; Unknown098[0]->Stop_Flashing(); }
-	if (CurrentTab == 1) { Unknown098[1]->IsSelected = 1; Unknown098[1]->Start_Flashing(false, NULL); } else { Unknown098[1]->IsSelected = 0; Unknown098[1]->Stop_Flashing(); }
-	if (CurrentTab == 2) { Unknown098[2]->IsSelected = 1; Unknown098[2]->Start_Flashing(false, NULL); } else { Unknown098[2]->IsSelected = 0; Unknown098[2]->Stop_Flashing(); }
-	if (PartSelection.Part == 0) { Unknown098[30]->Stop_Flashing(); Unknown098[30]->IsSelected = 1; Unknown098[30]->Start_Flashing(false, NULL); } else { Unknown098[30]->IsSelected = 0; Unknown098[30]->Stop_Flashing(); }
-	if (PartSelection.Part == 1) { Unknown098[31]->IsSelected = 1; Unknown098[31]->Start_Flashing(false, NULL); } else { Unknown098[31]->IsSelected = 0; Unknown098[31]->Stop_Flashing(); }
-	if (PartSelection.Part == 2) { Unknown098[32]->IsSelected = 1; Unknown098[32]->Start_Flashing(false, NULL); } else { Unknown098[32]->IsSelected = 0; Unknown098[32]->Stop_Flashing(); }
-	if (PartSelection.Part == 3) { Unknown098[39]->Stop_Flashing(); Unknown098[39]->IsSelected = 1; Unknown098[39]->Start_Flashing(false, NULL); } else { Unknown098[39]->IsSelected = 0; Unknown098[39]->Stop_Flashing(); }
-	if (PartSelection.Part == 4) { Unknown098[40]->IsSelected = 1; Unknown098[40]->Start_Flashing(false, NULL); } else { Unknown098[40]->IsSelected = 0; Unknown098[40]->Stop_Flashing(); }
-	if (PartSelection.Part == 5) { Unknown098[41]->IsSelected = 1; Unknown098[41]->Start_Flashing(false, NULL); } else { Unknown098[41]->IsSelected = 0; Unknown098[41]->Stop_Flashing(); }
-	if (PartSelection.Part == 6) { Unknown098[42]->IsSelected = 1; Unknown098[42]->Start_Flashing(false, NULL); } else { Unknown098[42]->IsSelected = 0; Unknown098[42]->Stop_Flashing(); }
+	if (CurrentTab == TAB_GENDER) { Buttons[0]->IsSelected = 1; Buttons[0]->Start_Flashing(false, NULL); } else { Buttons[0]->IsSelected = 0; Buttons[0]->Stop_Flashing(); }
+	if (CurrentTab == TAB_HEAD) { Buttons[1]->IsSelected = 1; Buttons[1]->Start_Flashing(false, NULL); } else { Buttons[1]->IsSelected = 0; Buttons[1]->Stop_Flashing(); }
+	if (CurrentTab == TAB_BODY) { Buttons[2]->IsSelected = 1; Buttons[2]->Start_Flashing(false, NULL); } else { Buttons[2]->IsSelected = 0; Buttons[2]->Stop_Flashing(); }
+	if (PartSelection.Part == PART_HAIR) { Buttons[30]->Stop_Flashing(); Buttons[30]->IsSelected = 1; Buttons[30]->Start_Flashing(false, NULL); } else { Buttons[30]->IsSelected = 0; Buttons[30]->Stop_Flashing(); }
+	if (PartSelection.Part == PART_EYE) { Buttons[31]->IsSelected = 1; Buttons[31]->Start_Flashing(false, NULL); } else { Buttons[31]->IsSelected = 0; Buttons[31]->Stop_Flashing(); }
+	if (PartSelection.Part == PART_SKIN) { Buttons[32]->IsSelected = 1; Buttons[32]->Start_Flashing(false, NULL); } else { Buttons[32]->IsSelected = 0; Buttons[32]->Stop_Flashing(); }
+	if (PartSelection.Part == PART_SHIRT_PRIMARY) { Buttons[39]->Stop_Flashing(); Buttons[39]->IsSelected = 1; Buttons[39]->Start_Flashing(false, NULL); } else { Buttons[39]->IsSelected = 0; Buttons[39]->Stop_Flashing(); }
+	if (PartSelection.Part == PART_SHIRT_SECONDARY) { Buttons[40]->IsSelected = 1; Buttons[40]->Start_Flashing(false, NULL); } else { Buttons[40]->IsSelected = 0; Buttons[40]->Stop_Flashing(); }
+	if (PartSelection.Part == PART_PANTS_PRIMARY) { Buttons[41]->IsSelected = 1; Buttons[41]->Start_Flashing(false, NULL); } else { Buttons[41]->IsSelected = 0; Buttons[41]->Stop_Flashing(); }
+	if (PartSelection.Part == PART_PANTS_SECONDARY) { Buttons[42]->IsSelected = 1; Buttons[42]->Start_Flashing(false, NULL); } else { Buttons[42]->IsSelected = 0; Buttons[42]->Stop_Flashing(); }
 }
 
 // The body tab's metal (-1: none) into +0x1C0 and the chosen part; the envmaps through the inline Peek_Environment_Map_Manager()
@@ -1797,7 +1797,7 @@ void AvatarCreationInterface::Rotate_Metal_Buttons()
 	float time = WW3D::Get_Frame_Time() * 0.001f;
 	float slow = time * 0.3f;
 	float fast = time + time;
-	RefCountPtr<RenderObjClass> model = Create_Peek(Unknown124[12]->Peek_Render_Obj());	// NAME 2 builder: the metal button's render object
+	RefCountPtr<RenderObjClass> model = Create_Peek(Buttons[47]->Peek_Render_Obj());	// NAME 2 builder: the metal button's render object
 	if (model) {
 		Matrix3D tm = model->Get_Transform();
 		(PartSelection.Metal == 0) ? tm.Rotate_Y(fast) : tm.Rotate_Y(slow);
@@ -1806,9 +1806,9 @@ void AvatarCreationInterface::Rotate_Metal_Buttons()
 
 
 		model->Set_Transform(tm);
-		Unknown124[12]->Update_Flash_Transform();
+		Buttons[47]->Update_Flash_Transform();
 	}
-	model = Create_Peek(Unknown124[13]->Peek_Render_Obj());
+	model = Create_Peek(Buttons[48]->Peek_Render_Obj());
 	if (model) {
 		Matrix3D tm = model->Get_Transform();
 		(PartSelection.Metal == 1) ? tm.Rotate_Y(fast) : tm.Rotate_Y(slow);
@@ -1817,9 +1817,9 @@ void AvatarCreationInterface::Rotate_Metal_Buttons()
 
 
 		model->Set_Transform(tm);
-		Unknown124[13]->Update_Flash_Transform();
+		Buttons[48]->Update_Flash_Transform();
 	}
-	model = Create_Peek(Unknown124[14]->Peek_Render_Obj());
+	model = Create_Peek(Buttons[49]->Peek_Render_Obj());
 	if (model) {
 		Matrix3D tm = model->Get_Transform();
 		(PartSelection.Metal == 2) ? tm.Rotate_Y(fast) : tm.Rotate_Y(slow);
@@ -1828,7 +1828,7 @@ void AvatarCreationInterface::Rotate_Metal_Buttons()
 
 
 		model->Set_Transform(tm);
-		Unknown124[14]->Update_Flash_Transform();
+		Buttons[49]->Update_Flash_Transform();
 	}
 }
 
@@ -2211,7 +2211,7 @@ void AvatarCreationInterface::On_Button_Flash(FlashingGadgetEvent *event, Gadget
 	FAIL_IF(!gadget)
 		return;
 	if (gadget->Flash && gadget->Is_Mouse_Over()) {
-		if (gadget == Unknown098[0] || gadget == Unknown098[1] || gadget == Unknown098[2] || gadget == Unknown098[3] || gadget == Unknown098[14] || gadget == Unknown098[15]) {
+		if (gadget == Buttons[0] || gadget == Buttons[1] || gadget == Buttons[2] || gadget == Buttons[3] || gadget == Buttons[14] || gadget == Buttons[15]) {
 			SoundLibrary::Play_2D_Sound("Login_Mouse_Over_Buttons", 2);
 		}
 	}

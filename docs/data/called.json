@@ -1081,7 +1081,6 @@
 "0x9EAD70"
 ],
 "?Get_Total_Allocated_Memory@IndexBufferClass@@SAIXZ": [
-"0x94C390",
 "0x94F000",
 "0x950DF0"
 ],
@@ -2008,8 +2007,7 @@
 "0x94C7B0"
 ],
 "?_Get_Total_Texture_Size@TextureBaseClass@@SAHXZ": [
-"0x94C390",
-"0x94F000"
+"0x94C390"
 ],
 "?_Getfacet@locale@std@@QBEPBVfacet@12@I_N@Z": [
 "0xA1A3E3"

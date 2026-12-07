@@ -39,6 +39,60 @@ struct Unknown_AvatarQueueStruct	// NAME 1: neutral (D10)
 	int Mood;	// +0x08 (0x782200: into Desc.Mood_Type unless < 0)  // NAME 1: neutral (D10)
 };
 
+enum AvatarAnimState	// NAME 2 builder
+{
+	ANIM_STATE_IDLE = 0,	// NAME 2 builder
+	ANIM_STATE_GESTURE = 1,	// NAME 2 builder
+	ANIM_STATE_WALK = 2,	// NAME 2 builder
+	ANIM_STATE_POSTURE = 3,	// NAME 2 builder
+};
+enum AvatarWalkState	// NAME 2 builder
+{
+	WALK_STATE_STARTING = 0,	// NAME 2 builder
+	WALK_STATE_WALKING = 1,	// NAME 2 builder
+	WALK_STATE_STOPPED = 2,	// NAME 2 builder
+};
+enum AvatarPostureState	// NAME 2 builder
+{
+	POSTURE_STANDING = 0,	// NAME 2 builder
+	POSTURE_SITTING_DOWN = 1,	// NAME 2 builder
+	POSTURE_STANDING_UP = 2,	// NAME 2 builder
+	POSTURE_SITTING = 3,	// NAME 2 builder
+};
+enum AvatarMoveFlag	// NAME 2 builder
+{
+	AVATAR_MOVE_FORWARD = 0x01,	// NAME 2 builder
+	AVATAR_MOVE_BACKWARD = 0x02,	// NAME 2 builder
+	AVATAR_MOVE_TURN_LEFT = 0x04,	// NAME 2 builder
+	AVATAR_MOVE_TURN_RIGHT = 0x08,	// NAME 2 builder
+	AVATAR_MOVE_TILT_UP = 0x10,	// NAME 2 builder
+	AVATAR_MOVE_TILT_DOWN = 0x20,	// NAME 2 builder
+	AVATAR_MOVE_ORBIT_LEFT = 0x40,	// NAME 2 builder
+	AVATAR_MOVE_ORBIT_RIGHT = 0x80,	// NAME 2 builder
+	AVATAR_MOVE_CLEAR_FORWARD_BACK = 0xFFFC,	// NAME 2 builder: 16-bit clear mask
+	AVATAR_MOVE_CLEAR_TURN = 0xFFF3,	// NAME 2 builder: 16-bit clear mask
+	AVATAR_MOVE_CLEAR_TILT = 0xFFCF,	// NAME 2 builder: 16-bit clear mask
+	AVATAR_MOVE_CLEAR_ORBIT = 0xFF3F,	// NAME 2 builder: 16-bit clear mask
+};
+enum AvatarTeleportMode	// NAME 2 builder
+{
+	TELEPORT_NONE = 0,	// NAME 2 builder
+	TELEPORT_BEAM_OUT = 1,	// NAME 2 builder: av_tele01
+	TELEPORT_BEAM_IN = 2,	// NAME 2 builder: av_tele03
+	TELEPORT_DISAPPEAR = 3,	// NAME 2 builder: av_tele02
+	TELEPORT_APPEAR = 4,	// NAME 2 builder: av_tele04
+};
+enum AvatarHeadMorphChannel	// NAME 2 builder
+{
+	HEAD_MORPH_MOUTH = 0,	// NAME 2 builder
+	HEAD_MORPH_BROWS = 1,	// NAME 2 builder
+	HEAD_MORPH_EYELIDS = 2,	// NAME 2 builder
+};
+enum
+{
+	NUM_LOD_MESHES = 5,	// NAME 2 builder
+};
+
 // avatar.cpp's model (the view's +0x194, +0x198 and +0x1A4)
 class AvatarClass : public CompositeRenderObjClass  // NAME 5: thunk order A, binary.md 5.11
 {
@@ -123,7 +177,7 @@ public:
 	void Move_Forward(bool keep);						// 0x786B60 (flag 1)  // NAME 5 thunk confirmed [keep 1 neutral]; was Set_Pickable
 	void Move_Backward(bool keep);						// 0x786BF0 (flag 2)  // NAME 5 thunk confirmed [keep 1 neutral]; was Unknown_786BF0
 	void Stop_Forward_Backward();						// 0x786C70 (flags 1 / 2 off)  // NAME 2 builder; was Unknown_786C70
-	void Stop_Forward_Backward_Inline() { if (WalkState != 2) { AnimState = 0; WalkState = 2; Unknown214 = true; } MoveFlags &= 0xFFFC; }	// (0x786B60 / 0x786BF0: 0x786C70 inline)  // NAME 2 builder; was Unknown_Inline_786C70
+	void Stop_Forward_Backward_Inline() { if (WalkState != WALK_STATE_STOPPED) { AnimState = ANIM_STATE_IDLE; WalkState = WALK_STATE_STOPPED; Unknown214 = true; } MoveFlags &= AVATAR_MOVE_CLEAR_FORWARD_BACK; }	// (0x786B60 / 0x786BF0: 0x786C70 inline)  // NAME 2 builder; was Unknown_Inline_786C70
 	void Turn_Right(float rate);					// 0x786CC0 (flag 8)	// NAME 5 thunk probable [rate 1]; was Unknown_786CC0
 	void Turn_Left(float rate);					// 0x786CF0 (flag 4)	// NAME 5 thunk probable [rate 1]; was Unknown_786CF0
 	void Stop_Turn();									// 0x786D20 (flags 4 / 8 off)  // NAME 2 builder; was Unknown_786D20
@@ -232,8 +286,8 @@ public:
 	float Unknown268;									// +0x268 (0x7854B0: random pitch offset -5..5; 0x781EA0 clears it)
 	unsigned int Unknown26C;							// +0x26C (0x7854B0: the step count)
 	unsigned int Unknown270;							// +0x270 (0x7854B0: the step of the next random offsets)
-	float Unknown274[5];								// +0x274 (0x781410: the body morph weights shown, stepped toward Desc.Body_Weight)
-	float Unknown288[5];								// +0x288 (0x781570: the head morph weights shown, stepped toward Desc.Head_Weight)
+	float Unknown274[NUM_MORPH_WEIGHTS];				// +0x274 (0x781410: the body morph weights shown, stepped toward Desc.Body_Weight)  // NAME 1 neutral
+	float Unknown288[NUM_MORPH_WEIGHTS];				// +0x288 (0x781570: the head morph weights shown, stepped toward Desc.Head_Weight)  // NAME 1 neutral
 	bool Unknown29C;									// +0x29C (0x781410: the body morph still stepping)
 	bool Unknown29D;									// +0x29D (0x781570: the head morph still stepping)
 	std::vector<Unknown_AvatarQueueStruct *> Unknown2A0;	// +0x2A0 (the animation queue: 0x781880 pushes, 0x782200 plays, 0x784700 / 0x77C080 empty it)

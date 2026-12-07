@@ -16,6 +16,47 @@ class CharacterViewClass;
 class AvatarClass;
 class FontSysEditGadget;
 
+enum
+{
+	MAX_CHARACTER_SLOTS = 5,	// NAME 2 builder
+	NUM_SELECTION_BUTTONS = 8,	// NAME 2 builder
+	NUM_REFERRAL_BUTTONS = 2,	// NAME 2 builder
+};
+enum AvatarSelectionButtonId	// NAME 2 builder
+{
+	AVSEL_BTN_SLOT_1 = 1,	// NAME 2 builder
+	AVSEL_BTN_SLOT_2 = 2,	// NAME 2 builder
+	AVSEL_BTN_SLOT_3 = 3,	// NAME 2 builder
+	AVSEL_BTN_SLOT_4 = 4,	// NAME 2 builder
+	AVSEL_BTN_SLOT_5 = 5,	// NAME 2 builder
+	AVSEL_BTN_DELETE = 6,	// NAME 2 builder
+	AVSEL_BTN_CONFIRM = 7,	// NAME 2 builder
+	AVSEL_BTN_CANCEL = 8,	// NAME 2 builder
+	AVSEL_BTN_PLAY = 10,	// NAME 2 builder
+	AVSEL_BTN_SLOT_KEY_1 = 11,	// NAME 2 builder
+	AVSEL_BTN_SLOT_KEY_2 = 12,	// NAME 2 builder
+	AVSEL_BTN_SLOT_KEY_3 = 13,	// NAME 2 builder
+	AVSEL_BTN_SLOT_KEY_4 = 14,	// NAME 2 builder
+	AVSEL_BTN_SLOT_KEY_5 = 15,	// NAME 2 builder
+	AVSEL_BTN_REFERRAL = 17,	// NAME 2 builder
+};
+enum ReferralDialogButtonId	// NAME 2 builder
+{
+	REFERRAL_BTN_CANCEL = 1,	// NAME 2 builder
+	REFERRAL_BTN_OK = 2,	// NAME 2 builder
+	REFERRAL_BTN_EDIT = 4,	// NAME 2 builder
+	REFERRAL_BTN_ESC = 8,	// NAME 2 builder
+};
+enum BuddyReferralResult	// NAME 2 builder
+{
+	REFERRAL_SUCCESS = 1,	// NAME 2 builder
+	REFERRAL_ALREADY_REFERRED = 2,	// NAME 2 builder
+	REFERRAL_NO_SUCH_ACCOUNT = 3,	// NAME 2 builder
+	REFERRAL_SYSTEM_ERROR = 4,	// NAME 2 builder
+	REFERRAL_EXPIRING = 5,	// NAME 2 builder
+	REFERRAL_SELF = 6,	// NAME 2 builder
+};
+
 // The character select window (ui_avsel.cpp's __FILE__; the client's RTTI: the type name of its FlashingGadgetEvent
 // callback, 0xB7C068), 0x124 bytes, tables 0xAEFB20 / 0xAEFB14 / 0xAEFB08
 class AvatarSelectionInterface : public InterfaceMemberClass	// NAME 2 builder: the client's RTTI (0xB7C068: SignalBaseClass::MemberCallback<GadgetClass,AvatarSelectionInterface,...>)
@@ -53,10 +94,10 @@ public:
 	bool Unknown096;									// +0x96
 	bool Unknown097;									// +0x97
 	bool Unknown098;									// +0x98
-	GadgetClass *Buttons[8];							// +0x9C (Unknown_B7B8E0's buttons)  // NAME 2 builder; was Unknown09C
-	AvatarClass *Avatars[5];					// +0xBC (the five avatars)	// NAME 3 agree qwen+sonnet; was Unknown0BC
-	GadgetClass *AvatarGadgets[5];							// +0xD0	// NAME 3 agree qwen+sonnet; was Unknown0D0
-	bool SlotUsed[5];									// +0xE4	// NAME 3 agree qwen+sonnet; was Unknown0E4
+	GadgetClass *Buttons[NUM_SELECTION_BUTTONS];		// +0x9C (Unknown_B7B8E0's buttons)  // NAME 2 builder; was Unknown09C
+	AvatarClass *Avatars[MAX_CHARACTER_SLOTS];			// +0xBC (the five avatars)	// NAME 3 agree qwen+sonnet; was Unknown0BC
+	GadgetClass *AvatarGadgets[MAX_CHARACTER_SLOTS];	// +0xD0	// NAME 3 agree qwen+sonnet; was Unknown0D0
+	bool SlotUsed[MAX_CHARACTER_SLOTS];					// +0xE4	// NAME 3 agree qwen+sonnet; was Unknown0E4
 	float DeleteCountdown;									// +0xEC (slot +0x60: a countdown, then +0xF4 is selected)	// NAME 3 agree qwen+sonnet; was Unknown0EC
 	float CooldownTimer;								// +0xF0 (slot +0x60: a countdown, 30 after a selection)  // NAME 2 builder; was Unknown0F0
 	int DeletingSlot;									// +0xF4  // NAME 2 builder; was Unknown0F4
@@ -69,7 +110,7 @@ public:
 	int HighlightedSlot;										// +0x100	// NAME 3 agree qwen+sonnet; was Unknown100
 	LayerClass *Layer;									// +0x104 (the constructor's)  // NAME 3 agree qwen+sonnet: what it holds
 	RefCountPtr<RenderObjClass> BuddyReferralUI;		// +0x108 (G_ASSERT 'BuddyReferralUI')  // NAME 2 builder: the assert's
-	GadgetClass *ReferralButtons[2];							// +0x10C (Unknown_B7B960's buttons)	// NAME 3 agree qwen+sonnet; was Unknown10C
+	GadgetClass *ReferralButtons[NUM_REFERRAL_BUTTONS];	// +0x10C (Unknown_B7B960's buttons)	// NAME 3 agree qwen+sonnet; was Unknown10C
 	FontSysEditGadget *ReferralEditBox;						// +0x114	// NAME 3 agree qwen+sonnet; was Unknown114
 	GadgetClass *ReferralButton;							// +0x118 ('click_me')	// NAME 3 agree qwen+sonnet; was Unknown118
 	StringClass ReferralName;								// +0x11C	// NAME 3 agree qwen+sonnet; was Unknown11C

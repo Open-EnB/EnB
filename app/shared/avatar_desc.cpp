@@ -19,19 +19,19 @@ INIClass AvatarDescriptionClass::AvatarDefinitions;	// 0xBE55D8  // NAME 2: avat
 // 0x4BEB50
 AvatarDescriptionClass::AvatarDescriptionClass()
 {
-	Clear(0);
-	Load_Defaults(0, 0);
+	Clear(AVATAR_TYPE_PLAYER);
+	Load_Defaults(AVATAR_TYPE_PLAYER, 0);
 }
 
 // 0x4BEBF0
 AvatarDescriptionClass::AvatarDescriptionClass(int type, int profession, int gender)
 {
-	Clear(0);
+	Clear(AVATAR_TYPE_PLAYER);
 	Race = type;
 	Profession = profession;
 	Gender = gender;
 	Avatar_Version = 2;
-	Load_Defaults(0, 0);
+	Load_Defaults(AVATAR_TYPE_PLAYER, 0);
 }
 
 // 0x4BECC0
@@ -127,10 +127,10 @@ bool AvatarDescriptionClass::Write(LinearBuffer *buffer)
 	buffer->Write(&Pants_Secondary_Metal, 4);
 	buffer->Write_String(Skeleton.c_str());
 	int i;
-	for (i = 0; i < 5; i++) {
+	for (i = 0; i < NUM_MORPH_WEIGHTS; i++) {
 		buffer->Write(&Body_Weight[i], 4);
 	}
-	for (i = 0; i < 5; i++) {
+	for (i = 0; i < NUM_MORPH_WEIGHTS; i++) {
 		buffer->Write(&Head_Weight[i], 4);
 	}
 	return(true);
@@ -179,10 +179,10 @@ bool AvatarDescriptionClass::Read(LinearBuffer *buffer) {
 	Skeleton = text;
 	delete text;
 	Skeleton.c_str(); int i;
-	for (i = 0; i < 5; i++) {
+	for (i = 0; i < NUM_MORPH_WEIGHTS; i++) {
 		buffer->Read(&Body_Weight[i], 4);
 	}
-	for (i = 0; i < 5; i++) {
+	for (i = 0; i < NUM_MORPH_WEIGHTS; i++) {
 		buffer->Read(&Head_Weight[i], 4);
 	} return(true);
 	Skeleton.size();
@@ -234,10 +234,10 @@ bool AvatarDescriptionClass::Write_Short(LinearBuffer *buffer)
 	buffer->Write(&Pants_Primary_Metal, 4);
 	buffer->Write(&Pants_Secondary_Metal, 4);
 	int i;
-	for (i = 0; i < 5; i++) {
+	for (i = 0; i < NUM_MORPH_WEIGHTS; i++) {
 		buffer->Write(&Body_Weight[i], 4);
 	}
-	for (i = 0; i < 5; i++) {
+	for (i = 0; i < NUM_MORPH_WEIGHTS; i++) {
 		buffer->Write(&Head_Weight[i], 4);
 	}
 	return(true);
@@ -282,10 +282,10 @@ bool AvatarDescriptionClass::Read_Short(LinearBuffer *buffer)
 	buffer->Read(&Pants_Primary_Metal, 4);
 	buffer->Read(&Pants_Secondary_Metal, 4);
 	int i;
-	for (i = 0; i < 5; i++) {
+	for (i = 0; i < NUM_MORPH_WEIGHTS; i++) {
 		buffer->Read(&Body_Weight[i], 4);
 	}
-	for (i = 0; i < 5; i++) {
+	for (i = 0; i < NUM_MORPH_WEIGHTS; i++) {
 		buffer->Read(&Head_Weight[i], 4);
 	}
 	return(true);

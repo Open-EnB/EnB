@@ -20,6 +20,67 @@ class ButtonGadgetClass;
 class FlashingGadgetEvent;
 class GadgetClass;
 
+enum AvatarCreationTab	// NAME 2 builder
+{
+	TAB_GENDER = 0,	// NAME 2 builder
+	TAB_HEAD = 1,	// NAME 2 builder
+	TAB_BODY = 2,	// NAME 2 builder
+	TAB_NONE = 3,	// NAME 2 builder
+};
+enum AvatarMorphPullKind	// NAME 2 builder
+{
+	MORPH_PULL_BODY = 0,	// NAME 2 builder
+	MORPH_PULL_HEAD = 1,	// NAME 2 builder
+};
+enum AvatarCreationButtonId	// NAME 2 builder: preserves 0x11 and 0x25 gaps
+{
+	AVATR_BTN_GENDER_TAB = 1,	// NAME 2 builder
+	AVATR_BTN_HEAD_TAB = 2,	// NAME 2 builder
+	AVATR_BTN_BODY_TAB = 3,	// NAME 2 builder
+	AVATR_BTN_RANDOM = 4,	// NAME 2 builder
+	AVATR_BTN_TURN = 5,	// NAME 2 builder
+	AVATR_BTN_TURN_LEFT = 6,	// NAME 2 builder
+	AVATR_BTN_TURN_RIGHT = 7,	// NAME 2 builder
+	AVATR_BTN_ZOOM_IN = 8,	// NAME 2 builder
+	AVATR_BTN_ZOOM_OUT = 9,	// NAME 2 builder
+	AVATR_BTN_PAN = 0x0A,	// NAME 2 builder
+	AVATR_BTN_CONFIRM = 0x0F,	// NAME 2 builder
+	AVATR_BTN_EXIT = 0x10,	// NAME 2 builder
+	AVATR_BTN_HAIR_LEFT = 0x12,	// NAME 2 builder
+	AVATR_BTN_HAIR_RIGHT = 0x13,	// NAME 2 builder
+	AVATR_BTN_BEARD_LEFT = 0x14,	// NAME 2 builder
+	AVATR_BTN_BEARD_RIGHT = 0x15,	// NAME 2 builder
+	AVATR_BTN_HEAD_LEFT = 0x16,	// NAME 2 builder
+	AVATR_BTN_HEAD_RIGHT = 0x17,	// NAME 2 builder
+	AVATR_BTN_FACE_LEFT = 0x18,	// NAME 2 builder
+	AVATR_BTN_FACE_RIGHT = 0x19,	// NAME 2 builder
+	AVATR_BTN_TATTOO_LEFT = 0x1A,	// NAME 2 builder
+	AVATR_BTN_TATTOO_RIGHT = 0x1B,	// NAME 2 builder
+	AVATR_BTN_EYE_LEFT = 0x1C,	// NAME 2 builder
+	AVATR_BTN_EYE_RIGHT = 0x1D,	// NAME 2 builder
+	AVATR_BTN_EAR_LEFT = 0x1E,	// NAME 2 builder
+	AVATR_BTN_EAR_RIGHT = 0x1F,	// NAME 2 builder
+	AVATR_BTN_HAIR_COLOR = 0x20,	// NAME 2 builder
+	AVATR_BTN_EYE_COLOR = 0x21,	// NAME 2 builder
+	AVATR_BTN_SKIN_COLOR = 0x22,	// NAME 2 builder
+	AVATR_BTN_BODY_TYPE_LEFT = 0x26,	// NAME 2 builder
+	AVATR_BTN_BODY_TYPE_RIGHT = 0x27,	// NAME 2 builder
+	AVATR_BTN_PANTS_TYPE_LEFT = 0x28,	// NAME 2 builder
+	AVATR_BTN_PANTS_TYPE_RIGHT = 0x29,	// NAME 2 builder
+	AVATR_BTN_SHIRT_PRIMARY_COLOR = 0x2A,	// NAME 2 builder
+	AVATR_BTN_SHIRT_SECONDARY_COLOR = 0x2B,	// NAME 2 builder
+	AVATR_BTN_PANTS_PRIMARY_COLOR = 0x2C,	// NAME 2 builder
+	AVATR_BTN_PANTS_SECONDARY_COLOR = 0x2D,	// NAME 2 builder
+	AVATR_BTN_MOVE_UP = 0x2E,	// NAME 2 builder
+	AVATR_BTN_MOVE_DOWN = 0x2F,	// NAME 2 builder
+	AVATR_BTN_MOVE_LEFT = 0x30,	// NAME 2 builder
+	AVATR_BTN_MOVE_RIGHT = 0x31,	// NAME 2 builder
+	AVATR_BTN_METAL_CHROME = 0x32,	// NAME 2 builder
+	AVATR_BTN_METAL_BRONZE = 0x33,	// NAME 2 builder
+	AVATR_BTN_METAL_COPPER = 0x34,	// NAME 2 builder
+	AVATR_BTN_OPTION = 0x3A,	// NAME 2 builder
+};
+
 class AvatarCreationInterface : public InterfaceMemberClass	// NAME 2 builder: the client's RTTI (0xB7B848: SignalBaseClass::MemberCallback<GadgetClass,AvatarCreationInterface,...>)
 {
 public:
@@ -69,12 +130,12 @@ public:
 	void On_Button_Flash(FlashingGadgetEvent *event, GadgetClass *sender);	// 0x55C280 (FAIL_IFs '!event', '!gadget': the FlashingGadgetEvent handler)  // NAME 2 builder [event 2, sender 2]; was Unknown_55C280
 	void Set_Palette(const char *name);					// 0x55C350 (the texture of that name onto the model's COLOR_PALETTE: ui_avatar_cust.cpp's 0x5513E0)  // NAME 2 builder [name 2]; was Unknown_Set_Palette
 
-	UIMeshClass *Unknown084;							// +0x84 (the window's mesh)	// NAME 1 neutral
+	LayerClass *Layer;									// +0x84 (the constructor's layer)  // NAME 2 builder; was Unknown084
 	int CurrentTab;										// +0x88 (the tab, 0x556B20)  // NAME 2 builder; was Unknown088
 	CharacterViewClass *CharacterView;					// +0x8C  // NAME 2 builder; was Unknown08C
 	LoginTaskClass *LoginTask;							// +0x90 (the view's task)  // NAME 2 builder; was Unknown090
 	ShipPIPClass *ShipPip;								// +0x94  // NAME 2 builder; was Unknown094
-	ButtonGadgetClass *Unknown098[16]; ButtonGadgetClass *Unknown0D8[19]; ButtonGadgetClass *Unknown124[15];	// +0x98 / +0xD8 / +0x124 (UIAvatrParts' gadgets, by tab)	// NAME 1 neutral [Unknown0D8 1 neutral, Unknown124 1 neutral]
+	ButtonGadgetClass *Buttons[50];						// +0x98 (UIAvatrParts' 50 gadgets: 0..15 shared, 16..34 head, 35..49 body)  // NAME 2 builder; was Unknown098/Unknown0D8/Unknown124
 	UIAvatrPullClass *BodyPull;							// +0x160 (the body's pull)  // NAME 2 builder; was Unknown160
 	Vector2 BodyMorphPoint;								// +0x164 (0x558060's point)  // NAME 2 builder; was Unknown164
 	UIAvatrPullClass *HeadPull;							// +0x16C (the head's pull)  // NAME 2 builder; was Unknown16C
@@ -83,7 +144,7 @@ public:
 
 	float MaxZoom;										// +0x17C  // NAME 2 builder; was Unknown17C
 	UIAvatrPullClass *ColorPull;						// +0x180 (the colour pull, 0x5560E0)  // NAME 2 builder; was Unknown180
-	Vector2 ColorOffsets[7];							// +0x184 (0.5, 0.5 each; 0x67C200 fills them when the ship screen sent us back)  // NAME 2 builder; was Unknown184
+	Vector2 ColorOffsets[NUM_COLOR_PARTS];				// +0x184 (0.5, 0.5 each; 0x67C200 fills them when the ship screen sent us back)  // NAME 2 builder; was Unknown184
 	struct UIAvatrPartSel { int Part; int Metal; UIAvatrPartSel(int part, int metal) : Part(part), Metal(metal) {} };	// NAME 1 [Part 2 builder, Metal 2 builder, UIAvatrPartSel 2 builder, part 2 builder, metal 2 builder]: neutral (D10); the constructor's +0x1BC / +0x1C0 stores end in a scheduling barrier as an inline constructor's (0x553B94)
 	UIAvatrPartSel PartSelection;						// +0x1BC (0x55B110: Part 0 .. 6 from the button, Metal at +0x1C0)  // NAME 2 builder; was Unknown1BC
 	char Unknown1C4;									// +0x1C4	// NAME 1 neutral

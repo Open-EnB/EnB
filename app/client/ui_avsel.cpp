@@ -443,11 +443,11 @@ bool AvatarSelectionInterface::Process_Input(int key)
 	if (!BuddyReferralUI) {
 		int previous;
 		switch (key) {
-			case 17:
+			case AVSEL_BTN_REFERRAL:
 				Disable_Buttons();
 				Open_Referral_Dialog();
 				return false;
-			case 1: case 2: case 3: case 4: case 5:
+			case AVSEL_BTN_SLOT_1: case AVSEL_BTN_SLOT_2: case AVSEL_BTN_SLOT_3: case AVSEL_BTN_SLOT_4: case AVSEL_BTN_SLOT_5:
 				SoundLibrary::Play_2D_Sound("ButtonClick02.wav", 2);
 				if (Unknown096) {
 					Avatars[SelectedSlot]->Play_Chat_Command("/normal", 0, 0);
@@ -456,7 +456,7 @@ bool AvatarSelectionInterface::Process_Input(int key)
 				SelectedSlot = key - 1;
 				Enable_Buttons();
 				if (SelectedSlot != previous) Update_Selection(); return true;
-			case 11: case 12: case 13: case 14: case 15:
+			case AVSEL_BTN_SLOT_KEY_1: case AVSEL_BTN_SLOT_KEY_2: case AVSEL_BTN_SLOT_KEY_3: case AVSEL_BTN_SLOT_KEY_4: case AVSEL_BTN_SLOT_KEY_5:
 				SoundLibrary::Play_2D_Sound("ButtonClick02.wav", 2);
 				if (Unknown096) {
 					Avatars[SelectedSlot]->Play_Chat_Command("/normal", 0, 0);
@@ -465,7 +465,7 @@ bool AvatarSelectionInterface::Process_Input(int key)
 				SelectedSlot = key - 11;
 				Enable_Buttons();
 				if (SelectedSlot != previous) Update_Selection(); return true;
-			case 6:
+			case AVSEL_BTN_DELETE:
 				SoundLibrary::Play_2D_Sound("Avatar_Delete_Character", 2);
 				if (SelectedSlot >= 0) {
 					Avatars[SelectedSlot]->Play_Chat_Command("/angry please no", 1, 0);
@@ -475,10 +475,10 @@ bool AvatarSelectionInterface::Process_Input(int key)
 					Disable_Buttons();
 				}
 				return true;
-			case 7:
+			case AVSEL_BTN_CONFIRM:
 				SoundLibrary::Play_2D_Sound("Login_Mouse_Click", 2);
 				if (SelectedSlot >= 0) {
-					PendingAction = 7;
+					PendingAction = AVSEL_BTN_CONFIRM;
 					LoginTask->Selected = SelectedSlot;
 					if (SlotUsed[SelectedSlot]) {
 
@@ -502,7 +502,7 @@ bool AvatarSelectionInterface::Process_Input(int key)
 					}
 				}
 				return true;
-			case 8:
+			case AVSEL_BTN_CANCEL:
 				SoundLibrary::Play_2D_Sound("Login_Mouse_Click", 2);
 				if (Unknown096) {
 					if (Avatars[SelectedSlot]) {
@@ -511,7 +511,7 @@ bool AvatarSelectionInterface::Process_Input(int key)
 					SelectedSlot = -1;
 					Zoom_Out();
 				} else {
-					PendingAction = 8;
+					PendingAction = AVSEL_BTN_CANCEL;
 					Start_Exit_Animation();
 
 
@@ -520,7 +520,7 @@ bool AvatarSelectionInterface::Process_Input(int key)
 				}
 				return true;
 
-			case 10:
+			case AVSEL_BTN_PLAY:
 				SoundLibrary::Play_2D_Sound("Login_Mouse_Click", 2);
 				CharacterView->Unknown_67B270();
 				Unknown0F9 = true;
@@ -535,15 +535,15 @@ bool AvatarSelectionInterface::Process_Input(int key)
 	} else {
 		SoundLibrary::Play_2D_Sound("ButtonClick02.wav", 2);
 		switch (key) {
-			case 1: case 8:
+			case REFERRAL_BTN_CANCEL: case REFERRAL_BTN_ESC:
 				ReferralName = "";
 				Close_Referral_Dialog();
 				Enable_Buttons();
 				return false;
-			case 4:
+			case REFERRAL_BTN_EDIT:
 				ReferralEditBox->Activate(true);
 				return false;
-			case 2:
+			case REFERRAL_BTN_OK:
 				{
 					char *text = ReferralEditBox->Get_Text();
 					ReferralName = text;
@@ -572,22 +572,22 @@ void AvatarSelectionInterface::Update_Referral_Result()
 {
 	if (ReferralPending && LoginTask->Referrer_Result) {
 		switch (LoginTask->Referrer_Result) {
-			case 2:
+			case REFERRAL_ALREADY_REFERRED:
 				CharacterView->Unknown34->Unknown_588A70("OK", 0, "Sorry, you have already been referred by someone.  You cannot be referred more than once.", 0x140, 0, 0);
 				break;
-			case 3:
+			case REFERRAL_NO_SUCH_ACCOUNT:
 				CharacterView->Unknown34->Unknown_588A70("OK", 0, "Sorry, that account does not exist.  Please check the name and try again.", 0x140, 0, 0);
 				break;
-			case 4:
+			case REFERRAL_SYSTEM_ERROR:
 				CharacterView->Unknown34->Unknown_588A70("OK", 0, "A system error occurred.  Please try again later.", 0x140, 0, 0);
 				break;
-			case 5:
+			case REFERRAL_EXPIRING:
 				CharacterView->Unknown34->Unknown_588A70("OK", 0, "Sorry, your account is about to expire.", 0x140, 0, 0);
 				break;
-			case 6:
+			case REFERRAL_SELF:
 				CharacterView->Unknown34->Unknown_588A70("OK", 0, "Sorry, you cannot refer yourself.", 0x140, 0, 0);
 				break;
-			case 1:
+			case REFERRAL_SUCCESS:
 				CharacterView->Unknown34->Unknown_588A70("OK", 0, "Your referral was registered successfully.  The person who referred you has received credit for your referral.", 0x140, 0, 0);
 				break;
 		}
