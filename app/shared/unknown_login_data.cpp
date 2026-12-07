@@ -1,7 +1,7 @@
 // Earth & Beyond client (reconstruction)
 /*
-**	PROVISIONAL file name (no assert or __FILE__ names it): the character slot and the login
-**	ticket (unknown_login_data.h), client 0x8C06E0-0x8C1B40, linked after WWOnline's wnet.
+**	PROVISIONAL file name (no assert or __FILE__ names it): the character slot
+**	(unknown_login_data.h), client 0x8C06E0-0x8C1570, linked after WWOnline's wnet.
 */
 
 
@@ -13,15 +13,6 @@
 
 #include "unknown_8b4560.h"
 
-
-// 0x8C0F90 the quad pair's text: the client loads both of the value's halves before buf / size, as a
-// reference local bound to Accessor->Get() compiles (kv_pair.h's body loads them between the pushes;
-// the money pair's 0x4A7630, same bytes, delta_money.cpp)
-template<> char *KVPairTemplateClass<__int64>::Get_Value_String(char *buf, int size) const
-{
-	const __int64 &value = Accessor->Get();
-	return Value_To_String(buf, size, value);
-}
 
 // 0x8C06E0
 CharacterInfoClass::CharacterInfoClass() :	// NAME 5 thunk A
@@ -141,119 +132,13 @@ void CharacterInfoClass::Add_Pairs(KVEncoderClass *object)	// NAME 5 thunk proba
 	visitor->Add_Pointer(0x3FF, "lvl_trade", &Level_Trade);
 }
 
-// 0x8C15F0
-CharacterTicketClass::CharacterTicketClass(int unknown) :
-	Unknown04(unknown), Unknown08(0), Unknown0C(0), Character_ID(0), Unknown18(0), Unknown1C(0),
-	Unknown20(0), Unknown24(0), Unknown28(0), Unknown2C(0), Unknown44(false)
+// 0x8C0F90 the quad pair's text: the client loads both of the value's halves before buf / size, as a
+// reference local bound to Accessor->Get() compiles (kv_pair.h's body loads them between the pushes;
+// the money pair's 0x4A7630, same bytes, delta_money.cpp)
+template<> char *KVPairTemplateClass<__int64>::Get_Value_String(char *buf, int size) const	// NAME 5 thunk probable [buf 2, size 2]
 {
-}
-
-// 0x8C1690
-CharacterTicketClass::CharacterTicketClass(const CharacterTicketClass &that)
-{
-	*this = that;
-}
-
-// 0x8C16D0
-CharacterTicketClass::~CharacterTicketClass()
-{
-}
-
-// 0x8C16F0
-CharacterTicketClass &CharacterTicketClass::operator=(const CharacterTicketClass &that)
-{
-	if (this != &that) {
-		Unknown04 = that.Unknown04;
-		Unknown08 = that.Unknown08;
-		Unknown0C = that.Unknown0C;
-		Character_ID = that.Character_ID;
-		Unknown18 = that.Unknown18;
-		Unknown1C = that.Unknown1C;
-		Unknown20 = that.Unknown20;
-		Unknown24 = that.Unknown24;
-		Unknown28 = that.Unknown28;
-		Unknown2C = that.Unknown2C;
-		Digest = that.Digest;
-		Unknown44 = that.Unknown44;
-	}
-	return(*this);
-}
-
-// 0x8C1780
-bool CharacterTicketClass::Write(LinearBuffer *buffer)
-{
-	int net;
-	__int64 net64;
-
-	buffer->Get_Pos();
-	net = htonl(Unknown04);
-	buffer->Write(&net, 4);
-	net = htonl(Unknown08);
-	buffer->Write(&net, 4);
-	net = htonl(Unknown0C);
-	buffer->Write(&net, 4);
-	net64 = Unknown_8B4510(Character_ID);
-	buffer->Write(&net64, 8);
-	net = htonl(Unknown18);
-	buffer->Write(&net, 4);
-	net = htonl(Unknown1C);
-	buffer->Write(&net, 4);
-	net = htonl(Unknown20);
-	buffer->Write(&net, 4);
-	net = htonl(Unknown24);
-	buffer->Write(&net, 4);
-	net = htonl(Unknown28);
-	buffer->Write(&net, 4);
-	net = htonl(Unknown2C);
-	buffer->Write(&net, 4);
-	if (TicketDigestClass() == Digest) {
-		buffer->Get_Pos();
-	}
-	buffer->Write(&Digest, sizeof(Digest));
-	return(true);
-}
-
-// 0x8C1960
-bool CharacterTicketClass::Read(LinearBuffer *buffer)
-{
-	int net;
-
-	buffer->Get_Pos();
-	buffer->Read(&net, 4);
-	Unknown04 = ntohl(net);
-	buffer->Read(&Unknown08, 4);
-	Unknown08 = ntohl(Unknown08);
-	buffer->Read(&net, 4);
-	Unknown0C = ntohl(net);
-	buffer->Read(&Character_ID, 8);
-	Character_ID = Unknown_8B4560(Character_ID);
-	buffer->Read(&Unknown18, 4);
-	Unknown18 = ntohl(Unknown18);
-	buffer->Read(&Unknown1C, 4);
-	Unknown1C = ntohl(Unknown1C);
-	buffer->Read(&Unknown20, 4);
-	Unknown20 = ntohl(Unknown20);
-	buffer->Read(&Unknown24, 4);
-	Unknown24 = ntohl(Unknown24);
-	buffer->Read(&Unknown28, 4);
-	Unknown28 = ntohl(Unknown28);
-	buffer->Read(&Unknown2C, 4);
-	Unknown2C = ntohl(Unknown2C);
-	buffer->Get_Pos();
-	TicketDigestClass zero;
-	buffer->Read(&Digest, sizeof(Digest));
-	if (Digest == zero) {
-		Unknown44 = true;
-		return(true);
-	}
-	Unknown44 = false;
-	return(true);
-}
-
-// 0x8C1B30
-int CharacterTicketClass::Get_Encoded_Size()
-{
-	return(0x40);
+	const __int64 &value = Accessor->Get();	// NAME 2 builder
+	return Value_To_String(buf, size, value);
 }
 
 /*
@@ -262,6 +147,6 @@ int CharacterTicketClass::Get_Encoded_Size()
 **	The module's other functions, 0x8C0C40-0x8C1570, are the key/value templates the slot's
 **	visitor instantiates (the encoder's adds for __int64 0x8C0C40 and a 4-byte value 0x8C0D80,
 **	their pairs and pointer accessors: vtables 0xB0C570-0xB0C5CC); not rebuilt (unknown_packetdata.h
-**	declares the adds). Write's and Read's unused Get_Pos calls are the client's (a debug output's
-**	argument left behind, presumably).
+**	declares the adds).
+**	CharacterTicketClass (0x8C15F0-0x8C1B40) lives in unknown_login_ticket.cpp by object boundary.
 */

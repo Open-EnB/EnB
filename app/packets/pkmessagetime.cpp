@@ -14,6 +14,10 @@ MessageTimePacketClass::MessageTimePacketClass(PacketClass *raw)
 	raw->Get_Data(&Time, sizeof(Time));
 }
 
+MessageTimePacketClass::~MessageTimePacketClass()
+{
+}
+
 PacketClass *MessageTimePacketClass::Encode()
 {
 	PacketClass *raw = new PacketClass(96, Get_Data_Size());

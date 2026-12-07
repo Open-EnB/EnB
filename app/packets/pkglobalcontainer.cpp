@@ -25,6 +25,18 @@ GlobalContainerRequestPacketClass::GlobalContainerRequestPacketClass(__int64 unk
 	delete raw;
 }
 
+GlobalContainerRequestPacketClass::~GlobalContainerRequestPacketClass()	// NAME 5 thunk A
+{
+	delete [] String;
+	String = NULL;
+	delete [] Data;
+	Data = NULL;
+	if (Unknown34 != NULL) {
+		delete Unknown34;
+	}
+	Unknown34 = NULL;
+}
+
 GlobalContainerRequestPacketClass::GlobalContainerRequestPacketClass(PacketClass *raw) :
 	Data(NULL),
 	DataSize(0),
@@ -41,18 +53,6 @@ GlobalContainerRequestPacketClass::GlobalContainerRequestPacketClass(PacketClass
 	raw->Get_Data(&DataSize);
 	Data = new char[DataSize];
 	raw->Get_Data(Data, DataSize);
-}
-
-GlobalContainerRequestPacketClass::~GlobalContainerRequestPacketClass()
-{
-	delete [] String;
-	String = NULL;
-	delete [] Data;
-	Data = NULL;
-	if (Unknown34 != NULL) {
-		delete Unknown34;
-	}
-	Unknown34 = NULL;
 }
 
 PacketClass *GlobalContainerRequestPacketClass::Encode()
@@ -103,6 +103,14 @@ GlobalContainerResponsePacketClass::GlobalContainerResponsePacketClass(__int64 u
 	delete raw;
 }
 
+GlobalContainerResponsePacketClass::~GlobalContainerResponsePacketClass()	// NAME 5 thunk A
+{
+	delete [] String;
+	String = NULL;
+	delete [] Data;
+	Data = NULL;
+}
+
 GlobalContainerResponsePacketClass::GlobalContainerResponsePacketClass(PacketClass *raw) :
 	Data(NULL),
 	DataSize(0),
@@ -118,14 +126,6 @@ GlobalContainerResponsePacketClass::GlobalContainerResponsePacketClass(PacketCla
 	raw->Get_Data(&DataSize);
 	Data = new char[DataSize];
 	raw->Get_Data(Data, DataSize);
-}
-
-GlobalContainerResponsePacketClass::~GlobalContainerResponsePacketClass()
-{
-	delete [] String;
-	String = NULL;
-	delete [] Data;
-	Data = NULL;
 }
 
 PacketClass *GlobalContainerResponsePacketClass::Encode()

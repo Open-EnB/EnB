@@ -2,12 +2,12 @@
 #include "pkunknown_867010.h"
 #include <stdio.h>
 
-Packet_00B3Class::~Packet_00B3Class()
+// @0x867010
+Packet_00B3Class::Packet_00B3Class(const char *name) : Name(name), Unknown1C(0)
 {
 }
 
-// @0x867010
-Packet_00B3Class::Packet_00B3Class(const char *name) : Name(name), Unknown1C(0)
+Packet_00B3Class::~Packet_00B3Class()	// NAME 1: neutral (D10)
 {
 }
 

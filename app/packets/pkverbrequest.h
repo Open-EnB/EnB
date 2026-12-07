@@ -49,7 +49,7 @@ public:
 	virtual bool Process_Packet(void *client);	// +0x08 0x7387F0 (cpacket.cpp)
 	virtual int Get_Data_Size();	// +0x0C 0x8AF6B0
 	virtual int Get_Debug_String(char *buffer, int len);	// +0x10 0x8AF6D0  // NAME 5 thunk confirmed [buffer 2, len 2]; was Print
-	virtual int Get_Type() { return(91); }	// +0x28 0x8AF690
+	virtual int Get_Type();	// +0x28 0x8AF690  // NAME 2: what it returns (as VerbRequestPacketClass::Get_Type)
 
 	int GameID;	// +0x0C (network order)  // NAME 2 gen: the client's Print text 'GameID='
 	std::set<VerbEnum> Verbs;	// +0x10  // NAME 3 agree qwen+sonnet: (2 gen) / the client's Print text 'Verbs='
@@ -65,7 +65,7 @@ public:
 	virtual bool Process_Packet(void *client);	// +0x08 0x7388B0 (cpacket.cpp)
 	virtual int Get_Data_Size();	// +0x0C 0x8B0130
 	virtual int Get_Debug_String(char *buffer, int len);	// +0x10 0x8B0150  // NAME 5 thunk confirmed [buffer 2, len 2]; was Print
-	virtual int Get_Type() { return(92); }	// +0x28 0x8B0110
+	virtual int Get_Type();	// +0x28 0x8B0110  // NAME 2: what it returns (as VerbRequestPacketClass::Get_Type)
 
 	int GameID;	// +0x0C (network order)  // NAME 2 gen: the client's Print text 'GameID='
 	std::set<VerbEnum> Drops;	// +0x10  // NAME 3 agree qwen+sonnet: (2 gen) / the client's Print text 'Drops=' (the first string it prints)

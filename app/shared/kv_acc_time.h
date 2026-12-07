@@ -16,7 +16,7 @@ public:
 	KVTickSecondsClass(unsigned int *value);						// 0x4B1160
 	virtual const unsigned int &Get();											// 0x4B11E0
 	virtual void Set(const unsigned int &value);								// 0x4B1270
-	virtual KVAccessorClass<unsigned int> *Clone() const { return new KVTickSecondsClass(Value); }	// 0x4B1300
+	virtual KVAccessorClass<unsigned int> *Clone() const;	// 0x4B1300  // NAME 2 builder: copy accessor
 
 	unsigned int *Value;		// +0x04  // NAME 2: what it holds
 	unsigned int Seconds;	// +0x08 Get's result  // NAME 2: what it holds
@@ -29,7 +29,7 @@ public:
 	KVTenthsSecondsClass(unsigned int *value);						// 0x4B1340
 	virtual const unsigned int &Get();											// 0x4B13C0
 	virtual void Set(const unsigned int &value);								// 0x4B14B0
-	virtual KVAccessorClass<unsigned int> *Clone() const { return new KVTenthsSecondsClass(Value); }	// 0x4B15A0
+	virtual KVAccessorClass<unsigned int> *Clone() const;	// 0x4B15A0  // NAME 2 builder: copy accessor
 
 	unsigned int *Value;		// +0x04  // NAME 2: what it holds
 	unsigned int Seconds;	// +0x08 Get's result  // NAME 2: what it holds
@@ -42,7 +42,7 @@ public:
 	KVTenthsSpanClass(unsigned int *value);						// 0x4B15E0
 	virtual const unsigned int &Get();											// 0x4B1660
 	virtual void Set(const unsigned int &value);								// 0x4B16B0
-	virtual KVAccessorClass<unsigned int> *Clone() const { return new KVTenthsSpanClass(Value); }	// 0x4B1700
+	virtual KVAccessorClass<unsigned int> *Clone() const;	// 0x4B1700  // NAME 2 builder: copy accessor
 
 	unsigned int *Value;		// +0x04  // NAME 2: what it holds
 	unsigned int Seconds;	// +0x08 Get's result  // NAME 2: what it holds

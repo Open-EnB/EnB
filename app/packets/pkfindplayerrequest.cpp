@@ -19,6 +19,10 @@ FindPlayerRequestPacketClass::FindPlayerRequestPacketClass(PacketClass *raw)
 	Unknown51 = unknown51 != 0;
 }
 
+FindPlayerRequestPacketClass::~FindPlayerRequestPacketClass()
+{
+}
+
 PacketClass *FindPlayerRequestPacketClass::Encode()
 {
 	PacketClass *raw = new PacketClass(181, Get_Data_Size());
@@ -56,6 +60,10 @@ FindPlayerResponsePacketClass::FindPlayerResponsePacketClass(PacketClass *raw)
 	raw->Get_Data(&unknown51);
 	Unknown51 = unknown51 != 0;
 	raw->Get_Data(&Unknown54);
+}
+
+FindPlayerResponsePacketClass::~FindPlayerResponsePacketClass()
+{
 }
 
 PacketClass *FindPlayerResponsePacketClass::Encode()

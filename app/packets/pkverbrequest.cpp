@@ -98,6 +98,11 @@ PacketClass *VerbListPacketClass::Encode()
 	return(raw);
 }
 
+int VerbListPacketClass::Get_Type()
+{
+	return(91);
+}
+
 int VerbListPacketClass::Get_Data_Size()
 {
 	return(Verbs.size() * sizeof(VerbEnum) + sizeof(GameID) + sizeof(int));
@@ -132,6 +137,11 @@ PacketClass *VerbUpdatePacketClass::Encode()
 	Write_Verbs(raw, Drops);
 	Write_Verbs(raw, Adds);
 	return(raw);
+}
+
+int VerbUpdatePacketClass::Get_Type()
+{
+	return(92);
 }
 
 int VerbUpdatePacketClass::Get_Data_Size()

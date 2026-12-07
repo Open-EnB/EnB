@@ -53,12 +53,12 @@ public:
 class GuildStatusUpdatePacket : public VirtualPacketClass  // NAME 5: thunk order A, binary.md 5.11
 {
 public:
-	GuildStatusUpdatePacket(__int64 player_id, int unknown18, const char *rank_name, Vector3 same_guild_tag_color, Vector3 other_guild_tag_color, const char *new_guild_name);	// 0x8917D0
-	GuildStatusUpdatePacket(PacketClass *raw);	// 0x891A20
-	virtual ~GuildStatusUpdatePacket();	// +0x00 0x8919F0 / 0x891B30
+	GuildStatusUpdatePacket(__int64 player_id, int unknown18, const char *rank_name, Vector3 same_guild_tag_color, Vector3 other_guild_tag_color, const char *new_guild_name);	// 0x8917D0  // NAME 5 thunk A [player_id 2, unknown18 1, rank_name 2, same_guild_tag_color 2, other_guild_tag_color 2, new_guild_name 2]
+	GuildStatusUpdatePacket(PacketClass *raw);	// 0x891A20  // NAME 5 thunk A [raw 2]
+	virtual ~GuildStatusUpdatePacket();	// +0x00 0x8919F0 / 0x891B30  // NAME 5 thunk A
 	virtual PacketClass *Encode();	// +0x04 0x891BD0  // NAME 5: thunk order confirmed, binary.md 5.11
 	virtual bool Process_Packet(void *client);	// +0x08 0x869150 (clientstub.cpp)
-	virtual int Get_Data_Size();	// +0x0C 0x891CE0
+	virtual int Get_Data_Size();	// +0x0C 0x891CE0  // NAME 5 thunk confirmed
 	virtual int Get_Debug_String(char *buffer, int len);	// +0x10 0x891D20  // NAME 5 thunk confirmed [buffer 2, len 2]; was Print
 
 	__int64 PlayerID;	// +0x10  // NAME 2 gen: the client's Print text 'PlayerID='
@@ -109,6 +109,7 @@ class GuildAdjustContribPacket : public VirtualPacketClass  // NAME 5: thunk ord
 public:
 	GuildAdjustContribPacket(__int64 player_id, int contrib, float amount);	// 0x88F960
 	GuildAdjustContribPacket(PacketClass *raw);	// 0x88FA00
+	virtual ~GuildAdjustContribPacket();	// NAME 5 thunk A
 	virtual PacketClass *Encode();	// +0x04 0x88FAE0  // NAME 5: thunk order confirmed, binary.md 5.11
 	virtual bool Process_Packet(void *client);	// +0x08 0x868FD0 (clientstub.cpp)
 	virtual int Get_Data_Size();	// +0x0C 0x88FBC0
@@ -212,6 +213,7 @@ class GuildPermissionsPacket : public VirtualPacketClass  // NAME 5: thunk order
 public:
 	GuildPermissionsPacket(__int64 player_id, Unknown_GuildPermissionsEnum unknown18, int unknown1c, int unknown20, int unknown24);	// 0x891DE0
 	GuildPermissionsPacket(PacketClass *raw);	// 0x891E90
+	virtual ~GuildPermissionsPacket();	// NAME 5 thunk A
 	virtual PacketClass *Encode();	// +0x04 0x891F80  // NAME 5: thunk order confirmed, binary.md 5.11
 	virtual bool Process_Packet(void *client);	// +0x08 0x869180 (clientstub.cpp)
 	virtual int Get_Data_Size();	// +0x0C 0x892070
@@ -245,11 +247,11 @@ public:
 class GuildRankNamesRequestSectorPacket : public VirtualPacketClass  // NAME 5: thunk order A, binary.md 5.11
 {
 public:
-	GuildRankNamesRequestSectorPacket(__int64 player_id);	// 0x8920E0
-	GuildRankNamesRequestSectorPacket(PacketClass *raw);	// 0x892180
+	GuildRankNamesRequestSectorPacket(__int64 player_id);	// 0x8920E0  // NAME 5 thunk A [player_id 2]
+	GuildRankNamesRequestSectorPacket(PacketClass *raw);	// 0x892180  // NAME 5 thunk A [raw 2]
 	virtual PacketClass *Encode();	// +0x04 0x892210  // NAME 5: thunk order confirmed, binary.md 5.11
 	virtual bool Process_Packet(void *client);	// +0x08 0x8691E0 (clientstub.cpp)
-	virtual int Get_Data_Size();	// +0x0C 0x8922D0
+	virtual int Get_Data_Size();	// +0x0C 0x8922D0  // NAME 5 thunk confirmed
 	virtual int Get_Debug_String(char *buffer, int len);	// +0x10 0x8922F0  // NAME 5 thunk confirmed [buffer 2, len 2]; was Print
 
 	__int64 PlayerID;	// +0x10  // NAME 2 gen: the client's Print text 'PlayerID='
@@ -295,6 +297,7 @@ class GuildDeletePlayerPacket : public VirtualPacketClass  // NAME 5: thunk orde
 public:
 	GuildDeletePlayerPacket(__int64 player_id, int slot, const char *account_name, __int64 account_id);	// 0x893620
 	GuildDeletePlayerPacket(PacketClass *raw);	// 0x893710
+	virtual ~GuildDeletePlayerPacket();	// NAME 5 thunk A
 	virtual PacketClass *Encode();	// +0x04 0x8937F0  // NAME 5: thunk order confirmed, binary.md 5.11
 	virtual bool Process_Packet(void *client);	// +0x08 0x8692D0 (clientstub.cpp)
 	virtual int Get_Data_Size();	// +0x0C 0x8938D0
@@ -312,6 +315,7 @@ class GuildPlayerInfoDeletedPacket : public VirtualPacketClass  // NAME 5: thunk
 public:
 	GuildPlayerInfoDeletedPacket(__int64 player_id, int slot, const char *account_name, __int64 account_id);	// 0x893970
 	GuildPlayerInfoDeletedPacket(PacketClass *raw);	// 0x893A70
+	virtual ~GuildPlayerInfoDeletedPacket();	// NAME 5 thunk A
 	virtual PacketClass *Encode();	// +0x04 0x893B50  // NAME 5: thunk order confirmed, binary.md 5.11
 	virtual bool Process_Packet(void *client);	// +0x08 0x869300 (clientstub.cpp)
 	virtual int Get_Data_Size();	// +0x0C 0x893C30

@@ -47,6 +47,10 @@ DirLockRequestPacketClass::DirLockRequestPacketClass(PacketClass *raw) : DirLock
 {
 }
 
+DirLockRequestPacketClass::~DirLockRequestPacketClass()
+{
+}
+
 PacketClass *DirLockRequestPacketClass::Encode()
 {
 	PacketClass *raw = new PacketClass(223, Get_Data_Size());
@@ -72,6 +76,10 @@ DirLockResponseSectorPacketClass::DirLockResponseSectorPacketClass(int x, int a,
 DirLockResponseSectorPacketClass::DirLockResponseSectorPacketClass(PacketClass *raw) : DirLockPacketClass(raw)
 {
 	raw->Get_Data(&Unknown30);
+}
+
+DirLockResponseSectorPacketClass::~DirLockResponseSectorPacketClass()
+{
 }
 
 PacketClass *DirLockResponseSectorPacketClass::Encode()
@@ -102,6 +110,10 @@ DirLockResponseGlobalPacketClass::DirLockResponseGlobalPacketClass(PacketClass *
 	raw->Get_Data(&Unknown34);
 }
 
+DirLockResponseGlobalPacketClass::~DirLockResponseGlobalPacketClass()
+{
+}
+
 PacketClass *DirLockResponseGlobalPacketClass::Encode()
 {
 	PacketClass *raw = new PacketClass(224, Get_Data_Size());
@@ -126,6 +138,10 @@ DirLockReleasePacketClass::DirLockReleasePacketClass(int a, const char *name, __
 }
 
 DirLockReleasePacketClass::DirLockReleasePacketClass(PacketClass *raw) : DirLockPacketClass(raw)
+{
+}
+
+DirLockReleasePacketClass::~DirLockReleasePacketClass()
 {
 }
 
