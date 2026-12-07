@@ -105,16 +105,6 @@ void EffectClass::Unknown_20()
 {
 }
 
-// 0x6E6A90
-void Unknown_6E6A90(EffectClass *effect)
-{
-	if (effect->Flag.State == 1) {
-		effect->Unknown_6E7330();
-		effect->Unknown_20();
-	}
-	delete effect;
-}
-
 // 0x6E6930
 EffectClass::~EffectClass()
 {
@@ -130,6 +120,16 @@ EffectClass::~EffectClass()
 	if (NextLink) {
 		Unknown_6E6A90(NextLink);
 	}
+}
+
+// 0x6E6A90
+void Unknown_6E6A90(EffectClass *effect)	// NAME 1 [effect 2]: neutral (D10)
+{
+	if (effect->Flag.State == 1) {
+		effect->Unknown_6E7330();
+		effect->Unknown_20();
+	}
+	delete effect;
 }
 
 

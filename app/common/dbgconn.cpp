@@ -116,16 +116,10 @@ TimedLogConnectionClass::TimedLogConnectionClass(ConnectionClass *connection, co
 	StartTime = Get_Milliseconds();
 }
 
-// mm:ss.mmm (0x824A20)
-int TimedLogConnectionClass::Format_Time(char *buffer, unsigned int ms)
-{
-	unsigned int minutes = ms / 60000; ms %= 60000; return(sprintf(buffer, "%02u:%02u.%03u", minutes, ms / 1000, ms % 1000));
-}
-
 int TimedLogConnectionClass::Describe(VirtualPacketClass *packet, const char *label)
 {
-	unsigned int now = Get_Milliseconds();
-	int len = Format_Time(Buffer, now - StartTime);
+	unsigned int now = Get_Milliseconds();	// NAME 2 builder
+	int len = Format_Time(Buffer, now - StartTime);	// NAME 2 builder
 	len += sprintf(Buffer + len, "\t%8s\t%8u\t%4d\t", label, packet->Serial, packet->Get_Data_Size() + 4);
 	len += packet->Get_Debug_String(Buffer + len, 0x800 - len);
 	return(len + sprintf(Buffer + len, "\t time=%u", now));
@@ -133,9 +127,16 @@ int TimedLogConnectionClass::Describe(VirtualPacketClass *packet, const char *la
 
 int TimedLogConnectionClass::Describe(PacketClass *packet, const char *label)
 {
-	unsigned int now = Get_Milliseconds();
-	int size = packet->Header.Size; int len = Format_Time(Buffer, now - StartTime);
+	unsigned int now = Get_Milliseconds();	// NAME 2 builder
+	int size = packet->Header.Size;	// NAME 2 builder
+	int len = Format_Time(Buffer, now - StartTime);	// NAME 2 builder
 	return(len + sprintf(Buffer + len, "\t%8s\t%8u\t%4d\t%s\t time=%u", label, 0, size, packet->Unknown2A, now));
+}
+
+// mm:ss.mmm (0x824A20)
+int TimedLogConnectionClass::Format_Time(char *buffer, unsigned int ms)	// NAME 2 [buffer 2, ms 2]
+{
+	unsigned int minutes = ms / 60000; ms %= 60000; return(sprintf(buffer, "%02u:%02u.%03u", minutes, ms / 1000, ms % 1000));	// NAME 2 builder
 }
 
 // RateConnectionClass (vtable 0xB08754)
@@ -213,7 +214,6 @@ void Record_Received(const char *name, int bytes);	// 0x825390  // NAME 2: what 
 PacketStatsConnection::PacketStatsConnection(ConnectionClass *connection) :
 	ForwardingConnectionClass(connection)
 {
-
 
 
 

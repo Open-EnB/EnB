@@ -5,8 +5,9 @@
 #include "rendobj.h"
 #include "..\shared\auxdata\aux_lego.h"	// the lego constructors (0x7299E0 / 0x729A10 number them)
 #include "unknown_7294d0.h"	// LegoModelInfoStruct (8 bytes; constructors 0x729990 / 0x7299B0, destructor 0x729740)
-LegoModelInfoStruct::LegoModelInfoStruct(void) : AssetId(-1), Model(NULL) {}
-LegoModelInfoStruct::LegoModelInfoStruct(int asset_id, const RefCountPtr<RenderObjClass> &model) : AssetId(asset_id), Model(model) {}
+
+
+
 
 
 
@@ -61,6 +62,9 @@ LegoModelInfoStruct Unknown_729770(ClientClass *client, int base_asset, float sc
 	}
 	return(model);
 }
+
+LegoModelInfoStruct::LegoModelInfoStruct(void) : AssetId(-1), Model(NULL) {}
+LegoModelInfoStruct::LegoModelInfoStruct(int asset_id, const RefCountPtr<RenderObjClass> &model) : AssetId(asset_id), Model(model) {}
 
 /*
 ** Reconstruction notes (WE6, 2026-11-07)

@@ -7,11 +7,11 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 
 | Score | Meaning | Names | Of them in the old form |
 |---|---|---|---|
-| 5 | the client names it (a string, RTTI, an assert, `__FILE__`, the thunk order) | 3974 | 652 |
+| 5 | the client names it (a string, RTTI, an assert, `__FILE__`, the thunk order) | 3975 | 653 |
 | 4 | unused | 0 | 0 |
-| 3 | two models agree, and the name follows the conventions | 6097 | 0 |
-| 2 | one namer's description of what it is or does | 11477 | 3065 |
-| 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 16343 | 4452 |
+| 3 | two models agree, and the name follows the conventions | 6098 | 0 |
+| 2 | one namer's description of what it is or does | 11522 | 3080 |
+| 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 16344 | 4469 |
 
 ## For review (score 3 and below)
 
@@ -1818,8 +1818,8 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_18` | `app/client/eff_o.cpp:94` | untagged neutral name |
 | 1 | `Unknown_1C` | `app/client/eff_o.cpp:99` | untagged neutral name |
 | 1 | `Unknown_20` | `app/client/eff_o.cpp:104` | untagged neutral name |
-| 1 | `Unknown_6E6A90` | `app/client/eff_o.cpp:109` | untagged neutral name |
-| 1 | `Unknown_6E7330` | `app/client/eff_o.cpp:112` | untagged neutral name |
+| 1 | `Unknown_6E6A90` | `app/client/eff_o.cpp:126` | neutral (D10) |
+| 1 | `Unknown_6E7330` | `app/client/eff_o.cpp:129` | untagged neutral name |
 | 1 | `Unknown_6E6AD0` | `app/client/eff_o.cpp:152` | untagged neutral name |
 | 1 | `Unknown3` | `app/client/eff_o.cpp:163` | untagged neutral name |
 | 1 | `Unknown_6E6FE0` | `app/client/eff_o.cpp:167` | untagged neutral name |
@@ -1956,7 +1956,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_6E9190` | `app/client/eff_o.h:170` | untagged neutral name |
 | 1 | `client .. cycle_time` | `app/client/eff_o.h:187` | the base's |
 | 1 | `Unknown_08` | `app/client/eff_o.h:188` | neutral: the base's |
-| 1 | `Unknown_6E6A90` | `app/client/eff_o.h:191` | untagged neutral name |
+| 1 | `Unknown_6E6A90` | `app/client/eff_o.h:191` | neutral (D10) |
 | 1 | `Unknown_6EA550` | `app/client/eff_o.h:192` | untagged neutral name |
 | 1 | `Unknown_6EC950` | `app/client/eff_o.h:193` | neutral: a placeholder kept; the parameters are what the factory passes |
 | 1 | `Unknown_6EA5E0` | `app/client/eff_o.h:194` | neutral: a placeholder kept; the parameters are what the factory passes |
@@ -9233,38 +9233,38 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown5C2CD0Class` | `app/client/ui_mfd.cpp:975` | untagged neutral name |
 | 1 | `TargetMFDInterface::Unknown_90` | `app/client/ui_mfd.cpp:985` | neutral |
 | 1 | `ui_mfd.h` | `app/client/ui_mfd.h:4` | provisional header name for ui_mfd.cpp |
-| 1 | `UIMFDItemClass` | `app/client/ui_mfd.h:17` | neutral (D10) |
-| 1 | `Unknown_04` | `app/client/ui_mfd.h:22` | untagged neutral name |
-| 1 | `Unknown_08` | `app/client/ui_mfd.h:23` | untagged neutral name |
-| 1 | `Unknown_0C` | `app/client/ui_mfd.h:24` | untagged neutral name |
-| 1 | `Unknown_10` | `app/client/ui_mfd.h:25` | untagged neutral name |
-| 1 | `Unknown_14` | `app/client/ui_mfd.h:26` | untagged neutral name |
-| 1 | `Unknown_18` | `app/client/ui_mfd.h:27` | untagged neutral name |
-| 1 | `Unknown_1C` | `app/client/ui_mfd.h:28` | untagged neutral name |
-| 1 | `Unknown_20` | `app/client/ui_mfd.h:29` | untagged neutral name |
-| 1 | `Unknown_24` | `app/client/ui_mfd.h:30` | untagged neutral name |
-| 1 | `Unknown_28` | `app/client/ui_mfd.h:31` | untagged neutral name |
-| 1 | `Unknown_2C` | `app/client/ui_mfd.h:32` | untagged neutral name |
-| 1 | `UIMFDValueStruct` | `app/client/ui_mfd.h:41` | neutral (D10) |
-| 1 | `Unknown0` | `app/client/ui_mfd.h:53` | untagged neutral name |
-| 1 | `view` | `app/client/ui_mfd.h:75` | what it does with them |
-| 1 | `robj` | `app/client/ui_mfd.h:75` | what it does with them |
-| 1 | `layer` | `app/client/ui_mfd.h:75` | what it does with them |
-| 1 | `flag` | `app/client/ui_mfd.h:75` | what it does with them |
-| 1 | `Unknown_88` | `app/client/ui_mfd.h:82` | untagged neutral name |
-| 1 | `Unknown_Watch_0C` | `app/client/ui_mfd.h:83` | untagged neutral name |
-| 1 | `Unknown_8C` | `app/client/ui_mfd.h:84` | untagged neutral name |
-| 1 | `Unknown_90` | `app/client/ui_mfd.h:85` | untagged neutral name |
-| 1 | `Unknown_5BCB00` | `app/client/ui_mfd.h:89` | untagged neutral name |
-| 1 | `Unknown_5BCB30` | `app/client/ui_mfd.h:90` | untagged neutral name |
-| 1 | `Unknown_5BD500` | `app/client/ui_mfd.h:96` | untagged neutral name |
-| 1 | `Unknown_5BD520` | `app/client/ui_mfd.h:97` | untagged neutral name |
-| 1 | `Unknown9C` | `app/client/ui_mfd.h:114` | untagged neutral name |
-| 1 | `UnknownC8` | `app/client/ui_mfd.h:117` | untagged neutral name |
-| 1 | `UnknownDC` | `app/client/ui_mfd.h:119` | untagged neutral name |
-| 1 | `UnknownE4` | `app/client/ui_mfd.h:121` | untagged neutral name |
-| 1 | `Unknown_5BF4B0` | `app/client/ui_mfd.h:126` | untagged neutral name |
-| 1 | `Unknown_5BF4D0` | `app/client/ui_mfd.h:127` | untagged neutral name |
+| 1 | `UIMFDValueStruct` | `app/client/ui_mfd.h:17` | neutral (D10) |
+| 1 | `Unknown0` | `app/client/ui_mfd.h:29` | untagged neutral name |
+| 1 | `view` | `app/client/ui_mfd.h:51` | what it does with them |
+| 1 | `robj` | `app/client/ui_mfd.h:51` | what it does with them |
+| 1 | `layer` | `app/client/ui_mfd.h:51` | what it does with them |
+| 1 | `flag` | `app/client/ui_mfd.h:51` | what it does with them |
+| 1 | `Unknown_88` | `app/client/ui_mfd.h:58` | untagged neutral name |
+| 1 | `Unknown_Watch_0C` | `app/client/ui_mfd.h:59` | untagged neutral name |
+| 1 | `Unknown_8C` | `app/client/ui_mfd.h:60` | untagged neutral name |
+| 1 | `Unknown_90` | `app/client/ui_mfd.h:61` | untagged neutral name |
+| 1 | `Unknown_5BCB00` | `app/client/ui_mfd.h:65` | untagged neutral name |
+| 1 | `Unknown_5BCB30` | `app/client/ui_mfd.h:66` | untagged neutral name |
+| 1 | `Unknown_5BD500` | `app/client/ui_mfd.h:72` | untagged neutral name |
+| 1 | `Unknown_5BD520` | `app/client/ui_mfd.h:73` | untagged neutral name |
+| 1 | `Unknown9C` | `app/client/ui_mfd.h:90` | untagged neutral name |
+| 1 | `UnknownC8` | `app/client/ui_mfd.h:93` | untagged neutral name |
+| 1 | `UnknownDC` | `app/client/ui_mfd.h:95` | untagged neutral name |
+| 1 | `UnknownE4` | `app/client/ui_mfd.h:97` | untagged neutral name |
+| 1 | `UIMFDItemClass` | `app/client/ui_mfd.h:104` | neutral (D10) |
+| 1 | `UIMFDItemClass` | `app/client/ui_mfd.h:108` | neutral (D10) |
+| 1 | `Unknown_08` | `app/client/ui_mfd.h:110` | neutral (D10) |
+| 1 | `Unknown_0C` | `app/client/ui_mfd.h:111` | neutral (D10) |
+| 1 | `Unknown_10` | `app/client/ui_mfd.h:112` | neutral (D10) |
+| 1 | `Unknown_14` | `app/client/ui_mfd.h:113` | neutral (D10) |
+| 1 | `Unknown_18` | `app/client/ui_mfd.h:114` | neutral (D10) |
+| 1 | `Unknown_1C` | `app/client/ui_mfd.h:115` | neutral (D10) |
+| 1 | `Unknown_20` | `app/client/ui_mfd.h:116` | neutral (D10) |
+| 1 | `Unknown_24` | `app/client/ui_mfd.h:117` | neutral (D10) |
+| 1 | `Unknown_28` | `app/client/ui_mfd.h:118` | neutral (D10) |
+| 1 | `Unknown_2C` | `app/client/ui_mfd.h:119` | neutral (D10) |
+| 1 | `Unknown_5BF4B0` | `app/client/ui_mfd.h:127` | untagged neutral name |
+| 1 | `Unknown_5BF4D0` | `app/client/ui_mfd.h:128` | untagged neutral name |
 | 1 | `Unknown_5BF4B0` | `app/client/ui_mfd_extended_context.cpp:11` | untagged neutral name |
 | 1 | `Unknown_5BF730` | `app/client/ui_mfd_extended_context.cpp:13` | untagged neutral name |
 | 1 | `Unknown_5BF4D0` | `app/client/ui_mfd_extended_context.cpp:17` | untagged neutral name |
@@ -11443,63 +11443,64 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_B8A950` | `app/client/ui_starbase.cpp:90` | neutral (D10) |
 | 1 | `Unknown10` | `app/client/ui_starbase.cpp:107` | untagged neutral name |
 | 1 | `Unknown14` | `app/client/ui_starbase.cpp:111` | untagged neutral name |
-| 1 | `c` | `app/client/ui_starbase.cpp:116` | neutral: the room's light kind 1..3 (0x0B 3, 0x0A 2), what the kinds mean not shown |
-| 1 | `Unknown_Kind` | `app/client/ui_starbase.cpp:116` | untagged neutral name |
-| 1 | `Unknown0B` | `app/client/ui_starbase.cpp:116` | untagged neutral name |
-| 1 | `Unknown0A` | `app/client/ui_starbase.cpp:116` | untagged neutral name |
-| 1 | `UnknownB0` | `app/client/ui_starbase.cpp:117` | untagged neutral name |
-| 1 | `UnknownB8` | `app/client/ui_starbase.cpp:124` | untagged neutral name |
-| 1 | `UnknownD4` | `app/client/ui_starbase.cpp:126` | untagged neutral name |
-| 1 | `Unknown180` | `app/client/ui_starbase.cpp:127` | untagged neutral name |
-| 1 | `Unknown184` | `app/client/ui_starbase.cpp:128` | untagged neutral name |
-| 1 | `Unknown188` | `app/client/ui_starbase.cpp:129` | untagged neutral name |
-| 1 | `Unknown18C` | `app/client/ui_starbase.cpp:130` | untagged neutral name |
-| 1 | `Unknown190` | `app/client/ui_starbase.cpp:131` | untagged neutral name |
-| 1 | `Unknown194` | `app/client/ui_starbase.cpp:132` | untagged neutral name |
-| 1 | `Unknown1A0` | `app/client/ui_starbase.cpp:133` | untagged neutral name |
-| 1 | `Unknown1AC` | `app/client/ui_starbase.cpp:134` | untagged neutral name |
-| 1 | `Unknown1B0` | `app/client/ui_starbase.cpp:135` | untagged neutral name |
-| 1 | `Unknown1B1` | `app/client/ui_starbase.cpp:136` | untagged neutral name |
-| 1 | `Unknown1B2` | `app/client/ui_starbase.cpp:137` | untagged neutral name |
-| 1 | `Unknown1B3` | `app/client/ui_starbase.cpp:138` | untagged neutral name |
-| 1 | `Unknown1B4` | `app/client/ui_starbase.cpp:139` | untagged neutral name |
-| 1 | `Unknown1B8` | `app/client/ui_starbase.cpp:140` | untagged neutral name |
-| 1 | `Unknown1EC` | `app/client/ui_starbase.cpp:141` | untagged neutral name |
-| 1 | `Unknown1F8` | `app/client/ui_starbase.cpp:142` | untagged neutral name |
-| 1 | `Unknown1FC` | `app/client/ui_starbase.cpp:143` | untagged neutral name |
-| 1 | `Unknown1FD` | `app/client/ui_starbase.cpp:144` | untagged neutral name |
-| 1 | `Unknown1FE` | `app/client/ui_starbase.cpp:145` | untagged neutral name |
-| 1 | `Unknown1FF` | `app/client/ui_starbase.cpp:146` | untagged neutral name |
-| 1 | `Unknown200` | `app/client/ui_starbase.cpp:147` | untagged neutral name |
-| 1 | `Unknown201` | `app/client/ui_starbase.cpp:148` | untagged neutral name |
-| 1 | `Unknown214` | `app/client/ui_starbase.cpp:149` | untagged neutral name |
-| 1 | `Unknown215` | `app/client/ui_starbase.cpp:150` | untagged neutral name |
-| 1 | `Unknown216` | `app/client/ui_starbase.cpp:151` | untagged neutral name |
-| 1 | `Unknown217` | `app/client/ui_starbase.cpp:152` | untagged neutral name |
-| 1 | `Unknown218` | `app/client/ui_starbase.cpp:153` | untagged neutral name |
-| 1 | `Unknown219` | `app/client/ui_starbase.cpp:154` | untagged neutral name |
-| 1 | `Unknown21A` | `app/client/ui_starbase.cpp:155` | untagged neutral name |
-| 1 | `Unknown21B` | `app/client/ui_starbase.cpp:156` | untagged neutral name |
-| 1 | `Unknown21C` | `app/client/ui_starbase.cpp:157` | untagged neutral name |
-| 1 | `Unknown220` | `app/client/ui_starbase.cpp:158` | untagged neutral name |
-| 1 | `UnknownF8` | `app/client/ui_starbase.cpp:162` | untagged neutral name |
-| 1 | `Unknown108` | `app/client/ui_starbase.cpp:163` | untagged neutral name |
-| 1 | `Unknown118` | `app/client/ui_starbase.cpp:166` | untagged neutral name |
-| 1 | `Unknown128` | `app/client/ui_starbase.cpp:167` | untagged neutral name |
-| 1 | `Unknown138` | `app/client/ui_starbase.cpp:168` | untagged neutral name |
-| 1 | `Unknown13C` | `app/client/ui_starbase.cpp:171` | untagged neutral name |
-| 1 | `Unknown_30` | `app/client/ui_starbase.cpp:173` | untagged neutral name |
-| 1 | `Unknown_Model` | `app/client/ui_starbase.cpp:188` | untagged neutral name |
-| 1 | `Get_Unknown90` | `app/client/ui_starbase.cpp:199` | untagged neutral name |
-| 1 | `Unknown_5B9930` | `app/client/ui_starbase.cpp:206` | untagged neutral name |
-| 1 | `UnknownC0` | `app/client/ui_starbase.cpp:211` | untagged neutral name |
-| 1 | `Unknown_633010` | `app/client/ui_starbase.cpp:252` | untagged neutral name |
-| 1 | `Unknown18` | `app/client/ui_starbase.cpp:255` | untagged neutral name |
-| 1 | `Unknown318` | `app/client/ui_starbase.cpp:255` | untagged neutral name |
-| 1 | `Unknown_633040` | `app/client/ui_starbase.cpp:260` | untagged neutral name |
-| 1 | `Unknown20` | `app/client/ui_starbase.cpp:262` | untagged neutral name |
-| 1 | `Unknown_6D8A80` | `app/client/ui_starbase.cpp:267` | untagged neutral name |
-| 1 | `Unknown_6330E0` | `app/client/ui_starbase.cpp:273` | untagged neutral name |
+| 1 | `UIStarbaseUnknownCCClass::Unknown_633010` | `app/client/ui_starbase.cpp:117` | neutral (D10) |
+| 1 | `r` | `app/client/ui_starbase.cpp:119` | neutral |
+| 1 | `Unknown18` | `app/client/ui_starbase.cpp:120` | untagged neutral name |
+| 1 | `Unknown318` | `app/client/ui_starbase.cpp:120` | untagged neutral name |
+| 1 | `UIStarbaseUnknownCCClass::Unknown_633040` | `app/client/ui_starbase.cpp:125` | neutral (D10) |
+| 1 | `Unknown20` | `app/client/ui_starbase.cpp:127` | untagged neutral name |
+| 1 | `Unknown_6D8A80` | `app/client/ui_starbase.cpp:132` | untagged neutral name |
+| 1 | `UIStarbaseUnknownCCClass::Unknown_6330E0` | `app/client/ui_starbase.cpp:138` | neutral (D10) |
+| 1 | `c` | `app/client/ui_starbase.cpp:148` | neutral: the room's light kind 1..3 (0x0B 3, 0x0A 2), what the kinds mean not shown |
+| 1 | `Unknown_Kind` | `app/client/ui_starbase.cpp:148` | untagged neutral name |
+| 1 | `Unknown0B` | `app/client/ui_starbase.cpp:148` | untagged neutral name |
+| 1 | `Unknown0A` | `app/client/ui_starbase.cpp:148` | untagged neutral name |
+| 1 | `UnknownB0` | `app/client/ui_starbase.cpp:149` | untagged neutral name |
+| 1 | `UnknownB8` | `app/client/ui_starbase.cpp:156` | untagged neutral name |
+| 1 | `UnknownD4` | `app/client/ui_starbase.cpp:158` | untagged neutral name |
+| 1 | `Unknown180` | `app/client/ui_starbase.cpp:159` | untagged neutral name |
+| 1 | `Unknown184` | `app/client/ui_starbase.cpp:160` | untagged neutral name |
+| 1 | `Unknown188` | `app/client/ui_starbase.cpp:161` | untagged neutral name |
+| 1 | `Unknown18C` | `app/client/ui_starbase.cpp:162` | untagged neutral name |
+| 1 | `Unknown190` | `app/client/ui_starbase.cpp:163` | untagged neutral name |
+| 1 | `Unknown194` | `app/client/ui_starbase.cpp:164` | untagged neutral name |
+| 1 | `Unknown1A0` | `app/client/ui_starbase.cpp:165` | untagged neutral name |
+| 1 | `Unknown1AC` | `app/client/ui_starbase.cpp:166` | untagged neutral name |
+| 1 | `Unknown1B0` | `app/client/ui_starbase.cpp:167` | untagged neutral name |
+| 1 | `Unknown1B1` | `app/client/ui_starbase.cpp:168` | untagged neutral name |
+| 1 | `Unknown1B2` | `app/client/ui_starbase.cpp:169` | untagged neutral name |
+| 1 | `Unknown1B3` | `app/client/ui_starbase.cpp:170` | untagged neutral name |
+| 1 | `Unknown1B4` | `app/client/ui_starbase.cpp:171` | untagged neutral name |
+| 1 | `Unknown1B8` | `app/client/ui_starbase.cpp:172` | untagged neutral name |
+| 1 | `Unknown1EC` | `app/client/ui_starbase.cpp:173` | untagged neutral name |
+| 1 | `Unknown1F8` | `app/client/ui_starbase.cpp:174` | untagged neutral name |
+| 1 | `Unknown1FC` | `app/client/ui_starbase.cpp:175` | untagged neutral name |
+| 1 | `Unknown1FD` | `app/client/ui_starbase.cpp:176` | untagged neutral name |
+| 1 | `Unknown1FE` | `app/client/ui_starbase.cpp:177` | untagged neutral name |
+| 1 | `Unknown1FF` | `app/client/ui_starbase.cpp:178` | untagged neutral name |
+| 1 | `Unknown200` | `app/client/ui_starbase.cpp:179` | untagged neutral name |
+| 1 | `Unknown201` | `app/client/ui_starbase.cpp:180` | untagged neutral name |
+| 1 | `Unknown214` | `app/client/ui_starbase.cpp:181` | untagged neutral name |
+| 1 | `Unknown215` | `app/client/ui_starbase.cpp:182` | untagged neutral name |
+| 1 | `Unknown216` | `app/client/ui_starbase.cpp:183` | untagged neutral name |
+| 1 | `Unknown217` | `app/client/ui_starbase.cpp:184` | untagged neutral name |
+| 1 | `Unknown218` | `app/client/ui_starbase.cpp:185` | untagged neutral name |
+| 1 | `Unknown219` | `app/client/ui_starbase.cpp:186` | untagged neutral name |
+| 1 | `Unknown21A` | `app/client/ui_starbase.cpp:187` | untagged neutral name |
+| 1 | `Unknown21B` | `app/client/ui_starbase.cpp:188` | untagged neutral name |
+| 1 | `Unknown21C` | `app/client/ui_starbase.cpp:189` | untagged neutral name |
+| 1 | `Unknown220` | `app/client/ui_starbase.cpp:190` | untagged neutral name |
+| 1 | `UnknownF8` | `app/client/ui_starbase.cpp:194` | untagged neutral name |
+| 1 | `Unknown108` | `app/client/ui_starbase.cpp:195` | untagged neutral name |
+| 1 | `Unknown118` | `app/client/ui_starbase.cpp:198` | untagged neutral name |
+| 1 | `Unknown128` | `app/client/ui_starbase.cpp:199` | untagged neutral name |
+| 1 | `Unknown138` | `app/client/ui_starbase.cpp:200` | untagged neutral name |
+| 1 | `Unknown13C` | `app/client/ui_starbase.cpp:203` | untagged neutral name |
+| 1 | `Unknown_30` | `app/client/ui_starbase.cpp:205` | untagged neutral name |
+| 1 | `Unknown_Model` | `app/client/ui_starbase.cpp:220` | untagged neutral name |
+| 1 | `Get_Unknown90` | `app/client/ui_starbase.cpp:231` | untagged neutral name |
+| 1 | `Unknown_5B9930` | `app/client/ui_starbase.cpp:238` | untagged neutral name |
+| 1 | `UnknownC0` | `app/client/ui_starbase.cpp:243` | untagged neutral name |
 | 1 | `Unknown_633180` | `app/client/ui_starbase.cpp:366` | untagged neutral name |
 | 1 | `Unknown_6CE7D0` | `app/client/ui_starbase.cpp:378` | untagged neutral name |
 | 1 | `Unknown24` | `app/client/ui_starbase.cpp:380` | untagged neutral name |
@@ -12132,11 +12133,11 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_585A80` | `app/client/unknown_585920.cpp:106` | untagged neutral name |
 | 1 | `Unknown_585B00` | `app/client/unknown_585920.cpp:130` | untagged neutral name |
 | 1 | `UIAvatrUnknown2ECStruct` | `app/client/unknown_585920.cpp:142` | untagged neutral name |
-| 1 | `Unknown_585C90` | `app/client/unknown_585920.cpp:142` | untagged neutral name |
-| 1 | `Unknown18` | `app/client/unknown_585920.cpp:144` | untagged neutral name |
-| 1 | `Unknown_585CC0` | `app/client/unknown_585920.cpp:153` | untagged neutral name |
-| 1 | `Unknown14` | `app/client/unknown_585920.cpp:169` | untagged neutral name |
-| 1 | `Unknown_585D10` | `app/client/unknown_585920.cpp:198` | untagged neutral name |
+| 1 | `Unknown14` | `app/client/unknown_585920.cpp:146` | untagged neutral name |
+| 1 | `Unknown18` | `app/client/unknown_585920.cpp:147` | untagged neutral name |
+| 1 | `Unknown_585C90` | `app/client/unknown_585920.cpp:193` | untagged neutral name |
+| 1 | `Unknown_585CC0` | `app/client/unknown_585920.cpp:204` | untagged neutral name |
+| 1 | `Unknown_585D10` | `app/client/unknown_585920.cpp:222` | untagged neutral name |
 | 1 | `Unknown_585F90` | `app/client/unknown_585920.cpp:294` | untagged neutral name |
 | 1 | `Unknown_585FB0` | `app/client/unknown_585920.cpp:300` | untagged neutral name |
 | 1 | `Unknown_585FD0` | `app/client/unknown_585920.cpp:306` | neutral (D10), as ui_starbase.cpp's |
@@ -12418,12 +12419,12 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_725BF0` | `app/client/unknown_725050.cpp:185` | untagged neutral name |
 | 1 | `Unknown_Grow` | `app/client/unknown_725050.cpp:214` | untagged neutral name |
 | 1 | `Unknown04` | `app/client/unknown_725050.cpp:217` | untagged neutral name |
-| 1 | `client` | `app/client/unknown_7294d0.cpp:17` | what 0x7294D0 passes |
-| 1 | `base_asset` | `app/client/unknown_7294d0.cpp:17` | what 0x7294D0 passes |
-| 1 | `scale` | `app/client/unknown_7294d0.cpp:17` | what 0x7294D0 passes |
-| 1 | `Unknown_729770` | `app/client/unknown_7294d0.cpp:17` | untagged neutral name |
-| 1 | `Unknown_7294D0` | `app/client/unknown_7294d0.cpp:20` | untagged neutral name |
-| 1 | `Unknown_6F5140` | `app/client/unknown_7294d0.cpp:58` | untagged neutral name |
+| 1 | `client` | `app/client/unknown_7294d0.cpp:18` | what 0x7294D0 passes |
+| 1 | `base_asset` | `app/client/unknown_7294d0.cpp:18` | what 0x7294D0 passes |
+| 1 | `scale` | `app/client/unknown_7294d0.cpp:18` | what 0x7294D0 passes |
+| 1 | `Unknown_729770` | `app/client/unknown_7294d0.cpp:18` | untagged neutral name |
+| 1 | `Unknown_7294D0` | `app/client/unknown_7294d0.cpp:21` | untagged neutral name |
+| 1 | `Unknown_6F5140` | `app/client/unknown_7294d0.cpp:59` | untagged neutral name |
 | 1 | `unknown_7294d0.h` | `app/client/unknown_7294d0.h:4` | named after unknown_7294d0.cpp, whose name is provisional |
 | 1 | `Unknown_7294D0` | `app/client/unknown_7294d0.h:24` | what 0x6FEF70 passes |
 | 1 | `id` | `app/client/unknown_7294d0.h:24` | what 0x6FEF70 passes |
@@ -13230,60 +13231,60 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown835C80Class` | `app/common/faction_and_reputation.h:103` | neutral (D10) |
 | 1 | `Get_Reaction` | `app/common/faction_and_reputation.h:108` | what it does |
 | 1 | `Limit` | `app/common/faction_and_reputation.h:110` | what it holds |
-| 1 | `Unknown14` | `app/common/galaxy_map.cpp:359` | untagged neutral name |
-| 1 | `unknown14` | `app/common/galaxy_map.cpp:364` | untagged neutral name |
-| 1 | `Unknown10` | `app/common/galaxy_map.cpp:396` | untagged neutral name |
-| 1 | `unknown10` | `app/common/galaxy_map.cpp:401` | untagged neutral name |
-| 1 | `unknown24` | `app/common/galaxy_map.cpp:401` | untagged neutral name |
-| 1 | `Unknown24` | `app/common/galaxy_map.cpp:406` | untagged neutral name |
+| 1 | `Unknown14` | `app/common/galaxy_map.cpp:370` | untagged neutral name |
+| 1 | `unknown14` | `app/common/galaxy_map.cpp:375` | untagged neutral name |
+| 1 | `Unknown10` | `app/common/galaxy_map.cpp:410` | untagged neutral name |
+| 1 | `unknown10` | `app/common/galaxy_map.cpp:416` | untagged neutral name |
+| 1 | `unknown24` | `app/common/galaxy_map.cpp:416` | untagged neutral name |
+| 1 | `Unknown24` | `app/common/galaxy_map.cpp:421` | untagged neutral name |
 | 1 | `space` | `app/common/galaxy_map.h:49` | neutral: what tells it from 6 not found |
 | 1 | `Get_Type` | `app/common/galaxy_map.h:163` | what it returns (the system's 5) |
-| 1 | `Get_Type` | `app/common/galaxy_map.h:201` | the base's |
-| 1 | `Set` | `app/common/galaxy_map.h:208` | stores the members Read carries |
-| 1 | `hash_id` | `app/common/galaxy_map.h:208` | stores the members Read carries |
-| 1 | `name` | `app/common/galaxy_map.h:208` | stores the members Read carries |
-| 1 | `color` | `app/common/galaxy_map.h:208` | stores the members Read carries |
-| 1 | `position` | `app/common/galaxy_map.h:208` | stores the members Read carries |
-| 1 | `scale` | `app/common/galaxy_map.h:208` | stores the members Read carries |
-| 1 | `name_placement` | `app/common/galaxy_map.h:208` | stores the members Read carries |
-| 1 | `Name` | `app/common/galaxy_map.h:212` | a string on the wire (Read_String) |
-| 1 | `Get_Type` | `app/common/galaxy_map.h:224` | the base's |
-| 1 | `Set` | `app/common/galaxy_map.h:230` | as the system's |
-| 1 | `hash_id` | `app/common/galaxy_map.h:230` | as the system's |
-| 1 | `system_id` | `app/common/galaxy_map.h:230` | as the system's |
-| 1 | `name` | `app/common/galaxy_map.h:230` | as the system's |
-| 1 | `type` | `app/common/galaxy_map.h:230` | as the system's |
-| 1 | `position` | `app/common/galaxy_map.h:230` | as the system's |
-| 1 | `unused` | `app/common/galaxy_map.h:230` | as the system's |
-| 1 | `Name` | `app/common/galaxy_map.h:235` | a string on the wire, as the system's |
-| 1 | `Get_Type` | `app/common/galaxy_map.h:245` | the base's |
-| 1 | `Set` | `app/common/galaxy_map.h:253` | as the system's |
-| 1 | `from_sector_id` | `app/common/galaxy_map.h:253` | as the system's |
-| 1 | `to_sector_id` | `app/common/galaxy_map.h:253` | as the system's |
-| 1 | `unknown14` | `app/common/galaxy_map.h:253` | as the system's |
-| 1 | `Unknown14` | `app/common/galaxy_map.h:258` | untagged neutral name |
-| 1 | `Get_Type` | `app/common/galaxy_map.h:266` | the base's |
-| 1 | `Set` | `app/common/galaxy_map.h:272` | as the system's |
-| 1 | `hash_id` | `app/common/galaxy_map.h:272` | as the system's |
-| 1 | `name` | `app/common/galaxy_map.h:272` | as the system's |
-| 1 | `unknown10` | `app/common/galaxy_map.h:272` | untagged neutral name |
-| 1 | `unknown24` | `app/common/galaxy_map.h:272` | untagged neutral name |
-| 1 | `Unknown10` | `app/common/galaxy_map.h:276` | untagged neutral name |
-| 1 | `Name` | `app/common/galaxy_map.h:277` | a string on the wire, as the system's |
-| 1 | `Unknown24` | `app/common/galaxy_map.h:278` | untagged neutral name |
-| 1 | `Clear` | `app/common/galaxy_map.h:287` | empties AllData and the four maps |
-| 1 | `map` | `app/common/galaxy_map.h:316` | neutral: parameter of GalaxyMapSystemIteratorClass |
-| 1 | `It` | `app/common/galaxy_map.h:322` | the position |
-| 1 | `Current` | `app/common/galaxy_map.h:323` | the entry at It, NULL at the end |
-| 1 | `map` | `app/common/galaxy_map.h:330` | neutral: parameter of GalaxyMapSectorIteratorClass |
-| 1 | `It` | `app/common/galaxy_map.h:336` | the position |
-| 1 | `Current` | `app/common/galaxy_map.h:337` | the entry at It, NULL at the end |
-| 1 | `map` | `app/common/galaxy_map.h:344` | neutral: parameter of GalaxyMapGateIteratorClass |
-| 1 | `It` | `app/common/galaxy_map.h:350` | the position |
-| 1 | `Current` | `app/common/galaxy_map.h:351` | the entry at It, NULL at the end |
-| 1 | `map` | `app/common/galaxy_map.h:358` | neutral: parameter of GalaxyMapStarbaseIteratorClass |
-| 1 | `It` | `app/common/galaxy_map.h:364` | the position |
-| 1 | `Current` | `app/common/galaxy_map.h:365` | the entry at It, NULL at the end |
+| 1 | `Get_Type` | `app/common/galaxy_map.h:202` | the base's |
+| 1 | `Set` | `app/common/galaxy_map.h:209` | stores the members Read carries |
+| 1 | `hash_id` | `app/common/galaxy_map.h:209` | stores the members Read carries |
+| 1 | `name` | `app/common/galaxy_map.h:209` | stores the members Read carries |
+| 1 | `color` | `app/common/galaxy_map.h:209` | stores the members Read carries |
+| 1 | `position` | `app/common/galaxy_map.h:209` | stores the members Read carries |
+| 1 | `scale` | `app/common/galaxy_map.h:209` | stores the members Read carries |
+| 1 | `name_placement` | `app/common/galaxy_map.h:209` | stores the members Read carries |
+| 1 | `Name` | `app/common/galaxy_map.h:213` | a string on the wire (Read_String) |
+| 1 | `Get_Type` | `app/common/galaxy_map.h:226` | the base's |
+| 1 | `Set` | `app/common/galaxy_map.h:232` | as the system's |
+| 1 | `hash_id` | `app/common/galaxy_map.h:232` | as the system's |
+| 1 | `system_id` | `app/common/galaxy_map.h:232` | as the system's |
+| 1 | `name` | `app/common/galaxy_map.h:232` | as the system's |
+| 1 | `type` | `app/common/galaxy_map.h:232` | as the system's |
+| 1 | `position` | `app/common/galaxy_map.h:232` | as the system's |
+| 1 | `unused` | `app/common/galaxy_map.h:232` | as the system's |
+| 1 | `Name` | `app/common/galaxy_map.h:237` | a string on the wire, as the system's |
+| 1 | `Get_Type` | `app/common/galaxy_map.h:247` | the base's |
+| 1 | `Set` | `app/common/galaxy_map.h:255` | as the system's |
+| 1 | `from_sector_id` | `app/common/galaxy_map.h:255` | as the system's |
+| 1 | `to_sector_id` | `app/common/galaxy_map.h:255` | as the system's |
+| 1 | `unknown14` | `app/common/galaxy_map.h:255` | as the system's |
+| 1 | `Unknown14` | `app/common/galaxy_map.h:260` | untagged neutral name |
+| 1 | `Get_Type` | `app/common/galaxy_map.h:269` | the base's |
+| 1 | `Set` | `app/common/galaxy_map.h:275` | as the system's |
+| 1 | `hash_id` | `app/common/galaxy_map.h:275` | as the system's |
+| 1 | `name` | `app/common/galaxy_map.h:275` | as the system's |
+| 1 | `unknown10` | `app/common/galaxy_map.h:275` | untagged neutral name |
+| 1 | `unknown24` | `app/common/galaxy_map.h:275` | untagged neutral name |
+| 1 | `Unknown10` | `app/common/galaxy_map.h:279` | untagged neutral name |
+| 1 | `Name` | `app/common/galaxy_map.h:280` | a string on the wire, as the system's |
+| 1 | `Unknown24` | `app/common/galaxy_map.h:281` | untagged neutral name |
+| 1 | `Clear` | `app/common/galaxy_map.h:290` | empties AllData and the four maps |
+| 1 | `map` | `app/common/galaxy_map.h:319` | neutral: parameter of GalaxyMapSystemIteratorClass |
+| 1 | `It` | `app/common/galaxy_map.h:325` | the position |
+| 1 | `Current` | `app/common/galaxy_map.h:326` | the entry at It, NULL at the end |
+| 1 | `map` | `app/common/galaxy_map.h:333` | neutral: parameter of GalaxyMapSectorIteratorClass |
+| 1 | `It` | `app/common/galaxy_map.h:339` | the position |
+| 1 | `Current` | `app/common/galaxy_map.h:340` | the entry at It, NULL at the end |
+| 1 | `map` | `app/common/galaxy_map.h:347` | neutral: parameter of GalaxyMapGateIteratorClass |
+| 1 | `It` | `app/common/galaxy_map.h:353` | the position |
+| 1 | `Current` | `app/common/galaxy_map.h:354` | the entry at It, NULL at the end |
+| 1 | `map` | `app/common/galaxy_map.h:361` | neutral: parameter of GalaxyMapStarbaseIteratorClass |
+| 1 | `It` | `app/common/galaxy_map.h:367` | the position |
+| 1 | `Current` | `app/common/galaxy_map.h:368` | the entry at It, NULL at the end |
 | 1 | `result` | `app/common/game_action_validity.cpp:45` | neutral |
 | 1 | `GameActionValiditySeparator` | `app/common/game_action_validity.cpp:55` | what it is |
 | 1 | `GameActionValidityNameStruct` | `app/common/game_action_validity.cpp:58` | what it is |
@@ -16344,7 +16345,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown1C` | `app/wwudp/cordcon.h:288` | untagged neutral name |
 | 1 | `Unknown98` | `app/wwudp/cordcon.h:309` | untagged neutral name |
 | 1 | `Unknown0C` | `app/wwudp/cordmgr.cpp:37` | untagged neutral name |
-| 1 | `Unknown04` | `app/wwudp/cordmgr.cpp:77` | untagged neutral name |
+| 1 | `Unknown04` | `app/wwudp/cordmgr.cpp:47` | untagged neutral name |
 | 1 | `Unknown08` | `app/wwudp/cordmgr.cpp:128` | untagged neutral name |
 | 1 | `unknown` | `app/wwudp/cordmgr.cpp:325` | untagged neutral name |
 | 1 | `Unknown24` | `app/wwudp/cordmgr.cpp:873` | untagged neutral name |
@@ -17608,6 +17609,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `ShrinkA` | `app/client/eff_line.h:46` | the quadratic's |
 | 2 | `TextureTileFactor` | `app/client/eff_line.h:51` | SegmentedLineClass's |
 | 2 | `SegLineRObj` | `app/client/eff_line.h:53` | builder: the client's FAIL_IF '!SegLineRObj' |
+| 2 | `effect` | `app/client/eff_o.cpp:126` | builder: parameter of Unknown_6E6A90 |
 | 2 | `duration` | `app/client/eff_o.cpp:243` | builder: parameter of EffectClass::Unknown_6E6F90 |
 | 2 | `eff_o.h` | `app/client/eff_o.h:23` | d24: header name assumed from the client's eff_o.cpp |
 | 2 | `scene` | `app/client/eff_o.h:59` | builder: parameter of Set_Scene |
@@ -17627,6 +17629,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `TargetNode` | `app/client/eff_o.h:175` | TargetObject's watch node |
 | 2 | `SourceLego` | `app/client/eff_o.h:179` | builder: the effect packets' SourceLego |
 | 2 | `position` | `app/client/eff_o.h:188` | builder: parameter of Unknown_08 |
+| 2 | `effect` | `app/client/eff_o.h:191` | builder: parameter of Unknown_6E6A90 |
 | 2 | `ini` | `app/client/eff_o.h:193` | builder: parameter of Unknown_6EC950 |
 | 2 | `section` | `app/client/eff_o.h:193` | builder: parameter of Unknown_6EC950 |
 | 2 | `id` | `app/client/eff_o.h:193` | builder: parameter of Unknown_6EC950 |
@@ -20525,6 +20528,14 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `split` | `app/client/tooltip.cpp:313` | builder |
 | 2 | `mouse` | `app/client/tooltip.cpp:359` | builder: the view's mouse (slot +0x44 returns the client's Mouse) |
 | 2 | `tooltip.h` | `app/client/tooltip.h:17` | d24: header name assumed from the client's tooltip.cpp |
+| 2 | `TutorialLineStruct::TutorialLineStruct` | `app/client/tutorial_manager.cpp:28` | builder |
+| 2 | `speech` | `app/client/tutorial_manager.cpp:28` | builder: parameter of TutorialLineStruct::TutorialLineStruct |
+| 2 | `text` | `app/client/tutorial_manager.cpp:28` | builder: parameter of TutorialLineStruct::TutorialLineStruct |
+| 2 | `skip_blend` | `app/client/tutorial_manager.cpp:28` | builder: parameter of TutorialLineStruct::TutorialLineStruct |
+| 2 | `TutorialLineStruct::~TutorialLineStruct` | `app/client/tutorial_manager.cpp:34` | builder |
+| 2 | `TutorialStepStruct::TutorialStepStruct` | `app/client/tutorial_manager.cpp:41` | builder |
+| 2 | `name` | `app/client/tutorial_manager.cpp:41` | builder: parameter of TutorialStepStruct::TutorialStepStruct |
+| 2 | `for` | `app/client/tutorial_manager.cpp:49` | builder |
 | 2 | `tutorial_manager.h` | `app/client/tutorial_manager.h:19` | d24: header name assumed from the client's tutorial_manager.cpp |
 | 2 | `TutorialLineStruct` | `app/client/tutorial_manager.h:28` | what it holds (one Speech%d / Text%d pair, 0xC bytes) |
 | 2 | `Text` | `app/client/tutorial_manager.h:34` | the ini key |
@@ -21728,48 +21739,49 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `aux` | `app/client/ui_mfd.cpp:907` | builder |
 | 2 | `max` | `app/client/ui_mfd.cpp:909` | what it holds |
 | 2 | `max` | `app/client/ui_mfd.cpp:909` | builder: parameter of max |
-| 2 | `object` | `app/client/ui_mfd.h:22` | what 0x5BC9E0 passes |
-| 2 | `Owner` | `app/client/ui_mfd.h:34` | what it holds |
-| 2 | `Self` | `app/client/ui_mfd.h:43` | what it holds |
-| 2 | `Int` | `app/client/ui_mfd.h:46` | flag 4, 0x10, 0x20, 0x40 |
-| 2 | `Flags` | `app/client/ui_mfd.h:51` | what it holds |
-| 2 | `Is_Set` | `app/client/ui_mfd.h:58` | builder: a value was stored (any flag) |
-| 2 | `Text` | `app/client/ui_mfd.h:70` | what it holds |
-| 2 | `Font` | `app/client/ui_mfd.h:71` | what it holds |
-| 2 | `Type` | `app/client/ui_mfd.h:72` | what it holds |
-| 2 | `key` | `app/client/ui_mfd.h:81` | InterfaceMemberClass's |
-| 2 | `Process_Input` | `app/client/ui_mfd.h:81` | d24: override of the NAME 5 virtual |
-| 2 | `object` | `app/client/ui_mfd.h:82` | what it holds |
-| 2 | `Add_Item` | `app/client/ui_mfd.h:87` | what it does |
-| 2 | `Set_RObj` | `app/client/ui_mfd.h:88` | what it does |
-| 2 | `Next_Type` | `app/client/ui_mfd.h:91` | what it does |
-| 2 | `Previous_Type` | `app/client/ui_mfd.h:92` | what it does |
-| 2 | `Set_Type` | `app/client/ui_mfd.h:93` | what it does |
-| 2 | `Update_Line` | `app/client/ui_mfd.h:94` | what it does |
-| 2 | `Has_Value` | `app/client/ui_mfd.h:95` | what it does |
-| 2 | `Get_Value` | `app/client/ui_mfd.h:98` | what it does |
-| 2 | `Set_Name` | `app/client/ui_mfd.h:99` | what it does |
-| 2 | `Set_Turn_To` | `app/client/ui_mfd.h:100` | builder: the client's label |
-| 2 | `Set_Dist` | `app/client/ui_mfd.h:101` | builder: the client's label |
-| 2 | `Set_ETA` | `app/client/ui_mfd.h:102` | builder: the client's label |
-| 2 | `Set_Dir` | `app/client/ui_mfd.h:103` | builder: the client's label |
-| 2 | `Set_Same_Dir` | `app/client/ui_mfd.h:104` | builder: the client's label |
-| 2 | `Set_SP_Cur` | `app/client/ui_mfd.h:105` | builder: the client's label |
-| 2 | `Set_SP_Percent` | `app/client/ui_mfd.h:106` | builder: the client's label |
-| 2 | `as_float` | `app/client/ui_mfd.h:106` | what it does |
-| 2 | `Set_SP_Max` | `app/client/ui_mfd.h:107` | builder: the client's label |
-| 2 | `Set_Level` | `app/client/ui_mfd.h:108` | builder: the client's label |
-| 2 | `Set_Prof` | `app/client/ui_mfd.h:109` | builder: the client's label |
-| 2 | `Set_Race` | `app/client/ui_mfd.h:110` | builder: the client's label |
-| 2 | `Set_Vel` | `app/client/ui_mfd.h:111` | builder: the client's label |
-| 2 | `Set_Rel_Vel` | `app/client/ui_mfd.h:112` | builder: the client's label |
-| 2 | `Gadgets` | `app/client/ui_mfd.h:123` | what it holds |
-| 2 | `view` | `app/client/ui_mfd.h:134` | builder: parameter of PlayerMFDInterface |
-| 2 | `robj` | `app/client/ui_mfd.h:134` | builder: parameter of PlayerMFDInterface |
-| 2 | `layer` | `app/client/ui_mfd.h:134` | builder: parameter of PlayerMFDInterface |
-| 2 | `view` | `app/client/ui_mfd.h:144` | builder: parameter of TargetMFDInterface |
-| 2 | `robj` | `app/client/ui_mfd.h:144` | builder: parameter of TargetMFDInterface |
-| 2 | `layer` | `app/client/ui_mfd.h:144` | builder: parameter of TargetMFDInterface |
+| 2 | `Self` | `app/client/ui_mfd.h:19` | what it holds |
+| 2 | `Int` | `app/client/ui_mfd.h:22` | flag 4, 0x10, 0x20, 0x40 |
+| 2 | `Flags` | `app/client/ui_mfd.h:27` | what it holds |
+| 2 | `Is_Set` | `app/client/ui_mfd.h:34` | builder: a value was stored (any flag) |
+| 2 | `Text` | `app/client/ui_mfd.h:46` | what it holds |
+| 2 | `Font` | `app/client/ui_mfd.h:47` | what it holds |
+| 2 | `Type` | `app/client/ui_mfd.h:48` | what it holds |
+| 2 | `key` | `app/client/ui_mfd.h:57` | InterfaceMemberClass's |
+| 2 | `Process_Input` | `app/client/ui_mfd.h:57` | d24: override of the NAME 5 virtual |
+| 2 | `object` | `app/client/ui_mfd.h:58` | what it holds |
+| 2 | `Add_Item` | `app/client/ui_mfd.h:63` | what it does |
+| 2 | `Set_RObj` | `app/client/ui_mfd.h:64` | what it does |
+| 2 | `Next_Type` | `app/client/ui_mfd.h:67` | what it does |
+| 2 | `Previous_Type` | `app/client/ui_mfd.h:68` | what it does |
+| 2 | `Set_Type` | `app/client/ui_mfd.h:69` | what it does |
+| 2 | `Update_Line` | `app/client/ui_mfd.h:70` | what it does |
+| 2 | `Has_Value` | `app/client/ui_mfd.h:71` | what it does |
+| 2 | `Get_Value` | `app/client/ui_mfd.h:74` | what it does |
+| 2 | `Set_Name` | `app/client/ui_mfd.h:75` | what it does |
+| 2 | `Set_Turn_To` | `app/client/ui_mfd.h:76` | builder: the client's label |
+| 2 | `Set_Dist` | `app/client/ui_mfd.h:77` | builder: the client's label |
+| 2 | `Set_ETA` | `app/client/ui_mfd.h:78` | builder: the client's label |
+| 2 | `Set_Dir` | `app/client/ui_mfd.h:79` | builder: the client's label |
+| 2 | `Set_Same_Dir` | `app/client/ui_mfd.h:80` | builder: the client's label |
+| 2 | `Set_SP_Cur` | `app/client/ui_mfd.h:81` | builder: the client's label |
+| 2 | `Set_SP_Percent` | `app/client/ui_mfd.h:82` | builder: the client's label |
+| 2 | `as_float` | `app/client/ui_mfd.h:82` | what it does |
+| 2 | `Set_SP_Max` | `app/client/ui_mfd.h:83` | builder: the client's label |
+| 2 | `Set_Level` | `app/client/ui_mfd.h:84` | builder: the client's label |
+| 2 | `Set_Prof` | `app/client/ui_mfd.h:85` | builder: the client's label |
+| 2 | `Set_Race` | `app/client/ui_mfd.h:86` | builder: the client's label |
+| 2 | `Set_Vel` | `app/client/ui_mfd.h:87` | builder: the client's label |
+| 2 | `Set_Rel_Vel` | `app/client/ui_mfd.h:88` | builder: the client's label |
+| 2 | `Gadgets` | `app/client/ui_mfd.h:99` | what it holds |
+| 2 | `Unknown_04` | `app/client/ui_mfd.h:109` | what 0x5BC9E0 passes |
+| 2 | `object` | `app/client/ui_mfd.h:109` | builder: parameter of Unknown_04 |
+| 2 | `Owner` | `app/client/ui_mfd.h:121` | what it holds |
+| 2 | `view` | `app/client/ui_mfd.h:135` | builder: parameter of PlayerMFDInterface |
+| 2 | `robj` | `app/client/ui_mfd.h:135` | builder: parameter of PlayerMFDInterface |
+| 2 | `layer` | `app/client/ui_mfd.h:135` | builder: parameter of PlayerMFDInterface |
+| 2 | `view` | `app/client/ui_mfd.h:145` | builder: parameter of TargetMFDInterface |
+| 2 | `robj` | `app/client/ui_mfd.h:145` | builder: parameter of TargetMFDInterface |
+| 2 | `layer` | `app/client/ui_mfd.h:145` | builder: parameter of TargetMFDInterface |
 | 2 | `context` | `app/client/ui_mfd_extended_context.cpp:28` | builder |
 | 2 | `UIMFDExtendedContextWatchClass` | `app/client/ui_mfd_extended_context.h:37` | builder |
 | 2 | `field` | `app/client/ui_mfd_extended_context.h:37` | builder: parameter of UIMFDExtendedContextWatchClass |
@@ -22366,6 +22378,8 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `SlotIFace` | `app/client/ui_slot_scut.h:37` | builder: the FAIL_IF's |
 | 2 | `Updated` | `app/client/ui_slot_scut.h:38` | what it holds |
 | 2 | `Slots` | `app/client/ui_slot_scut.h:39` | what it holds |
+| 2 | `color` | `app/client/ui_starbase.cpp:138` | builder: parameter of UIStarbaseUnknownCCClass::Unknown_6330E0 |
+| 2 | `tag` | `app/client/ui_starbase.cpp:142` | NameTag |
 | 2 | `if` | `app/client/ui_starbase.cpp:853` | builder: holds Client->Get_Ship() |
 | 2 | `ui` | `app/client/ui_starbase.cpp:929` | builder: parameter of Unknown_Show_Ship |
 | 2 | `ship` | `app/client/ui_starbase.cpp:929` | builder: parameter of Unknown_Show_Ship |
@@ -22620,6 +22634,8 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `client` | `app/client/unknown_56e170.h:34` | builder: parameter of ChatReplyInterface |
 | 2 | `Activate` | `app/client/unknown_56e170.h:36` | d24: override of the NAME 5 virtual |
 | 2 | `Process_Input` | `app/client/unknown_56e170.h:38` | d24: InterfaceMemberClass's / override of the NAME 5 virtual |
+| 2 | `for` | `app/client/unknown_585920.cpp:170` | builder |
+| 2 | `i` | `app/client/unknown_585920.cpp:225` | builder |
 | 2 | `UIAvatrPullClass` | `app/client/unknown_585920.h:21` | builder |
 | 2 | `UIAvatrPullClass` | `app/client/unknown_585920.h:22` | builder |
 | 2 | `on` | `app/client/unknown_585920.h:27` | builder: parameter of Show |
@@ -22963,6 +22979,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `packet` | `app/common/connect.cpp:618` | builder |
 | 2 | `retval` | `app/common/connect.cpp:633` | builder |
 | 2 | `testpacket` | `app/common/connect.cpp:637` | builder |
+| 2 | `for` | `app/common/connect.cpp:812` | builder |
 | 2 | `packet` | `app/common/connect.cpp:1105` | builder |
 | 2 | `packet` | `app/common/connect.h:35` | builder: parameter of Send_Packet |
 | 2 | `packet` | `app/common/connect.h:36` | builder: parameter of Send_Packet |
@@ -23006,15 +23023,22 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `Destroy_Connection` | `app/common/connect.h:188` | what it does |
 | 2 | `Destroy_All` | `app/common/connect.h:189` | what it does |
 | 2 | `Is_Managed` | `app/common/connect.h:191` | what it does |
+| 2 | `connection` | `app/common/connect.h:191` | builder: parameter of Is_Managed |
 | 2 | `Name` | `app/common/connect.h:198` | what it holds |
 | 2 | `Create_Connection_Manager` | `app/common/connect.h:207` | what it does |
 | 2 | `Get_Local_IP` | `app/common/connect.h:211` | builder: what it does |
 | 2 | `Is_Local` | `app/common/connect.h:213` | builder: what it does |
 | 2 | `name` | `app/common/connect.h:213` | builder: parameter of Is_Local |
 | 2 | `packet` | `app/common/dbgconn.cpp:76` | builder |
-| 2 | `packet` | `app/common/dbgconn.cpp:174` | builder |
-| 2 | `Record_Sent` | `app/common/dbgconn.cpp:210` | what it does |
-| 2 | `Record_Received` | `app/common/dbgconn.cpp:211` | what it does |
+| 2 | `now` | `app/common/dbgconn.cpp:121` | builder |
+| 2 | `len` | `app/common/dbgconn.cpp:122` | builder |
+| 2 | `now` | `app/common/dbgconn.cpp:130` | builder |
+| 2 | `size` | `app/common/dbgconn.cpp:131` | builder |
+| 2 | `len` | `app/common/dbgconn.cpp:132` | builder |
+| 2 | `minutes` | `app/common/dbgconn.cpp:139` | builder |
+| 2 | `packet` | `app/common/dbgconn.cpp:175` | builder |
+| 2 | `Record_Sent` | `app/common/dbgconn.cpp:211` | what it does |
+| 2 | `Record_Received` | `app/common/dbgconn.cpp:212` | what it does |
 | 2 | `packet` | `app/common/dbgconn.cpp:327` | builder |
 | 2 | `i` | `app/common/dbgconn.cpp:344` | builder: the entry found |
 | 2 | `i` | `app/common/dbgconn.cpp:361` | builder: the entry found |
@@ -23033,6 +23057,8 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `Describe` | `app/common/dbgconn.h:66` | builder |
 | 2 | `packet` | `app/common/dbgconn.h:66` | builder: parameter of Describe |
 | 2 | `label` | `app/common/dbgconn.h:66` | builder: parameter of Describe |
+| 2 | `buffer` | `app/common/dbgconn.h:69` | builder: parameter of Format_Time |
+| 2 | `ms` | `app/common/dbgconn.h:69` | builder: parameter of Format_Time |
 | 2 | `RateCounterStruct` | `app/common/dbgconn.h:76` | what it holds |
 | 2 | `Current` | `app/common/dbgconn.h:80` | what it holds |
 | 2 | `Time` | `app/common/dbgconn.h:81` | what it holds |
@@ -23125,55 +23151,69 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `centred` | `app/common/galaxy_map.h:195` | builder: as NAME_LEFT |
 | 2 | `centred` | `app/common/galaxy_map.h:196` | builder: as NAME_LEFT |
 | 2 | `centred` | `app/common/galaxy_map.h:197` | builder: as NAME_LEFT |
-| 2 | `Get_Name_Placement` | `app/common/galaxy_map.h:206` | builder: what it returns; was Get_Unknown3C |
-| 2 | `Create` | `app/common/galaxy_map.h:209` | what it does |
-| 2 | `HashID` | `app/common/galaxy_map.h:211` | Get_Hash_ID's |
-| 2 | `NamePlacement` | `app/common/galaxy_map.h:216` | builder: GalaxyMapSystemRObj's Placement; was Unknown3C |
-| 2 | `GalaxyMapSectorClass` | `app/common/galaxy_map.h:220` | galaxy_map.cpp's 'Sectors.find(sector->Get_Hash_ID())' |
-| 2 | `Get_System_ID` | `app/common/galaxy_map.h:229` | builder: the key into the render map's systems |
-| 2 | `Create` | `app/common/galaxy_map.h:231` | as the system's |
-| 2 | `HashID` | `app/common/galaxy_map.h:233` | Get_Hash_ID's |
-| 2 | `SystemID` | `app/common/galaxy_map.h:234` | builder: Get_System_ID's; was Unknown10 |
-| 2 | `Type` | `app/common/galaxy_map.h:236` | builder: Get_Type's; was Unknown24 |
-| 2 | `Position` | `app/common/galaxy_map.h:237` | builder: what it holds; was NextUpdateTime |
-| 2 | `GalaxyMapGateClass` | `app/common/galaxy_map.h:241` | galaxy_map.cpp's 'Gates.find(gate->Get_Hash_ID())' |
-| 2 | `Get_From_Sector_ID` | `app/common/galaxy_map.h:251` | builder: the key of the gate's From |
-| 2 | `Get_To_Sector_ID` | `app/common/galaxy_map.h:252` | builder: the key of the gate's To |
-| 2 | `Create` | `app/common/galaxy_map.h:254` | as the system's |
-| 2 | `FromSectorID` | `app/common/galaxy_map.h:256` | builder: Link_Sectors finds From by it; was Unknown0C |
-| 2 | `ToSectorID` | `app/common/galaxy_map.h:257` | builder: Link_Sectors finds To by it; was Unknown10 |
-| 2 | `GalaxyMapStarbaseClass` | `app/common/galaxy_map.h:262` | galaxy_map.cpp's 'starbase_it == Starbases.end()' |
-| 2 | `Create` | `app/common/galaxy_map.h:273` | as the system's |
-| 2 | `HashID` | `app/common/galaxy_map.h:275` | Get_Hash_ID's |
-| 2 | `GalaxyMapClass` | `app/common/galaxy_map.h:282` | holds AllData and the Systems / Sectors / Gates / Starbases of galaxy_map.cpp's asserts |
-| 2 | `Write` | `app/common/galaxy_map.h:289` | LinearBuffer::Write of MaxDataObjects, as the data's Write |
-| 2 | `Read` | `app/common/galaxy_map.h:290` | as the data's Read; grows AllData to MaxDataObjects |
-| 2 | `Remove_Data` | `app/common/galaxy_map.h:296` | FAIL_IF 'id >= AllData.size()', then the four maps' erase |
-| 2 | `Add_Data` | `app/common/galaxy_map.h:297` | Add_System's first call, before Systems[] |
-| 2 | `Get_Data` | `app/common/galaxy_map.h:299` | returns AllData[id] |
-| 2 | `Get_System` | `app/common/galaxy_map.h:300` | Systems.find |
-| 2 | `AllData` | `app/common/galaxy_map.h:304` | builder: the asserts' |
-| 2 | `Systems` | `app/common/galaxy_map.h:305` | builder: the asserts' |
-| 2 | `Sectors` | `app/common/galaxy_map.h:306` | builder: the asserts' |
-| 2 | `Gates` | `app/common/galaxy_map.h:307` | builder: the asserts' |
-| 2 | `Starbases` | `app/common/galaxy_map.h:308` | builder: the asserts' |
-| 2 | `MaxDataObjects` | `app/common/galaxy_map.h:309` | builder: Add_Data's FAIL_IF '(int)id >= MaxDataObjects' |
-| 2 | `Next` | `app/common/galaxy_map.h:317` | what it does |
-| 2 | `First` | `app/common/galaxy_map.h:318` | what it does |
-| 2 | `Reset` | `app/common/galaxy_map.h:319` | what it does |
-| 2 | `Map` | `app/common/galaxy_map.h:321` | what it walks |
-| 2 | `Next` | `app/common/galaxy_map.h:331` | what it does |
-| 2 | `First` | `app/common/galaxy_map.h:332` | what it does |
-| 2 | `Reset` | `app/common/galaxy_map.h:333` | what it does |
-| 2 | `Map` | `app/common/galaxy_map.h:335` | what it walks |
-| 2 | `Next` | `app/common/galaxy_map.h:345` | what it does |
-| 2 | `First` | `app/common/galaxy_map.h:346` | what it does |
-| 2 | `Reset` | `app/common/galaxy_map.h:347` | what it does |
-| 2 | `Map` | `app/common/galaxy_map.h:349` | what it walks |
-| 2 | `Next` | `app/common/galaxy_map.h:359` | what it does |
-| 2 | `First` | `app/common/galaxy_map.h:360` | what it does |
-| 2 | `Reset` | `app/common/galaxy_map.h:361` | what it does |
-| 2 | `Map` | `app/common/galaxy_map.h:363` | what it walks |
+| 2 | `GalaxyMapSystemClass` | `app/common/galaxy_map.h:200` | galaxy_map |
+| 2 | `GalaxyMapSystemClass` | `app/common/galaxy_map.h:201` | galaxy_map |
+| 2 | `As_System` | `app/common/galaxy_map.h:205` | what it returns |
+| 2 | `Get_Hash_ID` | `app/common/galaxy_map.h:206` | what it returns |
+| 2 | `Get_Name_Placement` | `app/common/galaxy_map.h:207` | builder: what it returns; was Get_Unknown3C |
+| 2 | `Create` | `app/common/galaxy_map.h:210` | what it does |
+| 2 | `HashID` | `app/common/galaxy_map.h:212` | Get_Hash_ID's |
+| 2 | `NamePlacement` | `app/common/galaxy_map.h:217` | builder: GalaxyMapSystemRObj's Placement; was Unknown3C |
+| 2 | `GalaxyMapSectorClass` | `app/common/galaxy_map.h:221` | galaxy_map.cpp's 'Sectors.find(sector->Get_Hash_ID())' |
+| 2 | `GalaxyMapSectorClass` | `app/common/galaxy_map.h:224` | galaxy_map |
+| 2 | `GalaxyMapSectorClass` | `app/common/galaxy_map.h:225` | galaxy_map |
+| 2 | `As_Sector` | `app/common/galaxy_map.h:229` | what it returns |
+| 2 | `Get_Hash_ID` | `app/common/galaxy_map.h:230` | what it returns |
+| 2 | `Get_System_ID` | `app/common/galaxy_map.h:231` | builder: the key into the render map's systems |
+| 2 | `Create` | `app/common/galaxy_map.h:233` | as the system's |
+| 2 | `HashID` | `app/common/galaxy_map.h:235` | Get_Hash_ID's |
+| 2 | `SystemID` | `app/common/galaxy_map.h:236` | builder: Get_System_ID's; was Unknown10 |
+| 2 | `Type` | `app/common/galaxy_map.h:238` | builder: Get_Type's; was Unknown24 |
+| 2 | `Position` | `app/common/galaxy_map.h:239` | builder: what it holds; was NextUpdateTime |
+| 2 | `GalaxyMapGateClass` | `app/common/galaxy_map.h:243` | galaxy_map.cpp's 'Gates.find(gate->Get_Hash_ID())' |
+| 2 | `As_Gate` | `app/common/galaxy_map.h:250` | what it returns |
+| 2 | `Get_Hash_ID` | `app/common/galaxy_map.h:251` | what it returns |
+| 2 | `Get_From_Sector_ID` | `app/common/galaxy_map.h:253` | builder: the key of the gate's From |
+| 2 | `Get_To_Sector_ID` | `app/common/galaxy_map.h:254` | builder: the key of the gate's To |
+| 2 | `Create` | `app/common/galaxy_map.h:256` | as the system's |
+| 2 | `FromSectorID` | `app/common/galaxy_map.h:258` | builder: Link_Sectors finds From by it; was Unknown0C |
+| 2 | `ToSectorID` | `app/common/galaxy_map.h:259` | builder: Link_Sectors finds To by it; was Unknown10 |
+| 2 | `GalaxyMapStarbaseClass` | `app/common/galaxy_map.h:264` | galaxy_map.cpp's 'starbase_it == Starbases.end()' |
+| 2 | `GalaxyMapStarbaseClass` | `app/common/galaxy_map.h:267` | galaxy_map |
+| 2 | `GalaxyMapStarbaseClass` | `app/common/galaxy_map.h:268` | galaxy_map |
+| 2 | `As_Starbase` | `app/common/galaxy_map.h:272` | what it returns |
+| 2 | `Get_Hash_ID` | `app/common/galaxy_map.h:273` | what it returns |
+| 2 | `Create` | `app/common/galaxy_map.h:276` | as the system's |
+| 2 | `HashID` | `app/common/galaxy_map.h:278` | Get_Hash_ID's |
+| 2 | `GalaxyMapClass` | `app/common/galaxy_map.h:285` | holds AllData and the Systems / Sectors / Gates / Starbases of galaxy_map.cpp's asserts |
+| 2 | `Write` | `app/common/galaxy_map.h:292` | LinearBuffer::Write of MaxDataObjects, as the data's Write |
+| 2 | `Read` | `app/common/galaxy_map.h:293` | as the data's Read; grows AllData to MaxDataObjects |
+| 2 | `Remove_Data` | `app/common/galaxy_map.h:299` | FAIL_IF 'id >= AllData.size()', then the four maps' erase |
+| 2 | `Add_Data` | `app/common/galaxy_map.h:300` | Add_System's first call, before Systems[] |
+| 2 | `Get_Data` | `app/common/galaxy_map.h:302` | returns AllData[id] |
+| 2 | `Get_System` | `app/common/galaxy_map.h:303` | Systems.find |
+| 2 | `AllData` | `app/common/galaxy_map.h:307` | builder: the asserts' |
+| 2 | `Systems` | `app/common/galaxy_map.h:308` | builder: the asserts' |
+| 2 | `Sectors` | `app/common/galaxy_map.h:309` | builder: the asserts' |
+| 2 | `Gates` | `app/common/galaxy_map.h:310` | builder: the asserts' |
+| 2 | `Starbases` | `app/common/galaxy_map.h:311` | builder: the asserts' |
+| 2 | `MaxDataObjects` | `app/common/galaxy_map.h:312` | builder: Add_Data's FAIL_IF '(int)id >= MaxDataObjects' |
+| 2 | `Next` | `app/common/galaxy_map.h:320` | what it does |
+| 2 | `First` | `app/common/galaxy_map.h:321` | what it does |
+| 2 | `Reset` | `app/common/galaxy_map.h:322` | what it does |
+| 2 | `Map` | `app/common/galaxy_map.h:324` | what it walks |
+| 2 | `Next` | `app/common/galaxy_map.h:334` | what it does |
+| 2 | `First` | `app/common/galaxy_map.h:335` | what it does |
+| 2 | `Reset` | `app/common/galaxy_map.h:336` | what it does |
+| 2 | `Map` | `app/common/galaxy_map.h:338` | what it walks |
+| 2 | `Next` | `app/common/galaxy_map.h:348` | what it does |
+| 2 | `First` | `app/common/galaxy_map.h:349` | what it does |
+| 2 | `Reset` | `app/common/galaxy_map.h:350` | what it does |
+| 2 | `Map` | `app/common/galaxy_map.h:352` | what it walks |
+| 2 | `Next` | `app/common/galaxy_map.h:362` | what it does |
+| 2 | `First` | `app/common/galaxy_map.h:363` | what it does |
+| 2 | `Reset` | `app/common/galaxy_map.h:364` | what it does |
+| 2 | `Map` | `app/common/galaxy_map.h:366` | what it walks |
 | 2 | `other` | `app/common/game_action_validity.cpp:24` | builder |
 | 2 | `other` | `app/common/game_action_validity.cpp:24` | builder: parameter of other |
 | 2 | `b` | `app/common/game_action_validity.cpp:37` | builder |
@@ -25791,9 +25831,9 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `DeltaInterpolator::On_Read` | `app/shared/auxdata/delta_interpolator.cpp:165` | builder; was Unknown_3C |
 | 2 | `delta` | `app/shared/auxdata/delta_interpolator.cpp:165` | builder: parameter of DeltaInterpolator::On_Read |
 | 2 | `owner` | `app/shared/auxdata/delta_interpolator.cpp:180` | builder: parameter of ValueAccessor |
+| 2 | `Get` | `app/shared/auxdata/delta_interpolator.cpp:181` | builder |
+| 2 | `Clone` | `app/shared/auxdata/delta_interpolator.cpp:183` | builder |
 | 2 | `visitor` | `app/shared/auxdata/delta_interpolator.cpp:189` | builder: parameter of DeltaInterpolator::Add_Pairs |
-| 2 | `ValueAccessor::Clone` | `app/shared/auxdata/delta_interpolator.cpp:201` | builder |
-| 2 | `ValueAccessor::Get` | `app/shared/auxdata/delta_interpolator.cpp:206` | builder |
 | 2 | `visitor` | `app/shared/auxdata/delta_interpolator.h:29` | builder: parameter of Add_Pairs |
 | 2 | `On_Read` | `app/shared/auxdata/delta_interpolator.h:30` | builder; was Unknown_3C: DeltaItem's On_Read |
 | 2 | `delta` | `app/shared/auxdata/delta_interpolator.h:30` | builder: parameter of On_Read |
@@ -26263,6 +26303,8 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `newtex` | `app/shared/enbassetmgr.cpp:467` | builder: the recoloured texture (EA's local name in W3DAssetManager.cpp) |
 | 2 | `newtex` | `app/shared/enbassetmgr.cpp:496` | builder: the recoloured texture (EA's local name in W3DAssetManager.cpp) |
 | 2 | `newtex` | `app/shared/enbassetmgr.cpp:524` | builder: the recoloured texture (EA's local name in W3DAssetManager.cpp) |
+| 2 | `count` | `app/shared/enbassetmgr.cpp:709` | builder |
+| 2 | `proto` | `app/shared/enbassetmgr.cpp:711` | builder |
 | 2 | `vmat` | `app/shared/enbassetmgr.h:32` | builder: parameter of Recolor_Vertex_Material |
 | 2 | `hsv_shift` | `app/shared/enbassetmgr.h:32` | builder: parameter of Recolor_Vertex_Material |
 | 2 | `color` | `app/shared/enbassetmgr.h:33` | builder: parameter of Recolor_Vertices |
@@ -27706,6 +27748,10 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `Cord_Put_Long` | `app/wwudp/cordmgr.cpp:33` | builder: what it does |
 | 2 | `p` | `app/wwudp/cordmgr.cpp:33` | builder: parameter of Cord_Put_Long |
 | 2 | `value` | `app/wwudp/cordmgr.cpp:33` | builder: parameter of Cord_Put_Long |
+| 2 | `random` | `app/wwudp/cordmgr.cpp:46` | builder |
+| 2 | `con` | `app/wwudp/cordmgr.cpp:60` | builder |
+| 2 | `d` | `app/wwudp/cordmgr.cpp:66` | builder |
+| 2 | `ds` | `app/wwudp/cordmgr.cpp:73` | builder |
 | 2 | `data_count` | `app/wwudp/cordmgr.cpp:320` | builder |
 | 2 | `i` | `app/wwudp/cordmgr.cpp:320` | builder |
 | 2 | `type` | `app/wwudp/cordmgr.cpp:355` | builder: the datagram's first byte |
@@ -31004,14 +31050,15 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 3 | `ChannelCount` | `app/client/ui_mesh.h:82` | agree qwen+sonnet; was Unknown6C |
 | 3 | `gadget` | `app/client/ui_mesh_interface.h:34` | agree qwen+sonnet: what 0x594040 passes |
 | 3 | `gadget` | `app/client/ui_mesh_interface.h:35` | agree qwen+sonnet: UIMeshClass's |
-| 3 | `owner` | `app/client/ui_mfd.h:20` | agree qwen+sonnet: what it holds |
-| 3 | `Target` | `app/client/ui_mfd.h:44` | agree qwen+sonnet: what it holds |
-| 3 | `Float` | `app/client/ui_mfd.h:47` | agree qwen+sonnet: flag 8 |
-| 3 | `String` | `app/client/ui_mfd.h:48` | agree qwen+sonnet: flags 1, 2 |
-| 3 | `InfoLineStruct` | `app/client/ui_mfd.h:67` | agree qwen+sonnet: neutral (D10) |
-| 3 | `Items` | `app/client/ui_mfd.h:118` | agree qwen+sonnet: what it holds |
-| 3 | `CurrentItemIndex` | `app/client/ui_mfd.h:120` | agree qwen+sonnet; was Current: what it holds |
-| 3 | `InfoLines` | `app/client/ui_mfd.h:122` | agree qwen+sonnet; was Lines: 'MFD_INFO_VALUE_%02d' |
+| 3 | `Target` | `app/client/ui_mfd.h:20` | agree qwen+sonnet: what it holds |
+| 3 | `Float` | `app/client/ui_mfd.h:23` | agree qwen+sonnet: flag 8 |
+| 3 | `String` | `app/client/ui_mfd.h:24` | agree qwen+sonnet: flags 1, 2 |
+| 3 | `InfoLineStruct` | `app/client/ui_mfd.h:43` | agree qwen+sonnet: neutral (D10) |
+| 3 | `Items` | `app/client/ui_mfd.h:94` | agree qwen+sonnet: what it holds |
+| 3 | `CurrentItemIndex` | `app/client/ui_mfd.h:96` | agree qwen+sonnet; was Current: what it holds |
+| 3 | `InfoLines` | `app/client/ui_mfd.h:98` | agree qwen+sonnet; was Lines: 'MFD_INFO_VALUE_%02d' |
+| 3 | `UIMFDItemClass` | `app/client/ui_mfd.h:107` | agree qwen+sonnet: what it holds |
+| 3 | `owner` | `app/client/ui_mfd.h:107` | agree: parameter of UIMFDItemClass |
 | 3 | `UIMFDExtendedContextWatchClass` | `app/client/ui_mfd_extended_context.h:34` | agree qwen+sonnet: neutral (D10) |
 | 3 | `Create` | `app/client/ui_mfd_extended_context_base.h:28` | agree qwen+sonnet: what it does / neutral (D10) |
 | 3 | `UIMFDExtendedContextHarvestableClass` | `app/client/ui_mfd_extended_context_harvestable.h:15` | agree qwen+sonnet: (2 d24) / D24 class-from-file for ui_mfd_extended_context_harvestable.cpp |
@@ -32255,23 +32302,23 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 3 | `Usage` | `app/common/effect_description.h:82` | agree qwen+sonnet: the client's enum |
 | 3 | `Flags` | `app/common/effect_description.h:83` | agree qwen+sonnet: what it is |
 | 3 | `NPCReactionType` | `app/common/faction_and_reputation.h:26` | agree qwen+sonnet: after the client's NPC_REACTION_COUNT, as MobReactionType |
-| 3 | `Color` | `app/common/galaxy_map.h:213` | agree qwen+sonnet; was Unknown20 |
-| 3 | `Position` | `app/common/galaxy_map.h:214` | agree qwen+sonnet; was Unknown2C |
-| 3 | `Scale` | `app/common/galaxy_map.h:215` | agree qwen+sonnet; was Unknown38 |
-| 3 | `Add_System` | `app/common/galaxy_map.h:292` | agree qwen+sonnet: FAIL_IF 'Systems.find(system->Get_Hash_ID()) != Systems.end()' |
-| 3 | `Add_Sector` | `app/common/galaxy_map.h:293` | agree qwen+sonnet: FAIL_IF 'Sectors.find(sector->Get_Hash_ID()) != Sectors.end()' |
-| 3 | `Add_Gate` | `app/common/galaxy_map.h:294` | agree qwen+sonnet: FAIL_IF 'Gates.find(gate->Get_Hash_ID()) != Gates.end()' |
-| 3 | `Add_Starbase` | `app/common/galaxy_map.h:295` | agree qwen+sonnet: FAIL_IF 'Starbases.find(starbase->Get_Hash_ID()) != Starbases.end()' |
-| 3 | `Get_Sector` | `app/common/galaxy_map.h:301` | agree qwen+sonnet: Sectors.find |
-| 3 | `Get_Starbase` | `app/common/galaxy_map.h:302` | agree qwen+sonnet: Starbases.find |
-| 3 | `GalaxyMapSystemIteratorClass` | `app/common/galaxy_map.h:313` | agree qwen+sonnet: an iterator over GalaxyMapClass's Systems |
-| 3 | `GalaxyMapSystemIteratorClass` | `app/common/galaxy_map.h:316` | agree qwen+sonnet: what it walks |
-| 3 | `GalaxyMapSectorIteratorClass` | `app/common/galaxy_map.h:327` | agree qwen+sonnet: an iterator over GalaxyMapClass's Sectors |
-| 3 | `GalaxyMapSectorIteratorClass` | `app/common/galaxy_map.h:330` | agree qwen+sonnet: what it walks |
-| 3 | `GalaxyMapGateIteratorClass` | `app/common/galaxy_map.h:341` | agree qwen+sonnet: an iterator over GalaxyMapClass's Gates |
-| 3 | `GalaxyMapGateIteratorClass` | `app/common/galaxy_map.h:344` | agree qwen+sonnet: what it walks |
-| 3 | `GalaxyMapStarbaseIteratorClass` | `app/common/galaxy_map.h:355` | agree qwen+sonnet: an iterator over GalaxyMapClass's Starbases |
-| 3 | `GalaxyMapStarbaseIteratorClass` | `app/common/galaxy_map.h:358` | agree qwen+sonnet: what it walks |
+| 3 | `Color` | `app/common/galaxy_map.h:214` | agree qwen+sonnet; was Unknown20 |
+| 3 | `Position` | `app/common/galaxy_map.h:215` | agree qwen+sonnet; was Unknown2C |
+| 3 | `Scale` | `app/common/galaxy_map.h:216` | agree qwen+sonnet; was Unknown38 |
+| 3 | `Add_System` | `app/common/galaxy_map.h:295` | agree qwen+sonnet: FAIL_IF 'Systems.find(system->Get_Hash_ID()) != Systems.end()' |
+| 3 | `Add_Sector` | `app/common/galaxy_map.h:296` | agree qwen+sonnet: FAIL_IF 'Sectors.find(sector->Get_Hash_ID()) != Sectors.end()' |
+| 3 | `Add_Gate` | `app/common/galaxy_map.h:297` | agree qwen+sonnet: FAIL_IF 'Gates.find(gate->Get_Hash_ID()) != Gates.end()' |
+| 3 | `Add_Starbase` | `app/common/galaxy_map.h:298` | agree qwen+sonnet: FAIL_IF 'Starbases.find(starbase->Get_Hash_ID()) != Starbases.end()' |
+| 3 | `Get_Sector` | `app/common/galaxy_map.h:304` | agree qwen+sonnet: Sectors.find |
+| 3 | `Get_Starbase` | `app/common/galaxy_map.h:305` | agree qwen+sonnet: Starbases.find |
+| 3 | `GalaxyMapSystemIteratorClass` | `app/common/galaxy_map.h:316` | agree qwen+sonnet: an iterator over GalaxyMapClass's Systems |
+| 3 | `GalaxyMapSystemIteratorClass` | `app/common/galaxy_map.h:319` | agree qwen+sonnet: what it walks |
+| 3 | `GalaxyMapSectorIteratorClass` | `app/common/galaxy_map.h:330` | agree qwen+sonnet: an iterator over GalaxyMapClass's Sectors |
+| 3 | `GalaxyMapSectorIteratorClass` | `app/common/galaxy_map.h:333` | agree qwen+sonnet: what it walks |
+| 3 | `GalaxyMapGateIteratorClass` | `app/common/galaxy_map.h:344` | agree qwen+sonnet: an iterator over GalaxyMapClass's Gates |
+| 3 | `GalaxyMapGateIteratorClass` | `app/common/galaxy_map.h:347` | agree qwen+sonnet: what it walks |
+| 3 | `GalaxyMapStarbaseIteratorClass` | `app/common/galaxy_map.h:358` | agree qwen+sonnet: an iterator over GalaxyMapClass's Starbases |
+| 3 | `GalaxyMapStarbaseIteratorClass` | `app/common/galaxy_map.h:361` | agree qwen+sonnet: what it walks |
 | 3 | `GameActionValidity` | `app/common/game_action_validity.h:33` | agree qwen+sonnet |
 | 3 | `GROUP_ACCESS_GROUP` | `app/common/group_common.h:20` | agree qwen+sonnet: its string |
 | 3 | `GROUP_ACCESS_RESTRICTED` | `app/common/group_common.h:21` | agree qwen+sonnet: its string |
@@ -33944,7 +33991,7 @@ The thunk order: retail's decorated name hashes into its slot of LINK's thunk ta
 | Evidence | Names |
 |---|---|
 | assert | 158 |
-| kind not stated (old form) | 652 |
+| kind not stated (old form) | 653 |
 | rtti | 3 |
 | string | 320 |
 | thunk | 34 |
@@ -34048,7 +34095,7 @@ The thunk order: retail's decorated name hashes into its slot of LINK's thunk ta
 | probable | `Activate` | `app/client/ui_chat_window.h:48` |
 | probable | `Activate` | `app/client/ui_chat_window_split.h:34` |
 | probable | `Activate` | `app/client/ui_cinfo.h:22` |
-| probable | `Activate` | `app/client/ui_mfd.h:78` |
+| probable | `Activate` | `app/client/ui_mfd.h:54` |
 | probable | `Activate` | `app/client/ui_missn.h:30` |
 | probable | `Activate` | `app/client/ui_ping.h:25` |
 | probable | `Activate` | `app/client/ui_popup_browser.h:18` |

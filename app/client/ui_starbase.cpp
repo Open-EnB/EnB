@@ -113,6 +113,38 @@ UIStarbaseUnknownCCClass::~UIStarbaseUnknownCCClass()
 		Unknown14 = NULL;
 	}
 }
+// 0x633010
+bool UIStarbaseUnknownCCClass::Unknown_633010()	// NAME 1: neutral (D10)
+{
+	bool r = false;	// NAME 1: neutral
+	if ((Unknown18 & 0x3E) || Avatar->Unknown318.size()) r = true;
+	return(r);
+}
+
+// 0x633040
+void UIStarbaseUnknownCCClass::Unknown_633040()	// NAME 1: neutral (D10)
+{
+	if (Unknown20 > 0.0f) {
+		Unknown20 -= WW3D::Get_Frame_Time() * 0.001f;
+		if (Unknown20 < 0.0f) {
+			Unknown20 = 0;
+			NameTag->Change_Text(Avatar->Desc.First_Name, 0);
+			NameTag->Unknown_6D8A80(false);
+		}
+	}
+}
+
+// 0x6330E0
+void UIStarbaseUnknownCCClass::Unknown_6330E0(const Vector3 &color)	// NAME 1 [color 2]: neutral (D10)
+{
+	Unknown20 = 2.0f;
+	((FontSys *)NameTag.Peek())->Change_Text("\".....\"", 0);
+	FontSys *tag = (FontSys *)NameTag.Peek();	// NAME 2: NameTag
+	tag->Change_Color(color);
+
+	((FontSys *)NameTag.Peek())->Unknown_6D8A80(true);
+}
+
 inline int StarbaseInterface::Unknown_Kind() { int c = 1; if (RoomInfo->Unknown0B) { c = 3; } else if (RoomInfo->Unknown0A) { c = 2; } return(c); }	// device (D302): inline-helper, holds 0x640810 0x6444A0 (N21 2026-12-05: read in place 0x640810 0 -> 206 and 0x6444A0 lost; 0x640D80's ternary in place 112)  // NAME 1 neutral [c]: the room's light kind 1..3 (0x0B 3, 0x0A 2), what the kinds mean not shown
 inline StarbaseInfoClass *StarbaseInterface::Get_Info() { return(UnknownB0->Info); }	// device (D302): inline-helper, holds 0x6333E0 0x6366A0 0x640810 0x642740 (N21 2026-12-05: UnknownB0->Info in place 9 / 4 / 12 / 102; as an inline StarbaseViewClass::Get_Info accessor all exact but 0x642740, 86)
 // 0x6333E0
@@ -246,38 +278,6 @@ StarbaseInterface::~StarbaseInterface()
 		robj->Remove();
 	}
 	Unknown1A0.clear();
-}
-
-// 0x633010
-bool UIStarbaseUnknownCCClass::Unknown_633010()
-{
-	bool r = false;
-	if ((Unknown18 & 0x3E) || Avatar->Unknown318.size()) r = true;
-	return(r);
-}
-
-// 0x633040
-void UIStarbaseUnknownCCClass::Unknown_633040()
-{
-	if (Unknown20 > 0.0f) {
-		Unknown20 -= WW3D::Get_Frame_Time() * 0.001f;
-		if (Unknown20 < 0.0f) {
-			Unknown20 = 0;
-			NameTag->Change_Text(Avatar->Desc.First_Name, 0);
-			NameTag->Unknown_6D8A80(false);
-		}
-	}
-}
-
-// 0x6330E0
-void UIStarbaseUnknownCCClass::Unknown_6330E0(const Vector3 &color)
-{
-	Unknown20 = 2.0f;
-	((FontSys *)NameTag.Peek())->Change_Text("\".....\"", 0);
-	FontSys *tag = (FontSys *)NameTag.Peek();
-	tag->Change_Color(color);
-
-	((FontSys *)NameTag.Peek())->Unknown_6D8A80(true);
 }
 
 

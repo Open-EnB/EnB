@@ -171,22 +171,22 @@ RenderObjClass *ENBAssetManager::Create_Render_Obj(const char *name, float Scale
 	return proto->Create();
 }
 
-// @0x48F2C0
-void ENBAssetManager::Release_Unused_Assets(void)
-{
-	int count = Prototypes.Count();
-	while (count-- > 0) {
-		PrototypeClass *proto = Prototypes[count];
-		Prototypes.Delete(count);
-		if (proto != NULL) {
-			delete proto;
-		}
-	}
-	memset(PrototypeHashTable, 0, sizeof(PrototypeClass *) * PROTOTYPE_HASH_TABLE_SIZE);
-	HAnimManager.Free_All_Anims();
-	HTreeManager.Free_All_Trees();
-	WW3DAssetManager::Release_Unused_Assets();
-}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 // @0x48BCF0
 void ENBAssetManager::Make_Mesh_Unique(RenderObjClass *robj, bool geometry, bool colors)	// NAME 5: EA hueshift enbassetmgr.h
@@ -701,6 +701,23 @@ void ENBAssetManager::Release_Unused_Textures(void)
 		}
 		Unknown_48ECA0(temp_textures, count);
 	}
+}
+
+// @0x48F2C0
+void ENBAssetManager::Release_Unused_Assets(void)	// NAME 5: EA hueshift enbassetmgr.h
+{
+	int count = Prototypes.Count();	// NAME 2 builder
+	while (count-- > 0) {
+		PrototypeClass *proto = Prototypes[count];	// NAME 2 builder
+		Prototypes.Delete(count);
+		if (proto != NULL) {
+			delete proto;
+		}
+	}
+	memset(PrototypeHashTable, 0, sizeof(PrototypeClass *) * PROTOTYPE_HASH_TABLE_SIZE);
+	HAnimManager.Free_All_Anims();
+	HTreeManager.Free_All_Trees();
+	WW3DAssetManager::Release_Unused_Assets();
 }
 
 /*

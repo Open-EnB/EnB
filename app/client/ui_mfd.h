@@ -9,33 +9,9 @@
 #include "fontmanager.h"
 
 class MFDInterface;
+class UIMFDItemClass;
 class ClientObjectClass;
 class GadgetClass;
-
-// What the display's vector holds (vtable 0xAF34DC, deleting destructor 0x5BBC90, 12 slots; the constructor 0x5BB720 makes
-// one directly with this as Owner, the subclasses' Unknown_54 add theirs)
-class UIMFDItemClass	// NAME 1: neutral (D10)
-{
-public:
-	UIMFDItemClass(MFDInterface *owner) : Owner(owner) {}	// NAME 3 agree qwen+sonnet [owner]: what it holds
-	virtual ~UIMFDItemClass() {}						// 0x5BBC90
-	virtual void Unknown_04(ClientObjectClass *object) {}	// +0x04 0x5BBB50 (0x5BC9E0: the display's new object)  // NAME 2 [object]: what 0x5BC9E0 passes
-	virtual void Unknown_08() {}						// +0x08 0x5BBB70 (0x5BC940, 0x5BCB30: shown)
-	virtual void Unknown_0C() {}						// +0x0C 0x5BBB90 (0x5BC5A0, 0x5BC940, 0x5BC9E0: hidden)
-	virtual void Unknown_10() {}						// +0x10 0x5BBBB0 (0x5BC940: every frame)
-	virtual bool Unknown_14();							// +0x14 0x5C1FE0 (0x5BCB30: can it be shown; emitted after ui_mfd.cpp's object)
-	virtual int Unknown_18() { return(0); }				// +0x18 0x5BBBD0 (0x5BCB00)
-	virtual int Unknown_1C() { return(0); }				// +0x1C 0x5BBBF0
-	virtual int Unknown_20() { return(0); }				// +0x20 0x5BBC10
-	virtual int Unknown_24() { return(0); }				// +0x24 0x5BBC30
-	virtual int Unknown_28() { return(0); }				// +0x28 0x5BBC50
-	virtual int Unknown_2C() { return(0); }				// +0x2C 0x5BBC70
-
-	MFDInterface *Owner;									// +0x04  // NAME 2: what it holds
-};
-
-// The items 0x5BE570 and 0x5BEA00 add (their sizes 0xC / 0x44 and 0x58 / 0xC)
-#include "ui_mfdm.h"
 
 // A value line's value (0x10 bytes), as 0x5BD540 fills it: the asserts' 'max.IsInt' / 'per.IsFloat' are its flags
 struct UIMFDValueStruct	// NAME 1: neutral (D10)
@@ -122,6 +98,31 @@ public:
 	InfoLineStruct InfoLines[2];							// +0xE8, +0x130  // NAME 3 agree qwen+sonnet; was Lines: 'MFD_INFO_VALUE_%02d'
 	GadgetClass *Gadgets[4];							// +0x178 (of 0x5BBF70's table 0xB8207C, 1..3; [1] with the mask 0x1055)  // NAME 2: what it holds
 };
+
+// What the display's vector holds (vtable 0xAF34DC, deleting destructor 0x5BBC90, 12 slots; the constructor 0x5BB720 makes
+// one directly with this as Owner, the subclasses' Unknown_54 add theirs)
+class UIMFDItemClass	// NAME 1: neutral (D10)
+{
+public:
+	UIMFDItemClass(MFDInterface *owner) : Owner(owner) {}	// NAME 3 agree qwen+sonnet [owner 3 agree]: what it holds
+	virtual ~UIMFDItemClass() {}						// 0x5BBC90  // NAME 1: neutral (D10)
+	virtual void Unknown_04(ClientObjectClass *object) {}	// +0x04 0x5BBB50 (0x5BC9E0: the display's new object)  // NAME 2 [object 2]: what 0x5BC9E0 passes
+	virtual void Unknown_08() {}						// +0x08 0x5BBB70 (0x5BC940, 0x5BCB30: shown)  // NAME 1: neutral (D10)
+	virtual void Unknown_0C() {}						// +0x0C 0x5BBB90 (0x5BC5A0, 0x5BC940, 0x5BC9E0: hidden)  // NAME 1: neutral (D10)
+	virtual void Unknown_10() {}						// +0x10 0x5BBBB0 (0x5BC940: every frame)  // NAME 1: neutral (D10)
+	virtual bool Unknown_14();							// +0x14 0x5C1FE0 (0x5BCB30: can it be shown; emitted after ui_mfd.cpp's object)  // NAME 1: neutral (D10)
+	virtual int Unknown_18() { return(0); }				// +0x18 0x5BBBD0 (0x5BCB00)  // NAME 1: neutral (D10)
+	virtual int Unknown_1C() { return(0); }				// +0x1C 0x5BBBF0  // NAME 1: neutral (D10)
+	virtual int Unknown_20() { return(0); }				// +0x20 0x5BBC10  // NAME 1: neutral (D10)
+	virtual int Unknown_24() { return(0); }				// +0x24 0x5BBC30  // NAME 1: neutral (D10)
+	virtual int Unknown_28() { return(0); }				// +0x28 0x5BBC50  // NAME 1: neutral (D10)
+	virtual int Unknown_2C() { return(0); }				// +0x2C 0x5BBC70  // NAME 1: neutral (D10)
+
+	MFDInterface *Owner;									// +0x04  // NAME 2: what it holds
+};
+
+// The items 0x5BE570 and 0x5BEA00 add (their sizes 0xC / 0x44 and 0x58 / 0xC)
+#include "ui_mfdm.h"
 
 void Unknown_5BF4B0();									// 0x5BF4B0 (the constructor's last: ui_mfd_extended_context.cpp's; 'fa_harvesting.ini' loaded)
 void Unknown_5BF4D0();									// 0x5BF4D0 (the destructor's: the same file unloaded)

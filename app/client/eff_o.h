@@ -188,7 +188,7 @@ public:
 	virtual Vector3 Unknown_08(const Vector3 &position) { return(SourceTransform.Get_Translation()); }	// +0x08 0x6E9360 (inline: eff_o.obj emits it between the constructor and the deleting destructor)  // NAME 1 neutral [position 2]: the base's
 };
 
-void Unknown_6E6A90(EffectClass *effect);
+void Unknown_6E6A90(EffectClass *effect);	// NAME 1 [effect 2]: neutral (D10)
 INIClass *Unknown_6EA550();						// 0x6EA550: effect.ini, loaded on first use (sclient.cpp 0x74CA90; the factory inlines it)		// 0x6E6A90: the effect ended if it runs, and deleted (SpaceClientClass's Shutdown and Process_AI)
 EffectClass *Unknown_6EC950(INIClass *ini, const char *section, unsigned id, unsigned start_time, unsigned duration, unsigned cycle_time, ClientClass *client, float scale, const Vector3 &hsv);	// 0x6EC950: the factory's helper for eff_particlejet.cpp's effect (FAIL_IF '!robj' l.1695; not an emitter: the report, l.1708)  // NAME 1 neutral [ini 2, section 2, id 2, start_time 2, duration 2, cycle_time 2, client 2, scale 2, hsv 2]: a placeholder kept; the parameters are what the factory passes
 EffectClass *Unknown_6EA5E0(INIClass *ini, const char *section, unsigned id, unsigned start_time, unsigned duration, unsigned cycle_time, ClientClass *client, float scale, const Vector3 &hsv);	// 0x6EA5E0: the factory's helper for eff_robj.cpp's effect on a BaseAssetID model (FAIL_IF '!robj' l.1235)  // NAME 1 neutral [ini 2, section 2, id 2, start_time 2, duration 2, cycle_time 2, client 2, scale 2, hsv 2]: a placeholder kept; the parameters are what the factory passes
