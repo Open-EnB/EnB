@@ -352,7 +352,7 @@ AvatarSelectionInterface::AvatarSelectionInterface(UIViewClass *view, LayerClass
 	}
 	Unknown0FC = true;
 	Disable_Buttons();
-	CharacterView->EnvironmentMapManager->Unknown_760770(100001, true);
+	CharacterView->Peek_Environment_Map_Manager()->Unknown_760770(100001, true);
 	GadgetClass::Get_Signal_Map().connect((GadgetClass *)NULL, this, &AvatarSelectionInterface::On_Button_Flash);
 
 
@@ -573,22 +573,22 @@ void AvatarSelectionInterface::Update_Referral_Result()
 	if (ReferralPending && LoginTask->Referrer_Result) {
 		switch (LoginTask->Referrer_Result) {
 			case REFERRAL_ALREADY_REFERRED:
-				CharacterView->Unknown34->Unknown_588A70("OK", 0, "Sorry, you have already been referred by someone.  You cannot be referred more than once.", 0x140, 0, 0);
+				CharacterView->Get_Message_Box()->Unknown_588A70("OK", 0, "Sorry, you have already been referred by someone.  You cannot be referred more than once.", 0x140, 0, 0);
 				break;
 			case REFERRAL_NO_SUCH_ACCOUNT:
-				CharacterView->Unknown34->Unknown_588A70("OK", 0, "Sorry, that account does not exist.  Please check the name and try again.", 0x140, 0, 0);
+				CharacterView->Get_Message_Box()->Unknown_588A70("OK", 0, "Sorry, that account does not exist.  Please check the name and try again.", 0x140, 0, 0);
 				break;
 			case REFERRAL_SYSTEM_ERROR:
-				CharacterView->Unknown34->Unknown_588A70("OK", 0, "A system error occurred.  Please try again later.", 0x140, 0, 0);
+				CharacterView->Get_Message_Box()->Unknown_588A70("OK", 0, "A system error occurred.  Please try again later.", 0x140, 0, 0);
 				break;
 			case REFERRAL_EXPIRING:
-				CharacterView->Unknown34->Unknown_588A70("OK", 0, "Sorry, your account is about to expire.", 0x140, 0, 0);
+				CharacterView->Get_Message_Box()->Unknown_588A70("OK", 0, "Sorry, your account is about to expire.", 0x140, 0, 0);
 				break;
 			case REFERRAL_SELF:
-				CharacterView->Unknown34->Unknown_588A70("OK", 0, "Sorry, you cannot refer yourself.", 0x140, 0, 0);
+				CharacterView->Get_Message_Box()->Unknown_588A70("OK", 0, "Sorry, you cannot refer yourself.", 0x140, 0, 0);
 				break;
 			case REFERRAL_SUCCESS:
-				CharacterView->Unknown34->Unknown_588A70("OK", 0, "Your referral was registered successfully.  The person who referred you has received credit for your referral.", 0x140, 0, 0);
+				CharacterView->Get_Message_Box()->Unknown_588A70("OK", 0, "Your referral was registered successfully.  The person who referred you has received credit for your referral.", 0x140, 0, 0);
 				break;
 		}
 		if (!LoginTask->ReferralAvailable) {
@@ -686,9 +686,9 @@ void AvatarSelectionInterface::Update_Referral_Result()
 		}
 	}
 	if (Unknown097) {
-		int answer = CharacterView->Unknown34->Unknown_5890B0("YES_NO");
+		int answer = CharacterView->Get_Message_Box()->Unknown_5890B0("YES_NO");	// NAME 1: neutral (D10)
 		if (answer) {
-			CharacterView->Unknown34->Deactivate();
+			CharacterView->Get_Message_Box()->Deactivate();
 			Unknown0F9 = false;
 			Unknown097 = false;
 			if (answer == 1) {
@@ -704,10 +704,10 @@ void AvatarSelectionInterface::Update_Referral_Result()
 			}
 		}
 	}
-	if (CharacterView->Unknown34->Active && !Unknown0F9) {
+	if (CharacterView->Get_Message_Box()->Is_Active() && !Unknown0F9) {
 		Unknown0F9 = true;
 		Disable_Buttons();
-	} else if (!CharacterView->Unknown34->Active && Unknown0F9) {
+	} else if (!CharacterView->Get_Message_Box()->Is_Active() && Unknown0F9) {
 		Unknown0F9 = false;
 		if (!Unknown095 && !Unknown094) {
 			Enable_Buttons();
@@ -778,7 +778,7 @@ void AvatarSelectionInterface::Set_Slot_Text(int text, const char *string, bool 
 void AvatarSelectionInterface::Update_Avatars(bool active)
 {
 	CharacterInfoClass *chars = LoginTask->Characters;	// NAME 2 builder
-	AvatarDescriptionClass *descs = LoginTask->AvatarDescs;
+	AvatarDescriptionClass *descs = LoginTask->Get_Avatar_Descs();	// NAME 1: neutral (D10)
 	G_ASSERT(chars);
 	TheDX8MeshRenderer.Invalidate();
 	if (!active) {
@@ -826,7 +826,7 @@ void AvatarSelectionInterface::Update_Avatars(bool active)
 // 0x55E8E0
 void AvatarSelectionInterface::Update_Selection()
 {
-	AvatarDescriptionClass *descs = LoginTask->AvatarDescs;
+	AvatarDescriptionClass *descs = LoginTask->Get_Avatar_Descs();	// NAME 1: neutral (D10)
 	Enable_Buttons();
 	for (int i = 0; i < 5; i++) {
 		if (SlotUsed[i]) {

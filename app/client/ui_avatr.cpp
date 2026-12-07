@@ -652,11 +652,11 @@ void AvatarCreationInterface::Update_Render()
 	if (CharacterView->Unknown_67B2B0()) {
 		Unknown1C5 = false;
 	}
-	if (CharacterView->Unknown34->Active && !Unknown1C5) {
+	if (CharacterView->Get_Message_Box()->Is_Active() && !Unknown1C5) {
 		Unknown1C5 = true;
 		Show_Tab_Gadgets(0, false);
 		if (ShipPip) ShipPip->Enable(false);
-	} else if (!CharacterView->Unknown34->Active && Unknown1C5) {
+	} else if (!CharacterView->Get_Message_Box()->Is_Active() && Unknown1C5) {
 		Unknown1C5 = false;
 		Show_Tab_Gadgets(0, true);
 		if (ShipPip) ShipPip->Enable(true);
@@ -670,7 +670,7 @@ void AvatarCreationInterface::Update_Render()
 	Update_Color();
 	Rotate_Metal_Buttons();
 	ShipPip->Unknown_78();
-	((AvatarClass *)ShipPip->Unknown054.Peek())->Unknown_1C4();
+	((AvatarClass *)ShipPip->Peek_Model())->Unknown_1C4();
 }
 
 // The cases in the client's body order (jump table 0x555B20 by address: 4, 1, 2, 3, 0xF, 0x10, 0x3A, 5, 0xA, ...),
@@ -1044,39 +1044,39 @@ void AvatarCreationInterface::Select_Tab(int tab)
 // 0x556F80
 void AvatarCreationInterface::Update_Held_Buttons()
 { static const float turn = 2.0f; static const float pan = 0.75f; static const float zoom = 1.0f;
-	if (LeftStuckOn == Buttons[5] ? true : RightStuckOn == Buttons[5]) {
+	if (Buttons[5]->Is_Held()) {
 		ShipPip->Set_Turn_Speed_X(-turn);
-	} else if (LeftStuckOn == Buttons[6] ? true : RightStuckOn == Buttons[6]) {
+	} else if (Buttons[6]->Is_Held()) {
 		ShipPip->Set_Turn_Speed_X(turn);
 	} else {
 		ShipPip->TurnSpeedX = 0.0f;
 		ShipPip->TurnSpeedY = 0.0f;
 	}
-	if (LeftStuckOn == Buttons[13] ? true : RightStuckOn == Buttons[13]) {
+	if (Buttons[13]->Is_Held()) {
 		ShipPip->Set_Pan_Speed_X(-pan);
-	} else if (LeftStuckOn == Buttons[12] ? true : RightStuckOn == Buttons[12]) {
+	} else if (Buttons[12]->Is_Held()) {
 		ShipPip->Set_Pan_Speed_X(pan);
-	} else if (LeftStuckOn == Buttons[10] ? true : RightStuckOn == Buttons[10]) {
+	} else if (Buttons[10]->Is_Held()) {
 		ShipPip->Set_Pan_Speed_Y(-pan);
-	} else if (LeftStuckOn == Buttons[11] ? true : RightStuckOn == Buttons[11]) {
+	} else if (Buttons[11]->Is_Held()) {
 		ShipPip->Set_Pan_Speed_Y(pan);
 	} else {
 		ShipPip->PanSpeedX = 0.0f;
 		ShipPip->PanSpeedY = 0.0f;
 	}
-	if (LeftStuckOn == Buttons[7] ? true : RightStuckOn == Buttons[7]) {
+	if (Buttons[7]->Is_Held()) {
 		ShipPip->Set_Zoom_Speed(-zoom);
-	} else if (LeftStuckOn == Buttons[8] ? true : RightStuckOn == Buttons[8]) {
+	} else if (Buttons[8]->Is_Held()) {
 		ShipPip->Set_Zoom_Speed(zoom);
 	} else {
 		ShipPip->ZoomSpeed = 0.0f;
 	}
 	if (CurrentTab == TAB_HEAD) {
-		if (LeftStuckOn == Buttons[33] ? true : RightStuckOn == Buttons[33]) {
+		if (Buttons[33]->Is_Held()) {
 			Zoom_Tattoo(CYCLE_PREV);
 			return;
 		}
-		if (LeftStuckOn == Buttons[34] ? true : RightStuckOn == Buttons[34]) {
+		if (Buttons[34]->Is_Held()) {
 			Zoom_Tattoo(CYCLE_NEXT);
 		}
 	}
@@ -1089,11 +1089,11 @@ void AvatarCreationInterface::Update_Dialog_State()
 	if (CharacterView->Unknown_67B2B0()) {
 		Unknown1C5 = false;
 	}
-	if (CharacterView->Unknown34->Active && !Unknown1C5) {
+	if (CharacterView->Get_Message_Box()->Is_Active() && !Unknown1C5) {
 		Unknown1C5 = true;
 		Show_Tab_Gadgets(0, false);
 		if (ShipPip) ShipPip->Enable(false);
-	} else if (!CharacterView->Unknown34->Active && Unknown1C5) {
+	} else if (!CharacterView->Get_Message_Box()->Is_Active() && Unknown1C5) {
 		Unknown1C5 = false;
 		Show_Tab_Gadgets(0, true);
 		if (ShipPip) ShipPip->Enable(true);
@@ -1208,7 +1208,7 @@ void AvatarCreationInterface::Randomize_Body()
 // 0x558170
 void AvatarCreationInterface::Randomize_Head()
 {
-	int count = TattooChooser->MaxChoice;	// NAME 2 builder
+	int count = TattooChooser->Get_Unknown20();	// NAME 2 builder
 	int type = TheRandom(0, count);
 	CharacterView->Peek_Unknown194()->Set_Tattoo_Texture(type);
 	Update_Facial_Feature();
@@ -1331,7 +1331,7 @@ void AvatarCreationInterface::Cycle_Hair(int dir)
 		HairChooser->Unknown_585C90();
 	}
 	RefCountPtr<AvatarClass> desc = Create_Peek(CharacterView->Peek_Unknown194());	// NAME 2 builder
-	if (desc->Desc.Gender == 1 && HairChooser->Unknown18 == 0) {
+	if (desc->Desc.Gender == 1 && HairChooser->Get_Value() == 0) {
 		Cycle_Hair(dir);
 		return;
 	}
@@ -1488,7 +1488,7 @@ void AvatarCreationInterface::Update_Morph_Pull(int which)
 		pull = HeadPull;
 	}
 
-	if (pull->Gadget->Unknown64 != 0) {
+	if (pull->Gadget->Is_Left_Held()) {
 		pull->Unknown08 = true;
 	}
 	Unknown_671300Class *gadget = pull->Gadget;	// NAME 1 neutral
@@ -1585,7 +1585,7 @@ void AvatarCreationInterface::Move_Pull(int which, bool random, float dx, float 
 void AvatarCreationInterface::Update_Color()
 {
 
-	if (ColorPull->Gadget->Unknown64) {
+	if (ColorPull->Gadget->Is_Left_Held()) {
 		ColorPull->Unknown08 = true;
 	}
 	if ((ColorPull->Gadget->Unknown64 || ColorPull->Gadget->Unknown65) && ColorPull->Unknown08) {

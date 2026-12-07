@@ -556,7 +556,7 @@ void StarbaseAvatarCreationInterface::Update_Render()
 	Update_Color();
 	Rotate_Metal_Buttons();
 	ShipPip->Unknown_78();
-	((AvatarClass *)ShipPip->Unknown054.Peek())->Unknown_1C4();
+	((AvatarClass *)ShipPip->Peek_Model())->Unknown_1C4();
 	MeshInterfaceClass::Update_Render();
 }
 
@@ -872,14 +872,14 @@ void StarbaseAvatarCreationInterface::Update_Held_Buttons()
 void StarbaseAvatarCreationInterface::Update_Dialog_State()
 {
 	Update_Held_Buttons();
-	if (StarbaseView->Unknown34->Active) {
+	if (StarbaseView->Get_Unknown34()->Is_Active()) {
 		if (!GadgetsHidden) {
 			GadgetsHidden = true;
 			Show_All_Gadgets(false);
 			return;
 		}
 	}
-	if (!StarbaseView->Unknown34->Active && GadgetsHidden) {
+	if (!StarbaseView->Get_Unknown34()->Is_Active() && GadgetsHidden) {
 		GadgetsHidden = false;
 		Show_All_Gadgets(true);
 		Update_Buttons();
@@ -933,7 +933,7 @@ void StarbaseAvatarCreationInterface::Cycle_Hair(int dir) {
 			HairChooser->Unknown_585C90();
 		}
 		int gender = Avatar->Get_Desc()->Gender;
-		if (gender != 1 || HairChooser->Unknown18) {
+		if (gender != 1 || HairChooser->Get_Value()) {
 			break; } }
 	Avatar->Set_Hair(HairChooser->Get_Value(), true);
 	Avatar->Apply_Appearance_Colors(StarbaseView->Get_Client()->Peek_Environment_Map_Manager());
@@ -1040,14 +1040,14 @@ void StarbaseAvatarCreationInterface::Destroy_Choosers()
 	}
 }
 
-// The first +0x64 test through an inline layer: the second plain read is then another expression and VC6 does not
-// thread the first je past the client's re-test of +0x64 (B24, run 2026-11-27)
-static inline bool Left_Held(Unknown_671300Class *gadget) { return gadget->Unknown64; }	// NAME 2: +0x64, the left button held
+// The first +0x64 test goes through Unknown_671300Class::Is_Left_Held(), matching the client's inline
+// layer so VC6 does not thread the first je past the client's subsequent re-test of +0x64 (B24, run 2026-11-27)
+
 // 0x54F390
 void StarbaseAvatarCreationInterface::Update_Head_Pull(int arg)
 {
 	UIAvatrPullClass *pull = HeadPull;
-	if (Left_Held(pull->Gadget)) {
+	if (pull->Gadget->Is_Left_Held()) {
 		pull->Unknown08 = true;
 	}
 	if ((pull->Gadget->Unknown64 || pull->Gadget->Unknown65) && pull->Unknown08) {
@@ -1131,7 +1131,7 @@ void StarbaseAvatarCreationInterface::Move_Head_Pull(int unused, bool random, fl
 // 0x54FAA0
 void StarbaseAvatarCreationInterface::Update_Color()
 {
-	if (ColorPull->Gadget->Unknown64) {
+	if (ColorPull->Gadget->Is_Left_Held()) {
 		ColorPull->Unknown08 = true;
 	}
 	if ((ColorPull->Gadget->Unknown64 || ColorPull->Gadget->Unknown65) && ColorPull->Unknown08) {
@@ -1402,7 +1402,7 @@ void StarbaseAvatarCreationInterface::Set_Metal(int value)
 		case 5: Avatar->Set_Part_Metal(3, value); break;
 		case 6: Avatar->Set_Part_Metal(4, value); break;
 	}
-	Avatar->Apply_Appearance_Colors(StarbaseView->Get_Client()->EnvironmentMapManager);
+	Avatar->Apply_Appearance_Colors(StarbaseView->Get_Client()->Peek_Environment_Map_Manager());
 	Update_Recustomization_Cost();
 }
 

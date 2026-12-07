@@ -10,8 +10,8 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 5 | the client names it (a string, RTTI, an assert, `__FILE__`, the thunk order) | 3939 | 652 |
 | 4 | unused | 0 | 0 |
 | 3 | two models agree, and the name follows the conventions | 6089 | 0 |
-| 2 | one namer's description of what it is or does | 11419 | 3064 |
-| 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 16337 | 4438 |
+| 2 | one namer's description of what it is or does | 11419 | 3063 |
+| 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 16333 | 4441 |
 
 ## For review (score 3 and below)
 
@@ -7093,7 +7093,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_7C` | `app/client/ui_avatar_cust.cpp:519` | untagged neutral name |
 | 1 | `Unknown_84` | `app/client/ui_avatar_cust.cpp:528` | untagged neutral name |
 | 1 | `Unknown_78` | `app/client/ui_avatar_cust.cpp:558` | untagged neutral name |
-| 1 | `Unknown054` | `app/client/ui_avatar_cust.cpp:559` | untagged neutral name |
 | 1 | `Unknown_1C4` | `app/client/ui_avatar_cust.cpp:559` | untagged neutral name |
 | 1 | `Unknown_69F440` | `app/client/ui_avatar_cust.cpp:594` | untagged neutral name |
 | 1 | `Unknown_8C` | `app/client/ui_avatar_cust.cpp:598` | untagged neutral name |
@@ -7104,8 +7103,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_671300Class` | `app/client/ui_avatar_cust.cpp:702` | untagged neutral name |
 | 1 | `Unknown2C_0A` | `app/client/ui_avatar_cust.cpp:703` | untagged neutral name |
 | 1 | `Unknown_5859A0` | `app/client/ui_avatar_cust.cpp:704` | untagged neutral name |
-| 1 | `Unknown34` | `app/client/ui_avatar_cust.cpp:875` | untagged neutral name |
-| 1 | `Unknown18` | `app/client/ui_avatar_cust.cpp:936` | untagged neutral name |
+| 1 | `Get_Unknown34` | `app/client/ui_avatar_cust.cpp:875` | untagged neutral name |
 | 1 | `Unknown_74C530` | `app/client/ui_avatar_cust.cpp:964` | untagged neutral name |
 | 1 | `Unknown_74C3B0` | `app/client/ui_avatar_cust.cpp:965` | untagged neutral name |
 | 1 | `Unknown_6435E0` | `app/client/ui_avatar_cust.cpp:968` | untagged neutral name |
@@ -7115,7 +7113,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown65` | `app/client/ui_avatar_cust.cpp:1053` | untagged neutral name |
 | 1 | `Unknown_42ECF0` | `app/client/ui_avatar_cust.cpp:1059` | untagged neutral name |
 | 1 | `Unknown_496C00` | `app/client/ui_avatar_cust.cpp:1177` | untagged neutral name |
-| 1 | `Get_Unknown34` | `app/client/ui_avatar_cust.cpp:2266` | untagged neutral name |
 | 1 | `Unknown_588A70` | `app/client/ui_avatar_cust.cpp:2266` | untagged neutral name |
 | 1 | `Unknown_5890B0` | `app/client/ui_avatar_cust.cpp:2280` | untagged neutral name |
 | 1 | `Unknown_8493F0` | `app/client/ui_avatar_cust.cpp:2320` | untagged neutral name |
@@ -7197,9 +7194,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_80C180` | `app/client/ui_avatr.cpp:636` | untagged neutral name |
 | 1 | `Unknown_67A9B0` | `app/client/ui_avatr.cpp:641` | untagged neutral name |
 | 1 | `Unknown_67B2B0` | `app/client/ui_avatr.cpp:652` | untagged neutral name |
-| 1 | `Unknown34` | `app/client/ui_avatr.cpp:655` | untagged neutral name |
 | 1 | `Unknown_78` | `app/client/ui_avatr.cpp:672` | untagged neutral name |
-| 1 | `Unknown054` | `app/client/ui_avatr.cpp:673` | untagged neutral name |
 | 1 | `Unknown_1C4` | `app/client/ui_avatr.cpp:673` | untagged neutral name |
 | 1 | `Unknown_67A3F0` | `app/client/ui_avatr.cpp:727` | untagged neutral name |
 | 1 | `Set_Unknown1CD` | `app/client/ui_avatr.cpp:729` | untagged neutral name |
@@ -7218,7 +7213,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_67C270` | `app/client/ui_avatr.cpp:1237` | untagged neutral name |
 | 1 | `Unknown_67C310` | `app/client/ui_avatr.cpp:1239` | untagged neutral name |
 | 1 | `Unknown_67C380` | `app/client/ui_avatr.cpp:1241` | untagged neutral name |
-| 1 | `Unknown18` | `app/client/ui_avatr.cpp:1334` | untagged neutral name |
 | 1 | `UIAvatrUnknown2ECStruct` | `app/client/ui_avatr.cpp:1402` | untagged neutral name |
 | 1 | `Unknown_585D10` | `app/client/ui_avatr.cpp:1404` | untagged neutral name |
 | 1 | `Unknown08` | `app/client/ui_avatr.cpp:1492` | untagged neutral name |
@@ -7278,18 +7272,20 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_5C` | `app/client/ui_avsel.cpp:487` | untagged neutral name |
 | 1 | `Unknown1CC` | `app/client/ui_avsel.cpp:492` | untagged neutral name |
 | 1 | `Unknown_67B270` | `app/client/ui_avsel.cpp:525` | untagged neutral name |
-| 1 | `Unknown34` | `app/client/ui_avsel.cpp:576` | untagged neutral name |
 | 1 | `Unknown_1C4` | `app/client/ui_avsel.cpp:606` | untagged neutral name |
 | 1 | `Unknown_67AEA0` | `app/client/ui_avsel.cpp:609` | untagged neutral name |
 | 1 | `Unknown_67ADD0` | `app/client/ui_avsel.cpp:619` | untagged neutral name |
 | 1 | `Unknown_67AE60` | `app/client/ui_avsel.cpp:631` | untagged neutral name |
 | 1 | `Unknown001D` | `app/client/ui_avsel.cpp:648` | untagged neutral name |
 | 1 | `Unknown_67B2B0` | `app/client/ui_avsel.cpp:682` | untagged neutral name |
+| 1 | `answer` | `app/client/ui_avsel.cpp:689` | neutral (D10) |
 | 1 | `Unknown_5890B0` | `app/client/ui_avsel.cpp:689` | untagged neutral name |
 | 1 | `Unknown_42ECF0` | `app/client/ui_avsel.cpp:731` | untagged neutral name |
 | 1 | `Unknown_496490` | `app/client/ui_avsel.cpp:740` | untagged neutral name |
 | 1 | `Unknown_496110` | `app/client/ui_avsel.cpp:745` | untagged neutral name |
+| 1 | `descs` | `app/client/ui_avsel.cpp:781` | neutral (D10) |
 | 1 | `Unknown2C_0A` | `app/client/ui_avsel.cpp:810` | untagged neutral name |
+| 1 | `descs` | `app/client/ui_avsel.cpp:829` | neutral (D10) |
 | 1 | `Unknown_6D0A70` | `app/client/ui_avsel.cpp:1070` | untagged neutral name |
 | 1 | `Unknown58` | `app/client/ui_avsel.cpp:1092` | untagged neutral name |
 | 1 | `Unknown54` | `app/client/ui_avsel.cpp:1096` | untagged neutral name |
@@ -12237,12 +12233,12 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `layer` | `app/client/unknown_671300.h:24` | neutral: parameter of bar_model |
 | 1 | `robj` | `app/client/unknown_671300.h:25` | neutral: parameter of bar_model |
 | 1 | `Unknown_A8` | `app/client/unknown_671300.h:29` | untagged neutral name |
-| 1 | `on` | `app/client/unknown_671300.h:32` | neutral: parameter of speed |
-| 1 | `Unknown_671740` | `app/client/unknown_671300.h:32` | untagged neutral name |
-| 1 | `Unknown64` | `app/client/unknown_671300.h:34` | untagged neutral name |
-| 1 | `Unknown65` | `app/client/unknown_671300.h:35` | untagged neutral name |
-| 1 | `Unknown70` | `app/client/unknown_671300.h:39` | untagged neutral name |
-| 1 | `Unknown78` | `app/client/unknown_671300.h:41` | untagged neutral name |
+| 1 | `Unknown64` | `app/client/unknown_671300.h:31` | untagged neutral name |
+| 1 | `on` | `app/client/unknown_671300.h:33` | neutral: parameter of speed |
+| 1 | `Unknown_671740` | `app/client/unknown_671300.h:33` | untagged neutral name |
+| 1 | `Unknown65` | `app/client/unknown_671300.h:36` | untagged neutral name |
+| 1 | `Unknown70` | `app/client/unknown_671300.h:40` | untagged neutral name |
+| 1 | `Unknown78` | `app/client/unknown_671300.h:42` | untagged neutral name |
 | 1 | `Unknown67D430EntryStruct` | `app/client/unknown_67d430.cpp:12` | untagged neutral name |
 | 1 | `Unknown_67D780` | `app/client/unknown_67d430.cpp:51` | untagged neutral name |
 | 1 | `Unknown_67D980` | `app/client/unknown_67d430.cpp:60` | untagged neutral name |
@@ -20579,7 +20575,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `avatar` | `app/client/ui_avatar_cust.cpp:824` | builder |
 | 2 | `starbase` | `app/client/ui_avatar_cust.cpp:966` | builder: what it holds |
 | 2 | `model` | `app/client/ui_avatar_cust.cpp:996` | builder: the render object it peeks |
-| 2 | `Left_Held` | `app/client/ui_avatar_cust.cpp:1045` | +0x64, the left button held |
 | 2 | `model` | `app/client/ui_avatar_cust.cpp:1066` | builder: the render object it peeks |
 | 2 | `bone` | `app/client/ui_avatar_cust.cpp:1067` | builder: the pull's bone in the model |
 | 2 | `tm` | `app/client/ui_avatar_cust.cpp:1069` | builder: the pull's transform |
@@ -22625,6 +22620,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `mask` | `app/client/unknown_671300.h:27` | builder: parameter of Action |
 | 2 | `x` | `app/client/unknown_671300.h:27` | builder: parameter of Action |
 | 2 | `y` | `app/client/unknown_671300.h:27` | builder: parameter of Action |
+| 2 | `Is_Left_Held` | `app/client/unknown_671300.h:31` | builder |
 | 2 | `Type` | `app/client/unknown_67d430.h:21` | 0x67DB40 switches on it |
 | 2 | `Text` | `app/client/unknown_67d430.h:22` | 0x67D780's second argument |
 | 2 | `capacity` | `app/client/unknown_67d430.h:28` | builder: parameter of ChatHistoryManager |
@@ -31838,13 +31834,13 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 3 | `Set_Alpha` | `app/client/unknown_671300.h:28` | agree qwen+sonnet; was Unknown_A4: what 0x6716B0 does with it |
 | 3 | `speed` | `app/client/unknown_671300.h:28` | agree: parameter of Set_Alpha |
 | 3 | `On_Frame_Update` | `app/client/unknown_671300.h:30` | agree qwen+sonnet; was Unknown_AC |
-| 3 | `Clear_Button_Flags` | `app/client/unknown_671300.h:31` | agree qwen+sonnet; was Unknown_671630 |
-| 3 | `speed` | `app/client/unknown_671300.h:32` | agree qwen+sonnet: neutral |
-| 3 | `MiddleButtonHeld` | `app/client/unknown_671300.h:36` | agree qwen+sonnet; was Unknown66 |
-| 3 | `UVController` | `app/client/unknown_671300.h:37` | agree qwen+sonnet; was Unknown68 |
-| 3 | `ScrollTime` | `app/client/unknown_671300.h:38` | agree qwen+sonnet; was Unknown6C |
-| 3 | `IsScrolling` | `app/client/unknown_671300.h:40` | agree qwen+sonnet; was Unknown74 |
-| 3 | `ScrollV` | `app/client/unknown_671300.h:42` | agree qwen+sonnet; was Unknown7C |
+| 3 | `Clear_Button_Flags` | `app/client/unknown_671300.h:32` | agree qwen+sonnet; was Unknown_671630 |
+| 3 | `speed` | `app/client/unknown_671300.h:33` | agree qwen+sonnet: neutral |
+| 3 | `MiddleButtonHeld` | `app/client/unknown_671300.h:37` | agree qwen+sonnet; was Unknown66 |
+| 3 | `UVController` | `app/client/unknown_671300.h:38` | agree qwen+sonnet; was Unknown68 |
+| 3 | `ScrollTime` | `app/client/unknown_671300.h:39` | agree qwen+sonnet; was Unknown6C |
+| 3 | `IsScrolling` | `app/client/unknown_671300.h:41` | agree qwen+sonnet; was Unknown74 |
+| 3 | `ScrollV` | `app/client/unknown_671300.h:43` | agree qwen+sonnet; was Unknown7C |
 | 3 | `Get_Type` | `app/client/unknown_67d430.h:20` | agree qwen+sonnet: reads Type |
 | 3 | `Set_Level` | `app/client/unknown_67d430.h:31` | agree qwen+sonnet; was Unknown_67D660: neutral (D10): each type's colour from the level count |
 | 3 | `Level` | `app/client/unknown_67d430.h:37` | agree qwen+sonnet: 0x67D660's argument |
