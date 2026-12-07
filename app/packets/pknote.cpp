@@ -20,6 +20,10 @@ NotePacketClass::NotePacketClass(PacketClass *raw) :  // NAME 5 thunk A [raw 2]:
 	raw->Get_Data(&Unknown18);
 }
 
+NotePacketClass::~NotePacketClass()
+{
+}
+
 PacketClass *NotePacketClass::Encode()
 {
 	PacketClass *raw = new PacketClass(108, Get_Data_Size());

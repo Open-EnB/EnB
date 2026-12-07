@@ -24,6 +24,7 @@ class GameEditorRequestPlanetUnitTypesPacketClass : public VirtualPacketClass  /
 public:
 	GameEditorRequestPlanetUnitTypesPacketClass();	// 0x860D30	// NAME 3 agree qwen+sonnet
 	GameEditorRequestPlanetUnitTypesPacketClass(PacketClass *raw);	// 0x860DA0
+	virtual ~GameEditorRequestPlanetUnitTypesPacketClass();	// NAME 3 agree qwen+sonnet
 	virtual PacketClass *Encode();	// +0x04 0x860E00  // NAME 5: thunk order confirmed, binary.md 5.11
 	virtual bool Process_Packet(void *client);	// +0x08 0x8682E0 (clientstub.cpp)
 	virtual int Get_Data_Size();	// +0x0C 0x860E90

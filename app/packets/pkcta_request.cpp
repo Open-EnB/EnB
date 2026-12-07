@@ -49,6 +49,10 @@ CTAResponsePacketClass::CTAResponsePacketClass(PacketClass *raw) : AvatarID(-1),
 	raw->Get_Data(&Success, sizeof(Success));
 }
 
+CTAResponsePacketClass::~CTAResponsePacketClass()
+{
+}
+
 PacketClass *CTAResponsePacketClass::Encode()
 {
 	PacketClass *raw = new PacketClass(189, Get_Data_Size());

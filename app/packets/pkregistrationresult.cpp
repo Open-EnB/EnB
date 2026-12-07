@@ -19,6 +19,10 @@ RegistrationResultPacketClass::RegistrationResultPacketClass(PacketClass *raw)
 	Unknown0C = value;
 }
 
+RegistrationResultPacketClass::~RegistrationResultPacketClass()
+{
+}
+
 PacketClass *RegistrationResultPacketClass::Encode()
 {
 	PacketClass *raw = new PacketClass(77, Get_Data_Size());

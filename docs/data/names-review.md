@@ -7,10 +7,10 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 
 | Score | Meaning | Names | Of them in the old form |
 |---|---|---|---|
-| 5 | the client names it (a string, RTTI, an assert, `__FILE__`, the thunk order) | 3975 | 653 |
+| 5 | the client names it (a string, RTTI, an assert, `__FILE__`, the thunk order) | 3982 | 653 |
 | 4 | unused | 0 | 0 |
-| 3 | two models agree, and the name follows the conventions | 6098 | 0 |
-| 2 | one namer's description of what it is or does | 11522 | 3080 |
+| 3 | two models agree, and the name follows the conventions | 6102 | 0 |
+| 2 | one namer's description of what it is or does | 11523 | 3081 |
 | 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 16344 | 4469 |
 
 ## For review (score 3 and below)
@@ -8456,14 +8456,14 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_81CB90` | `app/client/ui_guild.cpp:234` | untagged neutral name |
 | 1 | `GuildInterface::Change_View` | `app/client/ui_guild.cpp:328` | neutral |
 | 1 | `Unknown_66FD80` | `app/client/ui_guild.cpp:359` | untagged neutral name |
-| 1 | `for` | `app/client/ui_guild.cpp:427` | neutral: loop index |
-| 1 | `Unknown_42ECF0` | `app/client/ui_guild.cpp:456` | untagged neutral name |
-| 1 | `GuildInterface::Unknown_81B610` | `app/client/ui_guild.cpp:479` | neutral |
-| 1 | `Set_Unknown14` | `app/client/ui_guild.cpp:513` | untagged neutral name |
-| 1 | `Unknown_81C380` | `app/client/ui_guild.cpp:584` | untagged neutral name |
-| 1 | `Unknown_64A220` | `app/client/ui_guild.cpp:639` | untagged neutral name |
-| 1 | `Unknown_64A240` | `app/client/ui_guild.cpp:643` | untagged neutral name |
-| 1 | `Unknown_81D500` | `app/client/ui_guild.cpp:691` | untagged neutral name |
+| 1 | `for` | `app/client/ui_guild.cpp:431` | neutral: loop index |
+| 1 | `Unknown_42ECF0` | `app/client/ui_guild.cpp:460` | untagged neutral name |
+| 1 | `GuildInterface::Unknown_81B610` | `app/client/ui_guild.cpp:483` | neutral |
+| 1 | `Set_Unknown14` | `app/client/ui_guild.cpp:517` | untagged neutral name |
+| 1 | `Unknown_81C380` | `app/client/ui_guild.cpp:588` | untagged neutral name |
+| 1 | `Unknown_64A220` | `app/client/ui_guild.cpp:643` | untagged neutral name |
+| 1 | `Unknown_64A240` | `app/client/ui_guild.cpp:647` | untagged neutral name |
+| 1 | `Unknown_81D500` | `app/client/ui_guild.cpp:695` | untagged neutral name |
 | 1 | `ui_guild.h` | `app/client/ui_guild.h:5` | provisional header name for ui_guild.cpp |
 | 1 | `view` | `app/client/ui_guild.h:33` | neutral: parameter of Change_View |
 | 1 | `arg` | `app/client/ui_guild.h:33` | neutral: parameter of Change_View |
@@ -14151,12 +14151,12 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `unknown10` | `app/packets/pkdeletecharacter.h:25` | untagged neutral name |
 | 1 | `unknown18` | `app/packets/pkdeletecharacter.h:25` | untagged neutral name |
 | 1 | `unknown60` | `app/packets/pkdeletecharacter.h:25` | untagged neutral name |
-| 1 | `Unknown0C` | `app/packets/pkdeletecharacter.h:32` | untagged neutral name |
-| 1 | `Unknown10` | `app/packets/pkdeletecharacter.h:33` | untagged neutral name |
-| 1 | `Unknown18` | `app/packets/pkdeletecharacter.h:34` | untagged neutral name |
-| 1 | `Unknown1C` | `app/packets/pkdeletecharacter.h:35` | untagged neutral name |
-| 1 | `Unknown5D` | `app/packets/pkdeletecharacter.h:36` | untagged neutral name |
-| 1 | `Unknown60` | `app/packets/pkdeletecharacter.h:37` | untagged neutral name |
+| 1 | `Unknown0C` | `app/packets/pkdeletecharacter.h:33` | untagged neutral name |
+| 1 | `Unknown10` | `app/packets/pkdeletecharacter.h:34` | untagged neutral name |
+| 1 | `Unknown18` | `app/packets/pkdeletecharacter.h:35` | untagged neutral name |
+| 1 | `Unknown1C` | `app/packets/pkdeletecharacter.h:36` | untagged neutral name |
+| 1 | `Unknown5D` | `app/packets/pkdeletecharacter.h:37` | untagged neutral name |
+| 1 | `Unknown60` | `app/packets/pkdeletecharacter.h:38` | untagged neutral name |
 | 1 | `pkdialog` | `app/packets/pkdialog.h:15` | provisional, pk + its class's name |
 | 1 | `Unknown_DirLockStruct` | `app/packets/pkdirlock.cpp:6` | untagged neutral name |
 | 1 | `Unknown0C` | `app/packets/pkdirlock.cpp:6` | untagged neutral name |
@@ -14487,12 +14487,12 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `unknown10` | `app/packets/pkguildranknamesrequestclient.h:132` | untagged neutral name |
 | 1 | `unknown14` | `app/packets/pkguildranknamesrequestclient.h:132` | untagged neutral name |
 | 1 | `unknown18` | `app/packets/pkguildranknamesrequestclient.h:132` | untagged neutral name |
-| 1 | `Unknown0C` | `app/packets/pkguildranknamesrequestclient.h:139` | untagged neutral name |
-| 1 | `Unknown10` | `app/packets/pkguildranknamesrequestclient.h:140` | untagged neutral name |
-| 1 | `Unknown14` | `app/packets/pkguildranknamesrequestclient.h:141` | untagged neutral name |
-| 1 | `Unknown18` | `app/packets/pkguildranknamesrequestclient.h:142` | untagged neutral name |
-| 1 | `old_guild_name` | `app/packets/pkguildranknamesrequestclient.h:188` | its fields |
-| 1 | `new_guild_name` | `app/packets/pkguildranknamesrequestclient.h:188` | its fields |
+| 1 | `Unknown0C` | `app/packets/pkguildranknamesrequestclient.h:140` | untagged neutral name |
+| 1 | `Unknown10` | `app/packets/pkguildranknamesrequestclient.h:141` | untagged neutral name |
+| 1 | `Unknown14` | `app/packets/pkguildranknamesrequestclient.h:142` | untagged neutral name |
+| 1 | `Unknown18` | `app/packets/pkguildranknamesrequestclient.h:143` | untagged neutral name |
+| 1 | `old_guild_name` | `app/packets/pkguildranknamesrequestclient.h:189` | its fields |
+| 1 | `new_guild_name` | `app/packets/pkguildranknamesrequestclient.h:189` | its fields |
 | 1 | `pkhullupgrade` | `app/packets/pkhullupgrade.h:16` | provisional, pk + its first named class's name |
 | 1 | `unknown0C` | `app/packets/pkincapacitancerequest.cpp:91` | untagged neutral name |
 | 1 | `unknown128` | `app/packets/pkincapacitancerequest.cpp:91` | untagged neutral name |
@@ -14648,10 +14648,10 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `pknote` | `app/packets/pknote.h:15` | provisional, pk + its Print text 'Note:' |
 | 1 | `unknown10` | `app/packets/pknote.h:24` | neutral: parameter of NotePacketClass |
 | 1 | `unknown18` | `app/packets/pknote.h:24` | neutral: parameter of NotePacketClass |
-| 1 | `Unknown10` | `app/packets/pknote.h:31` | untagged neutral name |
-| 1 | `Unknown18` | `app/packets/pknote.h:32` | untagged neutral name |
-| 1 | `Unknown20` | `app/packets/pknote.h:33` | untagged neutral name |
-| 1 | `Unknown24` | `app/packets/pknote.h:34` | untagged neutral name |
+| 1 | `Unknown10` | `app/packets/pknote.h:32` | untagged neutral name |
+| 1 | `Unknown18` | `app/packets/pknote.h:33` | untagged neutral name |
+| 1 | `Unknown20` | `app/packets/pknote.h:34` | untagged neutral name |
+| 1 | `Unknown24` | `app/packets/pknote.h:35` | untagged neutral name |
 | 1 | `Unknown00` | `app/packets/pknotelist.cpp:14` | untagged neutral name |
 | 1 | `Unknown04` | `app/packets/pknotelist.cpp:15` | untagged neutral name |
 | 1 | `Unknown08` | `app/packets/pknotelist.cpp:16` | untagged neutral name |
@@ -14738,9 +14738,9 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `unknown0c` | `app/packets/pkregistrationresult.h:24` | untagged neutral name |
 | 1 | `unknown10` | `app/packets/pkregistrationresult.h:24` | untagged neutral name |
 | 1 | `unknown58` | `app/packets/pkregistrationresult.h:24` | untagged neutral name |
-| 1 | `Unknown0C` | `app/packets/pkregistrationresult.h:31` | untagged neutral name |
-| 1 | `Unknown10` | `app/packets/pkregistrationresult.h:32` | untagged neutral name |
-| 1 | `Unknown58` | `app/packets/pkregistrationresult.h:33` | untagged neutral name |
+| 1 | `Unknown0C` | `app/packets/pkregistrationresult.h:32` | untagged neutral name |
+| 1 | `Unknown10` | `app/packets/pkregistrationresult.h:33` | untagged neutral name |
+| 1 | `Unknown58` | `app/packets/pkregistrationresult.h:34` | untagged neutral name |
 | 1 | `pkremove` | `app/packets/pkremove.h:16` | provisional, pk + its first named class's name |
 | 1 | `unknown10` | `app/packets/pkrequesttarget.cpp:62` | untagged neutral name |
 | 1 | `Unknown10` | `app/packets/pkrequesttarget.cpp:62` | untagged neutral name |
@@ -14799,7 +14799,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `pktalktreeaction` | `app/packets/pktalktreeaction.h:16` | provisional, pk + its first named class's name |
 | 1 | `unknown00` | `app/packets/pktalktreeaction.h:26` | untagged neutral name |
 | 1 | `Unknown00` | `app/packets/pktalktreeaction.h:28` | neutral (D10) |
-| 1 | `Unknown11` | `app/packets/pktalktreeaction.h:80` | untagged neutral name |
+| 1 | `Unknown11` | `app/packets/pktalktreeaction.h:81` | untagged neutral name |
 | 1 | `Unknown1388Struct` | `app/packets/pktask.cpp:10` | untagged neutral name |
 | 1 | `Unknown00` | `app/packets/pktask.cpp:11` | untagged neutral name |
 | 1 | `Unknown04` | `app/packets/pktask.cpp:12` | untagged neutral name |
@@ -21372,15 +21372,15 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `Activate` | `app/client/ui_groupopt.h:22` | d24: override of the NAME 5 virtual |
 | 2 | `Process_Input` | `app/client/ui_groupopt.h:25` | d24: override of the NAME 5 virtual |
 | 2 | `Name` | `app/client/ui_guild.cpp:33` | its style's |
-| 2 | `found` | `app/client/ui_guild.cpp:426` | builder |
-| 2 | `rank` | `app/client/ui_guild.cpp:541` | builder |
-| 2 | `own` | `app/client/ui_guild.cpp:542` | builder: the player's own guild rank |
-| 2 | `GuildInterface::Set_Rank_Rights` | `app/client/ui_guild.cpp:598` | builder |
-| 2 | `unknown1` | `app/client/ui_guild.cpp:598` | builder: parameter of GuildInterface::Set_Rank_Rights |
-| 2 | `unknown2` | `app/client/ui_guild.cpp:598` | builder: parameter of GuildInterface::Set_Rank_Rights |
-| 2 | `unknown3` | `app/client/ui_guild.cpp:598` | builder: parameter of GuildInterface::Set_Rank_Rights |
-| 2 | `entry` | `app/client/ui_guild.cpp:632` | builder |
-| 2 | `GuildInterface::Parse_Member_Line` | `app/client/ui_guild.cpp:681` | builder |
+| 2 | `found` | `app/client/ui_guild.cpp:430` | builder |
+| 2 | `rank` | `app/client/ui_guild.cpp:545` | builder |
+| 2 | `own` | `app/client/ui_guild.cpp:546` | builder: the player's own guild rank |
+| 2 | `GuildInterface::Set_Rank_Rights` | `app/client/ui_guild.cpp:602` | builder |
+| 2 | `unknown1` | `app/client/ui_guild.cpp:602` | builder: parameter of GuildInterface::Set_Rank_Rights |
+| 2 | `unknown2` | `app/client/ui_guild.cpp:602` | builder: parameter of GuildInterface::Set_Rank_Rights |
+| 2 | `unknown3` | `app/client/ui_guild.cpp:602` | builder: parameter of GuildInterface::Set_Rank_Rights |
+| 2 | `entry` | `app/client/ui_guild.cpp:636` | builder |
+| 2 | `GuildInterface::Parse_Member_Line` | `app/client/ui_guild.cpp:685` | builder |
 | 2 | `Activate` | `app/client/ui_guild.h:29` | d24: override of the NAME 5 virtual |
 | 2 | `Process_Input` | `app/client/ui_guild.h:32` | d24: InterfaceMemberClass's / override of the NAME 5 virtual |
 | 2 | `count` | `app/client/ui_guild.h:34` | builder: parameter of shown |
@@ -23906,37 +23906,37 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `Data` | `app/packets/gameedit/pkgeobj.h:145` | builder: the client's assert 'Data' |
 | 2 | `Size` | `app/packets/gameedit/pkgeobj.h:146` | what it holds |
 | 2 | `Owned` | `app/packets/gameedit/pkgeobj.h:147` | what it means, as MessageStringPacketClass's |
-| 2 | `buffer` | `app/packets/gameedit/pkgeplan.cpp:27` | builder: parameter of GameEditorRequestPlanetUnitTypesPacketClass::Get_Debug_String |
+| 2 | `buffer` | `app/packets/gameedit/pkgeplan.cpp:29` | builder: parameter of GameEditorRequestPlanetUnitTypesPacketClass::Get_Debug_String |
 | 2 | `buffer` | `app/packets/gameedit/pkgeplan.cpp:96` | builder: parameter of GameEditorPlanetUnitTypesPacketClass::Get_Debug_String |
 | 2 | `buffer` | `app/packets/gameedit/pkgeplan.cpp:132` | builder: parameter of GameEditorRequestPlanetUnitDetailsPacketClass::Get_Debug_String |
 | 2 | `buffer` | `app/packets/gameedit/pkgeplan.cpp:209` | builder: parameter of GameEditorPlanetUnitDetailsPacketClass::Get_Debug_String |
 | 2 | `pkgeplan.h` | `app/packets/gameedit/pkgeplan.h:16` | d24: the header of the client's gameedit\pkgeplan.cpp |
-| 2 | `buffer` | `app/packets/gameedit/pkgeplan.h:30` | builder: parameter of Get_Debug_String |
-| 2 | `len` | `app/packets/gameedit/pkgeplan.h:30` | builder: parameter of Get_Debug_String |
-| 2 | `buffer` | `app/packets/gameedit/pkgeplan.h:43` | builder: parameter of Get_Debug_String |
-| 2 | `len` | `app/packets/gameedit/pkgeplan.h:43` | builder: parameter of Get_Debug_String |
-| 2 | `Data` | `app/packets/gameedit/pkgeplan.h:45` | builder: the client's assert 'Data' and Print text 'Types=' |
-| 2 | `Size` | `app/packets/gameedit/pkgeplan.h:46` | what it holds |
-| 2 | `Owned` | `app/packets/gameedit/pkgeplan.h:47` | what it means, as MessageStringPacketClass's |
-| 2 | `buffer` | `app/packets/gameedit/pkgeplan.h:60` | builder: parameter of Get_Debug_String |
-| 2 | `len` | `app/packets/gameedit/pkgeplan.h:60` | builder: parameter of Get_Debug_String |
-| 2 | `buffer` | `app/packets/gameedit/pkgeplan.h:75` | builder: parameter of Get_Debug_String |
-| 2 | `len` | `app/packets/gameedit/pkgeplan.h:75` | builder: parameter of Get_Debug_String |
-| 2 | `Data` | `app/packets/gameedit/pkgeplan.h:77` | builder: the client's assert 'Data' and Print text 'Details=' |
-| 2 | `Size` | `app/packets/gameedit/pkgeplan.h:78` | what it holds |
-| 2 | `Owned` | `app/packets/gameedit/pkgeplan.h:79` | what it means, as MessageStringPacketClass's |
+| 2 | `buffer` | `app/packets/gameedit/pkgeplan.h:31` | builder: parameter of Get_Debug_String |
+| 2 | `len` | `app/packets/gameedit/pkgeplan.h:31` | builder: parameter of Get_Debug_String |
+| 2 | `buffer` | `app/packets/gameedit/pkgeplan.h:44` | builder: parameter of Get_Debug_String |
+| 2 | `len` | `app/packets/gameedit/pkgeplan.h:44` | builder: parameter of Get_Debug_String |
+| 2 | `Data` | `app/packets/gameedit/pkgeplan.h:46` | builder: the client's assert 'Data' and Print text 'Types=' |
+| 2 | `Size` | `app/packets/gameedit/pkgeplan.h:47` | what it holds |
+| 2 | `Owned` | `app/packets/gameedit/pkgeplan.h:48` | what it means, as MessageStringPacketClass's |
+| 2 | `buffer` | `app/packets/gameedit/pkgeplan.h:61` | builder: parameter of Get_Debug_String |
+| 2 | `len` | `app/packets/gameedit/pkgeplan.h:61` | builder: parameter of Get_Debug_String |
+| 2 | `buffer` | `app/packets/gameedit/pkgeplan.h:76` | builder: parameter of Get_Debug_String |
+| 2 | `len` | `app/packets/gameedit/pkgeplan.h:76` | builder: parameter of Get_Debug_String |
+| 2 | `Data` | `app/packets/gameedit/pkgeplan.h:78` | builder: the client's assert 'Data' and Print text 'Details=' |
+| 2 | `Size` | `app/packets/gameedit/pkgeplan.h:79` | what it holds |
+| 2 | `Owned` | `app/packets/gameedit/pkgeplan.h:80` | what it means, as MessageStringPacketClass's |
 | 2 | `buffer` | `app/packets/gameedit/pkgeremove.cpp:26` | builder: parameter of GameEditorRemovePacketClass::Get_Debug_String |
 | 2 | `pkgeremove.h` | `app/packets/gameedit/pkgeremove.h:15` | d24: by convention from its class GameEditorRemovePacketClass (thunk order) and its place in retail's object order (between pkgeplan and pkgesave); full words, not the folder's 8-character style (the user's call, 2026-11-28) |
 | 2 | `buffer` | `app/packets/gameedit/pkgeremove.h:29` | builder: parameter of Get_Debug_String |
 | 2 | `len` | `app/packets/gameedit/pkgeremove.h:29` | builder: parameter of Get_Debug_String |
-| 2 | `buffer` | `app/packets/gameedit/pkgesave.cpp:27` | builder: parameter of GameEditorSaveSectorPacketClass::Get_Debug_String |
+| 2 | `buffer` | `app/packets/gameedit/pkgesave.cpp:29` | builder: parameter of GameEditorSaveSectorPacketClass::Get_Debug_String |
 | 2 | `buffer` | `app/packets/gameedit/pkgesave.cpp:102` | builder: parameter of GameEditorSectorSavedPacketClass::Get_Debug_String |
 | 2 | `pkgesave.h` | `app/packets/gameedit/pkgesave.h:15` | d24: the header of the client's gameedit\pkgesave.cpp |
-| 2 | `buffer` | `app/packets/gameedit/pkgesave.h:29` | builder: parameter of Get_Debug_String |
-| 2 | `len` | `app/packets/gameedit/pkgesave.h:29` | builder: parameter of Get_Debug_String |
-| 2 | `buffer` | `app/packets/gameedit/pkgesave.h:43` | builder: parameter of Get_Debug_String |
-| 2 | `len` | `app/packets/gameedit/pkgesave.h:43` | builder: parameter of Get_Debug_String |
-| 2 | `Length` | `app/packets/gameedit/pkgesave.h:46` | what it holds |
+| 2 | `buffer` | `app/packets/gameedit/pkgesave.h:30` | builder: parameter of Get_Debug_String |
+| 2 | `len` | `app/packets/gameedit/pkgesave.h:30` | builder: parameter of Get_Debug_String |
+| 2 | `buffer` | `app/packets/gameedit/pkgesave.h:44` | builder: parameter of Get_Debug_String |
+| 2 | `len` | `app/packets/gameedit/pkgesave.h:44` | builder: parameter of Get_Debug_String |
+| 2 | `Length` | `app/packets/gameedit/pkgesave.h:47` | what it holds |
 | 2 | `buffer` | `app/packets/gameedit/pkgespwn.cpp:61` | builder: parameter of GameEditorRequestSpawnDefaultsPacketClass::Get_Debug_String |
 | 2 | `buffer` | `app/packets/gameedit/pkgespwn.cpp:120` | builder: parameter of GameEditorSpawnDefaultsPacketClass::Get_Debug_String |
 | 2 | `pkgespwn.h` | `app/packets/gameedit/pkgespwn.h:15` | d24: the header of the client's gameedit\pkgespwn.cpp |
@@ -24045,6 +24045,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `Get_Name` | `app/packets/pkauxdata.h:34` | what it returns (Print's '%s {') |
 | 2 | `Size` | `app/packets/pkauxdata.h:37` | gen: the client's Print text 'Size=' |
 | 2 | `Data` | `app/packets/pkauxdata.h:38` | what it holds |
+| 2 | `AuxDataPlayerVarPacketClass` | `app/packets/pkauxdata.h:48` | derived from NAME 5 AuxDataPacketClass |
 | 2 | `buffer` | `app/packets/pkbroadcast.cpp:42` | builder: parameter of BroadcastPacketClass::Get_Debug_String |
 | 2 | `pkbroadcast.h` | `app/packets/pkbroadcast.h:15` | d24: by convention from its class BroadcastPacketClass (thunk order) and its place in retail's object order (between the avatar packets and pkcameracontrol) |
 | 2 | `buffer` | `app/packets/pkbroadcast.h:30` | builder: parameter of Get_Debug_String |
@@ -24199,16 +24200,16 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `Ship` | `app/packets/pkcreatecharacter.h:41` | what it holds |
 | 2 | `buffer` | `app/packets/pkcta_request.cpp:35` | builder: parameter of CTARequestPacketClass::Get_Debug_String |
 | 2 | `len` | `app/packets/pkcta_request.cpp:35` | builder: parameter of CTARequestPacketClass::Get_Debug_String |
-| 2 | `buffer` | `app/packets/pkcta_request.cpp:66` | builder: parameter of CTAResponsePacketClass::Get_Debug_String |
-| 2 | `len` | `app/packets/pkcta_request.cpp:66` | builder: parameter of CTAResponsePacketClass::Get_Debug_String |
+| 2 | `buffer` | `app/packets/pkcta_request.cpp:70` | builder: parameter of CTAResponsePacketClass::Get_Debug_String |
+| 2 | `len` | `app/packets/pkcta_request.cpp:70` | builder: parameter of CTAResponsePacketClass::Get_Debug_String |
 | 2 | `buffer` | `app/packets/pkcta_request.h:30` | builder: parameter of Get_Debug_String |
 | 2 | `len` | `app/packets/pkcta_request.h:30` | builder: parameter of Get_Debug_String |
 | 2 | `AvatarID` | `app/packets/pkcta_request.h:32` | gen: the client's Print text 'AvatarID=' |
 | 2 | `RequestType` | `app/packets/pkcta_request.h:34` | gen: the client's Print text 'RequestType=' |
-| 2 | `buffer` | `app/packets/pkcta_request.h:46` | builder: parameter of Get_Debug_String |
-| 2 | `len` | `app/packets/pkcta_request.h:46` | builder: parameter of Get_Debug_String |
-| 2 | `AvatarID` | `app/packets/pkcta_request.h:49` | gen: the client's Print text 'AvatarID=' |
-| 2 | `RequestType` | `app/packets/pkcta_request.h:50` | gen: the client's Print text 'RequestType=' |
+| 2 | `buffer` | `app/packets/pkcta_request.h:47` | builder: parameter of Get_Debug_String |
+| 2 | `len` | `app/packets/pkcta_request.h:47` | builder: parameter of Get_Debug_String |
+| 2 | `AvatarID` | `app/packets/pkcta_request.h:50` | gen: the client's Print text 'AvatarID=' |
+| 2 | `RequestType` | `app/packets/pkcta_request.h:51` | gen: the client's Print text 'RequestType=' |
 | 2 | `buffer` | `app/packets/pkdamage.cpp:37` | builder: parameter of DamagePacketClass::Get_Debug_String |
 | 2 | `len` | `app/packets/pkdamage.cpp:37` | builder: parameter of DamagePacketClass::Get_Debug_String |
 | 2 | `client` | `app/packets/pkdamage.h:28` | builder: parameter of Process_Packet |
@@ -24225,10 +24226,10 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `DEBUG_COMMAND_SET_SUPER_CLIENT` | `app/packets/pkdebug.h:28` | builder: 'Set_super_client' of 0xBB3A74, what 0x728010 sends |
 | 2 | `buffer` | `app/packets/pkdebug.h:40` | builder: parameter of Get_Debug_String |
 | 2 | `len` | `app/packets/pkdebug.h:40` | builder: parameter of Get_Debug_String |
-| 2 | `buffer` | `app/packets/pkdeletecharacter.cpp:37` | builder: parameter of DeleteCharacterPacketClass::Get_Debug_String |
+| 2 | `buffer` | `app/packets/pkdeletecharacter.cpp:41` | builder: parameter of DeleteCharacterPacketClass::Get_Debug_String |
 | 2 | `pkdeletecharacter.h` | `app/packets/pkdeletecharacter.h:16` | d24: by convention from its class DeleteCharacterPacketClass (thunk order) and its place in retail's object order (after pkcreatecharacter) |
-| 2 | `buffer` | `app/packets/pkdeletecharacter.h:30` | builder: parameter of Get_Debug_String |
-| 2 | `len` | `app/packets/pkdeletecharacter.h:30` | builder: parameter of Get_Debug_String |
+| 2 | `buffer` | `app/packets/pkdeletecharacter.h:31` | builder: parameter of Get_Debug_String |
+| 2 | `len` | `app/packets/pkdeletecharacter.h:31` | builder: parameter of Get_Debug_String |
 | 2 | `buffer` | `app/packets/pkdialog.cpp:42` | builder: parameter of DialogPacketClass::Get_Debug_String |
 | 2 | `buffer` | `app/packets/pkdialog.h:30` | builder: parameter of Get_Debug_String |
 | 2 | `len` | `app/packets/pkdialog.h:30` | builder: parameter of Get_Debug_String |
@@ -24634,14 +24635,14 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `len` | `app/packets/pkguildranknamesrequestclient.cpp:168` | builder: parameter of GuildRecruitAcceptClientPacket::Get_Debug_String |
 | 2 | `buffer` | `app/packets/pkguildranknamesrequestclient.cpp:202` | builder: parameter of GuildMessageSectorPacket::Get_Debug_String |
 | 2 | `len` | `app/packets/pkguildranknamesrequestclient.cpp:202` | builder: parameter of GuildMessageSectorPacket::Get_Debug_String |
-| 2 | `buffer` | `app/packets/pkguildranknamesrequestclient.cpp:237` | builder: parameter of GuildPlayerPermissionsPacket::Get_Debug_String |
-| 2 | `len` | `app/packets/pkguildranknamesrequestclient.cpp:237` | builder: parameter of GuildPlayerPermissionsPacket::Get_Debug_String |
-| 2 | `buffer` | `app/packets/pkguildranknamesrequestclient.cpp:263` | builder: parameter of GuildRankNamesRequestClientPacket::Get_Debug_String |
-| 2 | `len` | `app/packets/pkguildranknamesrequestclient.cpp:263` | builder: parameter of GuildRankNamesRequestClientPacket::Get_Debug_String |
-| 2 | `buffer` | `app/packets/pkguildranknamesrequestclient.cpp:306` | builder: parameter of GuildRankNamesSectorPacket::Get_Debug_String |
-| 2 | `len` | `app/packets/pkguildranknamesrequestclient.cpp:306` | builder: parameter of GuildRankNamesSectorPacket::Get_Debug_String |
-| 2 | `buffer` | `app/packets/pkguildranknamesrequestclient.cpp:346` | builder: parameter of GuildGMRenameConfirmSectorPacket::Get_Debug_String |
-| 2 | `len` | `app/packets/pkguildranknamesrequestclient.cpp:346` | builder: parameter of GuildGMRenameConfirmSectorPacket::Get_Debug_String |
+| 2 | `buffer` | `app/packets/pkguildranknamesrequestclient.cpp:241` | builder: parameter of GuildPlayerPermissionsPacket::Get_Debug_String |
+| 2 | `len` | `app/packets/pkguildranknamesrequestclient.cpp:241` | builder: parameter of GuildPlayerPermissionsPacket::Get_Debug_String |
+| 2 | `buffer` | `app/packets/pkguildranknamesrequestclient.cpp:267` | builder: parameter of GuildRankNamesRequestClientPacket::Get_Debug_String |
+| 2 | `len` | `app/packets/pkguildranknamesrequestclient.cpp:267` | builder: parameter of GuildRankNamesRequestClientPacket::Get_Debug_String |
+| 2 | `buffer` | `app/packets/pkguildranknamesrequestclient.cpp:310` | builder: parameter of GuildRankNamesSectorPacket::Get_Debug_String |
+| 2 | `len` | `app/packets/pkguildranknamesrequestclient.cpp:310` | builder: parameter of GuildRankNamesSectorPacket::Get_Debug_String |
+| 2 | `buffer` | `app/packets/pkguildranknamesrequestclient.cpp:350` | builder: parameter of GuildGMRenameConfirmSectorPacket::Get_Debug_String |
+| 2 | `len` | `app/packets/pkguildranknamesrequestclient.cpp:350` | builder: parameter of GuildGMRenameConfirmSectorPacket::Get_Debug_String |
 | 2 | `GuildSimpleSectorClientPacket` | `app/packets/pkguildranknamesrequestclient.h:33` | the stores (no caller left) |
 | 2 | `buffer` | `app/packets/pkguildranknamesrequestclient.h:39` | builder: parameter of Get_Debug_String |
 | 2 | `len` | `app/packets/pkguildranknamesrequestclient.h:39` | builder: parameter of Get_Debug_String |
@@ -24668,19 +24669,19 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `len` | `app/packets/pkguildranknamesrequestclient.h:121` | builder: parameter of Get_Debug_String |
 | 2 | `OtherName` | `app/packets/pkguildranknamesrequestclient.h:124` | gen: the client's Print text 'OtherName=' |
 | 2 | `GuildName` | `app/packets/pkguildranknamesrequestclient.h:125` | gen: the client's Print text 'GuildName=' |
-| 2 | `buffer` | `app/packets/pkguildranknamesrequestclient.h:137` | builder: parameter of Get_Debug_String |
-| 2 | `len` | `app/packets/pkguildranknamesrequestclient.h:137` | builder: parameter of Get_Debug_String |
-| 2 | `buffer` | `app/packets/pkguildranknamesrequestclient.h:154` | builder: parameter of Get_Debug_String |
-| 2 | `len` | `app/packets/pkguildranknamesrequestclient.h:154` | builder: parameter of Get_Debug_String |
-| 2 | `PlayerID` | `app/packets/pkguildranknamesrequestclient.h:156` | gen: the client's Print text 'PlayerID=' |
-| 2 | `GuildRankNameStruct` | `app/packets/pkguildranknamesrequestclient.h:160` | what it holds (GuildRankNamesSector's entries) |
-| 2 | `Rank` | `app/packets/pkguildranknamesrequestclient.h:164` | what it holds |
-| 2 | `Name` | `app/packets/pkguildranknamesrequestclient.h:165` | what it holds |
-| 2 | `buffer` | `app/packets/pkguildranknamesrequestclient.h:177` | builder: parameter of Get_Debug_String |
-| 2 | `len` | `app/packets/pkguildranknamesrequestclient.h:177` | builder: parameter of Get_Debug_String |
-| 2 | `Add` | `app/packets/pkguildranknamesrequestclient.h:179` | what it does |
-| 2 | `buffer` | `app/packets/pkguildranknamesrequestclient.h:194` | builder: parameter of Get_Debug_String |
-| 2 | `len` | `app/packets/pkguildranknamesrequestclient.h:194` | builder: parameter of Get_Debug_String |
+| 2 | `buffer` | `app/packets/pkguildranknamesrequestclient.h:138` | builder: parameter of Get_Debug_String |
+| 2 | `len` | `app/packets/pkguildranknamesrequestclient.h:138` | builder: parameter of Get_Debug_String |
+| 2 | `buffer` | `app/packets/pkguildranknamesrequestclient.h:155` | builder: parameter of Get_Debug_String |
+| 2 | `len` | `app/packets/pkguildranknamesrequestclient.h:155` | builder: parameter of Get_Debug_String |
+| 2 | `PlayerID` | `app/packets/pkguildranknamesrequestclient.h:157` | gen: the client's Print text 'PlayerID=' |
+| 2 | `GuildRankNameStruct` | `app/packets/pkguildranknamesrequestclient.h:161` | what it holds (GuildRankNamesSector's entries) |
+| 2 | `Rank` | `app/packets/pkguildranknamesrequestclient.h:165` | what it holds |
+| 2 | `Name` | `app/packets/pkguildranknamesrequestclient.h:166` | what it holds |
+| 2 | `buffer` | `app/packets/pkguildranknamesrequestclient.h:178` | builder: parameter of Get_Debug_String |
+| 2 | `len` | `app/packets/pkguildranknamesrequestclient.h:178` | builder: parameter of Get_Debug_String |
+| 2 | `Add` | `app/packets/pkguildranknamesrequestclient.h:180` | what it does |
+| 2 | `buffer` | `app/packets/pkguildranknamesrequestclient.h:195` | builder: parameter of Get_Debug_String |
+| 2 | `len` | `app/packets/pkguildranknamesrequestclient.h:195` | builder: parameter of Get_Debug_String |
 | 2 | `buffer` | `app/packets/pkhullupgrade.cpp:29` | builder: parameter of HullUpgradePacketClass::Get_Debug_String |
 | 2 | `len` | `app/packets/pkhullupgrade.cpp:29` | builder: parameter of HullUpgradePacketClass::Get_Debug_String |
 | 2 | `buffer` | `app/packets/pkhullupgrade.h:30` | builder: parameter of Get_Debug_String |
@@ -24876,8 +24877,8 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `len` | `app/packets/pkmessagechatstream.h:31` | builder: parameter of Get_Debug_String |
 | 2 | `Owned` | `app/packets/pkmessagechatstream.h:39` | what it means, as MessageStringPacketClass's |
 | 2 | `buffer` | `app/packets/pkmessageline.cpp:56` | builder: parameter of MessageLinePacketClass::Get_Debug_String |
-| 2 | `buffer` | `app/packets/pkmessageline.cpp:85` | builder: parameter of ClearMessageLinePacketClass::Get_Debug_String |
-| 2 | `buffer` | `app/packets/pkmessageline.cpp:119` | builder: parameter of SuperLinePacketClass::Get_Debug_String |
+| 2 | `buffer` | `app/packets/pkmessageline.cpp:89` | builder: parameter of ClearMessageLinePacketClass::Get_Debug_String |
+| 2 | `buffer` | `app/packets/pkmessageline.cpp:123` | builder: parameter of SuperLinePacketClass::Get_Debug_String |
 | 2 | `MessageLinePacketClass` | `app/packets/pkmessageline.h:24` | d24: by convention from its derived classes PriorityMessageLinePacketClass, QueueMessageLinePacketClass, PushMessageLinePacketClass |
 | 2 | `buffer` | `app/packets/pkmessageline.h:32` | builder: parameter of Get_Debug_String |
 | 2 | `len` | `app/packets/pkmessageline.h:32` | builder: parameter of Get_Debug_String |
@@ -24887,13 +24888,13 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `Get_Time_MS` | `app/packets/pkmessageline.h:38` | what it returns |
 | 2 | `String` | `app/packets/pkmessageline.h:42` | gen: the client's Print text 'String=' |
 | 2 | `TimeMS` | `app/packets/pkmessageline.h:44` | gen: the client's Print text 'TimeMS=' |
-| 2 | `buffer` | `app/packets/pkmessageline.h:90` | builder: parameter of Get_Debug_String |
-| 2 | `len` | `app/packets/pkmessageline.h:90` | builder: parameter of Get_Debug_String |
-| 2 | `buffer` | `app/packets/pkmessageline.h:105` | builder: parameter of Get_Debug_String |
-| 2 | `len` | `app/packets/pkmessageline.h:105` | builder: parameter of Get_Debug_String |
-| 2 | `Get_Type` | `app/packets/pkmessageline.h:108` | what it returns (the opcode Build sends), as MessageLinePacketClass's |
-| 2 | `Get_String` | `app/packets/pkmessageline.h:109` | what it returns |
-| 2 | `String` | `app/packets/pkmessageline.h:111` | gen: the client's Print text 'String=' |
+| 2 | `buffer` | `app/packets/pkmessageline.h:91` | builder: parameter of Get_Debug_String |
+| 2 | `len` | `app/packets/pkmessageline.h:91` | builder: parameter of Get_Debug_String |
+| 2 | `buffer` | `app/packets/pkmessageline.h:106` | builder: parameter of Get_Debug_String |
+| 2 | `len` | `app/packets/pkmessageline.h:106` | builder: parameter of Get_Debug_String |
+| 2 | `Get_Type` | `app/packets/pkmessageline.h:109` | what it returns (the opcode Build sends), as MessageLinePacketClass's |
+| 2 | `Get_String` | `app/packets/pkmessageline.h:110` | what it returns |
+| 2 | `String` | `app/packets/pkmessageline.h:112` | gen: the client's Print text 'String=' |
 | 2 | `buffer` | `app/packets/pkmessagestring.cpp:53` | builder: parameter of MessageStringPacketClass::Get_Debug_String |
 | 2 | `buffer` | `app/packets/pkmessagestring.h:31` | builder: parameter of Get_Debug_String |
 | 2 | `len` | `app/packets/pkmessagestring.h:31` | builder: parameter of Get_Debug_String |
@@ -24960,12 +24961,12 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `len` | `app/packets/pknavdelete.h:50` | builder: parameter of Get_Debug_String |
 | 2 | `GameID` | `app/packets/pknavdelete.h:53` | gen: the client's Print text 'GameID=' |
 | 2 | `raw` | `app/packets/pknote.cpp:13` | builder: parameter of NotePacketClass::NotePacketClass |
-| 2 | `NotePacketClass::Get_Data_Size` | `app/packets/pknote.cpp:31` | builder |
-| 2 | `buffer` | `app/packets/pknote.cpp:36` | builder: parameter of NotePacketClass::Get_Debug_String |
+| 2 | `NotePacketClass::Get_Data_Size` | `app/packets/pknote.cpp:35` | builder |
+| 2 | `buffer` | `app/packets/pknote.cpp:40` | builder: parameter of NotePacketClass::Get_Debug_String |
 | 2 | `raw` | `app/packets/pknote.h:25` | builder: parameter of NotePacketClass |
-| 2 | `Encode` | `app/packets/pknote.h:26` | d24: override of the NAME 5 virtual Encode |
-| 2 | `buffer` | `app/packets/pknote.h:29` | builder: parameter of Get_Debug_String |
-| 2 | `len` | `app/packets/pknote.h:29` | builder: parameter of Get_Debug_String |
+| 2 | `Encode` | `app/packets/pknote.h:27` | d24: override of the NAME 5 virtual Encode |
+| 2 | `buffer` | `app/packets/pknote.h:30` | builder: parameter of Get_Debug_String |
+| 2 | `len` | `app/packets/pknote.h:30` | builder: parameter of Get_Debug_String |
 | 2 | `buffer` | `app/packets/pknotelist.cpp:41` | builder: parameter of NoteListPacketClass::Get_Debug_String |
 | 2 | `buffer` | `app/packets/pknotelist.cpp:95` | builder: parameter of NoteContentPacketClass::Get_Debug_String |
 | 2 | `buffer` | `app/packets/pknotelist.h:43` | builder: parameter of Get_Debug_String |
@@ -25106,10 +25107,10 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `len` | `app/packets/pkreferralpointsavailable.h:29` | builder: parameter of Get_Debug_String |
 | 2 | `PointsTotal` | `app/packets/pkreferralpointsavailable.h:31` | gen: the client's Print text 'PointsTotal=' |
 | 2 | `PointsSpent` | `app/packets/pkreferralpointsavailable.h:32` | gen: the client's Print text 'PointsSpent=' |
-| 2 | `buffer` | `app/packets/pkregistrationresult.cpp:37` | builder: parameter of RegistrationResultPacketClass::Get_Debug_String |
+| 2 | `buffer` | `app/packets/pkregistrationresult.cpp:41` | builder: parameter of RegistrationResultPacketClass::Get_Debug_String |
 | 2 | `pkregistrationresult.h` | `app/packets/pkregistrationresult.h:15` | d24: by convention from its class RegistrationResultPacketClass (thunk order) and its place in retail's object order (after pkdeletecharacter, before gameedit) |
-| 2 | `buffer` | `app/packets/pkregistrationresult.h:29` | builder: parameter of Get_Debug_String |
-| 2 | `len` | `app/packets/pkregistrationresult.h:29` | builder: parameter of Get_Debug_String |
+| 2 | `buffer` | `app/packets/pkregistrationresult.h:30` | builder: parameter of Get_Debug_String |
+| 2 | `len` | `app/packets/pkregistrationresult.h:30` | builder: parameter of Get_Debug_String |
 | 2 | `buffer` | `app/packets/pkremove.cpp:28` | builder: parameter of RemovePacketClass::Get_Debug_String |
 | 2 | `buffer` | `app/packets/pkremove.h:30` | builder: parameter of Get_Debug_String |
 | 2 | `len` | `app/packets/pkremove.h:30` | builder: parameter of Get_Debug_String |
@@ -25162,7 +25163,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `len` | `app/packets/pkserverparameters.h:30` | builder: parameter of Get_Debug_String |
 | 2 | `Min` | `app/packets/pkserverparameters.h:34` | gen: the client's Print text 'XMin= / YMin =' |
 | 2 | `Max` | `app/packets/pkserverparameters.h:35` | gen: the client's Print text 'XMax = / YMax =' |
-| 2 | `buffer` | `app/packets/pkserverready.cpp:33` | builder: parameter of ServerReadyPacketClass::Get_Debug_String |
+| 2 | `buffer` | `app/packets/pkserverready.cpp:38` | builder: parameter of ServerReadyPacketClass::Get_Debug_String |
 | 2 | `buffer` | `app/packets/pkserverready.h:29` | builder: parameter of Get_Debug_String |
 | 2 | `len` | `app/packets/pkserverready.h:29` | builder: parameter of Get_Debug_String |
 | 2 | `Sector` | `app/packets/pkserverready.h:32` | gen: the client's Print text 'Sector=' |
@@ -25278,8 +25279,8 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `buffer` | `app/packets/pkstart.h:45` | builder: parameter of Get_Debug_String |
 | 2 | `len` | `app/packets/pkstart.h:45` | builder: parameter of Get_Debug_String |
 | 2 | `buffer` | `app/packets/pktalktreeaction.cpp:68` | builder: parameter of TalkTreePacketClass::Get_Debug_String |
-| 2 | `buffer` | `app/packets/pktalktreeaction.cpp:95` | builder: parameter of TalkTreeActionPacketClass::Get_Debug_String |
-| 2 | `buffer` | `app/packets/pktalktreeaction.cpp:124` | builder: parameter of SelectTalkTreePacketClass::Get_Debug_String |
+| 2 | `buffer` | `app/packets/pktalktreeaction.cpp:99` | builder: parameter of TalkTreeActionPacketClass::Get_Debug_String |
+| 2 | `buffer` | `app/packets/pktalktreeaction.cpp:128` | builder: parameter of SelectTalkTreePacketClass::Get_Debug_String |
 | 2 | `TalkTreeResponseStruct` | `app/packets/pktalktreeaction.h:24` | Print's 'NumResponses' counts them |
 | 2 | `Text` | `app/packets/pktalktreeaction.h:29` | what it holds |
 | 2 | `buffer` | `app/packets/pktalktreeaction.h:42` | builder: parameter of Get_Debug_String |
@@ -25287,14 +25288,14 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `Swap_Responses` | `app/packets/pktalktreeaction.h:46` | what it does |
 | 2 | `NPCSay` | `app/packets/pktalktreeaction.h:48` | gen: the client's Print text 'NPCSay=' |
 | 2 | `NPCSoundFileName` | `app/packets/pktalktreeaction.h:49` | gen: the client's Print text 'NPCSoundFileName' |
-| 2 | `buffer` | `app/packets/pktalktreeaction.h:62` | builder: parameter of Get_Debug_String |
-| 2 | `len` | `app/packets/pktalktreeaction.h:62` | builder: parameter of Get_Debug_String |
-| 2 | `Action` | `app/packets/pktalktreeaction.h:64` | gen: the client's Print text 'Action=' |
-| 2 | `SelectTalkTreePacketClass` | `app/packets/pktalktreeaction.h:68` | Net-7's opcode name SELECT_TALK_TREE (the Net-7 opcode table; no structure check) |
-| 2 | `player_id` | `app/packets/pktalktreeaction.h:71` | the members |
-| 2 | `selection` | `app/packets/pktalktreeaction.h:71` | the members |
-| 2 | `buffer` | `app/packets/pktalktreeaction.h:76` | builder: parameter of Get_Debug_String |
-| 2 | `len` | `app/packets/pktalktreeaction.h:76` | builder: parameter of Get_Debug_String |
+| 2 | `buffer` | `app/packets/pktalktreeaction.h:63` | builder: parameter of Get_Debug_String |
+| 2 | `len` | `app/packets/pktalktreeaction.h:63` | builder: parameter of Get_Debug_String |
+| 2 | `Action` | `app/packets/pktalktreeaction.h:65` | gen: the client's Print text 'Action=' |
+| 2 | `SelectTalkTreePacketClass` | `app/packets/pktalktreeaction.h:69` | Net-7's opcode name SELECT_TALK_TREE (the Net-7 opcode table; no structure check) |
+| 2 | `player_id` | `app/packets/pktalktreeaction.h:72` | the members |
+| 2 | `selection` | `app/packets/pktalktreeaction.h:72` | the members |
+| 2 | `buffer` | `app/packets/pktalktreeaction.h:77` | builder: parameter of Get_Debug_String |
+| 2 | `len` | `app/packets/pktalktreeaction.h:77` | builder: parameter of Get_Debug_String |
 | 2 | `buffer` | `app/packets/pktask.cpp:109` | builder: parameter of TaskHelloPacketClass::Get_Debug_String |
 | 2 | `buffer` | `app/packets/pktask.cpp:141` | builder: parameter of SectorHelloPacketClass::Get_Debug_String |
 | 2 | `buffer` | `app/packets/pktask.cpp:174` | builder: parameter of TaskStartPacketClass::Get_Debug_String |
@@ -25374,10 +25375,10 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `buffer` | `app/packets/pkuitrigger.h:30` | builder: parameter of Get_Debug_String |
 | 2 | `len` | `app/packets/pkuitrigger.h:30` | builder: parameter of Get_Debug_String |
 | 2 | `ID` | `app/packets/pkuitrigger.h:32` | gen: the client's Print text 'ID=' |
-| 2 | `buffer` | `app/packets/pkunknown_861760.cpp:38` | builder: parameter of GameEditorPositionalUpdatePacketClass::Get_Debug_String |
-| 2 | `Encode` | `app/packets/pkunknown_861760.h:27` | d24: override of the NAME 5 virtual Encode |
-| 2 | `buffer` | `app/packets/pkunknown_861760.h:30` | builder: parameter of Get_Debug_String |
-| 2 | `len` | `app/packets/pkunknown_861760.h:30` | builder: parameter of Get_Debug_String |
+| 2 | `buffer` | `app/packets/pkunknown_861760.cpp:42` | builder: parameter of GameEditorPositionalUpdatePacketClass::Get_Debug_String |
+| 2 | `Encode` | `app/packets/pkunknown_861760.h:28` | d24: override of the NAME 5 virtual Encode |
+| 2 | `buffer` | `app/packets/pkunknown_861760.h:31` | builder: parameter of Get_Debug_String |
+| 2 | `len` | `app/packets/pkunknown_861760.h:31` | builder: parameter of Get_Debug_String |
 | 2 | `buffer` | `app/packets/pkunknown_867010.cpp:33` | builder: parameter of Packet_00B3Class::Get_Debug_String |
 | 2 | `Packet_00B3Class` | `app/packets/pkunknown_867010.h:25` | the stores (no caller left) |
 | 2 | `name` | `app/packets/pkunknown_867010.h:25` | builder: parameter of Packet_00B3Class |
@@ -30777,6 +30778,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 3 | `Buttons` | `app/client/ui_groupopt.h:37` | agree qwen+sonnet; was Unknown0AC |
 | 3 | `CheckButtons` | `app/client/ui_groupopt.h:38` | agree qwen+sonnet; was Unknown0C0 |
 | 3 | `UIGuildMemberClass` | `app/client/ui_guild.cpp:28` | agree qwen+sonnet: neutral, after ui_friends.h's FriendsInfoClass |
+| 3 | `UIGuildMemberClass` | `app/client/ui_guild.cpp:32` | agree qwen+sonnet |
 | 3 | `Location` | `app/client/ui_guild.cpp:34` | agree qwen+sonnet: its style's |
 | 3 | `ButtonTooltips` | `app/client/ui_guild.cpp:100` | agree qwen+sonnet; was Unknown_BA7F10: neutral (D10) |
 | 3 | `Format_String` | `app/client/ui_guild.cpp:103` | agree qwen+sonnet; was Unknown_8192C0: neutral (D10): ui_log.cpp and the guild windows' printf into a std::string |
@@ -32618,13 +32620,15 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 3 | `Transform` | `app/packets/gameedit/pkgeobj.h:96` | agree qwen+sonnet: GameEditorMove's new transform |
 | 3 | `GameEditorRequestPlanetUnitTypesPacketClass` | `app/packets/gameedit/pkgeplan.h:22` | agree qwen+sonnet: (2 gen) / the client's Print text 'GameEditorRequestPlanetUnitTypes {' and the VirtualPacketClass convention |
 | 3 | `GameEditorRequestPlanetUnitTypesPacketClass` | `app/packets/gameedit/pkgeplan.h:25` | agree qwen+sonnet |
-| 3 | `UnitType` | `app/packets/gameedit/pkgeplan.h:62` | agree qwen+sonnet: (2 gen) / the client's Print text 'UnitType=' |
+| 3 | `GameEditorRequestPlanetUnitTypesPacketClass` | `app/packets/gameedit/pkgeplan.h:27` | agree qwen+sonnet |
+| 3 | `UnitType` | `app/packets/gameedit/pkgeplan.h:63` | agree qwen+sonnet: (2 gen) / the client's Print text 'UnitType=' |
 | 3 | `GameID` | `app/packets/gameedit/pkgeremove.h:31` | agree qwen+sonnet: (2 gen) / the client's Print text 'GameID=' |
 | 3 | `GameEditorSaveSectorPacketClass` | `app/packets/gameedit/pkgesave.h:21` | agree qwen+sonnet: (2 gen) / the client's Print text 'GameEditorSaveSector {' and the VirtualPacketClass convention |
 | 3 | `GameEditorSaveSectorPacketClass` | `app/packets/gameedit/pkgesave.h:24` | agree qwen+sonnet |
-| 3 | `GameEditorSectorSavedPacketClass` | `app/packets/gameedit/pkgesave.h:34` | agree qwen+sonnet: (2 gen) / the client's Print text 'GameEditorSectorSaved' and the VirtualPacketClass convention |
-| 3 | `GameEditorSectorSavedPacketClass` | `app/packets/gameedit/pkgesave.h:37` | agree qwen+sonnet |
-| 3 | `Success` | `app/packets/gameedit/pkgesave.h:45` | agree qwen+sonnet: (2 gen) / the client's Print text 'Success=' |
+| 3 | `GameEditorSaveSectorPacketClass` | `app/packets/gameedit/pkgesave.h:26` | agree qwen+sonnet |
+| 3 | `GameEditorSectorSavedPacketClass` | `app/packets/gameedit/pkgesave.h:35` | agree qwen+sonnet: (2 gen) / the client's Print text 'GameEditorSectorSaved' and the VirtualPacketClass convention |
+| 3 | `GameEditorSectorSavedPacketClass` | `app/packets/gameedit/pkgesave.h:38` | agree qwen+sonnet |
+| 3 | `Success` | `app/packets/gameedit/pkgesave.h:46` | agree qwen+sonnet: (2 gen) / the client's Print text 'Success=' |
 | 3 | `Relationship` | `app/packets/pk_player_object_relationship.h:39` | agree qwen+sonnet: what it holds |
 | 3 | `Channel` | `app/packets/pk_player_object_relationship.h:41` | agree qwen+sonnet: Get_Channel returns it |
 | 3 | `Reaction` | `app/packets/pk_player_object_relationship.h:51` | agree qwen+sonnet: Print shows it through the reaction's Value_To_String |
@@ -32690,7 +32694,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 3 | `CreateCharacterPacketClass` | `app/packets/pkcreatecharacter.h:26` | agree qwen+sonnet |
 | 3 | `Name` | `app/packets/pkcreatecharacter.h:38` | agree qwen+sonnet: what the value constructor copies into it (a string) |
 | 3 | `TargetID` | `app/packets/pkcta_request.h:33` | agree qwen+sonnet: (2 gen) / the client's Print text 'TargetID=' |
-| 3 | `Success` | `app/packets/pkcta_request.h:51` | agree qwen+sonnet: (2 gen) / the client's Print text 'Success=' |
+| 3 | `Success` | `app/packets/pkcta_request.h:52` | agree qwen+sonnet: (2 gen) / the client's Print text 'Success=' |
 | 3 | `Damage` | `app/packets/pkdamage.h:32` | agree qwen+sonnet: (2 gen) / the client's Print text 'Damage=' |
 | 3 | `Inflicted` | `app/packets/pkdamage.h:35` | agree qwen+sonnet: (2 gen) / the client's Print text 'Inflicted=' |
 | 3 | `Source` | `app/packets/pkdamage.h:36` | agree qwen+sonnet: (2 gen) / the client's Print text 'Source=' |
@@ -32782,12 +32786,12 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 3 | `GUILD_PERMISSION_NONE` | `app/packets/pkguildranknamesrequestclient.h:26` | agree qwen+sonnet: neutral placeholder (D10) |
 | 3 | `InviterName` | `app/packets/pkguildranknamesrequestclient.h:91` | agree qwen+sonnet: (2 gen) / the client's Print text 'InviterName=' |
 | 3 | `MessageType` | `app/packets/pkguildranknamesrequestclient.h:123` | agree qwen+sonnet: (2 gen) / the client's Print text 'MessageType=' |
-| 3 | `GuildRankNamesSectorPacket` | `app/packets/pkguildranknamesrequestclient.h:169` | agree qwen+sonnet: (2 gen) / the client's Print text 'GuildRankNamesSector {}' |
-| 3 | `GuildRankNamesSectorPacket` | `app/packets/pkguildranknamesrequestclient.h:172` | agree qwen+sonnet: its field |
-| 3 | `ranks` | `app/packets/pkguildranknamesrequestclient.h:172` | agree: parameter of GuildRankNamesSectorPacket |
-| 3 | `Ranks` | `app/packets/pkguildranknamesrequestclient.h:181` | agree qwen+sonnet: what it holds |
-| 3 | `OldGuildName` | `app/packets/pkguildranknamesrequestclient.h:196` | agree qwen+sonnet: (2 gen) / the client's Print text 'OldGuildName=' |
-| 3 | `NewGuildName` | `app/packets/pkguildranknamesrequestclient.h:197` | agree qwen+sonnet: (2 gen) / the client's Print text 'NewGuildName=' |
+| 3 | `GuildRankNamesSectorPacket` | `app/packets/pkguildranknamesrequestclient.h:170` | agree qwen+sonnet: (2 gen) / the client's Print text 'GuildRankNamesSector {}' |
+| 3 | `GuildRankNamesSectorPacket` | `app/packets/pkguildranknamesrequestclient.h:173` | agree qwen+sonnet: its field |
+| 3 | `ranks` | `app/packets/pkguildranknamesrequestclient.h:173` | agree: parameter of GuildRankNamesSectorPacket |
+| 3 | `Ranks` | `app/packets/pkguildranknamesrequestclient.h:182` | agree qwen+sonnet: what it holds |
+| 3 | `OldGuildName` | `app/packets/pkguildranknamesrequestclient.h:197` | agree qwen+sonnet: (2 gen) / the client's Print text 'OldGuildName=' |
+| 3 | `NewGuildName` | `app/packets/pkguildranknamesrequestclient.h:198` | agree qwen+sonnet: (2 gen) / the client's Print text 'NewGuildName=' |
 | 3 | `ShipID` | `app/packets/pkhullupgrade.h:32` | agree qwen+sonnet: (2 gen) / the client's Print text 'ShipID=' |
 | 3 | `HullUpgradeLevel` | `app/packets/pkhullupgrade.h:33` | agree qwen+sonnet: (2 gen) / the client's Print text 'HullUpgradeLevel=' |
 | 3 | `IncapacitanceDetailsPacket` | `app/packets/pkincapacitancerequest.h:66` | agree qwen+sonnet: (2 gen) / the client's Print text 'Incapacitance Details' (kept from pk_classes.h) |
@@ -32989,8 +32993,8 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 3 | `TalkTreePacketClass` | `app/packets/pktalktreeaction.h:36` | agree qwen+sonnet |
 | 3 | `Add_Response` | `app/packets/pktalktreeaction.h:45` | agree qwen+sonnet: what it does |
 | 3 | `Responses` | `app/packets/pktalktreeaction.h:50` | agree qwen+sonnet: (2 gen) / the client's Print text 'NumResponses=' |
-| 3 | `PlayerID` | `app/packets/pktalktreeaction.h:78` | agree qwen+sonnet: (2 gen) / the client's Print text 'PlayerID=' |
-| 3 | `Selection` | `app/packets/pktalktreeaction.h:79` | agree qwen+sonnet: (2 gen) / the client's Print text 'Selection=' |
+| 3 | `PlayerID` | `app/packets/pktalktreeaction.h:79` | agree qwen+sonnet: (2 gen) / the client's Print text 'PlayerID=' |
+| 3 | `Selection` | `app/packets/pktalktreeaction.h:80` | agree qwen+sonnet: (2 gen) / the client's Print text 'Selection=' |
 | 3 | `String` | `app/packets/pktask.h:140` | agree qwen+sonnet: what it holds |
 | 3 | `Account` | `app/packets/pktask.h:170` | agree qwen+sonnet: (2 gen) / the client's Print text 'Account=' |
 | 3 | `AccountID` | `app/packets/pktask.h:171` | agree qwen+sonnet: (2 gen) / the client's Print text 'AccountID=' |
@@ -33014,8 +33018,9 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 3 | `GameID` | `app/packets/pkturn.h:33` | agree qwen+sonnet: (2 gen) / the client's Print text 'GameID=' |
 | 3 | `Action` | `app/packets/pkuitrigger.h:33` | agree qwen+sonnet: (2 gen) / the client's Print text 'Action=' |
 | 3 | `GameEditorPositionalUpdatePacketClass` | `app/packets/pkunknown_861760.h:22` | agree qwen+sonnet; was Packet_7532Class: neutral (D10): opcode 0x7532 (Print 'GameEditorPositionalUpdate') |
-| 3 | `GameID` | `app/packets/pkunknown_861760.h:32` | agree qwen+sonnet: (2 gen) / the client's Print text 'GameID=' |
-| 3 | `Transform` | `app/packets/pkunknown_861760.h:33` | agree qwen+sonnet: what it holds |
+| 3 | `GameEditorPositionalUpdatePacketClass` | `app/packets/pkunknown_861760.h:27` | agree qwen+sonnet |
+| 3 | `GameID` | `app/packets/pkunknown_861760.h:33` | agree qwen+sonnet: (2 gen) / the client's Print text 'GameID=' |
+| 3 | `Transform` | `app/packets/pkunknown_861760.h:34` | agree qwen+sonnet: what it holds |
 | 3 | `MoneyPacketDataClass` | `app/packets/pkunknown_873a00.h:23` | agree qwen+sonnet: what it wraps |
 | 3 | `GameID` | `app/packets/pkunknown_877640.h:33` | agree qwen+sonnet: (2 gen) / the client's Print text 'GameID=' |
 | 3 | `Channel` | `app/packets/pkunknown_877640.h:35` | agree qwen+sonnet: Get_Channel returns it |
@@ -33995,10 +34000,10 @@ The thunk order: retail's decorated name hashes into its slot of LINK's thunk ta
 | rtti | 3 |
 | string | 320 |
 | thunk | 34 |
-| thunk A | 410 |
+| thunk A | 413 |
 | thunk B | 4 |
 | thunk C | 29 |
-| thunk confirmed | 1827 |
+| thunk confirmed | 1831 |
 | thunk confirmed agree qwen+sonnet | 1 |
 | thunk confirmed builder | 3 |
 | thunk probable | 510 |
@@ -34286,7 +34291,7 @@ The thunk order: retail's decorated name hashes into its slot of LINK's thunk ta
 | probable | `Get_Type` | `app/shared/kv_list_core.h:43` |
 | probable | `Get_Value_String` | `app/shared/unknown_login_data.cpp:138` |
 | probable | `Get_Velocity` | `app/client/extrap.h:41` |
-| probable | `GuildInterface::Update_Players` | `app/client/ui_guild.cpp:400` |
+| probable | `GuildInterface::Update_Players` | `app/client/ui_guild.cpp:404` |
 | probable | `Has_Desired_Z` | `app/packets/pkupdate.h:130` |
 | probable | `Has_Focus` | `app/kernel/kernel.h:77` |
 | probable | `Has_Imparted_Motion` | `app/packets/pkupdate.h:131` |

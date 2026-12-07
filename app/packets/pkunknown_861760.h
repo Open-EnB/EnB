@@ -24,6 +24,7 @@ class GameEditorPositionalUpdatePacketClass : public VirtualPacketClass  // NAME
 public:
 	GameEditorPositionalUpdatePacketClass(int game_id, const Matrix3D &transform);	// 0x861760
 	GameEditorPositionalUpdatePacketClass(PacketClass *raw);	// 0x861830 (a rotation quaternion and a position in the message)
+	virtual ~GameEditorPositionalUpdatePacketClass();	// NAME 3 agree qwen+sonnet
 	virtual PacketClass *Encode();	// +0x04 0x861980  // NAME 2 d24: override of the NAME 5 virtual Encode
 	virtual bool Process_Packet(void *client);	// +0x08 0x861AE0
 	virtual int Get_Data_Size();	// +0x0C 0x861A90

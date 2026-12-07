@@ -25,6 +25,11 @@ PacketClass *ServerReadyPacketClass::Encode()
 	return(raw);
 }
 
+int ServerReadyPacketClass::Get_Type()
+{
+	return(59);
+}
+
 int ServerReadyPacketClass::Get_Data_Size()
 {
 	return(sizeof(Sector) + sizeof(IP) + sizeof(Port));

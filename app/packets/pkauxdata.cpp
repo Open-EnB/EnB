@@ -55,6 +55,10 @@ AuxDataPlayerVarPacketClass::AuxDataPlayerVarPacketClass(PacketClass *raw) : Aux
 {
 }
 
+AuxDataPlayerVarPacketClass::~AuxDataPlayerVarPacketClass()
+{
+}
+
 
 /*
 **	Reconstruction notes (pkauxdata.cpp)

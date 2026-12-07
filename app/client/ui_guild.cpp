@@ -29,7 +29,7 @@ class UIGuildMemberClass	// NAME 3 agree qwen+sonnet: neutral, after ui_friends.
 {
 public:
 	UIGuildMemberClass() : Name(""), Location("") {}	// (inline: 0x81AEB0, 0x81C380)
-	~UIGuildMemberClass() {}							// 0x81AD80 (inline, called out of line; deleting 0x81AD50)
+	~UIGuildMemberClass();								// 0x81AD80 (deleting 0x81AD50)  // NAME 3 agree qwen+sonnet
 	std::string Name;									// +0x00 (the rows' 'name%02d_TSI35a')  // NAME 2: its style's
 	std::string Location;								// +0x10 ('LOCATION%02d_TSI35a'; '(offline)')  // NAME 3 agree qwen+sonnet: its style's
 };
@@ -384,6 +384,10 @@ void GuildInterface::Clear_Members()
 		delete *it;
 	}
 	SortedMembers.clear();
+}
+
+UIGuildMemberClass::~UIGuildMemberClass()
+{
 }
 
 // 0x81AE10

@@ -13,6 +13,8 @@ GameEditorSaveSectorPacketClass::GameEditorSaveSectorPacketClass(PacketClass *)
 {
 }
 
+GameEditorSaveSectorPacketClass::~GameEditorSaveSectorPacketClass() {}
+
 PacketClass *GameEditorSaveSectorPacketClass::Encode()
 {
 	PacketClass *raw = new PacketClass(30027, Get_Data_Size());
@@ -50,8 +52,6 @@ GameEditorSectorSavedPacketClass::GameEditorSectorSavedPacketClass(PacketClass *
 	raw->Get_Data(&Length, sizeof(Length));
 	if (Length > 0) {
 		Message = new char[Length];
-
-
 
 
 

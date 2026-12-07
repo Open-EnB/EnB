@@ -56,6 +56,7 @@ class TalkTreeActionPacketClass : public VirtualPacketClass  // NAME 5 thunk con
 public:
 	TalkTreeActionPacketClass(int action);	// 0x8A73C0
 	TalkTreeActionPacketClass(PacketClass *raw);	// 0x8A7430
+	virtual ~TalkTreeActionPacketClass();	// NAME 5 thunk confirmed
 	virtual PacketClass *Encode();	// +0x04 0x8A74E0  // NAME 5: thunk order confirmed, binary.md 5.11
 	virtual bool Process_Packet(void *client);	// +0x08 0x738730 (cpacket.cpp)
 	virtual int Get_Data_Size();	// +0x0C 0x8A75A0

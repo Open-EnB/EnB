@@ -40,6 +40,7 @@ class CTAResponsePacketClass : public VirtualPacketClass  // NAME 5 thunk confir
 public:
 	CTAResponsePacketClass(int avatar_id, int request_type, bool success);	// 0x86F320
 	CTAResponsePacketClass(PacketClass *raw);	// 0x86F3C0
+	virtual ~CTAResponsePacketClass();	// NAME 5 thunk confirmed
 	virtual PacketClass *Encode();	// +0x04 0x86F4B0  // NAME 5: thunk order confirmed, binary.md 5.11
 	virtual bool Process_Packet(void *client);	// +0x08 0x73DAA0 (cpacket.cpp)
 	virtual int Get_Data_Size();	// +0x0C 0x86F590

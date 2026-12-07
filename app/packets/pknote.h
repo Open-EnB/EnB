@@ -23,6 +23,7 @@ class NotePacketClass : public VirtualPacketClass  // NAME 5 thunk A: binary.md 
 public:
 	NotePacketClass(__int64 unknown10, __int64 unknown18);	// 0x89EF20  // NAME 5 thunk A [unknown10 1, unknown18 1]: binary.md 5.11
 	NotePacketClass(PacketClass *raw);	// 0x89EFC0  // NAME 5 thunk A [raw 2]: binary.md 5.11
+	virtual ~NotePacketClass();	// NAME 5 thunk A: binary.md 5.11
 	virtual PacketClass *Encode();	// +0x04 0x89F0A0  // NAME 2 d24: override of the NAME 5 virtual Encode
 	virtual bool Process_Packet(void *client);	// +0x08 0x868970 (clientstub.cpp)
 	virtual int Get_Data_Size();	// +0x0C 0x89F170

@@ -131,6 +131,7 @@ class GuildPlayerPermissionsPacket : public VirtualPacketClass  // NAME 5 thunk 
 public:
 	GuildPlayerPermissionsPacket(GuildPermissionEnum unknown0c, int unknown10, int unknown14, int unknown18);	// 0x88D590
 	GuildPlayerPermissionsPacket(PacketClass *raw);	// 0x88D630
+	virtual ~GuildPlayerPermissionsPacket();	// NAME 5 thunk confirmed
 	virtual PacketClass *Encode();	// +0x04 0x88D710  // NAME 5: thunk order confirmed, binary.md 5.11
 	virtual bool Process_Packet(void *client);	// +0x08 0x73ED40 (cpacket.cpp)
 	virtual int Get_Data_Size();	// +0x0C 0x88D800
