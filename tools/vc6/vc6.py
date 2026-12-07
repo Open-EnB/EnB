@@ -27,6 +27,7 @@ C:\\EnBDevelopment).
 import argparse
 import io
 import json
+import locale
 import os
 import subprocess
 import sys
@@ -135,6 +136,21 @@ def remote(path):
 
 def _temp_dir():
     return os.environ.get('TEMP') or os.environ.get('TMPDIR') or ('/tmp' if sys.platform != 'win32' else '.')
+
+
+def send_temp(name, data, dst):
+    """Send data (bytes) to dst in the VM through a temporary file `name`, which never outlives the copy: the sync
+    tars left in %TEMP% had grown to 104 GB in a week (2026-12-06)."""
+    local = os.path.join(_temp_dir(), name)
+    try:
+        with open(local, 'wb') as f:
+            f.write(data)
+        scp(local, remote(dst))
+    finally:
+        try:
+            os.remove(local)
+        except OSError:
+            pass
 
 
 def under_root(path):
@@ -343,9 +359,7 @@ def _sync(dirs):
                     del cache[key]
     ensure_work()
     if count:
-        local = os.path.join(_temp_dir(), f'enb_vc6_sync_{_tag()}.tar')
-        open(local, 'wb').write(buf.getvalue())
-        scp(local, remote(WORK + r'\sync.tar'))
+        send_temp(f'enb_vc6_sync_{_tag()}.tar', buf.getvalue(), WORK + r'\sync.tar')
         ssh(f'cmd /c tar -xf "{WORK}\\sync.tar" -C "{ROOT}" && del "{WORK}\\sync.tar"')
     for i in range(0, len(removed), 40):
         files = ' '.join('"' + ROOT + BS + k.replace('/', BS) + '"' for k in removed[i:i + 40])
@@ -371,9 +385,7 @@ def run_bat(lines):
     ensure_work()
     bat = '@echo off\r\ncall "' + VCVARS + '" >nul\r\n' + '\r\n'.join(lines) + '\r\n'
     name = f'run_{_tag()}.bat'
-    local = os.path.join(_temp_dir(), 'enb_vc6_' + name)
-    open(local, 'w', newline='').write(bat)
-    scp(local, remote(WORK + '\\' + name))
+    send_temp('enb_vc6_' + name, bat.encode(locale.getpreferredencoding(False)), WORK + '\\' + name)
     return ssh(f'cmd /c "{WORK}\\{name}"', check=False)
 
 
@@ -485,10 +497,9 @@ def _compile(srcs, incs, defines, flags, out, setup=()):
         # past cmd.exe's 8191-character line and CreateProcess's 32767 (app's 664 sources made 32786:
         # "The system cannot execute the specified program", no objects, 0 pairs): a response file
         rsp = f'cl_{stamp}.rsp'
-        local = os.path.join(_temp_dir(), 'enb_vc6_' + rsp)
-        open(local, 'w', newline='').write('\r\n'.join(cmd) + '\r\n')
         ensure_work()
-        scp(local, remote(WORK + '\\' + rsp))
+        send_temp('enb_vc6_' + rsp, ('\r\n'.join(cmd) + '\r\n').encode(locale.getpreferredencoding(False)),
+                  WORK + '\\' + rsp)
         cl = f'cl @"{WORK}\\{rsp}"'
     p = run_bat(list(setup) + [f'mkdir "{objdir}"', cl,
                  f'cd /d "{objdir}" && tar -cf ..\\obj_{stamp}.tar *.obj 2>nul'])
