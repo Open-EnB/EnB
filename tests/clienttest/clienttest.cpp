@@ -88,7 +88,7 @@ class FontSys : public RefCountClass {};	// ui_line_display.h's text objects, co
 #include "..\..\..\app\packets\pkfindmember.h"
 #include "..\..\..\app\packets\pkclientchat.h"
 #include "..\..\..\app\packets\pkguildranknamesrequestclient.h"
-#include "..\..\..\app\client\aux_roots_types.h"
+#include "..\..\..\app\shared\auxdata\aux_roots_types.h"
 #include "..\..\..\app\client\co_subtypes.h"
 #include "..\..\..\app\client\postate.h"
 #include "..\..\..\app\client\extrap.h"
@@ -1220,7 +1220,7 @@ static void Test_Subtypes(SpaceClientClass *client)
 	}
 
 	ClientObjectClass *object28 = client->Find_Object(id28);
-	Check(object28 != 0 && object28->Type == 28 && object28->Unknown_6F5DC0(),
+	Check(object28 != 0 && object28->Type == 28 && object28->Is_Turret(),
 		"CREATE 4 type 28 (game id 4200): in the table, and 0x6F5DC0 (SET_TARGET's test) says type 28");
 	if (object28 != 0) {
 		Unknown70E5A0Class *type28 = (Unknown70E5A0Class *)object28;

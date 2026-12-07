@@ -109,7 +109,7 @@ void GalaxyMapClient::Unknown_7A4C50(SpaceClientClass *sclient, LinearBuffer &bu
 	int size = bits.NumBytes;
 	request.Write(&size, 4);
 	request.Write(bits.Buffer, size);
-	sclient->Send_Packet(&GalaxyMapRequestPacketClass(0, request, channel, ShowAll));
+	sclient->Send_Packet(&GalaxyMapRequestPacketClass(GALAXY_MAP_REQUEST_DATA, request, channel, ShowAll));
 	Version = 1;
 	RequestCount++;
 }
@@ -181,7 +181,7 @@ void GalaxyMapClient::Unknown_7A52F0(LinearBuffer &buffer)
 		delete ExploredBits;
 		ExploredBits = NULL;
 	}
-	ExploredBits = new BitSet(data = buffer.Buffer, buffer.Get_Size());
+	ExploredBits = new BitSet(data = buffer.Get_Buffer(), buffer.Get_Size());
 	buffer.Skip(buffer.Get_Size());
 
 
@@ -197,7 +197,7 @@ bool GalaxyMapClient::Unknown_7A5400(const RefCountPtr<GalaxyMapSectorClass> &se
 
 	FAIL_IF(!sector) return(false);
 	if (ExploredBits == NULL) return(false);
-	int id = sector.Peek()->GalaxyMapID;	return(ExploredBits->Is_Set(id));
+	return(ExploredBits->Is_Set(sector->Get_Galaxy_Map_ID()));
 }
 
 // 0x7A5470
@@ -225,7 +225,7 @@ bool GalaxyMapClient::Toggle_Show_All(SpaceClientClass *client)
 	ShowAll = !ShowAll;
 	LinearBuffer request(0x400, 0x400);
 	int channel = client->PlayerID;
-	client->Send_Packet(&GalaxyMapRequestPacketClass(1, request, channel, ShowAll));
+	client->Send_Packet(&GalaxyMapRequestPacketClass(GALAXY_MAP_REQUEST_SHOW_ALL, request, channel, ShowAll));
 	return(ShowAll);
 }
 

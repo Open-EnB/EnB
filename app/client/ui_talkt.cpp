@@ -19,7 +19,7 @@
 #include "local_interface_sort.h"
 #include "..\audio\soundlib.h"
 #include "..\packets\pktalktreeaction.h"
-#include "..\shared\unknown_font_split_string.h"
+#include "..\shared\split_string_font.h"
 #include "..\shared\g_assert.h"
 #include "..\shared\auth_product.h"
 
@@ -42,7 +42,7 @@
 
 #include "..\shared\unknown_4a1590.h"
 #include "..\input\input.h"	// Clear_Input_Queue (0x42EB20)
-#include "..\shared\ro_funcs.h"	// Unknown_497300 (ro_funcs.cpp)
+#include "..\shared\ro_funcs.h"	// the render-object helpers (ro_funcs.cpp)
 #include "control_key_list.h"	// ControlKeyListClass: InterfaceMemberClass +0x4C (Add 0x721E60, Remove 0x721EF0), keyed by kernel.h's KernelEventClass
 
 
@@ -63,7 +63,7 @@ inline void Unknown_Empty(std::string &text) { text.erase(); }	// NAME 1 neutral
 
 
 
-inline bool Is_Hovered_Front(GadgetClass *gadget) { return((bool)(gadget->Is_Mouse_Over() ? gadget->Unknown2C_03 : 0)); }	// device (D302): inline-helper, holds 0x64E7A0	// (inline: 0x64E7A0's bit test, one word load)  // NAME 3 agree qwen+sonnet [gadget 2]; was Is_Unknown2C_02_03: neutral (D10)
+
 
 // NOT EXACT: 0x64B6E0 (the constructor: the +0x174 stores scheduled after the fill's setup)
 TalkTreeInterface::TalkTreeInterface(SpaceClientClass *client, int mode) :
@@ -170,7 +170,7 @@ void TalkTreeInterface::One_Time()
 
 		G_ASSERT(NPCLines[lp]);
 	}
-	NPCTextSplit = new FontSplitStringClass(NPCLines[0]->Font);
+	NPCTextSplit = new SplitStringFontClass(NPCLines[0]->Font);
 	for (int i = 0; i < ANSWER_COUNT; i++) {
 		sprintf(name, "ANSWER%02d", i);
 		Buttons[i + 1] = new ButtonGadgetClass(InterfaceMesh, name, GadgetClass::LEFTPRESS | GadgetClass::LEFTRELEASE | GadgetClass::RIGHTPRESS | GadgetClass::RIGHTRELEASE, 4);
@@ -398,7 +398,7 @@ void TalkTreeInterface::Process_Packet(TalkTreePacketClass *packet)
 	}
 	Clear_Responses(Responses);
 	packet->Swap_Responses(Responses);
-	NPCTextSplit->Split(packet->NPCSay.c_str(), (float)NPCLineWidth, 0);
+	NPCTextSplit->Split_String(packet->NPCSay.c_str(), (float)NPCLineWidth, 0);
 	if (NPCSpeechHandle) { NPCSpeechHandle->Stop(true); NPCSpeechHandle = NULL; } NpcSoundFileName.erase();	// Unknown_64E640, written inline
 	NpcSoundFileName = packet->NPCSoundFileName;
 	Unknown_64DB20(true);
@@ -777,7 +777,7 @@ bool TalkTreeInterface::Unknown_64DF80(bool clear)
 		FAIL_IF(!font) continue;
 		if (lp < count) {
 			TalkTreeResponseStruct &entry = Responses[lp];
-			FontSplitStringClass split(font->Font, entry.Text.c_str(), (float)AnswerLineWidth, 0);
+			SplitStringFontClass split(font->Font, entry.Text.c_str(), (float)AnswerLineWidth, 0);	// NAME 2 builder
 			std::string text(split.Get(0));	// NAME 3 agree qwen+sonnet
 			if (split.Count() > 1) {
 				Unknown16C[lp] = true;
@@ -845,8 +845,8 @@ void TalkTreeInterface::Unknown_64E7A0()
 		if (!Buttons[lp]->Is_Enabled()) {
 			break;
 		}
-		if (Is_Hovered_Front(Buttons[lp])) {
-			bttn_obj = Unknown_497300(Buttons[lp]->Peek_Render_Obj());
+		if (Buttons[lp]->Is_Hovered_Front()) {
+			bttn_obj = Create_Peek(Buttons[lp]->Peek_Render_Obj());
 			active = lp - 1;
 			break;
 		}
@@ -884,7 +884,7 @@ void TalkTreeInterface::Unknown_64E7A0()
 
 
 	FAIL_IF(!font) return;
-	const TalkTreeResponseStruct &response = Responses[Unknown174];	FontSplitStringClass split(font->Font, response.Text.c_str(), (float)AnswerLineWidth, 0);
+	const TalkTreeResponseStruct &response = Responses[Unknown174];	SplitStringFontClass split(font->Font, response.Text.c_str(), (float)AnswerLineWidth, 0);	// NAME 2 builder [split 2]
 	int count = split.Count();
 	for (int i = 0; i < count; i++) {
 		if (!font) {

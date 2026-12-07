@@ -21,7 +21,7 @@
 #include "..\shared\auth_product.h"
 
 #include "..\common\itemtype.h"	// Trade_Category_Names (0xBAE854): the categories' names ('Devices', ...)
-#include "..\shared\money_operators.h"	// money.cpp's operators: != 0x4F0640, < 0x4F0680, * 0x4F0580 / 0x4F05C0, + 0x4F0500
+// (money.cpp's free operators: money.h)	// money.cpp's operators: != 0x4F0640, < 0x4F0680, * 0x4F0580 / 0x4F05C0, + 0x4F0500
 
 
 
@@ -62,7 +62,7 @@ static const char *Unknown_B8BE98[13] = { "category00", "category01", "category0
 #include "control_key_list.h"	// ControlKeyListClass: InterfaceMemberClass +0x4C, keyed by kernel.h's KernelEventClass
 
 #include "..\shared\ro_funcs.h"	// Unknown_496AE0 (ro_funcs.cpp)
-inline float Get_Slider_Value(GadgetInvSlider *slider) { return(slider->Value); }	// device (D302): inline-helper, holds 0x651510	// (0x651510 reads it through st0: an accessor's return)  // NAME 1 [slider 2]: neutral (D10)
+
 inline void TradeInterface::Close_Box() { if (View && View->Unknown34) View->Unknown34->Unknown_5896C0("BUY_CONFIRMATION"); Unknown174 = 0; }	// (0x652E70's body)
 
 
@@ -95,7 +95,7 @@ inline void TradeInterface::Close_Box() { if (View && View->Unknown34) View->Unk
 
 
 // @0x650560
-TradeInterface::TradeInterface(SpaceClientClass *client) : InventoryInterface(client, 7), LastItemTypes(0), CategoryCount(0), SelectedCategory(-2), LastCargoSlot(-1),
+TradeInterface::TradeInterface(SpaceClientClass *client) : InventoryInterface(client, KIND_VENDOR_TRADE), LastItemTypes(0), CategoryCount(0), SelectedCategory(-2), LastCargoSlot(-1),
 	Slider(NULL), HighlightedSlot(-1), Unknown174(0), RebuildFrames(0) {
 	memset(Unknown0D4, 0, sizeof(Unknown0D4));
 	memset(HighlightProxies, 0, sizeof(HighlightProxies));
@@ -297,7 +297,7 @@ void TradeInterface::Update_Render()
 	}
 	if (RebuildFrames > 0 || (cargo && cargo->Unknown_59FE10()->Unknown_18())) {
 		InvDataClass *inv = Unknown_59FE10();
-		float value = Get_Slider_Value(Slider);
+		float value = Slider->Get_Value();	// NAME 2 builder: the slider's position, set back after the refilter
 		if (SelectedCategory == -3) {
 			Show_Buy_Back();
 		} else {

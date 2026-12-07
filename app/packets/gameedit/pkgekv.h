@@ -3,8 +3,8 @@
 **	This file is a reconstruction from the retail client.exe (SHA-256 249f8524...51c4).
 **	Original location: e:\build\beta\G\app\Packets\gameedit\pkgekv.h (the .cpp named by its asserts)
 **
-**	The packet classes of client 0x85E640-0x85F220 rebuilt so far (opcode 30006); the file's other classes
-**	are still declared in pk_classes.h.
+**	The packet classes of client 0x85E640-0x85F220 (opcode 30006).
+**
 */
 
 

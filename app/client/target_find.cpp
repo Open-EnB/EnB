@@ -7,7 +7,7 @@
 #include "radar_data.h"
 #include "..\shared\g_assert.h"
 #include "..\shared\auxdata\auxdata.h"
-#include "aux_group.h"
+#include "..\shared\auxdata\aux_group.h"
 #include <algorithm>
 #include "..\shared\auth_product.h"
 #include "distance_calc_client.h"	// 0x7E6060 / 0x7E6130
@@ -251,7 +251,7 @@ unsigned TargetFindClass::Get_Flags(ClientObjectClass *co)
 	if (co->Relationship.IsAttacking) {
 		flags = TARGET_FIND_ATTACKING;
 	}
-	if (co->Type == 1) {
+	if (co->Type == OBJECT_TYPE_PC) {
 		flags |= TARGET_FIND_AVATAR;
 		if (co->GameID == Client->AvatarID) {
 			flags |= TARGET_FIND_SELF;

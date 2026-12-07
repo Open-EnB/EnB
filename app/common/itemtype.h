@@ -24,11 +24,60 @@ extern const char *Trade_Category_Names[];		// 0xBAE854: the trade window's cate
 
 
 // An item's type: the client's FAIL_IF texts 'item_type <= ITEMTYPE_NONE', 'item_type >= NUM_ITEMTYPE'.
-enum ItemTypeEnum { ITEMTYPE_NONE = -1, ITEMTYPE_MISSILE = 15, NUM_ITEMTYPE = 19 };	// NAME 2: the client's 'UnknownItemType'; ITEMTYPE_MISSILE: the name 'Missile' (index 15) that 'Launcher' maps to
+enum ItemTypeEnum	// NAME 2: the client's 'UnknownItemType'
+{
+	ITEMTYPE_NONE = -1,	// NAME 5 assert: 'item_type <= ITEMTYPE_NONE'
+	ITEMTYPE_SYSTEM = 0,	// NAME 2 builder: 'System' of 0xBAE800
+	ITEMTYPE_WEAPON,	// NAME 2 builder: 'Weapon' of 0xBAE800
+	ITEMTYPE_SHIELD,	// NAME 2 builder: 'Shield' of 0xBAE800
+	ITEMTYPE_SENSOR,	// NAME 2 builder: 'Sensor' of 0xBAE800
+	ITEMTYPE_EJECTION,	// NAME 2 builder: 'Ejection' of 0xBAE800
+	ITEMTYPE_TURRET,	// NAME 2 builder: 'Turret' of 0xBAE800
+	ITEMTYPE_ENGINE,	// NAME 2 builder: 'Engine' of 0xBAE800
+	ITEMTYPE_POWER,	// NAME 2 builder: 'Power' of 0xBAE800
+	ITEMTYPE_CONTROLLER,	// NAME 2 builder: 'Controller' of 0xBAE800
+	ITEMTYPE_ROBOT,	// NAME 2 builder: 'Robot' of 0xBAE800
+	ITEMTYPE_AMMO,	// NAME 2 builder: 'Ammo' of 0xBAE800
+	ITEMTYPE_EQUIPABLE,	// NAME 2 builder: 'Equipable' of 0xBAE800
+	ITEMTYPE_ACTIVATABLE,	// NAME 2 builder: 'Activatable' of 0xBAE800
+	ITEMTYPE_BASE,	// NAME 2 builder: 'Base' of 0xBAE800
+	ITEMTYPE_BEAM,	// NAME 2 builder: 'Beam' of 0xBAE800
+	ITEMTYPE_MISSILE,	// NAME 2 builder: 'Missile' of 0xBAE800
+	ITEMTYPE_PROJECTILE,	// NAME 2 builder: 'Projectile' of 0xBAE800
+	ITEMTYPE_COUNTER,	// NAME 2 builder: 'Counter' of 0xBAE800
+	ITEMTYPE_OVERRIDE,	// NAME 2 builder: 'Override' of 0xBAE800
+	NUM_ITEMTYPE	// NAME 5 assert: 'item_type >= NUM_ITEMTYPE' (19: the table's twentieth name, 'All', is not below it)
+};
 // An item's basic type: 'a <= BASICITEMTYPE_NOT_BASIC', 'a >= NUM_BASICITEMTYPE'.
-enum BasicItemTypeEnum { BASICITEMTYPE_NOT_BASIC = -1, NUM_BASICITEMTYPE = 8 };	// NAME 2: the client's 'UnknownBasicItemType'
+enum BasicItemTypeEnum	// NAME 2: the client's 'UnknownBasicItemType'
+{
+	BASICITEMTYPE_NOT_BASIC = -1,	// NAME 5 assert: 'a <= BASICITEMTYPE_NOT_BASIC'
+	BASICITEMTYPE_LOOT = 0,	// NAME 2 builder: 'Loot' of 0xBAE8A8
+	BASICITEMTYPE_QUEST_ITEM,	// NAME 2 builder: 'Quest Item' of 0xBAE8A8
+	BASICITEMTYPE_DELIVERY_ITEM,	// NAME 2 builder: 'Delivery Item' of 0xBAE8A8
+	BASICITEMTYPE_TRADE_GOOD,	// NAME 2 builder: 'Trade Good' of 0xBAE8A8
+	BASICITEMTYPE_COMPONENT,	// NAME 2 builder: 'Component' of 0xBAE8A8
+	BASICITEMTYPE_HARVESTABLE,	// NAME 2 builder: 'Harvestable' of 0xBAE8A8
+	BASICITEMTYPE_RESOURCE,	// NAME 2 builder: 'Resource' of 0xBAE8A8
+	BASICITEMTYPE_OTHER,	// NAME 2 builder: 'Other' of 0xBAE8A8
+	NUM_BASICITEMTYPE	// NAME 5 assert: 'a >= NUM_BASICITEMTYPE'
+};
 // An item list's sort order: 'a <= ITEMSORT_NAME_ASC', 'a >= NUM_ITEMSORT' (0 is 'no sort').
-enum ItemSortEnum { ITEMSORT_NONE = 0, ITEMSORT_NAME_ASC = 1, NUM_ITEMSORT = 11 };	// NAME 3 agree qwen+sonnet [ItemSortEnum, ITEMSORT_NONE 2 builder, ITEMSORT_NAME_ASC 2 builder, NUM_ITEMSORT 2 builder]: the client's 'UnknownItemSortEnum'; ITEMSORT_NONE: the name 'no sort'
+enum ItemSortEnum	// NAME 3 agree qwen+sonnet
+{
+	ITEMSORT_NONE = 0,	// NAME 2 builder: 'no sort' of 0xBAE920
+	ITEMSORT_NAME_ASC,	// NAME 5 assert: 'a <= ITEMSORT_NAME_ASC', 'name ascending' of 0xBAE920
+	ITEMSORT_NAME_DESC,	// NAME 2 builder: 'name descending' of 0xBAE920
+	ITEMSORT_TECH_ASC,	// NAME 2 builder: 'tech ascending' of 0xBAE920
+	ITEMSORT_TECH_DESC,	// NAME 2 builder: 'tech descending' of 0xBAE920
+	ITEMSORT_TYPE_ASC,	// NAME 2 builder: 'type ascending' of 0xBAE920
+	ITEMSORT_TYPE_DESC,	// NAME 2 builder: 'type descending' of 0xBAE920
+	ITEMSORT_QUALITY_ASC,	// NAME 2 builder: 'quality ascending' of 0xBAE920
+	ITEMSORT_QUALITY_DESC,	// NAME 2 builder: 'quality descending' of 0xBAE920
+	ITEMSORT_VALUE_ASC,	// NAME 2 builder: 'value ascending' of 0xBAE920
+	ITEMSORT_VALUE_DESC,	// NAME 2 builder: 'value descending' of 0xBAE920
+	NUM_ITEMSORT	// NAME 5 assert: 'a >= NUM_ITEMSORT'
+};
 
 bool String_To_Value(const char *buf, ItemTypeEnum *item_type);				// 0x843110
 char *Value_To_String(char *buf, int size, ItemTypeEnum item_type);			// 0x8431B0

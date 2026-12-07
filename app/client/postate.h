@@ -32,7 +32,7 @@ class ComponentPositionalUpdatePacketClass;
 class AdvancedPositionalUpdatePacketClass;
 class FormationPositionalUpdatePacketClass;
 class SpaceClientClass;
-class DeltaContainer;
+
 
 
 // A state that forwards every slot to a second one (vtable 0xB026EC; no constructor call found in the client)
@@ -57,7 +57,7 @@ public:
 	ConstantPositionalStateClass(ConstantPositionalUpdatePacketClass *packet);	// 0x714B50  // NAME 1 [packet]: what the handler passes
 	void Update(ConstantPositionalUpdatePacketClass *packet);	// 0x714D50	// NAME 5 thunk probable [packet 1]; was Unknown_714D50
 
-	virtual int Get_Type() { return(1); }									// +0x04 0x714BE0
+	virtual int Get_Type() { return(CONSTANT); }									// +0x04 0x714BE0  // NAME 5 assert: the base's
 	virtual Matrix3D Get_Current_Transform(unsigned int time) { return(Transform); }			// +0x08 0x714C00  // NAME 5 thunk confirmed [time 2 builder]; was Unknown_08: the base's
 	virtual Vector3 Get_Current_Position(unsigned int time) { return(Position); }			// +0x0C 0x714C70  // NAME 5 thunk confirmed [time 2 builder]; was Unknown_0C: the base's
 	virtual Vector3 Get_Current_Velocity(unsigned int time) { return(Vector3(0.0f, 0.0f, 0.0f)); }	// +0x10 0x714CA0  // NAME 5 thunk confirmed [time 2 builder]; was Unknown_10: the base's
@@ -92,7 +92,7 @@ public:
 	SimplePositionalStateClass(SimplePositionalUpdatePacketClass *packet);	// 0x715AB0  // NAME 1 [packet]: what the handler passes
 	void Unknown_715C20(SimplePositionalUpdatePacketClass *packet);	// 0x715C20  // NAME 1 [packet]: what the handler passes
 
-	virtual int Get_Type() { return(3); }		// +0x04 0x715B50
+	virtual int Get_Type() { return(SIMPLE); }		// +0x04 0x715B50  // NAME 5 assert: the base's
 };
 
 // Type 5, PLANET_POSITIONAL_UPDATE 63's state (vtable 0xB02818, 0x0C bytes)
@@ -102,7 +102,7 @@ public:
 	PlanetPositionalStateClass(PlanetPositionalUpdatePacketClass *packet, ClientClass *client);	// 0x715CF0  // NAME 1 [packet, client]: what the handler passes
 	void Update(PlanetPositionalUpdatePacketClass *packet);	// 0x715E60	// NAME 5 thunk probable [packet 1]; was Unknown_715E60
 
-	virtual int Get_Type() { return(5); }		// +0x04 0x715D90
+	virtual int Get_Type() { return(PLANET); }		// +0x04 0x715D90  // NAME 5 assert: the base's
 
 	ClientClass *Client;						// +0x08  // NAME 2: what the handler passes
 };
@@ -114,7 +114,7 @@ public:
 	ComponentPositionalStateClass(ComponentPositionalUpdatePacketClass *packet, ClientClass *client);	// 0x717EF0  // NAME 1 [packet, client]: what the handler passes
 	void Unknown_718080(ComponentPositionalUpdatePacketClass *packet, ClientClass *client);	// 0x718080  // NAME 1 [packet, client]: what the handler passes
 
-	virtual int Get_Type() { return(11); }	// +0x04 0x717FB0
+	virtual int Get_Type() { return(COMPONENT); }	// +0x04 0x717FB0  // NAME 5 assert: the base's
 
 	int TractorID;								// +0x08 (the packet's)  // NAME 3 agree qwen+sonnet: the packet's TractorID
 	int TractorEffectID;						// +0x0C (the packet's)  // NAME 3 agree qwen+sonnet: the packet's TractorEffectID
@@ -168,7 +168,7 @@ public:
 	bool Unknown_7165D0(AdvancedPositionalUpdatePacketClass *packet, StateNode *extrap, unsigned int time, unsigned int other_time);	// 0x7165D0  // NAME 1 neutral [packet 1 neutral, extrap 1 neutral, time 2 builder, other_time 2 builder]: neutral
 	bool Unknown_7166A0(StateNode *extrap, unsigned int time, unsigned int other_time);	// 0x7166A0  // NAME 1 neutral [extrap 1 neutral, time 2 builder, other_time 2 builder]: neutral
 
-	virtual int Get_Type() { return(8); }		// +0x04 0x715FB0
+	virtual int Get_Type() { return(SHIP); }		// +0x04 0x715FB0  // NAME 5 assert: the base's
 	virtual Matrix3D Get_Current_Transform(unsigned int time);		// +0x08 0x716CA0  // NAME 5 thunk confirmed [time 2 builder]; was Unknown_08: the base's
 	virtual Vector3 Get_Current_Position(unsigned int time);		// +0x0C 0x716B50  // NAME 5 thunk confirmed [time 2 builder]; was Unknown_0C: the base's
 	virtual Vector3 Get_Current_Velocity(unsigned int time);		// +0x10 0x716BC0  // NAME 5 thunk confirmed [time 2 builder]; was Unknown_10: the base's
@@ -194,7 +194,7 @@ public:
 	void Unknown_717430(Vector2 *zband, AuxDataClass *aux_data, unsigned int time, float *turn, float *tilt, int *move_direction, bool fixed_speed);	// 0x717430 (sclient.cpp's input; '*move_direction == 0' on line 977)  // NAME 1 neutral [zband 2, aux_data 1, time 1, turn 1, tilt 1, move_direction 5 assert, fixed_speed 1]: sclient.cpp passes &ZBand (unread); '*move_direction == 0' is the client's assert
 	void Unknown_7179A0(Vector2 *zband, AuxDataClass *aux_data, unsigned int time, bool level, bool auto_level);	// 0x7179A0 (sclient.cpp's input: 0x745B20 ...)  // NAME 1 neutral [zband 2, aux_data 1, time 1, level 1, auto_level 1]: sclient.cpp passes &ZBand (unread)
 
-	virtual int Get_Type() { return(4); }		// +0x04 0x7170F0
+	virtual int Get_Type() { return(AVATAR); }		// +0x04 0x7170F0  // NAME 5 assert: the base's
 	virtual void Unknown_34(unsigned int time, AdvancedPositionalUpdatePacketClass *packet, unsigned int duration);	// +0x34 0x717CC0  // NAME 1 neutral [time 2 builder, packet 1 neutral, duration 1 neutral]: as the base's
 	virtual unsigned int Unknown_38(unsigned int time);	// +0x38 0x717ED0 (0)  // NAME 1 neutral [time 2 builder]: as the base's
 
@@ -278,7 +278,7 @@ public:
 	RelativePositionalStateClass(ClientClass *client, int game_id, const Vector3 &offset, const Quaternion &orientation);	// 0x715270  // NAME 2 [client, game_id, offset, orientation]: the members they set
 	PositionalStateClass *Unknown_715360();			// 0x715360 (the other object's state, or 0)
 
-	virtual int Get_Type() { return(9); }		// +0x04 0x7152F0
+	virtual int Get_Type() { return(RELATIVE_STATE); }		// +0x04 0x7152F0  // NAME 5 assert: the base's
 	virtual Vector3 Get_Current_Position(unsigned int time);		// +0x0C 0x715390 (the other's position plus Offset)  // NAME 5 thunk confirmed [time 2 builder]; was Unknown_0C: the base's
 	virtual Matrix3D Get_Current_Transform(unsigned int time);		// +0x08 0x715450  // NAME 5 thunk confirmed [time 2 builder]; was Unknown_08: the base's
 	virtual Vector3 Get_Current_Velocity(unsigned int time);		// +0x10 0x715510 (the other's velocity)  // NAME 5 thunk confirmed [time 2 builder]; was Unknown_10: the base's

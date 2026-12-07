@@ -55,13 +55,13 @@ void PxBoxCallback::Add_Filter(int mask, int test)
 // 0x4520D0
 void PxBoxCallback::On_Enter(PxBox *box)
 {
-	Callback(((PxObject *)Owner)->Owner, ((PxObject *)box->Owner)->Owner, PX_EVENT_ENTER);
+	Callback(((PxObject *)Owner)->Owner, ((PxObject *)box->Get_Owner())->Owner, PX_EVENT_ENTER);
 }
 
 // 0x452100
 void PxBoxCallback::On_Exit(PxBox *box)
 {
-	Callback(((PxObject *)Owner)->Owner, ((PxObject *)box->Owner)->Owner, PX_EVENT_EXIT);
+	Callback(((PxObject *)Owner)->Owner, ((PxObject *)box->Get_Owner())->Owner, PX_EVENT_EXIT);
 }
 
 /*

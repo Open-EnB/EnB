@@ -1,8 +1,9 @@
 // Earth & Beyond client (reconstruction): app\Client\ui_jobs.cpp. Notes at the end of the file.
-#include "aux_item.h"	// the item family's constructors (0x5A4A70 numbers them); <stdio.h> through aux_roots.h
+#include "..\shared\auxdata\aux_item.h"	// the item family's constructors (0x5A4A70 numbers them); <stdio.h> through aux_roots.h
 #include <stdlib.h>
 #include <string.h>
 #include "ui_jobs.h"
+#include "sclient.h"	// SpaceClientClass (the header above has the views only)
 #include "client.h"
 #include "sbaseview.h"
 #include "gadget.h"
@@ -17,7 +18,6 @@
 #include "..\audio\soundlib.h"
 #include "fontmanager.h"	// FontSys, FontManagerClass (0xBE67C4) and fontdatabase.h's FontStringFilesClass (0xBE67BC)
 #include "..\shared\auth_product.h"
-
 
 
 
@@ -138,7 +138,7 @@ void JobsInterface::One_Time()
 	Unknown0F8[1]->Enable(false);
 	Unknown0F8[1]->Unknown_8C(true);
 	ListSlider = new GadgetSlider(false);
-	ListSlider->Attach(Unknown_497300(InterfaceMesh->Peek_Mesh_Object()), 0, 0);
+	ListSlider->Attach(Create_Peek(InterfaceMesh->Peek_Mesh_Object()), 0, 0);
 	Unknown64.Unknown_6870E0(ListSlider, 0x16, View, 1, 0);
 	Unknown_5BB4F0(ListSlider);
 	Unknown0B0 = Create_NEW(new UIInvRobjStripClass(Client->As_Space_Client(), InterfaceMesh->Peek_Object(), 1, "JNEWS00.C00", 0x12));
@@ -169,8 +169,8 @@ void JobsInterface::Activate()
 	if (State == UI_CLOSED) {
 		InterfaceSortScopeClass scope(this);
 		State = UI_OPEN;
-		SelectedIndex = -1;
-		SelectedJobId = 0;
+		Clear_Selection();
+
 		CurrentCategory = -1;
 		SortReversed = false;
 		Unknown_5A32B0();
@@ -798,27 +798,27 @@ void JobsInterface::On_Job_Description(JobDescriptionPacketClass *packet)
 
 
 
-// Two codeless layers over 0x5A3AF0 for On_Job_Accept_Reply 0x5A3FB0 (budget devices, run 2026-12-02 N25): the client calls 0x5A3AF0 out of line after the job is removed and expands it at the end; the outer layer's dead size() reads cut the nested call
-static inline void Refresh_Job_List(JobsInterface *self) { self->Unknown_5A3AF0(); }	// NAME 2 builder [self 2 builder]: a layer over 0x5A3AF0 (budget device)
-static inline void Refresh_Job_List_After_Delete(JobsInterface *self) { Refresh_Job_List(self); self->Unknown0EC.size(); self->Unknown0EC.size(); self->Unknown0EC.size(); self->Unknown0EC.size(); }	// device (D302): inline-helper, holds 0x5A3FB0; device (D302): dead-read x4, holds 0x5A3FB0	// NAME 2 builder [self 2 builder]: four dead size() reads cut 0x5A3AF0 out of line (lever (d))
-// (inline in 0x5A3FB0 and 0x5A4430: no copy of its own in the client)
-inline void JobsInterface::Remove_Job(int job_id)
-{
-	for (std::list<UIJobsInfoStruct *>::iterator it = Unknown0EC.begin(); it != Unknown0EC.end(); ++it) {
-		UIJobsInfoStruct *job = *it;
-		if (job->Unknown44 == job_id) {
-			if (SelectedJobId == job_id) {
-				SelectedIndex = -1;
-				SelectedJobId = 0;
-			}
-			delete job;
-			{ std::list<UIJobsInfoStruct *>::iterator where = it; Unknown0EC.erase(where++); }	// NAME 2 builder
-			break;
-		}
-	}
-}
+// (Refresh_Job_List / Refresh_Job_List_After_Delete / Remove_Job retired: On_Job_Accept_Reply calls On_Job_Delete directly)
 
-// The job's removal written here (Remove_Job, then 0x5A3AF0 behind two layers) so the list's erase inlines with its own _P++ out of line (0x5A4A50), as the client
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+// 0x5A3FB0: calls On_Job_Delete(SelectedJobId) directly; erase inlines with its own _P++ out of line (0x5A4A50) and inner 0x5A3AF0 out of line, trailing 0x5A3AF0 inlined
 // @0x5A3FB0
 void JobsInterface::On_Job_Accept_Reply(JobAcceptReplyPacketClass *packet)
 {
@@ -857,7 +857,7 @@ void JobsInterface::On_Job_Accept_Reply(JobAcceptReplyPacketClass *packet)
 			break;
 	}
 	if (packet->AcceptStatus == 0 || packet->AcceptStatus == 1) {
-		Remove_Job(SelectedJobId); Refresh_Job_List_After_Delete(this);
+		On_Job_Delete(SelectedJobId);
 
 
 
@@ -871,25 +871,25 @@ void JobsInterface::On_Job_Accept_Reply(JobAcceptReplyPacketClass *packet)
 		SelectedJobId = 0;
 	}
 	Unknown0F8[10]->Enable(false);
-	Unknown_5A3AF0(); (void)(SelectedIndex + 1); (void)(SelectedIndex + 2); (void)(SelectedIndex + 3); (void)(SelectedIndex + 4); (void)(SelectedIndex + 5); (void)(SelectedIndex + 6); (void)(SelectedIndex + 7); (void)(SelectedIndex + 8); (void)(SelectedIndex + 9); (void)(SelectedIndex + 10); (void)(SelectedIndex + 11); (void)(SelectedIndex + 12); (void)(SelectedIndex + 13); (void)(SelectedIndex + 14); (void)(SelectedIndex + 15); (void)(SelectedIndex + 16); (void)(SelectedIndex + 17); (void)(SelectedIndex + 18);	// 18 dead sums at the end grow the pool so Remove_Job's erase inlines (its own _P++ stays out of line: 0x5A4A50)
+	Unknown_5A3AF0();
 }
 
 // @0x5A4430
 void JobsInterface::On_Job_Delete(int job_id)
 {
-	Remove_Job(job_id);
+	for (std::list<UIJobsInfoStruct *>::iterator it = Unknown0EC.begin(); it != Unknown0EC.end(); ++it) {	// NAME 1 neutral: loop iterator
+		UIJobsInfoStruct *job = *it;	// NAME 2 builder: job list entry
+		if (job->Unknown44 == job_id) {
+			if (SelectedJobId == job_id) {
+				Clear_Selection();
+			}
+			delete job;
+			Unknown0EC.erase(it);
+			break;
+		}
+	}
 	Unknown_5A3AF0();
 }
-
-
-
-
-
-
-
-
-
-
 
 
 

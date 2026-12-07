@@ -18,16 +18,14 @@
 #define GUILD_DEFS_H
 
 // NAME 5: the client's Get_Type_Name string 'GuildRankType' (KVPair vtable 0xB01AF4, 0x708240, Type_Name 0x83D8B0), leaf vtable 0xB00A58
-enum GuildRankType { UNKNOWN_B00A58_0 };	// vtable 0xB00A58, 4 bytes
+// (no names for the ranks: a guild has ten, 0-9 in '/gc rankname', and names them itself)
+enum GuildRankType	// vtable 0xB00A58, 4 bytes
+{
+	GUILD_RANK_NONE = -1,	// NAME 1 neutral: what String_To_Value stores for a number out of range; no client string names it
+	NUM_GUILD_RANKS = 10	// NAME 3 agree qwen+sonnet: String_To_Value's bound; no client string names it
+};
 const char *Type_Name(GuildRankType value);	// 0x83D8B0 ('GuildRankType')
 bool String_To_Value(const char *text, GuildRankType *value);	// 0x83D7D0
 char *Value_To_String(char *buf, int size, GuildRankType value);	// 0x83D860
-
-
-
-// The ranks String_To_Value lets through: -1 (none, also what it stores for a number out of range) to 9.
-enum { GUILD_RANK_NONE = -1, NUM_GUILD_RANKS = 10 };	// NAME 3 agree qwen+sonnet [NUM_GUILD_RANKS, GUILD_RANK_NONE 1 neutral]: what they bound (no client string names them)
-
-
 
 #endif

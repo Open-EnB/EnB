@@ -18,7 +18,7 @@
 #include "..\..\wwlib\ref_ptr.h"
 
 class FontSys;
-class FontSplitStringClass;
+class SplitStringFontClass;
 class GadgetSlider;
 class InterfaceMemberClass;
 class SpaceClientClass;
@@ -63,7 +63,7 @@ public:
 	StringEditClass *Edit;									// +0x64  // NAME 2: what it holds
 	std::string Font;									// +0x68 (the lines' string template)  // NAME 2: what it holds
 	std::vector<RefCountPtr<FontSys> > Lines;			// +0x78  // NAME 3 agree qwen+sonnet: what it holds
-	FontSplitStringClass *Split;						// +0x88  // NAME 2: what it holds
+	SplitStringFontClass *Split;						// +0x88  // NAME 2: what it holds
 	RefCountPtr<FontSysCursor> Cursor;				// +0x8C (fontsys_cursor.cpp's, 0x685680)  // NAME 3 agree qwen+sonnet: what it is
 	int TopLine;										// +0x90  // NAME 3 agree qwen+sonnet: what it holds
 	int LineCount;										// +0x94  // NAME 2: what it holds

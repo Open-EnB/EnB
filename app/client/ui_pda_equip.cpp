@@ -19,12 +19,12 @@
 #include "fontmanager.h"
 #include "local_interface_sort.h"
 #include "texture.h"
-#include "aux_roots_types.h"
+#include "..\shared\auxdata\aux_roots_types.h"
 #include "..\shared\auxdata\auxdata.h"
 #include "..\shared\g_assert.h"
 #include "ship_stats_display.h"
 #include "ship_equip_pip.h"
-#include "..\shared\ro_funcs.h"	// Unknown_497300 (ro_funcs.cpp)
+#include "..\shared\ro_funcs.h"	// the render-object helpers (ro_funcs.cpp)
 
 #include "vector2i.h"
 static Vector2i Unknown_BE5D28(0x100, 0x100);	// 0xBE5D28 (0x5D10A0), as starmap_data.cpp's LargeTextureSize, nothing reads it  // NAME 1: neutral (D10)
@@ -40,7 +40,7 @@ static Vector2i Unknown_BE5D28(0x100, 0x100);	// 0xBE5D28 (0x5D10A0), as starmap
 #include "..\shared\auxdata\delta_numbering.h"	// 0x5D32D0 numbers the int field's and the slot array's globals
 // @0x5D10C0
 PDAEquipInterface::PDAEquipInterface(SpaceClientClass *client) :
-	InventoryInterface(client, 11),
+	InventoryInterface(client, KIND_PDA_EQUIP),
 	ShipPip(NULL),
 	Unknown124(0), Unknown128(0), Unknown12C(0), Unknown130(0), Unknown134(0), Unknown138(0), Unknown13C(0), Unknown140(0), Unknown144(0),
 	StatsDisplay(NULL),
@@ -429,7 +429,7 @@ void PDAEquipInterface::Unknown_A4(std::string &name, int index, int bttn_idx)  
 void PDAEquipInterface::Unknown_5D2B90()  // NAME 1 neutral
 {
 	ClientObjectClass *ship = Client->Get_Ship();	// NAME 2 builder
-	ShipPip->Unknown_542250(Unknown_497300(ship ? ship->RenderObject : NULL));
+	ShipPip->Unknown_542250(Create_Peek(ship ? ship->RenderObject : NULL));
 }
 
 

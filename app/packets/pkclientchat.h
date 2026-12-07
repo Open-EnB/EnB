@@ -3,8 +3,8 @@
 **	This file is a reconstruction from the retail client.exe (SHA-256 249f8524...51c4).
 **	Original location: e:\build\beta\G\app\packets\pkclientchat.h (the name provisional: see the .cpp)
 **
-**	The packet classes of client 0x8785B0-0x87A910 rebuilt so far (opcode 51, 163, 165, 164, 166); the file's other
-**	classes (164, 166) are still declared in pk_classes.h.
+**	The packet classes of client 0x8785B0-0x87A910 (opcode 51, 163, 165, 164, 166).
+**
 */
 
 
@@ -18,6 +18,15 @@
 
 #include "pk.h"
 #include <vector>
+
+enum ClientChatTypeEnum	// NAME 2 builder: the name table 0xBB363C (ClientChatPacketClass::Type)
+{
+	CLIENT_CHAT_TO_TARGET = 0,	// NAME 2 builder: 'To_Target' of 0xBB363C
+	CLIENT_CHAT_TO_GROUP,	// NAME 2 builder: 'To_Group' of 0xBB363C
+	CLIENT_CHAT_TO_GUILD,	// NAME 2 builder: 'To_Guild' of 0xBB363C
+	CLIENT_CHAT_TO_LOCAL_AREA,	// NAME 2 builder: 'To_Local_Area' of 0xBB363C
+	CLIENT_CHAT_TO_ENTIRE_SECTOR	// NAME 2 builder: 'To_Entire_Sector' of 0xBB363C
+};
 
 // opcode 51 (0x0033, CLIENT_CHAT): vtable 0xB09E10, constructor 0x8786E0, 0x20 bytes
 class ClientChatPacketClass : public VirtualPacketClass  // NAME 3 agree qwen+sonnet: Net-7's opcode name CLIENT_CHAT (the Net-7 opcode table; no structure check)

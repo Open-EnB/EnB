@@ -45,13 +45,6 @@ void TractorCameraControllerClass::Start()
 	TargetID = Client->TractorTargetID;
 }
 
-// @0x797740
-void TractorCameraControllerClass::Restart()
-{
-	Stop();
-	Start();
-}
-
 // @0x7974D0
 void TractorCameraControllerClass::Unknown_08(Vector3 *pos, Quaternion *rot, int *mode, int *target)
 {
@@ -110,6 +103,13 @@ void TractorCameraControllerClass::Update_Phase()
 void TractorCameraControllerClass::Stop()
 {
 	Unknown0C->Stop();
+}
+
+// @0x797740
+void TractorCameraControllerClass::Restart()
+{
+	Stop();
+	Start();
 }
 
 // @0x797770

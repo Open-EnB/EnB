@@ -107,7 +107,7 @@ class LeafRecordClass : public RecordClass, public AutoPoolClass<LeafRecordClass
 public:
 	LeafRecordClass(DeltaItem *delta, bool updated) : Delta(delta), Updated(updated) {}  // NAME 2 builder [delta 2, updated 2]
 	virtual int Unknown_04() { return 0; }										// 0x4AA0F0
-	virtual bool Unknown_08(LinearBuffer *buf);						// 0x4AA110
+	virtual bool Unknown_08(LinearBuffer *buf) { if (Updated) { return Delta->Unknown_0C(*buf); } return true; }	// 0x4AA110  // NAME 1 neutral [buf 2]: writes the tree form
 
 	DeltaItem *Delta;					// +0x04  // NAME 2: describes what it does
 	bool Updated;							// +0x08 the value is written  // NAME 2: describes what it does

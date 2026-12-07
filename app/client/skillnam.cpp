@@ -150,7 +150,7 @@ void SkillNamesDatabase::Unload()
 		delete *it;
 		*it = NULL;
 	}
-	_AllSkills.erase(_AllSkills.begin(), _AllSkills.end());
+	_AllSkills.clear();
 	_SkillIndex.clear();
 }
 

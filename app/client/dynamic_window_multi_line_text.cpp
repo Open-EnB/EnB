@@ -3,7 +3,7 @@
 #include "dynamic_window_text.h"
 #include "fontmanager.h"
 #include "aabox.h"
-#include "..\shared\unknown_font_split_string.h"
+#include "..\shared\split_string_font.h"
 #include "..\shared\g_assert.h"
 
 
@@ -326,8 +326,8 @@ void DynamicWindowMultiLineTextClass::Split_Lines(float width)
 
 	FAIL_IF(CharacterHeight <= 0) return;
 
-	FontSplitStringClass split(SampleFont->Font, Text.c_str(), width, 0);
-	split.Split(Text.c_str(), width, 0);
+	SplitStringFontClass split(SampleFont->Font, Text.c_str(), width, 0);	// NAME 2 builder
+	split.Split_String(Text.c_str(), width, 0);
 	int count = split.Count();
 	float height = count * CharacterHeight;
 	DisplayedLines = count;

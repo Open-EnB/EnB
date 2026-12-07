@@ -7,8 +7,8 @@
 #include "..\..\wwlib\inisup.h"
 #include "..\..\wwlib\wwstring.h"
 
-#define NUMBER_PLAYER_RACES		3	// the FAIL_IF's (Terran, Jenquai, Progen)
-#define MAX_PLAYER_PROFESSIONS	3	// the FAIL_IF's (warrior, trader, explorer)
+
+
 #define NUM_CHAR_TEMPLATES		9	// the FAIL_IF's: race * 3 + profession
 
 // 0xBA8A08: the templates' names, 0x82F3C0's

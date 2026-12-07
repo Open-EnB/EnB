@@ -27,10 +27,10 @@ KVStringPairClass::KVStringPairClass(const char *key, KVStringAccessorClass *acc
 	Unknown10 = strdup(value);
 }
 
-const char *KVStringPairClass::Get_Type_Name() const
-{
-	return "char *";
-}
+
+
+
+
 KVStringPairClass::~KVStringPairClass()
 {
 	delete Accessor;

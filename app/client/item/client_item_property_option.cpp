@@ -23,7 +23,7 @@ std::string ClientItemPropertyOptionClass::Get_Tooltip()
 
 void ClientItemPropertyOptionClass::Accept(ClientItemPropertyVisitorClass *visitor)
 {
-	visitor->Unknown_00(this);
+	visitor->Visit(this);
 }
 
 /*

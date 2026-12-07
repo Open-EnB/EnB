@@ -14,8 +14,8 @@
 
 #include "fontmanager.h"	// FontSys, the text objects
 #include "..\shared\auxdata\auxdata.h"	// Find: 0x5A8350's 'Missions' (its copy 0x5AA9D0 sits in this object)
-#include "aux_mission.h"			// the mission classes before the skill's: 0x5AA540 numbers T<bool> first, 0x5AADA0 I<MissionStage>
-#include "aux_player.h"				// PlayerAuxDataClass, DeltaMissionClass, DeltaMissionStageClass (0x5A8350)
+#include "..\shared\auxdata\aux_mission.h"			// the mission classes before the skill's: 0x5AA540 numbers T<bool> first, 0x5AADA0 I<MissionStage>
+#include "..\shared\auxdata\aux_player.h"				// PlayerAuxDataClass, DeltaMissionClass, DeltaMissionStageClass (0x5A8350)
 #include "..\audio\soundlib.h"		// SoundLibraryClass::Play_2D_Sound (0x5A8350's mission sounds)
 #include "ui_missn.h"				// Unknown_Strip_Tags (0x5C69D0)
 #include "control_keys_manager.h"	// ControlKeysManager: slots +0x70 / +0x74 call Add_Keys_To_List 0x71A960 / Remove_Keys_From_List 0x71AB40
@@ -62,7 +62,7 @@
 
 
 
-#include "..\shared\unknown_font_split_string.h"	// FontSplitStringClass: the text wrapper Add_Line splits a text with (0x2C bytes, constructor 0x4FA8F0)
+#include "..\shared\split_string_font.h"	// SplitStringFontClass: the text wrapper Add_Line splits a text with (0x2C bytes, constructor 0x4FA8F0)
 
 
 
@@ -479,8 +479,8 @@ void LineDisplayInterface::Add_Line(const char *text, int display_time, const ch
 	}
 	RefCountPtr<LineDisplayTextClass> font_text = Find_Text(font);
 	if (font_text) {
-		FontSplitStringClass *wrap = new FontSplitStringClass(font_text->Font);
-		wrap->Split(text, 575.0f, 0);
+		SplitStringFontClass *wrap = new SplitStringFontClass(font_text->Font);	// NAME 2 builder
+		wrap->Split_String(text, 575.0f, 0);
 		int count = wrap->Count();
 		if (!count) {
 			return;

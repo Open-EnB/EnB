@@ -24,7 +24,6 @@
 
 #include "..\..\wwlib\refcount.h"
 #include "..\shared\gclass.h"
-#include "slist.h"
 
 class UIViewClass;
 class INIClass;
@@ -35,34 +34,19 @@ class InputDispatcherClass;  // sclient.h's: the views' +0x04 (the input dispatc
 class InterfaceStaticSortListClass;  // interface_static_sort_list.cpp's: the views' scene's +0x9C ('ssl')
 class InterfaceMemberClass;
 class SignalMap; class GlobalErrorPacketClass;  // pkglobalerror.h's: slot +0x78's argument
-struct InterfaceGadgetEntryStruct;  // intrlist.cpp's list entry
-
-// What InterfaceMemberClass holds at +0x64 (0x0C bytes, constructor 0x686FA0; intrlist.cpp's functions), as far as ui_group.cpp calls it
-class InterfaceUnknown64Class  // NAME 1: neutral (D10)
-{
-public:
-	InterfaceUnknown64Class();																// 0x686FA0
-	~InterfaceUnknown64Class();																// 0x686FD0
-	void Activate(InputDispatcherClass *dispatcher, RefCountClass *handler, InterfaceMemberClass *parent);	// 0x6871D0 (activated: the view's dispatcher, +0x70, +0x78)  // NAME 3 agree qwen+sonnet [dispatcher 1 neutral, handler 1 neutral, parent 1 neutral]; was Unknown_6871D0: what intrface.cpp passes
-	void Unknown_6872A0(InputDispatcherClass *dispatcher, InterfaceMemberClass *parent);			// 0x6872A0 (deactivated)  // NAME 1 neutral [dispatcher 1, parent 1]: what intrface.cpp passes
-	void Unknown_687360(UIViewClass *view);													// 0x687360 (onto a new view)  // NAME 1 [view]: what intrface.cpp passes
-	void Unknown_6870E0(GadgetClass *gadget, int id, UIViewClass *view, bool active, bool unknown);	// 0x6870E0: the gadget put in (ui_group.cpp: an id, the view, 1, 1)  // NAME 1 [gadget, id, view, active, unknown]: the entry's members (stored as bytes)
-	void Remove_Gadget(GadgetClass *gadget);												// 0x687150: the gadget taken out (before its delete)  // NAME 3 agree qwen+sonnet [gadget 1 neutral]; was Unknown_687150: what ui_group.cpp passes
-	SList<InterfaceGadgetEntryStruct> List;								// +0x00 (table 0xAFC8DC: 0x6870E0 Add_Head, 0x687150 Remove)  // NAME 1: its type
-};
 
 class KeysSavedEvent;
-class ControlKeysManager;
-class GadgetGroupToFrontEvent;
-struct InterfaceKeyEntryStruct;
 
-struct InterfaceRenderObjEntryStruct;
-class RenderObjClass;
+class GadgetGroupToFrontEvent;
+
+
+
+
 class SceneClass;
 
-#include "control_key_list.h"	// ControlKeyListClass / InterfaceKeyListClass (+0x4C)
+#include "control_key_list.h"	// ControlKeyListClass (+0x4C)
 
-#include "intrlist.h"	// InterfaceUnknown58Class (+0x58)
+#include "intrlist.h"	// InterfaceUnknown58Class (+0x58), InterfaceUnknown64Class (+0x64)
 
 class InterfaceKeyHandlerClass;
 
@@ -70,7 +54,7 @@ class InterfaceKeyHandlerClass;
 // (+0x44 / +0x48 gclass.cpp's two asserted functions), +0x64..+0x78 the one-line defaults 0x515690-0x515750
 // emitted next to smouse.cpp, +0x58 / +0x5C / +0x60 / +0x7C / +0x80 / +0x84 intrface.cpp's (activate /
 // deactivate). The views release them through the RefCountClass at +0x38 (dec [p+0x3C], then [[p+0x38]]'s slot 0)
-class SceneClass;
+
 class InterfaceMemberClass : public GClass, public RefCountClass  // NAME 5 thunk confirmed; was InterfaceClass: 11 of 18 slots land, chance 6.2e-20 (FS 2026-12-04)
 {
 public:
@@ -80,7 +64,7 @@ public:
 	virtual void One_Time() { Initialize(); }												// 0x515690 (the slot +0x10; inline: emitted next to smouse.cpp); Init calls it after construction  // NAME 5 thunk confirmed; was Unknown_54: 6 of 8 hierarchy slots land, chance 4.6e-9 (FS 2026-12-04); hash-identical to Use_Time: the code (the base calls the set-up slot +0x10, MFDInterface's is a set-up body) chooses
 	virtual void Activate();																// 0x541010 (activates: G_ASSERT '!PartialDeactivatedGadget')  // NAME 2 d24: override of the NAME 5 virtual
 	virtual void Deactivate();																// 0x541210 (deactivates when Active)	// NAME 5 thunk confirmed; was Unknown_5C: override of the slot the rows name (0x40182F, 0x403D5A, 0x40508D)
-	virtual void Update_Render();																// 0x540C70 (the views' slot +0x14 under a sort object when Active)  // NAME 5 thunk confirmed; was Unknown_60: 19 of 25 hierarchy slots land, chance 3.7e-20 (FS 2026-12-04); hash-identical to Kill_Clear_Gadget: the code (a per-frame update) chooses
+	virtual void Update_Render() {}																// 0x540C70 (the views' slot +0x14 under a sort object when Active; inline: intrface.obj emits it with its first table, before 0x540C90, and no earlier object's table holds it)  // NAME 5 thunk confirmed; was Unknown_60: 19 of 25 hierarchy slots land, chance 3.7e-20 (FS 2026-12-04); hash-identical to Kill_Clear_Gadget: the code (a per-frame update) chooses
 	virtual void Unknown_64() {}															// 0x5156B0 (the views' slot +0x14 otherwise)
 	virtual bool Process_Input(int key) { return(false); }										// 0x5156D0  // NAME 2 d24: override of the NAME 5 virtual
 	virtual void Unknown_6C(INIClass &ini) {}												// 0x5156F0 (the views' 0x6B4900: SpaceClientClass 0x745080 saves settings.ini through it)  // NAME 3 agree qwen+sonnet [ini]: what 0x745080 passes

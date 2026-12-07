@@ -12,7 +12,7 @@
 
 class INIClass;
 class SceneClass;
-class TextureClass;
+
 #include "vector3.h"
 
 #include "debris.h"

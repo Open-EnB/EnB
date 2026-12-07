@@ -5,7 +5,7 @@
 #include "galaxy_map_client.h"
 #include "fontdatabase.h"
 #include "local_interface_sort.h"
-#include "aux_group.h"
+#include "..\shared\auxdata\aux_group.h"
 #include "..\shared\g_assert.h"
 #include "..\shared\auxdata\auxdata.h"
 #include "..\shared\auxdata\delta_template.h"
@@ -473,9 +473,9 @@ void GalaxyMapPIPClass::Unknown_24(bool modified)
 		return;
 	}
 	if (map->Toggle_Show_All(Client)) {
-		Client->As_Space_Client()->Unknown_74D990(0, "Galaxymap PIP will now show the whole galaxy.", 0);
+		Client->As_Space_Client()->Unknown_74D990(CHAT_TYPE_CONTEXT, "Galaxymap PIP will now show the whole galaxy.", 0);
 	} else {
-		Client->As_Space_Client()->Unknown_74D990(0, "Galaxymap PIP will now show only areas that you have explored.", 0);
+		Client->As_Space_Client()->Unknown_74D990(CHAT_TYPE_CONTEXT, "Galaxymap PIP will now show only areas that you have explored.", 0);
 	}
 }
 

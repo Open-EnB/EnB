@@ -357,7 +357,7 @@ int GuildGMRenameConfirmSectorPacket::Get_Debug_String(char *buffer, int len)  /
 **	  pkemit.py): members from the raw message's Get / Build's Add (sizes) and Print (types,
 **	  names: 'Name=%d'), the constructors' stores in the initialiser list.
 **	* The file name is provisional (provisional, pk + its first named class's name).
-**	* Not rebuilt yet: opcode 197, 201, 210, 211 (declared in pk_classes.h).
+**
 **	* The constructors from fields (0x88C960, 0x88D0A0, 0x88DA60, 0x88E370) have no caller in the client.
 **	  The destructors 0x88BF90, 0x88CC40, 0x88D390, 0x88E650 are written out (empty): the implicit ones
 **	  compiled 6 bytes shorter than the client's.

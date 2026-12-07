@@ -11,7 +11,7 @@
 #ifndef __CHAT_WINDOW_HISTORY_H
 #define __CHAT_WINDOW_HISTORY_H
 
-#include "..\shared\unknown_font_split_string.h"
+#include "..\shared\split_string_font.h"
 #include "..\..\wwlib\ref_ptr.h"
 #include "..\..\wwlib\refcount.h"
 #include "..\..\wwmath\vector3.h"
@@ -78,7 +78,7 @@ public:
 	void Unknown_6818C0();  // 0x6818C0  // NAME 1: neutral (D10)
 
 	std::vector< RefCountPtr<ChatLineData> > History;  // +0x04 (the asserts' History)
-	FontSplitStringClass Splitter;  // +0x14  // NAME 3 agree qwen+sonnet: its class
+	SplitStringFontClass Splitter;  // +0x14  // NAME 3 agree qwen+sonnet: its class
 	RefCountPtr<ChatLineData> NullLine;  // +0x40  // NAME 3 agree qwen+sonnet: 0x682770's not-found return
 	int Unknown44;  // +0x44  // NAME 1: neutral (D10)
 	unsigned int MaxLines;  // +0x48  // NAME 3 agree qwen+sonnet; was Unknown48: neutral (D10)

@@ -33,7 +33,7 @@ std::string ClientItemPropertyTypeClass::Get_Tooltip()
 
 void ClientItemPropertyTypeClass::Accept(ClientItemPropertyVisitorClass *visitor)
 {
-	visitor->Unknown_10(this);
+	visitor->Visit(this);
 }
 
 bool ClientItemPropertyTypeClass::Has_Damage_Type() const

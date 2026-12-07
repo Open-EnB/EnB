@@ -21,7 +21,7 @@
 
 
 
-inline unsigned Unknown_Avatar_ID(ClientClass *client) { return(client->AvatarID); }	// NAME 1 neutral [client 2 builder]: (D10), as ui_cpit.cpp's
+
 
 // @0x59C6F0
 HotKeysInterface::HotKeysInterface(SpaceClientClass *client) :  // NAME 5 thunk confirmed
@@ -114,10 +114,10 @@ bool HotKeysInterface::Process_Input(int key)
 	}
 	switch (key) {
 		case 0:
-			Client->Send_Packet(&MovementPacketClass(Unknown_Avatar_ID(Client), 12));
+			Client->Send_Packet(&MovementPacketClass(Client->Get_Avatar_ID(), MOVE_TYPE_AUTOFOLLOW_TOGGLE));
 			return(true);
 		case 1:
-			Client->Send_Packet(&ActionPacketClass(Unknown_Avatar_ID(Client), 9, Unknown_Avatar_ID(Client), 0));
+			Client->Send_Packet(&ActionPacketClass(Client->Get_Avatar_ID(), 9, Client->Get_Avatar_ID(), 0));
 			return(true);
 		case 2:
 			targeting->Select_Next_Target_Filtered();

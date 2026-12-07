@@ -1,7 +1,7 @@
 // Earth & Beyond client (reconstruction)
 // M1.3's harness (milestones.md 2.1 gates (b) and (c)): every AUX_DATA of a trace goes through the
 // client's decode path into the root its object's CREATE made (the generated roots,
-// app/client/aux_roots.h), is re-encoded from what the decode touched, and compared byte for byte;
+// app/shared/auxdata/aux_roots.h), is re-encoded from what the decode touched, and compared byte for byte;
 // the touched fields are printed for tools/harness/auxreplay.py to compare with the reference decoder's aux-log.
 //
 //     auxreplay IN.txt OUT.txt        (IN: tools/harness/auxreplay.py's message file)
@@ -40,11 +40,25 @@
 #include "encode.h"
 #include "policy.h"
 #include "unknown_changes.h"
+#include "aux_encoder.h"	// the factory roots' policy and encode, shared with tests/auxspawn
 #include "..\duration.h"
+#include "stub_log.h"
+
+// The assert reporters: app.lib's (g_assert.cpp) tell a message server this program does not have, so a
+// failed assert would go unseen. auxreplay.py counts these lines.
+void G_Assert_Report(const char *expr, const char *file, int line)
+{
+	Stub_Log_Line("G_ASSERT failed: %s (%s %d)", expr, file, line);
+}
+
+void Fail_If_Report(const char *expr, const char *file, int line)
+{
+	Stub_Log_Line("FAIL_IF: %s (%s %d)", expr, file, line);
+}
 
 // ------------------------------------------------------------------------- what a decode touched
 
-// The decoders notify a field's parents (Unknown_3C updated, Unknown_40 defaulted, Unknown_44
+// The decoders notify a field's parents (On_Read updated, On_Validate defaulted, On_Invalidate
 // cleared) up to the root. A compound's whole state reaches the root before its fields' (updated)
 // or after them (defaulted, cleared), so a field whose ancestor is listed is dropped, and a
 // compound removes its listed fields: the lists end up as the message gave them.
@@ -115,9 +129,9 @@ template<class R> class Tracked : public R
 public:
 	Tracked(int unknown) : R(unknown) {}
 	Tracked() {}		// Player (its constructor takes nothing)
-	virtual void Unknown_3C(DeltaItem *delta) { R::Unknown_3C(delta); Touched.Note(0, delta); Bump(delta); }
-	virtual void Unknown_40(DeltaItem *delta) { R::Unknown_40(delta); Touched.Note(1, delta); }
-	virtual void Unknown_44(DeltaItem *delta) { R::Unknown_44(delta); Touched.Note(2, delta); }
+	virtual void On_Read(DeltaItem *delta) { R::On_Read(delta); Touched.Note(0, delta); Bump(delta); }
+	virtual void On_Validate(DeltaItem *delta) { R::On_Validate(delta); Touched.Note(1, delta); }
+	virtual void On_Invalidate(DeltaItem *delta) { R::On_Invalidate(delta); Touched.Note(2, delta); }
 };
 
 // The factory 0x6F6000's cases (co.cpp's Unknown_Create_Aux_Root) with tracked roots
@@ -245,59 +259,17 @@ struct Object
 	DeltaChangeTableClass *Changes;
 };
 
-// the policy UnknownSendRootClass::Initialize (0x4A40B0) gives Player: one rule set, always
-// enabled, with "*" INCLUDE (the client's classes are local to auxdata.cpp)
-class HarnessAlwaysClass : public PolicyConditionClass
-{
-public:
-	virtual bool Evaluate(int, int) { return true; }
-	virtual void Attach(PolicyStateClass *, int) {}
-};
-
-class HarnessIncludeAllClass : public PolicyRuleSetClass
-{
-public:
-	HarnessIncludeAllClass() : Condition(Create_NEW((PolicyConditionClass *)new HarnessAlwaysClass))
-	{
-		Add_Rule(AuxDataName("*"), INCLUDE, -1);
-	}
-	HarnessIncludeAllClass(int) : Condition(Create_NEW((PolicyConditionClass *)new HarnessAlwaysClass))
-	{
-		// the factory's roots: the captures never update a whole root, so the fields below it get a
-		// rule of their own (value 1, which the harness clock always passes); the compile then gives
-		// the root DESCEND
-		Add_Rule(AuxDataName("*.*"), INCLUDE, 1);
-		Add_Rule(AuxDataName("*"), INCLUDE, -1);
-	}
-	virtual RefCountPtr<PolicyConditionClass> Get_Condition(int, int) { return Condition; }
-
-	RefCountPtr<PolicyConditionClass> Condition;
-};
-
-// a factory root's encoder state, as UnknownSendRootClass::Initialize makes Player's
+// a factory root's encoder state (aux_encoder.h), as UnknownSendRootClass::Initialize makes Player's
 static void Encoder_State(Object &o)
 {
 	o.Policy = 0;
 	o.Changes = 0;
 	if (o.Root != 0) {
 		o.Policy = new PolicyClass;
-		o.Policy->Add(new HarnessIncludeAllClass(0));
+		o.Policy->Add(new HarnessIncludeFieldsClass);
 		o.Policy->Bind(o.Policy->Create_State(0, 0), o.Root);
 		o.Changes = new DeltaChangeTableClass(o.Root);
 	}
-}
-
-// UnknownSendRootClass::Encode_Changes (0x4A4660) for a root with its policy and change table
-static LinearBuffer *Encode_Changes(AuxDataClass *root, PolicyClass *policy, DeltaChangeTableClass *changes, unsigned int time)
-{
-	changes->Time = time;
-	if (changes->Root->Dirty || changes->Delta->ChangeState != changes->Root->Stamp) {
-		changes->Scan();
-	}
-	if (changes->Entries[root->Unknown7C].Changed > 0) {
-		return root->Encode(policy, changes);
-	}
-	return 0;
 }
 
 // what the collector lists (for a message the encoder doesn't give back): run again on a copy of

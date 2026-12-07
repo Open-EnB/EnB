@@ -270,7 +270,7 @@ bool AttributeDirectory::Attach_Callback(const char *name, AttribCallbackClass *
 
 
 
-// The inlined Advance is the client's with its loop written as a while (attrib_dir.h; HL1, 2026-10-29)
+// The inlined Advance is the client's with its loop written as a while (active_iterators.h; HL1, 2026-10-29)
 bool AttributeDirectory::Detach_Callback(const char *name, AttribCallbackClass *cb)
 {
 	WWPROFILE("AttribDir::Detach_Callback");
@@ -507,7 +507,7 @@ AttributeInfo::AttributeInfo(const char *name) : Name(name), Updates(100), Value
 {
 }
 
-// Exact with Invalidate's loop written as a while (attrib_dir.h; HL1, 2026-10-29)
+// Exact with Invalidate's loop written as a while (active_iterators.h; HL1, 2026-10-29)
 AttributeInfo::~AttributeInfo()
 {
 	ActiveModIterators.Invalidate();
@@ -529,7 +529,7 @@ bool AttributeInfo::Detach_Mod(AttribModClass *mod)
 	if (it == Mods.end()) {
 		return false;
 	}
-	ActiveModIterators.Advance(it);
+	ActiveModIterators.Erasing(it);
 	Mods.erase(it);
 	Recalculate();
 	return true;
@@ -547,7 +547,7 @@ bool AttributeInfo::Detach_Callback(AttribCallbackClass *cb)
 	if (it == Callbacks.end()) {
 		return false;
 	}
-	ActiveCallbackIterators.Advance(it);
+	ActiveCallbackIterators.Erasing(it);
 	Callbacks.erase(it);
 	return true;
 }
@@ -694,7 +694,7 @@ void AttributeInfo::Notify()
 	for (CallbackList::iterator it = Callbacks.begin(); it != Callbacks.end(); ) {
 		AttribCallbackClass *cb = *it;
 		++it;
-		ActiveCallbackIterators.push_back(&it);
+		ActiveCallbackIterators.Push(&it);
 		cb->Value_Changed(Name.c_str(), value);
 		bool ok = ActiveCallbackIterators.Pop();
 		G_ASSERT(ok);
@@ -783,13 +783,13 @@ float AttribShadowClass::Get_Base()
 
 
 
-
-
-
-
 AttribModValueClass::AttribModValueClass(int type, float value, void *owner) : Type(type), Value(value), Owner(owner)
 {
 }
+
+int AttribModValueClass::Get_Type() { return Type; }  // NAME 2 builder
+float AttribModValueClass::Get_Value() { return Value; }  // NAME 2 builder
+void *AttribModValueClass::Get_Owner() { return Owner; }  // NAME 2 builder
 
 AttribIterator::AttribIterator(AttributeDirectory::AttributeMap::iterator cur, AttributeDirectory::AttributeMap::iterator end) : Cur(cur), End(end)
 {
@@ -981,12 +981,12 @@ AttribInfoModIteratorClass::AttribInfoModIteratorClass(AttributeInfo *info) : Cu
 void AttribInfoModIteratorClass::Lock_Next()
 {
 	++Cur;
-	Info->ActiveModIterators.push_back(&Cur);
+	Info->ActiveModIterators.Push(&Cur);
 }
 
 void AttribInfoModIteratorClass::Unlock()
 {
-	bool ok = Info->ActiveModIterators.Pop_Back();
+	bool ok = Info->ActiveModIterators.Pop();  // NAME 2 builder
 	G_ASSERT(ok);
 }
 
@@ -1016,6 +1016,16 @@ AttribDirModIteratorClass::AttribDirModIteratorClass(AttributeDirectory *dir) : 
 	Skip_Empty();
 }
 
+void AttribDirModIteratorClass::Next()  // NAME 2 builder
+{
+	if (++ModCur == ModEnd) {
+		if (++MapCur != MapEnd) {
+			Skip_Empty();
+		}
+	}
+}
+
+
 void AttribDirModIteratorClass::Skip_Empty()
 {
 	while (MapCur != MapEnd) {
@@ -1029,21 +1039,11 @@ void AttribDirModIteratorClass::Skip_Empty()
 }
 
 
-void AttribDirModIteratorClass::Next()
-{
-	if (++ModCur == ModEnd) {
-		if (++MapCur != MapEnd) {
-			Skip_Empty();
-		}
-	}
-}
-
-
 void AttribDirModIteratorClass::Lock_Next()
 {
 	FAIL_IF(MapCur == MapEnd) return;
 	++ModCur;
-	(*MapCur).second->ActiveModIterators.push_back(&ModCur);
+	(*MapCur).second->ActiveModIterators.Push(&ModCur);
 }
 
 

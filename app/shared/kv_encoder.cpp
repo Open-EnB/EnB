@@ -10,7 +10,7 @@
 
 
 
-inline const char *Type_Name(const Vector3 &) { return "Vector3"; }	// NAME 2 builder: the pairs' type-name overload (kv_pair.h's Get_Type_Name passes the value)
+// (Vector3's Type_Name: strconv_lib.h, beside its converters)
 inline const char *Type_Name(const Matrix3D &) { return "Matrix3D"; }	// NAME 2 builder: the pairs' type-name overload (kv_pair.h's Get_Type_Name passes the value)
 
 // accel.cpp's conversions (accel.h)

@@ -11,6 +11,7 @@
 
 class SpaceClientClass;
 class RenderObjClass;
+class UIMeshClass;
 class SlotDataGadget;		// gd_slot_data.h's slot gadgets
 class SlotDataClass;			// slot_data.h's
 class InvDataClass;				// client_item_property_builder.h's (0x59FE10)
@@ -21,7 +22,29 @@ class InvDataClass;				// client_item_property_builder.h's (0x59FE10)
 class InventoryInterface : public SlotDataInterface  // NAME 5 thunk confirmed; was UIInvClass: 3 of 7 slots land, chance 7.4e-07 (FS 2026-12-04)
 {
 public:
-	enum { INV_NONE = 0, INV_VENDOR = 4 };				// InvType's (G_ASSERTs 'InvType != INV_NONE' l.306, 'InvType == INV_VENDOR' l.543 / 570)  // NAME 2 builder: the asserts'
+	// Kind's values: the cases of 0x59F470
+	enum
+	{
+		KIND_SHIP_CARGO = 0,	// NAME 2 builder: the kind's Name 'SHIP_CARGO'
+		KIND_SHIP_EQUIP,	// NAME 2 builder: the kind's Name 'SHIP_EQUIP'
+		KIND_HULK_CARGO,	// NAME 2 builder: the kind's Name 'HULK_CARGO'
+		KIND_HULK_EQUIP,	// NAME 2 builder: the kind's Name 'HULK_EQUIP'
+		KIND_HARVEST_CARGO,	// NAME 2 builder: the kind's Name 'HARVEST_CARGO'
+		KIND_COMMOD_EXCHANGE_CARGO,	// NAME 2 builder: the kind's Name 'COMMOD_EXCHANGE_CARGO'
+		KIND_COMMOD_EXCHANGE_VENDOR,	// NAME 2 builder: the kind's Name 'COMMOD_EXCHANGE_VENDOR'
+		KIND_VENDOR_TRADE,	// NAME 2 builder: the kind's Name 'VENDOR_TRADE'
+		KIND_SHIP_EQUIP_CARGO,	// NAME 2 builder: the kind's Name 'SHIP_EQUIP_CARGO'
+		KIND_SHIP_EQUIP_EQUIP,	// NAME 2 builder: the kind's Name 'SHIP_EQUIP_EQUIP'
+		KIND_PDA_CARGO,	// NAME 2 builder: the kind's Name 'PDA_CARGO'
+		KIND_PDA_EQUIP,	// NAME 2 builder: the kind's Name 'PDA_EQUIP'
+		KIND_MANUFACTURE_DISPLAY,	// NAME 2 builder: the kind's Name 'MANUFACTURE_DISPLAY'
+		KIND_MANUFACTURE_SLOT,	// NAME 2 builder: the kind's Name 'MANUFACTURE_SLOT'
+		KIND_MANUFACTURING_OVERRIDE,	// NAME 2 builder: the kind's Name 'MANUFACTURING_OVERRIDE'
+		KIND_PLAYER_TRADE_DISPLAY,	// NAME 2 builder: the kind's Name 'PLAYER_TRADE_DISPLAY'
+		KIND_TARGET_TRADE_DISPLAY,	// NAME 2 builder: the kind's Name 'TARGET_TRADE_DISPLAY'
+		KIND_PLAYER_VAULT,	// NAME 2 builder: the kind's Name 'PLAYER_VAULT'
+		KIND_REWARD_SLOT	// NAME 2 builder: the kind's Name 'REWARD_SLOT'
+	};
 // (the stand-in build's empty-window constructor went with it, 2026-11-21)
 
 
@@ -58,7 +81,7 @@ public:
 
 // The inventory strip (0xE0 bytes): an inventory window whose slots are sub-objects of a model, kept until the set-up
 // 0x59F2C0 makes a button of each. No table or constructor of its own in the client (the constructor inline in
-// UIInvStripOfClass's, the destructor implicit: 0x59EBB0, the constructors' unwind).
+// its two subclasses', the destructor implicit: 0x59EBB0, the constructors' unwind).
 class UIInvStripClass : public InventoryInterface	// NAME 2: what it is (the week's map calls it the inventory strip)
 {
 public:
@@ -72,19 +95,21 @@ public:
 	std::vector<RenderObjClass *> SlotObjects;				// +0xD0 (the slots' sub-objects, a reference each, until the set-up)  // NAME 3 agree qwen+sonnet; was Robjs: the FAIL_IF's 'robj', plural
 };
 
-// The strip made from a model's sub-objects named by a format ('TSM01A.E%02d' and the index, count of them). Two of
-// it in the client, alike but for the model's call and both in ui_inv.cpp's range before its other code, so a template
-// instantiated there (a reading, NAME 1): MODEL = UIMeshClass at 0x59EA30 (tables 0xAF2414 / 0xAF2408 / 0xAF23FC,
-// destructor 0x59ECD0, deleting 0x59ECA0; no caller) and MODEL = RenderObjClass at 0x59EDC0 (tables 0xAF2644 /
-// 0xAF2638 / 0xAF262C, destructor 0x59EF70, deleting 0x59EF40; the manufacture, analyze, refinery, jobs and player
-// trade windows' slot +0x54). The tables differ from InventoryInterface's only at +0x00 and +0x54.
-template<class MODEL>
-class UIInvStripOfClass : public UIInvStripClass	// NAME 3 agree qwen+sonnet: neutral (D10)
+// The strips made from a model's sub-objects named by a format ('TSM01A.E%02d' and the index, count of them): two classes,
+// alike but for the model's type. Their tables differ from InventoryInterface's only at +0x00 and +0x54.
+// 0x59EA30: tables 0xAF2414 / 0xAF2408 / 0xAF23FC, destructor 0x59ECD0, deleting 0x59ECA0; no caller
+class UIInvMeshStripClass : public UIInvStripClass	// NAME 1 neutral: the strip over a UIMeshClass, after UIInvRobjStripClass
 {
 public:
-	UIInvStripOfClass(SpaceClientClass *client, MODEL *model, int count, const char *format, int kind);	// 0x59EA30, 0x59EDC0 (6 'TSM01A.E%02d' 12, 1 'TSM01A.RESULT' 13, 1 'TSM01A.OVER' 14, 6 'TRADE00A.C%02d' 15, 1 'JNEWS00.C00' 18)  // NAME 1 [client, model]: neutral; NAME 2 [count, format, kind]: what it does with them
+	UIInvMeshStripClass(SpaceClientClass *client, UIMeshClass *model, int count, const char *format, int kind);	// 0x59EA30  // NAME 1 [client 1, model 1, count 2, format 2, kind 2]: the class's name
 };
 
-typedef UIInvStripOfClass<RenderObjClass> UIInvRobjStripClass;	// NAME 3 agree qwen+sonnet: neutral (D10)
+// 0x59EDC0: tables 0xAF2644 / 0xAF2638 / 0xAF262C, destructor 0x59EF70, deleting 0x59EF40; the manufacture, analyze,
+// refinery, jobs and player trade windows' slot +0x54
+class UIInvRobjStripClass : public UIInvStripClass	// NAME 3 agree qwen+sonnet: neutral (D10)
+{
+public:
+	UIInvRobjStripClass(SpaceClientClass *client, RenderObjClass *model, int count, const char *format, int kind);	// 0x59EDC0 (6 'TSM01A.E%02d' 12, 1 'TSM01A.RESULT' 13, 1 'TSM01A.OVER' 14, 6 'TRADE00A.C%02d' 15, 1 'JNEWS00.C00' 18)  // NAME 3 agree qwen+sonnet [client 1, model 1, count 2, format 2, kind 2]
+};
 
 #endif // UI_INV_H

@@ -42,7 +42,7 @@ def cpacket_classes():
     """The classes whose Process_Packet cpacket.cpp defines."""
     out = set()
     for p in (CPACKET, TSK_LOGIN, TSK_GAME):
-        out |= set(re.findall(r'^bool (\w+)::Process_Packet\(void \*\w*\)\s*$', read(p), re.M))
+        out |= set(re.findall(r'^bool (\w+)::Process_Packet\(void \*\w*\)[ \t]*(?://.*)?\r?$', read(p), re.M))
     return out
 
 

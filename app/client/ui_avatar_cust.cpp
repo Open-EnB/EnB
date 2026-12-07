@@ -179,7 +179,7 @@
 // The gadget events' callbacks (SignalBaseClass's, unknown_signalbase.h: vtable 0xAEDB58)
 #include "unknown_signalbase.h"
 
-#include "..\shared\money_operators.h"	// money.cpp's comparisons: == 0x4F0600, >= 0x4F0740
+// (money.cpp's free operators: money.h)	// money.cpp's comparisons: == 0x4F0600, >= 0x4F0740
 
 
 
@@ -381,7 +381,7 @@ static const float UIAvatarCustTilt = 0.75f;			// 0xAEF674 (+0xC0 / +0xC4)  // N
 static const float UIAvatarCustRise = 1.0f;				// 0xAEF678 (+0xC8)  // NAME 1: neutral (D10)
 
 // The window's FlashingGadgetEvent callback: SignalBaseClass::MemberCallback (vtable 0xAEF758 over 0xAEDB58), as ui_avatr.cpp's
-typedef SignalBaseClass::MemberCallback<GadgetClass, StarbaseAvatarCreationInterface, void (StarbaseAvatarCreationInterface::*)(FlashingGadgetEvent *, GadgetClass *), FlashingGadgetEvent> UIAvatarCustCallbackClass;	// NAME 1 [UIAvatarCustCallbackClass]: neutral (D10)
+// (SignalMap's template connect builds it in One_Time)
 
 // 0x54B7B0
 StarbaseAvatarCreationInterface::StarbaseAvatarCreationInterface(UIViewClass *view, LayerClass &layer) :	// a reference: retail's ...@PAVUIViewClass@@AAVLayerClass@@@Z (thunk order, IM3 / N1)
@@ -463,8 +463,8 @@ StarbaseAvatarCreationInterface::~StarbaseAvatarCreationInterface()
 
 // The window made (slot +0x54, as ui_avatr.cpp's constructor 0x553AF0): the player's avatar, its look kept at +0xC0,
 // the tattoo offset (the client copies one Vector3 into +0x30C..+0x314: u, v and the zoom, one member since),
-// the buttons, the turn arrows hidden, the ShipPip, both palettes (four dead Peek() after the second, D272: their
-// ~RefCountPtr out of line as the client's 0x4740B0), the callback, the title and STARBASE_REQUEST (0x551C80 inline)
+// the buttons, the turn arrows hidden, the ShipPip, both palettes (their ~RefCountPtr out of line as the client's
+// 0x4740B0: the uncalled 0x54EE40 called, the callback through SignalMap's template connect), the callback, the title and STARBASE_REQUEST (0x551C80 inline)
 // 0x54BD30
 void StarbaseAvatarCreationInterface::One_Time()
 {
@@ -522,20 +522,20 @@ void StarbaseAvatarCreationInterface::One_Time()
 	Unknown_54DA50();
 	Unknown_54D8A0();
 	Unknown_5513E0("fa_skin_color.tga");
-	Unknown_5513E0("fa_avatar_color.tga"); Avatar.Peek(); Avatar.Peek(); Avatar.Peek();	// device (D302): dead-read x3, holds 0x54BD30 (four units after this site: the title's Get_Desc() is one)
+	Unknown_5513E0("fa_avatar_color.tga");
 	Avatar->Unknown_780810(client->Peek_Environment_Map_Manager());
 	Avatar->Unknown232 = true;
 	ShipPip->Unknown_84(Avatar);
-	Unknown_54DC20(Unknown0B0, true);
-	if (ShipPip) {
-		ShipPip->Enable(true);
-	}
+	Unknown_54EE40();
+
+
+
 	Initialize();
 	Change_View(Get_View(), true);
 	Unknown_54DFE0(2);
-	void (StarbaseAvatarCreationInterface::*function)(FlashingGadgetEvent *, GadgetClass *) = &StarbaseAvatarCreationInterface::Unknown_551320;
-	SignalMap *notifier = &GadgetClass::Get_Signal_Map();
-	notifier->connect(NULL, new UIAvatarCustCallbackClass(this, function));
+	GadgetClass::Get_Signal_Map().connect((GadgetClass *)NULL, this, &StarbaseAvatarCreationInterface::Unknown_551320);
+
+
 	FontSys *title = TheFontManager->Get_Style("title_buy_avatar00", InterfaceMesh->Peek_Object());
 	if (title) {
 		title->Change_Text(Avatar->Get_Desc()->Get_Full_Name().c_str(), 0);
@@ -726,7 +726,7 @@ void StarbaseAvatarCreationInterface::Unknown_54DA50()
 // 0x54DC20
 void StarbaseAvatarCreationInterface::Unknown_54DC20(int mode, bool on)
 {
-	RefCountPtr<RenderObjClass> model = Unknown_497300(InterfaceMesh->Peek_Object());
+	RefCountPtr<RenderObjClass> model = Create_Peek(InterfaceMesh->Peek_Object());	// NAME 2 builder: the render object it peeks
 	int i;
 	switch (mode) {
 		case 1:
@@ -795,7 +795,7 @@ void StarbaseAvatarCreationInterface::Unknown_54DFE0(int mode)
 		return;
 	}
 	Unknown0B0 = mode;
-	RefCountPtr<RenderObjClass> model = Unknown_497300(InterfaceMesh->Peek_Object());
+	RefCountPtr<RenderObjClass> model = Create_Peek(InterfaceMesh->Peek_Object());	// NAME 2 builder: the render object it peeks
 	RefCountPtr<RenderObjClass> frame = Create_Get(model->Get_Sub_Object_By_Name("FRAME_COLOR"));
 	switch (mode) {
 		case 1:
@@ -822,7 +822,7 @@ void StarbaseAvatarCreationInterface::Unknown_54DFE0(int mode)
 			ShipPip->Unknown_88();
 			ShipPip->Unknown_8C();
 			{ AvatarClass *avatar = Avatar.Peek(); avatar->Set_Head_Mode(false);	// NAME 2 builder
-			} Avatar.Peek();	// device (D302): dead-read x1, holds 0x54DFE0; a dead Peek() (D130; not the client's): it spends VC6's inline budget, so the helper's second copy calls its ~RefCountPtr out of line (two before the head-mode setter took the flag)
+			}
 			break;
 	}
 }
@@ -993,7 +993,7 @@ void StarbaseAvatarCreationInterface::Unknown_54EEC0()
 {
 	char name[64];
 	Unknown_54F2B0();
-	RefCountPtr<RenderObjClass> model = Unknown_497300(InterfaceMesh->Peek_Object());
+	RefCountPtr<RenderObjClass> model = Create_Peek(InterfaceMesh->Peek_Object());	// NAME 2 builder: the render object it peeks
 	_snprintf(name, sizeof(name), "%s%shair", UIAvatarCustGenders[Avatar->Get_Desc()->Gender], UIAvatarCustRaces[Avatar->Get_Desc()->Race]);
 	HairChooser = new UIAvatrUnknown2ECStruct(model.Peek(), name, NULL, "HAIR", false);
 	HairChooser->Set_Choice(Avatar->Get_Desc()->Hair_Num);
@@ -1063,7 +1063,7 @@ void StarbaseAvatarCreationInterface::Update_Head_Pull(int arg)
 		x = WWMath::Max(x, box.Center.X - box.Extent.X);
 		y = WWMath::Min(y, box.Center.Y + box.Extent.Y);
 		y = WWMath::Max(y, box.Center.Y - box.Extent.Y);
-		RefCountPtr<RenderObjClass> model = Unknown_497300(InterfaceMesh->Peek_Object());
+		RefCountPtr<RenderObjClass> model = Create_Peek(InterfaceMesh->Peek_Object());	// NAME 2 builder: the render object it peeks
 		int bone = model->Get_Sub_Object_Bone_Index(pull->Pull);	// NAME 2 builder: the pull's bone in the model
 		model->Capture_Bone(bone);
 		Matrix3D tm = pull->Pull->Get_Transform();	// NAME 2 builder: the pull's transform
@@ -1115,7 +1115,7 @@ void StarbaseAvatarCreationInterface::Unknown_54F6F0(int unused, bool random, fl
 	left = box.Center.X - box.Extent.X;
 	width = box.Extent.X * 2.0f;
 	height = box.Extent.Y * 2.0f;
-	RefCountPtr<RenderObjClass> model = Unknown_497300(InterfaceMesh->Peek_Object());
+	RefCountPtr<RenderObjClass> model = Create_Peek(InterfaceMesh->Peek_Object());	// NAME 2 builder: the render object it peeks
 	int bone = model->Get_Sub_Object_Bone_Index(pull->Pull);	// NAME 2 builder: the pull's bone in the model
 	model->Capture_Bone(bone);
 	Matrix3D tm = pull->Pull->Get_Transform();	// NAME 2 builder: the pull's transform
@@ -1406,7 +1406,7 @@ void StarbaseAvatarCreationInterface::Unknown_550970(int value)
 	Unknown_551BF0();
 }
 
-// (each model through Peek_Render_Obj(): the argument gets its own register and the frame time's second global stays out of ebp; block 3 is the same if / else as blocks 1 and 2, reached through the header's Turn_Metal: one level down its two Rotate_Y sites stay out of line as the client's, matrix3d.h's copy 0x551270)
+// (each model through Peek_Render_Obj(): the argument gets its own register and the frame time's second global stays out of ebp; block 3 is the same if / else as blocks 1 and 2: with ref_ptr.h's Create_Peek called directly its two Rotate_Y sites stay out of line as the client's, matrix3d.h's copy 0x551270)
 // 0x550A10
 void StarbaseAvatarCreationInterface::Unknown_550A10()
 {
@@ -1417,7 +1417,7 @@ void StarbaseAvatarCreationInterface::Unknown_550A10()
 	float time = WW3D::Get_Frame_Time() * 0.001f;
 	float slow = time * 0.3f;
 	float fast = time + time;
-	RefCountPtr<RenderObjClass> model = Unknown_497300(Unknown240[8]->Peek_Render_Obj());
+	RefCountPtr<RenderObjClass> model = Create_Peek(Unknown240[8]->Peek_Render_Obj());	// NAME 2 builder: the render object it peeks
 	if (model) {
 		Matrix3D tm = model->Get_Transform();
 		if (MetalIndex == 0) {
@@ -1435,7 +1435,7 @@ void StarbaseAvatarCreationInterface::Unknown_550A10()
 		model->Set_Transform(newtm);
 		Unknown240[8]->Update_Flash_Transform();
 	}
-	model = Unknown_497300(Unknown240[9]->Peek_Render_Obj());
+	model = Create_Peek(Unknown240[9]->Peek_Render_Obj());
 	if (model) {
 		Matrix3D tm = model->Get_Transform();
 		if (MetalIndex == 1) {
@@ -1453,14 +1453,14 @@ void StarbaseAvatarCreationInterface::Unknown_550A10()
 		model->Set_Transform(newtm);
 		Unknown240[9]->Update_Flash_Transform();
 	}
-	model = Unknown_497300(Unknown240[10]->Peek_Render_Obj());
+	model = Create_Peek(Unknown240[10]->Peek_Render_Obj());
 	if (model) {
 		Matrix3D tm = model->Get_Transform();
-		Turn_Metal(2, fast, slow);
-
-
-
-
+		if (MetalIndex == 2) {
+			Unknown26C[2].Rotate_Y(fast);
+		} else {
+			Unknown26C[2].Rotate_Y(slow);
+		}
 		int bone = InterfaceMesh->Peek_Object()->Get_Bone_Index(UIAvatarCustParts[39].Button);
 		InterfaceMesh->Peek_Object()->Capture_Bone(bone);
 		InterfaceMesh->Peek_Object()->Control_Bone(bone, Unknown26C[2]);
@@ -2223,7 +2223,7 @@ void StarbaseAvatarCreationInterface::Unknown_551320(FlashingGadgetEvent *event,
 // 0x5513E0
 void StarbaseAvatarCreationInterface::Unknown_5513E0(const char *name)
 {
-	RefCountPtr<RenderObjClass> mesh = Unknown_497300(InterfaceMesh->Peek_Object());
+	RefCountPtr<RenderObjClass> mesh = Create_Peek(InterfaceMesh->Peek_Object());	// NAME 2 builder: the interface mesh's object
 	RefCountPtr<RenderObjClass> palette = Create_Get(mesh->Get_Sub_Object_By_Name("COLOR_PALETTE"));
 	TextureClass *texture = WW3DAssetManager::Get_Instance()->Get_Texture(name, MIP_LEVELS_ALL, WW3D_FORMAT_UNKNOWN, true);
 	if (texture) {

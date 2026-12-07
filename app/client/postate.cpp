@@ -1,7 +1,7 @@
 // Earth & Beyond client (reconstruction): app\Client\postate.cpp. Notes at the end of the file.
 #include "postate.h"
 #include "..\shared\auxdata\auxdata.h"
-#include "aux_roots_types.h"
+#include "..\shared\auxdata\aux_roots_types.h"
 #include "..\packets\pkupdate.h"
 #include "..\shared\g_assert.h"
 #include "sclient.h"
@@ -1110,7 +1110,7 @@ ClientSideLinearPositionalStateClass::ClientSideLinearPositionalStateClass(Vecto
 
 int ClientSideLinearPositionalStateClass::Get_Type()
 {
-	return(12);
+	return(CLIENT_SIDE_LINEAR);
 }
 
 Matrix3D ClientSideLinearPositionalStateClass::Get_Current_Transform(unsigned int time)
@@ -1157,7 +1157,7 @@ ClientSideHermitePositionalStateClass::~ClientSideHermitePositionalStateClass()
 
 int ClientSideHermitePositionalStateClass::Get_Type()
 {
-	return(13);
+	return(CLIENT_SIDE_HERMITE);
 }
 
 // 0x718830 (the dead up.Y / up.Z re-assignments after Slerp and z built per component make VC6 load x.X before up in y's cross product and oolen before z.X / z.Y in z's Normalize, the client's operand orders; y by the out-parameter Cross_Product keeps the client's slots; attempts.py show 0x718830)
@@ -1429,7 +1429,7 @@ BonePositionalStateClass::BonePositionalStateClass(RenderObjClass *render_object
 
 int BonePositionalStateClass::Get_Type()
 {
-	return(15);
+	return(BONE);
 }
 
 

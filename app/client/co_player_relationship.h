@@ -20,14 +20,9 @@ class INISection;
 class SpaceClientClass;
 class ClientObjectClass;
 
-struct GutterColorStruct	// NAME 2: what it holds ('Failed to lookup gutter color %s')
-{
-	GutterColorStruct() {}
-	GutterColorStruct(const Vector3 &color_1, const Vector3 &color_2) : Color1(color_1), Color2(color_2) {}	// 0x70CE10 (out of line in 0x70A7E0)
-
-	Vector3 Color1;	// +0x00  // NAME 3 agree qwen+sonnet: the assert's color_1
-	Vector3 Color2;	// +0x0C  // NAME 3 agree qwen+sonnet: the assert's color_2
-};
+#include <utility>
+// Two colours, color_1 and color_2 (the asserts'): std::pair, whose constructors 0x70CDF0 / 0x70CE10 stand among the object's template instances
+typedef std::pair<Vector3, Vector3> GutterColorStruct;	// NAME 2: what it holds ('Failed to lookup gutter color %s')
 
 // The colours of one gutter ini section (0x60 bytes; copied whole by 0x70ACA0)
 struct GutterColorsClass	// NAME 3 agree qwen+sonnet; was GutterColorSetStruct: what it holds

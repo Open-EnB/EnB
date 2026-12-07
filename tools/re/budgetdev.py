@@ -1581,6 +1581,19 @@ EVIDENCE = {   # (file, function): (evidence kind, client evidence) named by a c
     ('app/client/fontsys.cpp', 'FontSys::Reset_Effects'): ('client bytes',
         "the client's own call to Get_Position 0x941E60 at 0x6D5D72, its result unused; removing it loses 0x6D5D40 "
         "(C26, D14, run 2026-12-03-night)"),
+    # real calls whose result the client drops (DR, run 2026-12-06, each read with client.py): not dead reads
+    ('app/client/starmap_data.cpp', 'StarmapDataClass::Update'): ('client bytes',
+        "the client's own call to RadarIconDataClass::Get_Color at 0x7BEA41 and 0x7BEA72"),
+    ('app/client/radar_system.cpp', 'RadarSystemClass::Unknown_7BCA70'): ('client bytes',
+        "the client's own virtual call +0x30 (Get_Radius) at 0x7BCB4C"),
+    ('app/client/ui_attrb_skills.cpp', 'AttributeSkillsInterface::Unknown_54A900'): ('client bytes',
+        "the client's own call to Get_Skill_Data at 0x54A92F"),
+    ('app/client/meshsnd.cpp', 'MeshSoundClass::Update'): ('client bytes',
+        "the client's own virtual call +0xC4 (Is_Playing) at 0x7ED700"),
+    ('app/shared/unknown_login_data.cpp', 'CharacterTicketClass::Write'): ('client bytes',
+        "the client's own calls to LinearBuffer::Get_Pos at 0x8C178F and 0x8C18D9"),
+    ('app/shared/unknown_login_data.cpp', 'CharacterTicketClass::Read'): ('client bytes',
+        "the client's own calls to LinearBuffer::Get_Pos at 0x8C196E and 0x8C1A6D"),
     ('app/client/unknown_6ca0c0.cpp', 'FontSys::Update_Effect'): ('client bytes',
         "the client's own head.Get_Length() / tail.Get_Length() after RANDLETTER's Erase: a whole inlined Get_Length "
         "(empty test, [buffer - 4], strlen, the length stored) at 0x6CA50B-0x6CA52D and 0x6CA7D7-0x6CA7FD, its result "

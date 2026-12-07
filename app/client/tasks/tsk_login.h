@@ -34,48 +34,48 @@
 class ConnectionClass;
 class GlobalSetReferrerResponsePacketClass;
 class GlobalErrorPacketClass;
-class LinearBuffer;
+
 class InputDispatcherClass;
 class LoginTaskClass;
 
 // The character view (charview.cpp: constructor 0x678450, 0x514 bytes), declared only as far as
 // LoginTaskClass uses it.
-class MessageBoxClass	// NAME 3 agree qwen+sonnet; was CharacterViewUnknown34Class: neutral (D10): what CharacterViewClass +0x34 points to
-{
-public:
-	virtual void Unknown_00();
-	virtual void Unknown_04();
-	virtual void Unknown_08();
-	virtual void Unknown_0C();
-	virtual void Unknown_10();
-	virtual void Unknown_14();
-	virtual void Unknown_18();
-	virtual void Unknown_1C();
-	virtual void Unknown_20();
-	virtual void Unknown_24();
-	virtual void Unknown_28();
-	virtual void Unknown_2C();
-	virtual void Unknown_30();
-	virtual void Unknown_34();
-	virtual void Unknown_38();
-	virtual void Unknown_3C();
-	virtual void Unknown_40();
-	virtual void Unknown_44();
-	virtual void Unknown_48();
-	virtual void Unknown_4C();
-	virtual void Unknown_50();
-	virtual void Unknown_54();
-	virtual void Unknown_58();
-	virtual void Unknown_5C();							// +0x5C: before each message box
-	void Unknown_588A70(const char *button, int a, const char *text, int width, int b, int c);	// 0x588A70: a message box  // NAME 1 [button, text, width]: 'OK', the message, 320
-	bool Is_HTML() { return stricmp(Type, "HTML") == 0; }	// (LoginTaskClass::Run: inline, the client computes the name in eax)  // NAME 3 agree qwen+sonnet: what it tests
-	int Unknown_5890B0(const char *button);				// 0x5890B0: the button pressed ('OK', 'OK_SMALL', 'CANCEL', 'HTML')
 
-	char Unknown004[0x7C - 0x04];						// +0x04
-	bool Unknown07C;									// +0x7C: LoginTaskClass::Run looks at the buttons when set
-	char Unknown07D[0x18C - 0x7D];						// +0x7D
-	char Type[4];									// +0x18C: a name, compared with 'HTML'	// NAME 3 agree qwen+sonnet; was Unknown18C
-};
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 // The character view: charview.cpp's CharacterViewClass (charview.h; its +0x1B4 is the mode's screen, an
 // intrface.cpp InterfaceMemberClass)

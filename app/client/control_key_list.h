@@ -37,6 +37,6 @@ public:
 
 	SList<InterfaceKeyEntryStruct> List;													// +0x00 (0x0C bytes)
 };
-typedef ControlKeyListClass InterfaceKeyListClass;
+
 
 #endif //__CONTROL_KEY_LIST_H

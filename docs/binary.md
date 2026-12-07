@@ -103,6 +103,9 @@ CodeView) carries 0x4021A831 = 2004-02-05 02:19:29 UTC and points at a 65-byte N
 signature, **age 2**, `e:\build\beta\G\app\main\client_release\main.pdb`. A clean incremental link of ours gives
 age 1 and one stamp everywhere: the update rewrote the file header and the PDB (age +1) but not the debug entry's
 stamp or the PDB signature.
+The patch went out 80 minutes after that link: the launcher's channel file (`.work/eadata/ea2004/properties.txt`) has
+`publish.time` 1079492844818 = 2004-03-17 03:07:24 UTC, the day players saw the shutdown notice. With ui_registration
+among the recompiled objects, the update probably closed new registrations (inference).
 
 **The full link's rules, as the image shows them.**
 

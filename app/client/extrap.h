@@ -53,7 +53,7 @@ class LinearNode : public StateNode	// NAME 5 thunk A; was SimpleNodeClass: its 
 {
 public:
 	LinearNode(SimplePositionalUpdatePacketClass *packet);	// 0x70F250  // NAME 5 thunk A [packet 1]: the class's name; what postate's state passes
-	virtual Vector3 Get_Desired_Rotation(unsigned int time) { return(Vector3(0.0f, 0.0f, 0.0f)); }	// +0x18 0x70F4C0  // NAME 5 thunk confirmed [time 2 builder]; was Unknown_18: the base's note; as the base's
+	virtual Vector3 Get_Desired_Rotation(unsigned int time);	// +0x18 0x70F4C0  // NAME 5 thunk confirmed [time 2 builder]; was Unknown_18: the base's note; as the base's
 	virtual void Get_State(unsigned int time, Vector3 *position, Quaternion *orientation, Vector3 *velocity, float *speed, Vector3 *rotrate, bool predict);	// +0x1C 0x70F3A0  // NAME 5 thunk probable [time 2 builder, position 5 assert, orientation 5 assert, velocity 5 assert, speed 5 assert, rotrate 5 assert, predict 2 builder]; was Unknown_1C: as the base's
 
 	int Time;					// +0x04 (the packet's TimeStamp; signed: Get_State's fild)  // NAME 2: what it holds
@@ -130,12 +130,13 @@ class ComponentState : public SimState	// NAME 5 thunk A; was ComponentMotionCla
 public:
 	ComponentState(ComponentPositionalUpdatePacketClass *packet, ClientClass *client);	// 0x713D70  // NAME 5 thunk A [packet 1, client 1]: the class's name; what 0x713C80 passes
 	ComponentState(const ComponentState &other);	// 0x713F30 (inlined in Clone)  // NAME 5 thunk A [other 2]: the class's name; a copy
+	virtual ~ComponentState();	// 0x713FF0 (scalar deleting 0x713F00; extrap.obj emits it after the copy constructor)  // NAME 5 thunk A: the class's name
 	virtual void Tick();	// +0x08 0x7141D0  // NAME 5 thunk confirmed; was Unknown_08: the base's note
 	virtual SimState *Clone();	// +0x0C 0x714010  // NAME 5 thunk confirmed; was Unknown_0C: the base's note
 	virtual Matrix3D &Get_Matrix();	// +0x10 0x714250  // NAME 5 thunk confirmed; was Unknown_10: the base's note
 	virtual Vector3 Get_Velocity();	// +0x14 0x7142C0  // NAME 5 thunk confirmed; was Unknown_14: the base's note
 	virtual float Get_Speed();	// +0x18 0x714270  // NAME 5 thunk confirmed; was Unknown_18: the base's note
-	virtual Vector3 Get_Rotation_Rate();	// +0x1C 0x713ED0  // NAME 5 thunk confirmed; was Unknown_1C: the base's note
+	virtual Vector3 Get_Rotation_Rate() { return(Vector3(0.0f, 0.0f, 0.0f)); }	// +0x1C 0x713ED0  // NAME 5 thunk confirmed; was Unknown_1C: the base's note
 	bool Get_Tractor_Pull(Vector3 *result);	// 0x7140E0 (the tractor's pull)  // NAME 3 agree qwen+sonnet [result 1 neutral]; was Unknown_7140E0: neutral
 
 	Matrix3D Transform;		// +0x08 (Build_Matrix3D of the packet's Orientation, at its Position)  // NAME 2: what it holds
@@ -287,8 +288,8 @@ class FormationNode : public StateNode  // NAME 5: thunk order A, binary.md 5.11
 public:
 	FormationNode(ClientClass *client, FormationPositionalUpdatePacketClass *packet);	// 0x714340  // NAME 5 thunk probable [client 2 builder, packet 1 neutral]: what postate's state passes; ctors take ClientClass *, 3 of 70 slots, chance 9.6e-7 (S2); the member stays a SpaceClientClass *, so the init casts
 	virtual void Get_State(unsigned int time, Vector3 *position, Quaternion *orientation, Vector3 *velocity, float *speed, Vector3 *rotrate, bool predict);	// +0x1C 0x714410  // NAME 5 thunk probable [time 2 builder, position 5 assert, orientation 5 assert, velocity 5 assert, speed 5 assert, rotrate 5 assert, predict 2 builder]; was Unknown_1C: as the base's
-	virtual void Set_Motion(unsigned int time, float *speed, float *acceleration, float *turn_rate, float *tilt_rate) {}	// +0x20 0x7147B0  // NAME 2: as the base's  // NAME 5: thunk order probable, binary.md 5.11
-	virtual void End_Tilt(unsigned int time, float rate) {}	// +0x24 0x7147D0  // NAME 5 assert [time 2 builder, rate 2 builder]: as the base's
+	virtual void Set_Motion(unsigned int time, float *speed, float *acceleration, float *turn_rate, float *tilt_rate);	// +0x20 0x7147B0  // NAME 5 thunk probable [time 2, speed 2, acceleration 2, turn_rate 2, tilt_rate 2]: as the base's
+	virtual void End_Tilt(unsigned int time, float rate);	// +0x24 0x7147D0  // NAME 5 assert [time 2 builder, rate 2 builder]: as the base's
 
 	SpaceClientClass *Client;		// +0x04  // NAME 2: what the state passes
 	int LeaderID;			// +0x08  // NAME 3 agree qwen+sonnet: the packet's LeaderID

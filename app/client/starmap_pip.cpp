@@ -130,19 +130,19 @@ void StarmapPIPClass::Unknown_24(bool modified)
 	switch (LabelMode) {
 		case 0:
 			LabelMode = 1;
-			((SpaceClientClass *)Client->As_Space_Client())->Unknown_74D990(0, "Starmap PIP will now display labels of your own ship and other group member ships only.", 0);
+			((SpaceClientClass *)Client->As_Space_Client())->Unknown_74D990(CHAT_TYPE_CONTEXT, "Starmap PIP will now display labels of your own ship and other group member ships only.", 0);
 			break;
 		case 1:
 			LabelMode = 2;
-			((SpaceClientClass *)Client->As_Space_Client())->Unknown_74D990(0, "Starmap PIP will now display labels of all visible ships.", 0);
+			((SpaceClientClass *)Client->As_Space_Client())->Unknown_74D990(CHAT_TYPE_CONTEXT, "Starmap PIP will now display labels of all visible ships.", 0);
 			break;
 		case 2:
 			LabelMode = 3;
-			((SpaceClientClass *)Client->As_Space_Client())->Unknown_74D990(0, "Starmap PIP will now display all visible labels in the sector.", 0);
+			((SpaceClientClass *)Client->As_Space_Client())->Unknown_74D990(CHAT_TYPE_CONTEXT, "Starmap PIP will now display all visible labels in the sector.", 0);
 			break;
 		case 3:
 			LabelMode = 0;
-			((SpaceClientClass *)Client->As_Space_Client())->Unknown_74D990(0, "Starmap PIP will now not display any labels.", 0);
+			((SpaceClientClass *)Client->As_Space_Client())->Unknown_74D990(CHAT_TYPE_CONTEXT, "Starmap PIP will now not display any labels.", 0);
 			break;
 	}
 	IntOptionStruct *option = OptionManagerClass::Instance->Find_Int("Starmap_Label");
@@ -155,90 +155,90 @@ void StarmapPIPClass::Unknown_24(bool modified)
 
 
 
-// @0x7C0AF0
-bool StarmapPIPClass::Unknown_0C(bool on)
-{
-	if (on) {
-		Unknown60 = Client->AvatarID;
-	} else {
-		Unknown_7C2280();
-	}
-	return(MapPIPClass::Unknown_0C(on));
-}
 
 
-// @0x7C0BC0
-bool StarmapPIPClass::Unknown_04(const RefCountPtr<InterfaceMemberClass> &iface_ptr, const RefCountPtr<RenderObjClass> &vp, int arg)  // NAME 1 neutral [arg 1]
-{
-	if (!MapPIPClass::Unknown_04(iface_ptr, vp, arg)) {
-		return(false);
-	}
-	XPos->Set_Sort_Level(Unknown48->Get_Sort_Level());
-	YPos->Set_Sort_Level(Unknown48->Get_Sort_Level());
-	ZPos->Set_Sort_Level(Unknown48->Get_Sort_Level());
-	Set_Coords_Mode(ShowCoords);
-	return(true);
-}
-
-// (the double compare is the client's fld X; fld Y; fcompp: a float compare gives fld X; fcomp Y)
-// @0x7C0C80
-bool StarmapPIPClass::Update_Viewport(const RefCountPtr<RenderObjClass> &vp)
-{
-	if (!MapPIPClass::Update_Viewport(vp)) {
-		return(false);
-	}
-	Unknown68.Z = ((double)ViewportSize.X > ViewportSize.Y) ? ViewportSize.X : ViewportSize.Y;
-	Unknown_7C1510(false);
-	Vector3 position(Rect.Left, Rect.Bottom, 0.0f);
-	XPos->Set_Position(position);
-	YPos->Set_Position(position);
-	ZPos->Set_Position(position);
-	return(true);
-}
 
 
-// @0x7C0D40
-bool StarmapPIPClass::Unknown_08()
-{
-	if (!MapPIPClass::Unknown_08()) {
-		return(false);
-	}
-	Set_Coords_Mode(ShowCoords);
-	return(true);
-}
 
 
-// @0x7C0D70
-void StarmapPIPClass::Unknown_14()
-{
-	MapPIPClass::Unknown_14();
-	Unknown50 = false;
-	Unknown51 = false;
-	if (ViewportGadget) {
-		ViewportGadget->Enable(false);
-	}
-	Unknown48->Set_Hidden(true);
-	Unknown4C->Set_Hidden(true);
-	MapMin.Set(FLT_MAX, FLT_MAX);
-	MapMax.Set(-FLT_MAX, -FLT_MAX);
-	HoverLabel->Set_Object(NULL);
-	TargetLabel->Set_Object(NULL);
-	for (std::vector<Unknown_7C3220Class *>::iterator it = Labels.begin(); it != Labels.end(); it++) {
-		delete *it;
-	}
-	Labels.clear();
-}
 
 
-// @0x7C0EA0
-void StarmapPIPClass::Unknown_7C0EA0(bool on)
-{
-	if (on) {
-		Unknown60 = Client->AvatarID;
-		return;
-	}
-	Unknown60 = 0;
-}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
@@ -381,7 +381,6 @@ void StarmapPIPClass::Update_Object(RadarSystemDataCacheClass *entry)
 	}
 }
 
-
 // @0x7C0910
 void StarmapPIPClass::Unknown_7C0910(ClientObjectClass *target, NavigationListBuilder *warp_path, NavigationListBuilder *target_path)
 {
@@ -404,89 +403,90 @@ void StarmapPIPClass::Unknown_7C0910(ClientObjectClass *target, NavigationListBu
 	MouseTarget = NULL;
 }
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+// @0x7C0AF0
+bool StarmapPIPClass::Unknown_0C(bool on)
+{
+	if (on) {
+		Unknown60 = Client->AvatarID;
+	} else {
+		Unknown_7C2280();
+	}
+	return(MapPIPClass::Unknown_0C(on));
+}
+
+
+// @0x7C0BC0
+bool StarmapPIPClass::Unknown_04(const RefCountPtr<InterfaceMemberClass> &iface_ptr, const RefCountPtr<RenderObjClass> &vp, int arg)  // NAME 1 neutral [arg 1]
+{
+	if (!MapPIPClass::Unknown_04(iface_ptr, vp, arg)) {
+		return(false);
+	}
+	XPos->Set_Sort_Level(Unknown48->Get_Sort_Level());
+	YPos->Set_Sort_Level(Unknown48->Get_Sort_Level());
+	ZPos->Set_Sort_Level(Unknown48->Get_Sort_Level());
+	Set_Coords_Mode(ShowCoords);
+	return(true);
+}
+
+// (the double compare is the client's fld X; fld Y; fcompp: a float compare gives fld X; fcomp Y)
+// @0x7C0C80
+bool StarmapPIPClass::Update_Viewport(const RefCountPtr<RenderObjClass> &vp)
+{
+	if (!MapPIPClass::Update_Viewport(vp)) {
+		return(false);
+	}
+	Unknown68.Z = ((double)ViewportSize.X > ViewportSize.Y) ? ViewportSize.X : ViewportSize.Y;
+	Unknown_7C1510(false);
+	Vector3 position(Rect.Left, Rect.Bottom, 0.0f);
+	XPos->Set_Position(position);
+	YPos->Set_Position(position);
+	ZPos->Set_Position(position);
+	return(true);
+}
+
+
+// @0x7C0D40
+bool StarmapPIPClass::Unknown_08()
+{
+	if (!MapPIPClass::Unknown_08()) {
+		return(false);
+	}
+	Set_Coords_Mode(ShowCoords);
+	return(true);
+}
+
+
+// @0x7C0D70
+void StarmapPIPClass::Unknown_14()
+{
+	MapPIPClass::Unknown_14();
+	Unknown50 = false;
+	Unknown51 = false;
+	if (ViewportGadget) {
+		ViewportGadget->Enable(false);
+	}
+	Unknown48->Set_Hidden(true);
+	Unknown4C->Set_Hidden(true);
+	MapMin.Set(FLT_MAX, FLT_MAX);
+	MapMax.Set(-FLT_MAX, -FLT_MAX);
+	HoverLabel->Set_Object(NULL);
+	TargetLabel->Set_Object(NULL);
+	for (std::vector<Unknown_7C3220Class *>::iterator it = Labels.begin(); it != Labels.end(); it++) {
+		delete *it;
+	}
+	Labels.clear();
+}
+
+
+// @0x7C0EA0
+void StarmapPIPClass::Unknown_7C0EA0(bool on)
+{
+	if (on) {
+		Unknown60 = Client->AvatarID;
+		return;
+	}
+	Unknown60 = 0;
+}
 
 
 
@@ -1267,7 +1267,7 @@ void Unknown_7C3220Class::Set_Name(std::string name)
 }
 
 #include "..\shared\auxdata\auxdata.h"
-#include "aux_group.h"					// DeltaGroupContainer (0x7C2850)
+#include "..\shared\auxdata\aux_group.h"					// DeltaGroupContainer (0x7C2850)
 // The set GroupInfo field: a layer of its own (with the find in Is_Group_Member itself, Is_Group_Member's id and member locals stop its expansion in 0x7C2850, whose Find_Set_Field 0x7C30E0 is out of line); Is_Group_Member's Get_Game_ID() and Get_Value() send Cast out of line in 0x7C2760, as the client's.
 
 static const DeltaGroupContainer *Get_Group_Info(AuxDataClass *aux) { return(Find_Valid<DeltaGroupContainer>(aux, "GroupInfo")); }	// device (D302): inline-helper, holds 0x7C2850 0x7C2760 0x7C30E0 (one codeless level over the set find; GM 2026-12-04: without it and the member through Get_Item 0x7C2850 holds and 0x7C2760 inlines its safe_cast, res 5; one more statement in Is_Group_Member and 0x7C2850 stops inlining it; the same level as the space client's inline member with the NULL test: 0x7C2760 exact, 0x7C2850 res 49; not a house form of the find: target_find 0x7C43A0 loses under it)	// NAME 3 agree qwen+sonnet [aux 2]; was Find_Group: describes what it does

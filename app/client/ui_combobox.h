@@ -9,6 +9,7 @@
 #include <vector>
 #include "sclient.h"
 #include "..\..\wwlib\ref_ptr.h"
+#include "gd_uimesh.h"	// UIMeshGadgetClass: the text gadget's base
 
 class ButtonGadgetClass;		// gd_uimesh.h's button
 class FontSys;					// fontmanager.h
@@ -20,9 +21,7 @@ class ComboboxInterface;
 class UIComboBoxTextClass;
 
 // The text gadget (0x7C bytes, table 0xAF097C): a line of text on a bone of the box's mesh. The box's text field
-// and each row of its list. Declared where the includer has the gadgets (gd_uimesh.h before this header:
-// ui_chat_panel.cpp and cpacket.cpp still have their own views of GadgetClass, so this header cannot include it).
-#ifdef GD_UIMESH_H
+// and each row of its list.
 class UIComboBoxTextClass : public UIMeshGadgetClass	// NAME 1: neutral (D10): what the box makes of it
 {
 public:
@@ -44,7 +43,6 @@ public:
 	int Bone;											// +0x74 (the mesh's bone the text sits on, captured)  // NAME 2: the bone index it holds
 	bool HoverOnly;										// +0x78 (a row: highlighted only under the pointer, not as the selected one)  // NAME 3 agree qwen+sonnet: what slot +0x30 does with it
 };
-#endif
 
 // The combo box (0x118 bytes, table 0xAF0A58): an interface of its own on its owner's view
 class ComboboxInterface : public InterfaceMemberClass  // NAME 5 thunk confirmed; was UIComboBoxClass: 11 of 27 slots land, chance 3.3e-24 over 7,682 (NS 2026-12-04)
@@ -78,9 +76,9 @@ public:
 	void Set_Hover_Only(int first, int last);			// 0x57B5C0 (0x5689D0: 0 and the item count): the rows first..last-1  // NAME 1: the rows' member it sets; NAME 1 [first, last]: neutral
 	bool Is_Pointer_Over();								// 0x57B610 (the text field or, when down, a row)  // NAME 2: describes what it does
 
-	const char *Get_Item_Text(unsigned index) { return(index < Items.size() ? Items[index].c_str() : ""); }	// (inline: 0x57AC70, 0x57AD50)  // NAME 3 agree qwen+sonnet: describes what it does
+
 	const char *Get_Selected_Text() { return(Selected < Items.size() ? Items[Selected].c_str() : ""); }	// the selected item's text: the client's inlined copies (0x569A00, 0x5D0620) test the size before reading Selected  // NAME 3 agree qwen+sonnet: what it returns
-	void Update_Text_Field();	// (inline: 0x57AC70, 0x57AD50; ui_combobox.cpp defines it: it needs the text gadget)  // NAME 3 agree qwen+sonnet; was Show_Selected: describes what it does
+	// (the text field is set inline at four sites: 0x57AC70, 0x57AD50)
 
 	UIMeshClass *Mesh;									// +0x84 ('Combo00', or the style's)  // NAME 2: its type and use
 	int AttachBone;										// +0x88 (the model's bone the mesh sits on: G_ASSERT 'AttachBone' l.310)  // NAME 2 builder: the assert's

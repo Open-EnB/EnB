@@ -114,7 +114,7 @@ std::string String_Join(const std::vector<std::string> &list, const std::string 
 /*
 **	Reconstruction notes
 **
-**	client.exe 0x4FAC20-0x4FB800: the object after unknown_font_split_string.cpp's (whose guarded <string> static
+**	client.exe 0x4FAC20-0x4FB800: the object after split_string_font.cpp's (whose guarded <string> static
 **	initialiser is 0x4FABF0) and before the tokenizer's (unknown_4fb810.cpp, from 0x4FB810). Its own guarded <string>
 **	initialiser 0x4FB7E0 closes it (the CRT initialiser table lists 0x4FABF0, 0x4FB7E0, 0x4FCBA0 in a row). No __FILE__
 **	and no string names the file: a neutral name (D10), the placement provisional (D137).

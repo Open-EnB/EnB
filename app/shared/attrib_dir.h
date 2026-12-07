@@ -25,6 +25,7 @@
 #include <string>
 #include <list>
 #include <vector>
+#include "active_iterators.h"
 #include <hash_map.h>
 
 class AttributeInfo;
@@ -45,9 +46,9 @@ class AttribModValueClass : public AttribModClass  // NAME 2: what it is
 {
 public:
 	AttribModValueClass(int type, float value, void *owner);										// 0x4D7620
-	virtual int Get_Type() { return Type; }									// 0x4D76F0
-	virtual float Get_Value() { return Value; }								// 0x4D7710
-	virtual void *Get_Owner() { return Owner; }								// 0x4D7730
+	virtual int Get_Type();									// 0x4D76F0  // NAME 2 builder
+	virtual float Get_Value();								// 0x4D7710  // NAME 2 builder
+	virtual void *Get_Owner();								// 0x4D7730  // NAME 2 builder
 
 	int Type;																			// +0x04  // NAME 2: what it holds
 	float Value;																		// +0x08  // NAME 2: what it holds
@@ -75,53 +76,6 @@ struct AttribModValuesStruct  // NAME 2: what it holds
 	float Percent;																		// +0x0C type 3: the sum  // NAME 2: what it holds
 	float Min;																			// +0x10 type 4: the largest  // NAME 2: what it holds
 	float Max;																			// +0x14 type 5: the smallest  // NAME 2: what it holds
-};
-
-// The iterators walking one of an attribute's lists, moved on when their element is removed. Advance and Invalidate
-// walk with while loops: as for loops VC6 inlines Advance less in AttributeDirectory::Detach_Callback 0x4D5000 and Invalidate
-// less in ~AttributeInfo 0x4D6620 than the client (HL1, 2026-10-29)
-template <class IT>
-class AttribIteratorListClass : public std::vector<IT *>  // NAME 2: what it holds
-{
-public:
-	void Advance(const IT &it)														// NAME 2: what it does
-	{
-		std::vector<IT *>::iterator i = begin();
-		while (i != end()) {
-			if (*i != 0 && **i == it) {
-				++(**i);
-			}
-			++i;
-		}
-	}
-	void Invalidate()																	// NAME 2: what it does
-	{
-		std::vector<IT *>::iterator i = begin();
-		while (i != end()) {
-			if (*i != 0) {
-				*i = 0;
-			}
-			++i;
-		}
-	}
-	bool Pop_Back()																	// NAME 3 agree qwen+sonnet: what it does
-	{
-		if (empty()) {
-			return false;
-		}
-		IT *it = back();
-		pop_back();
-		return it != 0;
-	}
-	bool Pop()																			// NAME 2: what it does
-	{
-		if (empty()) {
-			return false;
-		}
-		IT *it = back();
-		erase(end() - 1);
-		return it != 0;
-	}
 };
 
 struct AttributeInfoHash  // NAME 2: what it does
@@ -155,9 +109,9 @@ public:
 	std::string Name;																	// +0x00  // NAME 2: what it holds
 	AttribModValuesStruct Sums;													// +0x10  // NAME 3 agree qwen+sonnet; was Values: what it holds
 	ModList Mods;																		// +0x28  // NAME 2: what it holds
-	AttribIteratorListClass<ModList::iterator> ActiveModIterators;				// +0x34  // NAME 3 agree qwen+sonnet; was ModIterators: what it holds
+	ActiveIteratorsClass<ModList> ActiveModIterators;				// +0x34  // NAME 3 agree qwen+sonnet; was ModIterators: what it holds
 	CallbackList Callbacks;															// +0x44  // NAME 3 agree qwen+sonnet: what it holds
-	AttribIteratorListClass<CallbackList::iterator> ActiveCallbackIterators;	// +0x50  // NAME 3 agree qwen+sonnet; was CallbackIterators: what it holds
+	ActiveIteratorsClass<CallbackList> ActiveCallbackIterators;	// +0x50  // NAME 3 agree qwen+sonnet; was CallbackIterators: what it holds
 	std::hash_map<AttributeInfo *, int, AttributeInfoHash> Updates;		// +0x60: recalculated after this one, with a count  // NAME 2: what it holds
 	float Value;																		// +0x78  // NAME 2: what it holds
 };

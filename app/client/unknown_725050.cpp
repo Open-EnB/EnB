@@ -12,7 +12,83 @@ UnknownB02C90Class::~UnknownB02C90Class()
 {
 }
 
+#include "ini.h"
+#include "strtok_r.h"
+#include <stdio.h>
+#include "..\common\item_template.h"	// Parse_Matrix
+#include <string.h>
+#include <new.h>
 #include "rendobj.h"
+
+// 0x725120
+void UnknownB02C90Class::Unknown_08()
+{
+	for (int i = 0; i < Buffer.Count; i++) {
+		BufferStruct::ElementStruct *e = Buffer.Get(i);
+		UnknownB02C90Class *child = e->Child;
+		if (child) {
+			child->Unknown_08();
+			Unknown_10(child, i, 0);
+			Owner->Client->Remove_Object(child->Owner->Get_Game_ID());
+			delete child;
+		} else if (e->Unknown3C) {
+			e->Unknown3C->Unknown_10(this, -1, -1);
+		}
+	}
+}
+
+// 0x7251C0 (the fallback element's fields set again after its constructor, the matrix last: the client's store order)
+void UnknownB02C90Class::Unknown_04(int base_asset)
+{
+	static INIClass ini;
+	if (!ini.Is_Loaded()) {
+		ini.Load("cbasset.ini");
+	}
+	char *lasts = NULL;
+	Matrix3D transform(true);
+	if (base_asset != -1) {
+		Buffer.Radius = Owner->Get_Radius();
+		char section[256];
+		char entry[256];
+		char value[256];
+		sprintf(section, "BASE-%d", base_asset);
+		int mount = 0;
+		sprintf(entry, "Mount%d", mount);
+		while (ini.Get_String(section, entry, "", value, sizeof(value))) {
+			int field = 0;
+			char *text = value;
+			BufferStruct::ElementStruct element;
+			char *token;
+			do {
+				token = strtok_r(text, " \t", &lasts);
+				text = NULL;
+				if (token != NULL) switch (field++) {
+					case 0:
+						element.Bone = atol(token);
+						break;
+					case 1:
+						Parse_Matrix(transform, token);
+						break;
+					case 2:
+						element.Unknown34 = (atol(token) != 0);
+						break;
+					case 3:
+						element.Unknown38 = atol(token);
+						break;
+				}
+			} while (token != NULL);
+			element.Transform = transform;
+			Buffer.Add(element);
+			mount++;
+			sprintf(entry, "Mount%d", mount);
+		}
+		if (Buffer.Count == 0) {
+			BufferStruct::ElementStruct element;
+			element.Unknown3C = NULL; element.Child = NULL; element.Bone = 0; element.Unknown34 = false; element.Unknown38 = 0; element.Transform.Make_Identity();
+			Buffer.Add(element);
+		}
+	}
+}
 
 // 0x725610
 bool UnknownB02C90Class::Unknown_0C(UnknownB02C90Class *child, int slot, int child_slot)
@@ -134,9 +210,6 @@ float UnknownB02C90Class::Unknown_725C60(const Vector3 &center, float radius)
 	return(radius);
 }
 
-#include <string.h>
-#include <new.h>
-
 // (inline in 0x725E70, twice: room for one more element)
 static inline void Unknown_Grow(UnknownB02C90Class::BufferStruct *buffer)	// NAME 3 agree qwen+sonnet [buffer]: what 0x725E70 passes
 {
@@ -177,81 +250,8 @@ bool UnknownB02C90Class::BufferStruct::Insert(const ElementStruct &element, int 
 	return(true);
 }
 
-// 0x725120
-void UnknownB02C90Class::Unknown_08()
-{
-	for (int i = 0; i < Buffer.Count; i++) {
-		BufferStruct::ElementStruct *e = Buffer.Get(i);
-		UnknownB02C90Class *child = e->Child;
-		if (child) {
-			child->Unknown_08();
-			Unknown_10(child, i, 0);
-			Owner->Client->Remove_Object(child->Owner->Get_Game_ID());
-			delete child;
-		} else if (e->Unknown3C) {
-			e->Unknown3C->Unknown_10(this, -1, -1);
-		}
-	}
-}
-
-#include "ini.h"
-#include "strtok_r.h"
-#include <stdio.h>
-#include "..\common\item_template.h"	// Parse_Matrix
 
 
-// 0x7251C0 (the fallback element's fields set again after its constructor, the matrix last: the client's store order)
-void UnknownB02C90Class::Unknown_04(int base_asset)
-{
-	static INIClass ini;
-	if (!ini.Is_Loaded()) {
-		ini.Load("cbasset.ini");
-	}
-	char *lasts = NULL;
-	Matrix3D transform(true);
-	if (base_asset != -1) {
-		Buffer.Radius = Owner->Get_Radius();
-		char section[256];
-		char entry[256];
-		char value[256];
-		sprintf(section, "BASE-%d", base_asset);
-		int mount = 0;
-		sprintf(entry, "Mount%d", mount);
-		while (ini.Get_String(section, entry, "", value, sizeof(value))) {
-			int field = 0;
-			char *text = value;
-			BufferStruct::ElementStruct element;
-			char *token;
-			do {
-				token = strtok_r(text, " \t", &lasts);
-				text = NULL;
-				if (token != NULL) switch (field++) {
-					case 0:
-						element.Bone = atol(token);
-						break;
-					case 1:
-						Parse_Matrix(transform, token);
-						break;
-					case 2:
-						element.Unknown34 = (atol(token) != 0);
-						break;
-					case 3:
-						element.Unknown38 = atol(token);
-						break;
-				}
-			} while (token != NULL);
-			element.Transform = transform;
-			Buffer.Add(element);
-			mount++;
-			sprintf(entry, "Mount%d", mount);
-		}
-		if (Buffer.Count == 0) {
-			BufferStruct::ElementStruct element;
-			element.Unknown3C = NULL; element.Child = NULL; element.Bone = 0; element.Unknown34 = false; element.Unknown38 = 0; element.Transform.Make_Identity();
-			Buffer.Add(element);
-		}
-	}
-}
 
 /*
 **	Notes

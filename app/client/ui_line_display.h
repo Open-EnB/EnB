@@ -29,7 +29,7 @@
 #include "intrface.h"
 
 class INIClass; class SpaceClientClass;
-class Vector3;
+
 
 // The text object of one STR-n section is fontmanager.h's FontSys (0x4E8 bytes, constructor 0x6D47C0)
 class FontSys;

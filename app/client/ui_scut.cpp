@@ -4,6 +4,7 @@
 #include <algorithm>
 #include <vector>
 #include "ui_scut.h"
+#include "sclient.h"	// SpaceClientClass (the header above has the views only)
 #include "client.h"
 #include "..\audio\soundlib.h"
 #include "rendobj.h"
@@ -13,7 +14,6 @@
 #include "matrix3d.h"
 #include "..\shared\auth_product.h"
 #include "fontmanager.h"	// FontManagerClass (0xBE67C4; Add 0x6D1D80) over fontdatabase.h's FontStringFilesClass (0xBE67BC)
-
 
 
 
@@ -807,7 +807,7 @@ bool UIScutBarClass::On_Key(int key)
 		RenderObjGadgetClass *shortcut = ProxyButtons[index]->Target;
 		if (shortcut && !ProxyButtons[index]->Pressed) {
 			if (sclient->Is_Incapacitated()) {
-				sclient->Unknown_74D990(0x11, "Cannot perform action while incapacitated.", 0);
+				sclient->Unknown_74D990(CHAT_TYPE_ERROR_CONTEXT, "Cannot perform action while incapacitated.", 0);
 				return(true);
 			}
 			KernelEventClass event;

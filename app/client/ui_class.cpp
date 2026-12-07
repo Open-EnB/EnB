@@ -25,21 +25,10 @@
 #include "..\shared\auth_product.h"
 #include "fontmanager.h"
 
-
-
 #include "env_map_manager.h"	// EnvMapManagerClass (0x760770)
 
 // The control keys event the constructor registers (0x10 bytes) and what InterfaceMemberClass +0x4C is (as ui_avsel.cpp's)
 #include "control_key_list.h"	// ControlKeyListClass: InterfaceMemberClass +0x4C (Add 0x721E60, Remove 0x721EF0), keyed by kernel.h's KernelEventClass
-
-
-
-
-
-
-
-
-
 
 #include "gd_slider.h"
 #include "ww3d.h"
@@ -54,10 +43,7 @@ typedef SignalBaseClass::MemberCallback<GadgetClass, ClassSelectInterface, void 
 
 #include "..\shared\ro_funcs.h"	// 0x496AE0, 0x496DB0, 0x497300
 
-
 #include "..\input\input.h"	// Unknown_42ECF0 (0x42ECF0)
-
-
 
 #include "..\common\chartemplate.h"	// Unknown_82F3C0 (0x82F3C0)
 
@@ -167,10 +153,6 @@ ClassSelectInterface::ClassSelectInterface(UIViewClass *view, LayerClass &layer)
 	SliderValue(0)
 	// Flags (+0x13C): its own constructor (ui_class.h)
 
-
-
-
-
 {
 	InterfaceSortScopeClass sort(this);
 	int i;
@@ -228,7 +210,7 @@ ClassSelectInterface::ClassSelectInterface(UIViewClass *view, LayerClass &layer)
 	}
 
 	Slider = new GadgetSlider(false, &layer);
-	((GadgetSlider *)Slider)->Attach(Unknown_497300(model), 0, 0);
+	((GadgetSlider *)Slider)->Attach(Create_Peek(model), 0, 0);
 	Unknown64.Unknown_6870E0(Slider, 0x1A, View, 1, 0);
 
 	KeyList.Add(KernelEventClass(0x1B), (void *)0x10);
@@ -262,13 +244,12 @@ ClassSelectInterface::ClassSelectInterface(UIViewClass *view, LayerClass &layer)
 		Unknown_Dialog("1492_00_346se.mp3");
 	}
 
-	void (ClassSelectInterface::*function)(FlashingGadgetEvent *, GadgetClass *) = &ClassSelectInterface::Unknown_577DA0;
-	SignalMap *notifier = &GadgetClass::Get_Signal_Map();
-	notifier->connect(NULL, new UIClassCallbackClass(this, function));
+	GadgetClass::Get_Signal_Map().connect((GadgetClass *)NULL, this, &ClassSelectInterface::Unknown_577DA0);
+
+
 
 	CharacterViewClass *cv = CharacterView; cv->ToolTip->NoDelayScale = true;
 }
-
 
 // @0x575220
 ClassSelectInterface::~ClassSelectInterface()
@@ -287,7 +268,6 @@ ClassSelectInterface::~ClassSelectInterface()
 	notifier->disconnect(0, callback);
 }
 
-
 // @0x5754E0
 void ClassSelectInterface::Update_Render()
 {
@@ -297,7 +277,6 @@ void ClassSelectInterface::Update_Render()
 	Unknown_577F20();
 	Unknown_575CD0();
 }
-
 
 // key 7 alone sets the class under `!= 1` and returns in place (the others break to the end): the client's per-case ebx = 1
 // @0x575660
@@ -465,7 +444,6 @@ bool ClassSelectInterface::Process_Input(int key)
 	return(true);
 }
 
-
 // Unknown_60 inlines it
 // @0x575CD0
 void ClassSelectInterface::Unknown_575CD0()
@@ -485,14 +463,12 @@ void ClassSelectInterface::Unknown_575CD0()
 	}
 }
 
-
 // @0x575D50
 void ClassSelectInterface::Unknown_575D50()
 {
 	AvatarDescriptionClass *desc = &CharacterView->Unknown088;
 	CharacterView->Unknown088 = AvatarDescriptionClass(Unknown_B7DB60[CurrentClassIndex].Race, Unknown_B7DB60[CurrentClassIndex].Profession, desc->Gender);
 }
-
 
 // @0x5760C0
 void ClassSelectInterface::Enable_Buttons(bool arg)
@@ -517,7 +493,6 @@ void ClassSelectInterface::Enable_Buttons(bool arg)
 	TheFontManager->Get_Style("skill_fe_class00", CharacterView->Peek_Model())->Set_Hidden(1);
 }
 
-
 // Unknown_5779D0 inlines it
 // @0x5761D0
 void ClassSelectInterface::Unknown_5761D0()
@@ -531,7 +506,6 @@ void ClassSelectInterface::Unknown_5761D0()
 		subtitle->Change_Text(ClassTitles[CurrentClassIndex].Subtitle, 0);
 	}
 }
-
 
 // the bit clear written in both branches (tail-merged): VC6 then keeps its mask in ebp, as the client
 // @0x576270
@@ -549,12 +523,171 @@ void ClassSelectInterface::Unknown_576270()
 		}
 	}
 }
+static inline RenderObjClass *Planet_Of(ClassSelectInterface *c) { return c->CharacterView->ViewRObjs[1]; }	// device (D302): inline-helper, holds 0x576AC0 (N36 2026-12-06: written out at the site residue 19, with the reads gone too 67)  // NAME 1 neutral [c 1]: (D10)
+// 0xBDA908 (the description's "") is the pooled empty string literal
+// @0x576360
+void ClassSelectInterface::Unknown_576360()
+{
+	char section[64];
+	char entry[64];
+	_snprintf(section, sizeof(section), "CLASS-%d%d", Unknown_B7DB60[CurrentClassIndex].Race, Unknown_B7DB60[CurrentClassIndex].Profession);
+	Descriptions.clear();
+	SkillDescriptions.clear();
+	int i = 0;
+	while (true) {
+		_snprintf(entry, sizeof(entry), "Info%d", i);
+		if (INI.Find_Entry(section, entry) == NULL) {
+			Setup_List_Slider(Descriptions.size());
+			Unknown_576270();
+			return;
+		} else {
+			StringClass text;
+			StringClass tip;
+			INI.Get_String(text, section, entry, " ");
+			if (!text.Is_Empty()) {
+				std::string name = (const char *)text;
+				Descriptions.push_back(name);
+				std::string key = name + " " + ClassTitles[CurrentClassIndex].Title;	// NAME 3 agree qwen+sonnet
+				if (INI.Find_Entry("SKILL_TOOL_TIPS", key.c_str()) != NULL) {
+					INI.Get_String(tip, "SKILL_TOOL_TIPS", key.c_str(), " ");
+				} else {
+					INI.Get_String(tip, "SKILL_TOOL_TIPS", name.c_str(), " ");
+				}
+				std::string description = "";
+				if (!tip.Is_Empty()) {
+					description = (const char *)tip;
+				}
+				SkillDescriptions.push_back(description);
+			}
+		}
+		i++;
+	}
+}
+
+// @0x5767F0
+void ClassSelectInterface::Unknown_5767F0()
+{
+	char section[64];
+	char entry[64];
+	char name[64];
+	char bone[64];
+	RenderObjClass *model = CharacterView->ViewRObjs[0];
+	_snprintf(section, sizeof(section), "CLASS-%d%d", Unknown_B7DB60[CurrentClassIndex].Race, Unknown_B7DB60[CurrentClassIndex].Profession);
+	for (int i = 0; i < 7; i++) {
+		if (Models[i]) {
+			model->Remove_Sub_Object(Models[i].Peek());
+			Models[i] = NULL;
+		}
+		_snprintf(entry, sizeof(entry), "Stat%d", i);
+		if (INI.Find_Entry(section, entry) != NULL) {
+			_snprintf(name, sizeof(name), "fe_stats%02d", INI.Get_Int(section, entry, 0));
+			Models[i] = Create_Get(WW3DAssetManager::Get_Instance()->Create_Render_Obj(name));
+			if (Models[i]) {
+				_snprintf(bone, sizeof(bone), "stats%02d", i + 1);
+				model->Add_Sub_Object_To_Bone(Models[i].Peek(), bone);
+			}
+		}
+	}
+}
+
+// no code callers
+// @0x576A40
+void ClassSelectInterface::Unknown_576A40()
+{
+}
+
+// Unknown_5779D0 and the destructor inline it
+// @0x576A60
+void ClassSelectInterface::Unknown_576A60()
+{
+	CharacterView->Unknown_67B320();
+}
+
+// the constructor inlines it
+// @0x576A80
+void ClassSelectInterface::Unknown_576A80()
+{
+	CharacterView->Unknown_67B390(Unknown_B7DB60[CurrentClassIndex].Race, Unknown_B7DB60[CurrentClassIndex].Profession);
+}
+
+// @0x576AC0
+void ClassSelectInterface::Update_Planet_Rotation()
+{
 
 
+	float frame = (float)((float)WW3D::Get_Frame_Time() * 0.001f);
+	Matrix3D tm(true);
+	RefCountPtr<RenderObjClass> model = Create_Peek(Planet_Of(this));	// NAME 2 builder: the render object it peeks
+	int bone = model->Get_Bone_Index("planet");
+	Enable_Buttons(true); float angle;
+	if (PlanetTurnTimeLeft > 0.0f) {
+		Enable_Buttons(false);
 
-
-
-
+		PlanetTurnTimeLeft -= frame;
+		if (PlanetTurnTimeLeft < 0.0f) {
+			CurrentPlanetAngle = TargetPlanetAngle;
+			PlanetTurnTimeLeft = 0.0f;
+			if (CurrentPlanetAngle > 360.0f) {
+				CurrentPlanetAngle -= 360.0f;
+			} else if (CurrentPlanetAngle < 0.0f) {
+				CurrentPlanetAngle += 360.0f;
+			}
+			int idx = CurrentClassIndex; angle = CurrentPlanetAngle;
+			CharacterView->Unknown_67B390(Unknown_B7DB60[idx].Race, Unknown_B7DB60[idx].Profession);
+			CharacterView->Stop_Speech();
+			switch (CurrentClassIndex) {
+				case 0:
+					CharacterView->Queue_Speech("1492_00_344se.mp3");
+					CharacterView->Queue_Speech("1492_00_345se.mp3");
+					CharacterView->Queue_Speech("1492_00_346se.mp3");
+					break;
+				case 2:
+					CharacterView->Queue_Speech("1492_00_335se.mp3");
+					CharacterView->Queue_Speech("1492_00_336se.mp3");
+					CharacterView->Queue_Speech("1492_00_337se.mp3");
+					break;
+				case 3:
+					CharacterView->Queue_Speech("1492_00_338se.mp3");
+					CharacterView->Queue_Speech("1492_00_339se.mp3");
+					CharacterView->Queue_Speech("1492_00_340se.mp3");
+					break;
+				case 5:
+					CharacterView->Queue_Speech("1492_00_329se.mp3");
+					CharacterView->Queue_Speech("1492_00_330se.mp3");
+					CharacterView->Queue_Speech("1492_00_331se.mp3");
+					break;
+				case 6:
+					CharacterView->Queue_Speech("1492_00_341se.mp3");
+					CharacterView->Queue_Speech("1492_00_342se.mp3");
+					CharacterView->Queue_Speech("1492_00_343se.mp3");
+					break;
+				case 8:
+					CharacterView->Queue_Speech("1492_00_332se.mp3");
+					CharacterView->Queue_Speech("1492_00_333se.mp3");
+					CharacterView->Queue_Speech("1492_00_334se.mp3");
+					break;
+			}
+		} else {
+			float t = Unknown_77B7D0(PlanetTurnTimeLeft);	// NAME 3 agree qwen+sonnet
+			angle = t * CurrentPlanetAngle + (1.0f - t) * TargetPlanetAngle;
+		}
+		angle /= 180.0f;
+		tm.Rotate_Z(angle * WWMATH_PI);
+	} else {
+		angle = CurrentPlanetAngle / 180.0f;
+		tm.Rotate_Z(angle * WWMATH_PI);
+	}
+	model->Capture_Bone(bone);
+	model->Control_Bone(bone, tm, false);
+	MoonAngle += frame * 0.33f;
+	for (int i = 0; i < 9; i++) {
+		Matrix3D moon(true);
+		int moon_bone = model->Get_Bone_Index(Unknown_82F3C0(i));
+		moon.Rotate_Z(MoonAngle);
+		model->Capture_Bone(moon_bone);
+		model->Control_Bone(moon_bone, moon, false);
+	}
+}
 
 // @0x5779D0
 void ClassSelectInterface::Unknown_5779D0()
@@ -579,12 +712,11 @@ void ClassSelectInterface::Unknown_5779D0()
 	CharacterView->Stop_Speech();
 }
 
-
 // @0x577B80
 void ClassSelectInterface::Unknown_577B80()
 {
 	RenderObjClass *robj = CharacterView->ViewRObjs[1];
-	RefCountPtr<RenderObjClass> model = Unknown_497300(robj);
+	RefCountPtr<RenderObjClass> model = Create_Peek(robj);	// NAME 2 builder: the render object it peeks
 	for (int i = 0; i < 9; i++) {
 		char buf[64];
 		_snprintf(buf, sizeof(buf), "%s03", Unknown_82F3C0(i));
@@ -600,138 +732,6 @@ void ClassSelectInterface::Unknown_577B80()
 		}
 	}
 }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 
 
@@ -1022,175 +1022,175 @@ void ClassSelectInterface::Unknown_577F20()
 }
 
 
-// 0xBDA908 (the description's "") is the pooled empty string literal
-// @0x576360
-void ClassSelectInterface::Unknown_576360()
-{
-	char section[64];
-	char entry[64];
-	_snprintf(section, sizeof(section), "CLASS-%d%d", Unknown_B7DB60[CurrentClassIndex].Race, Unknown_B7DB60[CurrentClassIndex].Profession);
-	Descriptions.clear();
-	SkillDescriptions.clear();
-	int i = 0;
-	while (true) {
-		_snprintf(entry, sizeof(entry), "Info%d", i);
-		if (INI.Find_Entry(section, entry) == NULL) {
-			Setup_List_Slider(Descriptions.size());
-			Unknown_576270();
-			return;
-		} else {
-			StringClass text;
-			StringClass tip;
-			INI.Get_String(text, section, entry, " ");
-			if (!text.Is_Empty()) {
-				std::string name = (const char *)text;
-				Descriptions.push_back(name);
-				std::string key = name + " " + ClassTitles[CurrentClassIndex].Title;	// NAME 3 agree qwen+sonnet
-				if (INI.Find_Entry("SKILL_TOOL_TIPS", key.c_str()) != NULL) {
-					INI.Get_String(tip, "SKILL_TOOL_TIPS", key.c_str(), " ");
-				} else {
-					INI.Get_String(tip, "SKILL_TOOL_TIPS", name.c_str(), " ");
-				}
-				std::string description = "";
-				if (!tip.Is_Empty()) {
-					description = (const char *)tip;
-				}
-				SkillDescriptions.push_back(description);
-			}
-		}
-		i++;
-	}
-}
 
 
-// @0x5767F0
-void ClassSelectInterface::Unknown_5767F0()
-{
-	char section[64];
-	char entry[64];
-	char name[64];
-	char bone[64];
-	RenderObjClass *model = CharacterView->ViewRObjs[0];
-	_snprintf(section, sizeof(section), "CLASS-%d%d", Unknown_B7DB60[CurrentClassIndex].Race, Unknown_B7DB60[CurrentClassIndex].Profession);
-	for (int i = 0; i < 7; i++) {
-		if (Models[i]) {
-			model->Remove_Sub_Object(Models[i].Peek());
-			Models[i] = NULL;
-		}
-		_snprintf(entry, sizeof(entry), "Stat%d", i);
-		if (INI.Find_Entry(section, entry) != NULL) {
-			_snprintf(name, sizeof(name), "fe_stats%02d", INI.Get_Int(section, entry, 0));
-			Models[i] = Create_Get(WW3DAssetManager::Get_Instance()->Create_Render_Obj(name));
-			if (Models[i]) {
-				_snprintf(bone, sizeof(bone), "stats%02d", i + 1);
-				model->Add_Sub_Object_To_Bone(Models[i].Peek(), bone);
-			}
-		}
-	}
-}
 
 
-// no code callers
-// @0x576A40
-void ClassSelectInterface::Unknown_576A40()
-{
-}
 
 
-// Unknown_5779D0 and the destructor inline it
-// @0x576A60
-void ClassSelectInterface::Unknown_576A60()
-{
-	CharacterView->Unknown_67B320();
-}
 
 
-// the constructor inlines it
-// @0x576A80
-void ClassSelectInterface::Unknown_576A80()
-{
-	CharacterView->Unknown_67B390(Unknown_B7DB60[CurrentClassIndex].Race, Unknown_B7DB60[CurrentClassIndex].Profession);
-}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 // Unknown_60, every frame: the planet turned toward UnknownE8, the class's dialog when it arrives, the moons
-static inline RenderObjClass *Planet_Of(ClassSelectInterface *c) { return c->CharacterView->ViewRObjs[1]; }	// device (D302): inline-helper, holds 0x576AC0 (N36 2026-12-06: written out at the site residue 19, with the reads gone too 67)  // NAME 1 neutral [c 1]: (D10)
 
-// @0x576AC0
-void ClassSelectInterface::Update_Planet_Rotation()
-{
-	Descriptions.size();	// device (D302): dead-read x2 (with line 1123), holds 0x576AC0 (N36 2026-12-06 measure: without them residue 58, one kept 58)
-	Descriptions.size();
-	float frame = (float)((float)WW3D::Get_Frame_Time() * 0.001f);
-	Matrix3D tm(true);
-	RefCountPtr<RenderObjClass> model = Unknown_497300(Planet_Of(this));
-	int bone = model->Get_Bone_Index("planet");
-	Enable_Buttons(true); float angle;
-	if (PlanetTurnTimeLeft > 0.0f) {
-		Enable_Buttons(false);
 
-		PlanetTurnTimeLeft -= frame;
-		if (PlanetTurnTimeLeft < 0.0f) {
-			CurrentPlanetAngle = TargetPlanetAngle;
-			PlanetTurnTimeLeft = 0.0f;
-			if (CurrentPlanetAngle > 360.0f) {
-				CurrentPlanetAngle -= 360.0f;
-			} else if (CurrentPlanetAngle < 0.0f) {
-				CurrentPlanetAngle += 360.0f;
-			}
-			int idx = CurrentClassIndex; angle = CurrentPlanetAngle;
-			CharacterView->Unknown_67B390(Unknown_B7DB60[idx].Race, Unknown_B7DB60[idx].Profession);
-			CharacterView->Stop_Speech();
-			switch (CurrentClassIndex) {
-				case 0:
-					CharacterView->Queue_Speech("1492_00_344se.mp3");
-					CharacterView->Queue_Speech("1492_00_345se.mp3");
-					CharacterView->Queue_Speech("1492_00_346se.mp3");
-					break;
-				case 2:
-					CharacterView->Queue_Speech("1492_00_335se.mp3");
-					CharacterView->Queue_Speech("1492_00_336se.mp3");
-					CharacterView->Queue_Speech("1492_00_337se.mp3");
-					break;
-				case 3:
-					CharacterView->Queue_Speech("1492_00_338se.mp3");
-					CharacterView->Queue_Speech("1492_00_339se.mp3");
-					CharacterView->Queue_Speech("1492_00_340se.mp3");
-					break;
-				case 5:
-					CharacterView->Queue_Speech("1492_00_329se.mp3");
-					CharacterView->Queue_Speech("1492_00_330se.mp3");
-					CharacterView->Queue_Speech("1492_00_331se.mp3");
-					break;
-				case 6:
-					CharacterView->Queue_Speech("1492_00_341se.mp3");
-					CharacterView->Queue_Speech("1492_00_342se.mp3");
-					CharacterView->Queue_Speech("1492_00_343se.mp3");
-					break;
-				case 8:
-					CharacterView->Queue_Speech("1492_00_332se.mp3");
-					CharacterView->Queue_Speech("1492_00_333se.mp3");
-					CharacterView->Queue_Speech("1492_00_334se.mp3");
-					break;
-			}
-		} else {
-			float t = Unknown_77B7D0(PlanetTurnTimeLeft);	// NAME 3 agree qwen+sonnet
-			angle = t * CurrentPlanetAngle + (1.0f - t) * TargetPlanetAngle;
-		}
-		angle /= 180.0f;
-		tm.Rotate_Z(angle * WWMATH_PI);
-	} else {
-		angle = CurrentPlanetAngle / 180.0f;
-		tm.Rotate_Z(angle * WWMATH_PI);
-	}
-	model->Capture_Bone(bone);
-	model->Control_Bone(bone, tm, false);
-	MoonAngle += frame * 0.33f;
-	for (int i = 0; i < 9; i++) {
-		Matrix3D moon(true);
-		int moon_bone = model->Get_Bone_Index(Unknown_82F3C0(i));
-		moon.Rotate_Z(MoonAngle);
-		model->Capture_Bone(moon_bone);
-		model->Control_Bone(moon_bone, moon, false);
-	}
-}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

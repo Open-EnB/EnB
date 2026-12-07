@@ -44,7 +44,7 @@
 // @0x842930
 bool String_To_Value(const char *text, ItemStateEnum *value)
 {
-	*value = (ItemStateEnum)0;
+	*value = ITEM_STATE_NONE;
 	return(sscanf(text, "ItemStateEnum:%x", value) == 1);
 }
 
@@ -86,49 +86,49 @@ int Get_Item_State_Message(std::string &text, std::string &sound, const char *na
 	const char *format = NULL;
 	int result = 0x11;
 	switch (state) {
-		case 0:
+		case ITEM_STATE_NONE:
 			text.assign("No State");
 			break;
-		case 1:
+		case ITEM_STATE_ON:
 			format = "%s is on.";
 			result = 0;
 			break;
-		case 2:
+		case ITEM_STATE_NO_PVP:
 			text = "You are not currently permitted to engage in player vs. player combat.";
 			sound = "item_state_no_pvp.wav";
 			break;
-		case 0x10:
+		case ITEM_STATE_NO_TARGET:
 			format = "No target for %s.";
 			sound = "item_state_no_target.wav";
 			break;
-		case 0x20:
+		case ITEM_STATE_INVALID_TARGET:
 			format = "Invalid target for %s.";
 			break;
-		case 8:
+		case ITEM_STATE_NO_AMMO:
 			format = "%s has no ammo.";
 			sound = "item_state_no_ammo.wav";
 			break;
-		case 4:
+		case ITEM_STATE_DESTROYED:
 			format = "%s is no longer operational.";
 			sound = "item_state_destroyed.wav";
 			break;
-		case 0x40:
+		case ITEM_STATE_AMMO_EXPLOSION:
 			format = "Ammo exploded in %s.";
 			sound = "item_state_ammo_explosion.wav";
 			break;
-		case 0x200:
+		case ITEM_STATE_INSTALLING:
 			format = "%s is being installed.";
 			sound = "item_state_not_ready.wav";
 			break;
-		case 0x100:
+		case ITEM_STATE_MISFIRE:
 			format = "%s misfired!";
 			sound = "item_state_misfire.wav";
 			break;
-		case 0x80:
+		case ITEM_STATE_INSUFFICIENT_ENERGY:
 			format = "Insufficient energy to use %s.";
 			sound = "item_state_insufficient_energy.wav";
 			break;
-		case 0x400:
+		case ITEM_STATE_NOT_READY:
 			format = "%s not ready to activate.";
 			sound = "item_state_not_ready.wav";
 			break;
@@ -136,14 +136,14 @@ int Get_Item_State_Message(std::string &text, std::string &sound, const char *na
 			G_ASSERT(false);
 			text = "Unkown Item Failure";
 			break;
-		case 0x2000:
+		case ITEM_STATE_AUTOFIRE:
 			format = "Autofire Enabled";
 			break;
-		case 0x1000:
+		case ITEM_STATE_OUT_OF_FIRING_ARC:
 			format = "Must be facing target to fire this weapon.";
 			sound = "item_state_out_of_firing_arc.wav";
 			break;
-		case 0x800:
+		case ITEM_STATE_OUT_OF_RANGE:
 			format = "Out of range for %s.";
 			sound = "item_state_out_of_range.wav";
 			break;

@@ -92,5 +92,5 @@ int SoundCommandPacketClass::Get_Debug_String(char *buffer, int)  // NAME 5 thun
 **	* Opcode 106 written by hand (builder P, 2026-10-26): pkdecode.py takes no length-counted buffer;
 **	  pkemit.py leaves this file alone (HAND).
 **	* The file name is provisional (provisional, pk + its first named class's name).
-**	* Not rebuilt yet: opcode 106 (declared in pk_classes.h).
+**
 */

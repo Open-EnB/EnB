@@ -9,7 +9,7 @@
 #include "rendobj.h"
 #include "control_keys_manager.h"
 #include "..\shared\auxdata\auxdata.h"
-#include "aux_group.h"				// (after auxdata.h: its Type_Name(int) for kv_pair.h, C2665 without)
+#include "..\shared\auxdata\aux_group.h"				// (after auxdata.h: its Type_Name(int) for kv_pair.h, C2665 without)
 #include "..\shared\g_assert.h"
 #include "..\..\wwlib\nstrdup.h"
 #include "..\packets\pkcta_request.h"
@@ -1397,7 +1397,7 @@ void GroupInterface::Unknown_596E20(const char *text, bool leader)
 		char message[128];
 		_snprintf(message, sizeof(message), "<S>%d%s`%s", leader ? 1 : 0, name, text);
 		int id = Client->AvatarID;	// NAME 3 agree qwen+sonnet
-		Client->Send_Packet(&ClientChatPacketClass(id, message, 1, NULL));
+		Client->Send_Packet(&ClientChatPacketClass(id, message, CLIENT_CHAT_TO_GROUP, NULL));
 	}
 }
 

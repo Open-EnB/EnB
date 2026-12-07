@@ -2,7 +2,7 @@
 /*
 **	This file is a reconstruction from the retail client.exe (SHA-256 249f8524...51c4).
 **	Original location: unknown, in e:\build\beta\G\app\shared (two objects between
-**	unknown_font_split_string.cpp's and symbol_substitution.cpp's, each closed by its own <string>
+**	split_string_font.cpp's and symbol_substitution.cpp's, each closed by its own <string>
 **	static initialiser: 0x4FAC20-0x4FB800 (unknown_4fac20.cpp: trim, commas, case, join) and
 **	0x4FB810-0x4FCBC0 (unknown_4fb810.cpp: the tokenizer, split). No string names either file or a
 **	header: unknown_4fac20.h is a neutral name, D10, and one header for both is an assumption.

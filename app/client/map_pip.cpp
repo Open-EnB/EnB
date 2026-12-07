@@ -7,7 +7,7 @@
 #include "..\..\ww3d2\rendobj.h"
 #include "..\..\ww3d2\scene.h"
 #include "..\..\ww3d2\camera.h"
-#include "aux_group.h"	// the group constructors (0x6930C0 / 0x6930F0 number them)
+#include "..\shared\auxdata\aux_group.h"	// the group constructors (0x6930C0 / 0x6930F0 number them)
 #include "starmap_pip_support.h"
 #include "..\shared\auth_product.h"
 
@@ -234,7 +234,7 @@ bool MapPIPClass::Unknown_0C(bool on)
 
 bool MapPIPClass::Update_Viewport(const RefCountPtr<RenderObjClass> &vp)
 {
-	if (!Unknown_7BACD0(Unknown_497300(vp->Get_Container()), true)) {
+	if (!Unknown_7BACD0(Create_Peek(vp->Get_Container()), true)) {
 		return(false);
 	}
 	if (Unknown48) {

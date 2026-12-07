@@ -110,8 +110,8 @@ public:
 			Right = NULL;
 		}
 	}
-	virtual BoolValueStruct Evaluate() { return BoolValueStruct(Operator.Evaluate(Left, Right)); }	// 0x49B230
 	virtual BoolLogicNodeClass *As_Logic() { return this; }								// 0x49B210
+	virtual BoolValueStruct Evaluate() { return BoolValueStruct(Operator.Evaluate(Left, Right)); }	// 0x49B230
 
 	BooleanOperatorClass Operator;														// +0x04  // NAME 2: describes what it holds
 	BoolNodeClass *Left;																	// +0x0C  // NAME 2: describes what it holds
@@ -135,6 +135,7 @@ public:
 		ParamCount = 0;
 		Callback = NULL;
 	}
+	virtual BoolFunctionNodeClass *As_Function() { return this; }						// 0x49B400
 	virtual BoolValueStruct Evaluate()													// 0x49B420
 	{
 		if (Callback != NULL) {
@@ -142,7 +143,6 @@ public:
 		}
 		return BoolValueStruct(BoolValue);
 	}
-	virtual BoolFunctionNodeClass *As_Function() { return this; }						// 0x49B400
 
 	bool BoolValue;																			// +0x04  // NAME 3 agree qwen+sonnet; was Constant: describes what it holds
 	BoolEvaluatorClass *Callback;															// +0x08  // NAME 3 agree qwen+sonnet: describes what it holds

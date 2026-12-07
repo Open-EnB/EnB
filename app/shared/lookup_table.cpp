@@ -136,27 +136,27 @@ RefCountPtr<LookupTableClass> LookupTableSetClass::Get(const std::string &name)
 
 
 
-
-
-
-
-RefCountPtr<LookupTableClass> ContinuousLookupTable::Create(const std::string &values)
+// Type=continuous: Values=v0,v1,...; Lookup(i) is Values[(int)i] (vtable 0xAEC788, 0x18 bytes)
+class ContinuousLookupTable : public LookupTableClass  // NAME 5: thunk order A, binary.md 5.11
 {
-	std::vector<std::string> strings;
-	Split_String(strings, values, std::string(","));
-	FAIL_IF(strings.empty()) return 0;
-	RefCountPtr<ContinuousLookupTable> table = Create_NEW(new ContinuousLookupTable);
-	std::vector<float> &vals = table->Values;
-	vals.resize(strings.size());
-	int index = 0;
-	std::vector<std::string>::iterator it = strings.begin();
-	while (it != strings.end()) {
-		float value = (float)atof((*it).c_str());
-		vals[index++] = value;
-		++it;
+public:
+	static RefCountPtr<LookupTableClass> Create(const std::string &values)	// 0x4ED660  // NAME 2 [values 2]: what it does
+	{
+		std::vector<std::string> strings;  // NAME 2 builder
+		Split_String(strings, values, std::string(","));
+		FAIL_IF(strings.empty()) return 0;
+		RefCountPtr<ContinuousLookupTable> table = Create_NEW(new ContinuousLookupTable);  // NAME 2 builder
+		std::vector<float> &vals = table->Values;  // NAME 2 builder
+		vals.resize(strings.size());
+		int index = 0;  // NAME 2 builder
+		std::vector<std::string>::iterator it = strings.begin();  // NAME 2 builder
+		while (it != strings.end()) {
+			float value = (float)atof((*it).c_str());  // NAME 2 builder
+			vals[index++] = value;
+			++it;
+		}
+		return table;
 	}
-	return table;
-}
 
 
 
@@ -165,197 +165,197 @@ RefCountPtr<LookupTableClass> ContinuousLookupTable::Create(const std::string &v
 
 
 
-float ContinuousLookupTable::Lookup(float index) const
+	virtual float Lookup(float index) const	// 0x4ED9A0  // NAME 5 [index 2]: thunk order confirmed, binary.md 5.11
+	{
+		FAIL_IF(index < 0) return Values[0];
+		if (index >= (int)Values.size()) {
+			return Values.back();
+		}
+		return Values[(int)index];
+	}
+
+	virtual ~ContinuousLookupTable() {}	// 0x4EDA70  // NAME 2 builder
+
+	std::vector<float> Values;	// +0x08  // NAME 3 agree qwen+sonnet: the ini key
+};
+
+// One index=value entry of a sampled table. The empty default constructor makes it a non-POD: std::sort's
+// _Median (0x4EFCD0) returns it through memory (lea ecx, slot; one copy), not in edx:eax
+struct LookupSampleStruct  // NAME 2: what it holds (8 bytes)
 {
-	FAIL_IF(index < 0) return Values[0];
-	if (index >= (int)Values.size()) {
-		return Values.back();
-	}
-	return Values[(int)index];
-}
+	LookupSampleStruct() {}  // NAME 2 builder
+	float Index;																						// +0x00  // NAME 3 agree qwen+sonnet: what it holds
+	float Value;																						// +0x04  // NAME 3 agree qwen+sonnet: what it holds
+};
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-static bool Compare_Samples(const LookupSampleStruct &a, const LookupSampleStruct &b)	// NAME 3 agree qwen+sonnet: what it does
+static bool Compare_Samples(const LookupSampleStruct &a, const LookupSampleStruct &b)	// NAME 3 agree qwen+sonnet [a 2, b 2]: what it does
 {
 	return a.Index < b.Index;
 }
 
-// Exact with the atof result in a float local stored into the sample just before push_back: the client stores it after pushing push_back's arguments (night 2026-11-28 lever 3)
-SampledLookupTableClass::SampledLookupTableClass(INISection *section)
+
+
+
+
+
+
+
+
+
+// The sampled tables' base: the section's index=value entries sorted by index, duplicates removed
+// (vtable 0xAEC7B8, its Lookup a pure virtual; 0x18 bytes)
+class SampledLookupTableClass : public LookupTableClass  // NAME 2: what it holds
 {
-	for (INIEntry *entry = section->EntryList.First_Valid(); entry != 0; entry = entry->Next_Valid()) {
-		if (stricmp(entry->Entry, "Type") != 0) {
-			LookupSampleStruct sample;
-			sample.Index = (float)atoi(entry->Entry);
-			float value = (float)atof(entry->Value);
-			sample.Value = value; Samples.push_back(sample);
+public:
+	// Exact with the atof result in a float local stored into the sample just before push_back: the client stores it after pushing push_back's arguments (night 2026-11-28 lever 3)
+	SampledLookupTableClass(INISection *section)	// 0x4EDBE0  // NAME 2 builder [section 2]
+	{
+		for (INIEntry *entry = section->EntryList.First_Valid(); entry != 0; entry = entry->Next_Valid()) {  // NAME 2 builder
+			if (stricmp(entry->Entry, "Type") != 0) {
+				LookupSampleStruct sample;  // NAME 2 builder
+				sample.Index = (float)atoi(entry->Entry);
+				float value = (float)atof(entry->Value);  // NAME 2 builder
+				sample.Value = value; Samples.push_back(sample);
+			}
+		}
+		std::sort(Samples.begin(), Samples.end(), Compare_Samples);
+		std::vector<LookupSampleStruct>::iterator it = Samples.begin();  // NAME 2 builder
+		while (it != Samples.end()) {
+			float previous_index = (*it).Index;  // NAME 2 builder
+			float previous_value = (*it).Value;  // NAME 2 builder
+			++it;
+			while (it != Samples.end() && (*it).Index == previous_index) {
+				float current_value = (*it).Value;  // NAME 2 builder
+				G_ASSERT(current_value == previous_value);
+				Samples.erase(it);
+			}
 		}
 	}
-	std::sort(Samples.begin(), Samples.end(), Compare_Samples);
 
+	virtual ~SampledLookupTableClass() {}	// 0x4EDE90  // NAME 2 builder
 
-
-
-
-
-	std::vector<LookupSampleStruct>::iterator it = Samples.begin();
-	while (it != Samples.end()) {
-		float previous_index = (*it).Index;
-		float previous_value = (*it).Value;
-		++it;
-		while (it != Samples.end() && (*it).Index == previous_index) {
-			float current_value = (*it).Value;
-			G_ASSERT(current_value == previous_value);
-			Samples.erase(it);
+protected:
+	void Find_Samples(float index, LookupSampleStruct &lower, LookupSampleStruct &upper) const	// inline  // NAME 2 [index 2, lower 2, upper 2]: what it does
+	{
+		if (Samples.size() == 0) {
+			LookupSampleStruct zero;  // NAME 2 builder
+			zero.Index = 0;
+			zero.Value = 0;
+			lower = upper = zero;
+			return;
+		}
+		std::vector<LookupSampleStruct>::const_iterator prev = Samples.begin();  // NAME 2 builder
+		if ((*prev).Index > index) {
+			lower = upper = *prev;
+			return;
+		}
+		std::vector<LookupSampleStruct>::const_iterator next = prev + 1;  // NAME 2 builder
+		while (next != Samples.end() && (*next).Index <= index) {
+			prev = next;
+			++next;
+		}
+		lower = *prev;
+		if (next == Samples.end()) {
+			upper = *prev;
+		} else if ((*prev).Index == index) {
+			upper = *prev;
+		} else {
+			upper = *next;
 		}
 	}
-}
 
-inline void SampledLookupTableClass::Find_Samples(float index, LookupSampleStruct &lower, LookupSampleStruct &upper) const
+	std::vector<LookupSampleStruct> Samples;	// +0x08  // NAME 3 agree qwen+sonnet: what it holds
+};
+
+// Type=floor: the sample at or below the index (vtable 0xAEC7A8)
+class FloorLookupTable : public SampledLookupTableClass  // NAME 5: thunk order A, binary.md 5.11
 {
-	if (Samples.size() == 0) {
-		LookupSampleStruct zero;
-		zero.Index = 0;
-		zero.Value = 0;
-		lower = upper = zero;
-		return;
+public:
+	FloorLookupTable(INISection *section) : SampledLookupTableClass(section) {}  // NAME 2 builder [section 2]
+
+	static RefCountPtr<LookupTableClass> Create(INISection &section)	// 0x4EDB00  // NAME 5 [section 2]: thunk order confirmed, binary.md 5.11
+	{
+		RefCountPtr<FloorLookupTable> table = Create_NEW(new FloorLookupTable(&section));  // NAME 2 builder
+		return table;
 	}
-	std::vector<LookupSampleStruct>::const_iterator prev = Samples.begin();
-	if ((*prev).Index > index) {
-		lower = upper = *prev;
-		return;
-	}
-	std::vector<LookupSampleStruct>::const_iterator next = prev + 1;
-	while (next != Samples.end() && (*next).Index <= index) {
-		prev = next;
-		++next;
-	}
-	lower = *prev;
-	if (next == Samples.end()) {
-		upper = *prev;
-	} else if ((*prev).Index == index) {
-		upper = *prev;
-	} else {
-		upper = *next;
-	}
-}
 
-RefCountPtr<LookupTableClass> FloorLookupTable::Create(INISection &section)
-{
-	RefCountPtr<FloorLookupTable> table = Create_NEW(new FloorLookupTable(&section));
-	return table;
-}
-
-float FloorLookupTable::Lookup(float index) const
-{
-	LookupSampleStruct lower;
-	LookupSampleStruct upper;
-	Find_Samples(index, lower, upper);
-	return lower.Value;
-}
-
-RefCountPtr<LookupTableClass> CeilingLookupTable::Create(INISection &section)
-{
-	RefCountPtr<CeilingLookupTable> table = Create_NEW(new CeilingLookupTable(&section));
-	return table;
-}
-
-float CeilingLookupTable::Lookup(float index) const
-{
-	LookupSampleStruct lower;
-	LookupSampleStruct upper;
-	Find_Samples(index, lower, upper);
-	return upper.Value;
-}
-
-RefCountPtr<LookupTableClass> ClosestValueLookupTable::Create(INISection &section)
-{
-	RefCountPtr<ClosestValueLookupTable> table = Create_NEW(new ClosestValueLookupTable(&section));	// NAME 2: what it holds
-	return table;
-}
-
-float ClosestValueLookupTable::Lookup(float index) const
-{
-	LookupSampleStruct lower;
-	LookupSampleStruct upper;
-	Find_Samples(index, lower, upper);
-	if (index - lower.Index > upper.Index - index) {
-		return upper.Value;
-	}
-	return lower.Value;
-}
-
-RefCountPtr<LookupTableClass> InterpolatedLookupTableClass::Create(INISection *section)
-{
-	RefCountPtr<InterpolatedLookupTableClass> table = Create_NEW(new InterpolatedLookupTableClass(section));
-	return table;
-}
-
-float InterpolatedLookupTableClass::Lookup(float index) const
-{
-	LookupSampleStruct lower;
-	LookupSampleStruct upper;
-	Find_Samples(index, lower, upper);
-	if (lower.Index == upper.Index) {
+	virtual float Lookup(float index) const	// 0x4EDED0  // NAME 5 [index 2]: thunk order confirmed, binary.md 5.11
+	{
+		LookupSampleStruct lower;  // NAME 2 builder
+		LookupSampleStruct upper;  // NAME 2 builder
+		Find_Samples(index, lower, upper);
 		return lower.Value;
 	}
-	return ((index - lower.Index) / (upper.Index - lower.Index)) * (upper.Value - lower.Value) + lower.Value;
-}
+};
 
+// Type=ceiling: the sample at or above the index (vtable 0xAEC7C8)
+class CeilingLookupTable : public SampledLookupTableClass  // NAME 5: thunk order A, binary.md 5.11
+{
+public:
+	CeilingLookupTable(INISection *section) : SampledLookupTableClass(section) {}  // NAME 2 builder [section 2]
 
+	static RefCountPtr<LookupTableClass> Create(INISection &section)	// 0x4EE020  // NAME 5 [section 2]: thunk order confirmed, binary.md 5.11
+	{
+		RefCountPtr<CeilingLookupTable> table = Create_NEW(new CeilingLookupTable(&section));  // NAME 2 builder
+		return table;
+	}
 
+	virtual float Lookup(float index) const	// 0x4EE100  // NAME 5 [index 2]: thunk order confirmed, binary.md 5.11
+	{
+		LookupSampleStruct lower;  // NAME 2 builder
+		LookupSampleStruct upper;  // NAME 2 builder
+		Find_Samples(index, lower, upper);
+		return upper.Value;
+	}
+};
 
+// Type=closest: the sample nearest to the index (vtable 0xAEC7D8)
+class ClosestValueLookupTable : public SampledLookupTableClass  // NAME 5: thunk order A, binary.md 5.11
+{
+public:
+	ClosestValueLookupTable(INISection *section) : SampledLookupTableClass(section) {}  // NAME 2 builder [section 2]
 
+	static RefCountPtr<LookupTableClass> Create(INISection &section)	// 0x4EE2A0  // NAME 5 thunk probable [section 2]: what it does
+	{
+		RefCountPtr<ClosestValueLookupTable> table = Create_NEW(new ClosestValueLookupTable(&section));	// NAME 2: what it holds
+		return table;
+	}
 
+	virtual float Lookup(float index) const	// 0x4EE380  // NAME 5 [index 2]: thunk order confirmed, binary.md 5.11
+	{
+		LookupSampleStruct lower;  // NAME 2 builder
+		LookupSampleStruct upper;  // NAME 2 builder
+		Find_Samples(index, lower, upper);
+		if (index - lower.Index > upper.Index - index) {
+			return upper.Value;
+		}
+		return lower.Value;
+	}
+};
 
+// Type=interpolated: linear between the samples around the index (vtable 0xAEC7E8)
+class InterpolatedLookupTableClass : public SampledLookupTableClass  // NAME 3 agree qwen+sonnet: the ini's type name
+{
+public:
+	InterpolatedLookupTableClass(INISection *section) : SampledLookupTableClass(section) {}  // NAME 2 builder [section 2]
 
+	static RefCountPtr<LookupTableClass> Create(INISection *section)	// 0x4EE550  // NAME 2 [section 2]: what it does
+	{
+		RefCountPtr<InterpolatedLookupTableClass> table = Create_NEW(new InterpolatedLookupTableClass(section));  // NAME 2 builder
+		return table;
+	}
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+	virtual float Lookup(float index) const	// 0x4EE630  // NAME 2 builder [index 2]
+	{
+		LookupSampleStruct lower;  // NAME 2 builder
+		LookupSampleStruct upper;  // NAME 2 builder
+		Find_Samples(index, lower, upper);
+		if (lower.Index == upper.Index) {
+			return lower.Value;
+		}
+		return ((index - lower.Index) / (upper.Index - lower.Index)) * (upper.Value - lower.Value) + lower.Value;
+	}
+};
 
 
 
@@ -452,6 +452,8 @@ RefCountPtr<LookupTableClass> LookupTableClass::Create(const std::string &type, 
 **	table (bkt_num_key 0x4EF450 with the string hash 0x42DB00, find_or_insert 0x4EF8A0, resize
 **	0x4EFA00). The asserts sit on the client's lines 38, 56-59, 74, 81, 89, 95, 97, 100, 121, 132, 147,
 **	170, 229, 412 and 433 (D25). Init, Shutdown and the static Lookup have no caller in the client.
+**	The five table classes are this file's own, their functions written in class: the client emits all of them behind
+**	the factory 0x4ED390, their first caller, though their asserts (147-229) stand above its 412.
 **	Forms: each Create through a named RefCountPtr of the derived class (Create_NEW's friend for the
 **	base class would be found otherwise, and the client converts after); the sampled lookups share an
 **	inline Find_Samples (the lower and upper samples, zero ones for an empty table: Floor, Ceiling,

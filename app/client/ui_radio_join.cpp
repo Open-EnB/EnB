@@ -164,7 +164,7 @@ void RadioSelectInterface::Unknown_5EB2F0()  // NAME 1 neutral
 	SpaceClientClass *sclient = Client->As_Space_Client();	// NAME 1: neutral (D10)
 	ChatPanelInterface *chat = sclient->ChatPanel.Peek();	// NAME 3 agree qwen+sonnet: neutral (D10)
 	if (chat->Is_Request_Pending()) {
-		Client->As_Space_Client()->Unknown_74D990(0x13, "Another request is pending. Cannot join a new channel. ", 0);
+		Client->As_Space_Client()->Unknown_74D990(CHAT_TYPE_ERROR_SYSTEM, "Another request is pending. Cannot join a new channel. ", 0);
 		return;
 	}
 	if (chat->Unknown_5682C0() != "") {

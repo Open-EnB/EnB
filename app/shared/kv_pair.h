@@ -65,11 +65,11 @@ public:
 		Value(that.Value)
 	{
 	}
-	// Clone ... Update_Saved in the class, the destructor and Set_Value out of it: the client's objects emit each
-	// pair's Clone, Get_Type_Name, Get_Value_String, Is_Changed, Update_Saved, then its ??_G / ~, then Set_Value
-	// (0x4A8770-0x4A8990; 0x4484C0-0x448B60 for two pairs; 0x759C10-0x75A200 for three): VC6 emits a template's
-	// in-class bodies before its out-of-class ones (measured on delta_time.cpp's object, K1)
-	virtual ~KVPairTemplateClass();
+	// The destructor and Clone ... Update_Saved in the class, Set_Value out of it: the client's objects emit each pair's
+	// Clone, Get_Type_Name, Get_Value_String, Is_Changed, Update_Saved, then every pair's ??_G and ~ side by side, then
+	// every Set_Value (0x4A8770-0x4A8990; 0x4484C0-0x448B60 for two pairs; sclient's 0x759C10-0x75A200 for three, co's
+	// 0x708DC0-0x7099A0): VC6 emits an out-of-class ~ with Set_Value instead (measured on sclient's and co's objects, IN)
+	virtual ~KVPairTemplateClass() { delete Accessor; }	// NAME 2 builder: the class name
 	virtual KVPairClass *Clone() const	// NAME 3 agree qwen+sonnet
 	{
 		return new KVPairTemplateClass<T>(*this);
@@ -99,10 +99,10 @@ public:
 
 // The out-of-class bodies (the time field's unsigned int pair in delta_time.cpp's object: ~ 0x4A8910,
 // Set_Value 0x4A8990, vtable 0xAEB26C; the float pair's in a client object, 0x4488E0 / 0x448B10, vtable 0xAE7860)
-template<class T> KVPairTemplateClass<T>::~KVPairTemplateClass()
-{
-	delete Accessor;
-}
+
+
+
+
 
 template<class T> bool KVPairTemplateClass<T>::Set_Value(const char *text)
 {

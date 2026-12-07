@@ -14,7 +14,7 @@
 #include "..\packets\pkmanufactureitemcatagorypacket.h"
 #include "..\shared\g_assert.h"
 #include "..\shared\auxdata\auxdata.h"
-#include "aux_manu.h"
+#include "..\shared\auxdata\aux_manu.h"
 #include "sbaseview.h"
 #include "local_interface_sort.h"
 #include "..\audio\soundlib.h"
@@ -331,7 +331,7 @@ void UIAnalyzeClass::Update_Render()
 				}
 			}
 			const DeltaTemplate<UnknownB01394Enum> *validity = Find_Valid<DeltaTemplate<UnknownB01394Enum> >(TargetAuxData, "Validity");  // NAME 2 builder
-			if (validity != NULL && validity->Get_Value() == 15) {
+			if (validity != NULL && validity->Get_Value() == MANUFACTURING_VALIDITY_ATTEMPT_NEAR_SUCCESS) {
 				int player = Client->Get_Unknown1138(); ManufactureActionPacketClass packet(player, 1); Client->Send_Packet(&packet);	// NAME 2 builder [player, packet]: player holds ((SpaceClientClass *)Client)->PlayerID, packet built from (player, 1)
 			}
 		}
@@ -341,37 +341,37 @@ void UIAnalyzeClass::Update_Render()
 
 
 		const DeltaTemplate<UnknownB01394Enum> *validity = Find_Valid<DeltaTemplate<UnknownB01394Enum> >(TargetAuxData, "Validity");  // NAME 2 builder [name, validity]
-		if (validity != NULL && validity->Get_Value() != 13) {
+		if (validity != NULL && validity->Get_Value() != MANUFACTURING_VALIDITY_VALID) {
 			IsAnalyzing = false;
 			Unknown114 = Unknown_AEF0EC;
 			Unknown_545610();
 			const DeltaTemplate<UnknownB013ECEnum> *mode = Find_Valid<DeltaTemplate<UnknownB013ECEnum> >(TargetAuxData, "Mode");  // NAME 2 builder [mode_name, mode]
 			if (mode != NULL) {
-				bool analyze = mode->Get_Value() == 2;	// NAME 2 builder: whether the item's Mode is analysis (2)
+				bool analyze = mode->Get_Value() == MODE_ANALYZE;	// NAME 2 builder: whether the item's Mode is analysis (2)
 				const char *result = NULL;
 				const char *text;
 				const char *sound;
 				bool success;
 				switch (validity->Get_Value()) {
-					case 17:
+					case MANUFACTURING_VALIDITY_ATTEMPT_CRITICAL_SUCCESS:
 						result = Unknown_B796A8[2];
 						text = analyze ? Unknown_B796A8[6] : Unknown_B796A8[7];
 						sound = "success_1.wav";
 						success = true;
 						break;
-					case 16:
+					case MANUFACTURING_VALIDITY_ATTEMPT_NORMAL_SUCCESS:
 						result = Unknown_B796A8[3];
 						text = analyze ? Unknown_B796A8[6] : Unknown_B796A8[7];
 						sound = "success_1.wav";
 						success = true;
 						break;
-					case 15:
+					case MANUFACTURING_VALIDITY_ATTEMPT_NEAR_SUCCESS:
 						result = Unknown_B796A8[4];
 						text = "";
 						sound = "failure_1.wav";
 						success = false;
 						break;
-					case 14:
+					case MANUFACTURING_VALIDITY_ATTEMPT_TOTAL_FAILURE:
 						result = Unknown_B796A8[5];
 						text = "";
 						sound = "failure_1.wav";
@@ -560,7 +560,7 @@ void UIAnalyzeClass::Update_Changed_Texts()
 				break;
 		}
 		if (message) {
-			Client->As_Space_Client()->Unknown_74D990(0x11, (char *)message, 0);
+			Client->As_Space_Client()->Unknown_74D990(CHAT_TYPE_ERROR_CONTEXT, (char *)message, 0);
 		}
 	}
 }

@@ -1,5 +1,5 @@
 #include "..\shared\auxdata\permstr.h"	// Earth & Beyond client (reconstruction): app\client\mainview.cpp (the client's __FILE__). Notes at the end of the file.
-#define __DURATION_SUM
+
 #include <string>
 #include <vector>
 #include "sclient.h"
@@ -1105,7 +1105,7 @@ void MainViewClass::Update(CameraClass *camera, bool under)
 
 #include "..\shared\auxdata\auxdata.h"
 #include "..\shared\auxdata\delta_string.h"
-#include "aux_buff.h"			// (Type_Name(int) for DeltaTemplate<int>; the buff family: the guard 0x514C40 numbers the Elements array, 0x514C90 its base, as ui_buff.cpp's)
+#include "..\shared\auxdata\aux_buff.h"			// (Type_Name(int) for DeltaTemplate<int>; the buff family: the guard 0x514C40 numbers the Elements array, 0x514C90 its base, as ui_buff.cpp's)
 #include "ui_chat_panel.h"	// ChatPanelInterface (SClient +0x127C): the main view's 0x512400 calls 0x563910, reads +0x118
 
 
@@ -1127,6 +1127,17 @@ void MainViewClass::Update(CameraClass *camera, bool under)
 
 
 
+
+// 0x5103F0 / 0x510420: the profile display's child and parent commands (out of address order, after 0x510440)
+void MainViewClass::Unknown_5103F0(int index)
+{
+	if (index > -1) ProfileIterator->Enter_Child(index);
+}
+
+void MainViewClass::Profile_Enter_Parent()
+{
+	ProfileIterator->Enter_Parent();
+}
 
 // 0xBFAE3C is WW3D::SyncTime (WW3D::Sync 0x918200 writes it): read inline through WW3D::Get_Sync_Time (ww3d.h above)
 // Renegade's console.cpp profile display (Commando, CConsoleClass's profile text), as
@@ -1204,17 +1215,6 @@ void MainViewClass::Unknown_510440()
 			profile_string += working_string;
 		}
 	}
-}
-
-// 0x5103F0 / 0x510420: the profile display's child and parent commands (out of address order, after 0x510440)
-void MainViewClass::Unknown_5103F0(int index)
-{
-	if (index > -1) ProfileIterator->Enter_Child(index);
-}
-
-void MainViewClass::Profile_Enter_Parent()
-{
-	ProfileIterator->Enter_Parent();
 }
 
 
@@ -1814,10 +1814,10 @@ ClientObjectClass *MainViewClass::Unknown_60(float x, float y, bool skip_avatar,
 	while (node && node->Next()) {
 		ClientObjectClass *object = node->Get_Record();
 		switch (object->Type) {
-		case 0:
+		case OBJECT_TYPE_NPC:
 			if (skip_avatar && object->Get_Game_ID() == Get_Client()->Get_Avatar_ID()) break;
 			goto gen;
-		case 2: case 3: case 10:
+		case OBJECT_TYPE_CAPITAL: case OBJECT_TYPE_PLANET: case OBJECT_TYPE_NEBULA:
 			{
 				Vector3 dir = object->Unknown_24() - eye;
 				float dist2 = dir.X * dir.X + dir.Y * dir.Y + dir.Z * dir.Z;
@@ -1836,7 +1836,7 @@ ClientObjectClass *MainViewClass::Unknown_60(float x, float y, bool skip_avatar,
 				}
 			}
 			break;
-		case 5: case 6: case 7: case 8: case 9:
+		case OBJECT_TYPE_UNKNOWN_5: case OBJECT_TYPE_UNKNOWN_6: case OBJECT_TYPE_UNKNOWN_7: case OBJECT_TYPE_LIGHT: case OBJECT_TYPE_MISSILE:
 			break;
 		default: gen:
 			{
@@ -2244,7 +2244,7 @@ void MainViewClass::Add_Object(ClientObjectClass *object)
 	RenderObjClass *model = object->RenderObject;
 	if (model) {
 		model->Set_User_Data(object);
-		if (!object->Unknown_6F5D90()) model->Add(Unknown_64());
+		if (!object->Is_Attachment()) model->Add(Unknown_64());
 		model->Set_Transform(Matrix3D(true));
 	}
 }
@@ -2261,7 +2261,7 @@ void MainViewClass::Remove_Object(ClientObjectClass *object)
 		G_ASSERT(object);
 		return;
 	}
-	if (object->RenderObject && !object->Unknown_6F5D90()) object->RenderObject->Remove();
+	if (object->RenderObject && !object->Is_Attachment()) object->RenderObject->Remove();
 }
 
 int MainViewClass::Unknown_514400()
@@ -2394,8 +2394,8 @@ void MainViewClass::Unknown_18(bool arg)
 **	BG7 (run 2026-11-19), Update 0x50F1B0 (0.37 -> 0.87, frame 0xCC as the client's): DurationClass::operator+
 **	0x514B00 is out of line because the clock sits two inline layers deep (Unknown_Time -> Get_Server_Time; one
 **	layer, a client.h accessor, an operator+ over operator+=, a member template or auto_inline all inline it);
-**	duration.h declares it only under __DURATION_SUM (money.h's guard, defined on this file's line 2, <stdio.h> moved
-**	below: aux_roots.cpp's pad). The light offset is rotated by a Matrix3D(dir, side, up, 0) (the client's 48-byte
+**	duration.h declares it for every file (its __DURATION_SUM guard, once defined on this file's line 2 for
+**	aux_roots.cpp's pad, is gone: H2, run 2026-12-06). The light offset is rotated by a Matrix3D(dir, side, up, 0) (the client's 48-byte
 **	slot at the frame's top, row 2 spilled at -0x1C, pos dead) after crosses written through Cross_Product(a, b, &r);
 **	the fill colour is a Vector4 copy (Length2, scaled as a Vector3); one vector carries the spot direction and the
 **	diffuse at the end; every flag read goes through Get_Client() (eax / cl as the client, +0.05). Then 0.95: the sky

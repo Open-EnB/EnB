@@ -31,31 +31,10 @@
 #include "..\..\ww3d2\rendobj.h"
 #include "..\common\lego_identifier.h"
 
-class INIClass;
+
 class LegoParentClass;
-
-// A bone of an asset that a child lego can hang on (a "knob"): reference counted.
-class LegoKnobClass : public RefCountClass  // NAME 1 [LegoKnobClass]: neutral (D10), the client's 'knob' locals
-{
-public:
-	LegoKnobClass(std::string bone_name, int bone_index);			// 0x72DE40
-	virtual ~LegoKnobClass(void);									// 0x72E020: declared (the client's stores the vtable first)
-
-	std::string BoneName;											// +0x08: what Add_Sub_Object_To_Bone gets  // NAME 3 agree qwen+sonnet: what it holds
-	int BoneIndex;													// +0x18: what Capture_Bone / Release_Bone get  // NAME 3 agree qwen+sonnet: what it holds
-};
-
-// One asset's knobs by bone name (cbasset.ini), 0x24 bytes, vtable 0xB02FF4.
-class LegoBoneMapClass : public RefCountClass  // NAME 1 [LegoBoneMapClass]: neutral (D10), the client's 'BoneMap' member
-{
-public:
-	LegoBoneMapClass(int asset_id);									// 0x72D5F0: cbasset.ini's BASE-n section and its Mount sections
-	virtual ~LegoBoneMapClass(void);								// 0x72DC10
-	RefCountPtr<LegoKnobClass> Find_Knob(const std::string &bone_name);	// 0x72DDA0  // NAME 3 agree qwen+sonnet; was Get_Knob: what it returns
-
-	std::hash_map<std::string, RefCountPtr<LegoKnobClass> > Knobs;	// +0x08  // NAME 3 agree qwen+sonnet: what it holds
-	float Radius;													// +0x20: the asset's own radius  // NAME 2: what it holds
-};
+class LegoKnobClass;
+class LegoBoneMapClass;
 
 // A lego (the abstract base: vtable 0xB02F88, every slot but Delete_This pure).
 class LegoClass : public RefCountClass  // NAME 1 [LegoClass]: neutral (D10), the client's 'lego' locals
@@ -82,17 +61,6 @@ public:
 	virtual const Matrix3D &Get_Transform(void) const = 0;			// +0x4C  // NAME 2: what it returns
 };
 
-inline LegoClass::~LegoClass(void)
-{
-}
-
-// The children of a lego that lost their knob, 0x18 bytes, vtable 0xB02FE8.
-class LegoOrphanDataClass : public RefCountClass  // NAME 1 [LegoOrphanDataClass]: neutral (D10), the client's 'child_orphan_data' local
-{
-public:
-	std::vector<RefCountPtr<LegoClass> > Legos;						// +0x08  // NAME 3 agree qwen+sonnet: what it holds
-};
-
 // LegoSplitStruct (where one identifier sits relative to another): lego_identifier.h
 
 // What a lego's parent is told (vtable 0xB02F7C, both slots pure).
@@ -109,6 +77,13 @@ struct LegoChildStruct  // NAME 1 [LegoChildStruct]: neutral (D10): a child lego
 
 	RefCountPtr<LegoClass> Child;									// +0x00: the client's asserts '!child'  // NAME 2: what it holds
 	RefCountPtr<LegoKnobClass> Knob;								// +0x04: the client's asserts '!knob'  // NAME 2: what it holds
+};
+
+// The children of a lego that lost their knob, 0x18 bytes, vtable 0xB02FE8.
+class LegoOrphanDataClass : public RefCountClass  // NAME 1 [LegoOrphanDataClass]: neutral (D10), the client's 'child_orphan_data' local
+{
+public:
+	std::vector<RefCountPtr<LegoClass> > Legos;						// +0x08  // NAME 3 agree qwen+sonnet: what it holds
 };
 
 class ClientLegoImplClass : public LegoClass, public LegoParentClass  // NAME 2 d24 [ClientLegoImplClass]: by convention (D24) from the client's client_lego_impl.cpp
@@ -162,6 +137,31 @@ public:
 	Matrix3D Transform;												// +0x6C  // NAME 2: what Get_Transform returns
 	LegoParentClass *Parent;										// +0x9C: the client's asserts 'Parent'
 
+};
+
+// A bone of an asset that a child lego can hang on (a "knob"): reference counted.
+class LegoKnobClass : public RefCountClass  // NAME 1 [LegoKnobClass]: neutral (D10), the client's 'knob' locals
+{
+public:
+	LegoKnobClass(std::string bone_name, int bone_index);			// 0x72DE40  // NAME 1 neutral [bone_name 2, bone_index 2]: a constructor, as its class
+	virtual ~LegoKnobClass(void);									// 0x72E020: declared (the client's stores the vtable first)  // NAME 1 neutral: a destructor, as its class
+
+	int Get_Bone_Index(void) const { return(BoneIndex); }		// (inline at its four readers)  // NAME 2 builder: what it returns
+
+	std::string BoneName;											// +0x08: what Add_Sub_Object_To_Bone gets  // NAME 3 agree qwen+sonnet: what it holds
+	int BoneIndex;													// +0x18: what Capture_Bone / Release_Bone get  // NAME 3 agree qwen+sonnet: what it holds
+};
+
+// One asset's knobs by bone name (cbasset.ini), 0x24 bytes, vtable 0xB02FF4.
+class LegoBoneMapClass : public RefCountClass  // NAME 1 [LegoBoneMapClass]: neutral (D10), the client's 'BoneMap' member
+{
+public:
+	LegoBoneMapClass(int asset_id);									// 0x72D5F0: cbasset.ini's BASE-n section and its Mount sections  // NAME 1 neutral [asset_id 2]: a constructor, as its class
+	virtual ~LegoBoneMapClass(void);								// 0x72DC10  // NAME 1 neutral: a destructor, as its class
+	RefCountPtr<LegoKnobClass> Find_Knob(const std::string &bone_name);	// 0x72DDA0  // NAME 3 agree qwen+sonnet [bone_name 2 builder]; was Get_Knob: what it returns
+
+	std::hash_map<std::string, RefCountPtr<LegoKnobClass> > Knobs;	// +0x08  // NAME 3 agree qwen+sonnet: what it holds
+	float Radius;													// +0x20: the asset's own radius  // NAME 2: what it holds
 };
 
 #endif

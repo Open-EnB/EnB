@@ -5,7 +5,7 @@
 #include "client.h"
 #include "co.h"
 #include "fontdatabase.h"
-#include "aux_harvestable_player.h"
+#include "..\shared\auxdata\aux_harvestable_player.h"
 #include "..\shared\g_assert.h"
 #include "..\shared\auxdata\auxdata.h"
 #include "..\shared\auxdata\delta_item_array.h"
@@ -38,7 +38,7 @@ void Unknown_5BF760()
 
 
 // 0x5BF790
-RefCountPtr<UIMFDExtendedContextClass> Unknown_5BF790(ClientObjectClass *self, ClientObjectClass *co, MFDInterface *owner)
+RefCountPtr<UIMFDExtendedContextClass> UIMFDExtendedContextHarvestableClass::Create(ClientObjectClass *self, ClientObjectClass *co, MFDInterface *owner)
 {
 
 
@@ -81,7 +81,7 @@ RefCountPtr<UIMFDExtendedContextClass> Unknown_5BF790(ClientObjectClass *self, C
 	if (harvestable_aux_data->Is_Valid()) {
 		return(Create_NEW((UIMFDExtendedContextClass *)new UIMFDExtendedContextHarvestableClass(co, owner)));
 	}
-	return(UIMFDExtendedContextWatchClass::Create(harvestable_aux_data, self, co, owner));
+	return(UIMFDExtendedContextWatchClass<UIMFDExtendedContextHarvestableClass>::Create(harvestable_aux_data, self, co, owner));
 }
 
 static inline void Unknown_Clear(std::list<int> &v) { v.clear(); }

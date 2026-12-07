@@ -3,8 +3,8 @@
 **	This file is a reconstruction from the retail client.exe (SHA-256 249f8524...51c4).
 **	Original location: e:\build\beta\G\app\Packets\gameedit\pkgeobj.h (the .cpp named by its asserts)
 **
-**	The packet classes of client 0x85F870-0x860D00 rebuilt so far (opcode 30016, 30014, 30015, 30009, 30010, 30012; 30011 and 30013, not in the switch); the file's other classes
-**	are still declared in pk_classes.h.
+**	The packet classes of client 0x85F870-0x860D00 (opcode 30016, 30014, 30015, 30009, 30010, 30012; 30011 and 30013, not in the switch).
+**
 */
 
 
@@ -59,6 +59,7 @@ class GameEditorCreateCancelPacketClass : public VirtualPacketClass  // NAME 5: 
 public:
 	GameEditorCreateCancelPacketClass();	// 0x85FDF0
 	GameEditorCreateCancelPacketClass(PacketClass *raw);	// 0x85FE60
+	virtual ~GameEditorCreateCancelPacketClass();	// 0x85FEA0 (pkgeobj.obj emits it after the packet constructor)  // NAME 5 thunk A: the class's name
 	virtual PacketClass *Encode();	// +0x04 0x85FEC0  // NAME 5: thunk order confirmed, binary.md 5.11
 	virtual bool Process_Packet(void *client);	// +0x08 0x868220 (clientstub.cpp l.134)
 	virtual int Get_Data_Size();	// +0x0C 0x85FF50

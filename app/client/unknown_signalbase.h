@@ -44,20 +44,13 @@ public:
 	class MemberCallback : public EventCallbackClass<EVENT>	// NAME 5: the client's RTTI
 	{
 	public:
-		MemberCallback(OBJECT *object, FUNC function) : Object(object), Function(function) {}
+		MemberCallback(OBJECT *object, FUNC function);	// NAME 5: the class, in the client RTTI [object 2, function 2]
 		virtual const type_info &Sender_Type() const { return(typeid(SENDER)); }
-		virtual const type_info &Event_Type() const { return(typeid(EVENT)); }
+		// (no Event_Type of its own: sclient's object holds one, EventCallbackClass's 0x759420)
 		virtual const type_info &Type() const { return(typeid(this)); }
-		virtual bool Is_Equal(const CallbackClass &that) const
-		{
-			if (!(Type() == that.Type())) {
-				return(false);
-			}
-			const MemberCallback &other = (const MemberCallback &)that;
-			return(Is_Same(other.Object, other.Function));	// (the other's members in registers: through a call)
-		}
+		virtual bool Is_Equal(const CallbackClass &that) const;	// NAME 2 [that 1]: the base's slot name, what it does
 		bool Is_Same(OBJECT *object, FUNC function) const { return(Object == object && Function == function); }	// NAME 1: what it does
-		virtual void Call(void *sender, void *event) { (Object->*Function)((EVENT *)event, (SENDER *)sender); }
+		virtual void Call(void *sender, void *event);	// NAME 2 [sender 2, event 2]: the base's slot name, what it does
 
 		OBJECT *Object;									// +0x04  // NAME 1: what it holds
 		FUNC Function;									// +0x08  // NAME 1: what it holds
@@ -99,6 +92,17 @@ protected:
 
 	IteratorVector ActiveIterators;						// +0x00 (0x10 bytes): the iterators of the Emits in progress, innermost last  // NAME 1: what it holds
 };
+
+template <class SENDER, class OBJECT, class FUNC, class EVENT> SignalBaseClass::MemberCallback<SENDER, OBJECT, FUNC, EVENT>::MemberCallback(OBJECT *object, FUNC function) : Object(object), Function(function) {}	// NAME 5: the class [object 2, function 2]
+template <class SENDER, class OBJECT, class FUNC, class EVENT> bool SignalBaseClass::MemberCallback<SENDER, OBJECT, FUNC, EVENT>::Is_Equal(const CallbackClass &that) const	// NAME 2 [that 1]: as declared above
+{
+	if (!(Type() == that.Type())) {
+		return(false);
+	}
+	const MemberCallback &other = (const MemberCallback &)that;
+	return(Is_Same(other.Object, other.Function));	// (the other's members in registers: through a call)
+}
+template <class SENDER, class OBJECT, class FUNC, class EVENT> void SignalBaseClass::MemberCallback<SENDER, OBJECT, FUNC, EVENT>::Call(void *sender, void *event) { (Object->*Function)((EVENT *)event, (SENDER *)sender); }	// NAME 2 [sender 2, event 2]: as declared above
 
 // The callbacks by the event's type (a function-local static 0xBE57F0 in 0x4F7F60; 0x28 bytes)
 class SignalList : public SignalBaseClass  // NAME 5: the client's profile strings 'SignalList::Add' / 'SignalList::remove' / 'SignalList::emit'; the base by its constructor's call of 0x4F7930

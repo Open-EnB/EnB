@@ -25,7 +25,7 @@ RefCountPtr<UIMFDExtendedContextClass> UIMFDExtendedContextClass::Create(ClientO
 	if (co == NULL) {
 		return(NULL);
 	}
-	RefCountPtr<UIMFDExtendedContextClass> context = Unknown_5BF790(self, co, owner);
+	RefCountPtr<UIMFDExtendedContextClass> context = UIMFDExtendedContextHarvestableClass::Create(self, co, owner);  // NAME 2 builder
 	if (context != NULL) {
 		return(context);
 	}

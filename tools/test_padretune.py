@@ -61,7 +61,7 @@ class Repo(unittest.TestCase):
         for k, v in (('user.name', 't'), ('user.email', 't@t'), ('core.autocrlf', 'false'),
                      ('commit.gpgsign', 'false')):
             run(self.td, 'config', k, v)
-        self.base = commit(self.td, 'base', {'app/client/aux_roots_send.h': 'enum P { };\n',
+        self.base = commit(self.td, 'base', {'app/shared/auxdata/aux_roots_send.h': 'enum P { };\n',
                                              'app/client/x.h': 'int x;\n'})
 
 
@@ -141,7 +141,7 @@ class Retune(Repo):
             if '--includes' in args:
                 return 0, ['app/client/x.h']
             if any(str(x).endswith('sendpad.py') for x in args):
-                write(self.td, 'app/client/aux_roots_send.h', 'enum P { A, B };\n')
+                write(self.td, 'app/shared/auxdata/aux_roots_send.h', 'enum P { A, B };\n')
                 return 0, ['sendpad: window 46..53; was 44; pad set to 49 (1 s)']
             return 0, ['verify ok']
         wt.run_logged = run_logged
@@ -166,7 +166,7 @@ class Retune(Repo):
 
     def test_unchanged_pad_commits_nothing(self):
         commit(self.td, 'Change x.h', {'app/client/x.h': 'int y;\n',
-                                       'app/client/aux_roots_send.h': 'enum P { A, B };\n'})
+                                       'app/shared/auxdata/aux_roots_send.h': 'enum P { A, B };\n'})
         head = run(self.td, 'rev-parse', 'HEAD')
         self.assertFalse(self.retune())
         self.assertEqual(run(self.td, 'rev-parse', 'HEAD'), head)

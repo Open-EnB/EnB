@@ -150,7 +150,7 @@ UTF-8 docs, never waiting for a clean tree) are in CLAUDE.md and builders.md §2
   on whitespace-only lines: anchor with `"\t"`.
 * **Git Bash rewrites arguments that start with `/`.** A `// @0xADDR` or `// 0x...` argument arrives as `/
   @...` or a path and silently matches nothing; `'/nologo ...'` and `/usage` become `C:/Program Files/Git/...`
-  paths. Prefix the command with `MSYS_NO_PATHCONV=1` (then pass `C:/` script paths) or use PowerShell.
+  paths. Prefix the command with `MSYS_NO_PATHCONV=1` (then pass `C:/` script paths) or use PowerShell; the same for a compiler option such as `/YX` or `/Fp...` handed through a shell.
   Windows Python wants `C:/` paths, not `/c/...`; `bash` started from Python is WSL's (name Git's bash.exe);
   Git Bash's `ps` / `pgrep` do not see Windows processes (use `tasklist`); `cat > /dev/null` waits on stdin. Git Bash also rewrites `tasklist /FI` (MSYS_NO_PATHCONV=1), and a foreground Bash call moves to the background after 180 s (2026-11-26).
 * **`git grep -E` has no `\b`.** It matches nothing silently (a check for remaining uses said "none" where 22 app files used the hash containers' 3.3 identifiers, 2026-11-30): use `git grep -w` or `-P` for word boundaries.
@@ -1396,6 +1396,11 @@ Find the row for what `explain.py` or the diff shows; the bullets after the tabl
 * **Case-blanking probe:** blank each `case` body of a big switch in turn and read the residue: the case whose blanking drops rows holds the inlined callee you are missing (LoginTaskClass::Run 0x767F50, case 17's inlined `Kill_Kernel`: `Get_Kernel()->Quit = true`, the accessor Start_Game uses). Run it on any switch residue before trying forms. In `tools/re/lab.py` it is one spec: a form per case `(case body, ';')`, `REGIONS` around the symptom. Blanking only finds code we have and the client lacks; for a register the client has and we lack (a constant in ebx), inject instead: a live use (an extern store) at one block per form; the block where it flips is where the client's missing use sits (0x769500 / 0x769680: the switch head only).
 * **A hoist above the jump table needs a use of the value in the switch head:** the client sets `ebx = 1` before the jump table; only a use of 1 in the head reproduces it (0x769680 / 0x769500, 49 forms otherwise).
 
+* **Header inlines emitted after all the unit's plain functions mean a precompiled header, not a source order.** Symptom: the client's header-inline COMDATs (`??_G`, in-class bodies) stand behind the unit's last plain function while no source reordering of ours gets them there. A `/YX` build with the headers in the PCH defers every inline of the PCH to the end and leaves `??_G` early; a unit that uses an existing PCH defers some, depending on what stands above them in the PCH. Check a unit with `tools/re/fnorder.py` (functions out of the client's order) against `/YX` objects before moving code around; forcing `/YX` on a whole project is wrong where units disagree (px, landdmap), so it is a per-project option only, never a per-unit switch for a pair. Example: the input and render stretches fit `/YX`, the audio and display ones do not.
+* **A short leading PCH keeps the plain order yet can flip a tie or change a function's code.** A PCH made from one or two leading headers leaves the order of every unit as it was, so the order does not show whether the client's project had `/YX`; it can still change the code of one function (a target flipped out with a lone `permstr.h` as the PCH). `keyshift.py` / `keymap.py` compile preprocessed text and cannot show a PCH's effect.
+* **COMDAT emission rules (what puts a function before or after another in the object):** (1) emission goes in waves: a constructor, then `??_G`, `??1`, then the small virtuals; a destructor and virtuals defined out of class stand behind the constructor, in-class ones in declaration order within their class; (2) class declaration order across a header decides the order of its in-class bodies (moving a class up moves its functions); (3) in class or out of class is a placement the client's order shows: a body that stands with its class's group is in class, one among the file's plain functions is out of class; (4) template classes' members and `std::pair` members sit among the std instances behind the file's last plain function; (5) a class local to a `.cpp` has its in-class bodies behind a later factory although its asserts stand above; (6) an early `insert` / `erase` is `push_back` / `clear()` instantiating in place. Read the client's order (`fnorder.py`, `vtables.py`) before touching a pad: a function in the wrong wave adds or drops keys.
+* **A search accessor added to a header shifts keys everywhere the header goes:** a trial accessor that fixes one function can flip a target elsewhere (or break another site of the same file), so a `trybatch` hit with accessors in headers is a lead until a verify on clean headers confirms it; an accessor added must be verified at its own call site, and one used at all sites of a read can break functions that stay exact with the plain read.
+
 ### 3.2 Templates and STL
 
 * **VC6's `vector::clear()` is an extra inline layer over `erase(begin(), end())`** (cordcon Reset 0x84E770):
@@ -1711,6 +1716,9 @@ Find the row for what `explain.py` or the diff shows; the bullets after the tabl
   masked residue (0x472F80: raw 17 -> 49).
 * **Pushed channels:** a caller that pushes each channel, or an inline setter that reads them back Z, Y, X
   (0x53E220), keeps float parameters; a Vector3 by value has the same stack layout but other caller bytes.
+
+* **`__FILE__` spellings in header asserts show the include route of the unit that compiled them.** The same header appears in the client under several spellings: `'..\shared/x.h'` is `/I ..` with `"shared/x.h"`; `'..\shared\x.h'` is `/I ..\shared` with `"x.h"`; `'...\Client\../shared/x.h'` is a Client file quoting `"../shared/x.h"`. Compare the spelling in a function's string against ours before blaming its order; a unit whose spelling differs includes the header through another route (an include order or quote form to fix), and no project-wide first include can hold when one header has three spellings. Example: a header reached as `'..\shared\duration.h'` in one unit and `'..\shared/duration.h'` in its neighbours.
+* **A packet's `Print` name table can be out of step with its enum:** the table's rows are not the numbering. Number the enum by what the senders pass (and the switches test), then check the table against it; an enum numbered by table rows misnames every value past the first gap.
 
 ### 3.4 Importer, verify and pairs
 
@@ -2074,6 +2082,9 @@ are in 3.0.
 * **`vc6.py compile --sync app` is not recursive:** a scratch unit needs every app directory synced plus `importer.late_sync()`, as tryv2 does.
 
 
+* **`vc6.pch_options` adds its own `/Fp` after the flags:** a `/Fp` in `extra_flags` is ignored, so no `.pch` outlives one `compile_objects` call. Creating and using a PCH must share one cl call (a test that creates in one call and uses in the next only ever rebuilds).
+* **`build.py build` needs `ENB_VC6_HOSTS`** like the other tools without `--pool` (it times out against a stopped default host): lease, then export the line `pool.py lease` prints.
+
 ### 3.6 RE tools, Ghidra and REA
 
 * `.work/pseudo/`: never delete it, and remove a worktree only with `wt.py remove` (CLAUDE.md, RE tools step 3).
@@ -2276,6 +2287,7 @@ are in 3.0.
 * **Scripts on Windows:** Python's `subprocess` 'bash' can resolve to WSL's bash (empty output): use Git's
   `C:\Program Files\Git\usr\bin\bash.exe` by full path. In Git Bash `cmd //c mklink //J` makes broken links: use
   PowerShell `New-Item -ItemType Junction`. `client.py dis` on a cp1252 console: `PYTHONIOENCODING=utf-8`.
+* **A reused worktree name finds old headers on the VM:** the VM keeps the files an earlier worktree of that name had, so a bare `#include` can reach a header the commit no longer has (an error path that `git ls-tree` does not list). Use a name never used before.
 * **Harness and worktree setup (2026-11-27):** a fresh `wt.py new` worktree has no build/mss32log and an old build/d3d8shot (no texture_life): e2e `--audio` fails at once, copy both (CS10). Python edits written with the default newline on Windows leave CRLF working copies (`newline=''`). `git bisect` on a hangar audio pick is not reliable (the pick varies run to run). Under live.py plain `bash` launches WSL's bash (the cd fails): pass "C:/Program Files/Git/bin/bash.exe" (A15).
 * **Live runs against antprox (2026-11):** the live antprox logs opcodes only (field compares need a payload-dump build: `tools/harness/antprox_dump_patch.py`); a scenario without an `sb_` / `sp_` / `ui_` / `_` prefix joins the /REPLAY default set (`ui_` keeps it out); editing a hold script while bash runs it re-runs part of the loop. antprox's input placement reads the client's frame tick and MovementID only for a build it knows, so a warp-start jump rate or a mob-death distance differs between retail and ours by the test setup: compare them only when both are placed alike (`tools/harness/antprox_frames_patch.py`).
 * **Tool changes:** compare outputs on a snapshot of the verify objects. Starts are verified (D27).
@@ -2469,7 +2481,7 @@ Stand-ins and gen_stubs (clienttest, udpreplay, kerneltest, the POC):
   clienttest.cpp (C2011). A file-local declaration of another file's function must spell the same parameter
   and return types (`void` vs `bool` included): otherwise it links to a gen even when the real one is exact
   (clienttest LNK1120 on InvDataClass::Unknown_688830). Template bodies added to a header that tsk_login.h
-  includes broke kerneltest.
+  includes broke kerneltest. The same holds for a header that loses an include: the library link and clienttest still build, kerneltest (or another program that relied on the include) does not, so build every test program (clienttest, udpreplay, kerneltest, auxspawn) after dropping an include from a widely used header.
 * **Stand-ins for an object the link already pulls.** A stand-in for one member of an app.lib or library
   object other code pulls gives LNK2005: stand in for every member the program reaches (each WWAudio member
   the new code calls; Play_3D_Sound beside Play_2D_Sound, else all of soundlib.obj links; wlib Wstring
@@ -2615,6 +2627,8 @@ Programs and tests (VIDTEST, kerneltest, drawcheck):
 * **Keys and terminals:** the client reads Shift / Ctrl / Alt through GetKeyState (0x4307A0; no DirectInput). A posted key-down with lParam bit 30 set and bit 31 clear (a real keyboard's repeat) is dropped outside text entry, so e2e's `hold` (a fresh key-down per repeat) does not behave like a held key. A terminal answers only inside its reach (the refinery's edge is y -5.0): aim the walk-to point inside it with a tolerance that cannot end outside. `e2e.py --audio` in a fresh worktree needs `audiolog.py build` first.
 * **A renamed function breaks clienttest silently when `clienttest.py`'s `#define` and the stub keep the old name:** the real code then runs without a D3D device and the run crashes partway (0xC0000005 after 64 of 102 after Unknown_80FF20 became Update_Name_Decal). After a rename `grep` the old name in `tests/clienttest/` and `clienttest.py`.
 
+* **A thunk window cannot separate two names in one bucket; sibling trees with the client's own words can.** Two candidate names that hash to the same 64-slot bucket both fit the slot, so the thunk order alone proves neither (a type test named by one hit sits in the same bucket as its neighbour's name). Separate them by the shape of the family (a nested set of ranges, each name a different test) and by the client's own strings (debug commands, editor lists) that name the members; a hit against the chance level of the whole name list is the evidence, not a single slot.
+
 ### 3.8 Git, docs and scripting hygiene
 
 The shared index, heredocs, Git Bash paths and line endings: §3.0.
@@ -2716,6 +2730,8 @@ Edit scripts:
 * **A store whose files are hashed needs `* -text` in `.gitattributes`:** with `core.autocrlf=true` git rewrote the CRLF logs and every manifest hash failed on a fresh clone (the baselines store, 2026-11-24). `python -m unittest discover -s tools -p "test_*.py"` does not descend into `tools/harness` (no package): tests live in `tools/`. Git Bash rewrites `/SWITCH` arguments as paths (`MSYS_NO_PATHCONV=1`) and its heredocs eat `\r`, `\a`, `\\`: scripts go through a file.
 
 * **A job started with `&` inside a tool call loses its log:** use `run_in_background` with a log file.
+
+* **Never print the values of environment variables:** a listing of the environment (`env`, `set`, `printenv`, a dump in a log) puts keys and tokens (the API key's variable) into a transcript. Print names only (`env | cut -d= -f1`), or test one variable for being set.
 
 ### 3.9 Library-specific
 

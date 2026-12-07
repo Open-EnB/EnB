@@ -20,13 +20,98 @@
 #define MANUFACTURING_DEFS_H
 
 // NAME 1: the value type of the leaf vtable 0xB0122C (its KVPair's Get_Type_Name 0x708690 says 'int'; no name in Net-7 or C#): a subcategory (_SubCategoryDef 0xBAEDD0)
-enum UnknownB0122CEnum { UNKNOWN_B0122C_0 };	// vtable 0xB0122C, 4 bytes
+enum UnknownB0122CEnum	// vtable 0xB0122C, 4 bytes
+{
+	MFG_SUBCATEGORY_NONE = -1,	// NAME 2 builder: 'None' of 0xBAEDD0
+	MFG_SUBCATEGORY_BEAM = 100,	// NAME 2 builder: 'Beam' of 0xBAEDD0
+	MFG_SUBCATEGORY_PROJECTILE = 101,	// NAME 2 builder: 'Projectile' of 0xBAEDD0
+	MFG_SUBCATEGORY_MISSILE = 102,	// NAME 2 builder: 'Missile' of 0xBAEDD0
+	MFG_SUBCATEGORY_AMMO = 103,	// NAME 2 builder: 'Ammo' of 0xBAEDD0
+	MFG_SUBCATEGORY_BASIC = 110,	// NAME 2 builder: 'Basic' of 0xBAEDD0
+	MFG_SUBCATEGORY_DRONE = 111,	// NAME 2 builder: 'Drone' of 0xBAEDD0
+	MFG_SUBCATEGORY_REACTOR = 120,	// NAME 2 builder: 'Reactor' of 0xBAEDD0
+	MFG_SUBCATEGORY_ENGINE = 121,	// NAME 2 builder: 'Engine' of 0xBAEDD0
+	MFG_SUBCATEGORY_SHIELD = 122,	// NAME 2 builder: 'Shield' of 0xBAEDD0
+	MFG_SUBCATEGORY_CONSUMABLE_X = 130,	// NAME 2 builder: 'Consumable X' of 0xBAEDD0
+	MFG_SUBCATEGORY_SOFTWARE = 140,	// NAME 2 builder: 'Software' of 0xBAEDD0
+	MFG_SUBCATEGORY_ELECTRONICS = 141,	// NAME 2 builder: 'Electronics' of 0xBAEDD0
+	MFG_SUBCATEGORY_COMPUTER = 142,	// NAME 2 builder: 'Computer' of 0xBAEDD0
+	MFG_SUBCATEGORY_POWER_CONVERTER = 150,	// NAME 2 builder: 'Power Converter' of 0xBAEDD0
+	MFG_SUBCATEGORY_POWER_COUPLING = 151,	// NAME 2 builder: 'Power Coupling' of 0xBAEDD0
+	MFG_SUBCATEGORY_POWER_CORE = 152,	// NAME 2 builder: 'Power Core' of 0xBAEDD0
+	MFG_SUBCATEGORY_GENERATOR = 153,	// NAME 2 builder: 'Generator' of 0xBAEDD0
+	MFG_SUBCATEGORY_SHIELDED_CASING = 160,	// NAME 2 builder: 'Shielded Casing' of 0xBAEDD0
+	MFG_SUBCATEGORY_ENGINE_FRAME = 161,	// NAME 2 builder: 'Engine Frame' of 0xBAEDD0
+	MFG_SUBCATEGORY_DRONE_FRAME = 162,	// NAME 2 builder: 'Drone Frame' of 0xBAEDD0
+	MFG_SUBCATEGORY_MOUNTS = 163,	// NAME 2 builder: 'Mounts' of 0xBAEDD0
+	MFG_SUBCATEGORY_FIRING_MECHANISM = 170,	// NAME 2 builder: 'Firing Mechanism' of 0xBAEDD0
+	MFG_SUBCATEGORY_AMMO_FEEDER_LOADER = 171,	// NAME 2 builder: 'Ammo Feeder / Loader' of 0xBAEDD0
+	MFG_SUBCATEGORY_OPTICS = 172,	// NAME 2 builder: 'Optics' of 0xBAEDD0
+	MFG_SUBCATEGORY_BARREL_LAUNCH_TUBE = 173,	// NAME 2 builder: 'Barrel / Launch Tube' of 0xBAEDD0
+	MFG_SUBCATEGORY_SLUG_RAIL = 180,	// NAME 2 builder: 'Slug / Rail' of 0xBAEDD0
+	MFG_SUBCATEGORY_WARHEAD = 181,	// NAME 2 builder: 'Warhead' of 0xBAEDD0
+	MFG_SUBCATEGORY_PROPELLANT = 182,	// NAME 2 builder: 'Propellant' of 0xBAEDD0
+	MFG_SUBCATEGORY_SHELL_CASING = 183,	// NAME 2 builder: 'Shell Casing' of 0xBAEDD0
+	MFG_SUBCATEGORY_REFINED_OPTIC_GEMS = 200,	// NAME 2 builder: 'Refined Optic Gems' of 0xBAEDD0
+	MFG_SUBCATEGORY_REFINED_METALS = 201,	// NAME 2 builder: 'Refined Metals' of 0xBAEDD0
+	MFG_SUBCATEGORY_REFINED_CONDUCTORS = 202,	// NAME 2 builder: 'Refined Conductors' of 0xBAEDD0
+	MFG_SUBCATEGORY_REFINED_ALLOYS = 203,	// NAME 2 builder: 'Refined Alloys' of 0xBAEDD0
+	MFG_SUBCATEGORY_REFINED_RADIOACTIVES = 204,	// NAME 2 builder: 'Refined Radioactives' of 0xBAEDD0
+	MFG_SUBCATEGORY_REFINED_CATALYSTS = 205,	// NAME 2 builder: 'Refined Catalysts' of 0xBAEDD0
+	MFG_SUBCATEGORY_REFINED_HYDROCARBONS = 206,	// NAME 2 builder: 'Refined Hydrocarbons' of 0xBAEDD0
+	MFG_SUBCATEGORY_REFINED_SILICATES = 207,	// NAME 2 builder: 'Refined Silicates' of 0xBAEDD0
+	MFG_SUBCATEGORY_REFINED_MAGNETICS = 208,	// NAME 2 builder: 'Refined Magnetics' of 0xBAEDD0
+	MFG_SUBCATEGORY_REFINED_TRADE_GEMSTONES = 209,	// NAME 2 builder: 'Refined Trade Gemstones' of 0xBAEDD0
+	MFG_SUBCATEGORY_REFINED_GASES = 210,	// NAME 2 builder: 'Refined Gases' of 0xBAEDD0
+	MFG_SUBCATEGORY_REFINED_ENGINE_CORE_METALS = 211	// NAME 2 builder: 'Refined Engine COre Mtls' of 0xBAEDD0
+};
 // NAME 1: the value type of the leaf vtable 0xB0133C (its KVPair's Get_Type_Name 0x708AE0 says 'int'; no name in Net-7 or C#): a formula's difficulty (names 0xBAEF8C)
-enum UnknownB0133CEnum { UNKNOWN_B0133C_0 };	// vtable 0xB0133C, 4 bytes
+enum UnknownB0133CEnum	// vtable 0xB0133C, 4 bytes
+{
+	MANUFACTURING_DIFFICULTY_INVALID = 0,	// NAME 5 assert: the FAIL_IF of 0x846160, 'Invalid' of 0xBAEF8C
+	MANUFACTURING_DIFFICULTY_AUTOMATIC,	// NAME 2 builder: 'Automatic' of 0xBAEF8C
+	MANUFACTURING_DIFFICULTY_EASY,	// NAME 2 builder: 'Easy' of 0xBAEF8C
+	MANUFACTURING_DIFFICULTY_MODERATE,	// NAME 2 builder: 'Moderate' of 0xBAEF8C
+	MANUFACTURING_DIFFICULTY_HARD,	// NAME 2 builder: 'Hard' of 0xBAEF8C
+	MANUFACTURING_DIFFICULTY_VERY_HARD,	// NAME 2 builder: 'VeryHard' of 0xBAEF8C
+	MANUFACTURING_DIFFICULTY_IMPOSSIBLE,	// NAME 2 builder: 'Impossible' of 0xBAEF8C
+	NUM_MANUFACTURING_DIFFICULTY	// NAME 5 assert: the FAIL_IF of 0x846160 (7)
+};
 // NAME 1: the value type of the leaf vtable 0xB01394 (its KVPair's Get_Type_Name 0x708970 says 'int'; no name in Net-7 or C#): an attempt's validity (names 0xBAEF44)
-enum UnknownB01394Enum { UNKNOWN_B01394_0 };	// vtable 0xB01394, 4 bytes
+enum UnknownB01394Enum	// vtable 0xB01394, 4 bytes
+{
+	MANUFACTURING_VALIDITY_START = 0,	// NAME 5 assert: the FAIL_IF of 0x846090
+	MANUFACTURING_VALIDITY_NO_TARGET = MANUFACTURING_VALIDITY_START,	// NAME 2 builder: 'NoTarget' of 0xBAEF44
+	MANUFACTURING_VALIDITY_NOT_MANUFACTURABLE,	// NAME 2 builder: 'NotManufacturable' of 0xBAEF44
+	MANUFACTURING_VALIDITY_NOT_DISMANTLEABLE,	// NAME 2 builder: 'NotDismantleable' of 0xBAEF44
+	MANUFACTURING_VALIDITY_RECIPE_NOT_KNOWN,	// NAME 2 builder: 'RecipeNotKnown' of 0xBAEF44
+	MANUFACTURING_VALIDITY_INSUFFICIENT_CREDITS,	// NAME 2 builder: 'InsufficientCredits' of 0xBAEF44
+	MANUFACTURING_VALIDITY_MISSING_COMPONENTS,	// NAME 2 builder: 'MissingComponents' of 0xBAEF44
+	MANUFACTURING_VALIDITY_INSUFFICIENT_CARGO,	// NAME 2 builder: 'InsufficientCargo' of 0xBAEF44
+	MANUFACTURING_VALIDITY_NOT_QUALIFIED,	// NAME 2 builder: 'NotQualified' of 0xBAEF44
+	MANUFACTURING_VALIDITY_TOO_DIFFICULT,	// NAME 2 builder: 'TooDifficult' of 0xBAEF44
+	MANUFACTURING_VALIDITY_LOW_QUALITY,	// NAME 2 builder: 'LowQualitiy' of 0xBAEF44
+	MANUFACTURING_VALIDITY_BAD_STACK_SIZE,	// NAME 2 builder: 'BadStackSize' of 0xBAEF44
+	MANUFACTURING_VALIDITY_PLAYER_MADE,	// NAME 2 builder: 'PlayerMade' of 0xBAEF44
+	MANUFACTURING_VALIDITY_DUPLICATE_UNIQUE_ITEM,	// NAME 2 builder: 'DuplicateUniqueItem' of 0xBAEF44
+	MANUFACTURING_VALIDITY_VALID,	// NAME 2 builder: 'Valid' of 0xBAEF44
+	MANUFACTURING_VALIDITY_ATTEMPT_TOTAL_FAILURE,	// NAME 2 builder: 'AttemptTotalFailure' of 0xBAEF44
+	MANUFACTURING_VALIDITY_ATTEMPT_NEAR_SUCCESS,	// NAME 2 builder: 'AttemptNearSuccess' of 0xBAEF44
+	MANUFACTURING_VALIDITY_ATTEMPT_NORMAL_SUCCESS,	// NAME 2 builder: 'AttemptNormalSuccess' of 0xBAEF44
+	MANUFACTURING_VALIDITY_ATTEMPT_CRITICAL_SUCCESS,	// NAME 2 builder: 'AttemptCriticalSuccess' of 0xBAEF44
+	MANUFACTURING_VALIDITY_COUNT	// NAME 5 assert: the FAIL_IF of 0x846090 (18; it lets 18 through)
+};
 // NAME 1: the value type of the leaf vtable 0xB013EC (its KVPair's Get_Type_Name 0x708800 says 'int'; no name in Net-7 or C#): the lab's mode (names 0xBAEF30)
-enum UnknownB013ECEnum { UNKNOWN_B013EC_0 };	// vtable 0xB013EC, 4 bytes
+// (the client's FAIL_IF 'mode < MODE_NONE || mode > MODE_DISMANTLE')
+enum UnknownB013ECEnum	// vtable 0xB013EC, 4 bytes  // NAME 1 neutral: the lab's mode, no client text names the type
+{
+	MODE_NONE = 0,  // NAME 5 assert: 'mode < MODE_NONE || mode > MODE_DISMANTLE'
+	MODE_MANUFACTURE,		// NAME 3 agree qwen+sonnet: the name table
+	MODE_ANALYZE,			// NAME 3 agree qwen+sonnet: the name table
+	MODE_DISMANTLE,  // NAME 5 assert: 'mode < MODE_NONE || mode > MODE_DISMANTLE'
+	MODE_REFINING,			// NAME 3 agree qwen+sonnet; was MODE_REFINE: the name table
+	MODE_COUNT				// String_To_Value's bound (it reads one past the table)  // NAME 1: by analogy with MANUFACTURING_VALIDITY_COUNT
+};
 
 bool String_To_Value(const char *text, UnknownB0122CEnum *value);				// 0x8456C0
 char *Value_To_String(char *buf, int size, UnknownB0122CEnum value);			// 0x845780
@@ -39,30 +124,38 @@ char *Value_To_String(char *buf, int size, UnknownB013ECEnum value);			// 0x8459
 
 
 
-// The lab's modes (the client's FAIL_IF 'mode < MODE_NONE || mode > MODE_DISMANTLE'; names 'None',
-// 'Manufacture', 'Analyze', 'Dismantle', 'Refining').
-enum
-{
-	MODE_NONE = 0,
-	MODE_MANUFACTURE,		// NAME 3 agree qwen+sonnet: the name table
-	MODE_ANALYZE,			// NAME 3 agree qwen+sonnet: the name table
-	MODE_DISMANTLE,
-	MODE_REFINING,			// NAME 3 agree qwen+sonnet; was MODE_REFINE: the name table
-	MODE_COUNT				// String_To_Value's bound (it reads one past the table)  // NAME 1: by analogy with MANUFACTURING_VALIDITY_COUNT
-};
-
-// An attempt's validity (the client's FAIL_IF; 'NoTarget' ... 'AttemptCriticalSuccess'; it lets 18 through).
-enum { MANUFACTURING_VALIDITY_START = 0, MANUFACTURING_VALIDITY_COUNT = 18 };
-
-// A formula's difficulty (the client's FAIL_IF; 'Invalid', 'Automatic' ... 'Impossible').
-enum { MANUFACTURING_DIFFICULTY_INVALID = 0, NUM_MANUFACTURING_DIFFICULTY = 7 };
-
 // An item's manufacturing type (the client's _TypeDef 0xBAED48: None -1, Items 0, Components 1).
-enum MfgTypeEnum { MFG_TYPE_NONE = -1 };	// NAME 2 builder: the client's MfgTypeStruct / _TypeDef
+enum MfgTypeEnum	// NAME 2 builder: the client's MfgTypeStruct / _TypeDef
+{
+	MFG_TYPE_NONE = -1,	// NAME 2 builder: 'None' of 0xBAED48
+	MFG_TYPE_ITEMS = 0,	// NAME 2 builder: 'Items' of 0xBAED48
+	MFG_TYPE_COMPONENTS = 1	// NAME 2 builder: 'Components' of 0xBAED48
+};
 // An item's manufacturing category (_CategoryDef 0xBAED68: None -1, Weapons 10 ... Trade Goods 90).
-enum MfgCategoryEnum { MFG_CATEGORY_NONE = -1 };	// NAME 2 builder: the client's MfgCategoryStruct / _CategoryDef
+enum MfgCategoryEnum	// NAME 2 builder: the client's MfgCategoryStruct / _CategoryDef
+{
+	MFG_CATEGORY_NONE = -1,	// NAME 2 builder: 'None' of 0xBAED68
+	MFG_CATEGORY_WEAPONS = 10,	// NAME 2 builder: 'Weapons' of 0xBAED68
+	MFG_CATEGORY_SYSTEMS = 11,	// NAME 2 builder: 'Systems' of 0xBAED68
+	MFG_CATEGORY_CORE = 12,	// NAME 2 builder: 'Core' of 0xBAED68
+	MFG_CATEGORY_CONSUMABLES = 13,	// NAME 2 builder: 'Consumables' of 0xBAED68
+	MFG_CATEGORY_COMPUTER_ELECTRONICS = 50,	// NAME 2 builder: 'Computer / Electronics' of 0xBAED68
+	MFG_CATEGORY_POWER = 51,	// NAME 2 builder: 'Power' of 0xBAED68
+	MFG_CATEGORY_FABRICATED = 52,	// NAME 2 builder: 'Fabricated' of 0xBAED68
+	MFG_CATEGORY_WEAPON_COMPONENTS = 53,	// NAME 2 builder: 'Weapon Components' of 0xBAED68
+	MFG_CATEGORY_AMMO = 54,	// NAME 2 builder: 'Ammo' of 0xBAED68
+	MFG_CATEGORY_REFINED_RESOURCES = 80,	// NAME 2 builder: 'Refined Resources' of 0xBAED68
+	MFG_CATEGORY_TRADE_GOODS = 90	// NAME 2 builder: 'Trade Goods' of 0xBAED68
+};
 // The lab's modes as bit flags (Mode_To_Bit_Flag 0x845990, Bit_Flag_To_Mode 0x845A10).
-enum ManufacturingModeBitFlag { MODE_FLAG_NONE = 0 };	// NAME 2: by analogy with the client's GameActionValidityBitFlag
+enum ManufacturingModeBitFlag	// NAME 2: by analogy with the client's GameActionValidityBitFlag
+{
+	MODE_NONE_BF = 0,	// NAME 5 assert: the client's 'mode_flags != MODE_NONE_BF'
+	MODE_MANUFACTURE_BF = 1,	// NAME 2 builder: MODE_MANUFACTURE in 0x845990, spelled as the client's MODE_NONE_BF
+	MODE_ANALYZE_BF = 2,	// NAME 2 builder: MODE_ANALYZE in 0x845990, spelled as the client's MODE_NONE_BF
+	MODE_DISMANTLE_BF = 4,	// NAME 2 builder: MODE_DISMANTLE in 0x845990, spelled as the client's MODE_NONE_BF
+	MODE_REFINING_BF = 8	// NAME 2 builder: MODE_REFINING in 0x845990, spelled as the client's MODE_NONE_BF
+};
 
 bool String_To_Value(const char *buf, MfgTypeEnum *value);						// 0x8452C0
 char *Value_To_String(char *buf, int size, MfgTypeEnum value);					// 0x845380

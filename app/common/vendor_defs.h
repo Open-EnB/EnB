@@ -18,17 +18,29 @@
 
 // The client's Type_Name 'VendorTypeEnum'; its names (0xBB10D8) are Weapon, System, Core, Consumable,
 // Junk, Component, Resource, BlackMarket.
-enum VendorTypeEnum
+enum VendorTypeEnum	// NAME 5 string: the client's Type_Name
 {
-	VENDOR_TYPE_INVALID = -1,	// the client's FAIL_IF 'r <= VENDOR_TYPE_INVALID'
-	VENDOR_TYPE_NUM = 8			// the client's FAIL_IF 'r >= VENDOR_TYPE_NUM'
+	VENDOR_TYPE_INVALID = -1,	// NAME 5 assert: 'r <= VENDOR_TYPE_INVALID'
+	VENDOR_TYPE_WEAPON = 0,	// NAME 2 builder: 'Weapon' of 0xBB10D8
+	VENDOR_TYPE_SYSTEM,	// NAME 2 builder: 'System' of 0xBB10D8
+	VENDOR_TYPE_CORE,	// NAME 2 builder: 'Core' of 0xBB10D8
+	VENDOR_TYPE_CONSUMABLE,	// NAME 2 builder: 'Consumable' of 0xBB10D8
+	VENDOR_TYPE_JUNK,	// NAME 2 builder: 'Junk' of 0xBB10D8
+	VENDOR_TYPE_COMPONENT,	// NAME 2 builder: 'Component' of 0xBB10D8
+	VENDOR_TYPE_RESOURCE,	// NAME 2 builder: 'Resource' of 0xBB10D8
+	VENDOR_TYPE_BLACK_MARKET,	// NAME 2 builder: 'BlackMarket' of 0xBB10D8
+	VENDOR_TYPE_NUM	// NAME 5 assert: 'r >= VENDOR_TYPE_NUM'
 };
 
 // The client's Type_Name 'AmbientTypeEnum'; its names (0xBB10F8) are None, Npc, Vendor, Bartender.
-enum AmbientTypeEnum
+enum AmbientTypeEnum	// NAME 5 string: the client's Type_Name
 {
-	AMBIENT_TYPE_INVALID = -1,	// the client's FAIL_IF 'r <= AMBIENT_TYPE_INVALID'
-	AMBIENT_TYPE_NUM = 4		// the client's FAIL_IF 'r >= AMBIENT_TYPE_NUM'
+	AMBIENT_TYPE_INVALID = -1,	// NAME 5 assert: 'r <= AMBIENT_TYPE_INVALID'
+	AMBIENT_TYPE_NONE = 0,	// NAME 2 builder: 'None' of 0xBB10F8
+	AMBIENT_TYPE_NPC,	// NAME 2 builder: 'Npc' of 0xBB10F8
+	AMBIENT_TYPE_VENDOR,	// NAME 2 builder: 'Vendor' of 0xBB10F8
+	AMBIENT_TYPE_BARTENDER,	// NAME 2 builder: 'Bartender' of 0xBB10F8
+	AMBIENT_TYPE_NUM	// NAME 5 assert: 'r >= AMBIENT_TYPE_NUM'
 };
 
 const char *Type_Name(VendorTypeEnum *);								// 0x84C270

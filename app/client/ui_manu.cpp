@@ -194,107 +194,6 @@ static int Unknown_B818A8[] = { 18, 23, 28 };			// NAME 1: neutral (D10): the co
 
 
 
-// 0x5B0B40
-void ManufacturingInterface::Change_View(UIViewClass *view, bool arg)  // NAME 1 neutral
-{
-	InterfaceMemberClass::Change_View(view, arg);
-	if (Unknown0B4) {
-		Unknown0B4->Change_View(view, arg);
-	}
-	if (ResultStrip) {
-		ResultStrip->Change_View(view, arg);
-	}
-	if (OverStrip) {
-		OverStrip->Change_View(view, arg);
-	}
-}
-
-// (lines kept: the asserts below carry the client's line numbers)
-
-
-
-
-
-
-
-
-
-void ManufacturingInterface::Activate()
-{
-	SpaceClientClass *sclient = Client->As_Space_Client();
-	int player_id; ((ClientClass *)Client)->Send_Packet(&ManufactureItemCatagoryPacketClass(player_id = sclient->PlayerID, 1));	// NAME 3 agree qwen+sonnet: neutral (D10)
-	if (State == UI_CLOSED) {
-		InterfaceSortScopeClass scope(this);
-		State = UI_OPEN;
-		PDAWasOpen = sclient->PDAWindow->Open_Window(false);
-		Unknown_5B2820();
-
-
-
-
-
-
-		RenderObjClass *mesh = InterfaceMesh->Peek_Mesh_Object(); TheFontManager->Add(mesh);	// NAME 3 agree qwen+sonnet: neutral (D10)
-		RefCountPtr<FontSys> name_text = Create_Peek(TheFontManager->Get_Style("Name_tsm01a", InterfaceMesh->Peek_Mesh_Object()));
-		RefCountPtr<RenderObjClass> name_obj = Create_Get(InterfaceMesh->Peek_Object()->Get_Sub_Object_By_Name("name"));
-		int name_sort_level = name_obj->Get_Sort_Level() - 1; name_text->Set_Sort_Level(name_sort_level);	// NAME 3 agree qwen+sonnet: neutral (D10)
-		char buffer[256];
-		for (int i = 0; i < 10; i++) {
-			sprintf(buffer, "desc%02d_tsm01a", i);
-			RowNameTexts[i] = Create_Peek(TheFontManager->Get_Style(buffer, InterfaceMesh->Peek_Mesh_Object()));
-			int row_sort_level = RowButtons[i]->RObj->Get_Sort_Level() + 1; RowNameTexts[i]->Set_Sort_Level(row_sort_level);	// NAME 3 agree qwen+sonnet: neutral (D10)
-			RowNameTexts[i]->Change_Text("", 0);
-			sprintf(buffer, "var%02d_tsm01a", i);
-			RowValueTexts[i] = Create_Peek(TheFontManager->Get_Style(buffer, InterfaceMesh->Peek_Mesh_Object()));
-			RowValueTexts[i]->Change_Text("", 0);
-		}
-		StarbaseView->Unknown_69DC40();
-		Unknown0B4->Activate();
-		ResultStrip->Activate();
-		OverStrip->Activate();
-		MeshInterfaceClass::Activate();
-		ClientObjectClass *target = Client->As_Space_Client()->Unknown_74BF80();
-		if (target) {
-			TargetAuxData = target->AuxData;
-		}
-		Unknown_5B4B10();
-		Unknown_5B3E00();
-		Update_Buttons();
-		Unknown_5B2BD0(true);
-		Update_Slots();
-		sclient->Unknown_744560(0x17);
-	}
-}
-
-// (the player id through client.h's Get_Unknown1138(), the accessor 0x74EDB0 reads; BD3, was an inline helper of this file)
-void ManufacturingInterface::Deactivate()
-{
-	State = UI_CLOSED;
-	StarbaseView->Unknown_69DC60();
-	Unknown0BAE = false;
-	SpaceClientClass *sclient = Client->As_Space_Client();
-	((ClientClass *)Client)->Send_Packet(&ManufactureActionPacketClass(sclient->Get_Unknown1138(), 0));
-	((ClientClass *)Client)->Send_Packet(&ManufactureItemCatagoryPacketClass(sclient->Get_Unknown1138(), 0));
-	Unknown0B4->Deactivate();
-	ResultStrip->Deactivate();
-	OverStrip->Deactivate();
-	if (PDAWasOpen) {
-		sclient->PDAWindow->Unknown_695A00(0, 1);
-	}
-	TargetAuxData = 0;
-	TheFontManager->Remove(InterfaceMesh->Peek_Mesh_Object());
-	MeshInterfaceClass::Deactivate();
-	sclient->Unknown_744560(0x18);
-	for (int i = 0; i < 10; i++) {
-		if (RowNameTexts[i]) {
-			RowNameTexts[i]->Change_Text("", 0);
-		}
-		if (RowValueTexts[i]) {
-			RowValueTexts[i]->Change_Text("", 0);
-		}
-	}
-}
-
 // (the check button, 0x7E7E70: unknown_7e7e00.h's CheckGadgetClass)
 
 
@@ -346,7 +245,7 @@ public:
 
 // 0x65EFB0 is GadgetClass::Set_Tooltip (the static above, variadic as gadget.h declares it: the client pops each call's arguments on its own)
 
-#include "formula_entry.h"	// FormulaEntryClass, UIManuListClass, UIManuComponentsClass, UIManuTechLevelFilterClass (after auxdata.h; it includes aux_manu.h)
+#include "..\shared\auxdata\formula_entry.h"	// FormulaEntryClass, UIManuListClass, UIManuComponentsClass, UIManuTechLevelFilterClass (after auxdata.h; it includes aux_manu.h)
 
 
 
@@ -473,6 +372,107 @@ void ManufacturingInterface::One_Time()
 		tutorial->Set_Hidden(true);
 	}
 	Initialize();
+}
+
+// 0x5B0B40
+void ManufacturingInterface::Change_View(UIViewClass *view, bool arg)  // NAME 1 neutral
+{
+	InterfaceMemberClass::Change_View(view, arg);
+	if (Unknown0B4) {
+		Unknown0B4->Change_View(view, arg);
+	}
+	if (ResultStrip) {
+		ResultStrip->Change_View(view, arg);
+	}
+	if (OverStrip) {
+		OverStrip->Change_View(view, arg);
+	}
+}
+
+// (lines kept: the asserts below carry the client's line numbers)
+
+
+
+
+
+
+
+
+
+void ManufacturingInterface::Activate()
+{
+	SpaceClientClass *sclient = Client->As_Space_Client();
+	int player_id; ((ClientClass *)Client)->Send_Packet(&ManufactureItemCatagoryPacketClass(player_id = sclient->PlayerID, 1));	// NAME 3 agree qwen+sonnet: neutral (D10)
+	if (State == UI_CLOSED) {
+		InterfaceSortScopeClass scope(this);
+		State = UI_OPEN;
+		PDAWasOpen = sclient->PDAWindow->Open_Window(false);
+		Unknown_5B2820();
+
+
+
+
+
+
+		RenderObjClass *mesh = InterfaceMesh->Peek_Mesh_Object(); TheFontManager->Add(mesh);	// NAME 3 agree qwen+sonnet: neutral (D10)
+		RefCountPtr<FontSys> name_text = Create_Peek(TheFontManager->Get_Style("Name_tsm01a", InterfaceMesh->Peek_Mesh_Object()));
+		RefCountPtr<RenderObjClass> name_obj = Create_Get(InterfaceMesh->Peek_Object()->Get_Sub_Object_By_Name("name"));
+		int name_sort_level = name_obj->Get_Sort_Level() - 1; name_text->Set_Sort_Level(name_sort_level);	// NAME 3 agree qwen+sonnet: neutral (D10)
+		char buffer[256];
+		for (int i = 0; i < 10; i++) {
+			sprintf(buffer, "desc%02d_tsm01a", i);
+			RowNameTexts[i] = Create_Peek(TheFontManager->Get_Style(buffer, InterfaceMesh->Peek_Mesh_Object()));
+			int row_sort_level = RowButtons[i]->RObj->Get_Sort_Level() + 1; RowNameTexts[i]->Set_Sort_Level(row_sort_level);	// NAME 3 agree qwen+sonnet: neutral (D10)
+			RowNameTexts[i]->Change_Text("", 0);
+			sprintf(buffer, "var%02d_tsm01a", i);
+			RowValueTexts[i] = Create_Peek(TheFontManager->Get_Style(buffer, InterfaceMesh->Peek_Mesh_Object()));
+			RowValueTexts[i]->Change_Text("", 0);
+		}
+		StarbaseView->Unknown_69DC40();
+		Unknown0B4->Activate();
+		ResultStrip->Activate();
+		OverStrip->Activate();
+		MeshInterfaceClass::Activate();
+		ClientObjectClass *target = Client->As_Space_Client()->Unknown_74BF80();
+		if (target) {
+			TargetAuxData = target->AuxData;
+		}
+		Unknown_5B4B10();
+		Unknown_5B3E00();
+		Update_Buttons();
+		Unknown_5B2BD0(true);
+		Update_Slots();
+		sclient->Unknown_744560(0x17);
+	}
+}
+
+// (the player id through client.h's Get_Unknown1138(), the accessor 0x74EDB0 reads; BD3, was an inline helper of this file)
+void ManufacturingInterface::Deactivate()
+{
+	State = UI_CLOSED;
+	StarbaseView->Unknown_69DC60();
+	Unknown0BAE = false;
+	SpaceClientClass *sclient = Client->As_Space_Client();
+	((ClientClass *)Client)->Send_Packet(&ManufactureActionPacketClass(sclient->Get_Unknown1138(), 0));
+	((ClientClass *)Client)->Send_Packet(&ManufactureItemCatagoryPacketClass(sclient->Get_Unknown1138(), 0));
+	Unknown0B4->Deactivate();
+	ResultStrip->Deactivate();
+	OverStrip->Deactivate();
+	if (PDAWasOpen) {
+		sclient->PDAWindow->Unknown_695A00(0, 1);
+	}
+	TargetAuxData = 0;
+	TheFontManager->Remove(InterfaceMesh->Peek_Mesh_Object());
+	MeshInterfaceClass::Deactivate();
+	sclient->Unknown_744560(0x18);
+	for (int i = 0; i < 10; i++) {
+		if (RowNameTexts[i]) {
+			RowNameTexts[i]->Change_Text("", 0);
+		}
+		if (RowValueTexts[i]) {
+			RowValueTexts[i]->Change_Text("", 0);
+		}
+	}
 }
 
 // NOT EXACT: inline budget (in its inlined 0x5B3640 the client calls the first 'PreviousAttempts' set find 0x5B6DB0 out of line, ours that find's 0x5B70C0 with the set test inline; two register pairs before it) (0x5B1230)
@@ -799,7 +799,7 @@ void ManufacturingInterface::Update_Buttons()
 	go = Create_Peek(TheFontManager->Get_Style(Unknown_B81868[0], InterfaceMesh->Peek_Mesh_Object()));
 
 	const DeltaTemplate<UnknownB01394Enum> *validity = Find_Valid<DeltaTemplate<UnknownB01394Enum> >(TargetAuxData, "Validity");	// NAME 2 builder: the 'Validity' field, when set
-	bool valid = (validity && validity->Get_Value() == 13) ? true : false;	// NAME 2 builder [valid 2]
+	bool valid = (validity && validity->Get_Value() == MANUFACTURING_VALIDITY_VALID) ? true : false;	// NAME 2 builder [valid 2]
 	if (Unknown0BA4 == 0 && valid) {
 		Unknown0CC[6]->Enable(true);
 		go->Set_Alpha(1.0f);
@@ -902,13 +902,13 @@ void ManufacturingInterface::Unknown_5B2BD0(bool force)  // NAME 1 neutral [forc
 					for (i = 0; i < count; i++) {
 						Unknown98C[i] = Is_Category_Empty(tree, i);
 					}
-					tree->Unknown084[0]->Unknown1A8.size(); break;	// device (D302): dead-read, holds 0x5B2BD0 (with case 1's four)
+					tree->Unknown084[0]->Unknown1A8.size(); break;	// device (D302): dead-read, holds 0x5B2BD0 (case 1's four were free)
 				case 1: { int a = Unknown0B80[0];
 					count = tree->Unknown084[a]->Unknown1A8.size();
 					for (i = 0; i < count; i++) {
 						Unknown98C[i] = Is_Subcategory_Empty(tree, a, i);
 					}
-					tree->Unknown084[0]->Unknown1A8.size(); tree->Unknown084[0]->Unknown1A8.size(); tree->Unknown084[0]->Unknown1A8.size(); tree->Unknown084[0]->Unknown1A8.size(); break; }	// device (D302): dead-read x4, holds 0x5B2BD0 (with case 0's one; != NULL / == false test shapes in it and its inlined checks change nothing, D1)
+					break; }
 				case 2: { int a = Unknown0B80[0]; int b = Unknown0B80[1];
 					count = tree->Unknown084[a]->Unknown1A8[b]->Unknown230.size();
 					for (i = 0; i < count; i++) {
@@ -1534,24 +1534,24 @@ static std::string Get_Manufacture_Target_Name(AuxDataClass *auxdata, ClientClas
 static std::string Get_Validity_Message(int validity)	// NAME 3 agree qwen+sonnet [validity 1 neutral]; was Unknown_5B6060: neutral (D10) / the 'Validity' value
 {
 	switch (validity) {
-		case 4:
+		case MANUFACTURING_VALIDITY_INSUFFICIENT_CREDITS:
 			return("Missing sufficient credits");
-		case 6:
+		case MANUFACTURING_VALIDITY_INSUFFICIENT_CARGO:
 			return("Missing sufficient cargo room");
-		case 12:
+		case MANUFACTURING_VALIDITY_DUPLICATE_UNIQUE_ITEM:
 			return("Unique item already owned");
-		case 5:
+		case MANUFACTURING_VALIDITY_MISSING_COMPONENTS:
 			return("Missing required component(s)");
-		case 8:
+		case MANUFACTURING_VALIDITY_TOO_DIFFICULT:
 			return("Too difficult");
-		case 7:
+		case MANUFACTURING_VALIDITY_NOT_QUALIFIED:
 			return("Missing required skill level");
-		case 0:
-		case 13:
-		case 14:
-		case 15:
-		case 16:
-		case 17:
+		case MANUFACTURING_VALIDITY_NO_TARGET:
+		case MANUFACTURING_VALIDITY_VALID:
+		case MANUFACTURING_VALIDITY_ATTEMPT_TOTAL_FAILURE:
+		case MANUFACTURING_VALIDITY_ATTEMPT_NEAR_SUCCESS:
+		case MANUFACTURING_VALIDITY_ATTEMPT_NORMAL_SUCCESS:
+		case MANUFACTURING_VALIDITY_ATTEMPT_CRITICAL_SUCCESS:
 			return("");
 		default:
 			return("Unexpected error.");
@@ -1567,7 +1567,7 @@ void ManufacturingInterface::Unknown_5B5320()
 		if (reason.length() && !Unknown0BB4) {
 			ClientClass *client = Client; std::string item = Get_Manufacture_Target_Name((AuxDataClass *)TargetAuxData, client);	// NAME 2 builder [client, item]
 			std::string message = "Unable to create " + item + std::string(". ") + reason + ".";
-			((SpaceClientClass *)((ClientClass *)Client)->As_Space_Client())->Unknown_74D990(0x11, (char *)message.c_str(), 0);
+			((SpaceClientClass *)((ClientClass *)Client)->As_Space_Client())->Unknown_74D990(CHAT_TYPE_ERROR_CONTEXT, (char *)message.c_str(), 0);
 		}
 	}
 
@@ -1833,7 +1833,7 @@ void ManufacturingInterface::Unknown_5B6D30()
 {
 	FAIL_IF(!Client) return;
 	FAIL_IF(!Client->As_Space_Client()) return;
-	Client->As_Space_Client()->Unknown_74D990(17, (char *)"Warning: Exceeded filter request count.  Please wait.", 0);
+	Client->As_Space_Client()->Unknown_74D990(CHAT_TYPE_ERROR_CONTEXT, (char *)"Warning: Exceeded filter request count.  Please wait.", 0);
 }
 
 /*

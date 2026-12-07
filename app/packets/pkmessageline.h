@@ -30,8 +30,8 @@ public:
 	virtual PacketClass *Encode();	// +0x04 0x89D9C0  // NAME 5: thunk order confirmed, binary.md 5.11
 	virtual int Get_Data_Size();	// +0x0C 0x89DAB0
 	virtual int Get_Debug_String(char *buffer, int len);	// +0x10 0x89DAF0  // NAME 5 thunk confirmed [buffer 2, len 2]; was Print: public, its slot lands as UAE, not as MAE (the 2026-11-25 protected Print was a single-slot chance hit)
-	virtual int Get_Channel() { return(-2); }	// +0x18 0x86E6A0
 	virtual int Get_Priority() { return(0); }	// +0x1C 0x86E680
+	virtual int Get_Channel() { return(-2); }	// +0x18 0x86E6A0  // NAME 5 thunk confirmed: the base's slot
 	virtual int Get_Type() = 0;	// +0x28  // NAME 2: what the derived classes' return (their opcode)
 	virtual const char *Get_Name() = 0;	// +0x2C  // NAME 2: what the derived classes' return (a name)
 	char *Get_String() { return(String); }	// inline (the handlers 32-34 read it)  // NAME 2: what it returns
@@ -88,8 +88,8 @@ public:
 	virtual bool Process_Packet(void *client);	// +0x08 0x736D00 (cpacket.cpp)
 	virtual int Get_Data_Size();	// +0x0C 0x89DD40
 	virtual int Get_Debug_String(char *buffer, int len);	// +0x10 0x89DD60  // NAME 5 thunk confirmed [buffer 2, len 2]; was Print
-	virtual int Get_Channel() { return(-2); }	// +0x18 0x89DC10
 	virtual int Get_Priority() { return(0); }	// +0x1C 0x89DBF0
+	virtual int Get_Channel() { return(-2); }	// +0x18 0x89DC10  // NAME 5 thunk confirmed: the base's slot
 };
 
 // opcode 35 (0x0023, ?): vtable 0xB0B410, constructor 0x89DEB0, 0x10 bytes
@@ -103,8 +103,8 @@ public:
 	virtual bool Process_Packet(void *client);	// +0x08 0x736C60 (cpacket.cpp)
 	virtual int Get_Data_Size();	// +0x0C 0x89E050
 	virtual int Get_Debug_String(char *buffer, int len);	// +0x10 0x89E080  // NAME 5 thunk confirmed [buffer 2, len 2]; was Print
-	virtual int Get_Channel() { return(-2); }	// +0x18 0x89DE40
 	virtual int Get_Priority() { return(0); }	// +0x1C 0x89DE20
+	virtual int Get_Channel() { return(-2); }	// +0x18 0x89DE40  // NAME 5 thunk confirmed: the base's slot
 	virtual int Get_Type() { return(35); }	// +0x28 0x89DE60  // NAME 2: what it returns (the opcode Build sends), as MessageLinePacketClass's
 	char *Get_String() { return(String); }	// inline (the handler 35 reads it)  // NAME 2: what it returns
 

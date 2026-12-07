@@ -77,7 +77,7 @@ public:
 	void Unknown_61DAB0();								// 0x61DAB0 (the insignia buttons: as ui_shipcust.cpp's 0x627FA0)
 	void Unknown_61DBF0();								// 0x61DBF0 (the insignia list's textures: as 0x6280E0)
 	void Unknown_61DF80();								// 0x61DF80 (the metal models: 'METAL00' ..)
-	void Unknown_61E8B0();
+	int *Unknown_61E8B0();								// 0x61E8B0 (the client's 0x74C960 for its avatar)  // NAME 1 neutral: returns client->Unknown_74C960(AvatarID), element type unnamed
 	void Unknown_61E8E0(bool any);						// 0x61E8E0 (the credits and cost texts: as ui_avatar_cust.cpp's 0x551520)  // NAME 3 agree qwen+sonnet [any]: as ui_avatar_cust.cpp's
 	void Unknown_61EF60();								// 0x61EF60 (the confirmation box: as ui_avatar_cust.cpp's 0x551900)
 	void Process_Confirmation();								// 0x61F0E0								// 0x61E8B0 (the client's 0x74C960 for its avatar)	// NAME 5 thunk probable; was Unknown_61F0E0

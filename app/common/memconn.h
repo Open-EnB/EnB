@@ -80,8 +80,8 @@ class MemoryListenerClass : public ConnectionSourceClass, public MemoryServerCla
 public:
 	MemoryListenerClass();											// 0x826EB0
 	virtual ~MemoryListenerClass();									// +0x00 0x826F90 / 0x826FC0
-	virtual bool Is_Listening();									// +0x04 0x826F70
-	virtual unsigned short Get_Port();								// +0x08 0x826F50
+	virtual unsigned short Get_Port() { return(PortNumber); }								// +0x08 0x826F50  // NAME 2 builder: what it returns
+	virtual bool Is_Listening() { return(PortNumber != 0); }									// +0x04 0x826F70  // NAME 2 builder: what it returns
 	virtual bool Listen(unsigned short port);						// +0x0C 0x8272A0
 	virtual bool Stop();											// +0x10 0x827340
 	virtual ConnectionClass *Accept();								// +0x14 0x827250

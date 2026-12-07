@@ -4,7 +4,7 @@
 #include "..\packets\pk_player_object_relationship.h"
 #include "..\shared\g_assert.h"
 #include "..\shared\auxdata\auxdata.h"
-#include "aux_group.h"
+#include "..\shared\auxdata\aux_group.h"
 #include "..\..\wwlib\inisup.h"
 #include "..\..\wwlib\ini.h"
 #include <string>
@@ -61,8 +61,8 @@ void GutterColorsClass::Read_Color(INISection *section, const std::string &name,
 		color_2_entry = color_1_entry;
 	}
 	FAIL_IF(!color_1_entry) {
-		color.Color1.Set(0.66f, 0.66f, 0.66f);
-		color.Color2.Set(0.66f, 0.66f, 0.66f);
+		color.first.Set(0.66f, 0.66f, 0.66f);
+		color.second.Set(0.66f, 0.66f, 0.66f);
 		return;
 	}
 
@@ -141,7 +141,7 @@ GutterColorsClass Unknown_70B0A0(SpaceClientClass *client, ClientObjectClass *ob
 
 bool Unknown_70B3D0(ClientObjectClass *object)	// NAME 1 [Unknown_70B3D0]: false for the seven object types Neutral skips (0x7C4940's caller)
 {
-	switch (object->Type) { case 0: case 1: case 2: case 11: case 12: case 28: case 33: return(false); }
+	switch (object->Type) { case OBJECT_TYPE_NPC: case OBJECT_TYPE_PC: case OBJECT_TYPE_CAPITAL: case OBJECT_TYPE_GATE: case OBJECT_TYPE_STARBASE: case OBJECT_TYPE_TURRET: case OBJECT_TYPE_UNKNOWN_33: return(false); }
 	return(true);
 }
 
@@ -202,7 +202,7 @@ bool Unknown_70B790(SpaceClientClass *client, ClientObjectClass *object, GutterC
 
 bool Unknown_70BAC0(SpaceClientClass *client, ClientObjectClass *object)	// NAME 1 [Unknown_70BAC0]: the object is a player in the client's group (GroupInfo.Members' game ids)
 {
-	if (object->Type == 1) {
+	if (object->Type == OBJECT_TYPE_PC) {
 		AuxDataClass *aux_data = (AuxDataClass *)client->AuxData;	// NAME 5 assert: 0x70BAC0's FAIL_IF '!aux_data'
 		FAIL_IF(!aux_data) return(false);
 		const DeltaGroupContainer *group_data = Find_Valid<DeltaGroupContainer>(aux_data, "GroupInfo");  // NAME 2 builder
@@ -225,7 +225,7 @@ bool Unknown_70BC30(SpaceClientClass *client, ClientObjectClass *object, GutterC
 }
 bool Unknown_70BF60(SpaceClientClass *client, ClientObjectClass *object)	// NAME 1 [Unknown_70BF60]: type 1 and SpaceClientClass's PvP test 0x74D780 (no direct caller; inlined by 0x70BF90)
 {
-	if (object->Type != 1) return(false);
+	if (object->Type != OBJECT_TYPE_PC) return(false);
 	return(client->Is_PVP_Attackable(object));
 }
 bool Unknown_70BF90(SpaceClientClass *client, ClientObjectClass *object, GutterColorsClass &colors)	// NAME 1 [Unknown_70BF90]: 'PVPAttackable' when 0x70BF60 says so
@@ -239,7 +239,7 @@ bool Unknown_70BF90(SpaceClientClass *client, ClientObjectClass *object, GutterC
 
 bool Unknown_70C2A0(SpaceClientClass *client, ClientObjectClass *object, GutterColorsClass &colors)	// NAME 1 [Unknown_70C2A0]: 'Player' for type 1
 {
-	if (object->Type != 1) return(false);
+	if (object->Type != OBJECT_TYPE_PC) return(false);
 	static GutterColorsClass player = Unknown_70ADF0(std::string("Player"));	// NAME 3 agree qwen+sonnet; was player_colors: what it holds
 	colors = player;
 	return(true);

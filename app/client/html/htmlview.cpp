@@ -1863,4 +1863,7 @@ static int Get_Value(int offset, Wstring &tag, Wstring &value)
 **	  move it), +0x1C0 / +0x1C4 the laid-out content's width / height (set at the parser's end).
 **	* The font cache 0x76EB70 (Get_Font, declared in htmlview.h) is not this file's: it and
 **	  0x76E9D0 (the object before, image.cpp's vtable slot) share its static ArrayList at 0xBE82E0.
+**	* EV (2026-12-06): HtmlLinkStruct declares its destructor in class: the object then has ??1HtmlLinkStruct between
+**	  Clear and Open, as the client (0x770430); the implicit one is emitted after Add_Data. Its key makes 0x7772C0
+**	  exact (+1; a prototype with an out-of-line definition gives the same order but +3, and misses it).
 */

@@ -92,9 +92,9 @@ RefCountPtr<AttribValueFunctionClass> MinValueFunctionClass::Create()
 	return Create_NEW(new MinValueFunctionClass);
 }
 
-MinValueFunctionClass::MinValueFunctionClass() : Sorted(true)
-{
-}
+MinValueFunctionClass::MinValueFunctionClass() : Sorted(true) {}  // NAME 2 builder
+MinValueFunctionClass::~MinValueFunctionClass() {}  // NAME 2 builder
+
 
 void MinValueFunctionClass::Add(float value)
 {
@@ -143,9 +143,9 @@ RefCountPtr<AttribValueFunctionClass> MaxValueFunctionClass::Create()
 	return Create_NEW(new MaxValueFunctionClass);
 }
 
-MaxValueFunctionClass::MaxValueFunctionClass() : Sorted(true)
-{
-}
+MaxValueFunctionClass::MaxValueFunctionClass() : Sorted(true) {}  // NAME 2 builder
+MaxValueFunctionClass::~MaxValueFunctionClass() {}  // NAME 2 builder
+
 
 void MaxValueFunctionClass::Add(float value)
 {
@@ -200,14 +200,14 @@ AttribFunctionModClass::~AttribFunctionModClass()
 {
 	ValueFunction = 0;
 }
-
+int AttribFunctionModClass::Get_Type() { return Type; }	// 0x4DBB40  // NAME 2 builder: the base's
 float AttribFunctionModClass::Get_Value()
 {
 	FAIL_IF(!ValueFunction) return 0;
 	return ValueFunction->Calculate();
 }
 
-
+void *AttribFunctionModClass::Get_Owner() { return Owner; }	// 0x4DBBA0  // NAME 2 builder: the base's
 
 
 

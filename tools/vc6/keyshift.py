@@ -32,13 +32,15 @@ The tree, the importer lock and the ledger are never touched: it runs from the m
       positional experiments: a VARIANT is a comma list of POS:N, N extra keys (`extern int` declarations) inserted
       before include boundary POS (profile.tsv's index; 0 the unit's start, E its end). The unit's pad enums are
       blanked first unless --keep-pads (`0:0` is the unit with no pad). Prints per variant the exact count and the
-      watched addresses; results accumulate in .work/keyshift/<stem>/shift.json.
+      watched addresses; results accumulate in .work/keyshift/<stem>/shift.json
+      while the preprocessed text stays the same (shift.json.key).
 
 VMs: --host IP uses that VM; otherwise K are leased from pool.py (default 1, both: 2) and released at the end.
 Origin: builder PAD's ppx.py / keyprofile.py / shiftx.py (run 2026-11-30), on D1's measurements.
 """
 import argparse
 import contextlib
+import hashlib
 import json
 import os
 import re
@@ -62,7 +64,7 @@ UNITS = {
     'co': {'src': 'app/client/co.cpp', 'enum': 'CoSymbolPadType', 'prefix': 'CO_PAD_', 'holder': 'app/client/co.cpp',
            'sets': 'auxpad-sets.json'},
     'send': {'src': 'app/client/sclient.cpp', 'enum': 'AuxRootsSendSymbolPadType', 'prefix': 'AUX_ROOTS_SEND_PAD_',
-             'holder': 'app/client/aux_roots_send.h', 'sets': 'sendpad-sets.json'},
+             'holder': 'app/shared/auxdata/aux_roots_send.h', 'sets': 'sendpad-sets.json'},
 }
 PAD_ENUMS = tuple(u['enum'] for u in UNITS.values())
 
@@ -77,7 +79,7 @@ def pad_line_re(enums=PAD_ENUMS):
     return re.compile(r'^enum (%s) \{[^}]*\};[^\n]*$' % '|'.join(re.escape(e) for e in enums), re.M)
 
 
-def faithful(text, keep_pads=True):
+def faithful(text, keep_pads=True, srcmap=None):
     """(lines, bounds, stats): cl /P text rewritten so that compiling it gives every symbol the real file's c1xx key.
 
     Measured (PAD, inckeys*.py; cmpkeys.py checked every function's first label of co.cpp and sclient.cpp): the real
@@ -87,7 +89,9 @@ def faithful(text, keep_pads=True):
     and one declaration (`extern int PADFILE_n;`, one key; `typedef int` inside a class) put where each file is first
     entered. bounds[k - 1] = (index in lines, file, line) of include boundary k (a change of file at brace depth 0;
     a shift inserted there precedes the file's key, as a declaration before the #include would). stats counts the
-    first entries by brace kind ('skipped': entered mid-statement, no dummy)."""
+    first entries by brace kind ('skipped': entered mid-statement, no dummy). SRCMAP (a list) gets one row per line of
+    the result: (file, source line, at top level: brace depth 0 and no statement open); dummies and dropped #line
+    directives get (file, None, False). keymap.py places keys at definition boundaries with it."""
     if not keep_pads:
         text = pad_line_re().sub('', text)
     out, bounds, stack, stmt = [], [], [], []
@@ -128,7 +132,11 @@ def faithful(text, keep_pads=True):
                     n += 1
             cur = f
             out.append('')
+            if srcmap is not None:
+                srcmap.extend([(f, None, False)] * (len(out) - len(srcmap)))
+            srcline = int(m.group(1))
             continue
+        top = not stack and not stmt
         if not line.lstrip().startswith('#'):
             if cur == main and not main_keyed and line.strip():
                 main_keyed = True
@@ -157,6 +165,9 @@ def faithful(text, keep_pads=True):
                 else:
                     stmt.append(t)
         out.append(line)
+        if srcmap is not None:
+            srcmap.append((cur, srcline, top))
+        srcline += 1
     stats['files'] = len(seen)
     return out, bounds, stats
 
@@ -505,7 +516,7 @@ def set_pad(name, n):
         text = f.read().decode('latin-1')
     with open(sendpad.H, 'wb') as f:
         f.write(sendpad.with_pad(text, n).encode('latin-1'))
-    print(f'keyshift: AuxRootsSendSymbolPadType holds {n} (app/client/aux_roots_send.h)')
+    print(f'keyshift: AuxRootsSendSymbolPadType holds {n} (app/shared/auxdata/aux_roots_send.h)')
     return 0
 
 
@@ -615,6 +626,43 @@ def cmd_profile(a):
 
 # ---------------------------------------------------------------- shift
 
+def text_key(lines, flags='', repo=REPO):
+    """The identity of a measured unit: a hash of its faithful text and compile flags, the same in every worktree (the
+    checkout's own path, in #line directives, is left out)."""
+    text = '\n'.join(lines) + '\0' + flags
+    for root in (repo.replace(BS, BS * 2), repo, repo.replace(BS, '/')):
+        text = re.sub(re.escape(root), '<repo>', text, flags=re.I)
+    return hashlib.sha256(text.encode('latin1', 'replace')).hexdigest()
+
+
+def unit_key(rel, lines):
+    _, libdefs, _ = _libs()
+    return text_key(lines, libdefs.flags_for([os.path.join(REPO, rel.replace('/', os.sep))]))
+
+
+def saved_key(path):
+    """The text_key the results in PATH were measured on (PATH.key), None without one."""
+    if not os.path.exists(path + '.key'):
+        return None
+    with open(path + '.key') as f:
+        return f.read().strip()
+
+
+def keyed_results(path, key, fresh=False):
+    """PATH's saved results when they were measured on the text KEY names; otherwise (another head, an edit, results
+    from before the keys, FRESH) they are deleted, and {} starts under KEY."""
+    if not fresh and saved_key(path) == key and os.path.exists(path):
+        with open(path) as f:
+            return json.load(f)
+    if os.path.exists(path):
+        if not fresh:
+            print(f'{os.path.relpath(path, REPO)}: measured on another text, dropped', flush=True)
+        os.remove(path)
+    with open(path + '.key', 'w') as f:
+        f.write(key)
+    return {}
+
+
 def cmd_shift(a):
     import verify
     rel = a.file.replace('\\', '/')
@@ -625,15 +673,12 @@ def cmd_shift(a):
         parse_variant(v)
     watch = [w.upper().replace('0X', '0x') for w in (a.watch.split(',') if a.watch else [])]
     res_path = os.path.join(work, 'shift' + ('.keep' if a.keep_pads else '') + '.json')
-    res = {}
-    if os.path.exists(res_path) and not a.fresh:
-        with open(res_path) as f:
-            res = json.load(f)
-    todo = [v for v in dict.fromkeys(a.variants) if v not in res]
-    if todo:
-        verify.image()
-        with vms(a, 1):
-            lines, bounds, _ = faithful(preprocess(rel, work), keep_pads=a.keep_pads)
+    with vms(a, 1):     # preprocessed every time: the text decides whether the saved results still hold
+        lines, bounds, _ = faithful(preprocess(rel, work), keep_pads=a.keep_pads)
+        res = keyed_results(res_path, unit_key(rel, lines), a.fresh)
+        todo = [v for v in dict.fromkeys(a.variants) if v not in res]
+        if todo:
+            verify.image()
             idx = [b[0] for b in bounds]
             for v in todo:
                 for pos, _ in parse_variant(v):

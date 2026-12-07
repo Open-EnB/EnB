@@ -22,9 +22,11 @@
  "merged": [],
  "name": "shared/kv_pair_string.cpp",
  "shared": [
-  "0x42B320"
+  "0x42B320",
+  "0x4B8090"
  ],
  "short_known": [
-  "0x42B320"
+  "0x42B320",
+  "0x4B8090"
  ]
 }

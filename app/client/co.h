@@ -29,14 +29,13 @@
 #include <vector>
 #include "vector3.h"
 #include "matrix3d.h"
-#include "decalsys.h"
 #include "..\packets\pkcolorization.h"
 #include "..\packets\pk_player_object_relationship.h"
 #include "..\common\lego_identifier.h"
 #include "..\shared\accel.h"
 #include "ref_ptr.h"
 #include "sphere.h"
-#include "client_lego_root.h"
+class ClientLegoRootClass;	// client_lego_root.h, which co.cpp includes after the aux data: co's object emits ~RefCountPtr<ClientLegoRootClass> 0x700A70 and ~vector<LegoIdentifierClass> 0x700AA0 as ClientObjectClass's members, ~RefCountPtr<LegoClass> 0x700BC0 after DeltaTemplate<int>'s
 #include "..\shared\g_assert.h"
 
 class RenderObjClass;
@@ -45,7 +44,7 @@ class AudibleSoundClass; class AuxDataName;
 // co.cpp's +0xB4 object is the client's lego root (client_lego_root.h; 0x731FA0 makes it)
 // The +0xB4 object's source (cdecl; co.cpp's constructor assigns its result)
 class ClientObjectClass; class Unknown70E2E0Class;	// co_subtypes.h's (slot +0x44 returns it)
-class AuxDataClass; class DeltaContainer;
+class AuxDataClass; class PositionalStateClass;
 RefCountPtr<ClientLegoRootClass> Unknown_731FA0(ClientObjectClass *object);	// 0x731FA0  // NAME 1 [object]: neutral
 
 
@@ -69,40 +68,9 @@ RefCountPtr<ClientLegoRootClass> Unknown_731FA0(ClientObjectClass *object);	// 0
 #include "..\common\guild_defs.h"	// GuildRankType, Get_Guild_Rank's return
 #include "unknown_73fa60.h"	// Unknown8CClass, co.cpp's +0x8C object (the destructor deletes it through its slot +0x00); UnknownAF0DD0Class
 
-// co.cpp's +0x98 object, the object's positional state (postate.cpp's states derive from it): vtable
-// 0xB00768, its slots +0x04-+0x14 pure (_purecall), +0x18-+0x2C inline (0x6F2D40-0x6F2E10, emitted with
-// co.cpp's default state); ADVANCED_POSITIONAL_UPDATE 62 asks a state's type (+0x04), whether it holds
-// a second state (+0x2C), that state (+0x28), and replaces it (+0x24)
-class PositionalStateClass							// NAME 5: emote_data.cpp's FAIL_IF text 0xBA1404 'PositionalStateClass::CLIENT_SIDE_PROCEDURAL'
-{
-public:
-	virtual ~PositionalStateClass() {}				// 0x6F2FB0 (scalar deleting), 0x6F2F90
-	enum { CLIENT_SIDE_PROCEDURAL = 14 }; virtual int Get_Type() = 0;	// +0x04 the state's type  // NAME 5 assert [Get_Type, CLIENT_SIDE_PROCEDURAL]: CLIENT_SIDE_PROCEDURAL = 14 is ClientSideProceduralPositionalStateClass's; the FAIL_IF text 0xBA1404 against the client's cmp eax, 0xE
-	virtual Matrix3D Get_Current_Transform(unsigned int time) = 0;	// NAME 5 thunk confirmed [time 2 builder]; was Unknown_08: the family (AP2, run 2026-12-04): Get_Current_Transform, Get_Current_Velocity and Get_Current_Rotation_Rate hit at ConstantPositionalStateClass's and ShipPositionalStateClass's slots, Get_Current_Position at the ship's, Predict_Position at two slots, Predict_Transform at one, each only with `unsigned int` (46 to 67 names tried per slot, 6 forms: a name at two slots by chance ~2e-4, the six together < 1e-9)
-	virtual Vector3 Get_Current_Position(unsigned int time) = 0;	// NAME 5 thunk confirmed [time 2 builder]; was Unknown_0C: Get_Current_Transform's note
-	virtual Vector3 Get_Current_Velocity(unsigned int time) = 0;	// +0x10 0x6F5050 passes the client's +0x10BC  // NAME 5 thunk confirmed [time 2 builder]; was Unknown_10: Get_Current_Transform's note
-	virtual Vector3 Get_Current_Rotation_Rate(unsigned int time) = 0;	// +0x14 0x6F3ED0 passes the client's +0x10BC  // NAME 5 thunk confirmed [time 2 builder]; was Unknown_14: Get_Current_Transform's note
-	virtual Vector3 Get_Current_Desired_Rotation(unsigned int time) { return(Vector3(0.0f, 0.0f, 0.0f)); }	// +0x18 0x6F2D40  // NAME 5 thunk probable [time 2 builder]; was Unknown_18: hits its slot (13 names x 2 forms, chance 0.005; AP2, run 2026-12-04), after the nodes' Get_Desired_Rotation, which the extrapolating state returns; unsigned as its family
-	virtual Vector3 Predict_Position(unsigned int time) { return(Get_Current_Position(time)); }		// +0x1C 0x6F2D70  // NAME 5 thunk confirmed [time 2 builder]; was Unknown_1C: Get_Current_Transform's note
-	virtual Matrix3D Predict_Transform(unsigned int time) { return(Get_Current_Transform(time)); }		// +0x20 0x6F2DA0  // NAME 5 thunk confirmed [time 2 builder]; was Unknown_20: Get_Current_Transform's note
-	virtual void Set_Old_State(PositionalStateClass *state) {}							// +0x24 0x6F2DD0  // NAME 5 thunk probable [state 2 builder]; was Unknown_24: 1 hit of 28 names tried, chance 0.0034 (AP2, run 2026-12-04); cpacket.cpp hands a wrapping state the new ship state
-	virtual PositionalStateClass *Get_Old_State() { return(0); }						// +0x28 0x6F2DF0  // NAME 5 thunk confirmed; was Unknown_28: hits at the three wrapping states' 0x7182A0, 0x718650 and 0x718E60 (3 of 4 slots; 67 names x 2 forms: chance < 1e-8; AP2, run 2026-12-04); Set_Old_State's reader
-	virtual bool Is_Client_Side() { return(false); }								// +0x2C 0x6F2E10  // NAME 5 thunk probable; was Unknown_2C: 1 hit of 25 names tried, chance 0.008 (AP2, run 2026-12-04); true in the states that wrap another (CLIENT_SIDE_PROCEDURAL's family)
-};
 
-// The default state co.cpp's constructor news (4 bytes, vtable 0xB006B8): type 0, no motion
-class UnknownB006B8Class : public PositionalStateClass	// NAME 1: neutral (D10), named by its vtable
-{
-public:
-	virtual int Get_Type() { return(0); }										// +0x04 0x6F2E30
-	virtual Matrix3D Get_Current_Transform(unsigned int time) { return(Matrix3D(true)); }		// +0x08 0x6F2E50  // NAME 5 thunk confirmed [time 2 builder]; was Unknown_08: the base's
-	virtual Vector3 Get_Current_Position(unsigned int time) { return(Vector3(0.0f, 0.0f, 0.0f)); }	// +0x0C 0x6F2EA0  // NAME 5 thunk confirmed [time 2 builder]; was Unknown_0C: the base's
-	virtual Vector3 Get_Current_Velocity(unsigned int time) { return(Vector3(0.0f, 0.0f, 0.0f)); }	// +0x10 0x6F2ED0  // NAME 5 thunk confirmed [time 2 builder]; was Unknown_10: the base's
-	virtual Vector3 Get_Current_Rotation_Rate(unsigned int time) { return(Vector3(0.0f, 0.0f, 0.0f)); }	// +0x14 0x6F2F00  // NAME 5 thunk confirmed [time 2 builder]; was Unknown_14: the base's
-};
 
-void Play_State_Animation(RenderObjClass *model, int state, float unknown);	// shiputils.cpp (cdecl; a float: ui_starbase.cpp's 0x634140 pushes 1.0f)  // NAME 1 [model, state, unknown]: co.cpp passes the model, 1 or 2, and 0
-void Set_Engine_Glow(RenderObjClass *model, bool on);	// (cdecl; co.cpp's 0x7008B0 passes the model and 0; the engine sounds 0x6FDBD0 push a bool's whole dword)  // NAME 1 [model, on]: what co.cpp passes
+
 class SubPartsPacket;
 class ClientClass;
 
@@ -152,6 +120,50 @@ public:
 	Matrix3D Unknown1C;									// +0x1C identity
 };
 
+#include "decalsys.h"	// after UnknownB02C90Class: co's object emits its inline slots first (0x6F2C50, 0x6F2C70, then Generate_Decal_Id 0x6F2C90)
+
+
+// An object's type (CREATE's, ClientObjectClass +0x94): every value the client's code tests it for. The names are the radar icons' (gutter_data.cpp) and the aux data roots' (the factory 0x6F6000).
+// PROVISIONAL place (D137): the server sends the type, so the client's enum was in a shared header.
+enum ObjectTypeEnum	// NAME 2 builder: what it lists
+{
+	OBJECT_TYPE_NPC = 0,	// NAME 2 builder: 'g_npc.tga'
+	OBJECT_TYPE_PC = 1,	// NAME 2 builder: 'g_pc.tga'
+	OBJECT_TYPE_CAPITAL = 2,	// NAME 2 builder: 'g_cap.tga'
+	OBJECT_TYPE_PLANET = 3,	// NAME 2 builder: 'g_planet.tga'
+	OBJECT_TYPE_ITEM = 4,	// NAME 2 builder: 'g_item.tga'
+	OBJECT_TYPE_UNKNOWN_5 = 5,	// NAME 1 neutral: the value 0x6F5AB0 tests
+	OBJECT_TYPE_UNKNOWN_6 = 6,	// NAME 1 neutral: the value 0x6F5AD0 tests
+	OBJECT_TYPE_UNKNOWN_7 = 7,	// NAME 1 neutral: the value 0x6F5AF0 tests
+	OBJECT_TYPE_LIGHT = 8,	// NAME 2 builder: LightAuxDataClass in 0x6F6000
+	OBJECT_TYPE_MISSILE = 9,	// NAME 2 builder: 'g_misile.tga'
+	OBJECT_TYPE_NEBULA = 10,	// NAME 2 builder: 'g_nebula.tga'
+	OBJECT_TYPE_GATE = 11,	// NAME 2 builder: 'g_gate.tga'
+	OBJECT_TYPE_STARBASE = 12,	// NAME 2 builder: 'g_sbase.tga'
+	OBJECT_TYPE_UNKNOWN_13 = 13,	// NAME 1 neutral: the value 0x6F5BB0 tests
+	OBJECT_TYPE_UNKNOWN_14 = 14,	// NAME 1 neutral: the value 0x6F5BD0 tests
+	OBJECT_TYPE_PLANET_UNIT = 15,	// NAME 2 builder: its test Is_Planet_Unit (0x6F5BF0)
+	OBJECT_TYPE_UNKNOWN_16 = 16,	// NAME 1 neutral: the value 0x6F5C20 tests
+	OBJECT_TYPE_UNKNOWN_17 = 17,	// NAME 1 neutral: the value 0x6F5C50 tests
+	OBJECT_TYPE_PLANET_ORE = 18,	// NAME 2 builder: its test Is_Planet_Ore (0x6F5C80)
+	OBJECT_TYPE_PLANET_MOBILE_UNIT = 19,	// NAME 2 builder: its test Is_Planet_Mobile_Unit (0x6F5CA0)
+	OBJECT_TYPE_PLANET_VEHICLE = 20,	// NAME 2 builder: its test Is_Planet_Vehicle (0x6F5CD0)
+	OBJECT_TYPE_UNKNOWN_21 = 21,	// NAME 1 neutral: the value 0x6F5D00 tests
+	OBJECT_TYPE_UNKNOWN_22 = 22,	// NAME 1 neutral: the value 0x6F5D30 tests
+	OBJECT_TYPE_PLANET_ROVER = 23,	// NAME 2 builder: its test Is_Planet_Rover (0x6F5D50)
+	OBJECT_TYPE_PLANET_STRUCTURE = 24,	// NAME 2 builder: its test Is_Planet_Structure (0x6F5D70); 'g_build.tga'
+	OBJECT_TYPE_HULK = 25,	// NAME 2 builder: HulkAuxDataClass in 0x6F6000, 'g_dead.tga'
+	OBJECT_TYPE_MINE = 27,	// NAME 2 builder: 'g_mine.tga'
+	OBJECT_TYPE_TURRET = 28,	// NAME 2 builder: attached, it turns its parent's bone toward SET_TARGET's target (Is_Turret); the Red Dragon raid's parts? (user's recollection: a base destroyed part by part, its turrets firing back; basset.ini BASE-1989..1994 'For use with cap ship in RD uber encounter')
+	OBJECT_TYPE_UNKNOWN_29 = 29,	// NAME 1 neutral: an attached part, the other value 0x6F5D90 tests; the Red Dragon raid's parts? (user's recollection: a base destroyed part by part, its turrets firing back; basset.ini BASE-1989..1994 'For use with cap ship in RD uber encounter')
+	OBJECT_TYPE_UNKNOWN_33 = 33,	// NAME 1 neutral: the value 0x70B3D0 tests
+	OBJECT_TYPE_RESOURCE = 34,	// NAME 2 builder: 'g_resrce.tga'
+	OBJECT_TYPE_DRONE = 35,	// NAME 2 builder: 'g_drone.tga'
+	OBJECT_TYPE_DECO = 37,	// NAME 2 builder: 'g_deco.tga'
+	OBJECT_TYPE_HARVESTABLE = 38,	// NAME 2 builder: HarvestableAuxDataClass in 0x6F6000, 'g_resrce.tga'
+	OBJECT_TYPE_MANUFACTURING_LAB = 39,	// NAME 2 builder: ManufacturingLabAuxData in 0x6F6000
+	OBJECT_TYPE_UNKNOWN_41 = 41	// NAME 1 neutral: the value 0x6F6000 tests; an invisible area such as a gravity well? (user's recollection; Net-7's data uses 41 for it; the client never places its model)
+};
 
 // The object's own vtable 0xB0070C (slots +0x04-+0x18 the base's: ClientClass's destructor calls +0x08 before
 // the delete, CREATE 4 calls +0x04 with the BaseAsset, CREATE_ATTACHMENT 74 calls +0x0C), the decal system's
@@ -186,7 +198,7 @@ public:
 	bool Unknown_6FFC80(std::string &text);				// 0x6FFC80 (co.cpp; 0x6FF7A0 when Owner, Name, Rank or Title changed)  // NAME 1 [text]: passed on to 0x6FF7A0
 	void Get_Display_Name(std::string &text);				// 0x6FF7A0 (co.cpp, not rebuilt)  // NAME 3 agree qwen+sonnet [text 1 neutral]; was Unknown_6FF7A0: neutral
 	RenderObjClass *Get_Render_Object();					// 0x6F3BC0 (co.cpp; cpacket.cpp's DECAL 16 releases the model it returns)  // NAME 5: thunk order probable, binary.md 5.11
-	bool Unknown_6F5DC0();								// 0x6F5DC0 (co.cpp; cpacket.cpp's SET_TARGET 25 tests it)
+	bool Is_Turret();								// 0x6F5DC0 (co.cpp; cpacket.cpp's SET_TARGET 25 tests it)  // NAME 5 thunk probable; was Unknown_6F5DC0: what type 28 does (OT's survey)
 	void Set_Decal_Name(std::string name) { DecalName = name; }	// 0x736140 (out of line in cpacket.cpp's object, after NAME_DECAL 178, its only caller)  // NAME 2: what it does
 	std::string Get_Decal_Name() { return(DecalName); }	// 0x5D1F60 (out of line in ui_pda_equip.cpp's object, after 0x5D1CA0, its only caller)  // NAME 2: Set_Decal_Name's pair
 	void Unknown_6FEF70(SubPartsPacket *packet);		// 0x6FEF70 (cpacket.cpp's SUBPARTS 180): the sub parts' legos on the +0xB4 object  // NAME 1 [packet]: the handler's packet
@@ -210,31 +222,31 @@ public:
 	bool Is_Targetable();	// NAME 5 thunk probable; was Unknown_6F5980
 	bool Is_Ship();	// NAME 5 thunk probable; was Unknown_6F5A10
 	bool Unknown_6F5A40();
-	bool Unknown_6F5A60();
+	bool Is_Planet();	// NAME 5 thunk probable; was Unknown_6F5A60: the name was picked from the type's icon or aux root, chance 0.0003
 	bool Is_Component();								// 0x6F5A80 type 4 or 35  // NAME 2 builder: cpacket.cpp's G_ASSERT text 'obj->Is_Component()' (0xB956F4)
 	bool Unknown_6F5AB0();
 	bool Unknown_6F5AD0();
 	bool Unknown_6F5AF0();
-	bool Unknown_6F5B10();
-	bool Unknown_6F5B30();
-	bool Unknown_6F5B50();
+	bool Is_Light();	// NAME 5 thunk probable; was Unknown_6F5B10: the name was picked from the type's icon or aux root, chance 0.0004
+	bool Is_Missile();	// NAME 5 thunk probable; was Unknown_6F5B30: the name was picked from the type's icon or aux root, chance 0.0002
+	bool Is_Nebula();	// NAME 5 thunk probable; was Unknown_6F5B50: the name was picked from the type's icon or aux root, chance 0.0003
 	bool Is_Stargate();	// NAME 3 agree qwen+sonnet; was Unknown_6F5B70
-	bool Unknown_6F5B90();
+	bool Is_Starbase();	// NAME 5 thunk probable; was Unknown_6F5B90: the name was picked from the type's icon or aux root, chance 0.0002
 	bool Unknown_6F5BB0();
 	bool Unknown_6F5BD0();
-	private: bool Is_In_Space(); public:	// NAME 5: thunk order probable, binary.md 5.11
+	bool Is_Planet_Unit();	// NAME 5 thunk probable; was Is_In_Space: private, the same hash bucket; the parent of the planet unit tests below (types 15..24), as the client's 'GameEditorPlanetUnitTypes'
 	bool Unknown_6F5C20();
 	bool Unknown_6F5C50();
-	bool Unknown_6F5C80();
-	bool Unknown_6F5CA0();
-	bool Unknown_6F5CD0();
+	bool Is_Planet_Ore();	// NAME 5 thunk probable; was Unknown_6F5C80: one of five hits in the tree of types 15..24, the words from 'Create_Planet_Rover', 'GameEditorPlanetUnitTypes'
+	bool Is_Planet_Mobile_Unit();	// NAME 5 thunk probable; was Unknown_6F5CA0: one of five hits in the tree of types 15..24, the words from 'Create_Planet_Rover', 'GameEditorPlanetUnitTypes'
+	bool Is_Planet_Vehicle();	// NAME 5 thunk probable; was Unknown_6F5CD0: one of five hits in the tree of types 15..24, the words from 'Create_Planet_Rover', 'GameEditorPlanetUnitTypes'
 	bool Unknown_6F5D00();
 	bool Unknown_6F5D30();
-	bool Unknown_6F5D50();
-	bool Unknown_6F5D70();
-	bool Unknown_6F5D90();
-	int Unknown_6F5DE0();
-	int Unknown_6F5E00();
+	bool Is_Planet_Rover();	// NAME 5 thunk probable; was Unknown_6F5D50: one of five hits in the tree of types 15..24, the words from 'Create_Planet_Rover', 'GameEditorPlanetUnitTypes'
+	bool Is_Planet_Structure();	// NAME 5 thunk probable; was Unknown_6F5D70: one of five hits in the tree of types 15..24, the words from 'Create_Planet_Rover', 'GameEditorPlanetUnitTypes'
+	bool Is_Attachment();	// NAME 5 thunk probable; was Unknown_6F5D90: MainViewClass leaves both types out of the scene (OT's survey)
+	bool Is_Decoration();	// NAME 5 thunk probable; was Unknown_6F5DE0: the name was picked from the type's icon or aux root, chance 0.001
+	bool Is_Manufacturing_Lab() const;	// NAME 5 thunk probable; was Unknown_6F5E00: the name was picked from the type's icon or aux root, chance 0.0004
 	bool Is_Harvestable();								// 0x6F5E20 (Type == 38)  // NAME 5 thunk probable; was Unknown_6F5E20: chance 0.004 (SL, run 2026-12-04); bool: the name hits only so, and the caller tests al
 	void Unknown_6FC950(bool value);					// 0x6FC950  // NAME 1 [value]: neutral
 	bool Unknown_6FC970();								// 0x6FC970
@@ -310,6 +322,59 @@ public:
 	Vector3 MaskedColor;									// +0x178 (0x700820)	// NAME 3 agree qwen+sonnet; was Unknown178
 	bool Unknown184;									// +0x184 (the constructor's 1; 0x7009A0's state)
 	char Unknown185[0x188 - 0x185];						// +0x185 (CREATE allocates 0x188 bytes)
+};
+
+// (below ClientObjectClass: co's object emits its inline slots 0x6F2CC0-0x6F2D20 before the two states' 0x6F2D40-0x6F2F00)
+// co.cpp's +0x98 object, the object's positional state (postate.cpp's states derive from it): vtable
+// 0xB00768, its slots +0x04-+0x14 pure (_purecall), +0x18-+0x2C inline (0x6F2D40-0x6F2E10, emitted with
+// co.cpp's default state); ADVANCED_POSITIONAL_UPDATE 62 asks a state's type (+0x04), whether it holds
+// a second state (+0x2C), that state (+0x28), and replaces it (+0x24)
+class PositionalStateClass							// NAME 5: emote_data.cpp's FAIL_IF text 0xBA1404 'PositionalStateClass::CLIENT_SIDE_PROCEDURAL'
+{
+public:
+	virtual ~PositionalStateClass() {}				// 0x6F2FB0 (scalar deleting), 0x6F2F90
+	// the states' types: the value each state class's Get_Type returns, and the cases 0-11 of emote_data.cpp's 0x7E7780
+	enum
+	{
+		UNKNOWN_0 = 0,	// NAME 1 neutral: the default state's, co.h's UnknownB006B8Class
+		CONSTANT,	// NAME 2 builder: its class
+		UNKNOWN_2,	// NAME 1 neutral: a case of 0x7E7780, no class returns it
+		SIMPLE,	// NAME 2 builder: its class
+		AVATAR,	// NAME 2 builder: its class
+		PLANET,	// NAME 2 builder: its class
+		UNKNOWN_6,	// NAME 1 neutral: a case of 0x7E7780, no class returns it
+		UNKNOWN_7,	// NAME 1 neutral: a case of 0x7E7780, no class returns it
+		SHIP,	// NAME 2 builder: its class
+		RELATIVE_STATE,	// NAME 2 builder: its class
+		UNKNOWN_10,	// NAME 1 neutral: a case of 0x7E7780, no class returns it
+		COMPONENT,	// NAME 2 builder: its class
+		CLIENT_SIDE_LINEAR,	// NAME 2 builder: its class
+		CLIENT_SIDE_HERMITE,	// NAME 2 builder: its class
+		CLIENT_SIDE_PROCEDURAL,	// NAME 5 assert: CLIENT_SIDE_PROCEDURAL = 14 is ClientSideProceduralPositionalStateClass's; the FAIL_IF text 0xBA1404 against the client's cmp eax, 0xE
+		BONE	// NAME 2 builder: its class
+	};
+	virtual int Get_Type() = 0;	// +0x04 the state's type  // NAME 5 assert: emote_data.cpp's FAIL_IF text 0xBA1404
+	virtual Matrix3D Get_Current_Transform(unsigned int time) = 0;	// NAME 5 thunk confirmed [time 2 builder]; was Unknown_08: the family (AP2, run 2026-12-04): Get_Current_Transform, Get_Current_Velocity and Get_Current_Rotation_Rate hit at ConstantPositionalStateClass's and ShipPositionalStateClass's slots, Get_Current_Position at the ship's, Predict_Position at two slots, Predict_Transform at one, each only with `unsigned int` (46 to 67 names tried per slot, 6 forms: a name at two slots by chance ~2e-4, the six together < 1e-9)
+	virtual Vector3 Get_Current_Position(unsigned int time) = 0;	// NAME 5 thunk confirmed [time 2 builder]; was Unknown_0C: Get_Current_Transform's note
+	virtual Vector3 Get_Current_Velocity(unsigned int time) = 0;	// +0x10 0x6F5050 passes the client's +0x10BC  // NAME 5 thunk confirmed [time 2 builder]; was Unknown_10: Get_Current_Transform's note
+	virtual Vector3 Get_Current_Rotation_Rate(unsigned int time) = 0;	// +0x14 0x6F3ED0 passes the client's +0x10BC  // NAME 5 thunk confirmed [time 2 builder]; was Unknown_14: Get_Current_Transform's note
+	virtual Vector3 Get_Current_Desired_Rotation(unsigned int time) { return(Vector3(0.0f, 0.0f, 0.0f)); }	// +0x18 0x6F2D40  // NAME 5 thunk probable [time 2 builder]; was Unknown_18: hits its slot (13 names x 2 forms, chance 0.005; AP2, run 2026-12-04), after the nodes' Get_Desired_Rotation, which the extrapolating state returns; unsigned as its family
+	virtual Vector3 Predict_Position(unsigned int time) { return(Get_Current_Position(time)); }		// +0x1C 0x6F2D70  // NAME 5 thunk confirmed [time 2 builder]; was Unknown_1C: Get_Current_Transform's note
+	virtual Matrix3D Predict_Transform(unsigned int time) { return(Get_Current_Transform(time)); }		// +0x20 0x6F2DA0  // NAME 5 thunk confirmed [time 2 builder]; was Unknown_20: Get_Current_Transform's note
+	virtual void Set_Old_State(PositionalStateClass *state) {}							// +0x24 0x6F2DD0  // NAME 5 thunk probable [state 2 builder]; was Unknown_24: 1 hit of 28 names tried, chance 0.0034 (AP2, run 2026-12-04); cpacket.cpp hands a wrapping state the new ship state
+	virtual PositionalStateClass *Get_Old_State() { return(0); }						// +0x28 0x6F2DF0  // NAME 5 thunk confirmed; was Unknown_28: hits at the three wrapping states' 0x7182A0, 0x718650 and 0x718E60 (3 of 4 slots; 67 names x 2 forms: chance < 1e-8; AP2, run 2026-12-04); Set_Old_State's reader
+	virtual bool Is_Client_Side() { return(false); }								// +0x2C 0x6F2E10  // NAME 5 thunk probable; was Unknown_2C: 1 hit of 25 names tried, chance 0.008 (AP2, run 2026-12-04); true in the states that wrap another (CLIENT_SIDE_PROCEDURAL's family)
+};
+
+// The default state co.cpp's constructor news (4 bytes, vtable 0xB006B8): type 0, no motion
+class UnknownB006B8Class : public PositionalStateClass	// NAME 1: neutral (D10), named by its vtable
+{
+public:
+	virtual int Get_Type() { return(UNKNOWN_0); }										// +0x04 0x6F2E30  // NAME 5 assert: the base's
+	virtual Matrix3D Get_Current_Transform(unsigned int time) { return(Matrix3D(true)); }		// +0x08 0x6F2E50  // NAME 5 thunk confirmed [time 2 builder]; was Unknown_08: the base's
+	virtual Vector3 Get_Current_Position(unsigned int time) { return(Vector3(0.0f, 0.0f, 0.0f)); }	// +0x0C 0x6F2EA0  // NAME 5 thunk confirmed [time 2 builder]; was Unknown_0C: the base's
+	virtual Vector3 Get_Current_Velocity(unsigned int time) { return(Vector3(0.0f, 0.0f, 0.0f)); }	// +0x10 0x6F2ED0  // NAME 5 thunk confirmed [time 2 builder]; was Unknown_10: the base's
+	virtual Vector3 Get_Current_Rotation_Rate(unsigned int time) { return(Vector3(0.0f, 0.0f, 0.0f)); }	// +0x14 0x6F2F00  // NAME 5 thunk confirmed [time 2 builder]; was Unknown_14: the base's
 };
 
 #endif //__CO_H

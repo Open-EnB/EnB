@@ -4,7 +4,7 @@
 #include "g_assert.h"
 
 
-SplitStringClass::SplitStringClass(const char *text, float width, int cursor) :
+SplitStringClass::SplitStringClass(const char *text, float width, unsigned int cursor) :
 	MaxLineWidth(0),
 	CursorLine(0),
 	CursorColumn(0),
@@ -14,19 +14,19 @@ SplitStringClass::SplitStringClass(const char *text, float width, int cursor) :
 	TrimLines(true)
 {
 	if (text) {
-		Split(text, width, cursor);
+		Split_String(text, width, cursor);
 	}
 }
 
 
 SplitStringClass::~SplitStringClass()
 {
-	Split(NULL, 0, 0);
+	Split_String(NULL, 0, 0);
 }
 
 
 // NOT EXACT 0x4F9D90: inline-budget (residue 104, was 201): the head has the client's registers (buf esi, this ebx: skip declared after the cursor test) and frame 0x40 (the block round the add-line code); left: the client zeroes skip between the cursor compare and its jne, stores the too-wide branch's first strlen(buf) in a slot (a named length flips out back into a register here), builds the fill count with lea, keeps last in memory and at the pad site inlines the constructor's _Tidy and calls assign(const char *, n); attempts.py show 0x4F9D90
-bool SplitStringClass::Split(const char *text, float width, int cursor)
+bool SplitStringClass::Split_String(const char *text, float width, unsigned int cursor)
 {
 	Lines.clear();
 	MaxLineWidth = 0;
@@ -53,7 +53,7 @@ bool SplitStringClass::Split(const char *text, float width, int cursor)
 		}
 		int skip = 0;	// NAME 2 builder: the characters of the line break to skip
 
-		float char_width = Get_Char_Width(*in);
+		float char_width = Char_Width(*in);	// NAME 2 builder
 		if (width > 0.0f && char_width + line_width > width) {
 
 			// back to the last space
@@ -61,7 +61,7 @@ bool SplitStringClass::Split(const char *text, float width, int cursor)
 				if (*out == ' ') {
 					out[1] = 0;
 					in++;
-					line_width = Get_Text_Width(buf);
+					line_width = String_Width(buf);
 					goto add_line;
 				}
 			}
@@ -274,7 +274,7 @@ const char *SplitStringClass::Get(unsigned int index)
 
 
 
-float SplitStringClass::Get_Text_Width(const char *buff)
+float SplitStringClass::String_Width(const char *buff)
 {
 	FAIL_IF(!buff) {
 		return 0.0f;
@@ -283,7 +283,7 @@ float SplitStringClass::Get_Text_Width(const char *buff)
 }
 
 
-float SplitStringClass::Get_Char_Width(char c)
+float SplitStringClass::Char_Width(char c)
 {
 	return c ? 1.0f : 0.0f;
 }
@@ -293,9 +293,9 @@ float SplitStringClass::Get_Char_Width(char c)
 **	Reconstruction notes
 **
 **	client.exe 0x4F9BF0-0x4FA8DF: the constructor 0x4F9BF0 (with its deleting destructor 0x4F9C90),
-**	the destructor 0x4F9CC0, Split 0x4F9D90, Count 0x4FA710, Get 0x4FA740, the two width virtuals
+**	the destructor 0x4F9CC0, Split_String 0x4F9D90, Count 0x4FA710, Get 0x4FA740, the two width virtuals
 **	0x4FA790 (FAIL_IF line 279, '!buff') / 0x4FA800, std::string::find_last_not_of 0x4FA830 (the
 **	instance this object emits) and the static initialiser 0x4FA8C0 that ends the object. The
-**	font-measured subclass after it (0x4FA8F0) is an object of its own (unknown_font_split_string.cpp).
-**	The pooled "" Split pads lines with is 0xBDA908.
+**	font-measured subclass after it (0x4FA8F0) is an object of its own (split_string_font.cpp).
+**	The pooled "" Split_String pads lines with is 0xBDA908.
 */

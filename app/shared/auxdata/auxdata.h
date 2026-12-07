@@ -35,14 +35,14 @@ class DeltaChangeTableClass;
 class AuxDataClass : public DeltaContainer
 {
 public:
-	AuxDataClass(int unknown, const char *name);		// 0x4A3BD0  // NAME 5 thunk A [unknown 1, name 2]
+	AuxDataClass(int game_id, const char *name);		// 0x4A3BD0  // NAME 5 thunk A [game_id 2, name 2]
 	virtual ~AuxDataClass() {}							// +0x04 0x4A3D30 (deleting 0x4A3D00): inline, as every root's destructor has it (0x6FBA30 ...); only the deleting destructor and unwind funclets call the copy  // NAME 5 thunk A
 
 	// 0x4A3D50: an update of what changed since the last (UpdateCollectorClass, encode.cpp), in the
 	// record form or the tree form, whichever is smaller; 0 when there is nothing to send
 	LinearBuffer *Encode(PolicyClass *policy, DeltaChangeTableClass *changes);  // NAME 2 builder [policy 2, changes 2]: describes what it does
 
-	int Unknown9C;					// +0x9C the constructor's int (the factory's second argument)  // NAME 1 neutral: its use is not known
+	int GameID;						// +0x9C the object's id (ClientObjectClass's constructor passes its id to the factory 0x6F6000, which passes it on)  // NAME 2: what it holds
 };
 
 // vtable 0xAEAC40, size 0xAC: a root that sends its fields (the Player root 0x752510 derives from

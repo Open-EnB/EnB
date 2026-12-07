@@ -379,8 +379,8 @@ void StarbaseLightInterface::Unknown_646940()
 // 0x646A00
 void StarbaseLightInterface::Read_Lights()
 {
-	TheStarbaseLightsManager->Unknown_764530();
-	Lights.size();		// dead read: spends the inline budget so the temporary's _Destroy is called out of line (0x644410) as the client's
+	StarbaseLightsManagerClass::Get_Instance()->Unknown_764530();
+
 	Lights = Starbase->Unknown_640DF0();
 	LightCount = Lights.size();
 	int i;
@@ -391,12 +391,12 @@ void StarbaseLightInterface::Read_Lights()
 		Intensity[i] = light->Get_Intensity();
 		light->Get_Far_Attenuation_Range(Atten[i].X, Atten[i].Y);
 	}
-	Fill = TheStarbaseLightsManager->Unknown_764EA0(UnknownE4, UnknownE8, RoomIndex);
-	AmbientColor = TheStarbaseLightsManager->Get_Ambient_Color(UnknownE4, UnknownE8, RoomIndex);
+	Fill = StarbaseLightsManagerClass::Get_Instance()->Unknown_764EA0(UnknownE4, UnknownE8, RoomIndex);
+	AmbientColor = StarbaseLightsManagerClass::Get_Instance()->Get_Ambient_Color(UnknownE4, UnknownE8, RoomIndex);
 	for (i = 0; i < LightCount; i++) {
-		Position[i] = TheStarbaseLightsManager->Unknown_764AB0(UnknownE4, UnknownE8, RoomIndex, i);
+		Position[i] = StarbaseLightsManagerClass::Get_Instance()->Unknown_764AB0(UnknownE4, UnknownE8, RoomIndex, i);
 	}
-	AmbientPosition = TheStarbaseLightsManager->Unknown_764AB0(UnknownE4, UnknownE8, RoomIndex, 1000);
+	AmbientPosition = StarbaseLightsManagerClass::Get_Instance()->Unknown_764AB0(UnknownE4, UnknownE8, RoomIndex, 1000);
 }
 
 // 0x646E00
@@ -404,15 +404,15 @@ void StarbaseLightInterface::Unknown_646E00()
 {
 	int i = 0;
 	for (std::vector<LightClass *>::iterator it = Lights.begin(); it != Lights.end(); it++, i++) {
-		TheStarbaseLightsManager->Unknown_764880(UnknownE4, UnknownE8, RoomIndex, i, *it);
+		StarbaseLightsManagerClass::Get_Instance()->Unknown_764880(UnknownE4, UnknownE8, RoomIndex, i, *it);
 	}
-	TheStarbaseLightsManager->Unknown_764F60(UnknownE4, UnknownE8, RoomIndex, Fill);
-	TheStarbaseLightsManager->Set_Ambient_Color(UnknownE4, UnknownE8, RoomIndex, AmbientColor);
+	StarbaseLightsManagerClass::Get_Instance()->Unknown_764F60(UnknownE4, UnknownE8, RoomIndex, Fill);
+	StarbaseLightsManagerClass::Get_Instance()->Set_Ambient_Color(UnknownE4, UnknownE8, RoomIndex, AmbientColor);
 	for (i = 0; i < LightCount; i++) {
-		TheStarbaseLightsManager->Set_Light_Offset(UnknownE4, UnknownE8, RoomIndex, i, Position[i]);
+		StarbaseLightsManagerClass::Get_Instance()->Set_Light_Offset(UnknownE4, UnknownE8, RoomIndex, i, Position[i]);
 	}
-	TheStarbaseLightsManager->Set_Light_Offset(UnknownE4, UnknownE8, RoomIndex, 1000, AmbientPosition);
-	TheStarbaseLightsManager->Save_Lights();
+	StarbaseLightsManagerClass::Get_Instance()->Set_Light_Offset(UnknownE4, UnknownE8, RoomIndex, 1000, AmbientPosition);
+	StarbaseLightsManagerClass::Get_Instance()->Save_Lights();
 }
 
 // 0x646F70
@@ -588,18 +588,18 @@ void StarbaseLightInterface::Unknown_647F30(Vector3 point)
 void StarbaseLightInterface::Unknown_648190()
 {
 	for (int i = 0; i < LightCount; i++) {
-		Position[i] = TheStarbaseLightsManager->Unknown_764AB0(UnknownE4, UnknownE8, RoomIndex, i);
+		Position[i] = StarbaseLightsManagerClass::Get_Instance()->Unknown_764AB0(UnknownE4, UnknownE8, RoomIndex, i);
 	}
-	AmbientPosition = TheStarbaseLightsManager->Unknown_764AB0(UnknownE4, UnknownE8, RoomIndex, 1000);
+	AmbientPosition = StarbaseLightsManagerClass::Get_Instance()->Unknown_764AB0(UnknownE4, UnknownE8, RoomIndex, 1000);
 }
 
 // 0x648270
 void StarbaseLightInterface::Unknown_648270()
 {
 	for (int i = 0; i < LightCount; i++) {
-		TheStarbaseLightsManager->Set_Light_Offset(UnknownE4, UnknownE8, RoomIndex, i, Position[i]);
+		StarbaseLightsManagerClass::Get_Instance()->Set_Light_Offset(UnknownE4, UnknownE8, RoomIndex, i, Position[i]);
 	}
-	TheStarbaseLightsManager->Set_Light_Offset(UnknownE4, UnknownE8, RoomIndex, 1000, AmbientPosition);
+	StarbaseLightsManagerClass::Get_Instance()->Set_Light_Offset(UnknownE4, UnknownE8, RoomIndex, 1000, AmbientPosition);
 }
 
 

@@ -24,7 +24,7 @@
 #include "..\shared\g_assert.h"
 #include "..\shared\auxdata\auxdata.h"
 #include "..\shared\auxdata\delta_template.h"
-#include "aux_group_ship.h"	// the group family first (0x7BDE30 / 0x7BDEA0 number its types first)
+#include "..\shared\auxdata\aux_group_ship.h"	// the group family first (0x7BDE30 / 0x7BDEA0 number its types first)
 // starmap_pip.cpp's window (what the PDA's 0x7C8DB0 returns): starmap_pip.h's StarmapPIPClass
 #include "..\shared\auth_product.h"
 
@@ -258,7 +258,7 @@ void RadarSystemClass::Unknown_7BCA70(GutterRadarClass *gutter, StarmapPIPClass 
 				} else text += "No Name";
 			} else text += "No Render Object";
 
-			Client->Unknown_74D990(0x17, (char *)text.c_str(), 0);
+			Client->Unknown_74D990(CHAT_TYPE_DEBUG, (char *)text.c_str(), 0);
 		}
 	}
 }

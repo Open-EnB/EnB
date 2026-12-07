@@ -71,13 +71,13 @@ public:
 	int UnknownA4;										// +0xA4
 };
 
-// What tsk_game.cpp calls in files that aren't rebuilt (declared here only)
-class INIClass;
+// (tsk_game.cpp's callees: unknown_log.h, udpconn.h, ui_registration.h, network_ini.h)
+
 class RenderObjClass;
-class NetworkINIClass;								// Get_Network_INI 0x821B40 (connect.cpp; network_ini.h)
-int Unknown_Log(const char *tag, const char *format, ...);	// NAME 1 [Unknown_Log]: 0x7E5F90, the 'HANDOFF:INF' / 'LOGIN:INF' log
-int Unknown_82E1D0();									// NAME 1 [Unknown_82E1D0]: udpconn.cpp
-bool Unknown_5FADE0();									// NAME 1 [Unknown_5FADE0]: ui_registration.cpp
+
+
+
+
 
 // The store's browsers (0x7C97B0 adds them in this order, under these DX8WebBrowser names; 8 is "none"). Trap: without a declaration here ui_radio_main.cpp loses 0x5E9410 (this header's declaration count; verify's path only)
 enum BrowserType {										// NAME 1 [BrowserType and its values]: after the browsers' names in 0x7C97B0

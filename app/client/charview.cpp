@@ -800,6 +800,34 @@ void CharacterViewClass::Unknown_67AED0(int type, bool first)
 }
 
 
+// 0x67AF70
+void CharacterViewClass::Unknown_67AF70(float time)
+{
+	for (int i = 0; i < 5; i++) {
+		CharacterViewUnknown1D4Struct &anim = Animations[i];
+		if (anim.Anim && anim.Mode == 0 && anim.Frame >= 0.0f) {
+			float rate = anim.Anim->Get_Frame_Rate();
+			float last = (float)(anim.Anim->Get_Num_Frames() - 1);
+			if (anim.Frame < last) {
+				if (anim.Frame != 0.0f) {
+					anim.Frame = rate * time + anim.Frame;
+				} else {
+					anim.Frame = 1.0f;
+				}
+				if (anim.Frame >= last) {
+					anim.Frame = last;
+					anim.Unknown0C = true;
+				}
+			}
+			if (anim.Reverse) {
+				ViewRObjs[i]->Set_Animation(anim.Anim, last - anim.Frame, RenderObjClass::ANIM_MODE_MANUAL);
+			} else {
+				ViewRObjs[i]->Set_Animation(anim.Anim, anim.Frame, RenderObjClass::ANIM_MODE_MANUAL);
+			}
+		}
+	}
+}
+
 // 0x67B090
 void CharacterViewClass::Unknown_67B090()
 {
@@ -886,6 +914,217 @@ bool CharacterViewClass::Unknown_67B2B0()
 
 
 
+
+// 0x67B320
+void CharacterViewClass::Unknown_67B320()
+{
+	for (int i = 0; i < 2; i++) {
+		if (PlatformAvatars[i]) {
+			if (ViewRObjs[4]) {
+				ViewRObjs[4]->Remove_Sub_Object(PlatformAvatars[i]);
+			}
+			PlatformAvatars[i]->Unknown_788EF0();
+			PlatformAvatars[i]->Release_Ref();
+			PlatformAvatars[i] = NULL;
+		}
+	}
+}
+
+// 0x67B390
+void CharacterViewClass::Unknown_67B390(int race, int profession)
+{
+	const char *bones[2] = { "male", "female" };
+	if (ViewRObjs[4]) {
+		int i;
+		for (i = 0; i < 2; i++) {
+			if (PlatformAvatars[i]) {
+				if (ViewRObjs[4]) {
+					ViewRObjs[4]->Remove_Sub_Object(PlatformAvatars[i]);
+				}
+				PlatformAvatars[i]->Unknown_788EF0();
+				PlatformAvatars[i]->Release_Ref();
+				PlatformAvatars[i] = NULL;
+			}
+		}
+		for (i = 0; i < 2; i++) {
+			PlatformAvatars[i] = AvatarCache[race][profession][i];
+			PlatformAvatars[i]->Add_Ref();
+			if (PlatformAvatars[i]) {
+				ViewRObjs[4]->Add_Sub_Object_To_Bone(PlatformAvatars[i], bones[i]);
+				PlatformAvatars[i]->Unknown_77E3D0(1);
+				PlatformAvatars[i]->Unknown_7896B0(4);
+				PlatformAvatars[i]->Set_Head_Mode(false);
+				PlatformAvatars[i]->Unknown232 = true;
+			}
+		}
+	}
+}
+
+
+// 0x67B4F0
+void CharacterViewClass::Unknown_67B4F0(bool on)
+{
+	if (ViewRObjs[4]) {
+		RefCountPtr<RenderObjClass> platform = Create_Get(ViewRObjs[4]->Get_Sub_Object_By_Name("platform"));
+		if (platform.Peek() != NULL) {
+			platform->Set_Hidden(!on);
+		}
+	}
+}
+
+// 0x67B5C0 (no caller in the client: the frame's platform turn as a member of its own, ViewRObjs[4] tested)
+void CharacterViewClass::Unknown_67B5C0()
+{
+	if (ViewRObjs[4]) {
+		Matrix3D platform(true);
+		int bone = ViewRObjs[4]->Get_Bone_Index("platform");
+		platform.Rotate_Z(PlatformAngle);
+		ViewRObjs[4]->Capture_Bone(bone);
+		ViewRObjs[4]->Control_Bone(bone, platform, false);
+	}
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 // 0x67B750
 void CharacterViewClass::Unknown_67B750()
 {
@@ -897,7 +1136,6 @@ void CharacterViewClass::Unknown_67B750()
 		}
 	}
 }
-
 
 // 0x67B7A0
 void CharacterViewClass::Unknown_67B7A0(int set)
@@ -983,244 +1221,6 @@ void CharacterViewClass::Unknown_67BBE0()
 		PlatformLights[1]->Add(Unknown084);
 	}
 }
-
-// 0x67AF70
-void CharacterViewClass::Unknown_67AF70(float time)
-{
-	for (int i = 0; i < 5; i++) {
-		CharacterViewUnknown1D4Struct &anim = Animations[i];
-		if (anim.Anim && anim.Mode == 0 && anim.Frame >= 0.0f) {
-			float rate = anim.Anim->Get_Frame_Rate();
-			float last = (float)(anim.Anim->Get_Num_Frames() - 1);
-			if (anim.Frame < last) {
-				if (anim.Frame != 0.0f) {
-					anim.Frame = rate * time + anim.Frame;
-				} else {
-					anim.Frame = 1.0f;
-				}
-				if (anim.Frame >= last) {
-					anim.Frame = last;
-					anim.Unknown0C = true;
-				}
-			}
-			if (anim.Reverse) {
-				ViewRObjs[i]->Set_Animation(anim.Anim, last - anim.Frame, RenderObjClass::ANIM_MODE_MANUAL);
-			} else {
-				ViewRObjs[i]->Set_Animation(anim.Anim, anim.Frame, RenderObjClass::ANIM_MODE_MANUAL);
-			}
-		}
-	}
-}
-
-// 0x67B320
-void CharacterViewClass::Unknown_67B320()
-{
-	for (int i = 0; i < 2; i++) {
-		if (PlatformAvatars[i]) {
-			if (ViewRObjs[4]) {
-				ViewRObjs[4]->Remove_Sub_Object(PlatformAvatars[i]);
-			}
-			PlatformAvatars[i]->Unknown_788EF0();
-			PlatformAvatars[i]->Release_Ref();
-			PlatformAvatars[i] = NULL;
-		}
-	}
-}
-
-// 0x67B390
-void CharacterViewClass::Unknown_67B390(int race, int profession)
-{
-	const char *bones[2] = { "male", "female" };
-	if (ViewRObjs[4]) {
-		int i;
-		for (i = 0; i < 2; i++) {
-			if (PlatformAvatars[i]) {
-				if (ViewRObjs[4]) {
-					ViewRObjs[4]->Remove_Sub_Object(PlatformAvatars[i]);
-				}
-				PlatformAvatars[i]->Unknown_788EF0();
-				PlatformAvatars[i]->Release_Ref();
-				PlatformAvatars[i] = NULL;
-			}
-		}
-		for (i = 0; i < 2; i++) {
-			PlatformAvatars[i] = AvatarCache[race][profession][i];
-			PlatformAvatars[i]->Add_Ref();
-			if (PlatformAvatars[i]) {
-				ViewRObjs[4]->Add_Sub_Object_To_Bone(PlatformAvatars[i], bones[i]);
-				PlatformAvatars[i]->Unknown_77E3D0(1);
-				PlatformAvatars[i]->Unknown_7896B0(4);
-				PlatformAvatars[i]->Set_Head_Mode(false);
-				PlatformAvatars[i]->Unknown232 = true;
-			}
-		}
-	}
-}
-
-
-// 0x67B4F0
-void CharacterViewClass::Unknown_67B4F0(bool on)
-{
-	if (ViewRObjs[4]) {
-		RefCountPtr<RenderObjClass> platform = Create_Get(ViewRObjs[4]->Get_Sub_Object_By_Name("platform"));
-		if (platform.Peek() != NULL) {
-			platform->Set_Hidden(!on);
-		}
-	}
-}
-
-// 0x67B5C0 (no caller in the client: the frame's platform turn as a member of its own, ViewRObjs[4] tested)
-void CharacterViewClass::Unknown_67B5C0()
-{
-	if (ViewRObjs[4]) {
-		Matrix3D platform(true);
-		int bone = ViewRObjs[4]->Get_Bone_Index("platform");
-		platform.Rotate_Z(PlatformAngle);
-		ViewRObjs[4]->Capture_Bone(bone);
-		ViewRObjs[4]->Control_Bone(bone, platform, false);
-	}
-}
-
-// 0x67C440
-void CharacterViewClass::Unknown_67C440(int index, bool now)
-{
-	TargetGlowColor = Glow_Colors[index];
-	if (now) {
-		Unknown4C8 = Glow_Colors[index];
-	}
-}
-
-// 0x67C4C0 (no caller in the client: 0x67C440 with the colour given)
-void CharacterViewClass::Unknown_67C4C0(const Vector3 &color, bool now)
-{
-	TargetGlowColor = color;
-	if (now) {
-		Unknown4C8 = color;
-	}
-}
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 // 0x67BEB0
 void CharacterViewClass::Unknown_67BEB0()
@@ -1312,6 +1312,45 @@ void CharacterViewClass::Unknown_67C380(const Vector3 *in, int index)
 	Unknown4B0[index] = *in;
 }
 
+// 0x67C440
+void CharacterViewClass::Unknown_67C440(int index, bool now)
+{
+	TargetGlowColor = Glow_Colors[index];
+	if (now) {
+		Unknown4C8 = Glow_Colors[index];
+	}
+}
+
+// 0x67C4C0 (no caller in the client: 0x67C440 with the colour given)
+void CharacterViewClass::Unknown_67C4C0(const Vector3 &color, bool now)
+{
+	TargetGlowColor = color;
+	if (now) {
+		Unknown4C8 = color;
+	}
+}
+
+// 0x67C530
+void CharacterViewClass::Unknown_67C530()
+{
+	if (ViewRObjs[3]) {
+		Unknown4C8 = TargetGlowColor * 0.05f + Unknown4C8 * 0.95f;
+		RefCountPtr<RenderObjClass> box = Create_Get(ViewRObjs[3]->Get_Sub_Object_By_Name("box02"));
+		if (box.Peek() != NULL) {
+			RefCountPtr<MaterialInfoClass> info = Create_Get(box->Get_Material_Info());
+			if (info.Peek() != NULL && info->Peek_Vertex_Material(0) != NULL) {
+				info->Peek_Vertex_Material(0)->Set_Emissive(Unknown4C8);
+			}
+			if (ViewRObjs[4] && PlatformLights[1]) {
+				Vector3 color;	// NAME 2 builder: the platform light's diffuse colour, the glow lifted toward 0.5
+				color.X = (Unknown4C8.X < 0.5f) ? (Unknown4C8.X + 0.5f) * 0.5f : Unknown4C8.X;
+				color.Y = (Unknown4C8.Y < 0.5f) ? (Unknown4C8.Y + 0.5f) * 0.5f : Unknown4C8.Y;
+				color.Z = (Unknown4C8.Z < 0.5f) ? (Unknown4C8.Z + 0.5f) * 0.5f : Unknown4C8.Z; PlatformLights[1]->Set_Diffuse(color);
+			}
+		}
+	}
+}
+
 // 0x67C7B0
 void CharacterViewClass::Stop_Speech()
 {
@@ -1368,26 +1407,26 @@ void CharacterViewClass::Unknown_67CD40()
 }
 
 
-// 0x67C530
-void CharacterViewClass::Unknown_67C530()
-{
-	if (ViewRObjs[3]) {
-		Unknown4C8 = TargetGlowColor * 0.05f + Unknown4C8 * 0.95f;
-		RefCountPtr<RenderObjClass> box = Create_Get(ViewRObjs[3]->Get_Sub_Object_By_Name("box02"));
-		if (box.Peek() != NULL) {
-			RefCountPtr<MaterialInfoClass> info = Create_Get(box->Get_Material_Info());
-			if (info.Peek() != NULL && info->Peek_Vertex_Material(0) != NULL) {
-				info->Peek_Vertex_Material(0)->Set_Emissive(Unknown4C8);
-			}
-			if (ViewRObjs[4] && PlatformLights[1]) {
-				Vector3 color;	// NAME 2 builder: the platform light's diffuse colour, the glow lifted toward 0.5
-				color.X = (Unknown4C8.X < 0.5f) ? (Unknown4C8.X + 0.5f) * 0.5f : Unknown4C8.X;
-				color.Y = (Unknown4C8.Y < 0.5f) ? (Unknown4C8.Y + 0.5f) * 0.5f : Unknown4C8.Y;
-				color.Z = (Unknown4C8.Z < 0.5f) ? (Unknown4C8.Z + 0.5f) * 0.5f : Unknown4C8.Z; PlatformLights[1]->Set_Diffuse(color);
-			}
-		}
-	}
-}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 

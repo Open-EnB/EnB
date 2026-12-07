@@ -14,9 +14,9 @@ class ObjectWatchClass : public UnknownAF0DD0Class	// NAME 3 agree qwen+sonnet; 
 {
 public:
 	ObjectWatchClass() : Object(NULL) {}	// NAME 2 builder: its class's name
-	virtual void Unknown_04(int arg) { Unknown_Watch_0C(); Unknown_08(NULL); }	// +0x04 0x57DC20 (the object's node goes)  // NAME 1 neutral [arg 1 neutral]: eff_o.h's
 	virtual void Unknown_08(ClientObjectClass *object) { Object = object; Unknown_73FDB0(&Node, object); }	// +0x08 0x57DBF0  // NAME 1 neutral [object 2 builder]: what it holds
 	virtual void Unknown_Watch_0C() = 0;						// +0x0C  // NAME 1 neutral: the subclass's notice that the object goes
+	virtual void Unknown_04(int arg) { Unknown_Watch_0C(); Unknown_08(NULL); }	// +0x04 0x57DC20 (the object's node goes)  // NAME 1 neutral [arg 1 neutral]: eff_o.h's
 	operator ClientObjectClass * () { return(Object); }	// (the asserts' 'CurrentHarvestable == 0' / '!= 0' read +0x04)  // NAME 2 builder: the watched object
 	void operator = (ClientObjectClass *object) { Unknown_08(object); }	// (a virtual call to slot +0x08 where the member is set)  // NAME 2 builder [object 2 builder]: sets the watched object
 

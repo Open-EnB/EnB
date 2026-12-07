@@ -3,7 +3,7 @@
 // end of the file.
 #include <windows.h>
 #include "eff_o.h"							// before client.h, which declares EffectObjectClass only as far as the lists need it
-#include "sclient.h"
+#include "scriptedmovie.h"
 #include "mclient.h"
 #include "argv.h"
 #include "nstrdup.h"
@@ -191,7 +191,7 @@ int MovieClientClass::Do_Frame(bool focused)
 	if (!focused) {
 		return(0);
 	}
-	TheSoundManager->Unknown_75B320();
+	SoundManagerClass::Get_Instance()->Unknown_75B320();
 	if (!View->Unknown172) {
 		View->Process();
 		return(0);

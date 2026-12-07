@@ -7,7 +7,7 @@
 // fontmanager.h (with fontdatabase.h; its 0xBE67B8 is tsk_game.h's since P-H12-3)
 #include "..\shared\auth_product.h"
 #include "fontmanager.h"
-#include "..\shared\unknown_font_split_string.h"
+#include "..\shared\split_string_font.h"
 
 #include "gadget.h"
 #include "local_interface_sort.h"
@@ -310,7 +310,7 @@ void ToolTipClass::Show_Window()
 		return;
 	}
 	const RefCountPtr<Font32Bit> &font = Lines[0]->Font; // NAME 3 agree qwen+sonnet: alias of the first line's font for the splitter
-	FontSplitStringClass split(font);
+	SplitStringFontClass split(font);	// NAME 2 builder
 	int width = 100;
 	GadgetClass *gadget; // NAME 3 agree qwen+sonnet: selected current gadget, read in the chosen branch
 	const char *text;
@@ -324,7 +324,7 @@ void ToolTipClass::Show_Window()
 	int lines = MAX_LINES;
 	int tries;
 	for (tries = 0; tries < MAX_LINES;) {
-		split.Split(text, (float)width, 0);
+		split.Split_String(text, (float)width, 0);
 		lines = split.Count();
 		tries++;
 		if (lines <= tries || split.Get_New_Lines() + 1 >= lines) {

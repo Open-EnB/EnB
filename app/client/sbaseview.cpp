@@ -1,6 +1,6 @@
 #include "..\shared\auxdata\permstr.h"	// Earth & Beyond client (reconstruction)
-#include "aux_manu.h"		// first: the manufacturing lab's and the buff's trees, numbered at start-up (0x6A2C30, 0x6A2CB0, 0x6A2D20)
-#include "aux_roots_buff.h"
+#include "..\shared\auxdata\aux_manu.h"		// first: the manufacturing lab's and the buff's trees, numbered at start-up (0x6A2C30, 0x6A2CB0, 0x6A2D20)
+#include "..\shared\auxdata\aux_roots_buff.h"
 #include "fastallocator.h"	// the allocator's totals (0x6A1180)
 #include "wwmath.h"
 #include "..\shared\g_assert.h"
@@ -13,8 +13,9 @@
 #include "..\audio\soundlib.h"
 #include "..\..\ww3d2\camera.h"
 #include "fontdatabase.h"
-#include "fontmanager.h"
+#include "sbaseview.h"	// after fastallocator.h, before texture.h: in another order 0x6A1180 calls a difference's right operand first (B30)
 #include "ui_group.h"
+#include "fontmanager.h"	// (after sclient.h: the client emits RefCountPtr<CameraClass>'s release 0x6A2530 before RefCountPtr<FontSys>'s 0x6A2570)
 #include "local_interface_sort.h"
 #include "..\..\ww3d2\light.h"
 #include <string>
@@ -36,11 +37,10 @@
 #include "unknown_761c80.h"	// LightSceneClass
 #include "ui_refinery.h"	// RefineryInterface (+0x184, 0x69F8F0)
 #include "ui_analyze.h"	// UIAnalyzeClass (+0x188, 0x69F8F0: the dismantling window)
-
 #include "sbase_info.h"	// StarbaseInfoClass (+0x1B4; LOUNGE_NPC 0x6A0FD0, 0x6A2120)
 #include "ui_avatar_cust.h"	// AvatarUI (+0x19C, 0x69F8F0)
 #include "render2d.h"	// SClient's Text (0x6A1180)
-#include "sbaseview.h"	// after fastallocator.h, before texture.h: in another order 0x6A1180 calls a difference's right operand first (B30)
+#include "sclient.h"
 #include "dx8vertexbuffer.h"	// the VB totals (0x6A1180)
 #include "dx8indexbuffer.h"	// the IB totals (0x6A1180)
 #include "wwstring.h"
@@ -67,7 +67,7 @@ SBaseViewChannelStruct::~SBaseViewChannelStruct()
 	Anim = NULL;
 	Model = NULL;
 }
-
+inline SimpleSceneClass *StarbaseViewClass::Unknown_5C() { return(Unknown70.Peek()); }	// 0x69B070 (inline: the client emits it with the vtable's inline slots, after 0x69B050)
 // 0x69AD30
 StarbaseViewClass::StarbaseViewClass(ClientTaskClass *task, int arg) :
 	Unknown65B810ViewClass(task, 4),
@@ -103,11 +103,11 @@ StarbaseViewClass::StarbaseViewClass(ClientTaskClass *task, int arg) :
 	Unknown_BE67BC->Load("fa_sbase.ini");
 }
 
-// 0x69B070
-SimpleSceneClass *StarbaseViewClass::Unknown_5C()
-{
-	return(Unknown70.Peek());
-}
+
+
+
+
+
 
 // 0x69B0C0
 StarbaseViewClass::~StarbaseViewClass()
@@ -286,10 +286,10 @@ int StarbaseViewClass::Render(bool on)
 	return(0);
 }
 
-// the client reads these through inline functions: as plain member reads 0x69C8F0 loads them in another order
-inline unsigned Unknown_Avatar_ID(SpaceClientClass *client) { return(((ClientClass *)client->As_Space_Client())->AvatarID); }	// NAME 1 neutral [client 2 builder]: (D10), as ui_cpit.cpp's
-inline int Unknown_1134(SpaceClientClass *client) { return(client->TradePartnerID); }	// NAME 1: neutral (D10)
-inline UIMeshClass *Unknown_84(MeshInterfaceClass *starbase) { return(starbase->InterfaceMesh); }	// NAME 1 neutral [starbase 1]: the starbase's InterfaceMesh (was int)
+// the client reads these through inline functions (ClientClass::Get_Avatar_ID / Get_Trade_Partner_ID, MeshInterfaceClass::Get_Interface_Mesh): as plain member reads 0x69C8F0 loads them in another order
+
+
+
 
 // 0x69C8F0: the base's frame, then the talk interface's choice, the pending view change, the sounds, the trade
 // and the group window
@@ -331,10 +331,10 @@ void StarbaseViewClass::Process()
 	}
 	Unknown_6A1B80();
 	if (Client && Starbase) {
-		StarbaseSound.Update(Client->CurrentTime, Unknown_84(Starbase.Peek()));
+		StarbaseSound.Update(Client->CurrentTime, Starbase.Peek()->Get_Interface_Mesh());
 	}
 	if (Unknown64 && Unknown64->Is_Active() && PTrade && PTrade->Is_Active()) {
-		((ClientClass *)Client->As_Space_Client())->Send_Packet(&ActionPacketClass(Unknown_Avatar_ID(Client), 22, Unknown_1134(Client), 0));
+		((ClientClass *)Client->As_Space_Client())->Send_Packet(&ActionPacketClass(((ClientClass *)Client->As_Space_Client())->Get_Avatar_ID(), 22, Client->Get_Trade_Partner_ID(), 0));
 		PTrade->Deactivate();
 	}
 	if ((Unknown64 && Unknown64->Is_Active()) || (Unknown190 && (Unknown190->Is_Active() || Unknown190->Unknown_64EEA0())) || (PTrade && PTrade->Is_Active())) {

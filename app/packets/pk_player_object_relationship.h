@@ -4,8 +4,8 @@
 **	Original location: e:\build\beta\G\app\Packets\pk_player_object_relationship.h (the name from the
 **	client's pk_player_object_relationship.cpp)
 **
-**	The packet classes of client 0x873AE0-0x8754A0 rebuilt so far (opcode 137, 138, 139); the file's other
-**	class (138) is still declared in pk_classes.h.
+**	The packet classes of client 0x873AE0-0x8754A0 (opcode 137, 138, 139).
+**
 */
 
 

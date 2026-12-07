@@ -1,47 +1,47 @@
 #include "..\ui_item_examination_property_router.h"
 
-void ClientItemPropertyVisitorClass::Unknown_20(void *property)
+void ClientItemPropertyVisitorClass::Visit(ClientItemPropertyClass *property)
 {
 }
 
-void ClientItemPropertyVisitorClass::Unknown_1C(ClientItemPropertyNameClass *property)
+void ClientItemPropertyVisitorClass::Visit(ClientItemPropertyNameClass *property)
 {
-	Unknown_20(property);
+	Visit((ClientItemPropertyClass *)property);
 }
 
-void ClientItemPropertyVisitorClass::Unknown_18(ClientItemPropertyIconClass *property)
+void ClientItemPropertyVisitorClass::Visit(ClientItemPropertyIconClass *property)
 {
-	Unknown_20(property);
+	Visit((ClientItemPropertyClass *)property);
 }
 
-void ClientItemPropertyVisitorClass::Unknown_14(ClientItemPropertyCategoryClass *property)
+void ClientItemPropertyVisitorClass::Visit(ClientItemPropertyCategoryClass *property)
 {
-	Unknown_20(property);
+	Visit((ClientItemPropertyClass *)property);
 }
 
-void ClientItemPropertyVisitorClass::Unknown_10(ClientItemPropertyTypeClass *property)
+void ClientItemPropertyVisitorClass::Visit(ClientItemPropertyTypeClass *property)
 {
-	Unknown_20(property);
+	Visit((ClientItemPropertyClass *)property);
 }
 
-void ClientItemPropertyVisitorClass::Visit_Description(ClientItemPropertyDescriptionClass *property)
+void ClientItemPropertyVisitorClass::Visit(ClientItemPropertyDescriptionClass *property)
 {
-	Unknown_20(property);
+	Visit((ClientItemPropertyClass *)property);
 }
 
-void ClientItemPropertyVisitorClass::Unknown_08(ClientItemPropertyAttributeClass *property)
+void ClientItemPropertyVisitorClass::Visit(ClientItemPropertyAttributeClass *property)
 {
-	Unknown_20(property);
+	Visit((ClientItemPropertyClass *)property);
 }
 
-void ClientItemPropertyVisitorClass::Unknown_04(ClientItemSpecialProperty *property)	// NAME 2 builder
+void ClientItemPropertyVisitorClass::Visit(ClientItemSpecialProperty *property)	// NAME 2 builder
 {
-	Unknown_20(property);
+	Visit((ClientItemPropertyClass *)property);
 }
 
-void ClientItemPropertyVisitorClass::Unknown_00(ClientItemPropertyOptionClass *property)
+void ClientItemPropertyVisitorClass::Visit(ClientItemPropertyOptionClass *property)
 {
-	Unknown_20(property);
+	Visit((ClientItemPropertyClass *)property);
 }
 
 /*

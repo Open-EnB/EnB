@@ -64,35 +64,35 @@
 
 
 // (the stand-in table 0x59FE30 and 0x5A05B0 called slot +0xA4 through went, 2026-12-02: slot_gadget is gd_slot_data.h's SlotDataGadget; blank lines keep the asserts' __LINE__ values)
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 #include "ui_mesh.h"	// the strips' models
 #include "rendobj.h"
 #include "..\shared\ro_funcs.h"	// Unknown_496AE0 (ro_funcs.cpp)
 
+// 0x59EA30 (the model's sub-objects named by the format and the index, each kept for the set-up: Add inline, its FAIL_IF l.108)
+UIInvMeshStripClass::UIInvMeshStripClass(SpaceClientClass *client, UIMeshClass *model, int count, const char *format, int kind) :	// NAME 3 agree qwen+sonnet [client 1, model 1, count 2, format 2, kind 2]
+	UIInvStripClass(client, kind)
+{
+	for (int i = 0; i < count; i++) {	// NAME 2 builder
+		char name[32];	// NAME 2 builder: the sub-object's
+		sprintf(name, format, i);
+		RenderObjClass *robj = model->Get_Sub_Object_By_Name(name);	// NAME 1 neutral: the sub-object
+		Add(robj);
+		REF_PTR_RELEASE(robj);
+	}
+}
 
-
+// 0x59EDC0
+UIInvRobjStripClass::UIInvRobjStripClass(SpaceClientClass *client, RenderObjClass *model, int count, const char *format, int kind) :	// NAME 3 agree qwen+sonnet [client 1, model 1, count 2, format 2, kind 2]
+	UIInvStripClass(client, kind)
+{
+	for (int i = 0; i < count; i++) {	// NAME 2 builder
+		char name[32];	// NAME 2 builder: the sub-object's
+		sprintf(name, format, i);
+		RenderObjClass *robj = model->Get_Sub_Object_By_Name(name);	// NAME 1 neutral: the sub-object
+		Add(robj);
+		REF_PTR_RELEASE(robj);
+	}
+}
 
 
 
@@ -175,130 +175,130 @@ void InventoryInterface::One_Time()
 {
 	Unknown_BE67BC->Load("fc_inv.ini");
 	switch (Kind) {
-		case 0:
+		case KIND_SHIP_CARGO:
 			Name = "SHIP_CARGO";
 			UnknownB0 = -1;
-			InvType = 1;
+			InvType = INV_SHIP_CARGO;
 			AllowDrag = true;
 			UnknownC8 = 0x1000;
 			break;
-		case 1:
+		case KIND_SHIP_EQUIP:
 			Name = "SHIP_EQUIP";
-			InvType = 2;
+			InvType = INV_SHIP_EQUIP;
 			UnknownB0 = -1;
 			AllowDrag = true;
 			UnknownC8 = 0xFFFFFFFF;
 			break;
-		case 2:
+		case KIND_HULK_CARGO:
 			Name = "HULK_CARGO";
-			InvType = 6;
+			InvType = INV_HULK_CARGO;
 			UnknownB0 = -1;
 			DropTractors = true;
 			break;
-		case 3:
+		case KIND_HULK_EQUIP:
 			Name = "HULK_EQUIP";
-			InvType = 5;
+			InvType = INV_HULK_EQUIP;
 			UnknownB0 = -1;
 			DropTractors = true;
 			break;
-		case 4:
+		case KIND_HARVEST_CARGO:
 			Name = "HARVEST_CARGO";
-			InvType = 18;
+			InvType = INV_HARVEST;
 			UnknownB0 = -1;
 			DropTractors = true;
 			break;
-		case 5:
+		case KIND_COMMOD_EXCHANGE_CARGO:
 			Name = "COMMOD_EXCHANGE_CARGO";
-			InvType = 1;
+			InvType = INV_SHIP_CARGO;
 			ClickSelects = true;
 			AllowDrag = true;
 			break;
-		case 6:
+		case KIND_COMMOD_EXCHANGE_VENDOR:
 			Name = "COMMOD_EXCHANGE_VENDOR";
-			InvType = 4;
+			InvType = INV_VENDOR;
 			ClickSelects = true;
 			AllowDrag = true;
 			break;
-		case 7:
+		case KIND_VENDOR_TRADE:
 			Name = "VENDOR_TRADE";
 			UnknownB0 = -1;
-			InvType = 4;
+			InvType = INV_VENDOR;
 			ClickSelects = true;
 			AllowDrag = true;
 			break;
-		case 8:
+		case KIND_SHIP_EQUIP_CARGO:
 			Name = "SHIP_EQUIP_CARGO";
-			InvType = 1;
+			InvType = INV_SHIP_CARGO;
 			ClickSelects = true;
 			AllowDrag = true;
 			break;
-		case 9:
+		case KIND_SHIP_EQUIP_EQUIP:
 			Name = "SHIP_EQUIP_EQUIP";
-			InvType = 2;
+			InvType = INV_SHIP_EQUIP;
 			ClickSelects = true;
 			AllowDrag = true;
 			break;
-		case 10:
+		case KIND_PDA_CARGO:
 			Name = "PDA_CARGO";
 			UnknownB0 = -1;
-			InvType = 1;
+			InvType = INV_SHIP_CARGO;
 			UnknownC8 = 0x1000;
 			UnknownB8_3 = false;
 			AllowDrag = true;
 			break;
-		case 11:
+		case KIND_PDA_EQUIP:
 			Name = "PDA_EQUIP";
-			InvType = 2;
+			InvType = INV_SHIP_EQUIP;
 			UnknownB0 = -1;
 			AllowDrag = true;
 			UnknownC8 = 0xFFFFFFFF;
 			break;
-		case 12:
+		case KIND_MANUFACTURE_DISPLAY:
 			Name = "MANUFACTURE_DISPLAY";
-			InvType = 13;
+			InvType = INV_MANUFACTURE_COMPONENTS;
 			UnknownB0 = -1;
 			ClickSelects = false;
 			DropTractors = false;
 			AllowDrag = false;
 			break;
-		case 13:
+		case KIND_MANUFACTURE_SLOT:
 			Name = "MANUFACTURE_SLOT";
-			InvType = 12;
+			InvType = INV_MANUFACTURE_TARGET;
 			UnknownB0 = -1;
 			ClickSelects = false;
 			AllowDrag = true;
 			break;
-		case 14:
+		case KIND_MANUFACTURING_OVERRIDE:
 			Name = "MANUFACTURING_OVERRIDE";
-			InvType = 14;
+			InvType = INV_MANUFACTURE_OVERRIDE;
 			UnknownB0 = -1;
 			ClickSelects = false;
 			AllowDrag = true;
 			break;
-		case 15:
+		case KIND_PLAYER_TRADE_DISPLAY:
 			Name = "PLAYER_TRADE_DISPLAY";
 			UnknownB0 = -1;
-			InvType = 16;
+			InvType = INV_PLAYER_TRADE;
 			ClickSelects = false;
 			AllowDrag = true;
 			break;
-		case 16:
+		case KIND_TARGET_TRADE_DISPLAY:
 			Name = "TARGET_TRADE_DISPLAY";
 			UnknownB0 = -1;
-			InvType = 17;
+			InvType = INV_TARGET_TRADE;
 			ClickSelects = false;
 			AllowDrag = false;
 			break;
-		case 17:
+		case KIND_PLAYER_VAULT:
 			Name = "PLAYER_VAULT";
 			UnknownB0 = -1;
-			InvType = 3;
+			InvType = INV_VAULT;
 			AllowDrag = true;
 			break;
-		case 18:
+		case KIND_REWARD_SLOT:
 			Name = "REWARD_SLOT";
 			UnknownB0 = -1;
-			InvType = 19;
+			InvType = INV_REWARD;
 			ClickSelects = false;
 			AllowDrag = false;
 			break;
@@ -493,7 +493,7 @@ bool InventoryInterface::Unknown_98(SlotDataGadget *slot_gadget, KernelEventClas
 		if (!down) return(true);
 		if (slot < 0) return(true);
 		if (Is_Busy()) {
-			Client->As_Space_Client()->Unknown_74D990(0x11, "Unable to tractor.  Dialog open.", 0);
+			Client->As_Space_Client()->Unknown_74D990(CHAT_TYPE_ERROR_CONTEXT, "Unable to tractor.  Dialog open.", 0);
 			SoundLibrary::Play_2D_Sound("On_Fail", 2);
 			return(true);
 		}
@@ -753,7 +753,7 @@ bool InventoryInterface::Handle_Drop(SlotDataGadget *slot_gadget)  // NAME 2 bui
 	if (!SlotDrag->Drop()) {
 		if (gadget->As_SlotDataShortcutGadget()) {
 			if (sclient->Is_Incapacitated()) {
-				sclient->Unknown_74D990(0x11, "Cannot perform action while incapacitated.", 0);
+				sclient->Unknown_74D990(CHAT_TYPE_ERROR_CONTEXT, "Cannot perform action while incapacitated.", 0);
 				return(true);
 			}
 			unsigned game_id; sclient->Send_Packet(&UseInventoryPacketClass(game_id = sclient->ShipID, InvType, from_slot));
@@ -764,12 +764,12 @@ bool InventoryInterface::Handle_Drop(SlotDataGadget *slot_gadget)  // NAME 2 bui
 					int to_inv;
 					const char *to_name;
 					switch (InvType) {
-						case 3:
-							to_inv = 1;
+						case INV_VAULT:
+							to_inv = INV_SHIP_CARGO;
 							to_name = "cargo";
 							break;
-						case 1:
-							to_inv = 3;
+						case INV_SHIP_CARGO:
+							to_inv = INV_VAULT;
 							to_name = "vault";
 							break;
 						default:
@@ -989,40 +989,22 @@ bool InventoryInterface::Unknown_5A0EB0(int slot, int mode)  // NAME 1 neutral
 		}
 	}
 	bool all = (mode == 3 || SlotDrag->Unknown20);
-	if (InvType == 16) {
+	if (InvType == INV_PLAYER_TRADE) {
 		return(InvTransaction->Unknown_690AA0(16, slot, num, all, 1, -1));
 	}
 	return(InvTransaction->Unknown_690AA0(InvType, slot, num, all, 11, -1));
 }
 
 
-// 0x59EA30 (MODEL = UIMeshClass), 0x59EDC0 (MODEL = RenderObjClass): the model's sub-objects named by the format and
-// the index, each kept for the set-up (Add inline: its FAIL_IF l.108)
-template<class MODEL>
-UIInvStripOfClass<MODEL>::UIInvStripOfClass(SpaceClientClass *client, MODEL *model, int count, const char *format, int kind) :	// NAME 3 agree qwen+sonnet
-	UIInvStripClass(client, kind)
-{
-	for (int i = 0; i < count; i++) {
-		char name[32];
-		sprintf(name, format, i);
-		RenderObjClass *robj = model->Get_Sub_Object_By_Name(name);
-		Add(robj);
-		REF_PTR_RELEASE(robj);
-	}
-}
-
-template class UIInvStripOfClass<UIMeshClass>;
-template class UIInvStripOfClass<RenderObjClass>;
-
-
 /*
 **	Notes (UI1, 2026-11-09).
 **	The object runs from 0x59E9B0 (its static initialisers) to 0x5A1110; 0x59E970 before it is the interrupt
 **	display's (ui_scan.h's Unknown59E2C0Class, constructor 0x59E2C0), not this file's. The strips (L9, 2026-11-11):
-**	UIInvStripClass and the template over it, 0x59EA30-0x59F2C0, with the vector helpers 0x5A0FC0-0x5A1060 Add
-**	uses and the adjustor thunks 0x5A10C0-0x5A1110 of the three tables. The template's constructor is defined at
-**	the end of the file and instantiated there for both models: VC6 compiles templates at the end of the file, so
-**	the constructors inline Add (l.108) and InventoryInterface's constructor though both come later in the client's order.
+**	UIInvStripClass and the two classes over it, 0x59EA30-0x59F2C0, with the vector helpers 0x5A0FC0-0x5A1060 Add
+**	uses and the adjustor thunks 0x5A10C0-0x5A1110 of the three tables. The two are plain classes (FN, 2026-12-06), not a
+**	template's instances: the object emits both constructors, their deleting destructors and destructors before Add
+**	(0x59EA30-0x59EF70), where a template's go behind the file's last function. VC6 inlines Add and
+**	InventoryInterface's constructor in them though both are defined later.
 **	The inline slots +0x90 and +0xA8 are emitted elsewhere (0x5851A0, 0x5851C0). 0x5A0450's second loop counts the
 **	second list by the first one's Count, as the client does.
 */

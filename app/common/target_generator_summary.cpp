@@ -3,6 +3,7 @@
 #include <string.h>
 #include <string>
 #include <vector>
+#include "target_generator_summary.h"
 
 struct TargetSummaryStrings  // NAME 5: thunk order C, binary.md 5.11
 {
@@ -18,31 +19,31 @@ TargetSummaryStrings Target_Summary_Text(unsigned char flags, int radius)	// NAM
 	TargetSummaryStrings text;
 	char buffer[128];
 	sprintf(buffer, "Effect Radius : %d", radius);
-	if (flags & 2) {
+	if (flags & TARGET_SUMMARY_GROUP) {
 		text.Scope = "to group";
 		text.Radius.assign(buffer);
 		return(text);
 	}
-	if (flags & 0x10) {
-		if (flags & 4) {
+	if (flags & TARGET_SUMMARY_FRIEND) {
+		if (flags & TARGET_SUMMARY_AOE) {
 			text.Scope = "to targets";
 			text.Radius.assign(buffer);
 			return(text);
 		}
-		if (flags & 8) {
+		if (flags & TARGET_SUMMARY_POINTBLANK) {
 			text.Scope = "to targets";
 			return(text);
 		}
 		text.Scope = "to target";
 		return(text);
 	}
-	if (flags & 0x20) {
-		if (flags & 4) {
+	if (flags & TARGET_SUMMARY_ENEMY) {
+		if (flags & TARGET_SUMMARY_AOE) {
 			text.Scope = "to enemies";
 			text.Radius.assign(buffer);
 			return(text);
 		}
-		if (flags & 8) {
+		if (flags & TARGET_SUMMARY_POINTBLANK) {
 			text.Scope = "to enemies";
 			text.Radius.assign(buffer);
 			return(text);
@@ -54,7 +55,6 @@ TargetSummaryStrings Target_Summary_Text(unsigned char flags, int radius)	// NAM
 }
 
 // The flags type and its converters: one declaration, in this file's header (aux_roots_types.h held a copy)
-#include "target_generator_summary.h"
 
 #include "..\shared\unknown_4fac20.h"
 #include "..\shared\unknown_4a1590.h"
@@ -73,13 +73,13 @@ struct TargetGeneratorFlagEntryStruct	// NAME 3 agree qwen+sonnet; was TargetGen
 
 // 0xBF3F90 (the client gives 'enemy' 8, as 'pointblank', where 0x84B360 reads 0x20)
 static TargetGeneratorFlagEntryStruct Unknown_BF3F90[7] = {	// NAME 1: neutral (D10)
-	TargetGeneratorFlagEntryStruct(0, "none"),
-	TargetGeneratorFlagEntryStruct(1, "self"),
-	TargetGeneratorFlagEntryStruct(2, "group"),
-	TargetGeneratorFlagEntryStruct(4, "aoe"),
-	TargetGeneratorFlagEntryStruct(8, "pointblank"),
-	TargetGeneratorFlagEntryStruct(0x10, "friend"),
-	TargetGeneratorFlagEntryStruct(8, "enemy"),
+	TargetGeneratorFlagEntryStruct(TARGET_SUMMARY_NONE, "none"),
+	TargetGeneratorFlagEntryStruct(TARGET_SUMMARY_SELF, "self"),
+	TargetGeneratorFlagEntryStruct(TARGET_SUMMARY_GROUP, "group"),
+	TargetGeneratorFlagEntryStruct(TARGET_SUMMARY_AOE, "aoe"),
+	TargetGeneratorFlagEntryStruct(TARGET_SUMMARY_POINTBLANK, "pointblank"),
+	TargetGeneratorFlagEntryStruct(TARGET_SUMMARY_FRIEND, "friend"),
+	TargetGeneratorFlagEntryStruct(TARGET_SUMMARY_POINTBLANK, "enemy"),
 };
 
 // @0x84BE40
@@ -92,7 +92,7 @@ static inline const std::string &Unknown_Pass(const std::string &s) { return(s);
 // NOT EXACT: register (the client keeps value in ebx through the loop and ors it unfused; ours keeps the zero there)
 bool String_To_Value(const char *text, TargetGeneratorSummaryBF *value)
 {
-	*value = (TargetGeneratorSummaryBF)0;
+	*value = TARGET_SUMMARY_NONE;
 	std::vector<std::string> list;
 	Split_String(list, Unknown_Pass(std::string(text)), The_Flag_Separator);
 	bool found = false;

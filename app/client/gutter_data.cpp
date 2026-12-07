@@ -1,5 +1,5 @@
 // gutter_data.cpp: a client object's gutter icon and its two labels (0x7B4F30-0x7B6AB0); notes at the end
-#include "aux_decoration.h"	// T<bool>, T<float> numbered before <string>'s guard (CRT entry 639)
+#include "..\shared\auxdata\aux_decoration.h"	// T<bool>, T<float> numbered before <string>'s guard (CRT entry 639)
 #include "..\shared\auxdata\permstr.h"	// PermStringInit: the client's CRT stretch opens with it
 #include <string>
 #include <string.h>
@@ -418,7 +418,7 @@ void GutterDataClass::Update_Labels()
 	const Vector3 &color = Get_Color();
 	Update_Name_Label(rdata_co);
 	Update_Guild_Label(rdata_co);
-	if ((rdata->State != 1) && (rdata->State != 2) && ((rdata_co->Type != 1) || !OnScreen)) {
+	if ((rdata->State != 1) && (rdata->State != 2) && ((rdata_co->Type != OBJECT_TYPE_PC) || !OnScreen)) {
 		if (NameLabel && NameLabel->Peek_Scene()) {
 			NameLabel->Remove();
 		}
@@ -588,22 +588,22 @@ const char *Get_Icon_Name(ClientObjectClass *co)
 
 	FAIL_IF(!co) return("g_dead.tga");
 	switch (co->Type) {
-		case 0: return("g_npc.tga");
-		case 1: return("g_pc.tga");
-		case 2: return("g_cap.tga");
-		case 3: return("g_planet.tga");
-		case 9: return("g_misile.tga");
-		case 4: return("g_item.tga");
-		case 10: return("g_nebula.tga");
-		case 34:
-		case 38: return("g_resrce.tga");
-		case 11: return("g_gate.tga");
-		case 12: return("g_sbase.tga");
-		case 25: return("g_dead.tga");
-		case 27: return("g_mine.tga");
-		case 35: return("g_drone.tga");
-		case 37: return("g_deco.tga");
-		case 24: return("g_build.tga");
+		case OBJECT_TYPE_NPC: return("g_npc.tga");
+		case OBJECT_TYPE_PC: return("g_pc.tga");
+		case OBJECT_TYPE_CAPITAL: return("g_cap.tga");
+		case OBJECT_TYPE_PLANET: return("g_planet.tga");
+		case OBJECT_TYPE_MISSILE: return("g_misile.tga");
+		case OBJECT_TYPE_ITEM: return("g_item.tga");
+		case OBJECT_TYPE_NEBULA: return("g_nebula.tga");
+		case OBJECT_TYPE_RESOURCE:
+		case OBJECT_TYPE_HARVESTABLE: return("g_resrce.tga");
+		case OBJECT_TYPE_GATE: return("g_gate.tga");
+		case OBJECT_TYPE_STARBASE: return("g_sbase.tga");
+		case OBJECT_TYPE_HULK: return("g_dead.tga");
+		case OBJECT_TYPE_MINE: return("g_mine.tga");
+		case OBJECT_TYPE_DRONE: return("g_drone.tga");
+		case OBJECT_TYPE_DECO: return("g_deco.tga");
+		case OBJECT_TYPE_PLANET_STRUCTURE: return("g_build.tga");
 		default:
 
 

@@ -606,13 +606,13 @@ void RecordTableClass::Add(DeltaListClass *list, int kind)	// NAME 1: which of t
 	}
 }
 
-bool LeafRecordClass::Unknown_08(LinearBuffer *buf)
-{
-	if (Updated) {
-		return Delta->Unknown_0C(*buf);
-	}
-	return true;
-}
+
+
+
+
+
+
+
 
 int CompoundRecordClass::Unknown_04()
 {

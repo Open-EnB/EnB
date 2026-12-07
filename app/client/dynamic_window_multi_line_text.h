@@ -4,7 +4,7 @@
 **	Original location: e:\build\beta\G\app\Client\dynamic_window_multi_line_text.h (name assumed from
 **	dynamic_window_multi_line_text.cpp, whose __FILE__ is 0xB76C68; the client holds no string of this header)
 **
-**	A dynamic window's wrapped text: the text split to the element's width (FontSplitStringClass), one
+**	A dynamic window's wrapped text: the text split to the element's width (SplitStringFontClass), one
 **	DynamicWindowTextClass per line, a window of DisplayedLines lines from TopLineIndex (table 0xAED784,
 **	its container side 0xAED774 at +0x08; 0x84 bytes; constructor 0x51B180, destructor 0x51B3A0; made by
 **	Create 0x51AFA0).

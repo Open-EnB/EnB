@@ -94,7 +94,7 @@ class UIMeshClass;
 // The hull and wing styles' texts (0xB894C0, 0xB894CC)
 static const char *HullStyleNames[3] = { "HULL00_buy_ship01", "HULL01_buy_ship01", "HULL02_buy_ship01" };	// NAME 3 agree qwen+sonnet; was Unknown_B894C0: neutral (D10)
 static const char *WingStyleNames[3] = { "WING00_buy_ship01", "WING01_buy_ship01", "WING02_buy_ship01" };	// NAME 3 agree qwen+sonnet; was Unknown_B894CC: neutral (D10)
-#include "..\shared\money_operators.h"	// money.cpp's comparisons: == 0x4F0600, >= 0x4F0740
+// (money.cpp's free operators: money.h)	// money.cpp's comparisons: == 0x4F0600, >= 0x4F0740
 
 
 
@@ -192,9 +192,9 @@ void StarbaseShipCustomizeInterface::One_Time()
 	SBaseView->Unknown_69DC40();
 	InterfaceSortScopeClass sort(this);
 	Desc = ShipCustomizationDesc(); ShipCustomizationDesc *d = &Desc;	// NAME 1 neutral
-	d->Set_Race(SBaseView->Client->Unknown_74C960(SBaseView->Client->Get_Avatar_ID())[4]);
+	d->Set_Race(Unknown_61E8B0()[4]);
 	d->Reset_Parts();
-	d->Set_Profession(SBaseView->Client->Unknown_74C960(SBaseView->Client->Get_Avatar_ID())[5]);
+	d->Set_Profession(Unknown_61E8B0()[5]);
 	Unknown318 = (d->Selected_Decal == 0x7FFFFFF) ? 0 : d->Selected_Decal + 1;
 	ShipPreview = new ShipPIPClass(0);
 	ShipPreview->Unknown_80C220((ViewClass *)SBaseView);
@@ -214,7 +214,7 @@ void StarbaseShipCustomizeInterface::One_Time()
 	// (SignalMap's template connect: its inline layer leaves the callback's constructor 0x620BC0 out of line, as the
 	// client's; the eight dead size() reads after 0x61F1D0 (nine before BD1's sweep) keep the inline budget balanced with Get_Avatar_ID())
 
-	Unknown_61F1D0(); Gadgets.size(); Gadgets.size(); Gadgets.size(); Gadgets.size(); Gadgets.size(); Gadgets.size(); Gadgets.size(); Gadgets.size(); 	// device (D302): dead-read, holds 0x618CA0 0x61FAB0 0x61FB60 0x620BC0; (inline: 0x61F1D0 is defined later in the file; its expansion spends VC6's inline budget so ShipCustPartClass's constructor 0x6191F0 is called out of line, as the client's)
+	Unknown_61F1D0(); Gadgets.size(); Gadgets.size();	// device (D302): dead-read, holds 0x618CA0 0x61FAB0 (measured 2026-12-06: reduced 8 -> 2 via Unknown_61E8B0() returning int *; removing the last 2 loses 0x618CA0 0x61FAB0, 11 rows)
 }
 
 // @0x6193A0
@@ -252,26 +252,26 @@ bool StarbaseShipCustomizeInterface::Process_Input(int key)
 			Unknown_61BAC0(key);
 			Unknown23C = 5;
 			Unknown237 = true;
-			return(false);
+			break;
 
 		case 2:
 			SoundLibrary::Play_2D_Sound("ButtonClick02.wav", 2);
 			Unknown_61BAC0(key);
 			Unknown23C = 5;
 			Unknown237 = true;
-			return(false);
+			break;
 		case 3:
 			SoundLibrary::Play_2D_Sound("ButtonClick02.wav", 2);
 			Unknown_61BAC0(key);
 			Unknown23C = 5;
 			Unknown237 = true;
-			return(false);
+			break;
 		case 4:
 			SoundLibrary::Play_2D_Sound("ButtonClick02.wav", 2);
 			Unknown_61BAC0(key);
 			Unknown23C = 5;
 			Unknown237 = true;
-			return(false);
+			break;
 		case 5:
 			SoundLibrary::Play_2D_Sound("Login_Mouse_Click", 2);
 			if (NameGadget) { NameGadget->Activate(false); }
@@ -288,94 +288,94 @@ bool StarbaseShipCustomizeInterface::Process_Input(int key)
 			if (++Desc.Hull_Style >= 3) { Desc.Hull_Style = 0; }
 			Update_Button_States();
 			Unknown_61AFC0();
-			return(false);
+			break;
 		case 7:
 			SoundLibrary::Play_2D_Sound("ButtonClick02.wav", 2);
 			if (--Desc.Hull_Style < 0) { Desc.Hull_Style = 2; }
 			Update_Button_States();
 			Unknown_61AFC0();
-			return(false);
+			break;
 		case 10:
 			SoundLibrary::Play_2D_Sound("ButtonClick02.wav", 2);
 			if (++Desc.Wing_Style >= 3) { Desc.Wing_Style = 0; }
 			Update_Button_States();
 			Unknown_61AFC0();
-			return(false);
+			break;
 		case 9:
 			SoundLibrary::Play_2D_Sound("ButtonClick02.wav", 2);
 			if (--Desc.Wing_Style < 0) { Desc.Wing_Style = 2; }
 			Update_Button_States();
 			Unknown_61AFC0();
-			return(false);
+			break;
 		case 0x10:
 			SoundLibrary::Play_2D_Sound("ButtonClick02.wav", 2);
 			*Unknown_61D200() = false;
 			Unknown_61BAC0(key);
-			Unknown_6211D0(SBaseView->Client->Peek_Environment_Map_Manager());
-			Unknown_61F180();
-			Unknown_621390(Unknown318, DecalLibrary);
-			Unknown_61F180();
+			Unknown_61B0F0();
+
+			Unknown_61B130();
+
 			Update_Button_States();
-			return(false);
+			break;
 		case 0x0F:
 			SoundLibrary::Play_2D_Sound("ButtonClick02.wav", 2);
 			*Unknown_61D200() = true;
 			Unknown_61BAC0(key);
-			Unknown_6211D0(SBaseView->Client->Peek_Environment_Map_Manager());
-			Unknown_61F180();
-			Unknown_621390(Unknown318, DecalLibrary);
-			Unknown_61F180();
+			Unknown_61B0F0();
+
+			Unknown_61B130();
+
 			Update_Button_States();
-			return(false);
+			break;
 		case 0x11: case 0x12: case 0x13:
 			SoundLibrary::Play_2D_Sound("ButtonClick02.wav", 2);
-			Desc.Parts[Unknown30C].Settings[Unknown310].Metal = (ShipCustomizationMetal)(key - 0x11);
-			Unknown_6211D0(SBaseView->Client->Peek_Environment_Map_Manager());
-			Unknown_61F180();
+			*Unknown_61D230() = (ShipCustomizationMetal)(key - 0x11);
+			Unknown_61B0F0();
+
 			Update_Button_States();
-			return(false);
+			break;
 		case 0x16:
 			SoundLibrary::Play_2D_Sound("ButtonClick02.wav", 2);
 			Unknown30C = 0;
 			Unknown_61BAC0(key);
 			Unknown_61B580();
 			Update_Button_States();
-			return(false);
+			break;
 		case 0x17:
 			SoundLibrary::Play_2D_Sound("ButtonClick02.wav", 2);
 			Unknown30C = 2;
 			Unknown_61BAC0(key);
 			Unknown_61B580();
 			Update_Button_States();
-			return(false);
+			break;
 		case 0x18:
 			SoundLibrary::Play_2D_Sound("ButtonClick02.wav", 2);
 			Unknown30C = 1;
 			Unknown_61BAC0(key);
 			Unknown_61B580();
 			Update_Button_States();
-			return(false);
+			break;
 		case 0x19:
 			SoundLibrary::Play_2D_Sound("ButtonClick02.wav", 2);
 			Unknown30C = 3;
 			Unknown_61BAC0(key);
 			Unknown_61B580();
 			Update_Button_States();
-			return(false);
+			break;
 		case 0x14:
 			SoundLibrary::Play_2D_Sound("ButtonClick02.wav", 2);
 			Unknown310 = 0;
 			Unknown_61BAC0(key);
 			Unknown_61B580();
 			Update_Button_States();
-			return(false);
+			break;
 		case 0x15:
 			SoundLibrary::Play_2D_Sound("ButtonClick02.wav", 2);
 			Unknown310 = 1;
 			Unknown_61BAC0(key);
 			Unknown_61B580();
 			Update_Button_States();
-			return(false);
+			break;
 		case 0x1C: case 0x1D: case 0x1E: case 0x1F: case 0x20: case 0x21: case 0x22: case 0x23: case 0x24: case 0x25: case 0x26: case 0x27:
 			SoundLibrary::Play_2D_Sound("ButtonClick02.wav", 2);
 			Unknown318 = Unknown314 - 0x1C + key;
@@ -387,31 +387,31 @@ bool StarbaseShipCustomizeInterface::Process_Input(int key)
 				Desc.Selected_Decal = 0x7FFFFFF;
 			}
 			Unknown_61DBF0();
-			Unknown_621390(Unknown318, DecalLibrary);
-			Unknown_61F180();
-			return(false);
+			Unknown_61B130();
+
+			break;
 		case 0x28:
 			if (Unknown314 != 0) { Unknown314--; }
 			Unknown_61DBF0();
 			Update_Button_States();
-			return(false);
+			break;
 		case 0x29:
 			if ((unsigned int)Unknown314 < DecalLibrary->TextureArray.size() - 8) { Unknown314++; }
 			Unknown_61DBF0();
 			Update_Button_States();
-			return(false);
+			break;
 		case 0x32:
 			if (Page == 1) {
-				Desc.Parts[Unknown30C].Settings[Unknown310].Metal = METAL_NONE;
+				*Unknown_61D230() = METAL_NONE;
 				Update_Button_States();
 			}
 			Unknown_61F180();
-			return(false);
+			break;
 		case 0x1A:
 		{
 			SoundLibrary::Play_2D_Sound("Login_Mouse_Click", 2);
-			FontSys *style = TheFontManager->Get_Style("NAME_buy_ship04", InterfaceMesh->Peek_Object());
-			if (style != NULL && style->SoundEnabled) { style->Set_Hidden(1); }
+			Unknown_61AD30("NAME_buy_ship04", false);
+
 			char *text = NameGadget->Get_Text();
 			if (text != NULL && strlen(text) != 0) {
 				NameGadget->Set_Text(text, 0);
@@ -420,18 +420,18 @@ bool StarbaseShipCustomizeInterface::Process_Input(int key)
 			}
 			NameGadget->Activate(true);
 			delete text;
-			return(false);
+			break;
 		}
 		case 0x30:
 			SoundLibrary::Play_2D_Sound("ButtonClick02.wav", 2);
 			ShipPreview->Unknown_88();
-			return(false);
+			break;
 		case 0x31:
 			SoundLibrary::Play_2D_Sound("ButtonClick02.wav", 2);
 			ShipPreview->Unknown_8C();
-			return(false);
+			break;
 	}
-	return(false); Gadgets.size(); Gadgets.size(); Gadgets.size(); Gadgets.size(); Gadgets.size(); Gadgets.size(); Gadgets.size(); Gadgets.size(); Gadgets.size(); Gadgets.size(); Gadgets.size(); Gadgets.size(); Gadgets.size();	// device (D302): dead-read, holds 0x619470; dead reads (D130; not the client's): 13 spend VC6's inline budget so the cases' inlined 0x61BAC0 copies call 0x61BCE0 / operator[] / map::insert out of line as the client does (12: 0.92, 14: 0.89)
+	return(InterfaceMemberClass::Process_Input(key));
 }
 
 
@@ -622,66 +622,66 @@ bool StarbaseShipCustomizeInterface::Process_Input(int key)
 static const float Unknown_AF77B4 = 1.0f;	// NAME 1 [Unknown_AF77B4]: neutral (D10); three .rdata 1.0f 0xAF77B4 / 0xAF77B8 / 0xAF77BC read only by 0x61A4D0 (fld, fchs for the negatives): named statics, one per axis
 static const float Unknown_AF77B8 = 1.0f;	// NAME 1 [Unknown_AF77B8]: neutral (D10)
 static const float Unknown_AF77BC = 1.0f;	// NAME 1 [Unknown_AF77BC]: neutral (D10)
-static void Set_Float(float &dst, float value) { dst = value; }	// device (D302): inline-helper, holds 0x61A4D0 0x6209D0; ship_pip.h's ShipPIPClass setters here (the other three callers' form, D28) inline _Min 0x6209D0 into 0x61A4D0's switch (res 21), zeros through them too 93	// NAME 3 agree qwen+sonnet [dst 2, value 2]: neutral (D10)
-static bool Is_Pressed(GadgetClass *gadget) { return LeftStuckOn == gadget || RightStuckOn == gadget; } static bool Is_Pressed_Id(std::map<int, StarbaseShipCustGadgetStruct> &m, int k) { GadgetClass *g = m[k].Gadget; return Is_Pressed(g); }	// NAME 1 neutral [Is_Pressed 1, Is_Pressed_Id 1, gadget 2, m 2, k 2, g 1]: neutral (D10); device (D302): inline-helper, holds 0x61A4D0 0x6209D0
+
+
 
 // @0x61A4D0
 void StarbaseShipCustomizeInterface::Unknown_61A4D0()
 {
-	GadgetClass *gadget;
 
-	if (Is_Pressed_Id(Gadgets, 0x0E)) {
-		Set_Float(ShipPreview->TurnSpeedX, Unknown_AF77B4);
+
+	if (Gadgets[0x0E].Gadget->Is_Held()) {
+		ShipPreview->Set_Turn_Speed_X(Unknown_AF77B4);
 	} else {
 
-		if (Is_Pressed_Id(Gadgets, 0x0D)) {
-			Set_Float(ShipPreview->TurnSpeedX, -Unknown_AF77B4);
+		if (Gadgets[0x0D].Gadget->Is_Held()) {
+			ShipPreview->Set_Turn_Speed_X(-Unknown_AF77B4);
 		} else {
 
-			if (Is_Pressed_Id(Gadgets, 0x0B)) {
-				Set_Float(ShipPreview->TurnSpeedY, Unknown_AF77B4);
+			if (Gadgets[0x0B].Gadget->Is_Held()) {
+				ShipPreview->Set_Turn_Speed_Y(Unknown_AF77B4);
 			} else {
 
-				if (Is_Pressed_Id(Gadgets, 0x0C)) {
-					Set_Float(ShipPreview->TurnSpeedY, -Unknown_AF77B4);
+				if (Gadgets[0x0C].Gadget->Is_Held()) {
+					ShipPreview->Set_Turn_Speed_Y(-Unknown_AF77B4);
 				} else {
-					ShipPreview->TurnSpeedX = 0.0f;
-					ShipPreview->TurnSpeedY = 0.0f;
+					ShipPreview->Set_Turn_Speed_X(0.0f);
+					ShipPreview->Set_Turn_Speed_Y(0.0f);
 				}
 			}
 		}
 	}
-	gadget = Gadgets[0x2B].Gadget;
-	if (Is_Pressed(gadget)) {
-		Set_Float(ShipPreview->PanSpeedX, -Unknown_AF77B8);
+
+	if (Gadgets[0x2B].Gadget->Is_Held()) {
+		ShipPreview->Set_Pan_Speed_X(-Unknown_AF77B8);
 	} else {
-		gadget = Gadgets[0x2A].Gadget;
-		if (Is_Pressed(gadget)) {
-			Set_Float(ShipPreview->PanSpeedX, Unknown_AF77B8);
+
+		if (Gadgets[0x2A].Gadget->Is_Held()) {
+			ShipPreview->Set_Pan_Speed_X(Unknown_AF77B8);
 		} else {
-			gadget = Gadgets[0x2C].Gadget;
-			if (Is_Pressed(gadget)) {
-				Set_Float(ShipPreview->PanSpeedY, -Unknown_AF77B8);
+
+			if (Gadgets[0x2C].Gadget->Is_Held()) {
+				ShipPreview->Set_Pan_Speed_Y(-Unknown_AF77B8);
 			} else {
-				gadget = Gadgets[0x2D].Gadget;
-				if (Is_Pressed(gadget)) {
-					Set_Float(ShipPreview->PanSpeedY, Unknown_AF77B8);
+
+				if (Gadgets[0x2D].Gadget->Is_Held()) {
+					ShipPreview->Set_Pan_Speed_Y(Unknown_AF77B8);
 				} else {
-					ShipPreview->PanSpeedX = 0.0f;
-					ShipPreview->PanSpeedY = 0.0f;
+					ShipPreview->Set_Pan_Speed_X(0.0f);
+					ShipPreview->Set_Pan_Speed_Y(0.0f);
 				}
 			}
 		}
 	}
-	gadget = Gadgets[0x2E].Gadget;
-	if (Is_Pressed(gadget)) {
-		Set_Float(ShipPreview->ZoomSpeed, -Unknown_AF77BC);
+
+	if (Gadgets[0x2E].Gadget->Is_Held()) {
+		ShipPreview->Set_Zoom_Speed(-Unknown_AF77BC);
 	} else {
-		gadget = Gadgets[0x2F].Gadget;
-		if (Is_Pressed(gadget)) {
-			Set_Float(ShipPreview->ZoomSpeed, Unknown_AF77BC);
+
+		if (Gadgets[0x2F].Gadget->Is_Held()) {
+			ShipPreview->Set_Zoom_Speed(Unknown_AF77BC);
 		} else {
-			ShipPreview->ZoomSpeed = 0.0f;
+			ShipPreview->Set_Zoom_Speed(0.0f);
 		}
 	}
 	if (Unknown237) {
@@ -726,19 +726,19 @@ void StarbaseShipCustomizeInterface::Unknown_61A4D0()
 		}
 		SBaseView->Unknown_69F440();
 	}
-	if (SBaseView->Unknown34->Active && !Unknown235) {
+	if (SBaseView->Get_Unknown34()->Is_Active() && !Unknown235) {
 		Unknown235 = true;
 		Enable_Buttons(false);
 		return;
 	}
-	if (!SBaseView->Unknown34->Active && Unknown235) {
+	if (!SBaseView->Get_Unknown34()->Is_Active() && Unknown235) {
 		Unknown235 = false;
 		Enable_Buttons(true);
 		Update_Button_States();
 	}
 
 
-	Gadgets.size(); Gadgets.size(); Gadgets.size(); Gadgets.size(); }	// device (D302): dead-read, holds 0x61A4D0 0x6209D0; D272 budget device: 4 dead Gadgets.size() reads with Is_Pressed_Id on Group 1 and inlined Unknown_61BC50(0) match the client's inline cuts (map::insert out of line at lookups 1..4, _Tree::begin 0x61FBE0 and _Min 0x6209D0 out of line, _Inc inlined)
+}
 
 // @0x61AC20
 void StarbaseShipCustomizeInterface::Enable_Buttons(bool on)	// NAME 5 thunk confirmed; was Unknown_61AC20
@@ -1483,7 +1483,7 @@ void StarbaseShipCustomizeInterface::Unknown_61DBF0()
 			}
 		}
 		sub->Release_Ref();
-	} Gadgets.size();	// device (D302): dead-read, holds 0x61DBF0; a dead read (D272; one is enough, 2026-11-19): as ui_shipcust.cpp's 0x6280E0, it spends VC6's inline budget, so the inlined 0x61BAC0 keeps its map lookups as the client's (without them 0.47)
+	} Gadgets.size();	// device (D302): dead-read, holds 0x61DBF0 (measured 2026-12-06: removing loses 0x61DBF0; calling Unknown_61AD30 hits register tie edi=0 vs ebx=&Gadgets and editing Unknown_61AD30 loses 0x61D260 r60)
 }
 
 
@@ -2031,11 +2031,21 @@ void StarbaseShipCustomizeInterface::Unknown_61E730(FlashingGadgetEvent *event, 
 	}
 }
 
+void StarbaseShipCustomizeInterface::Unknown_61E860()
+{
+	InterfaceMesh->Load_Model(NULL, 0);
+}
+
+void StarbaseShipCustomizeInterface::Unknown_61E880(const char *name)
+{
+	InterfaceMesh->Load_Model(name, 1);
+}
+
 // @0x61E8B0
-void StarbaseShipCustomizeInterface::Unknown_61E8B0() {
+int *StarbaseShipCustomizeInterface::Unknown_61E8B0() {	// NAME 1 neutral: returns client->Unknown_74C960(AvatarID), element type unnamed
 	SpaceClientClass *client = SBaseView->Client;
 	const int &id = client->AvatarID;	// NAME 3 agree qwen+sonnet
-	client->Unknown_74C960(id);
+	return(client->Unknown_74C960(id));
 }
 
 
@@ -2176,16 +2186,6 @@ void StarbaseShipCustomizeInterface::Unknown_61F690()
 	SpaceClientClass *client = Client->As_Space_Client();
 	int id = client->PlayerID;	// NAME 3 agree qwen+sonnet
 	client->Send_Packet(&RecustomizeShipDonePacketClass(id, Desc));
-}
-
-void StarbaseShipCustomizeInterface::Unknown_61E860()
-{
-	InterfaceMesh->Load_Model(NULL, 0);
-}
-
-void StarbaseShipCustomizeInterface::Unknown_61E880(const char *name)
-{
-	InterfaceMesh->Load_Model(name, 1);
 }
 
 // Notes (CS21, 2026-11-05; SC1, 2026-11-05). The file is the client's ui_ship_cust.cpp (__FILE__ 0xB896B8; its

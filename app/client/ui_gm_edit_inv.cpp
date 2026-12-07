@@ -147,10 +147,10 @@ bool GMEditInvInterfaceClass::Process_Input(int key)
 		case 12:
 			SoundLibrary::Play_2D_Sound("fontclick.wav", 2);
 			Process_Selection(key - 6);
-			Items.size();	// dead read (D130, not the client's code): spends the inline budget so the expanded 0x6B0820 calls the map's lower_bound 0x6B18E0 out of line as the client does
+
 			return(true);
 	}
-	return(false);
+	return(InterfaceMemberClass::Process_Input(key));
 }
 
 // 0x6B0290
@@ -322,8 +322,8 @@ void GMEditInvInterfaceClass::Unknown_6B1000()  // NAME 1 neutral
 **	0x6B2450 close it (the sibling window 0x6B2460, GM_VIEW_MISSION_LOG's, follows). cpacket.cpp's 0x73F2E0 makes
 **	it for GM_EDIT_PLAYER_INVENTORY 234 (it includes this window's header). The base is ChatPanelUIBase
 **	(0x56D280, 40 slots), which the table 0xAFDC6C shares slots 1-20, 25, 27-30 and 32-39 with.
-**	Every function is written and exact. Two dead reads (D130, marked, not the client's code): Names.size() in
-**	0x6B06C0 and Items.size() in slot +0x68. 0x6B0940's last test is two nested ifs: with 'on && Selected < 0'
+**	Every function is written and exact. One dead read (D130, marked, not the client's code): Names.size() in
+**	0x6B06C0. 0x6B0940's last test is two nested ifs: with 'on && Selected < 0'
 **	its four callers expand it, the client calls it. 0x6B1000 empties the list with clear(), one inline layer over
 **	erase(begin(), end()): with the erase written out the destructor (through the expanded slot +0x5C) keeps the
 **	copy's end in a stack slot and slot +0x58 walks other registers. 0x6B0F30 takes one argument it never reads

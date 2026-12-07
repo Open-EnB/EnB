@@ -73,7 +73,7 @@ template<class T> class DeltaDerivedItemArrayClass : public DeltaItemArrayClass<
 {
 public:
 	DeltaDerivedItemArrayClass(const char *name, unsigned int count);
-	~DeltaDerivedItemArrayClass() {}	// user-declared: Ship's destructor stores 0xB00B0C first (0x6F8EA9)
+	~DeltaDerivedItemArrayClass();	// user-declared: Ship's destructor stores 0xB00B0C first (0x6F8EA9)  // NAME 1: the class's (neutral)
 
 	static int UnknownGlobal;	// the per-class global at +0x04 (delta_numbering.h)
 };
@@ -82,6 +82,10 @@ template<class T> DeltaDerivedItemArrayClass<T>::DeltaDerivedItemArrayClass(cons
 	DeltaItemArrayClass<T>(name, count)
 {
 	Unknown04 = UnknownGlobal;
+}
+
+template<class T> DeltaDerivedItemArrayClass<T>::~DeltaDerivedItemArrayClass()	// NAME 1: the class's (neutral)
+{
 }
 
 #endif //__DELTA_ITEM_ARRAY_H

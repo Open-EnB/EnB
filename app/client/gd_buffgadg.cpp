@@ -168,7 +168,7 @@ BuffGadgetClass::BuffGadgetClass(ClientClass *client, BuffInfoClass *buffinfo, c
 	if (robj) {
 		robj->Add_Sub_Object(BuffCount.Peek());
 	}
-	Update_Info(info, DurationClass(Client->CurrentTime));
+	Update_Info(info, Client->Get_Time());
 	Unknown_666570();
 	Set_Unknown14(TooltipText.c_str());
 }
@@ -274,7 +274,7 @@ bool BuffGadgetClass::Unknown_666470()
 	if (Info.RemovalTime == 0) {
 		return true;
 	}
-	return DurationClass(Client->CurrentTime).Time > Info.RemovalTime.Time;
+	return Client->Get_Time().Time > Info.RemovalTime.Time;
 }
 
 // 0x6664E0

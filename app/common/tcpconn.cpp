@@ -242,7 +242,7 @@ received:
 		BigInt zero;
 		BigInt c;
 		if (n != zero && e != zero) {
-			RSAKeyClass key;
+			RSAKeyClass<MAX_UNIT_PRECISION> key;  // NAME 2 builder
 			key.Modulus = n;
 			key.Exponent = e;
 			BigInt m;
@@ -587,8 +587,8 @@ TCPListenerClass::TCPListenerClass() :
 	TCPConnectionClass::Listeners.insert(this);
 }
 
-bool TCPListenerClass::Is_Listening() { return(PortNumber != 0); }
-unsigned short TCPListenerClass::Get_Port() { return(PortNumber); }
+
+
 
 
 
@@ -789,7 +789,7 @@ void TCPListenerClass::Send_Public_Key(TCPConnectionClass *connection)
 {
 	BigInt n;
 	BigInt e;
-	const RSAKeyClass &key = KeyPair;
+	const RSAKeyClass<MAX_UNIT_PRECISION> &key = KeyPair;  // NAME 2 builder
 	n = key.Modulus;
 	e = key.Exponent;
 	unsigned char encoded[0x200];
@@ -847,7 +847,7 @@ ConnectionClass *TCPListenerClass::Get_Completed_Connection()
 						BigInt n;
 						BigInt e;
 						BigInt none;
-						const RSAKeyClass &pair = KeyPair;
+						const RSAKeyClass<MAX_UNIT_PRECISION> &pair = KeyPair;  // NAME 2 builder
 						n = pair.Modulus;
 						e = pair.Exponent;
 						if (n != none && e != none) {

@@ -11,7 +11,7 @@
 #include "..\..\wwlib\ref_ptr.h"
 #include "..\shared\auth_product.h"
 #include "fontmanager.h"	// FontSys, FontManagerClass (0xBE67C4) and fontdatabase.h's FontStringFilesClass (0xBE67BC)
-#include "gd_uimesh.h"	// the gadgets (before ui_combobox.h: its text gadget is declared only with them)
+#include "gd_uimesh.h"	// the gadgets
 #include "gd_slider.h"
 #include "assetmgr.h"
 #include "matrix3d.h"
@@ -24,8 +24,8 @@ template<class T> inline T Unknown_Clamp(T val, T lo, T hi) { if (val < lo) retu
 #include "..\shared\ro_funcs.h"
 ComboboxInterface *TheOpenComboBox;	// NAME 3 agree qwen+sonnet; was Unknown_BE5BC4: neutral (D10): the open combo box (.bss 0xBE5BC4, before ui_cpit.cpp's 0xBE5BD0) (0x57A330 sets it while the list is down)
 
-// (the header's inline: the text field shows the selected item unless it shows a label)
-inline void ComboboxInterface::Update_Text_Field() { if (!Has_Label()) TextField->Set_Text(Get_Selected_Text()); }
+// (Update_Text_Field inlined at its four sites: Select, Select_By_Text x2, Add_Item)
+
 
 #include "..\input\input.h"
 
@@ -119,7 +119,7 @@ void UIComboBoxTextClass::Set_Hover_Only(bool on)
 	HoverOnly = on;
 }
 
-// (the dead Label.c_str() after the style's assign spends the inline budget: the label's assign called, the style's stopping at _Grow, as the client's; D272)
+// 0x5786C0: Activate() calls ComboboxInterface::Activate() (inlined to InterfaceMemberClass::Activate())
 // 0x5786C0
 ComboboxInterface::ComboboxInterface(InterfaceMemberClass *owner, LayerClass *layer, RenderObjClass *model, const char *name, int select_key, int toggle_key, int width, int max_rows, const char *style) :  // NAME 2 builder
 	InterfaceMemberClass(owner->Get_View(), layer->Peek_Scene()),
@@ -143,11 +143,11 @@ ComboboxInterface::ComboboxInterface(InterfaceMemberClass *owner, LayerClass *la
 	ArrowHidden(false)
 {
 	if (style && *style) {
-		Style = style; Label.c_str();
+		Style = style;
 	}
 	AttachBone = Model->Get_Bone_Index(name);
 	Init(NULL);
-	InterfaceMemberClass::Activate();
+	Activate();
 }
 
 // Init gets the client, not the owner (0x578C6A pushes [esp+0x28], the second parameter; A4's args audit, 2026-11-26)
@@ -307,10 +307,10 @@ void ComboboxInterface::Update_Render() {
 		if (!Is_Pointer_Over()) {
 			if (Unknown_42EC60(1, 0) || Unknown_42EC60(2, 0)) {
 				Toggle_Drop_Down();
-				Items.size();
 			}
 		}
 	}
+	Unknown_57A310();
 }
 
 // 0x57A030
@@ -319,7 +319,7 @@ void ComboboxInterface::Change_View(UIViewClass *view, bool arg)
 	InterfaceMemberClass::Change_View(view, arg);
 }
 
-// The text field through Get_Selected_Text (its own read of Selected: the client's edx -> edi copy after Select's clamp); one dead Items.size() (D272) after the second Toggle_Drop_Down calls Scroll_To_Selected 0x57B2F0 and size() as the client (without it 110)
+// The text field through Get_Selected_Text (its own read of Selected: the client's edx -> edi copy after Select's clamp); falls through to InterfaceMemberClass::Process_Input(key)
 // 0x57A060
 bool ComboboxInterface::Process_Input(int key)
 {
@@ -334,66 +334,16 @@ bool ComboboxInterface::Process_Input(int key)
 		default:
 			if (key >= 3) {
 				Select(TopItem + key - 3);
-				Toggle_Drop_Down(); Items.size();
+				Toggle_Drop_Down();
 			}
 			break;
 	}
-	return(false);
+	return(InterfaceMemberClass::Process_Input(key));
 }
 
 // 0x57A310
 void ComboboxInterface::Unknown_57A310()  // NAME 1 neutral
 {
-}
-
-// 0x57AAB0
-void ComboboxInterface::Update_Rows()
-{
-	for (int i = 0; i < NumRows; i++) {
-		if (i <= RowsShown && RowsShown != 0.0f && i + TopItem < Items.size()) {
-			if (Rows[i]->Hidden) {
-				Rows[i]->Enable(true);
-				Rows[i]->Unknown_8C(false);
-			}
-			Rows[i]->Text->Change_Text(Items[i + TopItem].c_str(), 0);
-			if (i + TopItem == Selected) {
-				Rows[i]->Selected = true;
-			} else {
-				Rows[i]->Selected = false;
-			}
-		} else {
-			if (!(Rows[i]->Hidden)) {
-				Rows[i]->Enable(false);
-				Rows[i]->Unknown_8C(true);
-			}
-			Rows[i]->Text->Change_Text(" ", 0);
-		}
-	}
-}
-
-// 0x57AC70
-void ComboboxInterface::Select(int index)
-{
-	if (index >= (int)Items.size()) {
-		index = Items.size() - 1;
-	}
-	Selected = index;
-	Update_Text_Field();
-	Owner->Process_Input(SelectKey);
-}
-
-// 0x57AD50
-void ComboboxInterface::Select_By_Text(const char *text)
-{
-	for (unsigned i = 0; i < Items.size(); i++) {
-		if (strncmp(text, Items[i].c_str(), strlen(text)) == 0) {
-			Selected = i;
-			Update_Text_Field();
-			return;
-		}
-	}
-	Selected = 0;
-	Update_Text_Field();
 }
 
 // 0x57A330
@@ -439,7 +389,7 @@ void ComboboxInterface::Update_Drop_Down()
 				Deactivate();
 				drop->Set_Hidden(0);
 				if ((int)Items.size() > NumRows) {
-					Slider->Attach(Unknown_497300(Mesh->Peek_Object()), false, 0);
+					Slider->Attach(Create_Peek(Mesh->Peek_Object()), false, 0);
 					Slider->Set_Range((float)(Items.size() - NumRows + 1), 1.0f, true);
 					Slider->Enable(true);
 					Slider->Unknown_66FD80(false);
@@ -466,7 +416,7 @@ void ComboboxInterface::Update_Drop_Down()
 				}
 				if ((int)Items.size() > NumRows) {
 					Slider->Unknown_66E3A0();
-					Slider->Attach(Unknown_497300(Mesh->Peek_Object()), false, 0);
+					Slider->Attach(Create_Peek(Mesh->Peek_Object()), false, 0);
 					Slider->Set_Range((float)(Items.size() - NumRows + 1), 1.0f, true);
 					Slider->Enable(true);
 					Slider->Set_Value((float)TopItem, 0);
@@ -482,6 +432,56 @@ void ComboboxInterface::Update_Drop_Down()
 			break;
 	}
 	drop->Release_Ref();
+}
+
+// 0x57AAB0
+void ComboboxInterface::Update_Rows()
+{
+	for (int i = 0; i < NumRows; i++) {
+		if (i <= RowsShown && RowsShown != 0.0f && i + TopItem < Items.size()) {
+			if (Rows[i]->Hidden) {
+				Rows[i]->Enable(true);
+				Rows[i]->Unknown_8C(false);
+			}
+			Rows[i]->Text->Change_Text(Items[i + TopItem].c_str(), 0);
+			if (i + TopItem == Selected) {
+				Rows[i]->Selected = true;
+			} else {
+				Rows[i]->Selected = false;
+			}
+		} else {
+			if (!(Rows[i]->Hidden)) {
+				Rows[i]->Enable(false);
+				Rows[i]->Unknown_8C(true);
+			}
+			Rows[i]->Text->Change_Text(" ", 0);
+		}
+	}
+}
+
+// 0x57AC70
+void ComboboxInterface::Select(int index)
+{
+	if (index >= (int)Items.size()) {
+		index = Items.size() - 1;
+	}
+	Selected = index;
+	if (!Has_Label()) TextField->Set_Text(Get_Selected_Text());
+	Owner->Process_Input(SelectKey);
+}
+
+// 0x57AD50
+void ComboboxInterface::Select_By_Text(const char *text)
+{
+	for (unsigned i = 0; i < Items.size(); i++) {
+		if (strncmp(text, Items[i].c_str(), strlen(text)) == 0) {
+			Selected = i;
+			if (!Has_Label()) TextField->Set_Text(Get_Selected_Text());
+			return;
+		}
+	}
+	Selected = 0;
+	if (!Has_Label()) TextField->Set_Text(Get_Selected_Text());
 }
 
 // 0x57AE70
@@ -514,10 +514,9 @@ void ComboboxInterface::Add_Item(const char *text)
 	NumRows++;
 	NumRows = min(MaxRows, NumRows);
 	Items.push_back(std::string(text));
-	Items.size(); Items.size();	// dead reads (D272): they spend the nested budget, so the string's _Tidy goes out of line as in the client
 	if (Items.size() == 1) {
 		Selected = 0;
-		Update_Text_Field();
+		if (!Has_Label()) TextField->Set_Text(Get_Selected_Text());
 	}
 }
 

@@ -24,7 +24,7 @@
 
 #include "unknown_msgbox.h"
 
-inline RenderObjClass *UIPing_Peek_Model(ButtonGadgetClass *button) { return(button->RObj); }	// (an inline accessor: 0x5D85B0 loads the model in each branch)  // NAME 1: neutral
+
 // 0xB84410: the rows' labels
 static const char *UIPingLabels[3] = {	// NAME 3 agree qwen+sonnet: neutral (D10)
 	"Latency : ",
@@ -273,11 +273,11 @@ void PingInterface::Unknown_5D85B0()
 	RefCountPtr<FontSys> text;
 	if (Button) {
 		if (rtt > 500.0f) {
-			Unknown_496110(UIPing_Peek_Model(Button), 1.0f, 0.0f, 0.0f);
+			Unknown_496110(Button->Peek_Render_Obj(), 1.0f, 0.0f, 0.0f);
 		} else if (rtt < 200.0f) {
-			Unknown_496110(UIPing_Peek_Model(Button), 0.0f, 1.0f, 0.0f);
+			Unknown_496110(Button->Peek_Render_Obj(), 0.0f, 1.0f, 0.0f);
 		} else {
-			Unknown_496110(UIPing_Peek_Model(Button), 1.0f, 1.0f, 0.0f);
+			Unknown_496110(Button->Peek_Render_Obj(), 1.0f, 1.0f, 0.0f);
 		}
 	}
 

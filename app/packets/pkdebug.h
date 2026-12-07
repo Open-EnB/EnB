@@ -18,6 +18,16 @@
 
 #include "pk.h"
 
+// The client sends 30 with its debug mode and 33 with a flag; the name table 0xBB3A74 has those names at 31 and 34, so it
+// has one row too many somewhere above them: the rows 0 to 30 get no enumerator until it is known which.
+enum DebugCommandEnum	// NAME 2 builder: the name table 0xBB3A74 (DebugPacketClass::DebugIdx)
+{
+	DEBUG_COMMAND_SET_DEBUG_MODE = 30,	// NAME 2 builder: 'Set_debug_mode' of 0xBB3A74, what 0x728240 sends
+	DEBUG_COMMAND_APPLY_DAMAGE,	// NAME 2 builder: 'Apply_damage' of 0xBB3A74
+	DEBUG_COMMAND_SNOOP,	// NAME 2 builder: 'Snoop' of 0xBB3A74
+	DEBUG_COMMAND_SET_SUPER_CLIENT	// NAME 2 builder: 'Set_super_client' of 0xBB3A74, what 0x728010 sends
+};
+
 // opcode 26 (0x001A, DEBUG): vtable 0xB0A1D0, constructor 0x880340, 0x18 bytes
 class DebugPacketClass : public VirtualPacketClass  // NAME 3 agree qwen+sonnet: Net-7's opcode name DEBUG (the Net-7 opcode table; no structure check)
 {

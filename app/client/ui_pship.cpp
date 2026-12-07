@@ -47,15 +47,15 @@ bool PlayerShipInterface::Process_Input(int key)
 	switch (key - 5) {
 		case 1:
 			SoundLibrary::Play_2D_Sound("ButtonClick01.wav", 2);
-			sclient->Unknown_74D990(0x13, "Facing not implemented.", 0);
+			sclient->Unknown_74D990(CHAT_TYPE_ERROR_SYSTEM, "Facing not implemented.", 0);
 			return(true);
 		case 2:
 			SoundLibrary::Play_2D_Sound("ButtonClick01.wav", 2);
-			sclient->Unknown_74D990(0x13, "Tracking not implemented.", 0);
+			sclient->Unknown_74D990(CHAT_TYPE_ERROR_SYSTEM, "Tracking not implemented.", 0);
 			return(true);
 		case 3:
 			SoundLibrary::Play_2D_Sound("ButtonClick01.wav", 2);
-			sclient->Unknown_74D990(0x13, "Orient not implemented.", 0);
+			sclient->Unknown_74D990(CHAT_TYPE_ERROR_SYSTEM, "Orient not implemented.", 0);
 			return(true);
 	}
 	return(MFDInterface::Process_Input(key));

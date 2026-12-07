@@ -58,7 +58,7 @@ class MinValueFunctionClass : public AttribValueFunctionClass  // NAME 3 agree q
 {
 public:
 	MinValueFunctionClass();																		// 0x4DAD50
-	virtual ~MinValueFunctionClass() {}														// 0x4DADC0
+	virtual ~MinValueFunctionClass();														// 0x4DADC0  // NAME 2 builder
 	virtual void Add(float value);																// 0x4DAE00
 	virtual void Remove(float value);															// 0x4DB010
 	virtual void Replace(float old_value, float new_value);								// 0x4DB0A0
@@ -75,7 +75,7 @@ class MaxValueFunctionClass : public AttribValueFunctionClass  // NAME 3 agree q
 {
 public:
 	MaxValueFunctionClass();																		// 0x4DB3B0
-	virtual ~MaxValueFunctionClass() {}														// 0x4DB420
+	virtual ~MaxValueFunctionClass();														// 0x4DB420  // NAME 2 builder
 	virtual void Add(float value);																// 0x4DB460
 	virtual void Remove(float value);															// 0x4DB670
 	virtual void Replace(float old_value, float new_value);								// 0x4DB700
@@ -93,9 +93,9 @@ class AttribFunctionModClass : public AttribModClass  // NAME 2: what it is
 public:
 	AttribFunctionModClass(const RefCountPtr<AttribValueFunctionClass> &function, int type, void *owner);	// 0x4DB990
 	virtual ~AttribFunctionModClass();															// 0x4DBAA0
-	virtual int Get_Type() { return Type; }													// 0x4DBB40
+	virtual int Get_Type();																		// 0x4DBB40  // NAME 2 builder: the base's
 	virtual float Get_Value();																		// 0x4DBB60
-	virtual void *Get_Owner() { return Owner; }												// 0x4DBBA0
+	virtual void *Get_Owner();																// 0x4DBBA0  // NAME 2 builder: the base's
 
 	RefCountPtr<AttribValueFunctionClass> ValueFunction;									// +0x04
 	int Type;																							// +0x08  // NAME 2: as AttribModValueClass

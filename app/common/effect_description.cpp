@@ -256,7 +256,7 @@ static std::pair<std::string, std::string> Find_Value_Tag(const std::string &tex
 
 // 0x8335D0 (top-tested loop as the client; find out of line through the dead read below)
 // Text with each value tag replaced by the next of values
-static std::string Fill_Values(const std::string &text, const std::vector<float> &values)  // NAME 3 agree qwen+sonnet: what it does
+std::string Fill_Values(const std::string &text, const std::vector<float> &values)  // NAME 3 agree qwen+sonnet [text 2, values 2]: what it does
 {
 	std::string result = text;
 	std::vector<float>::const_iterator value_iterator = values.begin();

@@ -1,7 +1,7 @@
 #include "client_item_property_special_level_requirement.h"
 #include <stdlib.h>
 #include "..\sclient.h"
-#include "..\aux_skill.h"
+#include "..\..\shared\auxdata\aux_skill.h"
 #include "..\..\shared\auxdata\auxdata.h"
 #include "..\..\shared\auth_product.h"
 // (the set-field find by an AuxDataName: auxdata.h's Find_Valid; BD3, was this file's copy Unknown_Find_Valid)
@@ -88,7 +88,7 @@ std::vector<ClientItemPropertySpecialLineStruct> ClientItemPropertySpecialLevelR
 	return(lines);
 }
 
-// 0x531080 (the dead aux_data->Items.size() in the failure branch spends the inline budget: the Cast 0x531590 called out of line, as the client's; D272)
+// 0x531080 (no dead read left; Value through Get_Value() is one inline too many: residue 59)
 bool ClientItemPropertySpecialLevelRequirementClass::Is_Usable()
 {
 	AuxDataClass *aux_data = (AuxDataClass *)SpaceClient->AuxData;	// NAME 2 builder

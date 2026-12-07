@@ -465,11 +465,11 @@ typedef SignalBaseClass::MemberCallback<GadgetClass, AvatarCreationInterface, vo
 
 
 
-
-
+static const char *UIAvatrGenders[2] = { "AM", "AF" };	// 0xB7B114: the models' gender prefix  // NAME 1: neutral (D10)
+static const char *UIAvatrRaces[3] = { "T", "J", "P" };		// 0xB7B11C: the models' race prefix  // NAME 1: neutral (D10)
 static int UIAvatrEnvMaps[3] = { 100003, 100004, 100002 };	// 0xB7B128: the environment maps' base asset by race  // NAME 1: neutral (D10)
 
-// The tutorial lines through Get_Instance() and two dead Peek_Model() after the second palette site (D272) send both palette models' ~RefCountPtr out as
+// The tutorial lines through Get_Instance() and Create_Peek in Unknown_Set_Palette send both palette models' ~RefCountPtr out as
 // 0x5543C0 / 0x554478; the +0x1BC pair's inline constructor holds the AvatarDescriptionClass this / EH state after +0x1C0 as the client
 // 0x553AF0
 AvatarCreationInterface::AvatarCreationInterface(UIViewClass *view, LayerClass &layer, bool keep) :
@@ -520,7 +520,7 @@ AvatarCreationInterface::AvatarCreationInterface(UIViewClass *view, LayerClass &
 	Unknown08C->Unknown_67A250();
 	Unknown08C->Unknown_67ACE0(0);
 	Unknown08C->Unknown_67AB20(0, "fe_avatar00");
-	RefCountPtr<RenderObjClass> model = Unknown_497300(Unknown08C->Peek_Model());
+	RefCountPtr<RenderObjClass> model = Create_Peek(Unknown08C->Peek_Model());	// NAME 2 builder: the render object it peeks
 	Unknown08C->SceneCamera->Set_Clip_Planes(1.0f, 500.0f);
 	if (Unknown08C->ViewRObjs[1] == NULL) {
 		Unknown08C->Unknown_67AB20(1, "FE01C");
@@ -586,7 +586,7 @@ AvatarCreationInterface::AvatarCreationInterface(UIViewClass *view, LayerClass &
 	if (!keep && !back) {
 		Unknown_Set_Palette("fa_skin_color.tga");
 		Unknown_557950(2, 1, 0);
-		Unknown_Set_Palette("fa_avatar_color.tga"); Unknown08C->Peek_Model();	// device (D302): dead-read x1, holds 0x553AF0 (two units after this site: the env map's Get_Desc() is one)
+		Unknown_Set_Palette("fa_avatar_color.tga");
 		Unknown_557950(0, 1, 0);
 		Unknown_557950(1, 1, 0);
 		Unknown_557950(3, 1, 0);
@@ -906,7 +906,7 @@ void AvatarCreationInterface::Unknown_556290()
 // 0x556630
 void AvatarCreationInterface::Unknown_556630(int tab, bool on)
 {
-	RefCountPtr<RenderObjClass> model = Unknown_497300(Unknown08C->Peek_Model());
+	RefCountPtr<RenderObjClass> model = Create_Peek(Unknown08C->Peek_Model());	// NAME 2 builder: the render object it peeks
 	int i;
 	switch (tab) {
 		case 0:
@@ -993,7 +993,7 @@ void AvatarCreationInterface::Unknown_556B20(int tab)
 		return;
 	}
 	Unknown088 = tab;
-	RefCountPtr<RenderObjClass> model = Unknown_497300(Unknown08C->Peek_Model());
+	RefCountPtr<RenderObjClass> model = Create_Peek(Unknown08C->Peek_Model());	// NAME 2 builder: the render object it peeks
 	RefCountPtr<RenderObjClass> frame = Create_Get(model->Get_Sub_Object_By_Name("FRAME_COLOR"));
 	switch (tab) {
 		case 0:
@@ -1035,8 +1035,50 @@ void AvatarCreationInterface::Unknown_556B20(int tab)
 			Unknown094->Unknown_88();
 			Unknown094->Unknown_8C();
 			{ AvatarClass *avatar = (AvatarClass *)Unknown094->Peek_Model(); avatar->Set_Head_Mode(false);	// NAME 2 builder
-			} frame.Peek();	// device (D302): dead-read x1, holds 0x556B20; a dead Peek() (D130; not the client's): it spends VC6's inline budget, so the palette helper's copies call their ~RefCountPtr out of line (six before the head-mode setter took the flag)
+			}
 			break;
+	}
+}
+
+// The bottom buttons held (gadget.cpp's 0xBE5F24 / 0xBE5F28) into the pip's turn / pan / zoom rates; the rates are .rdata constants (0xAEF964-0xAEF96C)
+// 0x556F80
+void AvatarCreationInterface::Unknown_556F80()
+{ static const float turn = 2.0f; static const float pan = 0.75f; static const float zoom = 1.0f;
+	if (LeftStuckOn == Unknown098[5] ? true : RightStuckOn == Unknown098[5]) {
+		Unknown094->Set_Turn_Speed_X(-turn);
+	} else if (LeftStuckOn == Unknown098[6] ? true : RightStuckOn == Unknown098[6]) {
+		Unknown094->Set_Turn_Speed_X(turn);
+	} else {
+		Unknown094->TurnSpeedX = 0.0f;
+		Unknown094->TurnSpeedY = 0.0f;
+	}
+	if (LeftStuckOn == Unknown098[13] ? true : RightStuckOn == Unknown098[13]) {
+		Unknown094->Set_Pan_Speed_X(-pan);
+	} else if (LeftStuckOn == Unknown098[12] ? true : RightStuckOn == Unknown098[12]) {
+		Unknown094->Set_Pan_Speed_X(pan);
+	} else if (LeftStuckOn == Unknown098[10] ? true : RightStuckOn == Unknown098[10]) {
+		Unknown094->Set_Pan_Speed_Y(-pan);
+	} else if (LeftStuckOn == Unknown098[11] ? true : RightStuckOn == Unknown098[11]) {
+		Unknown094->Set_Pan_Speed_Y(pan);
+	} else {
+		Unknown094->PanSpeedX = 0.0f;
+		Unknown094->PanSpeedY = 0.0f;
+	}
+	if (LeftStuckOn == Unknown098[7] ? true : RightStuckOn == Unknown098[7]) {
+		Unknown094->Set_Zoom_Speed(-zoom);
+	} else if (LeftStuckOn == Unknown098[8] ? true : RightStuckOn == Unknown098[8]) {
+		Unknown094->Set_Zoom_Speed(zoom);
+	} else {
+		Unknown094->ZoomSpeed = 0.0f;
+	}
+	if (Unknown088 == 1) {
+		if (LeftStuckOn == Unknown098[33] ? true : RightStuckOn == Unknown098[33]) {
+			Unknown_55B540(1);
+			return;
+		}
+		if (LeftStuckOn == Unknown098[34] ? true : RightStuckOn == Unknown098[34]) {
+			Unknown_55B540(2);
+		}
 	}
 }
 
@@ -1056,6 +1098,98 @@ void AvatarCreationInterface::Unknown_5571D0()
 		Unknown_556630(0, true);
 		if (Unknown094) Unknown094->Enable(true);
 	}
+}
+
+// Random Appearance (exact, B36: each count through Get_Unknown20(), the palettes through Set_Palette's layer): the head
+// and face on tabs 0 / 1, the body and clothes on tabs 0 / 2, each choice from 0 to its count; a female avatar has hair and no beard
+// 0x557290
+void AvatarCreationInterface::Unknown_557290()
+{
+	RefCountPtr<AvatarClass> desc = Create_Peek(Unknown08C->Peek_Unknown194());
+	int gender = desc->Desc.Gender;
+	if (Unknown088 == 0 || Unknown088 == 1) {
+		desc->Unknown_77F000(TheRandom(0, Unknown2DC->Get_Unknown20()));
+		if (gender == 1) {
+			desc->Unknown_77FC20(TheRandom(1, Unknown2E0->Get_Unknown20()), true);
+			desc->Unknown_77FD30(0, true);
+		} else {
+			desc->Unknown_77FC20(TheRandom(0, Unknown2E0->Get_Unknown20()), true);
+			desc->Unknown_77FD30(TheRandom(0, Unknown2E4->Get_Unknown20()), true);
+		}
+		desc->Unknown_77FCE0(TheRandom(0, Unknown2F0->Get_Unknown20()), true);
+		desc->Unknown_77FC90(TheRandom(0, Unknown2F4->Get_Unknown20()), true);
+		Unknown_Set_Palette("fa_skin_color.tga");
+		Unknown_557950(2, 0, 0);
+		Unknown_Set_Palette("fa_avatar_color.tga");
+		Unknown_557950(0, 0, 0);
+		Unknown_557950(1, 0, 0);
+		desc->Unknown_7857D0(TheRandom(0, Unknown2E8->Get_Unknown20()));
+		Unknown_558170();
+		Unknown_55A550(1, false, 0.0f, 0.0f);
+	}
+	if (Unknown088 == 0 || Unknown088 == 2) {
+		int body = TheRandom(0, 2);
+		int pants = TheRandom(0, 2);
+		desc->Unknown_77E9D0(body, pants, true);
+		Unknown_Set_Palette("fa_avatar_color.tga");
+		Unknown_557950(3, 0, 0);
+		Unknown_557950(4, 0, 0);
+		Unknown_557950(5, 0, 0);
+		Unknown_557950(6, 0, 0);
+		Unknown_558060();
+		Unknown_55A550(0, false, 0.0f, 0.0f);
+	}
+	Unknown_559350();
+	desc->Unknown_780810(Unknown08C->Peek_Environment_Map_Manager());
+	if (Unknown1BC.Part == 2) {
+		Unknown_Set_Palette("fa_skin_color.tga");
+	} else {
+		Unknown_Set_Palette("fa_avatar_color.tga");
+	}
+}
+
+// A colour from the palette at a point (the cases in the client's jump-table order, stored or the description's per case, two 0x496C00 calls): the description's
+// default (a = 1, b = 0), the one kept for the part (b = 1) or a random one (a = 0, then a random metal too))
+// 0x557950
+void AvatarCreationInterface::Unknown_557950(int which, bool keep, bool stored)
+{
+	RefCountPtr<RenderObjClass> model = Create_Peek(Unknown08C->Peek_Model());	// NAME 2 builder: the render object it peeks
+	RefCountPtr<AvatarClass> avatar = Create_Peek(Unknown08C->Peek_Unknown194());
+	if (avatar.Peek() != NULL) {
+
+
+	Vector2 uv;
+	if (keep) {
+		switch (which) {
+			case 1: if (stored) uv = Unknown184[1]; else uv = avatar->Desc.Get_Eye_Offset(); break;
+			case 0: if (stored) uv = Unknown184[0]; else uv = avatar->Desc.Get_Hair_Offset(); break;
+			case 2: if (stored) uv = Unknown184[2]; else uv = avatar->Desc.Get_Skin_Offset(); break;
+			case 3: if (stored) uv = Unknown184[3]; else uv = avatar->Desc.Get_Shirt_Primary_Offset(); break;
+			case 4: if (stored) uv = Unknown184[4]; else uv = avatar->Desc.Get_Shirt_Secondary_Offset(); break;
+			case 5: if (stored) uv = Unknown184[5]; else uv = avatar->Desc.Get_Pants_Primary_Offset(); break;
+			case 6: if (stored) uv = Unknown184[6]; else uv = avatar->Desc.Get_Pants_Secondary_Offset(); break;
+		}
+	} else {
+		uv.X = TheRandom(0, 100) * 0.01f;
+		uv.Y = TheRandom(0, 100) * 0.01f;
+	}
+
+
+	RefCountPtr<RenderObjClass> palette = Create_Get(model->Get_Sub_Object_By_Name("COLOR_PALETTE"));
+	Vector3 color;
+	if (stored) Unknown_496C00(palette.Peek(), uv.X, 1.0f - uv.Y, &color); else Unknown_496C00(palette.Peek(), uv.X, uv.Y, &color);
+	switch (which) {
+		case 1: avatar->Set_Eye_Color(color); break;
+		case 0: avatar->Set_Hair_Color(color, true); break;
+		case 2: avatar->Unknown_780680(0, color); break;
+		case 3: avatar->Unknown_780680(1, color); if (!keep) avatar->Unknown_780790(1, TheRandom(-1, 2)); break;
+		case 4: avatar->Unknown_780680(2, color); if (!keep) avatar->Unknown_780790(2, TheRandom(-1, 2)); break;
+		case 5: avatar->Unknown_780680(3, color); if (!keep) avatar->Unknown_780790(3, TheRandom(-1, 2)); break;
+		case 6: avatar->Unknown_780680(4, color); if (!keep) avatar->Unknown_780790(4, TheRandom(-1, 2)); break;
+	}
+	Unknown184[which].X = uv.X;
+	Unknown184[which].Y = stored ? uv.Y : 1.0f - uv.Y;
+	Unknown_55AE50(); }
 }
 
 // 0x558060
@@ -1091,18 +1225,134 @@ void AvatarCreationInterface::Unknown_558170()
 	Unknown_55B540(0);
 }
 
-// 0x5598A0
-void AvatarCreationInterface::Unknown_5598A0()
+// 0x5582A0 (the gender button: the offsets saved for the old
+// gender; the other gender's avatar kept at +0x1CC comes back (+0x2D8), or the first time a copy of this one
+// in the other gender with the palettes' default colours; the old description is then kept at +0x1CC)
+// (the avatars' descriptions through Get_Desc(): with the member read directly the last ~RefCountPtr<AvatarClass> is called, the client inlines it)
+void AvatarCreationInterface::Unknown_5582A0()
 {
-	Unknown_556630(0, true);
-	if (Unknown094) Unknown094->Enable(true);
+	RefCountPtr<RenderObjClass> model = Create_Peek(Unknown08C->Peek_Model());	// NAME 2 builder: the render object it peeks
+	RefCountPtr<AvatarClass> desc = Create_Peek(Unknown08C->Peek_Unknown194());
+	AvatarDescriptionClass old(*desc->Get_Desc());	// NAME 2 builder: the description before the switch
+	Unknown08C->Unknown_67C270(Unknown184, 7, old.Gender);
+	Vector2 *v164 = &Unknown164;
+	Unknown08C->Unknown_67C310(v164, old.Gender);
+	Vector3 *v170 = &Unknown170;
+	Unknown08C->Unknown_67C380(v170, old.Gender);
+	desc->Get_Desc()->Gender = (desc->Get_Desc()->Gender == 0);
+	Update_Gender_Text();
+	if (Unknown2D8) {
+		Unknown08C->Unknown_67A3F0();
+		Unknown08C->Unknown_67A440(&Unknown1CC, false);
+		Unknown_559900();
+		Unknown08C->Unknown_67C200(Unknown184, 7, Unknown1CC.Gender);
+		Unknown08C->Unknown_67C2E0(v164, Unknown1CC.Gender);
+		Unknown08C->Unknown_67C340(v170, Unknown1CC.Gender);
+	} else {
+		AvatarDescriptionClass copy(*desc->Get_Desc());	// NAME 2 builder: the description in the other gender
+		Unknown08C->Unknown_67A3F0();
+		Unknown08C->Unknown_67A440(&copy, true);
+		Unknown_559900();
+		Unknown_Set_Palette("fa_skin_color.tga");
+		Unknown_557950(2, 1, 0);
+		Unknown_Set_Palette("fa_avatar_color.tga");
+		Unknown_557950(0, 1, 0);
+		Unknown_557950(1, 1, 0);
+		Unknown_557950(3, 1, 0);
+		Unknown_557950(4, 1, 0);
+		Unknown_557950(5, 1, 0);
+		Unknown_557950(6, 1, 0);
+		v164->X = 0.5f;
+		v164->Y = 0.5f;
+		v170->X = 0.5f;
+		v170->Y = 0.5f;
+		v170->Z = 1.0f;
+	}
+	Unknown1CC = old;
+	Unknown2D8 = true;
+	Unknown_559350();
+	RefCountPtr<AvatarClass> avatar = Create_Peek(Unknown08C->Peek_Unknown194());
+	avatar->Unknown_780810(Unknown08C->Peek_Environment_Map_Manager());
+	avatar->Unknown232 = true;
+	Unknown094->Unknown_84(avatar);
+	Unknown08C->Stop_Speech();
+	if (avatar->Get_Desc()->Gender == 1) {
+		Unknown08C->Queue_Speech("1492_00_350se.mp3");
+	} else {
+		Unknown08C->Queue_Speech("1492_00_349se.mp3");
+	}
 }
 
-// 0x5598D0
-void AvatarCreationInterface::Unknown_5598D0()
+// Both types read up front, the step as --x < 0; the envmaps through the inline Peek_Environment_Map_Manager() (the client's eax / edx)
+// 0x558D30
+void AvatarCreationInterface::Unknown_558D30(int dir)
 {
-	Unknown_556630(0, false);
-	if (Unknown094) Unknown094->Enable(false);
+	RefCountPtr<AvatarClass> desc = Create_Peek(Unknown08C->Peek_Unknown194());
+	int body = desc->Desc.Body_Type;
+	int pants = desc->Desc.Pants_Type;
+	if (dir == 2) {
+		body = (body + 1) % 3;
+	} else if (dir == 1) {
+		if (--body < 0) {
+			body = 2;
+		}
+	}
+	desc->Unknown_77E9D0(body, pants, true);
+	desc->Unknown_780810(Unknown08C->Peek_Environment_Map_Manager());
+	Unknown094->Unknown_84(desc);
+}
+
+// As 0x558D30's
+// 0x558EA0
+void AvatarCreationInterface::Unknown_558EA0(int dir)
+{
+	RefCountPtr<AvatarClass> desc = Create_Peek(Unknown08C->Peek_Unknown194());
+	int body = desc->Desc.Body_Type;
+	int pants = desc->Desc.Pants_Type;
+	if (dir == 2) {
+		pants = (pants + 1) % 3;
+	} else if (dir == 1) {
+		if (--pants < 0) {
+			pants = 2;
+		}
+	}
+	desc->Unknown_77E9D0(body, pants, true);
+	desc->Unknown_780810(Unknown08C->Peek_Environment_Map_Manager());
+	Unknown094->Unknown_84(desc);
+}
+
+// A female avatar skips hair 0 (the client calls itself again); the choice and the envmaps through inline getters
+// 0x559010
+void AvatarCreationInterface::Unknown_559010(int dir)
+{
+	if (dir == 1) {
+		Unknown2E0->Unknown_585CC0();
+	} else {
+		Unknown2E0->Unknown_585C90();
+	}
+	RefCountPtr<AvatarClass> desc = Create_Peek(Unknown08C->Peek_Unknown194());
+	if (desc->Desc.Gender == 1 && Unknown2E0->Unknown18 == 0) {
+		Unknown_559010(dir);
+		return;
+	}
+	Unknown08C->Peek_Unknown194()->Unknown_77FC20(Unknown2E0->Get_Value(), true);
+	desc->Unknown_780810(Unknown08C->Peek_Environment_Map_Manager());
+	Unknown094->Unknown_84(desc);
+}
+
+// The choice and the envmaps through inline getters (the client's load order)
+// 0x5591E0
+void AvatarCreationInterface::Unknown_5591E0(int dir)
+{
+	if (dir == 1) {
+		Unknown2E4->Unknown_585CC0();
+	} else {
+		Unknown2E4->Unknown_585C90();
+	}
+	Unknown08C->Peek_Unknown194()->Unknown_77FD30(Unknown2E4->Get_Value(), true);
+	RefCountPtr<AvatarClass> desc = Create_Peek(Unknown08C->Peek_Unknown194());
+	desc->Unknown_780810(Unknown08C->Peek_Environment_Map_Manager());
+	Unknown094->Unknown_84(desc);
 }
 
 // The avatar's Desc through avatar.h's Get_Desc, out of line in the client (0x559490, emitted here)
@@ -1121,6 +1371,61 @@ void AvatarCreationInterface::Unknown_559350()
 void CharacterViewClass::Set_Avatar_Description(AvatarDescriptionClass desc)
 {
 	Unknown088 = desc;
+}
+
+// 0x5598A0
+void AvatarCreationInterface::Unknown_5598A0()
+{
+	Unknown_556630(0, true);
+	if (Unknown094) Unknown094->Enable(true);
+}
+
+// 0x5598D0
+void AvatarCreationInterface::Unknown_5598D0()
+{
+	Unknown_556630(0, false);
+	if (Unknown094) Unknown094->Enable(false);
+}
+
+// The seven choosers from the model, their names from the gender and race read at each use (the client keeps no locals)
+// 0x559900
+void AvatarCreationInterface::Unknown_559900()
+{
+	char name[64];
+	char texture[64];
+	Unknown_559F30();
+	RefCountPtr<RenderObjClass> model = Create_Peek(Unknown08C->Peek_Model());	// NAME 2 builder: the render object it peeks
+	RefCountPtr<AvatarClass> desc = Create_Peek(Unknown08C->Peek_Unknown194());
+
+
+	_snprintf(name, sizeof(name), "%s%shead", UIAvatrGenders[desc->Desc.Gender], UIAvatrRaces[desc->Desc.Race]);
+	Unknown2DC = new UIAvatrUnknown2ECStruct(model.Peek(), name, NULL, "HEAD", false);
+	Unknown2DC->Set_Choice(desc->Desc.Head_Type);
+	Unknown2DC->Unknown_585D10();
+	_snprintf(name, sizeof(name), "%s%shair", UIAvatrGenders[desc->Desc.Gender], UIAvatrRaces[desc->Desc.Race]);
+	Unknown2E0 = new UIAvatrUnknown2ECStruct(model.Peek(), name, NULL, "HAIR", false);
+	Unknown2E0->Set_Choice(desc->Desc.Hair_Num);
+	Unknown2E0->Unknown_585D10();
+	_snprintf(name, sizeof(name), "%s%sbeard", UIAvatrGenders[desc->Desc.Gender], UIAvatrRaces[desc->Desc.Race]);
+	Unknown2E4 = new UIAvatrUnknown2ECStruct(model.Peek(), name, NULL, "BEARD", false);
+	Unknown2E4->Set_Choice(desc->Desc.Beard_Num);
+	Unknown2E4->Unknown_585D10();
+	_snprintf(name, sizeof(name), "%s%shead%02d", UIAvatrGenders[desc->Desc.Gender], UIAvatrRaces[desc->Desc.Race], desc->Desc.Head_Type);
+	_snprintf(texture, sizeof(texture), "%s%sFACETEX", UIAvatrGenders[desc->Desc.Gender], UIAvatrRaces[desc->Desc.Race]);
+	Unknown2E8 = new UIAvatrUnknown2ECStruct(model.Peek(), name, texture, "FACE", false);
+	Unknown2E8->Set_Choice(desc->Desc.Head_Texture_Num);
+	Unknown2E8->Unknown_585D10();
+	Unknown2EC = new UIAvatrUnknown2ECStruct(model.Peek(), NULL, "atattoo", "TATTOO", false);
+	Unknown2EC->Set_Choice(desc->Desc.Tattoo_Texture_Num);
+	Unknown2EC->Unknown_585D10();
+	_snprintf(name, sizeof(name), "%s%sGOGGLE", UIAvatrGenders[desc->Desc.Gender], UIAvatrRaces[desc->Desc.Race]);
+	Unknown2F0 = new UIAvatrUnknown2ECStruct(model.Peek(), name, NULL, "EYE", false);
+	Unknown2F0->Set_Choice(desc->Desc.Goggle_Num);
+	Unknown2F0->Unknown_585D10();
+	_snprintf(name, sizeof(name), "%s%sEAR", UIAvatrGenders[desc->Desc.Gender], UIAvatrRaces[desc->Desc.Race]);
+	Unknown2F4 = new UIAvatrUnknown2ECStruct(model.Peek(), name, NULL, "EAR", false);
+	Unknown2F4->Set_Choice(desc->Desc.Ear_Num);
+	Unknown2F4->Unknown_585D10();
 }
 
 // 0x559F30
@@ -1156,54 +1461,199 @@ void AvatarCreationInterface::Unknown_559F30()
 	}
 }
 
-static const char *UIAvatrGenders[2] = { "AM", "AF" };	// 0xB7B114: the models' gender prefix  // NAME 1: neutral (D10)
-static const char *UIAvatrRaces[3] = { "T", "J", "P" };		// 0xB7B11C: the models' race prefix  // NAME 1: neutral (D10)
-
-// The seven choosers from the model, their names from the gender and race read at each use (the client keeps no locals)
-// 0x559900
-void AvatarCreationInterface::Unknown_559900()
+// The body's and the head's blend weights from the point (the pip's slot +0x84 through a converted temporary)
+// 0x55A060
+void AvatarCreationInterface::Unknown_55A060(Vector2 uv)
 {
-	char name[64];
-	char texture[64];
-	Unknown_559F30();
-	RefCountPtr<RenderObjClass> model = Unknown_497300(Unknown08C->Peek_Model());
 	RefCountPtr<AvatarClass> desc = Create_Peek(Unknown08C->Peek_Unknown194());
-
-
-	_snprintf(name, sizeof(name), "%s%shead", UIAvatrGenders[desc->Desc.Gender], UIAvatrRaces[desc->Desc.Race]);
-	Unknown2DC = new UIAvatrUnknown2ECStruct(model.Peek(), name, NULL, "HEAD", false);
-	Unknown2DC->Set_Choice(desc->Desc.Head_Type);
-	Unknown2DC->Unknown_585D10();
-	_snprintf(name, sizeof(name), "%s%shair", UIAvatrGenders[desc->Desc.Gender], UIAvatrRaces[desc->Desc.Race]);
-	Unknown2E0 = new UIAvatrUnknown2ECStruct(model.Peek(), name, NULL, "HAIR", false);
-	Unknown2E0->Set_Choice(desc->Desc.Hair_Num);
-	Unknown2E0->Unknown_585D10();
-	_snprintf(name, sizeof(name), "%s%sbeard", UIAvatrGenders[desc->Desc.Gender], UIAvatrRaces[desc->Desc.Race]);
-	Unknown2E4 = new UIAvatrUnknown2ECStruct(model.Peek(), name, NULL, "BEARD", false);
-	Unknown2E4->Set_Choice(desc->Desc.Beard_Num);
-	Unknown2E4->Unknown_585D10();
-	_snprintf(name, sizeof(name), "%s%shead%02d", UIAvatrGenders[desc->Desc.Gender], UIAvatrRaces[desc->Desc.Race], desc->Desc.Head_Type);
-	_snprintf(texture, sizeof(texture), "%s%sFACETEX", UIAvatrGenders[desc->Desc.Gender], UIAvatrRaces[desc->Desc.Race]);
-	Unknown2E8 = new UIAvatrUnknown2ECStruct(model.Peek(), name, texture, "FACE", false);
-	Unknown2E8->Set_Choice(desc->Desc.Head_Texture_Num);
-	Unknown2E8->Unknown_585D10();
-	Unknown2EC = new UIAvatrUnknown2ECStruct(model.Peek(), NULL, "atattoo", "TATTOO", false);
-	Unknown2EC->Set_Choice(desc->Desc.Tattoo_Texture_Num);
-	Unknown2EC->Unknown_585D10();
-	_snprintf(name, sizeof(name), "%s%sGOGGLE", UIAvatrGenders[desc->Desc.Gender], UIAvatrRaces[desc->Desc.Race]);
-	Unknown2F0 = new UIAvatrUnknown2ECStruct(model.Peek(), name, NULL, "EYE", false);
-	Unknown2F0->Set_Choice(desc->Desc.Goggle_Num);
-	Unknown2F0->Unknown_585D10();
-	_snprintf(name, sizeof(name), "%s%sEAR", UIAvatrGenders[desc->Desc.Gender], UIAvatrRaces[desc->Desc.Race]);
-	Unknown2F4 = new UIAvatrUnknown2ECStruct(model.Peek(), name, NULL, "EAR", false);
-	Unknown2F4->Set_Choice(desc->Desc.Ear_Num);
-	Unknown2F4->Unknown_585D10();
+	float body[5]; Unknown_5860B0(body, uv);
+	desc->Unknown_77E900(body);
+	float face[5]; Unknown_5860B0(face, uv);
+	desc->Unknown_77E830(face);
+	Unknown164 = uv;
+	if (Unknown094) {
+		Unknown094->Unknown_84(desc);
+	}
 }
+
+// From the client's 0x55A1F0 (a pull dragged: 0 the body's (+0x160: the blend
+// weights, 0x55A060), 1 the head's (+0x16C: +0x170 / +0x174, then 0x55B540); its marker on the window model's bone)
+// 0x55A1F0
+void AvatarCreationInterface::Unknown_55A1F0(int arg)
+{
+	UIAvatrPullClass *pull;
+	if (arg == 0) {
+		pull = Unknown160;
+	} else {
+		pull = Unknown16C;
+	}
+
+	if (((Unknown_671300Class *)pull->Gadget)->Unknown64 != 0) {
+		pull->Unknown08 = true;
+	}
+	Unknown_671300Class *gadget = (Unknown_671300Class *)pull->Gadget;
+	if ((gadget->Unknown64 || gadget->Unknown65) && pull->Unknown08) {
+		AABoxClass box;
+		gadget->Get_Bounding_Box(box);
+		float x;
+		float y; float top, left, width, height;
+		Unknown_42ECF0(&x, &y);
+		x = x * 640.0f - 320.0f;
+		y = 240.0f - y * 480.0f;
+		x = WWMath::Min(x, box.Center.X + box.Extent.X);
+		x = WWMath::Max(x, box.Center.X - box.Extent.X);
+		y = WWMath::Min(y, box.Center.Y + box.Extent.Y);
+		y = WWMath::Max(y, box.Center.Y - box.Extent.Y);
+		RefCountPtr<RenderObjClass> model = Create_Peek(Unknown08C->Peek_Model());	// NAME 2 builder: the render object it peeks
+		int bone = model->Get_Sub_Object_Bone_Index(pull->Pull);
+		model->Capture_Bone(bone);
+		Matrix3D tm = pull->Pull->Get_Transform();
+		tm.Set_X_Translation(x - box.Center.X);
+		tm.Set_Y_Translation(y - box.Center.Y);
+		tm[2][3] = 0.0f; model->Control_Bone(bone, tm, false);
+		Vector2 uv; top = box.Center.Y - box.Extent.Y; left = box.Center.X - box.Extent.X;
+		width = box.Extent.X * 2.0f; height = box.Extent.Y * 2.0f;
+		uv.Set((x - left) / width, (y - top) / height);
+		if (arg == 0) {
+			Unknown_55A060(uv);
+		} else {
+			Unknown170.X = uv.X;
+			Unknown170.Y = uv.Y;
+			Unknown_55B540(0);
+		}
+	} else {
+		pull->Unknown08 = false;
+	}
+	((Unknown_671300Class *)pull->Gadget)->Clear_Button_Flags();
+}
+
+// A pull's point moved by (c, d), kept in 0 .. 1, or a random one (a bool: the client tests the low byte), in
+// ui_avatar_cust.cpp's 0x54F6F0 form with the products parenthesised; its marker placed; 0: the blend weights (0x55A060),
+// 1: the tattoo's offset (+0x170 / +0x174, the scale +0x178, avatar.cpp's 0x785C00))
+// 0x55A550
+void AvatarCreationInterface::Unknown_55A550(int a, bool random, float c, float d)
+{
+	UIAvatrPullClass *pull;
+	Vector2 point;
+	if (a == 0) {
+		pull = Unknown160;
+		point.X = Unknown164.X;
+		point.Y = Unknown164.Y;
+	} else {
+		pull = Unknown16C;
+		point.X = Unknown170.X;
+		point.Y = Unknown170.Y;
+	}
+	if (c > 0.0f) {
+		point.X = WWMath::Min(point.X + c, 1.0f);
+	} else {
+		point.X = WWMath::Max(point.X + c, 0.0f);
+	}
+	if (d > 0.0f) {
+		point.Y = WWMath::Min(point.Y + d, 1.0f);
+	} else {
+		point.Y = WWMath::Max(point.Y + d, 0.0f);
+	}
+	AABoxClass box;
+	pull->Gadget->Get_Bounding_Box(box);
+	float top, left, width, height;
+	if (random) {
+		point.X = TheRandom(0, 100) * 0.01f;
+		point.Y = TheRandom(0, 100) * 0.01f;
+	}
+	top = box.Center.Y - box.Extent.Y; left = box.Center.X - box.Extent.X;
+	width = box.Extent.X * 2.0f; height = box.Extent.Y * 2.0f;
+	RefCountPtr<RenderObjClass> model = Create_Peek(Unknown08C->Peek_Model());	// NAME 2 builder: the render object it peeks
+	int bone = model->Get_Sub_Object_Bone_Index(pull->Pull);
+	model->Capture_Bone(bone);
+	Matrix3D tm = pull->Pull->Get_Transform();
+	tm.Set_X_Translation((width * point.X) + left - box.Center.X);
+	tm.Set_Y_Translation((height * point.Y) + top - box.Center.Y);
+	tm[2][3] = 0.0f; model->Control_Bone(bone, tm, false);
+	if (a == 0) {
+		Unknown_55A060(point);
+	} else {
+		Unknown170.X = point.X;
+		Unknown170.Y = point.Y;
+		Unknown08C->Peek_Unknown194()->Unknown_785C00(Vector3(Unknown170.X, 1.0f - Unknown170.Y, Unknown170.Z));
+	}
+}
+
+// The colour pull (as ui_avatar_cust.cpp's 0x54FAA0: the gadget re-cast at each use, WWMath clamps, the point as a Vector2): dragged, it moves its marker on the
+// window model's bone and takes the palette's colour under it into the chosen part, +0x1BC)
+// 0x55A960
+void AvatarCreationInterface::Unknown_55A960()
+{
+
+	if (((Unknown_671300Class *)Unknown180->Gadget)->Unknown64) {
+		Unknown180->Unknown08 = true;
+	}
+	if ((((Unknown_671300Class *)Unknown180->Gadget)->Unknown64 || ((Unknown_671300Class *)Unknown180->Gadget)->Unknown65) && Unknown180->Unknown08) {
+		AABoxClass box;
+		Unknown180->Gadget->Get_Bounding_Box(box);
+		float x;
+		float y;
+		Unknown_42ECF0(&x, &y);
+		x = x * 640.0f - 320.0f;
+		y = 240.0f - y * 480.0f;
+		x = WWMath::Min(x, box.Center.X + box.Extent.X);
+		x = WWMath::Max(x, box.Center.X - box.Extent.X);
+		y = WWMath::Min(y, box.Center.Y + box.Extent.Y);
+		y = WWMath::Max(y, box.Center.Y - box.Extent.Y);
+		RenderObjClass *model = Unknown08C->ViewRObjs[0];	// NAME 2 builder
+		int bone = model->Get_Sub_Object_Bone_Index(Unknown180->Pull);
+		model->Capture_Bone(bone);
+		Matrix3D tm = Unknown180->Pull->Get_Transform();
+		tm.Set_X_Translation(x - box.Center.X);
+		tm.Set_Y_Translation(y - box.Center.Y);
+		model->Control_Bone(bone, tm, false);
+		Vector2 point; point.X = (x - (box.Center.X - box.Extent.X)) / (box.Extent.X + box.Extent.X);
+		point.Y = (y - (box.Center.Y - box.Extent.Y)) / (box.Extent.Y + box.Extent.Y);
+		float u; if (point.X < 0.01f) { u = 0.01f; } else if (point.X > 0.99f) { u = 0.99f; } else { u = point.X; }
+		float v; if (point.Y < 0.01f) { v = 0.01f; } else if (point.Y > 0.99f) { v = 0.99f; } else { v = point.Y; }
+		Vector3 color;
+		RenderObjGadgetClass *area = Unknown180->Gadget->As_RObjGadget(); Unknown_496C00(area->RObj, u, 1.0f - v, &color);
+		Unknown184[Unknown1BC.Part].Set(u, v);
+
+		AvatarClass *avatar = Unknown08C->Peek_Unknown194();
+		switch (Unknown1BC.Part) {
+			case 0: avatar->Set_Hair_Color(color, true); break;
+			case 1: avatar->Set_Eye_Color(color); break;
+			case 2: avatar->Unknown_780680(0, color); break;
+			case 3: avatar->Unknown_780680(1, color); Unknown_55B9A0(-1); break;
+			case 4: avatar->Unknown_780680(2, color); Unknown_55B9A0(-1); break;
+			case 5: avatar->Unknown_780680(3, color); Unknown_55B9A0(-1); break;
+			case 6: avatar->Unknown_780680(4, color); Unknown_55B9A0(-1); break;
+		}
+		avatar->Unknown_780810(Unknown08C->Peek_Environment_Map_Manager());
+	} else {
+		Unknown180->Unknown08 = false;
+	}
+	((Unknown_671300Class *)Unknown180->Gadget)->Clear_Button_Flags();
+}
+
+// The colour pull's marker onto the chosen part's point (+0x184), in ui_avatar_cust.cpp's 0x54FFC0 form
+// 0x55AE50
+void AvatarCreationInterface::Unknown_55AE50()
+{
+	AABoxClass box;
+	Unknown180->Gadget->Get_Bounding_Box(box);
+	float top = box.Center.Y - box.Extent.Y; float left = box.Center.X - box.Extent.X;
+	float width = box.Extent.X * 2.0f; float height = box.Extent.Y * 2.0f;
+	RenderObjClass *model = Unknown08C->ViewRObjs[0]; int bone = model->Get_Sub_Object_Bone_Index(Unknown180->Pull);	// NAME 2 builder [model, bone]
+	model->Capture_Bone(bone); Matrix3D tm = Unknown180->Pull->Get_Transform();
+	tm.Set_X_Translation((width * Unknown184[Unknown1BC.Part].X) + left - box.Center.X);
+	tm.Set_Y_Translation((height * Unknown184[Unknown1BC.Part].Y) + top - box.Center.Y);
+	model->Control_Bone(bone, tm, false);
+}
+
+
+
 
 // 0x55AFD0
 void AvatarCreationInterface::Update_Gender_Text()
 {
-	RefCountPtr<RenderObjClass> model = Unknown_497300(Unknown08C->Peek_Model());
+	RefCountPtr<RenderObjClass> model = Create_Peek(Unknown08C->Peek_Model());	// NAME 2 builder: the render object it peeks
 	RefCountPtr<AvatarClass> desc = Create_Peek(Unknown08C->Peek_Unknown194());
 	FontSys *text = TheFontManager->Get_Style("male_fe_avatar00", model.Peek());
 	if (Unknown08C->Peek_Unknown194()->Desc.Gender == 1) {
@@ -1302,8 +1752,43 @@ void AvatarCreationInterface::Unknown_55B540(int zoom)
 	Unknown_55A550(1, 0, 0, 0);
 }
 
-static inline RefCountPtr<RenderObjClass> Unknown_55BAC0_Model(RenderObjClass *robj) { robj->Num_Refs(); robj->Num_Refs(); return(Unknown_497300(robj)); }	// NAME 1 neutral [robj 2]: (D10). device (D302): dead-read x2 (inline layer), holds 0x55BAC0; 0x55BAC0's inline layer over 0x497300; the two dead Num_Refs() reads are a budget device (D272, provisional: not known to be the client's): with them the third temporary's and the model's ~RefCountPtr stay out of line as the client's (0x40E2D2), with one or none the third temporary's is inline (attempts.py show 0x55BAC0)
-// 0x55BAC0 (each model through gd_robj.h's Peek_Render_Obj() and the layer above; every block the same if / else of two Rotate_Y calls, as ui_avatar_cust.cpp's 0x550A10)
+// The tab buttons, and the chosen colour part's button,
+// flash; the client writes each pair out inline)
+// 0x55B650
+void AvatarCreationInterface::Unknown_55B650()
+{
+	if (Unknown088 == 0) { Unknown098[0]->IsSelected = 1; Unknown098[0]->Start_Flashing(false, NULL); } else { Unknown098[0]->IsSelected = 0; Unknown098[0]->Stop_Flashing(); }
+	if (Unknown088 == 1) { Unknown098[1]->IsSelected = 1; Unknown098[1]->Start_Flashing(false, NULL); } else { Unknown098[1]->IsSelected = 0; Unknown098[1]->Stop_Flashing(); }
+	if (Unknown088 == 2) { Unknown098[2]->IsSelected = 1; Unknown098[2]->Start_Flashing(false, NULL); } else { Unknown098[2]->IsSelected = 0; Unknown098[2]->Stop_Flashing(); }
+	if (Unknown1BC.Part == 0) { Unknown098[30]->Stop_Flashing(); Unknown098[30]->IsSelected = 1; Unknown098[30]->Start_Flashing(false, NULL); } else { Unknown098[30]->IsSelected = 0; Unknown098[30]->Stop_Flashing(); }
+	if (Unknown1BC.Part == 1) { Unknown098[31]->IsSelected = 1; Unknown098[31]->Start_Flashing(false, NULL); } else { Unknown098[31]->IsSelected = 0; Unknown098[31]->Stop_Flashing(); }
+	if (Unknown1BC.Part == 2) { Unknown098[32]->IsSelected = 1; Unknown098[32]->Start_Flashing(false, NULL); } else { Unknown098[32]->IsSelected = 0; Unknown098[32]->Stop_Flashing(); }
+	if (Unknown1BC.Part == 3) { Unknown098[39]->Stop_Flashing(); Unknown098[39]->IsSelected = 1; Unknown098[39]->Start_Flashing(false, NULL); } else { Unknown098[39]->IsSelected = 0; Unknown098[39]->Stop_Flashing(); }
+	if (Unknown1BC.Part == 4) { Unknown098[40]->IsSelected = 1; Unknown098[40]->Start_Flashing(false, NULL); } else { Unknown098[40]->IsSelected = 0; Unknown098[40]->Stop_Flashing(); }
+	if (Unknown1BC.Part == 5) { Unknown098[41]->IsSelected = 1; Unknown098[41]->Start_Flashing(false, NULL); } else { Unknown098[41]->IsSelected = 0; Unknown098[41]->Stop_Flashing(); }
+	if (Unknown1BC.Part == 6) { Unknown098[42]->IsSelected = 1; Unknown098[42]->Start_Flashing(false, NULL); } else { Unknown098[42]->IsSelected = 0; Unknown098[42]->Stop_Flashing(); }
+}
+
+// The body tab's metal (-1: none) into +0x1C0 and the chosen part; the envmaps through the inline Peek_Environment_Map_Manager()
+// 0x55B9A0
+void AvatarCreationInterface::Unknown_55B9A0(int arg)
+{
+	if (Unknown088 != 2) {
+		return;
+	}
+	RefCountPtr<AvatarClass> desc = Create_Peek(Unknown08C->Peek_Unknown194());
+	Unknown1BC.Metal = arg;
+	switch (Unknown1BC.Part) {
+		case 3: desc->Unknown_780790(1, arg); break;
+		case 4: desc->Unknown_780790(2, arg); break;
+		case 5: desc->Unknown_780790(3, arg); break;
+		case 6: desc->Unknown_780790(4, arg); break;
+	}
+	desc->Unknown_780810(Unknown08C->Peek_Environment_Map_Manager());
+}
+
+// Unknown_55BAC0: each model through gd_robj.h's Peek_Render_Obj() and ref_ptr.h's Create_Peek (0x497300); every block picks between two Rotate_Y calls with a conditional
+// 0x55BAC0 (an if / else of the same two calls inlines the third temporary's ~RefCountPtr, which the client calls)
 void AvatarCreationInterface::Unknown_55BAC0()
 {
 	if (Unknown088 != 2) {
@@ -1312,52 +1797,52 @@ void AvatarCreationInterface::Unknown_55BAC0()
 	float time = WW3D::Get_Frame_Time() * 0.001f;
 	float slow = time * 0.3f;
 	float fast = time + time;
-	RefCountPtr<RenderObjClass> model = Unknown_55BAC0_Model(Unknown124[12]->Peek_Render_Obj());
+	RefCountPtr<RenderObjClass> model = Create_Peek(Unknown124[12]->Peek_Render_Obj());	// NAME 2 builder: the metal button's render object
 	if (model) {
 		Matrix3D tm = model->Get_Transform();
-		if (Unknown1BC.Metal == 0) {
-			tm.Rotate_Y(fast);
-		} else {
-			tm.Rotate_Y(slow);
-		}
+		(Unknown1BC.Metal == 0) ? tm.Rotate_Y(fast) : tm.Rotate_Y(slow);
+
+
+
+
 		model->Set_Transform(tm);
 		Unknown124[12]->Update_Flash_Transform();
 	}
-	model = Unknown_55BAC0_Model(Unknown124[13]->Peek_Render_Obj());
+	model = Create_Peek(Unknown124[13]->Peek_Render_Obj());
 	if (model) {
 		Matrix3D tm = model->Get_Transform();
-		if (Unknown1BC.Metal == 1) {
-			tm.Rotate_Y(fast);
-		} else {
-			tm.Rotate_Y(slow);
-		}
+		(Unknown1BC.Metal == 1) ? tm.Rotate_Y(fast) : tm.Rotate_Y(slow);
+
+
+
+
 		model->Set_Transform(tm);
 		Unknown124[13]->Update_Flash_Transform();
 	}
-	model = Unknown_55BAC0_Model(Unknown124[14]->Peek_Render_Obj());
+	model = Create_Peek(Unknown124[14]->Peek_Render_Obj());
 	if (model) {
 		Matrix3D tm = model->Get_Transform();
-		if (Unknown1BC.Metal == 2) {
-			tm.Rotate_Y(fast);
-		} else {
-			tm.Rotate_Y(slow);
-		}
+		(Unknown1BC.Metal == 2) ? tm.Rotate_Y(fast) : tm.Rotate_Y(slow);
+
+
+
+
 		model->Set_Transform(tm);
 		Unknown124[14]->Update_Flash_Transform();
 	}
 }
-static inline RefCountPtr<RenderObjClass> Unknown_Palette_Model(RenderObjClass *robj) { return(Unknown_497300(robj)); }	// NAME 1 neutral [robj 2]: (D10). device (D302): inline-layer, holds 0x554E80 0x557290; Set_Palette's inline layer over 0x497300, no dead reads: with it 0x557290's four inlined palettes call the palette's and the model's ~RefCountPtr 0x4740B0 out of line as the client (B36); likely a header inline over 0x497300 (0x55BAC0's layer above is the same with two budget reads, which the palette sites do not take)
-// 0x55C350 (after the FAIL_IFs of 0x55C280, lines 2207 / 2211, in the client; no caller: 0x556B20 inlines it)
-void AvatarCreationInterface::Unknown_Set_Palette(const char *name)
-{
-	RefCountPtr<RenderObjClass> model = Unknown_Palette_Model(Unknown08C->Peek_Model());
-	RefCountPtr<RenderObjClass> palette = Create_Get(model->Get_Sub_Object_By_Name("COLOR_PALETTE"));
-	TextureClass *texture = WW3DAssetManager::Get_Instance()->Get_Texture(name, MIP_LEVELS_ALL, WW3D_FORMAT_UNKNOWN, true);
-	if (texture) {
-		Unknown_495FD0(palette.Peek(), texture, 0);
-		texture->Release_Ref();
-	}
-}
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
@@ -1401,474 +1886,6 @@ void AvatarCreationInterface::Unknown_Set_Palette(const char *name)
 **	CS1 (2026-11-04): 0x55C280 (the flash callback, padded to its FAIL_IF lines) exact; 0x55B2D0 and 0x55BAC0 (the POC's last avatar-screen gens) exact since.
 */
 
-// Both types read up front, the step as --x < 0; the envmaps through the inline Peek_Environment_Map_Manager() (the client's eax / edx)
-// 0x558D30
-void AvatarCreationInterface::Unknown_558D30(int dir)
-{
-	RefCountPtr<AvatarClass> desc = Create_Peek(Unknown08C->Peek_Unknown194());
-	int body = desc->Desc.Body_Type;
-	int pants = desc->Desc.Pants_Type;
-	if (dir == 2) {
-		body = (body + 1) % 3;
-	} else if (dir == 1) {
-		if (--body < 0) {
-			body = 2;
-		}
-	}
-	desc->Unknown_77E9D0(body, pants, true);
-	desc->Unknown_780810(Unknown08C->Peek_Environment_Map_Manager());
-	Unknown094->Unknown_84(desc);
-}
-
-// As 0x558D30's
-// 0x558EA0
-void AvatarCreationInterface::Unknown_558EA0(int dir)
-{
-	RefCountPtr<AvatarClass> desc = Create_Peek(Unknown08C->Peek_Unknown194());
-	int body = desc->Desc.Body_Type;
-	int pants = desc->Desc.Pants_Type;
-	if (dir == 2) {
-		pants = (pants + 1) % 3;
-	} else if (dir == 1) {
-		if (--pants < 0) {
-			pants = 2;
-		}
-	}
-	desc->Unknown_77E9D0(body, pants, true);
-	desc->Unknown_780810(Unknown08C->Peek_Environment_Map_Manager());
-	Unknown094->Unknown_84(desc);
-}
-
-// A female avatar skips hair 0 (the client calls itself again); the choice and the envmaps through inline getters
-// 0x559010
-void AvatarCreationInterface::Unknown_559010(int dir)
-{
-	if (dir == 1) {
-		Unknown2E0->Unknown_585CC0();
-	} else {
-		Unknown2E0->Unknown_585C90();
-	}
-	RefCountPtr<AvatarClass> desc = Create_Peek(Unknown08C->Peek_Unknown194());
-	if (desc->Desc.Gender == 1 && Unknown2E0->Unknown18 == 0) {
-		Unknown_559010(dir);
-		return;
-	}
-	Unknown08C->Peek_Unknown194()->Unknown_77FC20(Unknown2E0->Get_Value(), true);
-	desc->Unknown_780810(Unknown08C->Peek_Environment_Map_Manager());
-	Unknown094->Unknown_84(desc);
-}
-
-// The choice and the envmaps through inline getters (the client's load order)
-// 0x5591E0
-void AvatarCreationInterface::Unknown_5591E0(int dir)
-{
-	if (dir == 1) {
-		Unknown2E4->Unknown_585CC0();
-	} else {
-		Unknown2E4->Unknown_585C90();
-	}
-	Unknown08C->Peek_Unknown194()->Unknown_77FD30(Unknown2E4->Get_Value(), true);
-	RefCountPtr<AvatarClass> desc = Create_Peek(Unknown08C->Peek_Unknown194());
-	desc->Unknown_780810(Unknown08C->Peek_Environment_Map_Manager());
-	Unknown094->Unknown_84(desc);
-}
-
-// The colour pull (as ui_avatar_cust.cpp's 0x54FAA0: the gadget re-cast at each use, WWMath clamps, the point as a Vector2): dragged, it moves its marker on the
-// window model's bone and takes the palette's colour under it into the chosen part, +0x1BC)
-// 0x55A960
-void AvatarCreationInterface::Unknown_55A960()
-{
-
-	if (((Unknown_671300Class *)Unknown180->Gadget)->Unknown64) {
-		Unknown180->Unknown08 = true;
-	}
-	if ((((Unknown_671300Class *)Unknown180->Gadget)->Unknown64 || ((Unknown_671300Class *)Unknown180->Gadget)->Unknown65) && Unknown180->Unknown08) {
-		AABoxClass box;
-		Unknown180->Gadget->Get_Bounding_Box(box);
-		float x;
-		float y;
-		Unknown_42ECF0(&x, &y);
-		x = x * 640.0f - 320.0f;
-		y = 240.0f - y * 480.0f;
-		x = WWMath::Min(x, box.Center.X + box.Extent.X);
-		x = WWMath::Max(x, box.Center.X - box.Extent.X);
-		y = WWMath::Min(y, box.Center.Y + box.Extent.Y);
-		y = WWMath::Max(y, box.Center.Y - box.Extent.Y);
-		RenderObjClass *model = Unknown08C->ViewRObjs[0];	// NAME 2 builder
-		int bone = model->Get_Sub_Object_Bone_Index(Unknown180->Pull);
-		model->Capture_Bone(bone);
-		Matrix3D tm = Unknown180->Pull->Get_Transform();
-		tm.Set_X_Translation(x - box.Center.X);
-		tm.Set_Y_Translation(y - box.Center.Y);
-		model->Control_Bone(bone, tm, false);
-		Vector2 point; point.X = (x - (box.Center.X - box.Extent.X)) / (box.Extent.X + box.Extent.X);
-		point.Y = (y - (box.Center.Y - box.Extent.Y)) / (box.Extent.Y + box.Extent.Y);
-		float u; if (point.X < 0.01f) { u = 0.01f; } else if (point.X > 0.99f) { u = 0.99f; } else { u = point.X; }
-		float v; if (point.Y < 0.01f) { v = 0.01f; } else if (point.Y > 0.99f) { v = 0.99f; } else { v = point.Y; }
-		Vector3 color;
-		RenderObjGadgetClass *area = Unknown180->Gadget->As_RObjGadget(); Unknown_496C00(area->RObj, u, 1.0f - v, &color);
-		Unknown184[Unknown1BC.Part].Set(u, v);
-
-		AvatarClass *avatar = Unknown08C->Peek_Unknown194();
-		switch (Unknown1BC.Part) {
-			case 0: avatar->Set_Hair_Color(color, true); break;
-			case 1: avatar->Set_Eye_Color(color); break;
-			case 2: avatar->Unknown_780680(0, color); break;
-			case 3: avatar->Unknown_780680(1, color); Unknown_55B9A0(-1); break;
-			case 4: avatar->Unknown_780680(2, color); Unknown_55B9A0(-1); break;
-			case 5: avatar->Unknown_780680(3, color); Unknown_55B9A0(-1); break;
-			case 6: avatar->Unknown_780680(4, color); Unknown_55B9A0(-1); break;
-		}
-		avatar->Unknown_780810(Unknown08C->Peek_Environment_Map_Manager());
-	} else {
-		Unknown180->Unknown08 = false;
-	}
-	((Unknown_671300Class *)Unknown180->Gadget)->Clear_Button_Flags();
-}
-
-// The body tab's metal (-1: none) into +0x1C0 and the chosen part; the envmaps through the inline Peek_Environment_Map_Manager()
-// 0x55B9A0
-void AvatarCreationInterface::Unknown_55B9A0(int arg)
-{
-	if (Unknown088 != 2) {
-		return;
-	}
-	RefCountPtr<AvatarClass> desc = Create_Peek(Unknown08C->Peek_Unknown194());
-	Unknown1BC.Metal = arg;
-	switch (Unknown1BC.Part) {
-		case 3: desc->Unknown_780790(1, arg); break;
-		case 4: desc->Unknown_780790(2, arg); break;
-		case 5: desc->Unknown_780790(3, arg); break;
-		case 6: desc->Unknown_780790(4, arg); break;
-	}
-	desc->Unknown_780810(Unknown08C->Peek_Environment_Map_Manager());
-}
-// 0x5582A0 (the gender button: the offsets saved for the old
-// gender; the other gender's avatar kept at +0x1CC comes back (+0x2D8), or the first time a copy of this one
-// in the other gender with the palettes' default colours; the old description is then kept at +0x1CC)
-//
-void AvatarCreationInterface::Unknown_5582A0()
-{
-	RefCountPtr<RenderObjClass> model = Unknown_497300(Unknown08C->Peek_Model());
-	RefCountPtr<AvatarClass> desc = Create_Peek(Unknown08C->Peek_Unknown194());
-	AvatarDescriptionClass old(desc->Desc);
-	Unknown08C->Unknown_67C270(Unknown184, 7, old.Gender);
-	Vector2 *v164 = &Unknown164;
-	Unknown08C->Unknown_67C310(v164, old.Gender);
-	Vector3 *v170 = &Unknown170;
-	Unknown08C->Unknown_67C380(v170, old.Gender);
-	desc->Desc.Gender = (desc->Desc.Gender == 0);
-	Update_Gender_Text();
-	if (Unknown2D8) {
-		Unknown08C->Unknown_67A3F0();
-		Unknown08C->Unknown_67A440(&Unknown1CC, false);
-		Unknown_559900();
-		Unknown08C->Unknown_67C200(Unknown184, 7, Unknown1CC.Gender);
-		Unknown08C->Unknown_67C2E0(v164, Unknown1CC.Gender);
-		Unknown08C->Unknown_67C340(v170, Unknown1CC.Gender);
-	} else {
-		AvatarDescriptionClass copy(desc->Desc);
-		Unknown08C->Unknown_67A3F0();
-		Unknown08C->Unknown_67A440(&copy, true);
-		Unknown_559900();
-		Unknown_Set_Palette("fa_skin_color.tga");
-		Unknown_557950(2, 1, 0);
-		Unknown_Set_Palette("fa_avatar_color.tga");
-		Unknown_557950(0, 1, 0);
-		Unknown_557950(1, 1, 0);
-		Unknown_557950(3, 1, 0);
-		Unknown_557950(4, 1, 0);
-		Unknown_557950(5, 1, 0);
-		Unknown_557950(6, 1, 0);
-		v164->X = 0.5f;
-		v164->Y = 0.5f;
-		v170->X = 0.5f;
-		v170->Y = 0.5f;
-		v170->Z = 1.0f;
-	}
-	Unknown1CC = old;
-	Unknown2D8 = true;
-	Unknown_559350();
-	RefCountPtr<AvatarClass> avatar = Create_Peek(Unknown08C->Peek_Unknown194());
-	avatar->Unknown_780810(Unknown08C->Peek_Environment_Map_Manager());
-	avatar->Unknown232 = true;
-	Unknown094->Unknown_84(avatar);
-	Unknown08C->Stop_Speech();
-	if (avatar->Desc.Gender == 1) {
-		Unknown08C->Queue_Speech("1492_00_350se.mp3");
-	} else {
-		Unknown08C->Queue_Speech("1492_00_349se.mp3");
-	}
-}
-
-// A colour from the palette at a point (the cases in the client's jump-table order, stored or the description's per case, two 0x496C00 calls): the description's
-// default (a = 1, b = 0), the one kept for the part (b = 1) or a random one (a = 0, then a random metal too))
-// 0x557950
-void AvatarCreationInterface::Unknown_557950(int which, bool keep, bool stored)
-{
-	RefCountPtr<RenderObjClass> model = Unknown_497300(Unknown08C->Peek_Model());
-	RefCountPtr<AvatarClass> avatar = Create_Peek(Unknown08C->Peek_Unknown194());
-	if (avatar.Peek() != NULL) {
-
-
-	Vector2 uv;
-	if (keep) {
-		switch (which) {
-			case 1: if (stored) uv = Unknown184[1]; else uv = avatar->Desc.Get_Eye_Offset(); break;
-			case 0: if (stored) uv = Unknown184[0]; else uv = avatar->Desc.Get_Hair_Offset(); break;
-			case 2: if (stored) uv = Unknown184[2]; else uv = avatar->Desc.Get_Skin_Offset(); break;
-			case 3: if (stored) uv = Unknown184[3]; else uv = avatar->Desc.Get_Shirt_Primary_Offset(); break;
-			case 4: if (stored) uv = Unknown184[4]; else uv = avatar->Desc.Get_Shirt_Secondary_Offset(); break;
-			case 5: if (stored) uv = Unknown184[5]; else uv = avatar->Desc.Get_Pants_Primary_Offset(); break;
-			case 6: if (stored) uv = Unknown184[6]; else uv = avatar->Desc.Get_Pants_Secondary_Offset(); break;
-		}
-	} else {
-		uv.X = TheRandom(0, 100) * 0.01f;
-		uv.Y = TheRandom(0, 100) * 0.01f;
-	}
-
-
-	RefCountPtr<RenderObjClass> palette = Create_Get(model->Get_Sub_Object_By_Name("COLOR_PALETTE"));
-	Vector3 color;
-	if (stored) Unknown_496C00(palette.Peek(), uv.X, 1.0f - uv.Y, &color); else Unknown_496C00(palette.Peek(), uv.X, uv.Y, &color);
-	switch (which) {
-		case 1: avatar->Set_Eye_Color(color); break;
-		case 0: avatar->Set_Hair_Color(color, true); break;
-		case 2: avatar->Unknown_780680(0, color); break;
-		case 3: avatar->Unknown_780680(1, color); if (!keep) avatar->Unknown_780790(1, TheRandom(-1, 2)); break;
-		case 4: avatar->Unknown_780680(2, color); if (!keep) avatar->Unknown_780790(2, TheRandom(-1, 2)); break;
-		case 5: avatar->Unknown_780680(3, color); if (!keep) avatar->Unknown_780790(3, TheRandom(-1, 2)); break;
-		case 6: avatar->Unknown_780680(4, color); if (!keep) avatar->Unknown_780790(4, TheRandom(-1, 2)); break;
-	}
-	Unknown184[which].X = uv.X;
-	Unknown184[which].Y = stored ? uv.Y : 1.0f - uv.Y;
-	Unknown_55AE50(); }
-}
-
-// Random Appearance (exact, B36: each count through Get_Unknown20(), the palettes through Set_Palette's layer): the head
-// and face on tabs 0 / 1, the body and clothes on tabs 0 / 2, each choice from 0 to its count; a female avatar has hair and no beard
-// 0x557290
-void AvatarCreationInterface::Unknown_557290()
-{
-	RefCountPtr<AvatarClass> desc = Create_Peek(Unknown08C->Peek_Unknown194());
-	int gender = desc->Desc.Gender;
-	if (Unknown088 == 0 || Unknown088 == 1) {
-		desc->Unknown_77F000(TheRandom(0, Unknown2DC->Get_Unknown20()));
-		if (gender == 1) {
-			desc->Unknown_77FC20(TheRandom(1, Unknown2E0->Get_Unknown20()), true);
-			desc->Unknown_77FD30(0, true);
-		} else {
-			desc->Unknown_77FC20(TheRandom(0, Unknown2E0->Get_Unknown20()), true);
-			desc->Unknown_77FD30(TheRandom(0, Unknown2E4->Get_Unknown20()), true);
-		}
-		desc->Unknown_77FCE0(TheRandom(0, Unknown2F0->Get_Unknown20()), true);
-		desc->Unknown_77FC90(TheRandom(0, Unknown2F4->Get_Unknown20()), true);
-		Unknown_Set_Palette("fa_skin_color.tga");
-		Unknown_557950(2, 0, 0);
-		Unknown_Set_Palette("fa_avatar_color.tga");
-		Unknown_557950(0, 0, 0);
-		Unknown_557950(1, 0, 0);
-		desc->Unknown_7857D0(TheRandom(0, Unknown2E8->Get_Unknown20()));
-		Unknown_558170();
-		Unknown_55A550(1, false, 0.0f, 0.0f);
-	}
-	if (Unknown088 == 0 || Unknown088 == 2) {
-		int body = TheRandom(0, 2);
-		int pants = TheRandom(0, 2);
-		desc->Unknown_77E9D0(body, pants, true);
-		Unknown_Set_Palette("fa_avatar_color.tga");
-		Unknown_557950(3, 0, 0);
-		Unknown_557950(4, 0, 0);
-		Unknown_557950(5, 0, 0);
-		Unknown_557950(6, 0, 0);
-		Unknown_558060();
-		Unknown_55A550(0, false, 0.0f, 0.0f);
-	}
-	Unknown_559350();
-	desc->Unknown_780810(Unknown08C->Peek_Environment_Map_Manager());
-	if (Unknown1BC.Part == 2) {
-		Unknown_Set_Palette("fa_skin_color.tga");
-	} else {
-		Unknown_Set_Palette("fa_avatar_color.tga");
-	}
-}
-
-
-// The bottom buttons held (gadget.cpp's 0xBE5F24 / 0xBE5F28) into the pip's turn / pan / zoom rates; the rates are .rdata constants (0xAEF964-0xAEF96C)
-// 0x556F80
-void AvatarCreationInterface::Unknown_556F80()
-{ static const float turn = 2.0f; static const float pan = 0.75f; static const float zoom = 1.0f;
-	if (LeftStuckOn == Unknown098[5] ? true : RightStuckOn == Unknown098[5]) {
-		Unknown094->Set_Turn_Speed_X(-turn);
-	} else if (LeftStuckOn == Unknown098[6] ? true : RightStuckOn == Unknown098[6]) {
-		Unknown094->Set_Turn_Speed_X(turn);
-	} else {
-		Unknown094->TurnSpeedX = 0.0f;
-		Unknown094->TurnSpeedY = 0.0f;
-	}
-	if (LeftStuckOn == Unknown098[13] ? true : RightStuckOn == Unknown098[13]) {
-		Unknown094->Set_Pan_Speed_X(-pan);
-	} else if (LeftStuckOn == Unknown098[12] ? true : RightStuckOn == Unknown098[12]) {
-		Unknown094->Set_Pan_Speed_X(pan);
-	} else if (LeftStuckOn == Unknown098[10] ? true : RightStuckOn == Unknown098[10]) {
-		Unknown094->Set_Pan_Speed_Y(-pan);
-	} else if (LeftStuckOn == Unknown098[11] ? true : RightStuckOn == Unknown098[11]) {
-		Unknown094->Set_Pan_Speed_Y(pan);
-	} else {
-		Unknown094->PanSpeedX = 0.0f;
-		Unknown094->PanSpeedY = 0.0f;
-	}
-	if (LeftStuckOn == Unknown098[7] ? true : RightStuckOn == Unknown098[7]) {
-		Unknown094->Set_Zoom_Speed(-zoom);
-	} else if (LeftStuckOn == Unknown098[8] ? true : RightStuckOn == Unknown098[8]) {
-		Unknown094->Set_Zoom_Speed(zoom);
-	} else {
-		Unknown094->ZoomSpeed = 0.0f;
-	}
-	if (Unknown088 == 1) {
-		if (LeftStuckOn == Unknown098[33] ? true : RightStuckOn == Unknown098[33]) {
-			Unknown_55B540(1);
-			return;
-		}
-		if (LeftStuckOn == Unknown098[34] ? true : RightStuckOn == Unknown098[34]) {
-			Unknown_55B540(2);
-		}
-	}
-}
-
-// The body's and the head's blend weights from the point (the pip's slot +0x84 through a converted temporary)
-// 0x55A060
-void AvatarCreationInterface::Unknown_55A060(Vector2 uv)
-{
-	RefCountPtr<AvatarClass> desc = Create_Peek(Unknown08C->Peek_Unknown194());
-	float body[5]; Unknown_5860B0(body, uv);
-	desc->Unknown_77E900(body);
-	float face[5]; Unknown_5860B0(face, uv);
-	desc->Unknown_77E830(face);
-	Unknown164 = uv;
-	if (Unknown094) {
-		Unknown094->Unknown_84(desc);
-	}
-}
-
-// From the client's 0x55A1F0 (a pull dragged: 0 the body's (+0x160: the blend
-// weights, 0x55A060), 1 the head's (+0x16C: +0x170 / +0x174, then 0x55B540); its marker on the window model's bone)
-// 0x55A1F0
-void AvatarCreationInterface::Unknown_55A1F0(int arg)
-{
-	UIAvatrPullClass *pull;
-	if (arg == 0) {
-		pull = Unknown160;
-	} else {
-		pull = Unknown16C;
-	}
-
-	if (((Unknown_671300Class *)pull->Gadget)->Unknown64 != 0) {
-		pull->Unknown08 = true;
-	}
-	Unknown_671300Class *gadget = (Unknown_671300Class *)pull->Gadget;
-	if ((gadget->Unknown64 || gadget->Unknown65) && pull->Unknown08) {
-		AABoxClass box;
-		gadget->Get_Bounding_Box(box);
-		float x;
-		float y; float top, left, width, height;
-		Unknown_42ECF0(&x, &y);
-		x = x * 640.0f - 320.0f;
-		y = 240.0f - y * 480.0f;
-		x = WWMath::Min(x, box.Center.X + box.Extent.X);
-		x = WWMath::Max(x, box.Center.X - box.Extent.X);
-		y = WWMath::Min(y, box.Center.Y + box.Extent.Y);
-		y = WWMath::Max(y, box.Center.Y - box.Extent.Y);
-		RefCountPtr<RenderObjClass> model = Unknown_497300(Unknown08C->Peek_Model());
-		int bone = model->Get_Sub_Object_Bone_Index(pull->Pull);
-		model->Capture_Bone(bone);
-		Matrix3D tm = pull->Pull->Get_Transform();
-		tm.Set_X_Translation(x - box.Center.X);
-		tm.Set_Y_Translation(y - box.Center.Y);
-		tm[2][3] = 0.0f; model->Control_Bone(bone, tm, false);
-		Vector2 uv; top = box.Center.Y - box.Extent.Y; left = box.Center.X - box.Extent.X;
-		width = box.Extent.X * 2.0f; height = box.Extent.Y * 2.0f;
-		uv.Set((x - left) / width, (y - top) / height);
-		if (arg == 0) {
-			Unknown_55A060(uv);
-		} else {
-			Unknown170.X = uv.X;
-			Unknown170.Y = uv.Y;
-			Unknown_55B540(0);
-		}
-	} else {
-		pull->Unknown08 = false;
-	}
-	((Unknown_671300Class *)pull->Gadget)->Clear_Button_Flags();
-}
-
-// The colour pull's marker onto the chosen part's point (+0x184), in ui_avatar_cust.cpp's 0x54FFC0 form
-// 0x55AE50
-void AvatarCreationInterface::Unknown_55AE50()
-{
-	AABoxClass box;
-	Unknown180->Gadget->Get_Bounding_Box(box);
-	float top = box.Center.Y - box.Extent.Y; float left = box.Center.X - box.Extent.X;
-	float width = box.Extent.X * 2.0f; float height = box.Extent.Y * 2.0f;
-	RenderObjClass *model = Unknown08C->ViewRObjs[0]; int bone = model->Get_Sub_Object_Bone_Index(Unknown180->Pull);	// NAME 2 builder [model, bone]
-	model->Capture_Bone(bone); Matrix3D tm = Unknown180->Pull->Get_Transform();
-	tm.Set_X_Translation((width * Unknown184[Unknown1BC.Part].X) + left - box.Center.X);
-	tm.Set_Y_Translation((height * Unknown184[Unknown1BC.Part].Y) + top - box.Center.Y);
-	model->Control_Bone(bone, tm, false);
-}
-
-// A pull's point moved by (c, d), kept in 0 .. 1, or a random one (a bool: the client tests the low byte), in
-// ui_avatar_cust.cpp's 0x54F6F0 form with the products parenthesised; its marker placed; 0: the blend weights (0x55A060),
-// 1: the tattoo's offset (+0x170 / +0x174, the scale +0x178, avatar.cpp's 0x785C00))
-// 0x55A550
-void AvatarCreationInterface::Unknown_55A550(int a, bool random, float c, float d)
-{
-	UIAvatrPullClass *pull;
-	Vector2 point;
-	if (a == 0) {
-		pull = Unknown160;
-		point.X = Unknown164.X;
-		point.Y = Unknown164.Y;
-	} else {
-		pull = Unknown16C;
-		point.X = Unknown170.X;
-		point.Y = Unknown170.Y;
-	}
-	if (c > 0.0f) {
-		point.X = WWMath::Min(point.X + c, 1.0f);
-	} else {
-		point.X = WWMath::Max(point.X + c, 0.0f);
-	}
-	if (d > 0.0f) {
-		point.Y = WWMath::Min(point.Y + d, 1.0f);
-	} else {
-		point.Y = WWMath::Max(point.Y + d, 0.0f);
-	}
-	AABoxClass box;
-	pull->Gadget->Get_Bounding_Box(box);
-	float top, left, width, height;
-	if (random) {
-		point.X = TheRandom(0, 100) * 0.01f;
-		point.Y = TheRandom(0, 100) * 0.01f;
-	}
-	top = box.Center.Y - box.Extent.Y; left = box.Center.X - box.Extent.X;
-	width = box.Extent.X * 2.0f; height = box.Extent.Y * 2.0f;
-	RefCountPtr<RenderObjClass> model = Unknown_497300(Unknown08C->Peek_Model());
-	int bone = model->Get_Sub_Object_Bone_Index(pull->Pull);
-	model->Capture_Bone(bone);
-	Matrix3D tm = pull->Pull->Get_Transform();
-	tm.Set_X_Translation((width * point.X) + left - box.Center.X);
-	tm.Set_Y_Translation((height * point.Y) + top - box.Center.Y);
-	tm[2][3] = 0.0f; model->Control_Bone(bone, tm, false);
-	if (a == 0) {
-		Unknown_55A060(point);
-	} else {
-		Unknown170.X = point.X;
-		Unknown170.Y = point.Y;
-		Unknown08C->Peek_Unknown194()->Unknown_785C00(Vector3(Unknown170.X, 1.0f - Unknown170.Y, Unknown170.Z));
-	}
-}
-
 // The gadget's flash on (bit 11 of +0x2C set, gadget.h's 0x6603A0) or off (0x6607D0): 0x55B650 writes each one out:
 //  static void UIAvatrFlash(GadgetClass *gadget, bool on, bool stop_first)
 //  {
@@ -1883,23 +1900,6 @@ void AvatarCreationInterface::Unknown_55A550(int a, bool random, float c, float 
 //          gadget->Stop_Flashing();
 //      }
 //  }
-
-// The tab buttons, and the chosen colour part's button,
-// flash; the client writes each pair out inline)
-// 0x55B650
-void AvatarCreationInterface::Unknown_55B650()
-{
-	if (Unknown088 == 0) { Unknown098[0]->IsSelected = 1; Unknown098[0]->Start_Flashing(false, NULL); } else { Unknown098[0]->IsSelected = 0; Unknown098[0]->Stop_Flashing(); }
-	if (Unknown088 == 1) { Unknown098[1]->IsSelected = 1; Unknown098[1]->Start_Flashing(false, NULL); } else { Unknown098[1]->IsSelected = 0; Unknown098[1]->Stop_Flashing(); }
-	if (Unknown088 == 2) { Unknown098[2]->IsSelected = 1; Unknown098[2]->Start_Flashing(false, NULL); } else { Unknown098[2]->IsSelected = 0; Unknown098[2]->Stop_Flashing(); }
-	if (Unknown1BC.Part == 0) { Unknown098[30]->Stop_Flashing(); Unknown098[30]->IsSelected = 1; Unknown098[30]->Start_Flashing(false, NULL); } else { Unknown098[30]->IsSelected = 0; Unknown098[30]->Stop_Flashing(); }
-	if (Unknown1BC.Part == 1) { Unknown098[31]->IsSelected = 1; Unknown098[31]->Start_Flashing(false, NULL); } else { Unknown098[31]->IsSelected = 0; Unknown098[31]->Stop_Flashing(); }
-	if (Unknown1BC.Part == 2) { Unknown098[32]->IsSelected = 1; Unknown098[32]->Start_Flashing(false, NULL); } else { Unknown098[32]->IsSelected = 0; Unknown098[32]->Stop_Flashing(); }
-	if (Unknown1BC.Part == 3) { Unknown098[39]->Stop_Flashing(); Unknown098[39]->IsSelected = 1; Unknown098[39]->Start_Flashing(false, NULL); } else { Unknown098[39]->IsSelected = 0; Unknown098[39]->Stop_Flashing(); }
-	if (Unknown1BC.Part == 4) { Unknown098[40]->IsSelected = 1; Unknown098[40]->Start_Flashing(false, NULL); } else { Unknown098[40]->IsSelected = 0; Unknown098[40]->Stop_Flashing(); }
-	if (Unknown1BC.Part == 5) { Unknown098[41]->IsSelected = 1; Unknown098[41]->Start_Flashing(false, NULL); } else { Unknown098[41]->IsSelected = 0; Unknown098[41]->Stop_Flashing(); }
-	if (Unknown1BC.Part == 6) { Unknown098[42]->IsSelected = 1; Unknown098[42]->Start_Flashing(false, NULL); } else { Unknown098[42]->IsSelected = 0; Unknown098[42]->Stop_Flashing(); }
-}
 
 // The body tab's weight and height ranges by race * 2 + gender (0xB7B134 / 0xB7B14C: lbs, 0xB7B164 / 0xB7B17C: inches)
 static int UIAvatrWeightBase[6] = { 150, 110, 150, 110, 200, 160 };	// NAME 1: neutral (D10)
@@ -1916,7 +1916,7 @@ void AvatarCreationInterface::Unknown_55BFB0()
 		return;
 	}
 	RefCountPtr<AvatarClass> desc = Create_Peek(Unknown08C->Peek_Unknown194());
-	RefCountPtr<RenderObjClass> model = Unknown_497300(Unknown08C->Peek_Model());
+	RefCountPtr<RenderObjClass> model = Create_Peek(Unknown08C->Peek_Model());	// NAME 2 builder: the render object it peeks
 	int base = UIAvatrWeightBase[desc->Desc.Race * 2 + desc->Desc.Gender]; int range = UIAvatrWeightRange[desc->Desc.Race * 2 + desc->Desc.Gender];
 	int lbs = (int)((range * Unknown164.X) + (range * Unknown164.Y) + base);
 	int hbase = UIAvatrHeightBase[desc->Desc.Race * 2 + desc->Desc.Gender]; int hrange = UIAvatrHeightRange[desc->Desc.Race * 2 + desc->Desc.Gender]; int inches = (int)((hrange * Unknown164.Y) + hbase);
@@ -2214,5 +2214,17 @@ void AvatarCreationInterface::Unknown_55C280(FlashingGadgetEvent *event, GadgetC
 		if (gadget == Unknown098[0] || gadget == Unknown098[1] || gadget == Unknown098[2] || gadget == Unknown098[3] || gadget == Unknown098[14] || gadget == Unknown098[15]) {
 			SoundLibrary::Play_2D_Sound("Login_Mouse_Over_Buttons", 2);
 		}
+	}
+}
+
+// 0x55C350 (after the FAIL_IFs of 0x55C280, lines 2207 / 2211, in the client; no caller: 0x556B20 inlines it)
+void AvatarCreationInterface::Unknown_Set_Palette(const char *name)
+{
+	RefCountPtr<RenderObjClass> model = Create_Peek(Unknown08C->Peek_Model());	// NAME 2 builder: the render object it peeks
+	RefCountPtr<RenderObjClass> palette = Create_Get(model->Get_Sub_Object_By_Name("COLOR_PALETTE"));
+	TextureClass *texture = WW3DAssetManager::Get_Instance()->Get_Texture(name, MIP_LEVELS_ALL, WW3D_FORMAT_UNKNOWN, true);
+	if (texture) {
+		Unknown_495FD0(palette.Peek(), texture, 0);
+		texture->Release_Ref();
 	}
 }

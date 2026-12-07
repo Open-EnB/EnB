@@ -1,7 +1,7 @@
 // Earth & Beyond client (reconstruction): app\client\inv_data_peek.cpp, a view of an inventory list
 // (the client's file per its asserts, 'e:\build\beta\G\app\Client\inv_data_peek.cpp' at 0xB8FFCC). Notes at the end.
 
-#include "aux_item.h"	// the item family's constructors (0x68B280 numbers them); <string.h> through aux_roots.h
+#include "..\shared\auxdata\aux_item.h"	// the item family's constructors (0x68B280 numbers them); <string.h> through aux_roots.h
 #include "inv_data_peek.h"
 
 static const char *ItemFieldNames[14] = {	// 0xB8FEB4  // NAME 2: describes what it does
@@ -157,7 +157,7 @@ float InvDataPeekClass::Get_Quality(int slot) { return(Get_Field_Value(slot, 8, 
 std::string InvDataPeekClass::Get_Instance_Info(int slot)
 {
 	DeltaString *encoded_info_delta_string = safe_cast<DeltaString>(Get_Field(slot, 9));	// NAME 2 builder
-	FAIL_IF(!encoded_info_delta_string) { std::allocator<char>().max_size(); return(NULL); }	// device (D302): dead-read, holds 0x68A090
+	FAIL_IF(!encoded_info_delta_string) { std::allocator<char>().max_size(); return(NULL); }	// device (D302): dead-read, holds 0x68A090 (GD2 2026-12-06 measure: nodev res 1 _Eos [ecx+ebx])
 	return(encoded_info_delta_string->Get());
 }
 // D302 device: the dead std::allocator<char>().max_size() in the fail block is not the client's: a codeless device that puts the inlined std::string(NULL)'s terminator store at [ebx + ecx] as the client
@@ -165,7 +165,7 @@ std::string InvDataPeekClass::Get_Instance_Info(int slot)
 std::string InvDataPeekClass::Get_Activated_Effect_Info(int slot)
 {
 	DeltaString *encoded_effect_values_string = safe_cast<DeltaString>(Get_Field(slot, 10));	// NAME 2 builder
-	FAIL_IF(!encoded_effect_values_string) { std::allocator<char>().max_size(); return(NULL); }	// device (D302): dead-read, holds 0x68A270
+	FAIL_IF(!encoded_effect_values_string) { std::allocator<char>().max_size(); return(NULL); }	// device (D302): dead-read, holds 0x68A270 (GD2 2026-12-06 measure: nodev res 1 _Eos [ecx+ebx])
 	return(encoded_effect_values_string->Get());
 }
 // D302 device: the dead std::allocator<char>().max_size() in the fail block is not the client's: a codeless device that puts the inlined std::string(NULL)'s terminator store at [ebx + ecx] as the client
@@ -173,7 +173,7 @@ std::string InvDataPeekClass::Get_Activated_Effect_Info(int slot)
 std::string InvDataPeekClass::Get_Equip_Effect_Info(int slot)
 {
 	DeltaString *encoded_effect_values_string = safe_cast<DeltaString>(Get_Field(slot, 11));	// NAME 2 builder
-	FAIL_IF(!encoded_effect_values_string) { std::allocator<char>().max_size(); return(NULL); }	// device (D302): dead-read, holds 0x68A450
+	FAIL_IF(!encoded_effect_values_string) { std::allocator<char>().max_size(); return(NULL); }	// device (D302): dead-read, holds 0x68A450 (GD2 2026-12-06 measure: nodev res 1 _Eos [ecx+ebx])
 	return(encoded_effect_values_string->Get());
 }
 
@@ -189,7 +189,7 @@ float InvDataPeekClass::Get_Effect_Range(int slot)
 EffectGeneratorUsageBF InvDataPeekClass::Get_Effect_Usage(int slot)
 {
 	DeltaItemEffectContainer *di = (DeltaItemEffectContainer *)Get_Field(slot, 13);  // NAME 1 neutral: the field the aux lookup found (named by its type)
-	if (!di) return((EffectGeneratorUsageBF)0);
+	if (!di) return(EFFECT_USAGE_NONE);
 	return(di->Usage.Value);
 }
 
@@ -197,7 +197,7 @@ EffectGeneratorUsageBF InvDataPeekClass::Get_Effect_Usage(int slot)
 TargetGeneratorSummaryBF InvDataPeekClass::Get_Effect_Targets(int slot)
 {
 	DeltaItemEffectContainer *di = (DeltaItemEffectContainer *)Get_Field(slot, 13);  // NAME 1 neutral: the field the aux lookup found (named by its type)
-	if (!di) return((TargetGeneratorSummaryBF)0);
+	if (!di) return(TARGET_SUMMARY_NONE);
 	return(di->Targets.Value);
 }
 
@@ -205,7 +205,7 @@ TargetGeneratorSummaryBF InvDataPeekClass::Get_Effect_Targets(int slot)
 GameActionValidityBitFlag InvDataPeekClass::Get_Effect_Validity(int slot)
 {
 	DeltaItemEffectContainer *di = (DeltaItemEffectContainer *)Get_Field(slot, 13);  // NAME 1 neutral: the field the aux lookup found (named by its type)
-	if (!di) return((GameActionValidityBitFlag)256);
+	if (!di) return(GAME_ACTION_VALIDITY_OTHER);
 	return(di->Validity.Value);
 }
 
@@ -254,7 +254,7 @@ DurationClass InvDataPeekClass::Get_Ready_Time(int slot)
 float InvDataPeekClass::Get_Target_Range(int slot) { return(Get_Field_Value(slot, 6, 0.0f)); }
 
 // 0x68A840
-ItemStateEnum InvDataPeekClass::Get_Item_State(int slot) { return(Get_Field_Value(slot, 7, (ItemStateEnum)0)); }
+ItemStateEnum InvDataPeekClass::Get_Item_State(int slot) { return(Get_Field_Value(slot, 7, ITEM_STATE_NONE)); }  // NAME 2 builder [slot 2]: as the header
 
 
 
@@ -263,7 +263,7 @@ ItemStateEnum InvDataPeekClass::Get_Item_State(int slot) { return(Get_Field_Valu
 std::string InvDataPeekClass::Get_Builder_Name(int slot)
 {
 	DeltaString *encoded_info_delta_string = safe_cast<DeltaString>(Get_Field(slot, 12));	// NAME 2 builder
-	FAIL_IF(!encoded_info_delta_string) { std::allocator<char>().max_size(); return(NULL); }	// device (D302): dead-read, holds 0x68A8C0
+	FAIL_IF(!encoded_info_delta_string) { std::allocator<char>().max_size(); return(NULL); }	// device (D302): dead-read, holds 0x68A8C0 (GD2 2026-12-06 measure: nodev res 1 _Eos [ecx+ebx])
 	return(encoded_info_delta_string->Get());
 }
 
@@ -298,7 +298,7 @@ const InvSlotStruct *InvDataPeekClass::Get_Mount(int slot)
 	if ((unsigned int)slot < SlotCount) {
 		if (Mounts) {
 			const InvSlotStruct *m = &Mounts->Get_Value(slot);	// NAME 1 neutral: a filler name
-			Status = (Mounts->Items[slot]->Is_Changed()) ? 0 : 1;
+			Status = Mounts->Get_Item(slot)->Is_Changed() ? 0 : 1;
 			return(m);
 		}
 		Status = 1;

@@ -16,12 +16,12 @@
 #include "gd_uimesh.h"
 #include "gd_uiback.h"		// UIBackGadget (0x674260)
 #include "assetmgr.h"
-#include "aux_player.h"	// the player's constructors (0x5C6F10 numbers them; <stdio.h> through aux_roots.h), before ui_missn.h
+#include "..\shared\auxdata\aux_player.h"	// the player's constructors (0x5C6F10 numbers them; <stdio.h> through aux_roots.h), before ui_missn.h
 #include "ui_missn.h"
 #include "..\shared\auxdata\auxdata.h"
 // (the FAIL_IFs' InterfaceMesh is the interface base's +0x84, MeshInterfaceClass::InterfaceMesh: sclient.h)
 
-#include "aux_roots_types.h"				// DeltaMissionClass (after auxdata.h, as ui_buff.cpp)
+#include "..\shared\auxdata\aux_roots_types.h"				// DeltaMissionClass (after auxdata.h, as ui_buff.cpp)
 
 
 
@@ -178,8 +178,8 @@ void MissionInterface::One_Time()
 	Initialize();
 }
 
-// auxdata.h's find through a wrapper whose three dead size() reads (no code) spend the inline budget: 0x5C4C90 then calls the find out of line (0x5AA9D0), as the client does
-template<class C> inline const C *Find_Field_Outlined(AuxDataClass *root, const AuxDataName &name) { root->Items.size(); root->Items.size(); root->Items.size(); return(Find<C>(root, name)); }	// NAME 3 agree qwen+sonnet [root 2, name 2]; was Unknown_Find_Field_Outlined: neutral (D10)	// device (D302): dead-read x3, holds 0x5C4C90 0x5AA9D0 (with Is_Active() at the talk-tree test; 0-2 lose both, D1)
+// auxdata.h's find through one inline layer: 0x5C4C90 then calls the find out of line (0x5AA9D0), as the client does (Find_Changed here is one inline unit short)
+template<class C> inline const C *Find_Field_Outlined(AuxDataClass *root, const AuxDataName &name) { return(Find<C>(root, name)); }	// NAME 3 agree qwen+sonnet [root 2, name 2]; was Unknown_Find_Field_Outlined: neutral (D10)	// device (D302): inline-layer, holds 0x5C4C90 0x5AA9D0 (DZ 2026-12-06: its three dead size() reads went with the uncalled 0x5C68C0 called and the fields read through Get_Value())
 
 
 
@@ -230,28 +230,28 @@ void MissionInterface::Update_Render()
 	if (!sclient->Unknown1298 || !sclient->Unknown1298->Is_Active() || !UnknownC0) {
 		if (CurrentMission != NO_CURRENT_MISSION) {
 			DeltaMission *mission = CurrentMissions[CurrentMission];
-			if (mission && (mission->IsComplete.Value || mission->IsFailed.Value || mission->IsExpired.Value || mission->IsForfeitable.Value)) {
+			if (mission && (mission->IsComplete.Get_Value() || mission->IsFailed.Get_Value() || mission->IsExpired.Get_Value() || mission->IsForfeitable.Get_Value())) {
 				on = true;
 			}
 		}
 	}
 	if (!on) {
-		if (UnknownD8[4]->Is_Enabled() != false) {
-			FontSys *font = TheFontManager->Get_Style("Forfeit_TSI22A", DescriptionPanel);
-			UnknownD8[4]->Enable(false);
-			if (font) {
-				font->Set_Hidden(true);
-			}
-		}
+		Unknown_5C68C0(false);
 	} else {
-		if (UnknownD8[4]->Is_Enabled() != true) {
-			FontSys *font = TheFontManager->Get_Style("Forfeit_TSI22A", DescriptionPanel);
-			UnknownD8[4]->Enable(true);
-			if (font) {
-				font->Set_Hidden(false);
-			}
-		}
+		Unknown_5C68C0(true);
 	}
+
+
+
+
+
+
+
+
+
+
+
+
 	Unknown_5C6610();
 	MeshInterfaceClass::Update_Render();
 }
@@ -511,19 +511,19 @@ void MissionInterface::Render_Time(unsigned int cur_mission_idx, bool arg) const
 
 
 // 0x5C5DB0
-// Two devices without bytes, neither known to be the client's text (measured 2026-11-25, attempts.py show 0x5C5DB0): (1) the summary load is written at the end of both branches of the failure test: VC6 counts both as uses of the mission, then merges the equal tails into the one load the client has; with the reward local the client's code shows (Reward held in esi across the 'Reward: ' append) that one use keeps the mission in ebx and this in ebp (without it this takes ebx for the whole function); (2) the dead reads at the end bring the appends' inline / out-of-line mix to the client's (14 with both Active tests read through Is_Active(), NX6: the talk tree's inline layer stands for two; 16 without): 9 append calls, the loop's inline
+// (the forfeit button through the uncalled 0x5C68C0, which the client inlines three times here; the mission's flags and count through Get_Value(): DZ 2026-12-06, no device left)
 void MissionInterface::Select_Mission(int new_mission)
 {
 	if (UnknownC4 && UnknownC4->Is_Active()) {
 		UnknownC4->Deactivate();
 	}
-	if (UnknownD8[4]->Is_Enabled()) {
-		FontSys *font = TheFontManager->Get_Style("Forfeit_TSI22A", DescriptionPanel);
-		UnknownD8[4]->Enable(false);
-		if (font) {
-			font->Set_Hidden(true);
-		}
-	}
+	Unknown_5C68C0(false);
+
+
+
+
+
+
 	if (new_mission != NO_CURRENT_MISSION) {
 		FAIL_IF(new_mission >= MISSIONS_PER_PAGE) return;
 		FAIL_IF(new_mission < 0) return;
@@ -565,15 +565,15 @@ void MissionInterface::Select_Mission(int new_mission)
 	const char *summary; if (failure && *failure) {
 		text += "Failure: ";
 		text += failure;
-		text += "\n\n"; summary = mission->Summary.Get();
-	} else { summary = mission->Summary.Get(); }	// the summary load written in both branches: the device described above the function
+		text += "\n\n";
+	} summary = mission->Summary.Get();
 
 	if (summary && *summary) {
 		text += summary;
 		text += "\n\n";
 	}
 	text += "Mission Steps:\n";
-	int count = mission->StageCount.Value;
+	int count = mission->StageCount.Get_Value();	// NAME 2 builder
 	for (int i = 0; i < count; i++) {
 		const char *step = (i < 20) ? ((DeltaMissionStage *)mission->Stages.Items[i])->Text.Get() : "Error: Designer exceeded MAX_STAGES";	// NAME 2 builder
 		if (!step || !*step) break;
@@ -592,13 +592,13 @@ void MissionInterface::Select_Mission(int new_mission)
 
 	UnknownC0 = false;
 	const char *label = NULL;
-	if (mission->IsComplete.Value) {
+	if (mission->IsComplete.Get_Value()) {
 		label = "Clear";
-	} else if (mission->IsFailed.Value) {
+	} else if (mission->IsFailed.Get_Value()) {
 		label = "Clear";
-	} else if (mission->IsExpired.Value) {
+	} else if (mission->IsExpired.Get_Value()) {
 		label = "Clear";
-	} else if (mission->IsForfeitable.Value) {
+	} else if (mission->IsForfeitable.Get_Value()) {
 		UnknownC0 = true;
 		label = "Forfeit";
 	}
@@ -608,24 +608,24 @@ void MissionInterface::Select_Mission(int new_mission)
 			font->Change_Text(label, 0);
 		}
 		if (!sclient->Unknown1298 || !sclient->Unknown1298->Is_Active()) {
-			if (UnknownD8[4]->Is_Enabled() != true) {
-				FontSys *font = TheFontManager->Get_Style("Forfeit_TSI22A", DescriptionPanel);
-				UnknownD8[4]->Enable(true);
-				if (font) {
-					font->Set_Hidden(false);
-				}
-			}
+			Unknown_5C68C0(true);
+
+
+
+
+
+
 		}
 	} else {
-		if (UnknownD8[4]->Is_Enabled()) {
-			FontSys *font = TheFontManager->Get_Style("Forfeit_TSI22A", DescriptionPanel);
-			UnknownD8[4]->Enable(false);
-			if (font) {
-				font->Set_Hidden(true);
-			}
-		}
+		Unknown_5C68C0(false);
+
+
+
+
+
+
 	}
-	text.size();	text.size();	text.size();	text.size();	text.size();	text.size();	text.size();	text.size();	text.size();	text.size();	text.size();	text.size();	text.size();	text.size();
+
 }
 
 
@@ -720,10 +720,10 @@ bool MissionInterface::Unknown_5C6960()
 {
 	DeltaMission *mission = CurrentMissions[CurrentMission];
 	if (!mission) return false;
-	if (mission->IsComplete.Value) return true;
-	if (mission->IsFailed.Value) return true;
-	if (mission->IsExpired.Value) return true;
-	return mission->IsForfeitable.Value ? true : false;
+	if (mission->IsComplete.Get_Value()) return true;
+	if (mission->IsFailed.Get_Value()) return true;
+	if (mission->IsExpired.Get_Value()) return true;
+	return mission->IsForfeitable.Get_Value() ? true : false;
 }
 
 		// (0x5C5500 calls it out of line)

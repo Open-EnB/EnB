@@ -2,8 +2,8 @@
 #include "client_lego_impl.h"
 #include "..\..\wwlib\ini.h"
 #include "..\..\wwlib\wwstring.h"
-#include "aux_lego.h"	// the lego constructors (0x731490 numbers them); <stdio.h> through aux_roots.h
-namespace std { template<> inline hashtable<pair<int const, RefCountPtr<LegoBoneMapClass> >, int, hash<int >, select1st<pair<int const, RefCountPtr<LegoBoneMapClass> > >, equal_to<int >, allocator<RefCountPtr<LegoBoneMapClass> > >::hashtable(size_type __n, const hasher &__hf, const key_equal &__eql); }  // device (D302): inline-helper, holds 0x72D5F0; Not the client's source (its sgistl form is unknown: P-L21-1, attempts row 0x71DCE0): the hashtable constructor flat gives the client's out-of-line hash_map() 0x72E560 (reserve's size() inlined: the B form)  // NAME 2 builder [hashtable]: the SGI STL hashtable constructor's own names (libs/sgistl)
+#include "..\shared\auxdata\aux_lego.h"	// the lego constructors (0x731490 numbers them); <stdio.h> through aux_roots.h
+
 static const char *_Attach_Bone = "ATTACH";  // NAME 3 agree qwen+sonnet: neutral (D10), 0xB95070
 static std::hash_map<int, RefCountPtr<LegoBoneMapClass> > _Global_Bone_Maps;  // 0xBE7D28: the client's assert (a file static: the asserts name it unqualified in the bone map's constructor too)
 static INIClass *_CBASSET_INI = NULL;  // 0xBE7D44: the client's asserts
@@ -59,10 +59,10 @@ static INIClass *_CBASSET_INI = NULL;  // 0xBE7D44: the client's asserts
 
 
 
-
-
-
-
+// 0x729BD0
+LegoClass::~LegoClass(void)  // NAME 5 rtti: a destructor, its class LegoClass
+{
+}
 
 void ClientLegoImplClass::Init_Bone_Maps(const std::string &filename)
 {
@@ -307,7 +307,7 @@ RefCountPtr<LegoClass> ClientLegoImplClass::Find(const LegoIdentifierClass &id) 
 
 
 
-// Exact with two dead size() reads (D130, marked): the test is two named bools and their || in a third (the client's sete pair); attempts.py show 0x72B000
+// Exact with the knob's bone index through Get_Bone_Index() (the inline call after the last Get_Transform return keeps its Matrix3D's ??_H call): the test is two named bools and their || in a third (the client's sete pair); attempts.py show 0x72B000
 Matrix3D ClientLegoImplClass::Get_Lego_Transform(const LegoIdentifierClass &id) const
 {
 	if (id.Is_Empty()) {
@@ -340,11 +340,11 @@ Matrix3D ClientLegoImplClass::Get_Lego_Transform(const LegoIdentifierClass &id) 
 		if (!BoneMap) {
 			return RenderObject->Get_Transform();
 		}
-		split.Name.size(); split.Name.size(); RefCountPtr<LegoKnobClass> knob = BoneMap->Find_Knob(split.Name);	// dead size()s (D130; not the client's): inline calls after the last Get_Transform return take its nested inline budget, so its Matrix3D keeps the ??_H call (each needed)
+		RefCountPtr<LegoKnobClass> knob = BoneMap->Find_Knob(split.Name);	// NAME 2 builder
 		if (!knob) {
 			return RenderObject->Get_Bone_Transform(split.Name.c_str());
 		}
-		return RenderObject->Get_Bone_Transform(knob->BoneIndex);
+		return RenderObject->Get_Bone_Transform(knob->Get_Bone_Index());
 	}
 	return (*child_find).second.Child->Get_Lego_Transform(id);
 }
@@ -692,7 +692,7 @@ void ClientLegoImplClass::Child_Moved(const LegoIdentifierClass &id)
 
 	const RefCountPtr<LegoKnobClass> &knob = entry.Knob;
 	FAIL_IF(!knob) return;
-	int bone = knob->BoneIndex;
+	int bone = knob->Get_Bone_Index();	// NAME 2 builder
 	RenderObject->Release_Bone(bone);
 	RenderObject->Capture_Bone(bone);
 	RenderObject->Control_Bone(bone, child->Get_Transform());
@@ -714,7 +714,7 @@ void ClientLegoImplClass::Attach_Child(const RefCountPtr<LegoClass> &child, cons
 	FAIL_IF(!knob) return;
 	child->Unknown_18(Unknown65);
 	if (!render_object) return;
-	int bone = knob->BoneIndex;
+	int bone = knob->Get_Bone_Index();	// NAME 2 builder
 	render_object->Capture_Bone(bone);
 	render_object->Control_Bone(bone, child->Get_Transform());
 	RefCountPtr<RenderObjClass> child_object = child->Get_Render_Object();
@@ -745,7 +745,7 @@ void ClientLegoImplClass::Detach_Child(const RefCountPtr<LegoClass> &child, cons
 	FAIL_IF(!child) return;
 	FAIL_IF(!knob) return;
 	if (render_object) {
-		int bone_index = knob->BoneIndex;
+		int bone_index = knob->Get_Bone_Index();	// NAME 2 builder
 		render_object->Release_Bone(bone_index);
 		render_object->Remove_Sub_Object(child.Peek()->Get_Render_Object().Peek());
 		child->Clear_Parent();

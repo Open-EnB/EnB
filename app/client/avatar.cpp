@@ -1193,7 +1193,7 @@ void AvatarClass::Unknown_780790(int index, int metal)
 // 0x780810: two colorization regions from the description, shirt (primary, secondary) and pants (primary, secondary):
 // a half's metal and its colour, white when the metal is an environment map (>= 0); then shiputils.cpp's 0x80FCE0 on
 // the body and the head with the skin colour
-// The region pair constructs its halves: copy ctor 0x780AC0 at Shirt, inline at Pants; vector insert uses assignment 0x62A5D0.
+// The region constructs its halves: copy ctor 0x780AC0 at Shirt, inline at Pants; vector insert uses assignment 0x62A5D0.
 void AvatarClass::Unknown_780810(EnvMapManagerClass *env_maps)
 {
 	if (env_maps) {

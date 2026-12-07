@@ -36,6 +36,7 @@ CamCtlGadgetClass::CamCtlGadgetClass(CamCtlControlClass *control, const Rect &ou
 	Inside = false;
 }
 
+void CamCtlGadgetClass::Unknown_50() { Control->Unknown_04(); }	// 0x65BC00  // NAME 1 neutral
 // @0x65BC20
 bool CamCtlGadgetClass::Clicked_On(KernelEventClass *event, float x, float y, unsigned int mask)
 {

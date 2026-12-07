@@ -61,6 +61,7 @@ public:
 	void Set_Test_Mask(int test, int mask);					// 0x44BC50  // NAME 2 builder: as above
 	void Set_Corners(const Vector3 &low, const Vector3 &high);	// 0x44BC90 (FAIL_IFs l.244 / 245 / 252)  // NAME 2 builder: PxList::Set_Corners
 
+	void *Get_Owner() const { return(Owner); }				// NAME 2 builder: the member (inline at its eight readers: 0x44E470's budget shows the call)
 	bool Wants(const PxBox *b) const { return((b->Self & Mask) == Test); }	// NAME 2: the filter every notification tests
 
 	PxList *List;											// +0x04 (the client's name, the FAIL_IFs 'box->List' / '!List')

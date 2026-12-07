@@ -2,10 +2,10 @@
 /*
 **	Original location: e:\build\beta\G\app\shared\shipcust_desc.cpp (client 0x4F6160-0x4F9740)
 **	ShipCustomizationDesc (shipcust_desc.h), partly rebuilt: the race and profession setters, the wire
-**	and key/value slots of the description, its parts and their settings.
-*/
-
-#define UNKNOWN_PACKETDATA_BODIES
+**	and key/value slots of the description, its parts and their settings. */
+#include "kv_encoder_base.h"
+#include "kv_encoder.h"
+// (shipcust_desc.h declares the metal pair's converters for every file: no guard macro)
 #include "shipcust_desc.h"
 #include "auxdata\linearbu.h"
 #include <stdio.h>

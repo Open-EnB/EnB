@@ -29,10 +29,17 @@ struct ColorizationHalfStruct  // NAME 3 agree qwen+sonnet: neutral (D10), half 
 	Vector3 Unknown04;	// +0x04
 };
 
-typedef std::pair<ColorizationHalfStruct, ColorizationHalfStruct> ColorizationRegionStruct; // NAME 1 [ColorizationRegionStruct]: neutral packet-region alias; std::pair inferred from exact construction/copy callers
-// A region value constructed from two halves matches 0x780810 and calls half copy constructor 0x780AC0.
-// The half assignment remains 0x62A5D0; its distinct callers and identical body do not make it the copy constructor.
-// The original region typedef spelling is unknown.
+// A region: two halves, a plain struct and not a std::pair of them (avatar.obj emits the half's copy constructor 0x780AC0
+// right after 0x780810, which makes the regions; over a pair VC6 emits it behind the file, with the vector's members).
+// The vector's insert assigns the halves (0x62A5D0).
+struct ColorizationRegionStruct	// NAME 1 neutral: a region of the packet
+{
+	ColorizationRegionStruct() {}	// NAME 1 neutral: the struct's name
+	ColorizationRegionStruct(const ColorizationHalfStruct &primary, const ColorizationHalfStruct &secondary) : Primary(primary), Secondary(secondary) {}	// (inline: avatar.cpp 0x780810, scriptedmovie.cpp)  // NAME 2 builder [primary 2, secondary 2]: 0x780810 passes Shirt_Primary_* and Shirt_Secondary_*
+
+	ColorizationHalfStruct Primary;		// +0x00  // NAME 2 builder: 0x780810's
+	ColorizationHalfStruct Secondary;	// +0x10  // NAME 2 builder: 0x780810's
+};
 
 
 // opcode 17 (0x0011, COLORIZATION): vtable 0xB0A110, constructor 0x87F510, 0x24 bytes

@@ -455,15 +455,6 @@ void Unknown_497240(RenderObjClass *robj, bool on)	// NAME 1 [Unknown_497240, ro
 **	- 0x496C00 (exact: in the client's order after 0x496AE0, its FAIL_IFs on lines 365 / 367 / 374, the client's '!tex')
 **	- 0x496DB0 (exact: each sub-object through RefCountPtr's Create_Get, 0x474080 out of line)
 **	- 0x496E90 (exact: FAIL_IFs '!sphere' / '!subobj' on lines 398 / 411, SphereClass::Add_Sphere inlined;
-**	  part_emt.h included in the top padding so the lines hold; its Create_Peek<ParticleBufferClass> is 0x497300)
+**	  part_emt.h included in the top padding so the lines hold; its Create_Peek<ParticleBufferClass> is 0x497300, folded with RenderObjClass's, which the callers call directly)
 **	- 0x497240 (exact)
 */
-
-// 0x497300: Create_Peek out of line (gadget.cpp, textgadg.cpp, ui_login.cpp ... declare it for RenderObjClass;
-// the linker folds it with Create_Peek<ParticleBufferClass>, the notes above)
-// Byte-exact per the app ledger (was marked as a mere wrapper over Create_Peek, exact at 0x497300); the callers' declaration
-// Unknown_497300 should become the template call itself
-RefCountPtr<RenderObjClass> Unknown_497300(RenderObjClass *robj)  // NAME 3 agree qwen+sonnet [robj, Unknown_497300 1 neutral]: neutral
-{
-	return(Create_Peek(robj));
-}

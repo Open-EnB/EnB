@@ -398,8 +398,8 @@ std::hash_map<std::string, SoundDefinition *> SoundLibrary::_SoundDefs;
 class SoundLibBridgeClass : public SoundLibraryBridgeClass	// NAME 2: what it does (vtable 0xAE74EC)
 {
 public:
-	virtual void Play_3D_Audio(const char *name, const Matrix3D &tm) { SoundLibrary::Play_3D_Sound(name, tm, 2, 1.0F); }	// 0x440280
-	virtual void Play_2D_Audio(const char *name) { SoundLibrary::Play_2D_Sound(name, 2); }	// 0x4402B0
+	virtual void Play_3D_Audio(const char *name, const Matrix3D &tm);	// 0x440280
+	virtual void Play_2D_Audio(const char *name);	// 0x4402B0
 
 };
 static SoundLibBridgeClass TheSoundLibraryBridge;		// 0xBDAC40  // NAME 3 agree qwen+sonnet; was _Bridge: what it holds
@@ -845,6 +845,12 @@ void SoundLibrary::Load(const char *filename)
 	}
 	delete ini;
 }
+
+// 0x440280
+void SoundLibBridgeClass::Play_3D_Audio(const char *name, const Matrix3D &tm) { SoundLibrary::Play_3D_Sound(name, tm, 2, 1.0F); }	// NAME 2 [name 2, tm 2]: as declared
+
+// 0x4402B0
+void SoundLibBridgeClass::Play_2D_Audio(const char *name) { SoundLibrary::Play_2D_Sound(name, 2); }	// NAME 2 [name 2]: as declared
 
 float SoundLibrary::_DefaultDropOffRadius = 1200.0F;	// NAME 3 agree qwen+sonnet
 float SoundLibrary::_DefaultMaxVolRadius = 400.0F;	// NAME 3 agree qwen+sonnet

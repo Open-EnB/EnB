@@ -3,8 +3,8 @@
 **	This file is a reconstruction from the retail client.exe (SHA-256 249f8524...51c4).
 **	Original location: e:\build\beta\G\app\packets\gameedit\pkgelogin.h (the name by convention: see the .cpp)
 **
-**	The packet classes of client 0x85F250-0x85F840 rebuilt so far (opcode 30000, 30001); the file's other classes
-**	are still declared in pk_classes.h.
+**	The packet classes of client 0x85F250-0x85F840 (opcode 30000, 30001).
+**
 */
 
 

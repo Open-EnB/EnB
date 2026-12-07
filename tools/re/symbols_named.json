@@ -1215,59 +1215,51 @@
  },
  {
   "address": "0x5379B0",
-  "symbol": "?Unknown_14@UIItemExaminationPropertyRouterClass@@UAEXPAVClientItemPropertyUnknown529810Class@@@Z",
-  "evidence": "the visitor slot retyped to the item property class the client passes (IP2, run 2026-11-08d: the property files 0x529810-0x52A82F, their Accept slots)",
-  "kind": "function",
-  "replaces": "?Unknown_14@UIItemExaminationPropertyRouterClass@@UAEXPAX@Z"
+  "symbol": "?Visit@UIItemExaminationPropertyRouterClass@@UAEXPAVClientItemPropertyCategoryClass@@@Z",
+  "evidence": "the visitor's slots are overloads of one name: VC6 gives overloaded virtuals the reverse of their declaration order, and the client emits 0x68C4A0-0x68C580, 0x530390-0x530490 in the reverse of the slots; FN, 2026-12-06; earlier: the visitor slot retyped to the item property class the client passes (IP2, run 2026-11-08d: the property files 0x529810-0x52A82F, their Accept slots); earlier: agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was UIItemExaminationPropertyRouterClass::Unknown_14",
+  "replaces": "?Unknown_14@UIItemExaminationPropertyRouterClass@@UAEXPAVClientItemPropertyCategoryClass@@@Z"
  },
  {
   "address": "0x537990",
-  "symbol": "?Unknown_1C@UIItemExaminationPropertyRouterClass@@UAEXPAVClientItemPropertyNameClass@@@Z",
-  "evidence": "the visitor slot retyped to the item property class the client passes (IP2, run 2026-11-08d: the property files 0x529810-0x52A82F, their Accept slots)",
-  "kind": "function",
-  "replaces": "?Unknown_1C@UIItemExaminationPropertyRouterClass@@UAEXPAVUIItemExaminationTitleNameClass@@@Z"
+  "symbol": "?Visit@UIItemExaminationPropertyRouterClass@@UAEXPAVClientItemPropertyNameClass@@@Z",
+  "evidence": "the visitor's slots are overloads of one name: VC6 gives overloaded virtuals the reverse of their declaration order, and the client emits 0x68C4A0-0x68C580, 0x530390-0x530490 in the reverse of the slots; FN, 2026-12-06; earlier: the visitor slot retyped to the item property class the client passes (IP2, run 2026-11-08d: the property files 0x529810-0x52A82F, their Accept slots)",
+  "replaces": "?Unknown_1C@UIItemExaminationPropertyRouterClass@@UAEXPAVClientItemPropertyNameClass@@@Z"
  },
  {
   "address": "0x5379D0",
-  "symbol": "?Unknown_18@UIItemExaminationPropertyRouterClass@@UAEXPAVClientItemPropertyIconClass@@@Z",
-  "evidence": "the visitor slot retyped to the item property class the client passes (IP2, run 2026-11-08d: the property files 0x529810-0x52A82F, their Accept slots)",
-  "kind": "function",
-  "replaces": "?Unknown_18@UIItemExaminationPropertyRouterClass@@UAEXPAUUIItemExaminationTitleIconStruct@@@Z"
+  "symbol": "?Visit@UIItemExaminationPropertyRouterClass@@UAEXPAVClientItemPropertyIconClass@@@Z",
+  "evidence": "the visitor's slots are overloads of one name: VC6 gives overloaded virtuals the reverse of their declaration order, and the client emits 0x68C4A0-0x68C580, 0x530390-0x530490 in the reverse of the slots; FN, 2026-12-06; earlier: the visitor slot retyped to the item property class the client passes (IP2, run 2026-11-08d: the property files 0x529810-0x52A82F, their Accept slots)",
+  "replaces": "?Unknown_18@UIItemExaminationPropertyRouterClass@@UAEXPAVClientItemPropertyIconClass@@@Z"
  },
  {
   "address": "0x537A10",
-  "symbol": "?Unknown_0C@UIItemExaminationPropertyRouterClass@@UAEXPAVClientItemPropertyDescriptionClass@@@Z",
-  "evidence": "the visitor slot retyped to the item property class the client passes (IP2, run 2026-11-08d: the property files 0x529810-0x52A82F, their Accept slots)",
-  "kind": "function",
-  "replaces": "?Unknown_0C@UIItemExaminationPropertyRouterClass@@UAEXPAUUIItemExaminationDescriptionPropertyStruct@@@Z"
+  "symbol": "?Visit@UIItemExaminationPropertyRouterClass@@UAEXPAVClientItemPropertyDescriptionClass@@@Z",
+  "evidence": "the visitor's slots are overloads of one name: VC6 gives overloaded virtuals the reverse of their declaration order, and the client emits 0x68C4A0-0x68C580, 0x530390-0x530490 in the reverse of the slots; FN, 2026-12-06; earlier: the visitor slot retyped to the item property class the client passes (IP2, run 2026-11-08d: the property files 0x529810-0x52A82F, their Accept slots); earlier: agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was UIItemExaminationPropertyRouterClass::Unknown_0C",
+  "replaces": "?Visit_Description@UIItemExaminationPropertyRouterClass@@UAEXPAVClientItemPropertyDescriptionClass@@@Z"
  },
  {
   "address": "0x68C4C0",
-  "symbol": "?Unknown_1C@Unknown68C5D0Class@@UAEXPAVClientItemPropertyNameClass@@@Z",
-  "evidence": "the visitor slot retyped to the item property class the client passes (IP2, run 2026-11-08d: the property files 0x529810-0x52A82F, their Accept slots)",
-  "kind": "function",
-  "replaces": "?Unknown_1C@Unknown68C5D0Class@@UAEXPAVUIItemExaminationTitleNameClass@@@Z"
+  "symbol": "?Visit@ItemPropertyVisitorBaseClass@@UAEXPAVClientItemPropertyNameClass@@@Z",
+  "evidence": "the visitor's slots are overloads of one name: VC6 gives overloaded virtuals the reverse of their declaration order, and the client emits 0x68C4A0-0x68C580, 0x530390-0x530490 in the reverse of the slots; FN, 2026-12-06; earlier: the visitor slot retyped to the item property class the client passes (IP2, run 2026-11-08d: the property files 0x529810-0x52A82F, their Accept slots); earlier: agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was Unknown68C5D0Class::Unknown_1C",
+  "replaces": "?Unknown_1C@ItemPropertyVisitorBaseClass@@UAEXPAVClientItemPropertyNameClass@@@Z"
  },
  {
   "address": "0x68C4E0",
-  "symbol": "?Unknown_18@Unknown68C5D0Class@@UAEXPAVClientItemPropertyIconClass@@@Z",
-  "evidence": "the visitor slot retyped to the item property class the client passes (IP2, run 2026-11-08d: the property files 0x529810-0x52A82F, their Accept slots)",
-  "kind": "function",
-  "replaces": "?Unknown_18@Unknown68C5D0Class@@UAEXPAUUIItemExaminationTitleIconStruct@@@Z"
+  "symbol": "?Visit@ItemPropertyVisitorBaseClass@@UAEXPAVClientItemPropertyIconClass@@@Z",
+  "evidence": "the visitor's slots are overloads of one name: VC6 gives overloaded virtuals the reverse of their declaration order, and the client emits 0x68C4A0-0x68C580, 0x530390-0x530490 in the reverse of the slots; FN, 2026-12-06; earlier: the visitor slot retyped to the item property class the client passes (IP2, run 2026-11-08d: the property files 0x529810-0x52A82F, their Accept slots); earlier: agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was Unknown68C5D0Class::Unknown_18",
+  "replaces": "?Unknown_18@ItemPropertyVisitorBaseClass@@UAEXPAVClientItemPropertyIconClass@@@Z"
  },
  {
   "address": "0x68C500",
-  "symbol": "?Unknown_14@Unknown68C5D0Class@@UAEXPAVClientItemPropertyUnknown529810Class@@@Z",
-  "evidence": "the visitor slot retyped to the item property class the client passes (IP2, run 2026-11-08d: the property files 0x529810-0x52A82F, their Accept slots)",
-  "kind": "function",
-  "replaces": "?Unknown_14@Unknown68C5D0Class@@UAEXPAX@Z"
+  "symbol": "?Visit@ItemPropertyVisitorBaseClass@@UAEXPAVClientItemPropertyCategoryClass@@@Z",
+  "evidence": "the visitor's slots are overloads of one name: VC6 gives overloaded virtuals the reverse of their declaration order, and the client emits 0x68C4A0-0x68C580, 0x530390-0x530490 in the reverse of the slots; FN, 2026-12-06; earlier: the visitor slot retyped to the item property class the client passes (IP2, run 2026-11-08d: the property files 0x529810-0x52A82F, their Accept slots); earlier: agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was Unknown68C5D0Class::Unknown_14; earlier: agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was ItemPropertyVisitorBaseClass::Unknown_14",
+  "replaces": "?Unknown_14@ItemPropertyVisitorBaseClass@@UAEXPAVClientItemPropertyCategoryClass@@@Z"
  },
  {
   "address": "0x68C540",
-  "symbol": "?Unknown_0C@Unknown68C5D0Class@@UAEXPAVClientItemPropertyDescriptionClass@@@Z",
-  "evidence": "the visitor slot retyped to the item property class the client passes (IP2, run 2026-11-08d: the property files 0x529810-0x52A82F, their Accept slots)",
-  "kind": "function",
-  "replaces": "?Unknown_0C@Unknown68C5D0Class@@UAEXPAUUIItemExaminationDescriptionPropertyStruct@@@Z"
+  "symbol": "?Visit@ItemPropertyVisitorBaseClass@@UAEXPAVClientItemPropertyDescriptionClass@@@Z",
+  "evidence": "the visitor's slots are overloads of one name: VC6 gives overloaded virtuals the reverse of their declaration order, and the client emits 0x68C4A0-0x68C580, 0x530390-0x530490 in the reverse of the slots; FN, 2026-12-06; earlier: the visitor slot retyped to the item property class the client passes (IP2, run 2026-11-08d: the property files 0x529810-0x52A82F, their Accept slots); earlier: agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was Unknown68C5D0Class::Unknown_0C",
+  "replaces": "?Unknown_0C@ItemPropertyVisitorBaseClass@@UAEXPAVClientItemPropertyDescriptionClass@@@Z"
  },
  {
   "address": "0x549760",
@@ -1319,9 +1311,9 @@
  },
  {
   "address": "0x5379F0",
-  "symbol": "?Unknown_10@UIItemExaminationPropertyRouterClass@@UAEXPAVClientItemPropertyTypeClass@@@Z",
-  "evidence": "X1 2026-11-11: the title subtitles stand-in is client_item_property_type.cpp's class (table 0xAEE14C, Accept 0x5302F0 calls the visitor's +0x10 with it); renamed from UIItemExaminationTitleSubtitlesClass",
-  "replaces": "?Unknown_10@UIItemExaminationPropertyRouterClass@@UAEXPAVUIItemExaminationTitleSubtitlesClass@@@Z"
+  "symbol": "?Visit@UIItemExaminationPropertyRouterClass@@UAEXPAVClientItemPropertyTypeClass@@@Z",
+  "evidence": "the visitor's slots are overloads of one name: VC6 gives overloaded virtuals the reverse of their declaration order, and the client emits 0x68C4A0-0x68C580, 0x530390-0x530490 in the reverse of the slots; FN, 2026-12-06; earlier: X1 2026-11-11: the title subtitles stand-in is client_item_property_type.cpp's class (table 0xAEE14C, Accept 0x5302F0 calls the visitor's +0x10 with it); renamed from UIItemExaminationTitleSubtitlesClass",
+  "replaces": "?Unknown_10@UIItemExaminationPropertyRouterClass@@UAEXPAVClientItemPropertyTypeClass@@@Z"
  },
  {
   "address": "0x53A2F0",
@@ -1331,9 +1323,9 @@
  },
  {
   "address": "0x68C520",
-  "symbol": "?Unknown_10@Unknown68C5D0Class@@UAEXPAVClientItemPropertyTypeClass@@@Z",
-  "evidence": "X1 2026-11-11: the title subtitles stand-in is client_item_property_type.cpp's class (table 0xAEE14C, Accept 0x5302F0 calls the visitor's +0x10 with it); renamed from UIItemExaminationTitleSubtitlesClass",
-  "replaces": "?Unknown_10@Unknown68C5D0Class@@UAEXPAVUIItemExaminationTitleSubtitlesClass@@@Z"
+  "symbol": "?Visit@ItemPropertyVisitorBaseClass@@UAEXPAVClientItemPropertyTypeClass@@@Z",
+  "evidence": "the visitor's slots are overloads of one name: VC6 gives overloaded virtuals the reverse of their declaration order, and the client emits 0x68C4A0-0x68C580, 0x530390-0x530490 in the reverse of the slots; FN, 2026-12-06; earlier: X1 2026-11-11: the title subtitles stand-in is client_item_property_type.cpp's class (table 0xAEE14C, Accept 0x5302F0 calls the visitor's +0x10 with it); renamed from UIItemExaminationTitleSubtitlesClass; earlier: agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was Unknown68C5D0Class::Unknown_10",
+  "replaces": "?Unknown_10@ItemPropertyVisitorBaseClass@@UAEXPAVClientItemPropertyTypeClass@@@Z"
  },
  {
   "address": "0x6BE8F0",
@@ -1750,13 +1742,15 @@
  },
  {
   "address": "0x4D6510",
-  "symbol": "??1?$AttribIteratorListClass@Viterator@?$list@PAVAttribModClass@@V?$allocator@PAVAttribModClass@@@std@@@std@@@@QAE@XZ",
-  "evidence": "AttribDir::~AttribDir 0x4D4490 (also 0x4D6360, 0x4D6620) (attrib_dir.cpp): unwind funclet 0xAA81AB 'mov ecx, dword ptr [ebp - 0x18]; add ecx, 0x34; jmp' reaches it, the same state's funclet in the object jumps to this symbol, and its body matches at 0x4D6510 (funclet-only callers, objmatch's tie-break never proposes it); FD 2026-11-15"
+  "symbol": "??1?$ActiveIteratorsClass@V?$list@PAVAttribModClass@@V?$allocator@PAVAttribModClass@@@std@@@std@@@@QAE@XZ",
+  "evidence": "one template ActiveIteratorsClass for callback_manager.cpp, event.cpp and attrib_dir.cpp (builder FN, run 2026-12-06); earlier: AttribDir::~AttribDir 0x4D4490 (also 0x4D6360, 0x4D6620) (attrib_dir.cpp): unwind funclet 0xAA81AB 'mov ecx, dword ptr [ebp - 0x18]; add ecx, 0x34; jmp' reaches it, the same state's funclet in the object jumps to this symbol, and its body matches at 0x4D6510 (funclet-only callers, objmatch's tie-break never proposes it); FD 2026-11-15",
+  "replaces": "??1?$AttribIteratorListClass@Viterator@?$list@PAVAttribModClass@@V?$allocator@PAVAttribModClass@@@std@@@std@@@@QAE@XZ"
  },
  {
   "address": "0x4D6550",
-  "symbol": "??1?$AttribIteratorListClass@Viterator@?$list@PAVAttribCallbackClass@@V?$allocator@PAVAttribCallbackClass@@@std@@@std@@@@QAE@XZ",
-  "evidence": "AttribDir::~AttribDir 0x4D4490 (also 0x4D6360, 0x4D6620) (attrib_dir.cpp): unwind funclet 0xAA81C1 'mov ecx, dword ptr [ebp - 0x18]; add ecx, 0x50; jmp' reaches it, the same state's funclet in the object jumps to this symbol, and its body matches at 0x4D6550 (funclet-only callers, objmatch's tie-break never proposes it); FD 2026-11-15"
+  "symbol": "??1?$ActiveIteratorsClass@V?$list@PAVAttribCallbackClass@@V?$allocator@PAVAttribCallbackClass@@@std@@@std@@@@QAE@XZ",
+  "evidence": "one template ActiveIteratorsClass for callback_manager.cpp, event.cpp and attrib_dir.cpp (builder FN, run 2026-12-06); earlier: AttribDir::~AttribDir 0x4D4490 (also 0x4D6360, 0x4D6620) (attrib_dir.cpp): unwind funclet 0xAA81C1 'mov ecx, dword ptr [ebp - 0x18]; add ecx, 0x50; jmp' reaches it, the same state's funclet in the object jumps to this symbol, and its body matches at 0x4D6550 (funclet-only callers, objmatch's tie-break never proposes it); FD 2026-11-15",
+  "replaces": "??1?$AttribIteratorListClass@Viterator@?$list@PAVAttribCallbackClass@@V?$allocator@PAVAttribCallbackClass@@@std@@@std@@@@QAE@XZ"
  },
  {
   "address": "0x4D90C0",
@@ -1855,8 +1849,9 @@
  },
  {
   "address": "0x628EC0",
-  "symbol": "??1?$vector@U?$pair@UColorizationHalfStruct@@U1@@std@@V?$allocator@U?$pair@UColorizationHalfStruct@@U1@@std@@@2@@std@@QAE@XZ",
-  "evidence": "ClientObjectClass::ClientObjectClass 0x6F2820 (also 0x6F2FE0, 0x87F320, 0x87F510, 0x6211D0) (co.cpp): unwind funclet 0xAC4BE2 'mov ecx, dword ptr [ebp - 0x24]; add ecx, 0xc8; jmp' reaches it, the same state's funclet in the object jumps to this symbol, and its body matches at 0x628EC0 (funclet-only callers, objmatch's tie-break never proposes it); FD 2026-11-15"
+  "symbol": "??1?$vector@UColorizationRegionStruct@@V?$allocator@UColorizationRegionStruct@@@std@@@std@@QAE@XZ",
+  "evidence": "std::pair of halves became the plain struct ColorizationRegionStruct (avatar.obj emits 0x780AC0 after 0x780810), FN, 2026-12-06; earlier: ClientObjectClass::ClientObjectClass 0x6F2820 (also 0x6F2FE0, 0x87F320, 0x87F510, 0x6211D0) (co.cpp): unwind funclet 0xAC4BE2 'mov ecx, dword ptr [ebp - 0x24]; add ecx, 0xc8; jmp' reaches it, the same state's funclet in the object jumps to this symbol, and its body matches at 0x628EC0 (funclet-only callers, objmatch's tie-break never proposes it); FD 2026-11-15",
+  "replaces": "??1?$vector@U?$pair@UColorizationHalfStruct@@U1@@std@@V?$allocator@U?$pair@UColorizationHalfStruct@@U1@@std@@@2@@std@@QAE@XZ"
  },
  {
   "address": "0x700A70",
@@ -2466,8 +2461,9 @@
  },
  {
   "address": "0x82B0C0",
-  "symbol": "??1RSAKeyClass@@QAE@XZ",
-  "evidence": "CordMgr::CordMgr 0x856970 (also 0x857590, 0x856D80, 0x829180, 0x829E50, 0x82A2F0) (cordmgr.cpp): unwind funclet 0xAD8184 'mov ecx, dword ptr [ebp - 0x510]; add ecx, 0x5c; jmp' reaches it, the same state's funclet in the object jumps to this symbol, and its body matches at 0x82B0C0 (funclet-only callers, objmatch's tie-break never proposes it; short: no pair until D188 takes funclet evidence); FD 2026-11-15"
+  "symbol": "??1?$RSAKeyClass@$0EA@@@QAE@XZ",
+  "evidence": "a template: the client emits its functions among tcpconn.obj's std instances (builder FN, run 2026-12-06); earlier: CordMgr::CordMgr 0x856970 (also 0x857590, 0x856D80, 0x829180, 0x829E50, 0x82A2F0) (cordmgr.cpp): unwind funclet 0xAD8184 'mov ecx, dword ptr [ebp - 0x510]; add ecx, 0x5c; jmp' reaches it, the same state's funclet in the object jumps to this symbol, and its body matches at 0x82B0C0 (funclet-only callers, objmatch's tie-break never proposes it; short: no pair until D188 takes funclet evidence); FD 2026-11-15",
+  "replaces": "??1RSAKeyClass@@QAE@XZ"
  },
  {
   "address": "0x50B2C0",
@@ -4225,9 +4221,9 @@
  },
  {
   "address": "0x5464B0",
-  "symbol": "??1?$RefCountPtr@V?$UIInvStripOfClass@VRenderObjClass@@@@@@QAE@XZ",
-  "evidence": "byte-exact here in the tree's objects (verify 2026-11-17); the exact name it replaces matches no object since the source's rename (stale-name scan .work/sn/stale_scan.py, SN, 2026-11-17)",
-  "replaces": "??1?$RefCountPtr@VUIAnalyzeInvClass@@@@QAE@XZ"
+  "symbol": "??1?$RefCountPtr@VUIInvRobjStripClass@@@@QAE@XZ",
+  "evidence": "the template instance became a plain class (ui_inv.obj emits its members before Add 0x59F060), FN, 2026-12-06; earlier: byte-exact here in the tree's objects (verify 2026-11-17); the exact name it replaces matches no object since the source's rename (stale-name scan .work/sn/stale_scan.py, SN, 2026-11-17)",
+  "replaces": "??1?$RefCountPtr@V?$UIInvStripOfClass@VRenderObjClass@@@@@@QAE@XZ"
  },
  {
   "address": "0x551D20",
@@ -10224,16 +10220,16 @@
  },
  {
   "address": "0x6F5BF0",
-  "symbol": "?Is_In_Space@ClientObjectClass@@AAE_NXZ",
-  "evidence": "thunk order probable (n2m1 single, slot 0x403D69, D290 (b) checks passed); R6 2026-11-28, symbols_named replaces row for the source rename",
-  "replaces": "?Unknown_6F5BF0@ClientObjectClass@@QAE_NXZ",
+  "symbol": "?Is_Planet_Unit@ClientObjectClass@@QAE_NXZ",
+  "evidence": "thunk order probable (builder IN 2026-12-06: the name lands in the slot's window); symbols_named replaces row for the source rename",
+  "replaces": "?Is_In_Space@ClientObjectClass@@AAE_NXZ",
   "kind": "function"
  },
  {
   "address": "0x403D69",
-  "symbol": "j_?Is_In_Space@ClientObjectClass@@AAE_NXZ",
-  "evidence": "thunk order probable (n2m1 single, slot 0x403D69, D290 (b) checks passed); R6 2026-11-28, symbols_named replaces row for the source rename",
-  "replaces": "j_?Unknown_6F5BF0@ClientObjectClass@@QAE_NXZ",
+  "symbol": "j_?Is_Planet_Unit@ClientObjectClass@@QAE_NXZ",
+  "evidence": "thunk order probable (builder IN 2026-12-06: the name lands in the slot's window); symbols_named replaces row for the source rename",
+  "replaces": "j_?Is_In_Space@ClientObjectClass@@AAE_NXZ",
   "kind": "thunk"
  },
  {
@@ -13716,9 +13712,9 @@
  },
  {
   "address": "0x70A2E0",
-  "symbol": "?Read_Color@GutterColorsClass@@QAEXPAUINISection@@ABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AAUGutterColorStruct@@@Z",
-  "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was GutterColorSetStruct::Read_Color",
-  "replaces": "?Read_Color@GutterColorSetStruct@@QAEXPAUINISection@@ABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AAUGutterColorStruct@@@Z"
+  "symbol": "?Read_Color@GutterColorsClass@@QAEXPAUINISection@@ABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AAU?$pair@VVector3@@V1@@4@@Z",
+  "evidence": "the gutter's two colours are a std::pair<Vector3, Vector3>: its constructors 0x70CDF0 / 0x70CE10 stand among the object's template instances (builder FN, run 2026-12-06); earlier: agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was GutterColorSetStruct::Read_Color",
+  "replaces": "?Read_Color@GutterColorsClass@@QAEXPAUINISection@@ABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AAUGutterColorStruct@@@Z"
  },
  {
   "address": "0x70A540",
@@ -15601,57 +15597,27 @@
  },
  {
   "address": "0x68C4A0",
-  "symbol": "?Unknown_20@ItemPropertyVisitorBaseClass@@UAEXPAX@Z",
-  "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was Unknown68C5D0Class::Unknown_20",
-  "replaces": "?Unknown_20@Unknown68C5D0Class@@UAEXPAX@Z"
- },
- {
-  "address": "0x68C4C0",
-  "symbol": "?Unknown_1C@ItemPropertyVisitorBaseClass@@UAEXPAVClientItemPropertyNameClass@@@Z",
-  "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was Unknown68C5D0Class::Unknown_1C",
-  "replaces": "?Unknown_1C@Unknown68C5D0Class@@UAEXPAVClientItemPropertyNameClass@@@Z"
- },
- {
-  "address": "0x68C4E0",
-  "symbol": "?Unknown_18@ItemPropertyVisitorBaseClass@@UAEXPAVClientItemPropertyIconClass@@@Z",
-  "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was Unknown68C5D0Class::Unknown_18",
-  "replaces": "?Unknown_18@Unknown68C5D0Class@@UAEXPAVClientItemPropertyIconClass@@@Z"
- },
- {
-  "address": "0x68C500",
-  "symbol": "?Unknown_14@ItemPropertyVisitorBaseClass@@UAEXPAVClientItemPropertyUnknown529810Class@@@Z",
-  "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was Unknown68C5D0Class::Unknown_14",
-  "replaces": "?Unknown_14@Unknown68C5D0Class@@UAEXPAVClientItemPropertyUnknown529810Class@@@Z"
- },
- {
-  "address": "0x68C520",
-  "symbol": "?Unknown_10@ItemPropertyVisitorBaseClass@@UAEXPAVClientItemPropertyTypeClass@@@Z",
-  "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was Unknown68C5D0Class::Unknown_10",
-  "replaces": "?Unknown_10@Unknown68C5D0Class@@UAEXPAVClientItemPropertyTypeClass@@@Z"
- },
- {
-  "address": "0x68C540",
-  "symbol": "?Unknown_0C@ItemPropertyVisitorBaseClass@@UAEXPAVClientItemPropertyDescriptionClass@@@Z",
-  "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was Unknown68C5D0Class::Unknown_0C",
-  "replaces": "?Unknown_0C@Unknown68C5D0Class@@UAEXPAVClientItemPropertyDescriptionClass@@@Z"
+  "symbol": "?Visit@ItemPropertyVisitorBaseClass@@UAEXPAVClientItemPropertyClass@@@Z",
+  "evidence": "the visitor's slots are overloads of one name: VC6 gives overloaded virtuals the reverse of their declaration order, and the client emits 0x68C4A0-0x68C580, 0x530390-0x530490 in the reverse of the slots; FN, 2026-12-06; earlier: agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was Unknown68C5D0Class::Unknown_20",
+  "replaces": "?Unknown_20@ItemPropertyVisitorBaseClass@@UAEXPAX@Z"
  },
  {
   "address": "0x68C560",
-  "symbol": "?Unknown_08@ItemPropertyVisitorBaseClass@@UAEXPAVClientItemPropertyAttributeClass@@@Z",
-  "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was Unknown68C5D0Class::Unknown_08",
-  "replaces": "?Unknown_08@Unknown68C5D0Class@@UAEXPAVClientItemPropertyAttributeClass@@@Z"
+  "symbol": "?Visit@ItemPropertyVisitorBaseClass@@UAEXPAVClientItemPropertyAttributeClass@@@Z",
+  "evidence": "the visitor's slots are overloads of one name: VC6 gives overloaded virtuals the reverse of their declaration order, and the client emits 0x68C4A0-0x68C580, 0x530390-0x530490 in the reverse of the slots; FN, 2026-12-06; earlier: agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was Unknown68C5D0Class::Unknown_08",
+  "replaces": "?Unknown_08@ItemPropertyVisitorBaseClass@@UAEXPAVClientItemPropertyAttributeClass@@@Z"
  },
  {
   "address": "0x68C580",
-  "symbol": "?Unknown_00@ItemPropertyVisitorBaseClass@@UAEXPAVClientItemPropertyOptionClass@@@Z",
-  "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was Unknown68C5D0Class::Unknown_00",
-  "replaces": "?Unknown_00@Unknown68C5D0Class@@UAEXPAVClientItemPropertyOptionClass@@@Z"
+  "symbol": "?Visit@ItemPropertyVisitorBaseClass@@UAEXPAVClientItemPropertyOptionClass@@@Z",
+  "evidence": "the visitor's slots are overloads of one name: VC6 gives overloaded virtuals the reverse of their declaration order, and the client emits 0x68C4A0-0x68C580, 0x530390-0x530490 in the reverse of the slots; FN, 2026-12-06; earlier: agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was Unknown68C5D0Class::Unknown_00",
+  "replaces": "?Unknown_00@ItemPropertyVisitorBaseClass@@UAEXPAVClientItemPropertyOptionClass@@@Z"
  },
  {
   "address": "0x68C5D0",
-  "symbol": "?Unknown_04@ItemPropertyVisitorBaseClass@@UAEXPAVClientItemSpecialProperty@@@Z",
-  "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was Unknown68C5D0Class::Unknown_04",
-  "replaces": "?Unknown_04@Unknown68C5D0Class@@UAEXPAVClientItemSpecialProperty@@@Z"
+  "symbol": "?Visit@ItemPropertyVisitorBaseClass@@UAEXPAVClientItemSpecialProperty@@@Z",
+  "evidence": "the visitor's slots are overloads of one name: VC6 gives overloaded virtuals the reverse of their declaration order, and the client emits 0x68C4A0-0x68C580, 0x530390-0x530490 in the reverse of the slots; FN, 2026-12-06; earlier: agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was Unknown68C5D0Class::Unknown_04",
+  "replaces": "?Unknown_04@ItemPropertyVisitorBaseClass@@UAEXPAVClientItemSpecialProperty@@@Z"
  },
  {
   "address": "0x68EB10",
@@ -17912,24 +17878,6 @@
   "symbol": "?Clear@TagSet@@QAEXXZ",
   "evidence": "thunk order (FS, run 2026-12-04): the class name lands in its slots (probable, FS hits.tsv)",
   "replaces": "?Clear@HtmlAttributeClass@@QAEXXZ"
- },
- {
-  "address": "0x5379B0",
-  "symbol": "?Unknown_14@UIItemExaminationPropertyRouterClass@@UAEXPAVClientItemPropertyCategoryClass@@@Z",
-  "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was UIItemExaminationPropertyRouterClass::Unknown_14",
-  "replaces": "?Unknown_14@UIItemExaminationPropertyRouterClass@@UAEXPAVClientItemPropertyUnknown529810Class@@@Z"
- },
- {
-  "address": "0x537A10",
-  "symbol": "?Visit_Description@UIItemExaminationPropertyRouterClass@@UAEXPAVClientItemPropertyDescriptionClass@@@Z",
-  "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was UIItemExaminationPropertyRouterClass::Unknown_0C",
-  "replaces": "?Unknown_0C@UIItemExaminationPropertyRouterClass@@UAEXPAVClientItemPropertyDescriptionClass@@@Z"
- },
- {
-  "address": "0x68C500",
-  "symbol": "?Unknown_14@ItemPropertyVisitorBaseClass@@UAEXPAVClientItemPropertyCategoryClass@@@Z",
-  "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was ItemPropertyVisitorBaseClass::Unknown_14",
-  "replaces": "?Unknown_14@ItemPropertyVisitorBaseClass@@UAEXPAVClientItemPropertyUnknown529810Class@@@Z"
  },
  {
   "address": "0x429A20",
@@ -20661,15 +20609,15 @@
  },
  {
   "address": "0x80EFF0",
-  "symbol": "?Unknown_80EFF0@@YAXPAVRenderObjClass@@AAV?$vector@U?$pair@UColorizationHalfStruct@@U1@@std@@V?$allocator@U?$pair@UColorizationHalfStruct@@U1@@std@@@2@@std@@PAVEnvMapManagerClass@@@Z",
-  "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was Unknown_80EFF0",
-  "replaces": "?Unknown_80EFF0@@YAXPAVRenderObjClass@@AAV?$vector@UColorizationRegionStruct@@V?$allocator@UColorizationRegionStruct@@@std@@@std@@PAVEnvironmentMapManagerClass@@@Z"
+  "symbol": "?Unknown_80EFF0@@YAXPAVRenderObjClass@@AAV?$vector@UColorizationRegionStruct@@V?$allocator@UColorizationRegionStruct@@@std@@@std@@PAVEnvMapManagerClass@@@Z",
+  "evidence": "std::pair of halves became the plain struct ColorizationRegionStruct (avatar.obj emits 0x780AC0 after 0x780810), FN, 2026-12-06; earlier: agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was Unknown_80EFF0",
+  "replaces": "?Unknown_80EFF0@@YAXPAVRenderObjClass@@AAV?$vector@U?$pair@UColorizationHalfStruct@@U1@@std@@V?$allocator@U?$pair@UColorizationHalfStruct@@U1@@std@@@2@@std@@PAVEnvMapManagerClass@@@Z"
  },
  {
   "address": "0x80FCE0",
-  "symbol": "?Unknown_80FCE0@@YAXPAVRenderObjClass@@AAV?$vector@U?$pair@UColorizationHalfStruct@@U1@@std@@V?$allocator@U?$pair@UColorizationHalfStruct@@U1@@std@@@2@@std@@PAVEnvMapManagerClass@@PBVVector3@@@Z",
-  "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was Unknown_80FCE0",
-  "replaces": "?Unknown_80FCE0@@YAXPAVRenderObjClass@@AAV?$vector@UColorizationRegionStruct@@V?$allocator@UColorizationRegionStruct@@@std@@@std@@PAVEnvironmentMapManagerClass@@PBVVector3@@@Z"
+  "symbol": "?Unknown_80FCE0@@YAXPAVRenderObjClass@@AAV?$vector@UColorizationRegionStruct@@V?$allocator@UColorizationRegionStruct@@@std@@@std@@PAVEnvMapManagerClass@@PBVVector3@@@Z",
+  "evidence": "std::pair of halves became the plain struct ColorizationRegionStruct (avatar.obj emits 0x780AC0 after 0x780810), FN, 2026-12-06; earlier: agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was Unknown_80FCE0",
+  "replaces": "?Unknown_80FCE0@@YAXPAVRenderObjClass@@AAV?$vector@U?$pair@UColorizationHalfStruct@@U1@@std@@V?$allocator@U?$pair@UColorizationHalfStruct@@U1@@std@@@2@@std@@PAVEnvMapManagerClass@@PBVVector3@@@Z"
  },
  {
   "address": "0x9CCD10",
@@ -21401,9 +21349,9 @@
  },
  {
   "address": "0x5C0B70",
-  "symbol": "?Create@UIMFDExtendedContextWatchClass@@SA?AV?$RefCountPtr@VUIMFDExtendedContextWatchClass@@@@PBVDeltaContainer@@PAVClientObjectClass@@1PAVMFDInterface@@@Z",
-  "evidence": "C29 (run 2026-12-03 eve): auxdata.h's finds, rtti.h's cast and the lookup class under the client's names and signatures (T1's thunk order test: Find / Find_Valid return const T * from an AuxDataClass * root, safe_cast a free template, DeltaLookup::Is_Valid); the source's name of the same function",
-  "replaces": "?Create@UIMFDExtendedContextWatchClass@@SA?AV?$RefCountPtr@VUIMFDExtendedContextWatchClass@@@@PAVDeltaContainer@@PAVClientObjectClass@@1PAVMFDInterface@@@Z"
+  "symbol": "?Create@?$UIMFDExtendedContextWatchClass@VUIMFDExtendedContextHarvestableClass@@@@SA?AV?$RefCountPtr@V?$UIMFDExtendedContextWatchClass@VUIMFDExtendedContextHarvestableClass@@@@@@PBVDeltaContainer@@PAVClientObjectClass@@1PAVMFDInterface@@@Z",
+  "evidence": "the watch is a template: its members stand among the instances behind the harvestable object's last function (builder FN, run 2026-12-06); earlier: C29 (run 2026-12-03 eve): auxdata.h's finds, rtti.h's cast and the lookup class under the client's names and signatures (T1's thunk order test: Find / Find_Valid return const T * from an AuxDataClass * root, safe_cast a free template, DeltaLookup::Is_Valid); the source's name of the same function",
+  "replaces": "?Create@UIMFDExtendedContextWatchClass@@SA?AV?$RefCountPtr@VUIMFDExtendedContextWatchClass@@@@PBVDeltaContainer@@PAVClientObjectClass@@1PAVMFDInterface@@@Z"
  },
  {
   "address": "0x5C7000",
@@ -37281,5 +37229,596 @@
   "evidence": "placeholder name (source rename, run 2026-12-04-evening sig1): the thunk slots pair up (put 0x4030F8 / 0x403107, get 0x41048D / 0x4104D3), ~1e-6 against coincidence: retail had one overloaded put name and one get name; the name itself not found",
   "kind": "function",
   "replaces": "?Cord_Get_Small@@YGHPBEPAG@Z"
+ },
+ {
+  "address": "0x546480",
+  "symbol": "?Create_Get@@YA?AV?$RefCountPtr@VUIInvRobjStripClass@@@@PAVUIInvRobjStripClass@@@Z",
+  "evidence": "the template instance became a plain class (ui_inv.obj emits its members before Add 0x59F060), FN, 2026-12-06",
+  "replaces": "?Create_Get@@YA?AV?$RefCountPtr@V?$UIInvStripOfClass@VRenderObjClass@@@@@@PAV?$UIInvStripOfClass@VRenderObjClass@@@@@Z"
+ },
+ {
+  "address": "0x59EA30",
+  "symbol": "??0UIInvMeshStripClass@@QAE@PAVSpaceClientClass@@PAVUIMeshClass@@HPBDH@Z",
+  "evidence": "the template instance became a plain class (ui_inv.obj emits its members before Add 0x59F060), FN, 2026-12-06",
+  "replaces": "??0?$UIInvStripOfClass@VUIMeshClass@@@@QAE@PAVSpaceClientClass@@PAVUIMeshClass@@HPBDH@Z"
+ },
+ {
+  "address": "0x59ECA0",
+  "symbol": "??_GUIInvMeshStripClass@@UAEPAXI@Z",
+  "evidence": "the template instance became a plain class (ui_inv.obj emits its members before Add 0x59F060), FN, 2026-12-06",
+  "replaces": "??_G?$UIInvStripOfClass@VUIMeshClass@@@@UAEPAXI@Z"
+ },
+ {
+  "address": "0x59ECD0",
+  "symbol": "??1UIInvMeshStripClass@@UAE@XZ",
+  "evidence": "the template instance became a plain class (ui_inv.obj emits its members before Add 0x59F060), FN, 2026-12-06",
+  "replaces": "??1?$UIInvStripOfClass@VUIMeshClass@@@@UAE@XZ"
+ },
+ {
+  "address": "0x59EDC0",
+  "symbol": "??0UIInvRobjStripClass@@QAE@PAVSpaceClientClass@@PAVRenderObjClass@@HPBDH@Z",
+  "evidence": "the template instance became a plain class (ui_inv.obj emits its members before Add 0x59F060), FN, 2026-12-06",
+  "replaces": "??0?$UIInvStripOfClass@VRenderObjClass@@@@QAE@PAVSpaceClientClass@@PAVRenderObjClass@@HPBDH@Z"
+ },
+ {
+  "address": "0x59EF40",
+  "symbol": "??_GUIInvRobjStripClass@@UAEPAXI@Z",
+  "evidence": "the template instance became a plain class (ui_inv.obj emits its members before Add 0x59F060), FN, 2026-12-06",
+  "replaces": "??_G?$UIInvStripOfClass@VRenderObjClass@@@@UAEPAXI@Z"
+ },
+ {
+  "address": "0x59EF70",
+  "symbol": "??1UIInvRobjStripClass@@UAE@XZ",
+  "evidence": "the template instance became a plain class (ui_inv.obj emits its members before Add 0x59F060), FN, 2026-12-06",
+  "replaces": "??1?$UIInvStripOfClass@VRenderObjClass@@@@UAE@XZ"
+ },
+ {
+  "address": "0x5A10E0",
+  "symbol": "??_EUIInvMeshStripClass@@W3AEPAXI@Z",
+  "evidence": "the template instance became a plain class (ui_inv.obj emits its members before Add 0x59F060), FN, 2026-12-06",
+  "replaces": "??_E?$UIInvStripOfClass@VUIMeshClass@@@@W3AEPAXI@Z"
+ },
+ {
+  "address": "0x5A10F0",
+  "symbol": "??_EUIInvMeshStripClass@@WDI@AEPAXI@Z",
+  "evidence": "the template instance became a plain class (ui_inv.obj emits its members before Add 0x59F060), FN, 2026-12-06",
+  "replaces": "??_E?$UIInvStripOfClass@VUIMeshClass@@@@WDI@AEPAXI@Z"
+ },
+ {
+  "address": "0x5A1100",
+  "symbol": "??_EUIInvRobjStripClass@@W3AEPAXI@Z",
+  "evidence": "the template instance became a plain class (ui_inv.obj emits its members before Add 0x59F060), FN, 2026-12-06",
+  "replaces": "??_E?$UIInvStripOfClass@VRenderObjClass@@@@W3AEPAXI@Z"
+ },
+ {
+  "address": "0x5A1110",
+  "symbol": "??_EUIInvRobjStripClass@@WDI@AEPAXI@Z",
+  "evidence": "the template instance became a plain class (ui_inv.obj emits its members before Add 0x59F060), FN, 2026-12-06",
+  "replaces": "??_E?$UIInvStripOfClass@VRenderObjClass@@@@WDI@AEPAXI@Z"
+ },
+ {
+  "address": "0x62A0A0",
+  "symbol": "?insert@?$vector@UColorizationRegionStruct@@V?$allocator@UColorizationRegionStruct@@@std@@@std@@QAEXPAUColorizationRegionStruct@@IABU3@@Z",
+  "evidence": "std::pair of halves became the plain struct ColorizationRegionStruct (avatar.obj emits 0x780AC0 after 0x780810), FN, 2026-12-06",
+  "replaces": "?insert@?$vector@U?$pair@UColorizationHalfStruct@@U1@@std@@V?$allocator@U?$pair@UColorizationHalfStruct@@U1@@std@@@2@@std@@QAEXPAU?$pair@UColorizationHalfStruct@@U1@@2@IABU32@@Z"
+ },
+ {
+  "address": "0x62A560",
+  "symbol": "?_Construct@std@@YAXPAUColorizationRegionStruct@@ABU2@@Z",
+  "evidence": "std::pair of halves became the plain struct ColorizationRegionStruct (avatar.obj emits 0x780AC0 after 0x780810), FN, 2026-12-06",
+  "replaces": "?_Construct@std@@YAXPAU?$pair@UColorizationHalfStruct@@U1@@1@ABU21@@Z"
+ },
+ {
+  "address": "0x700E30",
+  "symbol": "?size@?$vector@UColorizationRegionStruct@@V?$allocator@UColorizationRegionStruct@@@std@@@std@@QBEIXZ",
+  "evidence": "std::pair of halves became the plain struct ColorizationRegionStruct (avatar.obj emits 0x780AC0 after 0x780810), FN, 2026-12-06",
+  "replaces": "?size@?$vector@U?$pair@UColorizationHalfStruct@@U1@@std@@V?$allocator@U?$pair@UColorizationHalfStruct@@U1@@std@@@2@@std@@QBEIXZ"
+ },
+ {
+  "address": "0x73F770",
+  "symbol": "??4?$vector@UColorizationRegionStruct@@V?$allocator@UColorizationRegionStruct@@@std@@@std@@QAEAAV01@ABV01@@Z",
+  "evidence": "std::pair of halves became the plain struct ColorizationRegionStruct (avatar.obj emits 0x780AC0 after 0x780810), FN, 2026-12-06",
+  "replaces": "??4?$vector@U?$pair@UColorizationHalfStruct@@U1@@std@@V?$allocator@U?$pair@UColorizationHalfStruct@@U1@@std@@@2@@std@@QAEAAV01@ABV01@@Z"
+ },
+ {
+  "address": "0x73F9E0",
+  "symbol": "??4ColorizationRegionStruct@@QAEAAU0@ABU0@@Z",
+  "evidence": "std::pair of halves became the plain struct ColorizationRegionStruct (avatar.obj emits 0x780AC0 after 0x780810), FN, 2026-12-06",
+  "replaces": "??4?$pair@UColorizationHalfStruct@@U1@@std@@QAEAAU01@ABU01@@Z"
+ },
+ {
+  "address": "0x80F020",
+  "symbol": "?Unknown_80F020@@YAXPAVRenderObjClass@@AAV?$vector@UColorizationRegionStruct@@V?$allocator@UColorizationRegionStruct@@@std@@@std@@HH@Z",
+  "evidence": "std::pair of halves became the plain struct ColorizationRegionStruct (avatar.obj emits 0x780AC0 after 0x780810), FN, 2026-12-06",
+  "replaces": "?Unknown_80F020@@YAXPAVRenderObjClass@@AAV?$vector@U?$pair@UColorizationHalfStruct@@U1@@std@@V?$allocator@U?$pair@UColorizationHalfStruct@@U1@@std@@@2@@std@@HH@Z"
+ },
+ {
+  "address": "0x80F220",
+  "symbol": "?Apply_Ship_Colorization@@YAXPAVRenderObjClass@@AAV?$vector@UColorizationRegionStruct@@V?$allocator@UColorizationRegionStruct@@@std@@@std@@@Z",
+  "evidence": "std::pair of halves became the plain struct ColorizationRegionStruct (avatar.obj emits 0x780AC0 after 0x780810), FN, 2026-12-06",
+  "replaces": "?Apply_Ship_Colorization@@YAXPAVRenderObjClass@@AAV?$vector@U?$pair@UColorizationHalfStruct@@U1@@std@@V?$allocator@U?$pair@UColorizationHalfStruct@@U1@@std@@@2@@std@@@Z"
+ },
+ {
+  "address": "0x80F250",
+  "symbol": "?Unknown_80F250@@YAXPAVRenderObjClass@@AAV?$vector@UColorizationRegionStruct@@V?$allocator@UColorizationRegionStruct@@@std@@@std@@H_N@Z",
+  "evidence": "std::pair of halves became the plain struct ColorizationRegionStruct (avatar.obj emits 0x780AC0 after 0x780810), FN, 2026-12-06",
+  "replaces": "?Unknown_80F250@@YAXPAVRenderObjClass@@AAV?$vector@U?$pair@UColorizationHalfStruct@@U1@@std@@V?$allocator@U?$pair@UColorizationHalfStruct@@U1@@std@@@2@@std@@H_N@Z"
+ },
+ {
+  "address": "0x80F470",
+  "symbol": "?Unknown_80F470@@YAXPAVRenderObjClass@@AAV?$vector@UColorizationRegionStruct@@V?$allocator@UColorizationRegionStruct@@@std@@@std@@I@Z",
+  "evidence": "std::pair of halves became the plain struct ColorizationRegionStruct (avatar.obj emits 0x780AC0 after 0x780810), FN, 2026-12-06",
+  "replaces": "?Unknown_80F470@@YAXPAVRenderObjClass@@AAV?$vector@U?$pair@UColorizationHalfStruct@@U1@@std@@V?$allocator@U?$pair@UColorizationHalfStruct@@U1@@std@@@2@@std@@I@Z"
+ },
+ {
+  "address": "0x80FD10",
+  "symbol": "?Unknown_80FD10@@YAXPAVRenderObjClass@@AAV?$vector@UColorizationRegionStruct@@V?$allocator@UColorizationRegionStruct@@@std@@@std@@HPBVVector3@@@Z",
+  "evidence": "std::pair of halves became the plain struct ColorizationRegionStruct (avatar.obj emits 0x780AC0 after 0x780810), FN, 2026-12-06",
+  "replaces": "?Unknown_80FD10@@YAXPAVRenderObjClass@@AAV?$vector@U?$pair@UColorizationHalfStruct@@U1@@std@@V?$allocator@U?$pair@UColorizationHalfStruct@@U1@@std@@@2@@std@@HPBVVector3@@@Z"
+ },
+ {
+  "address": "0x812390",
+  "symbol": "?Unknown_812390@@YAXPAVRenderObjClass@@AAV?$vector@UColorizationRegionStruct@@V?$allocator@UColorizationRegionStruct@@@std@@@std@@IHPBVVector3@@@Z",
+  "evidence": "std::pair of halves became the plain struct ColorizationRegionStruct (avatar.obj emits 0x780AC0 after 0x780810), FN, 2026-12-06",
+  "replaces": "?Unknown_812390@@YAXPAVRenderObjClass@@AAV?$vector@U?$pair@UColorizationHalfStruct@@U1@@std@@V?$allocator@U?$pair@UColorizationHalfStruct@@U1@@std@@@2@@std@@IHPBVVector3@@@Z"
+ },
+ {
+  "address": "0x87F320",
+  "symbol": "??0ColorizationPacketClass@@QAE@HABV?$vector@UColorizationRegionStruct@@V?$allocator@UColorizationRegionStruct@@@std@@@std@@@Z",
+  "evidence": "std::pair of halves became the plain struct ColorizationRegionStruct (avatar.obj emits 0x780AC0 after 0x780810), FN, 2026-12-06",
+  "replaces": "??0ColorizationPacketClass@@QAE@HABV?$vector@U?$pair@UColorizationHalfStruct@@U1@@std@@V?$allocator@U?$pair@UColorizationHalfStruct@@U1@@std@@@2@@std@@@Z"
+ },
+ {
+  "address": "0xAF23FC",
+  "symbol": "??_7UIInvMeshStripClass@@6B@",
+  "evidence": "the template instance became a plain class (ui_inv.obj emits its members before Add 0x59F060), FN, 2026-12-06",
+  "replaces": "??_7?$UIInvStripOfClass@VUIMeshClass@@@@6B@",
+  "kind": "vtable"
+ },
+ {
+  "address": "0xAF2414",
+  "symbol": "??_7UIInvMeshStripClass@@6BUnknownGadgetBase00Class@@@",
+  "evidence": "the template instance became a plain class (ui_inv.obj emits its members before Add 0x59F060), FN, 2026-12-06",
+  "replaces": "??_7?$UIInvStripOfClass@VUIMeshClass@@@@6BUnknownGadgetBase00Class@@@",
+  "kind": "vtable"
+ },
+ {
+  "address": "0xAF262C",
+  "symbol": "??_7UIInvRobjStripClass@@6B@",
+  "evidence": "the template instance became a plain class (ui_inv.obj emits its members before Add 0x59F060), FN, 2026-12-06",
+  "replaces": "??_7?$UIInvStripOfClass@VRenderObjClass@@@@6B@",
+  "kind": "vtable"
+ },
+ {
+  "address": "0xAF2644",
+  "symbol": "??_7UIInvRobjStripClass@@6BUnknownGadgetBase00Class@@@",
+  "evidence": "the template instance became a plain class (ui_inv.obj emits its members before Add 0x59F060), FN, 2026-12-06",
+  "replaces": "??_7?$UIInvStripOfClass@VRenderObjClass@@@@6BUnknownGadgetBase00Class@@@",
+  "kind": "vtable"
+ },
+ {
+  "address": "0x530390",
+  "symbol": "?Visit@ClientItemPropertyVisitorClass@@UAEXPAVClientItemPropertyClass@@@Z",
+  "evidence": "the visitor's slots are overloads of one name: VC6 gives overloaded virtuals the reverse of their declaration order, and the client emits 0x68C4A0-0x68C580, 0x530390-0x530490 in the reverse of the slots; FN, 2026-12-06",
+  "replaces": "?Unknown_20@ClientItemPropertyVisitorClass@@UAEXPAX@Z"
+ },
+ {
+  "address": "0x5303B0",
+  "symbol": "?Visit@ClientItemPropertyVisitorClass@@UAEXPAVClientItemPropertyNameClass@@@Z",
+  "evidence": "the visitor's slots are overloads of one name: VC6 gives overloaded virtuals the reverse of their declaration order, and the client emits 0x68C4A0-0x68C580, 0x530390-0x530490 in the reverse of the slots; FN, 2026-12-06",
+  "replaces": "?Unknown_1C@ClientItemPropertyVisitorClass@@UAEXPAVClientItemPropertyNameClass@@@Z"
+ },
+ {
+  "address": "0x5303D0",
+  "symbol": "?Visit@ClientItemPropertyVisitorClass@@UAEXPAVClientItemPropertyIconClass@@@Z",
+  "evidence": "the visitor's slots are overloads of one name: VC6 gives overloaded virtuals the reverse of their declaration order, and the client emits 0x68C4A0-0x68C580, 0x530390-0x530490 in the reverse of the slots; FN, 2026-12-06",
+  "replaces": "?Unknown_18@ClientItemPropertyVisitorClass@@UAEXPAVClientItemPropertyIconClass@@@Z"
+ },
+ {
+  "address": "0x5303F0",
+  "symbol": "?Visit@ClientItemPropertyVisitorClass@@UAEXPAVClientItemPropertyCategoryClass@@@Z",
+  "evidence": "the visitor's slots are overloads of one name: VC6 gives overloaded virtuals the reverse of their declaration order, and the client emits 0x68C4A0-0x68C580, 0x530390-0x530490 in the reverse of the slots; FN, 2026-12-06",
+  "replaces": "?Unknown_14@ClientItemPropertyVisitorClass@@UAEXPAVClientItemPropertyCategoryClass@@@Z"
+ },
+ {
+  "address": "0x530410",
+  "symbol": "?Visit@ClientItemPropertyVisitorClass@@UAEXPAVClientItemPropertyTypeClass@@@Z",
+  "evidence": "the visitor's slots are overloads of one name: VC6 gives overloaded virtuals the reverse of their declaration order, and the client emits 0x68C4A0-0x68C580, 0x530390-0x530490 in the reverse of the slots; FN, 2026-12-06",
+  "replaces": "?Unknown_10@ClientItemPropertyVisitorClass@@UAEXPAVClientItemPropertyTypeClass@@@Z"
+ },
+ {
+  "address": "0x530430",
+  "symbol": "?Visit@ClientItemPropertyVisitorClass@@UAEXPAVClientItemPropertyDescriptionClass@@@Z",
+  "evidence": "the visitor's slots are overloads of one name: VC6 gives overloaded virtuals the reverse of their declaration order, and the client emits 0x68C4A0-0x68C580, 0x530390-0x530490 in the reverse of the slots; FN, 2026-12-06",
+  "replaces": "?Visit_Description@ClientItemPropertyVisitorClass@@UAEXPAVClientItemPropertyDescriptionClass@@@Z"
+ },
+ {
+  "address": "0x530450",
+  "symbol": "?Visit@ClientItemPropertyVisitorClass@@UAEXPAVClientItemPropertyAttributeClass@@@Z",
+  "evidence": "the visitor's slots are overloads of one name: VC6 gives overloaded virtuals the reverse of their declaration order, and the client emits 0x68C4A0-0x68C580, 0x530390-0x530490 in the reverse of the slots; FN, 2026-12-06",
+  "replaces": "?Unknown_08@ClientItemPropertyVisitorClass@@UAEXPAVClientItemPropertyAttributeClass@@@Z"
+ },
+ {
+  "address": "0x530470",
+  "symbol": "?Visit@ClientItemPropertyVisitorClass@@UAEXPAVClientItemSpecialProperty@@@Z",
+  "evidence": "the visitor's slots are overloads of one name: VC6 gives overloaded virtuals the reverse of their declaration order, and the client emits 0x68C4A0-0x68C580, 0x530390-0x530490 in the reverse of the slots; FN, 2026-12-06",
+  "replaces": "?Unknown_04@ClientItemPropertyVisitorClass@@UAEXPAVClientItemSpecialProperty@@@Z"
+ },
+ {
+  "address": "0x530490",
+  "symbol": "?Visit@ClientItemPropertyVisitorClass@@UAEXPAVClientItemPropertyOptionClass@@@Z",
+  "evidence": "the visitor's slots are overloads of one name: VC6 gives overloaded virtuals the reverse of their declaration order, and the client emits 0x68C4A0-0x68C580, 0x530390-0x530490 in the reverse of the slots; FN, 2026-12-06",
+  "replaces": "?Unknown_00@ClientItemPropertyVisitorClass@@UAEXPAVClientItemPropertyOptionClass@@@Z"
+ },
+ {
+  "address": "0x537960",
+  "symbol": "?Visit@UIItemExaminationPropertyRouterClass@@UAEXPAVClientItemPropertyClass@@@Z",
+  "evidence": "the visitor's slots are overloads of one name: VC6 gives overloaded virtuals the reverse of their declaration order, and the client emits 0x68C4A0-0x68C580, 0x530390-0x530490 in the reverse of the slots; FN, 2026-12-06",
+  "replaces": "?Unknown_20@UIItemExaminationPropertyRouterClass@@UAEXPAX@Z"
+ },
+ {
+  "address": "0x537A40",
+  "symbol": "?Visit@UIItemExaminationPropertyRouterClass@@UAEXPAVClientItemPropertyAttributeClass@@@Z",
+  "evidence": "the visitor's slots are overloads of one name: VC6 gives overloaded virtuals the reverse of their declaration order, and the client emits 0x68C4A0-0x68C580, 0x530390-0x530490 in the reverse of the slots; FN, 2026-12-06",
+  "replaces": "?Unknown_08@UIItemExaminationPropertyRouterClass@@UAEXPAVClientItemPropertyAttributeClass@@@Z"
+ },
+ {
+  "address": "0x537A60",
+  "symbol": "?Visit@UIItemExaminationPropertyRouterClass@@UAEXPAVClientItemSpecialProperty@@@Z",
+  "evidence": "the visitor's slots are overloads of one name: VC6 gives overloaded virtuals the reverse of their declaration order, and the client emits 0x68C4A0-0x68C580, 0x530390-0x530490 in the reverse of the slots; FN, 2026-12-06",
+  "replaces": "?Unknown_04@UIItemExaminationPropertyRouterClass@@UAEXPAVClientItemSpecialProperty@@@Z"
+ },
+ {
+  "address": "0x537A80",
+  "symbol": "?Visit@UIItemExaminationPropertyRouterClass@@UAEXPAVClientItemPropertyOptionClass@@@Z",
+  "evidence": "the visitor's slots are overloads of one name: VC6 gives overloaded virtuals the reverse of their declaration order, and the client emits 0x68C4A0-0x68C580, 0x530390-0x530490 in the reverse of the slots; FN, 2026-12-06",
+  "replaces": "?Unknown_00@UIItemExaminationPropertyRouterClass@@UAEXPAVClientItemPropertyOptionClass@@@Z"
+ },
+ {
+  "address": "0x68C680",
+  "symbol": "?Visit@Unknown68C5A0Class@@UAEXPAVClientItemSpecialProperty@@@Z",
+  "evidence": "the visitor's slots are overloads of one name: VC6 gives overloaded virtuals the reverse of their declaration order, and the client emits 0x68C4A0-0x68C580, 0x530390-0x530490 in the reverse of the slots; FN, 2026-12-06",
+  "replaces": "?Unknown_04@Unknown68C5A0Class@@UAEXPAVClientItemSpecialProperty@@@Z"
+ },
+ {
+  "address": "0x4E86C0",
+  "symbol": "??1?$ActiveIteratorsClass@V?$list@PAVListener@@V?$allocator@PAVListener@@@std@@@std@@@@QAE@XZ",
+  "evidence": "event.obj and callback_manager.obj emit one template (builder FN, run 2026-12-06: COMDAT order, 0x49CBE0 / 0x49CC60)",
+  "replaces": "??1Unknown4E8700Class@@QAE@XZ"
+ },
+ {
+  "address": "0x4E8700",
+  "symbol": "??0?$ActiveIteratorsClass@V?$list@PAVListener@@V?$allocator@PAVListener@@@std@@@std@@@@QAE@XZ",
+  "evidence": "event.obj and callback_manager.obj emit one template (builder FN, run 2026-12-06: COMDAT order, 0x49CBE0 / 0x49CC60)",
+  "replaces": "??0Unknown4E8700Class@@QAE@XZ"
+ },
+ {
+  "address": "0x49B980",
+  "symbol": "??1?$ActiveIteratorsClass@V?$list@UCallbackEntry@CallbackManager@@V?$allocator@UCallbackEntry@CallbackManager@@@std@@@std@@@@QAE@XZ",
+  "evidence": "Pop and Erasing stand among the std instances behind callback_manager.obj's last function: a template (builder FN, run 2026-12-06)",
+  "replaces": "??1ActiveIteratorsClass@CallbackManager@@QAE@XZ"
+ },
+ {
+  "address": "0x49B9C0",
+  "symbol": "??0?$ActiveIteratorsClass@V?$list@UCallbackEntry@CallbackManager@@V?$allocator@UCallbackEntry@CallbackManager@@@std@@@std@@@@QAE@XZ",
+  "evidence": "Pop and Erasing stand among the std instances behind callback_manager.obj's last function: a template (builder FN, run 2026-12-06)",
+  "replaces": "??0ActiveIteratorsClass@CallbackManager@@QAE@XZ"
+ },
+ {
+  "address": "0x49CBE0",
+  "symbol": "?Pop@?$ActiveIteratorsClass@V?$list@UCallbackEntry@CallbackManager@@V?$allocator@UCallbackEntry@CallbackManager@@@std@@@std@@@@QAE_NXZ",
+  "evidence": "Pop and Erasing stand among the std instances behind callback_manager.obj's last function: a template (builder FN, run 2026-12-06)",
+  "replaces": "?Pop@ActiveIteratorsClass@CallbackManager@@QAE_NXZ"
+ },
+ {
+  "address": "0x49CC60",
+  "symbol": "?Erasing@?$ActiveIteratorsClass@V?$list@UCallbackEntry@CallbackManager@@V?$allocator@UCallbackEntry@CallbackManager@@@std@@@std@@@@QAEXABViterator@?$list@UCallbackEntry@CallbackManager@@V?$allocator@UCallbackEntry@CallbackManager@@@std@@@std@@@Z",
+  "evidence": "Pop and Erasing stand among the std instances behind callback_manager.obj's last function: a template (builder FN, run 2026-12-06)",
+  "replaces": "?Erasing@ActiveIteratorsClass@CallbackManager@@QAEXABViterator@?$list@UCallbackEntry@CallbackManager@@V?$allocator@UCallbackEntry@CallbackManager@@@std@@@std@@@Z"
+ },
+ {
+  "address": "0x5BF790",
+  "symbol": "?Create@UIMFDExtendedContextHarvestableClass@@SA?AV?$RefCountPtr@VUIMFDExtendedContextClass@@@@PAVClientObjectClass@@0PAVMFDInterface@@@Z",
+  "evidence": "the watch is a template: its members stand among the instances behind the harvestable object's last function (builder FN, run 2026-12-06)",
+  "replaces": "?Unknown_5BF790@@YA?AV?$RefCountPtr@VUIMFDExtendedContextClass@@@@PAVClientObjectClass@@0PAVMFDInterface@@@Z"
+ },
+ {
+  "address": "0x5C0C80",
+  "symbol": "?Unknown_08@?$UIMFDExtendedContextWatchClass@VUIMFDExtendedContextHarvestableClass@@@@UAEXXZ",
+  "evidence": "the watch is a template: its members stand among the instances behind the harvestable object's last function (builder FN, run 2026-12-06)",
+  "replaces": "?Unknown_08@UIMFDExtendedContextWatchClass@@UAEXXZ"
+ },
+ {
+  "address": "0x5C0CB0",
+  "symbol": "?Unknown_0C@?$UIMFDExtendedContextWatchClass@VUIMFDExtendedContextHarvestableClass@@@@UAEXXZ",
+  "evidence": "the watch is a template: its members stand among the instances behind the harvestable object's last function (builder FN, run 2026-12-06)",
+  "replaces": "?Unknown_0C@UIMFDExtendedContextWatchClass@@UAEXXZ"
+ },
+ {
+  "address": "0x5C0CE0",
+  "symbol": "?Unknown_10@?$UIMFDExtendedContextWatchClass@VUIMFDExtendedContextHarvestableClass@@@@UAEXXZ",
+  "evidence": "the watch is a template: its members stand among the instances behind the harvestable object's last function (builder FN, run 2026-12-06)",
+  "replaces": "?Unknown_10@UIMFDExtendedContextWatchClass@@UAEXXZ"
+ },
+ {
+  "address": "0x5C0D30",
+  "symbol": "?Update_Context@?$UIMFDExtendedContextWatchClass@VUIMFDExtendedContextHarvestableClass@@@@QAEXXZ",
+  "evidence": "the watch is a template: its members stand among the instances behind the harvestable object's last function (builder FN, run 2026-12-06)",
+  "replaces": "?Update_Context@UIMFDExtendedContextWatchClass@@QAEXXZ"
+ },
+ {
+  "address": "0x5C0EB0",
+  "symbol": "?Create_NEW@@YA?AV?$RefCountPtr@V?$UIMFDExtendedContextWatchClass@VUIMFDExtendedContextHarvestableClass@@@@@@PAV?$UIMFDExtendedContextWatchClass@VUIMFDExtendedContextHarvestableClass@@@@@Z",
+  "evidence": "the watch is a template: its members stand among the instances behind the harvestable object's last function (builder FN, run 2026-12-06)",
+  "replaces": "?Create_NEW@@YA?AV?$RefCountPtr@VUIMFDExtendedContextWatchClass@@@@PAVUIMFDExtendedContextWatchClass@@@Z"
+ },
+ {
+  "address": "0x5C0EE0",
+  "symbol": "??_G?$UIMFDExtendedContextWatchClass@VUIMFDExtendedContextHarvestableClass@@@@UAEPAXI@Z",
+  "evidence": "the watch is a template: its members stand among the instances behind the harvestable object's last function (builder FN, run 2026-12-06)",
+  "replaces": "??_GUIMFDExtendedContextWatchClass@@UAEPAXI@Z"
+ },
+ {
+  "address": "0x5C0F10",
+  "symbol": "??1?$UIMFDExtendedContextWatchClass@VUIMFDExtendedContextHarvestableClass@@@@UAE@XZ",
+  "evidence": "the watch is a template: its members stand among the instances behind the harvestable object's last function (builder FN, run 2026-12-06)",
+  "replaces": "??1UIMFDExtendedContextWatchClass@@UAE@XZ"
+ },
+ {
+  "address": "0xAF395C",
+  "symbol": "??_7?$UIMFDExtendedContextWatchClass@VUIMFDExtendedContextHarvestableClass@@@@6B@",
+  "evidence": "the watch is a template: its members stand among the instances behind the harvestable object's last function (builder FN, run 2026-12-06)",
+  "replaces": "??_7UIMFDExtendedContextWatchClass@@6B@",
+  "kind": "vtable"
+ },
+ {
+  "address": "0x70AC60",
+  "symbol": "??4?$pair@VVector3@@V1@@std@@QAEAAU01@ABU01@@Z",
+  "evidence": "the gutter's two colours are a std::pair<Vector3, Vector3>: its constructors 0x70CDF0 / 0x70CE10 stand among the object's template instances (builder FN, run 2026-12-06)",
+  "replaces": "??4GutterColorStruct@@QAEAAU0@ABU0@@Z"
+ },
+ {
+  "address": "0x70B390",
+  "symbol": "??0?$pair@VVector3@@V1@@std@@QAE@ABU01@@Z",
+  "evidence": "the gutter's two colours are a std::pair<Vector3, Vector3>: its constructors 0x70CDF0 / 0x70CE10 stand among the object's template instances (builder FN, run 2026-12-06)",
+  "replaces": "??0GutterColorStruct@@QAE@ABU0@@Z"
+ },
+ {
+  "address": "0x70CDF0",
+  "symbol": "??0?$pair@VVector3@@V1@@std@@QAE@XZ",
+  "evidence": "the gutter's two colours are a std::pair<Vector3, Vector3>: its constructors 0x70CDF0 / 0x70CE10 stand among the object's template instances (builder FN, run 2026-12-06)",
+  "replaces": "??0GutterColorStruct@@QAE@XZ"
+ },
+ {
+  "address": "0x70CE10",
+  "symbol": "??0?$pair@VVector3@@V1@@std@@QAE@ABVVector3@@0@Z",
+  "evidence": "the gutter's two colours are a std::pair<Vector3, Vector3>: its constructors 0x70CDF0 / 0x70CE10 stand among the object's template instances (builder FN, run 2026-12-06)",
+  "replaces": "??0GutterColorStruct@@QAE@ABVVector3@@0@Z"
+ },
+ {
+  "address": "0x6F5A60",
+  "symbol": "?Is_Planet@ClientObjectClass@@QAE_NXZ",
+  "evidence": "thunk order probable (builder IN 2026-12-06: the name lands in the slot's window); symbols_named replaces row for the source rename",
+  "replaces": "?Unknown_6F5A60@ClientObjectClass@@QAE_NXZ",
+  "kind": "function"
+ },
+ {
+  "address": "0x416FC7",
+  "symbol": "j_?Is_Planet@ClientObjectClass@@QAE_NXZ",
+  "evidence": "thunk order probable (builder IN 2026-12-06: the name lands in the slot's window); symbols_named replaces row for the source rename",
+  "replaces": "j_?Unknown_6F5A60@ClientObjectClass@@QAE_NXZ",
+  "kind": "thunk"
+ },
+ {
+  "address": "0x6F5B10",
+  "symbol": "?Is_Light@ClientObjectClass@@QAE_NXZ",
+  "evidence": "thunk order probable (builder IN 2026-12-06: the name lands in the slot's window); symbols_named replaces row for the source rename",
+  "replaces": "?Unknown_6F5B10@ClientObjectClass@@QAE_NXZ",
+  "kind": "function"
+ },
+ {
+  "address": "0x413F2A",
+  "symbol": "j_?Is_Light@ClientObjectClass@@QAE_NXZ",
+  "evidence": "thunk order probable (builder IN 2026-12-06: the name lands in the slot's window); symbols_named replaces row for the source rename",
+  "replaces": "j_?Unknown_6F5B10@ClientObjectClass@@QAE_NXZ",
+  "kind": "thunk"
+ },
+ {
+  "address": "0x6F5B30",
+  "symbol": "?Is_Missile@ClientObjectClass@@QAE_NXZ",
+  "evidence": "thunk order probable (builder IN 2026-12-06: the name lands in the slot's window); symbols_named replaces row for the source rename",
+  "replaces": "?Unknown_6F5B30@ClientObjectClass@@QAE_NXZ",
+  "kind": "function"
+ },
+ {
+  "address": "0x4034F9",
+  "symbol": "j_?Is_Missile@ClientObjectClass@@QAE_NXZ",
+  "evidence": "thunk order probable (builder IN 2026-12-06: the name lands in the slot's window); symbols_named replaces row for the source rename",
+  "replaces": "j_?Unknown_6F5B30@ClientObjectClass@@QAE_NXZ",
+  "kind": "thunk"
+ },
+ {
+  "address": "0x6F5B50",
+  "symbol": "?Is_Nebula@ClientObjectClass@@QAE_NXZ",
+  "evidence": "thunk order probable (builder IN 2026-12-06: the name lands in the slot's window); symbols_named replaces row for the source rename",
+  "replaces": "?Unknown_6F5B50@ClientObjectClass@@QAE_NXZ",
+  "kind": "function"
+ },
+ {
+  "address": "0x4194C0",
+  "symbol": "j_?Is_Nebula@ClientObjectClass@@QAE_NXZ",
+  "evidence": "thunk order probable (builder IN 2026-12-06: the name lands in the slot's window); symbols_named replaces row for the source rename",
+  "replaces": "j_?Unknown_6F5B50@ClientObjectClass@@QAE_NXZ",
+  "kind": "thunk"
+ },
+ {
+  "address": "0x6F5B90",
+  "symbol": "?Is_Starbase@ClientObjectClass@@QAE_NXZ",
+  "evidence": "thunk order probable (builder IN 2026-12-06: the name lands in the slot's window); symbols_named replaces row for the source rename",
+  "replaces": "?Unknown_6F5B90@ClientObjectClass@@QAE_NXZ",
+  "kind": "function"
+ },
+ {
+  "address": "0x40C92D",
+  "symbol": "j_?Is_Starbase@ClientObjectClass@@QAE_NXZ",
+  "evidence": "thunk order probable (builder IN 2026-12-06: the name lands in the slot's window); symbols_named replaces row for the source rename",
+  "replaces": "j_?Unknown_6F5B90@ClientObjectClass@@QAE_NXZ",
+  "kind": "thunk"
+ },
+ {
+  "address": "0x6F5DE0",
+  "symbol": "?Is_Decoration@ClientObjectClass@@QAE_NXZ",
+  "evidence": "thunk order probable (builder IN 2026-12-06: the name lands in the slot's window); symbols_named replaces row for the source rename",
+  "replaces": "?Unknown_6F5DE0@ClientObjectClass@@QAEHXZ",
+  "kind": "function"
+ },
+ {
+  "address": "0x408341",
+  "symbol": "j_?Is_Decoration@ClientObjectClass@@QAE_NXZ",
+  "evidence": "thunk order probable (builder IN 2026-12-06: the name lands in the slot's window); symbols_named replaces row for the source rename",
+  "replaces": "j_?Unknown_6F5DE0@ClientObjectClass@@QAEHXZ",
+  "kind": "thunk"
+ },
+ {
+  "address": "0x6F5E00",
+  "symbol": "?Is_Manufacturing_Lab@ClientObjectClass@@QBE_NXZ",
+  "evidence": "thunk order probable (builder IN 2026-12-06: the name lands in the slot's window); symbols_named replaces row for the source rename",
+  "replaces": "?Unknown_6F5E00@ClientObjectClass@@QAEHXZ",
+  "kind": "function"
+ },
+ {
+  "address": "0x404DE5",
+  "symbol": "j_?Is_Manufacturing_Lab@ClientObjectClass@@QBE_NXZ",
+  "evidence": "thunk order probable (builder IN 2026-12-06: the name lands in the slot's window); symbols_named replaces row for the source rename",
+  "replaces": "j_?Unknown_6F5E00@ClientObjectClass@@QAEHXZ",
+  "kind": "thunk"
+ },
+ {
+  "address": "0x6F5DC0",
+  "symbol": "?Is_Turret@ClientObjectClass@@QAE_NXZ",
+  "evidence": "thunk order probable (builder IN 2026-12-06: the name lands in the slot's window); symbols_named replaces row for the source rename",
+  "replaces": "?Unknown_6F5DC0@ClientObjectClass@@QAE_NXZ",
+  "kind": "function"
+ },
+ {
+  "address": "0x4159D3",
+  "symbol": "j_?Is_Turret@ClientObjectClass@@QAE_NXZ",
+  "evidence": "thunk order probable (builder IN 2026-12-06: the name lands in the slot's window); symbols_named replaces row for the source rename",
+  "replaces": "j_?Unknown_6F5DC0@ClientObjectClass@@QAE_NXZ",
+  "kind": "thunk"
+ },
+ {
+  "address": "0x6F5D90",
+  "symbol": "?Is_Attachment@ClientObjectClass@@QAE_NXZ",
+  "evidence": "thunk order probable (builder IN 2026-12-06: the name lands in the slot's window); symbols_named replaces row for the source rename",
+  "replaces": "?Unknown_6F5D90@ClientObjectClass@@QAE_NXZ",
+  "kind": "function"
+ },
+ {
+  "address": "0x40E42B",
+  "symbol": "j_?Is_Attachment@ClientObjectClass@@QAE_NXZ",
+  "evidence": "thunk order probable (builder IN 2026-12-06: the name lands in the slot's window); symbols_named replaces row for the source rename",
+  "replaces": "j_?Unknown_6F5D90@ClientObjectClass@@QAE_NXZ",
+  "kind": "thunk"
+ },
+ {
+  "address": "0x6F5C80",
+  "symbol": "?Is_Planet_Ore@ClientObjectClass@@QAE_NXZ",
+  "evidence": "thunk order probable (builder IN 2026-12-06: the name lands in the slot's window); symbols_named replaces row for the source rename",
+  "replaces": "?Unknown_6F5C80@ClientObjectClass@@QAE_NXZ",
+  "kind": "function"
+ },
+ {
+  "address": "0x402D83",
+  "symbol": "j_?Is_Planet_Ore@ClientObjectClass@@QAE_NXZ",
+  "evidence": "thunk order probable (builder IN 2026-12-06: the name lands in the slot's window); symbols_named replaces row for the source rename",
+  "replaces": "j_?Unknown_6F5C80@ClientObjectClass@@QAE_NXZ",
+  "kind": "thunk"
+ },
+ {
+  "address": "0x6F5CA0",
+  "symbol": "?Is_Planet_Mobile_Unit@ClientObjectClass@@QAE_NXZ",
+  "evidence": "thunk order probable (builder IN 2026-12-06: the name lands in the slot's window); symbols_named replaces row for the source rename",
+  "replaces": "?Unknown_6F5CA0@ClientObjectClass@@QAE_NXZ",
+  "kind": "function"
+ },
+ {
+  "address": "0x411D42",
+  "symbol": "j_?Is_Planet_Mobile_Unit@ClientObjectClass@@QAE_NXZ",
+  "evidence": "thunk order probable (builder IN 2026-12-06: the name lands in the slot's window); symbols_named replaces row for the source rename",
+  "replaces": "j_?Unknown_6F5CA0@ClientObjectClass@@QAE_NXZ",
+  "kind": "thunk"
+ },
+ {
+  "address": "0x6F5CD0",
+  "symbol": "?Is_Planet_Vehicle@ClientObjectClass@@QAE_NXZ",
+  "evidence": "thunk order probable (builder IN 2026-12-06: the name lands in the slot's window); symbols_named replaces row for the source rename",
+  "replaces": "?Unknown_6F5CD0@ClientObjectClass@@QAE_NXZ",
+  "kind": "function"
+ },
+ {
+  "address": "0x4100D7",
+  "symbol": "j_?Is_Planet_Vehicle@ClientObjectClass@@QAE_NXZ",
+  "evidence": "thunk order probable (builder IN 2026-12-06: the name lands in the slot's window); symbols_named replaces row for the source rename",
+  "replaces": "j_?Unknown_6F5CD0@ClientObjectClass@@QAE_NXZ",
+  "kind": "thunk"
+ },
+ {
+  "address": "0x6F5D50",
+  "symbol": "?Is_Planet_Rover@ClientObjectClass@@QAE_NXZ",
+  "evidence": "thunk order probable (builder IN 2026-12-06: the name lands in the slot's window); symbols_named replaces row for the source rename",
+  "replaces": "?Unknown_6F5D50@ClientObjectClass@@QAE_NXZ",
+  "kind": "function"
+ },
+ {
+  "address": "0x40DFD0",
+  "symbol": "j_?Is_Planet_Rover@ClientObjectClass@@QAE_NXZ",
+  "evidence": "thunk order probable (builder IN 2026-12-06: the name lands in the slot's window); symbols_named replaces row for the source rename",
+  "replaces": "j_?Unknown_6F5D50@ClientObjectClass@@QAE_NXZ",
+  "kind": "thunk"
+ },
+ {
+  "address": "0x6F5D70",
+  "symbol": "?Is_Planet_Structure@ClientObjectClass@@QAE_NXZ",
+  "evidence": "thunk order probable (builder IN 2026-12-06: the name lands in the slot's window); symbols_named replaces row for the source rename",
+  "replaces": "?Unknown_6F5D70@ClientObjectClass@@QAE_NXZ",
+  "kind": "function"
+ },
+ {
+  "address": "0x40E69C",
+  "symbol": "j_?Is_Planet_Structure@ClientObjectClass@@QAE_NXZ",
+  "evidence": "thunk order probable (builder IN 2026-12-06: the name lands in the slot's window); symbols_named replaces row for the source rename",
+  "replaces": "j_?Unknown_6F5D70@ClientObjectClass@@QAE_NXZ",
+  "kind": "thunk"
+ },
+ {
+  "address": "0x4D9C50",
+  "symbol": "?Erasing@?$ActiveIteratorsClass@V?$list@PAVAttribModClass@@V?$allocator@PAVAttribModClass@@@std@@@std@@@@QAEXABViterator@?$list@PAVAttribModClass@@V?$allocator@PAVAttribModClass@@@std@@@std@@@Z",
+  "evidence": "one template ActiveIteratorsClass for callback_manager.cpp, event.cpp and attrib_dir.cpp (builder FN, run 2026-12-06)",
+  "replaces": "?Advance@?$AttribIteratorListClass@Viterator@?$list@PAVAttribModClass@@V?$allocator@PAVAttribModClass@@@std@@@std@@@@QAEXABViterator@?$list@PAVAttribModClass@@V?$allocator@PAVAttribModClass@@@std@@@std@@@Z"
+ },
+ {
+  "address": "0x4D9CA0",
+  "symbol": "?Invalidate@?$ActiveIteratorsClass@V?$list@PAVAttribCallbackClass@@V?$allocator@PAVAttribCallbackClass@@@std@@@std@@@@QAEXXZ",
+  "evidence": "one template ActiveIteratorsClass for callback_manager.cpp, event.cpp and attrib_dir.cpp (builder FN, run 2026-12-06)",
+  "replaces": "?Invalidate@?$AttribIteratorListClass@Viterator@?$list@PAVAttribCallbackClass@@V?$allocator@PAVAttribCallbackClass@@@std@@@std@@@@QAEXXZ"
+ },
+ {
+  "address": "0x82C260",
+  "symbol": "?Read_Number@?$RSAKeyClass@$0EA@@@QAE_NPAVFileClass@@AAV?$Int@$0EA@@@@Z",
+  "evidence": "a template: the client emits its functions among tcpconn.obj's std instances (builder FN, run 2026-12-06)",
+  "replaces": "?Read_Number@RSAKeyClass@@QAE_NPAVFileClass@@AAV?$Int@$0EA@@@@Z"
+ },
+ {
+  "address": "0x82C330",
+  "symbol": "?Compute@?$RSAKeyClass@$0EA@@@QAEXXZ",
+  "evidence": "a template: the client emits its functions among tcpconn.obj's std instances (builder FN, run 2026-12-06)",
+  "replaces": "?Compute@RSAKeyClass@@QAEXXZ"
+ },
+ {
+  "address": "0x85AFB0",
+  "symbol": "?Load@?$RSAKeyClass@$0EA@@@QAE_NPAVFileClass@@@Z",
+  "evidence": "a template: the client emits its functions among tcpconn.obj's std instances (builder FN, run 2026-12-06)",
+  "replaces": "?Load@RSAKeyClass@@QAE_NPAVFileClass@@@Z"
  }
 ]

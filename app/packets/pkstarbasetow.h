@@ -3,8 +3,8 @@
 **	This file is a reconstruction from the retail client.exe (SHA-256 249f8524...51c4).
 **	Original location: e:\build\beta\G\app\packets\pkstarbasetow.h (the name provisional: see the .cpp)
 **
-**	The packet classes of client 0x8A2D70-0x8A35D0 rebuilt so far (opcode 78, 79, 80); the file's other classes
-**	are still declared in pk_classes.h.
+**	The packet classes of client 0x8A2D70-0x8A35D0 (opcode 78, 79, 80).
+**
 */
 
 
@@ -18,7 +18,7 @@
 
 #include "pk.h"
 
-char *Sector_Type_To_String(int sector_type);	// 0x84A3B0 (app/common/sector_types.h; declared here too: pk_classes.h is pad-sensitive)  // NAME 3 agree qwen+sonnet; was Sector_Type_Name: what it returns
+
 
 // opcode 78 (0x004E, STARBASE_REQUEST): vtable 0xB0B868, constructor 0x8A2DF0, 0x18 bytes
 class StarbaseReqPacketClass : public VirtualPacketClass  // NAME 5: thunk order A, binary.md 5.11

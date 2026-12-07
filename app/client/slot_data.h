@@ -22,7 +22,7 @@
 
 class InvDataClass;
 class SkillDataClass;
-class DeltaContainer;
+
 
 class SlotDataEventDataChange	// NAME 5: the client's RTTI, 0xB8A690
 {

@@ -1,4 +1,4 @@
-#define __DURATION_SUM	// Earth & Beyond client (reconstruction): app\client\ui_scan.cpp, the cockpit's scanner (per the client's asserts)
+// Earth & Beyond client (reconstruction): app\client\ui_scan.cpp, the cockpit's scanner (per the client's asserts)
 #include "..\shared\auxdata\permstr.h"	// PermStringInit: the client's CRT stretch opens with it
 #include <string.h>
 #include <string>
@@ -47,23 +47,23 @@ ScannerInterface::ScannerInterface(UIViewClass *view, LayerClass *layer) :
 	memset(Buttons, 0, sizeof(Buttons));
 }
 
-// (exact with the threat's +0x14 / +0x30 as RefCountPtr members and a plain 'delete InterruptInfo', its null test the delete's own; TL1)
-// @0x60DF90
-ScannerInterface::~ScannerInterface()
-{
-	if (Object != NULL) {
-		Unknown_4F7EF0().Remove(Object, this, &ScannerInterface::On_Relationship_Change, PlayerObjectRelationshipChangeEvent());
-	}
-	REF_PTR_RELEASE(Verb);
-	delete InterruptInfo;
-	InterruptInfo = NULL;
 
 
-	if (UIMesh != NULL) {
-		delete UIMesh;
-		UIMesh = NULL;
-	}
-}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 // exact (W9b): the sort level a block-scoped local after the frame lookup (its ebp / edi rotation; a function-scope sort swaps them)
 // @0x60D8D0
@@ -276,6 +276,24 @@ void ScannerInterface::Create_Mesh()
 	}
 }
 
+// (exact with the threat's +0x14 / +0x30 as RefCountPtr members and a plain 'delete InterruptInfo', its null test the delete's own; TL1)
+// @0x60DF90
+ScannerInterface::~ScannerInterface()
+{
+	if (Object != NULL) {
+		Unknown_4F7EF0().Remove(Object, this, &ScannerInterface::On_Relationship_Change, PlayerObjectRelationshipChangeEvent());
+	}
+	REF_PTR_RELEASE(Verb);
+	delete InterruptInfo;
+	InterruptInfo = NULL;
+
+
+	if (UIMesh != NULL) {
+		delete UIMesh;
+		UIMesh = NULL;
+	}
+}
+
 // @0x60E1E0
 void ScannerInterface::Activate()
 {
@@ -302,7 +320,6 @@ void ScannerInterface::Deactivate()
 	}
 }
 
-
 // @0x60E300
 bool ScannerInterface::Process_Input(int key)
 {
@@ -318,8 +335,6 @@ bool ScannerInterface::Process_Input(int key)
 			else if (Unknown_BE5EB0.Key == 0x102) { next = false; plain = !alt; }
 			else return(MFDInterface::Process_Input(key));
 	}
-
-
 
 	TargetSelectClass *ts = Get_Targeting();
 	if (ts != NULL) {
@@ -339,21 +354,6 @@ bool ScannerInterface::Process_Input(int key)
 		}
 		return(true);
 	}
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 
 
@@ -519,23 +519,23 @@ void ScannerInterface::Unknown_88(ClientObjectClass *object)
 	}
 }
 
-// (inline in ScannerInterface's destructor 0x60DF90)
-UIScanThreatClass::~UIScanThreatClass()
-{
-	bool active = Owner->Is_Active();
-	if (active) {
-		Owner->Deactivate();
-	}
-	Unknown_60FEE0();
-	if (active) {
-		Owner->Activate();
-	}
 
 
-}
+
+
+
+
+
+
+
+
+
+
+
+
 
 #include "..\shared\auxdata\auxdata.h"
-#include "aux_faction.h"				// (after auxdata.h, as ui_faction.cpp)
+#include "..\shared\auxdata\aux_faction.h"				// (after auxdata.h, as ui_faction.cpp)
 #include "cfaction_database.h"
 #include <stdio.h>
 #include "co_player_relationship.h"
@@ -723,7 +723,7 @@ void ScannerInterface::Unknown_60EFE0(ClientObjectClass *object)
 	FAIL_IF(!sclient) return;
 	GutterColorsClass colors = Unknown_70B0A0(sclient, object);
 	GutterColorStruct color = colors.Target;
-	ConFont->Change_Color(color.Color1);
+	ConFont->Change_Color(color.first);
 }
 
 TargetSelectClass *ScannerInterface::Get_Targeting()	// @0x60F110 (out of line, no caller; inline in 0x60E300): the cockpit's targeting, through the client
@@ -756,44 +756,44 @@ void ScannerInterface::Unknown_60F1A0(bool arg)
 	const DeltaTemplate<InterruptStateType> *state = Find_Valid<DeltaTemplate<InterruptStateType> >(object->AuxData, "InterruptState");  // NAME 2 builder
 	if (state) {
 		switch (state->Value) {
-			case 0:
+			case INTERRUPT_STATE_NONE:
 				break;
-			case 1:
-				if (InterruptInfo->InterruptState != 1) {
-					InterruptInfo->InterruptState = 1;
+			case INTERRUPT_STATE_POWERING_UP:
+				if (InterruptInfo->InterruptState != INTERRUPT_STATE_POWERING_UP) {
+					InterruptInfo->InterruptState = INTERRUPT_STATE_POWERING_UP;
 					Unknown_60E6A0(object);
 				}
 				break;
-			case 2:
-				if (InterruptInfo->InterruptState == 1) {
-					InterruptInfo->InterruptState = 2;
+			case INTERRUPT_STATE_INTERRUPTED:
+				if (InterruptInfo->InterruptState == INTERRUPT_STATE_POWERING_UP) {
+					InterruptInfo->InterruptState = INTERRUPT_STATE_INTERRUPTED;
 					InterruptInfo->InterruptFont->Change_Text("Interrupted!", 0);
 					InterruptInfo->Unknown18 = true;
-					InterruptInfo->Unknown20 = DurationClass((unsigned int)(Get_Client())->CurrentTime);
+					InterruptInfo->Unknown20 = Get_Client()->Get_Time();
 				}
 				break;
-			case 3:
-				if (InterruptInfo->InterruptState == 1) {
-					InterruptInfo->InterruptState = 3;
+			case INTERRUPT_STATE_INTERRUPT_FAILED:
+				if (InterruptInfo->InterruptState == INTERRUPT_STATE_POWERING_UP) {
+					InterruptInfo->InterruptState = INTERRUPT_STATE_INTERRUPT_FAILED;
 					InterruptInfo->InterruptFont->Change_Text("Interruption Failed!", 0);
 					InterruptInfo->Unknown18 = true;
-					InterruptInfo->Unknown20 = DurationClass((unsigned int)(Get_Client())->CurrentTime);
+					InterruptInfo->Unknown20 = Get_Client()->Get_Time();
 				}
 				break;
-			case 4:
-				if (InterruptInfo->InterruptState == 1) {
-					InterruptInfo->InterruptState = 4;
+			case INTERRUPT_STATE_ACTIVATED:
+				if (InterruptInfo->InterruptState == INTERRUPT_STATE_POWERING_UP) {
+					InterruptInfo->InterruptState = INTERRUPT_STATE_ACTIVATED;
 					InterruptInfo->InterruptFont->Change_Text("Skill Activated!", 0);
 					InterruptInfo->Unknown18 = true;
-					InterruptInfo->Unknown20 = DurationClass((unsigned int)(Get_Client())->CurrentTime);
+					InterruptInfo->Unknown20 = Get_Client()->Get_Time();
 				}
 				break;
-			case 5:
-				if (InterruptInfo->InterruptState == 1) {
-					InterruptInfo->InterruptState = 5;
+			case INTERRUPT_STATE_DEACTIVATED:
+				if (InterruptInfo->InterruptState == INTERRUPT_STATE_POWERING_UP) {
+					InterruptInfo->InterruptState = INTERRUPT_STATE_DEACTIVATED;
 					InterruptInfo->InterruptFont->Change_Text("Skill Deactivated", 0);
 					InterruptInfo->Unknown18 = true;
-					InterruptInfo->Unknown20 = DurationClass((unsigned int)(Get_Client())->CurrentTime);
+					InterruptInfo->Unknown20 = Get_Client()->Get_Time();
 				}
 				break;
 			default:
@@ -809,7 +809,7 @@ void ScannerInterface::Unknown_60F1A0(bool arg)
 	}
 
 	if (InterruptInfo->ProgressDisplay) {
-		if (InterruptInfo->Unknown18 && DurationClass((unsigned int)(Get_Client())->CurrentTime) - InterruptInfo->Unknown20 >= UIScanInterruptDelay) {
+		if (InterruptInfo->Unknown18 && Get_Client()->Get_Time() - InterruptInfo->Unknown20 >= UIScanInterruptDelay) {
 			InterruptInfo->Unknown18 = false;
 			InterruptInfo->Unknown_Refresh();
 			expired = true;
@@ -841,7 +841,6 @@ void ScannerInterface::Unknown_60F1A0(bool arg)
 			Find_Changed<DeltaReputationContainer>((AuxDataClass *)aux_data, "Reputation") :
 			Find_Valid<DeltaReputationContainer>((AuxDataClass *)aux_data, "Reputation");
 
-
 		if (reputation) {
 			FactionFont->Set_Hidden(0);
 			FactionFont->Change_Text("", 0);
@@ -869,7 +868,6 @@ void ScannerInterface::Unknown_60F1A0(bool arg)
 	const DeltaTemplate<int> *tech = (!arg && !expired) ?  // NAME 2 builder
 		Find_Changed<DeltaTemplate<int> >(object->AuxData, "TechLevel") :
 		Find_Valid<DeltaTemplate<int> >(object->AuxData, "TechLevel");
-
 
 	if (tech && tech->Value) {
 		char text[128];
@@ -985,22 +983,24 @@ void ScannerInterface::Unknown_60F1A0(bool arg)
 
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
 // @0x60FBA0
 UIScanThreatClass::UIScanThreatClass(ScannerInterface *owner) : Owner(owner), AbilityName(""), Unknown18(false), Unknown20(0), InterruptState(0), ProgressDisplay(NULL)
 {
+}
+
+// (inline in ScannerInterface's destructor 0x60DF90)
+UIScanThreatClass::~UIScanThreatClass()
+{
+	bool active = Owner->Is_Active();
+	if (active) {
+		Owner->Deactivate();
+	}
+	Unknown_60FEE0();
+	if (active) {
+		Owner->Activate();
+	}
+
+
 }
 
 // @0x60FD50
@@ -1033,7 +1033,7 @@ void UIScanThreatClass::Clear()
 		delete ProgressDisplay;
 		ProgressDisplay = NULL;
 	}
-	InterruptState = 0;
+	InterruptState = INTERRUPT_STATE_NONE;
 	AbilityName = "";
 	Unknown18 = false;
 }
@@ -1096,7 +1096,7 @@ void UIScanThreatClass::Set_Sort_Level(int sort_level)
 **
 **	N17 (run 2026-12-05): the clock layer 0x60E6A0 needs is ClientClass::Get_Time (client.h), the accessor the main
 **	view's Update 0x50F1B0 sums the server offset onto: the file-static Scan_Clock (a D302 device) is gone. client.h
-**	declares it under __DURATION_SUM (defined on this file's line 1, as mainview.cpp's line 2: aux_roots.cpp's pad).
+**	declares it for every file (the __DURATION_SUM guard once defined on this file's line 1 is gone: H2, run 2026-12-06).
 **
 **	TL3 (2026-11-08): 0x60FEE0 (the threat's clear-and-hide; exact) after 0x60F1A0 under the same auto_inline(off), its
 **	G_ASSERT on l.1055; its body after the assert is TL2's inline Unknown_Clear, then +0x14's Change_Text('') / Set_Hidden(1)

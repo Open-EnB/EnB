@@ -10,7 +10,7 @@
 #ifndef SBASEVIEW_H  // NAME 1 [sbaseview]: provisional, the view's file (sbaseview.cpp, D24)
 #define SBASEVIEW_H
 
-#include "sclient.h"
+#include "sclient_views.h"
 #include "ui_line_display.h"
 #include "ref_ptr.h"
 #include "vector3.h"
@@ -19,14 +19,14 @@
 #include <list>		// the starbase interface's lists
 #include <hash_map.h>	// the +0xD4 table
 
-class JobListPacketClass;
-class JobDescriptionPacketClass;
-class JobAcceptReplyPacketClass;
+
+
+
 class LoungeNPCPacketClass;
 class AvatarDescriptionClass;
-class ShipCustomizationDesc;
-class ShipRecustomizationCostClass;
-class RecustomizationCostClass;
+
+
+
 class LayerClass;
 class AvatarClass;
 class StarbaseAvatarClass;	// NAME 1: neutral (D10)
@@ -38,7 +38,7 @@ class FontSys;
 // The starbase tables (sbase_info.h): the starbase LOUNGE_NPC describes, its rooms, their facilities (terminals) and NPCs
 class StarbaseInfoClass;
 class StarbaseRoomClass;
-class StarbaseFacilityClass;
+
 class StarbaseNPCClass;
 
 
@@ -229,16 +229,16 @@ class ManufacturingInterface;	// ui_manu.h: the starbase view's +0x18C (0x69F8F0
 
 
 
-class FontSys;	// fontsys.cpp's text object, a render object (sbaseview.cpp declares it)
+
 // ScriptedMovieViewerSettingsStruct (the view's +0x68): unknown_490900.h
 // ui_talkt.cpp's talk tree TalkTreeInterface (the view's +0x190): sclient.h
 // the view's +0x1B4: sbase_info.h's StarbaseInfoClass (0x6A2120 tests its rooms' +0x0A / +0x0B; the view's destructor 0x69B0C0 deletes it)
 
 class LightSceneClass;	// the +0x70 scene (unknown_761c80.h)
-class LightClass;
+
 class HAnimClass;
 class AudibleSoundClass;
-class LayerClass;
+
 // one of the starbase view's six animation channels (0x14 bytes at +0xF8; 0x69F480 / 0x69F710 / 0x69F850; the
 // constructor 0x69AC20 and destructor 0x69AC50 are the view's vector constructor's)
 struct SBaseViewChannelStruct	// NAME 1: neutral (D10)
@@ -273,7 +273,7 @@ public:
 	virtual void Shutdown();	// +0x10 0x69C0D0 (not rebuilt)  // NAME 5: thunk order confirmed, binary.md 5.11
 	virtual void Process();	// +0x14 0x69C8F0 (not rebuilt: the frame, the base's 0x6B4860 first)  // NAME 5: thunk order confirmed, binary.md 5.11
 	virtual StarbaseViewClass *Unknown_30() { return(this); }	// +0x30 0x69B050 (out of line after the constructor)  // NAME 1 neutral: returns this (what the slot is for is not shown)
-	virtual SimpleSceneClass *Unknown_5C();	// +0x5C 0x69B070 (the view's own slot: the +0x70 scene)
+	virtual SimpleSceneClass *Unknown_5C();	// +0x5C 0x69B070 (the view's own slot: the +0x70 scene)  // NAME 1 neutral: the views' +0x5C slot (the scene they render), placeholder shared by the hierarchy (charview, mv3dview, sclient, scriptedmovie); Get_Scene / Peek_Scene miss the thunk order
 	virtual void Unknown_18(bool arg);	// +0x18 0x69C5A0 (its byte: set, +0x54 = 0 and +0x58 = +0x50; else 0x69D030(-1))  // NAME 1 [arg]: neutral
 	void Unknown_69D030(int index);	// 0x69D030: starbase interface index (0..3: +0x174 / +0x178 / +0x180 / +0x17C) made once and activated as Starbase; -1 none  // NAME 1 [index]: neutral
 	std::string Unknown_6A2120(int index);	// 0x6A2120: the name 0x69D030 hands the starbase interface (a tsd / bar model name, '3' or '2' added when that model exists)  // NAME 1 [index]: neutral

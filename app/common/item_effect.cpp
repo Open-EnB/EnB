@@ -9,7 +9,7 @@
 
 // 0x834D30
 ItemEffectClass::ItemEffectClass() :
-	Usage(UNKNOWN_B01844_0)
+	Usage(EFFECT_USAGE_NONE)
 {
 	*(int *)&Flags = 0;
 }

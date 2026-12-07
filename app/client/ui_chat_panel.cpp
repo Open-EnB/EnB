@@ -423,27 +423,6 @@ ChatPanelInterface::~ChatPanelInterface()
 
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 // The loop runs i = 1..6 over the tables at [i - 1] (the client's three induction variables); the lag light reset through the client's 0x56BA40 (its body, inlined) and one dead Unknown1F4.size() read send string::assign 0x562D8E out of line (device D302)
 // @0x5629E0
 // 0x5629E0
@@ -503,7 +482,7 @@ void ChatPanelInterface::One_Time()
 void ChatPanelInterface::Activate()
 {
 	InterfaceSortScopeClass sort(this);
-	AvatarPip->Initialize(Client->As_Space_Client(), Unknown_497300(Buttons[5]->Peek_Render_Obj()), 0);
+	AvatarPip->Initialize(Client->As_Space_Client(), Create_Peek(Buttons[5]->Peek_Render_Obj()), 0);
 	ChatInt->Activate();
 	ChatPanelUIBase::Activate();
 	UIViewClass *view = View;
@@ -629,6 +608,27 @@ void ChatPanelInterface::Change_View(UIViewClass *view, bool arg)
 			Combos[i]->Close_Drop_Down();
 			Combos[i]->Change_View(view, 1);
 		}
+	}
+}
+// 0x563760 (SpaceClientClass's 0x74D990): a chat line, logged to chat.log ('**' while the panel is inactive), kept in the
+// history (+0x13C) and shown by the chat window
+void ChatPanelInterface::Unknown_563760(int type, const std::string &text)
+{
+	if (text.length()) {
+		static RawFileClass log;
+		static int first = 1;
+		time_t now;
+		time(&now);
+		struct tm *local = localtime(&now);
+		if (first) {
+			first = 0;
+			log.Open("chat.log", 3);
+			log.Seek(0, 2);
+			log.Printf("\r\n\r\nLog Started at: %s\r\n", asctime(local));
+		}
+		log.Printf("%s(%d):%2d:%2d:%2d  %s\r\n", Active ? "  " : "**", type, local->tm_hour, local->tm_min, local->tm_sec, text.c_str());
+		ChatHistory->Unknown_67D780(type, text);
+		if (ChatInt) ChatInt->Unknown_B0();
 	}
 }
 // 0x5638E0
@@ -805,27 +805,27 @@ void ChatPanelInterface::Unknown_564400(bool on)
 	if (on) Buttons[5]->Set_Unknown14(NULL);
 }
 
-// 0x563760 (SpaceClientClass's 0x74D990): a chat line, logged to chat.log ('**' while the panel is inactive), kept in the
-// history (+0x13C) and shown by the chat window
-void ChatPanelInterface::Unknown_563760(int type, const std::string &text)
-{
-	if (text.length()) {
-		static RawFileClass log;
-		static int first = 1;
-		time_t now;
-		time(&now);
-		struct tm *local = localtime(&now);
-		if (first) {
-			first = 0;
-			log.Open("chat.log", 3);
-			log.Seek(0, 2);
-			log.Printf("\r\n\r\nLog Started at: %s\r\n", asctime(local));
-		}
-		log.Printf("%s(%d):%2d:%2d:%2d  %s\r\n", Active ? "  " : "**", type, local->tm_hour, local->tm_min, local->tm_sec, text.c_str());
-		ChatHistory->Unknown_67D780(type, text);
-		if (ChatInt) ChatInt->Unknown_B0();
-	}
-}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 // A device without bytes, not known to be the client's text (measured 2026-11-25, attempts.py show 0x5646A0): cases 2 and 3 share one ChatInt->Unknown_B4(ChatPrompts[Unknown148]) statement (goto show); with a copy in each of cases 0-3, which VC6 merges into the same single call, case 3's inlined "Group" _Eos stored [ecx+eax] where the client has [eax+ecx] (VC6 counts the copies before it merges them)
 // @0x5646A0
@@ -839,7 +839,7 @@ bool ChatPanelInterface::Set_Channel(int channel)
 	if (channel == 9) {
 		Unknown248 = Unknown1D8;
 		if (strcmp(Unknown1D8.c_str(), "") == 0) {
-			sclient->Unknown_74D990(17, "No one to reply to.", 0);
+			sclient->Unknown_74D990(CHAT_TYPE_ERROR_CONTEXT, "No one to reply to.", 0);
 			return(false);
 		}
 		char buffer[64];
@@ -849,7 +849,7 @@ bool ChatPanelInterface::Set_Channel(int channel)
 	} else if (channel >= 6) {
 		Unknown248 = Unknown_565BC0();
 		if (strcmp(Unknown_565BC0(), "") == 0) {
-			sclient->Unknown_74D990(17, "No one to talk to.", 0);
+			sclient->Unknown_74D990(CHAT_TYPE_ERROR_CONTEXT, "No one to talk to.", 0);
 			return(false);
 		}
 		char buffer[64];
@@ -859,7 +859,7 @@ bool ChatPanelInterface::Set_Channel(int channel)
 	} else {
 		switch (channel) {
 			case -1:
-				sclient->Unknown_74D990(17, "No valid default channel set.", 0);
+				sclient->Unknown_74D990(CHAT_TYPE_ERROR_CONTEXT, "No valid default channel set.", 0);
 				return(false);
 			case 0:
 				CurrentChannelName = "Broadcast";
@@ -871,7 +871,7 @@ bool ChatPanelInterface::Set_Channel(int channel)
 				break;
 			case 2:
 				if (!sclient->Is_Guilded()) {
-					sclient->Unknown_74D990(17, "Not in a guild.", 0);
+					sclient->Unknown_74D990(CHAT_TYPE_ERROR_CONTEXT, "Not in a guild.", 0);
 					Unknown148 = old;
 					return(false);
 				}
@@ -879,7 +879,7 @@ bool ChatPanelInterface::Set_Channel(int channel)
 				goto show;	// one label call for cases 2 and 3: the device described above the function
 			case 3:
 				if (!sclient->Is_In_Group()) {
-					sclient->Unknown_74D990(17, "Not in a group.", 0);
+					sclient->Unknown_74D990(CHAT_TYPE_ERROR_CONTEXT, "Not in a group.", 0);
 					Unknown148 = old;
 					return(false);
 				}
@@ -889,7 +889,7 @@ show:
 				break;
 			case 5: {
 				if (strcmp(Unknown1F4.c_str(), "") == 0) {
-					sclient->Unknown_74D990(17, "Not monitoring any public channel.", 0);
+					sclient->Unknown_74D990(CHAT_TYPE_ERROR_CONTEXT, "Not monitoring any public channel.", 0);
 					return(false);
 				}
 				CurrentChannelName = Unknown1F4;
@@ -900,7 +900,7 @@ show:
 			}
 			case 4: {
 				if (strcmp(PrivateChannelName.c_str(), "") == 0) {
-					sclient->Unknown_74D990(17, "Not subscribed to any private channel.", 0);
+					sclient->Unknown_74D990(CHAT_TYPE_ERROR_CONTEXT, "Not subscribed to any private channel.", 0);
 					return(false);
 				}
 				CurrentChannelName = PrivateChannelName;
@@ -1002,7 +1002,7 @@ found:
 			} else {
 				Unknown1F4 = CurrentChannelName;
 			}
-			CurrentChannelName.size(); CurrentChannelName.size(); CurrentChannelName.size(); StringOptionStruct *label = OptionManagerClass::Instance->Find_String("Channel_Label");	// device (D302): dead-read, holds 0x565390; NAME 2 builder: the Channel_Label string option
+			CurrentChannelName.size(); CurrentChannelName.size(); StringOptionStruct *label = OptionManagerClass::Instance->Find_String("Channel_Label");	// device (D302): dead-read, holds 0x565390 (1: residue 8, with Get_Instance() too); NAME 2 builder: the Channel_Label string option
 			if (label) label->Value = Unknown1F4.c_str();
 			Unknown_5689D0(0);
 		}
@@ -1226,7 +1226,7 @@ bool ChatPanelInterface::Unknown_567540(int arg)
 				ReplyList->Activate();
 				return(true);
 			}
-			SpaceClientClass *sclient = Client->As_Space_Client(); sclient->Unknown_74D990(17, "Unable to reply - no one to reply to.", 0);
+			SpaceClientClass *sclient = Client->As_Space_Client(); sclient->Unknown_74D990(CHAT_TYPE_ERROR_CONTEXT, "Unable to reply - no one to reply to.", 0);	// NAME 2 builder
 		}
 	}
 	return(false);
@@ -1271,8 +1271,8 @@ void ChatPanelInterface::Unknown_567760()
 void ChatPanelInterface::Set_Default_Channel(int channel)
 {
 	DefaultChannel = channel;
-	IntOptionStruct *option = OptionManagerClass::Instance->Find_Int("Chat_Default_Channel");
-	if (option) option->Value = channel;
+	IntOptionStruct *option = OptionManagerClass::Get_Instance()->Find_Int("Chat_Default_Channel");	// NAME 2 builder
+	if (option) option->Set_Value(channel);
 }
 
 // 0x567970
@@ -1481,29 +1481,29 @@ void ChatPanelInterface::Unknown_5689D0(int index)
 			if (missing) {
 				if (chosen) {
 					_snprintf(buffer, sizeof(buffer), "Defaulting chat channel to %s.", name.c_str());
-					sclient->Unknown_74D990(0x13, buffer, 0);
+					sclient->Unknown_74D990(CHAT_TYPE_ERROR_SYSTEM, buffer, 0);
 					Set_Default_Channel(channel);
 
 
 					Unknown1F4 = name;
 				} else {
 					Unknown1F4 = "";
-					sclient->Unknown_74D990(0x13, "No default destination available for chat.", 0);
+					sclient->Unknown_74D990(CHAT_TYPE_ERROR_SYSTEM, "No default destination available for chat.", 0);
 					Set_Default_Channel(-1);
 
 
 				}
-				StringOptionStruct *label = OptionManagerClass::Instance->Find_String("Channel_Label");
-				if (label) label->Value = Unknown1F4.c_str(); Get_View(); Get_View(); Get_View();	// device (D302): dead-read, holds 0x5689D0
+				StringOptionStruct *label = OptionManagerClass::Get_Instance()->Find_String("Channel_Label");	// NAME 2 builder
+				if (label) label->Set_Value(Unknown1F4.c_str()); Get_View();	// device (D302): dead-read, holds 0x5689D0 (one of three left with Get_Instance() and Set_Value() here and in Set_Default_Channel)
 			} else if (chosen && !strcmp(Unknown1F4.c_str(), "")) {
 				_snprintf(buffer, sizeof(buffer), "Defaulting chat channel to %s.", name.c_str());
-				sclient->Unknown_74D990(0x13, buffer, 0);
+				sclient->Unknown_74D990(CHAT_TYPE_ERROR_SYSTEM, buffer, 0);
 				Set_Default_Channel(channel);
 
 
 				Unknown1F4 = name;
-				StringOptionStruct *label = OptionManagerClass::Instance->Find_String("Channel_Label");
-				if (label) label->Value = Unknown1F4.c_str();
+				StringOptionStruct *label = OptionManagerClass::Get_Instance()->Find_String("Channel_Label");	// NAME 2 builder
+				if (label) label->Set_Value(Unknown1F4.c_str());
 			}
 			Combos[0]->Change_View(Get_View(), 1);
 			break;
@@ -2027,7 +2027,7 @@ void ChatPanelInterface::Unknown_569A00()
 		return;
 	}
 	if (!strcmp(text.c_str(), "Font Size")) {
-		sclient->Unknown_74D990(0x13, "Not implemented at this time", 0);
+		sclient->Unknown_74D990(CHAT_TYPE_ERROR_SYSTEM, "Not implemented at this time", 0);
 	} else if (!strcmp(text.c_str(), "Find / Leave")) {
 		Unknown_5685C0();
 		UnknownF8 = Create_NEW((ChatPanelUIBase *)new GroupOptionsInterface(Client->As_Space_Client()));
@@ -2134,7 +2134,7 @@ void ChatPanelInterface::Unknown_569A00()
 
 			char buffer[64];
 			_snprintf(buffer, sizeof(buffer), "Setting chat channel to %s.", text.c_str());
-			sclient->Unknown_74D990(0x13, buffer, 0);
+			sclient->Unknown_74D990(CHAT_TYPE_ERROR_SYSTEM, buffer, 0);
 			return;
 		}
 	}
@@ -2143,7 +2143,7 @@ void ChatPanelInterface::Unknown_569A00()
 	if (!strcmp(text.c_str(), name)) {
 		char buffer[64];
 		_snprintf(buffer, sizeof(buffer), "Setting chat channel to %s.", text.c_str());
-		sclient->Unknown_74D990(0x13, buffer, 0);
+		sclient->Unknown_74D990(CHAT_TYPE_ERROR_SYSTEM, buffer, 0);
 		Unknown1F4 = name;
 		Set_Default_Channel(4);
 

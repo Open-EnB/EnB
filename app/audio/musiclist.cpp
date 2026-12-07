@@ -134,7 +134,7 @@ void MusicListClass::Queue_Random_Component(MusicThemeClass *musictheme)
 
 
 // @0x437C30
-// D272: the two dead Themes.size() after Stop() and the five dead theme.max_size() before the last return 0 are budget devices (no bytes, not the client's source): with them and the stop branch's tests in the else branch's order (== 0 return 3, return 2) the stop branch's return 2 calls the ~vector _Destroy 0x438E00 out of line and its return 3 shares the else branch's tail, as the client (B40, FB25's max_size pool)
+// the components' fields through MusicComponentClass's inline accessors and the stop branch's tests in the else branch's order (== 0 return 3, return 2): the stop branch's return 2 calls the ~vector _Destroy 0x438E00 out of line and its return 3 shares the else branch's tail, as the client
 int MusicListClass::Update(int fade_in)
 {
 	if (Music != NULL && Music->Is_Playing()) {
@@ -147,7 +147,7 @@ int MusicListClass::Update(int fade_in)
 
 	ThemeType theme = Themes.front();
 	if (Music != NULL && !Music->Is_Playing()) {
-		Stop(); if (0) { Themes.size(); } if (0) { Themes.size(); }
+		Stop();
 		if (CurrentComponent >= (int)theme.size()) {
 			CurrentComponent = 0;
 			Themes.pop_front();
@@ -159,7 +159,7 @@ int MusicListClass::Update(int fade_in)
 	}
 	G_ASSERT(Music == NULL);
 	G_ASSERT(CurrentComponent < theme.size());
-	Music = WWAudioClass::Get_Instance()->Create_Sound_Effect(theme[CurrentComponent]->ThemeName);
+	Music = WWAudioClass::Get_Instance()->Create_Sound_Effect(theme[CurrentComponent]->Get_Theme_Name());
 	if (Music != NULL) {
 		Music->Set_Type(AudibleSoundClass::TYPE_MUSIC);
 		Music->Play(true);
@@ -168,7 +168,7 @@ int MusicListClass::Update(int fade_in)
 		}
 		Music->Set_Volume(1.0f);
 		if (CurrentComponent == 0) {
-			Music->Fade_In((int)theme[0]->FadeIn);
+			Music->Fade_In((int)theme[0]->Get_Fade_In());
 		} else if (IsFadingIn == true) {
 			Music->Fade_In(fade_in);
 		}
@@ -184,7 +184,7 @@ int MusicListClass::Update(int fade_in)
 			return 2;
 		}
 	}
-	theme.max_size(); theme.max_size(); theme.max_size(); theme.max_size(); theme.max_size(); return 0;	// five dead reads (D272)
+	return 0;
 }
 
 // @0x438070
@@ -193,7 +193,7 @@ void MusicListClass::Check_Fade_Out()
 	if (Music != NULL) {
 		ThemeType theme = Themes.front();
 		if (!IsFadingOut && CurrentComponent == theme.size()) {
-			int time = (int)theme[CurrentComponent - 1]->FadeOut;
+			int time = (int)theme[CurrentComponent - 1]->Get_Fade_Out();	// NAME 2 builder
 			int start = Music->Get_Duration() - time;
 			int position = Music->Get_Play_Position();
 			if (position >= start) {
@@ -363,7 +363,7 @@ const char *MusicListClass::Get_Current_Name()
 	int component = CurrentComponent - 1;
 	G_ASSERT(component >= 0);
 	G_ASSERT(component < theme.size());
-	return theme[component]->ThemeName;
+	return theme[component]->Get_Theme_Name();
 }
 
 /*
@@ -378,6 +378,5 @@ matching. musiclist.cpp's literals lie before musicmanager.cpp's in .data (0xB6E
 0xB6F094), the link order. The missing guarded <string> initialiser (none between bridgesounds.cpp's 0x437090 and
 musicmanager.cpp's 0x43BFA0) is no evidence against it: the file includes no <string> (a standalone compile of this
 file emits none either). 0x43B190 has no assert of its own (it tail-calls 0x438800, whose lines 364 / 365 these are).
-Update 0x437C30 is exact with budget devices (D272, provisional: two dead Themes.size(), five dead theme.max_size();
-see its comment and attempts.csv).
+Update 0x437C30 is exact with the components' fields read through inline accessors (no dead read; see its comment).
 */

@@ -66,7 +66,7 @@ static const char *CargoFilterNames[] = {	// NAME 3 agree qwen+sonnet: neutral (
 // the option manager through its inline Get_Instance() spends the unit that sends FilterName("")'s _Eos out of line and inlines the Get_String assignment's, as the client (one unit anywhere between the two sites)
 // 0x5CF9B0
 PDACargoInterface::PDACargoInterface(SpaceClientClass *client, PDAInterface *pda) :	// NAME 5 thunk C
-	InventoryInterface(client, 10),
+	InventoryInterface(client, KIND_PDA_CARGO),
 	PDA(pda),
 	Slider(NULL),
 	SortIndex(0),
@@ -337,7 +337,7 @@ void PDACargoInterface::Unknown_5D0D20(bool reverse)	// NAME 1 neutral
 		} else {
 			_snprintf(buffer, sizeof(buffer), "Sorting Cargo by %s", sort_name.c_str());
 		}
-		Client->As_Space_Client()->Unknown_74D990(0, buffer, 0);
+		Client->As_Space_Client()->Unknown_74D990(CHAT_TYPE_CONTEXT, buffer, 0);
 		Client->Send_Packet(&InvSortPacketClass(Client->Get_Avatar_ID(), (InventoryEnum)1, sort1, sort2, sort3, SortReverse));
 		if (reverse) {
 			BoolOptionStruct *option = options->Find_Bool("Inv_Sort_Cargo_Reverse");

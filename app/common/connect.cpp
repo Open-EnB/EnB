@@ -33,13 +33,13 @@ static PacketHeaderClass Header;
 #include "..\dbgmgr\dbgmgr.h"
 
 
-#include "network_ini.h"
+
 INIClass NetworkINIClass::Network_INI;	// 0xBE8EA8: network.ini (S: the assert l.395)
 static char Host_Name_Buffer[256];				// 0xBE8EBC: gethostname's  // NAME 3 agree qwen+sonnet; was Host_Name: what it holds
 static char Local_Address_Text[16];			// 0xBE8FBC: the local address as text  // NAME 3 agree qwen+sonnet; was Local_Address: what it holds
 static unsigned long Local_IP = 0xFFFFFFFF;	// 0xBA82A8 (host order; 0 when the host name doesn't resolve)  // NAME 2: what it holds
 
-bool Is_Local(const char *name);										// 0x821930  // NAME 2: what it does
+
 
 static unsigned short Next_Probe_Port = 3500;	// 0xBA82AC: the next port the manager factory probes  // NAME 3 agree qwen+sonnet; was Next_Port: what it holds
 
@@ -237,15 +237,7 @@ ConnectionClass *Create_Connection(const char *name, unsigned short port, bool e
 
 
 
-// This host's name (0x821900) and address (0x821890), asked once
-const char *Get_Host_Name()	// NAME 3 agree qwen+sonnet: what it does
-{
-	if (Host_Name_Buffer[0] == 0) {
-		gethostname(Host_Name_Buffer, sizeof(Host_Name_Buffer));
-	}
-	return(Host_Name_Buffer);
-}
-
+// This host's address (0x821890) and name (0x821900), asked once, in the client's order
 unsigned long Get_Local_IP()	// NAME 2: what it does
 {
 	if (Local_IP == 0xFFFFFFFF) {
@@ -257,6 +249,14 @@ unsigned long Get_Local_IP()	// NAME 2: what it does
 		Local_IP = ntohl(*(unsigned long *)host->h_addr_list[0]);
 	}
 	return(Local_IP);
+}
+
+const char *Get_Host_Name()	// NAME 3 agree qwen+sonnet: what it does
+{
+	if (Host_Name_Buffer[0] == 0) {
+		gethostname(Host_Name_Buffer, sizeof(Host_Name_Buffer));
+	}
+	return(Host_Name_Buffer);
 }
 
 

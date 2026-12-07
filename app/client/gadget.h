@@ -127,6 +127,7 @@ public:
 	bool Is_Double_Clicked();												// 0x660940	// NAME 5 thunk probable; was Is_Unknown2C_00: (D10)
 	InterfaceMemberClass *Get_Interface() { return(Unknown08); }				// (inline: gadget_list_manager.cpp's 0x661BB0 copies it)  // NAME 3 agree qwen+sonnet: neutral (D10): what it returns
 	bool Is_Mouse_Over() { return(Unknown2C_02); }					// (inline: gadget_list_manager.cpp's 0x661AA0)  // NAME 3 agree qwen+sonnet; was Is_Unknown2C_02: neutral (D10)
+	bool Is_Hovered_Front() { return((bool)(Is_Mouse_Over() ? Unknown2C_03 : 0)); }	// (inline, one word load: Update_Flash 0x6609A0, ui_talkt.cpp's 0x64E7A0)  // NAME 3 agree qwen+sonnet; was Is_Unknown2C_02_03: neutral (D10)
 	bool Is_Unknown2C_04() { return(Unknown2C_04); }					// (inline: 0x661AA0)  // NAME 1: neutral (D10)
 	bool Is_Unknown2C_06() { return(Unknown2C_06); }					// (inline: tooltip.cpp's 0x6AB5B0 / 0x6AB930, the short delay)  // NAME 1: neutral (D10)
 	bool Is_Tooltip_Changed() { return(TooltipChanged); }					// (inline: tooltip.cpp's 0x6AB5B0, the tooltip changed)  // NAME 3 agree qwen+sonnet; was Is_Unknown2C_07: neutral (D10)

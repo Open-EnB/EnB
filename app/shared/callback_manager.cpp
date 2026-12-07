@@ -3,7 +3,7 @@
 #include "callback_manager.h"
 #include "g_assert.h"
 #include "wwprofile.h"
-CallbackManager::ActiveIteratorsClass CallbackManager::ActiveIterators;	// 0xBE34E0 (its initializer 0x49B920, its guarded atexit destructor 0x49B950)
+ActiveIteratorsClass<CallbackManager::CallbackList> CallbackManager::ActiveIterators;	// 0xBE34E0 (its initializer 0x49B920, its guarded atexit destructor 0x49B950)
 // 0x49B9F0
 CallbackManager::CallbackManager()
 {
@@ -245,7 +245,7 @@ bool CallbackManager::Erase_Protected(CallbackList::iterator &position)
 	CallbackClass *callback = (*position).Callback;
 	ActiveIterators.Erasing(position);
 	position = Callbacks.erase(position);
-	ActiveIterators.Iterators.push_back(&position);
+	ActiveIterators.Push(&position);
 	if (callback->Delete_When_Removed()) {
 		delete callback;
 	}
@@ -270,7 +270,7 @@ bool CallbackManager::Process(unsigned int time)
 		CallbackClass *callback = (*it).Callback;
 		ActiveIterators.Erasing(it);
 		it = Callbacks.erase(it);
-		ActiveIterators.Iterators.push_back(&it);
+		ActiveIterators.Push(&it);
 		callback->Execute();
 		if (callback->Delete_When_Removed()) {
 			delete callback;

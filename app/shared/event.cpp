@@ -1,7 +1,7 @@
 #include "g_assert.h"
 #include "event.h"
 #include <list>
-#include <vector>
+#include "active_iterators.h"
 #include <algorithm>
 
 struct EventListenerData	// NAME 3 agree qwen+sonnet; was ListenerData: the heap block behind Listener::Data (assert "Data->Subjects.size() != 0")
@@ -84,13 +84,13 @@ void Listener::Remove_Subject(Subject *s)
 	Data->Subjects.remove(s);
 }
 
-struct Unknown4E8700Class : public std::vector<std::list<Listener *>::iterator *> {	// NAME 1: neutral (D10), static ActiveIterators wrapper (0x4E86C0/0x4E8700)
-	Unknown4E8700Class(); ~Unknown4E8700Class();
-};
-static Unknown4E8700Class ActiveIterators;	// NAME 3 agree qwen+sonnet: the iterators of the Send_Event calls in progress (0xBE5610), fixed up by Remove_Listener and ~Subject
-// out of line as the client: the initialiser 0x4E8670 calls the constructor 0x4E8700, 0x4E86A0 jumps to the destructor 0x4E86C0
-Unknown4E8700Class::~Unknown4E8700Class() {}
-Unknown4E8700Class::Unknown4E8700Class() {}
+static ActiveIteratorsClass<std::list<Listener *> > ActiveIterators;	// NAME 3 agree qwen+sonnet: the iterators of the Send_Event calls in progress (0xBE5610), fixed up by Remove_Listener and ~Subject
+
+
+
+
+
+
 
 
 
@@ -116,20 +116,20 @@ Subject::~Subject()
 	}
 	std::list<Listener *> &listeners = Data->Listeners;
 	for (std::list<Listener *>::iterator it = listeners.begin(); it != listeners.end(); ++it) {
-		for (std::vector<std::list<Listener *>::iterator *>::iterator ait = ActiveIterators.begin(); ait != ActiveIterators.end(); ++ait) {
-			if (*ait && **ait == it) {
-				++(**ait);
-			}
-		}
+		ActiveIterators.Erasing(it);
+
+
+
+
 		(*it)->Remove_Subject(this);
 	}
-	listeners.erase(listeners.begin(), listeners.end());
-	std::list<Listener *>::iterator end = Data->Listeners.end();
-	for (std::vector<std::list<Listener *>::iterator *>::iterator ait = ActiveIterators.begin(); ait != ActiveIterators.end(); ++ait) {
-		if (*ait && **ait == end) {
-			*ait = NULL;
-		}
-	}
+	listeners.clear();
+
+	ActiveIterators.Invalidate(Data->Listeners.end());
+
+
+
+
 	if (Data) {
 		delete Data;
 	}
@@ -176,11 +176,11 @@ void Subject::Remove_Listener(Listener *l)
 	FAIL_IF(find_result == Data->Listeners.end()) {
 		return;
 	}
-	for (std::vector<std::list<Listener *>::iterator *>::iterator ait = ActiveIterators.begin(); ait != ActiveIterators.end(); ++ait) {
-		if (*ait && **ait == find_result) {
-			++(**ait);
-		}
-	}
+	ActiveIterators.Erasing(find_result);
+
+
+
+
 	Data->Listeners.erase(find_result);
 }
 
@@ -193,7 +193,7 @@ bool Subject::Is_Listener(Listener *l) const
 }
 
 
-static inline bool Pop_Iterator() { if (ActiveIterators.empty()) return false; std::list<Listener *>::iterator *p = ActiveIterators.back(); ActiveIterators.pop_back(); return p != NULL; }	// NAME 3 agree qwen+sonnet: pops Send_Event's iterator; false once ~Subject cleared it (inlined into 0x4E8E40)
+
 
 
 void Subject::Send_Event(Event *event)
@@ -204,9 +204,9 @@ void Subject::Send_Event(Event *event)
 	for (std::list<Listener *>::iterator it = Data->Listeners.begin(); it != Data->Listeners.end(); ) {
 		Listener *l = *it;
 		++it;
-		ActiveIterators.push_back(&it);
+		ActiveIterators.Push(&it);
 		l->On_Event(event);
-		if (!Pop_Iterator()) {
+		if (!ActiveIterators.Pop()) {
 			break;
 		}
 	}
@@ -223,10 +223,10 @@ void Subject::Send_Event(Event *event)
 **	Subject (vtable 0xAEC640: scalar deleting destructor) 0x4E8730-0x4E8E40. Asserts on the client's lines
 **	27, 34, 37, 51, 66, 78, 81, 107, 114, 141, 144, 147, 161, 164, 167, 176, 189, 201 (D25).
 **
-**	Forms the client's code needs: ~Subject takes a reference to Data->Listeners for the notify loop and the
-**	range erase (the single erase 0x4E8F90 stays out of line) and reads end() once before the clean-up loop;
+**	Forms the client's code needs: ~Subject takes a reference to Data->Listeners for the notify loop and clear()
+**	(the single erase 0x4E8F90 stays out of line); ActiveIterators is callback_manager.cpp's template;
 **	Remove_Listener uses list::remove(this) (erase 0x4E8FE0 and iterator++ 0x4E8F70 out of line) and an
-**	inlined std::find; Send_Event's pop is an inline helper returning bool (its setne / test al, al).
+**	inlined std::find; Send_Event's pop is the template's (its setne / test al, al).
 **	The classes' names follow the client's asserts (Is_Subject, Is_Listener, Data->Subjects, Data->Listeners);
 **	Event, On_Event, Send_Event, Add_Listener, Remove_Listener, Remove_Subject and Remove_All_Subjects are ours.
 **	The two 12-byte statics 0xBE5638 / 0xBE5628 that stood here are g_assert.cpp's (IM8, run 2026-11-26).

@@ -103,9 +103,9 @@ AttributeSkillsInterface::~AttributeSkillsInterface()
 
 
 
-
 #include "assetmgr.h"
 #include "gd_robj.h"
+#include "local_interface_sort.h"
 #include "gd_uimesh.h"
 
 
@@ -162,21 +162,97 @@ void AttributeSkillsInterface::One_Time()
 	SkillsInterface::One_Time();
 }
 
+// 0x54A200
+// The inlined 0x54B370 takes the client's registers (count edx, gadget ecx, the flag in ebp) with its flag read into a local
+void AttributeSkillsInterface::Activate()
+{
+	if (!Active) {
+		InterfaceSortScopeClass sort(this);
+		SkillsInterface::Activate();
+		if (!Get_Skill_Data()->Unknown_6A7990()) {
+			Get_Skill_Data()->Unknown_6A7860();
+		}
+		SelectedSkill = -1;
+		UnknownF0 = 5;
+		UnknownE4 = false;
+		MaximizeButton->Enable(true);
+		MinimizeButton->Enable(false);
+		UnknownD4->Enable(false);
+		UnknownD8->Enable(true);
+		UnknownC0->Activate();
+		Unknown_54B370();
+		Unknown_54A900();
+		Update_Skill_Points(true);
+	}
+}
 
+// 0x54A3C0
+void AttributeSkillsInterface::Deactivate()
+{
+	if (Active) {
+		UnknownFC->Deactivate();
+		UnknownC0->Deactivate();
+		SkillsInterface::Deactivate();
+	}
+}
 
+// 0x54A400
+void AttributeSkillsInterface::Update_Render()
+{
+	SkillsInterface::Update_Render();
+	Unknown_54B140();
+	Unknown_54ABE0();	// inlined: the same body as 0x54ABE0
 
+	Update_Skill_Points(false);
+	Unknown_54AB20();
+}
 
+// 0x54A480
+bool AttributeSkillsInterface::Process_Input(int key)
+{
+	switch (key) {
+		case 5000:
+			UnknownE4 = false;
+			Unknown_54A900();
+			break;
+		case 5001:
+			UnknownE4 = true;
+			Unknown_54A900();
+			break;
+		case 5002:
+		case 5003:
+			break;
+		default:
+			if (key >= 5005) {
+				SoundLibrary::Play_2D_Sound("fontclick.wav", 2);
+				SelectedSkill = key - 5005;
+				Unknown_54B400();
 
+				Unknown_54A900();
+				return(true);
+			}
+	}
+	return(SkillsInterface::Process_Input(key));
+}
 
-
-
-
-
+// 0x54A5B0
+void AttributeSkillsInterface::Change_View(UIViewClass *view, bool arg)
+{
+	if (view) {
+		Layer.Set_Scene((SceneClass *)view->Unknown_50());
+		Layer.Set_Camera(view->Unknown_54());
+	} else {
+		Layer.Set_Scene(NULL);
+		Layer.Set_Camera(NULL);
+	}
+	UnknownFC->Change_View(view, false);
+	UnknownC0->Change_View(view, false);
+	SkillsInterface::Change_View(view, arg);
+}
 
 #include "..\shared\auxdata\auxdata.h"
-#include "aux_skill.h"				// (after auxdata.h, as ui_buff.cpp)
+#include "..\shared\auxdata\aux_skill.h"				// (after auxdata.h, as ui_buff.cpp)
 // The set and changed fields through auxdata.h's finds, the name a temporary; the value through Get_Value() and the panel's flag through Is_Active(): the find is called out of line in both branches, as the client's
-
 
 // 0x54A640
 // The text and the font in the found block (if (points) { ... }): the client's frame (0x54) shares one AuxDataName slot between the finds and puts the font in arg's slot
@@ -201,8 +277,6 @@ void AttributeSkillsInterface::Update_Skill_Points(bool arg)
 		if (UnknownFC->Is_Active() && SelectedSkill >= 0) {
 			Unknown_54B400();
 
-
-
 		}
 	}
 }
@@ -214,80 +288,6 @@ void AttributeSkillsInterface::Unknown_54A860(int skill)
 	Unknown_54B400();
 	Unknown_54A900();
 }
-
-
-
-// 0x54ACE0
-void AttributeSkillsInterface::Unknown_54ACE0()
-{
-	bool active = Active;
-	if (active) {
-		SkillsInterface::Deactivate();
-	}
-	Unknown_54B050();
-	unsigned id = Client->AvatarID; AvatarClass *avatar = Client->As_Space_Client()->Unknown_74C840(id);	// NAME 2 builder [id, avatar]: id the client's AvatarID, avatar holds Client->As_Space_Client()->Unknown_74C840(id)
-	if (avatar) {
-		int index = Unknown_82F350(avatar->Desc.Race, avatar->Desc.Profession);
-		SkillDataClass *list = Get_Skill_Data();
-		int count = list->Unknown_6A7990();
-		for (int i = 0; i < count; i++) {
-			int skill = list->Unknown_6A7A00(i);
-			AttributeSkillsGadget *gadget = new AttributeSkillsGadget();
-			gadget->Unknown_663DF0(this, skill, index);
-			Unknown64.Unknown_6870E0(gadget, i + 5005, View, 1, 1);
-			UnknownC4.push_back(gadget);
-		}
-		if (active) {
-			SkillsInterface::Activate();
-		}
-	}
-}
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 
 
@@ -405,79 +405,79 @@ void AttributeSkillsInterface::Unknown_54AB20()
 	}
 }
 
-
-
-
-
-
-
-
-
-
-
-#include "local_interface_sort.h"
-// 0x54A200
-// The inlined 0x54B370 takes the client's registers (count edx, gadget ecx, the flag in ebp) with its flag read into a local
-void AttributeSkillsInterface::Activate()
+// 0x54ABE0
+void AttributeSkillsInterface::Unknown_54ABE0()
 {
-	if (!Active) {
-		InterfaceSortScopeClass sort(this);
-		SkillsInterface::Activate();
-		if (!Get_Skill_Data()->Unknown_6A7990()) {
-			Get_Skill_Data()->Unknown_6A7860();
-		}
-		SelectedSkill = -1;
-		UnknownF0 = 5;
-		UnknownE4 = false;
-		MaximizeButton->Enable(true);
-		MinimizeButton->Enable(false);
-		UnknownD4->Enable(false);
-		UnknownD8->Enable(true);
-		UnknownC0->Activate();
-		Unknown_54B370();
+	int value = UnknownE4 ? UnknownD4->Value : UnknownD8->Value;
+	if (UnknownE8 != value) {
+		UnknownE8 = value;
 		Unknown_54A900();
-		Update_Skill_Points(true);
 	}
 }
 
-
-
-
-
-
-
-
-
-// 0x54A480
-bool AttributeSkillsInterface::Process_Input(int key)
+// 0x54AC50
+void AttributeSkillsInterface::Unknown_B0()
 {
-	switch (key) {
-		case 5000:
-			UnknownE4 = false;
-			Unknown_54A900();
-			break;
-		case 5001:
-			UnknownE4 = true;
-			Unknown_54A900();
-			break;
-		case 5002:
-		case 5003:
-			break;
-		default:
-			if (key >= 5005) {
-				SoundLibrary::Play_2D_Sound("fontclick.wav", 2);
-				SelectedSkill = key - 5005;
-				Unknown_54B400();
-
-
-
-
-				Unknown_54A900();
-				return(true);
-			}
-	}
-	return(SkillsInterface::Process_Input(key));
 }
+
+// 0x54AC70
+void AttributeSkillsInterface::Unknown_CC()
+{
+	Unknown_54ACE0();
+}
+
+// 0x54AC90
+void AttributeSkillsInterface::Unknown_D0()
+{
+	for (std::vector<AttributeSkillsGadget *>::iterator it = UnknownC4.begin(); it != UnknownC4.end(); it++) {
+		AttributeSkillsGadget *gadget = *it;
+		if (gadget->Is_Enabled()) {
+			gadget->Unknown_664500();
+		}
+	}
+}
+
+// 0x54ACE0
+void AttributeSkillsInterface::Unknown_54ACE0()
+{
+	bool active = Active;
+	if (active) {
+		SkillsInterface::Deactivate();
+	}
+	Unknown_54B050();
+	unsigned id = Client->AvatarID; AvatarClass *avatar = Client->As_Space_Client()->Unknown_74C840(id);	// NAME 2 builder [id, avatar]: id the client's AvatarID, avatar holds Client->As_Space_Client()->Unknown_74C840(id)
+	if (avatar) {
+		int index = Unknown_82F350(avatar->Desc.Race, avatar->Desc.Profession);
+		SkillDataClass *list = Get_Skill_Data();
+		int count = list->Unknown_6A7990();
+		for (int i = 0; i < count; i++) {
+			int skill = list->Unknown_6A7A00(i);
+			AttributeSkillsGadget *gadget = new AttributeSkillsGadget();
+			gadget->Unknown_663DF0(this, skill, index);
+			Unknown64.Unknown_6870E0(gadget, i + 5005, View, 1, 1);
+			UnknownC4.push_back(gadget);
+		}
+		if (active) {
+			SkillsInterface::Activate();
+		}
+	}
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 // 0x54B050
@@ -595,76 +595,76 @@ void AttributeSkillsInterface::Unknown_54B400()
 	}
 }
 
-// 0x54A3C0
-void AttributeSkillsInterface::Deactivate()
-{
-	if (Active) {
-		UnknownFC->Deactivate();
-		UnknownC0->Deactivate();
-		SkillsInterface::Deactivate();
-	}
-}
-
-// 0x54A400
-void AttributeSkillsInterface::Update_Render()
-{
-	SkillsInterface::Update_Render();
-	Unknown_54B140();
-	Unknown_54ABE0();	// inlined: the same body as 0x54ABE0
 
 
 
 
-	Update_Skill_Points(false);
-	Unknown_54AB20();
-}
 
-// 0x54A5B0
-void AttributeSkillsInterface::Change_View(UIViewClass *view, bool arg)
-{
-	if (view) {
-		Layer.Set_Scene((SceneClass *)view->Unknown_50());
-		Layer.Set_Camera(view->Unknown_54());
-	} else {
-		Layer.Set_Scene(NULL);
-		Layer.Set_Camera(NULL);
-	}
-	UnknownFC->Change_View(view, false);
-	UnknownC0->Change_View(view, false);
-	SkillsInterface::Change_View(view, arg);
-}
 
-// 0x54ABE0
-void AttributeSkillsInterface::Unknown_54ABE0()
-{
-	int value = UnknownE4 ? UnknownD4->Value : UnknownD8->Value;
-	if (UnknownE8 != value) {
-		UnknownE8 = value;
-		Unknown_54A900();
-	}
-}
 
-// 0x54AC50
-void AttributeSkillsInterface::Unknown_B0()
-{
-}
 
-// 0x54AC70
-void AttributeSkillsInterface::Unknown_CC()
-{
-	Unknown_54ACE0();
-}
 
-// 0x54AC90
-void AttributeSkillsInterface::Unknown_D0()
-{
-	for (std::vector<AttributeSkillsGadget *>::iterator it = UnknownC4.begin(); it != UnknownC4.end(); it++) {
-		AttributeSkillsGadget *gadget = *it;
-		if (gadget->Is_Enabled()) {
-			gadget->Unknown_664500();
-		}
-	}
-}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 /*
 **	Notes (TB1, 2026-11-05)
 **

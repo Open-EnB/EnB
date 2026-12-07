@@ -123,7 +123,7 @@ void RefineryInterface::One_Time()
 	GadgetClass::Set_Tooltip(Unknown0BC[3], "UI_REFINE", "ICON_STACK");
 	KeyList.Add(KernelEventClass(0x1B), (void *)1);
 	Unknown0B0 = new GadgetSlider(false, &Layer);
-	Unknown0B0->Attach(Unknown_497300(InterfaceMesh->Peek_Object()), 0, 1);
+	Unknown0B0->Attach(Create_Peek(InterfaceMesh->Peek_Object()), 0, 1);
 	Unknown64.Unknown_6870E0(Unknown0B0, 15, View, 1, 0);
 	Unknown_5BB4F0(Unknown0B0);
 	Unknown0B4 = Create_NEW(new UIInvRobjStripClass(Client->As_Space_Client(), InterfaceMesh->Peek_Object(), 6, "TSM03A.E%02d", 12));
@@ -203,7 +203,7 @@ void RefineryInterface::Deactivate()
 	sclient->Unknown_744560(0x1E);
 }
 
-#include "formula_entry.h"	// FormulaEntryClass, UIManuListClass, UIManuComponentsClass, UIManuTechLevelFilterClass (after auxdata.h; it includes aux_manu.h)
+#include "..\shared\auxdata\formula_entry.h"	// FormulaEntryClass, UIManuListClass, UIManuComponentsClass, UIManuTechLevelFilterClass (after auxdata.h; it includes aux_manu.h)
 
 
 
@@ -646,7 +646,7 @@ void RefineryInterface::Unknown_5EDFD0()
 			} else {
 				ClientClass *client; std::string item = Get_Target_Item_Name(TargetAuxData, client = Client);	// NAME 2 builder [client, item]
 				std::string message = "Unable to create " + item + std::string(". ") + reason + ".";
-				Client->As_Space_Client()->Unknown_74D990(0x11, (char *)message.c_str(), 0);
+				Client->As_Space_Client()->Unknown_74D990(CHAT_TYPE_ERROR_CONTEXT, (char *)message.c_str(), 0);
 			}
 		}
 	}

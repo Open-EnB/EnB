@@ -9,7 +9,7 @@
 #include "local_interface_sort.h"
 #include "inv_transaction.h"
 #include "..\shared\auth_product.h"
-enum { INV_NONE = 0, MAX_ITEMS = -1, USER_SELECT_NO = 1 };	// NAME 2 builder: the asserts'
+enum { MAX_ITEMS = -1, USER_SELECT_NO = 1 };	// NAME 5 assert [MAX_ITEMS, USER_SELECT_NO]: 'num == MAX_ITEMS', 'choice == USER_SELECT_NO'
 #include "fontsys.h"	// FontSys, for sbaseview.h's RefCountPtr<FontSys>
 // The quantity gadget
 #include "gd_selct.h"

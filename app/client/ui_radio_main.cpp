@@ -241,7 +241,7 @@ void RadioMainInterface::Unknown_5EA370()
 	SpaceClientClass *sclient = Client->As_Space_Client();	// NAME 1: neutral (D10)
 	ChatPanelInterface *chat = sclient->ChatPanel.Peek();	// NAME 1: neutral (D10)
 	if (chat->Is_Request_Pending()) {
-		Client->As_Space_Client()->Unknown_74D990(0x13, "Another request is pending. Cannot create a new channel.", 0);
+		Client->As_Space_Client()->Unknown_74D990(CHAT_TYPE_ERROR_SYSTEM, "Another request is pending. Cannot create a new channel.", 0);
 		return;
 	}
 	int id = Client->PlayerID;	// NAME 1: neutral (D10)
@@ -270,7 +270,7 @@ void RadioMainInterface::Leave_Channel()
 	SpaceClientClass *sclient = Client->As_Space_Client();	// NAME 1: neutral (D10)
 	ChatPanelInterface *chat = sclient->ChatPanel.Peek();	// NAME 1: neutral (D10)
 	if (chat->Is_Request_Pending()) {
-		Client->As_Space_Client()->Unknown_74D990(0x13, "Another request is pending. Cannot leave the channel.", 0);
+		Client->As_Space_Client()->Unknown_74D990(CHAT_TYPE_ERROR_SYSTEM, "Another request is pending. Cannot leave the channel.", 0);
 		return;
 	}
 	if (chat->Unknown_5682C0() != "") {

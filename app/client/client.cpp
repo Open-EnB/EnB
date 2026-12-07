@@ -1,7 +1,5 @@
 // Earth & Beyond client (reconstruction)
-/*
-**	Original location: e:\build\beta\G\app\client\client.cpp (client 0x726100-0x728450). ClientClass (client.h). The asserts sit on the client's lines (D25). Notes at the end.
-*/
+// Original location: e:\build\beta\G\app\client\client.cpp (client 0x726100-0x728450). ClientClass (client.h). The asserts sit on the client's lines (D25). Notes at the end.
 #include <windows.h>
 #include <mmsystem.h>
 #include "client.h"
@@ -11,6 +9,8 @@
 #include "..\shared\spln_db.h"
 #include "..\shared\g_assert.h"
 #include "wwaudio.h"
+#include "rendobj.h"
+// (rendobj.h: co.h no longer brings it; scene.h needs the class)
 #include "scene.h"
 #include <stdlib.h>
 #include "..\shared\px.h"
@@ -328,7 +328,7 @@ unsigned ClientClass::Set_Avatar_ID(unsigned id)
 
 
 	G_ASSERT(Connection);
-	Connection->Send_Packet(&DebugPacketClass(Get_Avatar_ID(), 0x21, Unknown11 ? 1 : 0));
+	Connection->Send_Packet(&DebugPacketClass(Get_Avatar_ID(), DEBUG_COMMAND_SET_SUPER_CLIENT, Unknown11 ? 1 : 0));
 	return(old);
 }
 
@@ -401,7 +401,7 @@ void ClientClass::Set_Debug_Mode(bool on)
 
 		G_ASSERT(Connection);
 		long id = AvatarID;
-		Connection->Send_Packet(&DebugPacketClass(id, 0x1E, DebugMode));
+		Connection->Send_Packet(&DebugPacketClass(id, DEBUG_COMMAND_SET_DEBUG_MODE, DebugMode));
 	}
 }
 // 0x728300
@@ -424,7 +424,7 @@ const char *ClientClass::Get_Guild_Name()
 GuildRankType ClientClass::Get_Guild_Rank()
 {
 	ClientObjectClass *ship = Get_Ship();
-	FAIL_IF(!ship) {return((GuildRankType)GUILD_RANK_NONE);}
+	FAIL_IF(!ship) {return(GUILD_RANK_NONE);}
 	return(ship->Get_Guild_Rank());
 }
 // (the client jumps to co.cpp's 0x6FFFA0)

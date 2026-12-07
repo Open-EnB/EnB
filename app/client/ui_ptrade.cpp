@@ -3,7 +3,7 @@
 // Every function 0x5E1BE0-0x5E40A1 is rebuilt, the credits button 0x5E3EF0 / 0x5E3F40 and its destructors 0x5E4010 / 0x5E4040 included (PT1, PT2).
 #include <stdlib.h>
 #include <string.h>
-#include "aux_item.h"	// the item family's constructors (0x5E40D0 numbers them); <stdio.h> through aux_roots.h
+#include "..\shared\auxdata\aux_item.h"	// the item family's constructors (0x5E40D0 numbers them); <stdio.h> through aux_roots.h
 #include <string>
 #include "sclient.h"
 #include "ui_manu.h"
@@ -32,7 +32,7 @@
 
 
 
-#include "..\shared\money_operators.h"	// money.cpp's arithmetic and comparisons: + 0x4F0500, >= 0x4F0740, > 0x4F0700
+// (money.cpp's free operators: money.h)	// money.cpp's arithmetic and comparisons: + 0x4F0500, >= 0x4F0740, > 0x4F0700
 
 
 
@@ -156,16 +156,16 @@ RenderObjClass *UIMeshClass::Unknown_5E26D0()
 }
 
 
-// 0x5E2F70
-void PlayerTradeInterface::Unknown_5E2F70(bool on)
-{
-	AwaitingConfirmation = on;
-	RefCountPtr<FontSys> font = Create_Peek(TheFontManager->Get_Style("REC_CONFIRM_TRADE00", InterfaceMesh->Peek_Mesh_Object()));
-	if (font) {
-		if (AwaitingConfirmation) font->Change_Text("Awaiting Trade Confirmation", 0);
-		else font->Change_Text("", 0);
-	}
-}
+
+
+
+
+
+
+
+
+
+
 
 // 0x5E26F0
 void PlayerTradeInterface::Activate()
@@ -224,7 +224,7 @@ void PlayerTradeInterface::Update_Render()
 	Unknown_5E39F0();
 	Unknown_5E37F0();
 	PlayerPIP->Update_Avatar(0, Client->AvatarID, 0);
-	OtherPIP->Update_Avatar(0, Client->TradePartnerID, 0);
+	OtherPIP->Update_Avatar(0, Client->Get_Trade_Partner_ID(), 0);
 	MeshInterfaceClass::Update_Render();
 	if (CloseTimer > 0.0f) {
 		CloseTimer -= WW3D::Get_Frame_Time() * 0.001f;
@@ -277,6 +277,17 @@ void PlayerTradeInterface::Change_View(UIViewClass *view, bool arg)
 	MeshInterfaceClass::Change_View(view, arg);
 }
 
+// 0x5E2F70
+void PlayerTradeInterface::Unknown_5E2F70(bool on)
+{
+	AwaitingConfirmation = on;
+	RefCountPtr<FontSys> font = Create_Peek(TheFontManager->Get_Style("REC_CONFIRM_TRADE00", InterfaceMesh->Peek_Mesh_Object()));
+	if (font) {
+		if (AwaitingConfirmation) font->Change_Text("Awaiting Trade Confirmation", 0);
+		else font->Change_Text("", 0);
+	}
+}
+
 // 0x5E3050
 void PlayerTradeInterface::Unknown_5E3050(bool on)
 {
@@ -296,17 +307,6 @@ void PlayerTradeInterface::Unknown_5E3130()
 	CloseTimer = 2.0f;
 	Enable_Buttons(false);
 }
-
-
-
-
-
-
-
-
-
-
-
 
 
 
@@ -470,7 +470,7 @@ void PlayerTradeInterface::Unknown_5E39F0()
 					Unknown_5E3340();
 				} else {
 					std::string text("Insufficient credits.");
-					Client->As_Space_Client()->Unknown_74D990(0x11, (char *)text.c_str(), 0);
+					Client->As_Space_Client()->Unknown_74D990(CHAT_TYPE_ERROR_CONTEXT, (char *)text.c_str(), 0);
 				}
 			}
 			CreditsEntry->Deactivate();
@@ -487,7 +487,7 @@ void PlayerTradeInterface::Unknown_5E3C90()
 	const char *text = font->Unknown_6D87D0();
 	if (text && *text && *text != ' ') return;
 	SpaceClientClass *sclient = Client->As_Space_Client();
-	int id = Client->TradePartnerID; RefCountPtr<AvatarClass> avatar = Create_NEW(sclient->Get_Avatar_Object(id));	// NAME 2 builder [id, avatar]: id the client's TradePartnerID, avatar holds Create_NEW(sclient->Get_Avatar_Object(id))
+	RefCountPtr<AvatarClass> avatar = Create_NEW(sclient->Get_Avatar_Object(Client->Get_Trade_Partner_ID()));	// NAME 2 builder [avatar]: avatar holds Create_NEW(sclient->Get_Avatar_Object(the trade partner))
 	if (!avatar) return;
 	std::string name;
 	avatar->Desc.Get_Full_Name(name);

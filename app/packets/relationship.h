@@ -28,7 +28,7 @@ char *Value_To_String(char *buf, int size, MobReactionType reaction);  // NAME 3
 class RelationshipClass  // NAME 3 agree qwen+sonnet: what it holds (the packet's Print names both members)
 {
 public:
-	RelationshipClass();	// 0x848C80 (pal_mgr.cpp by position, D137)
+	RelationshipClass();	// 0x848C80 (relationship.cpp)
 
 	MobReactionType Reaction;	// +0x00  // NAME 3 agree qwen+sonnet: (2 gen) / the client's Print text 'Reaction='
 	bool IsAttacking;	// +0x04  // NAME 2 gen: the client's Print text 'IsAttacking='

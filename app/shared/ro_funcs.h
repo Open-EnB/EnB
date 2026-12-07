@@ -26,6 +26,5 @@ void Unknown_496C00(RenderObjClass *robj, float u, float v, Vector3 *color);	// 
 void Unknown_496DB0(RenderObjClass *robj);	// 0x496DB0 (0x577B80 calls it on each shown sub-object)  // NAME 1 [Unknown_496DB0, robj]: neutral (D10)
 int Unknown_496E90(SphereClass *sphere, RenderObjClass *robj);	// 0x496E90 (the bounding sphere grown by each particle emitter's)  // NAME 1 [Unknown_496E90, sphere, robj]: neutral (D10)
 void Unknown_497240(RenderObjClass *robj, bool on);	// 0x497240 (cdecl: MeshGeometryClass::ALLOW_NPATCHES on every mesh's model, through the sub-objects)  // NAME 1 [Unknown_497240, robj, on]: neutral (D10)
-RefCountPtr<RenderObjClass> Unknown_497300(RenderObjClass *robj);	// 0x497300 (cdecl: a RefCountPtr over a peek, Add_Ref)  // NAME 3 agree qwen+sonnet [robj, Unknown_497300 1 neutral]: neutral
 
 #endif // RO_FUNCS_H

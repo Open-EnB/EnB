@@ -8,7 +8,7 @@
 #include "tsk_login.h"
 #include "..\sclient.h"
 #include "..\..\common\connect.h"
-#include "..\..\common\network_ini.h"
+
 #include "..\..\packets\pk.h"
 #include "..\..\shared\g_assert.h"
 #include "..\..\..\wwlib\argv.h"
@@ -46,9 +46,9 @@ ClientTaskClass::~ClientTaskClass()
 }
 
 #include "..\..\audio\soundlib.h"	// SoundLibraryClass::Apply_Volumes 0x43FD70 (Init)
-
-
-
+#include "..\unknown_log.h"	// Unknown_Log (0x7E5F90)
+#include "..\..\common\udpconn.h"	// Unknown_82E1D0 (Run)
+#include "..\ui_registration.h"	// Unknown_5FADE0
 
 
 
@@ -62,13 +62,13 @@ bool ClientTaskClass::Init(KernelClass *kernel, CharacterTicketClass *ticket, co
 	Login_Key = login_key;
 	Client = new SpaceClientClass(this);
 	Ticket = Client->Ticket = *ticket;
-	OptionManagerClass::Instance->Load(ticket->Character_ID, Client);
+	OptionManagerClass::Get_Instance()->Load(ticket->Character_ID, Client);
 	fontDatabase->Load_Saved_Fonts();
 	SoundLibrary::Apply_Volumes();
 	Client->Kernel = kernel;
 	Client->Init();
 	Address = address;
-	Set_Mode(MODE_JOIN); Login_Key.size(); login_key.size();	// two dead size() calls: inline budget (D40's lever), the client calls string::erase out of line
+	Set_Mode(MODE_JOIN); Login_Key.size();	// device (D302): dead-read, holds 0x766350 (one of two left with Get_Instance(); string::erase called out of line as the client's)
 	return true;
 }
 

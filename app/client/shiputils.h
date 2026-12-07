@@ -26,7 +26,7 @@ void Apply_Ship_Colorization(RenderObjClass *model, std::vector<ColorizationRegi
 // (ui_shipcust.cpp's 0x621500 / 0x622FC0, with the ship description's Ship_Name and Ship_Name_Color)
 void Update_Name_Decal(RenderObjClass *model, const char *name, const Vector3 &color);	// 0x80FF20 (cdecl; FAIL_IFs l.477 / l.483)  // NAME 5 thunk probable [model 2, name 2, color 2]; was Unknown_80FF20 (?Update_Name_Decal@@YAXPAVRenderObjClass@@PBDABVVector3@@@Z hashes into slot 0x415B09: 1 hit of 60 name x colour-form candidates, chance of a false hit 0.018)
 
-// The model's '<name>.<name>-<state>' animation (an HLOD's) at the fraction of its frames, recursive (co.h declares it too)
+// The model's '<name>.<name>-<state>' animation (an HLOD's) at the fraction of its frames, recursive
 void Play_State_Animation(RenderObjClass *robj, int state, float fraction);	// 0x810540 (cdecl; FAIL_IF '!robj' l.523)  // NAME 2: what it does
 
 // The engines' glow: 'exhaust*' bones' objects shown or hidden, 'eng#' bones given 'p-eng1'..'p-eng4' first;

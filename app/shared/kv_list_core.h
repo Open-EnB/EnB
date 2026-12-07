@@ -47,7 +47,7 @@ public:
 	void Keep_Only(std::hash_set<std::string, std::hash<std::string>, std::equal_to<std::string>, std::allocator<std::string> > &keys);					// 0x4B6DC0: drops (and deletes) the pairs whose key isn't in keys; no caller in the client  // NAME 2: describes what it does
 
 	int Get_Count() const { return Pairs.size(); }  // NAME 2: describes what it does
-	KVPairClass *Get(int index) const { return Pairs[index]; }  // NAME 2: legacy unchecked helper; retail ownership unverified, writer uses Get_KV_Pair
+
 
 	struct KeyEqual  // NAME 3 agree qwen+sonnet: describes what it does (the SGI documentation's eqstr)
 	{

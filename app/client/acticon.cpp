@@ -33,7 +33,7 @@ static VectorClass<ActionClass *> Actions;				// 0xBE6000 (table 0xAFBC2C; actio
 
 WarpButtonClass::WarpButtonClass(RenderObjClass *robj, RenderObjClass *bar, const LayerClass &layer) :
 	Unknown_671300Class(robj, (int)bar, layer, 0, 0, 3),
-	Bar(Unknown_497300(bar)),
+	Bar(Create_Peek(bar)),
 	State(0),
 	Duration(0.0f),
 	EndTime(0),

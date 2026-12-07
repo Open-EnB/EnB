@@ -79,7 +79,7 @@ void ChatWindowHistory::Unknown_6818C0()
 	old.swap(History);
 	for (std::vector< RefCountPtr<ChatLineData> >::iterator it = old.begin(); it != old.end(); ++it) {
 		const char *text = (*it)->Text.c_str();
-		if (Splitter.Split(text, (float)Unknown54, 0)) {
+		if (Splitter.Split_String(text, (float)Unknown54, 0)) {
 			int count = Splitter.Count();
 			for (int i = 0; i < count; i++) {
 				RefCountPtr<ChatLineData> line = Create_NEW(new ChatLineData(Unknown58++, Splitter.Get(i), (*it)->Color, i == 0, i + 1 == count));
@@ -169,7 +169,7 @@ int ChatWindowHistory::Add_Text(const Vector3 &color, const std::string &text)
 	}
 	Splitter.Set_Trim_Last(false);
 	Splitter.Set_Escaped_New_Lines(false);
-	Splitter.Split(text.c_str(), (float)Unknown54, 0);
+	Splitter.Split_String(text.c_str(), (float)Unknown54, 0);
 	int count = Splitter.Count();
 	if (count == 1) {
 		RefCountPtr<ChatLineData> line = Create_NEW(new ChatLineData(Unknown58++, text, color, true, true));

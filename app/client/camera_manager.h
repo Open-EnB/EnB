@@ -56,6 +56,8 @@ public:
 	bool Unknown_79B670();								// 0x79B670 (state 1)
 	bool Unknown_79B690();								// 0x79B690 (the current controller's +0x14)
 	static float Unknown_79B6B0();						// 0x79B6B0 (75: the camera controllers', the radar's and the UI's)
+	void Set_FOV(float fov) { FOV = fov; }	// inline, no out-of-line copy: the client reads and stores FOV through them (Init 0x741180 fld / fstp, 0x7436A0 fld), where sclient.cpp had file-local helpers (D302 devices)  // NAME 2 builder [fov 2]: what it does
+	float Get_FOV() { return(FOV); }	// (inline as Set_FOV)  // NAME 2 builder: what it returns
 	ChaseCameraModuleClass *Get_Player_Chase_Camera_Module() { return(ChaseModule); }	// NAME 5: sclient.cpp's FAIL_IF
 
 	SpaceClientClass *Client;									// +0x00  // NAME 3 agree qwen+sonnet: what it holds

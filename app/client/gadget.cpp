@@ -865,7 +865,7 @@ void GadgetClass::Start_Flashing(bool indicator, UIViewClass *view)
 	}
 	if (model) {
 		SceneClass *scene = model->Peek_Scene();
-		LocalInterfaceSort sort(Unknown_497300(model));
+		LocalInterfaceSort sort(Create_Peek(model));	// NAME 2 builder: the sort it holds for the scope
 		Flash = new GadgetFlashStruct;
 		Flash->Clone = model->Clone();
 		model->Add_Ref();
@@ -1029,14 +1029,14 @@ void GadgetClass::Toggle_Unknown2C_00()
 
 
 
-static inline bool Is_Hovered_Front(GadgetClass *gadget) { return((bool)(gadget->Is_Mouse_Over() ? gadget->Unknown2C_03 : 0)); }	// device (D302): inline-helper, holds 0x65F780	// (written out: Update_Flash identical, Process_Input's two reloads after the inlined Stop_Flashing swap in verify; inline: one word load, as ui_talkt.cpp's)  // NAME 3 agree qwen+sonnet; was Is_Unknown2C_02_03: neutral (D10)
+
 // 0x6609A0 (the flash's frame: a one-second pulse unless the gadget is held under the pointer)
 void GadgetClass::Update_Flash()
 {
 	FAIL_IF(!Flash) return;
 	float alpha = 1.0f;
 	bool pulse = true;
-	if (Is_Hovered_Front(this)) {
+	if (Is_Hovered_Front()) {
 		if (Flash->Unknown0C) {
 			pulse = false;
 		} else {

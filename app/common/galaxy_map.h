@@ -28,26 +28,26 @@ class GalaxyMapSectorClass;
 class GalaxyMapGateClass;
 class GalaxyMapStarbaseClass;
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+// The galaxy map's message types, GalaxyMapPacketClass's Type on the wire: 0 and 1 in a request (GalaxyMapClient's
+// 0x7A4C50 and 0x7A5540), 2..9 and 11 in the server's answer (GalaxyMapPacketClass::Process_Packet's switch
+// 0x73AC60). A data object is sent under its own Get_Type: the system's 5, the gate's 9, the starbase's 10; a
+// sector's is its Type, which picks its model (GalaxyMapRenderSectorClass's constructor's switch). One numbering at
+// all of these sites; the names are ours. Each value says what its message carries or asks for
+enum GalaxyMapMessageType	// NAME 2 builder: what it holds
+{
+	GALAXY_MAP_REQUEST_DATA = 0,	// the objects the client has, as bits: asks for the others  // NAME 2 builder: what 0x7A4C50 sends
+	GALAXY_MAP_REQUEST_SHOW_ALL,	// Show All switched (Toggle_Show_All 0x7A5540)  // NAME 2 builder: what sends it
+	GALAXY_MAP_REMOVE_DATA,			// the ids to remove  // NAME 2 builder: its handler Remove_Data
+	GALAXY_MAP_EXPLORED,			// the explored sectors' bits (0x7A52F0)  // NAME 2 builder: what it carries
+	GALAXY_MAP_LOCATION,			// the player's system, sector and starbase names, the map's size (0x7A4C50)  // NAME 2 builder: what it carries
+	GALAXY_MAP_SYSTEM,				// NAME 2 builder: the system's Get_Type
+	GALAXY_MAP_SECTOR,				// a sector in space ("sm_sector")  // NAME 2 builder: what it draws
+	GALAXY_MAP_PLANET,				// a planet ("sm_planet"; Net-7's GalaxyMap.dat: Jagerstadt, Porvenir Mons)  // NAME 2 builder: what carries it; the client's sector type name 'SectorPlanet'
+	GALAXY_MAP_GAS_GIANT,			// a gas giant ("sm_planet"; GalaxyMap.dat: Ishuan Gas Giant)  // NAME 2 builder: as GALAXY_MAP_PLANET ('SectorGasGiant')
+	GALAXY_MAP_GATE,				// NAME 2 builder: the gate's Get_Type
+	GALAXY_MAP_STARBASE,			// (the client has no handler for it)  // NAME 2 builder: the starbase's Get_Type
+	GALAXY_MAP_SECTOR_11			// drawn as a sector in space; none in GalaxyMap.dat  // NAME 1 neutral: what tells it from 6 not found
+};
 
 
 
@@ -173,7 +173,7 @@ public:
 
 	int GalaxyMapID;															// +0x08  // NAME 2 builder: the asserts'
 
-
+	int Get_Galaxy_Map_ID() { return(GalaxyMapID); }	// inline: 0x7A5400 reads the sector's id through it (eax, the client's; a direct read takes edx)  // NAME 2 builder: what it returns
 
 
 
@@ -189,15 +189,23 @@ public:
 class GalaxyMapSystemClass : public GalaxyMapDataClass	// NAME 2: 0x7A4FC0 hands it to the map's Add_System 0x836F30 (FAIL_IF '!system')
 {
 public:
+	// Where the system's name stands beside its quad: GalaxyMapSystemRObj's two switches (0x7B2B30 justifies, 0x7B3770 offsets)
+	enum NamePlacementType {	// NAME 2 builder: what it holds
+		NAME_LEFT = 0,			// at min X, centred  // NAME 2 builder: 0x7B3770's offset
+		NAME_RIGHT,				// at max X, centred  // NAME 2 builder: as NAME_LEFT
+		NAME_ABOVE,				// at max Y, centred  // NAME 2 builder: as NAME_LEFT
+		NAME_BELOW				// at min Y, centred (the constructor's)  // NAME 2 builder: as NAME_LEFT
+	};
+
 	GalaxyMapSystemClass();	virtual ~GalaxyMapSystemClass() {}	// 0x837F00 (galaxy_map.cpp; Create 0x837C70 inlines it); the destructor 0x837F80 stores the vtable: explicit
-	virtual int Get_Type() { return(5); }										// +0x08 0x837EC0
+	virtual int Get_Type() { return(GALAXY_MAP_SYSTEM); }										// +0x08 0x837EC0  // NAME 1: the base's
 	virtual void Read(LinearBuffer *buffer);								// +0x0C 0x8381B0
 	virtual void Write(LinearBuffer *buffer);								// +0x10 0x838320
 	virtual GalaxyMapSystemClass *As_System() { return(this); }				// +0x14 0x837EE0
 	virtual int Get_Hash_ID() { return(HashID); }								// +0x24 0x837EA0
-	int Get_Unknown3C() { return(Unknown3C); }									// inline: GalaxyMapSystemRObj's constructor 0x7B2B30 reads the name's placement through it (the client's eax)  // NAME 1: neutral (D10)
+	int Get_Name_Placement() { return(NamePlacement); }									// inline: GalaxyMapSystemRObj's constructor 0x7B2B30 reads it (the client's eax)  // NAME 2 builder: what it returns; was Get_Unknown3C
 
-	void Set(int hash_id, const std::string &name, const Vector3 &unknown20, const Vector3 &unknown2c, float unknown38, int unknown3c);	// 0x838050 (no caller)  // NAME 1 [Set, hash_id, name]: stores the members Read carries
+	void Set(int hash_id, const std::string &name, const Vector3 &color, const Vector3 &position, float scale, int name_placement);	// 0x838050 (no caller)  // NAME 1 [Set, hash_id, name, color, position, scale, name_placement]: stores the members Read carries
 	static RefCountPtr<GalaxyMapSystemClass> Create();						// 0x837C70 (galaxy_map_client.cpp's 0x7A4FC0)  // NAME 2: what it does
 
 	int HashID;																	// +0x0C  // NAME 2: Get_Hash_ID's
@@ -205,7 +213,7 @@ public:
 	Vector3 Color;															// +0x20	// NAME 3 agree qwen+sonnet; was Unknown20
 	Vector3 Position;															// +0x2C	// NAME 3 agree qwen+sonnet; was Unknown2C
 	float Scale;															// +0x38 (1.0f)	// NAME 3 agree qwen+sonnet; was Unknown38
-	int Unknown3C;																// +0x3C (3)
+	int NamePlacement;															// +0x3C (NAME_BELOW)  // NAME 2 builder: GalaxyMapSystemRObj's Placement; was Unknown3C
 };
 
 // A sector (vtable 0xB08BA4, 0x34 bytes; destructor 0x838520, deleting 0x8384F0)
@@ -213,20 +221,20 @@ class GalaxyMapSectorClass : public GalaxyMapDataClass	// NAME 2: galaxy_map.cpp
 {
 public:
 	GalaxyMapSectorClass();	virtual ~GalaxyMapSectorClass() {}				// 0x8384A0 (galaxy_map.cpp; Create 0x8383B0 inlines it); the destructor stores the vtable: explicit
-	virtual int Get_Type() { return(Unknown24); }								// +0x08 0x838480
+	virtual int Get_Type() { return(Type); }								// +0x08 0x838480  // NAME 1: the base's
 	virtual void Read(LinearBuffer *buffer);								// +0x0C 0x838780
 	virtual void Write(LinearBuffer *buffer);								// +0x10 0x8388E0
 	virtual GalaxyMapSectorClass *As_Sector() { return(this); }				// +0x18 0x838440
 	virtual int Get_Hash_ID() { return(HashID); }								// +0x24 0x838460
-	int Get_System_ID() { return(Unknown10); }									// inline: 0x7AB6D0 finds the sector's system by it (the find's key copy is the client's only with the accessor)  // NAME 2 builder: the key into the render map's systems
-	void Set(int hash_id, int unknown10, const std::string &name, int unknown24, const Vector3 &unknown28, int unused);	// 0x8385F0 (no caller; ret 0x18: a sixth argument it never reads)  // NAME 1 [Set, hash_id, name]: as the system's
+	int Get_System_ID() { return(SystemID); }									// inline: 0x7AB6D0 finds the sector's system by it (the find's key copy is the client's only with the accessor)  // NAME 2 builder: the key into the render map's systems
+	void Set(int hash_id, int system_id, const std::string &name, int type, const Vector3 &position, int unused);	// 0x8385F0 (no caller; ret 0x18: a sixth argument it never reads)  // NAME 1 [Set, hash_id, system_id, name, type, position, unused]: as the system's
 	static RefCountPtr<GalaxyMapSectorClass> Create();						// 0x8383B0 (galaxy_map_client.cpp's 0x7A50A0)  // NAME 2: as the system's
 
 	int HashID;																	// +0x0C (-1)  // NAME 2: Get_Hash_ID's
-	int Unknown10;																// +0x10 (-1)
+	int SystemID;																// +0x10 (-1)  // NAME 2 builder: Get_System_ID's; was Unknown10
 	std::string Name;															// +0x14  // NAME 1 [Name]: a string on the wire, as the system's
-	int Unknown24;																// +0x24 (-1; Get_Type returns it)
-	Vector3 NextUpdateTime;															// +0x28	// NAME 3 agree qwen+sonnet; was Unknown28
+	int Type;																	// +0x24 (-1; Get_Type returns it): a GalaxyMapMessageType  // NAME 2 builder: Get_Type's; was Unknown24
+	Vector3 Position;															// +0x28: in its system (Update_Position 0x7AB8B0 adds the system's)  // NAME 2 builder: what it holds; was NextUpdateTime
 };
 
 // A gate (vtable 0xB08BD4, 0x18 bytes; destructor 0x838AD0 (implicit), deleting 0x838AA0)
@@ -234,17 +242,19 @@ class GalaxyMapGateClass : public GalaxyMapDataClass	// NAME 2: galaxy_map.cpp's
 {
 public:
 	GalaxyMapGateClass();														// 0x838A60 (galaxy_map.cpp; Create 0x838970 inlines it)
-	virtual int Get_Type() { return(9); }										// +0x08 0x838A40
+	virtual int Get_Type() { return(GALAXY_MAP_GATE); }										// +0x08 0x838A40  // NAME 1: the base's
 	virtual void Read(LinearBuffer *buffer);								// +0x0C 0x838B80
 	virtual void Write(LinearBuffer *buffer);								// +0x10 0x838BD0
 	virtual GalaxyMapGateClass *As_Gate() { return(this); }					// +0x1C 0x838A00
 	virtual int Get_Hash_ID() { return(GalaxyMapID); }							// +0x24 0x838A20 (the map id: a gate has no hash id of its own)
 
-	void Set(int unknown0c, int unknown10, int unknown14);						// 0x838B50 (no caller)  // NAME 1 [Set]: as the system's
+	int Get_From_Sector_ID() { return(FromSectorID); }							// inline: Link_Sectors finds the two sectors by them, as Attach_To_System the system by Get_System_ID  // NAME 2 builder: the key of the gate's From
+	int Get_To_Sector_ID() { return(ToSectorID); }								// inline, as Get_From_Sector_ID  // NAME 2 builder: the key of the gate's To
+	void Set(int from_sector_id, int to_sector_id, int unknown14);				// 0x838B50 (no caller)  // NAME 1 [Set, from_sector_id, to_sector_id, unknown14]: as the system's
 	static RefCountPtr<GalaxyMapGateClass> Create();							// 0x838970  // NAME 2: as the system's
 
-	int Unknown0C;																// +0x0C (0)
-	int Unknown10;																// +0x10 (0)
+	int FromSectorID;															// +0x0C (0)  // NAME 2 builder: Link_Sectors finds From by it; was Unknown0C
+	int ToSectorID;																// +0x10 (0)  // NAME 2 builder: Link_Sectors finds To by it; was Unknown10
 	int Unknown14;																// +0x14 (UniqueDesignIDLookupClass::INVALID_ID 0xAECC44: the constructor and Read set it, Write doesn't carry it)
 };
 
@@ -253,7 +263,7 @@ class GalaxyMapStarbaseClass : public GalaxyMapDataClass	// NAME 2: galaxy_map.c
 {
 public:
 	GalaxyMapStarbaseClass();	virtual ~GalaxyMapStarbaseClass() {}			// 0x838D10 (galaxy_map.cpp; Create 0x838C20 inlines it); the destructor stores the vtable: explicit
-	virtual int Get_Type() { return(10); }										// +0x08 0x838CF0
+	virtual int Get_Type() { return(GALAXY_MAP_STARBASE); }										// +0x08 0x838CF0  // NAME 1: the base's
 	virtual void Read(LinearBuffer *buffer);								// +0x0C 0x838F80
 	virtual void Write(LinearBuffer *buffer);								// +0x10 0x8390C0
 	virtual GalaxyMapStarbaseClass *As_Starbase() { return(this); }			// +0x20 0x838CB0

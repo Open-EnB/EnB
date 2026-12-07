@@ -21,10 +21,10 @@ struct EffectGeneratorUsageNameStruct  // NAME 1: what it is
 };
 
 static EffectGeneratorUsageNameStruct EffectGeneratorUsageNames[4] = {	// 0xBF3308 (the converters' table)  // NAME 1: what it is
-	EffectGeneratorUsageNameStruct(0, "none"),
-	EffectGeneratorUsageNameStruct(1, "activated"),
-	EffectGeneratorUsageNameStruct(2, "permanent"),
-	EffectGeneratorUsageNameStruct(4, "toggled")
+	EffectGeneratorUsageNameStruct(EFFECT_USAGE_NONE, "none"),
+	EffectGeneratorUsageNameStruct(EFFECT_USAGE_ACTIVATED, "activated"),
+	EffectGeneratorUsageNameStruct(EFFECT_USAGE_PERMANENT, "permanent"),
+	EffectGeneratorUsageNameStruct(EFFECT_USAGE_TOGGLED, "toggled")
 };
 
 // The bits' or (an inline layer the client spends budget on: its String_To_Value copies 0x4F58A0 / 0x835390 / 0x83D290)
@@ -43,7 +43,7 @@ const char *Type_Name(EffectGeneratorUsageBF)
 // 0x835390: the '|'-separated names' values or'ed, false when none is known
 bool String_To_Value(const char *text, EffectGeneratorUsageBF *value)
 {
-	*value = (EffectGeneratorUsageBF)0;
+	*value = EFFECT_USAGE_NONE;
 	std::vector<std::string> list;	// NAME 1 [list, found, it, i, entry]: neutral
 	Split_String(list, std::string(text), UsageSeparator);
 	bool found = false;

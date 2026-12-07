@@ -17,7 +17,7 @@
 #include "sphere.h"
 #include "aabox.h"
 #include "wwmath.h"
-#include "aux_player.h"	// the player's constructors (0x7E49C0 / 0x7E4A30 number them)
+#include "..\shared\auxdata\aux_player.h"	// the player's constructors (0x7E49C0 / 0x7E4A30 number them)
 #include "..\shared\ro_funcs.h"
 // (the set-field find by an AuxDataName: auxdata.h's Find_Valid; BD3, was this file's copy Unknown_Find_Valid)
 #include "..\shared\auth_product.h"
@@ -228,7 +228,7 @@ bool AvatarPipClass::Update_Avatar(const char *name, unsigned id, AvatarClass *a
 			} else if (!Model) {
 				ClientObjectClass *co = Client->Find_Object(avatar_id);
 				if (co) {
-					RenderObjClass *robj = co->RenderObject; Set_Model(Unknown_497300(robj));
+					RenderObjClass *robj = co->RenderObject; Set_Model(Create_Peek(robj));	// NAME 1 neutral: the type's name
 				}
 			}
 		}
