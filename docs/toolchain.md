@@ -120,7 +120,9 @@ the holder pid is gone, names a process started later (pid reuse), or the lease 
 `--max-age` hours (8; also the only test for leases without a holder pid). `reclaim`, which
 `lease` and `create` run first, releases orphaned leases; reports free VMs that fail the safety
 check and never touches them; stops free running VMs idle `--idle-minutes` (10; `lease` spares
-the ones it just took); with `--prune` destroys free stopped VMs beyond the `--keep`
+the ones it just took), compacts their disks and resets a disk still over `RESET_GB` (25) to the base
+(also a free stopped VM's over that size; 2026-12-07: the history is worth nothing, seven clones had
+grown to 257 GB; not at every stop, as a fresh clone's first boot writes about 6 GB); with `--prune` destroys free stopped VMs beyond the `--keep`
 lowest-numbered (2); and drops free entries of VMs that no longer exist. `lease` then reuses
 free VMs, running ones first, stopped ones next, before creating any clone. `list` shows who
 holds what and the holder pid. Every start, stop or delete checks the name prefix and that the

@@ -27,7 +27,8 @@ sys.path.insert(0, os.path.join(HERE, 'vc6'))
 import pool  # noqa: E402
 
 PATCHED = ('STATE_DIR', 'STATE', 'LOCK', 'QUEUE', 'POOL_DIR', 'BASE', 'POLL', 'PROGRESS', 'pool_vms',
-           'safety', 'make_clone', 'start_vm', 'stop_vm', 'wait_ready', 'reset_sync_cache', 'destroy_vm')
+           'safety', 'make_clone', 'start_vm', 'stop_vm', 'wait_ready', 'reset_sync_cache', 'destroy_vm',
+           'compact_disk', 'reset_disk')
 
 
 # ---------------------------------------------------------------- the fake Hyper-V
@@ -45,12 +46,12 @@ def _vm_path(tmp, name):
     return os.path.join(tmp, 'fake', name + '.json')
 
 
-def fake_put(tmp, name, state='Off', uptime=0):
+def fake_put(tmp, name, state='Off', uptime=0, size=0):
     def w():
         p = _vm_path(tmp, name)
         with open(p + f'.{os.getpid()}.tmp', 'w') as f:
             json.dump({'Name': name, 'State': state, 'Uptime': uptime,
-                       'Disks': [{'Path': name, 'Type': 'Differencing', 'Parent': 'base', 'Size': 0}],
+                       'Disks': [{'Path': name, 'Type': 'Differencing', 'Parent': 'base', 'Size': size}],
                        'Snapshots': 0, 'IPs': ['10.0.0.%d' % int(name[-2:])] if state == 'Running' else []}, f)
         os.replace(p + f'.{os.getpid()}.tmp', p)
     _retry(w)
@@ -103,7 +104,7 @@ def install(tmp):
 
     def stop_vm(name, hard=False):
         slow_step('stop ' + name)
-        fake_put(tmp, name, 'Off')
+        fake_put(tmp, name, 'Off', size=pool.get_vm(name)['Disks'][0]['Size'])
 
     def wait_ready(name, timeout=600):
         slow_step('wait ' + name)
@@ -113,6 +114,15 @@ def install(tmp):
         slow_step('destroy ' + v['Name'])
         os.remove(_vm_path(tmp, v['Name']))
 
+    def compact_disk(v):                 # frees 10 GB
+        slow_step('compact ' + v['Name'])
+        fake_put(tmp, v['Name'], size=max(0, v['Disks'][0]['Size'] - 10 * 2**30))
+
+    def reset_disk(v):
+        slow_step('reset ' + v['Name'])
+        fake_put(tmp, v['Name'])
+
+    pool.compact_disk, pool.reset_disk = compact_disk, reset_disk
     pool.pool_vms = lambda: fake_vms(tmp)
     pool.safety = lambda vm: None
     pool.make_clone, pool.start_vm, pool.stop_vm = make_clone, start_vm, stop_vm
@@ -255,6 +265,52 @@ class Lease(PoolCase):
         self.assertIn('stop ' + n, read(os.path.join(self.tmp, 'steps.log')))
         self.assertEqual(self.violations(), '')
         self.assertNotIn('busy', self.state().get(n, {}))
+
+
+class Disks(PoolCase):
+    def steps(self):
+        p = os.path.join(self.tmp, 'steps.log')
+        return [l.split(' ', 1)[1] for l in read(p).splitlines()] if os.path.exists(p) else []
+
+    def tidy(self, **kw):
+        with contextlib.redirect_stderr(io.StringIO()) as err:
+            pool.tidy(10, **kw)
+        self.assertEqual(self.violations(), '')
+        self.assertFalse([n for n, s in self.state().items() if s.get('busy')])
+        return err.getvalue()
+
+    def test_idle_stop_compacts_and_resets_only_past_the_limit(self):
+        a, b = pool.PREFIX + '01', pool.PREFIX + '02'
+        fake_put(self.tmp, a, 'Running', 3600, size=(pool.RESET_GB + 5) * 2**30)      # under it once compacted
+        fake_put(self.tmp, b, 'Running', 3600, size=(pool.RESET_GB + 15) * 2**30)
+        self.tidy()
+        self.assertEqual(self.steps(), ['stop ' + a, 'compact ' + a, 'stop ' + b, 'compact ' + b, 'reset ' + b])
+
+    def test_leased_excluded_and_small_stopped_vms_left_alone(self):
+        big = (pool.RESET_GB + 15) * 2**30
+        a, b, c = (pool.PREFIX + n for n in ('01', '02', '03'))
+        fake_put(self.tmp, a, size=big)
+        fake_put(self.tmp, b, size=big)
+        fake_put(self.tmp, c, size=2**30)
+        pool.save({a: dict(pool.holder(os.getpid()), agent='x', since=pool.now())})
+        self.tidy(exclude=[b])
+        self.assertEqual(self.steps(), [])
+        self.tidy()
+        self.assertEqual(self.steps(), ['compact ' + b, 'reset ' + b])
+
+    def test_a_failure_is_reported_and_the_rest_goes_on(self):
+        a, b = pool.PREFIX + '01', pool.PREFIX + '02'
+        for n in (a, b):
+            fake_put(self.tmp, n, size=(pool.RESET_GB + 15) * 2**30)
+        real = pool.compact_disk
+
+        def compact(v):
+            if v['Name'] == a:
+                raise SystemExit('in use')
+            real(v)
+        pool.compact_disk = compact
+        self.assertIn(a + ' disk maintenance failed: in use', self.tidy())
+        self.assertEqual(self.steps(), ['compact ' + b, 'reset ' + b])
 
 
 class LockFile(PoolCase):
