@@ -87,6 +87,7 @@ RESET_GB = 25                   # a free stopped clone whose compacted disk is l
 # ---------------------------------------------------------------- PowerShell / Hypervisor
 
 IS_WIN = sys.platform == 'win32'
+DISK_CARE = IS_WIN              # maintain_disk knows Hyper-V's disks only
 
 
 def ps(script, check=True):
@@ -675,7 +676,7 @@ def maintain_disk(name):
     nothing (every lease sends the tree again) and grows: 1,221 old worktrees, 2.5 million files in one clone
     (2026-12-06). Not a reset at every stop: a fresh clone's first boot writes about 6 GB. The caller marked the VM
     busy. A failure is reported and leaves the VM as it is for the next time."""
-    if not IS_WIN:
+    if not DISK_CARE:
         return
     try:
         v = checked(get_vm(name))
@@ -756,7 +757,7 @@ def tidy(idle_min, keep=None, exclude=()):
             spare = [v for v in vms if v['State'] == 'Off' and v['Name'] not in exclude and is_free(state, v)]
             doomed = spare[keep:]
         big = [v['Name'] for v in vms if v['State'] == 'Off' and v['Name'] not in exclude and is_free(state, v)
-               and v not in doomed and disk_gb(v) > RESET_GB]
+               and v not in doomed and disk_gb(v) > RESET_GB] if DISK_CARE else []
         for n in stop:
             mark_busy(state, n, 'stopping')
         for n in big:

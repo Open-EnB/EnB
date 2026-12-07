@@ -28,7 +28,7 @@ import pool  # noqa: E402
 
 PATCHED = ('STATE_DIR', 'STATE', 'LOCK', 'QUEUE', 'POOL_DIR', 'BASE', 'POLL', 'PROGRESS', 'pool_vms',
            'safety', 'make_clone', 'start_vm', 'stop_vm', 'wait_ready', 'reset_sync_cache', 'destroy_vm',
-           'compact_disk', 'reset_disk')
+           'compact_disk', 'reset_disk', 'DISK_CARE')
 
 
 # ---------------------------------------------------------------- the fake Hyper-V
@@ -123,6 +123,7 @@ def install(tmp):
         fake_put(tmp, v['Name'])
 
     pool.compact_disk, pool.reset_disk = compact_disk, reset_disk
+    pool.DISK_CARE = True                # the disks are faked too: the same on every host
     pool.pool_vms = lambda: fake_vms(tmp)
     pool.safety = lambda vm: None
     pool.make_clone, pool.start_vm, pool.stop_vm = make_clone, start_vm, stop_vm
