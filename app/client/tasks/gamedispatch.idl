@@ -1,0 +1,27 @@
+import "oaidl.idl";
+import "ocidl.idl";
+
+[
+	object,
+	uuid(12FE6B61-2669-4F9B-A86C-BDF027B6C822),
+	dual,
+	helpstring("IGameDispatch Interface"),
+	pointer_default(unique)
+]
+interface IGameDispatch : IUnknown
+{
+	[propget, helpstring("property AudioInfo")] HRESULT AudioInfo([out, retval] BSTR *pVal);
+};
+
+[
+	uuid(B361E6D5-FC4E-4F45-8876-114831D88D51),
+	version(1.0),
+	helpstring("GameDispatch 1.0 Type Library")
+]
+library GAMEDISPATCHLib
+{
+	importlib("stdole32.tlb");
+	importlib("stdole2.tlb");
+
+	interface IGameDispatch;
+};

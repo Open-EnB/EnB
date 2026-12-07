@@ -2,14 +2,13 @@
 // File PROVISIONAL (D137): no string names it. Notes at the end.
 #include <windows.h>
 #include <ole2.h>
-#include <atlbase.h>
-#include "tsk_game.h"
+#include "settings_store.h"
 
 // @0x7C96F0
-long __stdcall GameDispatchClass::Unknown_0C(unsigned short **text)
+STDMETHODIMP GameDispatchClass::get_AudioInfo(BSTR *pVal)	// NAME 5 string [pVal 5 string]: client TYPELIB 1 (was Unknown_0C)
 {
 	CComBSTR value(Unknown_7CA2D0()->Get_Dispatch_Text());
-	*text = value.Copy();
+	*pVal = value.Copy();
 	return(S_OK);
 }
 

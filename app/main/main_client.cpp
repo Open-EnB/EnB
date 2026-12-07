@@ -39,7 +39,7 @@
 
 // dbgmgr.cpp's log (the step texts, D38)
 #include "..\dbgmgr\dbgmgr.h"	// Unknown_Debug_Printf, Unknown_Debug_Begin_Step, Debug_End_Step, Unknown_509E70 (opens the log), Unknown_509EB0 (closes it)
-
+#include "..\client\tasks\settings_store.h"
 
 
 

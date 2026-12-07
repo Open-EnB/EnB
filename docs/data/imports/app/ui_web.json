@@ -4,8 +4,10 @@
  "description": "RECONSTRUCTED from client.exe 0x65A020-0x65A6C0 (NF65): the starbase web window over the mesh 'JWEB00' ('FA_JWEB00.INI', 'BROWSER', 'Box01'; tables 0xAF96B0 / 0xAF96A4 / 0xAF9698; made by sbaseview.cpp's 0x69F8F0 case 9); no assert names the file, provisional name (D137) Named after its thunk-order class WebInterface by convention (D289; was unknown_65a020; between ui_verb and uiview in retail's object order).",
  "expected": {},
  "in_tree": [
+  "0x4299B0",
   "0x42B320",
   "0x42F250",
+  "0x444290",
   "0x45CC10",
   "0x474080",
   "0x4740B0",
@@ -42,8 +44,10 @@
  "merged": [],
  "name": "client/ui_web.cpp",
  "shared": [
+  "0x4299B0",
   "0x42B320",
   "0x42F250",
+  "0x444290",
   "0x45CC10",
   "0x474080",
   "0x4740B0",
@@ -70,6 +74,7 @@
  ],
  "short_known": [
   "0x42B320",
+  "0x444290",
   "0x4A1930",
   "0x4A19A0",
   "0x4A19C0",

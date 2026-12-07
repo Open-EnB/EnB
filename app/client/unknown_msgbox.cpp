@@ -28,7 +28,7 @@
 #include "control_key_list.h"	// ControlKeyListClass: InterfaceMemberClass +0x4C (Add 0x721E60, Remove 0x721EF0), keyed by kernel.h's KernelEventClass
 #include "..\shared\ro_funcs.h"	// Unknown_497240
 #include "unknown_msgbox.h"	// its own: Unknown_589CA0
-
+#include "tasks\settings_store.h"
 
 
 // 0x587540 (no caller: inlined in 0x589140; the object's first function)

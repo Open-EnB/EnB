@@ -19,7 +19,7 @@
 
 // gadget.cpp's gadget: gadget.h
 #include "gadget.h"
-
+#include "tasks\settings_store.h"
 
 
 

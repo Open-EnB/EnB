@@ -38,7 +38,7 @@
 #include "ui_attrb.h"
 #include "..\shared\auth_product.h"
 #include "shiputils.h"	// Play_State_Animation
-
+#include "tasks\settings_store.h"
 
 
 

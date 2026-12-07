@@ -5,10 +5,9 @@
 #include <shellapi.h>
 #include <ole2.h>
 #include <comdef.h>
-#include <atlbase.h>
+#include "settings_store.h"
 #include <stdio.h>
 #include <string.h>
-#include "tsk_game.h"
 #include "ww3d.h"
 #include "rendobj.h"
 #include "aabox.h"
@@ -19,11 +18,8 @@
 CComModule _Module;										// 0xBE87E8 (ATL's: its m_nLockCnt 0xBE87FC counts the live COM objects)
 static char Exit_Url_Buffer[260];						// 0xBE8900: the exit URL ShellExecuteEx gets  // NAME 3 agree qwen+sonnet; was Unknown_BE8900: neutral (D10)
 static SHELLEXECUTEINFOA Unknown_BE8A08;				// 0xBE8A08  // NAME 1: neutral (D10)
-extern "C" const IID LIBID_EGAMEDISPATCHLib = { 0xB361E6D5, 0xFC4E, 0x4F45, { 0x88, 0x76, 0x11, 0x48, 0x31, 0xD8, 0x8D, 0x51 } };	// 0xB07290: the type library's (MIDL's _i.c; unreferenced)  // NAME 5 string: the embedded tlb's library name EGAMEDISPATCHLib (0xBDFD3B), MIDL's LIBID_ form
-// 0xB072A0 (and 0xBA01B8, the copy the interface map points at): the client's own dispatch interface, in its type library
-static const GUID Unknown_B072A0 = { 0x12FE6B61, 0x2669, 0x4F9B, { 0xA8, 0x6C, 0xBD, 0xF0, 0x27, 0xB6, 0xC8, 0x22 } };	// NAME 1: neutral (D10)
-// 0xBA01B8: the same GUID in .data (not const: the client's interface map 0xB07380 points here, datacmp D201)
-static GUID Unknown_BA01B8 = { 0x12FE6B61, 0x2669, 0x4F9B, { 0xA8, 0x6C, 0xBD, 0xF0, 0x27, 0xB6, 0xC8, 0x22 } };	// NAME 1: neutral (D10)
+extern "C" const IID LIBID_GAMEDISPATCHLib = { 0xB361E6D5, 0xFC4E, 0x4F45, { 0x88, 0x76, 0x11, 0x48, 0x31, 0xD8, 0x8D, 0x51 } };	// 0xB07290: MIDL _i.c; TYPELIB 1  // NAME 5 string: client TYPELIB 1 (was LIBID_EGAMEDISPATCHLib)
+extern "C" const IID IID_IGameDispatch = { 0x12FE6B61, 0x2669, 0x4F9B, { 0xA8, 0x6C, 0xBD, 0xF0, 0x27, 0xB6, 0xC8, 0x22 } };		// 0xB072A0 / 0xBA01B8  // NAME 5 string: client TYPELIB 1 (was Unknown_B072A0 / Unknown_BA01B8)
 
 // @0x7CAB30
 inline BrowserInfoStruct::BrowserInfoStruct() :
@@ -45,13 +41,8 @@ inline BrowserInfoStruct::BrowserInfoStruct(int id, const char *name, const char
 {
 }
 
-inline ComObjectRootStruct::ComObjectRootStruct()
-{
-	RefCount = 0;
-}
-
 // @0x7C9CD0
-inline Unknown_7C9CD0Class::Unknown_7C9CD0Class()
+inline GameDispatchBaseClass::GameDispatchBaseClass()
 {
 	TypeInfo = NULL;
 	Dispatch = NULL;
@@ -60,7 +51,7 @@ inline Unknown_7C9CD0Class::Unknown_7C9CD0Class()
 	_bstr_t name(path);
 	ITypeLib *library;
 	if (LoadTypeLib(name, &library) == S_OK) {
-		HRESULT result = library->GetTypeInfoOfGuid(Unknown_B072A0, &TypeInfo);
+		HRESULT result = library->GetTypeInfoOfGuid(IID_IGameDispatch, &TypeInfo);	// NAME 1: neutral (D10)
 		library->Release();
 		if (result == S_OK) {
 			CreateStdDispatch((IUnknown *)this, this, TypeInfo, &Dispatch);
@@ -70,7 +61,7 @@ inline Unknown_7C9CD0Class::Unknown_7C9CD0Class()
 }
 
 // @0x7CD730 (the deleting destructor)
-inline Unknown_7C9CD0Class::~Unknown_7C9CD0Class()
+inline GameDispatchBaseClass::~GameDispatchBaseClass()
 {
 	if (TypeInfo != NULL) {
 		TypeInfo->Release();
@@ -78,58 +69,6 @@ inline Unknown_7C9CD0Class::~Unknown_7C9CD0Class()
 	if (Dispatch != NULL) {
 		Dispatch->Release();
 	}
-}
-
-inline GameDispatchClass::GameDispatchClass()
-{
-	_Module.Lock();
-}
-
-// @0x7CD500
-inline GameDispatchClass::~GameDispatchClass()
-{
-	RefCount = 1;
-	_Module.Unlock();
-}
-
-// @0x7CD550
-inline unsigned long __stdcall GameDispatchClass::AddRef()
-{
-	return(++RefCount);
-}
-
-// @0x7CD570
-inline unsigned long __stdcall GameDispatchClass::Release()
-{
-	unsigned long count = --RefCount;
-	if (count == 0) {
-		delete this;
-	}
-	return(count);
-}
-
-// @0x7CD6F0 (ATL's CComObjectRootBase::_Delegate)
-static HRESULT WINAPI Delegate_Query_Interface(void *object, REFIID iid, void **out, DWORD offset)	// NAME 3 agree qwen+sonnet; was Unknown_7CD6F0: neutral (D10)
-{
-	long result = E_NOINTERFACE;
-	IUnknown *unknown = *(IUnknown **)((char *)object + offset);
-	if (unknown != NULL) {
-		result = unknown->QueryInterface(iid, out);
-	}
-	return(result);
-}
-
-// 0xB07380: the interface map (ATL's BEGIN_COM_MAP: the interface itself, IDispatch from the +0x08 object)
-static const _ATL_INTMAP_ENTRY Interface_Map[] = {		// NAME 3 agree qwen+sonnet; was Unknown_B07380: neutral (D10)
-	{ &Unknown_BA01B8, 0, _ATL_SIMPLEMAPENTRY },
-	{ &IID_IDispatch, 8, Delegate_Query_Interface },
-	{ NULL, 0, NULL }
-};
-
-// @0x7CD5B0
-inline long __stdcall GameDispatchClass::QueryInterface(const _GUID &iid, void **object)
-{
-	return(AtlInternalQueryInterface(this, Interface_Map, iid, object));
 }
 
 // @0x7C97B0

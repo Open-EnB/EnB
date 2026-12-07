@@ -12,7 +12,7 @@
 #include "gd_uiback.h"
 #include "..\shared\g_assert.h"
 #include "..\shared\auth_product.h"
-
+#include "tasks\settings_store.h"
 
 
 

@@ -34,7 +34,7 @@ static char *LOGIN_NAME = "Name";					// 0xB9B9DC  // NAME 3 agree qwen+sonnet: 
 static char *LOGIN_NAME_DEFAULT = "Click to enter name";	// 0xB9B9E0  // NAME 3 agree qwen+sonnet: its text
 static char *LOGIN_PASSWORD_DEFAULT = "";			// 0xB9B9E4  // NAME 3 agree qwen+sonnet: Load_Login's second default
 #include "..\..\main\unknown_445560.h"	// VersionStruct, Unknown_4456C0 (the version 0xBDBE78)
-
+#include "settings_store.h"
 #include "..\time_mgr.h"
 
 #include "..\splash.h"	// Splash (0x6A9B60, Render 0x6A9E40)
