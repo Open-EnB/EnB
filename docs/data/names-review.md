@@ -11,7 +11,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 4 | unused | 0 | 0 |
 | 3 | two models agree, and the name follows the conventions | 6090 | 0 |
 | 2 | one namer's description of what it is or does | 11450 | 3063 |
-| 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 16331 | 4446 |
+| 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 16340 | 4451 |
 
 ## For review (score 3 and below)
 
@@ -13003,8 +13003,12 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Is_Equal` | `app/client/unknown_signalbase.h:28` | what it does |
 | 1 | `Call` | `app/client/unknown_signalbase.h:29` | what it does |
 | 1 | `EventCallbackClass` | `app/client/unknown_signalbase.h:36` | neutral (D10) |
+| 1 | `Sender_Type` | `app/client/unknown_signalbase.h:48` | what it returns |
+| 1 | `Type` | `app/client/unknown_signalbase.h:50` | what it returns |
 | 1 | `that` | `app/client/unknown_signalbase.h:51` | neutral: parameter of Is_Equal |
 | 1 | `Is_Same` | `app/client/unknown_signalbase.h:52` | what it does |
+| 1 | `object` | `app/client/unknown_signalbase.h:52` | neutral: parameter of Is_Same |
+| 1 | `function` | `app/client/unknown_signalbase.h:52` | neutral: parameter of Is_Same |
 | 1 | `Object` | `app/client/unknown_signalbase.h:55` | what it holds |
 | 1 | `Function` | `app/client/unknown_signalbase.h:56` | what it holds |
 | 1 | `CallbackList` | `app/client/unknown_signalbase.h:59` | neutral (D10) |
@@ -13017,10 +13021,15 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Pop_Iterator` | `app/client/unknown_signalbase.h:83` | what it does |
 | 1 | `ActiveIterators` | `app/client/unknown_signalbase.h:93` | what it holds |
 | 1 | `that` | `app/client/unknown_signalbase.h:97` | neutral: parameter of Is_Equal |
-| 1 | `Map` | `app/client/unknown_signalbase.h:118` | what it holds |
-| 1 | `Unknown_4F7F60` | `app/client/unknown_signalbase.h:121` | untagged neutral name |
-| 1 | `Map` | `app/client/unknown_signalbase.h:170` | what it holds |
-| 1 | `Unknown_4F7EF0` | `app/client/unknown_signalbase.h:173` | untagged neutral name |
+| 1 | `Sender_Type` | `app/client/unknown_signalbase.h:105` | what it returns |
+| 1 | `Type` | `app/client/unknown_signalbase.h:106` | what it returns |
+| 1 | `Is_Same` | `app/client/unknown_signalbase.h:107` | what it does |
+| 1 | `object` | `app/client/unknown_signalbase.h:107` | neutral: parameter of Is_Same |
+| 1 | `function` | `app/client/unknown_signalbase.h:107` | neutral: parameter of Is_Same |
+| 1 | `Map` | `app/client/unknown_signalbase.h:121` | what it holds |
+| 1 | `Unknown_4F7F60` | `app/client/unknown_signalbase.h:124` | untagged neutral name |
+| 1 | `Map` | `app/client/unknown_signalbase.h:173` | what it holds |
+| 1 | `Unknown_4F7EF0` | `app/client/unknown_signalbase.h:176` | untagged neutral name |
 | 1 | `Unknown38` | `app/client/user_click_indicator.cpp:61` | untagged neutral name |
 | 1 | `Unknown_496AE0` | `app/client/user_click_indicator.cpp:69` | untagged neutral name |
 | 1 | `Unknown_65B610` | `app/client/user_click_indicator.cpp:112` | untagged neutral name |
@@ -22864,10 +22873,10 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `sender` | `app/client/unknown_signalbase.h:53` | builder: parameter of Call |
 | 2 | `event` | `app/client/unknown_signalbase.h:53` | builder: parameter of Call |
 | 2 | `Is_Equal` | `app/client/unknown_signalbase.h:97` | as declared above |
-| 2 | `Call` | `app/client/unknown_signalbase.h:105` | as declared above |
-| 2 | `sender` | `app/client/unknown_signalbase.h:105` | builder: parameter of Call |
-| 2 | `event` | `app/client/unknown_signalbase.h:105` | builder: parameter of Call |
-| 2 | `emit` | `app/client/unknown_signalbase.h:147` | the typed form Save's call expands to |
+| 2 | `Call` | `app/client/unknown_signalbase.h:108` | as declared above |
+| 2 | `sender` | `app/client/unknown_signalbase.h:108` | builder: parameter of Call |
+| 2 | `event` | `app/client/unknown_signalbase.h:108` | builder: parameter of Call |
+| 2 | `emit` | `app/client/unknown_signalbase.h:150` | the typed form Save's call expands to |
 | 2 | `user_click_indicator.h` | `app/client/user_click_indicator.h:15` | d24: header name assumed from the client's user_click_indicator.cpp |
 | 2 | `scene` | `app/client/user_click_indicator.h:33` | builder: parameter of Add_To_Scene |
 | 2 | `for` | `app/client/verbmanager.cpp:64` | builder: the walk over the game id's windows |
