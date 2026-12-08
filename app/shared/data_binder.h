@@ -50,8 +50,8 @@ public:
 	// radar, gutter, starmap, navigation, emote: Has 0x79F860 (0x55 bytes), Get 0x79F8E0 (0x77),
 	// Remove 0x79F980 (0x1B4), each type 0x350 bytes further (byte-exact); the const Get_Value_Map 0x7A1050
 	// (0xE6), each 0x2C0 further; the value maps' find 0x7A0A10, find_or_insert 0x7A0EC0, erase
-	// 0x7A0F80, resize 0x7A3B50 and constructor 0x7A2140 (libs/sgistl). The type map: the
-	// default constructor 0x79DE00, the (n, hash, equal) constructor 0x79E6E0, its destructor
+	// 0x7A0F80, resize 0x7A3B50 and constructor 0x7A2140 (libs/sgistl). The type map (DataBinderClass's
+	// constructor is 0x79DE00): the (n, hash, equal) constructor 0x79E6E0, its destructor
 	// 0x79D2C0, the const find 0x7A1E60 (Has and Get, through the const Get_Value_Map), the
 	// other find 0x7A2BE0 (Remove only: its Get_Value_Map is the non-const overload, inlined, which
 	// is why Remove's first type name string calls _Tidy and assign where its second, a level

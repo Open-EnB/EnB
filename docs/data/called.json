@@ -4889,17 +4889,17 @@
 "??3@YAXPAX@Z": [
 "0x4E9D10"
 ],
+"??6ostream@@QAEAAV0@PBD@Z": [
+"0xA40DAB"
+],
+"?Unknown_8B44E0@@YAPAD_JPAD@Z": [
+"0x8B44E0"
+],
 "?setb@streambuf@@IAEXPAD0H@Z": [
 "0xA415A3"
 ],
-"__atoi64": [
-"0xA2776D"
-],
 "__ftime": [
 "0xA2B42F"
-],
-"__i64toa": [
-"0xA2AC7C"
 ],
 "_atexit": [
 "0xA25F00"
