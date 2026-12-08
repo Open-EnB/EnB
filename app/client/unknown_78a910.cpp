@@ -80,7 +80,7 @@ static const char *Unknown_B9D55C[2] = { "AMDEFAULTSKEL", "AFDEFAULTSKEL" };	// 
 
 
 // 0x78A910
-StarbaseAvatarClass::StarbaseAvatarClass(int a, AvatarDescriptionClass *desc, EnvMapManagerClass *env_maps)
+StarbaseAvatarClass::StarbaseAvatarClass(int a, AvatarDescriptionClass *desc, EnvironmentMapManagerClass *env_maps)
 	: AvatarClass(desc, true, false, env_maps),
 	  Unknown384(a),
 	  Unknown3B8(false),

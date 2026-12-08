@@ -225,7 +225,7 @@ void LoginTaskClass::Pre_Run()
 		Unknown_42EDB0();
 		KernelEventClass event;
 		void *unknown = CharacterView->Unknown2C; if (unknown) {
-			event = GadgetClass::Process_Input((GadgetListManagerClass *)unknown);
+			event = GadgetClass::Process_Input((GadgetListManager *)unknown);
 		} else if (Unknown_42EA80(&event)) {
 			Unknown_42E8A0(&event);
 		}
@@ -568,7 +568,7 @@ void LoginTaskClass::Unknown_768CB0(CharacterInfoClass *characters, AvatarDescri
 
 
 // 0x769110
-void LoginTaskClass::Set_Galaxies(const std::list<LoginGalaxyClass> &galaxies)
+void LoginTaskClass::Set_Galaxies(const std::list<GalaxyInfoClass> &galaxies)
 {
 	Galaxies = galaxies;
 }
@@ -615,7 +615,7 @@ void LoginTaskClass::Unknown_7693E0()
 // 0x769400
 void LoginTaskClass::Unknown_5C()
 {
-	for (std::list<LoginGalaxyClass>::iterator it = Galaxies.begin(); it != Galaxies.end(); it++) {
+	for (std::list<GalaxyInfoClass>::iterator it = Galaxies.begin(); it != Galaxies.end(); it++) {	// NAME 1 neutral
 		if (it->ID == Characters[Selected].Galaxy_ID) {
 			Galaxy_Address = it->Address;
 		}

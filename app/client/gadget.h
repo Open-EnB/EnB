@@ -23,7 +23,7 @@
 class SignalMap;
 class LayerClass;
 class InterfaceMemberClass;
-class GadgetListManagerClass;
+class GadgetListManager;
 class RenderObjClass;
 class UserClickIndicatorClass;
 class Vector3;
@@ -80,7 +80,7 @@ public:
 
 	GadgetClass(unsigned int mask);										// 0x65ED50 (+0x10 Flags; the id from the counter 0xB8C9E0)  // NAME 2 builder [mask 2]: RA's GadgetClass(..., unsigned flags, ...) (REDALERT\GADGET.H)
 	protected: virtual ~GadgetClass(); public:												// +0x00 0x65EE60 (G_ASSERT 'Destroyed'; deleting 0x65EDD0)  // NAME 5: thunk order probable, binary.md 5.11
-	virtual void On_Destroy();											// +0x04 0x65EF90 (empty; Destroy calls it before the delete)	// NAME 5 thunk confirmed; was Unknown_04
+	protected: virtual void On_Destroy(); public:											// +0x04 0x65EF90 (empty; Destroy calls it before the delete)	// NAME 5 thunk confirmed; was Unknown_04
 	virtual RenderObjGadgetClass *As_RObjGadget() { return(NULL); }		// +0x08 0x50A8C0 (the first of five 'are you a ...' slots, +0x08 to +0x1C: NULL here, the gadget itself in the class that is one; this one gd_robj.h's RenderObjGadgetClass, 0x51AD20)  // NAME 2: what it answers (D239: named after the client's FAIL_IF '!gadget->As_SlotDataShortcutGadget()' of the same family)
 	virtual RObjProxyGadgetClass *As_RObjProxyGadget() { return(NULL); }								// +0x0C 0x50A8E0 (gd_proxy.h's RObjProxyGadgetClass answers this one: 0x66B510)  // NAME 2: what it answers (D239: named after the client's FAIL_IF '!gadget->As_SlotDataShortcutGadget()' of the same family)
 	virtual SlotDataGadget *As_SlotDataGadget() { return(NULL); }								// +0x10 0x50A900 (gd_slot_data.h's SlotDataGadget answers this one: 0x670740)  // NAME 3 agree qwen+sonnet: what it answers (D239: named after the client's FAIL_IF '!gadget->As_SlotDataShortcutGadget()' of the same family)
@@ -100,8 +100,8 @@ public:
 	virtual void Set_Peer(GadgetClass *peer) { Peer = peer; }		// +0x48 0x50AA40  // NAME 5 thunk probable [peer 2]; was Set_Owner: RA's ControlClass::Make_Peer sets the same Peer
 	virtual GadgetClass *Peek_Peer() { return(Peer); }					// +0x4C 0x50AA60  // NAME 5 thunk probable; was Get_Owner
 	virtual void Unknown_50() {}										// +0x50 0x50AA80
-	virtual void Unknown_54(GadgetListManagerClass *manager, InterfaceMemberClass *iface);	// +0x54 0x6600F0 (FAIL_IF '!manager': onto the manager, 0x661700; 'InList')  // NAME 2 builder [manager 2, iface 2]: the FAIL_IF's
-	virtual void Unknown_58(GadgetListManagerClass *manager);			// +0x58 0x660140 (FAIL_IF '!manager': off the manager, 0x6617E0)  // NAME 2 [manager]: the FAIL_IF's
+	virtual void Unknown_54(GadgetListManager *manager, InterfaceMemberClass *iface);	// +0x54 0x6600F0 (FAIL_IF '!manager': onto the manager, 0x661700; 'InList')  // NAME 2 builder [manager 2, iface 2]: the FAIL_IF's
+	virtual void Unknown_58(GadgetListManager *manager);			// +0x58 0x660140 (FAIL_IF '!manager': off the manager, 0x6617E0)  // NAME 1 neutral [manager 2]: the FAIL_IF's
 	virtual int Get_ID() { return(Id); }								// +0x5C 0x50AAA0  // NAME 5 thunk probable; was Get_Id: RA's ControlClass::Get_ID
 	virtual bool Is_Enabled() const { return(Enabled); }					// +0x60 0x50AAC0 (bit 5 of +0x2C: slot +0x40's)  // NAME 2 builder: gd_key_press.cpp's FAIL_IF 'Is_Enabled()' l.135, where it calls this slot  // NAME 5: thunk order probable, binary.md 5.11
 	virtual void Get_Bounding_Box(AABoxClass &box) const;							// +0x64 0x6602F0 (zero)  // NAME 5 thunk [box 3 agree]: what it fills / thunk order probable, binary.md 5.11
@@ -115,8 +115,8 @@ public:
 	void Set_Unknown14(const char *text);								// 0x65F2D0 (the tooltip's text; ui_chat_panel.cpp passes NULL)  // NAME 1: neutral (D10): the member it sets; NAME 1 [text]: neutral
 	const char *Get_Tooltip_Text();										// 0x65F320  // NAME 3 agree qwen+sonnet; was Get_Unknown14: neutral (D10): the member it returns
 	static void Set_Tooltip_Name(GadgetClass *gadget, const char *format, ...);	// 0x65F340 ('_%d' after the name)  // NAME 2: describes what it does; NAME 1 [gadget, format]: neutral
-	static GadgetClass *Unknown_65F5F0(GadgetListManagerClass *manager, bool a, bool b);	// 0x65F5F0 (FAIL_IF '!manager': the manager's 0x661AA0)  // NAME 2 [manager]: the FAIL_IF's; NAME 1 [a, b]: neutral
-	static KernelEventClass Process_Input(GadgetListManagerClass *manager);	// 0x65F780 (the input queue's next event to the manager's gadgets)  // NAME 3 agree qwen+sonnet [manager 1 neutral]: describes what it does / neutral
+	static GadgetClass *Unknown_65F5F0(GadgetListManager *manager, bool a, bool b);	// 0x65F5F0 (FAIL_IF '!manager': the manager's 0x661AA0)  // NAME 1 neutral [manager 2, a 1, b 1]: the FAIL_IF's
+	static KernelEventClass Process_Input(GadgetListManager *manager);	// 0x65F780 (the input queue's next event to the manager's gadgets)  // NAME 3 agree qwen+sonnet [manager 1 neutral]: describes what it does / neutral
 	void Set_Sort_Order(int arg);										// 0x65FFA0 (+0x0C; ui_group.cpp passes -1)	// NAME 5 thunk probable [arg 1]; was Unknown_65FFA0
 	void Unknown_65FFC0(int arg, GadgetClass *gadget);					// 0x65FFC0 (+0x0C: the gadget's, or this one's, plus arg)  // NAME 1 [arg, gadget]: neutral
 	void Set_First_Sort_Group(bool on);									// 0x65FFF0 (FAIL_IF 'InList', 'LastSortGroup')  // NAME 2: the FAIL_IFs; NAME 1 [on]: neutral

@@ -81,7 +81,7 @@ class TargetSelectClass;			// NAME 2: the asserts' 'targeting' (mainview.cpp, ui
 class PlayerAuxDataClass;
 class SClientUnknown12C4Class;	// NAME 1: neutral (D10): the elements of SpaceClientClass +0x12C4
 class DecalLibraryClass;	// NAME 1: neutral (D10): 0xB8 bytes, destructor 0x618A50; decal.cpp's 0x75BE00 loads the decal INIs into it
-class EnvMapManagerClass;	// NAME 2 d24: by convention (D24) from the client's env_map_manager.cpp: 0x24 bytes, an INIClass at +0x14; env_map_manager.cpp's 0x760360 loads 'envmaps.ini' into it
+class EnvironmentMapManagerClass;	// NAME 5 thunk confirmed; was EnvMapManagerClass
 class SClientUnknown12BCClass;	// NAME 1: neutral (D10): what SpaceClientClass +0x12BC points to (a virtual destructor)
 
 class SectorSoundClass;		// audio\sectorsound.h: what SpaceClientClass +0x1330 points to (0x58 bytes, destructor 0x43C560)
@@ -225,7 +225,7 @@ public:
 	SList<InterfaceMemberClass> InterfaceObjects;		// +0x08 (the destructor's G_ASSERT '!InterfaceObjects.Head()')  // NAME 2 builder: the assert's
 };
 
-class GadgetListManagerClass;
+class GadgetListManager;
 class ToolTipClass;
 class CameraEffectsClass;
 
@@ -265,7 +265,7 @@ public:
 	RefCountPtr<CameraClass> Unknown20;					// +0x20 (slot +0x54; 0x65A820 assigns it through RefCountPtr, 0x65A760 releases it as a member: a RefCountPtr, as 0x514E70's Peek shows)
 	SimpleSceneClass *Unknown24;						// +0x24 (slots +0x3C, +0x48; checked with +0x28)
 	CameraClass *Unknown28;								// +0x28 (slot +0x4C)
-	GadgetListManagerClass *Unknown2C;					// +0x2C (Init 0x65A820 makes it, 0x4C bytes; the destructor deletes it)
+	GadgetListManager *Unknown2C;					// +0x2C (Init 0x65A820 makes it, 0x4C bytes; the destructor deletes it)  // NAME 1 neutral
 	ToolTipClass *ToolTip;					// +0x30 (Init makes it, 0x70 bytes; Shutdown deletes it)	// NAME 3 agree qwen+sonnet; was Unknown30
 	DialogBoxInterface *Unknown34;						// +0x34 (uiview.cpp's constructors 0x65A6C0 / 0x65B810 set it; cpacket.cpp's GROUP 30 and DIALOG 98 call it)  // NAME 2 builder [Unknown34 1]
 	Vector2 ViewPlaneMin;									// +0x38 the view plane's min (0x65B570: the camera's, scaled by its z)	// NAME 3 agree qwen+sonnet; was Unknown38

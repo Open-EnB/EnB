@@ -25,7 +25,7 @@
 #include "..\shared\g_assert.h"
 #include "..\packets\pkstarbase_avatar_change.h"
 #include "..\packets\pkaction.h"	// ActionPacketClass (0x63DFE0)
-#include "env_map_manager.h"	// EnvMapManagerClass (0x6366A0)
+#include "env_map_manager.h"	// EnvironmentMapManagerClass (0x6366A0)
 #include "ui_talkt.h"	// UITalkTreeClass, the view's +0x190 (0x6390A0)
 #include "camera.h"	// CameraClass, the view's +0x6C (0x63F490)
 #include "..\..\ww3d2\ww3d.h"
@@ -936,7 +936,7 @@ void StarbaseInterface::Activate()
 	MeshInterfaceClass::Activate();
 	Unknown1F8->Change_View(Get_View(), false);
 	int column = Get_Info()->Style;
-	EnvMapManagerClass *env = Client->As_Space_Client()->EnvironmentMapManager; env->Unknown_760770(100000, true);	// NAME 1 neutral: restates EnvMapManagerClass
+	EnvironmentMapManagerClass *env = Client->As_Space_Client()->EnvironmentMapManager; env->Unknown_760770(100000, true);	// NAME 1 neutral: restates EnvironmentMapManagerClass
 	UnknownB0->Unknown_69DBA0(1, Create_Get(InterfaceMesh->Get_Object()));
 	Unknown21C = false;
 	Unknown1B3 = false;
@@ -3674,7 +3674,7 @@ void StarbaseInterface::Unknown_6415B0()
 
 // The file's later functions, at their asserts' lines (FAIL_IF '!savatar' l.3995)
 
-static inline EnvMapManagerClass *Unknown_Env_Maps(ClientClass *client) { return(client->As_Space_Client()->Peek_Environment_Map_Manager()); }	// device (D302): inline-helper, holds 0x642740 (N21 2026-12-05: in place 0 -> 86; the EnvironmentMapManager member read, with or without the view's Get_Info: lost)	// (0x642740 reads the avatar's environment maps through this layer around As_Space_Client and SpaceClientClass::Peek_Environment_Map_Manager: read in place, the virtual call outside the layer, its arguments' registers and later temporaries are one step off the client's)  // NAME 1 neutral [client 2 builder]: neutral (D10)
+static inline EnvironmentMapManagerClass *Unknown_Env_Maps(ClientClass *client) { return(client->As_Space_Client()->Peek_Environment_Map_Manager()); }	// device (D302): inline-helper, holds 0x642740 (N21 2026-12-05: in place 0 -> 86; the EnvironmentMapManager member read, with or without the view's Get_Info: lost)	// (0x642740 reads the avatar's environment maps through this layer around As_Space_Client and SpaceClientClass::Peek_Environment_Map_Manager: read in place, the virtual call outside the layer, its arguments' registers and later temporaries are one step off the client's)  // NAME 1 neutral [client 2 builder]: neutral (D10)
 
 
 static inline UIStarbaseUnknownD4Map::const_iterator Find_Entry(UIStarbaseUnknownD4Map &map, unsigned int id) { return map.find(id); }	// device (D302): inline-helper, holds 0x6439B0 (N21 2026-12-05: the find in place 0x63E770 8 -> 20 and the const_iterator conversion 0x6439B0 lost; with found->second the same)	// a layer (N2, run 2026-12-02): the find 0x643E60 and a const_iterator conversion 0x6439B0 out of line, as the client calls them in 0x63E770 (residue 20 -> 8, 0x6439B0 credited); a lever, not the client's source: there the conversion is end()'s, here find's (notes before 0x63E770)  // NAME 2 builder [map 2, id 2]

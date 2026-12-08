@@ -229,7 +229,7 @@ void BridgeInterface::Set_Avatar(AvatarDescriptionClass *desc)
 		pilot.Personality = pilot.Gender ? 9 : 8;
 		Avatar = Create_NEW(new AvatarClass(&pilot, false, false, NULL));
 		Avatar->Ensure_Loaded();
-		EnvMapManagerClass *env_maps = Peek_Client()->As_Space_Client()->EnvironmentMapManager;	// NAME 2 builder: holds Peek_Client()->As_Space_Client()->EnvironmentMapManager
+		EnvironmentMapManagerClass *env_maps = Peek_Client()->As_Space_Client()->EnvironmentMapManager;	// NAME 2 builder: holds Peek_Client()->As_Space_Client()->EnvironmentMapManager
 		Avatar->Apply_Appearance_Colors(env_maps);
 		Avatar->Set_Update_Mode(1);
 		Avatar->Unknown215 = true;

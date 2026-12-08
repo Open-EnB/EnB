@@ -113,7 +113,7 @@
 
 
 // charview.h's CharacterViewClass (the view's slot +0x28), avatar.h's AvatarClass (the five avatars)
-// and env_map_manager.h's EnvMapManagerClass (the view's +0x3A4)
+// and env_map_manager.h's EnvironmentMapManagerClass (the view's +0x3A4)
 #include "charview.h"
 #include "env_map_manager.h"
 
@@ -1081,8 +1081,8 @@ void AvatarSelectionInterface::Update_Character_Info()
 
 
 
-	std::list<LoginGalaxyClass> galaxies = LoginTask->Galaxies;
-	std::list<LoginGalaxyClass>::const_iterator it;	// NAME 2 builder (N14 2026-12-05: the walk's const_iterator declared here stands for the dead size() read that held 0x560160 0x5601B0, D302; code identical)
+	std::list<GalaxyInfoClass> galaxies = LoginTask->Galaxies;	// NAME 2 builder
+	std::list<GalaxyInfoClass>::const_iterator it;	// NAME 2 builder (N14 2026-12-05: the walk's const_iterator declared here stands for the dead size() read that held 0x560160 0x5601B0, D302; code identical)
 				// (the FAIL_IF's ~list inlines erase(first, last) and calls it++ 0x5601B0 / erase(it) 0x560160 out of line, as the client; the race / profession through Get_Desc() are the other read's, code-identical, AV)
 	textptr = TheFontManager->Get_Style("fe12_Server_Title", CharacterView->Peek_Model());
 	FAIL_IF(!textptr) return;

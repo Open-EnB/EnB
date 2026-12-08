@@ -208,7 +208,7 @@ typedef SignalBaseClass::CallbackClass LoginCallbackBaseClass;	// NAME 1 [LoginC
 
 
 
-#include "env_map_manager.h"	// EnvMapManagerClass (0x760770)
+#include "env_map_manager.h"	// EnvironmentMapManagerClass (0x760770)
 #include "ui_registration.h"	// Unknown_5FAE70 (0x5FAE70)
 
 

@@ -60,7 +60,7 @@ public:
 	virtual ~InvItemRenderClass();											// +0x04 0x68D8E0 (deleting 0x68D8B0)
 	virtual void Update_Render(bool force);									// +0x2C 0x68D9E0  // NAME 5: thunk order confirmed, binary.md 5.11
 	virtual void Set_Slot(int slot);										// +0x40 0x68D950  // NAME 5: thunk order confirmed, binary.md 5.11
-	virtual void Set_Count(int count);										// +0x50 0x68D900 (Unknown58's text)	// NAME 5 thunk confirmed; was Unknown_50
+	protected: virtual void Set_Count(int count); public:										// +0x50 0x68D900 (Unknown58's text)	// NAME 5 thunk confirmed [count 1]; was Unknown_50
 
 	bool Unknown_68DA20(bool force);										// 0x68DA20
 

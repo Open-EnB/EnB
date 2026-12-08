@@ -247,7 +247,7 @@ int LinearBuffer::Grow(int len)
 	while (capacity < len) {
 		capacity += GrowBy;
 	}
-	return Reallocate(capacity);
+	return Set_Capacity(capacity);
 }
 
 int LinearBuffer::Get_Size() const
@@ -293,7 +293,7 @@ int LinearBuffer::Unknown_Set_Size(int size)
 
 
 
-int LinearBuffer::Reallocate(int capacity)
+int LinearBuffer::Set_Capacity(int capacity)
 {
 	if (capacity < 0) {
 		G_ASSERT(capacity >= 0);

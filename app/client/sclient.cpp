@@ -73,7 +73,7 @@ void Unknown_74CA90(const char *ini);					// 0x74CA90 (sclient.cpp's attributed 
 
 
 
-#include "env_map_manager.h"						// Unknown67D360Class, EnvMapManagerClass
+#include "env_map_manager.h"						// Unknown67D360Class, EnvironmentMapManagerClass
 
 
 
@@ -360,7 +360,7 @@ SpaceClientClass::SpaceClientClass(ClientTaskClass *task) :
 {
 	PlayerVarAuxData[0] = NULL;
 	Unknown1334 = new DecalLibraryClass;
-	EnvironmentMapManager = new EnvMapManagerClass;
+	EnvironmentMapManager = new EnvironmentMapManagerClass;
 	ProjDecalManager = new ProjDecalManagerClass;
 	WWAudioClass::Get_Instance()->m_Unknown19A5 = true;
 
@@ -3202,7 +3202,7 @@ static inline AvatarClass *Unknown_Player_Avatar(SpaceClientClass *client, unsig
 	std::hash_map<unsigned, AvatarClass *>::const_iterator it = client->Unknown1394.find(id);
 	if (it != client->Unknown1394.end() && (*it).second) {
 		AvatarClass *object = (*it).second->Ensure_Loaded_Add_Ref();	// NAME 1 neutral
-		EnvMapManagerClass *env = client->EnvironmentMapManager; object->Apply_Appearance_Colors(env);	// NAME 1 neutral
+		EnvironmentMapManagerClass *env = client->EnvironmentMapManager; object->Apply_Appearance_Colors(env);	// NAME 1 neutral
 		return(object); }
 	return(NULL); }
 

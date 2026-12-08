@@ -25,7 +25,7 @@
 #include "..\shared\g_assert.h"
 #include "..\packets\pkstarbase_avatar_change.h"
 #include "..\packets\pkaction.h"	// ActionPacketClass (0x63DFE0)
-#include "env_map_manager.h"	// EnvMapManagerClass (0x6366A0)
+#include "env_map_manager.h"	// EnvironmentMapManagerClass (0x6366A0)
 #include "ui_talkt.h"	// UITalkTreeClass, the view's +0x190 (0x6390A0)
 #include "camera.h"	// CameraClass, the view's +0x6C (0x63F490)
 #include "..\..\ww3d2\ww3d.h"

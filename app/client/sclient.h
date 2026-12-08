@@ -156,7 +156,7 @@ public:
 	int Unknown126C;									// +0x126C (-1)
 	InputDispatcherClass *Unknown1270;					// +0x1270 Init: the input dispatcher (inpdsp.cpp)
 	LoginUnknown18Class *Mouse;					// +0x1274 Init: the software mouse (0x514FE0)
-	GadgetListManagerClass *GadgetList;					// +0x1278 (0x742530: the current view's +0x2C; GadgetClass::Process_Input gets it)  // NAME 2 builder: the current view's gadget list manager (gadget_list_manager.cpp's class); was Unknown1278
+	GadgetListManager *GadgetList;					// +0x1278 (0x742530: the current view's +0x2C; GadgetClass::Process_Input gets it)  // NAME 2 builder: the current view's gadget list manager (gadget_list_manager.cpp's class); was Unknown1278
 	RefCountPtr<ChatPanelInterface> ChatPanel;			// +0x127C Init (the reference count at +0x3C)  // NAME 2 d24: its file's
 	LineDisplayInterface *LineDisplay;					// +0x1280 Init  // NAME 2 d24: its file's
 	PDAInterface *PDAWindow;					// +0x1284 Init  // NAME 2: what it is (the class took the name PDAInterface: thunk order)
@@ -183,8 +183,8 @@ public:
 	int Unknown1328;									// +0x1328 (the constructor leaves it)
 	MusicManagerClass *MusicManager;					// +0x132C Init  // NAME 2 d24: its file's
 	SectorSoundClass *SectorSound;						// +0x1330: the sector's ambient sounds (0x750A70 makes it for SERVER_PARAMETERS' sector; Shutdown deletes it)  // NAME 2: what it holds
-	DecalLibraryClass *Unknown1334;	EnvMapManagerClass *Peek_Environment_Map_Manager() { return(EnvironmentMapManager); }	// +0x1334; the getter reads +0x1338 below (ui_avatar_cust.cpp's 0x54E690 / 0x54E7F0)  // NAME 1 [Peek_Environment_Map_Manager]: neutral (D10)
-	EnvMapManagerClass *EnvironmentMapManager;	// +0x1338  // NAME 2 builder: option.cpp's and scriptedmovie.cpp's asserts 'sclient->EnvironmentMapManager'
+	DecalLibraryClass *Unknown1334;	EnvironmentMapManagerClass *Peek_Environment_Map_Manager() { return(EnvironmentMapManager); }	// +0x1334; the getter reads +0x1338 below (ui_avatar_cust.cpp's 0x54E690 / 0x54E7F0)  // NAME 1 neutral [Peek_Environment_Map_Manager 1]: neutral (D10)
+	EnvironmentMapManagerClass *EnvironmentMapManager;	// +0x1338  // NAME 2 builder: option.cpp's and scriptedmovie.cpp's asserts 'sclient->EnvironmentMapManager'
 	ProjDecalManagerClass *ProjDecalManager;			// +0x133C  // NAME 2 d24: its file's
 	VectorClass<Vector3> Unknown1340;					// +0x1340 vtable 0xAE9B0C
 	UIViewClass *CurrentView;								// +0x1350 (0x7429B0's FAIL_IF '!CurrentView')

@@ -64,7 +64,7 @@ void PxProcessList::Remove(PxProcessNode *node)
 }
 
 // 0x455C80
-void PxProcessList::Clear()
+void PxProcessList::Remove_All()
 {
 	while (Root.Next != &Root) {
 		Root.Next->Remove();

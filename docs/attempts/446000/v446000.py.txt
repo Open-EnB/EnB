@@ -1,0 +1,52 @@
+HYPOTHESIS = "0x446000: workflow.md line 1326 (Set() by-value parameter loads before plain float, direct field assign after): replace ALL direct avoid.Y/Z field assignments (decl, hit, tail) with avoid.Set(...), and test Normalize/scale under /YX"
+FILE = 'app/shared/unknown_445740.cpp'
+SYMBOL = 'SteeringClass::Avoid_Obstacles'
+ADDRESS = 0x446000
+
+DECL = """\tVector3 avoid;
+\tavoid.X = lookahead + lookahead;
+\tavoid.Y = 0.0f;
+\tavoid.Z = 0.0f;"""
+
+HIT = """\t\t\t\t\t\tavoid.X = local.X - radius;
+\t\t\t\t\t\tavoid.Y = local.Y;
+\t\t\t\t\t\tavoid.Z = local.Z;"""
+
+TAIL_FALLBACK = """\t\tavoid.X = 0.0f;
+\t\tavoid.Y = 1.0f;
+\t\tavoid.Z = 0.0f;"""
+
+DECL_SET = """\tVector3 avoid;
+\tavoid.Set(lookahead + lookahead, 0.0f, 0.0f);
+
+"""
+
+DECL_CTOR = """\tVector3 avoid(lookahead + lookahead, 0.0f, 0.0f);
+
+
+"""
+
+HIT_SET = """\t\t\t\t\t\tavoid.Set(local.X - radius, local.Y, local.Z);
+
+"""
+
+TAIL_SET = """\t\tavoid.Set(0.0f, 1.0f, 0.0f);
+
+"""
+
+FORMS = {
+    'all_set': [(DECL, DECL_SET), (HIT, HIT_SET), (TAIL_FALLBACK, TAIL_SET)],
+    'ctor_hit_tail_set': [(DECL, DECL_CTOR), (HIT, HIT_SET), (TAIL_FALLBACK, TAIL_SET)],
+    'all_set_free_norm': [
+        (DECL, DECL_SET),
+        (HIT, HIT_SET),
+        (TAIL_FALLBACK, TAIL_SET),
+        ('\t\tavoid.Normalize();\n', '\t\tavoid = Normalize(avoid);\n'),
+    ],
+    'all_set_mul_assign': [
+        (DECL, DECL_SET),
+        (HIT, HIT_SET),
+        (TAIL_FALLBACK, TAIL_SET),
+        ('\tavoid *= -MaxSpeed;\n', '\tavoid = avoid * -MaxSpeed;\n'),
+    ],
+}

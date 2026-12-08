@@ -1,0 +1,58 @@
+HYPOTHESIS = "0x4479F0 under /YX + workflow.md line 856 (member-by-member vs struct copy) + X1 scheduler piece"
+FILE = 'app/shared/unknown_445740.cpp'
+SYMBOL = ''
+ADDRESS = 0x4479F0
+
+OLD = """Vector3 SteeringClass::Pursue(const SteeringVehicleStruct &vehicle, const SteeringTargetStruct &target, PxWrapper *proxim)
+{
+\tVector3 result;
+\tresult = Pursue(vehicle, target);
+\treturn result;
+}"""
+
+def body(b):
+    return [(OLD, """Vector3 SteeringClass::Pursue(const SteeringVehicleStruct &vehicle, const SteeringTargetStruct &target, PxWrapper *proxim)
+{
+""" + b + """}""")]
+
+FORMS = {
+    'pf02_init': body("""\tVector3 result = Pursue(vehicle, target);
+\treturn result;
+
+"""),
+    'pf02_ret_ctor': body("""\tVector3 result = Pursue(vehicle, target);
+\treturn Vector3(result);
+
+"""),
+    'init_zero_assign': body("""\tVector3 result(0.0f, 0.0f, 0.0f);
+\tresult = Pursue(vehicle, target);
+\treturn result;
+"""),
+    'exp_desired_members': body("""\tVector3 predicted = Predict(vehicle, target);
+\tVector3 desired;
+\tdesired.X = predicted.X - vehicle.Position.X;
+\tdesired.Y = predicted.Y - vehicle.Position.Y;
+\tdesired.Z = predicted.Z - vehicle.Position.Z;
+\tdesired.Normalize();
+\tdesired *= MaxSpeed;
+\tVector3 result = desired - vehicle.Velocity;
+\treturn result;
+"""),
+    'exp_scaled_members': body("""\tVector3 desired = Predict(vehicle, target) - vehicle.Position;
+\tdesired.Normalize();
+\tVector3 scaled;
+\tscaled.X = desired.X * MaxSpeed;
+\tscaled.Y = desired.Y * MaxSpeed;
+\tscaled.Z = desired.Z * MaxSpeed;
+\tVector3 result = scaled - vehicle.Velocity;
+\treturn result;
+"""),
+    'exp_desired_set': body("""\tVector3 predicted = Predict(vehicle, target);
+\tVector3 desired;
+\tdesired.Set(predicted.X - vehicle.Position.X, predicted.Y - vehicle.Position.Y, predicted.Z - vehicle.Position.Z);
+\tdesired.Normalize();
+\tdesired *= MaxSpeed;
+\tVector3 result = desired - vehicle.Velocity;
+\treturn result;
+"""),
+}

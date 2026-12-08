@@ -93,7 +93,7 @@ public:
 	virtual void Remove_Control_Keys(ControlKeysManager *manager);	// 0x598720 (FAIL_IF '!manager')	// NAME 5 thunk confirmed [manager 2]; was Set_Control_Keys: override of the NAME 5 virtual
 	virtual void Change_View(UIViewClass *view, bool arg);	// 0x595480 (0x50C690: the view, 0)  // NAME 5 thunk confirmed [view 1, arg 2]; was Unknown_7C: 8 of 9 hierarchy slots land, chance 3.6e-15 (FS 2026-12-04)
 	void Unknown_5954C0();								// 0x5954C0 (the destructor expands it: the NAMEnn_TSI03A styles hidden)
-	std::vector<GroupMemberInfoClass *>::iterator Get_Member(const std::string &name);	// 0x596090 (the asserts' 'Get_Member(name) != Members.end()')  // NAME 2 builder [name 2]: the asserts'
+	private: std::vector<GroupMemberInfoClass *>::iterator Get_Member(const std::string &name); public:	// 0x596090 (the asserts' 'Get_Member(name) != Members.end()')  // NAME 2 builder [name 2]: the asserts'
 	void Unknown_5966A0();								// 0x5966A0: 0x595530 when a member's presence changed, then every member's timers
 	void Process_Symbol_Chat();								// 0x596DB0: a picked symbol sent as a group chat line	// NAME 5 thunk probable; was Unknown_596DB0
 	void Unknown_595530();								// 0x595530

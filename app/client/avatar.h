@@ -14,7 +14,7 @@
 class HAnimClass;
 class HMorphAnimClass;
 class AudibleSoundClass;
-class EnvMapManagerClass;
+class EnvironmentMapManagerClass;
 class NLPClass;
 class MeshClass;
 
@@ -97,7 +97,7 @@ enum
 class AvatarClass : public CompositeRenderObjClass  // NAME 5: thunk order A, binary.md 5.11
 {
 public:
-	AvatarClass(AvatarDescriptionClass *desc, bool a, bool b, EnvMapManagerClass *env_maps);	// 0x77B870 (0x384 bytes)
+	AvatarClass(AvatarDescriptionClass *desc, bool a, bool b, EnvironmentMapManagerClass *env_maps);	// 0x77B870 (0x384 bytes)  // NAME 2 builder [desc 2, a 1, b 1, env_maps 2]
 	virtual ~AvatarClass();				// 0x77C080
 	virtual RenderObjClass *Clone() const;				// 0x77C870
 	virtual void Set_Transform(const Matrix3D &m);		// 0x77D1E0 (the body too; +0x330 keeps it unless +0x36C)
@@ -216,7 +216,7 @@ public:
 	void Load_Unique_Weapon(int num);					// 0x77FDA0 (Weapon_Unique_Num set and its weapon made onto the leg / arm bone, with a body; unreferenced: 0x77DA20 inlines it)  // NAME 2 builder [num 2]; was Unknown_77FDA0
 	void Load_Hip_Weapon(int num);						// 0x77FE20 (Weapon_Hip_Num's, WEAPHIP; unreferenced: 0x77DA20 inlines it)  // NAME 2 builder [num 2]; was Unknown_77FE20
 	void Load_Back_Weapon(int num);						// 0x77FE70 (Weapon_Back_Num's, WEAPBAK; unreferenced: 0x77DA20 inlines it)  // NAME 2 builder [num 2]; was Unknown_77FE70
-	void Apply_Appearance_Colors(EnvMapManagerClass *env_maps);	// 0x780810 (the constructor; ui_avatar_cust / SpaceClientClass): the shirt and pants colorization regions and the skin colour onto the body and head (shiputils.cpp 0x80FCE0)  // NAME 2 builder [env_maps 2]; was Unknown_780810
+	void Apply_Appearance_Colors(EnvironmentMapManagerClass *env_maps);	// 0x780810 (the constructor; ui_avatar_cust / SpaceClientClass): the shirt and pants colorization regions and the skin colour onto the body and head (shiputils.cpp 0x80FCE0)  // NAME 2 builder [env_maps 2]; was Unknown_780810
 	void Set_Eye_Color(const Vector3 &color);			// 0x7804A0 (Eye_Color onto LEYE010..4 / REYE010..4)	// NAME 5 thunk probable [color 1]; was Unknown_7804A0
 	void Set_Body_Morph(const float *weights);			// 0x77E830 (the body morph weights, normalised; ui_avatr.cpp's 0x558060)  // NAME 2 builder [weights 5 assert]; was Unknown_77E830
 	void Set_Head_Morph(const float *weights);			// 0x77E900 (the head morph weights, normalised; ui_avatr.cpp's 0x558060)  // NAME 5 thunk probable [weights 5 assert]; was Unknown_77E900

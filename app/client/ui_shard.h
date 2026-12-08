@@ -56,7 +56,7 @@ public:
 	bool NarratorOutroRunning;									// +0xD3 (the narrator's last animation runs)	// NAME 3 agree qwen+sonnet; was UnknownD3
 	bool UnknownD4;									// +0xD4
 	bool UnknownD5;									// +0xD5
-	std::vector<LoginGalaxyClass> SortedGalaxies;	// +0xD8 (0x60 bytes each)  // NAME 2 builder: the FAIL_IF's
+	std::vector<GalaxyInfoClass> SortedGalaxies;	// +0xD8 (0x60 bytes each)  // NAME 2 builder: the FAIL_IF's
 	bool UnknownE8;									// +0xE8 (the creation sent: waiting for the answer)
 };
 

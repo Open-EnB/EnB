@@ -54,7 +54,7 @@ inline void CharacterViewClass::Unknown_Inline_Platform()
 
 // 0xBFAE52 is WW3D::OverbrightModifyOnLoad (MeshModelClass::post_process 0x9BCC40 reads it): FE_ROOM loads overbright
 
-#include "env_map_manager.h"	// EnvMapManagerClass (+0x3A4; its implicit destructor out of line here, 0x679820) and Unknown67D360Class (0x67D360)
+#include "env_map_manager.h"	// EnvironmentMapManagerClass (+0x3A4; its implicit destructor out of line here, 0x679820) and Unknown67D360Class (0x67D360)
 
 
 
@@ -243,7 +243,7 @@ void CharacterViewClass::Init()
 		MusicSound->Set_Loop_Count(0);
 	}
 
-	EnvironmentMapManager = new EnvMapManagerClass;
+	EnvironmentMapManager = new EnvironmentMapManagerClass;
 	EnvironmentMapManager->Load("envmaps.ini");
 	EnvironmentMapManager->Unknown_760770(100000, true);
 	Unknown_67BF20();

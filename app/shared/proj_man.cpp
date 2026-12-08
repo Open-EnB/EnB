@@ -353,7 +353,7 @@ void ProjectionManagerClass::Remove_Dynamic_Texture_Projector(TexProjectClass * 
 	DynamicProjectorCullingSystem->Remove_Object(projector);
 }
 
-void ProjectionManagerClass::Remove_Projector(TexProjectClass * projector)
+void ProjectionManagerClass::Remove_Texture_Projector(TexProjectClass * projector)
 {
 	G_ASSERT(projector);
 

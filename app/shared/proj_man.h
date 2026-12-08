@@ -148,7 +148,7 @@ public:
 	void							Remove_Static_Texture_Projector(TexProjectClass * projector);	// 0x492780  // NAME 3 agree qwen+sonnet: Renegade's
 	void							Add_Dynamic_Texture_Projector(TexProjectClass * newprojector);	// 0x492840  // NAME 3 agree qwen+sonnet: Renegade's
 	void							Remove_Dynamic_Texture_Projector(TexProjectClass * projector);	// 0x492900  // NAME 3 agree qwen+sonnet: Renegade's
-	void							Remove_Projector(TexProjectClass * projector);			// 0x4929C0  // NAME 3 agree qwen+sonnet; was Remove_Texture_Projector: Renegade's
+	void							Remove_Texture_Projector(TexProjectClass * projector);			// 0x4929C0  // NAME 5 thunk confirmed [projector 1 neutral]; was Remove_Projector
 	void							Remove_All_Texture_Projectors(void);			// 0x492AD0  // NAME 2: what it does
 	bool							Contains(TexProjectClass * projector);			// 0x492C00  // NAME 2: Renegade's
 	TexProjListIterator			Get_Static_Projector_Iterator(void) { return TexProjListIterator(&StaticProjectorList); }	// NAME 2 builder: Renegade's PhysicsSceneClass iterators (pscene.cpp), inline: ENBSceneClass::Apply_Projectors 0x75F8B0 inlines them

@@ -82,7 +82,7 @@ float Unknown_77B7D0(float t)	// NAME 3 agree qwen+sonnet [t, Unknown_77B7D0 1 n
 
 // 0x77B870
 // (every member in the init list, in declaration order: the client stores them all before the vtable)
-AvatarClass::AvatarClass(AvatarDescriptionClass *desc, bool a, bool b, EnvMapManagerClass *env_maps)
+AvatarClass::AvatarClass(AvatarDescriptionClass *desc, bool a, bool b, EnvironmentMapManagerClass *env_maps)
 	: CompositeRenderObjClass(),
 	  Unknown0E4(0),
 	  PlayerNLP(NULL),
@@ -1194,7 +1194,7 @@ void AvatarClass::Set_Part_Metal(int index, int metal)
 // a half's metal and its colour, white when the metal is an environment map (>= 0); then shiputils.cpp's 0x80FCE0 on
 // the body and the head with the skin colour
 // The region constructs its halves: copy ctor 0x780AC0 at Shirt, inline at Pants; vector insert uses assignment 0x62A5D0.
-void AvatarClass::Apply_Appearance_Colors(EnvMapManagerClass *env_maps)
+void AvatarClass::Apply_Appearance_Colors(EnvironmentMapManagerClass *env_maps)
 {
 	if (env_maps) {
 		std::vector<ColorizationRegionStruct> regions;

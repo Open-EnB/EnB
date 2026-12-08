@@ -2,7 +2,7 @@
 #include "pkglobalavatarlist.h"
 #include <stdio.h>
 #include "..\shared\auth_product.h"
-GlobalAvatarListPacketClass::GlobalAvatarListPacketClass(CharacterInfoClass *characters, AvatarDescriptionClass *avatars, const std::list<LoginGalaxyClass> *galaxies)	// NAME 2 builder
+GlobalAvatarListPacketClass::GlobalAvatarListPacketClass(CharacterInfoClass *characters, AvatarDescriptionClass *avatars, const std::list<GalaxyInfoClass> *galaxies)	// NAME 2 builder
 {
 	if (characters == NULL) {
 		characters = new CharacterInfoClass[5];
@@ -27,7 +27,7 @@ GlobalAvatarListPacketClass::GlobalAvatarListPacketClass(PacketClass *raw)
 	}
 	int count = 0;
 	raw->Get_Data(&count);
-	LoginGalaxyClass galaxy;
+	GalaxyInfoClass galaxy;	// NAME 1 neutral
 	for (int j = 0; j < count; j++) {
 		raw->Get_Data(&galaxy);
 		Galaxies.push_back(galaxy);
@@ -49,7 +49,7 @@ PacketClass *GlobalAvatarListPacketClass::Encode()
 	}
 	int count = Galaxies.size();
 	raw->Add_Data(count);
-	for (std::list<LoginGalaxyClass>::iterator it = Galaxies.begin(); it != Galaxies.end(); it++) {
+	for (std::list<GalaxyInfoClass>::iterator it = Galaxies.begin(); it != Galaxies.end(); it++) {	// NAME 1 neutral
 		raw->Add_Data(*it);
 	}
 	return(raw);
@@ -63,7 +63,7 @@ int GlobalAvatarListPacketClass::Get_Data_Size()
 		size += ((Unknown_PacketDataClass &)Avatars[i]).Get_Encoded_Size();
 	}
 	size += sizeof(int);
-	for (std::list<LoginGalaxyClass>::iterator it = Galaxies.begin(); it != Galaxies.end(); it++) {
+	for (std::list<GalaxyInfoClass>::iterator it = Galaxies.begin(); it != Galaxies.end(); it++) {	// NAME 1 neutral
 		size += ((Unknown_PacketDataClass &)*it).Get_Encoded_Size();
 	}
 	return(size);
@@ -82,6 +82,6 @@ int GlobalAvatarListPacketClass::Get_Debug_String(char *buffer, int)  // NAME 5 
 **	  112, written by hand (builder P9, 2026-10-27): the five character slots and five avatar descriptions
 **	  (new[]'d arrays, deleted by the declared destructor) and the galaxies, a count then each one raw.
 **	  The object also holds the two arrays' vector deleting destructors (0x862C90, 0x862D10) and
-**	  LoginGalaxyClass's implicit copy (0x863360). Process_Packet is tsk_login.cpp's (0x76B520).
+**	  GalaxyInfoClass's implicit copy (0x863360). Process_Packet is tsk_login.cpp's (0x76B520).
 **	* The file name is provisional (no assert names it).
 */

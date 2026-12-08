@@ -312,7 +312,6 @@ Vector3 SteeringClass::Follow(const SteeringVehicleStruct &vehicle, const Steeri
 	return result;
 }
 
-// NOT EXACT: register (explain.py; 13 rows): ours keeps result.Z in edx for the second return, so its two return blocks stay apart where the client reloads it and shares one (forms in attempts.csv)
 // 0x447480 DEAD in retail: nothing that runs in client.exe calls or references it (callcount run 2026-12-05); retail's /incremental link kept it, our client's link drops it.
 Vector3 SteeringClass::Seek(const SteeringVehicleStruct &vehicle, const Vector3 &target, PxWrapper *proxim)
 {
@@ -345,12 +344,11 @@ Vector3 SteeringClass::Evade(const SteeringVehicleStruct &vehicle, const Steerin
 	return result;
 }
 
-// NOT EXACT: shape (explain.py): the client copies the result twice (a second local) and orders the length sums otherwise
+// NOT EXACT: shape (explain.py; 9 rows): Normalize matches (0/36); the client copies the inlined result once more in the tail (X on FPU, Y through a slot, Z copied twice through its slot)
 // 0x4479F0 DEAD in retail: nothing that runs in client.exe calls or references it (callcount run 2026-12-05); retail's /incremental link kept it, our client's link drops it.
 Vector3 SteeringClass::Pursue(const SteeringVehicleStruct &vehicle, const SteeringTargetStruct &target, PxWrapper *proxim)
 {
-	Vector3 result;
-	result = Pursue(vehicle, target);
+	Vector3 result = Pursue(vehicle, target);	// NAME 2 builder: what it holds
 	return result;
 }
 

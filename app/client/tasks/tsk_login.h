@@ -20,7 +20,7 @@
 #include "..\..\kernel\kernel.h"
 #include "tsk_game.h"
 #include "..\..\shared\unknown_login_data.h"		// CharacterInfoClass, the data interfaces
-#include "..\..\common\unknown_galaxy.h"			// LoginGalaxyClass
+#include "..\..\common\unknown_galaxy.h"			// GalaxyInfoClass
 #include "..\..\shared\avatar_desc.h"				// AvatarDescClass
 #include "..\..\shared\shipcust_desc.h"				// ShipCustomizationDesc
 #include "..\avatar_file.h"						// CharacterCreatorClass, LoginNameDataClass
@@ -131,7 +131,7 @@ public:
 	void Save_Login_Name();								// 0x76AD30: login.ini's LOGIN_DATA Name  // NAME 3 agree qwen+sonnet: what it does
 	void Load_Login();									// 0x76ADD0: login.ini, -LOGIN, -PASSWORD  // NAME 3 agree qwen+sonnet: what it does
 	void Unknown_768CB0(CharacterInfoClass *characters, AvatarDescriptionClass *unknown);	// 0x768CB0: the avatar list's five characters (0x90 bytes each) and five 0x10C entries	// NAME 1 neutral [characters 2, unknown 1]
-	void Set_Galaxies(const std::list<LoginGalaxyClass> &galaxies);	// 0x769110 (inlined in the avatar list's handler)  // NAME 3 agree qwen+sonnet: what it does
+	void Set_Galaxies(const std::list<GalaxyInfoClass> &galaxies);	// 0x769110 (inlined in the avatar list's handler)  // NAME 3 agree qwen+sonnet [galaxies 2 builder]: what it does
 	void Handle_Global_Error(GlobalErrorPacketClass *packet);	// 0x76B000 (GlobalErrorPacketClass's handler)  // NAME 3 agree qwen+sonnet: what it does
 	void Handle_Global_Login(GlobalLoginPacketClass *packet);	// 0x76B170 (inlined in the packet's Process_Packet: 'GlobalLoginPacketClass recv')  // NAME 3 agree qwen+sonnet: what it does
 	void Send_Referrer(const char *name);				// 0x76B330: opcode 119 (called by 0x55D060: 'Sorry, you cannot refer yourself.')  // NAME 3 agree qwen+sonnet: what it does
@@ -154,7 +154,7 @@ public:
 	CharacterInfoClass Characters[5];					// +0x80 NAME 1: the character list's slots (Selected indexes them)	// NAME 2 builder
 	AvatarDescriptionClass AvatarDescs[5];				// +0x350	// NAME 3 agree qwen+sonnet; was Unknown0350
 	ShipCustomizationDesc ShipDescs[5];				// +0x88C	// NAME 3 agree qwen+sonnet; was Unknown088C
-	std::list<LoginGalaxyClass> Galaxies;				// +0xF6C (the FAIL_IF 'Galaxies.empty()')	// NAME 3 agree qwen+sonnet
+	std::list<GalaxyInfoClass> Galaxies;				// +0xF6C (the FAIL_IF 'Galaxies.empty()')	// NAME 3 agree qwen+sonnet
 	unsigned long Galaxy_Address;						// +0xF78 NAME 1: the selected character's galaxy's (0x769400)
 	char EATicket[0x101];								// +0xF7C (the assert 'sizeof(EATicket) > strlen(response.Get_Ticket()) + 1': 0x101)
 	char Unknown107D[0x1080 - 0x107D];					// +0x107D

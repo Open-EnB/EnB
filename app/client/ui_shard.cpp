@@ -513,14 +513,14 @@ void ShardInterface::Unknown_6176F0()
 
 
 
-	std::list<LoginGalaxyClass> galaxies(LoginTask->Galaxies);
-	for (std::list<LoginGalaxyClass>::iterator it = galaxies.begin(); it != galaxies.end(); it++) {
-		LoginGalaxyClass galaxy = *it;
-		std::vector<LoginGalaxyClass>::iterator at = SortedGalaxies.begin();
+	std::list<GalaxyInfoClass> galaxies(LoginTask->Galaxies);	// NAME 2 builder
+	for (std::list<GalaxyInfoClass>::iterator it = galaxies.begin(); it != galaxies.end(); it++) {	// NAME 1 neutral
+		GalaxyInfoClass galaxy = *it;	// NAME 1 neutral
+		std::vector<GalaxyInfoClass>::iterator at = SortedGalaxies.begin();	// NAME 1 neutral
 		while (at != SortedGalaxies.end() && (unsigned int)at->Unknown54 <= (unsigned int)galaxy.Unknown54) {
 			at++;
 		}
-		LoginGalaxyClass entry(galaxy);
+		GalaxyInfoClass entry(galaxy);	// NAME 1 neutral
 		if (entry.Unknown5C != 0) {
 			SortedGalaxies.insert(at, entry);
 		}
@@ -728,7 +728,7 @@ void ShardInterface::Unknown_617AA0()
 **	Notes
 **
 **	The galaxy select window of character creation (the character view's mode 5, LoginTaskClass step 5), client
-**	0x615A50-0x617AF0 (then the vector<LoginGalaxyClass> members it instantiates, 0x617B20-0x618050). __FILE__
+**	0x615A50-0x617AF0 (then the vector<GalaxyInfoClass> members it instantiates, 0x617B20-0x618050). __FILE__
 **	'e:\build\beta\G\app\Client\ui_shard.cpp' (0xB89390) from the FAIL_IF of 0x617A10 (line 707), inlined in the
 **	Accept of slot +0x68. Functional (D64) for the POC client: written from the saved pseudocode and the
 **	disassembly; the FAIL_IF sits on the client's line 707 through the blank lines above 0x617A10 (D25).

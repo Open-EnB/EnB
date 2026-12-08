@@ -25,7 +25,7 @@
 #include "..\shared\auth_product.h"
 #include "fontmanager.h"
 
-#include "env_map_manager.h"	// EnvMapManagerClass (0x760770)
+#include "env_map_manager.h"	// EnvironmentMapManagerClass (0x760770)
 
 // The control keys event the constructor registers (0x10 bytes) and what InterfaceMemberClass +0x4C is (as ui_avsel.cpp's)
 #include "control_key_list.h"	// ControlKeyListClass: InterfaceMemberClass +0x4C (Add 0x721E60, Remove 0x721EF0), keyed by kernel.h's KernelEventClass

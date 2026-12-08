@@ -144,7 +144,7 @@ class AABoxClass;
 
 
 #include "charview.h"	// CharacterViewClass (the window's +0x8C)
-#include "env_map_manager.h"	// EnvMapManagerClass (the view's +0x3A4: 0x760770)
+#include "env_map_manager.h"	// EnvironmentMapManagerClass (the view's +0x3A4: 0x760770)
 
 
 

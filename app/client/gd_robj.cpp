@@ -213,13 +213,13 @@ void RenderObjGadgetClass::Remove_Layer()
 	}
 }
 
-void RenderObjGadgetClass::Unknown_54(GadgetListManagerClass *manager, InterfaceMemberClass *iface)
+void RenderObjGadgetClass::Unknown_54(GadgetListManager *manager, InterfaceMemberClass *iface)
 {
 	Add_Layer();
 	GadgetClass::Unknown_54(manager, iface);
 }
 
-void RenderObjGadgetClass::Unknown_58(GadgetListManagerClass *manager)
+void RenderObjGadgetClass::Unknown_58(GadgetListManager *manager)
 {
 	Remove_Layer();
 	GadgetClass::Unknown_58(manager);
