@@ -5,7 +5,7 @@
 #include <stdlib.h>
 #include <string.h>
 #include "sclient.h"
-#include "mv3dview.h"
+#include "mv3dsnd.h"
 #include "..\shared\g_assert.h"
 
 

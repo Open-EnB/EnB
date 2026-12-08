@@ -355,7 +355,7 @@ void LineDisplayInterface::Update_Render()
 			if (!text) {
 				return;
 			}
-			if (!((text->Unknown440 == 2 && text->Is_Complete()) || text->Unknown440 == 3 || text->Unknown_6D89C0())) {
+			if (!((text->Get_Effect_Phase() == 2 && text->Is_Complete()) || text->Get_Effect_Phase() == 3 || text->Unknown_6D89C0())) {
 				return;
 			}
 			if (Queue.size() && Current == Queue[0]) {

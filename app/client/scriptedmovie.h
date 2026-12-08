@@ -57,7 +57,7 @@ struct ScriptedMovieCameraStruct  // NAME 2 builder: camera attachment and field
 	float HFov;											// +0x08 (0: the camera's own)  // NAME 2: Set_View_Plane's argument
 	float VFov;											// +0x0C  // NAME 2: Set_View_Plane's argument
 };
-class MeshSoundClass;	// mv3dview.h: meshsnd.cpp's sound on a model's bone (0x50 bytes, constructor 0x7ED1D0)
+class MeshSoundClass;	// meshsnd.h: meshsnd.cpp's sound on a model's bone (0x50 bytes, constructor 0x7ED1D0)
 class ScriptedMovieViewClass : public UIViewClass	// NAME 2: SpaceClientClass's member 'ScriptedMovieView' (G_ASSERT l.4127)
 {
 public:

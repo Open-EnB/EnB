@@ -5,7 +5,7 @@
 #include <stdarg.h>
 #include <string.h>
 #include "sclient.h"
-#include "mv3dview.h"
+#include "meshsnd.h"
 #include "nstrdup.h"
 #include "_mono.h"
 #include "Sound3D.h"

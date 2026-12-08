@@ -10,8 +10,8 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 5 | the client names it (a string, RTTI, an assert, `__FILE__`, the thunk order) | 4001 | 654 |
 | 4 | unused | 0 | 0 |
 | 3 | two models agree, and the name follows the conventions | 6137 | 25 |
-| 2 | one namer's description of what it is or does | 11545 | 3100 |
-| 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 16344 | 4484 |
+| 2 | one namer's description of what it is or does | 11553 | 3100 |
+| 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 16344 | 4480 |
 
 ## For review (score 3 and below)
 
@@ -2734,7 +2734,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_6CE7D0` | `app/client/galaxy_map_robj.cpp:106` | untagged neutral name |
 | 1 | `Unknown_7B3440` | `app/client/galaxy_map_robj.cpp:136` | untagged neutral name |
 | 1 | `Unknown_7B3700` | `app/client/galaxy_map_robj.cpp:193` | untagged neutral name |
-| 1 | `Unknown440` | `app/client/galaxy_map_robj.cpp:197` | untagged neutral name |
 | 1 | `Unknown_7B3CD0` | `app/client/galaxy_map_robj.cpp:296` | untagged neutral name |
 | 1 | `Unknown_7B3F00` | `app/client/galaxy_map_robj.cpp:367` | untagged neutral name |
 | 1 | `points` | `app/client/galaxy_map_robj.h:39` | what it walks |
@@ -4155,6 +4154,20 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_7EDA60` | `app/client/meshsnd.cpp:235` | untagged neutral name |
 | 1 | `Unknown_7EDAD0` | `app/client/meshsnd.cpp:241` | untagged neutral name |
 | 1 | `Unknown_7EDB60` | `app/client/meshsnd.cpp:251` | untagged neutral name |
+| 1 | `bone_name` | `app/client/meshsnd.h:19` | neutral: parameter of MeshSoundClass |
+| 1 | `frame` | `app/client/meshsnd.h:23` | neutral: parameter of Update |
+| 1 | `ms` | `app/client/meshsnd.h:23` | neutral: parameter of Update |
+| 1 | `Unknown_7EDA60` | `app/client/meshsnd.h:24` | neutral: what it is compared with |
+| 1 | `MeshSoundListClass` | `app/client/meshsnd.h:57` | after MeshSoundClass |
+| 1 | `MeshSoundListClass` | `app/client/meshsnd.h:60` | neutral: constructor of MeshSoundListClass |
+| 1 | `MeshSoundListClass` | `app/client/meshsnd.h:61` | neutral: destructor of MeshSoundListClass |
+| 1 | `Unknown_7EDAD0` | `app/client/meshsnd.h:62` | neutral: what 0x7EE690 passes |
+| 1 | `frame` | `app/client/meshsnd.h:62` | neutral: parameter of Unknown_7EDAD0 |
+| 1 | `mesh` | `app/client/meshsnd.h:62` | neutral: parameter of Unknown_7EDAD0 |
+| 1 | `Unknown_7EDB60` | `app/client/meshsnd.h:63` | neutral: neutral (D10) |
+| 1 | `ms` | `app/client/meshsnd.h:64` | neutral: parameter of Update |
+| 1 | `Started` | `app/client/meshsnd.h:67` | what sets it |
+| 1 | `Sounds` | `app/client/meshsnd.h:68` | what it holds |
 | 1 | `Unknown_BE7C70` | `app/client/mousetbl.cpp:25` | neutral (D10) |
 | 1 | `Unknown_BE7CD4` | `app/client/mousetbl.cpp:26` | neutral (D10) |
 | 1 | `Unknown_7228C0` | `app/client/mousetbl.cpp:90` | untagged neutral name |
@@ -4172,6 +4185,14 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_7EDAD0` | `app/client/mv3dsnd.cpp:184` | untagged neutral name |
 | 1 | `Unknown_7EE700` | `app/client/mv3dsnd.cpp:189` | untagged neutral name |
 | 1 | `Unknown_7EDB60` | `app/client/mv3dsnd.cpp:193` | untagged neutral name |
+| 1 | `ini` | `app/client/mv3dsnd.h:16` | neutral: parameter of Movie3DSoundClass |
+| 1 | `section` | `app/client/mv3dsnd.h:16` | neutral: parameter of Movie3DSoundClass |
+| 1 | `Unknown_7EE690` | `app/client/mv3dsnd.h:18` | neutral: what 0x7EF850 passes |
+| 1 | `frame` | `app/client/mv3dsnd.h:18` | neutral: parameter of Unknown_7EE690 |
+| 1 | `mesh` | `app/client/mv3dsnd.h:18` | neutral: parameter of Unknown_7EE690 |
+| 1 | `Unknown_7EE700` | `app/client/mv3dsnd.h:19` | neutral: as above |
+| 1 | `frame` | `app/client/mv3dsnd.h:20` | neutral: parameter of Set_Frame |
+| 1 | `ms` | `app/client/mv3dsnd.h:21` | neutral: parameter of Update_Sounds |
 | 1 | `Delimiters` | `app/client/mv3dview.cpp:26` | strtok's |
 | 1 | `TestSection` | `app/client/mv3dview.cpp:27` | what it holds |
 | 1 | `Movies` | `app/client/mv3dview.cpp:28` | what it holds |
@@ -4193,46 +4214,26 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_7F06C0` | `app/client/mv3dview.cpp:191` | untagged neutral name |
 | 1 | `Unknown_5BA2A0` | `app/client/mv3dview.cpp:198` | untagged neutral name |
 | 1 | `Unknown10` | `app/client/mv3dview.cpp:563` | untagged neutral name |
-| 1 | `mv3dview.h` | `app/client/mv3dview.h:5` | provisional header name for mv3dview.cpp |
-| 1 | `bone_name` | `app/client/mv3dview.h:33` | neutral: parameter of name |
-| 1 | `frame` | `app/client/mv3dview.h:37` | neutral: parameter of Update |
-| 1 | `ms` | `app/client/mv3dview.h:37` | neutral: parameter of Update |
-| 1 | `Unknown_7EDA60` | `app/client/mv3dview.h:38` | untagged neutral name |
-| 1 | `MeshSoundListClass` | `app/client/mv3dview.h:71` | after MeshSoundClass |
-| 1 | `frame` | `app/client/mv3dview.h:76` | what 0x7EE690 passes |
-| 1 | `mesh` | `app/client/mv3dview.h:76` | what 0x7EE690 passes |
-| 1 | `Unknown_7EDAD0` | `app/client/mv3dview.h:76` | untagged neutral name |
-| 1 | `Unknown_7EDB60` | `app/client/mv3dview.h:77` | untagged neutral name |
-| 1 | `ms` | `app/client/mv3dview.h:78` | neutral: parameter of Update |
-| 1 | `Started` | `app/client/mv3dview.h:81` | what sets it |
-| 1 | `Sounds` | `app/client/mv3dview.h:82` | what it holds |
-| 1 | `ini` | `app/client/mv3dview.h:91` | what 0x7EF220 passes |
-| 1 | `section` | `app/client/mv3dview.h:91` | what 0x7EF220 passes |
-| 1 | `frame` | `app/client/mv3dview.h:93` | neutral: parameter of id |
-| 1 | `mesh` | `app/client/mv3dview.h:93` | neutral: parameter of id |
-| 1 | `Unknown_7EE690` | `app/client/mv3dview.h:93` | untagged neutral name |
-| 1 | `Unknown_7EE700` | `app/client/mv3dview.h:94` | untagged neutral name |
-| 1 | `frame` | `app/client/mv3dview.h:95` | neutral: parameter of Set_Frame |
-| 1 | `ms` | `app/client/mv3dview.h:96` | neutral: parameter of Update_Sounds |
-| 1 | `Movie3DStruct` | `app/client/mv3dview.h:101` | neutral (D10) |
-| 1 | `Unknown65B810ViewClass` | `app/client/mv3dview.h:110` | untagged neutral name |
-| 1 | `task` | `app/client/mv3dview.h:113` | neutral: parameter of Movie3DViewClass |
-| 1 | `movie` | `app/client/mv3dview.h:113` | neutral: parameter of Movie3DViewClass |
-| 1 | `arg` | `app/client/mv3dview.h:120` | the base's |
-| 1 | `Unknown_18` | `app/client/mv3dview.h:120` | untagged neutral name |
-| 1 | `Unknown_34` | `app/client/mv3dview.h:121` | neutral: returns this (what the slot is for is not shown) |
-| 1 | `Unknown_5C` | `app/client/mv3dview.h:122` | untagged neutral name |
-| 1 | `subject` | `app/client/mv3dview.h:123` | the base's |
-| 1 | `event` | `app/client/mv3dview.h:123` | the base's |
-| 1 | `Unknown_00` | `app/client/mv3dview.h:123` | untagged neutral name |
-| 1 | `Unknown_7F0460` | `app/client/mv3dview.h:128` | untagged neutral name |
-| 1 | `Unknown_7F06C0` | `app/client/mv3dview.h:129` | untagged neutral name |
-| 1 | `format` | `app/client/mv3dview.h:131` | neutral: parameter of Format_Entry_Name |
-| 1 | `number` | `app/client/mv3dview.h:131` | neutral: parameter of Format_Entry_Name |
-| 1 | `Unknown_5B9290` | `app/client/mv3dview.h:133` | untagged neutral name |
-| 1 | `Unknown70` | `app/client/mv3dview.h:133` | untagged neutral name |
-| 1 | `Sounds` | `app/client/mv3dview.h:138` | what it holds |
-| 1 | `Movie` | `app/client/mv3dview.h:145` | what it points to |
+| 1 | `mv3dview.h` | `app/client/mv3dview.h:3` | provisional header name for mv3dview.cpp |
+| 1 | `Movie3DStruct` | `app/client/mv3dview.h:22` | neutral (D10) |
+| 1 | `Unknown65B810ViewClass` | `app/client/mv3dview.h:31` | untagged neutral name |
+| 1 | `task` | `app/client/mv3dview.h:34` | neutral: parameter of Movie3DViewClass |
+| 1 | `movie` | `app/client/mv3dview.h:34` | neutral: parameter of Movie3DViewClass |
+| 1 | `arg` | `app/client/mv3dview.h:41` | the base's |
+| 1 | `Unknown_18` | `app/client/mv3dview.h:41` | untagged neutral name |
+| 1 | `Unknown_34` | `app/client/mv3dview.h:42` | neutral: returns this (what the slot is for is not shown) |
+| 1 | `Unknown_5C` | `app/client/mv3dview.h:43` | untagged neutral name |
+| 1 | `subject` | `app/client/mv3dview.h:44` | the base's |
+| 1 | `event` | `app/client/mv3dview.h:44` | the base's |
+| 1 | `Unknown_00` | `app/client/mv3dview.h:44` | untagged neutral name |
+| 1 | `Unknown_7F0460` | `app/client/mv3dview.h:49` | untagged neutral name |
+| 1 | `Unknown_7F06C0` | `app/client/mv3dview.h:50` | untagged neutral name |
+| 1 | `format` | `app/client/mv3dview.h:52` | neutral: parameter of Format_Entry_Name |
+| 1 | `number` | `app/client/mv3dview.h:52` | neutral: parameter of Format_Entry_Name |
+| 1 | `Unknown_5B9290` | `app/client/mv3dview.h:54` | untagged neutral name |
+| 1 | `Unknown70` | `app/client/mv3dview.h:54` | untagged neutral name |
+| 1 | `Sounds` | `app/client/mv3dview.h:59` | what it holds |
+| 1 | `Movie` | `app/client/mv3dview.h:66` | what it points to |
 | 1 | `Unknown1C` | `app/client/nav_list_builder.cpp:32` | neutral |
 | 1 | `Unknown_7B7C80` | `app/client/nav_list_builder.cpp:51` | untagged neutral name |
 | 1 | `Unknown08` | `app/client/nav_list_builder.cpp:282` | untagged neutral name |
@@ -8792,7 +8793,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown0F8` | `app/client/ui_jobs.h:98` | untagged neutral name |
 | 1 | `UnknownAD` | `app/client/ui_line_display.cpp:165` | untagged neutral name |
 | 1 | `Unknown_BE67BC` | `app/client/ui_line_display.cpp:170` | untagged neutral name |
-| 1 | `Unknown440` | `app/client/ui_line_display.cpp:358` | untagged neutral name |
 | 1 | `Unknown_6D89C0` | `app/client/ui_line_display.cpp:358` | untagged neutral name |
 | 1 | `object` | `app/client/ui_line_display.cpp:409` | neutral: parameter of panel |
 | 1 | `Unknown_Strip_Tags` | `app/client/ui_line_display.cpp:688` | untagged neutral name |
@@ -19192,6 +19192,38 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `Process_Messages` | `app/client/mclient.h:19` | d24: override of the NAME 5 virtual |
 | 2 | `Handle_Input` | `app/client/mclient.h:22` | Pre_Run's events |
 | 2 | `Render` | `app/client/mclient.h:24` | called from Render |
+| 2 | `x7EDCA0` | `app/client/meshsnd.h:2` | d24 header-from-cpp, split from mv3dview.h per P-L16-1). |
+| 2 | `meshsnd.h` | `app/client/meshsnd.h:3` | d24: split from mv3dview.h for meshsnd.cpp |
+| 2 | `MeshSoundClass` | `app/client/meshsnd.h:16` | d24: class-from-file (D24) for meshsnd.cpp |
+| 2 | `MeshSoundClass` | `app/client/meshsnd.h:19` | d24: what Play_Audio passes |
+| 2 | `MeshSoundClass` | `app/client/meshsnd.h:20` | d24: destructor of MeshSoundClass |
+| 2 | `mesh` | `app/client/meshsnd.h:21` | builder: parameter of Start |
+| 2 | `Set_Start_Frame` | `app/client/meshsnd.h:25` | builder: StartFrame's setter |
+| 2 | `frame` | `app/client/meshsnd.h:25` | builder: parameter of Set_Start_Frame |
+| 2 | `Set_End_Frame` | `app/client/meshsnd.h:26` | builder: EndFrame's setter |
+| 2 | `frame` | `app/client/meshsnd.h:26` | builder: parameter of Set_End_Frame |
+| 2 | `Set_Volume` | `app/client/meshsnd.h:27` | builder: Volume's setter |
+| 2 | `volume` | `app/client/meshsnd.h:27` | builder: parameter of Set_Volume |
+| 2 | `Set_Priority` | `app/client/meshsnd.h:28` | builder: Priority's setter |
+| 2 | `priority` | `app/client/meshsnd.h:28` | builder: parameter of Set_Priority |
+| 2 | `Set_DropOff_Radius` | `app/client/meshsnd.h:29` | builder: DropOffRadius's setter |
+| 2 | `radius` | `app/client/meshsnd.h:29` | builder: parameter of Set_DropOff_Radius |
+| 2 | `Set_Loop` | `app/client/meshsnd.h:30` | builder: Loop's setter |
+| 2 | `loop` | `app/client/meshsnd.h:30` | builder: parameter of Set_Loop |
+| 2 | `Set_Pitch_Speed` | `app/client/meshsnd.h:31` | builder: PitchSpeed's setter |
+| 2 | `speed` | `app/client/meshsnd.h:31` | builder: parameter of Set_Pitch_Speed |
+| 2 | `Set_Pitch_Change` | `app/client/meshsnd.h:32` | builder: PitchChange's setter |
+| 2 | `change` | `app/client/meshsnd.h:32` | builder: parameter of Set_Pitch_Change |
+| 2 | `Set_Playback_Rate` | `app/client/meshsnd.h:33` | builder: PlaybackRate's setter |
+| 2 | `rate` | `app/client/meshsnd.h:33` | builder: parameter of Set_Playback_Rate |
+| 2 | `Set_Mono` | `app/client/meshsnd.h:34` | builder: Mono's setter |
+| 2 | `mono` | `app/client/meshsnd.h:34` | builder: parameter of Set_Mono |
+| 2 | `Loop` | `app/client/meshsnd.h:39` | the INI entry's |
+| 2 | `PitchSpeed` | `app/client/meshsnd.h:40` | the INI entry's |
+| 2 | `PitchChange` | `app/client/meshsnd.h:41` | the INI entry's |
+| 2 | `PlaybackRate` | `app/client/meshsnd.h:42` | the INI entry's |
+| 2 | `Name` | `app/client/meshsnd.h:48` | the INI entry's |
+| 2 | `Mono` | `app/client/meshsnd.h:52` | the INI entry's |
 | 2 | `mouse_targeting.h` | `app/client/mouse_targeting.h:15` | d24: header name assumed from the client's mouse_targeting.cpp |
 | 2 | `self` | `app/client/mouse_targeting.h:29` | 0x7B7880 keeps its result apart |
 | 2 | `Set` | `app/client/mouse_targeting.h:31` | what it stores |
@@ -19217,41 +19249,17 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `length` | `app/client/mv3dsnd.cpp:142` | builder: the "Duration%d" seconds |
 | 2 | `end` | `app/client/mv3dsnd.cpp:143` | builder: the end frame |
 | 2 | `sound` | `app/client/mv3dsnd.cpp:144` | builder |
-| 2 | `MeshSoundClass` | `app/client/mv3dview.h:30` | d24: class-from-file (D24) for meshsnd.cpp |
-| 2 | `mesh` | `app/client/mv3dview.h:35` | builder: parameter of Start |
-| 2 | `Set_Start_Frame` | `app/client/mv3dview.h:39` | builder: StartFrame's setter |
-| 2 | `frame` | `app/client/mv3dview.h:39` | builder: parameter of Set_Start_Frame |
-| 2 | `Set_End_Frame` | `app/client/mv3dview.h:40` | builder: EndFrame's setter |
-| 2 | `frame` | `app/client/mv3dview.h:40` | builder: parameter of Set_End_Frame |
-| 2 | `Set_Volume` | `app/client/mv3dview.h:41` | builder: Volume's setter |
-| 2 | `volume` | `app/client/mv3dview.h:41` | builder: parameter of Set_Volume |
-| 2 | `Set_Priority` | `app/client/mv3dview.h:42` | builder: Priority's setter |
-| 2 | `priority` | `app/client/mv3dview.h:42` | builder: parameter of Set_Priority |
-| 2 | `Set_DropOff_Radius` | `app/client/mv3dview.h:43` | builder: DropOffRadius's setter |
-| 2 | `radius` | `app/client/mv3dview.h:43` | builder: parameter of Set_DropOff_Radius |
-| 2 | `Set_Loop` | `app/client/mv3dview.h:44` | builder: Loop's setter |
-| 2 | `loop` | `app/client/mv3dview.h:44` | builder: parameter of Set_Loop |
-| 2 | `Set_Pitch_Speed` | `app/client/mv3dview.h:45` | builder: PitchSpeed's setter |
-| 2 | `speed` | `app/client/mv3dview.h:45` | builder: parameter of Set_Pitch_Speed |
-| 2 | `Set_Pitch_Change` | `app/client/mv3dview.h:46` | builder: PitchChange's setter |
-| 2 | `change` | `app/client/mv3dview.h:46` | builder: parameter of Set_Pitch_Change |
-| 2 | `Set_Playback_Rate` | `app/client/mv3dview.h:47` | builder: PlaybackRate's setter |
-| 2 | `rate` | `app/client/mv3dview.h:47` | builder: parameter of Set_Playback_Rate |
-| 2 | `Set_Mono` | `app/client/mv3dview.h:48` | builder: Mono's setter |
-| 2 | `mono` | `app/client/mv3dview.h:48` | builder: parameter of Set_Mono |
-| 2 | `Loop` | `app/client/mv3dview.h:53` | the INI entry's |
-| 2 | `PitchSpeed` | `app/client/mv3dview.h:54` | the INI entry's |
-| 2 | `PitchChange` | `app/client/mv3dview.h:55` | the INI entry's |
-| 2 | `PlaybackRate` | `app/client/mv3dview.h:56` | the INI entry's |
-| 2 | `Name` | `app/client/mv3dview.h:62` | the INI entry's |
-| 2 | `Mono` | `app/client/mv3dview.h:66` | the INI entry's |
-| 2 | `Movie3DSoundClass` | `app/client/mv3dview.h:88` | d24: class-from-file (D24) for mv3dsnd.cpp, after Movie3DViewClass |
-| 2 | `Movie` | `app/client/mv3dview.h:104` | the 'Movie%d' entry's number |
-| 2 | `Init` | `app/client/mv3dview.h:115` | d24: override of the NAME 5 virtual |
-| 2 | `Init_Interface` | `app/client/mv3dview.h:116` | d24: override of the NAME 5 virtual |
-| 2 | `Process` | `app/client/mv3dview.h:119` | d24: override of the NAME 5 virtual |
-| 2 | `Ship` | `app/client/mv3dview.h:141` | the INI entry's |
-| 2 | `Started` | `app/client/mv3dview.h:148` | builder: the G_ASSERT's '!Started' (l.472) |
+| 2 | `x7EEF50` | `app/client/mv3dsnd.h:2` | d24 header-from-cpp, split from mv3dview.h per P-L16-1). |
+| 2 | `mv3dsnd.h` | `app/client/mv3dsnd.h:3` | d24: split from mv3dview.h for mv3dsnd.cpp |
+| 2 | `Movie3DSoundClass` | `app/client/mv3dsnd.h:13` | d24: class-from-file (D24) for mv3dsnd.cpp, after Movie3DViewClass |
+| 2 | `Movie3DSoundClass` | `app/client/mv3dsnd.h:16` | d24: what 0x7EF220 passes |
+| 2 | `Movie3DSoundClass` | `app/client/mv3dsnd.h:17` | d24: destructor of Movie3DSoundClass |
+| 2 | `Movie` | `app/client/mv3dview.h:25` | the 'Movie%d' entry's number |
+| 2 | `Init` | `app/client/mv3dview.h:36` | d24: override of the NAME 5 virtual |
+| 2 | `Init_Interface` | `app/client/mv3dview.h:37` | d24: override of the NAME 5 virtual |
+| 2 | `Process` | `app/client/mv3dview.h:40` | d24: override of the NAME 5 virtual |
+| 2 | `Ship` | `app/client/mv3dview.h:62` | the INI entry's |
+| 2 | `Started` | `app/client/mv3dview.h:69` | builder: the G_ASSERT's '!Started' (l.472) |
 | 2 | `nav_list_builder.h` | `app/client/nav_list_builder.h:12` | d24: header name assumed from the client's nav_list_builder.cpp |
 | 2 | `client` | `app/client/nav_list_builder.h:25` | what it stores |
 | 2 | `Build_Nodes` | `app/client/nav_list_builder.h:30` | what it does; the rest the FAIL_IFs' |
@@ -29590,6 +29598,25 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 3 | `x` | `app/client/meshsnd.cpp:17` | agree qwen+sonnet: what it does |
 | 3 | `y` | `app/client/meshsnd.cpp:17` | agree qwen+sonnet: what it does |
 | 3 | `format` | `app/client/meshsnd.cpp:17` | agree qwen+sonnet: what it does |
+| 3 | `name` | `app/client/meshsnd.h:19` | agree: parameter of MeshSoundClass |
+| 3 | `Start` | `app/client/meshsnd.h:21` | agree qwen+sonnet; was Unknown_7ED410: the assert's |
+| 3 | `release` | `app/client/meshsnd.h:22` | agree qwen+sonnet: parameter of Stop |
+| 3 | `Update` | `app/client/meshsnd.h:23` | agree qwen+sonnet; was Unknown_7ED6C0: what the list passes |
+| 3 | `name` | `app/client/meshsnd.h:24` | agree: parameter of Unknown_7EDA60 |
+| 3 | `Node` | `app/client/meshsnd.h:36` | agree qwen+sonnet: what it is |
+| 3 | `StartFrame` | `app/client/meshsnd.h:37` | agree qwen+sonnet: what 0x7ED6C0 compares |
+| 3 | `EndFrame` | `app/client/meshsnd.h:38` | agree qwen+sonnet: what 0x7ED6C0 compares |
+| 3 | `Volume` | `app/client/meshsnd.h:43` | agree qwen+sonnet: the INI entry's |
+| 3 | `Priority` | `app/client/meshsnd.h:44` | agree qwen+sonnet: the INI entry's |
+| 3 | `DropOffRadius` | `app/client/meshsnd.h:45` | agree qwen+sonnet: the INI entry's |
+| 3 | `MaxVolRadius` | `app/client/meshsnd.h:46` | agree qwen+sonnet: Set_Max_Vol_Radius's |
+| 3 | `BoneName` | `app/client/meshsnd.h:47` | agree qwen+sonnet: the constructor's |
+| 3 | `Model` | `app/client/meshsnd.h:49` | agree qwen+sonnet: what it holds |
+| 3 | `BoneIndex` | `app/client/meshsnd.h:50` | agree qwen+sonnet: Get_Bone_Index's result |
+| 3 | `Playing` | `app/client/meshsnd.h:51` | agree qwen+sonnet: what 0x7ED6C0 keeps in it |
+| 3 | `Sound` | `app/client/meshsnd.h:53` | agree qwen+sonnet: what it holds |
+| 3 | `Update` | `app/client/meshsnd.h:64` | agree qwen+sonnet; was Unknown_7EDBE0: what 0x7EE7E0 passes |
+| 3 | `Frame` | `app/client/meshsnd.h:66` | agree qwen+sonnet: what it holds |
 | 3 | `Get_Half_Size` | `app/client/mouse_targeting.h:32` | agree qwen+sonnet: what it returns |
 | 3 | `Get_Self_Priority` | `app/client/mouse_targeting.h:33` | agree qwen+sonnet: what it returns |
 | 3 | `Get_Target` | `app/client/mouse_targeting.h:34` | agree qwen+sonnet: what it does |
@@ -29600,59 +29627,40 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 3 | `SelfPriority` | `app/client/mouse_targeting.h:45` | agree qwen+sonnet: what it holds |
 | 3 | `HotX` | `app/client/mousetbl.h:22` | agree qwen+sonnet: neutral (D10) |
 | 3 | `HotY` | `app/client/mousetbl.h:23` | agree qwen+sonnet: neutral (D10) |
+| 3 | `id` | `app/client/mv3dsnd.h:18` | agree: parameter of Unknown_7EE690 |
+| 3 | `id` | `app/client/mv3dsnd.h:19` | agree: parameter of Unknown_7EE700 |
+| 3 | `Set_Frame` | `app/client/mv3dsnd.h:20` | agree qwen+sonnet; was Unknown_7EE770: as above |
+| 3 | `id` | `app/client/mv3dsnd.h:20` | agree: parameter of Set_Frame |
+| 3 | `Update_Sounds` | `app/client/mv3dsnd.h:21` | agree qwen+sonnet; was Unknown_7EE7E0: WW3D's frame time |
+| 3 | `Get_Sound_List` | `app/client/mv3dsnd.h:22` | agree qwen+sonnet; was Unknown_7EE830: as above |
+| 3 | `id` | `app/client/mv3dsnd.h:22` | agree: parameter of Get_Sound_List |
 | 3 | `id` | `app/client/mv3dview.cpp:136` | agree qwen+sonnet |
 | 3 | `name` | `app/client/mv3dview.cpp:479` | agree qwen+sonnet |
 | 3 | `count` | `app/client/mv3dview.cpp:482` | agree qwen+sonnet |
 | 3 | `id` | `app/client/mv3dview.cpp:510` | agree qwen+sonnet |
 | 3 | `name` | `app/client/mv3dview.cpp:549` | agree qwen+sonnet |
-| 3 | `name` | `app/client/mv3dview.h:33` | agree qwen+sonnet: what Play_Audio passes |
-| 3 | `Start` | `app/client/mv3dview.h:35` | agree qwen+sonnet; was Unknown_7ED410: the assert's |
-| 3 | `release` | `app/client/mv3dview.h:36` | agree qwen+sonnet: parameter of Stop |
-| 3 | `Update` | `app/client/mv3dview.h:37` | agree qwen+sonnet; was Unknown_7ED6C0: what the list passes |
-| 3 | `name` | `app/client/mv3dview.h:38` | agree qwen+sonnet: what it is compared with |
-| 3 | `Node` | `app/client/mv3dview.h:50` | agree qwen+sonnet: what it is |
-| 3 | `StartFrame` | `app/client/mv3dview.h:51` | agree qwen+sonnet: what 0x7ED6C0 compares |
-| 3 | `EndFrame` | `app/client/mv3dview.h:52` | agree qwen+sonnet: what 0x7ED6C0 compares |
-| 3 | `Volume` | `app/client/mv3dview.h:57` | agree qwen+sonnet: the INI entry's |
-| 3 | `Priority` | `app/client/mv3dview.h:58` | agree qwen+sonnet: the INI entry's |
-| 3 | `DropOffRadius` | `app/client/mv3dview.h:59` | agree qwen+sonnet: the INI entry's |
-| 3 | `MaxVolRadius` | `app/client/mv3dview.h:60` | agree qwen+sonnet: Set_Max_Vol_Radius's |
-| 3 | `BoneName` | `app/client/mv3dview.h:61` | agree qwen+sonnet: the constructor's |
-| 3 | `Model` | `app/client/mv3dview.h:63` | agree qwen+sonnet: what it holds |
-| 3 | `BoneIndex` | `app/client/mv3dview.h:64` | agree qwen+sonnet: Get_Bone_Index's result |
-| 3 | `Playing` | `app/client/mv3dview.h:65` | agree qwen+sonnet: what 0x7ED6C0 keeps in it |
-| 3 | `Sound` | `app/client/mv3dview.h:67` | agree qwen+sonnet: what it holds |
-| 3 | `Update` | `app/client/mv3dview.h:78` | agree qwen+sonnet; was Unknown_7EDBE0: what 0x7EE7E0 passes |
-| 3 | `Frame` | `app/client/mv3dview.h:80` | agree qwen+sonnet: what it holds |
-| 3 | `id` | `app/client/mv3dview.h:93` | agree qwen+sonnet: what 0x7EF850 passes |
-| 3 | `id` | `app/client/mv3dview.h:94` | agree qwen+sonnet: as above |
-| 3 | `Set_Frame` | `app/client/mv3dview.h:95` | agree qwen+sonnet; was Unknown_7EE770: as above |
-| 3 | `id` | `app/client/mv3dview.h:95` | agree: parameter of Set_Frame |
-| 3 | `Update_Sounds` | `app/client/mv3dview.h:96` | agree qwen+sonnet; was Unknown_7EE7E0: WW3D's frame time |
-| 3 | `Get_Sound_List` | `app/client/mv3dview.h:97` | agree qwen+sonnet; was Unknown_7EE830: as above |
-| 3 | `id` | `app/client/mv3dview.h:97` | agree: parameter of Get_Sound_List |
-| 3 | `Section` | `app/client/mv3dview.h:103` | agree qwen+sonnet: what the INI calls take it as |
-| 3 | `Movie3DViewClass` | `app/client/mv3dview.h:110` | agree qwen+sonnet: SpaceClientClass's member 'Movie3DView' (G_ASSERT l.4104) |
-| 3 | `Movie3DViewClass` | `app/client/mv3dview.h:113` | agree qwen+sonnet: what 0x74BC20 passes / what it selects |
-| 3 | `Is_Done` | `app/client/mv3dview.h:125` | agree qwen+sonnet; was Unknown_7EFCC0 |
-| 3 | `Load_Movie` | `app/client/mv3dview.h:126` | agree qwen+sonnet; was Unknown_7EFD00 |
-| 3 | `Start_Movie` | `app/client/mv3dview.h:127` | agree qwen+sonnet; was Unknown_7F0410 |
-| 3 | `Build_Section_Name` | `app/client/mv3dview.h:130` | agree qwen+sonnet; was Unknown_7F0880: what it counts |
-| 3 | `count` | `app/client/mv3dview.h:130` | agree: parameter of Build_Section_Name |
-| 3 | `Format_Entry_Name` | `app/client/mv3dview.h:131` | agree qwen+sonnet; was Unknown_7F09B0: sprintf's |
-| 3 | `Add_Mesh` | `app/client/mv3dview.h:133` | agree qwen+sonnet: what it does |
-| 3 | `Camera` | `app/client/mv3dview.h:135` | agree qwen+sonnet: what it holds |
-| 3 | `Scene` | `app/client/mv3dview.h:136` | agree qwen+sonnet: what it holds |
-| 3 | `Meshes` | `app/client/mv3dview.h:137` | agree qwen+sonnet: what it holds |
-| 3 | `Settings` | `app/client/mv3dview.h:139` | agree qwen+sonnet: after the struct |
-| 3 | `Light` | `app/client/mv3dview.h:140` | agree qwen+sonnet: what it holds |
-| 3 | `CameraMeshIndex` | `app/client/mv3dview.h:142` | agree qwen+sonnet; was CameraMesh: the INI entry 'Camera' |
-| 3 | `INI` | `app/client/mv3dview.h:143` | agree qwen+sonnet: what it holds |
-| 3 | `Frames` | `app/client/mv3dview.h:144` | agree qwen+sonnet: what it counts |
-| 3 | `MovieIndex` | `app/client/mv3dview.h:146` | agree qwen+sonnet: what it indexes |
-| 3 | `Loaded` | `app/client/mv3dview.h:147` | agree qwen+sonnet: what sets it |
-| 3 | `SectionName` | `app/client/mv3dview.h:149` | agree qwen+sonnet: what the INI calls take it as |
-| 3 | `EntryName` | `app/client/mv3dview.h:150` | agree qwen+sonnet: what the INI calls take it as |
+| 3 | `Section` | `app/client/mv3dview.h:24` | agree qwen+sonnet: what the INI calls take it as |
+| 3 | `Movie3DViewClass` | `app/client/mv3dview.h:31` | agree qwen+sonnet: SpaceClientClass's member 'Movie3DView' (G_ASSERT l.4104) |
+| 3 | `Movie3DViewClass` | `app/client/mv3dview.h:34` | agree qwen+sonnet: what 0x74BC20 passes / what it selects |
+| 3 | `Is_Done` | `app/client/mv3dview.h:46` | agree qwen+sonnet; was Unknown_7EFCC0 |
+| 3 | `Load_Movie` | `app/client/mv3dview.h:47` | agree qwen+sonnet; was Unknown_7EFD00 |
+| 3 | `Start_Movie` | `app/client/mv3dview.h:48` | agree qwen+sonnet; was Unknown_7F0410 |
+| 3 | `Build_Section_Name` | `app/client/mv3dview.h:51` | agree qwen+sonnet; was Unknown_7F0880: what it counts |
+| 3 | `count` | `app/client/mv3dview.h:51` | agree: parameter of Build_Section_Name |
+| 3 | `Format_Entry_Name` | `app/client/mv3dview.h:52` | agree qwen+sonnet; was Unknown_7F09B0: sprintf's |
+| 3 | `Add_Mesh` | `app/client/mv3dview.h:54` | agree qwen+sonnet: what it does |
+| 3 | `Camera` | `app/client/mv3dview.h:56` | agree qwen+sonnet: what it holds |
+| 3 | `Scene` | `app/client/mv3dview.h:57` | agree qwen+sonnet: what it holds |
+| 3 | `Meshes` | `app/client/mv3dview.h:58` | agree qwen+sonnet: what it holds |
+| 3 | `Settings` | `app/client/mv3dview.h:60` | agree qwen+sonnet: after the struct |
+| 3 | `Light` | `app/client/mv3dview.h:61` | agree qwen+sonnet: what it holds |
+| 3 | `CameraMeshIndex` | `app/client/mv3dview.h:63` | agree qwen+sonnet; was CameraMesh: the INI entry 'Camera' |
+| 3 | `INI` | `app/client/mv3dview.h:64` | agree qwen+sonnet: what it holds |
+| 3 | `Frames` | `app/client/mv3dview.h:65` | agree qwen+sonnet: what it counts |
+| 3 | `MovieIndex` | `app/client/mv3dview.h:67` | agree qwen+sonnet: what it indexes |
+| 3 | `Loaded` | `app/client/mv3dview.h:68` | agree qwen+sonnet: what sets it |
+| 3 | `SectionName` | `app/client/mv3dview.h:70` | agree qwen+sonnet: what the INI calls take it as |
+| 3 | `EntryName` | `app/client/mv3dview.h:71` | agree qwen+sonnet: what the INI calls take it as |
 | 3 | `NavLinkStruct` | `app/client/nav_list_builder.cpp:14` | agree qwen+sonnet: neutral; the assert's 'link' |
 | 3 | `Distance` | `app/client/nav_list_builder.cpp:19` | agree qwen+sonnet: what it holds |
 | 3 | `NavNodeStruct` | `app/client/nav_list_builder.cpp:23` | agree qwen+sonnet: neutral; the asserts' 'nav_points' |
@@ -34569,7 +34577,7 @@ The thunk order: retail's decorated name hashes into its slot of LINK's thunk ta
 | probable | `StarbaseReqPacketClass` | `app/client/ui_jobs.h:72` |
 | probable | `Start` | `app/client/camctrl_dock.h:16` |
 | probable | `Start_Flashing` | `app/client/gadget.h:124` |
-| probable | `Stop` | `app/client/mv3dview.h:36` |
+| probable | `Stop` | `app/client/meshsnd.h:22` |
 | probable | `Stop_Flashing` | `app/client/gadget.h:125` |
 | probable | `Stop_Music` | `app/client/charview.h:130` |
 | probable | `Stop_Sound` | `app/client/avatar.h:147` |
