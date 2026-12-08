@@ -51,148 +51,6 @@ Vector3 LandHorizonTable[8][256];  // NAME 2 builder: what it holds
 	// NAME 1: unknown; deletes a global object (0xBDC0D8) and clears it; called by the land's dtor only
 
 
-void LandClass::Lightmap_Thread(void *land)
-{
-	((LandClass *)land)->Compute_Lighting();
-	((LandClass *)land)->Apply_Colors();
-}
-
-void LandClass::Swap_Lightmaps(void)
-{
-	LightmapSwapCount++;
-	LightmapTextures[BackLightmap]->Clean();
-	BackLightmap ^= 1;
-	FrontLightmap ^= 1;
-}
-
-void LandClass::Update_Lightmap_Full(const LandLightingStruct &lighting)
-{
-	if (Thread != NULL) {
-		WaitForSingleObject(Thread, INFINITE);
-		Thread = NULL;
-	}
-	Set_Lighting(lighting);
-	Prepare_Lighting();
-	Vector2i &min = UpdateMin;
-	Vector2i &max = UpdateMax;
-	min.I = 0;
-	min.J = 0;
-	int size = Field->Get_Size();
-	max.I = size;
-	max.J = size;
-	Compute_Lighting();
-	Apply_Colors();
-	Upload_Lightmap(min, max);
-	Swap_Lightmaps();
-}
-
-void LandClass::Update_Lightmap_ManualThreaded(const LandLightingStruct &lighting)
-{
-	WWPROFILE("Land::Update_Lightmap_ManualThreaded");
-	int size = Field->Get_Size();
-	if (Thread != NULL) {
-		WaitForSingleObject(Thread, INFINITE);
-		Thread = NULL;
-	}
-	if (LightmapTextures[FrontLightmap]->Is_Dirty()) {
-		Update_Lightmap_Full(lighting);
-		return;
-	}
-	if (CursorY == size) {
-		Swap_Lightmaps();
-		CursorY = 0;
-		CursorX = 0;
-		Set_Lighting(lighting);
-		Prepare_Lighting();
-	} else {
-		Vector2i &min = UpdateMin;
-		Vector2i &max = UpdateMax;
-		min.Set(CursorX, CursorY);
-		max.Set(LightmapChunk + CursorX, CursorY + LightmapChunk);
-		Compute_Lighting();
-		Apply_Colors();
-		Upload_Lightmap(min, max);
-		CursorX += LightmapChunk;
-		if (CursorX == size) {
-			CursorX = 0;
-			CursorY += LightmapChunk;
-		}
-	}
-}
-
-void LandClass::Update_Lightmap_Threaded(const LandLightingStruct &lighting)
-{
-	if (LightmapTextures[FrontLightmap]->Is_Dirty()) {
-		Update_Lightmap_Full(lighting);
-		return;
-	}
-	if (ThreadDone) {
-		int y = CursorY;
-		int size = Field->Get_Size();
-		if (y == size) {
-			Swap_Lightmaps();
-			CursorY = 0;
-			CursorX = 0;
-			ThreadDone = false;
-			return;
-		}
-		Vector2i min;
-		Vector2i max;
-		min.Set(CursorX, y);
-		max.Set(CursorX + LightmapChunk, LightmapChunk + y);
-		Upload_Lightmap(min, max);
-		CursorX += LightmapChunk;
-		if (CursorX == size) {
-			CursorX = 0;
-			CursorY += LightmapChunk;
-		}
-	} else {
-		if (Thread == NULL) {
-			Set_Lighting(lighting);
-			Prepare_Lighting();
-			Vector2i &min = UpdateMin;
-			Vector2i &max = UpdateMax;
-			min.I = 0;
-			min.J = 0;
-			int size = Field->Get_Size();
-			max.I = size;
-			max.J = size;
-			Thread = CreateThread(NULL, 0, (LPTHREAD_START_ROUTINE)Lightmap_Thread, this, 0, NULL);
-		}
-		if (WaitForSingleObject(Thread, 0) == WAIT_OBJECT_0) {
-			Thread = NULL;
-			ThreadDone = true;
-		}
-	}
-}
-
-// NOT EXACT 0x46D6B0: shape (64 masked rows, 29 with registers masked; the frame is the client's 0x20 once the four
-// channels are separate pointers, the client's pointer-difference induction variables; the setup's load order and
-// which difference stays in a register are left; attempts.csv)
-void LandClass::Upload_Lightmap(Vector2i &min, Vector2i &max)
-{
-	SurfaceClass *surface = Unknown120->Get_Surface_Level(0);
-	if (Is16Bit) {
-		int j = min.J;
-		int size = Field->Get_Size();
-		unsigned short *words = (unsigned short *)LightmapPixels;
-		unsigned char *p0 = (unsigned char *)LightmapPixels;
-		unsigned char *p1 = p0 + 1;
-		unsigned char *p2 = p0 + 2;
-		unsigned char *p3 = p0 + 3;
-		for (; j < max.J; j++) {
-			for (int i = min.I; i < max.I; i++) {
-				int n = j * size + i;
-				words[n] = (unsigned short)((((unsigned short)(p3[n * 4] & 0xF0) << 4) | (unsigned short)(p2[n * 4] & 0xF0)) << 4)
-					| (unsigned short)(unsigned char)((p1[n * 4] & 0xF0) | (p0[n * 4] >> 4));
-			}
-		}
-	}
-	surface->Copy(min, max, (unsigned char *)LightmapPixels);
-	DX8Wrapper::_Update_Texture(Unknown120, LightmapTextures[BackLightmap]);
-	REF_PTR_RELEASE(surface);
-}
-
 void LandClass::Prepare_Lighting(void)
 {
 	SkyColorDX8 = DX8Wrapper::Convert_Color(Lighting.SkyColor, 0.0f);
@@ -386,63 +244,144 @@ void LandClass::Apply_Colors(void)
 	}
 }
 
-// NAME 2: the eight compass directions' unit vectors x (1 - 1/sqrt 2) mixes, per direction (0xAE97BC, 0xAE97DC)
-static const float LandDirectionX[8] = { 0.70710677f, 0.29289323f, -0.29289323f, -0.70710677f, -0.70710677f, -0.29289323f, 0.29289323f, 0.70710677f };	// NAME 3 agree qwen+sonnet
-static const float LandDirectionY[8] = { 0.29289323f, 0.70710677f, 0.70710677f, 0.29289323f, -0.29289323f, -0.70710677f, -0.70710677f, -0.29289323f };
-
-// NAME 2: a horizon slope as the high bits of its float, saturating, and back (0x46EE60 / 0x46EEB0: 8 bits; 0x46EEE0 / 0x46EF30:
-// 16 bits). Inlined everywhere; the client keeps their unreferenced out-of-line copies
-unsigned char Pack_Slope8(float slope)	// NAME 3 agree qwen+sonnet
+// NOT EXACT 0x46D6B0: shape (64 masked rows, 29 with registers masked; the frame is the client's 0x20 once the four
+// channels are separate pointers, the client's pointer-difference induction variables; the setup's load order and
+// which difference stays in a register are left; attempts.csv)
+void LandClass::Upload_Lightmap(Vector2i &min, Vector2i &max)	// NAME 2 builder [min 2, max 2]
 {
-	unsigned char code;
-	if (slope >= 248.0f) {
-		code = 0x7F;
-	} else if (slope <= 0.00390625f) {
-		code = 0;
+	SurfaceClass *surface = Unknown120->Get_Surface_Level(0);	// NAME 2 builder
+	if (Is16Bit) {
+		int j = min.J;	// NAME 1 neutral
+		int size = Field->Get_Size();	// NAME 2 builder
+		unsigned short *words = (unsigned short *)LightmapPixels;	// NAME 2 builder
+		unsigned char *p0 = (unsigned char *)LightmapPixels;	// NAME 1 neutral
+		unsigned char *p1 = p0 + 1;	// NAME 1 neutral
+		unsigned char *p2 = p0 + 2;	// NAME 1 neutral
+		unsigned char *p3 = p0 + 3;	// NAME 1 neutral
+		for (; j < max.J; j++) {
+			for (int i = min.I; i < max.I; i++) {	// NAME 1 neutral
+				int n = j * size + i;	// NAME 1 neutral
+				words[n] = (unsigned short)((((unsigned short)(p3[n * 4] & 0xF0) << 4) | (unsigned short)(p2[n * 4] & 0xF0)) << 4)
+					| (unsigned short)(unsigned char)((p1[n * 4] & 0xF0) | (p0[n * 4] >> 4));
+			}
+		}
+	}
+	surface->Copy(min, max, (unsigned char *)LightmapPixels);
+	DX8Wrapper::_Update_Texture(Unknown120, LightmapTextures[BackLightmap]);
+	REF_PTR_RELEASE(surface);
+}
+
+void LandClass::Lightmap_Thread(void *land)	// NAME 2 builder [land 2]
+{
+	((LandClass *)land)->Compute_Lighting();
+	((LandClass *)land)->Apply_Colors();
+}
+
+void LandClass::Swap_Lightmaps(void)
+{
+	LightmapSwapCount++;
+	LightmapTextures[BackLightmap]->Clean();
+	BackLightmap ^= 1;
+	FrontLightmap ^= 1;
+}
+
+void LandClass::Update_Lightmap_Full(const LandLightingStruct &lighting)	// NAME 2 builder [lighting 2]
+{
+	if (Thread != NULL) {
+		WaitForSingleObject(Thread, INFINITE);
+		Thread = NULL;
+	}
+	Set_Lighting(lighting);
+	Prepare_Lighting();
+	Vector2i &min = UpdateMin;	// NAME 2 builder
+	Vector2i &max = UpdateMax;	// NAME 2 builder
+	min.I = 0;
+	min.J = 0;
+	int size = Field->Get_Size();	// NAME 2 builder
+	max.I = size;
+	max.J = size;
+	Compute_Lighting();
+	Apply_Colors();
+	Upload_Lightmap(min, max);
+	Swap_Lightmaps();
+}
+
+void LandClass::Update_Lightmap_ManualThreaded(const LandLightingStruct &lighting)	// NAME 2 builder [lighting 2]
+{
+	WWPROFILE("Land::Update_Lightmap_ManualThreaded");
+	int size = Field->Get_Size();	// NAME 2 builder
+	if (Thread != NULL) {
+		WaitForSingleObject(Thread, INFINITE);
+		Thread = NULL;
+	}
+	if (LightmapTextures[FrontLightmap]->Is_Dirty()) {
+		Update_Lightmap_Full(lighting);
+		return;
+	}
+	if (CursorY == size) {
+		Swap_Lightmaps();
+		CursorY = 0;
+		CursorX = 0;
+		Set_Lighting(lighting);
+		Prepare_Lighting();
 	} else {
-		code = (unsigned char)((*(unsigned int *)&slope >> 19) - 0x770);
+		Vector2i &min = UpdateMin;	// NAME 2 builder
+		Vector2i &max = UpdateMax;	// NAME 2 builder
+		min.Set(CursorX, CursorY);
+		max.Set(LightmapChunk + CursorX, CursorY + LightmapChunk);
+		Compute_Lighting();
+		Apply_Colors();
+		Upload_Lightmap(min, max);
+		CursorX += LightmapChunk;
+		if (CursorX == size) {
+			CursorX = 0;
+			CursorY += LightmapChunk;
+		}
 	}
-	return code;
 }
 
-float Unpack_Slope8(unsigned char code)
+void LandClass::Update_Lightmap_Threaded(const LandLightingStruct &lighting)	// NAME 2 builder [lighting 2]
 {
-	unsigned int bits = (code + 0x770) << 19 | 0x7FFFF;
-	return *(float *)&bits;
-}
-
-unsigned short Pack_Slope16(float slope)
-{
-	if (slope >= 255.96875f) {
-		return 0x7FFF;
+	if (LightmapTextures[FrontLightmap]->Is_Dirty()) {
+		Update_Lightmap_Full(lighting);
+		return;
 	}
-	if (slope <= 0.00390625f) {
-		return 0;
-	}
-	return (unsigned short)((*(unsigned int *)&slope >> 11) - 0x7000);
-}
-
-float Unpack_Slope16(unsigned short code)
-{
-	unsigned int bits = (code + 0x77000) << 11 | 0x7FF;
-	return *(float *)&bits;
-}
-
-void LandClass::Init_Horizon_Tables(void)
-{
-	unsigned int i;
-	for (i = 0; i < Field->Get_Size() * 2 - 1; i++) {
-		Reciprocals[i] = 1.0f / (float)(i + 1);
-	}
-	for (i = 0; i < 256; i++) {
-		unsigned int bits = ((i & 0xFF) + 0x770) << 19 | 0x7FFFF;
-		static const float half_pi = WWMATH_PI / 2.0f;
-		static const float one_over_two_pi = 1.0f / (2.0f * WWMATH_PI);
-		float angle = (float)(half_pi - atan(*(float *)&bits));
-		float s = (float)sin(angle);
-		float area = (float)((angle - sin(angle + angle) * 0.5) * one_over_two_pi);
-		for (unsigned int d = 0; d < 8; d++) {
-			LandHorizonTable[d][i].Set(area * LandDirectionX[d], area * LandDirectionY[d], s * s * 0.125f);
+	if (ThreadDone) {
+		int y = CursorY;	// NAME 1 neutral
+		int size = Field->Get_Size();	// NAME 2 builder
+		if (y == size) {
+			Swap_Lightmaps();
+			CursorY = 0;
+			CursorX = 0;
+			ThreadDone = false;
+			return;
+		}
+		Vector2i min;	// NAME 2 builder
+		Vector2i max;	// NAME 2 builder
+		min.Set(CursorX, y);
+		max.Set(CursorX + LightmapChunk, LightmapChunk + y);
+		Upload_Lightmap(min, max);
+		CursorX += LightmapChunk;
+		if (CursorX == size) {
+			CursorX = 0;
+			CursorY += LightmapChunk;
+		}
+	} else {
+		if (Thread == NULL) {
+			Set_Lighting(lighting);
+			Prepare_Lighting();
+			Vector2i &min = UpdateMin;	// NAME 2 builder
+			Vector2i &max = UpdateMax;	// NAME 2 builder
+			min.I = 0;
+			min.J = 0;
+			int size = Field->Get_Size();	// NAME 2 builder
+			max.I = size;
+			max.J = size;
+			Thread = CreateThread(NULL, 0, (LPTHREAD_START_ROUTINE)Lightmap_Thread, this, 0, NULL);
+		}
+		if (WaitForSingleObject(Thread, 0) == WAIT_OBJECT_0) {
+			Thread = NULL;
+			ThreadDone = true;
 		}
 	}
 }
@@ -510,6 +449,164 @@ void LandClass::Unknown_46E120(std::vector< RefCountPtr<RenderObjClass> > &caste
 					}
 				}
 			}
+		}
+	}
+}
+
+void LandClass::Compute_Horizons(INIClass &ini)	// NAME 2 builder [ini 2]
+{
+	int index = 0;	// NAME 2 builder
+	std::vector< RefCountPtr<RenderObjClass> > casters;	// NAME 2 builder
+	char section[128];	// NAME 2 builder
+	sprintf(section, "SHADOW%d", 0);
+	while (ini.Find_Section(section) != NULL) {
+		char asset[128];	// NAME 2 builder
+		ini.Get_String(section, "Asset", "", asset, sizeof(asset));
+		RefCountPtr<RenderObjClass> caster = Create_Get(WW3DAssetManager::Get_Instance()->Create_Render_Obj(asset));	// NAME 2 builder
+		if (caster != NULL) {
+			float scale = ini.Get_Float(section, "Scale", 1.0f);	// NAME 2 builder
+			caster->Scale(scale);
+			Matrix3D tm(true);	// NAME 2 builder
+			char text[256];	// NAME 2 builder
+			ini.Get_String(section, "M", "", text, sizeof(text));
+			char *token = strtok(text, ",");	// NAME 2 builder
+			for (int col = 0; col < 4; col++) {	// NAME 2 builder
+				for (int row = 0; row < 3; row++) {	// NAME 2 builder
+					if (token != NULL) {
+						tm[row][col] = (float)atof(token);
+						token = strtok(NULL, ",");
+					}
+				}
+			}
+			caster->Set_Transform(tm);
+			casters.push_back(caster);
+		}
+		index++;
+		sprintf(section, "SHADOW%d", index);
+	}
+	unsigned short *heights = new unsigned short[Field->Get_Count()];	// NAME 2 builder
+	unsigned char *mask = new unsigned char[Field->Get_Count()];	// NAME 2 builder
+	unsigned short *field_heights = Field->Get_Heights();	// NAME 2 builder
+	memcpy(heights, field_heights, Field->Get_Count() * 2);
+	memset(mask, 0, Field->Get_Count());
+	Unknown_46E120(casters, mask);
+	Init_Horizon_Tables();
+	Unknown_46F120();
+	unsigned char *a;	// NAME 1 neutral
+	unsigned char *b;	// NAME 1 neutral
+	unsigned char *c;	// NAME 1 neutral
+	Unknown_473290(&a, &b, &c);
+	Unknown_470F80(a, b, c);
+	for (index = 0; index < (int)Field->Get_Count(); index++) {
+		if (mask[index] != 0) {
+			HorizonWest[index] = 0xFFFF;
+			HorizonEast[index] = 0xFFFF;
+		}
+	}
+	memcpy(field_heights, heights, Field->Get_Count() * 2);
+	delete [] a;
+	delete [] b;
+	delete [] c;
+	delete [] heights;
+	delete [] mask;
+}
+
+bool LandClass::Load_PLD(const char *filename)	// NAME 2 builder [filename 2]
+{
+	FILE *file = fopen(filename, "rb");	// NAME 2 builder
+	if (file != NULL) {
+		unsigned int count = 0;	// NAME 2 builder
+		if (fread(&count, 4, 1, file) == 1 && count == Field->Get_Count()
+			&& fread(NormalIndices, 1, count, file) == count
+			&& fread(HorizonWest, 2, count, file) == count
+			&& fread(HorizonEast, 2, count, file) == count
+			&& fread(Unknown1F0, 1, count, file) == count
+			&& fread(Unknown1F4, 1, count, file) == count
+			&& fread(Unknown1F8, 1, count, file) == count
+			&& fread(NormalTable, sizeof(Vector3), 256, file) == 256) {
+			fclose(file);
+			return true;
+		}
+		fclose(file);
+	}
+	return false;
+}
+
+void LandClass::Save_PLD(const char *filename)	// NAME 2 builder [filename 2]
+{
+	FILE *file = fopen(filename, "wb");	// NAME 2 builder
+	if (file != NULL) {
+		unsigned int count = Field->Get_Count();	// NAME 2 builder
+		if (fwrite(&count, 4, 1, file) == 1
+			&& fwrite(NormalIndices, 1, count, file) == count
+			&& fwrite(HorizonWest, 2, count, file) == count
+			&& fwrite(HorizonEast, 2, count, file) == count
+			&& fwrite(Unknown1F0, 1, count, file) == count
+			&& fwrite(Unknown1F4, 1, count, file) == count
+			&& fwrite(Unknown1F8, 1, count, file) == count) {
+			fwrite(NormalTable, sizeof(Vector3), 256, file);
+		}
+	}
+	fclose(file);
+}
+
+// NAME 2: the eight compass directions' unit vectors x (1 - 1/sqrt 2) mixes, per direction (0xAE97BC, 0xAE97DC)
+static const float LandDirectionX[8] = { 0.70710677f, 0.29289323f, -0.29289323f, -0.70710677f, -0.70710677f, -0.29289323f, 0.29289323f, 0.70710677f };	// NAME 3 agree qwen+sonnet
+static const float LandDirectionY[8] = { 0.29289323f, 0.70710677f, 0.70710677f, 0.29289323f, -0.29289323f, -0.70710677f, -0.70710677f, -0.29289323f };
+
+// NAME 2: a horizon slope as the high bits of its float, saturating, and back (0x46EE60 / 0x46EEB0: 8 bits; 0x46EEE0 / 0x46EF30:
+// 16 bits). Inlined everywhere; the client keeps their unreferenced out-of-line copies
+unsigned char Pack_Slope8(float slope)	// NAME 3 agree qwen+sonnet [slope 2 builder]
+{
+	unsigned char code;	// NAME 2 builder
+	if (slope >= 248.0f) {
+		code = 0x7F;
+	} else if (slope <= 0.00390625f) {
+		code = 0;
+	} else {
+		code = (unsigned char)((*(unsigned int *)&slope >> 19) - 0x770);
+	}
+	return code;
+}
+
+float Unpack_Slope8(unsigned char code)	// NAME 2 builder [code 2]
+{
+	unsigned int bits = (code + 0x770) << 19 | 0x7FFFF;	// NAME 2 builder
+	return *(float *)&bits;
+}
+
+unsigned short Pack_Slope16(float slope)	// NAME 2 builder [slope 2]
+{
+	if (slope >= 255.96875f) {
+		return 0x7FFF;
+	}
+	if (slope <= 0.00390625f) {
+		return 0;
+	}
+	return (unsigned short)((*(unsigned int *)&slope >> 11) - 0x7000);
+}
+
+float Unpack_Slope16(unsigned short code)	// NAME 2 builder [code 2]
+{
+	unsigned int bits = (code + 0x77000) << 11 | 0x7FF;	// NAME 2 builder
+	return *(float *)&bits;
+}
+
+void LandClass::Init_Horizon_Tables(void)
+{
+	unsigned int i;	// NAME 1 neutral
+	for (i = 0; i < Field->Get_Size() * 2 - 1; i++) {
+		Reciprocals[i] = 1.0f / (float)(i + 1);
+	}
+	for (i = 0; i < 256; i++) {
+		unsigned int bits = ((i & 0xFF) + 0x770) << 19 | 0x7FFFF;	// NAME 2 builder
+		static const float half_pi = WWMATH_PI / 2.0f;	// NAME 2 builder
+		static const float one_over_two_pi = 1.0f / (2.0f * WWMATH_PI);	// NAME 2 builder
+		float angle = (float)(half_pi - atan(*(float *)&bits));	// NAME 2 builder
+		float s = (float)sin(angle);	// NAME 1 neutral
+		float area = (float)((angle - sin(angle + angle) * 0.5) * one_over_two_pi);	// NAME 2 builder
+		for (unsigned int d = 0; d < 8; d++) {	// NAME 1 neutral
+			LandHorizonTable[d][i].Set(area * LandDirectionX[d], area * LandDirectionY[d], s * s * 0.125f);
 		}
 	}
 }
@@ -1137,64 +1234,6 @@ void LandClass::Compute_Sky_Light(unsigned char *red, unsigned char *green, unsi
 }
 
 
-void LandClass::Compute_Horizons(INIClass &ini)
-{
-	int index = 0;
-	std::vector< RefCountPtr<RenderObjClass> > casters;
-	char section[128];
-	sprintf(section, "SHADOW%d", 0);
-	while (ini.Find_Section(section) != NULL) {
-		char asset[128];
-		ini.Get_String(section, "Asset", "", asset, sizeof(asset));
-		RefCountPtr<RenderObjClass> caster = Create_Get(WW3DAssetManager::Get_Instance()->Create_Render_Obj(asset));
-		if (caster != NULL) {
-			float scale = ini.Get_Float(section, "Scale", 1.0f);
-			caster->Scale(scale);
-			Matrix3D tm(true);
-			char text[256];
-			ini.Get_String(section, "M", "", text, sizeof(text));
-			char *token = strtok(text, ",");
-			for (int col = 0; col < 4; col++) {
-				for (int row = 0; row < 3; row++) {
-					if (token != NULL) {
-						tm[row][col] = (float)atof(token);
-						token = strtok(NULL, ",");
-					}
-				}
-			}
-			caster->Set_Transform(tm);
-			casters.push_back(caster);
-		}
-		index++;
-		sprintf(section, "SHADOW%d", index);
-	}
-	unsigned short *heights = new unsigned short[Field->Get_Count()];
-	unsigned char *mask = new unsigned char[Field->Get_Count()];
-	unsigned short *field_heights = Field->Get_Heights();
-	memcpy(heights, field_heights, Field->Get_Count() * 2);
-	memset(mask, 0, Field->Get_Count());
-	Unknown_46E120(casters, mask);
-	Init_Horizon_Tables();
-	Unknown_46F120();
-	unsigned char *a;
-	unsigned char *b;
-	unsigned char *c;
-	Unknown_473290(&a, &b, &c);
-	Unknown_470F80(a, b, c);
-	for (index = 0; index < (int)Field->Get_Count(); index++) {
-		if (mask[index] != 0) {
-			HorizonWest[index] = 0xFFFF;
-			HorizonEast[index] = 0xFFFF;
-		}
-	}
-	memcpy(field_heights, heights, Field->Get_Count() * 2);
-	delete [] a;
-	delete [] b;
-	delete [] c;
-	delete [] heights;
-	delete [] mask;
-}
-
 void LandClass::Unknown_473290(unsigned char **a, unsigned char **b, unsigned char **c)
 {
 	int size = Field->Get_Size();
@@ -1362,45 +1401,6 @@ void LandClass::Compute_Horizon_Row_Down(int row, float ratio, unsigned char *ou
 		out[2] = Pack_Slope8(best.Z);
 		out += 3;
 	}
-}
-
-bool LandClass::Load_PLD(const char *filename)
-{
-	FILE *file = fopen(filename, "rb");
-	if (file != NULL) {
-		unsigned int count = 0;
-		if (fread(&count, 4, 1, file) == 1 && count == Field->Get_Count()
-			&& fread(NormalIndices, 1, count, file) == count
-			&& fread(HorizonWest, 2, count, file) == count
-			&& fread(HorizonEast, 2, count, file) == count
-			&& fread(Unknown1F0, 1, count, file) == count
-			&& fread(Unknown1F4, 1, count, file) == count
-			&& fread(Unknown1F8, 1, count, file) == count
-			&& fread(NormalTable, sizeof(Vector3), 256, file) == 256) {
-			fclose(file);
-			return true;
-		}
-		fclose(file);
-	}
-	return false;
-}
-
-void LandClass::Save_PLD(const char *filename)
-{
-	FILE *file = fopen(filename, "wb");
-	if (file != NULL) {
-		unsigned int count = Field->Get_Count();
-		if (fwrite(&count, 4, 1, file) == 1
-			&& fwrite(NormalIndices, 1, count, file) == count
-			&& fwrite(HorizonWest, 2, count, file) == count
-			&& fwrite(HorizonEast, 2, count, file) == count
-			&& fwrite(Unknown1F0, 1, count, file) == count
-			&& fwrite(Unknown1F4, 1, count, file) == count
-			&& fwrite(Unknown1F8, 1, count, file) == count) {
-			fwrite(NormalTable, sizeof(Vector3), 256, file);
-		}
-	}
-	fclose(file);
 }
 
 /*

@@ -10,8 +10,8 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 5 | the client names it (a string, RTTI, an assert, `__FILE__`, the thunk order) | 4002 | 654 |
 | 4 | unused | 0 | 0 |
 | 3 | two models agree, and the name follows the conventions | 6137 | 25 |
-| 2 | one namer's description of what it is or does | 11556 | 3100 |
-| 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 16344 | 4480 |
+| 2 | one namer's description of what it is or does | 11697 | 3100 |
+| 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 16370 | 4480 |
 
 ## For review (score 3 and below)
 
@@ -15345,26 +15345,28 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown1F4` | `app/shared/land.cpp:84` | untagged neutral name |
 | 1 | `Unknown1F8` | `app/shared/land.cpp:85` | untagged neutral name |
 | 1 | `Unknown_466E70` | `app/shared/land.cpp:333` | untagged neutral name |
-| 1 | `Unknown_466F10` | `app/shared/land.cpp:389` | untagged neutral name |
-| 1 | `Unknown11` | `app/shared/land.cpp:603` | untagged neutral name |
-| 1 | `Unknown_466F40` | `app/shared/land.cpp:606` | untagged neutral name |
-| 1 | `LandPatchClass` | `app/shared/land.h:75` | the land's patch (0x30 bytes, new'd per grid cell by Load_Assets 0x4691D0; ctor 0x474530, dtor 0x474560) |
-| 1 | `VertexBuffer` | `app/shared/land.h:90` | members after their offsets (ctor 0x474530) |
-| 1 | `LandPatchRecordClass` | `app/shared/land.h:105` | one record per patch, 0x28 bytes (new[]'d by Load_Assets 0x4691D0; ctor 0x474990, dtor 0x4749D0) |
-| 1 | `TreeVertexBuffer` | `app/shared/land.h:112` | members after their offsets (ctor 0x474990) |
-| 1 | `Unknown1C` | `app/shared/land.h:122` | untagged neutral name |
-| 1 | `Add_Projector` | `app/shared/land.h:174` | the vector at +0x1218 (0x4786A0 push_back, 0x4788B0 clear; called by 0x75F8B0) |
-| 1 | `Unknown_46E120` | `app/shared/land.h:213` | unknown; the steps of Compute_Horizons 0x46E670 (not rebuilt): the shadow casters into the height field (0x46E120), |
-| 1 | `Unknown_46F120` | `app/shared/land.h:216` | untagged neutral name |
-| 1 | `Unknown_473290` | `app/shared/land.h:217` | untagged neutral name |
-| 1 | `Unknown_470F80` | `app/shared/land.h:218` | untagged neutral name |
-| 1 | `Compute_Sky_Light` | `app/shared/land.h:219` | unknown; the sky's share per vertex in R, G, B from eight horizon codes, the normal's index and the colour (0x472F80, called by 0x470F80) |
-| 1 | `Unknown_4733C0` | `app/shared/land.h:225` | unknown; one height-field row each into Unknown_473290's buffers, with VScale / Spacing (0x4733C0: 4 bytes a vertex, 0x473780 and 0x473BC0: 3) |
-| 1 | `Unknown_473780` | `app/shared/land.h:227` | untagged neutral name |
-| 1 | `Unknown120` | `app/shared/land.h:259` | untagged neutral name |
-| 1 | `Unknown1F0` | `app/shared/land.h:298` | untagged neutral name |
-| 1 | `Unknown1F4` | `app/shared/land.h:299` | untagged neutral name |
-| 1 | `Unknown1F8` | `app/shared/land.h:300` | untagged neutral name |
+| 1 | `Unknown_466F10` | `app/shared/land.cpp:399` | untagged neutral name |
+| 1 | `Unknown11` | `app/shared/land.cpp:541` | untagged neutral name |
+| 1 | `Unknown_466F40` | `app/shared/land.cpp:544` | untagged neutral name |
+| 1 | `for` | `app/shared/land.cpp:575` | neutral |
+| 1 | `for` | `app/shared/land.cpp:576` | neutral |
+| 1 | `LandPatchClass` | `app/shared/land.h:74` | the land's patch (0x30 bytes, new'd per grid cell by Load_Assets 0x4691D0; ctor 0x474530, dtor 0x474560) |
+| 1 | `VertexBuffer` | `app/shared/land.h:89` | members after their offsets (ctor 0x474530) |
+| 1 | `LandPatchRecordClass` | `app/shared/land.h:104` | one record per patch, 0x28 bytes (new[]'d by Load_Assets 0x4691D0; ctor 0x474990, dtor 0x4749D0) |
+| 1 | `TreeVertexBuffer` | `app/shared/land.h:111` | members after their offsets (ctor 0x474990) |
+| 1 | `Unknown1C` | `app/shared/land.h:121` | untagged neutral name |
+| 1 | `Add_Projector` | `app/shared/land.h:173` | the vector at +0x1218 (0x4786A0 push_back, 0x4788B0 clear; called by 0x75F8B0) |
+| 1 | `Unknown_46E120` | `app/shared/land.h:212` | unknown; the steps of Compute_Horizons 0x46E670 (not rebuilt): the shadow casters into the height field (0x46E120), |
+| 1 | `Unknown_46F120` | `app/shared/land.h:215` | untagged neutral name |
+| 1 | `Unknown_473290` | `app/shared/land.h:216` | untagged neutral name |
+| 1 | `Unknown_470F80` | `app/shared/land.h:217` | untagged neutral name |
+| 1 | `Compute_Sky_Light` | `app/shared/land.h:218` | unknown; the sky's share per vertex in R, G, B from eight horizon codes, the normal's index and the colour (0x472F80, called by 0x470F80) |
+| 1 | `Unknown_4733C0` | `app/shared/land.h:224` | unknown; one height-field row each into Unknown_473290's buffers, with VScale / Spacing (0x4733C0: 4 bytes a vertex, 0x473780 and 0x473BC0: 3) |
+| 1 | `Unknown_473780` | `app/shared/land.h:226` | untagged neutral name |
+| 1 | `Unknown120` | `app/shared/land.h:258` | untagged neutral name |
+| 1 | `Unknown1F0` | `app/shared/land.h:297` | untagged neutral name |
+| 1 | `Unknown1F4` | `app/shared/land.h:298` | untagged neutral name |
+| 1 | `Unknown1F8` | `app/shared/land.h:299` | untagged neutral name |
 | 1 | `land_lighting.h` | `app/shared/land_lighting.h:18` | no assert or __FILE__ names the file |
 | 1 | `LandDMapConstantStruct` | `app/shared/landdmap.cpp:13` | unknown; a vertex shader constant with an empty destructor (the client's function-local static registers 0x4676B0 |
 | 1 | `?` | `app/shared/landdmap.cpp:20` | unknown |
@@ -16201,22 +16203,46 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_466920Class` | `app/shared/unknown_466920.h:20` | neutral (D10): its file is not known |
 | 1 | `Unknown_466920Class` | `app/shared/unknown_466920.h:23` | neutral: its class is not known (D10); floats, not Vector3: both callers (0x7B99C0, 0x7C3AC0) push each channel as Line3DClass's own (r, g, b) (a Vector3 by value loses 0x7C3AC0) |
 | 1 | `Unknown_In_Scene` | `app/shared/unknown_466920.h:30` | what it returns |
-| 1 | `LandClass::Lightmap_Thread` | `app/shared/unknown_46c730.cpp:51` | unknown; deletes a global object (0xBDC0D8) and clears it; called by the land's dtor only |
-| 1 | `Unknown120` | `app/shared/unknown_46c730.cpp:174` | untagged neutral name |
-| 1 | `Unknown1F0` | `app/shared/unknown_46c730.cpp:241` | untagged neutral name |
-| 1 | `Unknown1F4` | `app/shared/unknown_46c730.cpp:242` | untagged neutral name |
-| 1 | `Unknown1F8` | `app/shared/unknown_46c730.cpp:243` | untagged neutral name |
-| 1 | `Unknown_46E120` | `app/shared/unknown_46c730.cpp:452` | untagged neutral name |
-| 1 | `LandNormalTable` | `app/shared/unknown_46c730.cpp:517` | unknown; the 256 unit normals Unknown_46F120 copies into Normals (0xAE8BBC .. 0xAE97BC, .rdata, 6-digit literals): |
-| 1 | `Unknown_46F120` | `app/shared/unknown_46c730.cpp:620` | untagged neutral name |
-| 1 | `Unknown_470F80` | `app/shared/unknown_46c730.cpp:815` | untagged neutral name |
-| 1 | `Unknown_473290` | `app/shared/unknown_46c730.cpp:1182` | untagged neutral name |
-| 1 | `Unknown_4733C0` | `app/shared/unknown_46c730.cpp:1211` | untagged neutral name |
-| 1 | `Unknown_473780` | `app/shared/unknown_46c730.cpp:1213` | untagged neutral name |
+| 1 | `LandClass::Prepare_Lighting` | `app/shared/unknown_46c730.cpp:51` | unknown; deletes a global object (0xBDC0D8) and clears it; called by the land's dtor only |
+| 1 | `Unknown1F0` | `app/shared/unknown_46c730.cpp:99` | untagged neutral name |
+| 1 | `Unknown1F4` | `app/shared/unknown_46c730.cpp:100` | untagged neutral name |
+| 1 | `Unknown1F8` | `app/shared/unknown_46c730.cpp:101` | untagged neutral name |
+| 1 | `Unknown120` | `app/shared/unknown_46c730.cpp:252` | untagged neutral name |
+| 1 | `j` | `app/shared/unknown_46c730.cpp:254` | neutral |
+| 1 | `p0` | `app/shared/unknown_46c730.cpp:257` | neutral |
+| 1 | `p1` | `app/shared/unknown_46c730.cpp:258` | neutral |
+| 1 | `p2` | `app/shared/unknown_46c730.cpp:259` | neutral |
+| 1 | `p3` | `app/shared/unknown_46c730.cpp:260` | neutral |
+| 1 | `for` | `app/shared/unknown_46c730.cpp:262` | neutral |
+| 1 | `n` | `app/shared/unknown_46c730.cpp:263` | neutral |
+| 1 | `y` | `app/shared/unknown_46c730.cpp:350` | neutral |
+| 1 | `Unknown_46E120` | `app/shared/unknown_46c730.cpp:391` | untagged neutral name |
+| 1 | `Unknown_46F120` | `app/shared/unknown_46c730.cpp:494` | untagged neutral name |
+| 1 | `a` | `app/shared/unknown_46c730.cpp:495` | neutral |
+| 1 | `b` | `app/shared/unknown_46c730.cpp:496` | neutral |
+| 1 | `c` | `app/shared/unknown_46c730.cpp:497` | neutral |
+| 1 | `Unknown_473290` | `app/shared/unknown_46c730.cpp:498` | untagged neutral name |
+| 1 | `Unknown_470F80` | `app/shared/unknown_46c730.cpp:499` | untagged neutral name |
+| 1 | `i` | `app/shared/unknown_46c730.cpp:597` | neutral |
+| 1 | `s` | `app/shared/unknown_46c730.cpp:606` | neutral |
+| 1 | `for` | `app/shared/unknown_46c730.cpp:608` | neutral |
+| 1 | `LandNormalTable` | `app/shared/unknown_46c730.cpp:614` | unknown; the 256 unit normals Unknown_46F120 copies into Normals (0xAE8BBC .. 0xAE97BC, .rdata, 6-digit literals): |
+| 1 | `Unknown_4733C0` | `app/shared/unknown_46c730.cpp:1250` | untagged neutral name |
+| 1 | `Unknown_473780` | `app/shared/unknown_46c730.cpp:1252` | untagged neutral name |
 | 1 | `Unknown_477E20` | `app/shared/unknown_474530.cpp:46` | unknown; deletes a global object (0xBDC0D8) and clears it; called by the land's dtor only |
 | 1 | `Unknown_477E20` | `app/shared/unknown_474530.cpp:49` | unknown; draws triangles of the land under a projector (0x477E20, its vector by value) |
-| 1 | `Unknown11` | `app/shared/unknown_474530.cpp:82` | untagged neutral name |
-| 1 | `Unknown1C` | `app/shared/unknown_474530.cpp:209` | untagged neutral name |
+| 1 | `x` | `app/shared/unknown_474530.cpp:94` | neutral: parameter of LandPatchClass::Init |
+| 1 | `y` | `app/shared/unknown_474530.cpp:94` | neutral: parameter of LandPatchClass::Init |
+| 1 | `x` | `app/shared/unknown_474530.cpp:104` | neutral: parameter of LandPatchClass::Build_Vertices |
+| 1 | `y` | `app/shared/unknown_474530.cpp:104` | neutral: parameter of LandPatchClass::Build_Vertices |
+| 1 | `for` | `app/shared/unknown_474530.cpp:114` | neutral |
+| 1 | `xi` | `app/shared/unknown_474530.cpp:115` | neutral |
+| 1 | `for` | `app/shared/unknown_474530.cpp:116` | neutral |
+| 1 | `v` | `app/shared/unknown_474530.cpp:123` | neutral |
+| 1 | `u` | `app/shared/unknown_474530.cpp:126` | neutral |
+| 1 | `Unknown1C` | `app/shared/unknown_474530.cpp:140` | untagged neutral name |
+| 1 | `Unknown11` | `app/shared/unknown_474530.cpp:178` | untagged neutral name |
+| 1 | `i` | `app/shared/unknown_474530.cpp:393` | neutral |
 | 1 | `unknown_480b10.h` | `app/shared/unknown_480b10.h:16` | no assert or __FILE__ names the file |
 | 1 | `SplineLightClass` | `app/shared/unknown_480b10.h:26` | a LightClass driven by splines (descriptive, D10; no RTTI names it) |
 | 1 | `Unknown_B721A0` | `app/shared/unknown_490900.cpp:10` | neutral (D10) |
@@ -26308,11 +26334,16 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `result` | `app/shared/duration.h:230` | builder: parameter of instance |
 | 2 | `Get_Proximity_Object` | `app/shared/dynamic_obj.h:86` | builder: what it returns |
 | 2 | `AABoxClass` | `app/shared/dynamic_obj.h:89` | builder: 6 dwords returned by value; type a guess |
-| 2 | `newtex` | `app/shared/enbassetmgr.cpp:299` | builder: the recoloured texture (EA's local name in W3DAssetManager.cpp) |
-| 2 | `newtex` | `app/shared/enbassetmgr.cpp:370` | builder: the recoloured texture (EA's local name in W3DAssetManager.cpp) |
-| 2 | `newtex` | `app/shared/enbassetmgr.cpp:467` | builder: the recoloured texture (EA's local name in W3DAssetManager.cpp) |
-| 2 | `newtex` | `app/shared/enbassetmgr.cpp:496` | builder: the recoloured texture (EA's local name in W3DAssetManager.cpp) |
-| 2 | `newtex` | `app/shared/enbassetmgr.cpp:524` | builder: the recoloured texture (EA's local name in W3DAssetManager.cpp) |
+| 2 | `newtex` | `app/shared/enbassetmgr.cpp:201` | builder: the recoloured texture (EA's local name in W3DAssetManager.cpp) |
+| 2 | `lower_case_name` | `app/shared/enbassetmgr.cpp:203` | builder |
+| 2 | `tex` | `app/shared/enbassetmgr.cpp:206` | builder |
+| 2 | `newtex` | `app/shared/enbassetmgr.cpp:324` | builder: the recoloured texture (EA's local name in W3DAssetManager.cpp) |
+| 2 | `lower_case_name` | `app/shared/enbassetmgr.cpp:365` | builder |
+| 2 | `newname` | `app/shared/enbassetmgr.cpp:366` | builder |
+| 2 | `newtex` | `app/shared/enbassetmgr.cpp:370` | builder |
+| 2 | `newtex` | `app/shared/enbassetmgr.cpp:468` | builder: the recoloured texture (EA's local name in W3DAssetManager.cpp) |
+| 2 | `newtex` | `app/shared/enbassetmgr.cpp:497` | builder: the recoloured texture (EA's local name in W3DAssetManager.cpp) |
+| 2 | `newtex` | `app/shared/enbassetmgr.cpp:525` | builder: the recoloured texture (EA's local name in W3DAssetManager.cpp) |
 | 2 | `count` | `app/shared/enbassetmgr.cpp:709` | builder |
 | 2 | `proto` | `app/shared/enbassetmgr.cpp:711` | builder |
 | 2 | `vmat` | `app/shared/enbassetmgr.h:32` | builder: parameter of Recolor_Vertex_Material |
@@ -26586,41 +26617,60 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `ini` | `app/shared/kv_util.h:10` | builder: parameter of Unknown_4BB3F0 |
 | 2 | `section_base` | `app/shared/kv_util.h:10` | builder: parameter of Unknown_4BB3F0 |
 | 2 | `LandLodDistances` | `app/shared/land.cpp:46` | the distance (in field cells) of level 1 per lod setting, doubled per level (0xB7188C: eight entries, VIDTEST's |
+| 2 | `land` | `app/shared/land.cpp:339` | builder |
+| 2 | `LandClass::Save_Sea_Mask` | `app/shared/land.cpp:566` | builder |
+| 2 | `filename` | `app/shared/land.cpp:566` | builder: parameter of LandClass::Save_Sea_Mask |
+| 2 | `has_sea` | `app/shared/land.cpp:568` | builder |
+| 2 | `size` | `app/shared/land.cpp:572` | builder |
+| 2 | `mask` | `app/shared/land.cpp:573` | builder |
+| 2 | `row` | `app/shared/land.cpp:574` | builder |
+| 2 | `targa` | `app/shared/land.cpp:585` | builder |
+| 2 | `file` | `app/shared/land.cpp:592` | builder |
 | 2 | `land.h` | `app/shared/land.h:36` | after LandClass; no assert or __FILE__ names the file |
-| 2 | `LandDecorationStruct` | `app/shared/land.h:64` | one decoration, 0x38 bytes (Generate_Decorations 0x479D00's local, the .dcb reader 0x4795D0); a tree's |
-| 2 | `Init` | `app/shared/land.h:82` | after what they do (0x4746C0, called by Load_Assets per patch; 0x474790) |
-| 2 | `Draw_Base` | `app/shared/land.h:85` | the patch's strip at its level: what Render 0x474B30 inlines (0x474590, its out-of-line copy is unreferenced) |
-| 2 | `Draw` | `app/shared/land.h:87` | the patch's four quarters of its level's indices (0x4745D0, called by Render 0x474B30) |
-| 2 | `X` | `app/shared/land.h:97` | +0x18, the patch's corner in world units (Update_Patches 0x46B3C0) |
-| 2 | `Visible` | `app/shared/land.h:100` | +0x24, not culled by the camera (Update_Patches) |
-| 2 | `Visited` | `app/shared/land.h:102` | +0x2C, Limit_Levels' mark (0x46AA40) |
-| 2 | `Visible` | `app/shared/land.h:123` | +0x20, the patch's Visible (Update_Patches 0x46B3C0) |
-| 2 | `Level` | `app/shared/land.h:124` | +0x24, the patch's Level (Update_Patches) |
-| 2 | `Create_Land` | `app/shared/land.h:146` | Create, Load_Assets describe VIDTEST 0x4068F0 / 0x405750 and the client's 0x46A3A0 / 0x4691D0 ("LoadAssets" in symbols.json) |
-| 2 | `Update_Lightmap_Full` | `app/shared/land.h:158` | Update_Lightmap_Full and Update_Lightmap_Threaded describe 0x46D900 / 0x46DDD0 (VIDTEST 0x40A9F0) |
-| 2 | `Get_Color` | `app/shared/land.h:164` | the colour map at a position (0x46BB20 / 0x46BBF0: Colors, B G R per vertex) |
-| 2 | `Save_Sea_Mask` | `app/shared/land.h:167` | writes an 8-bit grey TGA, 255 where the height field is at or above the sea level (0x46BCC0; nothing calls it) |
-| 2 | `Update_Patches` | `app/shared/land.h:169` | each patch's position, level of detail (lod: an index into the distance table 0xB7188C), edge quarters and visibility (0x46B3C0, called by 0x50F1B0) |
-| 2 | `Set_Strip_Buffer` | `app/shared/land.h:171` | what they set (0x478640 / 0x478670) |
-| 2 | `Set_Dirty` | `app/shared/land.h:177` | VIDTEST's: it writes +0x136 (0x40AB10); none in the client |
-| 2 | `Load_Prototype_Names` | `app/shared/land.h:179` | the decorations (decoration.ini, the zone's land_%04d.dcb; mainview's loader 0x5137F0 reads the .dcb and builds |
-| 2 | `Load_Decorations_Ini` | `app/shared/land.h:184` | the same as an ini ([Prototypes] NUM_PROTOS, PROTO%d; [DECO%d] DecID, M (the matrix, column by column), Scale): |
-| 2 | `Generate_Decorations` | `app/shared/land.h:189` | VIDTEST's Land::Generate_Decorations (0x415C40 ~ 0x479D00): decoration.ini [set]'s NUM_DECOS trees at random on the |
-| 2 | `Has_Sea` | `app/shared/land.h:193` | the sea's (mainview's Render_Planet_Mode 0x50E6E0 reads +0xE8 and +0x160: the camera under the sea level) |
-| 2 | `Prepare_Lighting` | `app/shared/land.h:198` | after what they do (0x46C730, 0x46CAE0 (not rebuilt), 0x46D410, 0x46D6B0, 0x46D8B0, 0x46D880) |
-| 2 | `Apply_Colors` | `app/shared/land.h:202` | the lit rectangle times the colour map, plus +0x1214 when there is one (0x46D410) |
-| 2 | `Limit_Levels` | `app/shared/land.h:205` | limits the patches' levels outwards from the camera's patch, one level per patch (0x46AA40, called by Update_Patches 0x46B3C0) |
-| 2 | `Load_PLD` | `app/shared/land.h:207` | the height map's horizon tables (+0x1E4..+0x1F8, the normals +0x1FC) in a .pld beside the .pgm (0x46EB60, 0x46ECF0), computed from the ini (0x46E670, not rebuilt) |
-| 2 | `Init_Horizon_Tables` | `app/shared/land.h:211` | the reciprocal table and the shared horizon table (0x46EF60, called by Compute_Horizons 0x46E670) |
-| 2 | `Nearest_Normal` | `app/shared/land.h:221` | the index of the table normal nearest n (0x46F0A0) and the colour map's colour of a grid vertex (0x470EF0): both inlined |
-| 2 | `Set_Lighting` | `app/shared/land.h:230` | a one-line inline setter: its extra inline depth is what keeps the record's operator= out of line inside the inlined |
-| 2 | `LightmapSwapCount` | `app/shared/land.h:238` | members after what the ctor 0x468E90, the dtor 0x46A480 and Load_Assets 0x4691D0 do with them; UnknownXX: use not known |
-| 2 | `StripCounts` | `app/shared/land.h:242` | its index count less 2 |
-| 2 | `EdgeCounts` | `app/shared/land.h:244` | their index count: LandPatchClass::Draw draws a quarter (one side) per bit |
-| 2 | `Reciprocals` | `app/shared/land.h:245` | +0xE4, 1 / n for n = 1 .. 2 Size - 1 (0x46EF60) |
-| 2 | `Lighting` | `app/shared/land.h:286` | the 0x2D-byte lighting record (VIDTEST's LandLightingStruct, its names), one struct member: its generated operator= 0x4744C0 is what the |
-| 2 | `UpdateMin` | `app/shared/land.h:289` | the lightmap rectangle being updated and the time-sliced update's cursor (0x46D900 / 0x46DA70) |
-| 2 | `NormalTable` | `app/shared/land.h:301` | what Prepare_Lighting 0x46C730 makes of the lighting record |
+| 2 | `LandDecorationStruct` | `app/shared/land.h:63` | one decoration, 0x38 bytes (Generate_Decorations 0x479D00's local, the .dcb reader 0x4795D0); a tree's |
+| 2 | `Init` | `app/shared/land.h:81` | after what they do (0x4746C0, called by Load_Assets per patch; 0x474790) |
+| 2 | `Draw_Base` | `app/shared/land.h:84` | the patch's strip at its level: what Render 0x474B30 inlines (0x474590, its out-of-line copy is unreferenced) |
+| 2 | `Draw` | `app/shared/land.h:86` | the patch's four quarters of its level's indices (0x4745D0, called by Render 0x474B30) |
+| 2 | `X` | `app/shared/land.h:96` | +0x18, the patch's corner in world units (Update_Patches 0x46B3C0) |
+| 2 | `Visible` | `app/shared/land.h:99` | +0x24, not culled by the camera (Update_Patches) |
+| 2 | `Visited` | `app/shared/land.h:101` | +0x2C, Limit_Levels' mark (0x46AA40) |
+| 2 | `Visible` | `app/shared/land.h:122` | +0x20, the patch's Visible (Update_Patches 0x46B3C0) |
+| 2 | `Level` | `app/shared/land.h:123` | +0x24, the patch's Level (Update_Patches) |
+| 2 | `Create_Land` | `app/shared/land.h:145` | Create, Load_Assets describe VIDTEST 0x4068F0 / 0x405750 and the client's 0x46A3A0 / 0x4691D0 ("LoadAssets" in symbols.json) |
+| 2 | `ini_name` | `app/shared/land.h:146` | builder: parameter of Create_Land |
+| 2 | `flag` | `app/shared/land.h:146` | builder: parameter of Create_Land |
+| 2 | `Clone` | `app/shared/land.h:150` | builder |
+| 2 | `Class_ID` | `app/shared/land.h:151` | builder |
+| 2 | `Cast_Ray` | `app/shared/land.h:153` | builder |
+| 2 | `raytest` | `app/shared/land.h:153` | builder: parameter of Cast_Ray |
+| 2 | `Cast_AABox` | `app/shared/land.h:154` | builder |
+| 2 | `boxtest` | `app/shared/land.h:154` | builder: parameter of Cast_AABox |
+| 2 | `Cast_OBBox` | `app/shared/land.h:155` | builder |
+| 2 | `boxtest` | `app/shared/land.h:155` | builder: parameter of Cast_OBBox |
+| 2 | `Update_Lightmap_Full` | `app/shared/land.h:157` | Update_Lightmap_Full and Update_Lightmap_Threaded describe 0x46D900 / 0x46DDD0 (VIDTEST 0x40A9F0) |
+| 2 | `Get_Color` | `app/shared/land.h:163` | the colour map at a position (0x46BB20 / 0x46BBF0: Colors, B G R per vertex) |
+| 2 | `Save_Sea_Mask` | `app/shared/land.h:166` | writes an 8-bit grey TGA, 255 where the height field is at or above the sea level (0x46BCC0; nothing calls it) |
+| 2 | `Update_Patches` | `app/shared/land.h:168` | each patch's position, level of detail (lod: an index into the distance table 0xB7188C), edge quarters and visibility (0x46B3C0, called by 0x50F1B0) |
+| 2 | `Set_Strip_Buffer` | `app/shared/land.h:170` | what they set (0x478640 / 0x478670) |
+| 2 | `Set_Dirty` | `app/shared/land.h:176` | VIDTEST's: it writes +0x136 (0x40AB10); none in the client |
+| 2 | `Load_Prototype_Names` | `app/shared/land.h:178` | the decorations (decoration.ini, the zone's land_%04d.dcb; mainview's loader 0x5137F0 reads the .dcb and builds |
+| 2 | `Load_Decorations_Ini` | `app/shared/land.h:183` | the same as an ini ([Prototypes] NUM_PROTOS, PROTO%d; [DECO%d] DecID, M (the matrix, column by column), Scale): |
+| 2 | `Generate_Decorations` | `app/shared/land.h:188` | VIDTEST's Land::Generate_Decorations (0x415C40 ~ 0x479D00): decoration.ini [set]'s NUM_DECOS trees at random on the |
+| 2 | `Has_Sea` | `app/shared/land.h:192` | the sea's (mainview's Render_Planet_Mode 0x50E6E0 reads +0xE8 and +0x160: the camera under the sea level) |
+| 2 | `Prepare_Lighting` | `app/shared/land.h:197` | after what they do (0x46C730, 0x46CAE0 (not rebuilt), 0x46D410, 0x46D6B0, 0x46D8B0, 0x46D880) |
+| 2 | `Apply_Colors` | `app/shared/land.h:201` | the lit rectangle times the colour map, plus +0x1214 when there is one (0x46D410) |
+| 2 | `Limit_Levels` | `app/shared/land.h:204` | limits the patches' levels outwards from the camera's patch, one level per patch (0x46AA40, called by Update_Patches 0x46B3C0) |
+| 2 | `Load_PLD` | `app/shared/land.h:206` | the height map's horizon tables (+0x1E4..+0x1F8, the normals +0x1FC) in a .pld beside the .pgm (0x46EB60, 0x46ECF0), computed from the ini (0x46E670, not rebuilt) |
+| 2 | `Init_Horizon_Tables` | `app/shared/land.h:210` | the reciprocal table and the shared horizon table (0x46EF60, called by Compute_Horizons 0x46E670) |
+| 2 | `Nearest_Normal` | `app/shared/land.h:220` | the index of the table normal nearest n (0x46F0A0) and the colour map's colour of a grid vertex (0x470EF0): both inlined |
+| 2 | `Set_Lighting` | `app/shared/land.h:229` | a one-line inline setter: its extra inline depth is what keeps the record's operator= out of line inside the inlined |
+| 2 | `LightmapSwapCount` | `app/shared/land.h:237` | members after what the ctor 0x468E90, the dtor 0x46A480 and Load_Assets 0x4691D0 do with them; UnknownXX: use not known |
+| 2 | `StripCounts` | `app/shared/land.h:241` | its index count less 2 |
+| 2 | `EdgeCounts` | `app/shared/land.h:243` | their index count: LandPatchClass::Draw draws a quarter (one side) per bit |
+| 2 | `Reciprocals` | `app/shared/land.h:244` | +0xE4, 1 / n for n = 1 .. 2 Size - 1 (0x46EF60) |
+| 2 | `Lighting` | `app/shared/land.h:285` | the 0x2D-byte lighting record (VIDTEST's LandLightingStruct, its names), one struct member: its generated operator= 0x4744C0 is what the |
+| 2 | `UpdateMin` | `app/shared/land.h:288` | the lightmap rectangle being updated and the time-sliced update's cursor (0x46D900 / 0x46DA70) |
+| 2 | `NormalTable` | `app/shared/land.h:300` | what Prepare_Lighting 0x46C730 makes of the lighting record |
 | 2 | `LandLightingStruct` | `app/shared/land_lighting.h:24` | VIDTEST's name for the 0x30-byte lighting record its Update_Lighting 0x4250B0 hands the land (esp+0x74) |
 | 2 | `y` | `app/shared/landdmap.cpp:493` | builder |
 | 2 | `Create_Displacement_Map` | `app/shared/landdmap.h:33` | CreateTexture into +0x30 (0x4676D0; inlined in the ctor) |
@@ -27517,15 +27567,132 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `opacity` | `app/shared/unknown_466920.h:23` | builder: parameter of Unknown_466920Class |
 | 2 | `LandHorizonTable` | `app/shared/unknown_46c730.cpp:45` | per direction and per horizon angle step (256), the sky area term and the sun term (0xBDC0E8); |
 | 2 | `LandHorizonTable` | `app/shared/unknown_46c730.cpp:48` | builder: what it holds |
-| 2 | `LandDirectionX` | `app/shared/unknown_46c730.cpp:389` | the eight compass directions' unit vectors x (1 - 1/sqrt 2) mixes, per direction (0xAE97BC, 0xAE97DC) |
-| 2 | `Pack_Slope8` | `app/shared/unknown_46c730.cpp:393` | a horizon slope as the high bits of its float, saturating, and back (0x46EE60 / 0x46EEB0: 8 bits; 0x46EEE0 / 0x46EF30: |
-| 2 | `r` | `app/shared/unknown_46c730.cpp:1124` | builder |
+| 2 | `LandClass::Upload_Lightmap` | `app/shared/unknown_46c730.cpp:250` | builder |
+| 2 | `min` | `app/shared/unknown_46c730.cpp:250` | builder: parameter of LandClass::Upload_Lightmap |
+| 2 | `max` | `app/shared/unknown_46c730.cpp:250` | builder: parameter of LandClass::Upload_Lightmap |
+| 2 | `surface` | `app/shared/unknown_46c730.cpp:252` | builder |
+| 2 | `size` | `app/shared/unknown_46c730.cpp:255` | builder |
+| 2 | `words` | `app/shared/unknown_46c730.cpp:256` | builder |
+| 2 | `LandClass::Lightmap_Thread` | `app/shared/unknown_46c730.cpp:274` | builder |
+| 2 | `land` | `app/shared/unknown_46c730.cpp:274` | builder: parameter of LandClass::Lightmap_Thread |
+| 2 | `LandClass::Update_Lightmap_Full` | `app/shared/unknown_46c730.cpp:288` | builder |
+| 2 | `lighting` | `app/shared/unknown_46c730.cpp:288` | builder: parameter of LandClass::Update_Lightmap_Full |
+| 2 | `min` | `app/shared/unknown_46c730.cpp:296` | builder |
+| 2 | `max` | `app/shared/unknown_46c730.cpp:297` | builder |
+| 2 | `size` | `app/shared/unknown_46c730.cpp:300` | builder |
+| 2 | `LandClass::Update_Lightmap_ManualThreaded` | `app/shared/unknown_46c730.cpp:309` | builder |
+| 2 | `lighting` | `app/shared/unknown_46c730.cpp:309` | builder: parameter of LandClass::Update_Lightmap_ManualThreaded |
+| 2 | `size` | `app/shared/unknown_46c730.cpp:312` | builder |
+| 2 | `min` | `app/shared/unknown_46c730.cpp:328` | builder |
+| 2 | `max` | `app/shared/unknown_46c730.cpp:329` | builder |
+| 2 | `LandClass::Update_Lightmap_Threaded` | `app/shared/unknown_46c730.cpp:343` | builder |
+| 2 | `lighting` | `app/shared/unknown_46c730.cpp:343` | builder: parameter of LandClass::Update_Lightmap_Threaded |
+| 2 | `size` | `app/shared/unknown_46c730.cpp:351` | builder |
+| 2 | `min` | `app/shared/unknown_46c730.cpp:359` | builder |
+| 2 | `max` | `app/shared/unknown_46c730.cpp:360` | builder |
+| 2 | `min` | `app/shared/unknown_46c730.cpp:373` | builder |
+| 2 | `max` | `app/shared/unknown_46c730.cpp:374` | builder |
+| 2 | `size` | `app/shared/unknown_46c730.cpp:377` | builder |
+| 2 | `LandClass::Compute_Horizons` | `app/shared/unknown_46c730.cpp:456` | builder |
+| 2 | `ini` | `app/shared/unknown_46c730.cpp:456` | builder: parameter of LandClass::Compute_Horizons |
+| 2 | `index` | `app/shared/unknown_46c730.cpp:458` | builder |
+| 2 | `casters` | `app/shared/unknown_46c730.cpp:459` | builder |
+| 2 | `section` | `app/shared/unknown_46c730.cpp:460` | builder |
+| 2 | `asset` | `app/shared/unknown_46c730.cpp:463` | builder |
+| 2 | `caster` | `app/shared/unknown_46c730.cpp:465` | builder |
+| 2 | `scale` | `app/shared/unknown_46c730.cpp:467` | builder |
+| 2 | `tm` | `app/shared/unknown_46c730.cpp:469` | builder |
+| 2 | `text` | `app/shared/unknown_46c730.cpp:470` | builder |
+| 2 | `token` | `app/shared/unknown_46c730.cpp:472` | builder |
+| 2 | `for` | `app/shared/unknown_46c730.cpp:473` | builder |
+| 2 | `for` | `app/shared/unknown_46c730.cpp:474` | builder |
+| 2 | `heights` | `app/shared/unknown_46c730.cpp:487` | builder |
+| 2 | `mask` | `app/shared/unknown_46c730.cpp:488` | builder |
+| 2 | `field_heights` | `app/shared/unknown_46c730.cpp:489` | builder |
+| 2 | `LandClass::Load_PLD` | `app/shared/unknown_46c730.cpp:514` | builder |
+| 2 | `filename` | `app/shared/unknown_46c730.cpp:514` | builder: parameter of LandClass::Load_PLD |
+| 2 | `file` | `app/shared/unknown_46c730.cpp:516` | builder |
+| 2 | `count` | `app/shared/unknown_46c730.cpp:518` | builder |
+| 2 | `LandClass::Save_PLD` | `app/shared/unknown_46c730.cpp:535` | builder |
+| 2 | `filename` | `app/shared/unknown_46c730.cpp:535` | builder: parameter of LandClass::Save_PLD |
+| 2 | `file` | `app/shared/unknown_46c730.cpp:537` | builder |
+| 2 | `count` | `app/shared/unknown_46c730.cpp:539` | builder |
+| 2 | `LandDirectionX` | `app/shared/unknown_46c730.cpp:553` | the eight compass directions' unit vectors x (1 - 1/sqrt 2) mixes, per direction (0xAE97BC, 0xAE97DC) |
+| 2 | `Pack_Slope8` | `app/shared/unknown_46c730.cpp:557` | a horizon slope as the high bits of its float, saturating, and back (0x46EE60 / 0x46EEB0: 8 bits; 0x46EEE0 / 0x46EF30: |
+| 2 | `slope` | `app/shared/unknown_46c730.cpp:559` | builder: parameter of Pack_Slope8 |
+| 2 | `code` | `app/shared/unknown_46c730.cpp:561` | builder |
+| 2 | `Unpack_Slope8` | `app/shared/unknown_46c730.cpp:572` | builder |
+| 2 | `code` | `app/shared/unknown_46c730.cpp:572` | builder: parameter of Unpack_Slope8 |
+| 2 | `bits` | `app/shared/unknown_46c730.cpp:574` | builder |
+| 2 | `Pack_Slope16` | `app/shared/unknown_46c730.cpp:578` | builder |
+| 2 | `slope` | `app/shared/unknown_46c730.cpp:578` | builder: parameter of Pack_Slope16 |
+| 2 | `Unpack_Slope16` | `app/shared/unknown_46c730.cpp:589` | builder |
+| 2 | `code` | `app/shared/unknown_46c730.cpp:589` | builder: parameter of Unpack_Slope16 |
+| 2 | `bits` | `app/shared/unknown_46c730.cpp:591` | builder |
+| 2 | `bits` | `app/shared/unknown_46c730.cpp:602` | builder |
+| 2 | `half_pi` | `app/shared/unknown_46c730.cpp:603` | builder |
+| 2 | `one_over_two_pi` | `app/shared/unknown_46c730.cpp:604` | builder |
+| 2 | `angle` | `app/shared/unknown_46c730.cpp:605` | builder |
+| 2 | `area` | `app/shared/unknown_46c730.cpp:607` | builder |
+| 2 | `r` | `app/shared/unknown_46c730.cpp:1221` | builder |
 | 2 | `unknown_474530.cpp` | `app/shared/unknown_474530.cpp:52` | a quad's four corners at a height into the sea's vertex list. A macro: Render 0x474B30 inlines all 36 Adds and |
-| 2 | `unknown_474530.cpp` | `app/shared/unknown_474530.cpp:318` | the .dcb's first word (0x4795D0, 0x479A50) |
-| 2 | `LandDecorationRecordStruct` | `app/shared/unknown_474530.cpp:321` | a decoration as the .dcb keeps it, 0x20 bytes (0x479A50): no height, the reader puts it on the ground |
-| 2 | `DecorationVertexStruct` | `app/shared/unknown_474530.cpp:481` | a decoration vertex, FVF 0x112 (0x47C6A0; the patch records' buffers, 0x47A2F0); plain floats: 0x47DE10 copies it as one block |
-| 2 | `scale` | `app/shared/unknown_474530.cpp:571` | after what it does |
-| 2 | `LandVertexStruct` | `app/shared/unknown_474530.cpp:893` | the patch vertex, FVF 0x202 (0x4746C0) |
+| 2 | `LandPatchClass::LandPatchClass` | `app/shared/unknown_474530.cpp:62` | builder |
+| 2 | `land` | `app/shared/unknown_474530.cpp:62` | builder: parameter of LandPatchClass::LandPatchClass |
+| 2 | `LandPatchClass::~LandPatchClass` | `app/shared/unknown_474530.cpp:76` | builder |
+| 2 | `LandVertexStruct` | `app/shared/unknown_474530.cpp:82` | the patch vertex, FVF 0x202 (0x4746C0) |
+| 2 | `X` | `app/shared/unknown_474530.cpp:85` | builder |
+| 2 | `Y` | `app/shared/unknown_474530.cpp:86` | builder |
+| 2 | `Z` | `app/shared/unknown_474530.cpp:87` | builder |
+| 2 | `U1` | `app/shared/unknown_474530.cpp:88` | builder |
+| 2 | `V1` | `app/shared/unknown_474530.cpp:89` | builder |
+| 2 | `U2` | `app/shared/unknown_474530.cpp:90` | builder |
+| 2 | `V2` | `app/shared/unknown_474530.cpp:91` | builder |
+| 2 | `LandPatchClass::Init` | `app/shared/unknown_474530.cpp:94` | builder |
+| 2 | `size` | `app/shared/unknown_474530.cpp:94` | builder: parameter of LandPatchClass::Init |
+| 2 | `detail_u` | `app/shared/unknown_474530.cpp:94` | builder: parameter of LandPatchClass::Init |
+| 2 | `detail_v` | `app/shared/unknown_474530.cpp:94` | builder: parameter of LandPatchClass::Init |
+| 2 | `LandPatchClass::Build_Vertices` | `app/shared/unknown_474530.cpp:104` | builder |
+| 2 | `detail_u` | `app/shared/unknown_474530.cpp:104` | builder: parameter of LandPatchClass::Build_Vertices |
+| 2 | `detail_v` | `app/shared/unknown_474530.cpp:104` | builder: parameter of LandPatchClass::Build_Vertices |
+| 2 | `lowest` | `app/shared/unknown_474530.cpp:106` | builder |
+| 2 | `highest` | `app/shared/unknown_474530.cpp:107` | builder |
+| 2 | `inv_size` | `app/shared/unknown_474530.cpp:108` | builder |
+| 2 | `vscale` | `app/shared/unknown_474530.cpp:109` | builder |
+| 2 | `height_scale` | `app/shared/unknown_474530.cpp:110` | builder |
+| 2 | `lock` | `app/shared/unknown_474530.cpp:112` | builder |
+| 2 | `vertex` | `app/shared/unknown_474530.cpp:113` | builder |
+| 2 | `height` | `app/shared/unknown_474530.cpp:119` | builder |
+| 2 | `LandPatchRecordClass::LandPatchRecordClass` | `app/shared/unknown_474530.cpp:136` | builder |
+| 2 | `LandClass::Build_Index_Buffers` | `app/shared/unknown_474530.cpp:351` | builder |
+| 2 | `size` | `app/shared/unknown_474530.cpp:351` | builder: parameter of LandClass::Build_Index_Buffers |
+| 2 | `level` | `app/shared/unknown_474530.cpp:353` | builder |
+| 2 | `step` | `app/shared/unknown_474530.cpp:355` | builder |
+| 2 | `quads` | `app/shared/unknown_474530.cpp:356` | builder |
+| 2 | `lock` | `app/shared/unknown_474530.cpp:360` | builder |
+| 2 | `index` | `app/shared/unknown_474530.cpp:361` | builder |
+| 2 | `forward` | `app/shared/unknown_474530.cpp:362` | builder |
+| 2 | `for` | `app/shared/unknown_474530.cpp:363` | builder |
+| 2 | `for` | `app/shared/unknown_474530.cpp:365` | builder |
+| 2 | `corner` | `app/shared/unknown_474530.cpp:376` | builder |
+| 2 | `for` | `app/shared/unknown_474530.cpp:377` | builder |
+| 2 | `lock` | `app/shared/unknown_474530.cpp:391` | builder |
+| 2 | `index` | `app/shared/unknown_474530.cpp:392` | builder |
+| 2 | `unknown_474530.cpp` | `app/shared/unknown_474530.cpp:440` | the .dcb's first word (0x4795D0, 0x479A50) |
+| 2 | `LandDecorationRecordStruct` | `app/shared/unknown_474530.cpp:443` | a decoration as the .dcb keeps it, 0x20 bytes (0x479A50): no height, the reader puts it on the ground |
+| 2 | `LandClass::Save_Decorations` | `app/shared/unknown_474530.cpp:605` | builder |
+| 2 | `names` | `app/shared/unknown_474530.cpp:605` | builder: parameter of LandClass::Save_Decorations |
+| 2 | `decorations` | `app/shared/unknown_474530.cpp:605` | builder: parameter of LandClass::Save_Decorations |
+| 2 | `filename` | `app/shared/unknown_474530.cpp:605` | builder: parameter of LandClass::Save_Decorations |
+| 2 | `count` | `app/shared/unknown_474530.cpp:607` | builder |
+| 2 | `decoration_count` | `app/shared/unknown_474530.cpp:608` | builder |
+| 2 | `file` | `app/shared/unknown_474530.cpp:612` | builder |
+| 2 | `id` | `app/shared/unknown_474530.cpp:614` | builder |
+| 2 | `name` | `app/shared/unknown_474530.cpp:618` | builder |
+| 2 | `record` | `app/shared/unknown_474530.cpp:625` | builder |
+| 2 | `rotation` | `app/shared/unknown_474530.cpp:627` | builder |
+| 2 | `pos` | `app/shared/unknown_474530.cpp:628` | builder |
+| 2 | `DecorationVertexStruct` | `app/shared/unknown_474530.cpp:639` | a decoration vertex, FVF 0x112 (0x47C6A0; the patch records' buffers, 0x47A2F0); plain floats: 0x47DE10 copies it as one block |
+| 2 | `scale` | `app/shared/unknown_474530.cpp:729` | after what it does |
 | 2 | `type` | `app/shared/unknown_480b10.h:30` | builder: parameter of SplineLightClass |
 | 2 | `ini` | `app/shared/unknown_480b10.h:30` | builder: parameter of SplineLightClass |
 | 2 | `name` | `app/shared/unknown_480b10.h:30` | builder: parameter of SplineLightClass |
@@ -33503,51 +33670,51 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 3 | `Get_Value` | `app/shared/kv_tripl.h:67` | agree qwen+sonnet: describes what it does |
 | 3 | `Index` | `app/shared/kv_tripl.h:73` | agree qwen+sonnet: describes what it does |
 | 3 | `Replace_Char` | `app/shared/kv_util.cpp:18` | agree qwen+sonnet: describes what it does |
-| 3 | `Draw_Base` | `app/shared/land.h:86` | agree qwen+sonnet; was Draw_Strip |
-| 3 | `VertexBuffer` | `app/shared/land.h:91` | agree qwen+sonnet |
-| 3 | `TreeVertexBuffer` | `app/shared/land.h:115` | agree qwen+sonnet; was Unknown00 |
-| 3 | `TreeIndexBuffer` | `app/shared/land.h:116` | agree qwen+sonnet; was Unknown04 |
-| 3 | `ShadowVertexBuffer` | `app/shared/land.h:117` | agree qwen+sonnet; was Unknown08 |
-| 3 | `ShadowIndexBuffer` | `app/shared/land.h:118` | agree qwen+sonnet; was Unknown0C |
-| 3 | `TreeVertexCount` | `app/shared/land.h:119` | agree qwen+sonnet; was Unknown10 |
-| 3 | `TreeIndexCount` | `app/shared/land.h:120` | agree qwen+sonnet; was Unknown14 |
-| 3 | `ShadowVertexCount` | `app/shared/land.h:121` | agree qwen+sonnet; was Unknown18 |
-| 3 | `MAX_LOD_LEVELS` | `app/shared/land.h:139` | agree qwen+sonnet; was MAX_LEVELS: the per-level arrays at +0x94..+0xE0 (5 each) |
-| 3 | `MAX_SEA_PASSES` | `app/shared/land.h:140` | agree qwen+sonnet; was MAX_SEAS: the sea arrays at +0x140..+0x170 (2 each; Load_Assets clamps to 2) |
-| 3 | `Get_Color` | `app/shared/land.h:165` | agree qwen+sonnet |
-| 3 | `Save_Sea_Mask` | `app/shared/land.h:168` | agree qwen+sonnet |
-| 3 | `Set_Dirty` | `app/shared/land.h:178` | agree qwen+sonnet |
-| 3 | `Load_Decorations_Ini` | `app/shared/land.h:186` | agree qwen+sonnet |
-| 3 | `Generate_Decorations` | `app/shared/land.h:191` | agree qwen+sonnet; was Create_Decorations |
-| 3 | `Has_Sea` | `app/shared/land.h:194` | agree qwen+sonnet |
-| 3 | `Build_Index_Buffers` | `app/shared/land.h:201` | agree qwen+sonnet: the strip and edge index buffers of each level for patches of size vertices a side (0x478240) |
-| 3 | `Load_PLD` | `app/shared/land.h:208` | agree qwen+sonnet |
-| 3 | `Compute_Sky_Light` | `app/shared/land.h:220` | agree qwen+sonnet; was Unknown_472F80 |
-| 3 | `Compute_Horizon_Row_Down` | `app/shared/land.h:228` | agree qwen+sonnet; was Unknown_473BC0 |
-| 3 | `Set_Lighting` | `app/shared/land.h:232` | agree qwen+sonnet |
-| 3 | `LightmapSwapCount` | `app/shared/land.h:239` | agree qwen+sonnet; was LightmapSerial |
-| 3 | `IndexBuffers` | `app/shared/land.h:241` | agree qwen+sonnet; was StripBuffers: a level's triangle strip over a patch (Build_Index_Buffers 0x478240) |
-| 3 | `EdgeIndexBuffers` | `app/shared/land.h:243` | agree qwen+sonnet; was EdgeBuffers: a level's edge fans, four sides (none at level 0) |
-| 3 | `CameraCellZ` | `app/shared/land.h:257` | agree qwen+sonnet: +0x114, the camera's cell (patch units) at the last Update_Patches 0x46B3C0 |
-| 3 | `SeaTextures` | `app/shared/land.h:270` | agree qwen+sonnet: +0x140, the sea swatch's textures, pass x stage (Load_Assets 0x4691D0) |
-| 3 | `SeaMaterials` | `app/shared/land.h:272` | agree qwen+sonnet: +0x158, the swatch's material per pass |
-| 3 | `TreeTexture` | `app/shared/land.h:276` | agree qwen+sonnet; was Unknown178 |
-| 3 | `TreeShader` | `app/shared/land.h:277` | agree qwen+sonnet; was Unknown17C |
-| 3 | `TreeMaterial` | `app/shared/land.h:278` | agree qwen+sonnet; was Unknown180 |
-| 3 | `ShadowShader` | `app/shared/land.h:279` | agree qwen+sonnet; was Unknown184 |
-| 3 | `ShadowMaterial` | `app/shared/land.h:280` | agree qwen+sonnet; was Unknown188 |
-| 3 | `HasTrees` | `app/shared/land.h:282` | agree qwen+sonnet; was Unknown190 |
-| 3 | `HasShadows` | `app/shared/land.h:283` | agree qwen+sonnet; was Unknown191 |
-| 3 | `DecorationsEnabled` | `app/shared/land.h:284` | agree qwen+sonnet; was Unknown192 |
-| 3 | `Lighting` | `app/shared/land.h:288` | agree qwen+sonnet |
-| 3 | `UpdateMin` | `app/shared/land.h:290` | agree qwen+sonnet |
-| 3 | `NormalIndices` | `app/shared/land.h:295` | agree qwen+sonnet; was Unknown1E4 |
-| 3 | `HorizonWest` | `app/shared/land.h:296` | agree qwen+sonnet; was Unknown1E8 |
-| 3 | `HorizonEast` | `app/shared/land.h:297` | agree qwen+sonnet; was Unknown1EC |
-| 3 | `NormalTable` | `app/shared/land.h:302` | agree qwen+sonnet; was Normals |
-| 3 | `LightmapPixels` | `app/shared/land.h:309` | agree qwen+sonnet; was Unknown120C |
-| 3 | `ColorAlpha` | `app/shared/land.h:311` | agree qwen+sonnet; was Unknown1214 |
-| 3 | `Projectors` | `app/shared/land.h:312` | agree qwen+sonnet; was Unknown1218 |
+| 3 | `Draw_Base` | `app/shared/land.h:85` | agree qwen+sonnet; was Draw_Strip |
+| 3 | `VertexBuffer` | `app/shared/land.h:90` | agree qwen+sonnet |
+| 3 | `TreeVertexBuffer` | `app/shared/land.h:114` | agree qwen+sonnet; was Unknown00 |
+| 3 | `TreeIndexBuffer` | `app/shared/land.h:115` | agree qwen+sonnet; was Unknown04 |
+| 3 | `ShadowVertexBuffer` | `app/shared/land.h:116` | agree qwen+sonnet; was Unknown08 |
+| 3 | `ShadowIndexBuffer` | `app/shared/land.h:117` | agree qwen+sonnet; was Unknown0C |
+| 3 | `TreeVertexCount` | `app/shared/land.h:118` | agree qwen+sonnet; was Unknown10 |
+| 3 | `TreeIndexCount` | `app/shared/land.h:119` | agree qwen+sonnet; was Unknown14 |
+| 3 | `ShadowVertexCount` | `app/shared/land.h:120` | agree qwen+sonnet; was Unknown18 |
+| 3 | `MAX_LOD_LEVELS` | `app/shared/land.h:138` | agree qwen+sonnet; was MAX_LEVELS: the per-level arrays at +0x94..+0xE0 (5 each) |
+| 3 | `MAX_SEA_PASSES` | `app/shared/land.h:139` | agree qwen+sonnet; was MAX_SEAS: the sea arrays at +0x140..+0x170 (2 each; Load_Assets clamps to 2) |
+| 3 | `Get_Color` | `app/shared/land.h:164` | agree qwen+sonnet |
+| 3 | `Save_Sea_Mask` | `app/shared/land.h:167` | agree qwen+sonnet |
+| 3 | `Set_Dirty` | `app/shared/land.h:177` | agree qwen+sonnet |
+| 3 | `Load_Decorations_Ini` | `app/shared/land.h:185` | agree qwen+sonnet |
+| 3 | `Generate_Decorations` | `app/shared/land.h:190` | agree qwen+sonnet; was Create_Decorations |
+| 3 | `Has_Sea` | `app/shared/land.h:193` | agree qwen+sonnet |
+| 3 | `Build_Index_Buffers` | `app/shared/land.h:200` | agree qwen+sonnet: the strip and edge index buffers of each level for patches of size vertices a side (0x478240) |
+| 3 | `Load_PLD` | `app/shared/land.h:207` | agree qwen+sonnet |
+| 3 | `Compute_Sky_Light` | `app/shared/land.h:219` | agree qwen+sonnet; was Unknown_472F80 |
+| 3 | `Compute_Horizon_Row_Down` | `app/shared/land.h:227` | agree qwen+sonnet; was Unknown_473BC0 |
+| 3 | `Set_Lighting` | `app/shared/land.h:231` | agree qwen+sonnet |
+| 3 | `LightmapSwapCount` | `app/shared/land.h:238` | agree qwen+sonnet; was LightmapSerial |
+| 3 | `IndexBuffers` | `app/shared/land.h:240` | agree qwen+sonnet; was StripBuffers: a level's triangle strip over a patch (Build_Index_Buffers 0x478240) |
+| 3 | `EdgeIndexBuffers` | `app/shared/land.h:242` | agree qwen+sonnet; was EdgeBuffers: a level's edge fans, four sides (none at level 0) |
+| 3 | `CameraCellZ` | `app/shared/land.h:256` | agree qwen+sonnet: +0x114, the camera's cell (patch units) at the last Update_Patches 0x46B3C0 |
+| 3 | `SeaTextures` | `app/shared/land.h:269` | agree qwen+sonnet: +0x140, the sea swatch's textures, pass x stage (Load_Assets 0x4691D0) |
+| 3 | `SeaMaterials` | `app/shared/land.h:271` | agree qwen+sonnet: +0x158, the swatch's material per pass |
+| 3 | `TreeTexture` | `app/shared/land.h:275` | agree qwen+sonnet; was Unknown178 |
+| 3 | `TreeShader` | `app/shared/land.h:276` | agree qwen+sonnet; was Unknown17C |
+| 3 | `TreeMaterial` | `app/shared/land.h:277` | agree qwen+sonnet; was Unknown180 |
+| 3 | `ShadowShader` | `app/shared/land.h:278` | agree qwen+sonnet; was Unknown184 |
+| 3 | `ShadowMaterial` | `app/shared/land.h:279` | agree qwen+sonnet; was Unknown188 |
+| 3 | `HasTrees` | `app/shared/land.h:281` | agree qwen+sonnet; was Unknown190 |
+| 3 | `HasShadows` | `app/shared/land.h:282` | agree qwen+sonnet; was Unknown191 |
+| 3 | `DecorationsEnabled` | `app/shared/land.h:283` | agree qwen+sonnet; was Unknown192 |
+| 3 | `Lighting` | `app/shared/land.h:287` | agree qwen+sonnet |
+| 3 | `UpdateMin` | `app/shared/land.h:289` | agree qwen+sonnet |
+| 3 | `NormalIndices` | `app/shared/land.h:294` | agree qwen+sonnet; was Unknown1E4 |
+| 3 | `HorizonWest` | `app/shared/land.h:295` | agree qwen+sonnet; was Unknown1E8 |
+| 3 | `HorizonEast` | `app/shared/land.h:296` | agree qwen+sonnet; was Unknown1EC |
+| 3 | `NormalTable` | `app/shared/land.h:301` | agree qwen+sonnet; was Normals |
+| 3 | `LightmapPixels` | `app/shared/land.h:308` | agree qwen+sonnet; was Unknown120C |
+| 3 | `ColorAlpha` | `app/shared/land.h:310` | agree qwen+sonnet; was Unknown1214 |
+| 3 | `Projectors` | `app/shared/land.h:311` | agree qwen+sonnet; was Unknown1218 |
 | 3 | `LandLightingStruct` | `app/shared/land_lighting.h:25` | agree qwen+sonnet |
 | 3 | `LandDMapVertexStruct` | `app/shared/landdmap.cpp:315` | agree qwen+sonnet |
 | 3 | `Normal` | `app/shared/landdmap.cpp:318` | agree qwen+sonnet: +0x0C, (0, 0, 1, 0) |
@@ -33930,10 +34097,10 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 3 | `SectionName` | `app/shared/unique_design_id_lookup.h:41` | agree qwen+sonnet; was Section: describes what it holds |
 | 3 | `RenderStateLinkClass` | `app/shared/unknown_45a090.h:13` | agree qwen+sonnet; was Unknown45A090Class: neutral (D10) |
 | 3 | `SortLevel` | `app/shared/unknown_466920.h:32` | agree qwen+sonnet: Get_Sort_Level's |
-| 3 | `LandDirectionX` | `app/shared/unknown_46c730.cpp:390` | agree qwen+sonnet |
-| 3 | `Pack_Slope8` | `app/shared/unknown_46c730.cpp:395` | agree qwen+sonnet |
-| 3 | `DecorationVertexStruct` | `app/shared/unknown_474530.cpp:482` | agree qwen+sonnet; was LandDecorationVertexStruct |
-| 3 | `Find_Decoration_Mesh` | `app/shared/unknown_474530.cpp:535` | agree qwen+sonnet; was Land_Find_Decoration_Mesh: after what it does |
+| 3 | `LandDirectionX` | `app/shared/unknown_46c730.cpp:554` | agree qwen+sonnet |
+| 3 | `Pack_Slope8` | `app/shared/unknown_46c730.cpp:559` | agree qwen+sonnet |
+| 3 | `DecorationVertexStruct` | `app/shared/unknown_474530.cpp:640` | agree qwen+sonnet; was LandDecorationVertexStruct |
+| 3 | `Find_Decoration_Mesh` | `app/shared/unknown_474530.cpp:693` | agree qwen+sonnet; was Land_Find_Decoration_Mesh: after what it does |
 | 3 | `SplineLightClass` | `app/shared/unknown_480b10.h:27` | agree qwen+sonnet |
 | 3 | `SplineLightClass` | `app/shared/unknown_480b10.h:30` | agree qwen+sonnet: what they are |
 | 3 | `Update_Light` | `app/shared/unknown_480b10.h:34` | agree qwen+sonnet; was Update: what it does |
@@ -34201,7 +34368,7 @@ The thunk order: retail's decorated name hashes into its slot of LINK's thunk ta
 | probable | `Add_Pairs` | `app/shared/shipcust_desc.h:67` |
 | probable | `Add_Pairs` | `app/shared/shipcust_desc.h:92` |
 | probable | `Add_Pairs` | `app/shared/unknown_login_data.h:73` |
-| probable | `Add_Projector` | `app/shared/land.h:175` |
+| probable | `Add_Projector` | `app/shared/land.h:174` |
 | probable | `Add_Sub_Object` | `app/client/slot_data_render.h:66` |
 | probable | `Add_To_List` | `app/shared/rs.h:57` |
 | probable | `Add_To_View` | `app/client/pip_scene.h:37` |
@@ -34228,7 +34395,7 @@ The thunk order: retail's decorated name hashes into its slot of LINK's thunk ta
 | probable | `CheckGadgetClass` | `app/client/unknown_7e7e00.h:23` |
 | probable | `Check_Mailslot` | `app/shared/spln_db.h:148` |
 | probable | `Clear_Paths` | `app/client/starmap_pip.h:104` |
-| probable | `Clear_Projectors` | `app/shared/land.h:176` |
+| probable | `Clear_Projectors` | `app/shared/land.h:175` |
 | probable | `ClientObjectClass::Is_Decoration` | `app/client/co.cpp:1175` |
 | probable | `ClientObjectClass::Is_Light` | `app/client/co.cpp:1082` |
 | probable | `ClientObjectClass::Is_Manufacturing_Lab` | `app/client/co.cpp:1177` |
@@ -34245,7 +34412,7 @@ The thunk order: retail's decorated name hashes into its slot of LINK's thunk ta
 | probable | `Create` | `app/shared/lookup_table.cpp:318` |
 | probable | `Create_Definition` | `app/shared/definition_manager.h:102` |
 | probable | `Create_Definition` | `app/shared/ini_manager.h:35` |
-| probable | `Create_Land` | `app/shared/land.h:147` |
+| probable | `Create_Land` | `app/shared/land.h:146` |
 | probable | `Create_Main_Window` | `app/input/w32window.h:8` |
 | probable | `Create_Shortcut_Gadget` | `app/client/ui_scut_gadgets.h:45` |
 | probable | `Create_Shortcut_Gadget` | `app/client/ui_slot_scut.h:29` |

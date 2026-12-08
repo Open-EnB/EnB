@@ -334,6 +334,16 @@ bool LandClass::Load_Assets(const char *ini_name, bool flag)
 	return true;
 }
 
+LandClass *LandClass::Create_Land(const char *ini_name, bool flag)
+{
+	LandClass *land = new LandClass;	// NAME 2 builder
+	if (!land->Load_Assets(ini_name, flag)) {
+		REF_PTR_RELEASE(land);
+	}
+	land->Flag = flag;
+	return land;
+}
+
 LandClass::~LandClass(void)
 {
 	if (Thread != NULL) {
@@ -389,43 +399,6 @@ LandClass::~LandClass(void)
 	Unknown_466F10();
 }
 
-bool LandClass::Save_Sea_Mask(const char *filename)
-{
-	bool has_sea = HasSea;
-	if (!has_sea) {
-		return has_sea;
-	}
-	unsigned int size = Field->Get_Size();
-	unsigned char *mask = new unsigned char[size * size];
-	unsigned int row = 0;
-	for (unsigned int j = 0; j < size; j++) {
-		for (unsigned int i = 0; i < size; i++) {
-			if (Field->Get_Height(i, j) < SeaLevel) {
-				mask[row + i] = 0;
-			} else {
-				mask[row + i] = 0xFF;
-			}
-		}
-		row += size;
-	}
-	Targa targa;
-	memset(&targa.Header, 0, sizeof(targa.Header));
-	targa.Header.ImageType = 3;
-	targa.Header.Width = (short)size;
-	targa.Header.Height = (short)size;
-	targa.Header.PixelDepth = 8;
-	targa.SetImage((char *)mask);
-	FileClass *file = _TheWritingFileFactory->Get_File(filename);
-	if (file != NULL) {
-		file->Create();
-		file->Close();
-		_TheWritingFileFactory->Return_File(file);
-	}
-	targa.Save(filename, TGAF_IMAGE, false);
-	delete [] mask;
-	return true;
-}
-
 // NOT EXACT 0x46AA40: register-only by eye, explain.py says field-offset (58 masked rows, 22 with the registers masked: in the second
 // neighbour ecx / edx are swapped, in the third the client keeps cell.I in ebp across the push). A std::queue and the
 // patches indexed at each use give the client's frame 0x7C and inlining: the seed push_back 0x46BF70 out of line, the
@@ -478,41 +451,6 @@ void LandClass::Limit_Levels(int x, int y)
 			queue.pop();
 		}
 	}
-}
-
-LandClass *LandClass::Create_Land(const char *ini_name, bool flag)
-{
-	LandClass *land = new LandClass;
-	if (!land->Load_Assets(ini_name, flag)) {
-		REF_PTR_RELEASE(land);
-	}
-	land->Flag = flag;
-	return land;
-}
-
-RenderObjClass *LandClass::Clone(void) const
-{
-	return NULL;
-}
-
-int LandClass::Class_ID(void) const
-{
-	return CLASSID_LAND;
-}
-
-bool LandClass::Cast_Ray(RayCollisionTestClass &raytest)
-{
-	return Field->Cast_Ray(raytest);
-}
-
-bool LandClass::Cast_AABox(AABoxCollisionTestClass &boxtest)
-{
-	return Field->Cast_AABox(boxtest);
-}
-
-bool LandClass::Cast_OBBox(OBBoxCollisionTestClass &boxtest)
-{
-	return Field->Cast_OBBox(boxtest);
 }
 
 // NOT EXACT 0x46B3C0: shape (7 masked rows, B10 2026-11-28: the matrix from its 16 floats, max as size += corner, the distance written out under WWMath::Sqrt, the field scale read by value per expression (Get_Scale), the size scaled by it, the corner copied into min after the size; left: the client consumes inv_extent at the last cell product, ours pops it after the change test; attempts.csv 0x46B3C0)
@@ -623,6 +561,43 @@ void LandClass::Set_Color(const Vector2 &pos, const Vector3 &color)
 	Colors[index++] = (unsigned char)(color.Z * 255.0f);
 	Colors[index++] = (unsigned char)(color.Y * 255.0f);
 	Colors[index] = (unsigned char)(color.X * 255.0f);
+}
+
+bool LandClass::Save_Sea_Mask(const char *filename)	// NAME 2 builder [filename 2]
+{
+	bool has_sea = HasSea;	// NAME 2 builder
+	if (!has_sea) {
+		return has_sea;
+	}
+	unsigned int size = Field->Get_Size();	// NAME 2 builder
+	unsigned char *mask = new unsigned char[size * size];	// NAME 2 builder
+	unsigned int row = 0;	// NAME 2 builder
+	for (unsigned int j = 0; j < size; j++) {	// NAME 1 neutral
+		for (unsigned int i = 0; i < size; i++) {	// NAME 1 neutral
+			if (Field->Get_Height(i, j) < SeaLevel) {
+				mask[row + i] = 0;
+			} else {
+				mask[row + i] = 0xFF;
+			}
+		}
+		row += size;
+	}
+	Targa targa;	// NAME 2 builder
+	memset(&targa.Header, 0, sizeof(targa.Header));
+	targa.Header.ImageType = 3;
+	targa.Header.Width = (short)size;
+	targa.Header.Height = (short)size;
+	targa.Header.PixelDepth = 8;
+	targa.SetImage((char *)mask);
+	FileClass *file = _TheWritingFileFactory->Get_File(filename);	// NAME 2 builder
+	if (file != NULL) {
+		file->Create();
+		file->Close();
+		_TheWritingFileFactory->Return_File(file);
+	}
+	targa.Save(filename, TGAF_IMAGE, false);
+	delete [] mask;
+	return true;
 }
 
 /*
