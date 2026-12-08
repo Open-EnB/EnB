@@ -1230,9 +1230,7 @@ by demangled form; the same file against libs/sgistl gives our own names back (t
 - The 2002 build was compiled by the same VC6 SP4 (rich header: C++ 12.00.8799 x 1,011): the compiler dates nothing
   here; SGI's hash containers were Westwood's own addition to VC6's Dinkumware library, kept from about 1997.
 
-libs/sgistl now carries 3.0's identifiers for its types and member functions (`sgistl_adapt.py` ID30; data
-members and code stay 3.3's): the full verify gains and loses nothing; our build's off hash-container names are
-3.0's (the control gives back 609 of the state's 634).
+libs/sgistl now carries 3.0's identifiers for its types and member functions (`sgistl_adapt.py` ID30; data members and code stay 3.3's), and on `run/2026-12-07` (`8a959f5e6`) standalone `_Bucket_allocator` + SGI 3.0 `static const int __stl_num_primes = 28` without `ul` suffixes eliminated all 15 explicit `hash_map` specialization hacks (+6 exact, 3 unrecovered STL losses `buff_database:0x677410`, `control_keys_manager:0x71D2F0`, `option:0x7F1470`).
 
 **Classes named inside template arguments and parameters (`tier2_eval.py --contained`).** A class owns, besides its
 methods' slots, every slot whose name spells it as a type (only names our source declares as a class / struct:
