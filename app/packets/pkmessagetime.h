@@ -29,8 +29,8 @@ public:
 	virtual bool Process_Packet(void *client);	// +0x08 0x736800 (cpacket.cpp)
 	virtual int Get_Data_Size();	// +0x0C 0x89E830
 	virtual int Get_Debug_String(char *buffer, int len);	// +0x10 0x89E850  // NAME 5 thunk confirmed [buffer 2, len 2]; was Print
-	virtual int Get_Channel() { return(-2); }	// +0x18 0x89E650
 	virtual int Get_Priority() { return(0); }	// +0x1C 0x89E630
+	virtual int Get_Channel() { return(-2); }	// +0x18 0x89E650  // NAME 5 thunk confirmed: override
 
 	time_t Time;	// +0x0C (4 bytes as they are)  // NAME 2 gen: the client's Print text 'Time='
 	unsigned char Color;	// +0x10 (1 byte as it is)  // NAME 3 agree qwen+sonnet: (2 gen) / the client's Print text 'Color='

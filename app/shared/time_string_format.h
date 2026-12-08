@@ -15,6 +15,7 @@ public:
 	// left alone (set by Format)
 	TimeStringFormatClass(const MillisecondsClass &largest, const MillisecondsClass &smallest, const MillisecondsClass &minimum)
 		: Largest(largest), Smallest(smallest), Minimum(minimum) { RemainingTime = 0; }
+	~TimeStringFormatClass();  // NAME 2 builder: explicit dtor order
 
 	std::string Format(const MillisecondsClass &time);  // NAME 2: what it does
 

@@ -65,7 +65,7 @@ void LookupTableManagerClass::Shutdown()
 	_LookupTables = 0;
 }
 
-
+LookupTableClass::~LookupTableClass() {}  // NAME 2 [~LookupTableClass]: dtor order
 
 
 

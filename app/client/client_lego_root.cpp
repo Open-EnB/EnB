@@ -24,12 +24,12 @@ RefCountPtr<ClientLegoRootClass> Unknown_731FA0(ClientObjectClass *object)
 	return(Create_NEW(new ClientLegoRootClass(*object)));
 }
 
-// 0x732690 (co.cpp's destructor): every lego off the root
-void ClientLegoRootClass::Unknown_732690()
-{
-	std::vector<RefCountPtr<LegoClass> > legos;
-	ClientLegoImplClass::Detach_All(legos);
-}
+
+
+
+
+
+
 
 ClientLegoRootClass::ClientLegoRootClass(ClientObjectClass &client_object) :
 	ClientLegoImplClass(LegoIdentifierClass(), 1),
@@ -64,17 +64,17 @@ void ClientLegoRootClass::Unknown_1C(void)
 	ClientLegoImplClass::Unknown_1C();
 }
 
+// 0x732690 (co.cpp's destructor): every lego off the root
+void ClientLegoRootClass::Unknown_732690()
+{
+	std::vector<RefCountPtr<LegoClass> > legos;  // NAME 2 builder: holds detached legos
+	ClientLegoImplClass::Detach_All(legos);
+}
+
 void ClientLegoRootClass::On_Radius_Changed(void)
 {
 	Object->Set_Radius(Get_Radius());
-}
-
-
-
-
-
-
-void ClientLegoRootClass::On_Aux_Data_Changed(void)
+}void ClientLegoRootClass::On_Aux_Data_Changed(void)
 {
 	FAIL_IF(!AuxData) return;
 	FAIL_IF(!AuxData->Is_Valid()) return;

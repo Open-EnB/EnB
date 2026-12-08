@@ -14,7 +14,7 @@
 #include "..\..\ww3d2\rendobj.h"
 
 // 0x7ED150: a line of the sound's debug text on the mono screen at (x, y), when on
-static void Mono_Printf(bool on, int x, int y, const char *format, ...)	// NAME 3 agree qwen+sonnet: what it does
+void Mono_Printf(bool on, int x, int y, const char *format, ...)	// NAME 3 agree qwen+sonnet [Mono_Printf, on, x, y, format]: what it does
 {
 	if (on) {
 		char buffer[256];

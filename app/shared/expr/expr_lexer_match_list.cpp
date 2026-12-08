@@ -111,6 +111,14 @@ int ExprLexerMatchList::Match(const char *text) const
 	}
 }
 
+ExprLexerMatchNodeStruct::~ExprLexerMatchNodeStruct()  // NAME 3 [~ExprLexerMatchNodeStruct, ExprLexerMatchNodeStruct]: dtor order
+{
+	for (std::hash_map<char, ExprLexerMatchNodeStruct *>::iterator it = Children.begin(); it != Children.end(); ++it) {  // NAME 2 builder: map iterator
+		delete (*it).second;
+	}
+	Children.clear();
+}
+
 
 /*
 **	Reconstruction notes

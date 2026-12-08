@@ -23,17 +23,17 @@ void PxProcessNode::Remove()
 {
 	Prev->Next = Next; Next->Prev = Prev; Prev = NULL; Next = NULL;
 }
-static struct PxProcessStack : public std::vector<PxProcessList *> { PxProcessStack(const std::allocator<PxProcessList *> &alloc = std::allocator<PxProcessList *>()) : std::vector<PxProcessList *>(alloc) {} } Stack;  // NAME 2: Push / Pop's, and the wrapper's name (0xBDC080; notes)
+static struct PxProcessStack : public std::vector<PxProcessList *> { PxProcessStack(const std::allocator<PxProcessList *> &alloc = std::allocator<PxProcessList *>()); ~PxProcessStack(); } Stack;  // NAME 2 [PxProcessStack, ~PxProcessStack, alloc]: Push / Pop's, and the wrapper's name (0xBDC080; notes)
 // 0x455A30
 void PxProcessNode::Process()
 {
 }
+PxProcessStack::~PxProcessStack() {}  // NAME 2: stack dtor
 // 0x455A90
 PxProcessList::PxProcessList()
 {
 	Root.Prev = &Root; Root.Next = &Root;
 }
-
 // 0x455AB0
 PxProcessList::~PxProcessList()
 {
@@ -96,6 +96,8 @@ void PxProcessList::Pop()
 {
 	Stack.pop_back();
 }
+
+PxProcessStack::PxProcessStack(const std::allocator<PxProcessList *> &alloc) : std::vector<PxProcessList *>(alloc) {}  // NAME 2 [PxProcessStack, alloc]: stack ctor
 
 /*
 ** Notes

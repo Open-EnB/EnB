@@ -40,15 +40,6 @@ UIMountHullClass::UIMountHullClass(SpaceClientClass *client, const LayerClass &l
 	Proxy = new ProxyRenderObjClass(false);
 }
 
-// 0x58B9B0
-UIMountHullClass::~UIMountHullClass()
-{
-	if (Proxy) {
-		Proxy->Release_Ref();
-		Proxy = NULL;
-	}
-}
-
 // 0x58B820
 void UIMountHullClass::One_Time()
 {
@@ -66,6 +57,15 @@ void UIMountHullClass::Unknown_58B850()
 	Camera->Set_Viewport(vmin, vmax);
 	Camera->Set_View_Plane((vmax.X - vmin.X) * (WWMATH_PI / 4.0), (vmax.Y - vmin.Y) * (WWMATH_PI / 4.0));
 	Camera->Set_Clip_Planes(5.0f, 5000.0f);
+}
+
+// 0x58B9B0
+UIMountHullClass::~UIMountHullClass()  // NAME 2 builder: destructor
+{
+	if (Proxy) {
+		Proxy->Release_Ref();
+		Proxy = NULL;
+	}
 }
 
 // 0x58BA70

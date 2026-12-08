@@ -23,15 +23,15 @@ Unknown86CRecordClass::Unknown86CRecordClass(ClientClass *client, unsigned id) :
 }
 
 
-void Unknown86CRecordClass::Unknown_04(int)
-{
-}
 
 
-UnknownObjectInfluenceClass *Unknown86CRecordClass::Unknown_0C()
-{
-	return(NULL);
-}
+
+
+
+
+
+
+
 
 
 Unknown86CRecordClass::~Unknown86CRecordClass()
@@ -49,10 +49,10 @@ UnknownObjectInfluenceClass::UnknownObjectInfluenceClass(ClientClass *client, un
 }
 
 
-UnknownObjectInfluenceClass *UnknownObjectInfluenceClass::Unknown_0C()
-{
-	return(this);
-}
+
+
+
+
 
 
 UnknownObjectInfluenceClass::~UnknownObjectInfluenceClass()

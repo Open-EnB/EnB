@@ -32,8 +32,8 @@ public:
 	virtual bool Process_Packet(void *client);	// +0x08 0x7398E0 (cpacket.cpp)
 	virtual int Get_Data_Size();	// +0x0C 0x873DF0
 	virtual int Get_Debug_String(char *buffer, int len);	// +0x10 0x873E10  // NAME 5 thunk confirmed [buffer 2, len 2]; was Print
-	virtual int Get_Channel() { return(Channel); }	// +0x18 0x873BC0
 	virtual int Get_Priority() { return(Priority); }	// +0x1C 0x873BA0
+	virtual int Get_Channel() { return(Channel); }	// +0x18 0x873BC0  // NAME 5 thunk confirmed: override
 
 	int ObjectID;	// +0x0C (-1 by default)  // NAME 2 gen: the client's Print text 'ObjectID='
 	RelationshipClass Relationship;	// +0x10  // NAME 3 agree qwen+sonnet: what it holds

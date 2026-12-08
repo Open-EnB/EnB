@@ -10,17 +10,17 @@
 class ExprMathFactoryParserClass : public ExprMathParserImplClass	// NAME 3 [ExprMathFactoryParserClass]
 {
 public:
-	virtual ExprMathTreeNode *Parse_Primary(ExprLexer *lex);	// 0x4D07E0
+	virtual ExprMathTreeNode *Parse_Primary(ExprLexer *lex)	// 0x4D07E0  // NAME 3 [Parse_Primary, lex]: parser override
+	{
+		ExprLexerToken token = Peek(lex);  // NAME 2 builder: peeked token
+		if (token.Type == ExprLexerToken::TYPE_NUMBER || token.Type == ExprLexerToken::TYPE_NAME || token.Type == ExprLexerToken::TYPE_DELIMITED_NAME) {
+			ExprMathTreeNode *leaf = new ExprMathTreeNode(token);  // NAME 2 builder: leaf node
+			lex->Next();
+			return leaf;
+		}
+		return NULL;
+	}
 };
-
-
-
-
-
-
-
-
-
 
 
 
@@ -69,19 +69,6 @@ ExprMathParser *ExprMathParserFactoryClass::Create(unsigned int flags)
 	ExprMathFactoryParserClass *parser = new ExprMathFactoryParserClass;
 	Add_Operators(flags, parser);
 	return parser;
-}
-
-
-// @0x4D07E0
-ExprMathTreeNode *ExprMathFactoryParserClass::Parse_Primary(ExprLexer *lex)
-{
-	ExprLexerToken token = Peek(lex);
-	if (token.Type == ExprLexerToken::TYPE_NUMBER || token.Type == ExprLexerToken::TYPE_NAME || token.Type == ExprLexerToken::TYPE_DELIMITED_NAME) {
-		ExprMathTreeNode *leaf = new ExprMathTreeNode(token);
-		lex->Next();
-		return leaf;
-	}
-	return NULL;
 }
 
 

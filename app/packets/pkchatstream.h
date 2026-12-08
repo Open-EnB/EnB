@@ -29,8 +29,8 @@ public:
 	virtual bool Process_Packet(void *client);	// +0x08 0x8685E0 (clientstub.cpp)
 	virtual int Get_Data_Size();	// +0x0C 0x87E2C0
 	virtual int Get_Debug_String(char *buffer, int len);	// +0x10 0x87E2E0  // NAME 5 thunk confirmed [buffer 2, len 2]; was Print
-	virtual int Get_Channel() { return(-2); }	// +0x18 0x87DFC0
 	virtual int Get_Priority() { return(0); }	// +0x1C 0x87DFA0
+	virtual int Get_Channel() { return(-2); }	// +0x18 0x87DFC0  // NAME 5 thunk confirmed: override
 
 	int GameID;	// +0x0C  // NAME 3 agree qwen+sonnet: (2 gen) / the client's Print text 'GameID='
 	char Type;	// +0x10  // NAME 2 gen: the client's Print text 'Type='

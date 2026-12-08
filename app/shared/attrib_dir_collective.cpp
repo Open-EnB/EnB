@@ -33,7 +33,7 @@ RefCountPtr<AttribValueFunctionClass> AverageValueFunctionClass::Create()
 AverageValueFunctionClass::AverageValueFunctionClass() : Dirty(false), Unknown1C(0)
 {
 }
-
+AverageValueFunctionClass::~AverageValueFunctionClass() {}  // NAME 2 builder: dtor order
 
 
 

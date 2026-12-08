@@ -40,7 +40,7 @@ class AverageValueFunctionClass : public AttribValueFunctionClass  // NAME 3 agr
 {
 public:
 	AverageValueFunctionClass();																	// 0x4DA880
-	virtual ~AverageValueFunctionClass() {}													// 0x4DA8F0
+	virtual ~AverageValueFunctionClass();													// 0x4DA8F0  // NAME 2 builder: dtor
 	virtual void Add(float value);																// 0x4DA930
 	virtual void Remove(float value);															// 0x4DAB40
 	virtual void Replace(float old_value, float new_value);								// 0x4DABD0

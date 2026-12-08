@@ -40,6 +40,18 @@ CordMgr::CordMgr() :
 	Init();
 }
 
+// 0x856D80 (no caller): the constructor's, then a listening socket on ip:port.
+CordMgr::CordMgr(unsigned int ip, unsigned short port) :  // NAME 2 builder [CordMgr, ip, port]: listening ctor
+	Protocol_(0x14),
+	NextSession_(0),
+	Unknown0C(0),
+	MaxPerSocket_(0)
+{
+	Init();
+	Listen(ip, port);
+}
+
+
 // 0x8570C0 (no caller; in the client after the constructors)
 void CordMgr::Init()
 {
@@ -391,18 +403,6 @@ bit8 CordMgr::Pump()
 					sprintf(bytes + strlen(bytes), "%d ", buf[k]);
 				}
 			}
-
-
-
-
-
-
-
-
-
-
-
-
 
 
 
@@ -1584,17 +1584,6 @@ bit8 CordMgr::Process_ACK2_Packet(uint8 *data, int len, sockaddr_in &from, UDP *
 
 
 
-// 0x856D80 (no caller): the constructor's, then a listening socket on ip:port. In the client after the
-// first constructor; here last, so that the log calls keep their lines (D25).
-CordMgr::CordMgr(unsigned int ip, unsigned short port) :
-	Protocol_(0x14),
-	NextSession_(0),
-	Unknown0C(0),
-	MaxPerSocket_(0)
-{
-	Init();
-	Listen(ip, port);
-}
 
 
 

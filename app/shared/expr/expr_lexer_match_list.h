@@ -25,13 +25,7 @@ struct ExprLexerMatchNodeStruct	// NAME 3 [ExprLexerMatchNodeStruct]
 	{
 	}
 
-	~ExprLexerMatchNodeStruct()		// 0x4C65D0
-	{
-		for (std::hash_map<char, ExprLexerMatchNodeStruct *>::iterator it = Children.begin(); it != Children.end(); ++it) {
-			delete (*it).second;
-		}
-		Children.clear();
-	}
+	~ExprLexerMatchNodeStruct();		// 0x4C65D0  // NAME 3 [~ExprLexerMatchNodeStruct, ExprLexerMatchNodeStruct]: dtor
 
 	bool Terminal;														// +0  // NAME 2 builder [Terminal]: a listed token ends here
 	std::hash_map<char, ExprLexerMatchNodeStruct *> Children;			// +4  // NAME 3 [Children]

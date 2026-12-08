@@ -48,9 +48,9 @@ class Unknown86CRecordClass : public UnknownAF0DD0Class	// NAME 1: neutral (D10)
 public:
 	Unknown86CRecordClass(ClientClass *client, unsigned id);	// 0x7E81B0 (influence.cpp; inlined by its subclasses)  // NAME 1 [client, id]: what CREATE passes
 	virtual ~Unknown86CRecordClass();					// +0x00 0x7E8270 (ClientClass's destructor deletes through it)
-	virtual void Unknown_04(int arg);					// +0x04 0x7E8200 (empty: the watcher's notice)  // NAME 1 [arg]: eff_o.h's
+	virtual void Unknown_04(int arg) {}					// +0x04 0x7E8200 (empty: the watcher's notice)  // NAME 1 [Unknown_04, arg]: neutral
 	virtual bool Unknown_08(const Vector3 &position) = 0;	// +0x08 (SpaceClientClass::Process_AI passes the main view camera's position; false: the record goes)  // NAME 3 agree qwen+sonnet [position]: what it gets
-	virtual class UnknownObjectInfluenceClass *Unknown_0C();	// +0x0C 0x7E8220 (NULL; the object's influence returns itself)
+	virtual class UnknownObjectInfluenceClass *Unknown_0C() { return(NULL); }	// +0x0C 0x7E8220 (NULL; the object's influence returns itself)  // NAME 1 [Unknown_0C, return]: neutral
 
 	HashNodeClass<Unknown86CRecordClass *> Node;		// +0x04 the list's node  // NAME 2: what it is
 	ClientClass *Client;								// +0x20  // NAME 3 agree qwen+sonnet: what it holds
