@@ -744,7 +744,7 @@ ArrayList<unsigned>, std::copy / fill / copy_backward, CordMessageClass's operat
 instantiations after its own functions (our one cordcon.obj puts the same block at 0x855D20, after CordCon's code).
 So the client's object ends at 0x84F640: the pool and CordChannelClass are a file of their own, sorting between
 bandwidthaccounting and cordcon, with one CRT entry (0x84DF30), and cordcon.obj has one (its `<string>` guard
-0x856870): no zero after either. wt/IM9A splits it so (`app/wwudp/unknown_84df30.cpp`, name provisional,
+0x856870): no zero after either. wt/IM9A splits it so (`app/wwudp/cordchannel.cpp`,
 interim D137; cordcon.cpp keeps its lines, the asserts on 521, 632, 977): no pair lost outright (pairs_cmp: CordChannelClass's pairs and the instantiations' move to the new file), and the CRT table predicted from the objects (IM8's `zseq.py`) is retail's at cordcon (1,107 tokens and 167 zeros each; the two differences left are message_server's guard 0x4BDFB0 and one guard more in local_interface_sort.obj).
 
 **Question 3: the one client build's object order.** LINK pulls app.lib's members **breadth-first by first
@@ -766,7 +766,7 @@ order alone moves little.
 118,455 (1.37 %) -> wt/IM9A (the cordcon split) 117,969 (1.36 %): the split moves CordChannelClass's code and
 instantiations in the non-incremental link's breadth-first order, a figure that does not measure a
 client-evidenced cut (§5.5). The `all` trial: 1,294,263 (14.98 %) at c35ef215a; 1,291,269 -> 1,291,293 (14.94 %)
-on run/2026-11-26-night with the split (unknown_84df30.obj before cordcon.obj on the line).
+on run/2026-11-26-night with the split (cordchannel.obj before cordcon.obj on the line).
 
 **Proposals (the user's: the one client build's options; nothing changed).** (1) To take retail's object order in
 the one client build: the app objects on its link line in retail's order (or an `/include:` list), +1,133 bytes in
@@ -925,7 +925,7 @@ spellings (data, not behaviour).
 | 0xBE5308-0xBE55D0 | kv_util.obj (516: `KeyBuffer[0x200]` and its PermStringInit) | message.obj's `Unknown_BE55D0` 0xBE55D0 (message_record between; avatar_desc's votes put its base there too, one of the two is misplaced) | 712 | about 593 |
 | 0xBF3DB8-0xBF3F48 | unknown_847d20.obj (4) | pal_mgr.obj | 400 | 333-334 |
 | 0xBE5C4C-0xBE5C8C | ui_manu_util.obj (1) | ui_mfd.obj (unknown_5b7ab0, ui_mesh, unknown_5bb250) | 64 | about 53 |
-| 0xBF40F4-0xBF411C | unknown_84df30.obj (21: the CordChannel pool and its guard) | unknown_85bf30.obj (cordcon, cordmgr, unknown_cordmsg) | 40 | 30-33 (IM9's lead) |
+| 0xBF40F4-0xBF411C | cordchannel.obj (21: the CordChannel pool and its guard) | unknown_85bf30.obj (cordcon, cordmgr, unknown_cordmsg) | 40 | 30-33 (IM9's lead) |
 | 0xBE5C90-0xBE5C9C | ui_mfd.obj (1) | ui_mfd_extended_context.obj | 12 | about 10 |
 | three of 4-8 | name.obj, g_assert.obj (inside), ui_popup_browser.obj (ui_popupmsg) | | 19 | |
 

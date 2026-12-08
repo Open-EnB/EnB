@@ -273,7 +273,7 @@ void SkillInfoInterface::Clear_Abilities()
 /*
 ** Reconstruction notes (O6, run 2026-11-10b).
 **
-** The object 0x62B930-0x62D19F: the constructor 0x62B930, slot +0x8C 0x62BA20 (inline in the header), the destructor
+** The object 0x62B8D0-0x62D19F: the constructor 0x62B930, slot +0x8C 0x62BA20 (inline in the header), the destructor
 ** 0x62BA70 (deleting 0x62BA40), the members in address order up to 0x62CBB0, then the row class's destructor 0x62CCC0
 ** (deleting 0x62CC90), the instances of RefCountPtr<SkillRenderClass> (Create_Peek 0x62CD90, destructor 0x62CDC0), of
 ** std::vector<UISkillInfoAbilityClass *> (destructor 0x62CDF0, clear 0x62CE30, _Destroy 0x62CE80, insert 0x62CEA0)

@@ -100,7 +100,7 @@ Each item has a status line (results in [library-matching.md](library-matching.m
 * **Done when:** harness (b) passes on a hand-built root
 * **Size:** large
 * **Status:** Decode path and encoder side done 2026-10-24 (library-matching.md §3.8); the hand-built root passes (`tools/harness/auxdata_smoke.py`).
-* Open: the items the earlier note listed (packet entry 0x7364C0, root class 0x4A3990-0x4A4780, update collector 0x4A8990-0x4A8FC0, change table 0x4AB660-0x4ABCD0) were rebuilt under M1.3 except the packet entry (the packet classes, progress.md §4).
+* Open: the items the earlier note listed (packet entry 0x7364C0, root class 0x4A3B40-0x4A4780, update collector 0x4A8990-0x4A8FC0, change table 0x4AB660-0x4ABCD0) were rebuilt under M1.3 except the packet entry (the packet classes, progress.md §4).
 
 ### M1.3 Root schemas
 

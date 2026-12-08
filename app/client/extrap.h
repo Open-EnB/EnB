@@ -260,7 +260,7 @@ public:
 
 	int Time;				// +0x04 (the packet's TimeStamp)  // NAME 2: what it holds
 	ClientClass *Client;	// +0x08  // NAME 2: what the state passes
-	Vector3 Unknown0C;		// +0x0C (the packet's Unknown14)
+	Vector3 Position;		// +0x0C (the packet's Unknown14)  // NAME 2 builder; was Unknown0C: planet's cached position in Get_State / Packet
 	int OrbitID;			// +0x18  // NAME 3 agree qwen+sonnet: the packet's OrbitID
 	float OrbitDistance;		// +0x1C  // NAME 3 agree qwen+sonnet; was OrbitDist: the packet's OrbitDist
 	float OrbitAngle;		// +0x20  // NAME 3 agree qwen+sonnet: the packet's OrbitAngle

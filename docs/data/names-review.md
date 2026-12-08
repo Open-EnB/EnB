@@ -10,8 +10,8 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 5 | the client names it (a string, RTTI, an assert, `__FILE__`, the thunk order) | 4001 | 654 |
 | 4 | unused | 0 | 0 |
 | 3 | two models agree, and the name follows the conventions | 6137 | 25 |
-| 2 | one namer's description of what it is or does | 11538 | 3100 |
-| 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 16350 | 4484 |
+| 2 | one namer's description of what it is or does | 11545 | 3100 |
+| 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 16344 | 4484 |
 
 ## For review (score 3 and below)
 
@@ -2097,12 +2097,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `camera` | `app/client/enbscene.h:37` | what Update passes |
 | 1 | `Unknown_75F690` | `app/client/enbscene.h:37` | untagged neutral name |
 | 1 | `Unknown_75F700` | `app/client/enbscene.h:38` | untagged neutral name |
-| 1 | `to` | `app/client/enbscene.h:39` | neutral: parameter of Cast_Box |
-| 1 | `from` | `app/client/enbscene.h:39` | neutral: parameter of Cast_Box |
-| 1 | `move` | `app/client/enbscene.h:39` | neutral: parameter of Cast_Box |
-| 1 | `result` | `app/client/enbscene.h:39` | neutral: parameter of Cast_Box |
-| 1 | `ignore` | `app/client/enbscene.h:39` | neutral: parameter of Cast_Box |
-| 1 | `ship` | `app/client/enbscene.h:39` | neutral: parameter of Cast_Box |
 | 1 | `UnknownA8` | `app/client/enbscene.h:41` | neutral (D10) |
 | 1 | `UnknownC0` | `app/client/enbscene.h:42` | neutral (D10) |
 | 1 | `UnknownDC` | `app/client/enbscene.h:44` | neutral (D10) |
@@ -17788,6 +17782,12 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `static_it` | `app/client/enbscene.cpp:185` | builder |
 | 2 | `params` | `app/client/enbscene.cpp:210` | builder |
 | 2 | `aabox_test` | `app/client/enbscene.cpp:218` | builder |
+| 2 | `to` | `app/client/enbscene.h:39` | builder: parameter of Cast_Box |
+| 2 | `from` | `app/client/enbscene.h:39` | builder: parameter of Cast_Box |
+| 2 | `move` | `app/client/enbscene.h:39` | builder: parameter of Cast_Box |
+| 2 | `result` | `app/client/enbscene.h:39` | builder: parameter of Cast_Box |
+| 2 | `ignore` | `app/client/enbscene.h:39` | builder: parameter of Cast_Box |
+| 2 | `ship` | `app/client/enbscene.h:39` | builder: parameter of Cast_Box |
 | 2 | `env_map_manager.h` | `app/client/env_map_manager.h:17` | builder: beside the client's env_map_manager.cpp |
 | 2 | `Name` | `app/client/env_map_manager.h:37` | what it holds |
 | 2 | `Load` | `app/client/env_map_manager.h:45` | what it does |
@@ -17939,6 +17939,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `predict` | `app/client/extrap.h:258` | builder: parameter of Get_State |
 | 2 | `Time` | `app/client/extrap.h:261` | what it holds |
 | 2 | `Client` | `app/client/extrap.h:262` | what the state passes |
+| 2 | `Position` | `app/client/extrap.h:263` | builder; was Unknown0C: planet's cached position in Get_State / Packet |
 | 2 | `time` | `app/client/extrap.h:279` | builder: parameter of Get_State |
 | 2 | `predict` | `app/client/extrap.h:279` | builder: parameter of Get_State |
 | 2 | `Offset` | `app/client/extrap.h:282` | what it does |

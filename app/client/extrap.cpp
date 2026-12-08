@@ -1653,7 +1653,7 @@ void CachedBlendNodeClass::End_Tilt(unsigned int time, float rate)
 PlanetNode::PlanetNode(PlanetPositionalUpdatePacketClass *packet, ClientClass *client) :
 	Time(packet->TimeStamp),
 	Client(client),
-	Unknown0C(packet->Position),
+	Position(packet->Position),
 	OrbitID(packet->OrbitID),
 	OrbitDistance(packet->OrbitDist),
 	OrbitAngle(packet->OrbitAngle),
@@ -1695,10 +1695,10 @@ void PlanetNode::Get_State(unsigned int time, Vector3 *position, Quaternion *ori
 			transform.Rotate_Z(-angle);
 			point = transform.Get_Translation();
 		} else {
-			point = Unknown0C;
+			point = Position;
 		}
 		if (!predict) {
-			Unknown0C = point;
+			Position = point;
 		}
 		if (position) {
 			*position = point;

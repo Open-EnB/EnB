@@ -181,7 +181,7 @@ void LandClass::Render(RenderInfoClass &rinfo)
 
 	// the patch records' extra buffers (+0x00 / +0x04 and +0x08 / +0x0C), up to level 2; the dead size() reads spend the
 	// inline budget (D272: the count swept again with the do-while: 7): the first pass's Set_Shader / Set_Material called as the client's
-	Projectors.size(); Projectors.size(); Projectors.size(); Projectors.size(); Projectors.size(); Projectors.size(); Projectors.size(); if (DecorationsEnabled) {
+	Projectors.size(); Projectors.size(); Projectors.size(); Projectors.size(); Projectors.size(); Projectors.size(); Projectors.size(); if (DecorationsEnabled) {	// device (D302): dead-read x7, holds 0x47F4E0 (removing loses 0x47F4E0 outright)
 		if (HasTrees) {
 			DX8Wrapper::Set_Texture(0, TreeTexture.Peek());
 			DX8Wrapper::Set_Texture(1, NULL);

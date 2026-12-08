@@ -191,7 +191,7 @@ CordCon::CordCon(unsigned int ip, unsigned short port, int session, unsigned sho
 	}
 	Channels_[0]->Mode = CordChannel::MODE_CONTROL;
 	Active_.push_back(Channels_[0]);
-	if (Unknown_850200()) { std::string s; }	// NAME 2: s: a stand-in for the folded body's object
+	if (Unknown_850200()) { std::string s; }	// device (D302): budget-other, holds 0x84F640 0x855E40	// NAME 2: s: a stand-in for the folded body's object
 }
 
 // 0x84F8C0: the channels back to their pool; Active_ and Ready_ emptied with resize(0) (the
