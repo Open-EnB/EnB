@@ -27,20 +27,7 @@ class DynamicWindowElementGadgetClass;
 class ToggleButtonDynamicWindow;
 class ToggleButtonStateEvent;
 
-class ItemOptionObject : public HorizontalDynamicWindow  // NAME 5 [ItemOptionObject]: the client's RTTI (the receiver of the callback 0xAEE684: MemberCallback<ToggleButtonDynamicWindow, ItemOptionObject, ...>)
-{
-public:
-	ItemOptionObject(const RefCountPtr<ClientItemPropertyOptionClass> &option, GadgetCollectionInterface *listener);	// 0x535CB0  // NAME 1 [option, listener]
-	virtual ~ItemOptionObject();												// +0x04 0x5362F0 (deleting 0x5362C0)
-
-protected:
-	void On_Toggle_State(ToggleButtonStateEvent *event, ToggleButtonDynamicWindow *toggle);	// 0x536450 (FAIL_IFs '!event', '!Option': the option's slot +0x18 with the state)  // NAME 1 [On_Toggle_State, toggle]; NAME 2 builder [event]: the FAIL_IF's
-
-	RefCountPtr<ClientItemPropertyOptionClass> Option;										// +0x64  // NAME 3 agree qwen+sonnet: the FAIL_IF's '!Option'
-	GadgetCollectionInterface *Listener;													// +0x68 (takes the tooltip's gadget)  // NAME 1 [Listener]: as the panel's
-	DynamicWindowElementGadgetClass *Gadget;														// +0x6C (the tooltip's, 'ItemOptionObject')  // NAME 3 agree qwen+sonnet: what it holds
-	RefCountPtr<ToggleButtonDynamicWindow> Toggle;											// +0x70 (if_check_off.tga / if_check_on.tga)  // NAME 3 agree qwen+sonnet: what it holds
-};
+class ItemOptionObject;  // NAME 5 [ItemOptionObject]: forward decl
 
 class UIItemExaminationOptionsClass : public VerticalDynamicWindow  // NAME 3 agree qwen+sonnet: class from file (D24), ui_item_examination_options.cpp
 {
@@ -57,6 +44,21 @@ protected:
 	std::vector< RefCountPtr<ClientItemPropertyOptionClass> > Options;						// +0x68  // NAME 1 [Options]
 	RefCountPtr<DynamicWindowBackgroundClass> Frame;										// +0x78 ('ITEM_EXAMINATION_OPTIONS')  // NAME 1 [Frame]
 	RefCountPtr<VerticalDynamicWindow> List;											// +0x7C (the rows)  // NAME 1 [List]
+};
+
+class ItemOptionObject : public HorizontalDynamicWindow  // NAME 5 [ItemOptionObject]: the client's RTTI (the receiver of the callback 0xAEE684: MemberCallback<ToggleButtonDynamicWindow, ItemOptionObject, ...>)
+{
+public:
+	ItemOptionObject(const RefCountPtr<ClientItemPropertyOptionClass> &option, GadgetCollectionInterface *listener);	// 0x535CB0  // NAME 1 [ItemOptionObject, option, listener]: client ctor
+	virtual ~ItemOptionObject();												// +0x04 0x5362F0 (deleting 0x5362C0)  // NAME 1 [~ItemOptionObject]: virtual dtor
+
+protected:
+	void On_Toggle_State(ToggleButtonStateEvent *event, ToggleButtonDynamicWindow *toggle);	// 0x536450 (FAIL_IFs '!event', '!Option': the option's slot +0x18 with the state)  // NAME 1 [On_Toggle_State, toggle]; NAME 2 builder [event, On_Toggle_State, toggle]: the FAIL_IF's
+
+	RefCountPtr<ClientItemPropertyOptionClass> Option;										// +0x64  // NAME 3 agree qwen+sonnet: the FAIL_IF's '!Option'
+	GadgetCollectionInterface *Listener;													// +0x68 (takes the tooltip's gadget)  // NAME 1 [Listener]: as the panel's
+	DynamicWindowElementGadgetClass *Gadget;														// +0x6C (the tooltip's, 'ItemOptionObject')  // NAME 3 agree qwen+sonnet: what it holds
+	RefCountPtr<ToggleButtonDynamicWindow> Toggle;											// +0x70 (if_check_off.tga / if_check_on.tga)  // NAME 3 agree qwen+sonnet: what it holds
 };
 
 #endif

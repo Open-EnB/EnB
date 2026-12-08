@@ -7,7 +7,8 @@
 
 #include <deque>
 #include <vector>
-#include "musictheme.h"
+class MusicThemeClass;  // NAME 3 agree qwen+sonnet [MusicThemeClass]: forward decl
+class MusicComponentClass;  // NAME 3 agree qwen+sonnet [MusicComponentClass]: forward decl
 
 class AudibleSoundClass;
 
@@ -40,5 +41,7 @@ public:
 	MusicThemeClass *LastTheme;		// +0x3C: the last theme MusicManagerClass 0x43B1C0 looked at for this list  // NAME 3 agree qwen+sonnet: what it holds
 	bool Looping;					// +0x40: the sound's loop count set to 0 (0x437C30); 0x43B1C0 sets it for the combat list  // NAME 2: what it does
 };
+
+#include "musictheme.h"
 
 #endif // __MUSICLIST_H

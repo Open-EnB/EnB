@@ -45,9 +45,9 @@ public:
 	{
 	public:
 		MemberCallback(OBJECT *object, FUNC function);	// NAME 5: the class, in the client RTTI [object 2, function 2]
-		virtual const type_info &Sender_Type() const;			// NAME 1: what it returns
+		virtual const type_info &Sender_Type() const { return(typeid(SENDER)); }			// NAME 1 [Sender_Type]: what it returns
 		// (no Event_Type of its own: sclient's object holds one, EventCallbackClass's 0x759420)
-		virtual const type_info &Type() const;					// NAME 1: what it returns
+		virtual const type_info &Type() const { return(typeid(this)); }					// NAME 1 [Type]: what it returns
 		virtual bool Is_Equal(const CallbackClass &that) const;	// NAME 2 [that 1]: the base's slot name, what it does
 		bool Is_Same(OBJECT *object, FUNC function) const;		// NAME 1 [object 1, function 1]: what it does
 		virtual void Call(void *sender, void *event);	// NAME 2 [sender 2, event 2]: the base's slot name, what it does
@@ -102,8 +102,9 @@ template <class SENDER, class OBJECT, class FUNC, class EVENT> bool SignalBaseCl
 	const MemberCallback &other = (const MemberCallback &)that;
 	return(Is_Same(other.Object, other.Function));	// (the other's members in registers: through a call)
 }
-template <class SENDER, class OBJECT, class FUNC, class EVENT> const type_info &SignalBaseClass::MemberCallback<SENDER, OBJECT, FUNC, EVENT>::Sender_Type() const { return(typeid(SENDER)); }	// NAME 1: what it returns
-template <class SENDER, class OBJECT, class FUNC, class EVENT> const type_info &SignalBaseClass::MemberCallback<SENDER, OBJECT, FUNC, EVENT>::Type() const { return(typeid(this)); }	// NAME 1: what it returns
+
+
+
 template <class SENDER, class OBJECT, class FUNC, class EVENT> bool SignalBaseClass::MemberCallback<SENDER, OBJECT, FUNC, EVENT>::Is_Same(OBJECT *object, FUNC function) const { return(Object == object && Function == function); }	// NAME 1 [object 1, function 1]: what it does
 template <class SENDER, class OBJECT, class FUNC, class EVENT> void SignalBaseClass::MemberCallback<SENDER, OBJECT, FUNC, EVENT>::Call(void *sender, void *event) { (Object->*Function)((EVENT *)event, (SENDER *)sender); }	// NAME 2 [sender 2, event 2]: as declared above
 

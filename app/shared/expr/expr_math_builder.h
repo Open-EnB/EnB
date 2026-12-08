@@ -51,62 +51,60 @@ public:
 		G_ASSERT(factory);
 	}
 
-	virtual void Visit_Unary(ExprMathTreeUnary *node)
-	{
-		PtrType child;
-		node->Get_Child()->Accept(this);
-		if (m_result == NULL) {
-			return;
-		}
-		child = m_result;
-		m_result = m_factory->Create_Unary(std::string(node->Get_Token().Text.c_str()), child);
-		if (m_result == NULL) {
-			return;
-		}
-		if (m_result->Is_Constant()) {
-			m_result = Create_NEW((ExprMathEvalClass<T> *)new ExprMathConstantClass<T>(m_result->Evaluate(NULL)));
-		}
-	}
+	virtual void Visit_Unary(ExprMathTreeUnary *node);  // NAME 3 [Visit_Unary, node]: visitor method
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 	// NOT EXACT: 0x4CB260 (float), 0x4CFB00 (int): the client releases left on the first early return and leaves right to a shared exit; ours releases both in place. DEAD in retail: nothing that runs in client.exe calls or references it (callcount run 2026-12-05); retail's /incremental link kept it, our client's link drops it.
-	virtual void Visit_Binary(ExprMathTreeBinary *node)
-	{
-		PtrType left;
-		PtrType right;
-		node->Get_Left()->Accept(this);
-		if (m_result == NULL) {
-			return;
-		}
-		left = m_result;
-		node->Get_Right()->Accept(this);
-		if (m_result == NULL) {
-			return;
-		}
-		right = m_result;
-		m_result = m_factory->Create_Binary(std::string(node->Get_Token().Text.c_str()), left, right);
-		if (m_result == NULL) {
-			return;
-		}
-		if (m_result->Is_Constant()) {
-			m_result = Create_NEW((ExprMathEvalClass<T> *)new ExprMathConstantClass<T>(m_result->Evaluate(NULL)));
-		}
-	}
+	virtual void Visit_Binary(ExprMathTreeBinary *node);  // NAME 3 [Visit_Binary, node]: visitor method
 
-	virtual void Visit_Leaf(ExprMathTreeNode *node)
-	{
-		const ExprLexerToken &token = node->Get_Token();
-		switch (token.Type) {
-			case ExprLexerToken::TYPE_NUMBER:
-				m_result = m_factory->Create_Constant(token.Text);
-				break;
-			case ExprLexerToken::TYPE_NAME:
-				m_result = m_factory->Create_Variable(token.Text);
-				break;
-			case ExprLexerToken::TYPE_DELIMITED_NAME:
-				m_result = m_factory->Create_Variable(token.Text.substr(1, token.Text.size() - 2));
-				break;
-		}
-	}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+	virtual void Visit_Leaf(ExprMathTreeNode *node);  // NAME 3 [Visit_Leaf, node]: visitor method
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 	const PtrType &Get_Result() const { return m_result; }	// NAME 3 [Get_Result]
 
@@ -125,36 +123,122 @@ public:
 	ExprMathBuilderClass(ExprLexer *lexer, ExprMathParser *parser, ExprMathEvalFactoryClass<T> *factory) :
 		m_lexer(lexer), m_parser(parser), m_factory(factory) {}
 
-	PtrType Build(const char *source, std::vector<std::string> *names)
-	{
-		m_lexer->Set_Source(source);
-		ExprMathTreeNode *tree = m_parser->Parse(m_lexer);
-		if (tree == NULL) {
-			return NULL;
-		}
-		if (m_lexer->Is_Error() || m_lexer->Has_Token()) {
-			delete tree;
-			return NULL;
-		}
-		ExprMathBuildVisitorClass<T> visitor(m_factory);
-		tree->Accept(&visitor);
-		if (names != NULL) {
-			ExprMathTokenCollectorClass collector(ExprLexerToken::TYPE_NAME);	// NAME 2 builder: the tree's variable names
-			tree->Accept(&collector);
-			int count = collector.m_tokens.size();
-			for (int i = 0; i < count; i++) {
-				names->push_back(collector.m_tokens[i].Text);
-			}
-		}
-		delete tree;
-		return visitor.Get_Result();
-	}
+	PtrType Build(const char *source, std::vector<std::string> *names);  // NAME 3 [Build, source, names]: builder entry
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 protected:
 	ExprLexer *m_lexer;				// NAME 3 [m_lexer]
 	ExprMathParser *m_parser;				// NAME 3 [m_parser]
 	ExprMathEvalFactoryClass<T> *m_factory;		// NAME 3 [m_factory]
 };
+
+template <class T>
+void ExprMathBuildVisitorClass<T>::Visit_Unary(ExprMathTreeUnary *node)  // NAME 3 [Visit_Unary, node]: out-of-class order
+{
+	PtrType child;  // NAME 2 builder: child eval
+	node->Get_Child()->Accept(this);
+	if (m_result == NULL) {
+		return;
+	}
+	child = m_result;
+	m_result = m_factory->Create_Unary(std::string(node->Get_Token().Text.c_str()), child);
+	if (m_result == NULL) {
+		return;
+	}
+	if (m_result->Is_Constant()) {
+		m_result = Create_NEW((ExprMathEvalClass<T> *)new ExprMathConstantClass<T>(m_result->Evaluate(NULL)));
+	}
+}
+
+template <class T>
+void ExprMathBuildVisitorClass<T>::Visit_Binary(ExprMathTreeBinary *node)  // NAME 3 [Visit_Binary, node]: out-of-class order
+{
+	PtrType left;  // NAME 2 builder: left eval
+	PtrType right;  // NAME 2 builder: right eval
+	node->Get_Left()->Accept(this);
+	if (m_result == NULL) {
+		return;
+	}
+	left = m_result;
+	node->Get_Right()->Accept(this);
+	if (m_result == NULL) {
+		return;
+	}
+	right = m_result;
+	m_result = m_factory->Create_Binary(std::string(node->Get_Token().Text.c_str()), left, right);
+	if (m_result == NULL) {
+		return;
+	}
+	if (m_result->Is_Constant()) {
+		m_result = Create_NEW((ExprMathEvalClass<T> *)new ExprMathConstantClass<T>(m_result->Evaluate(NULL)));
+	}
+}
+
+template <class T>
+void ExprMathBuildVisitorClass<T>::Visit_Leaf(ExprMathTreeNode *node)  // NAME 3 [Visit_Leaf, node]: out-of-class order
+{
+	const ExprLexerToken &token = node->Get_Token();  // NAME 2 builder: leaf token
+	switch (token.Type) {
+		case ExprLexerToken::TYPE_NUMBER:
+			m_result = m_factory->Create_Constant(token.Text);
+			break;
+		case ExprLexerToken::TYPE_NAME:
+			m_result = m_factory->Create_Variable(token.Text);
+			break;
+		case ExprLexerToken::TYPE_DELIMITED_NAME:
+			m_result = m_factory->Create_Variable(token.Text.substr(1, token.Text.size() - 2));
+			break;
+	}
+}
+
+template <class T>
+typename ExprMathBuilderClass<T>::PtrType ExprMathBuilderClass<T>::Build(const char *source, std::vector<std::string> *names)  // NAME 3 [Build, source, names]: out-of-class order
+{
+	m_lexer->Set_Source(source);
+	ExprMathTreeNode *tree = m_parser->Parse(m_lexer);  // NAME 2 builder: parsed tree
+	if (tree == NULL) {
+		return NULL;
+	}
+	if (m_lexer->Is_Error() || m_lexer->Has_Token()) {
+		delete tree;
+		return NULL;
+	}
+	ExprMathBuildVisitorClass<T> visitor(m_factory);  // NAME 2 builder: tree visitor
+	tree->Accept(&visitor);
+	if (names != NULL) {
+		ExprMathTokenCollectorClass collector(ExprLexerToken::TYPE_NAME);	// NAME 2 builder: the tree's variable names
+		tree->Accept(&collector);
+		int count = collector.m_tokens.size();  // NAME 2 builder: collected count
+		for (int i = 0; i < count; i++) {  // NAME 2 builder: loop index
+			names->push_back(collector.m_tokens[i].Text);
+		}
+	}
+	delete tree;
+	return visitor.Get_Result();
+}
 
 #endif
 // NOT EXACT 0x4CFB00: ExprMathBuildVisitorClass<int>::Visit_Binary, the instance of the template above (as 0x4CB260)

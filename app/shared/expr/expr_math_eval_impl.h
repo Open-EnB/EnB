@@ -39,6 +39,7 @@ template <class T>
 class ExprMathEvalClass : public RefCountClass	// NAME 3 [ExprMathEvalClass]
 {
 public:
+	virtual ~ExprMathEvalClass() {}								// NAME 3 [~ExprMathEvalClass]: explicit dtor order
 	virtual T Evaluate(ExprMathContextClass<T> *context) = 0;	// +8  // NAME 3 [Evaluate]
 	virtual bool Is_Constant() = 0;								// +0xC  // NAME 3 [Is_Constant]
 };
@@ -111,7 +112,6 @@ protected:
 };
 
 // The arithmetic operators (flag 1).
-
 
 
 

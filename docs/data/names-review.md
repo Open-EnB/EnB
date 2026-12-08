@@ -7,11 +7,11 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 
 | Score | Meaning | Names | Of them in the old form |
 |---|---|---|---|
-| 5 | the client names it (a string, RTTI, an assert, `__FILE__`, the thunk order) | 3996 | 653 |
+| 5 | the client names it (a string, RTTI, an assert, `__FILE__`, the thunk order) | 3996 | 654 |
 | 4 | unused | 0 | 0 |
-| 3 | two models agree, and the name follows the conventions | 6114 | 6 |
-| 2 | one namer's description of what it is or does | 11520 | 3090 |
-| 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 16352 | 4480 |
+| 3 | two models agree, and the name follows the conventions | 6135 | 25 |
+| 2 | one namer's description of what it is or does | 11529 | 3095 |
+| 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 16354 | 4482 |
 
 ## For review (score 3 and below)
 
@@ -19,7 +19,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 |---|---|---|---|
 | 1 | `Unknown_437070` | `app/audio/bridgesounds.cpp:240` | untagged neutral name |
 | 1 | `Unknown_437070` | `app/audio/bridgesounds.h:20` | untagged neutral name |
-| 1 | `fade_in` | `app/audio/musiclist.h:27` | what Fade_In gets |
+| 1 | `fade_in` | `app/audio/musiclist.h:28` | what Fade_In gets |
 | 1 | `race` | `app/audio/musicmanager.h:34` | neutral: parameter of Load_Themes |
 | 1 | `level` | `app/audio/musicmanager.h:38` | neutral: parameter of Update |
 | 1 | `race` | `app/audio/musicmanager.h:38` | neutral: parameter of Update |
@@ -8674,10 +8674,14 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Set_Unknown14` | `app/client/ui_item_examination_options.cpp:79` | untagged neutral name |
 | 1 | `Unknown84_0C` | `app/client/ui_item_examination_options.cpp:89` | untagged neutral name |
 | 1 | `Unknown_18` | `app/client/ui_item_examination_options.cpp:177` | untagged neutral name |
-| 1 | `Listener` | `app/client/ui_item_examination_options.h:40` | as the panel's |
-| 1 | `Add_Option` | `app/client/ui_item_examination_options.h:51` | appends to Options |
-| 1 | `option` | `app/client/ui_item_examination_options.h:51` | appends to Options |
-| 1 | `Listener` | `app/client/ui_item_examination_options.h:56` | passed to each row |
+| 1 | `Add_Option` | `app/client/ui_item_examination_options.h:38` | appends to Options |
+| 1 | `option` | `app/client/ui_item_examination_options.h:38` | appends to Options |
+| 1 | `Listener` | `app/client/ui_item_examination_options.h:43` | passed to each row |
+| 1 | `ItemOptionObject` | `app/client/ui_item_examination_options.h:52` | client ctor |
+| 1 | `option` | `app/client/ui_item_examination_options.h:52` | client ctor |
+| 1 | `listener` | `app/client/ui_item_examination_options.h:52` | client ctor |
+| 1 | `~ItemOptionObject` | `app/client/ui_item_examination_options.h:53` | virtual dtor |
+| 1 | `Listener` | `app/client/ui_item_examination_options.h:59` | as the panel's |
 | 1 | `ClientItemPropertyClass` | `app/client/ui_item_examination_property_router.h:28` | neutral (D10): the item property files' common base, interim |
 | 1 | `Unknown_08` | `app/client/ui_item_examination_property_router.h:33` | neutral (D10) |
 | 1 | `Accept` | `app/client/ui_item_examination_property_router.h:35` | what the router passes |
@@ -9274,10 +9278,10 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_5BF730` | `app/client/ui_mfd_extended_context.cpp:13` | untagged neutral name |
 | 1 | `Unknown_5BF4D0` | `app/client/ui_mfd_extended_context.cpp:17` | untagged neutral name |
 | 1 | `Unknown_5BF760` | `app/client/ui_mfd_extended_context.cpp:19` | untagged neutral name |
-| 1 | `Self` | `app/client/ui_mfd_extended_context.h:56` | neutral (D10) |
 | 1 | `Unknown_08` | `app/client/ui_mfd_extended_context.h:71` | neutral: the base's slot |
 | 1 | `Unknown_0C` | `app/client/ui_mfd_extended_context.h:80` | neutral: the base's slot |
 | 1 | `Unknown_10` | `app/client/ui_mfd_extended_context.h:89` | neutral: the base's slot |
+| 1 | `Self` | `app/client/ui_mfd_extended_context.h:132` | neutral (D10) |
 | 1 | `ui_mfd_extended_context_base.h` | `app/client/ui_mfd_extended_context_base.h:8` | neutral, what it declares (D10) |
 | 1 | `Unknown_08` | `app/client/ui_mfd_extended_context_base.h:24` | untagged neutral name |
 | 1 | `Unknown_0C` | `app/client/ui_mfd_extended_context_base.h:25` | untagged neutral name |
@@ -13027,15 +13031,13 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Pop_Iterator` | `app/client/unknown_signalbase.h:83` | what it does |
 | 1 | `ActiveIterators` | `app/client/unknown_signalbase.h:93` | what it holds |
 | 1 | `that` | `app/client/unknown_signalbase.h:97` | neutral: parameter of Is_Equal |
-| 1 | `Sender_Type` | `app/client/unknown_signalbase.h:105` | what it returns |
-| 1 | `Type` | `app/client/unknown_signalbase.h:106` | what it returns |
-| 1 | `Is_Same` | `app/client/unknown_signalbase.h:107` | what it does |
-| 1 | `object` | `app/client/unknown_signalbase.h:107` | neutral: parameter of Is_Same |
-| 1 | `function` | `app/client/unknown_signalbase.h:107` | neutral: parameter of Is_Same |
-| 1 | `Map` | `app/client/unknown_signalbase.h:121` | what it holds |
-| 1 | `Unknown_4F7F60` | `app/client/unknown_signalbase.h:124` | untagged neutral name |
-| 1 | `Map` | `app/client/unknown_signalbase.h:173` | what it holds |
-| 1 | `Unknown_4F7EF0` | `app/client/unknown_signalbase.h:176` | untagged neutral name |
+| 1 | `Is_Same` | `app/client/unknown_signalbase.h:108` | what it does |
+| 1 | `object` | `app/client/unknown_signalbase.h:108` | neutral: parameter of Is_Same |
+| 1 | `function` | `app/client/unknown_signalbase.h:108` | neutral: parameter of Is_Same |
+| 1 | `Map` | `app/client/unknown_signalbase.h:122` | what it holds |
+| 1 | `Unknown_4F7F60` | `app/client/unknown_signalbase.h:125` | untagged neutral name |
+| 1 | `Map` | `app/client/unknown_signalbase.h:174` | what it holds |
+| 1 | `Unknown_4F7EF0` | `app/client/unknown_signalbase.h:177` | untagged neutral name |
 | 1 | `Unknown38` | `app/client/user_click_indicator.cpp:61` | untagged neutral name |
 | 1 | `Unknown_496AE0` | `app/client/user_click_indicator.cpp:69` | untagged neutral name |
 | 1 | `Unknown_65B610` | `app/client/user_click_indicator.cpp:112` | untagged neutral name |
@@ -13578,10 +13580,10 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `unknown_navlist.h` | `app/common/unknown_navlist.h:18` | neutral file name (D37, D10) |
 | 1 | `unknown_rate.h` | `app/common/unknown_rate.h:18` | neutral file name (D37, D10) |
 | 1 | `unknown_rsakey.h` | `app/common/unknown_rsakey.h:17` | provisional, no evidence of the original header |
-| 1 | `Unknown500` | `app/common/unknown_rsakey.h:154` | neutral |
-| 1 | `Unknown600` | `app/common/unknown_rsakey.h:155` | neutral |
-| 1 | `Unknown700` | `app/common/unknown_rsakey.h:156` | neutral |
-| 1 | `Unknown800` | `app/common/unknown_rsakey.h:157` | neutral |
+| 1 | `Unknown500` | `app/common/unknown_rsakey.h:153` | neutral |
+| 1 | `Unknown600` | `app/common/unknown_rsakey.h:154` | neutral |
+| 1 | `Unknown700` | `app/common/unknown_rsakey.h:155` | neutral |
+| 1 | `Unknown800` | `app/common/unknown_rsakey.h:156` | neutral |
 | 1 | `VerbNameStruct` | `app/common/unknown_verb.cpp:7` | what it holds |
 | 1 | `unknown_verb.h` | `app/common/unknown_verb.h:12` | provisional (D10) |
 | 1 | `WeaponTypeNames` | `app/common/weapontype.cpp:9` | what it holds |
@@ -16414,11 +16416,11 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `FadeOut` | `app/audio/musiccomponent.h:22` | the second time |
 | 2 | `time` | `app/audio/musiclist.cpp:196` | builder |
 | 2 | `musiclist.h` | `app/audio/musiclist.h:5` | musiclist.cpp is the client's; header name assumed |
-| 2 | `ThemeType` | `app/audio/musiclist.h:22` | what it holds |
-| 2 | `Update` | `app/audio/musiclist.h:27` | what it does |
-| 2 | `Get_Current_Name` | `app/audio/musiclist.h:33` | what it returns |
-| 2 | `Themes` | `app/audio/musiclist.h:35` | what it holds |
-| 2 | `Looping` | `app/audio/musiclist.h:41` | what it does |
+| 2 | `ThemeType` | `app/audio/musiclist.h:23` | what it holds |
+| 2 | `Update` | `app/audio/musiclist.h:28` | what it does |
+| 2 | `Get_Current_Name` | `app/audio/musiclist.h:34` | what it returns |
+| 2 | `Themes` | `app/audio/musiclist.h:36` | what it holds |
+| 2 | `Looping` | `app/audio/musiclist.h:42` | what it does |
 | 2 | `musicmanager.h` | `app/audio/musicmanager.h:5` | musicmanager.cpp is the client's; header name assumed |
 | 2 | `type` | `app/audio/musicmanager.h:35` | builder: parameter of in |
 | 2 | `Stop` | `app/audio/musicmanager.h:36` | what it does |
@@ -21474,7 +21476,9 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `ui_item_examination_attributes.h` | `app/client/ui_item_examination_attributes.h:18` | d24: assumed from the window section 'ITEM_EXAMINATION_ATTRIBUTES' (interim, D137) |
 | 2 | `UIItemExaminationAttributeClass` | `app/client/ui_item_examination_attributes.h:30` | from 'ATTRIBUTE00_IEI00', as ItemOptionObject |
 | 2 | `ui_item_examination_options.h` | `app/client/ui_item_examination_options.h:16` | d24: header name assumed from the client's ui_item_examination_options.cpp |
-| 2 | `event` | `app/client/ui_item_examination_options.h:37` | builder: the FAIL_IF's |
+| 2 | `event` | `app/client/ui_item_examination_options.h:56` | builder: the FAIL_IF's |
+| 2 | `On_Toggle_State` | `app/client/ui_item_examination_options.h:56` | builder: the FAIL_IF's |
+| 2 | `toggle` | `app/client/ui_item_examination_options.h:56` | builder: the FAIL_IF's |
 | 2 | `UIItemExaminationPropertyRouterClass::Visit` | `app/client/ui_item_examination_property_router.cpp:96` | builder |
 | 2 | `ui_item_examination_property_router.h` | `app/client/ui_item_examination_property_router.h:5` | d24: header name assumed from the client's ui_item_examination_property_router.cpp |
 | 2 | `Get_Tooltip` | `app/client/ui_item_examination_property_router.h:34` | what its callers do with it (ui_item_examination_attributes / _options / _specials.cpp make it the row's tooltip; P-L14-2) |
@@ -21774,22 +21778,17 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `self` | `app/client/ui_mfd_extended_context.h:37` | builder: parameter of UIMFDExtendedContextWatchClass |
 | 2 | `co` | `app/client/ui_mfd_extended_context.h:37` | builder: parameter of UIMFDExtendedContextWatchClass |
 | 2 | `owner` | `app/client/ui_mfd_extended_context.h:37` | builder: parameter of UIMFDExtendedContextWatchClass |
-| 2 | `Create` | `app/client/ui_mfd_extended_context.h:49` | builder: what it holds |
-| 2 | `field` | `app/client/ui_mfd_extended_context.h:49` | builder: parameter of Create |
-| 2 | `self` | `app/client/ui_mfd_extended_context.h:49` | builder: parameter of Create |
-| 2 | `co` | `app/client/ui_mfd_extended_context.h:49` | builder: parameter of Create |
-| 2 | `owner` | `app/client/ui_mfd_extended_context.h:49` | builder: parameter of Create |
-| 2 | `Update_Context` | `app/client/ui_mfd_extended_context.h:54` | what it does |
-| 2 | `CO` | `app/client/ui_mfd_extended_context.h:57` | what it holds |
-| 2 | `Field` | `app/client/ui_mfd_extended_context.h:58` | what it holds |
-| 2 | `Shown` | `app/client/ui_mfd_extended_context.h:60` | what it holds |
 | 2 | `Create` | `app/client/ui_mfd_extended_context.h:63` | builder: as declared |
 | 2 | `field` | `app/client/ui_mfd_extended_context.h:63` | builder: parameter of Create |
 | 2 | `self` | `app/client/ui_mfd_extended_context.h:63` | builder: parameter of Create |
 | 2 | `co` | `app/client/ui_mfd_extended_context.h:63` | builder: parameter of Create |
 | 2 | `owner` | `app/client/ui_mfd_extended_context.h:63` | builder: parameter of Create |
 | 2 | `Update_Context` | `app/client/ui_mfd_extended_context.h:107` | builder: what it does |
+| 2 | `owner` | `app/client/ui_mfd_extended_context.h:107` | builder: what it does |
 | 2 | `owner` | `app/client/ui_mfd_extended_context.h:111` | builder |
+| 2 | `CO` | `app/client/ui_mfd_extended_context.h:133` | what it holds |
+| 2 | `Field` | `app/client/ui_mfd_extended_context.h:134` | what it holds |
+| 2 | `Shown` | `app/client/ui_mfd_extended_context.h:136` | what it holds |
 | 2 | `UIMFDExtendedContextClass` | `app/client/ui_mfd_extended_context_base.h:19` | d24: D24 class-from-file for ui_mfd_extended_context.h |
 | 2 | `owner` | `app/client/ui_mfd_extended_context_base.h:22` | what it holds |
 | 2 | `Owner` | `app/client/ui_mfd_extended_context_base.h:30` | what it holds |
@@ -22874,10 +22873,10 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `sender` | `app/client/unknown_signalbase.h:53` | builder: parameter of Call |
 | 2 | `event` | `app/client/unknown_signalbase.h:53` | builder: parameter of Call |
 | 2 | `Is_Equal` | `app/client/unknown_signalbase.h:97` | as declared above |
-| 2 | `Call` | `app/client/unknown_signalbase.h:108` | as declared above |
-| 2 | `sender` | `app/client/unknown_signalbase.h:108` | builder: parameter of Call |
-| 2 | `event` | `app/client/unknown_signalbase.h:108` | builder: parameter of Call |
-| 2 | `emit` | `app/client/unknown_signalbase.h:150` | the typed form Save's call expands to |
+| 2 | `Call` | `app/client/unknown_signalbase.h:109` | as declared above |
+| 2 | `sender` | `app/client/unknown_signalbase.h:109` | builder: parameter of Call |
+| 2 | `event` | `app/client/unknown_signalbase.h:109` | builder: parameter of Call |
+| 2 | `emit` | `app/client/unknown_signalbase.h:151` | the typed form Save's call expands to |
 | 2 | `user_click_indicator.h` | `app/client/user_click_indicator.h:15` | d24: header name assumed from the client's user_click_indicator.cpp |
 | 2 | `scene` | `app/client/user_click_indicator.h:33` | builder: parameter of Add_To_Scene |
 | 2 | `for` | `app/client/verbmanager.cpp:64` | builder: the walk over the game id's windows |
@@ -23708,13 +23707,20 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `Load` | `app/common/unknown_rsakey.h:62` | what it does |
 | 2 | `u` | `app/common/unknown_rsakey.h:94` | builder |
 | 2 | `Read_Number` | `app/common/unknown_rsakey.h:113` | what it does |
-| 2 | `file` | `app/common/unknown_rsakey.h:113` | builder: parameter of Read_Number |
-| 2 | `number` | `app/common/unknown_rsakey.h:113` | builder: parameter of Read_Number |
-| 2 | `Compute` | `app/common/unknown_rsakey.h:131` | what it does |
-| 2 | `t` | `app/common/unknown_rsakey.h:133` | builder |
-| 2 | `p1` | `app/common/unknown_rsakey.h:139` | builder |
-| 2 | `q1` | `app/common/unknown_rsakey.h:141` | builder |
-| 2 | `Exponent` | `app/common/unknown_rsakey.h:150` | what it holds |
+| 2 | `file` | `app/common/unknown_rsakey.h:113` | what it does |
+| 2 | `number` | `app/common/unknown_rsakey.h:113` | what it does |
+| 2 | `Compute` | `app/common/unknown_rsakey.h:129` | what it does |
+| 2 | `Exponent` | `app/common/unknown_rsakey.h:149` | what it holds |
+| 2 | `Read_Number` | `app/common/unknown_rsakey.h:160` | out-of-class order |
+| 2 | `file` | `app/common/unknown_rsakey.h:160` | out-of-class order |
+| 2 | `number` | `app/common/unknown_rsakey.h:160` | out-of-class order |
+| 2 | `bits` | `app/common/unknown_rsakey.h:162` | builder: bit count |
+| 2 | `buffer` | `app/common/unknown_rsakey.h:163` | builder: read buffer |
+| 2 | `bytes` | `app/common/unknown_rsakey.h:168` | builder: byte count |
+| 2 | `Compute` | `app/common/unknown_rsakey.h:177` | out-of-class order |
+| 2 | `t` | `app/common/unknown_rsakey.h:179` | builder: swap temp |
+| 2 | `p1` | `app/common/unknown_rsakey.h:185` | builder: P - 1 |
+| 2 | `q1` | `app/common/unknown_rsakey.h:187` | builder: Q - 1 |
 | 2 | `Find_Code` | `app/common/unknown_verb.cpp:45` | what it does |
 | 2 | `VerbEnum` | `app/common/unknown_verb.h:17` | builder: the client's own label 'VerbEnum' (0x84C450's Type_Name) |
 | 2 | `vendor_defs.h` | `app/common/vendor_defs.h:16` | d24: header name assumed from the client's vendor_defs.cpp |
@@ -26348,7 +26354,15 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `ExprLexerMatchNumber` | `app/shared/expr/expr_lexer_matchers.h:19` | builder: lexer type 2 |
 | 2 | `ExprLexerMatchName` | `app/shared/expr/expr_lexer_matchers.h:31` | builder: lexer type 1 |
 | 2 | `ExprLexerMatchSpace` | `app/shared/expr/expr_lexer_matchers.h:42` | builder: lexer type 0 |
-| 2 | `collector` | `app/shared/expr/expr_math_builder.h:142` | builder: the tree's variable names |
+| 2 | `child` | `app/shared/expr/expr_math_builder.h:161` | builder: child eval |
+| 2 | `left` | `app/shared/expr/expr_math_builder.h:179` | builder: left eval |
+| 2 | `right` | `app/shared/expr/expr_math_builder.h:180` | builder: right eval |
+| 2 | `token` | `app/shared/expr/expr_math_builder.h:203` | builder: leaf token |
+| 2 | `tree` | `app/shared/expr/expr_math_builder.h:221` | builder: parsed tree |
+| 2 | `visitor` | `app/shared/expr/expr_math_builder.h:229` | builder: tree visitor |
+| 2 | `collector` | `app/shared/expr/expr_math_builder.h:232` | builder: the tree's variable names |
+| 2 | `count` | `app/shared/expr/expr_math_builder.h:234` | builder: collected count |
+| 2 | `for` | `app/shared/expr/expr_math_builder.h:235` | builder: loop index |
 | 2 | `ExprMathArithmeticOpsClass` | `app/shared/expr/expr_math_eval_impl.h:297` | builder: flag 1 |
 | 2 | `ExprMathFunctionOpsClass` | `app/shared/expr/expr_math_eval_impl.h:328` | builder: flag 0x10 |
 | 2 | `ExprMathCompareOpsClass` | `app/shared/expr/expr_math_eval_impl.h:353` | builder: flag 2 |
@@ -27544,9 +27558,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `CharacterInfoClass::Read` | `app/shared/unknown_login_data.cpp:82` | builder |
 | 2 | `buffer` | `app/shared/unknown_login_data.cpp:82` | builder: parameter of CharacterInfoClass::Read |
 | 2 | `object` | `app/shared/unknown_login_data.cpp:117` | builder: parameter of CharacterInfoClass::Add_Pairs |
-| 2 | `buf` | `app/shared/unknown_login_data.cpp:138` | builder: parameter of Get_Value_String |
-| 2 | `size` | `app/shared/unknown_login_data.cpp:138` | builder: parameter of Get_Value_String |
-| 2 | `value` | `app/shared/unknown_login_data.cpp:140` | builder |
 | 2 | `unknown` | `app/shared/unknown_login_data.h:39` | builder: parameter of CharacterTicketClass |
 | 2 | `that` | `app/shared/unknown_login_data.h:40` | builder: parameter of CharacterTicketClass |
 | 2 | `Write` | `app/shared/unknown_login_data.h:41` | builder |
@@ -27901,16 +27912,18 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 3 | `m_Race` | `app/audio/bridgesounds.h:29` | agree qwen+sonnet; was m_channel: race / sound channel index |
 | 3 | `MusicComponentClass` | `app/audio/musiccomponent.h:10` | agree qwen+sonnet: (2 d24) / class-from-file (D24) for audio\musiccomponent.cpp |
 | 3 | `MusicComponentClass` | `app/audio/musiccomponent.h:13` | agree qwen+sonnet: the ini's FadeIn-NN, read twice |
-| 3 | `MusicListClass` | `app/audio/musiclist.h:19` | agree qwen+sonnet: (2 d24) / class-from-file (D24) for audio\musiclist.cpp |
-| 3 | `MusicListClass` | `app/audio/musiclist.h:24` | agree qwen+sonnet |
-| 3 | `Queue_Random_Component` | `app/audio/musiclist.h:26` | agree qwen+sonnet; was Add_Theme: what it does |
-| 3 | `Check_Fade_Out` | `app/audio/musiclist.h:28` | agree qwen+sonnet; was Update_Fade_Out: what it does |
-| 3 | `Fade_Out` | `app/audio/musiclist.h:30` | agree qwen+sonnet: what it does |
-| 3 | `Fade_In` | `app/audio/musiclist.h:31` | agree qwen+sonnet: what it does |
-| 3 | `Reset` | `app/audio/musiclist.h:32` | agree qwen+sonnet: what it does |
-| 3 | `IsFadingOut` | `app/audio/musiclist.h:38` | agree qwen+sonnet; was FadingOut: what it does |
-| 3 | `IsFadingIn` | `app/audio/musiclist.h:39` | agree qwen+sonnet; was FadingIn: what it does |
-| 3 | `LastTheme` | `app/audio/musiclist.h:40` | agree qwen+sonnet: what it holds |
+| 3 | `MusicThemeClass` | `app/audio/musiclist.h:10` | agree qwen+sonnet: forward decl |
+| 3 | `MusicComponentClass` | `app/audio/musiclist.h:11` | agree qwen+sonnet: forward decl |
+| 3 | `MusicListClass` | `app/audio/musiclist.h:20` | agree qwen+sonnet: (2 d24) / class-from-file (D24) for audio\musiclist.cpp |
+| 3 | `MusicListClass` | `app/audio/musiclist.h:25` | agree qwen+sonnet |
+| 3 | `Queue_Random_Component` | `app/audio/musiclist.h:27` | agree qwen+sonnet; was Add_Theme: what it does |
+| 3 | `Check_Fade_Out` | `app/audio/musiclist.h:29` | agree qwen+sonnet; was Update_Fade_Out: what it does |
+| 3 | `Fade_Out` | `app/audio/musiclist.h:31` | agree qwen+sonnet: what it does |
+| 3 | `Fade_In` | `app/audio/musiclist.h:32` | agree qwen+sonnet: what it does |
+| 3 | `Reset` | `app/audio/musiclist.h:33` | agree qwen+sonnet: what it does |
+| 3 | `IsFadingOut` | `app/audio/musiclist.h:39` | agree qwen+sonnet; was FadingOut: what it does |
+| 3 | `IsFadingIn` | `app/audio/musiclist.h:40` | agree qwen+sonnet; was FadingIn: what it does |
+| 3 | `LastTheme` | `app/audio/musiclist.h:41` | agree qwen+sonnet: what it holds |
 | 3 | `MusicManagerClass` | `app/audio/musicmanager.h:18` | agree qwen+sonnet: (2 d24) / class-from-file (D24) for audio\musicmanager.cpp |
 | 3 | `MUSIC_TYPE_NONE` | `app/audio/musicmanager.h:23` | agree qwen+sonnet; was MUSIC_THEME_NONE: CurrentMusicType's -1 |
 | 3 | `MUSIC_TYPE_WANDER` | `app/audio/musicmanager.h:24` | agree qwen+sonnet; was MUSIC_THEME_WANDER: the ini's WANDER |
@@ -30888,13 +30901,13 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 3 | `Clear` | `app/client/ui_item_examination_description.h:18` | agree qwen+sonnet: as the options panel's |
 | 3 | `Text` | `app/client/ui_item_examination_description.h:22` | agree qwen+sonnet: what it holds |
 | 3 | `Description` | `app/client/ui_item_examination_description.h:23` | agree qwen+sonnet: what it holds |
-| 3 | `Option` | `app/client/ui_item_examination_options.h:39` | agree qwen+sonnet: the FAIL_IF's '!Option' |
-| 3 | `Gadget` | `app/client/ui_item_examination_options.h:41` | agree qwen+sonnet: what it holds |
-| 3 | `Toggle` | `app/client/ui_item_examination_options.h:42` | agree qwen+sonnet: what it holds |
-| 3 | `UIItemExaminationOptionsClass` | `app/client/ui_item_examination_options.h:45` | agree qwen+sonnet: class from file (D24), ui_item_examination_options.cpp |
-| 3 | `UIItemExaminationOptionsClass` | `app/client/ui_item_examination_options.h:48` | agree qwen+sonnet |
-| 3 | `Rebuild` | `app/client/ui_item_examination_options.h:52` | agree qwen+sonnet: empties the panel, adds the frame and one row per option |
-| 3 | `Clear` | `app/client/ui_item_examination_options.h:53` | agree qwen+sonnet: removes the rows and drops the options |
+| 3 | `UIItemExaminationOptionsClass` | `app/client/ui_item_examination_options.h:32` | agree qwen+sonnet: class from file (D24), ui_item_examination_options.cpp |
+| 3 | `UIItemExaminationOptionsClass` | `app/client/ui_item_examination_options.h:35` | agree qwen+sonnet |
+| 3 | `Rebuild` | `app/client/ui_item_examination_options.h:39` | agree qwen+sonnet: empties the panel, adds the frame and one row per option |
+| 3 | `Clear` | `app/client/ui_item_examination_options.h:40` | agree qwen+sonnet: removes the rows and drops the options |
+| 3 | `Option` | `app/client/ui_item_examination_options.h:58` | agree qwen+sonnet: the FAIL_IF's '!Option' |
+| 3 | `Gadget` | `app/client/ui_item_examination_options.h:60` | agree qwen+sonnet: what it holds |
+| 3 | `Toggle` | `app/client/ui_item_examination_options.h:61` | agree qwen+sonnet: what it holds |
 | 3 | `UIItemExaminationPropertyRouterClass` | `app/client/ui_item_examination_property_router.h:61` | agree qwen+sonnet: (2 d24) / class-from-file (D24) for ui_item_examination_property_router.cpp |
 | 3 | `UIItemExaminationPropertyRouterClass` | `app/client/ui_item_examination_property_router.h:64` | agree qwen+sonnet: the panels |
 | 3 | `UIItemExaminationSpecialRowClass` | `app/client/ui_item_examination_specials.h:30` | agree qwen+sonnet; was UIItemExaminationSpecialClass: as the attributes panel's row |
@@ -32497,10 +32510,10 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 3 | `CurrentIndex` | `app/common/unknown_navlist.h:47` | agree qwen+sonnet; was Index: what it holds |
 | 3 | `RateClass` | `app/common/unknown_rate.h:21` | agree qwen+sonnet; was Unknown_RateClass: neutral placeholder (D10) |
 | 3 | `RSAKeyClass` | `app/common/unknown_rsakey.h:30` | agree qwen+sonnet: what it holds |
-| 3 | `Modulus` | `app/common/unknown_rsakey.h:149` | agree qwen+sonnet: what it holds |
-| 3 | `PrivateExponent` | `app/common/unknown_rsakey.h:151` | agree qwen+sonnet; was Unknown200 |
-| 3 | `PrimeP` | `app/common/unknown_rsakey.h:152` | agree qwen+sonnet; was Unknown300 |
-| 3 | `PrimeQ` | `app/common/unknown_rsakey.h:153` | agree qwen+sonnet; was Unknown400 |
+| 3 | `Modulus` | `app/common/unknown_rsakey.h:148` | agree qwen+sonnet: what it holds |
+| 3 | `PrivateExponent` | `app/common/unknown_rsakey.h:150` | agree qwen+sonnet; was Unknown200 |
+| 3 | `PrimeP` | `app/common/unknown_rsakey.h:151` | agree qwen+sonnet; was Unknown300 |
+| 3 | `PrimeQ` | `app/common/unknown_rsakey.h:152` | agree qwen+sonnet; was Unknown400 |
 | 3 | `Code` | `app/common/unknown_verb.cpp:9` | agree qwen+sonnet: what it holds |
 | 3 | `Name` | `app/common/unknown_verb.cpp:10` | agree qwen+sonnet: what it holds |
 | 3 | `VerbNames` | `app/common/unknown_verb.cpp:14` | agree qwen+sonnet: what it holds |
@@ -33358,6 +33371,25 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 3 | `ExprLexerMatchNodeStruct` | `app/shared/expr/expr_lexer_match_list.cpp:114` | dtor order |
 | 3 | `~ExprLexerMatchNodeStruct` | `app/shared/expr/expr_lexer_match_list.h:28` | dtor |
 | 3 | `ExprLexerMatchNodeStruct` | `app/shared/expr/expr_lexer_match_list.h:28` | dtor |
+| 3 | `Visit_Unary` | `app/shared/expr/expr_math_builder.h:54` | visitor method |
+| 3 | `node` | `app/shared/expr/expr_math_builder.h:54` | visitor method |
+| 3 | `Visit_Binary` | `app/shared/expr/expr_math_builder.h:71` | visitor method |
+| 3 | `node` | `app/shared/expr/expr_math_builder.h:71` | visitor method |
+| 3 | `Visit_Leaf` | `app/shared/expr/expr_math_builder.h:93` | visitor method |
+| 3 | `node` | `app/shared/expr/expr_math_builder.h:93` | visitor method |
+| 3 | `Build` | `app/shared/expr/expr_math_builder.h:126` | builder entry |
+| 3 | `source` | `app/shared/expr/expr_math_builder.h:126` | builder entry |
+| 3 | `names` | `app/shared/expr/expr_math_builder.h:126` | builder entry |
+| 3 | `Visit_Unary` | `app/shared/expr/expr_math_builder.h:159` | out-of-class order |
+| 3 | `node` | `app/shared/expr/expr_math_builder.h:159` | out-of-class order |
+| 3 | `Visit_Binary` | `app/shared/expr/expr_math_builder.h:177` | out-of-class order |
+| 3 | `node` | `app/shared/expr/expr_math_builder.h:177` | out-of-class order |
+| 3 | `Visit_Leaf` | `app/shared/expr/expr_math_builder.h:201` | out-of-class order |
+| 3 | `node` | `app/shared/expr/expr_math_builder.h:201` | out-of-class order |
+| 3 | `Build` | `app/shared/expr/expr_math_builder.h:218` | out-of-class order |
+| 3 | `source` | `app/shared/expr/expr_math_builder.h:218` | out-of-class order |
+| 3 | `names` | `app/shared/expr/expr_math_builder.h:218` | out-of-class order |
+| 3 | `~ExprMathEvalClass` | `app/shared/expr/expr_math_eval_impl.h:42` | explicit dtor order |
 | 3 | `Is_Valid` | `app/shared/expr/expr_math_lexer.h:37` | agree qwen+sonnet: type != -1 and the text differs from EmptyString |
 | 3 | `EmptyString` | `app/shared/expr/expr_math_lexer.h:41` | agree qwen+sonnet; was Invalid_Text: the default token's text |
 | 3 | `Set_Source` | `app/shared/expr/expr_math_lexer.h:56` | agree qwen+sonnet: 'source' from the assert |
@@ -34013,7 +34045,7 @@ The thunk order: retail's decorated name hashes into its slot of LINK's thunk ta
 | Evidence | Names |
 |---|---|
 | assert | 158 |
-| kind not stated (old form) | 653 |
+| kind not stated (old form) | 654 |
 | rtti | 3 |
 | string | 320 |
 | thunk | 34 |
@@ -34023,7 +34055,7 @@ The thunk order: retail's decorated name hashes into its slot of LINK's thunk ta
 | thunk confirmed | 1844 |
 | thunk confirmed agree qwen+sonnet | 1 |
 | thunk confirmed builder | 3 |
-| thunk probable | 511 |
+| thunk probable | 510 |
 | thunk probable (ClientClass 0x728300 hits too) | 1 |
 | thunk probable (sigpass 2026-12-05) | 12 |
 | thunk probable (slot 0x40EE67, bucket 8133, 5 candidates tried) | 1 |
@@ -34306,7 +34338,6 @@ The thunk order: retail's decorated name hashes into its slot of LINK's thunk ta
 | probable | `Get_Type` | `app/client/co_subtypes.h:35` |
 | probable | `Get_Type` | `app/shared/dynamic_obj.h:40` |
 | probable | `Get_Type` | `app/shared/kv_list_core.h:43` |
-| probable | `Get_Value_String` | `app/shared/unknown_login_data.cpp:138` |
 | probable | `Get_Velocity` | `app/client/extrap.h:41` |
 | probable | `GuildInterface::Update_Players` | `app/client/ui_guild.cpp:404` |
 | probable | `Has_Desired_Z` | `app/packets/pkupdate.h:130` |
@@ -34600,7 +34631,7 @@ The thunk order: retail's decorated name hashes into its slot of LINK's thunk ta
 | probable | `public:` | `app/shared/safe_ptr.h:18` |
 | probable | `public:` | `app/shared/safe_ptr.h:19` |
 | probable | `public:` | `app/wwudp/cordcon.h:249` |
-| probable | `released` | `app/audio/musiclist.h:29` |
+| probable | `released` | `app/audio/musiclist.h:30` |
 | probable | `s` | `app/kernel/kernel.h:107` |
 | probable | `size` | `app/client/dynamic_window_toggle.h:51` |
 | probable | `slot` | `app/client/ui_guild.h:45` |
