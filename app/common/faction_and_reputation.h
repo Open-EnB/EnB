@@ -18,9 +18,14 @@
 #ifndef FACTION_AND_REPUTATION_H  // NAME 2 d24 [faction_and_reputation.h]: header name assumed from the client's faction_and_reputation.cpp (D57)
 #define FACTION_AND_REPUTATION_H
 
-// MobReactionType and its Value_To_String: relationship.h (interim; pk_player_object_relationship.h includes it
-// where they stood, so sclient.cpp's symbol pad keeps; this object has no <string> initialiser in the client)
-#include "..\packets\relationship.h"
+// MobReactionType and its Value_To_String live here (P-L19-2; relationship.h includes this header without adding a <string> initialiser)
+
+// A mob's reaction to the player (app\Common\faction_and_reputation.cpp's FAIL_IFs: 'reaction < 0',
+// 'reaction >= MOB_REACTION_COUNT'); only the count is known
+enum MobReactionType  // NAME 2: what it holds, after the client's MOB_REACTION_COUNT
+{
+	MOB_REACTION_COUNT = 4	// NAME 5 assert: FAIL_IF 'reaction >= MOB_REACTION_COUNT'
+};
 
 // An NPC's reaction to the player (the FAIL_IF 'reaction >= NPC_REACTION_COUNT'; the names are the table's, 0xBA9624)
 enum NPCReactionType  // NAME 3 agree qwen+sonnet: after the client's NPC_REACTION_COUNT, as MobReactionType
@@ -42,6 +47,7 @@ enum FormationState  // NAME 5: the client's Type_Name 'FormationState'
 };
 
 // The mob reactions' names are 'Attack', 'Shun', 'Friendly', 'Adoration' (0xBA9614); 'BadReaction' out of range
+char *Value_To_String(char *buf, int size, MobReactionType reaction);			// 0x835890 (the reaction's name)  // NAME 3 agree qwen+sonnet [buf 2 builder, size 2 builder, reaction 2 builder]: as strconv_lib.h's pairs
 bool String_To_Value(const char *text, MobReactionType *reaction);			// 0x835930
 char *Value_To_String(char *buf, int size, NPCReactionType reaction);		// 0x835980
 bool String_To_Value(const char *text, NPCReactionType *reaction);			// 0x835A20

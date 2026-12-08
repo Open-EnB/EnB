@@ -7,10 +7,10 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 
 | Score | Meaning | Names | Of them in the old form |
 |---|---|---|---|
-| 5 | the client names it (a string, RTTI, an assert, `__FILE__`, the thunk order) | 4001 | 654 |
+| 5 | the client names it (a string, RTTI, an assert, `__FILE__`, the thunk order) | 4002 | 654 |
 | 4 | unused | 0 | 0 |
 | 3 | two models agree, and the name follows the conventions | 6137 | 25 |
-| 2 | one namer's description of what it is or does | 11553 | 3100 |
+| 2 | one namer's description of what it is or does | 11556 | 3100 |
 | 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 16344 | 4480 |
 
 ## For review (score 3 and below)
@@ -13207,27 +13207,27 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `State` | `app/common/faction_and_reputation.cpp:196` | what it holds |
 | 1 | `Name` | `app/common/faction_and_reputation.cpp:197` | what it holds |
 | 1 | `FormationStateNames` | `app/common/faction_and_reputation.cpp:200` | what it holds |
-| 1 | `FactionReputationStruct` | `app/common/faction_and_reputation.h:55` | what it holds |
-| 1 | `Reputation` | `app/common/faction_and_reputation.h:59` | what the limits compare |
-| 1 | `CanBeLowest` | `app/common/faction_and_reputation.h:60` | what it does |
-| 1 | `MobReactionLimitsClass` | `app/common/faction_and_reputation.h:64` | what it holds; that it is the mobs' is a guess (the first of three alike, as the converters' order) |
-| 1 | `Get_Reaction` | `app/common/faction_and_reputation.h:69` | what it does |
-| 1 | `Shun` | `app/common/faction_and_reputation.h:71` | the reaction from it on |
-| 1 | `Friendly` | `app/common/faction_and_reputation.h:72` | the reaction from it on |
-| 1 | `Adoration` | `app/common/faction_and_reputation.h:73` | the reaction from it on |
-| 1 | `NPCReactionLimitsClass` | `app/common/faction_and_reputation.h:77` | what it holds; that it is the NPCs' is a guess (the second of three alike) |
-| 1 | `Get_Reaction` | `app/common/faction_and_reputation.h:82` | what it does |
-| 1 | `Shun` | `app/common/faction_and_reputation.h:84` | the reaction from it on |
-| 1 | `Friendly` | `app/common/faction_and_reputation.h:85` | the reaction from it on |
-| 1 | `Adoration` | `app/common/faction_and_reputation.h:86` | the reaction from it on |
-| 1 | `Unknown835BD0Class` | `app/common/faction_and_reputation.h:90` | neutral (D10) |
-| 1 | `Get_Reaction` | `app/common/faction_and_reputation.h:95` | what it does |
-| 1 | `Second` | `app/common/faction_and_reputation.h:97` | the reaction from it on |
-| 1 | `Third` | `app/common/faction_and_reputation.h:98` | the reaction from it on |
-| 1 | `Fourth` | `app/common/faction_and_reputation.h:99` | the reaction from it on |
-| 1 | `Unknown835C80Class` | `app/common/faction_and_reputation.h:103` | neutral (D10) |
-| 1 | `Get_Reaction` | `app/common/faction_and_reputation.h:108` | what it does |
-| 1 | `Limit` | `app/common/faction_and_reputation.h:110` | what it holds |
+| 1 | `FactionReputationStruct` | `app/common/faction_and_reputation.h:61` | what it holds |
+| 1 | `Reputation` | `app/common/faction_and_reputation.h:65` | what the limits compare |
+| 1 | `CanBeLowest` | `app/common/faction_and_reputation.h:66` | what it does |
+| 1 | `MobReactionLimitsClass` | `app/common/faction_and_reputation.h:70` | what it holds; that it is the mobs' is a guess (the first of three alike, as the converters' order) |
+| 1 | `Get_Reaction` | `app/common/faction_and_reputation.h:75` | what it does |
+| 1 | `Shun` | `app/common/faction_and_reputation.h:77` | the reaction from it on |
+| 1 | `Friendly` | `app/common/faction_and_reputation.h:78` | the reaction from it on |
+| 1 | `Adoration` | `app/common/faction_and_reputation.h:79` | the reaction from it on |
+| 1 | `NPCReactionLimitsClass` | `app/common/faction_and_reputation.h:83` | what it holds; that it is the NPCs' is a guess (the second of three alike) |
+| 1 | `Get_Reaction` | `app/common/faction_and_reputation.h:88` | what it does |
+| 1 | `Shun` | `app/common/faction_and_reputation.h:90` | the reaction from it on |
+| 1 | `Friendly` | `app/common/faction_and_reputation.h:91` | the reaction from it on |
+| 1 | `Adoration` | `app/common/faction_and_reputation.h:92` | the reaction from it on |
+| 1 | `Unknown835BD0Class` | `app/common/faction_and_reputation.h:96` | neutral (D10) |
+| 1 | `Get_Reaction` | `app/common/faction_and_reputation.h:101` | what it does |
+| 1 | `Second` | `app/common/faction_and_reputation.h:103` | the reaction from it on |
+| 1 | `Third` | `app/common/faction_and_reputation.h:104` | the reaction from it on |
+| 1 | `Fourth` | `app/common/faction_and_reputation.h:105` | the reaction from it on |
+| 1 | `Unknown835C80Class` | `app/common/faction_and_reputation.h:109` | neutral (D10) |
+| 1 | `Get_Reaction` | `app/common/faction_and_reputation.h:114` | what it does |
+| 1 | `Limit` | `app/common/faction_and_reputation.h:116` | what it holds |
 | 1 | `Unknown14` | `app/common/galaxy_map.cpp:370` | untagged neutral name |
 | 1 | `unknown14` | `app/common/galaxy_map.cpp:375` | untagged neutral name |
 | 1 | `Unknown10` | `app/common/galaxy_map.cpp:410` | untagged neutral name |
@@ -23102,14 +23102,18 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `Get_Summary` | `app/common/effect_description.h:75` | the client's 'summary_strings' |
 | 2 | `Set_Summary` | `app/common/effect_description.h:76` | the client's 'summary_strings' |
 | 2 | `faction_and_reputation.h` | `app/common/faction_and_reputation.h:18` | d24: header name assumed from the client's faction_and_reputation.cpp (D57) |
-| 2 | `Rude` | `app/common/faction_and_reputation.h:28` | the client's text |
-| 2 | `Shun` | `app/common/faction_and_reputation.h:29` | the client's text |
-| 2 | `Friendly` | `app/common/faction_and_reputation.h:30` | the client's text |
-| 2 | `Adoration` | `app/common/faction_and_reputation.h:31` | the client's text |
-| 2 | `NotForming` | `app/common/faction_and_reputation.h:38` | the client's text |
-| 2 | `Joining` | `app/common/faction_and_reputation.h:39` | the client's text |
-| 2 | `InFormation` | `app/common/faction_and_reputation.h:40` | the client's text |
-| 2 | `Leader` | `app/common/faction_and_reputation.h:41` | the client's text |
+| 2 | `MobReactionType` | `app/common/faction_and_reputation.h:25` | what it holds, after the client's MOB_REACTION_COUNT |
+| 2 | `Rude` | `app/common/faction_and_reputation.h:33` | the client's text |
+| 2 | `Shun` | `app/common/faction_and_reputation.h:34` | the client's text |
+| 2 | `Friendly` | `app/common/faction_and_reputation.h:35` | the client's text |
+| 2 | `Adoration` | `app/common/faction_and_reputation.h:36` | the client's text |
+| 2 | `NotForming` | `app/common/faction_and_reputation.h:43` | the client's text |
+| 2 | `Joining` | `app/common/faction_and_reputation.h:44` | the client's text |
+| 2 | `InFormation` | `app/common/faction_and_reputation.h:45` | the client's text |
+| 2 | `Leader` | `app/common/faction_and_reputation.h:46` | the client's text |
+| 2 | `buf` | `app/common/faction_and_reputation.h:50` | builder: parameter of Value_To_String |
+| 2 | `size` | `app/common/faction_and_reputation.h:50` | builder: parameter of Value_To_String |
+| 2 | `reaction` | `app/common/faction_and_reputation.h:50` | builder: parameter of Value_To_String |
 | 2 | `GalaxyMapMessageType` | `app/common/galaxy_map.h:36` | builder: what it holds |
 | 2 | `GALAXY_MAP_REQUEST_DATA` | `app/common/galaxy_map.h:38` | builder: what 0x7A4C50 sends |
 | 2 | `switched` | `app/common/galaxy_map.h:39` | builder: what sends it |
@@ -25493,8 +25497,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `List` | `app/packets/pkwarpindex.h:35` | gen: the client's Print text 'NavigationListSize=' |
 | 2 | `buffer` | `app/packets/pkwarpindex.h:47` | builder: parameter of Get_Debug_String |
 | 2 | `len` | `app/packets/pkwarpindex.h:47` | builder: parameter of Get_Debug_String |
-| 2 | `MobReactionType` | `app/packets/relationship.h:18` | what it holds, after the client's MOB_REACTION_COUNT |
-| 2 | `IsAttacking` | `app/packets/relationship.h:34` | gen: the client's Print text 'IsAttacking=' |
+| 2 | `IsAttacking` | `app/packets/relationship.h:26` | gen: the client's Print text 'IsAttacking=' |
 | 2 | `accel.h` | `app/shared/accel.h:6` | d24: by convention from accel.cpp (D24) |
 | 2 | `target` | `app/shared/accel.h:14` | builder: parameter of Set_Desired |
 | 2 | `accel` | `app/shared/accel.h:14` | builder: parameter of Set_Desired |
@@ -28406,6 +28409,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 3 | `_KeyIds` | `app/client/control_keys_manager.h:172` | agree qwen+sonnet: neutral (D10) |
 | 3 | `DefaultUserKeys` | `app/client/control_keys_manager.h:175` | agree qwen+sonnet; was _DefaultUser: what it holds |
 | 3 | `PlayerIdString` | `app/client/control_keys_manager.h:181` | agree qwen+sonnet; was PlayerID: what it holds |
+| 3 | `State_Blend_Time` | `app/client/cpacket.cpp:1343` | agree qwen+sonnet; was Unknown_BE71D4: neutral (D10) |
 | 3 | `CockpitCameraGadgetClass` | `app/client/ctrngadg.h:25` | agree qwen+sonnet; was CtrnGadgetClass: (2 d24) / class-from-file (D24) for app\client\ctrngadg.cpp |
 | 3 | `Client` | `app/client/ctrngadg.h:32` | agree qwen+sonnet: neutral (D10), as InterfaceMemberClass's +0x40 |
 | 3 | `LastX` | `app/client/ctrngadg.h:34` | agree qwen+sonnet; was Unknown48 |
@@ -29772,7 +29776,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 3 | `Scene` | `app/client/pip_scene.h:45` | agree qwen+sonnet: neutral (D10): what it holds |
 | 3 | `Camera` | `app/client/pip_scene.h:46` | agree qwen+sonnet: neutral (D10): what it holds |
 | 3 | `Rect` | `app/client/pip_scene.h:48` | agree qwen+sonnet: neutral (D10): what it holds |
-| 3 | `State_Blend_Time` | `app/client/postate.cpp:19` | agree qwen+sonnet; was Unknown_BE71D4: neutral (D10) |
 | 3 | `ForwardingPositionalStateClass` | `app/client/postate.h:39` | agree qwen+sonnet; was UnknownB026ECClass: neutral (D10), named by its vtable |
 | 3 | `SimplePositionalStateClass` | `app/client/postate.h:89` | agree qwen+sonnet; was Unknown715AB0Class: neutral (D10) |
 | 3 | `ComponentPositionalStateClass` | `app/client/postate.h:111` | agree qwen+sonnet; was Unknown717EF0Class: neutral (D10) |
@@ -32341,7 +32344,8 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 3 | `ItemEffectClass` | `app/common/effect_description.h:67` | agree qwen+sonnet: neutral (D10) |
 | 3 | `Usage` | `app/common/effect_description.h:82` | agree qwen+sonnet: the client's enum |
 | 3 | `Flags` | `app/common/effect_description.h:83` | agree qwen+sonnet: what it is |
-| 3 | `NPCReactionType` | `app/common/faction_and_reputation.h:26` | agree qwen+sonnet: after the client's NPC_REACTION_COUNT, as MobReactionType |
+| 3 | `NPCReactionType` | `app/common/faction_and_reputation.h:31` | agree qwen+sonnet: after the client's NPC_REACTION_COUNT, as MobReactionType |
+| 3 | `Value_To_String` | `app/common/faction_and_reputation.h:50` | agree qwen+sonnet: as strconv_lib.h's pairs |
 | 3 | `Color` | `app/common/galaxy_map.h:214` | agree qwen+sonnet; was Unknown20 |
 | 3 | `Position` | `app/common/galaxy_map.h:215` | agree qwen+sonnet; was Unknown2C |
 | 3 | `Scale` | `app/common/galaxy_map.h:216` | agree qwen+sonnet; was Unknown38 |
@@ -33114,9 +33118,8 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 3 | `PlayerID` | `app/packets/pkwarpindex.h:34` | agree qwen+sonnet: (2 gen) / the client's Print text 'PlayerID=' |
 | 3 | `Index` | `app/packets/pkwarpindex.h:49` | agree qwen+sonnet: (2 gen) / the client's Print text 'Index=' |
 | 3 | `RelationshipClass::RelationshipClass` | `app/packets/relationship.cpp:5` | agree qwen+sonnet: the class's |
-| 3 | `Value_To_String` | `app/packets/relationship.h:24` | agree qwen+sonnet: as strconv_lib.h's pairs |
-| 3 | `RelationshipClass` | `app/packets/relationship.h:28` | agree qwen+sonnet: what it holds (the packet's Print names both members) |
-| 3 | `Reaction` | `app/packets/relationship.h:33` | agree qwen+sonnet: (2 gen) / the client's Print text 'Reaction=' |
+| 3 | `RelationshipClass` | `app/packets/relationship.h:20` | agree qwen+sonnet: what it holds (the packet's Print names both members) |
+| 3 | `Reaction` | `app/packets/relationship.h:25` | agree qwen+sonnet: (2 gen) / the client's Print text 'Reaction=' |
 | 3 | `AccelClass` | `app/shared/accel.h:10` | agree qwen+sonnet: the pair's type name "AccelClass" (kv_encoder.cpp's string) |
 | 3 | `AccelClass` | `app/shared/accel.h:13` | agree qwen+sonnet |
 | 3 | `Update` | `app/shared/accel.h:18` | agree qwen+sonnet: what it does |
@@ -34060,7 +34063,7 @@ The thunk order: retail's decorated name hashes into its slot of LINK's thunk ta
 
 | Evidence | Names |
 |---|---|
-| assert | 158 |
+| assert | 159 |
 | kind not stated (old form) | 654 |
 | rtti | 3 |
 | string | 320 |

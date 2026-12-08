@@ -960,9 +960,6 @@
 "?Get_Free_Count@WWMemoryLogClass@@SAHXZ": [
 "0x9EDF10"
 ],
-"?Get_Free_Texture_RAM@DX8Wrapper@@SAIXZ": [
-"0x926E60"
-],
 "?Get_Horizontal_FOV@CameraClass@@QBEMXZ": [
 "0x945990"
 ],
@@ -1070,11 +1067,9 @@
 ],
 "?Get_Total_Allocated_Memory@IndexBufferClass@@SAIXZ": [
 "0x94C390",
-"0x94F000",
-"0x950DF0"
+"0x94F000"
 ],
 "?Get_Total_Allocated_Memory@VertexBufferClass@@SAIXZ": [
-"0x94F000",
 "0x950DF0"
 ],
 "?Get_Total_Allocated_Size@FastAllocatorGeneral@@QAEIXZ": [
@@ -4894,17 +4889,17 @@
 "??3@YAXPAX@Z": [
 "0x4E9D10"
 ],
-"??6ostream@@QAEAAV0@PBD@Z": [
-"0xA40DAB"
-],
-"?Unknown_8B44E0@@YAPAD_JPAD@Z": [
-"0x8B44E0"
-],
 "?setb@streambuf@@IAEXPAD0H@Z": [
 "0xA415A3"
 ],
+"__atoi64": [
+"0xA2776D"
+],
 "__ftime": [
 "0xA2B42F"
+],
+"__i64toa": [
+"0xA2AC7C"
 ],
 "_atexit": [
 "0xA25F00"
