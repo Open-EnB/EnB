@@ -2250,7 +2250,7 @@ void ChatPanelInterface::Unknown_569A00()
 
 
 
-// Exact (the ledger, 2026-11-30; once 2 order-only rows under verify: the loop end reloaded this before options). The name in Unknown24 and " " in Unknown34 (the client's packet+0x24 / +0x34; ours wrote +0x14 / +0x24), the 6 packet's id through Get_Unknown1138(), the 0x1C / 0x1D ids in int locals; the channel table by int index (the client's jl)
+// Exact (the ledger, 2026-11-30; once 2 order-only rows under verify: the loop end reloaded this before options). The name in Unknown24 and " " in Unknown34 (the client's packet+0x24 / +0x34; ours wrote +0x14 / +0x24), the 6 packet's id through Get_Player_ID(), the 0x1C / 0x1D ids in int locals; the channel table by int index (the client's jl)
 // 0x56B700
 void ChatPanelInterface::Send_Chat_Requests()
 {
@@ -2258,16 +2258,16 @@ void ChatPanelInterface::Send_Chat_Requests()
 	if (options) {
 		for (int i = 0; i < 17; i++) { ChatChannelStruct *channel = &ChatChannelTable[i];
 			if (channel->Name && atoi(channel->Number) == 5 && options->Get_Bool(channel->OptionName)) {
-				ClientChatRequestPacketClass packet(6, Client->Get_Unknown1138());	// NAME 2 builder: built from (6, Client->Get_Unknown1138())
+				ClientChatRequestPacketClass packet(6, Client->Get_Player_ID());	// NAME 2 builder: built from (6, Client->Get_Player_ID())
 				packet.Unknown24 = std::string(channel->Name);
 				packet.Unknown34 = std::string(" ");
 				Client->Send_Packet(&packet);
 			}
 		}
 		if (options->Get_Bool("RestrictedStatus")) {
-			int id = Client->Get_Unknown1138(); Client->Send_Packet(&ClientChatRequestPacketClass(0x1C, id));	// NAME 2 builder: the player id the request carries
+			int id = Client->Get_Player_ID(); Client->Send_Packet(&ClientChatRequestPacketClass(0x1C, id));	// NAME 2 builder: the player id the request carries
 		} else {
-			int id = Client->Get_Unknown1138(); Client->Send_Packet(&ClientChatRequestPacketClass(0x1D, id));	// NAME 2 builder: the player id the request carries
+			int id = Client->Get_Player_ID(); Client->Send_Packet(&ClientChatRequestPacketClass(0x1D, id));	// NAME 2 builder: the player id the request carries
 		}
 	}
 }

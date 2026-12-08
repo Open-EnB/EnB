@@ -243,7 +243,7 @@ void RadioAdminInterface::Unknown_5E5290(int index)  // NAME 1 neutral
 }
 
 // 0x5E5360
-// the player id read through client.h's inline Get_Unknown1138() as the packet's argument (chatgadg.cpp's form): case 6's channel assign stays a call, the selected name's is expanded
+// the player id read through client.h's inline Get_Player_ID() as the packet's argument (chatgadg.cpp's form): case 6's channel assign stays a call, the selected name's is expanded
 void RadioAdminInterface::Unknown_5E5360(int key)  // NAME 1 neutral
 {
 	if (Selection < 0 || Selection >= (int)Names.size()) {
@@ -254,7 +254,7 @@ void RadioAdminInterface::Unknown_5E5360(int key)  // NAME 1 neutral
 	switch (key) {
 		case 2:
 		{
-			ClientChatRequestPacketClass packet(0x10, Client->Get_Unknown1138());	// NAME 2 builder
+			ClientChatRequestPacketClass packet(0x10, Client->Get_Player_ID());	// NAME 2 builder
 
 			packet.Unknown24 = chat->Unknown_5682C0();
 			packet.Unknown14 = Names[Selection];
@@ -263,7 +263,7 @@ void RadioAdminInterface::Unknown_5E5360(int key)  // NAME 1 neutral
 		}
 		case 3:
 		{
-			ClientChatRequestPacketClass packet(0x11, Client->Get_Unknown1138());	// NAME 2 builder
+			ClientChatRequestPacketClass packet(0x11, Client->Get_Player_ID());	// NAME 2 builder
 
 			packet.Unknown24 = chat->Unknown_5682C0();
 			packet.Unknown14 = Names[Selection];
@@ -272,7 +272,7 @@ void RadioAdminInterface::Unknown_5E5360(int key)  // NAME 1 neutral
 		}
 		case 4:
 		{
-			ClientChatRequestPacketClass packet(0x0E, Client->Get_Unknown1138());	// NAME 2 builder
+			ClientChatRequestPacketClass packet(0x0E, Client->Get_Player_ID());	// NAME 2 builder
 
 			packet.Unknown24 = chat->Unknown_5682C0();
 			packet.Unknown14 = Names[Selection];
@@ -281,7 +281,7 @@ void RadioAdminInterface::Unknown_5E5360(int key)  // NAME 1 neutral
 		}
 		case 5:
 		{
-			ClientChatRequestPacketClass packet(0x14, Client->Get_Unknown1138());	// NAME 2 builder
+			ClientChatRequestPacketClass packet(0x14, Client->Get_Player_ID());	// NAME 2 builder
 
 			packet.Unknown24 = chat->Unknown_5682C0();
 			packet.Unknown14 = Names[Selection];
@@ -290,7 +290,7 @@ void RadioAdminInterface::Unknown_5E5360(int key)  // NAME 1 neutral
 		}
 		case 6:
 		{
-			ClientChatRequestPacketClass packet(0x12, Client->Get_Unknown1138());	// NAME 2 builder
+			ClientChatRequestPacketClass packet(0x12, Client->Get_Player_ID());	// NAME 2 builder
 
 			packet.Unknown24 = chat->Unknown_5682C0();
 			packet.Unknown14 = Names[Selection];
@@ -328,7 +328,7 @@ void RadioAdminInterface::Unknown_5E5B10()
 {
 	SpaceClientClass *sclient = Client->As_Space_Client();	// NAME 3 agree qwen+sonnet: neutral (D10)
 	ChatPanelInterface *chat = sclient->ChatPanel.Peek();	// NAME 3 agree qwen+sonnet: neutral (D10)
-	int id = Client->Get_Unknown1138();	// NAME 3 agree qwen+sonnet: neutral (D10)
+	int id = Client->Get_Player_ID();	// NAME 3 agree qwen+sonnet: neutral (D10)
 	ClientChatRequestPacketClass packet(0x1B, id);
 	packet.Unknown24 = chat->Unknown_5682C0();
 	Client->Send_Packet(&packet);

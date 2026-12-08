@@ -224,7 +224,7 @@ bool GalaxyMapClient::Toggle_Show_All(SpaceClientClass *client)
 	FAIL_IF(!client) return(ShowAll);
 	ShowAll = !ShowAll;
 	LinearBuffer request(0x400, 0x400);
-	int channel = client->Get_Unknown1138();	// NAME 1: neutral (D10)
+	int channel = client->Get_Player_ID();	// NAME 1: neutral (D10)
 	client->Send_Packet(&GalaxyMapRequestPacketClass(GALAXY_MAP_REQUEST_SHOW_ALL, request, channel, ShowAll));
 	return(ShowAll);
 }

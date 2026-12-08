@@ -660,7 +660,7 @@ void RegistrationInterface::Unknown_5F2280()
 			gadget->Dirty = true;
 		}
 	}
-	if (UnknownBC->Get_Unknown198()->Is_Speaking() && Flags.UnknownC6) {
+	if (UnknownBC->Get_Unknown198()->Is_Idle() && Flags.UnknownC6) {
 		Flags.UnknownC6 = false;
 		Flags.UnknownC5 = false;
 		Enable_Buttons(true);

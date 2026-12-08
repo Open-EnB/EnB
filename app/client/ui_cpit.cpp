@@ -1186,7 +1186,7 @@ void CockpitInterface::Unknown_581E60()
 
 
 	FAIL_IF(!current_target) return;
-	Client->Send_Packet(&SkillStringRqPacketClass(Client->Get_Unknown1138(), 0));
+	Client->Send_Packet(&SkillStringRqPacketClass(Client->Get_Player_ID(), 0));
 }
 // 0x581F90
 void CockpitInterface::Unknown_581F90(ClientObjectClass *hulk)
@@ -1614,7 +1614,7 @@ void CockpitInterface::Unknown_583250()
 
 				FAIL_IF(!radar) return;
 				if (radar->Unknown_7BD980()) {
-					Client->Send_Packet(&WarpPacketClass(Client->Get_Unknown1138(), radar->Get_Target_Path()));
+					Client->Send_Packet(&WarpPacketClass(Client->Get_Player_ID(), radar->Get_Target_Path()));
 					sclient->Unknown_745C70(0);
 					sclient->Unknown_745B90(0);
 					sclient->Unknown_745E40(0, false);
@@ -2130,7 +2130,7 @@ void UICpitHarvestWatchClass::Unknown_Watch_0C()
 **	  0x57D6C0, the set-up 0x57DD20 and the steering keys 0x5806E0 (dead spenders after their sites, D272; the set-up's is an inline Get_View() read since NX7); still differing
 **	  (the inline budget unless noted): the warp state 0x5821C0, the throttle buttons 0x583790, the damage texts 0x583DC0,
 **	  0x584000 (order) and the incapacitance details 0x584690.
-**	The packets' player ids go through two inline accessors (ClientClass::Get_Avatar_ID / Get_Unknown1138): the client
+**	The packets' player ids go through two inline accessors (ClientClass::Get_Avatar_ID / Get_Player_ID): the client
 **	reads them before the constructors' other arguments, which a member read does not reproduce. The VirtualPacketClass
 **	destructor copies 0x581610-0x581CC0, 0x581F70 and 0x5834F0 are too short to count.
 */

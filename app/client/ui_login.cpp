@@ -534,7 +534,7 @@ bool LoginInterface::Process_Input(int key)
 // 0x5ADA50
 void LoginInterface::Unknown_5ADA50()
 {
-	if (CharacterView->Get_Unknown198()->Is_Speaking() && Unknown0CA && CharacterView->Unknown_67AEA0(0)) {
+	if (CharacterView->Get_Unknown198()->Is_Idle() && Unknown0CA && CharacterView->Unknown_67AEA0(0)) {
 		Unknown0CA = false;
 		Unknown0C9 = false;
 		Enable_Buttons();

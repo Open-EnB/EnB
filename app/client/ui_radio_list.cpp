@@ -243,7 +243,7 @@ void RadioListInterface::Unknown_5E85F0(int key)  // NAME 1 neutral
 				Close();
 
 				if (Selection >= 0) {
-					int player_id = Client->Get_Unknown1138();	// NAME 3 agree qwen+sonnet; was id: neutral (D10)
+					int player_id = Client->Get_Player_ID();	// NAME 3 agree qwen+sonnet; was id: neutral (D10)
 					ClientChatRequestPacketClass packet(6, player_id);
 					packet.Unknown24 = Names[Selection];
 					Client->Send_Packet(&packet);
@@ -298,12 +298,12 @@ void RadioListInterface::Request_List()
 	SpaceClientClass *space_client = Client->As_Space_Client();	// NAME 3 agree qwen+sonnet; was sclient: neutral (D10)
 	ChatPanelInterface *chat_panel = space_client->ChatPanel.Peek();	// NAME 3 agree qwen+sonnet; was chat: neutral (D10)
 	if (State == 0) {
-		int player_id = Client->Get_Unknown1138();	// NAME 3 agree qwen+sonnet; was id: neutral (D10)
+		int player_id = Client->Get_Player_ID();	// NAME 3 agree qwen+sonnet; was id: neutral (D10)
 		ClientChatRequestPacketClass packet(0x19, player_id);
 		packet.Unknown24 = chat_panel->Unknown_5682C0();
 		Client->Send_Packet(&packet);
 	} else if (State == 1) {
-		int player_id = Client->Get_Unknown1138();	// NAME 3 agree qwen+sonnet; was id: neutral (D10)
+		int player_id = Client->Get_Player_ID();	// NAME 3 agree qwen+sonnet; was id: neutral (D10)
 		ClientChatRequestPacketClass packet(0x1B, player_id);
 		packet.Unknown24 = chat_panel->Unknown_5682C0();
 		Client->Send_Packet(&packet);

@@ -817,7 +817,10 @@ void InterfaceRenderClass::Remove_PIP(PIPSceneStruct *ps)
 **	Add_Render_Object 503-505, Remove_Render_Object 524-528, Add_PIP_Scene 548, Remove_PIP_Scene 579-594,
 **	Find_Interface 628-645, InterfaceRenderClass::Add_PIP 790 and Remove_PIP 804-807 (both inlined into
 **	Add_PIP_Scene / Remove_PIP_Scene, /Ob2).
-**	The constructor 0x6DA930 and InterfaceRenderClass's destructors 0x6DAD10 / 0x6DAD40 are inline (header):
-**	the client's copies sit in interface_scene.cpp's object, which builds the list.
+**	The constructor 0x6DA930 opens the object (interface_scene.obj closes with <string>'s guarded static 0x6DA900).
+**	InterfaceRenderClass's destructors 0x6DAD10 / 0x6DAD40 are inline (header). The three hash_map destructors
+**	0x6DADE0 / 0x6DAEB0 / 0x6DAF80 after the list's scalar deleting destructor are reached by the constructor's
+**	unwinding: byte-identical to other instances, they are named in tools/re/symbols_named.json from the unwind
+**	funclets (+0x20 / +0x38 / +0x58).
 **	Unknown_BE67E0 is a zero .bss byte the client reads once (0x6DC5F1) and never writes: a debug switch.
 */

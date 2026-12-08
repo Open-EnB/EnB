@@ -166,7 +166,7 @@ void StarbaseAvatarClass::Reset_Idle_Timer()
 // 0x78B660
 void StarbaseAvatarClass::Unknown_78B660()
 {
-	if (IsSpeaking && !Unknown3B8) {
+	if (IsIdle && !Unknown3B8) {
 		Unknown_78BEA0();
 		IdleTimer += (float)WW3D::Get_Frame_Time() * 0.001f;
 		if (IdleTimer > Unknown3D8) {
@@ -274,7 +274,7 @@ void StarbaseAvatarClass::Play_Idle_Animation()
 				Apply_Head_Morph_Anim();
 			}
 			AnimState = 1;
-			IsSpeaking = false;
+			IsIdle = false;
 			return;
 		}
 	}

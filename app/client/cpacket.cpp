@@ -1339,8 +1339,8 @@ bool DeactivateRenderStatePacketClass::Process_Packet(void *instance)
 
 
 // (the debug flag is a named bool read after the zero stores: the form that gives the client its registers, edi for rtt and sclient, ebp:ebx for the correction; attempts.py show 0x737960)
-#include "postate.h"	// State_Blend_Time (0xBE71D4)
-unsigned int State_Blend_Time;	// 0xBE71D4 (CLIENT_SET_TIME 52 stores RTT here; blend time for postate.cpp 0x7179A0)  // NAME 3 agree qwen+sonnet; was Unknown_BE71D4: neutral (D10)
+// 0x737960 (placed after SPLINE 0x737C10 so that no assert line moves)
+#include "postate.h"	// State_Blend_Time (postate.cpp)
 bool SetClientTimePacketClass::Process_Packet(void *instance)
 {
 	WWPROFILE("SetClientTimePacketClass::Process_Packet()");

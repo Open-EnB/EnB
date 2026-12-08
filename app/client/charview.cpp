@@ -832,7 +832,7 @@ void CharacterViewClass::Unknown_67AF70(float time)
 void CharacterViewClass::Unknown_67B090()
 {
 	if (Unknown19C != Unknown19D) {
-		if (Unknown19D == true && NarratorRObj->IsSpeaking) {
+		if (Unknown19D == true && NarratorRObj->IsIdle) {
 			NarratorRObj->Hide_Avatar(true);
 			Unknown19C = Unknown19D;
 		}
@@ -859,7 +859,7 @@ void CharacterViewClass::Unknown_67B120()
 			NarratorRObj->Hide_Avatar(false);
 			return;
 		}
-		if (NarratorRObj->IsSpeaking) {
+		if (NarratorRObj->IsIdle) {
 			NarratorRObj->Hide_Avatar(true);
 			Unknown19E = false;
 		}

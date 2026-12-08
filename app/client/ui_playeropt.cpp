@@ -274,7 +274,7 @@ void PlayerOptionsInterface::Unknown_5DA0D0()
 		if (state) {
 			int length;
 			if (state == 2 && (length = strlen(IgnoreEntry->Unknown_64A240())) != 0) {
-				int id = Client->Get_Unknown1138();	// NAME 2 builder: the client's PlayerID
+				int id = Client->Get_Player_ID();	// NAME 2 builder: the client's PlayerID
 				ClientChatRequestPacketClass packet(10, id);
 				packet.Unknown14 = std::string(IgnoreEntry->Unknown_64A240());
 				Client->Send_Packet(&packet);
@@ -394,7 +394,7 @@ void PlayerOptionsInterface::Unknown_5DA340()
 	int list_size = SortedNames.size();
 	FAIL_IF(Selection < 0 || Selection >= list_size) return;
 	std::string name = SortedNames[Selection];	// NAME 3 agree qwen+sonnet
-	int id = Client->Get_Unknown1138();	// NAME 2 builder: the client's PlayerID
+	int id = Client->Get_Player_ID();	// NAME 2 builder: the client's PlayerID
 	ClientChatRequestPacketClass packet(0xB, id);
 	packet.Unknown14 = std::string(name.c_str());
 	Client->Send_Packet(&packet);
@@ -403,7 +403,7 @@ void PlayerOptionsInterface::Unknown_5DA340()
 // 0x5DA570
 void PlayerOptionsInterface::Unknown_5DA570()
 {
-	int id = Client->Get_Unknown1138();	// NAME 2 builder: the client's PlayerID
+	int id = Client->Get_Player_ID();	// NAME 2 builder: the client's PlayerID
 	ClientChatRequestPacketClass packet(0x17, id);
 	Client->Send_Packet(&packet);
 }
@@ -461,7 +461,7 @@ void PlayerOptionsInterface::Unknown_5DAB50()
 	if (target) {
 		std::string name;	// NAME 3 agree qwen+sonnet
 		target->Get_Name(name);
-		int id = Client->Get_Unknown1138();	// NAME 2 builder: the client's PlayerID
+		int id = Client->Get_Player_ID();	// NAME 2 builder: the client's PlayerID
 		ClientChatRequestPacketClass packet(10, id);
 		packet.Unknown14 = std::string(name.c_str());
 		Client->Send_Packet(&packet);

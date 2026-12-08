@@ -95,7 +95,7 @@ AvatarClass::AvatarClass(AvatarDescriptionClass *desc, bool a, bool b, Environme
 	  Unknown215(false),
 	  Unknown218(0.0f),
 	  Unknown21C(0.0f),
-	  IsSpeaking(false),
+	  IsIdle(false),
 	  Unknown221(false),
 	  Unknown224(0),
 	  Unknown228(0.0f),
@@ -1616,7 +1616,7 @@ std::string AvatarClass::Format_Body_Anim_Name(int anim)
 void AvatarClass::Play_Idle()
 {
 	int delay = Get_NLP()->Personality->Get_Fidget_Delay();	// NAME 2 builder
-	IsSpeaking = true;
+	IsIdle = true;
 	if (SpeechSound) {
 		SpeechSound->Stop(1);
 		SpeechSound = NULL;
@@ -1670,7 +1670,7 @@ void AvatarClass::Play_Idle()
 void AvatarClass::Update_Gesture_State()
 {
 	std::string name;
-	IsSpeaking = false;
+	IsIdle = false;
 	Reset_Head_Look();
 
 
@@ -1728,7 +1728,7 @@ void AvatarClass::Update_Gesture_State()
 // (one _snprintf per branch; the back flag read as a bool of the unsigned shift)
 void AvatarClass::Update_Walk_State()
 {
-	IsSpeaking = false;
+	IsIdle = false;
 	Unknown22C = 0.0f;
 	Unknown244 = 0;
 	Unknown238 = 0;
@@ -1764,7 +1764,7 @@ void AvatarClass::Update_Posture_State()
 {
 	char tag[16];
 	char name[32];
-	IsSpeaking = false;
+	IsIdle = false;
 	if (PostureState == 1) {
 		strcpy(tag, "sit_down");
 		PostureState = 3;
@@ -2658,7 +2658,7 @@ void AvatarClass::Play_Chat_Command(const char *name, bool a, bool b)
 		if (a) {
 			Unknown24C = -1;
 		}
-		IsSpeaking = false;
+		IsIdle = false;
 		Unknown215 = b;
 	}
 }
@@ -2680,7 +2680,7 @@ void AvatarClass::Play_Chat_Stream(char *data, int size, bool flag)
 		if (flag) {
 			Unknown24C = -1;
 		}
-		IsSpeaking = false;
+		IsIdle = false;
 		AnimState = 1;
 	}
 }

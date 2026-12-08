@@ -1082,7 +1082,7 @@ void StarbaseViewClass::Unknown_69F8F0(int type, int arg)
 			client->Set_Current_Talk_Tree(Unknown190);
 			Unknown64 = Unknown190;
 			Unknown5C = type;
-			int id = client->Get_Unknown1138();	// NAME 1: neutral (D10)
+			int id = client->Get_Player_ID();	// NAME 1: neutral (D10)
 			client->Send_Packet(&StarbaseReqPacketClass(id, 4, arg));
 			break;
 		}

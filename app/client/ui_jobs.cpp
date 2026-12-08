@@ -160,7 +160,7 @@ void JobsInterface::Change_View(UIViewClass *view, bool arg)  // NAME 1 neutral
 	}
 }
 
-// (the player id through client.h's Get_Unknown1138(), the accessor 0x74EDB0 reads; BD3, was an inline helper of this file)
+// (the player id through client.h's Get_Player_ID(), the accessor 0x74EDB0 reads; BD3, was an inline helper of this file)
 
 // @0x5A2050
 void JobsInterface::Activate()
@@ -182,7 +182,7 @@ void JobsInterface::Activate()
 		Update_Slots();
 		Unknown_5A3890();
 		sclient->Unknown_744560(0x1B);
-		sclient->Send_Packet(&StarbaseReqPacketClass(sclient->Get_Unknown1138(), 6, 0));
+		sclient->Send_Packet(&StarbaseReqPacketClass(sclient->Get_Player_ID(), 6, 0));
 		Unknown_5A3440(0);
 	}
 }
@@ -196,7 +196,7 @@ void JobsInterface::Deactivate()
 		if (sclient->StarbaseView) {
 			sclient->StarbaseView->Unknown_69DC60();
 		}
-		sclient->Send_Packet(&StarbaseReqPacketClass(sclient->Get_Unknown1138(), 9, 0));
+		sclient->Send_Packet(&StarbaseReqPacketClass(sclient->Get_Player_ID(), 9, 0));
 		Unknown0B0->Deactivate();
 		MeshInterfaceClass::Deactivate();
 		sclient->Unknown_744560(0x1C);
@@ -362,7 +362,7 @@ void JobsInterface::Process_Selection(int row)	// NAME 5 thunk confirmed; was Se
 	SelectedJobId = job_id;
 	Update_Slots();
 	Unknown_5A3240();
-	Client->As_Space_Client()->Send_Packet(&StarbaseReqPacketClass(Client->As_Space_Client()->Get_Unknown1138(), 7, JobInfo[SelectedIndex]->Unknown44));
+	Client->As_Space_Client()->Send_Packet(&StarbaseReqPacketClass(Client->As_Space_Client()->Get_Player_ID(), 7, JobInfo[SelectedIndex]->Unknown44));
 	Unknown0C4 = 2;
 }
 
@@ -597,7 +597,7 @@ void JobsInterface::Unknown_5A3440(int category)  // NAME 1 neutral
 void JobsInterface::Accept_Job()
 {
 	if (SelectedIndex >= 0 && SelectedIndex < (int)JobInfo.size()) {
-		Client->As_Space_Client()->Send_Packet(&StarbaseReqPacketClass(Client->As_Space_Client()->Get_Unknown1138(), 8, JobInfo[SelectedIndex]->Unknown44));
+		Client->As_Space_Client()->Send_Packet(&StarbaseReqPacketClass(Client->As_Space_Client()->Get_Player_ID(), 8, JobInfo[SelectedIndex]->Unknown44));
 		Unknown0C4 = 3;
 	}
 }

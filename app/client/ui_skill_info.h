@@ -1,6 +1,6 @@
 // Earth & Beyond client (reconstruction): app\client\ui_skill_info.h, a skill's information window (the client's
 // ui_skill_info.cpp, 'e:\build\beta\G\app\Client\ui_skill_info.cpp' at 0xB8A3B8; this header's name is provisional,
-// NAME 1). The object is 0x62B930-0x62D19F (the constructor first; the adjustor thunks 0x62D170 / 0x62D180 /
+// NAME 1). The object is 0x62B8E0-0x62D19F (its initialiser, then the constructor 0x62B930; the adjustor thunks 0x62D170 / 0x62D180 /
 // 0x62D190 last); ui_slot_info.cpp's 0x630280 makes it, ui_skills.cpp's 0x62D540 shows a slot's skill in it.
 #ifndef UI_SKILL_INFO_H  // NAME 1 [ui_skill_info.h]: provisional header name for ui_skill_info.cpp
 #define UI_SKILL_INFO_H

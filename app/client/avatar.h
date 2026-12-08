@@ -259,8 +259,8 @@ public:
 	bool Unknown215;									// +0x215
 	float Unknown218;									// +0x218 (0x7831C0: the blend time, 0.5)
 	float Unknown21C;									// +0x21C (0x783620: the blend time left)
-	bool Is_Speaking() { return(IsSpeaking); }		// (ui_login.cpp)  // NAME 2 builder; was Is_Unknown220
-	bool IsSpeaking;									// +0x220 (ui_login.cpp's 0x5ADA50: narrator welcome waits for it)  // NAME 2 builder; was Unknown220
+	bool Is_Idle() { return(IsIdle); }		// (ui_login.cpp)  // NAME 2 builder; was Is_Unknown220
+	bool IsIdle;									// +0x220 (Play_Idle sets it; gestures, walking, posture changes and chat clear it)  // NAME 2 builder; was Unknown220
 	bool Unknown221;									// +0x221
 	int Unknown224;										// +0x224 (0x781EA0: random part of the fidget delay)
 	float Unknown228;									// +0x228

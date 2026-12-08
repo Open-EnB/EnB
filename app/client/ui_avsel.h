@@ -32,7 +32,7 @@ enum AvatarSelectionButtonId	// NAME 2 builder
 	AVSEL_BTN_DELETE = 6,	// NAME 2 builder
 	AVSEL_BTN_CONFIRM = 7,	// NAME 2 builder
 	AVSEL_BTN_CANCEL = 8,	// NAME 2 builder
-	AVSEL_BTN_PLAY = 10,	// NAME 2 builder
+	AVSEL_BTN_QUIT = 10,	// NAME 2 builder: the Escape key; asks "Are you sure you want to quit?"
 	AVSEL_BTN_SLOT_KEY_1 = 11,	// NAME 2 builder
 	AVSEL_BTN_SLOT_KEY_2 = 12,	// NAME 2 builder
 	AVSEL_BTN_SLOT_KEY_3 = 13,	// NAME 2 builder
@@ -45,7 +45,6 @@ enum ReferralDialogButtonId	// NAME 2 builder
 	REFERRAL_BTN_CANCEL = 1,	// NAME 2 builder
 	REFERRAL_BTN_OK = 2,	// NAME 2 builder
 	REFERRAL_BTN_EDIT = 4,	// NAME 2 builder
-	REFERRAL_BTN_ESC = 8,	// NAME 2 builder
 };
 enum BuddyReferralResult	// NAME 2 builder
 {

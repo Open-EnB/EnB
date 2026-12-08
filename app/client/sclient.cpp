@@ -3414,7 +3414,7 @@ invalid:
 		Unknown_74D990(CHAT_TYPE_ERROR_CONTEXT, "No message to send.", 0);
 		return(true);
 	}
-	ClientChatRequestPacketClass packet(0, Get_Unknown1138());
+	ClientChatRequestPacketClass packet(0, Get_Player_ID());
 	packet.Unknown24 = channel;
 	packet.Unknown34 = message;
 	Send_Packet(&packet);
@@ -4813,16 +4813,16 @@ void SpaceClientClass::Unknown_74EDB0()
 	button = dialog->Unknown_5890B0("GUILD_LEADER_CONFIRM");
 	if (button == 1) {
 		dialog->Deactivate();
-		Send_Packet(&GuildLeaderAcceptClientPacket(Get_Unknown1138(), Unknown119C.c_str(), true));
+		Send_Packet(&GuildLeaderAcceptClientPacket(Get_Player_ID(), Unknown119C.c_str(), true));
 		changed = true;
 	} else if (button > 1) {
 		dialog->Deactivate();
-		Send_Packet(&GuildLeaderAcceptClientPacket(Get_Unknown1138(), Unknown119C.c_str(), false));
+		Send_Packet(&GuildLeaderAcceptClientPacket(Get_Player_ID(), Unknown119C.c_str(), false));
 	}
 	button = dialog->Unknown_5890B0("GUILD_PROMOTE_CONFIRM");
 	if (button == 1) {
 		dialog->Deactivate();
-		Send_Packet(&GuildSimpleClientSectorPacket(2, Get_Unknown1138(), Unknown119C.c_str()));
+		Send_Packet(&GuildSimpleClientSectorPacket(2, Get_Player_ID(), Unknown119C.c_str()));
 		changed = true;
 	} else if (button > 0) {
 		dialog->Deactivate();
@@ -4830,7 +4830,7 @@ void SpaceClientClass::Unknown_74EDB0()
 	button = dialog->Unknown_5890B0("GUILD_NEWLEADER_CONFIRM");
 	if (button == 1) {
 		dialog->Deactivate();
-		Send_Packet(&GuildSimpleClientSectorPacket(4, Get_Unknown1138(), Unknown119C.c_str()));
+		Send_Packet(&GuildSimpleClientSectorPacket(4, Get_Player_ID(), Unknown119C.c_str()));
 		changed = true;
 	} else if (button > 0) {
 		dialog->Deactivate();
@@ -4838,7 +4838,7 @@ void SpaceClientClass::Unknown_74EDB0()
 	button = dialog->Unknown_5890B0("GUILD_DEMOTE_CONFIRM");
 	if (button == 1) {
 		dialog->Deactivate();
-		Send_Packet(&GuildSimpleClientSectorPacket(6, Get_Unknown1138(), Unknown119C.c_str()));
+		Send_Packet(&GuildSimpleClientSectorPacket(6, Get_Player_ID(), Unknown119C.c_str()));
 		changed = true;
 	} else if (button > 0) {
 		dialog->Deactivate();
@@ -4846,7 +4846,7 @@ void SpaceClientClass::Unknown_74EDB0()
 	button = dialog->Unknown_5890B0("GUILD_REMOVE_CONFIRM");
 	if (button == 1) {
 		dialog->Deactivate();
-		Send_Packet(&GuildSimpleClientSectorPacket(8, Get_Unknown1138(), Unknown119C.c_str()));
+		Send_Packet(&GuildSimpleClientSectorPacket(8, Get_Player_ID(), Unknown119C.c_str()));
 		changed = true;
 	} else if (button > 1) {
 		dialog->Deactivate();
@@ -4854,58 +4854,58 @@ void SpaceClientClass::Unknown_74EDB0()
 	button = dialog->Unknown_5890B0("GUILD_LEAVE_CONFIRM");
 	if (button == 1) {
 		dialog->Deactivate();
-		Send_Packet(&GuildSimpleClientSectorPacket(10, Get_Unknown1138(), Unknown119C.c_str()));
+		Send_Packet(&GuildSimpleClientSectorPacket(10, Get_Player_ID(), Unknown119C.c_str()));
 	} else if (button > 1) {
 		dialog->Deactivate();
 	}
 	button = dialog->Unknown_5890B0("GUILD_DISBAND_CONFIRM");
 	if (button == 1) {
 		dialog->Deactivate();
-		Send_Packet(&GuildSimpleClientSectorPacket(12, Get_Unknown1138(), Unknown119C.c_str()));
+		Send_Packet(&GuildSimpleClientSectorPacket(12, Get_Player_ID(), Unknown119C.c_str()));
 	} else if (button > 1) {
 		dialog->Deactivate();
 	}
 	button = dialog->Unknown_5890B0("GUILD_RECRUIT_CONFIRM");
 	if (button == 1) {
 		dialog->Deactivate();
-		Send_Packet(&GuildRecruitAcceptClientPacket(Get_Unknown1138(), true));
+		Send_Packet(&GuildRecruitAcceptClientPacket(Get_Player_ID(), true));
 		changed = true;
 	} else if (button > 1) {
 		dialog->Deactivate();
-		Send_Packet(&GuildRecruitAcceptClientPacket(Get_Unknown1138(), false));
+		Send_Packet(&GuildRecruitAcceptClientPacket(Get_Player_ID(), false));
 	}
 	button = dialog->Unknown_5890B0("GUILD_GM_DISBAND_CONFIRM");
 	if (button == 1) {
 		dialog->Deactivate();
-		Send_Packet(&GuildSimpleClientSectorPacket(14, Get_Unknown1138(), Unknown119C.c_str()));
+		Send_Packet(&GuildSimpleClientSectorPacket(14, Get_Player_ID(), Unknown119C.c_str()));
 	} else if (button > 1) {
 		dialog->Deactivate();
 	}
 	button = dialog->Unknown_5890B0("GUILD_GM_REMOVE_CONFIRM");
 	if (button == 1) {
 		dialog->Deactivate();
-		Send_Packet(&GuildSimpleClientSectorPacket(17, Get_Unknown1138(), Unknown119C.c_str()));
+		Send_Packet(&GuildSimpleClientSectorPacket(17, Get_Player_ID(), Unknown119C.c_str()));
 	} else if (button > 1) {
 		dialog->Deactivate();
 	}
 	button = dialog->Unknown_5890B0("GUILD_GM_PROMOTE_CONFIRM");
 	if (button == 1) {
 		dialog->Deactivate();
-		Send_Packet(&GuildSimpleClientSectorPacket(19, Get_Unknown1138(), Unknown119C.c_str()));
+		Send_Packet(&GuildSimpleClientSectorPacket(19, Get_Player_ID(), Unknown119C.c_str()));
 	} else if (button > 1) {
 		dialog->Deactivate();
 	}
 	button = dialog->Unknown_5890B0("GUILD_GM_DEMOTE_CONFIRM");
 	if (button == 1) {
 		dialog->Deactivate();
-		Send_Packet(&GuildSimpleClientSectorPacket(21, Get_Unknown1138(), Unknown119C.c_str()));
+		Send_Packet(&GuildSimpleClientSectorPacket(21, Get_Player_ID(), Unknown119C.c_str()));
 	} else if (button > 1) {
 		dialog->Deactivate();
 	}
 	button = dialog->Unknown_5890B0("GUILD_GM_RENAME_CONFIRM");
 	if (button == 1) {
 		dialog->Deactivate();
-		Send_Packet(&GuildSimpleClientSectorPacket(15, Get_Unknown1138(), ""));
+		Send_Packet(&GuildSimpleClientSectorPacket(15, Get_Player_ID(), ""));
 		changed = true;
 	} else if (button > 1) {
 		dialog->Deactivate();

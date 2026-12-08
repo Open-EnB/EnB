@@ -520,7 +520,7 @@ bool AvatarSelectionInterface::Process_Input(int key)
 				}
 				return true;
 
-			case AVSEL_BTN_PLAY:
+			case AVSEL_BTN_QUIT:
 				SoundLibrary::Play_2D_Sound("Login_Mouse_Click", 2);
 				CharacterView->Unknown_67B270();
 				Unknown0F9 = true;
@@ -535,7 +535,7 @@ bool AvatarSelectionInterface::Process_Input(int key)
 	} else {
 		SoundLibrary::Play_2D_Sound("ButtonClick02.wav", 2);
 		switch (key) {
-			case REFERRAL_BTN_CANCEL: case REFERRAL_BTN_ESC:
+			case REFERRAL_BTN_CANCEL: case AVSEL_BTN_CANCEL:
 				ReferralName = "";
 				Close_Referral_Dialog();
 				Enable_Buttons();
