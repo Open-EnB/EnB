@@ -5,7 +5,7 @@
 **	client_lego_impl.cpp, whose __FILE__ is 'e:\build\beta\G\app\Client\client_lego_impl.cpp')
 **
 **	A "lego" is one part of an assembled model (a ship's hull, its engines, its weapons...): a render
-**	object hung on a bone ("knob") of its parent's render object, found by a LegoIdentifierClass
+**	object hung on a bone ("knob") of its parent's render object, found by a LegoBoneNameClass
 **	path. ClientLegoImplClass (0xA0 bytes, vtables 0xB02F1C / 0xB02F10) is the client's lego: its
 **	children by bone name, the children it could not attach yet (orphans), its asset's bone map
 **	(cbasset.ini's sections, one map per asset id, shared through _Global_Bone_Maps) and its
@@ -41,18 +41,18 @@ class LegoClass : public RefCountClass  // NAME 1 [LegoClass]: neutral (D10), th
 {
 public:
 	virtual ~LegoClass(void) = 0;									// +0x04
-	virtual const LegoIdentifierClass &Get_Identifier(void) const = 0;	// +0x08  // NAME 2: what it returns
+	virtual const LegoBoneNameClass &Get_Bone_Name(void) const = 0;	// +0x08  // NAME 5 thunk probable; was Get_Identifier
 	virtual float Get_Scale(void) const = 0;						// +0x0C  // NAME 2: what it returns
 	virtual void Set_Scale(float scale) = 0;						// +0x10  // NAME 2: what it does
 	virtual float Get_Radius(void) const = 0;						// +0x14  // NAME 2: what it returns
 	virtual void Unknown_18(bool unknown) = 0;						// +0x18: Attach passes the parent's +0x65  // NAME 1: neutral (D10)
-	virtual void Unknown_1C(void) = 0;								// +0x1C: recursive over the children  // NAME 1: neutral (D10)
-	virtual void Init(int asset_id, const RefCountPtr<RenderObjClass> &render_object) = 0;	// +0x20  // NAME 2: what it does
-	virtual RefCountPtr<RenderObjClass> Get_Render_Object(void) const = 0;	// +0x24  // NAME 2: what it returns
-	virtual RefCountPtr<LegoClass> Find(const LegoIdentifierClass &id) const = 0;	// +0x28: a lego below this one, by its identifier  // NAME 2: what it does
-	virtual Matrix3D Get_Lego_Transform(const LegoIdentifierClass &id) const = 0;	// +0x2C: the bone a lego below this one hangs on  // NAME 2: what it returns
+	virtual void Process(void) = 0;								// +0x1C: recursive over the children  // NAME 5 thunk probable; was Unknown_1C
+	virtual void Set_Render_Object(int asset_id, const RefCountPtr<RenderObjClass> &render_object) = 0;	// +0x20  // NAME 5 thunk probable [asset_id 2, render_object 2] ; was Init
+	virtual RefCountPtr<RenderObjClass> Peek_Render_Object(void) const = 0;	// +0x24  // NAME 5 thunk probable; was Get_Render_Object
+	virtual RefCountPtr<LegoClass> Find(const LegoBoneNameClass &id) const = 0;	// +0x28: a lego below this one, by its identifier  // NAME 2 [id 1] : what it does
+	virtual Matrix3D Get_Lego_Transform(const LegoBoneNameClass &id) const = 0;	// +0x2C: the bone a lego below this one hangs on  // NAME 2 [id 1] : what it returns
 	virtual void Add(const RefCountPtr<LegoClass> &lego) = 0;		// +0x30: hangs a lego below this one, or keeps it as an orphan  // NAME 2: what it does
-	virtual RefCountPtr<LegoClass> Remove(const LegoIdentifierClass &id) = 0;	// +0x34: takes a lego below this one off; its own children wait as orphans  // NAME 2: what it does
+	virtual RefCountPtr<LegoClass> Remove(const LegoBoneNameClass &id) = 0;	// +0x34: takes a lego below this one off; its own children wait as orphans  // NAME 2 [id 1] : what it does
 	virtual void Detach_All(std::vector<RefCountPtr<LegoClass> > &legos) = 0;	// +0x38  // NAME 2: what it does
 	virtual void Unknown_3C(int unknown) = 0;						// +0x3C  // NAME 1: neutral (D10)
 	virtual void Set_Parent(LegoParentClass *parent) = 0;			// +0x40: the client's assert 'parent'  // NAME 2: what it does
@@ -67,8 +67,8 @@ public:
 class LegoParentClass  // NAME 1 [LegoParentClass]: neutral (D10), the client's 'Parent' member
 {
 public:
-	virtual void Child_Moved(const LegoIdentifierClass &id) = 0;	// +0x00: Init tells the parent; re-controls the child's bone  // NAME 2: what it does
-	virtual void Child_Changed(const LegoIdentifierClass &id) = 0;	// +0x04: a child's radius changed  // NAME 2: what it does
+	virtual void On_Child_Transform_Changed(const LegoBoneNameClass &id) = 0;	// +0x00: Init tells the parent; re-controls the child's bone  // NAME 5 thunk probable [id 1]; was Child_Moved
+	virtual void On_Child_Radius_Changed(const LegoBoneNameClass &id) = 0;	// +0x04: a child's radius changed  // NAME 5 thunk probable [id 1]; was Child_Changed
 };
 
 struct LegoChildStruct  // NAME 1 [LegoChildStruct]: neutral (D10): a child lego and the knob it hangs on
@@ -89,26 +89,26 @@ public:
 class ClientLegoImplClass : public LegoClass, public LegoParentClass  // NAME 2 d24 [ClientLegoImplClass]: by convention (D24) from the client's client_lego_impl.cpp
 {
 public:
-	ClientLegoImplClass(const LegoIdentifierClass &id, int unknown);	// 0x729FC0  // NAME 1 [unknown]: neutral (D10)
+	ClientLegoImplClass(const LegoBoneNameClass &id, int unknown);	// 0x729FC0  // NAME 1 [unknown, ClientLegoImplClass 2, id 1]: neutral (D10)
 	virtual ~ClientLegoImplClass(void);								// 0x72A340
 
-	static void Init_Bone_Maps(const std::string &filename);		// 0x729BF0  // NAME 2: what it does
+	static void Initialize(const std::string &filename);		// 0x729BF0  // NAME 5 thunk probable [filename 2] ; was Init_Bone_Maps
 	static void Shutdown_Bone_Maps(void);							// 0x729D60  // NAME 2: what it does
 	static RefCountPtr<LegoBoneMapClass> Get_Bone_Map(int asset_id);	// 0x72D3E0: one map per asset id, loaded once  // NAME 3 agree qwen+sonnet: what it returns
-	static RefCountPtr<LegoClass> Create(const LegoIdentifierClass &id, int unknown, int asset_id, const RefCountPtr<RenderObjClass> &render_object);	// 0x729E00  // NAME 3 agree qwen+sonnet: what it does
+	static RefCountPtr<LegoClass> Create(const LegoBoneNameClass &id, int unknown, int asset_id, const RefCountPtr<RenderObjClass> &render_object);	// 0x729E00  // NAME 3 agree qwen+sonnet [id 1, unknown 1, asset_id 2, render_object 2] : what it does
 
-	virtual const LegoIdentifierClass &Get_Identifier(void) const;	// 0x72A5A0
+	virtual const LegoBoneNameClass &Get_Bone_Name(void) const;  // NAME 5 thunk probable; was Get_Identifier
 	virtual float Get_Scale(void) const;							// 0x72A5C0
 	virtual void Set_Scale(float scale);							// 0x72A5E0
 	virtual float Get_Radius(void) const;							// 0x72A6C0
 	virtual void Unknown_18(bool unknown);							// 0x72A6E0
-	virtual void Unknown_1C(void);									// 0x72A700
-	virtual void Init(int asset_id, const RefCountPtr<RenderObjClass> &render_object);	// 0x72A7C0
-	virtual RefCountPtr<RenderObjClass> Get_Render_Object(void) const;	// 0x72AB80
-	virtual RefCountPtr<LegoClass> Find(const LegoIdentifierClass &id) const;	// 0x72ABB0
-	virtual Matrix3D Get_Lego_Transform(const LegoIdentifierClass &id) const;	// 0x72B000
+	virtual void Process(void);									// 0x72A700  // NAME 5 thunk probable; was Unknown_1C
+	virtual void Set_Render_Object(int asset_id, const RefCountPtr<RenderObjClass> &render_object);	// 0x72A7C0  // NAME 5 thunk probable [asset_id 2, render_object 2] ; was Init
+	virtual RefCountPtr<RenderObjClass> Peek_Render_Object(void) const;	// 0x72AB80  // NAME 5 thunk probable; was Get_Render_Object
+	virtual RefCountPtr<LegoClass> Find(const LegoBoneNameClass &id) const;  // NAME 2 builder [id 1]: 0x72ABB0
+	virtual Matrix3D Get_Lego_Transform(const LegoBoneNameClass &id) const;  // NAME 2 builder [id 1]: 0x72B000
 	virtual void Add(const RefCountPtr<LegoClass> &lego);			// 0x72B7F0
-	virtual RefCountPtr<LegoClass> Remove(const LegoIdentifierClass &id);	// 0x72C1D0
+	virtual RefCountPtr<LegoClass> Remove(const LegoBoneNameClass &id);  // NAME 2 builder [id 1]: 0x72C1D0
 	virtual void Detach_All(std::vector<RefCountPtr<LegoClass> > &legos);	// 0x72C8B0
 	virtual void Unknown_3C(int unknown);							// 0x72CBF0
 	virtual void Set_Parent(LegoParentClass *parent);				// 0x72CAE0
@@ -116,8 +116,8 @@ public:
 	virtual void On_Radius_Changed(void);								// 0x72CB90	// NAME 5 thunk confirmed; was Notify_Parent
 	virtual const Matrix3D &Get_Transform(void) const;				// 0x72CBD0
 
-	virtual void Child_Moved(const LegoIdentifierClass &id);		// 0x72CE40
-	virtual void Child_Changed(const LegoIdentifierClass &id);		// 0x72D0C0
+	virtual void On_Child_Transform_Changed(const LegoBoneNameClass &id);  // NAME 5 thunk probable [id 1]; was Child_Moved
+	virtual void On_Child_Radius_Changed(const LegoBoneNameClass &id);  // NAME 5 thunk probable [id 1]; was Child_Changed
 
 	void Attach_Child(const RefCountPtr<LegoClass> &child, const RefCountPtr<RenderObjClass> &render_object, const RefCountPtr<LegoKnobClass> &knob);	// 0x72D0E0  // NAME 3 agree qwen+sonnet; was Attach: what it does
 	void Detach_Child(const RefCountPtr<LegoClass> &child, const RefCountPtr<RenderObjClass> &render_object, const RefCountPtr<LegoKnobClass> &knob);	// 0x72D2A0  // NAME 3 agree qwen+sonnet; was Detach: what it does
@@ -125,7 +125,7 @@ public:
 
 	std::hash_map<std::string, LegoChildStruct> Children;			// +0x0C: the client's asserts
 	std::hash_map<std::string, RefCountPtr<LegoOrphanDataClass> > Orphans;	// +0x24: the client's asserts
-	LegoIdentifierClass Identifier;									// +0x3C  // NAME 3 agree qwen+sonnet: what it holds
+	LegoBoneNameClass Identifier;									// +0x3C  // NAME 3 agree qwen+sonnet: what it holds
 	int Unknown50;													// +0x50: the constructor's second argument  // NAME 1: neutral (D10)
 	int AssetId;													// +0x54: -1 until Init  // NAME 3 agree qwen+sonnet: Init's asset_id (the client's assert 'asset_id < 0')
 	RefCountPtr<LegoBoneMapClass> BoneMap;							// +0x58: the client's assert '!BoneMap'
@@ -158,7 +158,7 @@ class LegoBoneMapClass : public RefCountClass  // NAME 1 [LegoBoneMapClass]: neu
 public:
 	LegoBoneMapClass(int asset_id);									// 0x72D5F0: cbasset.ini's BASE-n section and its Mount sections  // NAME 1 neutral [asset_id 2]: a constructor, as its class
 	virtual ~LegoBoneMapClass(void);								// 0x72DC10  // NAME 1 neutral: a destructor, as its class
-	RefCountPtr<LegoKnobClass> Find_Knob(const std::string &bone_name);	// 0x72DDA0  // NAME 3 agree qwen+sonnet [bone_name 2 builder]; was Get_Knob: what it returns
+	protected: RefCountPtr<LegoKnobClass> Find_Knob(const std::string &bone_name); friend class ClientLegoImplClass; public:	// 0x72DDA0  // NAME 5 thunk probable [bone_name 2 builder]; was Get_Knob: protected (IAE), the client lego impl a friend
 
 	std::hash_map<std::string, RefCountPtr<LegoKnobClass> > Knobs;	// +0x08  // NAME 3 agree qwen+sonnet: what it holds
 	float Radius;													// +0x20: the asset's own radius  // NAME 2: what it holds

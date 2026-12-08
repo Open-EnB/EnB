@@ -216,7 +216,7 @@ void TextGadgetClass::Unknown_6AA340(char *print, int s_size, int *cursorpos, bo
 	}
 }
 
-void TextGadgetClass::Set_Text(const char *text, bool append)
+void TextGadgetClass::Set_String(const char *text, bool append)
 {
 	Dirty = true;
 	if (!append) {
@@ -244,7 +244,7 @@ int TextGadgetClass::Get_Text_Length()
 	return(Edit->Get_Length());
 }
 
-char *TextGadgetClass::Get_Text()
+char *TextGadgetClass::Get_String()
 {
 	return(Edit->Get_String(Edit->Get_Length() + 1));
 }

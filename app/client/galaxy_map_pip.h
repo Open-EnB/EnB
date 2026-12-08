@@ -41,14 +41,14 @@ class SceneClass;
 
 
 
-class GalaxyMapPIPClass : public MapPIPClass  // NAME 5: thunk order A, binary.md 5.11
+class GalaxyMapPIPClass : public MapPIPClass  // NAME 5 thunk confirmed
 {
 public:
 	GalaxyMapPIPClass(SpaceClientClass *client);					// 0x53F390  // NAME 3 agree qwen+sonnet [client]: neutral
 	virtual ~GalaxyMapPIPClass();						// +0x00 0x53F540 (deleting 0x53F510)
 	virtual bool Unknown_04(const RefCountPtr<InterfaceMemberClass> &iface_ptr, const RefCountPtr<RenderObjClass> &vp, int arg);	// +0x04 0x53F770  // NAME 1 neutral [iface_ptr 1, vp 1, arg 1]
 	virtual bool Unknown_08();							// +0x08 0x53F7E0
-	virtual bool Unknown_0C(bool on);					// +0x0C 0x53F800
+	virtual bool Activate(bool on);					// +0x0C 0x53F800  // NAME 5 thunk probable [on 1] ; was Unknown_0C
 	virtual GadgetClass *Unknown_18();					// +0x18 0x53F6F0 (news the 0x50-byte gadget 0x668E30)
 	virtual void Unknown_1C(bool modified);					// +0x1C 0x53F920 (the grid in or out of the scene)  // NAME 1 neutral [modified 2]: a different action per map (grid, coordinates mode); thunk misses; modified: ui_starmap.cpp's modifier keys held (Unknown_BE5F34 & 0x70)
 	virtual void Unknown_20(bool modified);					// +0x20 0x53F4F0  // NAME 1 neutral [modified 2]: the starmap's re-centre, the galaxy map's reset; thunk misses; modified: ui_starmap.cpp's modifier keys held (Unknown_BE5F34 & 0x70)
@@ -71,8 +71,8 @@ public:
 	GalaxyMapFocalPoint Start;						// +0xD0 (the ease's start)  // NAME 2: what it holds
 	float Ease;											// +0x10C (0 .. 1 while easing, else -1)  // NAME 2: what it holds
 	float EaseSpeed;										// +0x110 (0x5406A0: 0.001)  // NAME 3 agree qwen+sonnet; was EaseRate: what it holds
-	RefCountPtr<RenderObjClass> GalaxyBackground;		// +0x114  // NAME 2 builder: the FAIL_IF's
-	RefCountPtr<RenderObjClass> Grid;					// +0x118  // NAME 2 builder: the FAIL_IF's
+	RefCountPtr<RenderObjClass> GalaxyBackground;		// +0x114  // NAME 5 assert: galaxy_map_pip.cpp l.357
+	RefCountPtr<RenderObjClass> Grid;					// +0x118  // NAME 5 assert: galaxy_map_pip.cpp l.367
 };
 
 #endif // __GALAXY_MAP_PIP_H

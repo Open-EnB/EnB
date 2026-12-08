@@ -433,7 +433,7 @@ SurfaceClass * Font32Bit::Peek_Surface(void)
 **	space character's cell (0x6BC950, FontSys 0x6D8DC0).
 */
 
-void Font32Bit::Print_To_Surface(char const * str, SurfaceClass * dest)
+void Font32Bit::Print_String(char const * str, SurfaceClass * dest)  // NAME 5 thunk probable [str 1, dest 2]
 {
 	int x = 0;
 	FAIL_IF(!str) return;

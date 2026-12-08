@@ -69,7 +69,7 @@ struct GaugeBarStruct  // NAME 1: neutral (D10): what it holds
 		G_ASSERT(!Gauge);
 	}
 
-	UVControllerClass *Gauge;							// +0x00 (G_ASSERT '!Gauge' l.69, '!Current.Gauge')  // NAME 2 builder: the asserts'
+	UVControllerClass *Gauge;							// +0x00 (G_ASSERT '!Gauge' l.69, '!Current.Gauge')  // NAME 5 assert: gd_gauge.h l.69
 	float Value;										// +0x04 (0..1; the texture's V offset is 0.46 of it)  // NAME 1: what slots +0xA4 / +0xA8 store
 };
 

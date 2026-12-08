@@ -1,33 +1,55 @@
 section	name	retail_slots	ours_slots	note
-enum	VerbEnum	4	4	
+enum	VerbEnum	10	10	
+enum	GuildRankType	3	3	
 enum	_Redbl	3	3	
+enum	EffectGeneratorUsageBF	2	2	
+enum	GameActionValidityBitFlag	2	2	
 enum	InventoryEnum	2	2	
+enum	TargetGeneratorSummaryBF	2	2	
 enum	seekdir	2	2	
 enum	DIRECTION	1	1	
 enum	FlagsType	1	1	
 enum	GuildPermissionEnum	1	1	
+enum	HullPreviewStatusEnum	1	1	
+enum	InterruptStateType	1	1	
+enum	LightType	1	1	
 enum	RaceType	1	1	
 enum	STATUS	1	1	
 enum	_D3DRENDERSTATETYPE	1	1	
 enum	sockStat	1	1	
-struct-retail	BuffDataClass	1	1	retail struct
-struct-retail	ExprLexerMatchNodeStruct	1	1	retail struct
+struct-class	StringInfo	3	3	ours class, retail struct
+struct-retail	ControlKeyDefStruct	1	1	retail struct
 struct-retail	FactionStruct	1	1	retail struct
-struct-retail	INISection	2	2	retail struct
-struct-retail	KernelEventClass	1	1	retail struct
-struct-retail	TalkTreeResponseStruct	2	2	retail struct
+struct-retail	HINSTANCE__	1	1	retail struct
+struct-retail	HWND__	1	1	retail struct
+struct-retail	HtmlLinkStruct	1	1	retail struct
+struct-retail	ID_2933bf80_7b36_11d2_b20e_00c04f983e60	3	3	retail struct
+struct-retail	ID_2933bf82_7b36_11d2_b20e_00c04f983e60	1	1	retail struct
+struct-retail	ID_2933bf83_7b36_11d2_b20e_00c04f983e60	1	1	retail struct
+struct-retail	ID_2933bf8b_7b36_11d2_b20e_00c04f983e60	1	1	retail struct
+struct-retail	INISection	3	3	retail struct
+struct-retail	IXMLDOMDocument	1	1	retail struct
+struct-retail	IXMLDOMDocumentType	1	1	retail struct
+struct-retail	IXMLDOMNamedNodeMap	2	2	retail struct
+struct-retail	IXMLDOMNode	4	4	retail struct
+struct-retail	IXMLDOMNodeList	1	1	retail struct
+struct-retail	InvSlotStruct	2	2	retail struct
+struct-retail	NavLinkStruct	4	4	retail struct
+struct-retail	OptionStringClass	1	1	retail struct
+struct-retail	ProjectedDecalClass	3	3	retail struct
+struct-retail	SkillAbilitiesStruct	3	3	retail struct
+struct-retail	StringInfo	1	0	retail struct, also class 7
+struct-retail	TalkTreeResponseStruct	3	3	retail struct
+struct-retail	TestEffectStruct	6	6	retail struct
 struct-retail	WeightInfoStruct	7	7	retail struct
-struct-retail	_Kfn	7	7	retail struct
-struct-retail	_Node	24	24	retail struct
-struct-retail	_iobuf	3	3	retail struct
+struct-retail	_GUID	1	1	retail struct
+struct-retail	_Kfn	9	9	retail struct
+struct-retail	_Node	30	30	retail struct
+struct-retail	__s_GUID	6	6	retail struct
+struct-retail	_iobuf	4	4	retail struct
 struct-retail	fd_set	2	2	retail struct
+struct-retail	pointer_hash	10	10	retail struct
 struct-retail	random_access_iterator_tag	3	3	retail struct
-struct-retail	sockaddr_in	1	1	retail struct
-struct-retail	timeval	2	2	retail struct
-spelled	GalaxyInfoClass	3	3	ours LoginGalaxyClass
-spelled	OrbitalObjectClass	2	2	ours OrbitalObject
-spelled	Subscription	1	1	ours MessageFilterClass
-spelled	PacketClass	1	1	ours UnknownPacketBaseClass
-lacking	GalaxyInfoClass	3	0	no symbol of ours spells it
-lacking	OrbitalObjectClass	1	0	no symbol of ours spells it
-lacking	Subscription	1	0	no symbol of ours spells it
+struct-retail	sockaddr_in	7	7	retail struct
+struct-retail	timeval	3	3	retail struct
+spelled	PacketClass	1	1	ours VirtualPacketClass

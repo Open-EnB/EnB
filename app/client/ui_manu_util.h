@@ -3,7 +3,7 @@
 #ifndef UI_MANU_UTIL_H  // NAME 1 [ui_manu_util.h]: provisional header name for ui_manu_util.cpp (D137)
 #define UI_MANU_UTIL_H
 
-class ButtonGadgetClass;	// gd_uimesh.h's (ui_manu.cpp makes them)
+class UIMeshBttnClass;	// gd_uimesh.h's (ui_manu.cpp makes them)
 class RenderObjClass;
 
 // One column of the manufacturing window's category icons (0x4C bytes; ui_manu.cpp keeps three at +0xC0..+0xC8): five
@@ -19,7 +19,7 @@ public:
 	void Unknown_5B7570(bool *disabled, int primary, int category);	// 0x5B7570 (0x5B2230: the window's +0x98C and the first two picks; the icons, then faded in)  // NAME 2 builder [primary, category]: the asserts'; NAME 1 [disabled]: neutral
 	void Unknown_5B7880();								// 0x5B7880: one step of the fade (ui_manu.cpp's slot +0x60)
 
-	ButtonGadgetClass *Buttons[5];						// +0x00 (slot +0x60: picked)  // NAME 3 agree qwen+sonnet; was Gadgets: what it holds
+	UIMeshBttnClass *Buttons[5];						// +0x00 (slot +0x60: picked)  // NAME 3 agree qwen+sonnet; was Gadgets: what it holds
 	RenderObjClass *SubObjects[5];						// +0x14 (released by the destructor; Set_Hidden)	// NAME 3 agree qwen+sonnet; was Unknown14
 	int IDs[5];											// +0x28 (-1 for none; what 0x5B2060 picks)  // NAME 2: what it holds
 	int FadeDirection;										// +0x3C: fading in (1) or out (-1)	// NAME 3 agree qwen+sonnet; was Unknown3C

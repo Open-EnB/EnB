@@ -40,7 +40,7 @@ public:
 	virtual void Set_Render_State(RenderStateTrackerClass *owner) = 0;				// +0x14 (pure; 0x460440 activates through it)	// NAME 5 thunk confirmed [owner 3 agree qwen+sonnet]; was Unknown_14: neutral
 	virtual void Reset_Render_State(RenderStateTrackerClass *owner);					// +0x18 0x4582E0 (0x460710 deactivates through it)	// NAME 5 thunk confirmed [owner 3 agree qwen+sonnet]; was Unknown_18: neutral
 	virtual void Unknown_1C(RenderStateTrackerClass *owner);					// +0x1C 0x458330	// NAME 1 neutral [owner 3 agree qwen+sonnet]: neutral
-	virtual RenderObjClass *Peek_Render_Object() const { return(NULL); }	// +0x20 0x4585F0  // NAME 5: thunk order probable, binary.md 5.11
+	virtual RenderObjClass *Peek_Render_Object() const { return(NULL); }	// +0x20 0x4585F0  // NAME 5 thunk probable
 	virtual void Set_User_Data(void *value, bool recursive);			// +0x24 0x4582C0 (rs_robj.cpp's 0x45EC90 passes them to Set_User_Data)	// NAME 5 thunk confirmed [value 1, recursive 1]; was Unknown_24
 	virtual void Pre_Render(RenderStateTrackerClass *owner, RenderInfoClass &rinfo) {}	// +0x28 0x458610  // NAME 5 thunk confirmed [owner 2, rinfo 2]; was Unknown_28: what rs_list.cpp's 0x45A8F0 passes (were int a, b)
 	virtual void Post_Render(RenderStateTrackerClass *owner, RenderInfoClass &rinfo) {}	// +0x2C 0x458630  // NAME 5 thunk confirmed [owner 2, rinfo 2]; was Unknown_2C: what rs_list.cpp's 0x45A970 passes (were int a, b)

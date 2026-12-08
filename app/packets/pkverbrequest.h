@@ -27,7 +27,7 @@ class VerbRequestPacketClass : public VirtualPacketClass  // NAME 3 agree qwen+s
 public:
 	VerbRequestPacketClass(int subject_id, int object_id, int action);	// 0x8AEAE0	// NAME 3 agree qwen+sonnet
 	VerbRequestPacketClass(PacketClass *raw);	// 0x8AEB60
-	virtual PacketClass *Encode();	// +0x04 0x8AEC00  // NAME 5: thunk order confirmed, binary.md 5.11
+	virtual PacketClass *Encode();	// +0x04 0x8AEC00  // NAME 5 thunk confirmed
 	virtual bool Process_Packet(void *client);	// +0x08 0x868010 (clientstub.cpp l.101)
 	virtual int Get_Data_Size();	// +0x0C 0x8AED00
 	virtual int Get_Debug_String(char *buffer, int len);	// +0x10 0x8AED20  // NAME 5 thunk confirmed [buffer 2, len 2]; was Print
@@ -45,7 +45,7 @@ class VerbListPacketClass : public VirtualPacketClass  // NAME 3 agree qwen+sonn
 public:
 	VerbListPacketClass(int game_id, const std::set<VerbEnum> &verbs);	// 0x8AED60	// NAME 3 agree qwen+sonnet
 	VerbListPacketClass(PacketClass *raw);	// 0x8AF150
-	virtual PacketClass *Encode();	// +0x04 0x8AF550  // NAME 5: thunk order confirmed, binary.md 5.11
+	virtual PacketClass *Encode();	// +0x04 0x8AF550  // NAME 5 thunk confirmed
 	virtual bool Process_Packet(void *client);	// +0x08 0x7387F0 (cpacket.cpp)
 	virtual int Get_Data_Size();	// +0x0C 0x8AF6B0
 	virtual int Get_Debug_String(char *buffer, int len);	// +0x10 0x8AF6D0  // NAME 5 thunk confirmed [buffer 2, len 2]; was Print
@@ -61,7 +61,7 @@ class VerbUpdatePacketClass : public VirtualPacketClass  // NAME 5 thunk confirm
 public:
 	VerbUpdatePacketClass(int game_id, const std::set<VerbEnum> &drops, const std::set<VerbEnum> &adds);	// 0x8AF8D0  // NAME 1 [game_id, drops, adds]: the members'
 	VerbUpdatePacketClass(PacketClass *raw);	// 0x8AFD10
-	virtual PacketClass *Encode();	// +0x04 0x8AFF40  // NAME 5: thunk order confirmed, binary.md 5.11
+	virtual PacketClass *Encode();	// +0x04 0x8AFF40  // NAME 5 thunk confirmed
 	virtual bool Process_Packet(void *client);	// +0x08 0x7388B0 (cpacket.cpp)
 	virtual int Get_Data_Size();	// +0x0C 0x8B0130
 	virtual int Get_Debug_String(char *buffer, int len);	// +0x10 0x8B0150  // NAME 5 thunk confirmed [buffer 2, len 2]; was Print

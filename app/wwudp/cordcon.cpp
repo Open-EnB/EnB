@@ -187,7 +187,7 @@ CordCon::CordCon(unsigned int ip, unsigned short port, int session, unsigned sho
 	State = OPEN;
 	CloseSeq_ = 0;
 	for (unsigned int i = 0; i < Channels_.size(); i++) {
-		Channels_[i]->Reset();
+		Channels_[i]->reset();
 	}
 	Channels_[0]->Mode = CordChannel::MODE_CONTROL;
 	Active_.push_back(Channels_[0]);
@@ -291,7 +291,7 @@ bool CordCon::openc(unsigned int *channel, int mode, int priority)
 		Add_Channels(2);
 		start = i;
 	}
-	Channels_[found]->Reset();
+	Channels_[found]->reset();
 	Channels_[found]->Mode = mode;
 	Channels_[found]->Priority = priority;
 	Channels_[found]->IsClosed = false;

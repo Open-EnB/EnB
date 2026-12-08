@@ -11,11 +11,11 @@ class Sound3DClass;
 
 // The 'sound' render state (vtable 0xAE821C, 0x3C bytes; rs.ini TYPE 'sound'): a message state that plays
 // a 3D sound by name while it is active, moved along with the owner's transform; flag 3 keeps it looping.
-class RenderStateSoundClass : public RenderStateMessageClass  // NAME 5: thunk order A, binary.md 5.11
+class RenderStateSoundClass : public RenderStateMessageClass  // NAME 5 thunk confirmed
 {
 public:
 	RenderStateSoundClass(const RenderStateListClass *list, int id, int link_id, unsigned int flags, const char *sound, int message);	// 0x45F390  // NAME 5 thunk [sound 3 agree]: thunk order confirmed, binary.md 5.11
-	RenderStateSoundClass(const RenderStateListClass *list, const RenderStateSoundClass &source);	// 0x45F4D0  // NAME 5: thunk order confirmed, binary.md 5.11
+	RenderStateSoundClass(const RenderStateListClass *list, const RenderStateSoundClass &source);	// 0x45F4D0  // NAME 5 thunk confirmed [list 2, source 2]
 	virtual ~RenderStateSoundClass();									// 0x45F6C0 (deleting 0x45F4A0)
 	virtual RenderStateClass *Clone(const RenderStateListClass *list) const;	// +0x04 0x45F5B0	// NAME 5 thunk confirmed [list 2]; was Unknown_04
 	virtual void Release_Data();										// +0x0C 0x45FAA0 (stops the sound)	// NAME 5 thunk confirmed; was Unknown_0C

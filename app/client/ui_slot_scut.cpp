@@ -224,7 +224,7 @@ void SlotDataShortcutInterface::Update(SlotDataClass *slotdata)
 
 
 		FAIL_IF(!sdata_gadg) continue;
-		sdata_gadg->Unknown_A8(0);
+		sdata_gadg->Update_Render(0);
 	}
 }
 
@@ -260,7 +260,7 @@ RenderObjGadgetClass *SlotDataShortcutInterface::Create_Shortcut_Gadget(int slot
 }
 
 // @0x631270
-RenderObjGadgetClass *SlotDataShortcutInterface::Unknown_14(const char *key)
+RenderObjGadgetClass *SlotDataShortcutInterface::Create_Gadget_From_Key(const char *key)  // NAME 5 thunk probable [key 2]
 {
 
 

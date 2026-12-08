@@ -79,7 +79,7 @@ void MessageServerProtocolClass::Unknown_4BCD30()
 				break;
 			}
 			for (n = client->Connection->read((uint8 *)buffer, 255, 0); n > 0; n = client->Connection->read((uint8 *)buffer, 255, 0)) {
-				MessageFilterClass filter;
+				Subscription filter;  // NAME 2 builder
 				buffer[n] = 0;
 				if ((int)strlen(buffer) >= n) {
 					client->Connection->unread((uint8 *)buffer, n);
@@ -88,7 +88,7 @@ void MessageServerProtocolClass::Unknown_4BCD30()
 				Wstring text;
 				text.set(buffer);
 				if (filter.Parse(text)) {
-					ArrayList<MessageFilterClass> &filters = client->Filters;
+					ArrayList<Subscription> &filters = client->Filters;  // NAME 2 builder
 					if (filter.Type == 0xFFFFFF) {
 						filters.clear();
 						client->Mask = 0;
@@ -134,7 +134,7 @@ bit8 MessageServerProtocolClass::Unknown_4BD3F0(MessageServerProtocolEntryStruct
 	if (client != NULL && message != NULL) {
 		int count = client->Filters.length();
 		for (int i = 0; i < count; i++) {
-			MessageFilterClass *filter;
+			Subscription *filter;  // NAME 2 builder
 			client->Filters.getPointer(&filter, i);
 			if ((client->Mask & message->Level) != 0 && filter->Passes(message) == TRUE) {
 				return(TRUE);

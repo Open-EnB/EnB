@@ -7,13 +7,13 @@
 
 class TalkTreePacketClass;
 struct TalkTreeResponseStruct;
-class ButtonGadgetClass;
+class UIMeshBttnClass;
 class FontSys;
 class SplitStringFontClass;
 class AudibleSoundClass;
 class TradeInterface;
 class DynamicWindowClass;
-class TalkTreeInterface : public MeshInterfaceClass  // NAME 5: thunk order A, binary.md 5.11
+class TalkTreeInterface : public MeshInterfaceClass  // NAME 5 thunk confirmed
 {
 public:
 	TalkTreeInterface(SpaceClientClass *client, int mode);	// 0x64B6E0 (the starbase view's 0x69F8F0 passes its client and 1; ui_talkt_space.cpp's 0x64F310 its client and 0)  // NAME 3 agree qwen+sonnet [client, mode 2 builder]: neutral / indexes the meshes 'TLI00A' / 'TLI02A'
@@ -34,7 +34,7 @@ public:
 	bool Unknown_64EEA0();						// 0x64EEA0: the trade window is the active one
 	void Unknown_64EED0();						// 0x64EED0 (0x742530)
 	void Unknown_64D230(int action);			// 0x64D230 (TALK_TREE_ACTION 86)  // NAME 3 agree qwen+sonnet [action]: the FAIL_IF's
-	void Set_NPC_Name(const std::string &name);	// 0x64C7B0 (FAIL_IF '!NPCName'; ui_talkt_space.cpp's 0x64F630 passes the avatar's full name)  // NAME 1 [name]: what 0x64F630 passes  // NAME 5: thunk order probable, binary.md 5.11
+	void Set_NPC_Name(const std::string &name);	// 0x64C7B0 (FAIL_IF '!NPCName'; ui_talkt_space.cpp's 0x64F630 passes the avatar's full name)  // NAME 5 thunk probable [name 1]: what 0x64F630 passes
 	void Unknown_64D360(char *text);			// 0x64D360: a line's text up to its '/' markers  // NAME 3 agree qwen+sonnet [text]: what it edits
 	void Unknown_64D100();						// 0x64D100: PlayerReplyText, the answers and the full answer's window cleared
 	void Unknown_64DB20(bool restart);			// 0x64DB20: the next page of NPC lines  // NAME 3 agree qwen+sonnet [restart]: what it does
@@ -48,24 +48,24 @@ public:
 
 	int Mode;									// +0xAC  // NAME 3 agree qwen+sonnet: neutral (D10): indexes the mesh and style suffixes
 	std::vector<TalkTreeResponseStruct> Responses;	// +0xB0  // NAME 3 agree qwen+sonnet: the FAIL_IF's 'Responses.size()'
-	ButtonGadgetClass *Buttons[10];				// +0xC0 (by gadget id: 1-5 the answers, BTTN_MORE 7)  // NAME 3 agree qwen+sonnet: the FAIL_IF's 'Buttons[BTTN_MORE]'
+	UIMeshBttnClass *Buttons[10];				// +0xC0 (by gadget id: 1-5 the answers, BTTN_MORE 7)  // NAME 3 agree qwen+sonnet: the FAIL_IF's 'Buttons[BTTN_MORE]'
 	char *IniFileName;								// +0xE8 ('fa_%s.ini')  // NAME 3 agree qwen+sonnet; was FontFile: what it holds
 	int NPCLineWidth;							// +0xEC  // NAME 3 agree qwen+sonnet: what it holds
 	int AnswerLineWidth;						// +0xF0  // NAME 3 agree qwen+sonnet; was PlayerLineWidth: what it holds
 	int NextLine;								// +0xF4  // NAME 2: what it holds
 	RefCountPtr<FontSys> NPCLines[6];			// +0xF8  // NAME 2 builder: the G_ASSERT's 'NPCLines[lp]'
-	RefCountPtr<FontSys> NPCName;				// +0x110  // NAME 2 builder: the FAIL_IF's '!NPCName'
+	RefCountPtr<FontSys> NPCName;				// +0x110  // NAME 5 assert: ui_talkt.cpp l.267
 	RefCountPtr<FontSys> ReplyFont;					// +0x114 ('Reply_%s')  // NAME 3 agree qwen+sonnet; was Reply: the style's name
 	SplitStringFontClass *NPCTextSplit;				// +0x118  // NAME 3 agree qwen+sonnet; was NPCSplit: what it holds
 	std::string NpcSoundFileName;						// +0x11C (TALK_TREE's NPCSoundFileName)  // NAME 3 agree qwen+sonnet; was SpeechFile: what it holds
-	RefCountPtr<AudibleSoundClass> NPCSpeechHandle;	// +0x12C  // NAME 2 builder: the FAIL_IF's 'NPCSpeechHandle'
+	RefCountPtr<AudibleSoundClass> NPCSpeechHandle;	// +0x12C  // NAME 5 assert: ui_talkt.cpp l.708
 	std::string NPCText;						// +0x130  // NAME 2: what it holds
 	std::string PlayerReplyText;						// +0x140  // NAME 3 agree qwen+sonnet; was PlayerText: what it holds
 	bool Unknown150;							// +0x150: Unknown154 to send (SELECT_TALK_TREE 85)
 	int SelectedResponse;								// +0x154: the Selection to send	// NAME 3 agree qwen+sonnet; was Unknown154
 	int QuitAction;								// +0x158: Quit_Talk_Tree when below 0	// NAME 3 agree qwen+sonnet; was Unknown158
 	RefCountPtr<TradeInterface> TradeWindow;			// +0x15C  // NAME 3 agree qwen+sonnet; was TradeUI: what it holds (0x650560)
-	RefCountPtr<InterfaceMemberClass> ActiveUI;		// +0x160  // NAME 2 builder: the asserts' '!ActiveUI'
+	RefCountPtr<InterfaceMemberClass> ActiveUI;		// +0x160  // NAME 5 assert: ui_talkt.cpp l.325
 	bool Unknown164;							// +0x164
 	RefCountPtr<DynamicWindowClass> Unknown168;	// +0x168 ('TALK_TREE_WINDOW')
 	bool Unknown16C[5];							// +0x16C: the answer was cut, by answer

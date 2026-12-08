@@ -24,7 +24,7 @@ class RequestTargetPacketClass : public VirtualPacketClass  // NAME 3 agree qwen
 public:
 	RequestTargetPacketClass(int game_id, int target_id);	// 0x8A7EA0	// NAME 3 agree qwen+sonnet
 	RequestTargetPacketClass(PacketClass *raw);	// 0x8A7F40
-	virtual PacketClass *Encode();	// +0x04 0x8A7FE0  // NAME 5: thunk order confirmed, binary.md 5.11
+	virtual PacketClass *Encode();	// +0x04 0x8A7FE0  // NAME 5 thunk confirmed
 	virtual bool Process_Packet(void *client);	// +0x08 0x867CE0 (clientstub.cpp l.50)
 	virtual int Get_Data_Size();	// +0x0C 0x8A80B0
 	virtual int Get_Debug_String(char *buffer, int len);	// +0x10 0x8A80D0  // NAME 5 thunk confirmed [buffer 2, len 2]; was Print
@@ -35,12 +35,12 @@ public:
 };
 
 // opcode 24 (0x0018, REQUEST_TARGETS_TARGET): vtable 0xB0BD20, constructor 0x8A81B0, 0x14 bytes
-class RequestTargetTargetPacketClass : public VirtualPacketClass  // NAME 5: thunk order A, binary.md 5.11
+class RequestTargetTargetPacketClass : public VirtualPacketClass  // NAME 5 thunk confirmed
 {
 public:
 	RequestTargetTargetPacketClass(int game_id, int target_id);	// 0x8A8110
 	RequestTargetTargetPacketClass(PacketClass *raw);	// 0x8A81B0
-	virtual PacketClass *Encode();	// +0x04 0x8A8250  // NAME 5: thunk order confirmed, binary.md 5.11
+	virtual PacketClass *Encode();	// +0x04 0x8A8250  // NAME 5 thunk confirmed
 	virtual bool Process_Packet(void *client);	// +0x08 0x8689D0 (clientstub.cpp l.257)
 	virtual int Get_Data_Size();	// +0x0C 0x8A8320
 	virtual int Get_Debug_String(char *buffer, int len);	// +0x10 0x8A8340  // NAME 5 thunk confirmed [buffer 2, len 2]; was Print
@@ -56,7 +56,7 @@ class SetTargetPacketClass : public VirtualPacketClass  // NAME 5 thunk confirme
 public:
 	SetTargetPacketClass(int target_id, int unknown10);	// 0x8A8380
 	SetTargetPacketClass(PacketClass *raw);	// 0x8A8420
-	virtual PacketClass *Encode();	// +0x04 0x8A84C0  // NAME 5: thunk order confirmed, binary.md 5.11
+	virtual PacketClass *Encode();	// +0x04 0x8A84C0  // NAME 5 thunk confirmed
 	virtual bool Process_Packet(void *client);	// +0x08 0x7363E0 (cpacket.cpp)
 	virtual int Get_Data_Size();	// +0x0C 0x8A8590
 	virtual int Get_Debug_String(char *buffer, int len);	// +0x10 0x8A85B0  // NAME 5 thunk confirmed [buffer 2, len 2]; was Print

@@ -187,7 +187,7 @@ void OptionChannelInterface::Unknown_5C9340()
 	OptionManagerClass *options = OptionManagerClass::Instance;	// NAME 3 agree qwen+sonnet: neutral (D10)
 	for (int i = 0; i < 21; i++) {
 		if (Unknown_B82CAC[i]) {
-			BoolOptionStruct *option = options->Find_Bool(Unknown_B82CAC[i]);	// NAME 3 agree qwen+sonnet: neutral (D10)
+			OptionBoolClass *option = options->Find_Bool(Unknown_B82CAC[i]);	// NAME 3 agree qwen+sonnet: neutral (D10)
 			if (option) {
 				CheckButtons[i]->Set_Checked(option->Get_Value());
 			}
@@ -202,7 +202,7 @@ void OptionChannelInterface::Unknown_5C93B0()
 	for (int i = 0; i < 21; i++) {
 		if (Unknown_B82CAC[i]) {
 			bool on = CheckButtons[i]->Checked;	// NAME 3 agree qwen+sonnet: neutral (D10)
-			BoolOptionStruct *option = options->Find_Bool(Unknown_B82CAC[i]);	// NAME 3 agree qwen+sonnet: neutral (D10)
+			OptionBoolClass *option = options->Find_Bool(Unknown_B82CAC[i]);	// NAME 3 agree qwen+sonnet: neutral (D10)
 			if (option && option->Value != on) {
 				option->Value = on;
 				const char *channel = Unknown_BE5CB8[i];	// NAME 3 agree qwen+sonnet: neutral (D10)

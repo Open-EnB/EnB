@@ -5,7 +5,7 @@
 #include "..\..\wwmath\matrix3d.h"
 #include "..\..\wwmath\wwmath.h"
 
-Unknown6E1AB0Class::Unknown6E1AB0Class(const Vector4 &color, const Vector2 &position, const Vector2 &size) :
+Rectangle2DClass::Rectangle2DClass(const Vector4 &color, const Vector2 &position, const Vector2 &size) :  // NAME 2 builder
 	DynamicMeshClass(4, 8)
 {
 	float x = WWMath::Clamp(position.X);
@@ -45,7 +45,7 @@ Unknown6E1AB0Class::Unknown6E1AB0Class(const Vector4 &color, const Vector2 &posi
 	Set_Dirty();
 }
 
-void Unknown6E1AB0Class::Set_Screen_Position(const Vector2 &position)
+void Rectangle2DClass::Set_Screen_Position(const Vector2 &position)  // NAME 3 agree qwen+sonnet [position 2]
 {
 	float px = WWMath::Clamp(position.X);
 	float py = WWMath::Clamp(position.Y);
@@ -54,7 +54,7 @@ void Unknown6E1AB0Class::Set_Screen_Position(const Vector2 &position)
 	Set_Transform(Matrix3D(1, 0, 0, x, 0, 1, 0, y, 0, 0, 1, 0));
 }
 
-void Unknown6E1AB0Class::Set_Size(const Vector2 &size)
+void Rectangle2DClass::Set_Size(const Vector2 &size)  // NAME 3 agree qwen+sonnet [size 2]
 {
 	float w = WWMath::Clamp(size.X) * 2;
 	float h = WWMath::Clamp(size.Y) * 2;
@@ -64,7 +64,7 @@ void Unknown6E1AB0Class::Set_Size(const Vector2 &size)
 	Set_Dirty();
 }
 
-void Unknown6E1AB0Class::Set_Color(const Vector4 &color)
+void Rectangle2DClass::Set_Color(const Vector4 &color)  // NAME 3 agree qwen+sonnet [color 2]
 {
 	Change_Vertex_Color(0, color, 0);
 	Change_Vertex_Color(1, color, 0);

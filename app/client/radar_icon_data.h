@@ -34,10 +34,10 @@ public:
 	virtual void Set_Icon(const char *icon_name);			// +0x08 0x7BC320  // NAME 2 builder [icon_name 3 agree]: what it does
 	virtual bool Add_To_Scene(const RefCountPtr<SceneClass> &scene);	// +0x0C 0x7BC1F0: false when already in one  // NAME 3 agree qwen+sonnet: what it does
 	virtual bool Remove_From_Scene();						// +0x10 0x7BC260 (gutter_data.cpp's 0x7B5A60)  // NAME 3 agree qwen+sonnet: what it does
-	virtual RefCountPtr<RenderObjClass> Get_Render_Obj();	// +0x14 0x7BC2B0 (gutter_data.cpp's 0x7B5AD0): mouse_targeting.cpp's 0x7B7880 intersects it  // NAME 2: what it returns
+	virtual RefCountPtr<RenderObjClass> Get_RObj();	// +0x14 0x7BC2B0 (gutter_data.cpp's 0x7B5AD0): mouse_targeting.cpp's 0x7B7880 intersects it  // NAME 5 thunk confirmed; was Get_Render_Obj
 
 	RefCountPtr<RenderObjClass> &Get_Icon_RObj();			// 0x7BC6D0 (the FAIL_IF's name '!Get_Icon_RObj()')
-	SceneClass *Get_Scene();								// 0x7BC2E0  // NAME 3 agree qwen+sonnet; was Peek_Scene: what it returns
+	SceneClass *Peek_Scene();								// 0x7BC2E0  // NAME 5 thunk confirmed; was Get_Scene
 	bool Is_In_Scene();										// 0x7BC5C0  // NAME 3 agree qwen+sonnet: what it returns
 	const Vector3 &Get_Color();								// 0x7BC5E0: the radar data's, through the icon's material  // NAME 3 agree qwen+sonnet: what it returns
 

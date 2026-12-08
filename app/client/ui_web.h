@@ -6,7 +6,7 @@
 
 #include "sclient_views.h"
 
-class ButtonGadgetClass;		// gd_uimesh.h's buttons (+0xAC)
+class UIMeshBttnClass;		// gd_uimesh.h's buttons (+0xAC)
 
 // The web window (0xB8 bytes, tables 0xAF96B0 / 0xAF96A4 / 0xAF9698; made by 0x69F8F0, sbaseview.cpp, case 9: the
 // starbase view's +0x198). It opens the settings store's browser 3 (BROWSER_PIT) over its mesh's 'BROWSER' box 20
@@ -22,7 +22,7 @@ public:
 	virtual void Update_Render();							// 0x65A530 (the countdown: the browser opened over 'BROWSER')  // NAME 5 thunk confirmed; was Unknown_60: 19 of 25 hierarchy slots land, chance 3.7e-20 (FS 2026-12-04); hash-identical to Kill_Clear_Gadget: the code (a per-frame update) chooses
 	virtual bool Process_Input(int key);					// 0x65A620 (1, 2: back to the starbase view, 0x69F440)  // NAME 1 [key]: InterfaceMemberClass's  // NAME 2 d24: override of the NAME 5 virtual
 
-	ButtonGadgetClass *Unknown0AC[2];					// +0x0AC slot +0x54's buttons ('exit', 'exit_button')
+	UIMeshBttnClass *Unknown0AC[2];  // NAME 1 neutral: +0x0AC slot +0x54's buttons ('exit', 'exit_button')
 	int Unknown0B4;										// +0x0B4 frames until the browser opens (slot +0x58 sets 20)
 };
 

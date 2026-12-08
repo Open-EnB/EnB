@@ -17,7 +17,7 @@ class CheckGadgetClass;	// ui_manu.cpp's check button (0x7E8030: checked or not)
 class StringEntryInterface;	// sclient.h's: the text entry (ui_ptrade.cpp's credits entry; here 'Friend Player')
 
 // One player of the list (0x20 bytes; the window's list +0xC4 and PlayersInfo hold them)
-class FriendsInfoClass  // NAME 5: thunk order A, binary.md 5.11
+class FriendsInfoClass  // NAME 5 thunk confirmed
 {
 public:
 	FriendsInfoClass(std::string name, std::string location);	// 0x58F0F0 (0x5908B0)  // NAME 1 [name, location]: the members they set
@@ -63,12 +63,12 @@ public:
 
 	GadgetSlider *Slider;								// +0xA0 (the destructor's 0x66E460; 0x5908B0: the list's length, 7 rows)  // NAME 3 agree qwen+sonnet: neutral
 	int Top;											// +0xA4 (the first row's index: the slider's value)  // NAME 3 agree qwen+sonnet: neutral
-	int Selection;										// +0xA8 (-1 from the constructor)  // NAME 2 builder: the asserts'
+	int Selection;										// +0xA8 (-1 from the constructor)  // NAME 5 assert: ui_friends.cpp l.586
 	bool SortByLocation;									// +0xAC (1 from the constructor: sorted by location)	// NAME 3 agree qwen+sonnet; was Unknown0AC
 	bool RestrictedStatus;									// +0xAD ('RestrictedStatus')	// NAME 3 agree qwen+sonnet; was Unknown0AD
 	bool Unknown0AE;									// +0xAE
 	RefCountPtr<StringEntryInterface> Unknown0B0;		// +0xB0 ('Friend Player': 0x58F6B0 makes it by 0x649890; the destructor's slot +0x5C)  // NAME 2 builder
-	std::vector<FriendsInfoClass *> PlayersInfo;	// +0xB4  // NAME 2 builder: the asserts'
+	std::vector<FriendsInfoClass *> PlayersInfo;	// +0xB4  // NAME 5 assert: ui_friends.cpp l.712
 	std::list<FriendsInfoClass *> Unknown0C4;	// +0xC4 (the destructor erases its nodes, not the players)
 	GadgetClass *Buttons[8];							// +0xD0 (the constructor clears them; [2] and [4] on while a row is selected)	// NAME 3 agree qwen+sonnet; was Unknown0D0
 	GadgetClass *Unknown0F0[7];							// +0xF0 the rows (slot +0x30: the pointer over one)

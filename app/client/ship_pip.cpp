@@ -623,7 +623,7 @@ void ShipPIPClass::Unknown_88()
 		if (Unknown0DC) {
 			PanX = Unknown_B07DAC;
 			if (Unknown054) {
-				float h = ((AvatarClass *)Unknown054.Peek())->Unknown_77D9F0(false) - 7.3f;
+				float h = ((AvatarClass *)Unknown054.Peek())->Get_Avatar_Height(false) - 7.3f;  // NAME 1 neutral
 				PanY = Unknown_B07DB0 + h;
 			} else {
 				PanY = Unknown_B07DB0;

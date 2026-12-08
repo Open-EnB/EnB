@@ -52,13 +52,13 @@ public:
 };
 
 // 0x7537 (30007, not in the packet switch: sent only): vtable 0xB08F18, constructor 0x85ECB0, 0x1C bytes
-class GameEditorKVUpdatePacketClass : public VirtualPacketClass  // NAME 5: thunk order A, binary.md 5.11
+class GameEditorKVUpdatePacketClass : public VirtualPacketClass  // NAME 5 thunk confirmed
 {
 public:
 	GameEditorKVUpdatePacketClass(int game_id, char *data, int size);	// 0x85EC30 (Data is the caller's, not copied)
 	GameEditorKVUpdatePacketClass(PacketClass *raw);	// 0x85ECB0
 	virtual ~GameEditorKVUpdatePacketClass();	// +0x00 0x85EDA0 / 0x85EC80
-	virtual PacketClass *Encode();	// +0x04 0x85EDE0  // NAME 5: thunk order confirmed, binary.md 5.11
+	virtual PacketClass *Encode();	// +0x04 0x85EDE0  // NAME 5 thunk confirmed
 	virtual bool Process_Packet(void *client);	// +0x08 0x85EF20
 	virtual int Get_Data_Size();	// +0x0C 0x85EED0
 	virtual int Get_Debug_String(char *buffer, int len);	// +0x10 0x85EEF0  // NAME 5 thunk confirmed [buffer 2, len 2]; was Print
@@ -70,13 +70,13 @@ public:
 };
 
 // opcode 30008 (0x7538, ?): vtable 0xB08F48, constructor 0x85EFC0, 0x1C bytes
-class GameEditorKVModifyPacketClass : public VirtualPacketClass  // NAME 5: thunk order A, binary.md 5.11
+class GameEditorKVModifyPacketClass : public VirtualPacketClass  // NAME 5 thunk confirmed
 {
 public:
 	GameEditorKVModifyPacketClass(int game_id, char *data, int size);	// 0x85EF40 (Data is the caller's, not copied)
 	GameEditorKVModifyPacketClass(PacketClass *raw);	// 0x85EFC0
 	virtual ~GameEditorKVModifyPacketClass();	// +0x00 0x85F0B0 / 0x85EF90
-	virtual PacketClass *Encode();	// +0x04 0x85F0F0  // NAME 5: thunk order confirmed, binary.md 5.11
+	virtual PacketClass *Encode();	// +0x04 0x85F0F0  // NAME 5 thunk confirmed
 	virtual bool Process_Packet(void *client);	// +0x08 0x868160 (clientstub.cpp)
 	virtual int Get_Data_Size();	// +0x0C 0x85F1D0
 	virtual int Get_Debug_String(char *buffer, int len);	// +0x10 0x85F1F0  // NAME 5 thunk confirmed [buffer 2, len 2]; was Print

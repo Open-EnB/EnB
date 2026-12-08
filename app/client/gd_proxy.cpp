@@ -6,8 +6,8 @@
 #include "..\shared\g_assert.h"
 
 
-ProxyGadgetClass::ProxyGadgetClass(RenderObjClass *robj, const LayerClass &layer, unsigned int mask) :
-	ButtonGadgetClass(robj, layer, mask, 3),
+GadgetProxyClass::GadgetProxyClass(RenderObjClass *robj, const LayerClass &layer, unsigned int mask) :  // NAME 2 builder
+	UIMeshBttnClass(robj, layer, mask, 3),
 	Target(NULL),
 	ProxyMask(mask),
 	Pressed(false),
@@ -16,23 +16,23 @@ ProxyGadgetClass::ProxyGadgetClass(RenderObjClass *robj, const LayerClass &layer
 }
 
 
-ProxyGadgetClass::~ProxyGadgetClass()
+GadgetProxyClass::~GadgetProxyClass()  // NAME 2 builder
 {
 }
 
 
-void ProxyGadgetClass::Set_Target(RenderObjGadgetClass *target)
+void GadgetProxyClass::Set_Target(RenderObjGadgetClass *target)
 {
 	Target = target;
 }
 
 
-bool ProxyGadgetClass::Is_Over(float x, float y)
+bool GadgetProxyClass::Is_Over(float x, float y)
 {
 	if (!Target && Peek_Render_Obj()->Is_Hidden()) {
 		return(false);
 	}
-	bool over = ButtonGadgetClass::Is_Over(x, y);
+	bool over = UIMeshBttnClass::Is_Over(x, y);  // NAME 2 builder
 	if (Target) {
 		Target->Unknown2C_02 = over;
 	}
@@ -40,16 +40,16 @@ bool ProxyGadgetClass::Is_Over(float x, float y)
 }
 
 
-bool ProxyGadgetClass::Action(KernelEventClass *event, float x, float y, unsigned int mask)	// NAME 2 builder [event 2, mask 2, x 2, y 2]; was Unknown_2C
+bool GadgetProxyClass::Action(KernelEventClass *event, float x, float y, unsigned int mask)	// NAME 2 builder [event 2, mask 2, x 2, y 2]; was Unknown_2C
 {
 	if (Target) {
 		return(Target->Action(event, x, y, mask));
 	}
-	return(ButtonGadgetClass::Action(event, x, y, mask));
+	return(UIMeshBttnClass::Action(event, x, y, mask));
 }
 
 
-int ProxyGadgetClass::Get_Proxy_Id()
+int GadgetProxyClass::Get_Proxy_Id()
 {
 	return(Id);
 }
@@ -102,7 +102,7 @@ int ProxyGadgetClass::Get_Proxy_Id()
 
 
 
-void ProxyGadgetClass::Set_Sticky(bool on)
+void GadgetProxyClass::Set_Sticky(bool on)
 {
 	G_ASSERT(!StickySave);
 	GadgetClass *gadget = on ? (Target ? (GadgetClass *)Target : this) : NULL;
@@ -112,7 +112,7 @@ void ProxyGadgetClass::Set_Sticky(bool on)
 }
 
 
-void ProxyGadgetClass::Restore_Sticky()
+void GadgetProxyClass::Restore_Sticky()
 {
 	LeftStuckOn = StickySave;
 	StickySave = NULL;
@@ -120,7 +120,7 @@ void ProxyGadgetClass::Restore_Sticky()
 
 
 RObjProxyGadgetClass::RObjProxyGadgetClass(RenderObjClass *robj, const LayerClass &layer, unsigned int mask) :
-	ProxyGadgetClass(robj, layer, mask),
+	GadgetProxyClass(robj, layer, mask),
 	TargetModel(NULL)
 {
 }
@@ -143,7 +143,7 @@ RenderObjClass *RObjProxyGadgetClass::Unknown_24(Vector3 *position, float *frame
 		return(model);
 	}
 	if (indicator) {
-		return(ProxyGadgetClass::Unknown_24(position, frame, indicator));
+		return(GadgetProxyClass::Unknown_24(position, frame, indicator));
 	}
 	return(NULL);
 }
@@ -151,7 +151,7 @@ RenderObjClass *RObjProxyGadgetClass::Unknown_24(Vector3 *position, float *frame
 
 void RObjProxyGadgetClass::Set_Target(RenderObjGadgetClass *target)
 {
-	ProxyGadgetClass::Set_Target(target);
+	GadgetProxyClass::Set_Target(target);
 	if (TargetModel) {
 		TargetModel->Remove();
 		TargetModel->Release_Ref();
@@ -177,7 +177,7 @@ void RObjProxyGadgetClass::Set_Target(RenderObjGadgetClass *target)
 **	Original location: e:\build\beta\G\app\Client\gd_proxy.cpp (the client's own string: the assert '!StickySave'
 **	l.107 of 0x66B420)
 **
-**	The proxy buttons (gd_proxy.h): 0x66B240-0x66B740, tables 0xAFA6E8 (ProxyGadgetClass) and 0xAFA7BC
+**	The proxy buttons (gd_proxy.h): 0x66B240-0x66B740, tables 0xAFA6E8 (GadgetProxyClass) and 0xAFA7BC
 **	(RObjProxyGadgetClass). The class's inline slots sit between its functions: 0x66B290 (slot +0xA8) after the
 **	first constructor, 0x66B510 (slot +0x0C) after the second. The shortcut bar's proxy button (table 0xAFAC78,
 **	constructor 0x66C9C0, gd_scut_proxy.cpp after gd_robj.cpp) derives from RObjProxyGadgetClass.

@@ -6,8 +6,8 @@
 // @0x4B5F00
 void Add_Nothing(KVEncoderBaseClass *encoder, int mask, const char *name)	// NAME 1: the prefix pushed and popped
 {
-	encoder->Push_Prefix(name);
-	encoder->Pop_Prefix();
+	encoder->Push_Prefix_String(name);
+	encoder->Prefix_Pop();
 }
 
 // @0x4B5F30

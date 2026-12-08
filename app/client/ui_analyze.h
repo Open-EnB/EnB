@@ -9,7 +9,7 @@
 #include "..\..\wwlib\ref_ptr.h"
 
 class StarbaseViewClass;		// sbaseview.cpp's starbase view (+0xD0)
-class ButtonGadgetClass;	// gd_uimesh.h's (+0xE0)
+class UIMeshBttnClass;	// gd_uimesh.h's (+0xE0)
 
 
 #ifndef ENB_UI_STATE_ENUM	// UI_CLOSED / UI_OPEN: also ui_manu.h / ui_analyze.h (sbaseview.cpp includes both)
@@ -23,11 +23,11 @@ enum
 
 // ui_analyze.cpp's analysis window (0x11C bytes, tables 0xAEF120 / 0xAEF114 / 0xAEF108; constructor 0x5435D0, made by
 // sbaseview.cpp's 0x69F8F0 case 6; laid out from the constructor; as far as this file's rebuilt functions use it)
-class UIAnalyzeClass : public MeshInterfaceClass	// NAME 3 agree qwen+sonnet: (2 d24) / class-from-file (D24) for app\client\ui_analyze.cpp
+class AnalyzeDismantleInterface : public MeshInterfaceClass  // NAME 5 thunk confirmed; was UIAnalyzeClass
 {
 public:
-	UIAnalyzeClass(StarbaseViewClass *view, LayerClass &layer);	// 0x5435D0 (0x11C bytes: sbaseview.cpp's 0x69F8F0 case 6)  // NAME 3 agree qwen+sonnet [view 1 neutral, layer 1 neutral]: as ui_manu.cpp's  // NAME 5 thunk probable (sigpass 2026-12-05): LayerClass & (not const): passes it to MeshInterfaceClass
-	virtual ~UIAnalyzeClass();							// 0x5437C0 (G_ASSERT 'State == UI_CLOSED', l.116; deleting 0x543790)
+	AnalyzeDismantleInterface(StarbaseViewClass *view, LayerClass &layer);	// 0x5435D0 (0x11C bytes: sbaseview.cpp's 0x69F8F0 case 6)  // NAME 3 agree qwen+sonnet [view 1 neutral, layer 1 neutral]: as ui_manu.cpp's  // NAME 5 thunk probable (sigpass 2026-12-05): LayerClass & (not const): passes it to MeshInterfaceClass
+	virtual ~AnalyzeDismantleInterface();  // NAME 2 builder: 0x5437C0 (G_ASSERT 'State == UI_CLOSED', l.116; deleting 0x543790)
 	virtual void One_Time();							// 0x5439F0 (the buttons, the three sub-windows, the icons)  // NAME 5 thunk confirmed; was Unknown_54: 6 of 8 hierarchy slots land, chance 4.6e-9 (FS 2026-12-04); hash-identical to Use_Time: the code (the base calls the set-up slot +0x10, MFDInterface's is a set-up body) chooses
 	virtual void Activate();							// 0x544090  // NAME 2 d24: override of the NAME 5 virtual
 	virtual void Deactivate();							// 0x544270	// NAME 5 thunk confirmed; was Unknown_5C: override of the slot the rows name (0x40182F, 0x403D5A, 0x40508D)
@@ -49,12 +49,12 @@ public:
 
 	LayerClass Unknown0AC;								// +0x0AC (the constructor's layer)
 	StarbaseViewClass *Unknown0D0;							// +0x0D0 (the constructor's view: sbaseview.cpp's starbase view)
-	RefCountPtr<UIInvRobjStripClass> Unknown0D4;			// +0x0D4 'TSM02A.E%02d'
-	RefCountPtr<UIInvRobjStripClass> ResultStrip;			// +0x0D8 'TSM02A.RESULT'	// NAME 3 agree qwen+sonnet; was Unknown0D8
-	RefCountPtr<UIInvRobjStripClass> OverStrip;			// +0x0DC 'TSM02A.OVER'	// NAME 3 agree qwen+sonnet; was Unknown0DC
-	ButtonGadgetClass *Buttons[7];					// +0x0E0 (+0xE8..+0xF0: the category columns)	// NAME 3 agree qwen+sonnet; was Unknown0E0
+	RefCountPtr<RObjInventoryInterface> Unknown0D4;  // NAME 1 neutral: +0x0D4 'TSM02A.E%02d'
+	RefCountPtr<RObjInventoryInterface> ResultStrip;			// +0x0D8 'TSM02A.RESULT'	// NAME 3 agree qwen+sonnet; was Unknown0D8
+	RefCountPtr<RObjInventoryInterface> OverStrip;			// +0x0DC 'TSM02A.OVER'	// NAME 3 agree qwen+sonnet; was Unknown0DC
+	UIMeshBttnClass *Buttons[7];					// +0x0E0 (+0xE8..+0xF0: the category columns)	// NAME 3 agree qwen+sonnet; was Unknown0E0
 	RefCountPtr<RenderObjClass> CategoryIcons[3];			// +0x0FC the category columns' icons	// NAME 3 agree qwen+sonnet; was Unknown0FC
-	int State;											// +0x108 (UI_CLOSED when shut)  // NAME 3 agree qwen+sonnet: the destructor's G_ASSERT 'State == UI_CLOSED'
+	int State;											// +0x108 (UI_CLOSED when shut)  // NAME 5 assert: ui_analyze.cpp l.116
 	AuxDataClass *TargetAuxData;						// +0x10C: the item's aux data	// NAME 2 builder: as ui_manu.h's TargetAuxData, the same root of the same screen pair (C12); was Unknown10C
 	bool IsAnalyzing;									// +0x110	// NAME 3 agree qwen+sonnet; was Unknown110
 	float Unknown114;									// +0x114 (0x546090: 2.0f)

@@ -14,9 +14,9 @@ class CameraControllerClass	// NAME 3 agree qwen+sonnet: neutral (D10)
 public:
 	CameraControllerClass(SpaceClientClass *client) : Client(client), Flags(0) {}
 	virtual ~CameraControllerClass() {}
-	virtual void Start() = 0;						// +0x04 (the state's start: the manager's constructor calls it after +0x10(0))  // NAME 5: thunk order confirmed, binary.md 5.11
+	virtual void Start() = 0;						// +0x04 (the state's start: the manager's constructor calls it after +0x10(0))  // NAME 5 thunk confirmed
 	virtual void Unknown_08(Vector3 *pos, Quaternion *rot, int *mode, int *target) = 0;	// +0x08 (the manager 0x799E40 passes its position, orientation, the mode (1 eases, 2 sets; 2 by default) and an object ID for 0x7998B0 (-1 none))  // NAME 1 [pos, rot, mode, target]: what 0x799E40 does with them
-	virtual void Stop() = 0;						// +0x0C  // NAME 5: thunk order confirmed, binary.md 5.11
+	virtual void Stop() = 0;						// +0x0C  // NAME 5 thunk confirmed
 	virtual void Set_Flag(int bit) { Flags |= 1 << bit; }	// +0x10 0x7923E0  // NAME 3 agree qwen+sonnet: what it does
 	virtual bool Unknown_14() { return(false); }		// +0x14 0x792410 (0x79B690 asks the current state's)
 	virtual void Clear_Flag(int bit) { Flags &= ~(1 << bit); }	// +0x18 0x792430  // NAME 3 agree qwen+sonnet: what it does

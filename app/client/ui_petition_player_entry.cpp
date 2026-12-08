@@ -284,7 +284,7 @@ void UIPetitionPlayerNameClass::One_Time()
 		Add_Back_Gadget(1, Vector3(0.0f, 0.0f, 0.0f));
 		RefCountPtr<RenderObjClass> entry = Create_Get(InterfaceMesh->Get_Sub_Object_By_Name("Entry_Field01"));
 		NameEditor = new FontSysEditGadget(this, 0xFA, "PLAYER_NAME_hsi03a", entry.Peek(), TextGadgetFlags | Unknown_B08CB0, 0);
-		NameEditor->Set_Text("Enter name or click Import Name", 0);
+		NameEditor->Set_String("Enter name or click Import Name", 0);
 		NameEditor->Set_Has_Text(false);
 		NameEditor->Set_Unknown58(0.9f);
 
@@ -296,7 +296,7 @@ void UIPetitionPlayerNameClass::One_Time()
 void UIPetitionPlayerNameClass::Update_Render()
 {
 	FAIL_IF(!NameEditor) return;
-	if (NameEditor->Active) NameEditor->Set_Text(Unknown_4BE9D0(NameEditor->Get_Text()).c_str(), 0);
+	if (NameEditor->Active) NameEditor->Set_String(Unknown_4BE9D0(NameEditor->Get_String()).c_str(), 0);
 	NameEditor->Update();
 }
 
@@ -324,9 +324,9 @@ bool UIPetitionPlayerNameClass::Process_Input(int key)
 					const char *name = t ? t->Get() : "Unknown";	// NAME 3 agree qwen+sonnet: neutral (D10)
 					bool append = NameEditor->Has_Text();	// NAME 3 agree qwen+sonnet: neutral (D10)
 					if (append) {
-						NameEditor->Set_Text("; ", true);
+						NameEditor->Set_String("; ", true);
 					}
-					NameEditor->Set_Text(name, append);
+					NameEditor->Set_String(name, append);
 					NameEditor->Set_Has_Text(true);
 					return(true);
 				}
@@ -342,7 +342,7 @@ bool UIPetitionPlayerNameClass::Process_Input(int key)
 bool UIPetitionPlayerNameClass::Get_Names(std::string &names)
 {
 	if (!NameEditor->TextChanged) return(false);
-	names = NameEditor->Get_Text();
+	names = NameEditor->Get_String();
 	if (!PetitionEntryInterface::Has_Printable(names.c_str(), 2)) {
 		names.erase();
 	}

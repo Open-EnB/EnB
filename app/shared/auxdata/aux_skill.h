@@ -31,13 +31,13 @@ DeltaSkill::DeltaSkill(const char *name) :	// NAME 5 [name 2]: the class's (its 
 	MaxSkillLevels("MaxSkillLevels"),
 	Affiliations("Affiliations", "")
 {
-	Add(&Level);
-	Add(&RecycleTime);
-	Add(&LastActivation);
-	Add(&Availability);
-	Add(&QuestOnlyLevels);
-	Add(&MaxSkillLevels);
-	Add(&Affiliations);
+	Add_Child(&Level);
+	Add_Child(&RecycleTime);
+	Add_Child(&LastActivation);
+	Add_Child(&Availability);
+	Add_Child(&QuestOnlyLevels);
+	Add_Child(&MaxSkillLevels);
+	Add_Child(&Affiliations);
 }
 
 // Player.RPGInfo.SkillAbilities.N (0x7538B0)
@@ -52,13 +52,13 @@ DeltaSkillAbility::DeltaSkillAbility(const char *name) :	// NAME 5 [name 2]: the
 	Validity("Validity"),
 	CanBeUsedWhileIncapacitated("CanBeUsedWhileIncapacitated")
 {
-	Add(&HasAbility);
-	Add(&Usage);
-	Add(&Targets);
-	Add(&Range);
-	Add(&Radius);
-	Add(&Validity);
-	Add(&CanBeUsedWhileIncapacitated);
+	Add_Child(&HasAbility);
+	Add_Child(&Usage);
+	Add_Child(&Targets);
+	Add_Child(&Range);
+	Add_Child(&Radius);
+	Add_Child(&Validity);
+	Add_Child(&CanBeUsedWhileIncapacitated);
 }
 
 // Player.RPGInfo (0x752E60)
@@ -82,22 +82,22 @@ DeltaRPGContainer::DeltaRPGContainer(const char *name) :	// NAME 2 net7 [name 2]
 	SkillPowerupEnd("SkillPowerupEnd", 0),
 	SkillPowerupAbilityNumber("SkillPowerupAbilityNumber")
 {
-	Add(&Race);
-	Add(&Profession);
-	Add(&Skills);
-	Add(&SkillAbilities);
-	Add(&SkillPoints);
-	Add(&TotalSkillPoints);
-	Add(&CombatExp);
-	Add(&CombatLevel);
-	Add(&TradeExp);
-	Add(&TradeLevel);
-	Add(&ExploreExp);
-	Add(&ExploreLevel);
-	Add(&HullUpgradeLevel);
-	Add(&SkillPowerupStart);
-	Add(&SkillPowerupEnd);
-	Add(&SkillPowerupAbilityNumber);
+	Add_Child(&Race);
+	Add_Child(&Profession);
+	Add_Child(&Skills);
+	Add_Child(&SkillAbilities);
+	Add_Child(&SkillPoints);
+	Add_Child(&TotalSkillPoints);
+	Add_Child(&CombatExp);
+	Add_Child(&CombatLevel);
+	Add_Child(&TradeExp);
+	Add_Child(&TradeLevel);
+	Add_Child(&ExploreExp);
+	Add_Child(&ExploreLevel);
+	Add_Child(&HullUpgradeLevel);
+	Add_Child(&SkillPowerupStart);
+	Add_Child(&SkillPowerupEnd);
+	Add_Child(&SkillPowerupAbilityNumber);
 }
 
 #endif //__AUX_SKILL_H  // PLACEMENT: provisional (D137): D307, no path string pins it

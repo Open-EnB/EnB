@@ -143,7 +143,7 @@ bool ShortcutGadgetsInterface::Restore(const std::list<ShortcutDataStruct> &list
 {
 	bool restored = false;
 	for (std::list<ShortcutDataStruct>::const_iterator it = list.begin(); it != list.end(); ++it) {
-		RenderObjGadgetClass *gadget = Unknown_14((*it).Key.c_str());
+		RenderObjGadgetClass *gadget = Create_Gadget_From_Key((*it).Key.c_str());  // NAME 2 builder
 		if (gadget) {
 			bool added = ShortcutUI->Unknown_610D00(gadget, (*it).Bar, (*it).Group, (*it).Button);
 			if (added) {

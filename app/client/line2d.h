@@ -4,7 +4,7 @@
 **	Original location: e:\build\beta\G\app\Client\line2d.h (the inline setters' __FILE__ 0xB92B80).
 **
 **	Line2DClass: a screen-space line from one point to another (0..1 coordinates, y down), a quad of
-**	Unknown6E1AB0Class turned to the line's angle, its width in pixels (0 keeps the width it has).
+**	Rectangle2DClass turned to the line's angle, its width in pixels (0 keeps the width it has).
 **	0xF4 bytes, vtable 0xAFF350 (0xAFF338 / 0xAFF334 for the other bases). Line2DClass's code is
 **	line2d.cpp's (0x6DF890-0x6DFD80); ui_mount.cpp and intrlist.cpp make them.
 */
@@ -19,7 +19,7 @@
 #include "unknown_6e1ab0.h"
 #include "..\shared\g_assert.h"
 
-class Line2DClass : public Unknown6E1AB0Class  // NAME 2 [Line2DClass]: the header's name, Westwood's Class suffix (as Rectangle3DClass)
+class Line2DClass : public Rectangle2DClass  // NAME 2 [Line2DClass]: the header's name, Westwood's Class suffix (as Rectangle3DClass)
 {
 public:
 	Line2DClass(const Vector4 &color, const Vector2 &from, const Vector2 &to, float width);	// 0x6DF890  // NAME 1 [color, from, to, width]: what it does with them

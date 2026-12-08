@@ -32,7 +32,7 @@ RefCountPtr<ClientLegoRootClass> Unknown_731FA0(ClientObjectClass *object)
 
 
 ClientLegoRootClass::ClientLegoRootClass(ClientObjectClass &client_object) :
-	ClientLegoImplClass(LegoIdentifierClass(), 1),
+	ClientLegoImplClass(LegoBoneNameClass(), 1),
 	Object(&client_object),
 	AuxData(NULL)
 {
@@ -56,12 +56,12 @@ ClientLegoRootClass::~ClientLegoRootClass(void)
 	AuxData = NULL;
 }
 
-void ClientLegoRootClass::Unknown_1C(void)
+void ClientLegoRootClass::Process(void)
 {
 	if (AuxData && AuxData->Is_Changed()) {
-		On_Aux_Data_Changed();
+		Process_Aux_Data();
 	}
-	ClientLegoImplClass::Unknown_1C();
+	ClientLegoImplClass::Process();
 }
 
 // 0x732690 (co.cpp's destructor): every lego off the root
@@ -74,7 +74,7 @@ void ClientLegoRootClass::Unknown_732690()
 void ClientLegoRootClass::On_Radius_Changed(void)
 {
 	Object->Set_Radius(Get_Radius());
-}void ClientLegoRootClass::On_Aux_Data_Changed(void)
+}void ClientLegoRootClass::Process_Aux_Data(void)
 {
 	FAIL_IF(!AuxData) return;
 	FAIL_IF(!AuxData->Is_Valid()) return;
@@ -107,7 +107,7 @@ void ClientLegoRootClass::Update_Attachment(unsigned int aux_data_index)
 	bool create = false;
 	bool data_changed = false;
 	DeltaAttachmentClass *attachment = (DeltaAttachmentClass *)AuxData->Attachments.Items[aux_data_index];	// NAME 2 builder
-	LegoIdentifierClass &id = AttachmentIDs[aux_data_index];
+	LegoBoneNameClass &id = AttachmentIDs[aux_data_index];  // NAME 1 neutral
 	RefCountPtr<LegoClass> lego;
 
 
@@ -129,11 +129,11 @@ void ClientLegoRootClass::Update_Attachment(unsigned int aux_data_index)
 
 
 	if (attachment->BoneName.Is_Changed()) {
-		LegoIdentifierClass old_id(id);
+		LegoBoneNameClass old_id(id);  // NAME 2 builder
 		if (!old_id.Is_Empty()) {
 			Remove(old_id);
 		}
-		LegoIdentifierClass new_id(std::string(attachment->BoneName.Get()));
+		LegoBoneNameClass new_id(std::string(attachment->BoneName.Get()));  // NAME 2 builder
 		id = new_id;
 		create = true;
 	} else if (attachment->Type.Is_Changed()) {
@@ -151,7 +151,7 @@ void ClientLegoRootClass::Update_Attachment(unsigned int aux_data_index)
 				Remove(id);
 				return;
 			}
-			lego->Init(model.AssetId, model.Model);
+			lego->Set_Render_Object(model.AssetId, model.Model);
 		} else {
 			create = true;
 		}

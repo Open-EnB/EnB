@@ -51,17 +51,17 @@ inline DeltaShipInvClass::DeltaShipInvClass(const char *name) :	// NAME 2 net7 [
 	Hull("Hull", 1),
 	PlayerTrade("PlayerTrade", 6)
 {
-	Add(&CargoSpace);
-	Add(&EquipMountModel);
-	Add(&Mounts);
-	Add(&MountBoneNames);
-	Add(&FutureWeapons);
-	Add(&FutureDevices);
-	Add(&Cargo);
-	Add(&Equipped);
-	Add(&Ammo);
-	Add(&Hull);
-	Add(&PlayerTrade);
+	Add_Child(&CargoSpace);
+	Add_Child(&EquipMountModel);
+	Add_Child(&Mounts);
+	Add_Child(&MountBoneNames);
+	Add_Child(&FutureWeapons);
+	Add_Child(&FutureDevices);
+	Add_Child(&Cargo);
+	Add_Child(&Equipped);
+	Add_Child(&Ammo);
+	Add_Child(&Hull);
+	Add_Child(&PlayerTrade);
 }
 
 #endif //__AUX_SHIPINV_H  // PLACEMENT: provisional (D137): D307, no path string pins it

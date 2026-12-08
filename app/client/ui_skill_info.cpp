@@ -23,11 +23,11 @@
 class UISkillInfoAbilityClass	// NAME 1: neutral (D10)
 {
 public:
-	UISkillInfoAbilityClass(const RefCountPtr<RenderObjClass> &robj, const RefCountPtr<RenderObjClass> &circle, const RefCountPtr<RenderObjClass> &icon, ManagedFontClass *font_group, int ability) :	// NAME 1 [robj, circle, icon, ability]: neutral; NAME 2 builder [font_group]: the FAIL_IF's
+	UISkillInfoAbilityClass(const RefCountPtr<RenderObjClass> &robj, const RefCountPtr<RenderObjClass> &circle, const RefCountPtr<RenderObjClass> &icon, FontGroup *font_group, int ability) :	// NAME 1 [robj, circle, icon, ability, UISkillInfoAbilityClass 2]: neutral; NAME 2 builder [font_group]: the FAIL_IF's
 		Robj(robj),
 		Circle(circle),
 		Icon(icon),
-		FontGroup(font_group),
+		FontGroupObject(font_group),
 		Ability(ability)
 	{
 	}
@@ -35,7 +35,7 @@ public:
 	RefCountPtr<RenderObjClass> Robj;			// +0x00 ('tsi01a_right': the name, the font group's id)  // NAME 3 agree qwen+sonnet: neutral (D10)
 	RefCountPtr<RenderObjClass> Circle;		// +0x04 ('tsi01a_circle', onto Robj's 'SKILL' bone)  // NAME 3 agree qwen+sonnet: neutral (D10)
 	RefCountPtr<RenderObjClass> Icon;			// +0x08 (Circle's 'ICON')  // NAME 3 agree qwen+sonnet: neutral (D10)
-	ManagedFontClass *FontGroup;				// +0x0C  // NAME 3 agree qwen+sonnet: the FAIL_IF's 'font_group'
+	FontGroup *FontGroupObject;				// +0x0C  // NAME 3 agree qwen+sonnet: the FAIL_IF's 'font_group'
 	int Ability;								// +0x10 (the ability's index)  // NAME 3 agree qwen+sonnet: neutral (D10)
 };
 
@@ -81,7 +81,7 @@ bool SkillInfoInterface::Unknown_94()
 	FAIL_IF(!SkillRender) return false;
 	FAIL_IF(!SkillData) return false;
 	int skill = SkillRender->Get_Slot();
-	unsigned int level = SkillData->Skills.Get_Level(skill);
+	unsigned int level = SkillData->Skills.Level(skill);  // NAME 2 builder
 	const SkillAbilitiesStruct &abilities = SkillAbilityNamesDatabase::Get_Skill_Abilities(skill);
 	int row = 0;
 	RefCountPtr<Unknown51C800Class> label;			// NAME 1 [label, robj, skill_sub, circle, icon, texture, color, id]: neutral
@@ -97,7 +97,7 @@ bool SkillInfoInterface::Unknown_94()
 		if (ability->Unknown18 <= level) {
 			robj = Create_NEW(WW3DAssetManager::Get_Instance()->Create_Render_Obj("tsi01a_right"));
 			Unknown_496AE0(robj.Peek(), false);
-			ManagedFontClass *font_group = TheFontManager->Add(robj);
+			FontGroup *font_group = TheFontManager->Add(robj);  // NAME 2 builder
 
 
 
@@ -115,7 +115,7 @@ bool SkillInfoInterface::Unknown_94()
 			label = Create_NEW(new Unknown51C800Class((FontSys *)robj.Peek(), 6));
 			Add_Element(label, row++);
 			skill_sub = Create_Get(robj->Get_Sub_Object_By_Name("SKILL"));
-			ButtonGadgetClass *button = new ButtonGadgetClass(skill_sub.Peek(), GadgetClass::LEFTPRESS | GadgetClass::LEFTRELEASE, 3);	// NAME 2 builder
+			UIMeshBttnClass *button = new UIMeshBttnClass(skill_sub.Peek(), GadgetClass::LEFTPRESS | GadgetClass::LEFTRELEASE, 3);	// NAME 2 builder
 			GadgetClass::Set_Tooltip(button, "UI_SKILL_INFO", "ABILITY", ability->Description.c_str());
 			Add_Gadget(button, id++, -1);
 			circle = Create_NEW(WW3DAssetManager::Get_Instance()->Create_Render_Obj("tsi01a_circle"));
@@ -157,7 +157,7 @@ void SkillInfoInterface::Activate()
 	DynamicWindowClass *window = MainWindow.Peek();
 	FAIL_IF(!window) return;
 	FAIL_IF(!SkillRender) return;
-	Vector2 size = window->Get_Size();
+	Vector2 size = window->Get_Current_Size();  // NAME 2 builder
 
 	RenderObjClass *mesh = SkillRender->Mesh;	// NAME 3 agree qwen+sonnet: SlotDataRenderClass's
 	RefCountPtr<RenderObjClass> scut_robj = Create_Peek(mesh);
@@ -190,7 +190,7 @@ void SkillInfoInterface::Activate()
 		int level = bttn_sub->Get_Sort_Level();	// NAME 1 [level]: neutral
 		Unknown_496730(ability->Circle.Peek(), level - 1, false);
 		Unknown_496730(ability->Icon.Peek(), level - 2, false);
-		ability->FontGroup->Unknown_6D01C0(level - 1, NULL);
+		ability->FontGroupObject->Set_Sort_Level(level - 1, NULL);
 	}
 }
 
@@ -209,7 +209,7 @@ bool SkillInfoInterface::Process_Input(int key)
 	FAIL_IF(!SkillRender) return false;
 	unsigned int index = key - 1;	// NAME 3 agree qwen+sonnet: neutral
 	if (index < UnknownBC.size()) {
-		SkillRender->Unknown_6A72E0(UnknownBC[index]->Ability, true);
+		SkillRender->Set_Ability_Index(UnknownBC[index]->Ability, true);
 		Deactivate();
 		return true;
 	}

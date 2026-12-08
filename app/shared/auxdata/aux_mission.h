@@ -26,8 +26,8 @@ inline DeltaMissionStage::DeltaMissionStage(const char *name) :	// NAME 5 thunk 
 	Text("Text", ""),
 	IsTimed("IsTimed")
 {
-	Add(&Text);
-	Add(&IsTimed);
+	Add_Child(&Text);
+	Add_Child(&IsTimed);
 }
 
 // Player.Missions.N (0x753DF0)
@@ -54,25 +54,25 @@ DeltaMission::DeltaMission(const char *name) :	// NAME 5 [name 2]: the class's (
 	StageExpirationTime("StageExpirationTime", 0),
 	HasGivenNewMissionMessage("HasGivenNewMissionMessage")
 {
-	Add(&ID);
-	Add(&Name);
-	Add(&Summary);
-	Add(&Reward);
-	Add(&FailureConsequence);
-	Add(&IssuingFaction);
-	Add(&IsTimed);
-	Add(&ExpirationTime);
-	Add(&StartTime);
-	Add(&IsForfeitable);
-	Add(&IsComplete);
-	Add(&IsFailed);
-	Add(&IsExpired);
-	Add(&IsFullyVisible);
-	Add(&StageCount);
-	Add(&Stage);
-	Add(&Stages);
-	Add(&StageExpirationTime);
-	Add(&HasGivenNewMissionMessage);
+	Add_Child(&ID);
+	Add_Child(&Name);
+	Add_Child(&Summary);
+	Add_Child(&Reward);
+	Add_Child(&FailureConsequence);
+	Add_Child(&IssuingFaction);
+	Add_Child(&IsTimed);
+	Add_Child(&ExpirationTime);
+	Add_Child(&StartTime);
+	Add_Child(&IsForfeitable);
+	Add_Child(&IsComplete);
+	Add_Child(&IsFailed);
+	Add_Child(&IsExpired);
+	Add_Child(&IsFullyVisible);
+	Add_Child(&StageCount);
+	Add_Child(&Stage);
+	Add_Child(&Stages);
+	Add_Child(&StageExpirationTime);
+	Add_Child(&HasGivenNewMissionMessage);
 }
 
 #endif //__AUX_MISSION_H  // PLACEMENT: provisional (D137): D307, no path string pins it

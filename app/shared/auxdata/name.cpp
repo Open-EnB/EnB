@@ -54,10 +54,10 @@ bool AuxDataName::operator==(const AuxDataName &that) const
 	if (Count != that.Count) {
 		return false;
 	}
-	return Match_Parts(that);
+	return Match(that);
 }
 
-bool AuxDataName::Is_Parent_Of(const AuxDataName &that) const
+bool AuxDataName::Contains(const AuxDataName &that) const  // NAME 5 thunk probable [that 2]
 {
 	if (Count == -1) {
 		Split();
@@ -68,7 +68,7 @@ bool AuxDataName::Is_Parent_Of(const AuxDataName &that) const
 	if (Count >= that.Count) {
 		return false;
 	}
-	return Match_Parts(that);
+	return Match(that);
 }
 
 bool AuxDataName::Is_Parent_Or_Same(const AuxDataName &that) const
@@ -82,10 +82,10 @@ bool AuxDataName::Is_Parent_Or_Same(const AuxDataName &that) const
 	if (Count > that.Count) {
 		return false;
 	}
-	return Match_Parts(that);
+	return Match(that);
 }
 
-bool AuxDataName::Match_Parts(const AuxDataName &that) const
+bool AuxDataName::Match(const AuxDataName &that) const  // NAME 5 thunk probable [that 2]
 {
 	const PermString &wildcard = Wildcard();
 	for (int i = 0; i < Count; i++) {
@@ -183,7 +183,7 @@ AuxDataName &AuxDataName::Append(const AuxDataName &rhs)
 	return *this;
 }
 
-PermString AuxDataName::Get_First() const
+PermString AuxDataName::First() const
 {
 	if (Count == -1) {
 		Split();
@@ -191,7 +191,7 @@ PermString AuxDataName::Get_First() const
 	return Parts[0];
 }
 
-PermString AuxDataName::Get_Rest() const
+PermString AuxDataName::Rest() const
 {
 	char buffer[256];
 	strcpy(buffer, Name.Get_String());
@@ -208,10 +208,10 @@ PermString AuxDataName::Get_Rest() const
 **
 **	client.exe 0x4AD380-0x4ADB9B: AuxDataName (D24), a dotted field name split into PermString parts.
 **	Rebuilt: the constructors 0x4AD380 and 0x4AD3F0, operator= 0x4AD460 and 0x4AD4B0, operator==
-**	0x4AD500, Is_Parent_Of 0x4AD610 (fewer parts, all matching), Is_Parent_Or_Same 0x4AD6F0,
-**	Match_Parts 0x4AD7D0 (the first Count parts; '*' matches any part; the three before inline it,
+**	0x4AD500, Contains 0x4AD610 (fewer parts, all matching), Is_Parent_Or_Same 0x4AD6F0,
+**	Match 0x4AD7D0 (the first Count parts; '*' matches any part; the three before inline it,
 **	although it is defined after them), Split 0x4AD890 (asserts on the client's lines 138, 140, 153,
-**	158), Append 0x4AD9F0 (line 177), Get_First 0x4ADB80, Get_Rest 0x4ADBB0. Wildcard's static is constructed on first
+**	158), Append 0x4AD9F0 (line 177), First 0x4ADB80, Rest 0x4ADBB0. Wildcard's static is constructed on first
 **	use (guard 0xBE3B28, the PermString at 0xBE3B24, its atexit 0x4AD870).
 **	Append adds rhs.Count to Count inside the copy loop, as the client does (the bytes have the
 **	update in the loop): with more than one part the later parts land past the copied ones.

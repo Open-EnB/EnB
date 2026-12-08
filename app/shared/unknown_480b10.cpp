@@ -19,7 +19,7 @@ SplineLightClass::SplineLightClass(LightType type, INIClass &ini, const char *na
 
 	sprintf(section, "%s\\AMBIENT", name);
 	if (ini.Is_Present(section)) {
-		AmbientSpline = new SplineFloatArrayClass;
+		AmbientSpline = new LerpClass;
 		AmbientSpline->Load(ini, section, "");
 	} else {
 		Ambient.Set(0.0f, 0.0f, 0.0f);
@@ -28,7 +28,7 @@ SplineLightClass::SplineLightClass(LightType type, INIClass &ini, const char *na
 
 	sprintf(section, "%s\\DIFFUSE", name);
 	if (ini.Is_Present(section)) {
-		DiffuseSpline = new SplineFloatArrayClass;
+		DiffuseSpline = new LerpClass;
 		DiffuseSpline->Load(ini, section, "");
 	} else {
 		DiffuseSpline = NULL;
@@ -37,7 +37,7 @@ SplineLightClass::SplineLightClass(LightType type, INIClass &ini, const char *na
 
 	sprintf(section, "%s\\SPECULAR", name);
 	if (ini.Is_Present(section)) {
-		SpecularSpline = new SplineFloatArrayClass;
+		SpecularSpline = new LerpClass;
 		SpecularSpline->Load(ini, section, "");
 	} else {
 		SpecularSpline = NULL;
@@ -46,7 +46,7 @@ SplineLightClass::SplineLightClass(LightType type, INIClass &ini, const char *na
 
 	sprintf(section, "%s\\INTENSITY", name);
 	if (ini.Is_Present(section)) {
-		IntensitySpline = new SplineFloatArrayClass;
+		IntensitySpline = new LerpClass;
 		IntensitySpline->Load(ini, section, "");
 	} else {
 		IntensitySpline = NULL;
@@ -138,7 +138,7 @@ void SplineLightClass::Update_Light(float t, LightClass *light)
 **
 **	and what it emits of its headers: LightClass's adjustor thunks 0x4814A0 / 0x4814B0 and inline
 **	virtuals 0x4814C0 Class_ID, 0x4814E0 Render, 0x481500 Is_Vertex_Processor; spline.inl's 0x481520
-**	SplineFloatArrayClass::Evaluate, 0x481610 SplineColorArrayClass::Evaluate, 0x4818C0 Find_Index,
+**	LerpClass::Evaluate, 0x481610 SplineColorArrayClass::Evaluate, 0x4818C0 Find_Index,
 **	0x481960 Get_Value; spline.h's 0x4815E0 / 0x481810 scalar deleting dtors, 0x481840
 **	~SplineColorArrayClass.
 **

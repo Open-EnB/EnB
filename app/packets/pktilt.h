@@ -24,7 +24,7 @@ class TiltPacketClass : public VirtualPacketClass  // NAME 3 agree qwen+sonnet: 
 public:
 	TiltPacketClass(int game_id, float intensity);	// 0x8AAAB0	// NAME 3 agree qwen+sonnet
 	TiltPacketClass(PacketClass *raw);	// 0x8AAB50
-	virtual PacketClass *Encode();	// +0x04 0x8AABF0  // NAME 5: thunk order confirmed, binary.md 5.11
+	virtual PacketClass *Encode();	// +0x04 0x8AABF0  // NAME 5 thunk confirmed
 	virtual bool Process_Packet(void *client);	// +0x08 0x867BF0 (clientstub.cpp l.35)
 	virtual int Get_Data_Size();	// +0x0C 0x8AACC0
 	virtual int Get_Debug_String(char *buffer, int len);	// +0x10 0x8AACE0  // NAME 5 thunk confirmed [buffer 2, len 2]; was Print

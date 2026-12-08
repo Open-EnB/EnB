@@ -19,7 +19,7 @@
 class CameraClass;
 class RenderObjClass;
 
-class ProjectionSceneClass : public SimpleSceneClass  // NAME 5: thunk order A, binary.md 5.11
+class ProjectionSceneClass : public SimpleSceneClass  // NAME 5 thunk confirmed
 {
 public:
 	ProjectionSceneClass(void);														// 0x494EE0
@@ -29,7 +29,7 @@ public:
 	virtual void	Add_Render_Object(RenderObjClass * obj);				// +0x0C 0x495070
 	virtual void	Remove_Render_Object(RenderObjClass * obj);			// +0x10 0x495160
 	virtual void	Remove_All_Render_Objects(void);							// +0x60 0x495230
-	virtual void	Apply_Projectors(CameraClass * camera);				// +0x68 0x495990  // NAME 2: what it calls
+	virtual void	Apply_Projectors(CameraClass & camera);				// +0x68 0x495990  // NAME 5 thunk confirmed [camera 2] ; was Apply_Projectors(CameraClass *)
 
 	void				Create_Projector_Manager(void);							// 0x495280 (-NOPROJECTORS: none)  // NAME 2: what it does
 	void				Delete_Projector_Manager(void);							// 0x4953E0 (no caller)  // NAME 2: what it does

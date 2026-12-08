@@ -17,7 +17,7 @@ static const char *ModelNames[] = { "tsi05f", "tsi05d", "tsi05e" };	// 0xB7D938 
 ChatWindowSplitInterface::ChatWindowSplitInterface(SpaceClientClass *client, ChatHistoryManager *history, ChatGadgetClass *edit, int kind) :  // NAME 2 builder
 	ChatWindowInterface(client, history, edit),
 	Kind(kind),
-	UnknownEC(NULL),
+	AnimCombo(NULL),
 	IsHorizontal(kind == 2),
 	OptionPrefix(NULL)
 {
@@ -81,7 +81,7 @@ ChatWindowSplitInterface::~ChatWindowSplitInterface()
 {
 	std::string name; name = OptionPrefix;
 	name += "Size";
-	IntOptionStruct *option = OptionManagerClass::Get_Instance()->Find_Int(name.c_str());	// NAME 2 builder
+	OptionIntClass *option = OptionManagerClass::Get_Instance()->Find_Int(name.c_str());	// NAME 2 builder
 	if (option) {
 		option->Set_Value(SizeHandle.Unknown08);
 	} else {
@@ -96,14 +96,14 @@ ChatWindowSplitInterface::~ChatWindowSplitInterface()
 	} else {
 		G_ASSERT(false);
 	}
-	if (UnknownEC) {
-		UnknownEC->Remove_Anim_Combo_Data(SizeHandle.AnimData);
+	if (AnimCombo) {
+		AnimCombo->Remove_Anim_Combo_Data(SizeHandle.AnimData);
 
-		UnknownEC->Remove_Anim_Combo_Data(SplitHandle.AnimData);
+		AnimCombo->Remove_Anim_Combo_Data(SplitHandle.AnimData);
 
 	}
-	delete UnknownEC;
-	UnknownEC = NULL;
+	delete AnimCombo;
+	AnimCombo = NULL;
 
 }
 
@@ -117,7 +117,7 @@ void ChatWindowSplitInterface::One_Time()
 	if (!Load_Interface_Mesh(ModelNames[Kind], NULL)) return;
 	ChatWindowInterface::One_Time();
 
-	UnknownEC = new HAnimComboClass;
+	AnimCombo = new HAnimComboClass;
 	SplitHandle.AnimData = new HAnimComboDataClass(true);
 	SizeHandle.AnimData = new HAnimComboDataClass(true);
 
@@ -328,7 +328,7 @@ void ChatWindowSplitInterface::Unknown_A8()
 // 0x5732A0
 void ChatWindowSplitInterface::Unknown_5732A0(unsigned int size, unsigned int split)
 {
-	FAIL_IF(!UnknownEC) return;
+	FAIL_IF(!AnimCombo) return;
 	if (size >= SizeHandle.Unknown10) size = SizeHandle.Unknown10;
 	if (IsHorizontal) {
 		if (split >= size) split = size;
@@ -340,14 +340,14 @@ void ChatWindowSplitInterface::Unknown_5732A0(unsigned int size, unsigned int sp
 	if (SizeHandle.Unknown08 != size || SplitHandle.Unknown08 != split) {
 		SizeHandle.Unknown08 = size;
 		SplitHandle.Unknown08 = split;
-		UnknownEC->Reset();
+		AnimCombo->Reset();
 		SizeHandle.AnimData->Set_Frame((float)SizeHandle.Unknown08);
-		UnknownEC->Append_Anim_Combo_Data(SizeHandle.AnimData);
+		AnimCombo->Append_Anim_Combo_Data(SizeHandle.AnimData);
 		if (Kind) {
 			SplitHandle.AnimData->Set_Frame((float)SplitHandle.Unknown08);
-			UnknownEC->Append_Anim_Combo_Data(SplitHandle.AnimData);
+			AnimCombo->Append_Anim_Combo_Data(SplitHandle.AnimData);
 		}
-		InterfaceMesh->Set_Animation(UnknownEC);
+		InterfaceMesh->Set_Animation(AnimCombo);
 		InterfaceMesh->Update_Sub_Object_Transforms();
 		Unknown_A4();
 	}

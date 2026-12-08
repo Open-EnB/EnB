@@ -62,7 +62,7 @@ StarmapDataClass::~StarmapDataClass()
 void StarmapDataClass::Set_Icon(const char *icon_name)
 {
 	RadarIconDataClass::Set_Icon(icon_name);
-	RefCountPtr<RenderObjClass> robj = Get_Render_Obj();
+	RefCountPtr<RenderObjClass> robj = Get_RObj();  // NAME 2 builder
 	if (robj) {
 		robj->Set_Sort_Level(3);
 	}
@@ -78,7 +78,7 @@ bool StarmapDataClass::Remove_From_Scene()
 }
 
 // @0x7BE940
-RefCountPtr<RenderObjClass> StarmapDataClass::Get_Render_Obj()
+RefCountPtr<RenderObjClass> StarmapDataClass::Get_RObj()
 {
 	return(Mesh);
 }
@@ -168,7 +168,7 @@ bool StarmapDataClass::Update(RadarSystemDataCacheClass *cache, const Vector3 &p
 }
 
 // @0x7BEAD0
-void StarmapDataClass::Update_Transform(const Vector3 &pos, const Vector2 &position, float angle, float size, bool rotate_icon)
+void StarmapDataClass::Set_Icon_Position(const Vector3 &pos, const Vector2 &position, float angle, float size, bool rotate_icon)  // NAME 5 thunk probable [pos 2, position 2, angle 2, size 2, rotate_icon 2]
 {
 	Matrix3D tm(pos);
 	if (rotate_icon) {
@@ -187,7 +187,7 @@ void StarmapDataClass::Update_Transform(const Vector3 &pos, const Vector2 &posit
 				return;
 			}
 			if (Mesh->Peek_Scene() == NULL) {
-				Mesh->Add(Get_Scene());
+				Mesh->Add(Peek_Scene());
 			}
 			if (size != LastSize) {
 				float half = size * Radius;
@@ -216,12 +216,12 @@ void StarmapDataClass::Update_Transform(const Vector3 &pos, const Vector2 &posit
 }
 
 // @0x7BEF20
-Vector3 StarmapDataClass::Get_Position()
+Vector3 StarmapDataClass::Get_Icon_Position()
 {
 	return(Get_Icon_RObj()->Get_Position());
 }
 
-class StarmapRenderObject : public DynamicMeshClass  // NAME 5: thunk order A, binary.md 5.11
+class StarmapRenderObject : public DynamicMeshClass  // NAME 5 thunk confirmed
 {
 public:
 	StarmapRenderObject(int max_polys, int max_verts) : DynamicMeshClass(max_polys, max_verts) {}

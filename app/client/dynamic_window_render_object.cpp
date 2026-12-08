@@ -65,11 +65,11 @@ void DynamicWindowRenderObjectClass::Invalidate()
 	Dirty = true;
 	Update_Bounds(RenderObject);
 	if (Parent != NULL) {
-		Parent->Child_Changed(*this);
+		Parent->On_Child_Modified(*this);
 	}
 }
 
-bool DynamicWindowRenderObjectClass::Is_Dirty()
+bool DynamicWindowRenderObjectClass::Is_Modified()
 {
 	return Dirty;
 }
@@ -94,7 +94,7 @@ void DynamicWindowRenderObjectClass::Layout(const Vector2 &position, const Vecto
 	Dirty = false;
 }
 
-Vector2 DynamicWindowRenderObjectClass::Get_Size()
+Vector2 DynamicWindowRenderObjectClass::Get_Current_Size()
 {
 	return Size;
 }
@@ -124,7 +124,7 @@ Vector2 DynamicWindowRenderObjectClass::Get_Size()
 
 
 
-void DynamicWindowRenderObjectClass::Get_Bounds(AABoxClass &box)
+void DynamicWindowRenderObjectClass::Get_Bounding_Box(AABoxClass &box)  // NAME 5 thunk probable [box 2]
 {
 	FAIL_IF(!RenderObject) return;
 	Vector3 position = RenderObject->Get_Position();
@@ -161,17 +161,17 @@ DynamicWindowContainerClass *DynamicWindowRenderObjectClass::Get_Container()
 	return NULL;
 }
 
-void DynamicWindowRenderObjectClass::Add_To_Scene(SceneClass *scene)
+void DynamicWindowRenderObjectClass::Add_Scene(SceneClass *scene)  // NAME 5 thunk probable [scene 2]
 {
 	if (RenderObject && scene != RenderObject->Peek_Scene()) {
-		Remove_From_Scene();
+		Remove_Scene();
 		if (RenderObject && scene != NULL) {
 			RenderObject->Add(scene);
 		}
 	}
 }
 
-void DynamicWindowRenderObjectClass::Remove_From_Scene()
+void DynamicWindowRenderObjectClass::Remove_Scene()
 {
 	if (RenderObject && RenderObject->Peek_Scene() != NULL) {
 		RenderObject->Remove();
@@ -186,7 +186,7 @@ SceneClass *DynamicWindowRenderObjectClass::Peek_Scene() const
 	return RenderObject->Peek_Scene();
 }
 
-void DynamicWindowRenderObjectClass::Set_Level(int level)
+void DynamicWindowRenderObjectClass::Set_Sort_Level(int level)  // NAME 5 thunk probable [level 2]
 {
 	Level = level;
 	if (RenderObject) {
@@ -194,7 +194,7 @@ void DynamicWindowRenderObjectClass::Set_Level(int level)
 	}
 }
 
-int DynamicWindowRenderObjectClass::Get_Level()
+int DynamicWindowRenderObjectClass::Get_Sort_Level()
 {
 	return Level;
 }
@@ -220,13 +220,13 @@ void DynamicWindowRenderObjectClass::Set_Position(const Vector2 &position)
 void DynamicWindowRenderObjectClass::Set_Render_Object(const RefCountPtr<RenderObjClass> &robj)
 {
 	SceneClass *scene = Peek_Scene();
-	Remove_From_Scene();
+	Remove_Scene();
 	RefCountPtr<RenderObjClass> &ro = RenderObject;
 	ro = robj;
 	if (scene != NULL) {
-		Add_To_Scene(scene);
+		Add_Scene(scene);
 	}
-	Set_Level(Level);
+	Set_Sort_Level(Level);
 	Update_Bounds(ro);
 	Invalidate();
 }

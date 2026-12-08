@@ -80,7 +80,7 @@ UISymbolChatOptionStruct::UISymbolChatOptionStruct() :
 UISymbolChatOptionStruct::~UISymbolChatOptionStruct()
 {
 	if (Window) {
-		Window->Remove_All(false);
+		Window->Remove_All_Objects(false);
 		Window = NULL;
 	}
 	if (Text) {
@@ -106,7 +106,7 @@ SymbolChatInterface::SymbolChatInterface(SpaceClientClass *client) :  // NAME 5 
 {
 	Unknown_BE67BC->Load("fc_symbolchat.ini");
 	Window = Create_NEW(new DynamicWindowClass("SYMBOL_CHAT_WINDOW", 3));
-	Window->Set_Level(8);
+	Window->Set_Sort_Level(8);
 	for (int i = 0; i < 3; i++) {
 		Sections[i] = Create_NEW(new DynamicWindowClass("SYMBOL_CHAT_SECTION", 1));
 		Window->Add_Object(Sections[i].Peek(), i);
@@ -122,7 +122,7 @@ SymbolChatInterface::~SymbolChatInterface()
 	if (Active) {
 		InterfaceMemberClass::Deactivate();
 		Unknown84 = 0;
-		Window->Remove_From_Scene();
+		Window->Remove_Scene();
 	}
 	Unknown_64AF80();
 	if (Gadget) {
@@ -132,12 +132,12 @@ SymbolChatInterface::~SymbolChatInterface()
 	}
 	for (int i = 0; i < 3; i++) {
 		if (Sections[i]) {
-			Sections[i]->Remove_All(false);
+			Sections[i]->Remove_All_Objects(false);
 			Sections[i] = NULL;
 		}
 	}
 	if (Window) {
-		Window->Remove_All(false);
+		Window->Remove_All_Objects(false);
 		Window = NULL;
 	}
 	Unknown_BE67BC->Unload("fc_symbolchat.ini");
@@ -195,7 +195,7 @@ void SymbolChatInterface::Unknown_64AF80()
 	Options.clear();
 	for (int i = 0; i < 3; i++) {
 		if (Sections[i]) {
-			Sections[i]->Remove_All(false);
+			Sections[i]->Remove_All_Objects(false);
 		}
 	}
 }
@@ -212,7 +212,7 @@ void SymbolChatInterface::Activate()
 		x = x * 640.0f - 320.0f;
 		y = 240.0f - y * 480.0f;
 		Window->Set_Center(Vector2(x, y));
-		Window->Add_To_Scene((SceneClass *)View->Unknown_50());
+		Window->Add_Scene((SceneClass *)View->Unknown_50());
 		InterfaceMemberClass::Activate();
 		SoundLibrary::Play_2D_Sound("fontclick.wav", 2);
 	}
@@ -224,7 +224,7 @@ void SymbolChatInterface::Deactivate()
 	if (Active) {
 		InterfaceMemberClass::Deactivate();
 		Unknown84 = 0;
-		Window->Remove_From_Scene();
+		Window->Remove_Scene();
 	}
 }
 

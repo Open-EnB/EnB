@@ -15,7 +15,7 @@
 
 #include <string>
 
-class ExprLexerToken  // NAME 5: thunk order A, binary.md 5.11; NAME 2 builder [ExprLexerToken]: 0x14 bytes, a type and its text
+class ExprLexerToken  // NAME 5 thunk confirmed: 0x14 bytes, a type and its text
 {
 public:
 	// The math lexer's and parser's token types: the values are the client's (stored and tested in its code), the enum and its grouping ours.
@@ -45,13 +45,13 @@ public:
 };
 
 // The lexer's interface: 4 bytes, vtable 0xAEBB00 (destructor 0x4C4AE0, six pure slots).
-class ExprLexer  // NAME 5: thunk order A, binary.md 5.11; NAME 3 [ExprLexer]
+class ExprLexer  // NAME 5 thunk confirmed [ExprLexer 3]
 {
 public:
 	virtual ~ExprLexer() {}
 	virtual ExprLexerToken Get_Token() const = 0;	// +4  // NAME 3 [Get_Token]
 	virtual bool Has_Token() const = 0;					// +8  // NAME 2 builder [Has_Token]: the current token is valid
-	virtual bool Is_Error() = 0;					// +0xC	// NAME 5 thunk probable; was Has_Error: override of the slot the rows name (0x412553); no valid token, text left
+	virtual bool Is_Error() const = 0;					// +0xC	// NAME 5 thunk probable; was Has_Error: override of the slot the rows name (0x412553); no valid token, text left
 	virtual void Next() = 0;						// +0x10  // NAME 3 [Next]
 	virtual void Set_Source(const char *source) = 0;	// +0x14  // NAME 3 agree qwen+sonnet: 'source' from the assert
 	virtual void Reset() = 0;						// +0x18  // NAME 2 builder [Reset]: back to the source's start

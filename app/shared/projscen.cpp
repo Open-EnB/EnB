@@ -349,14 +349,14 @@ void ProjectionSceneClass::Delete_Dynamic_Culling_System(void)
 }
 
 // @0x495990
-void ProjectionSceneClass::Apply_Projectors(CameraClass * camera)
+void ProjectionSceneClass::Apply_Projectors(CameraClass & camera)  // NAME 5 thunk confirmed [camera 2]
 {
 	if (ProjectionManager == NULL) return;
 	ProjectorReceiverListClass dynamic_receivers;
 	dynamic_receivers.Is_Empty();	// device (D302): dead-read, holds 0x495990 0x494E10 0x494E50 (the client calls this list's constructor out of line)
 	if (DynamicCullingSystem != NULL) {
 		DynamicCullingSystem->Reset_Collection();
-		DynamicCullingSystem->Collect_Objects(camera->Get_Frustum());
+		DynamicCullingSystem->Collect_Objects(camera.Get_Frustum());
 		for (ProjectorReceiverCullClass * obj = DynamicCullingSystem->Get_First_Collected_Object();
 			obj != NULL;
 			obj = DynamicCullingSystem->Get_Next_Collected_Object(obj)) {
@@ -369,7 +369,7 @@ void ProjectionSceneClass::Apply_Projectors(CameraClass * camera)
 	ProjectorReceiverListClass static_receivers;
 	if (StaticCullingSystem != NULL) {
 		StaticCullingSystem->Reset_Collection();
-		StaticCullingSystem->Collect_Objects(camera->Get_Frustum());
+		StaticCullingSystem->Collect_Objects(camera.Get_Frustum());
 		for (ProjectorReceiverCullClass * obj = StaticCullingSystem->Get_First_Collected_Object();
 			obj != NULL;
 			obj = StaticCullingSystem->Get_Next_Collected_Object(obj)) {
@@ -379,7 +379,7 @@ void ProjectionSceneClass::Apply_Projectors(CameraClass * camera)
 			}
 		}
 	}
-	ProjectionManager->Apply_Projectors(*camera, dynamic_receivers, static_receivers, StaticCullingSystem, DynamicCullingSystem);
+	ProjectionManager->Apply_Projectors(camera, dynamic_receivers, static_receivers, StaticCullingSystem, DynamicCullingSystem);
 }
 
 /*

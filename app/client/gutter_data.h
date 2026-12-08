@@ -32,7 +32,7 @@ public:
 	virtual ~GutterDataClass();						// +0x04 0x7B50A0 (0x7B57D0)
 
 	virtual bool Remove_From_Scene();				// +0x10 0x7B5A60  // NAME 2: what it does
-	virtual RefCountPtr<RenderObjClass> Get_Render_Obj();	// +0x14 0x7B5AD0: the object's model  // NAME 2: what it returns
+	virtual RefCountPtr<RenderObjClass> Get_RObj();	// +0x14 0x7B5AD0: the object's model  // NAME 5 thunk confirmed; was Get_Render_Obj
 	virtual bool Add_To_Scene(const RefCountPtr<SimpleSceneClass> &scene);	// +0x18 0x7B58F0 (a new slot: the base's +0x0C takes a SceneClass)  // NAME 2: what it does
 
 	void Set_Sort_Group(int unused, int group);		// 0x7B5B50 (0x7BB8E7)  // NAME 1 [Set_Sort_Group, unused, group]: what it does; the first is never read
@@ -40,7 +40,7 @@ public:
 	void Hide();									// 0x7B5FF0 (no caller)  // NAME 2: what it does
 	bool Set_Click_Indicator(bool turn_on, UIViewClass *view);	// 0x7B6040 (the click indicator packet)  // NAME 2 [turn_on, view]: the packet's, the FAIL_IF's
 	void Update_Indicator(const Vector3 &pos, float size);	// 0x7B6170 (gutter_radar.cpp's 0x7B7040)  // NAME 2 [Update_Indicator, pos, size]: what 0x7B7040 passes
-	void Set_Icon_Scale(float scale);					// 0x7B61F0 (no caller; inlined in 0x7B5BF0)	// NAME 5 thunk probable; was Set_Scale
+	protected: void Set_Icon_Scale(float scale); public:					// 0x7B61F0 (no caller; inlined in 0x7B5BF0)	// NAME 5 thunk probable [scale 2] ; was Set_Scale
 
 	RefCountPtr<FontSys> NameLabel;					// +0x1C ('RADAR_NAME'; target_reticle.cpp 0x7C5690: the label it places its text under)  // NAME 2: what it holds
 	RefCountPtr<FontSys> GuildLabel;				// +0x20 (target_reticle.cpp 0x7C5690: used instead of +0x1C when its +0x300 is set)  // NAME 2: what it holds
@@ -48,7 +48,7 @@ public:
 	UserClickIndicatorClass *ClickIndicator;				// +0x28  // NAME 3 agree qwen+sonnet; was Indicator: what it holds
 
 private:
-	void Update_Name_Label(ClientObjectClass *co);	// 0x7B50D0  // NAME 2: what it does
+	void Update_Name(ClientObjectClass *co);	// 0x7B50D0  // NAME 5 thunk probable [co 1] ; was Update_Name_Label
 	void Update_Guild_Label(ClientObjectClass *co);	// 0x7B54E0  // NAME 2: what it does
 	void Update_Labels();							// 0x7B63C0  // NAME 3 agree qwen+sonnet: what it does
 };

@@ -16,7 +16,7 @@
 #ifndef __BITSET_H  // NAME 2 d24 [bitset.h]: header name assumed from the client's bitset.cpp
 #define __BITSET_H
 
-class BitSet  // NAME 5: thunk order A, binary.md 5.11
+class BitSet  // NAME 5 thunk confirmed
 {
 public:
 	BitSet(unsigned int size);										// 0x4A47B0, all bits clear
@@ -25,16 +25,16 @@ public:
 
 	void Swap(BitSet &other);										// 0x4A4980  // NAME 2: describes what it does
 	BitSet &operator=(const BitSet &other);				// 0x4A49C0
-	bool operator==(const BitSet &other);				// 0x4A4A30  // NAME 5: thunk order probable, binary.md 5.11
+	bool operator==(const BitSet &other);				// 0x4A4A30  // NAME 5 thunk probable [other 2]
 
 	bool Is_Set(unsigned int pos) const;								// 0x4A4AA0  // NAME 2: describes what it does
 	bool operator[](unsigned int pos) const { return Is_Set(pos); }	// encode.cpp's assert on line 660 (b[1])
 	void Set(unsigned int pos);											// 0x4A4B10  // NAME 2: describes what it does
-	void Set_All() const;															// 0x4A4B80  // NAME 5: thunk order confirmed, binary.md 5.11
+	void Set_All() const;															// 0x4A4B80  // NAME 5 thunk confirmed
 	void Clear(unsigned int pos);											// 0x4A4BB0  // NAME 3 agree qwen+sonnet: describes what it does
 	void Clear_All();															// 0x4A4C00  // NAME 2: describes what it does
-	bool Is_Any_Set() const;												// 0x4A4C30  // NAME 3 agree qwen+sonnet: describes what it does
-	bool Is_None_Set() const;												// 0x4A4C60 (no caller in the client)  // NAME 3 agree qwen+sonnet: Is_Any_Set's inverse
+	bool Any() const;												// 0x4A4C30  // NAME 5 thunk probable; was Is_Any_Set
+	bool Is_None_Set() const;												// 0x4A4C60 (no caller in the client)  // NAME 3 agree qwen+sonnet: Any's inverse
 	char *Buffer;																// +0x0 (assert name)
 	unsigned int NumBytes;													// +0x4: the name is a guess (no assert names it)  // NAME 3 agree qwen+sonnet: after the asserts' NumBits
 	unsigned int NumBits;													// +0x8 (assert name)

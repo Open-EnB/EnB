@@ -26,7 +26,7 @@ void GalaxyMapClass::Write(LinearBuffer *buffer)
 }
 
 // 0x8365C0
-void GalaxyMapClass::Read(LinearBuffer *buffer)
+void GalaxyMapClass::Read_Data(LinearBuffer *buffer)  // NAME 5 thunk probable [buffer 1]
 {
 	buffer->Read(&MaxDataObjects, 4);
 	if ((int)AllData.size() < MaxDataObjects) {
@@ -295,7 +295,7 @@ void GalaxyMapSystemClass::Write(LinearBuffer *buffer)
 {
 	buffer->Write(&GalaxyMapID, 4);
 	buffer->Write(&HashID, 4);
-	buffer->Write_String(Name.c_str());
+	buffer->Write_Str(Name.c_str());
 	buffer->Write(&Color, 12);
 	buffer->Write(&Position, 12);
 	buffer->Write(&Scale, 4);
@@ -349,7 +349,7 @@ void GalaxyMapSectorClass::Write(LinearBuffer *buffer)
 	buffer->Write(&GalaxyMapID, 4);
 	buffer->Write(&HashID, 4);
 	buffer->Write(&SystemID, 4);
-	buffer->Write_String(Name.c_str());
+	buffer->Write_Str(Name.c_str());
 	buffer->Write(&Type, 4);
 	buffer->Write(&Position, 12);
 }
@@ -438,7 +438,7 @@ void GalaxyMapStarbaseClass::Write(LinearBuffer *buffer)
 {
 	buffer->Write(&GalaxyMapID, 4);
 	buffer->Write(&HashID, 4);
-	buffer->Write_String(Name.c_str());
+	buffer->Write_Str(Name.c_str());
 	buffer->Write(&Unknown10, 4);
 	buffer->Write(&Unknown24, 4);
 }

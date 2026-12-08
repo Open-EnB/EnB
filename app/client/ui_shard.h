@@ -18,7 +18,7 @@ class CharacterViewClass;
 // (int)SortedGalaxies.size()'; layout fa_fe02a.ini on the model FE02A), 0xEC bytes, tables 0xAF76A0 / 0xAF7694 /
 // 0xAF7688. The character view's mode 5 (LoginTaskClass step 5): after the ship, or for a character not yet
 // registered; its Accept names the character and sends the creation (LoginTaskClass slot +0x48).
-class ShardInterface : public InterfaceMemberClass  // NAME 5: thunk order A, binary.md 5.11
+class ShardInterface : public InterfaceMemberClass  // NAME 5 thunk confirmed
 {
 public:
 	ShardInterface(UIViewClass *view, LayerClass &layer);	// 0x615A50 (charview.cpp's 0x679160, mode 5)  // NAME 5 thunk confirmed [view 2 builder, layer 2 builder]: as LoginInterface's; ctor takes (UIViewClass *, LayerClass &), 3 of 12 slots, chance 3.1e-8
@@ -28,11 +28,11 @@ public:
 
 	void Unknown_616A10();							// 0x616A10 (the frame: the narrator, the task's answer)
 	void Unknown_616DA0();							// 0x616DA0 (the six rows: galaxy names and populations)
-	void Update_Arrows();							// 0x617190 (the up / down arrows on or off)	// NAME 5 thunk probable; was Unknown_617190
-	void Scroll_Up();							// 0x617270 (one row up; inlined in slot +0x68)	// NAME 5 thunk probable; was Unknown_617270
+	private: void Update_Arrows(); public:							// 0x617190 (the up / down arrows on or off)	// NAME 5 thunk probable; was Unknown_617190
+	private: void Scroll_Up(); public:							// 0x617270 (one row up; inlined in slot +0x68)	// NAME 5 thunk probable; was Unknown_617270
 	void Scroll_Down();							// 0x6172A0 (one row down; inlined in slot +0x68)	// NAME 3 agree qwen+sonnet; was Unknown_6172A0
-	void Enable_Buttons();							// 0x617310 (the buttons on; Accept dimmed without a name and a galaxy)	// NAME 5 thunk probable; was Unknown_617310
-	void Disable_Buttons();							// 0x617540 (the buttons off, their texts dimmed)	// NAME 5 thunk probable; was Unknown_617540
+	private: void Enable_Buttons(); public:							// 0x617310 (the buttons on; Accept dimmed without a name and a galaxy)	// NAME 5 thunk probable; was Unknown_617310
+	private: void Disable_Buttons(); public:							// 0x617540 (the buttons off, their texts dimmed)	// NAME 5 thunk probable; was Unknown_617540
 	void Unknown_617660(bool named);				// 0x617660 (the name button's texture: green once named)  // NAME 3 agree qwen+sonnet [named]: what it selects
 	void Unknown_6176F0();							// 0x6176F0 (SortedGalaxies from the task's list, by +0x54)
 	void Unknown_6179D0(int row);					// 0x6179D0 (a row picked; inlined in slot +0x68)  // NAME 3 agree qwen+sonnet [row]: neutral
@@ -42,7 +42,7 @@ public:
 	CharacterViewClass *CharacterView;				// +0x84 (the view's slot +0x28)  // NAME 3 agree qwen+sonnet: as ui_class.h's
 	LoginTaskClass *LoginTask;						// +0x88 (the view's +0x14's slot +0x08)  // NAME 3 agree qwen+sonnet: as ui_class.h's
 	int FirstRow;									// +0x8C (the first row shown)	// NAME 3 agree qwen+sonnet; was Unknown8C
-	int ShardSelection;								// +0x90 (-1: none)  // NAME 2 builder: the FAIL_IF's
+	int ShardSelection;								// +0x90 (-1: none)  // NAME 5 assert: ui_shard.cpp l.707
 	int ExitMode;									// +0x94 (how it leaves: 9 next, 10 back)	// NAME 3 agree qwen+sonnet; was Unknown94
 	FontSysEditGadget *NameGadget;					// +0x98 ('Name_fe02a')  // NAME 3 agree qwen+sonnet: as ui_login.cpp's
 	bool NameSet;									// +0x9C (a name is set)	// NAME 3 agree qwen+sonnet; was Unknown9C

@@ -9,8 +9,8 @@
 class StarbaseViewClass;
 
 // What 0x634140 news for the starbase interface's +0xB8 (0x44 bytes, constructor 0x6B6050, table 0xAFE174): a
-// full-screen RectangleGadgetClass that keeps the view
-class UIStarbaseGadget6B6050Class : public RectangleGadgetClass	// NAME 1: neutral (D10)
+// full-screen Gadget2DClass that keeps the view
+class UIStarbaseGadget6B6050Class : public Gadget2DClass	// NAME 1: neutral (D10)
 {
 public:
 	UIStarbaseGadget6B6050Class(int x, int y, int width, int height, StarbaseViewClass *view);	// 0x6B6050 (0, 0, 640, 480, the view)  // NAME 1 [x, y, width, height, view]: what 0x634140 passes

@@ -49,7 +49,7 @@ ClientObjectDataClass::~ClientObjectDataClass()
 
 
 
-ClientClass *ClientObjectDataClass::Peek_Client()
+ClientClass *ClientObjectDataClass::Peek_Client() const
 {
 	FAIL_IF(!ClientObject) {
 		return(0);

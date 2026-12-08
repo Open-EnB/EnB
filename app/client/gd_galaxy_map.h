@@ -33,7 +33,7 @@ public:
 	void Unknown_6693A0();								// 0x6693A0 (FAIL_IF '!GalaxyMap' l.178: the first button's drag, 0x53FD10)  // NAME 1 neutral
 	void Unknown_669460();								// 0x669460 (FAIL_IF '!GalaxyMap' l.198: the second button's drag, the zoom by its vertical move)  // NAME 1 neutral
 
-	GalaxyMapPIPClass *GalaxyMap;						// +0x4C (G_ASSERT 'GalaxyMap')  // NAME 2 builder: the asserts'
+	GalaxyMapPIPClass *GalaxyMap;						// +0x4C (G_ASSERT 'GalaxyMap')  // NAME 5 assert: gd_galaxy_map.cpp l.61
 };
 
 #endif

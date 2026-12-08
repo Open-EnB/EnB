@@ -10,7 +10,7 @@
 
 class SpaceClientClass;
 class RenderObjClass;
-class ButtonGadgetClass;		// gd_uimesh.h's buttons
+class UIMeshBttnClass;		// gd_uimesh.h's buttons
 class ComboboxInterface;			// ui_combobox.h's combo box (the filter)
 
 // The vault window (0xFC bytes, tables 0xAF92F0 (53 slots) / 0xAF92E4 / 0xAF92D8; pdaint.cpp's set-up 0x693230 makes it:
@@ -30,8 +30,8 @@ public:
 	virtual void Change_View(UIViewClass *view, bool arg);	// +0x7C 0x657A60 (the base's and the combo's onto a new view)  // NAME 5 thunk confirmed [view 1, arg 1]; was Unknown_7C: 8 of 9 hierarchy slots land, chance 3.6e-15 (FS 2026-12-04)
 	void Change_Sort(bool reverse);					// 0x657DA0 (the next sort, or the order reversed: 'Inv_Sort_%d_Name', the INVENTORY_SORT packet)  // NAME 3 agree qwen+sonnet [reverse 3 agree]; was Unknown_657DA0: what it toggles
 
-	RefCountPtr<RenderObjClass> InterfaceMesh;			// +0xD0 ('VAULT00'; FAIL_IF '!InterfaceMesh')  // NAME 2 builder: the FAIL_IF's
-	ButtonGadgetClass *Buttons3[NUM_BUTTONS];			// +0xD4 ('EXIT', 'BUTTON01' sort, 'BUTTON01' reverse)  // NAME 1: neutral (the base has Buttons)
+	RefCountPtr<RenderObjClass> InterfaceMesh;			// +0xD0 ('VAULT00'; FAIL_IF '!InterfaceMesh')  // NAME 5 assert: ui_vault.cpp l.115
+	UIMeshBttnClass *Buttons3[NUM_BUTTONS];			// +0xD4 ('EXIT', 'BUTTON01' sort, 'BUTTON01' reverse)  // NAME 1: neutral (the base has Buttons)
 	RefCountPtr<ComboboxInterface> Filter;				// +0xE0 ('filter', 'Combo01'; the items 0xB8C2F8)  // NAME 2: its sub-object's name
 	int SortIndex;										// +0xE4 (0..2: 'Inv_Sort_%d_Name'; the option 'Inv_Sort_Vault')  // NAME 2: what it holds
 	bool SortReverse;									// +0xE8 (the option 'Inv_Sort_Vault_Reverse')  // NAME 3 agree qwen+sonnet: the option's

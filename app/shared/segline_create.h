@@ -21,7 +21,7 @@ public:
 	void Load_From_INI(INIClass *ini, const char *section, float scale, const Vector3 &hsv_shift);	// 0x4983A0  // NAME 3 agree qwen+sonnet [hsv_shift 1 neutral]; was Unknown_4983A0: EA's Recolor argument
 
 	bool operator!() const { return(!Line); }
-	RefCountPtr<SegmentedLineClass> Line;									// +0x00  // NAME 2 builder [Line]: the FAIL_IF '!Line'
+	RefCountPtr<SegmentedLineClass> Line;									// +0x00  // NAME 5 assert: segline_create.cpp l.72
 };
 
 #endif

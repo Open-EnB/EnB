@@ -113,7 +113,7 @@ void DynamicWindowAnimationDataClass::Load(INIClass &ini, const char *section)
 	G_ASSERT(AnimMax.J >= 0);
 }
 
-DynamicWindowBackgroundClass::DynamicWindowBackgroundClass(const std::string &name, unsigned int flags) :
+BackgroundDynamicWindow::BackgroundDynamicWindow(const std::string &name, unsigned int flags) :
 	DynamicWindowRenderObjectClass(flags),
 	AnimCombo(NULL),
 	AnimX(NULL),
@@ -150,7 +150,7 @@ DynamicWindowBackgroundClass::DynamicWindowBackgroundClass(const std::string &na
 	}
 }
 
-DynamicWindowBackgroundClass::~DynamicWindowBackgroundClass()
+BackgroundDynamicWindow::~BackgroundDynamicWindow()  // NAME 2 builder
 {
 	if (AnimCombo != NULL) {
 		AnimCombo->Remove_Anim_Combo_Data(AnimX);
@@ -164,10 +164,10 @@ DynamicWindowBackgroundClass::~DynamicWindowBackgroundClass()
 	AnimCombo = NULL;
 }
 
-void DynamicWindowBackgroundClass::Set_Contents(const RefCountPtr<DynamicWindowElement> &contents)
+void BackgroundDynamicWindow::Set_Contents(const RefCountPtr<DynamicWindowElement> &contents)
 {
 	if (Contents) {
-		Contents->Remove_From_Scene();
+		Contents->Remove_Scene();
 		Contents->Clear_Parent();
 	}
 
@@ -176,13 +176,13 @@ void DynamicWindowBackgroundClass::Set_Contents(const RefCountPtr<DynamicWindowE
 	if (Contents) {
 		SceneClass *scene = Peek_Scene();
 		if (scene != NULL) {
-			Contents->Add_To_Scene(scene);
+			Contents->Add_Scene(scene);
 		}
-		int level = Get_Level();
+		int level = Get_Sort_Level();  // NAME 2 builder
 		if (AnimationData) {
 			level--;
 		}
-		Contents->Set_Level(level);
+		Contents->Set_Sort_Level(level);
 		Contents->Set_Parent(this);
 	}
 	Invalidate();
@@ -202,7 +202,7 @@ void DynamicWindowBackgroundClass::Set_Contents(const RefCountPtr<DynamicWindowE
 
 
 
-void DynamicWindowBackgroundClass::Set_Min_Size(const Vector2 &min_size)
+void BackgroundDynamicWindow::Set_Min_Size(const Vector2 &min_size)  // NAME 2 builder [min_size 2]
 {
 	DynamicWindowRenderObjectClass::Set_Min_Size(min_size);
 	if (Contents) {
@@ -217,7 +217,7 @@ void DynamicWindowBackgroundClass::Set_Min_Size(const Vector2 &min_size)
 	}
 }
 
-Vector2 DynamicWindowBackgroundClass::Get_Min_Size() const
+Vector2 BackgroundDynamicWindow::Get_Min_Size() const  // NAME 2 builder
 {
 	if (!Contents && !AnimationData) {
 		return Vector2(0.0f, 0.0f);
@@ -234,7 +234,7 @@ Vector2 DynamicWindowBackgroundClass::Get_Min_Size() const
 	return result;
 }
 
-void DynamicWindowBackgroundClass::Layout(const Vector2 &position, const Vector2 &size)
+void BackgroundDynamicWindow::Layout(const Vector2 &position, const Vector2 &size)  // NAME 2 builder [position 2, size 2]
 {
 	DynamicWindowRenderObjectClass::Layout(position, size);
 	if (Contents) {
@@ -249,40 +249,40 @@ void DynamicWindowBackgroundClass::Layout(const Vector2 &position, const Vector2
 	}
 }
 
-DynamicWindowContainerClass *DynamicWindowBackgroundClass::Get_Container()
+DynamicWindowContainerClass *BackgroundDynamicWindow::Get_Container()  // NAME 2 builder
 {
 	return this;
 }
 
-void DynamicWindowBackgroundClass::Add_To_Scene(SceneClass *scene)
+void BackgroundDynamicWindow::Add_Scene(SceneClass *scene)  // NAME 2 builder [scene 2]
 {
-	DynamicWindowRenderObjectClass::Add_To_Scene(scene);
+	DynamicWindowRenderObjectClass::Add_Scene(scene);
 	if (Contents) {
-		Contents->Add_To_Scene(scene);
+		Contents->Add_Scene(scene);
 	}
 }
 
-void DynamicWindowBackgroundClass::Remove_From_Scene()
+void BackgroundDynamicWindow::Remove_Scene()  // NAME 2 builder
 {
-	DynamicWindowRenderObjectClass::Remove_From_Scene();
+	DynamicWindowRenderObjectClass::Remove_Scene();
 	if (Contents) {
-		Contents->Remove_From_Scene();
+		Contents->Remove_Scene();
 	}
 }
 
-void DynamicWindowBackgroundClass::Set_Level(int level)
+void BackgroundDynamicWindow::Set_Sort_Level(int level)  // NAME 2 builder [level 2]
 {
-	DynamicWindowRenderObjectClass::Set_Level(level);
+	DynamicWindowRenderObjectClass::Set_Sort_Level(level);
 	if (Contents) {
 		int contents_level = level;
 		if (AnimationData) {
 			contents_level = level - 1;
 		}
-		Contents->Set_Level(contents_level);
+		Contents->Set_Sort_Level(contents_level);
 	}
 }
 
-void DynamicWindowBackgroundClass::Set_Position(const Vector2 &position)
+void BackgroundDynamicWindow::Set_Position(const Vector2 &position)  // NAME 2 builder [position 2]
 {
 	DynamicWindowRenderObjectClass::Set_Position(position);
 	if (Contents) {
@@ -307,22 +307,22 @@ void DynamicWindowBackgroundClass::Set_Position(const Vector2 &position)
 
 
 
-void DynamicWindowBackgroundClass::Child_Changed(DynamicWindowElement &child)
+void BackgroundDynamicWindow::On_Child_Modified(DynamicWindowElement &child)  // NAME 5 thunk probable [child 2]; was Child_Changed
 {
 	G_ASSERT(Contents.Peek() == &child);
 	Invalidate();
 }
 
-void DynamicWindowBackgroundClass::Remove_All_Children(bool recursive)
+void BackgroundDynamicWindow::Remove_All(bool recursive)  // NAME 5 thunk probable [recursive 2]; was Remove_All_Children
 {
 	if (Contents) {
 		if (recursive) {
 			DynamicWindowContainerClass *container = Contents->Get_Container();
 			if (container != NULL) {
-				container->Remove_All_Children(true);
+				container->Remove_All(true);
 			}
 		}
-		Contents->Remove_From_Scene();
+		Contents->Remove_Scene();
 		Contents->Clear_Parent();
 		Contents = NULL;
 		Invalidate();
@@ -334,20 +334,20 @@ void DynamicWindowBackgroundClass::Remove_All_Children(bool recursive)
 
 
 
-bool DynamicWindowBackgroundClass::Remove_Child(const RefCountPtr<DynamicWindowElement> &child)
+bool BackgroundDynamicWindow::Remove(const RefCountPtr<DynamicWindowElement> &child)  // NAME 2 builder [child 2]
 {
 	FAIL_IF(!child) return false;
 	if (child.Peek() != Contents.Peek()) {
 		return false;
 	}
-	Contents->Remove_From_Scene();
+	Contents->Remove_Scene();
 	Contents->Clear_Parent();
 	Contents = NULL;
 	Invalidate();
 	return true;
 }
 
-Vector2 DynamicWindowBackgroundClass::Fit_Size(const Vector2 &position, const Vector2 &size)
+Vector2 BackgroundDynamicWindow::Fit_Size(const Vector2 &position, const Vector2 &size)  // NAME 2 builder [position 2, size 2]
 {
 	Vector2 result = position;
 	if (AnimCombo != NULL && AnimationData) {

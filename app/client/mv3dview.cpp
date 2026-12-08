@@ -37,7 +37,7 @@ static RandomClass Random(time(NULL));					// 0xBE8B34 (the initialiser 0x7EEF60
 
 // @0x7EEF90
 Movie3DViewClass::Movie3DViewClass(ClientTaskClass *task, int movie) :
-	Unknown65B810ViewClass(task, 3),
+	UIClientViewClass(task, 3),
 	Meshes(5),
 	Settings(new ScriptedMovieViewerSettingsStruct),
 	Light(new LightClass(LightClass::POINT)),
@@ -103,7 +103,7 @@ Movie3DViewClass::~Movie3DViewClass()
 		UIMeshClass *mesh = Meshes[i];
 		Meshes.Delete(i);
 		mesh->Detach(this);
-		mesh->Unknown_5B92B0();
+		mesh->Remove();
 		delete mesh;
 	}
 	delete Sounds;
@@ -169,7 +169,7 @@ int Movie3DViewClass::Render(bool on)
 }
 
 // @0x7EFA40
-void Movie3DViewClass::Unknown_18(bool arg)
+void Movie3DViewClass::On_Focus(bool arg)  // NAME 5 thunk confirmed [arg 1]
 {
 	Client->As_Space_Client();
 	if (arg) {

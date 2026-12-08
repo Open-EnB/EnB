@@ -4,7 +4,7 @@
 #include "..\shared\split_string_font.h"
 #include <stdio.h>
 #include <math.h>
-ManagedFontClass::ManagedFontClass(RenderObjClass *object)
+FontGroup::FontGroup(RenderObjClass *object)  // NAME 2 builder
 {
 	Styles.clear();
 	Name = object->Get_Name();
@@ -22,7 +22,7 @@ ManagedFontClass::ManagedFontClass(RenderObjClass *object)
 	}
 }
 
-ManagedFontClass::ManagedFontClass(const char *name, RenderObjClass *object)
+FontGroup::FontGroup(const char *name, RenderObjClass *object)  // NAME 2 builder [name 2]
 {
 	StringInfo *def = fontDatabase->Find_String(name);
 	Styles.clear();
@@ -31,7 +31,7 @@ ManagedFontClass::ManagedFontClass(const char *name, RenderObjClass *object)
 	}
 }
 
-ManagedFontClass::~ManagedFontClass()
+FontGroup::~FontGroup()  // NAME 2 builder
 {
 	for (std::hash_map<std::string, FontSys *>::iterator style = Styles.begin(); style != Styles.end(); ++style) {
 		style->second->Unknown_6D5140();
@@ -41,7 +41,7 @@ ManagedFontClass::~ManagedFontClass()
 }
 
 
-void ManagedFontClass::Create_Wrapped_Styles(StringInfo *def, RenderObjClass *object)
+void FontGroup::Create_Wrapped_Styles(StringInfo *def, RenderObjClass *object)  // NAME 3 agree qwen+sonnet [def 2]
 {
 
 	float width = 640.0f;
@@ -91,7 +91,7 @@ void ManagedFontClass::Create_Wrapped_Styles(StringInfo *def, RenderObjClass *ob
 	}
 }
 
-void ManagedFontClass::Unknown_6D01C0(int level, const char *name)
+void FontGroup::Set_Sort_Level(int level, const char *name)  // NAME 5 thunk probable [level 2, name 2]; was Unknown_6D01C0
 {
 	if (name == NULL) {
 		for (std::hash_map<std::string, FontSys *>::iterator style = Styles.begin(); style != Styles.end(); ++style) {
@@ -106,7 +106,7 @@ void ManagedFontClass::Unknown_6D01C0(int level, const char *name)
 	}
 }
 
-void ManagedFontClass::Unknown_6D0390(const char *name)
+void FontGroup::Unknown_6D0390(const char *name)  // NAME 3 agree qwen+sonnet [name 2]
 {
 	if (name == NULL) {
 		for (std::hash_map<std::string, FontSys *>::iterator style = Styles.begin(); style != Styles.end(); ++style) {
@@ -121,7 +121,7 @@ void ManagedFontClass::Unknown_6D0390(const char *name)
 	}
 }
 
-void ManagedFontClass::Unknown_6D0550(const char *name)
+void FontGroup::Unknown_6D0550(const char *name)  // NAME 3 agree qwen+sonnet [name 2]
 {
 	if (name == NULL) {
 		for (std::hash_map<std::string, FontSys *>::iterator style = Styles.begin(); style != Styles.end(); ++style) {
@@ -136,41 +136,41 @@ void ManagedFontClass::Unknown_6D0550(const char *name)
 	}
 }
 
-void ManagedFontClass::Unknown_Set_Styles(int value)
+void FontGroup::Set_State(int value)  // NAME 5 thunk probable [value 1]; was Unknown_Set_Styles
 {
 	for (std::hash_map<std::string, FontSys *>::iterator style = Styles.begin(); style != Styles.end(); ++style) {
 		style->second->Unknown250 = value;
 	}
 }
 
-void ManagedFontClass::Unknown_6D07D0(int unknown)
+void FontGroup::Unknown_6D07D0(int unknown)  // NAME 3 agree qwen+sonnet [unknown 1]
 {
 	for (std::hash_map<std::string, FontSys *>::iterator style = Styles.begin(); style != Styles.end(); ++style) {
 		style->second->Unknown_6CE7D0(unknown);
 	}
 }
 
-void ManagedFontClass::Unknown_6D0890()
+void FontGroup::Unknown_6D0890()
 {
 	for (std::hash_map<std::string, FontSys *>::iterator style = Styles.begin(); style != Styles.end(); ++style) {
 		style->second->Reset_Effects();
 	}
 }
 
-void ManagedFontClass::Unknown_All_Styles(int index, float time)
+void FontGroup::Trigger_Effects(int index, float time)  // NAME 5 thunk probable [index 2, time 2]; was Unknown_All_Styles
 {
 	for (std::hash_map<std::string, FontSys *>::iterator style = Styles.begin(); style != Styles.end(); ++style) {
 		style->second->Trigger_Effect(index, time);
 	}
 }
 
-void ManagedFontClass::Change_Style_Text(const char *name, const char *text, int unknown)
+void FontGroup::Change_Style_Text(const char *name, const char *text, int unknown)  // NAME 3 agree qwen+sonnet [name 2, text 2, unknown 1]
 {
 	Get_Style(name)->Change_Text(text, unknown);
 }
 
 // 0x6D0A70 (exact with StringInfo's implicit operator= over its TPoint2D<float> points: the written-out one spent the budget the key's std::string("") needs, F1B)
-void ManagedFontClass::Unknown_6D0A70(const char *name, const char *text)
+void FontGroup::Unknown_6D0A70(const char *name, const char *text)  // NAME 3 agree qwen+sonnet [name 2, text 2]
 {
 	StringInfo def;
 	std::hash_map<std::string, FontSys *>::iterator it = Styles.begin();
@@ -191,7 +191,7 @@ void ManagedFontClass::Unknown_6D0A70(const char *name, const char *text)
 }
 
 #pragma inline_depth(0)	// device (D302): inline-depth, holds 0x6D1010 (re-measured N4 2026-12-05, std::string(name) / a key local do not stand for it; exact so: the client calls std::string(const char *, allocator) out of line; the colour stored field by field, its copy read back through a pointer)
-void ManagedFontClass::Set_Style_Color(const char *name, Vector3 color)
+void FontGroup::Set_Style_Color(const char *name, Vector3 color)  // NAME 3 agree qwen+sonnet [name 2, color 2]
 {
 	FontSys *style = Get_Style(name);
 	style->CurrentColor.Color.X = color.X; style->CurrentColor.Color.Y = color.Y; style->CurrentColor.Color.Z = color.Z;
@@ -199,7 +199,7 @@ void ManagedFontClass::Set_Style_Color(const char *name, Vector3 color)
 }
 #pragma inline_depth()
 // 0x6D10B0 (exact with the colour typed as floats: the client copies the three dwords)
-void ManagedFontClass::Unknown_6D10B0(const char *name, Vector3 color)
+void FontGroup::Change_Color(const char *name, Vector3 color)  // NAME 5 thunk probable [name 2, color 2]; was Unknown_6D10B0
 {
 	for (std::hash_map<std::string, FontSys *>::iterator it = Styles.begin(); it != Styles.end(); ++it) {
 		FontSys *style = it->second;
@@ -342,7 +342,7 @@ void ManagedFontClass::Unknown_6D10B0(const char *name, Vector3 color)
 
 
 
-void ManagedFontClass::Add_Style(FontSys *style)
+void FontGroup::Add_Style(FontSys *style)  // NAME 3 agree qwen+sonnet [style 2]
 {
 	if (style && style->Info.StringID) {
 		std::string key = "";
@@ -365,7 +365,7 @@ void ManagedFontClass::Add_Style(FontSys *style)
 }
 
 // 0x6D1480 (D185's variant: the iterator assigned, the test an if / else; kept on 3 lines: G_ASSERT's __LINE__ in 0x6D2700)
-FontSys *ManagedFontClass::Unknown_6D1480(std::string name)
+FontSys *FontGroup::Unknown_6D1480(std::string name)  // NAME 3 agree qwen+sonnet [name 2]
 {
 	std::string key = name;
 	key += "_0";
@@ -375,7 +375,7 @@ FontSys *ManagedFontClass::Unknown_6D1480(std::string name)
 }
 
 // 0x6D1600 (exact with a const_iterator: the client calls hashtable::find out of line, the by-value copy inline; N4 2026-12-05: the const_iterator replaced two dead size() reads, D302)
-FontSys *ManagedFontClass::Get_Style(std::string name)
+FontSys *FontGroup::Get_Style(std::string name)  // NAME 3 agree qwen+sonnet [name 2]
 {
 	std::hash_map<std::string, FontSys *>::const_iterator it = Styles.find(name);	// NAME 2 builder
 
@@ -411,7 +411,7 @@ FontManagerClass::~FontManagerClass()
 
 void FontManagerClass::Clear()
 {
-	for (std::hash_map<RenderObjClass *, ManagedFontClass *>::iterator it = Fonts.begin(); it != Fonts.end(); ++it) {
+	for (std::hash_map<RenderObjClass *, FontGroup *>::iterator it = Fonts.begin(); it != Fonts.end(); ++it) {  // NAME 1 neutral
 		delete it->second;
 	}
 	Fonts.clear();
@@ -419,36 +419,36 @@ void FontManagerClass::Clear()
 
 void FontManagerClass::Unknown_6D1C10(int index, float time)
 {
-	for (std::hash_map<RenderObjClass *, ManagedFontClass *>::iterator it = Fonts.begin(); it != Fonts.end(); ++it) {
-		it->second->Unknown_All_Styles(index, time);
+	for (std::hash_map<RenderObjClass *, FontGroup *>::iterator it = Fonts.begin(); it != Fonts.end(); ++it) {  // NAME 1 neutral
+		it->second->Trigger_Effects(index, time);
 	}
 }
 
 // 0x6D1D80 (returns the font: ui_skill_info.cpp's FAIL_IF '!font_group' tests it)
-ManagedFontClass *FontManagerClass::Add(RenderObjClass *object)
+FontGroup *FontManagerClass::Add(RenderObjClass *object)  // NAME 3 agree qwen+sonnet [object 1]
 {
-	ManagedFontClass *font = new ManagedFontClass(object);
+	FontGroup *font = new FontGroup(object);  // NAME 2 builder
 	if (font && font->Id) {
 		Fonts[font->Id] = font;
 	}
 	return(font);
 }
 // 0x6D1FB0 (returns 0x6D1D80's font)
-ManagedFontClass *FontManagerClass::Add(const RefCountPtr<RenderObjClass> &object)
+FontGroup *FontManagerClass::Add(const RefCountPtr<RenderObjClass> &object)  // NAME 3 agree qwen+sonnet [object 1]
 {
 	return(Add(object.Peek()));
 }
 
-ManagedFontClass *FontManagerClass::Create(const char *name, RenderObjClass *object)
+FontGroup *FontManagerClass::Create(const char *name, RenderObjClass *object)  // NAME 3 agree qwen+sonnet [name 2, object 1]
 {
-	ManagedFontClass *font = new ManagedFontClass(name, object);
+	FontGroup *font = new FontGroup(name, object);  // NAME 2 builder
 	Add(font);
 	return font;
 }
 
 void FontManagerClass::Remove(RenderObjClass *object)
 {
-	std::hash_map<RenderObjClass *, ManagedFontClass *>::iterator it = Fonts.find(object);
+	std::hash_map<RenderObjClass *, FontGroup *>::iterator it = Fonts.find(object);  // NAME 1 neutral
 	if (it != Fonts.end()) {
 		delete it->second;
 		Fonts.erase(it);
@@ -458,7 +458,7 @@ void FontManagerClass::Remove(RenderObjClass *object)
 void FontManagerClass::Remove_Fonts(const RefCountPtr<RenderObjClass> &object)
 {
 	RenderObjClass *key = object.Peek();
-	std::hash_map<RenderObjClass *, ManagedFontClass *>::iterator it = Fonts.find(key);
+	std::hash_map<RenderObjClass *, FontGroup *>::iterator it = Fonts.find(key);  // NAME 1 neutral
 	if (it != Fonts.end()) {
 		delete it->second;
 		Fonts.erase(it);
@@ -486,9 +486,9 @@ void FontManagerClass::Set_Style_Color(const char *name, Vector3 color, RenderOb
 	Find(object)->Set_Style_Color(name, color);
 }
 
-inline ManagedFontClass *FontManagerClass::Peek_Font(RenderObjClass *object)	// device (D302): inline-helper, holds 0x6D2700 0x546510 with Find's pragma (N4 2026-12-05: Find alone, no pragma, inlines Find in 0x6D2700 (-2: 0x6D2700, 0x546510 tied); 19 0x6D2700 / Find body forms, regain none)  // NAME 2 builder [object 2]: Find's body inline; object the render object the fonts are keyed by
+inline FontGroup *FontManagerClass::Peek_Font(RenderObjClass *object)	// device (D302): inline-helper, holds 0x6D2700 0x546510 with Find's pragma (N4 2026-12-05: Find alone, no pragma, inlines Find in 0x6D2700 (-2: 0x6D2700, 0x546510 tied); 19 0x6D2700 / Find body forms, regain none)  // NAME 2 builder [object 2]: Find's body inline; object the render object the fonts are keyed by
 {
-	std::hash_map<RenderObjClass *, ManagedFontClass *>::const_iterator it = Fonts.find(object);	// NAME 2 builder
+	std::hash_map<RenderObjClass *, FontGroup *>::const_iterator it = Fonts.find(object);	// NAME 2 builder
 	if (it == Fonts.end()) return NULL;
 	return it->second;
 }
@@ -519,7 +519,7 @@ inline ManagedFontClass *FontManagerClass::Peek_Font(RenderObjClass *object)	// 
 // 0x6D25D0 (exact once Find's inline twin reads a const_iterator: with an iterator the inlined std::string(name) stored its terminator through [eax+ebx], the client's [ebx+eax]; N4 2026-12-05)
 FontSys *FontManagerClass::Get_Style(const char *name, RenderObjClass *object)
 {
-	ManagedFontClass *font = Peek_Font(object);
+	FontGroup *font = Peek_Font(object);  // NAME 2 builder
 	if (!font) {
 		G_ASSERT(0);
 		return DebugFont.Peek();
@@ -540,7 +540,7 @@ RefCountPtr<FontSys> FontManagerClass::Unknown_6D2700(const char *name, const Re
 {
 	RefCountPtr<FontSys> style;
 	RenderObjClass *key = object.Peek();
-	ManagedFontClass *font = Find(key);
+	FontGroup *font = Find(key);  // NAME 2 builder
 	if (font) {
 		style = Create_Peek(font->Get_Style(name));
 	}
@@ -554,10 +554,10 @@ RefCountPtr<FontSys> FontManagerClass::Unknown_6D2700(const char *name, const Re
 // (one dead Fonts.end() after the call spends the inline budget: the styles table's begin and bucket helpers called out of line, as the client's; D272)
 void FontManagerClass::Unknown_6D28C0(int value, RenderObjClass *object)
 {
-	Peek_Font(object)->Unknown_Set_Styles(value); Fonts.end();	// device (D302): dead-read x1, holds 0x6D28C0 (a font local / this-> do not stand for it, D10; re-measured N4 2026-12-05: -1)
+	Peek_Font(object)->Set_State(value); Fonts.end();	// device (D302): dead-read x1, holds 0x6D28C0 (a font local / this-> do not stand for it, D10; re-measured N4 2026-12-05: -1)
 }
 
-void FontManagerClass::Add(ManagedFontClass *font)
+void FontManagerClass::Add(FontGroup *font)  // NAME 3 agree qwen+sonnet [font 2]
 {
 	if (font && font->Id) {
 		Fonts[font->Id] = font;
@@ -565,14 +565,14 @@ void FontManagerClass::Add(ManagedFontClass *font)
 }
 
 #pragma auto_inline(off)	// device (D302): auto-inline, holds 0x6D2700 0x546510 (with Peek_Font, re-measured N4 2026-12-05; one Find without the pragma loses only these two, D10)
-ManagedFontClass *FontManagerClass::Find(RenderObjClass *object)
+FontGroup *FontManagerClass::Find(RenderObjClass *object)  // NAME 3 agree qwen+sonnet [object 1]
 {
-	std::hash_map<RenderObjClass *, ManagedFontClass *>::const_iterator it = Fonts.find(object);	// NAME 2 builder
+	std::hash_map<RenderObjClass *, FontGroup *>::const_iterator it = Fonts.find(object);	// NAME 2 builder
 	if (it == Fonts.end()) return NULL;
 	return it->second;
 }
 #pragma auto_inline(on)
-ManagedFontClass *FontManagerClass::Unknown_6D2AE0(const RefCountPtr<RenderObjClass> &object)
+FontGroup *FontManagerClass::Unknown_6D2AE0(const RefCountPtr<RenderObjClass> &object)  // NAME 3 agree qwen+sonnet [object 1]
 {
 	return Peek_Font(object.Peek());
 }
@@ -583,7 +583,7 @@ ManagedFontClass *FontManagerClass::Unknown_6D2AE0(const RefCountPtr<RenderObjCl
 **	client.exe: the window 0x6CE990-0x6D2A70 (asserts on lines 360, 524, 533 and 550), then the
 **	containers' instances. 0x6D0A70 is this file's: it calls the table instances 0x6D2D70, 0x6D3350,
 **	0x6D3730 and 0x6D3DB0, which the linker placed after 0x6D2A70, so its object is this one (so is
-**	ManagedFontClass's block from 0x6CE990: its constructor calls 0x6D2BA0 / 0x6D3F40, 0x6CF520 calls
+**	FontGroup's block from 0x6CE990: its constructor calls 0x6D2BA0 / 0x6D3F40, 0x6CF520 calls
 **	0x6D3350). 0x6D0F70 is FontSoundStruct's implicit operator=, emitted after its first caller
 **	0x6D0A70 (FU1). 0x6D0A70 inlines StringInfo's implicit operator= (F1B: with Offset / Target /
 **	BoxOffset as TPoint2D<float>, as Load_String's Get_Point copies show; with float[2] arrays the implicit

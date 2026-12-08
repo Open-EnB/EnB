@@ -9,7 +9,7 @@
 #include "dynamic_window_multi_line_text.h"
 #include <string>
 
-class UIItemExaminationDescriptionClass : public DynamicWindowBackgroundClass  // NAME 3 agree qwen+sonnet: its section 'ITEM_EXAMINATION_DESCRIPTION'
+class UIItemExaminationDescriptionClass : public BackgroundDynamicWindow  // NAME 3 agree qwen+sonnet: its section 'ITEM_EXAMINATION_DESCRIPTION'
 {
 public:
 	UIItemExaminationDescriptionClass();													// 0x534CA0 (made by the examination window 0x531660)	// NAME 3 agree qwen+sonnet

@@ -73,7 +73,7 @@ struct LineDisplayLineStruct  // NAME 2: what it holds
 
 // the UI kit's base classes: intrface.h
 
-class LineDisplayInterface : public InterfaceMemberClass  // NAME 5: thunk order A, binary.md 5.11
+class LineDisplayInterface : public InterfaceMemberClass  // NAME 5 thunk confirmed
 {
 public:
 	LineDisplayInterface(SpaceClientClass *client);										// 0x5A5410  // NAME 5 thunk confirmed builder [client 2 builder]: the class's constructor: ctor takes SpaceClientClass *, family 3 of 17 (sigpass) / 4 of 27 (S2) slots, chance 7.2e-11
@@ -83,7 +83,7 @@ public:
 	virtual void Deactivate();																// 0x5A6520	// NAME 5 thunk confirmed; was Unknown_5C
 	virtual void Update_Render();																// 0x5A69B0: shows the next line  // NAME 5 thunk confirmed; was Unknown_60: 19 of 25 hierarchy slots land, chance 3.7e-20 (FS 2026-12-04); hash-identical to Kill_Clear_Gadget: the code (a per-frame update) chooses
 	virtual bool Process_Input(int key);														// 0x5A70B0: 1 = previous, 2 = next history line  // NAME 2 d24: override of the NAME 5 virtual
-	virtual void Add_Keys(ControlKeysManager *manager);								// 0x5A6550: registers the history keys	// NAME 3 agree qwen+sonnet; was Unknown_70
+	virtual void Install_Control_Keys(ControlKeysManager *manager);								// 0x5A6550: registers the history keys	// NAME 3 agree qwen+sonnet [manager 2] ; was Unknown_70
 	virtual void Remove_Control_Keys(ControlKeysManager *manager);								// 0x5A6780: removes them	// NAME 5 thunk confirmed; was Set_Control_Keys: override of the slot the rows name (0x405862, 0x40816B, 0x40B0F5); override of the NAME 5 virtual
 	virtual void Change_View(UIViewClass *view, bool arg);									// 0x5A7E80  // NAME 5 thunk confirmed [view 2, arg 1]; was Unknown_7C: 8 of 9 hierarchy slots land, chance 3.6e-15 (FS 2026-12-04)
 

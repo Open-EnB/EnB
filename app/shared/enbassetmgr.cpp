@@ -658,7 +658,7 @@ template <> inline unsigned int HashTemplateKeyClass<StringClass>::Get_Hash_Valu
 }
 
 // @0x48ECA0
-void ENBAssetManager::Unknown_48ECA0(TextureClass **textures, unsigned count)
+void ENBAssetManager::Remove_Textures(TextureClass **textures, unsigned count)  // NAME 5 thunk probable [textures 2, count 2]
 {
 	for (unsigned i = 0; i < count; ++i) {
 		TextureClass *tex = textures[i];
@@ -699,7 +699,7 @@ void ENBAssetManager::Release_Unused_Textures(void)
 		if (count == 0) {
 			return;
 		}
-		Unknown_48ECA0(temp_textures, count);
+		Remove_Textures(temp_textures, count);
 	}
 }
 

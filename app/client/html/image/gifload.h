@@ -10,7 +10,7 @@ int Build_Pixel(DSurface *surface, int red, int green, int blue);  // 0x76D340  
 // vtable 0xB043B8. Set_Data reads a GIF87a stream; Decode is Steven A. Bennett's LZW decoder (decoder /
 // get_next_code / init_exp, its BAD_CODE_SIZE -20 and code_mask) made members, with a string length table
 // (Lengths) that writes whole strings straight into the line, and asserts on the table indexes.
-class HtmlGifImageClass : public HtmlImageClass  // NAME 3 agree qwen+sonnet: gifload.cpp's image ('GIF87a'; 'image/gif' links)
+class HtmlGifImageClass : public ImageLoader  // NAME 3 agree qwen+sonnet: gifload.cpp's image ('GIF87a'; 'image/gif' links)
 {
 public:
 	HtmlGifImageClass(char *name, int bits);  // 0x76D3E0  // NAME 3 agree qwen+sonnet: the src and the surface's bits per pixel

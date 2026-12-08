@@ -43,7 +43,7 @@
 
 // 0x691570 (the destructor 0x691680, deleting 0x691650)
 LoadingViewClass::LoadingViewClass(ClientTaskClass *ctask) :
-	Unknown65B810ViewClass(ctask, 0),
+	UIClientViewClass(ctask, 0),
 	Unknown50(0),
 	Unknown54(0),
 	IsLoading(false),
@@ -194,7 +194,7 @@ void LoadingViewClass::Unknown_691830(const std::string &source_sector, const st
 }
 
 // 0x692160: SERVER_HANDOFF's screen with no names (SpaceClientClass 0x74BA30, 0x7992F0)
-void LoadingViewClass::Unknown_692160()
+void LoadingViewClass::Start_Loading()
 {
 	std::string a, b, c, d;
 	Unknown_691830(a, b, c, d);

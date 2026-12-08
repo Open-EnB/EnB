@@ -22,11 +22,11 @@
 
 #include "gd_uimesh.h"
 
-class ResizeGadget : public UIMeshGadgetClass  // NAME 5: thunk order A, binary.md 5.11; NAME 2 d24 [ResizeGadget]: class-from-file (D24) for app\Client\gd_resize.cpp
+class ResizeGadget : public UIMeshGadgetClass  // NAME 5 thunk confirmed: class-from-file (D24) for app\Client\gd_resize.cpp
 {
 public:
 	ResizeGadget(const RefCountPtr<RenderObjClass> &robj);		// 0x66BA50 (mask 0x77)  // NAME 3 agree qwen+sonnet [robj]: neutral
-	protected: virtual ~ResizeGadget(); public:										// +0x00 0x66BAF0 (deleting 0x66BAC0)  // NAME 5: thunk order confirmed, binary.md 5.11
+	protected: virtual ~ResizeGadget(); public:										// +0x00 0x66BAF0 (deleting 0x66BAC0)  // NAME 5 thunk confirmed
 	virtual bool Action(KernelEventClass *event, float x, float y, unsigned int mask);	// +0x2C 0x66BB10 (FAIL_IF '!Peek_Render_Obj()' l.64: the drag)	// NAME 2 builder [event 2, mask 2, x 2, y 2]; was Unknown_2C
 	virtual void Enable(bool on);									// +0x40 0x66BD60 (hidden while off)  // NAME 5 thunk [on 3 agree]: the base's / thunk order confirmed, binary.md 5.11
 	void Unknown_66BDA0();												// 0x66BDA0 (+0x60 from the model's position)

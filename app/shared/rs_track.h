@@ -93,23 +93,23 @@ extern Unknown45C430Class TheRenderStateFactory;							// 0xBDC0A0 (rs_list.cpp;
 // rs_robj.cpp's render-object state (vtable 0xAE8138, 0x44 bytes): a state that shows a model (made by name from
 // the asset manager or handed in), and after Unknown34 seconds moves on to the state NextID names
 // (interim, D137: rs_robj.cpp's header is not in the tree yet)
-class RenderStateRenderObjClass : public RenderStateClass  // NAME 5: thunk order A, binary.md 5.11
+class RenderStateRenderObjClass : public RenderStateClass  // NAME 5 thunk confirmed
 {
 public:
 	RenderStateRenderObjClass(const RenderStateListClass *list, int id, int link_id, unsigned int flags, char *name, int next_id, float duration);	// 0x45E5F0  // NAME 5 thunk probable [list 2, id 1, link_id 1, flags 1, name 1, next_id 1, duration 1]: lands on the order with char *name (the members they set)
-	RenderStateRenderObjClass(const RenderStateListClass *list, int id, int link_id, unsigned int flags, RenderObjClass *robj, int next_id, float duration);	// 0x45E880  // NAME 5: thunk order confirmed, binary.md 5.11
-	RenderStateRenderObjClass(const RenderStateListClass *list, const RenderStateRenderObjClass &source);	// 0x45E9F0  // NAME 5: thunk order confirmed, binary.md 5.11
+	RenderStateRenderObjClass(const RenderStateListClass *list, int id, int link_id, unsigned int flags, RenderObjClass *robj, int next_id, float duration);	// 0x45E880  // NAME 5 thunk confirmed [robj 2]
+	RenderStateRenderObjClass(const RenderStateListClass *list, const RenderStateRenderObjClass &source);	// 0x45E9F0  // NAME 5 thunk confirmed [source 2]
 	virtual ~RenderStateRenderObjClass();									// 0x45EC00 (deleting 0x45E850)
 	virtual RenderStateClass *Clone(const RenderStateListClass *list) const;	// +0x04 0x45EB70	// NAME 5 thunk confirmed [list 2]; was Unknown_04
 	virtual void Release_Data();										// +0x0C 0x45EF10 (drops a model it can load again)	// NAME 5 thunk confirmed; was Unknown_0C: (D10)
 	virtual bool Unknown_10();										// +0x10 0x45EF80 (loads the model)  // NAME 1: neutral (D10)
 	virtual void Set_Render_State(RenderStateTrackerClass *owner);					// +0x14 0x45EE50	// NAME 5 thunk confirmed [owner 2]; was Unknown_14
 	virtual void Reset_Render_State(RenderStateTrackerClass *owner);					// +0x18 0x45EED0	// NAME 5 thunk confirmed [owner 2]; was Unknown_18
-	virtual RenderObjClass *Peek_Render_Object() const;					// +0x20 0x45EDC0  // NAME 5: thunk order probable, binary.md 5.11
+	virtual RenderObjClass *Peek_Render_Object() const;					// +0x20 0x45EDC0  // NAME 5 thunk probable
 	virtual void Set_User_Data(void *value, bool recursive);			// +0x24 0x45EC90	// NAME 5 thunk confirmed; was Unknown_24
 	virtual void Unknown_30(RenderStateTrackerClass *owner, float seconds);	// +0x30 0x45ECD0	// NAME 1 neutral [owner 2, seconds 2]
 	virtual void Unknown_40(float scale, const Vector3 &hsv);		// +0x40 0x45F280  // NAME 1 neutral [scale 2, hsv 2]: a placeholder kept (rs.h's slot)
-	protected: RenderStateClass *Get_Next_Render_State(); public:						// 0x45ED70 (no caller; inlined into 0x45ECD0)  // NAME 5: thunk order confirmed, binary.md 5.11
+	protected: RenderStateClass *Get_Next_Render_State(); public:						// 0x45ED70 (no caller; inlined into 0x45ECD0)  // NAME 5 thunk confirmed
 
 	char *RenderObjName;											// +0x2C (nstrdup'd name)  // NAME 2: the asserts' text
 	RenderObjClass *RenderObj;										// +0x30  // NAME 2: the asserts' text
@@ -121,18 +121,18 @@ public:
 
 // rs.cpp's render-object state on a bone path (vtable 0xAE7D58, 0x4C bytes): its model goes onto the
 // owner's bone path while it is active
-class RenderStateBoneClass : public RenderStateRenderObjClass  // NAME 5: thunk order A, binary.md 5.11
+class RenderStateBoneClass : public RenderStateRenderObjClass  // NAME 5 thunk confirmed
 {
 public:
 	RenderStateBoneClass(const RenderStateListClass *list, int id, int link_id, unsigned int flags, char *name, int next_id, float duration, char *bone_path, unsigned long arg);	// 0x458710  // NAME 5 thunk probable [list 2, id 1, link_id 1, flags 1, name 1, next_id 1, duration 1, bone_path 1, arg 1]: lands on the order with char * strings and an unsigned long message (what 0x458B20 passes on)
 	RenderStateBoneClass(const RenderStateListClass *list, int id, int link_id, unsigned int flags, RenderObjClass *robj, int next_id, float duration, char *bone_path, unsigned long arg);	// 0x4588A0	// NAME 5 thunk probable [list 2, id 1, link_id 1, flags 1, robj 1, next_id 1, duration 1, bone_path 1, arg 1]: lands on the order with char *bone_path (the last type is open at the tail: int, unsigned int and unsigned long all land; unsigned long as 0x458710)
-	RenderStateBoneClass(const RenderStateListClass *list, const RenderStateBoneClass &source);	// 0x458810  // NAME 5: thunk order probable, binary.md 5.11
+	RenderStateBoneClass(const RenderStateListClass *list, const RenderStateBoneClass &source);	// 0x458810  // NAME 5 thunk probable [source 2]
 	virtual ~RenderStateBoneClass();									// 0x458A60 (deleting 0x4587E0)
 	virtual RenderStateClass *Clone(const RenderStateListClass *list) const;	// +0x04 0x458970	// NAME 5 thunk confirmed [list 2]; was Unknown_04
 	virtual void Set_Render_State(RenderStateTrackerClass *owner);					// +0x14 0x458B20	// NAME 5 thunk confirmed [owner 2]; was Unknown_14
 	virtual void Reset_Render_State(RenderStateTrackerClass *owner);					// +0x18 0x458B70	// NAME 5 thunk confirmed [owner 2]; was Unknown_18
 	virtual void Unknown_1C(RenderStateTrackerClass *owner);					// +0x1C 0x458BC0	// NAME 1 neutral [owner 2]
-	protected: void Set_Bone_Name(const char *bone_path); public:						// 0x458AE0  // NAME 1 [bone_path]: neutral  // NAME 5: thunk order probable, binary.md 5.11
+	protected: void Set_Bone_Name(const char *bone_path); public:						// 0x458AE0  // NAME 5 thunk probable [bone_path 1]
 
 	char *BonePath;												// +0x44 (the bone path RenderStateTrackerClass::Unknown_1D0 / Remove_Sub_Object take)  // NAME 3 agree qwen+sonnet; was Unknown44: neutral (D10)
 	int Unknown48;													// +0x48 (Unknown_1D0's last argument)  // NAME 1: neutral (D10)
@@ -283,11 +283,11 @@ public:
 
 	void Set_Render_Object(RenderObjClass *robj);						// 0x460260 (the shown model)  // NAME 3 agree qwen+sonnet [robj 1 neutral]; was Unknown_460260: neutral
 	RenderObjClass *Clone_Render_Object();								// 0x460410  // NAME 3 agree qwen+sonnet; was Unknown_460410: neutral (D10)
-	void Activate_Render_State(RenderStateClass *state, int depth);	// 0x460440 (activates a state and its links)  // NAME 5 thunk probable [state 2, depth 2]; was Activate_State_Chain (Unknown_460440): the overload of Activate_Render_State(int)
+	void Activate_Render_State(RenderStateClass *State, int depth);	// 0x460440 (activates a state and its links)  // NAME 5 thunk probable [State 5 assert, depth 2]; was Activate_State_Chain (Unknown_460440): the overload of Activate_Render_State(int)
 	void Activate_Render_State(int render_state_id);						// 0x4604D0 (ACTIVATE_RENDER_STATE 48)	// NAME 5 thunk probable [render_state_id 2]; was Unknown_4604D0: the voted name lands on the order under the class name RenderStateTrackerClass
 	void Unknown_4605A0(int render_state_id, float seconds);		// 0x4605A0 (the state's Unknown_44: rs_hanim.cpp fades out over seconds)	// NAME 1 neutral [render_state_id 2, seconds 1]: neutral
 	void Unknown_4605E0(int render_state_id, float seconds);		// 0x4605E0 (activates it, then its Unknown_48: fades in)	// NAME 1 neutral [render_state_id 2, seconds 1]: neutral
-	void Deactivate_Render_State(RenderStateClass *state, int depth);	// 0x460710 (deactivates a state chain)  // NAME 5 thunk probable [state 2, depth 2]; was Unknown_460710: the overload of Deactivate_Render_State(int)
+	void Deactivate_Render_State(RenderStateClass *State, int depth);	// 0x460710 (deactivates a state chain)  // NAME 5 thunk probable [State 5 assert, depth 2]; was Unknown_460710: the overload of Deactivate_Render_State(int)
 	void Deactivate_Render_State(int render_state_id);						// 0x460780 (DEACTIVATE_RENDER_STATE 50)	// NAME 5 thunk probable [render_state_id 2]; was Unknown_460780: the voted name lands on the order under the class name RenderStateTrackerClass
 	bool Is_Render_State_Activated(int render_state_id);	// 0x460810  // NAME 5 thunk probable [render_state_id 2]; was Unknown_460810
 	void Activate_Next_Render_State(int render_state_id);						// 0x460850 (ACTIVATE_NEXT_RENDER_STATE 49)	// NAME 3 agree qwen+sonnet [render_state_id 2]; was Unknown_460850

@@ -29,29 +29,29 @@ UIMeshGadgetClass::~UIMeshGadgetClass()
 {
 }
 
-ButtonGadgetClass::ButtonGadgetClass(UIMeshClass *mesh, const char *name, const LayerClass &layer, unsigned int mask, unsigned int flags) :
-	Unknown_66B770Class(mesh->Get_Sub_Object_By_Name(name), layer, mask, flags)
+UIMeshBttnClass::UIMeshBttnClass(UIMeshClass *mesh, const char *name, const LayerClass &layer, unsigned int mask, unsigned int flags) :
+	RenderObjButtonClass(mesh->Get_Sub_Object_By_Name(name), layer, mask, flags)
 {
 	Peek_Render_Obj()->Release_Ref();
 }
 
-ButtonGadgetClass::ButtonGadgetClass(RenderObjClass *robj, const LayerClass &layer, unsigned int mask, unsigned int flags) :
-	Unknown_66B770Class(robj, layer, mask, flags)
+UIMeshBttnClass::UIMeshBttnClass(RenderObjClass *robj, const LayerClass &layer, unsigned int mask, unsigned int flags) :
+	RenderObjButtonClass(robj, layer, mask, flags)
 {
 }
 
-ButtonGadgetClass::ButtonGadgetClass(UIMeshClass *mesh, const char *name, unsigned int mask, unsigned int flags) :
-	Unknown_66B770Class(mesh->Get_Sub_Object_By_Name(name), mask, flags)
+UIMeshBttnClass::UIMeshBttnClass(UIMeshClass *mesh, const char *name, unsigned int mask, unsigned int flags) :
+	RenderObjButtonClass(mesh->Get_Sub_Object_By_Name(name), mask, flags)
 {
 	Peek_Render_Obj()->Release_Ref();
 }
 
-ButtonGadgetClass::ButtonGadgetClass(RenderObjClass *robj, unsigned int mask, unsigned int flags) :
-	Unknown_66B770Class(robj, mask, flags)
+UIMeshBttnClass::UIMeshBttnClass(RenderObjClass *robj, unsigned int mask, unsigned int flags) :
+	RenderObjButtonClass(robj, mask, flags)
 {
 }
 
-ButtonGadgetClass::~ButtonGadgetClass()
+UIMeshBttnClass::~UIMeshBttnClass()  // NAME 2 builder
 {
 }
 

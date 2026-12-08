@@ -383,7 +383,7 @@ int ChatProxyEventPacketClass::Get_Debug_String(char *buffer, int len)  // NAME 
 	return(_snprintf(buffer, len, "ChatProxyEventPacketClass"));
 }
 
-void ChatProxyEventPacketClass::Add_Unknown0C(const std::string &string)
+void ChatProxyEventPacketClass::Add_Recipient(const std::string &string)  // NAME 5 thunk probable [string 1]
 {
 	if (std::find(Unknown0C.begin(), Unknown0C.end(), string) == Unknown0C.end()) {
 		Unknown0C.push_back(string);

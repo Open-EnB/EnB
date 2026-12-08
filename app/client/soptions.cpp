@@ -88,7 +88,7 @@ unsigned SpaceClientOptionsClass::Unknown_75A5D0()
 
 
 // 0x75A5F0
-void SpaceClientOptionsClass::Load_Camera_Mode(INIClass &ini, const char *section)
+void SpaceClientOptionsClass::Add_Camera_Mode(INIClass &ini, const char *section)  // NAME 5 thunk probable [ini 2, section 2]
 {
 	G_ASSERT(CameraModeCount <= (unsigned int)CameraModes.Length());
 	if (CameraModeCount >= (unsigned int)CameraModes.Length()) {

@@ -67,9 +67,9 @@ public:
 
 	GalaxyMapClient *GalaxyMap;					// +0x00  // NAME 2 builder: the FAIL_IF's
 	int HomeSectorID;										// +0x04  // NAME 3 agree qwen+sonnet; was SectorNum: the aux data's, 0x7A8770
-	RefCountPtr<RenderObjClass> HomeSectorRObj;			// +0x08  // NAME 2 builder: the FAIL_IF's
+	RefCountPtr<RenderObjClass> HomeSectorRObj;			// +0x08  // NAME 5 assert: galaxy_map_render.cpp l.360
 	RefCountPtr<SceneClass> Scene;						// +0x0C  // NAME 3 agree qwen+sonnet: the FAIL_IF's '!scene'
-	RefCountPtr<CameraClass> Camera;					// +0x10  // NAME 3 agree qwen+sonnet: the FAIL_IF's
+	RefCountPtr<CameraClass> Camera;					// +0x10  // NAME 5 assert: galaxy_map_render.cpp l.446
 	Vector2 Unknown14;									// +0x14 (0x53FD10)
 	Vector2 Unknown1C;									// +0x1C (0x53FD10)
 	int Version;										// +0x24  // NAME 1: GalaxyMapClient's Version, last seen
@@ -304,7 +304,7 @@ public:
 	const RefCountPtr<GalaxyMapRenderSectorClass> &Get_Near_Sector();	// 0x7AE220 (no caller: a .cpp function)	// NAME 3 agree qwen+sonnet; was Unknown_7AE220
 
 	RefCountPtr<GalaxyMapGateClass> Data;					// +0x0C  // NAME 2: what it holds
-	RefCountPtr<GalaxyMapRenderSectorClass> From;			// +0x10  // NAME 2 builder: the FAIL_IF's
+	RefCountPtr<GalaxyMapRenderSectorClass> From;			// +0x10  // NAME 5 assert: galaxy_map_render.cpp l.1683
 	RefCountPtr<GalaxyMapRenderSectorClass> To;				// +0x14  // NAME 2 builder: the FAIL_IF's
 	bool Intra;												// +0x18 (both sectors in one system)  // NAME 2: 'IntraGateLine'
 	bool Flipped;											// +0x19  // NAME 1: which end is the near one

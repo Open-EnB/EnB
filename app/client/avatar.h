@@ -94,7 +94,7 @@ enum
 };
 
 // avatar.cpp's model (the view's +0x194, +0x198 and +0x1A4)
-class AvatarClass : public CompositeRenderObjClass  // NAME 5: thunk order A, binary.md 5.11
+class AvatarClass : public CompositeRenderObjClass  // NAME 5 thunk confirmed
 {
 public:
 	AvatarClass(AvatarDescriptionClass *desc, bool a, bool b, EnvironmentMapManagerClass *env_maps);	// 0x77B870 (0x384 bytes)  // NAME 2 builder [desc 2, a 1, b 1, env_maps 2]
@@ -116,8 +116,8 @@ public:
 	void Release_Creation_Sources();					// 0x77D4A0 (the accessories' meshes out of the head prototype, the creation prototypes released, +0x233 cleared)  // NAME 2 builder; was Unknown_77D4A0
 	void Init_Appearance();								// 0x77D7F0 (0x781680, the fidget delay, 0x77DA20, the morph weights at once, 0x781EA0; unreferenced: the constructor inlines it)  // NAME 2 builder; was Unknown_77D7F0
 	void Build_Models();								// 0x77DA20 (the models from Desc: body, collision, head, mask, face animation, weapons, accessories)  // NAME 2 builder; was Unknown_77DA20
-	void Init_NLP();								// 0x781680 (a new PlayerNLP: FAIL_IF 'PlayerNLP != 0'; 0x77D7F0, 0x77E3F0, 0x77E610)  // NAME 5: thunk order probable, binary.md 5.11
-	float Unknown_77D9F0(bool a);						// 0x77D9F0 (0x80E260: false): +0x234, plus 1 when a  // NAME 1 [a]: neutral
+	void Init_NLP();								// 0x781680 (a new PlayerNLP: FAIL_IF 'PlayerNLP != 0'; 0x77D7F0, 0x77E3F0, 0x77E610)  // NAME 5 thunk probable
+	float Get_Avatar_Height(bool a);						// 0x77D9F0 (0x80E260: false): +0x234, plus 1 when a  // NAME 5 thunk probable [a 1] ; was Unknown_77D9F0
 	AvatarClass *Ensure_Loaded_Add_Ref();		// 0x77E3F0 (the models made on first use, +0x221; one more reference; SpaceClientClass's 0x74C7B0)  // NAME 2 builder; was Unknown_77E3F0
 	AvatarClass *Ensure_Loaded();		// 0x77E610 (0x77E3F0 without the reference; SpaceClientClass's 0x74C840)  // NAME 2 builder; was Unknown_77E610
 	void Set_Update_Mode(int mode);						// 0x77E3D0 (0x67A6C0: 1)  // NAME 2 builder [mode 2]; was Unknown_77E3D0
@@ -146,7 +146,7 @@ public:
 protected:
 	void Stop_Sound();									// 0x7862D0 (SpeechSound stopped and released; 0x7861B0 inlines it; 0x784E00 writes it out: through it the dtor loses its out-of-line operator= 0x6A2610)  // NAME 5 thunk probable; was Unknown_7862D0
 public:
-	void Play_Footstep_Sound();								// 0x786320 (a running (+0x2F4) or walking footstep sound at +0x330 on surface +0x23C; unreferenced)	// NAME 5 thunk probable; was Unknown_786320
+	protected: void Play_Footstep_Sound(); public:								// 0x786320 (a running (+0x2F4) or walking footstep sound at +0x330 on surface +0x23C; unreferenced)	// NAME 5 thunk probable; was Unknown_786320
 	void Start_Walk();									// 0x784ED0 (chat block 6: +0x20C 2 -> 0 while +0x210 is 0, +0x208 2; 0x784700 / 0x784F60 inline it)  // NAME 2 builder; was Unknown_784ED0
 	void Stop_Walk();									// 0x784F20 (chat block 7: +0x20C back to 2, +0x208 0; 0x788900 calls it)  // NAME 5 thunk probable; was Unknown_784F20
 	void Set_Running(bool on);							// 0x784F60 (+0x2F4 set; on a change while +0x2F8 & 1, 0x784F20 then 0x784ED0)  // NAME 2 builder [on 2]; was Unknown_784F60
@@ -164,12 +164,12 @@ public:
 	void Update_Walk_State();							// 0x7826A0 (state 2: the walk / run animation)  // NAME 2 builder; was Unknown_7826A0
 	void Update_Posture_State();						// 0x782850 (state 3: sit down / stand up)  // NAME 2 builder; was Unknown_782850
 	bool Load_Face_Keys_From_INI(const char *name);		// 0x7829B0 (the animation's face keys from its ini; false: none)  // NAME 2 builder [name 2]; was Unknown_7829B0
-	bool Update_Tutorial_Speech();						// 0x7860C0 (a narrator's next tutorial line spoken; inlined in 0x783B50)  // NAME 2 builder; was Unknown_7860C0
-	protected: void Play_Sound(const char *speech); public:			// 0x7861B0 (the speech sound into +0x2E8)  // NAME 1 [speech]: neutral  // NAME 5: thunk order probable, binary.md 5.11
+	bool Process_Tutorial();						// 0x7860C0 (a narrator's next tutorial line spoken; inlined in 0x783B50)  // NAME 5 thunk probable; was Update_Tutorial_Speech
+	protected: void Play_Sound(const char *speech); public:			// 0x7861B0 (the speech sound into +0x2E8)  // NAME 5 thunk probable [speech 1]
 	void Start_Tutorial(const char *name, bool a);		// 0x784C90 ('Idle0', 1; ui_login.cpp's 'RejectedOnce', 1)  // NAME 2 builder [name 2, a 1 neutral]; was Unknown_784C90
 	void Stop_Tutorial();								// 0x784E00  // NAME 5 thunk probable; was Unknown_784E00
 	void Hide_Avatar(bool on);							// 0x786370  // NAME 5 thunk confirmed [on 1 neutral]; was Unknown_786370
-	bool Is_Tutorial_Done(const char *name);				// 0x784EA0 (TutorialManagerClass::Was_Just_Finished of the name; ui_shard.cpp's 'AllGood')  // NAME 1 [name]: Was_Just_Finished's  // NAME 5: thunk order probable, binary.md 5.11
+	bool Is_Tutorial_Done(const char *name);				// 0x784EA0 (TutorialManagerClass::Was_Just_Finished of the name; ui_shard.cpp's 'AllGood')  // NAME 5 thunk probable [name 1]: Was_Just_Finished's
 	bool Is_Avatar_Hidden() const;						// 0x7863E0  // NAME 5 thunk confirmed; was Unknown_7863E0
 	void Clear_Teleport_Effect();						// 0x788EF0  // NAME 2 builder; was Unknown_788EF0
 	void Start_Teleport_Effect(int mode);				// 0x788F90 (the teleport effect: 1..4, 0 none)  // NAME 2 builder [mode 2]; was Unknown_788F90
@@ -205,11 +205,11 @@ public:
 	NLPClass *Get_NLP() { return(PlayerNLP); }	// (inline: 0x7899F0's assert '!Get_NLP()')
 	void Play_Body_Anim_Tag(const char *anim, float frame, int flags);	// 0x7899F0 (the personality's body animation by tag as the gesture, then 0x789C10; bridge_int.cpp's Play_Animation 0x53CD60)  // NAME 2 builder [anim 5 assert, frame 2, flags 2]; was Unknown_7899F0
 	void Set_Gesture_Stop_Frame(float frame, int flags);	// 0x789C10 (the gesture's frame to stop at and flags; 0x7899F0 inlines it)  // NAME 2 builder [frame 2, flags 2]; was Unknown_789C10
-	void Play_Body_Animation(const char *name);				// 0x7831C0 (the gesture animation into +0xC0, or +0xC4 to blend; 'Cannot Find Gesture Animation')	// NAME 5 thunk probable [name 1]; was Unknown_7831C0
+	protected: void Play_Body_Animation(const char *name); public:				// 0x7831C0 (the gesture animation into +0xC0, or +0xC4 to blend; 'Cannot Find Gesture Animation')	// NAME 5 thunk probable [name 1]; was Unknown_7831C0
 	void Advance_Body_Animation(float time);			// 0x783620 (the frames on, the body's Set_Animation)  // NAME 2 builder [time 2]; was Unknown_783620
 	void Apply_Body_Morph();							// 0x780AF0 (the body morph: ARM / SHIRT / PANT meshes scaled, the HTree altered)  // NAME 2 builder; was Unknown_780AF0
 	void Apply_Head_Morph();							// 0x780F30 (the head morph: every head mesh scaled, the HTree altered)  // NAME 2 builder; was Unknown_780F30
-	protected: void Copy_Mesh(MeshClass *source_mesh, MeshClass *dest_mesh); public:	// 0x7812A0 (the source's vertices into the copy's; '!source_mesh || !dest_mesh')  // NAME 5: thunk order probable, binary.md 5.11
+	protected: void Copy_Mesh(MeshClass *source_mesh, MeshClass *dest_mesh); public:	// 0x7812A0 (the source's vertices into the copy's; '!source_mesh || !dest_mesh')  // NAME 5 thunk probable [source_mesh 2, dest_mesh 2]
 	void Step_Body_Morph(int now, int steps);			// 0x781410 (steps +0x274 toward Desc.Body_Weight, then 0x780AF0; 'Avatar Morphing')  // NAME 2 builder [now 1 neutral, steps 2]; was Unknown_781410
 	void Step_Head_Morph(int now, int steps);			// 0x781570 (steps +0x288 toward Desc.Head_Weight, then 0x780F30)  // NAME 2 builder [now 1 neutral, steps 2]; was Unknown_781570
 	void Attach_Weapon_Mesh(int kind, const char *part, int num, const char *bone, RefCountPtr<RenderObjClass> *slot);	// 0x77E0E0 (a weapon onto the body's bone; kind 0 '%s%s%s%02d', 1 'a%s%s%02d', 2 'a%s%02d')  // NAME 2 builder [kind 2, part 2, num 2, bone 2, slot 2]; was Unknown_77E0E0
@@ -257,7 +257,7 @@ public:
 	int PostureState;									// +0x210  // NAME 2 builder; was Unknown210
 	bool Unknown214;									// +0x214 (0x67A440 sets it)
 	bool Unknown215;									// +0x215
-	float Unknown218;									// +0x218 (0x7831C0: the blend time, 0.5)
+	float BlendTime;									// +0x218 (0x7831C0: the blend time, 0.5)  // NAME 5 assert: avatar.cpp l.2331; was Unknown218
 	float Unknown21C;									// +0x21C (0x783620: the blend time left)
 	bool Is_Idle() { return(IsIdle); }		// (ui_login.cpp)  // NAME 2 builder; was Is_Unknown220
 	bool IsIdle;									// +0x220 (Play_Idle sets it; gestures, walking, posture changes and chat clear it)  // NAME 2 builder; was Unknown220
@@ -291,9 +291,9 @@ public:
 	bool Unknown29C;									// +0x29C (0x781410: the body morph still stepping)
 	bool Unknown29D;									// +0x29D (0x781570: the head morph still stepping)
 	std::vector<Unknown_AvatarQueueStruct *> Unknown2A0;	// +0x2A0 (the animation queue: 0x781880 pushes, 0x782200 plays, 0x784700 / 0x77C080 empty it)
-	RefCountPtr<RenderObjClass> HeadSource;	// +0x2B0  // NAME 2: '!HeadSource || !BodyObj' assert
-	RefCountPtr<RenderObjClass> BodySource;	// +0x2B4  // NAME 1: neutral (D10)
-	RefCountPtr<RenderObjClass> HeadObj;				// +0x2B8  // NAME 2: '!HeadObj' assert (0x786370 sets hidden)
+	RefCountPtr<RenderObjClass> HeadSource;	// +0x2B0  // NAME 5 assert: avatar.cpp l.957
+	RefCountPtr<RenderObjClass> BodySource;	// +0x2B4  // NAME 5 assert: avatar.cpp l.1313
+	RefCountPtr<RenderObjClass> HeadObj;				// +0x2B8  // NAME 5 assert: avatar.cpp l.1367
 
 	RenderObjClass *Peek_Body_Obj() { return(BodyObj.Peek()); }	// (inline: ui_avsel.cpp's 0x55E370 reads +0x2BC through it)  // NAME 1: neutral (D10)
 

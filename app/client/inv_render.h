@@ -23,19 +23,20 @@ class FontSys;
 class InvDataClass;
 class ShortcutRangeGauge;	// shortcut_range_gauge.h
 class ItemTemplateClass;	// client.h's item template
+class SlotDataInterface;
 
-class InventoryRenderClass : public SlotDataRenderClass  // NAME 5: thunk order A, binary.md 5.11
+class InventoryRenderClass : public SlotDataRenderClass  // NAME 5 thunk confirmed
 {
 public:
-	InventoryRenderClass(bool arg);												// 0x68BF10  // NAME 1 [arg]: neutral
+	protected: InventoryRenderClass(bool arg); friend SlotDataRenderClass *Unknown_6A90A0(int kind, SlotDataInterface *iface, RenderObjClass *robj); friend void Unknown_Refresh(InventoryRenderClass *render, int level, int count, bool usable, ItemTemplateClass *item); public:	// 0x68BF10  // NAME 5 thunk confirmed [arg 1 neutral]: protected constructor (IAE), the factory 0x6A90A0 a friend; Unknown_Refresh (the Update_Render inline layer) a friend for the protected Set_Count
 	virtual ~InventoryRenderClass();												// +0x04 0x68C190 (deleting 0x68C160)
-	protected: virtual bool Init(SlotDataClass *sd, RenderObjClass *robj);		// +0x08 0x68C2D0  // NAME 5: thunk order confirmed, binary.md 5.11
+	protected: virtual bool Init(SlotDataClass *sd, RenderObjClass *robj);		// +0x08 0x68C2D0  // NAME 5 thunk confirmed [sd 1, robj 2]
 	public: virtual void *Unknown_18() { return(this); }							// +0x18 0x68C110
 	virtual const char *Unknown_28(std::string *string);					// +0x28 0x68CCC0
-	virtual void Update_Render(bool force);									// +0x2C 0x68C6B0  // NAME 5: thunk order confirmed, binary.md 5.11
+	virtual void Update_Render(bool force);									// +0x2C 0x68C6B0  // NAME 5 thunk confirmed [force 2]
 	virtual int Set_Sort_Level(int level);										// +0x30 0x68D690	// NAME 5 thunk confirmed; was Unknown_30
 	virtual TextureClass *Unknown_34();										// +0x34 0x68CBA0
-	virtual void Set_Count(int count);										// +0x50 0x68D790 (the count's text)	// NAME 5 thunk confirmed [count 1]; was Unknown_50
+	protected: virtual void Set_Count(int count); public:						// +0x50 0x68D790 (the count's text)	// NAME 5 thunk confirmed [count 1]; was Unknown_50: protected (MAE)
 
 	const std::string &Get_Filter() { return(Unknown44); }					// NAME 3 agree qwen+sonnet: what 0x68EB10 compares it with
 	InvDataClass *Peek_Inv_Data();											// 0x68D620  // NAME 2 builder: the assert '!Peek_Inv_Data()->Get_Client()'
@@ -53,13 +54,13 @@ public:
 	char Unknown54[4];														// +0x54
 };
 
-class InvItemRenderClass : public InventoryRenderClass  // NAME 5: thunk order A, binary.md 5.11
+class InvItemRenderClass : public InventoryRenderClass  // NAME 5 thunk confirmed
 {
 public:
-	InvItemRenderClass();													// 0x68D870
+	protected: InvItemRenderClass(); friend SlotDataRenderClass *Unknown_6A90A0(int kind, SlotDataInterface *iface, RenderObjClass *robj); public:	// 0x68D870  // NAME 5 thunk confirmed: protected constructor (IAE), the factory 0x6A90A0 a friend
 	virtual ~InvItemRenderClass();											// +0x04 0x68D8E0 (deleting 0x68D8B0)
-	virtual void Update_Render(bool force);									// +0x2C 0x68D9E0  // NAME 5: thunk order confirmed, binary.md 5.11
-	virtual void Set_Slot(int slot);										// +0x40 0x68D950  // NAME 5: thunk order confirmed, binary.md 5.11
+	virtual void Update_Render(bool force);									// +0x2C 0x68D9E0  // NAME 5 thunk confirmed [force 2]
+	virtual void Set_Slot(int slot);										// +0x40 0x68D950  // NAME 5 thunk confirmed [slot 2]
 	protected: virtual void Set_Count(int count); public:										// +0x50 0x68D900 (Unknown58's text)	// NAME 5 thunk confirmed [count 1]; was Unknown_50
 
 	bool Unknown_68DA20(bool force);										// 0x68DA20
@@ -68,21 +69,21 @@ public:
 	int TemplateID;															// +0x5C (-1)	// NAME 3 agree qwen+sonnet; was Unknown5C
 };
 
-class Unknown68DC20Class : public InventoryRenderClass	// NAME 1: neutral (D10)
+class InvEquipRenderClass : public InventoryRenderClass  // NAME 5 thunk confirmed; was Unknown68DC20Class
 {
 public:
-	Unknown68DC20Class();													// 0x68DC20
-	virtual ~Unknown68DC20Class();											// +0x04 0x68E120 (deleting 0x68DC90)
-	virtual bool Init(SlotDataClass *sd, RenderObjClass *robj);		// +0x08 0x68DCC0  // NAME 2 d24: override of the NAME 5 virtual
+	InvEquipRenderClass();  // NAME 2 builder: 0x68DC20
+	virtual ~InvEquipRenderClass();  // NAME 2 builder: +0x04 0x68E120 (deleting 0x68DC90)
+	virtual bool Init(SlotDataClass *sd, RenderObjClass *robj);		// +0x08 0x68DCC0  // NAME 5 thunk probable; was Unknown_08
 	virtual const char *Unknown_28(std::string *string);					// +0x28 0x68F510
 	virtual void Update_Render(bool force);									// +0x2C 0x68E360  // NAME 2 d24: override of the NAME 5 virtual
 	virtual void Unknown_3C();												// +0x3C 0x68E340  // NAME 1 neutral: sets FirstUpdate
 
-	RefCountPtr<RenderObjClass> OnIndicator;	// +0x58  // NAME 2 builder: 0x68DCC0's assert
-	RefCountPtr<RenderObjClass> OutOfAmmoIndicator;	// +0x5C  // NAME 2 builder: 0x68DCC0's assert
-	RefCountPtr<RenderObjClass> ValidityIndicator;	// +0x60  // NAME 2 builder: 0x68DCC0's assert
+	RefCountPtr<RenderObjClass> OnIndicator;	// +0x58  // NAME 5 assert: inv_render.cpp l.533
+	RefCountPtr<RenderObjClass> OutOfAmmoIndicator;	// +0x5C  // NAME 5 assert: inv_render.cpp l.536
+	RefCountPtr<RenderObjClass> ValidityIndicator;	// +0x60  // NAME 5 assert: inv_render.cpp l.539
 	RefCountPtr<RenderObjClass> WrongTargetTypeIndicator;	// +0x64 ('item_noskill')  // NAME 2: skill_render.cpp's, same model
-	RefCountPtr<RenderObjClass> RechargeIndicator;	// +0x68  // NAME 2 builder: 0x68DCC0's assert
+	RefCountPtr<RenderObjClass> RechargeIndicator;	// +0x68  // NAME 5 assert: inv_render.cpp l.545
 	ShortcutRangeGauge *RangeGauge;											// +0x6C (destructor 0x6A3F10)	// NAME 3 agree qwen+sonnet; was Unknown6C
 	float Unknown70;														// +0x70 (the range)
 	float Distance;														// +0x74 (-1)	// NAME 3 agree qwen+sonnet; was Unknown74

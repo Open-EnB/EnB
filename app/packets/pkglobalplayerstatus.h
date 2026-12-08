@@ -19,12 +19,12 @@
 #include "pk.h"
 
 // opcode 116 (0x0074, ?): vtable 0xB095F4, constructor 0x866870, 0x68 bytes
-class GlobalPlayerStatusPacketClass : public VirtualPacketClass  // NAME 5: thunk order A, binary.md 5.11
+class GlobalPlayerStatusPacketClass : public VirtualPacketClass  // NAME 5 thunk confirmed
 {
 public:
 	GlobalPlayerStatusPacketClass(int unknown0c, const char *unknown10, __int64 unknown58, int unknown60, int unknown64);	// 0x8667A0  // NAME 2: the stores (no caller left)
 	GlobalPlayerStatusPacketClass(PacketClass *raw);	// 0x866870
-	virtual PacketClass *Encode();	// +0x04 0x866930  // NAME 5: thunk order confirmed, binary.md 5.11
+	virtual PacketClass *Encode();	// +0x04 0x866930  // NAME 5 thunk confirmed
 	virtual bool Process_Packet(void *client);	// +0x08 0x868910 (clientstub.cpp l.245)
 	virtual int Get_Data_Size();	// +0x0C 0x866A40
 	virtual int Get_Debug_String(char *buffer, int len);	// +0x10 0x866A60  // NAME 5 thunk confirmed [buffer 2, len 2]; was Print

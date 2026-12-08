@@ -11,7 +11,7 @@ ClientProximityObjectClass::ClientProximityObjectClass(ClientClass *client, int 
 }
 
 // 0x70DC90
-DynamicObjectClass *ClientProximityObjectClass::Unknown_Dyn04()
+DynamicObjectClass *ClientProximityObjectClass::As_Dynamic_Object()  // NAME 2 builder
 {
 	return(this);
 }

@@ -29,7 +29,7 @@ DynamicWindowInterface::DynamicWindowInterface(ClientClass *client, const char *
 		name = "STANDARD_BLANK_WINDOW";
 	}
 	MainWindow = Create_NEW(new DynamicWindowClass(name, 4));
-	MainWindow->Set_Level(level);
+	MainWindow->Set_Sort_Level(level);
 	MainGadget = new DynamicWindowGadgetClass(MainWindow, GadgetClass::LEFTPRESS | GadgetClass::LEFTRELEASE | GadgetClass::RIGHTPRESS | GadgetClass::RIGHTRELEASE, 3, false);
 	MainGadget->Set_Sort_Order(1000);
 	MainGadget->Set_Dynamic_Object(MainWindow);
@@ -40,7 +40,7 @@ DynamicWindowInterface::DynamicWindowInterface(ClientClass *client, const char *
 DynamicWindowInterface::~DynamicWindowInterface()
 {
 	Unknown_58ADA0();
-	MainWindow->Remove_All(false);
+	MainWindow->Remove_All_Objects(false);
 	if (MainGadget) {
 		Unknown64.Remove_Gadget(MainGadget);
 		GadgetClass::Destroy(MainGadget);
@@ -57,7 +57,7 @@ void DynamicWindowInterface::Activate()
 		UnknownA4 = 0;
 		Vector2 size = MainWindow->Get_Min_Size();
 		MainWindow->Layout_Size(size);
-		MainWindow->Add_To_Scene((SceneClass *)View->Unknown_50());
+		MainWindow->Add_Scene((SceneClass *)View->Unknown_50());
 		InterfaceMemberClass::Activate();
 	}
 }
@@ -65,7 +65,7 @@ void DynamicWindowInterface::Activate()
 // 0x58A390
 void DynamicWindowInterface::Deactivate()
 {
-	MainWindow->Remove_From_Scene();
+	MainWindow->Remove_Scene();
 	InterfaceMemberClass::Deactivate();
 }
 
@@ -257,7 +257,7 @@ void DynamicWindowInterface::Remove_Object(DynamicWindowElement *object)
 {
 	FAIL_IF(!object) return;
 	RefCountPtr<DynamicWindowElement> element = RefCountPtr<DynamicWindowElement>(Create_Peek(object));
-	MainWindow->Remove_Child(element);
+	MainWindow->Remove(element);
 }
 // 0x58A7E0
 void DynamicWindowInterface::Add_Object(DynamicWindowRenderObjectClass *object, int row_index)
@@ -270,7 +270,7 @@ void DynamicWindowInterface::Remove_Object(DynamicWindowRenderObjectClass *objec
 {
 	FAIL_IF(!object) return;
 	RefCountPtr<DynamicWindowElement> element = Create_Peek(object);
-	MainWindow->Remove_Child(element);
+	MainWindow->Remove(element);
 }
 // 0x58A950
 void DynamicWindowInterface::Add_Element(const RefCountPtr<DynamicWindowElement> &element, int row_index)
@@ -282,7 +282,7 @@ void DynamicWindowInterface::Add_Element(const RefCountPtr<DynamicWindowElement>
 void DynamicWindowInterface::Remove_All(bool recursive)
 {
 	FAIL_IF(!MainWindow) return;
-	MainWindow->Remove_All(recursive);
+	MainWindow->Remove_All_Objects(recursive);
 }
 // 0x58A9F0
 void DynamicWindowInterface::Remove_Element(const RefCountPtr<DynamicWindowElement> &element)

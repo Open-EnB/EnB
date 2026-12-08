@@ -38,7 +38,7 @@ int ActionPacketClass::Get_Debug_String(char *buffer, int)  // NAME 5 thunk conf
 	return(sprintf(buffer, "%s {GameID=%d Action=%d Target %d OptionalVar %d}", "Action", GameID, Action, Unknown14, Unknown18));
 }
 
-Action2PacketClass::Action2PacketClass(int game_id, char action, const char *target, int optional_var) :
+ActionStringPacketClass::ActionStringPacketClass(int game_id, char action, const char *target, int optional_var) :  // NAME 2 builder [game_id 2, action 2, target 2, optional_var 2]
 	GameID(game_id),
 	Action(action),
 	Target(target),
@@ -46,7 +46,7 @@ Action2PacketClass::Action2PacketClass(int game_id, char action, const char *tar
 {
 }
 
-Action2PacketClass::Action2PacketClass(PacketClass *raw)
+ActionStringPacketClass::ActionStringPacketClass(PacketClass *raw)  // NAME 2 builder [raw 1]
 {
 	raw->Get_Data(&GameID);
 	raw->Get_Data(&Action);
@@ -54,7 +54,7 @@ Action2PacketClass::Action2PacketClass(PacketClass *raw)
 	raw->Get_Data(&OptionalVar);
 }
 
-PacketClass *Action2PacketClass::Encode()
+PacketClass *ActionStringPacketClass::Encode()
 {
 	PacketClass *raw = new PacketClass(45, Get_Data_Size());
 	raw->Add_Data(GameID);
@@ -64,12 +64,12 @@ PacketClass *Action2PacketClass::Encode()
 	return(raw);
 }
 
-int Action2PacketClass::Get_Data_Size()
+int ActionStringPacketClass::Get_Data_Size()  // NAME 2 builder
 {
 	return(PacketClass::Get_Size(Target) + sizeof(GameID) + sizeof(Action) + sizeof(OptionalVar));
 }
 
-int Action2PacketClass::Get_Debug_String(char *buffer, int)  // NAME 5 thunk confirmed [buffer 2]; was Print
+int ActionStringPacketClass::Get_Debug_String(char *buffer, int)  // NAME 5 thunk confirmed [buffer 2]; was Print
 {
 	return(sprintf(buffer, "%s {GameID=%d Action=%d Target %s OptionalVar %d}", "Action", GameID, Action, Target, OptionalVar));
 }
@@ -83,5 +83,5 @@ int Action2PacketClass::Get_Debug_String(char *buffer, int)  // NAME 5 thunk con
 **	  pkemit.py): members from the raw message's Get / Build's Add (sizes) and Print (types,
 **	  names: 'Name=%d'), the constructors' stores in the initialiser list.
 **	* The file name is provisional (provisional, pk + its first named class's name).
-**	* Opcode 45 (ACTION2, Action2PacketClass, declared in pkaction.h) is rebuilt here with opcode 44's class.
+**	* Opcode 45 (ACTION2, ActionStringPacketClass, declared in pkaction.h) is rebuilt here with opcode 44's class.
 */

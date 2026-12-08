@@ -28,7 +28,7 @@ ExprLexerImpl::~ExprLexerImpl()
 
 
 // @0x4C4CF0
-void ExprLexerImpl::Add_Matcher(int type, ExprLexerMatch *m)
+void ExprLexerImpl::Add_Match(int type, ExprLexerMatch *m)  // NAME 5 thunk probable [type 2, m 1]
 {
 
 	FAIL_IF(!m) return;
@@ -54,7 +54,7 @@ bool ExprLexerImpl::Has_Token() const
 
 
 // @0x4C5110
-bool ExprLexerImpl::Is_Error()
+bool ExprLexerImpl::Is_Error() const
 {
 	return !m_token.Is_Valid() && *m_cursor != '\0';
 }
@@ -117,10 +117,10 @@ void ExprLexerImpl::Reset()
 **	Reconstruction notes
 **
 **	client.exe 0x4C4980-0x4C569F by the FAIL_IFs (lines 34, 101) and the vtable 0xAEBADC: the constructor 0x4C4980,
-**	the destructors 0x4C4B10 / 0x4C4B40, Add_Matcher 0x4C4CF0, Get_Token 0x4C4F60, Has_Token 0x4C50F0, Has_Error
+**	the destructors 0x4C4B10 / 0x4C4B40, Add_Match 0x4C4CF0, Get_Token 0x4C4F60, Has_Token 0x4C50F0, Has_Error
 **	0x4C5110, Next 0x4C5150, Set_Source 0x4C5410, Reset 0x4C5530; the COMDATs this object places:
 **	~ExprLexer 0x4C4AC0 / deleting 0x4C4AE0, ~ExprLexerToken 0x4C4CA0 and the
-**	vector<pair<int, ExprLexerMatch *> > instances 0x4C5560-0x4C5650. Add_Matcher's pair is built by
+**	vector<pair<int, ExprLexerMatch *> > instances 0x4C5560-0x4C5650. Add_Match's pair is built by
 **	default and assigned (the client inlines all of insert's size() reads; a pair constructed from the two
 **	arguments, make_pair or a 3-argument insert leave the last one out of line). Next's non-empty match comes
 **	first (`best != 0`; `best == 0` first, or `best > 0`, swap the blocks).

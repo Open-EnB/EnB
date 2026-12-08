@@ -171,7 +171,7 @@ bool LoginTaskClass::Yield_Focus()
 }
 
 // 0x767D70
-int LoginTaskClass::Get_Run_Interval()
+int LoginTaskClass::Get_Interval()
 {
 	if (Kernel && Kernel->Render_Enabled && Kernel->Device_Ok) {
 		return 0;
@@ -179,7 +179,7 @@ int LoginTaskClass::Get_Run_Interval()
 	return 500;
 }
 
-// KernelEventClass's Flags as Pre_Run reads them (bit fields: shr / test 1)
+// KernelEventClass's Flags as Process_Input reads them (bit fields: shr / test 1)
 struct LoginFlagsStruct		// NAME 1 [LoginFlagsStruct]: neutral (D10)
 {
 	unsigned short Unknown00 : 12;
@@ -218,7 +218,7 @@ struct LoginFlagsStruct		// NAME 1 [LoginFlagsStruct]: neutral (D10)
 
 // The event's bit 12 through a bool accessor on a bit field (shr / test 1) and the +0x2C pointer in a local
 // 0x767DA0
-void LoginTaskClass::Pre_Run()
+void LoginTaskClass::Process_Input()  // NAME 2 builder
 {
 	if (Step < 16) {
 		FAIL_IF(!CharacterView) return;
@@ -792,7 +792,7 @@ void LoginTaskClass::Go_Back_Step()
 
 
 // 0x7697A0
-void LoginTaskClass::Set_Username(const char *name)
+void LoginTaskClass::Set_Login_Name(const char *name)  // NAME 5 thunk probable [name 2]
 {
 	delete Username;
 	Username = nstrdup(name);
@@ -918,7 +918,7 @@ bool LoginTaskClass::Unknown_64()
 
 
 // 0x769CE0
-void LoginTaskClass::Close_Global_Connection()
+void LoginTaskClass::Disconnect_Global()
 {
 	if (GlobalConnection) {
 		GlobalConnection->Close();
@@ -932,7 +932,7 @@ void LoginTaskClass::Close_Global_Connection()
 void LoginTaskClass::Delete_Character_View()
 {
 	if (CharacterView) {
-		CharacterView->Unknown_18(0);
+		CharacterView->On_Focus(0);
 		CharacterView->Shutdown();
 		delete CharacterView;
 		CharacterView = NULL;
@@ -1202,15 +1202,15 @@ void LoginTaskClass::Load_Login()
 	if (ini.Is_Loaded()) {
 		StringClass name;
 		ini.Get_String(name, LOGIN_DATA, LOGIN_NAME, LOGIN_NAME_DEFAULT);
-		Set_Username(name);
+		Set_Login_Name(name);
 		Set_Password(LOGIN_PASSWORD_DEFAULT);
 	} else {
-		Set_Username(LOGIN_NAME_DEFAULT);
+		Set_Login_Name(LOGIN_NAME_DEFAULT);
 		Set_Password(LOGIN_PASSWORD_DEFAULT);
 	}
 	const char *login = ArgvClass().Find_Value("-LOGIN");
 	if (login) {
-		Set_Username(login);
+		Set_Login_Name(login);
 	}
 	const char *password = ArgvClass().Find_Value("-PASSWORD");	// NAME 3 agree qwen+sonnet
 	if (password) {
@@ -1411,7 +1411,7 @@ bool GlobalSetReferrerResponsePacketClass::Process_Packet(void *client)
 /*
 **	Reconstruction notes (client.exe 0x767240-0x76BC40; vtable 0xB040D4, slots in tsk_login.h).
 **	Not rebuilt yet: the two constructors 0x767240 / 0x7675D0 (they inline Create_Character_View,
-**	line 947) and so the vtable's inline slots, Pre_Run 0x767DA0, 0x7683F0, 0x768CB0, 0x769110 (the
+**	line 947) and so the vtable's inline slots, Process_Input 0x767DA0, 0x7683F0, 0x768CB0, 0x769110 (the
 **	galaxy list's operator=), step 16 0x769E70 (Start_Game: a register-only near miss, stashed in
 **	docs/attempts/769E70), 0x76A370, the EA.Com ticket 0x76A7B0 (kcom's authFactory / iauth), 0x76AC60,
 **	and the avatar list's handler 0x76B520. Near misses in the tree: attempts.py list --lib app.

@@ -9,7 +9,7 @@
 **
 **	A SplitStringClass measured with a font (0x2C bytes, vtable 0xAECBAC): the widths come from the
 **	font's slots +0x24 / +0x28 at a 640-wide screen, from the base's without a font. Built on the stack
-**	by ManagedFontClass 0x6CF930 and LineDisplayInterface::Add_Line 0x5A7690, among nine others.
+**	by FontGroup 0x6CF930 and LineDisplayInterface::Add_Line 0x5A7690, among nine others.
 */
 
 

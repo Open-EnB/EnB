@@ -120,7 +120,7 @@ bool Stub_Focused = false;
 class FakeTaskClass : public KernelTaskClass
 {
 public:
-	virtual int Get_Run_Interval() { return 0; }
+	virtual int Get_Interval() { return 0; }
 	virtual bool Should_Delete() { return false; }
 };
 extern HWND Main_Window;
@@ -715,8 +715,8 @@ static void Test_Lists(SpaceClientClass *client)
 	Check((last == e1 || last == e2) && client->Get_Effect(40) == 0, "Remove_Effects 40 takes both, returns the last");
 	Check(client->Get_Effect(40 + 257) == e3, "297 left");
 	Check(client->Remove_Effect(41) == 0, "Remove_Effects 41: NULL");
-	delete e1;
-	delete e2;
+	Unknown_6E6A90(e1);
+	Unknown_6E6A90(e2);
 }
 
 // ------------------------------------------------------------------------- (2) DEBUG and the redirect
@@ -1205,9 +1205,9 @@ static void Test_Subtypes(SpaceClientClass *client)
 	Check(object24 != 0 && object24->Type == 24 && object24->BaseAsset == 900 && object24->Radius == 12.5f,
 		"CREATE 4 type 24 (game id 4100): in the table with its type, base asset and Set_Model's radius 12.5");
 	if (object24 != 0) {
-		Unknown70E2E0Class *type24 = (Unknown70E2E0Class *)object24;
+		ClientSurfaceObjectClass *type24 = (ClientSurfaceObjectClass *)object24;
 		DynamicObjectClass *proximity = type24;
-		Check((char *)proximity - (char *)type24 == 0x188 && proximity->Unknown_Dyn04() == proximity,
+		Check((char *)proximity - (char *)type24 == 0x188 && proximity->As_Dynamic_Object() == proximity,
 			"type 24's proximity object sits at +0x188 and its slot +0x04 (0x70DC90) returns itself");
 		Check(proximity->ProximityObject != 0 && proximity->ProximityObject->Owner == proximity,
 			"DynObj's constructor (0x44AC70) gave it a PxWrapper (a stand-in) that records its owner");
@@ -1223,7 +1223,7 @@ static void Test_Subtypes(SpaceClientClass *client)
 	Check(object28 != 0 && object28->Type == 28 && object28->Is_Turret(),
 		"CREATE 4 type 28 (game id 4200): in the table, and 0x6F5DC0 (SET_TARGET's test) says type 28");
 	if (object28 != 0) {
-		Unknown70E5A0Class *type28 = (Unknown70E5A0Class *)object28;
+		ClientTurretClass *type28 = (ClientTurretClass *)object28;
 		Check(type28->TargetID == -1 && type28->ParentID == -1 && type28->Bone == -1 && type28->Unknown1D0 == 1.0f,
 			"type 28's constructor (0x70E5A0): no target, no parent, no bone, +0x1D0 1.0");
 		Memory->Incoming.push_back(Set_Target_Message(id24, id28));
@@ -1339,7 +1339,7 @@ static FormationNode *Formation_Node(ClientObjectClass *object)
 	if (object == 0 || object->PositionalState == 0 || (object->PositionalState->Get_Type() != 8 && object->PositionalState->Get_Type() != 4)) {
 		return(0);
 	}
-	return((FormationNode *)((UnknownB027A0Class *)object->PositionalState)->Extrap);
+	return((FormationNode *)((TreePositionalStateClass *)object->PositionalState)->Extrap);
 }
 
 static void Test_Formation(SpaceClientClass *client)
@@ -1372,7 +1372,7 @@ static void Test_Formation(SpaceClientClass *client)
 		PositionalStateClass *state = f->PositionalState;
 		Memory->Incoming.push_back(Formation_Message(follower, leader, 20.0f, 0.0f, 0.0f));
 		client->Process_Packets();
-		Check(f->PositionalState == state && ((UnknownB027A0Class *)state)->Extrap != (StateNode *)fn,
+		Check(f->PositionalState == state && ((TreePositionalStateClass *)state)->Extrap != (StateNode *)fn,
 			"a second FORMATION 65 for 4301 updates its state in place (0x716220: a new extrapolator, the blend to the new node)");
 	}
 	client->AvatarID = saved;

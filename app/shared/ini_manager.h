@@ -22,7 +22,7 @@
 #include "..\..\wwlib\ini.h"
 
 // vtable 0xAEC6CC (0x24 bytes)
-class INIManager : public DefinitionManagerClass<INIClass>  // NAME 5: thunk order A, binary.md 5.11
+class INIManager : public DefinitionManagerClass<INIClass>  // NAME 5 thunk confirmed
 {
 public:
 	INIManager();															// 0x4EA080, in ini_manager.cpp: Get_INI calls it
@@ -32,8 +32,8 @@ public:
 		Free_Unused();
 	}
 
-	virtual INIClass *Create_Definition(const std::string &name);			// 0x4E9D40	// NAME 5 thunk probable; was Create
-	virtual void Destroy(INIClass *ini);								// 0x4E9DD0
+	private: virtual INIClass *Create_Definition(const std::string &name); public:			// 0x4E9D40	// NAME 5 thunk probable; was Create
+	virtual void Delete_Definition(INIClass *ini);								// 0x4E9DD0  // NAME 5 thunk probable; was Destroy
 
 	static DefinitionAutoPtr<INIClass> Get_INI(const std::string &name);	// 0x4E9E00  // NAME 2: what it does
 	static bool Split_Name(const std::string &name, std::string *ini_name, std::string *ini_section);	// 0x4EA5A0  // NAME 2: what it does

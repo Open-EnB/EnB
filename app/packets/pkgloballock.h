@@ -20,7 +20,7 @@
 
 // the base of GlobalLockRequestPacketClass, GlobalLockResponsePacketClass, GlobalLockReleasePacketClass:
 // vtable 0xB094F4, constructors 0x8653F0 / 0x865470 (inlined in the derived ones)
-class GlobalLockBasePacketClass : public VirtualPacketClass  // NAME 5: thunk order A, binary.md 5.11
+class GlobalLockBasePacketClass : public VirtualPacketClass  // NAME 5 thunk confirmed
 {
 public:
 	GlobalLockBasePacketClass(__int64 a, int b);	// 0x8653F0
@@ -43,7 +43,7 @@ public:
 	GlobalLockRequestPacketClass(__int64 a, int b, int x);	// 0x865590	// NAME 3 agree qwen+sonnet
 	GlobalLockRequestPacketClass(PacketClass *raw);	// 0x865630
 	virtual ~GlobalLockRequestPacketClass();	// NAME 3 agree qwen+sonnet
-	virtual PacketClass *Encode();	// +0x04 0x865710  // NAME 5: thunk order probable, binary.md 5.11
+	virtual PacketClass *Encode();	// +0x04 0x865710  // NAME 5 thunk probable
 	virtual bool Process_Packet(void *client);	// +0x08 0x8694E0 (clientstub.cpp l.434)
 	virtual int Get_Data_Size();	// +0x0C 0x8657E0
 	virtual int Get_Debug_String(char *buffer, int len);	// +0x10 0x865800  // NAME 5 thunk confirmed [buffer 2, len 2]; was Print
@@ -58,7 +58,7 @@ public:
 	GlobalLockResponsePacketClass(int x, __int64 a, int b);	// 0x865830	// NAME 3 agree qwen+sonnet
 	GlobalLockResponsePacketClass(PacketClass *raw);	// 0x8658D0
 	virtual ~GlobalLockResponsePacketClass();	// NAME 3 agree qwen+sonnet
-	virtual PacketClass *Encode();	// +0x04 0x8659B0  // NAME 5: thunk order confirmed, binary.md 5.11
+	virtual PacketClass *Encode();	// +0x04 0x8659B0  // NAME 5 thunk confirmed
 	virtual bool Process_Packet(void *client);	// +0x08 0x869510 (clientstub.cpp l.437)
 	virtual int Get_Data_Size();	// +0x0C 0x865A80
 	virtual int Get_Debug_String(char *buffer, int len);	// +0x10 0x865AA0  // NAME 5 thunk confirmed [buffer 2, len 2]; was Print
@@ -73,7 +73,7 @@ public:
 	GlobalLockReleasePacketClass(__int64 a);	// 0x865AD0	// NAME 3 agree qwen+sonnet
 	GlobalLockReleasePacketClass(PacketClass *raw);	// 0x865B50
 	virtual ~GlobalLockReleasePacketClass();	// NAME 3 agree qwen+sonnet
-	virtual PacketClass *Encode();	// +0x04 0x865C10  // NAME 5: thunk order confirmed, binary.md 5.11
+	virtual PacketClass *Encode();	// +0x04 0x865C10  // NAME 5 thunk confirmed
 	virtual bool Process_Packet(void *client);	// +0x08 0x869540 (clientstub.cpp l.440)
 	virtual int Get_Data_Size();	// +0x0C 0x865CE0
 	virtual int Get_Debug_String(char *buffer, int len);	// +0x10 0x865D00  // NAME 5 thunk confirmed [buffer 2, len 2]; was Print

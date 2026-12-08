@@ -25,7 +25,7 @@ struct KernelEventClass;
 // std::string, declared only: <string> would change the code of textgadg.cpp, which includes this one; stredit.cpp includes it itself
 namespace std { template<class _E> struct char_traits; template<class _Ty> class allocator; template<class _E, class _Tr, class _A> class basic_string; }
 
-class StringEditClass  // NAME 5: thunk order A, binary.md 5.11
+class StringEditClass  // NAME 5 thunk confirmed
 {
 public:
 	StringEditClass(int maxlen, const char *string, unsigned int flags, const char *chars);	// 0x84AA10 (String gets maxlen + 2 bytes)  // NAME 3 agree qwen+sonnet [maxlen, string 1 neutral, flags 1 neutral, chars 1 neutral]: the asserts' MaxLen / neutral
@@ -34,8 +34,8 @@ public:
 	bool Insert(const char *text);										// 0x84B020 (G_ASSERT 'StrLen == (int)strlen(String)': at the cursor)  // NAME 2: what it does
 	char *Get_String(int length = -1, char *buffer = NULL);				// 0x84B1B0 (-1: StrLen + 1; no buffer: a new one the caller deletes)  // NAME 3 agree qwen+sonnet [length 1 neutral, buffer 1 neutral]: what it does / neutral
 
-	void Set_String(std::basic_string<char, std::char_traits<char>, std::allocator<char> > &text);							// 0x84B200 (Clear, then Insert of the text)  // NAME 5: thunk order confirmed, binary.md 5.11
-	void Insert_String(std::basic_string<char, std::char_traits<char>, std::allocator<char> > &text);						// 0x84B270 (Insert with InsertMode on)  // NAME 5: thunk order confirmed, binary.md 5.11
+	void Set_String(std::basic_string<char, std::char_traits<char>, std::allocator<char> > &text);							// 0x84B200 (Clear, then Insert of the text)  // NAME 5 thunk confirmed [text 2]
+	void Insert_String(std::basic_string<char, std::char_traits<char>, std::allocator<char> > &text);						// 0x84B270 (Insert with InsertMode on)  // NAME 5 thunk confirmed [text 2]
 	bool Set_Cursor_Position(unsigned int position);								// 0x84B2B0 (true when it moved)	// NAME 5 thunk probable [position 1]; was Set_Cursor
 	bool Move_Cursor(int delta);										// 0x84B2F0 (true when it moved)  // NAME 3 agree qwen+sonnet [delta 1 neutral]: what it does / neutral
 

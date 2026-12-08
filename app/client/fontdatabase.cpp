@@ -44,20 +44,20 @@
 
 StringInfo::StringInfo()
 {
-	Reset();
+	Init();
 }
 
 
 StringInfo::StringInfo(const char *string_id, const char *text)
 {
-	Reset();
+	Init();
 	StringID = string_id;
 	Text = text;
 }
 
 
 // The first nine assignments inline (Store_Length called), the sounds' and the loop's call operator= (HL2, 2026-10-29)
-void StringInfo::Reset()
+void StringInfo::Init()
 {
 	StringID = "NewStringInfo";
 	Unknown04 = "";
@@ -1234,7 +1234,7 @@ bool FontInitStruct::Save_Fonts(FontDatabaseClass *fdb)
 {
 	FAIL_IF(!fdb) return false;
 	for (int i = 0; i < MAXFONTS; i++) {
-		StringOptionStruct *option = OptionManagerClass::Get_Instance()->Find_String(FontID[i]);	// NAME 2 builder
+		OptionStringClass *option = OptionManagerClass::Get_Instance()->Find_String(FontID[i]);	// NAME 2 builder
 		if (option != NULL) {
 			std::string text(option->Value);
 			int length = Name.length();
@@ -1268,7 +1268,7 @@ bool FontInitStruct::Save_Fonts(FontDatabaseClass *fdb)
 
 		}
 	}
-	OptionManagerClass::Get_Instance()->Save();
+	OptionManagerClass::Get_Instance()->Save_Options();
 	return true;
 }
 
@@ -1277,7 +1277,7 @@ bool FontInitStruct::Load_Saved_Font(unsigned int idx, FontDatabaseClass *fdb)
 {
 	FAIL_IF(idx >= MAXFONTS) return false;
 	FAIL_IF(!fdb) return false;
-	StringOptionStruct *option = OptionManagerClass::Instance->Find_String(FontID[idx]);
+	OptionStringClass *option = OptionManagerClass::Instance->Find_String(FontID[idx]);  // NAME 2 builder
 	if (option == NULL) return false;
 	std::string file_name(option->Value);
 	int length = Name.length();

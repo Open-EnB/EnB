@@ -125,7 +125,7 @@ bool AvatarDescriptionClass::Write(LinearBuffer *buffer)
 	buffer->Write(&Shirt_Secondary_Metal, 4);
 	buffer->Write(&Pants_Primary_Metal, 4);
 	buffer->Write(&Pants_Secondary_Metal, 4);
-	buffer->Write_String(Skeleton.c_str());
+	buffer->Write_Str(Skeleton.c_str());
 	int i;
 	for (i = 0; i < NUM_MORPH_WEIGHTS; i++) {
 		buffer->Write(&Body_Weight[i], 4);
@@ -793,7 +793,7 @@ void AvatarDescriptionClass::Set_Last_Name(const char *name, bool convert)
 }
 
 // 0x4C1780
-Vector3 AvatarDescriptionClass::Get_Body_Morph(int morph)
+Vector3 AvatarDescriptionClass::Get_Body_Morph_Target(int morph)  // NAME 5 thunk probable [morph 2]
 {
 	const char *names[5] = { "normal", "short_skinny", "short_fat", "tall_fat", "tall_skinny" };
 	Vector3 result(1.0F, 1.0F, 1.0F);
@@ -817,7 +817,7 @@ Vector3 AvatarDescriptionClass::Get_Body_Morph(int morph)
 }
 
 // 0x4C1930
-Vector3 AvatarDescriptionClass::Get_Head_Morph(int morph)
+Vector3 AvatarDescriptionClass::Get_Head_Morph_Target(int morph)  // NAME 5 thunk probable [morph 2]
 {
 	const char *names[5] = { "normal", "short_narrow", "short_wide", "long_wide", "long_narrow" };
 	Vector3 result(1.0F, 1.0F, 1.0F);

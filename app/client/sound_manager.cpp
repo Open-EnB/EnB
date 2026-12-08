@@ -85,7 +85,7 @@ void SoundManagerClass::Unknown_75B170(int channel)
 }
 
 // 0x75B2B0
-void SoundManagerClass::Unknown_75B2B0(int channel)
+void SoundManagerClass::Stop_Sound(int channel)  // NAME 5 thunk probable [channel 2]
 {
 	if (Sounds[channel]) {
 		Sounds[channel]->Stop(true);

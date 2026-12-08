@@ -61,29 +61,29 @@ int IncapacitanceDistressBeaconPacket::Get_Debug_String(char *buffer, int len)  
 	return(_snprintf(buffer, len, "Incapacitance Distress Beacon {GameID=%d, On=%s}", GameID, on));
 }
 
-Packet_008FClass::Packet_008FClass(int game_id) : GameID(game_id)
+IncapacitanceRequestRescuePacket::IncapacitanceRequestRescuePacket(int game_id) : GameID(game_id)  // NAME 2 builder [game_id 2]
 {
 }
 
-Packet_008FClass::Packet_008FClass(PacketClass *raw)
+IncapacitanceRequestRescuePacket::IncapacitanceRequestRescuePacket(PacketClass *raw)  // NAME 2 builder [raw 1]
 {
 	GameID = -1;
 	raw->Get_Data(&GameID);
 }
 
-PacketClass *Packet_008FClass::Encode()
+PacketClass *IncapacitanceRequestRescuePacket::Encode()
 {
 	PacketClass *raw = new PacketClass(143, Get_Data_Size());
 	raw->Add_Data(GameID);
 	return(raw);
 }
 
-int Packet_008FClass::Get_Data_Size()
+int IncapacitanceRequestRescuePacket::Get_Data_Size()  // NAME 2 builder
 {
 	return(sizeof(GameID));
 }
 
-int Packet_008FClass::Get_Debug_String(char *buffer, int len)  // NAME 5 thunk confirmed [buffer 2, len 2]; was Print
+int IncapacitanceRequestRescuePacket::Get_Debug_String(char *buffer, int len)  // NAME 5 thunk confirmed [buffer 2, len 2]; was Print
 {
 	return(_snprintf(buffer, len, "Request Rescue {GameID=%d}", GameID));
 }

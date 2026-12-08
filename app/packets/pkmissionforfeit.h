@@ -24,7 +24,7 @@ class MissionForfeitPacketClass : public VirtualPacketClass  // NAME 3 agree qwe
 public:
 	MissionForfeitPacketClass(int playerid, int id);	// 0x89C640	// NAME 3 agree qwen+sonnet
 	MissionForfeitPacketClass(PacketClass *raw);	// 0x89C6C0
-	virtual PacketClass *Encode();	// +0x04 0x89C760  // NAME 5: thunk order confirmed, binary.md 5.11
+	virtual PacketClass *Encode();	// +0x04 0x89C760  // NAME 5 thunk confirmed
 	virtual bool Process_Packet(void *client);	// +0x08 0x8687C0 (clientstub.cpp l.224)
 	virtual int Get_Data_Size();	// +0x0C 0x89C830
 	virtual int Get_Debug_String(char *buffer, int len);	// +0x10 0x89C850  // NAME 5 thunk confirmed [buffer 2, len 2]; was Print
@@ -34,12 +34,12 @@ public:
 };
 
 // opcode 135 (0x0087, MISSION_DISMISSAL): vtable 0xB0B2B4, constructor 0x89C900, 0x14 bytes
-class MissionDismissPacketClass : public VirtualPacketClass  // NAME 5: thunk order A, binary.md 5.11
+class MissionDismissPacketClass : public VirtualPacketClass  // NAME 5 thunk confirmed
 {
 public:
 	MissionDismissPacketClass(int playerid, int id);	// 0x89C880
 	MissionDismissPacketClass(PacketClass *raw);	// 0x89C900
-	virtual PacketClass *Encode();	// +0x04 0x89C9A0  // NAME 5: thunk order confirmed, binary.md 5.11
+	virtual PacketClass *Encode();	// +0x04 0x89C9A0  // NAME 5 thunk confirmed
 	virtual bool Process_Packet(void *client);	// +0x08 0x8687F0 (clientstub.cpp l.227)
 	virtual int Get_Data_Size();	// +0x0C 0x89CA70
 	virtual int Get_Debug_String(char *buffer, int len);	// +0x10 0x89CA90  // NAME 5 thunk confirmed [buffer 2, len 2]; was Print

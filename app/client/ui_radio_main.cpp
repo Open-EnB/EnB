@@ -171,7 +171,7 @@ void RadioMainInterface::Update_Texts()
 	RefCountPtr<FontSys> button1 = Create_Peek(TheFontManager->Get_Style("BUTTON01_CHT01", Interface_Mesh()));	// NAME 1: neutral (D10)
 	RefCountPtr<FontSys> button2 = Create_Peek(TheFontManager->Get_Style("BUTTON02_CHT01", Interface_Mesh()));	// NAME 1: neutral (D10)
 	RefCountPtr<FontSys> button3 = Create_Peek(TheFontManager->Get_Style("BUTTON03_CHT01", Interface_Mesh()));	// NAME 1: neutral (D10)
-	ManagedFontClass *font = TheFontManager->Find(Interface_Mesh());	// NAME 1: neutral (D10)
+	FontGroup *font = TheFontManager->Find(Interface_Mesh());	// NAME 1: neutral (D10)
 	char buffer[256];	// NAME 1: neutral (D10)
 	switch (State) {
 		case 0:

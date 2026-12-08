@@ -4,7 +4,7 @@
 #include "..\shared\g_assert.h"
 
 // 0x760360
-void EnvironmentMapManagerClass::Load(const char *env_map_ini_filename)
+void EnvironmentMapManagerClass::Init(const char *env_map_ini_filename)
 {
 	FAIL_IF(!env_map_ini_filename || !env_map_ini_filename[0]) return;
 

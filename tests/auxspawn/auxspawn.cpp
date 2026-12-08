@@ -147,9 +147,9 @@ static bool Decode_Aux(const std::string &message, const char *name, int game_id
 	LinearBuffer buf(packet->Data, packet->Size, 0x400, false);
 	int form = packet->Data[0];
 	bool result = root->Decode(buf, base);
-	bool ok = (form ? !result : result) && buf.Get_Pos() == buf.Size;
+	bool ok = (form ? !result : result) && buf.Get_Position() == buf.Size;
 	char detail[64];
-	sprintf(detail, "%s form, %d of %d bytes read", form ? "tree" : "record", buf.Get_Pos(), buf.Size);
+	sprintf(detail, "%s form, %d of %d bytes read", form ? "tree" : "record", buf.Get_Position(), buf.Size);
 	delete packet;
 	return Check(ok, name, detail);
 }
@@ -204,7 +204,7 @@ static void Compare(const char *name, AuxDataClass *server, AuxDataClass *client
 	Check(wrong == 0, name, detail);
 }
 
-// The fields a message carried: the client's frame step (Unknown_20) first takes up what came before it
+// The fields a message carried: the client's frame step (Clear_Changed) first takes up what came before it
 static std::string Changed_Fields(AuxDataClass *client)
 {
 	std::vector<DeltaItem *> leaves;
@@ -523,7 +523,7 @@ static void Spawn_And_Damage()
 	target.Root.HullPoints.Set_Value(1650.0f);
 	target.Root.ShieldPercent.Set(0.5f, DurationClass(hit));
 	Send_Aux(TARGET_ID, target.Encode(hit));
-	client_target.Unknown_20();
+	client_target.Clear_Changed();
 	if (Check(Wire.size() == 1, "damage: one update") && Decode_Aux(Wire[0], "AUX_DATA damage", TARGET_ID, &client_target, DurationClass(offset))) {
 		std::string changed = Changed_Fields(&client_target);
 		Check(changed == "ShieldPercent.EndTime ShieldPercent.StartValue HullPoints", "damage: only the hull and the shield's moved fields", changed.c_str());

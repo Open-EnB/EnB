@@ -11,12 +11,12 @@ class SpaceClientClass; class RenderObjClass;		// ww3d2's
 class FontSys;				// fontmanager.h's
 class DynamicWindowClass;	// dynamic_window_class.h's
 class Unknown51C800Class;	// unknown_51c800.h's
-class ButtonGadgetClass;	// gd_uimesh.h's
+class UIMeshBttnClass;	// gd_uimesh.h's
 
 // ui_ping.cpp's ping window (0xC0 bytes; the cockpit's 0x693230 makes it, tables 0xAF5768 / 0xAF575C / 0xAF5750):
 // the 'TSI05C' mesh with its 'color' button lit by the round trip time, the efficiency text, and a dialog box of
 // three rows (latency, data volume, efficiency) shown by key 1
-class PingInterface : public InterfaceMemberClass  // NAME 5: thunk order A, binary.md 5.11
+class PingInterface : public InterfaceMemberClass  // NAME 5 thunk confirmed
 {
 public:
 	PingInterface(SpaceClientClass *client);		// 0x5D7630 (0xC0 bytes)  // NAME 5 thunk confirmed builder [client 3 agree qwen+sonnet]: InterfaceMemberClass's: ctor takes SpaceClientClass *, family 3 of 17 (sigpass) / 4 of 27 (S2) slots, chance 7.2e-11
@@ -35,7 +35,7 @@ public:
 	RefCountPtr<Unknown51C800Class> Header;				// +0x94 ('HEADER_INFO')  // NAME 1: its style's
 	RefCountPtr<DynamicWindowClass> Unknown098;			// +0x98 ('DIALOG_BOX_INFO', 4: the rows)
 	RefCountPtr<Unknown51C800Class> Rows[3];			// +0x9C ('PING_INFO_0': latency, data volume, efficiency)  // NAME 3 agree qwen+sonnet: neutral
-	ButtonGadgetClass *Button;							// +0xA8 (the mesh's 'color', gadget 1)  // NAME 3 agree qwen+sonnet: neutral
+	UIMeshBttnClass *Button;							// +0xA8 (the mesh's 'color', gadget 1)  // NAME 3 agree qwen+sonnet: neutral
 	int Unknown0AC;										// +0xAC
 	int Unknown0B0;										// +0xB0
 	int Unknown0B4;										// +0xB4

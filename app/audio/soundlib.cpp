@@ -708,7 +708,7 @@ void SoundLibrary::Stop_Dialog()
 }
 
 
-bool SoundLibrary::Is_Dialog_Playing()
+bool SoundLibrary::Is_Dialog_Active()
 {
 	return (_CurrentDialog != NULL);
 }
@@ -821,7 +821,7 @@ void SoundLibrary::Apply_Volumes()
 void SoundLibrary::Load(const char *filename)
 {
 	file_auto_ptr file(_TheFileFactory, filename);
-	INIClass *ini = new SoundINIClass(*file);
+	INIClass *ini = new VectorINIClass(*file);  // NAME 2 builder
 	INISection *section = ini->Get_Section_List().First_Valid();
 	while (section != NULL) {
 		if (strcmp(section->Section, "SOUND_DEFAULTS") == 0) {

@@ -86,14 +86,14 @@ void PDAInterface::One_Time()
 	for (int i = 0; i < NUM_BUTTONS; i++) {
 		RenderObjClass *robj = InterfaceMesh->Get_Sub_Object_By_Name(PDAButtonNames[i]);
 		Unknown_496AE0(robj, 0);
-		Buttons[i] = new ButtonGadgetClass(robj, GadgetClass::LEFTPRESS | GadgetClass::LEFTRELEASE | GadgetClass::RIGHTPRESS | GadgetClass::RIGHTRELEASE, 3);
+		Buttons[i] = new UIMeshBttnClass(robj, GadgetClass::LEFTPRESS | GadgetClass::LEFTRELEASE | GadgetClass::RIGHTPRESS | GadgetClass::RIGHTRELEASE, 3);
 		robj->Release_Ref();
 		Unknown64.Unknown_6870E0(Buttons[i], i + 1, NULL, 1, 0);
 		GadgetClass::Set_Tooltip(Buttons[i], "UI_CPIT", PDAButtonNames[i]);
 	}
 
 	Unknown64.Unknown_6870E0(new UIBackGadget(InterfaceMesh), 0xE, View, 1, 0);
-	Experience = new ExperienceBarsClass(InterfaceMesh.Peek(), this);
+	Experience = new ExperienceDisplayClass(InterfaceMesh.Peek(), this);
 	Initialize();
 }
 
@@ -453,7 +453,7 @@ void PDAInterface::Change_View(UIViewClass *view, bool arg)
 
 
 // 0x694BE0
-void PDAInterface::Add_Keys(ControlKeysManager *manager)
+void PDAInterface::Install_Control_Keys(ControlKeysManager *manager)
 {
 	FAIL_IF(!manager) return;
 	manager->Add_Keys_To_List(&KeyList, std::string("Toggle Ping"), (void *)6, 0);

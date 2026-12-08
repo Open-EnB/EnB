@@ -23,7 +23,7 @@ class RequestTimePacketClass : public VirtualPacketClass  // NAME 3 agree qwen+s
 public:
 	RequestTimePacketClass();	// 0x8AAD50	// NAME 3 agree qwen+sonnet
 	RequestTimePacketClass(PacketClass *raw);	// 0x8AADE0
-	virtual PacketClass *Encode();	// +0x04 0x8AAE70  // NAME 5: thunk order confirmed, binary.md 5.11
+	virtual PacketClass *Encode();	// +0x04 0x8AAE70  // NAME 5 thunk confirmed
 	virtual bool Process_Packet(void *client);	// +0x08 0x867AD0 (clientstub.cpp l.17)
 	virtual int Get_Data_Size();	// +0x0C 0x8AAF40
 	virtual int Get_Debug_String(char *buffer, int len);	// +0x10 0x8AAF60  // NAME 5 thunk confirmed [buffer 2, len 2]; was Print
@@ -39,7 +39,7 @@ class SetClientTimePacketClass : public VirtualPacketClass  // NAME 5 thunk conf
 public:
 	SetClientTimePacketClass(unsigned int client_sent, unsigned int server_received);	// 0x8AAFA0
 	SetClientTimePacketClass(PacketClass *raw);	// 0x8AB060
-	virtual PacketClass *Encode();	// +0x04 0x8AB120  // NAME 5: thunk order confirmed, binary.md 5.11
+	virtual PacketClass *Encode();	// +0x04 0x8AB120  // NAME 5 thunk confirmed
 	virtual bool Process_Packet(void *client);	// +0x08 0x737960 (cpacket.cpp, shape residue)
 	virtual int Get_Data_Size();	// +0x0C 0x8AB200
 	virtual int Get_Debug_String(char *buffer, int len);	// +0x10 0x8AB220  // NAME 5 thunk confirmed [buffer 2, len 2]; was Print

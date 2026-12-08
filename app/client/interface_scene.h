@@ -47,7 +47,7 @@ protected:
 
 public:
 	bool InsideSortListRender;								// +0x98 (set while the sort list draws: the scene's own render skips)  // NAME 3 agree qwen+sonnet: neutral
-	bool InsideRenderWithPIPScenes;							// +0x99  // NAME 2: the assert's
+	bool InsideRenderWithPIPScenes;							// +0x99  // NAME 5 assert: interface_scene.cpp l.147
 	InterfaceStaticSortListClass *SSL;						// +0x9C (the asserts' 'ssl')  // NAME 2: the asserts'
 };
 

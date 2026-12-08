@@ -36,9 +36,9 @@ void PetitionPlayerInterface::One_Time()
 			GadgetClass *button = Add_Button(i, Unknown_B840F8[i], Unknown_B84118[i - 1]);	// NAME 3 agree qwen+sonnet: neutral (D10)
 			Buttons[i] = button;
 			GadgetClass::Set_Tooltip(button, "UI_PETITION_PLAYER", Unknown_B84134[i - 1]);
-			((Unknown_66B770Class *)button)->Unknown60 = (((Unknown_66B770Class *)button)->Unknown60 & ~3) | 4;
-			((Unknown_66B770Class *)button)->Unknown5C_03 = false;
-			RenderObjClass *robj = ((Unknown_66B770Class *)button)->RObj;	// NAME 3 agree qwen+sonnet: neutral (D10)
+			((RenderObjButtonClass *)button)->Unknown60 = (((RenderObjButtonClass *)button)->Unknown60 & ~3) | 4;
+			((RenderObjButtonClass *)button)->Unknown5C_03 = false;
+			RenderObjClass *robj = ((RenderObjButtonClass *)button)->RObj;	// NAME 3 agree qwen+sonnet: neutral (D10)
 			Unknown_496110(robj, 0.33f, 0.33f, 0.99f);
 		}
 		Vector3 offset(0.0f, 0.0f, 0.0f);	// NAME 1: neutral (D10)

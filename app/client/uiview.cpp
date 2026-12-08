@@ -295,21 +295,21 @@ bool UIViewClass::Remove_PIP_Scene(const RefCountPtr<SimpleSceneClass> &scene)
 }
 
 // 0x65B810 (deleting destructor 0x65B880; the implicit destructor's out-of-line copy is mainview.cpp's 0x50B930)
-Unknown65B810ViewClass::Unknown65B810ViewClass(ClientTaskClass *task, int arg) :
+UIClientViewClass::UIClientViewClass(ClientTaskClass *task, int arg) :  // NAME 2 builder
 	UIViewClass(task, 0),
 	Client(task->Client)
 {
 }
 
 // 0x65B8B0: slot +0x10
-void Unknown65B810ViewClass::Shutdown()
+void UIClientViewClass::Shutdown()  // NAME 2 builder
 {
 	Client = NULL;
 	UIViewClass::Shutdown();
 }
 
 // 0x65B8D0: slot +0x44: the client's software mouse
-LoginUnknown18Class *Unknown65B810ViewClass::Unknown_44()
+LoginUnknown18Class *UIClientViewClass::Unknown_44()
 {
 	if (Client) {
 		return(Client->Mouse);
@@ -321,7 +321,7 @@ LoginUnknown18Class *Unknown65B810ViewClass::Unknown_44()
 **	Notes (LD4, 2026-10-29)
 **
 **	uiview.cpp is UIViewClass, the views' base (sclient.h; its own base is view.cpp's ViewClass, 0x6B4480 /
-**	0x6B45D0), and the second view Unknown65B810ViewClass (0x65B810, the base of the main, loading and 3-D movie
+**	0x6B45D0), and the second view UIClientViewClass (0x65B810, the base of the main, loading and 3-D movie
 **	views): client 0x65A6C0-0x65B8E0 (appfile.py show app\client\uiview.cpp). The class is named by the profile
 **	label 'UIViewClass::Render' (0x65B330) and the FAIL_IFs' __FILE__ 'e:\build\beta\G\app\Client\uiview.cpp'
 **	(lines 234, 257, 268, 271, 274). +0x20 is a RefCountPtr<CameraClass>: Init assigns it through Create_NEW

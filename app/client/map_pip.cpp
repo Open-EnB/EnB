@@ -32,8 +32,8 @@ MapPIPClass::MapPIPClass(SpaceClientClass *client, bool arg) :
 {
 	Scene->Set_Ambient_Light(Vector3(1.0f, 1.0f, 1.0f));
 	if (arg) {
-		Unknown48 = Create_NEW(new StarmapPIPLineClass);
-		Unknown4C = Create_NEW(new StarmapPIPLineClass);
+		Unknown48 = Create_NEW(new StarmapIndicatorLineClass);
+		Unknown4C = Create_NEW(new StarmapIndicatorLineClass);
 	}
 }
 
@@ -169,7 +169,7 @@ bool MapPIPClass::Unknown_08()
 		}
 		return(false);
 	}
-	Unknown_0C(false);
+	Activate(false);
 	if (ViewportGadget) {
 		Interface->Unknown64.Remove_Gadget(ViewportGadget);
 		GadgetClass::Destroy(ViewportGadget);
@@ -200,7 +200,7 @@ bool MapPIPClass::Unknown_08()
 
 
 
-bool MapPIPClass::Unknown_0C(bool on)
+bool MapPIPClass::Activate(bool on)  // NAME 2 builder
 {
 	FAIL_IF(!Interface) {
 		return(false);
@@ -264,6 +264,6 @@ bool MapPIPClass::Is_Active()
 **	Reconstruction notes.
 **
 **	Placed by the client's __FILE__ 0xB909E0 (the FAIL_IFs of 0x692B30, 0x692D40, 0x692E00). The object runs 0x6927C0-0x693060+:
-**	the object before it ends before 0x6927C0 (the triage's lead is loadingview, unchecked) and RefCountPtr<StarmapPIPLineClass>'s Create_NEW (0x693060) closes it.
+**	the object before it ends before 0x6927C0 (the triage's lead is loadingview, unchecked) and RefCountPtr<StarmapIndicatorLineClass>'s Create_NEW (0x693060) closes it.
 **	0x692E00's off branch tests +0x48 and removes +0x4C, then tests +0x4C and removes +0x48: the client's, kept.
 */

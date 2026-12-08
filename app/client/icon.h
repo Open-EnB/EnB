@@ -8,7 +8,7 @@
 class INIClass;
 class TextureClass;
 
-// An INI section's tooltip, user data and texture: the base of acticon.cpp's ActionClass (action.ini's
+// An INI section's tooltip, user data and texture: the base of acticon.cpp's ActionIconClass (action.ini's
 // 'Action%04d' sections, read by 0x6766E0). Table 0xAFC788 (one slot: the deleting destructor 0x685F40), 0x14 bytes.
 class IconClass  // NAME 5 thunk confirmed; was Unknown_685E80Class: 5 of 5 slots land, chance 6.6e-10 (FS 2026-12-04)
 {

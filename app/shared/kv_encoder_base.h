@@ -47,9 +47,9 @@ class KVEncoderDataClass  // NAME 2: after the asserts' Data
 {
 public:
 	std::list<std::string> PrefixList;	// +0x00
-	std::list<int> FlagList;				// +0x0C the saved Flags (Push_Flags)
+	std::list<int> FlagList;  // NAME 2 builder: +0x0C the saved Flags (Flags_Push)
 	int Flags;									// +0x18  // NAME 3 agree qwen+sonnet: after the asserts' FlagList
-	std::string Unknown1C;				// +0x1C the prefixes joined (Pop_Prefix rebuilds it)
+	std::string Unknown1C;  // NAME 1 neutral: +0x1C the prefixes joined (Prefix_Pop rebuilds it)
 	std::string Unknown2C;				// +0x2C
 };
 
@@ -61,13 +61,13 @@ public:
 	virtual ~KVEncoderBaseClass();												// +0x00 0x4B3B90 (deleting 0x4B3B10)
 
 	protected: const char *Make_Key(const char *name);									// 0x4B3D60 the prefixes, then name  // NAME 2: describes what it does
-	public: void Push_Prefix(const char *name);											// 0x4B40F0  // NAME 2: describes what it does
-	void Pop_Prefix();																// 0x4B4300  // NAME 3 agree qwen+sonnet: describes what it does
-	void Set_Prefix(const char *prefix);										// 0x4B45B0 (the constructor inlines it)  // NAME 3 agree qwen+sonnet: describes what it does
-	int Get_Flags() const;															// 0x4B3F30  // NAME 3 agree qwen+sonnet: describes what it does
-	void Set_Flags(int flags);														// 0x4B3F70  // NAME 3 agree qwen+sonnet: describes what it does
-	void Push_Flags();																// 0x4B3FC0  // NAME 3 agree qwen+sonnet: describes what it does
-	void Pop_Flags();																	// 0x4B4050  // NAME 3 agree qwen+sonnet: describes what it does
+	public: void Push_Prefix_String(const char *name);											// 0x4B40F0  // NAME 5 thunk probable [name 2] ; was Push_Prefix
+	void Prefix_Pop();																// 0x4B4300  // NAME 5 thunk probable; was Pop_Prefix
+	void Prefix_Set(const char *prefix);										// 0x4B45B0 (the constructor inlines it)  // NAME 5 thunk probable [prefix 2] ; was Set_Prefix
+	int Flags_Get() const;															// 0x4B3F30  // NAME 5 thunk probable; was Get_Flags
+	void Flags_Set(int flags);														// 0x4B3F70  // NAME 5 thunk probable [flags 2] ; was Set_Flags
+	void Flags_Push();																// 0x4B3FC0  // NAME 5 thunk probable; was Push_Flags
+	void Flags_Pop();																	// 0x4B4050  // NAME 5 thunk probable; was Pop_Flags
 	// the two bit classes of mask that Flags has (even bits 0x155, odd bits 0x2AA)
 	void Unknown_Test(int mask, bool &even, bool &odd);						// 0x4B4820
 	// hands value to a new pair if mask has either bit class (deletes it otherwise)

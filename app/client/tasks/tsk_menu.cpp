@@ -45,7 +45,7 @@ bool MainMenuTaskClass::Yield_Focus()
 }
 
 // 0x76BD70
-void MainMenuTaskClass::Pre_Run()
+void MainMenuTaskClass::Process_Input()  // NAME 2 builder
 {
 	KernelEventClass event;
 	event.Key = 0x43;
@@ -85,7 +85,7 @@ void MainMenuTaskClass::Handle_Input(KernelEventClass *event)
 
 /*
 **	Reconstruction notes (client.exe 0x76BC50-0x76BF2F; vtable 0xB04228, slots in tsk_menu.h).
-**	Pre_Run builds a zeroed event with key 0x43 each cycle, so the first cycle with the focus
+**	Process_Input builds a zeroed event with key 0x43 each cycle, so the first cycle with the focus
 **	starts the login task: MenuTask's own key handling (0x51 stops the kernel) is reachable only
 **	through that call. 0x76BF10 (a guarded static, atexit 0x42B320: every tasks object has it)
 **	comes from a header the client's file includes and isn't rebuilt.

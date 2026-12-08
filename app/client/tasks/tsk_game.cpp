@@ -39,7 +39,7 @@ ClientTaskClass::~ClientTaskClass()
 		Master_Connection = NULL;
 	}
 	if (Client) {
-		OptionManagerClass::Instance->Save();
+		OptionManagerClass::Instance->Save_Options();
 		delete Client;
 		Client = NULL;
 	}
@@ -62,7 +62,7 @@ bool ClientTaskClass::Init(KernelClass *kernel, CharacterTicketClass *ticket, co
 	Login_Key = login_key;
 	Client = new SpaceClientClass(this);
 	Ticket = Client->Ticket = *ticket;
-	OptionManagerClass::Get_Instance()->Load(ticket->Character_ID, Client);
+	OptionManagerClass::Get_Instance()->Load_Options(ticket->Character_ID, Client);
 	fontDatabase->Load_Saved_Fonts();
 	SoundLibrary::Apply_Volumes();
 	Client->Kernel = kernel;
@@ -116,7 +116,7 @@ void ClientTaskClass::Run()
 			break;
 
 		case MODE_SECTOR:
-			Sector();
+			Process_Sector();
 			break;
 
 		case MODE_LEAVING:
@@ -156,10 +156,10 @@ void ClientTaskClass::Join()
 			delete Master_Connection;
 			Master_Connection = NULL;
 			Unknown_Log("HANDOFF:WRN", "Master connection died!  About to reconnect....");
-			Connect_Master();
+			Connect_To_Master();
 		}
 	} else {
-		Connect_Master();
+		Connect_To_Master();
 	}
 	Master_Connection->Send_Packet(&MasterJoinPacketClass(Ticket));
 	Set_Mode(MODE_WAIT_FOR_REDIRECT);
@@ -173,7 +173,7 @@ void ClientTaskClass::Join()
 
 
 // 0x7668E0
-void ClientTaskClass::Connect_Master()
+void ClientTaskClass::Connect_To_Master()
 {
 	G_ASSERT(Master_Connection == NULL);
 	Unknown_Log("HANDOFF:INF", "Connecting to master server....");
@@ -233,7 +233,7 @@ void ClientTaskClass::Wait_For_Redirect()
 
 
 // 0x766AB0
-void ClientTaskClass::Redirect(unsigned long ip, unsigned short port)
+void ClientTaskClass::Redirect_To(unsigned long ip, unsigned short port)  // NAME 5 thunk probable [ip 1, port 2]
 {
 	G_ASSERT(Mode == MODE_WAIT_FOR_REDIRECT);
 	Client->Connect(ip, port);
@@ -258,7 +258,7 @@ void ClientTaskClass::Redirect(unsigned long ip, unsigned short port)
 
 
 // 0x766BD0
-void ClientTaskClass::Sector()
+void ClientTaskClass::Process_Sector()
 {
 	G_ASSERT(Mode == MODE_SECTOR);
 	G_ASSERT(Client);
@@ -273,7 +273,7 @@ void ClientTaskClass::Sector()
 			KernelClass *kernel = Kernel;
 			kernel->Remove_Task(this);
 			LoginTaskClass *task = new LoginTaskClass(1);
-			task->Set_Username(Username.c_str());
+			task->Set_Login_Name(Username.c_str());
 			task->Set_Password(Password.c_str());
 			kernel->Add_Task(task);
 			kernel->Set_Focus(task);
@@ -285,7 +285,7 @@ void ClientTaskClass::Sector()
 			KernelClass *kernel = Kernel;
 			kernel->Remove_Task(this);
 			LoginTaskClass *task = new LoginTaskClass(7);
-			task->Set_Username(Username.c_str());
+			task->Set_Login_Name(Username.c_str());
 			task->Set_Password(Password.c_str());
 			if (task->Unknown_64()) {
 				task->Set_Step(7, false);
@@ -349,7 +349,7 @@ bool ClientRedirectPacketClass::Process_Packet(void *client)
 	ClientTaskClass *task = (ClientTaskClass *)client;
 	Unknown_Log("HANDOFF:INF", "Redirect packet received.");
 	G_ASSERT(task);
-	task->Redirect(IP, Port);
+	task->Redirect_To(IP, Port);
 	return true;
 }
 
@@ -390,7 +390,7 @@ void ClientTaskClass::Set_Mode(int mode)
 				KernelClass *kernel = Kernel;
 				kernel->Remove_Task(this);
 				LoginTaskClass *task = new LoginTaskClass(1);
-				task->Set_Username(Username.c_str());
+				task->Set_Login_Name(Username.c_str());
 				task->Set_Password(Password.c_str());
 				kernel->Add_Task(task);
 				kernel->Set_Focus(task);
@@ -404,7 +404,7 @@ void ClientTaskClass::Set_Mode(int mode)
 }
 
 // 0x7671E0
-int ClientTaskClass::Get_Run_Interval()
+int ClientTaskClass::Get_Interval()
 {
 	if (Kernel && Kernel->Render_Enabled && Kernel->Device_Ok) {
 		return 0;
@@ -416,6 +416,6 @@ int ClientTaskClass::Get_Run_Interval()
 **	Reconstruction notes (client.exe 0x765F80-0x767230; vtable 0xB03FF4, slots in tsk_game.h).
 **	LoginTaskClass's step 5 (0x769E70) makes the task with the login's name and password and calls
 **	Init with the kernel, the ticket, the 'lkey' string and the master server's address. Sector
-**	inlines Leave_Sector (line 363 appears in both). After Get_Run_Interval: a guarded static (atexit
+**	inlines Leave_Sector (line 363 appears in both). After Get_Interval: a guarded static (atexit
 **	0x42B320, <string>'s std::ctype id, every tasks object has it).
 */

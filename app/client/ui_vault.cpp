@@ -115,7 +115,7 @@ void VaultInterface::One_Time()	// NAME 1 neutral
 	FAIL_IF(!InterfaceMesh) return;
 	TheFontManager->Add(InterfaceMesh.Peek());
 	Unknown58.Add_Render_Object(InterfaceMesh.Peek(), NULL);
-	bool made = Create_Slots(InterfaceMesh.Peek(), "VAULT00.C%02d", 36);
+	bool made = Create_Buttons(InterfaceMesh.Peek(), "VAULT00.C%02d", 36);  // NAME 2 builder
 	SlotDataGadget *first_bttn = made ? Buttons[0] : NULL;
 
 
@@ -133,11 +133,11 @@ void VaultInterface::One_Time()	// NAME 1 neutral
 		RenderObjClass *robj = InterfaceMesh->Get_Sub_Object_By_Name(VaultButtonNames[i]);
 		Unknown_496AE0(robj, 0);
 		if (i + 37 == 38) {
-			Buttons3[i] = new ButtonGadgetClass(robj, GadgetClass::LEFTPRESS | GadgetClass::LEFTRELEASE, 3);
+			Buttons3[i] = new UIMeshBttnClass(robj, GadgetClass::LEFTPRESS | GadgetClass::LEFTRELEASE, 3);
 		} else if (i + 37 == 39) {
-			Buttons3[i] = new ButtonGadgetClass(robj, GadgetClass::RIGHTPRESS | GadgetClass::RIGHTRELEASE, 3);
+			Buttons3[i] = new UIMeshBttnClass(robj, GadgetClass::RIGHTPRESS | GadgetClass::RIGHTRELEASE, 3);
 		} else {
-			Buttons3[i] = new ButtonGadgetClass(robj, GadgetClass::LEFTPRESS | GadgetClass::LEFTRELEASE | GadgetClass::RIGHTPRESS | GadgetClass::RIGHTRELEASE, 3);
+			Buttons3[i] = new UIMeshBttnClass(robj, GadgetClass::LEFTPRESS | GadgetClass::LEFTRELEASE | GadgetClass::RIGHTPRESS | GadgetClass::RIGHTRELEASE, 3);
 		}
 		GadgetClass::Set_Tooltip(Buttons3[i], "UI_VAULT", VaultButtonNames[i]);
 		Buttons3[i]->Set_Sort_Order(first);
@@ -186,7 +186,7 @@ void VaultInterface::Deactivate()
 {
 	if (Active) {
 		if (OptionManagerClass::Instance) {
-			OptionManagerClass::Instance->Save();
+			OptionManagerClass::Instance->Save_Options();
 		}
 		Filter->Deactivate();
 		InventoryInterface::Deactivate();
@@ -240,7 +240,7 @@ bool VaultInterface::Process_Input(int key)
 	SoundLibrary::Play_2D_Sound("TextClick03.wav", 2);
 	FilterName = Filter->Get_Selected_Text();
 	if (FilterName.size() != 0) {
-		StringOptionStruct *option = OptionManagerClass::Instance->Find_String("Inv_Filter_Vault");
+		OptionStringClass *option = OptionManagerClass::Instance->Find_String("Inv_Filter_Vault");  // NAME 2 builder
 		if (option) {
 			option->Value = FilterName.c_str();
 		}
@@ -279,12 +279,12 @@ void VaultInterface::Change_Sort(bool reverse)
 		Client->As_Space_Client()->Unknown_74D990(CHAT_TYPE_CONTEXT, buffer, 0);
 		Client->Send_Packet(&InvSortPacketClass(Client->Get_Avatar_ID(), (InventoryEnum)3, sort1, sort2, sort3, SortReverse));
 		if (reverse) {
-			BoolOptionStruct *option = options->Find_Bool("Inv_Sort_Vault_Reverse");
+			OptionBoolClass *option = options->Find_Bool("Inv_Sort_Vault_Reverse");  // NAME 2 builder
 			if (option) {
 				option->Value = SortReverse;
 			}
 		} else {
-			IntOptionStruct *option = options->Find_Int("Inv_Sort_Vault");
+			OptionIntClass *option = options->Find_Int("Inv_Sort_Vault");  // NAME 2 builder
 			if (option) {
 				option->Value = SortIndex;
 			}

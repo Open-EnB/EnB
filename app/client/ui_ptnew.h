@@ -49,8 +49,8 @@ public:
 	void Make_Buttons();						// (inline in 0x5DFDE0: the rows' and the page's buttons, once)  // NAME 3 agree qwen+sonnet; was Unknown_Make_Buttons: neutral (D10)
 
 	LayerClass Layer;									// +0x84 (a copy of the constructor's layer)  // NAME 3 agree qwen+sonnet: what it holds
-	RenderObjClass *ListScreen;							// +0xA8 ('TLI11A')  // NAME 2 builder: the G_ASSERT's
-	RenderObjClass *DescScreen;							// +0xAC ('TLI07A')  // NAME 2 builder: the G_ASSERT's
+	RenderObjClass *ListScreen;							// +0xA8 ('TLI11A')  // NAME 5 assert: ui_ptnew.cpp l.92
+	RenderObjClass *DescScreen;							// +0xAC ('TLI07A')  // NAME 5 assert: ui_ptnew.cpp l.93
 	UISliderGadget *ScrollBar;				// +0xB0 (the list's scroll bar)	// NAME 3 agree qwen+sonnet; was Unknown0B0
 	NewsListClass *NewsList;						// +0xB4 (pt_data.cpp's news list)	// NAME 3 agree qwen+sonnet; was Unknown0B4
 	std::vector<UIPTNewRowStruct *> Rows;			// +0xB8 (the rows)	// NAME 3 agree qwen+sonnet; was Unknown0B8

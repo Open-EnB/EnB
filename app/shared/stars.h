@@ -79,7 +79,7 @@ public:
 // NAME 2: loads stars.ini for a system number (0x4829E0)
 	void							Init(int system);
 // NAME 2: deletes the layers (0x482920)
-	void							Free_Layers(void);
+	void							Reset(void);  // NAME 5 thunk probable; was Free_Layers
 // NAME 2: the polygon budget at +0xA0
 	void							Set_Budget(unsigned int budget)	{ Budget = budget; }	// NAME 3 agree qwen+sonnet
 	unsigned int				Get_Budget(void) const				{ return Budget; }

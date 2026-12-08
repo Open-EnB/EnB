@@ -491,7 +491,7 @@ void NLPClass::Unknown_78F050(const char *text, int len, NLPLexiconClass *lexico
 						}
 						PersonalityClass::BAnimStruct *gesture = Personality->Find_BAnim(name);	// NAME 2 builder
 						int number;	// NAME 2 builder
-						if (gesture != NULL || (number = Personality->Get_Mood_Number(name)) >= 0) {
+						if (gesture != NULL || (number = Personality->Get_Mood(name)) >= 0) {
 							if (gesture != NULL) {
 								for (int i = 0; i < count; i++) {	// NAME 2 builder
 									if (start[i] != '\0' && start[i] != ' ') {

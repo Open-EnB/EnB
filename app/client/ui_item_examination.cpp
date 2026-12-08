@@ -90,7 +90,7 @@ ItemExaminationInterface::ItemExaminationInterface(SpaceClientClass *client, con
 	G_ASSERT(CloseButton);
 	if (CloseButton) {
 		DynamicWindowGadgetClass *gadget = new DynamicWindowGadgetClass(CloseButton, GadgetClass::LEFTPRESS | GadgetClass::LEFTRELEASE | GadgetClass::RIGHTPRESS | GadgetClass::RIGHTRELEASE, 3, false);	// NAME 2 builder
-		gadget->Set_Unknown14("Close this window");
+		gadget->Set_ToolTip("Close this window");
 		gadget->Unknown2C_06 = false;
 		Add_Gadget(gadget, 1, -2);
 		gadget->Set_Sort_Order(-1000);

@@ -68,7 +68,7 @@ public:
 	unsigned int NextCallTime;													// +0x64  // NAME 2: what it holds
 };
 
-class SoundLibrary  // NAME 5: thunk order A, binary.md 5.11
+class SoundLibrary  // NAME 5 thunk confirmed
 {
 public:
 	static void Init();															// 0x43E8D0  // NAME 2: what it does
@@ -83,7 +83,7 @@ public:
 	static AudibleSoundClass *Play_Dialog(SoundDefinition *def, int mode, const char *name);	// 0x43F2D0  // NAME 3 agree qwen+sonnet [def 2]: what it does
 	static void Update_Dialog();												// 0x43F720  // NAME 3 agree qwen+sonnet: what it does
 	static void Stop_Dialog();													// 0x43F920  // NAME 3 agree qwen+sonnet: what it does
-	static bool Is_Dialog_Playing();											// 0x43F9A0  // NAME 3 agree qwen+sonnet: what it does
+	static bool Is_Dialog_Active();											// 0x43F9A0  // NAME 5 thunk probable; was Is_Dialog_Playing
 	static void Set_Listener_Position(const Vector3 &pos);				// 0x43F9C0  // NAME 2 net7: SoundSceneClass's
 	static Vector3 Get_Listener_Position();								// 0x43F9F0  // NAME 2 net7: SoundSceneClass's
 	static void Set_Listener_Transform(const Matrix3D &tm);				// 0x43FA20  // NAME 2 net7: SoundSceneClass's

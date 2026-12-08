@@ -70,7 +70,7 @@ bool SkillDataPeekClass::Unknown_6A5470(int skill)
 }
 
 // 0x6A54B0
-int SkillDataPeekClass::Get_Level(int skill)
+int SkillDataPeekClass::Level(int skill)  // NAME 5 thunk probable [skill 2]
 {
 	return(Peek_Value(skill, 0, (int *)0));
 }

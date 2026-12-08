@@ -23,7 +23,7 @@ class ModeChangePacketClass : public VirtualPacketClass  // NAME 5 thunk confirm
 public:
 	ModeChangePacketClass(int unknown0c, int mode);	// 0x89CAF0
 	ModeChangePacketClass(PacketClass *raw);	// 0x89CBB0
-	virtual PacketClass *Encode();	// +0x04 0x89CC50  // NAME 5: thunk order confirmed, binary.md 5.11
+	virtual PacketClass *Encode();	// +0x04 0x89CC50  // NAME 5 thunk confirmed
 	virtual bool Process_Packet(void *client);	// +0x08 0x738100 (cpacket.cpp)
 	virtual int Get_Data_Size();	// +0x0C PKMODECHANGE_HDS
 	virtual int Get_Debug_String(char *buffer, int len);	// +0x10 0x89CD40  // NAME 5 thunk confirmed [buffer 2, len 2]; was Print

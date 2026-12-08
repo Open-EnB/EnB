@@ -22,7 +22,7 @@ bool LogoffPacketClass::Process_Packet(void *)	// 0x867B00
 bool LogoffRequestPacketClass::Process_Packet(void *)	// 0x867B30
 {	G_ASSERT(0); return(true); }
 
-bool Packet_00BBClass::Process_Packet(void *)	// 0x867B60
+bool LogoffEndConnectionPacketClass::Process_Packet(void *)  // NAME 2 builder: 0x867B60
 {	G_ASSERT(0); return(true); }
 
 bool StartAckPacketClass::Process_Packet(void *)	// 0x867B90
@@ -64,7 +64,7 @@ bool ClientChatPacketClass::Process_Packet(void *)	// 0x867DA0
 bool ActionPacketClass::Process_Packet(void *)	// 0x867DD0
 {	G_ASSERT(0); return(true); }
 
-bool Action2PacketClass::Process_Packet(void *)	// 0x867E00
+bool ActionStringPacketClass::Process_Packet(void *)  // NAME 2 builder: 0x867E00
 {	G_ASSERT(0); return(true); }
 
 bool SkillPacketClass::Process_Packet(void *)	// 0x867E30
@@ -94,7 +94,7 @@ bool StarbaseReqPacketClass::Process_Packet(void *)	// 0x867F80
 bool SelectTalkTreePacketClass::Process_Packet(void *)	// 0x867FB0
 {	G_ASSERT(0); return(true); }
 
-bool SkillStringRqPacketClass::Process_Packet(void *)	// 0x867FE0
+bool RequestInfoPacketClass::Process_Packet(void *)  // NAME 2 builder: 0x867FE0
 {	G_ASSERT(0); return(true); }
 
 bool VerbRequestPacketClass::Process_Packet(void *)	// 0x868010
@@ -199,7 +199,7 @@ bool BroadcastPacketClass::Process_Packet(void *)	// 0x868610
 bool RequestGadgetPacketClass::Process_Packet(void *)	// 0x868640  // NAME 5 thunk confirmed
 {	G_ASSERT(0); return(true); }
 
-bool ManufactureItemCatagoryPacketClass::Process_Packet(void *)	// 0x868670
+bool ManufactureSetModePacketClass::Process_Packet(void *)  // NAME 2 builder: 0x868670
 {	G_ASSERT(0); return(true); }
 
 bool ManufactureSetItemCategoryPacketClass::Process_Packet(void *)	// 0x8686A0
@@ -265,7 +265,7 @@ bool IncapacitanceDetailsRequestPacket::Process_Packet(void *)	// 0x868A30
 bool IncapacitanceDistressBeaconPacket::Process_Packet(void *)	// 0x868A60
 {	G_ASSERT(0); return(true); }
 
-bool Packet_008FClass::Process_Packet(void *)	// 0x868A90
+bool IncapacitanceRequestRescuePacket::Process_Packet(void *)  // NAME 2 builder: 0x868A90
 {	G_ASSERT(0); return(true); }
 
 bool OptionPacketClass::Process_Packet(void *)	// 0x868AC0
@@ -283,7 +283,7 @@ bool Starbase_Avatar_ChangePacketClass::Process_Packet(void *)	// 0x868B50
 bool StarbaseAvatarRoomChangePacketClass::Process_Packet(void *)	// 0x868B80
 {	G_ASSERT(0); return(true); }
 
-bool Packet_00B3Class::Process_Packet(void *)	// 0x868BB0
+bool GlobalShipNamePacketClass::Process_Packet(void *)  // NAME 2 builder: 0x868BB0
 {	G_ASSERT(0); return(true); }
 
 bool FindPlayerRequestPacketClass::Process_Packet(void *)	// 0x868BE0
@@ -295,7 +295,7 @@ bool FindPlayerResponsePacketClass::Process_Packet(void *)	// 0x868C10
 bool TriggerEmotePacketClass::Process_Packet(void *)	// 0x868C40
 {	G_ASSERT(0); return(true); }
 
-bool GalaxyMapRequestPacketClass::Process_Packet(void *)	// 0x868C70
+bool GalaxyMapInitPacketClass::Process_Packet(void *)  // NAME 2 builder: 0x868C70
 {	G_ASSERT(0); return(true); }
 
 bool ClientChatRequestPacketClass::Process_Packet(void *)	// 0x868CA0

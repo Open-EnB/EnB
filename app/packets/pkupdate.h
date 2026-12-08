@@ -25,7 +25,7 @@ class ConstantPositionalUpdatePacketClass : public VirtualPacketClass // NAME 2 
 {
 public:
 	ConstantPositionalUpdatePacketClass(int priority, int game_id, const Vector3 &pos, const Quaternion &orient); ConstantPositionalUpdatePacketClass(PacketClass *raw);	// 0x8ABA80 value / 0x8ABBF0 raw  // NAME 2 builder [priority 2 builder, game_id 2 builder, pos 2 builder, orient 2 builder, raw 2 builder]: constructors
-	virtual PacketClass *Encode();	// +0x04 0x8ABCB0  // NAME 5: thunk order confirmed, binary.md 5.11
+	virtual PacketClass *Encode();	// +0x04 0x8ABCB0  // NAME 5 thunk confirmed
 	virtual bool Process_Packet(void *client);	// +0x08 0x733C80 (cpacket.cpp)
 	virtual int Get_Data_Size();	// +0x0C 0x8ABDB0
 	virtual int Get_Debug_String(char *buffer, int len);	// +0x10 0x8ABDD0  // NAME 5 thunk confirmed [buffer 2, len 2]; was Print
@@ -47,7 +47,7 @@ public:
 	protected: SimplePositionalUpdatePacketClass(); public:	// 0x8ABE20
 	SimplePositionalUpdatePacketClass(int priority, int game_id, unsigned int time_stamp, const Vector3 &pos, const Quaternion &orient, const Vector3 &vel);	// 0x8ABF40 (its asserts' names)
 	SimplePositionalUpdatePacketClass(PacketClass *raw);	// 0x8AC1B0
-	virtual PacketClass *Encode();	// +0x04 0x8AC3E0  // NAME 5: thunk order confirmed, binary.md 5.11
+	virtual PacketClass *Encode();	// +0x04 0x8AC3E0  // NAME 5 thunk confirmed
 	virtual bool Process_Packet(void *client);	// +0x08 0x733DC0 (cpacket.cpp)  // NAME 5 thunk confirmed [client 2]: the base slot +0x08 (tryname on order)
 	virtual int Get_Data_Size();	// +0x0C 0x8AC510
 	virtual int Get_Debug_String(char *buffer, int len);	// +0x10 0x8AC530  // NAME 5 thunk confirmed [buffer 2, len 2]; was Print
@@ -60,7 +60,7 @@ public:
 	unsigned int TimeStamp;	// +0x10  // NAME 2 gen: the client's Print text 'TimeStamp='
 	Vector3 Position;	// +0x14  // NAME 2 builder: the client's assert 'Position.Is_Valid()'
 	Quaternion Orientation;	// +0x20  // NAME 2 builder: the client's assert 'Orientation.Is_Valid()'
-	Vector3 Velocity;	// +0x30  // NAME 3 agree qwen+sonnet: the client's assert 'Velocity.Is_Valid()'
+	Vector3 Velocity;	// +0x30  // NAME 5 assert: pkupdate.cpp l.97
 	int Channel;	// +0x3C (VirtualPacketClass::Get_Object_Channel of GameID in the value constructor; not in the message)  // NAME 2: Get_Channel returns it
 	int Priority;	// +0x40 (not in the message)  // NAME 2: Get_Priority returns it
 };
@@ -71,7 +71,7 @@ class ComponentPositionalUpdatePacketClass : public SimplePositionalUpdatePacket
 public:
 	ComponentPositionalUpdatePacketClass(int priority, int game_id, unsigned int time_stamp, const Vector3 &pos, const Quaternion &orient, const Vector3 &vel, float imparted_decay, float tractor_speed, int tractor_id, int tractor_effect_id);	// 0x8AE130	// NAME 3 agree qwen+sonnet
 	ComponentPositionalUpdatePacketClass(PacketClass *raw);	// 0x8AE240
-	virtual PacketClass *Encode();	// +0x04 0x8AE2E0  // NAME 5: thunk order confirmed, binary.md 5.11
+	virtual PacketClass *Encode();	// +0x04 0x8AE2E0  // NAME 5 thunk confirmed
 	virtual bool Process_Packet(void *client);	// +0x08 0x734BF0 (cpacket.cpp)
 	virtual int Get_Data_Size();	// +0x0C 0x8AE370
 	virtual int Get_Debug_String(char *buffer, int len);	// +0x10 0x8AE3D0  // NAME 5 thunk confirmed [buffer 2, len 2]; was Print
@@ -91,7 +91,7 @@ class FormationPositionalUpdatePacketClass : public VirtualPacketClass  // NAME 
 public:
 	FormationPositionalUpdatePacketClass(int game_id, int leader_id, const Vector3 &offset);	// 0x8AE4B0	// NAME 3 agree qwen+sonnet
 	FormationPositionalUpdatePacketClass(PacketClass *raw);	// 0x8AE5C0
-	virtual PacketClass *Encode();	// +0x04 0x8AE690  // NAME 5: thunk order confirmed, binary.md 5.11
+	virtual PacketClass *Encode();	// +0x04 0x8AE690  // NAME 5 thunk confirmed
 	virtual bool Process_Packet(void *client);	// +0x08 0x734740 (cpacket.cpp)
 	virtual int Get_Data_Size();	// +0x0C 0x8AE770
 	virtual int Get_Debug_String(char *buffer, int len);	// +0x10 0x8AE790  // NAME 5 thunk confirmed [buffer 2, len 2]; was Print
@@ -109,7 +109,7 @@ public:
 	AdvancedPositionalUpdatePacketClass(int priority, int game_id, unsigned int time_stamp, const Vector3 &position, const Quaternion &orientation, float current_speed, float set_speed, float acceleration, float roty, float desiredy, float rotz, float desiredz, const Vector3 &imparted_velocity, float imparted_spin, float imparted_roll, float imparted_pitch, unsigned int movement_id, unsigned int update_period);	// 0x8AC5B0 (the parameter names from its asserts)
 	AdvancedPositionalUpdatePacketClass();	// 0x8ACA10
 	AdvancedPositionalUpdatePacketClass(PacketClass *raw);	// 0x8ACAB0
-	virtual PacketClass *Encode();	// +0x04 0x8AD000  // NAME 5: thunk order confirmed, binary.md 5.11
+	virtual PacketClass *Encode();	// +0x04 0x8AD000  // NAME 5 thunk confirmed
 	virtual bool Process_Packet(void *client);	// +0x08 0x734130 (cpacket.cpp)  // NAME 5 thunk confirmed [client 2]: the base slot +0x08 (tryname on order)
 	virtual int Get_Data_Size();	// +0x0C 0x8AD9A0
 	virtual int Get_Debug_String(char *buffer, int len);	// +0x10 0x8AD9F0  // NAME 5 thunk confirmed [buffer 2, len 2]; was Print
@@ -124,13 +124,13 @@ public:
 	bool Has_Current_Speed() const;	// 0x8AD690 (flag 0; inlined in Get_Flags)  // NAME 3 agree qwen+sonnet: what it tests
 	bool Has_Set_Speed() const;	// 0x8AD6C0 (flag 1)  // NAME 5 thunk probable: what it tests
 	bool Has_Acceleration() const;	// 0x8AD6F0 (flag 2)  // NAME 3 agree qwen+sonnet: what it tests
-	bool Has_Rot_Y();	// 0x8AD730 (flag 3)	// NAME 5 thunk probable; was Has_RotY: what it tests
-	bool Has_Desired_Y();	// 0x8AD760 (flag 4: not the default, +-pi by RotY's sign)  // NAME 5: thunk order probable, binary.md 5.11
-	bool Has_Rot_Z();	// 0x8AD7E0 (flag 5)	// NAME 5 thunk probable; was Has_RotZ: what it tests
-	bool Has_Desired_Z();	// 0x8AD810 (flag 6: not the default, +-1000 by RotZ's sign)	// NAME 5 thunk probable; was Has_DesiredZ: what it tests
-	bool Has_Imparted_Motion();	// 0x8AD890 (flag 7: ImpartedVelocity, -Spin, -Roll, -Pitch)	// NAME 5 thunk probable; was Has_Imparted: what it tests
+	bool Has_Rot_Y() const;	// 0x8AD730 (flag 3)	// NAME 5 thunk probable; was Has_RotY: what it tests
+	bool Has_Desired_Y();	// 0x8AD760 (flag 4: not the default, +-pi by RotY's sign)  // NAME 5 thunk probable
+	bool Has_Rot_Z() const;	// 0x8AD7E0 (flag 5)	// NAME 5 thunk probable; was Has_RotZ: what it tests
+	bool Has_Desired_Z() const;	// 0x8AD810 (flag 6: not the default, +-1000 by RotZ's sign)	// NAME 5 thunk probable; was Has_DesiredZ: what it tests
+	bool Has_Imparted_Motion() const;	// 0x8AD890 (flag 7: ImpartedVelocity, -Spin, -Roll, -Pitch)	// NAME 5 thunk probable; was Has_Imparted: what it tests
 	bool Has_Update_Period() const;	// 0x8AD980 (flag 8: not 500)  // NAME 3 agree qwen+sonnet: what it tests
-	bool Is_Moving();	// 0x8ADB20 (CurrentSpeed or SetSpeed above WWMATH_EPSILON, or ImpartedVelocity's Length2 above it; postate.cpp's types 4 and 8 ask it)  // NAME 5: thunk order probable, binary.md 5.11
+	bool Is_Moving();	// 0x8ADB20 (CurrentSpeed or SetSpeed above WWMATH_EPSILON, or ImpartedVelocity's Length2 above it; postate.cpp's types 4 and 8 ask it)  // NAME 5 thunk probable
 	AdvancedPositionalUpdatePacketClass *Clone();	// 0x8ADBA0 (never called: a new copy)  // NAME 3 agree qwen+sonnet: what it does
 
 	int GameID;	// +0x0C  // NAME 2 gen: the client's Print text 'GameID='
@@ -160,7 +160,7 @@ class PlanetPositionalUpdatePacketClass : public VirtualPacketClass  // NAME 5 t
 public:
 	PlanetPositionalUpdatePacketClass(int game_id, unsigned int time_stamp, const Vector3 &position, int orbit_id, float orbit_dist, float orbit_angle, float orbit_rate, float rotate_angle, float rotate_rate, float tilt_angle);	// 0x8ADCC0 (never called)  // NAME 2 [game_id, time_stamp, position, orbit_id, orbit_dist, orbit_angle, orbit_rate, rotate_angle, rotate_rate, tilt_angle]: the members they set
 	PlanetPositionalUpdatePacketClass(PacketClass *raw);	// 0x8ADDF0
-	virtual PacketClass *Encode();	// +0x04 0x8ADF10  // NAME 5: thunk order confirmed, binary.md 5.11
+	virtual PacketClass *Encode();	// +0x04 0x8ADF10  // NAME 5 thunk confirmed
 	virtual bool Process_Packet(void *client);	// +0x08 0x734A40 (cpacket.cpp)
 	virtual int Get_Data_Size();	// +0x0C 0x8AE090
 	virtual int Get_Debug_String(char *buffer, int len);	// +0x10 0x8AE0B0  // NAME 5 thunk confirmed [buffer 2, len 2]; was Print

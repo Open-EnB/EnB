@@ -24,7 +24,7 @@ class SkillPacketClass : public VirtualPacketClass  // NAME 2 gen: the client's 
 public:
 	SkillPacketClass(int game_id, int action, int skill_index);	// 0x8A49F0
 	SkillPacketClass(PacketClass *raw);	// 0x8A4A70
-	virtual PacketClass *Encode();	// +0x04 0x8A4B30  // NAME 5: thunk order confirmed, binary.md 5.11
+	virtual PacketClass *Encode();	// +0x04 0x8A4B30  // NAME 5 thunk confirmed
 	virtual bool Process_Packet(void *client);	// +0x08 0x867E30 (clientstub.cpp l.71)
 	virtual int Get_Data_Size();	// +0x0C 0x8A4C10
 	virtual int Get_Debug_String(char *buffer, int len);	// +0x10 0x8A4C30  // NAME 5 thunk confirmed [buffer 2, len 2]; was Print
@@ -35,12 +35,12 @@ public:
 };
 
 // opcode 88 (0x0058, SKILL_ABILITY): vtable 0xB0BA78, constructor 0x8A4CF0, 0x18 bytes
-class SkillAbilityPacketClass : public VirtualPacketClass  // NAME 5: thunk order A, binary.md 5.11
+class SkillAbilityPacketClass : public VirtualPacketClass  // NAME 5 thunk confirmed
 {
 public:
 	SkillAbilityPacketClass(int game_id, int action, int ability_index);	// 0x8A4C70
 	SkillAbilityPacketClass(PacketClass *raw);	// 0x8A4CF0
-	virtual PacketClass *Encode();	// +0x04 0x8A4DB0  // NAME 5: thunk order confirmed, binary.md 5.11
+	virtual PacketClass *Encode();	// +0x04 0x8A4DB0  // NAME 5 thunk confirmed
 	virtual bool Process_Packet(void *client);	// +0x08 0x867E60 (clientstub.cpp l.74)
 	virtual int Get_Data_Size();	// +0x0C 0x8A4E90
 	virtual int Get_Debug_String(char *buffer, int len);	// +0x10 0x8A4EB0  // NAME 5 thunk confirmed [buffer 2, len 2]; was Print

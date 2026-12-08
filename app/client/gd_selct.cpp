@@ -21,7 +21,7 @@
 
 
 SelectionGadgetClass::SelectionGadgetClass(UIViewClass *view, int max) :  // NAME 5 thunk confirmed
-	RectangleGadgetClass(0, 0, 1, 1, 0x1FF),
+	Gadget2DClass(0, 0, 1, 1, 0x1FF),
 	Finished(false),
 	Armed(false),
 	Max(max),

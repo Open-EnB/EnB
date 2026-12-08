@@ -30,7 +30,7 @@ void DeltaItem::Invalidate()  // NAME 5 thunk confirmed; was Unknown_1C
 }
 
 
-void DeltaItem::Unknown_20()  // NAME 1 neutral: Clear_Changed hits this slot but misses DeltaContainer's
+void DeltaItem::Clear_Changed()  // NAME 1 neutral: Clear_Changed hits this slot but misses DeltaContainer's
 {
 	if (Is_Changed()) {
 		ChangeState = DELTA_APPLIED;
@@ -51,14 +51,14 @@ bool DeltaItem::Peek_Inv_Data(LinearBuffer &buf, const DurationClass &base)  // 
 	if (!Read(buf, base)) {
 		return false;
 	}
-	On_Read(this);
+	On_Decode(this);
 	return true;
 }
 
 
 bool DeltaItem::Unknown_0C(LinearBuffer &buf)  // NAME 1 neutral [buf 2]
 {
-	On_Write(this);
+	On_Encode(this);
 	if (Write(buf)) {
 		return true;
 	}
@@ -75,11 +75,11 @@ void DeltaItem::On_Change(DeltaItem *delta)  // NAME 5 thunk probable [delta 2];
 }
 
 
-void DeltaItem::On_Read(DeltaItem *delta)  // NAME 2 builder [delta 2]; was Unknown_3C
+void DeltaItem::On_Decode(DeltaItem *delta)  // NAME 2 builder [delta 2]; was Unknown_3C
 {
 	ChangeState = DELTA_CHANGED;
 	if (Parent) {
-		Parent->On_Read(delta);
+		Parent->On_Decode(delta);
 	}
 }
 
@@ -101,10 +101,10 @@ void DeltaItem::On_Invalidate(DeltaItem *delta)  // NAME 5 thunk probable [delta
 }
 
 
-void DeltaItem::On_Write(DeltaItem *delta)  // NAME 2 builder [delta 2]; was Unknown_38
+void DeltaItem::On_Encode(DeltaItem *delta)  // NAME 2 builder [delta 2]; was Unknown_38
 {
 	if (Parent) {
-		Parent->On_Write(delta);
+		Parent->On_Encode(delta);
 	}
 }
 
@@ -184,15 +184,15 @@ bool DeltaContainer::Peek_Inv_Data(LinearBuffer &buf, const DurationClass &base)
 }
 
 
-void DeltaContainer::Unknown_20()
+void DeltaContainer::Clear_Changed()  // NAME 2 builder
 {
 	if (Is_Changed()) {
 		int count = Items.size();	// NAME 2 builder
 		for (int i = 0; i < count; i++) {
-			Items[i]->Unknown_20();
+			Items[i]->Clear_Changed();
 		}
 	}
-	DeltaItem::Unknown_20();
+	DeltaItem::Clear_Changed();
 }
 
 
@@ -245,7 +245,7 @@ void DeltaContainer::Accept(DeltaVisitorClass &visitor)
 }
 
 
-void DeltaContainer::Add(DeltaItem *child)  // NAME 2 builder [child]
+void DeltaContainer::Add_Child(DeltaItem *child)  // NAME 2 builder [child]
 {
 	int index = Items.size();	// NAME 2 builder
 	Items.push_back(child);
@@ -261,10 +261,10 @@ void DeltaContainer::Add(DeltaItem *child)  // NAME 2 builder [child]
 **	~DeltaContainer, its first user, as the client has it. 0x4A5880-0x4A6040 are the std::vector
 **	and std::map instances these functions need (D11).
 **
-**	DeltaContainer::Unknown_20 (0x4A53A0) calls DeltaItem::Unknown_20 after the if, not inside
+**	DeltaContainer::Clear_Changed (0x4A53A0) calls DeltaItem::Clear_Changed after the if, not inside
 **	it: inside, VC6 saves esi/edi in the branch where the client saves them first.
 **
-**	DeltaContainer::Add (0x4A5670): the unused `index` is what makes it exact. Its inlined
+**	DeltaContainer::Add_Child (0x4A5670): the unused `index` is what makes it exact. Its inlined
 **	size() is dead code, but it spends VC6's inline budget, so the last size() of the inlined
 **	insert is called out of line (0x4A58C0) as in the client; without it VC6 inlines that one too
 **	(D40; `Items.capacity();` or a dead `if` on size() do the same, `end()`/`begin()` don't).

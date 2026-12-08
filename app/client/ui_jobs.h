@@ -12,7 +12,7 @@
 #include <list>
 
 class GadgetSlider;				// gd_slider.h's slider (+0xAC)
-class ButtonGadgetClass;		// gd_uimesh.h's buttons (+0xF8, +0x124)
+class UIMeshBttnClass;		// gd_uimesh.h's buttons (+0xF8, +0x124)
 class FontSys;					// fontmanager.h's text objects (+0x14C)
 class JobListPacketClass;		// pkjoblist.h's packets
 class JobDescriptionPacketClass;
@@ -82,10 +82,10 @@ public:
 	static int Get_Category_Button_ID(int category);			// 0x5A45A0 (cdecl; G_ASSERT(0), l.921): the category's button  // NAME 3 agree qwen+sonnet [category 3 agree]; was Unknown_5A45A0: neutral
 
 	GadgetSlider *ListSlider;							// +0x0AC (the list's slider)	// NAME 3 agree qwen+sonnet; was Unknown0AC
-	RefCountPtr<UIInvRobjStripClass> Unknown0B0;				// +0x0B0 'JNEWS00.C00'
+	RefCountPtr<RObjInventoryInterface> Unknown0B0;  // NAME 1 neutral: +0x0B0 'JNEWS00.C00'
 	int FirstRow;										// +0x0B4 the first row shown	// NAME 3 agree qwen+sonnet; was Unknown0B4
 	int Unknown0B8;										// +0x0B8
-	int State;											// +0x0BC (UI_CLOSED when shut)  // NAME 2 builder: the assert's
+	int State;											// +0x0BC (UI_CLOSED when shut)  // NAME 5 assert: ui_jobs.cpp l.98
 	int Unknown0C0;										// +0x0C0
 	int Unknown0C4;										// +0x0C4: a request pending (2 a description, 3 an accept; slot +0x68 waits)
 	int Unknown0C8;										// +0x0C8
@@ -95,8 +95,8 @@ public:
 	bool SortReversed;									// +0x0D8 the order turned round	// NAME 3 agree qwen+sonnet; was Unknown0D8
 	std::vector<UIJobsInfoStruct *> JobInfo;			// +0x0DC the category's jobs, sorted  // NAME 2 builder: the FAIL_IF's
 	std::list<UIJobsInfoStruct *> Unknown0EC;			// +0x0EC every job (JOB_LIST 147 adds, JOB_DELETE 149 takes out)
-	ButtonGadgetClass *Unknown0F8[11];					// +0x0F8 slot +0x54's buttons 1..10 ('exit', 'exit_button', 'button00'..'button02', 'name', 'Level', 'Sponsor', 'Reward', 'accept')
-	ButtonGadgetClass *RowButtons[10];					// +0x124 the rows' buttons ('name%02d')	// NAME 3 agree qwen+sonnet; was Unknown124
+	UIMeshBttnClass *Unknown0F8[11];  // NAME 1 neutral: +0x0F8 slot +0x54's buttons 1..10 ('exit', 'exit_button', 'button00'..'button02', 'name', 'Level', 'Sponsor', 'Reward', 'accept')
+	UIMeshBttnClass *RowButtons[10];					// +0x124 the rows' buttons ('name%02d')	// NAME 3 agree qwen+sonnet; was Unknown124
 	UIJobsRowStruct RowTexts[10];						// +0x14C the rows' texts	// NAME 3 agree qwen+sonnet; was Unknown14C
 	int SortColumns[3];									// +0x1EC the sort columns, first the main one	// NAME 3 agree qwen+sonnet; was Unknown1EC
 };

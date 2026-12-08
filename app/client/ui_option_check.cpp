@@ -168,7 +168,7 @@ void OptionCheckInterface::Unknown_5C9EB0()
 	OptionManagerClass *options = OptionManagerClass::Instance;	// NAME 3 agree qwen+sonnet: neutral (D10)
 	for (int i = 0; i < 12; i++) {
 		if (Option_Names[Page][i]) {
-			BoolOptionStruct *option = options->Find_Bool(Option_Names[Page][i]);	// NAME 3 agree qwen+sonnet: neutral (D10)
+			OptionBoolClass *option = options->Find_Bool(Option_Names[Page][i]);	// NAME 3 agree qwen+sonnet: neutral (D10)
 			if (option) {
 				CheckButtons[i]->Set_Checked(option->Get_Value());
 			}
@@ -182,13 +182,13 @@ void OptionCheckInterface::Unknown_5C9F20()
 	OptionManagerClass *options = OptionManagerClass::Instance;	// NAME 3 agree qwen+sonnet: neutral (D10)
 	for (int i = 0; i < 12; i++) {
 		if (Option_Names[Page][i]) {
-			BoolOptionStruct *option = options->Find_Bool(Option_Names[Page][i]);	// NAME 3 agree qwen+sonnet: neutral (D10)
+			OptionBoolClass *option = options->Find_Bool(Option_Names[Page][i]);	// NAME 3 agree qwen+sonnet: neutral (D10)
 			if (option) {
 				option->Set_Value(CheckButtons[i]->Checked);
 			}
 		}
 	}
-	options->Save();
+	options->Save_Options();
 	if (Page == 0) {
 		SpaceClientClass *sclient = Client->As_Space_Client();	// NAME 1: neutral (D10)
 		ChatPanelInterface *chat = sclient->ChatPanel.Peek();	// NAME 1: neutral (D10)

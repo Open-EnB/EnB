@@ -24,7 +24,7 @@ HorizontalDynamicWindow::HorizontalDynamicWindow(unsigned int flags) :
 
 HorizontalDynamicWindow::~HorizontalDynamicWindow()
 {
-	Remove_All_Children(false);
+	Remove_All(false);
 	Elements.clear();
 }
 
@@ -53,7 +53,7 @@ void HorizontalDynamicWindow::Insert_Element(const RefCountPtr<DynamicWindowElem
 	if ((unsigned int)index < Elements.size()) {
 		RefCountPtr<DynamicWindowElement> &old_element = Elements[index];
 		if (old_element) {
-			old_element->Remove_From_Scene();
+			old_element->Remove_Scene();
 			old_element->Clear_Parent();
 		}
 	}
@@ -62,9 +62,9 @@ void HorizontalDynamicWindow::Insert_Element(const RefCountPtr<DynamicWindowElem
 	}
 	Elements[index] = element;
 	if (Scene != NULL) {
-		element->Add_To_Scene(Scene);
+		element->Add_Scene(Scene);
 	}
-	element->Set_Level(Level);
+	element->Set_Sort_Level(Level);
 	element->Set_Parent(this);
 	Invalidate();
 }
@@ -114,11 +114,11 @@ void HorizontalDynamicWindow::Invalidate()
 	Dirty = true;
 	ContentDirty = true;
 	if (Parent != NULL) {
-		Parent->Child_Changed(*this);
+		Parent->On_Child_Modified(*this);
 	}
 }
 
-bool HorizontalDynamicWindow::Is_Dirty()
+bool HorizontalDynamicWindow::Is_Modified()
 {
 	return Dirty;
 }
@@ -192,12 +192,12 @@ void HorizontalDynamicWindow::Layout(const Vector2 &position, const Vector2 &siz
 	}
 }
 
-Vector2 HorizontalDynamicWindow::Get_Size()
+Vector2 HorizontalDynamicWindow::Get_Current_Size()
 {
 	return Size;
 }
 
-void HorizontalDynamicWindow::Get_Bounds(AABoxClass &box)
+void HorizontalDynamicWindow::Get_Bounding_Box(AABoxClass &box)  // NAME 5 thunk probable [box 2]
 {
 	Vector2 position = Position + LayoutPosition;
 	box.Extent.X = Size.X * 0.5f;
@@ -246,21 +246,21 @@ DynamicWindowContainerClass *HorizontalDynamicWindow::Get_Container()
 	return this;
 }
 
-void HorizontalDynamicWindow::Add_To_Scene(SceneClass *scene)
+void HorizontalDynamicWindow::Add_Scene(SceneClass *scene)  // NAME 5 thunk probable [scene 2]
 {
 	for (std::vector< RefCountPtr<DynamicWindowElement> >::iterator it = Elements.begin(); it != Elements.end(); ++it) {
 		if (*it) {
-			(*it)->Remove_From_Scene();
-			(*it)->Add_To_Scene(scene);
+			(*it)->Remove_Scene();
+			(*it)->Add_Scene(scene);
 		}
 	}
 }
 
-void HorizontalDynamicWindow::Remove_From_Scene()
+void HorizontalDynamicWindow::Remove_Scene()
 {
 	for (std::vector< RefCountPtr<DynamicWindowElement> >::iterator it = Elements.begin(); it != Elements.end(); ++it) {
 		if (*it) {
-			(*it)->Remove_From_Scene();
+			(*it)->Remove_Scene();
 		}
 	}
 }
@@ -270,17 +270,17 @@ SceneClass *HorizontalDynamicWindow::Peek_Scene() const
 	return Scene;
 }
 
-void HorizontalDynamicWindow::Set_Level(int level)
+void HorizontalDynamicWindow::Set_Sort_Level(int level)  // NAME 5 thunk probable [level 2]
 {
 	Level = level;
 	for (std::vector< RefCountPtr<DynamicWindowElement> >::iterator it = Elements.begin(); it != Elements.end(); ++it) {
 		if (*it) {
-			(*it)->Set_Level(level);
+			(*it)->Set_Sort_Level(level);
 		}
 	}
 }
 
-int HorizontalDynamicWindow::Get_Level()
+int HorizontalDynamicWindow::Get_Sort_Level()
 {
 	return Level;
 }
@@ -295,7 +295,7 @@ void HorizontalDynamicWindow::Set_Position(const Vector2 &position)
 	}
 }
 
-void HorizontalDynamicWindow::Child_Changed(DynamicWindowElement &child)
+void HorizontalDynamicWindow::On_Child_Modified(DynamicWindowElement &child)  // NAME 5 thunk probable [child 2]
 {
 	FillXCount = 0;
 	FillYCount = 0;
@@ -319,17 +319,17 @@ void HorizontalDynamicWindow::Child_Changed(DynamicWindowElement &child)
 	Invalidate();
 }
 
-void HorizontalDynamicWindow::Remove_All_Children(bool recursive)
+void HorizontalDynamicWindow::Remove_All(bool recursive)  // NAME 5 thunk probable [recursive 2]
 {
 	for (std::vector< RefCountPtr<DynamicWindowElement> >::iterator it = Elements.begin(); it != Elements.end(); ++it) {
 		if (*it) {
 			if (recursive) {
 				DynamicWindowContainerClass *container = (*it)->Get_Container();
 				if (container != NULL) {
-					container->Remove_All_Children(recursive);
+					container->Remove_All(recursive);
 				}
 			}
-			(*it)->Remove_From_Scene();
+			(*it)->Remove_Scene();
 			(*it)->Clear_Parent();
 		}
 	}
@@ -337,13 +337,13 @@ void HorizontalDynamicWindow::Remove_All_Children(bool recursive)
 	Invalidate();
 }
 
-bool HorizontalDynamicWindow::Remove_Child(const RefCountPtr<DynamicWindowElement> &child)
+bool HorizontalDynamicWindow::Remove(const RefCountPtr<DynamicWindowElement> &child)  // NAME 5 thunk probable [child 2]
 {
 	std::vector< RefCountPtr<DynamicWindowElement> >::iterator it = std::find(Elements.begin(), Elements.end(), child);
 	if (it == Elements.end()) {
 		return false;
 	}
-	child->Remove_From_Scene();
+	child->Remove_Scene();
 	child->Clear_Parent();
 	Invalidate();
 	*it = NULL;
@@ -374,7 +374,7 @@ void HorizontalDynamicWindow::Update_Content_Size()
 **
 **	Client 0x5186F0-0x5194C5: the row, dynamic_window_vertical.cpp with X and Y exchanged (the same
 **	lines), except that the row's loops in Add_To_Scene 0x5190E0, Remove_From_Scene 0x519130, Set_Level
-**	0x519190, Set_Position 0x5191F0 and Remove_All_Children 0x5192E0 test the element ('if (*it)': the
+**	0x519190, Set_Position 0x5191F0 and Remove_All 0x5192E0 test the element ('if (*it)': the
 **	client loads it and tests ecx), where the column's test the iterator; Remove_Child leaves a NULL in
 **	the row (a message box's options, removed when the next box is built), so the column's form crashed
 **	there (DynamicWindowClass::Set_Center on the second message box, MRC 2026-11-03).The constructor 0x5186F0 (table 0xAED490, container side 0xAED480), deleting destructor

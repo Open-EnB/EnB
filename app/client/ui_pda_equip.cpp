@@ -140,7 +140,7 @@ void PDAEquipInterface::One_Time()
 	stats->Unknown5C_03 = 0;
 	GadgetClass::Set_Tooltip(stats, "UI_PDA_EQUIP", "STATS_PANEL");
 	robj = Create_Get(InterfaceMesh->Get_Sub_Object_By_Name("exit"));
-	Exit = new ButtonGadgetClass(robj.Peek(), GadgetClass::LEFTPRESS | GadgetClass::LEFTRELEASE | GadgetClass::RIGHTPRESS | GadgetClass::RIGHTRELEASE, 3);
+	Exit = new UIMeshBttnClass(robj.Peek(), GadgetClass::LEFTPRESS | GadgetClass::LEFTRELEASE | GadgetClass::RIGHTPRESS | GadgetClass::RIGHTRELEASE, 3);
 	Exit->Unknown_65FFC0(1, (GadgetClass *)first);
 	GadgetClass::Set_Tooltip(Exit, "UI_PDA_EQUIP", "EXIT");
 	Unknown64.Unknown_6870E0(Exit, 0x11, View, 1, 1);

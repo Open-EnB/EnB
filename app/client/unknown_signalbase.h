@@ -22,11 +22,11 @@ public:
 	{
 	public:
 		virtual ~CallbackClass() {}
-		virtual const type_info &Sender_Type() const = 0;		// +0x04 (typeid(GadgetClass): 0x560270, 0x5AF810)  // NAME 1: what it returns
+		virtual const type_info &Get_Subject_Type() const = 0;		// +0x04 (typeid(GadgetClass): 0x560270, 0x5AF810)  // NAME 5 thunk confirmed; was Sender_Type
 		virtual const type_info &Event_Type() const = 0;		// +0x08 (typeid(FlashingGadgetEvent): 0x53D130, shared)  // NAME 1: what it returns
-		virtual const type_info &Type() const = 0;			// +0x0C (typeid(this): 0x560290, 0x5AF830)  // NAME 1: what it returns
+		virtual const type_info &Get_Type() const = 0;			// +0x0C (typeid(this): 0x560290, 0x5AF830)  // NAME 5 thunk confirmed; was Type
 		virtual bool Is_Equal(const CallbackClass &that) const = 0;	// +0x10 (0x5602B0, 0x5AF850)  // NAME 1: what it does
-		virtual void Call(void *sender, void *event) = 0;		// +0x14 (0x560330, 0x5AF8D0: the handler gets (event, sender))  // NAME 1: what it does
+		virtual void Execute(void *sender, void *event) = 0;		// +0x14 (0x560330, 0x5AF8D0: the handler gets (event, sender))  // NAME 5 thunk confirmed [sender 2, event 2] ; was Call
 	};
 
 	// The callbacks of one event (FlashingGadgetEvent's: vtable 0xAEF788, the deleting destructor 0x551F40, Event_Type
@@ -37,7 +37,7 @@ public:
 	{
 	public:
 		virtual const type_info &Event_Type() const { return(typeid(EVENT)); }
-		virtual bool Is_Equal(const CallbackClass &that) const { return(Type() == that.Type()); }
+		virtual bool Is_Equal(const CallbackClass &that) const { return(Get_Type() == that.Get_Type()); }  // NAME 2 builder [that 2]
 	};
 	// An object and a member function (0x10 bytes: the function pointer is 8, the windows have two bases)
 	template <class SENDER, class OBJECT, class FUNC, class EVENT>
@@ -45,12 +45,12 @@ public:
 	{
 	public:
 		MemberCallback(OBJECT *object, FUNC function);	// NAME 5: the class, in the client RTTI [object 2, function 2]
-		virtual const type_info &Sender_Type() const { return(typeid(SENDER)); }			// NAME 1 [Sender_Type]: what it returns
+		virtual const type_info &Get_Subject_Type() const { return(typeid(SENDER)); }			// NAME 5 thunk confirmed; was Sender_Type
 		// (no Event_Type of its own: sclient's object holds one, EventCallbackClass's 0x759420)
-		virtual const type_info &Type() const { return(typeid(this)); }					// NAME 1 [Type]: what it returns
+		virtual const type_info &Get_Type() const { return(typeid(this)); }					// NAME 5 thunk confirmed; was Type
 		virtual bool Is_Equal(const CallbackClass &that) const;	// NAME 2 [that 1]: the base's slot name, what it does
 		bool Is_Same(OBJECT *object, FUNC function) const;		// NAME 1 [object 1, function 1]: what it does
-		virtual void Call(void *sender, void *event);	// NAME 2 [sender 2, event 2]: the base's slot name, what it does
+		virtual void Execute(void *sender, void *event);	// NAME 5 thunk confirmed [sender 2, event 2]; was Call
 
 		OBJECT *Object;									// +0x04  // NAME 1: what it holds
 		FUNC Function;									// +0x08  // NAME 1: what it holds
@@ -96,7 +96,7 @@ protected:
 template <class SENDER, class OBJECT, class FUNC, class EVENT> SignalBaseClass::MemberCallback<SENDER, OBJECT, FUNC, EVENT>::MemberCallback(OBJECT *object, FUNC function) : Object(object), Function(function) {}	// NAME 5: the class [object 2, function 2]
 template <class SENDER, class OBJECT, class FUNC, class EVENT> bool SignalBaseClass::MemberCallback<SENDER, OBJECT, FUNC, EVENT>::Is_Equal(const CallbackClass &that) const	// NAME 2 [that 1]: as declared above
 {
-	if (!(Type() == that.Type())) {
+	if (!(Get_Type() == that.Get_Type())) {
 		return(false);
 	}
 	const MemberCallback &other = (const MemberCallback &)that;
@@ -106,7 +106,7 @@ template <class SENDER, class OBJECT, class FUNC, class EVENT> bool SignalBaseCl
 
 
 template <class SENDER, class OBJECT, class FUNC, class EVENT> bool SignalBaseClass::MemberCallback<SENDER, OBJECT, FUNC, EVENT>::Is_Same(OBJECT *object, FUNC function) const { return(Object == object && Function == function); }	// NAME 1 [object 1, function 1]: what it does
-template <class SENDER, class OBJECT, class FUNC, class EVENT> void SignalBaseClass::MemberCallback<SENDER, OBJECT, FUNC, EVENT>::Call(void *sender, void *event) { (Object->*Function)((EVENT *)event, (SENDER *)sender); }	// NAME 2 [sender 2, event 2]: as declared above
+template <class SENDER, class OBJECT, class FUNC, class EVENT> void SignalBaseClass::MemberCallback<SENDER, OBJECT, FUNC, EVENT>::Execute(void *sender, void *event) { (Object->*Function)((EVENT *)event, (SENDER *)sender); }	// NAME 5 thunk confirmed [sender 2, event 2]; was Call
 
 // The callbacks by the event's type (a function-local static 0xBE57F0 in 0x4F7F60; 0x28 bytes)
 class SignalList : public SignalBaseClass  // NAME 5: the client's profile strings 'SignalList::Add' / 'SignalList::remove' / 'SignalList::emit'; the base by its constructor's call of 0x4F7930

@@ -93,7 +93,7 @@ AvatarClass::AvatarClass(AvatarDescriptionClass *desc, bool a, bool b, Environme
 	  PostureState(POSTURE_STANDING),
 	  Unknown214(false),
 	  Unknown215(false),
-	  Unknown218(0.0f),
+	  BlendTime(0.0f),
 	  Unknown21C(0.0f),
 	  IsIdle(false),
 	  Unknown221(false),
@@ -355,7 +355,7 @@ void AvatarClass::Init_Appearance()
 }
 
 // 0x77D9F0
-float AvatarClass::Unknown_77D9F0(bool a)
+float AvatarClass::Get_Avatar_Height(bool a)  // NAME 5 thunk probable [a 1]
 {
 	if (a) {
 		const float &h = Unknown234;
@@ -1314,7 +1314,7 @@ void AvatarClass::Apply_Body_Morph()
 	Vector3 scale(0.0f, 0.0f, 0.0f); int i;
 	for (i = 0; i < 5; i++) {
 		float w = Unknown274[i];
-		scale += Desc.Get_Body_Morph(i) * w;
+		scale += Desc.Get_Body_Morph_Target(i) * w;
 
 
 	}
@@ -1361,7 +1361,7 @@ void AvatarClass::Apply_Body_Morph()
 
 
 // 0x780F30
-// (exact once Get_Head_Morph returns by value and HeadObj is a RefCountPtr)
+// (exact once Get_Head_Morph_Target returns by value and HeadObj is a RefCountPtr)
 void AvatarClass::Apply_Head_Morph()
 {
 	FAIL_IF(HeadObj == 0 || HeadSource == 0) { return; }
@@ -1369,7 +1369,7 @@ void AvatarClass::Apply_Head_Morph()
 	int i;
 	for (i = 0; i < 5; i++) {
 		float w = Unknown288[i];
-		scale += Desc.Get_Head_Morph(i) * w;
+		scale += Desc.Get_Head_Morph_Target(i) * w;
 
 
 
@@ -2154,18 +2154,18 @@ void AvatarClass::Play_Body_Animation(const char *name)
 	Unknown0C0[i] = Create_Get(WW3DAssetManager::Get_Instance()->Get_HAnim(name));
 	if (Unknown0C0[i] != NULL) {
 		if (i == 1) {
-			Unknown218 = blend;
+			BlendTime = blend;
 			float rate = Unknown0C0[1]->Get_Frame_Rate();
 			if (rate > 0.0001f) {
 				float t = (float)Unknown0C0[1]->Get_Num_Frames() / rate;
-				if (t < Unknown218) {
-					Unknown218 = t;
+				if (t < BlendTime) {
+					BlendTime = t;
 				}
 			}
 		} else {
-			Unknown218 = 0.0f;
+			BlendTime = 0.0f;
 		}
-		Unknown21C = Unknown218;
+		Unknown21C = BlendTime;
 	} else {
 		Message_Error("Avatar Animation", "", __FILE__, __LINE__, "Cannot Find Gesture Animation file %s for gender %d, persoanlity %d",
 			name, Desc.Gender, (int)Desc.Personality);
@@ -2328,11 +2328,11 @@ void AvatarClass::Advance_Body_Animation(float time)
 	}
 	if (Unknown0C0[0] != NULL && Unknown0C0[1] != NULL) {
 		Unknown21C -= time;
-		FAIL_IF(Unknown218 < 0.0001f) {
+		FAIL_IF(BlendTime < WWMATH_EPSILON) {
 			static const float blend_time = 0.5f;
-			Unknown218 = blend_time;
+			BlendTime = blend_time;
 		}
-		float t = 1.0f - WWMath::Clamp(Unknown21C / Unknown218, 0.0f, 1.0f);
+		float t = 1.0f - WWMath::Clamp(Unknown21C / BlendTime, 0.0f, 1.0f);  // NAME 1 neutral
 		if (t >= 1.0f) {
 			t = 1.0f;
 		} else if (t <= 0.0f) {
@@ -2343,7 +2343,7 @@ void AvatarClass::Advance_Body_Animation(float time)
 			return;
 		}
 		Unknown21C = 0.0f;
-		Unknown218 = 0.0f;
+		BlendTime = 0.0f;
 
 
 
@@ -2530,7 +2530,7 @@ void AvatarClass::Unknown_1C4()
 	if (Unknown2EC && (BodyObj == NULL || !BodyObj->Is_Hidden())) {
 		Unknown2F0 -= time;
 		if (Unknown2F0 < 0.0f) {
-			TutorialManagerClass::TheTutorialManager->Start_Step(Unknown2EC);
+			TutorialManagerClass::TheTutorialManager->Set_Tutorial(Unknown2EC);
 			Unknown2F0 = 60.0f;
 		}
 	}
@@ -2544,7 +2544,7 @@ void AvatarClass::Unknown_1C4()
 						UpdateMode = 0;
 						break;
 					}
-					if (Update_Tutorial_Speech()) {
+					if (Process_Tutorial()) {
 						Update_Gesture_State();
 					} else {
 						Play_Idle();
@@ -2740,14 +2740,14 @@ void AvatarClass::Start_Tutorial(const char *name, bool a)
 		SpeechSound = NULL;
 
 	}
-	TutorialManagerClass::TheTutorialManager->Stop_Step();
+	TutorialManagerClass::TheTutorialManager->Stop_Tutorial();
 	AnimState = 0;
 	Unknown214 = true;
 	if (Unknown2EC) {
 		delete Unknown2EC;
 		Unknown2EC = NULL;
 	}
-	TutorialManagerClass::TheTutorialManager->Start_Step(name);
+	TutorialManagerClass::TheTutorialManager->Set_Tutorial(name);
 	Unknown2F0 = 60.0f;
 	Unknown2EC = nstrdup(name);
 }
@@ -2760,7 +2760,7 @@ void AvatarClass::Stop_Tutorial()
 		SpeechSound = NULL;
 	}
 
-	TutorialManagerClass::TheTutorialManager->Stop_Step();
+	TutorialManagerClass::TheTutorialManager->Stop_Tutorial();
 
 	AnimState = 0;
 	Unknown214 = true;
@@ -3119,7 +3119,7 @@ void AvatarClass::Unknown_7860A0()
 
 // 0x7860C0
 // (bool: mov al, 1 / xor al, al)
-bool AvatarClass::Update_Tutorial_Speech()
+bool AvatarClass::Process_Tutorial()
 {
 	if (Desc.Avatar_Type != 0) {
 		TutorialLineStruct *line = TutorialManagerClass::TheTutorialManager->Get_Next_Line();

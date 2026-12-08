@@ -5,7 +5,7 @@
 **	local_interface_sort.obj (its <string> guard 0x6E1A80) and before rect3d.obj (0x6E2290), so its file name
 **	sorts between the two; the client holds no string of it. Its functions are in unknown_6e1ab0.cpp.
 **
-**	Unknown6E1AB0Class: a flat DynamicMeshClass (DynamicMeshClass(4, 8)) of one color at a screen position
+**	Rectangle2DClass: a flat DynamicMeshClass (DynamicMeshClass(4, 8)) of one color at a screen position
 **	and size, the size of DynamicMeshClass (0xF4), vtable 0xAFF894 (0xAFF87C / 0xAFF878 for the other bases).
 **	Line2DClass (line2d.h) derives from it and disables the two setters of position and size.
 */
@@ -23,11 +23,11 @@
 #include "vector2.h"
 #include "vector4.h"
 
-class Unknown6E1AB0Class : public DynamicMeshClass  // NAME 1 [Unknown6E1AB0Class]: neutral (D10)
+class Rectangle2DClass : public DynamicMeshClass  // NAME 5 thunk confirmed; was Unknown6E1AB0Class
 {
 public:
-	Unknown6E1AB0Class(const Vector4 &color, const Vector2 &position, const Vector2 &size);	// 0x6E1AB0  // NAME 1 [color, position, size]: what Line2DClass passes (its color, (0, 0), (0.1, 0.1))
-	// ~Unknown6E1AB0Class(): implicit														// 0x6DFA10 (inline: line2d.obj's copy, which 0x6E1F30 calls)
+	Rectangle2DClass(const Vector4 &color, const Vector2 &position, const Vector2 &size);	// 0x6E1AB0  // NAME 1 [color, position, size, Rectangle2DClass 2]: what Line2DClass passes (its color, (0, 0), (0.1, 0.1))
+	// ~Rectangle2DClass(): implicit														// 0x6DFA10 (inline: line2d.obj's copy, which 0x6E1F30 calls)
 
 	virtual int Class_ID() const { return 0x10009; }										// 0x6DF960 (line2d.obj's copy, shared by both tables)  // NAME 2: E&B's class id
 	virtual void Set_Color(const Vector4 &color);											// 0x6E21D0 (slot 122: the four vertices' color)  // NAME 3 agree qwen+sonnet: what it does

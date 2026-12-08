@@ -49,7 +49,7 @@ public:
 	static void Add_Text(DynamicWindowClass *window, const char *font_name, int row_index, unsigned int flags, const char *format, ...);	// 0x58AE90 (FAIL_IF '!window'; DynamicWindowTextClass::Create(font_name, text, flags | 6))  // NAME 1 [Add_Text, row_index, flags, format]: what it does; NAME 2 [window, font_name]: the FAIL_IF's, Create's
 	void Add_Text(const char *font_name, int row_index, unsigned int flags, const char *format, ...);	// 0x58B160 (FAIL_IF '!MainWindow'; cdecl; ui_starmap.cpp's 'STARMAP_HOW_TO' lines)  // NAME 1 [Add_Text, row_index, flags, format]: what it does; NAME 2 [font_name]: Create's
 
-	RefCountPtr<DynamicWindowClass> MainWindow;												// +0x88 (FAIL_IF '!MainWindow')  // NAME 2 builder: the FAIL_IF's
+	RefCountPtr<DynamicWindowClass> MainWindow;												// +0x88 (FAIL_IF '!MainWindow')  // NAME 5 assert: ui_dynamicwindow.cpp l.278
 	DynamicWindowGadgetClass *MainGadget;													// +0x8C (slot +0x04; the constructor's DynamicWindowGadgetClass over MainWindow, id 0xFFFFFF)  // NAME 3 agree qwen+sonnet; was Unknown8C: neutral (D10)
 	int NextGadgetId;																			// +0x90 (0x457; slot +0x10 counts on)  // NAME 3 agree qwen+sonnet; was Unknown90: neutral (D10)
 	std::vector<GadgetClass *> Gadgets;													// +0x94 (slot +0x08 adds, slot +0x0C removes; Unknown_58ADA0 destroys them)  // NAME 3 agree qwen+sonnet; was Unknown94: neutral (D10)

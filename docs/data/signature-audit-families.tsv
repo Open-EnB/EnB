@@ -1,34 +1,54 @@
 index	ref_slot	ref_name	slot	target	side	grade	field	override	confirmed	name
-1	0x4011F9	?Encode@GMResetMissionRequestPacketClass@@UAEPAVPacketClass@@XZ	0x4012A3	0x89B460	state-off	-	method	Build	Encode	?Build@ManufactureItemCatagoryPacketClass@@UAEPAVPacketClass@@XZ
+0	0x40190B	?Add_Pairs@?$DeltaTemplate@W4GameActionValidityBitFlag@@@@UAEXPAVKVEncoderClass@@@Z	0x40AAA1	0x7043D0	state-off	-	method	Unknown_00	Add_Pairs	?Unknown_00@?$DeltaTemplateClass@W4UnknownB0122CEnum@@@@UAEXPAVKVEncoderClass@@@Z
+0	0x40190B	?Add_Pairs@?$DeltaTemplate@W4GameActionValidityBitFlag@@@@UAEXPAVKVEncoderClass@@@Z	0x40E82C	0x4A8330	state-off	-	method	Unknown_00	Add_Pairs	?Unknown_00@?$DeltaTemplateClass@VDurationClass@@@@UAEXPAVKVEncoderClass@@@Z
+0	0x40190B	?Add_Pairs@?$DeltaTemplate@W4GameActionValidityBitFlag@@@@UAEXPAVKVEncoderClass@@@Z	0x4119FA	0x704CB0	state-off	-	method	Unknown_00	Add_Pairs	?Unknown_00@?$DeltaTemplateClass@W4UnknownB01394Enum@@@@UAEXPAVKVEncoderClass@@@Z
+0	0x40190B	?Add_Pairs@?$DeltaTemplate@W4GameActionValidityBitFlag@@@@UAEXPAVKVEncoderClass@@@Z	0x412CFB	0x704ED0	state-off	-	method	Unknown_00	Add_Pairs	?Unknown_00@?$DeltaTemplateClass@W4UnknownB0133CEnum@@@@UAEXPAVKVEncoderClass@@@Z
+0	0x40190B	?Add_Pairs@?$DeltaTemplate@W4GameActionValidityBitFlag@@@@UAEXPAVKVEncoderClass@@@Z	0x416E73	0x704A90	state-off	-	method	Unknown_00	Add_Pairs	?Unknown_00@?$DeltaTemplateClass@W4UnknownB013ECEnum@@@@UAEXPAVKVEncoderClass@@@Z
+1	0x4165B8	?As_Dynamic_Object@ClientProximityObjectClass@@UAEPAVDynamicObjectClass@@XZ	0x40322E	0x44B1F0	retail	probable	ret	PAV1@ (class #1 *)	PAVDynamicObjectClass@@ (class DynamicObjectClass *)	?As_Dynamic_Object@DynamicObjectClass@@UAEPAV1@XZ
+1	0x4165B8	?As_Dynamic_Object@ClientProximityObjectClass@@UAEPAVDynamicObjectClass@@XZ	0x40322E	0x44B1F0	ours	exact	ret	PAV1@ (class #1 *)	PAVDynamicObjectClass@@ (class DynamicObjectClass *)	?As_Dynamic_Object@DynamicObjectClass@@UAEPAV1@XZ
+1	0x40219E	?Clone@RenderStateEffectPassClass@@UBEPAVRenderStateClass@@PBVRenderStateListClass@@@Z	0x40CDBA	0x45D900	state-off	-	method	Unknown_04	Clone	?Unknown_04@Unknown45D840Class@@UAEPAVRenderStateClass@@PAVRenderStateListClass@@@Z
+1	0x40219E	?Clone@RenderStateEffectPassClass@@UBEPAVRenderStateClass@@PBVRenderStateListClass@@@Z	0x40CDBA	0x45D900	state-off	-	const		const	?Unknown_04@Unknown45D840Class@@UAEPAVRenderStateClass@@PAVRenderStateListClass@@@Z
+1	0x40219E	?Clone@RenderStateEffectPassClass@@UBEPAVRenderStateClass@@PBVRenderStateListClass@@@Z	0x40CDBA	0x45D900	state-off	-	param1	PAVRenderStateListClass@@ (class RenderStateListClass *)	PBVRenderStateListClass@@ (const class RenderStateListClass *)	?Unknown_04@Unknown45D840Class@@UAEPAVRenderStateClass@@PAVRenderStateListClass@@@Z
+1	0x40173A	?On_Destroy@GadgetClass@@MAEXXZ	0x407C2A	0x671050	state-off	-	method	Unknown_04	On_Destroy	?Unknown_04@SlotDataShortcutGadget@@UAEXXZ
 1	0x4011F9	?Encode@GMResetMissionRequestPacketClass@@UAEPAVPacketClass@@XZ	0x404007	0x85EB20	state-off	-	method	Build	Encode	?Build@Packet_7536Class@@UAEPAVPacketClass@@XZ
-1	0x4011F9	?Encode@GMResetMissionRequestPacketClass@@UAEPAVPacketClass@@XZ	0x404D36	0x8673C0	state-off	-	method	Build	Encode	?Build@Packet_00B3Class@@UAEPAVPacketClass@@XZ
 1	0x4011F9	?Encode@GMResetMissionRequestPacketClass@@UAEPAVPacketClass@@XZ	0x406A55	0x85E8A0	state-off	-	method	Build	Encode	?Build@Packet_7535Class@@UAEPAVPacketClass@@XZ
-1	0x4011F9	?Encode@GMResetMissionRequestPacketClass@@UAEPAVPacketClass@@XZ	0x408292	0x89B210	state-off	-	method	Build	Encode	?Build@Packet_00BBClass@@UAEPAVPacketClass@@XZ
-1	0x4011F9	?Encode@GMResetMissionRequestPacketClass@@UAEPAVPacketClass@@XZ	0x408B8E	0x871460	state-off	-	method	Build	Encode	?Build@GalaxyMapRequestPacketClass@@UAEPAVPacketClass@@XZ
-1	0x4011F9	?Encode@GMResetMissionRequestPacketClass@@UAEPAVPacketClass@@XZ	0x409A2F	0x861980	state-off	-	method	Build	Encode	?Build@Packet_7532Class@@UAEPAVPacketClass@@XZ
-1	0x4011F9	?Encode@GMResetMissionRequestPacketClass@@UAEPAVPacketClass@@XZ	0x40A272	0x8A5960	state-off	-	method	Build	Encode	?Build@SplinePacketClass@@UAEPAVPacketClass@@XZ
-1	0x4011F9	?Encode@GMResetMissionRequestPacketClass@@UAEPAVPacketClass@@XZ	0x40BE29	0x8724E0	state-off	-	method	Build	Encode	?Build@Packet_008FClass@@UAEPAVPacketClass@@XZ
 1	0x4011F9	?Encode@GMResetMissionRequestPacketClass@@UAEPAVPacketClass@@XZ	0x40BF9B	0x86FB30	state-off	-	method	Build	Encode	?Build@GMEditPlayerInventoryPacketClass@@UAEPAVPacketClass@@XZ
-1	0x4011F9	?Encode@GMResetMissionRequestPacketClass@@UAEPAVPacketClass@@XZ	0x40C478	0x52B210	state-off	-	method	Build	Encode	?Build@PacketClass@@UAEPAVPacketClass@@XZ
-1	0x4011F9	?Encode@GMResetMissionRequestPacketClass@@UAEPAVPacketClass@@XZ	0x40CF45	0x89F0A0	state-off	-	method	Build	Encode	?Build@Packet_006CClass@@UAEPAVPacketClass@@XZ
 1	0x4011F9	?Encode@GMResetMissionRequestPacketClass@@UAEPAVPacketClass@@XZ	0x410AC8	0x89BDC0	state-off	-	method	Build	Encode	?Build@Packet_007DClass@@UAEPAVPacketClass@@XZ
 1	0x4011F9	?Encode@GMResetMissionRequestPacketClass@@UAEPAVPacketClass@@XZ	0x4117A7	0x8A37A0	state-off	-	method	Build	Encode	?Build@Starbase_Avatar_ChangePacketClass@@UAEPAVPacketClass@@XZ
 1	0x4011F9	?Encode@GMResetMissionRequestPacketClass@@UAEPAVPacketClass@@XZ	0x4120F3	0x862560	state-off	-	method	Build	Encode	?Build@GameEditorRequestSpawnDefaultsPacketClass@@UAEPAVPacketClass@@XZ
-1	0x4011F9	?Encode@GMResetMissionRequestPacketClass@@UAEPAVPacketClass@@XZ	0x4136C9	0x887EC0	state-off	-	method	Build	Encode	?Build@Packet_0068Class@@UAEPAVPacketClass@@XZ
-1	0x4011F9	?Encode@GMResetMissionRequestPacketClass@@UAEPAVPacketClass@@XZ	0x4144D9	0x8A2650	state-off	-	method	Build	Encode	?Build@SkillStringRqPacketClass@@UAEPAVPacketClass@@XZ
-1	0x4011F9	?Encode@GMResetMissionRequestPacketClass@@UAEPAVPacketClass@@XZ	0x4158AC	0x8934A0	state-off	-	method	Build	Encode	?Build@GuildGMRenameAcceptSectorPacket@@UAEPAVPacketClass@@XZ
 1	0x4011F9	?Encode@GMResetMissionRequestPacketClass@@UAEPAVPacketClass@@XZ	0x416FF4	0x870200	state-off	-	method	Build	Encode	?Build@GMViewMissionLogPacketClass@@UAEPAVPacketClass@@XZ
-1	0x4011F9	?Encode@GMResetMissionRequestPacketClass@@UAEPAVPacketClass@@XZ	0x4179F4	0x889740	state-off	-	method	Build	Encode	?Build@Packet_00ADClass@@UAEPAVPacketClass@@XZ
-1	0x4011F9	?Encode@GMResetMissionRequestPacketClass@@UAEPAVPacketClass@@XZ	0x418F66	0x876880	state-off	-	method	Build	Encode	?Build@Action2PacketClass@@UAEPAVPacketClass@@XZ
-1	0x408157	?Start@EmoteCameraControllerClass@@UAEXXZ	0x401A41	0x794590	state-off	-	method	Unknown_04	Start	?Unknown_04@CameraController01Class@@UAEXXZ
-1	0x408157	?Start@EmoteCameraControllerClass@@UAEXXZ	0x403729	0x793670	state-off	-	method	Unknown_04	Start	?Unknown_04@CameraController04Class@@UAEXXZ
-1	0x408157	?Start@EmoteCameraControllerClass@@UAEXXZ	0x4037FB	0x797490	state-off	-	method	Unknown_04	Start	?Unknown_04@CameraController08Class@@UAEXXZ
-1	0x408157	?Start@EmoteCameraControllerClass@@UAEXXZ	0x40776B	0x797B10	state-off	-	method	Unknown_04	Start	?Unknown_04@CameraController02Class@@UAEXXZ
-1	0x408157	?Start@EmoteCameraControllerClass@@UAEXXZ	0x40AF51	0x796300	state-off	-	method	Unknown_04	Start	?Unknown_04@TakeoffCameraControllerClass@@UAEXXZ
-1	0x408157	?Start@EmoteCameraControllerClass@@UAEXXZ	0x4101A4	0x795500	state-off	-	method	Unknown_04	Start	?Unknown_04@CameraController11Class@@UAEXXZ
-1	0x408157	?Start@EmoteCameraControllerClass@@UAEXXZ	0x414880	0x792560	state-off	-	method	Unknown_04	Start	?Unknown_04@DockCameraControllerClass@@UAEXXZ
+1	0x403729	?Start@EnterSectorCameraControllerClass@@UAEXXZ	0x401A41	0x794590	state-off	-	method	Unknown_04	Start	?Unknown_04@CameraController01Class@@UAEXXZ
+1	0x40E31D	?Start@CameraModuleClass@@UAEXXZ	0x411D47	0x79C560	state-off	-	method	Unknown_04	Start	?Unknown_04@CameraModule79C4A0Class@@UAEXXZ
+1	0x40C121	?Send_Packet@DebugConnection@@UAE_NPAVPacketClass@@@Z	0x407FE0	0x821CD0	state-off	-	method	Send_Message	Send_Packet	?Send_Message@ForwardingConnectionClass@@UAE_NPAVPacketClass@@@Z
+1	0x40C121	?Send_Packet@DebugConnection@@UAE_NPAVPacketClass@@@Z	0x409DB8	0x824CF0	state-off	-	method	Send_Message	Send_Packet	?Send_Message@RateConnectionClass@@UAE_NPAVPacketClass@@@Z
+2	0x40BF14	?As_Login_Task@KernelTaskClass@@UAEPAVLoginTaskClass@@XZ	0x418778	0x767560	retail	confirmed	ret	PAV1@ (class #1 *)	PAVLoginTaskClass@@ (class LoginTaskClass *)	?As_Login_Task@LoginTaskClass@@UAEPAV1@XZ
+2	0x40BF14	?As_Login_Task@KernelTaskClass@@UAEPAVLoginTaskClass@@XZ	0x418778	0x767560	ours	exact	ret	PAV1@ (class #1 *)	PAVLoginTaskClass@@ (class LoginTaskClass *)	?As_Login_Task@LoginTaskClass@@UAEPAV1@XZ
+2	0x418778	?As_Login_Task@LoginTaskClass@@UAEPAV1@XZ	0x40BF14	0x443FA0	retail	confirmed	ret	PAVLoginTaskClass@@ (class LoginTaskClass *)	PAV1@ (class #1 *)	?As_Login_Task@KernelTaskClass@@UAEPAVLoginTaskClass@@XZ
+2	0x418778	?As_Login_Task@LoginTaskClass@@UAEPAV1@XZ	0x40BF14	0x443FA0	ours	exact	ret	PAVLoginTaskClass@@ (class LoginTaskClass *)	PAV1@ (class #1 *)	?As_Login_Task@KernelTaskClass@@UAEPAVLoginTaskClass@@XZ
 2	0x401055	?Process_Packet@IncapacitanceRescueConfirmationPacket@@UAE_NPAX@Z	0x4127B0	0x861AE0	retail	probable	const	const		?Process_Packet@Packet_7532Class@@MBE_NPAX@Z
-2	0x40958E	?Init@SlotDataRenderClass@@MAE_NPAVSlotDataClass@@PAVRenderObjClass@@@Z	0x4074DC	0x68DCC0	state-off	-	method	Unknown_08	Init	?Unknown_08@Unknown68DC20Class@@UAE_NPAVSlotDataClass@@PAVRenderObjClass@@@Z
+2	0x403193	?Get_Current_Transform@ClientSideHermitePositionalStateClass@@UAE?AVMatrix3D@@I@Z	0x40CFE0	0x6F2E50	state-off	-	method	Unknown_08	Get_Current_Transform	?Unknown_08@UnknownB006B8Class@@UAE?AVMatrix3D@@H@Z
+2	0x403193	?Get_Current_Transform@ClientSideHermitePositionalStateClass@@UAE?AVMatrix3D@@I@Z	0x40CFE0	0x6F2E50	state-off	-	param1	H (int)	I (unsigned int)	?Unknown_08@UnknownB006B8Class@@UAE?AVMatrix3D@@H@Z
+2	0x403193	?Get_Current_Transform@ClientSideHermitePositionalStateClass@@UAE?AVMatrix3D@@I@Z	0x40D83C	0x715450	state-off	-	method	Unknown_08	Get_Current_Transform	?Unknown_08@Unknown715270Class@@UAE?AVMatrix3D@@H@Z
+2	0x403193	?Get_Current_Transform@ClientSideHermitePositionalStateClass@@UAE?AVMatrix3D@@I@Z	0x40D83C	0x715450	state-off	-	param1	H (int)	I (unsigned int)	?Unknown_08@Unknown715270Class@@UAE?AVMatrix3D@@H@Z
+2	0x403193	?Get_Current_Transform@ClientSideHermitePositionalStateClass@@UAE?AVMatrix3D@@I@Z	0x4189AD	0x714A10	state-off	-	method	Unknown_08	Get_Current_Transform	?Unknown_08@UnknownB026ECClass@@UAE?AVMatrix3D@@H@Z
+2	0x403193	?Get_Current_Transform@ClientSideHermitePositionalStateClass@@UAE?AVMatrix3D@@I@Z	0x4189AD	0x714A10	state-off	-	param1	H (int)	I (unsigned int)	?Unknown_08@UnknownB026ECClass@@UAE?AVMatrix3D@@H@Z
+2	0x403193	?Get_Current_Transform@ClientSideHermitePositionalStateClass@@UAE?AVMatrix3D@@I@Z	0x418EE4	0x719410	state-off	-	method	Unknown_08	Get_Current_Transform	?Unknown_08@Unknown7192A0Class@@UAE?AVMatrix3D@@H@Z
+2	0x403193	?Get_Current_Transform@ClientSideHermitePositionalStateClass@@UAE?AVMatrix3D@@I@Z	0x418EE4	0x719410	state-off	-	param1	H (int)	I (unsigned int)	?Unknown_08@Unknown7192A0Class@@UAE?AVMatrix3D@@H@Z
+2	0x417C79	?Send_Packet@PacketStatsConnection@@UAE_NPAVVirtualPacketClass@@@Z	0x40B0AA	0x824D90	state-off	-	param1	PAVPacketClass@@ (class PacketClass *)	PAVVirtualPacketClass@@ (class VirtualPacketClass *)	?Send_Packet@RateConnectionClass@@UAE_NPAVPacketClass@@@Z
+2	0x417C79	?Send_Packet@PacketStatsConnection@@UAE_NPAVVirtualPacketClass@@@Z	0x4111A8	0x821CF0	state-off	-	param1	PAVPacketClass@@ (class PacketClass *)	PAVVirtualPacketClass@@ (class VirtualPacketClass *)	?Send_Packet@ForwardingConnectionClass@@UAE_NPAVPacketClass@@@Z
+2	0x417C79	?Send_Packet@PacketStatsConnection@@UAE_NPAVVirtualPacketClass@@@Z	0x4173F0	0x8242E0	retail	probable	param1	PBVPacketClass@@ (const class PacketClass *)	PAVVirtualPacketClass@@ (class VirtualPacketClass *)	?Send_Packet@LogConnectionClass@@UAE_NPBVPacketClass@@@Z
+3	0x40723E	?As_Client_Task@ClientTaskClass@@UAEPAV1@XZ	0x407A36	0x443FC0	retail	confirmed	ret	PAVClientTaskClass@@ (class ClientTaskClass *)	PAV1@ (class #1 *)	?As_Client_Task@KernelTaskClass@@UAEPAVClientTaskClass@@XZ
+3	0x40723E	?As_Client_Task@ClientTaskClass@@UAEPAV1@XZ	0x407A36	0x443FC0	ours	exact	ret	PAVClientTaskClass@@ (class ClientTaskClass *)	PAV1@ (class #1 *)	?As_Client_Task@KernelTaskClass@@UAEPAVClientTaskClass@@XZ
+3	0x407A36	?As_Client_Task@KernelTaskClass@@UAEPAVClientTaskClass@@XZ	0x40723E	0x766150	retail	confirmed	ret	PAV1@ (class #1 *)	PAVClientTaskClass@@ (class ClientTaskClass *)	?As_Client_Task@ClientTaskClass@@UAEPAV1@XZ
+3	0x407A36	?As_Client_Task@KernelTaskClass@@UAEPAVClientTaskClass@@XZ	0x40723E	0x766150	ours	exact	ret	PAV1@ (class #1 *)	PAVClientTaskClass@@ (class ClientTaskClass *)	?As_Client_Task@ClientTaskClass@@UAEPAV1@XZ
+3	0x402013	?Get_Current_Position@ConstantPositionalStateClass@@UAE?AVVector3@@I@Z	0x40179E	0x714A60	state-off	-	method	Unknown_0C	Get_Current_Position	?Unknown_0C@UnknownB026ECClass@@UAE?AVVector3@@H@Z
+3	0x402013	?Get_Current_Position@ConstantPositionalStateClass@@UAE?AVVector3@@I@Z	0x40179E	0x714A60	state-off	-	param1	H (int)	I (unsigned int)	?Unknown_0C@UnknownB026ECClass@@UAE?AVVector3@@H@Z
+3	0x402013	?Get_Current_Position@ConstantPositionalStateClass@@UAE?AVVector3@@I@Z	0x40E57A	0x719550	state-off	-	method	Unknown_0C	Get_Current_Position	?Unknown_0C@Unknown7192A0Class@@UAE?AVVector3@@H@Z
+3	0x402013	?Get_Current_Position@ConstantPositionalStateClass@@UAE?AVVector3@@I@Z	0x40E57A	0x719550	state-off	-	param1	H (int)	I (unsigned int)	?Unknown_0C@Unknown7192A0Class@@UAE?AVVector3@@H@Z
+3	0x402013	?Get_Current_Position@ConstantPositionalStateClass@@UAE?AVVector3@@I@Z	0x40F83F	0x6F2EA0	state-off	-	method	Unknown_0C	Get_Current_Position	?Unknown_0C@UnknownB006B8Class@@UAE?AVVector3@@H@Z
+3	0x402013	?Get_Current_Position@ConstantPositionalStateClass@@UAE?AVVector3@@I@Z	0x40F83F	0x6F2EA0	state-off	-	param1	H (int)	I (unsigned int)	?Unknown_0C@UnknownB006B8Class@@UAE?AVVector3@@H@Z
+3	0x402013	?Get_Current_Position@ConstantPositionalStateClass@@UAE?AVVector3@@I@Z	0x4162F7	0x715390	state-off	-	method	Unknown_0C	Get_Current_Position	?Unknown_0C@Unknown715270Class@@UAE?AVVector3@@H@Z
+3	0x402013	?Get_Current_Position@ConstantPositionalStateClass@@UAE?AVVector3@@I@Z	0x4162F7	0x715390	state-off	-	param1	H (int)	I (unsigned int)	?Unknown_0C@Unknown715270Class@@UAE?AVVector3@@H@Z
 3	0x402211	?Stop@EmoteCameraControllerClass@@MBEXXZ	0x404575	0x7949F0	retail	confirmed	const		const	?Stop@PLandCameraControllerClass@@UAEXXZ
 3	0x402211	?Stop@EmoteCameraControllerClass@@MBEXXZ	0x404575	0x7949F0	ours	exact	const		const	?Stop@PLandCameraControllerClass@@UAEXXZ
 3	0x402211	?Stop@EmoteCameraControllerClass@@MBEXXZ	0x405E34	0x793C40	retail	confirmed	const		const	?Stop@LandCameraControllerClass@@UAEXXZ
@@ -38,40 +58,114 @@ index	ref_slot	ref_name	slot	target	side	grade	field	override	confirmed	name
 3	0x402211	?Stop@EmoteCameraControllerClass@@MBEXXZ	0x40971E	0x794670	ours	exact	const		const	?Stop@CameraController01Class@@UAEXXZ
 3	0x402211	?Stop@EmoteCameraControllerClass@@MBEXXZ	0x40A54C	0x798CD0	retail	confirmed	const		const	?Stop@NullCameraControllerClass@@UAEXXZ
 3	0x402211	?Stop@EmoteCameraControllerClass@@MBEXXZ	0x40A54C	0x798CD0	ours	exact	const		const	?Stop@NullCameraControllerClass@@UAEXXZ
-3	0x402211	?Stop@EmoteCameraControllerClass@@MBEXXZ	0x40B9A6	0x793720	state-off	-	method	Unknown_0C	Stop	?Unknown_0C@CameraController04Class@@UAEXXZ
-3	0x402211	?Stop@EmoteCameraControllerClass@@MBEXXZ	0x40B9A6	0x793720	state-off	-	const		const	?Unknown_0C@CameraController04Class@@UAEXXZ
-3	0x402211	?Stop@EmoteCameraControllerClass@@MBEXXZ	0x40B9A6	0x793720	ours	exact	const		const	?Stop@CameraController04Class@@UAEXXZ
-3	0x402211	?Stop@EmoteCameraControllerClass@@MBEXXZ	0x40C8C4	0x798130	state-off	-	method	Unknown_0C	Stop	?Unknown_0C@CameraController02Class@@UAEXXZ
-3	0x402211	?Stop@EmoteCameraControllerClass@@MBEXXZ	0x40C8C4	0x798130	state-off	-	const		const	?Unknown_0C@CameraController02Class@@UAEXXZ
-3	0x402211	?Stop@EmoteCameraControllerClass@@MBEXXZ	0x40C8C4	0x798130	ours	exact	const		const	?Stop@CameraController02Class@@UAEXXZ
+3	0x402211	?Stop@EmoteCameraControllerClass@@MBEXXZ	0x40B9A6	0x793720	retail	confirmed	const		const	?Stop@EnterSectorCameraControllerClass@@UAEXXZ
+3	0x402211	?Stop@EmoteCameraControllerClass@@MBEXXZ	0x40B9A6	0x793720	ours	exact	const		const	?Stop@EnterSectorCameraControllerClass@@UAEXXZ
+3	0x402211	?Stop@EmoteCameraControllerClass@@MBEXXZ	0x40C8C4	0x798130	retail	confirmed	const		const	?Stop@WarpCameraControllerClass@@UAEXXZ
+3	0x402211	?Stop@EmoteCameraControllerClass@@MBEXXZ	0x40C8C4	0x798130	ours	exact	const		const	?Stop@WarpCameraControllerClass@@UAEXXZ
 3	0x402211	?Stop@EmoteCameraControllerClass@@MBEXXZ	0x412BCF	0x795C60	retail	confirmed	const		const	?Stop@StargateCameraControllerClass@@UAEXXZ
 3	0x402211	?Stop@EmoteCameraControllerClass@@MBEXXZ	0x412BCF	0x795C60	ours	exact	const		const	?Stop@StargateCameraControllerClass@@UAEXXZ
 3	0x402211	?Stop@EmoteCameraControllerClass@@MBEXXZ	0x413903	0x796850	retail	confirmed	const		const	?Stop@TakeoffCameraControllerClass@@UAEXXZ
 3	0x402211	?Stop@EmoteCameraControllerClass@@MBEXXZ	0x413903	0x796850	ours	exact	const		const	?Stop@TakeoffCameraControllerClass@@UAEXXZ
 3	0x402211	?Stop@EmoteCameraControllerClass@@MBEXXZ	0x413C2D	0x7926B0	retail	confirmed	const		const	?Stop@DockCameraControllerClass@@UAEXXZ
 3	0x402211	?Stop@EmoteCameraControllerClass@@MBEXXZ	0x413C2D	0x7926B0	ours	exact	const		const	?Stop@DockCameraControllerClass@@UAEXXZ
-3	0x402211	?Stop@EmoteCameraControllerClass@@MBEXXZ	0x415A0A	0x797720	state-off	-	method	Unknown_0C	Stop	?Unknown_0C@CameraController08Class@@UAEXXZ
-3	0x402211	?Stop@EmoteCameraControllerClass@@MBEXXZ	0x415A0A	0x797720	state-off	-	const		const	?Unknown_0C@CameraController08Class@@UAEXXZ
-3	0x402211	?Stop@EmoteCameraControllerClass@@MBEXXZ	0x415A0A	0x797720	ours	exact	const		const	?Stop@CameraController08Class@@UAEXXZ
-3	0x402211	?Stop@EmoteCameraControllerClass@@MBEXXZ	0x417EA4	0x795550	state-off	-	method	Unknown_0C	Stop	?Unknown_0C@CameraController11Class@@UAEXXZ
-3	0x402211	?Stop@EmoteCameraControllerClass@@MBEXXZ	0x417EA4	0x795550	state-off	-	const		const	?Unknown_0C@CameraController11Class@@UAEXXZ
-3	0x402211	?Stop@EmoteCameraControllerClass@@MBEXXZ	0x417EA4	0x795550	ours	exact	const		const	?Stop@CameraController11Class@@UAEXXZ
+3	0x402211	?Stop@EmoteCameraControllerClass@@MBEXXZ	0x415A0A	0x797720	retail	confirmed	const		const	?Stop@TractorCameraControllerClass@@UAEXXZ
+3	0x402211	?Stop@EmoteCameraControllerClass@@MBEXXZ	0x415A0A	0x797720	ours	exact	const		const	?Stop@TractorCameraControllerClass@@UAEXXZ
+3	0x402211	?Stop@EmoteCameraControllerClass@@MBEXXZ	0x417EA4	0x795550	retail	confirmed	const		const	?Stop@RescueCameraControllerClass@@UAEXXZ
+3	0x402211	?Stop@EmoteCameraControllerClass@@MBEXXZ	0x417EA4	0x795550	ours	exact	const		const	?Stop@RescueCameraControllerClass@@UAEXXZ
 3	0x404575	?Stop@PLandCameraControllerClass@@UAEXXZ	0x402211	0x793280	retail	confirmed	const	const		?Stop@EmoteCameraControllerClass@@MBEXXZ
+3	0x407EDC	?Receive_Packet@BufferedConnectionClass@@UAEPAVVirtualPacketClass@@XZ	0x407FD6	0x824E20	state-off	-	method	Receive	Receive_Packet	?Receive@RateConnectionClass@@UAEPAVPacketClass@@XZ
+3	0x407EDC	?Receive_Packet@BufferedConnectionClass@@UAEPAVVirtualPacketClass@@XZ	0x407FD6	0x824E20	state-off	-	ret	PAVPacketClass@@ (class PacketClass *)	PAVVirtualPacketClass@@ (class VirtualPacketClass *)	?Receive@RateConnectionClass@@UAEPAVPacketClass@@XZ
+3	0x407EDC	?Receive_Packet@BufferedConnectionClass@@UAEPAVVirtualPacketClass@@XZ	0x40D6B1	0x821BB0	state-off	-	method	Receive	Receive_Packet	?Receive@ForwardingConnectionClass@@UAEPAVPacketClass@@XZ
+3	0x407EDC	?Receive_Packet@BufferedConnectionClass@@UAEPAVVirtualPacketClass@@XZ	0x40D6B1	0x821BB0	state-off	-	ret	PAVPacketClass@@ (class PacketClass *)	PAVVirtualPacketClass@@ (class VirtualPacketClass *)	?Receive@ForwardingConnectionClass@@UAEPAVPacketClass@@XZ
 4	0x405F79	?As_SlotDataGadget@SlotDataGadget@@UAEPAV1@XZ	0x41330E	0x50A900	retail	confirmed	ret	PAVSlotDataGadget@@ (class SlotDataGadget *)	PAV1@ (class #1 *)	?As_SlotDataGadget@GadgetClass@@UAEPAVSlotDataGadget@@XZ
 4	0x405F79	?As_SlotDataGadget@SlotDataGadget@@UAEPAV1@XZ	0x41330E	0x50A900	ours	exact	ret	PAVSlotDataGadget@@ (class SlotDataGadget *)	PAV1@ (class #1 *)	?As_SlotDataGadget@GadgetClass@@UAEPAVSlotDataGadget@@XZ
 4	0x41330E	?As_SlotDataGadget@GadgetClass@@UAEPAVSlotDataGadget@@XZ	0x405F79	0x670740	retail	confirmed	ret	PAV1@ (class #1 *)	PAVSlotDataGadget@@ (class SlotDataGadget *)	?As_SlotDataGadget@SlotDataGadget@@UAEPAV1@XZ
 4	0x41330E	?As_SlotDataGadget@GadgetClass@@UAEPAVSlotDataGadget@@XZ	0x405F79	0x670740	ours	exact	ret	PAV1@ (class #1 *)	PAVSlotDataGadget@@ (class SlotDataGadget *)	?As_SlotDataGadget@SlotDataGadget@@UAEPAV1@XZ
-4	0x403116	?Shutdown@ViewClass@@UAEXXZ	0x419079	0x65B8B0	state-off	-	method	Unknown_10	Shutdown	?Unknown_10@Unknown65B810ViewClass@@UAEXXZ
-11	0x402D56	?Update_Render@InvItemRenderClass@@UAEX_N@Z	0x4015E6	0x6A87A0	state-off	-	method	Unknown_2C	Update_Render	?Unknown_2C@SlotDataRenderClass@@UAEX_N@Z
-11	0x402D56	?Update_Render@InvItemRenderClass@@UAEX_N@Z	0x411847	0x68E360	state-off	-	method	Unknown_2C	Update_Render	?Unknown_2C@Unknown68DC20Class@@UAEX_N@Z
-11	0x402D56	?Update_Render@InvItemRenderClass@@UAEX_N@Z	0x411847	0x68E360	ours	not	method	Unknown_2C	Update_Render	?Unknown_2C@Unknown68DC20Class@@UAEX_N@Z
+4	0x401154	?Get_Debug_String@VersionRequestPacketClass@@UAEHPADH@Z	0x403B02	0x88F4B0	state-off	-	method	Print	Get_Debug_String	?Print@GuildSimpleGuildSectorPacket@@UAEHPADH@Z
+4	0x401154	?Get_Debug_String@VersionRequestPacketClass@@UAEHPADH@Z	0x40430E	0x8A38E0	state-off	-	method	Print	Get_Debug_String	?Print@Starbase_Avatar_ChangePacketClass@@UAEHPADH@Z
+4	0x401154	?Get_Debug_String@VersionRequestPacketClass@@UAEHPADH@Z	0x4053D0	0x86FCA0	state-off	-	method	Print	Get_Debug_String	?Print@GMEditPlayerInventoryPacketClass@@UAEHPADH@Z
+4	0x401154	?Get_Debug_String@VersionRequestPacketClass@@UAEHPADH@Z	0x4076F3	0x89D620	state-off	-	method	Print	Get_Debug_String	?Print@MessageChatstreamPacketClass@@UAEHPADH@Z
+4	0x401154	?Get_Debug_String@VersionRequestPacketClass@@UAEHPADH@Z	0x409A93	0x870370	state-off	-	method	Print	Get_Debug_String	?Print@GMViewMissionLogPacketClass@@UAEHPADH@Z
+4	0x401154	?Get_Debug_String@VersionRequestPacketClass@@UAEHPADH@Z	0x40A19B	0x8AA7B0	state-off	-	method	Print	Get_Debug_String	?Print@SectorListPacketClass@@UAEHPADH@Z
+4	0x401154	?Get_Debug_String@VersionRequestPacketClass@@UAEHPADH@Z	0x40B91A	0x89BEB0	state-off	-	method	Print	Get_Debug_String	?Print@Packet_007DClass@@UAEHPADH@Z
+4	0x401154	?Get_Debug_String@VersionRequestPacketClass@@UAEHPADH@Z	0x4114A5	0x85DA10	state-off	-	method	Print	Get_Debug_String	?Print@GameEditorAddPacketClass@@UAEHPADH@Z
+4	0x401154	?Get_Debug_String@VersionRequestPacketClass@@UAEHPADH@Z	0x415D20	0x85EC00	state-off	-	method	Print	Get_Debug_String	?Print@Packet_7536Class@@UAEHPADH@Z
+4	0x401154	?Get_Debug_String@VersionRequestPacketClass@@UAEHPADH@Z	0x41612B	0x892A90	retail	probable	method	Print	Get_Debug_String	?Print@GuildRankNamesGuildPacket@@UAEHPBDH@Z
+4	0x401154	?Get_Debug_String@VersionRequestPacketClass@@UAEHPADH@Z	0x41612B	0x892A90	retail	probable	param1	PBD (const char *)	PAD (char *)	?Print@GuildRankNamesGuildPacket@@UAEHPBDH@Z
+4	0x401154	?Get_Debug_String@VersionRequestPacketClass@@UAEHPADH@Z	0x419425	0x85E9B0	state-off	-	method	Print	Get_Debug_String	?Print@Packet_7535Class@@UAEHPADH@Z
+4	0x40BF6E	?As_Unary_Effect@UnaryEffectClass@@UAEPAV1@XZ	0x410D1B	0x6E5420	retail	confirmed	ret	PAVUnaryEffectClass@@ (class UnaryEffectClass *)	PAV1@ (class #1 *)	?As_Unary_Effect@EffectClass@@UAEPAVUnaryEffectClass@@XZ
+4	0x40BF6E	?As_Unary_Effect@UnaryEffectClass@@UAEPAV1@XZ	0x410D1B	0x6E5420	ours	exact	ret	PAVUnaryEffectClass@@ (class UnaryEffectClass *)	PAV1@ (class #1 *)	?As_Unary_Effect@EffectClass@@UAEPAVUnaryEffectClass@@XZ
+4	0x410D1B	?As_Unary_Effect@EffectClass@@UAEPAVUnaryEffectClass@@XZ	0x40BF6E	0x6E4880	retail	confirmed	ret	PAV1@ (class #1 *)	PAVUnaryEffectClass@@ (class UnaryEffectClass *)	?As_Unary_Effect@UnaryEffectClass@@UAEPAV1@XZ
+4	0x410D1B	?As_Unary_Effect@EffectClass@@UAEPAVUnaryEffectClass@@XZ	0x40BF6E	0x6E4880	ours	exact	ret	PAV1@ (class #1 *)	PAVUnaryEffectClass@@ (class UnaryEffectClass *)	?As_Unary_Effect@UnaryEffectClass@@UAEPAV1@XZ
+4	0x4016A4	?Get_Current_Velocity@ClientSideProceduralPositionalStateClass@@UAE?AVVector3@@I@Z	0x402F63	0x715510	state-off	-	method	Unknown_10	Get_Current_Velocity	?Unknown_10@Unknown715270Class@@UAE?AVVector3@@H@Z
+4	0x4016A4	?Get_Current_Velocity@ClientSideProceduralPositionalStateClass@@UAE?AVVector3@@I@Z	0x402F63	0x715510	state-off	-	param1	H (int)	I (unsigned int)	?Unknown_10@Unknown715270Class@@UAE?AVVector3@@H@Z
+4	0x4016A4	?Get_Current_Velocity@ClientSideProceduralPositionalStateClass@@UAE?AVVector3@@I@Z	0x40C2E8	0x714AB0	state-off	-	method	Unknown_10	Get_Current_Velocity	?Unknown_10@UnknownB026ECClass@@UAE?AVVector3@@H@Z
+4	0x4016A4	?Get_Current_Velocity@ClientSideProceduralPositionalStateClass@@UAE?AVVector3@@I@Z	0x40C2E8	0x714AB0	state-off	-	param1	H (int)	I (unsigned int)	?Unknown_10@UnknownB026ECClass@@UAE?AVVector3@@H@Z
+4	0x4016A4	?Get_Current_Velocity@ClientSideProceduralPositionalStateClass@@UAE?AVVector3@@I@Z	0x413AC0	0x7195E0	state-off	-	method	Unknown_10	Get_Current_Velocity	?Unknown_10@Unknown7192A0Class@@UAE?AVVector3@@H@Z
+4	0x4016A4	?Get_Current_Velocity@ClientSideProceduralPositionalStateClass@@UAE?AVVector3@@I@Z	0x413AC0	0x7195E0	state-off	-	param1	H (int)	I (unsigned int)	?Unknown_10@Unknown7192A0Class@@UAE?AVVector3@@H@Z
+4	0x4016A4	?Get_Current_Velocity@ClientSideProceduralPositionalStateClass@@UAE?AVVector3@@I@Z	0x415F0A	0x6F2ED0	state-off	-	method	Unknown_10	Get_Current_Velocity	?Unknown_10@UnknownB006B8Class@@UAE?AVVector3@@H@Z
+4	0x4016A4	?Get_Current_Velocity@ClientSideProceduralPositionalStateClass@@UAE?AVVector3@@I@Z	0x415F0A	0x6F2ED0	state-off	-	param1	H (int)	I (unsigned int)	?Unknown_10@UnknownB006B8Class@@UAE?AVVector3@@H@Z
+5	0x4025D1	?Execute@?$MemberCallback@VGadgetClass@@VAvatarSelectionInterface@@P82@AEXPAVFlashingGadgetEvent@@PAV1@@ZV3@@SignalBaseClass@@UAEXPAX0@Z	0x4120E4	0x55C5A0	state-off	-	method	Call	Execute	?Call@?$MemberCallback@VGadgetClass@@VAvatarCreationInterface@@P82@AEXPAVFlashingGadgetEvent@@PAV1@@ZV3@@SignalBaseClass@@UAEXPAX0@Z
+5	0x40F6AF	?As_Binary_Effect@BinaryEffectClass@@UAEPAV1@XZ	0x41064F	0x6E4860	retail	confirmed	ret	PAVBinaryEffectClass@@ (class BinaryEffectClass *)	PAV1@ (class #1 *)	?As_Binary_Effect@EffectClass@@UAEPAVBinaryEffectClass@@XZ
+5	0x40F6AF	?As_Binary_Effect@BinaryEffectClass@@UAEPAV1@XZ	0x41064F	0x6E4860	ours	exact	ret	PAVBinaryEffectClass@@ (class BinaryEffectClass *)	PAV1@ (class #1 *)	?As_Binary_Effect@EffectClass@@UAEPAVBinaryEffectClass@@XZ
+5	0x41064F	?As_Binary_Effect@EffectClass@@UAEPAVBinaryEffectClass@@XZ	0x40F6AF	0x6E5440	retail	confirmed	ret	PAV1@ (class #1 *)	PAVBinaryEffectClass@@ (class BinaryEffectClass *)	?As_Binary_Effect@BinaryEffectClass@@UAEPAV1@XZ
+5	0x41064F	?As_Binary_Effect@EffectClass@@UAEPAVBinaryEffectClass@@XZ	0x40F6AF	0x6E5440	ours	exact	ret	PAV1@ (class #1 *)	PAVBinaryEffectClass@@ (class BinaryEffectClass *)	?As_Binary_Effect@BinaryEffectClass@@UAEPAV1@XZ
+5	0x40732E	?Get_Current_Rotation_Rate@ClientSideLinearPositionalStateClass@@UAE?AVVector3@@I@Z	0x40626C	0x714B00	state-off	-	method	Unknown_14	Get_Current_Rotation_Rate	?Unknown_14@UnknownB026ECClass@@UAE?AVVector3@@H@Z
+5	0x40732E	?Get_Current_Rotation_Rate@ClientSideLinearPositionalStateClass@@UAE?AVVector3@@I@Z	0x40626C	0x714B00	state-off	-	param1	H (int)	I (unsigned int)	?Unknown_14@UnknownB026ECClass@@UAE?AVVector3@@H@Z
+5	0x40732E	?Get_Current_Rotation_Rate@ClientSideLinearPositionalStateClass@@UAE?AVVector3@@I@Z	0x40895E	0x6F2F00	state-off	-	method	Unknown_14	Get_Current_Rotation_Rate	?Unknown_14@UnknownB006B8Class@@UAE?AVVector3@@H@Z
+5	0x40732E	?Get_Current_Rotation_Rate@ClientSideLinearPositionalStateClass@@UAE?AVVector3@@I@Z	0x40895E	0x6F2F00	state-off	-	param1	H (int)	I (unsigned int)	?Unknown_14@UnknownB006B8Class@@UAE?AVVector3@@H@Z
+5	0x40732E	?Get_Current_Rotation_Rate@ClientSideLinearPositionalStateClass@@UAE?AVVector3@@I@Z	0x418818	0x719610	state-off	-	method	Unknown_14	Get_Current_Rotation_Rate	?Unknown_14@Unknown7192A0Class@@UAE?AVVector3@@H@Z
+5	0x40732E	?Get_Current_Rotation_Rate@ClientSideLinearPositionalStateClass@@UAE?AVVector3@@I@Z	0x418818	0x719610	state-off	-	param1	H (int)	I (unsigned int)	?Unknown_14@Unknown7192A0Class@@UAE?AVVector3@@H@Z
+5	0x401FD2	?Get_RObj@GutterDataClass@@UBE?AV?$RefCountPtr@VRenderObjClass@@@@XZ	0x40FF10	0x7BC2B0	ours	exact	const		const	?Get_RObj@RadarIconDataClass@@UAE?AV?$RefCountPtr@VRenderObjClass@@@@XZ
+5	0x401FD2	?Get_RObj@GutterDataClass@@UBE?AV?$RefCountPtr@VRenderObjClass@@@@XZ	0x413782	0x7BE940	ours	exact	const		const	?Get_RObj@StarmapDataClass@@UAE?AV?$RefCountPtr@VRenderObjClass@@@@XZ
+5	0x40FF10	?Get_RObj@RadarIconDataClass@@UBE?AV?$RefCountPtr@VRenderObjClass@@@@XZ	0x401FD2	0x7B5AD0	ours	exact	const		const	?Get_RObj@GutterDataClass@@UAE?AV?$RefCountPtr@VRenderObjClass@@@@XZ
+6	0x4022AC	?As_Scripted_Movie_Task@ScriptedMovieTaskClass@@UAEPAV1@XZ	0x416D24	0x444020	retail	confirmed	ret	PAVScriptedMovieTaskClass@@ (class ScriptedMovieTaskClass *)	PAV1@ (class #1 *)	?As_Scripted_Movie_Task@KernelTaskClass@@UAEPAVScriptedMovieTaskClass@@XZ
+6	0x4022AC	?As_Scripted_Movie_Task@ScriptedMovieTaskClass@@UAEPAV1@XZ	0x416D24	0x444020	ours	exact	ret	PAVScriptedMovieTaskClass@@ (class ScriptedMovieTaskClass *)	PAV1@ (class #1 *)	?As_Scripted_Movie_Task@KernelTaskClass@@UAEPAVScriptedMovieTaskClass@@XZ
+6	0x416D24	?As_Scripted_Movie_Task@KernelTaskClass@@UAEPAVScriptedMovieTaskClass@@XZ	0x4022AC	0x76C760	retail	confirmed	ret	PAV1@ (class #1 *)	PAVScriptedMovieTaskClass@@ (class ScriptedMovieTaskClass *)	?As_Scripted_Movie_Task@ScriptedMovieTaskClass@@UAEPAV1@XZ
+6	0x416D24	?As_Scripted_Movie_Task@KernelTaskClass@@UAEPAVScriptedMovieTaskClass@@XZ	0x4022AC	0x76C760	ours	exact	ret	PAV1@ (class #1 *)	PAVScriptedMovieTaskClass@@ (class ScriptedMovieTaskClass *)	?As_Scripted_Movie_Task@ScriptedMovieTaskClass@@UAEPAV1@XZ
+6	0x4023B5	?Reset_Render_State@RenderStateRenderObjClass@@UAEXPAVRenderStateTrackerClass@@@Z	0x418D54	0x459440	state-off	-	method	Unknown_18	Reset_Render_State	?Unknown_18@Unknown4591A0Class@@UAEXPAVRsTrackClass@@@Z
+6	0x4023B5	?Reset_Render_State@RenderStateRenderObjClass@@UAEXPAVRenderStateTrackerClass@@@Z	0x418D54	0x459440	state-off	-	param1	PAVRsTrackClass@@ (class RsTrackClass *)	PAVRenderStateTrackerClass@@ (class RenderStateTrackerClass *)	?Unknown_18@Unknown4591A0Class@@UAEXPAVRsTrackClass@@@Z
+7	0x401B4A	?Predict_Position@ShipPositionalStateClass@@UAE?AVVector3@@I@Z	0x40DEF9	0x715580	state-off	-	method	Unknown_1C	Predict_Position	?Unknown_1C@Unknown715270Class@@UAE?AVVector3@@H@Z
+7	0x401B4A	?Predict_Position@ShipPositionalStateClass@@UAE?AVVector3@@I@Z	0x40DEF9	0x715580	state-off	-	param1	H (int)	I (unsigned int)	?Unknown_1C@Unknown715270Class@@UAE?AVVector3@@H@Z
+9	0x4038FA	?Set_Old_State@ClientSideHermitePositionalStateClass@@UAEXPAVPositionalStateClass@@@Z	0x407879	0x6F2DD0	retail	confirmed	param1	PAV1@ (class #1 *)	PAVPositionalStateClass@@ (class PositionalStateClass *)	?Set_Old_State@PositionalStateClass@@UAEXPAV1@@Z
+9	0x4038FA	?Set_Old_State@ClientSideHermitePositionalStateClass@@UAEXPAVPositionalStateClass@@@Z	0x407879	0x6F2DD0	ours	exact	param1	PAV1@ (class #1 *)	PAVPositionalStateClass@@ (class PositionalStateClass *)	?Set_Old_State@PositionalStateClass@@UAEXPAV1@@Z
+9	0x407879	?Set_Old_State@PositionalStateClass@@UAEXPAV1@@Z	0x4038FA	0x718670	retail	confirmed	param1	PAVPositionalStateClass@@ (class PositionalStateClass *)	PAV1@ (class #1 *)	?Set_Old_State@ClientSideHermitePositionalStateClass@@UAEXPAVPositionalStateClass@@@Z
+9	0x407879	?Set_Old_State@PositionalStateClass@@UAEXPAV1@@Z	0x4038FA	0x718670	ours	exact	param1	PAVPositionalStateClass@@ (class PositionalStateClass *)	PAV1@ (class #1 *)	?Set_Old_State@ClientSideHermitePositionalStateClass@@UAEXPAVPositionalStateClass@@@Z
+9	0x407879	?Set_Old_State@PositionalStateClass@@UAEXPAV1@@Z	0x406479	0x7182C0	retail	confirmed	param1	PAVPositionalStateClass@@ (class PositionalStateClass *)	PAV1@ (class #1 *)	?Set_Old_State@ClientSideLinearPositionalStateClass@@UAEXPAVPositionalStateClass@@@Z
+9	0x407879	?Set_Old_State@PositionalStateClass@@UAEXPAV1@@Z	0x406479	0x7182C0	ours	exact	param1	PAVPositionalStateClass@@ (class PositionalStateClass *)	PAV1@ (class #1 *)	?Set_Old_State@ClientSideLinearPositionalStateClass@@UAEXPAVPositionalStateClass@@@Z
+9	0x407879	?Set_Old_State@PositionalStateClass@@UAEXPAV1@@Z	0x415B3B	0x718E80	retail	confirmed	param1	PAVPositionalStateClass@@ (class PositionalStateClass *)	PAV1@ (class #1 *)	?Set_Old_State@ClientSideProceduralPositionalStateClass@@UAEXPAVPositionalStateClass@@@Z
+9	0x407879	?Set_Old_State@PositionalStateClass@@UAEXPAV1@@Z	0x415B3B	0x718E80	ours	exact	param1	PAVPositionalStateClass@@ (class PositionalStateClass *)	PAV1@ (class #1 *)	?Set_Old_State@ClientSideProceduralPositionalStateClass@@UAEXPAVPositionalStateClass@@@Z
+9	0x4025C2	?End_Tilt@ShipNode@@UAEXIM@Z	0x40658C	0x713450	ours	exact	param1	H (int)	I (unsigned int)	?End_Tilt@StaticLerpNode@@UAEXHM@Z
+9	0x4025C2	?End_Tilt@ShipNode@@UAEXIM@Z	0x406DA2	0x712CF0	ours	exact	param1	H (int)	I (unsigned int)	?End_Tilt@LerpNode@@UAEXHM@Z
+9	0x4025C2	?End_Tilt@ShipNode@@UAEXIM@Z	0x407586	0x70F210	retail	confirmed	param1	H (int)	I (unsigned int)	?End_Tilt@StateNode@@UAEXHM@Z
+9	0x4025C2	?End_Tilt@ShipNode@@UAEXIM@Z	0x407586	0x70F210	ours	exact	param1	H (int)	I (unsigned int)	?End_Tilt@StateNode@@UAEXHM@Z
+9	0x4025C2	?End_Tilt@ShipNode@@UAEXIM@Z	0x4083CD	0x7147D0	retail	confirmed	param1	H (int)	I (unsigned int)	?End_Tilt@FormationNode@@UAEXHM@Z
+9	0x4025C2	?End_Tilt@ShipNode@@UAEXIM@Z	0x4083CD	0x7147D0	ours	exact	param1	H (int)	I (unsigned int)	?End_Tilt@FormationNode@@UAEXHM@Z
+9	0x40658C	?End_Tilt@StaticLerpNode@@UAEXIM@Z	0x4025C2	0x710410	ours	exact	param1	H (int)	I (unsigned int)	?End_Tilt@ShipNode@@UAEXHM@Z
+9	0x407586	?End_Tilt@StateNode@@UAEXHM@Z	0x4025C2	0x710410	retail	confirmed	param1	I (unsigned int)	H (int)	?End_Tilt@ShipNode@@UAEXIM@Z
+9	0x407586	?End_Tilt@StateNode@@UAEXHM@Z	0x40658C	0x713450	retail	confirmed	param1	I (unsigned int)	H (int)	?End_Tilt@StaticLerpNode@@UAEXIM@Z
+9	0x407586	?End_Tilt@StateNode@@UAEXHM@Z	0x406DA2	0x712CF0	retail	confirmed	param1	I (unsigned int)	H (int)	?End_Tilt@LerpNode@@UAEXIM@Z
+10	0x409FE3	?As_Container@DeltaItem@@UAEPAVDeltaContainer@@XZ	0x417EE5	0x4A3CB0	retail	probable	ret	PAV1@ (class #1 *)	PAVDeltaContainer@@ (class DeltaContainer *)	?As_Container@DeltaContainer@@UAEPAV1@XZ
+10	0x409FE3	?As_Container@DeltaItem@@UAEPAVDeltaContainer@@XZ	0x417EE5	0x4A3CB0	ours	exact	ret	PAV1@ (class #1 *)	PAVDeltaContainer@@ (class DeltaContainer *)	?As_Container@DeltaContainer@@UAEPAV1@XZ
+10	0x4012FD	?Get_Old_State@ClientSideProceduralPositionalStateClass@@UAEPAVPositionalStateClass@@XZ	0x4165E5	0x6F2DF0	state-off	-	method	Unknown_28	Get_Old_State	?Unknown_28@PositionalStateClass@@UAEPAV1@XZ
+10	0x4012FD	?Get_Old_State@ClientSideProceduralPositionalStateClass@@UAEPAVPositionalStateClass@@XZ	0x4165E5	0x6F2DF0	state-off	-	ret	PAV1@ (class #1 *)	PAVPositionalStateClass@@ (class PositionalStateClass *)	?Unknown_28@PositionalStateClass@@UAEPAV1@XZ
+10	0x4012FD	?Get_Old_State@ClientSideProceduralPositionalStateClass@@UAEPAVPositionalStateClass@@XZ	0x4165E5	0x6F2DF0	ours	exact	ret	PAV1@ (class #1 *)	PAVPositionalStateClass@@ (class PositionalStateClass *)	?Get_Old_State@PositionalStateClass@@UAEPAV1@XZ
+10	0x402DEC	?Compact@StateNode@@UAEPAV1@I@Z	0x414DEE	0x712D60	retail	confirmed	ret	PAVStateNode@@ (class StateNode *)	PAV1@ (class #1 *)	?Compact@LerpNode@@UAEPAVStateNode@@I@Z
+10	0x402DEC	?Compact@StateNode@@UAEPAV1@I@Z	0x414DEE	0x712D60	ours	exact	ret	PAVStateNode@@ (class StateNode *)	PAV1@ (class #1 *)	?Compact@LerpNode@@UAEPAVStateNode@@I@Z
+10	0x402DEC	?Compact@StateNode@@UAEPAV1@I@Z	0x415401	0x711D10	retail	confirmed	ret	PAVStateNode@@ (class StateNode *)	PAV1@ (class #1 *)	?Compact@HermiteNode@@UAEPAVStateNode@@I@Z
+10	0x402DEC	?Compact@StateNode@@UAEPAV1@I@Z	0x415401	0x711D10	ours	exact	ret	PAVStateNode@@ (class StateNode *)	PAV1@ (class #1 *)	?Compact@HermiteNode@@UAEPAVStateNode@@I@Z
+10	0x414DEE	?Compact@LerpNode@@UAEPAVStateNode@@I@Z	0x402DEC	0x70F300	retail	confirmed	ret	PAV1@ (class #1 *)	PAVStateNode@@ (class StateNode *)	?Compact@StateNode@@UAEPAV1@I@Z
+10	0x414DEE	?Compact@LerpNode@@UAEPAVStateNode@@I@Z	0x402DEC	0x70F300	ours	exact	ret	PAV1@ (class #1 *)	PAVStateNode@@ (class StateNode *)	?Compact@StateNode@@UAEPAV1@I@Z
+11	0x407617	?Is_Client_Side@ClientSideHermitePositionalStateClass@@UAE_NXZ	0x40FB37	0x719380	state-off	-	method	Unknown_2C	Is_Client_Side	?Unknown_2C@Unknown7192A0Class@@UAE_NXZ
+11	0x4164F5	?Get_Debug_Name@PriorityMessageLinePacketClass@@MBEPBDXZ	0x416CBB	0x86E770	ours	exact	const		const	?Get_Debug_Name@QueueMessageLinePacketClass@@UAEPBDXZ
+11	0x4164F5	?Get_Debug_Name@PriorityMessageLinePacketClass@@MBEPBDXZ	0x4192D1	0x86E800	ours	exact	const		const	?Get_Debug_Name@PushMessageLinePacketClass@@UAEPBDXZ
+11	0x416CBB	?Get_Debug_Name@QueueMessageLinePacketClass@@MBEPBDXZ	0x4164F5	0x86E6E0	ours	exact	const		const	?Get_Debug_Name@PriorityMessageLinePacketClass@@UAEPBDXZ
 12	0x401F4B	?Is_Over@ShipPIPClass@@UAE_NMM@Z	0x402455	0x674DE0	state-off	-	method	Unknown_30	Is_Over	?Unknown_30@BoundedUIBackGadget@@UAE_NMM@Z
-12	0x401F4B	?Is_Over@ShipPIPClass@@UAE_NMM@Z	0x411C2F	0x660DD0	state-off	-	method	Unknown_30	Is_Over	?Unknown_30@RectangleGadgetClass@@UAE_NMM@Z
-12	0x401F4B	?Is_Over@ShipPIPClass@@UAE_NMM@Z	0x411C2F	0x660DD0	ours	not	method	Unknown_30	Is_Over	?Unknown_30@RectangleGadgetClass@@UAE_NMM@Z
-12	0x401F4B	?Is_Over@ShipPIPClass@@UAE_NMM@Z	0x418AF2	0x50AB30	state-off	-	method	Unknown_30	Is_Over	?Unknown_30@CtrnGadgetClass@@UAE_NMM@Z
-16	0x40D2BF	?Enable@ResizeGadget@@UAEX_N@Z	0x405F4C	0x66B840	state-off	-	method	Unknown_40	Enable	?Unknown_40@Unknown_66B770Class@@UAEX_N@Z
-16	0x40D2BF	?Enable@ResizeGadget@@UAEX_N@Z	0x40757C	0x65F640	state-off	-	method	Unknown_40	Enable	?Unknown_40@GadgetClass@@UAEX_N@Z
-16	0x40D2BF	?Enable@ResizeGadget@@UAEX_N@Z	0x4120B7	0x58E6F0	state-off	-	method	Unknown_40	Enable	?Unknown_40@Unknown58E210Class@@UAEX_N@Z
-16	0x40D2BF	?Enable@ResizeGadget@@UAEX_N@Z	0x41879B	0x6127E0	state-off	-	method	Unknown_40	Enable	?Unknown_40@UIScutBankGadgetClass@@UAEX_N@Z
-26	0x40777A	?Apply_Projectors@ProjectionSceneClass@@UAEXAAVCameraClass@@@Z	0x408D5F	0x75F8B0	ours	not	param1	PAVCameraClass@@ (class CameraClass *)	AAVCameraClass@@ (class CameraClass &)	?Apply_Projectors@ENBSceneClass@@UAEXPAVCameraClass@@@Z
-26	0x408D5F	?Apply_Projectors@ENBSceneClass@@UAEXAAVCameraClass@@@Z	0x40777A	0x495990	ours	exact	param1	PAVCameraClass@@ (class CameraClass *)	AAVCameraClass@@ (class CameraClass &)	?Apply_Projectors@ProjectionSceneClass@@UAEXPAVCameraClass@@@Z
+16	0x405F4C	?Enable@RenderObjButtonClass@@UAEX_N@Z	0x40757C	0x65F640	state-off	-	method	Unknown_40	Enable	?Unknown_40@GadgetClass@@UAEX_N@Z
+16	0x405F4C	?Enable@RenderObjButtonClass@@UAEX_N@Z	0x4120B7	0x58E6F0	state-off	-	method	Unknown_40	Enable	?Unknown_40@Unknown58E210Class@@UAEX_N@Z
+16	0x405F4C	?Enable@RenderObjButtonClass@@UAEX_N@Z	0x41879B	0x6127E0	state-off	-	method	Unknown_40	Enable	?Unknown_40@UIScutBankGadgetClass@@UAEX_N@Z
+30	0x40664F	?Remove_Layer@TextEditorGadget@@UAEXXZ	0x4040C0	0x66C630	retail	probable	method	Clear_Highlight	Remove_Layer	?Clear_Highlight@RenderObjGadgetClass@@EAEXXZ
+41	0x40D841	?As_SlotDataShortcutGadget@SlotDataGadget@@UAEPAVSlotDataShortcutGadget@@XZ	0x4195DD	0x670F00	retail	confirmed	ret	PAV1@ (class #1 *)	PAVSlotDataShortcutGadget@@ (class SlotDataShortcutGadget *)	?As_SlotDataShortcutGadget@SlotDataShortcutGadget@@UAEPAV1@XZ
+41	0x40D841	?As_SlotDataShortcutGadget@SlotDataGadget@@UAEPAVSlotDataShortcutGadget@@XZ	0x4195DD	0x670F00	ours	exact	ret	PAV1@ (class #1 *)	PAVSlotDataShortcutGadget@@ (class SlotDataShortcutGadget *)	?As_SlotDataShortcutGadget@SlotDataShortcutGadget@@UAEPAV1@XZ
+41	0x4195DD	?As_SlotDataShortcutGadget@SlotDataShortcutGadget@@UAEPAV1@XZ	0x40D841	0x670760	retail	confirmed	ret	PAVSlotDataShortcutGadget@@ (class SlotDataShortcutGadget *)	PAV1@ (class #1 *)	?As_SlotDataShortcutGadget@SlotDataGadget@@UAEPAVSlotDataShortcutGadget@@XZ
+41	0x4195DD	?As_SlotDataShortcutGadget@SlotDataShortcutGadget@@UAEPAV1@XZ	0x40D841	0x670760	ours	exact	ret	PAVSlotDataShortcutGadget@@ (class SlotDataShortcutGadget *)	PAV1@ (class #1 *)	?As_SlotDataShortcutGadget@SlotDataGadget@@UAEPAVSlotDataShortcutGadget@@XZ

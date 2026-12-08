@@ -89,14 +89,14 @@ void ChatPanelUIBase::Activate()
 
 
 // 0x56D510
-ButtonGadgetClass *ChatPanelUIBase::Add_Button(int id, const char *bttn_name, const char *text)
+UIMeshBttnClass *ChatPanelUIBase::Add_Button(int id, const char *bttn_name, const char *text)
 {
 	FAIL_IF(!bttn_name || !*bttn_name) return(NULL);
 
 	RefCountPtr<RenderObjClass> robj = Create_Get(InterfaceMesh->Get_Sub_Object_By_Name(bttn_name));
 	FAIL_IF(!robj) return(NULL);
 	Unknown_496AE0(robj.Peek(), false);
-	ButtonGadgetClass *gadget = new ButtonGadgetClass(robj.Peek(), GadgetClass::LEFTPRESS | GadgetClass::LEFTRELEASE | GadgetClass::RIGHTPRESS | GadgetClass::RIGHTRELEASE, 3);	// NAME 2 builder
+	UIMeshBttnClass *gadget = new UIMeshBttnClass(robj.Peek(), GadgetClass::LEFTPRESS | GadgetClass::LEFTRELEASE | GadgetClass::RIGHTPRESS | GadgetClass::RIGHTRELEASE, 3);	// NAME 2 builder
 	Unknown64.Unknown_6870E0(gadget, id, View, true, false);
 	if (text != NULL) {
 		FontSys *style = TheFontManager->Get_Style(text, InterfaceMesh.Peek());

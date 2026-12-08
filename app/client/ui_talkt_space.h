@@ -5,9 +5,9 @@
 
 #include "sclient.h"
 
-class AvatarPipClass;
+class AvatarPIPClass;
 
-class SpaceTalkTreeInterface : public TalkTreeInterface  // NAME 5: thunk order A, binary.md 5.11
+class SpaceTalkTreeInterface : public TalkTreeInterface  // NAME 5 thunk confirmed
 {
 public:
 	SpaceTalkTreeInterface(SpaceClientClass *client);				// 0x64F310
@@ -19,7 +19,7 @@ public:
 
 	void Update_Avatar();								// 0x64F630 (0x64F600, while Active)	// NAME 5 thunk probable; was Unknown_64F630
 
-	AvatarPipClass *AvatarPIP;							// +0x180  // NAME 3 agree qwen+sonnet: the FAIL_IF's 'AvatarPIP' (0x64F430, l.102)
+	AvatarPIPClass *AvatarPIP;							// +0x180  // NAME 3 agree qwen+sonnet: the FAIL_IF's 'AvatarPIP' (0x64F430, l.102)
 };
 
 #endif

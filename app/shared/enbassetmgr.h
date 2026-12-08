@@ -22,7 +22,7 @@ public:
 	virtual void Release_Unused_Assets(void);									// +0x10
 	virtual RenderObjClass *Create_Render_Obj(const char *name);				// +0x14
 	virtual void Release_Unused_Textures(void);									// +0x38
-	virtual RenderObjClass *Create_Render_Obj(const char *name, float scale, const Vector3 &hsv_shift);	// +0x78  // NAME 5: thunk order probable, binary.md 5.11
+	virtual RenderObjClass *Create_Render_Obj(const char *name, float scale, const Vector3 &hsv_shift);	// +0x78  // NAME 5 thunk probable [name 2, scale 2, hsv_shift 2]
 
 
 	private: void Post_Process(RenderObjClass *robj);										// NAME 3 agree qwen+sonnet: its profile string
@@ -41,7 +41,7 @@ public:
 	void Recolor_Sphere(RenderObjClass *robj, const Vector3 &hsv_shift);	// NAME 5 thunk probable [robj 2, hsv_shift 2]: private and const Vector3 & by the thunk order (a 3 by two models before)
 	void Recolor_Ring(RenderObjClass *robj, const Vector3 &hsv_shift);	// NAME 5 thunk probable [robj 2, hsv_shift 2]: private and const Vector3 & by the thunk order (a 3 by two models before)
 	void Recolor_Asset(RenderObjClass *robj, const Vector3 &hsv_shift);	// NAME 5 thunk probable [robj 2, hsv_shift 2]: EA's hueshift name; private and const Vector3 & by the thunk order (the float * / public form is off order)
-	public: void Unknown_48ECA0(TextureClass **textures, unsigned count);					// NAME 1 [Unknown_48ECA0, textures, count]: neutral (D10)
+	public: void Remove_Textures(TextureClass **textures, unsigned count);  // NAME 5 thunk probable [textures 2, count 2] ; was Unknown_48ECA0
 };
 extern ENBAssetManager *AssetManager;	// NAME 2 builder [AssetManager]: 0xBDADC0, scriptedmovie.cpp's G_ASSERT 'AssetManager' (0x802D30)
 

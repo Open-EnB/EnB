@@ -16,9 +16,9 @@ DeltaInterpolator::DeltaInterpolator(const char *name) :
 	CurrentValue(0),
 	Unknown24C(false)
 {
-	Add(&EndTime);
-	Add(&ChangePerTick);
-	Add(&StartValue);
+	Add_Child(&EndTime);
+	Add_Child(&ChangePerTick);
+	Add_Child(&StartValue);
 }
 
 float DeltaInterpolator::Get_Change() const
@@ -162,12 +162,12 @@ void DeltaInterpolator::Set_Change(float change, const DurationClass &time)
 	}
 }
 
-void DeltaInterpolator::On_Read(DeltaItem *delta)  // NAME 2 builder [delta 2]; was Unknown_3C
+void DeltaInterpolator::On_Decode(DeltaItem *delta)  // NAME 5 thunk probable [delta 2]; was Unknown_3C
 {
 	Unknown24C = false;
 	LastTime = UnknownTime;
 	CurrentValue = 0;
-	DeltaContainer::On_Read(delta);
+	DeltaContainer::On_Decode(delta);
 }
 
 // the time since the first call (0x4A3B40, timeGetTime through a pointer; not rebuilt yet)
@@ -188,14 +188,14 @@ public:
 
 void DeltaInterpolator::Add_Pairs(KVEncoderClass *visitor)  // NAME 5 thunk probable [visitor 2]; was Unknown_00: FS 2026-12-04, slot +0x00 of the DeltaItem hierarchy, 4 of 6 classes land, chance 6.9e-4
 {
-	visitor->Push_Prefix(Name.Get_String());
-	visitor->Push_Flags();
-	visitor->Set_Flags(visitor->Get_Flags() & EncoderMask);
+	visitor->Push_Prefix_String(Name.Get_String());
+	visitor->Flags_Push();
+	visitor->Flags_Set(visitor->Flags_Get() & EncoderMask);
 	((DeltaItem &)EndTime).Add_Pairs(visitor);
 	((DeltaItem &)ChangePerTick).Add_Pairs(visitor);
 	visitor->Add_Accessor(4, "CurrentValue", new ValueAccessor(this));
-	visitor->Pop_Flags();
-	visitor->Pop_Prefix();
+	visitor->Flags_Pop();
+	visitor->Prefix_Pop();
 }
 
 /*
@@ -206,7 +206,7 @@ void DeltaInterpolator::Add_Pairs(KVEncoderClass *visitor)  // NAME 5 thunk prob
 **	names are its strings), the destructor 0x4A6330 (implicit), Get_Change 0x4A6360, Update 0x4A6380
 **	(Get's FAIL_IF from duration.h line 190), Set 0x4A6590 (asserts on the client's lines 111-113),
 **	Set 0x4A67A0, Set_Change 0x4A67D0 (line 159, and Get_Value's on delta_interpolator.h line 54),
-**	On_Read 0x4A68E0. The forms the bytes decide: a user-defined operator= (duration.h's template's; Set
+**	On_Decode 0x4A68E0. The forms the bytes decide: a user-defined operator= (duration.h's template's; Set
 **	stores both halves of EndTime before the vtable load; Update loads EndTime before the test of
 **	the change), `change >= 0.0f` tested first in Update.
 **	Unknown_00 0x4A6930: the encoder's prefix and flags pushed, EndTime and ChangePerTick through

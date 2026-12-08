@@ -52,11 +52,11 @@ public:
 
 // A connected client's filter (0x24 bytes; parsed by 0x4BE7A0 from the client's text, matched by 0x4BE2C0;
 // its own object from 0x4BDFE0: the server calls its constructor and destructor)
-class MessageFilterClass	// NAME 2: what it does, filters messages (D198)
+class Subscription  // NAME 5 thunk confirmed; was MessageFilterClass
 {
 public:
-	MessageFilterClass();								// 0x4BDFE0
-	~MessageFilterClass();								// 0x4BDFE0's destructor 0x4BE060
+	Subscription();  // NAME 2 builder: 0x4BDFE0
+	~Subscription();  // NAME 2 builder: 0x4BDFE0's destructor 0x4BE060
 	bit8 Write(FILE *out, char *section);		// 0x4BE0F0 writes it as an ini section (no caller)  // NAME 3 agree qwen+sonnet; was Unknown_4BE0F0: neutral (D10)
 	bit8 Read(ConfigFile &config, char *section);	// 0x4BE1E0 reads it from one (no caller)  // NAME 3 agree qwen+sonnet; was Unknown_4BE1E0: neutral (D10)
 	bit8 Passes(MessageRecordClass *message);	// 0x4BE2C0 the message passes it  // NAME 3 agree qwen+sonnet; was Unknown_4BE2C0: neutral (D10)
@@ -74,7 +74,7 @@ struct MessageServerProtocolEntryStruct	// NAME 2: a client of the message serve
 {
 	MessageServerProtocolEntryStruct() : Mask(0) {}	// (0x4BCD30's store order: the mask with the list, before the connection)
 
-	ArrayList<MessageFilterClass> Filters;	// +0x00  // NAME 3 agree qwen+sonnet: what it holds
+	ArrayList<Subscription> Filters;	// +0x00  // NAME 3 agree qwen+sonnet: what it holds
 	uint32 Mask;							// +0x0C the levels its filters take  // NAME 2: what it holds
 	TCPCon *Connection;						// +0x10  // NAME 3 agree qwen+sonnet: what it holds
 };

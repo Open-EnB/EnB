@@ -27,7 +27,7 @@ public:
 		AuxDataClass(unknown, "Starbase"),
 		Name("Name", "")
 	{
-		Add(&Name);
+		Add_Child(&Name);
 		DeltaContainer::Initialize();
 	}
 
@@ -43,7 +43,7 @@ public:
 		AuxDataClass(unknown, "Planet"),
 		Name("Name", "")
 	{
-		Add(&Name);
+		Add_Child(&Name);
 		DeltaContainer::Initialize();
 	}
 
@@ -69,14 +69,14 @@ public:
 		Equipped("Equipped", 20),
 		Cargo("Cargo", 40)
 	{
-		Add(&Name);
-		Add(&Owner);
-		Add(&VisibleQuadrantDamagePercent);
-		Add(&DamageSpot);
-		Add(&DamageLine);
-		Add(&DamageBlotch);
-		Add(&Equipped);
-		Add(&Cargo);
+		Add_Child(&Name);
+		Add_Child(&Owner);
+		Add_Child(&VisibleQuadrantDamagePercent);
+		Add_Child(&DamageSpot);
+		Add_Child(&DamageLine);
+		Add_Child(&DamageBlotch);
+		Add_Child(&Equipped);
+		Add_Child(&Cargo);
 		Equipped.EncoderMask = 0xCF;
 		Cargo.EncoderMask = 0xCF;
 		DeltaContainer::Initialize();
@@ -122,13 +122,13 @@ inline LightAuxDataClass::LightAuxDataClass(int unknown) :  // NAME 5 thunk A [u
 	Attenuation("Attenuation"),
 	AttenuationFactors("AttenuationFactors")
 {
-	Add(&Name);
-	Add(&Intensity);
-	Add(&DiffuseRGB);
-	Add(&SpecularRGB);
-	Add(&AmbientRGB);
-	Add(&Attenuation);
-	Add(&AttenuationFactors);
+	Add_Child(&Name);
+	Add_Child(&Intensity);
+	Add_Child(&DiffuseRGB);
+	Add_Child(&SpecularRGB);
+	Add_Child(&AmbientRGB);
+	Add_Child(&Attenuation);
+	Add_Child(&AttenuationFactors);
 	DeltaContainer::Initialize();
 }
 
@@ -143,7 +143,7 @@ public:
 		AuxDataClass(unknown, "Stargate"),
 		Name("Name", "")
 	{
-		Add(&Name);
+		Add_Child(&Name);
 		DeltaContainer::Initialize();
 	}
 
@@ -168,7 +168,7 @@ inline ComponentAuxDataClass::ComponentAuxDataClass(int unknown) :  // NAME 5 th
 	AuxDataClass(unknown, "Component"),
 	Name("Name", "")
 {
-	Add(&Name);
+	Add_Child(&Name);
 	DeltaContainer::Initialize();
 }
 

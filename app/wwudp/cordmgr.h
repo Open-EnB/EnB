@@ -145,7 +145,7 @@ public:
 	~CordMgr();
 	// A new random word (+0x04) and session counter (random ^ time ^ 0x2121), and the server's key
 	// pair loaded again from 'server_rsa_keyset.dat'. 0x8570C0 (no caller; inlined in the constructors)
-	void Init();	// NAME 2: what it does
+	void Initialize();  // NAME 5 thunk probable; was Init
 
 	// Reads and dispatches every datagram waiting on the sockets. 0x857F20 (data path only)
 	bit8 Pump();	// NAME 5 thunk confirmed: ?Pump@CordMgr@@QAEDXZ, bucket 1797 in the slot's window 1792-1798; bool (10917) is off the order, void (1798, the state's form) is refused by the client's mov al, 1

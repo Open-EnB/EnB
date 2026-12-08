@@ -222,9 +222,9 @@ void SkillRenderClass::Update_Render(bool force)
 	SkillDataPeekClass &skill = skill_data->Skills;  // NAME 2 builder: what it holds
 	SkillAbilityDataPeekClass &ability = skill_data->SkillAbilities;  // NAME 2 builder: what it holds
 
-	unsigned int flags = ability.Get_Validity(Ability);
-	unsigned int flags2 = ability.Get_Targets(Ability);
-	float range = (float)ability.Get_Range(Ability);
+	unsigned int flags = ability.Validity(Ability);  // NAME 2 builder
+	unsigned int flags2 = ability.Targets(Ability);  // NAME 2 builder
+	float range = (float)ability.Range(Ability);  // NAME 2 builder
 	AbilityRange = range;
 	if (RangeGauge) {
 		RangeGauge->Update(TargetDistance, range, (flags & 0x3F8) ? 0 : (((flags2 & 0x34) != 0) ? 2 : 0), true);
@@ -287,7 +287,7 @@ const char *SkillRenderClass::Unknown_10(const char *serial_string)
 
 
 	FAIL_IF(string.empty()) return(0);
-	int slot = SkillNamesDatabase::Find_Skill(string.c_str());
+	int slot = SkillNamesDatabase::Get_Index(string.c_str());  // NAME 2 builder
 
 	FAIL_IF(slot < 0) return(0);
 
@@ -298,7 +298,7 @@ const char *SkillRenderClass::Unknown_10(const char *serial_string)
 
 
 	FAIL_IF(string.empty()) return(0);
-	Unknown_6A72E0(SkillAbilityNamesDatabase::Get_Ability_Index(string), false);
+	Set_Ability_Index(SkillAbilityNamesDatabase::Get_Ability_Index(string), false);
 	Set_Slot(slot);
 	return(state);
 }
@@ -416,7 +416,7 @@ const char *SkillRenderClass::Unknown_28(std::string *string)
 const char *SkillRenderClass::Unknown_4C() { return(0); }
 
 // 0x6A72E0
-void SkillRenderClass::Unknown_6A72E0(int ability, bool update)
+void SkillRenderClass::Set_Ability_Index(int ability, bool update)  // NAME 5 thunk probable [ability 2, update 2]
 {
 	Ability = ability;
 	if (update) Update_Render(true);
@@ -466,7 +466,7 @@ void SkillRenderClass::Set_Indicator(bool on, const RefCountPtr<RenderObjClass> 
 **	Forms the bytes needed: Get_Level as an inline on the skill (0x6A6EC0, 0x6A7150: `add ecx, 0x50` after the argument),
 **	operator+ on the time value (0x6A6550: the load order of the sum), __int64 now before the two calls (the same),
 **	if / else if with the base's call after it in 0x6A7020 (tail duplication keeps `push ebx`; an early return folds it to
-**	the -1 in eax), Get_Slot in 0x6A6EA0, Unknown_6A72E0 in 0x6A6C00 (spends the inline budget that leaves the first ~string to _Tidy).
+**	the -1 in eax), Get_Slot in 0x6A6EA0, Set_Ability_Index in 0x6A6C00 (spends the inline budget that leaves the first ~string to _Tidy).
 **	Unknown_2C's ready test sums Get_Last_Activation + Get_Recycle_Time: the right operand is called first,
 **	the client calls Get_Recycle_Time (0x6A55B0) at +0x2F3 and Get_Last_Activation (0x6A5520) at +0x306 (relocaudit.py, run 2026-11-21 PRESET).
 */

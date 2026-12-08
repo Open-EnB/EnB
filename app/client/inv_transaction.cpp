@@ -13,9 +13,9 @@ enum { MAX_ITEMS = -1, USER_SELECT_NO = 1 };	// NAME 5 assert [MAX_ITEMS, USER_S
 #include "fontsys.h"	// FontSys, for sbaseview.h's RefCountPtr<FontSys>
 // The quantity gadget
 #include "gd_selct.h"
-// The view it works in: sclient.h's Unknown65B810ViewClass (the client at +0x4C), from the view's slot +0x20
+// The view it works in: sclient.h's UIClientViewClass (the client at +0x4C), from the view's slot +0x20
 // (a line in place of the removed stand-in Unknown690880ViewClass, 2026-12-02: the asserts below keep the client's __LINE__ values)
-// What 0x6908E0 takes: a view (ViewClass's slot +0x20 gives the Unknown65B810ViewClass, or 0)
+// What 0x6908E0 takes: a view (ViewClass's slot +0x20 gives the UIClientViewClass, or 0)
 // (a line in place of the removed stand-in Unknown6908E0Class, 2026-12-02)
 #include "sbaseview.h"	// StarbaseViewClass: SpaceClientClass::StarbaseView's type (0x6908E0)
 // 0x690880

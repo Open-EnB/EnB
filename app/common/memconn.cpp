@@ -49,7 +49,7 @@ VirtualPacketClass *MemoryConnectionClass::Receive_Packet()
 	if (RecvPipe != 0 && RecvPipe->Messages.size() != 0) {
 		MemoryMessageClass &message = RecvPipe->Messages.front();
 		if (message.Time <= Get_Milliseconds()) {
-			message.Packet->Data.Seek(0);
+			message.Packet->Data.Set_Position(0);
 			VirtualPacketClass *packet = Unknown_869790(message.Packet);  // NAME 2 builder
 			packet->Connection = this;
 			delete message.Packet;
@@ -107,7 +107,7 @@ void MemoryConnectionClass::Release_Pipes()
 }
 
 // Two connections joined by two pipes: what one sends, the other receives
-void MemoryConnectionClass::Create_Pair(MemoryConnectionClass *&c1, MemoryConnectionClass *&c2)
+void MemoryConnectionClass::Create(MemoryConnectionClass *&c1, MemoryConnectionClass *&c2)  // NAME 5 thunk probable [c1 1, c2 1]
 {
 	c1 = new MemoryConnectionClass;
 	c2 = new MemoryConnectionClass;
@@ -156,7 +156,7 @@ void MemoryConnectionClass::Create_Pair(MemoryConnectionClass *&c1, MemoryConnec
 	c2->SendPipe = p2;
 }
 
-void MemoryConnectionClass::Set_Send_Delay(int delay)
+void MemoryConnectionClass::Set_Send_Latency(int delay)  // NAME 5 thunk probable [delay 2]
 {
 
 
@@ -170,7 +170,7 @@ void MemoryConnectionClass::Set_Send_Delay(int delay)
 	}
 }
 
-void MemoryConnectionClass::Set_Recv_Delay(int delay)
+void MemoryConnectionClass::Set_Incoming_Delay(int delay)  // NAME 5 thunk probable [delay 2]
 {
 
 	G_ASSERT(RecvPipe);
@@ -217,8 +217,8 @@ bool MemoryConnectionClass::Unknown_30(int option, int *data)
 	switch (option) {
 		case 0: *data = SendPipe->Delay; return(true);
 		case 1: *data = RecvPipe->Delay; return(true);
-		case 2: Set_Send_Delay(*data); return(true);
-		case 3: Set_Recv_Delay(*data); return(true);
+		case 2: Set_Send_Latency(*data); return(true);
+		case 3: Set_Incoming_Delay(*data); return(true);
 	}
 	return(true);
 }
@@ -265,7 +265,7 @@ ConnectionClass *MemoryListenerClass::Connect()
 {
 	MemoryConnectionClass *c1 = 0;
 	MemoryConnectionClass *c2 = 0;
-	MemoryConnectionClass::Create_Pair(c1, c2);
+	MemoryConnectionClass::Create(c1, c2);
 	PendingConnections.push_back(c2);
 	return(c1);
 }
@@ -331,7 +331,7 @@ bool MemoryListenerClass::Stop()
 **	Reconstruction notes (memconn.cpp; docs/kernel-map.md 4, step 8)
 **
 **	* The client's functions, in order: the memory connection 0x826480-0x826E30 (constructor,
-**	  destructor, its slots, Clear_Pipe, Release, Create_Pair on lines 145 / 150, the delays on 167
+**	  destructor, its slots, Clear_Pipe, Release, Create on lines 145 / 150, the delays on 167
 **	  / 176, the option slot +0x30 on 191-207), the memory listener 0x826EB0-0x827380 (the
 **	  destructor's FAIL_IF on 251, Listen on 302 / 305, Stop on 324) and the std::list helpers.
 **	* The registry by port 0x827560-0x828A00 comes after memconn.cpp's template instances and

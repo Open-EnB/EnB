@@ -50,7 +50,7 @@ NavigationListClass::~NavigationListClass()
 {
 }
 
-void NavigationListClass::Add(PacketClass *raw)
+void NavigationListClass::Encode(PacketClass *raw)  // NAME 5 thunk probable [raw 1]
 {
 	int count = List.size();
 	raw->Add_Data(&count, sizeof(short));

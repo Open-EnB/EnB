@@ -15,7 +15,7 @@
 #define INV_TRANSACTION_H
 
 class SelectionGadgetClass;	// gd_selct.h's
-class Unknown65B810ViewClass;	// sclient.h's view (the client at +0x4C)
+class UIClientViewClass;	// sclient.h's view (the client at +0x4C)
 class UIViewClass;		// sclient.h's
 class DialogBoxInterface;
 
@@ -52,7 +52,7 @@ public:
 	bool Unknown_6910C0();														// 0x6910C0 (the query is up)
 
 	int State;																	// +0x00 (0 none, 1 the quantity, 2 the query, 3 send)  // NAME 3 agree qwen+sonnet: what it holds
-	Unknown65B810ViewClass *View;												// +0x04  // NAME 2 builder: the FAIL_IF '!View'
+	UIClientViewClass *View;												// +0x04  // NAME 2 builder: the FAIL_IF '!View'
 	SelectionGadgetClass *QuantityGadget;											// +0x08  // NAME 3 agree qwen+sonnet: the FAIL_IF
 	DialogBoxInterface *DropQuery;												// +0x0C  // NAME 2 builder: the FAIL_IF
 	int Num;																	// +0x10  // NAME 2 builder: the FAIL_IF's num

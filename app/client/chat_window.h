@@ -64,7 +64,7 @@ public:
 	virtual bool Handle_Chat_Command(const char *command);  // +0x14 0x67E4C0: '/chat render', '/chat extra', '/chat build'  // NAME 5 thunk [command 3 agree]: its strings / thunk order probable, binary.md 5.11
 
 	void Init_Font();  // 0x67E670  // NAME 3 agree qwen+sonnet; was Unknown_67E670: neutral (D10)
-	void Change_Scene(const RefCountPtr<SceneClass> &scene);  // 0x67E180 (FAIL_IF l.147)  // NAME 5: thunk order probable, binary.md 5.11
+	void Change_Scene(const RefCountPtr<SceneClass> &scene);  // 0x67E180 (FAIL_IF l.147)  // NAME 5 thunk probable [scene 2]
 	bool Resize_Fonts(unsigned int max_lines);  // 0x67F7F0  // NAME 3 agree qwen+sonnet [max_lines 3 agree]; was Unknown_67F7F0: neutral (D10)
 	void Unknown_67FC60();  // 0x67FC60 (FAIL_IF l.413, l.421)  // NAME 1: neutral (D10)
 	void Update();  // 0x67FFD0 (FAIL_IF l.457, l.473)  // NAME 3 agree qwen+sonnet; was Unknown_67FFD0: neutral (D10)
@@ -73,10 +73,10 @@ public:
 	void Unknown_680670();  // 0x680670  // NAME 1: neutral (D10)
 	void Unknown_6806C0();  // 0x6806C0  // NAME 1: neutral (D10)
 	void Unknown_680700(bool unknown);  // 0x680700 (FAIL_IF l.547)  // NAME 1 [unknown]: neutral (D10)
-	void Update_Slider();  // 0x680790	// NAME 5 thunk probable; was Unknown_680790: (D10)
+	private: void Update_Slider(); public:  // 0x680790	// NAME 5 thunk probable; was Unknown_680790: (D10)
 	void Unknown_6809B0();  // 0x6809B0  // NAME 1: neutral (D10)
 	const RefCountPtr<ChatWindowFont> &Get_Font(unsigned int index);  // 0x6808D0 (FAIL_IF '!size' l.598)  // NAME 2 [Get_Font, index]: what it does
-	void Clear_Fonts();  // 0x67F680  // NAME 2: what it does (FAIL_IF '!font_ptr' l.293)
+	void Free_Fonts();  // 0x67F680  // NAME 5 thunk probable; was Clear_Fonts
 	void Unknown_680BD0(int arg); void Unknown_680BF0(int arg); void Unknown_680C30(int arg); // NAME 1: neutral setters (D10); arg neutral. 0x680BD0 / 0x680BF0 / 0x680C30
 	RefCountPtr<SceneClass> Scene;  // +0x60: passed to the fonts' Add  // NAME 3 agree qwen+sonnet: what it holds
 	RectClass Rect;  // +0x64: 0x6804E0 copies it; left, top, right, bottom  // NAME 2: what it holds

@@ -32,13 +32,13 @@ public:
 	bool Unknown_813B00();										// the list's ChangeState > 1  // NAME 1: neutral (D10)
 	bool Unknown_813B30(int ability);						// ability's ChangeState > 1  // NAME 1 neutral [ability 2]: neutral (D10)
 
-	bool Has_Ability(int ability);						// 0x813B70  // NAME 3 agree qwen+sonnet; was Get_Has_Ability: the client's field name (0xBA7910)
-	EffectGeneratorUsageBF Get_Usage(int ability);		// 0x813BE0  // NAME 3 agree qwen+sonnet: the client's field name (0xBA7910)
-	TargetGeneratorSummaryBF Get_Targets(int ability);	// 0x813C50  // NAME 2: the client's field name (0xBA7910)
-	int Get_Range(int ability);								// 0x813CC0  // NAME 3 agree qwen+sonnet: the client's field name (0xBA7910)
-	int Get_Radius(int ability);								// 0x813D30  // NAME 3 agree qwen+sonnet: the client's field name (0xBA7910)
-	GameActionValidityBitFlag Get_Validity(int ability);	// 0x813DA0  // NAME 3 agree qwen+sonnet: the client's field name (0xBA7910)
-	bool Get_Can_Be_Used_While_Incapacitated(int ability);	// 0x813E10  // NAME 2: the client's field name (0xBA7910)
+	bool Has_Ability(int ability);						// 0x813B70  // NAME 5 thunk probable [ability 2] ; was Get_Has_Ability
+	EffectGeneratorUsageBF Usage(int ability);		// 0x813BE0  // NAME 5 thunk probable [ability 2] ; was Get_Usage
+	TargetGeneratorSummaryBF Targets(int ability);	// 0x813C50  // NAME 5 thunk probable [ability 2] ; was Get_Targets
+	int Range(int ability);								// 0x813CC0  // NAME 5 thunk probable [ability 2] ; was Get_Range
+	int Radius(int ability);								// 0x813D30  // NAME 5 thunk probable [ability 2] ; was Get_Radius
+	GameActionValidityBitFlag Validity(int ability);	// 0x813DA0  // NAME 5 thunk probable [ability 2] ; was Get_Validity
+	bool Can_Be_Used_While_Incapacitated(int ability);	// 0x813E10  // NAME 5 thunk probable [ability 2] ; was Get_Can_Be_Used_While_Incapacitated
 
 protected:
 	DeltaContainer *Get_Ability(int ability);			// 0x813E80  // NAME 3 agree qwen+sonnet: describes what it does

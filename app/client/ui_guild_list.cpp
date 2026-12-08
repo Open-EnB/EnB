@@ -96,7 +96,7 @@ void GuildListInterface::Deactivate()
 void GuildListInterface::Update_Render()
 {
 	Update_List_Slider();
-	Slider->Unknown_66FD80(false);
+	Slider->Refresh(false);
 }
 
 // 0x81E920

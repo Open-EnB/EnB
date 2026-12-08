@@ -241,7 +241,7 @@ void StateNode::Set_Motion(unsigned int time, float *speed, float *acceleration,
 
 
 
-void StateNode::End_Tilt(unsigned int time, float rate)
+void StateNode::End_Tilt(int time, float rate)
 {
 	G_ASSERT(0);
 	Unknown_Debug_Printf("Bad function call! StateNode::End_Tilt()");
@@ -803,7 +803,7 @@ void ShipNode::Set_Motion(unsigned int time, float *speed, float *acceleration, 
 }
 
 
-void ShipNode::End_Tilt(unsigned int time, float rate)
+void ShipNode::End_Tilt(int time, float rate)
 {
 	ShipState *motion = (ShipState *)Current;	// NAME 2 builder: Current as the ship's state
 	motion->Update(time - (time - motion->Time) % 100);
@@ -1529,7 +1529,7 @@ void LerpNode::Set_Motion(unsigned int time, float *speed, float *acceleration, 
 
 
 
-void LerpNode::End_Tilt(unsigned int time, float rate)
+void LerpNode::End_Tilt(int time, float rate)
 {
 	G_ASSERT(StartState && EndState);
 	StartState->End_Tilt(time, rate);
@@ -1550,7 +1550,7 @@ StateNode *LerpNode::Compact(unsigned int time)
 }
 
 
-CachedBlendNodeClass::CachedBlendNodeClass(StateNode *start, StateNode *end, unsigned int start_time, unsigned int end_time) :
+StaticLerpNode::StaticLerpNode(StateNode *start, StateNode *end, unsigned int start_time, unsigned int end_time) :  // NAME 2 builder
 	LerpNode(start, end, start_time, end_time)
 {
 	Unknown_7132F0(start_time, end_time);
@@ -1577,7 +1577,7 @@ CachedBlendNodeClass::CachedBlendNodeClass(StateNode *start, StateNode *end, uns
 
 
 
-void CachedBlendNodeClass::Get_State(unsigned int time, Vector3 *position, Quaternion *orientation, Vector3 *velocity, float *speed, Vector3 *rotrate, bool predict)
+void StaticLerpNode::Get_State(unsigned int time, Vector3 *position, Quaternion *orientation, Vector3 *velocity, float *speed, Vector3 *rotrate, bool predict)
 {
 	if (time <= StartTime) {
 		G_ASSERT(StartState);
@@ -1614,7 +1614,7 @@ void CachedBlendNodeClass::Get_State(unsigned int time, Vector3 *position, Quate
 }
 
 
-Vector3 CachedBlendNodeClass::Get_Desired_Rotation(unsigned int time)
+Vector3 StaticLerpNode::Get_Desired_Rotation(unsigned int time)
 {
 	StateNode *state = EndState;
 	if (state == 0) {
@@ -1627,7 +1627,7 @@ Vector3 CachedBlendNodeClass::Get_Desired_Rotation(unsigned int time)
 }
 
 
-void CachedBlendNodeClass::Unknown_7132F0(unsigned int start_time, unsigned int end_time)
+void StaticLerpNode::Unknown_7132F0(unsigned int start_time, unsigned int end_time)
 {
 	Get_State(start_time, &Start.Position, &Start.Orientation, &Start.Velocity, &Start.Speed, &Start.RotationRate, true);
 	Get_State(end_time, &End.Position, &End.Orientation, &End.Velocity, &End.Speed, &End.RotationRate, true);
@@ -1636,14 +1636,14 @@ void CachedBlendNodeClass::Unknown_7132F0(unsigned int start_time, unsigned int 
 }
 
 
-void CachedBlendNodeClass::Set_Motion(unsigned int time, float *speed, float *acceleration, float *turn_rate, float *tilt_rate)
+void StaticLerpNode::Set_Motion(unsigned int time, float *speed, float *acceleration, float *turn_rate, float *tilt_rate)
 {
 	LerpNode::Set_Motion(time, speed, acceleration, turn_rate, tilt_rate);
 	Unknown_7132F0(time, EndTime);
 }
 
 
-void CachedBlendNodeClass::End_Tilt(unsigned int time, float rate)
+void StaticLerpNode::End_Tilt(int time, float rate)
 {
 	LerpNode::End_Tilt(time, rate);
 	Unknown_7132F0(time, EndTime);
@@ -1977,7 +1977,7 @@ void FormationNode::Set_Motion(unsigned int time, float *speed, float *accelerat
 }
 
 // 0x7147D0
-void FormationNode::End_Tilt(unsigned int time, float rate)
+void FormationNode::End_Tilt(int time, float rate)
 {
 }
 

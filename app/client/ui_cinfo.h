@@ -5,14 +5,14 @@
 #define UI_CINFO_H
 #include "sclient.h"
 #include "..\..\wwlib\ref_ptr.h"
-class ButtonGadgetClass;
+class UIMeshBttnClass;
 class AttributeSkillsInterface;	// ui_attrb_skills.h's attributes tab (0x124 bytes; 'ATTRIBUTES_MENU')
 class MissionInterface;			// ui_missn.h's missions tab (0xEC bytes; 'MISSIONS_MENU')
 class FactionInterface;		// ui_faction.h's faction tab (0xE4 bytes; 'FACTION_MENU')
 class BioInterface;			// ui_bio.h's bio tab (0xB0 bytes)
 // The character info window (0xD8 bytes, tables 0xAF06E4 / 0xAF06D8 / 0xAF06CC; 0x693230 makes it): a 'TSI15A' mesh,
 // the strings of 'fa_cinfo.ini', three tab buttons and an exit button (tooltips from section 'UI_CINFO') and four tabs
-class CharacterInfoInterface : public MeshInterfaceClass  // NAME 5: thunk order A, binary.md 5.11
+class CharacterInfoInterface : public MeshInterfaceClass  // NAME 5 thunk confirmed
 {
 public:
 	enum { MAX_BUTTONS = 5 };							// NAME 3 agree qwen+sonnet: the constructor's loop (buttons 1..4)
@@ -36,6 +36,6 @@ public:
 	RefCountPtr<MissionInterface> MissionTab;				// +0xB8 (the second tab, ui_missn.cpp's)	// NAME 3 agree qwen+sonnet; was UnknownB8
 	RefCountPtr<FactionInterface> FactionTab;				// +0xBC (the third tab, ui_faction.cpp's)	// NAME 3 agree qwen+sonnet; was UnknownBC
 	RefCountPtr<BioInterface> UnknownC0;					// +0xC0 (the bio tab)
-	ButtonGadgetClass *Buttons[MAX_BUTTONS];			// +0xC4 (the constructor fills 1..4: 'TSI15A.BUTTON00'..'02', 'TSI15A.EXIT')	// NAME 3 agree qwen+sonnet; was UnknownC4
+	UIMeshBttnClass *Buttons[MAX_BUTTONS];			// +0xC4 (the constructor fills 1..4: 'TSI15A.BUTTON00'..'02', 'TSI15A.EXIT')	// NAME 3 agree qwen+sonnet; was UnknownC4
 };
 #endif // UI_CINFO_H

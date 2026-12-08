@@ -195,7 +195,7 @@ void InterfaceMemberClass::Activate()
 		Unknown58.Activate();
 		Unknown64.Activate(View->Get_Unknown04(), Unknown70, Unknown78);
 		ControlKeysManager *manager = ControlKeysManager::Get((SpaceClientClass *)(Client ? Client->As_Space_Client() : 0));	// NAME 2 builder: holds ControlKeysManager::Get((SpaceClientClass *)(Client ? Client->As_Space_Client() : 0))
-		Add_Keys(manager);
+		Install_Control_Keys(manager);
 		if (manager) {
 			ControlKeysManager::Get_Signal_Map().Add(manager, this, &InterfaceMemberClass::On_Keys_Saved);
 		}
@@ -319,7 +319,7 @@ void InterfaceMemberClass::Partial_Deactivate()
 {
 	FAIL_IF(PartialDeactivatedGadget) return;
 	FAIL_IF(!Active) return;
-	PartialDeactivatedGadget = new RectangleGadgetClass(0, 0, 0, 0, 0);
+	PartialDeactivatedGadget = new Gadget2DClass(0, 0, 0, 0, 0);
 	PartialDeactivatedGadget->Unknown_54(View->Unknown2C, Unknown78);
 	Unknown64.Unknown_6872A0(View->Get_Unknown04(), Unknown78);
 	Unknown58.Deactivate();
@@ -401,7 +401,7 @@ void InterfaceMemberClass::On_Keys_Saved(KeysSavedEvent *event, ControlKeysManag
 	FAIL_IF(!key_manager) return;
 	KeyList.Deactivate(View->Get_Unknown04(), this);
 	Remove_Control_Keys(key_manager);
-	Add_Keys(key_manager);
+	Install_Control_Keys(key_manager);
 	KeyList.Activate(View->Get_Unknown04(), Unknown70, this);
 }
 

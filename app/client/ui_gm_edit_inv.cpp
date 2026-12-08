@@ -176,7 +176,7 @@ void GMEditInvInterfaceClass::Update_List_Slider()	// NAME 5 thunk confirmed; wa
 		Top = top;
 		Update_Slots();
 	}
-	Slider->Unknown_66FD80(false);
+	Slider->Refresh(false);
 }
 
 // 0x6B0390

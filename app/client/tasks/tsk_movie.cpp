@@ -58,7 +58,7 @@ bool MovieTaskClass::Yield_Focus()
 }
 
 // 0x76C200
-int MovieTaskClass::Get_Run_Interval()
+int MovieTaskClass::Get_Interval()
 {
 	if (Kernel != NULL && Kernel->Render_Enabled && Kernel->Device_Ok) {
 		return 0;
@@ -109,7 +109,7 @@ void MovieTaskClass::Run()
 }
 
 // 0x76C4D0
-void MovieTaskClass::Pre_Run()
+void MovieTaskClass::Process_Input()  // NAME 2 builder
 {
 	KernelEventClass event;
 	while (Unknown_42EA80(&event)) {
@@ -134,7 +134,7 @@ void MovieTaskClass::Handle_Input(KernelEventClass *event)
 /*
 **	Reconstruction notes (client.exe 0x76BF40-0x76C660; vtable 0xB04280, slots in tsk_movie.h).
 **	Accept_Focus starts the movie at Index when Index <= Movies.size() (the client's test: one past
-**	the end passes too). Both strings Play gets are the same movie's c_str(). Pre_Run's input loop
+**	the end passes too). Both strings Play gets are the same movie's c_str(). Process_Input's input loop
 **	inlines Handle_Input (0x76C5A0, which has no caller of its own). The two static initialisers
 **	after Handle_Input (0x76C5F0: a guarded static with atexit 0x42B320, which every tasks object
 **	has; 0x76C620: a permstr.h PermStringInit at 0xBE82D8) come from headers the client's file

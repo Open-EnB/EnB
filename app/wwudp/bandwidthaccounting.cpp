@@ -59,15 +59,15 @@ public:
 	BandwidthAccountingClass();							// 0x84C760	// NAME 3 agree qwen+sonnet
 	virtual ~BandwidthAccountingClass();				// 0x84C830
 	virtual void Run();									// 0x84C970
-	virtual int Get_Run_Interval();						// 0x84C950	// NAME 3 agree qwen+sonnet; was Get_Interval
+	virtual int Get_Interval();						// 0x84C950	// NAME 5 thunk confirmed; was Get_Run_Interval
 	virtual bool Should_Delete() { return false; }	// 0x84C7E0	// NAME 5 thunk confirmed; was Delete_On_Remove
 
 	static void Record(bool out, int len, unsigned int ip, unsigned short port);					// 0x84C8B0  // NAME 2: what it does
 	static void Print_Address(int index, int row);												// 0x84CB80  // NAME 2: what it does
 	static void Print();																		// 0x84CC50  // NAME 2: what it does
 	static int Compare(void const *a, void const *b);											// 0x84D150  // NAME 2: what it does
-	static void Sort();																			// 0x84D180  // NAME 2: what it does
-	static void Reset();																		// 0x84D1C0  // NAME 3 agree qwen+sonnet: what it does
+	static void Sort_Stats();																			// 0x84D180  // NAME 5 thunk probable; was Sort
+	static void Reset_Stats();																		// 0x84D1C0  // NAME 5 thunk probable; was Reset
 	static int Find(unsigned int ip, unsigned short port, bool add);							// 0x84D240  // NAME 2: what it does
 	static void Record_In(unsigned int ip, unsigned short port, int extra, unsigned int bytes);	// 0x84D380  // NAME 2: what it does
 	static void Record_Out(unsigned int ip, unsigned short port, int extra, unsigned int bytes);	// 0x84D510  // NAME 2: what it does
@@ -161,7 +161,7 @@ void BandwidthAccountingClass::Record(bool out, int len, unsigned int ip, unsign
 	}
 }
 
-int BandwidthAccountingClass::Get_Run_Interval() { return 2000; }
+int BandwidthAccountingClass::Get_Interval() { return 2000; }
 
 // 0x84C970: the rates since the last run, the windows; addresses idle for 10 runs are dropped.
 void BandwidthAccountingClass::Run()
@@ -333,7 +333,7 @@ void BandwidthAccountingClass::Print()
 		Message_Stat(WINDOW, "", __FILE__, __LINE__, 0, 12, "Packets > 576 bytes      :  %d %%      ", Sizes[4] * 100 / (int)PacketsOut);
 	}
 	if (SortCountdown-- <= 0) {
-		Sort();
+		Sort_Stats();
 		SortCountdown = 3;
 	}
 	int rows = 8;
@@ -382,7 +382,7 @@ int BandwidthAccountingClass::Compare(void const *a, void const *b)
 }
 
 // 0x84D180
-void BandwidthAccountingClass::Sort()
+void BandwidthAccountingClass::Sort_Stats()
 {
 	if (Entries.Count() > 1) {
 		qsort(&Entries[0], Entries.Count(), sizeof(AddressStatsClass), Compare);
@@ -392,7 +392,7 @@ void BandwidthAccountingClass::Sort()
 }
 
 // 0x84D1C0
-void BandwidthAccountingClass::Reset()
+void BandwidthAccountingClass::Reset_Stats()
 {
 	int size = Entries.Length();
 	((VectorClass<AddressStatsClass> &)Entries).Clear();		// virtual calls in the client

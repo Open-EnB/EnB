@@ -28,7 +28,7 @@ struct Movie3DStruct	// NAME 1: neutral (D10)
 // The 3-D movie view (0x2A8 bytes, tables 0xB07A94 / 0xB07A88; SpaceClientClass 0x74BC20 makes it, 0x74BD10 deletes it): the
 // meshes of one of movie3d.ini's movies, each playing its channels' animations, in a scene of its own under the
 // interface; it observes the meshes to start and stop the animations' sounds
-class Movie3DViewClass : public Unknown65B810ViewClass, public ObserverClass	// NAME 3 agree qwen+sonnet: SpaceClientClass's member 'Movie3DView' (G_ASSERT l.4104)
+class Movie3DViewClass : public UIClientViewClass, public ObserverClass	// NAME 3 agree qwen+sonnet: SpaceClientClass's member 'Movie3DView' (G_ASSERT l.4104)
 {
 public:
 	Movie3DViewClass(ClientTaskClass *task, int movie);	// 0x7EEF90 (movie: 1..5 of the table, 0: movie3d.ini's [TEST] or a random one)  // NAME 3 agree qwen+sonnet [task 1 neutral, movie 1 neutral]: what 0x74BC20 passes / what it selects
@@ -38,7 +38,7 @@ public:
 	virtual int Render(bool on);					// +0x0C 0x7EF8C0: the movie's scene, then the interface's two; the sounds' frame
 	virtual void Shutdown();							// +0x10 0x7EF7D0: the lights out of the scene, the scene and camera released
 	virtual void Process();							// +0x14 0x7EFAE0: a frame of every mesh, then the camera  // NAME 2 d24: override of the NAME 5 virtual
-	virtual void Unknown_18(bool arg);					// +0x18 0x7EFA40: shown (the client's camera is the movie's; the movie starts) or hidden  // NAME 1 [arg]: the base's
+	virtual void On_Focus(bool arg);					// +0x18 0x7EFA40: shown (the client's camera is the movie's; the movie starts) or hidden  // NAME 5 thunk confirmed [arg 1] ; was Unknown_18
 	virtual Movie3DViewClass *Unknown_34() { return(this); }		// +0x34 0x7EF170  // NAME 1 neutral: returns this (what the slot is for is not shown)
 	virtual SimpleSceneClass *Unknown_5C() { return(Scene); }	// +0x5C 0x7EF190
 	virtual void Unknown_00(ObserverSubjectClass *subject, void *event);	// ObserverClass +0x00 0x7EF850: a mesh's process moved, started or ended: its sound  // NAME 1 [subject, event]: the base's
@@ -66,7 +66,7 @@ public:
 	Movie3DStruct *Movie;								// +0x9C: the movie playing  // NAME 1: what it points to
 	int MovieIndex;										// +0xA0: the constructor's  // NAME 3 agree qwen+sonnet: what it indexes
 	bool Loaded;										// +0xA4: Unknown_04 found the movie  // NAME 3 agree qwen+sonnet: what sets it
-	bool Started;										// +0xA5  // NAME 2 builder: the G_ASSERT's '!Started' (l.472)
+	bool Started;										// +0xA5  // NAME 5 assert: mv3dview.cpp l.472
 	char SectionName[256];								// +0xA6 (0x7F0880 builds it)  // NAME 3 agree qwen+sonnet: what the INI calls take it as
 	char EntryName[256];								// +0x1A6 (0x7F09B0 prints it)  // NAME 3 agree qwen+sonnet: what the INI calls take it as
 };

@@ -60,7 +60,7 @@ public:
 
 
 
-	void Reset();														// 0x6BE0E0: the defaults  // NAME 2: what it does
+	void Init();														// 0x6BE0E0: the defaults  // NAME 5 thunk probable; was Reset
 
 	StringClass StringID;													// +0x00, StringID (the table's key)  // NAME 2: the ini key
 	StringClass Unknown04;												// +0x04  // NAME 1 [Unknown04]: neutral (D10)

@@ -5,7 +5,7 @@
 
 // @0x6B6050
 UIStarbaseGadget6B6050Class::UIStarbaseGadget6B6050Class(int x, int y, int width, int height, StarbaseViewClass *view) :
-	RectangleGadgetClass(x, y, width, height, 0xFF),
+	Gadget2DClass(x, y, width, height, 0xFF),
 	View(view)
 {
 }
@@ -39,7 +39,7 @@ bool UIStarbaseGadget6B6050Class::Clicked_On(KernelEventClass *event, float x, f
 **	This file is a reconstruction from the retail client.exe (SHA-256 249f8524...51c4).
 **
 **	UIStarbaseGadget6B6050Class (unknown_6b6050.h): 0x6B6050-0x6B619F, table 0xAFE174. The constructor calls
-**	RectangleGadgetClass's 0x660D30 with 0xFF as its fifth argument, then stores the table and the view; slot +0x1C
+**	Gadget2DClass's 0x660D30 with 0xFF as its fifth argument, then stores the table and the view; slot +0x1C
 **	answers with the gadget itself; the deleting destructor 0x6B60C0 sits before the destructor 0x6B60F0 (which
 **	stores the table and jumps to GadgetClass's); slot +0x2C tests the mask against GadgetClass's +0x10; slot +0x34
 **	passes bits 0x44 the base declined to slot +0x2C and answers false. The object ends with <string>'s guarded

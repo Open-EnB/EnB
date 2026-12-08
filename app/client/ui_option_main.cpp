@@ -77,7 +77,7 @@ bool OptionMainInterface::Process_Input(int button_id)
 	SoundLibrary::Play_2D_Sound("Roll_Select02b.wav", 2);
 	switch (button_id) {
 		case 1:
-			OptionManagerClass::Instance->Save();
+			OptionManagerClass::Instance->Save_Options();
 			Close();
 
 			return(true);

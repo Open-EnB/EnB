@@ -11,7 +11,7 @@ class SpaceClientClass;
 class ClientObjectClass;
 class RenderObjClass;
 class GadgetClass;
-class WarpButtonClass;	// acticon.h's
+class WarpGadgetClass;	// acticon.h's
 class ThrustButtonClass;
 class Unknown_671300Class;
 class IncapacitanceDetailsPacket;
@@ -43,7 +43,7 @@ public:
 	CockpitInterface *Owner;									// +0x18  // NAME 2: what it holds
 };
 
-class UIPowerClass;	// ui_power.h's power gauges (+0xD0, constructor 0x5DBFC0)
+class PowerDisplayClass;	// ui_power.h's power gauges (+0xD0, constructor 0x5DBFC0)
 // (the cockpit holds only a pointer at +0xD0: the forward declaration above; ui_power.h is included by its users)
 
 
@@ -83,17 +83,17 @@ class ShortcutInterface;
 void Get_Lock_States(SpaceClientClass *sclient, bool *lock_speed, bool *lock_orient);	// 0x57D6C0 (cdecl; the cockpit's 0x5806E0, the view's 0x6B58A0): the avatar's LockSpeed / LockOrient (G_ASSERT 'sclient' l.132)  // NAME 3 agree qwen+sonnet [sclient 1 neutral, lock_speed 1 neutral, lock_orient 1 neutral]; was Unknown_57D6C0: what they hold
 
 // ui_cpit.cpp's cockpit interface (the main view's +0x1D0; 0x178 bytes, tables 0xAF0CFC / 0xAF0CF0 / 0xAF0CE4)
-class CockpitInterface : public MeshInterfaceClass  // NAME 5: thunk order A, binary.md 5.11
+class CockpitInterface : public MeshInterfaceClass  // NAME 5 thunk confirmed
 {
 public:
 	CockpitInterface(MainViewClass *view, LayerClass &layer);	// 0x57D830 (0x178 bytes; the main view's 0x50C690)  // NAME 1 [view, layer]: what 0x50C690 passes  // NAME 5 thunk probable (sigpass 2026-12-05): LayerClass & (not const): passes it to MeshInterfaceClass
 	virtual ~CockpitInterface();								// 0x57EB80 (slot 0x57DC50)
 	virtual void One_Time();							// 0x57DD20 (G_ASSERT 'View->As_Main_View()' l.289; the main view calls it after construction)  // NAME 5 thunk confirmed; was Unknown_54: 6 of 8 hierarchy slots land, chance 4.6e-9 (FS 2026-12-04); hash-identical to Use_Time: the code (the base calls the set-up slot +0x10, MFDInterface's is a set-up body) chooses
-	virtual void Activate();							// 0x57F080 (the main view's 0x5141A0)  // NAME 5: thunk order probable, binary.md 5.11
+	virtual void Activate();							// 0x57F080 (the main view's 0x5141A0)  // NAME 5 thunk probable
 	virtual void Deactivate();							// 0x57F1B0 (the main view's 0x5141E0 / 0x514220)	// NAME 5 thunk confirmed; was Unknown_5C
 	virtual void Update_Render();							// 0x581670  // NAME 5 thunk confirmed; was Unknown_60: 19 of 25 hierarchy slots land, chance 3.7e-20 (FS 2026-12-04); hash-identical to Kill_Clear_Gadget: the code (a per-frame update) chooses
 	virtual bool Process_Input(int key);					// 0x5806E0  // NAME 2 d24 [key 3 agree]: the base's / override of the NAME 5 virtual
-	virtual void Add_Keys(ControlKeysManager *manager);	// 0x57F240 (FAIL_IF '!manager' l.623)  // NAME 3 agree qwen+sonnet [manager 2 builder]; was Unknown_70: the FAIL_IF's
+	virtual void Install_Control_Keys(ControlKeysManager *manager);	// 0x57F240 (FAIL_IF '!manager' l.623)  // NAME 3 agree qwen+sonnet [manager 2 builder]; was Unknown_70: the FAIL_IF's
 	virtual void Remove_Control_Keys(ControlKeysManager *manager);	// 0x57FCC0 (FAIL_IF '!manager' l.647)	// NAME 5 thunk confirmed [manager 2]; was Set_Control_Keys: override of the NAME 5 virtual
 	virtual void Change_View(UIViewClass *view, bool arg);	// 0x57F010  // NAME 5 thunk confirmed [view 1, arg 1]; was Unknown_7C: 8 of 9 hierarchy slots land, chance 3.6e-15 (FS 2026-12-04)
 	void Unknown_581CE0(InterfaceMemberClass *ui);			// 0x581CE0 (FAIL_IF '!current_harvestable' l.1169, G_ASSERT 'false' l.1177)  // NAME 3 agree qwen+sonnet [ui 2]: what it compares
@@ -118,14 +118,14 @@ public:
 
 	GadgetClass *ViewButton;							// +0xAC (0x57DD20 news it, 0x5C bytes, 0x6B56A0; the destructor deletes it through 0x65EED0)	// NAME 3 agree qwen+sonnet; was Unknown0AC
 	RefCountPtr<RenderObjClass> Unknown0B0;				// +0xB0 'tsi01_gutter' (the constructor)
-	WarpButtonClass *WarpButton;							// +0xB4 'WARP' (0x57DD20)	// NAME 3 agree qwen+sonnet; was Unknown0B4
+	WarpGadgetClass *WarpButton;							// +0xB4 'WARP' (0x57DD20)	// NAME 3 agree qwen+sonnet; was Unknown0B4
 	ThrustButtonClass *ThrottleButton;							// +0xB8 'THROTTLE'	// NAME 3 agree qwen+sonnet; was Unknown0B8
 	ThrustButtonClass *ReverseButton;							// +0xBC 'REVERSE'	// NAME 3 agree qwen+sonnet; was Unknown0BC
 	Unknown_671300Class *Unknown0C0;							// +0xC0 'LEFT'
 	Unknown_671300Class *Unknown0C4;							// +0xC4 'RIGHT'
-	InterfaceMemberClass *HulkUI;								// +0xC8 (0xE4 bytes, 0x5850E0; G_ASSERT 'HulkUI' l.1208)  // NAME 2 builder: the assert's
+	InterfaceMemberClass *HulkUI;								// +0xC8 (0xE4 bytes, 0x5850E0; G_ASSERT 'HulkUI' l.1208)  // NAME 5 assert: ui_cpit.cpp l.1208
 	InterfaceMemberClass *HarvestUI;							// +0xCC (0xE4 bytes, 0x5850E0: the harvesting window)	// NAME 3 agree qwen+sonnet; was Unknown0CC
-	UIPowerClass *Unknown0D0;						// +0xD0 (0x28 bytes, 0x5DBFC0: ui_power.h)
+	PowerDisplayClass *Unknown0D0;  // NAME 1 neutral: +0xD0 (0x28 bytes, 0x5DBFC0: ui_power.h)
 	ScannerInterface *Scan;									// +0xD4 (0x1B0 bytes, 0x60D800; the main view's 0x5136A0 returns it, 0x513630 calls 0x60E540 on it)  // NAME 2 d24: its file's (ui_scan.cpp)
 	int Unknown0D8;										// +0xD8
 	ShortcutInterface *UnknownDC;								// +0xDC (0xB8 bytes, 0x610570; the main view's 0x514400 returns it)
@@ -134,7 +134,7 @@ public:
 	int Unknown0E8;										// +0xE8
 	char Unknown0EC[0xF4 - 0xEC];						// +0xEC
 	UICpitHulkWatchClass HulkWatch;						// +0xF4 (0x581F90 sets it to the hulk)  // NAME 3 agree qwen+sonnet: what it holds
-	UICpitHarvestWatchClass CurrentHarvestable;			// +0x110 (G_ASSERTs 'CurrentHarvestable == 0' / '!= 0', l.1227 / 1229)  // NAME 2 builder: the asserts'
+	UICpitHarvestWatchClass CurrentHarvestable;			// +0x110 (G_ASSERTs 'CurrentHarvestable == 0' / '!= 0', l.1227 / 1229)  // NAME 5 assert: ui_cpit.cpp l.1227
 	int Unknown12C;										// +0x12C
 	int Unknown130;										// +0x130 (0xFFFFFF)
 	int TurnState;										// +0x134	// NAME 3 agree qwen+sonnet; was Unknown134

@@ -278,7 +278,7 @@ void LineDisplayInterface::Deactivate()
 
 
 
-void LineDisplayInterface::Add_Keys(ControlKeysManager *manager)
+void LineDisplayInterface::Install_Control_Keys(ControlKeysManager *manager)  // NAME 3 agree qwen+sonnet [manager 2]
 {
 	FAIL_IF(!manager) return;
 	manager->Add_Keys_To_List(&KeyList, std::string("Prev Ephemeral History"), (void *)1, 0);

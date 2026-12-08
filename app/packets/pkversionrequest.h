@@ -24,7 +24,7 @@ class VersionRequestPacketClass : public VirtualPacketClass  // NAME 3 agree qwe
 public:
 	VersionRequestPacketClass(int major, int minor);	// 0x8B15F0	// NAME 3 agree qwen+sonnet
 	VersionRequestPacketClass(PacketClass *raw);	// 0x8B1670
-	virtual PacketClass *Encode();	// +0x04 0x8B1710  // NAME 5: thunk order confirmed, binary.md 5.11
+	virtual PacketClass *Encode();	// +0x04 0x8B1710  // NAME 5 thunk confirmed
 	virtual bool Process_Packet(void *client);	// +0x08 0x868AF0 (clientstub.cpp l.275)
 	virtual int Get_Data_Size();	// +0x0C 0x8B17E0
 	virtual int Get_Debug_String(char *buffer, int len);	// +0x10 0x8B1800  // NAME 5 thunk confirmed [buffer 2, len 2]; was Print
@@ -39,7 +39,7 @@ class VersionResponsePacketClass : public VirtualPacketClass  // NAME 3 agree qw
 public:
 	VersionResponsePacketClass(int status);	// 0x8B1840	// NAME 3 agree qwen+sonnet
 	VersionResponsePacketClass(PacketClass *raw);	// 0x8B18D0
-	virtual PacketClass *Encode();	// +0x04 0x8B1960  // NAME 5: thunk order confirmed, binary.md 5.11
+	virtual PacketClass *Encode();	// +0x04 0x8B1960  // NAME 5 thunk confirmed
 	virtual bool Process_Packet(void *client);	// +0x08 0x76B8A0 (tsk_login.cpp)
 	virtual int Get_Data_Size();	// +0x0C 0x8B1A20
 	virtual int Get_Debug_String(char *buffer, int len);	// +0x10 0x8B1A40  // NAME 5 thunk confirmed [buffer 2, len 2]; was Print

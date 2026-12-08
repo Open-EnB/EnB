@@ -3,7 +3,7 @@
 // (the dead Text.Peek() on the assignment's left spends the inline budget: with the named Vector2 local, the client's
 // frame, the string's _Eos called and its destructor inline; D272, attempts.csv 0x534CA0)
 UIItemExaminationDescriptionClass::UIItemExaminationDescriptionClass() :
-	DynamicWindowBackgroundClass("ITEM_EXAMINATION_DESCRIPTION", 0x16)
+	BackgroundDynamicWindow("ITEM_EXAMINATION_DESCRIPTION", 0x16)
 {
 	Vector2 size(150.0f, 60.0f);
 	(Text.Peek(), Text) = DynamicWindowMultiLineTextClass::Create("DETAILS00_IEI00", size, 0x56);
@@ -12,7 +12,7 @@ UIItemExaminationDescriptionClass::UIItemExaminationDescriptionClass() :
 
 UIItemExaminationDescriptionClass::~UIItemExaminationDescriptionClass()
 {
-	Remove_All_Children(true);
+	Remove_All(true);
 }
 
 void UIItemExaminationDescriptionClass::Clear()

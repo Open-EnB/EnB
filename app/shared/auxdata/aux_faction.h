@@ -28,9 +28,9 @@ inline DeltaFaction::DeltaFaction(const char *name) :	// NAME 5 thunk C [name 2]
 	Reaction("Reaction"),
 	Order("Order")
 {
-	Add(&Name);
-	Add(&Reaction);
-	Add(&Order);
+	Add_Child(&Name);
+	Add_Child(&Reaction);
+	Add_Child(&Order);
 }
 
 // Player.Reputation (out of its class: sclient's COMDAT order, 0x7547C0)
@@ -40,8 +40,8 @@ DeltaReputationContainer::DeltaReputationContainer(const char *name) :	// NAME 2
 	Faction("Faction", 32),
 	Affiliation("Affiliation", "")
 {
-	Add(&Faction);
-	Add(&Affiliation);
+	Add_Child(&Faction);
+	Add_Child(&Affiliation);
 }
 
 #include "aux_roots_player.h"

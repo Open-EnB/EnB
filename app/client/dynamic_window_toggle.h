@@ -54,7 +54,7 @@ protected:
 	Vector2 ButtonSize;																			// +0x4C  // NAME 3 agree qwen+sonnet: what it holds
 	GadgetCollectionInterface *Collection;														// +0x54  // NAME 3 agree qwen+sonnet: what it holds
 	int State;																					// +0x58 (Set_State's)  // NAME 2: the FAIL_IF's 'state'
-	std::vector< RefCountPtr<RenderObjClass> > StateRenderObjects;								// +0x5C (FAIL_IF 'StateRenderObjects.empty()')  // NAME 2 builder: the FAIL_IF's
+	std::vector< RefCountPtr<RenderObjClass> > StateRenderObjects;								// +0x5C (FAIL_IF 'StateRenderObjects.empty()')  // NAME 5 assert: dynamic_window_toggle.cpp l.83
 	GadgetClass *Gadget;																		// +0x6C (gd_dynamicelement.h's, over the toggle)  // NAME 3 agree qwen+sonnet: what it holds
 	int GadgetId;																				// +0x70 (the collection's slot +0x10; the events' id)  // NAME 3 agree qwen+sonnet: what it holds
 };

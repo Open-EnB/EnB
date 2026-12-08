@@ -31,7 +31,7 @@ void MeshAnimationClass::Start()
 void MeshAnimationClass::Stop()
 {
 	Mesh->Unknown_5B95E0(0, 0);
-	Mesh->Unknown_5B92B0();
+	Mesh->Remove();
 }
 
 // 0x5DE860

@@ -74,7 +74,7 @@ ToolTipClass::ToolTipClass(UIViewClass *view) :
 {
 	memset(Lines, 0, sizeof(Lines));
 	Window = Create_NEW(new DynamicWindowClass("TOOLTIPS", MAX_LINES));
-	Window->Set_Level(2);
+	Window->Set_Sort_Level(2);
 	for (int i = 0; i < MAX_LINES; i++) {
 		Lines[i] = new FontSys("TOOLTIP_FONT", 0, NULL);
 	}
@@ -126,11 +126,11 @@ void ToolTipClass::Update() {
 			Hide_Window();
 			Show_Window();
 		} else {
-			Unknown_6ABE90();
+			Update_Position();
 		}
 		LocalInterfaceSort sort(View, true);
 		if (Window->Peek_Scene() == NULL) {
-			Window->Add_To_Scene((SceneClass *)View->Unknown_50());
+			Window->Add_Scene((SceneClass *)View->Unknown_50());
 		}
 	} else if (ShowTime <= Get_Milliseconds()) {
 		Show_Window();
@@ -205,14 +205,14 @@ void ToolTipClass::Play_Hover_Sound()
 
 
 
-void ToolTipClass::On_Gadget_Destroyed(DestroyGadgetEvent *event, GadgetClass *gadget)
+void ToolTipClass::On_Destroy_Gadget(DestroyGadgetEvent *event, GadgetClass *gadget)
 {
 	FAIL_IF(CurGadget != gadget) {
 		return;
 	}
 	Set_Current_Gadget(NULL);
 }
-static inline void Unknown_Remove_Callback(SignalMap &map, GadgetClass *gadget, ToolTipClass *view) { SignalBaseClass::MemberCallback<GadgetClass, ToolTipClass, void (ToolTipClass::*)(DestroyGadgetEvent *, GadgetClass *), DestroyGadgetEvent> callback(view, &ToolTipClass::On_Gadget_Destroyed); map.Remove(gadget, callback); } static inline void Remove_Destroy_Callback(GadgetClass *gadget, ToolTipClass *view) { Unknown_Remove_Callback(GadgetClass::Get_Signal_Map(), gadget, view); }	// device (D302): inline-helper x2, holds 0x6AB930 0x6AC050	// NAME 3 agree qwen+sonnet [Unknown_Remove_Callback 1 neutral, callback 1 neutral, gadget 3 agree, map 2, view 2, Remove_Destroy_Callback 2, gadget 2, view 2]; was Unknown_Remove_Destroy: neutral (D10); two inline layers and a named callback: the client calls the callback's constructor 0x6AC050 out of line and passes its address by lea
+static inline void Unknown_Remove_Callback(SignalMap &map, GadgetClass *gadget, ToolTipClass *view) { SignalBaseClass::MemberCallback<GadgetClass, ToolTipClass, void (ToolTipClass::*)(DestroyGadgetEvent *, GadgetClass *), DestroyGadgetEvent> callback(view, &ToolTipClass::On_Destroy_Gadget); map.Remove(gadget, callback); } static inline void Remove_Destroy_Callback(GadgetClass *gadget, ToolTipClass *view) { Unknown_Remove_Callback(GadgetClass::Get_Signal_Map(), gadget, view); }	// device (D302): inline-helper x2, holds 0x6AB930 0x6AC050	// NAME 3 agree qwen+sonnet [Unknown_Remove_Callback 1 neutral, callback 1 neutral, gadget 3 agree, map 2, view 2, Remove_Destroy_Callback 2, gadget 2, view 2]; was Unknown_Remove_Destroy: neutral (D10); two inline layers and a named callback: the client calls the callback's constructor 0x6AC050 out of line and passes its address by lea
 
 
 void ToolTipClass::Set_Current_Gadget(GadgetClass *gadget)
@@ -220,8 +220,8 @@ void ToolTipClass::Set_Current_Gadget(GadgetClass *gadget)
 	if (CurGadget) {
 		if (Unknown0E) {
 			UIViewClass *view = View->Unknown_20();
-			if (view && ((Unknown65B810ViewClass *)view)->Client) {
-				SpaceClientClass *client = ((Unknown65B810ViewClass *)view)->Client;
+			if (view && ((UIClientViewClass *)view)->Client) {
+				SpaceClientClass *client = ((UIClientViewClass *)view)->Client;  // NAME 2 builder
 				char *name = CurGadget->Unknown24; client->Send_Packet(&RequestGadgetPacketClass(client->Get_Avatar_ID(), 0x10, name)); // NAME 3 agree qwen+sonnet: the gadget's packet name
 
 			}
@@ -250,12 +250,12 @@ void ToolTipClass::Set_Current_Gadget(GadgetClass *gadget)
 			delay = OptionManagerClass::Instance->Get_Float("Interface_Tooltip_Delay") * delay * 0.01f;
 		}
 		ShowTime += delay;
-		GadgetClass::Get_Signal_Map().Add(CurGadget, this, &ToolTipClass::On_Gadget_Destroyed);
+		GadgetClass::Get_Signal_Map().Add(CurGadget, this, &ToolTipClass::On_Destroy_Gadget);
 		if (Unknown_42EC60(0x12, 0)) {
 			if (CurGadget->Unknown24) {
 				UIViewClass *view = View->Unknown_20();
-				if (view && ((Unknown65B810ViewClass *)view)->Client) {
-					Unknown0E = ((Unknown65B810ViewClass *)view)->Client->DebugMode;
+				if (view && ((UIClientViewClass *)view)->Client) {
+					Unknown0E = ((UIClientViewClass *)view)->Client->DebugMode;
 				}
 			}
 			Play_Hover_Sound();
@@ -270,8 +270,8 @@ void ToolTipClass::Set_Current_Gadget(GadgetClass *gadget)
 void ToolTipClass::Hide_Window()
 {
 	if (Unknown0C) {
-		Window->Remove_All(false);
-		Window->Remove_From_Scene();
+		Window->Remove_All_Objects(false);
+		Window->Remove_Scene();
 		if (CurGadget) {
 			CurGadget->Unknown2C_08 = false;
 		}
@@ -346,7 +346,7 @@ fits:
 		Window->Add_Object(element, i);
 		element->Release_Ref();
 	}
-	Unknown_6ABE90();
+	Update_Position();
 	Unknown0C = true;
 	if (CurGadget) {
 		CurGadget->Unknown2C_08 = true;
@@ -354,7 +354,7 @@ fits:
 }
 
 
-void ToolTipClass::Unknown_6ABE90()
+void ToolTipClass::Update_Position()
 {
 	LoginUnknown18Class *mouse = View->Unknown_44();	// NAME 2 builder: the view's mouse (slot +0x44 returns the client's Mouse)
 	if (mouse) {

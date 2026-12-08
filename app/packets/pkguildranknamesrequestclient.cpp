@@ -281,7 +281,7 @@ GuildRankNamesSectorPacket::GuildRankNamesSectorPacket(PacketClass *raw)
 		char *name = raw->Get_String();
 		int rank = 0;
 		raw->Get_Data(&rank);
-		Add(name, rank);
+		Add_Rank_Name(name, rank);
 		delete [] name;
 	}
 }
@@ -312,7 +312,7 @@ int GuildRankNamesSectorPacket::Get_Debug_String(char *buffer, int len)  // NAME
 	return(_snprintf(buffer, len, "GuildRankNamesSector {}"));
 }
 
-void GuildRankNamesSectorPacket::Add(const std::string &name, int rank)
+void GuildRankNamesSectorPacket::Add_Rank_Name(const std::string &name, int rank)  // NAME 5 thunk probable [name 2, rank 2]
 {
 	GuildRankNameStruct entry;
 	entry.Name = name;

@@ -3,17 +3,17 @@
 #include <stdio.h>
 
 
-SkillStringRqPacketClass::SkillStringRqPacketClass(int player_id, int request) : PlayerID(player_id), Request(request)
+RequestInfoPacketClass::RequestInfoPacketClass(int player_id, int request) : PlayerID(player_id), Request(request)  // NAME 2 builder [player_id 2, request 2]
 {
 }
 
-SkillStringRqPacketClass::SkillStringRqPacketClass(PacketClass *raw)
+RequestInfoPacketClass::RequestInfoPacketClass(PacketClass *raw)  // NAME 2 builder [raw 1]
 {
 	raw->Get_Data(&PlayerID, sizeof(PlayerID));
 	raw->Get_Data(&Request, sizeof(Request));
 }
 
-PacketClass *SkillStringRqPacketClass::Encode()
+PacketClass *RequestInfoPacketClass::Encode()
 {
 	PacketClass *raw = new PacketClass(81, Get_Data_Size());
 	raw->Add_Data(&PlayerID, sizeof(PlayerID));
@@ -21,12 +21,12 @@ PacketClass *SkillStringRqPacketClass::Encode()
 	return(raw);
 }
 
-int SkillStringRqPacketClass::Get_Data_Size()
+int RequestInfoPacketClass::Get_Data_Size()  // NAME 2 builder
 {
 	return(sizeof(PlayerID) + sizeof(Request));
 }
 
-int SkillStringRqPacketClass::Get_Debug_String(char *buffer, int)  // NAME 5 thunk confirmed [buffer 2]; was Print
+int RequestInfoPacketClass::Get_Debug_String(char *buffer, int)  // NAME 5 thunk confirmed [buffer 2]; was Print
 {
 	return(sprintf(buffer, "%s {PlayerID=%d Request=%d}", "Request_Skill_Strinsg", PlayerID, Request));
 }

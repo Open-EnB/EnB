@@ -30,7 +30,7 @@
 
 INIClass *INIManager::Create_Definition(const std::string &name) { return new INIClass(name.c_str()); }  // NAME 5 thunk probable [name]: create def
 
-void INIManager::Destroy(INIClass *ini) { delete ini; }  // NAME 2 builder [Destroy, ini]: destroy def
+void INIManager::Delete_Definition(INIClass *ini) { delete ini; }  // NAME 2 builder [Delete_Definition, ini]: destroy def
 
 INIManager::INIManager() {}  // NAME 5 thunk confirmed: ctor order
 

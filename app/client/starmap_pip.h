@@ -61,14 +61,14 @@ public:
 	std::string Name;									// +0x0C (shown for an object named "Unknown")  // NAME 2: what it holds
 };
 
-class StarmapPIPClass : public MapPIPClass  // NAME 5: thunk order A, binary.md 5.11
+class StarmapPIPClass : public MapPIPClass  // NAME 5 thunk confirmed
 {
 public:
 	StarmapPIPClass(SpaceClientClass *client);					// 0x7BF930  // NAME 3 agree qwen+sonnet [client]: neutral
 	virtual ~StarmapPIPClass();							// +0x00 0x7BFF20 (deleting 0x7BFEF0)
 	virtual bool Unknown_04(const RefCountPtr<InterfaceMemberClass> &iface_ptr, const RefCountPtr<RenderObjClass> &vp, int arg);	// +0x04 0x7C0BC0  // NAME 2 builder [iface_ptr 2, vp 2, arg 1]: map_pip.h's
 	virtual bool Unknown_08();							// +0x08 0x7C0D40
-	virtual bool Unknown_0C(bool on);					// +0x0C 0x7C0AF0  // NAME 3 agree qwen+sonnet [on]: neutral
+	virtual bool Activate(bool on);					// +0x0C 0x7C0AF0  // NAME 5 thunk probable [on]; was Unknown_0C
 	virtual bool Update_Viewport(const RefCountPtr<RenderObjClass> &vp);	// +0x10 0x7C0C80	// NAME 5 thunk confirmed [vp 2]; was Unknown_10
 	virtual void Unknown_14();							// +0x14 0x7C0D70
 	virtual GadgetClass *Unknown_18();					// +0x18 0x7C01C0 (news the 0x50-byte gadget 0x7B4700)
@@ -106,19 +106,19 @@ public:
 	bool Unknown50;										// +0x50 (0x7C0D70 clears it)
 	bool Unknown51;										// +0x51
 	float BaseScale;									// +0x54 (1.0; times the mult: CurMult)	// NAME 3 agree qwen+sonnet; was Unknown54
-	float ScaleMult;									// +0x58 (1.0; 0x7C0260 sets 0.5)  // NAME 3 agree qwen+sonnet: 0x7C1770's FAIL_IF 'ScaleMult < WWMATH_EPSILON'
+	float ScaleMult;									// +0x58 (1.0; 0x7C0260 sets 0.5)  // NAME 5 assert: starmap_pip.cpp l.1006
 	float CurMult;										// +0x5C (1.0)  // NAME 2 builder: the FAIL_IF's
 	unsigned Unknown60;									// +0x60 (the client's AvatarID, 0x7C0260 / 0x7C0AF0)
 	RefCountPtr<RenderObjClass> Unknown64;				// +0x64
 	Vector3 Unknown68;									// +0x68 (X, Y over CurMult: 0x7C1770's scale; Z: 0x7C0C80, the viewport's larger side; 0x7C1770 copies it whole)
 	Vector2 MapMin;									// +0x74 (0x7C0D70: FLT_MAX, FLT_MAX)	// NAME 3 agree qwen+sonnet; was Unknown74
 	Vector2 MapMax;									// +0x7C (0x7C0D70: -FLT_MAX, -FLT_MAX)	// NAME 3 agree qwen+sonnet; was Unknown7C
-	Vector2 MapRange_ws;									// +0x84 (0x7C1280: +0x7C less +0x74)  // NAME 2 builder: 0x7C1510's FAIL_IF 'MapRange_ws.X < WWMATH_EPSILON'
-	NavListLineDrawClass *TargetPath;					// +0x8C (0.75, 1, green)  // NAME 2 builder: 0x7C0EE0's FAIL_IF
-	NavListLineDrawClass *WarpPath;						// +0x90 (0.75, 2, red)  // NAME 2 builder: 0x7C0EE0's FAIL_IF
+	Vector2 MapRange_ws;									// +0x84 (0x7C1280: +0x7C less +0x74)  // NAME 5 assert: starmap_pip.cpp l.921
+	NavListLineDrawClass *TargetPath;					// +0x8C (0.75, 1, green)  // NAME 5 assert: starmap_pip.cpp l.645
+	NavListLineDrawClass *WarpPath;						// +0x90 (0.75, 2, red)  // NAME 5 assert: starmap_pip.cpp l.644
 	int Unknown94;										// +0x94 (-1)
 	int Unknown98;										// +0x98 (-1)
-	MouseTargeting *MouseTarget;						// +0x9C (0x7C0440 sets it, 0x7C0620 tests against it, 0x7C0910 clears it)  // NAME 3 agree qwen+sonnet: 0x7C0440's FAIL_IF 'MouseTarget'
+	MouseTargeting *MouseTarget;						// +0x9C (0x7C0440 sets it, 0x7C0620 tests against it, 0x7C0910 clears it)  // NAME 5 assert: starmap_pip.cpp l.283
 	Unknown_7C3220Class *TargetLabel;						// +0xA0 (type 4, the scene's)	// NAME 3 agree qwen+sonnet; was UnknownA0
 	Unknown_7C3220Class *HoverLabel;						// +0xA4 (type 4, on)	// NAME 3 agree qwen+sonnet; was UnknownA4
 	RefCountPtr<FontSys> XPos;							// +0xA8 ('STARMAP_X_POS')  // NAME 2: the font's

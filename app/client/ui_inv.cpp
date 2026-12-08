@@ -69,7 +69,7 @@
 #include "..\shared\ro_funcs.h"	// Unknown_496AE0 (ro_funcs.cpp)
 
 // 0x59EA30 (the model's sub-objects named by the format and the index, each kept for the set-up: Add inline, its FAIL_IF l.108)
-UIInvMeshStripClass::UIInvMeshStripClass(SpaceClientClass *client, UIMeshClass *model, int count, const char *format, int kind) :	// NAME 3 agree qwen+sonnet [client 1, model 1, count 2, format 2, kind 2]
+MeshInventoryInterface::MeshInventoryInterface(SpaceClientClass *client, UIMeshClass *model, int count, const char *format, int kind) :	// NAME 3 agree qwen+sonnet [client 1, model 1, count 2, format 2, kind 2]
 	UIInvStripClass(client, kind)
 {
 	for (int i = 0; i < count; i++) {	// NAME 2 builder
@@ -82,7 +82,7 @@ UIInvMeshStripClass::UIInvMeshStripClass(SpaceClientClass *client, UIMeshClass *
 }
 
 // 0x59EDC0
-UIInvRobjStripClass::UIInvRobjStripClass(SpaceClientClass *client, RenderObjClass *model, int count, const char *format, int kind) :	// NAME 3 agree qwen+sonnet [client 1, model 1, count 2, format 2, kind 2]
+RObjInventoryInterface::RObjInventoryInterface(SpaceClientClass *client, RenderObjClass *model, int count, const char *format, int kind) :	// NAME 3 agree qwen+sonnet [client 1, model 1, count 2, format 2, kind 2]
 	UIInvStripClass(client, kind)
 {
 	for (int i = 0; i < count; i++) {	// NAME 2 builder
@@ -657,7 +657,7 @@ void InventoryInterface::Unknown_5A05B0(SlotDataGadget *gadget, KernelEventClass
 			int id = inv->Unknown_688830()->Get_Item_Template_ID(slot);
 			if (id == -1 || id == -2) return;
 			SelectedSlot = slot;
-			Unknown_C8();
+			Highlight_Selected();
 			SoundLibrary::Play_2D_Sound("TextClick03.wav", 2);
 		}
 		if (AllowDrag) {
@@ -970,7 +970,7 @@ bool InventoryInterface::Unknown_5A0D00(int slot, SlotDataGadget *inv_gadget)  /
 	int to_slot = inv_gadget->Get_Slot();
 	bool all = (SlotDrag->Unknown1C == 3 || (SlotDrag->Unknown1C == 2 && SlotDrag->Unknown20));
 	SelectedSlot = -1;
-	Unknown_C8();
+	Highlight_Selected();
 	int to_inventory; return(InvTransaction->Unknown_690AA0(InvType, slot, num, all, to_inventory = to->InvType, to_slot));
 }
 
@@ -999,7 +999,7 @@ bool InventoryInterface::Unknown_5A0EB0(int slot, int mode)  // NAME 1 neutral
 /*
 **	Notes (UI1, 2026-11-09).
 **	The object runs from 0x59E9B0 (its static initialisers) to 0x5A1110; 0x59E970 before it is the interrupt
-**	display's (ui_scan.h's Unknown59E2C0Class, constructor 0x59E2C0), not this file's. The strips (L9, 2026-11-11):
+**	display's (ui_scan.h's InterruptDisplayClass, constructor 0x59E2C0), not this file's. The strips (L9, 2026-11-11):
 **	UIInvStripClass and the two classes over it, 0x59EA30-0x59F2C0, with the vector helpers 0x5A0FC0-0x5A1060 Add
 **	uses and the adjustor thunks 0x5A10C0-0x5A1110 of the three tables. The two are plain classes (FN, 2026-12-06), not a
 **	template's instances: the object emits both constructors, their deleting destructors and destructors before Add

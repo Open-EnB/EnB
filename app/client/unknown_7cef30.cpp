@@ -93,7 +93,7 @@ void SubsInterfaceClass::Read_Pricing_Selection(RegistrationUnknown578Struct *en
 	int count = Unknown_BE8AD8->Get_Node_Count(list);
 	for (int i = 0; i < count; i++) {
 		int type = Unknown_BE8AD8->Get_Int(list, i, "payment-type");
-		entry->PaymentTypes.push_back(type);
+		entry->PaymentTypes.push_back((PaymentTypeEnum)type);
 	}
 }
 

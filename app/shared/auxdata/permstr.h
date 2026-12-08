@@ -40,7 +40,7 @@ public:
 };
 
 // Makes the table on the first construction and frees it on the last destruction (s_Count).
-class PermStringInit  // NAME 5: thunk order C, binary.md 5.11
+class PermStringInit  // NAME 5 thunk confirmed
 {
 public:
 	PermStringInit();				// 0x4AE1E0

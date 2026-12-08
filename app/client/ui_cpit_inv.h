@@ -9,7 +9,7 @@
 class SpaceClientClass;
 class CockpitInterface;
 class UIMeshClass;
-class ButtonGadgetClass;
+class UIMeshBttnClass;
 class GadgetInvSlider;	// gd_inv_slider.h's
 
 // The cockpit's hulk (+0xC8, kind 2) and harvest (+0xCC, kind 4) windows (0xE4 bytes, tables 0xAF0E80 / 0xAF0E74 /
@@ -29,7 +29,7 @@ public:
 
 	CockpitInterface *Cpit;									// +0xD0  // NAME 2: what it holds
 	UIMeshClass *Mesh;								// +0xD4 ('PSI09A'; the destructor deletes it)  // NAME 3 agree qwen+sonnet; was UIMesh: its type
-	ButtonGadgetClass *Unknown0D8;						// +0xD8 ('X_SPECIALS', id 9)
+	UIMeshBttnClass *Unknown0D8;  // NAME 1 neutral: +0xD8 ('X_SPECIALS', id 9)
 	GadgetInvSlider *Slider;							// +0xDC (id 10)  // NAME 3 agree qwen+sonnet: its type (as ui_pda_cargo.cpp's)
 	bool Unknown0E0;									// +0xE0 (open: 0x585840 turns it)
 	bool Unknown0E1;									// +0xE1 (the animation running: 0x5857C0 clears it at its end)

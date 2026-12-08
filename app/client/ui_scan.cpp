@@ -183,7 +183,7 @@ void ScannerInterface::One_Time()
 
 
 		G_ASSERT(robj);
-		GadgetClass *gadget = Buttons[i] = new ButtonGadgetClass(robj, Layer, GadgetClass::LEFTPRESS | GadgetClass::LEFTRELEASE | GadgetClass::RIGHTPRESS | GadgetClass::RIGHTRELEASE, 3);	// NAME 2 builder
+		GadgetClass *gadget = Buttons[i] = new UIMeshBttnClass(robj, Layer, GadgetClass::LEFTPRESS | GadgetClass::LEFTRELEASE | GadgetClass::RIGHTPRESS | GadgetClass::RIGHTRELEASE, 3);	// NAME 2 builder
 		GadgetClass::Set_Tooltip(gadget, "UI_SCAN", UIScanButtonNames[i]);
 		robj->Release_Ref();
 		Unknown64.Unknown_6870E0(gadget, i + 5, View, 1, 0);
@@ -343,7 +343,7 @@ bool ScannerInterface::Process_Input(int key)
 			if (plain) {
 				ts->Select_Next_Target_Filtered();
 			} else {
-				ts->Select_Next_Target();
+				ts->Next_Target();
 			}
 		} else {
 			if (plain) {
@@ -577,7 +577,7 @@ void ScannerInterface::Unknown_60E6A0(ClientObjectClass *object)
 			Unknown_496AE0(InterruptInfo->Unknown30.Peek(), 0);
 			UIMesh->Peek_Mesh_Object()->Add_Sub_Object_To_Bone(InterruptInfo->Unknown30.Peek(), "BONE_INTER");
 			InterruptInfo->Clear();
-			InterruptInfo->ProgressDisplay = new Unknown59E2C0Class(InterruptInfo->Unknown30.Peek(), &Layer, this, object, -1);
+			InterruptInfo->ProgressDisplay = new InterruptDisplayClass(InterruptInfo->Unknown30.Peek(), &Layer, this, object, -1);
 			InterruptInfo->Set_Sort_Level(8);
 		}
 	}
@@ -628,13 +628,13 @@ void ScannerInterface::Unknown_60E6A0(ClientObjectClass *object)
 }
 
 // @0x60EC70
-void Unknown59E2C0Class::Set_Start_Time(DurationClass time)
+void InterruptDisplayClass::Set_Start_Time(DurationClass time)
 {
 	StartTime = time;
 }
 
 // @0x60ECA0
-void Unknown59E2C0Class::Set_Activation_Time(DurationClass time)
+void InterruptDisplayClass::Set_Activation_Time(DurationClass time)
 {
 	ActivationTime = time;
 }
@@ -1087,7 +1087,7 @@ void UIScanThreatClass::Set_Sort_Level(int sort_level)
 **
 **	TL2 (2026-11-08): 0x60E6A0 (the interrupt display; functional) and the progress display's two time setters 0x60EC70 /
 **	0x60ECA0 (defined after it under auto_inline(off), as the client's addresses place them). +0x1A0 is InterruptInfo
-**	(0x60E6A0's G_ASSERT l.571). The progress display (Unknown59E2C0Class) needs '#pragma pack(push, 4)': its times at
+**	(0x60E6A0's G_ASSERT l.571). The progress display (InterruptDisplayClass) needs '#pragma pack(push, 4)': its times at
 **	+0x28 / +0x30 would otherwise pad the vtable pointer (0x50 bytes, the client's new asks 0x48). Its by-value time
 **	arguments are built in place (sub esp, 8; mov [esp+N], esp): a user-defined DurationClass copy constructor gives
 **	that form (0.43 -> 0.46) but costs aux_roots 8 pairs and slot_data_render 0x6A7C00, so duration.h keeps the implicit one.

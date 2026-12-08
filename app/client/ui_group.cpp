@@ -20,7 +20,7 @@
 
 
 #include "avatar.h"	// AvatarClass: SpaceClientClass 0x74C7B0's avatar, whose Desc.First_Name (+0xF8 + 0xD4 = +0x1CC) 0x595530 shows
-// gadget.cpp's gadget and the buttons (gd_uimesh.h's ButtonGadgetClass: 0x675240 / 0x675310)
+// gadget.cpp's gadget and the buttons (gd_uimesh.h's UIMeshBttnClass: 0x675240 / 0x675310)
 #include "gadget.h"
 #include "gd_uimesh.h"
 
@@ -53,7 +53,7 @@
 
 #include "..\..\ww3d2\ww3d.h"	// WW3D::Get_Frame_Time / Get_Sync_Time (0xBFAE3C / 0xBFAE40: WW3D::SyncTime / PreviousSyncTime, written by WW3D::Sync 0x918200, read inline)
 
-// (the icon gadget, 0x675310 over a render object: gd_uimesh.h's ButtonGadgetClass)
+// (the icon gadget, 0x675310 over a render object: gd_uimesh.h's UIMeshBttnClass)
 
 
 
@@ -75,7 +75,7 @@
 static const char *Unknown_B7F4B8[] = { "hull_bar0", "shield_bar0", NULL };	// NAME 1: neutral (D10)
 static const char *Unknown_B7F4C4[] = { "hull_bar1", "shield_bar1", NULL };	// NAME 1: neutral (D10)
 
-// (the button gadget, 0x675240 over a render object and a layer: gd_uimesh.h's ButtonGadgetClass)
+// (the button gadget, 0x675240 over a render object and a layer: gd_uimesh.h's UIMeshBttnClass)
 
 
 
@@ -553,7 +553,7 @@ void GroupMemberInfoClass::Show_Symbol(const char *text, float time, int index)
 		Unknown_496AE0(SymbolModel.Peek(), 0);
 		Unknown30->Add_Sub_Object_To_Bone(SymbolModel.Peek(), "icon");
 		if (Unknown1D) {
-			SymbolButton = new ButtonGadgetClass(SymbolModel.Peek(), GadgetClass::LEFTPRESS | GadgetClass::LEFTRELEASE, 3);
+			SymbolButton = new UIMeshBttnClass(SymbolModel.Peek(), GadgetClass::LEFTPRESS | GadgetClass::LEFTRELEASE, 3);
 			Get_Interface()->Unknown64.Unknown_6870E0(SymbolButton, index + 0x17, Get_Interface()->View, 1, 1);
 			SymbolButton->Set_Sort_Order(-1);
 			GadgetClass::Set_Tooltip(SymbolButton, "UI_GROUP", "CONTEXT");
@@ -658,7 +658,7 @@ void GroupInterface::One_Time()
 		}
 		if (model != NULL) {
 			Unknown_496AE0(model.Peek(), 0);
-			FormationButtons[i] = new ButtonGadgetClass(model.Peek(), Layer, GadgetClass::LEFTPRESS | GadgetClass::LEFTRELEASE | GadgetClass::RIGHTPRESS | GadgetClass::RIGHTRELEASE, 3);
+			FormationButtons[i] = new UIMeshBttnClass(model.Peek(), Layer, GadgetClass::LEFTPRESS | GadgetClass::LEFTRELEASE | GadgetClass::RIGHTPRESS | GadgetClass::RIGHTRELEASE, 3);
 			if (Unknown_B7F4F4[i]) {
 				GadgetClass::Set_Tooltip(FormationButtons[i], "UI_FORMATION", Unknown_B7F4F4[i]);
 			}
@@ -698,7 +698,7 @@ void GroupInterface::Update_Render()
 		Unknown0EC -= (WW3D::Get_Frame_Time()) * 0.001f;
 		if (Unknown0EC < 0.0f) {
 			Unknown0EC = 0;
-			ButtonGadgetClass **buttons = FormationButtons;
+			UIMeshBttnClass **buttons = FormationButtons;  // NAME 2 builder
 			(*buttons)->IsSelected = false;
 			(*buttons)->Stop_Flashing();
 			MeshInterfaceClass::Update_Render();
@@ -819,7 +819,7 @@ bool GroupInterface::Process_Input(int key)
 				if (Members[key - 35]->Unknown1C) {
 					Client->Send_Packet(&ActionPacketClass(Client->Get_Avatar_ID(), 15, Members[key - 35]->ID, 0));
 				} else {
-					Client->Send_Packet(&Action2PacketClass(Client->Get_Avatar_ID(), 15, Members[key - 35]->Name.c_str(), 0));
+					Client->Send_Packet(&ActionStringPacketClass(Client->Get_Avatar_ID(), 15, Members[key - 35]->Name.c_str(), 0));
 				}
 			}
 			SoundLibrary::Play_2D_Sound("fontclick.wav", 2); } if (SymbolChatUI) { SymbolChatUI->Deactivate(); } break;
@@ -1033,7 +1033,7 @@ void GroupInterface::Unknown_595530()
 			_snprintf(bone, sizeof(bone), "group%02d", index);
 			InterfaceMesh->Peek_Object()->Add_Sub_Object_To_Bone(member->Unknown34.Peek(), bone);
 			RefCountPtr<RenderObjClass> frame = Create_Get(member->Unknown34->Get_Sub_Object_By_Name("group"));
-			member->InfoButton = new ButtonGadgetClass(frame.Peek(), Layer, GadgetClass::LEFTPRESS | GadgetClass::LEFTRELEASE, 3);
+			member->InfoButton = new UIMeshBttnClass(frame.Peek(), Layer, GadgetClass::LEFTPRESS | GadgetClass::LEFTRELEASE, 3);
 			member->InfoButton->Set_Sort_Order(-1);
 			Unknown64.Unknown_6870E0(member->InfoButton, index + 11, Get_View(), 1, 1);
 			Unknown_5BB4F0(member->InfoButton);
@@ -1041,7 +1041,7 @@ void GroupInterface::Unknown_595530()
 			if (Unknown0F1) {
 				member->InfoButton->Enable(false);
 			}
-			member->TargetButton = new ButtonGadgetClass(frame.Peek(), Layer, GadgetClass::RIGHTPRESS | GadgetClass::RIGHTRELEASE, 3);
+			member->TargetButton = new UIMeshBttnClass(frame.Peek(), Layer, GadgetClass::RIGHTPRESS | GadgetClass::RIGHTRELEASE, 3);
 			member->TargetButton->Set_Sort_Order(-1);
 			Unknown64.Unknown_6870E0(member->TargetButton, index + 17, Get_View(), 1, 1);
 			Unknown_5BB4F0(member->TargetButton);
@@ -1050,7 +1050,7 @@ void GroupInterface::Unknown_595530()
 			}
 			RefCountPtr<RenderObjClass> target = Create_Get(member->Unknown34->Get_Sub_Object_By_Name("p_intarget01"));
 			Unknown_496AE0(target.Peek(), 1);
-			member->Unknown48 = new ButtonGadgetClass(target.Peek(), Layer, GadgetClass::LEFTPRESS | GadgetClass::LEFTRELEASE | GadgetClass::RIGHTPRESS | GadgetClass::RIGHTRELEASE, 3);
+			member->Unknown48 = new UIMeshBttnClass(target.Peek(), Layer, GadgetClass::LEFTPRESS | GadgetClass::LEFTRELEASE | GadgetClass::RIGHTPRESS | GadgetClass::RIGHTRELEASE, 3);
 			member->Unknown48->Set_Sort_Order(-1);
 			GadgetClass::Set_Tooltip(member->Unknown48, "UI_FORMATION", "ASSIST");
 			Unknown64.Unknown_6870E0(member->Unknown48, index + 41, Get_View(), 1, 1);
@@ -1060,7 +1060,7 @@ void GroupInterface::Unknown_595530()
 			}
 			target = Create_Get(member->Unknown34->Get_Sub_Object_By_Name("p_outtarget01"));
 			Unknown_496AE0(target.Peek(), 1);
-			member->HelpButton = new ButtonGadgetClass(target.Peek(), Layer, GadgetClass::LEFTPRESS | GadgetClass::LEFTRELEASE | GadgetClass::RIGHTPRESS | GadgetClass::RIGHTRELEASE, 3);
+			member->HelpButton = new UIMeshBttnClass(target.Peek(), Layer, GadgetClass::LEFTPRESS | GadgetClass::LEFTRELEASE | GadgetClass::RIGHTPRESS | GadgetClass::RIGHTRELEASE, 3);
 			member->HelpButton->Set_Sort_Order(-1);
 			GadgetClass::Set_Tooltip(member->HelpButton, "UI_FORMATION", "HELP");
 			Unknown64.Unknown_6870E0(member->HelpButton, index + 29, Get_View(), 1, 1);
@@ -1070,7 +1070,7 @@ void GroupInterface::Unknown_595530()
 			}
 			target = Create_Get(member->Unknown34->Get_Sub_Object_By_Name("p_boot01"));
 			Unknown_496AE0(target.Peek(), 1);
-			member->BootButton = new ButtonGadgetClass(target.Peek(), Layer, GadgetClass::LEFTPRESS | GadgetClass::LEFTRELEASE | GadgetClass::RIGHTPRESS | GadgetClass::RIGHTRELEASE, 3);
+			member->BootButton = new UIMeshBttnClass(target.Peek(), Layer, GadgetClass::LEFTPRESS | GadgetClass::LEFTRELEASE | GadgetClass::RIGHTPRESS | GadgetClass::RIGHTRELEASE, 3);
 			member->BootButton->Set_Sort_Order(-1);
 			Unknown64.Unknown_6870E0(member->BootButton, index + 35, Get_View(), 1, 1);
 			Unknown_5BB4F0(member->BootButton);
@@ -1082,7 +1082,7 @@ void GroupInterface::Unknown_595530()
 			}
 			member->Unknown_593790();
 			member->Unknown_593830(member->Unknown34);
-			member->Unknown2C = new UIPowerClass(member->Unknown34.Peek(), &Layer, (CockpitInterface *)this, -1);
+			member->Unknown2C = new PowerDisplayClass(member->Unknown34.Peek(), &Layer, (CockpitInterface *)this, -1);
 			ClientObjectClass *object = Client->Find_Object(member->ID);	// NAME 3 agree qwen+sonnet
 			if (object) {
 				member->Unknown2C->Unknown_08(object);
@@ -1886,7 +1886,7 @@ void GroupInterface::Update_Formation_Display()
 
 
 // 0x5985A0
-void GroupInterface::Add_Keys(ControlKeysManager *manager)
+void GroupInterface::Install_Control_Keys(ControlKeysManager *manager)
 {
 	FAIL_IF(!manager) return;
 	if (!Unknown0F1) {

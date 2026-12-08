@@ -32,7 +32,7 @@ public:
 
 
 // @0x5DBFC0  (Parent through the plain base first; the gauges' flag and the parent's view and gadgets through their inline accessors: GenericNode() goes out of line as the client's)
-UIPowerClass::UIPowerClass(RenderObjClass *mesh, LayerClass *layer, InterfaceMemberClass *parent, int arg) :
+PowerDisplayClass::PowerDisplayClass(RenderObjClass *mesh, LayerClass *layer, InterfaceMemberClass *parent, int arg) :
 	UnknownPowerParentClass(parent),
 	EnergyGauge(NULL),
 	ShieldGauge(NULL),
@@ -62,7 +62,7 @@ UIPowerClass::UIPowerClass(RenderObjClass *mesh, LayerClass *layer, InterfaceMem
 }
 
 // @0x5DC2C0
-UIPowerClass::~UIPowerClass()
+PowerDisplayClass::~PowerDisplayClass()  // NAME 2 builder
 {
 	GadgetClass::Destroy(ShieldGauge);
 	GadgetClass::Destroy(EnergyGauge);
@@ -70,7 +70,7 @@ UIPowerClass::~UIPowerClass()
 }
 
 // @0x5DC390
-void UIPowerClass::Unknown_5DC390()
+void PowerDisplayClass::Unknown_5DC390()  // NAME 1 neutral
 {
 	if (ShieldGauge->Does_Exist()) {
 		ShieldGauge->Force_Value(0.0f);
@@ -87,20 +87,20 @@ void UIPowerClass::Unknown_5DC390()
 }
 
 // @0x5DC450
-void UIPowerClass::Unknown_Watch_0C()
+void PowerDisplayClass::Unknown_Watch_0C()  // NAME 1 neutral
 {
 	Unknown_5DC390();
 }
 
 // @0x5DC470
-void UIPowerClass::Unknown_08(ClientObjectClass *object)
+void PowerDisplayClass::Unknown_08(ClientObjectClass *object)  // NAME 1 neutral
 {
 	Unknown_5DC390();
 	ObjectWatchClass::Unknown_08(object);
 }
 
 // @0x5DC4A0
-void UIPowerClass::Unknown_10()
+void PowerDisplayClass::Unknown_10()  // NAME 1 neutral
 {
 	if (!Object) return;
 	AuxDataClass *aux = Object->AuxData;	// NAME 2 builder
@@ -153,7 +153,7 @@ void UIPowerClass::Unknown_10()
 }
 
 // @0x5DCAE0
-void UIPowerClass::Unknown_5DCAE0()
+void PowerDisplayClass::Unknown_5DCAE0()  // NAME 1 neutral
 {
 	if (EnergyGauge->Does_Exist()) Parent->Get_Unknown64().Remove_Gadget(EnergyGauge);
 	if (ShieldGauge->Does_Exist()) Parent->Get_Unknown64().Remove_Gadget(ShieldGauge);

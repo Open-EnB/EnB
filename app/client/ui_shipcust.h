@@ -101,10 +101,10 @@ public:
 	bool *Unknown_6271A0();							// 0x6271A0 (the setting's matte flag)
 	ShipCustomizationMetal *Unknown_6271D0();		// 0x6271D0 (the setting's metal)
 	void Randomize();							// 0x627200 (RANDOM)	// NAME 3 agree qwen+sonnet; was Unknown_627200
-	void Set_Current_Color(Vector3 color);				// 0x627730 (the colour; its callers copy a Vector3 onto the stack)	// NAME 5 thunk probable [color 3 agree]; was Unknown_627730
+	protected: void Set_Current_Color(Vector3 color); public:				// 0x627730 (the colour; its callers copy a Vector3 onto the stack)	// NAME 5 thunk probable [color 3 agree]; was Unknown_627730
 	void Unknown_6277A0();							// 0x6277A0 (the page's buttons from the description)
-	void Unknown_627FA0();							// 0x627FA0 (the insignia buttons; inlined in 0x625A60)
-	void Update_Decal_Textures();							// 0x6280E0 (the insignia list's textures)	// NAME 5 thunk probable; was Unknown_6280E0
+	void Init_Decal_Gadgets();							// 0x627FA0 (the insignia buttons; inlined in 0x625A60)  // NAME 5 thunk probable; was Unknown_627FA0
+	protected: void Update_Decal_Textures(); public:							// 0x6280E0 (the insignia list's textures)	// NAME 5 thunk probable; was Unknown_6280E0
 	void Unknown_628420();							// 0x628420 (the metal models turned)
 	void Unknown_628900(FlashingGadgetEvent *event, GadgetClass *sender);	// 0x628900 (FAIL_IFs '!event', '!gadget')  // NAME 3 agree qwen+sonnet [event, sender 1 neutral]: the FAIL_IF's / the callback's type
 
@@ -125,7 +125,7 @@ public:
 	std::map<int, ShipCustGadgetStruct> Gadgets;	// +0x238  // NAME 3 agree qwen+sonnet: what it holds
 	bool FontsLoaded;								// +0x248 (the page's fonts loaded)	// NAME 3 agree qwen+sonnet; was Unknown248
 	UIAvatrPullClass *Unknown24C;					// +0x24C the colour palette and its pull (pages 1 and 3)
-	RefCountPtr<TextureClass> ColorSliderTexture;	// +0x250  // NAME 2 builder: the G_ASSERT's
+	RefCountPtr<TextureClass> ColorSliderTexture;	// +0x250  // NAME 5 assert: ui_shipcust.cpp l.1600
 	FontSysEditGadget *NameGadget;					// +0x254 ('NAME_fa_ship04', id 0x36)  // NAME 3 agree qwen+sonnet: as ui_login.cpp's
 	int SelectedPart;									// +0x258 the part (0 hull .. 3 engine)	// NAME 3 agree qwen+sonnet; was Unknown258
 	int SelectedSetting;									// +0x25C the part's setting (primary, secondary)	// NAME 3 agree qwen+sonnet; was Unknown25C

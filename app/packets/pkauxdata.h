@@ -25,12 +25,12 @@ public:
 	AuxDataPacketClass(int game_id, const void *data, int size);	// 0x876D30
 	AuxDataPacketClass(PacketClass *raw);	// 0x876E90
 	virtual ~AuxDataPacketClass();	// +0x00 0x876F60 / 0x876E60
-	virtual PacketClass *Encode();	// +0x04 0x876FA0  // NAME 5: thunk order confirmed, binary.md 5.11
+	virtual PacketClass *Encode();	// +0x04 0x876FA0  // NAME 5 thunk confirmed
 	virtual bool Process_Packet(void *client);	// +0x08 0x7364C0 (cpacket.cpp)
 	virtual int Get_Data_Size();	// +0x0C 0x877080
 	virtual int Get_Debug_String(char *buffer, int len);	// +0x10 0x8770A0  // NAME 5 thunk confirmed [buffer 2, len 2]; was Print
 	virtual int Get_Channel() { return(Channel); }	// +0x18 0x876E00
-	virtual int Get_Type() { return(27); }	// +0x28 0x876E20  // NAME 2: what it returns (the opcode), as MessageLinePacketClass's
+	virtual int Packet_Type() { return(27); }	// +0x28 0x876E20  // NAME 5 thunk confirmed; was Get_Type
 	virtual const char *Get_Name() { return("Aux_Data"); }	// +0x2C 0x876E40  // NAME 2: what it returns (Print's '%s {')
 
 	int GameID;	// +0x0C  // NAME 3 agree qwen+sonnet: (2 gen) / the client's Print text 'GameID='
@@ -47,7 +47,7 @@ public:
 	AuxDataPlayerVarPacketClass(PacketClass *raw);	// 0x877230
 	virtual ~AuxDataPlayerVarPacketClass();	// NAME 2: derived from NAME 5 AuxDataPacketClass
 	virtual bool Process_Packet(void *client);	// +0x08 0x736650 (cpacket.cpp)
-	virtual int Get_Type() { return(28); }	// +0x28 0x8771C0
+	virtual int Packet_Type() { return(28); }	// +0x28 0x8771C0  // NAME 5 thunk confirmed; was Get_Type
 	virtual const char *Get_Name() { return("PlayerVar_Aux_Data"); }	// +0x2C 0x8771E0
 };
 

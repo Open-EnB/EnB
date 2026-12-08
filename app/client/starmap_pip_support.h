@@ -20,11 +20,11 @@
 #include "vector2.h"
 #include "..\shared\unknown_466920.h"	// Unknown_466920Class (constructor 0x466920)
 
-class StarmapPIPLineClass : public Unknown_466920Class  // NAME 3 agree qwen+sonnet; was StarmapPipSupportClass: (2 d24) / class-from-file (D24) for app\client\starmap_pip_support.cpp
+class StarmapIndicatorLineClass : public Unknown_466920Class  // NAME 5 thunk confirmed; was StarmapPIPLineClass
 {
 public:
-	StarmapPIPLineClass();							// 0x7C3AC0
-	virtual ~StarmapPIPLineClass();					// 0x7C3BC0 (deleting 0x7C3B90)
+	StarmapIndicatorLineClass();  // NAME 2 builder: 0x7C3AC0
+	virtual ~StarmapIndicatorLineClass();  // NAME 2 builder: 0x7C3BC0 (deleting 0x7C3B90)
 
 	void Unknown_7C3C60(const Vector2 &arg1, float arg2);	// 0x7C3C60 (+0x10C, +0x114)  // NAME 1 [arg1, arg2]: neutral
 	void Set_Range(float total_range, float arg1, float arg2, bool arg3);	// 0x7C3CA0 (FAIL_IF '!total_range')  // NAME 3 agree qwen+sonnet [total_range 2 builder, arg1 1 neutral, arg2 1 neutral, arg3 1 neutral]; was Unknown_7C3CA0: the FAIL_IF's / neutral

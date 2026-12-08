@@ -95,7 +95,7 @@
 
 
 // The bank toggle of a bar (0x70 bytes, table 0xAF7490; constructor 0x6125B0, destructor 0x612740): its group models
-class UIScutBankGadgetClass : public ButtonGadgetClass	// NAME 2: its 'bank_%d' model
+class UIScutBankGadgetClass : public UIMeshBttnClass	// NAME 2: its 'bank_%d' model
 {
 public:
 	UIScutBankGadgetClass(int bar, UIMeshClass *mesh, LayerClass *layer);	// 0x6125B0  // NAME 1 [bar, mesh, layer]: what 0x610F80 passes
@@ -127,7 +127,7 @@ ShortcutInterface::ShortcutInterface(UIViewClass *view, LayerClass *layer) :
 }
 
 
-void ShortcutInterface::Add_Keys(ControlKeysManager *manager)
+void ShortcutInterface::Install_Control_Keys(ControlKeysManager *manager)
 {
 	for (int lp = 0; lp < NUM_SHORTCUT_BARS; lp++) {
 		Bars[lp]->Unknown_611300(manager);
@@ -796,7 +796,7 @@ bool UIScutBarClass::On_Key(int key)
 	}
 	if (Get_Owner()->View == NULL) return(true);
 	if (Get_Owner()->View->Unknown_20() == NULL) return(true);
-	Unknown65B810ViewClass *view = (Unknown65B810ViewClass *)Get_Owner()->View->Unknown_20();
+	UIClientViewClass *view = (UIClientViewClass *)Get_Owner()->View->Unknown_20();  // NAME 2 builder
 	if (view->Client == NULL) return(true);
 	SpaceClientClass *sclient = (SpaceClientClass *)((ClientClass *)view->Client)->As_Space_Client();
 	if (sclient == NULL) return(true);
@@ -846,7 +846,7 @@ bool UIScutBarClass::On_Key(int key)
 
 GadgetClass *Unknown_6123F0(UIViewClass *view)
 {
-	SpaceClientClass *client = ((Unknown65B810ViewClass *)view->Unknown_20())->Client;
+	SpaceClientClass *client = ((UIClientViewClass *)view->Unknown_20())->Client;  // NAME 2 builder
 	GadgetClass *gadget = GadgetClass::Unknown_65F5F0(client->GadgetList, true, true);	// NAME 2 builder
 	if (gadget) {
 		return((GadgetClass *)gadget->As_RObjGadget());
@@ -961,7 +961,7 @@ void UIScutBarClass::Unknown_00(ObserverSubjectClass *subject, void *event)
 
 
 UIScutBankGadgetClass::UIScutBankGadgetClass(int bar, UIMeshClass *mesh, LayerClass *layer) :
-	ButtonGadgetClass(NULL, *layer, GadgetClass::LEFTPRESS | GadgetClass::LEFTRELEASE | GadgetClass::RIGHTPRESS | GadgetClass::RIGHTRELEASE, 4),
+	UIMeshBttnClass(NULL, *layer, GadgetClass::LEFTPRESS | GadgetClass::LEFTRELEASE | GadgetClass::RIGHTPRESS | GadgetClass::RIGHTRELEASE, 4),
 	Group(0)
 {
 	for (int lp = 0; lp < NUM_GROUPS; lp++) {
@@ -993,7 +993,7 @@ UIScutBankGadgetClass::~UIScutBankGadgetClass()
 void UIScutBankGadgetClass::Enable(bool visible)
 {
 	GroupRObj[Group]->Set_Hidden(!visible);
-	ButtonGadgetClass::Enable(visible);
+	UIMeshBttnClass::Enable(visible);
 }
 
 

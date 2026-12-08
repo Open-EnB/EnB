@@ -33,7 +33,7 @@ public:
 	bool Unknown_6A5440();										// the list's ChangeState > 1  // NAME 1: neutral (D10)
 	bool Unknown_6A5470(int skill);							// skill's ChangeState > 1  // NAME 1 neutral [skill 2]: neutral (D10)
 
-	int Get_Level(int skill);									// 0x6A54B0  // NAME 3 agree qwen+sonnet: the client's field name (0xB913DC)
+	int Level(int skill);									// 0x6A54B0  // NAME 5 thunk probable [skill 2] ; was Get_Level
 	DurationClass Get_Recycle_Time(int skill);				// 0x6A5520  // NAME 3 agree qwen+sonnet: the client's field name (0xB913DC)
 	DurationClass Get_Last_Activation(int skill);			// 0x6A55B0  // NAME 3 agree qwen+sonnet: the client's field name (0xB913DC)
 	SkillLevelAvailabilityStruct &Get_Availability(int skill);	// 0x6A5640  // NAME 3 agree qwen+sonnet: the client's field name (0xB913DC)

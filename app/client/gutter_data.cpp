@@ -79,7 +79,7 @@ GutterDataClass::GutterDataClass(ClientObjectClass *co) :
 
 
 // @0x7B50D0
-void GutterDataClass::Update_Name_Label(ClientObjectClass *co)
+void GutterDataClass::Update_Name(ClientObjectClass *co)  // NAME 5 thunk probable [co 1]
 {
 	FAIL_IF(!co) return;
 
@@ -183,7 +183,7 @@ bool GutterDataClass::Remove_From_Scene()
 }
 
 // @0x7B5AD0
-RefCountPtr<RenderObjClass> GutterDataClass::Get_Render_Obj()
+RefCountPtr<RenderObjClass> GutterDataClass::Get_RObj()
 {
 	ClientObjectClass *co = Peek_Client_Object();
 
@@ -416,7 +416,7 @@ void GutterDataClass::Update_Labels()
 
 	FAIL_IF(!rdata_co) return;
 	const Vector3 &color = Get_Color();
-	Update_Name_Label(rdata_co);
+	Update_Name(rdata_co);
 	Update_Guild_Label(rdata_co);
 	if ((rdata->State != 1) && (rdata->State != 2) && ((rdata_co->Type != OBJECT_TYPE_PC) || !OnScreen)) {
 		if (NameLabel && NameLabel->Peek_Scene()) {

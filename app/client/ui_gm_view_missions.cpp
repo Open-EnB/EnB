@@ -171,7 +171,7 @@ void GMViewMissionsInterfaceClass::Update_List_Slider()	// NAME 5 thunk confirme
 		Top = top;
 		Update_Slots();
 	}
-	Slider->Unknown_66FD80(false);
+	Slider->Refresh(false);
 }
 
 // 0x6B3030

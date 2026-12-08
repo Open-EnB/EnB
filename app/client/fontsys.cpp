@@ -54,7 +54,7 @@ FontSys::FontSys(StringInfo def, RenderObjClass *object, const char *text) :
 	ShowDelay = (int)(Info.Wait * 1000.0f);
 }
 
-// 0x6D5140: out of its container, then the reference dropped (~ManagedFontClass, 0x6D0A70)
+// 0x6D5140: out of its container, then the reference dropped (~FontGroup, 0x6D0A70)
 void FontSys::Unknown_6D5140()
 {
 	Remove();

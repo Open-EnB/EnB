@@ -50,7 +50,7 @@ public:
 	float InvTilingMinLength;							// +0x104  // NAME 3 agree qwen+sonnet: what it holds
 	float TextureTileFactor;							// +0x108 (the line's at the start)  // NAME 2: SegmentedLineClass's
 	unsigned OriginalSubdivisionLevels;							// +0x10C (the line's at the start)  // NAME 3 agree qwen+sonnet; was SubdivisionLevels: SegmentedLineClass's
-	SegmentedLineClass *SegLineRObj;					// +0x110  // NAME 2 builder: the client's FAIL_IF '!SegLineRObj'
+	SegmentedLineClass *SegLineRObj;					// +0x110  // NAME 5 assert: eff_line.cpp l.51
 };
 
 #endif // EFF_LINE_H

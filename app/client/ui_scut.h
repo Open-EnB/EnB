@@ -57,20 +57,20 @@ public:
 	ShortcutInterface *Owner;									// +0x04: the shortcut interface  // NAME 3 agree qwen+sonnet: what the constructor is given
 	UIMeshClass *Mesh;									// +0x08 (the bar observes it)  // NAME 2: what it holds
 	int Index;											// +0x0C  // NAME 1: neutral
-	UIScutProxyGadgetClass *ProxyButtons[NUM_SHORTCUT_BUTTONS];	// +0x10 (FAIL_IF '!ProxyButtons[lp]' l.479)  // NAME 3 agree qwen+sonnet: the FAIL_IF's
+	UIScutProxyGadgetClass *ProxyButtons[NUM_SHORTCUT_BUTTONS];	// +0x10 (FAIL_IF '!ProxyButtons[lp]' l.479)  // NAME 5 assert: ui_scut.cpp l.479
 	GadgetClass *Shortcuts[NUM_GROUPS][NUM_SHORTCUT_BUTTONS];	// +0x1C  // NAME 1: neutral
 	int Counts[NUM_GROUPS];								// +0x34: the shortcuts a group holds  // NAME 1: neutral
 	int Bar;											// +0x3C  // NAME 2 builder: the FAIL_IFs' 'bar'
 	UIScutBankGadgetClass *Bank;						// +0x40 (0x6125B0)  // NAME 2: its 'bank_%d' model
 	RenderObjClass *Unknown44;							// +0x44 (the destructor releases it)
-	UIScutProxyGadgetClass *ActiveShortcut;				// +0x48 (G_ASSERT 'ActiveShortcut->Owner == this' l.904)  // NAME 3 agree qwen+sonnet: the assert's
+	UIScutProxyGadgetClass *ActiveShortcut;				// +0x48 (G_ASSERT 'ActiveShortcut->Owner == this' l.904)  // NAME 5 assert: ui_scut.cpp l.904
 	int Group;											// +0x4C: the group shown  // NAME 3 agree qwen+sonnet: what it holds
 	int FirstId;										// +0x50: the buttons' control ids  // NAME 1: neutral
 	int SecondId;										// +0x54: the second set (FirstId + 3)  // NAME 3 agree qwen+sonnet: neutral
 };
 
 // ui_scut.cpp's interface (0xB8 bytes, constructor 0x610570, tables 0xAF73D8 / 0xAF73CC / 0xAF73C0)
-class ShortcutInterface : public MeshInterfaceClass  // NAME 5: thunk order A, binary.md 5.11
+class ShortcutInterface : public MeshInterfaceClass  // NAME 5 thunk confirmed
 {
 public:
 	ControlKeyListClass *Get_Key_List() { return(&KeyList); }	// (inline: the bars' 0x611300 / 0x611710 pass the key list through it, the owner in ecx / edx and its + 0x4C in the same register)  // NAME 2 builder: what it returns, after the member
@@ -79,7 +79,7 @@ public:
 	virtual void One_Time();							// 0x610940  // NAME 5 thunk confirmed; was Unknown_54: 6 of 8 hierarchy slots land, chance 4.6e-9 (FS 2026-12-04); hash-identical to Use_Time: the code (the base calls the set-up slot +0x10, MFDInterface's is a set-up body) chooses
 	virtual void Update_Render();							// 0x610980  // NAME 5 thunk confirmed; was Unknown_60: 19 of 25 hierarchy slots land, chance 3.7e-20 (FS 2026-12-04); hash-identical to Kill_Clear_Gadget: the code (a per-frame update) chooses
 	virtual bool Process_Input(int key);					// 0x610A40  // NAME 1 [key]: the base's  // NAME 2 d24: override of the NAME 5 virtual
-	virtual void Add_Keys(ControlKeysManager *manager);	// 0x610780  // NAME 3 agree qwen+sonnet [manager 1 neutral]; was Unknown_70: the base's
+	virtual void Install_Control_Keys(ControlKeysManager *manager);	// 0x610780  // NAME 3 agree qwen+sonnet [manager 1 neutral]; was Unknown_70: the base's
 	virtual void Remove_Control_Keys(ControlKeysManager *manager);	// 0x6107C0	// NAME 5 thunk confirmed [manager 1]; was Set_Control_Keys: override of the NAME 5 virtual
 
 	bool Unknown_610B00(GadgetClass *gadget);			// 0x610B00: the gadget onto the first free button of either bar  // NAME 1 [gadget]: 0x611BD0's

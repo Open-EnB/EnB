@@ -35,10 +35,10 @@ class ClientObjectDataClass  // NAME 3 agree qwen+sonnet: (2 d24) / by conventio
 {
 public:
 	ClientObjectDataClass(ClientObjectClass *co);			// 0x79D0F0 (the assert names 'co')	// NAME 3 agree qwen+sonnet
-	virtual ClientObjectClass *Peek_Client_Object() const { return(ClientObject); }	// +0x00 0x79D130 (the client's FAIL_IF 'object != Peek_Client_Object()', radar_data.cpp)  // NAME 5: thunk order probable, binary.md 5.11
+	virtual ClientObjectClass *Peek_Client_Object() const { return(ClientObject); }	// +0x00 0x79D130 (the client's FAIL_IF 'object != Peek_Client_Object()', radar_data.cpp)  // NAME 5 thunk probable
 	virtual ~ClientObjectDataClass();						// +0x04 0x79D150 (0x79D180): called, not inlined, by radar_icon_data.cpp's 0x7BC100
 
-	ClientClass *Peek_Client();								// 0x79D1A0: the object's client (+0x7C)	// NAME 5 thunk probable; was Get_Client
+	ClientClass *Peek_Client() const;								// 0x79D1A0: the object's client (+0x7C)	// NAME 5 thunk probable; was Get_Client
 	int Unknown_18();										// 0x79D1E0: the client's slot +0x18, else 0  // NAME 1: the client's slot
 
 	static void Remove_All(ClientObjectClass *co);			// 0x79D390: deletes the five types' data of co  // NAME 2: what it does

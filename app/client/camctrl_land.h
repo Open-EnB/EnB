@@ -27,14 +27,14 @@ public:
 
 // The camera manager's sixth controller (state 5; vtable 0xB04D4C, 0x18 bytes): the landing at the target SpaceClientClass
 // +0x13B8, with effect 0x16A on the avatar; after four seconds request 9
-class LandCameraControllerClass : public CameraControllerClass  // NAME 5: thunk order A, binary.md 5.11
+class LandCameraControllerClass : public CameraControllerClass  // NAME 5 thunk confirmed
 {
 public:
 	LandCameraControllerClass(SpaceClientClass *client);			// 0x793920
 	virtual ~LandCameraControllerClass();					// 0x793A10, deleting 0x7939E0
-	virtual void Start();							// +0x04 0x793A90  // NAME 5: thunk order confirmed, binary.md 5.11
+	virtual void Start();							// +0x04 0x793A90  // NAME 5 thunk confirmed
 	virtual void Unknown_08(Vector3 *pos, Quaternion *rot, int *mode, int *target);	// +0x08 0x793BC0
-	virtual void Stop();							// +0x0C 0x793C40  // NAME 5: thunk order confirmed, binary.md 5.11
+	virtual void Stop();							// +0x0C 0x793C40  // NAME 5 thunk confirmed
 	virtual bool Unknown_14() { return(true); }			// +0x14 0x7939C0
 	void Unknown_793CE0();								// 0x793CE0 (places the module, moves the ship along a spline)
 

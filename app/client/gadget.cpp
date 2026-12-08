@@ -258,7 +258,7 @@ void GadgetClass::Set_Tooltip(GadgetClass *gadget, const char *section, const ch
 	gadget->TooltipChanged = true;
 }
 
-void GadgetClass::Set_Unknown14(const char *text)
+void GadgetClass::Set_ToolTip(const char *text)  // NAME 5 thunk probable [text 2]
 {
 	if (Unknown14) {
 		delete Unknown14;
@@ -807,7 +807,7 @@ void GadgetClass::Sticky_Release()
 	}
 }
 
-void GadgetClass::Delete()
+void GadgetClass::Clear_Sticky()
 {
 	if (LeftStuckOn) {
 		LeftStuckOn->Sticky_Release();
@@ -916,7 +916,7 @@ void GadgetClass::Update_Flash_Transform()
 	}
 }
 
-bool GadgetClass::Is_Double_Clicked()
+bool GadgetClass::Is_Double_Clicked() const
 {
 	return(Unknown2C_00);
 }
@@ -1080,7 +1080,7 @@ void GadgetClass::Update_Flash()
 
 
 // 0x660D30
-RectangleGadgetClass::RectangleGadgetClass(int a, int b, int c, int d, int e) :
+Gadget2DClass::Gadget2DClass(int a, int b, int c, int d, int e) :  // NAME 2 builder
 	GadgetClass(e)
 {
 	X = (float)a * 0.0015625f;
@@ -1090,7 +1090,7 @@ RectangleGadgetClass::RectangleGadgetClass(int a, int b, int c, int d, int e) :
 }
 
 // 0x660DD0
-bool RectangleGadgetClass::Is_Over(float x, float y)
+bool Gadget2DClass::Is_Over(float x, float y)
 {
 
 
@@ -1098,7 +1098,7 @@ bool RectangleGadgetClass::Is_Over(float x, float y)
 }
 
 // 0x660E40
-void RectangleGadgetClass::Get_Bounding_Box(AABoxClass &box) const
+void Gadget2DClass::Get_Bounding_Box(AABoxClass &box) const
 {
 	box.Center.X = Width * 0.5f + X;
 	box.Center.Y = Height * 0.5f + Y;

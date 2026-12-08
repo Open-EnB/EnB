@@ -41,7 +41,7 @@ public:
 		VertexMaterialClass *VertexMaterial;			// +0x08 (its Get_Vertex_Material(0))  // NAME 3 agree qwen+sonnet: what it holds
 	};
 
-	RenderObjClass *Indicator;							// +0x00 (hud04a)  // NAME 3 agree qwen+sonnet: the FAIL_IF's '!Indicator'
+	RenderObjClass *Indicator;							// +0x00 (hud04a)  // NAME 5 assert: user_click_indicator.cpp l.64
 	BoneStruct Bones[4];								// +0x04 (T, R, B, L)  // NAME 3 agree qwen+sonnet: what it holds
 	float Size;											// +0x34 (the bones' offset: grows or shrinks to 0.8 of the sphere's radius)  // NAME 3 agree qwen+sonnet: what it holds
 	bool Unknown38;										// +0x38 (set while Size changes; the spin waits for it)  // NAME 1: neutral (D10)

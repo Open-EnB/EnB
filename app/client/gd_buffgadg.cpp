@@ -170,7 +170,7 @@ BuffGadgetClass::BuffGadgetClass(ClientClass *client, BuffInfoClass *buffinfo, c
 	}
 	Update_Info(info, Client->Get_Time());
 	Unknown_666570();
-	Set_Unknown14(TooltipText.c_str());
+	Set_ToolTip(TooltipText.c_str());
 }
 
 
@@ -236,7 +236,7 @@ bool BuffGadgetClass::Update_Info(const BuffDataClass &info, const DurationClass
 	Info = info;
 	Unknown_666570();
 	if (!IsHovered) {
-		Set_Unknown14(TooltipText.c_str());
+		Set_ToolTip(TooltipText.c_str());
 	}
 	if (!was_permanent && Info.RemovalTime != info.RemovalTime) {
 		Unknown_B8 = 0;
@@ -285,12 +285,12 @@ void BuffGadgetClass::Unknown_6664E0(bool on)
 		if (on) {
 			Unknown2C_06 = true;
 			if (BuffInfo != NULL) {
-				Set_Unknown14(BuffInfo->AltToolTip);
+				Set_ToolTip(BuffInfo->AltToolTip);
 			}
 		} else {
 			Unknown2C_06 = false;
 			if (BuffInfo != NULL) {
-				Set_Unknown14(TooltipText.c_str());
+				Set_ToolTip(TooltipText.c_str());
 			}
 		}
 	}

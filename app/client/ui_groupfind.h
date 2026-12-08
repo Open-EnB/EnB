@@ -66,7 +66,7 @@ public:
 	GadgetClass *Buttons[4];							// +0xA8 the buttons 'exit', 'name', 'rc', 'level' (ids 1-4)	// NAME 3 agree qwen+sonnet; was Unknown0A8
 	GadgetClass *RowButtons[8];							// +0xB8 the rows 'name%02d' (ids 6-13; slot +0x30: the pointer over one)	// NAME 3 agree qwen+sonnet; was Unknown0B8
 	UIGroupFindRowStruct RowTexts[8];					// +0xD8 the rows' texts	// NAME 3 agree qwen+sonnet; was Unknown0D8
-	std::vector<UIGroupFindPlayerInfoClass *> PlayersInfo;	// +0x138  // NAME 2 builder: the assert's
+	std::vector<UIGroupFindPlayerInfoClass *> PlayersInfo;	// +0x138  // NAME 5 assert: ui_groupfind.cpp l.347
 	std::list<UIGroupFindPlayerInfoClass *> Unknown148;	// +0x148 (FIND_MEMBER 83's players)
 };
 

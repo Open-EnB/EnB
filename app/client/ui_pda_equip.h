@@ -15,7 +15,7 @@
 
 class SpaceClientClass;
 class RenderObjClass;
-class ButtonGadgetClass;		// gd_uimesh.h's buttons
+class UIMeshBttnClass;		// gd_uimesh.h's buttons
 
 // The ship's PIP on the window: ship_equip_pip.h's (the PIP's gadget is gd_ship_equip_pip.h's)
 class ShipEquipPipClass;
@@ -56,7 +56,7 @@ public:
 	void Clear_Mounts();								// 0x5D2EB0 (Mounts deleted and emptied; no caller: inlined into 0x5D1A00 and 0x5D2C50)	// NAME 3 agree qwen+sonnet; was Unknown_5D2EB0
 	// (Get_Client: InterfaceMemberClass's inline; the FAIL_IF '!Get_Client()')
 
-	RefCountPtr<RenderObjClass> InterfaceMesh;			// +0xD0 ('tsi07a'; FAIL_IF '!InterfaceMesh')  // NAME 2 builder: the FAIL_IF's
+	RefCountPtr<RenderObjClass> InterfaceMesh;			// +0xD0 ('tsi07a'; FAIL_IF '!InterfaceMesh')  // NAME 5 assert: ui_pda_equip.cpp l.110
 	ShipEquipPipClass *ShipPip;						// +0xD4 (the ship's PIP)  // NAME 3 agree qwen+sonnet: what it shows
 	std::vector<UnknownMountSlotStruct *> Mounts;		// +0xD8 (0x5D2C50: one per 'Inventory.Mounts' element)  // NAME 3 agree qwen+sonnet: what it holds
 	RefCountPtr<RenderObjClass> SlotFrames[NUM_FRAMES];		// +0xE8 ('w%02df' 0..5, 's%02df' 6..11, 'c%02df' 12..14: shown with a mount)  // NAME 3 agree qwen+sonnet; was Frames: what they are
@@ -71,7 +71,7 @@ public:
 	int Unknown144;									// +0x144 (zeroed)  // NAME 1: neutral (D10)
 	RefCountPtr<RenderObjClass> Unknown148;				// +0x148  // NAME 1: neutral (D10)
 	ShipStatsDisplayClass *StatsDisplay;							// +0x14C (the 'STATS_PANEL')  // NAME 3 agree qwen+sonnet; was Stats: its tooltip's
-	ButtonGadgetClass *Exit;							// +0x150 ('exit', gadget 17)  // NAME 2: its sub-object's name
+	UIMeshBttnClass *Exit;							// +0x150 ('exit', gadget 17)  // NAME 2: its sub-object's name
 };
 
 #endif // UI_PDA_EQUIP_H

@@ -27,7 +27,7 @@ public:
 	RecustomizeShipStartPacketClass(PacketClass *raw);	// 0x89FB50	// NAME 3 agree qwen+sonnet
 	RecustomizeShipStartPacketClass(int unknown1A0, const ShipCustomizationDesc &desc, const ShipRecustomizationCostClass &cost, int unknown1A4, int unknown1A8, int unknown1AC, int unknown1B0);	// 0x89FD80	// NAME 1 neutral [unknown1A0 1, desc 2, cost 2, unknown1A4 1, unknown1A8 1, unknown1AC 1, unknown1B0 1]
 	// the destructor is the implicit one: +0x00 0x89FD30 / 0x89FD60
-	virtual PacketClass *Encode();	// +0x04 0x8A0040  // NAME 5: thunk order confirmed, binary.md 5.11
+	virtual PacketClass *Encode();	// +0x04 0x8A0040  // NAME 5 thunk confirmed
 	virtual bool Process_Packet(void *client);	// +0x08 0x73F4B0 (cpacket.cpp)
 	virtual int Get_Data_Size();	// +0x0C 0x8A0160
 	virtual int Get_Debug_String(char *buffer, int len);	// +0x10 0x8A01A0  // NAME 5 thunk confirmed [buffer 2, len 2]; was Print
@@ -48,7 +48,7 @@ public:
 	RecustomizeShipDonePacketClass(PacketClass *raw);	// 0x8A01D0	// NAME 3 agree qwen+sonnet
 	RecustomizeShipDonePacketClass(int unknown16C, const ShipCustomizationDesc &desc);	// 0x8A0380	// NAME 1 neutral [unknown16C 1, desc 2]
 	// the destructor is the implicit one: +0x00 0x8A0350 / 0x61F720 (the linker folded its body with another; a declared one stores the class's own vtable first, the client's doesn't)
-	virtual PacketClass *Encode();	// +0x04 0x8A05F0  // NAME 5: thunk order confirmed, binary.md 5.11
+	virtual PacketClass *Encode();	// +0x04 0x8A05F0  // NAME 5 thunk confirmed
 	virtual bool Process_Packet(void *client);	// +0x08 0x869630 (clientstub.cpp l.455)
 	virtual int Get_Data_Size();	// +0x0C 0x8A06C0
 	virtual int Get_Debug_String(char *buffer, int len);	// +0x10 0x8A06E0  // NAME 5 thunk confirmed [buffer 2, len 2]; was Print
@@ -64,7 +64,7 @@ public:
 	RecustomizeAvatarStartPacketClass(PacketClass *raw);	// 0x8A0710	// NAME 3 agree qwen+sonnet
 	RecustomizeAvatarStartPacketClass(int unknown48, const RecustomizationCostClass &cost);	// 0x8A0820
 	virtual ~RecustomizeAvatarStartPacketClass();	// +0x00 0x8A07D0 / 0x8A0800
-	virtual PacketClass *Encode();	// +0x04 0x8A08C0  // NAME 5: thunk order confirmed, binary.md 5.11
+	virtual PacketClass *Encode();	// +0x04 0x8A08C0  // NAME 5 thunk confirmed
 	virtual bool Process_Packet(void *client);	// +0x08 0x73F570 (cpacket.cpp)
 	virtual int Get_Data_Size();	// +0x0C 0x8A0990
 	virtual int Get_Debug_String(char *buffer, int len);	// +0x10 0x8A09B0  // NAME 5 thunk confirmed [buffer 2, len 2]; was Print
@@ -80,7 +80,7 @@ public:
 	RecustomizeAvatarDonePacketClass(PacketClass *raw);	// 0x8A09E0	// NAME 3 agree qwen+sonnet
 	RecustomizeAvatarDonePacketClass(int unknown118, const AvatarDescriptionClass &desc);	// 0x8A0AE0
 	// the destructor is the implicit one: +0x00 0x8A0AB0 / 0x54EDD0 (the linker folded its body with another) (a declared one stores the class's own vtable first; the client's doesn't)
-	virtual PacketClass *Encode();	// +0x04 0x8A0E00  // NAME 5: thunk order confirmed, binary.md 5.11
+	virtual PacketClass *Encode();	// +0x04 0x8A0E00  // NAME 5 thunk confirmed
 	virtual bool Process_Packet(void *client);	// +0x08 0x869660 (clientstub.cpp l.458)
 	virtual int Get_Data_Size();	// +0x0C 0x8A0ED0
 	virtual int Get_Debug_String(char *buffer, int len);	// +0x10 0x8A0EF0  // NAME 5 thunk confirmed [buffer 2, len 2]; was Print
@@ -96,7 +96,7 @@ public:
 	RecustomizeAvatarUpdatePacketClass(PacketClass *raw);	// 0x8A0F20	// NAME 3 agree qwen+sonnet
 	RecustomizeAvatarUpdatePacketClass(int unknown118, const AvatarDescriptionClass &desc);	// 0x8A1090
 	// the destructor is the implicit one: +0x00 0x8A0FF0 / 0x8A1020 (a declared one stores the class's own vtable first; the client's doesn't)
-	virtual PacketClass *Encode();	// +0x04 0x8A13B0  // NAME 5: thunk order confirmed, binary.md 5.11
+	virtual PacketClass *Encode();	// +0x04 0x8A13B0  // NAME 5 thunk confirmed
 	virtual bool Process_Packet(void *client);	// +0x08 0x73F5F0 (cpacket.cpp)
 	virtual int Get_Data_Size();	// +0x0C 0x8A1480
 	virtual int Get_Debug_String(char *buffer, int len);	// +0x10 0x8A14A0  // NAME 5 thunk confirmed [buffer 2, len 2]; was Print

@@ -28,13 +28,13 @@ HullPreviewAuxDataClass::HullPreviewAuxDataClass(int unknown) :	// NAME 2 d24 [u
 	ExchangeCost("ExchangeCost"),
 	Status("Status")
 {
-	Add(&Name);
-	Add(&Owner);
-	Add(&Inventory);
-	Add(&HullIndex);
-	Add(&BaseAsset);
-	Add(&ExchangeCost);
-	Add(&Status);
+	Add_Child(&Name);
+	Add_Child(&Owner);
+	Add_Child(&Inventory);
+	Add_Child(&HullIndex);
+	Add_Child(&BaseAsset);
+	Add_Child(&ExchangeCost);
+	Add_Child(&Status);
 	Initialize();
 }
 

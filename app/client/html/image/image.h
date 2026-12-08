@@ -8,11 +8,11 @@ class HTMLViewer;
 
 // An image of an html page: its surface and the name the page links it by. vtable 0xB043D4 (6 slots); the
 // gif image (gifload.h) is the only kind the view makes.
-class HtmlImageClass  // NAME 3 agree qwen+sonnet: element of the view's +0x20 list (image.cpp's class)
+class ImageLoader  // NAME 5 thunk confirmed; was HtmlImageClass
 {
 public:
-	HtmlImageClass(char *name, int bits);  // 0x76E4F0  // NAME 3 agree qwen+sonnet: the name copied to +0xC, bits per pixel kept
-	virtual ~HtmlImageClass(void);  // 0x76E5B0
+	ImageLoader(char *name, int bits);  // 0x76E4F0  // NAME 3 agree qwen+sonnet [name 2, bits 2] : the name copied to +0xC, bits per pixel kept
+	virtual ~ImageLoader(void);  // NAME 2 builder: 0x76E5B0
 
 	virtual int Set_Data(char *data, int length);  // slot +4, 0x76E5E0  // NAME 2: the parser hands it the data of the link named like the image; here G_ASSERT(0) (line 23)
 	virtual Surface *Get_Surface(void) {return(Surf);}  // slot +8 (the copy kept is 0x76D410)  // NAME 3 agree qwen+sonnet: Draw_Block tiles it (Get_Width / Get_Height)

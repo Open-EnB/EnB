@@ -36,7 +36,7 @@ public:
 	bool Show_Dialog_Box(const char *dialog_name, const char *text);	// 0x5CBDE0 (FAIL_IF '!dialog_name', '!DialogBoxUI': the view's dialog box)  // NAME 2 builder [dialog_name]: the FAIL_IF's; NAME 1 [text]: 0x588A70's
 	void Set_Key_Text(GadgetClass *bttn, const std::string &text);	// 0x5CC030 (FAIL_IF '!bttn', '!font': the button's text)  // NAME 2 builder [bttn]: the FAIL_IF's; NAME 1 [text]: neutral
 
-	std::vector<KeyMappingStruct *> CurrentKeys;		// +0xA0 (ControlKeysManager::Find_Mappings)  // NAME 2 builder: the FAIL_IF 'keys_it == CurrentKeys.end()'
+	std::vector<KeyMappingStruct *> CurrentKeys;		// +0xA0 (ControlKeysManager::Find_Mappings)  // NAME 5 assert: ui_option_control_keys.cpp l.293
 	int Context;										// +0xB0 (the set shown: Find_Mappings' argument)  // NAME 3 agree qwen+sonnet: ControlKeyDefStruct's 'context'
 	GadgetSlider *Slider;								// +0xB4 (id 13)  // NAME 2: what it is
 	int TopRow;											// +0xB8 (the slider's position at the last Refresh)  // NAME 2: what it holds

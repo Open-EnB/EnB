@@ -37,7 +37,7 @@ public:
 	NoteListPacketClass();	// 0x87EA60
 	NoteListPacketClass(PacketClass *raw);	// 0x87EB30
 	virtual ~NoteListPacketClass();	// +0x00 0x87EB00 / 0x87ECB0
-	virtual PacketClass *Encode();	// +0x04 0x87ED50  // NAME 5: thunk order probable, binary.md 5.11
+	virtual PacketClass *Encode();	// +0x04 0x87ED50  // NAME 5 thunk probable
 	virtual bool Process_Packet(void *client);	// +0x08 0x73AE40 (cpacket.cpp)
 	virtual int Get_Data_Size();	// +0x0C 0x87EE40 (0x4C a note: 3 bytes more than Build adds, D95(a))
 	virtual int Get_Debug_String(char *buffer, int len);	// +0x10 0x87EE60 ('NoteList:')  // NAME 5 thunk confirmed [buffer 2, len 2]; was Print
@@ -53,7 +53,7 @@ public:
 	NoteContentPacketClass(long note_id, const char *unknown10, const char *unknown54);	// 0x87EF50	// NAME 3 agree qwen+sonnet [note_id]; was unknown0c
 	NoteContentPacketClass(PacketClass *raw);	// 0x87F020
 	virtual ~NoteContentPacketClass();	// +0x00 0x87EFF0 / 0x87F0E0
-	virtual PacketClass *Encode();	// +0x04 0x87F110  // NAME 5: thunk order confirmed, binary.md 5.11
+	virtual PacketClass *Encode();	// +0x04 0x87F110  // NAME 5 thunk confirmed
 	virtual bool Process_Packet(void *client);	// +0x08 0x73AF80 (cpacket.cpp)
 	virtual int Get_Data_Size();	// +0x0C 0x87F1E0
 	virtual int Get_Debug_String(char *buffer, int len);	// +0x10 0x87F200 ('NoteContent:')  // NAME 5 thunk confirmed [buffer 2, len 2]; was Print

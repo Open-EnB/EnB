@@ -99,7 +99,7 @@ char *KVListClass::Get_Value_String(const char *key, char *buf, int size)
 		return 0;
 	}
 	KVPairClass *pair = Find(key);
-	if (pair != 0) return pair->Get_Value_String(buf, size);
+	if (pair != 0) return pair->Get_Value(buf, size);
 	return 0;
 }
 

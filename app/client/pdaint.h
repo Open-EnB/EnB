@@ -16,13 +16,13 @@
 
 class SpaceClientClass;
 class RenderObjClass;		// ww3d2's
-class ButtonGadgetClass;	// gd_uimesh.h's
+class UIMeshBttnClass;	// gd_uimesh.h's
 class ControlKeysManager;	// control_keys_manager.h's
 class CharacterInfoInterface;			// ui_cinfo.h's character window (0x5734D0)
 class StarmapInterface;		// ui_starmap.h's star map window (0x7C63D0)
 class PingInterface;			// ui_ping.h's ping window (0x5D7630)
 
-class ExperienceBarsClass;	// ui_experience.h's experience bars (0x58C450)
+class ExperienceDisplayClass;	// ui_experience.h's experience bars (0x58C450)
 
 
 
@@ -43,7 +43,7 @@ class ExperienceBarsClass;	// ui_experience.h's experience bars (0x58C450)
 // pdaint.cpp's PDA (SpaceClientClass +0x1284; Init news it, 0xC0 bytes; tables 0xAFD148 / 0xAFD13C / 0xAFD130): the 'TSI14A'
 // mesh with four buttons, and its windows 0 cargo, 1 equipment, 2 character, 3 vault, 4 star map (0x6956C0), the ping
 // window and the experience display
-class PDAInterface : public InterfaceMemberClass  // NAME 5: thunk order A, binary.md 5.11
+class PDAInterface : public InterfaceMemberClass  // NAME 5 thunk confirmed
 {
 public:
 	enum { NUM_BUTTONS = 4 };							// NAME 3 agree qwen+sonnet: the set-up's loop over 0xB90A38
@@ -54,7 +54,7 @@ public:
 	virtual void Deactivate();							// +0x5C 0x694AF0 (the base's when Active)	// NAME 5 thunk confirmed; was Unknown_5C: override of the slot the rows name (0x40182F, 0x403D5A, 0x40508D)
 	virtual void Update_Render();							// +0x60 0x693CA0 (every frame: the experience, the window asked for)  // NAME 5 thunk confirmed; was Unknown_60: 19 of 25 hierarchy slots land, chance 3.7e-20 (FS 2026-12-04); hash-identical to Kill_Clear_Gadget: the code (a per-frame update) chooses
 	virtual bool Process_Input(int key);					// +0x68 0x693E70 (buttons 1..4, keys 6..13)  // NAME 5 thunk [key 3 agree]: InterfaceMemberClass's / thunk order probable, binary.md 5.11
-	virtual void Add_Keys(ControlKeysManager *manager);	// +0x70 0x694BE0 (FAIL_IF '!manager')  // NAME 3 agree qwen+sonnet [manager 2 builder]; was Unknown_70: the FAIL_IF's
+	virtual void Install_Control_Keys(ControlKeysManager *manager);	// +0x70 0x694BE0 (FAIL_IF '!manager')  // NAME 5 thunk probable [manager 2 builder]; was Add_Keys
 	virtual void Remove_Control_Keys(ControlKeysManager *manager);	// +0x74 0x695110 (FAIL_IF '!manager')	// NAME 5 thunk confirmed [manager 2]; was Set_Control_Keys: override of the slot the rows name (0x405862, 0x40816B, 0x40B0F5); thunk order probable, binary.md 5.11
 	virtual void Change_View(UIViewClass *view, bool arg);	// +0x7C 0x694B10 (the windows onto the view)  // NAME 5 thunk confirmed [view 1, arg 1]; was Unknown_7C: 8 of 9 hierarchy slots land, chance 3.6e-15 (FS 2026-12-04)
 	RefCountPtr<InventoryInterface> Unknown_695630();	// 0x695630 (the cargo window when Active; the base type: ui_trade.cpp destroys it with RefCountPtr<InventoryInterface>'s 0x653C00, not the cargo type's 0x6960D0)  // provisional (F1)  // NAME 1 neutral
@@ -72,16 +72,16 @@ public:
 	RefCountPtr<CharacterInfoInterface> Get_Character();	// 0x6384D0 (inline in ui_starbase.cpp, out of line after StarbaseInterface::Update_Render)  // NAME 3 agree qwen+sonnet: its member's
 	// (Get_Client: InterfaceMemberClass's inline; the FAIL_IFs '!Get_Client()')
 
-	ButtonGadgetClass *Buttons[NUM_BUTTONS];			// +0x84 ('MAP_BUT', 'CHARACTER_BUT', 'SHIP_BUT', 'OPTIONS_BUT': gadgets 1..4)  // NAME 3 agree qwen+sonnet: neutral
+	UIMeshBttnClass *Buttons[NUM_BUTTONS];			// +0x84 ('MAP_BUT', 'CHARACTER_BUT', 'SHIP_BUT', 'OPTIONS_BUT': gadgets 1..4)  // NAME 3 agree qwen+sonnet: neutral
 	RefCountPtr<RenderObjClass> InterfaceMesh;			// +0x94 ('TSI14A')  // NAME 3 agree qwen+sonnet: as ui_starmap.h's
 	RefCountPtr<PDAEquipInterface> Equipment;			// +0x98 (window 1)  // NAME 3 agree qwen+sonnet: its key's
 	RefCountPtr<PDACargoInterface> Cargo;				// +0x9C (window 0)  // NAME 3 agree qwen+sonnet: its key's
 	RefCountPtr<VaultInterface> Vault;				// +0xA0 (window 3)  // NAME 3 agree qwen+sonnet: its key's
 	RefCountPtr<CharacterInfoInterface> Character;				// +0xA4 (window 2)  // NAME 3 agree qwen+sonnet: its key's
 	RefCountPtr<StarmapInterface> Starmap;				// +0xA8 (window 4; the main view's 0x512A00 calls its 0x7C8DB0)  // NAME 3 agree qwen+sonnet: its class's
-	RefCountPtr<InterfaceMemberClass> OpenedCargoInterface;	// +0xAC (the equipment or vault window opened with the cargo window)  // NAME 2 builder: the assert's
+	RefCountPtr<InterfaceMemberClass> OpenedCargoInterface;	// +0xAC (the equipment or vault window opened with the cargo window)  // NAME 5 assert: pdaint.cpp l.189
 	RefCountPtr<InterfaceMemberClass> PendingWindow;				// +0xB0 (the window asked for: Active on the next frame without a bridge request)	// NAME 3 agree qwen+sonnet; was UnknownB0
-	ExperienceBarsClass *Experience;						// +0xB4 (0x58C450)  // NAME 3 agree qwen+sonnet: its file's
+	ExperienceDisplayClass *Experience;						// +0xB4 (0x58C450)  // NAME 3 agree qwen+sonnet: its file's
 	RefCountPtr<PingInterface> Ping;						// +0xB8 (the key 'Toggle Ping')  // NAME 2: its key's
 	bool UnknownBC;										// +0xBC (the keys taken; the constructor: true)
 };

@@ -18,7 +18,7 @@
 #include "dynamic_window_render_object.h"
 #include <vector>
 
-class VerticalDynamicWindow : public DynamicWindowElement, public DynamicWindowContainerClass  // NAME 5: thunk order A, binary.md 5.11; NAME 2 [VerticalDynamicWindow]: class from file (D24), dynamic_window_vertical.cpp
+class VerticalDynamicWindow : public DynamicWindowElement, public DynamicWindowContainerClass  // NAME 5 thunk confirmed [VerticalDynamicWindow 2]: class from file (D24), dynamic_window_vertical.cpp
 {
 public:
 	VerticalDynamicWindow(unsigned int flags);											// 0x51EAE0  // NAME 3 agree qwen+sonnet [flags]: +0x50
@@ -32,28 +32,28 @@ public:
 	virtual void Clear_Flags(unsigned int flags);	// NAME 3 agree qwen+sonnet [flags]
 	virtual void Set_Alignment(unsigned int flags);	// NAME 3 agree qwen+sonnet [flags]
 	virtual void Invalidate();
-	virtual bool Is_Dirty();
-	virtual Vector2 Get_Min_Size() const;  // NAME 5: thunk order confirmed, binary.md 5.11
+	virtual bool Is_Modified();  // NAME 5 thunk probable; was Is_Dirty
+	virtual Vector2 Get_Min_Size() const;  // NAME 5 thunk confirmed
 	virtual bool Has_Flags(unsigned int flags);	// NAME 3 agree qwen+sonnet [flags]
 	virtual void Layout(const Vector2 &position, const Vector2 &size);						// (FAIL_IF 'excess_size.X < 0')
-	virtual Vector2 Get_Size();
-	virtual void Get_Bounds(AABoxClass &box);
+	virtual Vector2 Get_Current_Size();  // NAME 5 thunk probable; was Get_Size
+	virtual void Get_Bounding_Box(AABoxClass &box);  // NAME 5 thunk probable [box 2] ; was Get_Bounds
 	virtual void Set_Parent(DynamicWindowContainerClass *parent);
 	virtual void Clear_Parent();
 	virtual DynamicWindowContainerClass *Get_Container();
-	virtual void Add_To_Scene(SceneClass *scene);
-	virtual void Remove_From_Scene();
-	virtual SceneClass *Peek_Scene() const;  // NAME 5: thunk order confirmed, binary.md 5.11
-	virtual void Set_Level(int level);
-	virtual int Get_Level();
+	virtual void Add_Scene(SceneClass *scene);  // NAME 5 thunk probable [scene 2] ; was Add_To_Scene
+	virtual void Remove_Scene();  // NAME 5 thunk probable; was Remove_From_Scene
+	virtual SceneClass *Peek_Scene() const;  // NAME 5 thunk confirmed
+	virtual void Set_Sort_Level(int level);  // NAME 5 thunk probable [level 2] ; was Set_Level
+	virtual int Get_Sort_Level();  // NAME 5 thunk probable; was Get_Level
 	virtual void Set_Position(const Vector2 &position);
 
-	virtual void Child_Changed(DynamicWindowElement &child);							// +0x08 +0x00
-	virtual void Remove_All_Children(bool recursive);										// +0x08 +0x04
-	virtual bool Remove_Child(const RefCountPtr<DynamicWindowElement> &child);		// +0x08 +0x08
+	virtual void On_Child_Modified(DynamicWindowElement &child);							// +0x08 +0x00  // NAME 5 thunk probable [child 2] ; was Child_Changed
+	virtual void Remove_All(bool recursive);										// +0x08 +0x04  // NAME 5 thunk probable [recursive 2] ; was Remove_All_Children
+	virtual bool Remove(const RefCountPtr<DynamicWindowElement> &child);		// +0x08 +0x08  // NAME 5 thunk probable [child 2] ; was Remove_Child
 
 protected:
-	void Update_Content_Size();																// 0x51F850  // NAME 1 [Update_Content_Size]
+	void Calc_Content_Size();																// 0x51F850  // NAME 5 thunk probable; was Update_Content_Size
 
 	std::vector< RefCountPtr<DynamicWindowElement> > Elements;						// +0x0C  // NAME 1 [Elements]
 	Vector2 MinSize;																		// +0x1C  // NAME 3 agree qwen+sonnet: Set_Min_Size's

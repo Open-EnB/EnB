@@ -193,7 +193,7 @@ AttributeDirectory::~AttributeDirectory()
 
 
 
-// NOT EXACT 0x4D4810: register-only (one fxch before the inlined Calculate's fadd); the info local makes the client's order (Get_Info before the mod's copy), AttributeInfo::Attach_Mod's dead read its insert call. DEAD in retail: nothing that runs in client.exe calls or references it (callcount run 2026-12-05); retail's /incremental link kept it, our client's link drops it.
+// NOT EXACT 0x4D4810: register-only (one fxch before the inlined Compute_Value's fadd); the info local makes the client's order (Get_Info before the mod's copy), AttributeInfo::Attach_Mod's dead read its insert call. DEAD in retail: nothing that runs in client.exe calls or references it (callcount run 2026-12-05); retail's /incremental link kept it, our client's link drops it.
 bool AttributeDirectory::Attach_Mod(const char *name, AttribModClass *mod)
 {
 	WWPROFILE("AttribDir::Attach_Mod");
@@ -656,7 +656,7 @@ float AttributeInfo::Get_Base()
 
 
 
-float AttributeInfo::Calculate()
+float AttributeInfo::Compute_Value()
 {
 	float value = std::_cpp_max(Sums.BaseMin, 0.0f);
 	value = std::_cpp_min(Sums.BaseMax, value);
@@ -678,7 +678,7 @@ int AttributeInfo::Recalculate()
 inline int AttributeInfo::Update_Value()
 {
 	float old_value = Value;
-	float value = Calculate();
+	float value = Compute_Value();  // NAME 1 neutral
 	if (old_value != value) {
 		Value = value;
 		Notify();

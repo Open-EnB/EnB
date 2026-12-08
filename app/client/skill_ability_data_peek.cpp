@@ -73,37 +73,37 @@ bool SkillAbilityDataPeekClass::Has_Ability(int ability)
 }
 
 // 0x813BE0
-EffectGeneratorUsageBF SkillAbilityDataPeekClass::Get_Usage(int ability)
+EffectGeneratorUsageBF SkillAbilityDataPeekClass::Usage(int ability)  // NAME 5 thunk probable [ability 2]
 {
 	return(Get_Value(ability, 1, (EffectGeneratorUsageBF *)0));
 }
 
 // 0x813C50
-TargetGeneratorSummaryBF SkillAbilityDataPeekClass::Get_Targets(int ability)
+TargetGeneratorSummaryBF SkillAbilityDataPeekClass::Targets(int ability)  // NAME 5 thunk probable [ability 2]
 {
 	return(Get_Value(ability, 2, (TargetGeneratorSummaryBF *)0));
 }
 
 // 0x813CC0
-int SkillAbilityDataPeekClass::Get_Range(int ability)
+int SkillAbilityDataPeekClass::Range(int ability)  // NAME 5 thunk probable [ability 2]
 {
 	return(Get_Value(ability, 3, (int *)0));
 }
 
 // 0x813D30
-int SkillAbilityDataPeekClass::Get_Radius(int ability)
+int SkillAbilityDataPeekClass::Radius(int ability)  // NAME 5 thunk probable [ability 2]
 {
 	return(Get_Value(ability, 4, (int *)0));
 }
 
 // 0x813DA0
-GameActionValidityBitFlag SkillAbilityDataPeekClass::Get_Validity(int ability)
+GameActionValidityBitFlag SkillAbilityDataPeekClass::Validity(int ability)  // NAME 5 thunk probable [ability 2]
 {
 	return(Get_Value(ability, 5, (GameActionValidityBitFlag *)0));
 }
 
 // 0x813E10
-bool SkillAbilityDataPeekClass::Get_Can_Be_Used_While_Incapacitated(int ability)
+bool SkillAbilityDataPeekClass::Can_Be_Used_While_Incapacitated(int ability)  // NAME 5 thunk probable [ability 2]
 {
 	return(Get_Value(ability, 6, (bool *)0));
 }

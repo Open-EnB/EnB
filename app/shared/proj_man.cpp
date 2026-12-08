@@ -196,7 +196,7 @@ ProjectionManagerClass::ProjectionManagerClass(void) :
 
 ProjectionManagerClass::~ProjectionManagerClass(void)
 {
-	Remove_All_Texture_Projectors();
+	Remove_All();
 	delete StaticProjectorCullingSystem;
 	delete DynamicProjectorCullingSystem;
 	Release_Projector_Resources();
@@ -368,7 +368,7 @@ void ProjectionManagerClass::Remove_Texture_Projector(TexProjectClass * projecto
 	}
 }
 
-void ProjectionManagerClass::Remove_All_Texture_Projectors(void)
+void ProjectionManagerClass::Remove_All(void)
 {
 	RefMultiListIterator<TexProjectClass> dit(&DynamicProjectorList);
 	for (dit.First(); !dit.Is_Done(); dit.Next()) {
@@ -556,7 +556,7 @@ void ProjectionManagerClass::Apply_Projectors
 
 
 
-StaticShadowTexMgrClass * ProjectionManagerClass::Get_Static_Shadow_Tex_Mgr(void)
+StaticShadowTexMgrClass * ProjectionManagerClass::Get_Static_Shadow_Texture_Manager(void)
 {
 	if (StaticShadowTexMgr == NULL) {
 		StaticShadowTexMgr = new StaticShadowTexMgrClass;
@@ -588,7 +588,7 @@ void ProjectionManagerClass::Generate_Static_Shadow_Projectors(RefMultiListClass
 	/*
 	** Release all of the textures we were using for static shadows
 	*/
-	StaticShadowTexMgrClass * texmgr = Get_Static_Shadow_Tex_Mgr();
+	StaticShadowTexMgrClass * texmgr = Get_Static_Shadow_Texture_Manager();  // NAME 2 builder
 	G_ASSERT(texmgr != NULL);
 	texmgr->Reset();
 	REF_PTR_RELEASE(texmgr);
@@ -624,7 +624,7 @@ void ProjectionManagerClass::Generate_Static_Shadow_Projectors(RefMultiListClass
 
 
 
-// NOT EXACT: 0x493620, 1 register row in the inlined Get_Static_Shadow_Tex_Mgr (mov eax,esi / test eax,eax). DEAD in retail: nothing that runs in client.exe calls or references it (callcount run 2026-12-05); retail's /incremental link kept it, our client's link drops it.
+// NOT EXACT: 0x493620, 1 register row in the inlined Get_Static_Shadow_Texture_Manager (mov eax,esi / test eax,eax). DEAD in retail: nothing that runs in client.exe calls or references it (callcount run 2026-12-05); retail's /incremental link kept it, our client's link drops it.
 void ProjectionManagerClass::Generate_Static_Shadow(ProjectionSourceClass * caster,const Vector3 & light_dir)
 {
 	ProjectionDefClass * def = caster->ProjectionDef;
@@ -650,7 +650,7 @@ void ProjectionManagerClass::Generate_Static_Shadow(ProjectionSourceClass * cast
 	shadow_projector->Enable_Attenuation(true);
 	shadow_projector->Enable_Depth_Gradient(true);
 
-	StaticShadowTexMgrClass * texmgr = Get_Static_Shadow_Tex_Mgr();
+	StaticShadowTexMgrClass * texmgr = Get_Static_Shadow_Texture_Manager();  // NAME 2 builder
 	G_ASSERT(texmgr != NULL);
 	TextureClass * existing_texture = texmgr->Peek_Shadow_Texture(type_id,obj_orientation);
 	if (existing_texture != NULL) {
@@ -775,7 +775,7 @@ void ProjectionSourceClass::Create_Projection(void)
 	}
 }
 
-void ProjectionSourceClass::Update_Projection(void)
+void ProjectionSourceClass::Load_Projection_Def(void)
 {
 	Vector3 light_dir;
 	Manager->Get_Shadow_Light_Direction(&light_dir);

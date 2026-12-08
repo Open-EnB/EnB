@@ -21,11 +21,11 @@
 #include "..\common\manufacturing_defs.h"	// Value_To_String(UnknownB013ECEnum) 0x845910, the mode's name
 
 // opcode 121 (0x0079, MANUFACTURE_ITEM_CATAGORY): vtable 0xB0B104, constructor 0x89B3C0, 0x14 bytes
-class ManufactureItemCatagoryPacketClass : public VirtualPacketClass  // NAME 2: Net-7's opcode name MANUFACTURE_ITEM_CATAGORY (the Net-7 opcode table; no structure check)
+class ManufactureSetModePacketClass : public VirtualPacketClass  // NAME 5 thunk confirmed; was ManufactureItemCatagoryPacketClass
 {
 public:
-	ManufactureItemCatagoryPacketClass(int player, int mode);	// 0x89B340
-	ManufactureItemCatagoryPacketClass(PacketClass *raw);	// 0x89B3C0
+	ManufactureSetModePacketClass(int player, int mode);  // NAME 2 builder [player 2, mode 2]: 0x89B340
+	ManufactureSetModePacketClass(PacketClass *raw);  // NAME 2 builder [raw 1]: 0x89B3C0
 	virtual PacketClass *Encode();	// +0x04 0x89B460  // NAME 2 d24: override of the NAME 5 virtual Encode
 	virtual bool Process_Packet(void *client);	// +0x08 0x868670 (clientstub.cpp l.203)
 	virtual int Get_Data_Size();	// +0x0C 0x89B530
@@ -36,12 +36,12 @@ public:
 };
 
 // opcode 122 (0x007A, MANUFACTURE_ITEM_CATAGORY): vtable 0xB0B134, constructor 0x89B620, 0x14 bytes
-class ManufactureSetItemCategoryPacketClass : public VirtualPacketClass  // NAME 5: thunk order A, binary.md 5.11
+class ManufactureSetItemCategoryPacketClass : public VirtualPacketClass  // NAME 5 thunk confirmed
 {
 public:
 	ManufactureSetItemCategoryPacketClass(int player, int category);	// 0x89B5A0
 	ManufactureSetItemCategoryPacketClass(PacketClass *raw);	// 0x89B620
-	virtual PacketClass *Encode();	// +0x04 0x89B6C0  // NAME 5: thunk order confirmed, binary.md 5.11
+	virtual PacketClass *Encode();	// +0x04 0x89B6C0  // NAME 5 thunk confirmed
 	virtual bool Process_Packet(void *client);	// +0x08 0x8686A0 (clientstub.cpp l.206)
 	virtual int Get_Data_Size();	// +0x0C 0x89B790
 	virtual int Get_Debug_String(char *buffer, int len);	// +0x10 0x89B7B0  // NAME 5 thunk confirmed [buffer 2, len 2]; was Print
@@ -51,12 +51,12 @@ public:
 };
 
 // opcode 123 (0x007B, MANUFACTURE_ITEM_ID): vtable 0xB0B164, constructor 0x89B860, 0x14 bytes
-class ManufactureSetItemIDPacketClass : public VirtualPacketClass  // NAME 5: thunk order A, binary.md 5.11
+class ManufactureSetItemIDPacketClass : public VirtualPacketClass  // NAME 5 thunk confirmed
 {
 public:
 	ManufactureSetItemIDPacketClass(int player, int item_id);	// 0x89B7E0
 	ManufactureSetItemIDPacketClass(PacketClass *raw);	// 0x89B860
-	virtual PacketClass *Encode();	// +0x04 0x89B900  // NAME 5: thunk order confirmed, binary.md 5.11
+	virtual PacketClass *Encode();	// +0x04 0x89B900  // NAME 5 thunk confirmed
 	virtual bool Process_Packet(void *client);	// +0x08 0x8686D0 (clientstub.cpp l.209)
 	virtual int Get_Data_Size();	// +0x0C 0x89B9D0
 	virtual int Get_Debug_String(char *buffer, int len);	// +0x10 0x89B9F0  // NAME 5 thunk confirmed [buffer 2, len 2]; was Print
@@ -66,12 +66,12 @@ public:
 };
 
 // opcode 124 (0x007C, REFINERY_ITEM_ID): vtable 0xB0B194, constructor 0x89BAA0, 0x14 bytes
-class RefinerySetItemIDPacketClass : public VirtualPacketClass  // NAME 5: thunk order A, binary.md 5.11
+class RefinerySetItemIDPacketClass : public VirtualPacketClass  // NAME 5 thunk confirmed
 {
 public:
 	RefinerySetItemIDPacketClass(int player, int item_id);	// 0x89BA20
 	RefinerySetItemIDPacketClass(PacketClass *raw);	// 0x89BAA0
-	virtual PacketClass *Encode();	// +0x04 0x89BB40  // NAME 5: thunk order confirmed, binary.md 5.11
+	virtual PacketClass *Encode();	// +0x04 0x89BB40  // NAME 5 thunk confirmed
 	virtual bool Process_Packet(void *client);	// +0x08 0x868700 (clientstub.cpp l.212)
 	virtual int Get_Data_Size();	// +0x0C 0x89BC10
 	virtual int Get_Debug_String(char *buffer, int len);	// +0x10 0x89BC30  // NAME 5 thunk confirmed [buffer 2, len 2]; was Print
@@ -102,7 +102,7 @@ class ManufactureActionPacketClass : public VirtualPacketClass  // NAME 2: Net-7
 public:
 	ManufactureActionPacketClass(int player, int action_id);	// 0x89BEF0
 	ManufactureActionPacketClass(PacketClass *raw);	// 0x89BF70
-	virtual PacketClass *Encode();	// +0x04 0x89C010  // NAME 5: thunk order confirmed, binary.md 5.11
+	virtual PacketClass *Encode();	// +0x04 0x89C010  // NAME 5 thunk confirmed
 	virtual bool Process_Packet(void *client);	// +0x08 0x868760 (clientstub.cpp l.218)
 	virtual int Get_Data_Size();	// +0x0C 0x89C0E0
 	virtual int Get_Debug_String(char *buffer, int len);	// +0x10 0x89C100  // NAME 5 thunk confirmed [buffer 2, len 2]; was Print
@@ -117,7 +117,7 @@ class ManufactureSetPacketClass : public VirtualPacketClass  // NAME 5 thunk con
 public:
 	ManufactureSetPacketClass(int manufacture_id);	// 0x89C130
 	ManufactureSetPacketClass(PacketClass *raw);	// 0x89C1C0
-	virtual PacketClass *Encode();	// +0x04 0x89C250  // NAME 5: thunk order confirmed, binary.md 5.11
+	virtual PacketClass *Encode();	// +0x04 0x89C250  // NAME 5 thunk confirmed
 	virtual bool Process_Packet(void *client);	// +0x08 0x739330 (cpacket.cpp)
 	virtual int Get_Data_Size();	// +0x0C 0x89C310
 	virtual int Get_Debug_String(char *buffer, int len);	// +0x10 0x89C330  // NAME 5 thunk confirmed [buffer 2, len 2]; was Print
@@ -126,12 +126,12 @@ public:
 };
 
 // opcode 128 (0x0080, MANUFACTURE_TECH_LEVEL_FILTER): vtable 0xB0B254, constructor 0x89C3E0, 0x18 bytes
-class ManufactureSetTechLevelFilterPacketClass : public VirtualPacketClass  // NAME 5: thunk order A, binary.md 5.11
+class ManufactureSetTechLevelFilterPacketClass : public VirtualPacketClass  // NAME 5 thunk confirmed
 {
 public:
 	ManufactureSetTechLevelFilterPacketClass(int player, bool mode, unsigned int bit_field);	// 0x89C360
 	ManufactureSetTechLevelFilterPacketClass(PacketClass *raw);	// 0x89C3E0
-	virtual PacketClass *Encode();	// +0x04 0x89C4A0  // NAME 5: thunk order confirmed, binary.md 5.11
+	virtual PacketClass *Encode();	// +0x04 0x89C4A0  // NAME 5 thunk confirmed
 	virtual bool Process_Packet(void *client);	// +0x08 0x868790 (clientstub.cpp)
 	virtual int Get_Data_Size();	// +0x0C 0x89C580
 	virtual int Get_Debug_String(char *buffer, int len);	// +0x10 0x89C5A0 (its format has three conversions for two values, as the client's)  // NAME 5 thunk confirmed [buffer 2, len 2]; was Print

@@ -318,7 +318,7 @@ LoginInterface::LoginInterface(UIViewClass *view, LayerClass *layer) :
 	SettingsStoreClass *settings = Unknown_7CA2D0(); settings->Settings.clear();	// NAME 3 agree qwen+sonnet; was store: neutral (D10)
 	CharacterView = View->Unknown_28();
 	Task = Get_Character_View()->Unknown14->As_Login_Task();
-	Get_Task()->Close_Global_Connection();
+	Get_Task()->Disconnect_Global();
 	Get_Task()->Unknown_64();
 	InterfaceSortScopeClass scope(this);
 	Get_Character_View()->Unknown_67A250();
@@ -335,16 +335,16 @@ LoginInterface::LoginInterface(UIViewClass *view, LayerClass *layer) :
 	for (int n = 0; n < 5; n++) {
 		RefCountPtr<RenderObjClass> robj = Create_Get(model->Get_Sub_Object_By_Name(Unknown_B810DC[n]));	// NAME 3 agree qwen+sonnet
 		Unknown_496AE0(robj.Peek(), 0);
-		Buttons[n] = new ButtonGadgetClass(robj.Peek(), *layer, GadgetClass::LEFTPRESS | GadgetClass::LEFTRELEASE | GadgetClass::RIGHTPRESS | GadgetClass::RIGHTRELEASE, 3);
+		Buttons[n] = new UIMeshBttnClass(robj.Peek(), *layer, GadgetClass::LEFTPRESS | GadgetClass::LEFTRELEASE | GadgetClass::RIGHTPRESS | GadgetClass::RIGHTRELEASE, 3);
 		Unknown64.Unknown_6870E0(Buttons[n], n + 1, View, 1, 1);
 	}
 	NameGadget = new FontSysEditGadget(this, 0x14, "Name_fe01a", model.Peek(), TEXT_GADGET_FLAGS, 0);
-	NameGadget->Set_Text(Get_Task()->Username, 0);
+	NameGadget->Set_String(Get_Task()->Username, 0);
 	NameGadget->Unknown_28(Layer);
 	Unknown64.Unknown_6870E0(NameGadget, 7, View, 1, 1);
 	PasswordGadget = new FontSysEditGadget(this, 0x14, "Password_fe01a", model.Peek(), TEXT_GADGET_FLAGS, 0);
 	PasswordGadget->Unknown5C = true;
-	PasswordGadget->Set_Text("", 0);
+	PasswordGadget->Set_String("", 0);
 	PasswordGadget->Unknown_28(Layer);
 	Unknown64.Unknown_6870E0(PasswordGadget, 8, View, 1, 1);
 	KeyList.Add(KernelEventClass(0x1B), (void *)5);
@@ -447,14 +447,14 @@ bool LoginInterface::Process_Input(int key)
 				Focus = 0;
 				PasswordGadget->Activate(false);
 				NameGadget->Activate(true);
-				NameGadget->Set_Text(NULL, 0);
+				NameGadget->Set_String(NULL, 0);
 				Unknown0AC = false;
 				break;
 			case 2:
 				Focus = 1;
 				NameGadget->Activate(false);
 				PasswordGadget->Activate(true);
-				PasswordGadget->Set_Text(NULL, 0);
+				PasswordGadget->Set_String(NULL, 0);
 				Unknown0AC = true;
 				break;
 			case 3:
@@ -558,7 +558,7 @@ void LoginInterface::Unknown_5ADA50()
 			}
 			Focus = 1;
 			PasswordGadget->Activate(true);
-			PasswordGadget->Set_Text(NULL, 0);
+			PasswordGadget->Set_String(NULL, 0);
 			Unknown0AC = true;
 		}
 	}
@@ -725,11 +725,11 @@ void LoginInterface::Unknown_5AE390()
 	if (Focus == 0) {
 		PasswordGadget->Activate(false);
 		NameGadget->Activate(true);
-		NameGadget->Set_Text(NULL, 0);
+		NameGadget->Set_String(NULL, 0);
 	} else if (Focus == 1) {
 		NameGadget->Activate(false);
 		PasswordGadget->Activate(true);
-		PasswordGadget->Set_Text(NULL, 0);
+		PasswordGadget->Set_String(NULL, 0);
 		Unknown0AC = true;
 	}
 }
@@ -744,9 +744,9 @@ void LoginInterface::Unknown_5AE450()
 	NameGadget->Activate(false);
 	PasswordGadget->Activate(false);
 	Disable_Buttons();
-	char *name = NameGadget->Get_Text();
-	char *password = PasswordGadget->Get_Text();
-	Task->Set_Username(name);
+	char *name = NameGadget->Get_String();  // NAME 2 builder
+	char *password = PasswordGadget->Get_String();  // NAME 2 builder
+	Task->Set_Login_Name(name);
 	Task->Set_Password(password);
 	delete name;
 	delete password;
@@ -791,7 +791,7 @@ void LoginInterface::Unknown_5AE590()
 	for (int i = 0; i < 4; i++) {
 		RefCountPtr<RenderObjClass> robj = Create_Get(AccountMenu->Get_Sub_Object_By_Name(AccountButtonNames[i]));	// NAME 3 agree qwen+sonnet
 		Unknown_496AE0(robj.Peek(), 0);
-		AccountButtons[i] = new ButtonGadgetClass(robj.Peek(), *Layer, GadgetClass::LEFTPRESS | GadgetClass::LEFTRELEASE | GadgetClass::RIGHTPRESS | GadgetClass::RIGHTRELEASE, 3);
+		AccountButtons[i] = new UIMeshBttnClass(robj.Peek(), *Layer, GadgetClass::LEFTPRESS | GadgetClass::LEFTRELEASE | GadgetClass::RIGHTPRESS | GadgetClass::RIGHTRELEASE, 3);
 		Unknown64.Unknown_6870E0(AccountButtons[i], i + 1, View, 1, 0);
 	}
 	Unknown_5AE8E0(true);

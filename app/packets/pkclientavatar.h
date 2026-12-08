@@ -24,7 +24,7 @@ class ClientAvatarPacketClass : public VirtualPacketClass	// NAME 3 agree qwen+s
 public:
 	ClientAvatarPacketClass(int avatar_id);	// 0x877370  // NAME 3 agree qwen+sonnet: the stores (no caller left)
 	ClientAvatarPacketClass(PacketClass *raw);	// 0x877470
-	virtual PacketClass *Encode();	// +0x04 0x877500  // NAME 5: thunk order confirmed, binary.md 5.11
+	virtual PacketClass *Encode();	// +0x04 0x877500  // NAME 5 thunk confirmed
 	virtual bool Process_Packet(void *client);	// +0x08 0x733590 (cpacket.cpp)
 	virtual int Get_Data_Size();	// +0x0C 0x8775C0
 	virtual int Get_Debug_String(char *buffer, int len);	// +0x10 0x8775E0  // NAME 5 thunk confirmed [buffer 2, len 2]; was Print

@@ -270,7 +270,7 @@ class TablesControl(unittest.TestCase):
 
 @unittest.skipUnless(FIX and os.path.exists(os.path.join(FIX, 'tables', 'ui_analyze.obj')), 'fixtures missing')
 class TablesReordered(unittest.TestCase):
-    """B14's masked-exact form ch_d1 of UIAnalyzeClass::Unknown_545190 (trybatch v545190a, run 2026-11-26): 6 of its
+    """B14's masked-exact form ch_d1 of AnalyzeDismantleInterface::Unknown_545190 (trybatch v545190a, run 2026-11-26): 6 of its
     12 jump-table entries reach other offsets than the client's, its message bodies laid out in another order with
     their strings permuted to match, so each value still reaches the client's message: `copy`, codegen
     (fixture tables/ui_analyze.obj, from .work/wt/B14/.work/trybatch/v545190a-081318/ch_d1)."""

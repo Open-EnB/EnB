@@ -219,16 +219,16 @@ void MFDInterface::One_Time()
 		G_ASSERT(robj);
 		GadgetClass *gadget;
 		if (i == 1) {
-			gadget = Gadgets[1] = new ButtonGadgetClass(robj, Layer, GadgetClass::LEFTPRESS | GadgetClass::LEFTRELEASE | GadgetClass::RIGHTPRESS | GadgetClass::RIGHTRELEASE | GadgetClass::WHEEL, 0);
+			gadget = Gadgets[1] = new UIMeshBttnClass(robj, Layer, GadgetClass::LEFTPRESS | GadgetClass::LEFTRELEASE | GadgetClass::RIGHTPRESS | GadgetClass::RIGHTRELEASE | GadgetClass::WHEEL, 0);
 			gadget->Set_Sort_Order(1);
 		} else {
-			gadget = Gadgets[i] = new ButtonGadgetClass(robj, Layer, GadgetClass::LEFTPRESS | GadgetClass::LEFTRELEASE | GadgetClass::RIGHTPRESS | GadgetClass::RIGHTRELEASE, 0);
+			gadget = Gadgets[i] = new UIMeshBttnClass(robj, Layer, GadgetClass::LEFTPRESS | GadgetClass::LEFTRELEASE | GadgetClass::RIGHTPRESS | GadgetClass::RIGHTRELEASE, 0);
 		}
 		GadgetClass::Set_Tooltip(gadget, "UI_MFD", UIMFDButtonNames[i]);
 		robj->Release_Ref();
 		Unknown64.Unknown_6870E0(gadget, i, View, 1, 0);
 	}
-	UnknownC8 = new UIPowerClass(RObj, &Layer, (CockpitInterface *)this, -1);
+	UnknownC8 = new PowerDisplayClass(RObj, &Layer, (CockpitInterface *)this, -1);
 	Initialize();
 	MFDInterface::Unknown_88((ClientObjectClass *)-1);
 }

@@ -22,7 +22,7 @@ class UIViewClass;
 class LayerClass;
 class FontSys;
 class TextureClass;
-class ButtonGadgetClass;
+class UIMeshBttnClass;
 class UISliderGadget;
 
 // One item of the tree (16 bytes; the vector instances compare items by address)
@@ -43,8 +43,8 @@ struct UITreeMLineStruct  // NAME 1: neutral (D10)
 	bool operator == (const UITreeMLineStruct &that) const { return(&that == this); }
 	bool operator != (const UITreeMLineStruct &that) const { return(&that != this); }
 
-	ButtonGadgetClass *Desc;							// +0x00 ('DESC%02d')  // NAME 3 agree qwen+sonnet: the bone's
-	ButtonGadgetClass *PlusMinus;						// +0x04 ('PM%02d')  // NAME 3 agree qwen+sonnet: the bone's
+	UIMeshBttnClass *Desc;							// +0x00 ('DESC%02d')  // NAME 3 agree qwen+sonnet: the bone's
+	UIMeshBttnClass *PlusMinus;						// +0x04 ('PM%02d')  // NAME 3 agree qwen+sonnet: the bone's
 	FontSys *String;									// +0x08  // NAME 5: the assert's 'line->String'
 };
 

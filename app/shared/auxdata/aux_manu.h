@@ -31,9 +31,9 @@ public:
 		ID("ID", MFG_SUBCATEGORY_NONE),
 		Visible("Visible")
 	{
-		Add(&Name);
-		Add(&ID);
-		Add(&Visible);
+		Add_Child(&Name);
+		Add_Child(&ID);
+		Add_Child(&Visible);
 	}
 
 	DeltaString Name;	// +0x9C  // NAME 5 string: the aux tree's field name
@@ -52,9 +52,9 @@ public:
 		ID("ID", -1),
 		Subcategories("Subcategories", 5)
 	{
-		Add(&Name);
-		Add(&Subcategories);
-		Add(&ID);
+		Add_Child(&Name);
+		Add_Child(&Subcategories);
+		Add_Child(&ID);
 	}
 
 	DeltaString Name;	// +0x9C  // NAME 5 string: the aux tree's field name
@@ -74,7 +74,7 @@ public:
 };
 
 // vtable 0xB015B4 (e.g. ManufacturingLab.KnownFormula.N)
-// NAME 5: thunk order A, binary.md 5.11; before the rename NAME 4: Net-7 AuxKnownFormula confirmed by structure (C# fields = ours (same names, same order); Net-7 Construct 3 children = ours); C# Formula
+  // NAME 5 thunk confirmed: before the rename NAME 4: Net-7 AuxKnownFormula confirmed by structure (C# fields = ours (same names, same order); Net-7 Construct 3 children = ours); C# Formula
 class KnownFormulaData : public DeltaContainer
 {
 public:
@@ -124,8 +124,8 @@ DeltaPrimaryCategoryClass::DeltaPrimaryCategoryClass(const char *name) :
 	Name("Name", ""),
 	Categories("Categories", 5)
 {
-	Add(&Name);
-	Add(&Categories);
+	Add_Child(&Name);
+	Add_Child(&Categories);
 }
 
 // ManufacturingLab.KnownFormula.N (0x6FB760)
@@ -136,9 +136,9 @@ KnownFormulaData::KnownFormulaData(const char *name) :
 	ItemID("ItemID", -1),
 	TechLevel("TechLevel")
 {
-	Add(&ItemName);
-	Add(&ItemID);
-	Add(&TechLevel);
+	Add_Child(&ItemName);
+	Add_Child(&ItemID);
+	Add_Child(&TechLevel);
 }
 
 // ManufacturingLab (0x6FA6F0)
@@ -166,27 +166,27 @@ inline ManufacturingLabAuxData::ManufacturingLabAuxData(int unknown) :  // NAME 
 	AdditionalIterations("AdditionalIterations"),
 	TechLevelFilterBitfield("TechLevelFilterBitfield", 511)
 {
-	Add(&Name);
-	Add(&Mode);
-	Add(&Validity);
-	Add(&FailureMessage);
-	Add(&Difficulty);
-	Add(&ManufactureTarget);
-	Add(&ManufactureComponents);
-	Add(&ManufactureOverride);
-	Add(&NegotiatedCost);
-	Add(&BaseCost);
-	Add(&PrimaryCategories);
-	Add(&KnownFormula);
-	Add(&PreviousAttempts);
-	Add(&CurrentItemCategory);
-	Add(&SuccessProbability);
-	Add(&CriticalSuccessProbability);
-	Add(&ExpectedQuality);
-	Add(&MinimumQuality);
-	Add(&MaximumQuality);
-	Add(&AdditionalIterations);
-	Add(&TechLevelFilterBitfield);
+	Add_Child(&Name);
+	Add_Child(&Mode);
+	Add_Child(&Validity);
+	Add_Child(&FailureMessage);
+	Add_Child(&Difficulty);
+	Add_Child(&ManufactureTarget);
+	Add_Child(&ManufactureComponents);
+	Add_Child(&ManufactureOverride);
+	Add_Child(&NegotiatedCost);
+	Add_Child(&BaseCost);
+	Add_Child(&PrimaryCategories);
+	Add_Child(&KnownFormula);
+	Add_Child(&PreviousAttempts);
+	Add_Child(&CurrentItemCategory);
+	Add_Child(&SuccessProbability);
+	Add_Child(&CriticalSuccessProbability);
+	Add_Child(&ExpectedQuality);
+	Add_Child(&MinimumQuality);
+	Add_Child(&MaximumQuality);
+	Add_Child(&AdditionalIterations);
+	Add_Child(&TechLevelFilterBitfield);
 	DeltaContainer::Initialize();
 }
 

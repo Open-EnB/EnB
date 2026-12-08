@@ -44,7 +44,7 @@ struct PacketHeaderClass	// NAME 1: describes what it is
 // A message built from a packet (VirtualPacketClass::Encode) or handed to the factory: 0x22C bytes (the
 // factory 0x8696C0 makes one on its stack). The payload is a LinearBuffer over the bytes after
 // the header; +0x20..+0x29 are the UDP connection's send parameters (Send_Packet 0x82D980).
-class PacketClass  // NAME 5: thunk order A, binary.md 5.11
+class PacketClass  // NAME 5 thunk confirmed
 {
 public:
 	// Over a received message (the factory 0x8696C0: inline there): the payload not copied.
@@ -77,7 +77,7 @@ public:
 	void Add_Data(const short &value);			// 0x86E960  // NAME 5 thunk confirmed [value 2]; was Add
 	void Add_Data(const bool &value);				// 0x86E9A0  // NAME 5 thunk confirmed [value 2]; was Add: in the window, one bucket off the near part
 	void Add_Data(const float &value);			// 0x86E9E0 (its bits, as a long)  // NAME 5 thunk confirmed [value 2]; was Add
-	void Add_String(const char *string);		// 0x86EA20 (LinearBuffer::Write_String)  // NAME 2: what it does
+	void Add_String(const char *string);		// 0x86EA20 (LinearBuffer::Write_Str)  // NAME 2 [string 1] : what it does
 	void Add_Data(const char *str);				// 0x86EA40: a 4-byte length (with the 0), then the bytes  // NAME 5 thunk confirmed [str 2]; was Add
 	void Add_Data(const std::string &s);			// 0x86EAC0: a 2-byte length, then the bytes  // NAME 5 thunk confirmed [s 2]; was Add
 	void Get_Data(std::string *s);				// 0x86EB50  // NAME 5 thunk confirmed [s 2]; was Get: all eight testable overload slots land (std::string *, char ** and the raw one independent of the scalars' tails: 1e-6 expected over the names tried)
@@ -107,7 +107,7 @@ public:
 
 	}
 	virtual ~VirtualPacketClass();							// +0x00 0x52B350  // NAME 5 thunk confirmed
-	virtual PacketClass *Encode();					// +0x04 0x52B210: the message to send  // NAME 5: thunk order confirmed, binary.md 5.11
+	virtual PacketClass *Encode();					// +0x04 0x52B210: the message to send  // NAME 5 thunk confirmed
 	virtual bool Process_Packet(void *client);			// +0x08 0x52B240 (SpaceClientClass *)
 	virtual int Get_Data_Size();						// +0x0C 0x52B270  // NAME 2: what it returns
 	virtual int Get_Debug_String(char *buffer, int len);			// +0x10 0x52B2A0: the packet as text (snprintf)  // NAME 5 thunk confirmed [buffer 2, len 2]; was Print: 248 of the 271 slots (the 270 overrides and the base) land as Get_Debug_String(char *, int), one name among 3.6M x 8 signatures; Print with any of 2.2M two-argument signatures: 0 (run 2026-12-04 PK)

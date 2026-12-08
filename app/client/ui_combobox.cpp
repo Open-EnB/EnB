@@ -34,7 +34,7 @@ ComboboxInterface *TheOpenComboBox;	// NAME 3 agree qwen+sonnet; was Unknown_BE5
 
 
 // 0x578120
-UIComboBoxTextClass::UIComboBoxTextClass(UIMeshClass *mesh, const char *bone, LayerClass *layer, int width) :
+ComboboxTextGadget::ComboboxTextGadget(UIMeshClass *mesh, const char *bone, LayerClass *layer, int width) :  // NAME 2 builder
 	UIMeshGadgetClass((RenderObjClass *)NULL, *layer, GadgetClass::LEFTPRESS | GadgetClass::LEFTRELEASE),
 	IsHovered(false),
 	Selected(false),
@@ -48,7 +48,7 @@ UIComboBoxTextClass::UIComboBoxTextClass(UIMeshClass *mesh, const char *bone, La
 }
 
 // 0x578210
-UIComboBoxTextClass::UIComboBoxTextClass(UIMeshClass *mesh, const char *bone, int width) :
+ComboboxTextGadget::ComboboxTextGadget(UIMeshClass *mesh, const char *bone, int width) :  // NAME 2 builder
 	UIMeshGadgetClass((RenderObjClass *)NULL, GadgetClass::LEFTPRESS | GadgetClass::LEFTRELEASE),
 	IsHovered(false),
 	Selected(false),
@@ -61,7 +61,7 @@ UIComboBoxTextClass::UIComboBoxTextClass(UIMeshClass *mesh, const char *bone, in
 }
 
 // 0x5782B0
-UIComboBoxTextClass::~UIComboBoxTextClass()
+ComboboxTextGadget::~ComboboxTextGadget()  // NAME 2 builder
 {
 	Mesh->Peek_Object()->Remove_Sub_Objects_From_Bone(Bone);
 	Text->Release_Ref();
@@ -71,7 +71,7 @@ UIComboBoxTextClass::~UIComboBoxTextClass()
 
 // NOT EXACT: shape (3 rows: the client adds pos.Y onto the height left on the FPU stack, ours loads pos.Y and pops the height after)
 // 0x578350
-void UIComboBoxTextClass::Init()
+void ComboboxTextGadget::Init()
 {
 	Text = new FontSys("Combobox_Default", NULL, NULL);
 	RObj = Text;
@@ -85,7 +85,7 @@ void UIComboBoxTextClass::Init()
 }
 
 // 0x578490: the pointer (0..1 across the screen) in the 640 x 480 layout the text sits in
-bool UIComboBoxTextClass::Is_Over(float x, float y)
+bool ComboboxTextGadget::Is_Over(float x, float y)  // NAME 2 d24 [x 1, y 1]
 {
 	if (RObj && !RObj->Is_Hidden() && RObj->Peek_Scene() && Is_Enabled()) {
 		Vector3 pos = Text->Get_Position();
@@ -108,13 +108,13 @@ bool UIComboBoxTextClass::Is_Over(float x, float y)
 }
 
 // 0x578670
-void UIComboBoxTextClass::Set_Text(const char *text)
+void ComboboxTextGadget::Set_Text(const char *text)
 {
 	Text->Change_Text(text, 0);
 }
 
 // 0x5786A0
-void UIComboBoxTextClass::Set_Hover_Only(bool on)
+void ComboboxTextGadget::Set_Hover_Only(bool on)
 {
 	HoverOnly = on;
 }
@@ -245,11 +245,11 @@ void ComboboxInterface::Init(SpaceClientClass *client)
 		_snprintf(bone, 10, "TBONE%02d", i + 1);
 		Matrix3D bone_tm = Mesh->Get_Bone_Transform(bone);
 		int left = (int)bone_tm.Get_X_Translation();
-		UIComboBoxTextClass *row = NULL;
+		ComboboxTextGadget *row = NULL;  // NAME 2 builder
 		if (client) {
-			row = new UIComboBoxTextClass(Mesh, bone, right - left);
+			row = new ComboboxTextGadget(Mesh, bone, right - left);
 		} else {
-			row = new UIComboBoxTextClass(Mesh, bone, Layer, right - left);
+			row = new ComboboxTextGadget(Mesh, bone, Layer, right - left);
 		}
 		row->Set_Sort_Order(-3);
 		row->Enable(false);
@@ -258,9 +258,9 @@ void ComboboxInterface::Init(SpaceClientClass *client)
 		Rows.push_back(row);
 	}
 	if (client) {
-		ArrowButton = new ButtonGadgetClass(Mesh, "ARROWBOX00", GadgetClass::LEFTPRESS | GadgetClass::LEFTRELEASE, 3);
+		ArrowButton = new UIMeshBttnClass(Mesh, "ARROWBOX00", GadgetClass::LEFTPRESS | GadgetClass::LEFTRELEASE, 3);
 	} else {
-		ArrowButton = new ButtonGadgetClass(Mesh, "ARROWBOX00", *Layer, GadgetClass::LEFTPRESS | GadgetClass::LEFTRELEASE, 3);
+		ArrowButton = new UIMeshBttnClass(Mesh, "ARROWBOX00", *Layer, GadgetClass::LEFTPRESS | GadgetClass::LEFTRELEASE, 3);
 	}
 	ArrowButton->Set_Sort_Order(-2);
 	Unknown_496AE0(ArrowButton->RObj, false);
@@ -270,9 +270,9 @@ void ComboboxInterface::Init(SpaceClientClass *client)
 	tm = Mesh->Get_Bone_Transform("TEXTFIELD02");
 	right = (int)tm.Get_X_Translation();
 	if (client) {
-		TextField = new UIComboBoxTextClass(Mesh, "TEXTFIELD00", right - left);
+		TextField = new ComboboxTextGadget(Mesh, "TEXTFIELD00", right - left);
 	} else {
-		TextField = new UIComboBoxTextClass(Mesh, "TEXTFIELD00", Layer, right - left);
+		TextField = new ComboboxTextGadget(Mesh, "TEXTFIELD00", Layer, right - left);
 	}
 	TextField->Set_Sort_Order(-1);
 	TextField->RObj->Set_Sort_Level(5);
@@ -376,7 +376,7 @@ void ComboboxInterface::Update_Drop_Down()
 			Anim->Set_Frame(1, RowsShown);
 			Mesh->Peek_Object()->Update_Sub_Object_Transforms();
 			if ((int)Items.size() > NumRows && Slider->Is_Enabled()) {
-				Slider->Unknown_66FD80(false);
+				Slider->Refresh(false);
 			}
 			if (State == 0) {
 				Owner->Process_Input(ToggleKey);
@@ -392,7 +392,7 @@ void ComboboxInterface::Update_Drop_Down()
 					Slider->Attach(Create_Peek(Mesh->Peek_Object()), false, 0);
 					Slider->Set_Range((float)(Items.size() - NumRows + 1), 1.0f, true);
 					Slider->Enable(true);
-					Slider->Unknown_66FD80(false);
+					Slider->Refresh(false);
 					Slider->Set_Value((float)TopItem, 0);
 				}
 				if ((int)Items.size() > NumRows && Slider->Is_Enabled()) {
@@ -427,7 +427,7 @@ void ComboboxInterface::Update_Drop_Down()
 			Anim->Set_Frame(1, RowsShown);
 			Mesh->Peek_Object()->Update_Sub_Object_Transforms();
 			if ((int)Items.size() > NumRows && Slider->Is_Enabled()) {
-				Slider->Unknown_66FD80(false);
+				Slider->Refresh(false);
 			}
 			break;
 	}
@@ -632,7 +632,7 @@ bool ComboboxInterface::Is_Pointer_Over()
 **	box's public selection (ui_chat_panel.cpp, 0x5F3770 and others call them). The rows are the gadget
 **	subclass 0x578210 builds (table 0xAF097C). 0x57A330's top-row clamps: always.h's min, then an upper
 **	clamp in WWMath::Clamp_Int's form on unsigned (std::_cpp_min and a ternary both lose the client's ja).
-**	The rest of the object (L10, 2026-11-11), 0x578120-0x57BAC0: the text gadget UIComboBoxTextClass (table 0xAF097C:
+**	The rest of the object (L10, 2026-11-11), 0x578120-0x57BAC0: the text gadget ComboboxTextGadget (table 0xAF097C:
 **	the constructors 0x578120 / 0x578210, which Init 0x5790C0 expands in its news; slot +0x30 0x578490) before the
 **	box's constructors 0x5786C0 / 0x5789E0, destructor 0x578D50, Init, the slots +0x58..+0x7C and the public members;
 **	then the templates (Create_Get<HAnimClass> 0x57B6B0, the rows' vector 0x57B710-0x57BA40, Unknown_Clamp<unsigned>

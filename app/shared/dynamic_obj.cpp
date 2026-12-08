@@ -130,13 +130,13 @@ bool DynamicObjectClass::Unknown_44B010()
 }
 
 // 0x44B030
-void DynamicObjectClass::Unknown_44B030(bool value)
+void DynamicObjectClass::Set_Avoidance(bool value)  // NAME 2 builder
 {
 	ProximityObject->Set_Avoidance(value);
 }
 
 // 0x44B050
-void DynamicObjectClass::Unknown_44B050(bool value)
+void DynamicObjectClass::Set_Collision(bool value)  // NAME 5 thunk probable [value 1]
 {
 	ProximityObject->Unknown_456840(value);
 }

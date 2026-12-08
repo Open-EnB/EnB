@@ -101,10 +101,10 @@ public:
 	bool Detach_Update(AttributeInfo *dst);									// 0x4D6D10  // NAME 2: as AttributeDirectory's
 	void Apply_Mod(AttribModClass *mod);										// 0x4D6DF0
 	float Get_Base();																	// 0x4D6F70  // NAME 2: as AttributeDirectory's
-	float Calculate();																// 0x4D6FC0  // NAME 2: what it does
+	float Compute_Value();																// 0x4D6FC0  // NAME 5 thunk probable; was Calculate
 	int Recalculate();																// 0x4D7060  // NAME 2: as AttributeDirectory's
 	void Notify();																		// 0x4D71D0  // NAME 2: what it does
-	int Update_Value();																// inline: Calculate, Notify when it changed  // NAME 2: what it does
+	int Update_Value();																// inline: Compute_Value, Notify when it changed  // NAME 2: what it does
 
 	std::string Name;																	// +0x00  // NAME 2: what it holds
 	AttribModValuesStruct Sums;													// +0x10  // NAME 3 agree qwen+sonnet; was Values: what it holds
@@ -213,7 +213,7 @@ public:
 };
 
 // The directory (0x18 bytes)
-class AttributeDirectory  // NAME 5: thunk order A, binary.md 5.11
+class AttributeDirectory  // NAME 5 thunk confirmed
 {
 public:
 	typedef std::hash_map<std::string, AttributeInfo *> AttributeMap;
@@ -237,7 +237,7 @@ public:
 	AttribModIterator Get_All_Mods();												// 0x4D77D0  // NAME 2: what it returns
 	AttribModIterator Get_Mods(const char *name);								// 0x4D7A20  // NAME 2: what it returns
 
-	private: AttributeInfo *Get_Info(const char *name); public:								// 0x4D5C50: made when missing  // NAME 5: thunk order confirmed, binary.md 5.11
+	private: AttributeInfo *Get_Info(const char *name); public:								// 0x4D5C50: made when missing  // NAME 5 thunk confirmed [name 2]
 	private: AttributeInfo *Find_Info(const char *name); public:								// 0x4D5F10  // NAME 5 thunk probable [name 2]: what it does
 	AttributeInfo *Find_Info(const char *name) const;						// 0x4D6070  // NAME 3 agree qwen+sonnet: what it does
 	std::string Make_Key(const char *name) const;							// 0x4D61D0: upper case  // NAME 2: what it does

@@ -38,7 +38,7 @@ public:
 	JobListPacketClass();	// 0x895F00	// NAME 3 agree qwen+sonnet
 	JobListPacketClass(PacketClass *raw);	// 0x895F80
 	virtual ~JobListPacketClass();	// +0x00 0x8962F0 / 0x895F50
-	virtual PacketClass *Encode();	// +0x04 0x896430  // NAME 5: thunk order confirmed, binary.md 5.11
+	virtual PacketClass *Encode();	// +0x04 0x896430  // NAME 5 thunk confirmed
 	virtual bool Process_Packet(void *client);	// +0x08 0x73A210 (cpacket.cpp)
 	virtual int Get_Data_Size();	// +0x0C 0x896600
 	virtual int Get_Debug_String(char *buffer, int len);	// +0x10 0x896680  // NAME 5 thunk confirmed [buffer 2, len 2]; was Print
@@ -56,7 +56,7 @@ public:
 	JobDescriptionPacketClass(unsigned int job_id, bool still_avail, const char *title, const char *description);	// 0x8968D0	// NAME 3 agree qwen+sonnet
 	JobDescriptionPacketClass(PacketClass *raw);	// 0x8969C0
 	virtual ~JobDescriptionPacketClass();	// +0x00 0x896990 / 0x896A90
-	virtual PacketClass *Encode();	// +0x04 0x896AE0  // NAME 5: thunk order confirmed, binary.md 5.11
+	virtual PacketClass *Encode();	// +0x04 0x896AE0  // NAME 5 thunk confirmed
 	virtual bool Process_Packet(void *client);	// +0x08 0x73A330 (cpacket.cpp)
 	virtual int Get_Data_Size();	// +0x0C 0x896BC0
 	virtual int Get_Debug_String(char *buffer, int len);	// +0x10 0x896C30  // NAME 5 thunk confirmed [buffer 2, len 2]; was Print
@@ -64,7 +64,7 @@ public:
 	unsigned int JobID;	// +0x0C (4 bytes as they are)  // NAME 2 gen: the client's Print text 'JobID:'
 	bool StillAvail;	// +0x10 (1 byte as it is)  // NAME 2 gen: the client's Print text 'StillAvail:'
 	char *Title;	// +0x14 (nstrdup'd; sent as a string)  // NAME 3 agree qwen+sonnet: the client's FAIL_IF and Print text 'Title:'
-	char *Description;	// +0x18 (nstrdup'd; sent as a string)  // NAME 3 agree qwen+sonnet: the client's FAIL_IF and Print text 'Description:'
+	char *Description;	// +0x18 (nstrdup'd; sent as a string)  // NAME 5 assert: pkjoblist.cpp l.177
 };
 
 // opcode 149 (0x0095, JOB_DELETE): vtable 0xB0AF54, constructor 0x896D10, 0x10 bytes
@@ -73,7 +73,7 @@ class JobDeletePacketClass : public VirtualPacketClass  // NAME 5 thunk confirme
 public:
 	JobDeletePacketClass(unsigned int job_id);	// 0x896C80  // NAME 5 thunk probable [job_id 2] (sigpass 2026-12-05): int arg H>I: unsigned like JobDescriptionPacketClass, whose Print uses %u as this one does
 	JobDeletePacketClass(PacketClass *raw);	// 0x896D10
-	virtual PacketClass *Encode();	// +0x04 0x896DA0  // NAME 5: thunk order confirmed, binary.md 5.11
+	virtual PacketClass *Encode();	// +0x04 0x896DA0  // NAME 5 thunk confirmed
 	virtual bool Process_Packet(void *client);	// +0x08 0x73A420 (cpacket.cpp)
 	virtual int Get_Data_Size();	// +0x0C 0x896E60
 	virtual int Get_Debug_String(char *buffer, int len);	// +0x10 0x896E80  // NAME 5 thunk confirmed [buffer 2, len 2]; was Print
@@ -87,7 +87,7 @@ class JobAcceptReplyPacketClass : public VirtualPacketClass  // NAME 5 thunk con
 public:
 	JobAcceptReplyPacketClass(int job_id, int accept_status, int seconds_remaining);	// 0x896EC0
 	JobAcceptReplyPacketClass(PacketClass *raw);	// 0x896F60
-	virtual PacketClass *Encode();	// +0x04 0x897020  // NAME 5: thunk order confirmed, binary.md 5.11
+	virtual PacketClass *Encode();	// +0x04 0x897020  // NAME 5 thunk confirmed
 	virtual bool Process_Packet(void *client);	// +0x08 0x73A510 (cpacket.cpp)
 	virtual int Get_Data_Size();	// +0x0C 0x897100
 	virtual int Get_Debug_String(char *buffer, int len);	// +0x10 0x897120  // NAME 5 thunk confirmed [buffer 2, len 2]; was Print

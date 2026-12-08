@@ -27,11 +27,11 @@ public:
 	ScannerInterface *Owner;									// +0x18 in the display (its +0x48 view and +0x64 gadget list)  // NAME 2: what it holds
 };
 
-class Unknown59E2C0Class : public Unknown59E2C0OwnerClass, public ObjectWatchClass	// NAME 1: neutral (D10)
+class InterruptDisplayClass : public Unknown59E2C0OwnerClass, public ObjectWatchClass  // NAME 5 thunk confirmed; was Unknown59E2C0Class
 {
 public:
-	Unknown59E2C0Class(RenderObjClass *robj, LayerClass *layer, ScannerInterface *owner, ClientObjectClass *object, int unknown);	// 0x59E2C0 (0x60E6A0's: the threat's model, the scanner's layer, the scanner, the target, -1)  // NAME 1 [robj, layer, owner, object, unknown]: what 0x60E6A0 passes
-	virtual ~Unknown59E2C0Class();						// +0x00 0x59E540 (deleting 0x59E510)
+	InterruptDisplayClass(RenderObjClass *robj, LayerClass *layer, ScannerInterface *owner, ClientObjectClass *object, int unknown);	// 0x59E2C0 (0x60E6A0's: the threat's model, the scanner's layer, the scanner, the target, -1)  // NAME 1 [robj, layer, owner, object, unknown, InterruptDisplayClass 2]: what 0x60E6A0 passes
+	virtual ~InterruptDisplayClass();  // NAME 2 builder: +0x00 0x59E540 (deleting 0x59E510)
 	virtual void Unknown_08(ClientObjectClass *object);	// +0x08 0x59E700 (the bars emptied, then the base's)  // NAME 1 [object]: the base's
 	virtual void Unknown_Watch_0C();					// +0x0C 0x59E680 (the bars emptied)
 	virtual void Unknown_10();							// +0x10 0x59E790 (every frame: the bars from +0x40 and the times; G_ASSERT l.125)
@@ -43,8 +43,8 @@ public:
 	DelayGaugeGadget *InterruptBar;					// +0x1C ('inter_bar%d': the interrupt's progress)	// NAME 3 agree qwen+sonnet; was Unknown1C
 	DelayGaugeGadget *SkillBar;					// +0x20 ('inter2_bar%d': the skill's progress)	// NAME 3 agree qwen+sonnet; was Unknown20
 	int Unknown24;										// +0x24 (the constructor leaves it)
-	DurationClass StartTime;							// +0x28 (0x60EC70; G_ASSERT '(ActivationTime - StartTime) > Millisecond(0)')  // NAME 3 agree qwen+sonnet: the assert's
-	DurationClass ActivationTime;						// +0x30 (0x60ECA0)  // NAME 2 builder: the assert's
+	DurationClass StartTime;							// +0x28 (0x60EC70; G_ASSERT '(ActivationTime - StartTime) > Millisecond(0)')  // NAME 5 assert: ui_interrupt.cpp l.125
+	DurationClass ActivationTime;						// +0x30 (0x60ECA0)  // NAME 5 assert: ui_interrupt.cpp l.125
 	InterruptStateType Unknown38;						// +0x38 (0x60F1A0: the threat's state +0x28; 1 'Powering Up' / 3 'Interrupt Failed' run the skill's bar)
 	float SkillProgress;									// +0x3C (the skill's progress: the times' share, 0..1)	// NAME 3 agree qwen+sonnet; was Unknown3C
 	float Unknown40;									// +0x40 (0x60F1A0: the target's InterruptProgress, else 0)

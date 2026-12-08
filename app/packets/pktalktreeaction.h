@@ -36,7 +36,7 @@ public:
 	TalkTreePacketClass(const std::string &npc_say, const std::string &npc_sound_file_name);	// 0x8A6A80	// NAME 3 agree qwen+sonnet
 	TalkTreePacketClass(PacketClass *raw);	// 0x8A6CA0
 	virtual ~TalkTreePacketClass();	// +0x00 0x8A6B90 / 0x8A7040
-	virtual PacketClass *Encode();	// +0x04 0x8A7180  // NAME 5: thunk order confirmed, binary.md 5.11
+	virtual PacketClass *Encode();	// +0x04 0x8A7180  // NAME 5 thunk confirmed
 	virtual bool Process_Packet(void *client);	// +0x08 0x738670 (cpacket.cpp)
 	virtual int Get_Data_Size();	// +0x0C 0x8A7300
 	virtual int Get_Debug_String(char *buffer, int len);	// +0x10 0x8A7340  // NAME 5 thunk confirmed [buffer 2, len 2]; was Print
@@ -57,7 +57,7 @@ public:
 	TalkTreeActionPacketClass(int action);	// 0x8A73C0
 	TalkTreeActionPacketClass(PacketClass *raw);	// 0x8A7430
 	virtual ~TalkTreeActionPacketClass();	// NAME 5 thunk confirmed
-	virtual PacketClass *Encode();	// +0x04 0x8A74E0  // NAME 5: thunk order confirmed, binary.md 5.11
+	virtual PacketClass *Encode();	// +0x04 0x8A74E0  // NAME 5 thunk confirmed
 	virtual bool Process_Packet(void *client);	// +0x08 0x738730 (cpacket.cpp)
 	virtual int Get_Data_Size();	// +0x0C 0x8A75A0
 	virtual int Get_Debug_String(char *buffer, int len);	// +0x10 0x8A75C0  // NAME 5 thunk confirmed [buffer 2, len 2]; was Print
@@ -71,7 +71,7 @@ class SelectTalkTreePacketClass : public VirtualPacketClass  // NAME 2: Net-7's 
 public:
 	SelectTalkTreePacketClass(int player_id, int selection);	// 0x8A75F0 (the UI's 0x64C8D0, 0x64D770)  // NAME 2 [player_id, selection]: the members
 	SelectTalkTreePacketClass(PacketClass *raw);	// 0x8A7670
-	virtual PacketClass *Encode();	// +0x04 0x8A7710  // NAME 5: thunk order confirmed, binary.md 5.11
+	virtual PacketClass *Encode();	// +0x04 0x8A7710  // NAME 5 thunk confirmed
 	virtual bool Process_Packet(void *client);	// +0x08 0x867FB0 (clientstub.cpp l.95)
 	virtual int Get_Data_Size();	// +0x0C 0x8A77E0
 	virtual int Get_Debug_String(char *buffer, int len);	// +0x10 0x8A7800  // NAME 5 thunk confirmed [buffer 2, len 2]; was Print

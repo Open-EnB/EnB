@@ -21,10 +21,10 @@
 #include "icon.h"
 #include "..\..\wwlib\ref_ptr.h"
 
-class WarpButtonClass : public Unknown_671300Class  // NAME 3 agree qwen+sonnet; was ActIconClass: (2 d24) / class-from-file (D24) for app\Client\acticon.cpp
+class WarpGadgetClass : public Unknown_671300Class  // NAME 5 thunk confirmed; was WarpButtonClass
 {
 public:
-	WarpButtonClass(RenderObjClass *robj, RenderObjClass *bar, const LayerClass &layer);	// 0x676000 (the base's 0x671300 with the bar, 0, 0, 3)  // NAME 1 [robj, layer]: the base's; NAME 2 [bar]: ui_cpit.cpp's 'WARP_BAR'
+	WarpGadgetClass(RenderObjClass *robj, RenderObjClass *bar, const LayerClass &layer);	// 0x676000 (the base's 0x671300 with the bar, 0, 0, 3)  // NAME 1 [robj, layer, WarpGadgetClass 2]: the base's; NAME 2 [bar]: ui_cpit.cpp's 'WARP_BAR'
 	// +0x00 0x676100 (deleting 0x6760D0): the implicit destructor (Bar released; no table store)
 	virtual void On_Frame_Update();							// +0xAC 0x6762B0 (every frame: the flash fades, the bar scrolls by the state)	// NAME 3 agree qwen+sonnet; was Unknown_AC
 
@@ -40,11 +40,11 @@ public:
 /*
 **	One 'Action%04d' section of action.ini (table 0xAFBC48: the deleting destructor 0x676690), 0x18 bytes.
 */
-class ActionClass : public IconClass  // NAME 2: action.ini's 'Action%04d' sections
+class ActionIconClass : public IconClass  // NAME 5 thunk confirmed; was ActionClass
 {
 public:
-	ActionClass(int id, INIClass &ini, const char *section);	// 0x6765D0 (acticon.cpp line 15's assert)  // NAME 1 [id, ini, section]: the base's
-	virtual ~ActionClass();								// 0x6766C0 (deleting 0x676690)
+	ActionIconClass(int id, INIClass &ini, const char *section);	// 0x6765D0 (acticon.cpp line 15's assert)  // NAME 1 [id, ini, section]: the base's
+	virtual ~ActionIconClass();  // NAME 2 builder: 0x6766C0 (deleting 0x676690)
 
 	unsigned char Group;								// +0x14 ('Group', 0..255 by the assert's 'group')  // NAME 3 agree qwen+sonnet: the INI entry and the assert
 };

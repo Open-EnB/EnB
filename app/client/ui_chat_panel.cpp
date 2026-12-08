@@ -156,7 +156,7 @@ static const char *AvatarEmoteTable[][3] = { { "Agree", "Agree", "/agree" }, { "
 
 
 // gadget.cpp's gadget and the panel's buttons (ChatPanelUIBase::Add_Button's, 0x56D510: gd_uimesh.h's
-// ButtonGadgetClass; the model at +0x30 is gd_robj.h's RObj)
+// UIMeshBttnClass; the model at +0x30 is gd_robj.h's RObj)
 #include "gadget.h"
 #include "gd_uimesh.h"
 
@@ -462,7 +462,7 @@ void ChatPanelInterface::One_Time()
 	Show_Message_Button(false, NULL);
 	ReplyList = Create_NEW(new ChatReplyInterface(Client->As_Space_Client()));
 	ReplyList->One_Time();
-	AvatarPip = new AvatarPipClass;
+	AvatarPip = new AvatarPIPClass;
 	Show_Avatar_Name(false);
 	ChatHistory = new ChatHistoryManager(200);
 	ChatGadget = new ChatGadgetClass(Client);
@@ -482,7 +482,7 @@ void ChatPanelInterface::One_Time()
 void ChatPanelInterface::Activate()
 {
 	InterfaceSortScopeClass sort(this);
-	AvatarPip->Initialize(Client->As_Space_Client(), Create_Peek(Buttons[5]->Peek_Render_Obj()), 0);
+	AvatarPip->Init(Client->As_Space_Client(), Create_Peek(Buttons[5]->Peek_Render_Obj()), 0);
 	ChatInt->Activate();
 	ChatPanelUIBase::Activate();
 	UIViewClass *view = View;
@@ -652,7 +652,7 @@ void ChatPanelInterface::Unknown_563910(unsigned id, bool flag)
 	} else if (target == co || flag) {
 		if (Unknown118 != id) {
 			Unknown118 = id;
-			AvatarPip->Unknown_7E4350();
+			AvatarPip->Remove_Avatar();
 			AvatarPip->Update_Avatar(0, Unknown118, 0);
 		}
 		Unknown11C = id;
@@ -666,7 +666,7 @@ void ChatPanelInterface::Unknown_563910(unsigned id, bool flag)
 	} else {
 		if (Unknown118 != id) {
 			Unknown118 = id;
-			if (Unknown11C) AvatarPip->Unknown_7E4350();
+			if (Unknown11C) AvatarPip->Remove_Avatar();
 			AvatarPip->Update_Avatar(0, Unknown118, 0);
 			RefCountPtr<AvatarClass> avatar = AvatarPip->Avatar;
 			if (avatar) {
@@ -685,7 +685,7 @@ void ChatPanelInterface::Unknown_563C50()
 	RefCountPtr<AvatarClass> object = AvatarPip->Avatar;
 	if (Unknown118) {
 		if (!sclient->Find_Object(Unknown118) || (object && !object->UpdateMode)) {
-			AvatarPip->Unknown_7E4350();
+			AvatarPip->Remove_Avatar();
 			Unknown114->Set_Hidden(1);
 			if (Unknown118 == Unknown11C) {
 				Unknown118 = 0;
@@ -720,11 +720,11 @@ void ChatPanelInterface::Show_Avatar_Name(bool on)
 		Unknown267 = true;
 	} else {
 		font->Change_Text("", 0);
-		AvatarPip->Unknown_7E4350();
+		AvatarPip->Remove_Avatar();
 		Unknown114->Set_Hidden(true);
 		Unknown_564150(false);
 		Unknown_564400(false);
-		Buttons[5]->Set_Unknown14(NULL);
+		Buttons[5]->Set_ToolTip(NULL);
 		Buttons[5]->Enable(false);
 		Unknown267 = false;
 	}
@@ -741,7 +741,7 @@ void ChatPanelInterface::Unknown_564030(bool on)
 		Unknown_564150(true);
 		Unknown_564400(false);
 	} else {
-		AvatarPip->Unknown_7E4350();
+		AvatarPip->Remove_Avatar();
 		Unknown114->Set_Hidden(1);
 		Unknown_564150(false);
 		Unknown_564400(true);
@@ -802,7 +802,7 @@ void ChatPanelInterface::Unknown_564400(bool on)
 	Buttons[1]->Unknown_8C(!on);
 	Buttons[1]->Enable(on);
 	Buttons[5]->Enable(!on);
-	if (on) Buttons[5]->Set_Unknown14(NULL);
+	if (on) Buttons[5]->Set_ToolTip(NULL);
 }
 
 
@@ -1002,7 +1002,7 @@ found:
 			} else {
 				Unknown1F4 = CurrentChannelName;
 			}
-			CurrentChannelName.size(); CurrentChannelName.size(); StringOptionStruct *label = OptionManagerClass::Instance->Find_String("Channel_Label");	// device (D302): dead-read, holds 0x565390 (1: residue 8, with Get_Instance() too); NAME 2 builder: the Channel_Label string option
+			CurrentChannelName.size(); CurrentChannelName.size(); OptionStringClass *label = OptionManagerClass::Instance->Find_String("Channel_Label");	// device (D302): dead-read, holds 0x565390 (1: residue 8, with Get_Instance() too); NAME 2 builder: the Channel_Label string option
 			if (label) label->Value = Unknown1F4.c_str();
 			Unknown_5689D0(0);
 		}
@@ -1271,7 +1271,7 @@ void ChatPanelInterface::Unknown_567760()
 void ChatPanelInterface::Set_Default_Channel(int channel)
 {
 	DefaultChannel = channel;
-	IntOptionStruct *option = OptionManagerClass::Get_Instance()->Find_Int("Chat_Default_Channel");	// NAME 2 builder
+	OptionIntClass *option = OptionManagerClass::Get_Instance()->Find_Int("Chat_Default_Channel");	// NAME 2 builder
 	if (option) option->Set_Value(channel);
 }
 
@@ -1493,7 +1493,7 @@ void ChatPanelInterface::Unknown_5689D0(int index)
 
 
 				}
-				StringOptionStruct *label = OptionManagerClass::Get_Instance()->Find_String("Channel_Label");	// NAME 2 builder
+				OptionStringClass *label = OptionManagerClass::Get_Instance()->Find_String("Channel_Label");	// NAME 2 builder
 				if (label) label->Set_Value(Unknown1F4.c_str()); Get_View();	// device (D302): dead-read, holds 0x5689D0 (one of three left with Get_Instance() and Set_Value() here and in Set_Default_Channel)
 			} else if (chosen && !strcmp(Unknown1F4.c_str(), "")) {
 				_snprintf(buffer, sizeof(buffer), "Defaulting chat channel to %s.", name.c_str());
@@ -1502,7 +1502,7 @@ void ChatPanelInterface::Unknown_5689D0(int index)
 
 
 				Unknown1F4 = name;
-				StringOptionStruct *label = OptionManagerClass::Get_Instance()->Find_String("Channel_Label");	// NAME 2 builder
+				OptionStringClass *label = OptionManagerClass::Get_Instance()->Find_String("Channel_Label");	// NAME 2 builder
 				if (label) label->Set_Value(Unknown1F4.c_str());
 			}
 			Combos[0]->Change_View(Get_View(), 1);
@@ -2126,7 +2126,7 @@ void ChatPanelInterface::Unknown_569A00()
 	for (i = 0; i < 17; i++) {
 		if (!strcmp(ChatChannelTable[i].Name, text.c_str())) {
 			Unknown1F4 = ChatChannelTable[i].Name;
-			StringOptionStruct *label = OptionManagerClass::Instance->Find_String("Channel_Label");
+			OptionStringClass *label = OptionManagerClass::Instance->Find_String("Channel_Label");  // NAME 2 builder
 			if (label) label->Value = Unknown1F4.c_str();
 			int channel = atoi(ChatChannelTable[i].Number);
 			Set_Default_Channel(channel);
@@ -2303,7 +2303,7 @@ void ChatPanelInterface::Show_Message_Button(bool show, const char *text)
 
 
 // 0x56BC10
-void ChatPanelInterface::Add_Keys(ControlKeysManager *manager)
+void ChatPanelInterface::Install_Control_Keys(ControlKeysManager *manager)
 {
 
 	FAIL_IF(!manager) return;
@@ -2368,10 +2368,10 @@ void ChatPanelInterface::Unknown_56C0C0()
 	}
 	if (window >= 4) window = 1;
 	Set_Chat_Window(window);
-	IntOptionStruct *option = OptionManagerClass::Instance->Find_Int("DefaultChatWindow");
+	OptionIntClass *option = OptionManagerClass::Instance->Find_Int("DefaultChatWindow");  // NAME 2 builder
 	if (option) {
 		option->Value = Unknown134;
-		OptionManagerClass::Instance->Save();
+		OptionManagerClass::Instance->Save_Options();
 
 	} else {
 		G_ASSERT(false);

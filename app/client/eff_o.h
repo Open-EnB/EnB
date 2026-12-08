@@ -41,11 +41,14 @@ class BinaryEffectClass;
 
 #include "unknown_73fa60.h"	// UnknownAF0DD0Class, the effects' base
 
-class EffectClass : public UnknownAF0DD0Class  // NAME 5: thunk order A, binary.md 5.11
+class EffectClass : public UnknownAF0DD0Class  // NAME 5 thunk confirmed
 {
 public:
 	protected: EffectClass(ClientClass *client, int id, unsigned start_time, unsigned duration, unsigned cycle_time); public:	// 0x6E6710  // NAME 5 thunk confirmed [client 1 neutral, id 5 thunk confirmed, start_time 1 neutral, duration 1 neutral, cycle_time 1 neutral]: protected, int id: thunk confirmed (bases of the effect ctors; pair key 4 hits / 0.05 expected, 6.4e-4 over 1,935 keys)
-	virtual ~EffectClass();						// +0x00 0x6E6930
+	private: virtual ~EffectClass(); public:		// +0x00 0x6E6930  // NAME 5 thunk confirmed: private virtual destructor (??1EffectClass@@EAE); the derived constructors and the deleting Unknown_6E6A90 are friends
+	friend class UnaryEffectClass;
+	friend class BinaryEffectClass;
+	friend void Unknown_6E6A90(EffectClass *effect);
 	virtual void Unknown_04(int arg);					// +0x04 0x6E6850 (empty)  // NAME 1 [arg]: unused
 	virtual Vector3 Unknown_08(const Vector3 &position);	// +0x08 0x6E6870 (zero; the sound's position from the camera's)  // NAME 1 [position]: what 0x6E6AD0 passes
 	virtual void Unknown_0C(unsigned duration);		// +0x0C 0x6E6F10 (Unknown_6E6F90, then the start link's with flag 0x20)  // NAME 1 [duration]: what it sets
@@ -65,7 +68,7 @@ public:
 	void Set_Flag(unsigned flag, bool on) { if (on) Flags |= flag; else Flags &= ~flag; }	// 0x6E8090 (out of line in 0x6E7ED0)  // NAME 3 agree qwen+sonnet: what it does
 	void Unknown_6E6FE0();								// 0x6E6FE0 (the start link from StartLinkID)
 	void Unknown_6E7080();								// 0x6E7080 (the next link from NextLinkID; no caller, 0x6E6AD0 writes it out)
-	void Play_SFX();								// 0x6E70F0 (the SFX played)	// NAME 5 thunk probable; was Unknown_6E70F0
+	protected: void Play_SFX(); public:								// 0x6E70F0 (the SFX played)	// NAME 5 thunk probable; was Unknown_6E70F0
 	void Unknown_6E73F0(const char *name, bool sfx_2d, float radius, int min_time, int max_time);	// 0x6E73F0 (the SFX: shiputils 0x812210 calls it)  // NAME 1 [name .. max_time]: effect.ini's SFX, SFX2D, TriggerSFXRadius, TriggerSFXMin/MaxElapsedTime
 	void Unknown_6E7260();								// 0x6E7260 (the SFX trigger within its radius of the camera; no caller, 0x6E6AD0 writes it out)
 	void Unknown_6E7330();								// 0x6E7330 (the sound at +0x38 stopped and released)
@@ -83,7 +86,7 @@ public:
 	int Unknown44;										// +0x44 (TriggerSFXMaxElapsedTime)
 	unsigned Unknown48;									// +0x48 (the next trigger time)
 	SceneClass *Scene;									// +0x4C (Set_Scene's; the derived effects pass it to their render object's Add, RenderObjClass slot +0x34)  // NAME 3 agree qwen+sonnet: what RenderObjClass::Add takes
-	CameraClass *Camera;								// +0x50  // NAME 3 agree qwen+sonnet: 0x6E6AD0's FAIL_IF '!Camera'
+	CameraClass *Camera;								// +0x50  // NAME 5 assert: eff_o.cpp l.154
 	int StartLinkID;									// +0x54 (-1: none)  // NAME 2 builder: effect.ini's 'StartLinkID'
 	int NextLinkID;										// +0x58 (-1: none)  // NAME 2 builder: effect.ini's 'NextLinkID'
 	EffectClass *StartLink;						// +0x5C  // NAME 2: the effect StartLinkID makes
@@ -124,7 +127,7 @@ public:
 // The unary end (vtable 0xB00060, 12 slots, 0xD8 bytes, constructor 0x6E7540; its destructor is the implicit one,
 // first emitted in eff_attach.cpp at 0x6E4970): an effect on one object or point. The object is SourceObject,
 // watched through SourceNode (slot +0x04 is the object's notice that it goes); Transform is where it plays.
-class UnaryEffectClass : public EffectClass  // NAME 5: thunk order A, binary.md 5.11
+class UnaryEffectClass : public EffectClass  // NAME 5 thunk confirmed
 {
 public:
 	protected: UnaryEffectClass(ClientClass *client, int id, unsigned start_time, unsigned duration, unsigned cycle_time); public:	// 0x6E7540  // NAME 5 thunk confirmed [client 1 neutral, id 5 thunk confirmed, start_time 1 neutral, duration 1 neutral, cycle_time 1 neutral]: protected, int id: thunk confirmed (bases of the effect ctors; pair key 4 hits / 0.05 expected, 6.4e-4 over 1,935 keys)
@@ -136,19 +139,19 @@ public:
 	virtual void Set_Source_Object_ID(int game_id);		// +0x28 0x6E7770 (the client's "Set_Source_Object_ID couldn't find the object!", 0xB92FCC)  // NAME 1 [game_id]: OBJECT_EFFECT 9's GameID
 	virtual void Set_Transform(const Matrix3D &transform) { SourceTransform = transform; }	// +0x2C 0x6E48A0  // NAME 5 thunk [transform 3 agree]: POINT_EFFECT 10's location / thunk order probable, binary.md 5.11
 
-	void Unknown_6E7810(int game_id, const LegoIdentifierClass &lego);	// 0x6E7810 (no caller)  // NAME 1 [game_id, lego]: what it sets
+	void Unknown_6E7810(int game_id, const LegoBoneNameClass &lego);	// 0x6E7810 (no caller)  // NAME 1 [game_id, lego, Unknown_6E7810 1]: what it sets
 	void Unknown_6E7AA0();								// 0x6E7AA0 (the transform from the source's model: FAIL_IF '!SourceObject')
 
 	ClientObjectClass *SourceObject;					// +0x80  // NAME 2 builder: 0x6E7AA0's FAIL_IF '!SourceObject'
 	DataNode<UnknownAF0DD0Class *> SourceNode;	// +0x84 (vtable 0xAF0DDC; its value +0x90)  // NAME 2: SourceObject's watch node
 	Matrix3D SourceTransform;									// +0x94  // NAME 3 agree qwen+sonnet; was Transform: what it holds
-	LegoIdentifierClass SourceLego;						// +0xC4  // NAME 2: what it holds
+	LegoBoneNameClass SourceLego;						// +0xC4  // NAME 2: what it holds
 };
 
 // The binary end (vtable 0xB0009C, 16 slots, 0xE0 bytes, constructor 0x6E7D70; its destructor is the implicit one,
 // first emitted in eff_line.cpp at 0x6E5510): an effect from SourceObject (or SourcePosition) to TargetObject
 // (TargetPosition, TargetOffset from the target's position). Slot +0x04 is an object's notice that it goes.
-class BinaryEffectClass : public EffectClass  // NAME 5: thunk order A, binary.md 5.11
+class BinaryEffectClass : public EffectClass  // NAME 5 thunk confirmed
 {
 public:
 	protected: BinaryEffectClass(ClientClass *client, int id, unsigned start_time, unsigned duration, unsigned cycle_time); public:	// 0x6E7D70  // NAME 5 thunk confirmed [client 1 neutral, id 5 thunk confirmed, start_time 1 neutral, duration 1 neutral, cycle_time 1 neutral]: protected, int id: thunk confirmed (bases of the effect ctors; pair key 4 hits / 0.05 expected, 6.4e-4 over 1,935 keys)
@@ -158,7 +161,7 @@ public:
 	virtual void Unknown_1C();							// +0x1C 0x6E8890
 	virtual void Unknown_24(int next);					// +0x24 0x6E8B60 (as the unary end's, both ends; a unary link through slot +0x3C; G_ASSERT l.815)  // NAME 1 [next]: 0x6E6AD0 passes 1 for NextLink
 	virtual void Set_Source_Object_ID(int game_id);		// +0x28 0x6E80D0 (the client's "Set_Source_Object_ID couldn't find the object!", 0xB92FCC)  // NAME 1 [game_id]: the packets' SourceGameID
-	virtual void Unknown_2C(int game_id, const LegoIdentifierClass &lego);	// +0x2C 0x6E8170  // NAME 1 [game_id, lego]: the packets' SourceGameID, SourceLego
+	virtual void Unknown_2C(int game_id, const LegoBoneNameClass &lego);	// +0x2C 0x6E8170  // NAME 1 [game_id, lego, Unknown_2C 1]: the packets' SourceGameID, SourceLego
 	virtual void Unknown_30(const Vector3 &position) { SourcePosition = position; }	// +0x30 0x6E5460  // NAME 1 [position]: what it sets
 	virtual void Set_Target_Object_ID(int game_id);		// +0x34 0x6E81B0 (the client's "Set_Target_Object_ID couldn't find the object!", 0xB93054)  // NAME 1 [game_id]: the packets' TargetGameID
 	virtual void Unknown_38(const Vector3 &position) { TargetPosition = position; }	// +0x38 0x6E54A0  // NAME 1 [position]: what it sets
@@ -170,21 +173,21 @@ public:
 	void Unknown_6E9190();								// 0x6E9190 (FAIL_IF '!TargetObject')
 
 	ClientObjectClass *SourceObject;					// +0x80  // NAME 2 builder: 0x6E8F80's FAIL_IF '!SourceObject'
-	ClientObjectClass *TargetObject;					// +0x84  // NAME 3 agree qwen+sonnet: 0x6E9190's FAIL_IF '!TargetObject'
+	ClientObjectClass *TargetObject;					// +0x84  // NAME 5 assert: eff_o.cpp l.873
 	DataNode<UnknownAF0DD0Class *> SourceNode;	// +0x88 (vtable 0xAF0DDC)  // NAME 2: SourceObject's watch node
 	DataNode<UnknownAF0DD0Class *> TargetNode;	// +0x98 (vtable 0xAF0DDC)  // NAME 2: TargetObject's watch node
 	Vector3 SourcePosition;								// +0xA8  // NAME 3 agree qwen+sonnet: what it holds
 	Vector3 TargetPosition;								// +0xB4  // NAME 3 agree qwen+sonnet: what it holds
 	Vector3 TargetOffset;								// +0xC0  // NAME 3 agree qwen+sonnet: the effect packets' TargetOffset
-	LegoIdentifierClass SourceLego;						// +0xCC  // NAME 2 builder: the effect packets' SourceLego
+	LegoBoneNameClass SourceLego;						// +0xCC  // NAME 2 builder: the effect packets' SourceLego
 };
 
 // A unary end that tracks its source from the start (vtable 0xB000F0, 0xD8 bytes, constructor 0x6E9230; a
 // factory helper 0x6EB850 makes one too): slot +0x08 gives its transform's translation
-class TrackingUnaryEffectClass : public UnaryEffectClass	// NAME 3 agree qwen+sonnet; was UnknownB000F0EffectClass: neutral (D10)
+class SoundEffectClass : public UnaryEffectClass  // NAME 5 thunk confirmed; was TrackingUnaryEffectClass
 {
 public:
-	TrackingUnaryEffectClass(ClientClass *client, unsigned id, unsigned start_time, unsigned duration, unsigned cycle_time);	// 0x6E9230 (flag 0x80 set)  // NAME 1 [client .. cycle_time]: the base's
+	SoundEffectClass(ClientClass *client, unsigned id, unsigned start_time, unsigned duration, unsigned cycle_time);	// 0x6E9230 (flag 0x80 set)  // NAME 1 [client .. cycle_time, SoundEffectClass 2, id 1, start_time 2, duration 2, cycle_time 2]: the base's
 	virtual Vector3 Unknown_08(const Vector3 &position) { return(SourceTransform.Get_Translation()); }	// +0x08 0x6E9360 (inline: eff_o.obj emits it between the constructor and the deleting destructor)  // NAME 1 neutral [position 2]: the base's
 };
 

@@ -21,13 +21,13 @@
 #include <vector>
 
 // opcode 168 (0x00A8, ?): vtable 0xB09F30, constructor 0x87AE80, 0x68 bytes
-class ChatProxyLoginPacketClass : public VirtualPacketClass  // NAME 5: thunk order A, binary.md 5.11
+class ChatProxyLoginPacketClass : public VirtualPacketClass  // NAME 5 thunk confirmed
 {
 public:
 	ChatProxyLoginPacketClass();	// 0x87ACD0
 	ChatProxyLoginPacketClass(PacketClass *raw);	// 0x87AE80
 	virtual ~ChatProxyLoginPacketClass();	// +0x00 0x87AE50 / 0x87B280
-	virtual PacketClass *Encode();	// +0x04 0x87B3E0  // NAME 5: thunk order confirmed, binary.md 5.11
+	virtual PacketClass *Encode();	// +0x04 0x87B3E0  // NAME 5 thunk confirmed
 	virtual bool Process_Packet(void *client);	// +0x08 0x868DC0 (clientstub.cpp l.320)
 	virtual int Get_Data_Size();	// +0x0C 0x87B5A0
 	virtual int Get_Debug_String(char *buffer, int len);	// +0x10 0x87B640  // NAME 5 thunk confirmed [buffer 2, len 2]; was Print
@@ -44,13 +44,13 @@ public:
 };
 
 // opcode 169 (0x00A9, ?): vtable 0xB09F60, constructor 0x87B7C0, 0x80 bytes
-class ChatProxyRequestPacketClass : public VirtualPacketClass  // NAME 5: thunk order A, binary.md 5.11
+class ChatProxyRequestPacketClass : public VirtualPacketClass  // NAME 5 thunk confirmed
 {
 public:
 	ChatProxyRequestPacketClass();	// 0x87B670
 	ChatProxyRequestPacketClass(PacketClass *raw);	// 0x87B7C0
 	virtual ~ChatProxyRequestPacketClass();	// +0x00 0x87B790 / 0x87BB60
-	virtual PacketClass *Encode();	// +0x04 0x87BD20  // NAME 5: thunk order confirmed, binary.md 5.11
+	virtual PacketClass *Encode();	// +0x04 0x87BD20  // NAME 5 thunk confirmed
 	virtual bool Process_Packet(void *client);	// +0x08 0x868D00 (clientstub.cpp)
 	virtual int Get_Data_Size();	// +0x0C 0x87BEB0
 	virtual int Get_Debug_String(char *buffer, int len);	// +0x10 0x87C160  // NAME 5 thunk confirmed [buffer 2, len 2]; was Print
@@ -71,12 +71,12 @@ public:
 };
 
 // opcode 170 (0x00AA, ?): vtable 0xB09F90, constructor 0x87C230, 0x14 bytes
-class ChatProxyResponsePacketClass : public VirtualPacketClass  // NAME 5: thunk order A, binary.md 5.11
+class ChatProxyResponsePacketClass : public VirtualPacketClass  // NAME 5 thunk confirmed
 {
 public:
 	ChatProxyResponsePacketClass(int unknown0_c, int unknown10);	// 0x87C190
 	ChatProxyResponsePacketClass(PacketClass *raw);	// 0x87C230
-	virtual PacketClass *Encode();	// +0x04 0x87C2D0  // NAME 5: thunk order confirmed, binary.md 5.11
+	virtual PacketClass *Encode();	// +0x04 0x87C2D0  // NAME 5 thunk confirmed
 	virtual bool Process_Packet(void *client);	// +0x08 0x868D30 (clientstub.cpp l.311)
 	virtual int Get_Data_Size();	// +0x0C 0x87C3A0
 	virtual int Get_Debug_String(char *buffer, int len);	// +0x10 0x87C3C0  // NAME 5 thunk confirmed [buffer 2, len 2]; was Print
@@ -86,12 +86,12 @@ public:
 };
 
 // opcode 171 (0x00AB, ?): vtable 0xB09FC0, constructor 0x87C6C0, 0x50 bytes
-class ChatProxyResponseListPacketClass : public VirtualPacketClass  // NAME 5: thunk order A, binary.md 5.11
+class ChatProxyResponseListPacketClass : public VirtualPacketClass  // NAME 5 thunk confirmed
 {
 public:
 	ChatProxyResponseListPacketClass(const std::string &unknown0c);	// 0x87C3F0
 	ChatProxyResponseListPacketClass(PacketClass *raw);	// 0x87C6C0
-	virtual PacketClass *Encode();	// +0x04 0x87CB00  // NAME 5: thunk order confirmed, binary.md 5.11
+	virtual PacketClass *Encode();	// +0x04 0x87CB00  // NAME 5 thunk confirmed
 	virtual bool Process_Packet(void *client);	// +0x08 0x868D60 (clientstub.cpp)
 	virtual int Get_Data_Size();	// +0x0C 0x87CC80
 	virtual int Get_Debug_String(char *buffer, int len);	// +0x10 0x87D150  // NAME 5 thunk confirmed [buffer 2, len 2]; was Print
@@ -107,18 +107,18 @@ public:
 };
 
 // opcode 172 (0x00AC, ?): vtable 0xB09FF0, constructor 0x87D2E0, 0x8C bytes
-class ChatProxyEventPacketClass : public VirtualPacketClass  // NAME 5: thunk order A, binary.md 5.11
+class ChatProxyEventPacketClass : public VirtualPacketClass  // NAME 5 thunk confirmed
 {
 public:
 	ChatProxyEventPacketClass();	// 0x87D180
 	ChatProxyEventPacketClass(PacketClass *raw);	// 0x87D2E0
 	virtual ~ChatProxyEventPacketClass();	// +0x00 0x87D2B0 / 0x87D690
-	virtual PacketClass *Encode();	// +0x04 0x87D860  // NAME 5: thunk order confirmed, binary.md 5.11
+	virtual PacketClass *Encode();	// +0x04 0x87D860  // NAME 5 thunk confirmed
 	virtual bool Process_Packet(void *client);	// +0x08 0x868D90 (clientstub.cpp)
 	virtual int Get_Data_Size();	// +0x0C 0x87D9F0
 	virtual int Get_Debug_String(char *buffer, int len);	// +0x10 0x87DA90  // NAME 5 thunk confirmed [buffer 2, len 2]; was Print
 
-	void Add_Unknown0C(const std::string &string);	// 0x87DAC0 (push_back unless already there)  // NAME 1: neutral (D10)
+	void Add_Recipient(const std::string &string);	// 0x87DAC0 (push_back unless already there)  // NAME 5 thunk probable [string 1] ; was Add_Unknown0C
 
 	std::vector<std::string> Unknown0C;	// +0x0C (a 4-byte count, then the strings)
 	int Unknown1C;	// +0x1C (4 bytes as they are)

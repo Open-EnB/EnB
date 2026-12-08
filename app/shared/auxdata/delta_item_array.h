@@ -60,7 +60,7 @@ template<class T> DeltaItemArrayClass<T>::DeltaItemArrayClass(const char *name, 
 				G_ASSERT(item);
 				break;
 			}
-			Add(item);
+			Add_Child(item);
 		} while (++i < count);
 	}
 }

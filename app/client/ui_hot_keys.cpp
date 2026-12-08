@@ -35,7 +35,7 @@ HotKeysInterface::~HotKeysInterface()
 }
 
 // @0x59C790
-void HotKeysInterface::Add_Keys(ControlKeysManager *manager)
+void HotKeysInterface::Install_Control_Keys(ControlKeysManager *manager)
 {
 	manager->Add_Keys_To_List(&KeyList, "Autofollow", (void *)0, 0);
 	manager->Add_Keys_To_List(&KeyList, "Fire All Weapons", (void *)1, 0);
@@ -126,7 +126,7 @@ bool HotKeysInterface::Process_Input(int key)
 			targeting->Select_Prev_Target_Filtered();
 			return(true);
 		case 4:
-			targeting->Select_Next_Target();
+			targeting->Next_Target();
 			return(true);
 		case 5:
 			targeting->Select_Prev_Target();
@@ -157,7 +157,7 @@ bool HotKeysInterface::Process_Input(int key)
 			targeting->Select_Nearest_Neutral();
 			return(true);
 		case 17:
-			targeting->Select_Player();
+			targeting->Select_Self_Avatar();
 			return(true);
 	}
 	return(false);

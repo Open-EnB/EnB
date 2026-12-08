@@ -7,19 +7,19 @@
 class ScriptedMovieTaskClass;
 class ScriptedMovieViewClass;
 class CameraClass;
-class MovieClientClass : public ClientClass	// NAME 3 agree qwen+sonnet: mclient.cpp's class, the movie script's player
+class ScriptedMovieClientClass : public ClientClass  // NAME 5 thunk confirmed; was MovieClientClass
 {
 public:
-	MovieClientClass(ScriptedMovieTaskClass *task, KernelClass *kernel);	// 0x7EC3E0 (G_ASSERT 'RSLRegistry' l.83; -CREATEMOVIE: a screen shot of every frame)  // NAME 3 agree qwen+sonnet [task 1 neutral, kernel 1 neutral]: what tsk_smovie.cpp passes
-	~MovieClientClass();										// 0x7EC570 (not virtual: delete calls it directly)
+	ScriptedMovieClientClass(ScriptedMovieTaskClass *task, KernelClass *kernel);	// 0x7EC3E0 (G_ASSERT 'RSLRegistry' l.83; -CREATEMOVIE: a screen shot of every frame)  // NAME 3 agree qwen+sonnet [task 1 neutral, kernel 1 neutral]: what tsk_smovie.cpp passes
+	~ScriptedMovieClientClass();  // NAME 2 builder: 0x7EC570 (not virtual: delete calls it directly)
 	virtual void Init();										// +0x00 0x7EC780: empty
 	virtual void Shutdown();									// +0x04 0x7EC7A0: empty
 	virtual void Unknown_08();									// +0x08 0x7EC7C0: every object's frame, the effects that are done removed (as SpaceClientClass's)
 	virtual void Process_Packets();								// +0x0C 0x7EC970: empty
 	virtual void Process_Messages();									// +0x10 0x7EC990: the window messages (as SpaceClientClass's)  // NAME 2 d24: override of the NAME 5 virtual
 	virtual int Do_Frame(bool focused);							// +0x14 0x7ECAA0: the clock (paused, or 30 frames a second for -CREATEMOVIE), the view's frame  // NAME 3 agree qwen+sonnet [focused]: the task's Is_Focused()
-	virtual MovieClientClass *Unknown_1C() { return(this); }		// +0x1C 0x7EC550  // NAME 1 neutral: itself (was int)
-	void Handle_Input(KernelEventClass event);					// 0x7ECA50: the view's input  // NAME 2: Pre_Run's events
+	virtual ScriptedMovieClientClass *Unknown_1C() { return(this); }		// +0x1C 0x7EC550  // NAME 1 neutral: itself (was int)
+	void Handle_Input(KernelEventClass event);					// 0x7ECA50: the view's input  // NAME 2 [event 2] : Process_Input's events
 	void Load_Movie(const char *filename);						// 0x7ECC80: the scripted movie view of the script  // NAME 3 agree qwen+sonnet; was Load_Script: Accept_Focus's '%s%d.txt'
 	void Render();												// 0x7ECDC0: the view, then the listener on the camera  // NAME 2: called from Render
 	bool Is_Done();												// 0x7ED090  // NAME 3 agree qwen+sonnet: Run deletes the client then

@@ -446,7 +446,7 @@ void TreeCodecClass::Visit(DeltaContainer *delta)
 
 bool TreeCodecClass::Read_Header(bool *whole, bool *updated, bool *defaulted, bool *cleared)
 {
-	int pos = Buffer->Get_Pos();
+	int pos = Buffer->Get_Position();  // NAME 2 builder
 	BitSet bits(4);
 	int size = bits.NumBytes;
 	if (Buffer->Read(bits.Buffer, size) != size) {
@@ -457,7 +457,7 @@ bool TreeCodecClass::Read_Header(bool *whole, bool *updated, bool *defaulted, bo
 	*defaulted = bits.Is_Set(2);
 	*cleared = bits.Is_Set(3);
 	if (!*whole) {
-		Buffer->Seek(pos);
+		Buffer->Set_Position(pos);
 	}
 	return true;
 }
@@ -620,13 +620,13 @@ int CompoundRecordClass::Unknown_04()
 		return 1;
 	}
 	int bits = 4;
-	if (Updated.Is_Any_Set()) {
+	if (Updated.Any()) {
 		bits += Updated.NumBits;
 	}
-	if (Defaulted.Is_Any_Set()) {
+	if (Defaulted.Any()) {
 		bits += Defaulted.NumBits;
 	}
-	if (Cleared.Is_Any_Set()) {
+	if (Cleared.Any()) {
 		bits += Cleared.NumBits;
 	}
 	return bits / 8 + (bits % 8 != 0);
@@ -648,13 +648,13 @@ bool CompoundRecordClass::Unknown_08(LinearBuffer *buf)
 	if (Whole) {
 		BitSet b(4);
 		b.Set(0);
-		if (Updated.Is_Any_Set()) {
+		if (Updated.Any()) {
 			b.Set(1);
 		}
-		if (Defaulted.Is_Any_Set()) {
+		if (Defaulted.Any()) {
 			b.Set(2);
 		}
-		if (Cleared.Is_Any_Set()) {
+		if (Cleared.Any()) {
 			b.Set(3);
 		}
 		G_ASSERT(( (b[1] && b[2]) || (b[2] && b[3]) || (b[1] && b[3] ) ) == false);
@@ -672,20 +672,20 @@ bool CompoundRecordClass::Unknown_08(LinearBuffer *buf)
 	int updated_pos = 0;
 	int defaulted_pos = 0;
 	int cleared_pos = 0;
-	if (Updated.Is_Any_Set()) {
+	if (Updated.Any()) {
 		updated_pos = bit_count;
 		bit_count += count;
 	}
-	if (Defaulted.Is_Any_Set()) {
+	if (Defaulted.Any()) {
 		defaulted_pos = bit_count;
 		bit_count += count;
 	}
-	if (Cleared.Is_Any_Set()) {
+	if (Cleared.Any()) {
 		cleared_pos = bit_count;
 		bit_count += count;
 	}
 	BitSet b(bit_count);
-	if (Updated.Is_Any_Set()) {
+	if (Updated.Any()) {
 		b.Set(1);
 		for (int i = 0; i < count; i++) {
 			if (Updated.Is_Set(i)) {
@@ -693,7 +693,7 @@ bool CompoundRecordClass::Unknown_08(LinearBuffer *buf)
 			}
 		}
 	}
-	if (Defaulted.Is_Any_Set()) {
+	if (Defaulted.Any()) {
 		b.Set(2);
 		for (int i = 0; i < count; i++) {
 			if (Defaulted.Is_Set(i)) {
@@ -701,7 +701,7 @@ bool CompoundRecordClass::Unknown_08(LinearBuffer *buf)
 			}
 		}
 	}
-	if (Cleared.Is_Any_Set()) {
+	if (Cleared.Any()) {
 		b.Set(3);
 		for (int i = 0; i < count; i++) {
 			if (Cleared.Is_Set(i)) {

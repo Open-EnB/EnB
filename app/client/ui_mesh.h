@@ -32,7 +32,7 @@ public:
 
 	void Load_Model(const char *name, int count);	// 0x5B8850: the model of that name with count channels (ui_ship_cust.cpp's 0x61BD80: the page's style name, 1)  // NAME 3 agree qwen+sonnet [name 1 neutral, count 1 neutral]; was Unknown_5B8850: neutral
 	RenderObjClass *Peek_Object();						// 0x5B8B00 (the asserts' '(*itor).Mesh->Peek_Object()')  // NAME 2 builder: the assert's
-	RenderObjClass *Get_Object();					// 0x5B8B20: the model with a reference added (Add_Camera)  // NAME 5: thunk order probable, binary.md 5.11
+	RenderObjClass *Get_Object();					// 0x5B8B20: the model with a reference added (Add_Camera)  // NAME 5 thunk probable
 	RenderObjClass *Get_Sub_Object_By_Name(const char *name);	// 0x5B8B40: a sub-object by name ('a.b': b inside a), a reference added  // NAME 3 agree qwen+sonnet [name 1 neutral]: RenderObjClass's, as ui_inv.cpp's strip template calls both models at 0x59EA30 / 0x59EDC0 (D239) / neutral
 	void Set_Emissive(RenderObjClass *robj, float r, float g, float b);	// 0x5B8C10: every vertex material's emissive	// NAME 5 thunk probable [robj 1, r 1, g 1, b 1]; was Unknown_5B8C10: floats, not Vector3: the thunk order lands ...PAVRenderObjClass@@MMM@Z (slot 0x40F6DC), the Vector3 forms miss
 	void Unknown_5B8CB0(RenderObjClass *robj);			// 0x5B8CB0: the same, 0.35 grey
@@ -46,7 +46,7 @@ public:
 	Matrix3D Get_Bone_Transform(int bone);					// 0x5B9190: the bone's transform	// NAME 5 thunk probable [bone 1]; was Unknown_5B9190
 	Matrix3D Get_Bone_Transform(const char *bone_name);		// 0x5B9210: the bone's transform	// NAME 5 thunk probable [bone_name 1]; was Unknown_5B9210
 	void Unknown_5B9290(SimpleSceneClass *scene);		// 0x5B9290: the model into the scene  // NAME 1 [scene]: neutral
-	void Unknown_5B92B0();								// 0x5B92B0: out of its scene (Destroy_Object, before the delete)
+	void Remove();								// 0x5B92B0: out of its scene (Destroy_Object, before the delete)  // NAME 5 thunk probable; was Unknown_5B92B0
 	UIProcessClass *Unknown_5B92D0(int slot);				// 0x5B92D0: the channel's next process that starts, moved to the main list  // NAME 1 [slot]: neutral
 	void Process();								// 0x5B9410: one frame of the processes	// NAME 5 thunk probable; was Unknown_5B9410
 	void Unknown_5B9550(int id);						// 0x5B9550: ends the main list's processes of that id (the Play_Animation commands pass 0)  // NAME 1 [id]: neutral
@@ -64,7 +64,7 @@ public:
 	void Unknown_5B9FB0(const char *name, bool hide);	// 0x5B9FB0: a sub-object hidden or shown  // NAME 1 [name, hide]: neutral
 	bool Unknown_5BA030(const char *name);				// 0x5BA030: a sub-object hidden (true when missing)  // NAME 1 [name]: neutral
 	void Queue_Play_Sound(int slot, const char *name);	// 0x5BA0B0	// NAME 5 thunk probable [slot 1, name 1]; was Unknown_5BA0B0
-	void Play_Sound(const char *name);				// 0x5BA270: a 2-D sound  // NAME 1 [name]: neutral  // NAME 5: thunk order probable, binary.md 5.11
+	void Play_Sound(const char *name);				// 0x5BA270: a 2-D sound  // NAME 5 thunk probable [name 1]
 	bool Unknown_5BA2A0(int slot);						// 0x5BA2A0: the channel idle  // NAME 1 [slot]: neutral
 	bool Unknown_5BA320(int index, bool reverse);		// 0x5BA320: the combo's animation at an end  // NAME 1 [index, reverse]: neutral
 	int Unknown_5BA3B0(int slot);						// 0x5BA3B0: the id playing on a channel (-1: none)  // NAME 1 [slot]: neutral
@@ -73,7 +73,7 @@ public:
 	RenderObjClass *Unknown_5E26D0();					// 0x5E26D0: Peek_Object's read, out of line in ui_ptrade.cpp's window (0x809600, 0x808C30)
 	RenderObjClass *Peek_Mesh_Object() { return(InterfaceMesh); }
 
-	RenderObjClass *InterfaceMesh;						// +0x1C: the model  // NAME 2 builder: the asserts' '(InterfaceMesh != 0)' (l.47) / FAIL_IF '!InterfaceMesh' (l.101)
+	RenderObjClass *InterfaceMesh;						// +0x1C: the model  // NAME 5 assert: ui_mesh.cpp l.47
 	SList<GadgetClass> Gadgets;							// +0x20 (table 0xAF321C)  // NAME 3 agree qwen+sonnet: what it holds
 	HAnimComboClass *AnimCombo;							// +0x2C: the channels' blend	// NAME 3 agree qwen+sonnet; was Unknown2C
 	UIProcListClass RunningProcesses;							// +0x30: the running processes	// NAME 3 agree qwen+sonnet; was Unknown30

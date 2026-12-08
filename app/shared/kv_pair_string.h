@@ -23,20 +23,20 @@
 #include "string_value.h"	// KVStringAccessorClass
 
 // vtable 0xAEB810, size 0x14
-class KVStringPairClass : public KVPairClass  // NAME 5: thunk order A, binary.md 5.11
+class KVStringPairClass : public KVPairClass  // NAME 5 thunk confirmed
 {
 public:
 	KVStringPairClass(const char *key, KVStringAccessorClass *accessor, bool even = true, bool odd = true);	// 0x4B7FC0  // NAME 2 builder [key 2, accessor 2, even 2, odd 2]
-	private: KVStringPairClass(const KVStringPairClass &that); public:							// 0x4B8170 (line 44)  // NAME 5: thunk order confirmed, binary.md 5.11
+	private: KVStringPairClass(const KVStringPairClass &that); public:							// 0x4B8170 (line 44)  // NAME 5 thunk confirmed [that 2]
 	virtual ~KVStringPairClass();													// +0x00 0x4B80E0 (deleting 0x4B80B0)
 	virtual KVPairClass *Clone() const;											// +0x04 0x4B8250
 	virtual const char *Get_Type_Name() const { return "char *"; }									// +0x08 0x4B8090  // NAME 2 builder
-	virtual char *Get_Value_String(char *buf, int size) const;				// +0x0C 0x4B8360
+	virtual char *Get_Value(char *buf, int size) const;				// +0x0C 0x4B8360  // NAME 5 thunk probable [buf 1, size 2] ; was Get_Value_String
 	virtual bool Set_Value(const char *text);							// +0x10 0x4B83A0	// NAME 5 thunk probable; was Set_Value_String
 	virtual bool Is_Changed() const;												// +0x14 0x4B83D0
 	virtual void Update_Saved();													// +0x18 0x4B8450
 
-	KVStringAccessorClass *Accessor;		// +0x0C  // NAME 3 agree qwen+sonnet: after the assert's parameter accessor (kv_pair_string.cpp)
+	KVStringAccessorClass *Accessor;		// +0x0C  // NAME 5 assert: kv_pair_string.cpp l.44
 	char *Unknown10;					// +0x10 the saved value (strdup)
 };
 

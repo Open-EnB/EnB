@@ -244,7 +244,7 @@ void CharacterViewClass::Init()
 	}
 
 	EnvironmentMapManager = new EnvironmentMapManagerClass;
-	EnvironmentMapManager->Load("envmaps.ini");
+	EnvironmentMapManager->Init("envmaps.ini");
 	EnvironmentMapManager->Unknown_760770(100000, true);
 	Unknown_67BF20();
 	TargetGlowColor = Glow_Colors[0];
@@ -363,7 +363,7 @@ void CharacterViewClass::Shutdown()
 // 0x679930: the avatars' +0x1C4 is their first own virtual (Null3DObjClass's table ends at +0x1C0)
 int CharacterViewClass::Render(bool on)
 {
-	Unknown_67CBD0();
+	Process_Speech();
 
 	Matrix3D tm = SceneCamera->Get_Transform();	// NAME 2 builder: the camera's transform
 	tm.Rotate_X(-WWMATH_PI / 2.0f);
@@ -451,7 +451,7 @@ int CharacterViewClass::Render(bool on)
 }
 
 // 0x67A210
-void CharacterViewClass::Unknown_18(bool on)
+void CharacterViewClass::On_Focus(bool on)  // NAME 5 thunk confirmed [on 1]
 {
 	if (CurrentInterface) {
 		if (on) {
@@ -486,7 +486,7 @@ void CharacterViewClass::Unknown_67A290(const Vector3 &position, const Vector3 &
 void CharacterViewClass::Unknown_67A300()
 {
 	if (CurrentInterface) {
-		Unknown_18(false);
+		On_Focus(false);
 		CurrentInterface->Change_View(NULL, 0);
 		REF_PTR_RELEASE(CurrentInterface);
 	}
@@ -506,7 +506,7 @@ void CharacterViewClass::Unknown_67A370(int mode)
 	PreviousMode = Mode;
 	Mode = mode;
 	Init_Interface();
-	Unknown_18(true);
+	On_Focus(true);
 }
 
 // 0x67A3F0
@@ -1385,10 +1385,10 @@ static inline void Unknown_Inline_Pop(std::deque<std::string> &queue)
 }
 
 // 0x67CBD0
-void CharacterViewClass::Unknown_67CBD0()
+void CharacterViewClass::Process_Speech()
 {
 	SoundLibrary::Update_Dialog();
-	if (SoundLibrary::Is_Dialog_Playing() || DialogQueue.size() == 0) {
+	if (SoundLibrary::Is_Dialog_Active() || DialogQueue.size() == 0) {
 		return;
 	}
 	std::string name = DialogQueue.front();

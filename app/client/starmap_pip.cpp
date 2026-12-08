@@ -77,7 +77,7 @@ StarmapPIPClass::StarmapPIPClass(SpaceClientClass *client) :
 // @0x7BFF20
 StarmapPIPClass::~StarmapPIPClass()
 {
-	IntOptionStruct *option = OptionManagerClass::Instance->Find_Int("Starmap_ShowCoords");
+	OptionIntClass *option = OptionManagerClass::Instance->Find_Int("Starmap_ShowCoords");  // NAME 2 builder
 	if (option) {
 		option->Set_Value(ShowCoords);
 	}
@@ -85,7 +85,7 @@ StarmapPIPClass::~StarmapPIPClass()
 	if (option) {
 		option->Set_Value(LabelMode);
 	}
-	OptionManagerClass::Instance->Save();
+	OptionManagerClass::Instance->Save_Options();
 	Unknown_7C2280();
 	delete TargetLabel;
 	TargetLabel = NULL;
@@ -145,7 +145,7 @@ void StarmapPIPClass::Unknown_24(bool modified)
 			((SpaceClientClass *)Client->As_Space_Client())->Unknown_74D990(CHAT_TYPE_CONTEXT, "Starmap PIP will now not display any labels.", 0);
 			break;
 	}
-	IntOptionStruct *option = OptionManagerClass::Instance->Find_Int("Starmap_Label");
+	OptionIntClass *option = OptionManagerClass::Instance->Find_Int("Starmap_Label");  // NAME 2 builder
 	if (option) {
 		option->Set_Value(LabelMode);
 	}
@@ -375,7 +375,7 @@ void StarmapPIPClass::Update_Object(RadarSystemDataCacheClass *entry)
 	position.X = position.X / ViewportSize.X + 0.5f;
 	position.Y = 0.5f - position.Y / ViewportSize.Y;
 	float angle = co->Unknown_28(true).Get_Z_Rotation() - WWMATH_PI / 2.0f;
-	sdata->Update_Transform(map_pos, position, angle, CurMult, co->Is_Ship());
+	sdata->Set_Icon_Position(map_pos, position, angle, CurMult, co->Is_Ship());
 	if (MouseTarget && position.X >= 0.0f && position.X <= 1.0f && position.Y >= 0.0f && position.Y <= 1.0f) {
 		MouseTarget->Test(sdata, Vector3(position.X, position.Y, -1.0f), radius * CurMult, MouseTarget->Get_Half_Size().X);
 	}
@@ -404,14 +404,14 @@ void StarmapPIPClass::Unknown_7C0910(ClientObjectClass *target, NavigationListBu
 }
 
 // @0x7C0AF0
-bool StarmapPIPClass::Unknown_0C(bool on)
+bool StarmapPIPClass::Activate(bool on)  // NAME 2 builder
 {
 	if (on) {
 		Unknown60 = Client->AvatarID;
 	} else {
 		Unknown_7C2280();
 	}
-	return(MapPIPClass::Unknown_0C(on));
+	return(MapPIPClass::Activate(on));
 }
 
 

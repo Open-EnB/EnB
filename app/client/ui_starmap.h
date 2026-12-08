@@ -25,11 +25,11 @@
 class NavigationListClass;
 class GalaxyMapPIPClass;
 class DynamicWindowInterface;
-class ButtonGadgetClass;
+class UIMeshBttnClass;
 class HAnimClass;
 class SpaceClientClass;
 
-class StarmapInterface : public InterfaceMemberClass  // NAME 5: thunk order A, binary.md 5.11
+class StarmapInterface : public InterfaceMemberClass  // NAME 5 thunk confirmed
 {
 public:
 	StarmapInterface(SpaceClientClass *client);					// 0x7C63D0  // NAME 3 agree qwen+sonnet [client]: neutral
@@ -39,7 +39,7 @@ public:
 	virtual void Deactivate();							// +0x5C 0x7C8440	// NAME 5 thunk confirmed; was Unknown_5C
 	virtual void Update_Render();							// +0x60 0x7C8980 (per frame)  // NAME 5 thunk confirmed; was Unknown_60: 19 of 25 hierarchy slots land, chance 3.7e-20 (FS 2026-12-04); hash-identical to Kill_Clear_Gadget: the code (a per-frame update) chooses
 	virtual bool Process_Input(int key);					// +0x68 0x7C8490  // NAME 2 [key]: InterfaceMemberClass's  // NAME 2 d24: override of the NAME 5 virtual
-	virtual void Add_Keys(ControlKeysManager *manager);	// +0x70 0x7C7B40 (FAIL_IF '!manager')  // NAME 3 agree qwen+sonnet [manager 2 builder]; was Unknown_70: the FAIL_IF's
+	virtual void Install_Control_Keys(ControlKeysManager *manager);	// +0x70 0x7C7B40 (FAIL_IF '!manager')  // NAME 3 agree qwen+sonnet [manager 2 builder]; was Unknown_70: the FAIL_IF's
 	virtual void Remove_Control_Keys(ControlKeysManager *manager);	// +0x74 0x7C7EA0 (FAIL_IF '!manager')	// NAME 5 thunk confirmed [manager 2]; was Set_Control_Keys: override of the slot the rows name (0x405862, 0x40816B, 0x40B0F5); override of the NAME 5 virtual
 
 	float Get_Current_Frame() { return(CurrentFrame); }				// (the x87 load before the inlined 0x7C8E00)  // NAME 3 agree qwen+sonnet; was Get_Frame: what it does
@@ -54,9 +54,9 @@ public:
 	bool Unknown_7C91A0();								// 0x7C91A0 (the "Dest: " label; 0x7C8980 every frame)
 	void Unknown_7C94C0(bool on);						// 0x7C94C0 (the current PIP on or off)  // NAME 3 agree qwen+sonnet [on]: MapPIPClass::Unknown_0C's
 
-	RefCountPtr<RenderObjClass> InterfaceMesh;			// +0x84  // NAME 2 builder: the FAIL_IF's
-	RefCountPtr<RenderObjClass> Viewport;				// +0x88  // NAME 3 agree qwen+sonnet: the FAIL_IF's
-	RefCountPtr<HAnimClass> MeshAnim;					// +0x8C  // NAME 2 builder: the FAIL_IF's
+	RefCountPtr<RenderObjClass> InterfaceMesh;			// +0x84  // NAME 5 assert: ui_starmap.cpp l.211
+	RefCountPtr<RenderObjClass> Viewport;				// +0x88  // NAME 5 assert: ui_starmap.cpp l.214
+	RefCountPtr<HAnimClass> MeshAnim;					// +0x8C  // NAME 5 assert: ui_starmap.cpp l.217
 	float CurrentFrame;										// +0x90 (0x7C8E00)  // NAME 3 agree qwen+sonnet; was Frame: what it holds
 	float MaxFrame;										// +0x94 (the option 'Starmap_MaxFrame')  // NAME 3 agree qwen+sonnet: the option's
 	float MinFrame;										// +0x98 (the option 'Starmap_MinFrame')  // NAME 3 agree qwen+sonnet: the option's
@@ -64,20 +64,20 @@ public:
 	StarmapPIPClass *StarmapPip;						// +0xA0  // NAME 3 agree qwen+sonnet: what it holds
 	GalaxyMapPIPClass *GalaxyMapPip;					// +0xA4  // NAME 3 agree qwen+sonnet: what it holds
 	MapPIPClass *CurrentPip;							// +0xA8 (one of the two)  // NAME 3 agree qwen+sonnet: what it holds
-	RefCountPtr<FontSys> DestinationFont;				// +0xAC  // NAME 3 agree qwen+sonnet: the assert's
-	RefCountPtr<FontSys> SectorFont;					// +0xB0  // NAME 2 builder: the assert's
-	RefCountPtr<FontSys> SystemTitle;					// +0xB4  // NAME 2 builder: the assert's
-	RefCountPtr<FontSys> SystemName;					// +0xB8  // NAME 2 builder: the assert's
-	RefCountPtr<FontSys> SectorTitle;					// +0xBC  // NAME 2 builder: the assert's
-	RefCountPtr<FontSys> SectorName;					// +0xC0  // NAME 2 builder: the assert's
-	RefCountPtr<FontSys> StarbaseTitle;					// +0xC4  // NAME 2 builder: the assert's
-	RefCountPtr<FontSys> StarbaseName;					// +0xC8  // NAME 2 builder: the assert's
+	RefCountPtr<FontSys> DestinationFont;				// +0xAC  // NAME 5 assert: ui_starmap.cpp l.232
+	RefCountPtr<FontSys> SectorFont;					// +0xB0  // NAME 5 assert: ui_starmap.cpp l.233
+	RefCountPtr<FontSys> SystemTitle;					// +0xB4  // NAME 5 assert: ui_starmap.cpp l.234
+	RefCountPtr<FontSys> SystemName;					// +0xB8  // NAME 5 assert: ui_starmap.cpp l.235
+	RefCountPtr<FontSys> SectorTitle;					// +0xBC  // NAME 5 assert: ui_starmap.cpp l.236
+	RefCountPtr<FontSys> SectorName;					// +0xC0  // NAME 5 assert: ui_starmap.cpp l.237
+	RefCountPtr<FontSys> StarbaseTitle;					// +0xC4  // NAME 5 assert: ui_starmap.cpp l.238
+	RefCountPtr<FontSys> StarbaseName;					// +0xC8  // NAME 5 assert: ui_starmap.cpp l.239
 	unsigned long DestinationID;							// +0xCC (the id the label shows)  // NAME 3 agree qwen+sonnet; was Destination: what it holds
 	RefCountPtr<RenderObjClass> ResizeUp;				// +0xD0 ('RESIZE_UP')  // NAME 2: the sub-object's
 	RefCountPtr<RenderObjClass> ResizeDown;				// +0xD4 ('RESIZE_DOWN')  // NAME 2: the sub-object's
 	RefCountPtr<DynamicWindowInterface> StarmapHowToWindow;		// +0xD8 ('STARMAP_HOW_TO')  // NAME 3 agree qwen+sonnet; was HowToStarmap: what it holds
 	RefCountPtr<DynamicWindowInterface> GalaxyMapHowToWindow;	// +0xDC ('STARMAP_HOW_TO')  // NAME 3 agree qwen+sonnet; was HowToGalaxyMap: what it holds
-	ButtonGadgetClass *Buttons[7];						// +0xE0 (0xB9F8B8's)  // NAME 3 agree qwen+sonnet: what it holds
+	UIMeshBttnClass *Buttons[7];						// +0xE0 (0xB9F8B8's)  // NAME 3 agree qwen+sonnet: what it holds
 	int ZoomDirection;									// +0xFC (0x7C8980 zooms while it is not 0)  // NAME 2: what it holds
 	int Unknown100;										// +0x100 (0x7C8E50: the galaxy map's +0x7C last seen)
 };

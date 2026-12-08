@@ -42,17 +42,17 @@ int GalaxyMapPacketClass::Get_Debug_String(char *buffer, int)  // NAME 5 thunk c
 	return(sprintf(buffer, "%s {Type=%d Size=%d Channel(PlayerID)=%d Data=%0.40s}", "GalaxyMapPacketClass", Type, Size, Channel, Data));
 }
 
-GalaxyMapRequestPacketClass::GalaxyMapRequestPacketClass(int type, LinearBuffer &buffer, int channel, bool b) : GalaxyMapPacketClass(type, buffer, channel), Unknown1C(b)
+GalaxyMapInitPacketClass::GalaxyMapInitPacketClass(int type, LinearBuffer &buffer, int channel, bool b) : GalaxyMapPacketClass(type, buffer, channel), Unknown1C(b)  // NAME 2 builder [type 2, buffer 1, channel 2, b 1]
 {
 }
 
-GalaxyMapRequestPacketClass::GalaxyMapRequestPacketClass(PacketClass *raw) : GalaxyMapPacketClass(raw), Unknown1C(false)
+GalaxyMapInitPacketClass::GalaxyMapInitPacketClass(PacketClass *raw) : GalaxyMapPacketClass(raw), Unknown1C(false)  // NAME 2 builder [raw 1]
 {
 	raw->Get_Data(&Channel, sizeof(Channel));
 	raw->Get_Data(&Unknown1C, sizeof(Unknown1C));
 }
 
-PacketClass *GalaxyMapRequestPacketClass::Encode()
+PacketClass *GalaxyMapInitPacketClass::Encode()
 {
 	PacketClass *raw = GalaxyMapPacketClass::Encode();
 	raw->Add_Data(&Channel, sizeof(Channel));
@@ -60,7 +60,7 @@ PacketClass *GalaxyMapRequestPacketClass::Encode()
 	return(raw);
 }
 
-int GalaxyMapRequestPacketClass::Get_Data_Size()
+int GalaxyMapInitPacketClass::Get_Data_Size()  // NAME 2 builder
 {
 	return(GalaxyMapPacketClass::Get_Data_Size() + sizeof(Channel) + sizeof(Unknown1C));
 }

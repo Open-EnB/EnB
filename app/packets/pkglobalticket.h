@@ -24,7 +24,7 @@ class GlobalTicketPacketClass : public VirtualPacketClass  // NAME 3 agree qwen+
 public:
 	GlobalTicketPacketClass(int status, const CharacterTicketClass &ticket);	// 0x867520  // NAME 3 agree qwen+sonnet [status 2, ticket 2]
 	GlobalTicketPacketClass(PacketClass *raw);	// 0x867650
-	virtual PacketClass *Encode();	// +0x04 0x867710  // NAME 5: thunk order confirmed, binary.md 5.11
+	virtual PacketClass *Encode();	// +0x04 0x867710  // NAME 5 thunk confirmed
 	virtual bool Process_Packet(void *client);	// +0x08 0x76B730 (tsk_login.cpp)
 	virtual int Get_Data_Size();	// +0x0C 0x8677E0
 	virtual int Get_Debug_String(char *buffer, int len);	// +0x10 0x867800  // NAME 5 thunk confirmed [buffer 2, len 2]; was Print

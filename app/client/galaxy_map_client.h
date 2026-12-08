@@ -23,14 +23,14 @@ class LinearBuffer;
 class BitSet;
 
 // vtable 0xB057E8 (the deleting destructor 0x7A4970, GalaxyMapClass::Clear), 0xCC bytes
-class GalaxyMapClient : public GalaxyMapClass  // NAME 5: thunk order A, binary.md 5.11
+class GalaxyMapClient : public GalaxyMapClass  // NAME 5 thunk confirmed
 {
 public:
 	GalaxyMapClient();																// 0x7A4830
 	virtual ~GalaxyMapClient();													// 0x7A49A0
 
 	void Load_Ini();																	// 0x7A4B10  // NAME 2: reads galaxy_map_c.ini's [GalaxyMap]
-	void Unknown_7A4C50(SpaceClientClass *sclient, LinearBuffer &buffer);				// 0x7A4C50 (type 4)  // NAME 3 agree qwen+sonnet [buffer, sclient 1 neutral]: what the handler passes
+	void Unknown_7A4C50(SpaceClientClass *client, LinearBuffer &buffer);				// 0x7A4C50 (type 4)  // NAME 3 agree qwen+sonnet [buffer, client 5 assert, Unknown_7A4C50 3]: what the handler passes
 	void Add_System(LinearBuffer &buffer);									// 0x7A4FC0 (type 5: a system)  // NAME 5 thunk [buffer 3 agree]: the packet's data / thunk order probable, binary.md 5.11
 	void Add_Sector(LinearBuffer &buffer);									// 0x7A50A0 (types 6, 7, 8, 11: a sector)  // NAME 5 thunk [buffer 3 agree]: the packet's data / thunk order probable, binary.md 5.11
 	void Add_Gate(LinearBuffer &buffer);									// 0x7A5180 (type 9: a gate)  // NAME 5 thunk [buffer 3 agree]: the packet's data / thunk order probable, binary.md 5.11

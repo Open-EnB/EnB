@@ -96,7 +96,7 @@ VerbInterface::VerbInterface(UIViewClass *view, const LayerClass &layer, UIMeshC
 	VerbMangerPtr(NULL),
 	ButtonCount(0)
 {
-	VerbMangerPtr = ((SpaceClientClass *)((Unknown65B810ViewClass *)view)->Client->As_Space_Client())->VerbManager;
+	VerbMangerPtr = ((SpaceClientClass *)((UIClientViewClass *)view)->Client->As_Space_Client())->VerbManager;
 
 
 
@@ -331,7 +331,7 @@ void VerbInterface::Update_Verbs(const std::set<VerbEnum> &adds, const std::set<
 		if (arg == 0 || arg >= 0xFFFF) {
 			arg = 0xFFFF;
 		}
-		Update_Verb((VerbEnum)(Verb_Type(*it) + arg));
+		Refresh_Verb((VerbEnum)(Verb_Type(*it) + arg));
 	}
 	for (std::set<VerbEnum>::const_iterator it2 = adds.begin(); it2 != adds.end(); it2++) {	// NAME 2 builder: the walk over the set
 		Add_Verb_Button(*it2);
@@ -410,11 +410,11 @@ void VerbInterface::Add_Verb_Button(VerbEnum verb)
 			ButtonCount++;
 		}
 	}
-	Update_Verb(verb);
+	Refresh_Verb(verb);
 }
 
 
-void VerbInterface::Update_Verb(VerbEnum verb)
+void VerbInterface::Refresh_Verb(VerbEnum verb)  // NAME 5 thunk probable [verb 2]
 {
 	UIVerbButtonClass *vb = Find_Button(verb);
 
@@ -455,7 +455,7 @@ void VerbInterface::Clear_Buttons()
 
 
 UIVerbButtonClass::UIVerbButtonClass(VerbEnum verb, RenderObjClass *robj, const LayerClass &layer) :
-	ButtonGadgetClass(robj, layer, GadgetClass::LEFTPRESS | GadgetClass::LEFTRELEASE | GadgetClass::RIGHTPRESS | GadgetClass::RIGHTRELEASE, 3),
+	UIMeshBttnClass(robj, layer, GadgetClass::LEFTPRESS | GadgetClass::LEFTRELEASE | GadgetClass::RIGHTPRESS | GadgetClass::RIGHTRELEASE, 3),
 	HasFlashed(false)
 {
 	Set_Verb(verb);
@@ -505,7 +505,7 @@ void UIVerbButtonClass::Stop_Flash()
 **	'e:\build\beta\G\app\Client\ui_verb.cpp' (0xB8C43C). The object is 0x6580B0-0x65A01A: the literals start
 **	with 'VerbMangerPtr' (0xB8C42C), the adjustor thunks 0x659FF0 / 0x65A000 / 0x65A010 close it before the
 **	JWEB window (0x65A020). The thunks 0x658090 / 0x6580A0 before it go to 0x6572C0: ui_vault.cpp's object.
-**	Clear_Buttons, Find_Button and Update_Verb have no callers: the client inlines them everywhere, and they stay
+**	Clear_Buttons, Find_Button and Refresh_Verb have no callers: the client inlines them everywhere, and they stay
 **	non-inline definitions. Clear_Buttons sits at VC6's auto-inline limit: Buttons.clear() keeps it inlinable,
 **	erase(begin, end) or one more call stops it. char text[129] with a size of 128 gives the frame's 0x84.
 **	2026-11-28 (E5): Clear_Buttons tests Verb_Count (a one-line layer over size()): Set_Client_Object's first copy then

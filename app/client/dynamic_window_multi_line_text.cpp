@@ -122,11 +122,11 @@ void DynamicWindowMultiLineTextClass::Invalidate()
 {
 	Dirty = true;
 	if (Parent != NULL) {
-		Parent->Child_Changed(*this);
+		Parent->On_Child_Modified(*this);
 	}
 }
 
-bool DynamicWindowMultiLineTextClass::Is_Dirty()
+bool DynamicWindowMultiLineTextClass::Is_Modified()  // NAME 2 builder
 {
 	return Dirty;
 }
@@ -163,12 +163,12 @@ void DynamicWindowMultiLineTextClass::Layout(const Vector2 &position, const Vect
 	Position_Lines();
 }
 
-Vector2 DynamicWindowMultiLineTextClass::Get_Size()
+Vector2 DynamicWindowMultiLineTextClass::Get_Current_Size()  // NAME 2 builder
 {
 	return Size;
 }
 
-void DynamicWindowMultiLineTextClass::Get_Bounds(AABoxClass &box)
+void DynamicWindowMultiLineTextClass::Get_Bounding_Box(AABoxClass &box)  // NAME 2 builder [box 2]
 {
 	box.Extent.X = Size.X * 0.5f;
 	box.Extent.Y = Size.Y * 0.5f;
@@ -206,22 +206,22 @@ DynamicWindowContainerClass *DynamicWindowMultiLineTextClass::Get_Container()
 	return NULL;
 }
 
-void DynamicWindowMultiLineTextClass::Add_To_Scene(SceneClass *scene)
+void DynamicWindowMultiLineTextClass::Add_Scene(SceneClass *scene)  // NAME 2 builder [scene 2]
 {
 	if (Scene != NULL) {
-		Remove_From_Scene();
+		Remove_Scene();
 	}
 	Scene = scene;
 	int last = TopLineIndex + DisplayedLines - 1;
 	for (int i = TopLineIndex; i <= last; i++) {
-		Lines[i]->Add_To_Scene(scene);
+		Lines[i]->Add_Scene(scene);
 	}
 }
 
-void DynamicWindowMultiLineTextClass::Remove_From_Scene()
+void DynamicWindowMultiLineTextClass::Remove_Scene()  // NAME 2 builder
 {
 	for (std::vector< RefCountPtr<DynamicWindowElement> >::iterator it = Lines.begin(); it != Lines.end(); ++it) {
-		(*it)->Remove_From_Scene();
+		(*it)->Remove_Scene();
 	}
 	Scene = NULL;
 }
@@ -231,15 +231,15 @@ SceneClass *DynamicWindowMultiLineTextClass::Peek_Scene() const
 	return Scene;
 }
 
-void DynamicWindowMultiLineTextClass::Set_Level(int level)
+void DynamicWindowMultiLineTextClass::Set_Sort_Level(int level)  // NAME 2 builder [level 2]
 {
 	Level = level;
 	for (std::vector< RefCountPtr<DynamicWindowElement> >::iterator it = Lines.begin(); it != Lines.end(); ++it) {
-		(*it)->Set_Level(Level);
+		(*it)->Set_Sort_Level(Level);
 	}
 }
 
-int DynamicWindowMultiLineTextClass::Get_Level()
+int DynamicWindowMultiLineTextClass::Get_Sort_Level()  // NAME 2 builder
 {
 	return Level;
 }
@@ -250,7 +250,7 @@ void DynamicWindowMultiLineTextClass::Set_Position(const Vector2 &position)
 	Position_Lines();
 }
 
-void DynamicWindowMultiLineTextClass::Child_Changed(DynamicWindowElement &child)
+void DynamicWindowMultiLineTextClass::On_Child_Modified(DynamicWindowElement &child)  // NAME 5 thunk probable [child 2]
 {
 	Invalidate();
 }
@@ -269,7 +269,7 @@ void DynamicWindowMultiLineTextClass::Child_Changed(DynamicWindowElement &child)
 
 
 
-void DynamicWindowMultiLineTextClass::Remove_All_Children(bool recursive)
+void DynamicWindowMultiLineTextClass::Remove_All(bool recursive)  // NAME 5 thunk probable [recursive 2]
 {
 	G_ASSERT(0);
 }
@@ -278,7 +278,7 @@ void DynamicWindowMultiLineTextClass::Remove_All_Children(bool recursive)
 
 
 
-bool DynamicWindowMultiLineTextClass::Remove_Child(const RefCountPtr<DynamicWindowElement> &child)
+bool DynamicWindowMultiLineTextClass::Remove(const RefCountPtr<DynamicWindowElement> &child)  // NAME 2 builder [child 2]
 {
 	G_ASSERT(0);
 	return false;
@@ -286,7 +286,7 @@ bool DynamicWindowMultiLineTextClass::Remove_Child(const RefCountPtr<DynamicWind
 
 void DynamicWindowMultiLineTextClass::Refresh()
 {
-	Vector2 size = Get_Size();
+	Vector2 size = Get_Current_Size();  // NAME 2 builder
 	if (size.Y > 0) {
 		if (Size.X > 0) {
 			Split_Lines(Size.X);
@@ -298,7 +298,7 @@ void DynamicWindowMultiLineTextClass::Refresh()
 void DynamicWindowMultiLineTextClass::Clear_Lines()
 {
 	for (std::vector< RefCountPtr<DynamicWindowElement> >::iterator it = Lines.begin(); it != Lines.end(); ++it) {
-		(*it)->Remove_From_Scene();
+		(*it)->Remove_Scene();
 		(*it)->Clear_Parent();
 	}
 	Lines.clear();
@@ -362,9 +362,9 @@ void DynamicWindowMultiLineTextClass::Split_Lines(float width)
 
 		FAIL_IF(!line_element) continue;
 		Lines.push_back(line_element);
-		line_element->Set_Level(Level);
+		line_element->Set_Sort_Level(Level);
 		if (shown < DisplayedLines) {
-			line_element->Add_To_Scene(Scene);
+			line_element->Add_Scene(Scene);
 			shown++;
 		}
 		line_element->Set_Parent(this);
@@ -378,8 +378,8 @@ void DynamicWindowMultiLineTextClass::Scroll_Up()
 {
 	FAIL_IF(TopLineIndex <= 0) return;
 	TopLineIndex--;
-	Lines[TopLineIndex + DisplayedLines]->Remove_From_Scene();
-	Lines[TopLineIndex]->Add_To_Scene(Scene);
+	Lines[TopLineIndex + DisplayedLines]->Remove_Scene();
+	Lines[TopLineIndex]->Add_Scene(Scene);
 	Position_Lines();
 }
 
@@ -396,9 +396,9 @@ void DynamicWindowMultiLineTextClass::Scroll_Up()
 void DynamicWindowMultiLineTextClass::Scroll_Down()
 {
 	FAIL_IF(Lines.size() > TopLineIndex + DisplayedLines) return;
-	Lines[TopLineIndex]->Remove_From_Scene();
+	Lines[TopLineIndex]->Remove_Scene();
 	TopLineIndex++;
-	Lines[TopLineIndex + DisplayedLines - 1]->Add_To_Scene(Scene);
+	Lines[TopLineIndex + DisplayedLines - 1]->Add_Scene(Scene);
 	Position_Lines();
 }
 

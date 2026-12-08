@@ -25,19 +25,19 @@ MenuInterfaceClass::~MenuInterfaceClass()
 // 0x5B7C40
 void MenuInterfaceClass::One_Time()
 {
-	ButtonGadgetClass *button = new ButtonGadgetClass(InterfaceMesh, "MU01A.OPTION1", Layer, GadgetClass::LEFTPRESS | GadgetClass::LEFTRELEASE, 3);	// NAME 2 builder
+	UIMeshBttnClass *button = new UIMeshBttnClass(InterfaceMesh, "MU01A.OPTION1", Layer, GadgetClass::LEFTPRESS | GadgetClass::LEFTRELEASE, 3);	// NAME 2 builder
 	Unknown64.Unknown_6870E0(button, 1, View, 1, 0);
 	Unknown_5BB4F0(button);
-	button = new ButtonGadgetClass(InterfaceMesh, "MU01A.OPTION2", Layer, GadgetClass::LEFTPRESS | GadgetClass::LEFTRELEASE, 3);
+	button = new UIMeshBttnClass(InterfaceMesh, "MU01A.OPTION2", Layer, GadgetClass::LEFTPRESS | GadgetClass::LEFTRELEASE, 3);
 	Unknown64.Unknown_6870E0(button, 2, View, 1, 0);
 	Unknown_5BB4F0(button);
-	button = new ButtonGadgetClass(InterfaceMesh, "MU01A.OPTION3", Layer, GadgetClass::LEFTPRESS | GadgetClass::LEFTRELEASE, 3);
+	button = new UIMeshBttnClass(InterfaceMesh, "MU01A.OPTION3", Layer, GadgetClass::LEFTPRESS | GadgetClass::LEFTRELEASE, 3);
 	Unknown64.Unknown_6870E0(button, 3, View, 1, 0);
 	Unknown_5BB4F0(button);
-	button = new ButtonGadgetClass(InterfaceMesh, "MU01A.OPTION4", Layer, GadgetClass::LEFTPRESS | GadgetClass::LEFTRELEASE, 3);
+	button = new UIMeshBttnClass(InterfaceMesh, "MU01A.OPTION4", Layer, GadgetClass::LEFTPRESS | GadgetClass::LEFTRELEASE, 3);
 	Unknown64.Unknown_6870E0(button, 4, View, 1, 0);
 	Unknown_5BB4F0(button);
-	button = new ButtonGadgetClass(InterfaceMesh, "MU01A.OPTION5", Layer, GadgetClass::LEFTPRESS | GadgetClass::LEFTRELEASE, 3);
+	button = new UIMeshBttnClass(InterfaceMesh, "MU01A.OPTION5", Layer, GadgetClass::LEFTPRESS | GadgetClass::LEFTRELEASE, 3);
 	Unknown64.Unknown_6870E0(button, 5, View, 1, 0);
 	Unknown_5BB4F0(button);
 	Initialize();

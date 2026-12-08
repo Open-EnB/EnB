@@ -20,15 +20,15 @@
 
 #include "..\..\kernel\kernel.h"
 
-class MainMenuTaskClass : public KernelTaskClass  // NAME 5: thunk order A, binary.md 5.11
+class MainMenuTaskClass : public KernelTaskClass  // NAME 5 thunk confirmed
 {
 public:
 	MainMenuTaskClass();									// 0x76BC50 (the implicit destructor 0x76BCF0, scalar deleting 0x76BCC0)
 	virtual bool Accept_Focus();						// +0x28 0x76BD10
 	virtual bool Yield_Focus();							// +0x2C 0x76BD30: only once the login task is started
 	virtual bool Should_Delete() { return true; }	// +0x44 0x76BC80	// NAME 5 thunk confirmed; was Delete_On_Remove
-	virtual int Get_Run_Interval() { return 0; }			// +0x34 0x76BCA0	// NAME 3 agree qwen+sonnet; was Get_Interval
-	virtual void Pre_Run();								// +0x38 0x76BD70: event 0x43 to Handle_Input
+	virtual int Get_Interval() { return 0; }			// +0x34 0x76BCA0	// NAME 5 thunk confirmed; was Get_Run_Interval
+	virtual void Process_Input();  // NAME 2 builder: +0x38 0x76BD70: event 0x43 to Handle_Input
 
 	void Handle_Input(KernelEventClass *event);			// 0x76BDB0  // NAME 2: what it does
 

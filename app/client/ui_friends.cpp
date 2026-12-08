@@ -80,7 +80,7 @@ FriendsInterface::FriendsInterface(SpaceClientClass *client) :
 	}
 }
 
-// BoolOptionStruct's Get_Value / Set_Value load the option's value first, as the client (the dead Unknown0B0.Peek() reads once here are not needed since 2026-12-04, DV2)
+// OptionBoolClass's Get_Value / Set_Value load the option's value first, as the client (the dead Unknown0B0.Peek() reads once here are not needed since 2026-12-04, DV2)
 // 0x58F450
 FriendsInterface::~FriendsInterface()
 {
@@ -92,10 +92,10 @@ FriendsInterface::~FriendsInterface()
 	}
 	if (OptionManagerClass::Get_Instance()) {
 		OptionManagerClass *options = OptionManagerClass::Get_Instance();	// NAME 2 builder: the option manager instance
-		BoolOptionStruct *option = options->Find_Bool("RestrictedStatus");
+		OptionBoolClass *option = options->Find_Bool("RestrictedStatus");  // NAME 2 builder
 		if (option && option->Get_Value() != RestrictedStatus) {
 			option->Set_Value(RestrictedStatus);
-			options->Save();
+			options->Save_Options();
 		}
 	}
 }
@@ -302,7 +302,7 @@ void FriendsInterface::Update_List_Slider()	// NAME 5 thunk confirmed; was Unkno
 		Top = top;
 		Update_Slots();
 	}
-	Slider->Unknown_66FD80(false);
+	Slider->Refresh(false);
 }
 
 // 0x590550

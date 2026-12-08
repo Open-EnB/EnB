@@ -211,7 +211,7 @@ const SkillAbilitiesStruct &SkillAbilityNamesDatabase::Get_Skill_Abilities(int s
 // 0x815690
 TextureClass *SkillAbilityNamesDatabase::Get_Ability_Icon(int ability_idx, Vector3 *color)
 {
-	FAIL_IF((unsigned int)ability_idx >= _AllAbilities.size()) return(NULL);
+	FAIL_IF(ability_idx >= _AllAbilities.size()) return(NULL);
 	Unknown815320Struct *ability = Get_Ability(ability_idx);
 	if (color) {
 		*color = ability->Color;

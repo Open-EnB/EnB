@@ -277,7 +277,7 @@ void LandClass::Lightmap_Thread(void *land)	// NAME 2 builder [land 2]
 	((LandClass *)land)->Apply_Colors();
 }
 
-void LandClass::Swap_Lightmaps(void)
+void LandClass::Swap_Textures(void)
 {
 	LightmapSwapCount++;
 	LightmapTextures[BackLightmap]->Clean();
@@ -303,7 +303,7 @@ void LandClass::Update_Lightmap_Full(const LandLightingStruct &lighting)	// NAME
 	Compute_Lighting();
 	Apply_Colors();
 	Upload_Lightmap(min, max);
-	Swap_Lightmaps();
+	Swap_Textures();
 }
 
 void LandClass::Update_Lightmap_ManualThreaded(const LandLightingStruct &lighting)	// NAME 2 builder [lighting 2]
@@ -319,7 +319,7 @@ void LandClass::Update_Lightmap_ManualThreaded(const LandLightingStruct &lightin
 		return;
 	}
 	if (CursorY == size) {
-		Swap_Lightmaps();
+		Swap_Textures();
 		CursorY = 0;
 		CursorX = 0;
 		Set_Lighting(lighting);
@@ -350,7 +350,7 @@ void LandClass::Update_Lightmap_Threaded(const LandLightingStruct &lighting)	// 
 		int y = CursorY;	// NAME 1 neutral
 		int size = Field->Get_Size();	// NAME 2 builder
 		if (y == size) {
-			Swap_Lightmaps();
+			Swap_Textures();
 			CursorY = 0;
 			CursorX = 0;
 			ThreadDone = false;
@@ -697,7 +697,7 @@ static const float LandNormalTable[256][3] = {
 };
 
 // The index of the table normal nearest a vertex normal (largest dot product, first wins ties); 0x46F120 inlines it eight times
-unsigned char LandClass::Nearest_Normal(const Vector3 &n)
+unsigned char LandClass::Quantize_Normal(const Vector3 &n)  // NAME 5 thunk probable [n 1]
 {
 	unsigned char best_index = 0;
 	float best = -1.0f;
@@ -770,7 +770,7 @@ void LandClass::Unknown_46F120(void)
 			Vector3 c6 = Vector3::Cross_Product(v02, v01);
 			Vector3 c7 = Vector3::Cross_Product(v01, v00);
 			Land_Normalize(n, c0 + c1 + c2 + c3 + c4 + c5 + c6 + c7);
-			NormalIndices[index] = Nearest_Normal(n);
+			NormalIndices[index] = Quantize_Normal(n);
 			index += size - 1;
 		}
 		index = (size - 1) * size;
@@ -806,9 +806,9 @@ void LandClass::Unknown_46F120(void)
 			Vector3 c9 = Vector3::Cross_Product(v02, v01);
 			Vector3 c8 = Vector3::Cross_Product(v01, v00);
 			Land_Normalize(n, c8 + c9);
-			NormalIndices[index++] = Nearest_Normal(n);
+			NormalIndices[index++] = Quantize_Normal(n);
 			Land_Normalize(n, c10 + c11);
-			NormalIndices[index++] = Nearest_Normal(n);
+			NormalIndices[index++] = Quantize_Normal(n);
 		}
 		index = (size - 1) * size + 1;
 	}
@@ -844,9 +844,9 @@ void LandClass::Unknown_46F120(void)
 			Vector3 c15 = Vector3::Cross_Product(v22, v12);
 			Vector3 c14 = Vector3::Cross_Product(v12, v02);
 			Land_Normalize(n, c12 + c13);
-			NormalIndices[index] = Nearest_Normal(n);
+			NormalIndices[index] = Quantize_Normal(n);
 			Land_Normalize(n, c14 + c15);
-			NormalIndices[index + size] = Nearest_Normal(n);
+			NormalIndices[index + size] = Quantize_Normal(n);
 			index += size - 1;
 		}
 		index += 3 - size * 2;
@@ -888,13 +888,13 @@ void LandClass::Unknown_46F120(void)
 			Vector3 c20 = Vector3::Cross_Product(v02, v01);
 			Vector3 c16 = Vector3::Cross_Product(v01, v00);
 			Land_Normalize(n, c16 + c17);
-			NormalIndices[index] = Nearest_Normal(n);
+			NormalIndices[index] = Quantize_Normal(n);
 			Land_Normalize(n, c18 + c19);
-			NormalIndices[index + 1] = Nearest_Normal(n);
+			NormalIndices[index + 1] = Quantize_Normal(n);
 			Land_Normalize(n, c20 + c21);
-			NormalIndices[index + size] = Nearest_Normal(n);
+			NormalIndices[index + size] = Quantize_Normal(n);
 			Land_Normalize(n, c22 + c23);
-			NormalIndices[index + size + 1] = Nearest_Normal(n);
+			NormalIndices[index + size + 1] = Quantize_Normal(n);
 			index += 2;
 		}
 		index += size + 1;

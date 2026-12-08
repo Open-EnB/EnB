@@ -117,13 +117,13 @@ void PlayerTradeInterface::One_Time()
 	for (int id = 1; id < 5; id++) {
 		RefCountPtr<RenderObjClass> robj = Create_NEW(InterfaceMesh->Peek_Object()->Get_Sub_Object_By_Name(Unknown_B850AC[id]));	// NAME 2 builder [robj 2]: the button's sub-object
 		Unknown_496AE0(robj.Peek(), 0);
-		Buttons[id - 1] = new ButtonGadgetClass(robj.Peek(), Layer, GadgetClass::LEFTPRESS | GadgetClass::LEFTRELEASE | GadgetClass::RIGHTPRESS | GadgetClass::RIGHTRELEASE, 3);
+		Buttons[id - 1] = new UIMeshBttnClass(robj.Peek(), Layer, GadgetClass::LEFTPRESS | GadgetClass::LEFTRELEASE | GadgetClass::RIGHTPRESS | GadgetClass::RIGHTRELEASE, 3);
 		Unknown64.Unknown_6870E0(Buttons[id - 1], id, View, 1, 0);
 		Unknown_5BB4F0(Buttons[id - 1]);
 		if (Unknown_B850C4[id - 1]) {
 			RefCountPtr<FontSys> font = Create_Peek(TheFontManager->Get_Style(Unknown_B850C4[id - 1], InterfaceMesh->Peek_Mesh_Object()));
 			font->Set_Sort_Level(robj->Get_Sort_Level() - 1);
-			((ButtonGadgetClass *)Buttons[id - 1])->Set_Font_Style(font.Peek());
+			((UIMeshBttnClass *)Buttons[id - 1])->Set_Font_Style(font.Peek());
 		}
 	}
 	GadgetClass::Set_Tooltip(Buttons[1], "UI_PTRADE", "CANCEL");
@@ -131,10 +131,10 @@ void PlayerTradeInterface::One_Time()
 	GadgetClass::Set_Tooltip(Buttons[2], "UI_PTRADE", "CONFIRM");
 	GadgetClass::Set_Tooltip(Buttons[3], "UI_PTRADE", "CREDITS");
 	SpaceClientClass *sclient = Client->As_Space_Client();
-	Unknown0AC = Create_NEW(new UIInvRobjStripClass(sclient, InterfaceMesh->Peek_Object(), 6, "TRADE00A.C%02d", 15));
+	Unknown0AC = Create_NEW(new RObjInventoryInterface(sclient, InterfaceMesh->Peek_Object(), 6, "TRADE00A.C%02d", 15));
 	Unknown0AC->Set_Parent(this);
 	Unknown0AC->One_Time();
-	Unknown0B0 = Create_NEW(new UIInvRobjStripClass(sclient, InterfaceMesh->Peek_Object(), 6, "TRADE00A.X%02d", 16));
+	Unknown0B0 = Create_NEW(new RObjInventoryInterface(sclient, InterfaceMesh->Peek_Object(), 6, "TRADE00A.X%02d", 16));
 	Unknown0B0->Set_Parent(this);
 	Unknown0B0->One_Time();
 	CreditsEntry = Create_NEW(new StringEntryInterface(sclient, 0, 9));
@@ -144,8 +144,8 @@ void PlayerTradeInterface::One_Time()
 	Unknown64.Unknown_6870E0(credits, 6, View, 1, 0);
 	FAIL_IF(PlayerPIP) return;
 	FAIL_IF(OtherPIP) return;
-	PlayerPIP = new AvatarPipClass;
-	OtherPIP = new AvatarPipClass;
+	PlayerPIP = new AvatarPIPClass;
+	OtherPIP = new AvatarPIPClass;
 	Initialize();
 }
 
@@ -175,8 +175,8 @@ void PlayerTradeInterface::Activate()
 		State = UI_OPEN;
 		SpaceClientClass *sclient = Client->As_Space_Client();
 		PDAWasOpen = sclient->PDAWindow->Open_Window(false);
-		PlayerPIP->Initialize(sclient, Create_NEW(InterfaceMesh->Get_Sub_Object_By_Name("AVATAR_YOU")), 0);
-		OtherPIP->Initialize(sclient, Create_NEW(InterfaceMesh->Get_Sub_Object_By_Name("AVATAR_THEM")), 0);
+		PlayerPIP->Init(sclient, Create_NEW(InterfaceMesh->Get_Sub_Object_By_Name("AVATAR_YOU")), 0);
+		OtherPIP->Init(sclient, Create_NEW(InterfaceMesh->Get_Sub_Object_By_Name("AVATAR_THEM")), 0);
 		MeshInterfaceClass::Activate();
 		Unknown_5E3340();
 		RefCountPtr<FontSys> font = Create_Peek(TheFontManager->Get_Style("PLAYER_NAME_TRADE00", InterfaceMesh->Peek_Object()));
@@ -212,8 +212,8 @@ void PlayerTradeInterface::Deactivate()
 		Unknown_5E2F70(false);
 		Unknown_5E3050(false);
 		MeshInterfaceClass::Deactivate();
-		PlayerPIP->Unknown_7E4350();
-		OtherPIP->Unknown_7E4350();
+		PlayerPIP->Remove_Avatar();
+		OtherPIP->Remove_Avatar();
 	}
 }
 

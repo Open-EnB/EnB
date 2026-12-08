@@ -212,12 +212,12 @@ Vector3 RelativePositionalStateClass::Predict_Position(unsigned int time)
 	return(Offset + state->Predict_Position(time));
 }
 
-UnknownB027A0Class::UnknownB027A0Class() :
+TreePositionalStateClass::TreePositionalStateClass() :  // NAME 2 builder
 	Extrap(0)
 {
 }
 
-UnknownB027A0Class::~UnknownB027A0Class()
+TreePositionalStateClass::~TreePositionalStateClass()  // NAME 2 builder
 {
 	if (Extrap) {
 		delete Extrap;
@@ -225,7 +225,7 @@ UnknownB027A0Class::~UnknownB027A0Class()
 	}
 }
 
-Matrix3D UnknownB027A0Class::Get_Current_Transform(unsigned int time)
+Matrix3D TreePositionalStateClass::Get_Current_Transform(unsigned int time)
 {
 	if (!Extrap) {
 		return(Matrix3D::Identity);
@@ -237,7 +237,7 @@ Matrix3D UnknownB027A0Class::Get_Current_Transform(unsigned int time)
 	return(Matrix3D(orientation, position));
 }
 
-Vector3 UnknownB027A0Class::Get_Current_Position(unsigned int time)
+Vector3 TreePositionalStateClass::Get_Current_Position(unsigned int time)
 {
 	if (!Extrap) {
 		return(Vector3(0.0f, 0.0f, 0.0f));
@@ -246,7 +246,7 @@ Vector3 UnknownB027A0Class::Get_Current_Position(unsigned int time)
 	return(Extrap->Get_Position(time));
 }
 
-Vector3 UnknownB027A0Class::Get_Current_Velocity(unsigned int time)
+Vector3 TreePositionalStateClass::Get_Current_Velocity(unsigned int time)
 {
 	if (!Extrap) {
 		return(Vector3(0.0f, 0.0f, 0.0f));
@@ -255,7 +255,7 @@ Vector3 UnknownB027A0Class::Get_Current_Velocity(unsigned int time)
 	return(Extrap->Get_Velocity(time));
 }
 
-Vector3 UnknownB027A0Class::Get_Current_Rotation_Rate(unsigned int time)
+Vector3 TreePositionalStateClass::Get_Current_Rotation_Rate(unsigned int time)
 {
 	if (!Extrap) {
 		return(Vector3(0.0f, 0.0f, 0.0f));
@@ -264,7 +264,7 @@ Vector3 UnknownB027A0Class::Get_Current_Rotation_Rate(unsigned int time)
 	return(Extrap->Get_Rotation_Rate(time));
 }
 
-Vector3 UnknownB027A0Class::Get_Current_Desired_Rotation(unsigned int time)
+Vector3 TreePositionalStateClass::Get_Current_Desired_Rotation(unsigned int time)
 {
 	if (!Extrap) {
 		return(Vector3(0.0f, 0.0f, 0.0f));
@@ -272,7 +272,7 @@ Vector3 UnknownB027A0Class::Get_Current_Desired_Rotation(unsigned int time)
 	return(Extrap->Get_Desired_Rotation(time));
 }
 
-Vector3 UnknownB027A0Class::Predict_Position(unsigned int time)
+Vector3 TreePositionalStateClass::Predict_Position(unsigned int time)
 {
 	Vector3 position(0.0f, 0.0f, 0.0f);
 	if (!Extrap) {
@@ -282,7 +282,7 @@ Vector3 UnknownB027A0Class::Predict_Position(unsigned int time)
 	return(position);
 }
 
-Matrix3D UnknownB027A0Class::Predict_Transform(unsigned int time)
+Matrix3D TreePositionalStateClass::Predict_Transform(unsigned int time)
 {
 	if (!Extrap) {
 		return(Matrix3D::Identity);
@@ -293,12 +293,12 @@ Matrix3D UnknownB027A0Class::Predict_Transform(unsigned int time)
 	return(Matrix3D(orientation, position));
 }
 
-SimplePositionalStateClass::SimplePositionalStateClass(SimplePositionalUpdatePacketClass *packet)
+ItemPositionalStateClass::ItemPositionalStateClass(SimplePositionalUpdatePacketClass *packet)  // NAME 2 builder
 {
 	Extrap = new LinearNode(packet);
 }
 
-void SimplePositionalStateClass::Unknown_715C20(SimplePositionalUpdatePacketClass *packet)
+void ItemPositionalStateClass::Update(SimplePositionalUpdatePacketClass *packet)  // NAME 5 thunk probable; was Unknown_715C20
 {
 	unsigned int start = packet->TimeStamp;
 	unsigned int end = start + 2000;
@@ -451,7 +451,7 @@ void ShipPositionalStateClass::Unknown_34(unsigned int time, AdvancedPositionalU
 	} else if (Unknown_7165D0(packet, next, start, end)) {
 		Extrap = new LerpNode(Extrap, next, start, end);
 	} else {
-		Extrap = new CachedBlendNodeClass(Extrap, next, start, end);
+		Extrap = new StaticLerpNode(Extrap, next, start, end);
 	}
 }
 
@@ -997,7 +997,7 @@ void AvatarPositionalStateClass::Unknown_717430(Vector2 *zband, AuxDataClass *au
 		StateNode *next = ((ShipNode *)Unknown24)->Unknown_710260();	// NAME 2 builder: the node continued from
 		next->Set_Motion(time + (State_Blend_Time >> 1), speed, acceleration, turn_rate, tilt_rate);
 		if (Unknown_B948A1) {
-			Extrap = new CachedBlendNodeClass(Extrap, next, time, time + State_Blend_Time);
+			Extrap = new StaticLerpNode(Extrap, next, time, time + State_Blend_Time);
 		} else {
 			Extrap = new LerpNode(Extrap, next, time, time + State_Blend_Time);
 		}
@@ -1034,7 +1034,7 @@ void AvatarPositionalStateClass::Unknown_7179A0(Vector2 *zband, AuxDataClass *au
 			next->End_Tilt(time + (State_Blend_Time >> 1), tilt_rate);
 		}
 		if (Unknown_B948A1) {
-			Extrap = new CachedBlendNodeClass(Extrap, next, time, time + State_Blend_Time);
+			Extrap = new StaticLerpNode(Extrap, next, time, time + State_Blend_Time);
 		} else {
 			Extrap = new LerpNode(Extrap, next, time, time + State_Blend_Time);
 		}
@@ -1071,7 +1071,7 @@ void AvatarPositionalStateClass::Unknown_34(unsigned int time, AdvancedPositiona
 	if (Unknown_7165D0(packet, next, start, end)) {
 		Extrap = new LerpNode(Extrap, next, start, end);
 	} else {
-		Extrap = new CachedBlendNodeClass(Extrap, next, start, end);
+		Extrap = new StaticLerpNode(Extrap, next, start, end);
 	}
 }
 

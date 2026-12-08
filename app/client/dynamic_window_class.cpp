@@ -3,7 +3,7 @@
 #include "..\shared\g_assert.h"
 
 DynamicWindowClass::DynamicWindowClass(const char *name, int unknown) :
-	DynamicWindowBackgroundClass(name, 6),
+	BackgroundDynamicWindow(name, 6),
 	Rows(),
 	RowElements(),
 	Position(0.0f, 0.0f)
@@ -14,12 +14,12 @@ DynamicWindowClass::DynamicWindowClass(const char *name, int unknown) :
 
 DynamicWindowClass::~DynamicWindowClass()
 {
-	DynamicWindowBackgroundClass::Remove_All_Children(true);
+	BackgroundDynamicWindow::Remove_All(true);
 }
 
-void DynamicWindowClass::Remove_All(bool recursive)
+void DynamicWindowClass::Remove_All_Objects(bool recursive)  // NAME 2 builder
 {
-	Remove_All_Children(recursive);
+	Remove_All(recursive);
 }
 
 
@@ -116,21 +116,21 @@ bool DynamicWindowClass::Remove_Element(const RefCountPtr<DynamicWindowElement> 
 	}
 
 	FAIL_IF((unsigned int)row_index >= RowElements.size()) return false;
-	return RowElements[row_index]->Remove_Child(element);
+	return RowElements[row_index]->Remove(element);
 }
 
 void DynamicWindowClass::Layout_Size(const Vector2 &size)
 {
-	DynamicWindowBackgroundClass::Layout(Vector2(0.0f, 0.0f), size);
+	BackgroundDynamicWindow::Layout(Vector2(0.0f, 0.0f), size);
 }
 
 void DynamicWindowClass::Set_Center(Vector2 &center)
 {
-	if (Is_Dirty()) {
+	if (Is_Modified()) {
 		Vector2 min_size = Get_Min_Size();
 		Layout_Size(min_size);
 	}
-	Vector2 size = Get_Size();
+	Vector2 size = Get_Current_Size();  // NAME 2 builder
 	Vector2 position = center;
 	position.X -= size.X * 0.5f;
 	position.Y += size.Y * 0.5f;
@@ -158,14 +158,14 @@ void DynamicWindowClass::Set_Center(Vector2 &center)
 
 void DynamicWindowClass::Get_Center(Vector2 &center)
 {
-	Vector2 size = Get_Size();
+	Vector2 size = Get_Current_Size();  // NAME 2 builder
 	center.X = size.X * 0.5f + Position.X;
 	center.Y = Position.Y - size.Y * 0.5f;
 }
 
 void DynamicWindowClass::Update_Layout()
 {
-	if (Is_Dirty()) {
+	if (Is_Modified()) {
 		Vector2 center;
 		Get_Center(center);
 		Vector2 min_size = Get_Min_Size();
@@ -177,15 +177,15 @@ void DynamicWindowClass::Update_Layout()
 void DynamicWindowClass::Set_Position(const Vector2 &position)
 {
 	Position = position;
-	DynamicWindowBackgroundClass::Set_Position(position);
+	BackgroundDynamicWindow::Set_Position(position);
 }
 
-void DynamicWindowClass::Remove_All_Children(bool recursive)
+void DynamicWindowClass::Remove_All(bool recursive)  // NAME 5 thunk probable [recursive 2]
 {
 	for (std::vector< RefCountPtr<HorizontalDynamicWindow> >::iterator it = RowElements.begin(); it != RowElements.end(); ++it) {
-		(*it)->Remove_All_Children(recursive);
+		(*it)->Remove_All(recursive);
 	}
-	Rows->Remove_All_Children(true);
+	Rows->Remove_All(true);
 	RowElements.clear();
 }
 
@@ -223,11 +223,11 @@ void DynamicWindowClass::Remove_All_Children(bool recursive)
 
 
 
-bool DynamicWindowClass::Remove_Child(const RefCountPtr<DynamicWindowElement> &element)
+bool DynamicWindowClass::Remove(const RefCountPtr<DynamicWindowElement> &element)  // NAME 5 thunk probable [element 2]
 {
 	FAIL_IF(!element) return false;
 	for (std::vector< RefCountPtr<HorizontalDynamicWindow> >::iterator it = RowElements.begin(); it != RowElements.end(); ++it) {
-		if ((*it)->Remove_Child(element)) {
+		if ((*it)->Remove(element)) {
 			return true;
 		}
 	}
@@ -238,11 +238,11 @@ bool DynamicWindowClass::Remove_Child(const RefCountPtr<DynamicWindowElement> &e
 **	Reconstruction notes (DW1, 2026-11-01)
 **
 **	Client 0x517240-0x5180E0: the constructor 0x517240 (the column 0x51EAE0 as the background's contents),
-**	deleting destructor 0x517460, destructor 0x517490, Remove_All 0x517580, the row adders and removers
+**	deleting destructor 0x517460, destructor 0x517490, Remove_All_Objects 0x517580, the row adders and removers
 **	0x5175B0-0x517B40 (FAIL_IF '!object' on lines 48 / 56 / 92 / 100, '!element' on 64 / 108, 'row_index < 0'
 **	on 115, '(unsigned int)row_index >= RowElements.size()' on 118), Layout_Size 0x517C10, Set_Center
 **	0x517C50 (its statics 0xBE5A10-0xBE5A2C, guard 0xBE5A24, the screen size's atexit 0x517EC0), Get_Center
 **	0x517EE0, Update_Layout 0x517F30, slot +0x54 0x517FD0, the container slots 0x518000 / 0x5180E0 (FAIL_IF
 **	'!element' on 228). The direct calls of the background's Layout (0x516AE0), Set_Position (0x516C70) and
-**	Remove_All_Children (0x516CF0, from the destructor) are qualified calls.
+**	Remove_All (0x516CF0, from the destructor) are qualified calls.
 */

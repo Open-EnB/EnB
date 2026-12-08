@@ -16,7 +16,7 @@
 
 // type 24's base (constructor 0x70DBC0, vtables 0xB02084 / 0xB0206C / 0xB020E4; 0x20C bytes): a ClientObjectClass that
 // is also a proximity object, with two transforms indexed by the frame toggle 0xBE350C
-class ClientProximityObjectClass : public ClientObjectClass, public DynamicObjectClass  // NAME 5: thunk order A, binary.md 5.11
+class ClientProximityObjectClass : public ClientObjectClass, public DynamicObjectClass  // NAME 5 thunk confirmed
 {
 public:
 	ClientProximityObjectClass(ClientClass *client, int type, unsigned id);	// 0x70DBC0  // NAME 1 [client, type, id]: as the base's
@@ -24,16 +24,16 @@ public:
 	virtual void Unknown_20();							// +0x20 0x70E150 (this frame's transform from slot +0x4C, then the base's update)
 	virtual Vector3 Unknown_24();						// +0x24 0x70DD40 (the base's; also the proximity object's +0x34, thunk 0x70E2C0)
 	virtual Vector3 Unknown_2C();						// +0x2C 0x70DDE0 (the base's; also the proximity object's +0x40, thunk 0x70E2D0)
-	virtual float Get_Radius();							// +0x30 0x70DCD0 (Radius)  // NAME 5: thunk order probable, binary.md 5.11
+	virtual float Get_Radius();							// +0x30 0x70DCD0 (Radius)  // NAME 5 thunk probable
 	virtual void Set_Radius(float radius);				// +0x34 0x70DCF0 (the base's, and the proximity object's +0x04 member)	// NAME 5 thunk confirmed [radius 3 agree]; was Unknown_34
 	virtual int Unknown_40();							// +0x40 0x70DCB0 (this)
 	virtual Vector3 Unknown_48();						// +0x48 0x70DD70 (slot +0x4C's x axis)
 	virtual Matrix3D Unknown_4C();						// +0x4C 0x70DDB0 (the base's slot +0x28 with thrust)
 
-	virtual DynamicObjectClass *Unknown_Dyn04();		// +0x04 0x70DC90 (this)
+	virtual DynamicObjectClass *As_Dynamic_Object();  // NAME 2 builder: +0x04 0x70DC90 (this)
 	virtual unsigned Unknown_Dyn1C();					// +0x1C 0x70E1F0 (the client's +0x10BC / 100)
 	virtual int Get_Type();						// +0x20 0x70E220 (Type)	// NAME 5 thunk probable; was Unknown_Dyn20
-	virtual const char *Get_Name();				// +0x30 0x70DD20 ('Unnamed ClientProximityObject')  // NAME 5: thunk order confirmed, binary.md 5.11
+	virtual const char *Get_Name();				// +0x30 0x70DD20 ('Unnamed ClientProximityObject')  // NAME 5 thunk confirmed
 	virtual float Unknown_Dyn44();						// +0x44 0x70DE10 (slot +0x2C's length)
 	virtual Vector3 Get_Position();					// +0x48 0x70DE80 (the other frame's translation)	// NAME 3 agree qwen+sonnet; was Unknown_Dyn48
 	virtual Vector3 Unknown_Dyn4C();					// +0x4C 0x70DEC0 (the other frame's x axis)
@@ -48,14 +48,14 @@ public:
 };
 
 // type 24 (constructor 0x70E2E0, vtables 0xB02294 / 0xB0227C / 0xB021B0, 0x224 bytes)
-class Unknown70E2E0Class : public ClientProximityObjectClass	// NAME 1: neutral (D10)
+class ClientSurfaceObjectClass : public ClientProximityObjectClass  // NAME 5 thunk confirmed; was Unknown70E2E0Class
 {
 public:
-	Unknown70E2E0Class(ClientClass *client, int type, unsigned id);	// 0x70E2E0 (CREATE 4 passes its SpaceClientClass, the packet's Type and GameID)  // NAME 1 [client, type, id]: as the base's
-	virtual ~Unknown70E2E0Class();						// +0x00 0x70E380 (scalar deleting 0x70E350; thunks 0x70E580, 0x70E590)
+	ClientSurfaceObjectClass(ClientClass *client, int type, unsigned id);	// 0x70E2E0 (CREATE 4 passes its SpaceClientClass, the packet's Type and GameID)  // NAME 1 [client, type, id, ClientSurfaceObjectClass 2]: as the base's
+	virtual ~ClientSurfaceObjectClass();  // NAME 2 builder: +0x00 0x70E380 (scalar deleting 0x70E350; thunks 0x70E580, 0x70E590)
 	virtual void Unknown_20();							// +0x20 0x70E4E0 (the base's, then the height above the ground)
 	virtual void Unknown_3C();							// +0x3C 0x70E530 (empty)
-	virtual Unknown70E2E0Class *Unknown_44() { return(this); }			// +0x44 0x70E330 (this)  // NAME 1 neutral [Unknown_44]: returns this, in-class before deleting dtor
+	virtual ClientSurfaceObjectClass *Unknown_44() { return(this); }			// +0x44 0x70E330 (this)  // NAME 1 neutral [Unknown_44]: returns this, in-class before deleting dtor
 	virtual void Unknown_Dyn68(Vector3 position);			// +0x68 0x70E3F0 (the base's, then the height above the ground)  // NAME 3 agree qwen+sonnet [position]; was pos: as the base's
 	virtual void Unknown_Dyn6C(const Matrix3D &tm);		// +0x6C 0x70E460 (the base's, then the height above the ground)  // NAME 1 [tm]: as the base's
 	void Update_Height_Above_Ground(const Vector3 &position);			// 0x70E3B0 (no caller: the height above the ground at pos)  // NAME 3 agree qwen+sonnet [position 3 agree qwen+sonnet]; was Unknown_70E3B0: what it reads / was pos
@@ -68,13 +68,13 @@ public:
 
 // type 28 (constructor 0x70E5A0, vtables 0xB0230C / 0xB022F4, 0x1D4 bytes, over 0x6F2820): attached to a parent object,
 // it turns the parent model's bone towards its target
-class Unknown70E5A0Class : public ClientObjectClass	// NAME 1: neutral (D10)
+class ClientTurretClass : public ClientObjectClass  // NAME 5 thunk confirmed; was Unknown70E5A0Class
 {
 public:
-	Unknown70E5A0Class(ClientClass *client, unsigned id);	// 0x70E5A0 (CREATE 4 passes its SpaceClientClass and the packet's GameID)  // NAME 1 [client, id]: as the base's
-	virtual ~Unknown70E5A0Class();						// +0x00 0x70E6B0 (scalar deleting 0x70E680; thunk 0x70F030): releases the parent's bone
-	virtual void Unknown_14(UnknownB02C90Class *parent, int slot, int child_slot);	// +0x14 0x70E780 (attached: the parent's id, its slot's bone, captured)  // NAME 1 [parent, slot, child_slot]: as the base's
-	virtual void Unknown_18(UnknownB02C90Class *parent, int slot, int child_slot);	// +0x18 0x70E7D0 (detached: the bone released)  // NAME 1 [parent, slot, child_slot]: as the base's
+	ClientTurretClass(ClientClass *client, unsigned id);	// 0x70E5A0 (CREATE 4 passes its SpaceClientClass and the packet's GameID)  // NAME 1 [client, id, ClientTurretClass 2]: as the base's
+	virtual ~ClientTurretClass();  // NAME 2 builder: +0x00 0x70E6B0 (scalar deleting 0x70E680; thunk 0x70F030): releases the parent's bone
+	virtual void On_Attach(ClientLegoClass *parent, int slot, int child_slot);	// +0x14 0x70E780 (attached: the parent's id, its slot's bone, captured)  // NAME 5 thunk probable [parent, slot, child_slot]; was Unknown_14
+	virtual void On_Detach(ClientLegoClass *parent, int slot, int child_slot);	// +0x18 0x70E7D0 (detached: the bone released)  // NAME 5 thunk probable [parent, slot, child_slot]; was Unknown_18
 	virtual void Unknown_20();							// +0x20 0x70E850 (turns the parent's bone towards the target)
 	void Set_Target(int id);						// 0x70E750 (cpacket.cpp's SET_TARGET 25 passes its TargetID)  // NAME 3 agree qwen+sonnet [id 1 neutral]; was Unknown_70E750: the packet's TargetID
 

@@ -67,7 +67,7 @@ enum
 };
 
 class INIClass;
-class AvatarDescriptionClass : public Unknown_PacketDataClass, public DeltaInterfaceClass  // NAME 5: thunk order A, binary.md 5.11
+class AvatarDescriptionClass : public Unknown_PacketDataClass, public DeltaInterfaceClass  // NAME 5 thunk confirmed
 {
 public:
 	static INIClass AvatarDefinitions;					// 0xBE55D8: avatardef.ini (Load_Defaults loads it)  // NAME 2: what it holds
@@ -87,12 +87,12 @@ public:
 	bool Is_Valid();									// 0x4C0580: a type is set  // NAME 3 agree qwen+sonnet: what it does
 	void Reset();										// 0x4C05A0  // NAME 3 agree qwen+sonnet: what it does
 	void Load_Defaults(int type, const char *name);		// 0x4C05D0: avatardef.ini's section for the type (0 the gender, race and profession, 1 the narrator, 2 the name)  // NAME 2: what it does
-	std::string Get_Full_Name() const;						// 0x4C1020: the first and last names, a space between  // NAME 5: thunk order confirmed, binary.md 5.11
-	std::string &Get_Full_Name(std::string &name) const;		// 0x4C1200: the same into name  // NAME 5: thunk order confirmed, binary.md 5.11
+	std::string Get_Full_Name() const;						// 0x4C1020: the first and last names, a space between  // NAME 5 thunk confirmed
+	std::string &Get_Full_Name(std::string &name) const;		// 0x4C1200: the same into name  // NAME 5 thunk confirmed [name 2]
 	void Set_First_Name(const char *name, bool convert);	// 0x4C1460: First_Name (the fast start's 'Fast' + the user name, 1; convert: through 0x4BE9D0)	// NAME 5 thunk probable [convert 1]; was Unknown_4C1460
 	void Set_Last_Name(const char *name, bool convert);	// 0x4C15F0: Last_Name, the same way	// NAME 5 thunk probable; was Unknown_4C15F0
-	Vector3 Get_Body_Morph(int morph);					// 0x4C1780: avatardef.ini's '<gender><race>morph' section, 1-4 short_skinny .. tall_skinny  // NAME 2: what it does
-	Vector3 Get_Head_Morph(int morph);					// 0x4C1930: the same, short_narrow .. long_narrow (Y and Z)  // NAME 2: what it does
+	Vector3 Get_Body_Morph_Target(int morph);					// 0x4C1780: avatardef.ini's '<gender><race>morph' section, 1-4 short_skinny .. tall_skinny  // NAME 5 thunk probable [morph 2] ; was Get_Body_Morph
+	Vector3 Get_Head_Morph_Target(int morph);					// 0x4C1930: the same, short_narrow .. long_narrow (Y and Z)  // NAME 5 thunk probable [morph 2] ; was Get_Head_Morph
 	void Get_Facial_Feature(bool &movable, int &scale);	// 0x4C1AC0: 'FacialFeature-%02d' of the tattoo texture  // NAME 2: what it does
 	Vector2 Get_Hair_Offset();				// 0x4C1B80: avatardef.ini's HairOffset (0.5, 0.5 by default)  // NAME 3 agree qwen+sonnet: its key
 	Vector2 Get_Skin_Offset();				// 0x4C1CA0: avatardef.ini's SkinOffset (0.5, 0.5 by default)  // NAME 3 agree qwen+sonnet: its key

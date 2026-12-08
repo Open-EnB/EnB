@@ -28,7 +28,7 @@ AuxDataPacketClass::~AuxDataPacketClass()
 
 PacketClass *AuxDataPacketClass::Encode()
 {
-	PacketClass *raw = new PacketClass(Get_Type(), Get_Data_Size());
+	PacketClass *raw = new PacketClass(Packet_Type(), Get_Data_Size());  // NAME 1 neutral
 	raw->Add_Data(&GameID, sizeof(GameID));
 	raw->Add_Data(&Size, sizeof(Size));
 	raw->Add_Data(Data, Size);
@@ -65,10 +65,10 @@ AuxDataPlayerVarPacketClass::~AuxDataPlayerVarPacketClass()
 **
 **	* Client 0x876D30-0x877340 (the object ends with the guarded static every <string> includer has,
 **	  0xC416FC, atexit 0x42B320). MessageCount by hand from the client (builder P, 2026-10-26): the aux data
-**	  packet (opcode 27) and the player-variable one derived from it (28: its own Get_Type, Get_Name
-**	  and Process_Packet, cpacket.cpp's). Get_Channel, Get_Type and Get_Name are inline (emitted
+**	  packet (opcode 27) and the player-variable one derived from it (28: its own Packet_Type, Get_Name
+**	  and Process_Packet, cpacket.cpp's). Get_Channel, Packet_Type and Get_Name are inline (emitted
 **	  before each class's scalar deleting destructor, where the vtable is first used).
-**	* Build takes its opcode from Get_Type. The constructor from fields sets Channel through
+**	* Build takes its opcode from Packet_Type. The constructor from fields sets Channel through
 **	  VirtualPacketClass::Get_Object_Channel(GameID, -1); the one from the message leaves it unset.
 **	* Print is not byte-exact: the client loads Size before the first dword of Data; Get_Name in a local
 **	  puts its call first as the client's (attempts.py show 0x8770A0).

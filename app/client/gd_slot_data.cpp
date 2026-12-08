@@ -234,7 +234,7 @@ void SlotDataGadget::Unknown_670C90(bool on)
 	ReportEvents = on;
 }
 
-void SlotDataGadget::Unknown_A8(bool arg)
+void SlotDataGadget::Update_Render(bool arg)  // NAME 5 thunk probable [arg 1]
 {
 	FAIL_IF(!SlotRender) return;
 	SlotRender->Update_Render(arg);
@@ -323,7 +323,7 @@ void SlotDataShortcutGadget::Unknown_7C(int arg)
 {
 	G_ASSERT(!ShortcutOwner);
 	ShortcutOwner = (UIScutBarClass *)arg;
-	SlotDataGadget::Unknown_A8(1);
+	SlotDataGadget::Update_Render(1);
 }
 
 
@@ -350,7 +350,7 @@ void SlotDataShortcutGadget::Unknown_84(GadgetClass *scut_gadg)	// NAME 1 neutra
 
 	FAIL_IF(!scut_gadg) return;
 	FAIL_IF(!SlotRender) return;
-	Unknown_A8(0);
+	Update_Render(0);
 	if (scut_gadg->Is_Unknown2C_08()) {
 		std::string text;
 		const char *entry = SlotRender->Unknown_28(&text);
@@ -364,6 +364,6 @@ void SlotDataShortcutGadget::Unknown_84(GadgetClass *scut_gadg)	// NAME 1 neutra
 **
 **	The object: __FILE__ 0xB8D684 from 0x670650 to 0x671150's end; the guarded initialiser of
 **	std::ctype<unsigned short>::id that closes every object including <string> sits at 0x671150's tail, and 0x671300
-**	starts the next object (a ButtonGadgetClass over a UV control, table 0xAFB278: no __FILE__ of its own, left out).
+**	starts the next object (a UIMeshBttnClass over a UV control, table 0xAFB278: no __FILE__ of its own, left out).
 **	0x670600 and the initialiser before 0x670650 are gd_slider.cpp's.
 */

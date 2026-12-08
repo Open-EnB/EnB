@@ -38,11 +38,11 @@ struct Unknown78A910AnimStruct	// NAME 1: neutral (D10)
 };
 
 // The starbase avatar (0x3E4 bytes), declared as far as the rebuilt functions use it; the constructor's stores
-class StarbaseAvatarClass : public AvatarClass	// NAME 3 agree qwen+sonnet; was Unknown78A910AvatarClass: neutral (D10)
+class AvatarAmbientClass : public AvatarClass  // NAME 5 thunk confirmed; was StarbaseAvatarClass
 {
 public:
-	StarbaseAvatarClass(int a, AvatarDescriptionClass *desc, EnvironmentMapManagerClass *env_maps);	// 0x78A910 (ui_starbase.cpp's 0x642740)  // NAME 1 [a, StarbaseAvatarClass 2 builder, desc 2 builder, env_maps 2 builder]: neutral
-	virtual ~StarbaseAvatarClass();				// 0x78AA80	// NAME 2 builder
+	AvatarAmbientClass(int a, AvatarDescriptionClass *desc, EnvironmentMapManagerClass *env_maps);	// 0x78A910 (ui_starbase.cpp's 0x642740)  // NAME 1 [a, AvatarAmbientClass 2 builder, desc 2 builder, env_maps 2 builder]: neutral
+	virtual ~AvatarAmbientClass();				// 0x78AA80	// NAME 2 builder
 	virtual void Unknown_1C4();							// 0x78ACE0 (0x78B660 when +0x384 is 3, then the base's)	// NAME 1 neutral
 
 	void Unknown_78AD20(int anim, int min, int max, const char *model, const char *motion);	// 0x78AD20 (an idle animation added; +0x3C0 the largest top)  // NAME 1 neutral [anim 1 neutral, min 3 agree, max 3 agree, model 1 neutral, motion 1 neutral]: neutral

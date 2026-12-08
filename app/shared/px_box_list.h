@@ -38,15 +38,15 @@ public:
 ** A box keeping the objects whose boxes overlap it (0x30 bytes, vtable 0xAE7A5C; PxWrapper's callback box): the
 ** owner of each box b is its PxObject's DynamicObjectClass (b->Owner's +0x00).
 */
-class PxBoxOwnerList : public PxBox  // NAME 5: thunk order A, binary.md 5.11
+class PxBoxOwnerList : public PxBox  // NAME 5 thunk confirmed
 {
 public:
 	PxBoxOwnerList(void *owner);							// 0x44DB50  // NAME 2 [owner]: the PxBox owner
 	PxBoxOwnerList(void *owner, const PxBoxOwnerList &src);	// 0x44DBC0 (the vector starts empty)  // NAME 2 [owner, src]: as PxBox's
 	virtual ~PxBoxOwnerList();								// 0x44DC10 (deleting 0x44DB90)
 
-	protected: virtual void On_Enter(PxBox *box);					// 0x44DC50 (FAIL_IF l.96)  // NAME 5: thunk order confirmed, binary.md 5.11
-	virtual void On_Exit(PxBox *box); public:					// 0x44DEB0 (FAIL_IF l.111)  // NAME 5: thunk order confirmed, binary.md 5.11
+	protected: virtual void On_Enter(PxBox *box);					// 0x44DC50 (FAIL_IF l.96)  // NAME 5 thunk confirmed [box 2]
+	virtual void On_Exit(PxBox *box); public:					// 0x44DEB0 (FAIL_IF l.111)  // NAME 5 thunk confirmed [box 2]
 
 	std::vector<DynamicObjectClass *> Owners;						// +0x20 (the client's name, the FAIL_IFs 'Owners.end()')
 };

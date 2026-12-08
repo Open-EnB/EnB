@@ -637,7 +637,7 @@ void RegistrationInterface::Unknown_5F2280()
 		gadget->Dirty = false;
 		if (changed) {
 			if (gadget->Active) {
-				char *text = gadget->Get_Text();
+				char *text = gadget->Get_String();  // NAME 2 builder
 				std::vector<RegistrationCardPrefixStruct>::iterator end = Unknown88.end(); std::vector<RegistrationCardPrefixStruct>::iterator prefix = Unknown88.begin();
 				for (; prefix != end; prefix++) {
 					if ((*prefix).Is_Prefix_Of(text)) {
@@ -891,7 +891,7 @@ void RegistrationInterface::Unknown_5F2B20(int id, const char *name, const char 
 	RenderObjClass *robj = !in_frame ? DialogRenderObj->Get_Sub_Object_By_Name(name) : UnknownBC->Peek_Model()->Get_Sub_Object_By_Name(name);
 	G_ASSERT(robj);
 	Unknown_496AE0(robj, false);
-	ButtonGadgetClass *gadget = new ButtonGadgetClass(robj, *Layer, GadgetClass::LEFTPRESS | GadgetClass::LEFTRELEASE, 3);	// NAME 2 builder
+	UIMeshBttnClass *gadget = new UIMeshBttnClass(robj, *Layer, GadgetClass::LEFTPRESS | GadgetClass::LEFTRELEASE, 3);	// NAME 2 builder
 	RegistrationButtonStruct button;
 	button.Gadget = gadget;
 	button.Name = name;
@@ -924,7 +924,7 @@ void RegistrationInterface::Unknown_5F2D30(int id, const char *name, const char 
 	value.Gadget = gadget;
 	gadget->Cursor->Set_Color(Vector4(1.0f, 1.0f, 1.0f, 1.0f));
 	gadget->Unknown_28(Layer);
-	gadget->Set_Text(text, 0);
+	gadget->Set_String(text, 0);
 	gadget->Unknown5C = password;
 	gadget->TextChanged = true;
 	UnknownF8.insert(std::map<int, RegistrationTextStruct>::value_type(id, value));
@@ -1009,7 +1009,7 @@ void RegistrationInterface::Unknown_5F3470(unsigned short group)
 // @0x5F3510
 void RegistrationInterface::Unknown_5F3510(int id, bool on)
 {
-	ButtonGadgetClass *gadget = UnknownE8[id].Gadget;
+	UIMeshBttnClass *gadget = UnknownE8[id].Gadget;  // NAME 2 builder
 	const char *style = UnknownE8[id].Style;
 	gadget->Unknown_8C(on);
 	if (style) {
@@ -1859,7 +1859,7 @@ void RegistrationInterface::Unknown_5F3770(int state)
 // @0x5F84E0
 void RegistrationInterface::Unknown_5F84E0(const char *name, const char *text)
 {
-	ManagedFontClass *font = TheFontManager->Find(DialogRenderObj.Peek());
+	FontGroup *font = TheFontManager->Find(DialogRenderObj.Peek());  // NAME 2 builder
 	if (font) {
 		font->Unknown_6D0A70(name, text);
 	}
@@ -2337,7 +2337,7 @@ void RegistrationInterface::Unknown_5F9C90()
 // @0x5F9EB0
 void RegistrationInterface::Unknown_5F9EB0()
 {
-	for (std::vector<int>::iterator it = Unknown598.begin(); it != Unknown598.end(); it++) {
+	for (std::vector<PaymentTypeEnum>::iterator it = Unknown598.begin(); it != Unknown598.end(); it++) {  // NAME 1 neutral
 		const char *typetext = PaymentTypeNames[*it];
 		G_ASSERT(typetext);
 		Unknown108[0x2A].Combo->Add_Item(typetext);
@@ -2362,7 +2362,7 @@ void RegistrationInterface::Unknown_5FA0B0()
 			return;
 		}
 		if ((*it).Unknown10 == ProductEB) {
-			for (std::vector<int>::iterator type = (*it).PaymentTypes.begin(); type != (*it).PaymentTypes.end(); type++) {
+			for (std::vector<PaymentTypeEnum>::iterator type = (*it).PaymentTypes.begin(); type != (*it).PaymentTypes.end(); type++) {  // NAME 2 builder
 				if (PaymentTypeNames[*type]) {
 					if (std::find(Unknown598.begin(), Unknown598.end(), *type) == Unknown598.end()) {
 						if (*type == 3) {
@@ -2381,7 +2381,7 @@ void RegistrationInterface::Unknown_5FA0B0()
 		}
 	}
 	if (Unknown598.size() != 0) {
-		Unknown598.push_back(5);
+		Unknown598.push_back(PAYMENT_CHECK);
 	}
 }
 
@@ -2401,7 +2401,7 @@ bool RegistrationInterface::Unknown_5FA900()
 		StatusIndex = 0xB;
 		Unknown_5FAE90(this, 0);
 		if (Unknown1AC->Apply_Pricing_Selection(Unknown1D8.c_str(), Unknown1E8.c_str(), Unknown328.Unknown00.c_str(), Unknown328.PaymentTypes[0],
-				Unknown_5FB330(Unknown238).c_str(), 0, 0, true, Unknown_BE8AD4)) {
+				Strip_Dashes(Unknown238).c_str(), 0, 0, true, Unknown_BE8AD4)) {
 			Unknown_5FAFF0("Registering GameTime...");
 
 
@@ -2477,14 +2477,14 @@ void __cdecl Unknown_5FAE90(RegistrationInterface *self, const char *format, ...
 		va_end(args);
 		FontManagerClass *fm = TheFontManager;
 		RenderObjClass *font_id = self->DialogRenderObj.Peek();
-		ManagedFontClass *font = fm->Find(font_id);
+		FontGroup *font = fm->Find(font_id);  // NAME 2 builder
 		if (font) {
 			font->Unknown_6D0A70("WRAP_TEXT_MAIN_RG_X1", buffer);
 		}
 	} else {
 		FontManagerClass *fm = TheFontManager;
 		const char *text = StatusStrings[self->StatusIndex];
-		ManagedFontClass *font = fm->Find(self->DialogRenderObj.Peek());
+		FontGroup *font = fm->Find(self->DialogRenderObj.Peek());  // NAME 2 builder
 		if (font) {
 			font->Unknown_6D0A70("WRAP_TEXT_MAIN_RG_X1", text);
 		}
@@ -2498,7 +2498,7 @@ void RegistrationInterface::Unknown_5FAF60(int arg)
 	const char *str = Sub14C.Get_Status_Text(arg);
 	_snprintf(buffer, 1024, "%s...", str);
 	RenderObjClass *font_id = DialogRenderObj.Peek();
-	ManagedFontClass *font = TheFontManager->Find(font_id);
+	FontGroup *font = TheFontManager->Find(font_id);  // NAME 2 builder
 	if (font) {
 		font->Unknown_6D0A70("WRAP_STATUS_TEXT_RG_X1", buffer);
 	}
@@ -2540,7 +2540,7 @@ void RegistrationInterface::Unknown_5FB0C0()
 		return;
 	}
 	if (gadget->Active) {
-		char *text = gadget->Get_Text();
+		char *text = gadget->Get_String();  // NAME 2 builder
 		std::string number;
 		int count = 1;
 		for (unsigned int i = 0; i < min(strlen(text), 19u); i++) {
@@ -2556,13 +2556,13 @@ void RegistrationInterface::Unknown_5FB0C0()
 		if (number.length() != 0 && *(number.end() - 1) == '-') { number.size(); number.size();  // device (D302): dead-read x3 (two here, one on the next line), holds 0x5FB0C0
 			number.erase(number.end() - 1); number.size();  // device (D302): dead-read, line 2556's third
 		}
-		gadget->Set_Text(number.c_str(), false);
+		gadget->Set_String(number.c_str(), false);
 	}
 	gadget->Dirty = true;
 }
 
 // @0x5FB330
-std::string RegistrationInterface::Unknown_5FB330(std::string str)
+std::string RegistrationInterface::Strip_Dashes(std::string str)  // NAME 5 thunk probable [str 1]
 {
 	std::string copy = str;
 	for (std::string::iterator it = copy.begin(); it != copy.end(); ) {
@@ -3035,7 +3035,7 @@ void RegistrationInterface::Unknown_5FBD30()
 		}
 		case 7:
 		{
-			char *email = UnknownF8[0x13].Gadget->Get_Text();
+			char *email = UnknownF8[0x13].Gadget->Get_String();  // NAME 2 builder
 			Unknown258 = email;
 			delete email;
 			if (!Unknown_5F8F60(Unknown258.c_str())) {
@@ -3066,7 +3066,7 @@ void RegistrationInterface::Unknown_5FBD30()
 		}
 		case 8:
 		{
-			char *username = UnknownF8[10].Gadget->Get_Text();
+			char *username = UnknownF8[10].Gadget->Get_String();  // NAME 2 builder
 			Unknown248 = username;
 			delete username;
 			Unknown248 = Strip_Spaces(Unknown248);
@@ -3097,8 +3097,8 @@ void RegistrationInterface::Unknown_5FBD30()
 		}
 		case 1:
 		{
-			char *username = UnknownF8[10].Gadget->Get_Text();
-			char *password = UnknownF8[0xB].Gadget->Get_Text();
+			char *username = UnknownF8[10].Gadget->Get_String();  // NAME 2 builder
+			char *password = UnknownF8[0xB].Gadget->Get_String();  // NAME 2 builder
 			Unknown1D8 = username;
 			Unknown1E8 = password;
 			delete username;
@@ -3145,9 +3145,9 @@ void RegistrationInterface::Unknown_5FBD30()
 		}
 		case 3:
 		{
-			char *username = UnknownF8[10].Gadget->Get_Text();
-			char *password = UnknownF8[0xB].Gadget->Get_Text();
-			char *retype = UnknownF8[0xC].Gadget->Get_Text();
+			char *username = UnknownF8[10].Gadget->Get_String();  // NAME 2 builder
+			char *password = UnknownF8[0xB].Gadget->Get_String();  // NAME 2 builder
+			char *retype = UnknownF8[0xC].Gadget->Get_String();  // NAME 2 builder
 			Unknown1D8 = username;
 			Unknown1E8 = password;
 			Unknown1F8 = retype;
@@ -3188,8 +3188,8 @@ void RegistrationInterface::Unknown_5FBD30()
 		}
 		case 4:
 		{
-			char *username = UnknownF8[10].Gadget->Get_Text();
-			char *password = UnknownF8[0xB].Gadget->Get_Text();
+			char *username = UnknownF8[10].Gadget->Get_String();  // NAME 2 builder
+			char *password = UnknownF8[0xB].Gadget->Get_String();  // NAME 2 builder
 			Unknown1D8 = username;
 			Unknown208 = password;
 			delete username;
@@ -3224,8 +3224,8 @@ void RegistrationInterface::Unknown_5FBD30()
 			return;
 		}
 		case 5:
-			password = UnknownF8[0xB].Gadget->Get_Text();
-			retype = UnknownF8[0xC].Gadget->Get_Text();
+			password = UnknownF8[0xB].Gadget->Get_String();
+			retype = UnknownF8[0xC].Gadget->Get_String();
 			Unknown1E8 = password;
 			Unknown1F8 = retype;
 			delete password;
@@ -3299,7 +3299,7 @@ bad_login:
 		}
 		case 10:
 		{
-			char *email = UnknownF8[0x13].Gadget->Get_Text();
+			char *email = UnknownF8[0x13].Gadget->Get_String();  // NAME 2 builder
 			int month = Unknown108[0x14].Combo->Get_Selected() + 1;
 			int day = Selected_Number(Unknown108[0x15].Combo);	// NAME 2 builder: the day combo's number
 
@@ -3389,15 +3389,15 @@ bad_login:
 		}
 		case 0xC:
 		{
-			char *first_name = UnknownF8[0x1A].Gadget->Get_Text();
-			char *last_name = UnknownF8[0x1B].Gadget->Get_Text();
-			char *address = UnknownF8[0x1C].Gadget->Get_Text();
-			char *address2 = UnknownF8[0x1D].Gadget->Get_Text();
-			char *city = UnknownF8[0x1E].Gadget->Get_Text();
-			char *state = UnknownF8[0x1F].Gadget->Get_Text();
-			char *zip = UnknownF8[0x20].Gadget->Get_Text();
-			char *phone = UnknownF8[0x21].Gadget->Get_Text();
-			char *number = UnknownF8[0x23].Gadget->Get_Text();
+			char *first_name = UnknownF8[0x1A].Gadget->Get_String();  // NAME 2 builder
+			char *last_name = UnknownF8[0x1B].Gadget->Get_String();  // NAME 2 builder
+			char *address = UnknownF8[0x1C].Gadget->Get_String();  // NAME 2 builder
+			char *address2 = UnknownF8[0x1D].Gadget->Get_String();  // NAME 2 builder
+			char *city = UnknownF8[0x1E].Gadget->Get_String();  // NAME 2 builder
+			char *state = UnknownF8[0x1F].Gadget->Get_String();  // NAME 2 builder
+			char *zip = UnknownF8[0x20].Gadget->Get_String();  // NAME 2 builder
+			char *phone = UnknownF8[0x21].Gadget->Get_String();  // NAME 2 builder
+			char *number = UnknownF8[0x23].Gadget->Get_String();  // NAME 2 builder
 			int month = Unknown108[0x14].Combo->Get_Selected() + 1;
 			int year = Selected_Number(Unknown108[0x16].Combo);	// NAME 2 builder: the year combo's number
 
@@ -3469,23 +3469,23 @@ bad_login:
 		}
 		case 0xD:
 		{
-			char *first_name = UnknownF8[0x1A].Gadget->Get_Text();
-			char *last_name = UnknownF8[0x1B].Gadget->Get_Text();
-			char *address = UnknownF8[0x1C].Gadget->Get_Text();
-			char *address2 = UnknownF8[0x1D].Gadget->Get_Text();
-			char *city = UnknownF8[0x1E].Gadget->Get_Text();
-			char *province = UnknownF8[0x1F].Gadget->Get_Text();
-			char *zip = UnknownF8[0x20].Gadget->Get_Text();
-			char *phone = UnknownF8[0x21].Gadget->Get_Text();
-			char *number = UnknownF8[0x23].Gadget->Get_Text();
-			char *issuer = UnknownF8[0x24].Gadget->Get_Text();
+			char *first_name = UnknownF8[0x1A].Gadget->Get_String();  // NAME 2 builder
+			char *last_name = UnknownF8[0x1B].Gadget->Get_String();  // NAME 2 builder
+			char *address = UnknownF8[0x1C].Gadget->Get_String();  // NAME 2 builder
+			char *address2 = UnknownF8[0x1D].Gadget->Get_String();  // NAME 2 builder
+			char *city = UnknownF8[0x1E].Gadget->Get_String();  // NAME 2 builder
+			char *province = UnknownF8[0x1F].Gadget->Get_String();  // NAME 2 builder
+			char *zip = UnknownF8[0x20].Gadget->Get_String();  // NAME 2 builder
+			char *phone = UnknownF8[0x21].Gadget->Get_String();  // NAME 2 builder
+			char *number = UnknownF8[0x23].Gadget->Get_String();  // NAME 2 builder
+			char *issuer = UnknownF8[0x24].Gadget->Get_String();  // NAME 2 builder
 			int start_month = 0;
 			int start_year = 0;
-			if (UnknownF8[0x25].Gadget->Get_Text() != "") {
-				start_month = atoi(UnknownF8[0x25].Gadget->Get_Text());
+			if (UnknownF8[0x25].Gadget->Get_String() != "") {
+				start_month = atoi(UnknownF8[0x25].Gadget->Get_String());
 			}
-			if (UnknownF8[0x26].Gadget->Get_Text() != "") {
-				start_year = atoi(UnknownF8[0x26].Gadget->Get_Text());
+			if (UnknownF8[0x26].Gadget->Get_String() != "") {
+				start_year = atoi(UnknownF8[0x26].Gadget->Get_String());
 			}
 			int month = Unknown108[0x14].Combo->Get_Selected() + 1;
 			int year = Selected_Number(Unknown108[0x16].Combo);	// NAME 2 builder: the year combo's number
@@ -3527,8 +3527,8 @@ bad_login:
 				Unknown478.Country = country.substr(0, 2);
 				Unknown478.Unknown94.Unknown00 = type;
 				Unknown478.Issuer = issuer;
-				Unknown478.StartMonth = UnknownF8[0x25].Gadget->Get_Text();
-				Unknown478.StartYear = UnknownF8[0x26].Gadget->Get_Text();
+				Unknown478.StartMonth = UnknownF8[0x25].Gadget->Get_String();
+				Unknown478.StartYear = UnknownF8[0x26].Gadget->Get_String();
 				Unknown_5F87D0();
 				if (!Unknown1D0) {
 					Unknown_5F3770(0x12);
@@ -3551,7 +3551,7 @@ bad_login:
 		}
 		case 0x11:
 		{
-			char *code = UnknownF8[0x2B].Gadget->Get_Text();
+			char *code = UnknownF8[0x2B].Gadget->Get_String();  // NAME 2 builder
 			Unknown228 = code;
 			delete code;
 			if (Unknown228.size() != 0xE && Unknown228.size() != 0x13) {
@@ -3563,7 +3563,7 @@ bad_login:
 				if (Unknown3C4.Country.empty()) {
 					Unknown3C4.Country = "US";
 				}
-				if (Unknown1AC->Get_Pricing_Selections_By_Code(Unknown_5FB330(Unknown228.c_str()).c_str(), Unknown3C4.Country.c_str(), Unknown_BE8AD4)) {
+				if (Unknown1AC->Get_Pricing_Selections_By_Code(Strip_Dashes(Unknown228.c_str()).c_str(), Unknown3C4.Country.c_str(), Unknown_BE8AD4)) {
 					Unknown_5F87D0();
 					Unknown_5FAFF0("Retrieving Pricing Options...");
 					return;
@@ -3575,7 +3575,7 @@ bad_login:
 		}
 		case 0x14:
 		{
-			char *code = UnknownF8[0x2B].Gadget->Get_Text();
+			char *code = UnknownF8[0x2B].Gadget->Get_String();  // NAME 2 builder
 			Unknown238 = code;
 			delete code;
 			if (Unknown238.size() != 0x13) {
@@ -3587,7 +3587,7 @@ bad_login:
 				if (Unknown3C4.Country.empty()) {
 					Unknown3C4.Country = "US";
 				}
-				if (Unknown1AC->Get_Pricing_Selections_By_Code(Unknown_5FB330(Unknown238.c_str()).c_str(), Unknown3C4.Country.c_str(), Unknown_BE8AD4)) {
+				if (Unknown1AC->Get_Pricing_Selections_By_Code(Strip_Dashes(Unknown238.c_str()).c_str(), Unknown3C4.Country.c_str(), Unknown_BE8AD4)) {
 					Unknown_5F87D0();
 					Unknown_5FAFF0("Validating GameTime Code...");
 					return;
@@ -3647,7 +3647,7 @@ bad_login:
 			break;
 		case 0x10:
 		{
-			char *email = UnknownF8[0x13].Gadget->Get_Text();
+			char *email = UnknownF8[0x13].Gadget->Get_String();  // NAME 2 builder
 			if (!Unknown_5F8F60(email)) {
 				UnknownBC->Get_Unknown34()->Unknown_588A70("OK", 0, "Please enter a valid E-Mail address.", 0x140, 0, 0);
 				delete email;
@@ -3947,7 +3947,7 @@ request_7D8D60:
 					StatusIndex = 0xA;
 					Unknown_5FAE90(this, NULL);
 					if (!Unknown1AC->Apply_Pricing_Selection(Unknown1D8.c_str(), Unknown1E8.c_str(), Unknown270.Unknown00.c_str(), Unknown38C,
-						Unknown_5FB330(Unknown228).c_str(), Unknown328.Unknown00.c_str(), Unknown_5FB330(Unknown238).c_str(), true, Unknown_BE8AD4)) {
+						Strip_Dashes(Unknown228).c_str(), Unknown328.Unknown00.c_str(), Strip_Dashes(Unknown238).c_str(), true, Unknown_BE8AD4)) {
 						Unknown_5FB890();
 						Unknown_603B20();
 					}
@@ -3971,7 +3971,7 @@ request_7D8D60:
 				StatusIndex = 0xA;
 				Unknown_5FAE90(this, NULL);
 				if (!Unknown1AC->Apply_Pricing_Selection(Unknown1D8.c_str(), Unknown1E8.c_str(), Unknown270.Unknown00.c_str(), Unknown38C,
-					Unknown_5FB330(Unknown228).c_str(), NULL, NULL, true, Unknown_BE8AD4)) {
+					Strip_Dashes(Unknown228).c_str(), NULL, NULL, true, Unknown_BE8AD4)) {
 					Unknown_5FB890();
 					Unknown_5F8560();
 				}
@@ -4004,7 +4004,7 @@ request_7D8D60:
 					StatusIndex = 0xA;
 					Unknown_5FAE90(this, NULL);
 					if (!Unknown1AC->Apply_Pricing_Selection(Unknown1D8.c_str(), Unknown1E8.c_str(), Unknown270.Unknown00.c_str(), Unknown38C,
-						Unknown_5FB330(Unknown228).c_str(), NULL, NULL, true, Unknown_BE8AD4)) {
+						Strip_Dashes(Unknown228).c_str(), NULL, NULL, true, Unknown_BE8AD4)) {
 						Unknown_5FB890();
 						Unknown_603B20();
 					}

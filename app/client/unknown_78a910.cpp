@@ -80,7 +80,7 @@ static const char *Unknown_B9D55C[2] = { "AMDEFAULTSKEL", "AFDEFAULTSKEL" };	// 
 
 
 // 0x78A910
-StarbaseAvatarClass::StarbaseAvatarClass(int a, AvatarDescriptionClass *desc, EnvironmentMapManagerClass *env_maps)
+AvatarAmbientClass::AvatarAmbientClass(int a, AvatarDescriptionClass *desc, EnvironmentMapManagerClass *env_maps)
 	: AvatarClass(desc, true, false, env_maps),
 	  Unknown384(a),
 	  Unknown3B8(false),
@@ -99,7 +99,7 @@ StarbaseAvatarClass::StarbaseAvatarClass(int a, AvatarDescriptionClass *desc, En
 }
 
 // 0x78AA80
-StarbaseAvatarClass::~StarbaseAvatarClass()
+AvatarAmbientClass::~AvatarAmbientClass()
 {
 	Unknown_78BEA0();
 	Unknown388.clear();
@@ -107,7 +107,7 @@ StarbaseAvatarClass::~StarbaseAvatarClass()
 }
 
 // 0x78ACE0
-void StarbaseAvatarClass::Unknown_1C4()
+void AvatarAmbientClass::Unknown_1C4()
 {
 	if (UpdateMode) {
 		if (Unknown384 == 3) {
@@ -118,7 +118,7 @@ void StarbaseAvatarClass::Unknown_1C4()
 }
 
 // 0x78AD20
-void StarbaseAvatarClass::Unknown_78AD20(int anim, int min, int max, const char *model, const char *motion)
+void AvatarAmbientClass::Unknown_78AD20(int anim, int min, int max, const char *model, const char *motion)
 {
 	Unknown78A910AnimStruct entry(anim, min, max, model, motion);	// NAME 1 [entry]: neutral
 	Unknown388.push_back(entry);
@@ -128,20 +128,20 @@ void StarbaseAvatarClass::Unknown_78AD20(int anim, int min, int max, const char 
 }
 
 // 0x78B010
-void StarbaseAvatarClass::Unknown_78B010(const Matrix3D &tm)
+void AvatarAmbientClass::Unknown_78B010(const Matrix3D &tm)
 {
 	Unknown398.push_back(tm);
 	HasWalkPoints = true;
 }
 
 // 0x78B290
-void StarbaseAvatarClass::Unknown_78B290(const Matrix3D &tm)
+void AvatarAmbientClass::Unknown_78B290(const Matrix3D &tm)
 {
 	Unknown3A8.push_back(tm);
 }
 
 // 0x78B530
-void StarbaseAvatarClass::Unknown_78B530(int a, int b, int c, int d)
+void AvatarAmbientClass::Unknown_78B530(int a, int b, int c, int d)
 {
 	MinWait = a;
 	MaxWait = b;
@@ -150,21 +150,21 @@ void StarbaseAvatarClass::Unknown_78B530(int a, int b, int c, int d)
 }
 
 // 0x78B570
-void StarbaseAvatarClass::Set_Sequential(bool a)
+void AvatarAmbientClass::Set_Sequential(bool a)
 {
 	Unknown3B8 = !a;
 	Unknown_78BEA0();
 }
 
 // 0x78B610
-void StarbaseAvatarClass::Reset_Idle_Timer()
+void AvatarAmbientClass::Reset_Idle_Timer()
 {
 	IdleTimer = 0.0f;
 	Unknown3D8 = (float)TheRandom(MinWait, MaxWait);
 }
 
 // 0x78B660
-void StarbaseAvatarClass::Unknown_78B660()
+void AvatarAmbientClass::Unknown_78B660()
 {
 	if (IsIdle && !Unknown3B8) {
 		Unknown_78BEA0();
@@ -186,7 +186,7 @@ void StarbaseAvatarClass::Unknown_78B660()
 }
 
 // 0x78B810
-void StarbaseAvatarClass::Unknown_78B810()
+void AvatarAmbientClass::Unknown_78B810()
 {
 	if (Unknown398.size() != Unknown3A8.size()) {
 		Unknown_78BA20();
@@ -223,7 +223,7 @@ void StarbaseAvatarClass::Unknown_78B810()
 }
 
 // 0x78BA20
-void StarbaseAvatarClass::Unknown_78BA20()
+void AvatarAmbientClass::Unknown_78BA20()
 {
 	int last = Unknown3A8.size() - 1;
 	int index = TheRandom(0, last);
@@ -250,7 +250,7 @@ void StarbaseAvatarClass::Unknown_78BA20()
 }
 
 // 0x78BB60
-void StarbaseAvatarClass::Play_Idle_Animation()
+void AvatarAmbientClass::Play_Idle_Animation()
 {
 	int count = Unknown388.size();
 	int roll = TheRandom(0, Unknown3C0);
@@ -262,7 +262,7 @@ void StarbaseAvatarClass::Play_Idle_Animation()
 			_snprintf(name, sizeof(name), "%s.ABANIM%02d-%02d", Unknown_B9D55C[Desc.Gender], (int)Desc.Personality, Unknown388[i].Anim);
 			Play_Body_Animation(name);
 			if (!Unknown388[i].Model.empty() && !Unknown388[i].Motion.empty()) {
-				IdleModel = Create_Get(WW3DAssetManager::Get_Instance()->Create_Render_Obj(Unknown388[i].Model.c_str()));
+				IdleModel = Create_NEW(WW3DAssetManager::Get_Instance()->Create_Render_Obj(Unknown388[i].Model.c_str()));
 				BodyObj->Add_Sub_Object(IdleModel.Peek());
 				IdleAnim = Create_Get(WW3DAssetManager::Get_Instance()->Get_HAnim(Unknown388[i].Motion.c_str()));
 				IdleModel->Set_Animation(IdleAnim.Peek(), 0.0f, RenderObjClass::ANIM_MODE_ONCE);
@@ -280,7 +280,7 @@ void StarbaseAvatarClass::Play_Idle_Animation()
 	}
 }
 
-void StarbaseAvatarClass::Unknown_78BEA0()
+void AvatarAmbientClass::Unknown_78BEA0()
 {
 	if (IdleModel) {
 		IdleModel->Set_Animation();

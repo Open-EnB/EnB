@@ -109,7 +109,7 @@ void AvatarDialogInterface::One_Time()
 	for (int id = 1; id < 10; id++) {
 		RefCountPtr<RenderObjClass> robj = Create_Get(InterfaceMesh->Peek_Object()->Get_Sub_Object_By_Name(Unknown_B7AD28[id]));	// NAME 3 agree qwen+sonnet
 		Unknown_496AE0(robj.Peek(), 0);
-		Buttons[id] = new ButtonGadgetClass(robj.Peek(), Layer, GadgetClass::LEFTPRESS | GadgetClass::LEFTRELEASE | GadgetClass::RIGHTPRESS | GadgetClass::RIGHTRELEASE, 3);
+		Buttons[id] = new UIMeshBttnClass(robj.Peek(), Layer, GadgetClass::LEFTPRESS | GadgetClass::LEFTRELEASE | GadgetClass::RIGHTPRESS | GadgetClass::RIGHTRELEASE, 3);
 		Unknown64.Unknown_6870E0(Buttons[id], id, View, 1, 0);
 		Unknown_5BB4F0(Buttons[id]);
 		if (Unknown_B7AD54[id - 1]) {
@@ -133,7 +133,7 @@ void AvatarDialogInterface::One_Time()
 	Split = new SplitStringFontClass(Talk[0]->Font);
 	GadgetClass *gadget = new UIBackGadget(Create_Peek(InterfaceMesh->Peek_Mesh_Object()));	// NAME 2 builder: the back gadget it makes
 	Unknown64.Unknown_6870E0(gadget, 0xB, View, 1, 0);
-	Pip = new AvatarPipClass;
+	Pip = new AvatarPIPClass;
 	Initialize();
 }
 
@@ -160,7 +160,7 @@ void AvatarDialogInterface::Activate()
 			reply->Set_Hidden(false);
 		}
 		SpaceClientClass *sclient = Client->As_Space_Client();	// NAME 2 builder: the space client (As_Space_Client)
-		Pip->Initialize(sclient, Create_Get(InterfaceMesh->Get_Sub_Object_By_Name("PICTURE")), false);
+		Pip->Init(sclient, Create_Get(InterfaceMesh->Get_Sub_Object_By_Name("PICTURE")), false);
 		Pip->Update_Avatar(Text.c_str(), 0, AvatarRObj.Peek());
 		Unknown0E0 = false;
 		Answer = -1;
@@ -177,7 +177,7 @@ void AvatarDialogInterface::Deactivate()
 	if (State == UI_OPEN) {
 		State = UI_CLOSED;
 		MeshInterfaceClass::Deactivate();
-		Pip->Unknown_7E4350();
+		Pip->Remove_Avatar();
 	}
 }
 

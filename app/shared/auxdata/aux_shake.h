@@ -41,10 +41,10 @@ inline DeltaShakeContainer::DeltaShakeContainer(const char *name) :	// NAME 2 ne
 	ForceZ("ForceZ"),
 	Damage("Damage")
 {
-	Add(&ForceX);
-	Add(&ForceY);
-	Add(&ForceZ);
-	Add(&Damage);
+	Add_Child(&ForceX);
+	Add_Child(&ForceY);
+	Add_Child(&ForceZ);
+	Add_Child(&Damage);
 }
 
 #endif //__AUX_SHAKE_H  // PLACEMENT: provisional (D137): D307, no path string pins it

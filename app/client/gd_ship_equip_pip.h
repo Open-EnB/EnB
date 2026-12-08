@@ -31,7 +31,7 @@ public:
 	void Unknown_66DE10();								// 0x66DE10 (FAIL_IF '!ShipPIP' l.142: the first button's drag; inline in slot +0x2C, no caller)
 	void Unknown_66DED0();								// 0x66DED0 (FAIL_IF '!ShipPIP' l.161: the second button's drag, the zoom by its vertical move)
 
-	ShipEquipPipClass *ShipPIP;						// +0x4C (FAIL_IF '!ShipPIP')  // NAME 2 builder: the FAIL_IFs'
+	ShipEquipPipClass *ShipPIP;						// +0x4C (FAIL_IF '!ShipPIP')  // NAME 5 assert: gd_ship_equip_pip.cpp l.61
 	Vector2 Point;										// +0x50 (slot +0x30's x, y; 0x542A10 gets it)  // NAME 1: what slot +0x30 stores
 };
 

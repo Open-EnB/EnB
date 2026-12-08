@@ -43,10 +43,10 @@ void PetitionInterface::One_Time()
 			GadgetClass *button = Add_Button(i, Unknown_B83CCC[i], Unknown_B83CF0[i - 1]);	// NAME 3 agree qwen+sonnet: neutral (D10)
 			Buttons[i] = button;
 			GadgetClass::Set_Tooltip(button, "UI_PETITION", Unknown_B83CCC[i]);
-			((Unknown_66B770Class *)button)->Unknown60 = (((Unknown_66B770Class *)button)->Unknown60 & ~3) | 4;
-			((Unknown_66B770Class *)button)->Unknown5C_03 = false;
+			((RenderObjButtonClass *)button)->Unknown60 = (((RenderObjButtonClass *)button)->Unknown60 & ~3) | 4;
+			((RenderObjButtonClass *)button)->Unknown5C_03 = false;
 			const Vector3 *color = Button_Colors[i - 1];	// NAME 3 agree qwen+sonnet: neutral (D10)
-			RenderObjClass *robj = ((Unknown_66B770Class *)button)->RObj;	// NAME 3 agree qwen+sonnet: neutral (D10)
+			RenderObjClass *robj = ((RenderObjButtonClass *)button)->RObj;	// NAME 3 agree qwen+sonnet: neutral (D10)
 			if (color) {
 				Unknown_496110(robj, color->X, color->Y, color->Z);
 			}

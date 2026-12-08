@@ -35,7 +35,7 @@ struct CameraModeStruct		// NAME 2: what it holds
 	bool operator!=(const CameraModeStruct &that) const { return(!(*this == that)); }	// VectorClass's operator== 0x75A790
 };
 
-class SpaceClientOptionsClass  // NAME 5: thunk order C, binary.md 5.11
+class SpaceClientOptionsClass  // NAME 5 thunk confirmed
 {
 public:
 	SpaceClientOptionsClass();									// 0x75A280
@@ -46,7 +46,7 @@ public:
 	void Unknown_75A570();								// 0x75A570
 	void Unknown_75A5A0();								// 0x75A5A0
 	unsigned Unknown_75A5D0();								// 0x75A5D0 (SpaceClientClass::Init without 'Bridge_Mode'; 0x7436A0 prints its result as the 3rd-person mode)
-	void Load_Camera_Mode(INIClass &ini, const char *section);	// 0x75A5F0 (assert 'CameraModeCount <= (unsigned int)CameraModes.Length()', l.93)  // NAME 2: what it does  // NAME 1 [ini, section]: the arguments' order is unchecked
+	void Add_Camera_Mode(INIClass &ini, const char *section);	// 0x75A5F0 (assert 'CameraModeCount <= (unsigned int)CameraModes.Length()', l.93)  // NAME 5 thunk probable [ini 2, section 2] ; was Load_Camera_Mode
 
 	bool Unknown04;										// +0x04
 	bool Unknown05;										// +0x05

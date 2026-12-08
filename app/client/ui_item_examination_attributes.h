@@ -38,7 +38,7 @@ protected:
 	DynamicWindowElementGadgetClass *Gadget;														// +0x68 (the tooltip's, when there is one)  // NAME 3 agree qwen+sonnet: what it holds
 };
 
-class UIItemExaminationAttributesClass : public DynamicWindowBackgroundClass  // NAME 3 agree qwen+sonnet: from 'ITEM_EXAMINATION_ATTRIBUTES', as UIItemExaminationOptionsClass
+class UIItemExaminationAttributesClass : public BackgroundDynamicWindow  // NAME 3 agree qwen+sonnet: from 'ITEM_EXAMINATION_ATTRIBUTES', as UIItemExaminationOptionsClass
 {
 public:
 	UIItemExaminationAttributesClass(GadgetCollectionInterface *listener);		// 0x532BA0  // NAME 1 [listener]	// NAME 3 agree qwen+sonnet

@@ -32,8 +32,8 @@ public:
 	virtual void On_Enter(PxBox *box);					// 0x452AF0 (the first overlap adds it to the current PxProcessList)
 	virtual void On_Exit(PxBox *box);					// 0x452B40 (the last one removes it)
 	virtual PxCallback *Clone(PxObject *object) const;		// 0x452BB0
-	virtual void Add_To_List(PxList *list);					// 0x452D10	// NAME 3 agree qwen+sonnet; was Attach
-	virtual void Remove_From_List(PxList *list);					// 0x452D30	// NAME 3 agree qwen+sonnet; was Detach
+	virtual void Insert(PxList *list);					// 0x452D10	// NAME 3 agree qwen+sonnet [list 2] ; was Attach
+	virtual void Remove(PxList *list);					// 0x452D30	// NAME 3 agree qwen+sonnet [list 2] ; was Detach
 	virtual void Update();								// 0x452D50 (the box to the extent around the position)
 	virtual void Add_Filter(int mask, int test);		// 0x452DE0
 

@@ -60,7 +60,7 @@ void PetitionEntryInterface::One_Time()
 		DetailsEditor->Client = Client->As_Space_Client();
 		RefCountPtr<RenderObjClass> entry = Create_Get(InterfaceMesh->Get_Sub_Object_By_Name("Entry_Field00"));
 		SubjectEditor = new FontSysEditGadget(this, 0xFA, "SUBJECT_EDIT_hsi02a", entry.Peek(), Unknown_B08CB0, 0);
-		SubjectEditor->Set_Text("Enter Subject Here", 0);
+		SubjectEditor->Set_String("Enter Subject Here", 0);
 		SubjectEditor->Set_Has_Text(false);
 		SubjectEditor->Set_Unknown58(0.95f);
 
@@ -158,7 +158,7 @@ void PetitionEntryInterface::Update_Render()
 	SubjectEditor->Update();
 	if (SubjectEditor->EnterPressed) {
 		SubjectEditor->EnterPressed = false;
-		DetailsEditor->Take_Focus();
+		DetailsEditor->Activate();
 	}
 	if (Confirm) {
 		bool close = false;
@@ -257,7 +257,7 @@ bool PetitionEntryInterface::Has_Text(bool warn)
 	if (!DetailsEditor->Unknown60 && SubjectEditor->TextChanged) {
 		std::string text = DetailsEditor->Get_Text();	// NAME 3 agree qwen+sonnet: neutral (D10)
 		if (Has_Printable(text.c_str(), 3)) {
-			text = SubjectEditor->Get_Text();
+			text = SubjectEditor->Get_String();
 			if (Has_Printable(text.c_str(), 3)) {
 				return(true);
 			}
@@ -272,7 +272,7 @@ bool PetitionEntryInterface::Has_Text(bool warn)
 // 0x5D5200
 void PetitionEntryInterface::Get_Message(std::string &subject, std::string &details) const
 {
-	subject = SubjectEditor->Get_Text();
+	subject = SubjectEditor->Get_String();
 	details = DetailsEditor->Get_Text();
 }
 

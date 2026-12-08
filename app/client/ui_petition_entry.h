@@ -42,9 +42,9 @@ public:
 	// (Get_Client: InterfaceMemberClass's inline; the pages' FAIL_IFs '!Get_Client()', 0x5D6550 / 0x5D7420, as CharacterInfoInterface's)
 
 	GadgetSlider *Slider;								// +0xA0 (the details' slider, id 7)  // NAME 3 agree qwen+sonnet: what it is
-	FontSysEditGadget *SubjectEditor;						// +0xA4 'Entry_Field00' (id 8, 'SUBJECT_EDIT_hsi02a')  // NAME 2 builder: the FAIL_IF '!SubjectEditor'
+	FontSysEditGadget *SubjectEditor;						// +0xA4 'Entry_Field00' (id 8, 'SUBJECT_EDIT_hsi02a')  // NAME 5 assert: ui_petition_entry.cpp l.156
 	TextEditorGadget *DetailsEditor;				// +0xA8 'message' (id 6, the tooltip 'DETAILS')  // NAME 3 agree qwen+sonnet: its tooltip
-	RefCountPtr<DialogBoxInterface> Confirm;			// +0xAC (the dialog Show_Dialog opens)  // NAME 2 builder: the FAIL_IF '!Confirm'
+	RefCountPtr<DialogBoxInterface> Confirm;			// +0xAC (the dialog Show_Dialog opens)  // NAME 5 assert: ui_petition_entry.cpp l.332
 	int Pending;										// +0xB0 (what Closed becomes when the cancel dialog says yes)  // NAME 2: what it holds
 };
 

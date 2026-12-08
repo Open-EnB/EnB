@@ -17,7 +17,7 @@ class HAnimComboDataClass;
 
 // One process on a mesh (table 0xAF3278, 0x20 bytes): it sits in the mesh's list through Node (+0x04, a DataNode
 // pointing back at it, table 0xAF3274), on channel Slot (-1: the mesh's main list) under Id
-class UIProcessClass  // NAME 5: thunk order A, binary.md 5.11
+class UIProcessClass  // NAME 5 thunk confirmed
 {
 public:
 	UIProcessClass(UIMeshClass *uimesh) : Mesh(uimesh) { Node.Set(this); Slot = -1; Id = -1; }	// NAME 2 builder [uimesh]: the FAIL_IFs' '!uimesh' (0x5DCD20 l.36)
@@ -44,7 +44,7 @@ struct UIProcEventStruct	// NAME 1: neutral (D10)
 
 // The animation process (0x30 bytes, table 0xAF5D94; constructors 0x5DCD20 by name and 0x5DCF00 by animation, the
 // destructor 0x5DD2E0): an animation played on the mesh's combo from StartFrame to EndFrame
-class UIAnimProcessClass : public UIProcessClass  // NAME 5: thunk order A, binary.md 5.11
+class UIAnimProcessClass : public UIProcessClass  // NAME 5 thunk confirmed
 {
 public:
 	UIAnimProcessClass(UIMeshClass *uimesh, const char *anim_name, bool cycle, bool delete_self, bool reverse, int start_frame, int end_frame);	// 0x5DCD20  // NAME 5 thunk A [uimesh 2 builder, anim_name 2 builder, cycle 2 builder, delete_self 2 builder, reverse 1 neutral, start_frame 2 builder, end_frame 2 builder]: the class's name; uimesh / anim_name the FAIL_IFs', the rest the members'
@@ -55,11 +55,11 @@ public:
 	virtual UIAnimProcessClass *Unknown_10() { return(this); }	// +0x10 0x5DCEB0  // NAME 1 neutral: the base's placeholder (As_Anim_Process proposed)
 	void Init_Anim(HAnimClass *anim);				// 0x5DD030: the combo data for anim, the frames clamped  // NAME 3 agree qwen+sonnet [anim 3 agree]; was Unknown_5DD030: neutral
 
-	HAnimComboDataClass *AnimComboData;					// +0x20  // NAME 2 builder: the FAIL_IFs' '!AnimComboData'
-	bool Cycle;											// +0x24  // NAME 3 agree qwen+sonnet: the FAIL_IF's 'Cycle && DeleteSelf'
+	HAnimComboDataClass *AnimComboData;					// +0x20  // NAME 5 assert: ui_proc.cpp l.89
+	bool Cycle;											// +0x24  // NAME 5 assert: ui_proc.cpp l.85
 	char DeleteSelf;									// +0x25: a byte stored from an int argument (ui_mesh.h passes ints)  // NAME 3 agree qwen+sonnet: the FAIL_IF's
 	char Reverse;										// +0x26: played backwards from EndFrame (a byte, as DeleteSelf)	// NAME 3 agree qwen+sonnet; was Unknown26
-	int StartFrame;										// +0x28  // NAME 3 agree qwen+sonnet: the FAIL_IF's 'StartFrame > EndFrame'
+	int StartFrame;										// +0x28  // NAME 5 assert: ui_proc.cpp l.105
 	int EndFrame;										// +0x2C  // NAME 3 agree qwen+sonnet: the FAIL_IF's
 };
 

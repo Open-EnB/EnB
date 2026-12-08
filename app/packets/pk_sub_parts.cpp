@@ -41,12 +41,12 @@ SubPartsPacket::SubPartsPacket(PacketClass *raw) :
 		char *name = raw->Get_String();
 		int value = 0;
 		raw->Get_Data(&value);
-		Add(name, value);
+		Add_Sub_Part(name, value);
 		delete [] name;
 	}
 }
 
-void SubPartsPacket::Add(const std::string &name, int value)
+void SubPartsPacket::Add_Sub_Part(const std::string &name, int value)  // NAME 5 thunk probable [name 2, value 1]
 {
 	SubPartStruct part;
 	part.Name = name;

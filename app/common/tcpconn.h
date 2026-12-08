@@ -30,21 +30,21 @@
 #include "..\..\libs\wwonline\wnet\tcpmgr.h"
 #include "..\..\libs\wwonline\wnet\tcpcon.h"
 
-class TCPConnectionClass : public StreamConnectionClass  // NAME 5: thunk order A, binary.md 5.11
+class TCPConnectionClass : public StreamConnectionClass  // NAME 5 thunk confirmed
 {
 public:
 	TCPConnectionClass(const char *host, unsigned short port, bool encrypt);	// 0x828C80
 	TCPConnectionClass(SOCKET socket);										// 0x829C80: over an accepted socket, encrypted
 	TCPConnectionClass(unsigned int ip, unsigned short port, bool encrypt);	// 0x828DE0
 	virtual ~TCPConnectionClass();										// +0x00 0x828DB0 / 0x828EC0
-	virtual unsigned int Get_Address();								// +0x10 0x8299D0: the peer's address
+	virtual unsigned int Get_Remote_IP();  // NAME 2 builder: +0x10 0x8299D0: the peer's address
 	virtual bool Connect(bool wait);								// +0x14 0x828F90
 	virtual bool Is_Connected();									// +0x18 0x829930
 	virtual bool Close();										// +0x1C 0x829960  // NAME 5 thunk confirmed; was Disconnect
 	virtual int Transport_Write(const void *data, int len);			// +0x34 0x829A30: RC4, then TCPCon::write
 	virtual int Transport_Read(void *buffer, int len);				// +0x38 0x829BC0: TCPCon::read, then RC4
 
-	bool Try_Connect();												// 0x8290A0: Connect without waiting  // NAME 2: what it does
+	bool Connect_Nonblocking();												// 0x8290A0: Connect without waiting  // NAME 5 thunk probable; was Try_Connect
 	bool Key_Exchange(bool wait, int *error);						// 0x829180: the RSA exchange, 'CONNECT RSA EXCH FAILED: %d : %d'  // NAME 2: what it does
 	void Close_Connection();										// 0x829A10: Close through the vtable (uncalled)  // NAME 2 builder; was Close: the virtual +0x1C is Close on the thunk order; 210 candidate names for this slot missed
 	void Set_Name_Unknown();										// 0x829E00 (no caller): Name = "unknown"  // NAME 1: what it does

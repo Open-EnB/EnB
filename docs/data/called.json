@@ -960,6 +960,9 @@
 "?Get_Free_Count@WWMemoryLogClass@@SAHXZ": [
 "0x9EDF10"
 ],
+"?Get_Free_Texture_RAM@DX8Wrapper@@SAIXZ": [
+"0x926E60"
+],
 "?Get_Horizontal_FOV@CameraClass@@QBEMXZ": [
 "0x945990"
 ],
@@ -1066,10 +1069,11 @@
 "0x9EAD70"
 ],
 "?Get_Total_Allocated_Memory@IndexBufferClass@@SAIXZ": [
-"0x94C390",
-"0x94F000"
+"0x94F000",
+"0x950DF0"
 ],
 "?Get_Total_Allocated_Memory@VertexBufferClass@@SAIXZ": [
+"0x94F000",
 "0x950DF0"
 ],
 "?Get_Total_Allocated_Size@FastAllocatorGeneral@@QAEIXZ": [
@@ -1991,8 +1995,7 @@
 "0x94C7B0"
 ],
 "?_Get_Total_Texture_Size@TextureBaseClass@@SAHXZ": [
-"0x94C390",
-"0x94F000"
+"0x94C390"
 ],
 "?_Getfacet@locale@std@@QBEPBVfacet@12@I_N@Z": [
 "0xA1A3E3"
@@ -2918,7 +2921,7 @@
 "data:?EffectPassTypeNames@@3PAPADA": [
 "0xB70E40"
 ],
-"data:?EmptyName@LegoIdentifierClass@@2V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@A": [
+"data:?EmptyName@LegoBoneNameClass@@2V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@A": [
 "0xBF3598"
 ],
 "data:?EmptyString@ExprLexerToken@@2PBDB": [
@@ -3251,7 +3254,7 @@
 "data:?UnknownGlobal@?$DeltaArray@UProjectedDecalClass@@@@2HA": [
 "0xC41584"
 ],
-"data:?UnknownGlobal@?$DeltaDerivedItemArrayClass@VDeltaBuffClass@@@@2HA": [
+"data:?UnknownGlobal@?$DeltaDerivedItemArrayClass@VDeltaBuffContainer@@@@2HA": [
 "0xC41600"
 ],
 "data:?UnknownGlobal@?$DeltaDerivedItemArrayClass@VDeltaBuffElementContainer@@@@2HA": [
@@ -3260,7 +3263,7 @@
 "data:?UnknownGlobal@?$DeltaItemArrayClass@VDeltaAttachmentClass@@@@2HA": [
 "0xC41580"
 ],
-"data:?UnknownGlobal@?$DeltaItemArrayClass@VDeltaBuffClass@@@@2HA": [
+"data:?UnknownGlobal@?$DeltaItemArrayClass@VDeltaBuffContainer@@@@2HA": [
 "0xC41570"
 ],
 "data:?UnknownGlobal@?$DeltaItemArrayClass@VDeltaBuffElementContainer@@@@2HA": [

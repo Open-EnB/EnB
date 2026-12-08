@@ -14,7 +14,7 @@ class StarbaseViewClass;
 class UIViewClass;
 class LayerClass;
 class GadgetClass;
-class ButtonGadgetClass;		// gd_uimesh.h's (Buttons[40] at +0x1CC)  // NAME 2 builder
+class UIMeshBttnClass;		// gd_uimesh.h's (Buttons[40] at +0x1CC)  // NAME 2 builder
 class FlashingGadgetEvent;
 class ShipPIPClass;	// ship_pip.h
 class AvatarClass;	// avatar.h
@@ -65,7 +65,7 @@ enum AvatarCustButtonId	// NAME 2 builder: preserves 0x0F and 0x1F gaps
 class StarbaseAvatarCreationInterface : public MeshInterfaceClass	// NAME 2 builder: the client's RTTI (0xB7AC88: SignalBaseClass::MemberCallback<GadgetClass,StarbaseAvatarCreationInterface,...>, the FlashingGadgetEvent handler 0x551320's)
 {
 public:
-	StarbaseAvatarCreationInterface(UIViewClass *view, LayerClass &layer);	// 0x54B7B0 (0x3D0 bytes; the starbase view's 0x69F8F0 passes itself and its +0x7C)  // NAME 1 [view, layer]: what 0x69F8F0 passes  // NAME 5: thunk order probable, binary.md 5.11
+	StarbaseAvatarCreationInterface(UIViewClass *view, LayerClass &layer);	// 0x54B7B0 (0x3D0 bytes; the starbase view's 0x69F8F0 passes itself and its +0x7C)  // NAME 5 thunk probable [view 1, layer 1]: what 0x69F8F0 passes
 	~StarbaseAvatarCreationInterface();					// 0x54BAB0 (table 0xAEF6AC; the deleting one 0x54BA80)
 	void On_Button_Flash(FlashingGadgetEvent *event, GadgetClass *sender);	// 0x551320 (FAIL_IFs '!event', '!gadget': the FlashingGadgetEvent handler)  // NAME 2 builder [event 2, sender 2]; was Unknown_551320
 	virtual void One_Time();							// +0x54 0x54BD30 (InterfaceMemberClass's: Init calls it after construction)  // NAME 5 thunk confirmed; was Unknown_54: 6 of 8 hierarchy slots land, chance 4.6e-9 (FS 2026-12-04); hash-identical to Use_Time: the code (the base calls the set-up slot +0x10, MFDInterface's is a set-up body) chooses
@@ -117,7 +117,7 @@ public:
 	ShipPIPClass *ShipPip;					// +0xB8 (ship_pip.cpp's gadget)	// NAME 3 agree qwen+sonnet; was Unknown0B8
 	RefCountPtr<AvatarClass> Avatar;	// +0xBC (a RefCountPtr: the destructor 0x54BAB0 releases it twice, by hand and as a member)	// NAME 3 agree qwen+sonnet; was Unknown0BC
 	AvatarDescriptionClass OriginalDesc;				// +0xC0 (the old look: 0x551BF0)  // NAME 2 builder; was Unknown0C0
-	ButtonGadgetClass *Buttons[40];						// +0x1CC (UIAvatarCustParts' 40 gadgets: 0..13 shared, 14..28 head, 29..39 body)  // NAME 2 builder; was Unknown1CC/Unknown204/Unknown240
+	UIMeshBttnClass *Buttons[40];						// +0x1CC (UIAvatarCustParts' 40 gadgets: 0..13 shared, 14..28 head, 29..39 body)  // NAME 2 builder; was Unknown1CC/Unknown204/Unknown240
 	Matrix3D MetalTransforms[3];						// +0x26C (the models' turning frames; the constructor's loop)  // NAME 2 builder; was Unknown26C
 	UIAvatrPullClass *Unknown2FC;			// +0x2FC
 	Vector2 Unknown300;									// +0x300 (0.5, 0.5)

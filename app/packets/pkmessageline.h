@@ -27,13 +27,13 @@ public:
 	MessageLinePacketClass(char *string, char *ephemeral_type, __int64 time_ms, int display_priority);	// 0x89D760
 	MessageLinePacketClass(PacketClass *raw);	// 0x89D8A0
 	virtual ~MessageLinePacketClass();	// +0x00 0x89D870 / 0x89D970
-	virtual PacketClass *Encode();	// +0x04 0x89D9C0  // NAME 5: thunk order confirmed, binary.md 5.11
+	virtual PacketClass *Encode();	// +0x04 0x89D9C0  // NAME 5 thunk confirmed
 	virtual int Get_Data_Size();	// +0x0C 0x89DAB0
 	virtual int Get_Debug_String(char *buffer, int len);	// +0x10 0x89DAF0  // NAME 5 thunk confirmed [buffer 2, len 2]; was Print: public, its slot lands as UAE, not as MAE (the 2026-11-25 protected Print was a single-slot chance hit)
 	virtual int Get_Priority() { return(0); }	// +0x1C 0x86E680
 	virtual int Get_Channel() { return(-2); }	// +0x18 0x86E6A0  // NAME 5 thunk confirmed: the base's slot
 	virtual int Get_Type() = 0;	// +0x28  // NAME 2: what the derived classes' return (their opcode)
-	virtual const char *Get_Name() = 0;	// +0x2C  // NAME 2: what the derived classes' return (a name)
+	virtual const char *Get_Debug_Name() = 0;	// +0x2C  // NAME 5 thunk confirmed; was Get_Name
 	char *Get_String() { return(String); }	// inline (the handlers 32-34 read it)  // NAME 2: what it returns
 	int Get_Time_MS() { return(TimeMS); }	// inline  // NAME 2: what it returns
 	char *Get_Ephemeral_Type() { return(Ephemeral_Type); }	// inline  // NAME 3 agree qwen+sonnet: what it returns
@@ -54,7 +54,7 @@ public:
 	PriorityMessageLinePacketClass(PacketClass *raw) : MessageLinePacketClass(raw) {}	// inline (the case stores the vtable)
 	virtual bool Process_Packet(void *client);	// +0x08 0x736A20 (cpacket.cpp)
 	virtual int Get_Type() { return(0x20); }	// +0x28 0x86E6C0
-	virtual const char *Get_Name() { return("PriorityMessage"); }	// +0x2C 0x86E6E0
+	virtual const char *Get_Debug_Name() { return("PriorityMessage"); }	// +0x2C 0x86E6E0  // NAME 5 thunk confirmed; was Get_Name
 };
 
 // opcode 33 (0x0021, ?): vtable 0xB09724, constructor 0x89D8A0, 0x1C bytes
@@ -64,7 +64,7 @@ public:
 	QueueMessageLinePacketClass(PacketClass *raw) : MessageLinePacketClass(raw) {}	// inline (the case stores the vtable)
 	virtual bool Process_Packet(void *client);	// +0x08 0x736AE0 (cpacket.cpp)
 	virtual int Get_Type() { return(0x21); }	// +0x28 0x86E750
-	virtual const char *Get_Name() { return("QueueMessage"); }	// +0x2C 0x86E770
+	virtual const char *Get_Debug_Name() { return("QueueMessage"); }	// +0x2C 0x86E770  // NAME 5 thunk confirmed; was Get_Name
 };
 
 // opcode 34 (0x0022, PUSH_MESSAGE): vtable 0xB096E8, constructor 0x89D8A0, 0x1C bytes
@@ -74,7 +74,7 @@ public:
 	PushMessageLinePacketClass(PacketClass *raw) : MessageLinePacketClass(raw) {}	// inline (the case stores the vtable)
 	virtual bool Process_Packet(void *client);	// +0x08 0x736BA0 (cpacket.cpp)
 	virtual int Get_Type() { return(0x22); }	// +0x28 0x86E7E0
-	virtual const char *Get_Name() { return("PushMessage"); }	// +0x2C 0x86E800
+	virtual const char *Get_Debug_Name() { return("PushMessage"); }	// +0x2C 0x86E800  // NAME 5 thunk confirmed; was Get_Name
 };
 
 
@@ -85,7 +85,7 @@ public:
 	ClearMessageLinePacketClass();	// 0x89DBB0
 	ClearMessageLinePacketClass(PacketClass *raw);	// 0x89DC60
 	virtual ~ClearMessageLinePacketClass();	// NAME 5 thunk confirmed
-	virtual PacketClass *Encode();	// +0x04 0x89DCC0  // NAME 5: thunk order confirmed, binary.md 5.11
+	virtual PacketClass *Encode();	// +0x04 0x89DCC0  // NAME 5 thunk confirmed
 	virtual bool Process_Packet(void *client);	// +0x08 0x736D00 (cpacket.cpp)
 	virtual int Get_Data_Size();	// +0x0C 0x89DD40
 	virtual int Get_Debug_String(char *buffer, int len);	// +0x10 0x89DD60  // NAME 5 thunk confirmed [buffer 2, len 2]; was Print
@@ -100,7 +100,7 @@ public:
 	SuperLinePacketClass(char *string);	// 0x89DD90 (a copy: nstrdup)
 	SuperLinePacketClass(PacketClass *raw);	// 0x89DEB0
 	virtual ~SuperLinePacketClass();	// +0x00 0x89DE80 / 0x89DF40
-	virtual PacketClass *Encode();	// +0x04 0x89DF80  // NAME 5: thunk order confirmed, binary.md 5.11
+	virtual PacketClass *Encode();	// +0x04 0x89DF80  // NAME 5 thunk confirmed
 	virtual bool Process_Packet(void *client);	// +0x08 0x736C60 (cpacket.cpp)
 	virtual int Get_Data_Size();	// +0x0C 0x89E050
 	virtual int Get_Debug_String(char *buffer, int len);	// +0x10 0x89E080  // NAME 5 thunk confirmed [buffer 2, len 2]; was Print

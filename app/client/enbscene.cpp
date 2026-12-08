@@ -168,13 +168,13 @@ static void Set_Emitter_Color(RenderObjClass *obj, const Vector3 &color)
 
 // @0x75F8B0
 // the iterators from the manager's Get_*_Projector_Iterator (by value, Renegade's): its List never held, the heads read from the manager
-void ENBSceneClass::Apply_Projectors(CameraClass * camera)
+void ENBSceneClass::Apply_Projectors(CameraClass & camera)  // NAME 5 thunk confirmed [camera 2]
 {
 	if (ProjectionManager != NULL) {
 		ProjectionSceneClass::Apply_Projectors(camera);
 		if (Land != NULL) {
 			Land->Clear_Projectors();
-			Matrix3D tm = camera->Get_Transform();
+			Matrix3D tm = camera.Get_Transform();  // NAME 1 neutral
 			TexProjListIterator dynamic_it = ProjectionManager->Get_Dynamic_Projector_Iterator();	// NAME 2 builder
 			for (; !dynamic_it.Is_Done(); dynamic_it.Next()) {
 				TexProjectClass *projector = dynamic_it.Peek_Obj();

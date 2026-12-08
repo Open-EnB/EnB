@@ -2,7 +2,7 @@
 /*
 **	The buff classes (Ship.BuffArray: Element, Elements, Buff, Buffs; Buff's constructor in its class, where co's
 **	COMDAT order has T<bool>'s destructor 0x6F8C50), for the ship root's class, and the element's inline constructor
-**	before the Buff class (co's COMDAT order: 0x707430 and its ??_G / ~ before ??_GDeltaBuffClass 0x7076D0 / ~ 0x707700).
+**	before the Buff class (co's COMDAT order: 0x707430 and its ??_G / ~ before ??_GDeltaBuffContainer 0x7076D0 / ~ 0x707700).
 **
 **	// NAME 1 [aux_roots_buff.h]: provisional file name and placement, D137 (the client's headers are not named by any string)
 */
@@ -40,11 +40,11 @@ DeltaBuffElementContainer::DeltaBuffElementContainer(const char *name) :  // NAM
 	IsActive("IsActive"),
 	ExpirationTime("ExpirationTime", 0)
 {
-	Add(&SourceEntity);
-	Add(&SourceObject);
-	Add(&Magnitude);
-	Add(&IsActive);
-	Add(&ExpirationTime);
+	Add_Child(&SourceEntity);
+	Add_Child(&SourceObject);
+	Add_Child(&Magnitude);
+	Add_Child(&IsActive);
+	Add_Child(&ExpirationTime);
 }
 
 // vtable 0xB01EBC: DeltaDerivedItemArrayClass<DeltaBuffElementContainer> on DeltaItemArrayClass<DeltaBuffElementContainer> (vtable 0xB01F18) with a vtable and per-class global of its own (e.g. Ship.BuffArray.N.Elements): the client builds the base, then stores the two
@@ -52,11 +52,11 @@ DeltaBuffElementContainer::DeltaBuffElementContainer(const char *name) :  // NAM
 typedef DeltaDerivedItemArrayClass<DeltaBuffElementContainer> DeltaElementsClass;
 
 // vtable 0xB01E60 (e.g. Ship.BuffArray.N)
-// NAME 2 net7: Net-7 AuxBuff confirmed by structure (C# fields = ours (same names, same order); Net-7 Construct 5 children = ours); C# Buff
-class DeltaBuffClass : public DeltaContainer
+// Net-7 AuxBuff confirmed by structure (C# fields = ours (same names, same order); Net-7 Construct 5 children = ours); C# Buff
+class DeltaBuffContainer : public DeltaContainer  // NAME 5 thunk A; was DeltaBuffClass
 {
 public:
-	DeltaBuffClass(const char *name) :	// NAME 2 net7 [name 2]: the class's (Net-7's structure name); the field's name, the base's argument
+	DeltaBuffContainer(const char *name) :	// NAME 5 thunk A [name 2]; was DeltaBuffClass
 		DeltaContainer(name),
 		BuffType("BuffType", ""),
 		ScrubTypeName("ScrubTypeName", ""),
@@ -64,11 +64,11 @@ public:
 		BuffRemovalTime("BuffRemovalTime", DurationClass(0)),
 		Elements("Elements", 5)
 	{
-		Add(&BuffType);
-		Add(&ScrubTypeName);
-		Add(&IsPermanent);
-		Add(&BuffRemovalTime);
-		Add(&Elements);
+		Add_Child(&BuffType);
+		Add_Child(&ScrubTypeName);
+		Add_Child(&IsPermanent);
+		Add_Child(&BuffRemovalTime);
+		Add_Child(&Elements);
 	}
 
 	DeltaString BuffType;	// +0x9C  // NAME 5 string: the aux tree's field name
@@ -78,8 +78,8 @@ public:
 	DeltaElementsClass Elements;	// +0x2C8  // NAME 5 string: the aux tree's field name
 };
 
-// vtable 0xB00B0C: DeltaDerivedItemArrayClass<DeltaBuffClass> on DeltaItemArrayClass<DeltaBuffClass> (vtable 0xB01A98, constructor 0x707040) with a vtable and per-class global of its own (e.g. Ship.BuffArray): the client builds the base, then stores the two
+// vtable 0xB00B0C: DeltaDerivedItemArrayClass<DeltaBuffContainer> on DeltaItemArrayClass<DeltaBuffContainer> (vtable 0xB01A98, constructor 0x707040) with a vtable and per-class global of its own (e.g. Ship.BuffArray): the client builds the base, then stores the two
 // NAME 2 net7: Net-7 AuxBuffs at the same place in the tree, its child count differs (Net-7 Construct 16 children != ours 15)
-typedef DeltaDerivedItemArrayClass<DeltaBuffClass> DeltaBuffsClass;
+typedef DeltaDerivedItemArrayClass<DeltaBuffContainer> DeltaBuffsClass;
 
 #endif //__AUX_ROOTS_BUFF_H  // PLACEMENT: provisional (D137): D307, no path string pins it

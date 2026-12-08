@@ -31,11 +31,11 @@ public:
 
 	virtual void Set_Icon(const char *icon_name);		// +0x08 0x7BE860
 	virtual bool Remove_From_Scene();					// +0x10 0x7BE900
-	virtual RefCountPtr<RenderObjClass> Get_Render_Obj();	// +0x14 0x7BE940: the mesh
+	virtual RefCountPtr<RenderObjClass> Get_RObj();	// +0x14 0x7BE940: the mesh  // NAME 5 thunk confirmed; was Get_Render_Obj
 
 	bool Update(RadarSystemDataCacheClass *cache, const Vector3 &pos, const RefCountPtr<SceneClass> &scene);	// 0x7BE970 (0x7C0620)  // NAME 2 [Update, cache, pos, scene]: what it does, what 0x7C06D9 passes
-	void Update_Transform(const Vector3 &pos, const Vector2 &position, float angle, float size, bool rotate_icon);	// 0x7BEAD0 (0x7C0620)  // NAME 2 [Update_Transform, pos, position, angle, size, rotate_icon]: what it does
-	Vector3 Get_Position();								// 0x7BEF20 (0x7B9DC0, 0x7C3830)  // NAME 3 agree qwen+sonnet: the icon's position
+	void Set_Icon_Position(const Vector3 &pos, const Vector2 &position, float angle, float size, bool rotate_icon);	// 0x7BEAD0 (0x7C0620)  // NAME 5 thunk probable [pos 2, position 2, angle 2, size 2, rotate_icon 2] ; was Update_Transform
+	Vector3 Get_Icon_Position();								// 0x7BEF20 (0x7B9DC0, 0x7C3830)  // NAME 5 thunk probable; was Get_Position
 
 	Vector3 LastPosition;								// +0x1C  // NAME 3 agree qwen+sonnet; was WorldPosition: what it holds
 	RefCountPtr<DynamicMeshClass> Mesh;					// +0x28  // NAME 2: what it holds

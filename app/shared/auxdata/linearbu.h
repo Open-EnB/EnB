@@ -18,7 +18,7 @@
 #ifndef __LINEARBU_H  // NAME 2 d24 [linearbu.h]: header name assumed from the client's linearbu.cpp
 #define __LINEARBU_H
 
-class LinearBuffer  // NAME 5: thunk order A, binary.md 5.11
+class LinearBuffer  // NAME 5 thunk confirmed
 {
 public:
 	LinearBuffer(int capacity, int grow_by);								// 0x4AAB60
@@ -26,17 +26,17 @@ public:
 	~LinearBuffer();																// 0x4AACB0
 
 	int Read(void *buf, int len);						// 0x4AACE0, returns the bytes read  // NAME 2: describes what it does
-	int Read(int pos, void *buf, int len);			// 0x4AADA0
+	int Read_At(int pos, void *buf, int len);			// 0x4AADA0  // NAME 5 thunk probable [pos 2, buf 1, len 2] ; was Read
 	char *Read_String();									// 0x4AAE90 (new[]'d, 0-terminated)  // NAME 3 agree qwen+sonnet: describes what it does
 	int Write(const void *buf, int len);			// 0x4AAFC0, returns the bytes written  // NAME 3 agree qwen+sonnet: describes what it does
-	int Write(int pos, const void *buf, int len);	// 0x4AB0D0	// NAME 3 agree qwen+sonnet
-	int Write_String(const char *string);			// 0x4AB140 (with its 0)  // NAME 3 agree qwen+sonnet: describes what it does
+	int Write_At(int pos, const void *buf, int len);	// 0x4AB0D0  // NAME 5 thunk probable [pos 2, buf 1, len 2] ; was Write
+	int Write_Str(const char *string);			// 0x4AB140 (with its 0)  // NAME 5 thunk probable [string 1] ; was Write_String
 	int Append(const void *buf, int len);			// 0x4AB180 (at Size)  // NAME 3 agree qwen+sonnet: describes what it does
 	int Seek_Relative(int offset);					// 0x4AB1F0 (-1 below 0)  // NAME 2: describes what it does
-	int Truncate(int len);								// 0x4AB230 (drops len bytes from the end)  // NAME 3 agree qwen+sonnet: describes what it does
-	int Get_Pos() const;									// 0x4AB280  // NAME 3 agree qwen+sonnet: describes what it does
-	int Seek(int pos);									// 0x4AB2A0  // NAME 2: describes what it does
-	int Skip(int offset);								// 0x4AB2E0 (Pos unchanged below 0)  // NAME 2: describes what it does
+	int Trim(int len);								// 0x4AB230 (drops len bytes from the end)  // NAME 5 thunk probable [len 2] ; was Truncate
+	int Get_Position() const;									// 0x4AB280  // NAME 5 thunk probable; was Get_Pos
+	int Set_Position(int pos);									// 0x4AB2A0  // NAME 5 thunk probable [pos 2] ; was Seek
+	int Advance(int offset);								// 0x4AB2E0 (Pos unchanged below 0)  // NAME 5 thunk probable [offset 2] ; was Skip
 	int Grow(int len);									// 0x4AB330 (by GrowBy steps to at least len)  // NAME 2: describes what it does
 	int Get_Size() const;								// 0x4AB3A0  // NAME 3 agree qwen+sonnet: describes what it does
 	int Set_Size(int size);								// 0x4AB3C0  // NAME 3 agree qwen+sonnet: describes what it does
@@ -50,7 +50,7 @@ public:
 	char *Buffer;					// +0x00  // NAME 3 agree qwen+sonnet: describes what it does
 	int Unknown04;				// +0x04 not set by the constructors
 	int Size;						// +0x08 the bytes of data  // NAME 2 builder: after the assert's parameter size (linearbu.cpp)
-	int Capacity;					// +0x0C the bytes allocated  // NAME 3 agree qwen+sonnet: after the assert's parameter capacity (linearbu.cpp)
+	int Capacity;					// +0x0C the bytes allocated  // NAME 5 assert: linearbu.cpp l.242
 	int GrowBy;						// +0x10  // NAME 3 agree qwen+sonnet: describes what it does
 	int Pos;							// +0x14  // NAME 2 builder: after the assert's parameter pos (linearbu.cpp)
 	bool OwnsBuffer;				// +0x18 Buffer is deleted with the buffer  // NAME 2: describes what it does

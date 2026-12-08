@@ -18,7 +18,7 @@
 #include <vector>
 #include <string>
 
-class ChatLineData : public RefCountClass  // NAME 5: thunk order A, binary.md 5.11
+class ChatLineData : public RefCountClass  // NAME 5 thunk confirmed
 {
 public:
 	ChatLineData(int id, const std::string &text, const Vector3 &color, bool first, bool last) :  // NAME 2 [id, text, color, first, last]: what they fill
@@ -56,7 +56,7 @@ public:
 	bool Unknown29;  // +0x29  // NAME 1: neutral (D10)
 };
 
-class ChatWindowHistory  // NAME 5: thunk order A, binary.md 5.11
+class ChatWindowHistory  // NAME 5 thunk confirmed
 {
 public:
 	ChatWindowHistory(int unknown);  // 0x6812C0  // NAME 1 [unknown]: neutral (D10)
@@ -66,7 +66,7 @@ public:
 	virtual int Add_Text(const Vector3 &color, const std::string &text);  // +0x08 0x6821F0	// NAME 5 thunk confirmed [color 2, text 2]; was Unknown_08
 	virtual void Unknown_0C(const Vector3 &color, const std::string &text);  // +0x0C 0x6821C0  // NAME 2 [color, text]: Unknown_08's
 	virtual int Scroll(int unknown);  // +0x10 0x682080	// NAME 5 thunk confirmed; was Unknown_10: (D10)
-	virtual bool Handle_Chat_Command(const char *command);  // +0x14 0x6828D0  // NAME 5: thunk order probable, binary.md 5.11
+	virtual bool Handle_Chat_Command(const char *command);  // +0x14 0x6828D0  // NAME 5 thunk probable [command 2]
 
 	void Set_Font(const RefCountPtr<Font32Bit> &font);  // 0x6817A0  // NAME 2: calls the splitter's Set_Font
 

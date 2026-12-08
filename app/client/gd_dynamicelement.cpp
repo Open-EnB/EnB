@@ -11,7 +11,7 @@ DynamicWindowElementGadgetClass::DynamicWindowElementGadgetClass(DynamicWindowEl
 bool DynamicWindowElementGadgetClass::Is_Over(float x, float y)  // NAME 2 builder [x 2, y 2]
 {
 	AABoxClass box;
-	Element->Get_Bounds(box);
+	Element->Get_Bounding_Box(box);
 	x = x * 640.0f - 320.0f;
 	y = 240.0f - y * 480.0f;
 	if (x >= box.Center.X - box.Extent.X && x <= box.Extent.X + box.Center.X &&
@@ -23,7 +23,7 @@ bool DynamicWindowElementGadgetClass::Is_Over(float x, float y)  // NAME 2 build
 
 void DynamicWindowElementGadgetClass::Get_Bounding_Box(AABoxClass &box) const  // NAME 2 builder [box 2]
 {
-	Element->Get_Bounds(box);
+	Element->Get_Bounding_Box(box);
 }
 
 /*

@@ -58,7 +58,7 @@ void Fail_If_Report(const char *expr, const char *file, int line)
 
 // ------------------------------------------------------------------------- what a decode touched
 
-// The decoders notify a field's parents (On_Read updated, On_Validate defaulted, On_Invalidate
+// The decoders notify a field's parents (On_Decode updated, On_Validate defaulted, On_Invalidate
 // cleared) up to the root. A compound's whole state reaches the root before its fields' (updated)
 // or after them (defaulted, cleared), so a field whose ancestor is listed is dropped, and a
 // compound removes its listed fields: the lists end up as the message gave them.
@@ -129,7 +129,7 @@ template<class R> class Tracked : public R
 public:
 	Tracked(int unknown) : R(unknown) {}
 	Tracked() {}		// Player (its constructor takes nothing)
-	virtual void On_Read(DeltaItem *delta) { R::On_Read(delta); Touched.Note(0, delta); Bump(delta); }
+	virtual void On_Decode(DeltaItem *delta) { R::On_Decode(delta); Touched.Note(0, delta); Bump(delta); }
 	virtual void On_Validate(DeltaItem *delta) { R::On_Validate(delta); Touched.Note(1, delta); }
 	virtual void On_Invalidate(DeltaItem *delta) { R::On_Invalidate(delta); Touched.Note(2, delta); }
 };
@@ -385,8 +385,8 @@ int main(int argc, char **argv)
 		DurationClass base(0);
 		bool result = root->Decode(buf, base);
 		bool decoded = form ? !result : result;
-		if (!decoded || buf.Get_Pos() != buf.Size) {
-			fprintf(out, "decode %d/%d\n", buf.Get_Pos(), buf.Size);
+		if (!decoded || buf.Get_Position() != buf.Size) {
+			fprintf(out, "decode %d/%d\n", buf.Get_Position(), buf.Size);
 			tally.Failed++;
 			continue;
 		}

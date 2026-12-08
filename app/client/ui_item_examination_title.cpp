@@ -21,13 +21,13 @@ ItemExaminationTitleClass::ItemExaminationTitleClass() :
 
 ItemExaminationTitleClass::~ItemExaminationTitleClass()
 {
-	Remove_All_Children(true);
+	Remove_All(true);
 }
 
 void ItemExaminationTitleClass::Clear()
 {
 	Text->Set_Text("");
-	Subtitles->Remove_All_Children(true);
+	Subtitles->Remove_All(true);
 }
 
 void ItemExaminationTitleClass::Set_Name(const ClientItemPropertyNameClass &name)
@@ -80,7 +80,7 @@ void ItemExaminationTitleClass::Set_Icon(const ClientItemPropertyIconClass &icon
 
 void ItemExaminationTitleClass::Set_Subtitles(const ClientItemPropertyTypeClass &info)
 {
-	Subtitles->Remove_All_Children(true);
+	Subtitles->Remove_All(true);
 	char level[32];
 	_snprintf(level, sizeof(level), "Level %d ", info.Get_Level());
 	RefCountPtr<DynamicWindowTextClass> text = DynamicWindowTextClass::Create("SUBTITLE_TECH_LEVEL_IEI00", level, 0x20);

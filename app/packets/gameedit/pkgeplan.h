@@ -25,20 +25,20 @@ public:
 	GameEditorRequestPlanetUnitTypesPacketClass();	// 0x860D30	// NAME 3 agree qwen+sonnet
 	GameEditorRequestPlanetUnitTypesPacketClass(PacketClass *raw);	// 0x860DA0
 	virtual ~GameEditorRequestPlanetUnitTypesPacketClass();	// NAME 3 agree qwen+sonnet
-	virtual PacketClass *Encode();	// +0x04 0x860E00  // NAME 5: thunk order confirmed, binary.md 5.11
+	virtual PacketClass *Encode();	// +0x04 0x860E00  // NAME 5 thunk confirmed
 	virtual bool Process_Packet(void *client);	// +0x08 0x8682E0 (clientstub.cpp)
 	virtual int Get_Data_Size();	// +0x0C 0x860E90
 	virtual int Get_Debug_String(char *buffer, int len);	// +0x10 0x860EB0  // NAME 5 thunk confirmed [buffer 2, len 2]; was Print
 };
 
 // 0x7548 (30024, not in the packet switch: sent only): vtable 0xB091B8, constructor 0x860F80, 0x18 bytes
-class GameEditorPlanetUnitTypesPacketClass : public VirtualPacketClass  // NAME 5: thunk order A, binary.md 5.11
+class GameEditorPlanetUnitTypesPacketClass : public VirtualPacketClass  // NAME 5 thunk confirmed
 {
 public:
 	GameEditorPlanetUnitTypesPacketClass(char *data, int size);	// 0x860F00 (Data is the caller's, not copied)
 	GameEditorPlanetUnitTypesPacketClass(PacketClass *raw);	// 0x860F80
 	virtual ~GameEditorPlanetUnitTypesPacketClass();	// +0x00 0x861060 / 0x860F50
-	virtual PacketClass *Encode();	// +0x04 0x8610A0  // NAME 5: thunk order confirmed, binary.md 5.11
+	virtual PacketClass *Encode();	// +0x04 0x8610A0  // NAME 5 thunk confirmed
 	virtual bool Process_Packet(void *client);	// +0x08 0x8611D0
 	virtual int Get_Data_Size();	// +0x0C 0x861180
 	virtual int Get_Debug_String(char *buffer, int len);	// +0x10 0x8611A0  // NAME 5 thunk confirmed [buffer 2, len 2]; was Print
@@ -49,13 +49,13 @@ public:
 };
 
 // opcode 30025 (0x7549, ?): vtable 0xB091E8, constructor 0x861260, 0x10 bytes
-class GameEditorRequestPlanetUnitDetailsPacketClass : public VirtualPacketClass  // NAME 5: thunk order A, binary.md 5.11
+class GameEditorRequestPlanetUnitDetailsPacketClass : public VirtualPacketClass  // NAME 5 thunk confirmed
 {
 public:
 	GameEditorRequestPlanetUnitDetailsPacketClass(int unit_type);	// 0x8611F0
 	GameEditorRequestPlanetUnitDetailsPacketClass(PacketClass *raw);	// 0x861260
 	virtual ~GameEditorRequestPlanetUnitDetailsPacketClass();	// 0x8612F0 (pkgeplan.obj emits it after the packet constructor)  // NAME 5 thunk A: the class's name
-	virtual PacketClass *Encode();	// +0x04 0x861310  // NAME 5: thunk order confirmed, binary.md 5.11
+	virtual PacketClass *Encode();	// +0x04 0x861310  // NAME 5 thunk confirmed
 	virtual bool Process_Packet(void *client);	// +0x08 0x868310 (clientstub.cpp l.149)
 	virtual int Get_Data_Size();	// +0x0C 0x8613D0
 	virtual int Get_Debug_String(char *buffer, int len);	// +0x10 0x8613F0  // NAME 5 thunk confirmed [buffer 2, len 2]; was Print
@@ -64,13 +64,13 @@ public:
 };
 
 // 0x754A (30026, not in the packet switch: sent only): vtable 0xB09218, constructor 0x8614A0, 0x18 bytes
-class GameEditorPlanetUnitDetailsPacketClass : public VirtualPacketClass  // NAME 5: thunk order A, binary.md 5.11
+class GameEditorPlanetUnitDetailsPacketClass : public VirtualPacketClass  // NAME 5 thunk confirmed
 {
 public:
 	GameEditorPlanetUnitDetailsPacketClass(char *data, int size);	// 0x861420 (Data is the caller's, not copied)
 	GameEditorPlanetUnitDetailsPacketClass(PacketClass *raw);	// 0x8614A0
 	virtual ~GameEditorPlanetUnitDetailsPacketClass();	// +0x00 0x861590 / 0x861470
-	virtual PacketClass *Encode();	// +0x04 0x8615D0  // NAME 5: thunk order confirmed, binary.md 5.11
+	virtual PacketClass *Encode();	// +0x04 0x8615D0  // NAME 5 thunk confirmed
 	virtual bool Process_Packet(void *client);	// +0x08 0x861710
 	virtual int Get_Data_Size();	// +0x0C 0x8616C0
 	virtual int Get_Debug_String(char *buffer, int len);	// +0x10 0x8616E0  // NAME 5 thunk confirmed [buffer 2, len 2]; was Print

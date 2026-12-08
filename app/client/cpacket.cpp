@@ -200,10 +200,10 @@ bool CreatePacketClass::Process_Packet(void *instance)
 	ClientObjectClass *obj;
 	switch (Type) {
 		case 24:
-			obj = new Unknown70E2E0Class(sclient, Type, GameID);
+			obj = new ClientSurfaceObjectClass(sclient, Type, GameID);
 			break;
 		case 28:
-			obj = new Unknown70E5A0Class(sclient, GameID);
+			obj = new ClientTurretClass(sclient, GameID);
 			break;
 		default:
 			obj = new ClientObjectClass(sclient, Type, GameID);
@@ -332,7 +332,7 @@ bool CreateAttachmentPacketClass::Process_Packet(void *instance)
 	ClientObjectClass *parent = sclient->Find_Object(Parent_ID);
 	ClientObjectClass *child = sclient->Find_Object(Child_ID);
 	if (parent && child) {
-		parent->Unknown_0C(child, Unknown18, 0);
+		parent->Attach_Child(child, Unknown18, 0);
 	}
 	return(true);
 }
@@ -386,13 +386,13 @@ bool SimplePositionalUpdatePacketClass::Process_Packet(void *instance)
 	ClientObjectClass *object = sclient->Find_Object(GameID);
 	if (object) {
 		if (!object->PositionalState) {
-			object->PositionalState = new SimplePositionalStateClass(this);
+			object->PositionalState = new ItemPositionalStateClass(this);
 		} else if (object->PositionalState->Get_Type() != PositionalStateClass::SIMPLE) {
 			delete object->PositionalState;
-			object->PositionalState = new SimplePositionalStateClass(this);
+			object->PositionalState = new ItemPositionalStateClass(this);
 		} else {
-			SimplePositionalStateClass *state = (SimplePositionalStateClass *)object->PositionalState;
-			state->Unknown_715C20(this);
+			ItemPositionalStateClass *state = (ItemPositionalStateClass *)object->PositionalState;  // NAME 2 builder
+			state->Update(this);
 		}
 	}
 	return(true);
@@ -904,7 +904,7 @@ bool SetTargetPacketClass::Process_Packet(void *instance)
 	ClientObjectClass *target = sclient->Find_Object(TargetID);
 	ClientObjectClass *object = sclient->Find_Object(Unknown10);
 	if (Unknown10 != -1 && object && object->Is_Turret()) {
-		((Unknown70E5A0Class *)object)->Set_Target(TargetID);
+		((ClientTurretClass *)object)->Set_Target(TargetID);
 	}
 	return(true);
 }
@@ -1574,15 +1574,15 @@ bool SoundCommandPacketClass::Process_Packet(void *instance)
 	WWPROFILE("SoundCommandPacketClass::Process_Packet(void * instance)");
 	switch (Command) {
 		case 0:
-			SoundManagerClass::Get_Instance()->Unknown_75B2B0(Channel);
+			SoundManagerClass::Get_Instance()->Stop_Sound(Channel);
 			break;
 		case 1:
-			SoundManagerClass::Get_Instance()->Unknown_75B2B0(Channel);
+			SoundManagerClass::Get_Instance()->Stop_Sound(Channel);
 			SoundManagerClass::Get_Instance()->Unknown_75B170(Channel);
 			break;
 		case 2:
 			for (int channel = 0; channel < 16; channel++) {
-				SoundManagerClass::Get_Instance()->Unknown_75B2B0(channel);
+				SoundManagerClass::Get_Instance()->Stop_Sound(channel);
 				SoundManagerClass::Get_Instance()->Unknown_75B170(channel);
 			}
 			break;
@@ -1847,7 +1847,7 @@ bool GadgetPacketClass::Process_Packet(void *instance)
 {
 	WWPROFILE("GadgetPacketClass::Process_Packet()");
 	SpaceClientClass *sclient = (SpaceClientClass *)((ClientClass *)instance)->As_Space_Client();
-	GadgetClass *gadget = sclient->GadgetList->Find_Gadget_By_Name(Name);	// NAME 2 builder
+	GadgetClass *gadget = sclient->GadgetList->Find_Gadget(Name);	// NAME 2 builder
 	FAIL_IF(!gadget) return(true);
 	RenderObjGadgetClass *iface = gadget->As_RObjGadget();
 	if ((Function & 1) && iface) iface->Unknown_8C(true);

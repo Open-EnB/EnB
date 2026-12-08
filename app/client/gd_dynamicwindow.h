@@ -21,18 +21,18 @@
 
 class DynamicWindowRenderObjectClass;
 
-class DynamicWindowGadgetClass : public ButtonGadgetClass  // NAME 3 agree qwen+sonnet: class-from-file (D24) for app\Client\gd_dynamicwindow.cpp
+class DynamicWindowGadgetClass : public UIMeshBttnClass  // NAME 3 agree qwen+sonnet: class-from-file (D24) for app\Client\gd_dynamicwindow.cpp
 {
 public:
 	DynamicWindowGadgetClass(const RefCountPtr<DynamicWindowRenderObjectClass> &object, unsigned int mask, unsigned int flags, bool highlight);	// 0x668860  // NAME 3 agree qwen+sonnet [object 1 neutral, mask 1 neutral, flags 1 neutral, highlight 1 neutral]: the base's and what it does
 	DynamicWindowGadgetClass(DynamicWindowRenderObjectClass *object, unsigned int mask, unsigned int flags, bool highlight);	// 0x6689C0 (the message box passes 0x55, 3)  // NAME 1 [object, mask, flags, highlight]: the base's and what it does
-	protected: virtual ~DynamicWindowGadgetClass(); public:								// +0x00 0x668B20 (deleting 0x668990)  // NAME 5: thunk order probable, binary.md 5.11
+	virtual ~DynamicWindowGadgetClass();								// +0x00 0x668B20 (deleting 0x668990)  // NAME 5 thunk confirmed: public virtual destructor (??1DynamicWindowGadgetClass@@UAE)
 	virtual RenderObjClass *Unknown_24(Vector3 *position, float *frame, bool indicator) { return(NULL); }	// +0x24 0x668970
-	virtual bool Is_Over(float x, float y);							// +0x30 0x668C80 (FAIL_IF '!DynamicObject': the pointer inside the window's bounds)  // NAME 5: thunk order confirmed, binary.md 5.11
+	virtual bool Is_Over(float x, float y);							// +0x30 0x668C80 (FAIL_IF '!DynamicObject': the pointer inside the window's bounds)  // NAME 5 thunk confirmed [x 1, y 1]
 
 	void Set_Dynamic_Object(const RefCountPtr<DynamicWindowRenderObjectClass> &object);	// 0x668BE0 (the window's model becomes the gadget's)  // NAME 1 [Set_Dynamic_Object, object]: the FAIL_IF's DynamicObject
 
-	RefCountPtr<DynamicWindowRenderObjectClass> DynamicObject;						// +0x64 (FAIL_IF '!DynamicObject' l.61)  // NAME 3 agree qwen+sonnet: the FAIL_IF's
+	RefCountPtr<DynamicWindowRenderObjectClass> DynamicObject;						// +0x64 (FAIL_IF '!DynamicObject' l.61)  // NAME 5 assert: gd_dynamicwindow.cpp l.61
 	bool Highlight;														// +0x68 (0.6 grey, white while the pointer is over it)  // NAME 3 agree qwen+sonnet: what it does
 };
 

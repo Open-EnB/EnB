@@ -187,7 +187,7 @@ void PlayerOptionsInterface::Update_List_Slider()	// NAME 5 thunk confirmed; was
 		Top = top;
 		Update_Slots();
 	}
-	Slider->Unknown_66FD80(false);
+	Slider->Refresh(false);
 }
 
 // 0x5D9B10
@@ -457,7 +457,7 @@ void PlayerOptionsInterface::Update_Target_Button()
 // 0x5DAB50
 void PlayerOptionsInterface::Unknown_5DAB50()
 {
-	ClientObjectClass *target = Unknown_5DAD50();
+	ClientObjectClass *target = Get_Current_Target();  // NAME 2 builder
 	if (target) {
 		std::string name;	// NAME 3 agree qwen+sonnet
 		target->Get_Name(name);
@@ -469,7 +469,7 @@ void PlayerOptionsInterface::Unknown_5DAB50()
 }
 
 // 0x5DAD50
-ClientObjectClass *PlayerOptionsInterface::Unknown_5DAD50()
+ClientObjectClass *PlayerOptionsInterface::Get_Current_Target()
 {
 	SpaceClientClass *sclient = Client->As_Space_Client();
 	if (sclient->Is_In_Space()) {

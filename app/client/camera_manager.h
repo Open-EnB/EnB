@@ -33,10 +33,10 @@ public:
 
 	CameraManagerClass(SpaceClientClass *client);				// 0x798D20	// NAME 3 agree qwen+sonnet
 	~CameraManagerClass();								// 0x799220
-	void Unknown_7992F0();								// 0x7992F0 (ACTION 7 for SpaceClientClass +0x13AC)
+	void Do_Dock();								// 0x7992F0 (ACTION 7 for SpaceClientClass +0x13AC)  // NAME 5 thunk probable; was Unknown_7992F0
 	void Unknown_7993E0();								// 0x7993E0 (ACTION 19 for SpaceClientClass +0x13BC)
 	void Unknown_7994D0();								// 0x7994D0 (ACTION 8 for SpaceClientClass +0x13B8)
-	void Unknown_799590();								// 0x799590 (ACTION 27 for the avatar)
+	void Do_Takeoff();								// 0x799590 (ACTION 27 for the avatar)  // NAME 5 thunk probable; was Unknown_799590
 	void Unknown_799610(const Vector3 &pos, const Quaternion &rot);	// 0x799610 (eases Position / Orientation toward them)  // NAME 1 [pos, rot]: what they are
 	void Unknown_7998B0(int id);						// 0x7998B0 (pulls the camera in front of the object whose ID the controller gave)  // NAME 1 [id]: Find_Object's
 	bool Unknown_799DA0(int *new_state, int state);		// 0x799DA0  // NAME 3 agree qwen+sonnet [state, new_state]: its FAIL_IF / neutral
@@ -64,7 +64,7 @@ public:
 	ChaseCameraModuleClass *ChaseModule;						// +0x04  // NAME 3 agree qwen+sonnet; was Module: neutral
 	unsigned Requests;									// +0x08 (one bit per request, 0x79B2B0 / 0x79B330)  // NAME 1: neutral
 	std::vector<CameraControllerClass *> Controllers;	// +0x0C (allocator), +0x10 .. +0x18  // NAME 5: the constructor's assert
-	int State;											// +0x1C (the index into Controllers)  // NAME 2: the FAIL_IF 'new_state == State'
+	int State;											// +0x1C (the index into Controllers)  // NAME 5 assert: camera_manager.cpp l.489
 	float Unknown20;									// +0x20 (Position's ease rate)
 	float Unknown24;									// +0x24 (Orientation's ease rate)
 	bool Unknown28;										// +0x28

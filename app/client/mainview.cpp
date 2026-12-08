@@ -156,7 +156,7 @@ static const float BridgeNear = 1.0f, BridgeFar = 150.0f;	// NAME 3 agree qwen+s
 
 // NOT EXACT 0x50B360: scheduling only (the array-ctor pushes, the 0.5 / 1.0 constants, one register); attempts.csv 0x50B360
 MainViewClass::MainViewClass(ClientTaskClass *ctask) :
-	Unknown65B810ViewClass(ctask, 0),
+	UIClientViewClass(ctask, 0),
 	GraphicsDefault(false), GraphicsGamma(0), GraphicsLandPoly(0), GraphicsLandDetail(0), GraphicsSpacePoly(0), GraphicsTextureSize(0), GraphicsChanged(false), DefaultChanged(false),
 	Gamma(0), LandPolyBudget(0), LandLOD(0), PolyBudget(0), TextureReduction(0), Radar(NULL), GutterRadar(0),
 	Scene(NULL), Unknown110(NULL), StarScene(NULL), Unknown118(NULL), Unknown11C(NULL), BridgeScene(NULL),
@@ -1091,7 +1091,7 @@ void MainViewClass::Update(CameraClass *camera, bool under)
 	if (Orbitals->Unknown4C) {
 		Scene->Add_Render_Object(Unknown144[0].Peek());
 		Vector3 shadow_dir = -Orbitals->Unknown20;	ProjectionManagerClass *projectors = ((ENBSceneClass *)Scene)->ProjectionManager;	projectors->Set_Shadow_Light_Direction(shadow_dir);
-		((ENBSceneClass *)Scene)->Apply_Projectors(Camera);
+		((ENBSceneClass *)Scene)->Apply_Projectors(*Camera);
 		if (Get_Client()->LightBackdrop) {
 			Vector3 dir;		// one vector for both (the client: one slot, its X kept in st(0) across Get_Diffuse's null test)
 			Unknown144[0]->Get_Spot_Direction(dir);
@@ -1129,7 +1129,7 @@ void MainViewClass::Update(CameraClass *camera, bool under)
 
 
 // 0x5103F0 / 0x510420: the profile display's child and parent commands (out of address order, after 0x510440)
-void MainViewClass::Unknown_5103F0(int index)
+void MainViewClass::Profile_Child(int index)  // NAME 5 thunk probable [index 2]
 {
 	if (index > -1) ProfileIterator->Enter_Child(index);
 }
@@ -2362,7 +2362,7 @@ use_sliders:
 	}
 }
 
-void MainViewClass::Unknown_18(bool arg)
+void MainViewClass::On_Focus(bool arg)  // NAME 5 thunk confirmed [arg 1]
 {
 	if (Radar) Radar->Clear_Paths(arg);
 }
@@ -2375,7 +2375,7 @@ void MainViewClass::Unknown_18(bool arg)
 **	client's FAIL_IF lines 1974 / 1981 / 1983 (the lines above are left empty for the functions not yet rebuilt), with its
 **	neighbour 0x513B90 (gas%04d.ini's wind) after it, and 0x513700 (the stars, orbital%04d.ini) before it (HN2:
 **	clienttest's fake main view carries a StarField and an OrbitalManagerClass for it).
-**	Client->Unknown_18() is ClientClass's slot +0x18 (0 in the base, 0x7268E0); SpaceClientClass's override returns the
+**	Client->On_Focus() is ClientClass's slot +0x18 (0 in the base, 0x7268E0); SpaceClientClass's override returns the
 **	SpaceClientClass ('!sclient'). Its +0x1320 byte is LandClass::Create_Land's flag.
 **
 **	MV1 (2026-10-28): the class's layout from the constructor 0x50B360 (its stores in member order before the

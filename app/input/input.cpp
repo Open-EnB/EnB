@@ -203,12 +203,12 @@ void Unknown_42ECF0(float *x, float *y)
 
 void Unknown_42ED20(float x, float y)
 {
-	Unknown_BDAA74->Set_Position(x, y);
+	Unknown_BDAA74->Set_Pos(x, y);
 }
 
 void Unknown_42ED80()
 {
-	Unknown_BDAA74->Set_Position(0.5f, 0.5f);
+	Unknown_BDAA74->Set_Pos(0.5f, 0.5f);
 }
 
 void Unknown_42EDB0()
@@ -216,7 +216,7 @@ void Unknown_42EDB0()
 	if (GetForegroundWindow() == Main_Window) {
 		KernelClass *kernel = KernelClass::Get_Instance();
 		if (kernel == NULL || (kernel->Render_Enabled && kernel->Device_Ok)) {
-			Unknown_BDAA74->Update();
+			Unknown_BDAA74->Confine_Mouse();
 		}
 	}
 }

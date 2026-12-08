@@ -98,8 +98,8 @@ public:
 	virtual bool Accept_Focus();						// +0x28 0x767CE0 ('LoginTask: accepting focus.')
 	virtual bool Yield_Focus();							// +0x2C 0x767D30 ('LoginTask: yielding focus.')
 	virtual void Run();									// +0x30 0x767F50 ('LoginTask::Run')
-	virtual int Get_Run_Interval();							// +0x34 0x767D70	// NAME 3 agree qwen+sonnet; was Get_Interval
-	virtual void Pre_Run();								// +0x38 0x767DA0
+	virtual int Get_Interval();							// +0x34 0x767D70	// NAME 5 thunk confirmed; was Get_Run_Interval
+	virtual void Process_Input();  // NAME 2 builder: +0x38 0x767DA0
 	virtual void Render();								// +0x3C 0x767EE0
 	virtual bool Should_Delete() { return true; }	// +0x44 0x767580	// NAME 5 thunk confirmed; was Delete_On_Remove
 	virtual void Unknown_48(AvatarDescriptionClass *a, ShipCustomizationDesc *b, int galaxy, bool c);	// +0x48 0x7689E0 (the FAIL_IF 'Galaxies.empty()'): sends the character creation	// NAME 1 neutral [a 1, b 1, galaxy 2, c 1]
@@ -119,11 +119,11 @@ public:
 	bool Is_Registered_Character() { CharacterInfoClass *c = &Characters[Selected]; return c->ID != 0 && c->Galaxy_ID >= 0; }	// (through the slot's address: 0x769500 / 0x7683F0 re-read the ID as the client) (the assert '!Is_Registered_Character()')  // NAME 2 builder [Galaxy_ID 1, c 1]: 0x769400 looks it up in the galaxies
 	void Unknown_7692A0();								// 0x7692A0 ('Avatar %d selected.  Ticket request sent.')
 	void Unknown_7693E0();								// 0x7693E0: Step 17
-	void Set_Username(const char *name);				// 0x7697A0 (ClientTaskClass hands it back)  // NAME 3 agree qwen+sonnet: what it does
+	void Set_Login_Name(const char *name);				// 0x7697A0 (ClientTaskClass hands it back)  // NAME 5 thunk probable [name 2] ; was Set_Username
 	void Set_Password(const char *password);			// 0x7697E0  // NAME 3 agree qwen+sonnet [password 3 agree]: what it does
 	void Show_Message(const char *text);				// 0x769820: an 'OK' box, then step 15  // NAME 3 agree qwen+sonnet: what it does
 	void Show_Message(const char *text, const char *button);	// 0x769870  // NAME 3 agree qwen+sonnet: what it does
-	void Close_Global_Connection();						// 0x769CE0  // NAME 3 agree qwen+sonnet: what it does
+	void Disconnect_Global();						// 0x769CE0  // NAME 5 thunk probable; was Close_Global_Connection
 	void Delete_Character_View();						// 0x769D20  // NAME 3 agree qwen+sonnet: what it does
 	bool Fetch_EA_Ticket();								// 0x76A7B0 ('AuthLogin': kcom's authFactory / iauth)  // NAME 3 agree qwen+sonnet: what it does
 	void Start_Game();									// 0x769E70 (step 16: 'LoginTask: removing self.', the ClientTaskClass)  // NAME 3 agree qwen+sonnet: what it does

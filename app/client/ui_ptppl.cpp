@@ -129,14 +129,14 @@ inline void UIPTPplClass::Create_Buttons()
 		for (j = 0; j < Rows.size(); j++) {
 			sprintf(name, "B%02d", j);
 			RenderObjClass *robj = ListScreen->Get_Sub_Object_By_Name(name);
-			GadgetClass *button = new ButtonGadgetClass(robj, Layer, GadgetClass::LEFTPRESS | GadgetClass::LEFTRELEASE | GadgetClass::RIGHTPRESS | GadgetClass::RIGHTRELEASE, 0);	// NAME 2 builder
+			GadgetClass *button = new UIMeshBttnClass(robj, Layer, GadgetClass::LEFTPRESS | GadgetClass::LEFTRELEASE | GadgetClass::RIGHTPRESS | GadgetClass::RIGHTRELEASE, 0);	// NAME 2 builder
 			robj->Release_Ref();
 			Unknown64.Unknown_6870E0(button, j + 6, View, 1, 0);
 		}
 		for (j = 0; j < 4; j++) {
 			sprintf(name, "S%02d", j);
 			RenderObjClass *robj = ListScreen->Get_Sub_Object_By_Name(name);
-			GadgetClass *button = new ButtonGadgetClass(robj, Layer, GadgetClass::LEFTPRESS | GadgetClass::LEFTRELEASE | GadgetClass::RIGHTPRESS | GadgetClass::RIGHTRELEASE, 0);	// NAME 2 builder
+			GadgetClass *button = new UIMeshBttnClass(robj, Layer, GadgetClass::LEFTPRESS | GadgetClass::LEFTRELEASE | GadgetClass::RIGHTPRESS | GadgetClass::RIGHTRELEASE, 0);	// NAME 2 builder
 			robj->Release_Ref();
 			Unknown64.Unknown_6870E0(button, j + 2, View, 1, 0);
 		}
@@ -210,7 +210,7 @@ void UIPTPplClass::Select_Person(int index)
 			SelectedPerson = index;
 			Unknown_5E15F0();
 		}
-		ManagedFontClass *font = TheFontManager->Find(DescScreen);
+		FontGroup *font = TheFontManager->Find(DescScreen);  // NAME 2 builder
 		FontSys *combat = TheFontManager->Get_Style("Combat_PT_PEOPLE", DescScreen);
 		FontSys *trade = TheFontManager->Get_Style("Trade_PT_PEOPLE", DescScreen);
 		FontSys *explore = TheFontManager->Get_Style("Explore_PT_PEOPLE", DescScreen);

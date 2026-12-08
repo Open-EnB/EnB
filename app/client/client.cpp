@@ -65,7 +65,7 @@ ClientClass::ClientClass() :
 	Px = new PxList;
 	PxProcess = new PxProcessList;
 	SplineDatabase = new SplineDatabaseClass(NULL);
-	SplineDatabase->Load("splines.wsd");
+	SplineDatabase->Open_Database("splines.wsd");
 	ItemTemplateList.Add(new ItemTemplateClass(-1, -1, -1, RefCountPtr<ItemInfoClass>(), -1, -1, -1, 0, 0, 1, 0, 0, "Null Item", "", ""), -1), ItemTemplateList.Num_Records(), ItemTemplateList.Num_Records(), ItemTemplateList.Num_Records(), ItemTemplateList.Num_Records(), ItemTemplateList.Num_Records(); ItemTemplateList.Num_Records(); ItemTemplateList.Num_Records(); ItemTemplateList.Num_Records();	// device (D302): dead-read x8, holds 0x726100 0x42D050 0x729260 (without them 0x726100 res 53)
 }
 
