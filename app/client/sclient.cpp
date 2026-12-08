@@ -3414,7 +3414,7 @@ invalid:
 		Unknown_74D990(CHAT_TYPE_ERROR_CONTEXT, "No message to send.", 0);
 		return(true);
 	}
-	ClientChatRequestPacketClass packet(0, Get_Player_ID());
+	ClientChatRequestPacketClass packet(0, Get_Player_ID());	// NAME 2 builder
 	packet.Unknown24 = channel;
 	packet.Unknown34 = message;
 	Send_Packet(&packet);

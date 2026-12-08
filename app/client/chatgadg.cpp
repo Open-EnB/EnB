@@ -328,13 +328,13 @@ void ChatGadgetClass::Unknown_65CCD0()
 							AvatarClass *avatar = (AvatarClass *)sclient->Unknown_74C840(Client->Get_Avatar_ID());
 							if (avatar != NULL) {
 								avatar->Say_Text(text);
-								ClientChatRequestPacketClass packet(1, Client->Get_Player_ID());
+								ClientChatRequestPacketClass packet(1, Client->Get_Player_ID());	// NAME 2 builder
 								packet.Unknown14 = std::string(chatpanel->Unknown_565BA0());
 								packet.Unknown_878D90((ChatEditStream *)avatar->Get_Chat_Stream());
 								packet.Unknown34 = std::string(text);
 								Client->Send_Packet(&packet);
 							} else {
-								ClientChatRequestPacketClass packet(1, Client->Get_Player_ID());
+								ClientChatRequestPacketClass packet(1, Client->Get_Player_ID());	// NAME 2 builder
 								packet.Unknown14 = std::string(chatpanel->Unknown_565BA0());
 								packet.Unknown34 = std::string(text);
 								Client->Send_Packet(&packet);
@@ -386,7 +386,7 @@ void ChatGadgetClass::Unknown_65CCD0()
 						if (!strcmp(chatpanel->Unknown_5682C0().c_str(), "")) {
 							sclient->Unknown_74D990(CHAT_TYPE_ERROR_CONTEXT, "Not subscribed to any channels.", 0);
 						} else {
-							ClientChatRequestPacketClass packet(0, Client->Get_Player_ID());
+							ClientChatRequestPacketClass packet(0, Client->Get_Player_ID());	// NAME 2 builder
 							packet.Unknown24 = chatpanel->Unknown_5682C0();
 							packet.Unknown34 = std::string(text);
 							Client->Send_Packet(&packet);
@@ -396,7 +396,7 @@ void ChatGadgetClass::Unknown_65CCD0()
 						if (!strcmp(chatpanel->Unknown_568440().c_str(), "")) {
 							sclient->Unknown_74D990(CHAT_TYPE_ERROR_CONTEXT, "Not monitoring any public channels.", 0);
 						} else {
-							ClientChatRequestPacketClass packet(0, Client->Get_Player_ID());
+							ClientChatRequestPacketClass packet(0, Client->Get_Player_ID());	// NAME 2 builder
 							packet.Unknown24 = chatpanel->Unknown_568440();
 							packet.Unknown34 = std::string(text);
 							Client->Send_Packet(&packet);

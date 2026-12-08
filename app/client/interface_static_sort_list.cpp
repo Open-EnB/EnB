@@ -191,7 +191,7 @@ static bool Unknown_BE67E0;  // 0xBE67E0 (.bss, never written: every render obje
 
 
 
-InterfaceStaticSortListClass::InterfaceStaticSortListClass() :
+InterfaceStaticSortListClass::InterfaceStaticSortListClass() :	// NAME 5 thunk confirmed
 	LastRenderObj(NULL),
 	PIPPolyBudget(0)
 {
