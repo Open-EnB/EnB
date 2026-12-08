@@ -28,7 +28,7 @@
 
 // The character view: charview.h's CharacterViewClass
 #include "charview.h"
-
+#include "tasks\settings_store.h"
 
 
 

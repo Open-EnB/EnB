@@ -70,7 +70,7 @@ public:
 
 	int GameID;	// +0x0C (network order)  // NAME 3 agree qwen+sonnet: (2 gen) / the client's Print text 'GameID='
 	int Emote;	// +0x10 (EmoteNames' index)  // NAME 2 gen: the client's Print text 'Emote='
-	int Channel;	// +0x14 (VirtualPacketClass::Unknown_14 of the game id; -1 when received)  // NAME 3 agree qwen+sonnet: Get_Channel returns it
+	int Channel;	// +0x14 (VirtualPacketClass::Get_Object_Channel of the game id; -1 when received)  // NAME 3 agree qwen+sonnet: Get_Channel returns it
 };
 
 #endif

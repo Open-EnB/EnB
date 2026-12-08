@@ -15,7 +15,7 @@
 #include "control_keys_manager.h"
 #include "fontmanager.h"	// FontSys, FontManagerClass (0xBE67C4) and fontdatabase.h's FontStringFilesClass (0xBE67BC)
 #include "..\shared\auth_product.h"
-
+#include "tasks\settings_store.h"
 
 
 
@@ -658,7 +658,7 @@ void ChatPanelInterface::Unknown_563910(unsigned id, bool flag)
 		Unknown11C = id;
 		RefCountPtr<AvatarClass> avatar = AvatarPip->Avatar;
 		if (avatar) {
-			avatar->Unknown_77E3D0(1);
+			avatar->Set_Update_Mode(1);
 			if (avatar->Get_Desc()) AvatarName = avatar->Get_Desc()->First_Name;
 		}
 		Unknown_564030(Unknown120);
@@ -670,7 +670,7 @@ void ChatPanelInterface::Unknown_563910(unsigned id, bool flag)
 			AvatarPip->Update_Avatar(0, Unknown118, 0);
 			RefCountPtr<AvatarClass> avatar = AvatarPip->Avatar;
 			if (avatar) {
-				avatar->Unknown_77E3D0(2);
+				avatar->Set_Update_Mode(2);
 				if (avatar->Get_Desc()) AvatarName = avatar->Get_Desc()->First_Name;
 			}
 			Unknown_564030(Unknown120);
@@ -684,7 +684,7 @@ void ChatPanelInterface::Unknown_563C50()
 	SpaceClientClass *sclient = Client->As_Space_Client();
 	RefCountPtr<AvatarClass> object = AvatarPip->Avatar;
 	if (Unknown118) {
-		if (!sclient->Find_Object(Unknown118) || (object && !object->Unknown204)) {
+		if (!sclient->Find_Object(Unknown118) || (object && !object->UpdateMode)) {
 			AvatarPip->Unknown_7E4350();
 			Unknown114->Set_Hidden(1);
 			if (Unknown118 == Unknown11C) {
@@ -2153,7 +2153,7 @@ void ChatPanelInterface::Unknown_569A00()
 	if (sclient->Is_In_Space()) {
 		for (i = 0; i < 33; i++) {
 			if (!strcmp(AvatarEmoteTable[i][gender], text.c_str()) && avatar) {
-				avatar->Unknown_781760(AvatarEmoteTable[i][2]);
+				avatar->Say_Text(AvatarEmoteTable[i][2]);
 				int id = Client->AvatarID;	// NAME 2 builder: the client's AvatarID
 				Client->Send_Packet(&ChatstreamPacketClass(id, avatar->Get_Chat_Stream(), 1, NULL));
 				return;
@@ -2250,7 +2250,7 @@ void ChatPanelInterface::Unknown_569A00()
 
 
 
-// Exact (the ledger, 2026-11-30; once 2 order-only rows under verify: the loop end reloaded this before options). The name in Unknown24 and " " in Unknown34 (the client's packet+0x24 / +0x34; ours wrote +0x14 / +0x24), the 6 packet's id through Get_Unknown1138(), the 0x1C / 0x1D ids in int locals; the channel table by int index (the client's jl)
+// Exact (the ledger, 2026-11-30; once 2 order-only rows under verify: the loop end reloaded this before options). The name in Unknown24 and " " in Unknown34 (the client's packet+0x24 / +0x34; ours wrote +0x14 / +0x24), the 6 packet's id through Get_Player_ID(), the 0x1C / 0x1D ids in int locals; the channel table by int index (the client's jl)
 // 0x56B700
 void ChatPanelInterface::Send_Chat_Requests()
 {
@@ -2258,16 +2258,16 @@ void ChatPanelInterface::Send_Chat_Requests()
 	if (options) {
 		for (int i = 0; i < 17; i++) { ChatChannelStruct *channel = &ChatChannelTable[i];
 			if (channel->Name && atoi(channel->Number) == 5 && options->Get_Bool(channel->OptionName)) {
-				ClientChatRequestPacketClass packet(6, Client->Get_Unknown1138());	// NAME 2 builder: built from (6, Client->Get_Unknown1138())
+				ClientChatRequestPacketClass packet(6, Client->Get_Player_ID());	// NAME 2 builder: built from (6, Client->Get_Player_ID())
 				packet.Unknown24 = std::string(channel->Name);
 				packet.Unknown34 = std::string(" ");
 				Client->Send_Packet(&packet);
 			}
 		}
 		if (options->Get_Bool("RestrictedStatus")) {
-			int id = Client->Get_Unknown1138(); Client->Send_Packet(&ClientChatRequestPacketClass(0x1C, id));	// NAME 2 builder: the player id the request carries
+			int id = Client->Get_Player_ID(); Client->Send_Packet(&ClientChatRequestPacketClass(0x1C, id));	// NAME 2 builder: the player id the request carries
 		} else {
-			int id = Client->Get_Unknown1138(); Client->Send_Packet(&ClientChatRequestPacketClass(0x1D, id));	// NAME 2 builder: the player id the request carries
+			int id = Client->Get_Player_ID(); Client->Send_Packet(&ClientChatRequestPacketClass(0x1D, id));	// NAME 2 builder: the player id the request carries
 		}
 	}
 }

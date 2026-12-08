@@ -12,7 +12,7 @@
 #include "matrix3d.h"
 
 class AvatarDescriptionClass;
-class EnvMapManagerClass;
+class EnvironmentMapManagerClass;
 class RenderObjClass;
 class HAnimClass;
 
@@ -41,7 +41,7 @@ struct Unknown78A910AnimStruct	// NAME 1: neutral (D10)
 class StarbaseAvatarClass : public AvatarClass	// NAME 3 agree qwen+sonnet; was Unknown78A910AvatarClass: neutral (D10)
 {
 public:
-	StarbaseAvatarClass(int a, AvatarDescriptionClass *desc, EnvMapManagerClass *env_maps);	// 0x78A910 (ui_starbase.cpp's 0x642740)  // NAME 1 [a, StarbaseAvatarClass 2 builder, desc 2 builder, env_maps 2 builder]: neutral
+	StarbaseAvatarClass(int a, AvatarDescriptionClass *desc, EnvironmentMapManagerClass *env_maps);	// 0x78A910 (ui_starbase.cpp's 0x642740)  // NAME 1 [a, StarbaseAvatarClass 2 builder, desc 2 builder, env_maps 2 builder]: neutral
 	virtual ~StarbaseAvatarClass();				// 0x78AA80	// NAME 2 builder
 	virtual void Unknown_1C4();							// 0x78ACE0 (0x78B660 when +0x384 is 3, then the base's)	// NAME 1 neutral
 

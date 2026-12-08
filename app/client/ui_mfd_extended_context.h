@@ -46,53 +46,6 @@ public:
 
 
 	// 0x5C0B70
-	static RefCountPtr<UIMFDExtendedContextWatchClass<CONTEXT> > Create(const DeltaContainer *field, ClientObjectClass *self, ClientObjectClass *co, MFDInterface *owner);	// NAME 2 builder [field 2, self 2, co 2, owner 2]: what it holds
-
-	virtual void Unknown_08();							// 0x5C0C80
-	virtual void Unknown_0C();							// 0x5C0CB0
-	virtual void Unknown_10();							// 0x5C0CE0
-	void Update_Context();								// 0x5C0D30  // NAME 2: what it does
-
-	ClientObjectClass *Self;							// +0x0C  // NAME 1: neutral (D10)
-	ClientObjectClass *CO;								// +0x10  // NAME 2: what it holds
-	const DeltaContainer *Field;							// +0x14  // NAME 2: what it holds
-	RefCountPtr<UIMFDExtendedContextClass> ExtendedContext;	// +0x18  // NAME 5: the client's assert
-	bool Shown;											// +0x1C  // NAME 2: what it holds
-};
-
-template <class CONTEXT> RefCountPtr<UIMFDExtendedContextWatchClass<CONTEXT> > UIMFDExtendedContextWatchClass<CONTEXT>::Create(const DeltaContainer *field, ClientObjectClass *self, ClientObjectClass *co, MFDInterface *owner)  // NAME 2 builder [field 2, self 2, co 2, owner 2]: as declared
-{
-	FAIL_IF(0 == co) {
-		return(NULL);
-	}
-	return(Create_NEW(new UIMFDExtendedContextWatchClass<CONTEXT>(field, self, co, owner)));
-}
-
-template <class CONTEXT> void UIMFDExtendedContextWatchClass<CONTEXT>::Unknown_08()  // NAME 1 neutral: the base's slot
-{
-	Update_Context();
-	Shown = true;
-	if (ExtendedContext != NULL) {
-		ExtendedContext->Unknown_08();
-	}
-}
-
-template <class CONTEXT> void UIMFDExtendedContextWatchClass<CONTEXT>::Unknown_0C()  // NAME 1 neutral: the base's slot
-{
-	Update_Context();
-	Shown = false;
-	if (ExtendedContext != NULL) {
-		ExtendedContext->Unknown_0C();
-	}
-}
-
-template <class CONTEXT> void UIMFDExtendedContextWatchClass<CONTEXT>::Unknown_10()  // NAME 1 neutral: the base's slot
-{
-	Update_Context();
-	if (ExtendedContext != NULL) {
-		ExtendedContext->Unknown_10();
-	}
-}
 
 
 
@@ -104,29 +57,83 @@ template <class CONTEXT> void UIMFDExtendedContextWatchClass<CONTEXT>::Unknown_1
 
 
 
-template <class CONTEXT> void UIMFDExtendedContextWatchClass<CONTEXT>::Update_Context()  // NAME 2 builder: what it does
-{
-	if (Field->Is_Valid()) {
-		if (ExtendedContext == NULL) {
-			MFDInterface *owner = Owner; ExtendedContext = CONTEXT::Create(Self, CO, owner);  // NAME 2 builder
 
 
 
-
-
-
-
-			G_ASSERT(ExtendedContext);
-			if (Shown && ExtendedContext != NULL) {
-				ExtendedContext->Unknown_08();
-			}
+	static RefCountPtr<UIMFDExtendedContextWatchClass<CONTEXT> > Create(const DeltaContainer *field, ClientObjectClass *self, ClientObjectClass *co, MFDInterface *owner)  // NAME 2 builder [Create, field 2, self 2, co 2, owner 2]: as declared
+	{
+		FAIL_IF(0 == co) {
+			return(NULL);
 		}
-	} else if (ExtendedContext != NULL) {
-		if (Shown) {
+		return(Create_NEW(new UIMFDExtendedContextWatchClass<CONTEXT>(field, self, co, owner)));
+	}
+
+	virtual void Unknown_08()  // NAME 1 neutral [Unknown_08]: the base's slot
+	{
+		Update_Context();
+		Shown = true;
+		if (ExtendedContext != NULL) {
+			ExtendedContext->Unknown_08();
+		}
+	}
+
+	virtual void Unknown_0C()  // NAME 1 neutral [Unknown_0C]: the base's slot
+	{
+		Update_Context();
+		Shown = false;
+		if (ExtendedContext != NULL) {
 			ExtendedContext->Unknown_0C();
 		}
-		ExtendedContext = NULL;
 	}
-}
+
+	virtual void Unknown_10()  // NAME 1 neutral [Unknown_10]: the base's slot
+	{
+		Update_Context();
+		if (ExtendedContext != NULL) {
+			ExtendedContext->Unknown_10();
+		}
+	}
+
+
+
+
+
+
+
+
+
+
+
+	void Update_Context()  // NAME 2 builder [Update_Context, owner]: what it does
+	{
+		if (Field->Is_Valid()) {
+			if (ExtendedContext == NULL) {
+				MFDInterface *owner = Owner; ExtendedContext = CONTEXT::Create(Self, CO, owner);  // NAME 2 builder [owner]
+
+
+
+
+
+
+
+				G_ASSERT(ExtendedContext);
+				if (Shown && ExtendedContext != NULL) {
+					ExtendedContext->Unknown_08();
+				}
+			}
+		} else if (ExtendedContext != NULL) {
+			if (Shown) {
+				ExtendedContext->Unknown_0C();
+			}
+			ExtendedContext = NULL;
+		}
+	}
+
+	ClientObjectClass *Self;							// +0x0C  // NAME 1 [Self]: neutral (D10)
+	ClientObjectClass *CO;								// +0x10  // NAME 2 [CO]: what it holds
+	const DeltaContainer *Field;							// +0x14  // NAME 2 [Field]: what it holds
+	RefCountPtr<UIMFDExtendedContextClass> ExtendedContext;	// +0x18  // NAME 5 [ExtendedContext]: the client's assert
+	bool Shown;											// +0x1C  // NAME 2 [Shown]: what it holds
+};
 
 #endif

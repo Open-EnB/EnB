@@ -66,7 +66,7 @@ public:
 	virtual int Describe(VirtualPacketClass *packet, const char *label);	// +0x38 0x824860  // NAME 2 builder [packet 2, label 2]
 	virtual int Describe(PacketClass *packet, const char *label);	// +0x34 0x824950
 
-	int Format_Time(char *buffer, unsigned int ms);				// 0x824A20: mm:ss.mmm  // NAME 3 agree qwen+sonnet: what it does
+	int Format_Time(char *buffer, unsigned int ms);				// 0x824A20: mm:ss.mmm  // NAME 3 agree qwen+sonnet [buffer 2, ms 2]: what it does
 
 	unsigned int StartTime;	// +0x14 (Get_Milliseconds at construction)  // NAME 3 agree qwen+sonnet; was Start: what it holds
 };

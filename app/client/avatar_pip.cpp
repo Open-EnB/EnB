@@ -234,8 +234,8 @@ bool AvatarPipClass::Update_Avatar(const char *name, unsigned id, AvatarClass *a
 		}
 	}
 	if (Avatar) {
-		if (!Avatar->Unknown204) Avatar->Unknown_77E3D0(1);
-		if (name) Avatar->Unknown_784A50(name, true, false);
+		if (!Avatar->UpdateMode) Avatar->Set_Update_Mode(1);
+		if (name) Avatar->Play_Chat_Command(name, true, false);
 		Avatar->Unknown_1C4();
 	}
 	if (Avatar || Model) {
@@ -248,7 +248,7 @@ bool AvatarPipClass::Update_Avatar(const char *name, unsigned id, AvatarClass *a
 			target = tm.Get_Translation();
 			Carrier->Set_Transform(tm);
 			Avatar->Set_Transform(tm);
-			Avatar->Unknown_786410(&cam, CloseUp);
+			Avatar->Get_Head_Camera(&cam, CloseUp);
 		} else if (Model) {
 			Carrier->Set_Transform(tm);
 			float radius = Model->Get_Bounding_Sphere().Radius;

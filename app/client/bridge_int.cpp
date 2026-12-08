@@ -228,10 +228,10 @@ void BridgeInterface::Set_Avatar(AvatarDescriptionClass *desc)
 		AvatarDescriptionClass pilot(*desc);
 		pilot.Personality = pilot.Gender ? 9 : 8;
 		Avatar = Create_NEW(new AvatarClass(&pilot, false, false, NULL));
-		Avatar->Unknown_77E610();
-		EnvMapManagerClass *env_maps = Peek_Client()->As_Space_Client()->EnvironmentMapManager;	// NAME 2 builder: holds Peek_Client()->As_Space_Client()->EnvironmentMapManager
-		Avatar->Unknown_780810(env_maps);
-		Avatar->Unknown_77E3D0(1);
+		Avatar->Ensure_Loaded();
+		EnvironmentMapManagerClass *env_maps = Peek_Client()->As_Space_Client()->EnvironmentMapManager;	// NAME 2 builder: holds Peek_Client()->As_Space_Client()->EnvironmentMapManager
+		Avatar->Apply_Appearance_Colors(env_maps);
+		Avatar->Set_Update_Mode(1);
 		Avatar->Unknown215 = true;
 		Avatar->Unknown_1C4();
 	} else {
@@ -479,7 +479,7 @@ void BridgeInterface::Update_Camera_Bone()
 void BridgeInterface::Update_Avatar()
 {
 	Avatar->Unknown_1C4();
-	if (Animation != ANIM_NONE && !Avatar->Unknown_789D40()) {
+	if (Animation != ANIM_NONE && !Avatar->Is_Gesture_Active()) {
 		Animation = ANIM_NONE;
 	}
 	int anim = ANIM_NONE;
@@ -490,14 +490,14 @@ void BridgeInterface::Update_Avatar()
 	}
 	if (anim == ANIM_NONE) {
 		if (Animation == ANIM_LEFT_TURN_SMALL || Animation == ANIM_RIGHT_TURN_SMALL) {
-			Avatar->Unknown_789C10(0.0f, 0);
+			Avatar->Set_Gesture_Stop_Frame(0.0f, 0);
 		}
 	} else if (anim != Animation) {
 		Play_Animation(anim, 0.0f, 2, -1);
 	} else if (Animation == ANIM_LEFT_TURN_SMALL || Animation == ANIM_RIGHT_TURN_SMALL) {
 		float frame = (float)fabs(Turn.Z) + Turn.Y * 0.5f;
 		if (0.0f > frame) frame = 0.0f;
-		Avatar->Unknown_789C10(WWMath::Clamp(frame * 5.7295775f, 0.0f, 1.0f), 2);
+		Avatar->Set_Gesture_Stop_Frame(WWMath::Clamp(frame * 5.7295775f, 0.0f, 1.0f), 2);
 	}
 }
 
@@ -572,7 +572,7 @@ void BridgeInterface::Play_Animation(int anim, float frame, int flags, int varia
 			name = "right_turn_small";
 			break;
 	}
-	Avatar->Unknown_7899F0(name, frame, flags);
+	Avatar->Play_Body_Anim_Tag(name, frame, flags);
 	Animation = anim;
 }
 
@@ -580,7 +580,7 @@ void BridgeInterface::Play_Animation(int anim, float frame, int flags, int varia
 void BridgeInterface::Stop_Animation()
 {
 	if (Animation != ANIM_NONE) {
-		Avatar->Unknown_789C10(-1.0f, 0);
+		Avatar->Set_Gesture_Stop_Frame(-1.0f, 0);
 		Animation = ANIM_NONE;
 	}
 }

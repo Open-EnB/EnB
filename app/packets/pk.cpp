@@ -1339,7 +1339,7 @@ int PacketClass::Get_Size(const char *str)
 
 
 
-int VirtualPacketClass::Unknown_14(int a, int b)
+int VirtualPacketClass::Get_Object_Channel(int a, int b)
 {
 	G_ASSERT(0);
 	return(0);

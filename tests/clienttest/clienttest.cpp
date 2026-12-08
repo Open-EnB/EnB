@@ -1286,7 +1286,7 @@ static void Test_Gadget(SpaceClientClass *client, FakeMainViewClass *main_view)
 	Gadget_Table[0x24 / 4] = (void *)Gadget_24_Slot;
 	Gadget_Table[0x40 / 4] = (void *)Gadget_40_Slot;
 	Gadget_Iface_Table[0x8C / 4] = (void *)Gadget_Iface_8C_Slot;
-	GadgetListManagerClass *list = client->GadgetList;
+	GadgetListManager *list = client->GadgetList;
 	UIViewClass *view = client->CurrentView;
 	static FakeGadgetManagerStruct *manager = 0;
 	if (manager == 0) {
@@ -1295,7 +1295,7 @@ static void Test_Gadget(SpaceClientClass *client, FakeMainViewClass *main_view)
 		manager->GroupLists.push_back(&Gadget_Group);
 		Fake_Gadget[0x24 / 4] = (void **)"gadget_test";
 	}
-	client->GadgetList = (GadgetListManagerClass *)manager;
+	client->GadgetList = (GadgetListManager *)manager;
 	client->CurrentView = (UIViewClass *)main_view;
 
 	Gadget_Log = "";

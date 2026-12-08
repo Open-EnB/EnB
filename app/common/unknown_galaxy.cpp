@@ -10,7 +10,7 @@
 #include "..\shared\auxdata\linearbu.h"
 
 // 0x83C730
-bool LoginGalaxyClass::Write(LinearBuffer *buffer)
+bool GalaxyInfoClass::Write(LinearBuffer *buffer)
 {
 	buffer->Write(Name, 0x40);
 	buffer->Write(&ID, 4);
@@ -23,7 +23,7 @@ bool LoginGalaxyClass::Write(LinearBuffer *buffer)
 }
 
 // 0x83C7C0
-bool LoginGalaxyClass::Read(LinearBuffer *buffer)
+bool GalaxyInfoClass::Read(LinearBuffer *buffer)
 {
 	buffer->Read(Name, 0x40);
 	buffer->Read(&ID, 4);
@@ -36,7 +36,7 @@ bool LoginGalaxyClass::Read(LinearBuffer *buffer)
 }
 
 // 0x83C850
-int LoginGalaxyClass::Get_Encoded_Size()
+int GalaxyInfoClass::Get_Encoded_Size()
 {
 	return(0x54);
 }

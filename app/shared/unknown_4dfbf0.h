@@ -48,8 +48,8 @@ class AttribBinaryModClass : public AttribModClass  // NAME 2: what it is
 public:
 	AttribBinaryModClass(int type, void *owner, AttributeDirectory *dir, const std::string &name, const std::string &a, const std::string &b);	// 0x4E00A0
 	virtual ~AttribBinaryModClass();																// 0x4E02D0
-	virtual int Get_Type();																			// 0x4E0260
-	virtual void *Get_Owner();																		// 0x4E0280
+	virtual int Get_Type() { return Type; }															// 0x4E0260  // NAME 2 [Get_Type]: in-class order before deleting dtor
+	virtual void *Get_Owner() { return Owner; }														// 0x4E0280  // NAME 2 [Get_Owner]: in-class order before deleting dtor
 
 	int Type;																							// +0x04  // NAME 2: as AttribModValueClass
 	void *Owner;																						// +0x08  // NAME 2: as AttribModValueClass

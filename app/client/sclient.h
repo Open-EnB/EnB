@@ -126,7 +126,7 @@ public:
 	void Unknown_74B680(bool request, int starbase_id);	// 0x74B680 (cpacket.cpp: starbase tow 80 passes 0 and StarbaseID1; true sends STARBASE_REQUEST action 0, false enters the starbase view)  // NAME 1 [request, starbase_id]: what the flag does; what the handler passes
 	void Unknown_74BA30(bool request, int starbase_id, int mode);	// 0x74BA30 (cpacket.cpp: STARBASE_SET 79 passes 0, StarbaseID and 0 / 1 / 5 by its exit mode; sbaseview.cpp passes true: STARBASE_REQUEST action 1)  // NAME 1 [request, starbase_id, mode]: what the flag does; what the handler passes
 	void Unknown_750F70(const char *name, int channel);	// 0x750F70 (cpacket.cpp: CLIENT_CHAT_EVENT 165, the sender and 2..15 by the channel)  // NAME 1 [name, channel]: what the handler passes
-	void Unknown_74D990(int color, char *text, int a);	// 0x74D990 (cpacket.cpp: MESSAGE_STRING 29 passes 0 last)  // NAME 1 [color, text, a]: what the handler passes
+	void Unknown_74D990(int chat_type, char *text, int a);	// 0x74D990 (cpacket.cpp: MESSAGE_STRING 29 passes 0 last)  // NAME 2 builder [chat_type 2 builder, text 1, a 1]: was color (what MESSAGE_STRING passes)
 	void Unknown_74E710(const std::string &message, int id, int type);	// 0x74E710 (cpacket.cpp: CONFIRMED_ACTION_OFFER 190)  // NAME 1 [message, id, type]: the packet's fields
 	void Unknown_74EB00(int type, int id);				// 0x74EB00 (cpacket.cpp: the confirmed action's timeout 191)  // NAME 1 [type, id]: the packet's fields
 	void Unknown_751460(int points_total, int points_spent);	// 0x751460 (cpacket.cpp: the referral points 233)  // NAME 1 [points_total, points_spent]: the packet's fields
@@ -156,7 +156,7 @@ public:
 	int Unknown126C;									// +0x126C (-1)
 	InputDispatcherClass *Unknown1270;					// +0x1270 Init: the input dispatcher (inpdsp.cpp)
 	LoginUnknown18Class *Mouse;					// +0x1274 Init: the software mouse (0x514FE0)
-	GadgetListManagerClass *GadgetList;					// +0x1278 (0x742530: the current view's +0x2C; GadgetClass::Process_Input gets it)  // NAME 2 builder: the current view's gadget list manager (gadget_list_manager.cpp's class); was Unknown1278
+	GadgetListManager *GadgetList;					// +0x1278 (0x742530: the current view's +0x2C; GadgetClass::Process_Input gets it)  // NAME 2 builder: the current view's gadget list manager (gadget_list_manager.cpp's class); was Unknown1278
 	RefCountPtr<ChatPanelInterface> ChatPanel;			// +0x127C Init (the reference count at +0x3C)  // NAME 2 d24: its file's
 	LineDisplayInterface *LineDisplay;					// +0x1280 Init  // NAME 2 d24: its file's
 	PDAInterface *PDAWindow;					// +0x1284 Init  // NAME 2: what it is (the class took the name PDAInterface: thunk order)
@@ -183,8 +183,8 @@ public:
 	int Unknown1328;									// +0x1328 (the constructor leaves it)
 	MusicManagerClass *MusicManager;					// +0x132C Init  // NAME 2 d24: its file's
 	SectorSoundClass *SectorSound;						// +0x1330: the sector's ambient sounds (0x750A70 makes it for SERVER_PARAMETERS' sector; Shutdown deletes it)  // NAME 2: what it holds
-	DecalLibraryClass *Unknown1334;	EnvMapManagerClass *Peek_Environment_Map_Manager() { return(EnvironmentMapManager); }	// +0x1334; the getter reads +0x1338 below (ui_avatar_cust.cpp's 0x54E690 / 0x54E7F0)  // NAME 1 [Peek_Environment_Map_Manager]: neutral (D10)
-	EnvMapManagerClass *EnvironmentMapManager;	// +0x1338  // NAME 2 builder: option.cpp's and scriptedmovie.cpp's asserts 'sclient->EnvironmentMapManager'
+	DecalLibraryClass *Unknown1334;	EnvironmentMapManagerClass *Peek_Environment_Map_Manager() { return(EnvironmentMapManager); }	// +0x1334; the getter reads +0x1338 below (ui_avatar_cust.cpp's 0x54E690 / 0x54E7F0)  // NAME 1 neutral [Peek_Environment_Map_Manager 1]: neutral (D10)
+	EnvironmentMapManagerClass *EnvironmentMapManager;	// +0x1338  // NAME 2 builder: option.cpp's and scriptedmovie.cpp's asserts 'sclient->EnvironmentMapManager'
 	ProjDecalManagerClass *ProjDecalManager;			// +0x133C  // NAME 2 d24: its file's
 	VectorClass<Vector3> Unknown1340;					// +0x1340 vtable 0xAE9B0C
 	UIViewClass *CurrentView;								// +0x1350 (0x7429B0's FAIL_IF '!CurrentView')

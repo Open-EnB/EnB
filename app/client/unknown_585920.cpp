@@ -138,29 +138,6 @@ void UIAvatrPullClass::Unknown_585B00(float delta)
 }
 
 // Interim placement (D137)
-// @0x585C90
-void UIAvatrUnknown2ECStruct::Unknown_585C90()
-{
-	if (Unknown18 >= MaxChoice) {
-		Unknown18 = 0;
-		return;
-	}
-	Unknown18++;
-}
-
-// Interim placement (D137)
-// @0x585CC0
-void UIAvatrUnknown2ECStruct::Unknown_585CC0()
-{
-	if (Unknown18 <= 0) {
-		Unknown18 = MaxChoice;
-		return;
-	}
-	Unknown18--;
-}
-
-
-// Interim placement (D137)
 // @0x585B50
 UIAvatrUnknown2ECStruct::UIAvatrUnknown2ECStruct(RenderObjClass *model, const char *name, const char *texture, const char *part, bool two_digits)
 {
@@ -187,6 +164,53 @@ UIAvatrUnknown2ECStruct::UIAvatrUnknown2ECStruct(RenderObjClass *model, const ch
 }
 
 // Interim placement (D137)
+// @0x585BF0
+UIAvatrUnknown2ECStruct::~UIAvatrUnknown2ECStruct()
+{
+	for (int i = 0; i < 2; i++) {	// NAME 2 builder
+		if (Gadgets[i]) {
+			GadgetClass::Destroy(Gadgets[i]);
+			Gadgets[i] = NULL;
+		}
+	}
+	if (Unknown08) {
+		Unknown08->Release_Ref();
+		Unknown08 = NULL;
+	}
+	if (Unknown0C) {
+		delete [] Unknown0C;
+	}
+	if (TextureName) {
+		delete [] TextureName;
+	}
+	if (Unknown14) {
+		delete [] Unknown14;
+	}
+}
+
+// Interim placement (D137)
+// @0x585C90
+void UIAvatrUnknown2ECStruct::Unknown_585C90()
+{
+	if (Unknown18 >= MaxChoice) {
+		Unknown18 = 0;
+		return;
+	}
+	Unknown18++;
+}
+
+// Interim placement (D137)
+// @0x585CC0
+void UIAvatrUnknown2ECStruct::Unknown_585CC0()
+{
+	if (Unknown18 <= 0) {
+		Unknown18 = MaxChoice;
+		return;
+	}
+	Unknown18--;
+}
+
+// Interim placement (D137)
 // @0x585CF0
 void UIAvatrUnknown2ECStruct::Set_Choice(int choice)
 {
@@ -198,7 +222,7 @@ void UIAvatrUnknown2ECStruct::Set_Choice(int choice)
 void UIAvatrUnknown2ECStruct::Unknown_585D10()
 {
 	char name[64];
-	int i = 1;
+	int i = 1;	// NAME 2 builder
 	if (TextureName != NULL) {
 		while (true) {
 			_snprintf(name, sizeof(name), "%s%02d.tga", TextureName, i);
@@ -242,30 +266,6 @@ void UIAvatrUnknown2ECStruct::Unknown_585D10()
 **	0x585FD0's x is a float local: with the negation on the double product VC6 moves the fchs after the * sx.
 **	0x671300 news a 0x0C-byte object (4A1240Class: two ints after its vtable); its members are in its initialiser list (the vtable store follows them, as the client).
 */
-
-// @0x585BF0
-UIAvatrUnknown2ECStruct::~UIAvatrUnknown2ECStruct()
-{
-	for (int i = 0; i < 2; i++) {
-		if (Gadgets[i]) {
-			GadgetClass::Destroy(Gadgets[i]);
-			Gadgets[i] = NULL;
-		}
-	}
-	if (Unknown08) {
-		Unknown08->Release_Ref();
-		Unknown08 = NULL;
-	}
-	if (Unknown0C) {
-		delete [] Unknown0C;
-	}
-	if (TextureName) {
-		delete [] TextureName;
-	}
-	if (Unknown14) {
-		delete [] Unknown14;
-	}
-}
 
 // Interim placement (D137)
 // @0x585F30

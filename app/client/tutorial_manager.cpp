@@ -25,21 +25,36 @@
 
 TutorialManagerClass *TutorialManagerClass::TheTutorialManager;
 
+TutorialLineStruct::TutorialLineStruct(const char *speech, const char *text, bool skip_blend)	// NAME 2 builder [speech 2, text 2, skip_blend 2]
+{
+	Speech = nstrdup(speech);
+	Text = nstrdup(text);
+	SkipBlend = skip_blend;
+}
+TutorialLineStruct::~TutorialLineStruct()	// NAME 2 builder
+{
+	delete [] Speech;
+	delete [] Text;
+	Speech = 0;
+	Text = 0;
+}
+TutorialStepStruct::TutorialStepStruct(const char *name)	// NAME 2 builder [name 2]
+{
+	Name = nstrdup(name);
+}
 TutorialStepStruct::~TutorialStepStruct()
 {
 	delete [] Name;
 	Name = 0;
-	for (std::vector<TutorialLineStruct *>::iterator i = Lines.begin(); i != Lines.end(); ++i) {
+	for (std::vector<TutorialLineStruct *>::iterator i = Lines.begin(); i != Lines.end(); ++i) {	// NAME 2 builder
 		delete *i;
 	}
 	Lines.clear();
 }
-
 void TutorialStepStruct::Add_Line(const char *speech, const char *text, bool skip_blend)
 {
 	Lines.push_back(new TutorialLineStruct(speech, text, skip_blend));
 }
-
 TutorialLineStruct *TutorialStepStruct::Get_Line(int index)
 {
 	if (index < (int)Lines.size()) {
@@ -47,23 +62,8 @@ TutorialLineStruct *TutorialStepStruct::Get_Line(int index)
 	}
 	return 0;
 }
-TutorialLineStruct::TutorialLineStruct(const char *speech, const char *text, bool skip_blend)
-{
-	Speech = nstrdup(speech);
-	Text = nstrdup(text);
-	SkipBlend = skip_blend;
-}
-TutorialLineStruct::~TutorialLineStruct()
-{
-	delete [] Speech;
-	delete [] Text;
-	Speech = 0;
-	Text = 0;
-}
-TutorialStepStruct::TutorialStepStruct(const char *name)
-{
-	Name = nstrdup(name);
-}
+
+
 
 
 

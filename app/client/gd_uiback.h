@@ -38,6 +38,7 @@ public:
 class Unknown_AFB794Class : public RefCountClass	// NAME 1: neutral (D10)
 {
 public:
+	virtual ~Unknown_AFB794Class() {}						// 0x6745D0 (deleting 0x6745A0)  // NAME 1 neutral: destructor
 	virtual void Set_Position(const Vector3 &position) = 0;	// +0x08  // NAME 3 agree qwen+sonnet [position 1 neutral]: 0x6745F0 forwards to the model's / neutral
 	virtual Vector3 Get_Position() = 0;						// +0x0C  // NAME 3 agree qwen+sonnet: 0x674610 forwards to the model's
 	virtual RenderObjClass *Get_Render_Object() = 0;				// +0x10  // NAME 3 agree qwen+sonnet; was Peek_Object: 0x674640 returns its model

@@ -1,0 +1,18 @@
+{
+ "ambiguous": [],
+ "copy": "reconstructed",
+ "description": "RECONSTRUCTED: CharacterTicketClass split from unknown_login_data.cpp by object boundary (client 0x8C15F0-0x8C1B40)",
+ "expected": {},
+ "in_tree": [
+  "0x8C15F0",
+  "0x8C1660",
+  "0x8C1690",
+  "0x8C16D0",
+  "0x8C16F0",
+  "0x8C1780",
+  "0x8C1960",
+  "0x8C1B30"
+ ],
+ "merged": [],
+ "name": "shared/unknown_login_ticket.cpp"
+}

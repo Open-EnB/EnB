@@ -9,7 +9,7 @@ CreateAttachmentPacketClass::CreateAttachmentPacketClass(int unknown0c, int pare
 	Parent_ID = parent_id;
 	Child_ID = child_id;
 	Unknown18 = unknown18;
-	Unknown1C = Unknown_14(unknown0c, -1);
+	Unknown1C = Get_Object_Channel(unknown0c, -1);
 }
 
 CreateAttachmentPacketClass::CreateAttachmentPacketClass(PacketClass *raw)

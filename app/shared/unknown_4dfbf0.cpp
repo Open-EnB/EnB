@@ -59,16 +59,6 @@ AttribBinaryModClass::AttribBinaryModClass(int type, void *owner, AttributeDirec
 	Dir->Attach_Update(B.c_str(), Name.c_str());
 }
 
-int AttribBinaryModClass::Get_Type()
-{
-	return Type;
-}
-
-void *AttribBinaryModClass::Get_Owner()
-{
-	return Owner;
-}
-
 AttribBinaryModClass::~AttribBinaryModClass()
 {
 	Dir->Detach_Update(A.c_str(), Name.c_str());

@@ -69,15 +69,6 @@ typedef std::hash_map<std::string, BoolEvaluatorClass *> BoolEvaluatorMap;		// N
 
 class BoolLogicNodeClass;
 
-class BoolNodeClass  // NAME 2: describes what it is (vtable 0xAEA95C)
-{
-public:
-	virtual ~BoolNodeClass() {}																// 0x49B390
-	virtual BoolValueStruct Evaluate() = 0;												// NAME 2: describes what it does
-	virtual BoolLogicNodeClass *As_Logic() { return NULL; }								// 0x49B370  // NAME 2: describes what it does
-	virtual BoolFunctionNodeClass *As_Function() { return NULL; }						// 0x49B1F0  // NAME 2: describes what it does
-};
-
 class BooleanOperatorClass  // NAME 5 thunk A: binary.md 5.11
 {
 public:
@@ -93,6 +84,15 @@ public:
 	bool Evaluate(BoolNodeClass *left, BoolNodeClass *right);						// 0x499E70  // NAME 2: describes what it does
 
 	int Op;																					// +0x04  // NAME 2: describes what it holds
+};
+
+class BoolNodeClass  // NAME 2: describes what it is (vtable 0xAEA95C)
+{
+public:
+	virtual ~BoolNodeClass() {}																// 0x49B390  // NAME 2: dtor
+	virtual BoolValueStruct Evaluate() = 0;												// NAME 2: describes what it does
+	virtual BoolLogicNodeClass *As_Logic() { return NULL; }								// 0x49B370  // NAME 2: describes what it does
+	virtual BoolFunctionNodeClass *As_Function() { return NULL; }						// 0x49B1F0  // NAME 2: describes what it does
 };
 
 class BoolLogicNodeClass : public BoolNodeClass  // NAME 2: describes what it is (vtable 0xAEA944, 0x14 bytes)

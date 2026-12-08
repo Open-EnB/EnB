@@ -72,6 +72,10 @@ ClearMessageLinePacketClass::ClearMessageLinePacketClass(PacketClass *)
 {
 }
 
+ClearMessageLinePacketClass::~ClearMessageLinePacketClass()
+{
+}
+
 PacketClass *ClearMessageLinePacketClass::Encode()
 {
 	return(new PacketClass(36, 0));

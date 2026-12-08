@@ -4,7 +4,7 @@
 #include "gadget.h"
 #include "..\shared\g_assert.h"
 
-GadgetListManagerClass::GadgetListManagerClass() :
+GadgetListManager::GadgetListManager() :
 	Unknown0C(100)
 {
 	GroupLists.push_back(&Unknown24);
@@ -48,14 +48,14 @@ GadgetListManagerClass::GadgetListManagerClass() :
 
 
 
-GadgetListManagerClass::~GadgetListManagerClass()
+GadgetListManager::~GadgetListManager()
 {
 	GroupLists.remove(&Unknown24);
 	GroupLists.remove(&Unknown30);
 	G_ASSERT(GroupLists.empty());
 }
 
-bool GadgetListManagerClass::Has_Gadgets(InterfaceMemberClass *iface)
+bool GadgetListManager::Has_Gadgets(InterfaceMemberClass *iface)
 {
 	GadgetListType *list = &Unknown0C[iface];
 	if (list->size() == 0) {
@@ -78,7 +78,7 @@ bool GadgetListManagerClass::Has_Gadgets(InterfaceMemberClass *iface)
 
 
 
-void GadgetListManagerClass::Add_Gadget(GadgetClass *gadget)
+void GadgetListManager::Add_Gadget(GadgetClass *gadget)
 {
 	GadgetListType *list = Get_Gadget_List(gadget, true);
 	FAIL_IF(!list) return;
@@ -93,7 +93,7 @@ void GadgetListManagerClass::Add_Gadget(GadgetClass *gadget)
 }
 
 
-void GadgetListManagerClass::Remove_Gadget(GadgetClass *gadget)
+void GadgetListManager::Remove_Gadget(GadgetClass *gadget)
 {
 	GadgetListType *list = Get_Gadget_List(gadget, false);
 	FAIL_IF(!list) return;
@@ -113,7 +113,7 @@ void GadgetListManagerClass::Remove_Gadget(GadgetClass *gadget)
 
 
 
-GadgetClass *GadgetListManagerClass::Find_Gadget_By_Name(const char *name)
+GadgetClass *GadgetListManager::Find_Gadget_By_Name(const char *name)
 {
 	FAIL_IF(!name) return(NULL);
 	GadgetListIteratorClass it(this);
@@ -131,7 +131,7 @@ GadgetClass *GadgetListManagerClass::Find_Gadget_By_Name(const char *name)
 
 
 
-GadgetClass *GadgetListManagerClass::Unknown_661AA0(bool shown, bool flag)
+GadgetClass *GadgetListManager::Unknown_661AA0(bool shown, bool flag)
 {
 	for (std::vector<GadgetClass *>::iterator it = GadgetsUnderPointer.begin(); it != GadgetsUnderPointer.end(); ++it) {
 		GadgetClass *gadget = *it;	// NAME 3 agree qwen+sonnet
@@ -143,7 +143,7 @@ GadgetClass *GadgetListManagerClass::Unknown_661AA0(bool shown, bool flag)
 	return(NULL);
 }
 
-void GadgetListManagerClass::Add_Group_List(GadgetListType *list)
+void GadgetListManager::Add_Group_List(GadgetListType *list)
 {
 	GroupLists.insert(++GroupLists.begin(), list);
 }
@@ -164,7 +164,7 @@ void GadgetListManagerClass::Add_Group_List(GadgetListType *list)
 
 
 
-GadgetListType *GadgetListManagerClass::Get_Gadget_List(GadgetClass *gadget, bool add)
+GadgetListType *GadgetListManager::Get_Gadget_List(GadgetClass *gadget, bool add)
 {
 	FAIL_IF(!gadget) return(NULL);
 	GadgetListType *list;
@@ -193,13 +193,13 @@ GadgetListType *GadgetListManagerClass::Get_Gadget_List(GadgetClass *gadget, boo
 }
 
 // 0x661CE0
-std::list<GadgetListType *>::iterator GadgetListManagerClass::Unknown_661CE0()
+std::list<GadgetListType *>::iterator GadgetListManager::Unknown_661CE0()
 {
 	return(GroupLists.begin());
 }
 
 // 0x661D00
-std::list<GadgetListType *>::iterator GadgetListManagerClass::Unknown_661D00()
+std::list<GadgetListType *>::iterator GadgetListManager::Unknown_661D00()
 {
 	return(GroupLists.end());
 }
@@ -211,7 +211,7 @@ std::list<GadgetListType *>::iterator GadgetListManagerClass::Unknown_661D00()
 
 
 
-GadgetListIteratorClass::GadgetListIteratorClass(GadgetListManagerClass *manager) :
+GadgetListIteratorClass::GadgetListIteratorClass(GadgetListManager *manager) :
 	Manager(manager)
 {
 	FAIL_IF(!Manager) return;

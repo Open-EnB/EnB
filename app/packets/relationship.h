@@ -13,15 +13,7 @@
 #ifndef RELATIONSHIP_H	// NAME 1 [relationship.h]: neutral, what it declares (D10)
 #define RELATIONSHIP_H
 
-// A mob's reaction to the player (app\Common\faction_and_reputation.cpp's FAIL_IFs: 'reaction < 0',
-// 'reaction >= MOB_REACTION_COUNT'); only the count is known
-enum MobReactionType  // NAME 2: what it holds, after the client's MOB_REACTION_COUNT
-{
-	MOB_REACTION_COUNT = 4
-};
-
-// faction_and_reputation.cpp 0x835890 (not rebuilt): the reaction's name ('BadReaction' out of range)
-char *Value_To_String(char *buf, int size, MobReactionType reaction);  // NAME 3 agree qwen+sonnet: as strconv_lib.h's pairs
+#include "..\common\faction_and_reputation.h"	// MobReactionType, Value_To_String (P-L19-2)
 
 // The relationship a RELATIONSHIP packet carries: 8 bytes, copied whole (its constructor
 // 0x848C80 is out of line, Reaction 1 and IsAttacking false)

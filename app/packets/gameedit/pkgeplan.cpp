@@ -13,6 +13,8 @@ GameEditorRequestPlanetUnitTypesPacketClass::GameEditorRequestPlanetUnitTypesPac
 {
 }
 
+GameEditorRequestPlanetUnitTypesPacketClass::~GameEditorRequestPlanetUnitTypesPacketClass() {}
+
 PacketClass *GameEditorRequestPlanetUnitTypesPacketClass::Encode()
 {
 	PacketClass *raw = new PacketClass(30023, Get_Data_Size());
@@ -45,8 +47,6 @@ GameEditorPlanetUnitTypesPacketClass::GameEditorPlanetUnitTypesPacketClass(Packe
 	raw->Get_Data(&Size, sizeof(Size));
 	if (Size > 0) {
 		Data = new char[Size];
-
-
 
 
 

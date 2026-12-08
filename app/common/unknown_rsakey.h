@@ -110,41 +110,40 @@ public:
 	}
 
 	// One SSH1 number: u16 bits, then the bytes, big-endian (0x82C260; ignores this)
-	bool Read_Number(FileClass *file, Int<PRECISION> &number)	// NAME 2 [file 2, number 2]: what it does
-	{
-		unsigned short bits;
-		unsigned char buffer[0x400];
-		if (file->Read(&bits, 2) != 2) {
-			return(false);
-		}
-		bits = ntohs(bits);
-		unsigned short bytes = (bits + 7) / 8;
-		if (file->Read(buffer, bytes) != bytes) {
-			return(false);
-		}
-		number.Unsigned_Decode(buffer, bytes);
-		return(true);
-	}
+	bool Read_Number(FileClass *file, Int<PRECISION> &number);	// NAME 2 [Read_Number, file, number]: what it does
+
+
+
+
+
+
+
+
+
+
+
+
 
 	// The private part's derived numbers (0x82C330): p > q, d mod (p - 1), d mod (q - 1), and
 	// q^(p-1), p^(q-1) mod n
-	void Compute()	// NAME 2: what it does
-	{
-		Int<PRECISION> t;  // NAME 2 builder
-		if (PrimeP < PrimeQ) {
-			t = PrimeP;
-			PrimeP = PrimeQ;
-			PrimeQ = t;
-		}
-		Int<PRECISION> p1 = PrimeP;  // NAME 2 builder
-		--p1;
-		Int<PRECISION> q1 = PrimeQ;  // NAME 2 builder
-		--q1;
-		Int<PRECISION>::Unsigned_Divide(Unknown500, t, PrivateExponent, p1);
-		Int<PRECISION>::Unsigned_Divide(Unknown600, t, PrivateExponent, q1);
-		Unknown700 = PrimeQ.exp_b_mod_c(p1, Modulus);
-		Unknown800 = PrimeP.exp_b_mod_c(q1, Modulus);
-	}
+	void Compute();	// NAME 2 [Compute]: what it does
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 	Int<PRECISION> Modulus;			// +0x000 n  // NAME 3 agree qwen+sonnet: what it holds
 	Int<PRECISION> Exponent;		// +0x100 e  // NAME 2: what it holds
@@ -156,5 +155,41 @@ public:
 	Int<PRECISION> Unknown700;		// +0x700  // NAME 1 neutral
 	Int<PRECISION> Unknown800;		// +0x800  // NAME 1 neutral
 };
+
+template <int PRECISION>
+bool RSAKeyClass<PRECISION>::Read_Number(FileClass *file, Int<PRECISION> &number)	// NAME 2 [Read_Number, file, number]: out-of-class order
+{
+	unsigned short bits;  // NAME 2 builder: bit count
+	unsigned char buffer[0x400];  // NAME 2 builder: read buffer
+	if (file->Read(&bits, 2) != 2) {
+		return(false);
+	}
+	bits = ntohs(bits);
+	unsigned short bytes = (bits + 7) / 8;  // NAME 2 builder: byte count
+	if (file->Read(buffer, bytes) != bytes) {
+		return(false);
+	}
+	number.Unsigned_Decode(buffer, bytes);
+	return(true);
+}
+
+template <int PRECISION>
+void RSAKeyClass<PRECISION>::Compute()	// NAME 2 [Compute]: out-of-class order
+{
+	Int<PRECISION> t;  // NAME 2 builder [t]: swap temp
+	if (PrimeP < PrimeQ) {
+		t = PrimeP;
+		PrimeP = PrimeQ;
+		PrimeQ = t;
+	}
+	Int<PRECISION> p1 = PrimeP;  // NAME 2 builder [p1]: P - 1
+	--p1;
+	Int<PRECISION> q1 = PrimeQ;  // NAME 2 builder [q1]: Q - 1
+	--q1;
+	Int<PRECISION>::Unsigned_Divide(Unknown500, t, PrivateExponent, p1);
+	Int<PRECISION>::Unsigned_Divide(Unknown600, t, PrivateExponent, q1);
+	Unknown700 = PrimeQ.exp_b_mod_c(p1, Modulus);
+	Unknown800 = PrimeP.exp_b_mod_c(q1, Modulus);
+}
 
 #endif

@@ -23,7 +23,7 @@ class Unknown51C800Class : public DynamicWindowRenderObjectClass	// NAME 1: neut
 public:
 	Unknown51C800Class(FontSys *text, unsigned int flags);	// 0x51C800  // NAME 1 [text, flags]: what the callers pass (6)
 	// (implicit destructor: 0x51C8F0, deleting 0x51C8C0)
-	virtual void Set_Render_Object(const RefCountPtr<RenderObjClass> &robj) { DynamicWindowRenderObjectClass::Set_Render_Object(robj); }	// +0x58 0x51C910	// NAME 3 agree qwen+sonnet [robj]
+	virtual void Set_Render_Object(const RefCountPtr<RenderObjClass> &robj);	// +0x58 0x51C910	// NAME 3 agree qwen+sonnet [robj]: out-of-class order
 };
 
 #endif

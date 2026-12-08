@@ -136,7 +136,7 @@ Unknown620D20Class::Unknown620D20Class() :
 {
 }
 // @0x620E40
-Unknown620D20Class::Unknown620D20Class(const ShipCustomizationDesc &desc, EnvMapManagerClass *environmentmapmanager, DecalLibraryClass *decalmaterialmanager) :	// NAME 1 neutral
+Unknown620D20Class::Unknown620D20Class(const ShipCustomizationDesc &desc, EnvironmentMapManagerClass *environmentmapmanager, DecalLibraryClass *decalmaterialmanager) :	// NAME 1 neutral
 	Desc(desc),
 	HullVariant(0),
 	WingVariant(0),
@@ -168,7 +168,7 @@ Unknown620D20Class::~Unknown620D20Class()
 
 
 // @0x6211D0
-void Unknown620D20Class::Unknown_6211D0(EnvMapManagerClass *environmentmapmanager)
+void Unknown620D20Class::Unknown_6211D0(EnvironmentMapManagerClass *environmentmapmanager)
 {
 	std::vector<ColorizationRegionStruct> regions;
 	G_ASSERT(environmentmapmanager != NULL);/*@L174*/
@@ -483,7 +483,7 @@ void Unknown620D20Class::Unknown_6216D0(RenderObjClass *model, const char *forma
 
 
 // @0x621790
-void Unknown620D20Class::Unknown_621790(EnvMapManagerClass *environmentmapmanager, int decal, DecalLibraryClass *decalmaterialmanager)
+void Unknown620D20Class::Unknown_621790(EnvironmentMapManagerClass *environmentmapmanager, int decal, DecalLibraryClass *decalmaterialmanager)
 {
 	Release_Models();
 	int race = Desc.Race; char *name = Get_Part_Model_Name(race, 0, Desc.Hull_Style, HullVariant); HullModel = Create_Get(WW3DAssetManager::Get_Instance()->Create_Render_Obj(name));

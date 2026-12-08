@@ -12,8 +12,8 @@
 #include "..\shared\g_assert.h"
 #include "..\shared\shipcust_desc.h"
 #include "ui_shipcust.h"
-#include "decal.h"
 #include "ui_ship_cust.h"
+#include "decal.h"
 #include "gadget.h"
 #include "fontmanager.h"
 #include "fontdatabase.h"
@@ -2146,7 +2146,7 @@ void StarbaseShipCustomizeInterface::Unknown_61F180()
 void StarbaseShipCustomizeInterface::Unknown_61F1D0()
 {
 	SpaceClientClass *client = Client->As_Space_Client();
-	int id = client->PlayerID;	// NAME 3 agree qwen+sonnet
+	int id = client->Get_Player_ID();	// NAME 3 agree qwen+sonnet
 	client->Send_Packet(&StarbaseReqPacketClass(id, 11, 0));
 }
 
@@ -2184,7 +2184,7 @@ void StarbaseShipCustomizeInterface::Start_Recustomize(ShipCustomizationDesc *de
 void StarbaseShipCustomizeInterface::Unknown_61F690()
 {
 	SpaceClientClass *client = Client->As_Space_Client();
-	int id = client->PlayerID;	// NAME 3 agree qwen+sonnet
+	int id = client->Get_Player_ID();	// NAME 3 agree qwen+sonnet
 	client->Send_Packet(&RecustomizeShipDonePacketClass(id, Desc));
 }
 

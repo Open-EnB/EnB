@@ -19,7 +19,7 @@
 
 // gadget.cpp's gadget: gadget.h
 #include "gadget.h"
-
+#include "tasks\settings_store.h"
 
 
 
@@ -208,7 +208,7 @@ typedef SignalBaseClass::CallbackClass LoginCallbackBaseClass;	// NAME 1 [LoginC
 
 
 
-#include "env_map_manager.h"	// EnvMapManagerClass (0x760770)
+#include "env_map_manager.h"	// EnvironmentMapManagerClass (0x760770)
 #include "ui_registration.h"	// Unknown_5FAE70 (0x5FAE70)
 
 
@@ -378,7 +378,7 @@ LoginInterface::LoginInterface(UIViewClass *view, LayerClass *layer) :
 LoginInterface::~LoginInterface()
 {
 	if (CharacterView->NarratorRObj) {
-		CharacterView->NarratorRObj->Unknown_784E00();
+		CharacterView->NarratorRObj->Stop_Tutorial();
 	}
 	Deactivate();
 	for (int i = 0; i < 5; i++) {
@@ -492,7 +492,7 @@ bool LoginInterface::Process_Input(int key)
 			return(false);
 		case 2:
 			if (Unknown_5FAE70()) {
-				CharacterView->NarratorRObj->Unknown_784E00();
+				CharacterView->NarratorRObj->Stop_Tutorial();
 				Unknown_5AE7F0();
 				AccountMenuStep = 12;
 				CharacterView->Unknown_67A8D0(1);
@@ -510,7 +510,7 @@ bool LoginInterface::Process_Input(int key)
 			break;
 		case 3:
 			if (Unknown_5FAE70()) {
-				CharacterView->NarratorRObj->Unknown_784E00();
+				CharacterView->NarratorRObj->Stop_Tutorial();
 				Unknown_5AE7F0();
 				AccountMenuStep = 11;
 				CharacterView->Unknown_67A8D0(1);
@@ -534,7 +534,7 @@ bool LoginInterface::Process_Input(int key)
 // 0x5ADA50
 void LoginInterface::Unknown_5ADA50()
 {
-	if (CharacterView->Get_Unknown198()->Is_Unknown220() && Unknown0CA && CharacterView->Unknown_67AEA0(0)) {
+	if (CharacterView->Get_Unknown198()->Is_Idle() && Unknown0CA && CharacterView->Unknown_67AEA0(0)) {
 		Unknown0CA = false;
 		Unknown0C9 = false;
 		Enable_Buttons();
@@ -545,14 +545,14 @@ void LoginInterface::Unknown_5ADA50()
 			speech = "Welcome";
 		}
 		if (!TutorialManagerClass::TheTutorialManager->Is_Completed(speech.c_str())) {
-			CharacterView->Get_Unknown198()->Unknown_784C90(speech.c_str(), 0);
+			CharacterView->Get_Unknown198()->Start_Tutorial(speech.c_str(), 0);
 			TutorialManagerClass::TheTutorialManager->Set_Completed("Welcome");
 			TutorialManagerClass::TheTutorialManager->Set_Completed("WelcomeReg");
 		} else {
 			char name[64];
 			_snprintf(name, 64, "ReturningUser%d", time(NULL) % 3);
 			if (!TutorialManagerClass::TheTutorialManager->Is_Completed(name)) {
-				CharacterView->Get_Unknown198()->Unknown_784C90(name, 1);
+				CharacterView->Get_Unknown198()->Start_Tutorial(name, 1);
 				TutorialManagerClass::TheTutorialManager->Set_Completed("ReturningUser0");
 				TutorialManagerClass::TheTutorialManager->Set_Completed("ReturningUser1");
 			}
@@ -563,12 +563,12 @@ void LoginInterface::Unknown_5ADA50()
 		}
 	}
 	if (NarratorSpeaking) {
-		if (CharacterView->Get_Unknown198()->Unknown_7863E0()) {
+		if (CharacterView->Get_Unknown198()->Is_Avatar_Hidden()) {
 			NarratorSpeaking = false;
 		}
 	}
 	if (!NarratorSpeaking && Unknown0CB && CharacterView->Unknown_67AEA0(0)) {
-		CharacterView->Get_Unknown198()->Unknown_784E00();
+		CharacterView->Get_Unknown198()->Stop_Tutorial();
 		if (AccountMenuStep == 10) {
 			Get_Task()->Set_Step(3, false);
 		} else if (AccountMenuStep == 11) {
@@ -750,12 +750,12 @@ void LoginInterface::Unknown_5AE450()
 	Task->Set_Password(password);
 	delete name;
 	delete password;
-	CharacterView->NarratorRObj->Unknown_784E00();
+	CharacterView->NarratorRObj->Stop_Tutorial();
 	if (Task->Unknown_4C()) {
 		if (Unknown0B0 < 1) {
-			CharacterView->NarratorRObj->Unknown_784C90("RejectedOnce", 1);
+			CharacterView->NarratorRObj->Start_Tutorial("RejectedOnce", 1);
 		} else {
-			CharacterView->NarratorRObj->Unknown_784C90("RejectedTwice", 1);
+			CharacterView->NarratorRObj->Start_Tutorial("RejectedTwice", 1);
 		}
 		Unknown0B0++;
 		Enable_Buttons();

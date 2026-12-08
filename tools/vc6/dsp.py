@@ -236,7 +236,9 @@ def projects():
     for top in app_folders():
         srcs = [s for s in app_srcs if s.split('/')[1] == top]
         d = os.path.join('app', top)
-        out.append(Project(top, d, 'lib', srcs, L.LIB_FLAGS['app'], app['defines'], incs))
+        ff = {s: (L.flags_of(os.path.join(REPO, s)), app['defines'])
+              for s in srcs if L.flags_of(os.path.join(REPO, s)) != L.LIB_FLAGS['app']}
+        out.append(Project(top, d, 'lib', srcs, L.LIB_FLAGS['app'], app['defines'], incs, ff or None))
         folder_libs.append(top)
     main_srcs = [s for s in app_srcs if s.split('/')[1] == 'main']
     # the exe's libraries, build.py's link order (PROGRAMS['client']['libs']: app first)
@@ -251,8 +253,10 @@ def projects():
               f'/libpath:"{SDK_LIB}"']
     link = [f'"{l}"' for l in lib_paths + extra] + sys_libs + common + \
         [f'/map:"{CONFIG}{BS}client.map"', f'/out:"{CONFIG}{BS}client.exe"']
+    main_ff = {s: (L.flags_of(os.path.join(REPO, s)), app['defines'])
+               for s in main_srcs if L.flags_of(os.path.join(REPO, s)) != L.LIB_FLAGS['app']}
     out.append(Project(CLIENT_PROJECT, MAIN_DIR, 'exe', main_srcs, L.LIB_FLAGS['app'], app['defines'], incs,
-                       deps=folder_libs + ea, link=link))
+                       main_ff or None, deps=folder_libs + ea, link=link))
     return out
 
 
@@ -271,6 +275,8 @@ def exact_project(incs):
         srcs.append(s)
         if lib != 'app':
             ff[s] = (L.flags_of(os.path.join(REPO, s)), vc6.DEFAULT_DEFINES)
+        elif L.flags_of(os.path.join(REPO, s)) != L.LIB_FLAGS['app']:
+            ff[s] = (L.flags_of(os.path.join(REPO, s)), app['defines'])
     prog = B.PROGRAMS['client-exact']
     ea = [l for l in L.LIBS if B.sources(l)]
     libs = [rel(os.path.join(REPO, L.LIB_TREE.get(l, l), CONFIG, l + '.lib'), EXACT_DIR)

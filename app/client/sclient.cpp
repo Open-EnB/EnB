@@ -73,7 +73,7 @@ void Unknown_74CA90(const char *ini);					// 0x74CA90 (sclient.cpp's attributed 
 
 
 
-#include "env_map_manager.h"						// Unknown67D360Class, EnvMapManagerClass
+#include "env_map_manager.h"						// Unknown67D360Class, EnvironmentMapManagerClass
 
 
 
@@ -360,7 +360,7 @@ SpaceClientClass::SpaceClientClass(ClientTaskClass *task) :
 {
 	PlayerVarAuxData[0] = NULL;
 	Unknown1334 = new DecalLibraryClass;
-	EnvironmentMapManager = new EnvMapManagerClass;
+	EnvironmentMapManager = new EnvironmentMapManagerClass;
 	ProjDecalManager = new ProjDecalManagerClass;
 	WWAudioClass::Get_Instance()->m_Unknown19A5 = true;
 
@@ -3201,8 +3201,8 @@ bool SpaceClientClass::Unknown_749020(const char *text)
 static inline AvatarClass *Unknown_Player_Avatar(SpaceClientClass *client, unsigned id) {	// NAME 2: what it does (the callers pass Get_Avatar_ID())
 	std::hash_map<unsigned, AvatarClass *>::const_iterator it = client->Unknown1394.find(id);
 	if (it != client->Unknown1394.end() && (*it).second) {
-		AvatarClass *object = (*it).second->Unknown_77E3F0();
-		EnvMapManagerClass *env = client->EnvironmentMapManager; object->Unknown_780810(env);
+		AvatarClass *object = (*it).second->Ensure_Loaded_Add_Ref();	// NAME 1 neutral
+		EnvironmentMapManagerClass *env = client->EnvironmentMapManager; object->Apply_Appearance_Colors(env);	// NAME 1 neutral
 		return(object); }
 	return(NULL); }
 
@@ -3276,7 +3276,7 @@ bool SpaceClientClass::Unknown_749590(const char *text)
 	std::string message = Unknown_73FEF0(words[1].c_str());
 	AvatarClass *avatar = Unknown_Player_Avatar(this, Get_Avatar_ID());
 	if (avatar) {
-		avatar->Unknown_781760(message.c_str());
+		avatar->Say_Text(message.c_str());
 		int id = PlayerID; ClientChatRequestPacketClass packet(1, id);
 		packet.Unknown14 = name;
 		packet.Unknown_878D90(avatar->Get_Chat_Stream());
@@ -3314,7 +3314,7 @@ bool SpaceClientClass::Unknown_749A70(const char *text)
 		AvatarClass *avatar = Unknown_Player_Avatar(this, Get_Avatar_ID());
 		if (avatar) {
 			char *message = buffer + skip;
-			avatar->Unknown_781760(message);
+			avatar->Say_Text(message);
 			int id = PlayerID; ClientChatRequestPacketClass packet(1, id);
 			packet.Unknown14 = std::string(ChatPanel->Unknown1D8.c_str());
 			packet.Unknown_878D90(avatar->Get_Chat_Stream());
@@ -3414,7 +3414,7 @@ invalid:
 		Unknown_74D990(CHAT_TYPE_ERROR_CONTEXT, "No message to send.", 0);
 		return(true);
 	}
-	ClientChatRequestPacketClass packet(0, Get_Unknown1138());
+	ClientChatRequestPacketClass packet(0, Get_Player_ID());	// NAME 2 builder
 	packet.Unknown24 = channel;
 	packet.Unknown34 = message;
 	Send_Packet(&packet);
@@ -4292,8 +4292,8 @@ AvatarClass *SpaceClientClass::Get_Avatar_Object(unsigned id)
 {
 	std::hash_map<unsigned, AvatarClass *>::iterator it = Unknown1394.find(id);
 	if (it != Unknown1394.end() && (*it).second) {
-		AvatarClass *object = (*it).second->Unknown_77E3F0();
-		object->Unknown_780810(EnvironmentMapManager);
+		AvatarClass *object = (*it).second->Ensure_Loaded_Add_Ref();	// NAME 1 neutral
+		object->Apply_Appearance_Colors(EnvironmentMapManager);
 		return(object);
 	}
 	return(NULL);
@@ -4304,8 +4304,8 @@ AvatarClass *SpaceClientClass::Unknown_74C840(unsigned id)
 {
 	std::hash_map<unsigned, AvatarClass *>::iterator it = Unknown1394.find(id);
 	if (it != Unknown1394.end() && (*it).second) {
-		AvatarClass *object = (*it).second->Unknown_77E610();
-		object->Unknown_780810(EnvironmentMapManager);
+		AvatarClass *object = (*it).second->Ensure_Loaded();	// NAME 1 neutral
+		object->Apply_Appearance_Colors(EnvironmentMapManager);
 		return(object);
 	}
 	return(NULL);
@@ -4581,10 +4581,10 @@ void SpaceClientClass::Unknown_74D950()	// NAME 1 neutral: a placeholder kept (s
 
 // 0x74D990: a message on the chat (the chat panel's 0x563760) with its type's prefix unless 'a' (6, 21: also on
 // the line display; 22: the line display only); errors and warnings sound when their option says so
-void SpaceClientClass::Unknown_74D990(int color, char *text, int a)
+void SpaceClientClass::Unknown_74D990(int chat_type, char *text, int a)
 {
 	if (!text || !*text) return;
-	switch (color) {
+	switch (chat_type) {
 		case CHAT_TYPE_ERROR_CONTEXT: if (OptionManagerClass::Instance->Get_Bool("Chat_Errors_IC")) SoundLibrary::Play_2D_Sound("Text_Error", 2); break;
 		case CHAT_TYPE_ERROR_SYSTEM: if (OptionManagerClass::Instance->Get_Bool("Chat_Errors_System")) SoundLibrary::Play_2D_Sound("Text_Error", 2); break;
 		case CHAT_TYPE_WARNING: if (!OptionManagerClass::Instance->Get_Bool("Chat_Warnings")) SoundLibrary::Play_2D_Sound("Text_Warning", 2); break;
@@ -4592,29 +4592,29 @@ void SpaceClientClass::Unknown_74D990(int color, char *text, int a)
 	ChatPanelInterface *chatpanel = ChatPanel.Peek();
 	FAIL_IF(!chatpanel) return;
 	std::string line("");
-	if (color == CHAT_TYPE_CONTEXT || color == CHAT_TYPE_ERROR_CONTEXT) {
+	if (chat_type == CHAT_TYPE_CONTEXT || chat_type == CHAT_TYPE_ERROR_CONTEXT) {
 		if (!(char)a) line = "COMPUTER: ";
-	} else if (color == CHAT_TYPE_TIP) {
+	} else if (chat_type == CHAT_TYPE_TIP) {
 		if (!(char)a) line = "TIP: ";
 		if (LineDisplay) LineDisplay->Add_Line_3(text, 3000, "MessageLine");
-	} else if (color == CHAT_TYPE_WARNING) {
+	} else if (chat_type == CHAT_TYPE_WARNING) {
 		if (!(char)a) line = "WARNING: ";
 		if (LineDisplay) LineDisplay->Add_Line_3(text, 3000, "MessageLine");
-	} else if (color == CHAT_TYPE_ERROR_SYSTEM) {
+	} else if (chat_type == CHAT_TYPE_ERROR_SYSTEM) {
 		if (!(char)a) line = "SYSTEM: ";
-	} else if (color == CHAT_TYPE_COMBAT) {
+	} else if (chat_type == CHAT_TYPE_COMBAT) {
 		if (!(char)a) line = "OUTDATED MESSAGE TYPE: ";
-	} else if (color == CHAT_TYPE_OOC) {
+	} else if (chat_type == CHAT_TYPE_OOC) {
 		if (!(char)a) line = "OUTDATED MESSAGE TYPE: ";
-	} else if (color == CHAT_TYPE_ERROR_OOC) {
+	} else if (chat_type == CHAT_TYPE_ERROR_OOC) {
 		if (!(char)a) line = "OUTDATED MESSAGE TYPE: ";
-	} else if (color == CHAT_TYPE_TELL) {
-	} else if (color == CHAT_TYPE_ATTENTION) {
+	} else if (chat_type == CHAT_TYPE_TELL) {
+	} else if (chat_type == CHAT_TYPE_ATTENTION) {
 		if (LineDisplay) LineDisplay->Add_Line_3(text, 0, "QuickLine");
 		return;
 	}
 	line += text;
-	chatpanel->Unknown_563760(color, line);
+	chatpanel->Unknown_563760(chat_type, line);
 }
 
 // 0x74DF70 (cdecl): printf into a line of the chat panel (0x74D990)
@@ -4813,16 +4813,16 @@ void SpaceClientClass::Unknown_74EDB0()
 	button = dialog->Unknown_5890B0("GUILD_LEADER_CONFIRM");
 	if (button == 1) {
 		dialog->Deactivate();
-		Send_Packet(&GuildLeaderAcceptClientPacket(Get_Unknown1138(), Unknown119C.c_str(), true));
+		Send_Packet(&GuildLeaderAcceptClientPacket(Get_Player_ID(), Unknown119C.c_str(), true));
 		changed = true;
 	} else if (button > 1) {
 		dialog->Deactivate();
-		Send_Packet(&GuildLeaderAcceptClientPacket(Get_Unknown1138(), Unknown119C.c_str(), false));
+		Send_Packet(&GuildLeaderAcceptClientPacket(Get_Player_ID(), Unknown119C.c_str(), false));
 	}
 	button = dialog->Unknown_5890B0("GUILD_PROMOTE_CONFIRM");
 	if (button == 1) {
 		dialog->Deactivate();
-		Send_Packet(&GuildSimpleClientSectorPacket(2, Get_Unknown1138(), Unknown119C.c_str()));
+		Send_Packet(&GuildSimpleClientSectorPacket(2, Get_Player_ID(), Unknown119C.c_str()));
 		changed = true;
 	} else if (button > 0) {
 		dialog->Deactivate();
@@ -4830,7 +4830,7 @@ void SpaceClientClass::Unknown_74EDB0()
 	button = dialog->Unknown_5890B0("GUILD_NEWLEADER_CONFIRM");
 	if (button == 1) {
 		dialog->Deactivate();
-		Send_Packet(&GuildSimpleClientSectorPacket(4, Get_Unknown1138(), Unknown119C.c_str()));
+		Send_Packet(&GuildSimpleClientSectorPacket(4, Get_Player_ID(), Unknown119C.c_str()));
 		changed = true;
 	} else if (button > 0) {
 		dialog->Deactivate();
@@ -4838,7 +4838,7 @@ void SpaceClientClass::Unknown_74EDB0()
 	button = dialog->Unknown_5890B0("GUILD_DEMOTE_CONFIRM");
 	if (button == 1) {
 		dialog->Deactivate();
-		Send_Packet(&GuildSimpleClientSectorPacket(6, Get_Unknown1138(), Unknown119C.c_str()));
+		Send_Packet(&GuildSimpleClientSectorPacket(6, Get_Player_ID(), Unknown119C.c_str()));
 		changed = true;
 	} else if (button > 0) {
 		dialog->Deactivate();
@@ -4846,7 +4846,7 @@ void SpaceClientClass::Unknown_74EDB0()
 	button = dialog->Unknown_5890B0("GUILD_REMOVE_CONFIRM");
 	if (button == 1) {
 		dialog->Deactivate();
-		Send_Packet(&GuildSimpleClientSectorPacket(8, Get_Unknown1138(), Unknown119C.c_str()));
+		Send_Packet(&GuildSimpleClientSectorPacket(8, Get_Player_ID(), Unknown119C.c_str()));
 		changed = true;
 	} else if (button > 1) {
 		dialog->Deactivate();
@@ -4854,58 +4854,58 @@ void SpaceClientClass::Unknown_74EDB0()
 	button = dialog->Unknown_5890B0("GUILD_LEAVE_CONFIRM");
 	if (button == 1) {
 		dialog->Deactivate();
-		Send_Packet(&GuildSimpleClientSectorPacket(10, Get_Unknown1138(), Unknown119C.c_str()));
+		Send_Packet(&GuildSimpleClientSectorPacket(10, Get_Player_ID(), Unknown119C.c_str()));
 	} else if (button > 1) {
 		dialog->Deactivate();
 	}
 	button = dialog->Unknown_5890B0("GUILD_DISBAND_CONFIRM");
 	if (button == 1) {
 		dialog->Deactivate();
-		Send_Packet(&GuildSimpleClientSectorPacket(12, Get_Unknown1138(), Unknown119C.c_str()));
+		Send_Packet(&GuildSimpleClientSectorPacket(12, Get_Player_ID(), Unknown119C.c_str()));
 	} else if (button > 1) {
 		dialog->Deactivate();
 	}
 	button = dialog->Unknown_5890B0("GUILD_RECRUIT_CONFIRM");
 	if (button == 1) {
 		dialog->Deactivate();
-		Send_Packet(&GuildRecruitAcceptClientPacket(Get_Unknown1138(), true));
+		Send_Packet(&GuildRecruitAcceptClientPacket(Get_Player_ID(), true));
 		changed = true;
 	} else if (button > 1) {
 		dialog->Deactivate();
-		Send_Packet(&GuildRecruitAcceptClientPacket(Get_Unknown1138(), false));
+		Send_Packet(&GuildRecruitAcceptClientPacket(Get_Player_ID(), false));
 	}
 	button = dialog->Unknown_5890B0("GUILD_GM_DISBAND_CONFIRM");
 	if (button == 1) {
 		dialog->Deactivate();
-		Send_Packet(&GuildSimpleClientSectorPacket(14, Get_Unknown1138(), Unknown119C.c_str()));
+		Send_Packet(&GuildSimpleClientSectorPacket(14, Get_Player_ID(), Unknown119C.c_str()));
 	} else if (button > 1) {
 		dialog->Deactivate();
 	}
 	button = dialog->Unknown_5890B0("GUILD_GM_REMOVE_CONFIRM");
 	if (button == 1) {
 		dialog->Deactivate();
-		Send_Packet(&GuildSimpleClientSectorPacket(17, Get_Unknown1138(), Unknown119C.c_str()));
+		Send_Packet(&GuildSimpleClientSectorPacket(17, Get_Player_ID(), Unknown119C.c_str()));
 	} else if (button > 1) {
 		dialog->Deactivate();
 	}
 	button = dialog->Unknown_5890B0("GUILD_GM_PROMOTE_CONFIRM");
 	if (button == 1) {
 		dialog->Deactivate();
-		Send_Packet(&GuildSimpleClientSectorPacket(19, Get_Unknown1138(), Unknown119C.c_str()));
+		Send_Packet(&GuildSimpleClientSectorPacket(19, Get_Player_ID(), Unknown119C.c_str()));
 	} else if (button > 1) {
 		dialog->Deactivate();
 	}
 	button = dialog->Unknown_5890B0("GUILD_GM_DEMOTE_CONFIRM");
 	if (button == 1) {
 		dialog->Deactivate();
-		Send_Packet(&GuildSimpleClientSectorPacket(21, Get_Unknown1138(), Unknown119C.c_str()));
+		Send_Packet(&GuildSimpleClientSectorPacket(21, Get_Player_ID(), Unknown119C.c_str()));
 	} else if (button > 1) {
 		dialog->Deactivate();
 	}
 	button = dialog->Unknown_5890B0("GUILD_GM_RENAME_CONFIRM");
 	if (button == 1) {
 		dialog->Deactivate();
-		Send_Packet(&GuildSimpleClientSectorPacket(15, Get_Unknown1138(), ""));
+		Send_Packet(&GuildSimpleClientSectorPacket(15, Get_Player_ID(), ""));
 		changed = true;
 	} else if (button > 1) {
 		dialog->Deactivate();

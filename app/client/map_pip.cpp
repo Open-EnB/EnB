@@ -37,17 +37,17 @@ MapPIPClass::MapPIPClass(SpaceClientClass *client, bool arg) :
 	}
 }
 
-void MapPIPClass::Unknown_1C(bool modified)
-{
-}
 
-void MapPIPClass::Unknown_20(bool modified)
-{
-}
 
-void MapPIPClass::Unknown_24(bool modified)
-{
-}
+
+
+
+
+
+
+
+
+
 
 MapPIPClass::~MapPIPClass()
 {

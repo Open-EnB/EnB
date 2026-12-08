@@ -140,7 +140,7 @@ bool InvTransactionClass::Unknown_690AA0(int from_inv, int from_slot, int num, b
 		LocalInterfaceSort sort(View, true);	// NAME 3 agree qwen+sonnet: neutral
 		State = 1;
 		QuantityGadget->Set_Max(Num);
-		GadgetListManagerClass *manager = View->Unknown2C;	QuantityGadget->Unknown_54(manager, 0);	// NAME 3 agree qwen+sonnet: the slot's parameter
+		GadgetListManager *manager = View->Unknown2C;	QuantityGadget->Unknown_54(manager, 0);	// NAME 3 agree qwen+sonnet: the slot's parameter
 		QuantityGadget->Enable(true);
 	}
 
@@ -177,7 +177,7 @@ void InvTransactionClass::Unknown_690D20()
 		Num = QuantityGadget->Value;
 		if (!QuantityGadget->Finished) return;
 		QuantityGadget->Enable(false);
-		GadgetListManagerClass *manager = View->Unknown2C;	QuantityGadget->Unknown_58(manager);	// NAME 3 agree qwen+sonnet: the slot's parameter
+		GadgetListManager *manager = View->Unknown2C;	QuantityGadget->Unknown_58(manager);	// NAME 3 agree qwen+sonnet: the slot's parameter
 		if (Num == 0) {
 			State = 0;
 			return;

@@ -35,7 +35,7 @@ struct INISection;
 class LookupTableClass : public RefCountClass  // NAME 5 thunk confirmed: ??0LookupTableClass@@QAE@XZ (0x4EDAB0) and RefCountPtr<LookupTableClass>'s slots on order; wwmath's LookupTableClass is in the client too (two classes, one name)
 {
 public:
-	protected: virtual ~LookupTableClass() {} public: virtual float Lookup(float index) const = 0;													// slot 2  // NAME 2: what it does (the self-test's floor->Lookup(index))
+	protected: virtual ~LookupTableClass(); public: virtual float Lookup(float index) const = 0;													// slot 2  // NAME 2 [~LookupTableClass, Lookup, index]: what it does (the self-test's floor->Lookup(index))
 
 	static RefCountPtr<LookupTableClass> Create(const std::string &type, INISection *section);	// 0x4ED390: by the section's Type  // NAME 2: what it does
 };

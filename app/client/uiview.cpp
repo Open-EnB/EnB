@@ -31,7 +31,7 @@ UIViewClass::~UIViewClass()
 // interface object over a layer of the 2-D scene and camera
 void UIViewClass::Init()
 {
-	Unknown2C = new GadgetListManagerClass;
+	Unknown2C = new GadgetListManager;
 	Unknown24 = new SimpleSceneClass;
 	Unknown24->Set_Fog_Enable(false);
 	Unknown1C = new InterfaceSceneClass;

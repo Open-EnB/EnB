@@ -86,6 +86,8 @@ std::string TimeStringFormatClass::Unit_String(int count, const std::string &nam
 	return text;
 }
 
+TimeStringFormatClass::~TimeStringFormatClass() {}
+
 // days and hours, at least one day
 // @0x4FF390
 std::string Time_String(const DaysClass &time)

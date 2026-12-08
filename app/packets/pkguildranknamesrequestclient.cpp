@@ -218,6 +218,10 @@ GuildPlayerPermissionsPacket::GuildPlayerPermissionsPacket(PacketClass *raw)
 	raw->Get_Data(&Unknown18);
 }
 
+GuildPlayerPermissionsPacket::~GuildPlayerPermissionsPacket()
+{
+}
+
 PacketClass *GuildPlayerPermissionsPacket::Encode()
 {
 	PacketClass *raw = new PacketClass(210, Get_Data_Size());

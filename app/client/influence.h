@@ -34,7 +34,7 @@ public:
 	virtual ~UnknownObjectInfluenceClass();				// +0x00 0x7E83C0
 	virtual void Unknown_04(int node);					// +0x04 0x7E8520 (the object's node goes: the object is forgotten)  // NAME 3 agree qwen+sonnet [node]; was arg: the base's
 	virtual bool Unknown_08(const Vector3 &position);	// +0x08 0x7E8480 (the sphere again; true)  // NAME 1 [position]: the base's
-	virtual UnknownObjectInfluenceClass *Unknown_0C();	// +0x0C 0x7E8370 (itself)
+	virtual UnknownObjectInfluenceClass *Unknown_0C() { return(this); }	// +0x0C 0x7E8370 (itself)  // NAME 1 neutral: override
 	virtual void Unknown_10(int game_id);				// +0x10 0x7E8550 (CREATE passes the packet's GameID: the object to follow)  // NAME 3 agree qwen+sonnet [game_id]: what CREATE passes
 	virtual void Set_Sphere(const SphereClass &sphere);	// +0x14 0x7E8620  // NAME 3 agree qwen+sonnet: what it does
 	virtual void Set_Sub_Object_Name(const char *name);	// +0x18 0x7E8650 (nstrdup; then the sphere of that sub-object)  // NAME 3 agree qwen+sonnet: what it does

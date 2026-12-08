@@ -45,7 +45,7 @@ public:
 
 	int GameID;	// +0x0C  // NAME 2 gen: the client's Print text 'GameID='
 	std::vector<DecalStruct> Decals;	// +0x10 (a short count, then the decals)  // NAME 3 agree qwen+sonnet: (2 gen) / the client's Print text 'NumDecals='
-	int Channel;	// +0x20 (VirtualPacketClass::Unknown_14 of GameID; not read from the message)  // NAME 3 agree qwen+sonnet: Get_Channel returns it
+	int Channel;	// +0x20 (VirtualPacketClass::Get_Object_Channel of GameID; not read from the message)  // NAME 3 agree qwen+sonnet: Get_Channel returns it
 };
 
 // opcode 178 (0x00B2, NAME_DECAL): vtable 0xB0A230, constructor 0x880EE0, 0x40 bytes

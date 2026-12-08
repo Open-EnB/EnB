@@ -52,6 +52,7 @@ class DirLockRequestPacketClass : public DirLockPacketClass  // NAME 3 agree qwe
 public:
 	DirLockRequestPacketClass(int a, const char *name, __int64 b, Unknown_DirLockStruct c, int d);	// 0x881930	// NAME 3 agree qwen+sonnet
 	DirLockRequestPacketClass(PacketClass *raw);	// 0x881A30
+	virtual ~DirLockRequestPacketClass();	// NAME 3 agree qwen+sonnet
 	virtual PacketClass *Encode();	// +0x04 0x881B30  // NAME 5: thunk order confirmed, binary.md 5.11
 	virtual bool Process_Packet(void *client);	// +0x08 0x8693C0 (clientstub.cpp l.416)
 	virtual int Get_Data_Size();	// +0x0C 0x881C10
@@ -64,6 +65,7 @@ class DirLockResponseSectorPacketClass : public DirLockPacketClass  // NAME 3 ag
 public:
 	DirLockResponseSectorPacketClass(int x, int a, const char *name, __int64 b, Unknown_DirLockStruct c, int d);	// 0x881C60	// NAME 3 agree qwen+sonnet
 	DirLockResponseSectorPacketClass(PacketClass *raw);	// 0x881D60
+	virtual ~DirLockResponseSectorPacketClass();	// NAME 3 agree qwen+sonnet
 	virtual PacketClass *Encode();	// +0x04 0x881E80  // NAME 5: thunk order confirmed, binary.md 5.11
 	virtual bool Process_Packet(void *client);	// +0x08 0x869420 (clientstub.cpp l.422)
 	virtual int Get_Data_Size();	// +0x0C 0x881F70
@@ -78,6 +80,7 @@ class DirLockResponseGlobalPacketClass : public DirLockPacketClass  // NAME 3 ag
 public:
 	DirLockResponseGlobalPacketClass(int x, int a, const char *name, __int64 b, Unknown_DirLockStruct c, int y, int d);	// 0x881FC0	// NAME 3 agree qwen+sonnet
 	DirLockResponseGlobalPacketClass(PacketClass *raw);	// 0x8820D0
+	virtual ~DirLockResponseGlobalPacketClass();	// NAME 3 agree qwen+sonnet
 	virtual PacketClass *Encode();	// +0x04 0x8821F0  // NAME 5: thunk order confirmed, binary.md 5.11
 	virtual bool Process_Packet(void *client);	// +0x08 0x8693F0 (clientstub.cpp l.419)
 	virtual int Get_Data_Size();	// +0x0C 0x882300
@@ -93,6 +96,7 @@ class DirLockReleasePacketClass : public DirLockPacketClass  // NAME 3 agree qwe
 public:
 	DirLockReleasePacketClass(int a, const char *name, __int64 b, Unknown_DirLockStruct c, int d);	// 0x882350	// NAME 3 agree qwen+sonnet
 	DirLockReleasePacketClass(PacketClass *raw);	// 0x882450
+	virtual ~DirLockReleasePacketClass();	// NAME 3 agree qwen+sonnet
 	virtual PacketClass *Encode();	// +0x04 0x882550  // NAME 5: thunk order confirmed, binary.md 5.11
 	virtual bool Process_Packet(void *client);	// +0x08 0x869450 (clientstub.cpp l.425)
 	virtual int Get_Data_Size();	// +0x0C 0x882630

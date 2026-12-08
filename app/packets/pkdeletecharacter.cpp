@@ -19,6 +19,10 @@ DeleteCharacterPacketClass::DeleteCharacterPacketClass(PacketClass *raw)
 	raw->Get_Data(&Unknown60);
 }
 
+DeleteCharacterPacketClass::~DeleteCharacterPacketClass()
+{
+}
+
 PacketClass *DeleteCharacterPacketClass::Encode()
 {
 	PacketClass *raw = new PacketClass(73, Get_Data_Size());

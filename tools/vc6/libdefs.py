@@ -180,7 +180,41 @@ def lib_of(path):
 # mixes /GX and none"). wwlib's rawfile.cpp: every RawFileClass function is in the app range
 # (0x683BE0-0x684DD0, none in wwlib's 0x9C7000-0x9E9300) and its constructors / destructor have EH
 # frames (handlers 0xABF368, 0xABF393): E&B compiled it with the app's /GX.
+# App /YX stretches (automatic precompiled headers, D246): repo-relative paths under app/.
+# Toggle stretches in APP_YX['app'] (keeps 'app' on the diff line for wt.libs_touched) and
+# per-path overrides via APP_YX_EXCLUDE / APP_YX_EXTRA; checked by basename (unique in APP_LIBS).
+APP_YX_STRETCHES = {
+    'input': (   # 0x429630-0x431E30 (8 units; fnorder 38 -> 18)
+        'app/input/inpdsp.cpp', 'app/input/inpkeys.cpp', 'app/input/input.cpp',
+        'app/input/unknown_42f360.cpp', 'app/input/winmsg.cpp', 'app/input/w32kbd.cpp',
+        'app/input/w32mouse.cpp', 'app/input/w32window.cpp',
+    ),
+    'fp': (      # 0x445560-0x44B760 (5 units; fnorder 18 -> 1; 0x44AC70, 0x447480 exact)
+        'app/main/unknown_445560.cpp', 'app/shared/unknown_445740.cpp',
+        'app/shared/fp_ita.cpp', 'app/shared/fp_tt.cpp', 'app/shared/dynamic_obj.cpp',
+    ),
+    'render': (  # 0x457B60-0x498C10 (31 units; fnorder 248 -> ~85; landdmap unsettled)
+        'app/shared/rs.cpp', 'app/shared/unknown_458710.cpp', 'app/shared/rs_eff_p.cpp',
+        'app/shared/rs_hanim.cpp', 'app/shared/unknown_45a090.cpp', 'app/shared/rs_list.cpp',
+        'app/shared/unknown_45d840.cpp', 'app/shared/rs_proj_sup.cpp', 'app/shared/unknown_45e3f0.cpp',
+        'app/shared/rs_robj.cpp', 'app/shared/rs_sound.cpp', 'app/shared/rs_track.cpp',
+        'app/shared/heightfield.cpp', 'app/shared/unknown_466920.cpp', 'app/shared/landdmap.cpp',
+        'app/shared/land.cpp', 'app/shared/unknown_46c730.cpp', 'app/shared/unknown_474530.cpp',
+        'app/shared/ro_offset.cpp', 'app/shared/ro_proxy.cpp', 'app/shared/unknown_480b10.cpp',
+        'app/shared/stars.cpp', 'app/shared/spline.cpp', 'app/shared/spln_db.cpp',
+        'app/shared/enbassetmgr.cpp', 'app/shared/unknown_490900.cpp', 'app/shared/proj_man.cpp',
+        'app/shared/projscen.cpp', 'app/shared/ro_funcs.cpp', 'app/shared/robj2texture.cpp',
+        'app/shared/segline_create.cpp',
+    ),
+}
+APP_YX = {'app': ('input', 'fp', 'render')}
+APP_YX_EXCLUDE = ('app/shared/landdmap.cpp',)
+APP_YX_EXTRA = ()
+
 FILE_FLAGS = {('wwlib', 'rawfile.cpp'): vc6.DEFAULT_FLAGS + ' /GX'}
+for _p in [p for s in APP_YX['app'] for p in APP_YX_STRETCHES[s]] + list(APP_YX_EXTRA):
+    if _p.replace('\\', '/').lower() not in {e.replace('\\', '/').lower() for e in APP_YX_EXCLUDE}:
+        FILE_FLAGS[('app', os.path.basename(_p).lower())] = LIB_FLAGS['app'] + ' /YX'
 
 
 def flags_of(path):

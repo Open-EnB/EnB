@@ -19,6 +19,10 @@ GameEditorPositionalUpdatePacketClass::GameEditorPositionalUpdatePacketClass(Pac
 	Transform = Matrix3D(rotation, position);
 }
 
+GameEditorPositionalUpdatePacketClass::~GameEditorPositionalUpdatePacketClass()
+{
+}
+
 PacketClass *GameEditorPositionalUpdatePacketClass::Encode()
 {
 	PacketClass *raw = new PacketClass(30002, Get_Data_Size());

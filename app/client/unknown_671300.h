@@ -28,6 +28,7 @@ public:
 	virtual void Set_Alpha(float speed);				// +0xA4 0x671650  // NAME 3 agree qwen+sonnet [speed 3 agree]; was Unknown_A4: what 0x6716B0 does with it
 	virtual void Unknown_A8();							// +0xA8 0x671670
 	virtual void On_Frame_Update();							// +0xAC 0x6716B0 (the buff gadget's 0x665F20: every frame)	// NAME 3 agree qwen+sonnet; was Unknown_AC
+	bool Is_Left_Held() { return(Unknown64); }			// inline: +0x64, left mouse button held  // NAME 2 builder
 	void Clear_Button_Flags();								// 0x671630 (the buttons' flags off)	// NAME 3 agree qwen+sonnet; was Unknown_671630
 	void Unknown_671740(bool on, float speed);			// 0x671740 (ui_cpit.cpp's 0x583510: 1, 1.0f; 0, 0)  // NAME 3 agree qwen+sonnet [speed, on 1 neutral]: neutral
 

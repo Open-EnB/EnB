@@ -745,16 +745,16 @@ void CameraClass::Get_Clip_Planes(float & znear,float & zfar) const
 	zfar = ZFar;
 }
 
-float CameraClass::Get_Horizontal_FOV(void) const 
-{ 
-	float width = ViewPlane.Max.X - ViewPlane.Min.X;
-	return 2*WWMath::Atan2(width,2.0);
-}
-
 float CameraClass::Get_Vertical_FOV(void) const 
 { 
 	float height = ViewPlane.Max.Y - ViewPlane.Min.Y;
 	return 2*WWMath::Atan2(height,2.0);
+}
+
+float CameraClass::Get_Horizontal_FOV(void) const 
+{ 
+	float width = ViewPlane.Max.X - ViewPlane.Min.X;
+	return 2*WWMath::Atan2(width,2.0);
 }
 
 float CameraClass::Get_Aspect_Ratio(void) const 
@@ -821,3 +821,5 @@ float CameraClass::Compute_Projected_Sphere_Radius(float dist,float radius)
 	Vector4 result = ProjectionTransform * Vector4(radius,0.0f,dist,1.0f);
 	return result.X / result.W;
 }
+
+// EnB: CameraClass::Get_Vertical_FOV / Get_Horizontal_FOV reordered to match client 0x945970 / 0x945990.

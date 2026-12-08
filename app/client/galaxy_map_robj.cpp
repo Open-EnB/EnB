@@ -194,10 +194,10 @@ void GalaxyMapSystemRObj::Unknown_7B3700(bool on)
 {
 	if (on) {
 		Name->Set_Hidden(0);
-		if (Name->Unknown440 == 2) {
+		if (Name->Get_Effect_Phase() == 2) {
 			Name->Unknown_6CE7D0(0);
 		}
-	} else if (Name->Unknown440 != 2) {
+	} else if (Name->Get_Effect_Phase() != 2) {
 		Name->Unknown_6CE7D0(2);
 	}
 }

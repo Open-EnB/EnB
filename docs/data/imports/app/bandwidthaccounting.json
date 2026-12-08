@@ -41,11 +41,9 @@
  "merged": [],
  "name": "wwudp/bandwidthaccounting.cpp",
  "shared": [
-  "0x84C7E0",
-  "0x84C950"
+  "0x84C7E0"
  ],
  "short_known": [
-  "0x84C7E0",
-  "0x84C950"
+  "0x84C7E0"
  ]
 }

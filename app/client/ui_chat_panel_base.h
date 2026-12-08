@@ -32,7 +32,7 @@ public:
 	virtual void Unknown_8C(const RefCountPtr<RenderObjClass> &robj);	// +0x8C 0x56DE60 (the model off robj and back into the layer; FAIL_IF 'robj.Peek() != InterfaceMesh->Get_Container()')
 	virtual GroupOptionsInterface *Unknown_90() { return(0); }	// +0x90 0x5623B0 (emitted with the chat panel's table)  // NAME 1 neutral: the group window's override returns itself (was int)
 	virtual void Unknown_94() {}						// +0x94 0x5623D0
-	virtual bool Load_Interface_Mesh(const char *name, const char *ini);	// +0x98 0x56DB20 (the model and its ini: ui_starbase.cpp's lights panel passes 'light02a', 'fa_light02a.ini')	// NAME 5 thunk confirmed [name 1, ini 1]; was Unknown_98
+	protected: virtual bool Load_Interface_Mesh(const char *name, const char *ini); public:	// +0x98 0x56DB20 (the model and its ini: ui_starbase.cpp's lights panel passes 'light02a', 'fa_light02a.ini')	// NAME 5 thunk confirmed [name 1, ini 1]; was Unknown_98
 	virtual void Unknown_9C() {}						// +0x9C 0x5623F0 (the movable back gadget moved the window: 0x56DEE0 calls it)
 
 	ButtonGadgetClass *Add_Button(int id, const char *bttn_name, const char *text);	// 0x56D510 (a button over the model's sub-object bttn_name, with the font style 'text' when given; the lights panel's 0x646360)  // NAME 3 agree qwen+sonnet [id 1 neutral, text 1 neutral, bttn_name 2 builder]: what it does / what 0x646360 passes / the FAIL_IF's

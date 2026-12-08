@@ -20,7 +20,7 @@ ObjectEffectPacketClass::ObjectEffectPacketClass(int effect_id, const DurationCl
 	if (Duration < 0) {
 		Duration = -1;
 	}
-	Channel = Unknown_14(GameID, -1);
+	Channel = Get_Object_Channel(GameID, -1);
 }
 
 ObjectEffectPacketClass::ObjectEffectPacketClass(PacketClass *raw) :
@@ -170,7 +170,7 @@ ObjectToObjectEffectPacketClass::ObjectToObjectEffectPacketClass(int effect_id, 
 	HSVShift(hsv_shift),
 	Speedup(speedup)
 {
-	Channel = Unknown_14(TargetGameID, -1);
+	Channel = Get_Object_Channel(TargetGameID, -1);
 }
 
 ObjectToObjectEffectPacketClass::ObjectToObjectEffectPacketClass(PacketClass *raw) :
@@ -306,7 +306,7 @@ ObjectToEffectEffectPacketClass::ObjectToEffectEffectPacketClass(int effect_id, 
 	HSVShift(hsv_shift),
 	Speedup(speedup)
 {
-	Channel = Unknown_14(source_game_id, -1);
+	Channel = Get_Object_Channel(source_game_id, -1);
 }
 
 ObjectToEffectEffectPacketClass::ObjectToEffectEffectPacketClass(PacketClass *raw)
@@ -374,7 +374,7 @@ ObjectToPointEffectPacketClass::ObjectToPointEffectPacketClass(int effect_id, co
 	HSVShift(hsv_shift),
 	Speedup(speedup)
 {
-	Channel = Unknown_14(SourceGameID, -1);
+	Channel = Get_Object_Channel(SourceGameID, -1);
 }
 
 ObjectToPointEffectPacketClass::ObjectToPointEffectPacketClass(PacketClass *raw)
@@ -440,7 +440,7 @@ ObjectToObjectDurationLinkedEffectPacketClass::ObjectToObjectDurationLinkedEffec
 	HSVShift(hsv_shift),
 	Speedup(speedup)
 {
-	Channel = Unknown_14(TargetGameID, -1);
+	Channel = Get_Object_Channel(TargetGameID, -1);
 }
 
 ObjectToObjectDurationLinkedEffectPacketClass::ObjectToObjectDurationLinkedEffectPacketClass(PacketClass *raw)
@@ -499,7 +499,7 @@ int ObjectToObjectDurationLinkedEffectPacketClass::Get_Debug_String(char *buffer
 
 RemoveEffectPacketClass::RemoveEffectPacketClass(int effect_id, int game_id) : EffectID(effect_id)
 {
-	Channel = Unknown_14(game_id, -1);
+	Channel = Get_Object_Channel(game_id, -1);
 }
 
 RemoveEffectPacketClass::RemoveEffectPacketClass(PacketClass *raw)

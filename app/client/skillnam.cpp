@@ -16,10 +16,10 @@
 #include "..\shared\g_assert.h"
 #include "..\shared\auth_product.h"
 #include "..\common\chartemplate.h"	// Unknown_82F3C0
-// Not the client's source (its sgistl form is unknown: P-L21-1, attempts row 0x71DCE0): the hashtable constructor flat gives the client's out-of-line hash_map() 0x818710 (reserve's size() inlined: the B form)
-namespace std {
-template<> inline hashtable<pair<std::string const, int >, std::string, hash<std::string >, select1st<pair<std::string const, int > >, equal_to<std::string >, allocator<int > >::hashtable(size_type __n, const hasher &__hf, const key_equal &__eql) : _M_hash(__hf), _M_equals(__eql), _M_get_key(select1st<pair<std::string const, int > >()), _M_buckets(), _M_num_elements(0) { const size_type __n_buckets = next_size(__n); _M_buckets.reserve(__n_buckets); _M_buckets.insert(_M_buckets.end(), __n_buckets, (_Node *)0); _M_num_elements = 0; }	// device (D302): inline-helper, holds 0x818710 (the B form of P-L21-1: without it hash_map() inlines reserve's size(), res 12)	// NAME 2 builder [hashtable, __n_buckets]: sgistl's own names
-}
+
+
+
+
 
 
 enum {

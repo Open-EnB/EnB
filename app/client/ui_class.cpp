@@ -25,7 +25,7 @@
 #include "..\shared\auth_product.h"
 #include "fontmanager.h"
 
-#include "env_map_manager.h"	// EnvMapManagerClass (0x760770)
+#include "env_map_manager.h"	// EnvironmentMapManagerClass (0x760770)
 
 // The control keys event the constructor registers (0x10 bytes) and what InterfaceMemberClass +0x4C is (as ui_avsel.cpp's)
 #include "control_key_list.h"	// ControlKeyListClass: InterfaceMemberClass +0x4C (Add 0x721E60, Remove 0x721EF0), keyed by kernel.h's KernelEventClass
@@ -122,7 +122,7 @@ static unsigned char Unknown_B7DC98[9] = { 0, 1, 0, 0, 1, 0, 0, 1, 0 };	// the c
 #pragma auto_inline(off)	// 0x5746C0 out of line: the client calls it twice from Process_Input 0x575660
 // the backward step through a local (prev): `index--` reuses dec's flags (jns), the client tests (test / jge)
 // @0x5746C0
-static int Unknown_5746C0(int index, bool forward)
+int Unknown_5746C0(int index, bool forward)  // NAME 1 [Unknown_5746C0, index, forward]: helper
 {
 	while (true) {
 		if (forward) {

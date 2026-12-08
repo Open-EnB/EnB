@@ -2608,7 +2608,8 @@
  },
  {
   "address": "0x6179B0",
-  "symbol": "??1LoginGalaxyClass@@QAE@XZ",
+  "symbol": "??1GalaxyInfoClass@@QAE@XZ",
+  "replaces": "??1LoginGalaxyClass@@QAE@XZ",
   "evidence": "GlobalAvatarListPacketClass::GlobalAvatarListPacketClass 0x862D90 (also 0x6176F0, 0x6176F0) (pkglobalavatarlist.cpp): unwind funclet 0xAD8F59 'lea ecx, [ebp - 0x6c]; jmp' reaches it, the same state's funclet in the object jumps to this symbol, and its body matches at 0x6179B0 (funclet-only callers, objmatch's tie-break never proposes it; short: no pair until D188 takes funclet evidence); FD 2026-11-15"
  },
  {
@@ -10332,16 +10333,16 @@
  },
  {
   "address": "0x786B60",
-  "symbol": "?Set_Pickable@AvatarClass@@QAEX_N@Z",
-  "evidence": "thunk order probable (n2m1 single, slot 0x402509, D290 (b) checks passed); R6 2026-11-28, symbols_named replaces row for the source rename",
-  "replaces": "?Unknown_786B60@AvatarClass@@QAEX_N@Z",
+  "symbol": "?Move_Forward@AvatarClass@@QAEX_N@Z",
+  "evidence": "thunk order probable (slot 0x402509 bk 875; Set_Pickable fits too, but the function sets movement flag 1 as Move_Backward 0x786BF0 sets flag 2)",
+  "replaces": "?Set_Pickable@AvatarClass@@QAEX_N@Z",
   "kind": "function"
  },
  {
   "address": "0x402509",
-  "symbol": "j_?Set_Pickable@AvatarClass@@QAEX_N@Z",
-  "evidence": "thunk order probable (n2m1 single, slot 0x402509, D290 (b) checks passed); R6 2026-11-28, symbols_named replaces row for the source rename",
-  "replaces": "j_?Unknown_786B60@AvatarClass@@QAEX_N@Z",
+  "symbol": "j_?Move_Forward@AvatarClass@@QAEX_N@Z",
+  "evidence": "thunk order probable (slot 0x402509 bk 875; Set_Pickable fits too, but the function sets movement flag 1 as Move_Backward 0x786BF0 sets flag 2)",
+  "replaces": "j_?Set_Pickable@AvatarClass@@QAEX_N@Z",
   "kind": "thunk"
  },
  {
@@ -13508,9 +13509,9 @@
  },
  {
   "address": "0x83C850",
-  "symbol": "?Get_Encoded_Size@LoginGalaxyClass@@UAEHXZ",
+  "symbol": "?Get_Encoded_Size@GalaxyInfoClass@@UAEHXZ",
   "evidence": "thunk-order name (binary.md 5.11): the 2026-11-29 name census hash hit, run 2026-11-29 BB2; was LoginGalaxyClass::Get_Size",
-  "replaces": "?Get_Size@LoginGalaxyClass@@UAEHXZ"
+  "replaces": "?Get_Encoded_Size@LoginGalaxyClass@@UAEHXZ"
  },
  {
   "address": "0x84B2B0",
@@ -14233,39 +14234,39 @@
  },
  {
   "address": "0x661610",
-  "symbol": "?Has_Gadgets@GadgetListManagerClass@@QAE_NPAVInterfaceMemberClass@@@Z",
+  "symbol": "?Has_Gadgets@GadgetListManager@@QAE_NPAVInterfaceMemberClass@@@Z",
   "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was GadgetListManagerClass::Unknown_661610; thunk order (FS, run 2026-12-04): class InterfaceMemberClass (was InterfaceClass) lands in 11 of 18 slots, chance 6.2e-20 (proven)",
-  "replaces": "?Has_Gadgets@GadgetListManagerClass@@QAE_NPAVInterfaceClass@@@Z"
+  "replaces": "?Has_Gadgets@GadgetListManagerClass@@QAE_NPAVInterfaceMemberClass@@@Z"
  },
  {
   "address": "0x661700",
-  "symbol": "?Add_Gadget@GadgetListManagerClass@@QAEXPAVGadgetClass@@@Z",
+  "symbol": "?Add_Gadget@GadgetListManager@@QAEXPAVGadgetClass@@@Z",
   "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was GadgetListManagerClass::Unknown_661700",
-  "replaces": "?Unknown_661700@GadgetListManagerClass@@QAEXPAVGadgetClass@@@Z"
+  "replaces": "?Add_Gadget@GadgetListManagerClass@@QAEXPAVGadgetClass@@@Z"
  },
  {
   "address": "0x6617E0",
-  "symbol": "?Remove_Gadget@GadgetListManagerClass@@QAEXPAVGadgetClass@@@Z",
+  "symbol": "?Remove_Gadget@GadgetListManager@@QAEXPAVGadgetClass@@@Z",
   "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was GadgetListManagerClass::Unknown_6617E0",
-  "replaces": "?Unknown_6617E0@GadgetListManagerClass@@QAEXPAVGadgetClass@@@Z"
+  "replaces": "?Remove_Gadget@GadgetListManagerClass@@QAEXPAVGadgetClass@@@Z"
  },
  {
   "address": "0x661940",
-  "symbol": "?Find_Gadget_By_Name@GadgetListManagerClass@@QAEPAVGadgetClass@@PBD@Z",
+  "symbol": "?Find_Gadget_By_Name@GadgetListManager@@QAEPAVGadgetClass@@PBD@Z",
   "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was GadgetListManagerClass::Unknown_661940",
-  "replaces": "?Unknown_661940@GadgetListManagerClass@@QAEPAVGadgetClass@@PBD@Z"
+  "replaces": "?Find_Gadget_By_Name@GadgetListManagerClass@@QAEPAVGadgetClass@@PBD@Z"
  },
  {
   "address": "0x661B40",
-  "symbol": "?Add_Group_List@GadgetListManagerClass@@QAEXPAV?$list@PAVGadgetClass@@V?$allocator@PAVGadgetClass@@@std@@@std@@@Z",
+  "symbol": "?Add_Group_List@GadgetListManager@@QAEXPAV?$list@PAVGadgetClass@@V?$allocator@PAVGadgetClass@@@std@@@std@@@Z",
   "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was GadgetListManagerClass::Unknown_661B40",
-  "replaces": "?Unknown_661B40@GadgetListManagerClass@@QAEXPAV?$list@PAVGadgetClass@@V?$allocator@PAVGadgetClass@@@std@@@std@@@Z"
+  "replaces": "?Add_Group_List@GadgetListManagerClass@@QAEXPAV?$list@PAVGadgetClass@@V?$allocator@PAVGadgetClass@@@std@@@std@@@Z"
  },
  {
   "address": "0x661BB0",
-  "symbol": "?Get_Gadget_List@GadgetListManagerClass@@QAEPAV?$list@PAVGadgetClass@@V?$allocator@PAVGadgetClass@@@std@@@std@@PAVGadgetClass@@_N@Z",
+  "symbol": "?Get_Gadget_List@GadgetListManager@@QAEPAV?$list@PAVGadgetClass@@V?$allocator@PAVGadgetClass@@@std@@@std@@PAVGadgetClass@@_N@Z",
   "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was GadgetListManagerClass::Unknown_661BB0",
-  "replaces": "?Unknown_661BB0@GadgetListManagerClass@@QAEPAV?$list@PAVGadgetClass@@V?$allocator@PAVGadgetClass@@@std@@@std@@PAVGadgetClass@@_N@Z"
+  "replaces": "?Get_Gadget_List@GadgetListManagerClass@@QAEPAV?$list@PAVGadgetClass@@V?$allocator@PAVGadgetClass@@@std@@@std@@PAVGadgetClass@@_N@Z"
  },
  {
   "address": "0x661DA0",
@@ -18236,9 +18237,9 @@
  },
  {
   "address": "0x4AB460",
-  "symbol": "?Reallocate@LinearBuffer@@QAEHH@Z",
-  "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was LinearBuffer::Set_Capacity",
-  "replaces": "?Set_Capacity@LinearBuffer@@QAEHH@Z"
+  "symbol": "?Set_Capacity@LinearBuffer@@QAEHH@Z",
+  "evidence": "thunk order confirmed (docs/data/thunk-names.tsv, slot of 0x4AB460); was the census's agreement name",
+  "replaces": "?Reallocate@LinearBuffer@@QAEHH@Z"
  },
  {
   "address": "0x4AB5F0",
@@ -19603,9 +19604,9 @@
  },
  {
   "address": "0x455C80",
-  "symbol": "?Clear@PxProcessList@@QAEXXZ",
-  "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was PxProcessList::Remove_All",
-  "replaces": "?Remove_All@PxProcessList@@QAEXXZ"
+  "symbol": "?Remove_All@PxProcessList@@QAEXXZ",
+  "evidence": "thunk order confirmed (docs/data/thunk-names.tsv, slot of 0x455C80); was the census's agreement name",
+  "replaces": "?Clear@PxProcessList@@QAEXXZ"
  },
  {
   "address": "0x458C10",
@@ -19933,9 +19934,9 @@
  },
  {
   "address": "0x4929C0",
-  "symbol": "?Remove_Projector@ProjectionManagerClass@@QAEXPAVTexProjectClass@@@Z",
-  "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was ProjectionManagerClass::Remove_Texture_Projector",
-  "replaces": "?Remove_Texture_Projector@ProjectionManagerClass@@QAEXPAVTexProjectClass@@@Z"
+  "symbol": "?Remove_Texture_Projector@ProjectionManagerClass@@QAEXPAVTexProjectClass@@@Z",
+  "evidence": "thunk order confirmed (docs/data/thunk-names.tsv, slot of 0x4929C0); was the census's agreement name",
+  "replaces": "?Remove_Projector@ProjectionManagerClass@@QAEXPAVTexProjectClass@@@Z"
  },
  {
   "address": "0x4BCD10",
@@ -20507,21 +20508,21 @@
  },
  {
   "address": "0x6211D0",
-  "symbol": "?Unknown_6211D0@Unknown620D20Class@@QAEXPAVEnvMapManagerClass@@@Z",
+  "symbol": "?Unknown_6211D0@Unknown620D20Class@@QAEXPAVEnvironmentMapManagerClass@@@Z",
   "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was Unknown620D20Class::Unknown_6211D0",
-  "replaces": "?Unknown_6211D0@Unknown620D20Class@@QAEXPAVEnvironmentMapManagerClass@@@Z"
+  "replaces": "?Unknown_6211D0@Unknown620D20Class@@QAEXPAVEnvMapManagerClass@@@Z"
  },
  {
   "address": "0x621790",
-  "symbol": "?Unknown_621790@Unknown620D20Class@@QAEXPAVEnvMapManagerClass@@HPAVDecalLibraryClass@@@Z",
+  "symbol": "?Unknown_621790@Unknown620D20Class@@QAEXPAVEnvironmentMapManagerClass@@HPAVDecalLibraryClass@@@Z",
   "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was Unknown620D20Class::Unknown_621790",
-  "replaces": "?Unknown_621790@Unknown620D20Class@@QAEXPAVEnvironmentMapManagerClass@@HPAVSClientUnknown1334Class@@@Z"
+  "replaces": "?Unknown_621790@Unknown620D20Class@@QAEXPAVEnvMapManagerClass@@HPAVDecalLibraryClass@@@Z"
  },
  {
   "address": "0x679820",
-  "symbol": "??1EnvMapManagerClass@@QAE@XZ",
+  "symbol": "??1EnvironmentMapManagerClass@@QAE@XZ",
   "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was EnvironmentMapManagerClass::~EnvironmentMapManagerClass",
-  "replaces": "??1EnvironmentMapManagerClass@@QAE@XZ"
+  "replaces": "??1EnvMapManagerClass@@QAE@XZ"
  },
  {
   "address": "0x6871D0",
@@ -20573,15 +20574,15 @@
  },
  {
   "address": "0x760360",
-  "symbol": "?Load@EnvMapManagerClass@@QAEXPBD@Z",
+  "symbol": "?Load@EnvironmentMapManagerClass@@QAEXPBD@Z",
   "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was EnvironmentMapManagerClass::Load",
-  "replaces": "?Load@EnvironmentMapManagerClass@@QAEXPBD@Z"
+  "replaces": "?Load@EnvMapManagerClass@@QAEXPBD@Z"
  },
  {
   "address": "0x77B870",
-  "symbol": "??0AvatarClass@@QAE@PAVAvatarDescriptionClass@@_N1PAVEnvMapManagerClass@@@Z",
+  "symbol": "??0AvatarClass@@QAE@PAVAvatarDescriptionClass@@_N1PAVEnvironmentMapManagerClass@@@Z",
   "evidence": "agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was AvatarClass::AvatarClass",
-  "replaces": "??0AvatarClass@@QAE@PAVAvatarDescriptionClass@@_N1PAVEnvironmentMapManagerClass@@@Z"
+  "replaces": "??0AvatarClass@@QAE@PAVAvatarDescriptionClass@@_N1PAVEnvMapManagerClass@@@Z"
  },
  {
   "address": "0x7BCA40",
@@ -20609,15 +20610,15 @@
  },
  {
   "address": "0x80EFF0",
-  "symbol": "?Unknown_80EFF0@@YAXPAVRenderObjClass@@AAV?$vector@UColorizationRegionStruct@@V?$allocator@UColorizationRegionStruct@@@std@@@std@@PAVEnvMapManagerClass@@@Z",
+  "symbol": "?Unknown_80EFF0@@YAXPAVRenderObjClass@@AAV?$vector@UColorizationRegionStruct@@V?$allocator@UColorizationRegionStruct@@@std@@@std@@PAVEnvironmentMapManagerClass@@@Z",
   "evidence": "std::pair of halves became the plain struct ColorizationRegionStruct (avatar.obj emits 0x780AC0 after 0x780810), FN, 2026-12-06; earlier: agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was Unknown_80EFF0",
-  "replaces": "?Unknown_80EFF0@@YAXPAVRenderObjClass@@AAV?$vector@U?$pair@UColorizationHalfStruct@@U1@@std@@V?$allocator@U?$pair@UColorizationHalfStruct@@U1@@std@@@2@@std@@PAVEnvMapManagerClass@@@Z"
+  "replaces": "?Unknown_80EFF0@@YAXPAVRenderObjClass@@AAV?$vector@UColorizationRegionStruct@@V?$allocator@UColorizationRegionStruct@@@std@@@std@@PAVEnvMapManagerClass@@@Z"
  },
  {
   "address": "0x80FCE0",
-  "symbol": "?Unknown_80FCE0@@YAXPAVRenderObjClass@@AAV?$vector@UColorizationRegionStruct@@V?$allocator@UColorizationRegionStruct@@@std@@@std@@PAVEnvMapManagerClass@@PBVVector3@@@Z",
+  "symbol": "?Unknown_80FCE0@@YAXPAVRenderObjClass@@AAV?$vector@UColorizationRegionStruct@@V?$allocator@UColorizationRegionStruct@@@std@@@std@@PAVEnvironmentMapManagerClass@@PBVVector3@@@Z",
   "evidence": "std::pair of halves became the plain struct ColorizationRegionStruct (avatar.obj emits 0x780AC0 after 0x780810), FN, 2026-12-06; earlier: agreement name (D292 3: agree qwen+sonnet), the 2026-11-29 name census; was Unknown_80FCE0",
-  "replaces": "?Unknown_80FCE0@@YAXPAVRenderObjClass@@AAV?$vector@U?$pair@UColorizationHalfStruct@@U1@@std@@V?$allocator@U?$pair@UColorizationHalfStruct@@U1@@std@@@2@@std@@PAVEnvMapManagerClass@@PBVVector3@@@Z"
+  "replaces": "?Unknown_80FCE0@@YAXPAVRenderObjClass@@AAV?$vector@UColorizationRegionStruct@@V?$allocator@UColorizationRegionStruct@@@std@@@std@@PAVEnvMapManagerClass@@PBVVector3@@@Z"
  },
  {
   "address": "0x9CCD10",
@@ -30532,10 +30533,10 @@
  },
  {
   "address": "0x6600F0",
-  "symbol": "?Unknown_54@GadgetClass@@UAEXPAVGadgetListManagerClass@@PAVInterfaceMemberClass@@@Z",
+  "symbol": "?Unknown_54@GadgetClass@@UAEXPAVGadgetListManager@@PAVInterfaceMemberClass@@@Z",
   "evidence": "thunk order (FS, run 2026-12-04): class InterfaceMemberClass (was InterfaceClass) lands in 11 of 18 slots, chance 6.2e-20 (proven)",
   "kind": "function",
-  "replaces": "?Unknown_54@GadgetClass@@UAEXPAVGadgetListManagerClass@@PAVInterfaceClass@@@Z"
+  "replaces": "?Unknown_54@GadgetClass@@UAEXPAVGadgetListManagerClass@@PAVInterfaceMemberClass@@@Z"
  },
  {
   "address": "0x661360",
@@ -30791,10 +30792,10 @@
  },
  {
   "address": "0x66C660",
-  "symbol": "?Unknown_54@RenderObjGadgetClass@@UAEXPAVGadgetListManagerClass@@PAVInterfaceMemberClass@@@Z",
+  "symbol": "?Unknown_54@RenderObjGadgetClass@@UAEXPAVGadgetListManager@@PAVInterfaceMemberClass@@@Z",
   "evidence": "thunk order (FS, run 2026-12-04): class InterfaceMemberClass (was InterfaceClass) lands in 11 of 18 slots, chance 6.2e-20 (proven)",
   "kind": "function",
-  "replaces": "?Unknown_54@RenderObjGadgetClass@@UAEXPAVGadgetListManagerClass@@PAVInterfaceClass@@@Z"
+  "replaces": "?Unknown_54@RenderObjGadgetClass@@UAEXPAVGadgetListManagerClass@@PAVInterfaceMemberClass@@@Z"
  },
  {
   "address": "0x66CC00",
@@ -37820,5 +37821,11 @@
   "symbol": "?Load@?$RSAKeyClass@$0EA@@@QAE_NPAVFileClass@@@Z",
   "evidence": "a template: the client emits its functions among tcpconn.obj's std instances (builder FN, run 2026-12-06)",
   "replaces": "?Load@RSAKeyClass@@QAE_NPAVFileClass@@@Z"
+ },
+ {
+  "address": "0x86F010",
+  "symbol": "?Get_Object_Channel@VirtualPacketClass@@UAEHHH@Z",
+  "evidence": "builder name (D292 2): returns the object channel; a description, its thunk slot 0x403BE3 misses it; was VirtualPacketClass::Unknown_14",
+  "replaces": "?Unknown_14@VirtualPacketClass@@UAEHHH@Z"
  }
 ]

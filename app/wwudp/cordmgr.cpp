@@ -40,6 +40,27 @@ CordMgr::CordMgr() :
 	Init();
 }
 
+// 0x856D80 (no caller): the constructor's, then a listening socket on ip:port.
+CordMgr::CordMgr(unsigned int ip, unsigned short port) :  // NAME 2 builder [CordMgr, ip, port]: listening ctor
+	Protocol_(0x14),
+	NextSession_(0),
+	Unknown0C(0),
+	MaxPerSocket_(0)
+{
+	Init();
+	Listen(ip, port);
+}
+
+
+// 0x8570C0 (no caller; in the client after the constructors)
+void CordMgr::Init()
+{
+	SecureRandomClass random;	// NAME 2 builder
+	Unknown04 = random.Randval();
+	NextSession_ = (unsigned short)random.Randval() ^ (unsigned short)time(NULL) ^ 0x2121;
+	ServerKey.Load(file_auto_ptr(_TheFileFactory, "server_rsa_keyset.dat"));
+}
+
 // 0x857590: the listening sockets closed, then the connections, the handshakes and the data sockets
 // deleted from the front of their lists. The client calls the destructor of Connections_ (+0x34)
 // out of line; exact since wlib's getPointer NULLs its pointer on a miss itself (NW6: the inliner's
@@ -48,35 +69,26 @@ CordMgr::~CordMgr()
 {
 	Unlisten(0, 0);
 	while (Connections_.length() != 0) {
-		CordCon *con = NULL;
+		CordCon *con = NULL;	// NAME 2 builder
 		Connections_.get(con, 0);
 		delete con;
 		Connections_.remove(0);
 	}
 	while (Pending_.length() != 0) {
-		CordConnectingClass *d = NULL;
+		CordConnectingClass *d = NULL;	// NAME 2 builder
 		Pending_.get(d, 0);
 		delete d;
 		Pending_.remove(0);
 	}
 	Releases_.clear();
 	while (DataSockets_.length() != 0) {
-		CordDataSocketClass *ds;
+		CordDataSocketClass *ds;	// NAME 2 builder
 		if (!DataSockets_.getPointer(&ds, 0)) {
 			ds = NULL;
 		}
 		delete ds->Socket;
 		DataSockets_.remove(0);
 	}
-}
-
-// 0x8570C0 (no caller; in the client after the constructors)
-void CordMgr::Init()
-{
-	SecureRandomClass random;
-	Unknown04 = random.Randval();
-	NextSession_ = (unsigned short)random.Randval() ^ (unsigned short)time(NULL) ^ 0x2121;
-	ServerKey.Load(file_auto_ptr(_TheFileFactory, "server_rsa_keyset.dat"));
 }
 
 // 0x8578C0 (no caller; in the client after the destructor): Connect's buffer loop on its own: MaxPerSocket_
@@ -391,18 +403,6 @@ bit8 CordMgr::Pump()
 					sprintf(bytes + strlen(bytes), "%d ", buf[k]);
 				}
 			}
-
-
-
-
-
-
-
-
-
-
-
-
 
 
 
@@ -1584,17 +1584,6 @@ bit8 CordMgr::Process_ACK2_Packet(uint8 *data, int len, sockaddr_in &from, UDP *
 
 
 
-// 0x856D80 (no caller): the constructor's, then a listening socket on ip:port. In the client after the
-// first constructor; here last, so that the log calls keep their lines (D25).
-CordMgr::CordMgr(unsigned int ip, unsigned short port) :
-	Protocol_(0x14),
-	NextSession_(0),
-	Unknown0C(0),
-	MaxPerSocket_(0)
-{
-	Init();
-	Listen(ip, port);
-}
 
 
 

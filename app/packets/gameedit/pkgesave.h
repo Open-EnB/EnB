@@ -23,6 +23,7 @@ class GameEditorSaveSectorPacketClass : public VirtualPacketClass  // NAME 3 agr
 public:
 	GameEditorSaveSectorPacketClass();	// 0x861DB0	// NAME 3 agree qwen+sonnet
 	GameEditorSaveSectorPacketClass(PacketClass *raw);	// 0x861E20
+	virtual ~GameEditorSaveSectorPacketClass();	// NAME 3 agree qwen+sonnet
 	virtual PacketClass *Encode();	// +0x04 0x861E80  // NAME 5: thunk order confirmed, binary.md 5.11
 	virtual bool Process_Packet(void *client);	// +0x08 0x868340 (clientstub.cpp)
 	virtual int Get_Data_Size();	// +0x0C 0x861F10

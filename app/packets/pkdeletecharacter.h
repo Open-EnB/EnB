@@ -24,6 +24,7 @@ class DeleteCharacterPacketClass : public VirtualPacketClass  // NAME 5: thunk o
 public:
 	DeleteCharacterPacketClass(__int64 unknown10, int unknown18, const char *name, __int64 unknown60);	// 0x85D1A0 (Unknown1C strcpy'd)	// NAME 3 agree qwen+sonnet [name]; was unknown1c
 	DeleteCharacterPacketClass(PacketClass *raw);	// 0x85D270
+	virtual ~DeleteCharacterPacketClass();	// NAME 5 thunk A: binary.md 5.11
 	virtual PacketClass *Encode();	// +0x04 0x85D350  // NAME 5: thunk order confirmed, binary.md 5.11
 	virtual bool Process_Packet(void *client);	// +0x08 0x8680A0 (clientstub.cpp l.110)
 	virtual int Get_Data_Size();	// +0x0C 0x85D430

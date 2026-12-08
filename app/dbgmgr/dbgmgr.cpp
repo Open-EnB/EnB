@@ -20,11 +20,11 @@ struct DbgStepStruct {			// NAME 3 agree qwen+sonnet: a step of the step log, 0x
 	int Depth;					// +0x58 Step_Depth at Begin_Step
 };
 
-struct DbgStepDeque : public std::deque<DbgStepStruct> { DbgStepDeque(const std::allocator<DbgStepStruct> &alloc = std::allocator<DbgStepStruct>()) : std::deque<DbgStepStruct>(alloc) {} static DbgStepDeque Steps; }; DbgStepDeque DbgStepDeque::Steps;	// 0xBE5990 (guard 0xBE59C0 bit 1; notes)  // NAME 3 agree qwen+sonnet [Steps, DbgStepDeque 2 builder]: Begin_Step pushes, End_Step pops / the wrapper
+struct DbgStepDeque : public std::deque<DbgStepStruct> { DbgStepDeque(const std::allocator<DbgStepStruct> &alloc = std::allocator<DbgStepStruct>()); static DbgStepDeque Steps; }; DbgStepDeque DbgStepDeque::Steps;	// 0xBE5990 (guard 0xBE59C0 bit 1; notes)  // NAME 3 agree qwen+sonnet [Steps, DbgStepDeque, alloc]: Begin_Step pushes, End_Step pops / the wrapper
 static bool Timing = true;					// 0xB761D8  // NAME 3 agree qwen+sonnet: End_Step prints the milliseconds
 static int Step_Depth;					// 0xBE59C4, cleared by Unknown_509E70	// NAME 3 agree qwen+sonnet; was Unknown_BE59C4
 
-static void Unknown_509C10(DebugType type, const char *message)	// NAME 1 [Unknown_509C10]: WWDebug's message handler
+void Unknown_509C10(DebugType type, const char *message)	// NAME 1 [Unknown_509C10, type, message]: WWDebug's message handler
 {
 	Unknown_509C40(type, message);
 }
@@ -171,6 +171,8 @@ void Debug_End_Step(const char *buf)
 		Unknown_Debug_Printf("%s [done %s]", buf, step.Name);
 	}
 }
+
+DbgStepDeque::DbgStepDeque(const std::allocator<DbgStepStruct> &alloc) : std::deque<DbgStepStruct>(alloc) {}  // NAME 2 builder [DbgStepDeque, alloc]: out-of-line ctor
 
 /*
 ** Notes (D25: the client's assert lines 36, 40/43/46, 128, 142 and 162 hold through the layout above).

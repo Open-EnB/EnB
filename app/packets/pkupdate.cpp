@@ -10,7 +10,7 @@ const float FLAG_EPSILON = 0.000001f;	// 0xB0C0AC: the flags' threshold for angl
 ConstantPositionalUpdatePacketClass::ConstantPositionalUpdatePacketClass(int priority, int game_id, const Vector3 &pos, const Quaternion &orient) :
 	GameID(game_id), Position(pos), Orientation(orient), Priority(priority)
 {
-	Channel = Unknown_14(GameID, -1);
+	Channel = Get_Object_Channel(GameID, -1);
 }
 
 ConstantPositionalUpdatePacketClass::ConstantPositionalUpdatePacketClass(PacketClass *raw)
@@ -80,7 +80,7 @@ SimplePositionalUpdatePacketClass::SimplePositionalUpdatePacketClass(int priorit
 	G_ASSERT(pos.Is_Valid());
 	G_ASSERT(orient.Is_Valid());
 	G_ASSERT(vel.Is_Valid());
-	Channel = Unknown_14(GameID, -1);
+	Channel = Get_Object_Channel(GameID, -1);
 }
 
 SimplePositionalUpdatePacketClass::SimplePositionalUpdatePacketClass(PacketClass *raw)
@@ -185,7 +185,7 @@ AdvancedPositionalUpdatePacketClass::AdvancedPositionalUpdatePacketClass(int pri
 	G_ASSERT(WWMath::Is_Valid_Float(acceleration));
 	G_ASSERT(WWMath::Is_Valid_Float(current_speed));
 	G_ASSERT(WWMath::Is_Valid_Float(set_speed));
-	Channel = Unknown_14(GameID, -1);
+	Channel = Get_Object_Channel(GameID, -1);
 }
 
 AdvancedPositionalUpdatePacketClass::AdvancedPositionalUpdatePacketClass() :
@@ -509,7 +509,7 @@ ComponentPositionalUpdatePacketClass::ComponentPositionalUpdatePacketClass(int p
 	TractorID(tractor_id),
 	TractorEffectID(tractor_effect_id)
 {
-	Channel = Unknown_14(GameID, 4);
+	Channel = Get_Object_Channel(GameID, 4);
 }
 
 ComponentPositionalUpdatePacketClass::ComponentPositionalUpdatePacketClass(PacketClass *raw) :
@@ -559,7 +559,7 @@ FormationPositionalUpdatePacketClass::FormationPositionalUpdatePacketClass(int g
 	LeaderID(leader_id),
 	Offset(offset)
 {
-	Channel = Unknown_14(GameID, -1);
+	Channel = Get_Object_Channel(GameID, -1);
 }
 
 FormationPositionalUpdatePacketClass::FormationPositionalUpdatePacketClass(PacketClass *raw) :

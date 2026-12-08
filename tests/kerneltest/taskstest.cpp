@@ -185,9 +185,9 @@ void ShipCustomizationDesc::Add_Pairs(KVEncoderClass *) {}
 void ShipCustomizationDesc::Set_Race(int) {}
 void ShipCustomizationDesc::Reset_Parts() {}
 void ShipCustomizationDesc::Set_Profession(int) {}
-bool LoginGalaxyClass::Write(LinearBuffer *) { return true; }
-bool LoginGalaxyClass::Read(LinearBuffer *) { return true; }
-int LoginGalaxyClass::Get_Encoded_Size() { return 0; }
+bool GalaxyInfoClass::Write(LinearBuffer *) { return true; }
+bool GalaxyInfoClass::Read(LinearBuffer *) { return true; }
+int GalaxyInfoClass::Get_Encoded_Size() { return 0; }
 CharacterTicketClass::~CharacterTicketClass() {}
 bool CharacterTicketClass::Write(LinearBuffer *) { return true; }
 bool CharacterTicketClass::Read(LinearBuffer *) { return true; }

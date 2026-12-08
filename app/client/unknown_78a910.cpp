@@ -80,7 +80,7 @@ static const char *Unknown_B9D55C[2] = { "AMDEFAULTSKEL", "AFDEFAULTSKEL" };	// 
 
 
 // 0x78A910
-StarbaseAvatarClass::StarbaseAvatarClass(int a, AvatarDescriptionClass *desc, EnvMapManagerClass *env_maps)
+StarbaseAvatarClass::StarbaseAvatarClass(int a, AvatarDescriptionClass *desc, EnvironmentMapManagerClass *env_maps)
 	: AvatarClass(desc, true, false, env_maps),
 	  Unknown384(a),
 	  Unknown3B8(false),
@@ -109,7 +109,7 @@ StarbaseAvatarClass::~StarbaseAvatarClass()
 // 0x78ACE0
 void StarbaseAvatarClass::Unknown_1C4()
 {
-	if (Unknown204) {
+	if (UpdateMode) {
 		if (Unknown384 == 3) {
 			Unknown_78B660();
 		}
@@ -166,7 +166,7 @@ void StarbaseAvatarClass::Reset_Idle_Timer()
 // 0x78B660
 void StarbaseAvatarClass::Unknown_78B660()
 {
-	if (Unknown220 && !Unknown3B8) {
+	if (IsIdle && !Unknown3B8) {
 		Unknown_78BEA0();
 		IdleTimer += (float)WW3D::Get_Frame_Time() * 0.001f;
 		if (IdleTimer > Unknown3D8) {
@@ -201,22 +201,22 @@ void StarbaseAvatarClass::Unknown_78B810()
 			int i;
 			if (index > Unknown3BC) {
 				for (i = Unknown3BC + 1; i <= index; i++) {
-					Unknown_788730(Unknown398[i], false);
+					Add_Walk_Goal(Unknown398[i], false);
 					if (i == index) {
-						Unknown_788730(Unknown3A8[i], false);
+						Add_Walk_Goal(Unknown3A8[i], false);
 					}
 				}
 			} else {
 				for (i = Unknown3BC - 1; i >= index; i--) {
-					Unknown_788730(Unknown398[i], false);
+					Add_Walk_Goal(Unknown398[i], false);
 					if (i == index) {
-						Unknown_788730(Unknown3A8[i], false);
+						Add_Walk_Goal(Unknown3A8[i], false);
 					}
 				}
 			}
 		} else {
-			Unknown_788730(Unknown398[index], true);
-			Unknown_788730(Unknown3A8[index], true);
+			Add_Walk_Goal(Unknown398[index], true);
+			Add_Walk_Goal(Unknown3A8[index], true);
 		}
 		Unknown3BC = index;
 	}
@@ -235,15 +235,15 @@ void StarbaseAvatarClass::Unknown_78BA20()
 			int i;
 			if (index > Unknown3BC) {
 				for (i = Unknown3BC + 1; i <= index; i++) {
-					Unknown_788730(Unknown3A8[i], false);
+					Add_Walk_Goal(Unknown3A8[i], false);
 				}
 			} else {
 				for (i = Unknown3BC - 1; i >= index; i--) {
-					Unknown_788730(Unknown3A8[i], false);
+					Add_Walk_Goal(Unknown3A8[i], false);
 				}
 			}
 		} else {
-			Unknown_788730(Unknown3A8[index], true);
+			Add_Walk_Goal(Unknown3A8[index], true);
 		}
 		Unknown3BC = index;
 	}
@@ -269,12 +269,12 @@ void StarbaseAvatarClass::Play_Idle_Animation()
 			}
 			if (HeadMorph && (Unknown0C0[0] || Unknown0C0[1])) {
 				HeadMorph->Release_Keys();
-				Unknown_782CA0();
-				Unknown_782FF0("");
-				Unknown_783470();
+				Set_Default_Face_Keys();
+				Set_Lip_Sync_Keys("");
+				Apply_Head_Morph_Anim();
 			}
-			Unknown208 = 1;
-			Unknown220 = false;
+			AnimState = 1;
+			IsIdle = false;
 			return;
 		}
 	}

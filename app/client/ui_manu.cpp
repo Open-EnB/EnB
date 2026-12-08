@@ -446,15 +446,15 @@ void ManufacturingInterface::Activate()
 	}
 }
 
-// (the player id through client.h's Get_Unknown1138(), the accessor 0x74EDB0 reads; BD3, was an inline helper of this file)
+// (the player id through client.h's Get_Player_ID(), the accessor 0x74EDB0 reads; BD3, was an inline helper of this file)
 void ManufacturingInterface::Deactivate()
 {
 	State = UI_CLOSED;
 	StarbaseView->Unknown_69DC60();
 	Unknown0BAE = false;
 	SpaceClientClass *sclient = Client->As_Space_Client();
-	((ClientClass *)Client)->Send_Packet(&ManufactureActionPacketClass(sclient->Get_Unknown1138(), 0));
-	((ClientClass *)Client)->Send_Packet(&ManufactureItemCatagoryPacketClass(sclient->Get_Unknown1138(), 0));
+	((ClientClass *)Client)->Send_Packet(&ManufactureActionPacketClass(sclient->Get_Player_ID(), 0));
+	((ClientClass *)Client)->Send_Packet(&ManufactureItemCatagoryPacketClass(sclient->Get_Player_ID(), 0));
 	Unknown0B4->Deactivate();
 	ResultStrip->Deactivate();
 	OverStrip->Deactivate();

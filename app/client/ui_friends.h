@@ -21,7 +21,7 @@ class FriendsInfoClass  // NAME 5: thunk order A, binary.md 5.11
 {
 public:
 	FriendsInfoClass(std::string name, std::string location);	// 0x58F0F0 (0x5908B0)  // NAME 1 [name, location]: the members they set
-	~FriendsInfoClass() {}						// 0x590780 (inline, called out of line from the deleting destructor 0x590C40)
+	~FriendsInfoClass();						// 0x590780 (out-of-line between Clear_Players and Unknown_590810)  // NAME 2 builder [~FriendsInfoClass]: dtor order
 
 	std::string Name;									// +0x00 (the rows' 'name%02d_TSI28A' styles)  // NAME 2: its style's
 	std::string Location;								// +0x10 ('offline' when not on; 'LOCATION%02d_TSI28A'; the assert's 'location_list_size')  // NAME 3 agree qwen+sonnet: its style's

@@ -328,5 +328,6 @@ ostream &operator << (ostream &os, __int64 value)
 **   schedule as an argument. VC6 then loads the five working words before initializing the round counter and cursor,
 **   and adds the schedule word last, as the client does.
 ** - The code just before (0x8B44C0-0x8B4560: app\shared\unknown_8b4560.cpp's _atoi64 / _i64toa wrappers
-**   and 64-bit byte swaps) is likely the same object: 0x8B4F10 calls 0x8B44E0.
+**   and 64-bit byte swaps) is another object: 0x8B4F10 calls 0x8B44E0 out of line, and VC6 inlines it when both
+**   are in one file (measured: 0x8B4F10 lost).
 */

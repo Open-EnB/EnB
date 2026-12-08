@@ -188,7 +188,7 @@ public:
 	bool Destroy_Connection(ConnectionClass *connection);			// 0x822A00: removes, disconnects and deletes it  // NAME 2: what it does
 	bool Destroy_All();											// 0x822AD0 (inlined in the destructor)  // NAME 2: what it does
 	bool Remove_Dead_Connections(std::list<ConnectionClass *> *removed);		// 0x822B50: deletes the dead connections (not flagged +0x05)	// NAME 5 thunk probable; was Remove_Dead
-	bool Is_Managed(ConnectionClass *connection);					// 0x822C80  // NAME 2: what it does
+	bool Is_Managed(ConnectionClass *connection);					// 0x822C80  // NAME 2 [connection 2]: what it does
 	bool Add_Connection(ConnectionClass *connection);				// 0x822CC0: wraps it (peek, and logging or statistics)  // NAME 3 agree qwen+sonnet: what it does
 
 	std::vector<ConnectionEntryClass> Connections;	// +0x04  // NAME 3 agree qwen+sonnet: what it holds

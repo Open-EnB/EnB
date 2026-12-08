@@ -1,0 +1,70 @@
+HYPOTHESIS = "0x447B30 under /YX + workflow.md line 856 (member-by-member vs struct copy re-keys Length2 sums)"
+FILE = 'app/shared/unknown_445740.cpp'
+SYMBOL = ''
+ADDRESS = 0x447B30
+
+OLD = """Vector3 SteeringClass::Arrive(const SteeringVehicleStruct &vehicle, const Vector3 &target, PxWrapper *proxim, float distance)
+{
+\tVector3 result = Arrive(vehicle, target, distance);\t// NAME 2 builder: what it holds
+\treturn result;
+}"""
+
+def body(b):
+    return [(OLD, """Vector3 SteeringClass::Arrive(const SteeringVehicleStruct &vehicle, const Vector3 &target, PxWrapper *proxim, float distance)
+{
+""" + b + """}""")]
+
+HEAD_MEM = """\tVector3 offset;
+\toffset.X = target.X - vehicle.Position.X;
+\toffset.Y = target.Y - vehicle.Position.Y;
+\toffset.Z = target.Z - vehicle.Position.Z;
+\tdistance = offset.Length() - distance;
+\tif (distance < 0.0f) {
+\t\tdistance = 0.0f;
+\t}
+\tfloat speed = (distance / SlowDist) * MaxSpeed;
+\tif (speed >= MaxSpeed) {
+\t\tspeed = MaxSpeed;
+\t}
+"""
+
+HEAD_SET = """\tVector3 offset;
+\toffset.Set(target.X - vehicle.Position.X, target.Y - vehicle.Position.Y, target.Z - vehicle.Position.Z);
+\tdistance = offset.Length() - distance;
+\tif (distance < 0.0f) {
+\t\tdistance = 0.0f;
+\t}
+\tfloat speed = (distance / SlowDist) * MaxSpeed;
+\tif (speed >= MaxSpeed) {
+\t\tspeed = MaxSpeed;
+\t}
+"""
+
+FORMS = {
+    'mem_init': body(HEAD_MEM + """\tVector3 result = offset * (speed / distance) - vehicle.Velocity;
+\treturn result;
+"""),
+    'mem_assign': body(HEAD_MEM + """\tVector3 result;
+\tresult = offset * (speed / distance) - vehicle.Velocity;
+\treturn result;
+"""),
+    'mem_scaled_init': body(HEAD_MEM + """\tVector3 scaled = offset * (speed / distance);
+\tVector3 result = scaled - vehicle.Velocity;
+\treturn result;
+"""),
+    'mem_scaled_mem': body(HEAD_MEM + """\tfloat k = speed / distance;
+\tVector3 scaled;
+\tscaled.X = offset.X * k;
+\tscaled.Y = offset.Y * k;
+\tscaled.Z = offset.Z * k;
+\tVector3 result = scaled - vehicle.Velocity;
+\treturn result;
+"""),
+    'set_init': body(HEAD_SET + """\tVector3 result = offset * (speed / distance) - vehicle.Velocity;
+\treturn result;
+"""),
+    'init_zero_assign': body("""\tVector3 result(0.0f, 0.0f, 0.0f);
+\tresult = Arrive(vehicle, target, distance);
+\treturn result;
+"""),
+}

@@ -38,7 +38,7 @@
 #include "unknown_7cef30.h"
 inline SubsBundleStruct::~SubsBundleStruct() {}	// visible here (one line: the asserts' __LINE__): ~RegistrationUnknown568Struct 0x449CC0 inlines it and its unwind calls the COMDAT 0x60A3E0
 // What the text gadgets get by field (their dynamic initializers open the object, 0x5EED20-0x5EF0A0), and the characters they also allow (client .data 0xB85ECC)
-
+#include "tasks\settings_store.h"
 
 
 
@@ -660,13 +660,13 @@ void RegistrationInterface::Unknown_5F2280()
 			gadget->Dirty = true;
 		}
 	}
-	if (UnknownBC->Get_Unknown198()->Is_Unknown220() && Flags.UnknownC6) {
+	if (UnknownBC->Get_Unknown198()->Is_Idle() && Flags.UnknownC6) {
 		Flags.UnknownC6 = false;
 		Flags.UnknownC5 = false;
 		Enable_Buttons(true);
 		Unknown_5F2A80(true, NULL);
 	}
-	if (Flags.UnknownCA && UnknownBC->Get_Unknown198()->Unknown_7863E0()) {
+	if (Flags.UnknownCA && UnknownBC->Get_Unknown198()->Is_Avatar_Hidden()) {
 		Flags.UnknownCA = false;
 		if (Flags.UnknownC7) {
 			Flags.UnknownC7 = false;
@@ -1289,14 +1289,14 @@ void RegistrationInterface::Unknown_5F3770(int state)
 	if (state == 0x15 || state == 0x16) Unknown_5F8DB0(false); else Unknown_5F8DB0(true);
 	Unknown_Debug_Printf("meshname: %s   fontini: %s \n", RegistrationPages[state].Name, RegistrationPages[state].Ini);
 	UnknownD4 = state;
-	UnknownBC->Get_Unknown198()->Unknown_784E00();
+	UnknownBC->Get_Unknown198()->Stop_Tutorial();
 	switch (UnknownD4) {
 		case 0:
 			Unknown_5F2B20(1,"RADIO_YES",0,0,1,0); Unknown_5F2B20(2,"RADIO_NO",0,0,1,0);
 			Unknown_5F2B20(5,"RADIO_FORGOT",0,0,1,0); Unknown_5F3250(Unknown268);
 			Unknown_5F2B20(0x2d,"LEFT_BUTTON","LEFT_BUTTON_RG_A1",0,0,0); Unknown_5F2B20(6,"RIGHT_BUTTON","RIGHT_BUTTON_RG_A1",0,0,0);
 			if (!TutorialManagerClass::Get_Instance()->Is_Completed("REG1")) {
-				UnknownBC->Get_Unknown198()->Unknown_784C90("REG1", false); TutorialManagerClass::Get_Instance()->Set_Completed("REG1");
+				UnknownBC->Get_Unknown198()->Start_Tutorial("REG1", false); TutorialManagerClass::Get_Instance()->Set_Completed("REG1");
 			}
 			break;
 		case 6:
@@ -1323,7 +1323,7 @@ void RegistrationInterface::Unknown_5F3770(int state)
 			Unknown_5F2B20(0x2d,"LEFT_BUTTON","LEFT_BUTTON_RG_A2",0,0,0); Unknown_5F2B20(6,"RIGHT_BUTTON","RIGHT_BUTTON_RG_A2",0,0,0);
 			Unknown_5F2B20(7,"MIDDLE_BUTTON","MIDDLE_BUTTON_RG_A2",0,0,0);
 			if (!TutorialManagerClass::Get_Instance()->Is_Completed("REG2")) {
-				UnknownBC->Get_Unknown198()->Unknown_784C90("REG2", false); TutorialManagerClass::Get_Instance()->Set_Completed("REG2");
+				UnknownBC->Get_Unknown198()->Start_Tutorial("REG2", false); TutorialManagerClass::Get_Instance()->Set_Completed("REG2");
 			}
 			if (Unknown1D8.empty()) {
 				Unknown_5F8CD0(10, true);
@@ -1334,7 +1334,7 @@ void RegistrationInterface::Unknown_5F3770(int state)
 			Unknown_5F2D30(0xc,"Entry_Retype","Entry_Retype_RG_A5",0x10,Unknown1F8.c_str(),10,1, Unknown_BE5DC4,0); Unknown_5F2B20(0x2d,"LEFT_BUTTON","LEFT_BUTTON_RG_A5",0,0,0);
 			Unknown_5F2B20(6,"RIGHT_BUTTON","RIGHT_BUTTON_RG_A5",0,0,0); Unknown_5F2B20(7,"MIDDLE_BUTTON","MIDDLE_BUTTON_RG_A5",0,0,0);
 			if (!TutorialManagerClass::Get_Instance()->Is_Completed("REG3")) {
-				UnknownBC->Get_Unknown198()->Unknown_784C90("REG3", false); TutorialManagerClass::Get_Instance()->Set_Completed("REG3");
+				UnknownBC->Get_Unknown198()->Start_Tutorial("REG3", false); TutorialManagerClass::Get_Instance()->Set_Completed("REG3");
 			}
 			if (Unknown1D8.empty()) {
 				Unknown_5F8CD0(10, true);
@@ -1345,7 +1345,7 @@ void RegistrationInterface::Unknown_5F3770(int state)
 			Unknown_5F3250(Unknown1C9 ? 1 : 2); Unknown_5F2B20(0x2d,"LEFT_BUTTON","LEFT_BUTTON_RG_A3",0,0,0);
 			Unknown_5F2B20(6,"RIGHT_BUTTON","RIGHT_BUTTON_RG_A3",0,0,0); Unknown_5F2B20(7,"MIDDLE_BUTTON","MIDDLE_BUTTON_RG_A3",0,0,0);
 			if (!TutorialManagerClass::Get_Instance()->Is_Completed("REG4")) {
-				UnknownBC->Get_Unknown198()->Unknown_784C90("REG4", false); TutorialManagerClass::Get_Instance()->Set_Completed("REG4");
+				UnknownBC->Get_Unknown198()->Start_Tutorial("REG4", false); TutorialManagerClass::Get_Instance()->Set_Completed("REG4");
 			}
 			break;
 		case 4:
@@ -1353,7 +1353,7 @@ void RegistrationInterface::Unknown_5F3770(int state)
 			Unknown_5F2B20(0x2d,"LEFT_BUTTON","LEFT_BUTTON_RG_A6",0,0,0); Unknown_5F2B20(6,"RIGHT_BUTTON","RIGHT_BUTTON_RG_A6",0,0,0);
 			Unknown_5F2B20(7,"MIDDLE_BUTTON","MIDDLE_BUTTON_RG_A6",0,0,0);
 			if (!TutorialManagerClass::Get_Instance()->Is_Completed("REG5")) {
-				UnknownBC->Get_Unknown198()->Unknown_784C90("REG5", false); TutorialManagerClass::Get_Instance()->Set_Completed("REG5");
+				UnknownBC->Get_Unknown198()->Start_Tutorial("REG5", false); TutorialManagerClass::Get_Instance()->Set_Completed("REG5");
 			}
 			if (Unknown1D8.empty()) {
 				Unknown_5F8CD0(10, true);
@@ -1364,7 +1364,7 @@ void RegistrationInterface::Unknown_5F3770(int state)
 			Unknown_5F2B20(0x2d,"LEFT_BUTTON","LEFT_BUTTON_RG_A7",0,0,0); Unknown_5F2B20(6,"RIGHT_BUTTON","RIGHT_BUTTON_RG_A7",0,0,0);
 			Unknown_5F2B20(7,"MIDDLE_BUTTON","MIDDLE_BUTTON_RG_A7",0,0,0);
 			if (!TutorialManagerClass::Get_Instance()->Is_Completed("REG6")) {
-				UnknownBC->Get_Unknown198()->Unknown_784C90("REG6", false); TutorialManagerClass::Get_Instance()->Set_Completed("REG6");
+				UnknownBC->Get_Unknown198()->Start_Tutorial("REG6", false); TutorialManagerClass::Get_Instance()->Set_Completed("REG6");
 			}
 			if (Unknown1E8.empty()) {
 				Unknown_5F8CD0(0xb, true);
@@ -1379,7 +1379,7 @@ void RegistrationInterface::Unknown_5F3770(int state)
 			Unknown_5F8520("LABEL_SUGGEST02_RG_B1", Unknown3C4.Unknown00[1].c_str()); Unknown_5F8520("LABEL_SUGGEST03_RG_B1", Unknown3C4.Unknown00[2].c_str());
 			Unknown_5F8520("LABEL_SUGGEST04_RG_B1", Unknown3C4.Unknown00[3].c_str()); Unknown_5F8520("LABEL_SUGGEST05_RG_B1", Unknown3C4.Unknown00[4].c_str());
 			if (!TutorialManagerClass::Get_Instance()->Is_Completed("REG7")) {
-				UnknownBC->Get_Unknown198()->Unknown_784C90("REG7", false); TutorialManagerClass::Get_Instance()->Set_Completed("REG7");
+				UnknownBC->Get_Unknown198()->Start_Tutorial("REG7", false); TutorialManagerClass::Get_Instance()->Set_Completed("REG7");
 			}
 			break;
 		case 10:
@@ -1409,7 +1409,7 @@ void RegistrationInterface::Unknown_5F3770(int state)
 				Unknown_5F2B20(6,"RIGHT_BUTTON","RIGHT_BUTTON_RG_C1",0,0,0);
 				Unknown_5F2B20(7,"MIDDLE_BUTTON","MIDDLE_BUTTON_RG_C1",0,0,0);
 				if (!TutorialManagerClass::Get_Instance()->Is_Completed("REG8")) {
-					UnknownBC->Get_Unknown198()->Unknown_784C90("REG8", false);
+					UnknownBC->Get_Unknown198()->Start_Tutorial("REG8", false);
 					TutorialManagerClass::Get_Instance()->Set_Completed("REG8");
 				}
 				if (Unknown3C4.Email.empty()) {
@@ -1428,7 +1428,7 @@ void RegistrationInterface::Unknown_5F3770(int state)
 			Unknown_5F2B20(6,"RIGHT_BUTTON","RIGHT_BUTTON_RG_C2",0,0,0);
 			Unknown_5F2B20(7,"MIDDLE_BUTTON","MIDDLE_BUTTON_RG_C2",0,0,0);
 			if (!TutorialManagerClass::Get_Instance()->Is_Completed("REG9")) {
-				UnknownBC->Get_Unknown198()->Unknown_784C90("REG9", false);
+				UnknownBC->Get_Unknown198()->Start_Tutorial("REG9", false);
 				TutorialManagerClass::Get_Instance()->Set_Completed("REG9");
 			}
 			break;
@@ -1438,7 +1438,7 @@ void RegistrationInterface::Unknown_5F3770(int state)
 			Unknown_5F2B20(6,"RIGHT_BUTTON","RIGHT_BUTTON_RG_C3",0,0,0);
 			Unknown_5F2B20(7,"MIDDLE_BUTTON","MIDDLE_BUTTON_RG_C3",0,0,0);
 			if (!TutorialManagerClass::Get_Instance()->Is_Completed("REG10")) {
-				UnknownBC->Get_Unknown198()->Unknown_784C90("REG10", false);
+				UnknownBC->Get_Unknown198()->Start_Tutorial("REG10", false);
 				TutorialManagerClass::Get_Instance()->Set_Completed("REG10");
 			}
 			if (Unknown3C4.ParentalEmail.empty()) {
@@ -1455,7 +1455,7 @@ void RegistrationInterface::Unknown_5F3770(int state)
 				Unknown_5F8CD0(0x2B, true);
 			}
 			if (!TutorialManagerClass::Get_Instance()->Is_Completed("REG11")) {
-				UnknownBC->Get_Unknown198()->Unknown_784C90("REG11", false);
+				UnknownBC->Get_Unknown198()->Start_Tutorial("REG11", false);
 				TutorialManagerClass::Get_Instance()->Set_Completed("REG11");
 			}
 			break;
@@ -1468,7 +1468,7 @@ void RegistrationInterface::Unknown_5F3770(int state)
 				Unknown_5F8CD0(0x2B, true);
 			}
 			if (!TutorialManagerClass::Get_Instance()->Is_Completed("REG12")) {
-				UnknownBC->Get_Unknown198()->Unknown_784C90("REG12", false);
+				UnknownBC->Get_Unknown198()->Start_Tutorial("REG12", false);
 				TutorialManagerClass::Get_Instance()->Set_Completed("REG12");
 			}
 			break;
@@ -1530,7 +1530,7 @@ void RegistrationInterface::Unknown_5F3770(int state)
 				Unknown_5F3510(7, Unknown1D0);
 				if (!Unknown1CD) {
 					if (!TutorialManagerClass::Get_Instance()->Is_Completed("REG13")) {
-						UnknownBC->Get_Unknown198()->Unknown_784C90("REG13", false);
+						UnknownBC->Get_Unknown198()->Start_Tutorial("REG13", false);
 						TutorialManagerClass::Get_Instance()->Set_Completed("REG13");
 					}
 				}
@@ -1733,7 +1733,7 @@ void RegistrationInterface::Unknown_5F3770(int state)
 				Unknown_5F3510(7, Unknown1D0); UnknownD8.begin(); UnknownD8.begin(); UnknownD8.begin(); UnknownD8.begin();  // device (D302): dead-read x4, holds 0x5F3770 0x604E70 0x604F50 with line 1815 (N36 2026-12-06: measured "free" at trybatch's keys, where 0x5F3770 is not exact, but its residue 14 -> 526 without them) (D272: exact 0x6092D0 cuts and 0x5F6D01..0x5F6D41 out of line)
 				if (!Unknown1CD) {
 					if (!TutorialManagerClass::Get_Instance()->Is_Completed("REG13")) {
-						UnknownBC->Get_Unknown198()->Unknown_784C90("REG13", false);
+						UnknownBC->Get_Unknown198()->Start_Tutorial("REG13", false);
 						TutorialManagerClass::Get_Instance()->Set_Completed("REG13");
 					}
 				}
@@ -1752,7 +1752,7 @@ void RegistrationInterface::Unknown_5F3770(int state)
 			Unknown_5F2B20(7,"MIDDLE_BUTTON","MIDDLE_BUTTON_RG_D1",0,0,0);
 			Unknown_5F84E0("WRAP_EXPLAIN_TEXT_RG_D1", PaymentTypeTexts[Unknown38C]);
 			if (!TutorialManagerClass::Get_Instance()->Is_Completed("REG14")) {
-				UnknownBC->Get_Unknown198()->Unknown_784C90("REG14", false);
+				UnknownBC->Get_Unknown198()->Start_Tutorial("REG14", false);
 				TutorialManagerClass::Get_Instance()->Set_Completed("REG14");
 			}
 			break;
@@ -1766,7 +1766,7 @@ void RegistrationInterface::Unknown_5F3770(int state)
 			Unknown_5F2B20(6,"RIGHT_BUTTON","RIGHT_BUTTON_RG_F1",0,0,0);
 			Unknown_5F2B20(7,"MIDDLE_BUTTON","MIDDLE_BUTTON_RG_F1",0,0,0);
 			if (!TutorialManagerClass::Get_Instance()->Is_Completed("REG15")) {
-				UnknownBC->Get_Unknown198()->Unknown_784C90("REG15", false);
+				UnknownBC->Get_Unknown198()->Start_Tutorial("REG15", false);
 				TutorialManagerClass::Get_Instance()->Set_Completed("REG15");
 			}
 			break;
@@ -1776,7 +1776,7 @@ void RegistrationInterface::Unknown_5F3770(int state)
 			Unknown_5F2B20(7,"MIDDLE_BUTTON","MIDDLE_BUTTON_RG_G1",0,0,0);
 			if (!Unknown1CD) {
 				if (!TutorialManagerClass::Get_Instance()->Is_Completed("REG16")) {
-					UnknownBC->Get_Unknown198()->Unknown_784C90("REG16", false);
+					UnknownBC->Get_Unknown198()->Start_Tutorial("REG16", false);
 					TutorialManagerClass::Get_Instance()->Set_Completed("REG16");
 				}
 			} else {
@@ -1790,7 +1790,7 @@ void RegistrationInterface::Unknown_5F3770(int state)
 			}
 			Unknown_5F2B20(6, "MIDDLE_BUTTON", "MIDDLE_BUTTON_RG_I1", 0, 0, false);
 			if (!TutorialManagerClass::Get_Instance()->Is_Completed("REG17")) {
-				UnknownBC->Get_Unknown198()->Unknown_784C90("REG17", false);
+				UnknownBC->Get_Unknown198()->Start_Tutorial("REG17", false);
 				TutorialManagerClass::Get_Instance()->Set_Completed("REG17");
 			}
 			break;
@@ -1908,7 +1908,7 @@ void RegistrationInterface::Unknown_5F86F0()
 	Unknown_5F2A80(false, NULL);
 	Flags.UnknownCA = true;
 	Flags.UnknownC7 = true;
-	UnknownBC->Get_Unknown198()->Unknown_784E00();
+	UnknownBC->Get_Unknown198()->Stop_Tutorial();
 	UnknownBC->Unknown_67A8D0(true);
 	UnknownC0->Go_Next_Step();
 }
@@ -2405,7 +2405,7 @@ bool RegistrationInterface::Unknown_5FA900()
 			Unknown_5FAFF0("Registering GameTime...");
 
 
-			UnknownBC->Get_Unknown198()->Unknown_784E00();
+			UnknownBC->Get_Unknown198()->Stop_Tutorial();
 			return true;
 		}
 	} else {
@@ -2416,7 +2416,7 @@ bool RegistrationInterface::Unknown_5FA900()
 				Unknown_5FAFF0("Creating EA Account...");
 
 
-				UnknownBC->Get_Unknown198()->Unknown_784C90("REG21", false);
+				UnknownBC->Get_Unknown198()->Start_Tutorial("REG21", false);
 				return true;
 			}
 		} else {
@@ -2427,7 +2427,7 @@ bool RegistrationInterface::Unknown_5FA900()
 				Unknown_5FAFF0("Updating EA Account...");
 
 
-				UnknownBC->Get_Unknown198()->Unknown_784C90("REG21", false);
+				UnknownBC->Get_Unknown198()->Start_Tutorial("REG21", false);
 				return true;
 			}
 		}
@@ -3336,9 +3336,9 @@ bad_login:
 						Unknown_5F3770(0x10);
 					} else {
 						Unknown119 = true;
-						UnknownBC->Get_Unknown198()->Unknown_784E00();
+						UnknownBC->Get_Unknown198()->Stop_Tutorial();
 						if (!TutorialManagerClass::Get_Instance()->Is_Completed("REG18")) {
-							UnknownBC->Get_Unknown198()->Unknown_784C90("REG18", false);
+							UnknownBC->Get_Unknown198()->Start_Tutorial("REG18", false);
 							TutorialManagerClass::Get_Instance()->Set_Completed("REG18");
 						}
 						UnknownBC->Get_Unknown34()->Unknown_588A70("OK", 0, "This registration is not intended for your age group.", 0x140, 0, 0);
@@ -3625,9 +3625,9 @@ bad_login:
 					Unknown_5F3770(0x14);
 					break;
 				case 5:
-					UnknownBC->Get_Unknown198()->Unknown_784E00();
+					UnknownBC->Get_Unknown198()->Stop_Tutorial();
 					if (!TutorialManagerClass::Get_Instance()->Is_Completed("REG19")) {
-						UnknownBC->Get_Unknown198()->Unknown_784C90("REG19", false);
+						UnknownBC->Get_Unknown198()->Start_Tutorial("REG19", false);
 						TutorialManagerClass::Get_Instance()->Set_Completed("REG19");
 					}
 					char message[1024]; _snprintf(message, 1024, "To use your checking account for\npayment please call %s\nand speak to a Customer Service Representative.", UnknownA8);
@@ -3669,7 +3669,7 @@ bad_login:
 			Unknown_5F2A80(false, NULL);
 			Flags.UnknownCA = true;
 			Flags.UnknownC7 = true;
-			UnknownBC->Get_Unknown198()->Unknown_784E00();
+			UnknownBC->Get_Unknown198()->Stop_Tutorial();
 			UnknownBC->Unknown_67A8D0(true);
 			break;
 	}
@@ -3753,7 +3753,7 @@ void RegistrationInterface::On_Complete()
 				return;
 			}
 			Unknown1D1 = false;
-			UnknownBC->Get_Unknown198()->Unknown_784C90("REG20", false);
+			UnknownBC->Get_Unknown198()->Start_Tutorial("REG20", false);
 			UnknownBC->Get_Unknown34()->Unknown_588A70("OK", 0, "Sorry, that Username/Password\ncombination is not valid.", 0x140, 0, 0);
 			Unknown_5F8560();
 			return;
@@ -3934,8 +3934,8 @@ request_7D8D60:
 				Unknown_5F3770(5);
 				return;
 			}
-			UnknownBC->Get_Unknown198()->Unknown_784E00();
-			UnknownBC->Get_Unknown198()->Unknown_784C90("REG20", false);
+			UnknownBC->Get_Unknown198()->Stop_Tutorial();
+			UnknownBC->Get_Unknown198()->Start_Tutorial("REG20", false);
 			UnknownBC->Get_Unknown34()->Unknown_588A70("OK", 0, "Sorry, that username/password combination is incorrect.\nPlease try again.", 0x140, 0, 0);
 			Unknown_5F8560();
 			return;

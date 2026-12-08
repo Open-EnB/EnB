@@ -101,15 +101,7 @@ public:
 	typedef std::hash_map<RenderObjClass *, RefCountPtr<InterfaceRenderClass> > RenderObjMapType;	// NAME 3 agree qwen+sonnet: neutral
 	typedef std::hash_map<SimpleSceneClass *, PIPSceneStruct *> PIPSceneMapType;					// NAME 3 agree qwen+sonnet: neutral
 
-	InterfaceStaticSortListClass() :						// 0x6DA930 (inline: interface_scene.cpp's)
-		LastRenderObj(NULL),
-		PIPPolyBudget(0)
-	{
-		FrontInterface = Create_NEW(new InterfaceRenderClass(NULL, 0));
-		BackInterface = Create_NEW(new InterfaceRenderClass(NULL, 0));
-		InterfaceVector.push_back(BackInterface);
-		InterfaceVector.push_back(FrontInterface);
-	}
+	InterfaceStaticSortListClass();							// 0x6DA930  // NAME 5 thunk confirmed
 	virtual ~InterfaceStaticSortListClass();				// 0x6DB010 (scalar deleting 0x6DADB0)
 
 	virtual void Add_To_List(RenderObjClass *robj, unsigned int sort_level);	// 0x6DB2C0 (FAIL_IF '!LastInterface')

@@ -616,7 +616,7 @@ AmbientSoundManagerClass::RandomSound3DStruct::~RandomSound3DStruct()
 /*
 Reconstruction notes:
 ambientsoundmanager.cpp holds AmbientSoundManagerClass, the base of the bridge's, a sector's and a starbase's ambient
-sounds (bridgesounds.cpp, sectorsound.cpp, starbasesound.cpp). The object is 0x433C80-0x436A00 (the music
+sounds (bridgesounds.cpp, sectorsound.cpp, starbasesound.cpp). The object runs from after 0x433CB0 to 0x436A00 (the music
 player's object ends before it; bridgesounds.cpp's 0x436A60 follows); its vectors' instances lie between its
 functions (0x433F90-0x4342B0: the channel arrays' vector deleting destructors and constructors) and after them
 (0x4362A0-0x436A00).

@@ -48,9 +48,9 @@ class Unknown86CRecordClass : public UnknownAF0DD0Class	// NAME 1: neutral (D10)
 public:
 	Unknown86CRecordClass(ClientClass *client, unsigned id);	// 0x7E81B0 (influence.cpp; inlined by its subclasses)  // NAME 1 [client, id]: what CREATE passes
 	virtual ~Unknown86CRecordClass();					// +0x00 0x7E8270 (ClientClass's destructor deletes through it)
-	virtual void Unknown_04(int arg);					// +0x04 0x7E8200 (empty: the watcher's notice)  // NAME 1 [arg]: eff_o.h's
+	virtual void Unknown_04(int arg) {}					// +0x04 0x7E8200 (empty: the watcher's notice)  // NAME 1 [Unknown_04, arg]: neutral
 	virtual bool Unknown_08(const Vector3 &position) = 0;	// +0x08 (SpaceClientClass::Process_AI passes the main view camera's position; false: the record goes)  // NAME 3 agree qwen+sonnet [position]: what it gets
-	virtual class UnknownObjectInfluenceClass *Unknown_0C();	// +0x0C 0x7E8220 (NULL; the object's influence returns itself)
+	virtual class UnknownObjectInfluenceClass *Unknown_0C() { return(NULL); }	// +0x0C 0x7E8220 (NULL; the object's influence returns itself)  // NAME 1 [Unknown_0C, return]: neutral
 
 	HashNodeClass<Unknown86CRecordClass *> Node;		// +0x04 the list's node  // NAME 2: what it is
 	ClientClass *Client;								// +0x20  // NAME 3 agree qwen+sonnet: what it holds
@@ -117,7 +117,7 @@ public:
 	virtual int Unknown_20() { return(0); }				// +0x20 0x726920
 	unsigned Get_Avatar_ID() { return(AvatarID); }	// (inlined: verbmanager.cpp 0x81F560 / 0x81F610 / 0x81F6A0's eax)  // NAME 3 agree qwen+sonnet: what it does
 	unsigned Get_Ship_ID() { return(ShipID); }	// (inline: client_item_property_option_auto_fire.cpp's packet reads the ship id through it)  // NAME 2 builder: what it returns, as Get_Avatar_ID
-	int Get_Unknown1138() { return(PlayerID); }		// (inlined: SpaceClientClass 0x74EDB0 loads it into eax after the name's c_str() in ecx)  // NAME 1: neutral (D10): the member it returns
+	int Get_Player_ID() { return(PlayerID); }		// (inlined: SpaceClientClass 0x74EDB0 loads it into eax after the name's c_str() in ecx)  // NAME 2 builder: the member it returns; was Get_Unknown1138
 	virtual unsigned Set_Avatar_ID(unsigned id);		// +0x24 0x728010: returns the previous id  // NAME 2: what it does (D131: sets AvatarID, D123; sends the DEBUG packet)
 	virtual ClientObjectClass *Get_Avatar() { return(Find_Object(AvatarID)); }	// +0x28 0x726940 (D123)  // NAME 2: what it does
 	virtual unsigned Set_Ship_ID(unsigned id) { unsigned old = ShipID; ShipID = id; return(old); }	// +0x2C 0x726A00  // NAME 3 agree qwen+sonnet: what it does (Get_Ship's id)

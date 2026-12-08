@@ -118,6 +118,17 @@ int CALLBACK Unknown_846B80(HWND hwnd, UINT uMsg, LPARAM lParam, LPARAM lpData)	
 	return 0;
 }
 
+BOOL CALLBACK Options_Dialog_Proc(HWND hDlg, UINT uMsg, WPARAM wParam, LPARAM lParam);  // NAME 2 builder [Options_Dialog_Proc, hDlg, uMsg, wParam, lParam]: forward decl
+// @0x846C90
+bool Unknown_846C90()	// NAME 1 [Unknown_846C90]: the -MENU dialog; false ends the program
+{
+	InitCommonControls();
+	if (DialogBoxParamA(ProgramInstance, MAKEINTRESOURCE(0x6A), NULL, Options_Dialog_Proc, 0) == 2) {
+		return(false);
+	}
+	return(true);
+}
+
 // @0x846CD0
 void Load_Page_Controls(OptionControlStruct *controls, HWND dialog)	// NAME 3 agree qwen+sonnet [controls 1 neutral, dialog 1 neutral]; was Unknown_846CD0: neutral (D10), a page's controls set (the page procedures inline it) / neutral
 {
@@ -177,7 +188,7 @@ static void Load_Control(OptionControlStruct *control, HWND dialog)
 // @0x846FC0
 // An index loop with a pointer to the entry: a pointer loop (control++) keeps case 2's Choices in edi, where the
 // client keeps the dialog, copies the name (lea edi, [esi]) and reloads Choices; the 260-byte buffers in its order
-static void Save_Page_Controls(OptionControlStruct *controls, FILE *file, HWND dialog)	// NAME 3 agree qwen+sonnet [controls 1 neutral, file 1 neutral, dialog 1 neutral]; was Unknown_846FC0: neutral (D10), a page's controls into the options and the file / neutral
+void Save_Page_Controls(OptionControlStruct *controls, FILE *file, HWND dialog)	// NAME 3 agree qwen+sonnet [controls 1 neutral, file 1 neutral, dialog 1 neutral]; was Unknown_846FC0: neutral (D10), a page's controls into the options and the file / neutral
 {
 	ArgvClass argv(false, true);
 	for (int index = 0; ; index++) { OptionControlStruct *control = &controls[index];	// NAME 1 [index, control]: neutral
@@ -325,17 +336,6 @@ static BOOL CALLBACK Account_Page_Proc(HWND hDlg, UINT uMsg, WPARAM wParam, LPAR
 	}
 	return FALSE;
 }
-
-
-
-
-
-
-
-
-
-
-
 
 
 
@@ -656,13 +656,3 @@ OptionControlStruct *Unknown_847CD0(int id, OptionControlStruct *controls)	// NA
 **	  or a condition in the loop head rotate it.
 **	* 0x7E8 is the private message that makes a page write its controls (0x8472E0's IDOK, lParam the open file).
 */
-
-// @0x846C90 (placed after the notes: the asserts above keep their lines)
-bool Unknown_846C90()	// NAME 1 [Unknown_846C90]: the -MENU dialog; false ends the program
-{
-	InitCommonControls();
-	if (DialogBoxParamA(ProgramInstance, MAKEINTRESOURCE(0x6A), NULL, Options_Dialog_Proc, 0) == 2) {
-		return(false);
-	}
-	return(true);
-}

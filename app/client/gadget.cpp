@@ -415,7 +415,7 @@ bool GadgetClass::Clicked_On(KernelEventClass *event, float x, float y, unsigned
 
 
 
-GadgetClass *GadgetClass::Unknown_65F5F0(GadgetListManagerClass *manager, bool a, bool b)
+GadgetClass *GadgetClass::Unknown_65F5F0(GadgetListManager *manager, bool a, bool b)
 {
 	FAIL_IF(!manager) return(NULL);
 	return(manager->Unknown_661AA0(a, b));
@@ -437,7 +437,7 @@ void GadgetClass::Enable(bool on)
 
 // 0x65F780 (the button bits as Westwood's GadgetClass::Input (C&C / Red Alert) sets its LEFTPRESS / RIGHTPRESS / LEFTRELEASE / RIGHTRELEASE flags, one if per bit testing the key and the release bit together: the client's repeated cmp ax,bp and the wheel test reached only for other keys; the input's next event to the
 // manager's gadgets: the held gadget first, then every gadget under the pointer)
-KernelEventClass GadgetClass::Process_Input(GadgetListManagerClass *manager)
+KernelEventClass GadgetClass::Process_Input(GadgetListManager *manager)
 {
 	KernelEventClass event;	// NAME 3 agree qwen+sonnet
 	LastEventGadget = NULL;
@@ -735,7 +735,7 @@ void GadgetClass::Set_Last_Sort_Group(bool on)
 	LastSortGroup = on;
 }
 
-void GadgetClass::Unknown_54(GadgetListManagerClass *manager, InterfaceMemberClass *iface)  // NAME 1 neutral [iface 2]
+void GadgetClass::Unknown_54(GadgetListManager *manager, InterfaceMemberClass *iface)  // NAME 1 neutral [iface 2]
 {
 	FAIL_IF(!manager) return;
 	Unknown08 = iface;
@@ -743,7 +743,7 @@ void GadgetClass::Unknown_54(GadgetListManagerClass *manager, InterfaceMemberCla
 	InList = true;
 }
 
-void GadgetClass::Unknown_58(GadgetListManagerClass *manager)
+void GadgetClass::Unknown_58(GadgetListManager *manager)
 {
 	FAIL_IF(!manager) return;
 	manager->Remove_Gadget(this);

@@ -18,13 +18,13 @@
 #include "..\shared\unknown_packetdata.h"
 
 // A galaxy of the login's list (vtable 0xAEFBD0, 0x60 bytes): written and read raw (no byte swap)
-class LoginGalaxyClass : public Unknown_PacketDataClass	// NAME 1: what it holds
+class GalaxyInfoClass : public Unknown_PacketDataClass	// NAME 5 thunk confirmed; was LoginGalaxyClass
 {
 public:
-	LoginGalaxyClass() : ID(0), Address(0), Unknown50(0), Unknown54(0), Unknown58(0), Unknown5C(1) { Name[0] = 0; }	// (inline: GlobalAvatarListPacketClass's raw constructor)
-	~LoginGalaxyClass() {}								// 0x76BBF0 (stores the vtable: explicit)
-	virtual bool Write(LinearBuffer *buffer);		// +0x00 0x83C730
-	virtual bool Read(LinearBuffer *buffer);		// +0x04 0x83C7C0
+	GalaxyInfoClass() : ID(0), Address(0), Unknown50(0), Unknown54(0), Unknown58(0), Unknown5C(1) { Name[0] = 0; }	// (inline: GlobalAvatarListPacketClass's raw constructor)  // NAME 1 neutral
+	~GalaxyInfoClass() {}								// 0x76BBF0 (stores the vtable: explicit)  // NAME 1 neutral
+	virtual bool Write(LinearBuffer *buffer);		// +0x00 0x83C730  // NAME 1 neutral [buffer 1]
+	virtual bool Read(LinearBuffer *buffer);		// +0x04 0x83C7C0  // NAME 1 neutral [buffer 1]
 	virtual int Get_Encoded_Size();								// +0x08 0x83C850	// NAME 5 thunk probable; was Get_Size: override of the slot the rows name (0x411CCA)
 
 	char Name[0x41];									// +0x04 NAME 1: 0x40 bytes on the wire

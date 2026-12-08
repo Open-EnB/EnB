@@ -44,7 +44,7 @@ public:
 
 	void Add(PxProcessNode *node);			// 0x455B70 (FAIL_IFs l.49 / 50: at the end)  // NAME 2: what it does
 	void Remove(PxProcessNode *node);		// 0x455BF0 (FAIL_IFs l.61 / 62)  // NAME 2: what it does
-	void Clear();						// 0x455C80 (no caller)  // NAME 3 agree qwen+sonnet; was Remove_All: what it does
+	void Remove_All();						// 0x455C80 (no caller)  // NAME 5 thunk confirmed; was Clear
 	void Process();							// 0x455CC0 (every node's Process; no caller)  // NAME 2: what it does
 
 	static PxProcessList *Get_Current();				// 0x455CF0 (the stack's top)  // NAME 2: what it returns

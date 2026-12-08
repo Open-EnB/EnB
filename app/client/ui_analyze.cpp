@@ -160,7 +160,7 @@ void UIAnalyzeClass::One_Time()
 	Initialize();
 }
 
-// (the player id through client.h's Get_Unknown1138(), the accessor 0x74EDB0 reads; BD3, was an inline helper of this file)
+// (the player id through client.h's Get_Player_ID(), the accessor 0x74EDB0 reads; BD3, was an inline helper of this file)
 
 // @0x544020
 void UIAnalyzeClass::Change_View(UIViewClass *view, bool arg)
@@ -182,7 +182,7 @@ void UIAnalyzeClass::Activate()
 {
 	InterfaceSortScopeClass scope(this);
 	SpaceClientClass *sclient = Client->As_Space_Client();
-	Client->Send_Packet(&ManufactureItemCatagoryPacketClass(sclient->Get_Unknown1138(), 2));
+	Client->Send_Packet(&ManufactureItemCatagoryPacketClass(sclient->Get_Player_ID(), 2));
 	if (State == UI_CLOSED) {
 		State = UI_OPEN;
 		Unknown118 = sclient->PDAWindow->Open_Window(false);
@@ -213,7 +213,7 @@ void UIAnalyzeClass::Deactivate()
 		Unknown_545D30();
 
 		SpaceClientClass *sclient = Client->As_Space_Client();
-		Client->Send_Packet(&ManufactureItemCatagoryPacketClass(sclient->Get_Unknown1138(), 0));
+		Client->Send_Packet(&ManufactureItemCatagoryPacketClass(sclient->Get_Player_ID(), 0));
 		Unknown0D0->Unknown_69DC60();
 		Unknown0D4->Deactivate();
 		ResultStrip->Deactivate();
@@ -311,7 +311,7 @@ void UIAnalyzeClass::Deactivate()
 
 
 
-// 0x5443F0: a named packet with its id read first (the client's lea [esp+S] argument; 0x545D30's local). The Unknown110 branch before the refresh and the cases 17..14 in the client's order (its blocks, its jump table); the three set finds through auxdata.h's Find_Valid (the names temporaries, the Casts 0x5468D0 / 0x546920 out of line), the values through Get_Value() and the packet's player id through ClientClass::Get_Unknown1138() (the client reads +0x1138 of Client itself, no As_Space_Client); the last find (Find and the open Is_Changed: the client inlines its Cast and calls the name's destructor, which the changed find inlines) in its own block; every pointer test written != NULL (the result block's 0x544C50 copies as the client's with no dead read: any one test back to the bare form loses 0x5443F0, D1) (0x5443F0)
+// 0x5443F0: a named packet with its id read first (the client's lea [esp+S] argument; 0x545D30's local). The Unknown110 branch before the refresh and the cases 17..14 in the client's order (its blocks, its jump table); the three set finds through auxdata.h's Find_Valid (the names temporaries, the Casts 0x5468D0 / 0x546920 out of line), the values through Get_Value() and the packet's player id through ClientClass::Get_Player_ID() (the client reads +0x1138 of Client itself, no As_Space_Client); the last find (Find and the open Is_Changed: the client inlines its Cast and calls the name's destructor, which the changed find inlines) in its own block; every pointer test written != NULL (the result block's 0x544C50 copies as the client's with no dead read: any one test back to the bare form loses 0x5443F0, D1) (0x5443F0)
 // @0x5443F0
 void UIAnalyzeClass::Update_Render()
 {
@@ -332,7 +332,7 @@ void UIAnalyzeClass::Update_Render()
 			}
 			const DeltaTemplate<UnknownB01394Enum> *validity = Find_Valid<DeltaTemplate<UnknownB01394Enum> >(TargetAuxData, "Validity");  // NAME 2 builder
 			if (validity != NULL && validity->Get_Value() == MANUFACTURING_VALIDITY_ATTEMPT_NEAR_SUCCESS) {
-				int player = Client->Get_Unknown1138(); ManufactureActionPacketClass packet(player, 1); Client->Send_Packet(&packet);	// NAME 2 builder [player, packet]: player holds ((SpaceClientClass *)Client)->PlayerID, packet built from (player, 1)
+				int player = Client->Get_Player_ID(); ManufactureActionPacketClass packet(player, 1); Client->Send_Packet(&packet);	// NAME 2 builder [player, packet]: player holds ((SpaceClientClass *)Client)->PlayerID, packet built from (player, 1)
 			}
 		}
 	} else if (IsAnalyzing) {
@@ -634,7 +634,7 @@ void UIAnalyzeClass::Start_Analysis()
 			Unknown_544C50(9, true, Unknown_B796A8[14]);
 		}
 	}
-	Client->Send_Packet(&ManufactureActionPacketClass(Client->As_Space_Client()->Get_Unknown1138(), 2));
+	Client->Send_Packet(&ManufactureActionPacketClass(Client->As_Space_Client()->Get_Player_ID(), 2));
 	Hide_Categories();
 	Disable_Go();
 
@@ -643,7 +643,7 @@ void UIAnalyzeClass::Start_Analysis()
 // @0x545D30
 void UIAnalyzeClass::Unknown_545D30()
 {
-	int player = Client->As_Space_Client()->Get_Unknown1138();	// NAME 2 builder: the player's id for the packet (through client.h's accessor, as the file's other packets; with the direct read Deactivate's inline copy of this function expands 0x546000 too, F4 p6)
+	int player = Client->As_Space_Client()->Get_Player_ID();	// NAME 2 builder: the player's id for the packet (through client.h's accessor, as the file's other packets; with the direct read Deactivate's inline copy of this function expands 0x546000 too, F4 p6)
 	Client->Send_Packet(&ManufactureActionPacketClass(player, 0));
 	Hide_Categories();
 

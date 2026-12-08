@@ -42,7 +42,7 @@ public:
 	int Set_Size(int size);								// 0x4AB3C0  // NAME 3 agree qwen+sonnet: describes what it does
 	int Get_Capacity() const;							// 0x4AB410  // NAME 3 agree qwen+sonnet: describes what it does
 	int Unknown_Set_Size(int size);					// 0x4AB430 (Capacity and Size; Pos below them)
-	int Reallocate(int capacity);					// 0x4AB460 (reallocates)  // NAME 3 agree qwen+sonnet; was Set_Capacity: describes what it does
+	int Set_Capacity(int capacity);					// 0x4AB460 (reallocates)  // NAME 5 thunk confirmed [capacity 1 neutral]; was Reallocate
 	int Get_Free() const;								// 0x4AB580 (Capacity - Size; no caller in the client)  // NAME 2 builder: what it returns
 
 	char *Get_Buffer() const { return(Buffer); }	// (inline at its readers: 0x78D8A0's budget shows the call)  // NAME 2 builder: what it returns

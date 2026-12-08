@@ -21,7 +21,7 @@ CordMgrTask *CordMgrTask::Task = 0;
 CordMgr *CordMgrTask::Mgr = 0;
 
 // 0x82C5E0
-static uint32 Channel_Hash(const UDPChannelKeyClass &key)
+uint32 Channel_Hash(const UDPChannelKeyClass &key)  // NAME 2 builder [Channel_Hash, key]: channel hash
 {
 	return(key.Channel + key.Reliable);
 }

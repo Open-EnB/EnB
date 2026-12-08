@@ -47,8 +47,7 @@
 #include "shader.h"
 #include "matrix3d.h"
 #include "land_lighting.h"
-
-class HeightMapClass;
+#include "heightfield.h"
 class TextureClass;
 class DX8VertexBufferClass;
 class IndexBufferClass;
@@ -144,16 +143,16 @@ public:
 	virtual ~LandClass(void);
 
 // NAME 2: Create, Load_Assets describe VIDTEST 0x4068F0 / 0x405750 and the client's 0x46A3A0 / 0x4691D0 ("LoadAssets" in symbols.json)
-	static LandClass *		Create_Land(const char *ini_name, bool flag);	// NAME 5 thunk probable; was Create
+	static LandClass *		Create_Land(const char *ini_name, bool flag);	// NAME 5 thunk probable [ini_name 2 builder, flag 2 builder]; was Create
 	bool							Load_Assets(const char *ini_name, bool flag);
 
 	// RenderObjClass
-	virtual RenderObjClass *	Clone(void) const;
-	virtual int						Class_ID(void) const;
+	virtual RenderObjClass *	Clone(void) const						{ return NULL; }	// NAME 2 builder
+	virtual int						Class_ID(void) const					{ return CLASSID_LAND; }	// NAME 2 builder
 	virtual void					Render(RenderInfoClass &rinfo);
-	virtual bool					Cast_Ray(RayCollisionTestClass &raytest);
-	virtual bool					Cast_AABox(AABoxCollisionTestClass &boxtest);
-	virtual bool					Cast_OBBox(OBBoxCollisionTestClass &boxtest);
+	virtual bool					Cast_Ray(RayCollisionTestClass &raytest)		{ return Field->Cast_Ray(raytest); }	// NAME 2 builder [raytest 2]
+	virtual bool					Cast_AABox(AABoxCollisionTestClass &boxtest)	{ return Field->Cast_AABox(boxtest); }	// NAME 2 builder [boxtest 2]
+	virtual bool					Cast_OBBox(OBBoxCollisionTestClass &boxtest)	{ return Field->Cast_OBBox(boxtest); }	// NAME 2 builder [boxtest 2]
 
 // NAME 2: Update_Lightmap_Full and Update_Lightmap_Threaded describe 0x46D900 / 0x46DDD0 (VIDTEST 0x40A9F0)
 	void							Update_Lightmap_Full(const LandLightingStruct &lighting);

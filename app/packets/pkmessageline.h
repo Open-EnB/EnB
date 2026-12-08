@@ -84,6 +84,7 @@ class ClearMessageLinePacketClass : public VirtualPacketClass  // NAME 5 thunk c
 public:
 	ClearMessageLinePacketClass();	// 0x89DBB0
 	ClearMessageLinePacketClass(PacketClass *raw);	// 0x89DC60
+	virtual ~ClearMessageLinePacketClass();	// NAME 5 thunk confirmed
 	virtual PacketClass *Encode();	// +0x04 0x89DCC0  // NAME 5: thunk order confirmed, binary.md 5.11
 	virtual bool Process_Packet(void *client);	// +0x08 0x736D00 (cpacket.cpp)
 	virtual int Get_Data_Size();	// +0x0C 0x89DD40

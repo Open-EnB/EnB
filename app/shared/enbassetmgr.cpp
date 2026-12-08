@@ -171,21 +171,52 @@ RenderObjClass *ENBAssetManager::Create_Render_Obj(const char *name, float Scale
 	return proto->Create();
 }
 
-// @0x48F2C0
-void ENBAssetManager::Release_Unused_Assets(void)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+// @0x48B7B0
+TextureClass *ENBAssetManager::Recolor_Texture(const char *name, const Vector3 &hsv_shift, MipCountType mip)	// the named texture with an HSV shift: the cached copy, else the plain texture (loaded and hashed when new) recoloured
 {
-	int count = Prototypes.Count();
-	while (count-- > 0) {
-		PrototypeClass *proto = Prototypes[count];
-		Prototypes.Delete(count);
-		if (proto != NULL) {
-			delete proto;
+	WWPROFILE("ENBAssetManager::Get_Texture with HSV shift");
+	if ((WWMath::Fabs(hsv_shift.X - ident_HSV.X) > 1.0f) ||
+	    (WWMath::Fabs(hsv_shift.Y - ident_HSV.Y) > 0.01f) ||
+	    (WWMath::Fabs(hsv_shift.Z - ident_HSV.Z) > 0.01f)) {
+		if ((name == NULL) || (strlen(name) == 0)) {
+			return(NULL);
 		}
+		TextureClass *newtex = Find_Texture(name, hsv_shift);	// NAME 2 builder: the recoloured texture (EA's local name in W3DAssetManager.cpp)
+		if (newtex == NULL) {
+			char lower_case_name[256];	// NAME 2 builder
+			strcpy(lower_case_name, name);
+			_strlwr(lower_case_name);
+			TextureClass *tex = TextureHash.Get(StringClass(lower_case_name));	// NAME 2 builder
+			if (!tex) {
+				tex = W3DNEW TextureClass(lower_case_name, NULL, mip);
+				TextureHash.Insert(tex->Get_Texture_Name(), tex);
+			}
+			newtex = Recolor_Texture_One_Time(tex, hsv_shift);
+			if (newtex == NULL) {
+				tex->Add_Ref();
+				newtex = tex;
+			}
+		}
+		return(newtex);
 	}
-	memset(PrototypeHashTable, 0, sizeof(PrototypeClass *) * PROTOTYPE_HASH_TABLE_SIZE);
-	HAnimManager.Free_All_Anims();
-	HTreeManager.Free_All_Trees();
-	WW3DAssetManager::Release_Unused_Assets();
+	return(Get_Texture(name, mip));
 }
 
 // @0x48BCF0
@@ -286,48 +317,13 @@ void ENBAssetManager::Recolor_Vertices(unsigned int *color, int count, const Vec
 	}
 }
 
-// @0x48B7B0
-TextureClass *ENBAssetManager::Recolor_Texture(const char *name, const Vector3 &hsv_shift, MipCountType mip)	// the named texture with an HSV shift: the cached copy, else the plain texture (loaded and hashed when new) recoloured
+// @0x48CAF0
+TextureClass *ENBAssetManager::Recolor_Texture(TextureClass *texture, const Vector3 &hsv_shift)	// the cached copy under the HSV name, else a new one (inlined into the Recolor_ helpers; the out-of-line copy is uncalled)
 {
-	WWPROFILE("ENBAssetManager::Get_Texture with HSV shift");
-	if ((WWMath::Fabs(hsv_shift.X - ident_HSV.X) > 1.0f) ||
-	    (WWMath::Fabs(hsv_shift.Y - ident_HSV.Y) > 0.01f) ||
-	    (WWMath::Fabs(hsv_shift.Z - ident_HSV.Z) > 0.01f)) {
-		if ((name == NULL) || (strlen(name) == 0)) {
-			return(NULL);
-		}
-		TextureClass *newtex = Find_Texture(name, hsv_shift);	// NAME 2 builder: the recoloured texture (EA's local name in W3DAssetManager.cpp)
-		if (newtex == NULL) {
-			char lower_case_name[256];
-			strcpy(lower_case_name, name);
-			_strlwr(lower_case_name);
-			TextureClass *tex = TextureHash.Get(StringClass(lower_case_name));
-			if (!tex) {
-				tex = W3DNEW TextureClass(lower_case_name, NULL, mip);
-				TextureHash.Insert(tex->Get_Texture_Name(), tex);
-			}
-			newtex = Recolor_Texture_One_Time(tex, hsv_shift);
-			if (newtex == NULL) {
-				tex->Add_Ref();
-				newtex = tex;
-			}
-		}
-		return(newtex);
-	}
-	return(Get_Texture(name, mip));
-}
-
-// @0x48CF90
-TextureClass *ENBAssetManager::Find_Texture(const char *name, const Vector3 &hsv_shift)
-{
-	char lower_case_name[256];
-	char newname[512];
-	strcpy(lower_case_name, name);
-	_strlwr(lower_case_name);
-	sprintf(newname, "#%s!H%gS%gV%g", lower_case_name, hsv_shift.X, hsv_shift.Y, hsv_shift.Z);
-	TextureClass *newtex = TextureHash.Get(newname);
-	if (newtex) newtex->Add_Ref();
-	return(newtex);
+	if (texture == NULL) return(NULL);
+	TextureClass *newtex = Find_Texture(texture->Get_Texture_Name(), hsv_shift);	// NAME 2 builder: the recoloured texture (EA's local name in W3DAssetManager.cpp)
+	if (newtex) return(newtex);
+	return(Recolor_Texture_One_Time(texture, hsv_shift));
 }
 
 // @0x48CB40
@@ -363,14 +359,19 @@ TextureClass *ENBAssetManager::Recolor_Texture_One_Time(TextureClass *texture, c
 	return(newtex);
 }
 
-// @0x48CAF0
-TextureClass *ENBAssetManager::Recolor_Texture(TextureClass *texture, const Vector3 &hsv_shift)	// the cached copy under the HSV name, else a new one (inlined into the Recolor_ helpers; the out-of-line copy is uncalled)
+// @0x48CF90
+TextureClass *ENBAssetManager::Find_Texture(const char *name, const Vector3 &hsv_shift)
 {
-	if (texture == NULL) return(NULL);
-	TextureClass *newtex = Find_Texture(texture->Get_Texture_Name(), hsv_shift);	// NAME 2 builder: the recoloured texture (EA's local name in W3DAssetManager.cpp)
-	if (newtex) return(newtex);
-	return(Recolor_Texture_One_Time(texture, hsv_shift));
+	char lower_case_name[256];	// NAME 2 builder
+	char newname[512];	// NAME 2 builder
+	strcpy(lower_case_name, name);
+	_strlwr(lower_case_name);
+	sprintf(newname, "#%s!H%gS%gV%g", lower_case_name, hsv_shift.X, hsv_shift.Y, hsv_shift.Z);
+	TextureClass *newtex = TextureHash.Get(newname);	// NAME 2 builder
+	if (newtex) newtex->Add_Ref();
+	return(newtex);
 }
+
 // @0x48D1F0
 void ENBAssetManager::Recolor_Mesh(RenderObjClass *robj, const Vector3 &hsv_shift)
 {
@@ -627,7 +628,6 @@ void Unknown_48E9D0(RenderObjClass *robj)
 	}
 }
 
-
 // @0x48EB90
 void ENBAssetManager::Post_Process(RenderObjClass *robj)
 {
@@ -701,6 +701,23 @@ void ENBAssetManager::Release_Unused_Textures(void)
 		}
 		Unknown_48ECA0(temp_textures, count);
 	}
+}
+
+// @0x48F2C0
+void ENBAssetManager::Release_Unused_Assets(void)	// NAME 5: EA hueshift enbassetmgr.h
+{
+	int count = Prototypes.Count();	// NAME 2 builder
+	while (count-- > 0) {
+		PrototypeClass *proto = Prototypes[count];	// NAME 2 builder
+		Prototypes.Delete(count);
+		if (proto != NULL) {
+			delete proto;
+		}
+	}
+	memset(PrototypeHashTable, 0, sizeof(PrototypeClass *) * PROTOTYPE_HASH_TABLE_SIZE);
+	HAnimManager.Free_All_Anims();
+	HTreeManager.Free_All_Trees();
+	WW3DAssetManager::Release_Unused_Assets();
 }
 
 /*

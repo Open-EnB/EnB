@@ -7,7 +7,7 @@ DecalPacketClass::DecalPacketClass(int game_id, const std::vector<DecalStruct> &
 	GameID(game_id),
 	Decals(decals)
 {
-	Channel = Unknown_14(GameID, -1);
+	Channel = Get_Object_Channel(GameID, -1);
 }
 
 DecalPacketClass::DecalPacketClass(PacketClass *raw)
@@ -53,7 +53,7 @@ NameDecalPacketClass::NameDecalPacketClass(int game_id, const char *name, const 
 	GameID(game_id), ColorRGB(rgb)
 {
 	Safe_Strncpy(Name, sizeof(Name), name);
-	Unknown3C = Unknown_14(GameID, -1);
+	Unknown3C = Get_Object_Channel(GameID, -1);
 }
 
 NameDecalPacketClass::NameDecalPacketClass(PacketClass *raw)

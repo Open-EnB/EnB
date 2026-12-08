@@ -36,7 +36,7 @@ public:
 	int GameID;	// +0x0C  // NAME 3 agree qwen+sonnet: (2 gen) / the client's Print text 'GameID='
 	short Size;	// +0x10  // NAME 2 gen: the client's Print text 'Size='
 	char *Data;	// +0x14 (new[] Size bytes; Print shows its first dword as 'Flags=')  // NAME 2: what it holds
-	int Channel;	// +0x18 (VirtualPacketClass::Unknown_14 of GameID; not read from the message)  // NAME 3 agree qwen+sonnet: Get_Channel returns it
+	int Channel;	// +0x18 (VirtualPacketClass::Get_Object_Channel of GameID; not read from the message)  // NAME 3 agree qwen+sonnet: Get_Channel returns it
 };
 
 // opcode 28 (0x001C, PLAYER_VAR_AUX_DATA): vtable 0xB09CE0, constructor 0x877230, 0x1C bytes
@@ -45,6 +45,7 @@ class AuxDataPlayerVarPacketClass : public AuxDataPacketClass
 public:
 	AuxDataPlayerVarPacketClass(int game_id, const void *data, int size);	// 0x8770E0
 	AuxDataPlayerVarPacketClass(PacketClass *raw);	// 0x877230
+	virtual ~AuxDataPlayerVarPacketClass();	// NAME 2: derived from NAME 5 AuxDataPacketClass
 	virtual bool Process_Packet(void *client);	// +0x08 0x736650 (cpacket.cpp)
 	virtual int Get_Type() { return(28); }	// +0x28 0x8771C0
 	virtual const char *Get_Name() { return("PlayerVar_Aux_Data"); }	// +0x2C 0x8771E0

@@ -787,16 +787,6 @@ bool ConnectionManagerClass::Destroy_All()
 
 
 
-bool ConnectionManagerClass::Is_Managed(ConnectionClass *connection)
-{
-	for (std::vector<ConnectionEntryClass>::iterator it = Connections.begin(); it != Connections.end(); it++) {
-		if (it->Connection == connection) {
-			return(true);
-		}
-	}
-	return(false);
-}
-
 // The round robin's index through std::distance: its budget keeps the list's _Construct 0x823DB0 out of line
 bool ConnectionManagerClass::Remove_Dead_Connections(std::list<ConnectionClass *> *removed)
 {
@@ -815,6 +805,16 @@ bool ConnectionManagerClass::Remove_Dead_Connections(std::list<ConnectionClass *
 		}
 	}
 	return(true);
+}
+
+bool ConnectionManagerClass::Is_Managed(ConnectionClass *connection)	// NAME 2 [connection 2]
+{
+	for (std::vector<ConnectionEntryClass>::iterator it = Connections.begin(); it != Connections.end(); it++) {	// NAME 2 builder
+		if (it->Connection == connection) {
+			return(true);
+		}
+	}
+	return(false);
 }
 
 

@@ -30,6 +30,14 @@ class GClass;
 typedef ContextDataNode<GClass *, GClass *> GClassTargetNode;  // NAME 1: neutral (D10): the target as the value, the targeting GClass as the context
 typedef List<GClassTargetNode *> GClassTargetingList;  // NAME 1: neutral (D10): the asserts' Get_Targeting_List()
 
+// The second base (table 0xAEAB3C; its +0x04 is 0x4A1930 in every derived table, intrface.cpp's 0xAEEF8C included)
+class UnknownGadgetBase04Class  // NAME 1: neutral (D10): the inline base's second table (0xAEAB3C)
+{
+public:
+	virtual ~UnknownGadgetBase04Class() {}												// 0x4A1910  // NAME 1 neutral: base dtor
+	virtual bool Unknown_4A1930(int unknown1, int unknown2, int unknown3) { return(false); }	// +0x04 0x4A1930 (ret 0x0C)  // NAME 1: neutral (D10): its address; NAME 1 [unknown1, unknown2, unknown3]: neutral
+};
+
 // The first base (table 0xAEAB48: the deleting destructor 0x4A19E0, 0x4A19A0, 0x4A19C0)
 class UnknownGadgetBase00Class  // NAME 1: neutral (D10): the inline base's first table (0xAEAB48)
 {
@@ -37,14 +45,6 @@ public:
 	virtual ~UnknownGadgetBase00Class() {}												// 0x4A1980
 	virtual GenericNode *Unknown_04() { return(NULL); }									// +0x04 0x4A19A0 (GClass's +0x10 adds it to the list 0x4A17B0 walks)
 	virtual void Unknown_08() {}														// +0x08 0x4A19C0 (0x4A17B0 calls it for every node's value)
-};
-
-// The second base (table 0xAEAB3C; its +0x04 is 0x4A1930 in every derived table, intrface.cpp's 0xAEEF8C included)
-class UnknownGadgetBase04Class  // NAME 1: neutral (D10): the inline base's second table (0xAEAB3C)
-{
-public:
-	virtual ~UnknownGadgetBase04Class() {}												// 0x4A1910
-	virtual bool Unknown_4A1930(int unknown1, int unknown2, int unknown3) { return(false); }	// +0x04 0x4A1930 (ret 0x0C)  // NAME 1: neutral (D10): its address; NAME 1 [unknown1, unknown2, unknown3]: neutral
 };
 
 // What GClass's SignalMap carries when the target node's target changes (0x0C bytes)

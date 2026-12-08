@@ -28,8 +28,8 @@ public:
 	virtual bool Process_Packet(void *client);	// +0x08 0x739DE0 (cpacket.cpp)
 	virtual int Get_Data_Size();	// +0x0C 0x8AB4E0
 	virtual int Get_Debug_String(char *buffer, int len);	// +0x10 0x8AB500  // NAME 5 thunk confirmed [buffer 2, len 2]; was Print
-	virtual int Get_Channel() { return(-2); }	// +0x18 0x8AB300
 	virtual int Get_Priority() { return(0); }	// +0x1C 0x8AB2E0
+	virtual int Get_Channel() { return(-2); }	// +0x18 0x8AB300  // NAME 5 thunk confirmed: override
 
 	int PartnerID;	// +0x0C  // NAME 3 agree qwen+sonnet: (2 gen) / the client's Print text 'PartnerID='
 	bool Type;	// +0x10  // NAME 2 gen: the client's Print text 'Type='

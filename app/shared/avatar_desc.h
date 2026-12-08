@@ -25,6 +25,47 @@
 
 // vtables 0xAEB9D0 (wire: six slots) / 0xAEB9CC (key/value); constructors 0x4BEB50, 0x4BEBF0, 0x4BECC0.
 // The destructor is the implicit one (inline in 0x7683F0, out of line at 0x53BB50).
+enum AvatarDescType	// NAME 2 builder
+{
+	AVATAR_TYPE_PLAYER = 0,	// NAME 2 builder: Load_Defaults
+	AVATAR_TYPE_NARRATOR = 1,	// NAME 2 builder: Load_Defaults
+};
+enum AvatarGender	// NAME 2 builder
+{
+	GENDER_MALE = 0,	// NAME 2 builder: AM prefix
+	GENDER_FEMALE = 1,	// NAME 2 builder: AF prefix
+};
+enum AvatarMetalType	// NAME 2 builder: mirrors ShipCustomizationMetal without colliding on METAL_*
+{
+	AVATAR_METAL_NONE = -1,	// NAME 2 builder
+	AVATAR_METAL_CHROME = 0,	// NAME 2 builder
+	AVATAR_METAL_BRONZE = 1,	// NAME 2 builder
+	AVATAR_METAL_COPPER = 2,	// NAME 2 builder
+};
+enum AvatarColorPart	// NAME 2 builder
+{
+	PART_HAIR = 0,	// NAME 2 builder
+	PART_EYE = 1,	// NAME 2 builder
+	PART_SKIN = 2,	// NAME 2 builder
+	PART_SHIRT_PRIMARY = 3,	// NAME 2 builder
+	PART_SHIRT_SECONDARY = 4,	// NAME 2 builder
+	PART_PANTS_PRIMARY = 5,	// NAME 2 builder
+	PART_PANTS_SECONDARY = 6,	// NAME 2 builder
+	NUM_COLOR_PARTS = 7,	// NAME 2 builder
+};
+enum AvatarCycleDir	// NAME 2 builder
+{
+	CYCLE_NONE = 0,	// NAME 2 builder
+	CYCLE_PREV = 1,	// NAME 2 builder
+	CYCLE_NEXT = 2,	// NAME 2 builder
+};
+enum
+{
+	NUM_MORPH_WEIGHTS = 5,	// NAME 2 builder: Body_Weight / Head_Weight array size
+	NUM_BODY_TYPES = 3,	// NAME 2 builder: Cycle_Body_Type
+	NUM_PANTS_TYPES = 3,	// NAME 2 builder: Cycle_Pants_Type
+};
+
 class INIClass;
 class AvatarDescriptionClass : public Unknown_PacketDataClass, public DeltaInterfaceClass  // NAME 5: thunk order A, binary.md 5.11
 {
@@ -98,8 +139,8 @@ public:
 	int Shirt_Secondary_Metal;							// +0xA0 NAME 2: its key 'shirt_secondary_metal'
 	int Pants_Primary_Metal;							// +0xA4 NAME 2: its key 'pants_primary_metal'
 	int Pants_Secondary_Metal;							// +0xA8 NAME 2: its key 'pants_secondary_metal'
-	float Body_Weight[5];								// +0xAC NAME 2: its key 'body_weight'
-	float Head_Weight[5];								// +0xC0 NAME 2: its key 'head_weight'
+	float Body_Weight[NUM_MORPH_WEIGHTS];				// +0xAC  // NAME 2: its key 'body_weight'
+	float Head_Weight[NUM_MORPH_WEIGHTS];				// +0xC0  // NAME 2: its key 'head_weight'
 	char First_Name[0x14];								// +0xD4 NAME 2: its key 'avatar_first_name'
 	char Last_Name[0x14];								// +0xE8 NAME 2: its key 'avatar_last_name'
 	std::string Skeleton;								// +0xFC NAME 2: avatardef.ini's key 'Skeleton'

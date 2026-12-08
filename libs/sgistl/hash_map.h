@@ -24,12 +24,13 @@
  */
 
 /*
- * libs/sgistl (D87): SGI STL 3.3's hash_map (stl_hashtable.h, stl_hash_map.h, stl_hash_fun.h, from
- * C:\EnBDevelopment\SDK\stl-3.3) on top of VC6's own STL, as the Earth & Beyond client has it:
- * the hashtable's buckets a VC6 std::vector<_Node *> (hashtable +4), the nodes from operator new,
- * no exception handling inside the table, __stl_prime_list a static array (one copy per translation
- * unit: 0xAE701C, 0xAEB764, ...). This file stands for SGI's configuration (stl_config.h) and the two
- * pieces of SGI's own allocator and function headers the table needs (simple_alloc, select1st).
+ * libs/sgistl (D87): SGI STL 3.0's hash_map (stl_hashtable.h, stl_hash_map.h, stl_hash_fun.h, from
+ * C:\EnBDevelopment\SDK\stl-candidates\sgi-3.0-YanShenChun\src) on top of VC6's own STL, as the
+ * Earth & Beyond client has it: the hashtable's buckets a VC6 std::vector<node *, _Bucket_allocator<node *> >
+ * (hashtable +4), the nodes from operator new, no exception handling inside the table, __stl_prime_list a
+ * static array (one copy per translation unit: 0xAE701C, 0xAEB764, ...). This file stands for SGI's
+ * configuration (stl_config.h) and the two pieces of SGI's own allocator and function headers the table
+ * needs (simple_alloc, select1st).
  */
 
 #ifndef __ENB_SGISTL_HASH_MAP_H
@@ -69,17 +70,35 @@ template<class _Tp, class _Alloc>
 class simple_alloc {
 public:
 	static _Tp* allocate(size_t __n)
-		{ return 0 == __n ? 0 : (_Tp*) operator new(__n * sizeof (_Tp)); }
+		{ return 0 == __n ? 0 : (_Tp*) ::operator new(__n * sizeof (_Tp)); }
+	static _Tp* allocate(void)
+		{ return allocate(1); }
 	static void deallocate(_Tp* __p, size_t __n)
-		{ if (0 != __n) operator delete(__p); }
+		{ if (0 != __n) ::operator delete(__p); }
+	static void deallocate(_Tp* __p)
+		{ deallocate(__p, 1); }
 };
 
-/* The buckets' allocator: VC6's, except that it allocates bytes (_Charalloc), so the client tests
-   the byte count for < 0, not the element count (the bucket reserve in KVListClass's constructor
-   0x4B62B0, vector::insert 0x4B7420). What the client's E&B build really used here isn't known. */
-template<class _Ty> class _Bucket_allocator : public allocator<_Ty> {  // NAME 2: describes what it does
+/* The buckets' allocator: a standalone VC6-compatible allocator allocating bytes via
+   _Allocate((difference_type)(_N * sizeof(_Ty)), (char *)0) without inheriting std::allocator<_Ty>
+   so VC6's inline-budget leaves out-of-line hash_map() constructors able to inline vector::size()
+   inside vector::reserve(). */
+template<class _Ty> class _Bucket_allocator {  // NAME 2: describes what it does
 public:
-	_Ty *allocate(size_t _N, const void *) { return ((_Ty *)_Charalloc(_N * sizeof (_Ty))); }
+	typedef size_t size_type;
+	typedef ptrdiff_t difference_type;
+	typedef _Ty *pointer;
+	typedef const _Ty *const_pointer;
+	typedef _Ty& reference;
+	typedef const _Ty& const_reference;
+	typedef _Ty value_type;
+	pointer allocate(size_type _N, const void *) { return ((_Ty *)_Allocate((difference_type)(_N * sizeof (_Ty)), (char *)0)); }
+	void deallocate(void *_P, size_type) { operator delete(_P); }
+	void construct(pointer _P, const _Ty& _V) { _Construct(_P, _V); }
+	void destroy(pointer _P) { _Destroy(_P); }
+	size_type max_size() const { size_type _N = (size_type)(-1) / sizeof (_Ty); return (0 < _N ? _N : 1); }
+	bool operator==(const _Bucket_allocator<_Ty>&) const { return (true); }
+	bool operator!=(const _Bucket_allocator<_Ty>&) const { return (false); }
 };
 
 /* stl_function.h */

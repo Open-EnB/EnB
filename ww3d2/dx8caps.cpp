@@ -675,57 +675,6 @@ void DX8Caps::Check_Bumpmap_Support(const D3DCAPS8& caps)
 
 // ----------------------------------------------------------------------------
 //
-// Check depth stencil format support (Zero Hour's)
-//
-// ----------------------------------------------------------------------------
-
-void DX8Caps::Check_Depth_Stencil_Support(WW3DFormat display_format, const D3DCAPS8& caps)
-{
-	if (display_format==WW3D_FORMAT_UNKNOWN) 
-	{
-		for (unsigned i=0;i<WW3D_ZFORMAT_COUNT;++i) 
-		{
-			SupportDepthStencilFormat[i]=false;
-		}
-		return;
-	}
-
-	D3DFORMAT d3d_display_format=WW3DFormat_To_D3DFormat(display_format);
-	
-	for (unsigned i=0;i<WW3D_ZFORMAT_COUNT;++i) 
-	{
-		if (i==WW3D_ZFORMAT_UNKNOWN) 
-		{
-			SupportDepthStencilFormat[i]=false;
-		}
-		else 
-		{
-			WW3DZFormat format=(WW3DZFormat)i;
-			SupportDepthStencilFormat[i]=SUCCEEDED
-			(
-				Direct3D->CheckDeviceFormat
-				(
-					caps.AdapterOrdinal,
-					caps.DeviceType,
-					d3d_display_format,
-					D3DUSAGE_DEPTHSTENCIL,
-					D3DRTYPE_TEXTURE,
-					WW3DZFormat_To_D3DFormat(format)
-				)
-			);
-
-			if (SupportDepthStencilFormat[i]) 
-			{
-				StringClass name(0,true);
-				Get_WW3D_ZFormat_Name(format,name);
-				DXLOG(("Supports depth stencil format: %s\r\n",name));
-			}
-		}
-	}
-}
-
-// ----------------------------------------------------------------------------
-//
 // Check compressed texture support
 //
 // ----------------------------------------------------------------------------
@@ -799,6 +748,57 @@ void DX8Caps::Check_Render_To_Texture_Support(WW3DFormat display_format,const D3
 				StringClass name(0,true);
 				Get_WW3D_Format_Name(format,name);
 				DXLOG(("Supports render-to-texture format: %s\r\n",name));
+			}
+		}
+	}
+}
+
+// ----------------------------------------------------------------------------
+//
+// Check depth stencil format support (Zero Hour's)
+//
+// ----------------------------------------------------------------------------
+
+void DX8Caps::Check_Depth_Stencil_Support(WW3DFormat display_format, const D3DCAPS8& caps)
+{
+	if (display_format==WW3D_FORMAT_UNKNOWN) 
+	{
+		for (unsigned i=0;i<WW3D_ZFORMAT_COUNT;++i) 
+		{
+			SupportDepthStencilFormat[i]=false;
+		}
+		return;
+	}
+
+	D3DFORMAT d3d_display_format=WW3DFormat_To_D3DFormat(display_format);
+	
+	for (unsigned i=0;i<WW3D_ZFORMAT_COUNT;++i) 
+	{
+		if (i==WW3D_ZFORMAT_UNKNOWN) 
+		{
+			SupportDepthStencilFormat[i]=false;
+		}
+		else 
+		{
+			WW3DZFormat format=(WW3DZFormat)i;
+			SupportDepthStencilFormat[i]=SUCCEEDED
+			(
+				Direct3D->CheckDeviceFormat
+				(
+					caps.AdapterOrdinal,
+					caps.DeviceType,
+					d3d_display_format,
+					D3DUSAGE_DEPTHSTENCIL,
+					D3DRTYPE_TEXTURE,
+					WW3DZFormat_To_D3DFormat(format)
+				)
+			);
+
+			if (SupportDepthStencilFormat[i]) 
+			{
+				StringClass name(0,true);
+				Get_WW3D_ZFormat_Name(format,name);
+				DXLOG(("Supports depth stencil format: %s\r\n",name));
 			}
 		}
 	}
@@ -1163,3 +1163,4 @@ void DX8Caps::Vendor_Specific_Hacks(const D3DADAPTER_IDENTIFIER8& adapter_id)
 //       GeForce2 MX limit
 // EnB: DX8Caps::Vendor_Specific_Hacks (line 1114 at the freeze): E&B logs 'Disabling distortion effects on PowerVR
 //       Kyro cards' and clears +0x121 (SupportDistortion) before IsFogAllowed (0x9B2DA0..0x9B2DD3)
+// EnB: DX8Caps::Check_Depth_Stencil_Support moved after Check_Render_To_Texture_Support to match client 0x9B1A70 / 0x9B1C20.

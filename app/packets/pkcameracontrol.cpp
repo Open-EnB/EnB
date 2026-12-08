@@ -5,7 +5,7 @@
 
 CameraControlPacketClass::CameraControlPacketClass(int message, int game_id) : Message(message), GameID(game_id), Channel(-1)
 {
-	Channel = Unknown_14(game_id, -1);
+	Channel = Get_Object_Channel(game_id, -1);
 }
 
 CameraControlPacketClass::CameraControlPacketClass(PacketClass *raw) : Message(-1), GameID(0), Channel(-1)

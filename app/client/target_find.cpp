@@ -20,13 +20,13 @@ TargetFindClass::TargetFindClass(SpaceClientClass *client) :
 {
 }
 
-// @0x7C3F40
-ClientObjectClass *TargetFindClass::Select(ClientObjectClass *co)
-{
-	return(co);
-}
 
-// @0x7C3F90
+
+
+
+
+
+
 TargetFindClass::~TargetFindClass()
 {
 }

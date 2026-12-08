@@ -6,7 +6,7 @@ ColorizationPacketClass::ColorizationPacketClass(int game_id, const std::vector<
 	GameID(game_id),
 	Regions(regions)
 {
-	Channel = Unknown_14(GameID, -1);
+	Channel = Get_Object_Channel(GameID, -1);
 }
 
 ColorizationPacketClass::ColorizationPacketClass(PacketClass *raw)

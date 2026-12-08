@@ -12,7 +12,7 @@
 #include "..\shared\kv_tripl.h"
 #include "..\shared\split_string.h"
 #include "..\shared\kv_util.h"	// Unknown_4BB3F0
-namespace std { template<> inline hashtable<pair<std::string const, unsigned int >, std::string, hash<std::string >, select1st<pair<std::string const, unsigned int > >, equal_to<std::string >, allocator<unsigned int > >::hashtable(size_type __n, const hasher &__hf, const key_equal &__eql) : _M_hash(__hf), _M_equals(__eql), _M_get_key(select1st<pair<std::string const, unsigned int > >()), _M_buckets(), _M_num_elements(0) { const size_type __n_buckets = next_size(__n); _M_buckets.reserve(__n_buckets); _M_buckets.insert(_M_buckets.end(), __n_buckets, (_Node *)0); _M_num_elements = 0; } }  // device (D302): inline-helper, holds 0x42C650; Not the client's source (its sgistl form is unknown: P-L21-1, attempts row 0x71DCE0): the hashtable constructor flat gives the client's out-of-line hash_map() 0x42C650 (inpkeys.cpp's copy, the one the static initialiser 0x8143D0 calls)  // NAME 2 builder [hashtable, __n_buckets]: the SGI STL hashtable constructor's own names (libs/sgistl)
+
 #include "skillnam.h"	// SkillNamesDatabase
 // (blank lines in place of the removed local declarations: the asserts below keep the client's __LINE__ values)
 

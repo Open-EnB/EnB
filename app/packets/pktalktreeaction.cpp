@@ -80,6 +80,10 @@ TalkTreeActionPacketClass::TalkTreeActionPacketClass(PacketClass *raw)
 	raw->Get_Data(&Action, sizeof(Action));
 }
 
+TalkTreeActionPacketClass::~TalkTreeActionPacketClass()
+{
+}
+
 PacketClass *TalkTreeActionPacketClass::Encode()
 {
 	PacketClass *raw = new PacketClass(86, Get_Data_Size());

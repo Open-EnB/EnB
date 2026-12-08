@@ -59,6 +59,102 @@ void Unknown_477E20(std::vector<Vector3> verts);
 	(quads).Add(Vector3(q_.X, q_.Y + (dy), q_.Z)); \
 } while (0)
 
+LandPatchClass::LandPatchClass(LandClass *land) :	// NAME 2 builder [land 2]
+	VertexBuffer(NULL),
+	Land(land),
+	Level(0),
+	Quarters(0),
+	X(0),
+	Y(0),
+	Z(0)
+{
+}
+
+// The client calls it out of line from the land's destructor (0x46A656), as ours does without a pragma
+// (BD1, 2026-11-30; it once took auto_inline(off))
+
+LandPatchClass::~LandPatchClass(void)	// NAME 2 builder
+{
+	REF_PTR_RELEASE(VertexBuffer);
+}
+
+
+// NAME 2: the patch vertex, FVF 0x202 (0x4746C0)
+struct LandVertexStruct
+{
+	float	X;	// NAME 2 builder
+	float	Y;	// NAME 2 builder
+	float	Z;	// NAME 2 builder
+	float	U1;	// NAME 2 builder
+	float	V1;	// NAME 2 builder
+	float	U2;	// NAME 2 builder
+	float	V2;	// NAME 2 builder
+};
+
+void LandPatchClass::Init(int size, int x, int y, float detail_u, float detail_v)	// NAME 2 builder [size 2, x 1, y 1, detail_u 2, detail_v 2]
+{
+	Size = size;
+	VertexCount = size * size;
+	VertexBuffer = new DX8VertexBufferClass(0x202, VertexCount);
+	Build_Vertices(x, y, detail_u, detail_v);
+}
+
+// NOT EXACT 0x474790: order-only (4 masked rows: the client sets xi = x after the inner loop's Size test, ours before;
+// i and xi stepped together in the for (i++, xi++: 7 -> 4 rows, SR6); attempts.csv 0x474790)
+void LandPatchClass::Build_Vertices(int x, int y, float detail_u, float detail_v)	// NAME 2 builder [x 1, y 1, detail_u 2, detail_v 2]
+{
+	float lowest = 2.0f;	// NAME 2 builder
+	float highest = -1.0f;	// NAME 2 builder
+	float inv_size = 1.0f / (float)(unsigned int)Land->Field->Get_Size();	// NAME 2 builder
+	float vscale = Land->Field->Get_VScale();	// NAME 2 builder
+	float height_scale = 1.0f / vscale;	// NAME 2 builder
+	{
+		VertexBufferClass::WriteLockClass lock(VertexBuffer);	// NAME 2 builder
+		LandVertexStruct *vertex = (LandVertexStruct *)lock.Get_Vertex_Array();	// NAME 2 builder
+		for (int j = 0; j < Size; j++) {	// NAME 1 neutral
+			int xi = x;	// NAME 1 neutral
+			for (int i = 0; i < Size; i++, xi++) {	// NAME 1 neutral
+				vertex->X = (float)i;
+				vertex->Y = (float)j;
+				float height = Land->Field->Get_Height_2(xi, j + y) * height_scale;	// NAME 2 builder
+				if (lowest >= height) lowest = height;
+				if (highest <= height) highest = height;
+				vertex->Z = height;
+				float v = (float)(j + y) * inv_size;	// NAME 1 neutral
+				vertex->V1 = v;
+				vertex->V2 = v * detail_v;
+				float u = (float)xi * inv_size;	// NAME 1 neutral
+				vertex->U1 = u;
+				vertex->U2 = u * detail_u;
+				vertex++;
+			}
+		}
+	}
+	MidHeight = (highest + lowest) * 0.5f;
+}
+
+LandPatchRecordClass::LandPatchRecordClass(void) :	// NAME 2 builder
+	TreeVertexCount(0),
+	TreeIndexCount(0),
+	ShadowVertexCount(0),
+	Unknown1C(0),
+	Visible(false),
+	Level(0)
+{
+}
+
+// The client releases the four pointers in the body, then again as members (0x4749D0); the land's destructor keeps
+// the client's EH states without an auto_inline pragma here (BD1, 2026-11-30; nor does the patch's above)
+
+LandPatchRecordClass::~LandPatchRecordClass(void)
+{
+	TreeVertexBuffer = NULL;
+	TreeIndexBuffer = NULL;
+	ShadowVertexBuffer = NULL;
+	ShadowIndexBuffer = NULL;
+}
+
+
 // NOT EXACT: written from the pseudocode (0x474B30); VIDTEST's land scene runs it (D101). The world transforms are the
 // client's Set_Transform(D3DTS_WORLD, identity) (its ??_H arrays and the flags' and ~WORLD_IDENTITY | WORLD_CHANGED), not
 // Set_World_Identity. From the client's bytes (PT5, 2026-11-20; masked residue 2279 -> 261, frame 0x33C as the client):
@@ -181,7 +277,7 @@ void LandClass::Render(RenderInfoClass &rinfo)
 
 	// the patch records' extra buffers (+0x00 / +0x04 and +0x08 / +0x0C), up to level 2; the dead size() reads spend the
 	// inline budget (D272: the count swept again with the do-while: 7): the first pass's Set_Shader / Set_Material called as the client's
-	Projectors.size(); Projectors.size(); Projectors.size(); Projectors.size(); Projectors.size(); Projectors.size(); Projectors.size(); if (DecorationsEnabled) {
+	Projectors.size(); Projectors.size(); Projectors.size(); Projectors.size(); Projectors.size(); Projectors.size(); Projectors.size(); if (DecorationsEnabled) {	// device (D302): dead-read x7, holds 0x47F4E0 (removing loses 0x47F4E0 outright)
 		if (HasTrees) {
 			DX8Wrapper::Set_Texture(0, TreeTexture.Peek());
 			DX8Wrapper::Set_Texture(1, NULL);
@@ -251,47 +347,73 @@ void Unknown_477E20(std::vector<Vector3> verts)
 	DX8Wrapper::Set_DX8_Render_State(D3DRS_ZBIAS, 0);
 }
 
-LandPatchClass::LandPatchClass(LandClass *land) :
-	VertexBuffer(NULL),
-	Land(land),
-	Level(0),
-	Quarters(0),
-	X(0),
-	Y(0),
-	Z(0)
+// The strips run forward and back on alternate rows (an int flag); the edge buffers' fans per side
+void LandClass::Build_Index_Buffers(int size)	// NAME 2 builder [size 2]
 {
+	int level = MAX_LOD_LEVELS - 1;	// NAME 2 builder
+	do {
+		int step = 1 << level;	// NAME 2 builder
+		int quads = (size - 1) / step;	// NAME 2 builder
+		StripCounts[level] = (quads + 2) * quads * 2 - 2;
+		IndexBuffers[level] = new DX8IndexBufferClass(StripCounts[level] + 2);
+		{
+			IndexBufferClass::WriteLockClass lock(IndexBuffers[level]);	// NAME 2 builder
+			unsigned short *index = lock.Get_Index_Array();	// NAME 2 builder
+			int forward = 1;	// NAME 2 builder
+			for (int row = step; row < size; row += step) {	// NAME 2 builder
+				if (forward) {
+					for (int col = 0; col < size - step; col += step) {	// NAME 2 builder
+						*index++ = row * size + col;
+						*index++ = col + (row - step) * size;
+					}
+					*index++ = (row + 1) * size - 1;
+					*index++ = (row - step + 1) * size - 1;
+					*index++ = (row + 1) * size - 1;
+					*index++ = (row + 1) * size - 1;
+				} else {
+					*index++ = (row - step + 1) * size - 1;
+					*index++ = (row + 1) * size - 1;
+					unsigned short corner = 0;	// NAME 2 builder
+					for (int col = size - 1; col > 0; col -= step) {	// NAME 2 builder
+						*index++ = (row - step) * size - step + col;
+						corner = col + (row * size - step);
+						*index++ = corner;
+					}
+					*index++ = corner;
+					*index++ = corner;
+				}
+				forward = !forward;
+			}
+		}
+		if (level != 0) {
+			EdgeCounts[level] = quads * 12;
+			EdgeIndexBuffers[level] = new DX8IndexBufferClass(EdgeCounts[level]);
+			IndexBufferClass::WriteLockClass lock(EdgeIndexBuffers[level]);	// NAME 2 builder
+			unsigned short *index = lock.Get_Index_Array();	// NAME 2 builder
+			int i;	// NAME 1 neutral
+			for (i = step; i <= size; i += step) {
+				*index++ = (i - step) * size;
+				*index++ = i * size;
+				*index++ = (i - (step >> 1)) * size;
+			}
+			for (i = step; i < size; i += step) {
+				*index++ = (i - step + 1) * size - 1;
+				*index++ = (i - (step >> 1) + 1) * size - 1;
+				*index++ = (i + 1) * size - 1;
+			}
+			for (i = step; i < size; i += step) {
+				*index++ = i - step;
+				*index++ = i - (step >> 1);
+				*index++ = i;
+			}
+			for (i = step; i < size; i += step) {
+				*index++ = (size - 1) * size - step + i;
+				*index++ = i + (size - 1) * size;
+				*index++ = i + ((size - 1) * size - (step >> 1));
+			}
+		}
+	} while (level-- != 0);
 }
-
-// The client calls it out of line from the land's destructor (0x46A656), as ours does without a pragma
-// (BD1, 2026-11-30; it once took auto_inline(off))
-
-LandPatchClass::~LandPatchClass(void)
-{
-	REF_PTR_RELEASE(VertexBuffer);
-}
-
-
-LandPatchRecordClass::LandPatchRecordClass(void) :
-	TreeVertexCount(0),
-	TreeIndexCount(0),
-	ShadowVertexCount(0),
-	Unknown1C(0),
-	Visible(false),
-	Level(0)
-{
-}
-
-// The client releases the four pointers in the body, then again as members (0x4749D0); the land's destructor keeps
-// the client's EH states without an auto_inline pragma here (BD1, 2026-11-30; nor does the patch's above)
-
-LandPatchRecordClass::~LandPatchRecordClass(void)
-{
-	TreeVertexBuffer = NULL;
-	TreeIndexBuffer = NULL;
-	ShadowVertexBuffer = NULL;
-	ShadowIndexBuffer = NULL;
-}
-
 
 void LandClass::Set_Strip_Buffer(int level)
 {
@@ -474,6 +596,42 @@ void LandClass::Load_Decorations(std::vector<std::string> &names, std::vector<La
 		decoration.Transform = tm;
 		decoration.Scale = record.Scale;
 		decorations.push_back(decoration);
+	}
+	file->Close();
+}
+
+// The decorations as the .dec file: the prototype names (32 bytes each), then per decoration its record (the translation through
+// Get_Translation's out-parameter form, as the client's frame shows)
+void LandClass::Save_Decorations(std::vector<std::string> &names, std::vector<LandDecorationStruct> &decorations, const char *filename)	// NAME 2 builder [names 2, decorations 2, filename 2]
+{
+	unsigned int count = names.size();	// NAME 2 builder
+	unsigned int decoration_count = decorations.size();	// NAME 2 builder
+	if (count == 0 || decoration_count == 0 || count > 255) {
+		return;
+	}
+	file_auto_ptr file(_TheWritingFileFactory, filename);	// NAME 2 builder
+	file->Open(FileClass::WRITE);
+	unsigned int id = LAND_DECORATION_ID;	// NAME 2 builder
+	file->Write(&id, 4);
+	file->Write(&count, 4);
+	for (id = 0; id < count; id++) {
+		char name[32];	// NAME 2 builder
+		memset(name, 0, sizeof(name));
+		Safe_Strncpy(name, sizeof(name), names[id].c_str());
+		file->Write(name, sizeof(name));
+	}
+	file->Write(&decoration_count, 4);
+	for (id = 0; id < decoration_count; id++) {
+		LandDecorationRecordStruct record;	// NAME 2 builder
+		record.Proto = (unsigned char)decorations[id].Proto;
+		Quaternion rotation = Build_Quaternion(decorations[id].Transform);	// NAME 2 builder
+		Vector3 pos;	// NAME 2 builder
+		decorations[id].Transform.Get_Translation(&pos);
+		record.Rotation = rotation;
+		record.X = pos.X;
+		record.Y = pos.Y;
+		record.Scale = decorations[id].Scale;
+		file->Write(&record, sizeof(record));
 	}
 	file->Close();
 }
@@ -854,96 +1012,6 @@ void LandClass::Build_Decorations(std::vector<std::string> &names, std::vector<L
 	}
 }
 
-// The decorations as the .dec file: the prototype names (32 bytes each), then per decoration its record (the translation through
-// Get_Translation's out-parameter form, as the client's frame shows)
-void LandClass::Save_Decorations(std::vector<std::string> &names, std::vector<LandDecorationStruct> &decorations, const char *filename)
-{
-	unsigned int count = names.size();
-	unsigned int decoration_count = decorations.size();
-	if (count == 0 || decoration_count == 0 || count > 255) {
-		return;
-	}
-	file_auto_ptr file(_TheWritingFileFactory, filename);
-	file->Open(FileClass::WRITE);
-	unsigned int id = LAND_DECORATION_ID;
-	file->Write(&id, 4);
-	file->Write(&count, 4);
-	for (id = 0; id < count; id++) {
-		char name[32];
-		memset(name, 0, sizeof(name));
-		Safe_Strncpy(name, sizeof(name), names[id].c_str());
-		file->Write(name, sizeof(name));
-	}
-	file->Write(&decoration_count, 4);
-	for (id = 0; id < decoration_count; id++) {
-		LandDecorationRecordStruct record;
-		record.Proto = (unsigned char)decorations[id].Proto;
-		Quaternion rotation = Build_Quaternion(decorations[id].Transform);
-		Vector3 pos;
-		decorations[id].Transform.Get_Translation(&pos);
-		record.Rotation = rotation;
-		record.X = pos.X;
-		record.Y = pos.Y;
-		record.Scale = decorations[id].Scale;
-		file->Write(&record, sizeof(record));
-	}
-	file->Close();
-}
-
-// NAME 2: the patch vertex, FVF 0x202 (0x4746C0)
-struct LandVertexStruct
-{
-	float	X;
-	float	Y;
-	float	Z;
-	float	U1;
-	float	V1;
-	float	U2;
-	float	V2;
-};
-
-void LandPatchClass::Init(int size, int x, int y, float detail_u, float detail_v)
-{
-	Size = size;
-	VertexCount = size * size;
-	VertexBuffer = new DX8VertexBufferClass(0x202, VertexCount);
-	Build_Vertices(x, y, detail_u, detail_v);
-}
-
-// NOT EXACT 0x474790: order-only (4 masked rows: the client sets xi = x after the inner loop's Size test, ours before;
-// i and xi stepped together in the for (i++, xi++: 7 -> 4 rows, SR6); attempts.csv 0x474790)
-void LandPatchClass::Build_Vertices(int x, int y, float detail_u, float detail_v)
-{
-	float lowest = 2.0f;
-	float highest = -1.0f;
-	float inv_size = 1.0f / (float)(unsigned int)Land->Field->Get_Size();
-	float vscale = Land->Field->Get_VScale();
-	float height_scale = 1.0f / vscale;
-	{
-		VertexBufferClass::WriteLockClass lock(VertexBuffer);
-		LandVertexStruct *vertex = (LandVertexStruct *)lock.Get_Vertex_Array();
-		for (int j = 0; j < Size; j++) {
-			int xi = x;
-			for (int i = 0; i < Size; i++, xi++) {
-				vertex->X = (float)i;
-				vertex->Y = (float)j;
-				float height = Land->Field->Get_Height_2(xi, j + y) * height_scale;
-				if (lowest >= height) lowest = height;
-				if (highest <= height) highest = height;
-				vertex->Z = height;
-				float v = (float)(j + y) * inv_size;
-				vertex->V1 = v;
-				vertex->V2 = v * detail_v;
-				float u = (float)xi * inv_size;
-				vertex->U1 = u;
-				vertex->U2 = u * detail_u;
-				vertex++;
-			}
-		}
-	}
-	MidHeight = (highest + lowest) * 0.5f;
-}
-
 void LandPatchClass::Draw_Base(void)
 {
 	DX8Wrapper::Set_Vertex_Buffer(VertexBuffer);
@@ -957,74 +1025,6 @@ void LandPatchClass::Draw(void)
 	if (Quarters & 2) DX8Wrapper::Draw_Triangles(quarter, quarter / 3, 0, VertexCount);
 	if (Quarters & 4) DX8Wrapper::Draw_Triangles(quarter * 2, quarter / 3, 0, VertexCount);
 	if (Quarters & 8) DX8Wrapper::Draw_Triangles(quarter * 3, quarter / 3, 0, VertexCount);
-}
-
-// The strips run forward and back on alternate rows (an int flag); the edge buffers' fans per side
-void LandClass::Build_Index_Buffers(int size)
-{
-	int level = MAX_LOD_LEVELS - 1;
-	do {
-		int step = 1 << level;
-		int quads = (size - 1) / step;
-		StripCounts[level] = (quads + 2) * quads * 2 - 2;
-		IndexBuffers[level] = new DX8IndexBufferClass(StripCounts[level] + 2);
-		{
-			IndexBufferClass::WriteLockClass lock(IndexBuffers[level]);
-			unsigned short *index = lock.Get_Index_Array();
-			int forward = 1;
-			for (int row = step; row < size; row += step) {
-				if (forward) {
-					for (int col = 0; col < size - step; col += step) {
-						*index++ = row * size + col;
-						*index++ = col + (row - step) * size;
-					}
-					*index++ = (row + 1) * size - 1;
-					*index++ = (row - step + 1) * size - 1;
-					*index++ = (row + 1) * size - 1;
-					*index++ = (row + 1) * size - 1;
-				} else {
-					*index++ = (row - step + 1) * size - 1;
-					*index++ = (row + 1) * size - 1;
-					unsigned short corner = 0;
-					for (int col = size - 1; col > 0; col -= step) {
-						*index++ = (row - step) * size - step + col;
-						corner = col + (row * size - step);
-						*index++ = corner;
-					}
-					*index++ = corner;
-					*index++ = corner;
-				}
-				forward = !forward;
-			}
-		}
-		if (level != 0) {
-			EdgeCounts[level] = quads * 12;
-			EdgeIndexBuffers[level] = new DX8IndexBufferClass(EdgeCounts[level]);
-			IndexBufferClass::WriteLockClass lock(EdgeIndexBuffers[level]);
-			unsigned short *index = lock.Get_Index_Array();
-			int i;
-			for (i = step; i <= size; i += step) {
-				*index++ = (i - step) * size;
-				*index++ = i * size;
-				*index++ = (i - (step >> 1)) * size;
-			}
-			for (i = step; i < size; i += step) {
-				*index++ = (i - step + 1) * size - 1;
-				*index++ = (i - (step >> 1) + 1) * size - 1;
-				*index++ = (i + 1) * size - 1;
-			}
-			for (i = step; i < size; i += step) {
-				*index++ = i - step;
-				*index++ = i - (step >> 1);
-				*index++ = i;
-			}
-			for (i = step; i < size; i += step) {
-				*index++ = (size - 1) * size - step + i;
-				*index++ = i + (size - 1) * size;
-				*index++ = i + ((size - 1) * size - (step >> 1));
-			}
-		}
-	} while (level-- != 0);
 }
 
 /*

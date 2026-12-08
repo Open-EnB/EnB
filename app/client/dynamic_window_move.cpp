@@ -11,8 +11,8 @@ RefCountPtr<DynamicWindowMoveTargetClass> DynamicWindowMoveTargetClass::Create(D
 	return(Create_NEW(new DynamicWindowMoveTargetClass(window)));
 }
 DynamicWindowMoveTargetClass::DynamicWindowMoveTargetClass(DynamicWindowInterface *window) : Window(window) {}  // NAME 2 builder
-// 0x51A940
-void DynamicWindowMoveTargetClass::Set_Position(const Vector3 &position)
+DynamicWindowMoveTargetClass::~DynamicWindowMoveTargetClass() {}  // NAME 2 builder [~DynamicWindowMoveTargetClass]: cpp order
+void DynamicWindowMoveTargetClass::Set_Position(const Vector3 &position)  // NAME 2 [Set_Position, position]: 0x51A940
 {
 	Vector2 center(position.X, position.Y);	// NAME 3 agree qwen+sonnet: what Set_Position sets
 	Window->Set_Position(center);

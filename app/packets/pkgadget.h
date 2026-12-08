@@ -28,8 +28,8 @@ public:
 	virtual bool Process_Packet(void *client);	// +0x08 0x739180 (cpacket.cpp)
 	virtual int Get_Data_Size();	// +0x0C 0x887C10
 	virtual int Get_Debug_String(char *buffer, int len);	// +0x10 0x887C30  // NAME 5 thunk confirmed [buffer 2, len 2]; was Print
-	virtual int Get_Channel() { return(-2); }	// +0x18 0x887990
 	virtual int Get_Priority() { return(0); }	// +0x1C 0x887970
+	virtual int Get_Channel() { return(-2); }	// +0x18 0x887990  // NAME 5 thunk confirmed: override
 	virtual int Get_Type() { return(103); }	// +0x28 0x8879B0  // NAME 2: what it returns (the opcode Build sends), as SuperLinePacketClass's
 	protected: virtual const char *Get_Name() { return("Gadget Control"); }	// +0x2C 0x8879D0  // NAME 2: what it returns (Print's name), as MessageLinePacketClass's
 

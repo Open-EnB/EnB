@@ -24,6 +24,7 @@ class GameEditorLoginPacketClass : public VirtualPacketClass  // NAME 5: thunk o
 public:
 	GameEditorLoginPacketClass(int editor_protocol_version);	// 0x85F250
 	GameEditorLoginPacketClass(PacketClass *raw);	// 0x85F2C0
+	virtual ~GameEditorLoginPacketClass();	// NAME 5 thunk A
 	virtual PacketClass *Encode();	// +0x04 0x85F370  // NAME 5: thunk order confirmed, binary.md 5.11
 	virtual bool Process_Packet(void *client);	// +0x08 0x867F20 (clientstub.cpp l.86)
 	virtual int Get_Data_Size();	// +0x0C 0x85F430
@@ -49,6 +50,7 @@ class GameEditorProtocolVersionPacketClass : public VirtualPacketClass  // NAME 
 public:
 	GameEditorProtocolVersionPacketClass(unsigned int server_protocol_version);	// 0x85F5F0
 	GameEditorProtocolVersionPacketClass(PacketClass *raw);	// 0x85F660
+	virtual ~GameEditorProtocolVersionPacketClass();	// NAME 5 thunk A
 	virtual PacketClass *Encode();	// +0x04 0x85F710  // NAME 5: thunk order confirmed, binary.md 5.11
 	virtual bool Process_Packet(void *client);	// +0x08 0x85F820
 	virtual int Get_Data_Size();	// +0x0C 0x85F7D0

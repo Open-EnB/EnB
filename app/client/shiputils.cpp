@@ -445,7 +445,7 @@ void Unknown_80E8C0(RenderObjClass *model, std::vector<DecalStruct> &decals, Dec
 
 // 0x80F020 from region 0 with the environment-map manager's axis (+0x10)
 // @0x80EFF0
-void Unknown_80EFF0(RenderObjClass *model, std::vector<ColorizationRegionStruct> &regions, EnvMapManagerClass *unknown)	// NAME 1 neutral [model 1, regions 2, unknown 1]: 0x80F020 from region 0
+void Unknown_80EFF0(RenderObjClass *model, std::vector<ColorizationRegionStruct> &regions, EnvironmentMapManagerClass *unknown)	// NAME 1 neutral [model 1, regions 2, unknown 1]: 0x80F020 from region 0
 {
 	Unknown_80F020(model, regions, 0, unknown->Unknown10);
 }
@@ -460,7 +460,7 @@ void Apply_Ship_Colorization(RenderObjClass *model, std::vector<ColorizationRegi
 // 0x80FCE0: 0x80FD10 with the environment-map manager's axis (+0x10)
 // @0x80FCE0
 void Unknown_80FCE0(RenderObjClass *robj, std::vector<ColorizationRegionStruct> &regions,
-	EnvMapManagerClass *env_maps, const Vector3 *skin)	// NAME 1 neutral [robj 1, regions 2, env_maps 2, skin 2]: 0x80FD10 with the manager's axis
+	EnvironmentMapManagerClass *env_maps, const Vector3 *skin)	// NAME 1 neutral [robj 1, regions 2, env_maps 2, skin 2]: 0x80FD10 with the manager's axis
 {
 	Unknown_80FD10(robj, regions, env_maps->Unknown10, skin);
 }

@@ -4,7 +4,7 @@
 
 InitRenderStatePacketClass::InitRenderStatePacketClass(int game_id, int render_state_id, int link_id) : GameID(game_id), RenderStateID(render_state_id), LinkID(link_id)
 {
-	Channel = Unknown_14(game_id, -1);
+	Channel = Get_Object_Channel(game_id, -1);
 }
 
 InitRenderStatePacketClass::InitRenderStatePacketClass(PacketClass *raw)
@@ -35,7 +35,7 @@ int InitRenderStatePacketClass::Get_Debug_String(char *buffer, int)  // NAME 5 t
 
 ActivateRenderStatePacketClass::ActivateRenderStatePacketClass(int game_id, int render_state_id) : GameID(game_id), RenderStateID(render_state_id)
 {
-	Unknown14 = Unknown_14(game_id, -1);
+	Unknown14 = Get_Object_Channel(game_id, -1);
 }
 
 ActivateRenderStatePacketClass::ActivateRenderStatePacketClass(PacketClass *raw)
@@ -64,7 +64,7 @@ int ActivateRenderStatePacketClass::Get_Debug_String(char *buffer, int)  // NAME
 
 ActivateNextRenderStateOncePacketClass::ActivateNextRenderStateOncePacketClass(int game_id, int render_state_id) : GameID(game_id), RenderStateID(render_state_id)
 {
-	Unknown14 = Unknown_14(game_id, -1);
+	Unknown14 = Get_Object_Channel(game_id, -1);
 }
 
 ActivateNextRenderStateOncePacketClass::ActivateNextRenderStateOncePacketClass(PacketClass *raw)
@@ -93,7 +93,7 @@ int ActivateNextRenderStateOncePacketClass::Get_Debug_String(char *buffer, int) 
 
 DeactivateRenderStatePacketClass::DeactivateRenderStatePacketClass(int game_id, int render_state_id) : GameID(game_id), RenderStateID(render_state_id)
 {
-	Unknown14 = Unknown_14(game_id, -1);
+	Unknown14 = Get_Object_Channel(game_id, -1);
 }
 
 DeactivateRenderStatePacketClass::DeactivateRenderStatePacketClass(PacketClass *raw)

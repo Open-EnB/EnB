@@ -5,7 +5,7 @@
 AvatarDescPacketClass::AvatarDescPacketClass(int game_id, const AvatarDescriptionClass *desc) :
 	GameID(game_id)
 {
-	Channel = Unknown_14(GameID, -1);
+	Channel = Get_Object_Channel(GameID, -1);
 	if (desc != NULL) {
 		Desc = *desc;
 	}

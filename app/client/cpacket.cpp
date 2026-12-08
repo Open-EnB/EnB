@@ -126,6 +126,15 @@ static float Unknown_B9530C = 0.01f;	// 0xB9530C: no code reads it  // NAME 1: n
 #include "..\packets\pkstart.h"
 #include "..\packets\pkgadget.h"
 
+// 0x7333B0
+bool LogoffConfirmationPacketClass::Process_Packet(void *instance)  // NAME 5 thunk confirmed [instance 2]: packet handler
+{
+	WWPROFILE("LogoffConfirmationPacketClass::Process_Packet()");
+	SpaceClientClass *sclient = (SpaceClientClass *)instance;  // NAME 2 builder: client cast
+	sclient->Unknown_743290();
+	return(true);
+}
+
 // 0x733440 (placed here, out of address order, so that no assert line moves)
 bool StartPacketClass::Process_Packet(void *instance)
 {
@@ -146,31 +155,22 @@ bool StartPacketClass::Process_Packet(void *instance)
 #include "ui_avatar_cust.h"	// its +0x19C, StarbaseAvatarCreationInterface
 
 
-
-
-
-
-
-
-
-
-
 #include "..\shared\message.h"	// Message_Error 0x4BC260 (g_assert.h's reporter)
 // SpaceClientClass +0x12C4's elements: the player-variable aux data roots (an UnknownSendRootClass, 0xADC bytes, made
 // in 0x7518A0), declared as far as PLAYER_VAR_AUX_DATA 28 calls them
-class SClientUnknown12C4Class : public UnknownSendRootClass
+class SClientUnknown12C4Class : public UnknownSendRootClass  // NAME 1 neutral: D10
 {
 };
-inline void Unknown_Set_Colorization(ClientObjectClass *object, const std::vector<ColorizationRegionStruct> &regions) { object->Colorization = regions; }
+inline void Unknown_Set_Colorization(ClientObjectClass *object, const std::vector<ColorizationRegionStruct> &regions) { object->Colorization = regions; }  // NAME 1 [Unknown_Set_Colorization, object, regions]: sets colorization
 
-// 0x7333B0
-bool LogoffConfirmationPacketClass::Process_Packet(void *instance)
-{
-	WWPROFILE("LogoffConfirmationPacketClass::Process_Packet()");
-	SpaceClientClass *sclient = (SpaceClientClass *)instance;
-	sclient->Unknown_743290();
-	return(true);
-}
+
+
+
+
+
+
+
+
 
 // (the debug object named: the client loads its model straight into ecx)
 // 0x733590
@@ -1079,7 +1079,7 @@ bool MessageChatstreamPacketClass::Process_Packet(void *instance)  // NAME 5 [in
 	SpaceClientClass *sclient = (SpaceClientClass *)instance;
 	AvatarClass *avatar = sclient->Unknown_74C840(ShipID);  // NAME 2 builder
 	if (avatar) {
-		avatar->Unknown_784B80(ChatString, Chatsize, true);
+		avatar->Play_Chat_Stream(ChatString, Chatsize, true);
 		if (Color == 3 || Color == 4) {
 			if (sclient->Get_Avatar_ID() != ShipID && sclient->ChatPanel) {
 				sclient->ChatPanel->Unknown_563910(ShipID, false);
@@ -2576,7 +2576,7 @@ bool ClientChatEventPacketClass::Process_Packet(void *instance)
 				ClientObjectClass *object;
 				unsigned id;
 				if (Unknown78 && (object = sclient->Find_Object(name)) != NULL && (avatar = sclient->Unknown_74C840(id = object->GameID)) != NULL) {
-					avatar->Unknown_784B80(Unknown74, Unknown78, true);
+					avatar->Play_Chat_Stream(Unknown74, Unknown78, true);
 					if (sclient->AvatarID == id) return(true);
 					if (sclient->ChatPanel) {
 						sclient->ChatPanel->Unknown_563910(id, false);
@@ -3436,7 +3436,7 @@ bool RecustomizeAvatarStartPacketClass::Process_Packet(void *instance)
 	StarbaseAvatarCreationInterface *avatar_ui = sclient->StarbaseView->AvatarUI.Peek();	// NAME 2 builder: what it holds
 
 	FAIL_IF(!avatar_ui) return(true);
-	avatar_ui->Unknown_551C40(Cost);
+	avatar_ui->Set_Recustomization_Cost(Cost);
 	return(true);
 }
 

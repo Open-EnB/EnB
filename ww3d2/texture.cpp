@@ -76,6 +76,10 @@ static unsigned TexturesAppliedPerFrame;
 static unsigned UnknownTexturesAppliedLastFrame;
 const unsigned MAX_TEXTURES_APPLIED_PER_FRAME=2;
 
+extern unsigned _MinTextureFilters[MAX_TEXTURE_STAGES][TextureClass::FILTER_TYPE_COUNT];
+extern unsigned _MagTextureFilters[MAX_TEXTURE_STAGES][TextureClass::FILTER_TYPE_COUNT];
+extern unsigned _MipMapFilters[MAX_TEXTURE_STAGES][TextureClass::FILTER_TYPE_COUNT];
+
 
 /*!
  * KM General base constructor for texture classes
@@ -134,6 +138,270 @@ TextureBaseClass::~TextureBaseClass(void)
 
 
 
+
+/*************************************************************************
+**                             TextureClass
+*************************************************************************/
+TextureClass::TextureClass
+(
+	unsigned width, 
+	unsigned height, 
+	WW3DFormat format, 
+	MipCountType mip_level_count, 
+	PoolType pool,
+	bool rendertarget
+)
+:	TextureBaseClass(width, height, mip_level_count, pool, rendertarget),
+	TextureMinFilter(FILTER_TYPE_DEFAULT),
+	TextureMagFilter(FILTER_TYPE_DEFAULT),
+	MipMapFilter((mip_level_count!=MIP_LEVELS_1) ? FILTER_TYPE_DEFAULT : FILTER_TYPE_NONE),
+	UAddressMode(TEXTURE_ADDRESS_REPEAT),
+	VAddressMode(TEXTURE_ADDRESS_REPEAT),
+	TextureFormat(format)
+{
+	Initialized=true;
+	IsProcedural=true;
+
+	switch (format) 
+	{
+	case WW3D_FORMAT_DXT1:
+	case WW3D_FORMAT_DXT2:
+	case WW3D_FORMAT_DXT3:
+	case WW3D_FORMAT_DXT4:
+	case WW3D_FORMAT_DXT5:
+		IsCompressionAllowed=true;
+		break;
+	default : break;
+	}
+		
+	D3DPOOL d3dpool=(D3DPOOL)0;
+	switch(pool)
+	{
+	case POOL_DEFAULT		: d3dpool=D3DPOOL_DEFAULT; break;
+	case POOL_MANAGED		: d3dpool=D3DPOOL_MANAGED; break;
+	case POOL_SYSTEMMEM	: d3dpool=D3DPOOL_SYSTEMMEM; break;
+	default: WWASSERT(0);
+	}
+
+	Poke_Texture
+	(
+		DX8Wrapper::_Create_DX8_Texture
+		(
+			width, 
+			height, 
+			format, 
+			mip_level_count,
+			d3dpool,
+			rendertarget
+		)
+	);
+
+	if (pool==POOL_DEFAULT)
+	{
+		Set_Dirty();
+		DX8TextureTrackerClass *track=new DX8TextureTrackerClass
+		(
+			width, 
+			height, 
+			format, 
+			mip_level_count,
+			this,
+			rendertarget
+		);
+		DX8TextureManagerClass::Add(track);
+	}
+	LastAccessed=WW3D::Get_Sync_Time();
+}
+
+
+
+// ----------------------------------------------------------------------------
+TextureClass::TextureClass
+(
+	const char *name,
+	const char *full_path,
+	MipCountType mip_level_count,
+	WW3DFormat texture_format,
+	bool allow_compression
+)
+:	TextureBaseClass(0, 0, mip_level_count),
+	TextureMinFilter(FILTER_TYPE_DEFAULT),
+	TextureMagFilter(FILTER_TYPE_DEFAULT),
+	MipMapFilter((mip_level_count!=MIP_LEVELS_1) ? FILTER_TYPE_DEFAULT : FILTER_TYPE_NONE),
+	UAddressMode(TEXTURE_ADDRESS_REPEAT),
+	VAddressMode(TEXTURE_ADDRESS_REPEAT),
+	TextureFormat(texture_format)
+{
+	IsCompressionAllowed=allow_compression;
+	InactivationTime=DEFAULT_INACTIVATION_TIME;		// Default inactivation time 30 seconds
+
+	switch (TextureFormat) 
+	{
+	case WW3D_FORMAT_DXT1:
+	case WW3D_FORMAT_DXT2:
+	case WW3D_FORMAT_DXT3:
+	case WW3D_FORMAT_DXT4:
+	case WW3D_FORMAT_DXT5:
+		IsCompressionAllowed=true;
+		break;
+	case WW3D_FORMAT_U8V8:		// Bumpmap
+	case WW3D_FORMAT_L6V5U5:	// Bumpmap
+	case WW3D_FORMAT_X8L8V8U8:	// Bumpmap
+		// If requesting bumpmap format that isn't available we'll just return the surface in whatever color
+		// format the texture file is in. (This is illegal case, the format support should always be queried
+		// before creating a bump texture!)
+		if (!DX8Wrapper::Is_Initted() || !DX8Wrapper::Get_Current_Caps()->Support_Texture_Format(TextureFormat)) 
+		{
+			TextureFormat=WW3D_FORMAT_UNKNOWN;
+		}
+		// If bump format is valid, make sure compression is not allowed so that we don't even attempt to load
+		// from a compressed file (quality isn't good enough for bump map). Also disable mipmapping.
+		else 
+		{
+			IsCompressionAllowed=false;
+			MipLevelCount=MIP_LEVELS_1;
+			Set_Mip_Mapping(FILTER_TYPE_NONE);
+		}
+		break;
+	default:	break;
+	}
+
+	WWASSERT_PRINT(name && name[0], "TextureClass CTor: NULL or empty texture name\n");
+	int len=strlen(name);
+	for (int i=0;i<len;++i) 
+	{
+		if (name[i]=='+') 
+		{
+			IsLightmap=true;
+
+			// Set bilinear filtering for lightmaps (they are very stretched and
+			// low detail so we don't care for anisotropic or trilinear filtering...)
+			TextureMinFilter=FILTER_TYPE_FAST;
+			TextureMagFilter=FILTER_TYPE_FAST;
+			if (mip_level_count!=MIP_LEVELS_1) MipMapFilter=FILTER_TYPE_FAST;
+			break;
+		}
+	}
+	Set_Texture_Name(name);
+	Set_Full_Path(full_path);
+	WWASSERT(name[0]!='\0');
+	if (!WW3D::Is_Texturing_Enabled()) 
+	{
+		Initialized=true;
+		Poke_Texture(NULL);
+	}
+
+	// Find original size from the thumbnail (but don't create thumbnail texture yet!)
+	ThumbnailClass* thumb=ThumbnailManagerClass::Peek_Thumbnail_Instance_From_Any_Manager(Get_Full_Path());
+	if (thumb) 
+	{
+		Width=thumb->Get_Original_Texture_Width();
+		Height=thumb->Get_Original_Texture_Height();
+ 		if (MipLevelCount!=MIP_LEVELS_1) {
+ 			MipLevelCount=(MipCountType)thumb->Get_Original_Texture_Mip_Level_Count();
+ 		}
+	}
+
+	LastAccessed=WW3D::Get_Sync_Time();
+
+	// If the thumbnails are not enabled, init the texture at this point to avoid stalling when the
+	// mesh is rendered.
+	if (!WW3D::Get_Thumbnail_Enabled()) 
+	{
+		if (TextureLoader::Is_DX8_Thread()) 
+		{
+			Init();
+		}
+	}
+}
+
+// ----------------------------------------------------------------------------
+TextureClass::TextureClass
+(
+	SurfaceClass *surface, 
+	MipCountType mip_level_count
+)
+:  TextureBaseClass(0,0,mip_level_count),
+	TextureMinFilter(FILTER_TYPE_DEFAULT),
+	TextureMagFilter(FILTER_TYPE_DEFAULT),
+	MipMapFilter((mip_level_count!=MIP_LEVELS_1) ? FILTER_TYPE_DEFAULT : FILTER_TYPE_NONE),
+	UAddressMode(TEXTURE_ADDRESS_REPEAT),
+	VAddressMode(TEXTURE_ADDRESS_REPEAT),
+	TextureFormat(surface->Get_Surface_Format())
+{
+	IsProcedural=true;
+	Initialized=true;
+
+	SurfaceClass::SurfaceDescription sd;
+	surface->Get_Description(sd);
+	Width=sd.Width;
+	Height=sd.Height;
+	switch (sd.Format) 
+	{
+	case WW3D_FORMAT_DXT1:
+	case WW3D_FORMAT_DXT2:
+	case WW3D_FORMAT_DXT3:
+	case WW3D_FORMAT_DXT4:
+	case WW3D_FORMAT_DXT5:
+		IsCompressionAllowed=true;
+		break;
+	default: break;
+	}
+
+	Poke_Texture
+	(
+		DX8Wrapper::_Create_DX8_Texture
+		(
+			surface->Peek_D3D_Surface(), 
+			mip_level_count
+		)
+	);
+	LastAccessed=WW3D::Get_Sync_Time();
+}
+
+// ----------------------------------------------------------------------------
+TextureClass::TextureClass(IDirect3DBaseTexture8* d3d_texture)
+:	TextureBaseClass
+	(
+		0,
+		0,
+		((MipCountType)d3d_texture->GetLevelCount())
+	),
+	TextureMinFilter(FILTER_TYPE_DEFAULT),
+	TextureMagFilter(FILTER_TYPE_DEFAULT),
+	MipMapFilter((d3d_texture->GetLevelCount()!=1) ? FILTER_TYPE_DEFAULT : FILTER_TYPE_NONE),
+	UAddressMode(TEXTURE_ADDRESS_REPEAT),
+	VAddressMode(TEXTURE_ADDRESS_REPEAT)
+{
+	Initialized=true;
+	IsProcedural=true;
+	
+	// E&B: stores and AddRefs the texture itself, as Renegade does (0x94B660: no Release of an old
+	// texture and no LastAccessed store, i.e. no inlined Set_D3D_Base_Texture)
+	D3DTexture=d3d_texture;
+	D3DTexture->AddRef();
+	IDirect3DSurface8* surface;
+	DX8_ErrorCode(Peek_D3D_Texture()->GetSurfaceLevel(0,&surface));
+	D3DSURFACE_DESC d3d_desc;
+	::ZeroMemory(&d3d_desc, sizeof(D3DSURFACE_DESC));
+	DX8_ErrorCode(surface->GetDesc(&d3d_desc));
+	Width=d3d_desc.Width;
+	Height=d3d_desc.Height;
+	TextureFormat=D3DFormat_To_WW3DFormat(d3d_desc.Format);
+	switch (TextureFormat) 
+	{
+	case WW3D_FORMAT_DXT1:
+	case WW3D_FORMAT_DXT2:
+	case WW3D_FORMAT_DXT3:
+	case WW3D_FORMAT_DXT4:
+	case WW3D_FORMAT_DXT5:
+		IsCompressionAllowed=true;
+		break;
+	default: break;
+	}
+
+	LastAccessed=WW3D::Get_Sync_Time();
+}
 
 //**********************************************************************************************
 //! Invalidate old unused textures
@@ -194,6 +462,52 @@ unsigned TextureBaseClass::Unknown_Get_Textures_Applied_Last_Frame()
 
 
 
+
+//**********************************************************************************************
+//! Initialise the texture
+/*! 
+*/
+void TextureClass::Init()
+{
+	// If the texture has already been initialised we should exit now
+	if (Initialized) return;
+
+	WWPROFILE("TextureClass::Init");
+
+	// If the texture has recently been inactivated, increase the inactivation time (this texture obviously
+	// should not have been inactivated yet).
+	if (InactivationTime && LastInactivationSyncTime) 
+	{
+		if ((WW3D::Get_Sync_Time()-LastInactivationSyncTime)<InactivationTime) 
+		{
+			ExtendedInactivationTime=3*InactivationTime;
+		}
+		LastInactivationSyncTime=0;
+	}
+
+
+	if (!Peek_D3D_Base_Texture()) 
+	{
+		if (!WW3D::Get_Thumbnail_Enabled() || MipLevelCount==MIP_LEVELS_1) 
+		{
+//		if (MipLevelCount==MIP_LEVELS_1) {
+			TextureLoader::Request_Foreground_Loading(this);
+		}
+		else 
+		{
+			WW3DFormat format=TextureFormat;
+			Load_Locked_Surface();
+			TextureFormat=format;
+		}
+	}
+
+	if (!Initialized) 
+	{
+		TextureLoader::Request_Background_Loading(this);
+	}
+
+	LastAccessed=WW3D::Get_Sync_Time();
+}
 
 //**********************************************************************************************
 //! Invalidate this texture
@@ -338,6 +652,56 @@ void TextureBaseClass::Set_Texture_Name(const char * name)
 
 
 //**********************************************************************************************
+//! Get surface from mip level
+/*! 
+*/
+SurfaceClass *TextureClass::Get_Surface_Level(unsigned int level)
+{
+	if (!Peek_D3D_Texture()) 
+	{
+		WWASSERT_PRINT(0, "Get_Surface_Level: D3DTexture is NULL!\n");
+		return 0;
+	}
+
+	IDirect3DSurface8 *d3d_surface = NULL;
+	DX8_ErrorCode(Peek_D3D_Texture()->GetSurfaceLevel(level, &d3d_surface));
+	SurfaceClass *surface = new SurfaceClass(d3d_surface);
+	d3d_surface->Release();
+
+	return surface;
+}
+
+//**********************************************************************************************
+//! Get surface description for a mip level
+/*!
+*/
+void TextureClass::Get_Level_Description( SurfaceClass::SurfaceDescription & desc, unsigned int level )
+{
+	SurfaceClass * surf = Get_Surface_Level(level);
+	if (surf != NULL) {
+		surf->Get_Description(desc);
+	}
+	REF_PTR_RELEASE(surf);
+}
+
+//**********************************************************************************************
+//! Get D3D surface from mip level
+/*! 
+*/
+IDirect3DSurface8 *TextureClass::Get_D3D_Surface_Level(unsigned int level)
+{
+	if (!Peek_D3D_Texture()) 
+	{
+		WWASSERT_PRINT(0, "Get_D3D_Surface_Level: D3DTexture is NULL!\n");
+		return 0;
+	}
+
+	IDirect3DSurface8 *d3d_surface = NULL;
+	DX8_ErrorCode(Peek_D3D_Texture()->GetSurfaceLevel(level, &d3d_surface));
+	return d3d_surface;
+}
+
+//**********************************************************************************************
 //! Get priority
 /*! 
 */
@@ -403,6 +767,106 @@ unsigned TextureBaseClass::Get_Reduction() const
 
 
 //**********************************************************************************************
+//! Apply texture states
+/*! 
+*/
+void TextureClass::Apply(unsigned int stage)
+{
+	// Initialization needs to be done when texture is used if it hasn't been done before.
+	// XBOX always initializes textures at creation time.
+	if (!Initialized) 
+	{
+		// E&B: the "battlefield" code Zero Hour comments out, gated on triangle drawing and thumbnails (0x94BC80)
+		if (MipLevelCount==MIP_LEVELS_1) 
+		{
+			Init();
+		}
+		else if (DX8Wrapper::_Is_Triangle_Draw_Enabled() && TexturesAppliedPerFrame>=MAX_TEXTURES_APPLIED_PER_FRAME && WW3D::Get_Thumbnail_Enabled()) 
+		{
+			if (!Peek_D3D_Base_Texture()) 
+			{
+				WW3DFormat format=TextureFormat;
+				Load_Locked_Surface();
+				TextureFormat=format;
+			}
+		}
+		else 
+		{
+			TexturesAppliedPerFrame++;
+			Init();
+		}
+
+		/* was in battlefield// Non-thumbnailed textures are always initialized when used
+		if (MipLevelCount==MIP_LEVELS_1) 
+		{
+		}
+		// Thumbnailed textures have delayed initialization and a background loading system
+		else 
+		{
+			// Limit the number of texture initializations per frame to reduce stuttering
+			if (TexturesAppliedPerFrame<MAX_TEXTURES_APPLIED_PER_FRAME) 
+			{
+				TexturesAppliedPerFrame++;
+				Init();
+			}
+			else 
+			{
+				// If texture can't be initialized in this frame, at least make sure we have the thumbnail.
+				if (!Peek_Texture()) 
+				{
+					WW3DFormat format=TextureFormat;
+					Load_Locked_Surface();
+					TextureFormat=format;
+				}
+			}
+		}*/
+	}
+	LastAccessed=WW3D::Get_Sync_Time();
+
+	DX8_RECORD_TEXTURE(this);
+
+	// Set texture itself
+	if (WW3D::Is_Texturing_Enabled()) 
+	{
+		DX8Wrapper::Set_DX8_Texture(stage, D3DTexture);
+	}
+	else 
+	{
+		DX8Wrapper::Set_DX8_Texture(stage, NULL);
+	}
+
+	// E&B: the filter states set here, as Renegade does (0x94BC80 inlines them; Zero Hour's
+	// TextureFilterClass::Apply is its 08/05/02 redesign)
+	DX8Wrapper::Set_DX8_Texture_Stage_State(stage,D3DTSS_MINFILTER,_MinTextureFilters[stage][TextureMinFilter]);
+	DX8Wrapper::Set_DX8_Texture_Stage_State(stage,D3DTSS_MAGFILTER,_MagTextureFilters[stage][TextureMagFilter]);
+	DX8Wrapper::Set_DX8_Texture_Stage_State(stage,D3DTSS_MIPFILTER,_MipMapFilters[stage][MipMapFilter]);
+
+	switch (Get_U_Addr_Mode()) {
+
+		case TEXTURE_ADDRESS_REPEAT:
+			DX8Wrapper::Set_DX8_Texture_Stage_State(stage, D3DTSS_ADDRESSU, D3DTADDRESS_WRAP);
+			break;
+
+		case TEXTURE_ADDRESS_CLAMP:
+			DX8Wrapper::Set_DX8_Texture_Stage_State(stage, D3DTSS_ADDRESSU, D3DTADDRESS_CLAMP);
+			break;
+
+	}
+
+	switch (Get_V_Addr_Mode()) {
+
+		case TEXTURE_ADDRESS_REPEAT:
+			DX8Wrapper::Set_DX8_Texture_Stage_State(stage, D3DTSS_ADDRESSV, D3DTADDRESS_WRAP);
+			break;
+
+		case TEXTURE_ADDRESS_CLAMP:
+			DX8Wrapper::Set_DX8_Texture_Stage_State(stage, D3DTSS_ADDRESSV, D3DTADDRESS_CLAMP);
+			break;
+
+	}
+}
+
+//**********************************************************************************************
 //! Apply NULL texture state
 /*! 
 */
@@ -411,6 +875,44 @@ void TextureBaseClass::Apply_Null(unsigned int stage)
 	// This function sets the render states for a "NULL" texture
 	DX8Wrapper::Set_DX8_Texture(stage, NULL);
 }
+
+//**********************************************************************************************
+//! Apply new surface to texture
+/*! 
+*/
+void TextureClass::Apply_New_Surface
+(
+	IDirect3DBaseTexture8* d3d_texture,
+	bool initialized,
+	bool disable_auto_invalidation
+)
+{
+	IDirect3DBaseTexture8* d3d_tex=Peek_D3D_Base_Texture();
+
+	if (d3d_tex) d3d_tex->Release();
+
+	Poke_Texture(d3d_texture);//TextureLoadTask->Peek_D3D_Texture();
+	d3d_texture->AddRef();
+
+	if (initialized) Initialized=true;
+	if (disable_auto_invalidation) InactivationTime = 0;
+
+	WWASSERT(d3d_texture);
+	IDirect3DSurface8* surface;
+	DX8_ErrorCode(((IDirect3DTexture8*)d3d_texture)->GetSurfaceLevel(0,&surface));
+	D3DSURFACE_DESC d3d_desc;
+	::ZeroMemory(&d3d_desc, sizeof(D3DSURFACE_DESC));
+	DX8_ErrorCode(surface->GetDesc(&d3d_desc));
+	if (initialized) 
+	{
+		TextureFormat=D3DFormat_To_WW3DFormat(d3d_desc.Format);
+		Width=d3d_desc.Width;
+		Height=d3d_desc.Height;
+	}
+	surface->Release();
+
+}
+
 
 // ----------------------------------------------------------------------------
 // Setting HSV_Shift value is always relative to the original texture. This function invalidates the
@@ -784,504 +1286,6 @@ void TextureClass::_Set_Default_Mip_Filter(FilterType filter)
 	{
 		_MipMapFilters[i][FILTER_TYPE_DEFAULT]=_MipMapFilters[i][filter];
 	}
-}
-
-/*************************************************************************
-**                             TextureClass
-*************************************************************************/
-TextureClass::TextureClass
-(
-	unsigned width, 
-	unsigned height, 
-	WW3DFormat format, 
-	MipCountType mip_level_count, 
-	PoolType pool,
-	bool rendertarget
-)
-:	TextureBaseClass(width, height, mip_level_count, pool, rendertarget),
-	TextureMinFilter(FILTER_TYPE_DEFAULT),
-	TextureMagFilter(FILTER_TYPE_DEFAULT),
-	MipMapFilter((mip_level_count!=MIP_LEVELS_1) ? FILTER_TYPE_DEFAULT : FILTER_TYPE_NONE),
-	UAddressMode(TEXTURE_ADDRESS_REPEAT),
-	VAddressMode(TEXTURE_ADDRESS_REPEAT),
-	TextureFormat(format)
-{
-	Initialized=true;
-	IsProcedural=true;
-
-	switch (format) 
-	{
-	case WW3D_FORMAT_DXT1:
-	case WW3D_FORMAT_DXT2:
-	case WW3D_FORMAT_DXT3:
-	case WW3D_FORMAT_DXT4:
-	case WW3D_FORMAT_DXT5:
-		IsCompressionAllowed=true;
-		break;
-	default : break;
-	}
-		
-	D3DPOOL d3dpool=(D3DPOOL)0;
-	switch(pool)
-	{
-	case POOL_DEFAULT		: d3dpool=D3DPOOL_DEFAULT; break;
-	case POOL_MANAGED		: d3dpool=D3DPOOL_MANAGED; break;
-	case POOL_SYSTEMMEM	: d3dpool=D3DPOOL_SYSTEMMEM; break;
-	default: WWASSERT(0);
-	}
-
-	Poke_Texture
-	(
-		DX8Wrapper::_Create_DX8_Texture
-		(
-			width, 
-			height, 
-			format, 
-			mip_level_count,
-			d3dpool,
-			rendertarget
-		)
-	);
-
-	if (pool==POOL_DEFAULT)
-	{
-		Set_Dirty();
-		DX8TextureTrackerClass *track=new DX8TextureTrackerClass
-		(
-			width, 
-			height, 
-			format, 
-			mip_level_count,
-			this,
-			rendertarget
-		);
-		DX8TextureManagerClass::Add(track);
-	}
-	LastAccessed=WW3D::Get_Sync_Time();
-}
-
-
-
-// ----------------------------------------------------------------------------
-TextureClass::TextureClass
-(
-	const char *name,
-	const char *full_path,
-	MipCountType mip_level_count,
-	WW3DFormat texture_format,
-	bool allow_compression
-)
-:	TextureBaseClass(0, 0, mip_level_count),
-	TextureMinFilter(FILTER_TYPE_DEFAULT),
-	TextureMagFilter(FILTER_TYPE_DEFAULT),
-	MipMapFilter((mip_level_count!=MIP_LEVELS_1) ? FILTER_TYPE_DEFAULT : FILTER_TYPE_NONE),
-	UAddressMode(TEXTURE_ADDRESS_REPEAT),
-	VAddressMode(TEXTURE_ADDRESS_REPEAT),
-	TextureFormat(texture_format)
-{
-	IsCompressionAllowed=allow_compression;
-	InactivationTime=DEFAULT_INACTIVATION_TIME;		// Default inactivation time 30 seconds
-
-	switch (TextureFormat) 
-	{
-	case WW3D_FORMAT_DXT1:
-	case WW3D_FORMAT_DXT2:
-	case WW3D_FORMAT_DXT3:
-	case WW3D_FORMAT_DXT4:
-	case WW3D_FORMAT_DXT5:
-		IsCompressionAllowed=true;
-		break;
-	case WW3D_FORMAT_U8V8:		// Bumpmap
-	case WW3D_FORMAT_L6V5U5:	// Bumpmap
-	case WW3D_FORMAT_X8L8V8U8:	// Bumpmap
-		// If requesting bumpmap format that isn't available we'll just return the surface in whatever color
-		// format the texture file is in. (This is illegal case, the format support should always be queried
-		// before creating a bump texture!)
-		if (!DX8Wrapper::Is_Initted() || !DX8Wrapper::Get_Current_Caps()->Support_Texture_Format(TextureFormat)) 
-		{
-			TextureFormat=WW3D_FORMAT_UNKNOWN;
-		}
-		// If bump format is valid, make sure compression is not allowed so that we don't even attempt to load
-		// from a compressed file (quality isn't good enough for bump map). Also disable mipmapping.
-		else 
-		{
-			IsCompressionAllowed=false;
-			MipLevelCount=MIP_LEVELS_1;
-			Set_Mip_Mapping(FILTER_TYPE_NONE);
-		}
-		break;
-	default:	break;
-	}
-
-	WWASSERT_PRINT(name && name[0], "TextureClass CTor: NULL or empty texture name\n");
-	int len=strlen(name);
-	for (int i=0;i<len;++i) 
-	{
-		if (name[i]=='+') 
-		{
-			IsLightmap=true;
-
-			// Set bilinear filtering for lightmaps (they are very stretched and
-			// low detail so we don't care for anisotropic or trilinear filtering...)
-			TextureMinFilter=FILTER_TYPE_FAST;
-			TextureMagFilter=FILTER_TYPE_FAST;
-			if (mip_level_count!=MIP_LEVELS_1) MipMapFilter=FILTER_TYPE_FAST;
-			break;
-		}
-	}
-	Set_Texture_Name(name);
-	Set_Full_Path(full_path);
-	WWASSERT(name[0]!='\0');
-	if (!WW3D::Is_Texturing_Enabled()) 
-	{
-		Initialized=true;
-		Poke_Texture(NULL);
-	}
-
-	// Find original size from the thumbnail (but don't create thumbnail texture yet!)
-	ThumbnailClass* thumb=ThumbnailManagerClass::Peek_Thumbnail_Instance_From_Any_Manager(Get_Full_Path());
-	if (thumb) 
-	{
-		Width=thumb->Get_Original_Texture_Width();
-		Height=thumb->Get_Original_Texture_Height();
- 		if (MipLevelCount!=MIP_LEVELS_1) {
- 			MipLevelCount=(MipCountType)thumb->Get_Original_Texture_Mip_Level_Count();
- 		}
-	}
-
-	LastAccessed=WW3D::Get_Sync_Time();
-
-	// If the thumbnails are not enabled, init the texture at this point to avoid stalling when the
-	// mesh is rendered.
-	if (!WW3D::Get_Thumbnail_Enabled()) 
-	{
-		if (TextureLoader::Is_DX8_Thread()) 
-		{
-			Init();
-		}
-	}
-}
-
-// ----------------------------------------------------------------------------
-TextureClass::TextureClass
-(
-	SurfaceClass *surface, 
-	MipCountType mip_level_count
-)
-:  TextureBaseClass(0,0,mip_level_count),
-	TextureMinFilter(FILTER_TYPE_DEFAULT),
-	TextureMagFilter(FILTER_TYPE_DEFAULT),
-	MipMapFilter((mip_level_count!=MIP_LEVELS_1) ? FILTER_TYPE_DEFAULT : FILTER_TYPE_NONE),
-	UAddressMode(TEXTURE_ADDRESS_REPEAT),
-	VAddressMode(TEXTURE_ADDRESS_REPEAT),
-	TextureFormat(surface->Get_Surface_Format())
-{
-	IsProcedural=true;
-	Initialized=true;
-
-	SurfaceClass::SurfaceDescription sd;
-	surface->Get_Description(sd);
-	Width=sd.Width;
-	Height=sd.Height;
-	switch (sd.Format) 
-	{
-	case WW3D_FORMAT_DXT1:
-	case WW3D_FORMAT_DXT2:
-	case WW3D_FORMAT_DXT3:
-	case WW3D_FORMAT_DXT4:
-	case WW3D_FORMAT_DXT5:
-		IsCompressionAllowed=true;
-		break;
-	default: break;
-	}
-
-	Poke_Texture
-	(
-		DX8Wrapper::_Create_DX8_Texture
-		(
-			surface->Peek_D3D_Surface(), 
-			mip_level_count
-		)
-	);
-	LastAccessed=WW3D::Get_Sync_Time();
-}
-
-// ----------------------------------------------------------------------------
-TextureClass::TextureClass(IDirect3DBaseTexture8* d3d_texture)
-:	TextureBaseClass
-	(
-		0,
-		0,
-		((MipCountType)d3d_texture->GetLevelCount())
-	),
-	TextureMinFilter(FILTER_TYPE_DEFAULT),
-	TextureMagFilter(FILTER_TYPE_DEFAULT),
-	MipMapFilter((d3d_texture->GetLevelCount()!=1) ? FILTER_TYPE_DEFAULT : FILTER_TYPE_NONE),
-	UAddressMode(TEXTURE_ADDRESS_REPEAT),
-	VAddressMode(TEXTURE_ADDRESS_REPEAT)
-{
-	Initialized=true;
-	IsProcedural=true;
-	
-	// E&B: stores and AddRefs the texture itself, as Renegade does (0x94B660: no Release of an old
-	// texture and no LastAccessed store, i.e. no inlined Set_D3D_Base_Texture)
-	D3DTexture=d3d_texture;
-	D3DTexture->AddRef();
-	IDirect3DSurface8* surface;
-	DX8_ErrorCode(Peek_D3D_Texture()->GetSurfaceLevel(0,&surface));
-	D3DSURFACE_DESC d3d_desc;
-	::ZeroMemory(&d3d_desc, sizeof(D3DSURFACE_DESC));
-	DX8_ErrorCode(surface->GetDesc(&d3d_desc));
-	Width=d3d_desc.Width;
-	Height=d3d_desc.Height;
-	TextureFormat=D3DFormat_To_WW3DFormat(d3d_desc.Format);
-	switch (TextureFormat) 
-	{
-	case WW3D_FORMAT_DXT1:
-	case WW3D_FORMAT_DXT2:
-	case WW3D_FORMAT_DXT3:
-	case WW3D_FORMAT_DXT4:
-	case WW3D_FORMAT_DXT5:
-		IsCompressionAllowed=true;
-		break;
-	default: break;
-	}
-
-	LastAccessed=WW3D::Get_Sync_Time();
-}
-
-//**********************************************************************************************
-//! Initialise the texture
-/*! 
-*/
-void TextureClass::Init()
-{
-	// If the texture has already been initialised we should exit now
-	if (Initialized) return;
-
-	WWPROFILE("TextureClass::Init");
-
-	// If the texture has recently been inactivated, increase the inactivation time (this texture obviously
-	// should not have been inactivated yet).
-	if (InactivationTime && LastInactivationSyncTime) 
-	{
-		if ((WW3D::Get_Sync_Time()-LastInactivationSyncTime)<InactivationTime) 
-		{
-			ExtendedInactivationTime=3*InactivationTime;
-		}
-		LastInactivationSyncTime=0;
-	}
-
-
-	if (!Peek_D3D_Base_Texture()) 
-	{
-		if (!WW3D::Get_Thumbnail_Enabled() || MipLevelCount==MIP_LEVELS_1) 
-		{
-//		if (MipLevelCount==MIP_LEVELS_1) {
-			TextureLoader::Request_Foreground_Loading(this);
-		}
-		else 
-		{
-			WW3DFormat format=TextureFormat;
-			Load_Locked_Surface();
-			TextureFormat=format;
-		}
-	}
-
-	if (!Initialized) 
-	{
-		TextureLoader::Request_Background_Loading(this);
-	}
-
-	LastAccessed=WW3D::Get_Sync_Time();
-}
-
-//**********************************************************************************************
-//! Apply new surface to texture
-/*! 
-*/
-void TextureClass::Apply_New_Surface
-(
-	IDirect3DBaseTexture8* d3d_texture,
-	bool initialized,
-	bool disable_auto_invalidation
-)
-{
-	IDirect3DBaseTexture8* d3d_tex=Peek_D3D_Base_Texture();
-
-	if (d3d_tex) d3d_tex->Release();
-
-	Poke_Texture(d3d_texture);//TextureLoadTask->Peek_D3D_Texture();
-	d3d_texture->AddRef();
-
-	if (initialized) Initialized=true;
-	if (disable_auto_invalidation) InactivationTime = 0;
-
-	WWASSERT(d3d_texture);
-	IDirect3DSurface8* surface;
-	DX8_ErrorCode(((IDirect3DTexture8*)d3d_texture)->GetSurfaceLevel(0,&surface));
-	D3DSURFACE_DESC d3d_desc;
-	::ZeroMemory(&d3d_desc, sizeof(D3DSURFACE_DESC));
-	DX8_ErrorCode(surface->GetDesc(&d3d_desc));
-	if (initialized) 
-	{
-		TextureFormat=D3DFormat_To_WW3DFormat(d3d_desc.Format);
-		Width=d3d_desc.Width;
-		Height=d3d_desc.Height;
-	}
-	surface->Release();
-
-}
-
-
-//**********************************************************************************************
-//! Apply texture states
-/*! 
-*/
-void TextureClass::Apply(unsigned int stage)
-{
-	// Initialization needs to be done when texture is used if it hasn't been done before.
-	// XBOX always initializes textures at creation time.
-	if (!Initialized) 
-	{
-		// E&B: the "battlefield" code Zero Hour comments out, gated on triangle drawing and thumbnails (0x94BC80)
-		if (MipLevelCount==MIP_LEVELS_1) 
-		{
-			Init();
-		}
-		else if (DX8Wrapper::_Is_Triangle_Draw_Enabled() && TexturesAppliedPerFrame>=MAX_TEXTURES_APPLIED_PER_FRAME && WW3D::Get_Thumbnail_Enabled()) 
-		{
-			if (!Peek_D3D_Base_Texture()) 
-			{
-				WW3DFormat format=TextureFormat;
-				Load_Locked_Surface();
-				TextureFormat=format;
-			}
-		}
-		else 
-		{
-			TexturesAppliedPerFrame++;
-			Init();
-		}
-
-		/* was in battlefield// Non-thumbnailed textures are always initialized when used
-		if (MipLevelCount==MIP_LEVELS_1) 
-		{
-		}
-		// Thumbnailed textures have delayed initialization and a background loading system
-		else 
-		{
-			// Limit the number of texture initializations per frame to reduce stuttering
-			if (TexturesAppliedPerFrame<MAX_TEXTURES_APPLIED_PER_FRAME) 
-			{
-				TexturesAppliedPerFrame++;
-				Init();
-			}
-			else 
-			{
-				// If texture can't be initialized in this frame, at least make sure we have the thumbnail.
-				if (!Peek_Texture()) 
-				{
-					WW3DFormat format=TextureFormat;
-					Load_Locked_Surface();
-					TextureFormat=format;
-				}
-			}
-		}*/
-	}
-	LastAccessed=WW3D::Get_Sync_Time();
-
-	DX8_RECORD_TEXTURE(this);
-
-	// Set texture itself
-	if (WW3D::Is_Texturing_Enabled()) 
-	{
-		DX8Wrapper::Set_DX8_Texture(stage, D3DTexture);
-	}
-	else 
-	{
-		DX8Wrapper::Set_DX8_Texture(stage, NULL);
-	}
-
-	// E&B: the filter states set here, as Renegade does (0x94BC80 inlines them; Zero Hour's
-	// TextureFilterClass::Apply is its 08/05/02 redesign)
-	DX8Wrapper::Set_DX8_Texture_Stage_State(stage,D3DTSS_MINFILTER,_MinTextureFilters[stage][TextureMinFilter]);
-	DX8Wrapper::Set_DX8_Texture_Stage_State(stage,D3DTSS_MAGFILTER,_MagTextureFilters[stage][TextureMagFilter]);
-	DX8Wrapper::Set_DX8_Texture_Stage_State(stage,D3DTSS_MIPFILTER,_MipMapFilters[stage][MipMapFilter]);
-
-	switch (Get_U_Addr_Mode()) {
-
-		case TEXTURE_ADDRESS_REPEAT:
-			DX8Wrapper::Set_DX8_Texture_Stage_State(stage, D3DTSS_ADDRESSU, D3DTADDRESS_WRAP);
-			break;
-
-		case TEXTURE_ADDRESS_CLAMP:
-			DX8Wrapper::Set_DX8_Texture_Stage_State(stage, D3DTSS_ADDRESSU, D3DTADDRESS_CLAMP);
-			break;
-
-	}
-
-	switch (Get_V_Addr_Mode()) {
-
-		case TEXTURE_ADDRESS_REPEAT:
-			DX8Wrapper::Set_DX8_Texture_Stage_State(stage, D3DTSS_ADDRESSV, D3DTADDRESS_WRAP);
-			break;
-
-		case TEXTURE_ADDRESS_CLAMP:
-			DX8Wrapper::Set_DX8_Texture_Stage_State(stage, D3DTSS_ADDRESSV, D3DTADDRESS_CLAMP);
-			break;
-
-	}
-}
-
-//**********************************************************************************************
-//! Get surface from mip level
-/*! 
-*/
-SurfaceClass *TextureClass::Get_Surface_Level(unsigned int level)
-{
-	if (!Peek_D3D_Texture()) 
-	{
-		WWASSERT_PRINT(0, "Get_Surface_Level: D3DTexture is NULL!\n");
-		return 0;
-	}
-
-	IDirect3DSurface8 *d3d_surface = NULL;
-	DX8_ErrorCode(Peek_D3D_Texture()->GetSurfaceLevel(level, &d3d_surface));
-	SurfaceClass *surface = new SurfaceClass(d3d_surface);
-	d3d_surface->Release();
-
-	return surface;
-}
-
-//**********************************************************************************************
-//! Get surface description for a mip level
-/*!
-*/
-void TextureClass::Get_Level_Description( SurfaceClass::SurfaceDescription & desc, unsigned int level )
-{
-	SurfaceClass * surf = Get_Surface_Level(level);
-	if (surf != NULL) {
-		surf->Get_Description(desc);
-	}
-	REF_PTR_RELEASE(surf);
-}
-
-//**********************************************************************************************
-//! Get D3D surface from mip level
-/*! 
-*/
-IDirect3DSurface8 *TextureClass::Get_D3D_Surface_Level(unsigned int level)
-{
-	if (!Peek_D3D_Texture()) 
-	{
-		WWASSERT_PRINT(0, "Get_D3D_Surface_Level: D3DTexture is NULL!\n");
-		return 0;
-	}
-
-	IDirect3DSurface8 *d3d_surface = NULL;
-	DX8_ErrorCode(Peek_D3D_Texture()->GetSurfaceLevel(level, &d3d_surface));
-	return d3d_surface;
 }
 
 
@@ -1673,3 +1677,5 @@ unsigned ZTextureClass::Get_Texture_Memory_Usage() const
 //       as TextureClass's (argument in esi, no Peek_D3D_Texture reload)
 // EnB: ZTextureClass::Get_Texture_Memory_Usage (line 1576 at the freeze): no CubeTextureClass or VolumeTextureClass
 //       (see texture.h)
+// EnB: Reordered TextureClass / TextureBaseClass definitions to match client 0x94B020..0x94D1F0 (with extern
+//       forward declarations for the filter tables).

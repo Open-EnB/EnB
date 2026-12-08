@@ -69,6 +69,12 @@ void KVTickSecondsClass::Set(const unsigned int &value)
 	}
 }
 
+// @0x4B1300
+KVAccessorClass<unsigned int> *KVTickSecondsClass::Clone() const
+{
+	return new KVTickSecondsClass(Value);
+}
+
 // @0x4B1340
 KVTenthsSecondsClass::KVTenthsSecondsClass(unsigned int *value) : Value(value), Seconds(0)
 {
@@ -129,6 +135,12 @@ void KVTenthsSecondsClass::Set(const unsigned int &value)
 	}
 }
 
+// @0x4B15A0
+KVAccessorClass<unsigned int> *KVTenthsSecondsClass::Clone() const
+{
+	return new KVTenthsSecondsClass(Value);
+}
+
 // @0x4B15E0
 KVTenthsSpanClass::KVTenthsSpanClass(unsigned int *value) : Value(value)
 {
@@ -145,6 +157,12 @@ const unsigned int &KVTenthsSpanClass::Get()
 void KVTenthsSpanClass::Set(const unsigned int &value)
 {
 	*Value = Round_Tenths(value * 10);
+}
+
+// @0x4B1700
+KVAccessorClass<unsigned int> *KVTenthsSpanClass::Clone() const
+{
+	return new KVTenthsSpanClass(Value);
 }
 
 /*

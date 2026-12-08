@@ -254,12 +254,16 @@ RefCountPtr<GalaxyMapSystemClass> GalaxyMapSystemClass::Create()
 }
 
 // 0x837F00
+int GalaxyMapSystemClass::Get_Hash_ID() { return(HashID); }
+int GalaxyMapSystemClass::Get_Type() { return(GALAXY_MAP_SYSTEM); }
+GalaxyMapSystemClass *GalaxyMapSystemClass::As_System() { return(this); }
 GalaxyMapSystemClass::GalaxyMapSystemClass() :
 	HashID(-1),
 	Scale(1.0f),
 	NamePlacement(NAME_BELOW)
 {
 }
+GalaxyMapSystemClass::~GalaxyMapSystemClass() {}
 
 // 0x838050
 void GalaxyMapSystemClass::Set(int hash_id, const std::string &name, const Vector3 &color, const Vector3 &position, float scale, int name_placement)
@@ -305,12 +309,16 @@ RefCountPtr<GalaxyMapSectorClass> GalaxyMapSectorClass::Create()
 }
 
 // 0x8384A0
+GalaxyMapSectorClass *GalaxyMapSectorClass::As_Sector() { return(this); }
+int GalaxyMapSectorClass::Get_Hash_ID() { return(HashID); }
+int GalaxyMapSectorClass::Get_Type() { return(Type); }
 GalaxyMapSectorClass::GalaxyMapSectorClass() :
 	HashID(-1),
 	SystemID(-1),
 	Type(-1)
 {
 }
+GalaxyMapSectorClass::~GalaxyMapSectorClass() {}
 
 // 0x8385F0
 void GalaxyMapSectorClass::Set(int hash_id, int system_id, const std::string &name, int type, const Vector3 &position, int unused)
@@ -353,6 +361,9 @@ RefCountPtr<GalaxyMapGateClass> GalaxyMapGateClass::Create()
 }
 
 // 0x838A60
+GalaxyMapGateClass *GalaxyMapGateClass::As_Gate() { return(this); }
+int GalaxyMapGateClass::Get_Hash_ID() { return(GalaxyMapID); }
+int GalaxyMapGateClass::Get_Type() { return(GALAXY_MAP_GATE); }
 GalaxyMapGateClass::GalaxyMapGateClass() :
 	FromSectorID(0),
 	ToSectorID(0),
@@ -392,10 +403,14 @@ RefCountPtr<GalaxyMapStarbaseClass> GalaxyMapStarbaseClass::Create()
 }
 
 // 0x838D10
+GalaxyMapStarbaseClass *GalaxyMapStarbaseClass::As_Starbase() { return(this); }
+int GalaxyMapStarbaseClass::Get_Hash_ID() { return(HashID); }
+int GalaxyMapStarbaseClass::Get_Type() { return(GALAXY_MAP_STARBASE); }
 GalaxyMapStarbaseClass::GalaxyMapStarbaseClass() :
 	Unknown10(0)
 {
 }
+GalaxyMapStarbaseClass::~GalaxyMapStarbaseClass() {}
 
 // 0x838E50
 void GalaxyMapStarbaseClass::Set(int hash_id, int unknown10, const char *name, int unknown24)

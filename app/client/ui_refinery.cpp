@@ -147,14 +147,14 @@ void RefineryInterface::Change_View(UIViewClass *view, bool arg)  // NAME 1 neut
 	ResultStrip->Change_View(view, arg);
 }
 
-// (the player id through client.h's Get_Unknown1138(), the accessor 0x74EDB0 reads; BD1, was an inline helper of this file)
+// (the player id through client.h's Get_Player_ID(), the accessor 0x74EDB0 reads; BD1, was an inline helper of this file)
 
 // @0x5EC270
 void RefineryInterface::Activate()
 {
 
 	SpaceClientClass *sclient = Client->As_Space_Client();
-	Client->Send_Packet(&ManufactureItemCatagoryPacketClass(sclient->Get_Unknown1138(), 4));
+	Client->Send_Packet(&ManufactureItemCatagoryPacketClass(sclient->Get_Player_ID(), 4));
 	if (State == UI_CLOSED) {
 		InterfaceSortScopeClass scope(this);
 		State = UI_OPEN;
@@ -190,8 +190,8 @@ void RefineryInterface::Deactivate()
 	State = UI_CLOSED;
 	StarbaseView->Unknown_69DC60();
 	SpaceClientClass *sclient = Client->As_Space_Client();
-	Client->Send_Packet(&ManufactureActionPacketClass(sclient->Get_Unknown1138(), 0));
-	Client->Send_Packet(&ManufactureItemCatagoryPacketClass(sclient->Get_Unknown1138(), 0));
+	Client->Send_Packet(&ManufactureActionPacketClass(sclient->Get_Player_ID(), 0));
+	Client->Send_Packet(&ManufactureItemCatagoryPacketClass(sclient->Get_Player_ID(), 0));
 	Unknown0B4->Deactivate();
 	ResultStrip->Deactivate();
 	if (Unknown0AFC) {
@@ -541,7 +541,7 @@ void RefineryInterface::Unknown_5ED470()
 void RefineryInterface::Send_Item_ID(int item_id)
 {
 	if (item_id != -1) {
-		Client->Send_Packet(&RefinerySetItemIDPacketClass(Client->As_Space_Client()->Get_Unknown1138(), item_id));
+		Client->Send_Packet(&RefinerySetItemIDPacketClass(Client->As_Space_Client()->Get_Player_ID(), item_id));
 		Unknown0AF0 = 1;
 		RequestedItemID = item_id;
 	}
@@ -552,7 +552,7 @@ void RefineryInterface::Unknown_5ED5F0()
 {
 	int pick = SelectedRow;
 	if (pick >= 0) {
-		Client->Send_Packet(&ManufactureActionPacketClass(Client->As_Space_Client()->Get_Unknown1138(), 2));
+		Client->Send_Packet(&ManufactureActionPacketClass(Client->As_Space_Client()->Get_Player_ID(), 2));
 		Unknown0AF0 = 3;
 		Unknown0BC[2]->Enable(false);
 		Unknown0BC[3]->Enable(false);
@@ -569,7 +569,7 @@ void RefineryInterface::Refine_Stack()
 {
 	int pick = SelectedRow;
 	if (pick >= 0) {
-		Client->Send_Packet(&ManufactureActionPacketClass(Client->As_Space_Client()->Get_Unknown1138(), 3));
+		Client->Send_Packet(&ManufactureActionPacketClass(Client->As_Space_Client()->Get_Player_ID(), 3));
 		Unknown0AF0 = 3;
 		Unknown0BC[2]->Enable(false);
 		Unknown0BC[3]->Enable(false);
