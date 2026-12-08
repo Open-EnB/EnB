@@ -24,7 +24,7 @@
  */
 
 /*
- * libs/sgistl (D87): SGI STL 3.3's hash_set (stl_hash_set.h) over hash_map.h. Kept out of hash_map.h:
+ * libs/sgistl (D87): SGI STL 3.0's hash_set (stl_hash_set.h) over hash_map.h. Kept out of hash_map.h:
  * hash_map.h reaches most app files (delta.h -> kv_encoder_base.h -> kv_list.h), and declaring
  * hash_set there moved the inlining of DeltaItemArrayClass constructors in aux_roots.cpp and
  * tsk_login.cpp (3 pairs traded for 3, 2026-10-26).
