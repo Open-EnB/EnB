@@ -151,46 +151,46 @@ void RenderStateScrollingEffectPassClass::Reset_Render_State(RenderStateTrackerC
 	CurrentTime = 0.0f;
 }
 
-// @0x459630
 
+// @0x459470
+void RenderStateScrollingEffectPassClass::Unknown_30(RenderStateTrackerClass *owner, float seconds)
+{
+	float new_time = CurrentTime + seconds * TimeRate;	// NAME 2 builder
+	if (new_time >= 1.0f) {
+		float remaining = seconds - (1.0f - CurrentTime) / TimeRate;	// NAME 2 builder
+		Unknown_4584B0(owner, remaining, Get_Next_Render_State());
+		if (Flags & 0x10) {
+			if (!(Flags & 0x44)) {
+				new_time = (float)(new_time - floor(new_time));
+			} else {
+				new_time = 1.0f;
+			}
+		} else {
+			new_time = 0.0f;
+		}
+	}
+	CurrentTime = new_time;
+	Unknown_4C(StartV + CurrentTime * DeltaV);
+}
 
+// @0x459590
+void RenderStateScrollingEffectPassClass::Unknown_34(float seconds)	// NAME 1 neutral [seconds 2]
+{
+	CurrentTime = seconds * TimeRate;
+}
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+// @0x4595B0
+void RenderStateScrollingEffectPassClass::Unknown_3C()	// NAME 1 neutral
+{
+	if (Flags & 1) {
+		RenderStateClass *next = Get_Next_Render_State();	// NAME 2 builder
+		if (next != NULL) {
+			next->Unknown_3C();
+		}
+	} else {
+		Flags |= 0x20;
+	}
+}
 
 
 
@@ -253,46 +253,6 @@ RenderStateClass *RenderStateScrollingEffectPassClass::Get_Next_Render_State()
 		G_ASSERT(NextRenderState);
 	}
 	return NextRenderState;
-}
-
-// @0x459470
-void RenderStateScrollingEffectPassClass::Unknown_30(RenderStateTrackerClass *owner, float seconds)
-{
-	float new_time = CurrentTime + seconds * TimeRate;
-	if (new_time >= 1.0f) {
-		float remaining = seconds - (1.0f - CurrentTime) / TimeRate;
-		Unknown_4584B0(owner, remaining, Get_Next_Render_State());
-		if (Flags & 0x10) {
-			if (!(Flags & 0x44)) {
-				new_time = (float)(new_time - floor(new_time));
-			} else {
-				new_time = 1.0f;
-			}
-		} else {
-			new_time = 0.0f;
-		}
-	}
-	CurrentTime = new_time;
-	Unknown_4C(StartV + CurrentTime * DeltaV);
-}
-
-// @0x459590
-void RenderStateScrollingEffectPassClass::Unknown_34(float seconds)
-{
-	CurrentTime = seconds * TimeRate;
-}
-
-// @0x4595B0
-void RenderStateScrollingEffectPassClass::Unknown_3C()
-{
-	if (Flags & 1) {
-		RenderStateClass *next = Get_Next_Render_State();
-		if (next != NULL) {
-			next->Unknown_3C();
-		}
-	} else {
-		Flags |= 0x20;
-	}
 }
 
 // EFFECT_PASS_TYPE's names (rs_track.h; .data 0xB70E40, their strings after them, then this file's

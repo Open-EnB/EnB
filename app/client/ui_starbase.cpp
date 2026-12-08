@@ -147,138 +147,138 @@ void UIStarbaseUnknownCCClass::Unknown_6330E0(const Vector3 &color)	// NAME 1 [c
 
 inline int StarbaseInterface::Unknown_Kind() { int c = 1; if (RoomInfo->Unknown0B) { c = 3; } else if (RoomInfo->Unknown0A) { c = 2; } return(c); }	// device (D302): inline-helper, holds 0x640810 0x6444A0 (N21 2026-12-05: read in place 0x640810 0 -> 206 and 0x6444A0 lost; 0x640D80's ternary in place 112)  // NAME 1 neutral [c]: the room's light kind 1..3 (0x0B 3, 0x0A 2), what the kinds mean not shown
 inline StarbaseInfoClass *StarbaseInterface::Get_Info() { return(UnknownB0->Info); }	// device (D302): inline-helper, holds 0x6333E0 0x6366A0 0x640810 0x642740 (N21 2026-12-05: UnknownB0->Info in place 9 / 4 / 12 / 102; as an inline StarbaseViewClass::Get_Info accessor all exact but 0x642740, 86)
-// 0x6333E0
-StarbaseInterface::StarbaseInterface(UIViewClass *view, LayerClass *layer, int index, const char *name) :
-	MeshInterfaceClass(new UIMeshClass(name, 1), view, *layer),
-	Room(index),
-	UnknownB0((StarbaseViewClass *)view),
-	RoomInfo(NULL),
-	UnknownB8(0),
-	ExtraBones(NULL),
-	UnknownD4(100),
-	Unknown180(0),
-	Unknown184(NULL),
-	Unknown188(NULL),
-	Unknown18C(false),
-	Unknown190(0),
-	Unknown194(NULL),
-	Unknown1A0(NULL),
-	Unknown1AC(0),
-	Unknown1B0(false),
-	Unknown1B1(false),
-	Unknown1B2(false),
-	Unknown1B3(false),
-	Unknown1B4(-1.0f),
-	Unknown1B8(0.5f),
-	Unknown1EC(0.0f, 0.0f, 0.0f),
-	Unknown1F8(NULL),
-	Unknown1FC(false),
-	Unknown1FD(false),
-	Unknown1FE(false),
-	Unknown1FF(false),
-	Unknown200(false),
-	Unknown201(false),
-	Unknown214(false),
-	Unknown215(false),
-	Unknown216(false),
-	Unknown217(false),
-	Unknown218(false),
-	Unknown219(false),
-	Unknown21A(false),
-	Unknown21B(false),
-	Unknown21C(false),
-	Unknown220(0)
-{
-	int i;
-	for (i = 0; i < 4; i++) {
-		UnknownF8[i] = 0;
-		Unknown108[i] = NULL;
-	}
-	for (i = 0; i < 4; i++) {
-		Unknown118[i] = 0;
-		Unknown128[i] = NULL;
-		Unknown138[i] = false;
-	}
-	for (i = 0; i < 14; i++) {
-		Unknown13C[i] = 0;
-	}
-	UnknownB0 = View->Unknown_30();
-	KeyList.Add(KernelEventClass(2, 0), (void *)0x2B);
-	KeyList.Add(KernelEventClass(2, 0x1000), (void *)0x2C);
-	RoomInfo = Get_Info()->Find_Room(Unknown_B8A870[Room]);
-	int column = Get_Info()->Style;
-	char model[32];
-	if (RoomInfo->Unknown0B) {
-		_snprintf(model, sizeof(model), "%sextra_%s_3", Unknown_B8A950[column], Unknown_B8A880[Room]);
-	} else if (RoomInfo->Unknown0A) {
-		_snprintf(model, sizeof(model), "%sextra_%s_2", Unknown_B8A950[column], Unknown_B8A880[Room]);
-	} else {
-		_snprintf(model, sizeof(model), "%sextra_%s", Unknown_B8A950[column], Unknown_B8A880[Room]);
-	}
-	ExtraBones = Create_NEW(WW3DAssetManager::Get_Instance()->Create_Render_Obj(model));
-	if (ExtraBones) {
-		Unknown_Model()->Add_Sub_Object(ExtraBones.Peek());
-	}
-}
 
 
 
-// @0x00633B50
-StarbaseInterface::~StarbaseInterface()
-{
-	int i;
-	if (Unknown190) {
-		Client->Remove_Object(Unknown190->Get_Unknown90());
-		delete Unknown190;
-		Unknown190 = NULL;
-	}
-	StarbaseInterface::Deactivate();
-	Unknown1F8 = NULL;
-	RoomInfo = NULL;
-	InterfaceMesh->Unknown_5B9930(-1);
-	if (ExtraBones) {
-		ExtraBones->Remove();
-		ExtraBones = NULL;
-	}
-	delete UnknownC0.D;
-	if (Unknown180) {
-		GadgetClass::Destroy(Unknown180);
-		Unknown180 = NULL;
-	}
-	if (Unknown184) {
-		Unknown184->Remove();
-		Unknown184 = NULL;
-	}
-	for (i = 0; i < 14; i++) {
-		delete Unknown13C[i];
-	}
-	for (i = 0; i < 4; i++) {
-		if (Unknown128[i]) {
-			Unknown128[i]->Remove();
-			Unknown128[i] = NULL;
-		}
-	}
-	for (i = 0; i < 4; i++) {
-		if (Unknown108[i]) {
-			Unknown108[i]->Remove();
-			Unknown108[i] = NULL;
-		}
-	}
-	std::list<RefCountPtr<RenderObjClass> >::iterator it;
-	for (it = Unknown194.begin(); it != Unknown194.end(); it++) {
-		RefCountPtr<RenderObjClass> robj = *it;
-		InterfaceMesh->Peek_Object()->Remove_Sub_Object(robj.Peek());
-		robj->Remove();
-	}
-	Unknown194.clear();
-	for (it = Unknown1A0.begin(); it != Unknown1A0.end(); it++) {
-		RefCountPtr<RenderObjClass> robj = *it;
-		InterfaceMesh->Peek_Object()->Remove_Sub_Object(robj.Peek());
-		robj->Set_Animation();
-		robj->Remove();
-	}
-	Unknown1A0.clear();
-}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
@@ -363,11 +363,11 @@ StarbaseInterface::~StarbaseInterface()
 
 
 // 0x633180
-void UIStarbaseUnknownCCClass::Unknown_633180()
+void UIStarbaseUnknownCCClass::Unknown_633180()	// NAME 1 neutral
 {
 	FAIL_IF(!Avatar && !AmbientAvatar) return;
 	FAIL_IF(!NameTag) return;
-	std::string name = "";
+	std::string name = "";	// NAME 2 builder
 	if (Avatar) {
 		name = Avatar->Desc.Get_Full_Name();
 	} else if (AmbientAvatar) {
@@ -387,142 +387,142 @@ void UIStarbaseUnknownCCClass::Unknown_633180()
 
 
 
+// 0x6333E0
+StarbaseInterface::StarbaseInterface(UIViewClass *view, LayerClass *layer, int index, const char *name) :	// NAME 1 neutral
+	MeshInterfaceClass(new UIMeshClass(name, 1), view, *layer),
+	Room(index),
+	UnknownB0((StarbaseViewClass *)view),
+	RoomInfo(NULL),
+	UnknownB8(0),
+	ExtraBones(NULL),
+	UnknownD4(100),
+	Unknown180(0),
+	Unknown184(NULL),
+	Unknown188(NULL),
+	Unknown18C(false),
+	Unknown190(0),
+	Unknown194(NULL),
+	Unknown1A0(NULL),
+	Unknown1AC(0),
+	Unknown1B0(false),
+	Unknown1B1(false),
+	Unknown1B2(false),
+	Unknown1B3(false),
+	Unknown1B4(-1.0f),
+	Unknown1B8(0.5f),
+	Unknown1EC(0.0f, 0.0f, 0.0f),
+	Unknown1F8(NULL),
+	Unknown1FC(false),
+	Unknown1FD(false),
+	Unknown1FE(false),
+	Unknown1FF(false),
+	Unknown200(false),
+	Unknown201(false),
+	Unknown214(false),
+	Unknown215(false),
+	Unknown216(false),
+	Unknown217(false),
+	Unknown218(false),
+	Unknown219(false),
+	Unknown21A(false),
+	Unknown21B(false),
+	Unknown21C(false),
+	Unknown220(0)
+{
+	int i;	// NAME 1 neutral
+	for (i = 0; i < 4; i++) {
+		UnknownF8[i] = 0;
+		Unknown108[i] = NULL;
+	}
+	for (i = 0; i < 4; i++) {
+		Unknown118[i] = 0;
+		Unknown128[i] = NULL;
+		Unknown138[i] = false;
+	}
+	for (i = 0; i < 14; i++) {
+		Unknown13C[i] = 0;
+	}
+	UnknownB0 = View->Unknown_30();
+	KeyList.Add(KernelEventClass(2, 0), (void *)0x2B);
+	KeyList.Add(KernelEventClass(2, 0x1000), (void *)0x2C);
+	RoomInfo = Get_Info()->Find_Room(Unknown_B8A870[Room]);
+	int column = Get_Info()->Style;	// NAME 2 builder
+	char model[32];	// NAME 2 builder
+	if (RoomInfo->Unknown0B) {
+		_snprintf(model, sizeof(model), "%sextra_%s_3", Unknown_B8A950[column], Unknown_B8A880[Room]);
+	} else if (RoomInfo->Unknown0A) {
+		_snprintf(model, sizeof(model), "%sextra_%s_2", Unknown_B8A950[column], Unknown_B8A880[Room]);
+	} else {
+		_snprintf(model, sizeof(model), "%sextra_%s", Unknown_B8A950[column], Unknown_B8A880[Room]);
+	}
+	ExtraBones = Create_NEW(WW3DAssetManager::Get_Instance()->Create_Render_Obj(model));
+	if (ExtraBones) {
+		Unknown_Model()->Add_Sub_Object(ExtraBones.Peek());
+	}
+}
 
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+// @0x00633B50
+StarbaseInterface::~StarbaseInterface()	// NAME 1 neutral
+{
+	int i;	// NAME 1 neutral
+	if (Unknown190) {
+		Client->Remove_Object(Unknown190->Get_Unknown90());
+		delete Unknown190;
+		Unknown190 = NULL;
+	}
+	StarbaseInterface::Deactivate();
+	Unknown1F8 = NULL;
+	RoomInfo = NULL;
+	InterfaceMesh->Unknown_5B9930(-1);
+	if (ExtraBones) {
+		ExtraBones->Remove();
+		ExtraBones = NULL;
+	}
+	delete UnknownC0.D;
+	if (Unknown180) {
+		GadgetClass::Destroy(Unknown180);
+		Unknown180 = NULL;
+	}
+	if (Unknown184) {
+		Unknown184->Remove();
+		Unknown184 = NULL;
+	}
+	for (i = 0; i < 14; i++) {
+		delete Unknown13C[i];
+	}
+	for (i = 0; i < 4; i++) {
+		if (Unknown128[i]) {
+			Unknown128[i]->Remove();
+			Unknown128[i] = NULL;
+		}
+	}
+	for (i = 0; i < 4; i++) {
+		if (Unknown108[i]) {
+			Unknown108[i]->Remove();
+			Unknown108[i] = NULL;
+		}
+	}
+	std::list<RefCountPtr<RenderObjClass> >::iterator it;	// NAME 1 neutral
+	for (it = Unknown194.begin(); it != Unknown194.end(); it++) {
+		RefCountPtr<RenderObjClass> robj = *it;	// NAME 2 builder
+		InterfaceMesh->Peek_Object()->Remove_Sub_Object(robj.Peek());
+		robj->Remove();
+	}
+	Unknown194.clear();
+	for (it = Unknown1A0.begin(); it != Unknown1A0.end(); it++) {
+		RefCountPtr<RenderObjClass> robj = *it;	// NAME 2 builder
+		InterfaceMesh->Peek_Object()->Remove_Sub_Object(robj.Peek());
+		robj->Set_Animation();
+		robj->Remove();
+	}
+	Unknown1A0.clear();
+}
 
 
 
 // Out of line, as the client: its lights panel below calls 0x640D80-0x640F30 (auto_inline off, as co.cpp's 0x6F3ED0)
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 
 
@@ -3347,25 +3347,25 @@ void StarbaseInterface::Unknown_640150()
 
 
 
-// 0x641EB0
-bool StarbaseInterface::Unknown_641EB0(UIStarbaseUnknownCCClass *savatar)
-{
-	if (savatar && Client->As_Space_Client()->Is_In_Group()) {
-		AuxDataClass *aux_data = (AuxDataClass *)Client->As_Space_Client()->AuxData;	// NAME 1 neutral: restates the type
-		if (aux_data) {
 
-			const DeltaGroupContainer *group = Find_Valid<DeltaGroupContainer>(aux_data, "GroupInfo");	// NAME 2 builder: the set GroupInfo field
-			if (group) {
-				for (int i = 0; i < 5; i++) {
-					if (savatar->Unknown00 == ((DeltaGroupMember *)group->Members.Items[i])->GameID.Value) {
-						return(true);
-					}
-				}
-			}
-		}
-	}
-	return(false);
-}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
@@ -3677,33 +3677,33 @@ void StarbaseInterface::Unknown_6415B0()
 static inline EnvMapManagerClass *Unknown_Env_Maps(ClientClass *client) { return(client->As_Space_Client()->Peek_Environment_Map_Manager()); }	// device (D302): inline-helper, holds 0x642740 (N21 2026-12-05: in place 0 -> 86; the EnvironmentMapManager member read, with or without the view's Get_Info: lost)	// (0x642740 reads the avatar's environment maps through this layer around As_Space_Client and SpaceClientClass::Peek_Environment_Map_Manager: read in place, the virtual call outside the layer, its arguments' registers and later temporaries are one step off the client's)  // NAME 1 neutral [client 2 builder]: neutral (D10)
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+static inline UIStarbaseUnknownD4Map::const_iterator Find_Entry(UIStarbaseUnknownD4Map &map, unsigned int id) { return map.find(id); }	// device (D302): inline-helper, holds 0x6439B0 (N21 2026-12-05: the find in place 0x63E770 8 -> 20 and the const_iterator conversion 0x6439B0 lost; with found->second the same)	// a layer (N2, run 2026-12-02): the find 0x643E60 and a const_iterator conversion 0x6439B0 out of line, as the client calls them in 0x63E770 (residue 20 -> 8, 0x6439B0 credited); a lever, not the client's source: there the conversion is end()'s, here find's (notes before 0x63E770)  // NAME 2 builder [map 2, id 2]
+// NOT EXACT: 0x63E770, inline-budget (explain.py: frame 0x1C against 0x24; behaviour the client's; the client calls find 0x643E60 and end()'s const_iterator conversion 0x6439B0 out of line, with find's const_iterator written in place; through Find_Entry ours calls find and the conversion of find's result out of line, end() inlined (frame 0x1C against 0x24, 8 masked rows); N2 2026-12-02: a const find (layer or const reference), an iterator-returning layer, the end() in its own layer or a test layer, 1-16 dead size() reads: all inline everything; BD4: iterator / const_iterator / last-first forms all give the same code; with the hand table order-only (SB1, O4))
+// 0x63E770
+void StarbaseInterface::Unknown_63E770()	// NAME 1 neutral
+{
+	float time = WW3D::Get_Frame_Time() * 0.001f;	// NAME 2 builder
+	std::list<UIStarbaseUnknownECStruct *>::iterator it = UnknownEC.begin();	// NAME 1 neutral
+	while (it != UnknownEC.end()) {
+		UIStarbaseUnknownECStruct *entry = *it;	// NAME 2 builder
+		entry->Time += time;
+		UIStarbaseUnknownD4Map::const_iterator found = Find_Entry(UnknownD4, entry->ID);	// NAME 2 builder
+		if (found != UnknownD4.end() && (*found).second) {
+			AvatarClass *avatar = (*found).second->Avatar.Peek();	// NAME 2 builder
+			if (avatar->Unknown318.size() && entry->Time <= 10.0f) {
+				++it;
+				continue;
+			}
+			if (avatar->TeleportMode && entry->Time <= 10.0f) {
+				++it;
+				continue;
+			}
+		}
+		Unknown_63D060(entry->ID);
+		delete entry;
+		it = UnknownEC.erase(it);
+	}
+}
 
 
 
@@ -3906,33 +3906,33 @@ void StarbaseInterface::Unknown_641C00()
 	}
 }
 
-static inline UIStarbaseUnknownD4Map::const_iterator Find_Entry(UIStarbaseUnknownD4Map &map, unsigned int id) { return map.find(id); }	// device (D302): inline-helper, holds 0x6439B0 (N21 2026-12-05: the find in place 0x63E770 8 -> 20 and the const_iterator conversion 0x6439B0 lost; with found->second the same)	// a layer (N2, run 2026-12-02): the find 0x643E60 and a const_iterator conversion 0x6439B0 out of line, as the client calls them in 0x63E770 (residue 20 -> 8, 0x6439B0 credited); a lever, not the client's source: there the conversion is end()'s, here find's (notes before 0x63E770)  // NAME 2 builder [map 2, id 2]
-// NOT EXACT: 0x63E770, inline-budget (explain.py: frame 0x1C against 0x24; behaviour the client's; the client calls find 0x643E60 and end()'s const_iterator conversion 0x6439B0 out of line, with find's const_iterator written in place; through Find_Entry ours calls find and the conversion of find's result out of line, end() inlined (frame 0x1C against 0x24, 8 masked rows); N2 2026-12-02: a const find (layer or const reference), an iterator-returning layer, the end() in its own layer or a test layer, 1-16 dead size() reads: all inline everything; BD4: iterator / const_iterator / last-first forms all give the same code; with the hand table order-only (SB1, O4))
-// 0x63E770
-void StarbaseInterface::Unknown_63E770()
+// 0x641EB0
+bool StarbaseInterface::Unknown_641EB0(UIStarbaseUnknownCCClass *savatar)	// NAME 1 neutral
 {
-	float time = WW3D::Get_Frame_Time() * 0.001f;
-	std::list<UIStarbaseUnknownECStruct *>::iterator it = UnknownEC.begin();
-	while (it != UnknownEC.end()) {
-		UIStarbaseUnknownECStruct *entry = *it;
-		entry->Time += time;
-		UIStarbaseUnknownD4Map::const_iterator found = Find_Entry(UnknownD4, entry->ID);	// NAME 2 builder
-		if (found != UnknownD4.end() && (*found).second) {
-			AvatarClass *avatar = (*found).second->Avatar.Peek();	// NAME 2 builder
-			if (avatar->Unknown318.size() && entry->Time <= 10.0f) {
-				++it;
-				continue;
-			}
-			if (avatar->TeleportMode && entry->Time <= 10.0f) {
-				++it;
-				continue;
+	if (savatar && Client->As_Space_Client()->Is_In_Group()) {
+		AuxDataClass *aux_data = (AuxDataClass *)Client->As_Space_Client()->AuxData;	// NAME 1 neutral: restates the type
+		if (aux_data) {
+
+			const DeltaGroupContainer *group = Find_Valid<DeltaGroupContainer>(aux_data, "GroupInfo");	// NAME 2 builder: the set GroupInfo field
+			if (group) {
+				for (int i = 0; i < 5; i++) {	// NAME 1 neutral
+					if (savatar->Unknown00 == ((DeltaGroupMember *)group->Members.Items[i])->GameID.Value) {
+						return(true);
+					}
+				}
 			}
 		}
-		Unknown_63D060(entry->ID);
-		delete entry;
-		it = UnknownEC.erase(it);
 	}
+	return(false);
 }
+
+
+
+
+
+
+
+
 
 
 

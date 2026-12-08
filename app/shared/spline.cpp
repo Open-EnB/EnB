@@ -38,41 +38,6 @@ void SplineFloatArrayClass::Resize(unsigned int size, float value)
 	}
 }
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-void SplineFloatArrayClass::Read(INIClass &ini, const char *section, const char *prefix)
-{
-	char entry[256];
-
-	Last = Size - 1;
-	G_ASSERT(Size >= 2);
-	Data = new float[Size];
-	int index = Size;
-	while (index--) {
-		sprintf(entry, "%s%d", prefix, index);
-		Data[index] = ini.Get_Float(section, entry);
-	}
-}
-
 void SplineFloatArrayClass::Load(INIClass &ini, const char *section, const char *prefix)
 {
 	char entry[256];
@@ -90,6 +55,21 @@ void SplineFloatArrayClass::Load(INIClass &ini, const char *section, const char 
 		Data[1] = 0.0f;
 	} else {
 		Read(ini, section, prefix);
+	}
+}
+
+
+void SplineFloatArrayClass::Read(INIClass &ini, const char *section, const char *prefix)	// NAME 1 neutral [ini 2, section 2, prefix 2]
+{
+	char entry[256];	// NAME 2 builder
+
+	Last = Size - 1;
+	G_ASSERT(Size >= 2);
+	Data = new float[Size];
+	int index = Size;	// NAME 2 builder
+	while (index--) {
+		sprintf(entry, "%s%d", prefix, index);
+		Data[index] = ini.Get_Float(section, entry);
 	}
 }
 

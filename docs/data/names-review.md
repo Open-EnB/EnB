@@ -10,8 +10,8 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 5 | the client names it (a string, RTTI, an assert, `__FILE__`, the thunk order) | 4002 | 654 |
 | 4 | unused | 0 | 0 |
 | 3 | two models agree, and the name follows the conventions | 6137 | 25 |
-| 2 | one namer's description of what it is or does | 11697 | 3100 |
-| 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 16370 | 4480 |
+| 2 | one namer's description of what it is or does | 11728 | 3099 |
+| 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 16378 | 4480 |
 
 ## For review (score 3 and below)
 
@@ -11458,54 +11458,59 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown0B` | `app/client/ui_starbase.cpp:148` | untagged neutral name |
 | 1 | `Unknown0A` | `app/client/ui_starbase.cpp:148` | untagged neutral name |
 | 1 | `UnknownB0` | `app/client/ui_starbase.cpp:149` | untagged neutral name |
-| 1 | `UnknownB8` | `app/client/ui_starbase.cpp:156` | untagged neutral name |
-| 1 | `UnknownD4` | `app/client/ui_starbase.cpp:158` | untagged neutral name |
-| 1 | `Unknown180` | `app/client/ui_starbase.cpp:159` | untagged neutral name |
-| 1 | `Unknown184` | `app/client/ui_starbase.cpp:160` | untagged neutral name |
-| 1 | `Unknown188` | `app/client/ui_starbase.cpp:161` | untagged neutral name |
-| 1 | `Unknown18C` | `app/client/ui_starbase.cpp:162` | untagged neutral name |
-| 1 | `Unknown190` | `app/client/ui_starbase.cpp:163` | untagged neutral name |
-| 1 | `Unknown194` | `app/client/ui_starbase.cpp:164` | untagged neutral name |
-| 1 | `Unknown1A0` | `app/client/ui_starbase.cpp:165` | untagged neutral name |
-| 1 | `Unknown1AC` | `app/client/ui_starbase.cpp:166` | untagged neutral name |
-| 1 | `Unknown1B0` | `app/client/ui_starbase.cpp:167` | untagged neutral name |
-| 1 | `Unknown1B1` | `app/client/ui_starbase.cpp:168` | untagged neutral name |
-| 1 | `Unknown1B2` | `app/client/ui_starbase.cpp:169` | untagged neutral name |
-| 1 | `Unknown1B3` | `app/client/ui_starbase.cpp:170` | untagged neutral name |
-| 1 | `Unknown1B4` | `app/client/ui_starbase.cpp:171` | untagged neutral name |
-| 1 | `Unknown1B8` | `app/client/ui_starbase.cpp:172` | untagged neutral name |
-| 1 | `Unknown1EC` | `app/client/ui_starbase.cpp:173` | untagged neutral name |
-| 1 | `Unknown1F8` | `app/client/ui_starbase.cpp:174` | untagged neutral name |
-| 1 | `Unknown1FC` | `app/client/ui_starbase.cpp:175` | untagged neutral name |
-| 1 | `Unknown1FD` | `app/client/ui_starbase.cpp:176` | untagged neutral name |
-| 1 | `Unknown1FE` | `app/client/ui_starbase.cpp:177` | untagged neutral name |
-| 1 | `Unknown1FF` | `app/client/ui_starbase.cpp:178` | untagged neutral name |
-| 1 | `Unknown200` | `app/client/ui_starbase.cpp:179` | untagged neutral name |
-| 1 | `Unknown201` | `app/client/ui_starbase.cpp:180` | untagged neutral name |
-| 1 | `Unknown214` | `app/client/ui_starbase.cpp:181` | untagged neutral name |
-| 1 | `Unknown215` | `app/client/ui_starbase.cpp:182` | untagged neutral name |
-| 1 | `Unknown216` | `app/client/ui_starbase.cpp:183` | untagged neutral name |
-| 1 | `Unknown217` | `app/client/ui_starbase.cpp:184` | untagged neutral name |
-| 1 | `Unknown218` | `app/client/ui_starbase.cpp:185` | untagged neutral name |
-| 1 | `Unknown219` | `app/client/ui_starbase.cpp:186` | untagged neutral name |
-| 1 | `Unknown21A` | `app/client/ui_starbase.cpp:187` | untagged neutral name |
-| 1 | `Unknown21B` | `app/client/ui_starbase.cpp:188` | untagged neutral name |
-| 1 | `Unknown21C` | `app/client/ui_starbase.cpp:189` | untagged neutral name |
-| 1 | `Unknown220` | `app/client/ui_starbase.cpp:190` | untagged neutral name |
-| 1 | `UnknownF8` | `app/client/ui_starbase.cpp:194` | untagged neutral name |
-| 1 | `Unknown108` | `app/client/ui_starbase.cpp:195` | untagged neutral name |
-| 1 | `Unknown118` | `app/client/ui_starbase.cpp:198` | untagged neutral name |
-| 1 | `Unknown128` | `app/client/ui_starbase.cpp:199` | untagged neutral name |
-| 1 | `Unknown138` | `app/client/ui_starbase.cpp:200` | untagged neutral name |
-| 1 | `Unknown13C` | `app/client/ui_starbase.cpp:203` | untagged neutral name |
-| 1 | `Unknown_30` | `app/client/ui_starbase.cpp:205` | untagged neutral name |
-| 1 | `Unknown_Model` | `app/client/ui_starbase.cpp:220` | untagged neutral name |
-| 1 | `Get_Unknown90` | `app/client/ui_starbase.cpp:231` | untagged neutral name |
-| 1 | `Unknown_5B9930` | `app/client/ui_starbase.cpp:238` | untagged neutral name |
-| 1 | `UnknownC0` | `app/client/ui_starbase.cpp:243` | untagged neutral name |
-| 1 | `Unknown_633180` | `app/client/ui_starbase.cpp:366` | untagged neutral name |
+| 1 | `UIStarbaseUnknownCCClass::Unknown_633180` | `app/client/ui_starbase.cpp:366` | neutral |
 | 1 | `Unknown_6CE7D0` | `app/client/ui_starbase.cpp:378` | untagged neutral name |
 | 1 | `Unknown24` | `app/client/ui_starbase.cpp:380` | untagged neutral name |
+| 1 | `StarbaseInterface::StarbaseInterface` | `app/client/ui_starbase.cpp:391` | neutral |
+| 1 | `UnknownB8` | `app/client/ui_starbase.cpp:396` | untagged neutral name |
+| 1 | `UnknownD4` | `app/client/ui_starbase.cpp:398` | untagged neutral name |
+| 1 | `Unknown180` | `app/client/ui_starbase.cpp:399` | untagged neutral name |
+| 1 | `Unknown184` | `app/client/ui_starbase.cpp:400` | untagged neutral name |
+| 1 | `Unknown188` | `app/client/ui_starbase.cpp:401` | untagged neutral name |
+| 1 | `Unknown18C` | `app/client/ui_starbase.cpp:402` | untagged neutral name |
+| 1 | `Unknown190` | `app/client/ui_starbase.cpp:403` | untagged neutral name |
+| 1 | `Unknown194` | `app/client/ui_starbase.cpp:404` | untagged neutral name |
+| 1 | `Unknown1A0` | `app/client/ui_starbase.cpp:405` | untagged neutral name |
+| 1 | `Unknown1AC` | `app/client/ui_starbase.cpp:406` | untagged neutral name |
+| 1 | `Unknown1B0` | `app/client/ui_starbase.cpp:407` | untagged neutral name |
+| 1 | `Unknown1B1` | `app/client/ui_starbase.cpp:408` | untagged neutral name |
+| 1 | `Unknown1B2` | `app/client/ui_starbase.cpp:409` | untagged neutral name |
+| 1 | `Unknown1B3` | `app/client/ui_starbase.cpp:410` | untagged neutral name |
+| 1 | `Unknown1B4` | `app/client/ui_starbase.cpp:411` | untagged neutral name |
+| 1 | `Unknown1B8` | `app/client/ui_starbase.cpp:412` | untagged neutral name |
+| 1 | `Unknown1EC` | `app/client/ui_starbase.cpp:413` | untagged neutral name |
+| 1 | `Unknown1F8` | `app/client/ui_starbase.cpp:414` | untagged neutral name |
+| 1 | `Unknown1FC` | `app/client/ui_starbase.cpp:415` | untagged neutral name |
+| 1 | `Unknown1FD` | `app/client/ui_starbase.cpp:416` | untagged neutral name |
+| 1 | `Unknown1FE` | `app/client/ui_starbase.cpp:417` | untagged neutral name |
+| 1 | `Unknown1FF` | `app/client/ui_starbase.cpp:418` | untagged neutral name |
+| 1 | `Unknown200` | `app/client/ui_starbase.cpp:419` | untagged neutral name |
+| 1 | `Unknown201` | `app/client/ui_starbase.cpp:420` | untagged neutral name |
+| 1 | `Unknown214` | `app/client/ui_starbase.cpp:421` | untagged neutral name |
+| 1 | `Unknown215` | `app/client/ui_starbase.cpp:422` | untagged neutral name |
+| 1 | `Unknown216` | `app/client/ui_starbase.cpp:423` | untagged neutral name |
+| 1 | `Unknown217` | `app/client/ui_starbase.cpp:424` | untagged neutral name |
+| 1 | `Unknown218` | `app/client/ui_starbase.cpp:425` | untagged neutral name |
+| 1 | `Unknown219` | `app/client/ui_starbase.cpp:426` | untagged neutral name |
+| 1 | `Unknown21A` | `app/client/ui_starbase.cpp:427` | untagged neutral name |
+| 1 | `Unknown21B` | `app/client/ui_starbase.cpp:428` | untagged neutral name |
+| 1 | `Unknown21C` | `app/client/ui_starbase.cpp:429` | untagged neutral name |
+| 1 | `Unknown220` | `app/client/ui_starbase.cpp:430` | untagged neutral name |
+| 1 | `i` | `app/client/ui_starbase.cpp:432` | neutral |
+| 1 | `UnknownF8` | `app/client/ui_starbase.cpp:434` | untagged neutral name |
+| 1 | `Unknown108` | `app/client/ui_starbase.cpp:435` | untagged neutral name |
+| 1 | `Unknown118` | `app/client/ui_starbase.cpp:438` | untagged neutral name |
+| 1 | `Unknown128` | `app/client/ui_starbase.cpp:439` | untagged neutral name |
+| 1 | `Unknown138` | `app/client/ui_starbase.cpp:440` | untagged neutral name |
+| 1 | `Unknown13C` | `app/client/ui_starbase.cpp:443` | untagged neutral name |
+| 1 | `Unknown_30` | `app/client/ui_starbase.cpp:445` | untagged neutral name |
+| 1 | `Unknown_Model` | `app/client/ui_starbase.cpp:460` | untagged neutral name |
+| 1 | `StarbaseInterface::~StarbaseInterface` | `app/client/ui_starbase.cpp:467` | neutral |
+| 1 | `i` | `app/client/ui_starbase.cpp:469` | neutral |
+| 1 | `Get_Unknown90` | `app/client/ui_starbase.cpp:471` | untagged neutral name |
+| 1 | `Unknown_5B9930` | `app/client/ui_starbase.cpp:478` | untagged neutral name |
+| 1 | `UnknownC0` | `app/client/ui_starbase.cpp:483` | untagged neutral name |
+| 1 | `it` | `app/client/ui_starbase.cpp:507` | neutral |
 | 1 | `Unknown_B8A8B0` | `app/client/ui_starbase.cpp:605` | neutral (D10) |
 | 1 | `Unknown_B8A8D8` | `app/client/ui_starbase.cpp:606` | neutral (D10): the undocking sounds (0x638500) |
 | 1 | `Unknown_B8AA18` | `app/client/ui_starbase.cpp:653` | neutral (D10) |
@@ -11583,7 +11588,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_63DFE0` | `app/client/ui_starbase.cpp:1441` | untagged neutral name |
 | 1 | `Unknown_63A100` | `app/client/ui_starbase.cpp:1442` | untagged neutral name |
 | 1 | `Unknown_639630` | `app/client/ui_starbase.cpp:1443` | untagged neutral name |
-| 1 | `Unknown_63E770` | `app/client/ui_starbase.cpp:1444` | untagged neutral name |
 | 1 | `Unknown_63AAF0` | `app/client/ui_starbase.cpp:1445` | untagged neutral name |
 | 1 | `Unknown_641C00` | `app/client/ui_starbase.cpp:1446` | untagged neutral name |
 | 1 | `Unknown_63B310` | `app/client/ui_starbase.cpp:1447` | untagged neutral name |
@@ -11633,7 +11637,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_640F50` | `app/client/ui_starbase.cpp:2188` | untagged neutral name |
 | 1 | `Unknown_63F490` | `app/client/ui_starbase.cpp:2293` | untagged neutral name |
 | 1 | `Unknown440` | `app/client/ui_starbase.cpp:2324` | untagged neutral name |
-| 1 | `Unknown_641EB0` | `app/client/ui_starbase.cpp:2332` | untagged neutral name |
 | 1 | `object` | `app/client/ui_starbase.cpp:2340` | neutral: restates the type |
 | 1 | `Unknown_63E930` | `app/client/ui_starbase.cpp:2368` | untagged neutral name |
 | 1 | `Unknown_63D2F0` | `app/client/ui_starbase.cpp:2408` | untagged neutral name |
@@ -11671,7 +11674,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown1E0` | `app/client/ui_starbase.cpp:3274` | untagged neutral name |
 | 1 | `Unknown_640110` | `app/client/ui_starbase.cpp:3310` | untagged neutral name |
 | 1 | `Unknown_640150` | `app/client/ui_starbase.cpp:3319` | untagged neutral name |
-| 1 | `aux_data` | `app/client/ui_starbase.cpp:3354` | neutral: restates the type |
 | 1 | `name` | `app/client/ui_starbase.cpp:3523` | neutral |
 | 1 | `Unknown_764EA0` | `app/client/ui_starbase.cpp:3538` | untagged neutral name |
 | 1 | `Unknown_640D80` | `app/client/ui_starbase.cpp:3571` | untagged neutral name |
@@ -11685,6 +11687,8 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown13C1` | `app/client/ui_starbase.cpp:3653` | untagged neutral name |
 | 1 | `Unknown_6417D0` | `app/client/ui_starbase.cpp:3659` | untagged neutral name |
 | 1 | `Unknown_Env_Maps` | `app/client/ui_starbase.cpp:3677` | neutral: neutral (D10) |
+| 1 | `StarbaseInterface::Unknown_63E770` | `app/client/ui_starbase.cpp:3683` | neutral |
+| 1 | `it` | `app/client/ui_starbase.cpp:3686` | neutral |
 | 1 | `Unknown_6418F0` | `app/client/ui_starbase.cpp:3818` | untagged neutral name |
 | 1 | `Unknown_6E9490` | `app/client/ui_starbase.cpp:3820` | untagged neutral name |
 | 1 | `view` | `app/client/ui_starbase.cpp:3826` | neutral: restates StarbaseViewClass |
@@ -11692,6 +11696,9 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `UIStarbaseUnknown190Class` | `app/client/ui_starbase.cpp:3839` | untagged neutral name |
 | 1 | `Unknown_641AB0` | `app/client/ui_starbase.cpp:3848` | untagged neutral name |
 | 1 | `Unknown_641B70` | `app/client/ui_starbase.cpp:3874` | untagged neutral name |
+| 1 | `StarbaseInterface::Unknown_641EB0` | `app/client/ui_starbase.cpp:3910` | neutral |
+| 1 | `aux_data` | `app/client/ui_starbase.cpp:3913` | neutral: restates the type |
+| 1 | `for` | `app/client/ui_starbase.cpp:3918` | neutral |
 | 1 | `Unknown_6425D0` | `app/client/ui_starbase.cpp:4009` | untagged neutral name |
 | 1 | `Unknown_78B530` | `app/client/ui_starbase.cpp:4057` | untagged neutral name |
 | 1 | `Unknown_78B010` | `app/client/ui_starbase.cpp:4072` | untagged neutral name |
@@ -15380,15 +15387,15 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_466E70` | `app/shared/landdmap.cpp:115` | untagged neutral name |
 | 1 | `Unknown_466F10` | `app/shared/landdmap.cpp:120` | untagged neutral name |
 | 1 | `Unknown_466F40` | `app/shared/landdmap.cpp:128` | untagged neutral name |
-| 1 | `Unknown_468240` | `app/shared/landdmap.cpp:213` | untagged neutral name |
-| 1 | `Unknown_468D50` | `app/shared/landdmap.cpp:215` | untagged neutral name |
-| 1 | `LandDMapVertexStruct` | `app/shared/landdmap.cpp:314` | unknown; the 0x34-byte vertex 0x467A50 fills (D3DX types: 0x468920 copies the position with integer moves) |
-| 1 | `Unknown_467E00` | `app/shared/landdmap.cpp:370` | untagged neutral name |
-| 1 | `Unknown_467E20` | `app/shared/landdmap.cpp:374` | untagged neutral name |
-| 1 | `Unknown_468760` | `app/shared/landdmap.cpp:462` | untagged neutral name |
-| 1 | `Set_Pair` | `app/shared/landdmap.cpp:490` | unknown; the client inlines it into 0x468920: a corner and the point one unit above it |
-| 1 | `LandUnknown466BE0CellStruct` | `app/shared/landdmap.cpp:505` | untagged neutral name |
-| 1 | `Unknown_468BE0` | `app/shared/landdmap.cpp:529` | untagged neutral name |
+| 1 | `Unknown_468240` | `app/shared/landdmap.cpp:196` | untagged neutral name |
+| 1 | `Unknown_468D50` | `app/shared/landdmap.cpp:198` | untagged neutral name |
+| 1 | `LandDMapVertexStruct` | `app/shared/landdmap.cpp:297` | unknown; the 0x34-byte vertex 0x467A50 fills (D3DX types: 0x468920 copies the position with integer moves) |
+| 1 | `Unknown_467E00` | `app/shared/landdmap.cpp:353` | untagged neutral name |
+| 1 | `Unknown_467E20` | `app/shared/landdmap.cpp:357` | untagged neutral name |
+| 1 | `Unknown_468760` | `app/shared/landdmap.cpp:461` | untagged neutral name |
+| 1 | `Set_Pair` | `app/shared/landdmap.cpp:489` | unknown; the client inlines it into 0x468920: a corner and the point one unit above it |
+| 1 | `LandUnknown466BE0CellStruct` | `app/shared/landdmap.cpp:504` | untagged neutral name |
+| 1 | `Unknown_468BE0` | `app/shared/landdmap.cpp:528` | untagged neutral name |
 | 1 | `Unknown_466E70` | `app/shared/landdmap.h:14` | unknown; news the global object (0x90 bytes, 0xBDC0D8) Unknown_466F10 deletes; called by Load_Assets only |
 | 1 | `Unknown_466F10` | `app/shared/landdmap.h:15` | untagged neutral name |
 | 1 | `LandUnknown466BE0CellStruct` | `app/shared/landdmap.h:16` | unknown; a cell of the base mesh: its bounds (0x468BE0) and its four corner vertices (0x468920) |
@@ -15779,11 +15786,11 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_457E90` | `app/shared/rs_eff_p.cpp:74` | untagged neutral name |
 | 1 | `RenderStateEffectPassClass::Pre_Render` | `app/shared/rs_eff_p.cpp:78` | neutral: the header's |
 | 1 | `RenderStateEffectPassClass::Post_Render` | `app/shared/rs_eff_p.cpp:88` | neutral: the header's |
-| 1 | `Unknown_30` | `app/shared/rs_eff_p.cpp:259` | untagged neutral name |
-| 1 | `Unknown_4584B0` | `app/shared/rs_eff_p.cpp:264` | untagged neutral name |
-| 1 | `Unknown_4C` | `app/shared/rs_eff_p.cpp:276` | untagged neutral name |
-| 1 | `Unknown_34` | `app/shared/rs_eff_p.cpp:280` | untagged neutral name |
-| 1 | `Unknown_3C` | `app/shared/rs_eff_p.cpp:286` | untagged neutral name |
+| 1 | `Unknown_30` | `app/shared/rs_eff_p.cpp:156` | untagged neutral name |
+| 1 | `Unknown_4584B0` | `app/shared/rs_eff_p.cpp:161` | untagged neutral name |
+| 1 | `Unknown_4C` | `app/shared/rs_eff_p.cpp:173` | untagged neutral name |
+| 1 | `RenderStateScrollingEffectPassClass::Unknown_34` | `app/shared/rs_eff_p.cpp:177` | neutral |
+| 1 | `RenderStateScrollingEffectPassClass::Unknown_3C` | `app/shared/rs_eff_p.cpp:183` | neutral |
 | 1 | `Unknown58` | `app/shared/rs_hanim.cpp:40` | untagged neutral name |
 | 1 | `Unknown_44` | `app/shared/rs_hanim.cpp:90` | untagged neutral name |
 | 1 | `Unknown_48` | `app/shared/rs_hanim.cpp:101` | untagged neutral name |
@@ -16075,6 +16082,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown10` | `app/shared/shipcust_desc.h:55` | neutral (D10) |
 | 1 | `Unknown_PacketDataClass` | `app/shared/shipcust_desc.h:74` | untagged neutral name |
 | 1 | `Unknown3C` | `app/shared/shipcust_desc.h:79` | untagged neutral name |
+| 1 | `SplineFloatArrayClass::Read` | `app/shared/spline.cpp:62` | neutral |
 | 1 | `SplineFloatArrayClass` | `app/shared/spline.h:26` | a float array of a set size (0x10 bytes: +0x00 the vtable, +0x04 the values, +0x08 their count, +0x0C the last index) |
 | 1 | `Evaluate` | `app/shared/spline.h:38` | what they do (spline.inl, assert line 33) |
 | 1 | `Get_Value` | `app/shared/spline.h:38` | what they do (spline.inl, assert line 33) |
@@ -22402,6 +22410,11 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `Slots` | `app/client/ui_slot_scut.h:39` | what it holds |
 | 2 | `color` | `app/client/ui_starbase.cpp:138` | builder: parameter of UIStarbaseUnknownCCClass::Unknown_6330E0 |
 | 2 | `tag` | `app/client/ui_starbase.cpp:142` | NameTag |
+| 2 | `name` | `app/client/ui_starbase.cpp:370` | builder |
+| 2 | `column` | `app/client/ui_starbase.cpp:449` | builder |
+| 2 | `model` | `app/client/ui_starbase.cpp:450` | builder |
+| 2 | `robj` | `app/client/ui_starbase.cpp:509` | builder |
+| 2 | `robj` | `app/client/ui_starbase.cpp:515` | builder |
 | 2 | `if` | `app/client/ui_starbase.cpp:853` | builder: holds Client->Get_Ship() |
 | 2 | `ui` | `app/client/ui_starbase.cpp:929` | builder: parameter of Unknown_Show_Ship |
 | 2 | `ship` | `app/client/ui_starbase.cpp:929` | builder: parameter of Unknown_Show_Ship |
@@ -22448,19 +22461,21 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `savatar` | `app/client/ui_starbase.cpp:3093` | builder |
 | 2 | `tag` | `app/client/ui_starbase.cpp:3223` | builder: the avatar's name tag |
 | 2 | `text` | `app/client/ui_starbase.cpp:3225` | builder: the second name text (+0x10) |
-| 2 | `group` | `app/client/ui_starbase.cpp:3357` | builder: the set GroupInfo field |
 | 2 | `ship_object` | `app/client/ui_starbase.cpp:3484` | builder: holds Client->Get_Ship() |
 | 2 | `light` | `app/client/ui_starbase.cpp:3529` | builder |
 | 2 | `color` | `app/client/ui_starbase.cpp:3536` | builder |
 | 2 | `fill` | `app/client/ui_starbase.cpp:3538` | builder |
 | 2 | `client` | `app/client/ui_starbase.cpp:3645` | builder |
 | 2 | `client` | `app/client/ui_starbase.cpp:3677` | builder: parameter of Unknown_Env_Maps |
+| 2 | `Find_Entry` | `app/client/ui_starbase.cpp:3680` | builder |
+| 2 | `map` | `app/client/ui_starbase.cpp:3680` | builder: parameter of Find_Entry |
+| 2 | `id` | `app/client/ui_starbase.cpp:3680` | builder: parameter of Find_Entry |
+| 2 | `time` | `app/client/ui_starbase.cpp:3685` | builder |
+| 2 | `entry` | `app/client/ui_starbase.cpp:3688` | builder |
+| 2 | `found` | `app/client/ui_starbase.cpp:3690` | builder |
+| 2 | `avatar` | `app/client/ui_starbase.cpp:3692` | builder |
 | 2 | `effect` | `app/client/ui_starbase.cpp:3820` | builder: the EffectClass its initialiser returns |
-| 2 | `Find_Entry` | `app/client/ui_starbase.cpp:3909` | builder |
-| 2 | `map` | `app/client/ui_starbase.cpp:3909` | builder: parameter of Find_Entry |
-| 2 | `id` | `app/client/ui_starbase.cpp:3909` | builder: parameter of Find_Entry |
-| 2 | `found` | `app/client/ui_starbase.cpp:3919` | builder |
-| 2 | `avatar` | `app/client/ui_starbase.cpp:3921` | builder |
+| 2 | `group` | `app/client/ui_starbase.cpp:3916` | builder: the set GroupInfo field |
 | 2 | `it` | `app/client/ui_starbase.cpp:3992` | builder |
 | 2 | `savatar` | `app/client/ui_starbase.cpp:3994` | builder |
 | 2 | `it` | `app/client/ui_starbase.cpp:4011` | builder |
@@ -26596,7 +26611,21 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `Add_Dup_String` | `app/shared/kv_string_encoder.h:25` | what it does |
 | 2 | `Add_Fixed_String` | `app/shared/kv_string_encoder.h:26` | what it does |
 | 2 | `Add_Std_String` | `app/shared/kv_string_encoder.h:27` | what it does |
-| 2 | `Copy_Field` | `app/shared/kv_tripl.cpp:47` | describes what it does (not in the client: a one-line layer, D272) |
+| 2 | `KVTripleClass::KVTripleClass` | `app/shared/kv_tripl.cpp:16` | builder |
+| 2 | `key` | `app/shared/kv_tripl.cpp:16` | builder: parameter of KVTripleClass::KVTripleClass |
+| 2 | `value` | `app/shared/kv_tripl.cpp:16` | builder: parameter of KVTripleClass::KVTripleClass |
+| 2 | `type` | `app/shared/kv_tripl.cpp:16` | builder: parameter of KVTripleClass::KVTripleClass |
+| 2 | `Copy_Field` | `app/shared/kv_tripl.cpp:22` | builder: describes what it does (not in the client: a one-line layer, D272) |
+| 2 | `t` | `app/shared/kv_tripl.cpp:22` | builder: parameter of Copy_Field |
+| 2 | `m` | `app/shared/kv_tripl.cpp:22` | builder: parameter of Copy_Field |
+| 2 | `n` | `app/shared/kv_tripl.cpp:22` | builder: parameter of Copy_Field |
+| 2 | `v` | `app/shared/kv_tripl.cpp:22` | builder: parameter of Copy_Field |
+| 2 | `KVTripleClass::KVTripleClass` | `app/shared/kv_tripl.cpp:23` | builder |
+| 2 | `src` | `app/shared/kv_tripl.cpp:23` | builder: parameter of KVTripleClass::KVTripleClass |
+| 2 | `KVTripleClass::Copy_Member` | `app/shared/kv_tripl.cpp:31` | builder |
+| 2 | `member` | `app/shared/kv_tripl.cpp:31` | builder: parameter of KVTripleClass::Copy_Member |
+| 2 | `member_size` | `app/shared/kv_tripl.cpp:31` | builder: parameter of KVTripleClass::Copy_Member |
+| 2 | `value` | `app/shared/kv_tripl.cpp:31` | builder: parameter of KVTripleClass::Copy_Member |
 | 2 | `kv_tripl.h` | `app/shared/kv_tripl.h:24` | d24: by convention from the client's kv_tripl.cpp and this header's assert |
 | 2 | `KVTripleClass` | `app/shared/kv_tripl.h:37` | d24: by convention (D24) from the client's file kv_tripl.cpp |
 | 2 | `Copy_Member` | `app/shared/kv_tripl.h:43` | describes what it does |
@@ -26672,7 +26701,8 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `UpdateMin` | `app/shared/land.h:288` | the lightmap rectangle being updated and the time-sliced update's cursor (0x46D900 / 0x46DA70) |
 | 2 | `NormalTable` | `app/shared/land.h:300` | what Prepare_Lighting 0x46C730 makes of the lighting record |
 | 2 | `LandLightingStruct` | `app/shared/land_lighting.h:24` | VIDTEST's name for the 0x30-byte lighting record its Update_Lighting 0x4250B0 hands the land (esp+0x74) |
-| 2 | `y` | `app/shared/landdmap.cpp:493` | builder |
+| 2 | `registry` | `app/shared/landdmap.cpp:423` | builder |
+| 2 | `y` | `app/shared/landdmap.cpp:492` | builder |
 | 2 | `Create_Displacement_Map` | `app/shared/landdmap.h:33` | CreateTexture into +0x30 (0x4676D0; inlined in the ctor) |
 | 2 | `Release_Displacement_Map` | `app/shared/landdmap.h:35` | (0x467750; inlined in the dtor) |
 | 2 | `Release_Height_Texture` | `app/shared/landdmap.h:36` | (0x467780; inlined in the dtor) |
@@ -27100,6 +27130,10 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `rinfo` | `app/shared/rs_eff_p.cpp:78` | builder: parameter of RenderStateEffectPassClass::Pre_Render |
 | 2 | `owner` | `app/shared/rs_eff_p.cpp:88` | builder: parameter of RenderStateEffectPassClass::Post_Render |
 | 2 | `rinfo` | `app/shared/rs_eff_p.cpp:88` | builder: parameter of RenderStateEffectPassClass::Post_Render |
+| 2 | `new_time` | `app/shared/rs_eff_p.cpp:158` | builder |
+| 2 | `remaining` | `app/shared/rs_eff_p.cpp:160` | builder |
+| 2 | `seconds` | `app/shared/rs_eff_p.cpp:177` | builder: parameter of RenderStateScrollingEffectPassClass::Unknown_34 |
+| 2 | `next` | `app/shared/rs_eff_p.cpp:186` | builder |
 | 2 | `list` | `app/shared/rs_hanim.h:20` | builder: parameter of RenderStateHAnimClass |
 | 2 | `list` | `app/shared/rs_hanim.h:23` | builder: parameter of Clone |
 | 2 | `owner` | `app/shared/rs_hanim.h:24` | builder: parameter of Set_Render_State |
@@ -27341,6 +27375,11 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `that` | `app/shared/shipcust_desc.h:95` | builder: parameter of that |
 | 2 | `Set_Race` | `app/shared/shipcust_desc.h:113` | what it does |
 | 2 | `Reset_Parts` | `app/shared/shipcust_desc.h:114` | what it does |
+| 2 | `ini` | `app/shared/spline.cpp:62` | builder: parameter of SplineFloatArrayClass::Read |
+| 2 | `section` | `app/shared/spline.cpp:62` | builder: parameter of SplineFloatArrayClass::Read |
+| 2 | `prefix` | `app/shared/spline.cpp:62` | builder: parameter of SplineFloatArrayClass::Read |
+| 2 | `entry` | `app/shared/spline.cpp:64` | builder |
+| 2 | `index` | `app/shared/spline.cpp:69` | builder |
 | 2 | `spline.h` | `app/shared/spline.h:19` | the client's __FILE__ |
 | 2 | `ctors` | `app/shared/spline.h:30` | what they do; the ints are inline (unknown_480b10.cpp 0x480B10 news one: +0x04, +0x08 zeroed) |
 | 2 | `~` | `app/shared/spline.h:30` | what they do; the ints are inline (unknown_480b10.cpp 0x480B10 news one: +0x04, +0x08 zeroed) |
@@ -33716,10 +33755,10 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 3 | `ColorAlpha` | `app/shared/land.h:310` | agree qwen+sonnet; was Unknown1214 |
 | 3 | `Projectors` | `app/shared/land.h:311` | agree qwen+sonnet; was Unknown1218 |
 | 3 | `LandLightingStruct` | `app/shared/land_lighting.h:25` | agree qwen+sonnet |
-| 3 | `LandDMapVertexStruct` | `app/shared/landdmap.cpp:315` | agree qwen+sonnet |
-| 3 | `Normal` | `app/shared/landdmap.cpp:318` | agree qwen+sonnet: +0x0C, (0, 0, 1, 0) |
-| 3 | `UV` | `app/shared/landdmap.cpp:319` | agree qwen+sonnet: +0x1C, (u, v, 1, 1) |
-| 3 | `Detail` | `app/shared/landdmap.cpp:320` | agree qwen+sonnet: +0x2C, (u, v) times the detail scales |
+| 3 | `LandDMapVertexStruct` | `app/shared/landdmap.cpp:298` | agree qwen+sonnet |
+| 3 | `Normal` | `app/shared/landdmap.cpp:301` | agree qwen+sonnet: +0x0C, (0, 0, 1, 0) |
+| 3 | `UV` | `app/shared/landdmap.cpp:302` | agree qwen+sonnet: +0x1C, (u, v, 1, 1) |
+| 3 | `Detail` | `app/shared/landdmap.cpp:303` | agree qwen+sonnet: +0x2C, (u, v) times the detail scales |
 | 3 | `Render` | `app/shared/landdmap.h:32` | agree qwen+sonnet; was Unknown_466F60: unknown; called first by Render 0x474B30 |
 | 3 | `Create_Height_Texture` | `app/shared/landdmap.h:34` | agree qwen+sonnet: D3DXCreateTexture into +0x34 (0x467710; inlined in the ctor) |
 | 3 | `Release_Vertex_Shader` | `app/shared/landdmap.h:44` | agree qwen+sonnet: DeleteVertexShader of +0x2C (0x467FD0; inlined in the dtor) |

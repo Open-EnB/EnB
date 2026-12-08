@@ -129,23 +129,6 @@ void DisplacementMapLandClass::Unknown_466F40(CameraClass &camera, int lod, cons
 {
 }
 
-void DisplacementMapLandClass::Read_Registry(void)
-{
-	RegistryClass registry("Software\\Westwood Studios\\Earth and Beyond\\Render\\DMap");
-	if (registry.Is_Valid()) {
-		Enabled = registry.Get_Int("DisplacementMappingEnabled", 1) != 0;
-		BaseTessellationSize = registry.Get_Int("BaseTessellationSize", 16);
-		DisplacementMapSize = registry.Get_Int("DisplacementMapSize", 256);
-		TessellationRate = (float)registry.Get_Int("TessellationRate", 80000);
-	} else {
-		Enabled = true;
-		BaseTessellationSize = 16;
-		DisplacementMapSize = 256;
-		TessellationRate = 80000.0f;
-	}
-}
-
-
 // 0x466F60: the scale factors are by-value Vector3 copies of the field's spacing (Get_Scale() returns by value: the client's integer-move temporaries, frame
 // 0x220); the DWORD one read as constant 4's float bits gives the client's second store of 1 (+0x4C)
 
@@ -432,6 +415,22 @@ void DisplacementMapLandClass::Check_Hardware(void)
 		Enabled = true;
 	} else {
 		Enabled = false;
+	}
+}
+
+void DisplacementMapLandClass::Read_Registry(void)
+{
+	RegistryClass registry("Software\\Westwood Studios\\Earth and Beyond\\Render\\DMap");	// NAME 2 builder
+	if (registry.Is_Valid()) {
+		Enabled = registry.Get_Int("DisplacementMappingEnabled", 1) != 0;
+		BaseTessellationSize = registry.Get_Int("BaseTessellationSize", 16);
+		DisplacementMapSize = registry.Get_Int("DisplacementMapSize", 256);
+		TessellationRate = (float)registry.Get_Int("TessellationRate", 80000);
+	} else {
+		Enabled = true;
+		BaseTessellationSize = 16;
+		DisplacementMapSize = 256;
+		TessellationRate = 80000.0f;
 	}
 }
 

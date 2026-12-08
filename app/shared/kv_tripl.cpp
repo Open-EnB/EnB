@@ -13,22 +13,22 @@
 
 
 
+KVTripleClass::KVTripleClass(const char *key, const char *value, const char *type)	// NAME 2 builder [key 2, value 2, type 2]
+{
+	Copy_Member(Key, sizeof(Key), key);
+	Copy_Member(Value, sizeof(Value), value);
+	Copy_Member(Type, sizeof(Type), type);
+}
+static inline void Copy_Field(KVTripleClass *t, char *m, unsigned int n, const char *v) { t->Copy_Member(m, n, v); }	// NAME 2 builder [t 2, m 2, n 2, v 2]: describes what it does (not in the client: a one-line layer, D272)
+KVTripleClass::KVTripleClass(const KVTripleClass &src)	// NAME 2 builder [src 2]
+{
+	Copy_Field(this, Key, sizeof(Key), src.Key);
+	Copy_Field(this, Value, sizeof(Value), src.Value);
+	Copy_Field(this, Type, sizeof(Type), src.Type);
+}
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-void KVTripleClass::Copy_Member(char *member, unsigned int member_size, const char *value)
+void KVTripleClass::Copy_Member(char *member, unsigned int member_size, const char *value)	// NAME 2 builder [member 2, member_size 2, value 2]
 {
 	if (value != 0) {
 		G_ASSERT(strlen(value) < member_size);
@@ -38,19 +38,19 @@ void KVTripleClass::Copy_Member(char *member, unsigned int member_size, const ch
 	}
 }
 
-KVTripleClass::KVTripleClass(const char *key, const char *value, const char *type)
-{
-	Copy_Member(Key, sizeof(Key), key);
-	Copy_Member(Value, sizeof(Value), value);
-	Copy_Member(Type, sizeof(Type), type);
-}
-static inline void Copy_Field(KVTripleClass *t, char *m, unsigned int n, const char *v) { t->Copy_Member(m, n, v); }	// NAME 2: describes what it does (not in the client: a one-line layer, D272)
-KVTripleClass::KVTripleClass(const KVTripleClass &src)
-{
-	Copy_Field(this, Key, sizeof(Key), src.Key);
-	Copy_Field(this, Value, sizeof(Value), src.Value);
-	Copy_Field(this, Type, sizeof(Type), src.Type);
-}
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 KVTripleListClass::KVTripleListClass() {}
 // 0x4B8A20: the triple's copy constructor inlined here with Copy_Member out of line, through the Copy_Field layer (D272)
