@@ -41,9 +41,11 @@
  "name": "client/target_find.cpp",
  "shared": [
   "0x42B320",
-  "0x42F250"
+  "0x42F250",
+  "0x7C3F40"
  ],
  "short_known": [
-  "0x42B320"
+  "0x42B320",
+  "0x7C3F40"
  ]
 }

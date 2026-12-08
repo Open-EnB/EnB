@@ -10,12 +10,6 @@ UIStarbaseGadget6B6050Class::UIStarbaseGadget6B6050Class(int x, int y, int width
 {
 }
 
-// @0x6B60A0
-GadgetClass *UIStarbaseGadget6B6050Class::Unknown_1C()
-{
-	return(this);
-}
-
 // @0x6B60F0
 UIStarbaseGadget6B6050Class::~UIStarbaseGadget6B6050Class()
 {

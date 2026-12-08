@@ -7,11 +7,11 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 
 | Score | Meaning | Names | Of them in the old form |
 |---|---|---|---|
-| 5 | the client names it (a string, RTTI, an assert, `__FILE__`, the thunk order) | 3996 | 654 |
+| 5 | the client names it (a string, RTTI, an assert, `__FILE__`, the thunk order) | 4001 | 654 |
 | 4 | unused | 0 | 0 |
-| 3 | two models agree, and the name follows the conventions | 6135 | 25 |
-| 2 | one namer's description of what it is or does | 11529 | 3095 |
-| 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 16354 | 4482 |
+| 3 | two models agree, and the name follows the conventions | 6137 | 25 |
+| 2 | one namer's description of what it is or does | 11538 | 3100 |
+| 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 16350 | 4484 |
 
 ## For review (score 3 and below)
 
@@ -1403,7 +1403,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `type` | `app/client/co_subtypes.h:54` | as the base's |
 | 1 | `id` | `app/client/co_subtypes.h:54` | as the base's |
 | 1 | `Unknown_3C` | `app/client/co_subtypes.h:57` | untagged neutral name |
-| 1 | `Unknown_44` | `app/client/co_subtypes.h:58` | neutral: returns this (what the slot is for is not shown) |
+| 1 | `Unknown_44` | `app/client/co_subtypes.h:58` | neutral: returns this, in-class before deleting dtor |
 | 1 | `Unknown_Dyn68` | `app/client/co_subtypes.h:59` | untagged neutral name |
 | 1 | `tm` | `app/client/co_subtypes.h:60` | as the base's |
 | 1 | `Unknown_Dyn6C` | `app/client/co_subtypes.h:60` | untagged neutral name |
@@ -1733,7 +1733,8 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `UnknownA4` | `app/client/dynamic_window_move.cpp:67` | untagged neutral name |
 | 1 | `dynamic_window_move.h` | `app/client/dynamic_window_move.h:4` | provisional header name for dynamic_window_move.cpp |
 | 1 | `Unknown_AFB794Class` | `app/client/dynamic_window_move.h:12` | untagged neutral name |
-| 1 | `DynamicWindowMoveTargetClass` | `app/client/dynamic_window_move.h:15` | neutral: neutral |
+| 1 | `DynamicWindowMoveTargetClass` | `app/client/dynamic_window_move.h:15` | neutral |
+| 1 | `DynamicWindowMoveTargetClass` | `app/client/dynamic_window_move.h:15` | neutral: parameter of DynamicWindowMoveTargetClass |
 | 1 | `window` | `app/client/dynamic_window_move.h:15` | neutral: parameter of DynamicWindowMoveTargetClass |
 | 1 | `UnknownA4` | `app/client/dynamic_window_move.h:33` | neutral (D10) |
 | 1 | `Unknown_51A9C0` | `app/client/dynamic_window_move.h:36` | neutral: neutral |
@@ -4112,9 +4113,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown40` | `app/client/map_pip.cpp:30` | untagged neutral name |
 | 1 | `Unknown48` | `app/client/map_pip.cpp:35` | untagged neutral name |
 | 1 | `Unknown4C` | `app/client/map_pip.cpp:36` | untagged neutral name |
-| 1 | `Unknown_1C` | `app/client/map_pip.cpp:40` | untagged neutral name |
-| 1 | `Unknown_20` | `app/client/map_pip.cpp:44` | untagged neutral name |
-| 1 | `Unknown_24` | `app/client/map_pip.cpp:48` | untagged neutral name |
 | 1 | `MapPIPClass::Unknown_04` | `app/client/map_pip.cpp:103` | neutral |
 | 1 | `arg` | `app/client/map_pip.cpp:103` | neutral: parameter of MapPIPClass::Unknown_04 |
 | 1 | `Unknown_18` | `app/client/map_pip.cpp:120` | untagged neutral name |
@@ -6603,7 +6601,8 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_70B3D0` | `app/client/target_find.cpp:272` | untagged neutral name |
 | 1 | `TARGET_FIND_UNKNOWN_200` | `app/client/target_find.h:32` | neutral (D10): a non-avatar with any other Reaction |
 | 1 | `TargetFindEntryStruct` | `app/client/target_find.h:36` | neutral (D10) |
-| 1 | `it` | `app/client/target_find.h:52` | neutral by what callers hand it |
+| 1 | `Select` | `app/client/target_find.h:52` | neutral by what callers hand it |
+| 1 | `co` | `app/client/target_find.h:52` | neutral by what callers hand it |
 | 1 | `Select_Nearest_100` | `app/client/target_find.h:62` | neutral (D10) |
 | 1 | `Select_Nearest_200` | `app/client/target_find.h:63` | neutral (D10) |
 | 1 | `Unknown_BE67BC` | `app/client/target_reticle.cpp:36` | untagged neutral name |
@@ -8199,25 +8198,25 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `faction` | `app/client/ui_faction_panel.h:34` | what it does |
 | 1 | `UnknownAC` | `app/client/ui_faction_panel.h:36` | neutral (D10) |
 | 1 | `UnknownBC` | `app/client/ui_faction_panel.h:37` | neutral (D10) |
-| 1 | `Unknown_B7F268` | `app/client/ui_friends.cpp:60` | neutral (D10) |
-| 1 | `Unknown0AE` | `app/client/ui_friends.cpp:70` | untagged neutral name |
-| 1 | `Unknown0C4` | `app/client/ui_friends.cpp:72` | untagged neutral name |
-| 1 | `Unknown0F0` | `app/client/ui_friends.cpp:75` | untagged neutral name |
-| 1 | `Unknown114` | `app/client/ui_friends.cpp:78` | untagged neutral name |
-| 1 | `Unknown130` | `app/client/ui_friends.cpp:79` | untagged neutral name |
-| 1 | `Unknown0B0` | `app/client/ui_friends.cpp:90` | untagged neutral name |
-| 1 | `Unknown2C_0A` | `app/client/ui_friends.cpp:119` | untagged neutral name |
-| 1 | `Unknown_64A270` | `app/client/ui_friends.cpp:136` | untagged neutral name |
-| 1 | `Unknown_590810` | `app/client/ui_friends.cpp:158` | untagged neutral name |
-| 1 | `Unknown_66C360` | `app/client/ui_friends.cpp:166` | untagged neutral name |
-| 1 | `Unknown_590E50` | `app/client/ui_friends.cpp:191` | untagged neutral name |
-| 1 | `Unknown_6F5A40` | `app/client/ui_friends.cpp:195` | untagged neutral name |
-| 1 | `Unknown_64A2B0` | `app/client/ui_friends.cpp:219` | untagged neutral name |
-| 1 | `Get_Unknown1138` | `app/client/ui_friends.cpp:239` | untagged neutral name |
-| 1 | `Unknown_5908B0` | `app/client/ui_friends.cpp:254` | untagged neutral name |
-| 1 | `Unknown_591C30` | `app/client/ui_friends.cpp:265` | untagged neutral name |
-| 1 | `FriendsInterface::Change_View` | `app/client/ui_friends.cpp:282` | neutral |
-| 1 | `Unknown_66FD80` | `app/client/ui_friends.cpp:308` | untagged neutral name |
+| 1 | `Unknown_B7F268` | `app/client/ui_friends.cpp:57` | neutral (D10) |
+| 1 | `Unknown0AE` | `app/client/ui_friends.cpp:67` | untagged neutral name |
+| 1 | `Unknown0C4` | `app/client/ui_friends.cpp:69` | untagged neutral name |
+| 1 | `Unknown0F0` | `app/client/ui_friends.cpp:72` | untagged neutral name |
+| 1 | `Unknown114` | `app/client/ui_friends.cpp:75` | untagged neutral name |
+| 1 | `Unknown130` | `app/client/ui_friends.cpp:76` | untagged neutral name |
+| 1 | `Unknown0B0` | `app/client/ui_friends.cpp:87` | untagged neutral name |
+| 1 | `Unknown2C_0A` | `app/client/ui_friends.cpp:116` | untagged neutral name |
+| 1 | `Unknown_64A270` | `app/client/ui_friends.cpp:133` | untagged neutral name |
+| 1 | `Unknown_590810` | `app/client/ui_friends.cpp:155` | untagged neutral name |
+| 1 | `Unknown_66C360` | `app/client/ui_friends.cpp:163` | untagged neutral name |
+| 1 | `Unknown_590E50` | `app/client/ui_friends.cpp:188` | untagged neutral name |
+| 1 | `Unknown_6F5A40` | `app/client/ui_friends.cpp:192` | untagged neutral name |
+| 1 | `Unknown_64A2B0` | `app/client/ui_friends.cpp:216` | untagged neutral name |
+| 1 | `Get_Unknown1138` | `app/client/ui_friends.cpp:236` | untagged neutral name |
+| 1 | `Unknown_5908B0` | `app/client/ui_friends.cpp:251` | untagged neutral name |
+| 1 | `Unknown_591C30` | `app/client/ui_friends.cpp:262` | untagged neutral name |
+| 1 | `FriendsInterface::Change_View` | `app/client/ui_friends.cpp:279` | neutral |
+| 1 | `Unknown_66FD80` | `app/client/ui_friends.cpp:305` | untagged neutral name |
 | 1 | `Unknown_42ECF0` | `app/client/ui_friends.cpp:401` | untagged neutral name |
 | 1 | `Unknown_6D87D0` | `app/client/ui_friends.cpp:414` | untagged neutral name |
 | 1 | `Unknown_64A220` | `app/client/ui_friends.cpp:446` | untagged neutral name |
@@ -12300,14 +12299,12 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_6863E0` | `app/client/unknown_686010.h:20` | untagged neutral name |
 | 1 | `level` | `app/client/unknown_686010.h:21` | neutral: parameter of Set_Level |
 | 1 | `width` | `app/client/unknown_686010.h:21` | neutral: parameter of Set_Level |
-| 1 | `Unknown_1C` | `app/client/unknown_6b6050.cpp:14` | untagged neutral name |
 | 1 | `UIStarbaseGadget6B6050Class` | `app/client/unknown_6b6050.h:13` | neutral (D10) |
 | 1 | `x` | `app/client/unknown_6b6050.h:16` | what 0x634140 passes |
 | 1 | `y` | `app/client/unknown_6b6050.h:16` | what 0x634140 passes |
 | 1 | `width` | `app/client/unknown_6b6050.h:16` | what 0x634140 passes |
 | 1 | `height` | `app/client/unknown_6b6050.h:16` | what 0x634140 passes |
 | 1 | `view` | `app/client/unknown_6b6050.h:16` | what 0x634140 passes |
-| 1 | `Unknown_1C` | `app/client/unknown_6b6050.h:18` | untagged neutral name |
 | 1 | `x` | `app/client/unknown_6b6050.h:20` | neutral: parameter of Clicked_On |
 | 1 | `y` | `app/client/unknown_6b6050.h:20` | neutral: parameter of Clicked_On |
 | 1 | `UnknownB007A4Class` | `app/client/unknown_6bb7e0.cpp:8` | untagged neutral name |
@@ -12379,12 +12376,11 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `size` | `app/client/unknown_6e1ab0.h:29` | what Line2DClass passes (its color, (0, 0), (0.1, 0.1)) |
 | 1 | `Unknown70E2E0Class` | `app/client/unknown_70e2e0.cpp:8` | untagged neutral name |
 | 1 | `Unknown220` | `app/client/unknown_70e2e0.cpp:10` | untagged neutral name |
-| 1 | `Unknown_44` | `app/client/unknown_70e2e0.cpp:15` | untagged neutral name |
-| 1 | `Unknown_Dyn68` | `app/client/unknown_70e2e0.cpp:34` | untagged neutral name |
-| 1 | `Unknown_Dyn6C` | `app/client/unknown_70e2e0.cpp:41` | untagged neutral name |
-| 1 | `Unknown_20` | `app/client/unknown_70e2e0.cpp:48` | untagged neutral name |
-| 1 | `Unknown_24` | `app/client/unknown_70e2e0.cpp:51` | untagged neutral name |
-| 1 | `Unknown_3C` | `app/client/unknown_70e2e0.cpp:55` | untagged neutral name |
+| 1 | `Unknown_Dyn68` | `app/client/unknown_70e2e0.cpp:28` | untagged neutral name |
+| 1 | `Unknown_Dyn6C` | `app/client/unknown_70e2e0.cpp:35` | untagged neutral name |
+| 1 | `Unknown_20` | `app/client/unknown_70e2e0.cpp:42` | untagged neutral name |
+| 1 | `Unknown_24` | `app/client/unknown_70e2e0.cpp:45` | untagged neutral name |
+| 1 | `Unknown_3C` | `app/client/unknown_70e2e0.cpp:49` | untagged neutral name |
 | 1 | `diff` | `app/client/unknown_7196c0.cpp:10` | neutral |
 | 1 | `diff` | `app/client/unknown_7196c0.cpp:20` | neutral |
 | 1 | `PickInfoStruct` | `app/client/unknown_7196c0.h:10` | neutral (D10) |
@@ -17563,10 +17559,14 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `DynamicWindowMoveTargetClass::Create` | `app/client/dynamic_window_move.cpp:9` | builder |
 | 2 | `window` | `app/client/dynamic_window_move.cpp:9` | builder: parameter of DynamicWindowMoveTargetClass::Create |
 | 2 | `DynamicWindowMoveTargetClass::DynamicWindowMoveTargetClass` | `app/client/dynamic_window_move.cpp:13` | builder |
+| 2 | `~DynamicWindowMoveTargetClass` | `app/client/dynamic_window_move.cpp:14` | builder: cpp order |
+| 2 | `Set_Position` | `app/client/dynamic_window_move.cpp:15` | 0x51A940 |
+| 2 | `position` | `app/client/dynamic_window_move.cpp:15` | 0x51A940 |
 | 2 | `DynamicWindowMoveGadgetClass::~DynamicWindowMoveGadgetClass` | `app/client/dynamic_window_move.cpp:72` | builder |
 | 2 | `DynamicWindowMoveGadgetClass::Is_Over` | `app/client/dynamic_window_move.cpp:76` | builder |
 | 2 | `x` | `app/client/dynamic_window_move.cpp:76` | builder: parameter of DynamicWindowMoveGadgetClass::Is_Over |
 | 2 | `y` | `app/client/dynamic_window_move.cpp:76` | builder: parameter of DynamicWindowMoveGadgetClass::Is_Over |
+| 2 | `~DynamicWindowMoveTargetClass` | `app/client/dynamic_window_move.h:16` | builder: out-of-class order |
 | 2 | `window` | `app/client/dynamic_window_move.h:20` | builder: parameter of Create |
 | 2 | `DynamicWindowMoveGadgetClass` | `app/client/dynamic_window_move.h:30` | builder |
 | 2 | `Is_Over` | `app/client/dynamic_window_move.h:31` | d24: override of the NAME 5 virtual |
@@ -21244,9 +21244,10 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `SelectedBttnTexture` | `app/client/ui_faction.h:33` | builder: the G_ASSERT's (l.143) |
 | 2 | `ui_faction_panel.h` | `app/client/ui_faction_panel.h:17` | d24: header name assumed from the client's ui_faction_panel.cpp |
 | 2 | `Process_Input` | `app/client/ui_faction_panel.h:32` | d24: override of the NAME 5 virtual |
-| 2 | `options` | `app/client/ui_friends.cpp:97` | builder: the option manager instance |
-| 2 | `id` | `app/client/ui_friends.cpp:239` | builder: the client's PlayerID |
-| 2 | `id` | `app/client/ui_friends.cpp:248` | builder: the client's PlayerID |
+| 2 | `options` | `app/client/ui_friends.cpp:94` | builder: the option manager instance |
+| 2 | `id` | `app/client/ui_friends.cpp:236` | builder: the client's PlayerID |
+| 2 | `id` | `app/client/ui_friends.cpp:245` | builder: the client's PlayerID |
+| 2 | `~FriendsInfoClass` | `app/client/ui_friends.cpp:346` | builder: cpp order |
 | 2 | `id` | `app/client/ui_friends.cpp:450` | builder: the client's PlayerID |
 | 2 | `id` | `app/client/ui_friends.cpp:588` | builder: the client's PlayerID |
 | 2 | `id` | `app/client/ui_friends.cpp:597` | builder: the client's PlayerID |
@@ -21256,6 +21257,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `member` | `app/client/ui_friends.cpp:673` | builder |
 | 2 | `name` | `app/client/ui_friends.cpp:674` | builder: the group member's name |
 | 2 | `id` | `app/client/ui_friends.cpp:677` | builder: the player id the request packet carries |
+| 2 | `~FriendsInfoClass` | `app/client/ui_friends.h:24` | builder: dtor order |
 | 2 | `Name` | `app/client/ui_friends.h:26` | its style's |
 | 2 | `Process_Input` | `app/client/ui_friends.h:38` | d24: InterfaceMemberClass's / override of the NAME 5 virtual |
 | 2 | `Activate` | `app/client/ui_friends.h:44` | d24: override of the NAME 5 virtual |
@@ -22668,12 +22670,13 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `capacity` | `app/client/unknown_67d430.h:28` | builder: parameter of ChatHistoryManager |
 | 2 | `Count` | `app/client/unknown_67d430.h:39` | messages added |
 | 2 | `Colors` | `app/client/unknown_67d430.h:41` | per type, what 0x67DB40 returns |
-| 2 | `UIStarbaseGadget6B6050Class::Action` | `app/client/unknown_6b6050.cpp:25` | builder; was Unknown_2C |
-| 2 | `event` | `app/client/unknown_6b6050.cpp:25` | builder: parameter of UIStarbaseGadget6B6050Class::Action |
-| 2 | `x` | `app/client/unknown_6b6050.cpp:25` | builder: parameter of UIStarbaseGadget6B6050Class::Action |
-| 2 | `y` | `app/client/unknown_6b6050.cpp:25` | builder: parameter of UIStarbaseGadget6B6050Class::Action |
-| 2 | `mask` | `app/client/unknown_6b6050.cpp:25` | builder: parameter of UIStarbaseGadget6B6050Class::Action |
-| 2 | `handled` | `app/client/unknown_6b6050.cpp:36` | builder |
+| 2 | `UIStarbaseGadget6B6050Class::Action` | `app/client/unknown_6b6050.cpp:19` | builder; was Unknown_2C |
+| 2 | `event` | `app/client/unknown_6b6050.cpp:19` | builder: parameter of UIStarbaseGadget6B6050Class::Action |
+| 2 | `x` | `app/client/unknown_6b6050.cpp:19` | builder: parameter of UIStarbaseGadget6B6050Class::Action |
+| 2 | `y` | `app/client/unknown_6b6050.cpp:19` | builder: parameter of UIStarbaseGadget6B6050Class::Action |
+| 2 | `mask` | `app/client/unknown_6b6050.cpp:19` | builder: parameter of UIStarbaseGadget6B6050Class::Action |
+| 2 | `handled` | `app/client/unknown_6b6050.cpp:30` | builder |
+| 2 | `Unknown_1C` | `app/client/unknown_6b6050.h:18` | in-class order before deleting dtor |
 | 2 | `Action` | `app/client/unknown_6b6050.h:19` | builder; was Unknown_2C |
 | 2 | `event` | `app/client/unknown_6b6050.h:19` | builder: parameter of Action |
 | 2 | `x` | `app/client/unknown_6b6050.h:19` | builder: parameter of Action |
@@ -27523,6 +27526,8 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `Type` | `app/shared/unknown_4dfbf0.h:41` | as AttribModValueClass |
 | 2 | `Owner` | `app/shared/unknown_4dfbf0.h:42` | as AttribModValueClass |
 | 2 | `AttribBinaryModClass` | `app/shared/unknown_4dfbf0.h:46` | what it is |
+| 2 | `Get_Type` | `app/shared/unknown_4dfbf0.h:51` | in-class order before deleting dtor |
+| 2 | `Get_Owner` | `app/shared/unknown_4dfbf0.h:52` | in-class order before deleting dtor |
 | 2 | `Type` | `app/shared/unknown_4dfbf0.h:54` | as AttribModValueClass |
 | 2 | `Owner` | `app/shared/unknown_4dfbf0.h:55` | as AttribModValueClass |
 | 2 | `Dir` | `app/shared/unknown_4dfbf0.h:56` | what it holds |
@@ -31927,7 +31932,9 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 3 | `HeightGaugeInterfaceClass` | `app/client/unknown_515640.h:17` | agree qwen+sonnet; was Unknown515640Class: neutral (D10) |
 | 3 | `HeightGaugeInterfaceClass` | `app/client/unknown_515640.h:20` | agree qwen+sonnet; was unknown: InterfaceMemberClass's (scene was int layer) |
 | 3 | `Gauge` | `app/client/unknown_515640.h:26` | agree qwen+sonnet; was Unknown84 |
-| 3 | `robj` | `app/client/unknown_51c800.h:26` | agree qwen+sonnet |
+| 3 | `Set_Render_Object` | `app/client/unknown_51c800.cpp:17` | agree qwen+sonnet: cpp order |
+| 3 | `robj` | `app/client/unknown_51c800.cpp:17` | agree qwen+sonnet: cpp order |
+| 3 | `robj` | `app/client/unknown_51c800.h:26` | agree qwen+sonnet: out-of-class order |
 | 3 | `key` | `app/client/unknown_56e170.h:38` | agree: parameter of Process_Input |
 | 3 | `Build_Options` | `app/client/unknown_56e170.h:39` | agree qwen+sonnet; was Unknown_56E7F0: what 0x56EED0 passes |
 | 3 | `Clear_Options` | `app/client/unknown_56e170.h:40` | agree qwen+sonnet; was Unknown_56EC50 |
@@ -34052,7 +34059,7 @@ The thunk order: retail's decorated name hashes into its slot of LINK's thunk ta
 | thunk A | 413 |
 | thunk B | 4 |
 | thunk C | 29 |
-| thunk confirmed | 1844 |
+| thunk confirmed | 1849 |
 | thunk confirmed agree qwen+sonnet | 1 |
 | thunk confirmed builder | 3 |
 | thunk probable | 510 |

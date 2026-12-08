@@ -27,9 +27,6 @@
 
 
 
-
-
-
 #include "..\shared\auth_product.h"
 // 0x58F0F0
 FriendsInfoClass::FriendsInfoClass(std::string name, std::string location)
@@ -344,6 +341,9 @@ void FriendsInterface::Clear_Players()	// NAME 5 thunk confirmed; was Clear_Play
 	}
 	PlayersInfo.clear();
 }
+
+// 0x590780
+FriendsInfoClass::~FriendsInfoClass() {}  // NAME 2 builder [~FriendsInfoClass]: cpp order
 
 // 0x590810
 void FriendsInterface::Unknown_590810()

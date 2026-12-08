@@ -106,16 +106,16 @@ public:
 
 
 	}
-	virtual ~VirtualPacketClass() {}							// +0x00 0x52B350  // NAME 5 thunk confirmed
+	virtual ~VirtualPacketClass();							// +0x00 0x52B350  // NAME 5 thunk confirmed
 	virtual PacketClass *Encode();					// +0x04 0x52B210: the message to send  // NAME 5: thunk order confirmed, binary.md 5.11
 	virtual bool Process_Packet(void *client);			// +0x08 0x52B240 (SpaceClientClass *)
 	virtual int Get_Data_Size();						// +0x0C 0x52B270  // NAME 2: what it returns
 	virtual int Get_Debug_String(char *buffer, int len);			// +0x10 0x52B2A0: the packet as text (snprintf)  // NAME 5 thunk confirmed [buffer 2, len 2]; was Print: 248 of the 271 slots (the 270 overrides and the base) land as Get_Debug_String(char *, int), one name among 3.6M x 8 signatures; Print with any of 2.2M two-argument signatures: 0 (run 2026-12-04 PK)
 	virtual int Get_Object_Channel(int a, int b);		// +0x14 0x86F010 (pk.cpp l.1344)  // NAME 2 builder [a 1 neutral, b 1 neutral]: returns object channel; no thunk slot (tryname.py); was Get_Object_Channel
-	virtual int Get_Channel() { return(-1); }			// +0x18 0x52B2D0  // NAME 5 thunk confirmed: the base's slot (1 candidate, 2.4e-4 expected by chance) and 49 overrides on order
-	virtual int Get_Priority() { return(0); }			// +0x1C 0x52B2F0  // NAME 5 thunk confirmed: the base's slot (2 candidates, 4.9e-4 expected by chance) and 37 overrides on order
-	virtual bool Is_Reliable() { return(true); }		// +0x20 0x52B310  // NAME 5 thunk confirmed: the base's slot (1 candidate, 2.4e-4 expected by chance)
-	virtual bool Is_Final() { return(false); }			// +0x24 0x52B330  // NAME 5 thunk confirmed; was Close_Channel: the base's and LogoffPacketClass's slots (52 candidates, 7e-6 expected by chance); the hashed channel is closed after the send
+	virtual int Get_Channel();							// +0x18 0x52B2D0  // NAME 5 thunk confirmed: the base's slot (1 candidate, 2.4e-4 expected by chance) and 49 overrides on order
+	virtual int Get_Priority();							// +0x1C 0x52B2F0  // NAME 5 thunk confirmed: the base's slot (2 candidates, 4.9e-4 expected by chance) and 37 overrides on order
+	virtual bool Is_Reliable();							// +0x20 0x52B310  // NAME 5 thunk confirmed: the base's slot (1 candidate, 2.4e-4 expected by chance)
+	virtual bool Is_Final();							// +0x24 0x52B330  // NAME 5 thunk confirmed; was Close_Channel: the base's and LogoffPacketClass's slots (52 candidates, 7e-6 expected by chance); the hashed channel is closed after the send
 
 	ConnectionClass *Connection;	// +0x04 the connection it came from (Receive sets it)  // NAME 2: what it holds
 	int Serial;						// +0x08 (the global 0xBF4128)  // NAME 2: what it holds
@@ -502,5 +502,11 @@ inline int VirtualPacketClass::Get_Debug_String(char *, int)  // NAME 5 thunk co
 	G_ASSERT(0);
 	return(0);
 }
+
+inline int VirtualPacketClass::Get_Channel() { return(-1); }  // NAME 5 thunk confirmed [Get_Channel]: out-of-class order
+inline int VirtualPacketClass::Get_Priority() { return(0); }  // NAME 5 thunk confirmed [Get_Priority]: out-of-class order
+inline bool VirtualPacketClass::Is_Reliable() { return(true); }  // NAME 5 thunk confirmed [Is_Reliable]: out-of-class order
+inline bool VirtualPacketClass::Is_Final() { return(false); }  // NAME 5 thunk confirmed [Is_Final]: out-of-class order
+inline VirtualPacketClass::~VirtualPacketClass() {}  // NAME 5 thunk confirmed [~VirtualPacketClass]: out-of-class order
 
 #endif
