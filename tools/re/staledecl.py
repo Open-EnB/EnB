@@ -314,15 +314,17 @@ def cmd_compile(a):
     unref, names, failed = collections.defaultdict(set), set(), []
     for at in range(0, len(rels), a.chunk):
         part = rels[at:at + a.chunk]
-        paths = []
+        groups = collections.defaultdict(list)
         for r in part:
             p = os.path.join(src, os.path.basename(r))
             with open(p, 'w', newline='\n') as f:
                 f.write(f'#include "{app["file_root"]}{BS}{r.replace("/", BS)}"\n#pragma warning(1:4514 4505)\n')
-            paths.append(p)
-        rc, text = vc6.compile_sources(paths, libdefs.tree_includes(), defines=app['defines'], out=obj, extra_sync=sync,
-                                       flags=libdefs.flags_for([os.path.join(ROOT, r) for r in part]),
-                                       source_alias=(ROOT, app['file_root']))
+            groups[libdefs.flags_of(os.path.join(ROOT, r))].append(p)
+        rc, text = 0, ''
+        for fl, ps in groups.items():
+            r_rc, t = vc6.compile_sources(ps, libdefs.tree_includes(), defines=app['defines'], out=obj, extra_sync=sync,
+                                          flags=fl, source_alias=(ROOT, app['file_root']))
+            rc, text = rc or r_rc, text + t
         read_warnings(text, app['file_root'], unref)
         for r in part:
             o = os.path.join(obj, os.path.splitext(os.path.basename(r))[0] + '.obj')

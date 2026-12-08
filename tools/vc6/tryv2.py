@@ -53,10 +53,16 @@ def compile_and_match(paths, tag, extra_inc):
         return set().union(*found.values()) if found else set(), ''
     root = importer.dest(importer.lib_of(paths[0]))
     extra = [os.path.join(REPO, d) for d in extra_inc]
-    rc, text = vc6.compile_sources(paths, importer.tree_includes() + extra, defines=app['defines'], out=out,
-                                   flags=importer.flags_for(paths),
+    groups = collections.defaultdict(list)
+    for p in paths:
+        groups[importer.flags_of(p)].append(p)
+    text = ''
+    for fl, ps in groups.items():
+        _, t = vc6.compile_sources(ps, importer.tree_includes() + extra, defines=app['defines'], out=out,
+                                   flags=fl,
                                    extra_sync=[d for d, _, _ in os.walk(root)] + importer.late_sync() + extra,
                                    source_alias=(REPO, app['file_root']))
+        text += t
     objs = [os.path.join(out, f) for f in os.listdir(out)] if os.path.isdir(out) else []
     found = set()
     for r in importer.match_objects(importer.image(), objs, app['region']) if objs else []:

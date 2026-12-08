@@ -103,6 +103,18 @@ def split_paths(paths, n):
     return [sorted(c, key=order.get) for c in chunks if c]
 
 
+def _compile_grouped(paths, out, extra_flags='', **kw):
+    """Compile paths grouped by compile flags into out."""
+    groups = collections.defaultdict(list)
+    for p in paths:
+        groups[flags_of(p)].append(p)
+    rc, text = 0, ''
+    for fl, ps in groups.items():
+        r, t = vc6.compile_sources(ps, tree_includes(), out=out, flags=fl + extra_flags, **kw)
+        rc, text = rc or r, text + t
+    return rc, text
+
+
 def compile_objects(paths, out, extra_flags='', hosts=None):
     """compile_and_match's compile: (object paths, compiler output), the objects in the folder `out` (emptied
     first). extra_flags: appended to every cl line (residue.py's /FI of a key-shift header). hosts: an app library's
@@ -113,18 +125,18 @@ def compile_objects(paths, out, extra_flags='', hosts=None):
     app = APP_LIBS.get(lib_of(paths[0])) if paths else None
     if app:
         root = dest(lib_of(paths[0]))
-        kw = dict(defines=app['defines'], flags=flags_for(paths) + extra_flags,
+        kw = dict(defines=app['defines'],
                   extra_sync=[d for d, _, _ in os.walk(root)] + late_sync(), source_alias=(REPO, app['file_root']))
         chunks = split_paths(paths, len(hosts)) if hosts and len(hosts) > 1 and len(paths) > 1 else [paths]
         if len(chunks) == 1:
-            rc, text = vc6.compile_sources(paths, tree_includes(), out=out, **kw)
+            rc, text = _compile_grouped(paths, out, extra_flags, **kw)
         else:
             results = [None] * len(chunks)
 
             def part(i):
                 try:
                     vc6.use_host(hosts[i])
-                    results[i] = vc6.compile_sources(chunks[i], tree_includes(), out=f'{out}.part{i}', **kw)
+                    results[i] = _compile_grouped(chunks[i], f'{out}.part{i}', extra_flags, **kw)
                 except BaseException as e:      # SystemExit included: re-raised below, in the caller's thread
                     results[i] = e
             for d in (f'{out}.part{i}' for i in range(len(chunks))):
@@ -147,13 +159,7 @@ def compile_objects(paths, out, extra_flags='', hosts=None):
             rc = next((r[0] for r in results if r[0]), 0)
             text = ''.join(r[1] for r in results)
     else:
-        groups = collections.defaultdict(list)
-        for p in paths:
-            groups[flags_of(p)].append(p)
-        rc, text = 0, ''
-        for fl, ps in groups.items():
-            r, t = vc6.compile_sources(ps, tree_includes(), out=out, flags=fl + extra_flags, extra_sync=late_sync())
-            rc, text = rc or r, text + t
+        rc, text = _compile_grouped(paths, out, extra_flags, extra_sync=late_sync())
     objs = [os.path.join(out, f) for f in os.listdir(out)] if os.path.isdir(out) else []
     return objs, text
 
