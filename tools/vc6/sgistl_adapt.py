@@ -34,6 +34,28 @@ EDITS = {
         ('#else /* __STL_MEMBER_TEMPLATES */\n  friend bool __STD_QUALIFIER\n'
          '  operator== __STL_NULL_TMPL_ARGS (const hashtable&, const hashtable&);\n',
          '#else /* __STL_MEMBER_TEMPLATES */\n  ' + TAG + 'no friend operator== (VC6 has no <> friends) */\n'),
+        ('enum { __stl_num_primes = 28 };\n\n'
+         'static const unsigned long __stl_prime_list[__stl_num_primes] =\n{\n'
+         '  53ul,         97ul,         193ul,       389ul,       769ul,\n'
+         '  1543ul,       3079ul,       6151ul,      12289ul,     24593ul,\n'
+         '  49157ul,      98317ul,      196613ul,    393241ul,    786433ul,\n'
+         '  1572869ul,    3145739ul,    6291469ul,   12582917ul,  25165843ul,\n'
+         '  50331653ul,   100663319ul,  201326611ul, 402653189ul, 805306457ul, \n'
+         '  1610612741ul, 3221225473ul, 4294967291ul\n};\n\n'
+         'inline unsigned long __stl_next_prime(unsigned long __n)\n{\n'
+         '  const unsigned long* __first = __stl_prime_list;\n'
+         '  const unsigned long* __last = __stl_prime_list + (int)__stl_num_primes;',
+         'static const int __stl_num_primes = 28;\n\n'
+         'static const unsigned long __stl_prime_list[__stl_num_primes] =\n{\n'
+         '  53,         97,         193,       389,       769,\n'
+         '  1543,       3079,       6151,      12289,     24593,\n'
+         '  49157,      98317,      196613,    393241,    786433,\n'
+         '  1572869,    3145739,    6291469,   12582917,  25165843,\n'
+         '  50331653,   100663319,  201326611, 402653189, 805306457, \n'
+         '  1610612741, 3221225473, 4294967291\n};\n\n'
+         'inline unsigned long __stl_next_prime(unsigned long __n)\n{\n'
+         '  const unsigned long* __first = __stl_prime_list;\n'
+         '  const unsigned long* __last = __stl_prime_list + __stl_num_primes;'),
         ('      construct(&__n->_M_val, __obj);', '      _Construct(&__n->_M_val, __obj);'),
         ('  allocator_type get_allocator() const { return allocator_type(); }\n',
          '  ' + TAG + "no get_allocator(): the client's table has no allocator (three-argument constructor, buckets "

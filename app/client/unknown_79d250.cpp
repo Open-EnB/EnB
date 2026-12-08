@@ -8,25 +8,25 @@
 #include "emote_data.h"
 
 #include "..\shared\g_assert.h"
-// Not the client's source (its sgistl form is unknown: P-L21-1, attempts row 0x71DCE0): the value maps' hashtable
-// constructor flat gives the client's out-of-line hash_map() 0x7A2140.. (reserve's size() inlined: the B form)
-namespace std {
-template<> inline hashtable<pair<const ClientObjectClass * const, RadarDataClass *>, const ClientObjectClass *, pointer_hash, select1st<pair<const ClientObjectClass * const, RadarDataClass *> >, equal_to<const ClientObjectClass *>, allocator<RadarDataClass *> >::hashtable(	// device (D302): inline-helper, holds 0x7A2140  // NAME 2 builder [hashtable]: the SGI STL hashtable constructor's own names (libs/sgistl)
-	size_type __n, const hasher &__hf, const key_equal &__eql) : _M_hash(__hf), _M_equals(__eql), _M_get_key(select1st<pair<const ClientObjectClass * const, RadarDataClass *> >()), _M_buckets(), _M_num_elements(0)
-	{ const size_type __n_buckets = next_size(__n); _M_buckets.reserve(__n_buckets); _M_buckets.insert(_M_buckets.end(), __n_buckets, (_Node *)0); _M_num_elements = 0; }
-template<> inline hashtable<pair<const ClientObjectClass * const, GutterDataClass *>, const ClientObjectClass *, pointer_hash, select1st<pair<const ClientObjectClass * const, GutterDataClass *> >, equal_to<const ClientObjectClass *>, allocator<GutterDataClass *> >::hashtable(	// device (D302): inline-helper, holds 0x7A2360  // NAME 2 builder [hashtable]: the SGI STL hashtable constructor's own names (libs/sgistl)
-	size_type __n, const hasher &__hf, const key_equal &__eql) : _M_hash(__hf), _M_equals(__eql), _M_get_key(select1st<pair<const ClientObjectClass * const, GutterDataClass *> >()), _M_buckets(), _M_num_elements(0)
-	{ const size_type __n_buckets = next_size(__n); _M_buckets.reserve(__n_buckets); _M_buckets.insert(_M_buckets.end(), __n_buckets, (_Node *)0); _M_num_elements = 0; }
-template<> inline hashtable<pair<const ClientObjectClass * const, StarmapDataClass *>, const ClientObjectClass *, pointer_hash, select1st<pair<const ClientObjectClass * const, StarmapDataClass *> >, equal_to<const ClientObjectClass *>, allocator<StarmapDataClass *> >::hashtable(	// device (D302): inline-helper, holds 0x7A2580  // NAME 2 builder [hashtable]: the SGI STL hashtable constructor's own names (libs/sgistl)
-	size_type __n, const hasher &__hf, const key_equal &__eql) : _M_hash(__hf), _M_equals(__eql), _M_get_key(select1st<pair<const ClientObjectClass * const, StarmapDataClass *> >()), _M_buckets(), _M_num_elements(0)
-	{ const size_type __n_buckets = next_size(__n); _M_buckets.reserve(__n_buckets); _M_buckets.insert(_M_buckets.end(), __n_buckets, (_Node *)0); _M_num_elements = 0; }
-template<> inline hashtable<pair<const ClientObjectClass * const, NavigationDataClass *>, const ClientObjectClass *, pointer_hash, select1st<pair<const ClientObjectClass * const, NavigationDataClass *> >, equal_to<const ClientObjectClass *>, allocator<NavigationDataClass *> >::hashtable(	// device (D302): inline-helper, holds 0x7A27A0  // NAME 2 builder [hashtable]: the SGI STL hashtable constructor's own names (libs/sgistl)
-	size_type __n, const hasher &__hf, const key_equal &__eql) : _M_hash(__hf), _M_equals(__eql), _M_get_key(select1st<pair<const ClientObjectClass * const, NavigationDataClass *> >()), _M_buckets(), _M_num_elements(0)
-	{ const size_type __n_buckets = next_size(__n); _M_buckets.reserve(__n_buckets); _M_buckets.insert(_M_buckets.end(), __n_buckets, (_Node *)0); _M_num_elements = 0; }
-template<> inline hashtable<pair<const ClientObjectClass * const, EmoteDataClass *>, const ClientObjectClass *, pointer_hash, select1st<pair<const ClientObjectClass * const, EmoteDataClass *> >, equal_to<const ClientObjectClass *>, allocator<EmoteDataClass *> >::hashtable(	// device (D302): inline-helper, holds 0x7A29C0  // NAME 2 builder [hashtable]: the SGI STL hashtable constructor's own names (libs/sgistl)
-	size_type __n, const hasher &__hf, const key_equal &__eql) : _M_hash(__hf), _M_equals(__eql), _M_get_key(select1st<pair<const ClientObjectClass * const, EmoteDataClass *> >()), _M_buckets(), _M_num_elements(0)
-	{ const size_type __n_buckets = next_size(__n); _M_buckets.reserve(__n_buckets); _M_buckets.insert(_M_buckets.end(), __n_buckets, (_Node *)0); _M_num_elements = 0; }
-}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 template<>
 DataBinderClass<const ClientObjectClass *> &DataBinderClass<const ClientObjectClass *>::Instance()  // NAME 2 builder
