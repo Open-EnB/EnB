@@ -206,10 +206,10 @@ void UnknownDistortionClass::Unknown_Render_Distortion(CameraClass & camera)
 	static DynamicVectorClass<Vector2> uvs;
 	static DynamicVectorClass<unsigned short> indices;
 	int vertex_count = nx * ny;
-	int index_count = (nx - 1) * 6 * (ny - 1);
 	verts.Reset_Active();
 	uvs.Reset_Active();
 	indices.Reset_Active();
+	int index_count = (nx - 1) * 6 * (ny - 1);
 
 	int i, j;
 	for (j = 0; j < ny; j++) {
@@ -220,13 +220,13 @@ void UnknownDistortionClass::Unknown_Render_Distortion(CameraClass & camera)
 			uvs.Add(uv);
 		}
 	}
-	int row1 = 1;
-	for (j = 0; j < ny - 1; j++, row1 += nx) {
+	for (j = 0; j < ny - 1; j++) {
 		for (i = 0; i < nx - 1; i++) {
+			int next = j * nx + i + 1;
 			indices.Add(j * nx + i);
 			indices.Add((j + 1) * nx + i);
-			indices.Add(row1 + i);
-			indices.Add(row1 + i);
+			indices.Add(next);
+			indices.Add(next);
 			indices.Add((j + 1) * nx + i);
 			indices.Add((j + 1) * nx + i + 1);
 		}
@@ -264,13 +264,13 @@ void UnknownDistortionClass::Unknown_Render_Distortion(CameraClass & camera)
 		DX8Wrapper::Set_Vertex_Buffer(vb_access);
 		DX8Wrapper::Set_Index_Buffer(ib_access, 0);
 		DX8Wrapper::Draw_Triangles(0, index_count / 3, 0, vertex_count);
-		DX8Wrapper::Set_Transform(D3DTS_VIEW, Matrix4(view));
+		DX8Wrapper::Set_Transform(D3DTS_VIEW, view);
 		DX8Wrapper::Set_Transform(D3DTS_PROJECTION, projection);
 	}
 	REF_PTR_RELEASE(surface);
 	texture->Release_Ref();
 	back_buffer->Release_Ref();
-	int dead = indices.Count();
+	int dead = indices.Count();	// device (D302): dead-read x1, holds no pair (0x9961E0 is not exact); a SNAPSHOT_SAY after the view restore compiles to the same code
 }
 
 void UnknownDistortionClass::Get_Obj_Space_Bounding_Sphere(SphereClass & sphere) const
@@ -320,6 +320,11 @@ void UnknownRippleClass::Unknown_Distort(Vector2 & uv, UnknownDistortionClass * 
 // EnB: written from the client (RECONSTRUCTED): E&B's screen-distortion module (D19; client 0x995D20-0x998200, between
 //       dx8texman.cpp and boxrobj.cpp), written from the client: the per-frame list, the distortion render object and
 //       the ripple function; names neutral (D10)
-// EnB: Unknown_Render_Distortion (NOT EXACT 0x9961E0, run 2026-11-19 BG3): corner1's translation first, the index
-//       loop's running row base stepped after j, uvs[i].Set, Matrix4(view) and the end's dead indices.Count() (D272)
-//       from the client's bytes; left: the frame (0x1f4 vs 0x208, see attempts.csv) and the loop's registers
+// EnB: Unknown_Render_Distortion (NOT EXACT 0x9961E0, run 2026-12-09 FB1): the index loop's third and fourth Add take a
+//       named int (next = j * nx + i + 1: VC6 re-materialises it at each store, lea ecx, [ebx + ebp] twice after the
+//       grow check, and keeps the row base it strength-reduces in ebp; the loop is the client's instruction for
+//       instruction), index_count after the three Reset_Active (the client's store order at 0x99729A), corner1's
+//       translation first, uvs[i].Set and the end's dead indices.Count() (D302 device: one inline unit after the
+//       view restore keeps its Transpose's Vector4() out of line, 0x9979A3) from the client's bytes; left: the
+//       frame (0x1f0 vs 0x208: the accessors' block opens before the early Transposes; the scalar slots' sharing)
+//       and the store of cx1 - x0 to the conversion slot (0x9965CB), see attempts.csv
