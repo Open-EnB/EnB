@@ -43,6 +43,7 @@ class DataBinderClass  // NAME 3 agree qwen+sonnet: (2 d24) / by convention (D24
 {
 public:
 	typedef std::hash_map<std::string, void *> TypeMapType;  // NAME 3 agree qwen+sonnet: what it holds
+	DataBinderClass() {}  // the client's 0x79DE00: declared, it stands with the template instances after Remove_Emote_Data (an implicit one comes right after Instance); the line is one of the blank ones below, which keeps the asserts on 99 / 101
 
 	static DataBinderClass &Instance();  // the client's 0x79D250 (co_data.cpp): a function-local static  // NAME 2: what it does
 
@@ -63,7 +64,6 @@ public:
 	// vector's _Destroy, which keeps the erased name's dead stores and its EH state store).
 	// The per-type access (made on request, deleted on removal) is co_data.h's, since its T
 	// must be named (VC6 can't call a member template with an explicit argument).
-
 
 
 	// The type's map, 0 when no value of the type is bound. 0x7A1050 (radar) and the next four: byte-exact
