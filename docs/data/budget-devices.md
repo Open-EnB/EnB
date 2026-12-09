@@ -101,7 +101,7 @@ Rows: 397. Ledger pairs a measured device holds: 122.
 |---|---|---|---|---|---|---|---|
 | dead-read | app/client/ui_cpit.cpp | CockpitInterface::One_Time | 0x57DD20 | 3680 | 266 | comment | inline-layer |
 | dead-read | app/client/radar_system.cpp | RadarSystemClass::Unknown_7BCA70 | 0x7BCA70 | 2608 | 111 | code: accessor Get_Radius x1 | - |
-| dead-read | app/client/ui_shipcust.cpp | ShipCustomizeInterface::ShipCustomizeInt | 0x622180 | 1774 | 574, 588 | code: accessor max_size, accessor size x10 | dead-read holds 0x619320 0x61FB60 0x622180 |
+| dead-read | app/client/ui_shipcust.cpp | ShipCustomizeInterface::ShipCustomizeInt | 0x622180 | 1774 | 574, 588 | code: accessor max_size, accessor size x9 | dead-read holds 0x619320 0x61FB60 0x622180 |
 | dead-read | app/client/enbdazzle.cpp | MainViewDazzleHandlerClass::Compute_Dazz | 0x75DEE0 | 1587 | 154 | comment: D302 mark | dead-read holds 0x75DEE0 |
 | dead-read | app/common/tcpconn.cpp | TCPConnectionClass::Key_Exchange | 0x829180 | 1555 | 172 | comment | - |
 | dead-read | app/client/client.cpp | ClientClass::ClientClass | 0x726100 | 1477 | 69 | code: accessor Num_Records, comma accessor Num_Records x8 | dead-read x8 holds 0x42D050 0x726100 0x729260 |
@@ -136,7 +136,7 @@ Rows: 397. Ledger pairs a measured device holds: 122.
 | dead-read | app/shared/unknown_474530.cpp | LandClass::Render | 0x474B30 (not exact) | 13040 | 301 | code: accessor size x7 | dead-read x7 holds 0x47F4E0 |
 | dead-read | app/client/unknown_6ca0c0.cpp | FontSys::Update_Effect | 0x6CA0C0 (not exact) | 11680 | 146, 158 | code: accessor Get_Length x2 | - |
 | dead-read | app/client/fontsys.cpp | FontSys::Update_Text | 0x6D64C0 (not exact) | 7104 | 697 | code: accessor Peek_Model x2 | dead-read x2 holds 0x6D8080 0x6D80A0 |
-| dead-read | app/client/influence.cpp | NebulaInfluenceClass::NebulaInfluenceCla | 0x7E87C0 (not exact) | 2672 | 312 | code: accessor Length2 x4 | dead-read holds 0x7E9910 |
+| dead-read | app/client/influence.cpp | NebulaInfluenceClass::NebulaInfluenceCla | 0x7E87C0 (not exact) | 2672 | 312 | code: accessor Length2 x2 | dead-read holds 0x7E9910 |
 | dead-read | app/client/inv_render.cpp | InventoryRenderClass::Update_Render | 0x68C6B0 (not exact) | 1264 | 223 | code: accessor Peek x1 | dead read |
 | dead-read | app/audio/soundlib.cpp | SoundDefinition::SoundDefinition | - (not exact) | 0 | 157 | comment | - |
 | dead-read | app/client/unknown_7cef30.cpp | SubsInterfaceClass::Apply_Pricing_Select | - (not exact) | 0 | 601 | code: accessor max_size x1 + comment | - |
