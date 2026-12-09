@@ -26,8 +26,8 @@
 #include "sphereobj.h"
 #include "ringobj.h"
 
-void Unknown_48E9D0(RenderObjClass *robj);	// 0x48E9D0: Post_Process' walk of a model (recursive)  // NAME 1 [Unknown_48E9D0, robj]: neutral (D10)
-bool Remove_Plt_Meshes(RenderObjClass *robj);	// 0x48E620: Post_Process' step for the 'plt' models (recursive)  // NAME 3 agree qwen+sonnet [robj 1 neutral]; was Unknown_48E620: neutral (D10)
+static void Unknown_48E9D0(RenderObjClass *robj);	// 0x48E9D0: Post_Process' walk of a model (recursive)  // NAME 1 [Unknown_48E9D0, robj]: neutral (D10)
+static bool Remove_Plt_Meshes(RenderObjClass *robj);	// 0x48E620: Post_Process' step for the 'plt' models (recursive)  // NAME 3 agree qwen+sonnet [robj 1 neutral]; was Unknown_48E620: neutral (D10)
 
 const float ident_scale(1.0f);
 const Vector3 ident_HSV(0,0,0);
@@ -545,7 +545,7 @@ void ENBAssetManager::Recolor_Asset(RenderObjClass *robj, const Vector3 &hsv_shi
 }
 
 // @0x48E620
-bool Remove_Plt_Meshes(RenderObjClass *robj)
+static bool Remove_Plt_Meshes(RenderObjClass *robj)
 {
 	bool found = false;
 	if (robj->Class_ID() == RenderObjClass::CLASSID_MESH) {
@@ -601,7 +601,7 @@ bool Remove_Plt_Meshes(RenderObjClass *robj)
 
 
 // @0x48E9D0
-void Unknown_48E9D0(RenderObjClass *robj)
+static void Unknown_48E9D0(RenderObjClass *robj)
 {
 	if (robj->Class_ID() == RenderObjClass::CLASSID_MESH) {
 		MeshClass *mesh = (MeshClass *)robj;

@@ -47,7 +47,7 @@
 
 
 // NAME 1: unknown; draws triangles of the land under a projector (0x477E20, its vector by value)
-void Unknown_477E20(std::vector<Vector3> verts);
+static void Unknown_477E20(std::vector<Vector3> verts);
 
 // NAME 2: a quad's four corners at a height into the sea's vertex list. A macro: Render 0x474B30 inlines all 36 Adds and
 // calls the DX8 setters at its end out of line; through an inline function the extra level leaves the Adds out of line
@@ -333,7 +333,7 @@ void LandClass::Render(RenderInfoClass &rinfo)
 
 // 0x477E20: the projected triangles as a dynamic FVF 0x252 list (at most 30000 vertices), raised 3 units where the device
 // has no z bias, drawn with z bias 1
-void Unknown_477E20(std::vector<Vector3> verts)
+static void Unknown_477E20(std::vector<Vector3> verts)
 {
 	int vertex_count = (int)WWMath::Min((float)verts.size(), 30000.0f);
 	int polygon_count = vertex_count / 3;

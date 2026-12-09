@@ -30,7 +30,7 @@ void Application_Exception_Callback()	// NAME 3 agree qwen+sonnet; was Unknown_4
 }
 
 // 0x445420
-int Unknown_445420(int unknown, int active)
+static int Unknown_445420(int unknown, int active)
 {
 	if (WW3D::Is_Windowed()) {
 		return -1;
@@ -58,7 +58,7 @@ int Unknown_445420(int unknown, int active)
 }
 
 // 0x4454A0
-int Unknown_4454A0(int unknown, int unknown2)
+static int Unknown_4454A0(int unknown, int unknown2)
 {
 	KernelClass *kernel = KernelClass::Get_Instance();
 	if (kernel != NULL) {
@@ -69,7 +69,7 @@ int Unknown_4454A0(int unknown, int unknown2)
 }
 
 // 0x4454C0
-int On_Close(int unknown, int unknown2)	// NAME 3 agree qwen+sonnet; was Unknown_4454C0
+static int On_Close(int unknown, int unknown2)	// NAME 3 agree qwen+sonnet; was Unknown_4454C0
 {
 	return 0;
 }

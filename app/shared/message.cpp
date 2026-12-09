@@ -8,6 +8,9 @@
 
 // PLACEMENT: provisional (D137): see message.h
 
+// what they all hand the text to: file-static (retail's thunk table has no slot for 0x4BC5A0, which only this file calls)
+static void Message_Common(const char *sender, const char *category, const char *file, int line, int level, int x, int y, const char *text);	// 0x4BC5A0  // NAME 5: the client's WWPROFILE("Message_Common") label (D198)
+
 static MessageServerProtocolClass *The_Internal_Server_Protocol;	// 0xBE55D0 the server  // NAME 3 agree qwen+sonnet; was Unknown_BE55D0: neutral (D10)
 
 // 0x4BBE90
@@ -113,7 +116,7 @@ void Message_Stat(const char *sender, const char *category, const char *file, in
 }
 
 // 0x4BC5A0
-void Message_Common(const char *sender, const char *category, const char *file, int line, int level, int x, int y, const char *text)
+static void Message_Common(const char *sender, const char *category, const char *file, int line, int level, int x, int y, const char *text)
 {
 	WWPROFILE("Message_Common");
 	if (The_Internal_Server_Protocol == NULL) {

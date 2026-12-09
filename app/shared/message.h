@@ -110,7 +110,5 @@ void Message_Warn(const char *sender, const char *category, const char *file, in
 void Message_Error(const char *sender, const char *category, const char *file, int line, const char *format, ...);	// 0x4BC260 8 "Message_Error", then 0x4BCD30  // NAME 5: the client's WWPROFILE("Message_Error") label (D198)
 void Message_Critical(const char *sender, const char *category, const char *file, int line, const char *format, ...);	// 0x4BC3A0 0x20 (no label), then 0x4BCD30  // NAME 2: what it does: level 0x20, the highest; the client's name is unknown (D198)
 void Message_Stat(const char *sender, const char *category, const char *file, int line, int x, int y, const char *format, ...);	// 0x4BC460 0x10 "Message_Stat" (a debug window's line)  // NAME 5: the client's WWPROFILE("Message_Stat") label (D198)
-// what they all hand the text to ("Message_Common")
-void Message_Common(const char *sender, const char *category, const char *file, int line, int level, int x, int y, const char *text);	// 0x4BC5A0  // NAME 5: the client's WWPROFILE("Message_Common") label (D198)
 
 #endif //__MESSAGE_H
