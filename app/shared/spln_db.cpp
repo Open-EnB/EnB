@@ -1677,39 +1677,43 @@ bool SplineDatabaseClass::Refresh_Database(void)
 	return true;
 }
 
-// the key names and the entries behind inline layers: VC6 inlines it in Save as the client, and Save_Entry here
+// the save and load helpers are file statics: no incremental-link thunk in client.exe or VIDTEST.EXE, whose 2002 copy keeps each out of line (0x41F0D0-0x4201F4)
+static bool Save_Key_Names(ChunkSaveClass &csave, DynamicVectorClass<char *> &names);	// NAME 2 builder [csave 2, names 2]
+static bool Save_Entry(ChunkSaveClass &csave, SplineEntryClass *entry);	// NAME 2 builder [csave 2, entry 2]
+static bool Save_Curve(ChunkSaveClass &csave, SplineEntryClass *entry);	// NAME 2 builder [csave 2, entry 2]
+static bool Save_Linear(ChunkSaveClass &csave, SplineEntryClass *entry);	// NAME 2 builder [csave 2, entry 2]
+static bool Save_Hermite(ChunkSaveClass &csave, SplineEntryClass *entry);	// NAME 2 builder [csave 2, entry 2]
+static bool Save_Color(ChunkSaveClass &csave, SplineEntryClass *entry);	// NAME 2 builder [csave 2, entry 2]
+static bool Save_Blend(ChunkSaveClass &csave, SplineEntryClass *entry);	// NAME 2 builder [csave 2, entry 2]
+static bool Load_Key_Names(ChunkLoadClass &cload, DynamicVectorClass<char *> &names);	// NAME 3 agree qwen+sonnet [cload 2, names 2]
+static SplineEntryClass *Load_Entry(ChunkLoadClass &cload);	// NAME 3 agree qwen+sonnet [cload 2]
+static bool Load_Curve(ChunkLoadClass &cload, SplineEntryClass *entry);	// NAME 2 builder [cload 2, entry 2]
+static bool Load_Linear(ChunkLoadClass &cload, SplineEntryClass *entry);	// NAME 2 builder [cload 2, entry 2]
+static bool Load_Hermite(ChunkLoadClass &cload, SplineEntryClass *entry);	// NAME 3 agree qwen+sonnet [cload 2, entry 2]
+static bool Load_Color(ChunkLoadClass &cload, SplineEntryClass *entry);	// NAME 2 builder [cload 2, entry 2]
+static bool Load_Blend(ChunkLoadClass &cload, SplineEntryClass *entry);	// NAME 2 builder [cload 2, entry 2]
+static bool Read_String(ChunkLoadClass &cload, char **string);	// NAME 3 agree qwen+sonnet [cload 2, string 2]
+static bool Write_String(ChunkSaveClass &csave, const char *string);	// NAME 2 builder [csave 2, string 2]
+
 // @0x487B20
 bool SplineDatabaseClass::Save_Chunks(ChunkSaveClass &csave)
 {
 	if (!Save_File_Header(csave)) {
 		return false;
 	}
-	if (!Save_Key_Names(csave)) {
+	if (!Save_Key_Names(csave, KeyNames)) {
 		return false;
 	}
-	for (HashNodeClass<SplineEntryClass *> *node = Entries.First_Valid(); node != NULL; node = node->Next_Valid()) {
+	HashNodeClass<SplineEntryClass *> *node = Entries.First_Valid();	// NAME 2 builder
+	while (node != NULL) {
 		SplineEntryClass *entry = node->Get();
 		if (entry == NULL || !Save_Entry(csave, entry)) {
 			return false;
 		}
+		node = node->Next_Valid();
 	}
 	return true;
 }
-inline bool SplineDatabaseClass::Save_Key_Names(ChunkSaveClass &csave)
-{
-	if (!csave.Begin_Chunk(0x808)) return false;
-	int count = KeyNames.Count() - 1;
-	if (csave.Write(&count, 4) < 4) return false;
-	for (unsigned int i = 1; i < (unsigned int)(count + 1); i++) {
-		if (!Write_String(csave, KeyNames[i])) return false;
-	}
-	if (!csave.End_Chunk()) return false;
-	return true;
-}
-
-
-
-
 
 bool SplineDatabaseClass::Save_File_Header(ChunkSaveClass &csave)  // NAME 5 thunk probable [csave 2]
 {
@@ -1729,16 +1733,28 @@ bool SplineDatabaseClass::Save_File_Header(ChunkSaveClass &csave)  // NAME 5 thu
 	return false;
 }
 
-// NOT EXACT 0x487F00 (Save_Entry, which inlines it): shape / inline budget (the client inlines Save_Curve's switch). DEAD in retail: nothing that runs in client.exe calls or references it (callcount run 2026-12-05); retail's /incremental link kept it, our client's link drops it.
-inline bool SplineDatabaseClass::Save_Entry_Data(ChunkSaveClass &csave, SplineEntryClass *entry, SplineEntryHeaderStruct &header)
+static bool Save_Key_Names(ChunkSaveClass &csave, DynamicVectorClass<char *> &names)	// NAME 2 builder [csave 2, names 2]
 {
-	if (!csave.Write(&header, sizeof(header))) return false;
-	if (!csave.Write(entry->Name, header.NameLength)) return false;
-	if (!Write_String(csave, entry->Description)) return false;
-	if (!Save_Curve(csave, entry)) return false;
-	return true;
+	if (!csave.Begin_Chunk(0x808)) {
+		return false;
+	}
+	unsigned int count = names.Count() - 1;	// NAME 2 builder
+	if (csave.Write(&count, 4) < 4) {
+		return false;
+	}
+	for (unsigned int i = 1; i < count + 1; i++) {	// NAME 2 builder
+		if (!Write_String(csave, names[i])) {
+			return false;
+		}
+	}
+	if (csave.End_Chunk()) {
+		return true;
+	}
+	return false;
 }
-bool SplineDatabaseClass::Save_Entry(ChunkSaveClass &csave, SplineEntryClass *entry)
+
+// @0x487F00 DEAD in retail: nothing that runs in client.exe calls or references it (callcount run 2026-12-05); retail's /incremental link kept it, our client's link drops it.
+static bool Save_Entry(ChunkSaveClass &csave, SplineEntryClass *entry)	// NAME 2 builder [csave 2, entry 2]
 {
 	SplineEntryHeaderStruct header;
 	header.Type = entry->Type;
@@ -1749,16 +1765,45 @@ bool SplineDatabaseClass::Save_Entry(ChunkSaveClass &csave, SplineEntryClass *en
 	if (!csave.Begin_Chunk(0x811)) {
 		return false;
 	}
-	if (!Save_Entry_Data(csave, entry, header)) {
+	if (!csave.Write(&header, sizeof(header))) {
 		return false;
 	}
-	if (csave.End_Chunk()) return true; return false;
+	if (!csave.Write(entry->Name, header.NameLength)) {
+		return false;
+	}
+	if (!Write_String(csave, entry->Description)) {
+		return false;
+	}
+	if (!Save_Curve(csave, entry)) {
+		return false;
+	}
+	if (csave.End_Chunk()) {
+		return true;
+	}
+	return false;
 }
 
-
-
-static inline bool Save_Linear_Keys(ChunkSaveClass &csave, Curve1DClass *curve)
+// @0x4881F0
+static bool Save_Curve(ChunkSaveClass &csave, SplineEntryClass *entry)	// NAME 2 builder [csave 2, entry 2]
 {
+	switch (entry->Type) {
+		case SplineDatabaseClass::TYPE_LINEAR:
+			return Save_Linear(csave, entry);
+		case SplineDatabaseClass::TYPE_HERMITE:
+			return Save_Hermite(csave, entry);
+		case SplineDatabaseClass::TYPE_COLOR:
+			return Save_Color(csave, entry);
+		case SplineDatabaseClass::TYPE_BLEND:
+			return Save_Blend(csave, entry);
+		case 0:
+			return false;
+	}
+	return false;
+}
+
+static bool Save_Linear(ChunkSaveClass &csave, SplineEntryClass *entry)	// NAME 2 builder [csave 2, entry 2]
+{
+	Curve1DClass *curve = entry->Curve;	// NAME 2 builder
 	bool looping = curve->Is_Looping();
 	if (!csave.Write(&looping, 1)) {
 		return false;
@@ -1767,7 +1812,8 @@ static inline bool Save_Linear_Keys(ChunkSaveClass &csave, Curve1DClass *curve)
 	if (!csave.Write(&count, 4)) {
 		return false;
 	}
-	float point; float t;
+	float point;	// NAME 2 builder
+	float t;	// NAME 2 builder
 	unsigned int extra;
 	for (int i = 0; i < count; i++) {
 		curve->Get_Key(i, &point, &t, &extra);
@@ -1783,29 +1829,9 @@ static inline bool Save_Linear_Keys(ChunkSaveClass &csave, Curve1DClass *curve)
 	}
 	return true;
 }
-bool SplineDatabaseClass::Save_Curve(ChunkSaveClass &csave, SplineEntryClass *entry) {
-	switch (entry->Type) {
-		case TYPE_LINEAR:
-			return Save_Linear_Keys(csave, entry->Curve);
-		case TYPE_HERMITE:
-			return Save_Hermite(csave, entry);
-		case TYPE_COLOR:
-			return true;
-		case TYPE_BLEND:
-			if (!Save_Hermite(csave, entry)) {
-				return false;
-			}
-			if (!csave.Write(&entry->AlphaKey, 4)) {
-				return false;
-			}
-			{ bool ok = csave.Write(&entry->BetaKey, 4) != 0; return ok; }
-		case 0: return false;
-	}
-	return false;
-}
 
 // 0x4883A0
-bool SplineDatabaseClass::Save_Hermite(ChunkSaveClass &csave, SplineEntryClass *entry)
+static bool Save_Hermite(ChunkSaveClass &csave, SplineEntryClass *entry)	// NAME 2 builder [csave 2, entry 2]
 {
 	HermiteSpline1DClass *curve = (HermiteSpline1DClass *)entry->Curve;
 	bool looping = curve->Is_Looping();
@@ -1843,20 +1869,25 @@ bool SplineDatabaseClass::Save_Hermite(ChunkSaveClass &csave, SplineEntryClass *
 	return true;
 }
 
-bool SplineDatabaseClass::Load_Key_Names(ChunkLoadClass &cload)	// the key names' chunk 0x808, inline in Load_Chunks (its only caller): the missing layer that sends Read_String and Add out of line
+static bool Save_Color(ChunkSaveClass &csave, SplineEntryClass *entry)	// NAME 2 builder [csave 2, entry 2]
 {
-	DynamicVectorClass<char *> &names = KeyNames; unsigned int count;
-	if (!cload.Open_Chunk() || cload.Cur_Chunk_ID() != 0x808 || cload.Read(&count, 4) < 4) return false;
-	char *name = NULL;
-	names.Resize(count + 1);
-	for (unsigned int i = 0; i < count; i++) {
-		if (!Read_String(cload, &name)) return false;
-		names.Add(name);
-		name = NULL;
-	}
-	if (!cload.Close_Chunk()) return false;
 	return true;
 }
+
+static bool Save_Blend(ChunkSaveClass &csave, SplineEntryClass *entry)	// NAME 2 builder [csave 2, entry 2]
+{
+	if (!Save_Hermite(csave, entry)) {
+		return false;
+	}
+	if (!csave.Write(&entry->AlphaKey, 4)) {
+		return false;
+	}
+	if (!csave.Write(&entry->BetaKey, 4)) {
+		return false;
+	}
+	return true;
+}
+
 bool SplineDatabaseClass::Load_Chunks(ChunkLoadClass &cload)
 {
 	SplineFileHeaderStruct *header = Load_Header(cload);
@@ -1866,7 +1897,7 @@ bool SplineDatabaseClass::Load_Chunks(ChunkLoadClass &cload)
 	if (header->Version != 0x100) {
 		return false;
 	}
-	if (!Load_Key_Names(cload)) {
+	if (!Load_Key_Names(cload, KeyNames)) {
 		return false;
 	}
 	for (unsigned int index = 0; index < header->Count; index++) {
@@ -1913,10 +1944,36 @@ SplineFileHeaderStruct *SplineDatabaseClass::Load_Header(ChunkLoadClass &cload)
 	return &_Header;
 }
 
-// NOT EXACT 0x488870: shape (the switch's layout; the TYPE_BLEND strings)
-SplineEntryClass *SplineDatabaseClass::Load_Entry(ChunkLoadClass &cload)
+static bool Load_Key_Names(ChunkLoadClass &cload, DynamicVectorClass<char *> &names)	// NAME 3 agree qwen+sonnet [cload 2, names 2]
 {
-	int i = 0;
+	if (!cload.Open_Chunk()) {
+		return false;
+	}
+	if (cload.Cur_Chunk_ID() != 0x808) {
+		return false;
+	}
+	unsigned int count;	// NAME 2 builder
+	if (cload.Read(&count, 4) < 4) {
+		return false;
+	}
+	char *name = NULL;	// NAME 2 builder
+	names.Resize(count + 1);
+	for (unsigned int i = 0; i < count; i++) {	// NAME 2 builder
+		if (!Read_String(cload, &name)) {
+			return false;
+		}
+		names.Add(name);
+		name = NULL;
+	}
+	if (!cload.Close_Chunk()) {
+		return false;
+	}
+	return true;
+}
+
+// @0x488870
+static SplineEntryClass *Load_Entry(ChunkLoadClass &cload)	// NAME 3 agree qwen+sonnet [cload 2]
+{
 	if (!cload.Open_Chunk()) {
 		return NULL;
 	}
@@ -1935,8 +1992,10 @@ SplineEntryClass *SplineDatabaseClass::Load_Entry(ChunkLoadClass &cload)
 		return NULL;
 	}
 	char *description = NULL;
-	if (cload.Cur_Chunk_ID() == 0x811 && !Read_String(cload, &description)) {
-		return NULL;
+	if (cload.Cur_Chunk_ID() == 0x811) {
+		if (!Read_String(cload, &description)) {
+			return NULL;
+		}
 	}
 	SplineEntryClass *entry = new SplineEntryClass(header.Type, name, description, false, NULL, NULL);
 	if (entry == NULL) {
@@ -1946,86 +2005,62 @@ SplineEntryClass *SplineDatabaseClass::Load_Entry(ChunkLoadClass &cload)
 	entry->Params = header.Params;
 	if (description != NULL) {
 		delete [] description;
+		description = NULL;
 	}
-	bool ok;
-	switch (entry->Type) {
-		case TYPE_COLOR:
-		{
-			char component[128];
-			strcpy(component, entry->Name);
-			strcat(component, "_R");
-			char *suffix = &component[strlen(component) - 1];
-			entry->RedKey = Get_Key(component);
-			*suffix = 'G';
-			entry->GreenKey = Get_Key(component);
-			*suffix = 'B';
-			entry->BlueKey = Get_Key(component);
-			ok = true;
-			break;
-		}
-		case TYPE_BLEND:
-			ok = Load_Hermite(cload, entry);
-			if (ok) {
-				if (cload.Cur_Chunk_ID() == 0x811) {
-					ok = cload.Read(&entry->AlphaKey, 4) >= 4 && cload.Read(&entry->BetaKey, 4) >= 4;
-				} else if (cload.Cur_Chunk_ID() == 0x810) {
-					char *alpha_clr = NULL;
-					if (!Read_String(cload, &alpha_clr)) {
-						ok = false;
-					} else {
-						entry->AlphaKey = Get_Key(alpha_clr);
-						delete [] alpha_clr;
-						char *beta_clr = NULL;
-						if (!Read_String(cload, &beta_clr)) {
-							ok = false;
-						} else {
-							entry->BetaKey = Get_Key(beta_clr);
-							delete [] beta_clr;
-						}
-					}
-				}
-			}
-			break;
-		case TYPE_LINEAR:
-		{
-			Curve1DClass *curve = entry->Curve;
-			bool looping;
-			if (cload.Read(&looping, 1) < 1) {
-				ok = false;
-				break;
-			}
-			curve->Set_Looping(looping);
-			int count;
-			if (cload.Read(&count, 4) < 4) {
-				ok = false;
-				break;
-			}
-			ok = true;
-			for (i = 0; i < count; i++) {
-				float point;
-				float t;
-				unsigned int extra;
-				if (cload.Read(&point, 4) < 4 || cload.Read(&t, 4) < 4 || cload.Read(&extra, 4) < 4) {
-					ok = false;
-					break;
-				}
-				curve->Add_Key(point, t, extra);
-			}
-			break;
-		}
-		case TYPE_HERMITE:
-			ok = Load_Hermite(cload, entry);
-			break;
-		default:
-			return NULL;
-	}
-	if (!ok) {
+	if (!Load_Curve(cload, entry)) {
 		return NULL;
 	}
 	return cload.Close_Chunk() ? entry : NULL;
 }
 
-bool SplineDatabaseClass::Load_Hermite(ChunkLoadClass &cload, SplineEntryClass *entry)
+static bool Load_Curve(ChunkLoadClass &cload, SplineEntryClass *entry)	// NAME 2 builder [cload 2, entry 2]
+{
+	switch (entry->Type) {
+		case SplineDatabaseClass::TYPE_LINEAR:
+			return Load_Linear(cload, entry);
+		case SplineDatabaseClass::TYPE_HERMITE:
+			return Load_Hermite(cload, entry);
+		case SplineDatabaseClass::TYPE_COLOR:
+			return Load_Color(cload, entry);
+		case SplineDatabaseClass::TYPE_BLEND:
+			return Load_Blend(cload, entry);
+		case 0:
+			return false;
+	}
+	return false;
+}
+
+static bool Load_Linear(ChunkLoadClass &cload, SplineEntryClass *entry)	// NAME 2 builder [cload 2, entry 2]
+{
+	Curve1DClass *curve = entry->Curve;	// NAME 2 builder
+	bool looping;	// NAME 2 builder
+	if (cload.Read(&looping, 1) < 1) {
+		return false;
+	}
+	curve->Set_Looping(looping);
+	int count;	// NAME 2 builder
+	if (cload.Read(&count, 4) < 4) {
+		return false;
+	}
+	for (int i = 0; i < count; i++) {	// NAME 2 builder
+		float point;	// NAME 2 builder
+		float t;	// NAME 2 builder
+		unsigned int extra;	// NAME 2 builder
+		if (cload.Read(&point, 4) < 4) {
+			return false;
+		}
+		if (cload.Read(&t, 4) < 4) {
+			return false;
+		}
+		if (cload.Read(&extra, 4) < 4) {
+			return false;
+		}
+		curve->Add_Key(point, t, extra);
+	}
+	return true;
+}
+
+static bool Load_Hermite(ChunkLoadClass &cload, SplineEntryClass *entry)	// NAME 3 agree qwen+sonnet [cload 2, entry 2]
 {
 	HermiteSpline1DClass *curve = (HermiteSpline1DClass *)entry->Curve;
 	bool looping;
@@ -2064,7 +2099,50 @@ bool SplineDatabaseClass::Load_Hermite(ChunkLoadClass &cload, SplineEntryClass *
 	return true;
 }
 
-bool SplineDatabaseClass::Read_String(ChunkLoadClass &cload, char **string)
+static bool Load_Color(ChunkLoadClass &cload, SplineEntryClass *entry)	// NAME 2 builder [cload 2, entry 2]
+{
+	char name[128];	// NAME 2 builder
+	strcpy(name, entry->Name);
+	strcat(name, "_R");
+	char *suffix = &name[strlen(name) - 1];	// NAME 2 builder
+	entry->RedKey = SplineDatabaseClass::Get_Key(name);
+	*suffix = 'G';
+	entry->GreenKey = SplineDatabaseClass::Get_Key(name);
+	*suffix = 'B';
+	entry->BlueKey = SplineDatabaseClass::Get_Key(name);
+	return true;
+}
+
+static bool Load_Blend(ChunkLoadClass &cload, SplineEntryClass *entry)	// NAME 2 builder [cload 2, entry 2]
+{
+	if (!Load_Hermite(cload, entry)) {
+		return false;
+	}
+	if (cload.Cur_Chunk_ID() == 0x811) {
+		if (cload.Read(&entry->AlphaKey, 4) < 4) {
+			return false;
+		}
+		if (cload.Read(&entry->BetaKey, 4) < 4) {
+			return false;
+		}
+	} else if (cload.Cur_Chunk_ID() == 0x810) {
+		char *name = NULL;	// NAME 2 builder
+		if (!Read_String(cload, &name)) {
+			return false;
+		}
+		entry->AlphaKey = SplineDatabaseClass::Get_Key(name);
+		delete [] name;
+		name = NULL;
+		if (!Read_String(cload, &name)) {
+			return false;
+		}
+		entry->BetaKey = SplineDatabaseClass::Get_Key(name);
+		delete [] name;
+	}
+	return true;
+}
+
+static bool Read_String(ChunkLoadClass &cload, char **string)	// NAME 3 agree qwen+sonnet [cload 2, string 2]
 {
 	unsigned int length;
 	if (cload.Read(&length, 4) < 4) {
@@ -2086,8 +2164,7 @@ bool SplineDatabaseClass::Read_String(ChunkLoadClass &cload, char **string)
 	return false;
 }
 
-
-bool SplineDatabaseClass::Write_String(ChunkSaveClass &csave, const char *string)
+static bool Write_String(ChunkSaveClass &csave, const char *string)	// NAME 2 builder [csave 2, string 2]
 {
 	unsigned int length = 0;
 	if (string != NULL && strlen(string) != 0) {
@@ -2095,93 +2172,16 @@ bool SplineDatabaseClass::Write_String(ChunkSaveClass &csave, const char *string
 		if (csave.Write(&length, 4) < 4) {
 			return false;
 		}
-		if (csave.Write(string, length) >= length) {
-			return true;
+		if (csave.Write(string, length) < length) {
+			return false;
 		}
-		return false;
-	}
-	if (csave.Write(&length, 4) >= 4) {
 		return true;
 	}
-	return false;
+	if (csave.Write(&length, 4) < 4) {
+		return false;
+	}
+	return true;
 }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 
 
@@ -3254,7 +3254,7 @@ inline GenericNode::GenericNode(void) : NextNode(0), PrevNode(0) {}
 **	  0x485380 Get_Curve (478)                 0x486CE0 Get_Curve, 0x486D30 Get_Keys, 0x486D80 Get_Entries
 **	  0x485440 Get_Color_Curves (NE)           0x487190 Clear_Entries, 0x487360 Free_Key_Names
 **	  0x487660 Resolve (NE)                    0x4873E0 Get_Key, 0x487900 Refresh_Database (1662)
-**	  0x488500 Load_Chunks                     0x4887F0 Load_Header, 0x488870 Load_Entry (NE)
+**	  0x488500 Load_Chunks                     0x4887F0 Load_Header, 0x488870 Load_Entry
 **	  0x488DC0 Load_Hermite                    0x488F20 Read_String
 **	  0x489050 SplineEntryClass (2795)         0x489590 ~SplineEntryClass
 **
@@ -3262,10 +3262,10 @@ inline GenericNode::GenericNode(void) : NextNode(0), PrevNode(0) {}
 **	  Create_Hermite (662, 713), 0x485E80 / 0x486040 Create_Linear_Color / Create_Hermite_Color (782,
 **	  832), 0x487400 Create_Color (1523).
 **
-**	  The save side: Save 0x484D00, Save_Chunks 0x487B20, Save_File_Header 0x487E70, Save_Entry 0x487F00,
-**	  Save_Curve 0x4881F0, Save_Hermite 0x4883A0, Write_String 0x488FB0. Two inline layers without a
-**	  client copy decide the inlining: Save_Key_Names (Save_Chunks small enough for Save to inline) and
-**	  Save_Entry_Data (Save_Entry small enough for Save_Chunks to inline; Save still calls it).
+**	  The save side: Save 0x484D00, Save_Chunks 0x487B20, Save_File_Header 0x487E70. The helpers are file
+**	  statics (no thunk); VIDTEST.EXE keeps out of line those the client inlines without a copy:
+**	  Save_Key_Names 0x41F0D0, Save_Linear 0x41F320, Save_Color 0x41F590, Save_Blend 0x41F5B0,
+**	  Load_Key_Names 0x41F830, Load_Curve 0x41FC20, Load_Linear 0x41FCB0, Load_Color 0x41FF00, Load_Blend 0x41FFE0.
 **
 **	  Create_Blend 0x486200 (896), Delete_Spline 0x4864F0 (965); the packing code: Get_Size 0x486E10
 **	  (1333) and 0x4895E0 (2959), Pack 0x486EF0 (1356) and 0x489660 (3074), Unpack 0x486F60 (1409) and
