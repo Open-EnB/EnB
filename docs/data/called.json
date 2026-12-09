@@ -801,6 +801,9 @@
 "?Exception_Handler@@YAHHPAU_EXCEPTION_POINTERS@@@Z": [
 "0x9CE430"
 ],
+"?FindBB@SurfaceClass@@QAEXPAVVector2i@@0@Z": [
+"0x94DFC0"
+],
 "?Find_Again@ArgvClass@@QAEPBDPBD@Z": [
 "0x9CF860"
 ],

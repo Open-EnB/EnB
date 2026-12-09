@@ -116,7 +116,7 @@ void Font32Bit::Minimize_Font_Image(SurfaceClass * surface)
 
 
 
-// NOT EXACT 0x6BC120: (D64) register allocation: masked 75 (34 with the fallback behind a file-local layer, a D302 device: removed, C5); left: the client keeps x0 and this in memory (its frame 0x3C, ours 0x38) and MinXSpacing in esi
+// 0x6BC120
 void Font32Bit::Make_Proportional(SurfaceClass * surface)
 {
 	SurfaceClass::SurfaceDescription sd;
@@ -129,29 +129,40 @@ void Font32Bit::Make_Proportional(SurfaceClass * surface)
 	for (int char_index = 0; char_index < 256; char_index++) {
 		int x0 = (int)(UOffsetTable[char_index] * width + 0.5);
 		int y0 = (int)(VOffsetTable[char_index] * height + 0.5);
+		int orig_x0 = x0;	// NAME 2 builder: cell's left edge before FindBB (restored on empty cells)
 		int x1 = x0 + (int)(UWidthTable[char_index] * width + 0.5);
 		int y1 = y0 + (int)(VHeight * height + 0.5);
 		Vector2i minb(x0, y0);
 		Vector2i maxb(x1, y1);
 		surface->FindBB(&minb, &maxb);
-		int left = minb.I;
-		int right = maxb.I + 1;
-		if (fixed == 0 && right > left) {
-			fixed = right - left;
+		x0 = minb.I;
+		x1 = maxb.I + 1;
+		if (fixed == 0 && x1 > x0) {
+			fixed = x1 - x0;
 			if (MinXSpacing + fixed <= 0) {
 				fixed = 1 - MinXSpacing;
 			}
 		}
-		if (right <= left) { if (fixed != 0) { left = x0; right = x0 + fixed; } else { left = x0; right = x0 + 1; if (MinXSpacing < 0) { right -= MinXSpacing; } } }
+		if (x1 <= x0) {
+			x0 = orig_x0;
+			if (fixed != 0) {
+				x1 = x0 + fixed;
+			} else {
+				x1 = x0 + 1;
+				if (MinXSpacing < 0) {
+					x1 -= MinXSpacing;
+				}
+			}
+		}
 		if (minb.J - y0 < top) {
 			top = minb.J - y0;
 		}
 		if (maxb.J - y0 > bottom) {
 			bottom = maxb.J - y0;
 		}
-		UOffsetTable[char_index] = (float)left / width;
-		UWidthTable[char_index] = (float)(right - left) / width;
-		CharWidthTable[char_index] = right - left;
+		UOffsetTable[char_index] = (float)x0 / width;
+		UWidthTable[char_index] = (float)(x1 - x0) / width;
+		CharWidthTable[char_index] = x1 - x0;
 	}
 	if (top != 0) {
 		for (int index = 0; index < 256; index++) {
@@ -161,17 +172,6 @@ void Font32Bit::Make_Proportional(SurfaceClass * surface)
 	CharHeight = bottom - top + 1;
 	VHeight = (float)CharHeight / height;
 }
-
-
-
-
-
-
-
-
-
-
-
 
 
 

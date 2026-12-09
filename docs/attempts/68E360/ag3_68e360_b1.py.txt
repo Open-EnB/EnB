@@ -1,0 +1,290 @@
+# Batch 1 for InvEquipRenderClass::Update_Render (0x68E360)
+# Current baseline: 2 raw rows (475 vs 474 insns, all stack slots & unwind exact!), ONLY r30 (0x68E602):
+#   client: mov eax, [esp+0x14]; fstp [esi+0x70]; test al, 0x36; jne; and eax, 0x800
+#   ours:   mov al,  [esp+0x14]; fstp [esi+0x70]; test al, 0x36; jne; mov eax, [esp+0x14]; and eax, 0x800
+# CB2 proved `reuse_force_param` (merging `update` into `force`) cuts r30 2 -> 0 WITHOUT touching r30,
+# showing r30's state piece sits right at c2.dll's global RA candidate-threshold / web-count boundary.
+# Hypotheses (all untested by F1 and CB2):
+# H1a (real web/var changes outside r30 without disturbing update's dl web):
+#   - `done` merged into `force` (client already stores done in force's slot [esp+0x40]!) — diagnostic & real check
+#   - `if (Unknown20 == -1)` before `int slot = Unknown20;` (splits slot's web after early return)
+#   - `int moved`, `int kind` (signed instead of unsigned)
+#   - `flag` declared at `if (target)` or assigned as `bool flag = false;` moved after early return
+#   - `weapon` / `device` declared at top or inside switch or `int`? (test decl placement + order swap)
+#   - `target` / `self` / `item` declared at top or combined (`if (ClientObjectClass *self = ...)` -> same, or `if (sclient->Get_Target())`)
+#   - `if (state != Unknown80)` (swapped != operands)
+#   - `if (!(device && Unknown84 != moved) && !update)` / `if (!update && (!device || Unknown84 == moved))` / nested if-return
+#   - `update = force;` vs `bool update = false; if (force) update = true;`
+#   - `bool done = false;` (only set true in if) or `bool done = true;` (only set false in else)
+#   - `DurationClass now = sclient->CurrentTime;` (copy-init vs direct-init)
+#   - `Set_Indicator` late 5 calls written out as `if (...) Add_Sub_Object else Remove_Sub_Object`
+#   - `static DurationClass _Zero(0);` vs `ZeroDurationClass`
+#   - `ReadyTime = DurationClass(0);` vs `_Zero`
+#   - `if (ReadyTime == _Zero || ReadyTime.Time <= now.Time)` (swapped ||)
+# H1b (mode / switch / r30 combinations with web tweaks):
+#   - `mode = (state & 0x800) != 0 ? 1 : 2;` / `if (state & 0x800) mode = 1; else mode = 2;`
+#   - `case` order swap (devices before weapons in switch 1, or switch 2)
+#   - `Unknown70 = data->Get_Target_Range(slot);` before `weapon = true;` (and `device = true;` after `Get_Effect_Targets`)
+#   - `state` / `moved` / `kind` read after `item`? (no, call order is fixed: Get_Item_State, Get_Effect_Validity, Get_Effect_Targets, Get_Item)
+#   - `const` qualifiers on `slot`, `sclient`, `data`, `state`, `moved`, `kind`, `type`, `on`, `was`
+#   - `RangeGauge->Update` with `mode` initialized at top vs `int mode = 0;` + no else in weapons arm only
+
+CLASS = 'InvEquipRenderClass'
+FUNC = 'Update_Render'
+FILE = 'app/client/inv_render.cpp'
+ADDRESS = 0x68E360
+LENGTH = 0x595
+
+PRE = '''
+class ZeroDurationClass : public DurationClass { public: ZeroDurationClass(__int64 time = 0) : DurationClass(time) {} ~ZeroDurationClass() {} };
+#line 345 "app\\\\client\\\\inv_render.cpp"
+InvDataClass *InventoryRenderClass::Peek_Inv_Data()
+{
+	SlotDataClass *sd = SlotData;
+	FAIL_IF(!sd) return(0);
+
+	InvDataClass *id = sd->Unknown_10();
+	G_ASSERT(id);
+	return(id);
+}
+#line 10000 "zz_lab.cpp"
+'''
+
+DEFS = '''
+void InventoryRenderClass::Set_Indicator(bool on, const RefCountPtr<RenderObjClass> &robj)
+{
+	if (on) {
+		Add_Sub_Object(robj.Peek());
+	} else {
+		Remove_Sub_Object(robj.Peek());
+	}
+}
+'''
+
+SUBST = [
+    ('\tstatic ZeroDurationClass _Zero;\t// 0xBE65A8  // NAME 1: neutral (D10)\n',
+     '#line 635 "app\\\\client\\\\inv_render.cpp"\n\tstatic ZeroDurationClass _Zero;\n'),
+]
+
+REGIONS = {
+    'r30': (0x68E602, 0x68E623),
+    'pre': (0x68E360, 0x68E602),
+    'post': (0x68E623, 0x68E8F5),
+}
+
+UPD_BLOCK = (
+    '\tbool update = force;\t// NAME 1 [update]: neutral\n'
+    '\tbool done;\n'
+    '\tif (ReadyTime.Time <= now.Time || (ReadyTime == _Zero)) {\n'
+    '\t\tReadyTime = _Zero;\n'
+    '\t\tif (previous != _Zero) {\n'
+    '\t\t\tupdate = true;\n'
+    '\t\t}\n'
+    '\t\tdone = true;\n'
+    '\t} else {\n'
+    '\t\tReadyTime -= now;\n'
+    '\t\tif (previous == _Zero) {\n'
+    '\t\t\tupdate = true;\n'
+    '\t\t}\n'
+    '\t\tdone = false;\n'
+    '\t}\n'
+    '\tif (Unknown80 != state) {\n'
+    '\t\tupdate = true;\n'
+    '\t}\n'
+    '\tif ((!device || Unknown84 == moved) && !update) {\n'
+    '\t\treturn;\n'
+    '\t}'
+)
+
+DONE_USE = '\tSet_Indicator(!done, RechargeIndicator);'
+
+SLOT_BLOCK = (
+    '\tint slot = Unknown20;\n'
+    '\tif (slot == -1) {\n'
+    '\t\tif (force) {\n'
+    '\t\t\tSet_Indicator(false, OnIndicator);\n'
+    '\t\t\tSet_Indicator(false, ValidityIndicator);\n'
+    '\t\t\tSet_Indicator(false, OutOfAmmoIndicator);\n'
+    '\t\t\tSet_Indicator(false, WrongTargetTypeIndicator);\n'
+    '\t\t\tSet_Indicator(false, RechargeIndicator);\n'
+    '\t\t}\n'
+    '\t\treturn;\n'
+    '\t}'
+)
+
+STATE3 = (
+    '\tunsigned state = data->Get_Item_State(slot);\n'
+    '\tunsigned moved = data->Get_Effect_Validity(slot);\n'
+    '\tunsigned kind = data->Get_Effect_Targets(slot);'
+)
+
+W_ARM = (
+    '\t\t\tweapon = true;\n'
+    '\t\t\tUnknown70 = data->Get_Target_Range(slot);\n'
+    '\t\t\tif (!(state & 0x36)) {\n'
+    '\t\t\t\tmode = (state & 0x800) ? 1 : 2;\n'
+    '\t\t\t} else {\n'
+    '\t\t\t\tmode = 0;\n'
+    '\t\t\t}'
+)
+
+TAIL_IND = (
+    '\tSet_Indicator(on, OnIndicator);\n'
+    '\tSet_Indicator((Unknown80 & 8) == 8, OutOfAmmoIndicator);\n'
+    '\tSet_Indicator(!done, RechargeIndicator);\n'
+    '\tbool ready = false;\t// NAME 3 agree qwen+sonnet: neutral\n'
+    '\tbool wrong = false;\n'
+    '\tif (weapon) {\n'
+    '\t\tready = (Unknown80 & 0x680) == 0;\n'
+    '\t\twrong = (Unknown80 & 2) != 0;\n'
+    '\t} else if (device) {\n'
+    '\t\tunsigned flags = data->Get_Effect_Validity(slot);\t// NAME 1 [flags]: neutral\n'
+    '\t\tready = (flags == 0 && ReadyTime == _Zero);\n'
+    '\t\twrong = (flags & 0x70) != 0;\n'
+    '\t}\n'
+    '\tSet_Indicator(!ready, ValidityIndicator);\n'
+    '\tSet_Indicator(wrong, WrongTargetTypeIndicator);'
+)
+
+FORMS = {}
+
+# 1. done merged into force (eliminates 1 multi-block bool web while keeping update in dl and [esp+0x40]!)
+FORMS['done_in_force'] = [
+    (UPD_BLOCK, UPD_BLOCK.replace('\tbool done;\n', '\n').replace('done = true;', 'force = true;').replace('done = false;', 'force = false;')),
+    (DONE_USE, '\tSet_Indicator(!force, RechargeIndicator);'),
+]
+
+# 2. done pre-initialized false or true
+FORMS['done_init_false'] = [
+    (UPD_BLOCK, UPD_BLOCK.replace('\tbool done;', '\tbool done = false;').replace('\t\tdone = false;', '')),
+]
+FORMS['done_init_true'] = [
+    (UPD_BLOCK, UPD_BLOCK.replace('\tbool done;', '\tbool done = true;').replace('\t\tdone = true;', '')),
+]
+FORMS['done_init_false_both'] = [
+    (UPD_BLOCK, UPD_BLOCK.replace('\tbool done;', '\tbool done = false;')),
+]
+FORMS['done_init_true_both'] = [
+    (UPD_BLOCK, UPD_BLOCK.replace('\tbool done;', '\tbool done = true;')),
+]
+
+# 3. slot split: test Unknown20 == -1 directly, then int slot = Unknown20;
+FORMS['slot_after_ret'] = [
+    (SLOT_BLOCK, SLOT_BLOCK.replace('\tint slot = Unknown20;\n\tif (slot == -1) {', '\tif (Unknown20 == -1) {') + '\n\tint slot = Unknown20;'),
+]
+FORMS['no_slot_local'] = [
+    (SLOT_BLOCK, SLOT_BLOCK.replace('\tint slot = Unknown20;\n\tif (slot == -1) {', '\tif (Unknown20 == -1) {')),
+    (STATE3 + '\n\tItemTemplateClass *item = data->Get_Item(slot, true);\t// NAME 3 agree qwen+sonnet',
+     '\tunsigned state = data->Get_Item_State(Unknown20);\n\tunsigned moved = data->Get_Effect_Validity(Unknown20);\n\tunsigned kind = data->Get_Effect_Targets(Unknown20);\n\tItemTemplateClass *item = data->Get_Item(Unknown20, true);'),
+    ('\t\t\tUnknown70 = data->Get_Target_Range(slot);', '\t\t\tUnknown70 = data->Get_Target_Range(Unknown20);'),
+    ('\t\t\tif (data->Get_Effect_Usage(slot) & 5) {\n\t\t\t\tdevice = true;\n\t\t\t\tif (data->Get_Effect_Targets(slot) & 0x44) {\n\t\t\t\t\tUnknown70 = data->Get_Effect_Range(slot);',
+     '\t\t\tif (data->Get_Effect_Usage(Unknown20) & 5) {\n\t\t\t\tdevice = true;\n\t\t\t\tif (data->Get_Effect_Targets(Unknown20) & 0x44) {\n\t\t\t\t\tUnknown70 = data->Get_Effect_Range(Unknown20);'),
+    ('\tReadyTime = data->Get_Ready_Time(slot);', '\tReadyTime = data->Get_Ready_Time(Unknown20);'),
+    ('\t\tunsigned flags = data->Get_Effect_Validity(slot);\t// NAME 1 [flags]: neutral', '\t\tunsigned flags = data->Get_Effect_Validity(Unknown20);'),
+]
+FORMS['flag_reused_as_upd'] = [
+    (UPD_BLOCK, UPD_BLOCK.replace('\tbool update = force;\t// NAME 1 [update]: neutral', '\tflag = force;').replace('update = true;', 'flag = true;').replace('!update', '!flag')),
+]
+FORMS['flag_reused_as_done'] = [
+    (UPD_BLOCK, UPD_BLOCK.replace('\tbool done;\n', '\n').replace('done = true;', 'flag = true;').replace('done = false;', 'flag = false;')),
+    (DONE_USE, '\tSet_Indicator(!flag, RechargeIndicator);'),
+]
+
+# 4. signed int for state / moved / kind combinations
+FORMS['int_moved'] = [(STATE3, '\tunsigned state = data->Get_Item_State(slot);\n\tint moved = data->Get_Effect_Validity(slot);\n\tunsigned kind = data->Get_Effect_Targets(slot);')]
+FORMS['int_kind'] = [(STATE3, '\tunsigned state = data->Get_Item_State(slot);\n\tunsigned moved = data->Get_Effect_Validity(slot);\n\tint kind = data->Get_Effect_Targets(slot);')]
+FORMS['int_all3'] = [(STATE3, '\tint state = data->Get_Item_State(slot);\n\tint moved = data->Get_Effect_Validity(slot);\n\tint kind = data->Get_Effect_Targets(slot);')]
+
+# 5. flag placement & shape
+FORMS['flag_after_early'] = [
+    ('\tbool flag = false;\n', '\n'),
+    ('\tClientObjectClass *target = sclient->Get_Target();', '\tbool flag = false;\n\tClientObjectClass *target = sclient->Get_Target();'),
+]
+FORMS['flag_bool_assign'] = [
+    ('\t\tif (target->Is_Ship() && !target->Unknown_6F5A40()) {\n\t\t\tflag = true;\n\t\t}',
+     '\t\tflag = (target->Is_Ship() && !target->Unknown_6F5A40());\n\n'),
+]
+
+# 6. update / early-return condition shapes
+FORMS['state_ne_u80'] = [(UPD_BLOCK, UPD_BLOCK.replace('Unknown80 != state', 'state != Unknown80'))]
+FORMS['ret_not_and'] = [(UPD_BLOCK, UPD_BLOCK.replace('if ((!device || Unknown84 == moved) && !update)', 'if (!(device && Unknown84 != moved) && !update)'))]
+FORMS['ret_upd_first'] = [(UPD_BLOCK, UPD_BLOCK.replace('if ((!device || Unknown84 == moved) && !update)', 'if (!update && (!device || Unknown84 == moved))'))]
+FORMS['ret_nested_if'] = [(UPD_BLOCK, UPD_BLOCK.replace(
+    '\tif ((!device || Unknown84 == moved) && !update) {\n\t\treturn;\n\t}',
+    '\tif (!device || Unknown84 == moved) {\n\t\tif (!update) return;\n\t}'))]
+FORMS['ret_if_upd_dev'] = [(UPD_BLOCK, UPD_BLOCK.replace(
+    '\tif ((!device || Unknown84 == moved) && !update) {\n\t\treturn;\n\t}',
+    '\tif (device && Unknown84 != moved) update = true;\n\tif (!update) return;\n'))]
+FORMS['upd_init_if'] = [(UPD_BLOCK, UPD_BLOCK.replace(
+    '\tbool update = force;\t// NAME 1 [update]: neutral',
+    '\tbool update = false; if (force) update = true;'))]
+FORMS['ready_or_swap'] = [(UPD_BLOCK, UPD_BLOCK.replace(
+    'ReadyTime.Time <= now.Time || (ReadyTime == _Zero)',
+    '(ReadyTime == _Zero) || ReadyTime.Time <= now.Time'))]
+
+# 7. weapon/device order & placement
+FORMS['dev_before_weap'] = [
+    ('\tbool weapon = false;\n\tbool device = false;', '\tbool device = false;\n\tbool weapon = false;'),
+]
+FORMS['wd_at_top'] = [
+    ('\tbool flag = false;\n', '\tbool flag = false; bool weapon = false; bool device = false;\n'),
+    ('\tbool weapon = false;\n\tbool device = false;', '\n'),
+]
+FORMS['range_before_weap'] = [
+    (W_ARM, W_ARM.replace('\t\t\tweapon = true;\n\t\t\tUnknown70 = data->Get_Target_Range(slot);',
+                          '\t\t\tUnknown70 = data->Get_Target_Range(slot);\n\t\t\tweapon = true;')),
+]
+
+# 8. switch 1 arm order (devices before weapons)
+SW1_W = (
+    '\t\tcase 1:\n\t\tcase 5:\n\t\tcase 14:\n\t\tcase 15:\n\t\tcase 16:\n\t\tcase 17:\n'
+    '\t\t\tweapon = true;\n\t\t\tUnknown70 = data->Get_Target_Range(slot);\n'
+    '\t\t\tif (!(state & 0x36)) {\n\t\t\t\tmode = (state & 0x800) ? 1 : 2;\n\t\t\t} else {\n\t\t\t\tmode = 0;\n\t\t\t}\n\t\t\tbreak;\n'
+)
+SW1_D = (
+    '\t\tcase 0:\n\t\tcase 2:\n\t\tcase 6:\n\t\tcase 7:\n\t\tcase 8:\n\t\tcase 11:\n\t\tcase 12:\n'
+    '\t\t\tif (data->Get_Effect_Usage(slot) & 5) {\n\t\t\t\tdevice = true;\n'
+    '\t\t\t\tif (data->Get_Effect_Targets(slot) & 0x44) {\n\t\t\t\t\tUnknown70 = data->Get_Effect_Range(slot);\n\t\t\t\t}\n'
+    '\t\t\t\tif (!(moved & 0x3F8)) {\n\t\t\t\t\tmode = ((kind & 0x34) != 0) ? 2 : 0;\n\t\t\t\t} else {\n\t\t\t\t\tmode = 0;\n\t\t\t\t}\n'
+    '\t\t\t} else {\n\t\t\t\tmode = 0;\n\t\t\t}\n\t\t\tbreak;\n'
+)
+FORMS['sw1_dev_first'] = [(SW1_W + SW1_D, SW1_D + SW1_W)]
+
+# 9. Set_Indicator written out at the 5 late sites
+def expand_ind(cond, mem):
+    return f'\tif ({cond}) Add_Sub_Object({mem}.Peek()); else Remove_Sub_Object({mem}.Peek());'
+
+FORMS['late_ind_inline'] = [(TAIL_IND,
+    expand_ind('on', 'OnIndicator') + '\n' +
+    expand_ind('(Unknown80 & 8) == 8', 'OutOfAmmoIndicator') + '\n' +
+    expand_ind('!done', 'RechargeIndicator') + '\n' +
+    '\tbool ready = false;\n\tbool wrong = false;\n'
+    '\tif (weapon) {\n\t\tready = (Unknown80 & 0x680) == 0;\n\t\twrong = (Unknown80 & 2) != 0;\n'
+    '\t} else if (device) {\n\t\tunsigned flags = data->Get_Effect_Validity(slot);\n'
+    '\t\tready = (flags == 0 && ReadyTime == _Zero);\n\t\twrong = (flags & 0x70) != 0;\n\t}\n' +
+    expand_ind('!ready', 'ValidityIndicator') + '\n' +
+    expand_ind('wrong', 'WrongTargetTypeIndicator')
+)]
+
+# 10. Copy-init now & DurationClass(0)
+FORMS['now_copy_init'] = [('\tDurationClass now(sclient->CurrentTime);  // NAME 2 builder', '\tDurationClass now = DurationClass(sclient->CurrentTime);')]
+FORMS['self_in_if'] = [
+    ('\t\tClientObjectClass *self = sclient->Get_Avatar();\n\t\tif (self) {\n\t\t\tDistance = Unknown_7E6060(target, self);\n\t\t}',
+     '\t\tif (ClientObjectClass *self = sclient->Get_Avatar()) {\n\t\t\tDistance = Unknown_7E6060(target, self);\n\t\t}\n'),
+]
+FORMS['const_locals'] = [
+    (STATE3, '\tconst unsigned state = data->Get_Item_State(slot);\n\tconst unsigned moved = data->Get_Effect_Validity(slot);\n\tconst unsigned kind = data->Get_Effect_Targets(slot);'),
+]
+FORMS['all_top_decls'] = [
+    ('\tbool flag = false;\n', '\tbool flag = false; int slot; ClientObjectClass *target; InvDataPeekClass *data; unsigned state, moved, kind; ItemTemplateClass *item; int type; bool weapon = false, device = false; int mode;\n'),
+    ('\tint slot = Unknown20;', '\tslot = Unknown20;'),
+    ('\tClientObjectClass *target = sclient->Get_Target();', '\ttarget = sclient->Get_Target();'),
+    ('\tInvDataPeekClass *data = Peek_Inv_Data()->Unknown_688830();  // NAME 2 builder: what it holds', '\tdata = Peek_Inv_Data()->Unknown_688830();'),
+    (STATE3, '\tstate = data->Get_Item_State(slot);\n\tmoved = data->Get_Effect_Validity(slot);\n\tkind = data->Get_Effect_Targets(slot);'),
+    ('\tItemTemplateClass *item = data->Get_Item(slot, true);\t// NAME 3 agree qwen+sonnet', '\titem = data->Get_Item(slot, true);'),
+    ('\tint type = item ? item->ItemType : -1;\t// NAME 2 builder: the item type', '\ttype = item ? item->ItemType : -1;'),
+    ('\tbool weapon = false;\n\tbool device = false;\n\tint mode;', '\n\n'),
+]
+FORMS['done_in_force_and_state_ne'] = FORMS['done_in_force'] + [
+    ('\tif (Unknown80 != state) {', '\tif (state != Unknown80) {'),
+]

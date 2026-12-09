@@ -628,12 +628,12 @@ void InvEquipRenderClass::Unknown_3C()  // NAME 1 neutral: sets FirstUpdate
 
 
 
-// NOT EXACT: 0x68E360, masked residue 2 rows (was 15): the sounds are if / else calls (the client pushes each literal in its branch) and the gauge mode is set on every path of the switch (one shared xor eax, eax); left, register only: at the weapons' test ours loads state's low byte for 0x36 and the dword again for 0x800, the client loads the dword once (mov eax, [state]; test al, 0x36; and eax, 0x800)
+// 0x68E360 (exact: force parameter reused for recharge-done state after bool update = force; removes invented local bool done)
 // 0x68E360
 void InvEquipRenderClass::Update_Render(bool force)  // NAME 2 d24 [force 2]
 {
 	static ZeroDurationClass _Zero;	// 0xBE65A8  // NAME 1: neutral (D10)
-	DurationClass previous = ReadyTime;	// NAME 1 [previous, flag, sclient, slot, target, self, data, state, moved, kind, type, ammo, weapon, device, now, done, wrong, sound]: neutral
+	DurationClass previous = ReadyTime;	// NAME 1 [previous, flag, sclient, slot, target, self, data, state, moved, kind, type, ammo, weapon, device, now, wrong, sound]: neutral
 	ReadyTime = _Zero;
 	Distance = -1.0f;
 	bool flag = false;
@@ -739,19 +739,19 @@ void InvEquipRenderClass::Update_Render(bool force)  // NAME 2 d24 [force 2]
 	DurationClass now(sclient->CurrentTime);  // NAME 2 builder
 	ReadyTime = data->Get_Ready_Time(slot);
 	bool update = force;	// NAME 1 [update]: neutral
-	bool done;
+
 	if (ReadyTime.Time <= now.Time || (ReadyTime == _Zero)) {
 		ReadyTime = _Zero;
 		if (previous != _Zero) {
 			update = true;
 		}
-		done = true;
+		force = true;
 	} else {
 		ReadyTime -= now;
 		if (previous == _Zero) {
 			update = true;
 		}
-		done = false;
+		force = false;
 	}
 	if (Unknown80 != state) {
 		update = true;
@@ -781,7 +781,7 @@ void InvEquipRenderClass::Update_Render(bool force)  // NAME 2 d24 [force 2]
 	Unknown84 = moved;
 	Set_Indicator(on, OnIndicator);
 	Set_Indicator((Unknown80 & 8) == 8, OutOfAmmoIndicator);
-	Set_Indicator(!done, RechargeIndicator);
+	Set_Indicator(!force, RechargeIndicator);
 	bool ready = false;	// NAME 3 agree qwen+sonnet: neutral
 	bool wrong = false;
 	if (weapon) {

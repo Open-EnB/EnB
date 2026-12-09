@@ -1,0 +1,210 @@
+# Batch 1 for Font32Bit::Make_Proportional (0x6BC120)
+# Current baseline: masked 75, frame 0x38 vs client 0x3C (+4 bytes = x0 in [esp+0x2c], this in [esp+0x10]).
+# Evidence from EA's ww3d2/font3d.cpp lines 200-228:
+#   Original Westwood code overwrote `x0 = minb.I; x1 = maxb.I + 1;` in place!
+#   E&B added: fixed/default width, top/bottom vertical trim, empty-cell fallback (`x1 <= x0` restores original x0).
+#   Client disasm (0x6BC1AD..0x6BC257):
+#     - [esp+0x2c] = orig_x0 stored right after y0, BEFORE x1 ftol; [esp+0x30..34] = minb(x0, y0) also before x1 ftol!
+#     - At 0x6BC23A (x1 <= x0): loads orig_x0 into eax, copies to ecx (x0 = orig_x0; [esp+0x24] = ecx) BEFORE testing fixed != 0!
+# Hypotheses:
+# H1a: Reuse x0/x1 as in EA font3d.cpp with `int orig_x0 = x0;` (or `old_x0`), with `x0 = orig_x0;` BEFORE `if (fixed != 0)`.
+# H1b: Construct `Vector2i minb(x0, y0);` BEFORE `x1`/`y1` (matching 0x6BC1B1 stores before x1 ftol) and/or `Set()`.
+# H1c: `always.h` `min`/`max` for `top`, `bottom`, `fixed` clamp, and `minb.J - y0` / `maxb.J - y0` delta locals.
+# H1d: `x1 = x0 + fixed` vs `x1 = orig_x0 + fixed`, `if (fixed)` vs `if (fixed != 0)`, `if (right <= left)` with `left = x0;` hoisted.
+# H1e: `int cw = x1 - x0;` for UWidthTable / CharWidthTable; `top` initialized as `(int)height` vs `sd.Height`; `char_index` declared before loop;
+#      `int dy_top = minb.J - y0;`, `int w = right - left;` in fixed check; `MinXSpacing` in local or member.
+
+CLASS = 'Font32Bit'
+FUNC = 'Make_Proportional'
+FILE = 'app/client/font32bit.cpp'
+ADDRESS = 0x6BC120
+LENGTH = 0x200
+
+PRE = '''
+#include "..\\\\..\\\\wwlib\\\\always.h"
+'''
+
+REGIONS = {
+    'setup': (0x6BC120, 0x6BC179),
+    'bb': (0x6BC179, 0x6BC1FC),
+    'fb': (0x6BC1FC, 0x6BC259),
+    'tail': (0x6BC259, 0x6BC320),
+}
+
+import re
+_src = open(FILE, encoding='latin-1').read()
+_m = re.search(r'void Font32Bit::Make_Proportional\(SurfaceClass \* surface\)\n\{(.*?)\n\}', _src, re.S)
+_BODY = _m.group(1).strip('\r\n')
+
+def make_body(
+    reuse_x0=True,
+    minb_early=False,
+    minb_set=False,
+    fb_hoist_left=True,
+    fb_x1_from_orig=False,
+    fb_tern=False,
+    fb_else_if=False,
+    use_minmax_tb=False,
+    use_max_fixed=False,
+    cw_local=False,
+    top_sd=False,
+    decl_top=False,
+    idx_outer=False,
+    voff_ptr=False,
+    fixed_diff_order=False,
+    orig_from_minb=False,
+    y_deltas=False,
+    spacing_local=False,
+):
+    lines = []
+    lines.append('\tSurfaceClass::SurfaceDescription sd;')
+    lines.append('\tsurface->Get_Description(sd);')
+    lines.append('\tfloat width = sd.Width;')
+    lines.append('\tfloat height = sd.Height;')
+    lines.append('\tint fixed = 0;')
+    if top_sd:
+        lines.append('\tint top = sd.Height;')
+    else:
+        lines.append('\tint top = height;')
+    lines.append('\tint bottom = 0;')
+    if idx_outer:
+        lines.append('\tint char_index;')
+    if decl_top:
+        lines.append('\tint x0, y0, x1, y1;')
+    if idx_outer:
+        lines.append('\tfor (char_index = 0; char_index < 256; char_index++) {')
+    else:
+        lines.append('\tfor (int char_index = 0; char_index < 256; char_index++) {')
+
+    pfx = '' if decl_top else 'int '
+    lines.append(f'\t\t{pfx}x0 = (int)(UOffsetTable[char_index] * width + 0.5);')
+    lines.append(f'\t\t{pfx}y0 = (int)(VOffsetTable[char_index] * height + 0.5);')
+    if reuse_x0 and not orig_from_minb:
+        lines.append('\t\tint orig_x0 = x0;')
+    if minb_early:
+        if minb_set:
+            lines.append('\t\tVector2i minb; minb.Set(x0, y0);')
+        else:
+            lines.append('\t\tVector2i minb(x0, y0);')
+    lines.append(f'\t\t{pfx}x1 = x0 + (int)(UWidthTable[char_index] * width + 0.5);')
+    lines.append(f'\t\t{pfx}y1 = y0 + (int)(VHeight * height + 0.5);')
+    if not minb_early:
+        if minb_set:
+            lines.append('\t\tVector2i minb, maxb; minb.Set(x0, y0); maxb.Set(x1, y1);')
+        else:
+            lines.append('\t\tVector2i minb(x0, y0);')
+            lines.append('\t\tVector2i maxb(x1, y1);')
+    else:
+        if minb_set:
+            lines.append('\t\tVector2i maxb; maxb.Set(x1, y1);')
+        else:
+            lines.append('\t\tVector2i maxb(x1, y1);')
+    lines.append('\t\tsurface->FindBB(&minb, &maxb);')
+
+    L = 'x0' if reuse_x0 else 'left'
+    R = 'x1' if reuse_x0 else 'right'
+    OX = 'orig_x0' if reuse_x0 else 'x0'
+    if reuse_x0:
+        if orig_from_minb:
+            lines.append('\t\tint orig_x0 = x0;')
+        lines.append('\t\tx0 = minb.I;')
+        lines.append('\t\tx1 = maxb.I + 1;')
+    else:
+        lines.append('\t\tint left = minb.I;')
+        lines.append('\t\tint right = maxb.I + 1;')
+
+    if spacing_local:
+        lines.append('\t\tint sp = MinXSpacing;')
+        SP = 'sp'
+    else:
+        SP = 'MinXSpacing'
+
+    lines.append(f'\t\tif (fixed == 0 && {R} > {L}) {{')
+    lines.append(f'\t\t\tfixed = {R} - {L};')
+    if use_max_fixed:
+        lines.append(f'\t\t\tfixed = max(fixed, 1 - {SP});')
+    elif fixed_diff_order:
+        lines.append(f'\t\t\tif (fixed + {SP} <= 0) fixed = 1 - {SP};')
+    else:
+        lines.append(f'\t\t\tif ({SP} + fixed <= 0) fixed = 1 - {SP};')
+    lines.append('\t\t}')
+
+    if fb_tern:
+        lines.append(f'\t\tif ({R} <= {L}) {{ {L} = {OX}; {R} = {L} + (fixed ? fixed : ({SP} < 0 ? 1 - {SP} : 1)); }}')
+    elif fb_hoist_left:
+        src_r = OX if fb_x1_from_orig else L
+        if fb_else_if:
+            lines.append(f'\t\tif ({R} <= {L}) {{ {L} = {OX}; {R} = {src_r} + 1; if (fixed != 0) {{ {R} = {src_r} + fixed; }} else if ({SP} < 0) {{ {R} -= {SP}; }} }}')
+        else:
+            lines.append(f'\t\tif ({R} <= {L}) {{ {L} = {OX}; if (fixed != 0) {{ {R} = {src_r} + fixed; }} else {{ {R} = {src_r} + 1; if ({SP} < 0) {{ {R} -= {SP}; }} }} }}')
+    else:
+        lines.append(f'\t\tif ({R} <= {L}) {{ if (fixed != 0) {{ {L} = {OX}; {R} = {OX} + fixed; }} else {{ {L} = {OX}; {R} = {OX} + 1; if ({SP} < 0) {{ {R} -= {SP}; }} }} }}')
+
+    if use_minmax_tb:
+        lines.append('\t\ttop = min(top, minb.J - y0);')
+        lines.append('\t\tbottom = max(bottom, maxb.J - y0);')
+    elif y_deltas:
+        lines.append('\t\tint dy0 = minb.J - y0; if (dy0 < top) top = dy0;')
+        lines.append('\t\tint dy1 = maxb.J - y0; if (dy1 > bottom) bottom = dy1;')
+    else:
+        lines.append('\t\tif (minb.J - y0 < top) top = minb.J - y0;')
+        lines.append('\t\tif (maxb.J - y0 > bottom) bottom = maxb.J - y0;')
+
+    lines.append(f'\t\tUOffsetTable[char_index] = (float){L} / width;')
+    if cw_local:
+        lines.append(f'\t\tint cw = {R} - {L};')
+        lines.append('\t\tUWidthTable[char_index] = (float)cw / width;')
+        lines.append('\t\tCharWidthTable[char_index] = cw;')
+    else:
+        lines.append(f'\t\tUWidthTable[char_index] = (float)({R} - {L}) / width;')
+        lines.append(f'\t\tCharWidthTable[char_index] = {R} - {L};')
+    lines.append('\t}')
+    lines.append('\tif (top != 0) {')
+    if idx_outer:
+        lines.append('\t\tfor (char_index = 0; char_index < 256; char_index++) VOffsetTable[char_index] += (float)top / height;')
+    elif voff_ptr:
+        lines.append('\t\tfloat dt = (float)top / height; for (int index = 0; index < 256; index++) VOffsetTable[index] += dt;')
+    else:
+        lines.append('\t\tfor (int index = 0; index < 256; index++) VOffsetTable[index] += (float)top / height;')
+    lines.append('\t}')
+    lines.append('\tCharHeight = bottom - top + 1;')
+    lines.append('\tVHeight = (float)CharHeight / height;')
+    return '\n'.join(lines)
+
+FORMS = {
+    'ea_x0_hoist': [(_BODY, make_body(reuse_x0=True, fb_hoist_left=True))],
+    'ea_x0_hoist_orig_r': [(_BODY, make_body(reuse_x0=True, fb_hoist_left=True, fb_x1_from_orig=True))],
+    'ea_x0_nohoist': [(_BODY, make_body(reuse_x0=True, fb_hoist_left=False))],
+    'ea_x0_minb_early': [(_BODY, make_body(reuse_x0=True, minb_early=True, fb_hoist_left=True))],
+    'ea_x0_minb_early_orig_r': [(_BODY, make_body(reuse_x0=True, minb_early=True, fb_hoist_left=True, fb_x1_from_orig=True))],
+    'ea_x0_minb_set': [(_BODY, make_body(reuse_x0=True, minb_early=True, minb_set=True, fb_hoist_left=True))],
+    'ea_x0_minmax_tb': [(_BODY, make_body(reuse_x0=True, fb_hoist_left=True, use_minmax_tb=True))],
+    'ea_x0_minmax_all': [(_BODY, make_body(reuse_x0=True, fb_hoist_left=True, use_minmax_tb=True, use_max_fixed=True))],
+    'ea_x0_max_fixed': [(_BODY, make_body(reuse_x0=True, fb_hoist_left=True, use_max_fixed=True))],
+    'ea_x0_cw': [(_BODY, make_body(reuse_x0=True, fb_hoist_left=True, cw_local=True))],
+    'ea_x0_top_sd': [(_BODY, make_body(reuse_x0=True, fb_hoist_left=True, top_sd=True))],
+    'ea_x0_decl_top': [(_BODY, make_body(reuse_x0=True, fb_hoist_left=True, decl_top=True))],
+    'ea_x0_idx_outer': [(_BODY, make_body(reuse_x0=True, fb_hoist_left=True, idx_outer=True))],
+    'ea_x0_voff_dt': [(_BODY, make_body(reuse_x0=True, fb_hoist_left=True, voff_ptr=True))],
+    'ea_x0_fdiff': [(_BODY, make_body(reuse_x0=True, fb_hoist_left=True, fixed_diff_order=True))],
+    'ea_x0_orig_late': [(_BODY, make_body(reuse_x0=True, fb_hoist_left=True, orig_from_minb=True))],
+    'ea_x0_ydeltas': [(_BODY, make_body(reuse_x0=True, fb_hoist_left=True, y_deltas=True))],
+    'ea_x0_sp_local': [(_BODY, make_body(reuse_x0=True, fb_hoist_left=True, spacing_local=True))],
+    'ea_x0_fb_tern': [(_BODY, make_body(reuse_x0=True, fb_tern=True))],
+    'ea_x0_fb_elseif': [(_BODY, make_body(reuse_x0=True, fb_hoist_left=True, fb_else_if=True))],
+    # Same key variants WITHOUT reuse_x0 (left/right locals)
+    'lr_hoist': [(_BODY, make_body(reuse_x0=False, fb_hoist_left=True))],
+    'lr_hoist_minb_early': [(_BODY, make_body(reuse_x0=False, minb_early=True, fb_hoist_left=True))],
+    'lr_minmax_tb': [(_BODY, make_body(reuse_x0=False, fb_hoist_left=True, use_minmax_tb=True))],
+    'lr_minmax_all': [(_BODY, make_body(reuse_x0=False, fb_hoist_left=True, use_minmax_tb=True, use_max_fixed=True))],
+    'lr_max_fixed': [(_BODY, make_body(reuse_x0=False, fb_hoist_left=True, use_max_fixed=True))],
+    'lr_cw': [(_BODY, make_body(reuse_x0=False, fb_hoist_left=True, cw_local=True))],
+    'lr_minb_set': [(_BODY, make_body(reuse_x0=False, minb_early=True, minb_set=True, fb_hoist_left=True))],
+    'lr_idx_outer': [(_BODY, make_body(reuse_x0=False, fb_hoist_left=True, idx_outer=True))],
+    'lr_ydeltas': [(_BODY, make_body(reuse_x0=False, fb_hoist_left=True, y_deltas=True))],
+    'lr_sp_local': [(_BODY, make_body(reuse_x0=False, fb_hoist_left=True, spacing_local=True))],
+    'lr_fb_tern': [(_BODY, make_body(reuse_x0=False, fb_tern=True))],
+    'lr_fb_elseif': [(_BODY, make_body(reuse_x0=False, fb_hoist_left=True, fb_else_if=True))],
+    'lr_early_minmax_tb': [(_BODY, make_body(reuse_x0=False, minb_early=True, fb_hoist_left=True, use_minmax_tb=True))],
+    'ea_early_minmax_tb': [(_BODY, make_body(reuse_x0=True, minb_early=True, fb_hoist_left=True, use_minmax_tb=True))],
+}
