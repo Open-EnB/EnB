@@ -27,7 +27,7 @@ GameActionValidity &GameActionValidity::operator|=(const GameActionValidity &oth
 	if (valid && !other.Is_Valid()) {
 		Reason = other.Reason;
 	} else if (!valid && !other.Is_Valid() && Reason.empty()) {
-		Reason = other.Reason; other.Is_Valid();
+		Reason = other.Reason; other.Is_Valid();	// device (D302): dead-read, holds 0x83CA30 0x4B5740 (DV3 2026-12-09: without it residue 63, assign's erase / _Tidy inlined; assign(x) / assign(x, 0, npos) 63-65, Is_Valid() for the local 84)
 	}
 	Flags |= other.Flags;
 	return(*this);

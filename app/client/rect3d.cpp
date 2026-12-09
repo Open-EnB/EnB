@@ -93,7 +93,7 @@ Rectangle3DClass::Rectangle3DClass(const Rectangle3DClass &src) :
 }
 
 
-Rectangle3DClass &Rectangle3DClass::operator=(const Rectangle3DClass &that)
+Rectangle3DClass &Rectangle3DClass::operator=(const Rectangle3DClass &that)	// 0x6E2740
 {
 	if (this != &that) {
 		DynamicMeshClass::operator=(that);

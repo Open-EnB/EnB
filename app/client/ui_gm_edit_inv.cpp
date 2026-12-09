@@ -224,7 +224,7 @@ void GMEditInvInterfaceClass::Update_Highlights()	// NAME 5 thunk probable; was 
 {
 	float x = 0.0f;
 	float y = 0.0f;
-	Names.size();	// dead read (D130, not the client's code): spends the inline budget so slot +0x60 calls this function out of line as the client does
+	Names.size();	// dead read (D130, not the client's code): spends the inline budget so slot +0x60 calls this function out of line as the client does	// device (D302): dead-read, holds 0x6B0040
 	Unknown_42ECF0(&x, &y);
 	for (int i = 0; i < 7; i++) {
 		if (Rows[i]->Is_Over(x, y) || Top + i == Selected || Is_Heading(Top + i)) {

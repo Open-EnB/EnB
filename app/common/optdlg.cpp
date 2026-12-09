@@ -137,7 +137,7 @@ void Load_Page_Controls(OptionControlStruct *controls, HWND dialog)	// NAME 3 ag
 	}
 }
 
-#pragma auto_inline(off)
+#pragma auto_inline(off)	// device (D302): auto-inline, holds 0x8476C0
 // @0x846D10
 static void Load_Control(OptionControlStruct *control, HWND dialog)
 {

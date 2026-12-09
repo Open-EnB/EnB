@@ -309,7 +309,7 @@ NebulaInfluenceClass::NebulaInfluenceClass(ClientClass *client, unsigned id, Ren
 		mesh_model->Set_Single_Shader(shader);
 		mesh_model->Release_Ref();
 	}
-	mesh->Release_Ref(); RoomFogColor.Length2(); RoomFogColor.Length2(); RoomFogColor.Length2(); RoomFogColor.Length2();
+	mesh->Release_Ref(); RoomFogColor.Length2(); RoomFogColor.Length2(); RoomFogColor.Length2(); RoomFogColor.Length2();	// device (D302): dead-read, holds 0x7E9910
 }
 
 

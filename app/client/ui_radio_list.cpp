@@ -232,7 +232,7 @@ void RadioListInterface::Process_Selection(int index)	// NAME 5 thunk confirmed;
 }
 
 // 0x5E85F0
-// 0x5E85F0 (the two dead Names.size() after the packet's name assign spend the inline budget: its self-assign branch's erase called out of line, as the client's; D272)
+// (the packet's name assign: its self-assign branch's erase called out of line, as the client's)
 void RadioListInterface::Unknown_5E85F0(int key)  // NAME 1 neutral
 {
 	SpaceClientClass *space_client = Client->As_Space_Client();	// NAME 3 agree qwen+sonnet; was sclient: neutral (D10)

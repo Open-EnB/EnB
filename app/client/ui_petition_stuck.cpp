@@ -47,7 +47,7 @@ bool PetitionStuckInterface::Unknown_A0()
 	std::string subject;
 	std::string details;
 	Get_Message(subject, details);
-	int ship_id; (Get_Client())->Send_Packet(&PetitionPacketClass(ship_id = (Get_Client())->ShipID, Unknown0B4, subject.c_str(), details.c_str(), 0)); // NAME 3 agree qwen+sonnet: neutral (D10)
+	(Get_Client())->Send_Packet(&PetitionPacketClass((Get_Client())->Get_Ship_ID(), Unknown0B4, subject.c_str(), details.c_str(), 0)); // NAME 3 agree qwen+sonnet: neutral (D10)
 	return(true);
 }
 
@@ -55,6 +55,6 @@ bool PetitionStuckInterface::Unknown_A0()
 **	Notes.
 **	Object 0x5D7370-0x5D762F: the adjustor thunks 0x5D7610 / 0x5D7620 of the second and third tables close it;
 **	PingInterface's constructor 0x5D7630 follows. ui_petition.cpp makes the page.
-**	0x5D7420 is exact: assign the signed ship ID at the packet argument site, preserving read
-**	order and temporary lifetimes while recovering the retail register choice.
+**	0x5D7420 is exact with the ship ID read through ClientClass::Get_Ship_ID() at the packet argument (its
+**	inline spends what the dead ship_id store did; DV3 2026-12-09, D302).
 */

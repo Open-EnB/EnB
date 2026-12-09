@@ -191,7 +191,7 @@ Bar3DClass::Bar3DClass(const Bar3DClass &src) :
 }
 
 
-Bar3DClass &Bar3DClass::operator=(const Bar3DClass &that)
+Bar3DClass &Bar3DClass::operator=(const Bar3DClass &that)	// 0x6B8650
 {
 	DynamicMeshClass::operator=(that);
 	if (this != &that) {

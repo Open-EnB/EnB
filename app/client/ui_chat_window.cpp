@@ -171,7 +171,7 @@ bool ChatWindowInterface::Load_Interface_Mesh(const char *name, const char *ini)
 void ChatWindowInterface::Create_Windows(unsigned int count)
 {
 	int window; FAIL_IF(!ChatWindows.empty()) return;
-	ChatWindows.reserve(count); ChatWindows.size();	// (dead, D130; not the client's: it sends reserve's size() out of line as the client's 0x571B70)
+	ChatWindows.reserve(count); ChatWindows.size();	// (dead, D130; not the client's: it sends reserve's size() out of line as the client's 0x571B70)	// device (D302): dead-read, holds 0x56FD30 0x571B70 0x571BD0 0x571E40 0x571E80
 	for (unsigned int i = 0; i < count; i++) {
 		GadgetSlider *slider = Add_Slider(i + 8, 0);
 		slider->Attach(InterfaceMesh, false, i);

@@ -35,7 +35,7 @@ public:
 	bool operator<(const DurationTemplateClass &that) const { return Time < that.Time; }
 	bool operator>=(const DurationTemplateClass &that) const { return Time >= that.Time; }
 	DurationTemplateClass operator-(const DurationTemplateClass &that) const { return DurationTemplateClass(Time - that.Time); }
-	DurationTemplateClass &operator-=(const DurationTemplateClass &that) { Time -= that.Time; return *this; } DurationTemplateClass &operator=(const DurationTemplateClass &that) { Time = that.Time; return *this; } DurationTemplateClass(const DurationTemplateClass &that) : Time(that.Time) {}
+	DurationTemplateClass &operator-=(const DurationTemplateClass &that) { Time -= that.Time; return *this; } DurationTemplateClass &operator=(const DurationTemplateClass &that) { Time = that.Time; return *this; } DurationTemplateClass(const DurationTemplateClass &that) : Time(that.Time) {}	// device (D302): copy-operator, holds 0x4A6380 0x665F20 0x737960 0x83DB40 (DV3 2026-12-09: with the implicit one 24 pairs lost outright in cpacket, delta_interpolator, gd_buffgadg, item_effect_description, item_info, sclient, time_string_format, ui_scan)
 
 	// (the rest of the class, not rebuilt yet: Get's FAIL_IF stays on line 190)
 

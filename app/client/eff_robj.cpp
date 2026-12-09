@@ -41,7 +41,7 @@ RObjEffectClass::RObjEffectClass(ClientClass *client, int id, unsigned start_tim
 	RObj->Add_Ref();
 	RObj->Set_Transform(Matrix3D(1));
 	Set_Flag(0x80, true);
-	SourceTransform.Get_Translation();	// dead read (D130; not the client's): it spends VC6's inline budget, so 0x6EF4C0 calls this constructor as the client does
+	SourceTransform.Get_Translation();	// dead read (D130; not the client's): it spends VC6's inline budget, so 0x6EF4C0 calls this constructor as the client does	// device (D302): dead-read, holds 0x6EF4C0
 }
 
 // 0x6EF040

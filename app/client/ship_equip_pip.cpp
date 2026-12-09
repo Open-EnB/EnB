@@ -273,7 +273,7 @@ void ShipEquipPipClass::Rotate_Ship(const Vector2 &point, bool on)
 
 
 
-#pragma auto_inline(off)
+#pragma auto_inline(off)	// device (D302): auto-inline, holds 0x542250
 
 // 0x542EE0 (out of line in all three callers, 0x542250's included)
 void ShipEquipPipClass::Zoom_Camera(float zoom)

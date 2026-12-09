@@ -201,7 +201,7 @@ Bar2DClass::Bar2DClass(const Bar2DClass &src) :
 
 
 
-Bar2DClass &Bar2DClass::operator=(const Bar2DClass &that)
+Bar2DClass &Bar2DClass::operator=(const Bar2DClass &that)	// 0x6B75C0
 {
 	if (this != &that) {
 		DynamicMeshClass::operator=(that);

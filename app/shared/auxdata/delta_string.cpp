@@ -139,7 +139,7 @@ bool DeltaString::Read(LinearBuffer &buf, const DurationClass &)
 	return true;
 }
 
-DeltaString &DeltaString::operator=(const DeltaString &that)
+DeltaString &DeltaString::operator=(const DeltaString &that)	// 0x4A7DC0
 {
 	Assign(that.String);
 	return *this;

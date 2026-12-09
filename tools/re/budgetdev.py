@@ -1775,11 +1775,22 @@ EVIDENCE = {   # (file, function): (evidence kind, client evidence) named by a c
         "operator, the enum has no |= of its own"),
     ('app/client/ui_registration.cpp', 'Get_Unknown1AC'): ('local static',
         "0xBDA960's guard (bit 0 of 0xBDA909), vtable store and atexit inlined in 0x5EF0B0 (0x5EF38E-0x5EF3B4)"),
+    ('app/client/ui_friends.cpp', 'FriendsInterface::Unknown_590E50', 'dead-store'): ('client bytes',
+        "the client stores strlen's result to its own frame slot [esp+0x10] at 0x590EB5 and never reads it"),
+    ('app/client/ui_playeropt.cpp', 'PlayerOptionsInterface::Unknown_5DA0D0', 'dead-store'): ('client bytes',
+        "the client stores strlen's result to its own frame slot [esp+0x10] at 0x5DA135 and never reads it"),
+    ('app/client/gd_buffgadg.cpp', 'BuffGadgetClass::Update_Info', 'dead-store'): ('client bytes',
+        "the client walks the elements (0x66632D-0x66633C, stride 0x30) with the count's body optimised away"),
+    ('app/shared/unknown_login_data.h', 'operator='): ('client bytes',
+        "TicketDigestClass's self test and 5-dword copy inlined in CharacterTicketClass's assignment 0x8C16F0 "
+        "(cmp edi, esi; je; rep movsd at 0x8C1744)"),
 }
 
 
 def evidence_of(r):
     """Client evidence that supports keeping a device's form, from the row alone (empty: source unproven)."""
+    if (r['file'], r['function'], r['kind']) in EVIDENCE:      # one kind of device in the function (DV3)
+        return '%s: %s' % EVIDENCE[(r['file'], r['function'], r['kind'])]
     if (r['file'], r['function']) in EVIDENCE:
         return '%s: %s' % EVIDENCE[(r['file'], r['function'])]
     if r['kind'] == 'inline-helper' and r.get('instances'):
