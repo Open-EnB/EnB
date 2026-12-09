@@ -7,10 +7,10 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 
 | Score | Meaning | Names | Of them in the old form |
 |---|---|---|---|
-| 5 | the client names it (a string, RTTI, an assert, `__FILE__`, the thunk order) | 4884 | 206 |
+| 5 | the client names it (a string, RTTI, an assert, `__FILE__`, the thunk order) | 4886 | 206 |
 | 4 | unused | 0 | 0 |
 | 3 | two models agree, and the name follows the conventions | 6027 | 25 |
-| 2 | one namer's description of what it is or does | 13270 | 2933 |
+| 2 | one namer's description of what it is or does | 13272 | 2932 |
 | 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 16271 | 4270 |
 
 ## For review (score 3 and below)
@@ -20727,6 +20727,9 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `starbase_lights.h` | `app/client/starbase_lights.h:16` | builder: its INI file's name |
 | 2 | `Get_Instance` | `app/client/starbase_lights.h:31` | builder: option.h's and tutorial_manager.h's name |
 | 2 | `INI` | `app/client/starbase_lights.h:44` | env_map_manager.h's |
+| 2 | `max_polys` | `app/client/starmap_data.cpp:28` | builder: parameter of StarmapRenderObject |
+| 2 | `max_verts` | `app/client/starmap_data.cpp:28` | builder: parameter of StarmapRenderObject |
+| 2 | `raytest` | `app/client/starmap_data.cpp:29` | builder: parameter of Cast_Ray |
 | 2 | `SmallTextureSize` | `app/client/starmap_data.cpp:37` | what 0x7BEF50 uses it for |
 | 2 | `LargeTextureSize` | `app/client/starmap_data.cpp:38` | what 0x7BEF50 uses it for |
 | 2 | `PCIconSize` | `app/client/starmap_data.cpp:39` | what it holds |
@@ -20747,7 +20750,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `angle` | `app/client/starmap_data.h:37` | builder: parameter of Set_Icon_Position |
 | 2 | `size` | `app/client/starmap_data.h:37` | builder: parameter of Set_Icon_Position |
 | 2 | `rotate_icon` | `app/client/starmap_data.h:37` | builder: parameter of Set_Icon_Position |
-| 2 | `Mesh` | `app/client/starmap_data.h:41` | what it holds |
+| 2 | `Mesh` | `app/client/starmap_data.h:41` | builder |
 | 2 | `Radius` | `app/client/starmap_data.h:43` | the object's slot +0x30 |
 | 2 | `option` | `app/client/starmap_pip.cpp:80` | builder |
 | 2 | `option` | `app/client/starmap_pip.cpp:148` | builder |
@@ -27612,7 +27615,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `ini` | `app/shared/ini_manager.cpp:33` | builder: destroy def |
 | 2 | `SingletonClass` | `app/shared/ini_manager.cpp:42` | builder: what it is |
 | 2 | `SingletonClass` | `app/shared/ini_manager.cpp:45` | builder |
-| 2 | `SingletonClass` | `app/shared/ini_manager.cpp:46` | builder |
 | 2 | `Peek_Instance` | `app/shared/ini_manager.cpp:47` | builder: what it returns |
 | 2 | `instance` | `app/shared/ini_manager.cpp:47` | builder: parameter of Peek_Instance |
 | 2 | `Object` | `app/shared/ini_manager.cpp:48` | builder: what it holds |
@@ -35602,7 +35604,7 @@ The thunk order: retail's decorated name hashes into its slot of LINK's thunk ta
 | thunk A | 156 |
 | thunk B | 2 |
 | thunk C | 21 |
-| thunk confirmed | 2665 |
+| thunk confirmed | 2667 |
 | thunk confirmed agree qwen+sonnet | 1 |
 | thunk confirmed builder | 3 |
 | thunk probable | 1023 |
