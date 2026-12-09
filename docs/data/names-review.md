@@ -11,7 +11,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 4 | unused | 0 | 0 |
 | 3 | two models agree, and the name follows the conventions | 6027 | 25 |
 | 2 | one namer's description of what it is or does | 13275 | 2932 |
-| 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 16273 | 4270 |
+| 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 16272 | 4270 |
 
 ## For review (score 3 and below)
 
@@ -7766,7 +7766,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `forward` | `app/client/ui_class.cpp:125` | helper |
 | 1 | `Unknown_Dialog` | `app/client/ui_class.cpp:140` | untagged neutral name |
 | 1 | `Unknown_28` | `app/client/ui_class.cpp:168` | untagged neutral name |
-| 1 | `Unknown14` | `app/client/ui_class.cpp:169` | untagged neutral name |
+| 1 | `Get_Unknown14` | `app/client/ui_class.cpp:169` | untagged neutral name |
 | 1 | `Unknown_67A250` | `app/client/ui_class.cpp:170` | untagged neutral name |
 | 1 | `Unknown_67ACE0` | `app/client/ui_class.cpp:171` | untagged neutral name |
 | 1 | `Unknown_67AB20` | `app/client/ui_class.cpp:173` | untagged neutral name |
@@ -11068,7 +11068,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown260` | `app/client/ui_shipcust.cpp:552` | untagged neutral name |
 | 1 | `Unknown264` | `app/client/ui_shipcust.cpp:553` | untagged neutral name |
 | 1 | `Unknown_28` | `app/client/ui_shipcust.cpp:559` | untagged neutral name |
-| 1 | `Unknown14` | `app/client/ui_shipcust.cpp:560` | untagged neutral name |
+| 1 | `Get_Unknown14` | `app/client/ui_shipcust.cpp:560` | untagged neutral name |
 | 1 | `Desc` | `app/client/ui_shipcust.cpp:562` | neutral |
 | 1 | `Unknown088` | `app/client/ui_shipcust.cpp:565` | untagged neutral name |
 | 1 | `Unknown_760770` | `app/client/ui_shipcust.cpp:577` | untagged neutral name |
@@ -11512,7 +11512,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_6A2500` | `app/client/ui_starbase.cpp:910` | untagged neutral name |
 | 1 | `Unknown_Show_Ship` | `app/client/ui_starbase.cpp:929` | neutral: the hangar ship put at the room model's 'ship' bone; a file helper with no client address (D10) |
 | 1 | `Unknown70` | `app/client/ui_starbase.cpp:929` | untagged neutral name |
-| 1 | `env` | `app/client/ui_starbase.cpp:939` | neutral: restates EnvironmentMapManagerClass |
 | 1 | `Unknown_760770` | `app/client/ui_starbase.cpp:939` | untagged neutral name |
 | 1 | `Unknown_69DBA0` | `app/client/ui_starbase.cpp:940` | untagged neutral name |
 | 1 | `i` | `app/client/ui_starbase.cpp:948` | neutral (D10) |

@@ -1756,7 +1756,7 @@ Base copy: reconstructed. Headers: 728 from reconstructed.
 | client/html/htmlview.cpp | reconstructed | 45 | 0 | - | - | - |  |
 | client/icon.cpp | reconstructed | 5 | 0 | - | - | - |  |
 | client/html/image/image.cpp | reconstructed | 18 | 0 | - | - | - |  |
-| client/influence.cpp | reconstructed | 43 | 0 | - | - | - |  |
+| client/influence.cpp | reconstructed | 44 | 0 | - | - | - |  |
 | shared/ini_manager.cpp | reconstructed | 61 | 0 | - | - | - |  |
 | input/inpdsp.cpp | reconstructed | 32 | 0 | - | - | - |  |
 | input/inpkeys.cpp | reconstructed | 51 | 0 | - | - | - |  |
