@@ -338,8 +338,8 @@ static void Spawn_And_Damage()
 	Send_Create(PLAYER_ID, 0x0645, SHIP_TYPE_PLAYER, 1.0f, 3);
 	{
 		SubPartsPacket parts(PLAYER_ID);
-		parts.Add("~01", 1629);
-		parts.Add("~02", 1662);
+		parts.Add_Sub_Part("~01", 1629);
+		parts.Add_Sub_Part("~02", 1662);
 		Send(parts);
 		ClientAvatarPacketClass avatar(PLAYER_ID);
 		Send(avatar);

@@ -1218,7 +1218,7 @@ static int Run(HINSTANCE instance, int show)
 		char wsd[MAX_PATH];
 		_snprintf(wsd, MAX_PATH, "%ssplines.wsd", ArtDir);
 		wsd[MAX_PATH - 1] = 0;
-		bool loaded = Splines->Load(wsd);									// 0x41CB20
+		bool loaded = Splines->Open_Database(wsd);									// 0x41CB20
 		Log("splines: Load(\"%s\") = %d, %d entries\n", wsd, (int)loaded, Splines->Get_Count());
 		TestState = Arg_Int("-state", 0);
 		MSG msg;

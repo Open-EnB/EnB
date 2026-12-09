@@ -56,7 +56,15 @@ FIXTURE_RENAMES = {'UITalkTreeSpaceClass': 'SpaceTalkTreeInterface', 'UITalkTree
                    'DeltaGroupInfoClass': 'DeltaGroupContainer', 'DeltaReputationClass': 'DeltaReputationContainer',
                    # member renames since (an 'Old@Class' key: the old class name, the new qualified name)
                    'Unknown_58@UIPTMisClass': 'Activate@UIPTMisClass',          # 0x5DED10 (D292)
-                   'Unknown_34@SClient': 'Handle_Command@SpaceClientClass'}     # 0x74ABC0 (R6 2026-11-28)
+                   'Unknown_34@SClient': 'Handle_Command@SpaceClientClass',     # 0x74ABC0 (R6 2026-11-28)
+                   'Unknown_54@UITalkTreeClass': 'One_Time@TalkTreeInterface',  # 0x64BCA0
+                   # (a parameter's class is not renamed by itself: the key runs through it)
+                   'Unknown_8494C0@RecustomizationCostClass@@QAE_NHPAVAvatarDescClass':
+                       'Is_Slot_Changed@RecustomizationCostClass@@QAE_NHPAVAvatarDescriptionClass',
+                   'Create_Get@@YA?AV?$RefCountPtr@VRenderObjClass': 'Create_NEW@@YA?AV?$RefCountPtr@VRenderObjClass',
+                   'UIAnalyzeClass': 'AnalyzeDismantleInterface',
+                   'Unknown_545190@UIAnalyzeClass': 'Update_Changed_Texts@AnalyzeDismantleInterface',
+                   'Get_Value_String': 'Get_Value'}                             # KVPairTemplateClass (n5, 2026-12-08)
 
 
 def rename_coff(data, renames):
@@ -147,7 +155,7 @@ class PositiveControls(unittest.TestCase):
 
     def test_create_peek_get(self):
         self.open_rows('rel', '7BEF50', 'call', 'Create_Peek')
-        self.open_rows('rel', '64BCA0', 'call', 'Create_Get')
+        self.open_rows('rel', '64BCA0', 'call', 'Create_NEW')       # the fixture's Create_Get
 
     def test_float_bytes(self):
         self.assertEqual(len(self.open_rows('lit', '470EF0', 'constant')), 3)

@@ -515,7 +515,7 @@ void OrbitalManagerClass::Unknown_4F3EF0()
 // @0x4F45A0
 void OrbitalManagerClass::Update(CameraClass *camera, float time, bool planet)  // NAME 2 builder
 {
-	WWPROFILE("OrbitalManagerClass::Update");
+	WWPROFILE("OrbitalManager::Update");
 	std::vector<OrbitalObjectClass *>::iterator it;  // NAME 1 neutral
 	for (it = Orbitals.begin(); it != Orbitals.end(); it++) {
 		(*it)->Update(camera, time);
