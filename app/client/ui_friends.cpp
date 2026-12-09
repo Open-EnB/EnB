@@ -360,7 +360,7 @@ void FriendsInterface::Unknown_5908B0()
 {
 	Clear_Players();
 
-	for (std::list<FriendsInfoClass *>::iterator node = Unknown0C4.begin(); node != Unknown0C4.end(); ++node) {
+	for (std::list<FriendsInfoClass *>::iterator node = Unknown0C4.begin(); node != Unknown0C4.end(); ++node) {  // NAME 2 builder: the friends list entry being placed
 		FriendsInfoClass *info = *node;
 		std::vector<FriendsInfoClass *>::iterator pos;
 		for (pos = PlayersInfo.begin(); pos != PlayersInfo.end(); pos++) {
