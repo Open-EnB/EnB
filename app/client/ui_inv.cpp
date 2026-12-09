@@ -935,7 +935,7 @@ bool InventoryInterface::Handle_Drop(SlotDataGadget *slot_gadget)  // NAME 2 bui
 
 
 
-// NOT EXACT: 0.58: the client keeps the slot in ebx and spills the first list's peek, this the reverse (register allocation)
+
 // 0x5A0D00
 bool InventoryInterface::Unknown_5A0D00(int slot, SlotDataGadget *inv_gadget)  // NAME 1 neutral
 {
@@ -943,11 +943,11 @@ bool InventoryInterface::Unknown_5A0D00(int slot, SlotDataGadget *inv_gadget)  /
 	InvDataClass *inv = SlotData->Unknown_10();
 	InvDataPeekClass *peek = inv->Unknown_688830();
 	int id = peek->Get_Item_Template_ID(slot);
-	if (id == -1 || id == -2) return(false);
+	bool invalid = (id == -1 || id == -2); if (invalid) return(false);	// NAME 2 builder
 	int num = 1;
 	if (SlotDrag->Unknown1C != 1) {
-		num = inv->Unknown_688850()->Get_Stack_Count(slot);
-		if (num == 0) num = peek->Get_Stack_Count(slot);
+		InvDataPeekClass *pending = inv->Unknown_688850();	// NAME 2 builder
+		num = pending->Get_Stack_Count(slot); if (num == 0) num = peek->Get_Stack_Count(slot);
 	}
 	InvDataClass *to = inv_gadget->Unknown_670950()->Unknown_10();	// NAME 2 builder: the inventory the item goes to
 
