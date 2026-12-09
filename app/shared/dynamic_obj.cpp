@@ -6,7 +6,7 @@
 #include "wwprofile.h"
 
 // 0x44AC70
-// NOT EXACT: shape (the client duplicates the epilogue into the allocation-failed path; attempts.py show 0x44AC70)
+
 DynamicObjectClass::DynamicObjectClass() :
 	Unknown04(0),
 	ProximityObject(NULL)
