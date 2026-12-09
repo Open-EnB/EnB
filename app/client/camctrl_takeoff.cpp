@@ -207,7 +207,7 @@ bool TakeoffCameraControllerClass::Unknown_14()
 	return(Client->CurrentTime - Unknown10 > 2000);
 }
 // @0x796920
-// NOT EXACT: order-only (masked 0, raw 4): the retry body is the client's since the pitch's random product carries a (float) cast (one more instruction before VC6's scheduler pieces); left: the tail's lookat * Vector3(0, c, s) row 0 takes the c term first, the client the s term (0x797020): two products summed alone before the translation, the same value; explain.py's relocation row is Vector3::Vector3 through its incremental thunk 0x402B85 (behaviour the client's, FN 2026-12-04)
+//
 void TakeoffCameraControllerClass::Unknown_796920()
 {
 	ClientObjectClass *ship = Client->Get_Avatar();
@@ -220,7 +220,7 @@ void TakeoffCameraControllerClass::Unknown_796920()
 	}
 
 	Unknown24 = ship->Unknown_24();
-	Unknown30 = Vector3(Unknown24.X, Unknown24.Y, (The_Camera_Random.Get_Float() * 500.0f + 100.0f) + Unknown24.Z);
+	Unknown30.Set(Unknown24.X, Unknown24.Y, (The_Camera_Random.Get_Float() * 500.0f + 100.0f) + Unknown24.Z);
 	StartRotation = Build_Quaternion(ship->Unknown_28(true));
 
 	int i = 0; retry: do {	// NAME 2 builder: the count of casts tried
@@ -264,7 +264,8 @@ void TakeoffCameraControllerClass::Unknown_796920()
 	lookat.Obj_Look_At((Unknown24 + Unknown30) * 0.5f, Unknown30, 0.0f);
 	float s = WWMath::Sin(angle);
 	float c = WWMath::Cos(angle); s = s * distance * 1.5f; c = c * distance * 1.5f;
-	Vector3 camera_position = lookat * Vector3(0.0f, c, s); { WarpCameraModuleClass *module = Unknown0C; module->Position.X = camera_position.X; module->Position.Y = camera_position.Y; module->Position.Z = camera_position.Z; }
+	Vector3 cam_off(0.0f, c, s); // NAME 2 builder
+	Vector3 camera_position = lookat * cam_off; { WarpCameraModuleClass *module = Unknown0C; module->Position.X = camera_position.X; module->Position.Y = camera_position.Y; module->Position.Z = camera_position.Z; } // NAME 2 builder [camera_position 2, module 2]
 	Unknown0C->Set_World_Up(true);
 	Unknown0C->Set_Target_ID(Client->AvatarID);
 	Unknown0C->Start();

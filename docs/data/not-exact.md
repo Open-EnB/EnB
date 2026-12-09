@@ -7,13 +7,12 @@ comment. The function is the next signature after a comment at column 0, otherwi
 above the line (best effort: check the line). Regenerate with `python tools/re/notexact.py`;
 edit the comments in the code, not this file.
 
-138 entries in 82 files.
+137 entries in 81 files.
 
 | File:line | Function | Form | Comment |
 |---|---|---|---|
 | `app/audio/sectorsound.cpp:56` | `SectorSoundClass::Load_INI` | marker | NOT EXACT: register-only (explain.py, same length, 0.76): the frame is the client's since num_channels == 0 returns (D252); the client loads 'this' for Load_Section before the pushes and &ini into eax |
 | `app/client/bridge_int.cpp:534` | `BridgeInterface::Play_Animation` | marker | NOT EXACT: shape (explain.py): the same instructions in another block order (the client's numbered code follows 'get_hit' and runs into the call, 'use_controls' jumps back to it; the goto is the nearest form, not the client's) 0x53CD60 |
-| `app/client/camctrl_takeoff.cpp:210` | `TakeoffCameraControllerClass::Unknown_796920` | marker | NOT EXACT: order-only (masked 0, raw 4): the retry body is the client's since the pitch's random product carries a (float) cast (one more instruction before VC6's scheduler pieces); left: the tail's lookat * Vector3(0, c, s) row 0 takes the c term first, the client the s term (0x797020): two products summed alone before the translation, the same value; explain.py's relocation row is Vector3::Vecto... |
 | `app/client/camctrl_tractor.cpp:66` | `TractorCameraControllerClass::Update_Phase` | marker | NOT EXACT: shape (explain.py, 21 masked rows): the register choice (edx / ebp for 3) and the duplicated !ship test differ; behaviour the client's (FN 2026-12-04) |
 | `app/client/chat_window.cpp:299` | `ChatWindowClass::Resize_Fonts` | marker | NOT EXACT 0x67F7F0: registers only, res 46 (max_lines / old_size take ebp / ebx, the client ebx / ebp; so our loop keeps max_lines in ebp and makes index * 4 after the slot test, where the client divides by max_lines' slot, gives ebp to the font and tests [index4 + first]) |
 | `app/client/chatgadg.cpp:470` | `ChatGadgetClass::Unknown_65DE90` | marker | NOT EXACT: shape (residue 47, N31 2026-12-02): the client keeps the activation block in line in case 1 (je to the shared return); VC6 puts ours after the default's last goto |
