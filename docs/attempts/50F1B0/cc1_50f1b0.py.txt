@@ -1,0 +1,109 @@
+HYPOTHESIS = ('CC1 b1: (0,1,1) as the second cross axis is one named vector (0,0,1) whose Y is set to 1 in the fallback, perhaps up itself, '
+              'defined before side (leaf age); or the product holds a folded expression (times 1, plus 0: the 0x4F2CB0 lever)')
+FILE = 'app/client/mainview.cpp'
+SYMBOL = ''
+ADDRESS = 0x50F1B0
+SIDE = '\t\t\t\tVector3 side;\t\t// the offset in the frame of dir and two perpendiculars\n'
+C1 = 'Vector3::Cross_Product(Vector3(0.0f, 0.0f, 1.0f), dir, &side);'
+C2 = 'Vector3::Cross_Product(Vector3(0.0f, 1.0f, 1.0f), dir, &side);'
+UP = '\t\t\t\tVector3 up;\n'
+P = 'dir = dir + frame * offset;'
+F = 'Matrix3D frame;	frame.Set(dir, side, up, Vector3(0.0f, 0.0f, 0.0f));'
+L = 'if (offset.Length2() > 0.0001f) {'
+def axis(n, c2, decl, keep):
+    h = [(SIDE, SIDE[:-1].replace('Vector3 side;', decl) + '\n'), (C1, C1.replace('Vector3(0.0f, 0.0f, 1.0f)', n)),
+         (C2, c2 + ' ' + C2.replace('Vector3(0.0f, 1.0f, 1.0f)', n))]
+    if not keep:
+        h.append((UP, '\n'))
+    return h
+FORMS = {
+ 'up_Y1': axis('up', 'up.Y = 1.0f;', 'Vector3 up(0.0f, 0.0f, 1.0f); Vector3 side;', False),
+ 'up_Y1b': axis('up', 'up.Y = 1.0f;', 'Vector3 side; Vector3 up(0.0f, 0.0f, 1.0f);', False),
+ 'up_idx': axis('up', 'up[1] = 1.0f;', 'Vector3 up(0.0f, 0.0f, 1.0f); Vector3 side;', False),
+ 'up_set': axis('up', 'up.Set(0.0f, 1.0f, 1.0f);', 'Vector3 up(0.0f, 0.0f, 1.0f); Vector3 side;', False),
+ 'up_asg': axis('up', 'up = Vector3(0.0f, 1.0f, 1.0f);', 'Vector3 up(0.0f, 0.0f, 1.0f); Vector3 side;', False),
+ 'up_add': axis('up', 'up += Vector3(0.0f, 1.0f, 0.0f);', 'Vector3 up(0.0f, 0.0f, 1.0f); Vector3 side;', False),
+ 'up_setset': axis('up', 'up.Set(0.0f, 1.0f, 1.0f);', 'Vector3 side; Vector3 up; up.Set(0.0f, 0.0f, 1.0f);', False),
+ 'ax_Y1': axis('axis', 'axis.Y = 1.0f;', 'Vector3 axis(0.0f, 0.0f, 1.0f); Vector3 side;', True),
+ 'ax_set': axis('axis', 'axis.Set(0.0f, 1.0f, 1.0f);', 'Vector3 axis(0.0f, 0.0f, 1.0f); Vector3 side;', True),
+ 'off1': [(P, 'dir = dir + frame * (offset * 1.0f);')],
+ 'one_prod': [(P, 'dir = dir + 1.0f * (frame * offset);')],
+ 'off_eq1': [(L, L + ' offset *= 1.0f;')],
+ 'off_zero': [(L, 'if ((offset - Vector3(0.0f, 0.0f, 0.0f)).Length2() > 0.0001f) {')],
+ 'off_plus': [(P, 'dir = dir + frame * +offset;')],
+ 'rotz': [(P, 'dir = dir + (frame * offset - Vector3(0.0f, 0.0f, 0.0f));')],
+}
+for fn, f in (('s4', F), ('c4', 'Matrix3D frame(dir, side, up, Vector3(0.0f, 0.0f, 0.0f));')):
+    for rn, r in (('RV', 'Rotate_Vector'), ('TV', 'Transform_Vector')):
+        FORMS['%s_%s' % (rn, fn)] = [(F, f), (P, 'Vector3 rotated; Matrix3D::%s(frame, offset, &rotated); dir = dir + rotated;' % r)]
+
+# ===== b2 =====
+HYPOTHESIS = ('CC1 b2 (0x4F2CB0 lever: another inline whose constant terms VC6 folds): the offset enters the frame as a post-translation '
+              '(Matrix3D::Translate, or a product with a translation matrix), read back with Get_Translation; or dir is the frame\'s position')
+FILE = 'app/client/mainview.cpp'
+SYMBOL = ''
+ADDRESS = 0x50F1B0
+P = 'dir = dir + frame * offset;'
+F = 'Matrix3D frame;	frame.Set(dir, side, up, Vector3(0.0f, 0.0f, 0.0f));'
+FD = 'Matrix3D frame;	frame.Set(dir, side, up, dir);'
+C = 'Matrix3D frame(dir, side, up, Vector3(0.0f, 0.0f, 0.0f));'
+FORMS = {
+ 'tr_add': [(P, 'frame.Translate(offset); dir = dir + frame.Get_Translation();')],
+ 'tr_pluseq': [(P, 'frame.Translate(offset); dir += frame.Get_Translation();')],
+ 'tr_xyz': [(P, 'frame.Translate(offset.X, offset.Y, offset.Z); dir = dir + frame.Get_Translation();')],
+ 'tr_out': [(P, 'frame.Translate(offset); Vector3 rotated; frame.Get_Translation(&rotated); dir = dir + rotated;')],
+ 'tr_c': [(F, C), (P, 'frame.Translate(offset); dir = dir + frame.Get_Translation();')],
+ 'pos_mul': [(F, FD), (P, 'dir = frame * offset;')],
+ 'pos_tr': [(F, FD), (P, 'frame.Translate(offset); dir = frame.Get_Translation();')],
+ 'pos_tr_out': [(F, FD), (P, 'frame.Translate(offset); frame.Get_Translation(&dir);')],
+ 'pos_TV': [(F, FD), (P, 'Matrix3D::Transform_Vector(frame, offset, &dir);')],
+ 'mm': [(P, 'dir = dir + (frame * Matrix3D(offset)).Get_Translation();')],
+ 'mz': [(P, 'dir = dir + (frame * offset - frame.Get_Translation());')],
+ 'lin': [(P, 'dir = dir + frame.Get_X_Vector() * offset.X + frame.Get_Y_Vector() * offset.Y + frame.Get_Z_Vector() * offset.Z;')],
+ 'dot': [(P, 'dir = dir + Vector3(Vector3(frame[0][0], frame[0][1], frame[0][2]) * offset, Vector3(frame[1][0], frame[1][1], frame[1][2]) * offset, Vector3(frame[2][0], frame[2][1], frame[2][2]) * offset);')],
+ 'dotd': [(F, ''), (P, 'dir = dir + Vector3(Vector3(dir.X, side.X, up.X) * offset, Vector3(dir.Y, side.Y, up.Y) * offset, Vector3(dir.Z, side.Z, up.Z) * offset);')],
+ 'mat3ctor': [(F, 'Matrix3D frame(Matrix3(Vector3(dir.X, side.X, up.X), Vector3(dir.Y, side.Y, up.Y), Vector3(dir.Z, side.Z, up.Z)), Vector3(0.0f, 0.0f, 0.0f));')],
+}
+
+# ===== b3 (made from b1 by mk3.py) =====
+HYPOTHESIS = ('CC1 b3 (after c..e of 0x75FB00: a compound assignment through operator[] makes a pointer temporary that moves the rows): (0,1,1) as the second cross axis is one named vector (0,0,1) whose Y is set to 1 in the fallback, perhaps up itself, '
+              'defined before side (leaf age); or the product holds a folded expression (times 1, plus 0: the 0x4F2CB0 lever)')
+FILE = 'app/client/mainview.cpp'
+SYMBOL = ''
+ADDRESS = 0x50F1B0
+SIDE = '\t\t\t\tVector3 side;\t\t// the offset in the frame of dir and two perpendiculars\n'
+C1 = 'Vector3::Cross_Product(Vector3(0.0f, 0.0f, 1.0f), dir, &side);'
+C2 = 'Vector3::Cross_Product(Vector3(0.0f, 1.0f, 1.0f), dir, &side);'
+UP = '\t\t\t\tVector3 up;\n'
+P = 'dir = dir + frame * offset;'
+F = 'Matrix3D frame;	frame.Set(dir, side, up, Vector3(0.0f, 0.0f, 0.0f));'
+L = 'if (offset.Length2() > 0.0001f) {'
+def axis(n, c2, decl, keep):
+    h = [(SIDE, SIDE[:-1].replace('Vector3 side;', decl) + '\n'), (C1, C1.replace('Vector3(0.0f, 0.0f, 1.0f)', n)),
+         (C2, c2 + ' ' + C2.replace('Vector3(0.0f, 1.0f, 1.0f)', n))]
+    if not keep:
+        h.append((UP, '\n'))
+    return h
+
+AX = 'Vector3 axis(0.0f, 0.0f, 1.0f); Vector3 side;'
+UPD = 'Vector3 up(0.0f, 0.0f, 1.0f); Vector3 side;'
+C4 = [(F, 'Matrix3D frame(dir, side, up, Vector3(0.0f, 0.0f, 0.0f));')]
+SUM = [(P, 'dir[0] += rotated[0]; dir[1] += rotated[1]; dir[2] += rotated[2];')]
+FORMS = {
+ 'ax_idx': axis('axis', 'axis[1] = 1.0f;', AX, True),
+ 'ax_idxadd': axis('axis', 'axis[1] += 1.0f;', AX, True),
+ 'ax_add': axis('axis', 'axis.Y += 1.0f;', AX, True),
+ 'ax_addv': axis('axis', 'axis += Vector3(0.0f, 1.0f, 0.0f);', AX, True),
+ 'ax_asg': axis('axis', 'axis = Vector3(0.0f, 1.0f, 1.0f);', AX, True),
+ 'up_idxadd': axis('up', 'up[1] += 1.0f;', UPD, False),
+ 'up_add1': axis('up', 'up.Y += 1.0f;', UPD, False),
+ 'up_idx_c4': axis('up', 'up[1] = 1.0f;', UPD, False) + C4,
+ 'up_idxadd_c4': axis('up', 'up[1] += 1.0f;', UPD, False) + C4,
+ 'ax_idxadd_c4': axis('axis', 'axis[1] += 1.0f;', AX, True) + C4,
+ 'sum_idx': [(P, 'Vector3 rotated = frame * offset; dir[0] += rotated[0]; dir[1] += rotated[1]; dir[2] += rotated[2];')],
+ 'sum_mem': [(P, 'Vector3 rotated = frame * offset; dir.X += rotated.X; dir.Y += rotated.Y; dir.Z += rotated.Z;')],
+ 'sum_idx_up': axis('up', 'up[1] = 1.0f;', UPD, False) + [(P, 'Vector3 rotated = frame * offset; dir = dir + rotated;')],
+ 'adj': [(P, 'frame.Set_Translation(dir); dir = frame * offset;')],
+ 'adj2': [(P, 'frame.Adjust_Translation(dir); dir = frame * offset;')],
+ 'adj_xyz': [(P, 'frame.Adjust_X_Translation(dir.X); frame.Adjust_Y_Translation(dir.Y); frame.Adjust_Z_Translation(dir.Z); dir = frame * offset;')],
+}
