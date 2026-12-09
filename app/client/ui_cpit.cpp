@@ -147,10 +147,10 @@ void Get_Lock_States(SpaceClientClass *sclient, bool *lock_speed, bool *lock_ori
 	}
 }
 
-// The cockpit's five buttons: gd_text_editor.cpp's object (the turn buttons), gd_uiback.cpp's (the thrust buttons), and acticon.cpp's warp button
+// The cockpit's five buttons: gd_text_editor.cpp's object (the turn buttons), gd_uiback.cpp's (the thrust buttons), and gd_warp.cpp's warp button
 #include "unknown_671300.h"
 #include "gd_uiback.h"
-#include "acticon.h"	// WarpButtonClass: the warp button (0x676000; 'WARP', 'WARP_BAR'; Set_State 0x676190: 5, 0 when incapacitated, else 0, 0)
+#include "gd_warp.h"	// WarpGadgetClass: the warp button (0x676000; 'WARP', 'WARP_BAR'; Set_State 0x676190: 5, 0 when incapacitated, else 0, 0)
 
 
 

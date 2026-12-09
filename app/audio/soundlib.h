@@ -85,8 +85,8 @@ public:
 	const char *Pick_Filename();												// 0x43E230: by weight  // NAME 2: what it does
 	AudibleSoundClass *Create_Sound(int mode);							// 0x43E360: 1 plays it, 2 plays and releases it  // NAME 2: what it does
 	Sound3DClass *Create_3D_Sound(const Matrix3D &tm, int mode, float scale);	// 0x43E530  // NAME 2: what it does
-	void Set_Volume(float volume) { Volume = volume; }							// NAME 3 agree qwen+sonnet: what it does
-	void Set_Type(int type) { Type = type; }										// NAME 3 agree qwen+sonnet: what it does
+	void Set_Volume(float volume) { Volume = volume; }							// NAME 3 agree qwen+sonnet [volume 2]: what it does
+	void Set_Type(int type) { Type = type; }										// NAME 3 agree qwen+sonnet [type 2]: what it does
 	int Get_Type() { return Type; }											// read in Play_2D_Sound 0x43ED30  // NAME 3 agree qwen+sonnet: what it does
 
 	std::string Name;																// +0x00: the section name, upper case  // NAME 2: what it holds

@@ -57,22 +57,22 @@ public:
 	typedef std::hash_map<SimpleSceneClass *, PIPSceneStruct *> PIPSceneMapType;					// NAME 3 agree qwen+sonnet: neutral
 
 	InterfaceStaticSortListClass();							// 0x6DA930  // NAME 5 thunk confirmed
-	virtual ~InterfaceStaticSortListClass();				// 0x6DB010 (scalar deleting 0x6DADB0)
+	virtual ~InterfaceStaticSortListClass();				// 0x6DB010 (scalar deleting 0x6DADB0)  // NAME 2 builder
 
-	virtual void Add_To_List(RenderObjClass *robj, unsigned int sort_level);	// 0x6DB2C0 (FAIL_IF '!LastInterface')
-	virtual void Render_And_Clear(RenderInfoClass &rinfo) {}					// 0x6DACF0 (the lists render in Render)
+	virtual void Add_To_List(RenderObjClass *robj, unsigned int sort_level);	// 0x6DB2C0 (FAIL_IF '!LastInterface')  // NAME 2 builder [robj 1, sort_level 2]: StaticSortListClass's virtual
+	virtual void Render_And_Clear(RenderInfoClass &rinfo) {}					// 0x6DACF0 (the lists render in Render)  // NAME 2 builder [rinfo 2]: StaticSortListClass's virtual
 
-	void Render(const RefCountPtr<SceneClass> &scene, const RefCountPtr<CameraClass> &camera);	// 0x6DB330 (interface_scene.cpp's 0x6DA760)  // NAME 1: neutral
+	void Render(const RefCountPtr<SceneClass> &scene, const RefCountPtr<CameraClass> &camera);	// 0x6DB330 (interface_scene.cpp's 0x6DA760)  // NAME 1 neutral [scene 2, camera 2]: neutral
 	void Add_Interface(InterfaceMemberClass *ui);					// 0x6DB380 (intrface.cpp's)  // NAME 3 agree qwen+sonnet [ui 2]: neutral
 	void Remove_Interface(InterfaceMemberClass *ui);				// 0x6DB6D0  // NAME 3 agree qwen+sonnet [ui 2]: neutral
 	void Interface_To_Front(InterfaceMemberClass *ui);			// 0x6DB950  // NAME 3 agree qwen+sonnet [ui 2]: neutral
 	InterfaceMemberClass *Set_Current_Interface(InterfaceMemberClass *ui);	// 0x6DBC00 (local_interface_sort.cpp's; the previous one)  // NAME 3 agree qwen+sonnet [ui 2]: neutral
 	InterfaceMemberClass *Set_Current_Front();					// 0x6DBD70  // NAME 3 agree qwen+sonnet: neutral
 	InterfaceMemberClass *Set_Current_Back();						// 0x6DBDE0  // NAME 3 agree qwen+sonnet: neutral
-	void Add_Render_Object(RenderObjClass *robj);			// 0x6DBE50 (interface_scene.cpp's 0x6DA650)  // NAME 3 agree qwen+sonnet: neutral
-	void Remove_Render_Object(RenderObjClass *robj);		// 0x6DBF40 (interface_scene.cpp's 0x6DA680)  // NAME 3 agree qwen+sonnet: neutral
-	bool Add_PIP_Scene(const RefCountPtr<SimpleSceneClass> &scene, const RefCountPtr<CameraClass> &camera, float poly_budget, unsigned int sort_level);	// 0x6DC0A0  // NAME 3 agree qwen+sonnet: neutral
-	bool Remove_PIP_Scene(const RefCountPtr<SimpleSceneClass> &scene);	// 0x6DC380  // NAME 3 agree qwen+sonnet: neutral
+	void Add_Render_Object(RenderObjClass *robj);			// 0x6DBE50 (interface_scene.cpp's 0x6DA650)  // NAME 3 agree qwen+sonnet [robj 1]: neutral
+	void Remove_Render_Object(RenderObjClass *robj);		// 0x6DBF40 (interface_scene.cpp's 0x6DA680)  // NAME 3 agree qwen+sonnet [robj 1]: neutral
+	bool Add_PIP_Scene(const RefCountPtr<SimpleSceneClass> &scene, const RefCountPtr<CameraClass> &camera, float poly_budget, unsigned int sort_level);	// 0x6DC0A0  // NAME 3 agree qwen+sonnet [scene 2, camera 2, poly_budget 2, sort_level 2]: neutral
+	bool Remove_PIP_Scene(const RefCountPtr<SimpleSceneClass> &scene);	// 0x6DC380  // NAME 3 agree qwen+sonnet [scene 2]: neutral
 	InterfaceMemberClass *Find_Interface(RenderObjClass *robj);	// 0x6DC5F0 (sets LastInterface)  // NAME 3 agree qwen+sonnet [robj 2]: neutral
 
 	RefCountPtr<InterfaceRenderClass> CurrentInterface;		// +0x04  // NAME 3 agree qwen+sonnet: the asserts'

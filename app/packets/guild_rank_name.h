@@ -10,7 +10,7 @@
 // One guild rank: its number and name (0x14 bytes)
 struct GuildRankNameStruct  // NAME 2: what it holds (GuildRankNamesSector's entries)
 {
-	GuildRankNameStruct() : Rank(-1), Name("") {}
+	GuildRankNameStruct() : Rank(-1), Name("") {}  // NAME 2 builder
 
 	int Rank;	// +0x00 (network order; -1 by default)  // NAME 2: what it holds
 	std::string Name;	// +0x04 (sent as a string)  // NAME 2: what it holds

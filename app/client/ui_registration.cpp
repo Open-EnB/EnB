@@ -414,7 +414,7 @@ void RegistrationInterface::Unknown_5F1660()
 void RegistrationInterface::Update_Render()
 {
 	Unknown_5F2280();
-	for (std::map<int, RegistrationTextStruct>::iterator text = UnknownF8.begin(); text != UnknownF8.end(); ++text) {
+	for (std::map<int, RegistrationTextStruct>::iterator text = UnknownF8.begin(); text != UnknownF8.end(); ++text) {  // NAME 2 builder
 		(*text).second.Gadget->Update();
 	}
 	std::map<int, RegistrationComboStruct>::iterator combo = Unknown108.begin();

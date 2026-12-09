@@ -78,6 +78,21 @@ LandPatchClass::~LandPatchClass(void)	// NAME 2 builder
 	REF_PTR_RELEASE(VertexBuffer);
 }
 
+void LandPatchClass::Draw_Base(void)
+{
+	DX8Wrapper::Set_Vertex_Buffer(VertexBuffer);
+	DX8Wrapper::Draw_Strip(0, (unsigned short)Land->StripCounts[Level], 0, (unsigned short)VertexCount);
+}
+
+void LandPatchClass::Draw(void)
+{
+	int quarter = Land->EdgeCounts[Level] >> 2;  // NAME 2 builder
+	if (Quarters & 1) DX8Wrapper::Draw_Triangles(0, quarter / 3, 0, VertexCount);
+	if (Quarters & 2) DX8Wrapper::Draw_Triangles(quarter, quarter / 3, 0, VertexCount);
+	if (Quarters & 4) DX8Wrapper::Draw_Triangles(quarter * 2, quarter / 3, 0, VertexCount);
+	if (Quarters & 8) DX8Wrapper::Draw_Triangles(quarter * 3, quarter / 3, 0, VertexCount);
+}
+
 
 // NAME 2: the patch vertex, FVF 0x202 (0x4746C0)
 struct LandVertexStruct
@@ -1010,21 +1025,6 @@ void LandClass::Build_Decorations(std::vector<std::string> &names, std::vector<L
 		delete [] tree_counts;
 		delete [] shadow_counts;
 	}
-}
-
-void LandPatchClass::Draw_Base(void)
-{
-	DX8Wrapper::Set_Vertex_Buffer(VertexBuffer);
-	DX8Wrapper::Draw_Strip(0, (unsigned short)Land->StripCounts[Level], 0, (unsigned short)VertexCount);
-}
-
-void LandPatchClass::Draw(void)
-{
-	int quarter = Land->EdgeCounts[Level] >> 2;
-	if (Quarters & 1) DX8Wrapper::Draw_Triangles(0, quarter / 3, 0, VertexCount);
-	if (Quarters & 2) DX8Wrapper::Draw_Triangles(quarter, quarter / 3, 0, VertexCount);
-	if (Quarters & 4) DX8Wrapper::Draw_Triangles(quarter * 2, quarter / 3, 0, VertexCount);
-	if (Quarters & 8) DX8Wrapper::Draw_Triangles(quarter * 3, quarter / 3, 0, VertexCount);
 }
 
 /*

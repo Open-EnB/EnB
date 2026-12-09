@@ -4,10 +4,8 @@
 **	Original location: e:\build\beta\G\app\Client\acticon.h (name assumed from acticon.cpp, whose __FILE__ is
 **	'e:\build\beta\G\app\Client\acticon.cpp'; the client holds no string of this header)
 **
-**	The cockpit's warp button (ui_cpit.cpp makes it over its 'WARP' model and 'WARP_BAR' texture): unknown_671300.h's
-**	button with a state, its bar's texture scrolled as a warp charges or cools and its model pulsed while it waits,
-**	the model flashed white on a state change. Table 0xAFBB58 (44 slots: Unknown_671300Class's, +0xAC its own),
-**	constructor 0x676000, 0x94 bytes.
+**	action.ini's entries. The cockpit's warp button, once here too, is gd_warp.h's: its object ends before this file's
+**	static initialiser 0x676510.
 */
 
 #if defined(_MSC_VER)
@@ -17,25 +15,7 @@
 #ifndef ACTICON_H  // NAME 2 d24 [acticon.h]: header name assumed from the client's acticon.cpp
 #define ACTICON_H
 
-#include "unknown_671300.h"
 #include "icon.h"
-#include "..\..\wwlib\ref_ptr.h"
-
-class WarpGadgetClass : public Unknown_671300Class  // NAME 5 thunk confirmed; was WarpButtonClass
-{
-public:
-	WarpGadgetClass(RenderObjClass *robj, RenderObjClass *bar, const LayerClass &layer);	// 0x676000 (the base's 0x671300 with the bar, 0, 0, 3)  // NAME 1 [robj, layer, WarpGadgetClass 2]: the base's; NAME 2 [bar]: ui_cpit.cpp's 'WARP_BAR'
-	// +0x00 0x676100 (deleting 0x6760D0): the implicit destructor (Bar released; no table store)
-	virtual void On_Frame_Update();							// +0xAC 0x6762B0 (every frame: the flash fades, the bar scrolls by the state)	// NAME 3 agree qwen+sonnet; was Unknown_AC
-
-	void Set_State(int state, unsigned int end_time);	// 0x676190 (ui_cpit.cpp: 5 incapacitated, 0 idle, 4 / 1 until a time, 2 flashed)  // NAME 2: what it does; NAME 1 [state, end_time]: what ui_cpit.cpp passes
-
-	RefCountPtr<RenderObjClass> Bar;					// +0x80 (the constructor's second model; slot +0xAC's 0x496110 highlight on it)  // NAME 2: ui_cpit.cpp's 'WARP_BAR'
-	int State;											// +0x84 (Set_State's: 0 idle, 1 / 4 timed, 2 / 3 flashed, 5 off)  // NAME 3 agree qwen+sonnet: what Set_State stores
-	float Duration;										// +0x88 (the seconds to end_time)  // NAME 3 agree qwen+sonnet: what Set_State stores
-	unsigned int EndTime;								// +0x8C (Set_State's sync time)  // NAME 3 agree qwen+sonnet: what Set_State stores
-	float Flash;										// +0x90 (1 on a flash, down to 0 by the frame time)  // NAME 1: what slot +0xAC does with it
-};
 
 /*
 **	One 'Action%04d' section of action.ini (table 0xAFBC48: the deleting destructor 0x676690), 0x18 bytes.

@@ -2533,7 +2533,7 @@ void ShipCustomizeInterface::Unknown_628900(FlashingGadgetEvent *event, GadgetCl
 
 	FAIL_IF(!gadget) return;/*@L2534*/
 	if (gadget->Flash && gadget->Is_Mouse_Over()) {
-		for (std::map<int, ShipCustGadgetStruct>::iterator it = Gadgets.begin(); it != Gadgets.end(); ++it) {
+		for (std::map<int, ShipCustGadgetStruct>::iterator it = Gadgets.begin(); it != Gadgets.end(); ++it) {  // NAME 2 builder
 			if (it->second.Gadget == gadget) {
 				int id = it->second.Id;	// NAME 3 agree qwen+sonnet
 				if (id == 5 || id == 6 || id == 0x1C || id == 0x1B || id == 0x29 || id == 0x2A || id == 0x0B) {

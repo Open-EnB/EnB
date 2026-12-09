@@ -513,7 +513,7 @@ RefCountPtr<LegoClass> ClientLegoImplClass::Remove(const LegoBoneNameClass &id) 
 		RefCountPtr<LegoClass> lego = *it; const LegoBoneNameClass &lego_id = lego->Get_Bone_Name();  // NAME 2 builder [lego 2, lego_id 2]
 		if (lego_id == id) {
 			legos.erase(it);
-			if (legos.size() == 0) Orphans.erase(orphan_find);
+			if (legos.empty()) Orphans.erase(orphan_find);
 			return lego;
 		}
 	}

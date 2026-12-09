@@ -11,7 +11,7 @@ class SpaceClientClass;
 class ClientObjectClass;
 class RenderObjClass;
 class GadgetClass;
-class WarpGadgetClass;	// acticon.h's
+class WarpGadgetClass;	// gd_warp.h's
 class ThrustButtonClass;
 class Unknown_671300Class;
 class IncapacitanceDetailsPacket;

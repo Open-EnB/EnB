@@ -3,11 +3,14 @@
 #define HTMLVIEW_H
 
 #include "..\..\..\wwlib\dsurface.h"
-#include "unknown_htmlblock.h"
+#include "unknown_htmlattrib.h"
 #include "image\gifload.h"
 
 // 0x210 bytes; the view's Links (0x770860 builds one on its stack and looks them up by Name). Its destructor
 // 0x770430 is called out of line by Clear.
+class HtmlBlockClass;
+struct HtmlItemStruct;
+
 struct HtmlLinkStruct  // NAME 1: element of the view's +0x14 list
 {
 	ArrayList<char> Data;  // +0x000  // NAME 2: Add_Data appends to it and keeps it NUL-terminated
@@ -62,5 +65,7 @@ public:
 	int Unknown138;  // +0x138  // set to 1000 by 0x776390
 	int Unknown13C;  // +0x13C  // set to 4000 by 0x776390
 };
+
+#include "unknown_htmlblock.h"	// HtmlBlockClass: behind the viewer, whose lists the client instantiates before the block's ArrayList<HtmlItemStruct *> (0x778CF0, 0x779120)
 
 #endif

@@ -438,7 +438,7 @@ template <> inline unsigned int HashTemplateKeyClass<StringClass>::Get_Hash_Valu
 
 // Earth & Beyond client (reconstruction): changes to Zero Hour's hashtemplate.h (frozen 2026-11-07 from importer.py)
 // EnB: HashTemplateKeyClass<StringClass>::Get_Hash_Value: with HASHTEMPLATE_STRINGCLASS_LATE defined the header only
-//       declares the specialisation and the including file defines it later (enbassetmgr.cpp, after Post_Process):
+//       declares the specialisation and the including file defines it later (enbassetmgr.cpp, after Remove_Plt_Meshes):
 //       the client's ENBAssetManager functions 0x48B7B0, 0x48CF90 keep an EH state on the StringClass around the
 //       out-of-line call (0x412DA0 -> 0x48E940), and the copy 0x48E940 is emitted late (after 0x48E620); a body
 //       visible before them drops the state from all but the first. Without the macro the header is unchanged

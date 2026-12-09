@@ -71,21 +71,6 @@ public:
 	virtual void On_Child_Radius_Changed(const LegoBoneNameClass &id) = 0;	// +0x04: a child's radius changed  // NAME 5 thunk probable [id 1]; was Child_Changed
 };
 
-struct LegoChildStruct  // NAME 1 [LegoChildStruct]: neutral (D10): a child lego and the knob it hangs on
-{
-	LegoChildStruct(void) {}					// 0x72C040
-
-	RefCountPtr<LegoClass> Child;									// +0x00: the client's asserts '!child'  // NAME 2: what it holds
-	RefCountPtr<LegoKnobClass> Knob;								// +0x04: the client's asserts '!knob'  // NAME 2: what it holds
-};
-
-// The children of a lego that lost their knob, 0x18 bytes, vtable 0xB02FE8.
-class LegoOrphanDataClass : public RefCountClass  // NAME 1 [LegoOrphanDataClass]: neutral (D10), the client's 'child_orphan_data' local
-{
-public:
-	std::vector<RefCountPtr<LegoClass> > Legos;						// +0x08  // NAME 3 agree qwen+sonnet: what it holds
-};
-
 class ClientLegoImplClass : public LegoClass, public LegoParentClass  // NAME 2 d24 [ClientLegoImplClass]: by convention (D24) from the client's client_lego_impl.cpp
 {
 public:
@@ -123,7 +108,22 @@ public:
 	void Detach_Child(const RefCountPtr<LegoClass> &child, const RefCountPtr<RenderObjClass> &render_object, const RefCountPtr<LegoKnobClass> &knob);	// 0x72D2A0  // NAME 3 agree qwen+sonnet; was Detach: what it does
 	void Update_Radius(void);										// 0x72CC10: the client's assert '!BoneMap'  // NAME 3 agree qwen+sonnet: what it does
 
+	// (the two values are nested types, each before its map: the client emits the members of vector<RefCountPtr<LegoClass> >
+	// (0x72ED10-0x72EF40) between the two maps')
+	struct LegoChildStruct  // NAME 1 [LegoChildStruct]: neutral (D10): a child lego and the knob it hangs on
+	{
+		LegoChildStruct(void) {}					// 0x72C040  // NAME 2 builder
+
+		RefCountPtr<LegoClass> Child;									// +0x00: the client's asserts '!child'  // NAME 2: what it holds
+		RefCountPtr<LegoKnobClass> Knob;								// +0x04: the client's asserts '!knob'  // NAME 2: what it holds
+	};
 	std::hash_map<std::string, LegoChildStruct> Children;			// +0x0C: the client's asserts
+	// The children of a lego that lost their knob, 0x18 bytes, vtable 0xB02FE8.
+	class LegoOrphanDataClass : public RefCountClass  // NAME 1 [LegoOrphanDataClass]: neutral (D10), the client's 'child_orphan_data' local
+	{
+	public:
+		std::vector<RefCountPtr<LegoClass> > Legos;						// +0x08  // NAME 3 agree qwen+sonnet: what it holds
+	};
 	std::hash_map<std::string, RefCountPtr<LegoOrphanDataClass> > Orphans;	// +0x24: the client's asserts
 	LegoBoneNameClass Identifier;									// +0x3C  // NAME 3 agree qwen+sonnet: what it holds
 	int Unknown50;													// +0x50: the constructor's second argument  // NAME 1: neutral (D10)
