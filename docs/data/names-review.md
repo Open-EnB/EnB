@@ -9,9 +9,9 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 |---|---|---|---|
 | 5 | the client names it (a string, RTTI, an assert, `__FILE__`, the thunk order) | 4853 | 206 |
 | 4 | unused | 0 | 0 |
-| 3 | two models agree, and the name follows the conventions | 6034 | 25 |
-| 2 | one namer's description of what it is or does | 13230 | 2936 |
-| 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 16274 | 4298 |
+| 3 | two models agree, and the name follows the conventions | 6035 | 25 |
+| 2 | one namer's description of what it is or does | 13231 | 2936 |
+| 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 16276 | 4298 |
 
 ## For review (score 3 and below)
 
@@ -13207,6 +13207,8 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `dialog` | `app/common/optdlg.cpp:133` | neutral: parameter of Load_Page_Controls |
 | 1 | `index` | `app/common/optdlg.cpp:135` | neutral |
 | 1 | `control` | `app/common/optdlg.cpp:135` | neutral |
+| 1 | `control` | `app/common/optdlg.cpp:142` | neutral: parameter of Load_Control |
+| 1 | `dialog` | `app/common/optdlg.cpp:142` | neutral: parameter of Load_Control |
 | 1 | `value` | `app/common/optdlg.cpp:153` | neutral |
 | 1 | `text` | `app/common/optdlg.cpp:155` | neutral |
 | 1 | `value` | `app/common/optdlg.cpp:160` | neutral |
@@ -22806,6 +22808,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `button` | `app/client/ui_ship_cust.cpp:776` | builder |
 | 2 | `found` | `app/client/ui_ship_cust.cpp:1156` | builder: device (D302): dead-store, holds 0x61BAC0; set, never read (D130): as ui_shipcust.cpp's 0x6259C0, its weight keeps 0x61BAC0, which inlines this loop, calling _Inc out of line as the client does |
 | 2 | `for` | `app/client/ui_ship_cust.cpp:2022` | builder |
+| 2 | `client` | `app/client/ui_ship_cust.cpp:2046` | builder: the starbase view's client |
 | 2 | `aux` | `app/client/ui_ship_cust.cpp:2056` | builder |
 | 2 | `money` | `app/client/ui_ship_cust.cpp:2057` | builder |
 | 2 | `StarbaseShipCustomizeInterface` | `app/client/ui_ship_cust.h:47` | builder: the client's RTTI (0xB89BB0, among this file's strings: SignalBaseClass::MemberCallback<GadgetClass,StarbaseShipCustomizeInterface,...>, the FlashingGadgetEvent handler's) |
@@ -33957,6 +33960,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 3 | `Protocol_Choices` | `app/common/optdlg.cpp:81` | agree qwen+sonnet; was Unknown_BAFD88: neutral (D10), -PROTOCOL's choices |
 | 3 | `Load_Control` | `app/common/optdlg.cpp:103` | agree qwen+sonnet; was Unknown_846D10: neutral (D10), one control set from startup.arg's options / neutral |
 | 3 | `Load_Page_Controls` | `app/common/optdlg.cpp:133` | agree qwen+sonnet; was Unknown_846CD0: neutral (D10), a page's controls set (the page procedures inline it) / neutral |
+| 3 | `Load_Control` | `app/common/optdlg.cpp:142` | agree qwen+sonnet: one control set from startup.arg's options |
 | 3 | `Save_Page_Controls` | `app/common/optdlg.cpp:191` | agree qwen+sonnet; was Unknown_846FC0: neutral (D10), a page's controls into the options and the file / neutral |
 | 3 | `Options_Dialog_Proc` | `app/common/optdlg.cpp:254` | agree qwen+sonnet; was Unknown_8472E0: neutral (D10), the options dialog's procedure (0x846C90's DialogBoxParam) |
 | 3 | `Server_Page_Proc` | `app/common/optdlg.cpp:491` | agree qwen+sonnet; was Unknown_8476C0: neutral (D10), the server page's procedure (servers.ini's list for -SERVER_ADDR) |
