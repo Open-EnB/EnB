@@ -154,14 +154,6 @@
    "note": "D246: ~BuffDatabaseClass: lost when the per-file hashtable / vector::reserve specialisations (D302 devices) went and _Bucket_allocator became standalone (8a959f5e6, run 2026-12-07; the landing gains 8 addresses). The mismatch is in the inlined table clear and bucket vector. Regain tried: 6 rounds of simple_alloc / _Bucket_allocator forms (attempts in libs/sgistl, none without larger losses). Regain through libs/sgistl, not this file. The user accepted the loss (2026-12-08); six other source forms of the destructor changed nothing."
   },
   {
-   "address": "0x71D2F0",
-   "lib": "app",
-   "file": "control_keys_manager",
-   "moved_to": null,
-   "decision": "D246",
-   "note": "D246: ControlKeysInstancesClass's implicit constructor: lost when the per-file hashtable / vector::reserve specialisations (D302 devices) went and _Bucket_allocator became standalone (8a959f5e6, run 2026-12-07; the landing gains 8 addresses). It was exact only through vector::reserve with size() written out, marked as not the client's source; VC6 now calls size() out of line there. Regain tried: 6 rounds of simple_alloc / _Bucket_allocator forms (attempts in libs/sgistl, none without larger losses). Regain through libs/sgistl, not this file. The user accepted the loss (2026-12-08)."
-  },
-  {
    "address": "0x7F1470",
    "lib": "app",
    "file": "option",

@@ -38,25 +38,25 @@ ChatGadgetClass::ChatGadgetClass(ClientClass *client) :
 	static bool first = true;
 	if (first) {
 		first = false;
-		ControlKeysManager::Register_Key(ModuleName, "Channel Message", 0);
-		ControlKeysManager::Register_Key(ModuleName, "Radio Message", 1);
-		ControlKeysManager::Register_Key(ModuleName, "Group Message", 2);
-		ControlKeysManager::Register_Key(ModuleName, "Guild Message", 3);
-		ControlKeysManager::Register_Key(ModuleName, "Local Message", 4);
-		ControlKeysManager::Register_Key(ModuleName, "Sector Message", 5);
-		ControlKeysManager::Register_Key(ModuleName, "Command Message", 6);
-		ControlKeysManager::Register_Key(ModuleName, "Target Message", 7);
-		ControlKeysManager::Register_Key(ModuleName, "Reply Last Message", 8);
-		ControlKeysManager::Register_Key(ModuleName, "Reply Menu", 9);
-		ControlKeysManager::Register_Key(ModuleName, "Target Position", 10);
-		ControlKeysManager::Register_Key(ModuleName, "Player Position", 11);
+		ControlKeysRegistry::Register_Key(ModuleName, "Channel Message", 0);
+		ControlKeysRegistry::Register_Key(ModuleName, "Radio Message", 1);
+		ControlKeysRegistry::Register_Key(ModuleName, "Group Message", 2);
+		ControlKeysRegistry::Register_Key(ModuleName, "Guild Message", 3);
+		ControlKeysRegistry::Register_Key(ModuleName, "Local Message", 4);
+		ControlKeysRegistry::Register_Key(ModuleName, "Sector Message", 5);
+		ControlKeysRegistry::Register_Key(ModuleName, "Command Message", 6);
+		ControlKeysRegistry::Register_Key(ModuleName, "Target Message", 7);
+		ControlKeysRegistry::Register_Key(ModuleName, "Reply Last Message", 8);
+		ControlKeysRegistry::Register_Key(ModuleName, "Reply Menu", 9);
+		ControlKeysRegistry::Register_Key(ModuleName, "Target Position", 10);
+		ControlKeysRegistry::Register_Key(ModuleName, "Player Position", 11);
 		int i = 0;
 		while (i < NUM_QUICK_MESSAGES) {
 			char name[64];
 			sprintf(name, "Save Quick Message %d", i + 1);
-			ControlKeysManager::Register_Key(ModuleName, name, i + 12);
+			ControlKeysRegistry::Register_Key(ModuleName, name, i + 12);
 			sprintf(name, "Send Quick Message %d", i + 1);
-			ControlKeysManager::Register_Key(ModuleName, name, i + 21);
+			ControlKeysRegistry::Register_Key(ModuleName, name, i + 21);
 			i++;
 		}
 	}
@@ -472,7 +472,7 @@ bool ChatGadgetClass::Unknown_65DE90(KernelEventClass *event)
 {
 	SpaceClientClass *sclient = Client->As_Space_Client();	// NAME 2 builder: the space client (As_Space_Client)
 	FAIL_IF(!sclient) return(false);
-	int key = ControlKeysManager::Get_Key_Id(sclient, ModuleName, *(ControlKeyValueStruct *)event);
+	int key = ControlKeysRegistry::Get_Key_Id(sclient, ModuleName, *(ControlKeyValueStruct *)event);  // NAME 2 builder
 	if (key == -1) {
 		return(false);
 	}

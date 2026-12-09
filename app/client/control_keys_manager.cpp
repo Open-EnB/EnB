@@ -18,13 +18,13 @@ struct ContextEqualStruct  // NAME 2: describes what it does (the SGI documentat
 }; struct ContextMapStruct : public std::hash_map<const char *, int, std::hash<const char *>, ContextEqualStruct> {};  // NAME 2: what it holds; an inline layer over the hash_map (implicit constructor): Load_Key_Definitions calls hash_map() 0x71DCE0 out of line only through one
 
 static std::string _Empty;  // NAME 2: 0xBE7B80, what the accessors return without a definition
-class ControlKeysInstancesClass : public std::hash_map<unsigned int, ControlKeysManager> {}; ControlKeysInstancesClass ControlKeysManager::_Instances;  // 0xBE7BE0: its implicit constructor 0x71D2F0 and destructor 0x7198B0 out of line, the guarded atexit stub 0x719880 (a class static member)
+std::hash_map<unsigned int, ControlKeysManager> ControlKeysRegistry::_Instances;  // 0xBE7BE0: hash_map() 0x71D2F0 and its destructor 0x7198B0 out of line, the guarded atexit stub 0x719880 (a class static member)  // NAME 5 assert
 unsigned int ControlKeysManager::_NumKeyDefs;
 std::vector<KeyMappingStruct> ControlKeysManager::_DefaultPSW;
 std::vector<KeyMappingStruct> ControlKeysManager::_DefaultSIM;
 std::vector<KeyMappingStruct> ControlKeysManager::DefaultUserKeys;
 std::hash_map<std::string, std::auto_ptr<ControlKeyDefStruct> > ControlKeysManager::_KeyDefinitions;
-std::hash_map<std::string, KeyIdStruct> ControlKeysManager::_KeyIds;	// NAME 3 agree qwen+sonnet
+std::hash_map<std::string, KeyIdStruct> ControlKeysRegistry::_KeyIds;	// NAME 3 agree qwen+sonnet
 #include "sclient.h"	// Init reads the ticket's character id (SClient +0x12E8)
 
 
@@ -59,7 +59,7 @@ std::hash_map<std::string, KeyIdStruct> ControlKeysManager::_KeyIds;	// NAME 3 a
 
 
 
-bool ControlKeysManager::Create(SpaceClientClass *client)
+bool ControlKeysRegistry::Create(SpaceClientClass *client)  // NAME 2 builder [client 5 assert]
 {
 	FAIL_IF(!client) return false;
 
@@ -73,14 +73,14 @@ bool ControlKeysManager::Create(SpaceClientClass *client)
 
 
 
-bool ControlKeysManager::Destroy(SpaceClientClass *client)
+bool ControlKeysRegistry::Destroy(SpaceClientClass *client)  // NAME 2 builder [client 2]
 {
 	std::hash_map<unsigned int, ControlKeysManager>::iterator manager_it = _Instances.find((unsigned int)client);
 	FAIL_IF(manager_it == _Instances.end()) return false;
 	return true;
 }
 
-ControlKeysManager *ControlKeysManager::Get(SpaceClientClass *client)
+ControlKeysManager *ControlKeysRegistry::Get(SpaceClientClass *client)  // NAME 2 builder [client 2]
 {
 	std::hash_map<unsigned int, ControlKeysManager>::iterator manager_it = _Instances.find((unsigned int)client);
 	if (manager_it == _Instances.end()) return NULL;
@@ -96,7 +96,7 @@ ControlKeysManager *ControlKeysManager::Get(SpaceClientClass *client)
 
 
 
-bool ControlKeysManager::Register_Key(const std::string &module_name, const std::string &key_name, int key_id)
+bool ControlKeysRegistry::Register_Key(const std::string &module_name, const std::string &key_name, int key_id)  // NAME 2 builder [module_name 2, key_name 5 assert, key_id 5 assert]
 {
 	FAIL_IF(!ControlKeysManager::_Does_Key_Exist(key_name)) return false;
 	FAIL_IF(key_id == -1) return false;
@@ -113,13 +113,13 @@ bool ControlKeysManager::Register_Key(const std::string &module_name, const std:
 
 
 // 0x71A100: exact once 0x71A190 calls find out of line (it is then called, not inlined)
-int ControlKeysManager::Get_Key_Id(SpaceClientClass *client, const std::string &module_name, const ControlKeyValueStruct &key)
+int ControlKeysRegistry::Get_Key_Id(SpaceClientClass *client, const std::string &module_name, const ControlKeyValueStruct &key)  // NAME 3 agree qwen+sonnet [client 2, module_name 2, key 2]
 {
 	ControlKeysManager *keys_manager = Get(client); FAIL_IF(!keys_manager) return -1;
 	return Get_Key_Id(keys_manager, module_name, key);
 }
 // 0x71A190: exact with a const_iterator for find (called out of line, H12's lever) and the module test returning -1
-int ControlKeysManager::Get_Key_Id(ControlKeysManager *manager, const std::string &module_name, const ControlKeyValueStruct &key)
+int ControlKeysRegistry::Get_Key_Id(ControlKeysManager *manager, const std::string &module_name, const ControlKeyValueStruct &key)  // NAME 3 agree qwen+sonnet [manager 5 assert, module_name 2, key 2]
 {
 	FAIL_IF(!manager) return -1;
 	ControlKeyValueStruct k(key);

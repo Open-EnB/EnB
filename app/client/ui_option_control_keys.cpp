@@ -164,7 +164,7 @@ void OptionControlKeysInterface::One_Time()
 void OptionControlKeysInterface::Activate()
 {
 	if (!Active) {
-		ControlKeysManager *key_manager = ControlKeysManager::Get(Client->As_Space_Client());	// NAME 2 builder: holds ControlKeysManager::Get(Client->As_Space_Client())
+		ControlKeysManager *key_manager = ControlKeysRegistry::Get(Client->As_Space_Client());	// NAME 2 builder: holds ControlKeysRegistry::Get(Client->As_Space_Client())
 		FAIL_IF(!key_manager) return;
 		ChatPanelUIBase::Activate();
 	}
@@ -208,7 +208,7 @@ bool OptionControlKeysInterface::Process_Input(int key)
 
 
 
-	ControlKeysManager *key_manager = ControlKeysManager::Get(Client->As_Space_Client());	// NAME 2 builder: holds ControlKeysManager::Get(Client->As_Space_Client())
+	ControlKeysManager *key_manager = ControlKeysRegistry::Get(Client->As_Space_Client());	// NAME 2 builder: holds ControlKeysRegistry::Get(Client->As_Space_Client())
 	FAIL_IF(!key_manager) return(true);
 	if (key != 13) {
 		SoundLibrary::Play_2D_Sound("Roll_Select02b.wav", 2);
@@ -320,7 +320,7 @@ bool OptionControlKeysInterface::Process_Input(int key)
 void OptionControlKeysInterface::Update_Render()
 {
 	if (EditKey && !DialogBoxUI && !KeyPress->Is_Enabled()) {
-		ControlKeysManager *key_manager = ControlKeysManager::Get(Client->As_Space_Client());	// NAME 2 builder: holds ControlKeysManager::Get(Client->As_Space_Client())
+		ControlKeysManager *key_manager = ControlKeysRegistry::Get(Client->As_Space_Client());	// NAME 2 builder: holds ControlKeysRegistry::Get(Client->As_Space_Client())
 		FAIL_IF(!key_manager) return;
 		KernelEventClass &key_event = KeyPress->Event;		// NAME 3 agree qwen+sonnet; was event: neutral (D10)
 		bool allowed = true;							// NAME 3 agree qwen+sonnet: neutral (D10)
@@ -431,7 +431,7 @@ void OptionControlKeysInterface::Update_Render()
 		int button = DialogBoxUI->Unknown_5890B0(DialogBoxID);	// NAME 1: tsk_login.h's
 		if (button) {
 			if (button == 1 && EditKey) {
-				ControlKeysManager *key_manager = ControlKeysManager::Get(Client->As_Space_Client());	// NAME 2 builder: holds ControlKeysManager::Get(Client->As_Space_Client())
+				ControlKeysManager *key_manager = ControlKeysRegistry::Get(Client->As_Space_Client());	// NAME 2 builder: holds ControlKeysRegistry::Get(Client->As_Space_Client())
 
 
 
@@ -465,7 +465,7 @@ void OptionControlKeysInterface::Update_Render()
 // 0x5CB8F0
 void OptionControlKeysInterface::Set_Context(int context)
 {
-	ControlKeysManager *key_manager = ControlKeysManager::Get(Client->As_Space_Client());	// NAME 2 builder: holds ControlKeysManager::Get(Client->As_Space_Client())
+	ControlKeysManager *key_manager = ControlKeysRegistry::Get(Client->As_Space_Client());	// NAME 2 builder: holds ControlKeysRegistry::Get(Client->As_Space_Client())
 	FAIL_IF(!key_manager) return;
 	Context = context;
 	key_manager->Find_Mappings(&CurrentKeys, context);

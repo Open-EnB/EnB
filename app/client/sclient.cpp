@@ -26,7 +26,7 @@
 #include "verbmanager.h"
 #include "fontdatabase.h"		// FontStringFilesClass at 0xBE67BC: Init loads the default string files (P-H12-3)
 // Callees in files that aren't rebuilt (cdecl, declared here as far as SpaceClientClass calls them)
-#include "control_keys_manager.h"						// ControlKeysManager::Create / Destroy (0x719D50 / 0x719E10): Init's and the destructor's
+#include "control_keys_manager.h"						// ControlKeysRegistry::Create / Destroy (0x719D50 / 0x719E10): Init's and the destructor's
 #include "mousetbl.h"									// Unknown_7228C0 / Unknown_723150 (0x7228C0 / 0x723150): the cursor table's loader / unloader
 														// (as tsk_login.cpp)
 #include "acticon.h"							// Load_Actions 0x6766E0, Unload_Actions 0x676A00
@@ -370,7 +370,7 @@ SpaceClientClass::SpaceClientClass(ClientTaskClass *task) :
 // 0x740BB0
 SpaceClientClass::~SpaceClientClass()
 {
-	ControlKeysManager::Destroy(this);
+	ControlKeysRegistry::Destroy(this);
 	if (Unknown1334) delete Unknown1334;
 	Unknown1334 = NULL;
 	if (EnvironmentMapManager) delete EnvironmentMapManager;
@@ -421,7 +421,7 @@ void SpaceClientClass::Init()
 	Unknown1270 = new InputDispatcherClass;
 	Unknown_7451D0();
 	Load_INIs();
-	ControlKeysManager::Create(this);
+	ControlKeysRegistry::Create(this);
 	Mouse = new LoginUnknown18Class(this);
 	Mouse->Set_Cursor(2);
 	ChatPanel = Create_NEW(new ChatPanelInterface(this));
@@ -1075,7 +1075,7 @@ void SpaceClientClass::Unknown_743440() {
 
 #include "option.h"
 #include "..\packets\pkmove.h"
-static std::string &Unknown_Module() { static std::string module("sclient"); return module; } static void Unknown_Register_Key(const std::string &module, const char *name, int id) { ControlKeysManager::Register_Key(module, name, id); }	// device (D302): inline-helper x2, holds 0x7436A0 (Unknown_Module, Unknown_Register_Key: each written at its site loses it; the FOV read is camera_manager.h's Get_FOV)	// 0x7436A0's module static, FOV FPU read, and first-four-key layer  // NAME 1 [Unknown_Module, Unknown_Register_Key, module, name, id]: neutral (D10)
+static std::string &Unknown_Module() { static std::string module("sclient"); return module; } static void Unknown_Register_Key(const std::string &module, const char *name, int id) { ControlKeysRegistry::Register_Key(module, name, id); }	// device (D302): inline-helper x2, holds 0x7436A0 (Unknown_Module, Unknown_Register_Key: each written at its site loses it; the FOV read is camera_manager.h's Get_FOV)	// 0x7436A0's module static, FOV FPU read, and first-four-key layer  // NAME 1 [Unknown_Module, Unknown_Register_Key, module, name, id]: neutral (D10)
 // 0x7436A0: exact via Unknown_Module, Unknown_Get_FOV, Get_Avatar_ID, Get_Current_Camera_Mode, named m in case 3, wrapped if/else in case 5/6
 // 0x7436A0 (Do_Frame: an event no dispatcher took; the module 'sclient' keys, registered on the first call)
 bool SpaceClientClass::Unknown_7436A0(KernelEventClass event)
@@ -1093,11 +1093,11 @@ bool SpaceClientClass::Unknown_7436A0(KernelEventClass event)
 			Unknown_Register_Key(module, "Toggle Auto Level", 1);
 			Unknown_Register_Key(module, "Restore Camera", 2);
 			Unknown_Register_Key(module, "First Person", 3);
-			ControlKeysManager::Register_Key(module, "Save Camera", 4);
-			ControlKeysManager::Register_Key(module, "Next Camera", 5);
-			ControlKeysManager::Register_Key(module, "Prev Camera", 6);
+			ControlKeysRegistry::Register_Key(module, "Save Camera", 4);
+			ControlKeysRegistry::Register_Key(module, "Next Camera", 5);
+			ControlKeysRegistry::Register_Key(module, "Prev Camera", 6);
 		}
-		int key = ControlKeysManager::Get_Key_Id(this, module, *(ControlKeyValueStruct *)&event);
+		int key = ControlKeysRegistry::Get_Key_Id(this, module, *(ControlKeyValueStruct *)&event);  // NAME 2 builder
 		switch (key) {
 			case -1:
 				break;
