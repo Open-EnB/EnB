@@ -1,0 +1,34 @@
+HYPOTHESIS = 'inherited deallocate with an allocate() a little smaller than _Allocate; what costs, the base or the upcast'
+FILE = 'app/client/buff_database.cpp'
+SYMBOL = 'BuffDatabaseClass::~BuffDatabaseClass'
+ADDRESS = 0x677410
+H = 'libs/sgistl/hash_map.h'
+src = open(H, encoding='utf8').read()
+i = src.index('template<class _Ty> class _Bucket_allocator {'); j = src.index('/* stl_function.h */')
+OLD = src[i:j]
+DEA = '	void deallocate(void *_P, size_type) { operator delete(_P); }\n'
+ALL = [l for l in OLD.split('\n') if 'pointer allocate(' in l][0] + '\n'
+IN = 'template<class _Ty> class _Bucket_allocator : public allocator<_Ty> {\npublic:\n%s};\n\n'
+D = '(_Ty *)_Allocate((ptrdiff_t)(_N * sizeof (_Ty)), (char *)0)'
+def inh(a): return [(H, OLD, IN % a)]
+
+HT = 'libs/sgistl/stl_hashtable.h'
+AL = '	_Ty *allocate(size_t _N, const void *) { return (%s); }\n'
+HB = '	static void *_Bytes(%s _N) { %s }\n'
+NT = 'struct _Bucket_base { void deallocate(void *_P, size_t) { operator delete(_P); } };\n'
+NTA = 'struct _Bucket_base { void *_Bytes(ptrdiff_t _N) { if (_N < 0) _N = 0; return operator new(_N); } void deallocate(void *_P, size_t) { operator delete(_P); } };\n'
+SOLO = OLD.replace('class _Bucket_allocator {', 'class _Bucket_allocator : public _Bucket_base {').replace(DEA, '')
+PUT = 'void _M_put_node(node* __p) { node_allocator::deallocate(__p, 1); }'
+FORMS = {
+ 'i_bytes': inh(HB % ('ptrdiff_t', 'if (_N < 0) _N = 0; return operator new(_N);') + AL % '(_Ty *)_Bytes(_N * sizeof (_Ty))'),
+ 'i_bytestern': inh(HB % ('ptrdiff_t', 'return operator new(_N < 0 ? 0 : _N);') + AL % '(_Ty *)_Bytes(_N * sizeof (_Ty))'),
+ 'i_shift': inh(AL % '(_Ty *)_Allocate((ptrdiff_t)(_N << 2), (char *)0)'),
+ 'i_nocast': inh(AL % '(_Ty *)_Allocate(_N * sizeof (_Ty), (char *)0)'),
+ 'i_using': inh('	using allocator<_Ty>::deallocate;\n' + AL % D),
+ 'i_own': inh(AL % D + '	void deallocate(void *_P, size_t) { operator delete(_P); }\n'),
+ 'i_fwd': inh(AL % D + '	void deallocate(void *_P, size_t _N) { allocator<_Ty>::deallocate(_P, _N); }\n'),
+ 'n_base': [(H, OLD, NT + SOLO)],
+ 'n_basebytes': [(H, OLD, NTA + SOLO.replace('((_Ty *)_Allocate((difference_type)(_N * sizeof (_Ty)), (char *)0))', '((_Ty *)_Bytes(_N * sizeof (_Ty)))'))],
+ 's_fwd': [(H, DEA, '	static void _Free(void *_P) { operator delete(_P); }\n	void deallocate(void *_P, size_type) { _Free(_P); }\n')],
+ 's_put2': [(H, '/* stl_function.h */', '/* stl_function.h: */'), (HT, PUT, 'void _M_free_node(node* __p) { node_allocator::deallocate(__p); }\n  void _M_put_node(node* __p) { _M_free_node(__p); }')],
+}
