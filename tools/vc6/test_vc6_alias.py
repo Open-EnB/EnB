@@ -65,6 +65,14 @@ class AliasSetup(unittest.TestCase):
         _, renamed = vc6._alias_setup(srcs(WORKTREE, 'app/client/co.cpp'), sub, ALIAS)
         self.assertEqual(renamed[0][0], ALIAS + r'\client\co.cpp')
 
+    def test_alias_includes(self):
+        # the tree: the relative folders alone; an overlay (trybatch): the tree's folders after them (D283)
+        vc6.REPO = WORKTREE
+        self.assertEqual(vc6.alias_includes(WORKTREE), ['.', '..'])
+        overlay = WORKTREE + r'\.work\trybatch\x'
+        self.assertEqual(vc6.alias_includes(overlay),
+                         ['.', '..', vc6.vm_path(WORKTREE + r'\app\client'), vc6.vm_path(WORKTREE + r'\app')])
+
 
 if __name__ == '__main__':
     unittest.main()

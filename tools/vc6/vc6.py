@@ -412,7 +412,7 @@ def _compile_sources(sources, includes, defines, flags, out, extra_sync, source_
     vm_incs = [(vm_path(rel), rel) for _, rel in incs]
     if source_alias:
         setup, vm_srcs = _alias_setup(vm_srcs, *source_alias)
-        vm_incs = vm_incs + [(f, f) for f in ALIAS_REL_INCLUDES]
+        vm_incs = vm_incs + [(f, f) for f in alias_includes(source_alias[0])]
     rc, text = _compile(vm_srcs, vm_incs, defines, flags, out, setup)
     if 'C1083' in text and _missing_local_file(text):
         # A file the VM should have is missing (the VM's copy and the sync cache disagree):
@@ -442,7 +442,8 @@ def _alias_setup(srcs, local_dir, alias):
              f'if exist "{link}" rmdir "{link}"',   # a worktree's run leaves the junction pointing at it
              f'mklink /J "{link}" "{vm_local_dir}" >nul',
              f'if not exist {drive}\\{rest}\\ subst {drive.upper()} "{base}"',
-             f'cd /d "{alias}\\{ALIAS_PROJECT}"']   # the relative /I folders (ALIAS_REL_INCLUDES) start here
+             f'if not exist "{alias}\\{ALIAS_PROJECT}\\" mkdir "{alias}\\{ALIAS_PROJECT}"',   # an overlay (trybatch)
+             f'cd /d "{alias}\\{ALIAS_PROJECT}"']   # the relative /I folders (alias_includes) start here
     renamed = []
     # local_dir's name relative to the VM's root, made the way the sources' names are (under_root): a git
     # worktree is ROOT\EnB\.work\wt\X, not ROOT\X (32945ab6e's basename(REPO) left every worktree compile
@@ -468,6 +469,24 @@ _SPELLINGS = None
 # (ui_avatar_cust's 0xB7AA54, "packets/pk.h"). Last on the list, they find nothing the earlier folders find.
 ALIAS_PROJECT = r'app\client'
 ALIAS_REL_INCLUDES = ('.', '..')
+
+
+def alias_include_dirs(root):
+    """The local folders ALIAS_REL_INCLUDES stand for in the tree ROOT (ROOT\\app\\client, ROOT\\app): dsp.py's
+    IDE projects name them absolute (the IDE runs cl in each .dsp's own folder; dsp.inc_path)."""
+    return [os.path.normpath(os.path.join(root, ALIAS_PROJECT, f)) for f in ALIAS_REL_INCLUDES]
+
+
+def alias_includes(local_dir):
+    """The /I entries that follow the tree's list in a compile under _alias_setup (source_alias=(LOCAL_DIR, ..)):
+    the relative folders, from the cd into LOCAL_DIR's project folder. LOCAL_DIR not the repository (trybatch's
+    overlay, which holds only the edited files) adds the tree's own folders after them, so a header the overlay
+    lacks (`shared/auxdata/auxdata.h`) is found in the tree; one it holds is found first. Every compile path
+    takes its list here: _compile_sources (verify, trybatch, lab, tryv2, flagsweep), build.py, keyshift.py."""
+    out = list(ALIAS_REL_INCLUDES)
+    if os.path.normcase(os.path.abspath(local_dir)) != os.path.normcase(os.path.abspath(REPO)):
+        out += [vm_path(d) for d in alias_include_dirs(REPO)]
+    return out
 
 
 def source_spellings():

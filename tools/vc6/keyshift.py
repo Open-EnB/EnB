@@ -298,7 +298,7 @@ def preprocess(rel, work):
         stamp = _stamp()
         objdir = f'{vc6.WORK}{BS}ks_{stamp}'
         cmd = [libdefs.flags_for([path]), '/P'] + [f'/I "{f}"' for f, _ in incs] \
-            + [f'/I "{f}"' for f in vc6.ALIAS_REL_INCLUDES] \
+            + [f'/I "{f}"' for f in vc6.alias_includes(REPO)] \
             + [f'/D "{d}"' for d in app['defines']] + [f'"{f}"' for f, _ in srcs]
         rsp = _rsp(cmd, stamp)
         out = os.path.join(work, 'pp')
