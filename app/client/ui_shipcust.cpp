@@ -173,7 +173,6 @@ void Unknown620D20Class::Unknown_6211D0(EnvironmentMapManagerClass *environmentm
 	std::vector<ColorizationRegionStruct> regions;
 	G_ASSERT(environmentmapmanager != NULL);/*@L174*/
 	for (int i = 0; i < 4; i++) {
-		ColorizationRegionStruct region;
 		ShipCustSettingsClass &first = Desc.Parts[i].Settings[0];
 		ColorizationHalfStruct half0;
 		if (first.Metal != METAL_NONE) {
@@ -188,9 +187,10 @@ void Unknown620D20Class::Unknown_6211D0(EnvironmentMapManagerClass *environmentm
 		} else {
 			half1.Unknown00 = second.Is_Matte ? -2 : -1; half1.Unknown04 = second.Color;
 		}
-		region.Primary = half0;
-		region.Secondary = half1;
+		ColorizationRegionStruct region(half0, half1);  // NAME 1: region entry
 		regions.push_back(region);
+
+
 	}
 	Unknown_80EFF0(HullModel.Peek(), regions, environmentmapmanager);
 }
