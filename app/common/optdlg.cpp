@@ -139,7 +139,7 @@ void Load_Page_Controls(OptionControlStruct *controls, HWND dialog)	// NAME 3 ag
 
 // 0x846D10 has external linkage: out of line in the page procedures (0x8476C0), as the client calls it
 // @0x846D10
-void Load_Control(OptionControlStruct *control, HWND dialog)
+void Load_Control(OptionControlStruct *control, HWND dialog)	// NAME 3 agree qwen+sonnet [control 1 neutral, dialog 1 neutral]: one control set from startup.arg's options
 {
 	ArgvClass argv(false, true);
 	if (control->Type == 3) {
