@@ -39,7 +39,7 @@
 //
 //
 
-typedef SignalBaseClass::MemberCallback<GadgetClass, ClassSelectInterface, void (ClassSelectInterface::*)(FlashingGadgetEvent *, GadgetClass *), FlashingGadgetEvent> UIClassCallbackClass;
+
 
 #include "..\shared\ro_funcs.h"	// 0x496AE0, 0x496DB0, 0x497300
 
@@ -262,10 +262,10 @@ ClassSelectInterface::~ClassSelectInterface()
 	Unknown_BE67BC->Unload("fa_fe_class00.ini");
 	CharacterView->Unknown_67A9B0(0);
 
-	void (ClassSelectInterface::*function)(FlashingGadgetEvent *, GadgetClass *) = &ClassSelectInterface::Unknown_577DA0;
-	SignalMap *notifier = &GadgetClass::Get_Signal_Map();
-	UIClassCallbackClass callback(this, function);
-	notifier->disconnect(0, callback);
+	GadgetClass::Get_Signal_Map().disconnect((GadgetClass *)NULL, this, &ClassSelectInterface::Unknown_577DA0, FlashingGadgetEvent(NULL));
+
+
+
 }
 
 // @0x5754E0

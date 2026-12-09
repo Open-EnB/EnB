@@ -439,7 +439,7 @@ static UIAvatrPartStruct UIAvatrParts[50] = {	// NAME 1: neutral (D10)
 // The window's FlashingGadgetEvent callback: SignalBaseClass::MemberCallback (vtable 0xAEF988 over 0xAEDB58; its
 // members out of line after the window's: the destructor 0x55C4C0, 0x55C4E0, 0x55C500, 0x55C520, 0x55C5A0 and the
 // deleting destructor 0x55C600)
-typedef SignalBaseClass::MemberCallback<GadgetClass, AvatarCreationInterface, void (AvatarCreationInterface::*)(FlashingGadgetEvent *, GadgetClass *), FlashingGadgetEvent> UIAvatrCallbackClass;	// NAME 1 [UIAvatrCallbackClass]: neutral (D10)
+
 
 
 
@@ -611,9 +611,9 @@ AvatarCreationInterface::AvatarCreationInterface(UIViewClass *view, LayerClass &
 		CharacterView->Queue_Speech("1492_00_347se.mp3");
 		TutorialManagerClass::Get_Instance()->Set_Completed("AvatarCreationIntro");
 	}
-	void (AvatarCreationInterface::*function)(FlashingGadgetEvent *, GadgetClass *) = &AvatarCreationInterface::On_Button_Flash;
-	SignalMap *notifier = &GadgetClass::Get_Signal_Map();
-	notifier->connect(NULL, new UIAvatrCallbackClass(this, function));
+	GadgetClass::Get_Signal_Map().connect((GadgetClass *)NULL, this, &AvatarCreationInterface::On_Button_Flash);
+
+
 }
 
 // 0x554B50
@@ -639,10 +639,10 @@ AvatarCreationInterface::~AvatarCreationInterface()
 	TheFontManager->Remove(CharacterView->Peek_Model());
 	Unknown_BE67BC->Unload("fa_fe_avatar00.ini");
 	CharacterView->Unknown_67A9B0(0);
-	void (AvatarCreationInterface::*function)(FlashingGadgetEvent *, GadgetClass *) = &AvatarCreationInterface::On_Button_Flash;
-	SignalMap *notifier = &GadgetClass::Get_Signal_Map();
-	UIAvatrCallbackClass callback(this, function);
-	notifier->disconnect(0, callback);
+	GadgetClass::Get_Signal_Map().disconnect((GadgetClass *)NULL, this, &AvatarCreationInterface::On_Button_Flash, FlashingGadgetEvent(NULL));
+
+
+
 }
 
 // 0x554D60

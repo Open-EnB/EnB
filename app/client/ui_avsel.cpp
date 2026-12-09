@@ -221,7 +221,7 @@
 // members out of line after the galaxy list's: the destructor 0x560250, 0x560270, 0x560290, 0x5602B0, 0x560330 and
 // the deleting destructor 0x560390)
 #include "unknown_signalbase.h"
-typedef SignalBaseClass::MemberCallback<GadgetClass, AvatarSelectionInterface, void (AvatarSelectionInterface::*)(FlashingGadgetEvent *, GadgetClass *), FlashingGadgetEvent> UIAvselCallbackClass;	// NAME 1 [UIAvselCallbackClass]: neutral (D10)
+
 typedef SignalBaseClass::CallbackClass UIAvselCallbackBaseClass;	// NAME 1 [UIAvselCallbackBaseClass]: neutral (D10)
 
 // (the signal map: unknown_signalbase.h's SignalMap, its Add / Remove)
@@ -387,10 +387,10 @@ AvatarSelectionInterface::~AvatarSelectionInterface()
 	TheFontManager->Remove(CharacterView->Peek_Model());
 	Unknown_BE67BC->Unload("FA_FE12A.ini");
 	CharacterView->Unknown_67A9B0(0);
-	void (AvatarSelectionInterface::*function)(FlashingGadgetEvent *, GadgetClass *) = &AvatarSelectionInterface::On_Button_Flash;
-	SignalMap *notifier = &GadgetClass::Get_Signal_Map();
-	UIAvselCallbackClass callback(this, function);
-	notifier->disconnect(0, callback);
+	GadgetClass::Get_Signal_Map().disconnect((GadgetClass *)NULL, this, &AvatarSelectionInterface::On_Button_Flash, FlashingGadgetEvent(NULL));
+
+
+
 }
 
 // 0x55CEA0

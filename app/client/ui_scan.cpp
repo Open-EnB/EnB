@@ -627,17 +627,17 @@ void ScannerInterface::Unknown_60E6A0(ClientObjectClass *object)
 	Unknown_84();
 }
 
-// @0x60EC70
-void InterruptDisplayClass::Set_Start_Time(DurationClass time)
-{
-	StartTime = time;
-}
 
-// @0x60ECA0
-void InterruptDisplayClass::Set_Activation_Time(DurationClass time)
-{
-	ActivationTime = time;
-}
+
+
+
+
+
+
+
+
+
+
 
 
 // @0x60ECF0

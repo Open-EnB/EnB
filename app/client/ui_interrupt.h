@@ -37,8 +37,8 @@ public:
 	virtual void Unknown_10();							// +0x10 0x59E790 (every frame: the bars from +0x40 and the times; G_ASSERT l.125)
 	void Unknown_59E600();								// 0x59E600 (the bars emptied; 0x60E6A0's before the times)
 	void Unknown_59E970();								// 0x59E970 (the bars out of the scanner's +0x64; 0x60E6A0 / 0x60FEE0 before deleting it)
-	void Set_Start_Time(DurationClass time);			// 0x60EC70 (ui_scan.cpp's, after 0x60E6A0: the client clock)  // NAME 3 agree qwen+sonnet [time 3 agree]; was Unknown_60EC70: neutral
-	void Set_Activation_Time(DurationClass time);			// 0x60ECA0 (ui_scan.cpp's, after 0x60E6A0: the target's InterruptibleActivationTime)  // NAME 3 agree qwen+sonnet [time 3 agree]; was Unknown_60ECA0: neutral
+	void Set_Start_Time(DurationClass time) { StartTime = time; }			// 0x60EC70 (ui_scan.cpp's, after 0x60E6A0: the client clock)  // NAME 3 agree qwen+sonnet [time 3 agree]; was Unknown_60EC70: neutral
+	void Set_Activation_Time(DurationClass time) { ActivationTime = time; }			// 0x60ECA0 (ui_scan.cpp's, after 0x60E6A0: the target's InterruptibleActivationTime)  // NAME 3 agree qwen+sonnet [time 3 agree]; was Unknown_60ECA0: neutral
 
 	DelayGaugeGadget *InterruptBar;					// +0x1C ('inter_bar%d': the interrupt's progress)	// NAME 3 agree qwen+sonnet; was Unknown1C
 	DelayGaugeGadget *SkillBar;					// +0x20 ('inter2_bar%d': the skill's progress)	// NAME 3 agree qwen+sonnet; was Unknown20
