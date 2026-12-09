@@ -49,7 +49,7 @@ public:
 	void Close_Connection();										// 0x829A10: Close through the vtable (uncalled)  // NAME 2 builder; was Close: the virtual +0x1C is Close on the thunk order; 210 candidate names for this slot missed
 	void Set_Name_Unknown();										// 0x829E00 (no caller): Name = "unknown"  // NAME 1: what it does
 	static TCPMgr TCPManager;										// 0xBE9180 (initialiser 0x828A40; its atexit 0x828A70 is guarded: a static member)  // NAME 2: what it is
-	static std::set<class TCPListenerClass *> Listeners;			// 0xBE91A8 (initialiser 0x828AA0; atexit 0x828AE0 shares TCPManager's guard 0xBE95B8: the same class)  // NAME 2: what it holds
+
 	static TCPMgr *Get_Manager();									// 0x829E30 (no caller): the TCP manager 0xBE9180  // NAME 3 agree qwen+sonnet: what it returns
 
 	TCPCon *Con;					// +0x24 NAME 4: as Renegade's TCPMgr calls a TCPCon (getOutgoingConnection's conn)
@@ -84,6 +84,7 @@ public:
 	unsigned short PortNumber;				// +0x08 (S: the asserts)
 	std::list<TCPConnectionClass *> PendingConnections;		// +0x0C  // NAME 3 agree qwen+sonnet; was Pending: what it holds
 	RSAKeyClass<MAX_UNIT_PRECISION> KeyPair;					// +0x18 the server's key pair (constructor 0x829E50)  // NAME 2: what it holds
+	static std::set<TCPListenerClass *> Listeners;					// 0xBE91A8 (initialiser 0x828AA0; atexit 0x828AE0 shares TCPManager's guard 0xBE95B8, the unit's one guard): declared after KeyPair, as the client emits set's instances after list's and RSAKeyClass's (0x82B0E0)  // NAME 2: what it holds
 };
 
 #endif
