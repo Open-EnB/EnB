@@ -56,35 +56,41 @@ public:
 	// Get_Game_ID read is not the client's: with the one in the binder's Bind it gives the client's inlining (the type map's
 	// (n, hash, equal) constructor 0x79E6E0, the const_iterator conversions 0x7A0920 and the value map's constructor 0x7A2140
 	// called); no form tried without them does (docs/attempts/0x79E300)
-	static T *Get(ClientObjectClass *co, bool create)  // 0x79E300 (radar), 0x79E8B0 (gutter), 0x79EC90 (starmap), 0x79F070 (navigation), 0x79F450 (emote)  // NAME 2 builder [co 2 builder, create 2 builder]: what it does
-	{
-		DataBinderClass<const ClientObjectClass *> &binder = DataBinderClass<const ClientObjectClass *>::Instance();  // NAME 2 builder
-		if (binder.Has(co, DataBinderType<T>())) {
-			return(binder.Get(co, DataBinderType<T>()));
-		}
-		co->Get_Game_ID();	// device (D302): dead-read x1, holds 0x79E300 0x79E8B0 0x79EC90 0x79F070 0x79F450 (without it: 194 rows of 233, four EH states of six)
-		if (!create) {
-			return(0);
-		}
-		T *data = new T(co);
-		binder.Bind(co, data);
-		return(data);
-	}
+	static T *Get(ClientObjectClass *co, bool create);  // 0x79E300 (radar), 0x79E8B0 (gutter), 0x79EC90 (starmap), 0x79F070 (navigation), 0x79F450 (emote)  // NAME 2 builder [co 2 builder, create 2 builder]: what it does
 
 	// Unbinds and deletes co's data; false when there's none. Inline in 0x79D700 (radar) ...; the binder's Has, Get
 	// and Remove get fresh type objects (the client's one-byte temporaries, Has's in the dead argument's slot)
-	static bool Remove(ClientObjectClass *co)  // NAME 3 agree qwen+sonnet: what it does
-	{
-		DataBinderClass<const ClientObjectClass *> &binder = DataBinderClass<const ClientObjectClass *>::Instance();  // NAME 2 builder
-		if (binder.Has(co, DataBinderType<T>())) {
-			T *data = binder.Get(co, DataBinderType<T>());
-			binder.Remove(co, DataBinderType<T>());
-			delete data;
-			return(true);
-		}
-		return(false);
-	}
+	static bool Remove(ClientObjectClass *co);  // NAME 3 agree qwen+sonnet: what it does
 };
+
+template<class T>
+T *ClientObjectDataAccessClass<T>::Get(ClientObjectClass *co, bool create)
+{
+	DataBinderClass<const ClientObjectClass *> &binder = DataBinderClass<const ClientObjectClass *>::Instance();  // NAME 2 builder
+	if (binder.Has(co, DataBinderType<T>())) {
+		return(binder.Get(co, DataBinderType<T>()));
+	}
+	co->Get_Game_ID();	// device (D302): dead-read x1, holds 0x79E300 0x79E8B0 0x79EC90 0x79F070 0x79F450 (without it: 194 rows of 233, four EH states of six)
+	if (!create) {
+		return(0);
+	}
+	T *data = new T(co);
+	binder.Bind(co, data);
+	return(data);
+}
+
+template<class T>
+bool ClientObjectDataAccessClass<T>::Remove(ClientObjectClass *co)
+{
+	DataBinderClass<const ClientObjectClass *> &binder = DataBinderClass<const ClientObjectClass *>::Instance();  // NAME 2 builder
+	if (binder.Has(co, DataBinderType<T>())) {
+		T *data = binder.Get(co, DataBinderType<T>());
+		binder.Remove(co, DataBinderType<T>());
+		delete data;
+		return(true);
+	}
+	return(false);
+}
 
 class RadarDataClass;
 class GutterDataClass;

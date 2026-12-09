@@ -4024,17 +4024,11 @@ void AvatarClass::Unknown_78A200()
 		for (std::list<Matrix3D *>::iterator it = Unknown324.begin(); it != Unknown324.end(); ++it) {
 			Matrix3D *old_m = *it;
 			Matrix3D *m = new Matrix3D(*old_m);
-			Unknown318.insert(Unknown318.end(), m);
+			Unknown318.push_back(m);
 		}
 		Clear_Walk_Paths(true);
 	}
-	for (unsigned int i = 0; i < Unknown2A0.size(); i++) {
-		Unknown_AvatarQueueStruct *entry = Unknown2A0[i];
-		if (entry != NULL) {
-			delete entry;
-		}
-	}
-	Unknown2A0.clear();
+	Clear_Animation_Queue();
 }
 
 // Layout (CS12, 2026-11-05): the functions stand in the client's address order, and blank lines put each assert and
