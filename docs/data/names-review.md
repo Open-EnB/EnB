@@ -10,7 +10,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 5 | the client names it (a string, RTTI, an assert, `__FILE__`, the thunk order) | 4894 | 205 |
 | 4 | unused | 0 | 0 |
 | 3 | two models agree, and the name follows the conventions | 6015 | 25 |
-| 2 | one namer's description of what it is or does | 13346 | 2926 |
+| 2 | one namer's description of what it is or does | 13356 | 2926 |
 | 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 16264 | 4254 |
 
 ## For review (score 3 and below)
@@ -874,9 +874,9 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown24` | `app/client/chatgadg.cpp:390` | untagged neutral name |
 | 1 | `Unknown_568440` | `app/client/chatgadg.cpp:396` | untagged neutral name |
 | 1 | `Unknown_564F50` | `app/client/chatgadg.cpp:485` | untagged neutral name |
-| 1 | `Unknown_567540` | `app/client/chatgadg.cpp:526` | untagged neutral name |
-| 1 | `Unknown_65E3E0` | `app/client/chatgadg.cpp:538` | untagged neutral name |
-| 1 | `Unknown_65E250` | `app/client/chatgadg.cpp:551` | untagged neutral name |
+| 1 | `Unknown_567540` | `app/client/chatgadg.cpp:520` | untagged neutral name |
+| 1 | `Unknown_65E3E0` | `app/client/chatgadg.cpp:533` | untagged neutral name |
+| 1 | `Unknown_65E250` | `app/client/chatgadg.cpp:546` | untagged neutral name |
 | 1 | `first` | `app/client/chatgadg.cpp:620` | neutral (D10) |
 | 1 | `Unknown_8B44E0` | `app/client/chatgadg.cpp:626` | untagged neutral name |
 | 1 | `Unknown_28` | `app/client/chatgadg.cpp:661` | untagged neutral name |
@@ -5996,8 +5996,8 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_6D2700` | `app/client/ship_stats_display.cpp:118` | untagged neutral name |
 | 1 | `Unknown_4960C0` | `app/client/ship_stats_display.cpp:130` | untagged neutral name |
 | 1 | `Unknown_6A34E0` | `app/client/ship_stats_display.cpp:151` | untagged neutral name |
-| 1 | `Unknown_495FD0` | `app/client/ship_stats_display.cpp:176` | untagged neutral name |
-| 1 | `Unknown_6A3C10` | `app/client/ship_stats_display.cpp:246` | untagged neutral name |
+| 1 | `Unknown_495FD0` | `app/client/ship_stats_display.cpp:173` | untagged neutral name |
+| 1 | `Unknown_6A3C10` | `app/client/ship_stats_display.cpp:245` | untagged neutral name |
 | 1 | `ship_stats_display.h` | `app/client/ship_stats_display.h:5` | provisional header name for ship_stats_display.cpp |
 | 1 | `Unknown_6A34E0` | `app/client/ship_stats_display.h:24` | neutral (D10) |
 | 1 | `on` | `app/client/ship_stats_display.h:24` | neutral (D10) |
@@ -16789,6 +16789,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `AnimName` | `app/client/bridge_int.cpp:37` | builder: the FAIL_IF's '!anim.AnimName' |
 | 2 | `env_maps` | `app/client/bridge_int.cpp:232` | builder: holds Peek_Client()->As_Space_Client()->EnvironmentMapManager |
 | 2 | `turn` | `app/client/bridge_int.cpp:353` | builder: the rotation rate now |
+| 2 | `numbered` | `app/client/bridge_int.cpp:541` | builder: true for the 1..4 numbered animation variants |
 | 2 | `client` | `app/client/bridge_int.h:34` | builder: parameter of BridgeInterface |
 | 2 | `camera` | `app/client/bridge_int.h:39` | builder: the FAIL_IF's |
 | 2 | `Lose_Control` | `app/client/bridge_int.h:67` | the tag's |
@@ -16986,6 +16987,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `packet` | `app/client/chatgadg.cpp:399` | builder |
 | 2 | `sclient` | `app/client/chatgadg.cpp:473` | builder: the space client (As_Space_Client) |
 | 2 | `key` | `app/client/chatgadg.cpp:475` | builder |
+| 2 | `activate` | `app/client/chatgadg.cpp:480` | builder: whether the key opens/activates the chat entry |
 | 2 | `sclient` | `app/client/chatgadg.cpp:616` | builder: the space client (As_Space_Client) |
 | 2 | `sclient` | `app/client/chatgadg.cpp:644` | builder: the space client (As_Space_Client) |
 | 2 | `sclient` | `app/client/chatgadg.cpp:674` | builder: the space client (As_Space_Client) |
@@ -20508,8 +20510,10 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `aux` | `app/client/ship_stats_display.cpp:157` | builder |
 | 2 | `hull` | `app/client/ship_stats_display.cpp:159` | builder |
 | 2 | `max_hull` | `app/client/ship_stats_display.cpp:160` | builder |
+| 2 | `arrow` | `app/client/ship_stats_display.cpp:172` | builder |
 | 2 | `base` | `app/client/ship_stats_display.cpp:186` | builder |
 | 2 | `current` | `app/client/ship_stats_display.cpp:189` | builder |
+| 2 | `arrow` | `app/client/ship_stats_display.cpp:235` | builder |
 | 2 | `Up` | `app/client/ship_stats_display.h:32` | its texture |
 | 2 | `Down` | `app/client/ship_stats_display.h:33` | its texture |
 | 2 | `Values` | `app/client/ship_stats_display.h:34` | what it holds |
@@ -21914,6 +21918,8 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `item` | `app/client/ui_inv.cpp:795` | builder: the slot's item template |
 | 2 | `target` | `app/client/ui_inv.cpp:832` | builder |
 | 2 | `inv_gadget` | `app/client/ui_inv.cpp:840` | builder |
+| 2 | `invalid` | `app/client/ui_inv.cpp:946` | builder |
+| 2 | `pending` | `app/client/ui_inv.cpp:949` | builder |
 | 2 | `to` | `app/client/ui_inv.cpp:952` | builder: the inventory the item goes to |
 | 2 | `to_inventory` | `app/client/ui_inv.cpp:974` | builder: the inventory type of the inventory the item goes to |
 | 2 | `KIND_SHIP_CARGO` | `app/client/ui_inv.h:28` | builder: the kind's Name 'SHIP_CARGO' |
@@ -28711,9 +28717,12 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `LerpClass::Find_Index` | `app/shared/spline.inl:24` | builder |
 | 2 | `LerpClass::Get_Value` | `app/shared/spline.inl:37` | builder |
 | 2 | `size` | `app/shared/split_string.cpp:42` | builder: the buffer's size, the text and its terminator |
-| 2 | `skip` | `app/shared/split_string.cpp:54` | builder: the characters of the line break to skip |
-| 2 | `char_width` | `app/shared/split_string.cpp:56` | builder |
-| 2 | `line` | `app/shared/split_string.cpp:99` | builder: the line it adds |
+| 2 | `skip` | `app/shared/split_string.cpp:50` | builder: the characters of the line break to skip |
+| 2 | `add_line` | `app/shared/split_string.cpp:51` | builder: whether this iteration finishes a line |
+| 2 | `char_width` | `app/shared/split_string.cpp:57` | builder |
+| 2 | `found` | `app/shared/split_string.cpp:59` | builder: whether a space was found to break at |
+| 2 | `len` | `app/shared/split_string.cpp:71` | builder: length of the current line buffer |
+| 2 | `line` | `app/shared/split_string.cpp:103` | builder: the line it adds |
 | 2 | `split_string.h` | `app/shared/split_string.h:18` | d24: header name assumed from the client's split_string.cpp |
 | 2 | `text` | `app/shared/split_string.h:27` | builder: parameter of SplitStringClass |
 | 2 | `width` | `app/shared/split_string.h:27` | builder: parameter of SplitStringClass |
@@ -29035,8 +29044,9 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `Add_Identifier` | `app/shared/unique_design_id_lookup.h:31` | describes what it does |
 | 2 | `Get_Identifier` | `app/shared/unique_design_id_lookup.h:34` | describes what it does |
 | 2 | `dist` | `app/shared/unknown_445740.cpp:253` | builder: what it holds |
-| 2 | `result` | `app/shared/unknown_445740.cpp:351` | builder: what it holds |
-| 2 | `result` | `app/shared/unknown_445740.cpp:360` | builder: what it holds |
+| 2 | `result` | `app/shared/unknown_445740.cpp:350` | builder: steering accumulator |
+| 2 | `result` | `app/shared/unknown_445740.cpp:358` | builder: steering accumulator |
+| 2 | `arrive` | `app/shared/unknown_445740.cpp:359` | builder: arrive steering force |
 | 2 | `list` | `app/shared/unknown_45a090.h:16` | builder: parameter of RenderStateLinkClass |
 | 2 | `list` | `app/shared/unknown_45a090.h:17` | builder: parameter of RenderStateLinkClass |
 | 2 | `list` | `app/shared/unknown_45a090.h:19` | builder: parameter of Clone |
