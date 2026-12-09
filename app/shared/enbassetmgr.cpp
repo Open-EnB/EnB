@@ -545,7 +545,7 @@ void ENBAssetManager::Recolor_Asset(RenderObjClass *robj, const Vector3 &hsv_shi
 }
 
 // @0x48E620
-static bool Remove_Plt_Meshes(RenderObjClass *robj)
+static bool Remove_Plt_Meshes(RenderObjClass *robj)	// NAME 2 builder [robj 1 neutral]: removes the plt meshes
 {
 	bool found = false;
 	if (robj->Class_ID() == RenderObjClass::CLASSID_MESH) {
@@ -601,7 +601,7 @@ static bool Remove_Plt_Meshes(RenderObjClass *robj)
 
 
 // @0x48E9D0
-static void Unknown_48E9D0(RenderObjClass *robj)
+static void Unknown_48E9D0(RenderObjClass *robj)	// NAME 1 neutral [robj 1 neutral]: Post_Process' recursive walk (D10)
 {
 	if (robj->Class_ID() == RenderObjClass::CLASSID_MESH) {
 		MeshClass *mesh = (MeshClass *)robj;

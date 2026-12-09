@@ -17,7 +17,7 @@ class SClientUnknown12BCClass  // NAME 1: neutral (D10), sclient.cpp's
 {
 public:
 	virtual ~SClientUnknown12BCClass() {}				// 0x723A90 (out of line for the constructor's unwind)
-	virtual bool Unknown_04() = 0;					// +0x04 (Do_Frame deletes the object when it is true)
+	virtual bool Unknown_04() = 0;					// +0x04 (Do_Frame deletes the object when it is true)  // NAME 1 neutral: no override seen
 };
 
 // One timed action of the robot: slot +0x00 runs it and says whether it stays queued (no virtual destructor:

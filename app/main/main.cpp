@@ -30,7 +30,7 @@ void Application_Exception_Callback()	// NAME 3 agree qwen+sonnet; was Unknown_4
 }
 
 // 0x445420
-static int Unknown_445420(int unknown, int active)
+static int Unknown_445420(int unknown, int active)	// NAME 1 neutral [unknown 1 neutral, active 2 builder]: the WM_ACTIVATEAPP handler (main.h)
 {
 	if (WW3D::Is_Windowed()) {
 		return -1;
@@ -58,7 +58,7 @@ static int Unknown_445420(int unknown, int active)
 }
 
 // 0x4454A0
-static int Unknown_4454A0(int unknown, int unknown2)
+static int Unknown_4454A0(int unknown, int unknown2)	// NAME 1 neutral [unknown 1 neutral, unknown2 1 neutral]: the WM_DESTROY handler (main.h)
 {
 	KernelClass *kernel = KernelClass::Get_Instance();
 	if (kernel != NULL) {

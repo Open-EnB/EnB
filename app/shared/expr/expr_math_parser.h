@@ -22,7 +22,7 @@ class ExprMathParser  // NAME 5 thunk confirmed: base of ExprMathParserImplClass
 {
 public:
 	virtual ~ExprMathParser() {}											// 0x4D0A20, deleting 0x4D0A40
-	virtual ExprMathTreeNode *Parse(ExprLexer *lex) = 0;	// +0x04 (_purecall 0x9CCD10 in the client's table)  // NAME 3 agree qwen+sonnet: lex from the assert '!lex'
+	virtual ExprMathTreeNode *Parse(ExprLexer *lex) = 0;	// +0x04 (_purecall 0x9CCD10 in the client's table)  // NAME 5 thunk confirmed [lex 5 assert]: the assert '!lex'
 };
 
 #endif

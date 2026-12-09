@@ -22,7 +22,7 @@ class CameraEffectClass	// NAME 3 agree qwen+sonnet; was UnknownAFFE6CClass: neu
 public:
 	CameraEffectClass(CameraEffectsClass *owner);	// 0x6E3530 (SList's slot +0x10, 0x6E4250)  // NAME 1 [owner]: neutral
 	~CameraEffectClass();							// 0x6E3560 (inline in 0x6E2CC0: SList's slot +0x1C, 0x6E4440; not virtual)  // NAME 2 builder: the class's name
-	virtual bool Unknown_00() = 0;					// +0x00 (true while the effect still moves the camera)
+	virtual bool Unknown_00() = 0;					// +0x00 (true while the effect still moves the camera)  // NAME 1 neutral: the effects' per-frame step, its meaning only from the overrides
 	CameraEffectsClass *Owner;						// +0x04
 };
 

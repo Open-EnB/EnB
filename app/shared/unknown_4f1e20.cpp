@@ -3,7 +3,7 @@
 #include <string.h>
 #include <ctype.h>
 
-static std::string Unknown_4F2440(const char *text);
+static std::string Unknown_4F2440(const char *text);	// NAME 1 neutral [text 2 builder]: the text without its leading and trailing white space
 
 // 0xB756BC: the numbers below twenty
 static const char *Ones[20] = {	// NAME 2: what it holds
@@ -72,7 +72,7 @@ std::string Number_To_Words(int number)	// NAME 3 agree qwen+sonnet: what it doe
 }
 
 // @0x4F2440
-static std::string Unknown_4F2440(const char *text)	// NAME 1: neutral (D10): the text without its leading and trailing white space
+static std::string Unknown_4F2440(const char *text)	// NAME 1 neutral [text 2 builder]: the text without its leading and trailing white space (D10)
 {
 	const char *end = text + strlen(text) - 1;
 	while (isspace(*text)) {
