@@ -10,7 +10,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 5 | the client names it (a string, RTTI, an assert, `__FILE__`, the thunk order) | 4853 | 206 |
 | 4 | unused | 0 | 0 |
 | 3 | two models agree, and the name follows the conventions | 6034 | 25 |
-| 2 | one namer's description of what it is or does | 13234 | 2936 |
+| 2 | one namer's description of what it is or does | 13235 | 2936 |
 | 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 16274 | 4298 |
 
 ## For review (score 3 and below)
@@ -24308,6 +24308,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `Flag` | `app/common/target_generator_summary.cpp:70` | what it holds |
 | 2 | `Name` | `app/common/target_generator_summary.cpp:71` | what it holds |
 | 2 | `s` | `app/common/target_generator_summary.cpp:90` | builder: parameter of Unknown_Pass |
+| 2 | `word` | `app/common/target_generator_summary.cpp:100` | builder: the current split token |
 | 2 | `TARGET_SUMMARY_NONE` | `app/common/target_generator_summary.h:10` | builder: 'none' of 0xBF3F90 |
 | 2 | `TARGET_SUMMARY_SELF` | `app/common/target_generator_summary.h:11` | builder: 'self' of 0xBF3F90 |
 | 2 | `TARGET_SUMMARY_GROUP` | `app/common/target_generator_summary.h:12` | builder: 'group' of 0xBF3F90 |
