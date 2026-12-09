@@ -41,10 +41,23 @@
    "inline-helper app/shared/px.cpp:597 Overlap"
   ],
   "0x44C900": [
+   "dead-read app/shared/px.cpp:649 PxList::Set_Corners",
    "inline-helper app/shared/px.cpp:267 Overlap",
    "inline-helper app/shared/px.cpp:597 Overlap",
    "inline-helper app/shared/px.cpp:607 Move",
    "inline-helper app/shared/px.cpp:631 Notify_Once"
+  ],
+  "0x44D580": [
+   "dead-read app/shared/px.cpp:649 PxList::Set_Corners"
+  ],
+  "0x44D5F0": [
+   "dead-read app/shared/px.cpp:649 PxList::Set_Corners"
+  ],
+  "0x44D620": [
+   "dead-read app/shared/px.cpp:649 PxList::Set_Corners"
+  ],
+  "0x44D660": [
+   "dead-read app/shared/px.cpp:649 PxList::Set_Corners"
   ],
   "0x456900": [
    "inline-helper app/shared/px_wrapper.cpp:208 Is_Close",
@@ -1067,7 +1080,7 @@
  },
  "summary": {
   "freesets": {},
-  "functions_held": 326,
+  "functions_held": 330,
   "held_pairs": 128,
   "kinds": {
    "auto-inline": {
@@ -1132,7 +1145,7 @@
     "free": 0,
     "gains": 0,
     "holds": 62,
-    "marked": 54,
+    "marked": 55,
     "measured": 62,
     "rows": 119
    },
@@ -1229,7 +1242,7 @@
   {"address": "0x741180", "exact": true, "file": "app/client/sclient.cpp", "found": "code: accessor Peek x4", "function": "SpaceClientClass::Init", "kind": "dead-read", "lines": [449], "marked": {"holds": ["0x741180"], "kind": "dead-read x4", "lines": [449]}, "measure": {"base_exact": 616, "form": "r1_deadread_741180", "gained": [], "lost": ["0x741180"], "lost_ledger": ["0x741180"], "mixed": false, "verdict": "holds"}, "size": 2024, "source": "Unknown129C.Peek();; Unknown129C.Peek();; Unknown129C.Peek();; Unknown129C.Peek();", "status": "budget-held, source unproven"},
   {"address": "0x5443F0", "exact": true, "file": "app/client/ui_analyze.cpp", "found": "comment", "function": "AnalyzeDismantleInterface::Update_Render", "kind": "dead-read", "lines": [400], "size": 1952, "source": "(the two dead Peek_Mesh_Object() reads that stood here went when the four ChangeState tests became Is_Valid / Is_Changed: the member calls spend that budget; 1-3 here lose 0x5443F0, KD)", "status": "unmeasured"},
   {"address": "0x741BB0", "exact": true, "file": "app/client/sclient.cpp", "found": "code: void cast x12", "function": "SpaceClientClass::Shutdown", "kind": "dead-read", "lines": [624], "marked": {"holds": ["0x741BB0"], "kind": "dead-read x12", "lines": [624]}, "measure": {"base_exact": 616, "form": "r2_deadread_741BB0", "gained": [], "lost": ["0x741BB0"], "lost_ledger": ["0x741BB0"], "mixed": false, "verdict": "holds"}, "size": 1934, "source": "(void)(Unknown1374 + 100);; (void)(Unknown1374 + 101);; (void)(Unknown1374 + 102);; (void)(Unknown1374 + 103);; (void)(Unknown1374 + 104);; (void)(Unknown1374 + 105);; (void)(Unknown1374 + 106);; (void)(Unknown1374 + 107); (+4)", "status": "budget-held, source unproven"},
-  {"address": "0x44C900", "comment": "The client's inline state and register order: 98 dead Notified.size() reads (spend) and 25 dead sums (grow the budget) on one line (D272; the fewest along reads - sums = 72..73; W6d, attempts.py show 0x44C900)", "exact": true, "file": "app/shared/px.cpp", "found": "code: accessor size, void cast x123 + comment", "function": "PxList::Set_Corners", "kind": "dead-read", "lines": [649], "measure": {"base_exact": 39, "form": "r0_deadread_44C900", "gained": [], "lost": ["0x44C900", "0x44D580", "0x44D5F0", "0x44D620", "0x44D660"], "lost_ledger": ["0x44C900", "0x44D580", "0x44D5F0", "0x44D620", "0x44D660"], "mixed": false, "verdict": "holds"}, "size": 1842, "source": "Notified.size();; Notified.size();; Notified.size();; Notified.size();; Notified.size();; Notified.size();; Notified.size();; Notified.size(); (+115)", "status": "budget-held, source unproven"},
+  {"address": "0x44C900", "comment": "The client's inline state and register order: 98 dead Notified.size() reads (spend) and 25 dead sums (grow the budget) on one line (D272; the fewest along reads - sums = 72..73; W6d, attempts.py show 0x44C900)", "exact": true, "file": "app/shared/px.cpp", "found": "code: accessor size, void cast x123 + comment", "function": "PxList::Set_Corners", "kind": "dead-read", "lines": [649], "marked": {"holds": ["0x44C900", "0x44D580", "0x44D5F0", "0x44D620", "0x44D660"], "kind": "dead-read x123", "lines": [649]}, "measure": {"base_exact": 39, "form": "r0_deadread_44C900", "gained": [], "lost": ["0x44C900", "0x44D580", "0x44D5F0", "0x44D620", "0x44D660"], "lost_ledger": ["0x44C900", "0x44D580", "0x44D5F0", "0x44D620", "0x44D660"], "mixed": false, "verdict": "holds"}, "size": 1842, "source": "Notified.size();; Notified.size();; Notified.size();; Notified.size();; Notified.size();; Notified.size();; Notified.size();; Notified.size(); (+115)", "status": "budget-held, source unproven"},
   {"address": "0x622180", "exact": true, "file": "app/client/ui_shipcust.cpp", "found": "code: accessor max_size, accessor size x10", "function": "ShipCustomizeInterface::ShipCustomizeInterface", "kind": "dead-read", "lines": [574, 588], "marked": {"holds": ["0x619320", "0x61FB60", "0x622180"], "kind": "dead-read", "lines": [574, 588]}, "size": 1774, "source": "Gadgets.max_size();; Gadgets.max_size();; Gadgets.max_size();; Gadgets.max_size();; Gadgets.size();; Gadgets.size();; Gadgets.size();; Gadgets.size(); (+2)", "status": "unmeasured"},
   {"address": "0x5646A0", "exact": true, "file": "app/client/ui_chat_panel.cpp", "found": "code: accessor size x3", "function": "ChatPanelInterface::Set_Channel", "kind": "dead-read", "lines": [837], "marked": {"holds": ["0x5646A0"], "kind": "dead-read", "lines": [837]}, "measure": {"base_exact": 145, "form": "r1_deadread_5646A0", "gained": [], "lost": ["0x5646A0"], "lost_ledger": ["0x5646A0"], "mixed": false, "verdict": "holds"}, "size": 1764, "source": "CurrentChannelName.size();; CurrentChannelName.size();; CurrentChannelName.size();", "status": "budget-held, source unproven"},
   {"address": "0x72B7F0", "comment": "dead comparisons (D130; not the client's): they raise VC6's inline budget for Add (each needed: one leaves data's destructors called, three inline Orphans[])  // NAME 2 builder: the orphans' map entry", "exact": true, "file": "app/client/client_lego_impl.cpp", "found": "code: void cast x2 + comment", "function": "ClientLegoImplClass::Add", "hint": "30 blank lines kept for __LINE__ inside the function", "kind": "dead-read", "lines": [444], "measure": {"base_exact": 162, "form": "r1_deadread_72B7F0", "gained": [], "lost": ["0x72B7F0", "0x72E160", "0x72E460"], "lost_ledger": ["0x72B7F0", "0x72E160", "0x72E460"], "mixed": false, "verdict": "holds"}, "size": 1693, "source": "(void)(Orphans.end() == Orphans.end());; (void)(Orphans.end() == Orphans.end());", "status": "budget-held, source unproven"},

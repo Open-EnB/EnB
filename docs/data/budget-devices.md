@@ -6,7 +6,7 @@ Rows: 452. Ledger pairs a measured device holds: 128.
 
 | Kind | Rows | In exact functions | Measured | Holds pairs | Not needed | Costs pairs | Failed | Client-evidenced | Marked (D302) |
 |---|---|---|---|---|---|---|---|---|---|
-| dead-read | 119 | 110 | 62 | 62 | 0 | 0 | 0 | 4 | 54 |
+| dead-read | 119 | 110 | 62 | 62 | 0 | 0 | 0 | 4 | 55 |
 | dead-call | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | dead-store | 20 | 17 | 0 | 0 | 0 | 0 | 0 | 0 | 3 |
 | auto-inline | 15 | 14 | 9 | 9 | 0 | 0 | 0 | 0 | 10 |
@@ -33,7 +33,7 @@ Rows: 452. Ledger pairs a measured device holds: 128.
 | dead-read | app/audio/musicmanager.cpp | MusicManagerClass::Load_Themes | 0x43A1F0 | 2227 | 211 | budget-held, source unproven | 0x43A1F0 0x43BC30 | - |
 | dead-read | app/client/sclient.cpp | SpaceClientClass::Init | 0x741180 | 2024 | 449 | budget-held, source unproven | 0x741180 | dead-read x4 holds 0x741180 |
 | dead-read | app/client/sclient.cpp | SpaceClientClass::Shutdown | 0x741BB0 | 1934 | 624 | budget-held, source unproven | 0x741BB0 | dead-read x12 holds 0x741BB0 |
-| dead-read | app/shared/px.cpp | PxList::Set_Corners | 0x44C900 | 1842 | 649 | budget-held, source unproven | 0x44C900 0x44D580 0x44D5F0 0x44D620 0x44D660 | - |
+| dead-read | app/shared/px.cpp | PxList::Set_Corners | 0x44C900 | 1842 | 649 | budget-held, source unproven | 0x44C900 0x44D580 0x44D5F0 0x44D620 0x44D660 | dead-read x123 holds 0x44C900 0x44D580 0x44D5F0 0x44D620 |
 | dead-read | app/client/ui_chat_panel.cpp | ChatPanelInterface::Set_Channel | 0x5646A0 | 1764 | 837 | budget-held, source unproven | 0x5646A0 | dead-read holds 0x5646A0 |
 | dead-read | app/client/client_lego_impl.cpp | ClientLegoImplClass::Add | 0x72B7F0 | 1693 | 444 | budget-held, source unproven | 0x72B7F0 0x72E160 0x72E460 | - |
 | dead-read | app/client/scriptedmovie.cpp | ScriptedMovieViewClass::~ScriptedMovieVi | 0x8008B0 | 1602 | 352 | budget-held, source unproven | 0x8008B0 0x80AE80 0x80AF50 | dead-read holds 0x8008B0 0x80AE80 0x80AF50 |
@@ -497,7 +497,11 @@ Rows: 452. Ledger pairs a measured device holds: 128.
 | 0x44C2E0 | inline-helper app/shared/px.cpp:267 Overlap; inline-helper app/shared/px.cpp:597 Overlap |
 | 0x44C520 | inline-helper app/shared/px.cpp:267 Overlap; inline-helper app/shared/px.cpp:597 Overlap |
 | 0x44C690 | inline-helper app/shared/px.cpp:267 Overlap; inline-helper app/shared/px.cpp:597 Overlap |
-| 0x44C900 | inline-helper app/shared/px.cpp:267 Overlap; inline-helper app/shared/px.cpp:597 Overlap; inline-helper app/shared/px.cpp:607 Move; inline-helper app/shared/px.cpp:631 Notify_Once |
+| 0x44C900 | dead-read app/shared/px.cpp:649 PxList::Set_Corners; inline-helper app/shared/px.cpp:267 Overlap; inline-helper app/shared/px.cpp:597 Overlap; inline-helper app/shared/px.cpp:607 Move; inline-helper app/shared/px.cpp:631 Notify_Once |
+| 0x44D580 | dead-read app/shared/px.cpp:649 PxList::Set_Corners |
+| 0x44D5F0 | dead-read app/shared/px.cpp:649 PxList::Set_Corners |
+| 0x44D620 | dead-read app/shared/px.cpp:649 PxList::Set_Corners |
+| 0x44D660 | dead-read app/shared/px.cpp:649 PxList::Set_Corners |
 | 0x456900 | inline-helper app/shared/px_wrapper.cpp:208 Is_Close; inline-helper app/shared/px_wrapper.cpp:213 Is_Close |
 | 0x456B60 | inline-helper app/shared/px_wrapper.cpp:208 Is_Close; inline-helper app/shared/px_wrapper.cpp:213 Is_Close |
 | 0x46F120 | inline-helper app/shared/unknown_46c730.cpp:715 Land_Normalize |
