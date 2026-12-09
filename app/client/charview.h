@@ -24,7 +24,7 @@
 #include "vector3.h"
 #include "vector4.h"
 #include <string>
-#include <deque>
+#include <queue>
 
 class LoginTaskClass;
 class CameraClass;
@@ -156,7 +156,7 @@ public:
 	void Queue_Speech(std::string name);				// 0x67C920 (ui_avsel / ui_avatr screens: a dialog queued on +0x4E0; an empty name is dropped)	// NAME 5 thunk probable [name 1]; was Unknown_67C920
 	void Process_Speech();								// 0x67CBD0 (the frame, first: the next queued dialog when none plays)  // NAME 5 thunk probable; was Unknown_67CBD0
 	void Unknown_67CD40();								// 0x67CD40 (no caller: the queue +0x4E0 emptied, as 0x67C7B0 without the dialog stop)
-	// 0x67CEF0: the deque's pop_front, out of line (Shutdown)
+	// 0x67CEF0: the queue's pop_front, out of line (Shutdown)
 
 	CharacterViewCameraStruct Camera;				// +0x4C the camera (0x67A290 sets it; the frame moves the model's CAMERA bone by it)	// NAME 3 agree qwen+sonnet; was Unknown04C
 	CameraClass *SceneCamera;							// +0x68 the 3-D camera (Peek_Camera)	// NAME 2 builder: the camera of the 3-D scene +0x6C (Camera is +0x4C's placement); was Unknown068
@@ -199,7 +199,7 @@ public:
 	Vector3 Unknown4B0[2];								// +0x4B0 (0.5, 0.5, 1)
 	Vector3 Unknown4C8;									// +0x4C8 (Unknown_04: the colour at 0xBE6018)
 	Vector3 TargetGlowColor;									// +0x4D4 (likewise)	// NAME 3 agree qwen+sonnet; was Unknown4D4
-	std::deque<std::string> DialogQueue;					// +0x4E0 (the destructor pops it)	// NAME 3 agree qwen+sonnet; was Unknown4E0
+	std::queue<std::string> DialogQueue;					// +0x4E0 (the destructor pops it)	// NAME 3 agree qwen+sonnet; was Unknown4E0
 	CharacterViewSoundClass DialogSound;					// +0x510	// NAME 3 agree qwen+sonnet; was Unknown510
 };
 

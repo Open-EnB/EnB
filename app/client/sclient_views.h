@@ -21,7 +21,7 @@
 #include "intersec.h"
 #include "intrface.h"
 #include "w3derr.h"
-#include <deque>
+#include <queue>
 #include <vector>
 #include <hash_map.h>
 #include "refcount.h"
@@ -185,7 +185,7 @@ public:
 	GadgetClass *OptionGadgets[5];						// +0x128 (0x6689C0 over the option; its id the option's number)  // NAME 1: neutral
 	KernelEventClass Keys[5];							// +0x13C dialogbox.ini's 'Key%d'  // NAME 1: the entries'
 	char Type[0x20];									// +0x18C the dialog's type, the section (0x74F5C0 compares it; 0x1AC the queue)  // NAME 2: what 0x74F5C0 compares
-	std::deque<ViewUnknown34MessageStruct *> Queue;		// +0x1AC  // NAME 1: what it holds
+	std::queue<ViewUnknown34MessageStruct *> Queue;		// +0x1AC  // NAME 1: what it holds
 	bool HTML;											// +0x1DC (the type "HTML")  // NAME 1: Is_HTML's
 	std::string URL;									// +0x1E0 ('about:<html>...' and the text)  // NAME 1: what 0x7CAD00 gets
 	int BrowserDelay;									// +0x1F0 (3 frames from 0x588480 to the browser's open, 0x588870)  // NAME 1: what it counts

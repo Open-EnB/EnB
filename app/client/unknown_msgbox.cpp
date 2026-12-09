@@ -247,7 +247,7 @@ void DialogBoxInterface::Deactivate()
 		HideOnKey = false;
 		if (!Queue.empty()) {
 			ViewUnknown34MessageStruct *message = Queue.front();
-			Queue.pop_front();
+			Queue.pop();
 			if (message) {
 				Unknown_588A70(message->Type, message->FollowMouse, message->Text, message->Width, message->HideOnKey, false);
 				delete message;
@@ -392,7 +392,7 @@ void DialogBoxInterface::Queue_Message(const char *type, bool follow_mouse, cons
 		message->Width = width;
 		message->HideOnKey = hide_on_key;
 	}
-	Queue.push_back(message);
+	Queue.push(message);
 }
 
 // 0x5893F0
@@ -401,7 +401,7 @@ ViewUnknown34MessageStruct *DialogBoxInterface::Pop_Message()
 	ViewUnknown34MessageStruct *message = NULL;
 	if (!Queue.empty()) {
 		message = Queue.front();
-		Queue.pop_front();
+		Queue.pop();
 	}
 	return message;
 }
@@ -411,7 +411,7 @@ void DialogBoxInterface::Flush_Queue()
 {
 	while (!Queue.empty()) {
 		delete Queue.front();
-		Queue.pop_front();
+		Queue.pop();
 	}
 }
 
