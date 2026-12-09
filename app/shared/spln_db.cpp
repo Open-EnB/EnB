@@ -1,9 +1,9 @@
 // Earth & Beyond client (reconstruction): app\shared\spln_db.cpp. Notes at the end of the file.
 #define LISTNODE_GENERICNODE_LATE	// listnode.h declares GenericNode(); its body follows the users (0x48A060)
-#include "spln_db.h"
 #include "curve.h"
 #include "hermitespline.h"
 #include "catmullromspline.h"
+#include "spln_db.h"
 #include "chunkio.h"
 #include "ffactory.h"
 #include "crc.h"

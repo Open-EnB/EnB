@@ -22,10 +22,10 @@ class KVFixedStringAccessorClass : public KVStringAccessorClass	// NAME 2: what 
 {
 public:
 	KVFixedStringAccessorClass(const char *value);					// 0x4B0A90
-	virtual ~KVFixedStringAccessorClass() { delete [] Value; Value = NULL; }	// 0x4B0B50
-	virtual const char *Get() const { return Value; }				// 0x4B0B90
-	virtual void Set(const char *) {}									// 0x4B0BB0
-	virtual KVStringAccessorClass *Clone() const { return new KVFixedStringAccessorClass(Value); }	// 0x4B0BD0  // NAME 2 builder
+	virtual ~KVFixedStringAccessorClass();						// 0x4B0B50  // NAME 2 builder: the class name
+	virtual const char *Get() const;									// 0x4B0B90  // NAME 2 builder: the text
+	virtual void Set(const char *);									// 0x4B0BB0  // NAME 2 builder: the base's slot
+	virtual KVStringAccessorClass *Clone() const;							// 0x4B0BD0  // NAME 2 builder
 
 	char *Value;	// +0x04
 };

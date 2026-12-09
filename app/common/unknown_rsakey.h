@@ -5,7 +5,8 @@
 **	inline (cordmgr.obj keeps Load out of line at 0x85AFB0, tcpconn.obj Read_Number 0x82C260 and
 **	Compute 0x82C330), so it lives in a header both include; no string names it.
 **	A template (over the numbers' precision, PROVISIONAL): tcpconn.obj emits ~RSAKeyClass 0x82B0C0 between std::list's and
-**	std::set's instances and the other two behind Int<64>'s, where only template instances stand.
+**	std::set's instances and the other two behind Int<64>'s, where only template instances stand. The members are defined
+**	out of the class: Int<64>'s instances stand behind std::set's later ones (0x82C0B0-0x82C220).
 */
 
 
@@ -31,83 +32,14 @@ template <int PRECISION> class RSAKeyClass	// NAME 3 agree qwen+sonnet: what it 
 {
 public:
 	~RSAKeyClass() {}
-	Int<PRECISION> Encrypt(Int<PRECISION> m) const { return(m.exp_b_mod_c(Exponent, Modulus)); }	// inlined in 0x829180  // NAME 2 [m 2]: what it does
+	Int<PRECISION> Encrypt(Int<PRECISION> m) const;	// NAME 2 [m 2]: what it does
 	// m = c^d mod n by the Chinese remainder theorem (p, q, d mod (p-1), d mod (q-1) and the two
 	// factors from Compute); inlined in Get_Completed_Connection 0x82AA10, its callees out of line there (0x82C0B0-0x82C220)
-	void Decrypt(Int<PRECISION> &m, const Int<PRECISION> &c) const	// NAME 2 [m 2, c 2]: what it does
-	{
-		Int<PRECISION> quotient;  // NAME 2 builder
-		Int<PRECISION> cp;  // NAME 2 builder
-		Int<PRECISION> cq;  // NAME 2 builder
-		Int<PRECISION>::Unsigned_Divide(cp, quotient, c, PrimeP);
-		Int<PRECISION>::Unsigned_Divide(cq, quotient, c, PrimeQ);
-		Int<PRECISION> mp;  // NAME 2 builder
-		mp = cp.exp_b_mod_c(Unknown500, PrimeP);
-		Int<PRECISION> mq;  // NAME 2 builder
-		mq = cq.exp_b_mod_c(Unknown600, PrimeQ);
-		Int<PRECISION> tp;  // NAME 2 builder
-		Int<PRECISION> tq;  // NAME 2 builder
-		XMP_Prepare_Modulus(Modulus, PRECISION);
-		XMP_Mod_Mult(tp, mp, Unknown700, PRECISION);
-		XMP_Mod_Mult(tq, mq, Unknown800, PRECISION);
-		XMP_Mod_Mult_Clear(PRECISION);
-		m = tp + tq;
-		if (m >= Modulus) {
-			m -= Modulus;
-		}
-	}
+	void Decrypt(Int<PRECISION> &m, const Int<PRECISION> &c) const;	// NAME 2 [m 2, c 2]: what it does
 
 	// The key file: an SSH1 private key file ('SSH PRIVATE KEY FILE FORMAT 1.1\n', no cipher): n, e,
 	// the comment, the check bytes, d, u (not kept), p, q. Inlined in the listener's constructor.
-	bool Load(FileClass *file)	// NAME 2: what it does
-	{
-		if (file == 0 || !file->Open(1)) {
-			return(false);
-		}
-		unsigned char buffer[0x400];
-		file->Read(buffer, strlen(SSH1_KEY_HEADER) + 1);
-		buffer[strlen(SSH1_KEY_HEADER)] = 0;
-		if (strcmp((char *)buffer, SSH1_KEY_HEADER) != 0) {
-			return(false);
-		}
-		char cipher;
-		file->Read(&cipher, 1);
-		if (cipher != 0) {
-			return(false);
-		}
-		file->Read(buffer, 4);
-		file->Read(buffer, 4);
-		if (!Read_Number(file, Modulus)) {
-			return(false);
-		}
-		if (!Read_Number(file, Exponent)) {
-			return(false);
-		}
-		unsigned long length;
-		file->Read(&length, 4);
-		length = ntohl(length);
-		file->Read(buffer, length);
-		file->Read(buffer, 4);
-		if (buffer[0] != buffer[2] || buffer[1] != buffer[3]) {
-			return(false);
-		}
-		Int<PRECISION> u;  // NAME 2 builder
-		if (!Read_Number(file, PrivateExponent)) {
-			return(false);
-		}
-		if (!Read_Number(file, u)) {
-			return(false);
-		}
-		if (!Read_Number(file, PrimeP)) {
-			return(false);
-		}
-		if (!Read_Number(file, PrimeQ)) {
-			return(false);
-		}
-		Compute();
-		Modulus.MaxBitPrecision();	// D130: not the client's; keeps Compute()'s Unsigned_Divide out of line in 0x85AFB0
-		return(true);
-	}
+	bool Load(FileClass *file);	// NAME 2 [file 2]: what it does
 
 	// One SSH1 number: u16 bits, then the bytes, big-endian (0x82C260; ignores this)
 	bool Read_Number(FileClass *file, Int<PRECISION> &number);	// NAME 2 [Read_Number, file, number]: what it does
@@ -155,6 +87,84 @@ public:
 	Int<PRECISION> Unknown700;		// +0x700  // NAME 1 neutral
 	Int<PRECISION> Unknown800;		// +0x800  // NAME 1 neutral
 };
+
+template <int PRECISION>
+Int<PRECISION> RSAKeyClass<PRECISION>::Encrypt(Int<PRECISION> m) const { return(m.exp_b_mod_c(Exponent, Modulus)); }	// inlined in 0x829180  // NAME 2 [m 2]: what it does
+
+template <int PRECISION>
+void RSAKeyClass<PRECISION>::Decrypt(Int<PRECISION> &m, const Int<PRECISION> &c) const	// NAME 2 [m 2, c 2]: what it does
+{
+	Int<PRECISION> quotient;  // NAME 2 builder
+	Int<PRECISION> cp;  // NAME 2 builder
+	Int<PRECISION> cq;  // NAME 2 builder
+	Int<PRECISION>::Unsigned_Divide(cp, quotient, c, PrimeP);
+	Int<PRECISION>::Unsigned_Divide(cq, quotient, c, PrimeQ);
+	Int<PRECISION> mp;  // NAME 2 builder
+	mp = cp.exp_b_mod_c(Unknown500, PrimeP);
+	Int<PRECISION> mq;  // NAME 2 builder
+	mq = cq.exp_b_mod_c(Unknown600, PrimeQ);
+	Int<PRECISION> tp;  // NAME 2 builder
+	Int<PRECISION> tq;  // NAME 2 builder
+	XMP_Prepare_Modulus(Modulus, PRECISION);
+	XMP_Mod_Mult(tp, mp, Unknown700, PRECISION);
+	XMP_Mod_Mult(tq, mq, Unknown800, PRECISION);
+	XMP_Mod_Mult_Clear(PRECISION);
+	m = tp + tq;
+	if (m >= Modulus) {
+		m -= Modulus;
+	}
+}
+
+template <int PRECISION>
+bool RSAKeyClass<PRECISION>::Load(FileClass *file)	// NAME 2 [file 2]: what it does
+{
+	if (file == 0 || !file->Open(1)) {
+		return(false);
+	}
+	unsigned char buffer[0x400];	// NAME 2 builder: what is read
+	file->Read(buffer, strlen(SSH1_KEY_HEADER) + 1);
+	buffer[strlen(SSH1_KEY_HEADER)] = 0;
+	if (strcmp((char *)buffer, SSH1_KEY_HEADER) != 0) {
+		return(false);
+	}
+	char cipher;	// NAME 2 builder: the key file's cipher type
+	file->Read(&cipher, 1);
+	if (cipher != 0) {
+		return(false);
+	}
+	file->Read(buffer, 4);
+	file->Read(buffer, 4);
+	if (!Read_Number(file, Modulus)) {
+		return(false);
+	}
+	if (!Read_Number(file, Exponent)) {
+		return(false);
+	}
+	unsigned long length;	// NAME 2 builder: the comment's length
+	file->Read(&length, 4);
+	length = ntohl(length);
+	file->Read(buffer, length);
+	file->Read(buffer, 4);
+	if (buffer[0] != buffer[2] || buffer[1] != buffer[3]) {
+		return(false);
+	}
+	Int<PRECISION> u;  // NAME 2 builder
+	if (!Read_Number(file, PrivateExponent)) {
+		return(false);
+	}
+	if (!Read_Number(file, u)) {
+		return(false);
+	}
+	if (!Read_Number(file, PrimeP)) {
+		return(false);
+	}
+	if (!Read_Number(file, PrimeQ)) {
+		return(false);
+	}
+	Compute();
+	Modulus.MaxBitPrecision();	// D130: not the client's; keeps Compute()'s Unsigned_Divide out of line in 0x85AFB0
+	return(true);
+}
 
 template <int PRECISION>
 bool RSAKeyClass<PRECISION>::Read_Number(FileClass *file, Int<PRECISION> &number)	// NAME 2 [Read_Number, file, number]: out-of-class order

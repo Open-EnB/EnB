@@ -275,7 +275,7 @@ public:
 
 	static RefCountPtr<LookupTableClass> Create(INISection &section)	// 0x4EDB00  // NAME 5 [section 2]: thunk order confirmed, binary.md 5.11
 	{
-		RefCountPtr<FloorLookupTable> table = Create_NEW(new FloorLookupTable(&section));  // NAME 2 builder
+		RefCountPtr<LookupTableClass> table = Create_NEW(new FloorLookupTable(&section));  // NAME 2 builder
 		return table;
 	}
 
@@ -296,7 +296,7 @@ public:
 
 	static RefCountPtr<LookupTableClass> Create(INISection &section)	// 0x4EE020  // NAME 5 [section 2]: thunk order confirmed, binary.md 5.11
 	{
-		RefCountPtr<CeilingLookupTable> table = Create_NEW(new CeilingLookupTable(&section));  // NAME 2 builder
+		RefCountPtr<LookupTableClass> table = Create_NEW(new CeilingLookupTable(&section));  // NAME 2 builder
 		return table;
 	}
 
@@ -317,7 +317,7 @@ public:
 
 	static RefCountPtr<LookupTableClass> Create(INISection &section)	// 0x4EE2A0  // NAME 5 thunk probable [section 2]: what it does
 	{
-		RefCountPtr<ClosestValueLookupTable> table = Create_NEW(new ClosestValueLookupTable(&section));	// NAME 2: what it holds
+		RefCountPtr<LookupTableClass> table = Create_NEW(new ClosestValueLookupTable(&section));	// NAME 2: what it holds
 		return table;
 	}
 
@@ -341,7 +341,7 @@ public:
 
 	static RefCountPtr<LookupTableClass> Create(INISection *section)	// 0x4EE550  // NAME 2 [section 2]: what it does
 	{
-		RefCountPtr<InterpolatedLookupTableClass> table = Create_NEW(new InterpolatedLookupTableClass(section));  // NAME 2 builder
+		RefCountPtr<LookupTableClass> table = Create_NEW(new InterpolatedLookupTableClass(section));  // NAME 2 builder
 		return table;
 	}
 
@@ -454,8 +454,8 @@ RefCountPtr<LookupTableClass> LookupTableClass::Create(const std::string &type, 
 **	170, 229, 412 and 433 (D25). Init, Shutdown and the static Lookup have no caller in the client.
 **	The five table classes are this file's own, their functions written in class: the client emits all of them behind
 **	the factory 0x4ED390, their first caller, though their asserts (147-229) stand above its 412.
-**	Forms: each Create through a named RefCountPtr of the derived class (Create_NEW's friend for the
-**	base class would be found otherwise, and the client converts after); the sampled lookups share an
+**	Forms: the four sampled Creates go through a named RefCountPtr of the base class (all four call the base's
+**	Create_NEW 0x4EE9F0), Continuous through its own (0x4EEAE0); the sampled lookups share an
 **	inline Find_Samples (the lower and upper samples, zero ones for an empty table: Floor, Ceiling,
 **	Closest and Interpolated are its dead-code-eliminated copies); Closest compares
 **	`index - lower.Index > upper.Index - index` (the client evaluates the lower distance first).
