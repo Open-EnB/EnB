@@ -1555,7 +1555,7 @@ Base copy: reconstructed. Headers: 729 from reconstructed.
 | audio/ambientsoundmanager.cpp | reconstructed | 69 | 0 | - | - | - |  |
 | shared/attrib_dir.cpp | reconstructed | 147 | 0 | - | - | - |  |
 | shared/attrib_dir_collective.cpp | reconstructed | 125 | 0 | - | - | - |  |
-| shared/auxdata/auxdata.cpp | reconstructed | 39 | 1 | - | - | - |  |
+| shared/auxdata/auxdata.cpp | reconstructed | 38 | 0 | - | - | - |  |
 | client/avatar.cpp | reconstructed | 268 | 0 | - | - | - |  |
 | shared/avatar_desc.cpp | reconstructed | 101 | 0 | - | - | - |  |
 | client/avatar_file.cpp | reconstructed | 24 | 0 | - | - | - |  |

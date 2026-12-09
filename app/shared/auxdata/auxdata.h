@@ -18,12 +18,12 @@
 #define __AUXDATA_H
 
 #include "delta.h"
-#include "delta_template.h"
+// (delta_template.h and delta_money.h are their users' includes: the client's auxdata object has no <string> initialiser, which their kv_encoder_base.h / money.h add)
 #include "lookup.h"
 #include "name.h"
 #include "..\g_assert.h"
 #include "rtti.h"
-#include "delta_money.h"	// the money field's whole-class specialisation before any use (else its users instantiate the primary template: a second global)
+
 
 class LinearBuffer;
 class PolicyClass;

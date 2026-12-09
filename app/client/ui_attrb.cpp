@@ -24,7 +24,7 @@
 #include "avatar_pip.h"
 #include "co.h"
 #include "..\shared\avatar_desc.h"
-#include "..\shared\money.h"
+#include "..\shared\auxdata\delta_money.h"	// Money and its field (auxdata.h does not include it)
 #include "..\shared\auxdata\auxdata.h"
 #include "..\shared\auxdata\delta_string.h"
 #include "..\shared\g_assert.h"
