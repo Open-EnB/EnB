@@ -2019,7 +2019,7 @@ void StarbaseShipCustomizeInterface::Unknown_61E730(FlashingGadgetEvent *event, 
 
 	FAIL_IF(!gadget) return;
 	if (gadget->Flash && gadget->Is_Mouse_Over()) {
-		for (std::map<int, StarbaseShipCustGadgetStruct>::iterator it = Gadgets.begin(); it != Gadgets.end(); it++) {
+		for (std::map<int, StarbaseShipCustGadgetStruct>::iterator it = Gadgets.begin(); it != Gadgets.end(); ++it) {  // NAME 2 builder
 			if (it->second.Gadget == gadget) {
 				int id = it->second.Id;	// NAME 3 agree qwen+sonnet
 				if (id == 5 || id == 6 || id == 0x1B || id == 0x1A || id == 0x28 || id == 0x29) {
