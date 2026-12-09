@@ -7,8 +7,6 @@
 #include "quat.h"
 #include "ww3d.h"
 
-float Unknown_B721A0 = 1.0f;	// 0xB721A0: the device width / 640  // NAME 1: neutral (D10)
-float Unknown_B721A4 = 1.0f;	// 0xB721A4: the device height / 480  // NAME 1: neutral (D10)
 bool Unknown_BE34D0;			// 0xBE34D0: set, the scales stay as they are  // NAME 1: neutral (D10)
 
 // 0x490900
@@ -102,6 +100,9 @@ bool ScriptedMovieViewerSettingsStruct::Load_Settings(const char *name, const Ve
 	}
 	return(true);
 }
+
+float Unknown_B721A0 = 1.0f;	// 0xB721A0: the device width / 640  // NAME 1: neutral (D10)
+float Unknown_B721A4 = 1.0f;	// 0xB721A4: the device height / 480  // NAME 1: neutral (D10)
 
 // 0x4914C0
 void Unknown_4914C0()
