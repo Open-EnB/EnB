@@ -89,19 +89,19 @@ std::string UniqueDesignIDLookupClass::Get_Identifier(int id)
 
 
 
-// NOT EXACT: inline budget (residue 42; the early return gives the client's frame 0xC0), the client calls the pair constructor 0x5024A0 out of line in Map[identifier]. DEAD in retail: nothing that runs in client.exe calls or references it (callcount run 2026-12-05); retail's /incremental link kept it, our client's link drops it.
+// 0x500760. The client calls stringbuf::str 0x5016A0 itself (stream.rdbuf()->str(); no stringstream::str instance, stringbuf::str in the first COMDAT wave). DEAD in retail: nothing that runs in client.exe calls or references it (callcount run 2026-12-05); retail's /incremental link kept it, our client's link drops it.
 void UniqueDesignIDLookupClass::Add_Identifier(unsigned int id, const std::string &identifier)
 {
 	std::string key(identifier);
 	std::transform(key.begin(), key.end(), key.begin(), tolower);
 	std::stringstream stream;
 	stream << id;
-	std::hash_map<std::string, int>::iterator find_result;
-	if ((find_result = Map.find(key)) != Map.end()) {
+	std::hash_map<std::string, int>::iterator find_result = Map.find(key);
+	if (find_result != Map.end()) {
 		G_ASSERT(identifier == find_result->first);
 		return;
 	}
-	INI.Put_String(SectionName.c_str(), stream.str().c_str(), key.c_str());
+	INI.Put_String(SectionName.c_str(), stream.rdbuf()->str().c_str(), key.c_str());
 	Map[identifier] = id;
 }
 
@@ -120,5 +120,5 @@ const int UniqueDesignIDLookupClass::INVALID_ID = 0;	// NAME 3 agree qwen+sonnet
 **	iostream instances compile from the toolchain's own headers. The ids go through the streams
 **	unsigned: operator<<(unsigned int) 0x500AB0 calls num_put's do_put(unsigned long) (slot 0x10),
 **	operator>>(unsigned int &) 0x500DC0 num_get's do_get(unsigned int &) (slot 0x1C). stringstream::str()
-**	and stringbuf::str() differ (library code). NOT EXACT: Add_Identifier 0x500760 (inline budget).
+**	and stringbuf::str() differ (library code); Add_Identifier calls the stringbuf's (rdbuf()->str()).
 */
