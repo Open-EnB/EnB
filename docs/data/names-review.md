@@ -10,7 +10,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 5 | the client names it (a string, RTTI, an assert, `__FILE__`, the thunk order) | 4890 | 205 |
 | 4 | unused | 0 | 0 |
 | 3 | two models agree, and the name follows the conventions | 6027 | 25 |
-| 2 | one namer's description of what it is or does | 13336 | 2931 |
+| 2 | one namer's description of what it is or does | 13347 | 2930 |
 | 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 16276 | 4266 |
 
 ## For review (score 3 and below)
@@ -16332,7 +16332,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `fade_in` | `app/audio/musiccomponent.h:13` | builder: parameter of MusicComponentClass |
 | 2 | `fade_out` | `app/audio/musiccomponent.h:13` | builder: parameter of MusicComponentClass |
 | 2 | `Get_Theme_Name` | `app/audio/musiccomponent.h:16` | builder: the member (inline at its two readers) |
-| 2 | `Get_Fade_In` | `app/audio/musiccomponent.h:17` | builder: the member (inline: 0x437C30's budget shows both calls) |
+| 2 | `Get_Fade_In` | `app/audio/musiccomponent.h:17` | builder: the member |
 | 2 | `Get_Fade_Out` | `app/audio/musiccomponent.h:18` | builder: the member (inline) |
 | 2 | `FadeIn` | `app/audio/musiccomponent.h:21` | the ini's FadeIn-NN |
 | 2 | `FadeOut` | `app/audio/musiccomponent.h:22` | the second time |
@@ -16749,7 +16749,9 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `view` | `app/client/backint.h:20` | builder: parameter of BackgroundInt |
 | 2 | `scene` | `app/client/backint.h:20` | builder: parameter of BackgroundInt |
 | 2 | `Activate` | `app/client/backint.h:23` | d24: override of the NAME 5 virtual |
-| 2 | `Rotate_Bar` | `app/client/bar2d.cpp:10` | describes what it does (not in the client: an inline layer, notes at the end) |
+| 2 | `Rotate_Bar` | `app/client/bar2d.cpp:10` | builder: describes what it does (not in the client: notes at the end) |
+| 2 | `tm` | `app/client/bar2d.cpp:10` | builder: parameter of Rotate_Bar |
+| 2 | `angle` | `app/client/bar2d.cpp:10` | builder: parameter of Rotate_Bar |
 | 2 | `Bar2DClass::operator` | `app/client/bar2d.cpp:204` | builder: the copy (asserts) |
 | 2 | `that` | `app/client/bar2d.cpp:204` | builder: parameter of Bar2DClass::operator |
 | 2 | `bar2d.h` | `app/client/bar2d.h:17` | d24: the header of bar2d.cpp |
@@ -19091,6 +19093,8 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `event` | `app/client/interface_key_entry.h:26` | builder: parameter of InterfaceKeyEntryStruct |
 | 2 | `Event` | `app/client/interface_key_entry.h:30` | builder: the key event |
 | 2 | `interface_scene.h` | `app/client/interface_scene.h:18` | d24: header name assumed from the client's interface_scene.cpp |
+| 2 | `Visibility_Check` | `app/client/interface_scene.h:39` | builder: WW3D SceneClass's virtual |
+| 2 | `camera` | `app/client/interface_scene.h:39` | builder: parameter of Visibility_Check |
 | 2 | `Render_With_PIP_Scenes` | `app/client/interface_scene.h:43` | after the assert's InsideRenderWithPIPScenes |
 | 2 | `SSL` | `app/client/interface_scene.h:51` | the asserts' |
 | 2 | `InterfaceStaticSortListClass::Add_Interface` | `app/client/interface_static_sort_list.cpp:283` | builder |
@@ -23413,6 +23417,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `PAYMENT_CREDIT_CARD` | `app/client/unknown_7cef30.h:54` | builder |
 | 2 | `PAYMENT_GAMETIME` | `app/client/unknown_7cef30.h:55` | builder |
 | 2 | `PAYMENT_CHECK` | `app/client/unknown_7cef30.h:56` | builder |
+| 2 | `SubsRequestClass` | `app/client/unknown_7cef30.h:219` | builder: the class's destructor |
 | 2 | `callback` | `app/client/unknown_7dfed0.cpp:120` | builder: parameter of Sub14CImplClass::Slot13 |
 | 2 | `callback` | `app/client/unknown_7dfed0.h:28` | builder: parameter of Slot13 |
 | 2 | `Is_Checked` | `app/client/unknown_7e7e00.h:32` | builder: what it tells |
@@ -24021,7 +24026,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `Field_To_String` | `app/common/item_info.h:118` | what it does |
 | 2 | `Get_Delta` | `app/common/item_info.h:119` | what it returns |
 | 2 | `Apply_Delta` | `app/common/item_info.h:120` | what it does |
-| 2 | `Get_Equip_Effects` | `app/common/item_info.h:123` | its member; an inline layer the client spends budget on |
+| 2 | `Get_Equip_Effects` | `app/common/item_info.h:123` | its member |
 | 2 | `EquipEffects` | `app/common/item_info.h:128` | the instance's Get_Equip_Effect_Info delta is applied to it |
 | 2 | `str_enum` | `app/common/item_state.cpp:54` | builder: the FAIL_IF's 'str_enum' |
 | 2 | `slen` | `app/common/item_state.cpp:55` | builder: the FAIL_IF's 'slen' |
@@ -27088,6 +27093,8 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `name` | `app/shared/auxdata/lookup.h:43` | builder: parameter of Is_Changed |
 | 2 | `Entries` | `app/shared/auxdata/lookup.h:45` | describes what it does |
 | 2 | `Wildcard` | `app/shared/auxdata/name.cpp:5` | builder: after the asserts' Is_Wildcard: the part that matches any part (0xBE3B24, made on first use); file-static (notes) |
+| 2 | `AuxDataName::operator` | `app/shared/auxdata/name.cpp:24` | builder |
+| 2 | `that` | `app/shared/auxdata/name.cpp:24` | builder: parameter of AuxDataName::operator |
 | 2 | `that` | `app/shared/auxdata/name.cpp:60` | builder: parameter of AuxDataName::Contains |
 | 2 | `that` | `app/shared/auxdata/name.cpp:88` | builder: parameter of AuxDataName::Match |
 | 2 | `Wildcard` | `app/shared/auxdata/name.cpp:99` | builder: the part that matches any part |
@@ -28223,7 +28230,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `mask` | `app/shared/px.h:60` | builder: parameter of Set_Interest |
 | 2 | `Set_Test_Mask` | `app/shared/px.h:61` | builder: as above |
 | 2 | `Set_Corners` | `app/shared/px.h:62` | builder: PxList::Set_Corners |
-| 2 | `Get_Owner` | `app/shared/px.h:64` | builder: the member (inline at its eight readers: 0x44E470's budget shows the call) |
+| 2 | `Get_Owner` | `app/shared/px.h:64` | builder: the member |
 | 2 | `Wants` | `app/shared/px.h:65` | the filter every notification tests |
 | 2 | `Owner` | `app/shared/px.h:68` | the constructor's argument |
 | 2 | `High` | `app/shared/px.h:69` | 'new_high' |
@@ -28329,6 +28336,10 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `string` | `app/shared/px_callback_type.h:33` | what it does |
 | 2 | `event` | `app/shared/px_callback_type.h:33` | what it does |
 | 2 | `size` | `app/shared/px_callback_type.h:34` | what it does |
+| 2 | `awbox` | `app/shared/px_collision.cpp:239` | builder |
+| 2 | `awbox` | `app/shared/px_collision.cpp:239` | builder: parameter of awbox |
+| 2 | `center` | `app/shared/px_collision.cpp:239` | builder: parameter of awbox |
+| 2 | `cx` | `app/shared/px_collision.cpp:239` | builder: parameter of awbox |
 | 2 | `PxObject` | `app/shared/px_collision.h:25` | the boxes' owner (PxBox::Owner) |
 | 2 | `owner` | `app/shared/px_collision.h:28` | stored at +0x00 |
 | 2 | `owner` | `app/shared/px_collision.h:29` | as PxBox's |
@@ -34009,7 +34020,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 3 | `value` | `app/common/item_info.cpp:563` | agree qwen+sonnet |
 | 3 | `ItemInfoEnum` | `app/common/item_info.h:30` | agree qwen+sonnet: the asserts' ITEM_INFO_NONE / NUM_ITEM_INFO and the parameter 'iteminfo' |
 | 3 | `ItemFieldStruct` | `app/common/item_info.h:75` | agree qwen+sonnet: the asserts' 'field->ItemInfo' and '_ItemField' |
-| 3 | `Get_Activated_Effects` | `app/common/item_info.h:122` | agree qwen+sonnet: its member; an inline layer the client spends budget on |
+| 3 | `Get_Activated_Effects` | `app/common/item_info.h:122` | agree qwen+sonnet: its member |
 | 3 | `ActivatedEffects` | `app/common/item_info.h:127` | agree qwen+sonnet: the instance's Get_Activated_Effect_Info delta is applied to it |
 | 3 | `Get_Item_State_Message` | `app/common/item_state.cpp:83` | agree qwen+sonnet; was Item_State_Message: what it does (no caller found in the client) |
 | 3 | `width` | `app/common/item_template.cpp:46` | agree qwen+sonnet: the INI key |
