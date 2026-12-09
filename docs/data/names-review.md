@@ -7,10 +7,10 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 
 | Score | Meaning | Names | Of them in the old form |
 |---|---|---|---|
-| 5 | the client names it (a string, RTTI, an assert, `__FILE__`, the thunk order) | 4890 | 205 |
+| 5 | the client names it (a string, RTTI, an assert, `__FILE__`, the thunk order) | 4893 | 205 |
 | 4 | unused | 0 | 0 |
 | 3 | two models agree, and the name follows the conventions | 6027 | 25 |
-| 2 | one namer's description of what it is or does | 13346 | 2930 |
+| 2 | one namer's description of what it is or does | 13347 | 2928 |
 | 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 16276 | 4266 |
 
 ## For review (score 3 and below)
@@ -27741,6 +27741,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `Get_Count` | `app/shared/kv_list_core.h:49` | describes what it does |
 | 2 | `Pairs` | `app/shared/kv_list_core.h:57` | describes what it does |
 | 2 | `Index` | `app/shared/kv_list_core.h:58` | describes what it does |
+| 2 | `Pair_Value_Buffer` | `app/shared/kv_pair.cpp:27` | builder: kv_pair_value.h's shared conversion buffer (0xBE3B60) |
 | 2 | `kv_pair.h` | `app/shared/kv_pair.h:18` | d24: header name assumed from the client's kv_pair.cpp |
 | 2 | `Get_Value` | `app/shared/kv_pair.h:34` | descriptive name of the vtable slot (D57) |
 | 2 | `size` | `app/shared/kv_pair.h:34` | builder: parameter of Get_Value |
@@ -27775,8 +27776,8 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `Get_Type_Name` | `app/shared/kv_pair_string.h:33` | builder |
 | 2 | `size` | `app/shared/kv_pair_string.h:34` | builder: parameter of Get_Value |
 | 2 | `kv_pair_value.h` | `app/shared/kv_pair_value.h:1` | builder: inferred private conversion-header name |
+| 2 | `Pair_Value_Buffer` | `app/shared/kv_pair_value.h:5` | builder: the shared conversion buffer (0xBE3B60, in kv_pair.obj's .bss run before its PermStringInit 0xBE4B60); was Pair_Value_String's static buf |
 | 2 | `Pair_Value_String` | `app/shared/kv_pair_value.h:6` | describes the shared conversion |
-| 2 | `buf` | `app/shared/kv_pair_value.h:8` | shared conversion buffer (retail 0xBE3B60) |
 | 2 | `Add_New_String` | `app/shared/kv_string_encoder.h:24` | what it does |
 | 2 | `Add_Dup_String` | `app/shared/kv_string_encoder.h:25` | what it does |
 | 2 | `Add_Fixed_String` | `app/shared/kv_string_encoder.h:26` | what it does |
@@ -27809,7 +27810,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `Get_Count` | `app/shared/kv_tripl.h:69` | describes what it does |
 | 2 | `Get` | `app/shared/kv_tripl.h:70` | describes what it does |
 | 2 | `KeyBuffer` | `app/shared/kv_util.cpp:8` | describes what it does |
-| 2 | `Make_Section` | `app/shared/kv_util.cpp:42` | describes what it does |
+| 2 | `Make_Section` | `app/shared/kv_util.cpp:42` | builder: describes what it does |
 | 2 | `SectionBuffer` | `app/shared/kv_util.cpp:44` | holds the converted section |
 | 2 | `Make_Key` | `app/shared/kv_util.cpp:81` | describes what it does |
 | 2 | `Add_Section` | `app/shared/kv_util.cpp:108` | describes what it does |
@@ -35675,7 +35676,7 @@ The thunk order: retail's decorated name hashes into its slot of LINK's thunk ta
 
 | Evidence | Names |
 |---|---|
-| assert | 417 |
+| assert | 420 |
 | kind not stated (old form) | 205 |
 | rtti | 3 |
 | string | 330 |

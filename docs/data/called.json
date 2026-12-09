@@ -3086,6 +3086,9 @@
 "data:?PacketsOut@BandwidthAccountingClass@@2IA": [
 "0xBF4068"
 ],
+"data:?Pair_Value_Buffer@@3PADA": [
+"0xBE3B60"
+],
 "data:?Palette@@3VPaletteClass@@A": [
 "0xBE60B8"
 ],
@@ -3145,9 +3148,6 @@
 ],
 "data:?Secret_Palettes@@3V?$vector@PAUPaletteImageClass@@V?$allocator@PAUPaletteImageClass@@@std@@@std@@A": [
 "0xBF3F68"
-],
-"data:?SectionBuffer@?1??Make_Section@@YAPBDPBD0PAD@Z@4PADA": [
-"0xBE4E98"
 ],
 "data:?SectorTypeNames@@3PAPADA": [
 "0xBB0AC0"
@@ -3924,9 +3924,6 @@
 ],
 "data:?_theInstance@WWAudioClass@@0PAV1@A": [
 "0xC404D8"
-],
-"data:?buf@?1??Pair_Value_String@@YAPADPBVKVPairClass@@@Z@4PADA": [
-"0xBE3B60"
 ],
 "data:?fontDatabase@@3PAVFontDatabaseClass@@A": [
 "0xBE67B8"
