@@ -220,7 +220,7 @@
 // The window's FlashingGadgetEvent callback: SignalBaseClass::MemberCallback (vtable 0xAEFAEC over 0xAEDB58; its
 // members out of line after the galaxy list's: the destructor 0x560250, 0x560270, 0x560290, 0x5602B0, 0x560330 and
 // the deleting destructor 0x560390)
-#include "unknown_signalbase.h"
+#include "..\shared\unknown_signalbase.h"
 
 typedef SignalBaseClass::CallbackClass UIAvselCallbackBaseClass;	// NAME 1 [UIAvselCallbackBaseClass]: neutral (D10)
 

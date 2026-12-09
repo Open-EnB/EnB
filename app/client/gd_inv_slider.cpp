@@ -4,7 +4,7 @@
 #include "ui_inv.h"
 #include "gd_inv_slider.h"
 #include "slot_data.h"
-#include "unknown_signalbase.h"
+#include "..\shared\unknown_signalbase.h"
 #include "..\shared\g_assert.h"
 #include "inv_data.h"	// InvDataClass (0x688410), the inventory the slider pages through
 

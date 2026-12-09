@@ -25,7 +25,7 @@
 #include "aabox.h"
 #include "matrix3d.h"
 #include "dx8renderer.h"
-#include "unknown_signalbase.h"
+#include "..\shared\unknown_signalbase.h"
 #include "..\shared\money.h"
 #include "..\packets\pkstarbasetow.h"
 #include "gd_robj.h"

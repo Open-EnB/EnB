@@ -10,7 +10,7 @@
 #include "co.h"
 #include "gadget.h"
 #include "option.h"
-#include "unknown_signalbase.h"
+#include "..\shared\unknown_signalbase.h"
 #include "random.h"
 #include "wwmath.h"
 #include "..\shared\avatar_desc.h"

@@ -7,7 +7,7 @@
 #include "co.h"
 #include "gutter_data.h"
 #include "client_object_events.h"
-#include "unknown_signalbase.h"
+#include "..\shared\unknown_signalbase.h"
 #include "wwmath.h"
 #include "..\shared\g_assert.h"
 #include "..\shared\auxdata\auxdata.h"	// Get_Milliseconds

@@ -14,7 +14,7 @@
 #include "ui_verb.h"
 #include "targeting.h"
 #include "client_object_events.h"
-#include "unknown_signalbase.h"
+#include "..\shared\unknown_signalbase.h"
 #include "aabox.h"
 #include "..\shared\g_assert.h"
 #include "..\audio\soundlib.h"

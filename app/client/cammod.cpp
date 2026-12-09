@@ -1,6 +1,6 @@
 // Earth & Beyond client (reconstruction): app\client\cammod.cpp, PROVISIONAL file name (D137; notes at the end)
 #include "cammod.h"
-#include "unknown_signalbase.h"
+#include "..\shared\unknown_signalbase.h"
 
 // 0x79B9E0
 SignalMap &CameraModuleClass::Get_Signal_Map()

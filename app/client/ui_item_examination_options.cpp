@@ -4,7 +4,7 @@
 #include "dynamic_window_toggle.h"
 #include "gd_dynamicelement.h"
 #include "gadget_collection_interface.h"
-#include "unknown_signalbase.h"
+#include "..\shared\unknown_signalbase.h"
 #include "..\shared\g_assert.h"
 #include <algorithm>
 

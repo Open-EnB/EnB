@@ -11,7 +11,7 @@
 
 #include "gadget.h"
 #include "local_interface_sort.h"
-#include "unknown_signalbase.h"
+#include "..\shared\unknown_signalbase.h"
 #include "option.h"
 #include "tasks\tsk_login.h"
 #include "..\packets\pkgadget.h"

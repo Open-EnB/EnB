@@ -4937,6 +4937,9 @@
 "?setb@streambuf@@IAEXPAD0H@Z": [
 "0xA415A3"
 ],
+"__beginthread": [
+"0xA26C2C"
+],
 "__ftime": [
 "0xA2B42F"
 ],

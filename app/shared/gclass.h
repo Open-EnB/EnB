@@ -23,7 +23,7 @@
 
 #include "..\..\wwlib\listnode.h"
 template<class T> class DynamicVectorClass;
-#include "..\client\unknown_signalbase.h"
+#include "unknown_signalbase.h"
 
 class GClass;
 

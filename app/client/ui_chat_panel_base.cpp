@@ -12,7 +12,7 @@
 #include "gd_uiback.h"
 #include "unknown_7e7e00.h"
 #include "gd_uimesh.h"
-#include "unknown_signalbase.h"
+#include "..\shared\unknown_signalbase.h"
 #include "..\shared\g_assert.h"
 #include "..\shared\auth_product.h"
 #include "..\shared\ro_funcs.h"

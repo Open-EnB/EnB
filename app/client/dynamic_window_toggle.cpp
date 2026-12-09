@@ -1,7 +1,7 @@
 // Earth & Beyond client (reconstruction): app\Client\dynamic_window_toggle.cpp (__FILE__ 0xB76E1C). Notes at the end of the file.
 #include "dynamic_window_toggle.h"
 #include "gd_dynamicelement.h"
-#include "unknown_signalbase.h"
+#include "..\shared\unknown_signalbase.h"
 #include "..\..\ww3d2\assetmgr.h"
 #include "..\..\ww3d2\texture.h"
 #include "..\..\ww3d2\textureloader.h"

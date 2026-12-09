@@ -15,7 +15,7 @@
 #include "unknown_67d430.h"
 #include "local_interface_sort.h"
 #include "control_keys_manager.h"
-#include "unknown_signalbase.h"
+#include "..\shared\unknown_signalbase.h"
 #include "..\shared\g_assert.h"
 #include "..\shared\auth_product.h"
 #include "chatgadg.h"

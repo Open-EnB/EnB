@@ -23,7 +23,7 @@
 #include <memory>
 #include <hash_map.h>
 #include <typeinfo.h>
-#include "unknown_signalbase.h"	// SignalMap
+#include "..\shared\unknown_signalbase.h"	// SignalMap
 #include "..\kernel\kernel.h"	// KernelEventClass: the 16-byte key event 0x42A1A0 reads, 0x42A410 writes and 0x42B7E0 turns into text
 #include "control_key_list.h"	// ControlKeyListClass: the screen's key list Add_Keys_To_List / Remove_Keys_From_List fill
 

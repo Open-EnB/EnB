@@ -202,7 +202,7 @@ void GadgetSlider::Attach(const RefCountPtr<RenderObjClass> &object, bool is_hor
 #include <math.h>
 #include "..\kernel\kernel.h"
 #include "..\audio\soundlib.h"
-#include "unknown_signalbase.h"
+#include "..\shared\unknown_signalbase.h"
 #include "scene.h"
 #include "vector2.h"
 

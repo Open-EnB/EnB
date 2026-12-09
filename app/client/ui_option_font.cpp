@@ -11,7 +11,7 @@
 #include "fontmanager.h"
 #include "fontdatabase.h"
 #include "control_keys_manager.h"
-#include "unknown_signalbase.h"
+#include "..\shared\unknown_signalbase.h"
 #include "..\shared\g_assert.h"
 
 

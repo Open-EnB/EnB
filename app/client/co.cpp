@@ -28,7 +28,7 @@
 
 
 // The SignalMap the relationship event goes to: a function-static instance (0xBE57C0), not rebuilt
-#include "unknown_signalbase.h"	// Unknown_4F7EF0
+#include "..\shared\unknown_signalbase.h"	// Unknown_4F7EF0
 
 // The data next to the object's code (.data 0xB93ACC-0xB93AE7): the pool sizes the constructor hands
 // MultiFixedPoolDecalSystemClass, then four factors the size functions multiply
