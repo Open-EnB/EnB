@@ -23,56 +23,7 @@
 #include "..\kernel\kernel.h"
 
 #define INPUT_KEY_COUNT	0x103	// NAME 1 [INPUT_KEY_COUNT]: neutral (D10): the key tables' size (input.cpp, w32kbd.cpp)
-
-// A ring of events (vtable 0xAE7184; Head == Tail: empty, one slot stays free)
-class InputQueueClass	// NAME 1 [InputQueueClass]: neutral (D10)
-{
-public:
-	InputQueueClass(unsigned int size) : Head(0), Tail(0), Size(size) { Buffer = new KernelEventClass[size]; }
-	virtual ~InputQueueClass() { delete Buffer; }									// 0x42F1C0 (scalar deleting)
-	virtual bool Add(KernelEventClass &event)										// 0x42F2F0: false when full  // NAME 1 [Add]: what it does
-	{
-		unsigned int next = (Tail + 1) % Size;
-		if (next == Head) {
-			return false;
-		}
-		Buffer[Tail] = event;
-		Tail = next;
-		return true;
-	}
-	bool Peek(KernelEventClass &event)	// inline only: the oldest event, kept  // NAME 3 agree qwen+sonnet: what it does
-	{
-		if (Head == Tail) {
-			return false;
-		}
-		event = Buffer[Head];
-		return true;
-	}
-	bool Get(KernelEventClass &event)	// inline only: the oldest event, taken  // NAME 3 agree qwen+sonnet: what it does
-	{
-		if (Head == Tail) {
-			return false;
-		}
-		event = Buffer[Head];
-		Head = (Head + 1) % Size;
-		return true;
-	}
-
-	KernelEventClass *Buffer;		// +0x04  // NAME 2: what it holds
-	unsigned int Head;				// +0x08: the next event to take  // NAME 2: what it holds
-	unsigned int Tail;				// +0x0C: the next free slot  // NAME 2: what it holds
-	unsigned int Size;				// +0x10: 0xFF  // NAME 2: what it holds
-};
-
-// The keyboard's queue (0x420 bytes, vtable 0xAE7178): a key's release takes its press's flags
-class KeyQueueClass : public InputQueueClass	// NAME 1 [KeyQueueClass]: neutral (D10)
-{
-public:
-	KeyQueueClass() : InputQueueClass(0xFF) { memset(KeyStates, 0, sizeof(KeyStates)); }
-	virtual bool Add(KernelEventClass &event);										// 0x42EEC0
-
-	unsigned int KeyStates[INPUT_KEY_COUNT];	// +0x14: 0x10000 | the press's flags while a key is down  // NAME 2: what it holds
-};
+class KeyQueueClass;	// below the handlers: the client emits NullMouseHandlerClass's members before the queues' (0x42F190, 0x42F1C0)
 
 // The keyboard handler's base (vtable 0xAE7190, 4 bytes)
 class KeyboardHandlerClass  // NAME 5 thunk confirmed [KeyboardHandlerClass 1]: neutral (D10)
@@ -131,11 +82,60 @@ public:
 	virtual void Confine_Mouse() {}  // NAME 2 builder: 0x42F170
 };
 
+// A ring of events (vtable 0xAE7184; Head == Tail: empty, one slot stays free)
+class InputQueueClass	// NAME 1 [InputQueueClass]: neutral (D10)
+{
+public:
+	InputQueueClass(unsigned int size) : Head(0), Tail(0), Size(size) { Buffer = new KernelEventClass[size]; }  // NAME 2 builder [size 2]
+	virtual ~InputQueueClass() { delete Buffer; }									// 0x42F1C0 (scalar deleting)  // NAME 2 builder
+	virtual bool Add(KernelEventClass &event);										// 0x42F2F0: false when full  // NAME 2 builder [event 2]: what it does
+	bool Peek(KernelEventClass &event)	// inline only: the oldest event, kept  // NAME 3 agree qwen+sonnet [event 2]: what it does
+	{
+		if (Head == Tail) {
+			return false;
+		}
+		event = Buffer[Head];
+		return true;
+	}
+	bool Get(KernelEventClass &event)	// inline only: the oldest event, taken  // NAME 3 agree qwen+sonnet [event 2]: what it does
+	{
+		if (Head == Tail) {
+			return false;
+		}
+		event = Buffer[Head];
+		Head = (Head + 1) % Size;
+		return true;
+	}
+	KernelEventClass *Buffer;		// +0x04  // NAME 2: what it holds
+	unsigned int Head;				// +0x08: the next event to take  // NAME 2: what it holds
+	unsigned int Tail;				// +0x0C: the next free slot  // NAME 2: what it holds
+	unsigned int Size;				// +0x10: 0xFF  // NAME 2: what it holds
+};
+
+// The keyboard's queue (0x420 bytes, vtable 0xAE7178): a key's release takes its press's flags
+class KeyQueueClass : public InputQueueClass	// NAME 1 [KeyQueueClass]: neutral (D10)
+{
+public:
+	KeyQueueClass() : InputQueueClass(0xFF) { memset(KeyStates, 0, sizeof(KeyStates)); }  // NAME 2 builder
+	virtual bool Add(KernelEventClass &event);										// 0x42EEC0  // NAME 2 builder [event 2]
+
+	unsigned int KeyStates[INPUT_KEY_COUNT];	// +0x14: 0x10000 | the press's flags while a key is down  // NAME 2: what it holds
+};
+inline bool InputQueueClass::Add(KernelEventClass &event)	// after both classes: the client emits it last (0x42F2F0)  // NAME 2 builder [event 2]
+{
+	unsigned int next = (Tail + 1) % Size;  // NAME 2 builder
+	if (next == Head) {
+		return false;
+	}
+	Buffer[Tail] = event;
+	Tail = next;
+	return true;
+}
+
 // What DIRECTX_JOYSTICK makes (1 byte, no virtuals; deleted with operator delete alone)
 class InputUnknownBDAA78Class	// NAME 1 [InputUnknownBDAA78Class]: neutral (D10)
 {
 };
-
 extern InputQueueClass *Unknown_BDA968;				// the event queue (a KeyQueueClass)  // NAME 1 [Unknown_BDA968]: neutral (D10)
 extern unsigned char Unknown_BDA96C[INPUT_KEY_COUNT];	// 0x42EB80's key state for ToAscii  // NAME 1 [Unknown_BDA96C]: neutral (D10)
 extern KeyboardHandlerClass *Unknown_BDAA70;					// NAME 1 [Unknown_BDAA70]: neutral (D10)

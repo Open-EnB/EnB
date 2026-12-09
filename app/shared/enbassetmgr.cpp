@@ -1,19 +1,19 @@
 // Earth & Beyond client (reconstruction): app\Shared\enbassetmgr.cpp (__FILE__ in the assert at 0xB721AC). Notes at the end of the file.
 #define HASHTEMPLATE_STRINGCLASS_LATE	// hashtemplate.h declares Get_Hash_Value<StringClass>; its body follows Remove_Plt_Meshes (0x48E940)
-#include "enbassetmgr.h"
-#include "rendobj.h"
+#include "assetmgr.h"
 #include "proto.h"
+#include "enbassetmgr.h"
 #include "wwprofile.h"
 #include "g_assert.h"
 #include <string.h>
 #include <stdio.h>
 #pragma warning(disable: 4786)
 #include <vector>
-
-#include "dx8wrapper.h"
+#include "rendobj.h"
 #include "dx8caps.h"
 #include "mesh.h"
 #include "meshmdl.h"
+#include "dx8wrapper.h"
 #include "coltype.h"
 #include "matinfo.h"
 #include "vertmaterial.h"

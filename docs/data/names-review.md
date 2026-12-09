@@ -10,8 +10,8 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 5 | the client names it (a string, RTTI, an assert, `__FILE__`, the thunk order) | 4821 | 206 |
 | 4 | unused | 0 | 0 |
 | 3 | two models agree, and the name follows the conventions | 6039 | 25 |
-| 2 | one namer's description of what it is or does | 12922 | 2932 |
-| 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 16262 | 4290 |
+| 2 | one namer's description of what it is or does | 12935 | 2932 |
+| 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 16261 | 4289 |
 
 ## For review (score 3 and below)
 
@@ -13505,41 +13505,40 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_42EE00` | `app/input/input.cpp:289` | untagged neutral name |
 | 1 | `Unknown_42EE90` | `app/input/input.cpp:303` | untagged neutral name |
 | 1 | `INPUT_KEY_COUNT` | `app/input/input.h:25` | neutral (D10): the key tables' size (input.cpp, w32kbd.cpp) |
-| 1 | `InputQueueClass` | `app/input/input.h:28` | neutral (D10) |
-| 1 | `Add` | `app/input/input.h:33` | what it does |
-| 1 | `KeyQueueClass` | `app/input/input.h:68` | neutral (D10) |
-| 1 | `KeyboardHandlerClass` | `app/input/input.h:78` | neutral: parameter of KeyboardHandlerClass |
-| 1 | `Unknown_04` | `app/input/input.h:83` | neutral (D10) |
-| 1 | `Unknown_08` | `app/input/input.h:84` | neutral (D10) |
-| 1 | `Unknown_0C` | `app/input/input.h:85` | neutral (D10) |
-| 1 | `unknown1` | `app/input/input.h:85` | neutral (D10) |
-| 1 | `unknown2` | `app/input/input.h:85` | neutral (D10) |
-| 1 | `enable` | `app/input/input.h:86` | neutral: parameter of Set_Key_Repeat |
-| 1 | `unknown1` | `app/input/input.h:98` | neutral (D10) |
-| 1 | `unknown2` | `app/input/input.h:98` | neutral (D10) |
-| 1 | `enable` | `app/input/input.h:99` | neutral: parameter of Set_Key_Repeat |
-| 1 | `MouseHandlerClass` | `app/input/input.h:103` | neutral: parameter of MouseHandlerClass |
-| 1 | `Unknown_04` | `app/input/input.h:108` | neutral (D10) |
-| 1 | `Unknown_08` | `app/input/input.h:109` | neutral (D10) |
-| 1 | `Get_Pixel_Pos` | `app/input/input.h:110` | what 0x431900 does |
-| 1 | `x` | `app/input/input.h:110` | what 0x431900 does |
-| 1 | `y` | `app/input/input.h:110` | what 0x431900 does |
-| 1 | `Get_Position` | `app/input/input.h:111` | what 0x42ECF0's callers do with it |
-| 1 | `x` | `app/input/input.h:111` | what 0x42ECF0's callers do with it |
-| 1 | `y` | `app/input/input.h:111` | what 0x42ECF0's callers do with it |
-| 1 | `Set_Pixel_Position` | `app/input/input.h:112` | what 0x431C30 does |
-| 1 | `x` | `app/input/input.h:112` | what 0x431C30 does |
-| 1 | `y` | `app/input/input.h:112` | what 0x431C30 does |
-| 1 | `Set_Pos` | `app/input/input.h:113` | what 0x42ED80 does with it |
-| 1 | `x` | `app/input/input.h:113` | what 0x42ED80 does with it |
-| 1 | `y` | `app/input/input.h:113` | what 0x42ED80 does with it |
-| 1 | `Confine_Mouse` | `app/input/input.h:114` | what its callers do with it |
-| 1 | `x` | `app/input/input.h:126` | neutral: parameter of Get_Pixel_Pos |
-| 1 | `y` | `app/input/input.h:126` | neutral: parameter of Get_Pixel_Pos |
-| 1 | `x` | `app/input/input.h:129` | neutral: parameter of Set_Pos |
-| 1 | `y` | `app/input/input.h:129` | neutral: parameter of Set_Pos |
-| 1 | `Unknown_20` | `app/input/input.h:130` | neutral (D10) |
-| 1 | `InputUnknownBDAA78Class` | `app/input/input.h:135` | neutral (D10) |
+| 1 | `KeyboardHandlerClass` | `app/input/input.h:29` | neutral: parameter of KeyboardHandlerClass |
+| 1 | `Unknown_04` | `app/input/input.h:34` | neutral (D10) |
+| 1 | `Unknown_08` | `app/input/input.h:35` | neutral (D10) |
+| 1 | `Unknown_0C` | `app/input/input.h:36` | neutral (D10) |
+| 1 | `unknown1` | `app/input/input.h:36` | neutral (D10) |
+| 1 | `unknown2` | `app/input/input.h:36` | neutral (D10) |
+| 1 | `enable` | `app/input/input.h:37` | neutral: parameter of Set_Key_Repeat |
+| 1 | `unknown1` | `app/input/input.h:49` | neutral (D10) |
+| 1 | `unknown2` | `app/input/input.h:49` | neutral (D10) |
+| 1 | `enable` | `app/input/input.h:50` | neutral: parameter of Set_Key_Repeat |
+| 1 | `MouseHandlerClass` | `app/input/input.h:54` | neutral: parameter of MouseHandlerClass |
+| 1 | `Unknown_04` | `app/input/input.h:59` | neutral (D10) |
+| 1 | `Unknown_08` | `app/input/input.h:60` | neutral (D10) |
+| 1 | `Get_Pixel_Pos` | `app/input/input.h:61` | what 0x431900 does |
+| 1 | `x` | `app/input/input.h:61` | what 0x431900 does |
+| 1 | `y` | `app/input/input.h:61` | what 0x431900 does |
+| 1 | `Get_Position` | `app/input/input.h:62` | what 0x42ECF0's callers do with it |
+| 1 | `x` | `app/input/input.h:62` | what 0x42ECF0's callers do with it |
+| 1 | `y` | `app/input/input.h:62` | what 0x42ECF0's callers do with it |
+| 1 | `Set_Pixel_Position` | `app/input/input.h:63` | what 0x431C30 does |
+| 1 | `x` | `app/input/input.h:63` | what 0x431C30 does |
+| 1 | `y` | `app/input/input.h:63` | what 0x431C30 does |
+| 1 | `Set_Pos` | `app/input/input.h:64` | what 0x42ED80 does with it |
+| 1 | `x` | `app/input/input.h:64` | what 0x42ED80 does with it |
+| 1 | `y` | `app/input/input.h:64` | what 0x42ED80 does with it |
+| 1 | `Confine_Mouse` | `app/input/input.h:65` | what its callers do with it |
+| 1 | `x` | `app/input/input.h:77` | neutral: parameter of Get_Pixel_Pos |
+| 1 | `y` | `app/input/input.h:77` | neutral: parameter of Get_Pixel_Pos |
+| 1 | `x` | `app/input/input.h:80` | neutral: parameter of Set_Pos |
+| 1 | `y` | `app/input/input.h:80` | neutral: parameter of Set_Pos |
+| 1 | `Unknown_20` | `app/input/input.h:81` | neutral (D10) |
+| 1 | `InputQueueClass` | `app/input/input.h:86` | neutral (D10) |
+| 1 | `KeyQueueClass` | `app/input/input.h:116` | neutral (D10) |
+| 1 | `InputUnknownBDAA78Class` | `app/input/input.h:136` | neutral (D10) |
 | 1 | `Unknown_BDA968` | `app/input/input.h:139` | neutral (D10) |
 | 1 | `Unknown_BDA96C` | `app/input/input.h:140` | neutral (D10) |
 | 1 | `Unknown_BDAA70` | `app/input/input.h:141` | neutral (D10) |
@@ -24345,16 +24344,29 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `Stacks` | `app/input/inpdsp.h:63` | what it holds |
 | 2 | `KeyNamesReady` | `app/input/inpkeys.cpp:7` | what it holds |
 | 2 | `inpkeys.h` | `app/input/inpkeys.h:19` | provisional: the object has no __FILE__ (it sits between inpdsp.cpp and input.cpp) |
-| 2 | `Buffer` | `app/input/input.h:61` | what it holds |
-| 2 | `Head` | `app/input/input.h:62` | what it holds |
-| 2 | `Tail` | `app/input/input.h:63` | what it holds |
-| 2 | `Size` | `app/input/input.h:64` | what it holds |
-| 2 | `KeyStates` | `app/input/input.h:74` | what it holds |
-| 2 | `Queue` | `app/input/input.h:88` | what it holds |
-| 2 | `Queue` | `app/input/input.h:116` | what it holds |
-| 2 | `Get_Pixel_Pos` | `app/input/input.h:126` | builder: 0x42F0D0 |
-| 2 | `Set_Pos` | `app/input/input.h:129` | builder: 0x42F130 |
-| 2 | `Confine_Mouse` | `app/input/input.h:131` | builder: 0x42F170 |
+| 2 | `Queue` | `app/input/input.h:39` | what it holds |
+| 2 | `Queue` | `app/input/input.h:67` | what it holds |
+| 2 | `Get_Pixel_Pos` | `app/input/input.h:77` | builder: 0x42F0D0 |
+| 2 | `Set_Pos` | `app/input/input.h:80` | builder: 0x42F130 |
+| 2 | `Confine_Mouse` | `app/input/input.h:82` | builder: 0x42F170 |
+| 2 | `InputQueueClass` | `app/input/input.h:89` | builder |
+| 2 | `size` | `app/input/input.h:89` | builder: parameter of InputQueueClass |
+| 2 | `InputQueueClass` | `app/input/input.h:90` | builder |
+| 2 | `Add` | `app/input/input.h:91` | builder: what it does |
+| 2 | `event` | `app/input/input.h:91` | builder: parameter of Add |
+| 2 | `event` | `app/input/input.h:92` | builder: parameter of Peek |
+| 2 | `event` | `app/input/input.h:100` | builder: parameter of Get |
+| 2 | `Buffer` | `app/input/input.h:109` | what it holds |
+| 2 | `Head` | `app/input/input.h:110` | what it holds |
+| 2 | `Tail` | `app/input/input.h:111` | what it holds |
+| 2 | `Size` | `app/input/input.h:112` | what it holds |
+| 2 | `KeyQueueClass` | `app/input/input.h:119` | builder |
+| 2 | `Add` | `app/input/input.h:120` | builder |
+| 2 | `event` | `app/input/input.h:120` | builder: parameter of Add |
+| 2 | `KeyStates` | `app/input/input.h:122` | what it holds |
+| 2 | `InputQueueClass::Add` | `app/input/input.h:124` | builder |
+| 2 | `event` | `app/input/input.h:124` | builder: parameter of InputQueueClass::Add |
+| 2 | `next` | `app/input/input.h:126` | builder |
 | 2 | `button` | `app/input/unknown_42f360.h:17` | what Handle_Event does with them |
 | 2 | `threshold` | `app/input/unknown_42f360.h:17` | what Handle_Event does with them |
 | 2 | `click_time` | `app/input/unknown_42f360.h:17` | what Handle_Event does with them |
@@ -33779,10 +33791,10 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 3 | `KeyNameToCodeMap` | `app/input/inpkeys.cpp:5` | agree qwen+sonnet; was NameToKey: what it holds |
 | 3 | `KeyCodeToNameMap` | `app/input/inpkeys.cpp:6` | agree qwen+sonnet; was KeyToName: what it holds |
 | 3 | `key` | `app/input/input.cpp:178` | agree qwen+sonnet: neutral (D10), as KeyboardHandlerClass::Unknown_0C / was unknown1 |
-| 3 | `Peek` | `app/input/input.h:43` | agree qwen+sonnet: what it does |
-| 3 | `Get` | `app/input/input.h:51` | agree qwen+sonnet: what it does |
-| 3 | `NullKeyboardHandlerClass` | `app/input/input.h:92` | agree qwen+sonnet; was InputUnknownAE7160Class: neutral (D10) |
-| 3 | `NullMouseHandlerClass` | `app/input/input.h:120` | agree qwen+sonnet; was InputUnknownAE7134Class: neutral (D10) |
+| 3 | `NullKeyboardHandlerClass` | `app/input/input.h:43` | agree qwen+sonnet; was InputUnknownAE7160Class: neutral (D10) |
+| 3 | `NullMouseHandlerClass` | `app/input/input.h:71` | agree qwen+sonnet; was InputUnknownAE7134Class: neutral (D10) |
+| 3 | `Peek` | `app/input/input.h:92` | agree qwen+sonnet: what it does |
+| 3 | `Get` | `app/input/input.h:100` | agree qwen+sonnet: what it does |
 | 3 | `Main_Window` | `app/input/input.h:144` | agree qwen+sonnet; was Unknown_BDAA7C: neutral (D10) |
 | 3 | `event` | `app/input/input.h:152` | agree qwen+sonnet: neutral (D10) |
 | 3 | `event` | `app/input/input.h:153` | agree qwen+sonnet: neutral (D10) |
@@ -36048,8 +36060,8 @@ The thunk order: retail's decorated name hashes into its slot of LINK's thunk ta
 | probable | `Set_Incoming_Delay` | `app/common/memconn.h:61` |
 | probable | `Set_Indicator` | `app/client/inv_render.h:45` |
 | probable | `Set_Interest` | `app/shared/px.h:60` |
-| probable | `Set_Key_Repeat` | `app/input/input.h:86` |
-| probable | `Set_Key_Repeat` | `app/input/input.h:99` |
+| probable | `Set_Key_Repeat` | `app/input/input.h:37` |
+| probable | `Set_Key_Repeat` | `app/input/input.h:50` |
 | probable | `Set_Key_Repeat` | `app/input/w32kbd.h:31` |
 | probable | `Set_Last_Name` | `app/client/avatar.h:133` |
 | probable | `Set_Last_Name` | `app/shared/avatar_desc.h:93` |
