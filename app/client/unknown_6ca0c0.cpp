@@ -38,7 +38,7 @@ void FontSys::Update_Effect(EffectInfoStruct *effect)
 
 	// Unknown270 is the effect clock (ms), Unknown274[0] its value at the last step. Unknown274[2], [3], [4], [5], [10]
 	// are per-effect elapsed times, [7] is 1 on an effect's first step, [11] the STAY wait. Unknown254[k] = 2 marks a
-	// property changed (0 the shake offset, 1 the color, 2 the style->Unknown2F4[1], 3 the style->CurrentColor.Alpha, 4 the style->Unknown2F4[0], 5 the spacing).
+	// property changed (0 the shake offset, 1 the color, 2 the rotation (Unknown2F4[1]), 3 the alpha, 4 the scale (Unknown2F4[0]), 5 the spacing).
 	// IsComplete is 'complete' (Is_Complete), Unknown4C5 cleared means the mesh must be rebuilt.
 	int now = style->Unknown270;
 	int delta = now - style->Unknown274[0];
@@ -216,7 +216,7 @@ void FontSys::Update_Effect(EffectInfoStruct *effect)
 	}
 
 	case FONT_EFFECT_SCROLL: {
-		// Position is the text's position; Unknown4DC / Unknown4E0 the x / y style->Unknown2F4[0] Render undoes
+		// Position is the text's position; Unknown4DC / Unknown4E0 the x / y scale Render undoes
 		float step = (float)delta * effect->Speed * 0.02f;
 		switch (effect->Direction) {
 		case FONT_DIRECTION_UP:
@@ -263,7 +263,7 @@ void FontSys::Update_Effect(EffectInfoStruct *effect)
 						style->Unknown4C5 = false;
 						style->ScrollDistance = move + style->ScrollDistance;
 						if (style->ScrollDistance > width) {
-							float sum = width + (float)box; style->Position.X = sum + style->Position.X;	// NAME 2 builder: total wrap shift (width + (float)box)
+							float sum = width + (float)box; style->Position.X = sum + style->Position.X;	// NAME 2 builder: total wrap shift (width + the box's width)
 							style->ScrollDistance = (float)-box;
 						}
 					}
@@ -484,7 +484,7 @@ void FontSys::Update_Effect(EffectInfoStruct *effect)
 	}
 
 	case FONT_EFFECT_REVERT: {
-		// the style->Unknown2F4[0], style->CurrentColor.Alpha and style->Unknown2F4[1] back to 1, 1, -1 unless another effect drives them; the position back
+		// the scale, alpha and rotation back to 1, 1, -1 unless another effect drives them; the position back
 		float step = (float)delta * effect->Speed * 0.001f;
 		if (style->Unknown254[4] == 0 && style->Unknown2F4[0] != 1.0f) {
 			style->Unknown2F4[0] = Approach(style->Unknown2F4[0], 1.0f, step);
