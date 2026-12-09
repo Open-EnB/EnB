@@ -1,5 +1,5 @@
 // Earth & Beyond client (reconstruction): app\Shared\enbassetmgr.cpp (__FILE__ in the assert at 0xB721AC). Notes at the end of the file.
-#define HASHTEMPLATE_STRINGCLASS_LATE	// hashtemplate.h declares Get_Hash_Value<StringClass>; its body follows Remove_Plt_Meshes (0x48E940)
+
 #include "assetmgr.h"
 #include "proto.h"
 #include "enbassetmgr.h"
@@ -583,22 +583,22 @@ bool Remove_Plt_Meshes(RenderObjClass *robj)
 	return(found);
 }
 
-// HashTemplateKeyClass<StringClass>::Get_Hash_Value (hashtemplate.h, defined late: the client's copy 0x48E940 follows 0x48E620)
-template <> inline unsigned int HashTemplateKeyClass<StringClass>::Get_Hash_Value(const StringClass& s)  // NAME 2 builder [s 1]: hashtemplate.h's
-{
-	unsigned int len=s.Get_Length();  // NAME 2 builder
-	unsigned char* buffer=(unsigned char*)s.Peek_Buffer();  // NAME 2 builder
-	if (len<8) {
-		unsigned int hval=0;  // NAME 2 builder
-		for (unsigned int a=0;a<len;++a) {  // NAME 1 neutral: the byte index, EA's name
-			hval+=37*hval+buffer[a];
-		}
-		return hval;
-	}
-	unsigned int hval = *((const unsigned int*)(buffer+len-8));  // NAME 2 builder
-	hval = hval + (hval>>5) + (hval>>10) + (hval >> 20);
-	return hval;
-}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 // @0x48E9D0
 void Unknown_48E9D0(RenderObjClass *robj)
