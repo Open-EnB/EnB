@@ -77,17 +77,17 @@ class DeltaItem : public DeltaInterfaceClass  // NAME 5 thunk A: binary.md 5.11
 {
 public:
 	DeltaItem(const char *name);														// 0x4A4D40  // NAME 2 builder [name 2]
-	virtual void Add_Pairs(KVEncoderClass *visitor);					// +0x00 0x4A4E10  // NAME 5 thunk probable [visitor 2]; was Unknown_00: FS 2026-12-04, slot +0x00 of the DeltaItem hierarchy, 4 of 6 classes land, chance 6.9e-4
 	virtual ~DeltaItem() {}															// +0x04 0x4A5150  // NAME 2 builder
 	virtual void Accept(DeltaVisitorClass &visitor);								// +0x08 0x4A4FE0  // NAME 2: describes what it does
 	virtual bool Unknown_0C(LinearBuffer &buf);							// +0x0C 0x4A4EC0, On_Encode then Write
 	virtual bool Peek_Inv_Data(LinearBuffer &buf, const DurationClass &base);	// +0x10 0x4A4E80, Read then On_Decode	// NAME 5 thunk probable; was Unknown_10: override of the slot the rows name (0x40AC77)
 	virtual void Set_Parent(DeltaItem *parent, int slot, int &index);		// +0x14 0x4A5000  // NAME 2 builder [parent 2, slot 2, index 2]: describes what it does
-	virtual void Validate();															// +0x18 0x4A4DB0 ChangeState = DELTA_CHANGED, a new value not yet taken up (the update's defaulted list)	// NAME 5 thunk confirmed; was Unknown_18: DeltaContainer's 0x4A5410 hits too
-	virtual void Invalidate();															// +0x1C 0x4A4DD0 ChangeState = DELTA_UNSET, no value (the update's cleared list)	// NAME 5 thunk confirmed; was Unknown_1C: DeltaContainer's 0x4A5490 hits too
-	virtual void Clear_Changed();															// +0x20 0x4A4DF0 ChangeState above DELTA_APPLIED back to DELTA_APPLIED, the value taken up (the per-frame step)  // NAME 5 thunk probable; was Unknown_20
+	virtual void Validate() { ChangeState = DELTA_CHANGED; On_Validate(this); }		// +0x18 0x4A4DB0 ChangeState = DELTA_CHANGED  // NAME 5 thunk confirmed
+	virtual void Invalidate() { ChangeState = DELTA_UNSET; On_Invalidate(this); }	// +0x1C 0x4A4DD0 ChangeState = DELTA_UNSET  // NAME 5 thunk confirmed
+	virtual void Clear_Changed() { if (Is_Changed()) ChangeState = DELTA_APPLIED; }	// +0x20 0x4A4DF0 ChangeState back to DELTA_APPLIED  // NAME 5 thunk probable
+	virtual void Add_Pairs(KVEncoderClass *visitor) {}								// +0x00 0x4A4E10  // NAME 5 thunk probable [visitor 2]
 	virtual DeltaItem *As_Item() { return this; }								// +0x24 0x4A3C50  // NAME 5 thunk probable; was As_Delta
-	virtual DeltaContainer *As_Container();									// +0x28 0x4A4E30	// NAME 5 thunk probable; was As_Compound: override of the slot the rows name (0x417EE5)
+	virtual DeltaContainer *As_Container() { return 0; }							// +0x28 0x4A4E30  // NAME 5 thunk probable; was As_Compound
 	virtual bool Read(LinearBuffer &, const DurationClass &) { return true; }	// +0x2C 0x4A3C70 (the leaves read their value;
 																								// the time field subtracts the 8-byte base from its value, 0x4A81D0)
 	virtual bool Write(LinearBuffer &) { return true; }				// +0x30 0x4A3C90 (the leaves write it)  // NAME 3 agree qwen+sonnet: describes what it does

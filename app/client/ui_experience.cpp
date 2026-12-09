@@ -18,34 +18,11 @@
 #include "..\shared\auth_product.h"
 #include "..\shared\ro_funcs.h"
 
-
-
-
-
-
-
-
-// What a bar holds at +0x64: its texture's offset controller (gone by its destructor: the unwind actions of 0x58BFE0 /
-// 0x58C280 call 0x58C220) and the value shown (the bar's -1 store sits before its unwind state 1, so it is this member's)
 class UIExperienceGaugeClass	// NAME 1: neutral (D10)
 {
 public:
-	UIExperienceGaugeClass() : Gauge(NULL), Value(-1.0f) {}
-
-
-
-
-
-
-
-
-
-
-
-
-
-	~UIExperienceGaugeClass() { G_ASSERT(!Gauge); }		// 0x58C220
-
+	UIExperienceGaugeClass() : Gauge(NULL), Value(-1.0f) {}  // NAME 1: gauge value pair
+	~UIExperienceGaugeClass();  // NAME 1: 0x58C220
 	UVControllerClass *Gauge;							// +0x00 (0x4A1240's, 0x0C bytes)  // NAME 5: the assert's
 	float Value;										// +0x04 (-1 until set)  // NAME 3 agree qwen+sonnet: neutral
 };
@@ -56,13 +33,36 @@ class ExperienceGaugeClass : public UIMeshGadgetClass  // NAME 5 thunk confirmed
 public:
 	ExperienceGaugeClass(RenderObjClass *mesh, const char *name);	// 0x58BFE0  // NAME 1 [mesh, name, ExperienceGaugeClass 2]: what 0x58C450 passes
 	virtual ~ExperienceGaugeClass();  // NAME 2 builder: +0x00 0x58C280 (deleting 0x58C250)
-	virtual RenderObjClass *Unknown_24(Vector3 *position, float *frame, bool indicator) { if (!indicator) return(NULL); return(RenderObjGadgetClass::Unknown_24(position, frame, indicator)); }	// +0x24 0x58C1F0  // NAME 1 [position, frame, indicator]: the base's
+	virtual RenderObjClass *Unknown_24(Vector3 *position, float *frame, bool indicator)  // NAME 1: slot +0x24  // NAME 1 [position, frame, indicator]: the base's
+	{ if (!indicator) return(NULL); return(RenderObjGadgetClass::Unknown_24(position, frame, indicator)); }
 	void Set_Value(float value);						// 0x58C300 (the offset 0.46 * value, when it differs)  // NAME 3 agree qwen+sonnet: what it does
 	void Set_Value_Clamped(float value);				// 0x58C390 (clamped to 0..1)  // NAME 2: what it does
 	bool Does_Exist() const { return(Exists); }		// (inline: the bars' owner reads the flag through it; 0x58C450 / 0x58CB50 are exact without inline_depth so)  // NAME 2 builder: what it tells
 	bool Exists;										// +0x60 (the sub-object found)  // NAME 5: the asserts'
 	UIExperienceGaugeClass Controller;					// +0x64  // NAME 1: what it holds
 };
+
+
+
+inline UIExperienceGaugeClass::~UIExperienceGaugeClass() { G_ASSERT(!Gauge); }		// 0x58C220  // NAME 1: 0x58C220
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 

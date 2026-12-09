@@ -14,10 +14,16 @@
 #define PROJSCEN_H
 
 #include "scene.h"
-#include "proj_man.h"
 
 class CameraClass;
 class RenderObjClass;
+class ProjectionManagerClass;
+class ProjectionDefClass;
+template<class T> class TypedAABTreeCullSystemClass;
+template<class T> class TypedGridCullSystemClass;
+class ProjectorReceiverCullClass;
+typedef TypedAABTreeCullSystemClass<ProjectorReceiverCullClass> ReceiverAABTreeCullSystemClass;  // NAME 2: proj_man.h typedef
+typedef TypedGridCullSystemClass<ProjectorReceiverCullClass> ReceiverGridCullSystemClass;  // NAME 2: proj_man.h typedef
 
 class ProjectionSceneClass : public SimpleSceneClass  // NAME 5 thunk confirmed
 {
@@ -46,5 +52,7 @@ public:
 	ReceiverAABTreeCullSystemClass *	StaticCullingSystem;				// +0xA0 (the assert's)
 	ReceiverGridCullSystemClass *		DynamicCullingSystem;			// +0xA4 (the assert's)
 };
+
+#include "proj_man.h"
 
 #endif //PROJSCEN_H

@@ -14,18 +14,7 @@ PersonalityClass::PersonalityClass() { Moods = NULL; Name = NULL; BAnims = NULL;
 // The Text member is destroyed after this body (the client inlines its destructor).
 PersonalityClass::~PersonalityClass()
 {
-	if (Name) {
-		delete [] Name;
-		Name = NULL;
-	}
-	if (Moods) {
-		delete [] Moods;
-		Moods = NULL;
-	}
-	if (BAnims) {
-		delete [] BAnims;
-		BAnims = NULL;
-	}
+	Unknown_78F9F0();
 }
 
 // 0x78F9F0

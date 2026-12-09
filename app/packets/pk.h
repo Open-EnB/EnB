@@ -98,29 +98,30 @@ public:
 // The packet base class (vtable 0xAEDE88, 10 slots; constructor 0x52B1F0, inline). Its defaults
 // are inline here, emitted where a packet class is built (the client's copies 0x52B210-0x52B350
 // in an object of app\client\item, `..\..\packets/pk.h`), asserting on lines 483-502.
-class VirtualPacketClass		// NAME 5 thunk confirmed; was UnknownPacketBaseClass: 16 of the 41 slots that spell it land (0.013 expected by chance), its own five virtuals 5 of 5 alone among 1.88M dictionary names (run 2026-12-04 TA)
-{
-public:
-	VirtualPacketClass() : Connection(0), Serial(Next_Serial++)	// inline in every packet constructor  // NAME 5 thunk confirmed
-	{
+class VirtualPacketClass;		// NAME 5 thunk confirmed; defined below so its defaults emit before ??_GVirtualPacketClass
 
 
-	}
-	virtual ~VirtualPacketClass();							// +0x00 0x52B350  // NAME 5 thunk confirmed
-	virtual PacketClass *Encode();					// +0x04 0x52B210: the message to send  // NAME 5 thunk confirmed
-	virtual bool Process_Packet(void *client);			// +0x08 0x52B240 (SpaceClientClass *)
-	virtual int Get_Data_Size();						// +0x0C 0x52B270  // NAME 2: what it returns
-	virtual int Get_Debug_String(char *buffer, int len);			// +0x10 0x52B2A0: the packet as text (snprintf)  // NAME 5 thunk confirmed [buffer 2, len 2]; was Print: 248 of the 271 slots (the 270 overrides and the base) land as Get_Debug_String(char *, int), one name among 3.6M x 8 signatures; Print with any of 2.2M two-argument signatures: 0 (run 2026-12-04 PK)
-	virtual int Get_Object_Channel(int a, int b);		// +0x14 0x86F010 (pk.cpp l.1344)  // NAME 2 builder [a 1 neutral, b 1 neutral]: returns the object channel; the thunk slot 0x403BE3 misses it, so not the client's name; was Unknown_14
-	virtual int Get_Channel();							// +0x18 0x52B2D0  // NAME 5 thunk confirmed: the base's slot (1 candidate, 2.4e-4 expected by chance) and 49 overrides on order
-	virtual int Get_Priority();							// +0x1C 0x52B2F0  // NAME 5 thunk confirmed: the base's slot (2 candidates, 4.9e-4 expected by chance) and 37 overrides on order
-	virtual bool Is_Reliable();							// +0x20 0x52B310  // NAME 5 thunk confirmed: the base's slot (1 candidate, 2.4e-4 expected by chance)
-	virtual bool Is_Final();							// +0x24 0x52B330  // NAME 5 thunk confirmed; was Close_Channel: the base's and LogoffPacketClass's slots (52 candidates, 7e-6 expected by chance); the hashed channel is closed after the send
 
-	ConnectionClass *Connection;	// +0x04 the connection it came from (Receive sets it)  // NAME 2: what it holds
-	int Serial;						// +0x08 (the global 0xBF4128)  // NAME 2: what it holds
-	static int Next_Serial;			// 0xBF4128 (pk.cpp)  // NAME 2: what it holds
-};
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 // The factory (pk.cpp 0x8696C0): a message (header and payload, contiguous) to a new packet object,
 // or NULL for an unknown opcode; it wraps the bytes in a PacketClass and calls the switch.
@@ -471,42 +472,45 @@ VirtualPacketClass *Unknown_869790(PacketClass *raw);  // NAME 1 neutral [Unknow
 
 
 
-
-
-
-
-
-
-
-inline PacketClass *VirtualPacketClass::Encode()
+class VirtualPacketClass		// NAME 5 thunk confirmed
 {
-	G_ASSERT(0);
-	return(0);
-}
+public:
+	VirtualPacketClass() : Connection(0), Serial(Next_Serial++) {}  // NAME 5 thunk confirmed
+	virtual ~VirtualPacketClass();  // NAME 5 thunk confirmed
+
+	virtual PacketClass *Encode()  // NAME 5 thunk confirmed
+	{
+		G_ASSERT(0);
+		return(0);
+	}
 
 
-inline bool VirtualPacketClass::Process_Packet(void *)  // NAME 5 thunk confirmed
-{
-	G_ASSERT(0);
-	return(false);
-}
+	virtual bool Process_Packet(void *)  // NAME 5 thunk confirmed
+	{
+		G_ASSERT(0);
+		return(false);
+	}
 
-inline int VirtualPacketClass::Get_Data_Size()
-{
-	G_ASSERT(0);
-	return(0);
-}
+	virtual int Get_Data_Size()  // NAME 2: what it returns
+	{
+		G_ASSERT(0);
+		return(0);
+	}
 
-inline int VirtualPacketClass::Get_Debug_String(char *, int)  // NAME 5 thunk confirmed; was Print
-{
-	G_ASSERT(0);
-	return(0);
-}
-
-inline int VirtualPacketClass::Get_Channel() { return(-1); }  // NAME 5 thunk confirmed [Get_Channel]: out-of-class order
-inline int VirtualPacketClass::Get_Priority() { return(0); }  // NAME 5 thunk confirmed [Get_Priority]: out-of-class order
-inline bool VirtualPacketClass::Is_Reliable() { return(true); }  // NAME 5 thunk confirmed [Is_Reliable]: out-of-class order
-inline bool VirtualPacketClass::Is_Final() { return(false); }  // NAME 5 thunk confirmed [Is_Final]: out-of-class order
-inline VirtualPacketClass::~VirtualPacketClass() {}  // NAME 5 thunk confirmed [~VirtualPacketClass]: out-of-class order
+	virtual int Get_Debug_String(char *buffer, int len)  // NAME 5 thunk confirmed [buffer 2, len 2]; was Print
+	{
+		G_ASSERT(0);
+		return(0);
+	}
+	virtual int Get_Object_Channel(int a, int b);  // NAME 2 builder [a 1 neutral, b 1 neutral]: +0x14 0x86F010 (pk.cpp l.1344)
+	virtual int Get_Channel() { return(-1); }  // NAME 5 thunk confirmed
+	virtual int Get_Priority() { return(0); }  // NAME 5 thunk confirmed
+	virtual bool Is_Reliable() { return(true); }  // NAME 5 thunk confirmed
+	virtual bool Is_Final() { return(false); }  // NAME 5 thunk confirmed
+	ConnectionClass *Connection;	// +0x04 the connection it came from  // NAME 2: what it holds
+	int Serial;						// +0x08 (0xBF4128)  // NAME 2: what it holds
+	static int Next_Serial;			// 0xBF4128  // NAME 2: what it holds
+};
+inline VirtualPacketClass::~VirtualPacketClass() {}  // NAME 5 thunk confirmed
 
 #endif

@@ -17,6 +17,8 @@
 
 struct Unknown67D430EntryStruct  // NAME 1: neutral (D10): 0x14 bytes, a message
 {
+	Unknown67D430EntryStruct() {}  // NAME 1: 0x67D510
+	~Unknown67D430EntryStruct() {}  // NAME 1: 0x67D540
 	int Get_Type() const { return Type; }  // NAME 3 agree qwen+sonnet: reads Type
 	int Type;  // +0x00  // NAME 2: 0x67DB40 switches on it
 	std::string Text;  // +0x04  // NAME 2: 0x67D780's second argument
