@@ -888,14 +888,14 @@
   "0x735ED0": [
    "inline-helper app/client/cpacket.cpp:164 Unknown_Set_Colorization"
   ],
-  "0x73A9F0": [
-   "dead-store app/client/cpacket.cpp:2321 StarbaseAvatarUpdatePacketClass::Process_Packet"
-  ],
   "0x73B150": [
    "inline-helper app/client/cpacket.cpp:2486 Group_Status"
   ],
   "0x73CC90": [
    "dead-read app/client/cpacket.cpp:2853 ClientChatListPacketClass::Process_Packet"
+  ],
+  "0x73F680": [
+   "inline-helper app/client/cpacket.cpp:2486 Group_Status"
   ],
   "0x73F770": [
    "inline-helper app/client/cpacket.cpp:164 Unknown_Set_Colorization"
@@ -1278,7 +1278,7 @@
     "free": 0,
     "gains": 0,
     "holds": 0,
-    "marked": 4,
+    "marked": 3,
     "measured": 0,
     "rows": 14
    },
@@ -1479,7 +1479,7 @@
   {"address": "0x6661F0", "exact": true, "file": "app/client/gd_buffgadg.cpp", "found": "code: active set, never read (not mechanically removable)", "function": "BuffGadgetClass::Update_Info", "kind": "dead-store", "lines": [245, 248], "size": 460, "source": "int active = 0; (+1 stores)", "status": "unmeasured"},
   {"address": "0x5D7420", "exact": true, "file": "app/client/ui_petition_stuck.cpp", "found": "code: ship_id set, never read (not mechanically removable)", "function": "PetitionStuckInterface::Unknown_A0", "kind": "dead-store", "lines": [50], "size": 448, "source": "int ship_id; (+1 stores)", "status": "unmeasured"},
   {"address": "0x5DA0D0", "exact": true, "file": "app/client/ui_playeropt.cpp", "found": "code: length set, never read (not mechanically removable)", "function": "PlayerOptionsInterface::Unknown_5DA0D0", "kind": "dead-store", "lines": [275, 276], "size": 384, "source": "int length; (+1 stores)", "status": "unmeasured"},
-  {"address": "0x73A9F0", "exact": true, "file": "app/client/cpacket.cpp", "found": "code: room set, never read (not mechanically removable)", "function": "StarbaseAvatarUpdatePacketClass::Process_Packet", "kind": "dead-store", "lines": [2321, 2322], "marked": {"holds": ["0x73A9F0"], "kind": "dead-store", "lines": [2321]}, "size": 261, "source": "int room; (+1 stores)", "status": "unmeasured"},
+  {"address": "0x73A9F0", "exact": true, "file": "app/client/cpacket.cpp", "found": "code: room set, never read (not mechanically removable)", "function": "StarbaseAvatarUpdatePacketClass::Process_Packet", "kind": "dead-store", "lines": [2321, 2322], "size": 261, "source": "int room; (+1 stores)", "status": "unmeasured"},
   {"address": "0x61BCE0", "exact": true, "file": "app/client/ui_ship_cust.cpp", "found": "code: found set, never read", "function": "StarbaseShipCustomizeInterface::Unknown_61BCE0", "kind": "dead-store", "lines": [1156, 1163], "marked": {"holds": ["0x61BAC0"], "kind": "dead-store", "lines": [1156]}, "size": 126, "source": "bool found = false; (+1 stores)", "status": "unmeasured"},
   {"address": "0x6259C0", "exact": true, "file": "app/client/ui_shipcust.cpp", "found": "code: found set, never read", "function": "ShipCustomizeInterface::Unknown_6259C0", "kind": "dead-store", "lines": [1655, 1662], "marked": {"holds": ["0x6257A0"], "kind": "dead-store", "lines": [1655]}, "size": 126, "source": "bool found = false; (+1 stores)", "status": "unmeasured"},
   {"address": "0x542EE0", "exact": true, "file": "app/client/ship_equip_pip.cpp", "found": "code: pragma", "function": "ShipEquipPipClass::Zoom_Camera", "held": ["0x542250"], "kind": "auto-inline", "lines": [276, 291], "measure": {"base_exact": 14, "form": "r0_autoinline_542EE0", "gained": [], "lost": ["0x542250"], "lost_ledger": ["0x542250"], "mixed": false, "verdict": "holds"}, "size": 626, "source": "#pragma auto_inline(off) .. (on) around ShipEquipPipClass::Zoom_Camera", "status": "budget-held, source unproven"},
@@ -1547,7 +1547,7 @@
   {"address": null, "exact": false, "file": "app/client/cpacket.cpp", "found": "code: inline in a .cpp, no client address", "function": "Unknown_Set_Colorization", "held": ["0x735ED0"], "kind": "inline-helper", "lines": [164], "marked": {"holds": ["0x735ED0", "0x73F770"], "kind": "inline-helper", "lines": [164]}, "size": 0, "source": "inline void Unknown_Set_Colorization(ClientObjectClass *object, const std::vector<ColorizationRegionStruct> &regions)", "status": "unmeasured (not mechanically removable)"},
   {"address": null, "exact": false, "file": "app/client/cpacket.cpp", "found": "code: inline in a .cpp, no client address", "function": "Lag_Add", "held": ["0x733DC0", "0x734130"], "kind": "inline-helper", "lines": [372], "size": 0, "source": "static inline void Lag_Add(float &avg, int &count, int &window, float delta)", "status": "client-evidenced: shape at 2 sites: inlined in 0x733DC0 and 0x734130 (both exact); written in place 0x734130 is res 17"},
   {"address": null, "exact": false, "file": "app/client/cpacket.cpp", "found": "code: inline in a .cpp, no client address", "function": "Positional_State", "held": ["0x734130"], "kind": "inline-helper", "lines": [402], "marked": {"holds": ["0x734130"], "kind": "inline-helper", "lines": [402]}, "size": 0, "source": "static inline PositionalStateClass *Positional_State(PositionalStateClass *state)", "status": "unmeasured (not mechanically removable)"},
-  {"address": null, "exact": false, "file": "app/client/cpacket.cpp", "found": "code: inline in a .cpp, no client address", "function": "Group_Status", "held": ["0x73B150"], "kind": "inline-helper", "lines": [2486], "marked": {"holds": ["0x73B150"], "kind": "inline-helper", "lines": [2486]}, "size": 0, "source": "static inline bool Group_Status(SpaceClientClass *sclient, const char *message)", "status": "unmeasured (not mechanically removable)"},
+  {"address": null, "exact": false, "file": "app/client/cpacket.cpp", "found": "code: inline in a .cpp, no client address", "function": "Group_Status", "held": ["0x73B150"], "kind": "inline-helper", "lines": [2486], "marked": {"holds": ["0x73B150", "0x73F680"], "kind": "inline-helper", "lines": [2486]}, "size": 0, "source": "static inline bool Group_Status(SpaceClientClass *sclient, const char *message)", "status": "unmeasured (not mechanically removable)"},
   {"address": null, "exact": false, "file": "app/client/dynamic_window_horizontal.cpp", "found": "code: inline in a .cpp, no client address", "function": "Or_Flags", "held": [], "kind": "inline-helper", "lines": [82], "size": 0, "source": "static inline unsigned int Or_Flags(unsigned int &dst, unsigned int bits)", "status": "unmeasured (not mechanically removable)"},
   {"address": null, "exact": false, "file": "app/client/dynamic_window_multi_line_text.cpp", "found": "code: inline in a .cpp, no client address", "function": "Or_Flags", "held": [], "kind": "inline-helper", "lines": [84], "size": 0, "source": "static inline unsigned int Or_Flags(unsigned int &dst, unsigned int bits)", "status": "unmeasured (not mechanically removable)"},
   {"address": null, "exact": false, "file": "app/client/dynamic_window_render_object.cpp", "found": "code: inline in a .cpp, no client address", "function": "Or_Flags", "held": ["0x51CA80", "0x51CAE0"], "kind": "inline-helper", "lines": [33], "size": 0, "source": "static inline unsigned int Or_Flags(unsigned int &dest, unsigned int bits)", "status": "unmeasured (not mechanically removable)"},

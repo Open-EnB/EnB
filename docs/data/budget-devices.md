@@ -7,7 +7,7 @@ Rows: 437. Ledger pairs a measured device holds: 133.
 | Kind | Rows | In exact functions | Measured | Holds pairs | Not needed | Costs pairs | Failed | Client-evidenced | Marked (D302) |
 |---|---|---|---|---|---|---|---|---|---|
 | dead-read | 116 | 107 | 67 | 67 | 0 | 0 | 0 | 7 | 66 |
-| dead-store | 14 | 14 | 0 | 0 | 0 | 0 | 0 | 0 | 4 |
+| dead-store | 14 | 14 | 0 | 0 | 0 | 0 | 0 | 0 | 3 |
 | auto-inline | 14 | 14 | 9 | 9 | 0 | 0 | 0 | 0 | 11 |
 | inline-depth | 2 | 2 | 0 | 0 | 0 | 0 | 0 | 0 | 1 |
 | volatile-read | 3 | 3 | 0 | 0 | 0 | 0 | 0 | 0 | 3 |
@@ -164,7 +164,7 @@ Rows: 437. Ledger pairs a measured device holds: 133.
 | dead-store | app/client/gd_buffgadg.cpp | BuffGadgetClass::Update_Info | 0x6661F0 | 460 | 245, 248 | code: active set, never read (not mechanically removable) | - |
 | dead-store | app/client/ui_petition_stuck.cpp | PetitionStuckInterface::Unknown_A0 | 0x5D7420 | 448 | 50 | code: ship_id set, never read (not mechanically removable) | - |
 | dead-store | app/client/ui_playeropt.cpp | PlayerOptionsInterface::Unknown_5DA0D0 | 0x5DA0D0 | 384 | 275, 276 | code: length set, never read (not mechanically removable) | - |
-| dead-store | app/client/cpacket.cpp | StarbaseAvatarUpdatePacketClass::Process | 0x73A9F0 | 261 | 2321, 2322 | code: room set, never read (not mechanically removable) | dead-store holds 0x73A9F0 |
+| dead-store | app/client/cpacket.cpp | StarbaseAvatarUpdatePacketClass::Process | 0x73A9F0 | 261 | 2321, 2322 | code: room set, never read (not mechanically removable) | - |
 | dead-store | app/client/ui_ship_cust.cpp | StarbaseShipCustomizeInterface::Unknown_ | 0x61BCE0 | 126 | 1156, 1163 | code: found set, never read | dead-store holds 0x61BAC0 |
 | dead-store | app/client/ui_shipcust.cpp | ShipCustomizeInterface::Unknown_6259C0 | 0x6259C0 | 126 | 1655, 1662 | code: found set, never read | dead-store holds 0x6257A0 |
 | auto-inline | app/client/nlp.cpp | Unknown_78E190 | 0x78E190 | 233 | 18, 37 | code: pragma | - |
@@ -223,7 +223,7 @@ Rows: 437. Ledger pairs a measured device holds: 133.
 | inline-helper | app/client/cpacket.cpp | Unknown_Set_Colorization | - (not exact) | 0 | 164 | code: inline in a .cpp, no client address | inline-helper holds 0x735ED0 0x73F770 |
 | inline-helper | app/client/cpacket.cpp | Lag_Add | - (not exact) | 0 | 372 | code: inline in a .cpp, no client address | - |
 | inline-helper | app/client/cpacket.cpp | Positional_State | - (not exact) | 0 | 402 | code: inline in a .cpp, no client address | inline-helper holds 0x734130 |
-| inline-helper | app/client/cpacket.cpp | Group_Status | - (not exact) | 0 | 2486 | code: inline in a .cpp, no client address | inline-helper holds 0x73B150 |
+| inline-helper | app/client/cpacket.cpp | Group_Status | - (not exact) | 0 | 2486 | code: inline in a .cpp, no client address | inline-helper holds 0x73B150 0x73F680 |
 | inline-helper | app/client/dynamic_window_horizontal.cpp | Or_Flags | - (not exact) | 0 | 82 | code: inline in a .cpp, no client address | - |
 | inline-helper | app/client/dynamic_window_multi_line_text.cpp | Or_Flags | - (not exact) | 0 | 84 | code: inline in a .cpp, no client address | - |
 | inline-helper | app/client/dynamic_window_render_object.cpp | Or_Flags | - (not exact) | 0 | 33 | code: inline in a .cpp, no client address | - |
@@ -743,9 +743,9 @@ Rows: 437. Ledger pairs a measured device holds: 133.
 | 0x733DC0 | inline-helper app/client/cpacket.cpp:372 Lag_Add |
 | 0x734130 | inline-helper app/client/cpacket.cpp:372 Lag_Add; inline-helper app/client/cpacket.cpp:402 Positional_State |
 | 0x735ED0 | inline-helper app/client/cpacket.cpp:164 Unknown_Set_Colorization |
-| 0x73A9F0 | dead-store app/client/cpacket.cpp:2321 StarbaseAvatarUpdatePacketClass::Process_Packet |
 | 0x73B150 | inline-helper app/client/cpacket.cpp:2486 Group_Status |
 | 0x73CC90 | dead-read app/client/cpacket.cpp:2853 ClientChatListPacketClass::Process_Packet |
+| 0x73F680 | inline-helper app/client/cpacket.cpp:2486 Group_Status |
 | 0x73F770 | inline-helper app/client/cpacket.cpp:164 Unknown_Set_Colorization |
 | 0x741180 | dead-read app/client/sclient.cpp:449 SpaceClientClass::Init |
 | 0x741BB0 | auto-inline app/client/sclient.cpp:5475 SpaceClientClass::Unknown_7555B0; dead-read app/client/sclient.cpp:624 SpaceClientClass::Shutdown |
