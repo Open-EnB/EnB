@@ -2385,14 +2385,14 @@ void ClientObjectClass::Get_Display_Name(std::string &text)
 	}
 }
 
-inline bool ClientObjectClass::Is_String_Field_Changed(const AuxDataName &name) { return(Find_Changed<DeltaString>(AuxData, name) != NULL); }	// device (D302): inline-helper, holds 0x6FFC80 (written out there: res 68; 0x700400 is identical either way, PH 2026-12-09)
-// 0x6FFC80 (Owner's Cast out of line, the other three inline, as the client's: each test through the inline member above, one level over the changed find)
+
+// 0x6FFC80 (Owner's Cast out of line, the other three inline, as the client's: each test through co.h's member template Find_Changed_Field, one level over the changed find, as ui_buff 0x561030)
 bool ClientObjectClass::Unknown_6FFC80(std::string &text)
 {
-	if (Is_String_Field_Changed("Owner")
-		|| Is_String_Field_Changed("Name")
-		|| Is_String_Field_Changed("Rank")
-		|| Is_String_Field_Changed("Title")) {
+	if (Find_Changed_Field((const DeltaString *)NULL, "Owner")
+		|| Find_Changed_Field((const DeltaString *)NULL, "Name")
+		|| Find_Changed_Field((const DeltaString *)NULL, "Rank")
+		|| Find_Changed_Field((const DeltaString *)NULL, "Title")) {
 		Get_Display_Name(text);
 		return(true);
 	}
@@ -2486,9 +2486,9 @@ void ClientObjectClass::Unknown_6FFFF0(std::string &text)
 // 0x700400
 bool ClientObjectClass::Unknown_700400()
 {
-	if (Is_String_Field_Changed("GuildName")
+	if (Find_Changed_Field((const DeltaString *)NULL, "GuildName")
 		|| Find_Changed<DeltaTemplate<GuildRankType> >(AuxData, "GuildRank")
-		|| Is_String_Field_Changed("GuildRankName")
+		|| Find_Changed_Field((const DeltaString *)NULL, "GuildRankName")
 		|| Find_Changed<DeltaTemplate<Vector3> >(AuxData, "SameGuildTagColor")
 		|| Find_Changed<DeltaTemplate<Vector3> >(AuxData, "OtherGuildTagColor")) return(true);
 	return(false);

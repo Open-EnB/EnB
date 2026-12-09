@@ -2698,9 +2698,6 @@
 "data:??_R0?AVGadgetEvent@@@8": [
 "0xB76FF0"
 ],
-"data:??_R0?AVGadgetGroupToFrontEvent@@@8": [
-"0xB794F0"
-],
 "data:??_R0?AVGadgetSlider@@@8": [
 "0xB8D5C8"
 ],
@@ -3584,9 +3581,6 @@
 ],
 "data:?Unknown_BE5F20@@3PAVSpaceClientClass@@A": [
 "0xBE5F20"
-],
-"data:?Unknown_BE5F30@@3PAVGadgetClass@@A": [
-"0xBE5F30"
 ],
 "data:?Unknown_BE5F34@@3IA": [
 "0xBE5F34"
