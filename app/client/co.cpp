@@ -205,7 +205,7 @@ void ClientObjectClass::Set_Render_Object(RenderObjClass *model, int base_asset,
 	Unknown_6FCB70();
 }
 
-static inline void Attach_To_Bone(RenderObjClass *model, RenderObjClass *object, const char *bone_name)
+static inline void Attach_To_Bone(RenderObjClass *model, RenderObjClass *object, const char *bone_name)	// device (D302): inline-helper, holds 0x6F3810 (written out, a block or one shared local per bone: res 18, PH 2026-12-09)
 {
 	int bone = model->Get_Bone_Index(bone_name);
 	if (bone) {
@@ -539,7 +539,7 @@ float ClientObjectClass::Unknown_6F45E0()
 	}
 	return(Unknown_B93AE4);
 }
-static inline bool Clamp_In_Place(float &value, float min, float max)
+static inline bool Clamp_In_Place(float &value, float min, float max)	// device (D302): inline-helper, holds 0x6F4C20 (written out at 0x6F4C20 as if / else if: res 28, two ifs: res 60, PH 2026-12-09)
 {
 	if (value < min) {
 		value = min; return(true);
@@ -2385,7 +2385,7 @@ void ClientObjectClass::Get_Display_Name(std::string &text)
 	}
 }
 
-inline bool ClientObjectClass::Is_String_Field_Changed(const AuxDataName &name) { return(Find_Changed<DeltaString>(AuxData, name) != NULL); }
+inline bool ClientObjectClass::Is_String_Field_Changed(const AuxDataName &name) { return(Find_Changed<DeltaString>(AuxData, name) != NULL); }	// device (D302): inline-helper, holds 0x6FFC80 (written out there: res 68; 0x700400 is identical either way, PH 2026-12-09)
 // 0x6FFC80 (Owner's Cast out of line, the other three inline, as the client's: each test through the inline member above, one level over the changed find)
 bool ClientObjectClass::Unknown_6FFC80(std::string &text)
 {
