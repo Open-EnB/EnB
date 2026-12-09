@@ -1494,7 +1494,7 @@ WWAudioClass::Reprioritize_Playlist (void)
 			 (sound_obj->Is_Sound_Culled () == false) &&
 			 (sound_obj->Get_Priority () > hightest_priority))
 		{
-			int max_instances = sound_obj->m_Unknown7C;
+			int max_instances = sound_obj->m_MaxInstances;
 			if (Unknown_Count_Instances (sound_obj) < max_instances) {
 			//
 			// This is now the highest priority sound effect without
@@ -1521,7 +1521,7 @@ WWAudioClass::Reprioritize_Playlist (void)
 //
 //	Unknown_Count_Instances (E&B)
 //
-//	The number of sample handles held by sounds that share this sound's m_Unknown80
+//	The number of sample handles held by sounds that share this sound's m_InstanceGroup
 //
 ////////////////////////////////////////////////////////////////////////////////////////////
 int
@@ -1549,7 +1549,7 @@ WWAudioClass::Unknown_Count_Instances (AudibleSoundClass *sound)
 			sound_obj = (AudibleSoundClass *)::AIL_3D_object_user_data (sample, INFO_OBJECT_PTR);
 		}
 
-		if (sound_obj != NULL && sound->m_Unknown80 != -1 && sound->m_Unknown80 == sound_obj->m_Unknown80) {
+		if (sound_obj != NULL && sound->m_InstanceGroup != -1 && sound->m_InstanceGroup == sound_obj->m_InstanceGroup) {
 			count ++;
 		}
 	}
@@ -1709,7 +1709,7 @@ WWAudioClass::Get_2D_Sample (const AudibleSoundClass &sound_obj)
 	HSAMPLE free_sample						= (HSAMPLE)INVALID_MILES_HANDLE;
 
 	//
-	//	E&B: the sounds of the same kind (m_Unknown80) that already hold a handle, and the
+	//	E&B: the sounds of the same kind (m_InstanceGroup) that already hold a handle, and the
 	// one of them with the lowest runtime priority
 	//
 	int instance_count						= 0;
@@ -1745,7 +1745,7 @@ WWAudioClass::Get_2D_Sample (const AudibleSoundClass &sound_obj)
 			} else if (playing_obj->Get_Type () == AudibleSoundClass::TYPE_SOUND_EFFECT) {
 
 				float runtime_priority	= playing_obj->Get_Runtime_Priority ();
-				if (sound_obj.m_Unknown80 != -1 && sound_obj.m_Unknown80 == playing_obj->m_Unknown80) {
+				if (sound_obj.m_InstanceGroup != -1 && sound_obj.m_InstanceGroup == playing_obj->m_InstanceGroup) {
 					instance_count ++;
 					if (runtime_priority < lowest_instance_priority) {
 						lowest_instance_sample		= sample;
@@ -1775,7 +1775,7 @@ WWAudioClass::Get_2D_Sample (const AudibleSoundClass &sound_obj)
 	//
 	//	E&B: too many sounds of this kind are playing: take the handle of the least important one
 	//
-	if (instance_count >= sound_obj.m_Unknown7C) {
+	if (instance_count >= sound_obj.m_MaxInstances) {
 		if (lowest_instance_sound != NULL) {
 			lowest_instance_sound->Free_Miles_Handle ();
 			return lowest_instance_sample;
@@ -1816,7 +1816,7 @@ WWAudioClass::Get_3D_Sample (const Sound3DClass &sound_obj)
 	H3DSAMPLE free_sample						= (H3DSAMPLE)INVALID_MILES_HANDLE;
 
 	//
-	//	E&B: the sounds of the same kind (m_Unknown80) that already hold a handle, and the
+	//	E&B: the sounds of the same kind (m_InstanceGroup) that already hold a handle, and the
 	// one of them with the lowest runtime priority
 	//
 	int instance_count						= 0;
@@ -1844,7 +1844,7 @@ WWAudioClass::Get_3D_Sample (const Sound3DClass &sound_obj)
 			} else {
 
 				float runtime_priority	= playing_obj->Get_Runtime_Priority ();
-				if (sound_obj.m_Unknown80 != -1 && sound_obj.m_Unknown80 == playing_obj->m_Unknown80) {
+				if (sound_obj.m_InstanceGroup != -1 && sound_obj.m_InstanceGroup == playing_obj->m_InstanceGroup) {
 					instance_count ++;
 					if (runtime_priority < lowest_instance_priority) {
 						lowest_instance_sample		= sample;
@@ -1874,7 +1874,7 @@ WWAudioClass::Get_3D_Sample (const Sound3DClass &sound_obj)
 	//
 	//	E&B: too many sounds of this kind are playing: take the handle of the least important one
 	//
-	if (instance_count >= sound_obj.m_Unknown7C) {
+	if (instance_count >= sound_obj.m_MaxInstances) {
 		if (lowest_instance_sound != NULL) {
 			lowest_instance_sound->Free_Miles_Handle ();
 			return lowest_instance_sample;
@@ -3966,15 +3966,15 @@ void WWAudioClass::Load_Default_Volume (int &defaultmusicvolume, int &defaultsou
 //       is already in the playlist and m_CompletedSounds (+0x13C) is not empty, E&B removes it from m_CompletedSounds
 //       (search loop 0x9F0E39, Delete(index) 0x9F0E59)
 // EnB: WWAudioClass::Reprioritize_Playlist (line 1497 at the freeze): WWAudioClass::Reprioritize_Playlist 0x9F0FE0:
-//       E&B gives the handle only to a sound with fewer than m_Unknown7C (+0x7C, loaded at 0x9F1042) instances holding
+//       E&B gives the handle only to a sound with fewer than m_MaxInstances (+0x7C, loaded at 0x9F1042) instances holding
 //       sample handles (Unknown_Count_Instances, 0x9F1048)
 // EnB: WWAudioClass::Reprioritize_Playlist (line 1505 at the freeze): (the same: the nested block)
 // EnB: Line 1522 at the freeze: WWAudioClass::Unknown_Count_Instances 0x9F1090: counts the 2D or 3D sample handles (by
-//       the sound's class id) whose sound (Miles user data) has the same m_Unknown80, when that is not -1
+//       the sound's class id) whose sound (Miles user data) has the same m_InstanceGroup, when that is not -1
 // EnB: WWAudioClass::On_Frame_Update (line 1615 at the freeze): WWAudioClass::On_Frame_Update 0x9F1150 calls
 //       SoundSceneObjClass::Unknown_Flush_Release_List (0xA01300) after the playlist loop (0x9F11CA)
 // EnB: WWAudioClass::Get_2D_Sample (line 1711 at the freeze): WWAudioClass::Get_2D_Sample 0x9F1360: E&B limits the
-//       sounds of one kind (m_Unknown80) holding handles to m_Unknown7C: it counts them and their lowest runtime
+//       sounds of one kind (m_InstanceGroup) holding handles to m_MaxInstances: it counts them and their lowest runtime
 //       priority while scanning every handle (the scan no longer stops at the first free one), and at the limit steals
 //       that sound's handle (or gives none). Only sound effects give up a handle; a sound that is not a sound effect
 //       starts from priority 99999.9

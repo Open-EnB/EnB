@@ -87,9 +87,9 @@ Sound3DClass::Sound3DClass (void)
 	  m_MaxVolRadius (0),
 	  m_LastUpdate (0),
 	  m_Unknown160 (0),
-	  m_Unknown164 (0),
-	  m_Unknown168 (0),
-	  m_Unknown16C (0),
+	  m_MinDopplerPitch (0),
+	  m_MaxDopplerPitch (0),
+	  m_DopplerTweak (0),
 	  m_IsStatic (false),
 	  m_IsTransformInitted (false)
 {
@@ -109,9 +109,9 @@ Sound3DClass::Sound3DClass (const Sound3DClass &src)
 	  m_MaxVolRadius (0),
 	  m_LastUpdate (0),
 	  m_Unknown160 (0),
-	  m_Unknown164 (0),
-	  m_Unknown168 (0),
-	  m_Unknown16C (0),
+	  m_MinDopplerPitch (0),
+	  m_MaxDopplerPitch (0),
+	  m_DopplerTweak (0),
 	  m_IsStatic (false),
 	  m_IsTransformInitted (false),
 	  AudibleSoundClass (src)
@@ -455,7 +455,7 @@ Sound3DClass::Set_Velocity (const Vector3 &velocity, float elapsed_ms)
 		Vector3 vel = (m_CurrentVelocity * DOPPLER_SMOOTHING) + (prev_vel * (1.0F - DOPPLER_SMOOTHING));
 		m_CurrentVelocity = vel;
 
-		vel *= m_Unknown16C;
+		vel *= m_DopplerTweak;
 		float speed = vel.Length ();
 		if (speed > DOPPLER_SPEED) {
 			speed = DOPPLER_SPEED;
@@ -482,10 +482,10 @@ Sound3DClass::Set_Velocity (const Vector3 &velocity, float elapsed_ms)
 			pitch = curr_pitch - step;
 		}
 
-		if (pitch < m_Unknown164) {
-			pitch = m_Unknown164;
-		} else if (pitch > m_Unknown168) {
-			pitch = m_Unknown168;
+		if (pitch < m_MinDopplerPitch) {
+			pitch = m_MinDopplerPitch;
+		} else if (pitch > m_MaxDopplerPitch) {
+			pitch = m_MaxDopplerPitch;
 		}
 		Set_Pitch_Factor (pitch);
 	}
@@ -827,7 +827,7 @@ Sound3DClass::Set_Miles_Handle (MILES_HANDLE handle)
 // Earth & Beyond client (reconstruction): changes to Renegade's Sound3D.cpp (frozen 2026-11-07 from importer.py)
 // EnB: Line 56 at the freeze: (its definition)
 // EnB: Sound3DClass::Sound3DClass (lines 85, 107 at the freeze): both constructors zero m_Unknown148
-// EnB: Sound3DClass::Sound3DClass (lines 88, 110 at the freeze): and m_Unknown160 to m_Unknown16C
+// EnB: Sound3DClass::Sound3DClass (lines 88, 110 at the freeze): and m_Unknown160 to m_DopplerTweak
 // EnB: Sound3DClass::On_Frame_Update (line 182 at the freeze): Sound3DClass::On_Frame_Update 0x9F7E80: E&B takes the
 //       Miles lock, re-enables the auto-velocity block (Renegade's '#if 0'), gated by the flag at 0xC404F8 (0x9F7EFD),
 //       and passes the elapsed time to Set_Velocity (call [vtbl+0x184], two arguments); then Update_Miles_Transform
@@ -854,8 +854,8 @@ Sound3DClass::Set_Miles_Handle (MILES_HANDLE handle)
 // EnB: Sound3DClass::Set_Velocity (line 434 at the freeze): Sound3DClass::Set_Velocity 0x9F8920: E&B's Doppler effect.
 //       The velocity relative to the listener (minus m_Unknown148) is normalized and dotted with the direction to the
 //       listener; the relative velocity scaled by that is smoothed against the previous one (0.85, 0xB15864), scaled by
-//       m_Unknown16C; its length (at most 3.4, 0xB15A3C) gives the pitch 3.4/(3.4 -+ speed), moved at most
-//       elapsed*0.05/33.3 (0xB15A38) from Get_Pitch_Factor (vtbl+0x104) and clamped to [m_Unknown164, m_Unknown168]
+//       m_DopplerTweak; its length (at most 3.4, 0xB15A3C) gives the pitch 3.4/(3.4 -+ speed), moved at most
+//       elapsed*0.05/33.3 (0xB15A38) from Get_Pitch_Factor (vtbl+0x104) and clamped to [m_MinDopplerPitch, m_MaxDopplerPitch]
 //       before Set_Pitch_Factor (vtbl+0x108). The three constants are named (not folded: 1.0-0.85 is computed at
 //       0x9F8B52); their names are not known
 // EnB: Sound3DClass::Set_DropOff_Radius (line 505 at the freeze): Sound3DClass::Set_DropOff_Radius 0x9F8D00 takes the

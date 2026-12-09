@@ -157,8 +157,8 @@ AudibleSoundClass::AudibleSoundClass (void)
 		m_Pan (0.5F),
 		m_LoopCount (1),
 		m_LoopsLeft (0),
-		m_Unknown7C (4),
-		m_Unknown80 (-1),
+		m_MaxInstances (4),
+		m_InstanceGroup (-1),
 		m_Type (TYPE_SOUND_EFFECT),
 		m_FadeType (FADE_NONE),
 		m_FadeTimer (0),
@@ -199,8 +199,8 @@ AudibleSoundClass::AudibleSoundClass (const AudibleSoundClass &src)
 		m_Pan (0.5F),
 		m_LoopCount (1),
 		m_LoopsLeft (0),
-		m_Unknown7C (4),
-		m_Unknown80 (-1),
+		m_MaxInstances (4),
+		m_InstanceGroup (-1),
 		m_Type (TYPE_SOUND_EFFECT),
 		m_FadeType (FADE_NONE),
 		m_FadeTimer (0),		
@@ -264,8 +264,8 @@ AudibleSoundClass::operator= (const AudibleSoundClass &src)
 	m_VirtualChannel	= src.m_VirtualChannel;
 	m_LoopCount			= src.m_LoopCount;
 	m_LoopsLeft			= src.m_LoopsLeft;
-	m_Unknown7C			= src.m_Unknown7C;
-	m_Unknown80			= src.m_Unknown80;
+	m_MaxInstances			= src.m_MaxInstances;
+	m_InstanceGroup			= src.m_InstanceGroup;
 	m_Length				= src.m_Length;
 	m_CurrentPosition	= src.m_CurrentPosition;
 	m_bDirty				= src.m_bDirty;
