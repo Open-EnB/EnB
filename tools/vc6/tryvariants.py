@@ -20,18 +20,24 @@ sys.path.insert(0, HERE)
 import importer  # noqa: E402
 
 
+def tree_file(lib, name):
+    """The tree file NAME of library LIB (NAME relative to the library's folder, any case, `/` or `\\`,
+    e.g. client/ui_friends.cpp); SystemExit when there is none. trydiff.py uses it too."""
+    sub, base = os.path.split(name.replace('\\', '/'))
+    folder = os.path.join(importer.dest(lib), sub)
+    real = [os.path.join(sub, x) for x in os.listdir(folder) if x.lower() == base.lower()] if os.path.isdir(folder) else []
+    if not real:
+        raise SystemExit(f'{lib}/{name}: no such file in the tree')
+    return os.path.join(importer.dest(lib), real[0])
+
+
 def main():
     if len(sys.argv) != 4:
         raise SystemExit(__doc__)
     lib, name, spec = sys.argv[1:4]
     importer.hold_lock()  # it edits a tree file and writes WORK
     variants = runpy.run_path(spec)['V']
-    sub, base = os.path.split(name.replace('\\', '/'))
-    folder = os.path.join(importer.dest(lib), sub)
-    real = [os.path.join(sub, x) for x in os.listdir(folder) if x.lower() == base.lower()] if os.path.isdir(folder) else []
-    if not real:
-        raise SystemExit(f'{lib}/{name}: no such file in the tree')
-    path = os.path.join(importer.dest(lib), real[0])
+    path = tree_file(lib, name)
     orig = open(path, encoding='latin1', newline='').read()
     nl = '\r\n' if '\r\n' in orig else '\n'
 
