@@ -51,8 +51,9 @@ void Unknown_477E20(std::vector<Vector3> verts);
 
 // NAME 2: a quad's four corners at a height into the sea's vertex list. A macro: Render 0x474B30 inlines all 36 Adds and
 // calls the DX8 setters at its end out of line; through an inline function the extra level leaves the Adds out of line
+// The corner is the caller's one Vector3 q_ (Render keeps every quad's corner in one frame slot)
 #define Add_Sea_Quad(quads, x, y, dx, dy, z) do { \
-	Vector3 q_((x), (y), (z)); \
+	q_.Set((x), (y), (z)); \
 	(quads).Add(q_); \
 	(quads).Add(Vector3(q_.X + (dx), q_.Y, q_.Z)); \
 	(quads).Add(Vector3(q_.X + (dx), q_.Y + (dy), q_.Z)); \
@@ -182,6 +183,7 @@ LandPatchRecordClass::~LandPatchRecordClass(void)
 // order (Field's scales before p's corner), register choices in the patch loop's Adds and the records passes (ebp = 3)
 void LandClass::Render(RenderInfoClass &rinfo)
 {
+	Vector3 q_;  // NAME 2 builder: sea quad corner (one slot for all 9 Add_Sea_Quad sites, client frame)
 	DX8Wrapper::Set_Texture(0, LightmapTextures[FrontLightmap]);
 	DX8Wrapper::Set_Texture(1, DetailTexture);
 	DX8Wrapper::Set_Shader(Shader);
