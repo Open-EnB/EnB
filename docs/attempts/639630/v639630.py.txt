@@ -1,0 +1,41 @@
+HYPOTHESIS = ("0x639630: LV levers 4 / if-else over an early exit: the D4 walk's last else arm reloads savatar->Unknown14 "
+              "into ebp in ours, ecx in the client; a named bool test or an early continue changes the arm's "
+              "lifetime / block order")
+FILE = 'app/client/ui_starbase.cpp'
+SYMBOL = 'StarbaseInterface::Unknown_639630'
+ADDRESS = 0x639630
+T = "\t"
+COND = "Unknown_Is_Shown(savatar->Unknown14) && Unknown_63BA70(UnknownC0.D->Avatar.Peek(), savatar->Avatar.Peek(), 6.0f)"
+HEAD = T * 3 + "if (" + COND + ") {\n"
+TAIL = (T * 3 + "} else {\n" +
+        T * 4 + "savatar->Unknown14->Enable(false);\n" +
+        T * 3 + "}\n" +
+        T * 2 + "}\n" +
+        T * 1 + "}\n}\n")
+BODY = (T * 4 + "if (!busy) {\n" +
+        T * 5 + "sclient->Mouse->Set_Cursor(5);\n" +
+        T * 4 + "}\n" +
+        T * 4 + "if (!savatar->Unknown_633010() && !Unknown_63E8F0(savatar->Unknown00)) {\n" +
+        T * 5 + "UnknownB0->Unknown_6A0E80(\"\");\n" +
+        T * 5 + "savatar->Unknown14->Enable(true);\n" +
+        T * 4 + "} else {\n" +
+        T * 5 + "UnknownB0->Unknown_6A0E80(\"Busy\");\n" +
+        T * 5 + "savatar->Unknown14->Enable(false);\n" +
+        T * 4 + "}\n")
+OLD = HEAD + BODY + TAIL
+END = T * 2 + "}\n" + T * 1 + "}\n}\n"
+FORMS = {
+    'near_bool': [(OLD, T * 3 + "bool reach = " + COND + "; if (reach) {\n" + BODY + TAIL)],
+    'continue': [(OLD, T * 3 + "if (!(" + COND + ")) { savatar->Unknown14->Enable(false); continue; }\n" + BODY +
+                  "\n\n\n" + END)],
+    'far_bool_continue': [(OLD, T * 3 + "bool unreachable = !(" + COND + "); if (unreachable) { savatar->Unknown14->Enable(false); continue; }\n" + BODY +
+                           "\n\n\n" + END)],
+    'else_first': [(OLD, T * 3 + "if (!(" + COND + ")) { savatar->Unknown14->Enable(false);\n" +
+                    T * 3 + "} else {\n" + BODY.split("\n", 1)[1] + T * 4 + "if (!busy) sclient->Mouse->Set_Cursor(5);\n" + "\n" + END)],
+}
+# else_first: the body's first three lines (the busy test) become one line, keeping the count
+FORMS['else_first'] = [(OLD, T * 3 + "if (!(" + COND + ")) { savatar->Unknown14->Enable(false);\n" +
+                        T * 3 + "} else {\n" +
+                        T * 4 + "if (!busy) sclient->Mouse->Set_Cursor(5);\n" +
+                        "".join(l + "\n" for l in BODY.split("\n")[3:-1]) +
+                        T * 3 + "}\n" + "\n\n\n" + END)]

@@ -1,0 +1,72 @@
+HYPOTHESIS = ("0x514010: LV lever 1 (jump-threaded bool): the client's second switch has case 0 / 5 falling out of the "
+              "dispatch into the shared return; a flag set in the switch and tested after it (threaded by VC6) puts "
+              "that block after the dispatch")
+FILE = 'app/client/mainview.cpp'
+SYMBOL = 'MainViewClass::On_View_Mode_Changed'
+ADDRESS = 0x514010
+SW2 = ("\tswitch (newmode) {\n"
+       "\t\tcase 0:\n"
+       "\t\tcase 5:\n"
+       "\t\t\tCpit->Activate();\n"
+       "\t\t\tDebris->Activate();\n"
+       "\t\t\tbreak;\n"
+       "\t\tcase 1:\n"
+       "\t\t\tCpit->Activate();\n"
+       "\t\t\tDebris->Deactivate();\n"
+       "\t\t\tif (Land) Scene->Add_Render_Object(Land);\n"
+       "\t\t\tbreak;\n"
+       "\t}\n")
+EQ = "\tif (oldmode == newmode) return;\n"
+FLAG_AFTER = ("\tbool space = false;\n"
+              "\tswitch (newmode) {\n"
+              "\t\tcase 0:\n"
+              "\t\tcase 5:\n"
+              "\t\t\tspace = true;\n"
+              "\t\t\tbreak;\n"
+              "\t\tcase 1:\n"
+              "\t\t\tCpit->Activate();\n"
+              "\t\t\tDebris->Deactivate();\n"
+              "\t\t\tif (Land) Scene->Add_Render_Object(Land);\n"
+              "\t\t\tbreak;\n"
+              "\t}\n"
+              "\tif (space) {\n"
+              "\t\tCpit->Activate();\n"
+              "\t\tDebris->Activate();\n"
+              "\t}\n")
+FLAG_AFTER_C1 = ("\tbool space = false;\n"
+                 "\tswitch (newmode) {\n"
+                 "\t\tcase 1:\n"
+                 "\t\t\tCpit->Activate();\n"
+                 "\t\t\tDebris->Deactivate();\n"
+                 "\t\t\tif (Land) Scene->Add_Render_Object(Land);\n"
+                 "\t\t\tbreak;\n"
+                 "\t\tcase 0:\n"
+                 "\t\tcase 5:\n"
+                 "\t\t\tspace = true;\n"
+                 "\t\t\tbreak;\n"
+                 "\t}\n"
+                 "\tif (space) {\n"
+                 "\t\tCpit->Activate();\n"
+                 "\t\tDebris->Activate();\n"
+                 "\t}\n")
+FLAG_LAND = ("\tbool land = false;\n"
+             "\tswitch (newmode) {\n"
+             "\t\tcase 0:\n"
+             "\t\tcase 5:\n"
+             "\t\t\tCpit->Activate();\n"
+             "\t\t\tDebris->Activate();\n"
+             "\t\t\tbreak;\n"
+             "\t\tcase 1:\n"
+             "\t\t\tCpit->Activate();\n"
+             "\t\t\tDebris->Deactivate();\n"
+             "\t\t\tland = true;\n"
+             "\t\t\tbreak;\n"
+             "\t}\n"
+             "\tif (land && Land) Scene->Add_Render_Object(Land);\n")
+FORMS = {
+    'flag_after': [(SW2, FLAG_AFTER)],
+    'flag_after_c1': [(SW2, FLAG_AFTER_C1)],
+    'flag_land': [(SW2, FLAG_LAND)],
+    'flag_after_top': [(SW2, FLAG_AFTER.replace("\tbool space = false;\n", "")),
+                       (EQ, "\tbool space = false;\n" + EQ)],
+}

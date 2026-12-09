@@ -1,0 +1,69 @@
+HYPOTHESIS = ("0x769680 (and 0x769500's form): the flag store once after the switch (LV lever 3, a single post-switch "
+              "trailing store) in place of a store per arm: VC6 duplicates the return block into each case, and the "
+              "shared block's reference to 1 is the top-level reference N29's probe showed promotes 1 into ebx")
+FILE = 'app/client/tasks/tsk_login.cpp'
+SYMBOL = 'LoginTaskClass::Go_Back_Step'
+ADDRESS = 0x769680
+T = "\t"
+C278 = T * 4 + "Step = 1; Unknown0014 = true;\n" + T * 4 + "break;\n\n" + T * 3 + "default:\n"
+C278_NEW = T * 4 + "Step = 1;\n" + T * 4 + "break;\n\n" + T * 3 + "default:\n"
+DEF = (T * 4 + "G_ASSERT(!\"Unknown state in LoginTaskClass::Go_Back_Step\");\n" +
+       T * 4 + "Unknown0014 = true;\n" + T * 4 + "break;\n" + T * 2 + "}\n" + T + "}\n}\n")
+DEF_NEW = (T * 4 + "G_ASSERT(!\"Unknown state in LoginTaskClass::Go_Back_Step\");\n" +
+           "\n" + T * 4 + "break;\n" + T * 2 + "} Unknown0014 = true;\n" + T + "}\n}\n")
+DEF_NEW_BRK = (T * 4 + "G_ASSERT(!\"Unknown state in LoginTaskClass::Go_Back_Step\");\n" +
+               "\n" + "\n" + T * 2 + "} Unknown0014 = true;\n" + T + "}\n}\n")
+
+
+def plain(pairs):
+    return [(T * 4 + "LoginTaskClass::Set_Step(%d, false);\n" % n + T * 4 + "break;\n\n" + T * 3 + "case %d:\n" % c,
+             T * 4 + "Step = %d;\n" % n + T * 4 + "break;\n\n" + T * 3 + "case %d:\n" % c) for n, c in pairs]
+
+
+PLAIN = plain([(17, 1), (0, 3), (2, 4), (3, 5), (6, 6), (4, 2)])
+FORMS = {
+    'trail_flag': [(C278, C278_NEW), (DEF, DEF_NEW)],
+    'trail_flag_nobreak': [(C278, C278_NEW), (DEF, DEF_NEW_BRK)],
+    'trail_flag_plain': [(C278, C278_NEW), (DEF, DEF_NEW)] + PLAIN,
+    'flag_first': [(C278, C278_NEW), (DEF, DEF_NEW.replace("} Unknown0014 = true;", "}")),
+                   (T * 2 + "Previous_Step = Step;\n" + T * 2 + "switch (Step) {\n" + T * 3 + "case 0:\n" + T * 4 + "LoginTaskClass::Set_Step(17",
+                    T * 2 + "Previous_Step = Step; Unknown0014 = true;\n" + T * 2 + "switch (Step) {\n" + T * 3 + "case 0:\n" + T * 4 + "LoginTaskClass::Set_Step(17")] ,
+}
+
+
+def ret(pairs):
+    return [(T * 4 + "LoginTaskClass::Set_Step(%d, false);\n" % n + T * 4 + "break;\n\n" + T * 3 + "case %d:\n" % c,
+             T * 4 + "LoginTaskClass::Set_Step(%d, false);\n" % n + T * 4 + "return;\n\n" + T * 3 + "case %d:\n" % c) for n, c in pairs]
+
+
+RET = ret([(17, 1), (0, 3), (2, 4), (3, 5), (6, 6), (4, 2)])
+FORMS = {
+    'trail_ret': [(C278, C278_NEW), (DEF, DEF_NEW)] + RET,
+    'trail_ret_defkeep': [(C278, C278_NEW), (DEF, DEF.replace("\t\t\t\tUnknown0014 = true;\n\t\t\t\tbreak;\n", "\t\t\t\tUnknown0014 = true;\n\t\t\t\treturn;\n").replace("\t\t}\n\t}\n}\n", "\t\t} Unknown0014 = true;\n\t}\n}\n"))] + RET,
+}
+
+C278_FLAG = T * 4 + "Step = 1; set = true;\n" + T * 4 + "break;\n\n" + T * 3 + "default:\n"
+DEF_FLAG = (T * 4 + "G_ASSERT(!\"Unknown state in LoginTaskClass::Go_Back_Step\");\n" +
+            T * 4 + "set = true;\n" + T * 4 + "break;\n" + T * 2 + "} if (set) Unknown0014 = true;\n" + T + "}\n}\n")
+PREV = T * 2 + "Previous_Step = Step;\n" + T * 2 + "switch (Step) {\n" + T * 3 + "case 0:\n" + T * 4 + "LoginTaskClass::Set_Step(17"
+FORMS = {
+    'flag_bool': [(C278, C278_FLAG), (DEF, DEF_FLAG),
+                  (PREV, PREV.replace("Previous_Step = Step;", "Previous_Step = Step; bool set = false;"))],
+    'flag_bool_cases': [(C278, C278_FLAG), (DEF, DEF_FLAG),
+                        (PREV, PREV.replace("Previous_Step = Step;", "Previous_Step = Step; bool set = false;"))] +
+                       [(a, b.replace("Set_Step(%s" % b.split("Set_Step(")[1].split(",")[0], "Set_Step(%s" % b.split("Set_Step(")[1].split(",")[0]).replace("break;", "set = false; break;", 1)) for a, b in RET],
+    'explicit_trail': [(C278, C278_NEW), (DEF, DEF_NEW)] +
+                      [(a, b.replace("LoginTaskClass::Set_Step(", "Unknown0014 = true; Step = (").replace(", false);", ");").replace("return;", "break;")) for a, b in RET],
+}
+
+NEXT = [(a, b.replace("LoginTaskClass::Set_Step(", "next = (").replace(", false);", ");").replace("return;", "break;")) for a, b in RET]
+PREV_NEXT = (PREV, PREV.replace("Previous_Step = Step;", "Previous_Step = Step; int next;"))
+C278_RET = T * 4 + "Step = 1; Unknown0014 = true;\n" + T * 4 + "return;\n\n" + T * 3 + "default:\n"
+DEF_RET = (T * 4 + "G_ASSERT(!\"Unknown state in LoginTaskClass::Go_Back_Step\");\n" +
+           T * 4 + "Unknown0014 = true;\n" + T * 4 + "return;\n" + T * 2 + "} LoginTaskClass::Set_Step(next, false);\n" + T + "}\n}\n")
+C278_NEXT = T * 4 + "next = 1;\n" + T * 4 + "break;\n\n" + T * 3 + "default:\n"
+FORMS = {
+    'next_call': [PREV_NEXT, (C278, C278_RET), (DEF, DEF_RET)] + NEXT,
+    'next_call_278': [PREV_NEXT, (C278, C278_NEXT), (DEF, DEF_RET)] + NEXT,
+    'next_call_direct': [PREV_NEXT, (C278, C278_RET), (DEF, DEF_RET.replace("LoginTaskClass::Set_Step(next, false);", "Unknown0014 = true; Step = next;"))] + NEXT,
+}
