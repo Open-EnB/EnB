@@ -10,8 +10,8 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 5 | the client names it (a string, RTTI, an assert, `__FILE__`, the thunk order) | 4884 | 206 |
 | 4 | unused | 0 | 0 |
 | 3 | two models agree, and the name follows the conventions | 6027 | 25 |
-| 2 | one namer's description of what it is or does | 13246 | 2934 |
-| 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 16276 | 4273 |
+| 2 | one namer's description of what it is or does | 13270 | 2933 |
+| 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 16271 | 4270 |
 
 ## For review (score 3 and below)
 
@@ -573,7 +573,8 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown14` | `app/client/cammod_chase.h:35` | untagged neutral name |
 | 1 | `ObjectID` | `app/client/cammod_chase.h:38` | neutral |
 | 1 | `Unknown24` | `app/client/cammod_chase.h:39` | untagged neutral name |
-| 1 | `Unknown34` | `app/client/cammod_chase.h:40` | untagged neutral name |
+| 1 | `Unknown34` | `app/client/cammod_chase.h:40` | neutral: set while the module is active, its meaning not shown |
+| 1 | `Get_Unknown34` | `app/client/cammod_chase.h:40` | neutral: set while the module is active, its meaning not shown |
 | 1 | `Unknown_Inline_Platform` | `app/client/charview.cpp:32` | untagged neutral name |
 | 1 | `Unknown06C` | `app/client/charview.cpp:143` | untagged neutral name |
 | 1 | `Unknown070` | `app/client/charview.cpp:144` | untagged neutral name |
@@ -5070,7 +5071,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_Resume_All` | `app/client/sclient.cpp:1295` | untagged neutral name |
 | 1 | `Unknown6C` | `app/client/sclient.cpp:1301` | untagged neutral name |
 | 1 | `Unknown_74BFB0` | `app/client/sclient.cpp:1314` | untagged neutral name |
-| 1 | `Unknown_Chase_Flag` | `app/client/sclient.cpp:2061` | neutral: (D10) |
 | 1 | `SpaceClientClass::Unknown_744C10` | `app/client/sclient.cpp:2064` | neutral: a placeholder kept (sclient.h's; moved to the client's order only) |
 | 1 | `Unknown_78` | `app/client/sclient.cpp:2071` | untagged neutral name |
 | 1 | `SpaceClientClass::Unknown_744E50` | `app/client/sclient.cpp:2088` | neutral: a placeholder kept (sclient.h's; moved to the client's order only) |
@@ -5186,9 +5186,9 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_81C380` | `app/client/sclient.cpp:4671` | untagged neutral name |
 | 1 | `Unknown_74E580` | `app/client/sclient.cpp:4738` | untagged neutral name |
 | 1 | `Unknown119C` | `app/client/sclient.cpp:4749` | untagged neutral name |
-| 1 | `Unknown_74E710` | `app/client/sclient.cpp:4755` | untagged neutral name |
+| 1 | `SpaceClientClass::Unknown_74E710` | `app/client/sclient.cpp:4755` | neutral: the packet's fields |
 | 1 | `Unknown11AC` | `app/client/sclient.cpp:4769` | untagged neutral name |
-| 1 | `Unknown_74EB00` | `app/client/sclient.cpp:4793` | untagged neutral name |
+| 1 | `SpaceClientClass::Unknown_74EB00` | `app/client/sclient.cpp:4793` | neutral: the packet's fields |
 | 1 | `Unknown120C` | `app/client/sclient.cpp:4797` | untagged neutral name |
 | 1 | `timedlist` | `app/client/sclient.cpp:4991` | 0x74EB00's queue |
 | 1 | `Unknown_74FA30` | `app/client/sclient.cpp:5025` | untagged neutral name |
@@ -5335,13 +5335,8 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_750F70` | `app/client/sclient.h:128` | untagged neutral name |
 | 1 | `text` | `app/client/sclient.h:129` | neutral: parameter of Unknown_74D990 |
 | 1 | `a` | `app/client/sclient.h:129` | neutral: parameter of Unknown_74D990 |
-| 1 | `message` | `app/client/sclient.h:130` | the packet's fields |
-| 1 | `id` | `app/client/sclient.h:130` | the packet's fields |
-| 1 | `type` | `app/client/sclient.h:130` | the packet's fields |
-| 1 | `Unknown_74E710` | `app/client/sclient.h:130` | untagged neutral name |
-| 1 | `type` | `app/client/sclient.h:131` | the packet's fields |
-| 1 | `id` | `app/client/sclient.h:131` | the packet's fields |
-| 1 | `Unknown_74EB00` | `app/client/sclient.h:131` | untagged neutral name |
+| 1 | `Unknown_74E710` | `app/client/sclient.h:130` | neutral: the packet's fields |
+| 1 | `Unknown_74EB00` | `app/client/sclient.h:131` | neutral: the packet's fields |
 | 1 | `points_total` | `app/client/sclient.h:132` | the packet's fields |
 | 1 | `points_spent` | `app/client/sclient.h:132` | the packet's fields |
 | 1 | `Unknown_751460` | `app/client/sclient.h:132` | untagged neutral name |
@@ -5380,8 +5375,8 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `arg` | `app/client/sclient.h:149` | what the handler passes |
 | 1 | `Unknown_74DFF0` | `app/client/sclient.h:149` | untagged neutral name |
 | 1 | `Unknown119C` | `app/client/sclient.h:153` | untagged neutral name |
-| 1 | `Unknown11AC` | `app/client/sclient.h:154` | untagged neutral name |
-| 1 | `Unknown120C` | `app/client/sclient.h:155` | untagged neutral name |
+| 1 | `Unknown11AC` | `app/client/sclient.h:154` | the confirmed actions' ids by type (0x74E710) |
+| 1 | `Unknown120C` | `app/client/sclient.h:155` | the timed actions' ids by type (0x74EB00) |
 | 1 | `Unknown126C` | `app/client/sclient.h:156` | untagged neutral name |
 | 1 | `Unknown1270` | `app/client/sclient.h:157` | untagged neutral name |
 | 1 | `LoginUnknown18Class` | `app/client/sclient.h:158` | untagged neutral name |
@@ -16148,7 +16143,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `v` | `app/shared/unknown_474530.cpp:139` | neutral |
 | 1 | `u` | `app/shared/unknown_474530.cpp:142` | neutral |
 | 1 | `Unknown1C` | `app/shared/unknown_474530.cpp:156` | untagged neutral name |
-| 1 | `Unknown11` | `app/shared/unknown_474530.cpp:195` | untagged neutral name |
+| 1 | `Unknown11` | `app/shared/unknown_474530.cpp:196` | untagged neutral name |
 | 1 | `i` | `app/shared/unknown_474530.cpp:414` | neutral |
 | 1 | `unknown_480b10.h` | `app/shared/unknown_480b10.h:16` | no assert or __FILE__ names the file |
 | 1 | `SplineLightClass` | `app/shared/unknown_480b10.h:26` | a LightClass driven by splines (descriptive, D10; no RTTI names it) |
@@ -20087,6 +20082,8 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `on` | `app/client/sclient.cpp:962` | builder: parameter of SpaceClientClass::Set_Debug_Mode |
 | 2 | `key` | `app/client/sclient.cpp:1100` | builder |
 | 2 | `option` | `app/client/sclient.cpp:1117` | builder |
+| 2 | `bridge` | `app/client/sclient.cpp:1153` | builder: the bridge flag toggled through a reference: VC6 rereads CurrentCameraMode and Unknown28 at the test as the client (DV7 2026-12-09; was two volatile casts, D302) |
+| 2 | `bridge` | `app/client/sclient.cpp:1153` | builder: parameter of bridge |
 | 2 | `node` | `app/client/sclient.cpp:1192` | builder |
 | 2 | `enode` | `app/client/sclient.cpp:1202` | builder |
 | 2 | `next` | `app/client/sclient.cpp:1204` | builder |
@@ -20107,7 +20104,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `SpaceClientClass::Remove_Object` | `app/client/sclient.cpp:2050` | builder: ClientClass's slot |
 | 2 | `id` | `app/client/sclient.cpp:2050` | builder: parameter of SpaceClientClass::Remove_Object |
 | 2 | `object` | `app/client/sclient.cpp:2052` | builder |
-| 2 | `chase` | `app/client/sclient.cpp:2061` | builder: parameter of Unknown_Chase_Flag |
 | 2 | `scene` | `app/client/sclient.cpp:2067` | builder |
 | 2 | `mode` | `app/client/sclient.cpp:2079` | builder |
 | 2 | `fov` | `app/client/sclient.cpp:2085` | builder |
@@ -20187,22 +20183,34 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `dialog` | `app/client/sclient.cpp:4745` | builder |
 | 2 | `dialog` | `app/client/sclient.cpp:4745` | builder: parameter of dialog |
 | 2 | `ACTIONTYPE_MAX` | `app/client/sclient.cpp:4752` | builder: the assert's (Unknown120C's two queues) |
+| 2 | `message` | `app/client/sclient.cpp:4755` | builder: parameter of SpaceClientClass::Unknown_74E710 |
+| 2 | `id` | `app/client/sclient.cpp:4755` | builder: parameter of SpaceClientClass::Unknown_74E710 |
+| 2 | `type` | `app/client/sclient.cpp:4755` | builder: parameter of SpaceClientClass::Unknown_74E710 |
 | 2 | `dialog` | `app/client/sclient.cpp:4765` | builder |
 | 2 | `dialog` | `app/client/sclient.cpp:4765` | builder: parameter of dialog |
+| 2 | `type` | `app/client/sclient.cpp:4793` | builder: parameter of SpaceClientClass::Unknown_74EB00 |
+| 2 | `id` | `app/client/sclient.cpp:4793` | builder: parameter of SpaceClientClass::Unknown_74EB00 |
 | 2 | `dialog` | `app/client/sclient.cpp:4808` | builder |
 | 2 | `dialog` | `app/client/sclient.cpp:4808` | builder: parameter of dialog |
 | 2 | `panel` | `app/client/sclient.cpp:4914` | builder |
 | 2 | `dialog` | `app/client/sclient.cpp:4982` | builder |
 | 2 | `dialog` | `app/client/sclient.cpp:4982` | builder: parameter of dialog |
+| 2 | `confirmedlist` | `app/client/sclient.cpp:4991` | builder: 0x74E710's queue |
+| 2 | `it` | `app/client/sclient.cpp:5005` | builder: the id's place in the timed queue |
 | 2 | `dialog` | `app/client/sclient.cpp:5032` | builder |
 | 2 | `dialog` | `app/client/sclient.cpp:5032` | builder: parameter of dialog |
 | 2 | `confirmedlist` | `app/client/sclient.cpp:5035` | builder: the FAIL_IF's |
+| 2 | `id` | `app/client/sclient.cpp:5050` | builder: the first confirmed id and its place in the timed queue |
+| 2 | `it` | `app/client/sclient.cpp:5050` | builder: the first confirmed id and its place in the timed queue |
 | 2 | `confirmedlist` | `app/client/sclient.cpp:5070` | builder: the FAIL_IFs' |
 | 2 | `chat_panel` | `app/client/sclient.cpp:5070` | builder: the FAIL_IFs' |
+| 2 | `id` | `app/client/sclient.cpp:5078` | builder: the first confirmed id and its place in the timed queue |
+| 2 | `it` | `app/client/sclient.cpp:5078` | builder: the first confirmed id and its place in the timed queue |
 | 2 | `panel` | `app/client/sclient.cpp:5095` | builder |
 | 2 | `Sample2DNames` | `app/client/sclient.cpp:5116` | what it holds |
 | 2 | `Sample3DNames` | `app/client/sclient.cpp:5117` | what it holds |
 | 2 | `confirmedlist` | `app/client/sclient.cpp:5183` | builder: the G_ASSERT's |
+| 2 | `it` | `app/client/sclient.cpp:5188` | builder: the id's place in the timed queue |
 | 2 | `t` | `app/client/sclient.cpp:5236` | builder: the set IsIncapacitated field |
 | 2 | `lego` | `app/client/sclient.cpp:5258` | builder |
 | 2 | `sender` | `app/client/sclient.cpp:5305` | builder |
@@ -20238,6 +20246,11 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `id` | `app/client/sclient.h:120` | builder: parameter of Get_Avatar_Object |
 | 2 | `Unknown_74D990` | `app/client/sclient.h:129` | builder: was color (what MESSAGE_STRING passes) |
 | 2 | `chat_type` | `app/client/sclient.h:129` | builder: parameter of Unknown_74D990 |
+| 2 | `message` | `app/client/sclient.h:130` | builder: parameter of Unknown_74E710 |
+| 2 | `id` | `app/client/sclient.h:130` | builder: parameter of Unknown_74E710 |
+| 2 | `type` | `app/client/sclient.h:130` | builder: parameter of Unknown_74E710 |
+| 2 | `type` | `app/client/sclient.h:131` | builder: parameter of Unknown_74EB00 |
+| 2 | `id` | `app/client/sclient.h:131` | builder: parameter of Unknown_74EB00 |
 | 2 | `reset` | `app/client/sclient.h:146` | true sets every sample name to NONE |
 | 2 | `elevation` | `app/client/sclient.h:147` | what SectorSoundClass::Update compares with the ini's MaxElevation |
 | 2 | `Get_Avatar_Description` | `app/client/sclient.h:151` | builder: what it returns |
@@ -26641,13 +26654,12 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `Name` | `app/shared/attrib_dir_collective.h:115` | what it holds |
 | 2 | `MemberCallbackClass` | `app/shared/attrib_dir_collective.h:120` | what it is |
 | 2 | `MemberStruct` | `app/shared/attrib_dir_collective.h:130` | what it holds |
-| 2 | `MemberStruct` | `app/shared/attrib_dir_collective.h:132` | builder: the struct's constructor |
-| 2 | `Add_Destination` | `app/shared/attrib_dir_collective.h:143` | what it does |
-| 2 | `Add_Member` | `app/shared/attrib_dir_collective.h:144` | what it does |
-| 2 | `Remove_Member` | `app/shared/attrib_dir_collective.h:145` | what it does |
-| 2 | `Link` | `app/shared/attrib_dir_collective.h:146` | what it does |
-| 2 | `Detach_Owned_Mods` | `app/shared/attrib_dir_collective.h:147` | what it does |
-| 2 | `Dir` | `app/shared/attrib_dir_collective.h:151` | what it holds |
+| 2 | `Add_Destination` | `app/shared/attrib_dir_collective.h:142` | what it does |
+| 2 | `Add_Member` | `app/shared/attrib_dir_collective.h:143` | what it does |
+| 2 | `Remove_Member` | `app/shared/attrib_dir_collective.h:144` | what it does |
+| 2 | `Link` | `app/shared/attrib_dir_collective.h:145` | what it does |
+| 2 | `Detach_Owned_Mods` | `app/shared/attrib_dir_collective.h:146` | what it does |
+| 2 | `Dir` | `app/shared/attrib_dir_collective.h:150` | what it holds |
 | 2 | `unknown` | `app/shared/auxdata/aux_decoration.h:29` | builder: parameter of DecoAuxDataClass |
 | 2 | `unknown` | `app/shared/auxdata/aux_decoration.h:37` | builder: parameter of DecoAuxDataClass::DecoAuxDataClass |
 | 2 | `name` | `app/shared/auxdata/aux_faction.h:25` | builder: parameter of DeltaFaction::DeltaFaction |
@@ -28125,7 +28137,15 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `Overlap` | `app/shared/px.cpp:267` | what it tests |
 | 2 | `Overlap` | `app/shared/px.cpp:597` | Overlap(a, b) over corners |
 | 2 | `Move` | `app/shared/px.cpp:607` | unlinks e on axis i and links it before next |
-| 2 | `PxBoxAccess::Exit` | `app/shared/px.cpp:623` | the On_Exit pair |
+| 2 | `box` | `app/shared/px.cpp:617` | builder: parameter of PxBoxAccess::Enter |
+| 2 | `other` | `app/shared/px.cpp:617` | builder: parameter of PxBoxAccess::Enter |
+| 2 | `box_wants` | `app/shared/px.cpp:617` | builder: parameter of PxBoxAccess::Enter |
+| 2 | `other_wants` | `app/shared/px.cpp:617` | builder: parameter of PxBoxAccess::Enter |
+| 2 | `PxBoxAccess::Exit` | `app/shared/px.cpp:623` | builder: the On_Exit pair |
+| 2 | `box` | `app/shared/px.cpp:623` | builder: parameter of PxBoxAccess::Exit |
+| 2 | `other` | `app/shared/px.cpp:623` | builder: parameter of PxBoxAccess::Exit |
+| 2 | `box_wants` | `app/shared/px.cpp:623` | builder: parameter of PxBoxAccess::Exit |
+| 2 | `other_wants` | `app/shared/px.cpp:623` | builder: parameter of PxBoxAccess::Exit |
 | 2 | `Notify_Once` | `app/shared/px.cpp:631` | what it does (the five lower_bound + insert sites) |
 | 2 | `px.h` | `app/shared/px.h:14` | provisional header name (px.cpp's) |
 | 2 | `PxEnd` | `app/shared/px.h:25` | a box's low or high end in the sorted lists |
@@ -29093,12 +29113,11 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `vertex` | `app/shared/unknown_474530.cpp:129` | builder |
 | 2 | `height` | `app/shared/unknown_474530.cpp:135` | builder |
 | 2 | `LandPatchRecordClass::LandPatchRecordClass` | `app/shared/unknown_474530.cpp:152` | builder |
-| 2 | `q_` | `app/shared/unknown_474530.cpp:186` | builder: sea quad corner (one slot for all 9 Add_Sea_Quad sites, client frame) |
-| 2 | `sz` | `app/shared/unknown_474530.cpp:206` | builder |
-| 2 | `sy` | `app/shared/unknown_474530.cpp:207` | builder |
-| 2 | `sx` | `app/shared/unknown_474530.cpp:208` | builder |
-| 2 | `tm` | `app/shared/unknown_474530.cpp:209` | builder |
-| 2 | `id` | `app/shared/unknown_474530.cpp:289` | builder |
+| 2 | `q_` | `app/shared/unknown_474530.cpp:187` | builder: sea quad corner (one slot for all 9 Add_Sea_Quad sites, client frame) |
+| 2 | `vertical_scale` | `app/shared/unknown_474530.cpp:207` | builder |
+| 2 | `y_spacing` | `app/shared/unknown_474530.cpp:208` | builder |
+| 2 | `x_spacing` | `app/shared/unknown_474530.cpp:209` | builder |
+| 2 | `tm` | `app/shared/unknown_474530.cpp:210` | builder |
 | 2 | `LandClass::Generate_Index_Buffers` | `app/shared/unknown_474530.cpp:372` | builder |
 | 2 | `size` | `app/shared/unknown_474530.cpp:372` | builder: parameter of LandClass::Generate_Index_Buffers |
 | 2 | `level` | `app/shared/unknown_474530.cpp:374` | builder |
@@ -34678,7 +34697,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 3 | `Owner` | `app/shared/attrib_dir_collective.h:102` | agree qwen+sonnet: as AttribModValueClass |
 | 3 | `Function` | `app/shared/attrib_dir_collective.h:116` | agree qwen+sonnet: what it holds |
 | 3 | `Member` | `app/shared/attrib_dir_collective.h:126` | agree qwen+sonnet: what it holds |
-| 3 | `Callback` | `app/shared/attrib_dir_collective.h:134` | agree qwen+sonnet: what it holds |
+| 3 | `Callback` | `app/shared/attrib_dir_collective.h:133` | agree qwen+sonnet: what it holds |
 | 3 | `Policy` | `app/shared/auxdata/auxdata.h:62` | agree qwen+sonnet: describes what it does |
 | 3 | `PolicyState` | `app/shared/auxdata/auxdata.h:63` | agree qwen+sonnet; was UnknownA4 |
 | 3 | `Clear` | `app/shared/auxdata/bitset.h:34` | agree qwen+sonnet: describes what it does |
