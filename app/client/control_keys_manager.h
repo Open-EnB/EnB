@@ -156,10 +156,10 @@ public:
 
 	SpaceClientClass *Client;									// +0x00: Init's sclient (the constructor zeroes it)  // NAME 3 agree qwen+sonnet: what it holds
 	std::hash_map<unsigned int, ControlKeyDefStruct *> UserKeysMap;		// +0x04: the client's asserts, keyed by the key value; 100 buckets
-	static std::hash_map<std::string, std::auto_ptr<ControlKeyDefStruct> > _KeyDefinitions;	// 0xBE7BC8: the client's asserts
 	static std::vector<KeyMappingStruct> _DefaultPSW;					// 0xBE7BB8: the client's asserts
 	static std::vector<KeyMappingStruct> _DefaultSIM;					// 0xBE7C30: the client's asserts
 	static std::vector<KeyMappingStruct> DefaultUserKeys;					// 0xBE7BF8: keymap.ini's [Default] User section (Load_Key_Definitions), _DefaultPSW's copy without one  // NAME 3 agree qwen+sonnet; was _DefaultUser: what it holds
+	static std::hash_map<std::string, std::auto_ptr<ControlKeyDefStruct> > _KeyDefinitions;	// 0xBE7BC8: the client's asserts  // NAME 5 assert
 	static unsigned int _NumKeyDefs;								// 0xBE7C44: the client's asserts
 
 	std::vector<KeyMappingStruct> UserKeys;				// +0x1C: the client's asserts

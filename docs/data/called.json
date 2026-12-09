@@ -2618,6 +2618,9 @@
 "_wcslen": [
 "0xA2AD9D"
 ],
+"data:?$S17@?1??Peek_Instance@?$SingletonClass@VINIManager@@@@SAPAVINIManager@@XZ@4EA": [
+"0xC416CC"
+],
 "data:?$S6@?1??Wildcard@AuxDataName@@SAABVPermString@@XZ@4EA": [
 "0xBE3B28"
 ],
@@ -3945,6 +3948,9 @@
 ],
 "data:?id@?$numpunct@D@std@@2V0locale@2@A": [
 "0xC40F80"
+],
+"data:?instance@?1??Peek_Instance@?$SingletonClass@VINIManager@@@@SAPAVINIManager@@XZ@4V2@A": [
+"0xC416D8"
 ],
 "data:?m_EmptyString@StringClass@@0PADA": [
 "0xBC7730"

@@ -3481,12 +3481,12 @@ void AvatarClass::Clear_Walk_Paths(bool second)
 {
 	std::list<Matrix3D *>::iterator it;
 	if (second) {
-		for (it = Unknown324.begin(); it != Unknown324.end(); it++) {
+		for (it = Unknown324.begin(); it != Unknown324.end(); ++it) {
 			delete *it;
 		}
 		Unknown324.clear();
 	} else {
-		for (it = Unknown318.begin(); it != Unknown318.end(); it++) {
+		for (it = Unknown318.begin(); it != Unknown318.end(); ++it) {
 			delete *it;
 		}
 		Unknown318.clear();

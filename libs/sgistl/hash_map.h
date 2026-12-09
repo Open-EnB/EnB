@@ -83,6 +83,10 @@ public:
 template <class _T1, class _T2>
 inline void __construct(_T1* __p, const _T2& __value) { new ((void *)__p) _T1(__value); }  // NAME 5 thunk
 
+/* stl_construct.h's destroy(), named after __construct (the client has no copy out of line) */
+template <class _Tp>
+inline void __destroy(_Tp* __p) { __p->~_Tp(); }  // NAME 2: as __construct
+
 /* The buckets' allocator: VC6's allocator with SGI's static allocate(), which takes its memory as bytes
    (the client: n * 4, a negative count to 0, operator new), and SGI's construct */
 template<class _Ty> class _Bucket_allocator : public allocator<_Ty> {  // NAME 2: describes what it does

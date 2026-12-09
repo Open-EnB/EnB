@@ -12,11 +12,6 @@
 
 #include "..\input\inpkeys.h"	// 0x42B7E0, the key's text: it takes the kernel's event (its mangled name)
 
-struct ContextEqualStruct  // NAME 2: describes what it does (the SGI documentation's eqstr; strcmp inlined in 0x71ECD0)
-{
-	bool operator()(const char *a, const char *b) const { return strcmp(a, b) == 0; }
-}; struct ContextMapStruct : public std::hash_map<const char *, int, std::hash<const char *>, ContextEqualStruct> {};  // NAME 2: what it holds; an inline layer over the hash_map (implicit constructor): Load_Key_Definitions calls hash_map() 0x71DCE0 out of line only through one
-
 static std::string _Empty;  // NAME 2: 0xBE7B80, what the accessors return without a definition
 std::hash_map<unsigned int, ControlKeysManager> ControlKeysRegistry::_Instances;  // 0xBE7BE0: hash_map() 0x71D2F0 and its destructor 0x7198B0 out of line, the guarded atexit stub 0x719880 (a class static member)  // NAME 5 assert
 unsigned int ControlKeysManager::_NumKeyDefs;
@@ -26,6 +21,11 @@ std::vector<KeyMappingStruct> ControlKeysManager::DefaultUserKeys;
 std::hash_map<std::string, std::auto_ptr<ControlKeyDefStruct> > ControlKeysManager::_KeyDefinitions;
 std::hash_map<std::string, KeyIdStruct> ControlKeysRegistry::_KeyIds;	// NAME 3 agree qwen+sonnet
 #include "sclient.h"	// Init reads the ticket's character id (SClient +0x12E8)
+
+
+
+
+
 
 
 
@@ -370,8 +370,8 @@ bool ControlKeysManager::_Does_Key_Exist(const std::string &key_name)
 	return _KeyDefinitions.find(key_name) != _KeyDefinitions.end();
 }
 
-
-
+struct ContextEqualStruct { bool operator()(const char *a, const char *b) const { return strcmp(a, b) == 0; } };  // NAME 2 [operator() 2, a 2, b 2]: describes what it does (the SGI documentation's eqstr; strcmp inlined in 0x71ECD0)
+struct ContextMapStruct : public std::hash_map<const char *, int, std::hash<const char *>, ContextEqualStruct> {};  // NAME 2: what it holds; an inline layer over the hash_map (implicit constructor): Load_Key_Definitions calls hash_map() 0x71DCE0 out of line only through one
 // 0x71B1F0: exact with the context if / else without braces, one loop variable (section stepped right after its name is read) and the two DefPtr stores through &*def_ptr (operator*, not get()): together they make the client's inline decisions (both First_Valid 0x71BCC0 out of line, the last resize called), no dead read
 void ControlKeysManager::Load_Key_Definitions()
 {

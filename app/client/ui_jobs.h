@@ -36,6 +36,7 @@ struct UIJobsInfoStruct	// NAME 1: neutral (D10)
 // window's constructor, for its vector constructor)
 struct UIJobsRowStruct	// NAME 1: neutral (D10)
 {
+	UIJobsRowStruct() {}	// 0x5A1390 (the client has it before the destructor; the implicit one comes behind)  // NAME 2 builder
 	~UIJobsRowStruct() { Type = NULL; Level = NULL; Sponsor = NULL; Reward = NULL; }	// 0x5A13B0
 
 	RefCountPtr<FontSys> Type;							// +0x00 'Type%02d_JNEWS00'  // NAME 2: its style's name

@@ -46,6 +46,7 @@ public:
 
 	DefinitionManagerClass() : Unknown08(0) {}
 
+	virtual T *Create_Definition(const std::string &name) = 0;	// NAME 5 thunk probable [name 2]; was Create: override of the slot the rows name (0x410F91)
 
 
 
@@ -99,127 +100,122 @@ public:
 
 
 
-	virtual T *Create_Definition(const std::string &name) = 0;	// NAME 5 thunk probable; was Create: override of the slot the rows name (0x410F91)
 	virtual void Delete_Definition(T *definition)								// NAME 2 [definition 2] : what it does
 	{
 		G_ASSERT(false);
 	}
-
-
-
-
-
-
-
-
-	// NOT EXACT 0x4EAFB0: shape (explain.py), two registers swapped in the inlined hashtable destructor and one EH state store more in ours (0x4EAFB0). DEAD in retail: nothing that runs in client.exe calls or references it (callcount run 2026-12-05); retail's /incremental link kept it, our client's link drops it.
-	virtual ~DefinitionManagerClass()
-	{
-		Free_Unused();
-		G_ASSERT(!Definitions.size());
-	}
-
-	T *Acquire(const std::string &name)								// NAME 2: what it does
-	{
-		DefinitionMap::iterator find = Definitions.find(name);
-		if (find == Definitions.end()) {
-			T *definition = Create_Definition(name);
-			if (definition == 0) {
-				return 0;
-			}
-			DefinitionRefCount<T> *drc = new DefinitionRefCount<T>(definition);
-			std::pair<DefinitionMap::iterator, bool> p;
-			p = Definitions.insert(DefinitionMap::value_type(name, drc));
-			G_ASSERT(p.second);
-			find = p.first;
-		}
-		(*find).second->RefCount++;
-		return (*find).second->Definition;
-	}
-
-
-
-
-	void Release(const std::string &name)								// NAME 2: what it does
-	{
-		DefinitionMap::iterator ref_it = Definitions.find(name);
-		FAIL_IF(ref_it == Definitions.end()) return;
-		DefinitionRefCount<T> *drc = (*ref_it).second;
-		drc->RefCount--;
-		if (drc->RefCount == 0 && (Unknown08 == 1 || drc->Unknown08)) {
-			Remove_Definition(ref_it);
-		}
-	}
-
-	void Free_Unused()														// NAME 2: what it does
-	{
-		for (DefinitionMap::iterator it = Definitions.begin(); it != Definitions.end(); ) {
-			DefinitionRefCount<T> *drc = (*it).second; if (drc->RefCount == 0) {
-				DefinitionMap::iterator remove = it++;
-				Remove_Definition(remove);
-			} else {
-				++it;
-			}
-		}
-	}
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-	void Remove_Definition(DefinitionMap::iterator &it)							// NAME 3 agree qwen+sonnet; was Remove: what it does
-	{
-		DefinitionRefCount<T> *drc = (*it).second;
-		FAIL_IF(drc->RefCount) return;
-		if (drc->Definition) {
-			Delete_Definition(drc->Definition);
-			drc->Definition = 0;
-		}
-		delete drc;
-		Definitions.erase(it);
-	}
-
+	virtual ~DefinitionManagerClass();  // NAME 2 builder
+	T *Acquire(const std::string &name);							// NAME 2 [name 2]: what it does
+	void Release(const std::string &name);							// NAME 2 [name 2]: what it does
+	void Free_Unused();														// NAME 2: what it does
+	void Remove_Definition(DefinitionMap::iterator &it);							// NAME 3 agree qwen+sonnet [it 2]; was Remove: what it does
 	int Unknown08;								// +0x08: 1 destroys a definition as soon as it is unused  // NAME 1: neutral placeholder (D10)
-	DefinitionMap Definitions;					// +0x0C
+	DefinitionMap Definitions;					// +0x0C  // NAME 5 assert
 };
+// Defined behind the class, as the client's line numbers (105-212) and its order of the instances say
+template <class T> DefinitionManagerClass<T>::~DefinitionManagerClass()  // NAME 2 builder
+{
+	Free_Unused();
+	G_ASSERT(!Definitions.size());
+}
+
+template <class T> T *DefinitionManagerClass<T>::Acquire(const std::string &name)  // NAME 2 builder [name 2]
+{
+	DefinitionMap::iterator find = Definitions.find(name);  // NAME 2 builder
+	if (find == Definitions.end()) {
+		T *definition = Create_Definition(name);  // NAME 2 builder
+		if (definition == 0) {
+			return 0;
+		}
+		DefinitionRefCount<T> *drc = new DefinitionRefCount<T>(definition);  // NAME 5 assert
+		std::pair<DefinitionMap::iterator, bool> p;  // NAME 5 assert
+		p = Definitions.insert(DefinitionMap::value_type(name, drc));
+		G_ASSERT(p.second);
+		find = p.first;
+	}
+	(*find).second->RefCount++;
+	return (*find).second->Definition;
+}
+
+
+
+
+template <class T> void DefinitionManagerClass<T>::Release(const std::string &name)  // NAME 2 builder [name 2]
+{
+	DefinitionMap::iterator ref_it = Definitions.find(name);  // NAME 5 assert
+	FAIL_IF(ref_it == Definitions.end()) return;
+	DefinitionRefCount<T> *drc = (*ref_it).second;  // NAME 5 assert
+	drc->RefCount--;
+	if (drc->RefCount == 0 && (Unknown08 == 1 || drc->Unknown08)) {
+		Remove_Definition(ref_it);
+	}
+}
+
+template <class T> void DefinitionManagerClass<T>::Free_Unused()  // NAME 2 builder
+{
+	for (DefinitionMap::iterator it = Definitions.begin(); it != Definitions.end(); ) {  // NAME 2 builder
+		DefinitionRefCount<T> *drc = (*it).second; if (drc->RefCount == 0) {  // NAME 5 assert
+			DefinitionMap::iterator remove = it++;  // NAME 2 builder
+			Remove_Definition(remove);
+		} else {
+			++it;
+		}
+	}
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+template <class T> void DefinitionManagerClass<T>::Remove_Definition(DefinitionMap::iterator &it)  // NAME 3 agree qwen+sonnet [it 2]
+{
+	DefinitionRefCount<T> *drc = (*it).second;  // NAME 5 assert
+	FAIL_IF(drc->RefCount) return;
+	if (drc->Definition) {
+		Delete_Definition(drc->Definition);
+		drc->Definition = 0;
+	}
+	delete drc;
+	Definitions.erase(it);
+}
 
 #endif //__DEFINITION_MANAGER_H
