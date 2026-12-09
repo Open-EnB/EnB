@@ -110,7 +110,7 @@ bool StarClass::Load(INIClass &ini, const char *section)  // NAME 2 builder [ini
 	PointGroup->Set_Point_Color(Vector3(1.0f, 1.0f, 1.0f));
 
 	ini.Get_String(texture_name, section, "Texture");
-	RefCountPtr<TextureClass> texture = Create_NEW(WW3DAssetManager::Get_Instance()->Get_Texture(texture_name));
+	RefCountPtr<TextureClass> texture = Create_Get(WW3DAssetManager::Get_Instance()->Get_Texture(texture_name));  // NAME 2 builder: the star sprite texture
 	PointGroup->Set_Texture(texture.Peek());
 
 	int log2_width = ini.Get_Int(section, "TextureLog2Width", 0);
