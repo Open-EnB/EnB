@@ -657,6 +657,12 @@
 "?Clear_Accounting_Callback@UDP@@SAXXZ": [
 "0x8C0600"
 ],
+"?Clear_Decal_Slot@MultiFixedPoolDecalSystemClass@@QAEXKK@Z": [
+"0x981D20"
+],
+"?Clear_Pool@MultiFixedPoolDecalSystemClass@@QAEXK@Z": [
+"0x981DA0"
+],
 "?Close@RawFileClass@@UAEXXZ": [
 "0x6843D0"
 ],
@@ -954,6 +960,9 @@
 "?Get_Free_Count@WWMemoryLogClass@@SAHXZ": [
 "0x9EDF10"
 ],
+"?Get_Free_Texture_RAM@DX8Wrapper@@SAIXZ": [
+"0x926E60"
+],
 "?Get_Horizontal_FOV@CameraClass@@QBEMXZ": [
 "0x945990"
 ],
@@ -1060,10 +1069,11 @@
 "0x9EAD70"
 ],
 "?Get_Total_Allocated_Memory@IndexBufferClass@@SAIXZ": [
-"0x94C390",
-"0x94F000"
+"0x94F000",
+"0x950DF0"
 ],
 "?Get_Total_Allocated_Memory@VertexBufferClass@@SAIXZ": [
+"0x94F000",
 "0x950DF0"
 ],
 "?Get_Total_Allocated_Size@FastAllocatorGeneral@@QAEIXZ": [
@@ -1985,8 +1995,7 @@
 "0x94C7B0"
 ],
 "?_Get_Total_Texture_Size@TextureBaseClass@@SAHXZ": [
-"0x94C390",
-"0x94F000"
+"0x94C390"
 ],
 "?_Getfacet@locale@std@@QBEPBVfacet@12@I_N@Z": [
 "0xA1A3E3"
@@ -2668,9 +2677,6 @@
 ],
 "data:??_R0?AVGadgetEvent@@@8": [
 "0xB76FF0"
-],
-"data:??_R0?AVGadgetGroupToFrontEvent@@@8": [
-"0xB794F0"
 ],
 "data:??_R0?AVGadgetSlider@@@8": [
 "0xB8D5C8"
@@ -3555,9 +3561,6 @@
 ],
 "data:?Unknown_BE5F20@@3PAVSpaceClientClass@@A": [
 "0xBE5F20"
-],
-"data:?Unknown_BE5F30@@3PAVGadgetClass@@A": [
-"0xBE5F30"
 ],
 "data:?Unknown_BE5F34@@3IA": [
 "0xBE5F34"
