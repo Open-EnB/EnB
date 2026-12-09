@@ -1327,7 +1327,7 @@ void StarbaseShipCustomizeInterface::Unknown_61BD80(int page)
 			Activate();
 			Unknown_61BAC0(3);
 			if (strlen(Desc.Ship_Name) != 0) {
-				FontSys *style = TheFontManager->Get_Style("NAME_buy_ship04", Get_Interface_Mesh()->Peek_Object());
+				FontSys *style = TheFontManager->Get_Style("NAME_buy_ship04", Get_Interface_Mesh()->Peek_Object());	// NAME 2 builder
 				if (style != NULL && style->Is_Shown()) {
 					style->Set_Hidden(1);
 				}
