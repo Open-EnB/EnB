@@ -10,8 +10,8 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 5 | the client names it (a string, RTTI, an assert, `__FILE__`, the thunk order) | 4852 | 206 |
 | 4 | unused | 0 | 0 |
 | 3 | two models agree, and the name follows the conventions | 6043 | 25 |
-| 2 | one namer's description of what it is or does | 13118 | 2935 |
-| 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 16246 | 4280 |
+| 2 | one namer's description of what it is or does | 13134 | 2939 |
+| 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 16244 | 4278 |
 
 ## For review (score 3 and below)
 
@@ -7057,7 +7057,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Button` | `app/client/ui_avatr.cpp:288` | neutral |
 | 1 | `Text` | `app/client/ui_avatr.cpp:289` | neutral |
 | 1 | `UIAvatrParts` | `app/client/ui_avatr.cpp:291` | neutral (D10) |
-| 1 | `UIAvatrCallbackClass` | `app/client/ui_avatr.cpp:442` | neutral (D10) |
 | 1 | `UIAvatrGenders` | `app/client/ui_avatr.cpp:468` | neutral (D10) |
 | 1 | `UIAvatrRaces` | `app/client/ui_avatr.cpp:469` | neutral (D10) |
 | 1 | `UIAvatrEnvMaps` | `app/client/ui_avatr.cpp:470` | neutral (D10) |
@@ -7135,7 +7134,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown1C9` | `app/client/ui_avatr.h:155` | neutral |
 | 1 | `Unknown1CA` | `app/client/ui_avatr.h:156` | neutral |
 | 1 | `UIAvatrUnknown2ECStruct` | `app/client/ui_avatr.h:159` | untagged neutral name |
-| 1 | `UIAvselCallbackClass` | `app/client/ui_avsel.cpp:224` | neutral (D10) |
 | 1 | `UIAvselCallbackBaseClass` | `app/client/ui_avsel.cpp:225` | neutral (D10) |
 | 1 | `Unknown_B7B8E0` | `app/client/ui_avsel.cpp:247` | neutral (D10) |
 | 1 | `Unknown_B7B904` | `app/client/ui_avsel.cpp:248` | neutral (D10) |
@@ -13001,18 +12999,18 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `State` | `app/common/faction_and_reputation.cpp:196` | what it holds |
 | 1 | `Name` | `app/common/faction_and_reputation.cpp:197` | what it holds |
 | 1 | `FormationStateNames` | `app/common/faction_and_reputation.cpp:200` | what it holds |
-| 1 | `Reputation` | `app/common/faction_and_reputation.h:66` | what the limits compare |
-| 1 | `CanBeLowest` | `app/common/faction_and_reputation.h:67` | what it does |
-| 1 | `Shun` | `app/common/faction_and_reputation.h:78` | the reaction from it on |
-| 1 | `Friendly` | `app/common/faction_and_reputation.h:79` | the reaction from it on |
-| 1 | `Adoration` | `app/common/faction_and_reputation.h:80` | the reaction from it on |
-| 1 | `Shun` | `app/common/faction_and_reputation.h:91` | the reaction from it on |
-| 1 | `Friendly` | `app/common/faction_and_reputation.h:92` | the reaction from it on |
-| 1 | `Adoration` | `app/common/faction_and_reputation.h:93` | the reaction from it on |
-| 1 | `Second` | `app/common/faction_and_reputation.h:109` | the reaction from it on |
-| 1 | `Third` | `app/common/faction_and_reputation.h:110` | the reaction from it on |
-| 1 | `Fourth` | `app/common/faction_and_reputation.h:111` | the reaction from it on |
-| 1 | `Limit` | `app/common/faction_and_reputation.h:127` | what it holds |
+| 1 | `Reputation` | `app/common/faction_and_reputation.h:70` | what the limits compare |
+| 1 | `CanBeLowest` | `app/common/faction_and_reputation.h:71` | what it does |
+| 1 | `Shun` | `app/common/faction_and_reputation.h:82` | the reaction from it on |
+| 1 | `Friendly` | `app/common/faction_and_reputation.h:83` | the reaction from it on |
+| 1 | `Adoration` | `app/common/faction_and_reputation.h:84` | the reaction from it on |
+| 1 | `Shun` | `app/common/faction_and_reputation.h:95` | the reaction from it on |
+| 1 | `Friendly` | `app/common/faction_and_reputation.h:96` | the reaction from it on |
+| 1 | `Adoration` | `app/common/faction_and_reputation.h:97` | the reaction from it on |
+| 1 | `Second` | `app/common/faction_and_reputation.h:113` | the reaction from it on |
+| 1 | `Third` | `app/common/faction_and_reputation.h:114` | the reaction from it on |
+| 1 | `Fourth` | `app/common/faction_and_reputation.h:115` | the reaction from it on |
+| 1 | `Limit` | `app/common/faction_and_reputation.h:131` | what it holds |
 | 1 | `buffer` | `app/common/galaxy_map.cpp:29` | neutral: parameter of GalaxyMapClass::Read_Data |
 | 1 | `Unknown14` | `app/common/galaxy_map.cpp:370` | untagged neutral name |
 | 1 | `unknown14` | `app/common/galaxy_map.cpp:375` | untagged neutral name |
@@ -17109,11 +17107,21 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `Object` | `app/client/client_object_events.h:18` | what it holds |
 | 2 | `Old` | `app/client/client_object_events.h:19` | what it holds |
 | 2 | `New` | `app/client/client_object_events.h:20` | what it holds |
+| 2 | `Attach_To_Bone` | `app/client/co.cpp:208` | builder: hangs the object on the model's named bone |
+| 2 | `model` | `app/client/co.cpp:208` | builder: parameter of Attach_To_Bone |
+| 2 | `object` | `app/client/co.cpp:208` | builder: parameter of Attach_To_Bone |
+| 2 | `bone_name` | `app/client/co.cpp:208` | builder: parameter of Attach_To_Bone |
 | 2 | `facing` | `app/client/co.cpp:491` | builder |
 | 2 | `rotation` | `app/client/co.cpp:494` | builder: the rotation rate |
 | 2 | `axis` | `app/client/co.cpp:497` | builder: the transform's X axis |
+| 2 | `Clamp_In_Place` | `app/client/co.cpp:542` | builder: clamps in place, true when it moved |
+| 2 | `value` | `app/client/co.cpp:542` | builder: parameter of Clamp_In_Place |
+| 2 | `min` | `app/client/co.cpp:542` | builder: parameter of Clamp_In_Place |
+| 2 | `max` | `app/client/co.cpp:542` | builder: parameter of Clamp_In_Place |
 | 2 | `tm` | `app/client/co.cpp:555` | builder: the transform now |
 | 2 | `changed` | `app/client/co.cpp:621` | builder: whether the X / Y clamp moved the position |
+| 2 | `x` | `app/client/co.cpp:623` | builder: whether X was clamped |
+| 2 | `y` | `app/client/co.cpp:624` | builder: whether Y was clamped |
 | 2 | `pos` | `app/client/co.cpp:741` | builder: the position now |
 | 2 | `co.cpp` | `app/client/co.cpp:841` | the class id the handlers test |
 | 2 | `base_asset` | `app/client/co.cpp:860` | builder: parameter of Unknown_6F51D0 |
@@ -17225,8 +17233,8 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `client` | `app/client/co.h:278` | builder: parameter of Unknown_6F5140 |
 | 2 | `scale` | `app/client/co.h:278` | builder: parameter of Unknown_6F5140 |
 | 2 | `hsv` | `app/client/co.h:278` | builder: parameter of Unknown_6F5140 |
-| 2 | `Is_String_Field_Changed` | `app/client/co.h:280` | builder: the named DeltaString aux field changed (co.cpp, inline: the bool-only changed tests of string fields, 0x6FFC80, 0x700400's two) |
-| 2 | `name` | `app/client/co.h:280` | builder: parameter of Is_String_Field_Changed |
+| 2 | `Find_Changed_Field` | `app/client/co.h:280` | builder: what it does |
+| 2 | `name` | `app/client/co.h:280` | builder: parameter of Find_Changed_Field |
 | 2 | `Node` | `app/client/co.h:281` | what it is |
 | 2 | `Client` | `app/client/co.h:282` | what it holds |
 | 2 | `AuxData` | `app/client/co.h:284` | builder: the FAIL_IF's name |
@@ -21373,9 +21381,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `BuffInterface::BuffInterface` | `app/client/ui_buff.cpp:46` | builder |
 | 2 | `now` | `app/client/ui_buff.cpp:119` | builder: built from ((unsigned int)Client->CurrentTime) |
 | 2 | `MAX_BUFF_ELEMENTS` | `app/client/ui_buff.cpp:187` | builder: the assert's (the ship's BuffArray.N.Elements count) |
-| 2 | `Find_Changed_Aux_Field` | `app/client/ui_buff.cpp:188` | builder; was Unknown_Find_Aux_Field under Find_Aux |
-| 2 | `object` | `app/client/ui_buff.cpp:188` | builder: parameter of Find_Changed_Aux_Field |
-| 2 | `name` | `app/client/ui_buff.cpp:188` | builder: parameter of Find_Changed_Aux_Field |
 | 2 | `buff_element_count` | `app/client/ui_buff.cpp:196` | builder |
 | 2 | `element` | `app/client/ui_buff.cpp:199` | builder |
 | 2 | `magnitude` | `app/client/ui_buff.cpp:202` | builder: the element's Magnitude field |
@@ -21914,6 +21919,8 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `Specials` | `app/client/ui_item_examination_specials.h:53` | builder |
 | 2 | `ui_item_examination_title.h` | `app/client/ui_item_examination_title.h:6` | d24: header name assumed from the client's ui_item_examination_title.cpp |
 | 2 | `UI_CLOSED` | `app/client/ui_jobs.cpp:47` | builder: the assert's |
+| 2 | `for` | `app/client/ui_jobs.cpp:444` | builder: the loop iterator |
+| 2 | `for` | `app/client/ui_jobs.cpp:617` | builder: the loop iterator |
 | 2 | `font` | `app/client/ui_jobs.cpp:632` | builder |
 | 2 | `job` | `app/client/ui_jobs.cpp:881` | builder: job list entry |
 | 2 | `UIJobsRowStruct` | `app/client/ui_jobs.h:39` | builder |
@@ -23370,6 +23377,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `emit` | `app/client/unknown_signalbase.h:151` | the typed form Save's call expands to |
 | 2 | `user_click_indicator.h` | `app/client/user_click_indicator.h:15` | d24: header name assumed from the client's user_click_indicator.cpp |
 | 2 | `scene` | `app/client/user_click_indicator.h:33` | builder: parameter of Add_To_Scene |
+| 2 | `for` | `app/client/verbmanager.cpp:51` | builder: the loop iterator |
 | 2 | `for` | `app/client/verbmanager.cpp:64` | builder: the walk over the game id's windows |
 | 2 | `verbmanager.h` | `app/client/verbmanager.h:6` | d24: the header of verbmanager.cpp (the client's __FILE__ 0xBA8268) |
 | 2 | `objects` | `app/client/view.cpp:69` | builder |
@@ -23621,40 +23629,44 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `fourth` | `app/common/faction_and_reputation.cpp:154` | builder: parameter of PortReactionThresholds::PortReactionThresholds |
 | 2 | `limit` | `app/common/faction_and_reputation.cpp:180` | builder: parameter of GateReactionThresholds::GateReactionThresholds |
 | 2 | `faction_and_reputation.h` | `app/common/faction_and_reputation.h:18` | d24: header name assumed from the client's faction_and_reputation.cpp (D57) |
-| 2 | `Rude` | `app/common/faction_and_reputation.h:33` | the client's text |
-| 2 | `Shun` | `app/common/faction_and_reputation.h:34` | the client's text |
-| 2 | `Friendly` | `app/common/faction_and_reputation.h:35` | the client's text |
-| 2 | `Adoration` | `app/common/faction_and_reputation.h:36` | the client's text |
-| 2 | `NotForming` | `app/common/faction_and_reputation.h:43` | the client's text |
-| 2 | `Joining` | `app/common/faction_and_reputation.h:44` | the client's text |
-| 2 | `InFormation` | `app/common/faction_and_reputation.h:45` | the client's text |
-| 2 | `Leader` | `app/common/faction_and_reputation.h:46` | the client's text |
-| 2 | `buf` | `app/common/faction_and_reputation.h:50` | builder: parameter of Value_To_String |
-| 2 | `size` | `app/common/faction_and_reputation.h:50` | builder: parameter of Value_To_String |
-| 2 | `reaction` | `app/common/faction_and_reputation.h:50` | builder: parameter of Value_To_String |
-| 2 | `String_To_Value` | `app/common/faction_and_reputation.h:51` | builder |
-| 2 | `reaction` | `app/common/faction_and_reputation.h:51` | builder: parameter of String_To_Value |
-| 2 | `Value_To_String` | `app/common/faction_and_reputation.h:52` | builder |
-| 2 | `String_To_Value` | `app/common/faction_and_reputation.h:53` | builder |
-| 2 | `reaction` | `app/common/faction_and_reputation.h:53` | builder: parameter of String_To_Value |
-| 2 | `reputation` | `app/common/faction_and_reputation.h:64` | builder: parameter of ReactionValue |
-| 2 | `can_be_lowest` | `app/common/faction_and_reputation.h:64` | builder: parameter of ReactionValue |
-| 2 | `shun` | `app/common/faction_and_reputation.h:75` | builder: parameter of MOBReactionThresholds |
-| 2 | `friendly` | `app/common/faction_and_reputation.h:75` | builder: parameter of MOBReactionThresholds |
-| 2 | `adoration` | `app/common/faction_and_reputation.h:75` | builder: parameter of MOBReactionThresholds |
-| 2 | `reputation` | `app/common/faction_and_reputation.h:76` | builder: parameter of x835AD0 |
-| 2 | `shun` | `app/common/faction_and_reputation.h:88` | builder: parameter of NPCReactionThresholds |
-| 2 | `friendly` | `app/common/faction_and_reputation.h:88` | builder: parameter of NPCReactionThresholds |
-| 2 | `adoration` | `app/common/faction_and_reputation.h:88` | builder: parameter of NPCReactionThresholds |
-| 2 | `reputation` | `app/common/faction_and_reputation.h:89` | builder: parameter of x835B80 |
-| 2 | `PORT_REACTION_COUNT` | `app/common/faction_and_reputation.h:99` | builder: as MOB_REACTION_COUNT (0x835C30 gives 0 to 3) |
-| 2 | `second` | `app/common/faction_and_reputation.h:106` | builder: parameter of PortReactionThresholds |
-| 2 | `third` | `app/common/faction_and_reputation.h:106` | builder: parameter of PortReactionThresholds |
-| 2 | `fourth` | `app/common/faction_and_reputation.h:106` | builder: parameter of PortReactionThresholds |
-| 2 | `reputation` | `app/common/faction_and_reputation.h:107` | builder: parameter of to |
-| 2 | `GATE_REACTION_COUNT` | `app/common/faction_and_reputation.h:117` | builder: as MOB_REACTION_COUNT (0x835CC0 gives 0 or 1) |
-| 2 | `limit` | `app/common/faction_and_reputation.h:124` | builder: parameter of GateReactionThresholds |
-| 2 | `reputation` | `app/common/faction_and_reputation.h:125` | builder: parameter of x835CC0 |
+| 2 | `Attack` | `app/common/faction_and_reputation.h:27` | the client's text |
+| 2 | `Shun` | `app/common/faction_and_reputation.h:28` | the client's text |
+| 2 | `Friendly` | `app/common/faction_and_reputation.h:29` | the client's text |
+| 2 | `Adoration` | `app/common/faction_and_reputation.h:30` | the client's text |
+| 2 | `Rude` | `app/common/faction_and_reputation.h:37` | the client's text |
+| 2 | `Shun` | `app/common/faction_and_reputation.h:38` | the client's text |
+| 2 | `Friendly` | `app/common/faction_and_reputation.h:39` | the client's text |
+| 2 | `Adoration` | `app/common/faction_and_reputation.h:40` | the client's text |
+| 2 | `NotForming` | `app/common/faction_and_reputation.h:47` | the client's text |
+| 2 | `Joining` | `app/common/faction_and_reputation.h:48` | the client's text |
+| 2 | `InFormation` | `app/common/faction_and_reputation.h:49` | the client's text |
+| 2 | `Leader` | `app/common/faction_and_reputation.h:50` | the client's text |
+| 2 | `buf` | `app/common/faction_and_reputation.h:54` | builder: parameter of Value_To_String |
+| 2 | `size` | `app/common/faction_and_reputation.h:54` | builder: parameter of Value_To_String |
+| 2 | `reaction` | `app/common/faction_and_reputation.h:54` | builder: parameter of Value_To_String |
+| 2 | `String_To_Value` | `app/common/faction_and_reputation.h:55` | builder |
+| 2 | `reaction` | `app/common/faction_and_reputation.h:55` | builder: parameter of String_To_Value |
+| 2 | `Value_To_String` | `app/common/faction_and_reputation.h:56` | builder |
+| 2 | `String_To_Value` | `app/common/faction_and_reputation.h:57` | builder |
+| 2 | `reaction` | `app/common/faction_and_reputation.h:57` | builder: parameter of String_To_Value |
+| 2 | `reputation` | `app/common/faction_and_reputation.h:68` | builder: parameter of ReactionValue |
+| 2 | `can_be_lowest` | `app/common/faction_and_reputation.h:68` | builder: parameter of ReactionValue |
+| 2 | `shun` | `app/common/faction_and_reputation.h:79` | builder: parameter of MOBReactionThresholds |
+| 2 | `friendly` | `app/common/faction_and_reputation.h:79` | builder: parameter of MOBReactionThresholds |
+| 2 | `adoration` | `app/common/faction_and_reputation.h:79` | builder: parameter of MOBReactionThresholds |
+| 2 | `reputation` | `app/common/faction_and_reputation.h:80` | builder: parameter of x835AD0 |
+| 2 | `shun` | `app/common/faction_and_reputation.h:92` | builder: parameter of NPCReactionThresholds |
+| 2 | `friendly` | `app/common/faction_and_reputation.h:92` | builder: parameter of NPCReactionThresholds |
+| 2 | `adoration` | `app/common/faction_and_reputation.h:92` | builder: parameter of NPCReactionThresholds |
+| 2 | `reputation` | `app/common/faction_and_reputation.h:93` | builder: parameter of x835B80 |
+| 2 | `PORT_REACTION_COUNT` | `app/common/faction_and_reputation.h:103` | builder: as MOB_REACTION_COUNT (0x835C30 gives 0 to 3) |
+| 2 | `second` | `app/common/faction_and_reputation.h:110` | builder: parameter of PortReactionThresholds |
+| 2 | `third` | `app/common/faction_and_reputation.h:110` | builder: parameter of PortReactionThresholds |
+| 2 | `fourth` | `app/common/faction_and_reputation.h:110` | builder: parameter of PortReactionThresholds |
+| 2 | `reputation` | `app/common/faction_and_reputation.h:111` | builder: parameter of to |
+| 2 | `GATE_REACTION_COUNT` | `app/common/faction_and_reputation.h:121` | builder: as MOB_REACTION_COUNT (0x835CC0 gives 0 or 1) |
+| 2 | `limit` | `app/common/faction_and_reputation.h:128` | builder: parameter of GateReactionThresholds |
+| 2 | `reputation` | `app/common/faction_and_reputation.h:129` | builder: parameter of x835CC0 |
 | 2 | `GalaxyMapMessageType` | `app/common/galaxy_map.h:36` | builder: what it holds |
 | 2 | `GALAXY_MAP_REQUEST_DATA` | `app/common/galaxy_map.h:38` | builder: what 0x7A4C50 sends |
 | 2 | `switched` | `app/common/galaxy_map.h:39` | builder: what sends it |
@@ -24209,18 +24221,19 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `Value_To_String` | `app/common/target_generator_summary.h:20` | builder: as strconv_lib.h's overloads |
 | 2 | `buf` | `app/common/target_generator_summary.h:20` | builder: parameter of Value_To_String |
 | 2 | `size` | `app/common/target_generator_summary.h:20` | builder: parameter of Value_To_String |
-| 2 | `TCPConnectionClass::Listeners` | `app/common/tcpconn.cpp:11` | what it holds |
+| 2 | `TCPListenerClass::Listeners` | `app/common/tcpconn.cpp:11` | what it holds |
 | 2 | `WriteBuffer` | `app/common/tcpconn.cpp:12` | what it holds |
+| 2 | `for` | `app/common/tcpconn.cpp:210` | builder: the loop iterator |
 | 2 | `key` | `app/common/tcpconn.cpp:245` | builder |
 | 2 | `TCPConnectionClass::Get_Remote_IP` | `app/common/tcpconn.cpp:389` | builder |
 | 2 | `key` | `app/common/tcpconn.cpp:792` | builder |
+| 2 | `for` | `app/common/tcpconn.cpp:811` | builder: the loop iterator |
 | 2 | `pair` | `app/common/tcpconn.cpp:850` | builder |
 | 2 | `tcpconn.h` | `app/common/tcpconn.h:18` | d24: header name assumed from the client's tcpconn.cpp |
 | 2 | `Get_Remote_IP` | `app/common/tcpconn.h:40` | builder: +0x10 0x8299D0: the peer's address |
 | 2 | `Key_Exchange` | `app/common/tcpconn.h:48` | what it does |
 | 2 | `Close_Connection` | `app/common/tcpconn.h:49` | builder; was Close: the virtual +0x1C is Close on the thunk order; 210 candidate names for this slot missed |
 | 2 | `TCPManager` | `app/common/tcpconn.h:51` | what it is |
-| 2 | `Listeners` | `app/common/tcpconn.h:52` | what it holds |
 | 2 | `Key` | `app/common/tcpconn.h:58` | what it holds |
 | 2 | `SendRC4` | `app/common/tcpconn.h:59` | what it does |
 | 2 | `ReceiveRC4` | `app/common/tcpconn.h:60` | what it does |
@@ -24232,6 +24245,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `Accept` | `app/common/tcpconn.h:78` | what it does |
 | 2 | `Pump_All` | `app/common/tcpconn.h:81` | what it does |
 | 2 | `KeyPair` | `app/common/tcpconn.h:86` | what it holds |
+| 2 | `Listeners` | `app/common/tcpconn.h:87` | what it holds |
 | 2 | `Channel_Hash` | `app/common/udpconn.cpp:24` | builder: channel hash |
 | 2 | `key` | `app/common/udpconn.cpp:24` | builder: channel hash |
 | 2 | `con` | `app/common/udpconn.cpp:126` | builder: parameter of Unknown_Ip |
@@ -24941,6 +24955,8 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `len` | `app/packets/pkequipuse.h:30` | builder: parameter of Get_Debug_String |
 | 2 | `GameID` | `app/packets/pkequipuse.h:33` | gen: the client's Print text 'GameID=' |
 | 2 | `Slot` | `app/packets/pkequipuse.h:35` | gen: the client's Print text 'Slot=' |
+| 2 | `for` | `app/packets/pkfindmember.cpp:50` | builder: the loop iterator |
+| 2 | `for` | `app/packets/pkfindmember.cpp:63` | builder: the loop iterator |
 | 2 | `buffer` | `app/packets/pkfindmember.cpp:69` | builder: parameter of FindMemberPacketClass::Get_Debug_String |
 | 2 | `len` | `app/packets/pkfindmember.cpp:69` | builder: parameter of FindMemberPacketClass::Get_Debug_String |
 | 2 | `pkfindmember.h` | `app/packets/pkfindmember.h:15` | d24: the header of the client's pkfindmember.cpp |
@@ -26886,12 +26902,10 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `LookupBuilderClass` | `app/shared/auxdata/lookup.cpp:14` | builder |
 | 2 | `lookup` | `app/shared/auxdata/lookup.cpp:14` | builder: parameter of LookupBuilderClass |
 | 2 | `map` | `app/shared/auxdata/lookup.cpp:14` | builder: parameter of LookupBuilderClass |
-| 2 | `Visit` | `app/shared/auxdata/lookup.cpp:20` | builder |
-| 2 | `delta` | `app/shared/auxdata/lookup.cpp:20` | builder: parameter of Visit |
+| 2 | `Visit` | `app/shared/auxdata/lookup.cpp:19` | builder |
+| 2 | `delta` | `app/shared/auxdata/lookup.cpp:19` | builder: parameter of Visit |
 | 2 | `Lookup` | `app/shared/auxdata/lookup.cpp:22` | describes what it does |
 | 2 | `Map` | `app/shared/auxdata/lookup.cpp:23` | describes what it does |
-| 2 | `LookupBuilderClass::Visit` | `app/shared/auxdata/lookup.cpp:32` | builder |
-| 2 | `delta` | `app/shared/auxdata/lookup.cpp:32` | builder: parameter of LookupBuilderClass::Visit |
 | 2 | `index` | `app/shared/auxdata/lookup.cpp:65` | builder |
 | 2 | `name` | `app/shared/auxdata/lookup.cpp:102` | builder |
 | 2 | `d` | `app/shared/auxdata/lookup.cpp:112` | builder |
@@ -33725,7 +33739,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 3 | `ItemEffectClass` | `app/common/effect_description.h:67` | agree qwen+sonnet: neutral (D10) |
 | 3 | `Usage` | `app/common/effect_description.h:82` | agree qwen+sonnet: the client's enum |
 | 3 | `Flags` | `app/common/effect_description.h:83` | agree qwen+sonnet: what it is |
-| 3 | `Value_To_String` | `app/common/faction_and_reputation.h:50` | agree qwen+sonnet: as strconv_lib.h's pairs |
+| 3 | `Value_To_String` | `app/common/faction_and_reputation.h:54` | agree qwen+sonnet: as strconv_lib.h's pairs |
 | 3 | `Color` | `app/common/galaxy_map.h:214` | agree qwen+sonnet; was Unknown20 |
 | 3 | `Position` | `app/common/galaxy_map.h:215` | agree qwen+sonnet; was Unknown2C |
 | 3 | `Scale` | `app/common/galaxy_map.h:216` | agree qwen+sonnet; was Unknown38 |
