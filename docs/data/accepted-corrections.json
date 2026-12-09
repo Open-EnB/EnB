@@ -144,30 +144,6 @@
    "moved_to": null,
    "decision": "D240",
    "note": "FrameInterface's Unknown_60: lost when intrface.h's members were typed from the client's evidence (a03dd87f4 InterfaceClass +0x44 as SceneClass *, which 14 window constructors pass; 4f5597250 the +0x4C ControlKeyListClass KeyList, Add 0x721E60 through this+0x4C, FAIL_IF '!keylist'; run 2026-11-30, AP4 / AP4B). The residue is 2 register rows in the 'Bal.' argument Get_Allocate_Count() - Get_Free_Count() (the client moves the free count to edi and subtracts after the second call); exact at none of the 64 key shifts (residue.py at 986c3e3df). Regain tried (FIX1): restoring be43f19cd's pragma pair (no effect), 23 forms, key shifts 1-15."
-  },
-  {
-   "address": "0x677410",
-   "lib": "app",
-   "file": "buff_database",
-   "moved_to": null,
-   "decision": "D246",
-   "note": "D246: ~BuffDatabaseClass: lost when the per-file hashtable / vector::reserve specialisations (D302 devices) went and _Bucket_allocator became standalone (8a959f5e6, run 2026-12-07; the landing gains 8 addresses). The mismatch is in the inlined table clear and bucket vector. Regain tried: 6 rounds of simple_alloc / _Bucket_allocator forms (attempts in libs/sgistl, none without larger losses). Regain through libs/sgistl, not this file. The user accepted the loss (2026-12-08); six other source forms of the destructor changed nothing."
-  },
-  {
-   "address": "0x71D2F0",
-   "lib": "app",
-   "file": "control_keys_manager",
-   "moved_to": null,
-   "decision": "D246",
-   "note": "D246: ControlKeysInstancesClass's implicit constructor: lost when the per-file hashtable / vector::reserve specialisations (D302 devices) went and _Bucket_allocator became standalone (8a959f5e6, run 2026-12-07; the landing gains 8 addresses). It was exact only through vector::reserve with size() written out, marked as not the client's source; VC6 now calls size() out of line there. Regain tried: 6 rounds of simple_alloc / _Bucket_allocator forms (attempts in libs/sgistl, none without larger losses). Regain through libs/sgistl, not this file. The user accepted the loss (2026-12-08)."
-  },
-  {
-   "address": "0x7F1470",
-   "lib": "app",
-   "file": "option",
-   "moved_to": null,
-   "decision": "D246",
-   "note": "D246: ~OptionManagerClass: lost when the per-file hashtable / vector::reserve specialisations (D302 devices) went and _Bucket_allocator became standalone (8a959f5e6, run 2026-12-07; the landing gains 8 addresses). The mismatch is in the inlined table clears. Regain tried: 6 rounds of simple_alloc / _Bucket_allocator forms (attempts in libs/sgistl, none without larger losses). Regain through libs/sgistl, not this file. The user accepted the loss (2026-12-08); the five Free_Option_Map calls written out did not match either and lost five other functions."
   }
  ]
 }
