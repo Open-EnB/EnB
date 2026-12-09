@@ -14,7 +14,7 @@
 
 
 
-RenderObjGadgetClass::RenderObjGadgetClass(RenderObjClass *robj, const LayerClass &layer, unsigned int mask) :
+RenderObjGadgetClass::RenderObjGadgetClass(RenderObjClass *robj, LayerClass &layer, unsigned int mask) :
 	GadgetClass(mask),
 	RObj(NULL),
 	Unknown34(NULL),

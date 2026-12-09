@@ -14,7 +14,7 @@ static const char *Unknown5DD960ButtonNames[] = {	// NAME 2: what it holds
 
 
 // @0x5DD960
-PlayerShipInterface::PlayerShipInterface(UIViewClass *view, UIMeshClass *mesh, const LayerClass &layer) :  // NAME 5 thunk confirmed
+PlayerShipInterface::PlayerShipInterface(UIViewClass *view, UIMeshClass *mesh, LayerClass &layer) :  // NAME 5 thunk confirmed
 	PlayerMFDInterface(view, mesh->Peek_Object(), layer)
 {
 	for (int i = 1; i < 4; i++) {

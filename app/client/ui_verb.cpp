@@ -454,7 +454,7 @@ void VerbInterface::Clear_Buttons()
 }
 
 
-UIVerbButtonClass::UIVerbButtonClass(VerbEnum verb, RenderObjClass *robj, const LayerClass &layer) :
+UIVerbButtonClass::UIVerbButtonClass(VerbEnum verb, RenderObjClass *robj, LayerClass &layer) :
 	UIMeshBttnClass(robj, layer, GadgetClass::LEFTPRESS | GadgetClass::LEFTRELEASE | GadgetClass::RIGHTPRESS | GadgetClass::RIGHTRELEASE, 3),
 	HasFlashed(false)
 {

@@ -9,7 +9,7 @@
 class WarpGadgetClass : public Unknown_671300Class  // NAME 5 thunk confirmed; was WarpButtonClass
 {
 public:
-	WarpGadgetClass(RenderObjClass *robj, RenderObjClass *bar, const LayerClass &layer);	// 0x676000 (the base's 0x671300 with the bar, 0, 0, 3)  // NAME 1 [robj, layer, WarpGadgetClass 2]: the base's; NAME 2 [bar]: ui_cpit.cpp's 'WARP_BAR'
+	WarpGadgetClass(RenderObjClass *robj, RenderObjClass *bar, LayerClass &layer);	// 0x676000 (the base's 0x671300 with the bar, 0, 0, 3)  // NAME 5 thunk probable [robj 1, layer 1, bar 2]: non-const LayerClass & on order
 	// +0x00 0x676100 (deleting 0x6760D0): the implicit destructor (Bar released; no table store)
 	virtual void On_Frame_Update();							// +0xAC 0x6762B0 (every frame: the flash fades, the bar scrolls by the state)	// NAME 3 agree qwen+sonnet; was Unknown_AC
 

@@ -21,7 +21,7 @@
 class Unknown_671300Class : public UIMeshBttnClass	// NAME 1: neutral (D10)
 {
 public:
-	Unknown_671300Class(RenderObjClass *robj, RenderObjClass *bar_model, const LayerClass &layer, int scroll_x, int scroll_y, int flags);	// 0x671300 (UIMeshBttnClass 0x675240 with 0x77)  // NAME 3 agree qwen+sonnet [bar_model, flags, scroll_x, scroll_y, robj 1 neutral, layer 1 neutral, Unknown_671300Class 3]; was unknown2, unknown3: neutral, the base's / was unknown1, unknown4
+	Unknown_671300Class(RenderObjClass *robj, RenderObjClass *bar_model, LayerClass &layer, int scroll_x, int scroll_y, int flags);	// 0x671300 (UIMeshBttnClass 0x675240 with 0x77)  // NAME 3 agree qwen+sonnet [bar_model, flags, scroll_x, scroll_y, robj 1 neutral, layer 1 neutral, Unknown_671300Class 3]; was unknown2, unknown3: neutral, the base's / was unknown1, unknown4
 	Unknown_671300Class(RenderObjClass *robj, RenderObjClass *bar_model, int scroll_x, int scroll_y, int flags);	// 0x671410 (UIMeshBttnClass 0x675310 with 0x77)  // NAME 3 agree qwen+sonnet [bar_model, flags, scroll_x, scroll_y, robj 1 neutral, Unknown_671300Class 3]; was unknown2, unknown3: neutral, the base's / was unknown1, unknown4
 	virtual ~Unknown_671300Class();						// +0x00 0x6714F0 (deleting 0x6713E0)
 	virtual bool Action(KernelEventClass *event, float x, float y, unsigned int mask);	// +0x2C 0x671570	// NAME 2 builder [event 2, mask 2, x 2, y 2]; was Unknown_2C

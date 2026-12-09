@@ -20,7 +20,7 @@ class GadgetClass;
 class PlayerShipInterface : public PlayerMFDInterface  // NAME 5 thunk confirmed; was Unknown5DD960Class: 7 of 8 slots land, chance 2.9e-15 over 1.29M (NS 2026-12-04)
 {
 public:
-	PlayerShipInterface(UIViewClass *view, UIMeshClass *mesh, const LayerClass &layer);	// 0x5DD960  // NAME 5 thunk confirmed [view 2, mesh 2, layer 2]
+	PlayerShipInterface(UIViewClass *view, UIMeshClass *mesh, LayerClass &layer);	// 0x5DD960  // NAME 5 thunk confirmed [view 2, mesh 2, layer 2]
 	virtual ~PlayerShipInterface();						// 0x5DDAE0 (deleting 0x5DDAB0)  // NAME 5 thunk confirmed
 	virtual void Activate();							// 0x5DDB20  // NAME 2 d24: override of the NAME 5 virtual
 	virtual void Deactivate();							// 0x5DDB40	// NAME 5 thunk confirmed; was Unknown_5C: override of the slot the rows name (0x40182F, 0x403D5A, 0x40508D)

@@ -23,7 +23,7 @@ class ClientObjectClass;
 class UIVerbButtonClass : public UIMeshBttnClass	// NAME 1: neutral (D10)
 {
 public:
-	UIVerbButtonClass(VerbEnum verb, RenderObjClass *robj, const LayerClass &layer);	// 0x659980  // NAME 1 [verb, robj, layer]: what it does with them
+	UIVerbButtonClass(VerbEnum verb, RenderObjClass *robj, LayerClass &layer);	// 0x659980  // NAME 1 [verb, robj, layer]: what it does with them
 	virtual ~UIVerbButtonClass();						// +0x00 0x659AA0 (deleting 0x659A70)
 	void Set_Verb(VerbEnum verb);						// 0x659AC0  // NAME 3 agree qwen+sonnet: what it does
 	VerbEnum Get_Verb();								// 0x659B30 (no callers)  // NAME 3 agree qwen+sonnet: what it does

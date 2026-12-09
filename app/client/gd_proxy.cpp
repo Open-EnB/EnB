@@ -6,7 +6,7 @@
 #include "..\shared\g_assert.h"
 
 
-GadgetProxyClass::GadgetProxyClass(RenderObjClass *robj, const LayerClass &layer, unsigned int mask) :  // NAME 2 builder
+GadgetProxyClass::GadgetProxyClass(RenderObjClass *robj, LayerClass &layer, unsigned int mask) :  // NAME 2 builder
 	UIMeshBttnClass(robj, layer, mask, 3),
 	Target(NULL),
 	ProxyMask(mask),
@@ -119,7 +119,7 @@ void GadgetProxyClass::Restore_Sticky()
 }
 
 
-RObjProxyGadgetClass::RObjProxyGadgetClass(RenderObjClass *robj, const LayerClass &layer, unsigned int mask) :
+RObjProxyGadgetClass::RObjProxyGadgetClass(RenderObjClass *robj, LayerClass &layer, unsigned int mask) :
 	GadgetProxyClass(robj, layer, mask),
 	TargetModel(NULL)
 {

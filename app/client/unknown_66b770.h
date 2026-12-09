@@ -20,7 +20,7 @@
 class RenderObjButtonClass : public RenderObjGadgetClass  // NAME 5 thunk confirmed; was Unknown_66B770Class
 {
 public:
-	RenderObjButtonClass(RenderObjClass *robj, const LayerClass &layer, unsigned int mask, unsigned int flags);	// 0x66B770  // NAME 5 thunk confirmed [robj 1, layer 1, mask 1, flags 1]: the base's and what it does
+	RenderObjButtonClass(RenderObjClass *robj, LayerClass &layer, unsigned int mask, unsigned int flags);	// 0x66B770  // NAME 5 thunk confirmed [robj 1, layer 1, mask 1, flags 1]: non-const LayerClass & on order
 	RenderObjButtonClass(RenderObjClass *robj, unsigned int mask, unsigned int flags);	// 0x66B7E0  // NAME 5 thunk confirmed [robj 1, mask 1, flags 1]: the base's and what it does
 	protected: virtual ~RenderObjButtonClass(); public:										// +0x00 0x66B820 (deleting 0x66B7B0)  // NAME 5 thunk confirmed
 	virtual bool Action(KernelEventClass *event, float x, float y, unsigned int mask);	// +0x2C 0x66B910 (presses and releases: the held gadgets, the highlight)	// NAME 2 builder [event 2, mask 2, x 2, y 2]; was Unknown_2C

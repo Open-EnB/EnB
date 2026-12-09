@@ -40,8 +40,8 @@ public:
 class UIMeshBttnClass : public RenderObjButtonClass  // NAME 5 thunk confirmed; was ButtonGadgetClass
 {
 public:
-	UIMeshBttnClass(UIMeshClass *mesh, const char *name, const LayerClass &layer, unsigned int mask, unsigned int flags);	// 0x675170 (the mesh's sub-object 0x5B8B40)  // NAME 3 agree qwen+sonnet [mesh 1 neutral, name 1 neutral, layer 1 neutral, mask 1 neutral, flags 1 neutral]: the base's and what it does
-	UIMeshBttnClass(RenderObjClass *robj, const LayerClass &layer, unsigned int mask, unsigned int flags);	// 0x675240 (the screens pass 0x55, 3)  // NAME 1 [robj, layer, mask, flags]: the base's
+	UIMeshBttnClass(UIMeshClass *mesh, const char *name, LayerClass &layer, unsigned int mask, unsigned int flags);	// 0x675170 (the mesh's sub-object 0x5B8B40)  // NAME 5 thunk confirmed [mesh 1 neutral, name 1 neutral, layer 1 neutral, mask 1 neutral, flags 1 neutral]: non-const LayerClass & on order
+	UIMeshBttnClass(RenderObjClass *robj, LayerClass &layer, unsigned int mask, unsigned int flags);	// 0x675240 (the screens pass 0x55, 3)  // NAME 5 thunk confirmed [robj 1, layer 1, mask 1, flags 1]: non-const LayerClass & on order
 	UIMeshBttnClass(UIMeshClass *mesh, const char *name, unsigned int mask, unsigned int flags);	// 0x675280  // NAME 1 [mesh, name, mask, flags]: the base's and what it does
 	UIMeshBttnClass(RenderObjClass *robj, unsigned int mask, unsigned int flags);	// 0x675310 (ui_group.cpp's icons)  // NAME 1 [robj, mask, flags]: the base's
 	protected: virtual ~UIMeshBttnClass(); public:  // NAME 5 thunk confirmed: +0x00 0x675350 (deleting 0x675210)
