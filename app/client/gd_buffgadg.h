@@ -29,7 +29,7 @@ struct BuffElementStruct	// NAME 2 builder: one element of a buff and its expiry
 {
 	BuffElementStruct(const std::string &source_entity, const std::string &source_object, int magnitude, const DurationClass &expiration_time, bool is_active);	// 0x665940  // NAME 2 builder [source_entity 2, source_object 2, magnitude 2, expiration_time 2, is_active 2]: values from the auxiliary element
 
-	BuffElementStruct(const BuffElementStruct &element) : SourceEntity(element.SourceEntity), SourceObject(element.SourceObject) { ExpirationTime = element.ExpirationTime; Magnitude = element.Magnitude; IsActive = element.IsActive; } // NAME 2 builder [element 2]
+	// The copy constructor is implicit (0x667A60): the client emits it after BuffElementSortClass::operator() 0x667950, where VC6 puts an implicit member created at its first use (a user-declared one comes with its class)
 
 	std::string SourceEntity;							// +0x00  // NAME 3 agree qwen+sonnet: the aux field's
 	std::string SourceObject;							// +0x10  // NAME 3 agree qwen+sonnet: the aux field's
