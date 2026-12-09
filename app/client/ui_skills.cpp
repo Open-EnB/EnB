@@ -248,13 +248,13 @@ void SkillsInterface::On_Drop(SlotDataGadget *gadget)
 		if (from_slot != -1) {
 			GadgetClass *target = GadgetClass::Unknown_65F5F0(Client->As_Space_Client()->GadgetList, true, false);	// NAME 2 builder
 			if (target) {
-				UIScutProxyGadgetClass *button = (UIScutProxyGadgetClass *)target->As_UIScutProxyGadget();
+				UIScutProxyGadgetClass *button = target->As_UIScutProxyGadget();	// NAME 2 builder
 				if (button && ShortcutUI) {
-					SkillRenderClass *render = Unknown_6A7380((SlotDataGadget *)gadget->As_SlotDataGadget());
+					SkillRenderClass *render = Unknown_6A7380(gadget->As_SlotDataGadget());	// NAME 2 builder
 					int ability = render->Ability;
 					int slot = render->Get_Slot();
 					RenderObjGadgetClass *shortcut = ShortcutUI->Create_Shortcut(from_slot, button);
-					SkillRenderClass *new_render = Unknown_6A7380((SlotDataGadget *)shortcut->As_SlotDataGadget());
+					SkillRenderClass *new_render = Unknown_6A7380(shortcut->As_SlotDataGadget());	// NAME 2 builder
 
 
 

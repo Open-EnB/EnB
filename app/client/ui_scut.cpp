@@ -370,7 +370,7 @@ UIScutProxyGadgetClass *ShortcutInterface::Unknown_610F30()
 {
 	GadgetClass *gadget = Unknown_6123F0(View);
 	if (gadget) {
-		return((UIScutProxyGadgetClass *)gadget->As_UIScutProxyGadget());
+		return(gadget->As_UIScutProxyGadget());
 	}
 	return(NULL);
 }
@@ -798,7 +798,7 @@ bool UIScutBarClass::On_Key(int key)
 	if (Get_Owner()->View->Unknown_20() == NULL) return(true);
 	UIClientViewClass *view = (UIClientViewClass *)Get_Owner()->View->Unknown_20();  // NAME 2 builder
 	if (view->Client == NULL) return(true);
-	SpaceClientClass *sclient = (SpaceClientClass *)((ClientClass *)view->Client)->As_Space_Client();
+	SpaceClientClass *sclient = ((ClientClass *)view->Client)->As_Space_Client();	// NAME 2 builder: the client as its SpaceClientClass
 	if (sclient == NULL) return(true);
 	LoginUnknown18Class *mouse = Get_Owner()->View->Unknown_44();  // NAME 2 builder: the software mouse (the view's slot +0x44)
 	G_ASSERT(mouse);

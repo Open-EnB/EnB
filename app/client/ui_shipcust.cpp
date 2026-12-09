@@ -1388,7 +1388,7 @@ void ShipCustomizeInterface::Update_Color_Pull()
 		Vector2 uv((x - (box.Center.X - box.Extent.X)) / (box.Extent.X + box.Extent.X),	// NAME 3 agree qwen+sonnet
 			(y - (box.Center.Y - box.Extent.Y)) / (box.Extent.Y + box.Extent.Y));
 		Vector3 *color = Unknown_627160();	// NAME 3 agree qwen+sonnet
-		RenderObjGadgetClass *gadget = (RenderObjGadgetClass *)Unknown24C->Gadget->As_RObjGadget(); Unknown_496C00(gadget->RObj, uv.X, 1.0f - uv.Y, color);
+		RenderObjGadgetClass *gadget = Unknown24C->Gadget->As_RObjGadget(); Unknown_496C00(gadget->RObj, uv.X, 1.0f - uv.Y, color);	// NAME 1 neutral: restates the type
 		Unknown_6251F0(uv);
 		if (Page == 1) {
 			Unknown_6211D0(CharacterView->EnvironmentMapManager);
@@ -1937,7 +1937,7 @@ void ShipCustomizeInterface::Randomize()
 				if (metal_or_paint == 0) {
 					uv.X = (float)TheRandom(0, 100) * 0.01f;
 					uv.Y = (float)TheRandom(0, 100) * 0.01f;
-					RenderObjGadgetClass *gadget = (RenderObjGadgetClass *)Unknown24C->Gadget->As_RObjGadget(); Unknown_496C00(gadget->RObj, uv.X, 1.0f - uv.Y, &color);	// NAME 2 builder
+					RenderObjGadgetClass *gadget = Unknown24C->Gadget->As_RObjGadget(); Unknown_496C00(gadget->RObj, uv.X, 1.0f - uv.Y, &color);	// NAME 2 builder
 				}
 				for (int p = 0; p < 4; p++) {
 					SelectedPart = p;
@@ -1980,7 +1980,7 @@ void ShipCustomizeInterface::Randomize()
 			Vector2 *position = &Desc.Unknown3C;
 			position->X = (float)TheRandom(0, 100) * 0.01f; position->Y = (float)TheRandom(0, 100) * 0.01f;
 			Vector3 color;	// NAME 3 agree qwen+sonnet
-			RenderObjGadgetClass *gadget = (RenderObjGadgetClass *)Unknown24C->Gadget->As_RObjGadget(); Unknown_496C00(gadget->RObj, Desc.Unknown3C.X, 1.0f - Desc.Unknown3C.Y, &color);	// NAME 2 builder
+			RenderObjGadgetClass *gadget = Unknown24C->Gadget->As_RObjGadget(); Unknown_496C00(gadget->RObj, Desc.Unknown3C.X, 1.0f - Desc.Unknown3C.Y, &color);	// NAME 2 builder
 			Set_Current_Color(color);
 			Unknown_6251F0(Desc.Unknown3C);
 			Unknown_625260();

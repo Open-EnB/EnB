@@ -96,7 +96,7 @@ VerbInterface::VerbInterface(UIViewClass *view, const LayerClass &layer, UIMeshC
 	VerbMangerPtr(NULL),
 	ButtonCount(0)
 {
-	VerbMangerPtr = ((SpaceClientClass *)((UIClientViewClass *)view)->Client->As_Space_Client())->VerbManager;
+	VerbMangerPtr = ((UIClientViewClass *)view)->Client->As_Space_Client()->VerbManager;
 
 
 
@@ -135,7 +135,7 @@ void VerbInterface::Update_Render() {}
 
 bool VerbInterface::Process_Input(int event)
 {
-	SpaceClientClass *client = (SpaceClientClass *)View->Unknown_20()->Get_Client()->As_Space_Client();	// NAME 2 builder: what it holds
+	SpaceClientClass *client = View->Unknown_20()->Get_Client()->As_Space_Client();	// NAME 2 builder: what it holds
 	MainViewClass *main_view = (MainViewClass *)View->As_Main_View();
 	UIVerbButtonClass *vb = Find_Button((VerbEnum)event);
 

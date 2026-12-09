@@ -320,7 +320,7 @@ bool SubPartsPacket::Process_Packet(void *instance)
 bool AvatarDescPacketClass::Process_Packet(void *instance)
 {
 	WWPROFILE("AvatarDescPacketClass::Process_Packet()");
-	((SpaceClientClass *)((ClientClass *)instance)->As_Space_Client())->Unknown_74C3B0(GameID, Desc);
+	((ClientClass *)instance)->As_Space_Client()->Unknown_74C3B0(GameID, Desc);
 	return(true);
 }
 
@@ -1488,7 +1488,7 @@ bool ServerParametersPacketClass::Process_Packet(void *instance)
 bool ModeChangePacketClass::Process_Packet(void *instance)
 {
 	WWPROFILE("ModeChangePacketClass::Process_Packet(void * instance)");
-	SpaceClientClass *sclient = (SpaceClientClass *)((ClientClass *)instance)->As_Space_Client();
+	SpaceClientClass *sclient = ((ClientClass *)instance)->As_Space_Client();	// NAME 2 builder: the client as its SpaceClientClass
 	switch (Mode) {
 		case 0:
 			sclient->Unknown_74B600();
@@ -1515,7 +1515,7 @@ bool ModeChangePacketClass::Process_Packet(void *instance)
 bool StarbaseSetPacketClass::Process_Packet(void *instance)
 {
 	WWPROFILE("StarbaseSetPacketClass::Process_Packet(void * instance)");
-	SpaceClientClass *sclient = (SpaceClientClass *)((ClientClass *)instance)->As_Space_Client();
+	SpaceClientClass *sclient = ((ClientClass *)instance)->As_Space_Client();	// NAME 2 builder: the client as its SpaceClientClass
 	switch (Action) {
 		case 0:
 			sclient->Unknown_74B680(0, StarbaseID);
@@ -1551,7 +1551,7 @@ bool StarbaseSetPacketClass::Process_Packet(void *instance)
 bool StarbaseTowPacketClass::Process_Packet(void *instance)
 {
 	WWPROFILE("StarbaseTowPacketClass::Process_Packet(void * instance)");
-	SpaceClientClass *sclient = (SpaceClientClass *)((ClientClass *)instance)->As_Space_Client();
+	SpaceClientClass *sclient = ((ClientClass *)instance)->As_Space_Client();	// NAME 2 builder: the client as its SpaceClientClass
 	sclient->Unknown_74B680(0, StarbaseID1);
 	return(true);
 }
@@ -1594,7 +1594,7 @@ bool SoundCommandPacketClass::Process_Packet(void *instance)
 bool LoungeNPCPacketClass::Process_Packet(void *instance)
 {
 	WWPROFILE("LoungeNPCPacketClass::Process_Packet(void * instance)");
-	SpaceClientClass *sclient = (SpaceClientClass *)((ClientClass *)instance)->As_Space_Client();
+	SpaceClientClass *sclient = ((ClientClass *)instance)->As_Space_Client();	// NAME 2 builder: the client as its SpaceClientClass
 	if (sclient->StarbaseView) {
 		sclient->StarbaseView->Unknown_6A0FD0(this);
 	}
@@ -1605,7 +1605,7 @@ bool LoungeNPCPacketClass::Process_Packet(void *instance)
 bool TalkTreePacketClass::Process_Packet(void *instance)
 {
 	WWPROFILE("TalkTreePacketClass::Process_Packet(void * instance)");
-	SpaceClientClass *sclient = (SpaceClientClass *)((ClientClass *)instance)->As_Space_Client();
+	SpaceClientClass *sclient = ((ClientClass *)instance)->As_Space_Client();	// NAME 2 builder: the client as its SpaceClientClass
 	if (sclient->Unknown1298) {
 		sclient->Unknown1298->Process_Packet(this);
 	}
@@ -1616,7 +1616,7 @@ bool TalkTreePacketClass::Process_Packet(void *instance)
 bool TalkTreeActionPacketClass::Process_Packet(void *instance)
 {
 	WWPROFILE("TalkTreeActionPacketClass::Process_Packet(void * instance)");
-	SpaceClientClass *sclient = (SpaceClientClass *)((ClientClass *)instance)->As_Space_Client();
+	SpaceClientClass *sclient = ((ClientClass *)instance)->As_Space_Client();	// NAME 2 builder: the client as its SpaceClientClass
 	if (sclient->Unknown1298) {
 		sclient->Unknown1298->Unknown_64D230(Action);
 	}
@@ -1846,7 +1846,7 @@ bool DamagePacketClass::Process_Packet(void *instance)
 bool GadgetPacketClass::Process_Packet(void *instance)
 {
 	WWPROFILE("GadgetPacketClass::Process_Packet()");
-	SpaceClientClass *sclient = (SpaceClientClass *)((ClientClass *)instance)->As_Space_Client();
+	SpaceClientClass *sclient = ((ClientClass *)instance)->As_Space_Client();	// NAME 2 builder: the client as its SpaceClientClass
 	GadgetClass *gadget = sclient->GadgetList->Find_Gadget(Name);	// NAME 2 builder
 	FAIL_IF(!gadget) return(true);
 	RenderObjGadgetClass *iface = gadget->As_RObjGadget();
@@ -1888,7 +1888,7 @@ bool GadgetPacketClass::Process_Packet(void *instance)
 bool ManufactureSetPacketClass::Process_Packet(void *instance)
 {
 	WWPROFILE("ManufactureSetPacketClass::Process_Packet(void * instance)");
-	((SpaceClientClass *)((ClientClass *)instance)->As_Space_Client())->Unknown1328 = ManufactureID;
+	((ClientClass *)instance)->As_Space_Client()->Unknown1328 = ManufactureID;
 	return(true);
 }
 
@@ -1896,7 +1896,7 @@ bool ManufactureSetPacketClass::Process_Packet(void *instance)
 bool ClickIndicatorPacketClass::Process_Packet(void *instance)
 {
 	WWPROFILE("ClickIndicatorPacketClass::Process_Packet(void * instance)");
-	SpaceClientClass *sclient = (SpaceClientClass *)((ClientClass *)instance)->As_Space_Client();
+	SpaceClientClass *sclient = ((ClientClass *)instance)->As_Space_Client();	// NAME 2 builder: the client as its SpaceClientClass
 	FAIL_IF(!sclient) return(true);
 	ClientObjectClass *co = sclient->Find_Object(ObjID);
 
@@ -1912,7 +1912,7 @@ bool ClickIndicatorPacketClass::Process_Packet(void *instance)
 bool FindMemberPacketClass::Process_Packet(void *instance)  // NAME 5 [instance 2]: the WWPROFILE string
 {
 	WWPROFILE("FindMemberPacketClass::Process_Packet(void * instance)");
-	SpaceClientClass *sclient = (SpaceClientClass *)((ClientClass *)instance)->As_Space_Client();  // NAME 2 builder
+	SpaceClientClass *sclient = ((ClientClass *)instance)->As_Space_Client();  // NAME 2 builder
 	ChatPanelInterface *panel = sclient->ChatPanel.Peek();  // NAME 2 builder
 	if (panel == NULL || panel->Get_UnknownF8() == NULL) return(true);
 	GroupOptionsInterface *find = panel->Get_UnknownF8().Peek()->Unknown_90();	// NAME 2 builder: the group window found
@@ -1935,7 +1935,7 @@ bool HullUpgradePacketClass::Process_Packet(void *instance)
 bool LootHulkPermissionPacketClass::Process_Packet(void *instance)
 {
 	WWPROFILE("LootHulkPermissionPacketClass::Process_Packet()");
-	SpaceClientClass *sclient = (SpaceClientClass *)((ClientClass *)instance)->As_Space_Client();
+	SpaceClientClass *sclient = ((ClientClass *)instance)->As_Space_Client();	// NAME 2 builder: the client as its SpaceClientClass
 	if (!sclient->MainView) return(true);
 	CockpitInterface *cpit = sclient->MainView->Cpit;
 	if (!cpit) return(true);
@@ -1987,7 +1987,7 @@ bool LootHulkPermissionPacketClass::Process_Packet(void *instance)
 bool OpenInterfacePacketClass::Process_Packet(void *instance)
 {
 	WWPROFILE("OpenInterfacePacketClass::Process_Packet(void * instance)");
-	SpaceClientClass *sclient = (SpaceClientClass *)((ClientClass *)instance)->As_Space_Client();
+	SpaceClientClass *sclient = ((ClientClass *)instance)->As_Space_Client();	// NAME 2 builder: the client as its SpaceClientClass
 	if (!sclient->MainView) return(true);
 	CockpitInterface *cpit = sclient->MainView->Cpit; if (!cpit) return(true);
 	if (UIType) {
@@ -2102,7 +2102,7 @@ bool TradePacketClass::Process_Packet(void *instance)  // NAME 5 [instance 2]: t
 bool CameraControlPacketClass::Process_Packet(void *instance)  // NAME 5 [instance 2]: the WWPROFILE string
 {
 	WWPROFILE("CameraControlPacketClass::Process_Packet(void * instance)");
-	SpaceClientClass *sclient = (SpaceClientClass *)((ClientClass *)instance)->As_Space_Client();  // NAME 2 builder
+	SpaceClientClass *sclient = ((ClientClass *)instance)->As_Space_Client();  // NAME 2 builder
 	switch (Message) {
 		case 0:
 			sclient->CameraManager->Unknown_79B2B0(0x0C);
@@ -2153,7 +2153,7 @@ bool CameraControlPacketClass::Process_Packet(void *instance)  // NAME 5 [instan
 bool JobListPacketClass::Process_Packet(void *instance)
 {
 	WWPROFILE("JobListPacketClass::Process_Packet()");
-	SpaceClientClass *sclient = (SpaceClientClass *)((ClientClass *)instance)->As_Space_Client();
+	SpaceClientClass *sclient = ((ClientClass *)instance)->As_Space_Client();	// NAME 2 builder: the client as its SpaceClientClass
 	if (sclient->StarbaseView) {
 		RefCountPtr<JobsInterface> jobs = sclient->StarbaseView->Get_Jobs();	// NAME 2 builder: what it holds
 		if (jobs) {
@@ -2167,7 +2167,7 @@ bool JobListPacketClass::Process_Packet(void *instance)
 bool JobDescriptionPacketClass::Process_Packet(void *instance)
 {
 	WWPROFILE("JobDescriptionPacketClass::Process_Packet()");
-	SpaceClientClass *sclient = (SpaceClientClass *)((ClientClass *)instance)->As_Space_Client();
+	SpaceClientClass *sclient = ((ClientClass *)instance)->As_Space_Client();	// NAME 2 builder: the client as its SpaceClientClass
 	if (sclient->StarbaseView) {
 		RefCountPtr<JobsInterface> jobs = sclient->StarbaseView->Get_Jobs();	// NAME 2 builder: what it holds
 		if (jobs) {
@@ -2181,7 +2181,7 @@ bool JobDescriptionPacketClass::Process_Packet(void *instance)
 bool JobDeletePacketClass::Process_Packet(void *instance)
 {
 	WWPROFILE("JobDeletePacketClass::Process_Packet()");
-	SpaceClientClass *sclient = (SpaceClientClass *)((ClientClass *)instance)->As_Space_Client();
+	SpaceClientClass *sclient = ((ClientClass *)instance)->As_Space_Client();	// NAME 2 builder: the client as its SpaceClientClass
 	if (sclient->StarbaseView) {
 		RefCountPtr<JobsInterface> jobs = sclient->StarbaseView->Get_Jobs();	// NAME 2 builder: what it holds
 		if (jobs) {
@@ -2195,7 +2195,7 @@ bool JobDeletePacketClass::Process_Packet(void *instance)
 bool JobAcceptReplyPacketClass::Process_Packet(void *instance)
 {
 	WWPROFILE("JobAcceptReplyPacketClass::Process_Packet()");
-	SpaceClientClass *sclient = (SpaceClientClass *)((ClientClass *)instance)->As_Space_Client();
+	SpaceClientClass *sclient = ((ClientClass *)instance)->As_Space_Client();	// NAME 2 builder: the client as its SpaceClientClass
 	if (sclient->StarbaseView) {
 		RefCountPtr<JobsInterface> jobs = sclient->StarbaseView->Get_Jobs();	// NAME 2 builder: what it holds
 		if (jobs) {
