@@ -69,6 +69,8 @@
    "inline-helper app/shared/px.cpp:267 Overlap",
    "inline-helper app/shared/px.cpp:597 Overlap",
    "inline-helper app/shared/px.cpp:607 Move",
+   "inline-helper app/shared/px.cpp:617 PxBoxAccess::Enter",
+   "inline-helper app/shared/px.cpp:623 PxBoxAccess::Exit",
    "inline-helper app/shared/px.cpp:631 Notify_Once"
   ],
   "0x44D580": [
@@ -107,7 +109,7 @@
    "inline-helper app/client/ui_starbase.cpp:677 UIStarbaseUnknownCCClass::UIStarbaseUnknownCCClass"
   ],
   "0x47F4E0": [
-   "dead-read app/shared/unknown_474530.cpp:297 LandClass::Render"
+   "dead-read app/shared/unknown_474530.cpp:301 LandClass::Render"
   ],
   "0x487B20": [
    "inline-helper app/shared/spln_db.cpp:1736 Save_Key_Names",
@@ -492,12 +494,6 @@
   "0x5EDCC0": [
    "dead-store app/client/ui_refinery.cpp:625 RefineryInterface::Unknown_5EDCC0"
   ],
-  "0x5EF0B0": [
-   "dead-read app/client/ui_registration.cpp:339 RegistrationInterface::RegistrationInterface"
-  ],
-  "0x5F0660": [
-   "dead-read app/client/ui_registration.cpp:339 RegistrationInterface::RegistrationInterface"
-  ],
   "0x5F2280": [
    "auto-inline app/client/ui_registration.cpp:736 RegistrationCardPrefixStruct::Is_Prefix_Of"
   ],
@@ -514,9 +510,6 @@
   ],
   "0x603BB0": [
    "inline-helper app/packets/pkchatproxy.cpp:17 Read_Strings"
-  ],
-  "0x603E90": [
-   "dead-read app/client/ui_registration.cpp:339 RegistrationInterface::RegistrationInterface"
   ],
   "0x604E70": [
    "dead-read app/client/ui_registration.cpp:1733 RegistrationInterface::Unknown_5F3770"
@@ -811,12 +804,10 @@
    "inline-layer app/client/ui_slot_data.h:74 Get_Slot_Data"
   ],
   "0x6AB930": [
-   "inline-helper app/client/tooltip.cpp:215 Remove_Destroy_Callback",
-   "inline-helper app/client/tooltip.cpp:215 Unknown_Remove_Callback"
+   "inline-helper app/client/tooltip.cpp:215 Remove_Destroy_Callback"
   ],
   "0x6AC050": [
-   "inline-helper app/client/tooltip.cpp:215 Remove_Destroy_Callback",
-   "inline-helper app/client/tooltip.cpp:215 Unknown_Remove_Callback"
+   "inline-helper app/client/tooltip.cpp:215 Remove_Destroy_Callback"
   ],
   "0x6AC600": [
    "dead-read app/client/tutorial_manager.cpp:134 TutorialManagerClass::TutorialManagerClass"
@@ -1324,8 +1315,8 @@
  },
  "summary": {
   "freesets": {},
-  "functions_held": 410,
-  "held_pairs": 126,
+  "functions_held": 407,
+  "held_pairs": 122,
   "kinds": {
    "auto-inline": {
     "error": 0,
@@ -1374,13 +1365,13 @@
    "dead-read": {
     "error": 0,
     "evidenced": 7,
-    "exact": 98,
+    "exact": 97,
     "free": 0,
     "gains": 0,
-    "holds": 65,
-    "marked": 81,
-    "measured": 65,
-    "rows": 108
+    "holds": 64,
+    "marked": 80,
+    "measured": 64,
+    "rows": 107
    },
    "dead-store": {
     "error": 0,
@@ -1422,9 +1413,9 @@
     "free": 0,
     "gains": 0,
     "holds": 0,
-    "marked": 85,
+    "marked": 84,
     "measured": 0,
-    "rows": 165
+    "rows": 166
    },
    "inline-layer": {
     "error": 0,
@@ -1466,7 +1457,6 @@
   {"address": "0x522860", "comment": "0x522860: the inline budget is the client's with 7 dead Data.Peek() reads and 18 dead (void)(Slot + k) sums in the gap above FAIL_IF (D272; sums grow the function's pool, the reads spend it) and a copy-initialised RefCountPtr<const ClientIt", "exact": true, "file": "app/client/item/client_item_property_builder.cpp", "found": "code: accessor Peek, void cast x25 + comment", "function": "ClientItemPropertyBuilderClass::Build_Attribute_Properties", "hint": "225 blank lines kept for __LINE__ inside the function", "kind": "dead-read", "lines": [87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111], "marked": {"holds": ["0x4D2270", "0x522860"], "kind": "dead-read x7", "lines": [87, 94]}, "measure": {"base_exact": 61, "form": "r0_deadread_522860", "gained": [], "lost": ["0x4D2270", "0x522860"], "lost_ledger": ["0x4D2270", "0x522860"], "mixed": false, "verdict": "holds"}, "size": 17780, "source": "Data.Peek();; Data.Peek();; Data.Peek();; Data.Peek();; Data.Peek();; Data.Peek();; Data.Peek();; (void)(Slot + 100); (+17)", "status": "budget-held, source unproven"},
   {"address": "0x5F3770", "exact": true, "file": "app/client/ui_registration.cpp", "found": "code: accessor begin x7", "function": "RegistrationInterface::Unknown_5F3770", "hint": "144 blank lines kept for __LINE__ inside the function", "kind": "dead-read", "lines": [1733, 1815], "marked": {"holds": ["0x5F3770", "0x604E70", "0x604F50"], "kind": "dead-read x4", "lines": [1733, 1815]}, "measure": {"base_exact": 315, "form": "r2_deadread_5F3770", "gained": [], "lost": ["0x5F3770", "0x604E70", "0x604F50"], "lost_ledger": ["0x5F3770", "0x604E70", "0x604F50"], "mixed": false, "verdict": "holds"}, "size": 15108, "source": "UnknownD8.begin();; UnknownD8.begin();; UnknownD8.begin();; UnknownD8.begin();; UnknownD8.begin();; UnknownD8.begin();; UnknownD8.begin();", "status": "budget-held, source unproven"},
   {"address": "0x57DD20", "exact": true, "file": "app/client/ui_cpit.cpp", "found": "comment", "function": "CockpitInterface::One_Time", "kind": "dead-read", "lines": [266], "marked": {"holds": [], "kind": "inline-layer", "lines": [284]}, "size": 3680, "source": "(the view read through intrface.h's inline Get_View() after the gutter loop spends the inline budget so the name's _Tidy(true) is called out of line, as the client's; NX7: it stands for the dead Unknown0B0.Peek() that held it, D272)", "status": "unmeasured"},
-  {"address": "0x5EF0B0", "exact": true, "file": "app/client/ui_registration.cpp", "found": "code: accessor size x1", "function": "RegistrationInterface::RegistrationInterface", "kind": "dead-read", "lines": [339], "marked": {"holds": ["0x5EF0B0", "0x5F0660", "0x603E90"], "kind": "dead-read", "lines": [339]}, "measure": {"base_exact": 315, "form": "r0_deadread_5EF0B0", "gained": [], "lost": ["0x5EF0B0", "0x5F0660", "0x603BB0", "0x603E90"], "lost_ledger": ["0x5EF0B0", "0x5F0660", "0x603BB0", "0x603E90"], "mixed": false, "verdict": "holds"}, "size": 3260, "source": "UnknownD8.size();", "status": "budget-held, source unproven"},
   {"address": "0x5689D0", "exact": true, "file": "app/client/ui_chat_panel.cpp", "found": "code: accessor Get_View x1", "function": "ChatPanelInterface::Unknown_5689D0", "kind": "dead-read", "lines": [1497], "marked": {"holds": ["0x5689D0"], "kind": "dead-read", "lines": [1497]}, "measure": {"base_exact": 145, "form": "r5_deadread_5689D0", "gained": [], "lost": ["0x5689D0"], "lost_ledger": ["0x5689D0"], "mixed": false, "verdict": "holds"}, "size": 3084, "source": "Get_View();", "status": "budget-held, source unproven"},
   {"address": "0x7EB4D0", "exact": true, "file": "app/client/manufacturing_category_ui_util.cpp", "found": "code: char_traits length x1", "function": "Get_Item_Type_Name", "kind": "dead-read", "lines": [165], "marked": {"holds": ["0x42B320", "0x7EB4D0", "0x7EC3B0"], "kind": "dead-read", "lines": [165]}, "measure": {"base_exact": 13, "form": "r1_deadread_7EB4D0", "gained": [], "lost": ["0x42B320", "0x7EB4D0", "0x7EC3B0"], "lost_ledger": ["0x42B320", "0x7EB4D0", "0x7EC3B0"], "mixed": false, "verdict": "holds"}, "size": 3029, "source": "std::char_traits<char>::length;", "status": "budget-held, source unproven"},
   {"address": "0x7BCA70", "exact": true, "file": "app/client/radar_system.cpp", "found": "code: accessor Get_Radius x1", "function": "RadarSystemClass::Unknown_7BCA70", "hint": "63 blank lines kept for __LINE__ inside the function", "kind": "dead-read", "lines": [111], "size": 2608, "source": "avatar->Get_Radius();", "status": "client-evidenced: client bytes: the client's own virtual call +0x30 (Get_Radius) at 0x7BCB4C"},
@@ -1561,7 +1551,7 @@
   {"address": "0x7A0A80", "exact": true, "file": "app/shared/data_binder.h", "found": "code: accessor size x1", "function": "Bind", "kind": "dead-read", "lines": [112], "marked": {"holds": ["0x79E300", "0x79E8B0", "0x79EC90", "0x79F070", "0x79F450"], "kind": "dead-read x1", "lines": [112]}, "size": 22, "source": "Types.size();", "status": "unmeasured"},
   {"address": "0x4D9FB0", "exact": true, "file": "app/shared/attrib_dir.cpp", "found": "code: accessor size x1", "function": "AttributeInfo::Attach_Mod", "kind": "dead-read", "lines": [520], "marked": {"holds": ["0x4D6820", "0x4D8F00"], "kind": "dead-read", "lines": [520]}, "measure": {"base_exact": 147, "form": "r0_deadread_4D9FB0", "gained": [], "lost": ["0x4D6820", "0x4D8F00"], "lost_ledger": ["0x4D6820", "0x4D8F00"], "mixed": false, "stale": "measured about 2026-11-19 (carried from the earlier budget-devices.json)", "verdict": "holds"}, "size": 17, "source": "Mods.size();", "status": "budget-held, source unproven"},
   {"address": "0x82DF40", "exact": true, "file": "app/common/udpconn.cpp", "found": "code: accessor Get_Instance x1", "function": "CordMgrTask::Get_Mgr", "kind": "dead-read", "lines": [591], "measure": {"base_exact": 58, "form": "r0_deadread_82DF40", "gained": [], "lost": ["0x82DF40"], "lost_ledger": ["0x82DF40"], "mixed": false, "verdict": "holds"}, "size": 11, "source": "Get_Instance();", "status": "budget-held, client-evidenced: client bytes: the client's own call to Get_Instance (j_ 0x408A71) at 0x82DF40, its result unused, then Mgr read from 0xBF16C0"},
-  {"address": "0x474B30", "exact": false, "file": "app/shared/unknown_474530.cpp", "found": "code: accessor size x7", "function": "LandClass::Render", "kind": "dead-read", "lines": [297], "marked": {"holds": ["0x47F4E0"], "kind": "dead-read x7", "lines": [297]}, "size": 13040, "source": "Projectors.size();; Projectors.size();; Projectors.size();; Projectors.size();; Projectors.size();; Projectors.size();; Projectors.size();", "status": "unmeasured"},
+  {"address": "0x474B30", "exact": false, "file": "app/shared/unknown_474530.cpp", "found": "code: accessor size x7", "function": "LandClass::Render", "kind": "dead-read", "lines": [301], "marked": {"holds": ["0x47F4E0"], "kind": "dead-read x7", "lines": [301]}, "size": 13040, "source": "Projectors.size();; Projectors.size();; Projectors.size();; Projectors.size();; Projectors.size();; Projectors.size();; Projectors.size();", "status": "unmeasured"},
   {"address": "0x6CA0C0", "exact": false, "file": "app/client/unknown_6ca0c0.cpp", "found": "code: accessor Get_Length x2", "function": "FontSys::Update_Effect", "kind": "dead-read", "lines": [146, 158], "size": 11680, "source": "head.Get_Length();; tail.Get_Length();", "status": "client-evidenced: client bytes: the client's own head.Get_Length() / tail.Get_Length() after RANDLETTER's Erase: a whole inlined Get_Length (empty test, [buffer - 4], strlen, the length stored) at 0x6CA50B-0x6CA52D and 0x6CA7D7-0x6CA7FD, its result unused (C58, F4, run 2026-12-03-night)"},
   {"address": "0x6D64C0", "exact": false, "file": "app/client/fontsys.cpp", "found": "code: accessor Peek_Model x2", "function": "FontSys::Update_Text", "kind": "dead-read", "lines": [697], "marked": {"holds": ["0x6D8080", "0x6D80A0"], "kind": "dead-read x2", "lines": [697]}, "size": 7104, "source": "Peek_Model();; Peek_Model();", "status": "unmeasured"},
   {"address": "0x7E87C0", "exact": false, "file": "app/client/influence.cpp", "found": "code: accessor Length2 x4", "function": "NebulaInfluenceClass::NebulaInfluenceClass", "hint": "93 blank lines kept for __LINE__ inside the function", "kind": "dead-read", "lines": [312], "marked": {"holds": ["0x7E9910"], "kind": "dead-read", "lines": [312]}, "size": 2672, "source": "RoomFogColor.Length2();; RoomFogColor.Length2();; RoomFogColor.Length2();; RoomFogColor.Length2();", "status": "unmeasured"},
@@ -1600,14 +1590,14 @@
   {"address": "0x6661F0", "exact": true, "file": "app/client/gd_buffgadg.cpp", "found": "code: site-local volatile cast x1", "function": "BuffGadgetClass::Update_Info", "kind": "volatile-read", "lines": [235], "marked": {"holds": ["0x6661F0"], "kind": "volatile-read", "lines": [235]}, "size": 460, "source": "*(volatile bool *)&was_permanent) && info.RemovalTime.Time", "status": "unmeasured"},
   {"address": "0x6D0A70", "exact": true, "file": "app/client/fontmanager.cpp", "found": "comment", "function": "FontGroup::Unknown_6D0A70", "kind": "copy-operator", "lines": [172], "size": 1024, "source": "0x6D0A70 (exact with StringInfo's implicit operator= over its TPoint2D<float> points: the written-out one spent the budget the key's std::string(\"\") needs, F1B)", "status": "client-evidenced: the client's own out-of-line operator= at 0x6D0A70 (exact)"},
   {"address": "0x4B9340", "exact": true, "file": "app/shared/kv_tripl.cpp", "found": "code: user-written operator=", "function": "KVTripleListClass::operator=", "kind": "copy-operator", "lines": [90], "size": 659, "source": "KVTripleListClass &KVTripleListClass::operator=(const KVTripleListClass &src)", "status": "client-evidenced: the client's own out-of-line operator= at 0x4B9340 (exact)"},
-  {"address": "0x843E80", "exact": true, "file": "app/common/lego_identifier.cpp", "found": "code: user-written operator=", "function": "LegoBoneNameClass::operator=", "kind": "copy-operator", "lines": [103], "size": 524, "source": "LegoBoneNameClass &LegoBoneNameClass::operator=(const LegoBoneNameClass &src)", "status": "client-evidenced: the client's own out-of-line operator= at 0x843E80 (exact)"},
+  {"address": "0x843E80", "exact": true, "file": "app/common/lego_identifier.cpp", "found": "code: user-written operator=", "function": "LegoBoneNameClass::operator=", "kind": "copy-operator", "lines": [103], "size": 524, "source": "const LegoBoneNameClass &LegoBoneNameClass::operator=(const LegoBoneNameClass &src)", "status": "client-evidenced: the client's own out-of-line operator= at 0x843E80 (exact)"},
   {"address": "0x6B75C0", "exact": true, "file": "app/client/bar2d.cpp", "found": "code: user-written operator=", "function": "Bar2DClass::operator=", "kind": "copy-operator", "lines": [204], "size": 325, "source": "Bar2DClass &Bar2DClass::operator=(const Bar2DClass &that)", "status": "client-evidenced: the client's own out-of-line operator= at 0x6B75C0 (exact)"},
   {"address": "0x6D9A50", "exact": true, "file": "app/client/gauge3d.cpp", "found": "code: user-written operator=", "function": "Gauge3DClass::operator=", "kind": "copy-operator", "lines": [185], "size": 325, "source": "Gauge3DClass &Gauge3DClass::operator=(const Gauge3DClass &that)", "status": "client-evidenced: the client's own out-of-line operator= at 0x6D9A50 (exact)"},
   {"address": "0x6E2740", "exact": true, "file": "app/client/rect3d.cpp", "found": "code: user-written operator=", "function": "Rectangle3DClass::operator=", "kind": "copy-operator", "lines": [96], "size": 322, "source": "Rectangle3DClass &Rectangle3DClass::operator=(const Rectangle3DClass &that)", "status": "client-evidenced: the client's own out-of-line operator= at 0x6E2740 (exact)"},
   {"address": "0x6B8650", "exact": true, "file": "app/client/bar3d.cpp", "found": "code: user-written operator=", "function": "Bar3DClass::operator=", "kind": "copy-operator", "lines": [194], "size": 314, "source": "Bar3DClass &Bar3DClass::operator=(const Bar3DClass &that)", "status": "client-evidenced: the client's own out-of-line operator= at 0x6B8650 (exact)"},
   {"address": "0x6B9850", "exact": true, "file": "app/client/debris.cpp", "found": "code: user-written operator=", "function": "DebrisFieldClass::operator=", "kind": "copy-operator", "lines": [165], "size": 244, "source": "DebrisFieldClass &DebrisFieldClass::operator=(const DebrisFieldClass &that)", "status": "client-evidenced: the client's own out-of-line operator= at 0x6B9850 (exact)"},
   {"address": "0x8C16F0", "exact": true, "file": "app/shared/unknown_login_ticket.cpp", "found": "code: user-written operator=", "function": "CharacterTicketClass::operator=", "kind": "copy-operator", "lines": [32], "size": 144, "source": "CharacterTicketClass &CharacterTicketClass::operator=(const CharacterTicketClass &that)", "status": "client-evidenced: the client's own out-of-line operator= at 0x8C16F0 (exact)"},
-  {"address": "0x83F7E0", "exact": true, "file": "app/common/item_info.cpp", "found": "code: user-written operator=", "function": "ItemInfoClass::operator=", "kind": "copy-operator", "lines": [131], "size": 134, "source": "ItemInfoClass &ItemInfoClass::operator=(const ItemInfoClass &that)", "status": "client-evidenced: the client's own out-of-line operator= at 0x83F7E0 (exact)"},
+  {"address": "0x83F7E0", "exact": true, "file": "app/common/item_info.cpp", "found": "code: user-written operator=", "function": "ItemInfoClass::operator=", "kind": "copy-operator", "lines": [131], "size": 134, "source": "const ItemInfoClass &ItemInfoClass::operator=(const ItemInfoClass &that)", "status": "client-evidenced: the client's own out-of-line operator= at 0x83F7E0 (exact)"},
   {"address": "0x4A7DC0", "exact": true, "file": "app/shared/auxdata/delta_string.cpp", "found": "code: user-written operator=", "function": "DeltaString::operator=", "kind": "copy-operator", "lines": [142], "size": 121, "source": "DeltaString &DeltaString::operator=(const DeltaString &that)", "status": "client-evidenced: the client's own out-of-line operator= at 0x4A7DC0 (exact)"},
   {"address": "0x8A8970", "exact": true, "file": "app/packets/pktask.cpp", "found": "code: user-written operator=", "function": "Unknown1389Struct::operator=", "kind": "copy-operator", "lines": [74], "size": 114, "source": "Unknown1389Struct &Unknown1389Struct::operator=(const Unknown1389Struct &that)", "status": "client-evidenced: the client's own out-of-line operator= at 0x8A8970 (exact)"},
   {"address": "0x8A8750", "exact": true, "file": "app/packets/pktask.cpp", "found": "code: user-written operator=", "function": "Unknown1388Struct::operator=", "kind": "copy-operator", "lines": [45], "size": 90, "source": "Unknown1388Struct &Unknown1388Struct::operator=(const Unknown1388Struct &that)", "status": "client-evidenced: the client's own out-of-line operator= at 0x8A8750 (exact)"},
@@ -1665,7 +1655,7 @@
   {"address": null, "exact": false, "file": "app/client/html/htmlview.cpp", "found": "code: inline in a .cpp, no client address", "function": "Has_Graph", "held": ["0x7759E0"], "kind": "inline-helper", "lines": [201], "marked": {"holds": ["0x7759E0"], "kind": "inline-helper", "lines": [201]}, "size": 0, "source": "static inline bool Has_Graph(char *str)", "status": "unmeasured (not mechanically removable)"},
   {"address": null, "exact": false, "file": "app/client/html/image/gifload.cpp", "found": "code: inline in a .cpp, no client address", "function": "Build_Colors", "held": ["0x76D4A0"], "kind": "inline-helper", "lines": [31], "marked": {"holds": ["0x76D4A0"], "kind": "inline-helper", "lines": [31]}, "size": 0, "source": "static inline void Build_Colors(HtmlGifImageClass *image)", "status": "unmeasured (not mechanically removable)"},
   {"address": null, "exact": false, "file": "app/client/html/unknown_htmlattrib.cpp", "found": "code: static in a .cpp, no client address", "function": "Wstring_Hash", "held": [], "instances": ["0x77A710"], "kind": "inline-helper", "lines": [135], "size": 0, "source": "static uint32 Wstring_Hash(const Wstring &string)", "status": "client-evidenced: the client's named out-of-line instance of Wstring_Hash at 0x77A710"},
-  {"address": null, "exact": false, "file": "app/client/inv_render.cpp", "found": "code: inline in a .cpp, no client address", "function": "Set_Cannot_Use_Indicator", "held": ["0x68C6B0"], "kind": "inline-helper", "lines": [142], "marked": {"holds": [], "kind": "inline-helper", "lines": [142]}, "size": 0, "source": "static inline void Set_Cannot_Use_Indicator(InventoryRenderClass *render, bool usable)", "status": "unmeasured (not mechanically removable)"},
+  {"address": null, "exact": false, "file": "app/client/inv_render.cpp", "found": "code: inline in a .cpp, no client address", "function": "Set_Cannot_Use_Indicator", "held": ["0x68C6B0"], "kind": "inline-helper", "lines": [142], "marked": {"holds": [], "kind": "inline-helper", "lines": [142]}, "size": 0, "source": "inline void Set_Cannot_Use_Indicator(InventoryRenderClass *render, bool usable)", "status": "unmeasured (not mechanically removable)"},
   {"address": null, "exact": false, "file": "app/client/inv_render.cpp", "found": "code: inline in a .cpp, no client address", "function": "Unknown_Refresh", "held": ["0x68C6B0"], "kind": "inline-helper", "lines": [143], "marked": {"holds": [], "kind": "inline-helper", "lines": [143]}, "size": 0, "source": "inline void Unknown_Refresh(InventoryRenderClass *render, int level, int count, bool usable, ItemTemplateClass *item)", "status": "unmeasured (not mechanically removable)"},
   {"address": null, "exact": false, "file": "app/client/inv_render.cpp", "found": "code: inline in a .cpp, no client address", "function": "Unknown_Has_Value", "held": ["0x68CCC0"], "kind": "inline-helper", "lines": [257], "marked": {"holds": ["0x68CCC0"], "kind": "inline-helper", "lines": [257]}, "size": 0, "source": "static inline bool Unknown_Has_Value(float value)", "status": "unmeasured (not mechanically removable)"},
   {"address": null, "exact": false, "file": "app/client/inv_transaction.cpp", "found": "code: inline in a .cpp, no client address", "function": "Unknown_Busy", "held": ["0x690AA0"], "kind": "inline-helper", "lines": [117], "marked": {"holds": ["0x690AA0"], "kind": "inline-helper", "lines": [117]}, "size": 0, "source": "static inline bool Unknown_Busy(InvTransactionClass *t)", "status": "unmeasured (not mechanically removable)"},
@@ -1695,8 +1685,7 @@
   {"address": null, "exact": false, "file": "app/client/starmap_pip.cpp", "found": "code: inline in a .cpp, no client address", "function": "StarmapPIPClass::Set_Base_Scale", "held": ["0x7C1510", "0x7C1B70"], "kind": "inline-helper", "lines": [1066], "size": 0, "source": "inline void StarmapPIPClass::Set_Base_Scale(float value)", "status": "client-evidenced: shape at 2 sites: FAIL_IF 'CurMult < WWMATH_EPSILON' at line 1069 in 0x7C1510 and 0x7C1B70"},
   {"address": null, "exact": false, "file": "app/client/starmap_pip.cpp", "found": "code: static in a .cpp, no client address", "function": "Delete_Labels", "held": ["0x7C2850"], "kind": "inline-helper", "lines": [1228], "marked": {"holds": ["0x42D050", "0x7C2850", "0x7C2D00"], "kind": "inline-helper", "lines": [1228]}, "size": 0, "source": "static void Delete_Labels(StarmapPIPClass *pip)", "status": "unmeasured (not mechanically removable)"},
   {"address": null, "exact": false, "file": "app/client/starmap_pip.cpp", "found": "code: static in a .cpp, no client address", "function": "Get_Group_Info", "held": ["0x7C2760"], "kind": "inline-helper", "lines": [1273], "marked": {"holds": ["0x7C2760", "0x7C2850", "0x7C30E0"], "kind": "inline-helper", "lines": [1273]}, "size": 0, "source": "static const DeltaGroupContainer *Get_Group_Info(AuxDataClass *aux)", "status": "unmeasured (not mechanically removable)"},
-  {"address": null, "exact": false, "file": "app/client/tooltip.cpp", "found": "code: inline in a .cpp, no client address", "function": "Unknown_Remove_Callback", "held": ["0x6AB930"], "kind": "inline-helper", "lines": [215], "marked": {"holds": ["0x6AB930", "0x6AC050"], "kind": "inline-helper x2", "lines": [215]}, "size": 0, "source": "static inline void Unknown_Remove_Callback(SignalMap &map, GadgetClass *gadget, ToolTipClass *view)", "status": "unmeasured (not mechanically removable)"},
-  {"address": null, "exact": false, "file": "app/client/tooltip.cpp", "found": "code: inline in a .cpp, no client address", "function": "Remove_Destroy_Callback", "held": ["0x6AB930"], "kind": "inline-helper", "lines": [215], "marked": {"holds": ["0x6AB930", "0x6AC050"], "kind": "inline-helper x2", "lines": [215]}, "size": 0, "source": "static inline void Remove_Destroy_Callback(GadgetClass *gadget, ToolTipClass *view)", "status": "unmeasured (not mechanically removable)"},
+  {"address": null, "exact": false, "file": "app/client/tooltip.cpp", "found": "code: inline in a .cpp, no client address", "function": "Remove_Destroy_Callback", "held": ["0x6AB930"], "kind": "inline-helper", "lines": [215], "marked": {"holds": ["0x6AB930", "0x6AC050"], "kind": "inline-helper", "lines": [215]}, "size": 0, "source": "static inline void Remove_Destroy_Callback(GadgetClass *gadget, ToolTipClass *view)", "status": "unmeasured (not mechanically removable)"},
   {"address": null, "exact": false, "file": "app/client/ui_buff.cpp", "found": "code: inline in a .cpp, no client address", "function": "Add_New_Buff", "held": ["0x561030"], "kind": "inline-helper", "lines": [216], "marked": {"holds": ["0x561030"], "kind": "inline-helper", "lines": [216]}, "size": 0, "source": "static inline void Add_New_Buff(BuffInterface *ui, DeltaBuffContainer *buff, const char *type, int slot)", "status": "unmeasured (not mechanically removable)"},
   {"address": null, "comment": "The camera read through CharacterViewClass::Peek_Camera (an inline layer)", "exact": false, "file": "app/client/ui_class.cpp", "found": "code: inline in a .cpp, no client address + comment", "function": "ClassSelectInterface::Unknown_Dialog", "held": ["0x574710"], "kind": "inline-helper", "lines": [140], "marked": {"holds": ["0x574710"], "kind": "inline-helper", "lines": [140]}, "size": 0, "source": "inline void ClassSelectInterface::Unknown_Dialog(const char *name)", "status": "unmeasured (not mechanically removable)"},
   {"address": null, "exact": false, "file": "app/client/ui_class.cpp", "found": "code: inline in a .cpp, no client address", "function": "Planet_Of", "held": ["0x576AC0"], "kind": "inline-helper", "lines": [526], "marked": {"holds": ["0x576AC0"], "kind": "inline-helper", "lines": [526]}, "size": 0, "source": "static inline RenderObjClass *Planet_Of(ClassSelectInterface *c)", "status": "unmeasured (not mechanically removable)"},
@@ -1771,6 +1760,8 @@
   {"address": null, "exact": false, "file": "app/shared/px.cpp", "found": "code: static in a .cpp, no client address", "function": "Overlap", "held": ["0x44BFC0", "0x44C2E0", "0x44C520", "0x44C690", "0x44C900"], "kind": "inline-helper", "lines": [267], "size": 0, "source": "static bool Overlap(PxBox *a, PxBox *b)", "status": "unmeasured (not mechanically removable)"},
   {"address": null, "exact": false, "file": "app/shared/px.cpp", "found": "code: static in a .cpp, no client address", "function": "Overlap", "held": ["0x44BFC0", "0x44C2E0", "0x44C520", "0x44C690", "0x44C900"], "kind": "inline-helper", "lines": [597], "size": 0, "source": "static bool Overlap(const Vector3 &alow, const Vector3 &ahigh, const Vector3 &blow, const Vector3 &bhigh)", "status": "unmeasured (not mechanically removable)"},
   {"address": null, "exact": false, "file": "app/shared/px.cpp", "found": "code: static in a .cpp, no client address", "function": "Move", "held": ["0x44C900"], "kind": "inline-helper", "lines": [607], "size": 0, "source": "static void Move(PxEnd *e, PxEnd *next, int i)", "status": "unmeasured (not mechanically removable)"},
+  {"address": null, "exact": false, "file": "app/shared/px.cpp", "found": "code: inline in a .cpp, no client address", "function": "PxBoxAccess::Enter", "held": ["0x44C900"], "kind": "inline-helper", "lines": [617], "size": 0, "source": "inline void PxBoxAccess::Enter(PxBox *box, PxBox *other, bool box_wants, bool other_wants)", "status": "unmeasured (not mechanically removable)"},
+  {"address": null, "exact": false, "file": "app/shared/px.cpp", "found": "code: inline in a .cpp, no client address", "function": "PxBoxAccess::Exit", "held": ["0x44C900"], "kind": "inline-helper", "lines": [623], "size": 0, "source": "inline void PxBoxAccess::Exit(PxBox *box, PxBox *other, bool box_wants, bool other_wants)", "status": "unmeasured (not mechanically removable)"},
   {"address": null, "exact": false, "file": "app/shared/px.cpp", "found": "code: static in a .cpp, no client address", "function": "Notify_Once", "held": ["0x44C900"], "kind": "inline-helper", "lines": [631], "size": 0, "source": "static bool Notify_Once(PxBox *b)", "status": "unmeasured (not mechanically removable)"},
   {"address": null, "exact": false, "file": "app/shared/px_wrapper.cpp", "found": "code: static in a .cpp, no client address", "function": "Is_Close", "held": ["0x456900", "0x456B60"], "kind": "inline-helper", "lines": [208], "size": 0, "source": "static bool Is_Close(const Vector3 &a, const Vector3 &b)", "status": "unmeasured (not mechanically removable)"},
   {"address": null, "exact": false, "file": "app/shared/px_wrapper.cpp", "found": "code: static in a .cpp, no client address", "function": "Is_Close", "held": ["0x456900", "0x456B60"], "kind": "inline-helper", "lines": [213], "size": 0, "source": "static bool Is_Close(float a, float b)", "status": "unmeasured (not mechanically removable)"},
@@ -1851,7 +1842,7 @@
   {"address": "0x823DB0", "exact": true, "file": "app/common/connect.cpp", "found": "comment", "function": "ConnectionManagerClass::Remove_Dead_Connections", "kind": "budget-other", "lines": [790], "size": 17, "source": "The round robin's index through std::distance: its budget keeps the list's _Construct 0x823DB0 out of line", "status": "unmeasured (not mechanically removable)"},
   {"address": "0x8B0440", "exact": true, "file": "app/packets/pkverbrequest.cpp", "found": "comment", "function": "Read_Verbs", "kind": "budget-other", "lines": [41], "size": 14, "source": "written out in the callers, the compiler's inline budget never spends as the client's does (the two", "status": "client-evidenced: shape at 3 sites: inlined in 0x8AF150 and twice in 0x8AFD10 (both exact)"},
   {"address": "0x764510", "exact": true, "file": "app/client/starbase_lights.h", "found": "comment", "function": "Get_Instance", "kind": "budget-other", "lines": [31], "size": 10, "source": "(inline at every reader; 0x764510 sets it: 0x646A00's budget shows the call)  // NAME 2 builder: option.h's and tutorial_manager.h's name", "status": "unmeasured (not mechanically removable)"},
-  {"address": "0x474B30", "exact": false, "file": "app/shared/unknown_474530.cpp", "found": "comment", "function": "LandClass::Render", "kind": "budget-other", "lines": [296], "size": 13040, "source": "inline budget (D272: the count swept again with the do-while: 7): the first pass's Set_Shader / Set_Material called as the client's", "status": "unmeasured (not mechanically removable)"},
+  {"address": "0x474B30", "exact": false, "file": "app/shared/unknown_474530.cpp", "found": "comment", "function": "LandClass::Render", "kind": "budget-other", "lines": [300], "size": 13040, "source": "inline budget (D272: the count swept again with the do-while: 7): the first pass's Set_Shader / Set_Material called as the client's", "status": "unmeasured (not mechanically removable)"},
   {"address": null, "exact": false, "file": "app/client/co.cpp", "found": "comment", "function": "", "held": ["0x6FBEF0", "0x7099F0"], "kind": "budget-other", "lines": [2648], "size": 0, "source": "the CurrentStats find's Cast 0x7099F0: the client calls it out of line (0x6FC0F3 in 0x6FBEF0, whose copy here inlines it: parked, inline budget)", "status": "unmeasured (not mechanically removable)"},
   {"address": null, "exact": false, "file": "app/client/fontstring.h", "found": "comment", "function": "", "held": ["0x6D0A70", "0x6D0F70"], "kind": "budget-other", "lines": [43], "size": 0, "source": "scalars copied, the sounds' 0x6D0F70 called); written out, it costs 0x6D0A70 the inline budget its key needs", "status": "unmeasured (not mechanically removable)"},
   {"address": null, "exact": false, "file": "app/client/interface_scene.h", "found": "comment", "function": "", "held": ["0x6DA6B0"], "kind": "budget-other", "lines": [39], "size": 0, "source": "0x6DA6B0 (the PIP scenes' budget to the LOD optimizer's cost)", "status": "unmeasured (not mechanically removable)"},
