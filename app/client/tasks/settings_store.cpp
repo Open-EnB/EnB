@@ -41,6 +41,11 @@ inline BrowserInfoStruct::BrowserInfoStruct(int id, const char *name, const char
 {
 }
 
+// @0x7CA0D0
+inline BrowserInfoStruct::~BrowserInfoStruct()
+{
+}
+
 // @0x7C9CD0
 inline GameDispatchBaseClass::GameDispatchBaseClass()
 {
