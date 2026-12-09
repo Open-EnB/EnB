@@ -186,6 +186,16 @@ def is_copy_operator(f):
     return not own or base_type(own) == base_type(m.group(1))
 
 
+def not_a_helper(f):
+    """f is no inline-helper candidate (DV5, run 2026-12-09): a class's own constructor or destructor (`C::C`,
+    `C::~C`: the class's, not a layer the file added) or a placement operator new / delete (`(size_t, void *)`: a
+    declaration the compiler needs and never emits)."""
+    parts = f['name'].split('::')
+    if len(parts) >= 2 and parts[-1].lstrip('~') == parts[-2].split('<')[0]:
+        return True
+    return bool(re.match(r'operator\s*(new|delete)', parts[-1]) and re.search(r'\(\s*size_t\s*,\s*void\s*\*', f['header']))
+
+
 def functions(text, code=None):
     """[{name, start, open, end, header_line, end_line, scope}] of the function bodies in text (members defined in a
     class body included), by brace tracking on the code (comments, strings, preprocessor lines blanked)."""
@@ -779,7 +789,8 @@ def scan_text(text, rel, known, ledger_exact, sizes, others=None, sink=None, hea
     for f in funcs:
         if is_copy_operator(f):
             row('copy-operator', f, [f['header_line']], f['header'], 'code: user-written operator=')
-        elif rel.endswith('.cpp') and not f['address'] and not f['scope'] and not f.get('in_class'):
+        elif rel.endswith('.cpp') and not f['address'] and not f['scope'] and not f.get('in_class') \
+                and not not_a_helper(f):
             spec = re.search(r'\b(inline|__inline|__forceinline|static)\b', f['header'].split('(')[0])
             if spec:
                 held = [f'0x{g["address"]:06X}' for g in callers(f['name'])]
