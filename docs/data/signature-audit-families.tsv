@@ -163,7 +163,6 @@ index	ref_slot	ref_name	slot	target	side	grade	field	override	confirmed	name
 12	0x401F4B	?Is_Over@ShipPIPClass@@UAE_NMM@Z	0x402455	0x674DE0	state-off	-	method	Unknown_30	Is_Over	?Unknown_30@BoundedUIBackGadget@@UAE_NMM@Z
 16	0x405F4C	?Enable@RenderObjButtonClass@@UAEX_N@Z	0x40757C	0x65F640	state-off	-	method	Unknown_40	Enable	?Unknown_40@GadgetClass@@UAEX_N@Z
 16	0x405F4C	?Enable@RenderObjButtonClass@@UAEX_N@Z	0x4120B7	0x58E6F0	state-off	-	method	Unknown_40	Enable	?Unknown_40@Unknown58E210Class@@UAEX_N@Z
-16	0x405F4C	?Enable@RenderObjButtonClass@@UAEX_N@Z	0x41879B	0x6127E0	state-off	-	method	Unknown_40	Enable	?Unknown_40@UIScutBankGadgetClass@@UAEX_N@Z
 30	0x40664F	?Remove_Layer@TextEditorGadget@@UAEXXZ	0x4040C0	0x66C630	retail	probable	method	Clear_Highlight	Remove_Layer	?Clear_Highlight@RenderObjGadgetClass@@EAEXXZ
 41	0x40D841	?As_SlotDataShortcutGadget@SlotDataGadget@@UAEPAVSlotDataShortcutGadget@@XZ	0x4195DD	0x670F00	retail	confirmed	ret	PAV1@ (class #1 *)	PAVSlotDataShortcutGadget@@ (class SlotDataShortcutGadget *)	?As_SlotDataShortcutGadget@SlotDataShortcutGadget@@UAEPAV1@XZ
 41	0x40D841	?As_SlotDataShortcutGadget@SlotDataGadget@@UAEPAVSlotDataShortcutGadget@@XZ	0x4195DD	0x670F00	ours	exact	ret	PAV1@ (class #1 *)	PAVSlotDataShortcutGadget@@ (class SlotDataShortcutGadget *)	?As_SlotDataShortcutGadget@SlotDataShortcutGadget@@UAEPAV1@XZ
