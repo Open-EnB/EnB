@@ -38519,5 +38519,54 @@
   "kind": "vtable",
   "replaces": "??_7UIStarbaseGadget6B6050Class@@6B@",
   "evidence": "thunk order (2026-12-09, PI1): StarbaseViewButton lands in 3 of 3 tested slots (constructor 0x6B6050, destructor 0x6B60F0, ??_E 0x6B60C0); was UIStarbaseGadget6B6050Class"
+ },
+ {
+  "address": "0x823F70",
+  "symbol": "??0DebugConnection@@QAE@PAVConnectionClass@@PBD@Z",
+  "kind": "function",
+  "replaces": "??0LogConnectionClass@@QAE@PAVConnectionClass@@PBD@Z",
+  "evidence": "thunk order (FO4 2026-12-09): DebugConnection lands in 4 of 4 slots (??0 0x4081D4, ??_G 0x40E5A7, ??1 0x403562, ??_E 0x411D51), LogConnectionClass in 0 of 4; dbgconn.h's class (NAME 5 thunk confirmed)"
+ },
+ {
+  "address": "0x824180",
+  "symbol": "??_GDebugConnection@@UAEPAXI@Z",
+  "kind": "function",
+  "replaces": "??_GLogConnectionClass@@UAEPAXI@Z",
+  "evidence": "thunk order (FO4 2026-12-09): DebugConnection lands in 4 of 4 slots (??0 0x4081D4, ??_G 0x40E5A7, ??1 0x403562, ??_E 0x411D51), LogConnectionClass in 0 of 4; dbgconn.h's class (NAME 5 thunk confirmed)"
+ },
+ {
+  "address": "0x8241B0",
+  "symbol": "??1DebugConnection@@UAE@XZ",
+  "kind": "function",
+  "replaces": "??1LogConnectionClass@@UAE@XZ",
+  "evidence": "thunk order (FO4 2026-12-09): DebugConnection lands in 4 of 4 slots (??0 0x4081D4, ??_G 0x40E5A7, ??1 0x403562, ??_E 0x411D51), LogConnectionClass in 0 of 4; dbgconn.h's class (NAME 5 thunk confirmed)"
+ },
+ {
+  "address": "0xB086C4",
+  "symbol": "??_7DebugConnection@@6B@",
+  "kind": "vtable",
+  "replaces": "??_7LogConnectionClass@@6B@",
+  "evidence": "thunk order (FO4 2026-12-09): DebugConnection lands in 4 of 4 slots (??0 0x4081D4, ??_G 0x40E5A7, ??1 0x403562, ??_E 0x411D51), LogConnectionClass in 0 of 4; dbgconn.h's class (NAME 5 thunk confirmed)"
+ },
+ {
+  "address": "0x7C9CD0",
+  "symbol": "??0GameDispatchBaseClass@@QAE@XZ",
+  "kind": "function",
+  "replaces": "??0Unknown_7C9CD0Class@@QAE@XZ",
+  "evidence": "our source's class name (settings_store.h GameDispatchBaseClass, NAME 2 builder), so fnorder can place it; interim: the thunk order fits neither name (0 of 3 for both, FO4 2026-12-09)"
+ },
+ {
+  "address": "0x7CD730",
+  "symbol": "??_GGameDispatchBaseClass@@UAEPAXI@Z",
+  "kind": "function",
+  "replaces": "??_GUnknown_7C9CD0Class@@UAEPAXI@Z",
+  "evidence": "our source's class name (settings_store.h GameDispatchBaseClass, NAME 2 builder), so fnorder can place it; interim: the thunk order fits neither name (0 of 3 for both, FO4 2026-12-09)"
+ },
+ {
+  "address": "0xB07368",
+  "symbol": "??_7GameDispatchBaseClass@@6B@",
+  "kind": "vtable",
+  "replaces": "??_7Unknown_7C9CD0Class@@6B@",
+  "evidence": "our source's class name (settings_store.h GameDispatchBaseClass, NAME 2 builder), so fnorder can place it; interim: the thunk order fits neither name (0 of 3 for both, FO4 2026-12-09)"
  }
 ]
