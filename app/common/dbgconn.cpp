@@ -14,7 +14,7 @@
 PacketStatsMap PacketStatsConnection::Packet_Stats;	// 0xBE9008 (a class static: its atexit stub 0x823E70 tests the guard 0xBE9020)
 static char Log_Directory[256];	// 0xBE9024  // NAME 3 agree qwen+sonnet: what it holds
 
-static FILE *Open_Log(const char *name)	// NAME 1: what it does (no client copy: inlined at its one call)
+static FILE *Open_Log(const char *name)	// device (D302): inline-helper, holds 0x824540 (written out in the constructor: TimedLogConnectionClass 0x824540 residue 68; DV5)	// NAME 1: what it does (no client copy: inlined at its one call)
 {
 	const char *directory = Get_Log_Directory();
 	char path[256];

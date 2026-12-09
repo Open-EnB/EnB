@@ -199,7 +199,7 @@ void HeightMapClass::Get_Vertex(unsigned int i, unsigned int j, Vector3 *out)
 
 // 0x463F00 reads three corners through this layer and case 2's offsets through One_Minus: the client schedules the last height read and pop edi after h00's store, and keeps case 2 apart from case 3's equal tail
 static inline float Corner_Height(HeightMapClass *map, int i, int j) { return(map->Get_Height(i, j)); }	// NAME 2 builder [map 2 builder, i 2 builder, j 2 builder]: what it returns
-static inline float One_Minus(float fraction) { return(1.0f - fraction); }	// NAME 2 builder [fraction 2 builder]: what it returns (case 2's cell fractions)
+static inline float One_Minus(float fraction) { return(1.0f - fraction); }	// device (D302): inline-helper, holds 0x463F00 (written out: exact in a trybatch overlay, lost in the verify (key count); DV5)	// NAME 2 builder [fraction 2 builder]: what it returns (case 2's cell fractions)
 void HeightMapClass::Get_Downhill_Direction(Vector3 *direction, const Vector2 &pos)
 {
 	float fx;	// NAME 2 builder: the grid x

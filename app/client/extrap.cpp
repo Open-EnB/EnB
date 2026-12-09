@@ -770,7 +770,7 @@ StateNode *ShipNode::Unknown_710260()
 	return(node);
 }
 
-static inline void Set_Target_Speed(ShipState *motion, float speed) { motion->Unknown3C = speed; }	// NAME 2 builder [motion 2, speed 2]: what it stores
+static inline void Set_Target_Speed(ShipState *motion, float speed) { motion->Unknown3C = speed; }	// device (D302): inline-helper, holds 0x710530 0x7102B0 (written out: exact in a trybatch overlay, both lost in the verify (key count); DV5)	// NAME 2 builder [motion 2, speed 2]: what it stores
 // Set_Motion and 0x710530: the target speed through an inlined setter (the client's fst Unknown3C before the flag's byte store);
 // the negated acceleration in a local keeps the client's fchs and the two branches' merged fmul (-a * 10000 folds into one constant)
 void ShipNode::Set_Motion(unsigned int time, float *speed, float *acceleration, float *turn_rate, float *tilt_rate)

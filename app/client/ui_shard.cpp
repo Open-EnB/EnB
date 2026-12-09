@@ -265,7 +265,7 @@ bool ShardInterface::Process_Input(int key)
 }
 
 
-static inline void Clear_Result(LoginTaskClass *task) { task->Unknown0020 = 0; task->Error = 0; }	// NAME 3 agree qwen+sonnet: neutral (D10): the client loads the task once for both stores
+static inline void Clear_Result(LoginTaskClass *task) { task->Unknown0020 = 0; task->Error = 0; }	// device (D302): inline-helper, holds 0x616A10 (written out at both sites: residue 8; DV5)	// NAME 3 agree qwen+sonnet: neutral (D10): the client loads the task once for both stores
 
 // @0x616A10
 void ShardInterface::Unknown_616A10()

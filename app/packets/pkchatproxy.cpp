@@ -14,7 +14,7 @@ ChatProxyLoginPacketClass::ChatProxyLoginPacketClass() :
 {
 }
 
-static void Read_Strings(std::vector<std::string> &list, PacketClass *raw)
+static void Read_Strings(std::vector<std::string> &list, PacketClass *raw)	// device (D302): inline-helper, holds 0x87AE80 0x603BB0 0x87DD20 0x87DE60 0x87DE90 (written out at both sites: the constructor residue 161, four library copies lost; DV5)
 {
 	unsigned int count = 0;
 	raw->Get_Data(&count, sizeof(count));

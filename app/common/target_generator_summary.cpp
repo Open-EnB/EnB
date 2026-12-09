@@ -87,7 +87,7 @@ const char *Type_Name(TargetGeneratorSummaryBF)
 {
 	return("TargetGeneratorSummaryBF");
 }
-static inline const std::string &Unknown_Pass(const std::string &s) { return(s); }	// NAME 1 [Unknown_Pass]: neutral (D10): a pass-through on the split's one argument sends the temporary's _Eos out of line, as the client
+static inline const std::string &Unknown_Pass(const std::string &s) { return(s); }	// device (D302): inline-helper, holds 0x84BE60 (not exact, residue 23; without the layer 33: it holds the temporary's _Eos call, N35; DV5)	// NAME 1 [Unknown_Pass]: neutral (D10): a pass-through on the split's one argument sends the temporary's _Eos out of line, as the client
 // @0x84BE60
 // NOT EXACT: register (the client keeps value in ebx through the loop and ors it unfused; ours keeps the zero there)
 bool String_To_Value(const char *text, TargetGeneratorSummaryBF *value)

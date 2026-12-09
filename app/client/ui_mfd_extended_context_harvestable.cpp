@@ -84,7 +84,7 @@ RefCountPtr<UIMFDExtendedContextClass> UIMFDExtendedContextHarvestableClass::Cre
 	return(UIMFDExtendedContextWatchClass<UIMFDExtendedContextHarvestableClass>::Create(harvestable_aux_data, self, co, owner));
 }
 
-static inline void Unknown_Clear(std::list<int> &v) { v.clear(); }
+static inline void Unknown_Clear(std::list<int> &v) { v.clear(); }	// device (D302): inline-helper, holds 0x5BFB00 0x5C0D10 (written out as Slots.clear(): residue 49 in 0x5BFB00; DV5)
 // (the constructor reads the object's client through the inline ClientObjectClass::Get_Client)
 // 0x5BFB00
 UIMFDExtendedContextHarvestableClass::UIMFDExtendedContextHarvestableClass(ClientObjectClass *co, MFDInterface *owner) :
@@ -237,7 +237,7 @@ bool UIMFDExtendedContextHarvestableClass::Has_Contents(unsigned int slot)
 	return(Peek.Get_Stack_Count(slot) > 0);
 }
 
-static inline void Unknown_Clear(std::vector<int> &v) { v.erase(v.begin(), v.end()); }	// NAME 1 [v 1] : neutral (D10): keeps std::copy out of line, as the client has it
+static inline void Unknown_Clear(std::vector<int> &v) { v.erase(v.begin(), v.end()); }	// device (D302): inline-helper, holds 0x5C07E0 0x4A0B70 0x5C0F90 0x4A0880 (written out as erase(begin, end): residue 18; as clear(): 62; DV5)	// NAME 1 [v 1] : neutral (D10): keeps std::copy out of line, as the client has it
 // 0x5C07E0
 void UIMFDExtendedContextHarvestableClass::Update_Index_Map()
 {
