@@ -2327,12 +2327,12 @@ def cr2_tiling(img, results, text, base, claimed, known):
                                              for it in members):
                 continue
             end, got = p + order[i][2][4], []
-            prev = (p, order[i][2][1].sections[order[i][2][2]]['size'])
+            prev = (p, order[i][2][1], order[i][2][2])      # start, object, section: size read only when needed
             for item in members:
                 r, obj, sec, s, length = item
                 a = _after_padding(text, base, end, q)
                 if a is None and USE_IMG2_PAD_SLOT and base <= prev[0] < APP_SLOT_HI:
-                    a = _pad_slot(text, base, end, q, *prev)
+                    a = _pad_slot(text, base, end, q, prev[0], prev[1].sections[prev[2]]['size'])
                 if a is None or a + length > q or claimed[a] or \
                         not _fullmatch_at(obj, sec, s, length, text, base, a) or \
                         break_tie(obj, sec, s, length, text, base, [a], img, known)[0] != [a]:
@@ -2340,9 +2340,9 @@ def cr2_tiling(img, results, text, base, claimed, known):
                     break
                 got.append((item, a))
                 end = a + length
-                prev = (a, obj.sections[sec]['size'])
+                prev = (a, obj, sec)
             if got and _padding(text, base, end, q) and (q - end <= 31 or USE_IMG2_PAD_SLOT and q < APP_SLOT_HI
-                                                         and q == prev[0] + _up16(prev[1] + prev[1] // 4)):
+                                                         and q == _slot_end(*prev)):
                 out += got
     return out
 
@@ -4753,6 +4753,12 @@ APP_SLOT_HI = 0x8C1B64
 
 def _up16(n):
     return (n + 15) & ~15
+
+
+def _slot_end(start, obj, sec):
+    """start + up16(size + size / 4) for OBJ's section SEC placed at START."""
+    size = obj.sections[sec]['size']
+    return start + _up16(size + size // 4)
 
 
 def _pad_slot(text, base, end, limit, start, size):
