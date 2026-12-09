@@ -823,8 +823,10 @@ unknown_46c730, rs_list), ui_starbase, camctrl_tractor / entersector, cameraeffe
    * **unknown_memregistry's `Servers`** sits in a local holder class (interim, D137): its guarded atexit stub shows a class static member,
      probably MemoryConnectionFactoryClass's (memconn.h): move it there, pairs checked. Provisional names beside it: DbgStepDeque
      (dbgmgr.cpp: check whether it is a std::queue / stack like the two dialog queues), ui_manu's Unknown_Filter_Seconds.
-   * **Image, the exact build's .text (D286):** its .text is 0x6E606B at 1cf342da4, 0x6B bytes over retail's 0x6E6000 (0x6E5FDB at the landing that took it under; later landings grew it 0x90 net though one cut 80): find which and cut back under the page, so the later sections sit at retail's addresses. Left in
-     `imagediff.py --exact`: order swaps (static initialiser placement), thunks 19,987 against 19,983, the int3 reserve +120, .text$x +30,
+   * **Image, the exact build's .text (D286):** its .text is 0x6E5C4C at c4c27ba15, 0x36F over retail's 0x6E58DD and under
+     the 0x6E6000 page (the later sections sit at retail's addresses): work the displacement forwards from its first point,
+     one predicted correction at a time (expected delta, three downstream anchors, one upstream control, undo test). Left in
+     `imagediff.py --exact`: order swaps (static initialiser placement), thunks 19,974 against 19,983 (check the count at the head), the int3 reserve +120, .text$x +30,
      the not-exact functions longer than retail's (Add_Unit 0x4FEDB0 res 227, LandClass::Render 0x474B30 res 97,
      Visit_Binary), the library members' pull order. Removing an object of retail's set only cancels the surplus (D286's calls).
    * **Image, data (binary.md §5.9; each a VM verify):** (a) the unreferenced .bss gaps (kv_pair, kv_util or message_record, unknown_847d20 or
