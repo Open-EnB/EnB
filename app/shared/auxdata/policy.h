@@ -107,6 +107,21 @@ public:
 	PolicyNodeClass *Next;		// +0x04  // NAME 2: describes what it does
 };
 
+// What Create_State 0x4AF190 makes of a policy's rule sets (0x14 bytes; UnknownSendRootClass +0xA4):
+// each set's condition and its value; Bind copies the values into the sets
+class PolicyStateClass  // NAME 2: describes what it does
+{
+public:
+	PolicyStateClass(int count);																			// 0x4AF720 (inlined in Create_State)  // NAME 2 builder [count 2]: the class name
+	~PolicyStateClass();																					// 0x4AF890  // NAME 2 builder: the class name
+	void Evaluate(int a, int b);																		// 0x4AF960 every condition's value  // NAME 2 [a 1, b 1]: describes what it does
+	void Set(int index, bool value);																	// 0x4AF9B0 one condition's value  // NAME 2 [index 2, value 2]: describes what it does
+	void Add(const RefCountPtr<PolicyConditionClass> &condition);								// 0x4AF9F0 a condition, attached at its index  // NAME 2 [condition 2]: describes what it does
+
+	std::vector<std::pair<RefCountPtr<PolicyConditionClass>, bool> > Conditions;	// +0x00  // NAME 3 agree qwen+sonnet; was Entries: describes what it does
+	bool Dirty;																							// +0x10  // NAME 2: describes what it does
+};
+
 // A set of rules (vtable 0xAEACB4, 0x18 bytes): enabled as its condition says (Get_Condition)
 class PolicyRuleSetClass  // NAME 2 builder: after the assert's RuleSet (policy.cpp)
 {
@@ -137,21 +152,6 @@ public:
 	CompiledPolicyClass *Next;		// +0x04 (the list at PolicyClass::PolicyHead)  // NAME 2: describes what it does
 	int Size;							// +0x08
 	PolicyNodeClass **Table;		// +0x0C  // NAME 2: describes what it does
-};
-
-// What Create_State 0x4AF190 makes of a policy's rule sets (0x14 bytes; UnknownSendRootClass +0xA4):
-// each set's condition and its value; Bind copies the values into the sets
-class PolicyStateClass  // NAME 2: describes what it does
-{
-public:
-	PolicyStateClass(int count);																			// 0x4AF720 (inlined in Create_State)
-	~PolicyStateClass();																					// 0x4AF890
-	void Evaluate(int a, int b);																		// 0x4AF960 every condition's value  // NAME 2: describes what it does
-	void Set(int index, bool value);																	// 0x4AF9B0 one condition's value  // NAME 2: describes what it does
-	void Add(const RefCountPtr<PolicyConditionClass> &condition);								// 0x4AF9F0 a condition, attached at its index  // NAME 2: describes what it does
-
-	std::vector<std::pair<RefCountPtr<PolicyConditionClass>, bool> > Conditions;	// +0x00  // NAME 3 agree qwen+sonnet; was Entries: describes what it does
-	bool Dirty;																							// +0x10  // NAME 2: describes what it does
 };
 
 // size 0x18 (UnknownSendRootClass's +0xA0)

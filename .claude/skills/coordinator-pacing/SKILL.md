@@ -413,6 +413,7 @@ Claims and briefs:
 - **A branch that starts calling a real method can clash with a clienttest local stub of it** (LNK2005 at the
   landing's link check only; the verify and the builder's own checks pass): briefs for code that makes a stand-in's
   caller real say "grep tests/clienttest for local stubs of the classes you now link"; the fix is the builder's (tests/).
+- **A branch that turns a function a harness stand-in defines into a template or a real link fails the link check in udpreplay / clienttest** (Add -> Add_Pointer): the stand-in goes in the same branch.
 
 Stop times, launchers and POC checks:
 - **Stop times carry the zone** (the clock fell back an hour at 02:00 PDT on 2026-11-01; next change 2027-03-14).

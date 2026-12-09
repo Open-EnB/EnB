@@ -157,14 +157,7 @@ public:
 	int PlayerID;	// +0x0C  // NAME 2 gen: the client's Print text 'PlayerID='
 };
 
-// One guild rank: its number and name (0x14 bytes)
-struct GuildRankNameStruct  // NAME 2: what it holds (GuildRankNamesSector's entries)
-{
-	GuildRankNameStruct() : Rank(-1), Name("") {}
-
-	int Rank;	// +0x00 (network order; -1 by default)  // NAME 2: what it holds
-	std::string Name;	// +0x04 (sent as a string)  // NAME 2: what it holds
-};
+#include "guild_rank_name.h"	// GuildRankNameStruct
 
 // opcode 211 (0x00D3, GUILD_RANK_NAMES_SECTOR): vtable 0xB0AA04, constructor 0x88DE10, 0x1C bytes
 class GuildRankNamesSectorPacket : public VirtualPacketClass  // NAME 3 agree qwen+sonnet: (2 gen) / the client's Print text 'GuildRankNamesSector {}'

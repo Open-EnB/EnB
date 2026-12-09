@@ -25,11 +25,11 @@
 
 
 
-Unknown8CClass::Unknown8CClass()
+ReportList::ReportList()
 {
 }
 
-Unknown8CClass::~Unknown8CClass()
+ReportList::~ReportList()
 {
 	DataNode<UnknownAF0DD0Class *> *node = (DataNode<UnknownAF0DD0Class *> *)First_Valid();	// NAME 1 [node, next]: neutral
 	while (node != NULL) {
@@ -59,7 +59,7 @@ void UnknownAF0DD0Class::Unknown_73FDB0(DataNode<UnknownAF0DD0Class *> *node, Cl
 **	Reconstruction notes
 **
 **	client.exe 0x73FA60-0x73FE38 (followed by <string>'s guarded initialiser 0x73FE70, after
-**	cpacket.cpp's 0x73FA30 and before Unknown_73FEF0): Unknown8CClass (a GenericList subclass at
+**	cpacket.cpp's 0x73FA30 and before Unknown_73FEF0): ReportList (a GenericList subclass at
 **	ClientObjectClass+0x8C, vtable 0xB03194: constructor 0x73FA60, scalar deleting destructor
 **	0x73FAF0, destructor 0x73FB20, plus GenericList::~GenericList 0x73FCE0 for the EH funclet
 **	0xACAB13) and UnknownAF0DD0Class::Unknown_73FDB0 (0x73FDB0: detaches a watch node from its

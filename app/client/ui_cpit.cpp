@@ -147,10 +147,10 @@ void Get_Lock_States(SpaceClientClass *sclient, bool *lock_speed, bool *lock_ori
 	}
 }
 
-// The cockpit's five buttons: gd_text_editor.cpp's object (the turn buttons), gd_uiback.cpp's (the thrust buttons), and acticon.cpp's warp button
+// The cockpit's five buttons: gd_text_editor.cpp's object (the turn buttons), gd_uiback.cpp's (the thrust buttons), and gd_warp.cpp's warp button
 #include "unknown_671300.h"
 #include "gd_uiback.h"
-#include "acticon.h"	// WarpButtonClass: the warp button (0x676000; 'WARP', 'WARP_BAR'; Set_State 0x676190: 5, 0 when incapacitated, else 0, 0)
+#include "gd_warp.h"	// WarpGadgetClass: the warp button (0x676000; 'WARP', 'WARP_BAR'; Set_State 0x676190: 5, 0 when incapacitated, else 0, 0)
 
 
 
@@ -327,7 +327,7 @@ void CockpitInterface::One_Time()
 
 	object = InterfaceMesh->Get_Sub_Object_By_Name("LEFT");
 	uv = InterfaceMesh->Get_Sub_Object_By_Name("LEFT_UV");
-	Unknown0C0 = new Unknown_671300Class(object, (int)uv, Layer, -1, 0, 3);
+	Unknown0C0 = new Unknown_671300Class(object, uv, Layer, -1, 0, 3);
 	Unknown64.Unknown_6870E0(Unknown0C0, 6, View, 1, 0);
 	GadgetClass::Set_Tooltip(Unknown0C0, "UI_CPIT", "LEFT");
 	Unknown_5BB4F0(Unknown0C0);
@@ -336,7 +336,7 @@ void CockpitInterface::One_Time()
 
 	object = InterfaceMesh->Get_Sub_Object_By_Name("RIGHT");
 	uv = InterfaceMesh->Get_Sub_Object_By_Name("RIGHT_UV");
-	Unknown0C4 = new Unknown_671300Class(object, (int)uv, Layer, -1, 0, 3);
+	Unknown0C4 = new Unknown_671300Class(object, uv, Layer, -1, 0, 3);
 	Unknown64.Unknown_6870E0(Unknown0C4, 7, View, 1, 0);
 	GadgetClass::Set_Tooltip(Unknown0C4, "UI_CPIT", "RIGHT");
 	Unknown_5BB4F0(Unknown0C4);
@@ -345,7 +345,7 @@ void CockpitInterface::One_Time()
 
 	object = InterfaceMesh->Get_Sub_Object_By_Name("THROTTLE");
 	uv = InterfaceMesh->Get_Sub_Object_By_Name("THROTTLE_UV");
-	ThrottleButton = new ThrustButtonClass(object, (int)uv, Layer, -1, 0);
+	ThrottleButton = new ThrustButtonClass(object, uv, Layer, -1, 0);
 	Unknown64.Unknown_6870E0(ThrottleButton, 4, View, 1, 0);
 	GadgetClass::Set_Tooltip(ThrottleButton, "UI_CPIT", "THROTTLE");
 	Unknown_5BB4F0(ThrottleButton);
@@ -354,7 +354,7 @@ void CockpitInterface::One_Time()
 
 	object = InterfaceMesh->Get_Sub_Object_By_Name("REVERSE");
 	uv = InterfaceMesh->Get_Sub_Object_By_Name("REVERSE_UV");
-	ReverseButton = new ThrustButtonClass(object, (int)uv, Layer, -1, 0);
+	ReverseButton = new ThrustButtonClass(object, uv, Layer, -1, 0);
 	Unknown64.Unknown_6870E0(ReverseButton, 4, View, 1, 0);
 	GadgetClass::Set_Tooltip(ReverseButton, "UI_CPIT", "REVERSE");
 	Unknown_5BB4F0(ReverseButton);
@@ -797,7 +797,7 @@ bool CockpitInterface::Process_Input(int key)
 					Unknown144 = 0;
 					break;
 				default:
-					Client->Send_Packet(&MovementPacketClass(Client->Get_Avatar_ID(), MOVE_TYPE_UNKNOWN_3));
+					Client->Send_Packet(&MovementPacketClass(Client->Get_Avatar_ID(), MOVE_TYPE_RUN_BACKWARD));
 					sclient->Unknown_745E40(-1, false);
 					ReverseButton->Unknown_674160(1);
 					ReverseButton->Set_Alpha(2.0f);
@@ -1778,7 +1778,7 @@ void CockpitInterface::Update_Throttle_Buttons()
 	} else if (ReverseButton->Unknown64) {
 		SoundLibrary::Play_2D_Sound("ButtonClick01.wav", 2);
 		if (Unknown13C) {
-			Client->Send_Packet(&MovementPacketClass(Client->Get_Avatar_ID(), MOVE_TYPE_UNKNOWN_3));
+			Client->Send_Packet(&MovementPacketClass(Client->Get_Avatar_ID(), MOVE_TYPE_RUN_BACKWARD));
 			sclient->Unknown_745E40(-1, false);
 			Unknown144 = 4;
 			ReverseButton->Unknown_671740(true, 2.0f);
@@ -2027,12 +2027,12 @@ void CockpitInterface::On_Incapacitance_Details(IncapacitanceDetailsPacket *pack
 	std::vector<std::string> second;
 	first.clear();
 	second.clear();
-	first.push_back(packet->Unknown138);
-	first.push_back(packet->Unknown148);
-	first.push_back(packet->Unknown158);
-	second.push_back(packet->Unknown168);
-	second.push_back(packet->Unknown178);
-	second.push_back(packet->Unknown188);
+	first.push_back(packet->Answer1);
+	first.push_back(packet->Answer2);
+	first.push_back(packet->Answer3);
+	second.push_back(packet->Reply1);
+	second.push_back(packet->Reply2);
+	second.push_back(packet->Reply3);
 	IncapacitanceDialog->Unknown_552FC0(&packet->Desc);
 	IncapacitanceDialog->Set_Text(packet->Unknown128);
 	IncapacitanceDialog->Set_Answers(first);

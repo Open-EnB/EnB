@@ -5,10 +5,10 @@
 
 NavigationDataClass::NavigationDataClass(ClientObjectClass *co) :
 	ClientObjectDataClass(co),
-	Unknown08(0),
-	Unknown0C(false),
-	Unknown10(-1),
-	Unknown14(false)
+	Signature(0),
+	PlayerHasVisited(false),
+	NavType(-1),
+	IsHuge(false)
 {
 }
 
@@ -53,10 +53,10 @@ NavigationDataClass::~NavigationDataClass()
 void NavigationDataClass::Set_From_Packet(NavigationPacketClass *packet)
 {
 	FAIL_IF(!packet) return;
-	Unknown08 = packet->Signature;
-	Unknown0C = packet->PlayerHasVisited;
-	Unknown10 = packet->NavType;
-	Unknown14 = packet->IsHuge;
+	Signature = packet->Signature;
+	PlayerHasVisited = packet->PlayerHasVisited;
+	NavType = packet->NavType;
+	IsHuge = packet->IsHuge;
 }
 
 /*

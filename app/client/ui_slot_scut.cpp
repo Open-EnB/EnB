@@ -150,7 +150,7 @@ void SlotDataShortcutInterface::Update(SlotDataClass *slotdata)
 		if (added.size()) {
 			std::set<int> unused;
 			for (std::vector<RenderObjGadgetClass *>::iterator it = ShortcutGadgets.begin(); it != ShortcutGadgets.end(); ++it) {
-				SlotDataGadget *sdata_gadg = (SlotDataGadget *)(*it)->As_SlotDataGadget();
+				SlotDataGadget *sdata_gadg = (*it)->As_SlotDataGadget();	// NAME 2 builder
 
 
 
@@ -198,7 +198,7 @@ void SlotDataShortcutInterface::Update(SlotDataClass *slotdata)
 	Slots.swap(slots);
 	int dead = slots.size();	// (a budget lever: it keeps the set_difference and the destructors as the client has them)
 	for (std::vector<RenderObjGadgetClass *>::iterator it = ShortcutGadgets.begin(); it != ShortcutGadgets.end(); ++it) {
-		SlotDataGadget *sdata_gadg = (SlotDataGadget *)(*it)->As_SlotDataGadget();
+		SlotDataGadget *sdata_gadg = (*it)->As_SlotDataGadget();	// NAME 2 builder
 
 
 
@@ -282,7 +282,7 @@ RenderObjGadgetClass *SlotDataShortcutInterface::Create_Gadget_From_Key(const ch
 // @0x631540
 bool SlotDataShortcutInterface::Unknown_10(RenderObjGadgetClass *gadget, std::string &key)
 {
-	SlotDataGadget *sdata_gadg = (SlotDataGadget *)gadget->As_SlotDataGadget();
+	SlotDataGadget *sdata_gadg = gadget->As_SlotDataGadget();	// NAME 2 builder
 
 
 

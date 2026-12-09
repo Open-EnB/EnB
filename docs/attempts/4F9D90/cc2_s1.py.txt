@@ -1,0 +1,29 @@
+HYPOTHESIS = ('CC2 0x4F9D90 s1: the fill (test of the old skip, dec, lea + 1, rep stos, in += count) is VC6\'s memset idiom for a byte loop, '
+              'while (skip--) { *out++ = space; in++; }, not a memset call; the same for the buffer clears')
+FILE = 'app/shared/split_string.cpp'
+SYMBOL = ''
+ADDRESS = 0x4F9D90
+FILL = "\t\tif (skip--) {\n\t\t\tskip++; memset(out, ' ', skip);\n\t\t\tin += skip;\n\t\t}\n"
+SK = "\t\tint skip = 0;\t// NAME 2 builder: the characters of the line break to skip\n"
+TOP = "\twhile (*in) {\n\t\tif (in == cursor_pos) {\n"
+BACK = "\t\t\tfor (; out > buf; in--, out--) {\n"
+W = "\t\twhile (skip--) {\n%s\t\t}\n"
+def f(b): return [(FILL, W % b)]
+A = f("\t\t\t*out++ = ' ';\n\t\t\tin++;\n")
+B = f("\t\t\tin++;\n\t\t\t*out++ = ' ';\n")
+C = [(FILL, "\t\twhile (skip-- > 0) {\n\t\t\t*out++ = ' ';\n\t\t\tin++;\n\t\t}\n")]
+U = [(SK, SK.replace('int skip', 'unsigned int skip'))]
+TOPSK = [(SK, ''), (TOP, "\twhile (*in) {\n\t\tint skip = 0;\n\t\tif (in == cursor_pos) {\n")]
+LEN = [("\t\t\tif (strlen(buf) == 0) {\n", "\t\t\tunsigned int length = strlen(buf);\n\t\t\tif (length == 0) {\n")]
+LEN0 = [("\t\t\tif (strlen(buf) == 0) {\n", "\t\t\tif (!strlen(buf)) {\n")]
+NB = [("\t\t{ std::string line(buf);", "\t\tstd::string line(buf);"), ("\t\tline_width = 0.0f; }\n", "\t\tline_width = 0.0f;\n")]
+FORMS = {
+    'a': A, 'b': B, 'c_gt0': C, 'a_uns': A + U,
+    'a_top': A + TOPSK, 'b_top': B + TOPSK, 'c_top': C + TOPSK,
+    'a_len': A + LEN, 'a_top_len': A + TOPSK + LEN, 'b_top_len': B + TOPSK + LEN,
+    'a_len0': A + LEN0,
+    'a_nb': A + NB, 'a_top_nb': A + TOPSK + NB, 'a_top_len_nb': A + TOPSK + LEN + NB,
+    'a_for': [(FILL, "\t\tfor (; skip--; ) {\n\t\t\t*out++ = ' ';\n\t\t\tin++;\n\t\t}\n")],
+    'a_for2': [(FILL, "\t\tfor (; skip; skip--) {\n\t\t\t*out++ = ' ';\n\t\t\tin++;\n\t\t}\n")],
+    'a_for2t': TOPSK + [(FILL, "\t\tfor (; skip; skip--) {\n\t\t\t*out++ = ' ';\n\t\t\tin++;\n\t\t}\n")],
+}

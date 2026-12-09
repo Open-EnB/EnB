@@ -4,6 +4,8 @@
 #include <vector>
 #include <map>
 #include <string>
+#include "..\packets\pknamedecal.h"	// first, then ui_shipcust.h, then sclient.h's co.h: the order in which the client emits the members of vector<DecalStruct>, the gadget map and vector<ColorizationRegionStruct> (0x628A30, 0x628A70, 0x628EC0)
+#include "ui_shipcust.h"
 #include "sclient.h"
 #include "tasks\tsk_login.h"
 #include "rendobj.h"
@@ -19,7 +21,6 @@
 #include "..\shared\g_assert.h"
 #include "..\audio\soundlib.h"
 #include "tutorial_manager.h"
-#include "ui_shipcust.h"
 #include "ship_pip.h"
 #include "shiputils.h"
 #include "charview.h"
@@ -37,7 +38,6 @@
 #include "..\shared\ro_funcs.h"
 #include "..\input\input.h"
 #include "..\packets\pkglobalerror.h"	// GlobalErrorPacketClass: what LoginTaskClass::Handle_Global_Error (0x76B000) passes Unknown_78
-
 
 #include "..\shared\auth_product.h"
 // The control keys (0x10 bytes) and InterfaceMemberClass +0x4C's list, as ui_login.cpp declares them
@@ -59,7 +59,7 @@
 
 
 
-typedef SignalBaseClass::MemberCallback<GadgetClass, ShipCustomizeInterface, void (ShipCustomizeInterface::*)(FlashingGadgetEvent *, GadgetClass *), FlashingGadgetEvent> ShipCustCallbackClass;	// NAME 1 [ShipCustCallbackClass]: neutral (D10); vtable 0xAF7970
+
 
 // The decal library (decal.h): its header inlines that this file calls out of line are emitted here too (COMDATs; the
 // client's copies 0x618A50, 0x618C10, 0x619280, 0x61DF40 sit in ui_ship_cust.cpp's object, which emits them as well)
@@ -599,10 +599,10 @@ ShipCustomizeInterface::ShipCustomizeInterface(UIViewClass *view, LayerClass *la
 	Unknown_621390(Unknown264, DecalLibrary);
 	Update_Name_Color();
 	TheDX8MeshRenderer.Invalidate();
-	void (ShipCustomizeInterface::*function)(FlashingGadgetEvent *, GadgetClass *) = &ShipCustomizeInterface::Unknown_628900;
-	SignalMap *notifier = &GadgetClass::Get_Signal_Map();
-	notifier->Add(0, new ShipCustCallbackClass(this, function));
+	GadgetClass::Get_Signal_Map().connect((GadgetClass *)NULL, this, &ShipCustomizeInterface::Unknown_628900);
 }
+
+
 
 
 
@@ -1388,7 +1388,7 @@ void ShipCustomizeInterface::Update_Color_Pull()
 		Vector2 uv((x - (box.Center.X - box.Extent.X)) / (box.Extent.X + box.Extent.X),	// NAME 3 agree qwen+sonnet
 			(y - (box.Center.Y - box.Extent.Y)) / (box.Extent.Y + box.Extent.Y));
 		Vector3 *color = Unknown_627160();	// NAME 3 agree qwen+sonnet
-		RenderObjGadgetClass *gadget = (RenderObjGadgetClass *)Unknown24C->Gadget->As_RObjGadget(); Unknown_496C00(gadget->RObj, uv.X, 1.0f - uv.Y, color);
+		RenderObjGadgetClass *gadget = Unknown24C->Gadget->As_RObjGadget(); Unknown_496C00(gadget->RObj, uv.X, 1.0f - uv.Y, color);	// NAME 1 neutral: restates the type
 		Unknown_6251F0(uv);
 		if (Page == 1) {
 			Unknown_6211D0(CharacterView->EnvironmentMapManager);
@@ -1937,7 +1937,7 @@ void ShipCustomizeInterface::Randomize()
 				if (metal_or_paint == 0) {
 					uv.X = (float)TheRandom(0, 100) * 0.01f;
 					uv.Y = (float)TheRandom(0, 100) * 0.01f;
-					RenderObjGadgetClass *gadget = (RenderObjGadgetClass *)Unknown24C->Gadget->As_RObjGadget(); Unknown_496C00(gadget->RObj, uv.X, 1.0f - uv.Y, &color);	// NAME 2 builder
+					RenderObjGadgetClass *gadget = Unknown24C->Gadget->As_RObjGadget(); Unknown_496C00(gadget->RObj, uv.X, 1.0f - uv.Y, &color);	// NAME 2 builder
 				}
 				for (int p = 0; p < 4; p++) {
 					SelectedPart = p;
@@ -1980,7 +1980,7 @@ void ShipCustomizeInterface::Randomize()
 			Vector2 *position = &Desc.Unknown3C;
 			position->X = (float)TheRandom(0, 100) * 0.01f; position->Y = (float)TheRandom(0, 100) * 0.01f;
 			Vector3 color;	// NAME 3 agree qwen+sonnet
-			RenderObjGadgetClass *gadget = (RenderObjGadgetClass *)Unknown24C->Gadget->As_RObjGadget(); Unknown_496C00(gadget->RObj, Desc.Unknown3C.X, 1.0f - Desc.Unknown3C.Y, &color);	// NAME 2 builder
+			RenderObjGadgetClass *gadget = Unknown24C->Gadget->As_RObjGadget(); Unknown_496C00(gadget->RObj, Desc.Unknown3C.X, 1.0f - Desc.Unknown3C.Y, &color);	// NAME 2 builder
 			Set_Current_Color(color);
 			Unknown_6251F0(Desc.Unknown3C);
 			Unknown_625260();
@@ -2533,7 +2533,7 @@ void ShipCustomizeInterface::Unknown_628900(FlashingGadgetEvent *event, GadgetCl
 
 	FAIL_IF(!gadget) return;/*@L2534*/
 	if (gadget->Flash && gadget->Is_Mouse_Over()) {
-		for (std::map<int, ShipCustGadgetStruct>::iterator it = Gadgets.begin(); it != Gadgets.end(); it++) {
+		for (std::map<int, ShipCustGadgetStruct>::iterator it = Gadgets.begin(); it != Gadgets.end(); ++it) {  // NAME 2 builder
 			if (it->second.Gadget == gadget) {
 				int id = it->second.Id;	// NAME 3 agree qwen+sonnet
 				if (id == 5 || id == 6 || id == 0x1C || id == 0x1B || id == 0x29 || id == 0x2A || id == 0x0B) {

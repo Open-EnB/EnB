@@ -295,7 +295,7 @@ void PingInterface::Unknown_5D85B0()
 	}
 
 	if (Shown) {
-		text = Unknown_589CA0(Rows[0]->Get_Render_Object());
+		text = Ref_Cast<FontSys>(Rows[0]->Get_Render_Object());
 		_snprintf(buffer, sizeof(buffer), "%s%d", UIPingLabels[0], (int)rtt);
 		text->Change_Text(buffer, 0);
 		if (rtt > 500.0f) {
@@ -306,7 +306,7 @@ void PingInterface::Unknown_5D85B0()
 		Rows[0]->Invalidate();
 
 		int volume = (int)(send + recv);
-		text = Unknown_589CA0(Rows[1]->Get_Render_Object());
+		text = Ref_Cast<FontSys>(Rows[1]->Get_Render_Object());
 		_snprintf(buffer, sizeof(buffer), "%s%d", UIPingLabels[1], volume);
 		text->Change_Text(buffer, 0);
 		if (volume > 1000) {
@@ -317,7 +317,7 @@ void PingInterface::Unknown_5D85B0()
 		Rows[1]->Invalidate();
 
 		int efficiency = 100 - (int)pct_loss;
-		text = Unknown_589CA0(Rows[2]->Get_Render_Object());
+		text = Ref_Cast<FontSys>(Rows[2]->Get_Render_Object());
 		_snprintf(buffer, sizeof(buffer), "%s%d", UIPingLabels[2], efficiency);
 		text->Change_Text(buffer, 0);
 		if (efficiency < 75) {

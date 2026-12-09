@@ -95,11 +95,11 @@
 
 
 // The bank toggle of a bar (0x70 bytes, table 0xAF7490; constructor 0x6125B0, destructor 0x612740): its group models
-class UIScutBankGadgetClass : public UIMeshBttnClass	// NAME 2: its 'bank_%d' model
+class GroupSwitchGadget : public UIMeshBttnClass	// NAME 5 thunk confirmed; was UIScutBankGadgetClass: its 'bank_%d' model
 {
 public:
-	UIScutBankGadgetClass(int bar, UIMeshClass *mesh, LayerClass *layer);	// 0x6125B0  // NAME 1 [bar, mesh, layer]: what 0x610F80 passes
-	virtual ~UIScutBankGadgetClass();					// 0x612740 (slot 0x612710)
+	GroupSwitchGadget(int bar, UIMeshClass *mesh, LayerClass &layer);	// 0x6125B0  // NAME 5 thunk confirmed [bar 2, mesh 2, layer 2]: what 0x610F80 passes
+	protected: virtual ~GroupSwitchGadget(); public:		// 0x612740 (slot 0x612710)  // NAME 5 thunk confirmed
 	virtual void Enable(bool visible);					// +0x40 0x6127E0  // NAME 3 agree qwen+sonnet [visible]; was on: the base's
 	void Set_Group(int num);						// 0x612820 (FAIL_IFs l.1004 / 1005 / 1009): the group shown  // NAME 3 agree qwen+sonnet [num 2 builder]; was Unknown_612820: the FAIL_IFs'
 
@@ -370,7 +370,7 @@ UIScutProxyGadgetClass *ShortcutInterface::Unknown_610F30()
 {
 	GadgetClass *gadget = Unknown_6123F0(View);
 	if (gadget) {
-		return((UIScutProxyGadgetClass *)gadget->As_UIScutProxyGadget());
+		return(gadget->As_UIScutProxyGadget());
 	}
 	return(NULL);
 }
@@ -406,7 +406,7 @@ UIScutBarClass::UIScutBarClass(ShortcutInterface *owner, UIMeshClass *mesh, Laye
 		object->Release_Ref();
 	}
 	*id = SecondId + 3;
-	Bank = new UIScutBankGadgetClass(bar, mesh, layer);
+	Bank = new GroupSwitchGadget(bar, mesh, *layer);
 	Get_Owner()->Unknown64.Unknown_6870E0(Bank, *id, Get_Owner()->Get_View(), 1, 0);
 	Bank->Unknown1C = *id;
 	(*id)++;
@@ -798,7 +798,7 @@ bool UIScutBarClass::On_Key(int key)
 	if (Get_Owner()->View->Unknown_20() == NULL) return(true);
 	UIClientViewClass *view = (UIClientViewClass *)Get_Owner()->View->Unknown_20();  // NAME 2 builder
 	if (view->Client == NULL) return(true);
-	SpaceClientClass *sclient = (SpaceClientClass *)((ClientClass *)view->Client)->As_Space_Client();
+	SpaceClientClass *sclient = ((ClientClass *)view->Client)->As_Space_Client();	// NAME 2 builder: the client as its SpaceClientClass
 	if (sclient == NULL) return(true);
 	LoginUnknown18Class *mouse = Get_Owner()->View->Unknown_44();  // NAME 2 builder: the software mouse (the view's slot +0x44)
 	G_ASSERT(mouse);
@@ -960,8 +960,8 @@ void UIScutBarClass::Unknown_00(ObserverSubjectClass *subject, void *event)
 
 
 
-UIScutBankGadgetClass::UIScutBankGadgetClass(int bar, UIMeshClass *mesh, LayerClass *layer) :
-	UIMeshBttnClass(NULL, *layer, GadgetClass::LEFTPRESS | GadgetClass::LEFTRELEASE | GadgetClass::RIGHTPRESS | GadgetClass::RIGHTRELEASE, 4),
+GroupSwitchGadget::GroupSwitchGadget(int bar, UIMeshClass *mesh, LayerClass &layer) :  // NAME 5 thunk confirmed
+	UIMeshBttnClass(NULL, layer, GadgetClass::LEFTPRESS | GadgetClass::LEFTRELEASE | GadgetClass::RIGHTPRESS | GadgetClass::RIGHTRELEASE, 4),
 	Group(0)
 {
 	for (int lp = 0; lp < NUM_GROUPS; lp++) {
@@ -982,7 +982,7 @@ UIScutBankGadgetClass::UIScutBankGadgetClass(int bar, UIMeshClass *mesh, LayerCl
 }
 
 
-UIScutBankGadgetClass::~UIScutBankGadgetClass()
+GroupSwitchGadget::~GroupSwitchGadget()  // NAME 5 thunk confirmed
 {
 	for (int lp = 0; lp < NUM_GROUPS; lp++) {
 		REF_PTR_RELEASE(GroupRObj[lp]);
@@ -990,7 +990,7 @@ UIScutBankGadgetClass::~UIScutBankGadgetClass()
 }
 
 
-void UIScutBankGadgetClass::Enable(bool visible)
+void GroupSwitchGadget::Enable(bool visible)  // NAME 5 thunk confirmed
 {
 	GroupRObj[Group]->Set_Hidden(!visible);
 	UIMeshBttnClass::Enable(visible);
@@ -999,7 +999,7 @@ void UIScutBankGadgetClass::Enable(bool visible)
 
 
 // 0x612820
-void UIScutBankGadgetClass::Set_Group(int num)
+void GroupSwitchGadget::Set_Group(int num)
 {
 	FAIL_IF(num < 0) return;
 	FAIL_IF(num >= NUM_GROUPS) return;
@@ -1024,7 +1024,7 @@ void UIScutBankGadgetClass::Set_Group(int num)
 **
 **	The shortcut bars (ui_scut.h's ShortcutInterface, the cockpit's +0xDC; 0xB8 bytes over MeshInterfaceClass, the
 **	tsi01a_short mesh and fc_scut.ini's texts): two bars (UIScutBarClass, 0x58 bytes), each with three proxy
-**	buttons (gd_scut_proxy.h's UIScutProxyGadgetClass, 'bttn_%d_%02d') over two groups of three shortcuts, a bank toggle (UIScutBankGadgetClass,
+**	buttons (gd_scut_proxy.h's UIScutProxyGadgetClass, 'bttn_%d_%02d') over two groups of three shortcuts, a bank toggle (GroupSwitchGadget,
 **	'bank_%d', its group models 'bank_%d_%d') and the 'Use Slot %d' control keys (the first ids from 2, three a set,
 **	two sets a bar, the bank's id after them). A bar listens to the mesh (the observer base ObserverClass, the
 **	mesh's list at its +0x04). Key 0x12 held shows the other group. The client's window runs 0x610570-0x6134F1

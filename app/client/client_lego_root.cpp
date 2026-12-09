@@ -192,7 +192,7 @@ void ClientLegoRootClass::Update_Attachment(unsigned int aux_data_index)
 
 
 		std::string data(attachment->Data.Get());
-		lego->Unknown_3C((int)&data);	// the client passes a std::string (client_lego_impl.h declares the slot with an int: symbols.json's name)
+		lego->Unknown_3C(data);
 	}
 }
 

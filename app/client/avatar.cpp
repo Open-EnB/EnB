@@ -1898,7 +1898,7 @@ void AvatarClass::Set_Default_Face_Keys()
 }
 
 // 0x782FF0
-// the frame count from the second animation if set, else the first (read as raw pointers: through RefCountPtr's inlines the loop's lea operands swap)
+// the frame count from the second animation if set, else the first (through a pointer to the two: reads of the member itself swap the loop's lea operands)
 void AvatarClass::Set_Lip_Sync_Keys(const char *text)
 {
 	int delay = PlayerNLP->Personality->Get_Speech_Delay();
@@ -1919,12 +1919,12 @@ void AvatarClass::Set_Lip_Sync_Keys(const char *text)
 	}
 	Unknown24C += delay;
 	HeadMorph->Insert_Morph_Key(0, Unknown24C, base);
-	HAnimClass **raw = (HAnimClass **)Unknown0C0;
+	RefCountPtr<HAnimClass> *anims = Unknown0C0;  // NAME 2 builder
 	int frames;
-	if (raw[1] != NULL) {
-		frames = raw[1]->Get_Num_Frames();
+	if (anims[1] != NULL) {
+		frames = anims[1]->Get_Num_Frames();
 	} else {
-		frames = raw[0]->Get_Num_Frames();
+		frames = anims[0]->Get_Num_Frames();
 	}
 	Unknown248 = (Unknown24C - frames < 0) ? 0 : Unknown24C - frames;
 
@@ -3481,12 +3481,12 @@ void AvatarClass::Clear_Walk_Paths(bool second)
 {
 	std::list<Matrix3D *>::iterator it;
 	if (second) {
-		for (it = Unknown324.begin(); it != Unknown324.end(); it++) {
+		for (it = Unknown324.begin(); it != Unknown324.end(); ++it) {
 			delete *it;
 		}
 		Unknown324.clear();
 	} else {
-		for (it = Unknown318.begin(); it != Unknown318.end(); it++) {
+		for (it = Unknown318.begin(); it != Unknown318.end(); ++it) {
 			delete *it;
 		}
 		Unknown318.clear();

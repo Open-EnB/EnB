@@ -29,18 +29,7 @@ class DurationClass;
 // ------------------------------------------------------------------------- the field lists
 
 // One entry of a field list (8 bytes, pooled: 0xBE3AE8, blocks of 256)
-class DeltaListNodeClass : public AutoPoolClass<DeltaListNodeClass, 256>  // NAME 2: describes what it does
-{
-public:
-	DeltaListNodeClass(DeltaItem *delta)  // NAME 2 builder [delta 2]
-		: Delta(delta), Next(0)
-	{
-	}
-
-
-	DeltaItem *Delta;					// +0x00  // NAME 2: describes what it does
-	DeltaListNodeClass *Next;			// +0x04  // NAME 2: describes what it does
-};
+class DeltaListNodeClass;
 
 // A singly linked list of fields (0xC bytes), appended at the tail
 class DeltaListClass  // NAME 2: describes what it does
@@ -146,6 +135,19 @@ public:
 	BitSet Defaulted;				// +0x14  // NAME 2: describes what it does
 	BitSet Cleared;					// +0x20  // NAME 2: describes what it does
 	bool Whole;								// +0x2C the compound itself is in a list  // NAME 3 agree qwen+sonnet: describes what it does
+};
+
+class DeltaListNodeClass : public AutoPoolClass<DeltaListNodeClass, 256>  // NAME 2: describes what it does
+{
+public:
+	DeltaListNodeClass(DeltaItem *delta)  // NAME 2 builder [delta 2]
+		: Delta(delta), Next(0)
+	{
+	}
+
+
+	DeltaItem *Delta;					// +0x00  // NAME 2: describes what it does
+	DeltaListNodeClass *Next;			// +0x04  // NAME 2: describes what it does
 };
 
 // The records of a tree's fields, indexed by their ids (DeltaItem::Unknown7C); size 8

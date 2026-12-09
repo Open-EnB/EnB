@@ -279,7 +279,7 @@ void NavigationListBuilder::Build_Nodes(std::vector<NavNodeStruct *> &nav_points
 	NavigationDataClass *nav = Get_Navigation_Data(dest, false);
 	float radius;
 	if (nav) {
-		float extra = nav->Unknown08;
+		float extra = nav->Signature;  // NAME 2 builder
 		radius = dest->Get_Radius() + extra;
 	} else {
 		radius = dest->Get_Radius();
@@ -299,8 +299,8 @@ void NavigationListBuilder::Build_Nodes(std::vector<NavNodeStruct *> &nav_points
 		FAIL_IF(!co) continue;
 		if (co != dest) {
 			NavigationDataClass *co_nav = Get_Navigation_Data(co, false);
-			if (co_nav && co_nav->Unknown10 == 1 && Get_Starmap_Data(co, false)) {
-				nav_points.push_back(new NavNodeStruct(co, co_nav->Unknown08));
+			if (co_nav && co_nav->NavType == 1 && Get_Starmap_Data(co, false)) {
+				nav_points.push_back(new NavNodeStruct(co, co_nav->Signature));
 			}
 		}
 	}

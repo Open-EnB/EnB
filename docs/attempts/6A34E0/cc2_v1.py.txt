@@ -1,0 +1,38 @@
+HYPOTHESIS = ('CC2 0x6A34E0 v1: tonight\'s 0x6A4020 lever (a test that vanishes late splits a block, so VC6 keeps a value computed '
+              'before it where the source put it): probes with a vanishing test between the arrow test and the pick, and the pick '
+              'as the argument (the loop site pushes 0 before the pick); live forms: the arrow from a local tested, the pick guarded by a '
+              'test the code implies')
+FILE = 'app/client/ship_stats_display.cpp'
+SYMBOL = ''
+ADDRESS = 0x6A34E0
+P0 = ('\t\t\tif (ChangeArrows[0]) {\n\t\t\t\tTextureClass *tex;\n\t\t\t\tif (Values[0] == max_hp) tex = UnchangedTexture.Peek();\n'
+      '\t\t\t\telse if (Values[0] < max_hp) tex = Up.Peek();\n\t\t\t\telse tex = Down.Peek();\n'
+      '\t\t\t\tUnknown_495FD0(ChangeArrows[0].Peek(), tex, 0);\n\t\t\t}\n')
+P1 = ('\t\tif (ChangeArrows[lp]) {\n\t\t\tTextureClass *tex;\n\t\t\tif (Values[lp] == value) tex = UnchangedTexture.Peek();\n'
+      '\t\t\telse if (Values[lp] < value) tex = Up.Peek();\n\t\t\telse tex = Down.Peek();\n'
+      '\t\t\tUnknown_495FD0(ChangeArrows[lp].Peek(), tex, 0);\n\t\t}\n')
+def site0(pre, mid, call='Unknown_495FD0(ChangeArrows[0].Peek(), tex, 0);'):
+    return (P0, '\t\t\tif (ChangeArrows[0]) {\n%s\t\t\t\tTextureClass *tex;\n%s\t\t\t\tif (Values[0] == max_hp) tex = UnchangedTexture.Peek();\n'
+      '\t\t\t\telse if (Values[0] < max_hp) tex = Up.Peek();\n\t\t\t\telse tex = Down.Peek();\n'
+      '\t\t\t\t%s\n\t\t\t}\n' % (pre, mid, call))
+def site1(pre, mid, call='Unknown_495FD0(ChangeArrows[lp].Peek(), tex, 0);'):
+    return (P1, '\t\tif (ChangeArrows[lp]) {\n%s\t\t\tTextureClass *tex;\n%s\t\t\tif (Values[lp] == value) tex = UnchangedTexture.Peek();\n'
+      '\t\t\telse if (Values[lp] < value) tex = Up.Peek();\n\t\t\telse tex = Down.Peek();\n'
+      '\t\t\t%s\n\t\t}\n' % (pre, mid, call))
+A0 = '\t\t\t\tRenderObjClass *arrow = ChangeArrows[0].Peek();\n'
+A1 = '\t\t\tRenderObjClass *arrow = ChangeArrows[lp].Peek();\n'
+E = '\t\t\t\tif (on) { }\n'
+T1 = ('Unknown_495FD0(ChangeArrows[lp].Peek(), (Values[lp] == value) ? UnchangedTexture.Peek() : '
+      '((Values[lp] < value) ? Up.Peek() : Down.Peek()), 0);')
+FORMS = {
+    'p_e0': [site0(A0, E, 'Unknown_495FD0(arrow, tex, 0);')],
+    'p_e1': [site1(A1, E, 'Unknown_495FD0(arrow, tex, 0);')],
+    'p_e01': [site0(A0, E, 'Unknown_495FD0(arrow, tex, 0);'), site1(A1, E, 'Unknown_495FD0(arrow, tex, 0);')],
+    'p_e0n': [site0('', E)],
+    'p_e01n': [site0('', E), site1('', E)],
+    'g_e0': [site0(A0, '\t\t\t\tif (arrow) { }\n', 'Unknown_495FD0(arrow, tex, 0);')],
+    'g_arrow0': [site0(A0, '', 'if (arrow) Unknown_495FD0(arrow, tex, 0);')],
+    'g_arrow01': [site0(A0, '', 'if (arrow) Unknown_495FD0(arrow, tex, 0);'), site1(A1, '', 'if (arrow) Unknown_495FD0(arrow, tex, 0);')],
+    'g_arrowp01': [site0('', '', 'if (ChangeArrows[0]) Unknown_495FD0(ChangeArrows[0].Peek(), tex, 0);'), site1('', '', 'if (ChangeArrows[lp]) Unknown_495FD0(ChangeArrows[lp].Peek(), tex, 0);')],
+    't1_e0': [site0(A0, E, 'Unknown_495FD0(arrow, tex, 0);'), (P1, '\t\tif (ChangeArrows[lp]) {\n\t\t\t' + T1 + '\n\t\t}\n')],
+}

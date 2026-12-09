@@ -294,7 +294,7 @@ int SymbolChatInterface::Get_Selected_Symbol(char *text, bool *leader)
 **	out-of-line default constructor 0x64B390 (the eh vector constructor's element for Sections), and the rows'
 **	vector members 0x64B3B0 (destructor) and 0x64B3F0 (insert).
 **
-**	The menu is the twin of the chat panel's reply list (unknown_56e170.cpp) and ui_starbase.cpp's symbol chat
+**	The menu is the twin of the chat panel's reply list (ui_chat_reply.cpp) and ui_starbase.cpp's symbol chat
 **	menu, with three sections and its symbols read from symbolchatdef.ini ('%s_INFO_%d' of GENERIC, TEAM,
 **	CONTEXT: SymbolString shown, SymbolAsset kept). Forms the client's bytes settle: Unknown_58 tests
 **	!Is_Active() (the flag loaded into al before the compare, where 0x56ED10's !Active compares in memory); the

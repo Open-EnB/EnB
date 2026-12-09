@@ -232,7 +232,7 @@ public:
 class StaticShadowTexMgrClass : public RefCountClass
 {
 public:
-	StaticShadowTexMgrClass(void) {}
+	StaticShadowTexMgrClass(void);	// NAME 5 thunk confirmed
 	virtual ~StaticShadowTexMgrClass(void);
 	void						Reset(void);
 
@@ -249,7 +249,7 @@ private:
 		// the client keeps uncalled copies of these three (0x4916B0, 0x491730, 0x4917C0): defined in proj_man.cpp
 		ShadowTexClass(uint32 obj_type_id,const Quaternion & orientation,TextureClass * tex);
 		ShadowTexClass(const ShadowTexClass & that);
-		~ShadowTexClass(void) { REF_PTR_RELEASE(Texture); }
+		~ShadowTexClass(void);	// NAME 5 thunk confirmed
 		const ShadowTexClass & operator = (const ShadowTexClass & that);
 
 		bool					operator == (const ShadowTexClass &)						{ return false; }

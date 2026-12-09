@@ -138,7 +138,7 @@ float ClientLegoImplClass::Get_Scale(void) const
 void ClientLegoImplClass::Set_Scale(float scale)
 {
 	if (scale != Scale) {
-		for (std::hash_map<std::string, LegoChildStruct>::iterator it = Children.begin(); it != Children.end(); ++it) {
+		for (std::hash_map<std::string, ChildData>::iterator it = Children.begin(); it != Children.end(); ++it) {  // NAME 2 builder: iterates the children
 			(*it).second.Child->Set_Scale(scale);
 		}
 		Update_Radius();
@@ -156,7 +156,7 @@ void ClientLegoImplClass::Unknown_18(bool)
 
 void ClientLegoImplClass::Process(void)
 {
-	for (std::hash_map<std::string, LegoChildStruct>::iterator it = Children.begin(); it != Children.end(); ++it) {
+	for (std::hash_map<std::string, ChildData>::iterator it = Children.begin(); it != Children.end(); ++it) {  // NAME 2 builder: iterates the children
 		(*it).second.Child->Process();
 	}
 }
@@ -166,8 +166,8 @@ void ClientLegoImplClass::Set_Render_Object(int asset_id, const RefCountPtr<Rend
 	BoneMap = Get_Bone_Map(asset_id);
 	AssetId = asset_id;
 	Radius = BoneMap ? BoneMap->Radius : 0.0f;
-	for (std::hash_map<std::string, LegoChildStruct>::iterator it = Children.begin(); it != Children.end(); ++it) {
-		LegoChildStruct &child = (*it).second;
+	for (std::hash_map<std::string, ChildData>::iterator it = Children.begin(); it != Children.end(); ++it) {  // NAME 2 builder: iterates the children
+		ChildData &child = (*it).second;  // NAME 2 builder: the child record
 		const std::string &bone_name = (*it).first;
 		if (0 != child.Knob) {
 			Detach_Child(child.Child, RenderObject, child.Knob);
@@ -256,7 +256,7 @@ RefCountPtr<LegoClass> ClientLegoImplClass::Find(const LegoBoneNameClass &id) co
 	}
 	LegoSplitStruct split(Identifier, id);
 	FAIL_IF(split.Is_Invalid()) return NULL;
-	std::hash_map<std::string, LegoChildStruct>::const_iterator child_find = Children.find(split.Name);
+	std::hash_map<std::string, ChildData>::const_iterator child_find = Children.find(split.Name);  // NAME 2 builder: the child's map entry
 	if (split.State == 0) {
 		if (child_find == Children.end()) {
 			return NULL;
@@ -266,7 +266,7 @@ RefCountPtr<LegoClass> ClientLegoImplClass::Find(const LegoBoneNameClass &id) co
 	if (child_find != Children.end()) {
 		return (*child_find).second.Child->Find(id);
 	}
-	std::hash_map<std::string, RefCountPtr<LegoOrphanDataClass> >::const_iterator orphan_find = Orphans.find(split.Name);
+	std::hash_map<std::string, RefCountPtr<ChildOrphanData> >::const_iterator orphan_find = Orphans.find(split.Name);  // NAME 2 builder: the orphans' map entry
 	if (orphan_find == Orphans.end()) {
 		return NULL;
 	}
@@ -322,7 +322,7 @@ Matrix3D ClientLegoImplClass::Get_Lego_Transform(const LegoBoneNameClass &id) co
 		FAIL_IF(!RenderObject) return Matrix3D::Identity;
 		return RenderObject->Get_Transform();
 	}
-	std::hash_map<std::string, LegoChildStruct>::const_iterator child_find = Children.find(split.Name);
+	std::hash_map<std::string, ChildData>::const_iterator child_find = Children.find(split.Name);  // NAME 2 builder: the child's map entry
 	bool is_self = split.State == 0; bool no_child = child_find == Children.end(); bool here = is_self || no_child; if (here) {
 
 
@@ -365,10 +365,10 @@ void ClientLegoImplClass::Add(const RefCountPtr<LegoClass> &lego)
 {
 	LegoSplitStruct split(Identifier, lego->Get_Bone_Name());  // NAME 2 builder
 	FAIL_IF(split.Is_Invalid()) return;
-	std::hash_map<std::string, LegoChildStruct>::iterator child_find = Children.find(split.Name);
+	std::hash_map<std::string, ChildData>::iterator child_find = Children.find(split.Name);  // NAME 2 builder: the child's map entry
 	if (split.State == 0) {
 		if (child_find != Children.end()) {
-			LegoChildStruct &record = (*child_find).second;
+			ChildData &record = (*child_find).second;  // NAME 2 builder: the child record found
 			std::vector<RefCountPtr<LegoClass> > legos;
 			record.Child->Detach_All(legos);
 			if (record.Knob) {
@@ -384,7 +384,7 @@ void ClientLegoImplClass::Add(const RefCountPtr<LegoClass> &lego)
 			}
 			return;
 		}
-		LegoChildStruct child;
+		ChildData child;  // NAME 2 builder: the child record
 		child.Child = lego;
 		if (BoneMap) {
 			child.Knob = BoneMap->Find_Knob(split.Name);
@@ -394,11 +394,11 @@ void ClientLegoImplClass::Add(const RefCountPtr<LegoClass> &lego)
 			Attach_Child(lego, RenderObject, child.Knob);
 			Update_Radius();
 		}
-		std::hash_map<std::string, RefCountPtr<LegoOrphanDataClass> >::iterator orphan_find = Orphans.find(split.Name);
+		std::hash_map<std::string, RefCountPtr<ChildOrphanData> >::iterator orphan_find = Orphans.find(split.Name);  // NAME 2 builder: the orphans' map entry
 		if (orphan_find == Orphans.end()) {
 			return;
 		}
-		RefCountPtr<LegoOrphanDataClass> child_orphan_data = (*orphan_find).second;
+		RefCountPtr<ChildOrphanData> child_orphan_data = (*orphan_find).second;  // NAME 5 assert: the client's '!child_orphan_data'
 
 
 
@@ -441,12 +441,12 @@ void ClientLegoImplClass::Add(const RefCountPtr<LegoClass> &lego)
 		child->Add(lego);
 		return;
 	}
-	(void)(Orphans.end() == Orphans.end()); (void)(Orphans.end() == Orphans.end());	std::hash_map<std::string, RefCountPtr<LegoOrphanDataClass> >::iterator orphan_find = Orphans.find(split.Name);	// dead comparisons (D130; not the client's): they raise VC6's inline budget for Add (each needed: one leaves data's destructors called, three inline Orphans[])
-	RefCountPtr<LegoOrphanDataClass> data;
+	(void)(Orphans.end() == Orphans.end()); (void)(Orphans.end() == Orphans.end());	std::hash_map<std::string, RefCountPtr<ChildOrphanData> >::iterator orphan_find = Orphans.find(split.Name);	// dead comparisons (D130; not the client's): they raise VC6's inline budget for Add (each needed: one leaves data's destructors called, three inline Orphans[])  // NAME 2 builder: the orphans' map entry
+	RefCountPtr<ChildOrphanData> data;  // NAME 2 builder: the knob's orphan data
 	if (orphan_find != Orphans.end()) {
 		data = (*orphan_find).second;
 	} else {
-		data = Create_NEW(new LegoOrphanDataClass);
+		data = Create_NEW(new ChildOrphanData);
 		Orphans[split.Name] = data;
 	}
 	data->Legos.push_back(lego);
@@ -479,15 +479,15 @@ RefCountPtr<LegoClass> ClientLegoImplClass::Remove(const LegoBoneNameClass &id) 
 {
 	LegoSplitStruct split(Identifier, id);
 	FAIL_IF(split.Is_Invalid()) return NULL;
-	std::hash_map<std::string, LegoChildStruct>::iterator child_find = Children.find(split.Name);
+	std::hash_map<std::string, ChildData>::iterator child_find = Children.find(split.Name);  // NAME 2 builder: the child's map entry
 	if (split.State == 0) {
 		if (child_find == Children.end()) {
 			return NULL;
 		}
-		LegoChildStruct &record = (*child_find).second;
+		ChildData &record = (*child_find).second;  // NAME 2 builder: the child record found
 		RefCountPtr<LegoClass> child = record.Child;
 		RefCountPtr<LegoKnobClass> knob = record.Knob;
-		RefCountPtr<LegoOrphanDataClass> orphan_data = Create_NEW(new LegoOrphanDataClass);
+		RefCountPtr<ChildOrphanData> orphan_data = Create_NEW(new ChildOrphanData);  // NAME 2 builder: the new orphan data
 		std::vector<RefCountPtr<LegoClass> > &legos = orphan_data->Legos;
 		child->Detach_All(legos);
 		if (!legos.empty()) {
@@ -503,17 +503,17 @@ RefCountPtr<LegoClass> ClientLegoImplClass::Remove(const LegoBoneNameClass &id) 
 	if (child_find != Children.end()) {
 		return (*child_find).second.Child->Remove(id);
 	}
-	std::hash_map<std::string, RefCountPtr<LegoOrphanDataClass> >::iterator orphan_find = Orphans.find(split.Name);
+	std::hash_map<std::string, RefCountPtr<ChildOrphanData> >::iterator orphan_find = Orphans.find(split.Name);  // NAME 2 builder: the orphans' map entry
 	if (orphan_find == Orphans.end()) {
 		return NULL;
 	}
-	RefCountPtr<LegoOrphanDataClass> data = (*orphan_find).second;
+	RefCountPtr<ChildOrphanData> data = (*orphan_find).second;  // NAME 2 builder: the knob's orphan data
 	std::vector<RefCountPtr<LegoClass> > &legos = data->Legos;
 	for (std::vector<RefCountPtr<LegoClass> >::iterator it = legos.begin(); it != legos.end(); ++it) {
 		RefCountPtr<LegoClass> lego = *it; const LegoBoneNameClass &lego_id = lego->Get_Bone_Name();  // NAME 2 builder [lego 2, lego_id 2]
 		if (lego_id == id) {
 			legos.erase(it);
-			if (legos.size() == 0) Orphans.erase(orphan_find);
+			if (legos.empty()) Orphans.erase(orphan_find);
 			return lego;
 		}
 	}
@@ -521,8 +521,8 @@ RefCountPtr<LegoClass> ClientLegoImplClass::Remove(const LegoBoneNameClass &id) 
 }
 void ClientLegoImplClass::Detach_All(std::vector<RefCountPtr<LegoClass> > &legos)
 {
-	for (std::hash_map<std::string, LegoChildStruct>::iterator it = Children.begin(); it != Children.end(); ++it) {
-		LegoChildStruct &child = (*it).second;
+	for (std::hash_map<std::string, ChildData>::iterator it = Children.begin(); it != Children.end(); ++it) {  // NAME 2 builder: iterates the children
+		ChildData &child = (*it).second;  // NAME 2 builder: the child record
 		child.Child->Detach_All(legos);
 		if (child.Knob) {
 			Detach_Child(child.Child, RenderObject, child.Knob);
@@ -530,7 +530,7 @@ void ClientLegoImplClass::Detach_All(std::vector<RefCountPtr<LegoClass> > &legos
 		legos.push_back(child.Child);
 	}
 	Children.clear();
-	for (std::hash_map<std::string, RefCountPtr<LegoOrphanDataClass> >::iterator orphan = Orphans.begin(); orphan != Orphans.end(); ++orphan) {
+	for (std::hash_map<std::string, RefCountPtr<ChildOrphanData> >::iterator orphan = Orphans.begin(); orphan != Orphans.end(); ++orphan) {  // NAME 2 builder: iterates the orphans
 		std::vector<RefCountPtr<LegoClass> > &orphan_legos = (*orphan).second->Legos;
 		for (std::vector<RefCountPtr<LegoClass> >::iterator lego = orphan_legos.begin(); lego != orphan_legos.end(); ++lego) {
 			legos.push_back(*lego);
@@ -623,7 +623,7 @@ const Matrix3D &ClientLegoImplClass::Get_Transform(void) const
 	return Transform;
 }
 
-void ClientLegoImplClass::Unknown_3C(int)
+void ClientLegoImplClass::Unknown_3C(const std::string &data)
 {
 }
 
@@ -646,8 +646,8 @@ void ClientLegoImplClass::Update_Radius(void)
 		On_Radius_Changed();
 		return;
 	}
-	for (std::hash_map<std::string, LegoChildStruct>::iterator it = Children.begin(); it != Children.end(); ++it) {
-		LegoChildStruct &child = (*it).second;
+	for (std::hash_map<std::string, ChildData>::iterator it = Children.begin(); it != Children.end(); ++it) {  // NAME 2 builder: iterates the children
+		ChildData &child = (*it).second;  // NAME 2 builder: the child record
 		if (child.Knob) {
 			Matrix3D bone_tm = RenderObject->Get_Bone_Transform((*it).first.c_str());
 			Vector3 bone = bone_tm.Get_Translation();
@@ -681,11 +681,11 @@ void ClientLegoImplClass::On_Child_Transform_Changed(const LegoBoneNameClass &id
 {
 	LegoSplitStruct split(Identifier, id);
 	FAIL_IF(split.Is_Invalid()) return;
-	std::hash_map<std::string, LegoChildStruct>::iterator child_find = Children.find(split.Name);
+	std::hash_map<std::string, ChildData>::iterator child_find = Children.find(split.Name);  // NAME 5 assert: the client's 'child_find == Children.end()'
 
 	FAIL_IF(child_find == Children.end()) return;
 
-	LegoChildStruct &entry = (*child_find).second;
+	ChildData &entry = (*child_find).second;  // NAME 2 builder: the child record found
 	const RefCountPtr<LegoClass> &child = entry.Child;
 
 	FAIL_IF(!child) return;
@@ -867,7 +867,7 @@ LegoKnobClass::~LegoKnobClass(void)
 **	  expansion that folds away, and Find 0x72ABB0 called the split's string destructor at its last
 **	  returns. Remove is Add's flat shape (the State==0 block returns, then a plain if, the orphan code
 **	  at function scope: the client's frame 0x84 and slots), with the orphan data's vector through a
-**	  reference in the State==0 branch and the LegoChildStruct through a reference (lea esi/add eax,0x14).
+**	  reference in the State==0 branch and the ChildData through a reference (lea esi/add eax,0x14).
 */
 
 

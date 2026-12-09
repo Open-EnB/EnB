@@ -88,16 +88,16 @@ int IncapacitanceRequestRescuePacket::Get_Debug_String(char *buffer, int len)  /
 	return(_snprintf(buffer, len, "Request Rescue {GameID=%d}", GameID));
 }
 
-IncapacitanceDetailsPacket::IncapacitanceDetailsPacket(const std::string &unknown0C, const AvatarDescriptionClass &desc, const std::string &unknown128, const std::string &unknown138, const std::string &unknown148, const std::string &unknown158, const std::string &unknown168, const std::string &unknown178, const std::string &unknown188) :
+IncapacitanceDetailsPacket::IncapacitanceDetailsPacket(const std::string &unknown0C, const AvatarDescriptionClass &desc, const std::string &unknown128, const std::string &answer1, const std::string &answer2, const std::string &answer3, const std::string &reply1, const std::string &reply2, const std::string &reply3) :  // NAME 2 builder [unknown0C 1, desc 2, unknown128 1, answer1 2, answer2 2, answer3 2, reply1 2, reply2 2, reply3 2]
 	Unknown0C(unknown0C),
 	Desc(desc),
 	Unknown128(unknown128),
-	Unknown138(unknown138),
-	Unknown148(unknown148),
-	Unknown158(unknown158),
-	Unknown168(unknown168),
-	Unknown178(unknown178),
-	Unknown188(unknown188)
+	Answer1(answer1),
+	Answer2(answer2),
+	Answer3(answer3),
+	Reply1(reply1),
+	Reply2(reply2),
+	Reply3(reply3)
 {
 }
 
@@ -108,12 +108,12 @@ IncapacitanceDetailsPacket::IncapacitanceDetailsPacket(PacketClass *raw)
 	Unknown0C = Get_String(raw);
 	((Unknown_PacketDataClass &)Desc).Read(&raw->Data);
 	Unknown128 = Get_String(raw);
-	Unknown138 = Get_String(raw);
-	Unknown148 = Get_String(raw);
-	Unknown158 = Get_String(raw);
-	Unknown168 = Get_String(raw);
-	Unknown178 = Get_String(raw);
-	Unknown188 = Get_String(raw);
+	Answer1 = Get_String(raw);
+	Answer2 = Get_String(raw);
+	Answer3 = Get_String(raw);
+	Reply1 = Get_String(raw);
+	Reply2 = Get_String(raw);
+	Reply3 = Get_String(raw);
 }
 
 // 0x872E30: a string from the message (Get_String's new[]'d copy freed with delete)  // NAME 2: what it does
@@ -131,18 +131,18 @@ PacketClass *IncapacitanceDetailsPacket::Encode()
 	raw->Add_String(Unknown0C.c_str());
 	((Unknown_PacketDataClass &)Desc).Write(&raw->Data);
 	raw->Add_String(Unknown128.c_str());
-	raw->Add_String(Unknown138.c_str());
-	raw->Add_String(Unknown148.c_str());
-	raw->Add_String(Unknown158.c_str());
-	raw->Add_String(Unknown168.c_str());
-	raw->Add_String(Unknown178.c_str());
-	raw->Add_String(Unknown188.c_str());
+	raw->Add_String(Answer1.c_str());
+	raw->Add_String(Answer2.c_str());
+	raw->Add_String(Answer3.c_str());
+	raw->Add_String(Reply1.c_str());
+	raw->Add_String(Reply2.c_str());
+	raw->Add_String(Reply3.c_str());
 	return(raw);
 }
 
 int IncapacitanceDetailsPacket::Get_Data_Size()
 {
-	return(PacketClass::Get_Size(Unknown0C.c_str()) + ((Unknown_PacketDataClass &)Desc).Get_Encoded_Size() + PacketClass::Get_Size(Unknown128.c_str()) + PacketClass::Get_Size(Unknown138.c_str()) + PacketClass::Get_Size(Unknown148.c_str()) + PacketClass::Get_Size(Unknown158.c_str()) + PacketClass::Get_Size(Unknown168.c_str()) + PacketClass::Get_Size(Unknown178.c_str()) + PacketClass::Get_Size(Unknown188.c_str()));
+	return(PacketClass::Get_Size(Unknown0C.c_str()) + ((Unknown_PacketDataClass &)Desc).Get_Encoded_Size() + PacketClass::Get_Size(Unknown128.c_str()) + PacketClass::Get_Size(Answer1.c_str()) + PacketClass::Get_Size(Answer2.c_str()) + PacketClass::Get_Size(Answer3.c_str()) + PacketClass::Get_Size(Reply1.c_str()) + PacketClass::Get_Size(Reply2.c_str()) + PacketClass::Get_Size(Reply3.c_str()));
 }
 
 int IncapacitanceDetailsPacket::Get_Debug_String(char *buffer, int len)  // NAME 5 thunk confirmed [buffer 2, len 2]; was Print

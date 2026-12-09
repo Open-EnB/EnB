@@ -27,23 +27,6 @@ static RawFileFactoryClass _RawFileFactory;	// 0xBDAC60, never referenced: its i
 
 
 
-// The client stores members that the tree's wwaudio headers keep protected (E&B's m_Unknown7C,
-// m_Unknown80, Sound3DClass's m_Unknown164-16C): these classes make them reachable, no code of their own.
-class SoundAccessClass : public AudibleSoundClass	// NAME 2: what it does
-{
-public:
-	using AudibleSoundClass::m_Unknown7C;
-	using AudibleSoundClass::m_Unknown80;
-};
-class Sound3DAccessClass : public Sound3DClass	// NAME 2: what it does
-{
-public:
-	using Sound3DClass::m_Unknown7C;
-	using Sound3DClass::m_Unknown80;
-	void Set_Min_Doppler_Pitch(float pitch) { m_Unknown164 = pitch; }
-	void Set_Max_Doppler_Pitch(float pitch) { m_Unknown168 = pitch; }
-	void Set_Doppler_Tweak(float tweak) { m_Unknown16C = tweak; }
-};
 
 
 
@@ -154,7 +137,24 @@ public:
 
 
 
-// Budget devices (no bytes, D272; measured 2026-11-21): the two dead if (0) INI calls raise the budget so reserve inlines _Destroy and files_section's ~string as the client; the dead Files.size() after Name = name sends reserve's size() out of line (0x4406E0)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+// Budget devices (no bytes, D272; measured 2026-11-21): the two dead if (0) INI calls raise the budget so reserve inlines _Destroy and files_section's ~string as the client
 SoundDefinition::SoundDefinition(INIClass &ini, const char *section) :  // NAME 5 thunk C [ini 2, section 2]: binary.md 5.11
 	TotalWeight(0),
 	LoopCount(1),
@@ -180,7 +180,7 @@ SoundDefinition::SoundDefinition(INIClass &ini, const char *section) :  // NAME 
 		strncpy(name, section, sizeof(name) - 1);
 		name[sizeof(name) - 1] = 0;
 		strupr(name);
-		Name = name; Files.size();
+		Name = name;
 
 		char filename[80];
 		ini.Get_String(section, "SoundFilename", "", filename, sizeof(filename));
@@ -214,7 +214,7 @@ SoundDefinition::SoundDefinition(INIClass &ini, const char *section) :  // NAME 
 		}
 	}
 
-	if (Files.size() == 0) {
+	if (Files.empty()) {
 		Files.push_back(std::pair<std::string, int>(std::string(""), 0));
 		TotalWeight = 0;
 	}
@@ -322,9 +322,9 @@ AudibleSoundClass *SoundDefinition::Create_Sound(int mode)  // NAME 2 builder [m
 		sound->Set_Priority(Priority);
 		sound->Set_Loop_Count(LoopCount);
 		sound->Set_Type((AudibleSoundClass::SOUND_TYPE)Type);
-		((SoundAccessClass *)sound)->m_Unknown7C = MaxInstances;
+		sound->Set_Max_Instances(MaxInstances);
 		sound->Set_DropOff_Radius(DropOffRadius);
-		((SoundAccessClass *)sound)->m_Unknown80 = (int)this;
+		sound->Set_Instance_Group((int)this);
 		switch (mode) {
 			case 1:
 				sound->Play();
@@ -367,16 +367,16 @@ Sound3DClass *SoundDefinition::Create_3D_Sound(const Matrix3D &tm, int mode, flo
 		sound->Set_Loop_Count(LoopCount);
 		sound->Set_DropOff_Radius(scale * DropOffRadius);
 		sound->Set_Max_Vol_Radius(scale * MaxVolRadius);
-		((Sound3DAccessClass *)sound)->Set_Min_Doppler_Pitch(pitch * MinDopplerShift);
-		((Sound3DAccessClass *)sound)->Set_Max_Doppler_Pitch(pitch * MaxDopplerShift);
-		((Sound3DAccessClass *)sound)->Set_Doppler_Tweak(DopplerTweak);
+		sound->Set_Min_Doppler_Pitch(pitch * MinDopplerShift);
+		sound->Set_Max_Doppler_Pitch(pitch * MaxDopplerShift);
+		sound->Set_Doppler_Tweak(DopplerTweak);
 		sound->Auto_Calc_Velocity(true);
 		if (MinDopplerShift == 1.0F && MaxDopplerShift == 1.0F) {
 			sound->Auto_Calc_Velocity(false);
 		}
 		sound->Set_Type((AudibleSoundClass::SOUND_TYPE)Type);
-		((Sound3DAccessClass *)sound)->m_Unknown7C = MaxInstances;
-		((Sound3DAccessClass *)sound)->m_Unknown80 = (int)this;
+		sound->Set_Max_Instances(MaxInstances);
+		sound->Set_Instance_Group((int)this);
 		switch (mode) {
 			case 1:
 				sound->Add_To_Scene();
@@ -882,9 +882,9 @@ int SoundLibrary::_DefaultMaxInstances = 4;	// NAME 3 agree qwen+sonnet
 **	Sound_Dialog), Apply_Volumes 0x43FD70 and Load 0x43FE30 (SOUND_DEFAULTS, then one definition per
 **	section that isn't a "\Files" list; a duplicate asserts on line 838).
 **	Forms: the definition's Volume and Type set through inline setters (the client copies the dialog
-**	volume through the FPU); Sound3DClass's E&B Doppler members m_Unknown164-16C likewise through
-**	setters, m_Unknown7C / m_Unknown80 stored directly (Sound3DAccessClass / SoundAccessClass make
-**	the tree's protected members reachable; no code of their own). The volumes eased with
+**	volume through the FPU); Sound3DClass's E&B Doppler members +0x164-0x16C likewise, and
+**	AudibleSoundClass's +0x7C / +0x80, through wwaudio's inline setters (Set_Min_Doppler_Pitch,
+**	Set_Max_Instances and the others). The volumes eased with
 **	WWMath::Min / Max into a third local; the dialog's release written out (no REF_PTR_RELEASE: the
 **	client tests nothing after the state check).
 **	SoundLibBridgeClass implements SoundLibraryBridgeClass's two slots, as the client's vtable 0xAE74EC

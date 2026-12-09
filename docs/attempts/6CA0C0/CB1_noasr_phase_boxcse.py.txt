@@ -1,0 +1,30 @@
+# CB1 (run 2026-12-08, agy Gemini 4 Carbon high): structural cut for FontSys::Update_Effect 0x6CA0C0
+# Committed cut: masked 15 -> 13, regs 9 -> 7, raw 17 -> 13, score 0.99 -> 1.00 (mismatched regions 4 -> 3 of 110;
+# 107 of 110 regions 0/0 raw exact, frame 0x38/0x38, unwind map 0 diffs, all 4 switch jump tables equal).
+#
+# Structural root causes fixed:
+# 1. Dropped 6 invented convenience locals/references (top-level alpha, scale, rotation references, RANDLETTER's
+#    const StringClass &source, GLOW's compensatory float &z, and SCROLL LEFT's float box_width):
+#    - Without float &rotation's alias-store barrier, direct style->Unknown2F4[1] = -1.0f lets VC6 hoist
+#      mov eax, [ebp+0x440] above mov [ebp+0x2f8], 0xbf800000 at 0x6CC40B (r109 2 -> 0 exact).
+#    - Reading Unknown440 through FontSys::Get_Effect_Phase() in STAY (matching Unknown_6D60C0 and Update_Text)
+#      spends the 1 inline unit freed by dropping the references, keeping STRETCH's Append_Ellipsis Store_Length
+#      out of line at 0x6CBF92.
+#    - Without float box_width = (float)box in SCROLL LEFT, VC6 CSEs (float)box across width > (float)box and
+#      float sum = width + (float)box, restoring [esp+0x18] + [esp+0x1c] at 0x6CAED6 (r63 raw 2 -> 0 exact).
+# 2. Restored natural Westwood forms that now compile byte-exact at this state:
+#    - CYCLE: TPoint3D<int> mid = (second->RGB + current->RGB) / 2; (TPoint3D<int>::operator+)
+#    - MOVE: float x = ..., y = ...; declared at first use
+#    - STAY: bool timed_out = now >= limit && limit >= 0;
+#
+# Left (13): r43 (9) + r46 (2) + r49 (2) RANDLETTER random-order operator+=(char) SIB [buf+len] vs [len+buf]
+# operand order and site b's cross-jump into 0x6CA9B1.
+
+HYPOTHESIS = (
+    "CB1 (2026-12-08, agy Gemini 4 Carbon high): drop invented alpha/scale/rotation/source/z/box_width "
+    "references & local, read STAY phase via Get_Effect_Phase(), CSE (float)box in SCROLL LEFT, and restore "
+    "CYCLE TPoint3D<int>::operator+: cuts residue 15 -> 13 (regs 9 -> 7, raw 17 -> 13, r63 & r109 0/0 exact)"
+)
+FILE = 'app/client/unknown_6ca0c0.cpp'
+SYMBOL = 'FontSys::Update_Effect'
+ADDRESS = 0x6CA0C0

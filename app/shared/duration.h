@@ -230,6 +230,9 @@ public:
 	template<class T> DurationClass operator+(const T &that) const { DurationClass result(*this); result += that; return result; }	// 0x514B00 (out of line in MainViewClass::Update, a template instance)  // NAME 2 builder [that 2, result 2]
 };
 
+inline bool operator > (const DurationClass &a, const DurationClass &b) { return(a.Time > b.Time); }	// NAME 5 assert [a 2, b 2]: ui_interrupt.cpp l.125
+inline DurationClass Millisecond(int ms) { return(DurationClass((__int64)ms)); }	// NAME 5 assert [ms 2]: ui_interrupt.cpp l.125, '(ActivationTime - StartTime) > Millisecond(0)'
+
 #endif //__DURATION_H
 
 /*

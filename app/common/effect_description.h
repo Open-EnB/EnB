@@ -53,14 +53,14 @@ public:
 	std::vector<float> DescriptionValues;																// +0x40  // NAME 5 assert: effect_description.cpp l.348
 };
 
-// An effect's flags (0x83DB40 tests them as bit fields; sent as their 4 bytes)
+// An effect's targets: TargetGeneratorSummaryBF's bits (target_generator_summary.h; 0x83DB40 tests them as bit fields; sent as their 4 bytes)
 struct ItemEffectFlagsStruct  // NAME 1: what it is
 {
-	unsigned Unknown0 : 1;	// NAME 1: neutral
-	unsigned Unknown1 : 1;	// (0x83DB40: the effect uses the radius)  // NAME 1: neutral
-	unsigned Unknown2 : 1;	// (0x83DB40: the effect uses the range and the radius)  // NAME 1: neutral
-	unsigned Unknown3 : 1;	// (0x83DB40: the effect uses the radius)  // NAME 1: neutral
-	unsigned Unknown4 : 3;	// (0x83DB40: not 0, the effect uses the range)  // NAME 1: neutral
+	unsigned Self : 1;	// 1  // NAME 2 builder: TargetGeneratorSummaryBF's 'self'; was Unknown0
+	unsigned Group : 1;	// (0x83DB40: the effect uses the radius)  // NAME 2 builder: TargetGeneratorSummaryBF's 'group'; was Unknown1
+	unsigned AOE : 1;	// (0x83DB40: the effect uses the range and the radius)  // NAME 2 builder: TargetGeneratorSummaryBF's 'aoe'; was Unknown2
+	unsigned Pointblank : 1;	// (0x83DB40: the effect uses the radius)  // NAME 2 builder: TargetGeneratorSummaryBF's 'pointblank'; was Unknown3
+	unsigned Target : 3;	// (0x83DB40: not 0, the effect uses the range)  // NAME 2 builder: TargetGeneratorSummaryBF's 'friend' 0x10, 'enemy' 0x20 and an unnamed 0x40; was Unknown4
 };
 
 // One effect of an item (0x58 bytes; its copy 0x5293B0 and destructors 0x5295C0 / 0x5296D0 are the implicit ones)
@@ -74,10 +74,10 @@ public:
 	void Read(PacketClass *raw);																		// 0x834F80  // NAME 2: as the packets'
 	std::string Get_Summary() const;																	// 0x834FC0 (one of the '#'-joined summary_strings)  // NAME 2: the client's 'summary_strings'
 	void Set_Summary(const std::string &summary);														// 0x834FF0  // NAME 2: the client's 'summary_strings'
-	bool Is_Unknown1() const { return(Flags.Unknown1); }			// device (D302): inline-layer, holds 0x83DB40 0x83E7C0 (without it the vector copy's _Ucopy inlines)  // NAME 1: neutral
-	bool Is_Unknown2() const { return(Flags.Unknown2); }			// device (D302): inline-layer, holds 0x83DB40 0x83E7C0 (without it the vector copy's _Ucopy inlines)  // NAME 1: neutral
-	bool Is_Unknown3() const { return(Flags.Unknown3); }			// device (D302): inline-layer, holds 0x83DB40 0x83E7C0 (without it the vector copy's _Ucopy inlines)  // NAME 1: neutral
-	bool Is_Unknown4() const { return(Flags.Unknown4 != 0); }		// device (D302): inline-layer, holds 0x83DB40 0x83E7C0 (without it the vector copy's _Ucopy inlines)  // NAME 1: neutral
+	bool Is_Group() const { return(Flags.Group); }			// device (D302): inline-layer, holds 0x83DB40 0x83E7C0 (without it the vector copy's _Ucopy inlines)  // NAME 2 builder; was Is_Unknown1
+	bool Is_AOE() const { return(Flags.AOE); }			// device (D302): inline-layer, holds 0x83DB40 0x83E7C0 (without it the vector copy's _Ucopy inlines)  // NAME 2 builder; was Is_Unknown2
+	bool Is_Pointblank() const { return(Flags.Pointblank); }			// device (D302): inline-layer, holds 0x83DB40 0x83E7C0 (without it the vector copy's _Ucopy inlines)  // NAME 2 builder; was Is_Unknown3
+	bool Has_Target() const { return(Flags.Target != 0); }		// device (D302): inline-layer, holds 0x83DB40 0x83E7C0 (without it the vector copy's _Ucopy inlines)  // NAME 2 builder; was Is_Unknown4
 
 	EffectGeneratorUsageBF Usage;																							// +0x50 (an EffectGeneratorUsageBF: 0x83DB40 gives an activated effect the duration)  // NAME 3 agree qwen+sonnet: the client's enum
 	ItemEffectFlagsStruct Flags;																		// +0x54  // NAME 3 agree qwen+sonnet: what it is

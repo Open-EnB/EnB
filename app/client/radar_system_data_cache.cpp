@@ -170,10 +170,10 @@ bool RadarSystemDataCacheClass::Is_In_Range()
 		range = ((DecoAuxDataClass *)ClientObject->AuxData)->RadarRange.Value;
 	} else {
 		NavigationDataClass *nav = Get_Navigation_Data();
-		if (!nav || nav->Unknown14) {
+		if (!nav || nav->IsHuge) {
 			range = FLT_MAX;
 		} else {
-			range = nav->Unknown08 + ExtraRange;
+			range = nav->Signature + ExtraRange;
 		}
 	}
 	if (range == FLT_MAX) {

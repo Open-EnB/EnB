@@ -191,7 +191,7 @@ CharacterViewClass::CharacterViewClass(LoginTaskClass *task, int mode) :
 		Unknown4A0[i].Set(0.5f, 0.5f);
 		Unknown4B0[i].Set(0.5f, 0.5f, 1.0f);
 	}
-	Init(); DialogQueue.size(); DialogQueue.size(); DialogQueue.size(); DialogQueue.size(); DialogQueue.size();	// dead: VC6's inline budget (the client calls 0x6191F0 and 0x67D300 out of line)
+	Init();
 }
 
 // 0x678970: the implicit destructor (charview.h)
@@ -1356,33 +1356,33 @@ void CharacterViewClass::Stop_Speech()
 {
 	SoundLibrary::Stop_Dialog();
 	while (DialogQueue.size() != 0) {
-		DialogQueue.pop_front();
+		DialogQueue.pop();
 	}
 }
 
-// The queue's push_back one inline level down, as Unknown_Inline_Pop below: 0x67C920 then calls the element's
-// _Construct 0x433700 out of line on all three paths and _Buyback 0x67CFE0 on the second, as the client does
-// (CV2: a direct push_back inlines one _Construct; dead reads after it send _Buyback out on every path).
-static inline void Unknown_Inline_Push(std::deque<std::string> &queue, const std::string &name)
-{
-	queue.push_back(name);
-}
+
+
+
+
+
+
+
 
 // 0x67C920 (the screens queue a dialog; an empty name is dropped)
 void CharacterViewClass::Queue_Speech(std::string name)
 {
 	if (name.length()) {
-		Unknown_Inline_Push(DialogQueue, name);
+		DialogQueue.push(name);
 	}
 }
 
-// The queue's pop_front one inline level down: 0x67CBD0 then expands pop_front but calls its _Freefront 0x67D1A0
-// and the element's destructor (??_G 0x433A10) out of line, as the client does (CV2: a direct pop_front
-// inlines both, dead reads after it push the string copy out of line first).
-static inline void Unknown_Inline_Pop(std::deque<std::string> &queue)
-{
-	queue.pop_front();
-}
+
+
+
+
+
+
+
 
 // 0x67CBD0
 void CharacterViewClass::Process_Speech()
@@ -1392,7 +1392,7 @@ void CharacterViewClass::Process_Speech()
 		return;
 	}
 	std::string name = DialogQueue.front();
-	Unknown_Inline_Pop(DialogQueue);
+	DialogQueue.pop();
 	if (name.length()) {
 		SoundLibrary::Play_Dialog(name.c_str(), 1);
 	}
@@ -1402,7 +1402,7 @@ void CharacterViewClass::Process_Speech()
 void CharacterViewClass::Unknown_67CD40()
 {
 	while (DialogQueue.size() != 0) {
-		DialogQueue.pop_front();
+		DialogQueue.pop();
 	}
 }
 

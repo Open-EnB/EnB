@@ -25,7 +25,7 @@
 #include "..\client\unknown_75b7b0.h"
 
 
-#include "..\client\mainview_orbital_callback.h"	// MainViewOrbitalCallbackClass: the main view's callback (table 0xAED01C), its two slots
+// (the view interface is OrbitalManagerViewInterfaceClass, in orbitalmanager.h)
 
 
 
@@ -40,7 +40,7 @@ public:
 	OrbitalObjectClass();  // NAME 2 builder: 0x4F28A0
 	~OrbitalObjectClass();  // NAME 2 builder: 0x4F2930
 	static OrbitalObjectClass *Create(INIClass &ini, const char *section, ClientClass *client);	// 0x4F2960  // NAME 1 [Create, ini, section, client]: neutral
-	void Update(CameraClass *camera, float time);		// 0x4F2CB0  // NAME 1 neutral [camera 1, time 1]: what OrbitalManagerClass::Update passes
+	void Update(CameraClass *camera, float time);		// 0x4F2CB0  // NAME 5 string [camera 2, time 2]: WWPROFILE 'OrbitalObject::Update'; time is in hours (times OrbitsPerHour)
 
 	RenderObjClass *Object;								// +0x00  // NAME 3 agree qwen+sonnet: the client's assert 'orb->Object'
 	float StartAngle;									// +0x04  // NAME 3 agree qwen+sonnet: the INI key
@@ -161,7 +161,7 @@ OrbitalObjectClass *OrbitalObjectClass::Create(INIClass &ini, const char *sectio
 }
 
 
-// NOT EXACT 0x4F2CB0: masked residue 4 rows (frame symbol for symbol the client's): the cross product's fmul operands load x before z (client: z first)
+// 0x4F2CB0
 void OrbitalObjectClass::Update(CameraClass *camera, float time)
 {
 	WWPROFILE("OrbitalObject::Update");
@@ -174,12 +174,12 @@ void OrbitalObjectClass::Update(CameraClass *camera, float time)
 	Vector3 *pdir = &Direction; Matrix3D::Rotate_Vector(rot, down, pdir); Vector3 &dir = *pdir;
 	Vector3 pos = Distance * dir + camera->Get_Transform().Get_Translation();
 	Vector3 x = -dir;
-	Vector4 row0 = rot[0], row1 = rot[1], row2 = rot[2];	// NAME 2 builder [row0, row1, row2]: copies of rot's rows (each X then heads its own symbol)
-	Vector3 z(row0.X, row1.X, row2.X);	// NAME 2 builder: the transform's Z axis, rot's X column
+	Vector3 z;	// NAME 2 builder: the transform's Z axis, rot's X axis
+	Matrix3D::Rotate_Vector(rot, Vector3(1, 0, 0), &z);
 	Vector3 y;
 	Vector3::Cross_Product(z, x, &y);
 	Matrix3D tm;
-	tm.Set(x.X, y.X, z.X, pos.X, x.Y, y.Y, z.Y, pos.Y, x.Z, y.Z, z.Z, pos.Z);
+	tm.Set(x, y, z, pos);
 	Object->Set_Transform(tm);
 	if (EmitsLight) {
 		Angle = WWMATH_PI / 2 - (float)acos(dir.Z);
@@ -198,9 +198,9 @@ void OrbitalObjectClass::Update(CameraClass *camera, float time)
 }
 
 
-OrbitalManagerClass::OrbitalManagerClass(SpaceClientClass *client, MainViewOrbitalCallbackClass *callback) :
+OrbitalManagerClass::OrbitalManagerClass(ClientClass *client, OrbitalManagerViewInterfaceClass *view_interface) :
 	Client(client),
-	ViewInterface(callback)
+	ViewInterface(view_interface)
 {
 	Unknown_4F3310();
 	QMCSamplingClass sampler(2);
@@ -292,7 +292,7 @@ OrbitalManagerClass::OrbitalManagerClass(SpaceClientClass *client, MainViewOrbit
 void OrbitalManagerClass::Unknown_4F3310()
 {
 	G_ASSERT(ViewInterface);
-	SimpleSceneClass *scene = ViewInterface->Unknown_00();
+	SimpleSceneClass *scene = ViewInterface->Get_Orbital_Scene();  // NAME 2 builder
 	for (std::vector<OrbitalObjectClass *>::iterator it = Orbitals.begin(); it != Orbitals.end(); it++) {  // NAME 1 neutral
 		OrbitalObjectClass *orb = *it;  // NAME 2 builder
 		if (scene != NULL) {
@@ -334,7 +334,7 @@ void OrbitalManagerClass::Unknown_4F3310()
 void OrbitalManagerClass::Load_Orbitals(INIClass &ini)
 {
 	G_ASSERT(ViewInterface);
-	SimpleSceneClass *OrbitalScene = ViewInterface->Unknown_00();
+	SimpleSceneClass *OrbitalScene = ViewInterface->Get_Orbital_Scene();  // NAME 5 assert: 'OrbitalScene' l.338
 	G_ASSERT(OrbitalScene);
 	SplineDatabaseClass *splines = Client->SplineDatabase;
 	char name[100];
@@ -389,7 +389,7 @@ bool OrbitalManagerClass::Load_Lights(INIClass *ini)
 {
 	G_ASSERT(ViewInterface);
 	char filename[64];
-	_snprintf(filename, sizeof(filename), "light_sector%04d.ini", ViewInterface->Unknown_04());
+	_snprintf(filename, sizeof(filename), "light_sector%04d.ini", ViewInterface->Get_Sector());
 	INIClass light_ini(filename);
 	if (light_ini.Is_Loaded()) {
 		Unknown_4F38E0(light_ini);
@@ -506,7 +506,7 @@ void OrbitalManagerClass::Unknown_4F3EF0()
 	ini.Put_Float("PICKER", "PAY", Unknown114[4].Y);
 	ini.Put_Float("PICKER", "PAZ", Unknown114[4].Z);
 	char filename[64];
-	_snprintf(filename, sizeof(filename), "light_sector%04d.ini", ViewInterface->Unknown_04());
+	_snprintf(filename, sizeof(filename), "light_sector%04d.ini", ViewInterface->Get_Sector());
 	ini.Save(filename);
 }
 

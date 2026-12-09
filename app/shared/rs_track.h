@@ -211,7 +211,6 @@ public:
 	virtual ~RenderStateTrackerClass();										// 0x460CB0	// NAME 5 thunk confirmed: the class name
 
 	virtual RenderObjClass *Clone(void) const;						// 0x4601D0	// NAME 5 thunk confirmed
-	virtual int Class_ID(void) const { return(0x10001); }			// 0x4633C0
 	virtual const char *Get_Name(void) const;						// 0x4614E0	// NAME 5 thunk confirmed
 	virtual const char *Get_Base_Model_Name(void) const;			// 0x461510	// NAME 5 thunk confirmed
 	virtual int Get_Num_Polys(void) const;							// 0x4617D0	// NAME 5 thunk confirmed
@@ -275,6 +274,7 @@ public:
 	protected: virtual void Update_Cached_Bounding_Volumes(void) const; public:	// 0x461910	// NAME 5 thunk confirmed: lands on the order as protected (as in RenderObjClass)
 
 	virtual void Unknown_1C4(int arg) {}							// +0x1C4 0x4633A0  // NAME 1 [arg]: neutral
+	virtual int Class_ID(void) const { return(0x10001); }			// 0x4633C0  // NAME 5 thunk confirmed
 	virtual bool Update_Animation();										// +0x1C8 0x460E80 (On_Frame_Update: the animation step)  // NAME 3 agree qwen+sonnet; was Unknown_1C8: neutral (D10)
 	virtual void Set_Current_State(RenderStateClass *state, RenderObjClass *robj);	// +0x1CC 0x460940 (the state switch)  // NAME 3 agree qwen+sonnet [state 1 neutral, robj 1 neutral]; was Unknown_1CC: neutral
 	virtual bool Unknown_1D0(RenderStateClass *state, const char *bone_path, RenderObjClass *robj, int arg2);	// +0x1D0 0x4609C0 (adds robj on a bone path; ret 0x10)  // NAME 1 neutral [state 2, bone_path 2, robj 2, arg2 1]: unknown_458710.cpp passes the bone state, this (state was int arg)

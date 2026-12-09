@@ -24,7 +24,7 @@ enum MoveTypeEnum	// NAME 2 builder: the name table 0xBB56F4 (MovementPacketClas
 	MOVE_TYPE_FORWARD = 0,	// NAME 2 builder: 'Move_Forward' of 0xBB56F4
 	MOVE_TYPE_BACKWARD,	// NAME 2 builder: 'Move_Backward' of 0xBB56F4
 	MOVE_TYPE_RUN,	// NAME 2 builder: 'Move_Run' of 0xBB56F4
-	MOVE_TYPE_UNKNOWN_3,	// NAME 1 neutral: the cockpit's fast reverse sends it; no name in 0xBB56F4
+	MOVE_TYPE_RUN_BACKWARD,	// NAME 2 builder: the cockpit's key 'Move Backward Lock' sends it, as 'Move Forward Lock' sends MOVE_TYPE_RUN; no name in 0xBB56F4; was MOVE_TYPE_UNKNOWN_3
 	MOVE_TYPE_STOP,	// NAME 2 builder: 'Stop' of 0xBB56F4
 	MOVE_TYPE_DEBUG_MOVE_FORWARD,	// NAME 2 builder: 'Debug_Move_Forward' of 0xBB56F4
 	MOVE_TYPE_DEBUG_MOVE_BACKWARD,	// NAME 2 builder: 'Debug_Move_Backward' of 0xBB56F4

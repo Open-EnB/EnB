@@ -113,16 +113,16 @@ ClientObjectClass *TargetFindClass::Select_Nearest_Attacking()
 }
 
 // @0x7C42E0
-ClientObjectClass *TargetFindClass::Select_Nearest_100()
+ClientObjectClass *TargetFindClass::Select_Nearest_Enemy()
 {
-	Filter = TARGET_FIND_PVP;
+	Filter = TARGET_FIND_ENEMY;
 	return(Select(Find_Next(NULL)));
 }
 
 // @0x7C4310
-ClientObjectClass *TargetFindClass::Select_Nearest_200()
+ClientObjectClass *TargetFindClass::Select_Nearest_Friendly()
 {
-	Filter = TARGET_FIND_UNKNOWN_200;
+	Filter = TARGET_FIND_FRIENDLY;
 	return(Select(Find_Next(NULL)));
 }
 
@@ -134,9 +134,9 @@ ClientObjectClass *TargetFindClass::Select_Nearest_Navigation()
 }
 
 // @0x7C4370
-ClientObjectClass *TargetFindClass::Select_Nearest_Neutral()
+ClientObjectClass *TargetFindClass::Select_Nearest_Object()
 {
-	Filter = TARGET_FIND_NEUTRAL;
+	Filter = TARGET_FIND_OBJECT;
 	return(Select(Find_Next(NULL)));
 }
 
@@ -264,19 +264,19 @@ unsigned TargetFindClass::Get_Flags(ClientObjectClass *co)
 			flags |= TARGET_FIND_GROUP;
 		}
 		if (Client->Is_PVP_Attackable(co)) {
-			flags |= TARGET_FIND_PVP;
+			flags |= TARGET_FIND_ENEMY;
 		}
 	} else {
 		if (Get_Navigation_Data(co, false)) {
 			flags |= TARGET_FIND_NAVIGATION;
 		} else if (Unknown_70B3D0(co)) {
-			flags |= TARGET_FIND_NEUTRAL;
+			flags |= TARGET_FIND_OBJECT;
 		} else {
 			flags |= TARGET_FIND_NOT_AVATAR;
 			if (co->Relationship.Reaction >= 0 && co->Relationship.Reaction <= 1) {
-				flags |= TARGET_FIND_PVP;
+				flags |= TARGET_FIND_ENEMY;
 			} else {
-				flags |= TARGET_FIND_UNKNOWN_200;
+				flags |= TARGET_FIND_FRIENDLY;
 			}
 		}
 	}

@@ -861,7 +861,7 @@ void StarbaseShipCustomizeInterface::Unknown_61B170()
 		Vector2 uv;	// NAME 3 agree qwen+sonnet
 		uv = Vector2((x - (box.Center.X - box.Extent.X)) / (box.Extent.X + box.Extent.X), (y - (box.Center.Y - box.Extent.Y)) / (box.Extent.Y + box.Extent.Y));
 		Vector3 *color = Unknown_61D1C0();
-		RenderObjGadgetClass *robj = (RenderObjGadgetClass *)Unknown300->Gadget->As_RObjGadget(); Unknown_496C00(robj->RObj, uv.X, 1.0f - uv.Y, color);
+		RenderObjGadgetClass *robj = Unknown300->Gadget->As_RObjGadget(); Unknown_496C00(robj->RObj, uv.X, 1.0f - uv.Y, color);	// NAME 1 neutral: restates the type
 		Unknown_61B510(uv);
 		if (Page == 1) {
 			Unknown_6211D0(SBaseView->Client->Peek_Environment_Map_Manager());

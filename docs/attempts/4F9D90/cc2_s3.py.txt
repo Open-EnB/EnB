@@ -1,0 +1,48 @@
+HYPOTHESIS = ('CC2 0x4F9D90 s3: s2 again for the string-free pieces the ~110 empty lines could have held: the line-break test as a '
+              'static helper returning the characters to skip (0 / 1 / 2), and the too-wide word length named in a block '
+              '(the client stores strlen(buf) in char_width\'s slot, 0x4F9EE3)')
+FILE = 'app/shared/split_string.cpp'
+SYMBOL = ''
+ADDRESS = 0x4F9D90
+
+BS = chr(92)
+BRK = ('\t\t\tif (EscapedNewLines && in[0] == \'' + BS + BS + '\' && in[1] == \'n\') {\n'
+       '\t\t\t\tskip = 2;\n'
+       '\t\t\t} else if (in[0] == \'' + BS + 'n\') {\n'
+       '\t\t\t\tskip = 1;\n'
+       '\t\t\t} else if (in[0] == \'' + BS + 'r\' && in[1] == \'' + BS + 'n\') {\n'
+       '\t\t\t\tskip = 2;\n'
+       '\t\t\t} else {\n')
+NEW_BRK = '\t\t\tskip = Line_Break_Length(in, EscapedNewLines);\n\t\t\tif (skip == 0) {\n'
+NEW_BRK2 = '\t\t\tif ((skip = Line_Break_Length(in, EscapedNewLines)) == 0) {\n'
+NEW_BRK3 = '\t\t\tskip = Line_Break_Length(in, EscapedNewLines);\n\t\t\tif (!skip) {\n'
+HELP = ('static int Line_Break_Length(const char *in, bool escaped)\n{\n'
+        '\tif (escaped && in[0] == \'' + BS + BS + '\' && in[1] == \'n\') {\n\t\treturn(2);\n\t}\n'
+        '\tif (in[0] == \'' + BS + 'n\') {\n\t\treturn(1);\n\t}\n'
+        '\tif (in[0] == \'' + BS + 'r\' && in[1] == \'' + BS + 'n\') {\n\t\treturn(2);\n\t}\n'
+        '\treturn(0);\n}\n')
+PROTO = 'static int Line_Break_Length(const char *in, bool escaped);'
+GET_END = '\treturn Lines[index].c_str();\n}\n\n'
+PROTO_AT = '\n\n// NOT EXACT 0x4F9D90'
+
+
+def helpers(protos, bodies):
+    return [(PROTO_AT, '\n' + ''.join(p + '\n' for p in protos) + '\n// NOT EXACT 0x4F9D90'),
+            (GET_END, GET_END + '\n'.join(bodies) + '\n')]
+
+
+WIDE = ('\t\t\tif (strlen(buf) == 0) {\n')
+WIDE_END = '\t\t\tin += strlen(buf);\n'
+FORMS = {
+    'brk': [(BRK, NEW_BRK)] + helpers([PROTO], [HELP]),
+    'brk2': [(BRK, NEW_BRK2)] + helpers([PROTO], [HELP]),
+    'brk3': [(BRK, NEW_BRK3)] + helpers([PROTO], [HELP]),
+    'brk_inl': [(BRK, NEW_BRK)] + helpers(['static inline int Line_Break_Length(const char *in, bool escaped);'],
+                                          [HELP.replace('static int', 'static inline int')]),
+    'len_blk': [(WIDE, '\t\t\t{ unsigned int length = strlen(buf);\n\t\t\tif (length == 0) {\n'),
+                (WIDE_END, '\t\t\tin += length; }\n')],
+    'len_blk2': [(WIDE, '\t\t\t{ unsigned int length = strlen(buf);\n\t\t\tif (length == 0) {\n'),
+                 (WIDE_END, '\t\t\tin += strlen(buf); }\n')],
+    'len_int': [(WIDE, '\t\t\t{ int length = strlen(buf);\n\t\t\tif (!length) {\n'),
+                (WIDE_END, '\t\t\tin += length; }\n')],
+}

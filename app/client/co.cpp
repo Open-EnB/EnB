@@ -376,8 +376,8 @@ void ClientObjectClass::Unknown_20()
 	EmoteDataClass *emote = Get_Emote_Data(this, false);
 	if (emote) {
 		if (GameID == Client->AvatarID && emote->Has_Pending_Emote()) {
-			if (((SpaceClientClass *)Client->As_Space_Client())->CameraManager->Unknown_79B670()) {
-				((SpaceClientClass *)Client->As_Space_Client())->CameraManager->Unknown_79B2B0(0x14);
+			if (Client->As_Space_Client()->CameraManager->Unknown_79B670()) {
+				Client->As_Space_Client()->CameraManager->Unknown_79B2B0(0x14);
 				emote->Enable();
 			}
 		}
@@ -790,10 +790,10 @@ Vector3 ClientObjectClass::Unknown_2C()	// NAME 1 neutral: virtual slot +0x2C, t
 }
 
 // 0x6F5090 the +0x8C object, made on first use (0x73FDB0 asks for it)
-Unknown8CClass *ClientObjectClass::Unknown_6F5090()
+ReportList *ClientObjectClass::Unknown_6F5090()  // NAME 1 neutral: the +0x8C list
 {
 	if (!Unknown8C) {
-		Unknown8C = new Unknown8CClass;
+		Unknown8C = new ReportList;
 	}
 	return(Unknown8C);
 }
@@ -1481,26 +1481,26 @@ void ClientObjectClass::Unknown_6FBEF0()
 
 			switch (WarpState) {
 				case 5:
-					((SpaceClientClass *)Get_Client()->As_Space_Client())->Unknown_74D990(CHAT_TYPE_ERROR_CONTEXT, "Engine unavailable. Please wait.", 0);
+					Get_Client()->As_Space_Client()->Unknown_74D990(CHAT_TYPE_ERROR_CONTEXT, "Engine unavailable. Please wait.", 0);
 					SoundLibrary::Play_2D_Sound("On_Fail", 2);
 					break;
 				case 6:
 					if (Type == OBJECT_TYPE_PC) {
 						SoundLibrary::Play_2D_Sound("On_Fail", 2);
-						((SpaceClientClass *)Get_Client()->As_Space_Client())->Unknown_74D990(CHAT_TYPE_ERROR_CONTEXT, "Warp failed - local gravity interference.", 0);
+						Get_Client()->As_Space_Client()->Unknown_74D990(CHAT_TYPE_ERROR_CONTEXT, "Warp failed - local gravity interference.", 0);
 					}
 					break;
 				case 7:
-					((SpaceClientClass *)Get_Client()->As_Space_Client())->Unknown_74D990(CHAT_TYPE_ERROR_CONTEXT, "Warp target lost.", 0);
+					Get_Client()->As_Space_Client()->Unknown_74D990(CHAT_TYPE_ERROR_CONTEXT, "Warp target lost.", 0);
 					break;
 				case 8:
-					((SpaceClientClass *)Get_Client()->As_Space_Client())->Unknown_74D990(CHAT_TYPE_CONTEXT, "Warp target reached.", 0);
+					Get_Client()->As_Space_Client()->Unknown_74D990(CHAT_TYPE_CONTEXT, "Warp target reached.", 0);
 					break;
 				case 9:
-					((SpaceClientClass *)Get_Client()->As_Space_Client())->Unknown_74D990(CHAT_TYPE_ERROR_CONTEXT, "Warp followers disrupted.", 0);
+					Get_Client()->As_Space_Client()->Unknown_74D990(CHAT_TYPE_ERROR_CONTEXT, "Warp followers disrupted.", 0);
 					break;
 				case 11:
-					((SpaceClientClass *)Get_Client()->As_Space_Client())->Unknown_74D990(CHAT_TYPE_ERROR_CONTEXT, "Warp interrupted - out of energy.", 0);
+					Get_Client()->As_Space_Client()->Unknown_74D990(CHAT_TYPE_ERROR_CONTEXT, "Warp interrupted - out of energy.", 0);
 					break;
 			}
 		}
@@ -1577,7 +1577,7 @@ void ClientObjectClass::Unknown_6FBEF0()
 			} else {
 				G_ASSERT(0);
 			}
-			MainViewClass *view = ((SpaceClientClass *)Get_Client()->As_Space_Client())->MainView;	// NAME 2 builder
+			MainViewClass *view = Get_Client()->As_Space_Client()->MainView;	// NAME 2 builder
 			Client->Add_Effect(effect, view->Unknown_64(), view->Unknown_7C());
 			break;
 		}
@@ -1619,7 +1619,7 @@ void ClientObjectClass::Unknown_6FBEF0()
 			} else {
 				G_ASSERT(0);
 			}
-			MainViewClass *view = ((SpaceClientClass *)Get_Client()->As_Space_Client())->MainView;	// NAME 2 builder
+			MainViewClass *view = Get_Client()->As_Space_Client()->MainView;	// NAME 2 builder
 			Client->Add_Effect(effect, view->Unknown_64(), view->Unknown_7C());
 			break;
 		}
@@ -1748,7 +1748,7 @@ void ClientObjectClass::Unknown_6FCB70()
 	Reset_Damage_State();
 	Unknown_6FED30();
 	if (!Colorization.empty() && RenderObject) Apply_Ship_Colorization(RenderObject, Colorization);
-	SpaceClientClass *sclient = (SpaceClientClass *)Get_Client()->As_Space_Client(); if (sclient && sclient->Get_Avatar_ID() == Get_Game_ID()) sclient->Unknown_74D950();	// NAME 2 builder: the client as its SpaceClientClass
+	SpaceClientClass *sclient = Get_Client()->As_Space_Client(); if (sclient && sclient->Get_Avatar_ID() == Get_Game_ID()) sclient->Unknown_74D950();	// NAME 2 builder: the client as its SpaceClientClass
 	if (Is_Ship()) {
 
 
@@ -1948,7 +1948,7 @@ void ClientObjectClass::Unknown_6FDBD0()
 	{
 		const DeltaTemplate<int> *t = Find_Changed<DeltaTemplate<int> >(AuxData, "EngineTrailType");	// NAME 1 neutral [t 1]: the changed EngineTrailType field
 		if (t) {
-			if (Type == OBJECT_TYPE_PC && ((SpaceClientClass *)Client->As_Space_Client())->ViewMode == 1) {
+			if (Type == OBJECT_TYPE_PC && Client->As_Space_Client()->ViewMode == 1) {
 				Unknown_6FD7A0(RenderObject);
 			}
 			if (Unknown120) {
@@ -2002,7 +2002,7 @@ void ClientObjectClass::Unknown_6FDBD0()
 	if (data) {
 		emote = data->Unknown_7E7A70();
 	}
-	bool camera = (GameID == Client->AvatarID && ((SpaceClientClass *)Client->As_Space_Client())->CameraManager->Unknown_79B690());
+	bool camera = (GameID == Client->AvatarID && Client->As_Space_Client()->CameraManager->Unknown_79B690());	// NAME 2 builder
 	bool forced = (emote || camera);
 	bool on = (state == 1 || Unknown_6FC970() || forced);
 	if (UnknownFC != on) {
@@ -2184,7 +2184,7 @@ void ClientObjectClass::Unknown_6FE1E0()
 		Unknown150 = Update_Damage_Particles(RenderObject, level, hull_level, Client, GameID, Unknown150);
 	} else {
 		bool view = false;
-		switch (((SpaceClientClass *)Client->As_Space_Client())->ViewMode) {
+		switch (Client->As_Space_Client()->ViewMode) {
 			case 0:
 				view = false;
 				break;

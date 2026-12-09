@@ -18,7 +18,7 @@ class SelectorClass	// NAME 3 agree qwen+sonnet: (2 d24) / Westwood style (D24) 
 		};
 
 		// +0x00: add the indices picked from chances to selected (Dependent 0x49FD00, Independent 0x4A0030, Counted 0x4A0700)
-		virtual void Select(const std::vector<float> &chances, std::vector<unsigned long> &selected) = 0;	// NAME 2: what it does
+		virtual void Select(const std::vector<float> &chances, std::vector<int> &selected) = 0;	// NAME 2 builder [chances 5 assert, selected 2]: what it does
 		// +0x04: the kind (0x49FC50, 0x49FC70, 0x4A05F0)
 		virtual SelectorType Get_Type(void) = 0;	// NAME 3 agree qwen+sonnet: what it does
 

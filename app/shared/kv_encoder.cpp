@@ -20,19 +20,26 @@ inline const char *Type_Name(const AccelClass &) { return "AccelClass"; }	// NAM
 template<class T> class KVFrameAccessorClass : public KVAccessorClass<T>	// NAME 3 agree qwen+sonnet: what it does
 {
 public:
-	KVFrameAccessorClass(T &other, T &current) :
-		Value0(Frame_Toggle ? &other : &current),
-		Value1(Frame_Toggle ? &current : &other)
-	{
-	}
+	KVFrameAccessorClass(T &other, T &current);	// NAME 2 builder [other 2, current 2]: the other and the current frame's value
 	KVFrameAccessorClass(T *value0, T *value1) : Value0(value0), Value1(value1) {}
 	virtual const T &Get() { return *(Frame_Toggle ? Value1 : Value0); }
 	virtual void Set(const T &value) { *Value0 = *Value1 = value; }
-	virtual KVAccessorClass<T> *Clone() const { return new KVFrameAccessorClass<T>(Value0, Value1); }
+	virtual KVAccessorClass<T> *Clone() const;	// NAME 2 builder: the base's slot
 
 	T *Value0;	// +0x04  // NAME 2: what it holds
 	T *Value1;	// +0x08  // NAME 2: what it holds
 };
+
+template<class T> KVFrameAccessorClass<T>::KVFrameAccessorClass(T &other, T &current) :	// NAME 2 builder [other 2, current 2]: as declared
+	Value0(Frame_Toggle ? &other : &current),
+	Value1(Frame_Toggle ? &current : &other)
+{
+}
+
+template<class T> KVAccessorClass<T> *KVFrameAccessorClass<T>::Clone() const	// NAME 2 builder: as declared
+{
+	return new KVFrameAccessorClass<T>(Value0, Value1);
+}
 
 // the matrix elements' keys, 0xB737A4: by column (0x4B1D40, 0x4B2210)
 static const char *MatrixElementKeys[12] = { "Xx", "Xy", "Xz", "Yx", "Yy", "Yz", "Zx", "Zy", "Zz", "Tx", "Ty", "Tz" };	// NAME 3 agree qwen+sonnet; was Matrix_Keys: what it holds
@@ -64,19 +71,19 @@ void KVEncoderClass::Add_Child(int mask, const char *name, DeltaInterfaceClass *
 // @0x4B18C0
 void KVFilterEncoderClass::Add_Vector3(int mask, const char *name, Vector3 *value)
 {
-	Add(mask, name, value);
+	Add_Pointer(mask, name, value);
 }
 
 // @0x4B18F0
 void KVFilterEncoderClass::Add_Matrix3D(int mask, const char *name, Matrix3D *value)
 {
-	Add(mask, name, value);
+	Add_Pointer(mask, name, value);
 }
 
 // @0x4B1920
 void KVFilterEncoderClass::Add_Accel(int mask, const char *name, AccelClass *value)
 {
-	Add(mask, name, value);
+	Add_Pointer(mask, name, value);
 }
 
 // @0x4B1950
@@ -172,40 +179,6 @@ void KVEncoderClass::Add_Matrix3D_Elements_Frame(int mask, const char *name, Mat
 }
 
 
-// @0x4B2BB0
-void KVEncoderBaseClass::Add(int mask, const char *name, Vector3 *value)
-{
-	bool even;
-	bool odd;
-	Unknown_Test(mask, even, odd);
-	if (even || odd) {
-		List->Add(new KVPairTemplateClass<Vector3>(Make_Key(name), new KVPointerAccessorClass<Vector3>(value), even, odd));
-	}
-}
-
-// @0x4B2CF0
-void KVEncoderBaseClass::Add(int mask, const char *name, Matrix3D *value)
-{
-	bool even;
-	bool odd;
-	Unknown_Test(mask, even, odd);
-	if (even || odd) {
-		List->Add(new KVPairTemplateClass<Matrix3D>(Make_Key(name), new KVPointerAccessorClass<Matrix3D>(value), even, odd));
-	}
-}
-
-// @0x4B2E80
-void KVEncoderBaseClass::Add(int mask, const char *name, AccelClass *value)
-{
-	bool even;
-	bool odd;
-	Unknown_Test(mask, even, odd);
-	if (even || odd) {
-		List->Add(new KVPairTemplateClass<AccelClass>(Make_Key(name), new KVPointerAccessorClass<AccelClass>(value), even, odd));
-	}
-}
-
-
 /*
 **	This file is a reconstruction from the retail client.exe (SHA-256 249f8524...51c4).
 **	Original location: unknown; no assert, no __FILE__: the name is PROVISIONAL (D137), from the base's
@@ -215,8 +188,10 @@ void KVEncoderBaseClass::Add(int mask, const char *name, AccelClass *value)
 **	KVEncoderClass's members (auxdata\delta.h; vtable 0xAEB460, whose slots +0x08-+0x18 are _purecall) and five typed adds
 **	of KVFilterEncoderClass, the bodies of those slots in its vtable 0xAEB6B8 (0x4B18C0-0x4B1950, D206), for Vector3, Matrix3D
 **	and AccelClass, each over one value or over a value kept per frame (the frame toggle 0xBE350C); KVEncoderClass's own
-**	five (0x4B1CC0-0x4B2210) add one float pair per element. The typed pairs and
-**	accessors this object instantiates follow them: 0x4B2420-0x4B3760. KVFilterEncoderClass's constructor, Add_Child, Add_Filter_Prefix
+**	five (0x4B1CC0-0x4B2210) add one float pair per element. The typed pairs, the pointer adds
+**	(Add_Pointer 0x4B2BB0-0x4B2E80) and the accessors this object instantiates follow them: 0x4B2420-0x4B3760.
+**	KVFrameAccessorClass has Get and Set in the class, its typed adds' constructor and Clone out of it: the client emits Clone
+**	with the pairs' Set_Value and the deleting destructors behind them (0x4B2FE0-0x4B3210). KVFilterEncoderClass's constructor, Add_Child, Add_Filter_Prefix
 **	and Clear_Filter_Prefixes (0x4B5AD0-0x4B5D70) are an object of their own by the CRT table (permstr.h's static 0x4B5A80 opens it,
 **	<string>'s initialiser 0x4B5E80 closes it): kv_filter_encoder.cpp (PS, run 2026-11-18).
 **	KVFrameAccessorClass has two constructors (QC, 2026-11-16): the typed adds' takes the two values by reference and

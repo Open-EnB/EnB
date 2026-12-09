@@ -2121,7 +2121,7 @@ int main(int argc, char **argv)
 	static double fake_orbitals[(sizeof(OrbitalManagerClass) + 7) / 8];
 	*(StarFieldClass **)&main_view.Unknown04[0x134 - 0x04] = new StarFieldClass(0);
 	*(OrbitalManagerClass **)&main_view.Unknown04[0x140 - 0x04] = (OrbitalManagerClass *)fake_orbitals;
-	((OrbitalManagerClass *)fake_orbitals)->ViewInterface = (MainViewOrbitalCallbackClass *)&Fake_Orbital_View;
+	((OrbitalManagerClass *)fake_orbitals)->ViewInterface = (OrbitalManagerViewInterfaceClass *)&Fake_Orbital_View;
 	// 0x513540 / 0x513600 (SpaceClientClass 0x745000, 0x7456B0) call the +0x1DC object's slots +0x88 / +0x8C
 	*(FakeTableStruct **)&main_view.Unknown04[0x1DC - 0x04] = &Fake_View1DC;
 	// 0x514010 (SpaceClientClass 0x745F30, CLIENT_TYPE 60) turns the cockpit (+0x1D0, zeroed: no scanner) and the +0x138

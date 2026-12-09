@@ -79,26 +79,20 @@ public:
 		{ deallocate(__p, 1); }
 };
 
-/* The buckets' allocator: a standalone VC6-compatible allocator allocating bytes via
-   _Allocate((difference_type)(_N * sizeof(_Ty)), (char *)0) without inheriting std::allocator<_Ty>
-   so VC6's inline-budget leaves out-of-line hash_map() constructors able to inline vector::size()
-   inside vector::reserve(). */
-template<class _Ty> class _Bucket_allocator {  // NAME 2: describes what it does
+/* stl_construct.h's construct(), under the client's name (thunk order: std::__construct(T *, const T &)) */
+template <class _T1, class _T2>
+inline void __construct(_T1* __p, const _T2& __value) { new ((void *)__p) _T1(__value); }  // NAME 5 thunk
+
+/* stl_construct.h's destroy(), named after __construct (the client has no copy out of line) */
+template <class _Tp>
+inline void __destroy(_Tp* __p) { __p->~_Tp(); }  // NAME 2: as __construct
+
+/* The buckets' allocator: VC6's allocator with SGI's static allocate(), which takes its memory as bytes
+   (the client: n * 4, a negative count to 0, operator new), and SGI's construct */
+template<class _Ty> class _Bucket_allocator : public allocator<_Ty> {  // NAME 2: describes what it does
 public:
-	typedef size_t size_type;
-	typedef ptrdiff_t difference_type;
-	typedef _Ty *pointer;
-	typedef const _Ty *const_pointer;
-	typedef _Ty& reference;
-	typedef const _Ty& const_reference;
-	typedef _Ty value_type;
-	pointer allocate(size_type _N, const void *) { return ((_Ty *)_Allocate((difference_type)(_N * sizeof (_Ty)), (char *)0)); }
-	void deallocate(void *_P, size_type) { operator delete(_P); }
-	void construct(pointer _P, const _Ty& _V) { _Construct(_P, _V); }
-	void destroy(pointer _P) { _Destroy(_P); }
-	size_type max_size() const { size_type _N = (size_type)(-1) / sizeof (_Ty); return (0 < _N ? _N : 1); }
-	bool operator==(const _Bucket_allocator<_Ty>&) const { return (true); }
-	bool operator!=(const _Bucket_allocator<_Ty>&) const { return (false); }
+	static pointer allocate(size_type _N, const void *) { return ((_Ty *)_Allocate((difference_type)(_N * sizeof (_Ty)), (char *)0)); }
+	void construct(pointer _P, const _Ty& _V) { __construct(_P, _V); }
 };
 
 /* stl_function.h */

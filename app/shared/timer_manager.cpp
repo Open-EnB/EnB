@@ -84,7 +84,7 @@ unsigned int Unknown_4A0F90()	// NAME 1: neutral (D10)
 /*
 **	Reconstruction notes
 **
-**	client.exe 0x4A0C40-0x4A0F9B, after selector.cpp's object (its vector<unsigned long> copies end at 0x4A0C20) and
+**	client.exe 0x4A0C40-0x4A0F9B, after selector.cpp's object (its vector<int> copies end at 0x4A0C20) and
 **	before uvcontrl.cpp's (0x4A0FB0): the file's functions in source order (0x4A0C40 to Process 0x4A0E20), then the
 **	template and inline copies (New_Member_Callback 0x4A0E60, CallbackClass's Delete_When_Removed 0x4A0EB0 and
 **	scalar deleting destructor 0x4A0ED0 with its table 0xAEAA08, MemberCallbackClass's Execute 0x4A0F00, scalar

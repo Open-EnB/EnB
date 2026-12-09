@@ -310,7 +310,7 @@ static void Send_Create(int game_id, short base_asset, int type, float scale, in
 		return;		// its relationship comes after its looks
 	}
 	RelationshipClass relationship;
-	relationship.Reaction = (MobReactionType)reaction;
+	relationship.Reaction = (MOBReactionEnum)reaction;
 	PlayerObjectRelationshipPacket packet(game_id, -1, relationship, 0);
 	Send(packet);
 }
@@ -364,7 +364,7 @@ static void Spawn_And_Damage()
 		NameDecalPacketClass name_decal(PLAYER_ID, "Heidl", Vector3(1.0f, 1.0f, 1.0f));
 		Send(name_decal);
 		RelationshipClass relationship;
-		relationship.Reaction = (MobReactionType)3;
+		relationship.Reaction = (MOBReactionEnum)3;
 		PlayerObjectRelationshipPacket packet(PLAYER_ID, -1, relationship, 0);
 		Send(packet);
 	}

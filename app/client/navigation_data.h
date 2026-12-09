@@ -26,11 +26,11 @@ public:
 
 	void Set_From_Packet(NavigationPacketClass *packet);	// 0x7BA940 (NAVIGATION 153: copies the packet's four fields)  // NAME 3 agree qwen+sonnet [packet 3 agree]; was Unknown_7BA940: the client's FAIL_IF '!packet'
 
-	float Unknown08;					// +0x08: a range (radar_system_data_cache.cpp's 0x7BE3A0; the packet's Signature)  // NAME 1: neutral (D10)
-	bool Unknown0C;						// +0x0C (starmap_data.cpp's 0x7BE970: false shows 'm_unknown'; the packet's PlayerHasVisited)  // NAME 1: neutral (D10)
+	float Signature;					// +0x08: a range (radar_system_data_cache.cpp's 0x7BE3A0; the packet's Signature)  // NAME 5 string: the packet's Print text 'Signature'; was Unknown08
+	bool PlayerHasVisited;						// +0x0C (starmap_data.cpp's 0x7BE970: false shows 'm_unknown'; the packet's PlayerHasVisited)  // NAME 5 string: the packet's Print text 'PlayerHasVisited'; was Unknown0C
 	char Unknown0D[0x10 - 0x0D];		// +0x0D
-	int Unknown10;						// +0x10 (nav_list_builder.cpp's 0x7B8210: 1 makes the object a node of the search; the packet's NavType, -1 from the constructor)  // NAME 1: neutral (D10)
-	bool Unknown14;						// +0x14 (0x7BE3A0: in range whatever the distance; the packet's IsHuge)  // NAME 1: neutral (D10)
+	int NavType;						// +0x10 (nav_list_builder.cpp's 0x7B8210: 1 makes the object a node of the search; the packet's NavType, -1 from the constructor)  // NAME 5 string: the packet's Print text 'NavType'; was Unknown10
+	bool IsHuge;						// +0x14 (0x7BE3A0: in range whatever the distance; the packet's IsHuge)  // NAME 5 string: the packet's Print text 'IsHuge'; was Unknown14
 	char Unknown15[0x18 - 0x15];		// +0x15
 };
 

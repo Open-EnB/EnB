@@ -27,7 +27,7 @@
 // InterfaceMemberClass +0x4C's key list (control_key_list.cpp): as ui_avsel.cpp's
 #include "control_key_list.h"	// ControlKeyListClass: InterfaceMemberClass +0x4C (Add 0x721E60, Remove 0x721EF0), keyed by kernel.h's KernelEventClass
 #include "..\shared\ro_funcs.h"	// Unknown_497240
-#include "unknown_msgbox.h"	// its own: Unknown_589CA0
+#include "unknown_msgbox.h"	// Ref_Cast
 #include "tasks\settings_store.h"
 
 
@@ -247,7 +247,7 @@ void DialogBoxInterface::Deactivate()
 		HideOnKey = false;
 		if (!Queue.empty()) {
 			ViewUnknown34MessageStruct *message = Queue.front();
-			Queue.pop_front();
+			Queue.pop();
 			if (message) {
 				Unknown_588A70(message->Type, message->FollowMouse, message->Text, message->Width, message->HideOnKey, false);
 				delete message;
@@ -334,16 +334,16 @@ void DialogBoxInterface::Unknown_588A70(const char *type, bool follow_mouse, con
 	}
 }
 
-// 0x589CA0: the text of a header element (a RefCountPtr of its render object)
-RefCountPtr<FontSys> Unknown_589CA0(const RefCountPtr<RenderObjClass> &robj)	// NAME 1: neutral (D10) (ui_ping.cpp's 0x5D85B0 calls it too)
-{
-	return(Create_Peek((FontSys *)robj.Peek()));
-}
+
+
+
+
+
 
 // 0x588DC0
 void DialogBoxInterface::Set_Message_Text(const char *text, int width)
 {
-	RefCountPtr<FontSys> first = Unknown_589CA0(((DynamicWindowRenderObjectClass *)Headers[0])->Get_Render_Object());
+	RefCountPtr<FontSys> first = Ref_Cast<FontSys>(((DynamicWindowRenderObjectClass *)Headers[0])->Get_Render_Object());  // NAME 2 builder
 	RefCountPtr<Font32Bit> *font = &first->Font;	// (FontSys::Font held as a RefCountPtr: the client loads the font before the text through a local)
 	SplitStringFontClass split(*font, text, (float)width, 0);	// NAME 2 builder
 	INIClass ini("dialogbox.ini");
@@ -351,7 +351,7 @@ void DialogBoxInterface::Set_Message_Text(const char *text, int width)
 	unsigned int i;
 	for (i = 0; i < count; i++) {
 		if (Headers[i]) {
-			RefCountPtr<FontSys> line = Unknown_589CA0(((DynamicWindowRenderObjectClass *)Headers[i])->Get_Render_Object());
+			RefCountPtr<FontSys> line = Ref_Cast<FontSys>(((DynamicWindowRenderObjectClass *)Headers[i])->Get_Render_Object());  // NAME 2 builder
 			line->Change_Text(split.Get(i), 0);
 			Headers[i]->Invalidate();
 		} else {
@@ -392,7 +392,7 @@ void DialogBoxInterface::Queue_Message(const char *type, bool follow_mouse, cons
 		message->Width = width;
 		message->HideOnKey = hide_on_key;
 	}
-	Queue.push_back(message);
+	Queue.push(message);
 }
 
 // 0x5893F0
@@ -401,7 +401,7 @@ ViewUnknown34MessageStruct *DialogBoxInterface::Pop_Message()
 	ViewUnknown34MessageStruct *message = NULL;
 	if (!Queue.empty()) {
 		message = Queue.front();
-		Queue.pop_front();
+		Queue.pop();
 	}
 	return message;
 }
@@ -411,7 +411,7 @@ void DialogBoxInterface::Flush_Queue()
 {
 	while (!Queue.empty()) {
 		delete Queue.front();
-		Queue.pop_front();
+		Queue.pop();
 	}
 }
 

@@ -24,12 +24,12 @@ enum TargetFindFlagEnum	// NAME 3 agree qwen+sonnet: neutral (D10): the bits' na
 	TARGET_FIND_AVATAR = 0x02,			// NAME 3 agree qwen+sonnet: Type == 1
 	TARGET_FIND_NOT_AVATAR = 0x04,		// NAME 2: Type != 1, no navigation data, not Neutral's type
 	TARGET_FIND_NAVIGATION = 0x08,		// NAME 3 agree qwen+sonnet: has navigation data (Get_Navigation_Data)
-	TARGET_FIND_NEUTRAL = 0x10,			// NAME 2: Unknown_70B3D0
+	TARGET_FIND_OBJECT = 0x10,			// NAME 2 builder: the key 'Target Near Object'; was TARGET_FIND_NEUTRAL: Unknown_70B3D0
 	TARGET_FIND_SELF = 0x20,			// NAME 3 agree qwen+sonnet: GameID == the client's AvatarID
 	TARGET_FIND_GROUP = 0x40,			// NAME 3 agree qwen+sonnet: neutral: self in a group, or radar data +0x78; what 0x7C43A0 sets
 	TARGET_FIND_ATTACKING = 0x80,		// NAME 2: Relationship.IsAttacking
-	TARGET_FIND_PVP = 0x100,	// NAME 3 agree qwen+sonnet; was TARGET_FIND_UNKNOWN_100: neutral (D10): Is_PVP_Attackable, or a Reaction of 0 or 1
-	TARGET_FIND_UNKNOWN_200 = 0x200,	// NAME 1: neutral (D10): a non-avatar with any other Reaction
+	TARGET_FIND_ENEMY = 0x100,	// NAME 2 builder: the key 'Target Near Enemy'; was TARGET_FIND_PVP: Is_PVP_Attackable, or a Reaction of 0 or 1
+	TARGET_FIND_FRIENDLY = 0x200,	// NAME 2 builder: the key 'Target Near Friendly'; was TARGET_FIND_UNKNOWN_200: a non-avatar with any other Reaction
 };
 
 // One entry of the list 0x7C4530 sorts: the object and how far it is from the player
@@ -59,10 +59,10 @@ public:
 	ClientObjectClass *Select_Prev_Filtered(ClientObjectClass *co);	// 0x7C4240 (the filter as it stands)  // NAME 3 agree qwen+sonnet: what it does
 	ClientObjectClass *Select_Nearest_Avatar();						// 0x7C4270 (the second nearest avatar: the nearest is the player)  // NAME 2: what it does
 	ClientObjectClass *Select_Nearest_Attacking();					// 0x7C42B0  // NAME 2: what it does
-	ClientObjectClass *Select_Nearest_100();						// 0x7C42E0  // NAME 1: neutral (D10)
-	ClientObjectClass *Select_Nearest_200();						// 0x7C4310  // NAME 1: neutral (D10)
+	ClientObjectClass *Select_Nearest_Enemy();						// 0x7C42E0  // NAME 2 builder: the key 'Target Near Enemy'; was Select_Nearest_100
+	ClientObjectClass *Select_Nearest_Friendly();						// 0x7C4310  // NAME 2 builder: the key 'Target Near Friendly'; was Select_Nearest_200
 	ClientObjectClass *Select_Nearest_Navigation();					// 0x7C4340  // NAME 3 agree qwen+sonnet: what it does
-	ClientObjectClass *Select_Nearest_Neutral();					// 0x7C4370  // NAME 2: what it does
+	ClientObjectClass *Select_Nearest_Object();					// 0x7C4370  // NAME 2 builder: the key 'Target Near Object'; was Select_Nearest_Neutral
 	ClientObjectClass *Select_Group_Member(unsigned idx);			// 0x7C43A0 (0x5946D0, 0x59DB10)  // NAME 2 builder [idx]: the FAIL_IF's  // NAME 2: what it does
 	ClientObjectClass *Select_Self_Avatar();								// 0x7C44B0: the player; the group's, or the avatars', filter  // NAME 5 thunk probable; was Select_Player
 	ClientObjectClass *Select_Object(ClientObjectClass *co);	// 0x7C44F0: co; further cycling stays among its kind  // NAME 3 agree qwen+sonnet; was Select_And_Set_Filter: what it does

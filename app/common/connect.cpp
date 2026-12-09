@@ -430,16 +430,16 @@ BufferedConnectionClass::BufferedConnectionClass(ConnectionClass *connection) :
 {
 }
 
-bool ForwardingConnectionClass::Send_Packet(PacketClass *packet) { return(Connection->Send_Packet(packet)); }
-bool ForwardingConnectionClass::Send_Packet(VirtualPacketClass *packet) { return(Connection->Send_Packet(packet)); }
-unsigned int ForwardingConnectionClass::Get_Remote_IP() { if (Connection != 0) return(Connection->Get_Remote_IP()); return(0); }
-void ForwardingConnectionClass::Set_Unknown04(bool on) { if (Connection != 0) Connection->Set_Unknown04(on); }
-bool ForwardingConnectionClass::Get_Channel_Routing() { if (Connection != 0) return(Connection->Get_Channel_Routing()); return(false); }
-bool ForwardingConnectionClass::Connect(bool wait) { if (Connection != 0) return(Connection->Connect(wait)); return(false); }
-bool ForwardingConnectionClass::Is_Connected() { if (Connection != 0) return(Connection->Is_Connected()); return(false); }
-bool ForwardingConnectionClass::Close() { if (Connection != 0) return(Connection->Close()); return(true); }
-bool ForwardingConnectionClass::Is_Dead() { if (Connection != 0) return(Connection->Is_Dead()); return(true); }
-bool ForwardingConnectionClass::Unknown_30(int option, int *data) { if (Connection != 0) return(Connection->Unknown_30(option, data)); return(false); }
+
+
+
+
+
+
+
+
+
+
 
 // ~ForwardingConnectionClass 0x821E40 is inline in connect.h (P1)
 

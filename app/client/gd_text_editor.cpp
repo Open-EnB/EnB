@@ -25,23 +25,23 @@
 #include "..\shared\auth_product.h"
 #include "gadget.h"
 // @0x671300
-Unknown_671300Class::Unknown_671300Class(RenderObjClass *robj, int bar_model, const LayerClass &layer, int scroll_x, int scroll_y, int flags) :
+Unknown_671300Class::Unknown_671300Class(RenderObjClass *robj, RenderObjClass *bar_model, const LayerClass &layer, int scroll_x, int scroll_y, int flags) :
 	UIMeshBttnClass(robj, layer, GadgetClass::LEFTPRESS | GadgetClass::LEFTHELD | GadgetClass::LEFTRELEASE | GadgetClass::RIGHTPRESS | GadgetClass::RIGHTHELD | GadgetClass::RIGHTRELEASE, flags),
 	Unknown64(false), Unknown65(false), MiddleButtonHeld(false), UVController(NULL), ScrollTime(0), Unknown70(0), IsScrolling(false),
 	Unknown78(scroll_x), ScrollV(scroll_y)
 {
 	if (bar_model) {
-		UVController = new UVControllerClass((RenderObjClass *)bar_model, 0, 0);
+		UVController = new UVControllerClass(bar_model, 0, 0);
 	}
 }
 // @0x671410
-Unknown_671300Class::Unknown_671300Class(RenderObjClass *robj, int bar_model, int scroll_x, int scroll_y, int flags) :
+Unknown_671300Class::Unknown_671300Class(RenderObjClass *robj, RenderObjClass *bar_model, int scroll_x, int scroll_y, int flags) :
 	UIMeshBttnClass(robj, GadgetClass::LEFTPRESS | GadgetClass::LEFTHELD | GadgetClass::LEFTRELEASE | GadgetClass::RIGHTPRESS | GadgetClass::RIGHTHELD | GadgetClass::RIGHTRELEASE, flags),
 	Unknown64(false), Unknown65(false), MiddleButtonHeld(false), UVController(NULL), ScrollTime(0), Unknown70(0), IsScrolling(false),
 	Unknown78(scroll_x), ScrollV(scroll_y)
 {
 	if (bar_model) {
-		UVController = new UVControllerClass((RenderObjClass *)bar_model, 0, 0);
+		UVController = new UVControllerClass(bar_model, 0, 0);
 	}
 }
 // @0x6714F0

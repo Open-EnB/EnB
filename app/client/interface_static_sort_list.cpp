@@ -683,7 +683,7 @@ void InterfaceRenderClass::Add_To_List(RenderObjClass *robj, unsigned int sort_l
 // 0x6DC8F0
 void InterfaceRenderClass::Render(const RefCountPtr<SceneClass> &scene, const RefCountPtr<CameraClass> &camera)
 {
-	if (PIPScenes.size() != 0) {
+	if (!PIPScenes.empty()) {
 		int max_sort = MaxSortLevel;
 		std::vector<PIPSceneStruct *>::iterator it = PIPScenes.begin();
 		PIPSceneStruct *ps = *it;

@@ -831,13 +831,13 @@ bool InventoryInterface::Handle_Drop(SlotDataGadget *slot_gadget)  // NAME 2 bui
 	} else {
 		GadgetClass *target = GadgetClass::Unknown_65F5F0(Client->As_Space_Client()->GadgetList, true, false);	// NAME 2 builder
 		UIScutProxyGadgetClass *button;
-		if (target && (button = (UIScutProxyGadgetClass *)target->As_UIScutProxyGadget()) != NULL) {
+		if (target && (button = target->As_UIScutProxyGadget()) != NULL) {
 			if (ShortcutUI) {
 				ShortcutUI->Create_Shortcut(from_slot, button);
 				ShortcutUI->Save_Current();
 			}
 		} else if (!gadget->As_SlotDataShortcutGadget() && target) {
-			SlotDataGadget *inv_gadget = (SlotDataGadget *)target->As_SlotDataGadget();
+			SlotDataGadget *inv_gadget = target->As_SlotDataGadget();	// NAME 2 builder
 			if (inv_gadget && inv_gadget->Unknown_670950() && inv_gadget->Unknown_670950()->Unknown_10()) {
 				if (!inv_gadget->ReportEvents) return(handled);
 				Unknown_5A0D00(from_slot, inv_gadget);

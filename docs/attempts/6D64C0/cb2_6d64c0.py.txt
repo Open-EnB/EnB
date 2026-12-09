@@ -1,0 +1,501 @@
+# CB2 (run 2026-12-08, Gemini 4 Carbon High): FontSys::Update_Text 0x6D64C0, 3 lab.py batches (70 forms), residue 3 -> 3
+
+# ---- b1
+# Batch 1 Hypothesis (0x6D64C0 FontSys::Update_Text):
+# At r25 (0x6D6A1E..0x6D6A6E), client loads/stores size (edi->[esp+0x7c]) and width (esi->[esp+0x60]) BEFORE fild [size],
+# then loads texture (eax->[esp+0xdc]) BEFORE height (ecx->[esp+0x5c]). Our base puts height before texture (which masked-matches
+# [esp+S],eax / [esp+S],ecx with swapped slots!) and schedules [width]=esi after fild [size].
+# F4 b32/b33 fixed `size` first and only permuted (w,t,h,s), leaving 36 valid permutations where w/t/h precede z untested.
+# Test: (1) all 36 untested valid permutations of (z,w,t,h,s) + reference zwtsh/zwsth/zwths, (2) strips expression variants
+# (& operand order, step * (float)width, if/else), (3) TextTexture ref/ptr, (4) pre-declaring locals before color!=target or at top,
+# (5) dropping unused `offset` pointer.
+
+import itertools
+
+CLASS = 'FontSys'
+FUNC = 'Update_Text'
+FILE = 'app/client/fontsys.cpp'
+ADDRESS = 0x6D64C0
+LENGTH = 0x1624
+
+PRE = '''
+static inline void Pass_Vertex_Color(FontSys *f, float r, float g, float b, float a) { f->Set_Vertex_Color(Vector4(r, g, b, a)); }
+'''
+
+DEFS = '''
+Vector3 FontSys::Unknown_6D8650()
+{
+	Vector3 pos;
+	if (UseAbsolutePosition) {
+		pos = Unknown464 + Position + Unknown488;
+	} else {
+		pos = Get_Position() + Position + Unknown488;
+	}
+	return pos;
+}
+'''
+
+REGIONS = {
+    'r25': (0x6D69C9, 0x6D6A73),
+    'pre': (0x6D64C0, 0x6D69C9),
+    'post': (0x6D6A73, 0x6D7AE4),
+}
+
+HEAD = (
+    '\tint size = TextTexture.Size;\n'
+    '\tint width = TextWidth;\n'
+    '\tint height = TextHeight;\n'
+    '\tTextureClass *texture = TextTexture.Texture;\n'
+    '\tfloat step = 1.0f / (float)size;'
+)
+
+STRIPS = '\tint strips = (width & (size - 1)) != 0 ? (int)((float)width * step + 1.0f) : (int)((float)width * step);'
+OFFSET = '\tfloat *offset = (float *)&Unknown488;\t\t// +0x488: an offset added to the position (floats)\n'
+COLOR_IF = '\tif (color[0] != target[0] || color[1] != target[1] || color[2] != target[2] || color[3] != target[3]) {'
+TOP_I = '\tint i;\n'
+
+ST = {
+    'z': 'int size = TextTexture.Size;',
+    'w': 'int width = TextWidth;',
+    'h': 'int height = TextHeight;',
+    't': 'TextureClass *texture = TextTexture.Texture;',
+    's': 'float step = 1.0f / (float)size;',
+}
+
+FORMS = {}
+
+# Reference z-first forms with texture before height to inspect r25 disassembly
+for p in ('zwtsh', 'zwsth', 'zwths'):
+    FORMS['p_' + p] = [(HEAD, '\t' + '\n\t'.join(ST[k] for k in p))]
+
+# All 36 untested valid permutations (z before s, z not first)
+for perm in itertools.permutations('zwths'):
+    p = ''.join(perm)
+    if p[0] != 'z' and p.index('z') < p.index('s'):
+        FORMS['p_' + p] = [(HEAD, '\t' + '\n\t'.join(ST[k] for k in p))]
+
+# Expression / ref / decl forms on top of zwtsh and wzsth
+ZWTSH = '\t' + '\n\t'.join(ST[k] for k in 'zwtsh')
+ZWSTH = '\t' + '\n\t'.join(ST[k] for k in 'zwsth')
+
+FORMS['and_swap_zwtsh'] = [
+    (HEAD, ZWTSH),
+    (STRIPS, '\tint strips = ((size - 1) & width) != 0 ? (int)((float)width * step + 1.0f) : (int)((float)width * step);'),
+]
+FORMS['mul_swap_zwtsh'] = [
+    (HEAD, ZWTSH),
+    (STRIPS, '\tint strips = (width & (size - 1)) != 0 ? (int)(step * (float)width + 1.0f) : (int)(step * (float)width);'),
+]
+FORMS['ifelse_strips'] = [
+    (HEAD, ZWTSH),
+    (STRIPS, '\tint strips; if (width & (size - 1)) strips = (int)((float)width * step + 1.0f); else strips = (int)((float)width * step);'),
+]
+FORMS['tex_ref'] = [
+    (HEAD, '\tUnknown_6D8B90Class &tex = TextTexture;\n\tint size = tex.Size;\n\tint width = TextWidth;\n\tfloat step = 1.0f / (float)size;\n\tTextureClass *texture = tex.Texture;\n\tint height = TextHeight;'),
+]
+FORMS['tex_ptr'] = [
+    (HEAD, '\tUnknown_6D8B90Class *tex = &TextTexture;\n\tint size = tex->Size;\n\tint width = TextWidth;\n\tfloat step = 1.0f / (float)size;\n\tTextureClass *texture = tex->Texture;\n\tint height = TextHeight;'),
+]
+FORMS['no_offset'] = [
+    (OFFSET, ''),
+    (HEAD, ZWSTH),
+]
+FORMS['predecl_before_color'] = [
+    (COLOR_IF, '\tint size, width, height; TextureClass *texture; float step;\n' + COLOR_IF),
+    (HEAD, '\tsize = TextTexture.Size;\n\twidth = TextWidth;\n\tstep = 1.0f / (float)size;\n\ttexture = TextTexture.Texture;\n\theight = TextHeight;'),
+]
+FORMS['predecl_top'] = [
+    (TOP_I, '\tint i, size, width, height; TextureClass *texture; float step;\n'),
+    (HEAD, '\tsize = TextTexture.Size;\n\twidth = TextWidth;\n\tstep = 1.0f / (float)size;\n\ttexture = TextTexture.Texture;\n\theight = TextHeight;'),
+]
+
+# ---- b2
+# Batch 2 Hypothesis (0x6D64C0 FontSys::Update_Text):
+# 1. r25 (0x6D6A2E): Batch 1 proved that any source order with texture before height gives exact registers (edi=size, esi=width,
+#    eax=texture, ecx=height) and leaves ONLY `mov [width], esi` scheduled after `mov ecx, [height]` instead of before `fild [size]`,
+#    because `[width] = esi` is generated as the `(float)width` conversion spill inside `strips` (after `texture` and `height` in IR).
+#    Test natural source forms that generate `width`'s conversion/home store BEFORE `texture` and `height`:
+#    - `float fwidth = (float)width;` (matching line 577's `float fheight = (float)height;`) placed before `texture`/`height`
+#      (before or after `step`), used in `strips` and/or `origin_x`
+#    - `width` passed by `const int &` / `int &` or reused from an earlier local (`i` or top-declared `width` assigned in `refresh`)
+# 2. Frame slots (raw 145): `fontsys.h` line 17 includes `wwlib\point.h` (`Point2D` = `TPoint2D<int>`, empty default ctor `TPoint2D(){}`).
+#    Test `Point2D` at function top for `screen, limit, span` with `int clip[4]` and scalar `r0..r3` (no `rect[4]`).
+
+CLASS = 'FontSys'
+FUNC = 'Update_Text'
+FILE = 'app/client/fontsys.cpp'
+ADDRESS = 0x6D64C0
+LENGTH = 0x1624
+
+PRE = '''
+static inline void Pass_Vertex_Color(FontSys *f, float r, float g, float b, float a) { f->Set_Vertex_Color(Vector4(r, g, b, a)); }
+'''
+
+DEFS = '''
+Vector3 FontSys::Unknown_6D8650()
+{
+	Vector3 pos;
+	if (UseAbsolutePosition) {
+		pos = Unknown464 + Position + Unknown488;
+	} else {
+		pos = Get_Position() + Position + Unknown488;
+	}
+	return pos;
+}
+'''
+
+REGIONS = {
+    'r25': (0x6D69C9, 0x6D6A73),
+    'r26': (0x6D6A73, 0x6D6B58),
+    'rest': (0x6D6B58, 0x6D7AE4),
+}
+
+HEAD = (
+    '\tint size = TextTexture.Size;\n'
+    '\tint width = TextWidth;\n'
+    '\tint height = TextHeight;\n'
+    '\tTextureClass *texture = TextTexture.Texture;\n'
+    '\tfloat step = 1.0f / (float)size;\n'
+    '\tint strips = (width & (size - 1)) != 0 ? (int)((float)width * step + 1.0f) : (int)((float)width * step);'
+)
+
+ORIGX = '\t} else if (Info.Justify[1] == 4) {\n\t\torigin_x = (float)width;'
+
+FORMS = {}
+
+# 1. float fwidth = (float)width; in various positions before texture/height, with/without origin_x = fwidth
+for use_ox in (False, True):
+    ox_edit = [(ORIGX, '\t} else if (Info.Justify[1] == 4) {\n\t\torigin_x = fwidth;')] if use_ox else []
+    tag = '_ox' if use_ox else ''
+
+    # After step, before texture, height
+    FORMS['fw_after_step' + tag] = [(HEAD,
+        '\tint size = TextTexture.Size;\n'
+        '\tint width = TextWidth;\n'
+        '\tfloat step = 1.0f / (float)size;\n'
+        '\tfloat fwidth = (float)width;\n'
+        '\tTextureClass *texture = TextTexture.Texture;\n'
+        '\tint height = TextHeight;\n'
+        '\tint strips = (width & (size - 1)) != 0 ? (int)(fwidth * step + 1.0f) : (int)(fwidth * step);'
+    )] + ox_edit
+
+    # Before step, before texture, height
+    FORMS['fw_before_step' + tag] = [(HEAD,
+        '\tint size = TextTexture.Size;\n'
+        '\tint width = TextWidth;\n'
+        '\tfloat fwidth = (float)width;\n'
+        '\tfloat step = 1.0f / (float)size;\n'
+        '\tTextureClass *texture = TextTexture.Texture;\n'
+        '\tint height = TextHeight;\n'
+        '\tint strips = (width & (size - 1)) != 0 ? (int)(fwidth * step + 1.0f) : (int)(fwidth * step);'
+    )] + ox_edit
+
+    # Between texture and height
+    FORMS['fw_between_th' + tag] = [(HEAD,
+        '\tint size = TextTexture.Size;\n'
+        '\tint width = TextWidth;\n'
+        '\tfloat step = 1.0f / (float)size;\n'
+        '\tTextureClass *texture = TextTexture.Texture;\n'
+        '\tfloat fwidth = (float)width;\n'
+        '\tint height = TextHeight;\n'
+        '\tint strips = (width & (size - 1)) != 0 ? (int)(fwidth * step + 1.0f) : (int)(fwidth * step);'
+    )] + ox_edit
+
+    # fwidth * step precomputed in float local before texture/height
+    FORMS['fstrips_before_th' + tag] = [(HEAD,
+        '\tint size = TextTexture.Size;\n'
+        '\tint width = TextWidth;\n'
+        '\tfloat fwidth = (float)width;\n'
+        '\tfloat step = 1.0f / (float)size;\n'
+        '\tfloat fstrips = fwidth * step;\n'
+        '\tTextureClass *texture = TextTexture.Texture;\n'
+        '\tint height = TextHeight;\n'
+        '\tint strips = (width & (size - 1)) != 0 ? (int)(fstrips + 1.0f) : (int)fstrips;'
+    )] + ox_edit
+
+# Also fstrips without fwidth (so (float)width is still CSE'd with origin_x!)
+FORMS['fstrips_cse'] = [(HEAD,
+    '\tint size = TextTexture.Size;\n'
+    '\tint width = TextWidth;\n'
+    '\tfloat step = 1.0f / (float)size;\n'
+    '\tfloat fstrips = (float)width * step;\n'
+    '\tTextureClass *texture = TextTexture.Texture;\n'
+    '\tint height = TextHeight;\n'
+    '\tint strips = (width & (size - 1)) != 0 ? (int)(fstrips + 1.0f) : (int)fstrips;'
+)]
+
+# 2. Reusing `width` / `height` across the refresh block (lines 479-483)
+REFRESH = (
+    '\t\t\t\tTextWidth = Font->String_Pixel_Width(buffer);\n'
+    '\t\t\t\tTextHeight = Font->Get_Height();\n'
+    '\t\t\t\tUnknown4C5 = false;\n'
+    '\t\t\t\tTextRect[1] = TextWidth;\n'
+    '\t\t\t\tTextRect[3] = TextHeight;'
+)
+TOP_I = '\tint i;\n'
+FORMS['reuse_wh_refresh'] = [
+    (TOP_I, '\tint i, width, height;\n'),
+    (REFRESH,
+        '\t\t\t\twidth = Font->String_Pixel_Width(buffer);\n'
+        '\t\t\t\tTextWidth = width;\n'
+        '\t\t\t\theight = Font->Get_Height();\n'
+        '\t\t\t\tTextHeight = height;\n'
+        '\t\t\t\tUnknown4C5 = false;\n'
+        '\t\t\t\tTextRect[1] = width;\n'
+        '\t\t\t\tTextRect[3] = height;'
+    ),
+    (HEAD,
+        '\tint size = TextTexture.Size;\n'
+        '\twidth = TextWidth;\n'
+        '\tfloat step = 1.0f / (float)size;\n'
+        '\tTextureClass *texture = TextTexture.Texture;\n'
+        '\theight = TextHeight;\n'
+        '\tint strips = (width & (size - 1)) != 0 ? (int)((float)width * step + 1.0f) : (int)((float)width * step);'
+    ),
+]
+
+# 3. Point2D (from wwlib/point.h, already included by fontsys.h!) at top of Update_Text, without rect[4]
+STRIP_DECL = '\t\t\tint screen[2], limit[2], span[2], clip[4], rect[4];\t// NAME 2 builder [screen 2, limit 2, span 2, clip 2, rect 2]: the strip on the screen (x, y), its left / right and top / bottom limits, Unknown430 and TextRect scaled (l, r, t, b); arrays: the client\'s frame 0xE4 (its 0xe4 left and 0xf0 screen y allocated and never used, the values in registers)'
+STRIP_BODY = (
+    '\t\t\tscreen[0] = (int)(pos.X * sx + px * Scale);\t// x\n'
+    '\t\t\tscreen[1] = (int)(sy * pos.Y + top * Scale);\t// y\n'
+    '\t\t\tclip[0] = (int)(Unknown430[0] * sx);\n'
+    '\t\t\tclip[1] = (int)(Unknown430[1] * sx);\n'
+    '\t\t\tclip[2] = (int)(Unknown430[2] * sy);\n'
+    '\t\t\tclip[3] = (int)(Unknown430[3] * sy);\n'
+    '\t\t\trect[0] = (int)(TextRect[0] * Scale);\n'
+    '\t\t\trect[1] = (int)(TextRect[1] * Scale);\n'
+    '\t\t\trect[2] = (int)(TextRect[2] * Scale);\n'
+    '\t\t\trect[3] = (int)(TextRect[3] * Scale);\n'
+    '\t\t\tint c = (int)(done * Scale);\n'
+    '\t\t\tint v = c - screen[0] + clip[0];\t// NAME 1 neutral: a filler; a clip edge on the strip\'s own axis, set again for each of the four limits\n'
+    '\t\t\tlimit[0] = (int)((float)max(rect[0], v) / Scale);\t// left\n'
+    '\t\t\tv = c - screen[0] + clip[1];\n'
+    '\t\t\tlimit[1] = (int)((float)min(rect[1], v) / Scale);\t// right\n'
+    '\t\t\tv = screen[1] - clip[2];\n'
+    '\t\t\tspan[0] = (int)((float)max(rect[2], v) / Scale);\t// top\n'
+    '\t\t\tv = screen[1] - clip[3];\n'
+    '\t\t\tspan[1] = (int)((float)min(rect[3], v) / Scale);\t// bottom\n'
+    '\t\t\tlimit[1] = max(limit[1], limit[0] + 1);'
+)
+TAIL_BODY = (
+    '\t\t\tif (done <= limit[1] && done + strip_w >= limit[0]) {\n'
+    '\t\t\t\tint qw = strip_w;\t\t// NAME 2 builder [qw 2]: the quad\'s width in texels; qw before qx, u_end before u_start: the client\'s order (0x6D715B strip_w copied before the ftol, 0x6D7174 u_end stored before u_start\'s 0); with it limit[1] lives in its home slot ([esp+0xe8]) and done is reloaded as there\n'
+    '\t\t\t\tint qx = (int)px;\t// NAME 2 builder\n'
+    '\t\t\t\tfloat u_end = u_size;\t// NAME 2 builder\n'
+    '\t\t\t\tfloat u_start = 0.0f;\t// NAME 2 builder\n'
+    '\t\t\t\tif (limit[0] > done) {\n'
+    '\t\t\t\t\tint cut = limit[0] - done;\t// NAME 2 builder\n'
+    '\t\t\t\t\tqx += cut;\n'
+    '\t\t\t\t\tqw -= cut;\n'
+    '\t\t\t\t\tu_start = ((float)cut / (float)strip_w) * u_size;\n'
+    '\t\t\t\t}\n'
+    '\t\t\t\tif (qw + done > limit[1]) {\n'
+    '\t\t\t\t\tqw = limit[1] - done;\n'
+    '\t\t\t\t\tu_end = (float)qw * step;\n'
+    '\t\t\t\t}\n'
+    '\t\t\t\tint qy = (int)(top - (float)span[0]);\t// NAME 2 builder\n'
+    '\t\t\t\tfloat vt = (float)span[0] / fheight;\t// NAME 2 builder\n'
+    '\t\t\t\tint rows = span[1] - span[0];\t// NAME 2 builder'
+)
+
+def make_p2d(top_p2d):
+    sb = STRIP_BODY
+    tb = TAIL_BODY
+    for arr, x, y in (('screen', 'screen.X', 'screen.Y'), ('limit', 'limit.X', 'limit.Y'), ('span', 'span.X', 'span.Y')):
+        sb = sb.replace(arr + '[0]', x).replace(arr + '[1]', y)
+        tb = tb.replace(arr + '[0]', x).replace(arr + '[1]', y)
+    for k in range(4):
+        sb = sb.replace(f'\t\t\trect[{k}] = ', f'\t\t\tint r{k} = ').replace(f'rect[{k}]', f'r{k}')
+    if top_p2d:
+        return [
+            (TOP_I, '\tint i; Point2D screen, limit, span; int clip[4];\n'),
+            (STRIP_DECL, ''),
+            (STRIP_BODY, sb),
+            (TAIL_BODY, tb),
+        ]
+    else:
+        return [
+            (STRIP_DECL, '\t\t\tPoint2D screen, limit, span; int clip[4];'),
+            (STRIP_BODY, sb),
+            (TAIL_BODY, tb),
+        ]
+
+FORMS['point2d_top'] = make_p2d(True)
+FORMS['point2d_loop'] = make_p2d(False)
+
+# ---- b3
+# Batch 3 Hypothesis (0x6D64C0 FontSys::Update_Text):
+# Under /O2 (/GB = /G6 P6 scheduler), cycle 1 after `mov [size], edi` (store port) always pairs a ready LOAD (`mov eax, [texture]`)
+# ahead of another STORE (`mov [width], esi`), UNLESS:
+# (a) `mov [width], esi` is an alias barrier (e.g. stored via `int &` / `int *` out-parameter of an inline helper like
+#     `Get_Text_Width(int &w)` or `Get_Dimensions(int &w, int &h)` or a local reference/pointer), preventing `[ebp+0x2dc]` / `[ebp+0x2c8]`
+#     loads from hoisting above `[width] = esi`;
+# (b) `width`'s address is taken by an inline `const int &` call (e.g. `_cpp_min` / reference clamp) changing its symbol flags;
+# (c) `CurrentColor.Alpha` / `TargetColor.Alpha` (instead of out-of-bounds `color[3]` / `target[3]`) changes the function-wide
+#     `this->member` store count (workflow.md line 826: `FontSys::Change_Text` hoisting limit!);
+# (d) inline getters on `Unknown_6D8B90Class` (`Get_Size`, `Peek_Texture`) / `FontSys` (`Get_Text_Width`, `Get_Text_Height`).
+
+CLASS = 'FontSys'
+FUNC = 'Update_Text'
+FILE = 'app/client/fontsys.cpp'
+ADDRESS = 0x6D64C0
+LENGTH = 0x1624
+
+PRE = '''
+static inline void Pass_Vertex_Color(FontSys *f, float r, float g, float b, float a) { f->Set_Vertex_Color(Vector4(r, g, b, a)); }
+template <class T> static inline const T &Ref_Min(const T &a, const T &b) { return a < b ? a : b; }
+'''
+
+MEMBERS = '''
+	int Lab_Get_Text_Width() const { return TextWidth; }
+	int Lab_Get_Text_Height() const { return TextHeight; }
+	void Lab_Get_Text_Width_Out(int &w) const { w = TextWidth; }
+	void Lab_Get_Size_Width_Out(int &s, int &w) const { s = TextTexture.Size; w = TextWidth; }
+	int Lab_Get_Tex_Size() const { return TextTexture.Size; }
+	TextureClass *Lab_Peek_Tex() const { return TextTexture.Texture; }
+'''
+
+DEFS = '''
+Vector3 FontSys::Unknown_6D8650()
+{
+	Vector3 pos;
+	if (UseAbsolutePosition) {
+		pos = Unknown464 + Position + Unknown488;
+	} else {
+		pos = Get_Position() + Position + Unknown488;
+	}
+	return pos;
+}
+'''
+
+REGIONS = {
+    'r25': (0x6D69C9, 0x6D6A73),
+    'r26': (0x6D6A73, 0x6D6B58),
+    'rest': (0x6D6B58, 0x6D7AE4),
+}
+
+HEAD = (
+    '\tint size = TextTexture.Size;\n'
+    '\tint width = TextWidth;\n'
+    '\tint height = TextHeight;\n'
+    '\tTextureClass *texture = TextTexture.Texture;\n'
+    '\tfloat step = 1.0f / (float)size;'
+)
+
+ZWSTH = (
+    '\tint size = TextTexture.Size;\n'
+    '\tint width = TextWidth;\n'
+    '\tfloat step = 1.0f / (float)size;\n'
+    '\tTextureClass *texture = TextTexture.Texture;\n'
+    '\tint height = TextHeight;'
+)
+
+ALPHA_505 = (
+    '\t\tif (Unknown4E6) {\n'
+    '\t\t\tfloat a = (float)WW3D::Get_Frame_Time() * 0.001f;\n'
+    '\t\t\ta = a + a + color[3];\n'
+    '\t\t\tcolor[3] = a;\n'
+    '\t\t\tif (a > 1.0f) {\n'
+    '\t\t\t\tcolor[3] = a - 1.0f;\n'
+    '\t\t\t}\n'
+    '\t\t}'
+)
+ALPHA_528 = '\tif (color[0] != target[0] || color[1] != target[1] || color[2] != target[2] || color[3] != target[3]) {'
+ALPHA_573 = (
+    '\t\tif (pass) Pass_Vertex_Color(this, second[0], second[1], second[2], WWMath::Min(color[3], Unknown2F4[2]));\n'
+    '\t\telse Pass_Vertex_Color(this, color[0], color[1], color[2], WWMath::Min(color[3], Unknown2F4[2]));'
+)
+
+STRIP_W = '\t\t\tint strip_w = min(width - k * size, size);'
+
+FORMS = {}
+
+# (a) Alias-barrier / out-parameter / pointer / reference stores to width
+FORMS['out_width'] = [(HEAD,
+    '\tint size = TextTexture.Size;\n'
+    '\tint width; Lab_Get_Text_Width_Out(width);\n'
+    '\tfloat step = 1.0f / (float)size;\n'
+    '\tTextureClass *texture = TextTexture.Texture;\n'
+    '\tint height = TextHeight;'
+)]
+
+FORMS['out_size_width'] = [(HEAD,
+    '\tint size, width; Lab_Get_Size_Width_Out(size, width);\n'
+    '\tfloat step = 1.0f / (float)size;\n'
+    '\tTextureClass *texture = TextTexture.Texture;\n'
+    '\tint height = TextHeight;'
+)]
+
+FORMS['ptr_width'] = [(HEAD,
+    '\tint size = TextTexture.Size;\n'
+    '\tint width; *(int *)&width = TextWidth;\n'
+    '\tfloat step = 1.0f / (float)size;\n'
+    '\tTextureClass *texture = TextTexture.Texture;\n'
+    '\tint height = TextHeight;'
+)]
+
+FORMS['ref_width_store'] = [(HEAD,
+    '\tint size = TextTexture.Size;\n'
+    '\tint width; int &rw = width; rw = TextWidth;\n'
+    '\tfloat step = 1.0f / (float)size;\n'
+    '\tTextureClass *texture = TextTexture.Texture;\n'
+    '\tint height = TextHeight;'
+)]
+
+# (b) width passed by const int & somewhere
+FORMS['ref_min_width'] = [
+    (HEAD, ZWSTH),
+    (STRIP_W, '\t\t\tint strip_w = min(Ref_Min(width, width) - k * size, size);'),
+]
+
+# (c) CurrentColor.Alpha / TargetColor.Alpha instead of color[3] / target[3]
+FORMS['alpha_member_zwsth'] = [
+    (ALPHA_505,
+        '\t\tif (Unknown4E6) {\n'
+        '\t\t\tfloat a = (float)WW3D::Get_Frame_Time() * 0.001f;\n'
+        '\t\t\ta = a + a + CurrentColor.Alpha;\n'
+        '\t\t\tCurrentColor.Alpha = a;\n'
+        '\t\t\tif (a > 1.0f) {\n'
+        '\t\t\t\tCurrentColor.Alpha = a - 1.0f;\n'
+        '\t\t\t}\n'
+        '\t\t}'),
+    (ALPHA_528, '\tif (color[0] != target[0] || color[1] != target[1] || color[2] != target[2] || CurrentColor.Alpha != TargetColor.Alpha) {'),
+    (ALPHA_573,
+        '\t\tif (pass) Pass_Vertex_Color(this, second[0], second[1], second[2], WWMath::Min(CurrentColor.Alpha, Unknown2F4[2]));\n'
+        '\t\telse Pass_Vertex_Color(this, color[0], color[1], color[2], WWMath::Min(CurrentColor.Alpha, Unknown2F4[2]));'),
+    (HEAD, ZWSTH),
+]
+
+FORMS['alpha_member_base'] = FORMS['alpha_member_zwsth'][:-1]
+
+# Also test direct CurrentColor.Color / TargetColor.Color in the 528 != comparison or Approach!
+FORMS['color_cmp_member'] = [
+    (ALPHA_528, '\tif (CurrentColor.Color.X != TargetColor.Color.X || CurrentColor.Color.Y != TargetColor.Color.Y || CurrentColor.Color.Z != TargetColor.Color.Z || CurrentColor.Alpha != TargetColor.Alpha) {'),
+    (HEAD, ZWSTH),
+]
+
+# (d) Inline getters for size, width, texture, height
+FORMS['getters_all'] = [(HEAD,
+    '\tint size = Lab_Get_Tex_Size();\n'
+    '\tint width = Lab_Get_Text_Width();\n'
+    '\tfloat step = 1.0f / (float)size;\n'
+    '\tTextureClass *texture = Lab_Peek_Tex();\n'
+    '\tint height = Lab_Get_Text_Height();'
+)]
+
+FORMS['getters_tex_only'] = [(HEAD,
+    '\tint size = Lab_Get_Tex_Size();\n'
+    '\tint width = TextWidth;\n'
+    '\tfloat step = 1.0f / (float)size;\n'
+    '\tTextureClass *texture = Lab_Peek_Tex();\n'
+    '\tint height = TextHeight;'
+)]
+
+FORMS['getters_wh_only'] = [(HEAD,
+    '\tint size = TextTexture.Size;\n'
+    '\tint width = Lab_Get_Text_Width();\n'
+    '\tfloat step = 1.0f / (float)size;\n'
+    '\tTextureClass *texture = TextTexture.Texture;\n'
+    '\tint height = Lab_Get_Text_Height();'
+)]

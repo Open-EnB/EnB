@@ -30,14 +30,12 @@ EDITS = {
         ('  friend bool\n  operator== __STL_NULL_TMPL_ARGS (const hashtable&, const hashtable&);\n',
          '  ' + TAG + 'no friend operator== (VC6 has no <> friends) */\n'),
         ('  node* new_node(const value_type& obj)\n  {\n    node* n = node_allocator::allocate();\n    n->next = 0;\n    __STL_TRY {\n      construct(&n->val, obj);\n      return n;\n    }\n    __STL_UNWIND(node_allocator::deallocate(n));\n  }\n  \n  void delete_node(node* n)\n  {\n    destroy(&n->val);\n    node_allocator::deallocate(n);\n  }',
-         '  ' + TAG + 'extra member call depth keeps new_node/delete_node inline budget matching retail */\n'
-         '  node* _M_get_node() { return node_allocator::allocate(1); }\n'
-         '  void _M_put_node(node* __p) { node_allocator::deallocate(__p, 1); }\n\n'
-         '  node* new_node(const value_type& obj)\n  {\n    node* n = _M_get_node();\n    n->next = 0;\n    __STL_TRY {\n      _Construct(&n->val, obj);\n      return n;\n    }\n    __STL_UNWIND(_M_put_node(n));\n  }\n  \n  ' + TAG + "the value's destructor through a member, so the class template's own Value names it: the client "
-         "calls the pair's destructor directly (ComboFileFactoryClass's _M_delete_node 0x4E6D00); destroy() / "
-         "_Destroy(), a function template, give VC6's scalar deleting destructor (push 0; call ??_G) and inline more "
-         "(H6: KVListClass's destructor 0x4B6520 and ComboFileFactoryClass's 0x4E5230 exact) */\n"
-         '  void _M_destroy_val(Value* __p) { __p->~Value(); }  // NAME 2: describes what it does\n'
+         '  ' + TAG + "not SGI 3.0's (3.2 has this member): without delete_node's member layer 70 functions are lost */\n"
+         '  void _M_put_node(node* __p) { node_allocator::deallocate(__p, 1); }  // device (D302): layer\n\n'
+         '  node* new_node(const value_type& obj)\n  {\n    node* n = node_allocator::allocate(1);\n    n->next = 0;\n    __STL_TRY {\n      __construct(&n->val, obj);\n      return n;\n    }\n    __STL_UNWIND(_M_put_node(n));\n  }\n  \n  ' + TAG + "SGI's destroy() behind one member layer: called straight from delete_node it inlines "
+         "more and loses 70 functions; with the destructor call in the member itself ten units emit the pair's ??_G "
+         "before the __construct instances, the client behind them (0x4DA7A0, 0x4418B0, 0x731F20) */\n"
+         '  void _M_destroy_val(Value* __p) { __destroy(__p); }  // NAME 2: describes what it does; device (D302): layer\n'
          '  void delete_node(node* n)\n  {\n    _M_destroy_val(&n->val);\n    _M_put_node(n);\n  }'),
         ('      vector<node*, A> tmp(n, (node*) 0);',
          '      vector<node*, _Bucket_allocator<node*> > tmp(n, (node*) 0);  ' + TAG + "match buckets' allocator */"),

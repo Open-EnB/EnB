@@ -32,28 +32,28 @@ INIClass *INIManager::Create_Definition(const std::string &name) { return new IN
 
 void INIManager::Delete_Definition(INIClass *ini) { delete ini; }  // NAME 2 builder [Delete_Definition, ini]: destroy def
 
-INIManager::INIManager() {}  // NAME 5 thunk confirmed: ctor order
 
 
 
 
 
 
-struct INIManagerHolder
+// The one INIManager, made at the first use (the stub 0x4EA9E0 and the destructor 0x4EAB00 stand among the template instances)
+template <class T> class SingletonClass	// NAME 2 builder: what it is
 {
-	INIManagerHolder() { Manager = Create_NEW(new INIManager); }
-	~INIManagerHolder() {}
-	RefCountPtr<INIManager> Manager;
+public:
+	SingletonClass() { Object = Create_NEW(new T); }  // NAME 2 builder
+	~SingletonClass() {}	// 0x4EAB00  // NAME 2 builder
+	static T *Peek_Instance() { static SingletonClass<T> instance; return instance.Object.Peek(); }	// NAME 2 builder [instance 2]: what it returns
+	RefCountPtr<T> Object;	// NAME 2 builder: what it holds
 };
-
-// NOT EXACT 0x4E9E00: frame (14 masked rows), the new INIManager and Create_Peek temporaries share the client's slot, ours Create_Peek and Create_NEW; objmatch would also reject the atexit handler's name $E18 (symbols.json gives it to other objects). The static is a RefCountPtr<INIManager> (the client's two operator= copies, 0x4EAC00 here and 0x4EB4C0 in Set); the dead size() / max_size() reads keep the copy constructor's Set inline and both operator= calls out of line, as the client. DEAD in retail: nothing that runs in client.exe calls or references it (callcount run 2026-12-05); retail's /incremental link kept it, our client's link drops it.
 DefinitionAutoPtr<INIClass> INIManager::Get_INI(const std::string &name)
 {
-	DefinitionAutoPtr<INIClass> ini;
-	static INIManagerHolder holder;
-	ini.Set(Create_Peek((DefinitionManagerClass<INIClass> *)holder.Manager.Peek()), name); name.size(); name.size(); name.size(); name.size(); name.size(); name.size(); name.max_size(); name.max_size();
+	DefinitionAutoPtr<INIClass> ini;	// NAME 2 builder
+	ini.Set(SingletonClass<INIManager>::Peek_Instance(), name);
 	return ini;
 }
+INIManager::INIManager() {}  // NAME 5 thunk confirmed: ctor order
 bool INIManager::Split_Name(const std::string &name, std::string *ini_name, std::string *ini_section)
 {
 	FAIL_IF(!ini_name) return false;
@@ -76,10 +76,10 @@ bool INIManager::Split_Name(const std::string &name, std::string *ini_name, std:
 **	client.exe 0x4E9D40-0x4EC260 (unknown_new.cpp's delete 0x4E9D10 before it, lookup_table.cpp's
 **	_LookupTables initializer after it): INIManager's Create 0x4E9D40 and Destroy 0x4E9DD0 (its
 **	vtable 0xAEC6CC; the base's 0xAEC6E0 has a pure Create and a Destroy asserting false, line 105 of
-**	definition_manager.h), Get_INI 0x4E9E00 (a function-static holder 0xC416D8, guard 0xC416CC,
-**	default-constructed and then assigned: the client's EH states and its atexit handler 0x4EA9E0
-**	calling the destructor 0x4EAB00 out of line), the constructor 0x4EA080 (defined here: the client
-**	calls it), the destructors 0x4EA2B0 / 0x4EAFB0, Split_Name 0x4EA5A0 (the FAIL_IFs on lines 59 /
+**	definition_manager.h), Get_INI 0x4E9E00 (the static 0xC416D8 of a class template's
+**	inlined accessor, guard 0xC416CC, default-constructed and then assigned: the client's EH states,
+**	and its atexit handler 0x4EA9E0 and the destructor 0x4EAB00 emitted among the template instances),
+**	the constructor 0x4EA080 (defined here behind Get_INI, as the addresses say), the destructors 0x4EA2B0 / 0x4EAFB0, Split_Name 0x4EA5A0 (the FAIL_IFs on lines 59 /
 **	60, D25; 'file:section', the name cut one character before the colon as the client does), then
 **	the template instances of definition_manager.h (Acquire 0x4EB570, line 133; Remove 0x4EB730,
 **	line 212; the table's find, erase, resize, insert_unique_noresize, iterator ++ and begin) and
@@ -87,5 +87,3 @@ bool INIManager::Split_Name(const std::string &name, std::string *ini_name, std:
 **	the auto pointer's erase(0, -1) (the client pushes -1, not npos from memory); Acquire's pair p
 **	declared before the insert (the client's frame holds the returned pair and p).
 */
-// NOT EXACT 0x4EA9E0: the atexit destructor of Get_INI's function-static holder 0xC416D8 (compiler-generated `_$E`). DEAD in retail: nothing that runs in client.exe calls or references it (callcount run 2026-12-05); retail's /incremental link kept it, our client's link drops it.
-// NOT EXACT 0x4EAB00: ~INIManagerHolder, out of line (its RefCountPtr member's release; called by 0x4EA9E0). DEAD in retail: nothing that runs in client.exe calls or references it (callcount run 2026-12-05); retail's /incremental link kept it, our client's link drops it.

@@ -13,7 +13,7 @@
 #ifndef RELATIONSHIP_H	// NAME 1 [relationship.h]: neutral, what it declares (D10)
 #define RELATIONSHIP_H
 
-#include "..\common\faction_and_reputation.h"	// MobReactionType, Value_To_String (P-L19-2)
+#include "..\common\faction_and_reputation.h"	// MOBReactionEnum, Value_To_String (P-L19-2)
 
 // The relationship a RELATIONSHIP packet carries: 8 bytes, copied whole (its constructor
 // 0x848C80 is out of line, Reaction 1 and IsAttacking false)
@@ -22,7 +22,7 @@ class RelationshipClass  // NAME 3 agree qwen+sonnet: what it holds (the packet'
 public:
 	RelationshipClass();	// 0x848C80 (relationship.cpp)
 
-	MobReactionType Reaction;	// +0x00  // NAME 3 agree qwen+sonnet: (2 gen) / the client's Print text 'Reaction='
+	MOBReactionEnum Reaction;	// +0x00  // NAME 3 agree qwen+sonnet: (2 gen) / the client's Print text 'Reaction='
 	bool IsAttacking;	// +0x04  // NAME 2 gen: the client's Print text 'IsAttacking='
 };
 

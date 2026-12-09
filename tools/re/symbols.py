@@ -158,8 +158,13 @@ def main(argv=None):
             syms[addr]['length'] = length
 
     def put_named():
-        for m in json.load(open(NAMED)):
+        rows = json.load(open(NAMED))
+        final = {int(m['address'], 16): m['symbol'] for m in rows}   # an address's last row is its name
+        settled = {x for x, s in final.items() if a.apply_named and x in syms and syms[x]['symbol'] == s}
+        for m in rows:
             addr = int(m['address'], 16)
+            if addr in settled:
+                continue    # replaying its older rows would demote an exact entry to named
             e = syms.get(addr)
             if a.apply_named and e and e['source'] in ('strings', 'thunk', 'named'):
                 del syms[addr]      # a hand-given name replaces a weaker one in place

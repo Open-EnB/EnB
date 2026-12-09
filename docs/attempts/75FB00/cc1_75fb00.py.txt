@@ -1,0 +1,233 @@
+# ===== c1 =====
+HYPOTHESIS = ('CC1 c1: the two sites swap their tie states when the values they share (params) or their destination reach them differently: '
+              'params per site, set loop by loop, a Vector3; destination through a reference; the 0x4F2CB0 lever (a folded inline) in the box set-up')
+FILE = 'app/client/enbscene.cpp'
+SYMBOL = ''
+ADDRESS = 0x75FB00
+PR = '\t\t\t\tfloat params[3] = { (float)i, (float)j, (float)k };\t// NAME 2 builder\n'
+A = '\t\t\t\tto.Compute_Point(params, &points[count]);\n'
+B = '\t\t\t\tfrom.Compute_Point(params, &points[count]);\n'
+T = '\t\t\t\t'
+PA = PR.replace('params', 'params2')
+CT = '\tint count = 0;\n\tfor (int i = -1; i <= 1; i += 2) {\n\t\tfor (int j = -1; j <= 1; j += 2) {\n\t\t\tfor (int k = -1; k <= 1; k += 2) {\n'
+V1 = '\tfloat params[3]; int count = 0;\n\tfor (int i = -1; i <= 1; i += 2) { params[0] = (float)i;\n\t\tfor (int j = -1; j <= 1; j += 2) { params[1] = (float)j;\n\t\t\tfor (int k = -1; k <= 1; k += 2) { params[2] = (float)k;\n'
+E3 = '\t\t\t\tobj_box.Extent.X += radius;\n\t\t\t\tobj_box.Extent.Y += radius;\n\t\t\t\tobj_box.Extent.Z += radius;\n'
+FORMS = {
+ 'two_params': [(B, PA[:-1].replace('\t// NAME 2 builder', '') + ' ' + B.strip().replace('params', 'params2') + '\n')],
+ 'two_params_top': [(PR, PR.replace('\n', '\n').split('\t//')[0] + ' float params2[3] = { (float)i, (float)j, (float)k };\n'), (B, B.replace('params', 'params2'))],
+ 'bylevel': [(CT, V1), (PR, '\n')],
+ 'v3': [(PR, T + 'Vector3 params((float)i, (float)j, (float)k);\n'), (A, A.replace('params,', '&params.X,')), (B, B.replace('params,', '&params.X,'))],
+ 'v3idx': [(PR, T + 'Vector3 params((float)i, (float)j, (float)k);\n'), (A, A.replace('params,', '&params[0],')), (B, B.replace('params,', '&params[0],'))],
+ 'v3set': [(PR, T + 'Vector3 params; params.Set((float)i, (float)j, (float)k);\n'), (A, A.replace('params,', '&params[0],')), (B, B.replace('params,', '&params[0],'))],
+ 'v3mix': [(PR, T + 'Vector3 params((float)i, (float)j, (float)k);\n'), (A, A.replace('params,', '&params.X,')), (B, B.replace('params,', '&params[0],'))],
+ 'refA': [(A, T + 'Vector3 &point = points[count]; to.Compute_Point(params, &point);\n')],
+ 'refB': [(B, T + 'Vector3 &point = points[count]; from.Compute_Point(params, &point);\n')],
+ 'plusA': [(A, A.replace('&points[count]', 'points + count'))],
+ 'incA': [(A + T + 'count++;\n', A.replace('[count]', '[count++]') + '\n')],
+ 'incB': [(B + T + 'count++;\n', B.replace('[count]', '[count++]') + '\n')],
+ 'asg': [(PR, T + 'float params[3]; params[0] = (float)i; params[1] = (float)j; params[2] = (float)k;\n')],
+ 'ext_v3': [(E3, '\t\t\t\tobj_box.Extent += Vector3(radius, radius, radius);\n\n\n')],
+ 'ext_fold': [(E3, '\t\t\t\tobj_box.Extent += radius * Vector3(1.0f, 1.0f, 1.0f);\n\n\n')],
+ 'ext_fold2': [(E3, '\t\t\t\tobj_box.Extent += Vector3(1.0f, 1.0f, 1.0f) * radius;\n\n\n')],
+ 'ext_fold_asg': [(E3, '\t\t\t\tobj_box.Extent += Vector3(1.0f, 1.0f, 1.0f) * radius;\n\n\n'), (PR, T + 'float params[3]; params[0] = (float)i; params[1] = (float)j; params[2] = (float)k;\n')],
+ 'ext_sum': [(E3, '\t\t\t\tobj_box.Extent = obj_box.Extent + Vector3(radius, radius, radius);\n\n\n')],
+}
+
+# ===== c2 =====
+HYPOTHESIS = ('CC1 c2: c1 showed only the destination cursor moves site 1 off "x first" (points[count++]): the count / cursor idioms, per site')
+FILE = 'app/client/enbscene.cpp'
+SYMBOL = ''
+ADDRESS = 0x75FB00
+T = '\t\t\t\t'
+A = T + 'to.Compute_Point(params, &points[count]);\n' + T + 'count++;\n'
+B = T + 'from.Compute_Point(params, &points[count]);\n' + T + 'count++;\n'
+def f(s, dst, post, pre=''):
+    return T + pre + s + '.Compute_Point(params, ' + dst + ');\n' + T + post + '\n'
+I = {
+ 'pp': lambda s: f(s, '&points[count]', 'count++;'),
+ 'ref': lambda s: f(s, '&point%s' % s, 'count++;', 'Vector3 &point%s = points[count]; ' % s),
+ 'ptr': lambda s: f(s, 'point%s' % s, 'count++;', 'Vector3 *point%s = &points[count]; ' % s),
+ 'refinc': lambda s: f(s, '&point%s' % s, '', 'Vector3 &point%s = points[count++]; ' % s),
+ 'ptrinc': lambda s: f(s, 'point%s' % s, '', 'Vector3 *point%s = &points[count++]; ' % s),
+ 'idx': lambda s: f(s, '&points[n%s]' % s, '', 'int n%s = count++; ' % s),
+ 'inc': lambda s: f(s, '&points[count++]', ''),
+ 'next': lambda s: f(s, '&points[count]', 'count = count + 1;'),
+}
+FORMS = {}
+for a in I:
+    for b in I:
+        if (a, b) in (('pp', 'pp'), ('pp', 'ref'), ('ref', 'pp'), ('inc', 'pp'), ('pp', 'inc'), ('inc', 'inc')):
+            continue
+        if b in ('inc', 'refinc', 'ptrinc', 'idx') and a in ('pp', 'next'):
+            continue
+        if a == 'next' and b != 'next':
+            continue
+        if b == 'next' and a != 'next':
+            continue
+        FORMS[a + '_' + b] = [(A + B, I[a]('to') + I[b]('from'))]
+FORMS['preinc'] = [(A + B, T + 'to.Compute_Point(params, &points[count]);\n\n' + T + 'from.Compute_Point(params, &points[++count]);\n' + T + 'count++;\n')]
+FORMS['forinc'] = [(A + B, T + 'to.Compute_Point(params, &points[count]);\n\n' + T + 'count++;\n' + T + 'from.Compute_Point(params, &points[count]);\n'), ('k <= 1; k += 2)', 'k <= 1; k += 2, count++)')]
+FORMS['plus1'] = [(A + B, T + 'to.Compute_Point(params, &points[count]);\n\n' + T + 'from.Compute_Point(params, &points[count + 1]);\n' + T + 'count += 2;\n')]
+
+# ===== d1 =====
+HYPOTHESIS = 'CC1 d1 (diagnostic first): no exact client function inlines OBBoxClass::Compute_Point, so its body in the header may differ'
+FILE = 'app/client/enbscene.cpp'
+SYMBOL = ''
+ADDRESS = 0x75FB00
+H = 'wwmath/obbox.h'
+X = '\tpoint.X *= params[0];\n\tpoint.Y *= params[1];\n\tpoint.Z *= params[2];\n'
+PT = '\tVector3 point = Extent;\n' + X
+R = '\tMatrix3::Rotate_Vector(Basis,point,set_point);\n'
+D = '\tVector3::Add(Center,*set_point,set_point);\n'
+FORMS = {
+ 'pluseq': [(H, D, '\t*set_point += Center;\n')],
+ 'sum': [(H, D, '\t*set_point = Center + *set_point;\n')],
+ 'sum2': [(H, D, '\t*set_point = *set_point + Center;\n')],
+ 'add2': [(H, D, '\tVector3::Add(*set_point,Center,set_point);\n')],
+ 'comp': [(H, D, '\tset_point->X += Center.X;\n\tset_point->Y += Center.Y;\n\tset_point->Z += Center.Z;\n')],
+ 'ctor': [(H, PT, '\tVector3 point(Extent.X * params[0],Extent.Y * params[1],Extent.Z * params[2]);\n')],
+ 'idx': [(H, X, '\tpoint[0] *= params[0];\n\tpoint[1] *= params[1];\n\tpoint[2] *= params[2];\n')],
+ 'scale': [(H, X, '\tpoint.Scale(*(Vector3 *)params);\n')],
+ 'scale3': [(H, X, '\tpoint.Scale(Vector3(params[0],params[1],params[2]));\n')],
+ 'pctor': [(H, '\tVector3 point = Extent;\n', '\tVector3 point(Extent);\n')],
+ 'passign': [(H, '\tVector3 point = Extent;\n', '\tVector3 point; point = Extent;\n')],
+ 'pset': [(H, '\tVector3 point = Extent;\n', '\tVector3 point; point.Set(Extent);\n')],
+ 'mul': [(H, R + D, '\t*set_point = Center + Basis * point;\n')],
+ 'inl': [(H, R + D, '\tVector3 tmp;\n\tMatrix3::Rotate_Vector(Basis,point,&tmp);\n\tVector3::Add(Center,tmp,set_point);\n')],
+}
+
+# ===== e1 =====
+HYPOTHESIS = ('CC1 e1: d1 put site 1 on the client\'s z-first row for the first time (the extent scaled through Vector3::Scale / operator[] in '
+              'Compute_Point); cross that with the caller\'s real knobs to bring site 2 along')
+FILE = 'app/client/enbscene.cpp'
+SYMBOL = ''
+ADDRESS = 0x75FB00
+H = 'wwmath/obbox.h'
+F = FILE
+X = '\tpoint.X *= params[0];\n\tpoint.Y *= params[1];\n\tpoint.Z *= params[2];\n'
+D = '\tVector3::Add(Center,*set_point,set_point);\n'
+T = '\t\t\t\t'
+PR = '\t\t\t\tfloat params[3] = { (float)i, (float)j, (float)k };\t// NAME 2 builder\n'
+A = T + 'to.Compute_Point(params, &points[count]);\n'
+B = T + 'from.Compute_Point(params, &points[count]);\n'
+E3 = '\t\t\t\tobj_box.Extent.X += radius;\n\t\t\t\tobj_box.Extent.Y += radius;\n\t\t\t\tobj_box.Extent.Z += radius;\n'
+asg = [(F, PR, T + 'float params[3]; params[0] = (float)i; params[1] = (float)j; params[2] = (float)k;\n')]
+ext = [(F, E3, '\t\t\t\tobj_box.Extent += Vector3(radius, radius, radius);\n\n\n')]
+ra = [(F, A, T + 'Vector3 &point = points[count]; to.Compute_Point(params, &point);\n')]
+rb = [(F, B, T + 'Vector3 &point2 = points[count]; from.Compute_Point(params, &point2);\n')]
+BT = 'AABoxIntersectionTestClass aabox_test(AABoxClass(points, 16), COLLISION_TYPE_3);'
+bt = [(F, BT, 'AABoxClass box(points, 16); AABoxIntersectionTestClass aabox_test(box, COLLISION_TYPE_3);')]
+con = [(F, 'if (obj_box.Contains(center)) {', 'if (CollisionMath::Overlap_Test(obj_box, center) == CollisionMath::INSIDE) {')]
+K = {'': [], 'asg': asg, 'ext': ext, 'ra': ra, 'rb': rb, 'bt': bt, 'asg_ext': asg + ext, 'asg_bt': asg + bt, 'ext_bt': ext + bt,
+     'asg_ext_bt': asg + ext + bt, 'ra_ext': ra + ext, 'rb_ext': rb + ext, 'ra_asg': ra + asg, 'rb_asg': rb + asg, 'rb_bt': rb + bt, 'ra_bt': ra + bt}
+HS = {'sc': [(H, X, '\tpoint.Scale(*(Vector3 *)params);\n')],
+      'sccomp': [(H, X, '\tpoint.Scale(*(Vector3 *)params);\n'), (H, D, '\tset_point->X += Center.X;\n\tset_point->Y += Center.Y;\n\tset_point->Z += Center.Z;\n')]}
+FORMS = {h + '_' + k: HS[h] + K[k] for h in HS for k in K}
+for n, x in (('i0', X.replace('.X', '[0]')), ('i1', X.replace('.Y', '[1]')), ('i2', X.replace('.Z', '[2]')), ('i01', X.replace('.X', '[0]').replace('.Y', '[1]')), ('i12', X.replace('.Z', '[2]').replace('.Y', '[1]'))):
+    FORMS[n] = [(H, X, x)]
+
+# ===== e2 =====
+HYPOTHESIS = ('CC1 e2 (diagnostic header: one operator[] in Compute_Point gives site 1 exactly, 28 -> 12): d1 put site 1 on the client\'s z-first row for the first time (the extent scaled through Vector3::Scale / operator[] in '
+              'Compute_Point); cross that with the caller\'s real knobs to bring site 2 along')
+FILE = 'app/client/enbscene.cpp'
+SYMBOL = ''
+ADDRESS = 0x75FB00
+H = 'wwmath/obbox.h'
+F = FILE
+X = '\tpoint.X *= params[0];\n\tpoint.Y *= params[1];\n\tpoint.Z *= params[2];\n'
+D = '\tVector3::Add(Center,*set_point,set_point);\n'
+T = '\t\t\t\t'
+PR = '\t\t\t\tfloat params[3] = { (float)i, (float)j, (float)k };\t// NAME 2 builder\n'
+A = T + 'to.Compute_Point(params, &points[count]);\n'
+B = T + 'from.Compute_Point(params, &points[count]);\n'
+E3 = '\t\t\t\tobj_box.Extent.X += radius;\n\t\t\t\tobj_box.Extent.Y += radius;\n\t\t\t\tobj_box.Extent.Z += radius;\n'
+asg = [(F, PR, T + 'float params[3]; params[0] = (float)i; params[1] = (float)j; params[2] = (float)k;\n')]
+ext = [(F, E3, '\t\t\t\tobj_box.Extent += Vector3(radius, radius, radius);\n\n\n')]
+ra = [(F, A, T + 'Vector3 &point = points[count]; to.Compute_Point(params, &point);\n')]
+rb = [(F, B, T + 'Vector3 &point2 = points[count]; from.Compute_Point(params, &point2);\n')]
+BT = 'AABoxIntersectionTestClass aabox_test(AABoxClass(points, 16), COLLISION_TYPE_3);'
+bt = [(F, BT, 'AABoxClass box(points, 16); AABoxIntersectionTestClass aabox_test(box, COLLISION_TYPE_3);')]
+con = [(F, 'if (obj_box.Contains(center)) {', 'if (CollisionMath::Overlap_Test(obj_box, center) == CollisionMath::INSIDE) {')]
+K = {'': [], 'asg': asg, 'ext': ext, 'ra': ra, 'rb': rb, 'bt': bt, 'asg_ext': asg + ext, 'asg_bt': asg + bt, 'ext_bt': ext + bt,
+     'asg_ext_bt': asg + ext + bt, 'ra_ext': ra + ext, 'rb_ext': rb + ext, 'ra_asg': ra + asg, 'rb_asg': rb + asg, 'rb_bt': rb + bt, 'ra_bt': ra + bt}
+
+i0 = [(H, X, X.replace('.X', '[0]'))]
+CP = '\tVector3 point = Extent;\n'
+FORMS = {'i0_' + k: i0 + K[k] for k in K if k}
+FORMS['setidx'] = [(H, CP, '\tVector3 point; point[0] = Extent[0]; point[1] = Extent[1]; point[2] = Extent[2];\n')]
+FORMS['extidx'] = [(H, CP, '\tVector3 point(Extent[0],Extent[1],Extent[2]);\n')]
+FORMS['plus'] = [(H, CP, '\tVector3 point = +Extent;\n')]
+FORMS['vfloat'] = [(H, CP, '\tVector3 point(&Extent.X);\n')]
+FORMS['vfloat0'] = [(H, CP, '\tVector3 point(&Extent[0]);\n')]
+FORMS['tmpcopy'] = [(H, CP, '\tVector3 point = Vector3(Extent);\n')]
+FORMS['mulx'] = [(H, X, X.replace('point.X *= params[0]', 'point.X = point.X * params[0]').replace('point.Y *= params[1]', 'point.Y = point.Y * params[1]').replace('point.Z *= params[2]', 'point.Z = point.Z * params[2]'))]
+FORMS['mule'] = [(H, X, '\tpoint.X = Extent.X * params[0];\n\tpoint.Y = Extent.Y * params[1];\n\tpoint.Z = Extent.Z * params[2];\n')]
+FORMS['p0'] = [(F, A, A.replace('(params', '(&params[0]'))]
+
+# ===== f1 =====
+HYPOTHESIS = ('CC1 f1 (probe, never for the tree): k class-type locals at five places of Compute_Point\'s body: which place and count gives '
+              'both sites the client\'s rows, so which statement the header may be missing')
+FILE = 'app/client/enbscene.cpp'
+SYMBOL = ''
+ADDRESS = 0x75FB00
+H = 'wwmath/obbox.h'
+CP = '\tVector3 point = Extent;\n'
+XX = '\tpoint.X *= params[0];\n'
+XZ = '\tpoint.Z *= params[2];\n'
+R = '\tMatrix3::Rotate_Vector(Basis,point,set_point);\n'
+D = '\tVector3::Add(Center,*set_point,set_point);\n'
+def u(k):
+    return '\t' + ' '.join('Vector3 u%d;' % i for i in range(k)) + '\n'
+FORMS = {}
+for k in (1, 2, 3):
+    FORMS['a%d' % k] = [(H, CP, u(k) + CP)]
+    FORMS['b%d' % k] = [(H, CP, CP + u(k))]
+    FORMS['c%d' % k] = [(H, XX, XX + u(k))]
+    FORMS['d%d' % k] = [(H, XZ, XZ + u(k))]
+    FORMS['e%d' % k] = [(H, D, u(k) + D)]
+    FORMS['g%d' % k] = [(H, D, D + u(k))]
+C = {'x': XX.replace('.X', '[0]')}
+P = '\tint count = 0;\n'
+for k in (1, 2, 3):
+    FORMS['i0top%d' % k] = [(H, XX, C['x']), (FILE, P, P + u(k))]
+BB = '\t\t\t\tfrom.Compute_Point(params, &points[count]);\n'
+for k in (1, 2, 3):
+    FORMS['i0mid%d' % k] = [(H, XX, C['x']), (FILE, BB, u(k) + BB)]
+    FORMS['i0end%d' % k] = [(H, XX, C['x']), (FILE, BB, BB + u(k))]
+
+# ===== g1 =====
+HYPOTHESIS = ('CC1 g1 (diagnostic first): f1 says plain locals only count, while an address taken by an inline (operator[], this) moves a site\'s leading '
+              'row; Matrix3::Rotate_Vector\'s element access (A[i][j] against Row[i].X, as matrix3d.h has both) is such a source')
+FILE = 'app/client/enbscene.cpp'
+SYMBOL = ''
+ADDRESS = 0x75FB00
+H = 'wwmath/obbox.h'
+M = 'wwmath/matrix3.h'
+VH = 'wwmath/vector3.h'
+TAIL = '\nWWINLINE void Matrix3::Transpose_Rotate_Vector('
+HEAD = ''
+SRC = open('wwmath/matrix3.h', encoding='latin-1').read()
+i = SRC.index('WWINLINE void Matrix3::Rotate_Vector(const Matrix3 & A'); j = SRC.index('}\n\nWWINLINE void Matrix3::Transpose_Rotate_Vector', i)
+OLD = SRC[i:j]
+k = OLD.index('\tout->X =')
+def body(g):
+    return OLD[:k] + ''.join('\tout->%s = (%s);\n' % ('XYZ'[r], ' + '.join(g(r, c) for c in range(3))) for r in range(3))
+G = {
+ 'rowx': lambda r, c: 'A.Row[%d].%s * v->%s' % (r, 'XYZ'[c], 'XYZ'[c]),
+ 'arx': lambda r, c: 'A[%d].%s * v->%s' % (r, 'XYZ'[c], 'XYZ'[c]),
+ 'rowi': lambda r, c: 'A.Row[%d][%d] * v->%s' % (r, c, 'XYZ'[c]),
+ 'vidx': lambda r, c: 'A[%d][%d] * (*v)[%d]' % (r, c, c),
+ 'rowvidx': lambda r, c: 'A.Row[%d].%s * (*v)[%d]' % (r, 'XYZ'[c], c),
+}
+T = '\t\t\t\t'
+PR = '\t\t\t\tfloat params[3] = { (float)i, (float)j, (float)k };\t// NAME 2 builder\n'
+E3 = '\t\t\t\tobj_box.Extent.X += radius;\n\t\t\t\tobj_box.Extent.Y += radius;\n\t\t\t\tobj_box.Extent.Z += radius;\n'
+BT = 'AABoxIntersectionTestClass aabox_test(AABoxClass(points, 16), COLLISION_TYPE_3);'
+K = {'': [], 'asg': [(FILE, PR, T + 'float params[3]; params[0] = (float)i; params[1] = (float)j; params[2] = (float)k;\n')],
+     'ext': [(FILE, E3, '\t\t\t\tobj_box.Extent += Vector3(radius, radius, radius);\n\n\n')],
+     'bt': [(FILE, BT, 'AABoxClass box(points, 16); AABoxIntersectionTestClass aabox_test(box, COLLISION_TYPE_3);')]}
+FORMS = {}
+for g in G:
+    for q in K:
+        FORMS[g + '_' + q] = [(M, OLD, body(G[g]))] + K[q]
+

@@ -145,16 +145,16 @@ bool HotKeysInterface::Process_Input(int key)
 			targeting->Select_Nearest_Attacking();
 			return(true);
 		case 13:
-			targeting->Select_Nearest_100();
+			targeting->Select_Nearest_Enemy();
 			return(true);
 		case 14:
-			targeting->Select_Nearest_200();
+			targeting->Select_Nearest_Friendly();
 			return(true);
 		case 15:
 			targeting->Select_Nearest_Navigation();
 			return(true);
 		case 16:
-			targeting->Select_Nearest_Neutral();
+			targeting->Select_Nearest_Object();
 			return(true);
 		case 17:
 			targeting->Select_Self_Avatar();

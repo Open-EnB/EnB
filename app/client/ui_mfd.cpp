@@ -277,7 +277,7 @@ bool MFDInterface::Process_Input(int key)
 				SoundLibrary::Play_2D_Sound("TextClick01.wav", 2);
 				if (shift) {
 					if (Unknown9C == 1) {
-						SpaceClientClass *sclient = (SpaceClientClass *)((ClientClass *)Client)->As_Space_Client();
+						SpaceClientClass *sclient = ((ClientClass *)Client)->As_Space_Client();	// NAME 2 builder: the client as its SpaceClientClass
 
 
 

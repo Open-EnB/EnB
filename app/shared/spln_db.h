@@ -42,7 +42,7 @@ class Curve1DClass;
 class FileClass;
 class ChunkLoadClass;
 class ChunkSaveClass;
-struct SplineFileHeaderStruct; struct SplineEntryHeaderStruct;
+struct SplineFileHeaderStruct;
 class LerpClass;
 class SplineColorArrayClass;
 
@@ -167,25 +167,15 @@ protected:
 	void						Clear_Entries(void);	// NAME 3 agree qwen+sonnet; was Free_Splines
 // NAME 2: deletes the key names but entry 0 (0x487360)
 	void						Free_Key_Names(void);
-// NAME 2: the save side (0x487B20, 0x487E70, 0x487F00, 0x4881F0, 0x4883A0, 0x488FB0): chunk 0x800, 0x808, one 0x811 per entry
+// NAME 2: the save side (0x487B20, 0x487E70; the rest is file-static): chunk 0x800, 0x808, one 0x811 per entry
 	bool						Save_Chunks(ChunkSaveClass &csave);
-	bool						Save_File_Header(ChunkSaveClass &csave); bool Save_Key_Names(ChunkSaveClass &csave);  // NAME 5 thunk probable [Save_Key_Names 5 thunk probable, csave 2, csave 2] ; was Save_Header
-	static bool				Save_Entry(ChunkSaveClass &csave, SplineEntryClass *entry); static bool Save_Entry_Data(ChunkSaveClass &csave, SplineEntryClass *entry, SplineEntryHeaderStruct &header);	// NAME 3 agree qwen+sonnet: neutral (an entry's header, name, description and curve inside chunk 0x811; inline in Save_Entry, no client copy)
-	static bool				Save_Curve(ChunkSaveClass &csave, SplineEntryClass *entry);
-	static bool				Save_Hermite(ChunkSaveClass &csave, SplineEntryClass *entry);
-	static bool				Write_String(ChunkSaveClass &csave, const char *string);
+	bool						Save_File_Header(ChunkSaveClass &csave);  // NAME 5 thunk probable [csave 2] ; was Save_Header
 // NAME 2: checks the colour and blend entries' components and hides the colour components (0x487660)
 	bool						Resolve(void);
 // NAME 2: the chunks after the file's opening (0x488500)
 	bool						Load_Chunks(ChunkLoadClass &cload);
 // NAME 2: chunk 0x800 into a static record (0x4887F0)
-	SplineFileHeaderStruct *	Load_Header(ChunkLoadClass &cload); bool Load_Key_Names(ChunkLoadClass &cload);	// (inline in Load_Chunks 0x488500, no client copy)  // NAME 3 agree qwen+sonnet: neutral, what it reads
-// NAME 2: one chunk 0x810 / 0x811 (0x488870)
-	static SplineEntryClass *	Load_Entry(ChunkLoadClass &cload);	// NAME 3 agree qwen+sonnet
-// NAME 2: a Hermite curve's keys and tangents (0x488DC0)
-	static bool				Load_Hermite(ChunkLoadClass &cload, SplineEntryClass *entry);	// NAME 3 agree qwen+sonnet
-// NAME 2: a length-prefixed string (0x488F20)
-	static bool				Read_String(ChunkLoadClass &cload, char **string);	// NAME 3 agree qwen+sonnet
+	SplineFileHeaderStruct *	Load_Header(ChunkLoadClass &cload);	// NAME 3 agree qwen+sonnet [cload 2]: neutral, what it reads
 
 // NAME 2: +0x000, the name iteration (0x4869C0) returns hidden entries too when set
 	bool																		ShowHidden;	// NAME 3 agree qwen+sonnet

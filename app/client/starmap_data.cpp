@@ -151,7 +151,7 @@ bool StarmapDataClass::Update(RadarSystemDataCacheClass *cache, const Vector3 &p
 	}
 	NavigationDataClass *nav = cache->Get_Navigation_Data();
 	if (nav) {
-		if (nav->Unknown0C) {
+		if (nav->PlayerHasVisited) {
 			if (IsUnknownIcon) {
 				Set_Icon(Unknown_7BF4C0(co));
 				Peek_Client()->ObjectsChanged = true;
@@ -274,7 +274,7 @@ void StarmapDataClass::Create_Mesh()
 		sphere.Radius *= 0.70710677f;
 	}
 	NavigationDataClass *nav = Get_Navigation_Data(Peek_Client_Object(), false);
-	const Vector2i &size = (nav && nav->Unknown14) ? LargeTextureSize : SmallTextureSize;
+	const Vector2i &size = (nav && nav->IsHuge) ? LargeTextureSize : SmallTextureSize;  // NAME 2 builder
 	RObj2Texture r2t(size, Vector2i(0, 0), Vector2i(0, 0));
 	r2t.IsOrtho = true;
 	r2t.Format = WW3D_FORMAT_R5G6B5;

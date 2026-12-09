@@ -470,23 +470,22 @@ private:
     return bkt_num_key(get_key(obj), n);
   }
 
-  /* VC6 (E&B, D87): extra member call depth keeps new_node/delete_node inline budget matching retail */
-  node* _M_get_node() { return node_allocator::allocate(1); }
-  void _M_put_node(node* __p) { node_allocator::deallocate(__p, 1); }
+  /* VC6 (E&B, D87): not SGI 3.0's (3.2 has this member): without delete_node's member layer 70 functions are lost */
+  void _M_put_node(node* __p) { node_allocator::deallocate(__p, 1); }  // device (D302): layer
 
   node* new_node(const value_type& obj)
   {
-    node* n = _M_get_node();
+    node* n = node_allocator::allocate(1);
     n->next = 0;
     __STL_TRY {
-      _Construct(&n->val, obj);
+      __construct(&n->val, obj);
       return n;
     }
     __STL_UNWIND(_M_put_node(n));
   }
   
-  /* VC6 (E&B, D87): the value's destructor through a member, so the class template's own Value names it: the client calls the pair's destructor directly (ComboFileFactoryClass's _M_delete_node 0x4E6D00); destroy() / _Destroy(), a function template, give VC6's scalar deleting destructor (push 0; call ??_G) and inline more (H6: KVListClass's destructor 0x4B6520 and ComboFileFactoryClass's 0x4E5230 exact) */
-  void _M_destroy_val(Value* __p) { __p->~Value(); }  // NAME 2: describes what it does
+  /* VC6 (E&B, D87): SGI's destroy() behind one member layer: called straight from delete_node it inlines more and loses 70 functions; with the destructor call in the member itself ten units emit the pair's ??_G before the __construct instances, the client behind them (0x4DA7A0, 0x4418B0, 0x731F20) */
+  void _M_destroy_val(Value* __p) { __destroy(__p); }  // NAME 2: describes what it does; device (D302): layer
   void delete_node(node* n)
   {
     _M_destroy_val(&n->val);

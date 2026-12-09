@@ -54,18 +54,18 @@ class ForwardingConnectionClass : public ConnectionClass	// NAME 1: describes wh
 {
 public:
 	virtual ~ForwardingConnectionClass() { delete Connection; Connection = 0; }	// +0x00 0x821E40 / 0x821E70 (inline: dbgconn.cpp's destructors inline it, 0x825170 / 0x8251A0)
-	virtual bool Send_Packet(VirtualPacketClass *packet);					// +0x08 0x821CF0  // NAME 5 thunk confirmed [packet 2]
-	virtual bool Send_Packet(PacketClass *packet);				// +0x04 0x821CD0  // NAME 5 thunk confirmed [packet 2]; was Send_Message
 	virtual VirtualPacketClass *Receive_Packet();									// +0x0C 0x821BB0: the packet's connection is the wrapper  // NAME 5 thunk confirmed; was Receive
-	virtual unsigned int Get_Remote_IP();								// +0x10 0x821D10  // NAME 5 thunk probable; was Get_Address
-	virtual bool Connect(bool wait);								// +0x14 0x821D80
-	virtual bool Is_Connected();									// +0x18 0x821DB0
-	virtual bool Close();										// +0x1C 0x821DD0  // NAME 5 thunk confirmed; was Disconnect
-	virtual bool Is_Dead();											// +0x20 0x821DF0
-	virtual void Set_Unknown04(bool on);							// +0x24 0x821D30
-	virtual bool Get_Channel_Routing();									// +0x28 0x821D60  // NAME 5 thunk probable; was Get_Unknown04
 	virtual bool Get_Stats(float *a, float *b, float *c, float *d, float *e, float *f, int *g);	// +0x2C 0x821BE0
-	virtual bool Unknown_30(int option, int *data);					// +0x30 0x821E10
+	virtual bool Send_Packet(PacketClass *packet) { return(Connection->Send_Packet(packet)); }				// +0x04 0x821CD0  // NAME 5 thunk confirmed [packet 2]; was Send_Message
+	virtual bool Send_Packet(VirtualPacketClass *packet) { return(Connection->Send_Packet(packet)); }					// +0x08 0x821CF0  // NAME 5 thunk confirmed [packet 2]
+	virtual unsigned int Get_Remote_IP() { if (Connection != 0) return(Connection->Get_Remote_IP()); return(0); }								// +0x10 0x821D10  // NAME 5 thunk probable; was Get_Address
+	virtual void Set_Unknown04(bool on) { if (Connection != 0) Connection->Set_Unknown04(on); }							// +0x24 0x821D30  // NAME 1 neutral [on 2]: forwarded, the base's +0x04 flag
+	virtual bool Get_Channel_Routing() { if (Connection != 0) return(Connection->Get_Channel_Routing()); return(false); }									// +0x28 0x821D60  // NAME 5 thunk probable; was Get_Unknown04
+	virtual bool Connect(bool wait) { if (Connection != 0) return(Connection->Connect(wait)); return(false); }								// +0x14 0x821D80  // NAME 2 builder [wait 2]: the base's
+	virtual bool Is_Connected() { if (Connection != 0) return(Connection->Is_Connected()); return(false); }									// +0x18 0x821DB0  // NAME 2 builder: the base's
+	virtual bool Close() { if (Connection != 0) return(Connection->Close()); return(true); }										// +0x1C 0x821DD0  // NAME 5 thunk confirmed; was Disconnect
+	virtual bool Is_Dead() { if (Connection != 0) return(Connection->Is_Dead()); return(true); }											// +0x20 0x821DF0  // NAME 2 builder: the base's
+	virtual bool Unknown_30(int option, int *data) { if (Connection != 0) return(Connection->Unknown_30(option, data)); return(false); }					// +0x30 0x821E10  // NAME 1 neutral [option 2, data 1]: forwarded
 
 	ConnectionClass *Connection;	// +0x08 the wrapped connection  // NAME 2: what it holds (the assert names the argument)
 

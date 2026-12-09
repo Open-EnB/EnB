@@ -153,10 +153,10 @@ bool SkillDataClass::Unknown_20()
 
 
 	G_ASSERT(num_skills = SkillNamesDatabase::Max_Skill());
-	for (unsigned long skill = 0; (int)skill < num_skills; skill++) {
+	for (int skill = 0; skill < num_skills; skill++) {  // NAME 2 builder
 		SkillLevelAvailabilityStruct &available = Skills.Get_Availability(skill);
-		unsigned long index;
-		if (available.I00 != 0 && available.I00 != 1) {
+		int index;  // NAME 2 builder
+		if (available.Qualification != CLASS_QUALIFICATION_NOT_FOUND && available.Qualification != CLASS_QUALIFICATION_NOT_AVAILABLE) {
 			index = Unknown40.size();
 			Unknown30.push_back(index);
 			Unknown40.push_back(skill);

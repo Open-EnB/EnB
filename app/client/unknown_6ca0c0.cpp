@@ -38,13 +38,13 @@ void FontSys::Update_Effect(EffectInfoStruct *effect)
 
 	// Unknown270 is the effect clock (ms), Unknown274[0] its value at the last step. Unknown274[2], [3], [4], [5], [10]
 	// are per-effect elapsed times, [7] is 1 on an effect's first step, [11] the STAY wait. Unknown254[k] = 2 marks a
-	// property changed (0 the shake offset, 1 the color, 2 the rotation, 3 the alpha, 4 the scale, 5 the spacing).
+	// property changed (0 the shake offset, 1 the color, 2 the rotation (Unknown2F4[1]), 3 the alpha, 4 the scale (Unknown2F4[0]), 5 the spacing).
 	// IsComplete is 'complete' (Is_Complete), Unknown4C5 cleared means the mesh must be rebuilt.
 	int now = style->Unknown270;
 	int delta = now - style->Unknown274[0];
-	float &alpha = style->CurrentColor.Alpha;	// NAME 2 builder [alpha 2]: CurrentColor's alpha
-	float &scale = style->Unknown2F4[0];
-	float &rotation = style->Unknown2F4[1];
+
+
+
 	int *rect = style->TextRect;			// left, right, top, bottom (pixels of the text texture)
 
 	switch (effect->EffectType) {
@@ -53,7 +53,7 @@ void FontSys::Update_Effect(EffectInfoStruct *effect)
 		if (style->Unknown274[7] == 1) {
 			style->Unknown274[3] = 0;
 		}
-		scale = (float)sin((float)style->Unknown274[3] * effect->Speed * 0.0062831f) * effect->Intensity + 1.0f;
+		style->Unknown2F4[0] = (float)sin((float)style->Unknown274[3] * effect->Speed * 0.0062831f) * effect->Intensity + 1.0f;
 		style->Unknown254[4] = 2;
 		style->IsComplete = true;
 		style->Unknown4C5 = false;
@@ -68,9 +68,9 @@ void FontSys::Update_Effect(EffectInfoStruct *effect)
 		float half = (float)period * 0.5f;
 		float phase = (float)(style->Unknown274[3] % period);
 		if (phase <= half) {
-			alpha = phase / half;
+			style->CurrentColor.Alpha = phase / half;
 		} else {
-			alpha = ((float)period - phase) / half;
+			style->CurrentColor.Alpha = ((float)period - phase) / half;
 		}
 		style->Unknown254[3] = 2;
 		style->IsComplete = true;
@@ -80,12 +80,12 @@ void FontSys::Update_Effect(EffectInfoStruct *effect)
 
 	case FONT_EFFECT_ROTATE: {
 		if (style->Unknown274[7] == 1) {
-			rotation = -1.0f;
+			style->Unknown2F4[1] = -1.0f;
 			style->Unknown274[2] = 0;
 		}
 		float angle = (float)style->Unknown274[2] * effect->Speed * 0.0062831f;
 		if (effect->Initial == effect->Intensity) {
-			rotation = (float)-cos(angle);
+			style->Unknown2F4[1] = (float)-cos(angle);
 			style->IsComplete = true;
 		} else {
 			if (angle > 1.5707963f) {
@@ -93,9 +93,9 @@ void FontSys::Update_Effect(EffectInfoStruct *effect)
 				style->IsComplete = true;
 			}
 			if (effect->Initial < effect->Intensity) {
-				rotation = (float)-sin(angle);
+				style->Unknown2F4[1] = (float)-sin(angle);
 			} else {
-				rotation = (float)-cos(angle);
+				style->Unknown2F4[1] = (float)-cos(angle);
 			}
 		}
 		style->Unknown254[2] = 2;
@@ -107,23 +107,23 @@ void FontSys::Update_Effect(EffectInfoStruct *effect)
 	case FONT_EFFECT_FADE: {
 		float rate = effect->Speed * 0.0005f;
 		if (effect->Initial < 0.0) {
-			alpha = Approach(alpha, effect->Intensity, (float)delta * rate);
+			style->CurrentColor.Alpha = Approach(style->CurrentColor.Alpha, effect->Intensity, (float)delta * rate);
 		} else {
 
 			if (effect->Initial < effect->Intensity) {
-				alpha = WWMath::Min(effect->Intensity, rate * (float)style->Unknown274[4] + effect->Initial);
+				style->CurrentColor.Alpha = WWMath::Min(effect->Intensity, rate * (float)style->Unknown274[4] + effect->Initial);
 
 
 
 			} else {
-				alpha = WWMath::Max(effect->Intensity, effect->Initial - rate * (float)style->Unknown274[4]);
+				style->CurrentColor.Alpha = WWMath::Max(effect->Intensity, effect->Initial - rate * (float)style->Unknown274[4]);
 
 
 
 			}
 			style->Unknown274[4] += delta;
 		}
-		if (alpha == effect->Intensity) {
+		if (style->CurrentColor.Alpha == effect->Intensity) {
 			style->IsComplete = true;
 		}
 		style->Unknown254[3] = 2;
@@ -133,15 +133,15 @@ void FontSys::Update_Effect(EffectInfoStruct *effect)
 
 	case FONT_EFFECT_RANDLETTER: {
 		// The letters revealed so far (Speed per 200 ms), the rest random characters (or spaces with Initial <= 0).
-		const StringClass &source = style->Info.Text;
-		int length = source.Get_Length();
+
+		int length = style->Info.Text.Get_Length();	// NAME 2 builder: source text character count
 		int target = (int)((float)style->Unknown270 * effect->Speed) / 200;
 		int shown = min(length, target);	// NAME 2 builder: revealed character count
 		StringClass text;
 
 		if (effect->Direction == FONT_DIRECTION_RIGHT) {
 			// left to right: the first letters, then random ones
-			StringClass head(source); int count = length - shown;
+			StringClass head(style->Info.Text); int count = length - shown;	// NAME 2 builder [head, count]: revealed prefix and trailing random count
 			head.Erase(shown, count);
 			head.Get_Length();	// the client's own statement, its result unused: a whole Get_Length (empty test, [buffer - 4], strlen, the length stored) at 0x6CA50B-0x6CA52D before the copy's length read
 			text = head;
@@ -150,7 +150,7 @@ void FontSys::Update_Effect(EffectInfoStruct *effect)
 			}
 		} else if (effect->Direction == FONT_DIRECTION_LEFT) {
 			// right to left: random letters, then the last ones
-			StringClass tail(source); int count = length - shown;
+			StringClass tail(style->Info.Text); int count = length - shown;	// NAME 2 builder [tail, count]: revealed suffix and leading random count
 			for (int i = count; i > 0; i--) {
 				text += Random_Letter();
 			}
@@ -257,14 +257,13 @@ void FontSys::Update_Effect(EffectInfoStruct *effect)
 					float width, height;
 					style->Unknown_6D5B10(width, height);
 					int box = (int)(bounds.Extent.X * 1.9f);	// NAME 2 builder: the box's width on screen, 1.9 times its X extent
-					float box_width = (float)box;
-					if (width > box_width) {
+					if (width > (float)box) {
 						float move = step / style->Unknown4DC;
 						style->Position.X = style->Position.X - move;
 						style->Unknown4C5 = false;
 						style->ScrollDistance = move + style->ScrollDistance;
 						if (style->ScrollDistance > width) {
-							float sum = width + box_width; style->Position.X = sum + style->Position.X;	// NAME 2 builder: total wrap shift (width + box_width)
+							float sum = width + (float)box; style->Position.X = sum + style->Position.X;	// NAME 2 builder: total wrap shift (width + the box's width)
 							style->ScrollDistance = (float)-box;
 						}
 					}
@@ -283,15 +282,15 @@ void FontSys::Update_Effect(EffectInfoStruct *effect)
 		// toward Info.Target (screen fractions), relative to the object's position
 		style->Unknown4C5 = false;
 		float step = (float)delta * effect->Speed * 0.02f;
-		float x, y; Vector3 pos;	// NAME 2 builder [x, y, pos]: the way left to the target, and where the text is; the client keeps y in pos.Y ([esp+0x40]) in both arms and reads Get_Position's result through eax (0x6CB00B)
+		Vector3 pos;	// NAME 2 builder: where the text is; the client keeps y in pos.Y ([esp+0x40]) in both arms and reads Get_Position's result through eax (0x6CB00B)
 		if (style->UseAbsolutePosition) {
 			pos.X = style->Unknown464.X;
 			pos.Y = style->Unknown464.Y;
 		} else {
 			pos = style->Get_Position();
 		}
-		x = style->Info.Target.X * 640.0f - pos.X;
-		y = style->Info.Target.Y * 480.0f - pos.Y;
+		float x = style->Info.Target.X * 640.0f - pos.X;	// NAME 2 builder: target X offset from pos
+		float y = style->Info.Target.Y * 480.0f - pos.Y;	// NAME 2 builder: target Y offset from pos
 		if (style->Position.X == x && style->Position.Y == y) {
 			style->IsComplete = true;
 			return;
@@ -305,22 +304,22 @@ void FontSys::Update_Effect(EffectInfoStruct *effect)
 	case FONT_EFFECT_SCALE: {
 		float rate = effect->Speed * 0.002f;
 		if (effect->Initial < 0.0f) {
-			scale = Approach(scale, effect->Intensity, (float)delta * rate);
+			style->Unknown2F4[0] = Approach(style->Unknown2F4[0], effect->Intensity, (float)delta * rate);
 		} else {
 			if (effect->Initial < effect->Intensity) {
-				scale = WWMath::Min(effect->Intensity, rate * (float)style->Unknown274[5] + effect->Initial);
+				style->Unknown2F4[0] = WWMath::Min(effect->Intensity, rate * (float)style->Unknown274[5] + effect->Initial);
 
 
 
 			} else if (effect->Initial > effect->Intensity) {
-				scale = WWMath::Max(effect->Intensity, effect->Initial - rate * (float)style->Unknown274[5]);
+				style->Unknown2F4[0] = WWMath::Max(effect->Intensity, effect->Initial - rate * (float)style->Unknown274[5]);
 
 
 
 			}
 			style->Unknown274[5] += delta;
 		}
-		if (scale == effect->Intensity) {
+		if (style->Unknown2F4[0] == effect->Intensity) {
 			style->IsComplete = true;
 		}
 		style->Unknown254[4] = 2;
@@ -429,7 +428,7 @@ void FontSys::Update_Effect(EffectInfoStruct *effect)
 
 		style->TargetColor.Color.X = (float)(max(style->Colors[1]->RGB.X, style->Colors[style->ColorIndex]->RGB.X)) * 0.00392156f;
 		style->TargetColor.Color.Y = (float)(max(style->Colors[1]->RGB.Y, style->Colors[style->ColorIndex]->RGB.Y)) * 0.00392156f;
-		float &z = style->TargetColor.Color[2]; z = (float)(max(style->Colors[1]->RGB.Z, style->Colors[style->ColorIndex]->RGB.Z)) * 0.00392156f;
+		style->TargetColor.Color[2] = (float)(max(style->Colors[1]->RGB.Z, style->Colors[style->ColorIndex]->RGB.Z)) * 0.00392156f;
 		style->Unknown254[1] = 2;
 		break;
 	}
@@ -452,7 +451,7 @@ void FontSys::Update_Effect(EffectInfoStruct *effect)
 		const ColorInfoStruct *current = style->Colors[style->ColorIndex];
 		float wave = sin((float)style->Unknown274[3] * effect->Speed * 0.0062831f);
 		TPoint3D<int> half = (second->RGB - current->RGB) / 2;
-		TPoint3D<int> mid(second->RGB.X + current->RGB.X, second->RGB.Y + current->RGB.Y, second->RGB.Z + current->RGB.Z); mid = mid / 2;
+		TPoint3D<int> mid = (second->RGB + current->RGB) / 2;	// NAME 2 builder: midpoint RGB between second and current color
 		style->TargetColor.Color.X = (half.X * wave + mid.X) * 0.00392156f;
 		style->TargetColor.Color.Y = (half.Y * wave + mid.Y) * 0.00392156f;
 		style->TargetColor.Color[2] = (half.Z * wave + mid.Z) * 0.00392156f;
@@ -487,16 +486,16 @@ void FontSys::Update_Effect(EffectInfoStruct *effect)
 	case FONT_EFFECT_REVERT: {
 		// the scale, alpha and rotation back to 1, 1, -1 unless another effect drives them; the position back
 		float step = (float)delta * effect->Speed * 0.001f;
-		if (style->Unknown254[4] == 0 && scale != 1.0f) {
-			scale = Approach(scale, 1.0f, step);
+		if (style->Unknown254[4] == 0 && style->Unknown2F4[0] != 1.0f) {
+			style->Unknown2F4[0] = Approach(style->Unknown2F4[0], 1.0f, step);
 			style->Unknown4C5 = false;
 		}
-		if (style->Unknown254[3] == 0 && alpha != 1.0f) {
-			alpha = Approach(alpha, 1.0f, step);
+		if (style->Unknown254[3] == 0 && style->CurrentColor.Alpha != 1.0f) {
+			style->CurrentColor.Alpha = Approach(style->CurrentColor.Alpha, 1.0f, step);
 			style->Unknown4C5 = false;
 		}
-		if (style->Unknown254[2] == 0 && rotation != -1.0f) {
-			rotation = Approach(rotation, -1.0f, step);
+		if (style->Unknown254[2] == 0 && style->Unknown2F4[1] != -1.0f) {
+			style->Unknown2F4[1] = Approach(style->Unknown2F4[1], -1.0f, step);
 			style->Unknown4C5 = false;
 		}
 		if (style->CurrentLine > 0 && style->Unknown274[7] == 0 && style->Position.Y != style->Unknown470.Y) {
@@ -519,16 +518,16 @@ void FontSys::Update_Effect(EffectInfoStruct *effect)
 	case FONT_EFFECT_SCROLL_REVERT: {
 		// as REVERT, the vertical position only
 		float step = (float)delta * effect->Speed * 0.001f;
-		if (style->Unknown254[4] == 0 && scale != 1.0f) {
-			scale = Approach(scale, 1.0f, step);
+		if (style->Unknown254[4] == 0 && style->Unknown2F4[0] != 1.0f) {
+			style->Unknown2F4[0] = Approach(style->Unknown2F4[0], 1.0f, step);
 			style->Unknown4C5 = false;
 		}
-		if (style->Unknown254[3] == 0 && alpha != 1.0f) {
-			alpha = Approach(alpha, 1.0f, step);
+		if (style->Unknown254[3] == 0 && style->CurrentColor.Alpha != 1.0f) {
+			style->CurrentColor.Alpha = Approach(style->CurrentColor.Alpha, 1.0f, step);
 			style->Unknown4C5 = false;
 		}
-		if (style->Unknown254[2] == 0 && rotation != -1.0f) {
-			rotation = Approach(rotation, -1.0f, step);
+		if (style->Unknown254[2] == 0 && style->Unknown2F4[1] != -1.0f) {
+			style->Unknown2F4[1] = Approach(style->Unknown2F4[1], -1.0f, step);
 			style->Unknown4C5 = false;
 		}
 		if (style->CurrentLine > 0 && style->Unknown274[7] == 0 && style->Position.Y != style->Unknown470.Y) {
@@ -589,7 +588,7 @@ void FontSys::Update_Effect(EffectInfoStruct *effect)
 	case FONT_EFFECT_STAY: {
 		// Time seconds (negative: until the others complete), then the next stage of the text's life (Unknown440)
 		int limit = (int)(effect->Time * 1000.0f);
-		bool timed_out = !(now < limit || limit < 0);
+		bool timed_out = now >= limit && limit >= 0;	// NAME 2 builder: whether positive stay time has elapsed
 		bool all_done = limit < 0 && style->IsComplete;
 		if (!timed_out && !all_done) {
 			break;
@@ -607,7 +606,7 @@ void FontSys::Update_Effect(EffectInfoStruct *effect)
 			if (all_done) {
 				style->Unknown270 = 0;
 				style->Unknown274[0] = 0;
-				if (style->Unknown440 == 2) {
+				if (style->Get_Effect_Phase() == 2) {
 					// the last stage: Unknown450 says what then (0 again, 1 hide, 2 remove)
 					switch (style->Unknown450) {
 					case 0:
@@ -621,7 +620,7 @@ void FontSys::Update_Effect(EffectInfoStruct *effect)
 						break;
 					}
 				} else {
-					style->Unknown440 = (style->Unknown440 + 1) % 3;
+					style->Unknown440 = (style->Get_Effect_Phase() + 1) % 3;
 				}
 				if (style->RestoreText) {
 					// the text saved in Unknown2F0 back
@@ -635,7 +634,7 @@ void FontSys::Update_Effect(EffectInfoStruct *effect)
 					style->TextRect[3] = style->TextHeight = style->Font->Get_Height();
 				}
 			} else {
-				rotation = -1.0f;
+				style->Unknown2F4[1] = -1.0f;
 				style->Unknown270 -= limit;
 				style->Unknown274[0] -= limit;
 				style->Unknown440++;
@@ -682,6 +681,17 @@ void FontSys::Update_Effect(EffectInfoStruct *effect)
 **	fontmanager.h types as floats what this function reads and writes so: CurrentColor.Alpha (alpha), TargetColor
 **	(0..1), ScrollDistance (SCROLL's distance), Unknown488 (SHAKE's offset). 0x6CE4E0 (the font switch) is in unknown_6cce60.cpp.
 **
+**	CB1 (run 2026-12-08, agy Gemini 4 Carbon high): masked 15 -> 13, regs 9 -> 7, raw 17 -> 13 (mismatched regions
+**	4 -> 3 of 110; 107 of 110 regions 0/0 raw exact, unwind map and all 4 jump tables equal):
+**	dropped six invented locals/references (top-level alpha, scale, rotation references, RANDLETTER's source
+**	reference, GLOW's z reference, and SCROLL LEFT's box_width local): without rotation's alias-store barrier
+**	Unknown2F4[1] = -1.0f lets VC6 hoist Unknown440's load above it at 0x6CC40B (r109 2 -> 0), paired with
+**	FontSys::Get_Effect_Phase() in STAY (matching Unknown_6D60C0 and Update_Text) to keep STRETCH's Append_Ellipsis
+**	Store_Length out of line at 0x6CBF92; without box_width VC6 CSEs (float)box across width > (float)box and
+**	width + (float)box, restoring [esp+0x18] + [esp+0x1c] at 0x6CAED6 (r63 raw 2 -> 0); CYCLE's mid restored to
+**	natural TPoint3D<int> mid = (second->RGB + current->RGB) / 2, MOVE's x / y declared at first use, and STAY's
+**	timed_out simplified to now >= limit && limit >= 0. Left (13): r43/r46/r49 (9+2+2) RANDLETTER operator+=(char)
+**	SIB [buf+len] vs [len+buf] operand order and site b's cross-jump into 0x6CA9B1.
 **	N28 (run 2026-12-05, agy Neon round two): masked 20 -> 15, regs 14 -> 9, raw 22 -> 17 (mismatched regions 5 -> 4 of 111):
 **	all 25 provisional Set_Complete calls replaced with direct style->IsComplete stores, traded against 7 real WWMath::Min/Max
 **	float clamps (FADE / SCROLL UP / SCALE / STRETCH), 12 real always.h min/max int clamps (RANDLETTER / WIPE / LETTER / all 8

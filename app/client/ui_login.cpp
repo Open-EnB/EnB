@@ -191,7 +191,7 @@ typedef CharacterViewClass LoginViewClass;	// NAME 3 agree qwen+sonnet: neutral 
 // The gadget events' callbacks (vtable 0xAEDB58) and what 0x65ECE0 returns, as ui_avatr.cpp declares them
 // (SignalBaseClass::MemberCallback: unknown_signalbase.h)
 #include "unknown_signalbase.h"
-typedef SignalBaseClass::CallbackClass LoginCallbackBaseClass;	// NAME 1 [LoginCallbackBaseClass]: neutral (D10)
+
 
 
 
@@ -271,7 +271,7 @@ typedef SignalBaseClass::CallbackClass LoginCallbackBaseClass;	// NAME 1 [LoginC
 // The window's FlashingGadgetEvent callback: SignalBaseClass::MemberCallback (vtable 0xAF2BBC over 0xAEDB58; its
 // members out of line after the settings map's: the destructor 0x5AF7F0, 0x5AF810, 0x5AF830, 0x5AF850, 0x5AF8D0 and
 // the deleting destructor 0x5AF930)
-typedef SignalBaseClass::MemberCallback<GadgetClass, LoginInterface, void (LoginInterface::*)(FlashingGadgetEvent *, GadgetClass *), FlashingGadgetEvent> LoginCallbackClass;	// NAME 1 [LoginCallbackClass]: neutral (D10)
+
 
 
 
@@ -365,9 +365,7 @@ LoginInterface::LoginInterface(UIViewClass *view, LayerClass *layer) :
 	Unknown0CA = true;
 	Disable_Buttons();
 	CharacterView->EnvironmentMapManager->Unknown_760770(100000, true);
-	void (LoginInterface::*function)(FlashingGadgetEvent *, GadgetClass *) = &LoginInterface::Unknown_5AE9D0;
-	SignalMap *notifier = &GadgetClass::Get_Signal_Map();
-	notifier->Add(0, new LoginCallbackClass(this, function));
+	GadgetClass::Get_Signal_Map().connect((GadgetClass *)NULL, this, &LoginInterface::Unknown_5AE9D0);
 	if (WWAudioClass::Get_Instance()) {
 		WWAudioClass::Get_Instance()->Unknown_Resume_All();
 	}
@@ -394,11 +392,13 @@ LoginInterface::~LoginInterface()
 	TheFontManager->Remove(CharacterView->Peek_Model());
 	Unknown_BE67BC->Unload("fa_fe01a.ini");
 	CharacterView->Unknown_67A9B0(0);
-	void (LoginInterface::*function)(FlashingGadgetEvent *, GadgetClass *) = &LoginInterface::Unknown_5AE9D0;
-	SignalMap *notifier = &GadgetClass::Get_Signal_Map();
-	LoginCallbackClass callback(this, function);
-	notifier->Remove(0, callback);
+	GadgetClass::Get_Signal_Map().disconnect((GadgetClass *)NULL, this, &LoginInterface::Unknown_5AE9D0, FlashingGadgetEvent(NULL));
 }
+
+
+
+
+
 
 
 // 0x5AD540

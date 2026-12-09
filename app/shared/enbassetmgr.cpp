@@ -1,19 +1,19 @@
 // Earth & Beyond client (reconstruction): app\Shared\enbassetmgr.cpp (__FILE__ in the assert at 0xB721AC). Notes at the end of the file.
-#define HASHTEMPLATE_STRINGCLASS_LATE	// hashtemplate.h declares Get_Hash_Value<StringClass>; its body follows Post_Process (0x48E940)
-#include "enbassetmgr.h"
-#include "rendobj.h"
+#define HASHTEMPLATE_STRINGCLASS_LATE	// hashtemplate.h declares Get_Hash_Value<StringClass>; its body follows Remove_Plt_Meshes (0x48E940)
+#include "assetmgr.h"
 #include "proto.h"
+#include "enbassetmgr.h"
 #include "wwprofile.h"
 #include "g_assert.h"
 #include <string.h>
 #include <stdio.h>
 #pragma warning(disable: 4786)
 #include <vector>
-
-#include "dx8wrapper.h"
+#include "rendobj.h"
 #include "dx8caps.h"
 #include "mesh.h"
 #include "meshmdl.h"
+#include "dx8wrapper.h"
 #include "coltype.h"
 #include "matinfo.h"
 #include "vertmaterial.h"
@@ -170,23 +170,6 @@ RenderObjClass *ENBAssetManager::Create_Render_Obj(const char *name, float Scale
 
 	return proto->Create();
 }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 // @0x48B7B0
 TextureClass *ENBAssetManager::Recolor_Texture(const char *name, const Vector3 &hsv_shift, MipCountType mip)	// the named texture with an HSV shift: the cached copy, else the plain texture (loaded and hashed when new) recoloured
@@ -600,6 +583,23 @@ bool Remove_Plt_Meshes(RenderObjClass *robj)
 	return(found);
 }
 
+// HashTemplateKeyClass<StringClass>::Get_Hash_Value (hashtemplate.h, defined late: the client's copy 0x48E940 follows 0x48E620)
+template <> inline unsigned int HashTemplateKeyClass<StringClass>::Get_Hash_Value(const StringClass& s)  // NAME 2 builder [s 1]: hashtemplate.h's
+{
+	unsigned int len=s.Get_Length();  // NAME 2 builder
+	unsigned char* buffer=(unsigned char*)s.Peek_Buffer();  // NAME 2 builder
+	if (len<8) {
+		unsigned int hval=0;  // NAME 2 builder
+		for (unsigned int a=0;a<len;++a) {  // NAME 1 neutral: the byte index, EA's name
+			hval+=37*hval+buffer[a];
+		}
+		return hval;
+	}
+	unsigned int hval = *((const unsigned int*)(buffer+len-8));  // NAME 2 builder
+	hval = hval + (hval>>5) + (hval>>10) + (hval >> 20);
+	return hval;
+}
+
 // @0x48E9D0
 void Unknown_48E9D0(RenderObjClass *robj)
 {
@@ -638,23 +638,6 @@ void ENBAssetManager::Post_Process(RenderObjClass *robj)
 	if (!DX8Wrapper::Get_Current_Caps()->Support_TnL() && strnicmp(name, "plt", 3) == 0) {
 		Remove_Plt_Meshes(robj);
 	}
-}
-
-// HashTemplateKeyClass<StringClass>::Get_Hash_Value (hashtemplate.h, defined late: the client's copy 0x48E940 follows 0x48E620)
-template <> inline unsigned int HashTemplateKeyClass<StringClass>::Get_Hash_Value(const StringClass& s)
-{
-	unsigned int len=s.Get_Length();
-	unsigned char* buffer=(unsigned char*)s.Peek_Buffer();
-	if (len<8) {
-		unsigned int hval=0;
-		for (unsigned int a=0;a<len;++a) {
-			hval+=37*hval+buffer[a];
-		}
-		return hval;
-	}
-	unsigned int hval = *((const unsigned int*)(buffer+len-8));
-	hval = hval + (hval>>5) + (hval>>10) + (hval >> 20);
-	return hval;
 }
 
 // @0x48ECA0

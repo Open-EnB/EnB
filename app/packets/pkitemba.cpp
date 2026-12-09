@@ -5,15 +5,15 @@
 
 ItemBasePacketClass::ItemBasePacketClass(int item_template_id, int category, int subcategory, int item_type, const RefCountPtr<ItemInfoClass> &info,
 	short game_basset, short icon_base_asset, short tech_level, int cost, int max_stack, unsigned int effect_usage, int flags,
-	const std::string &name, const std::string &unknown30, const std::string &unknown40, int channel) :
+	const std::string &name, const std::string &description, const std::string &manufacturer, int channel) :  // NAME 2 builder [name 2, description 2, manufacturer 2, channel 2]
 	Channel(channel),
 	ItemTemplateID(item_template_id),
 	Category(category),
 	Subcategory(subcategory),
 	ItemType(item_type),
 	Name(name),
-	Unknown30(unknown30),
-	Unknown40(unknown40),
+	Description(description),
+	Manufacturer(manufacturer),
 	Cost(cost),
 	MaxStack(max_stack),
 	GameBasset(game_basset),
@@ -62,8 +62,8 @@ ItemBasePacketClass::ItemBasePacketClass(PacketClass *raw)
 	EffectUsage = effect_usage;
 	raw->Get_Data(&Flags, sizeof(Flags));
 	raw->Get_Data(&Name);
-	raw->Get_Data(&Unknown30);
-	raw->Get_Data(&Unknown40);
+	raw->Get_Data(&Description);
+	raw->Get_Data(&Manufacturer);
 }
 
 ItemBasePacketClass::~ItemBasePacketClass()
@@ -88,14 +88,14 @@ PacketClass *ItemBasePacketClass::Encode()
 	raw->Add_Data(effect_usage);
 	raw->Add_Data(&Flags, sizeof(Flags));
 	raw->Add_Data(Name);
-	raw->Add_Data(Unknown30);
-	raw->Add_Data(Unknown40);
+	raw->Add_Data(Description);
+	raw->Add_Data(Manufacturer);
 	return(raw);
 }
 
 int ItemBasePacketClass::Get_Data_Size()
 {
-	return(PacketClass::Get_Size(Unknown40) + PacketClass::Get_Size(Unknown30) + PacketClass::Get_Size(Name)
+	return(PacketClass::Get_Size(Manufacturer) + PacketClass::Get_Size(Description) + PacketClass::Get_Size(Name)
 		+ sizeof(ItemTemplateID) + sizeof(Category) + sizeof(Subcategory) + sizeof(ItemType) + sizeof(GameBasset) + sizeof(IconBaseAsset)
 		+ sizeof(TechLevel) + sizeof(Cost) + sizeof(MaxStack) + sizeof(EffectUsage) + sizeof(Flags) + Info->Get_Size());
 }

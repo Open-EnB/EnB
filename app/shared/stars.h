@@ -38,31 +38,7 @@
 class INIClass;
 class PointGroupClass;
 class RenderInfoClass;
-
-// NAME 2: one stars.ini layer (Texture, NumStars, ...); the client names no class
-class StarClass  // NAME 5 thunk probable; was StarLayerClass: 3 of 4 slots land, chance 8.9e-6 over 11,270 (x59: 5.3e-4) (NS 2026-12-04)
-{
-public:
-	StarClass(void);  // NAME 5 thunk probable
-	~StarClass(void);  // NAME 5 thunk probable
-
-// NAME 2: draws the first max_polys polygons (0x481B70)
-	void		Render(RenderInfoClass &rinfo, unsigned int max_polys);
-// NAME 2: reads one ini section (0x481DB0, assert 'section')
-	bool		Load(INIClass &ini, const char *section);  // NAME 5 thunk probable (sigpass 2026-12-05): ptrcv AB>AA: INIClass & (not const)
-// NAME 2: polygons of all its stars (inlined in 0x4829E0 / 0x482D80)
-	int		Get_Num_Polys(void) const		{ return Quads ? NumStars << 1 : NumStars; }
-
-// NAME 2: members after their WW3D types and the ini keys
-	PointGroupClass *									PointGroup;	// NAME 3 agree qwen+sonnet
-	RefCountPtr<ShareBufferClass<Vector3> >			Points;
-	RefCountPtr<ShareBufferClass<Vector3> >			TransformedPoints;
-	RefCountPtr<ShareBufferClass<float> >				Sizes;
-	RefCountPtr<ShareBufferClass<unsigned char> >	Orientations;
-	RefCountPtr<ShareBufferClass<unsigned char> >	Frames;
-	int													NumStars;
-	bool													Quads;
-};
+class StarClass;
 
 // NAME 2: the RenderObjClass holding the layers (vtable 0xAEA258); the client names no class
 class StarFieldClass : public RenderObjClass
@@ -89,6 +65,31 @@ protected:
 	std::vector<StarClass *>	Layers;	// NAME 3 agree qwen+sonnet
 	int									TotalPolys;
 	unsigned int						Budget;
+};
+
+// NAME 2: one stars.ini layer (Texture, NumStars, ...); the client names no class
+class StarClass  // NAME 5 thunk probable; was StarLayerClass: 3 of 4 slots land, chance 8.9e-6 over 11,270 (x59: 5.3e-4) (NS 2026-12-04)
+{
+public:
+	StarClass(void);  // NAME 5 thunk probable
+	~StarClass(void);  // NAME 5 thunk probable
+
+// NAME 2: draws the first max_polys polygons (0x481B70)
+	void		Render(RenderInfoClass &rinfo, unsigned int max_polys);
+// NAME 2: reads one ini section (0x481DB0, assert 'section')
+	bool		Load(INIClass &ini, const char *section);  // NAME 5 thunk probable (sigpass 2026-12-05): ptrcv AB>AA: INIClass & (not const)
+// NAME 2: polygons of all its stars (inlined in 0x4829E0 / 0x482D80)
+	int		Get_Num_Polys(void) const		{ return Quads ? NumStars << 1 : NumStars; }  // NAME 2 builder
+
+// NAME 2: members after their WW3D types and the ini keys
+	PointGroupClass *									PointGroup;	// NAME 3 agree qwen+sonnet
+	RefCountPtr<ShareBufferClass<Vector3> >			Points;  // NAME 2 builder
+	RefCountPtr<ShareBufferClass<Vector3> >			TransformedPoints;  // NAME 2 builder
+	RefCountPtr<ShareBufferClass<float> >				Sizes;  // NAME 2 builder
+	RefCountPtr<ShareBufferClass<unsigned char> >	Orientations;  // NAME 2 builder
+	RefCountPtr<ShareBufferClass<unsigned char> >	Frames;  // NAME 2 builder
+	int													NumStars;  // NAME 2 builder
+	bool													Quads;  // NAME 2 builder
 };
 
 #endif //__STARS_H

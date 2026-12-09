@@ -101,13 +101,7 @@ struct KeyIdStruct  // NAME 1: neutral (D10): the value of _KeyIds (0x14 bytes)
 };
 
 class SpaceClientClass;
-class ControlKeysInstancesClass;  // NAME 1: neutral (D10): _Instances' type, a class over hash_map<unsigned int, ControlKeysManager> (control_keys_manager.cpp)
-
-
-
-
-
-
+class ControlKeysRegistry;  // NAME 2 builder: the managers of every client and the registered key ids (below)
 
 
 
@@ -156,32 +150,38 @@ public:
 	static void Load_Keys(std::vector<KeyMappingStruct> *keys, const char *section);	// 0x71BD90: keymap.ini's section (the player's id), else DefaultUserKeys  // NAME 2: describes what it does
 	static void Save_Keys_To_Ini(std::vector<KeyMappingStruct> *keys, const char *section);	// 0x71C170: keymap.ini's section, and [Default] User  // NAME 3 agree qwen+sonnet; was Save_Keys: describes what it does
 	void Find_Mappings(std::vector<KeyMappingStruct *> *vector, int context);	// 0x71A5B0: the user mappings whose definition's +0x30 matches  // NAME 2 builder [context 3 agree]: describes what it does
-	static bool Create(SpaceClientClass *client);				// 0x719D50 (sclient.cpp's Init): the client's manager, initialised  // NAME 2: describes what it does
-	static bool Destroy(SpaceClientClass *client);				// 0x719E10 (sclient.cpp's destructor): only checks that one exists  // NAME 2: what its caller uses it for
-	static ControlKeysManager *Get(SpaceClientClass *client);		// 0x719E80  // NAME 2: describes what it does
-	static int Get_Key_Id(SpaceClientClass *client, const std::string &module_name, const ControlKeyValueStruct &key);	// 0x71A100  // NAME 3 agree qwen+sonnet: describes what it does
-	static int Get_Key_Id(ControlKeysManager *manager, const std::string &module_name, const ControlKeyValueStruct &key);	// 0x71A190: the id Register_Key gave the key's definition, or -1  // NAME 3 agree qwen+sonnet: describes what it does
-	static bool Register_Key(const std::string &module_name, const std::string &key_name, int key_id);	// 0x719ED0  // NAME 2: describes what it does
 	static bool _Does_Key_Exist(const std::string &key_name);	// 0x71B160 (no caller; inlined at 0x719ED0): the client's assert
 	static void Reset_Keys(std::vector<KeyMappingStruct> *keys);			// 0x71C710: one cleared mapping per definition  // NAME 2: describes what it does
 	static void Copy_Keys(std::vector<KeyMappingStruct> *to, const std::vector<KeyMappingStruct> &from);	// 0x71C4C0  // NAME 3 agree qwen+sonnet: describes what it does
 
 	SpaceClientClass *Client;									// +0x00: Init's sclient (the constructor zeroes it)  // NAME 3 agree qwen+sonnet: what it holds
 	std::hash_map<unsigned int, ControlKeyDefStruct *> UserKeysMap;		// +0x04: the client's asserts, keyed by the key value; 100 buckets
-	static std::hash_map<std::string, std::auto_ptr<ControlKeyDefStruct> > _KeyDefinitions;	// 0xBE7BC8: the client's asserts
-	static std::hash_map<std::string, KeyIdStruct> _KeyIds;				// 0xBE7B98 (ctor 0x71D8F0, dtor 0x719C80)  // NAME 3 agree qwen+sonnet: neutral (D10)
 	static std::vector<KeyMappingStruct> _DefaultPSW;					// 0xBE7BB8: the client's asserts
 	static std::vector<KeyMappingStruct> _DefaultSIM;					// 0xBE7C30: the client's asserts
 	static std::vector<KeyMappingStruct> DefaultUserKeys;					// 0xBE7BF8: keymap.ini's [Default] User section (Load_Key_Definitions), _DefaultPSW's copy without one  // NAME 3 agree qwen+sonnet; was _DefaultUser: what it holds
+	static std::hash_map<std::string, std::auto_ptr<ControlKeyDefStruct> > _KeyDefinitions;	// 0xBE7BC8: the client's asserts  // NAME 5 assert
 	static unsigned int _NumKeyDefs;								// 0xBE7C44: the client's asserts
-	static ControlKeysInstancesClass _Instances;			// 0xBE7BE0: the client's asserts, one manager per SpaceClientClass; a class static (its atexit stub 0x719880 is guarded, 0xBE7B90) of a class type (hash_map<unsigned int, ControlKeysManager> inside its own class gives C2079)
 
 	std::vector<KeyMappingStruct> UserKeys;				// +0x1C: the client's asserts
 	std::vector<KeyMappingStruct> RestoreKeys;				// +0x2C: the client's asserts
 	char PlayerIdString[0x18];												// +0x3C: the player's 64-bit id in decimal (0x8B44E0)  // NAME 3 agree qwen+sonnet; was PlayerID: what it holds
 private:
 	~ControlKeysManager() {}									// P-H11-2: private, the map its friend: the client's _Instances destructor 0x7198B0 frees nodes without the values' destructors and operator[] 0x71D4D0 never destroys its pair temporary (VC6 gives pair<const unsigned int, ControlKeysManager> no destructor), while operator[] destroys its ControlKeysManager() temporary
-	friend class std::hash_map<unsigned int, ControlKeysManager>;
+	friend class std::hash_map<unsigned int, ControlKeysManager>; friend class ControlKeysRegistry;	// ControlKeysRegistry::Create calls the private Initialize
+};
+
+class ControlKeysRegistry  // NAME 2 builder: not ControlKeysManager's own members: Register_Key's assert says 'ControlKeysManager::_Does_Key_Exist', and 0x71D2F0 is the plain hash_map()'s code, a type ControlKeysManager cannot hold as a static (C2079)
+{
+public:
+	static bool Create(SpaceClientClass *client);				// 0x719D50 (sclient.cpp's Init): the client's manager, initialised  // NAME 2 builder [client 5 assert]: describes what it does
+	static bool Destroy(SpaceClientClass *client);				// 0x719E10 (sclient.cpp's destructor): only checks that one exists  // NAME 2 builder [client 2]: what its caller uses it for
+	static ControlKeysManager *Get(SpaceClientClass *client);		// 0x719E80  // NAME 2 builder [client 2]: describes what it does
+	static int Get_Key_Id(SpaceClientClass *client, const std::string &module_name, const ControlKeyValueStruct &key);	// 0x71A100  // NAME 3 agree qwen+sonnet [client 2, module_name 2, key 2]: describes what it does
+	static int Get_Key_Id(ControlKeysManager *manager, const std::string &module_name, const ControlKeyValueStruct &key);	// 0x71A190: the id Register_Key gave the key's definition, or -1  // NAME 3 agree qwen+sonnet [manager 5 assert, module_name 2, key 2]: describes what it does
+	static bool Register_Key(const std::string &module_name, const std::string &key_name, int key_id);	// 0x719ED0  // NAME 2 builder [module_name 2, key_name 5 assert, key_id 5 assert]: describes what it does
+
+	static std::hash_map<unsigned int, ControlKeysManager> _Instances;	// 0xBE7BE0: the client's asserts, one manager per SpaceClientClass (ctor 0x71D2F0, dtor 0x7198B0, guarded atexit stub 0x719880: a class static)  // NAME 5 assert
+	static std::hash_map<std::string, KeyIdStruct> _KeyIds;				// 0xBE7B98 (ctor 0x71D8F0, dtor 0x719C80)  // NAME 3 agree qwen+sonnet: neutral (D10)
 };
 
 #endif //__CONTROL_KEYS_MANAGER_H

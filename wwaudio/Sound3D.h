@@ -133,7 +133,7 @@ class Sound3DClass : public AudibleSoundClass
 
 		virtual void			Auto_Calc_Velocity (bool autocalc = true)		{ m_bAutoCalcVel = autocalc; }
 		virtual bool			Is_Auto_Calc_Velocity_On (void) const			{ return m_bAutoCalcVel; }
-
+		void						Set_Min_Doppler_Pitch (float pitch) { m_MinDopplerPitch = pitch; } void Set_Max_Doppler_Pitch (float pitch) { m_MaxDopplerPitch = pitch; } void Set_Doppler_Tweak (float tweak) { m_DopplerTweak = tweak; }
 		//////////////////////////////////////////////////////////////////////
 		//	Attenuation settings
 		//////////////////////////////////////////////////////////////////////
@@ -200,9 +200,9 @@ class Sound3DClass : public AudibleSoundClass
 		bool						m_IsStatic;
 		unsigned int			m_LastUpdate;
 		int						m_Unknown160;		// E&B: zeroed at construction, not copied; the time of the listener's last move (Set_Listener_Transform)
-		float					m_Unknown164;		// E&B: zeroed at construction, not copied; Set_Velocity's lowest pitch factor
-		float					m_Unknown168;		// E&B: zeroed at construction, not copied; Set_Velocity's highest pitch factor
-		float					m_Unknown16C;		// E&B: zeroed at construction, not copied; Set_Velocity's velocity scale
+		float					m_MinDopplerPitch;		// E&B: zeroed at construction, not copied; Set_Velocity's lowest pitch factor
+		float					m_MaxDopplerPitch;		// E&B: zeroed at construction, not copied; Set_Velocity's highest pitch factor
+		float					m_DopplerTweak;		// E&B: zeroed at construction, not copied; Set_Velocity's velocity scale
 };
 
 
@@ -231,3 +231,8 @@ class Sound3DClass : public AudibleSoundClass
 // EnB: class Sound3DClass (line 203 at the freeze): Sound3DClass +0x164, +0x168, +0x16C are floats: Set_Velocity
 //       0x9F8920 compares the pitch with +0x164 and +0x168 (fcomp at 0x9F8CAD, 0x9F8CC8) and multiplies the velocity by
 //       +0x16C (fld at 0x9F8BC5)
+// EnB: class Sound3DClass: m_Unknown164, m_Unknown168 and m_Unknown16C are m_MinDopplerPitch, m_MaxDopplerPitch and
+//       m_DopplerTweak (our names, after the 'DopplerTweak' value the app stores): the app's SoundDefinition sets them
+//       (appudio\soundlib.cpp) through the public inline setters Set_Min_Doppler_Pitch, Set_Max_Doppler_Pitch and
+//       Set_Doppler_Tweak (the client copies the values through the FPU, as an inlined float argument; no
+//       out-of-line copy in the client)
