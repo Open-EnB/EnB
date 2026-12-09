@@ -1,6 +1,6 @@
 """Compiles variants of one tree file and reports which client functions each gains or loses.
 
-    python tryvariants.py LIB FILE VARIANTS.py
+    python tryvariants.py LIB FILE VARIANTS.py      (FILE relative to the library's folder, e.g. client/ui_friends.cpp)
 
 VARIANTS.py (keep it in .work/) defines V = {name: [(old, new), ...]}: edits on the current tree
 file, each `old` occurring exactly once. The file is compiled alone (one VM, a few minutes for a
@@ -26,7 +26,9 @@ def main():
     lib, name, spec = sys.argv[1:4]
     importer.hold_lock()  # it edits a tree file and writes WORK
     variants = runpy.run_path(spec)['V']
-    real = [x for x in os.listdir(importer.dest(lib)) if x.lower() == name.lower()]
+    sub, base = os.path.split(name.replace('\\', '/'))
+    folder = os.path.join(importer.dest(lib), sub)
+    real = [os.path.join(sub, x) for x in os.listdir(folder) if x.lower() == base.lower()] if os.path.isdir(folder) else []
     if not real:
         raise SystemExit(f'{lib}/{name}: no such file in the tree')
     path = os.path.join(importer.dest(lib), real[0])
