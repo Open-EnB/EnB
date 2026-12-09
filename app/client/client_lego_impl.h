@@ -110,21 +110,21 @@ public:
 
 	// (the two values are nested types, each before its map: the client emits the members of vector<RefCountPtr<LegoClass> >
 	// (0x72ED10-0x72EF40) between the two maps')
-	class ChildData  // NAME 5 [ChildData] thunk: 3 of 3 slots: a child lego and the knob it hangs on
+	class ChildData  // NAME 5 thunk: 3 of 3 slots: a child lego and the knob it hangs on
 	{
 	public:
 		ChildData(void) {}					// 0x72C040  // NAME 5 thunk
 		RefCountPtr<LegoClass> Child;									// +0x00: the client's asserts '!child'  // NAME 2: what it holds
 		RefCountPtr<LegoKnobClass> Knob;								// +0x04: the client's asserts '!knob'  // NAME 2: what it holds
 	};
-	std::hash_map<std::string, ChildData> Children;			// +0x0C: the client's asserts
+	std::hash_map<std::string, ChildData> Children;			// +0x0C: the client's asserts  // NAME 5 assert: the client's 'Children.empty() && Orphans.empty()'
 	// The children of a lego that lost their knob, 0x18 bytes, vtable 0xB02FE8.
-	class ChildOrphanData : public RefCountClass  // NAME 5 [ChildOrphanData] thunk: 5 of 5 slots; the client's 'child_orphan_data' local
+	class ChildOrphanData : public RefCountClass  // NAME 5 thunk: 5 of 5 slots; the client's 'child_orphan_data' local
 	{
 	public:
 		std::vector<RefCountPtr<LegoClass> > Legos;						// +0x08  // NAME 3 agree qwen+sonnet: what it holds
 	};
-	std::hash_map<std::string, RefCountPtr<ChildOrphanData> > Orphans;	// +0x24: the client's asserts
+	std::hash_map<std::string, RefCountPtr<ChildOrphanData> > Orphans;	// +0x24: the client's asserts  // NAME 5 assert: the client's 'Children.empty() && Orphans.empty()'
 	LegoBoneNameClass Identifier;									// +0x3C  // NAME 3 agree qwen+sonnet: what it holds
 	int Unknown50;													// +0x50: the constructor's second argument  // NAME 1: neutral (D10)
 	int AssetId;													// +0x54: -1 until Init  // NAME 3 agree qwen+sonnet: Init's asset_id (the client's assert 'asset_id < 0')
