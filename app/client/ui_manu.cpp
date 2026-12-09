@@ -1871,9 +1871,9 @@ void ManufacturingInterface::Unknown_5B6D30()
 **	EXACT notes; most are the client's inline budget: it calls finds, casts or the tree checks out of line where this
 **	compile inlines them). The static __int64 0x5AF9D0 initialises is the filter request interval.
 */
-template UIManuListClass *Find<UIManuListClass>(DeltaContainer *root, const AuxDataName &name);	// D164: not the client's form; emits auxdata.h's find for the lists out of line (0x5B70C0, which the client's 0x5B16C0 calls) now that 0x5B5320's 'PreviousAttempts' find is 0x5B3580's set find (0x5B6DB0)
-template UIManuComponentsClass *Find<UIManuComponentsClass>(DeltaContainer *root, const AuxDataName &name);	// D164: not the client's form; emits auxdata.h's 'ManufactureTarget' find out of line (0x5B7050, which the client's 0x5B5CD0 calls)
-template UIManuTechLevelFilterClass *safe_cast<UIManuTechLevelFilterClass>(DeltaItem *);	// D164: emits the filter Cast out of line (0x5B7300, which the client's 0x5B4B10 calls)
+
+
+
 
 // 0x5B0BB0 is exact: retain a 256-byte label buffer, assign the player ID at its packet argument,
 // name the font-manager mesh input and copy sort values before their setters. All original callbacks
