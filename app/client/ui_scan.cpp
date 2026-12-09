@@ -548,8 +548,8 @@ void ScannerInterface::Unknown_88(ClientObjectClass *object)
 #include "..\shared\ro_funcs.h"	// Unknown_496AE0, Unknown_496730 (ro_funcs.cpp)
 
 
-template DeltaTemplate<DurationClass> *Find<DeltaTemplate<DurationClass> >(DeltaContainer *root, const AuxDataName &name);	// (instantiated here, under auto_inline(off): the client calls it out of line, 0x610290)
-template DeltaString *Find<DeltaString>(DeltaContainer *root, const AuxDataName &name);	// (instantiated here, under auto_inline(off): the client calls it out of line, 0x514BD0)
+
+
 // The interrupt display: the 'tsi08c' model on the scanner's 'BONE_INTER' bone, its progress display (+0x2C) and
 // the ability's name on 'MFD_INTERRUPT'; the faction line hidden meanwhile
 // Exact (W3e 2026-11-29): the clock through ClientClass::Get_Time (its return slot gives the client's mov eax, esp before the +0x10BC load), the
