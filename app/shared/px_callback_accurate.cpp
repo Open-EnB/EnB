@@ -217,20 +217,6 @@ PxAccurateBoxCallback::PxAccurateBoxCallback(PxObject *object, PxCallbackFunctio
 	Update();
 }
 
-// 0x44F5D0
-// (Overlap inlined, as in On_Exit 0x44F6E0: the box's owner through PxBox::Get_Owner() leaves Activate 0x44EF80 and erase 0x450D60 out of line as the client's)
-void PxAccurateBox::On_Enter(PxBox *box)
-{
-	Callback->Overlap(box, true);
-}
-
-// 0x44F6E0
-// (Overlap inlined)
-void PxAccurateBox::On_Exit(PxBox *box)
-{
-	Callback->Overlap(box, false);
-
-}
 // 0x44F8F0
 // (exact with Update's high corner as pos + Extent: the inlined copy's X sum then loads pos.X first, as the client)
 PxAccurateBoxCallback::PxAccurateBoxCallback(PxObject *object, const PxAccurateBoxCallback &src) :

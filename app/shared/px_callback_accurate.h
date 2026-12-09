@@ -87,8 +87,8 @@ public:
 	PxAccurateBox(PxObject *object, PxCallbackAccurate *callback) : PxBox(object), Callback(callback) {}	// NAME 2 [object, callback]: what it stores
 	PxAccurateBox(PxObject *object, const PxBox &src, PxCallbackAccurate *callback) : PxBox(object, src), Callback(callback) {}	// NAME 2 [src]: the copy's
 
-	virtual void On_Enter(PxBox *box);					// 0x44F5D0
-	virtual void On_Exit(PxBox *box);					// 0x44F6E0
+	virtual void On_Enter(PxBox *box) { Callback->Overlap(box, true); }	// 0x44F5D0 (Overlap inlined; in the class: the client emits it with On_Exit before ??_G at the vtable, not among the plain functions)  // NAME 2 builder [box 2 builder]: the PxBox virtual it overrides
+	virtual void On_Exit(PxBox *box) { Callback->Overlap(box, false); }	// 0x44F6E0 (Overlap inlined)  // NAME 2 builder [box 2 builder]: the PxBox virtual it overrides
 
 	PxCallbackAccurate *Callback;						// +0x20 (both accurate classes' boxes)  // NAME 2: its owner
 };
