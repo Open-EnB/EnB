@@ -20,7 +20,7 @@
 #include "vector3.h"
 
 class RadarSystemDataCacheClass;
-class DynamicMeshClass;
+class StarmapRenderObject;
 class TextureClass;
 
 class StarmapDataClass : public RadarIconDataClass  // NAME 5: the client's typeid name .PAVStarmapDataClass@@ (co_data.cpp's registry)
@@ -38,7 +38,7 @@ public:
 	Vector3 Get_Icon_Position();								// 0x7BEF20 (0x7B9DC0, 0x7C3830)  // NAME 5 thunk probable; was Get_Position
 
 	Vector3 LastPosition;								// +0x1C  // NAME 3 agree qwen+sonnet; was WorldPosition: what it holds
-	RefCountPtr<DynamicMeshClass> Mesh;					// +0x28  // NAME 2: what it holds
+	RefCountPtr<StarmapRenderObject> Mesh;					// +0x28: the top-view mesh (thunk order: ~RefCountPtr<StarmapRenderObject> 0x7BF7A0)  // NAME 2 builder
 	RefCountPtr<TextureClass> Texture;					// +0x2C  // NAME 3 agree qwen+sonnet: what it holds
 	float Radius;										// +0x30  // NAME 2: the object's slot +0x30
 	float LastSize;										// +0x34  // NAME 3 agree qwen+sonnet; was MeshSize: what it holds
