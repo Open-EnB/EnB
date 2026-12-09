@@ -38745,5 +38745,12 @@
   "symbol": "??_7NavLineClass@@6BRefCountClass@@@",
   "evidence": "slot 1 is ??_G NavLineClass 0x7B9C80 (thunk 0x40DFFD); 0x18 after NavLineClass's PersistClass table 0xB06308 (IMG2's lead, IMG3, run 2026-12-09-day)",
   "kind": "vtable"
+ },
+ {
+  "address": "0x94BBB0",
+  "symbol": "?Get_D3D_Surface_Level@TextureBaseClass@@QAEPAUIDirect3DSurface8@@I@Z",
+  "evidence": "DX8Wrapper::Set_Render_Target_With_Z 0x926A20 calls 0x94BBB0 for its TextureClass and for its ZTextureClass argument, and texture.obj has no second copy (ZTextureClass::Apply_New_Surface 0x94D1F0 runs to PixelSize 0x94D2B0): one non-virtual TextureBaseClass function, as Get_Texture_Memory_Usage 0x94C1D0 is (IMG3, run 2026-12-09-day)",
+  "kind": "function",
+  "replaces": "?Get_D3D_Surface_Level@TextureClass@@QAEPAUIDirect3DSurface8@@I@Z"
  }
 ]

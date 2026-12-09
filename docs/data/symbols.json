@@ -41108,7 +41108,7 @@
 {"address":"0x94BAD0","symbol":"?Is_Missing_Texture@TextureBaseClass@@QAE_NXZ","name":"TextureBaseClass::Is_Missing_Texture","kind":"function","source":"exact","length":33},
 {"address":"0x94BB00","symbol":"?Set_Texture_Name@TextureBaseClass@@QAEXPBD@Z","name":"TextureBaseClass::Set_Texture_Name","kind":"function","source":"exact","length":80},
 {"address":"0x94BB50","symbol":"?Get_Surface_Level@TextureClass@@QAEPAVSurfaceClass@@I@Z","name":"TextureClass::Get_Surface_Level","kind":"function","source":"exact","length":96},
-{"address":"0x94BBB0","symbol":"?Get_D3D_Surface_Level@TextureClass@@QAEPAUIDirect3DSurface8@@I@Z","name":"TextureClass::Get_D3D_Surface_Level","kind":"function","source":"exact","length":57},
+{"address":"0x94BBB0","symbol":"?Get_D3D_Surface_Level@TextureBaseClass@@QAEPAUIDirect3DSurface8@@I@Z","name":"TextureBaseClass::Get_D3D_Surface_Level","kind":"function","source":"named"},
 {"address":"0x94BBF0","symbol":"?Get_Priority@TextureBaseClass@@QAEIXZ","name":"TextureBaseClass::Get_Priority","kind":"function","source":"exact","length":15},
 {"address":"0x94BC00","symbol":"?Set_Priority@TextureBaseClass@@QAEII@Z","name":"TextureBaseClass::Set_Priority","kind":"function","source":"exact","length":24},
 {"address":"0x94BC20","symbol":"?Get_Reduction@TextureBaseClass@@QBEIXZ","name":"TextureBaseClass::Get_Reduction","kind":"function","source":"exact","length":83},

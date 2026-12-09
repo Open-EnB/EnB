@@ -208,7 +208,7 @@ public:
 	virtual TextureClass* As_TextureClass() { return NULL; }
 
 	IDirect3DTexture8* Peek_D3D_Texture() const { return (IDirect3DTexture8*)Peek_D3D_Base_Texture(); }
-
+	IDirect3DSurface8 *Get_D3D_Surface_Level(unsigned int level = 0);
 protected:
 
 	void Load_Locked_Surface();
@@ -335,7 +335,7 @@ public:
 
 	// Get the surface of one of the mipmap levels (defaults to highest-resolution one)
 	SurfaceClass *Get_Surface_Level(unsigned int level = 0);
-	IDirect3DSurface8 *Get_D3D_Surface_Level(unsigned int level = 0);
+
 	void Get_Level_Description( SurfaceClass::SurfaceDescription & desc, unsigned int level = 0 );
 	
 	// Filter and MIPmap settings:
@@ -399,7 +399,7 @@ public:
 
 	virtual void Apply(unsigned int stage);
 
-	IDirect3DSurface8 *Get_D3D_Surface_Level(unsigned int level = 0);
+
 	unsigned Get_Texture_Memory_Usage() const;
 
 private:
@@ -470,3 +470,7 @@ void Save_Texture(TextureClass * texture, ChunkSaveClass & csave);
 //       last the base's As_TextureClass (0x94B190)
 // EnB: class ZTextureClass (line 408 at the freeze): no CubeTextureClass or VolumeTextureClass (08/05/02 redesign; see
 //       above)
+// EnB: classes TextureClass, ZTextureClass (lines 338, 402 on 2026-12-09): Get_D3D_Surface_Level is one non-virtual
+//       TextureBaseClass function (0x94BBB0), as Get_Texture_Memory_Usage is: DX8Wrapper::Set_Render_Target_With_Z
+//       (0x926A20) calls it for the render target and for the ZTextureClass depth buffer; declared after
+//       Peek_D3D_Texture (line 211)

@@ -688,7 +688,7 @@ SurfaceClass *TextureClass::Get_Surface_Level(unsigned int level)
 //! Get D3D surface from mip level
 /*! 
 */
-IDirect3DSurface8 *TextureClass::Get_D3D_Surface_Level(unsigned int level)
+IDirect3DSurface8 *TextureBaseClass::Get_D3D_Surface_Level(unsigned int level)
 {
 	if (!Peek_D3D_Texture()) 
 	{
@@ -1545,22 +1545,22 @@ void ZTextureClass::Apply_New_Surface
 	surface->Release();
 }
 
-//**********************************************************************************************
-//! Get D3D surface from mip level
-/*! 
-*/
-IDirect3DSurface8* ZTextureClass::Get_D3D_Surface_Level(unsigned int level)
-{
-	if (!Peek_D3D_Texture()) 
-	{
-		WWASSERT_PRINT(0, "Get_D3D_Surface_Level: D3DTexture is NULL!\n");
-		return 0;
-	}
 
-	IDirect3DSurface8 *d3d_surface = NULL;
-	DX8_ErrorCode(Peek_D3D_Texture()->GetSurfaceLevel(level, &d3d_surface));
-	return d3d_surface;
-}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 //**********************************************************************************************
 //! Get texture memory usage
@@ -1688,3 +1688,7 @@ IDirect3DSurface8* ZTextureClass::Get_D3D_Surface_Level(unsigned int level)
 // EnB: ZTextureClass::Get_Texture_Memory_Usage (line 1569 on 2026-12-09): its lines blanked, not in the client: no
 //       caller, no copy of its bytes in client.exe, and texture.obj has no room for it between Apply_New_Surface
 //       0x94D1F0 and PixelSize 0x94D2B0; the declaration stays
+// EnB: ZTextureClass::Get_D3D_Surface_Level (line 1548 on 2026-12-09): its lines blanked: E&B has one
+//       TextureBaseClass::Get_D3D_Surface_Level (0x94BBB0, line 691, see texture.h), which
+//       DX8Wrapper::Set_Render_Target_With_Z (0x926A20) calls for both of its textures; texture.obj has no
+//       room for a ZTextureClass copy (Apply_New_Surface 0x94D1F0 is followed directly by PixelSize 0x94D2B0)

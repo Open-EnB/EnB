@@ -41113,7 +41113,7 @@ SYMBOLS = [
     (0x0094BAD0, 'TextureBaseClass__Is_Missing_Texture', 'function'),
     (0x0094BB00, 'TextureBaseClass__Set_Texture_Name', 'function'),
     (0x0094BB50, 'TextureClass__Get_Surface_Level', 'function'),
-    (0x0094BBB0, 'TextureClass__Get_D3D_Surface_Level', 'function'),
+    (0x0094BBB0, 'TextureBaseClass__Get_D3D_Surface_Level', 'function'),
     (0x0094BBF0, 'TextureBaseClass__Get_Priority', 'function'),
     (0x0094BC00, 'TextureBaseClass__Set_Priority', 'function'),
     (0x0094BC20, 'TextureBaseClass__Get_Reduction', 'function'),
