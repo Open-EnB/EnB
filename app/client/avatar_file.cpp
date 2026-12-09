@@ -7,7 +7,7 @@
 
 
 #include "avatar_file.h"
-#include "..\shared\auxdata\linearbu.h"
+#include "shared/auxdata/linearbu.h"
 #include "registry.h"
 #include "rawfile.h"
 #include "..\shared\unknown_login_data.h"

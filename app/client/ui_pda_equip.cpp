@@ -19,8 +19,8 @@
 #include "fontmanager.h"
 #include "local_interface_sort.h"
 #include "texture.h"
-#include "..\shared\auxdata\aux_roots_types.h"
-#include "..\shared\auxdata\auxdata.h"
+#include "shared/auxdata/aux_roots_types.h"
+#include "shared/auxdata/auxdata.h"
 #include "..\shared\g_assert.h"
 #include "ship_stats_display.h"
 #include "ship_equip_pip.h"
@@ -37,7 +37,7 @@ static Vector2i Unknown_BE5D28(0x100, 0x100);	// 0xBE5D28 (0x5D10A0), as starmap
 
 
 // (the set-field find by an AuxDataName: auxdata.h's Find_Valid; BD3, was this file's copy Unknown_Find_Valid)
-#include "..\shared\auxdata\delta_numbering.h"	// 0x5D32D0 numbers the int field's and the slot array's globals
+#include "shared/auxdata/delta_numbering.h"	// 0x5D32D0 numbers the int field's and the slot array's globals
 // @0x5D10C0
 PDAEquipInterface::PDAEquipInterface(SpaceClientClass *client) :
 	InventoryInterface(client, KIND_PDA_EQUIP),

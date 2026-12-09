@@ -1,9 +1,9 @@
 // radar_system_data_cache.cpp: one object's cached view for a radar pass (0x7BDFC0-0x7BE590); notes at the end
-#include "..\shared\auxdata\aux_decoration.h"	// RadarRange (0x7BE6xx reads it; T<bool>, T<float> numbered: CRT entry 656)
+#include "shared/auxdata/aux_decoration.h"	// RadarRange (0x7BE6xx reads it; T<bool>, T<float> numbered: CRT entry 656)
 #include <string>
 #include <float.h>
 #include "radar_system_data_cache.h"
-#include "..\shared\auxdata\permstr.h"	// (its PermStringInitClass static: 0x7BDF70, CRT entry 655)
+#include "shared/auxdata/permstr.h"	// (its PermStringInitClass static: 0x7BDF70, CRT entry 655)
 #include "co.h"
 #include "co_data.h"
 #include "navigation_data.h"

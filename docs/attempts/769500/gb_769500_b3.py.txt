@@ -1,0 +1,72 @@
+HYPOTHESIS = ("0x769500 (Go_Back_Step 0x769680's exact form as the lever): plain Step stores per case, the refresh flag "
+              "stored once after the switch; the step-1 cases grouped, case 0 apart, or all apart")
+FILE = 'app/client/tasks/tsk_login.cpp'
+SYMBOL = 'LoginTaskClass::Go_Next_Step'
+ADDRESS = 0x769500
+
+_lines = open(FILE, encoding='utf-8', newline='').read().split('\n')
+_first = _lines.index('void LoginTaskClass::Go_Next_Step()')     # 0-based index of line 646
+_last = _first
+while _lines[_last] != '}':
+    _last += 1
+OLD = '\n'.join(_lines[_first:_last + 1]) + '\n'
+FIRST_LINE = _first + 1
+NLINES = _last - _first + 1
+A1 = 669   # G_ASSERT(!Is_Registered_Character())
+A2 = 704   # the default's G_ASSERT
+
+
+def build(step1, compact=False):
+    out = ['void LoginTaskClass::Go_Next_Step()', '{', '\tif (Step < 16) {', '\t\tPrevious_Step = Step;', '\t\tswitch (Step) {']
+
+    def case(c, body):
+        if compact:
+            out.append('\t\t\tcase %d: %s break;' % (c, ' '.join(body)))
+        else:
+            out.append('\t\t\tcase %d:' % c)
+            out.extend('\t\t\t\t' + b for b in body)
+            out.append('\t\t\t\tbreak;')
+        out.append('')
+
+    def pad(target):
+        while FIRST_LINE + len(out) < target:
+            out.append('')
+        assert FIRST_LINE + len(out) == target, (target, FIRST_LINE + len(out))
+
+    if step1 == 'grouped':
+        out.extend('\t\t\tcase %d:' % c for c in (0, 7, 8, 9, 10, 11))
+        out.extend(['\t\t\t\tStep = 1;', '\t\t\t\tbreak;', ''])
+    elif step1 in ('case0', 'apart'):
+        case(0, ['Step = 1;'])
+    case(1, ['Step = 2;'])
+    out.extend(['\t\t\tcase 2:', '\t\t\t\tif (Characters[Selected].ID == 0) {', '\t\t\t\t\tStep = 3;', '\t\t\t\t\tbreak;',
+                '\t\t\t\t}'])
+    pad(A1)
+    out.extend(['\t\t\t\tG_ASSERT(!Is_Registered_Character());', '\t\t\t\tStep = 5;', '\t\t\t\tbreak;', ''])
+    case(3, ['Step = 4;'])
+    case(4, ['Step = 6;'])
+    case(5, ['Unknown_5C();'])
+    case(6, ['Step = 5;'])
+    if step1 == 'case0':
+        out.extend('\t\t\tcase %d:' % c for c in (7, 8, 9, 10, 11))
+        out.extend(['\t\t\t\tStep = 1;', '\t\t\t\tbreak;', ''])
+    elif step1 == 'apart':
+        for c in (7, 8, 9, 10, 11):
+            if compact:
+                out.append('\t\t\tcase %d: Step = 1; break;' % c)
+            else:
+                case(c, ['Step = 1;'])
+    out.append('\t\t\tdefault:')
+    pad(A2)
+    out.extend(['\t\t\t\tG_ASSERT(!"Unknown state in LoginTaskClass::Go_Next_Step");', '\t\t\t\tbreak;', '\t\t}',
+                '\t\tUnknown0014 = true;', '\t}', '}'])
+    assert len(out) <= NLINES, (len(out), NLINES)
+    out.extend([''] * (NLINES - len(out)))
+    return '\n'.join(out) + '\n'
+
+
+FORMS = {
+    'grouped': [(OLD, build('grouped'))],
+    'case0': [(OLD, build('case0'))],
+    'apart_compact': [(OLD, build('apart', compact=True))],
+}

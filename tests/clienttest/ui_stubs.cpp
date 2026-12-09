@@ -9,13 +9,13 @@
 #include <string>
 #include <vector>
 #include "clienttest.h"
-#include "..\..\..\app\client\unknown_signalbase.h"
+#include "..\..\..\app\shared\unknown_signalbase.h"
 #include "..\..\..\app\client\ui_chat_panel.h"
 #include "random.h"
 
 // ------------------------------------------------------------------------- the UI kit's SignalMap (intrface.cpp)
 
-// (the real SignalMap: app/client/signal_map.cpp; the per-file views of it are gone)
+// (the real SignalMap: app/shared/signal_map.cpp; the per-file views of it are gone)
 
 // ------------------------------------------------------------------------- ui_chat_panel.cpp's dispatcher and handler
 

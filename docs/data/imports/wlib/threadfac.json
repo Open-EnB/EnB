@@ -1,0 +1,22 @@
+{
+ "ambiguous": [],
+ "copy": "Z",
+ "description": "E&B's revision of Zero Hour matchbot's wlib/threadfac.cpp (0x8B52D0-0x8B5500, between streamer.cpp and wdebug.cpp; moved from app/client/unknown_8b5450.cpp): ThreadFactory (_beginthread, void __cdecl launchers) and Runnable (per-instance ThreadCount_ and CritSec_)",
+ "expected": {
+  "Z": 0
+ },
+ "headers_from": null,
+ "in_tree": [
+  "0x8B52D0",
+  "0x8B5360",
+  "0x8B53A0",
+  "0x8B53D0",
+  "0x8B5450",
+  "0x8B5480",
+  "0x8B54B0",
+  "0x8B54D0",
+  "0x8B54F0"
+ ],
+ "merged": [],
+ "name": "threadfac.cpp"
+}

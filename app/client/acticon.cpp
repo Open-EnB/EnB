@@ -6,10 +6,10 @@
 #include "vector3.h"
 #include "..\..\ww3d2\ww3d.h"
 #include "..\shared\g_assert.h"
-
+#include "vector.h"
 #include <stdio.h>
 #include "ini.h"
-
+static VectorClass<ActionIconClass *> Actions;				// 0xBE6000 (table 0xAFBC2C; action.ini's sections by number)  // NAME 2 builder: what Load_Actions 0x6766E0 fills
 ActionIconClass::ActionIconClass(int id, INIClass &ini, char *section) : IconClass(id, ini, section)  // NAME 2 builder
 {
 	int group = ini.Get_Int(section, "Group", 0); G_ASSERT((group >= 0) && (group < 256));
@@ -19,8 +19,8 @@ ActionIconClass::ActionIconClass(int id, INIClass &ini, char *section) : IconCla
 ActionIconClass::~ActionIconClass()  // NAME 2 builder
 {
 }
-#include "vector.h"
-static VectorClass<ActionIconClass *> Actions;				// 0xBE6000 (table 0xAFBC2C; action.ini's sections by number)  // NAME 2: what 0x6766E0 fills
+
+
 
 
 void Load_Actions(const char *filename)	// NAME 3 agree qwen+sonnet; was Unknown_6766E0

@@ -38711,5 +38711,46 @@
   "evidence": "thunk order: slot 0x412111's near part holds copy<const string *, string *> (ui_gm_edit_inv's one copy instance, chance 0.00024), copy<string *, string *> misses there and is on order at 0x433540 (slot 0x40D161); identical code (FO6, run 2026-12-09: symbols.json had the same name on two addresses, fnorder placed the wrong one)",
   "kind": "function",
   "replaces": "?copy@std@@YAPAV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@1@PAV21@00@Z"
+ },
+ {
+  "address": "0x565F60",
+  "symbol": "?Set_Window@ChatPanelInterface@@QAEXH@Z",
+  "evidence": "a 13-byte setter of +0xFC (mov eax,[esp+4]; mov [ecx+0xFC],eax; ret 4) in ui_chat_panel's run, called through its thunk 0x4105DC by the radio UIs (0x5E6A20, 0x5E85F0, 0x5E9910, 0x5EAF30); DynamicScreenMeshClass's Set_Aspect is 0x974BC0 (its vtable slot +0x1E8, +0xF4); the source's name, ui_chat_panel.h (IMG3, run 2026-12-09-day)",
+  "kind": "function",
+  "replaces": "?Set_Aspect@DynamicScreenMeshClass@@UAEXM@Z"
+ },
+ {
+  "address": "0x974BC0",
+  "symbol": "?Set_Aspect@DynamicScreenMeshClass@@UAEXM@Z",
+  "evidence": "retail's DynamicScreenMeshClass and Bitmap2DObjClass vtables hold 0x974BC0 at +0x1E8 (linkcheck: our Set_Aspect's slot); it stores +0xF4, beside Flip_Face 0x974BD0 in dynamesh's run; the client has no StreakLineClass (IMG2's lead, IMG3, run 2026-12-09-day)",
+  "kind": "function",
+  "replaces": "?Set_Merge_Abort_Factor@StreakLineClass@@QAEXM@Z"
+ },
+ {
+  "address": "0x966FB0",
+  "symbol": "?Intersect_Hierarchy_Sphere@IntersectionClass@@QAE_NPAVRenderObjClass@@PAVIntersectionResultClass@@@Z",
+  "evidence": "0x966F50 and 0x966FB0 differ only in the virtual they call per sub-object: 0x966F50 [edx+0xEC] (Intersect_Sphere_Quick), 0x966FB0 [edx+0xE8] (Intersect_Sphere), intersec.cpp's order (Quick first); symbols.json had the Quick name on both (IMG3, run 2026-12-09-day)",
+  "kind": "function",
+  "replaces": "?Intersect_Hierarchy_Sphere_Quick@IntersectionClass@@QAE_NPAVRenderObjClass@@PAVIntersectionResultClass@@@Z"
+ },
+ {
+  "address": "0xAE8754",
+  "symbol": "??_7Unknown_466920Class@@6BRefCountClass@@@",
+  "evidence": "slot 1 is ??_G Unknown_466920Class 0x4669A0 (thunk 0x409A16) and the table follows Unknown_466920Class's PersistClass table 0xAE873C by 0x18, as its MultiListObjectClass / PersistClass / RefCountClass layout; NavLineClass's RefCountClass table is 0xB06320 (IMG2's lead, IMG3, run 2026-12-09-day)",
+  "kind": "vtable",
+  "replaces": "??_7NavLineClass@@6BRefCountClass@@@"
+ },
+ {
+  "address": "0xB06320",
+  "symbol": "??_7NavLineClass@@6BRefCountClass@@@",
+  "evidence": "slot 1 is ??_G NavLineClass 0x7B9C80 (thunk 0x40DFFD); 0x18 after NavLineClass's PersistClass table 0xB06308 (IMG2's lead, IMG3, run 2026-12-09-day)",
+  "kind": "vtable"
+ },
+ {
+  "address": "0x94BBB0",
+  "symbol": "?Get_D3D_Surface_Level@TextureBaseClass@@QAEPAUIDirect3DSurface8@@I@Z",
+  "evidence": "DX8Wrapper::Set_Render_Target_With_Z 0x926A20 calls 0x94BBB0 for its TextureClass and for its ZTextureClass argument, and texture.obj has no second copy (ZTextureClass::Apply_New_Surface 0x94D1F0 runs to PixelSize 0x94D2B0): one non-virtual TextureBaseClass function, as Get_Texture_Memory_Usage 0x94C1D0 is (IMG3, run 2026-12-09-day)",
+  "kind": "function",
+  "replaces": "?Get_D3D_Surface_Level@TextureClass@@QAEPAUIDirect3DSurface8@@I@Z"
  }
 ]

@@ -14,7 +14,7 @@
 #ifndef __SKILL_ABILITY_DATA_PEEK_H
 #define __SKILL_ABILITY_DATA_PEEK_H
 
-#include "..\shared\auxdata\auxdata.h"
+#include "shared/auxdata/auxdata.h"
 #include "..\shared\g_assert.h"
 
 

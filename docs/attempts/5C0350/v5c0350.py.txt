@@ -1,0 +1,24 @@
+HYPOTHESIS = ("0x5C0350: LV lever 4 (named bool + early-return guard keeps VC6 from cross-jumping onto an earlier "
+              "return): the five return(\"\") tails the client keeps in place, ours merges")
+FILE = 'app/client/ui_mfd_extended_context_harvestable.cpp'
+SYMBOL = 'UIMFDExtendedContextHarvestableClass::Get_Line_Text'
+ADDRESS = 0x5C0350
+S = "\tif (slot == -1) {\n"
+P2 = "\t\treturn(\"\");\n\t}\n\tint id = Peek.Get_Item_Template_ID(slot);\n"
+I2 = P2 + "\tif (id == -2) {\n"
+P1 = "\t\treturn(\"\");\n\t}\n"
+I1 = P1 + "\tif (id == -1) {\n"
+Q = "\tif (quantity == 0) {\n"
+FORMS = {
+    'b_slot': [(S, "\tbool invalid = (slot == -1); if (invalid) {\n")],
+    'b_all': [(S, "\tbool invalid = (slot == -1); if (invalid) {\n"),
+              (I2, P2 + "\tbool unknown = (id == -2); if (unknown) {\n"),
+              (I1, P1 + "\tbool none = (id == -1); if (none) {\n"),
+              (Q, "\tbool empty = (quantity == 0); if (empty) {\n")],
+    'b_ids': [(I2, P2 + "\tbool unknown = (id == -2); if (unknown) {\n"),
+              (I1, P1 + "\tbool none = (id == -1); if (none) {\n")],
+    'b_one': [(S, "\tbool invalid = (slot == -1); if (invalid) {\n"),
+              (I2, P2 + "\tinvalid = (id == -2); if (invalid) {\n"),
+              (I1, P1 + "\tinvalid = (id == -1); if (invalid) {\n"),
+              (Q, "\tinvalid = (quantity == 0); if (invalid) {\n")],
+}

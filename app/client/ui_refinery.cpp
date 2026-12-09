@@ -13,7 +13,7 @@
 #include "control_keys_manager.h"
 #include "..\packets\pkmanufactureitemcatagorypacket.h"
 #include "..\shared\g_assert.h"
-#include "..\shared\auxdata\auxdata.h"
+#include "shared/auxdata/auxdata.h"
 #include "..\shared\money.h"
 #include "..\audio\soundlib.h"
 #include "fontmanager.h"	// FontSys, FontManagerClass (0xBE67C4) and fontdatabase.h's FontStringFilesClass (0xBE67BC)
@@ -203,7 +203,7 @@ void RefineryInterface::Deactivate()
 	sclient->Unknown_744560(0x1E);
 }
 
-#include "..\shared\auxdata\formula_entry.h"	// FormulaEntryClass, UIManuListClass, UIManuComponentsClass, UIManuTechLevelFilterClass (after auxdata.h; it includes aux_manu.h)
+#include "shared/auxdata/formula_entry.h"	// FormulaEntryClass, UIManuListClass, UIManuComponentsClass, UIManuTechLevelFilterClass (after auxdata.h; it includes aux_manu.h)
 
 
 
@@ -733,7 +733,7 @@ static std::string Unknown_5EE7F0(int validity)	// NAME 1: neutral (D10)  // NAM
 	return("");	// (the final return after the switch, unreachable: it gives the client's inline cuts; BD1)
 }
 
-#include "..\shared\auxdata\permstr.h"	// (its PermStringInitClass static: 0xBE5D89, initialised by 0x5EB7C0)
+#include "shared/auxdata/permstr.h"	// (its PermStringInitClass static: 0xBE5D89, initialised by 0x5EB7C0)
 
 /*
 ** Notes (RF1, 2026-11-09). The client's refinery window: ui_manu.cpp's manufacturing window cut down to one list (the

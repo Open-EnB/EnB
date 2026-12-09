@@ -4,7 +4,7 @@
 #include "dynamic_window_toggle.h"
 #include "gd_dynamicelement.h"
 #include "gadget_collection_interface.h"
-#include "unknown_signalbase.h"
+#include "..\shared\unknown_signalbase.h"
 #include "..\shared\g_assert.h"
 #include <algorithm>
 
@@ -64,7 +64,7 @@ ItemOptionObject::ItemOptionObject(const RefCountPtr<ClientItemPropertyOptionCla
 	static Vector2 min_size(24.0f, 0.0f);
 	static Vector2 button_size(16.0f, 16.0f);
 	std::vector<std::string> textures;
-	textures.size(); textures.size(); textures.size(); textures.size();	// dead reads: the client's inline budget (MemberCallback's constructor 0x536F40 out of line)
+	textures.size(); textures.size(); textures.size(); textures.size();	// device (D302): dead-read x4, holds 0x535CB0 0x536F40 (MemberCallback's constructor 0x536F40 out of line)
 	textures.push_back("if_check_off.tga");
 	textures.push_back("if_check_on.tga");
 	Toggle = ToggleButtonDynamicWindow::Create(textures, button_size, listener, 0);

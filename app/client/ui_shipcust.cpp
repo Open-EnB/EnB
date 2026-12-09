@@ -32,7 +32,7 @@
 #include "local_interface_sort.h"
 #include "fontmanager.h"
 #include "fontdatabase.h"
-#include "unknown_signalbase.h"
+#include "..\shared\unknown_signalbase.h"
 #include "..\main\unknown_4441e0.h"
 #include "..\dbgmgr\dbgmgr.h"
 #include "..\shared\ro_funcs.h"

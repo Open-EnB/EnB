@@ -9,13 +9,13 @@
 #include "active_iterators.h"
 
 // A timed callback (0x10 bytes in timer_manager.cpp, 0x4A0E60: the base's vtable 0xAEAA08, the destructor 0x4A0ED0,
-// slot +0x04 0x4A0EB0 'return true', slot +0x08 a shared 'return 0')
+// slot +0x04 0x4A0EB0 'return true', slot +0x08 _purecall 0x9CCD10: Execute is pure)
 class CallbackClass	// NAME 1: neutral (D10)
 {
 public:
 	virtual ~CallbackClass() {}
 	virtual bool Delete_When_Removed() { return(true); }	// +0x04: true deletes the callback once it is off the list  // NAME 3 agree qwen+sonnet: what it does
-	virtual bool Execute() { return(false); }			// +0x08: CallbackManager::Process runs it when it is due  // NAME 3 agree qwen+sonnet: what it does
+	virtual bool Execute() = 0;			// +0x08 (_purecall 0x9CCD10 in the client's table): CallbackManager::Process runs it when it is due  // NAME 3 agree qwen+sonnet: what it does
 };
 
 class CallbackManager	// NAME 5: the client's profile string 'CallbackManager::Process'

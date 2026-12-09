@@ -3,8 +3,8 @@
 #include "..\sclient.h"
 #include "..\..\shared\auxdata\aux_skill.h"
 #include "..\skillnam.h"
-#include "..\..\shared\auxdata\auxdata.h"
-#include "..\..\shared\auxdata\delta_item_array.h"
+#include "shared/auxdata/auxdata.h"
+#include "shared/auxdata/delta_item_array.h"
 #include "..\..\shared\auth_product.h"
 // (the set-field find by an AuxDataName: auxdata.h's Find_Valid; BD3, was this file's copy Unknown_Find_Valid)
 
@@ -85,7 +85,7 @@ std::vector<ClientItemPropertySpecialLineStruct> ClientItemPropertySpecialSkillR
 
 
 
-// Level through Get_Value(): the inline call spends the budget that keeps Cast 0x52F990 out of line, as the client's
+// Level through Get_Value() (a one-member accessor, real code: lever 3, D246 2026-12-09, provisional; with it Cast 0x52F990 stays out of line, as the client's)
 bool ClientItemPropertySpecialSkillRequirementClass::Is_Usable()
 {
 	AuxDataClass *aux_data = (AuxDataClass *)SpaceClient->AuxData;	// NAME 2 builder

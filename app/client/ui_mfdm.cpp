@@ -16,7 +16,7 @@
 #include "sphere.h"
 #include "aabox.h"
 #include "avatar_pip.h"
-#include "..\shared\auxdata\auxdata.h"
+#include "shared/auxdata/auxdata.h"
 #include "ui_mfd.h"
 #include "ui_mfd_extended_context.h"
 #include "..\shared\auth_product.h"

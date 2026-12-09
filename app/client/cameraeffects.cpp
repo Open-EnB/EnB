@@ -5,8 +5,8 @@
 #include "ww3d.h"
 #include "random.h"
 #include "client.h"
-#include "..\shared\auxdata\auxdata.h"	// Get_Milliseconds (0x6E32E0, 0x6E3F00)
-#include "..\shared\auxdata\delta_interpolator.h"
+#include "shared/auxdata/auxdata.h"	// Get_Milliseconds (0x6E32E0, 0x6E3F00)
+#include "shared/auxdata/delta_interpolator.h"
 #include "..\shared\unknown_490900.h"	// Unknown_491550 (the point snapped to whole device pixels)
 #include "..\shared\g_assert.h"
 #include "camera.h"
@@ -14,15 +14,15 @@
 #include "..\shared\auth_product.h"
 // The file's own generator (0x6E2BA0 constructs it at 0xBE67E8, seeded with rand(); only this file's effects call it)
 static Random2Class CameraEffectsRandom(rand());	// NAME 1: neutral (D10)
-#include "..\shared\auxdata\aux_shake.h"	// the shake's fields: T<float> numbered after CameraEffectsRandom (CRT entry 533)
-// The effects' base (table 0xAFFE6C, one slot: the shared return-false copy 0x9CCD10); each effect
+#include "shared/auxdata/aux_shake.h"	// the shake's fields: T<float> numbered after CameraEffectsRandom (CRT entry 533)
+// The effects' base (table 0xAFFE6C, one slot: _purecall 0x9CCD10, wwlib's Except.cpp); each effect
 // registers itself with the camera effects object it gets (that object's slot +0x10)
 class CameraEffectClass	// NAME 3 agree qwen+sonnet; was UnknownAFFE6CClass: neutral (D10)
 {
 public:
 	CameraEffectClass(CameraEffectsClass *owner);	// 0x6E3530 (SList's slot +0x10, 0x6E4250)  // NAME 1 [owner]: neutral
 	~CameraEffectClass();							// 0x6E3560 (inline in 0x6E2CC0: SList's slot +0x1C, 0x6E4440; not virtual)  // NAME 2 builder: the class's name
-	virtual bool Unknown_00() { return(false); }	// +0x00 (true while the effect still moves the camera)
+	virtual bool Unknown_00() = 0;					// +0x00 (true while the effect still moves the camera)  // NAME 1 neutral: the effects' per-frame step, its meaning only from the overrides
 	CameraEffectsClass *Owner;						// +0x04
 };
 
@@ -82,7 +82,7 @@ CameraEffectsClass::CameraEffectsClass(MainViewClass *view, SpaceClientClass *cl
 
 static inline void Unknown_Wrap(float &v) { while (v > 12.0f) v -= 12.0f; while (v < -12.0f) v += 12.0f; }	// NAME 1 neutral [v 1]: 0x6E2CC0's two loops per axis (inline there)	// device (D302): inline-layer, holds 0x6E2CC0 (DV3 2026-12-09: the loops written out residue 22, one loop over the axes 112)
 
-// (0x6E2CC0's camera move: the transform copied, Adjust_Translation by +0x18 with its Z cleared: the client's x87 order, d.X kept past d.Y's copy and Zt stored last; the per-axis wrap is an inline layer, the budget that keeps the four finds out of line)
+// (0x6E2CC0's camera move: the transform copied, Adjust_Translation by +0x18 with its Z cleared: the client's x87 order, d.X kept past d.Y's copy and Zt stored last; the per-axis wrap is Unknown_Wrap above, which keeps the four finds out of line)	// device (D302): inline-layer, holds 0x6E2CC0
 // 0x6E2CC0: the ship's 'Shake.Force*' and 'Shake.Damage' fields start a shake and a jitter; every effect adds to
 // +0x18 (the finished ones deleted), the camera moved by it (each axis wrapped into +-12, X / Y snapped to pixels)
 // and the bridge told of the hit

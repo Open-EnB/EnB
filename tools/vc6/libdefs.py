@@ -209,7 +209,11 @@ APP_YX_STRETCHES = {
 }
 APP_YX = {'app': ('input', 'fp', 'render')}
 APP_YX_EXCLUDE = ()
-APP_YX_EXTRA = ()
+APP_YX_EXTRA = (
+    # kernel.cpp 0x443020-0x4441B0 (fnorder 2 -> 1 with `++Iterator` in Run_One_Cycle): the client has wwprofile.h's
+    # ~WWProfileSampleClass 0x444160 behind every plain function, a PCH-creating unit's lag (FOB, 2026-12-09)
+    'app/kernel/kernel.cpp',
+)
 
 FILE_FLAGS = {('wwlib', 'rawfile.cpp'): vc6.DEFAULT_FLAGS + ' /GX'}
 for _p in [p for s in APP_YX['app'] for p in APP_YX_STRETCHES[s]] + list(APP_YX_EXTRA):

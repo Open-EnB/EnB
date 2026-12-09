@@ -748,7 +748,7 @@ StringInfo *FontDatabaseClass::Find_String(const char *name)
 }
 
 
-// NOT EXACT 0x6C3030: inline-budget, one row: at the inlined erase's second delete_node site the client calls the pair's ??_G(0) as at the first, ours inlines ~pair (push 1; call _Tidy); the deletion form is right (HT: dead reads after the erase collapse it). DEAD in retail: nothing that runs in client.exe calls or references it (callcount run 2026-12-05); retail's /incremental link kept it, our client's link drops it.
+// 0x6C3030. DEAD in retail: nothing that runs in client.exe calls or references it (callcount run 2026-12-05); retail's /incremental link kept it, our client's link drops it.
 void FontDatabaseClass::Remove_String(const char *name)
 {
 	if (name != NULL) {

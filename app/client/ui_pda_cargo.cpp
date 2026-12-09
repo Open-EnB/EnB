@@ -21,8 +21,8 @@
 #include "local_interface_sort.h"
 #include "..\packets\pkinventorymove.h"
 #include "..\audio\soundlib.h"
-#include "..\shared\auxdata\delta_money.h"	// Money and its field (auxdata.h does not include it)
-#include "..\shared\auxdata\auxdata.h"
+#include "shared/auxdata/delta_money.h"	// Money and its field (auxdata.h does not include it)
+#include "shared/auxdata/auxdata.h"
 #include "..\shared\g_assert.h"
 #include "..\shared\auth_product.h"
 #include "..\shared\ro_funcs.h"	// Unknown_496AE0 (ro_funcs.cpp)

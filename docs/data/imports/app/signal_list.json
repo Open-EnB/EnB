@@ -33,7 +33,7 @@
   "0x4F9320"
  ],
  "merged": [],
- "name": "client/signal_list.cpp",
+ "name": "shared/signal_list.cpp",
  "shared": [
   "0x42B250",
   "0x42B320",

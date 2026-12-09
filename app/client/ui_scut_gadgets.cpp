@@ -10,13 +10,13 @@
 #include "gadget.h"
 #include "gd_scut_proxy.h"
 #include "..\audio\soundlib.h"
-#include "..\shared\auxdata\permstr.h"	// (its PermStringInitClass static 0xBE5E1C, initialised by 0x613680, atexit 0x6136B0)
+#include "shared/auxdata/permstr.h"	// (its PermStringInitClass static 0xBE5E1C, initialised by 0x613680, atexit 0x6136B0)
 #include "..\shared\g_assert.h"
 #include "ini.h"
 #include "co.h"
 #include "ui_scut_gadgets.h"
 #include "..\shared\auth_product.h"
-#include "..\shared\unknown_8b4560.h"
+#include "..\..\libs\wwonline\wlib\unknown_8b4560.h"
 
 static const char *Shortcut_Ini_File = "shortcut.ini";	// 0xB88EA0  // NAME 3 agree qwen+sonnet; was ShortcutIni: what it holds
 // @0x6136D0

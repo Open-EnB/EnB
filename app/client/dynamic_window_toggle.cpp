@@ -1,7 +1,7 @@
 // Earth & Beyond client (reconstruction): app\Client\dynamic_window_toggle.cpp (__FILE__ 0xB76E1C). Notes at the end of the file.
 #include "dynamic_window_toggle.h"
 #include "gd_dynamicelement.h"
-#include "unknown_signalbase.h"
+#include "..\shared\unknown_signalbase.h"
 #include "..\..\ww3d2\assetmgr.h"
 #include "..\..\ww3d2\texture.h"
 #include "..\..\ww3d2\textureloader.h"
@@ -81,7 +81,7 @@ ToggleButtonDynamicWindow::ToggleButtonDynamicWindow(const std::vector< RefCount
 	GadgetId(-1)
 {
 	FAIL_IF(StateRenderObjects.empty()) return;
-	// (the gadget goes to Add_Gadget through the class's inline Get_Gadget() below: that inline spends the budget that keeps the elements' copy constructor 0x51E950 out of line, as the client's; NX7, D272)
+	// (the gadget goes to Add_Gadget through the class's Get_Gadget() below, a one-member accessor, real code: lever 3, D246 2026-12-09, provisional; with it the elements' copy constructor 0x51E950 stays out of line, as the client's; NX7)
 	Set_Render_Object(StateRenderObjects[0]);
 	GadgetId = collection->Get_Next_Gadget_Id();
 	Gadget = new DynamicWindowElementGadgetClass(*this);

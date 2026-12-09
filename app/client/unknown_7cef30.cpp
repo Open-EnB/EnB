@@ -598,7 +598,7 @@ bool SubsInterfaceClass::Apply_Pricing_Selection(const char *a, const char *b, c
 	request.Add_Param("screenname", a);
 	request.Add_Param("password", b);
 	request.Add_Param("reg-pricing-selection-id", c);
-	request.Add_Param("payment-type", payment_type); request.Query.max_size();	// D272: the dead read spends the top-level budget that sends the gt-pricing Add_Param out of line, as the client
+	request.Add_Param("payment-type", payment_type); request.Query.max_size();	// device (D302): dead-read, holds 0x7D9790 (the dead read spends the top-level budget that sends the gt-pricing Add_Param out of line, as the client)
 	if (code != NULL && strlen(code) != 0) {
 		request.Add_Param("reg-validation-code", code);
 	}

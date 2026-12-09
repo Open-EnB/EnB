@@ -10,10 +10,10 @@
 #include "intrface.h"
 #include "gadget.h"
 #include "..\audio\soundlib.h"
-#include "..\shared\auxdata\permstr.h"	// (its PermStringInitClass static: 0x5DBF70)
-#include "..\shared\auxdata\auxdata.h"
-#include "..\shared\auxdata\delta_numbering.h"
-#include "..\shared\auxdata\delta_interpolator.h"
+#include "shared/auxdata/permstr.h"	// (its PermStringInitClass static: 0x5DBF70)
+#include "shared/auxdata/auxdata.h"
+#include "shared/auxdata/delta_numbering.h"
+#include "shared/auxdata/delta_interpolator.h"
 #include "..\shared\g_assert.h"
 #include "..\shared\auth_product.h"
 // One gauge of the three (0x8C bytes, table 0xAF5CA0): gd_gauge.cpp's with the sound name of its low warning

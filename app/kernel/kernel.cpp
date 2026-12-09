@@ -334,7 +334,7 @@ bool KernelClass::Run_One_Cycle()
 			now = Get_Milliseconds();
 		}
 		if (Running_Task != NULL) {
-			Iterator++;
+			++Iterator;
 		}
 	}
 	Running_Task = NULL;

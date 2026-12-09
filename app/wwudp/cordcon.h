@@ -328,6 +328,4 @@ private:
 	void Add_Channels(int count);
 };
 
-unsigned int Cord_CRC(const unsigned char *data, int len, unsigned int crc);	// 0x8B3EC0 (wwonline)
-
 #endif

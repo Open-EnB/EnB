@@ -142,4 +142,40 @@ CriticalSectionClass::LockClass::~LockClass()
 	CriticalSection.Unlock();
 }
 
+// ----------------------------------------------------------------------------
+//
+//	C equivalent (a spin lock):
+//
+//		while (atomic_test_and_set_bit(&Flag, 0)) {	// set bit 0, return its old value, atomically
+//			ThreadClass::Switch_Thread();				// held by another thread: yield, then retry
+//		}
+//
+//	ts_lock is the LOCK prefix (0xF0) emitted as a raw byte, making `bts` (bit test and set) atomic.
+//
+void FastCriticalSectionClass::Thread_Safe_Set_Flag()
+{
+	volatile unsigned& nFlag=Flag;
+
+	#define ts_lock _emit 0xF0
+	assert(((unsigned)&nFlag % 4) == 0);
+
+	__asm mov ebx, [nFlag]
+	__asm ts_lock
+	__asm bts dword ptr [ebx], 0
+	__asm jc The_Bit_Was_Previously_Set_So_Try_Again
+	return;
+
+	The_Bit_Was_Previously_Set_So_Try_Again:
+	ThreadClass::Switch_Thread();
+	__asm mov ebx, [nFlag]
+	__asm ts_lock
+	__asm bts dword ptr [ebx], 0
+	__asm jc  The_Bit_Was_Previously_Set_So_Try_Again
+}
+
+// Earth & Beyond client (reconstruction): changes to Renegade's mutex.cpp
+// EnB: FastCriticalSectionClass::Thread_Safe_Set_Flag: defined here, moved from mutex.h's class body (see mutex.h's
+//       EnB block): the client's copy 0x9CEFF0 follows CriticalSectionClass::LockClass's dtor 0x9CEFD0 in this
+//       object's run, unthunked
+
 

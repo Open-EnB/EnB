@@ -124,11 +124,11 @@ it), **+0x08 Last_Run** (ms). Vtable **0xAE7614**, 18 slots; every task's vtable
 | +0x28 | 0x4440A0 (false) | Accept_Focus | S ('LoginTask: accepting focus.') |
 | +0x2C | 0x4440C0 (true) | Yield_Focus | S ('... yielding focus.', 'F* that! Not yielding focus.') |
 | +0x30 | 0x4440E0 | Run | S ('ClientTask::Run', 'LoginTask::Run', 'CordMgr::Run') |
-| +0x34 | 0x9CCD10 (0) | Get_Interval: ms between runs (the UDP task: 100) | C |
+| +0x34 | 0x9CCD10 (_purecall: pure) | Get_Interval: ms between runs (the UDP task: 100) | C |
 | +0x38 | 0x444100 | Pre_Run (the focused task only, before Run) | C |
 | +0x3C | 0x444120 | Render | S (label) |
 | +0x40 | 0x444140 (true) | Shutdown | S (label) |
-| +0x44 | 0x9CCD10 (false) | Delete_On_Remove: the kernel deletes it | C |
+| +0x44 | 0x9CCD10 (_purecall: pure) | Delete_On_Remove: the kernel deletes it | C |
 
 The task classes (every vtable in .rdata that starts with the base's slot 0 and has the base's
 layout; overridden slots listed):
@@ -155,8 +155,8 @@ give: the ticket step 0x768B00 is +0x4C (notes: +0x54), Go_Next_Step 0x769500 +0
 
 ## 4. The connection classes (app\common: connect.h, connect.cpp, udpconn.cpp, tcpconn.cpp)
 
-None of these classes has RTTI; the names below are descriptive (C) unless marked S. A shared
-`return 0` (0x9CCD10: `xor eax, eax; ret`) fills several base slots.
+None of these classes has RTTI; the names below are descriptive (C) unless marked S. wwlib's
+`_purecall` (0x9CCD10: `xor eax, eax; ret`, Except.cpp) fills the base's pure slots.
 
 **The connection base** (connect.h): vtable **0xB0850C**, constructor 0x820F90 (inlined: vtable,
 +0x04 a bool = 1), scalar deleting destructor 0x820FB0. Its slots 4-12 are small defaults at

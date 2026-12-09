@@ -1,4 +1,4 @@
-#include "..\shared\auxdata\permstr.h"	// Earth & Beyond client (reconstruction)
+#include "shared/auxdata/permstr.h"	// Earth & Beyond client (reconstruction)
 /*
 **	Original location: e:\build\beta\G\app\Client\sclient.cpp (client 0x7405E0-0x7429B0, the skeleton); SpaceClientClass (sclient.h). Notes at the end.
 */
@@ -90,8 +90,8 @@ void Unknown_74CA90(const char *ini);					// 0x74CA90 (sclient.cpp's attributed 
 
 
 
-#include "..\shared\auxdata\auxdata.h"			// Find: 0x74BFB0 (l.4183), 0x744560
-#include "..\shared\auxdata\aux_ship_player.h"			// (after auxdata.h: its Type_Name(int) for kv_pair.h, C2665 without); above proj_decal_manager.h: the client emits DeltaTemplate<HullPreviewStatusEnum> 0x755C60 before ~vector<ProjectedDecalAssetClass> 0x755CE0
+#include "shared/auxdata/auxdata.h"			// Find: 0x74BFB0 (l.4183), 0x744560
+#include "shared/auxdata/aux_ship_player.h"			// (after auxdata.h: its Type_Name(int) for kv_pair.h, C2665 without); above proj_decal_manager.h: the client emits DeltaTemplate<HullPreviewStatusEnum> 0x755C60 before ~vector<ProjectedDecalAssetClass> 0x755CE0
 
 #include "proj_decal_manager.h"						// ProjectedDecalAssetClass, ProjDecalManagerClass
 
@@ -258,7 +258,7 @@ void Unknown_74CA90(const char *ini);					// 0x74CA90 (sclient.cpp's attributed 
 // The camera manager's callback: SignalBaseClass::MemberCallback (unknown_signalbase.h; vtable 0xB032D8 over the base's
 // 0xAEDB58, RTTI 0xB9AC18 names the object's class SpaceClientClass): its members out of line, the destructor 0x758EF0,
 // 0x7593E0, 0x759400, 0x759420 (Event_Type), 0x759830 (Is_Equal), 0x7598B0 (Execute), 0x7599B0 (deleting destructor)
-#include "unknown_signalbase.h"
+#include "..\shared\unknown_signalbase.h"
 typedef SignalBaseClass::CallbackClass SClientCallbackBaseClass;	// NAME 1 [SClientCallbackBaseClass]: neutral (D10)
 typedef SignalBaseClass::MemberCallback<CameraModuleClass, SpaceClientClass, void (SpaceClientClass::*)(CameraModuleSignal *, CameraModuleClass *), CameraModuleSignal> SClientCallbackClass;	// NAME 1 [SClientCallbackClass]: neutral (D10)
 #include "cammod.h"
@@ -779,7 +779,7 @@ void SpaceClientClass::Unknown_7429B0()
 
 #include "..\shared\observer.h"					// Frame_Toggle
 
-#include "..\shared\auxdata\unknown_root_time.h"	// Get_Milliseconds 0x4A3B40
+#include "shared/auxdata/unknown_root_time.h"	// Get_Milliseconds 0x4A3B40
 
 
 
@@ -787,7 +787,7 @@ void SpaceClientClass::Unknown_7429B0()
 #include "gadget.h"										// 0x65F780: GadgetClass::Process_Input over the view's gadgets, as tsk_login.cpp
 
 #include "..\audio\soundlib.h"
-#include "..\shared\auxdata\delta.h"
+#include "shared/auxdata/delta.h"
 
 // 0x742B60 (in the client's order, after 0x7429B0; no assert line moves)
 int SpaceClientClass::Do_Frame(bool focused)
@@ -1182,7 +1182,7 @@ void SpaceClientClass::Unknown_744240(KernelEventClass event)	// NAME 1 neutral:
 }
 #pragma auto_inline(on)
 
-// (F7: exact with every walk as while (node && node->Next()), 0x7456B0's RenderStars set through MainViewClass's inline Set_Render_Stars (inlined at depth two it gives the client's eax / edx and this in edi) and the starbase test as the client's own Is_In_Space 0x744B60 inlined: that expansion spends the inline budget the dead InfluenceList.First_Valid() stood for, so the third list's Remove 0x7572E0 is called out of line with no device)
+// (F7: exact with every walk as while (node && node->Next()), 0x7456B0's RenderStars set through MainViewClass's inline Set_Render_Stars (inlined at depth two it gives the client's eax / edx and this in edi) and the starbase test as the client's own Is_In_Space 0x744B60 inlined; the third list's Remove 0x7572E0 is then called out of line, as the client's)
 // 0x744260 (after 0x744240, the client's order: no assert line moves; no asserts of its own)
 void SpaceClientClass::Process_AI()	// NAME 5 string: WWPROFILE "SClient::Process_AI"
 {
@@ -4370,7 +4370,7 @@ struct TestEffectStruct	// NAME 2: testeffects.ini's record
 // Unknown_BE7D80 (0xBE7D80) holds them: defined above with INIUsers, where the client's CRT table puts its initialiser
 #include "..\shared\unknown_4a1590.h"
 
-// (each lookup is an if / else of two whole braced statements: the client's FAIL_IF lines 4391 / 4426 / 4469 leave about eight source lines a lookup, and VC6 weighs both statements before it merges their calls, which is the inline budget that takes push_back's insert in (its four size() called) and both _Tidy of the knob's string, assign(ptr, n) called; the knob reads lego_name's buffer twice, no local)
+// (each lookup is an if / else of two whole braced statements: the client's FAIL_IF lines 4391 / 4426 / 4469 leave about eight source lines a lookup, and VC6 weighs both statements before it merges their calls (a statement shape, D303 source), which takes push_back's insert in (its four size() called) and both _Tidy of the knob's string, assign(ptr, n) called; the knob reads lego_name's buffer twice, no local)
 // 0x74CA90 (Load_INIs: testeffects.ini): one record per section but [Defaults], each entry from the section or [Defaults];
 // a zero duration is the distance over effect.ini's AmmoSpeed of its EFFECT-<descid>\Weapon Usage section
 void Unknown_74CA90(const char *filename)
@@ -4472,7 +4472,7 @@ void Unknown_74CA90(const char *filename)
 		Unknown_BE7D80.push_back(record);
 	}
 }
-#include "..\shared\auxdata\aux_roots_send.h"			// HullPreviewAuxDataClass (0x7518A0)
+#include "shared/auxdata/aux_roots_send.h"			// HullPreviewAuxDataClass (0x7518A0)
 // 0x74D570 (the player is in a group: one of GroupInfo.Members' first five has a name)
 bool SpaceClientClass::Is_In_Group()
 {
@@ -5294,7 +5294,7 @@ void SpaceClientClass::Unknown_750C20(int index)
 	}
 }
 
-// NOT EXACT: branch (masked residue 0, was 36): every exit an early return gives the client's code but one jump: VC6 joins the starbase call's exit to the object-NULL return block, the client to the end (0x751092 -> 0x7510E5); if / else forms join the end but lose the client's zero register in edi (35 rows); attempts.py show 0x750F70
+
 // 0x750F70 (cpacket.cpp: CLIENT_CHAT_EVENT 165, the sender and 2..15 by the channel): the channel's colour (+0x13CC)
 // goes to the sender's object, or in the starbase view to its interface
 void SpaceClientClass::Unknown_750F70(const char *name, int channel)	// NAME 1 neutral: a placeholder kept (sclient.h's; moved to the client's order only)
@@ -5312,13 +5312,13 @@ void SpaceClientClass::Unknown_750F70(const char *name, int channel)	// NAME 1 n
 		StarbaseInterface *starbase = (StarbaseInterface *)StarbaseView->Get_Starbase().Peek();	// NAME 2 builder: what it holds
 		if (!starbase) return;
 		starbase->Unknown_6425D0(sender.c_str(), color);
-		return;
+	} else {
+		ClientObjectClass *object = Find_Object(sender.c_str());	// NAME 2 builder
+		if (!object) {
+			return;
+		}
+		object->Unknown_700820(color);
 	}
-	ClientObjectClass *object = Find_Object(sender.c_str());	// NAME 2 builder
-	if (!object) {
-		return;
-	}
-	object->Unknown_700820(color);
 }
 
 #include "..\shared\avatar_desc.h"

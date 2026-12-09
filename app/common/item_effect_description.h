@@ -17,7 +17,7 @@
 #ifndef ITEM_EFFECT_DESCRIPTION_H  // NAME 1 [item_effect_description.h]: header name assumed from the client's item_effect_description.cpp
 #define ITEM_EFFECT_DESCRIPTION_H
 
-#include "..\shared/duration.h"
+#include "shared/duration.h"
 #include "effect_description.h"
 #include <string>
 #include <vector>

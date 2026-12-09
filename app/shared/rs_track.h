@@ -319,4 +319,17 @@ public:
 	AABoxClass ObjSpaceBoundingBox;											// +0xE8 (object space)  // NAME 3 agree qwen+sonnet; was UnknownE8: neutral (D10)
 };
 
+#include "cullsys.h"
+
+// 0x462690's CullingObject (vtable 0xAE871C: RefCountClass's Delete_This, the deleting destructor 0x463410). Declared
+// here, after RenderStateTrackerClass: the client emits its deleting destructor and destructor (0x463410, 0x463440) among
+// this header's precompiled inline bodies, after the tracker's (0x4633A0, 0x4633C0); declared in rs_track.cpp they follow their first user 0x462690
+class Unknown462690Class : public CullableClass	// NAME 1: neutral (D10)
+{
+public:
+	Unknown462690Class(RenderStateTrackerClass *owner) : Owner(owner), Flags(0) {}	// NAME 1 neutral [owner 2]: the class is a placeholder
+	RenderStateTrackerClass *Owner;			// +0x28  // NAME 3 agree qwen+sonnet: neutral (D10)
+	int Flags;					// +0x2C  // NAME 3 agree qwen+sonnet; was Unknown2C: neutral (D10)
+};
+
 #endif

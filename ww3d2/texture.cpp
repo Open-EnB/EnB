@@ -675,20 +675,20 @@ SurfaceClass *TextureClass::Get_Surface_Level(unsigned int level)
 //! Get surface description for a mip level
 /*!
 */
-void TextureClass::Get_Level_Description( SurfaceClass::SurfaceDescription & desc, unsigned int level )
-{
-	SurfaceClass * surf = Get_Surface_Level(level);
-	if (surf != NULL) {
-		surf->Get_Description(desc);
-	}
-	REF_PTR_RELEASE(surf);
-}
+
+
+
+
+
+
+
+
 
 //**********************************************************************************************
 //! Get D3D surface from mip level
 /*! 
 */
-IDirect3DSurface8 *TextureClass::Get_D3D_Surface_Level(unsigned int level)
+IDirect3DSurface8 *TextureBaseClass::Get_D3D_Surface_Level(unsigned int level)
 {
 	if (!Peek_D3D_Texture()) 
 	{
@@ -1545,39 +1545,39 @@ void ZTextureClass::Apply_New_Surface
 	surface->Release();
 }
 
-//**********************************************************************************************
-//! Get D3D surface from mip level
-/*! 
-*/
-IDirect3DSurface8* ZTextureClass::Get_D3D_Surface_Level(unsigned int level)
-{
-	if (!Peek_D3D_Texture()) 
-	{
-		WWASSERT_PRINT(0, "Get_D3D_Surface_Level: D3DTexture is NULL!\n");
-		return 0;
-	}
 
-	IDirect3DSurface8 *d3d_surface = NULL;
-	DX8_ErrorCode(Peek_D3D_Texture()->GetSurfaceLevel(level, &d3d_surface));
-	return d3d_surface;
-}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 //**********************************************************************************************
 //! Get texture memory usage
 /*! 
 */
-unsigned ZTextureClass::Get_Texture_Memory_Usage() const
-{
-	int size=0;
-	if (!Peek_D3D_Texture()) return 0;
-	for (unsigned i=0;i<Peek_D3D_Texture()->GetLevelCount();++i) 
-	{
-		D3DSURFACE_DESC desc;
-		DX8_ErrorCode(Peek_D3D_Texture()->GetLevelDesc(i,&desc));
-		size+=desc.Size;
-	}
-	return size;
-}
+
+
+
+
+
+
+
+
+
+
+
+
 
 // Earth & Beyond client (reconstruction): changes to Zero Hour's texture.cpp (frozen 2026-11-07 from importer.py)
 // EnB: Lines 75, 188 at the freeze: TextureBaseClass::Invalidate_Old_Unused_Textures (0x94B770): E&B keeps last
@@ -1682,3 +1682,13 @@ unsigned ZTextureClass::Get_Texture_Memory_Usage() const
 // EnB: TextureBaseClass::Set_D3D_Base_Texture (line 591 on 2026-12-09): its body blanked, not in the client: no caller,
 //       no copy of its bytes in client.exe, and texture.obj has no room for it (Invalidate 0x94BA10 is followed directly
 //       by Load_Locked_Surface 0x94BA80); the declaration stays
+// EnB: TextureClass::Get_Level_Description (line 678 on 2026-12-09): its lines blanked, not in the client: no caller,
+//       no copy of its bytes in client.exe, and texture.obj has no room for it (Get_Surface_Level 0x94BB50 is
+//       followed directly by Get_D3D_Surface_Level 0x94BBB0); the declaration stays
+// EnB: ZTextureClass::Get_Texture_Memory_Usage (line 1569 on 2026-12-09): its lines blanked, not in the client: no
+//       caller, no copy of its bytes in client.exe, and texture.obj has no room for it between Apply_New_Surface
+//       0x94D1F0 and PixelSize 0x94D2B0; the declaration stays
+// EnB: ZTextureClass::Get_D3D_Surface_Level (line 1548 on 2026-12-09): its lines blanked: E&B has one
+//       TextureBaseClass::Get_D3D_Surface_Level (0x94BBB0, line 691, see texture.h), which
+//       DX8Wrapper::Set_Render_Target_With_Z (0x926A20) calls for both of its textures; texture.obj has no
+//       room for a ZTextureClass copy (Apply_New_Surface 0x94D1F0 is followed directly by PixelSize 0x94D2B0)

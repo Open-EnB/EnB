@@ -20,7 +20,7 @@
 #include "..\shared\auth_product.h"
 #include "..\input\input.h"
 
-#include "..\shared\auxdata\unknown_root_time.h"	// Get_Milliseconds alone: the client's mclient.obj has no _PermStringInit initialiser (auxdata.h's permstr.h)
+#include "shared/auxdata/unknown_root_time.h"	// Get_Milliseconds alone: the client's mclient.obj has no _PermStringInit initialiser (auxdata.h's permstr.h)
 
 // The scripted movie view's link back to the movie client (vtable 0xB078D4, 8 bytes; Load_Movie makes it), as SpaceClientClass's
 // SClientMovieCallbackClass (sclient.h) is for SpaceClientClass

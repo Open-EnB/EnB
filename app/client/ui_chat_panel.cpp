@@ -1,5 +1,5 @@
 // Earth & Beyond client (reconstruction): app\Client\ui_chat_panel.cpp. Notes at the end of the file.
-#include "..\shared\auxdata\permstr.h"	// PermStringInit: the client's CRT stretch opens with it
+#include "shared/auxdata/permstr.h"	// PermStringInit: the client's CRT stretch opens with it
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>

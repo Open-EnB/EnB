@@ -1,7 +1,7 @@
 // Earth & Beyond client (reconstruction): app\Client\postate.cpp. Notes at the end of the file.
 #include "postate.h"
-#include "..\shared\auxdata\auxdata.h"
-#include "..\shared\auxdata\aux_roots_types.h"
+#include "shared/auxdata/auxdata.h"
+#include "shared/auxdata/aux_roots_types.h"
 #include "..\packets\pkupdate.h"
 #include "..\shared\g_assert.h"
 #include "sclient.h"
@@ -9,7 +9,7 @@
 #include "rendobj.h"
 #include "hermitespline.h"
 #include <stdlib.h>
-#include "..\shared\auxdata\delta_numbering.h"
+#include "shared/auxdata/delta_numbering.h"
 bool Unknown_B9489C = true;		// (0x716400 tests it)  // NAME 1: neutral (D10)
 bool Unknown_B9489D = true;		// NAME 1: neutral (D10)
 bool Unknown_B9489E = true;		// (the type 4 and 8 updates test it)  // NAME 1: neutral (D10)

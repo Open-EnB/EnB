@@ -13,9 +13,9 @@
 #include "fontdatabase.h"	// FontStringFilesClass at 0xBE67BC: the constructor / destructor load and unload fc_line_display.ini
 
 #include "fontmanager.h"	// FontSys, the text objects
-#include "..\shared\auxdata\auxdata.h"	// Find: 0x5A8350's 'Missions' (its copy 0x5AA9D0 sits in this object)
-#include "..\shared\auxdata\aux_mission.h"			// the mission classes before the skill's: 0x5AA540 numbers T<bool> first, 0x5AADA0 I<MissionStage>
-#include "..\shared\auxdata\aux_player.h"				// PlayerAuxDataClass, DeltaMissionClass, DeltaMissionStageClass (0x5A8350)
+#include "shared/auxdata/auxdata.h"	// Find: 0x5A8350's 'Missions' (its copy 0x5AA9D0 sits in this object)
+#include "shared/auxdata/aux_mission.h"			// the mission classes before the skill's: 0x5AA540 numbers T<bool> first, 0x5AADA0 I<MissionStage>
+#include "shared/auxdata/aux_player.h"				// PlayerAuxDataClass, DeltaMissionClass, DeltaMissionStageClass (0x5A8350)
 #include "..\audio\soundlib.h"		// SoundLibraryClass::Play_2D_Sound (0x5A8350's mission sounds)
 #include "ui_missn.h"				// Unknown_Strip_Tags (0x5C69D0)
 #include "control_keys_manager.h"	// ControlKeysManager: slots +0x70 / +0x74 call Add_Keys_To_List 0x71A960 / Remove_Keys_From_List 0x71AB40
@@ -313,7 +313,7 @@ void LineDisplayInterface::Remove_Control_Keys(ControlKeysManager *manager)
 
 
 
-// 0x5A69B0: the chat test reads the client through Get_Client() (the inline accessor's budget keeps insert(P, x) 0x5A8DD0 out of line, as the client)
+// 0x5A69B0: the chat test reads the client through Get_Client() (a one-member accessor, real code: lever 3, D246 2026-12-09, provisional; with it insert(P, x) 0x5A8DD0 stays out of line, as the client's)
 void LineDisplayInterface::Update_Render()
 {
 	Update_Mission_Messages();

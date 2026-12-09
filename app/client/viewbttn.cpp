@@ -1,5 +1,5 @@
 // Earth & Beyond client (reconstruction): app\client\viewbttn.cpp (__FILE__ 0xB91D5C). Notes at the end of the file.
-#include "..\shared\auxdata\permstr.h"	// PermStringInit: the client's CRT stretch opens with it
+#include "shared/auxdata/permstr.h"	// PermStringInit: the client's CRT stretch opens with it
 #include <stddef.h>
 #include "viewbttn.h"
 #include "radar_system.h"

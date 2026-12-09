@@ -298,12 +298,15 @@ def preprocess(rel, work):
         stamp = _stamp()
         objdir = f'{vc6.WORK}{BS}ks_{stamp}'
         cmd = [libdefs.flags_for([path]), '/P'] + [f'/I "{f}"' for f, _ in incs] \
+            + [f'/I "{f}"' for f in vc6.alias_includes(REPO)] \
             + [f'/D "{d}"' for d in app['defines']] + [f'"{f}"' for f, _ in srcs]
         rsp = _rsp(cmd, stamp)
         out = os.path.join(work, 'pp')
         shutil.rmtree(out, ignore_errors=True)
-        text = _run_and_fetch(list(setup) + [f'mkdir "{objdir}"', f'cd /d "{objdir}"', f'cl @"{rsp}"'], objdir, '*.i',
-                              stamp, out)
+        # cl runs in the project folder (_alias_setup's cd: the relative /I folders, D283); /P writes the .i there
+        stem = os.path.splitext(os.path.basename(path))[0]
+        text = _run_and_fetch(list(setup) + [f'mkdir "{objdir}"', f'cl @"{rsp}"', f'move /y "{stem}.i" "{objdir}" >nul'],
+                              objdir, '*.i', stamp, out)
         vc6.ssh(f'cmd /c del "{rsp}"', check=False)
     got = [f for f in os.listdir(out) if f.lower().endswith('.i')] if os.path.isdir(out) else []
     if len(got) != 1:

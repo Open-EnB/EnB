@@ -3,14 +3,14 @@
 #include <string>
 #include <stdio.h>
 #include "..\shared\g_assert.h"
-#include "..\shared\auxdata\permstr.h"	// (its PermStringInitClass static: 0x68B320, CRT entry 476)
+#include "shared/auxdata/permstr.h"	// (its PermStringInitClass static: 0x68B320, CRT entry 476)
 #include "inv_manu_render.h"
 #include "rendobj.h"
 #include "fontmanager.h"
-#include "..\shared\auxdata\aux_shipinv.h"	// the ship inventory's and item constructors (0x68BE10 / 0x68BE50 number them)
+#include "shared/auxdata/aux_shipinv.h"	// the ship inventory's and item constructors (0x68BE10 / 0x68BE50 number them)
 #include "inv_data_peek.h"	// InvDataPeekClass (InvDataClass::Unknown_688830)
 #include "client.h"	// ItemTemplateClass (Get_Icon_Texture 0x831840, Name, TechLevel)
-#include "..\shared\auxdata\aux_item.h"	// the item family's constructors
+#include "shared/auxdata/aux_item.h"	// the item family's constructors
 #include "inv_data.h"	// InvDataClass (Unknown_688830 / 688850) and slot_data.h's SlotDataClass (Unknown_10)
 
 #include "..\shared\ro_funcs.h"	// Unknown_496730, Unknown_496AE0, Unknown_496110

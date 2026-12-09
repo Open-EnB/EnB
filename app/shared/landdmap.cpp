@@ -486,17 +486,8 @@ void DisplacementMapLandClass::Release_Cells(void)
 	delete [] Cells;
 	Cells = NULL;
 }
-// NAME 1: unknown; the client inlines it into 0x468920: a corner and the point one unit above it
-static inline void Set_Pair(Vector3 &lo, Vector3 &hi, const Vector3 &v)
-{
-	float y = v.Y;	// NAME 2 builder
-	lo = Vector3(v.X, y, v.Z);
-	hi = Vector3(v.X, y, v.Z + 1.0f);
-}
-// NOT EXACT 0x468920: frame (0x8C, the client 0x90: the client keeps X on the FPU and Y in a spare slot for the upper point
-// instead of reloading them, and holds the cell counter in memory; masked residue 138 -> 38 rows, 18 with registers
-// masked). The corner indices are 16-bit products (imul bx, di); the position is copied as a POD (integer moves)
-// and the corner picked through an if-chain on k (an inlined accessor, the client's own shape)
+// 0x468920: the corner indices are 16-bit products (imul bx, di); the position is copied as a D3DXVECTOR3 (integer moves),
+// picked through an if-chain on k, and the upper/lower points built with D3DXVECTOR3::operator+
 void DisplacementMapLandClass::Build_Cells(void)
 {
 	Release_Cells();
@@ -512,39 +503,40 @@ void DisplacementMapLandClass::Build_Cells(void)
 			cell++;
 		}
 	}
-	float *verts;
-	VertexBuffer->Lock(0, VertexCount * 0x34, (BYTE **)&verts, 0);
+	LandDMapVertexStruct *verts;	// NAME 2 builder
+	VertexBuffer->Lock(0, VertexCount * sizeof(LandDMapVertexStruct), (BYTE **)&verts, 0);
 	for (int i = 0; i < CellCount; i++) {
 		// the four corners, then the four one unit up
-		Vector3 points[8];
+		D3DXVECTOR3 points[8];	// NAME 2 builder
 		for (int k = 0; k < 4; k++) {
-			D3DVECTOR p;
-			if (k == 0) p = *(const D3DVECTOR *)(verts + Cells[i].Corner[0] * 13);
-			else if (k == 1) p = *(const D3DVECTOR *)(verts + Cells[i].Corner[1] * 13);
-			else if (k == 2) p = *(const D3DVECTOR *)(verts + Cells[i].Corner[2] * 13);
-			else if (k == 3) p = *(const D3DVECTOR *)(verts + Cells[i].Corner[3] * 13);
-			Set_Pair(points[k], points[k + 4], Vector3(p.x, p.y, p.z));
+			D3DXVECTOR3 p;	// NAME 2 builder
+			if (k == 0) p = verts[Cells[i].Corner[0]].Position;
+			else if (k == 1) p = verts[Cells[i].Corner[1]].Position;
+			else if (k == 2) p = verts[Cells[i].Corner[2]].Position;
+			else if (k == 3) p = verts[Cells[i].Corner[3]].Position;
+			points[k] = p + D3DXVECTOR3(0.0f, 0.0f, 0.0f);
+			points[k + 4] = p + D3DXVECTOR3(0.0f, 0.0f, 1.0f);
 		}
 		Unknown_468BE0(Cells[i].Box, points);
 	}
 	VertexBuffer->Unlock();
 }
 
-void DisplacementMapLandClass::Unknown_468BE0(AABoxClass &box, const Vector3 *points)
+void DisplacementMapLandClass::Unknown_468BE0(AABoxClass &box, const D3DXVECTOR3 *points)	// NAME 1 neutral [box 2, points 2]: unknown
 {
-	float minx = points[0].X;
-	float maxx = points[0].X;
-	float miny = points[0].Y;
-	float maxy = points[0].Y;
-	float minz = points[0].Z;
-	float maxz = points[0].Z;
+	float minx = points[0].x;	// NAME 2 builder
+	float maxx = points[0].x;	// NAME 2 builder
+	float miny = points[0].y;	// NAME 2 builder
+	float maxy = points[0].y;	// NAME 2 builder
+	float minz = points[0].z;	// NAME 2 builder
+	float maxz = points[0].z;	// NAME 2 builder
 	for (int i = 1; i < 8; i++) {
-		if (minx > points[i].X) minx = points[i].X;
-		if (maxx < points[i].X) maxx = points[i].X;
-		if (miny > points[i].Y) miny = points[i].Y;
-		if (maxy < points[i].Y) maxy = points[i].Y;
-		if (minz > points[i].Z) minz = points[i].Z;
-		if (maxz < points[i].Z) maxz = points[i].Z;
+		if (minx > points[i].x) minx = points[i].x;
+		if (maxx < points[i].x) maxx = points[i].x;
+		if (miny > points[i].y) miny = points[i].y;
+		if (maxy < points[i].y) maxy = points[i].y;
+		if (minz > points[i].z) minz = points[i].z;
+		if (maxz < points[i].z) maxz = points[i].z;
 	}
 	float cx = (maxx - minx) * 0.5f + minx;
 	box.Center.X = cx;
@@ -589,8 +581,9 @@ void DisplacementMapLandClass::Unknown_468D50(void)
 **	0x4688F0 (inlined in the dtor, 0x467A50 and 0x468920), two empty members 0x467E00 / 0x467E20 (D99 rows) and the box
 **	around eight points 0x468BE0 (six float extremes, the centre through float locals, fabs), the buffers' builder
 **	0x467A50 (16-bit index products, a D3DX vertex struct, each lock pointer in its own block), the box against the
-**	side planes 0x468760 (one test per axis, the far corner a D3DXVECTOR4, the sums as the client adds them). Functional,
-**	NOT EXACT (0x468240, Matrox only, never run): the draw's helpers 0x468240, 0x468920 (0x468D50 and the draw 0x466F60 are exact).
+**	side planes 0x468760 (one test per axis, the far corner a D3DXVECTOR4, the sums as the client adds them) and
+**	Build_Cells 0x468920 (D3DXVECTOR3 points[8] built with p + D3DXVECTOR3(0,0,0) and p + D3DXVECTOR3(0,0,1)). Functional,
+**	NOT EXACT (0x468240, Matrox only, never run): 0x468240 (0x468920, 0x468D50 and the draw 0x466F60 are exact).
 **	Compiled with /YX as the render stretch (libdefs.APP_YX_STRETCHES) and <d3dx8.h> first: the client emits D3DXVECTOR4's
 **	constructor 0x468730 behind its first user 0x468240 and Vector4's 0x468E70 (Render's Matrix3D rows) behind the last
 **	plain function; only a precompiled header holding d3dx8.h ahead of dx8wrapper.h's vector4.h gives both (plain: 0x468E70

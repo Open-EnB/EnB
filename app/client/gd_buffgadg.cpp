@@ -12,7 +12,7 @@
 #include "fontmanager.h"
 #include "buff_database.h"
 #include "..\shared\g_assert.h"
-#include "..\shared\duration.h"
+#include "shared/duration.h"
 #include "..\..\ww3d2\ww3d.h"
 #include "..\..\wwmath\vector2.h"
 

@@ -4,8 +4,8 @@
 #include "option.h"
 #include "ini.h"
 #include "..\packets\pkgalaxymap.h"
-#include "..\shared\auxdata\linearbu.h"
-#include "..\shared\auxdata\bitset.h"
+#include "shared/auxdata/linearbu.h"
+#include "shared/auxdata/bitset.h"
 #include "..\shared\g_assert.h"
 // 0x7A4830
 GalaxyMapClient::GalaxyMapClient() :

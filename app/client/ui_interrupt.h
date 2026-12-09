@@ -5,7 +5,7 @@
 #define UI_INTERRUPT_H
 
 #include "sclient.h"		// ui_cpit.h's ObjectWatchClass (interim placement, D137)
-#include "..\shared\duration.h"
+#include "shared/duration.h"
 #include "..\common\interrupt_defs.h"
 
 class ScannerInterface;

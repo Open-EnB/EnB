@@ -1,7 +1,7 @@
 // Earth & Beyond client (reconstruction): the signals: SignalBaseClass and its member callbacks, SignalList (callbacks
 // by event type) and SignalMap (callbacks by sender), complete: every field and every virtual slot (the code is
 // unknown_signalbase.cpp 0x4F7930-0x4F7EF0, signal_list.cpp 0x4F7EF0-0x4F9350, signal_map.cpp 0x4F9350-0x4F9BF0, all
-// exact). The header's name is neutral (no __FILE__ names it; interim placement, D137).
+// exact). PLACEMENT: provisional (D137): moved to app/shared by link order (0x4F7930-0x4F9BF0 between shipcust_desc.cpp and split_string.cpp); no __FILE__ names the header.
 #ifndef UNKNOWN_SIGNALBASE_H  // NAME 1 [unknown_signalbase.h]: neutral header name (D10)
 #define UNKNOWN_SIGNALBASE_H
 

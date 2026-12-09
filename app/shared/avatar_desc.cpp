@@ -14,7 +14,7 @@
 #include "g_assert.h"
 #include "..\..\wwlib\ini.h"
 #include "..\..\wwlib\point.h"
-#include "kv_acc_array.h"
+#include "shared/kv_acc_array.h"
 INIClass AvatarDescriptionClass::AvatarDefinitions;	// 0xBE55D8  // NAME 2: avatardef.ini (initialiser 0x4BE970, before the constructors; atexit 0x4BE9A0 guarded: a static member)
 // 0x4BEB50
 AvatarDescriptionClass::AvatarDescriptionClass()

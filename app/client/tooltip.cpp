@@ -11,13 +11,13 @@
 
 #include "gadget.h"
 #include "local_interface_sort.h"
-#include "unknown_signalbase.h"
+#include "..\shared\unknown_signalbase.h"
 #include "option.h"
 #include "tasks\tsk_login.h"
 #include "..\packets\pkgadget.h"
 #include "..\shared\g_assert.h"
 #include "aabox.h"
-#include "..\shared\auxdata\unknown_root_time.h"	// Get_Milliseconds alone: the client's tooltip.obj has no _PermStringInit initialiser (auxdata.h's permstr.h)
+#include "shared/auxdata/unknown_root_time.h"	// Get_Milliseconds alone: the client's tooltip.obj has no _PermStringInit initialiser (auxdata.h's permstr.h)
 #include "..\input\input.h"	// Unknown_42EC60
 
 

@@ -1,8 +1,8 @@
 // Earth & Beyond client (reconstruction): app\Client\client_lego_root.cpp. Notes at the end of the file.
 #include "client_lego_root.h"
 #include "co.h"
-#include "..\shared\auxdata\aux_lego.h"
-#include "..\shared\auxdata\auxdata.h"
+#include "shared/auxdata/aux_lego.h"
+#include "shared/auxdata/auxdata.h"
 // The assert text !AuxData->Is_Valid() calls DeltaItem::Is_Valid(), delta.h's inline member (with Is_Changed)
 // (this line kept for the FAIL_IF line numbers below: it held a #define of Is_Valid() before the member)
 // Get_Size() is DeltaContainer's member (delta.h), as the FAIL_IF text 0xB95290 names it

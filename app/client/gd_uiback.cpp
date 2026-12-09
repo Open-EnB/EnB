@@ -2,7 +2,7 @@
 #include <math.h>
 #include <string>
 #include "gd_uiback.h"
-#include "unknown_signalbase.h"
+#include "..\shared\unknown_signalbase.h"
 #include "rendobj.h"
 #include "aabox.h"
 #include "wwmath.h"

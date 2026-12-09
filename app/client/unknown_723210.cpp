@@ -1,6 +1,6 @@
 // Earth & Beyond client (reconstruction): app\client\unknown_723210.cpp (NAME 1: interim, D137), the client-side
 // robot of unknown_723210.h. Notes at the end.
-#include "..\shared\auxdata\permstr.h"	// PermStringInit: the client's CRT stretch opens with it
+#include "shared/auxdata/permstr.h"	// PermStringInit: the client's CRT stretch opens with it
 #include <stdlib.h>
 #include "unknown_723210.h"
 #include "sclient.h"

@@ -111,6 +111,18 @@ class ScanTest(unittest.TestCase):
         self.assertEqual([(r['address'], r['lines'], r['found']) for r in rows],
                          [('0x401000', [5], 'code: after return x1')])
 
+    def test_if0_block_is_one_dead_read(self):
+        # item 0b (c): any call in a never-taken block spends the budget; the whole block is the device
+        src = ('// 0x401000\nvoid f()\n{\n\ta = 1; if (0) { ini.Get_Int(s, "x", 0); } if (false) { g(); h(); }\n'
+               '\tif (b) { c = 2; }\n}\n')
+        td = tempfile.mkdtemp(prefix='budgetdev_')
+        p = os.path.join(td, 'b.cpp')
+        with open(p, 'w', newline='\n') as f:
+            f.write(src)
+        rows = [r for r in B.scan_file(p, 'app/b.cpp', {0x401000}, set(), {}) if r['kind'] == 'dead-read']
+        self.assertEqual([(r['lines'], r['found']) for r in rows], [([4], 'code: if (0) x2')])
+        self.assertEqual(rows[0]['items'], ['if (0) { ini.Get_Int(s, "x", 0); }', 'if (false) { g(); h(); }'])
+
     def test_near_misses_group_a_pragma_pair(self):
         rows = [{'kind': 'auto-inline', 'file': 'a.cpp', 'address': '0x401000', 'function': 'f', 'lines': [3],
                  'spans': [[10, 30], [90, 110]], 'held': ['0x402000']},

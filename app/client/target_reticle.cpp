@@ -16,8 +16,8 @@
 #include "fontmanager.h"
 #include "fontdatabase.h"
 #include "..\shared\g_assert.h"
-#include "..\shared\auxdata\auxdata.h"
-#include "..\shared\auxdata\delta_interpolator.h"
+#include "shared/auxdata/auxdata.h"
+#include "shared/auxdata/delta_interpolator.h"
 #include "..\shared\auth_product.h"
 #include "..\shared\ro_funcs.h"	// Unknown_496AE0
 #include "distance_calc_client.h"	// 0x7E6060 / 0x7E6130

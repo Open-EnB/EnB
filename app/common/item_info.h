@@ -119,8 +119,8 @@ public:
 	std::string Get_Delta();																			// 0x841410 ('id:value' per field, the text Apply_Delta reads)  // NAME 2: what it returns
 	void Apply_Delta(const std::string &delta);															// 0x8417B0 (applies an encoded delta)  // NAME 2: what it does; NAME 1 [delta]
 
-	const ItemEffectDescriptionClass &Get_Activated_Effects() const { return(ActivatedEffects); }	// NAME 3 agree qwen+sonnet: its member; an inline layer the client spends budget on
-	const ItemEffectDescriptionClass &Get_Equip_Effects() const { return(EquipEffects); }			// NAME 2: its member; an inline layer the client spends budget on
+	const ItemEffectDescriptionClass &Get_Activated_Effects() const { return(ActivatedEffects); }	// (a one-member accessor, real code: lever 3, D246 2026-12-09, provisional; 0x527F40 reads it)  // NAME 3 agree qwen+sonnet: its member
+	const ItemEffectDescriptionClass &Get_Equip_Effects() const { return(EquipEffects); }			// (a one-member accessor, real code: lever 3, D246 2026-12-09, provisional; 0x527F40 reads it)  // NAME 2: its member
 
 	std::vector<ItemFieldStruct> Fields;																// +0x08 (the client's 'Fields.size()')
 	unsigned char EnumMapping[NUM_ITEM_INFO];															// +0x18 (the client's 'EnumMapping[iteminfo]': the field's index in Fields, 0xFF: none)

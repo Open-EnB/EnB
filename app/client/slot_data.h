@@ -18,7 +18,7 @@
 #include <vector>
 #include "refcount.h"
 #include "ui_cpit.h"
-#include "unknown_signalbase.h"
+#include "..\shared\unknown_signalbase.h"
 
 class InvDataClass;
 class SkillDataClass;

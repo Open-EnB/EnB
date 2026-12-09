@@ -4,7 +4,7 @@
 #include <stdio.h>
 #include <string.h>
 
-#include "..\shared\duration.h"	// Clamp_Int (the value constructor's clamp: duration.h, line 205)
+#include "shared\duration.h"	// Clamp_Int (the value constructor's clamp: duration.h, line 205)
 
 MessageLinePacketClass::MessageLinePacketClass(char *string, char *ephemeral_type, __int64 time_ms, int display_priority) :
 	String(nstrdup(string)),

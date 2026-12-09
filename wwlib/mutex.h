@@ -130,26 +130,7 @@ class FastCriticalSectionClass
 	//	Why assembly: VC6 had no intrinsic for an atomic bit test-and-set (modern MSVC:
 	//	_interlockedbittestandset).
 	//
-	void Thread_Safe_Set_Flag()
-	{
-		volatile unsigned& nFlag=Flag;
-
-		#define ts_lock _emit 0xF0
-		assert(((unsigned)&nFlag % 4) == 0);
-
-		__asm mov ebx, [nFlag]
-		__asm ts_lock
-		__asm bts dword ptr [ebx], 0
-		__asm jc The_Bit_Was_Previously_Set_So_Try_Again
-		return;
-
-		The_Bit_Was_Previously_Set_So_Try_Again:
-		ThreadClass::Switch_Thread();
-		__asm mov ebx, [nFlag]
-		__asm ts_lock
-		__asm bts dword ptr [ebx], 0
-		__asm jc  The_Bit_Was_Previously_Set_So_Try_Again
-	}
+	void Thread_Safe_Set_Flag();
 
 	WWINLINE void Thread_Safe_Clear_Flag()
 	{
@@ -187,3 +168,6 @@ public:
 // Earth & Beyond client (reconstruction): changes to Renegade's mutex.h (frozen 2026-11-07 from importer.py)
 // EnB: class FastCriticalSectionClass (line 133 at the freeze): C-equivalent comment for the inline assembly above
 //       this line (conventions.md, Inline assembly; was annotations.py)
+// EnB: FastCriticalSectionClass::Thread_Safe_Set_Flag (line 133): declared only, its body moved to mutex.cpp. The
+//       client's one copy is 0x9CEFF0 in mutex.obj's run (after CriticalSectionClass::LockClass's ctor / dtor), with
+//       no thunk, and the app's 156 call sites call it directly: no app object emitted it, so the header had no body

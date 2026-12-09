@@ -21,7 +21,7 @@
 #include "gd_uimesh.h"
 #include "local_interface_sort.h"
 #include "tooltip.h"
-#include "unknown_signalbase.h"
+#include "..\shared\unknown_signalbase.h"
 #include "..\shared\auth_product.h"
 #include "fontmanager.h"
 

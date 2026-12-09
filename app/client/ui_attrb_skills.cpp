@@ -1,6 +1,6 @@
 // Earth & Beyond client (reconstruction): app\client\ui_attrb_skills.cpp, the character info window's attributes tab (the
 // client's file per its asserts, 'e:\build\beta\G\app\Client\ui_attrb_skills.cpp'). Notes at the end of the file.
-#include "..\shared\auxdata\permstr.h"	// PermStringInit: the client's CRT stretch opens with it
+#include "shared/auxdata/permstr.h"	// PermStringInit: the client's CRT stretch opens with it
 
 #include "..\shared\g_assert.h"
 #include "ui_attrb_skills.h"
@@ -250,8 +250,8 @@ void AttributeSkillsInterface::Change_View(UIViewClass *view, bool arg)
 	SkillsInterface::Change_View(view, arg);
 }
 
-#include "..\shared\auxdata\auxdata.h"
-#include "..\shared\auxdata\aux_skill.h"				// (after auxdata.h, as ui_buff.cpp)
+#include "shared/auxdata/auxdata.h"
+#include "shared/auxdata/aux_skill.h"				// (after auxdata.h, as ui_buff.cpp)
 // The set and changed fields through auxdata.h's finds, the name a temporary; the value through Get_Value() and the panel's flag through Is_Active(): the find is called out of line in both branches, as the client's
 
 // 0x54A640

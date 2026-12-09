@@ -1,8 +1,7 @@
 // Earth & Beyond client (reconstruction): app\client\unknown_6ca0c0.cpp. Notes at the end of the file.
 #include "unknown_6ca0c0.h"
 #include "fontsys.h"
-#include "fontstring.h"
-#include "fontdatabase.h"	// ColorInfoStruct, EffectInfoStruct
+#include "fontstring.h"	// ColorInfoStruct, EffectInfoStruct
 #include "font32bit.h"
 #include "..\..\wwlib\ref_ptr.h"
 #include "..\..\wwlib\wwstring.h"
@@ -668,7 +667,7 @@ void FontSys::Update_Effect(EffectInfoStruct *effect)
 **	Interim file (D137): the function before 0x6CA0C0 is fontdatabase.cpp's, the next one avatar_file's; no known file
 **	fits. Both are FontSys members, as in the client (__thiscall over the style; PF, run 2026-11-02-night; 0x6D5B10
 **	sits just before fontsys.cpp's Get_Obj_Space_Bounding_Sphere 0x6D5B90, so its file is probably fontsys.cpp).
-**	ColorInfoStruct / EffectInfoStruct are fontdatabase.h's (defined once there since the audit 2026-11-29, item #2).
+**	ColorInfoStruct / EffectInfoStruct are fontstring.h's (defined once since the audit 2026-11-29, item #2; out of fontdatabase.h since IMD2, 2026-12-09: retail's object has no <string> initialiser, so it never included fontdatabase.h).
 **
 **	The switch is the client's: EffectType 1..20 through the jump table 0x6CC4BC; the names are the ini words of
 **	FontDatabaseClass::Get_Effect_Type 0x6C25A0 (PULSE ... STRETCH), the directions Get_Direction 0x6C2460's.

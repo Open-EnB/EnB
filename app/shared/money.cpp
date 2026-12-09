@@ -9,7 +9,7 @@
 // (money.cpp's free operators: money.h)
 #include "unknown_4a1590.h"
 #include "unknown_4fac20.h"
-#include "unknown_8b4560.h"
+#include "..\..\libs\wwonline\wlib\unknown_8b4560.h"
 
 
 // Helper 0x4F0080
@@ -182,7 +182,7 @@ bool operator>=(const MoneyType &a, const MoneyType &b)	// NAME 2 builder
 	return(a.Amount >= b.Amount);
 }
 
-// 0x4F0780 (the early return gives the client's out-of-line _Eos in the '-' append: one more inlined string destructor spends the budget)
+// 0x4F0780 (the early return, a statement shape (D303 source), gives the client's out-of-line _Eos in the '-' append)
 // @0x4F0780
 std::istream &operator>>(std::istream &is, MoneyType &money)	// NAME 2 builder [is 2, money 2]
 {

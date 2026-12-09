@@ -11,13 +11,13 @@
 class SpaceClientClass;
 class ClientObjectClass;
 
-// What SpaceClientClass +0x12BC points to (vtable 0xB02C84: the deleting destructor 0x723AB0, slot +0x04 the shared
-// 'return false' 0x9CCD10); sclient.cpp declares it locally
+// What SpaceClientClass +0x12BC points to (vtable 0xB02C84: the deleting destructor 0x723AB0, slot +0x04 _purecall
+// 0x9CCD10, wwlib's Except.cpp); sclient.cpp declares it locally
 class SClientUnknown12BCClass  // NAME 1: neutral (D10), sclient.cpp's
 {
 public:
 	virtual ~SClientUnknown12BCClass() {}				// 0x723A90 (out of line for the constructor's unwind)
-	virtual bool Unknown_04() { return(false); }		// +0x04 (Do_Frame deletes the object when it is true)
+	virtual bool Unknown_04() = 0;					// +0x04 (Do_Frame deletes the object when it is true)  // NAME 1 neutral: no override seen
 };
 
 // One timed action of the robot: slot +0x00 runs it and says whether it stays queued (no virtual destructor:

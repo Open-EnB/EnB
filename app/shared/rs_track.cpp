@@ -1302,14 +1302,14 @@ void RenderStateTrackerClass::Remove_Projection_Target()
 		ProjectionTarget = NULL;
 	}
 }
-// 0x462690's CullingObject (vtable 0xAE871C: RefCountClass's Delete_This, the deleting destructor 0x463410)
-class Unknown462690Class : public CullableClass	// NAME 1: neutral (D10)
-{
-public:
-	Unknown462690Class(RenderStateTrackerClass *owner) : Owner(owner), Flags(0) {}	// NAME 1 neutral [owner 2]: the class is a placeholder
-	RenderStateTrackerClass *Owner;			// +0x28  // NAME 3 agree qwen+sonnet: neutral (D10)
-	int Flags;					// +0x2C  // NAME 3 agree qwen+sonnet; was Unknown2C: neutral (D10)
-};
+
+
+
+
+
+
+
+
 // 0x462690
 void RenderStateTrackerClass::Create_Culling_Object()
 {

@@ -7,7 +7,7 @@
 #include "dynamic_window_text.h"
 #include "gadget.h"
 #include "local_interface_sort.h"
-#include "unknown_signalbase.h"
+#include "..\shared\unknown_signalbase.h"
 #include "..\..\ww3d2\ww3d.h"
 #include "..\shared\g_assert.h"
 #include <string>

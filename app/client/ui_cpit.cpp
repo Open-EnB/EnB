@@ -15,14 +15,14 @@
 #include "rendobj.h"
 #include "matinfo.h"
 #include "option.h"
-#include "..\shared\auxdata\auxdata.h"
-#include "..\shared\auxdata\aux_roots_types.h"				// (after auxdata.h: its Type_Name(int) for kv_pair.h, C2665 without)
+#include "shared/auxdata/auxdata.h"
+#include "shared/auxdata/aux_roots_types.h"				// (after auxdata.h: its Type_Name(int) for kv_pair.h, C2665 without)
 #include "..\shared\g_assert.h"
 #include "control_keys_manager.h"
 #include "fontmanager.h"	// FontSys, FontManagerClass (0xBE67C4) and fontdatabase.h's FontStringFilesClass (0xBE67BC)
 #include "ui_power.h"		// UIPowerClass (+0xD0)
 #include "ui_cpit_inv.h"	// CockpitInventoryInterface (+0xC8 / +0xCC)
-#include "..\shared\auxdata\delta_numbering.h"
+#include "shared/auxdata/delta_numbering.h"
 #include "..\shared\auth_product.h"
 
 

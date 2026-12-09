@@ -15,12 +15,12 @@
 #include "..\audio\soundlib.h"
 #include "..\packets\pkclientchat.h"
 #include "..\packets\pkchatstream.h"
-#include "..\shared\auxdata\auxdata.h"
-#include "..\shared\auxdata\delta_string.h"
+#include "shared/auxdata/auxdata.h"
+#include "shared/auxdata/delta_string.h"
 #include "..\shared\g_assert.h"
 #include "ini.h"
 #include "..\shared\auth_product.h"
-#include "..\shared\unknown_8b4560.h"
+#include "..\..\libs\wwonline\wlib\unknown_8b4560.h"
 
 #define NUM_QUICK_MESSAGES 9	// the FAIL_IFs' constant (the keys 'Save / Send Quick Message 1..9')
 #include "textgadg.h"
@@ -467,7 +467,7 @@ void ChatGadgetClass::Unknown_65CCD0()
 
 
 
-// 0x65DE90  // NOT EXACT: shape (residue 47, N31 2026-12-02): the client keeps the activation block in line in case 1 (je to the shared return); VC6 puts ours after the default's last goto
+// 0x65DE90
 bool ChatGadgetClass::Unknown_65DE90(KernelEventClass *event)
 {
 	SpaceClientClass *sclient = Client->As_Space_Client();	// NAME 2 builder: the space client (As_Space_Client)
@@ -477,53 +477,48 @@ bool ChatGadgetClass::Unknown_65DE90(KernelEventClass *event)
 		return(false);
 	}
 	ChatPanelInterface *chatpanel = sclient->ChatPanel.Peek();
+	bool activate = false;	// NAME 2 builder: whether the key opens/activates the chat entry
 	switch (key) {
 		case 0:
 			if (Active) break;
 			Edit->Clear();
-			if (chatpanel == NULL) break;
-			if (!chatpanel->Unknown_564F50()) break;
-			goto activate;
+			if (chatpanel != NULL) activate = chatpanel->Unknown_564F50();
+			break;
 		case 1:
-			if (chatpanel == NULL || !chatpanel->Set_Channel(4)) break;
-		activate:
-			if (!Active) {
-				SoundLibrary::Play_2D_Sound("message_1.wav", 2);
-				Activate(true);
-			}
-			Dirty = true;
+			if (chatpanel != NULL) activate = chatpanel->Set_Channel(4);
 			break;
 		case 2:
-			if (chatpanel == NULL) break;
-			if (!chatpanel->Set_Channel(3)) break;
-			goto activate;
+			if (chatpanel != NULL) activate = chatpanel->Set_Channel(3);
+			break;
 		case 3:
-			if (chatpanel == NULL) break;
-			if (!chatpanel->Set_Channel(2)) break;
-			goto activate;
+			if (chatpanel != NULL) activate = chatpanel->Set_Channel(2);
+			break;
 		case 4:
 			if (chatpanel != NULL) {
 				chatpanel->Set_Channel(1);
 			}
-			goto activate;
+			activate = true;
+			break;
 		case 6:
 			if (Active) break;
 			Edit->Insert("/"); TextChanged = true;
-			goto activate;
+			activate = true;
+			break;
 		case 7:
-			if (Reply_To_Target()) goto activate;
+			if (Reply_To_Target()) { activate = true; break; }
 		case 5:
 			if (chatpanel != NULL) {
 				chatpanel->Set_Channel(0);
 			}
-			goto activate;
+			activate = true;
+			break;
 		case 8:
-			if (chatpanel == NULL) break;
-			if (!chatpanel->Set_Channel(9)) break;
-			goto activate;
+			if (chatpanel != NULL) activate = chatpanel->Set_Channel(9);
+			break;
 		case 9:
-			if (chatpanel == NULL) break;
-			chatpanel->Unknown_567540(1);
+			if (chatpanel != NULL) {
+				chatpanel->Unknown_567540(1);
+			}
 			break;
 		case 10:
 			Insert_Target_Position();
@@ -553,13 +548,18 @@ bool ChatGadgetClass::Unknown_65DE90(KernelEventClass *event)
 			}
 			Unknown_65E3E0(key - 0x0B);
 			TextChanged = true;
-			goto activate;
+			activate = true;
+			break;
+	}
+	if (activate) {
+		if (!Active) {
+			SoundLibrary::Play_2D_Sound("message_1.wav", 2);
+			Activate(true);
+		}
+		Dirty = true;
 	}
 	return(true);
 }
-
-
-
 
 
 

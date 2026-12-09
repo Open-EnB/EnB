@@ -48,14 +48,14 @@
 #ifdef THREADFAC_CODE
   // This is the fake thread entry point for functions
   #ifdef _WIN32
-    static unsigned __stdcall threadFuncLauncher(void *temp);
+    static void __cdecl threadFuncLauncher(void *temp);
   #else  // UNIX
     static void *threadFuncLauncher(void *temp);
   #endif
  
   // Fake entry point for classes
   #ifdef _WIN32
-    static unsigned __stdcall threadClassLauncher(void *temp);
+    void __cdecl threadClassLauncher(void *temp);
   #else  // UNIX
     static void *threadClassLauncher(void *temp);
   #endif
@@ -123,9 +123,12 @@ class Runnable
 
 #endif
 
-// EnB: Lines 100-121 at the freeze (class Runnable): E&B's revision of Runnable (the client's threadfac.cpp object 0x8B52D0-0x8B5500, in
-//       app\client\unknown_8b5450.cpp): ThreadCount_ and CritSec_ are per-instance members at +0x04 / +0x08
+// EnB: Lines 48-62 at the freeze (#ifdef THREADFAC_CODE): E&B's launchers are _beginthread's void __cdecl
+//       (threadFuncLauncher 0x8B53A0 static, threadClassLauncher 0x8B53D0 non-static), not _beginthreadex's
+//       static unsigned __stdcall.
+// EnB: Lines 100-121 at the freeze (class Runnable): E&B's revision of Runnable (the client's threadfac.cpp object 0x8B52D0-0x8B5500):
+//       ThreadCount_ and CritSec_ are per-instance members at +0x04 / +0x08
 //       (ThreadFactory::startThread 0x8B52D0 locks the Runnable's own +0x08 and counts at +0x04; the constructor
 //       0x8B5450 builds the CritSec in the object), so isRunning and getThreadCount are plain members; the class
 //       launcher a thread runs is _beginthread's void __cdecl entry (0x8B53D0), not _beginthreadex's
-//       unsigned __stdcall. One definition of the classes (audit 2026-11-29, item #2): unknown_8b5450.h includes this.
+//       unsigned __stdcall. Moved from app/client/unknown_8b5450.cpp to libs/wwonline/wlib/threadfac.cpp.

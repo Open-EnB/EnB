@@ -16,7 +16,7 @@
 #define PKPOINTEFFECT_H
 
 #include "pkflag.h"
-#include "..\shared\duration.h"
+#include "shared\duration.h"
 #include "vector3.h"
 #include "..\common\lego_identifier.h"
 

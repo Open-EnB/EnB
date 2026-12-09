@@ -1,0 +1,68 @@
+HYPOTHESIS = ("0x695FE0: LV lever 1 (jump-threaded bool): the client lays the off block falling into the shared "
+              "return that the equality je also takes, the on block last with its own return; a bool set in the "
+              "change block and tested after it, threaded by VC6, gives that layout")
+FILE = 'app/client/pdaint.cpp'
+SYMBOL = 'PDAInterface::Unknown_695FE0'
+ADDRESS = 0x695FE0
+BODY = ("\tif (UnknownBC != on) {\n"
+        "\t\tUnknownBC = on;\n"
+        "\t\tif (!on) {\n"
+        "\t\t\tUnknown_695F40();\n"
+        "\t\t\tDeactivate();\n"
+        "\t\t\treturn;\n"
+        "\t\t}\n"
+        "\t\tActivate();\n"
+        "\t}\n")
+FORMS = {
+    'off_flag': [(BODY,
+        "\tbool off = false;\n"
+        "\tif (UnknownBC != on) {\n"
+        "\t\tUnknownBC = on;\n"
+        "\t\tif (on) Activate();\n"
+        "\t\telse off = true;\n"
+        "\t}\n"
+        "\tif (off) {\n"
+        "\t\tUnknown_695F40();\n"
+        "\t\tDeactivate();\n"
+        "\t}\n")],
+    'on_flag': [(BODY,
+        "\tbool act = false;\n"
+        "\tif (UnknownBC != on) {\n"
+        "\t\tUnknownBC = on;\n"
+        "\t\tif (!on) {\n"
+        "\t\t\tUnknown_695F40();\n"
+        "\t\t\tDeactivate();\n"
+        "\t\t} else act = true;\n"
+        "\t}\n"
+        "\tif (act) Activate();\n")],
+    'on_flag_on': [(BODY,
+        "\tbool act = false;\n"
+        "\tif (UnknownBC != on) {\n"
+        "\t\tUnknownBC = on;\n"
+        "\t\tact = on;\n"
+        "\t\tif (!on) {\n"
+        "\t\t\tUnknown_695F40();\n"
+        "\t\t\tDeactivate();\n"
+        "\t\t}\n"
+        "\t}\n"
+        "\tif (act) Activate();\n")],
+    'changed_bool': [(BODY,
+        "\tbool changed = (UnknownBC != on);\n"
+        "\tif (!changed) return;\n"
+        "\tUnknownBC = on;\n"
+        "\tif (on) {\n"
+        "\t\tActivate();\n"
+        "\t\treturn;\n"
+        "\t}\n"
+        "\tUnknown_695F40();\n"
+        "\tDeactivate();\n")],
+    'if_else_ret': [(BODY,
+        "\tif (UnknownBC == on) return;\n"
+        "\tUnknownBC = on;\n"
+        "\tif (on) {\n"
+        "\t\tActivate();\n"
+        "\t} else {\n"
+        "\t\tUnknown_695F40();\n"
+        "\t\tDeactivate();\n"
+        "\t}\n")],
+}

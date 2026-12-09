@@ -1,7 +1,7 @@
 // Earth & Beyond client (reconstruction): app\client\ui_friends.cpp (the client's __FILE__
 // 'e:\build\beta\G\app\Client\ui_friends.cpp', 0x58F090-0x5928AF by its asserts and its string order).
 // Every function from 0x58F0F0 written (FR1, FR2: the constructor, the destructor, slots +0x54 / +0x68, 0x591C30); the near misses carry their not-exact markers.
-#include "..\shared\auxdata\permstr.h"	// PermStringInit: the client's CRT stretch opens with it
+#include "shared/auxdata/permstr.h"	// PermStringInit: the client's CRT stretch opens with it
 
 #include <string.h>
 #include <wchar.h>
@@ -656,8 +656,8 @@ void FriendsInterface::Add_Target_As_Friend()
 	}
 }
 
-#include "..\shared\auxdata\auxdata.h"
-#include "..\shared\auxdata\aux_group.h"				// (after auxdata.h: its Type_Name(int) for kv_pair.h, C2665 without)
+#include "shared/auxdata/auxdata.h"
+#include "shared/auxdata/aux_group.h"				// (after auxdata.h: its Type_Name(int) for kv_pair.h, C2665 without)
 
 // 0x591C30's lookup through auxdata.h's Find_Valid and its id through client.h's Get_Player_ID() (BD1: the client's inline cuts, the find 0x5927E0 out of line,
 // without the invented one-level find and its dead read); the member's name read through delta_string.h's inline Get() keeps the name's _Eos out of line as in the client (NX7: it stands for the dead PlayersInfo.size() the loop held it with, D272)

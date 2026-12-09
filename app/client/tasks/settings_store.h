@@ -25,6 +25,7 @@ struct BrowserInfoStruct								// NAME 3 agree qwen+sonnet; was Unknown_7C9F00S
 {
 	BrowserInfoStruct();								// 0x7CAB30 (inline, in settings_store.cpp)  // NAME 3 agree qwen+sonnet: constructor
 	BrowserInfoStruct(int id, const char *name, const char *url, int options, int update_ticks);	// 0x7C9F00 (inline)  // NAME 1 [id, name, url, options, update_ticks]: the fields they set
+	~BrowserInfoStruct();								// 0x7CA0D0 (inline, in settings_store.cpp: the client emits it after 0x7C9F00, before ??_G SettingsStoreClass, as a user-declared one; the implicit one comes after the maps' destructors)  // NAME 2 builder: destructor
 
 	int Id;												// +0x00 (the map's key)  // NAME 3 agree qwen+sonnet: what it is
 	std::string Name;									// +0x04 ('SUPPORT', 'PRIVACY', ...: DX8WebBrowser's browser name)  // NAME 3 agree qwen+sonnet: what it is
@@ -51,6 +52,7 @@ class ATL_NO_VTABLE GameDispatchClass :					// NAME 3 agree qwen+sonnet; was Unk
 	public GameDispatchBaseClass
 {
 public:
+	GameDispatchClass() {}								// 0x7C9CD0 (out of line, called by 0x7C97B0: the client emits it right after its caller, with ~_bstr_t, as a user-declared inline; the implicit one comes among the template instances)  // NAME 2 builder: constructor
 BEGIN_COM_MAP(GameDispatchClass)	// NAME 2 builder: ATL COM map
 	COM_INTERFACE_ENTRY(IGameDispatch)
 	COM_INTERFACE_ENTRY_AGGREGATE(IID_IDispatch, Dispatch)

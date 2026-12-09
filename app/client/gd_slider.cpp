@@ -202,7 +202,7 @@ void GadgetSlider::Attach(const RefCountPtr<RenderObjClass> &object, bool is_hor
 #include <math.h>
 #include "..\kernel\kernel.h"
 #include "..\audio\soundlib.h"
-#include "unknown_signalbase.h"
+#include "..\shared\unknown_signalbase.h"
 #include "scene.h"
 #include "vector2.h"
 
@@ -215,7 +215,7 @@ public: GadgetSliderEvent();  // NAME 5 thunk probable
 };
 
 
-#include "..\shared\auxdata\unknown_root_time.h"	// Get_Milliseconds alone: the client's gd_slider.obj has no _PermStringInit initialiser (auxdata.h's permstr.h)
+#include "shared/auxdata/unknown_root_time.h"	// Get_Milliseconds alone: the client's gd_slider.obj has no _PermStringInit initialiser (auxdata.h's permstr.h)
 #include "gadget.h"
 
 extern const int Unknown_B8D430;	// 0xB8D430 (500: the first repeat's delay, ms)  // NAME 1: neutral

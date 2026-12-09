@@ -179,7 +179,7 @@ void FontSys::Unknown_6D5170(RenderObjClass *object)
 
 
 
-// NOT EXACT: register (attempts.csv): the client keeps i in ebp and spills this across the loop (14 rows)
+
 void FontSys::Set_Container(RenderObjClass *con)
 {
 	if (con != NULL) {
@@ -199,24 +199,24 @@ void FontSys::Set_Container(RenderObjClass *con)
 		}
 		switch (level) {
 			case SORT_LEVEL_NONE:
+				Enable_Sort();
 				break;
 			case 1:
 				Set_Sort_Level(1);
 				Disable_Sort();
-				RenderObjClass::Set_Container(con);
-				return;
+				break;
 			default:
 				Set_Sort_Level(level - 1);
 				Disable_Sort();
-				RenderObjClass::Set_Container(con);
-				return;
+				break;
 		}
 	} else {
 		Set_Sort_Level(SORT_LEVEL_NONE);
+		Enable_Sort();
 	}
-	Enable_Sort();
 	RenderObjClass::Set_Container(con);
 }
+
 
 // 0x6D5A80: a character cell's size: the text rectangle in 640 x 480 units, times Scale
 void FontSys::Unknown_6D5A80(float &width, float &height)
@@ -471,7 +471,7 @@ void FontSys::Update_Text(int unknown)
 			}
 			if (refresh) {
 				StringClass text = Info.Text;		// flat: the client inlines the copy's first Get_Length (0x6D6719) and calls operator=
-				// Unknown_6D8650() + WWMath::Max spend the budget that sends operator= out of line (0x6D6753)
+				// with Unknown_6D8650() + WWMath::Max the client's operator= is called out of line (0x6D6753)
 				Append_Ellipsis(text);	// fontsys.h's shared "..." layer: the client calls the += copy's Get_Length and Store_Length (0x6D676E / 0x6D679B)
 				char *buffer = text.Get_Buffer(text.Get_Length());
 				Font.Peek()->XSpacing = Font.Peek()->MinXSpacing;

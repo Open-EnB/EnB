@@ -2,11 +2,11 @@
 #define __KV_PAIR_VALUE_H
 
 #include "kv_pair.h"
-
+extern char Pair_Value_Buffer[0x1000];  // NAME 2 builder: the shared conversion buffer (0xBE3B60, in kv_pair.obj's .bss run before its PermStringInit 0xBE4B60); was Pair_Value_String's static buf
 inline char *Pair_Value_String(const KVPairClass *pair)  // NAME 2: describes the shared conversion
 {
-	static char buf[0x1000];  // NAME 2: shared conversion buffer (retail 0xBE3B60)
-	return pair->Get_Value(buf, sizeof(buf));
+	return pair->Get_Value(Pair_Value_Buffer, sizeof(Pair_Value_Buffer));
 }
+
 
 #endif

@@ -85,7 +85,7 @@ void MemoryConnectionClass::Clear_Pipe(MemoryPipeClass *pipe)
 }
 
 // Each pipe is freed with its last connection
-// (Clear_Pipe's loop takes `++it`: `it++` spends the inline budget, so the two copies here inline less.)
+// (Clear_Pipe's loop takes `++it`, a statement shape (D303 source): with `it++` the two copies here inline less.)
 void MemoryConnectionClass::Release_Pipes()
 {
 	if (SendPipe != 0) {

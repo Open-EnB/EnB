@@ -29,7 +29,7 @@
 #include <vector>
 #include "vector3.h"
 #include "matrix3d.h"
-#include "..\packets\pkcolorization.h"
+#include "../packets/pkcolorization.h"
 #include "..\packets\pk_player_object_relationship.h"
 #include "..\common\lego_identifier.h"
 #include "..\shared\accel.h"

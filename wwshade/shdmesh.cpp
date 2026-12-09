@@ -616,15 +616,15 @@ WW3DErrorType ShdMeshClass::Load_W3D(ChunkLoadClass& cload)
 }
 
 
-int ShdMeshClass::Get_Sub_Mesh_Count(void) const
-{
-	return SubMeshes.Length();
-}
 
-ShdSubMeshClass * ShdMeshClass::Peek_Sub_Mesh(int i) const
-{
-	return SubMeshes[i].Mesh;
-}
+
+
+
+
+
+
+
+
 
 
 // Earth & Beyond client (reconstruction): changes to Zero Hour's shdmesh.cpp (frozen 2026-11-07 from importer.py)
@@ -647,3 +647,8 @@ ShdSubMeshClass * ShdMeshClass::Peek_Sub_Mesh(int i) const
 // EnB: ShdMeshClass::Get_Num_Vertices (line 128 on 2026-12-09): its lines blanked, not in the client: no caller, no copy
 //       of its bytes in client.exe, and shdmesh.obj has no room for it (Get_Num_Polys 0xA09400 is followed directly by
 //       Render 0xA09430); the declaration stays
+// EnB: ShdMeshClass::Get_Sub_Mesh_Count (line 619 on 2026-12-09): its lines blanked, not in the client: no caller, no
+//       copy of its bytes in client.exe, and shdmesh.obj has no room for it (Load_W3D 0xA0A380 is followed directly
+//       by the SimpleVecClass<ShdSubMeshStruct> destructor 0xA0A670); the declaration stays
+// EnB: ShdMeshClass::Peek_Sub_Mesh (line 624 on 2026-12-09): its lines blanked, as Get_Sub_Mesh_Count (no caller, no
+//       copy of its bytes in client.exe, no room in shdmesh.obj); the declaration stays

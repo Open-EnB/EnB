@@ -77,7 +77,7 @@ UnknownBFAEE0Class *Unknown_BFAEE0 = &BFAEE0;
 // ------------------------------------------------------------------------- the packets
 
 // wwonline's 64-bit byte order pair (pk.cpp's Add / Get of an __int64): app.lib's rebuilt
-// Unknown_8B4510 / Unknown_8B4560 (app\shared\unknown_8b4560.cpp, the object that also holds
+// Unknown_8B4510 / Unknown_8B4560 (libs\wwonline\wlib\unknown_8b4560.cpp, the object that also holds
 // 0x8B44C0 / 0x8B44E0, which the packets' Print and money.cpp call)
 
 // The packets the client's factory made (pk.cpp: Unknown_Create_Packet, the generated switch, a

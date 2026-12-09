@@ -1,7 +1,7 @@
 {
  "ambiguous": [],
  "copy": "reconstructed",
- "description": "CordMgr, client 0x856970-0x85AED0 (M1.4): exact but for Process_Go_Away_Packet 0x8586D0 (order, residue 2: where con is zeroed): the constructors 0x856970 / 0x856D80, Init 0x8570C0, Listen 0x857940, Pump 0x857F20 (bit8, public) with Pump_Connections 0x858A60 and Pump_Releases 0x859940 (bit8, private: the thunk order), the 0-byte read 0x858980, Connect 0x858EC0, Release 0x8596F0, Get_Data_Socket 0x859D50, Find_Data_Socket 0x859F80, Process_CORD_Packet 0x85A000, Compute_Ticks 0x85A220 and the handshake's Process_SYN1 / SYN2 / ACK1 / ACK2_Packet 0x85A3B0 / 0x85AB30 / 0x85A430 / 0x85ABB0; the log calls on the client's lines 592, 618, 1120 and 1272 (D25); Cord_CRC 0x8B3EC0 is in app/client/unknown_8b3e70.cpp",
+ "description": "CordMgr, client 0x856970-0x85AED0 (M1.4): exact but for Process_Go_Away_Packet 0x8586D0 (order, residue 2: where con is zeroed): the constructors 0x856970 / 0x856D80, Init 0x8570C0, Listen 0x857940, Pump 0x857F20 (bit8, public) with Pump_Connections 0x858A60 and Pump_Releases 0x859940 (bit8, private: the thunk order), the 0-byte read 0x858980, Connect 0x858EC0, Release 0x8596F0, Get_Data_Socket 0x859D50, Find_Data_Socket 0x859F80, Process_CORD_Packet 0x85A000, Compute_Ticks 0x85A220 and the handshake's Process_SYN1 / SYN2 / ACK1 / ACK2_Packet 0x85A3B0 / 0x85AB30 / 0x85A430 / 0x85ABB0; the log calls on the client's lines 592, 618, 1120 and 1272 (D25); Cord_CRC 0x8B3EC0 is in libs/wwonline/wlib/unknown_8b3e70.cpp",
  "expected": {},
  "in_tree": [
   "0x42B320",

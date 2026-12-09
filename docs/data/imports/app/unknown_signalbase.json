@@ -18,7 +18,7 @@
   "0x4F7FD0"
  ],
  "merged": [],
- "name": "client/unknown_signalbase.cpp",
+ "name": "shared/unknown_signalbase.cpp",
  "shared": [
   "0x42B320",
   "0x4F7F40",

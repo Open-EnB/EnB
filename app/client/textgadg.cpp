@@ -2,7 +2,7 @@
 #include <windows.h>
 #include <string.h>
 #include "textgadg.h"
-#include "..\shared\auxdata\permstr.h"	// (its PermStringInitClass static: 0x6A9FB0, CRT entry 513)
+#include "shared/auxdata/permstr.h"	// (its PermStringInitClass static: 0x6A9FB0, CRT entry 513)
 #include "..\common\stredit.h"
 #include "fontmanager.h"
 #include "font32bit.h"

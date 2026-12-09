@@ -5,10 +5,10 @@
 #include "client.h"
 #include "co.h"
 #include "fontdatabase.h"
-#include "..\shared\auxdata\aux_harvestable_player.h"
+#include "shared/auxdata/aux_harvestable_player.h"
 #include "..\shared\g_assert.h"
-#include "..\shared\auxdata\auxdata.h"
-#include "..\shared\auxdata\delta_item_array.h"
+#include "shared/auxdata/auxdata.h"
+#include "shared/auxdata/delta_item_array.h"
 #include "ui_mfd_extended_context_harvestable.h"
 #include "..\shared\auth_product.h"
 // (the set-field find by an AuxDataName: auxdata.h's Find_Valid; BD3, was this file's copy Unknown_Find_Valid)

@@ -641,7 +641,7 @@ void LoginTaskClass::Set_Step(int step, bool force)
 	}
 }
 
-// NOT EXACT: register-only (the client keeps 1 in ebx from before the jump table for every flag store and step 1, as Go_Back_Step; step 1 stored before the flag and step 5 without the step check as in the client; attempts.py show 0x769500)
+// Each case stores its step; the refresh flag Run() reads is set once after the switch (VC6 keeps its 1 in ebx only with every case written apart: the client merges their identical blocks after allocation)
 // 0x769500
 void LoginTaskClass::Go_Next_Step()
 {
@@ -649,66 +649,66 @@ void LoginTaskClass::Go_Next_Step()
 		Previous_Step = Step;
 		switch (Step) {
 			case 0:
-			case 7:
-			case 8:
-			case 9:
-			case 10:
-			case 11:
-				Step = 1; Unknown0014 = true;
+				Step = 1;
 				break;
-
 			case 1:
-				LoginTaskClass::Set_Step(2, false);
+				Step = 2;
 				break;
-
 			case 2:
 				if (Characters[Selected].ID == 0) {
-					LoginTaskClass::Set_Step(3, false);
+					Step = 3;
 					break;
 				}
+
+
+
+
+
+
+
 				G_ASSERT(!Is_Registered_Character());
-				LoginTaskClass::Set_Step(5, true);
+				Step = 5;
 				break;
-
 			case 3:
-				LoginTaskClass::Set_Step(4, false);
+				Step = 4;
 				break;
-
 			case 4:
-				LoginTaskClass::Set_Step(6, false);
+				Step = 6;
 				break;
-
 			case 5:
 				Unknown_5C();
-				Unknown0014 = true;
 				break;
-
 			case 6:
-				LoginTaskClass::Set_Step(5, false);
+				Step = 5;
 				break;
-
+			case 7:
+				Step = 1;
+				break;
+			case 8:
+				Step = 1;
+				break;
+			case 9:
+				Step = 1;
+				break;
+			case 10:
+				Step = 1;
+				break;
+			case 11:
+				Step = 1;
+				break;
 			default:
 
 
 
 
-
-
-
-
-
-
-
-
-
 				G_ASSERT(!"Unknown state in LoginTaskClass::Go_Next_Step");
-				Unknown0014 = true;
 				break;
 		}
+		Unknown0014 = true;
 	}
 }
 
-// NOT EXACT: register-only (0.46; the client keeps 1 in ebx for the flag and step 1; the cases' order and step 1's stores are the client's block layout; attempts.py show 0x769680)
+// As Go_Next_Step: a step per case, the refresh flag once after the switch
 
 
 
@@ -729,40 +729,40 @@ void LoginTaskClass::Go_Back_Step()
 		Previous_Step = Step;
 		switch (Step) {
 			case 0:
-				LoginTaskClass::Set_Step(17, false);
+				Step = 17;
 				break;
-
 			case 1:
-				LoginTaskClass::Set_Step(0, false);
+				Step = 0;
 				break;
-
-			case 3:
-				LoginTaskClass::Set_Step(2, false);
-				break;
-
-			case 4:
-				LoginTaskClass::Set_Step(3, false);
-				break;
-
-			case 5:
-				LoginTaskClass::Set_Step(6, false);
-				break;
-
-			case 6:
-				LoginTaskClass::Set_Step(4, false);
-				break;
-
 			case 2:
-			case 7:
-			case 8:
-				Step = 1; Unknown0014 = true;
+				Step = 1;
 				break;
-
+			case 3:
+				Step = 2;
+				break;
+			case 4:
+				Step = 3;
+				break;
+			case 5:
+				Step = 6;
+				break;
+			case 6:
+				Step = 4;
+				break;
+			case 7:
+				Step = 1;
+				break;
+			case 8:
+				Step = 1;
+				break;
 			default:
+
+
+
 				G_ASSERT(!"Unknown state in LoginTaskClass::Go_Back_Step");
-				Unknown0014 = true;
 				break;
 		}
+		Unknown0014 = true;
 	}
 }
 
@@ -1415,7 +1415,7 @@ bool GlobalSetReferrerResponsePacketClass::Process_Packet(void *client)
 **	galaxy list's operator=), step 16 0x769E70 (Start_Game: a register-only near miss, stashed in
 **	docs/attempts/769E70), 0x76A370, the EA.Com ticket 0x76A7B0 (kcom's authFactory / iauth), 0x76AC60,
 **	and the avatar list's handler 0x76B520. Near misses in the tree: attempts.py list --lib app.
-**	Go_Next_Step / Go_Back_Step inline Set_Step (called through the class: it is virtual), Unknown_5C
+**	Go_Next_Step / Go_Back_Step store the step per case and the refresh flag after the switch, Unknown_5C
 **	inlines Show_Message(text, button), GlobalSetReferrerResponsePacketClass::Process_Packet Handle_Referrer_Response,
 **	GlobalLoginPacketClass::Process_Packet Handle_Global_Login. The packet classes declared at the top
 **	(opcodes 111, 117, 118, 119) are views with the fields these handlers read; pk_classes.h declares

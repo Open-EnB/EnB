@@ -5,7 +5,7 @@
 #include "g_assert.h"
 #include "ini.h"
 #include "inisup.h"
-static char KeyBuffer[0x200];		// 0xBE509C  // NAME 2: describes what it does
+static char buffer[0x200];		// 0xBE509C  // NAME 5 assert: G_ASSERT 'strlen(buffer) > base_len' (0xB73B74); was KeyBuffer
 #include "kv_list.h"
 #include "kv_pair.h"
 #include <stdio.h>
@@ -39,7 +39,7 @@ inline static void Replace_Char(char *string, char from, char to)	// NAME 3 agre
 
 
 
-inline const char *Make_Section(const char *base, const char *append, char *section)  // NAME 2: describes what it does
+inline static const char *Make_Section(const char *base, const char *append, char *section)  // NAME 2 builder [base 5 assert, append 5 assert, section 5 assert]: describes what it does
 {
 	static char SectionBuffer[0x200];  // NAME 2: holds the converted section
 	G_ASSERT(base);
@@ -83,9 +83,9 @@ inline static const char *Make_Key(const char *section_base, const char *section
 	G_ASSERT(section_base);
 	G_ASSERT(section);
 	G_ASSERT(entry);
-	strcpy(KeyBuffer, section);
-	strcat(KeyBuffer, "\\");
-	strcat(KeyBuffer, entry);
+	strcpy(buffer, section);
+	strcat(buffer, "\\");
+	strcat(buffer, entry);
 
 
 
@@ -93,11 +93,11 @@ inline static const char *Make_Key(const char *section_base, const char *section
 
 
 	unsigned int base_len = strlen(section_base);
-	G_ASSERT(strlen(KeyBuffer) > base_len);
-	G_ASSERT(strnicmp(section_base, KeyBuffer, base_len) == 0);
-	G_ASSERT(KeyBuffer[base_len] == '\\');
-	Replace_Char(KeyBuffer, '\\', '.');
-	return(KeyBuffer + base_len + 1);
+	G_ASSERT(strlen(buffer) > base_len);
+	G_ASSERT(strnicmp(section_base, buffer, base_len) == 0);
+	G_ASSERT(buffer[base_len] == '\\');
+	Replace_Char(buffer, '\\', '.');
+	return(buffer + base_len + 1);
 }
 
 
@@ -225,7 +225,7 @@ bool Unknown_4BB3F0(KVTripleListClass &list, INIClass &ini, const char *section_
 **	The writer 0x4BB0E0 (610 bytes) checks each list item (kv_list.h:73, here:188), builds the section
 **	and entry through the inlined helper (asserts 45-47), formats '{%s}:{%s}', and stops on Put_String failure.
 **	Its shared value conversion buffer is the private helper's 0x1000 bytes (0xBE3B60), also used by the list
-**	getter 0x4B6B60. The converted-key buffer at 0xBE4E98 is distinct from the reader's KeyBuffer 0xBE509C.
+**	getter 0x4B6B60. The converted-key buffer at 0xBE4E98 is distinct from the reader's buffer 0xBE509C.
 **	Helper spelling/linkage and the converted-key capacity are inferred: the external inline helper gives
 **	independent common storage, compatible with retail's buffer before this file's initializer 0xBE5098.
 **	The object audit checks relocation roles and section offsets; full-image linker placement is not proven.

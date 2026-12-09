@@ -8,7 +8,7 @@
 #include "g_assert.h"
 
 #include "unknown_4a1590.h"
-#include "unknown_8b4560.h"
+#include "..\..\libs\wwonline\wlib\unknown_8b4560.h"
 
 
 // The conversions for the wwmath types and __int64 (the client's 0x4A3750-0x4A3B10). The text goes

@@ -190,7 +190,7 @@ typedef CharacterViewClass LoginViewClass;	// NAME 3 agree qwen+sonnet: neutral 
 
 // The gadget events' callbacks (vtable 0xAEDB58) and what 0x65ECE0 returns, as ui_avatr.cpp declares them
 // (SignalBaseClass::MemberCallback: unknown_signalbase.h)
-#include "unknown_signalbase.h"
+#include "..\shared\unknown_signalbase.h"
 
 
 

@@ -33,7 +33,7 @@
   "0x4F9BC0"
  ],
  "merged": [],
- "name": "client/signal_map.cpp",
+ "name": "shared/signal_map.cpp",
  "shared": [
   "0x42B250",
   "0x42B320",

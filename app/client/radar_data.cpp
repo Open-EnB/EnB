@@ -1,5 +1,5 @@
 // radar_data.cpp: a client object's radar colours (0x7BB1D0-0x7BC030); notes at the end
-#include "..\shared\auxdata\permstr.h"	// PermStringInit: the client's CRT stretch opens with it
+#include "shared/auxdata/permstr.h"	// PermStringInit: the client's CRT stretch opens with it
 #include <string>
 #include "radar_data.h"
 #include "sclient.h"
@@ -7,10 +7,10 @@
 #include "co.h"
 #include "gutter_data.h"
 #include "client_object_events.h"
-#include "unknown_signalbase.h"
+#include "..\shared\unknown_signalbase.h"
 #include "wwmath.h"
 #include "..\shared\g_assert.h"
-#include "..\shared\auxdata\auxdata.h"	// Get_Milliseconds
+#include "shared/auxdata/auxdata.h"	// Get_Milliseconds
 #include "..\shared\auth_product.h"
 
 

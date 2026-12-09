@@ -2,7 +2,7 @@
 // window (the client's __FILE__ 'e:\build\beta\G\app\Client\ship_stats_display.cpp', 0x6A2D50-0x6A3D50). Notes at the end.
 #include <stdio.h>
 #include <string>
-#include "..\shared\auxdata\aux_ship.h"		// first: the ship's tree, numbered at start-up (0x6A3C30, 0x6A3CA0, 0x6A3D30)
+#include "shared/auxdata/aux_ship.h"		// first: the ship's tree, numbered at start-up (0x6A3C30, 0x6A3CA0, 0x6A3D30)
 #include "ship_stats_display.h"
 #include "sclient.h"
 #include "client.h"
@@ -12,7 +12,7 @@
 #include "texture.h"
 #include "fontdatabase.h"
 #include "fontmanager.h"
-#include "..\shared\auxdata\auxdata.h"
+#include "shared/auxdata/auxdata.h"
 #include "..\shared\g_assert.h"
 #include "..\shared\ro_funcs.h"	// Unknown_495FD0
 
@@ -146,7 +146,7 @@ ShipStatsDisplayClass::~ShipStatsDisplayClass()
 
 
 
-// NOT EXACT: shape, mostly registers (explain.py: 23 masked rows, 6 with registers masked; behaviour the client's, FN 2026-12-04); the arrow's texture pick takes eax / ecx the other way round
+
 // 0x6A34E0
 void ShipStatsDisplayClass::Unknown_6A34E0(bool on)
 {
@@ -169,12 +169,12 @@ void ShipStatsDisplayClass::Unknown_6A34E0(bool on)
 			}
 			if (UnknownC8) Values[0] = max_hp;
 			if (ChangeArrows[0]) {
-				TextureClass *tex;
-				if (Values[0] == max_hp) tex = UnchangedTexture.Peek();
-				else if (Values[0] < max_hp) tex = Up.Peek();
-				else tex = Down.Peek();
-				Unknown_495FD0(ChangeArrows[0].Peek(), tex, 0);
+				RenderObjClass *arrow = ChangeArrows[0].Peek();	// NAME 2 builder
+				if (Values[0] == max_hp) Unknown_495FD0(arrow, UnchangedTexture.Peek(), 0);
+				else if (Values[0] < max_hp) Unknown_495FD0(arrow, Up.Peek(), 0);
+				else Unknown_495FD0(arrow, Down.Peek(), 0);
 			}
+
 		}
 	}
 	std::string name;
@@ -232,11 +232,10 @@ void ShipStatsDisplayClass::Unknown_6A34E0(bool on)
 		}
 		if (UnknownC8) Values[lp] = value;
 		if (ChangeArrows[lp]) {
-			TextureClass *tex;
-			if (Values[lp] == value) tex = UnchangedTexture.Peek();
-			else if (Values[lp] < value) tex = Up.Peek();
-			else tex = Down.Peek();
-			Unknown_495FD0(ChangeArrows[lp].Peek(), tex, 0);
+			RenderObjClass *arrow = ChangeArrows[lp].Peek();	// NAME 2 builder
+			if (Values[lp] == value) Unknown_495FD0(arrow, UnchangedTexture.Peek(), 0);
+			else if (Values[lp] < value) Unknown_495FD0(arrow, Up.Peek(), 0);
+			else Unknown_495FD0(arrow, Down.Peek(), 0);
 		}
 	}
 	UnknownC8 = false;

@@ -25,7 +25,7 @@ SplitStringClass::~SplitStringClass()
 }
 
 
-// NOT EXACT 0x4F9D90: inline-budget (residue 104, was 201): the head has the client's registers (buf esi, this ebx: skip declared after the cursor test) and frame 0x40 (the block round the add-line code); left: the client zeroes skip between the cursor compare and its jne, stores the too-wide branch's first strlen(buf) in a slot (a named length flips out back into a register here), builds the fill count with lea, keeps last in memory and at the pad site inlines the constructor's _Tidy and calls assign(const char *, n); attempts.py show 0x4F9D90
+// 0x4F9D90
 bool SplitStringClass::Split_String(const char *text, float width, unsigned int cursor)
 {
 	Lines.clear();
@@ -47,67 +47,77 @@ bool SplitStringClass::Split_String(const char *text, float width, unsigned int 
 	const char *cursor_pos = text + cursor;
 
 	while (*in) {
+		int skip = 0;	// NAME 2 builder: the characters of the line break to skip
+		bool add_line = false;	// NAME 2 builder: whether this iteration finishes a line
 		if (in == cursor_pos) {
 			CursorLine = Lines.size();
 			CursorColumn = strlen(buf);
 		}
-		int skip = 0;	// NAME 2 builder: the characters of the line break to skip
 
 		float char_width = Char_Width(*in);	// NAME 2 builder
 		if (width > 0.0f && char_width + line_width > width) {
-
-			// back to the last space
+			bool found = false;	// NAME 2 builder: whether a space was found to break at
 			for (; out > buf; in--, out--) {
 				if (*out == ' ') {
 					out[1] = 0;
 					in++;
 					line_width = String_Width(buf);
-					goto add_line;
+					found = true;
+					break;
 				}
 			}
 
-			// one word wider than the width: the whole text is the line
-			if (strlen(buf) == 0) {
-				Lines.clear();
-				MaxLineWidth = -1.0f;
-				Lines.push_back(std::string(text));
-				delete [] buf;
-				return false;
+			if (!found) {
+				int len = strlen(buf);	// NAME 2 builder: length of the current line buffer
+				if (len == 0) {
+					Lines.clear();
+					MaxLineWidth = -1.0f;
+					Lines.push_back(std::string(text));
+					delete [] buf;
+					return false;
+				}
+				in += strlen(buf);
 			}
-			in += strlen(buf);
-
+			add_line = true;
 		} else {
 			if (EscapedNewLines && in[0] == '\\' && in[1] == 'n') {
 				skip = 2;
+				NewLines++;
+				add_line = true;
 			} else if (in[0] == '\n') {
 				skip = 1;
+				NewLines++;
+				add_line = true;
 			} else if (in[0] == '\r' && in[1] == '\n') {
 				skip = 2;
-			} else {
-				line_width += char_width;
-				*out++ = *in++;
-				continue;
+				NewLines++;
+				add_line = true;
 			}
-			NewLines++;
 		}
 
-add_line:
-		if (skip--) {
-			skip++; memset(out, ' ', skip);
-			in += skip;
-		}
-		{ std::string line(buf);	// NAME 2 builder: the line it adds
-		if (TrimLines) {
-			Lines.push_back(line.substr(0, line.find_last_not_of(' ') + 1));
+		if (add_line) {
+			while (skip--) {
+				*out++ = ' ';
+				in++;
+			}
+			{ std::string line(buf);	// NAME 2 builder: the line it adds
+			if (TrimLines) {
+				Lines.push_back(line.substr(0, line.find_last_not_of(' ') + 1));
+			} else {
+				Lines.push_back(line);
+			}
+			memset(buf, 0, size);
+			out = buf;
+			if (MaxLineWidth < line_width) {
+				MaxLineWidth = line_width;
+			}
+			line_width = 0.0f; }
 		} else {
-			Lines.push_back(line);
+			line_width += char_width;
+			*out = *in;
+			in++;
+			out++;
 		}
-		memset(buf, 0, size);
-		out = buf;
-		if (MaxLineWidth < line_width) {
-			MaxLineWidth = line_width;
-		}
-		line_width = 0.0f; }
 	}
 
 	if (in <= cursor_pos) {
@@ -132,8 +142,8 @@ add_line:
 	}
 
 	int last = Lines.size() - 1;
-	if (last <= CursorLine) {
-		while (last++ < CursorLine) {
+	if (CursorLine >= last) {
+		while (CursorLine > last++) {
 			Lines.push_back(std::string(""));
 		}
 	} else {
@@ -165,16 +175,6 @@ const char *SplitStringClass::Get(unsigned int index)
 	}
 	return Lines[index].c_str();
 }
-
-
-
-
-
-
-
-
-
-
 
 
 

@@ -7,7 +7,7 @@
 #include <windows.h>
 #include <string>
 #include "clienttest.h"
-#include "..\..\..\app\client\unknown_signalbase.h"
+#include "..\..\..\app\shared\unknown_signalbase.h"
 
 // (0x5594B0, CharacterViewClass's descriptor by value: ui_avatr.obj's, linked from app.lib)
 

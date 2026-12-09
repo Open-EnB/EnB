@@ -7,7 +7,7 @@
 #include "intrface.h"
 #include "gadget.h"
 #include "gd_robj.h"
-#include "unknown_signalbase.h"
+#include "..\shared\unknown_signalbase.h"
 #include "ui_scut_gadgets.h"
 
 class SlotDataInterface;

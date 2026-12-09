@@ -1,5 +1,5 @@
 // Earth & Beyond client (reconstruction): bridge_int.cpp, the ship's bridge around the first-person camera (notes at the end)
-#include "..\shared\auxdata\permstr.h"	// PermStringInit: the client's CRT stretch opens with it
+#include "shared/auxdata/permstr.h"	// PermStringInit: the client's CRT stretch opens with it
 #include <stdio.h>
 #include <math.h>
 #include <string>
@@ -10,7 +10,7 @@
 #include "co.h"
 #include "gadget.h"
 #include "option.h"
-#include "unknown_signalbase.h"
+#include "..\shared\unknown_signalbase.h"
 #include "random.h"
 #include "wwmath.h"
 #include "..\shared\avatar_desc.h"
@@ -47,7 +47,7 @@ static BridgeTransitionStruct Transitions[BridgeInterface::NUM_VIEWS * BridgeInt
 static float HitScale = 4.0f;	// 0xB78D68: a hit's direction to the camera's offset  // NAME 1: what it is
 
 static Matrix3D BridgeTransform(true);	// 0xBE5AA8: the bridge model's orientation in its scene (the identity: the initialiser 0x53AFA0; the constructor sets it)  // NAME 1: what it is
-#include "..\shared\auxdata\aux_shake.h"	// T<float> numbered after BridgeTransform, before <string>'s guard (CRT entry 212)
+#include "shared/auxdata/aux_shake.h"	// T<float> numbered after BridgeTransform, before <string>'s guard (CRT entry 212)
 
 
 // 0x53B040
@@ -531,8 +531,6 @@ void BridgeInterface::On_Gadget_Flash(FlashingGadgetEvent *event, GadgetClass *s
 
 // The tag's body animation onto the avatar as its gesture, unless it plays already or one of a lower rank number
 // does. 'get_hit' and 'use_controls' have four numbered variants (variant 1..4, else a random one).
-// NOT EXACT: shape (explain.py): the same instructions in another block order (the client's numbered code follows
-// 'get_hit' and runs into the call, 'use_controls' jumps back to it; the goto is the nearest form, not the client's)
 // 0x53CD60
 void BridgeInterface::Play_Animation(int anim, float frame, int flags, int variant)
 {
@@ -540,7 +538,7 @@ void BridgeInterface::Play_Animation(int anim, float frame, int flags, int varia
 	const char *name = NULL;
 	if (anim == Animation) return;
 	if ((anim & ~0xFFFF) > (Animation & ~0xFFFF)) return;
-	const char *base;
+	bool numbered = false;	// NAME 2 builder: true for the 1..4 numbered animation variants
 	char buffer[64];
 	switch (anim) {
 		case ANIM_STOP_HARD:
@@ -553,11 +551,8 @@ void BridgeInterface::Play_Animation(int anim, float frame, int flags, int varia
 			name = "start_warp";
 			break;
 		case ANIM_GET_HIT:
-			base = "get_hit";
-		numbered:
-			if (variant < 1 || variant > 4) variant = TheRandom(1, 4);
-			sprintf(buffer, "%s%d", base, variant);
-			name = buffer;
+			name = "get_hit";
+			numbered = true;
 			break;
 		case ANIM_LEFT_TURN_SMALL:
 			name = "left_turn_small";
@@ -566,11 +561,17 @@ void BridgeInterface::Play_Animation(int anim, float frame, int flags, int varia
 			Stop_Animation();
 			return;
 		case ANIM_USE_CONTROLS:
-			base = "use_controls";
-			goto numbered;
+			name = "use_controls";
+			numbered = true;
+			break;
 		case ANIM_RIGHT_TURN_SMALL:
 			name = "right_turn_small";
 			break;
+	}
+	if (numbered) {
+		if (variant < 1 || variant > 4) variant = TheRandom(1, 4);
+		sprintf(buffer, "%s%d", name, variant);
+		name = buffer;
 	}
 	Avatar->Play_Body_Anim_Tag(name, frame, flags);
 	Animation = anim;

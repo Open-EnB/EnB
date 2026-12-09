@@ -109,7 +109,7 @@ DeltaItem *DeltaLookup::Find(const AuxDataName &name)  // NAME 2 builder [name]
 bool DeltaLookup::Is_Valid(const AuxDataName &name) const
 {
 	G_ASSERT(!name.Is_Wildcard());
-	const DeltaItem *d = Find_Entry(name.Get_String()); Unknown10.size();	// a dead size() (D272, notes)  // NAME 2 builder [d]
+	const DeltaItem *d = Find_Entry(name.Get_String());  // NAME 2 builder [d]
 	if (d == 0) {
 		return false;
 	}
@@ -118,7 +118,7 @@ bool DeltaLookup::Is_Valid(const AuxDataName &name) const
 bool DeltaLookup::Is_Changed(const AuxDataName &name) const
 {
 	G_ASSERT(!name.Is_Wildcard());
-	const DeltaItem *d = Find_Entry(name.Get_String()); Unknown10.size();	// a dead size() (D272, notes)  // NAME 2 builder [d]
+	const DeltaItem *d = Find_Entry(name.Get_String());  // NAME 2 builder [d]
 	if (d == 0) {
 		return false;
 	}
@@ -139,10 +139,8 @@ bool DeltaLookup::Is_Changed(const AuxDataName &name) const
 **	counted). Not rebuilt yet: 0x4AC720 (name.cpp/permstr.cpp callers). The name tests 0x4ACA90 and
 **	0x4ACB20 (lines 111 and 120) call the map's const find 0x4ACBD0 out of line (its lower bound
 **	inlined): exact (N2, run 2026-12-02) through the inline const member Find_Entry (lookup.h; one layer
-**	above the find, this kept in esi: a file-static helper over the map moved the map into esi) with one
-**	dead Unknown10.size() after each site (D272, a budget device, no bytes: without it the find inlines,
-**	with two or more in Is_Set alone the same code). Tried 2026-10-25 without the dead read: const or not,
-**	a local key, a wrapper, an inline helper, the find's address taken earlier, four more inlined finds
-**	before them: all inline it. Find
+**	above the find, this kept in esi: a file-static helper over the map moved the map into esi). The dead
+**	Unknown10.size() once after each site is gone (DEV 2026-12-09: budgetdev measured it free, the verify
+**	equal). Find
 **	0x4AC9F0 (line 104): the map is keyed by the interned name pointer (_Lbound 0x4AD240).
 */

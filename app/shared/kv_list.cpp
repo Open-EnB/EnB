@@ -143,7 +143,7 @@ void KVListClass::Keep_Only(std::hash_set<std::string> &keys)
 **	0x4B6760 replaces a pair with the same key in place and deletes the old one, otherwise appends
 **	(the vector insert 0x4B7130); the index is SGI STL's hash_map (libs/sgistl, D87): find_or_insert
 **	0x4B7870, resize 0x4B7B80, find 0x4B7030, __stl_hash_string 0x4B6970; the one-argument
-**	Get_Value_String uses the private helper's shared static 0x1000-byte buffer (0xBE3B60). Forms: the lookups return
+**	Get_Value_String uses kv_pair_value.h's shared 0x1000-byte buffer Pair_Value_Buffer (0xBE3B60, kv_pair.cpp's). This object's .bss is its PermStringInit 0xBE3B5C alone (initialiser 0x4B6260). Forms: the lookups return
 **	through `if (pair != 0) return ...; return 0;` (one shared failure tail, no shrink-wrapped prologue).
 **	Keep_Only 0x4B6DC0 (no caller in the client) takes a hash_set<std::string> of keys (or a
 **	hash_map<std::string, ...>: the client only looks keys up in it) and erases the others (the

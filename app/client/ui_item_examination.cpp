@@ -6,7 +6,7 @@
 #include "gadget.h"
 #include "fontdatabase.h"
 #include "control_keys_manager.h"
-#include "..\shared\auxdata\permstr.h"
+#include "shared/auxdata/permstr.h"
 
 #include "inv_data.h"	// InvDataClass::Unknown_688830 (0x688830) and inv_data_peek.h's Get_Item (0x68AAA0)
 #include "sclient.h"	// SpaceClientClass (the header above has the views only)

@@ -2,8 +2,8 @@
 #include "co.h"
 #include "eff_o.h"
 #include "client.h"
-#include "..\shared\auxdata\auxdata.h"
-#include "..\shared\auxdata\aux_roots.h"
+#include "shared/auxdata/auxdata.h"
+#include "shared/auxdata/aux_roots.h"
 #include "co_data.h"
 #include "rendobj.h"
 #include "client_lego_root.h"
@@ -28,7 +28,7 @@
 
 
 // The SignalMap the relationship event goes to: a function-static instance (0xBE57C0), not rebuilt
-#include "unknown_signalbase.h"	// Unknown_4F7EF0
+#include "..\shared\unknown_signalbase.h"	// Unknown_4F7EF0
 
 // The data next to the object's code (.data 0xB93ACC-0xB93AE7): the pool sizes the constructor hands
 // MultiFixedPoolDecalSystemClass, then four factors the size functions multiply
@@ -1242,9 +1242,9 @@ AuxDataClass *ClientObjectClass::Unknown_Create_Aux_Root(int type, int unknown)	
 	return 0;
 }
 #include "shiputils.h"	// Apply_Ship_Colorization, Update_Damage_Particles, Update_Blood_Particles
-#include "..\shared\auxdata\aux_item.h"	// Ship.Inventory.Cargo.N (0x6FA150): the item family's constructor
+#include "shared/auxdata/aux_item.h"	// Ship.Inventory.Cargo.N (0x6FA150): the item family's constructor
 
-#include "..\shared\auxdata\aux_buff.h"	// Ship.BuffArray.N.Elements.N (0x707430): the buff family's constructor
+#include "shared/auxdata/aux_buff.h"	// Ship.BuffArray.N.Elements.N (0x707430): the buff family's constructor
 // (end of the aux-data roots' constructors and the CREATE factory)
 
 
@@ -2645,7 +2645,7 @@ void ClientObjectClass::Unknown_7009A0(bool on, bool force)
 
 
 
-template DeltaStatsContainer *safe_cast<DeltaStatsContainer>(DeltaItem *);	// the CurrentStats find's Cast 0x7099F0: the client calls it out of line (0x6FC0F3 in 0x6FBEF0, whose copy here inlines it: parked, inline budget)
+
 /*
 **	Reconstruction notes (T11, 2026-10-27)
 **

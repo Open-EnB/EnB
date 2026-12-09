@@ -1,9 +1,9 @@
 // Earth & Beyond client (reconstruction): app\Client\ui_avatar_cust.cpp. Notes at the end of the file.
 #include "sclient.h"
 #include "sbaseview.h"
-#include "..\shared\auxdata\auxdata.h"
-#include "..\shared\auxdata\delta_template.h"
-#include "..\shared\auxdata\delta_money.h"	// Money and its field (auxdata.h does not include it)
+#include "shared/auxdata/auxdata.h"
+#include "shared/auxdata/delta_template.h"
+#include "shared/auxdata/delta_money.h"	// Money and its field (auxdata.h does not include it)
 #include "..\packets\pkrecustomize.h"
 #include "..\packets\pkstarbasetow.h"
 #include "ww3d.h"
@@ -177,7 +177,7 @@
 // 0xBB9654 is WW3D::ThumbnailEnabled (ww3d.cpp, initial true): WW3D::Set_Thumbnail_Enabled (the constructor clears it, the destructor sets it)
 
 // The gadget events' callbacks (SignalBaseClass's, unknown_signalbase.h: vtable 0xAEDB58)
-#include "unknown_signalbase.h"
+#include "..\shared\unknown_signalbase.h"
 
 // (money.cpp's free operators: money.h)	// money.cpp's comparisons: == 0x4F0600, >= 0x4F0740
 

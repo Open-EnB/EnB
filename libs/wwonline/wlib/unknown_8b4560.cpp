@@ -1,4 +1,4 @@
-// Earth & Beyond client (reconstruction): app\shared\unknown_8b4560.cpp
+// Earth & Beyond client (reconstruction): libs\wwonline\wlib\unknown_8b4560.cpp
 // PLACEMENT: provisional (D137): the 64-bit text conversions 0x8B44C0 / 0x8B44E0 and byte swap functions 0x8B4510
 // and 0x8B4560 (one run, after wlib's monod.cpp); no __FILE__ string in client.exe
 

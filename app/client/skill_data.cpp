@@ -2,7 +2,7 @@
 // (the client's file per its asserts, 'e:\build\beta\G\app\Client\skill_data.cpp' at 0xB91300). Notes at the end.
 #include "skill_data.h"
 #include "sclient.h"	// SpaceClientClass (the header above has the views only)
-#include "..\shared\auxdata\aux_skill.h"
+#include "shared/auxdata/aux_skill.h"
 #include "..\shared\auth_product.h"
 #include "skillnam.h"	// SkillNamesDatabase
 // (a line in place of the removed local declaration: the asserts below keep the client's __LINE__ values)
@@ -92,7 +92,7 @@ int SkillDataClass::Get_Skill_Powerup_Ability_Number()
 	FAIL_IF(!int_ptr) return(0);
 	return(int_ptr->Value);
 }
-// The client calls 0x610290 (Find) out of line in its two inlined reads: the clock read through ClientClass::Get_Time() after them spends the budget of their nested finds (DV3 2026-12-09)
+// The client calls 0x610290 (Find) out of line in its two inlined reads: the clock read through ClientClass::Get_Time() after them (a one-member accessor, real code: lever 3, D246 2026-12-09, provisional; DV3: without it their nested finds inline)
 // 0x6A4C20
 float SkillDataClass::Unknown_6A4C20()
 {

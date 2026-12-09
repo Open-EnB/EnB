@@ -108,8 +108,7 @@ public:
 	virtual int Get_LOD_Level() const;					// 0x77D380 (the body's)
 	virtual int Get_LOD_Count() const;					// 0x77D3B0 (the body's, else 1)
 	virtual void Prepare_LOD(CameraClass &camera);		// 0x77D3E0 (the body's)
-	virtual void Get_Obj_Space_Bounding_Sphere(SphereClass &sphere) const { sphere = ObjSphere; }	// 0x77BFA0
-	virtual void Get_Obj_Space_Bounding_Box(AABoxClass &box) const { box = ObjBox; }	// 0x77BFE0
+	// No Get_Obj_Space_Bounding_Sphere / _Box override: 0x77BFA0 / 0x77BFE0 are CompositeRenderObjClass's inline bodies (composite.h), this object's COMDAT copies, which retail's CompositeRenderObjClass, DistLODClass and Animatable3DObjClass tables hold too (the library has no copy of them)
 	virtual int Get_Num_Sub_Objects() const { return(1); }	// 0x77C030 (the body)  // NAME 2 builder: RenderObjClass's
 	virtual void Unknown_1C4();							// 0x783B50 (per-frame update)  // NAME 1 neutral
 

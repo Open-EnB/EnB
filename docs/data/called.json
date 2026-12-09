@@ -657,12 +657,6 @@
 "?Clear_Accounting_Callback@UDP@@SAXXZ": [
 "0x8C0600"
 ],
-"?Clear_Decal_Slot@MultiFixedPoolDecalSystemClass@@QAEXKK@Z": [
-"0x981D20"
-],
-"?Clear_Pool@MultiFixedPoolDecalSystemClass@@QAEXK@Z": [
-"0x981DA0"
-],
 "?Close@RawFileClass@@UAEXXZ": [
 "0x6843D0"
 ],
@@ -710,6 +704,9 @@
 ],
 "?Copy@SurfaceClass@@QAEXPBE@Z": [
 "0x94D910"
+],
+"?Cord_CRC@@YAIPBEHI@Z": [
+"0x8B3EC0"
 ],
 "?Cord_SHA@@YA_NPBXHPAI@Z": [
 "0x8B4A90"
@@ -966,9 +963,6 @@
 "?Get_Free_Count@WWMemoryLogClass@@SAHXZ": [
 "0x9EDF10"
 ],
-"?Get_Free_Texture_RAM@DX8Wrapper@@SAIXZ": [
-"0x926E60"
-],
 "?Get_Horizontal_FOV@CameraClass@@QBEMXZ": [
 "0x945990"
 ],
@@ -1079,11 +1073,9 @@
 ],
 "?Get_Total_Allocated_Memory@IndexBufferClass@@SAIXZ": [
 "0x94C390",
-"0x94F000",
-"0x950DF0"
+"0x94F000"
 ],
 "?Get_Total_Allocated_Memory@VertexBufferClass@@SAIXZ": [
-"0x94F000",
 "0x950DF0"
 ],
 "?Get_Total_Allocated_Size@FastAllocatorGeneral@@QAEIXZ": [
@@ -1614,6 +1606,9 @@
 "?Set_Color@SegmentedLineClass@@QAEXABVVector3@@@Z": [
 "0x969300"
 ],
+"?Set_Container@RenderObjClass@@UAEXPAV1@@Z": [
+"0x941C00"
+],
 "?Set_Coordinate_Range@Render2DClass@@QAEXABVRectClass@@@Z": [
 "0x96FD40"
 ],
@@ -1905,6 +1900,9 @@
 "?String@CRC@@SAKPBDK@Z": [
 "0x9D4840"
 ],
+"?String_To_Int64@@YA_JPBD@Z": [
+"0x8B44C0"
+],
 "?Switch_Thread@ThreadClass@@SAXXZ": [
 "0x9DF050"
 ],
@@ -1919,6 +1917,9 @@
 ],
 "?Text_Print@MonoClass@@QAEXPBDHHW4MonoAttribute@1@@Z": [
 "0x9DE9E0"
+],
+"?Thread_Safe_Set_Flag@FastCriticalSectionClass@@AAEXXZ": [
+"0x9CEFF0"
 ],
 "?Trackball@@YA?AVQuaternion@@MMMMM@Z": [
 "0x8D1CE0"
@@ -1937,6 +1938,15 @@
 ],
 "?Uninitialised_Grow@StringClass@@AAEXH@Z": [
 "0x9CF3D0"
+],
+"?Unknown_8B44E0@@YAPAD_JPAD@Z": [
+"0x8B44E0"
+],
+"?Unknown_8B4510@@YA_K_K@Z": [
+"0x8B4510"
+],
+"?Unknown_8B4560@@YA_K_K@Z": [
+"0x8B4560"
 ],
 "?Unknown_Get_Textures_Applied_Last_Frame@TextureBaseClass@@SAIXZ": [
 "0x94B910"
@@ -2296,12 +2306,6 @@
 "__allshl": [
 "0xA2B370"
 ],
-"__atoi64": [
-"0xA2776D"
-],
-"__aullshr": [
-"0xA2B410"
-],
 "__beginthread": [
 "0xA26C2C"
 ],
@@ -2328,9 +2332,6 @@
 ],
 "__heapchk": [
 "0xA268F0"
-],
-"__i64toa": [
-"0xA2AC7C"
 ],
 "__isnan": [
 "0xA27617"
@@ -2619,9 +2620,6 @@
 ],
 "data:?$S17@?1??Peek_Instance@?$SingletonClass@VINIManager@@@@SAPAVINIManager@@XZ@4EA": [
 "0xC416CC"
-],
-"data:?$S6@?1??Wildcard@AuxDataName@@SAABVPermString@@XZ@4EA": [
-"0xBE3B28"
 ],
 "data:??_8?$basic_iostream@DU?$char_traits@D@std@@@std@@7B?$basic_istream@DU?$char_traits@D@std@@@1@@": [
 "0xAECD10"
@@ -3097,6 +3095,9 @@
 "data:?PacketsOut@BandwidthAccountingClass@@2IA": [
 "0xBF4068"
 ],
+"data:?Pair_Value_Buffer@@3PADA": [
+"0xBE3B60"
+],
 "data:?Palette@@3VPaletteClass@@A": [
 "0xBE60B8"
 ],
@@ -3156,9 +3157,6 @@
 ],
 "data:?Secret_Palettes@@3V?$vector@PAUPaletteImageClass@@V?$allocator@PAUPaletteImageClass@@@std@@@std@@A": [
 "0xBF3F68"
-],
-"data:?SectionBuffer@?1??Make_Section@@YAPBDPBD0PAD@Z@4PADA": [
-"0xBE4E98"
 ],
 "data:?SectorTypeNames@@3PAPADA": [
 "0xBB0AC0"
@@ -3936,9 +3934,6 @@
 "data:?_theInstance@WWAudioClass@@0PAV1@A": [
 "0xC404D8"
 ],
-"data:?buf@?1??Pair_Value_String@@YAPADPBVKVPairClass@@@Z@4PADA": [
-"0xBE3B60"
-],
 "data:?fontDatabase@@3PAVFontDatabaseClass@@A": [
 "0xBE67B8"
 ],
@@ -3986,9 +3981,6 @@
 ],
 "data:?s_instance@?1??Signal_Singleton@@YAAAVSignalMap@@XZ@4V2@A": [
 "0xBE57C0"
-],
-"data:?wildcard@?1??Wildcard@AuxDataName@@SAABVPermString@@XZ@4V3@A": [
-"0xBE3B24"
 ],
 "data:?zero@?1??Get@DurationAccessorClass@@UAEABIXZ@4VDurationClass@@A": [
 "0xC416E8"
@@ -4544,6 +4536,9 @@
 "data:__real@4@4015bebc200000000000": [
 "0xB028A0"
 ],
+"data:__real@4@4016ffffff0000000000": [
+"0xAFEAD8"
+],
 "data:__real@4@407effffff0000000000": [
 "0xB068F4"
 ],
@@ -4942,14 +4937,23 @@
 "??6ostream@@QAEAAV0@PBD@Z": [
 "0xA40DAB"
 ],
-"?Unknown_8B44E0@@YAPAD_JPAD@Z": [
-"0x8B44E0"
-],
 "?setb@streambuf@@IAEXPAD0H@Z": [
 "0xA415A3"
 ],
+"__atoi64": [
+"0xA2776D"
+],
+"__aullshr": [
+"0xA2B410"
+],
+"__beginthread": [
+"0xA26C2C"
+],
 "__ftime": [
 "0xA2B42F"
+],
+"__i64toa": [
+"0xA2AC7C"
 ],
 "_atexit": [
 "0xA25F00"
@@ -5106,6 +5110,9 @@
 "__errno": [
 "0xA29324"
 ],
+"_accept@12": [
+"0x8C1BC4"
+],
 "_atexit": [
 "0xA25F00"
 ],
@@ -5114,6 +5121,9 @@
 ],
 "_closesocket@4": [
 "0x8C1BAC"
+],
+"_connect@12": [
+"0x8C1BEE"
 ],
 "_fprintf": [
 "0xA284C7"
@@ -5734,6 +5744,9 @@
 ],
 "?Targa_Error_Handler@@YAJJPBD@Z": [
 "0x9D39D0"
+],
+"?Thread_Safe_Set_Flag@FastCriticalSectionClass@@AAEXXZ": [
+"0x9CEFF0"
 ],
 "?Transform@VectorProcessorClass@@SAXPAVVector3@@PBV2@ABVMatrix3D@@H@Z": [
 "0x8D3260"
@@ -7142,8 +7155,8 @@
 "?Stop_Root_Profile@WWProfileManager@@SAXXZ": [
 "0x9EAAD0"
 ],
-"?Switch_Thread@ThreadClass@@SAXXZ": [
-"0x9DF050"
+"?Thread_Safe_Set_Flag@FastCriticalSectionClass@@AAEXXZ": [
+"0x9CEFF0"
 ],
 "?Uninitialised_Grow@StringClass@@AAEXH@Z": [
 "0x9CF3D0"
@@ -8202,8 +8215,8 @@
 "?Stop_Profile@WWProfileManager@@SAXXZ": [
 "0x9EAA50"
 ],
-"?Switch_Thread@ThreadClass@@SAXXZ": [
-"0x9DF050"
+"?Thread_Safe_Set_Flag@FastCriticalSectionClass@@AAEXXZ": [
+"0x9CEFF0"
 ],
 "?Uninitialised_Grow@StringClass@@AAEXH@Z": [
 "0x9CF3D0"
@@ -8525,8 +8538,8 @@
 "?Reset@SysTimeClass@@QAEXXZ": [
 "0x9E7BF0"
 ],
-"?Switch_Thread@ThreadClass@@SAXXZ": [
-"0x9DF050"
+"?Thread_Safe_Set_Flag@FastCriticalSectionClass@@AAEXXZ": [
+"0x9CEFF0"
 ],
 "?Uninitialised_Grow@StringClass@@AAEXH@Z": [
 "0x9CF3D0"

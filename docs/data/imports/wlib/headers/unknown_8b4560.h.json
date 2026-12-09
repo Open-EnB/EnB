@@ -1,0 +1,4 @@
+{
+ "copy": "reconstructed",
+ "description": "Header for wlib/unknown_8b4560.cpp (64-bit text conversions and byte swaps, provisional D137; moved from app/shared/unknown_8b4560.h)"
+}
