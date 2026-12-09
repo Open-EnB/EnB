@@ -2,7 +2,7 @@
 #include <string.h>
 #include "name.h"
 #include "..\g_assert.h"
-
+static inline const PermString &Wildcard();  // NAME 2: after the asserts' Is_Wildcard: the part that matches any part (0xBE3B24, made on first use); file-static (notes)
 AuxDataName::AuxDataName(const char *name) :
 	Name(name),
 	Count(-1),
@@ -96,7 +96,7 @@ bool AuxDataName::Match(const AuxDataName &that) const  // NAME 5 thunk probable
 	return true;
 }
 
-inline const PermString &AuxDataName::Wildcard()
+static inline const PermString &Wildcard()
 {
 	static PermString wildcard("*");  // NAME 1 neutral
 	return wildcard;
@@ -212,7 +212,9 @@ PermString AuxDataName::Rest() const
 **	Match 0x4AD7D0 (the first Count parts; '*' matches any part; the three before inline it,
 **	although it is defined after them), Split 0x4AD890 (asserts on the client's lines 138, 140, 153,
 **	158), Append 0x4AD9F0 (line 177), First 0x4ADB80, Rest 0x4ADBB0. Wildcard's static is constructed on first
-**	use (guard 0xBE3B28, the PermString at 0xBE3B24, its atexit 0x4AD870).
+**	use (guard 0xBE3B28, the PermString at 0xBE3B24, its atexit 0x4AD870). Wildcard is a file-static function, not a
+**	member: retail's thunk table has no slot for 0x4AD870, which an inline member's static would make external.
+**	Its declaration takes the blank line after the includes so that the asserts' __LINE__ stay.
 **	Append adds rhs.Count to Count inside the copy loop, as the client does (the bytes have the
 **	update in the loop): with more than one part the later parts land past the copied ones.
 **	Not rebuilt: this object's initialisers before 0x4AD380 (0x4AD240-0x4AD300: atexit, permstr).
