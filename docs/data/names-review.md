@@ -10,7 +10,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 5 | the client names it (a string, RTTI, an assert, `__FILE__`, the thunk order) | 4853 | 206 |
 | 4 | unused | 0 | 0 |
 | 3 | two models agree, and the name follows the conventions | 6034 | 25 |
-| 2 | one namer's description of what it is or does | 13235 | 2936 |
+| 2 | one namer's description of what it is or does | 13230 | 2936 |
 | 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 16274 | 4298 |
 
 ## For review (score 3 and below)
@@ -6766,31 +6766,31 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_588A70` | `app/client/tasks/tsk_login.cpp:813` | untagged neutral name |
 | 1 | `Unknown_4456C0` | `app/client/tasks/tsk_login.cpp:856` | untagged neutral name |
 | 1 | `Unknown_78` | `app/client/tasks/tsk_login.cpp:1225` | untagged neutral name |
-| 1 | `Unknown_48` | `app/client/tasks/tsk_login.h:105` | neutral |
-| 1 | `a` | `app/client/tasks/tsk_login.h:105` | neutral: parameter of Unknown_48 |
-| 1 | `b` | `app/client/tasks/tsk_login.h:105` | neutral: parameter of Unknown_48 |
-| 1 | `c` | `app/client/tasks/tsk_login.h:105` | neutral: parameter of Unknown_48 |
-| 1 | `Unknown_4C` | `app/client/tasks/tsk_login.h:106` | untagged neutral name |
-| 1 | `Unknown_50` | `app/client/tasks/tsk_login.h:107` | untagged neutral name |
-| 1 | `Unknown_5C` | `app/client/tasks/tsk_login.h:110` | untagged neutral name |
-| 1 | `Unknown_64` | `app/client/tasks/tsk_login.h:112` | untagged neutral name |
-| 1 | `Galaxy_ID` | `app/client/tasks/tsk_login.h:119` | neutral: parameter of Is_Registered_Character |
-| 1 | `c` | `app/client/tasks/tsk_login.h:119` | neutral: parameter of Is_Registered_Character |
-| 1 | `Unknown_7692A0` | `app/client/tasks/tsk_login.h:120` | untagged neutral name |
-| 1 | `Unknown_7693E0` | `app/client/tasks/tsk_login.h:121` | untagged neutral name |
-| 1 | `Unknown_76A370` | `app/client/tasks/tsk_login.h:130` | untagged neutral name |
-| 1 | `Unknown_768CB0` | `app/client/tasks/tsk_login.h:133` | neutral |
-| 1 | `unknown` | `app/client/tasks/tsk_login.h:133` | neutral: parameter of Unknown_768CB0 |
-| 1 | `Unknown0014` | `app/client/tasks/tsk_login.h:143` | untagged neutral name |
-| 1 | `LoginUnknown18Class` | `app/client/tasks/tsk_login.h:144` | untagged neutral name |
-| 1 | `Unknown001D` | `app/client/tasks/tsk_login.h:146` | untagged neutral name |
-| 1 | `Unknown0020` | `app/client/tasks/tsk_login.h:147` | untagged neutral name |
-| 1 | `Unknown0034` | `app/client/tasks/tsk_login.h:152` | untagged neutral name |
-| 1 | `Unknown107D` | `app/client/tasks/tsk_login.h:160` | untagged neutral name |
-| 1 | `Unknown108C` | `app/client/tasks/tsk_login.h:164` | untagged neutral name |
-| 1 | `Unknown1094` | `app/client/tasks/tsk_login.h:166` | untagged neutral name |
-| 1 | `Unknown1139` | `app/client/tasks/tsk_login.h:170` | untagged neutral name |
-| 1 | `Unknown1144` | `app/client/tasks/tsk_login.h:173` | untagged neutral name |
+| 1 | `Unknown_48` | `app/client/tasks/tsk_login.h:103` | neutral |
+| 1 | `a` | `app/client/tasks/tsk_login.h:103` | neutral: parameter of Unknown_48 |
+| 1 | `b` | `app/client/tasks/tsk_login.h:103` | neutral: parameter of Unknown_48 |
+| 1 | `c` | `app/client/tasks/tsk_login.h:103` | neutral: parameter of Unknown_48 |
+| 1 | `Unknown_4C` | `app/client/tasks/tsk_login.h:104` | untagged neutral name |
+| 1 | `Unknown_50` | `app/client/tasks/tsk_login.h:105` | untagged neutral name |
+| 1 | `Unknown_5C` | `app/client/tasks/tsk_login.h:108` | untagged neutral name |
+| 1 | `Unknown_64` | `app/client/tasks/tsk_login.h:110` | untagged neutral name |
+| 1 | `Galaxy_ID` | `app/client/tasks/tsk_login.h:117` | neutral: parameter of Is_Registered_Character |
+| 1 | `c` | `app/client/tasks/tsk_login.h:117` | neutral: parameter of Is_Registered_Character |
+| 1 | `Unknown_7692A0` | `app/client/tasks/tsk_login.h:118` | untagged neutral name |
+| 1 | `Unknown_7693E0` | `app/client/tasks/tsk_login.h:119` | untagged neutral name |
+| 1 | `Unknown_76A370` | `app/client/tasks/tsk_login.h:128` | untagged neutral name |
+| 1 | `Unknown_768CB0` | `app/client/tasks/tsk_login.h:131` | neutral |
+| 1 | `unknown` | `app/client/tasks/tsk_login.h:131` | neutral: parameter of Unknown_768CB0 |
+| 1 | `Unknown0014` | `app/client/tasks/tsk_login.h:141` | untagged neutral name |
+| 1 | `LoginUnknown18Class` | `app/client/tasks/tsk_login.h:142` | untagged neutral name |
+| 1 | `Unknown001D` | `app/client/tasks/tsk_login.h:144` | untagged neutral name |
+| 1 | `Unknown0020` | `app/client/tasks/tsk_login.h:145` | untagged neutral name |
+| 1 | `Unknown0034` | `app/client/tasks/tsk_login.h:150` | untagged neutral name |
+| 1 | `Unknown107D` | `app/client/tasks/tsk_login.h:158` | untagged neutral name |
+| 1 | `Unknown108C` | `app/client/tasks/tsk_login.h:162` | untagged neutral name |
+| 1 | `Unknown1094` | `app/client/tasks/tsk_login.h:164` | untagged neutral name |
+| 1 | `Unknown1139` | `app/client/tasks/tsk_login.h:168` | untagged neutral name |
+| 1 | `Unknown1144` | `app/client/tasks/tsk_login.h:171` | untagged neutral name |
 | 1 | `tsk_menu.cpp` | `app/client/tasks/tsk_menu.cpp:16` | neutral name from the class's log text, sorting between tsk_login.cpp and tsk_movie.cpp (the link order) |
 | 1 | `Unknown_Debug_Print` | `app/client/tasks/tsk_menu.cpp:32` | untagged neutral name |
 | 1 | `Unknown_5FAE70` | `app/client/tasks/tsk_menu.cpp:67` | untagged neutral name |
@@ -18581,8 +18581,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `magnitude` | `app/client/gd_buffgadg.h:30` | builder: parameter of BuffElementStruct |
 | 2 | `expiration_time` | `app/client/gd_buffgadg.h:30` | builder: parameter of BuffElementStruct |
 | 2 | `is_active` | `app/client/gd_buffgadg.h:30` | builder: parameter of BuffElementStruct |
-| 2 | `BuffElementStruct` | `app/client/gd_buffgadg.h:32` | builder |
-| 2 | `element` | `app/client/gd_buffgadg.h:32` | builder: parameter of BuffElementStruct |
 | 2 | `index` | `app/client/gd_buffgadg.h:52` | builder: the FAIL_IF's |
 | 2 | `bar_model` | `app/client/gd_buffgadg.h:65` | builder: parameter of BuffGadgetClass |
 | 2 | `buffinfo` | `app/client/gd_buffgadg.h:65` | builder: parameter of BuffGadgetClass |
@@ -20878,14 +20876,14 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `name` | `app/client/tasks/tsk_login.cpp:795` | builder: parameter of LoginTaskClass::Set_Login_Name |
 | 2 | `look` | `app/client/tasks/tsk_login.cpp:1031` | builder |
 | 2 | `tsk_login.h` | `app/client/tasks/tsk_login.h:17` | d24: header name assumed from the client's tsk_login.cpp |
-| 2 | `Process_Input` | `app/client/tasks/tsk_login.h:102` | builder: +0x38 0x767DA0 |
-| 2 | `galaxy` | `app/client/tasks/tsk_login.h:105` | builder: parameter of Unknown_48 |
-| 2 | `Is_Registered_Character` | `app/client/tasks/tsk_login.h:119` | builder: 0x769400 looks it up in the galaxies |
-| 2 | `name` | `app/client/tasks/tsk_login.h:122` | builder: parameter of Set_Login_Name |
-| 2 | `characters` | `app/client/tasks/tsk_login.h:133` | builder: parameter of Unknown_768CB0 |
-| 2 | `galaxies` | `app/client/tasks/tsk_login.h:134` | builder: parameter of Set_Galaxies |
-| 2 | `Ticket` | `app/client/tasks/tsk_login.h:153` | builder |
-| 2 | `Characters` | `app/client/tasks/tsk_login.h:154` | builder |
+| 2 | `Process_Input` | `app/client/tasks/tsk_login.h:100` | builder: +0x38 0x767DA0 |
+| 2 | `galaxy` | `app/client/tasks/tsk_login.h:103` | builder: parameter of Unknown_48 |
+| 2 | `Is_Registered_Character` | `app/client/tasks/tsk_login.h:117` | builder: 0x769400 looks it up in the galaxies |
+| 2 | `name` | `app/client/tasks/tsk_login.h:120` | builder: parameter of Set_Login_Name |
+| 2 | `characters` | `app/client/tasks/tsk_login.h:131` | builder: parameter of Unknown_768CB0 |
+| 2 | `galaxies` | `app/client/tasks/tsk_login.h:132` | builder: parameter of Set_Galaxies |
+| 2 | `Ticket` | `app/client/tasks/tsk_login.h:151` | builder |
+| 2 | `Characters` | `app/client/tasks/tsk_login.h:152` | builder |
 | 2 | `MainMenuTaskClass::Process_Input` | `app/client/tasks/tsk_menu.cpp:48` | builder |
 | 2 | `Process_Input` | `app/client/tasks/tsk_menu.h:31` | builder: +0x38 0x76BD70: event 0x43 to Handle_Input |
 | 2 | `Handle_Input` | `app/client/tasks/tsk_menu.h:33` | what it does |
@@ -27544,47 +27542,44 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `diagonal` | `app/shared/heightfield.cpp:292` | builder |
 | 2 | `fx` | `app/shared/heightfield.cpp:302` | builder |
 | 2 | `fy` | `app/shared/heightfield.cpp:303` | builder |
-| 2 | `n` | `app/shared/heightfield.cpp:345` | builder |
-| 2 | `x0` | `app/shared/heightfield.cpp:356` | builder |
-| 2 | `y0` | `app/shared/heightfield.cpp:357` | builder |
-| 2 | `x1` | `app/shared/heightfield.cpp:358` | builder |
-| 2 | `y1` | `app/shared/heightfield.cpp:359` | builder |
-| 2 | `x0` | `app/shared/heightfield.cpp:407` | builder |
-| 2 | `y0` | `app/shared/heightfield.cpp:408` | builder |
-| 2 | `x1` | `app/shared/heightfield.cpp:409` | builder |
-| 2 | `y1` | `app/shared/heightfield.cpp:410` | builder |
-| 2 | `limit` | `app/shared/heightfield.cpp:412` | builder |
-| 2 | `range_x` | `app/shared/heightfield.cpp:413` | builder |
-| 2 | `range_y` | `app/shared/heightfield.cpp:414` | builder |
-| 2 | `delta` | `app/shared/heightfield.cpp:415` | builder |
-| 2 | `old_max` | `app/shared/heightfield.cpp:424` | builder |
-| 2 | `old_max` | `app/shared/heightfield.cpp:437` | builder |
-| 2 | `tmin` | `app/shared/heightfield.cpp:442` | builder |
-| 2 | `tmax` | `app/shared/heightfield.cpp:443` | builder |
-| 2 | `end_x` | `app/shared/heightfield.cpp:456` | builder |
-| 2 | `end_y` | `app/shared/heightfield.cpp:457` | builder |
-| 2 | `for` | `app/shared/heightfield.cpp:499` | builder |
+| 2 | `x0` | `app/shared/heightfield.cpp:324` | builder |
+| 2 | `y0` | `app/shared/heightfield.cpp:325` | builder |
+| 2 | `x1` | `app/shared/heightfield.cpp:326` | builder |
+| 2 | `y1` | `app/shared/heightfield.cpp:327` | builder |
+| 2 | `x0` | `app/shared/heightfield.cpp:375` | builder |
+| 2 | `y0` | `app/shared/heightfield.cpp:376` | builder |
+| 2 | `x1` | `app/shared/heightfield.cpp:377` | builder |
+| 2 | `y1` | `app/shared/heightfield.cpp:378` | builder |
+| 2 | `limit` | `app/shared/heightfield.cpp:380` | builder |
+| 2 | `range_x` | `app/shared/heightfield.cpp:381` | builder |
+| 2 | `range_y` | `app/shared/heightfield.cpp:382` | builder |
+| 2 | `delta` | `app/shared/heightfield.cpp:383` | builder |
+| 2 | `old_max` | `app/shared/heightfield.cpp:392` | builder |
+| 2 | `old_max` | `app/shared/heightfield.cpp:405` | builder |
+| 2 | `tmin` | `app/shared/heightfield.cpp:410` | builder |
+| 2 | `tmax` | `app/shared/heightfield.cpp:411` | builder |
+| 2 | `end_x` | `app/shared/heightfield.cpp:424` | builder |
+| 2 | `end_y` | `app/shared/heightfield.cpp:425` | builder |
+| 2 | `for` | `app/shared/heightfield.cpp:467` | builder |
+| 2 | `for` | `app/shared/heightfield.cpp:515` | builder |
+| 2 | `for` | `app/shared/heightfield.cpp:516` | builder |
+| 2 | `for` | `app/shared/heightfield.cpp:517` | builder |
+| 2 | `x0` | `app/shared/heightfield.cpp:530` | builder |
+| 2 | `x1` | `app/shared/heightfield.cpp:530` | builder |
+| 2 | `y0` | `app/shared/heightfield.cpp:531` | builder |
+| 2 | `y1` | `app/shared/heightfield.cpp:531` | builder |
+| 2 | `min` | `app/shared/heightfield.cpp:538` | builder |
+| 2 | `max` | `app/shared/heightfield.cpp:539` | builder |
+| 2 | `i0` | `app/shared/heightfield.cpp:542` | builder |
+| 2 | `i1` | `app/shared/heightfield.cpp:543` | builder |
+| 2 | `j1` | `app/shared/heightfield.cpp:544` | builder |
+| 2 | `j0` | `app/shared/heightfield.cpp:545` | builder |
+| 2 | `for` | `app/shared/heightfield.cpp:546` | builder |
 | 2 | `for` | `app/shared/heightfield.cpp:547` | builder |
-| 2 | `for` | `app/shared/heightfield.cpp:548` | builder |
-| 2 | `for` | `app/shared/heightfield.cpp:549` | builder |
-| 2 | `x0` | `app/shared/heightfield.cpp:562` | builder |
-| 2 | `x1` | `app/shared/heightfield.cpp:562` | builder |
-| 2 | `y0` | `app/shared/heightfield.cpp:563` | builder |
-| 2 | `y1` | `app/shared/heightfield.cpp:563` | builder |
-| 2 | `min` | `app/shared/heightfield.cpp:570` | builder |
-| 2 | `max` | `app/shared/heightfield.cpp:571` | builder |
-| 2 | `i0` | `app/shared/heightfield.cpp:574` | builder |
-| 2 | `i1` | `app/shared/heightfield.cpp:575` | builder |
-| 2 | `j1` | `app/shared/heightfield.cpp:576` | builder |
-| 2 | `j0` | `app/shared/heightfield.cpp:577` | builder |
-| 2 | `for` | `app/shared/heightfield.cpp:578` | builder |
-| 2 | `for` | `app/shared/heightfield.cpp:579` | builder |
-| 2 | `x0` | `app/shared/heightfield.cpp:617` | builder |
-| 2 | `y0` | `app/shared/heightfield.cpp:618` | builder |
-| 2 | `x1` | `app/shared/heightfield.cpp:620` | builder |
-| 2 | `y1` | `app/shared/heightfield.cpp:621` | builder |
-| 2 | `fx` | `app/shared/heightfield.cpp:662` | builder |
-| 2 | `fy` | `app/shared/heightfield.cpp:663` | builder |
+| 2 | `x0` | `app/shared/heightfield.cpp:585` | builder |
+| 2 | `y0` | `app/shared/heightfield.cpp:586` | builder |
+| 2 | `x1` | `app/shared/heightfield.cpp:588` | builder |
+| 2 | `y1` | `app/shared/heightfield.cpp:589` | builder |
 | 2 | `heightfield.h` | `app/shared/heightfield.h:27` | describes the class; no assert or __FILE__ names the file |
 | 2 | `Load` | `app/shared/heightfield.h:47` | methods after what they do (the client's 0x4634F0, 0x4637C0, 0x463BF0, 0x463C80-0x463E70, 0x464600) |
 | 2 | `Cast_Ray` | `app/shared/heightfield.h:60` | after LandClass's Cast_Ray / Cast_AABox / Cast_OBBox (0x46C680-0x46C6E0), which forward to them (0x4647C0, 0x465030, 0x4654E0; not rebuilt) |
@@ -31865,35 +31860,35 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 3 | `Is_Screenshot_Modifier` | `app/client/tasks/tsk_login.cpp:187` | agree qwen+sonnet; was Is_0C: neutral (D10) |
 | 3 | `password` | `app/client/tasks/tsk_login.cpp:975` | agree qwen+sonnet |
 | 3 | `password` | `app/client/tasks/tsk_login.cpp:1215` | agree qwen+sonnet |
-| 3 | `mode` | `app/client/tasks/tsk_login.h:95` | agree qwen+sonnet: MenuTask passes 1, or 9 (0x5FAE70 and not 0x5FAD50) |
-| 3 | `Set_Step` | `app/client/tasks/tsk_login.h:111` | agree qwen+sonnet: what it does |
-| 3 | `Process_Packets` | `app/client/tasks/tsk_login.h:113` | agree qwen+sonnet: what it does |
-| 3 | `Create_Character_View` | `app/client/tasks/tsk_login.h:115` | agree qwen+sonnet: what it does |
-| 3 | `Get_Selected` | `app/client/tasks/tsk_login.h:117` | agree qwen+sonnet: what it returns |
-| 3 | `Get_Avatar_Descs` | `app/client/tasks/tsk_login.h:118` | agree qwen+sonnet: what it returns |
-| 3 | `Set_Password` | `app/client/tasks/tsk_login.h:123` | agree qwen+sonnet: what it does |
-| 3 | `password` | `app/client/tasks/tsk_login.h:123` | agree: parameter of Set_Password |
-| 3 | `Show_Message` | `app/client/tasks/tsk_login.h:124` | agree qwen+sonnet: what it does |
-| 3 | `Show_Message` | `app/client/tasks/tsk_login.h:125` | agree qwen+sonnet: what it does |
-| 3 | `Delete_Character_View` | `app/client/tasks/tsk_login.h:127` | agree qwen+sonnet: what it does |
-| 3 | `Fetch_EA_Ticket` | `app/client/tasks/tsk_login.h:128` | agree qwen+sonnet: what it does |
-| 3 | `Start_Game` | `app/client/tasks/tsk_login.h:129` | agree qwen+sonnet: what it does |
-| 3 | `Save_Login_Name` | `app/client/tasks/tsk_login.h:131` | agree qwen+sonnet: what it does |
-| 3 | `Load_Login` | `app/client/tasks/tsk_login.h:132` | agree qwen+sonnet: what it does |
-| 3 | `Set_Galaxies` | `app/client/tasks/tsk_login.h:134` | agree qwen+sonnet: what it does |
-| 3 | `Handle_Global_Error` | `app/client/tasks/tsk_login.h:135` | agree qwen+sonnet: what it does |
-| 3 | `Handle_Global_Login` | `app/client/tasks/tsk_login.h:136` | agree qwen+sonnet: what it does |
-| 3 | `Send_Referrer` | `app/client/tasks/tsk_login.h:137` | agree qwen+sonnet: what it does |
-| 3 | `Handle_Referrer_Response` | `app/client/tasks/tsk_login.h:138` | agree qwen+sonnet: what it does |
-| 3 | `Kill_Kernel` | `app/client/tasks/tsk_login.h:139` | agree qwen+sonnet: what it does |
-| 3 | `InputDispatcher` | `app/client/tasks/tsk_login.h:141` | agree qwen+sonnet; was Unknown000C |
-| 3 | `Mouse` | `app/client/tasks/tsk_login.h:144` | agree qwen+sonnet; was Unknown0018 |
-| 3 | `Connected` | `app/client/tasks/tsk_login.h:151` | agree qwen+sonnet; was Unknown0030 |
-| 3 | `AvatarDescs` | `app/client/tasks/tsk_login.h:155` | agree qwen+sonnet; was Unknown0350 |
-| 3 | `ShipDescs` | `app/client/tasks/tsk_login.h:156` | agree qwen+sonnet; was Unknown088C |
-| 3 | `Galaxies` | `app/client/tasks/tsk_login.h:157` | agree qwen+sonnet |
-| 3 | `ReferralAvailable` | `app/client/tasks/tsk_login.h:169` | agree qwen+sonnet; was PlayerID |
-| 3 | `ReferralPoints` | `app/client/tasks/tsk_login.h:171` | agree qwen+sonnet; was LocalIDCounter |
+| 3 | `mode` | `app/client/tasks/tsk_login.h:93` | agree qwen+sonnet: MenuTask passes 1, or 9 (0x5FAE70 and not 0x5FAD50) |
+| 3 | `Set_Step` | `app/client/tasks/tsk_login.h:109` | agree qwen+sonnet: what it does |
+| 3 | `Process_Packets` | `app/client/tasks/tsk_login.h:111` | agree qwen+sonnet: what it does |
+| 3 | `Create_Character_View` | `app/client/tasks/tsk_login.h:113` | agree qwen+sonnet: what it does |
+| 3 | `Get_Selected` | `app/client/tasks/tsk_login.h:115` | agree qwen+sonnet: what it returns |
+| 3 | `Get_Avatar_Descs` | `app/client/tasks/tsk_login.h:116` | agree qwen+sonnet: what it returns |
+| 3 | `Set_Password` | `app/client/tasks/tsk_login.h:121` | agree qwen+sonnet: what it does |
+| 3 | `password` | `app/client/tasks/tsk_login.h:121` | agree: parameter of Set_Password |
+| 3 | `Show_Message` | `app/client/tasks/tsk_login.h:122` | agree qwen+sonnet: what it does |
+| 3 | `Show_Message` | `app/client/tasks/tsk_login.h:123` | agree qwen+sonnet: what it does |
+| 3 | `Delete_Character_View` | `app/client/tasks/tsk_login.h:125` | agree qwen+sonnet: what it does |
+| 3 | `Fetch_EA_Ticket` | `app/client/tasks/tsk_login.h:126` | agree qwen+sonnet: what it does |
+| 3 | `Start_Game` | `app/client/tasks/tsk_login.h:127` | agree qwen+sonnet: what it does |
+| 3 | `Save_Login_Name` | `app/client/tasks/tsk_login.h:129` | agree qwen+sonnet: what it does |
+| 3 | `Load_Login` | `app/client/tasks/tsk_login.h:130` | agree qwen+sonnet: what it does |
+| 3 | `Set_Galaxies` | `app/client/tasks/tsk_login.h:132` | agree qwen+sonnet: what it does |
+| 3 | `Handle_Global_Error` | `app/client/tasks/tsk_login.h:133` | agree qwen+sonnet: what it does |
+| 3 | `Handle_Global_Login` | `app/client/tasks/tsk_login.h:134` | agree qwen+sonnet: what it does |
+| 3 | `Send_Referrer` | `app/client/tasks/tsk_login.h:135` | agree qwen+sonnet: what it does |
+| 3 | `Handle_Referrer_Response` | `app/client/tasks/tsk_login.h:136` | agree qwen+sonnet: what it does |
+| 3 | `Kill_Kernel` | `app/client/tasks/tsk_login.h:137` | agree qwen+sonnet: what it does |
+| 3 | `InputDispatcher` | `app/client/tasks/tsk_login.h:139` | agree qwen+sonnet; was Unknown000C |
+| 3 | `Mouse` | `app/client/tasks/tsk_login.h:142` | agree qwen+sonnet; was Unknown0018 |
+| 3 | `Connected` | `app/client/tasks/tsk_login.h:149` | agree qwen+sonnet; was Unknown0030 |
+| 3 | `AvatarDescs` | `app/client/tasks/tsk_login.h:153` | agree qwen+sonnet; was Unknown0350 |
+| 3 | `ShipDescs` | `app/client/tasks/tsk_login.h:154` | agree qwen+sonnet; was Unknown088C |
+| 3 | `Galaxies` | `app/client/tasks/tsk_login.h:155` | agree qwen+sonnet |
+| 3 | `ReferralAvailable` | `app/client/tasks/tsk_login.h:167` | agree qwen+sonnet; was PlayerID |
+| 3 | `ReferralPoints` | `app/client/tasks/tsk_login.h:169` | agree qwen+sonnet; was LocalIDCounter |
 | 3 | `MovieTaskClass` | `app/client/tasks/tsk_movie.h:25` | agree qwen+sonnet: (2 d24) / after tsk_movie.cpp and LoginTaskClass (D24) |
 | 3 | `MovieTaskClass` | `app/client/tasks/tsk_movie.h:28` | agree qwen+sonnet |
 | 3 | `ScriptedMovieTaskClass` | `app/client/tasks/tsk_smovie.h:25` | agree qwen+sonnet: tsk_smovie.cpp's task: movie scripts (D24) |
@@ -35838,7 +35833,7 @@ The thunk order: retail's decorated name hashes into its slot of LINK's thunk ta
 | probable | `Destroy_All_Connections` | `app/common/connect.h:189` |
 | probable | `Detach_Connection` | `app/common/connect.h:186` |
 | probable | `Disable_Buttons` | `app/client/ui_login.h:31` |
-| probable | `Disconnect_Global` | `app/client/tasks/tsk_login.h:126` |
+| probable | `Disconnect_Global` | `app/client/tasks/tsk_login.h:124` |
 | probable | `Display_Confirmation` | `app/client/ui_avatar_cust.h:107` |
 | probable | `Do_Dock` | `app/client/camera_manager.h:36` |
 | probable | `Do_Takeoff` | `app/client/camera_manager.h:39` |
@@ -36248,7 +36243,7 @@ The thunk order: retail's decorated name hashes into its slot of LINK's thunk ta
 | probable | `Queue_Play_Sound` | `app/client/ui_mesh.h:66` |
 | probable | `Queue_Set_Hidden` | `app/client/ui_mesh.h:63` |
 | probable | `Queue_Speech` | `app/client/charview.h:156` |
-| probable | `Quit` | `app/client/tasks/tsk_login.h:114` |
+| probable | `Quit` | `app/client/tasks/tsk_login.h:112` |
 | probable | `RadioListInterface::Update_Players` | `app/client/ui_radio_list.cpp:187` |
 | probable | `Radius` | `app/client/skill_ability_data_peek.h:39` |
 | probable | `Randomize_Avatar` | `app/client/ui_avatr.h:92` |
@@ -36378,7 +36373,7 @@ The thunk order: retail's decorated name hashes into its slot of LINK's thunk ta
 | probable | `Set_Level` | `app/client/inv_render.h:43` |
 | probable | `Set_Link` | `app/shared/rs.h:37` |
 | probable | `Set_Link` | `app/shared/unknown_45a090.h:20` |
-| probable | `Set_Login_Name` | `app/client/tasks/tsk_login.h:122` |
+| probable | `Set_Login_Name` | `app/client/tasks/tsk_login.h:120` |
 | probable | `Set_Mapper` | `app/shared/rs_track.h:157` |
 | probable | `Set_Mask` | `app/client/slot_data_render.h:58` |
 | probable | `Set_Motion` | `app/client/extrap.h:46` |
