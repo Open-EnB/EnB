@@ -100,50 +100,6 @@ void UIPTPplClass::One_Time()
 	Initialize();
 }
 
-inline void UIPTPplClass::Create_Rows()
-{
-	char name[32];
-	int i = 0;
-	while (true) {
-		sprintf(name, "Name%02d_PT_PEOPLE", i);
-		FontSys *person = TheFontManager->Get_Style(name, ListScreen);
-		if (!person) break;
-		UIPTPplRowStruct *row = new UIPTPplRowStruct;
-		Rows.push_back(row);
-		row->Name = person;
-		sprintf(name, "Prof%02d_PT_PEOPLE", i);
-		row->Prof = TheFontManager->Get_Style(name, ListScreen);
-		sprintf(name, "Loc%02d_PT_PEOPLE", i);
-		row->Loc = TheFontManager->Get_Style(name, ListScreen);
-		sprintf(name, "Level%02d_PT_PEOPLE", i);
-		row->Level = TheFontManager->Get_Style(name, ListScreen);
-		i++;
-	}
-}
-
-inline void UIPTPplClass::Create_Buttons()
-{
-	char name[32];
-	if (!Unknown0E0) {
-		unsigned int j;
-		for (j = 0; j < Rows.size(); j++) {
-			sprintf(name, "B%02d", j);
-			RenderObjClass *robj = ListScreen->Get_Sub_Object_By_Name(name);
-			GadgetClass *button = new UIMeshBttnClass(robj, Layer, GadgetClass::LEFTPRESS | GadgetClass::LEFTRELEASE | GadgetClass::RIGHTPRESS | GadgetClass::RIGHTRELEASE, 0);	// NAME 2 builder
-			robj->Release_Ref();
-			Unknown64.Unknown_6870E0(button, j + 6, View, 1, 0);
-		}
-		for (j = 0; j < 4; j++) {
-			sprintf(name, "S%02d", j);
-			RenderObjClass *robj = ListScreen->Get_Sub_Object_By_Name(name);
-			GadgetClass *button = new UIMeshBttnClass(robj, Layer, GadgetClass::LEFTPRESS | GadgetClass::LEFTRELEASE | GadgetClass::RIGHTPRESS | GadgetClass::RIGHTRELEASE, 0);	// NAME 2 builder
-			robj->Release_Ref();
-			Unknown64.Unknown_6870E0(button, j + 2, View, 1, 0);
-		}
-		Unknown0E0 = true;
-	}
-}
-
 // 0x5E0E00
 void UIPTPplClass::Activate()
 {
@@ -153,8 +109,46 @@ void UIPTPplClass::Activate()
 		DescScreen->Add(Layer.Peek_Scene());
 		TheFontManager->Add(ListScreen);
 		TheFontManager->Add(DescScreen);
-		Create_Rows();
-		Create_Buttons();
+		{
+			char name[32];
+			int i = 0;
+			while (true) {
+				sprintf(name, "Name%02d_PT_PEOPLE", i);
+				FontSys *person = TheFontManager->Get_Style(name, ListScreen);
+				if (!person) break;
+				UIPTPplRowStruct *row = new UIPTPplRowStruct;
+				Rows.push_back(row);
+				row->Name = person;
+				sprintf(name, "Prof%02d_PT_PEOPLE", i);
+				row->Prof = TheFontManager->Get_Style(name, ListScreen);
+				sprintf(name, "Loc%02d_PT_PEOPLE", i);
+				row->Loc = TheFontManager->Get_Style(name, ListScreen);
+				sprintf(name, "Level%02d_PT_PEOPLE", i);
+				row->Level = TheFontManager->Get_Style(name, ListScreen);
+				i++;
+			}
+		}
+		{
+			char name[32];
+			if (!Unknown0E0) {
+				unsigned int j;
+				for (j = 0; j < Rows.size(); j++) {
+					sprintf(name, "B%02d", j);
+					RenderObjClass *robj = ListScreen->Get_Sub_Object_By_Name(name);
+					GadgetClass *button = new UIMeshBttnClass(robj, Layer, GadgetClass::LEFTPRESS | GadgetClass::LEFTRELEASE | GadgetClass::RIGHTPRESS | GadgetClass::RIGHTRELEASE, 0);	// NAME 2 builder
+					robj->Release_Ref();
+					Unknown64.Unknown_6870E0(button, j + 6, View, 1, 0);
+				}
+				for (j = 0; j < 4; j++) {
+					sprintf(name, "S%02d", j);
+					RenderObjClass *robj = ListScreen->Get_Sub_Object_By_Name(name);
+					GadgetClass *button = new UIMeshBttnClass(robj, Layer, GadgetClass::LEFTPRESS | GadgetClass::LEFTRELEASE | GadgetClass::RIGHTPRESS | GadgetClass::RIGHTRELEASE, 0);	// NAME 2 builder
+					robj->Release_Ref();
+					Unknown64.Unknown_6870E0(button, j + 2, View, 1, 0);
+				}
+				Unknown0E0 = true;
+			}
+		}
 		InterfaceMemberClass::Activate();
 		Select_Person(-1);
 	}

@@ -1835,6 +1835,18 @@ EVIDENCE = {   # (file, function): (evidence kind, client evidence) named by a c
         "the escaped-dollar search loop twice in 0x4FD3B0 (exact)"),
     ('app/shared/attrib_dir.cpp', 'AttributeInfo::Update_Value'): ('shape at 2 sites',
         "the compute / compare / Notify sequence in 0x4D7060 and 0x4D9FB0 (exact)"),
+    ('app/client/sbaseview.cpp', 'StarbaseViewClass::Fast_Allocation_Count'): ('out of line',
+        "the same bucket sum's own copy 0x53F250 (FastAllocatorGeneral::Get_Fast_Allocation_Count, frameint.cpp), "
+        "inlined in 0x6A1180 (exact)"),
+    ('app/client/sbaseview.cpp', 'StarbaseViewClass::Fast_Allocated_Size'): ('out of line',
+        "the same bucket sum's own copy 0x53F200 (FastAllocatorGeneral::Get_Fast_Allocated_Size, frameint.cpp), "
+        "inlined in 0x6A1180 (exact)"),
+    ('app/common/pal_mgr.cpp', 'Sample_Palette'): ('shape at 2 sites',
+        "the clamp, texel offset and blue-green-red read in Sample_Public_Palette 0x8488A0 and Sample_Secret_Palette "
+        "0x848A10 (both exact; their address comments are missing, so the register sees no holder)"),
+    ('app/client/frameint.cpp', 'FrameInterfaceClass::Build_Memory_Statistics'): ('client bytes',
+        "0x53EB00 (exact) calls the sums 0x53F200 / 0x53F250, StringClass 0x53F1C0 and += 0x510BE0 out of line in the "
+        "statistics block while the FPS block after it inlines the same functions: the block is one inline level deeper"),
 }
 
 

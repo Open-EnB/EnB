@@ -45,8 +45,6 @@ public:
 	virtual bool Process_Input(int key);					// 0x5DF220 (the buttons: 1 the list, 5.. a row)  // NAME 2 d24: override of the NAME 5 virtual
 	void Select_Mission(int index);						// 0x5DF340: a mission selected  // NAME 3 agree qwen+sonnet [index 3 agree]; was Unknown_5DF340: neutral
 	void Unknown_5DF410();								// 0x5DF410: the rows filled from the list
-	void Create_Rows();							// (inline in 0x5DED10: a row per 'Mission_%02d_PT_MIS' style)  // NAME 3 agree qwen+sonnet; was Unknown_Make_Rows: neutral (D10)
-	void Create_Buttons();						// (inline in 0x5DED10: the rows' and the page's buttons, once)  // NAME 3 agree qwen+sonnet; was Unknown_Make_Buttons: neutral (D10)
 
 	LayerClass Layer;									// +0x84 (a copy of the constructor's layer)  // NAME 3 agree qwen+sonnet: what it holds
 	RenderObjClass *ListScreen;							// +0xA8 ('TLI03A')  // NAME 5 assert: ui_ptmis.cpp l.71

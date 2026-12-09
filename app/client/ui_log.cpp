@@ -32,12 +32,6 @@
 
 
 
-// OptionManagerClass's +0x78 (the character's id) through its accessor
-static inline int Get_Character_ID()	// NAME 3 agree qwen+sonnet; was Unknown_Character_ID: neutral (D10)
-{
-	return(OptionManagerClass::Instance->Get_Character_ID());
-}
-
 // 0x8192C0: a printf into a std::string (ui_guild.cpp's)
 #include "ui_guild.h"
 
@@ -272,7 +266,7 @@ void LogEntryInterface::Load_Page()
 	std::string text("<blank>");
 	Editor->Set_First_Text(true);
 	char name[0x40];
-	_snprintf(name, sizeof(name), "player%d_log-%d.ini", Get_Character_ID(), Page);
+	_snprintf(name, sizeof(name), "player%d_log-%d.ini", OptionManagerClass::Instance->Get_Character_ID(), Page);
 	INIClass ini(name);
 	int count = ini.Get_Int("NUM_LINES", "LINES", 0);
 	int i = 0;
@@ -327,7 +321,7 @@ void LogEntryInterface::Save_Page()
 		return;
 	}
 	char name[0x40];
-	_snprintf(name, sizeof(name), "player%d_log-%d.ini", Get_Character_ID(), Page);
+	_snprintf(name, sizeof(name), "player%d_log-%d.ini", OptionManagerClass::Instance->Get_Character_ID(), Page);
 	INIClass ini(name);
 	int count = lines.size();
 	ini.Put_Int("NUM_LINES", "LINES", count, 0);

@@ -30,12 +30,10 @@
 
 
 
-static inline void Release_Model(RenderObjClass *&model)
-{
-	model->Remove();
-	model->Release_Ref();
-	model = NULL;
-}
+
+
+
+
 
 LoginUnknown18Class::LoginUnknown18Class(ClientClass *client)
 {
@@ -78,7 +76,9 @@ int LoginUnknown18Class::Set_Cursor(int cursor)
 		Matrix3D tm(true);
 		if (CursorModel != NULL) {
 			tm = CursorModel->Get_Transform();
-			Release_Model(CursorModel);
+			CursorModel->Remove();
+			CursorModel->Release_Ref();
+			CursorModel = NULL;
 		}
 		CursorIndex = cursor;
 		HotSpotX = (float)Unknown_BE7C70[cursor]->HotX * -0.0015625f;
