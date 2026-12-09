@@ -1,0 +1,820 @@
+# CB2 (run 2026-12-08, Gemini 4 Carbon High): InvEquipRenderClass::Update_Render 0x68E360, 4 lab.py batches (127 forms), residue 2 -> 2
+
+# ---- b1
+# Batch 1 Hypothesis (0x68E360 InvEquipRenderClass::Update_Render):
+# Baseline is 2 raw rows (475 vs 474 insns, all stack slots & unwind exact!), differing ONLY at r30 (0x68E602):
+# client loads `mov eax, [state]` once across `test al, 0x36; jne; and eax, 0x800`, while ours loads `mov al, [state]`
+# and reloads `mov eax, [state]`. W2b noted that `goto have` (3 defs of `mode`) gave the client's `r30` dword load
+# while rotating `edi`/`ebp` function-wide (res 63).
+# Test: (0) dump `diag_goto_all` to inspect why `state` got the multi-block register piece at r30 there,
+# (1) real return types from `inv_data_peek.h` (`ItemStateEnum`, `GameActionValidityBitFlag`, `TargetGeneratorSummaryBF`),
+# (2) reusing `moved` at line 791 instead of declaring `unsigned flags`,
+# (3) reference `InvDataPeekClass &data = *...` (as sibling `skill_render.cpp` uses references) instead of pointer,
+# (4) reusing dead `bool flag` for `ready` / `wrong` / `update`,
+# (5) inlined same-file helper spellings (`Set_Indicator`, `Peek_Inv_Data`).
+
+CLASS = 'InvEquipRenderClass'
+FUNC = 'Update_Render'
+FILE = 'app/client/inv_render.cpp'
+ADDRESS = 0x68E360
+LENGTH = 0x595
+
+PRE = '''
+class ZeroDurationClass : public DurationClass { public: ZeroDurationClass(__int64 time = 0) : DurationClass(time) {} ~ZeroDurationClass() {} };
+#line 345 "app\\\\client\\\\inv_render.cpp"
+InvDataClass *InventoryRenderClass::Peek_Inv_Data()
+{
+	SlotDataClass *sd = SlotData;
+	FAIL_IF(!sd) return(0);
+
+	InvDataClass *id = sd->Unknown_10();
+	G_ASSERT(id);
+	return(id);
+}
+#line 10000 "zz_lab.cpp"
+'''
+
+DEFS = '''
+void InventoryRenderClass::Set_Indicator(bool on, const RefCountPtr<RenderObjClass> &robj)
+{
+	if (on) {
+		Add_Sub_Object(robj.Peek());
+	} else {
+		Remove_Sub_Object(robj.Peek());
+	}
+}
+'''
+
+# Put #line 636 at the start of the body so line 640/642/733 push exact client line numbers!
+SUBST = [
+    ('\tstatic ZeroDurationClass _Zero;\t// 0xBE65A8  // NAME 1: neutral (D10)\n',
+     '#line 635 "app\\\\client\\\\inv_render.cpp"\n\tstatic ZeroDurationClass _Zero;\n'),
+]
+
+REGIONS = {
+    'r30': (0x68E602, 0x68E623),
+    'pre': (0x68E360, 0x68E602),
+    'post': (0x68E623, 0x68E8F5),
+}
+
+DECL3 = (
+    '\tunsigned state = data->Get_Item_State(slot);\n'
+    '\tunsigned moved = data->Get_Effect_Validity(slot);\n'
+    '\tunsigned kind = data->Get_Effect_Targets(slot);'
+)
+
+DATA_BLOCK = (
+    '\tInvDataPeekClass *data = Peek_Inv_Data()->Unknown_688830();  // NAME 2 builder: what it holds\n'
+    '\tunsigned state = data->Get_Item_State(slot);\n'
+    '\tunsigned moved = data->Get_Effect_Validity(slot);\n'
+    '\tunsigned kind = data->Get_Effect_Targets(slot);\n'
+    '\tItemTemplateClass *item = data->Get_Item(slot, true);\t// NAME 3 agree qwen+sonnet'
+)
+
+TAIL_DEV = (
+    '\t} else if (device) {\n'
+    '\t\tunsigned flags = data->Get_Effect_Validity(slot);\t// NAME 1 [flags]: neutral\n'
+    '\t\tready = (flags == 0 && ReadyTime == _Zero);\n'
+    '\t\twrong = (flags & 0x70) != 0;\n'
+    '\t}'
+)
+
+TAIL_BOOLS = (
+    '\tbool ready = false;\t// NAME 3 agree qwen+sonnet: neutral\n'
+    '\tbool wrong = false;\n'
+    '\tif (weapon) {\n'
+    '\t\tready = (Unknown80 & 0x680) == 0;\n'
+    '\t\twrong = (Unknown80 & 2) != 0;\n'
+    '\t} else if (device) {\n'
+    '\t\tunsigned flags = data->Get_Effect_Validity(slot);\t// NAME 1 [flags]: neutral\n'
+    '\t\tready = (flags == 0 && ReadyTime == _Zero);\n'
+    '\t\twrong = (flags & 0x70) != 0;\n'
+    '\t}\n'
+    '\tSet_Indicator(!ready, ValidityIndicator);\n'
+    '\tSet_Indicator(wrong, WrongTargetTypeIndicator);'
+)
+
+WEAPON_ARM = (
+    '\t\t\tif (!(state & 0x36)) {\n'
+    '\t\t\t\tmode = (state & 0x800) ? 1 : 2;\n'
+    '\t\t\t} else {\n'
+    '\t\t\t\tmode = 0;\n'
+    '\t\t\t}\n'
+    '\t\t\tbreak;'
+)
+
+DEV_ARM = (
+    '\t\t\t\tif (!(moved & 0x3F8)) {\n'
+    '\t\t\t\t\tmode = ((kind & 0x34) != 0) ? 2 : 0;\n'
+    '\t\t\t\t} else {\n'
+    '\t\t\t\t\tmode = 0;\n'
+    '\t\t\t\t}\n'
+    '\t\t\t} else {\n'
+    '\t\t\t\tmode = 0;\n'
+    '\t\t\t}\n'
+    '\t\t\tbreak;\n'
+    '\t\tcase -1:\n'
+    '\t\t\tmode = 0;\n'
+    '\t\t\tbreak;\n'
+    '\t\tdefault:\n'
+    '\t\t\tG_ASSERT(0);\n'
+    '\t\t\tmode = 0;\n'
+    '\t\t\tbreak;\n'
+    '\t}'
+)
+
+FORMS = {}
+
+# (0) Diagnostic: W2b/e21 goto_all form to inspect r30 disassembly
+FORMS['diag_goto_all'] = [
+    (WEAPON_ARM,
+        '\t\t\tif (state & 0x36) goto zero;\n'
+        '\t\t\tmode = (state & 0x800) ? 1 : 2;\n'
+        '\n\n\n'
+        '\t\t\tbreak;'),
+    (DEV_ARM,
+        '\t\t\t\tif (moved & 0x3F8) goto zero;\n'
+        '\t\t\t\tmode = ((kind & 0x34) != 0) ? 2 : 0;\n'
+        '\n\n'
+        '\t\t\t} else {\n'
+        '\t\t\t\tgoto zero;\n'
+        '\t\t\t}\n'
+        '\t\t\tbreak;\n'
+        '\t\tdefault:\n'
+        '\n\n\n'
+        '\t\t\tG_ASSERT(0);\n'
+        '\t\tcase -1:\n'
+        '\t\t\tzero: mode = 0; break;\n'
+        '\t}'),
+]
+
+# (1) Real return types from inv_data_peek.h
+FORMS['enum_types_all'] = [
+    (DECL3,
+        '\tItemStateEnum state = data->Get_Item_State(slot);\n'
+        '\tGameActionValidityBitFlag moved = data->Get_Effect_Validity(slot);\n'
+        '\tTargetGeneratorSummaryBF kind = data->Get_Effect_Targets(slot);'),
+    (TAIL_DEV,
+        '\t} else if (device) {\n'
+        '\t\tGameActionValidityBitFlag flags = data->Get_Effect_Validity(slot);\n'
+        '\t\tready = (flags == 0 && ReadyTime == _Zero);\n'
+        '\t\twrong = (flags & 0x70) != 0;\n'
+        '\t}'),
+]
+FORMS['enum_state_only'] = [
+    (DECL3,
+        '\tItemStateEnum state = data->Get_Item_State(slot);\n'
+        '\tunsigned moved = data->Get_Effect_Validity(slot);\n'
+        '\tunsigned kind = data->Get_Effect_Targets(slot);'),
+]
+
+# (2) Reusing `moved` at line 791 instead of `unsigned flags`
+FORMS['reuse_moved'] = [
+    (TAIL_DEV,
+        '\t} else if (device) {\n'
+        '\t\tmoved = data->Get_Effect_Validity(slot);\n'
+        '\t\tready = (moved == 0 && ReadyTime == _Zero);\n'
+        '\t\twrong = (moved & 0x70) != 0;\n'
+        '\t}'),
+]
+
+# Reusing `state` at line 791?! (state is ALSO dead after line 780 `Unknown80 = state;`!)
+FORMS['reuse_state_tail'] = [
+    (TAIL_DEV,
+        '\t} else if (device) {\n'
+        '\t\tstate = data->Get_Effect_Validity(slot);\n'
+        '\t\tready = (state == 0 && ReadyTime == _Zero);\n'
+        '\t\twrong = (state & 0x70) != 0;\n'
+        '\t}'),
+]
+
+# (3) Reference `InvDataPeekClass &data = *Peek_Inv_Data()->Unknown_688830();`
+FORMS['data_ref'] = [
+    (DATA_BLOCK,
+        '\tInvDataPeekClass &data = *Peek_Inv_Data()->Unknown_688830();\n'
+        '\tunsigned state = data.Get_Item_State(slot);\n'
+        '\tunsigned moved = data.Get_Effect_Validity(slot);\n'
+        '\tunsigned kind = data.Get_Effect_Targets(slot);\n'
+        '\tItemTemplateClass *item = data.Get_Item(slot, true);'),
+    ('\t\t\tUnknown70 = data->Get_Target_Range(slot);', '\t\t\tUnknown70 = data.Get_Target_Range(slot);'),
+    ('\t\t\tif (data->Get_Effect_Usage(slot) & 5) {', '\t\t\tif (data.Get_Effect_Usage(slot) & 5) {'),
+    ('\t\t\t\tif (data->Get_Effect_Targets(slot) & 0x44) {', '\t\t\t\tif (data.Get_Effect_Targets(slot) & 0x44) {'),
+    ('\t\t\t\t\tUnknown70 = data->Get_Effect_Range(slot);', '\t\t\t\t\tUnknown70 = data.Get_Effect_Range(slot);'),
+    ('\tReadyTime = data->Get_Ready_Time(slot);', '\tReadyTime = data.Get_Ready_Time(slot);'),
+    ('\t\tunsigned flags = data->Get_Effect_Validity(slot);\t// NAME 1 [flags]: neutral', '\t\tunsigned flags = data.Get_Effect_Validity(slot);'),
+]
+
+# (4) Reusing dead `flag` bool in tail
+FORMS['reuse_flag_ready'] = [
+    (TAIL_BOOLS,
+        '\tflag = false;\n'
+        '\tbool wrong = false;\n'
+        '\tif (weapon) {\n'
+        '\t\tflag = (Unknown80 & 0x680) == 0;\n'
+        '\t\twrong = (Unknown80 & 2) != 0;\n'
+        '\t} else if (device) {\n'
+        '\t\tunsigned flags = data->Get_Effect_Validity(slot);\n'
+        '\t\tflag = (flags == 0 && ReadyTime == _Zero);\n'
+        '\t\twrong = (flags & 0x70) != 0;\n'
+        '\t}\n'
+        '\tSet_Indicator(!flag, ValidityIndicator);\n'
+        '\tSet_Indicator(wrong, WrongTargetTypeIndicator);'),
+]
+FORMS['reuse_flag_wrong'] = [
+    (TAIL_BOOLS,
+        '\tbool ready = false;\n'
+        '\tflag = false;\n'
+        '\tif (weapon) {\n'
+        '\t\tready = (Unknown80 & 0x680) == 0;\n'
+        '\t\tflag = (Unknown80 & 2) != 0;\n'
+        '\t} else if (device) {\n'
+        '\t\tunsigned flags = data->Get_Effect_Validity(slot);\n'
+        '\t\tready = (flags == 0 && ReadyTime == _Zero);\n'
+        '\t\tflag = (flags & 0x70) != 0;\n'
+        '\t}\n'
+        '\tSet_Indicator(!ready, ValidityIndicator);\n'
+        '\tSet_Indicator(flag, WrongTargetTypeIndicator);'),
+]
+
+# ---- b2
+# Batch 2 Hypothesis (0x68E360 InvEquipRenderClass::Update_Render):
+# In Batch 1, `diag_goto_all` produced the client's exact r30 dword load (`mov eax, [state]; fstp; test al, 0x36; jne; and eax, 0x800`),
+# proving that `state` CAN receive a single multi-block `eax` piece across `test al, 0x36` and `and eax, 0x800` without changing
+# the arm's C++ expression, depending on global register allocation (`ra`) priorities!
+# Use workflow.md §3.1.2's register-weight probe (diagnostic external sink uses at an unreachable point, plus `goto_dev`) to
+# identify WHICH variable's priority (`state`, `mode`, `type`, `moved`, `kind`, `sclient`, `data`, `slot`) flips `r30` to 0
+# while keeping `pre 18 post 39`, alongside natural untested forms (`item->Get_Item_Type()`, `(kind & 0x34) ? 2 : 0`,
+# `Set_Indicator` local `robj.Peek()`, `SlotDataRenderClass::Get_Slot()`).
+
+CLASS = 'InvEquipRenderClass'
+FUNC = 'Update_Render'
+FILE = 'app/client/inv_render.cpp'
+ADDRESS = 0x68E360
+LENGTH = 0x595
+
+PRE = '''
+extern volatile unsigned g_probe_sink;
+class ZeroDurationClass : public DurationClass { public: ZeroDurationClass(__int64 time = 0) : DurationClass(time) {} ~ZeroDurationClass() {} };
+#line 345 "app\\\\client\\\\inv_render.cpp"
+InvDataClass *InventoryRenderClass::Peek_Inv_Data()
+{
+	SlotDataClass *sd = SlotData;
+	FAIL_IF(!sd) return(0);
+
+	InvDataClass *id = sd->Unknown_10();
+	G_ASSERT(id);
+	return(id);
+}
+#line 10000 "zz_lab.cpp"
+'''
+
+DEFS = '''
+void InventoryRenderClass::Set_Indicator(bool on, const RefCountPtr<RenderObjClass> &robj)
+{
+	if (on) {
+		Add_Sub_Object(robj.Peek());
+	} else {
+		Remove_Sub_Object(robj.Peek());
+	}
+}
+'''
+
+SUBST = [
+    ('\tstatic ZeroDurationClass _Zero;\t// 0xBE65A8  // NAME 1: neutral (D10)\n',
+     '#line 635 "app\\\\client\\\\inv_render.cpp"\n\tstatic ZeroDurationClass _Zero;\n'),
+]
+
+REGIONS = {
+    'r30': (0x68E602, 0x68E623),
+    'pre': (0x68E360, 0x68E602),
+    'post': (0x68E623, 0x68E8F5),
+}
+
+DEV_ARM = (
+    '\t\t\t\tif (!(moved & 0x3F8)) {\n'
+    '\t\t\t\t\tmode = ((kind & 0x34) != 0) ? 2 : 0;\n'
+    '\t\t\t\t} else {\n'
+    '\t\t\t\t\tmode = 0;\n'
+    '\t\t\t\t}\n'
+    '\t\t\t} else {\n'
+    '\t\t\t\tmode = 0;\n'
+    '\t\t\t}\n'
+    '\t\t\tbreak;\n'
+    '\t\tcase -1:\n'
+    '\t\t\tmode = 0;\n'
+    '\t\t\tbreak;\n'
+    '\t\tdefault:\n'
+    '\t\t\tG_ASSERT(0);\n'
+    '\t\t\tmode = 0;\n'
+    '\t\t\tbreak;\n'
+    '\t}'
+)
+
+TAIL_END = '\tSet_Indicator(wrong, WrongTargetTypeIndicator);'
+TYPE_LINE = '\tint type = item ? item->ItemType : -1;\t// NAME 2 builder: the item type'
+SLOT_LINE = '\tint slot = Unknown20;'
+KIND_TERN = '\t\t\t\t\tmode = ((kind & 0x34) != 0) ? 2 : 0;'
+UPD_GAUGE = '\tRangeGauge->Update(Distance, Unknown70, mode, flag);'
+
+FORMS = {}
+
+# 1. Diagnostic: goto_dev (4 defs of mode, weapon arm untouched!)
+FORMS['diag_goto_dev'] = [
+    (DEV_ARM,
+        '\t\t\t\tif (moved & 0x3F8) goto zero;\n'
+        '\t\t\t\tmode = ((kind & 0x34) != 0) ? 2 : 0;\n'
+        '\n\n'
+        '\t\t\t} else {\n'
+        '\t\t\t\tgoto zero;\n'
+        '\t\t\t}\n'
+        '\t\t\tbreak;\n'
+        '\t\tdefault:\n'
+        '\n\n\n'
+        '\t\t\tG_ASSERT(0);\n'
+        '\t\tcase -1:\n'
+        '\t\t\tzero: mode = 0; break;\n'
+        '\t}'),
+]
+
+# 2. Diagnostic register-weight probes: add 1..3 live uses of suspect variables
+# (placed on a non-taken edge or after return? Note: VC6 eliminates unreachable code after return,
+# so gate on an impossible condition `if (slot == -2)` at the end or right after RangeGauge->Update!)
+for var, expr in (
+    ('state', 'state'),
+    ('mode', '(unsigned)mode'),
+    ('type', '(unsigned)type'),
+    ('moved', 'moved'),
+    ('kind', 'kind'),
+    ('slot', '(unsigned)slot'),
+    ('sclient', '(unsigned)sclient'),
+    ('data', '(unsigned)data'),
+):
+    FORMS[f'probe_{var}_mid'] = [
+        (UPD_GAUGE, UPD_GAUGE + f' if (slot == -2) g_probe_sink = {expr};'),
+    ]
+    FORMS[f'probe_{var}_mid2'] = [
+        (UPD_GAUGE, UPD_GAUGE + f' if (slot == -2) {{ g_probe_sink = {expr}; g_probe_sink = {expr}; }}'),
+    ]
+    FORMS[f'probe_{var}_end'] = [
+        (TAIL_END, TAIL_END + f' if (slot == -2) g_probe_sink = {expr};'),
+    ]
+
+# 3. Natural forms not yet tested on F1's residue-2 base:
+FORMS['item_getter'] = [
+    (TYPE_LINE, '\tint type = item ? item->Get_Item_Type() : -1;'),
+]
+FORMS['slot_getter'] = [
+    (SLOT_LINE, '\tint slot = Get_Slot();'),
+]
+FORMS['both_getters'] = FORMS['item_getter'] + FORMS['slot_getter']
+FORMS['kind_tern_plain'] = [
+    (KIND_TERN, '\t\t\t\t\tmode = (kind & 0x34) ? 2 : 0;'),
+]
+FORMS['dev_mode_zero_after_calls'] = [
+    (DEV_ARM,
+        '\t\t\t\tmode = 0;\n'
+        '\t\t\t\tif (!(moved & 0x3F8) && (kind & 0x34)) {\n'
+        '\t\t\t\t\tmode = 2;\n'
+        '\t\t\t\t}\n'
+        '\n'
+        '\t\t\t} else {\n'
+        '\t\t\t\tmode = 0;\n'
+        '\t\t\t}\n'
+        '\t\t\tbreak;\n'
+        '\t\tcase -1:\n'
+        '\t\t\tmode = 0;\n'
+        '\t\t\tbreak;\n'
+        '\t\tdefault:\n'
+        '\t\t\tG_ASSERT(0);\n'
+        '\t\t\tmode = 0;\n'
+        '\t\t\tbreak;\n'
+        '\t}'),
+]
+FORMS['dev_mode_tern_after_calls'] = [
+    (DEV_ARM,
+        '\t\t\t\tmode = !(moved & 0x3F8) ? ((kind & 0x34) ? 2 : 0) : 0;\n'
+        '\n\n\n\n'
+        '\t\t\t} else {\n'
+        '\t\t\t\tmode = 0;\n'
+        '\t\t\t}\n'
+        '\t\t\tbreak;\n'
+        '\t\tcase -1:\n'
+        '\t\t\tmode = 0;\n'
+        '\t\t\tbreak;\n'
+        '\t\tdefault:\n'
+        '\t\t\tG_ASSERT(0);\n'
+        '\t\t\tmode = 0;\n'
+        '\t\t\tbreak;\n'
+        '\t}'),
+]
+
+# ---- b3
+# Batch 3 Hypothesis (0x68E360 InvEquipRenderClass::Update_Render):
+# Batch 1 & 2 proved `r30`'s `mov al, [state]` + `mov eax, [state]` vs client's single `mov eax, [state]` is a multi-block
+# register-allocation / operand-width interaction in `c2.dll`:
+# Test 5 distinct untested families on the residue-2 base:
+# (1) Sibling `skill_render.cpp` pattern: direct `Remove_Sub_Object(X.Peek())` in the `slot == -1` early return (cutting 5
+#     inlined `Set_Indicator` expansions & 10 symbols ahead of the switch), plus `Set_Indicator` body variants;
+# (2) `DurationClass` / `ClientClass` API forms (`sclient->Get_Time()`, `operator<=` on `DurationClass` - potential header report);
+# (3) Diagnostic r30-local weight probe (`state` used again in block 703) + `diag_goto_arm` to isolate the exact `ra` condition;
+# (4) Cross-type / union / reference / out-param views of `state` (`union { unsigned u; int i; }`, `*(const int *)&state`,
+#     `Set_Weapon_Mode(unsigned s, int &m)`, `switch (state & 0x36)`, `ItemStateEnum` against `ITEM_STATE_NONE`);
+# (5) Variable reuse / declaration scope combinations (`target`/`self`, `update`/`force` reuse! Notice `force` is DEAD after
+#     `bool update = force;` at line 741 — what if `Update_Render` reused `force` instead of declaring `bool update = force;`?!).
+
+CLASS = 'InvEquipRenderClass'
+FUNC = 'Update_Render'
+FILE = 'app/client/inv_render.cpp'
+ADDRESS = 0x68E360
+LENGTH = 0x595
+
+PRE = '''
+extern volatile unsigned g_probe_sink;
+class ZeroDurationClass : public DurationClass { public: ZeroDurationClass(__int64 time = 0) : DurationClass(time) {} ~ZeroDurationClass() {} };
+static inline bool operator<=(const DurationClass &a, const DurationClass &b) { return a.Time <= b.Time; }
+static inline void Helper_Out_Mode(unsigned s, int &m) { if (!(s & 0x36)) m = (s & 0x800) ? 1 : 2; else m = 0; }
+static inline int Helper_Ptr_Mode(const unsigned *s) { if (!(*s & 0x36)) return (*s & 0x800) ? 1 : 2; return 0; }
+#line 345 "app\\\\client\\\\inv_render.cpp"
+InvDataClass *InventoryRenderClass::Peek_Inv_Data()
+{
+	SlotDataClass *sd = SlotData;
+	FAIL_IF(!sd) return(0);
+
+	InvDataClass *id = sd->Unknown_10();
+	G_ASSERT(id);
+	return(id);
+}
+#line 10000 "zz_lab.cpp"
+'''
+
+DEFS = '''
+void InventoryRenderClass::Set_Indicator(bool on, const RefCountPtr<RenderObjClass> &robj)
+{
+	if (on) {
+		Add_Sub_Object(robj.Peek());
+	} else {
+		Remove_Sub_Object(robj.Peek());
+	}
+}
+'''
+
+SUBST = [
+    ('\tstatic ZeroDurationClass _Zero;\t// 0xBE65A8  // NAME 1: neutral (D10)\n',
+     '#line 635 "app\\\\client\\\\inv_render.cpp"\n\tstatic ZeroDurationClass _Zero;\n'),
+]
+
+REGIONS = {
+    'r30': (0x68E602, 0x68E623),
+    'pre': (0x68E360, 0x68E602),
+    'post': (0x68E623, 0x68E8F5),
+}
+
+EARLY_IND = (
+    '\t\tif (force) {\n'
+    '\t\t\tSet_Indicator(false, OnIndicator);\n'
+    '\t\t\tSet_Indicator(false, ValidityIndicator);\n'
+    '\t\t\tSet_Indicator(false, OutOfAmmoIndicator);\n'
+    '\t\t\tSet_Indicator(false, WrongTargetTypeIndicator);\n'
+    '\t\t\tSet_Indicator(false, RechargeIndicator);\n'
+    '\t\t}'
+)
+
+EARLY_RM = (
+    '\t\tif (force) {\n'
+    '\t\t\tRemove_Sub_Object(OnIndicator.Peek());\n'
+    '\t\t\tRemove_Sub_Object(ValidityIndicator.Peek());\n'
+    '\t\t\tRemove_Sub_Object(OutOfAmmoIndicator.Peek());\n'
+    '\t\t\tRemove_Sub_Object(WrongTargetTypeIndicator.Peek());\n'
+    '\t\t\tRemove_Sub_Object(RechargeIndicator.Peek());\n'
+    '\t\t}'
+)
+
+NOW_BLOCK = (
+    '\tDurationClass now(sclient->CurrentTime);  // NAME 2 builder\n'
+    '\tReadyTime = data->Get_Ready_Time(slot);\n'
+    '\tbool update = force;\t// NAME 1 [update]: neutral\n'
+    '\tbool done;\n'
+    '\tif (ReadyTime.Time <= now.Time || (ReadyTime == _Zero)) {'
+)
+
+UPD_BODY = (
+    '\tbool update = force;\t// NAME 1 [update]: neutral\n'
+    '\tbool done;\n'
+    '\tif (ReadyTime.Time <= now.Time || (ReadyTime == _Zero)) {\n'
+    '\t\tReadyTime = _Zero;\n'
+    '\t\tif (previous != _Zero) {\n'
+    '\t\t\tupdate = true;\n'
+    '\t\t}\n'
+    '\t\tdone = true;\n'
+    '\t} else {\n'
+    '\t\tReadyTime -= now;\n'
+    '\t\tif (previous == _Zero) {\n'
+    '\t\t\tupdate = true;\n'
+    '\t\t}\n'
+    '\t\tdone = false;\n'
+    '\t}\n'
+    '\tif (Unknown80 != state) {\n'
+    '\t\tupdate = true;\n'
+    '\t}\n'
+    '\tif ((!device || Unknown84 == moved) && !update) {'
+)
+
+WEAPON_ARM = (
+    '\t\t\tif (!(state & 0x36)) {\n'
+    '\t\t\t\tmode = (state & 0x800) ? 1 : 2;\n'
+    '\t\t\t} else {\n'
+    '\t\t\t\tmode = 0;\n'
+    '\t\t\t}\n'
+    '\t\t\tbreak;'
+)
+
+REST_ARMS = (
+    '\t\tcase -1:\n'
+    '\t\t\tmode = 0;\n'
+    '\t\t\tbreak;\n'
+    '\t\tdefault:\n'
+    '\t\t\tG_ASSERT(0);\n'
+    '\t\t\tmode = 0;\n'
+    '\t\t\tbreak;\n'
+    '\t}'
+)
+
+STATE_DECL = '\tunsigned state = data->Get_Item_State(slot);'
+
+FORMS = {}
+
+# (1) Sibling skill_render.cpp Remove_Sub_Object in early return
+FORMS['rm_sub_early'] = [(EARLY_IND, EARLY_RM)]
+
+# (2) Get_Time() and DurationClass operator<=
+FORMS['get_time'] = [
+    (NOW_BLOCK,
+        '\tDurationClass now = sclient->Get_Time();\n'
+        '\tReadyTime = data->Get_Ready_Time(slot);\n'
+        '\tbool update = force;\n'
+        '\tbool done;\n'
+        '\tif (ReadyTime.Time <= now.Time || (ReadyTime == _Zero)) {'),
+]
+FORMS['op_le'] = [
+    (NOW_BLOCK,
+        '\tDurationClass now(sclient->CurrentTime);\n'
+        '\tReadyTime = data->Get_Ready_Time(slot);\n'
+        '\tbool update = force;\n'
+        '\tbool done;\n'
+        '\tif (ReadyTime <= now || (ReadyTime == _Zero)) {'),
+]
+FORMS['op_le_get_time'] = [
+    (NOW_BLOCK,
+        '\tDurationClass now = sclient->Get_Time();\n'
+        '\tReadyTime = data->Get_Ready_Time(slot);\n'
+        '\tbool update = force;\n'
+        '\tbool done;\n'
+        '\tif (ReadyTime <= now || (ReadyTime == _Zero)) {'),
+]
+FORMS['rm_sub_plus_op_le'] = FORMS['rm_sub_early'] + FORMS['op_le_get_time']
+
+# (3) Reuse `force` parameter instead of `bool update = force;` (as skill_render.cpp line 146 writes `force = true;`!)
+FORMS['reuse_force_param'] = [
+    (UPD_BODY,
+        '\n'
+        '\tbool done;\n'
+        '\tif (ReadyTime.Time <= now.Time || (ReadyTime == _Zero)) {\n'
+        '\t\tReadyTime = _Zero;\n'
+        '\t\tif (previous != _Zero) {\n'
+        '\t\t\tforce = true;\n'
+        '\t\t}\n'
+        '\t\tdone = true;\n'
+        '\t} else {\n'
+        '\t\tReadyTime -= now;\n'
+        '\t\tif (previous == _Zero) {\n'
+        '\t\t\tforce = true;\n'
+        '\t\t}\n'
+        '\t\tdone = false;\n'
+        '\t}\n'
+        '\tif (Unknown80 != state) {\n'
+        '\t\tforce = true;\n'
+        '\t}\n'
+        '\tif ((!device || Unknown84 == moved) && !force) {'),
+]
+FORMS['rm_sub_plus_reuse_force'] = FORMS['rm_sub_early'] + FORMS['reuse_force_param']
+
+# (4) Diagnostic r30-local weight probe + diag_goto_arm
+FORMS['diag_goto_arm'] = [
+    (WEAPON_ARM,
+        '\t\t\tif (state & 0x36) goto zero;\n'
+        '\t\t\tmode = (state & 0x800) ? 1 : 2;\n'
+        '\n\n\n'
+        '\t\t\tbreak;'),
+    (REST_ARMS,
+        '\t\tdefault:\n'
+        '\n\n\n'
+        '\t\t\tG_ASSERT(0);\n'
+        '\t\tcase -1:\n'
+        '\t\t\tzero: mode = 0; break;\n'
+        '\t}'),
+]
+FORMS['diag_r30_use'] = [
+    (WEAPON_ARM,
+        '\t\t\tif (!(state & 0x36)) {\n'
+        '\t\t\t\tmode = (state & 0x800) ? 1 : 2;\n'
+        '\t\t\t\tif (slot == -2) g_probe_sink = state;\n'
+        '\t\t\t} else {\n'
+        '\t\t\t\tmode = 0;\n'
+        '\t\t\t}\n'
+        '\t\t\tbreak;'),
+]
+FORMS['diag_r30_both_branches'] = [
+    (WEAPON_ARM,
+        '\t\t\tif (!(state & 0x36)) {\n'
+        '\t\t\t\tmode = (state & 0x800) ? 1 : 2;\n'
+        '\t\t\t} else {\n'
+        '\t\t\t\tmode = (state & 0x1000) ? 0 : 0;\n'
+        '\t\t\t}\n'
+        '\t\t\tbreak;'),
+]
+
+# (5) Cross-type / union / out-param / switch views of state
+FORMS['type_pun_ref'] = [
+    (WEAPON_ARM,
+        '\t\t\t{ const int &s = *(const int *)&state;\n'
+        '\t\t\tif (!(s & 0x36)) {\n'
+        '\t\t\t\tmode = (s & 0x800) ? 1 : 2;\n'
+        '\t\t\t} else {\n'
+        '\t\t\t\tmode = 0;\n'
+        '\t\t\t} }\n'
+        '\t\t\tbreak;'),
+]
+FORMS['type_pun_short'] = [
+    (WEAPON_ARM,
+        '\t\t\tif (!(*(const unsigned short *)&state & 0x36)) {\n'
+        '\t\t\t\tmode = (state & 0x800) ? 1 : 2;\n'
+        '\t\t\t} else {\n'
+        '\t\t\t\tmode = 0;\n'
+        '\t\t\t}\n'
+        '\t\t\tbreak;'),
+]
+FORMS['union_state'] = [
+    (STATE_DECL, '\tunion { unsigned u; int i; } st; st.u = data->Get_Item_State(slot); unsigned &state = st.u;'),
+    (WEAPON_ARM,
+        '\t\t\tif (!(st.i & 0x36)) {\n'
+        '\t\t\t\tmode = (st.i & 0x800) ? 1 : 2;\n'
+        '\t\t\t} else {\n'
+        '\t\t\t\tmode = 0;\n'
+        '\t\t\t}\n'
+        '\t\t\tbreak;'),
+]
+FORMS['helper_out_mode'] = [
+    (WEAPON_ARM, '\t\t\tHelper_Out_Mode(state, mode);\n\n\n\n\n\t\t\tbreak;'),
+]
+FORMS['helper_ptr_mode'] = [
+    (WEAPON_ARM, '\t\t\tmode = Helper_Ptr_Mode(&state);\n\n\n\n\n\t\t\tbreak;'),
+]
+FORMS['switch_state_36'] = [
+    (WEAPON_ARM,
+        '\t\t\tswitch (state & 0x36) {\n'
+        '\t\t\t\tcase 0: mode = (state & 0x800) ? 1 : 2; break;\n'
+        '\t\t\t\tdefault: mode = 0; break;\n'
+        '\t\t\t}\n\n'
+        '\t\t\tbreak;'),
+]
+FORMS['enum_cmp_none'] = [
+    (STATE_DECL, '\tItemStateEnum state = data->Get_Item_State(slot);'),
+    (WEAPON_ARM,
+        '\t\t\tif ((state & (ITEM_STATE_NO_PVP | ITEM_STATE_DESTROYED | ITEM_STATE_NO_TARGET | ITEM_STATE_INVALID_TARGET)) == ITEM_STATE_NONE) {\n'
+        '\t\t\t\tmode = (state & ITEM_STATE_OUT_OF_RANGE) ? 1 : 2;\n'
+        '\t\t\t} else {\n'
+        '\t\t\t\tmode = 0;\n'
+        '\t\t\t}\n'
+        '\t\t\tbreak;'),
+]
+
+# ---- b4
+# Batch 4 Hypothesis (0x68E360 InvEquipRenderClass::Update_Render):
+# Batch 3 breakthrough: `reuse_force_param` (eliminating ONE `bool` local web by merging `update` into `force`) cut `r30`
+# from 2 -> 0 (`mov eax, dword ptr [esp + 0x14]; fstp [esi+0x70]; test al, 0x36; jne; and eax, 0x800` at the exact client
+# slot and with `mode` still in `eax`, `sclient` in `edi`, `data` in `ebp`!), proving `state`'s `{702, 703}` piece sits right
+# at `c2.dll`'s global register-candidate threshold! Merging `update` into `force` disturbed `update`'s `dl` web in `r36`.
+# Test eliminating 1..4 OTHER local webs that were added in earlier reconstructions without disturbing `bool update = force;`:
+# - `was`: F1 added `bool was = (Unknown80 & 1) != 0;` on the old residue-15 base; test inline `(Unknown80 & 1) != 0` and
+#   `((unsigned char)Unknown80 & 1)` without `was`;
+# - `wrong`: occupies `bl`, the exact register `on` just vacated at `0068E7DE`; test reusing `on` for `wrong`;
+# - `ready`: test reusing dead `update` (or `done` or `flag`) for `ready`;
+# - `flags`: test reusing dead `moved` (or `kind` or `state`) at line 791 in combination with the above (all 2x3x3x2 combinations).
+
+CLASS = 'InvEquipRenderClass'
+FUNC = 'Update_Render'
+FILE = 'app/client/inv_render.cpp'
+ADDRESS = 0x68E360
+LENGTH = 0x595
+
+PRE = '''
+class ZeroDurationClass : public DurationClass { public: ZeroDurationClass(__int64 time = 0) : DurationClass(time) {} ~ZeroDurationClass() {} };
+#line 345 "app\\\\client\\\\inv_render.cpp"
+InvDataClass *InventoryRenderClass::Peek_Inv_Data()
+{
+	SlotDataClass *sd = SlotData;
+	FAIL_IF(!sd) return(0);
+
+	InvDataClass *id = sd->Unknown_10();
+	G_ASSERT(id);
+	return(id);
+}
+#line 10000 "zz_lab.cpp"
+'''
+
+DEFS = '''
+void InventoryRenderClass::Set_Indicator(bool on, const RefCountPtr<RenderObjClass> &robj)
+{
+	if (on) {
+		Add_Sub_Object(robj.Peek());
+	} else {
+		Remove_Sub_Object(robj.Peek());
+	}
+}
+'''
+
+SUBST = [
+    ('\tstatic ZeroDurationClass _Zero;\t// 0xBE65A8  // NAME 1: neutral (D10)\n',
+     '#line 635 "app\\\\client\\\\inv_render.cpp"\n\tstatic ZeroDurationClass _Zero;\n'),
+]
+
+REGIONS = {
+    'r30': (0x68E602, 0x68E623),
+    'pre': (0x68E360, 0x68E602),
+    'post': (0x68E623, 0x68E8F5),
+}
+
+ON_WAS = (
+    '\tbool on = (state & 1) != 0; bool was = (Unknown80 & 1) != 0;\t// NAME 2 builder [on, was]: the state\'s on bit, now and in the state shown before\n'
+    '\tif (FirstUpdate && was != on) {'
+)
+
+TAIL = (
+    '\tbool ready = false;\t// NAME 3 agree qwen+sonnet: neutral\n'
+    '\tbool wrong = false;\n'
+    '\tif (weapon) {\n'
+    '\t\tready = (Unknown80 & 0x680) == 0;\n'
+    '\t\twrong = (Unknown80 & 2) != 0;\n'
+    '\t} else if (device) {\n'
+    '\t\tunsigned flags = data->Get_Effect_Validity(slot);\t// NAME 1 [flags]: neutral\n'
+    '\t\tready = (flags == 0 && ReadyTime == _Zero);\n'
+    '\t\twrong = (flags & 0x70) != 0;\n'
+    '\t}\n'
+    '\tSet_Indicator(!ready, ValidityIndicator);\n'
+    '\tSet_Indicator(wrong, WrongTargetTypeIndicator);'
+)
+
+WAS_MODES = {
+    'w0': None,
+    'w1': '\tbool on = (state & 1) != 0;\n\tif (FirstUpdate && ((Unknown80 & 1) != 0) != on) {',
+    'w2': '\tbool on = (state & 1) != 0;\n\tif (FirstUpdate && ((unsigned char)Unknown80 & 1) != on) {',
+}
+
+READY_MODES = {
+    'r0': ('bool ready = false;', 'ready'),
+    'rU': ('update = false;', 'update'),
+    'rD': ('done = false;', 'done'),
+}
+
+WRONG_MODES = {
+    'x0': ('bool wrong = false;', 'wrong'),
+    'xO': ('on = false;', 'on'),
+    'xU': ('update = false;', 'update'),
+}
+
+FLAGS_MODES = {
+    'f0': ('unsigned flags = data->Get_Effect_Validity(slot);', 'flags'),
+    'fM': ('moved = data->Get_Effect_Validity(slot);', 'moved'),
+    'fK': ('kind = data->Get_Effect_Validity(slot);', 'kind'),
+}
+
+FORMS = {}
+
+for wk, wv in WAS_MODES.items():
+    for rk, (rdecl, rvar) in READY_MODES.items():
+        for xk, (xdecl, xvar) in WRONG_MODES.items():
+            if rvar == xvar:
+                continue
+            for fk, (fdecl, fvar) in FLAGS_MODES.items():
+                if (wk, rk, xk, fk) == ('w0', 'r0', 'x0', 'f0'):
+                    continue
+                edits = []
+                if wv is not None:
+                    edits.append((ON_WAS, wv))
+                if (rk, xk, fk) != ('r0', 'x0', 'f0'):
+                    t = (
+                        f'\t{rdecl}\n'
+                        f'\t{xdecl}\n'
+                        f'\tif (weapon) {{\n'
+                        f'\t\t{rvar} = (Unknown80 & 0x680) == 0;\n'
+                        f'\t\t{xvar} = (Unknown80 & 2) != 0;\n'
+                        f'\t}} else if (device) {{\n'
+                        f'\t\t{fdecl}\n'
+                        f'\t\t{rvar} = ({fvar} == 0 && ReadyTime == _Zero);\n'
+                        f'\t\t{xvar} = ({fvar} & 0x70) != 0;\n'
+                        f'\t}}\n'
+                        f'\tSet_Indicator(!{rvar}, ValidityIndicator);\n'
+                        f'\tSet_Indicator({xvar}, WrongTargetTypeIndicator);'
+                    )
+                    edits.append((TAIL, t))
+                FORMS[f'{wk}_{rk}_{xk}_{fk}'] = edits
