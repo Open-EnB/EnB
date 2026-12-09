@@ -9,7 +9,7 @@
 #include "vector.h"
 #include <stdio.h>
 #include "ini.h"
-static VectorClass<ActionIconClass *> Actions;				// 0xBE6000 (table 0xAFBC2C; action.ini's sections by number)  // NAME 2: what 0x6766E0 fills
+static VectorClass<ActionIconClass *> Actions;				// 0xBE6000 (table 0xAFBC2C; action.ini's sections by number)  // NAME 2 builder: what Load_Actions 0x6766E0 fills
 ActionIconClass::ActionIconClass(int id, INIClass &ini, char *section) : IconClass(id, ini, section)  // NAME 2 builder
 {
 	int group = ini.Get_Int(section, "Group", 0); G_ASSERT((group >= 0) && (group < 256));
