@@ -7,11 +7,11 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 
 | Score | Meaning | Names | Of them in the old form |
 |---|---|---|---|
-| 5 | the client names it (a string, RTTI, an assert, `__FILE__`, the thunk order) | 4844 | 206 |
+| 5 | the client names it (a string, RTTI, an assert, `__FILE__`, the thunk order) | 4853 | 206 |
 | 4 | unused | 0 | 0 |
 | 3 | two models agree, and the name follows the conventions | 6043 | 25 |
-| 2 | one namer's description of what it is or does | 13137 | 2941 |
-| 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 16274 | 4310 |
+| 2 | one namer's description of what it is or does | 13168 | 2941 |
+| 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 16272 | 4304 |
 
 ## For review (score 3 and below)
 
@@ -3580,7 +3580,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `weapon` | `app/client/inv_render.cpp:636` | neutral |
 | 1 | `device` | `app/client/inv_render.cpp:636` | neutral |
 | 1 | `now` | `app/client/inv_render.cpp:636` | neutral |
-| 1 | `done` | `app/client/inv_render.cpp:636` | neutral |
 | 1 | `wrong` | `app/client/inv_render.cpp:636` | neutral |
 | 1 | `sound` | `app/client/inv_render.cpp:636` | neutral |
 | 1 | `Unknown_7E6060` | `app/client/inv_render.cpp:659` | untagged neutral name |
@@ -12241,14 +12240,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_6863E0` | `app/client/unknown_686010.h:20` | untagged neutral name |
 | 1 | `level` | `app/client/unknown_686010.h:21` | neutral: parameter of Set_Level |
 | 1 | `width` | `app/client/unknown_686010.h:21` | neutral: parameter of Set_Level |
-| 1 | `UIStarbaseGadget6B6050Class` | `app/client/unknown_6b6050.h:13` | neutral (D10) |
-| 1 | `x` | `app/client/unknown_6b6050.h:16` | what 0x634140 passes |
-| 1 | `y` | `app/client/unknown_6b6050.h:16` | what 0x634140 passes |
-| 1 | `width` | `app/client/unknown_6b6050.h:16` | what 0x634140 passes |
-| 1 | `height` | `app/client/unknown_6b6050.h:16` | what 0x634140 passes |
-| 1 | `view` | `app/client/unknown_6b6050.h:16` | what 0x634140 passes |
-| 1 | `x` | `app/client/unknown_6b6050.h:20` | neutral: parameter of Clicked_On |
-| 1 | `y` | `app/client/unknown_6b6050.h:20` | neutral: parameter of Clicked_On |
 | 1 | `UnknownB007A4Class` | `app/client/unknown_6bb7e0.cpp:8` | untagged neutral name |
 | 1 | `Unknown04` | `app/client/unknown_6bb7e0.cpp:12` | untagged neutral name |
 | 1 | `UnknownB007A4PassStruct` | `app/client/unknown_6bb7e0.cpp:34` | untagged neutral name |
@@ -12947,6 +12938,8 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown54` | `app/client/viewbttn.h:58` | untagged neutral name |
 | 1 | `Unknown58` | `app/client/viewbttn.h:59` | untagged neutral name |
 | 1 | `Unknown_6B5FD0` | `app/client/viewbttn.h:62` | untagged neutral name |
+| 1 | `x` | `app/client/viewbttn.h:75` | neutral: parameter of Clicked_On |
+| 1 | `y` | `app/client/viewbttn.h:75` | neutral: parameter of Clicked_On |
 | 1 | `Unknown_BA8A08` | `app/common/chartemplate.cpp:15` | neutral (D10) |
 | 1 | `Unknown_82F350` | `app/common/chartemplate.cpp:83` | neutral (D10) |
 | 1 | `Unknown_82F3C0` | `app/common/chartemplate.cpp:90` | as ui_class.cpp's |
@@ -14763,6 +14756,11 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `aux_mission.h` | `app/shared/auxdata/aux_mission.h:10` | provisional file name and placement, D137 (the client's headers are not named by any string) |
 | 1 | `aux_player.h` | `app/shared/auxdata/aux_player.h:9` | provisional file name and placement, D137 (the client's headers are not named by any string) |
 | 1 | `UnknownSendRootClass` | `app/shared/auxdata/aux_player.h:30` | untagged neutral name |
+| 1 | `aux_projected_decal.h` | `app/shared/auxdata/aux_projected_decal.h:5` | provisional, the type it declares |
+| 1 | `F00` | `app/shared/auxdata/aux_projected_decal.h:11` | neutral: parameter of ProjectedDecalClass |
+| 1 | `F04` | `app/shared/auxdata/aux_projected_decal.h:11` | neutral: parameter of ProjectedDecalClass |
+| 1 | `F08` | `app/shared/auxdata/aux_projected_decal.h:11` | neutral: parameter of ProjectedDecalClass |
+| 1 | `F10` | `app/shared/auxdata/aux_projected_decal.h:11` | neutral: parameter of ProjectedDecalClass |
 | 1 | `aux_roots.h` | `app/shared/auxdata/aux_roots.h:8` | provisional file name and placement, D137 (the client's headers are not named by any string) |
 | 1 | `unknown` | `app/shared/auxdata/aux_roots.h:26` | neutral: parameter of DeltaStarbaseClass |
 | 1 | `unknown` | `app/shared/auxdata/aux_roots.h:42` | neutral: parameter of PlanetAuxDataClass |
@@ -18118,6 +18116,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `rate` | `app/client/extrap.h:292` | builder: parameter of End_Tilt |
 | 2 | `Client` | `app/client/extrap.h:294` | what the state passes |
 | 2 | `Offset` | `app/client/extrap.h:296` | the packet's Offset |
+| 2 | `orig_x0` | `app/client/font32bit.cpp:132` | builder: cell's left edge before FindBB (restored on empty cells) |
 | 2 | `dest` | `app/client/font32bit.cpp:436` | builder: parameter of Font32Bit::Print_String |
 | 2 | `Get_Line_Spacing` | `app/client/font32bit.h:28` | the height plus YSpacing |
 | 2 | `Get_Text_Width` | `app/client/font32bit.h:29` | String_Pixel_Width scaled to the screen width |
@@ -18270,6 +18269,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `second` | `app/client/fontsys.cpp:432` | builder: parameter of second |
 | 2 | `pos` | `app/client/fontsys.cpp:434` | builder: the text's place, set with unknown == 1 only (a Vector3: the client zeroes [esp+0xcc] and 0xd0, leaves 0xd4 unused, and loads X before sx's multiply at 0x6D6F6E) |
 | 2 | `pos` | `app/client/fontsys.cpp:434` | builder: parameter of pos |
+| 2 | `strips` | `app/client/fontsys.cpp:536` | builder: horizontal strips covering TextWidth |
 | 2 | `shader` | `app/client/fontsys.cpp:568` | builder: the pass shader (Unknown_6D5F40 fills it, Set_Shader takes it), declared where the client constructs it (0x6D6B99) |
 | 2 | `shader` | `app/client/fontsys.cpp:568` | builder: parameter of shader |
 | 2 | `blue` | `app/client/fontsys.cpp:571` | builder: the last step's value held while the pass loop's start value is read, then stored: the client's order (0x6D6CD1 +0x444 loaded, 0x6D6CD7 the fstp to +0x49C); pass: the layer drawn, 1 the second colour's copy under the text, 0 the text |
@@ -23193,21 +23193,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `capacity` | `app/client/unknown_67d430.h:30` | builder: parameter of ChatHistoryManager |
 | 2 | `Count` | `app/client/unknown_67d430.h:41` | messages added |
 | 2 | `Colors` | `app/client/unknown_67d430.h:43` | per type, what 0x67DB40 returns |
-| 2 | `UIStarbaseGadget6B6050Class::Action` | `app/client/unknown_6b6050.cpp:19` | builder; was Unknown_2C |
-| 2 | `event` | `app/client/unknown_6b6050.cpp:19` | builder: parameter of UIStarbaseGadget6B6050Class::Action |
-| 2 | `x` | `app/client/unknown_6b6050.cpp:19` | builder: parameter of UIStarbaseGadget6B6050Class::Action |
-| 2 | `y` | `app/client/unknown_6b6050.cpp:19` | builder: parameter of UIStarbaseGadget6B6050Class::Action |
-| 2 | `mask` | `app/client/unknown_6b6050.cpp:19` | builder: parameter of UIStarbaseGadget6B6050Class::Action |
-| 2 | `handled` | `app/client/unknown_6b6050.cpp:30` | builder |
-| 2 | `Unknown_1C` | `app/client/unknown_6b6050.h:18` | in-class order before deleting dtor |
-| 2 | `Action` | `app/client/unknown_6b6050.h:19` | builder; was Unknown_2C |
-| 2 | `event` | `app/client/unknown_6b6050.h:19` | builder: parameter of Action |
-| 2 | `x` | `app/client/unknown_6b6050.h:19` | builder: parameter of Action |
-| 2 | `y` | `app/client/unknown_6b6050.h:19` | builder: parameter of Action |
-| 2 | `mask` | `app/client/unknown_6b6050.h:19` | builder: parameter of Action |
-| 2 | `Clicked_On` | `app/client/unknown_6b6050.h:20` | builder; was Unknown_34: GadgetClass's Clicked_On (RA's) |
-| 2 | `event` | `app/client/unknown_6b6050.h:20` | builder: parameter of Clicked_On |
-| 2 | `mask` | `app/client/unknown_6b6050.h:20` | builder: parameter of Clicked_On |
 | 2 | `Pass` | `app/client/unknown_6bb7e0.h:20` | what it holds |
 | 2 | `Random_Letter` | `app/client/unknown_6ca0c0.cpp:16` | random ASCII alphanumeric for FONT_EFFECT_RANDLETTER (0x6CA070) |
 | 2 | `length` | `app/client/unknown_6ca0c0.cpp:137` | builder: source text character count |
@@ -23354,6 +23339,18 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `ini` | `app/client/unknown_82ecb0.h:17` | builder: parameter of Load_Recolored_Texture_From_INI |
 | 2 | `section` | `app/client/unknown_82ecb0.h:17` | builder: parameter of Load_Recolored_Texture_From_INI |
 | 2 | `hsv` | `app/client/unknown_82ecb0.h:17` | builder: parameter of Load_Recolored_Texture_From_INI |
+| 2 | `LIGHT_ATTENUATION_NONE` | `app/client/unknown_82ecb0.h:25` | builder: 'None' of 0xBA89C8 |
+| 2 | `LIGHT_ATTENUATION_3DSMAX` | `app/client/unknown_82ecb0.h:26` | builder: '3DSMAX' of 0xBA89C8 |
+| 2 | `LIGHT_ATTENUATION_OPENGL_SIMPLE` | `app/client/unknown_82ecb0.h:27` | builder: 'OpenGLSimple' of 0xBA89C8 |
+| 2 | `LIGHT_ATTENUATION_OPENGL_FULL` | `app/client/unknown_82ecb0.h:28` | builder: 'OpenGLFull' of 0xBA89C8 |
+| 2 | `Type_Name` | `app/client/unknown_82ecb0.h:30` | builder: the pairs' type-name overload (kv_pair.h's Get_Type_Name passes the value) |
+| 2 | `String_To_Value` | `app/client/unknown_82ecb0.h:31` | builder: the aux value types' converter family (strconv_lib.h); not testable in the thunk order |
+| 2 | `text` | `app/client/unknown_82ecb0.h:31` | builder: parameter of String_To_Value |
+| 2 | `value` | `app/client/unknown_82ecb0.h:31` | builder: parameter of String_To_Value |
+| 2 | `Value_To_String` | `app/client/unknown_82ecb0.h:32` | builder: the converter family (strconv_lib.h); not testable in the thunk order |
+| 2 | `buf` | `app/client/unknown_82ecb0.h:32` | builder: parameter of Value_To_String |
+| 2 | `size` | `app/client/unknown_82ecb0.h:32` | builder: parameter of Value_To_String |
+| 2 | `value` | `app/client/unknown_82ecb0.h:32` | builder: parameter of Value_To_String |
 | 2 | `ThreadInformation` | `app/client/unknown_8b5450.cpp:10` | net7: EA matchbot wlib/threadfac.cpp |
 | 2 | `Result` | `app/client/unknown_authlogin.h:27` | the assert's kr; tested >= 0 |
 | 2 | `IComponentFactoryClass` | `app/client/unknown_authlogin.h:38` | authFactory (the assert) |
@@ -23423,11 +23420,36 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `option` | `app/client/viewbttn.cpp:35` | builder |
 | 2 | `turn` | `app/client/viewbttn.cpp:176` | builder: the view turns (right button held, or pressed off the hover) |
 | 2 | `result` | `app/client/viewbttn.cpp:253` | builder |
+| 2 | `x` | `app/client/viewbttn.cpp:411` | builder: parameter of StarbaseViewButton::StarbaseViewButton |
+| 2 | `y` | `app/client/viewbttn.cpp:411` | builder: parameter of StarbaseViewButton::StarbaseViewButton |
+| 2 | `width` | `app/client/viewbttn.cpp:411` | builder: parameter of StarbaseViewButton::StarbaseViewButton |
+| 2 | `height` | `app/client/viewbttn.cpp:411` | builder: parameter of StarbaseViewButton::StarbaseViewButton |
+| 2 | `view` | `app/client/viewbttn.cpp:411` | builder: parameter of StarbaseViewButton::StarbaseViewButton |
+| 2 | `StarbaseViewButton::Action` | `app/client/viewbttn.cpp:423` | builder; was Unknown_2C |
+| 2 | `event` | `app/client/viewbttn.cpp:423` | builder: parameter of StarbaseViewButton::Action |
+| 2 | `x` | `app/client/viewbttn.cpp:423` | builder: parameter of StarbaseViewButton::Action |
+| 2 | `y` | `app/client/viewbttn.cpp:423` | builder: parameter of StarbaseViewButton::Action |
+| 2 | `mask` | `app/client/viewbttn.cpp:423` | builder: parameter of StarbaseViewButton::Action |
+| 2 | `handled` | `app/client/viewbttn.cpp:434` | builder |
 | 2 | `viewbttn.h` | `app/client/viewbttn.h:18` | d24: header name assumed from the client's viewbttn.cpp |
 | 2 | `Clicked_On` | `app/client/viewbttn.h:47` | builder; was Unknown_34: GadgetClass's Clicked_On (RA's) |
 | 2 | `event` | `app/client/viewbttn.h:47` | builder: parameter of Clicked_On |
 | 2 | `mask` | `app/client/viewbttn.h:47` | builder: parameter of Clicked_On |
 | 2 | `View` | `app/client/viewbttn.h:52` | what it holds |
+| 2 | `x` | `app/client/viewbttn.h:71` | builder: parameter of StarbaseViewButton |
+| 2 | `y` | `app/client/viewbttn.h:71` | builder: parameter of StarbaseViewButton |
+| 2 | `width` | `app/client/viewbttn.h:71` | builder: parameter of StarbaseViewButton |
+| 2 | `height` | `app/client/viewbttn.h:71` | builder: parameter of StarbaseViewButton |
+| 2 | `view` | `app/client/viewbttn.h:71` | builder: parameter of StarbaseViewButton |
+| 2 | `Unknown_1C` | `app/client/viewbttn.h:73` | in-class order before deleting dtor |
+| 2 | `Action` | `app/client/viewbttn.h:74` | builder; was Unknown_2C |
+| 2 | `event` | `app/client/viewbttn.h:74` | builder: parameter of Action |
+| 2 | `x` | `app/client/viewbttn.h:74` | builder: parameter of Action |
+| 2 | `y` | `app/client/viewbttn.h:74` | builder: parameter of Action |
+| 2 | `mask` | `app/client/viewbttn.h:74` | builder: parameter of Action |
+| 2 | `Clicked_On` | `app/client/viewbttn.h:75` | builder; was Unknown_34: GadgetClass's Clicked_On (RA's) |
+| 2 | `event` | `app/client/viewbttn.h:75` | builder: parameter of Clicked_On |
+| 2 | `mask` | `app/client/viewbttn.h:75` | builder: parameter of Clicked_On |
 | 2 | `File_Exists_6B68C0` | `app/client/wnd_file.cpp:481` | builder: existence check; original name unknown |
 | 2 | `file_name` | `app/client/wnd_file.cpp:481` | builder: parameter of File_Exists_6B68C0 |
 | 2 | `file` | `app/client/wnd_file.cpp:483` | builder |
@@ -26593,6 +26615,19 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `name` | `app/shared/auxdata/aux_mission.h:24` | builder: parameter of DeltaMissionStage::DeltaMissionStage |
 | 2 | `name` | `app/shared/auxdata/aux_mission.h:35` | builder: parameter of DeltaMission::DeltaMission |
 | 2 | `PlayerAuxDataClass::PlayerAuxDataClass` | `app/shared/auxdata/aux_player.h:29` | d24: the class's (its declaration's tag) |
+| 2 | `v` | `app/shared/auxdata/aux_projected_decal.h:11` | builder: parameter of ProjectedDecalClass |
+| 2 | `operator=` | `app/shared/auxdata/aux_projected_decal.h:11` | builder: parameter of ProjectedDecalClass |
+| 2 | `v` | `app/shared/auxdata/aux_projected_decal.h:11` | builder: parameter of ProjectedDecalClass |
+| 2 | `window` | `app/shared/auxdata/aux_projected_decal.h:12` | builder: the field's changed test |
+| 2 | `a` | `app/shared/auxdata/aux_projected_decal.h:12` | builder: parameter of window |
+| 2 | `b` | `app/shared/auxdata/aux_projected_decal.h:12` | builder: parameter of window |
+| 2 | `Type_Name` | `app/shared/auxdata/aux_projected_decal.h:13` | builder: the pairs' type-name overload (kv_pair.h's Get_Type_Name passes the value) |
+| 2 | `Value_To_String` | `app/shared/auxdata/aux_projected_decal.h:14` | builder: the converter family (strconv_lib.h) |
+| 2 | `buf` | `app/shared/auxdata/aux_projected_decal.h:14` | builder: parameter of Value_To_String |
+| 2 | `value` | `app/shared/auxdata/aux_projected_decal.h:14` | builder: parameter of Value_To_String |
+| 2 | `String_To_Value` | `app/shared/auxdata/aux_projected_decal.h:15` | builder: the converter family (strconv_lib.h) |
+| 2 | `text` | `app/shared/auxdata/aux_projected_decal.h:15` | builder: parameter of String_To_Value |
+| 2 | `value` | `app/shared/auxdata/aux_projected_decal.h:15` | builder: parameter of String_To_Value |
 | 2 | `DeltaStarbaseClass` | `app/shared/auxdata/aux_roots.h:22` | d24: the client's root string "Starbase", Westwood XxxClass (D24); structure = C# StarbaseObject (C# fields = ours (same names, same order)) |
 | 2 | `DeltaStarbaseClass` | `app/shared/auxdata/aux_roots.h:26` | d24: the class's (the client's root string); the base's argument |
 | 2 | `PlanetAuxDataClass` | `app/shared/auxdata/aux_roots.h:42` | d24: the class's (the client's root string); the base's argument |
@@ -26629,18 +26664,12 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `unknown` | `app/shared/auxdata/aux_roots_ship.h:188` | builder: parameter of ShipAuxDataClass::ShipAuxDataClass |
 | 2 | `name` | `app/shared/auxdata/aux_roots_skill.h:22` | builder: parameter of DeltaSkill |
 | 2 | `name` | `app/shared/auxdata/aux_roots_skill.h:38` | builder: parameter of DeltaSkillAbility |
-| 2 | `LIGHT_ATTENUATION_NONE` | `app/shared/auxdata/aux_roots_types.h:62` | builder: 'None' of 0xBA89C8 |
-| 2 | `LIGHT_ATTENUATION_3DSMAX` | `app/shared/auxdata/aux_roots_types.h:63` | builder: '3DSMAX' of 0xBA89C8 |
-| 2 | `LIGHT_ATTENUATION_OPENGL_SIMPLE` | `app/shared/auxdata/aux_roots_types.h:64` | builder: 'OpenGLSimple' of 0xBA89C8 |
-| 2 | `LIGHT_ATTENUATION_OPENGL_FULL` | `app/shared/auxdata/aux_roots_types.h:65` | builder: 'OpenGLFull' of 0xBA89C8 |
-| 2 | `Type_Name` | `app/shared/auxdata/aux_roots_types.h:67` | builder: the pairs' type-name overload (kv_pair.h's Get_Type_Name passes the value) |
 | 2 | `Type_Name` | `app/shared/auxdata/aux_roots_types.h:72` | builder: the pairs' type-name overload |
 | 2 | `Type_Name` | `app/shared/auxdata/aux_roots_types.h:73` | builder: the pairs' type-name overload |
 | 2 | `Type_Name` | `app/shared/auxdata/aux_roots_types.h:74` | builder: the pairs' type-name overload |
 | 2 | `Type_Name` | `app/shared/auxdata/aux_roots_types.h:75` | builder: the pairs' type-name overload |
 | 2 | `Type_Name` | `app/shared/auxdata/aux_roots_types.h:94` | builder: the pairs' type-name overload (kv_pair.h's Get_Type_Name passes the value) |
 | 2 | `Type_Name` | `app/shared/auxdata/aux_roots_types.h:98` | builder: strconv_lib.h's type-name overload |
-| 2 | `Type_Name` | `app/shared/auxdata/aux_roots_types.h:123` | builder: the pairs' type-name overload (kv_pair.h's Get_Type_Name passes the value) |
 | 2 | `DeltaShakeContainer::DeltaShakeContainer` | `app/shared/auxdata/aux_shake.h:36` | net7: the class's (Net-7's structure name); the field's name, the base's argument |
 | 2 | `name` | `app/shared/auxdata/aux_shake.h:36` | builder: parameter of DeltaShakeContainer::DeltaShakeContainer |
 | 2 | `DeltaShipInvClass` | `app/shared/auxdata/aux_shipinv.h:21` | net7: Net-7 AuxShipInv confirmed by structure (C# fields = ours (same names, same order); Net-7 Construct 11 children = ours); C# ShipInventory |
@@ -33471,7 +33500,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 3 | `Type` | `app/client/unknown_686010.h:27` | agree qwen+sonnet: neutral |
 | 3 | `Frame` | `app/client/unknown_686010.h:28` | agree qwen+sonnet: what they draw |
 | 3 | `Bar` | `app/client/unknown_686010.h:29` | agree qwen+sonnet: what it draws |
-| 3 | `View` | `app/client/unknown_6b6050.h:22` | agree qwen+sonnet; was Unknown40 |
 | 3 | `Add_Pass` | `app/client/unknown_6bb7e0.h:30` | agree qwen+sonnet; was Unknown_6BB8E0: what Unknown_18 passes |
 | 3 | `Remove_Pass` | `app/client/unknown_6bb7e0.h:31` | agree qwen+sonnet; was Unknown_6BBA20: what Unknown_20 passes |
 | 3 | `PassList` | `app/client/unknown_6bb7e0.h:33` | agree qwen+sonnet; was Passes: what it holds |
@@ -33688,6 +33716,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 3 | `ThrottleRightMouse` | `app/client/viewbttn.h:53` | agree qwen+sonnet: the option 'Cpit_ThrottleRightMouse' it holds |
 | 3 | `IsMovingForward` | `app/client/viewbttn.h:54` | agree qwen+sonnet; was Unknown49 |
 | 3 | `IsTurning` | `app/client/viewbttn.h:55` | agree qwen+sonnet; was Unknown4A |
+| 3 | `View` | `app/client/viewbttn.h:77` | agree qwen+sonnet; was Unknown40 |
 | 3 | `AverageClass` | `app/common/average.h:26` | agree qwen+sonnet: (2 d24) / after the client's average.h (D24) |
 | 3 | `Count` | `app/common/average.h:123` | agree qwen+sonnet: what it holds |
 | 3 | `Index` | `app/common/average.h:124` | agree qwen+sonnet: what it holds |
@@ -35480,15 +35509,15 @@ The thunk order: retail's decorated name hashes into its slot of LINK's thunk ta
 
 | Evidence | Names |
 |---|---|
-| assert | 415 |
+| assert | 416 |
 | kind not stated (old form) | 206 |
 | rtti | 3 |
-| string | 325 |
+| string | 328 |
 | thunk | 37 |
 | thunk A | 156 |
 | thunk B | 2 |
 | thunk C | 21 |
-| thunk confirmed | 2653 |
+| thunk confirmed | 2658 |
 | thunk confirmed agree qwen+sonnet | 1 |
 | thunk confirmed builder | 3 |
 | thunk probable | 999 |
