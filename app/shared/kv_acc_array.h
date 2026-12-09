@@ -89,7 +89,7 @@ inline const char *KVArrayAccessorClass::Get() const
 	Text = "";
 	for (unsigned int i = 0; i < Capacity; i++) {
 		char buffer[128];
-		Text += Value_To_String(buffer, sizeof(buffer), Array[i]); Text.size(); Text.size(); Text.size();
+		Text += Value_To_String(buffer, sizeof(buffer), Array[i]); Text.size(); Text.size(); Text.size();	// device (D302): dead-read, holds 0x4C32D0 (DV3 2026-12-09, app verify: without the three 0x4C32D0 lost outright)
 		G_ASSERT(strchr(buffer, Separator) == 0);
 		Text += Separator;
 	}

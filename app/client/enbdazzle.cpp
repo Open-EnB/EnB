@@ -151,7 +151,7 @@ float MainViewDazzleHandlerClass::Compute_Dazzle_Visibility(RenderInfoClass &rin
 	}
 	scene->Destroy_Iterator(it);
 
-	if (0) { scene->Destroy_Iterator(NULL); }	// D272 budget device: raises inline budget so std::sort inlines _Unguarded_insert as the client
+	if (0) { scene->Destroy_Iterator(NULL); }	// D272 budget device: raises inline budget so std::sort inlines _Unguarded_insert as the client	// device (D302): dead-read, holds 0x75DEE0 (DV3 2026-12-09: without it 0x75DEE0 lost, std::_Unguarded_insert 0x7C4FF0 emitted; !occluders.empty() for size() > 0 the same)
 	if (occluders.size() > 0) {
 		std::sort(occluders.begin(), occluders.end());
 		int hidden = 0;
