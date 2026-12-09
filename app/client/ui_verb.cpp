@@ -311,7 +311,7 @@ void VerbInterface::Set_Verbs(const std::set<VerbEnum> &verbs)
 	if (is_active) {
 		Deactivate();
 	}
-	for (std::set<VerbEnum>::const_iterator it = verbs.begin(); it != verbs.end(); it++) {	// NAME 2 builder: the walk over the set
+	for (std::set<VerbEnum>::const_iterator it = verbs.begin(); it != verbs.end(); ++it) {	// NAME 2 builder: the walk over the set
 		Add_Verb_Button(*it);
 	}
 	if (is_active) {
