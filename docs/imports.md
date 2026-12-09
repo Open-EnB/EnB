@@ -1708,7 +1708,7 @@ Base copy: reconstructed. Headers: 728 from reconstructed.
 | client/fonttexture.cpp | reconstructed | 6 | 0 | - | - | - |  |
 | shared/fp_ita.cpp | reconstructed | 9 | 0 | - | - | - |  |
 | shared/fp_tt.cpp | reconstructed | 7 | 0 | - | - | - |  |
-| client/frameint.cpp | reconstructed | 37 | 0 | - | - | - |  |
+| client/frameint.cpp | reconstructed | 36 | 0 | - | - | - |  |
 | shared/g_assert.cpp | reconstructed | 12 | 0 | - | - | - |  |
 | client/gadget.cpp | reconstructed | 65 | 0 | - | - | - |  |
 | client/gadget_collection_interface.cpp | reconstructed | 0 | 0 | - | - | - |  |
@@ -2016,8 +2016,8 @@ Base copy: reconstructed. Headers: 728 from reconstructed.
 | shared/rs_track.cpp | reconstructed | 190 | 0 | - | - | - |  |
 | shared/safe_ptr.cpp | reconstructed | 5 | 0 | - | - | - |  |
 | client/sbase_info.cpp | reconstructed | 66 | 0 | - | - | - |  |
-| client/sbaseview.cpp | reconstructed | 160 | 0 | - | - | - |  |
-| client/sclient.cpp | reconstructed | 623 | 0 | - | - | - |  |
+| client/sbaseview.cpp | reconstructed | 159 | 0 | - | - | - |  |
+| client/sclient.cpp | reconstructed | 624 | 0 | - | - | - |  |
 | client/scriptedmovie.cpp | reconstructed | 176 | 0 | - | - | - |  |
 | client/scriptedmovieline.cpp | reconstructed | 5 | 0 | - | - | - |  |
 | common/sector_types.cpp | reconstructed | 7 | 0 | - | - | - |  |
@@ -2041,7 +2041,7 @@ Base copy: reconstructed. Headers: 728 from reconstructed.
 | client/skill_render.cpp | reconstructed | 36 | 0 | - | - | - |  |
 | client/skillnam.cpp | reconstructed | 70 | 0 | - | - | - |  |
 | client/slot_data.cpp | reconstructed | 31 | 0 | - | - | - |  |
-| client/slot_data_render.cpp | reconstructed | 55 | 1 | - | - | - |  |
+| client/slot_data_render.cpp | reconstructed | 57 | 0 | - | - | - |  |
 | client/smouse.cpp | reconstructed | 16 | 0 | - | - | - |  |
 | client/soptions.cpp | reconstructed | 14 | 0 | - | - | - |  |
 | client/sound_manager.cpp | reconstructed | 22 | 0 | - | - | - |  |
@@ -2099,7 +2099,7 @@ Base copy: reconstructed. Headers: 728 from reconstructed.
 | client/ui_class.cpp | reconstructed | 84 | 0 | - | - | - |  |
 | client/ui_combobox.cpp | reconstructed | 105 | 0 | - | - | - |  |
 | client/ui_commands.cpp | reconstructed | 64 | 0 | - | - | - |  |
-| client/ui_cpit.cpp | reconstructed | 136 | 0 | - | - | - |  |
+| client/ui_cpit.cpp | reconstructed | 137 | 0 | - | - | - |  |
 | client/ui_cpit_inv.cpp | reconstructed | 38 | 0 | - | - | - |  |
 | client/ui_debug_light.cpp | reconstructed | 44 | 0 | - | - | - |  |
 | client/ui_dynamicwindow.cpp | reconstructed | 70 | 0 | - | - | - |  |
@@ -2128,9 +2128,9 @@ Base copy: reconstructed. Headers: 728 from reconstructed.
 | client/ui_item_examination_title.cpp | reconstructed | 28 | 0 | - | - | - |  |
 | client/ui_jobs.cpp | reconstructed | 96 | 0 | - | - | - |  |
 | client/ui_line_display.cpp | reconstructed | 115 | 0 | - | - | - |  |
-| client/ui_log.cpp | reconstructed | 62 | 1 | - | - | - |  |
+| client/ui_log.cpp | reconstructed | 63 | 0 | - | - | - |  |
 | client/ui_login.cpp | reconstructed | 72 | 0 | - | - | - |  |
-| client/ui_manu.cpp | reconstructed | 153 | 1 | - | - | - |  |
+| client/ui_manu.cpp | reconstructed | 154 | 0 | - | - | - |  |
 | client/ui_manu_util.cpp | reconstructed | 12 | 0 | - | - | - |  |
 | client/ui_mesh.cpp | reconstructed | 107 | 0 | - | - | - |  |
 | client/ui_mesh_interface.cpp | reconstructed | 37 | 0 | - | - | - |  |
@@ -2154,7 +2154,7 @@ Base copy: reconstructed. Headers: 728 from reconstructed.
 | client/ui_pda_equip.cpp | reconstructed | 66 | 0 | - | - | - |  |
 | client/ui_petition.cpp | reconstructed | 42 | 0 | - | - | - |  |
 | client/ui_petition_avatar_pip.cpp | reconstructed | 39 | 0 | - | - | - |  |
-| client/ui_petition_entry.cpp | reconstructed | 48 | 1 | - | - | - |  |
+| client/ui_petition_entry.cpp | reconstructed | 49 | 0 | - | - | - |  |
 | client/ui_petition_player.cpp | reconstructed | 40 | 0 | - | - | - |  |
 | client/ui_petition_player_entry.cpp | reconstructed | 64 | 0 | - | - | - |  |
 | client/ui_petition_stuck.cpp | reconstructed | 29 | 0 | - | - | - |  |
@@ -2176,7 +2176,7 @@ Base copy: reconstructed. Headers: 728 from reconstructed.
 | client/ui_radio_list.cpp | reconstructed | 70 | 0 | - | - | - |  |
 | client/ui_radio_main.cpp | reconstructed | 55 | 0 | - | - | - |  |
 | client/ui_refinery.cpp | reconstructed | 97 | 0 | - | - | - |  |
-| client/ui_registration.cpp | reconstructed | 317 | 0 | - | - | - |  |
+| client/ui_registration.cpp | reconstructed | 318 | 0 | - | - | - |  |
 | client/ui_scan.cpp | reconstructed | 93 | 0 | - | - | - |  |
 | client/ui_scut.cpp | reconstructed | 91 | 0 | - | - | - |  |
 | client/ui_scut_gadgets.cpp | reconstructed | 49 | 0 | - | - | - |  |
@@ -2216,7 +2216,7 @@ Base copy: reconstructed. Headers: 728 from reconstructed.
 | shared/unknown_45e3f0.cpp | reconstructed | 4 | 0 | - | - | - |  |
 | shared/unknown_466920.cpp | reconstructed | 89 | 0 | - | - | - |  |
 | shared/unknown_46c730.cpp | reconstructed | 34 | 0 | - | - | - |  |
-| shared/unknown_474530.cpp | reconstructed | 116 | 1 | - | - | - |  |
+| shared/unknown_474530.cpp | reconstructed | 118 | 1 | - | - | - |  |
 | shared/unknown_480b10.cpp | reconstructed | 99 | 0 | - | - | - |  |
 | shared/unknown_490900.cpp | reconstructed | 7 | 0 | - | - | - |  |
 | shared/unknown_499180.cpp | reconstructed | 8 | 0 | - | - | - |  |
