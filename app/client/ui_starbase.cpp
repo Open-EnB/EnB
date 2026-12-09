@@ -936,7 +936,7 @@ void StarbaseInterface::Activate()
 	MeshInterfaceClass::Activate();
 	Unknown1F8->Change_View(Get_View(), false);
 	int column = Get_Info()->Style;
-	EnvironmentMapManagerClass *env = Client->As_Space_Client()->EnvironmentMapManager; env->Unknown_760770(100000, true);	// NAME 1 neutral: restates EnvironmentMapManagerClass
+	Client->As_Space_Client()->Peek_Environment_Map_Manager()->Unknown_760770(100000, true);	// (the client loads +0x1338 into eax first, 0x6366FC: the accessor)
 	UnknownB0->Unknown_69DBA0(1, Create_Get(InterfaceMesh->Get_Object()));
 	Unknown21C = false;
 	Unknown1B3 = false;
