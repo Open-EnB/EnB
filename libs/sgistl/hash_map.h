@@ -27,10 +27,12 @@
  * libs/sgistl (D87): SGI STL 3.0's hash_map (stl_hashtable.h, stl_hash_map.h, stl_hash_fun.h, from
  * C:\EnBDevelopment\SDK\stl-candidates\sgi-3.0-YanShenChun\src) on top of VC6's own STL, as the
  * Earth & Beyond client has it: the hashtable's buckets a VC6 std::vector<node *, _Bucket_allocator<node *> >
- * (hashtable +4), the nodes from operator new, no exception handling inside the table, __stl_prime_list a
- * static array (one copy per translation unit: 0xAE701C, 0xAEB764, ...). This file stands for SGI's
- * configuration (stl_config.h) and the two pieces of SGI's own allocator and function headers the table
- * needs (simple_alloc, select1st).
+ * (hashtable +4), the nodes from the table's allocator<T> member (_Charalloc: operator new), no exception
+ * handling inside the table, __stl_prime_list a static array (one copy per translation unit: 0xAE701C,
+ * 0xAEB764, ...). This file stands for SGI's configuration (stl_config.h: under VC6 __STL_NULL_TMPL_ARGS is
+ * empty, so the containers' friend operator== stand as SGI wrote them; std allocators, the hash_map's Alloc
+ * being allocator<T> in the client's names) and the pieces of SGI's construct and function headers the
+ * table needs (__construct / __destroy, select1st).
  */
 
 #ifndef __ENB_SGISTL_HASH_MAP_H
@@ -64,20 +66,6 @@
 #define __STL_CLASS_BINARY_FUNCTION_CHECK(__fn, __ret, __first, __second)
 
 namespace std {
-
-/* stl_alloc.h's simple_alloc, on VC6's operator new / delete (the client: push sizeof(node); call new) */
-template<class _Tp, class _Alloc>
-class simple_alloc {
-public:
-	static _Tp* allocate(size_t __n)
-		{ return 0 == __n ? 0 : (_Tp*) ::operator new(__n * sizeof (_Tp)); }
-	static _Tp* allocate(void)
-		{ return allocate(1); }
-	static void deallocate(_Tp* __p, size_t __n)
-		{ if (0 != __n) ::operator delete(__p); }
-	static void deallocate(_Tp* __p)
-		{ deallocate(__p, 1); }
-};
 
 /* stl_construct.h's construct(), under the client's name (thunk order: std::__construct(T *, const T &)) */
 template <class _T1, class _T2>
