@@ -491,6 +491,35 @@ class AccuracyTest(unittest.TestCase):
         self.assertEqual(got, {'0x401000': 'unmeasured'})
 
 
+class EaxScanTest(unittest.TestCase):
+    """eaxscan's pattern (TL2): `mov R,[B+off]` .. `mov ecx,R`, R not ecx, no frame slot, nothing touching R between."""
+
+    def test_hits(self):
+        ins = [
+            (0x10, 'mov', 'eax, dword ptr [eax + 0x14]'),     # the accessor form: hit
+            (0x13, 'mov', 'edx, dword ptr [ecx]'),
+            (0x15, 'mov', 'ecx, eax'),
+            (0x17, 'call', 'dword ptr [edx + 8]'),
+            (0x1A, 'mov', 'ecx, dword ptr [esi + 0x14]'),     # the direct form: ecx straight, no hit
+            (0x1D, 'mov', 'eax, dword ptr [ebp - 8]'),        # a frame slot: no hit
+            (0x20, 'mov', 'ecx, eax'),
+            (0x22, 'mov', 'ebx, dword ptr [esi]'),            # offset 0: hit
+            (0x24, 'mov', 'ecx, ebx'),
+            (0x26, 'mov', 'edi, dword ptr [esi + 0x40]'),     # R rewritten before `mov ecx,R`: no hit
+            (0x29, 'add', 'edi, 4'),
+            (0x2C, 'mov', 'ecx, edi'),
+        ]
+        hits = B.eax_hits(ins)
+        self.assertEqual([(h[0], h[1], h[2], h[3]) for h in hits], [(0x10, 'eax', 'eax', 0x14), (0x22, 'ebx', 'esi', 0)])
+        self.assertEqual(hits[0][4], 'dword ptr [edx + 8]')
+
+    def test_offset_names(self):
+        self.assertTrue(B.offset_names(0x14).match('Unknown14'))
+        self.assertTrue(B.offset_names(0x14).match('Unknown_014'))
+        self.assertFalse(B.offset_names(0x14).match('Unknown140'))
+        self.assertFalse(B.offset_names(0x14).match('Count'))
+
+
 class CheckTest(unittest.TestCase):
     OLD = '// 0x401000\nvoid A::f()\n{\n\tList.size(); Go();\n}\n'
 

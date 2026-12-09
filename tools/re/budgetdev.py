@@ -58,6 +58,13 @@ Device kinds (code: found from the code; comment: from a comment that names the 
                                                          auto-inline, inline-depth) was added or moved in app/ between
                                                          REV and REV2 (default: the working tree); the other kinds
                                                          (helpers, copy operators) are printed as notes (D302)
+    python tools/re/budgetdev.py eaxscan [--all] [--address A,..] [--out F] [--json F]
+                                                         the accessor-into-eax pattern (DV7 / DV8): the client's
+                                                         `mov R,[B+off]` .. `mov ecx,R` (R not ecx) in the register's
+                                                         functions (--all: every NOT EXACT one too), each offset mapped
+                                                         to the function's direct member reads declared at that offset
+                                                         (name `Unknown14` or a `+0x14` comment): leads for an inline
+                                                         accessor where the source reads the member directly
 
 Every row records the `// device (D302): KIND, holds ADDR` comment on its lines (or in its function) as `marked`
 ({kind, holds}); a mark takes the rows of its kind on its line (a layer mark the helpers), `KIND xN` the first N
@@ -2067,6 +2074,236 @@ def cmd_table(a):
     return 0
 
 
+# ---------------------------------------------------------------- eaxscan (TL2, 2026-12-09)
+# The accessor-into-eax pattern (builders DV7 / DV8): where the client calls a member function on an object read
+# from a member, a one-member inline accessor shows as `mov R,[B+off]` then `mov ecx,R` (R not ecx: the value lands
+# in another register first), while a direct `->M->f()` read loads ecx straight (`mov ecx,[B+off]`).
+
+EAX_LOAD = re.compile(r'^(e[abds][xip]|e[ds]i|ebp)\s*,\s*(?:dword ptr )?\[(e\w\w)(?:\s*([+-])\s*(0x[0-9a-f]+|\d+))?\]$')
+EAX_GAP = 4                 # instructions allowed between the load and `mov ecx,R` (none touching R or ecx)
+
+
+def eax_hits(ins_list):
+    """[(hit address, R, base register, offset, call target or None)] of `mov R,[B+off]` .. `mov ecx,R` in
+    ins_list ([(address, mnemonic, op_str)]); R not ecx, B not esp / ebp (no frame slots)."""
+    out = []
+    for i, (va, mn, op) in enumerate(ins_list):
+        if mn != 'mov':
+            continue
+        m = EAX_LOAD.match(op.strip())
+        if not m or m.group(1) in ('ecx', 'esp', 'ebp') or m.group(2) in ('esp', 'ebp'):
+            continue
+        r, base = m.group(1), m.group(2)
+        off = int(m.group(4), 0) if m.group(4) else 0
+        if m.group(3) == '-':
+            continue
+        for j in range(i + 1, min(i + 2 + EAX_GAP, len(ins_list))):
+            _, mn2, op2 = ins_list[j]
+            if mn2 == 'mov' and re.fullmatch(r'ecx\s*,\s*' + r, op2.strip()):
+                call = None
+                for k in range(j + 1, min(j + 8, len(ins_list))):
+                    if ins_list[k][1] == 'call':
+                        call = ins_list[k][2].strip()
+                        break
+                    if re.search(r'\becx\b|\bcx\b|\bcl\b', ins_list[k][2]) and ins_list[k][1] != 'push':
+                        break
+                out.append((va, r, base, off, call))
+                break
+            dest = op2.split(',')[0].strip()
+            if (mn2 not in ('cmp', 'test', 'push') and re.fullmatch(r'%s|ecx|cx|cl|ch|%s|%sl|%sh'
+                                                                     % (r, r[1:], r[1], r[1]), dest)) \
+                    or mn2 in ('call', 'ret', 'pop', 'xchg') or mn2.startswith('j'):     # R or ecx written
+                break
+    return out
+
+
+def offset_names(off):
+    """Member-name spellings that carry offset off (Unknown14, Unknown_14, field_14, unk14, m_14, Unknown0014)."""
+    h = '%X' % off
+    return re.compile(r'^(?:Unknown|Unk|unk|field|Field|m|Member)_?0*(%s|%s)$' % (h, h.lower()))
+
+
+def member_at(ix, klass, name, off, cache):
+    """True when klass's declaration of member name says offset off: its name (Unknown14) or a `+0x14` /
+    `0x14` comment on its declaration line."""
+    if offset_names(off).match(name):
+        return 'name'
+    path = os.path.join(ROOT, klass.path)
+    if path not in cache:
+        try:
+            cache[path] = io.open(path, encoding='latin-1').read().split('\n')
+        except OSError:
+            cache[path] = []
+    pat = re.compile(r'\b%s\s*(?:\[[^\]]*\]\s*)*[;,=].*//.*?(?:\+|@|\b)0x0*%X\b' % (re.escape(name), off), re.I)
+    for ln in cache[path][max(0, klass.line - 1):]:
+        if pat.search(ln):
+            return 'comment'
+    return None
+
+
+def source_reads(A, ix, path, s, d, cls):
+    """[(offset in s, expression, class or None, member, how)] of every direct member read in the function
+    (accessorsites' read finder, without its accessor filter)."""
+    sig_start, body_open, body_close = d[0], d[2], d[3]
+    rv = A.Resolver(ix, s, path, cls, sig_start, body_close, s)
+    body = s[body_open:body_close]
+    out = []
+    for m in re.finditer(r'(->|\.)\s*([A-Za-z_]\w*)', body):
+        a = body_open + m.start()
+        if A.LVALUE_AFTER.match(s[body_open + m.end():body_open + m.end() + 6]):
+            continue
+        if m.group(1) == '.' and a > 0 and s[a - 1].isdigit():
+            continue
+        st = A.expr_before(s, a)
+        e = s[st:a].strip()
+        if not e:
+            continue
+        base, how = rv.expr_type(e, st)
+        out.append((a, e, base, m.group(2), how or 'lexical'))
+    if cls:
+        for m in re.finditer(r'(?<![\w.>:~])([A-Za-z_]\w*)\b', body):
+            name = m.group(1)
+            if name in A.KEYWORDS:
+                continue
+            k, mt = ix.member(cls, name)
+            if not mt:
+                continue
+            a = body_open + m.start()
+            if A.LVALUE_AFTER.match(s[body_open + m.end():body_open + m.end() + 6]):
+                continue
+            if A.local_type(s[sig_start:body_close], name, a - sig_start):
+                continue
+            out.append((a, 'this', cls, name, 'this'))
+    return out
+
+
+def eax_candidates(A, ix, reads, off, cache):
+    """[(read, klass declaring the member, how the offset was known, accessor names)] of the reads at offset off."""
+    out = []
+    for r in reads:
+        a, e, base, name, how = r
+        if base:
+            k, _ = ix.member(base, name)
+            ks = [k] if k else []
+        else:
+            ks = [k for cn in ix.classes for k in ix.classes[cn] if name in k.members]
+            if len(ks) > 3:
+                ks = [k for k in ks if offset_names(off).match(name)][:3]
+        for k in ks:
+            why = member_at(ix, k, name, off, cache)
+            if why:
+                accs = [x[1] for x in ix.accessors(base or k.name, name, A_PATH_ANY, ('', '&', 'Peek'))] if base else []
+                out.append((r, k, why, accs))
+                break
+    return out
+
+
+A_PATH_ANY = 'app/x.h'      # accessors visible from a header path: every header's
+
+
+def eax_targets(a):
+    """[(address int, file or None)] to scan: the register's rows (and the functions they hold), --all: every
+    NOT EXACT app function too; --address: those only."""
+    if a.address:
+        return [(int(x, 16), None) for x in a.address.split(',')]
+    reg = json.load(io.open(OUT_JSON, encoding='utf-8'))
+    out = {}
+    for r in reg['rows']:
+        if r.get('address'):
+            out.setdefault(int(r['address'], 16), r.get('file'))
+        for h in (r.get('marked') or {}).get('holds') or []:
+            out.setdefault(int(h, 16), None)
+        for h in r.get('held') or []:
+            if isinstance(h, str) and h.startswith('0x'):
+                out.setdefault(int(h, 16), None)
+    if a.all:
+        sys.path.insert(0, os.path.join(ROOT, 'tools'))
+        import progress
+        src = progress.Src(None)
+        tab = progress.Tables(src)
+        located, _ = progress.locate_notexact(tab, progress.Sets(src))
+        for va in located:
+            f = (tab.app_funcs.get(va) or {}).get('file')
+            out.setdefault(va, f.replace('\\', '/') if f else None)
+    return sorted(out.items())
+
+
+def cmd_eaxscan(a):
+    import accessorsites as A
+    from clientimage import DEFAULT_CLIENT, ClientImage
+    import client as C
+    img = ClientImage(DEFAULT_CLIENT)
+    names = C.Names(img)
+    starts = names.starts()
+    import bisect
+    ix = A.build_index(ROOT)
+    loc_cache, decl_cache = {}, {}
+    rows = []
+    nfun = nhit = 0
+    for va, f in eax_targets(a):
+        i = bisect.bisect_right(starts, va)
+        end = starts[i] if i < len(starts) else va + 0x400
+        ins = [(x.address, x.mnemonic, x.op_str) for x in img.disasm(va, min(end - va, 0x10000))]
+        hits = eax_hits(ins)
+        nfun += 1
+        if not hits:
+            continue
+        found = A.locate(ROOT, '0x%X' % va, f, loc_cache) or (A.locate(ROOT, '0x%X' % va, None, loc_cache) if f else [])
+        reads, fname, path, s = [], names.of(va) or '?', None, None
+        if found:
+            path, fname, d = found[0]
+            text, s = loc_cache[path]
+            cls = '::'.join(fname.split('::')[:-1]).split('::')[-1] if '::' in fname else None
+            if cls and cls not in ix.classes:
+                rc = ix.resolve_name(cls)
+                cls = rc if rc in ix.classes else None
+            reads = source_reads(A, ix, path, s, d, cls)
+        for (hva, r, base, off, call) in hits:
+            nhit += 1
+            cands = eax_candidates(A, ix, reads, off, decl_cache) if reads else []
+            callee = ''
+            if call:
+                m = re.fullmatch(r'0x([0-9a-f]+)', call)
+                callee = (names.of(int(m.group(1), 16)) or call) if m else call
+            row = {'address': '0x%X' % va, 'function': fname, 'file': path, 'hit': '0x%X' % hva, 'register': r,
+                   'base': base, 'offset': '0x%X' % off, 'call': callee, 'candidates': []}
+            seen = set()
+            for (rd, k, why, accs) in cands:
+                key = (k.name, rd[3], s.count('\n', 0, rd[0]))
+                if key in seen:
+                    continue
+                seen.add(key)
+                row['candidates'].append({'member': '%s::%s' % (k.name, rd[3]), 'expression': rd[1], 'how': rd[4],
+                                          'offset_from': why, 'line': s.count('\n', 0, rd[0]) + 1,
+                                          'accessors': accs})
+            rows.append(row)
+    out = io.StringIO()
+    out.write('# budgetdev.py eaxscan: `mov R,[B+off]` .. `mov ecx,R` (R not ecx) in client.exe, with the source\'s '
+              'direct reads at that offset\n')
+    out.write('# function\tfile\thit\tload\toffset\tcall\tcandidate member\tsource line\texpression\taccessor\n')
+    for row in rows:
+        load = 'mov %s,[%s+%s]' % (row['register'], row['base'], row['offset'])
+        lead = '%s %s\t%s\t%s\t%s\t%s\t%s' % (row['address'], row['function'], row['file'] or '-', row['hit'], load,
+                                              row['offset'], row['call'] or '-')
+        if not row['candidates']:
+            out.write(lead + '\t-\t-\t-\t-\n')
+        for c in row['candidates']:
+            out.write(lead + '\t%s (%s, %s)\t%d\t%s\t%s\n' % (c['member'], c['how'], c['offset_from'], c['line'],
+                                                             c['expression'], ', '.join(c['accessors']) or 'none'))
+    withc = sum(1 for r in rows if r['candidates'])
+    summary = ('eaxscan: %d functions, %d hits in %d functions, %d hits with a source read at the offset'
+               % (nfun, nhit, len(set(r['address'] for r in rows)), withc))
+    out.write('# ' + summary + '\n')
+    if a.out:
+        io.open(a.out, 'w', encoding='utf-8').write(out.getvalue())
+    else:
+        sys.stdout.write(out.getvalue())
+    if a.json:
+        json.dump(rows, open(a.json, 'w'), indent=1)
+    print(summary)
+    return 0
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = ap.add_subparsers(dest='cmd', required=True)
@@ -2097,9 +2334,14 @@ def main(argv=None):
     n = sub.add_parser('nearmiss')
     n.add_argument('files', nargs='*')
     n.add_argument('--vms', type=int, default=2)
+    e = sub.add_parser('eaxscan', help='the accessor-into-eax pattern in the client, mapped to source reads')
+    e.add_argument('--all', action='store_true', help='also every NOT EXACT app function')
+    e.add_argument('--address', help='comma list of function addresses (instead of the register)')
+    e.add_argument('--out', help='write the table here (default: printed)')
+    e.add_argument('--json', help='rows as json')
     a = ap.parse_args(argv)
     return {'scan': cmd_scan, 'forms': cmd_forms, 'measure': cmd_measure, 'table': cmd_table, 'apply': cmd_apply,
-            'nearmiss': cmd_nearmiss, 'check': cmd_check}[a.cmd](a)
+            'nearmiss': cmd_nearmiss, 'check': cmd_check, 'eaxscan': cmd_eaxscan}[a.cmd](a)
 
 
 if __name__ == '__main__':
