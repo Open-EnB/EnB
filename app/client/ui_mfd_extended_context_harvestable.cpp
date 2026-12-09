@@ -252,7 +252,7 @@ void UIMFDExtendedContextHarvestableClass::Update_Index_Map()
 		while (skip--) {
 			to++;
 		}
-		for (std::list<int>::iterator it = Slots.begin(); it != Slots.end(); it++) {
+		for (std::list<int>::iterator it = Slots.begin(); it != Slots.end(); ++it) {	// NAME 1 neutral
 			*to = *it;
 			to++;
 		}

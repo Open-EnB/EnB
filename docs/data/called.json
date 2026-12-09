@@ -2644,6 +2644,12 @@
 "data:??_B?1??Get@DurationAccessorClass@@UAEABIXZ@51": [
 "0xC416DC"
 ],
+"data:??_B?1??Signal_Singleton@@YAAAVSignalList@@XZ@51": [
+"0xBE5818"
+],
+"data:??_B?1??Signal_Singleton@@YAAAVSignalMap@@XZ@51": [
+"0xBE57E8"
+],
 "data:??_C@_00A@?$AA@": [
 "0xBDA908"
 ],
@@ -2685,6 +2691,9 @@
 ],
 "data:??_R0?AVGadgetEvent@@@8": [
 "0xB76FF0"
+],
+"data:??_R0?AVGadgetGroupToFrontEvent@@@8": [
+"0xB794F0"
 ],
 "data:??_R0?AVGadgetSlider@@@8": [
 "0xB8D5C8"
@@ -3570,6 +3579,9 @@
 "data:?Unknown_BE5F20@@3PAVSpaceClientClass@@A": [
 "0xBE5F20"
 ],
+"data:?Unknown_BE5F30@@3PAVGadgetClass@@A": [
+"0xBE5F30"
+],
 "data:?Unknown_BE5F34@@3IA": [
 "0xBE5F34"
 ],
@@ -3962,6 +3974,12 @@
 ],
 "data:?render_state_changes@DX8Wrapper@@1IA": [
 "0xC00690"
+],
+"data:?s_instance@?1??Signal_Singleton@@YAAAVSignalList@@XZ@4V2@A": [
+"0xBE57F0"
+],
+"data:?s_instance@?1??Signal_Singleton@@YAAAVSignalMap@@XZ@4V2@A": [
+"0xBE57C0"
 ],
 "data:?wildcard@?1??Wildcard@AuxDataName@@SAABVPermString@@XZ@4V3@A": [
 "0xBE3B24"
