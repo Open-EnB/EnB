@@ -7,10 +7,10 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 
 | Score | Meaning | Names | Of them in the old form |
 |---|---|---|---|
-| 5 | the client names it (a string, RTTI, an assert, `__FILE__`, the thunk order) | 4893 | 205 |
+| 5 | the client names it (a string, RTTI, an assert, `__FILE__`, the thunk order) | 4894 | 205 |
 | 4 | unused | 0 | 0 |
 | 3 | two models agree, and the name follows the conventions | 6015 | 25 |
-| 2 | one namer's description of what it is or does | 13347 | 2928 |
+| 2 | one namer's description of what it is or does | 13346 | 2926 |
 | 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 16264 | 4254 |
 
 ## For review (score 3 and below)
@@ -2191,7 +2191,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_6D2AE0` | `app/client/fontmanager.h:84` | neutral (D10) |
 | 1 | `object` | `app/client/fontmanager.h:84` | neutral: parameter of Unknown_6D2AE0 |
 | 1 | `fontstring.h` | `app/client/fontstring.h:11` | neutral, what it declares (D10) |
-| 1 | `Unknown04` | `app/client/fontstring.h:66` | neutral (D10) |
+| 1 | `Unknown04` | `app/client/fontstring.h:63` | neutral (D10) |
 | 1 | `Unknown_6D5170` | `app/client/fontsys.cpp:33` | untagged neutral name |
 | 1 | `Unknown_6D6390` | `app/client/fontsys.cpp:34` | untagged neutral name |
 | 1 | `Unknown_6D5140` | `app/client/fontsys.cpp:58` | untagged neutral name |
@@ -12245,26 +12245,26 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `pass` | `app/client/unknown_6bb7e0.h:30` | neutral: parameter of Add_Pass |
 | 1 | `flag` | `app/client/unknown_6bb7e0.h:30` | neutral: parameter of Add_Pass |
 | 1 | `pass` | `app/client/unknown_6bb7e0.h:31` | neutral: parameter of Remove_Pass |
-| 1 | `Unknown270` | `app/client/unknown_6ca0c0.cpp:43` | untagged neutral name |
-| 1 | `Unknown274` | `app/client/unknown_6ca0c0.cpp:44` | untagged neutral name |
-| 1 | `Unknown2F4` | `app/client/unknown_6ca0c0.cpp:56` | untagged neutral name |
-| 1 | `Unknown254` | `app/client/unknown_6ca0c0.cpp:57` | untagged neutral name |
-| 1 | `Unknown4C5` | `app/client/unknown_6ca0c0.cpp:59` | untagged neutral name |
-| 1 | `Unknown4C4` | `app/client/unknown_6ca0c0.cpp:205` | untagged neutral name |
-| 1 | `Unknown_6D8DC0` | `app/client/unknown_6ca0c0.cpp:205` | untagged neutral name |
-| 1 | `Unknown454` | `app/client/unknown_6ca0c0.cpp:225` | untagged neutral name |
-| 1 | `Unknown4E0` | `app/client/unknown_6ca0c0.cpp:230` | untagged neutral name |
-| 1 | `Unknown4DC` | `app/client/unknown_6ca0c0.cpp:244` | untagged neutral name |
-| 1 | `Unknown_6D5B10` | `app/client/unknown_6ca0c0.cpp:258` | untagged neutral name |
-| 1 | `Unknown464` | `app/client/unknown_6ca0c0.cpp:287` | untagged neutral name |
-| 1 | `Unknown444` | `app/client/unknown_6ca0c0.cpp:437` | untagged neutral name |
-| 1 | `Unknown418` | `app/client/unknown_6ca0c0.cpp:438` | untagged neutral name |
-| 1 | `Unknown488` | `app/client/unknown_6ca0c0.cpp:479` | untagged neutral name |
-| 1 | `Unknown470` | `app/client/unknown_6ca0c0.cpp:501` | untagged neutral name |
-| 1 | `Unknown_6CE4E0` | `app/client/unknown_6ca0c0.cpp:512` | untagged neutral name |
-| 1 | `Unknown448` | `app/client/unknown_6ca0c0.cpp:570` | untagged neutral name |
-| 1 | `Unknown450` | `app/client/unknown_6ca0c0.cpp:611` | untagged neutral name |
-| 1 | `Unknown440` | `app/client/unknown_6ca0c0.cpp:613` | untagged neutral name |
+| 1 | `Unknown270` | `app/client/unknown_6ca0c0.cpp:42` | untagged neutral name |
+| 1 | `Unknown274` | `app/client/unknown_6ca0c0.cpp:43` | untagged neutral name |
+| 1 | `Unknown2F4` | `app/client/unknown_6ca0c0.cpp:55` | untagged neutral name |
+| 1 | `Unknown254` | `app/client/unknown_6ca0c0.cpp:56` | untagged neutral name |
+| 1 | `Unknown4C5` | `app/client/unknown_6ca0c0.cpp:58` | untagged neutral name |
+| 1 | `Unknown4C4` | `app/client/unknown_6ca0c0.cpp:204` | untagged neutral name |
+| 1 | `Unknown_6D8DC0` | `app/client/unknown_6ca0c0.cpp:204` | untagged neutral name |
+| 1 | `Unknown454` | `app/client/unknown_6ca0c0.cpp:224` | untagged neutral name |
+| 1 | `Unknown4E0` | `app/client/unknown_6ca0c0.cpp:229` | untagged neutral name |
+| 1 | `Unknown4DC` | `app/client/unknown_6ca0c0.cpp:243` | untagged neutral name |
+| 1 | `Unknown_6D5B10` | `app/client/unknown_6ca0c0.cpp:257` | untagged neutral name |
+| 1 | `Unknown464` | `app/client/unknown_6ca0c0.cpp:286` | untagged neutral name |
+| 1 | `Unknown444` | `app/client/unknown_6ca0c0.cpp:436` | untagged neutral name |
+| 1 | `Unknown418` | `app/client/unknown_6ca0c0.cpp:437` | untagged neutral name |
+| 1 | `Unknown488` | `app/client/unknown_6ca0c0.cpp:478` | untagged neutral name |
+| 1 | `Unknown470` | `app/client/unknown_6ca0c0.cpp:500` | untagged neutral name |
+| 1 | `Unknown_6CE4E0` | `app/client/unknown_6ca0c0.cpp:511` | untagged neutral name |
+| 1 | `Unknown448` | `app/client/unknown_6ca0c0.cpp:569` | untagged neutral name |
+| 1 | `Unknown450` | `app/client/unknown_6ca0c0.cpp:610` | untagged neutral name |
+| 1 | `Unknown440` | `app/client/unknown_6ca0c0.cpp:612` | untagged neutral name |
 | 1 | `Unknown_6CCE60` | `app/client/unknown_6cce60.cpp:37` | untagged neutral name |
 | 1 | `Unknown254` | `app/client/unknown_6cce60.cpp:39` | untagged neutral name |
 | 1 | `Unknown488` | `app/client/unknown_6cce60.cpp:40` | untagged neutral name |
@@ -16452,9 +16452,9 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `Sector` | `app/audio/unknown_431e30.h:43` | what it holds |
 | 2 | `Tracks` | `app/audio/unknown_431e30.h:44` | what it holds |
 | 2 | `_Instance` | `app/audio/unknown_431e30.h:47` | what it holds |
+| 2 | `Actions` | `app/client/acticon.cpp:12` | builder: what Load_Actions 0x6766E0 fills |
 | 2 | `ActionIconClass::ActionIconClass` | `app/client/acticon.cpp:13` | builder |
 | 2 | `ActionIconClass::~ActionIconClass` | `app/client/acticon.cpp:19` | builder |
-| 2 | `Actions` | `app/client/acticon.cpp:23` | what 0x6766E0 fills |
 | 2 | `acticon.h` | `app/client/acticon.h:15` | d24: header name assumed from the client's acticon.cpp |
 | 2 | `ActionIconClass` | `app/client/acticon.h:27` | builder: 0x6766C0 (deleting 0x676690) |
 | 2 | `filename` | `app/client/acticon.h:32` | builder: parameter of Load_Actions |
@@ -18183,15 +18183,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `Load` | `app/client/fontdatabase.h:170` | what it does |
 | 2 | `Unload` | `app/client/fontdatabase.h:171` | what it does |
 | 2 | `Files` | `app/client/fontdatabase.h:173` | what it holds |
-| 2 | `ColorInfoStruct` | `app/client/fontdatabase.h:180` | builder: the struct's constructor (inline in fontdatabase.cpp's loaders) |
-| 2 | `Name` | `app/client/fontdatabase.h:182` | the ini key |
-| 2 | `RGB` | `app/client/fontdatabase.h:183` | the ini key |
-| 2 | `EffectInfoStruct` | `app/client/fontdatabase.h:188` | builder: the struct's constructor (inline in fontdatabase.cpp's loaders) |
-| 2 | `Name` | `app/client/fontdatabase.h:201` | the ini key |
-| 2 | `EffectType` | `app/client/fontdatabase.h:202` | the ini key |
-| 2 | `Initial` | `app/client/fontdatabase.h:203` | the ini key |
-| 2 | `Speed` | `app/client/fontdatabase.h:205` | the ini key |
-| 2 | `Time` | `app/client/fontdatabase.h:206` | the ini key |
 | 2 | `FontGroup::FontGroup` | `app/client/fontmanager.cpp:7` | builder |
 | 2 | `FontGroup::FontGroup` | `app/client/fontmanager.cpp:25` | builder |
 | 2 | `name` | `app/client/fontmanager.cpp:25` | builder: parameter of FontGroup::FontGroup |
@@ -18245,30 +18236,39 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `Find` | `app/client/fontmanager.h:83` | describes what it does |
 | 2 | `FontStruct` | `app/client/fontstring.h:17` | one of the fonts in use (0xC bytes) |
 | 2 | `Name` | `app/client/fontstring.h:22` | what Find_Font compares |
-| 2 | `FontSoundStruct` | `app/client/fontstring.h:29` | a string template's sound: the ini keys Sound*ID / Sound*Vol / Sound*Dur |
-| 2 | `ID` | `app/client/fontstring.h:31` | the ini key |
-| 2 | `Vol` | `app/client/fontstring.h:32` | the ini key |
-| 2 | `Dur` | `app/client/fontstring.h:33` | the ini key |
-| 2 | `Reset` | `app/client/fontstring.h:34` | what it does |
-| 2 | `StringID` | `app/client/fontstring.h:65` | the ini key |
-| 2 | `Text` | `app/client/fontstring.h:67` | what it holds |
-| 2 | `RenderObj` | `app/client/fontstring.h:68` | the ini key |
-| 2 | `Attach` | `app/client/fontstring.h:69` | the ini key |
-| 2 | `Justify` | `app/client/fontstring.h:73` | the ini key |
-| 2 | `BoxOffset` | `app/client/fontstring.h:76` | the ini key |
-| 2 | `Wait` | `app/client/fontstring.h:78` | the ini key |
-| 2 | `TimeSpacing` | `app/client/fontstring.h:79` | the ini key |
-| 2 | `TriggerTime` | `app/client/fontstring.h:80` | the ini key |
-| 2 | `Spacing` | `app/client/fontstring.h:81` | the ini key |
-| 2 | `WrapWidth` | `app/client/fontstring.h:82` | the ini key |
-| 2 | `Rotate90` | `app/client/fontstring.h:83` | the ini key |
-| 2 | `Underline` | `app/client/fontstring.h:84` | the ini key |
-| 2 | `EffectOn` | `app/client/fontstring.h:88` | the ini key |
-| 2 | `EffectConst` | `app/client/fontstring.h:89` | the ini key |
-| 2 | `EffectOff` | `app/client/fontstring.h:90` | the ini key |
-| 2 | `MouseOver` | `app/client/fontstring.h:91` | the ini key |
-| 2 | `MouseClick` | `app/client/fontstring.h:92` | the ini key |
-| 2 | `EffectTriggered` | `app/client/fontstring.h:93` | the ini key |
+| 2 | `FontSoundStruct` | `app/client/fontstring.h:26` | a string template's sound: the ini keys Sound*ID / Sound*Vol / Sound*Dur |
+| 2 | `ID` | `app/client/fontstring.h:28` | the ini key |
+| 2 | `Vol` | `app/client/fontstring.h:29` | the ini key |
+| 2 | `Dur` | `app/client/fontstring.h:30` | the ini key |
+| 2 | `Reset` | `app/client/fontstring.h:31` | what it does |
+| 2 | `StringID` | `app/client/fontstring.h:62` | the ini key |
+| 2 | `Text` | `app/client/fontstring.h:64` | what it holds |
+| 2 | `RenderObj` | `app/client/fontstring.h:65` | the ini key |
+| 2 | `Attach` | `app/client/fontstring.h:66` | the ini key |
+| 2 | `Justify` | `app/client/fontstring.h:70` | the ini key |
+| 2 | `BoxOffset` | `app/client/fontstring.h:73` | the ini key |
+| 2 | `Wait` | `app/client/fontstring.h:75` | the ini key |
+| 2 | `TimeSpacing` | `app/client/fontstring.h:76` | the ini key |
+| 2 | `TriggerTime` | `app/client/fontstring.h:77` | the ini key |
+| 2 | `Spacing` | `app/client/fontstring.h:78` | the ini key |
+| 2 | `WrapWidth` | `app/client/fontstring.h:79` | the ini key |
+| 2 | `Rotate90` | `app/client/fontstring.h:80` | the ini key |
+| 2 | `Underline` | `app/client/fontstring.h:81` | the ini key |
+| 2 | `EffectOn` | `app/client/fontstring.h:85` | the ini key |
+| 2 | `EffectConst` | `app/client/fontstring.h:86` | the ini key |
+| 2 | `EffectOff` | `app/client/fontstring.h:87` | the ini key |
+| 2 | `MouseOver` | `app/client/fontstring.h:88` | the ini key |
+| 2 | `MouseClick` | `app/client/fontstring.h:89` | the ini key |
+| 2 | `EffectTriggered` | `app/client/fontstring.h:90` | the ini key |
+| 2 | `ColorInfoStruct` | `app/client/fontstring.h:98` | builder: the struct's constructor (inline in fontdatabase.cpp's loaders) |
+| 2 | `Name` | `app/client/fontstring.h:100` | the ini key |
+| 2 | `RGB` | `app/client/fontstring.h:101` | the ini key |
+| 2 | `EffectInfoStruct` | `app/client/fontstring.h:106` | builder: the struct's constructor (inline in fontdatabase.cpp's loaders) |
+| 2 | `Name` | `app/client/fontstring.h:119` | the ini key |
+| 2 | `EffectType` | `app/client/fontstring.h:120` | the ini key |
+| 2 | `Initial` | `app/client/fontstring.h:121` | the ini key |
+| 2 | `Speed` | `app/client/fontstring.h:123` | the ini key |
+| 2 | `Time` | `app/client/fontstring.h:124` | the ini key |
 | 2 | `info` | `app/client/fontsys.cpp:141` | builder: the ini colour read |
 | 2 | `info` | `app/client/fontsys.cpp:141` | builder: parameter of info |
 | 2 | `width` | `app/client/fontsys.cpp:231` | builder: parameter of FontSys::Unknown_6D5B10 |
@@ -23270,31 +23270,31 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `Count` | `app/client/unknown_67d430.h:41` | messages added |
 | 2 | `Colors` | `app/client/unknown_67d430.h:43` | per type, what 0x67DB40 returns |
 | 2 | `Pass` | `app/client/unknown_6bb7e0.h:20` | what it holds |
-| 2 | `Random_Letter` | `app/client/unknown_6ca0c0.cpp:16` | random ASCII alphanumeric for FONT_EFFECT_RANDLETTER (0x6CA070) |
-| 2 | `length` | `app/client/unknown_6ca0c0.cpp:137` | builder: source text character count |
-| 2 | `shown` | `app/client/unknown_6ca0c0.cpp:139` | builder: revealed character count |
-| 2 | `head` | `app/client/unknown_6ca0c0.cpp:144` | builder: revealed prefix and trailing random count |
-| 2 | `count` | `app/client/unknown_6ca0c0.cpp:144` | builder: revealed prefix and trailing random count |
-| 2 | `tail` | `app/client/unknown_6ca0c0.cpp:153` | builder: revealed suffix and leading random count |
-| 2 | `count` | `app/client/unknown_6ca0c0.cpp:153` | builder: revealed suffix and leading random count |
-| 2 | `buffer` | `app/client/unknown_6ca0c0.cpp:205` | builder: the text 0x6D8DC0 prints |
-| 2 | `bounds` | `app/client/unknown_6ca0c0.cpp:256` | builder: the attached sub-object's box (24-byte slot at [esp+0x24], Extent.X at +0x30) |
-| 2 | `box` | `app/client/unknown_6ca0c0.cpp:259` | builder: the box's width on screen, 1.9 times its X extent |
-| 2 | `sum` | `app/client/unknown_6ca0c0.cpp:266` | builder: total wrap shift (width + the box's width) |
-| 2 | `pos` | `app/client/unknown_6ca0c0.cpp:285` | builder: where the text is; the client keeps y in pos.Y ([esp+0x40]) in both arms and reads Get_Position's result through eax (0x6CB00B) |
-| 2 | `x` | `app/client/unknown_6ca0c0.cpp:292` | builder: target X offset from pos |
-| 2 | `y` | `app/client/unknown_6ca0c0.cpp:293` | builder: target Y offset from pos |
-| 2 | `shown` | `app/client/unknown_6ca0c0.cpp:342` | builder: revealed character count |
-| 2 | `old` | `app/client/unknown_6ca0c0.cpp:355` | builder: previous clip edge and clamped wipe height |
-| 2 | `val` | `app/client/unknown_6ca0c0.cpp:355` | builder: previous clip edge and clamped wipe height |
-| 2 | `value` | `app/client/unknown_6ca0c0.cpp:408` | builder: clamped wipe-out height |
-| 2 | `mid` | `app/client/unknown_6ca0c0.cpp:454` | builder: midpoint RGB between second and current color |
-| 2 | `xs` | `app/client/unknown_6ca0c0.cpp:571` | builder: alias read keeps the client's reload after the direct store (0x6CBEC7) |
-| 2 | `buffer` | `app/client/unknown_6ca0c0.cpp:576` | builder: the text 0x6D8DC0 prints |
-| 2 | `dirty` | `app/client/unknown_6ca0c0.cpp:584` | builder: alias store pins Unknown4C5 = false below ~StringClass's lea (0x6CC097) |
-| 2 | `timed_out` | `app/client/unknown_6ca0c0.cpp:591` | builder: whether positive stay time has elapsed |
-| 2 | `text` | `app/client/unknown_6ca0c0.cpp:628` | builder |
-| 2 | `buffer` | `app/client/unknown_6ca0c0.cpp:632` | builder: the text 0x6D8DC0 prints |
+| 2 | `Random_Letter` | `app/client/unknown_6ca0c0.cpp:15` | random ASCII alphanumeric for FONT_EFFECT_RANDLETTER (0x6CA070) |
+| 2 | `length` | `app/client/unknown_6ca0c0.cpp:136` | builder: source text character count |
+| 2 | `shown` | `app/client/unknown_6ca0c0.cpp:138` | builder: revealed character count |
+| 2 | `head` | `app/client/unknown_6ca0c0.cpp:143` | builder: revealed prefix and trailing random count |
+| 2 | `count` | `app/client/unknown_6ca0c0.cpp:143` | builder: revealed prefix and trailing random count |
+| 2 | `tail` | `app/client/unknown_6ca0c0.cpp:152` | builder: revealed suffix and leading random count |
+| 2 | `count` | `app/client/unknown_6ca0c0.cpp:152` | builder: revealed suffix and leading random count |
+| 2 | `buffer` | `app/client/unknown_6ca0c0.cpp:204` | builder: the text 0x6D8DC0 prints |
+| 2 | `bounds` | `app/client/unknown_6ca0c0.cpp:255` | builder: the attached sub-object's box (24-byte slot at [esp+0x24], Extent.X at +0x30) |
+| 2 | `box` | `app/client/unknown_6ca0c0.cpp:258` | builder: the box's width on screen, 1.9 times its X extent |
+| 2 | `sum` | `app/client/unknown_6ca0c0.cpp:265` | builder: total wrap shift (width + the box's width) |
+| 2 | `pos` | `app/client/unknown_6ca0c0.cpp:284` | builder: where the text is; the client keeps y in pos.Y ([esp+0x40]) in both arms and reads Get_Position's result through eax (0x6CB00B) |
+| 2 | `x` | `app/client/unknown_6ca0c0.cpp:291` | builder: target X offset from pos |
+| 2 | `y` | `app/client/unknown_6ca0c0.cpp:292` | builder: target Y offset from pos |
+| 2 | `shown` | `app/client/unknown_6ca0c0.cpp:341` | builder: revealed character count |
+| 2 | `old` | `app/client/unknown_6ca0c0.cpp:354` | builder: previous clip edge and clamped wipe height |
+| 2 | `val` | `app/client/unknown_6ca0c0.cpp:354` | builder: previous clip edge and clamped wipe height |
+| 2 | `value` | `app/client/unknown_6ca0c0.cpp:407` | builder: clamped wipe-out height |
+| 2 | `mid` | `app/client/unknown_6ca0c0.cpp:453` | builder: midpoint RGB between second and current color |
+| 2 | `xs` | `app/client/unknown_6ca0c0.cpp:570` | builder: alias read keeps the client's reload after the direct store (0x6CBEC7) |
+| 2 | `buffer` | `app/client/unknown_6ca0c0.cpp:575` | builder: the text 0x6D8DC0 prints |
+| 2 | `dirty` | `app/client/unknown_6ca0c0.cpp:583` | builder: alias store pins Unknown4C5 = false below ~StringClass's lea (0x6CC097) |
+| 2 | `timed_out` | `app/client/unknown_6ca0c0.cpp:590` | builder: whether positive stay time has elapsed |
+| 2 | `text` | `app/client/unknown_6ca0c0.cpp:627` | builder |
+| 2 | `buffer` | `app/client/unknown_6ca0c0.cpp:631` | builder: the text 0x6D8DC0 prints |
 | 2 | `EffectInfoStruct::EffectType` | `app/client/unknown_6ca0c0.h:7` | the client's ini words |
 | 2 | `EffectInfoStruct::Direction` | `app/client/unknown_6ca0c0.h:33` | the client's ini words |
 | 2 | `font` | `app/client/unknown_6cce60.cpp:67` | builder |
@@ -27797,7 +27797,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `Set` | `app/shared/kv_tripl.h:65` | describes what it does |
 | 2 | `Get_Count` | `app/shared/kv_tripl.h:69` | describes what it does |
 | 2 | `Get` | `app/shared/kv_tripl.h:70` | describes what it does |
-| 2 | `KeyBuffer` | `app/shared/kv_util.cpp:8` | describes what it does |
 | 2 | `Make_Section` | `app/shared/kv_util.cpp:42` | builder: describes what it does |
 | 2 | `SectionBuffer` | `app/shared/kv_util.cpp:44` | holds the converted section |
 | 2 | `Make_Key` | `app/shared/kv_util.cpp:81` | describes what it does |
@@ -30419,11 +30418,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 3 | `Effects` | `app/client/fontdatabase.h:146` | agree qwen+sonnet: what it holds |
 | 3 | `Strings` | `app/client/fontdatabase.h:147` | agree qwen+sonnet: what it holds |
 | 3 | `StringFileEntryStruct` | `app/client/fontdatabase.h:154` | agree qwen+sonnet; was FontStringFileStruct: one loaded string file (0x14 bytes) |
-| 3 | `ColorInfoStruct` | `app/client/fontdatabase.h:178` | agree qwen+sonnet; was FontColorStruct: one COLOR-n section of fontcode.ini / fontart.ini (0x10 bytes) |
-| 3 | `EffectInfoStruct` | `app/client/fontdatabase.h:186` | agree qwen+sonnet; was FontEffectStruct: one EFFECT-n section of fontcode.ini / fontart.ini (0x24 bytes) |
-| 3 | `Intensity` | `app/client/fontdatabase.h:204` | agree qwen+sonnet: the ini key |
-| 3 | `Direction` | `app/client/fontdatabase.h:207` | agree qwen+sonnet: the ini key |
-| 3 | `Offset` | `app/client/fontdatabase.h:208` | agree qwen+sonnet: the ini key |
 | 3 | `FontGroup::Create_Wrapped_Styles` | `app/client/fontmanager.cpp:44` | agree qwen+sonnet |
 | 3 | `FontGroup::Unknown_6D0390` | `app/client/fontmanager.cpp:109` | agree qwen+sonnet |
 | 3 | `FontGroup::Unknown_6D0550` | `app/client/fontmanager.cpp:124` | agree qwen+sonnet |
@@ -30463,15 +30457,20 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 3 | `DebugFont` | `app/client/fontmanager.h:87` | agree qwen+sonnet: what it holds |
 | 3 | `TheFontManager` | `app/client/fontmanager.h:90` | agree qwen+sonnet; was Unknown_BE67C4: neutral (D10) |
 | 3 | `Scale` | `app/client/fontstring.h:23` | agree qwen+sonnet: Scale%d is copied in |
-| 3 | `BlendType` | `app/client/fontstring.h:70` | agree qwen+sonnet: the ini keys |
-| 3 | `FontType` | `app/client/fontstring.h:71` | agree qwen+sonnet: the ini keys |
-| 3 | `Color` | `app/client/fontstring.h:72` | agree qwen+sonnet: the ini keys |
-| 3 | `Offset` | `app/client/fontstring.h:74` | agree qwen+sonnet: the ini key |
-| 3 | `Target` | `app/client/fontstring.h:75` | agree qwen+sonnet: the ini key |
-| 3 | `Width` | `app/client/fontstring.h:77` | agree qwen+sonnet: the ini key |
-| 3 | `SoundOn` | `app/client/fontstring.h:85` | agree qwen+sonnet: the ini keys |
-| 3 | `SoundOver` | `app/client/fontstring.h:86` | agree qwen+sonnet: the ini keys |
-| 3 | `SoundClick` | `app/client/fontstring.h:87` | agree qwen+sonnet: the ini keys |
+| 3 | `BlendType` | `app/client/fontstring.h:67` | agree qwen+sonnet: the ini keys |
+| 3 | `FontType` | `app/client/fontstring.h:68` | agree qwen+sonnet: the ini keys |
+| 3 | `Color` | `app/client/fontstring.h:69` | agree qwen+sonnet: the ini keys |
+| 3 | `Offset` | `app/client/fontstring.h:71` | agree qwen+sonnet: the ini key |
+| 3 | `Target` | `app/client/fontstring.h:72` | agree qwen+sonnet: the ini key |
+| 3 | `Width` | `app/client/fontstring.h:74` | agree qwen+sonnet: the ini key |
+| 3 | `SoundOn` | `app/client/fontstring.h:82` | agree qwen+sonnet: the ini keys |
+| 3 | `SoundOver` | `app/client/fontstring.h:83` | agree qwen+sonnet: the ini keys |
+| 3 | `SoundClick` | `app/client/fontstring.h:84` | agree qwen+sonnet: the ini keys |
+| 3 | `ColorInfoStruct` | `app/client/fontstring.h:96` | agree qwen+sonnet; was FontColorStruct: one COLOR-n section of fontcode.ini / fontart.ini (0x10 bytes) |
+| 3 | `EffectInfoStruct` | `app/client/fontstring.h:104` | agree qwen+sonnet; was FontEffectStruct: one EFFECT-n section of fontcode.ini / fontart.ini (0x24 bytes) |
+| 3 | `Intensity` | `app/client/fontstring.h:122` | agree qwen+sonnet: the ini key |
+| 3 | `Direction` | `app/client/fontstring.h:125` | agree qwen+sonnet: the ini key |
+| 3 | `Offset` | `app/client/fontstring.h:126` | agree qwen+sonnet: the ini key |
 | 3 | `Scale` | `app/client/fontsys.cpp:64` | agree qwen+sonnet: neutral (D10): FontSys +0x2B4..+0x2CC (Width..Scale) as the sub-object 0x6D5170 initialises through its own pointer (edi = this + 0x2B4: the resolution call's four arguments and the three stores after it); provisional view until fontsys.h holds it |
 | 3 | `Color` | `app/client/fontsys.h:27` | agree qwen+sonnet: what 0x6D1010 stores |
 | 3 | `Texture` | `app/client/fontsys.h:56` | agree qwen+sonnet: what it holds |
@@ -35652,7 +35651,7 @@ The thunk order: retail's decorated name hashes into its slot of LINK's thunk ta
 
 | Evidence | Names |
 |---|---|
-| assert | 420 |
+| assert | 421 |
 | kind not stated (old form) | 205 |
 | rtti | 3 |
 | string | 330 |
@@ -36139,7 +36138,7 @@ The thunk order: retail's decorated name hashes into its slot of LINK's thunk ta
 | probable | `IAEXXZ` | `app/kernel/kernel.h:110` |
 | probable | `Init` | `app/client/avatar_pip.h:42` |
 | probable | `Init` | `app/client/env_map_manager.h:45` |
-| probable | `Init` | `app/client/fontstring.h:63` |
+| probable | `Init` | `app/client/fontstring.h:60` |
 | probable | `Init` | `app/client/inv_render.h:77` |
 | probable | `Init` | `app/client/nlp.h:54` |
 | probable | `Init` | `app/client/skillnam.h:30` |
