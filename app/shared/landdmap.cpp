@@ -1,12 +1,12 @@
 // Earth & Beyond client (reconstruction): app\shared\ the land's displacement-mapped companion, client 0x466BE0-0x468E70
 // (file name unknown: NAME 1). Notes at the end.
+#include <d3dx8.h>
 #include "landdmap.h"
 #include "heightfield.h"
 #include "registry.h"
 #include "camera.h"
 #include "rinfo.h"
 #include "matrix3d.h"
-#include <d3dx8.h>
 
 DisplacementMapLandClass *TheDisplacementMapLand;
 
@@ -591,4 +591,8 @@ void DisplacementMapLandClass::Unknown_468D50(void)
 **	0x467A50 (16-bit index products, a D3DX vertex struct, each lock pointer in its own block), the box against the
 **	side planes 0x468760 (one test per axis, the far corner a D3DXVECTOR4, the sums as the client adds them). Functional,
 **	NOT EXACT (0x468240, Matrox only, never run): the draw's helpers 0x468240, 0x468920 (0x468D50 and the draw 0x466F60 are exact).
+**	Compiled with /YX as the render stretch (libdefs.APP_YX_STRETCHES) and <d3dx8.h> first: the client emits D3DXVECTOR4's
+**	constructor 0x468730 behind its first user 0x468240 and Vector4's 0x468E70 (Render's Matrix3D rows) behind the last
+**	plain function; only a precompiled header holding d3dx8.h ahead of dx8wrapper.h's vector4.h gives both (plain: 0x468E70
+**	behind Render; /YX with landdmap.h first: 0x468E70 behind 0x468240 and 0x468730 last).
 */
