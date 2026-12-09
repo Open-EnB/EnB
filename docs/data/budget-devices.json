@@ -1244,12 +1244,6 @@
   "0x845D40": [
    "dead-read app/common/manufacturing_defs.cpp:444 Value_To_String"
   ],
-  "0x846CD0": [
-   "auto-inline app/common/optdlg.cpp:140 Load_Control"
-  ],
-  "0x8476C0": [
-   "auto-inline app/common/optdlg.cpp:140 Load_Control"
-  ],
   "0x8494C0": [
    "inline-helper app/common/recustomization_cost.cpp:72 Color_Moved",
    "inline-helper app/common/recustomization_cost.cpp:79 Metal_Changed"
@@ -1306,19 +1300,19 @@
  },
  "summary": {
   "freesets": {},
-  "functions_held": 401,
-  "held_pairs": 127,
+  "functions_held": 399,
+  "held_pairs": 126,
   "kinds": {
    "auto-inline": {
     "error": 0,
     "evidenced": 0,
-    "exact": 13,
+    "exact": 12,
     "free": 0,
     "gains": 0,
-    "holds": 8,
-    "marked": 13,
-    "measured": 8,
-    "rows": 13
+    "holds": 7,
+    "marked": 12,
+    "measured": 7,
+    "rows": 12
    },
    "budget-other": {
     "error": 0,
@@ -1442,7 +1436,7 @@
     "rows": 3
    }
   },
-  "rows": 424
+  "rows": 423
  },
  "rows": [
   {"address": "0x522860", "comment": "0x522860: the inline budget is the client's with 7 dead Data.Peek() reads and 18 dead (void)(Slot + k) sums in the gap above FAIL_IF (D272; sums grow the function's pool, the reads spend it) and a copy-initialised RefCountPtr<const ClientIt", "exact": true, "file": "app/client/item/client_item_property_builder.cpp", "found": "code: accessor Peek, void cast x25 + comment", "function": "ClientItemPropertyBuilderClass::Build_Attribute_Properties", "hint": "225 blank lines kept for __LINE__ inside the function", "kind": "dead-read", "lines": [87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111], "marked": {"holds": ["0x4D2270", "0x522860"], "kind": "dead-read x7", "lines": [87, 94]}, "measure": {"base_exact": 61, "form": "r0_deadread_522860", "gained": [], "lost": ["0x4D2270", "0x522860"], "lost_ledger": ["0x4D2270", "0x522860"], "mixed": false, "verdict": "holds"}, "size": 17780, "source": "Data.Peek();; Data.Peek();; Data.Peek();; Data.Peek();; Data.Peek();; Data.Peek();; Data.Peek();; (void)(Slot + 100); (+17)", "status": "budget-held, source unproven"},
@@ -1567,7 +1561,6 @@
   {"address": "0x61BCE0", "exact": true, "file": "app/client/ui_ship_cust.cpp", "found": "code: found set, never read", "function": "StarbaseShipCustomizeInterface::Unknown_61BCE0", "kind": "dead-store", "lines": [1156, 1163], "marked": {"holds": ["0x61BAC0"], "kind": "dead-store", "lines": [1156]}, "size": 126, "source": "bool found = false; (+1 stores)", "status": "unmeasured"},
   {"address": "0x6259C0", "exact": true, "file": "app/client/ui_shipcust.cpp", "found": "code: found set, never read", "function": "ShipCustomizeInterface::Unknown_6259C0", "kind": "dead-store", "lines": [1655, 1662], "marked": {"holds": ["0x6257A0"], "kind": "dead-store", "lines": [1655]}, "size": 126, "source": "bool found = false; (+1 stores)", "status": "unmeasured"},
   {"address": "0x542EE0", "exact": true, "file": "app/client/ship_equip_pip.cpp", "found": "code: pragma", "function": "ShipEquipPipClass::Zoom_Camera", "held": ["0x542250"], "kind": "auto-inline", "lines": [276, 291], "marked": {"holds": ["0x542250"], "kind": "auto-inline", "lines": [276]}, "measure": {"base_exact": 14, "form": "r0_autoinline_542EE0", "gained": [], "lost": ["0x542250"], "lost_ledger": ["0x542250"], "mixed": false, "verdict": "holds"}, "size": 626, "source": "#pragma auto_inline(off) .. (on) around ShipEquipPipClass::Zoom_Camera", "status": "budget-held, source unproven"},
-  {"address": "0x846D10", "exact": true, "file": "app/common/optdlg.cpp", "found": "code: pragma", "function": "Load_Control", "held": ["0x846CD0"], "kind": "auto-inline", "lines": [140, 187], "marked": {"holds": ["0x8476C0"], "kind": "auto-inline", "lines": [140]}, "measure": {"base_exact": 12, "form": "r0_autoinline_846D10", "gained": ["0x847630", "0x847BB0", "0x847C40"], "lost": ["0x8476C0"], "lost_ledger": ["0x8476C0"], "mixed": true, "verdict": "holds"}, "size": 532, "source": "#pragma auto_inline(off) .. (on) around Load_Control", "status": "budget-held, source unproven"},
   {"address": "0x78E190", "exact": true, "file": "app/client/nlp.cpp", "found": "code: pragma", "function": "Unknown_78E190", "held": ["0x78E330"], "kind": "auto-inline", "lines": [18, 37], "marked": {"holds": ["0x78E330"], "kind": "auto-inline", "lines": [18]}, "size": 233, "source": "#pragma auto_inline(off) .. (on) around Unknown_78E190", "status": "unmeasured"},
   {"address": "0x6F3ED0", "exact": true, "file": "app/client/co.cpp", "found": "code: pragma", "function": "ClientObjectClass::Unknown_6F3ED0", "held": ["0x6F3ED0"], "kind": "auto-inline", "lines": [433, 450], "marked": {"holds": ["0x6F3FA0"], "kind": "auto-inline", "lines": [433]}, "measure": {"base_exact": 637, "form": "r4_autoinline_6F3ED0", "gained": ["0x48F3A0", "0x69F3B0"], "lost": ["0x6F3FA0"], "lost_ledger": ["0x6F3FA0"], "mixed": true, "verdict": "holds"}, "size": 157, "source": "#pragma auto_inline(off) .. (on) around ClientObjectClass::Unknown_6F3ED0", "status": "budget-held, source unproven"},
   {"address": "0x743380", "exact": true, "file": "app/client/sclient.cpp", "found": "code: pragma", "function": "SpaceClientClass::Unknown_743380", "held": ["0x742B60"], "kind": "auto-inline", "lines": [1049, 1062], "marked": {"holds": ["0x742B60"], "kind": "auto-inline", "lines": [1049]}, "measure": {"base_exact": 616, "form": "r11_autoinline_743380", "gained": [], "lost": ["0x742B60"], "lost_ledger": ["0x742B60"], "mixed": false, "verdict": "holds"}, "size": 135, "source": "#pragma auto_inline(off) .. (on) around SpaceClientClass::Unknown_743380", "status": "budget-held, source unproven"},
