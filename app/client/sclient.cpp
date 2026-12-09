@@ -1232,14 +1232,14 @@ void SpaceClientClass::Process_AI()	// NAME 5 string: WWPROFILE "SClient::Proces
 
 
 #include "..\packets\pkuitrigger.h"						// UiTriggerPacketClass (UI_TRIGGER 101): 0x744560 (defined here, after auxdata.h: Find)
-// 0x744560: the client calls safe_cast<DeltaTemplate<int> > out of line in auxdata.h's Find, reached through its set find Find_Valid: one to three inline calls after the find hold it there, and nothing in the bytes says which the client's is (the packet's constructor 0x8AB800 has this one caller; a by-reference Send_Packet does it too but loses seven functions as the tree's send form: attempts.py show 0x744560)
+// 0x744560: the client calls safe_cast<DeltaTemplate<int> > out of line in auxdata.h's Find, reached through the root's Find_Valid_Field (the set find one template level up) (the packet's constructor 0x8AB800 has this one caller; a by-reference Send_Packet does it too but loses seven functions as the tree's send form: attempts.py show 0x744560)
 // 0x744560 (ui_cpit.cpp: 11 when the hulk is let in, 12 when it goes): a UI_TRIGGER packet with the avatar's id
 // when the player's ClientSendUITriggers field is set and positive
 void SpaceClientClass::Unknown_744560(int arg)	// NAME 1 neutral: a placeholder kept (sclient.h's; moved to the client's order only)
 {
 
-	const DeltaTemplate<int> *t = Find_Valid<DeltaTemplate<int> >(AuxData, "ClientSendUITriggers");	// NAME 1 neutral: the ClientSendUITriggers field (a filler name)
-	if (t && t->Is_Valid() && t->Get_Value() > 0) {	// device (D302): dead-read (the doubled Is_Valid() test: the set find has made it), holds 0x744560 (without it Cast is inline: residue 7; N36 2026-12-06: Find + Is_Valid() written out, flat or nested, also 7)
+	const DeltaTemplate<int> *t = AuxData->Find_Valid_Field((const DeltaTemplate<int> *)NULL, "ClientSendUITriggers");	// NAME 1 neutral: the ClientSendUITriggers field (a filler name)
+	if (t && t->Get_Value() > 0) {	// the set find through the root's member template Find_Valid_Field (NULL tag, one template level up: DV7 2026-12-09) keeps Cast out of line as the client; was a dead doubled Is_Valid() test (D302)
 		Send_Packet(&UITriggerPacketClass(Get_Avatar_ID(), arg));
 	}
 }
