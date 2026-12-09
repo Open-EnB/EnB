@@ -54,7 +54,7 @@ public:
 	virtual void Add(const RefCountPtr<LegoClass> &lego) = 0;		// +0x30: hangs a lego below this one, or keeps it as an orphan  // NAME 2: what it does
 	virtual RefCountPtr<LegoClass> Remove(const LegoBoneNameClass &id) = 0;	// +0x34: takes a lego below this one off; its own children wait as orphans  // NAME 2 [id 1] : what it does
 	virtual void Detach_All(std::vector<RefCountPtr<LegoClass> > &legos) = 0;	// +0x38  // NAME 2: what it does
-	virtual void Unknown_3C(int unknown) = 0;						// +0x3C  // NAME 1: neutral (D10)
+	virtual void Unknown_3C(const std::string &data) = 0;			// +0x3C: the attachment's data string (0x732DCA)  // NAME 1 neutral [data 2]: the only body is empty
 	virtual void Set_Parent(LegoParentClass *parent) = 0;			// +0x40: the client's assert 'parent'  // NAME 2: what it does
 	virtual void Clear_Parent(void) = 0;							// +0x44  // NAME 2: what it does
 	virtual void On_Radius_Changed(void) = 0;							// +0x48	// NAME 5 thunk confirmed; was Notify_Parent: override of the slot the rows name (0x40F9E3, 0x4172A6)
@@ -110,7 +110,7 @@ public:
 	virtual void Add(const RefCountPtr<LegoClass> &lego);			// 0x72B7F0
 	virtual RefCountPtr<LegoClass> Remove(const LegoBoneNameClass &id);  // NAME 2 builder [id 1]: 0x72C1D0
 	virtual void Detach_All(std::vector<RefCountPtr<LegoClass> > &legos);	// 0x72C8B0
-	virtual void Unknown_3C(int unknown);							// 0x72CBF0
+	virtual void Unknown_3C(const std::string &data);				// 0x72CBF0  // NAME 1 neutral [data 2]: empty
 	virtual void Set_Parent(LegoParentClass *parent);				// 0x72CAE0
 	virtual void Clear_Parent(void);								// 0x72CB50
 	virtual void On_Radius_Changed(void);								// 0x72CB90	// NAME 5 thunk confirmed; was Notify_Parent

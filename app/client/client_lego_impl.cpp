@@ -623,7 +623,7 @@ const Matrix3D &ClientLegoImplClass::Get_Transform(void) const
 	return Transform;
 }
 
-void ClientLegoImplClass::Unknown_3C(int)
+void ClientLegoImplClass::Unknown_3C(const std::string &data)
 {
 }
 

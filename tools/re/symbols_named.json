@@ -37845,5 +37845,11 @@
   "symbol": "??0BuffGadgetClass@@QAE@PAVClientClass@@PAVBuffInfoClass@@ABUBuffDataClass@@PAVRenderObjClass@@3ABVLayerClass@@@Z",
   "evidence": "the second argument is a RenderObjClass * (0x671300 / 0x671410 hand it to UVControllerClass); was an int",
   "replaces": "??0BuffGadgetClass@@QAE@PAVClientClass@@PAVBuffInfoClass@@ABUBuffDataClass@@PAVRenderObjClass@@HABVLayerClass@@@Z"
+ },
+ {
+  "address": "0x72CBF0",
+  "symbol": "?Unknown_3C@ClientLegoImplClass@@UAEXABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z",
+  "evidence": "0x732880 passes its data string's address (lea edx,[esp+0x20]; push; call [eax+0x3C] at 0x732DCA) and destroys the string itself: const std::string &, was an int",
+  "replaces": "?Unknown_3C@ClientLegoImplClass@@UAEXH@Z"
  }
 ]
