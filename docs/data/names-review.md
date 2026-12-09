@@ -13465,11 +13465,11 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Is_0A` | `app/input/inpdsp.h:80` | neutral (D10) |
 | 1 | `Unknown_42A410` | `app/input/inpdsp.h:84` | neutral (D10) |
 | 1 | `Unknown_429D00` | `app/input/inpdsp.h:85` | neutral (D10) |
-| 1 | `Unknown_42B610` | `app/input/inpkeys.cpp:9` | untagged neutral name |
-| 1 | `Unknown_42BC90` | `app/input/inpkeys.cpp:12` | untagged neutral name |
-| 1 | `Unknown_42B6A0` | `app/input/inpkeys.cpp:21` | untagged neutral name |
-| 1 | `Unknown_42B7E0` | `app/input/inpkeys.cpp:34` | untagged neutral name |
-| 1 | `Unknown_42BAE0` | `app/input/inpkeys.cpp:50` | untagged neutral name |
+| 1 | `Unknown_42B610` | `app/input/inpkeys.cpp:10` | untagged neutral name |
+| 1 | `Unknown_42BC90` | `app/input/inpkeys.cpp:13` | untagged neutral name |
+| 1 | `Unknown_42B6A0` | `app/input/inpkeys.cpp:22` | untagged neutral name |
+| 1 | `Unknown_42B7E0` | `app/input/inpkeys.cpp:35` | untagged neutral name |
+| 1 | `Unknown_42BAE0` | `app/input/inpkeys.cpp:51` | untagged neutral name |
 | 1 | `Unknown_42B610` | `app/input/inpkeys.h:25` | neutral (D10) |
 | 1 | `Unknown_42B6A0` | `app/input/inpkeys.h:26` | neutral (D10) |
 | 1 | `Unknown_42B7E0` | `app/input/inpkeys.h:27` | neutral (D10) |
@@ -13661,9 +13661,9 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `width` | `app/input/w32window.h:8` | neutral: parameter of Create_Main_Window |
 | 1 | `height` | `app/input/w32window.h:8` | neutral: parameter of Create_Main_Window |
 | 1 | `topmost` | `app/input/w32window.h:8` | neutral: parameter of Create_Main_Window |
-| 1 | `Unknown_BDAAD8` | `app/input/winmsg.cpp:14` | neutral (D10) |
-| 1 | `Unknown_42F940` | `app/input/winmsg.cpp:16` | untagged neutral name |
-| 1 | `Unknown_42FBA0` | `app/input/winmsg.cpp:35` | untagged neutral name |
+| 1 | `Unknown_BDAAD8` | `app/input/winmsg.cpp:15` | neutral (D10) |
+| 1 | `Unknown_42F940` | `app/input/winmsg.cpp:17` | untagged neutral name |
+| 1 | `Unknown_42FBA0` | `app/input/winmsg.cpp:36` | untagged neutral name |
 | 1 | `winmsg.h` | `app/input/winmsg.h:17` | provisional file name (D10) |
 | 1 | `Unknown_42F940` | `app/input/winmsg.h:20` | as main_client.cpp |
 | 1 | `message` | `app/input/winmsg.h:20` | as main_client.cpp |
@@ -24455,7 +24455,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `Data` | `app/input/inpdsp.h:43` | what it holds |
 | 2 | `Next` | `app/input/inpdsp.h:45` | what it holds |
 | 2 | `Stacks` | `app/input/inpdsp.h:63` | what it holds |
-| 2 | `KeyNamesReady` | `app/input/inpkeys.cpp:7` | what it holds |
+| 2 | `KeyNamesReady` | `app/input/inpkeys.cpp:8` | what it holds |
 | 2 | `inpkeys.h` | `app/input/inpkeys.h:19` | provisional: the object has no __FILE__ (it sits between inpdsp.cpp and input.cpp) |
 | 2 | `Queue` | `app/input/input.h:39` | what it holds |
 | 2 | `Queue` | `app/input/input.h:67` | what it holds |
@@ -24490,7 +24490,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `w32kbd.h` | `app/input/w32kbd.h:17` | d24: header name assumed from the client's w32kbd.cpp |
 | 2 | `w32mouse.h` | `app/input/w32mouse.h:18` | d24: header name assumed from the client's w32mouse.cpp |
 | 2 | `w32window.h` | `app/input/w32window.h:3` | builder: named after w32window.cpp, the file that defines it |
-| 2 | `lParam` | `app/input/winmsg.cpp:11` | what it holds |
+| 2 | `lParam` | `app/input/winmsg.cpp:12` | what it holds |
 | 2 | `AssetManager` | `app/kernel/kernel.cpp:95` | builder: 0xBDADC0 (.bss between display.cpp's 0xBDADB8 and main.cpp's 0xBDADC8), scriptedmovie.cpp's G_ASSERT 'AssetManager' (0x802D30) |
 | 2 | `wait` | `app/kernel/kernel.cpp:293` | builder |
 | 2 | `kernel.h` | `app/kernel/kernel.h:18` | d24: header name assumed from the client's kernel.cpp |
@@ -34045,8 +34045,8 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 3 | `Set_Stack` | `app/input/inpdsp.h:61` | agree qwen+sonnet: describes what it does |
 | 3 | `InputFlagsStruct` | `app/input/inpdsp.h:70` | agree qwen+sonnet: neutral (D10) |
 | 3 | `Is_Ctrl` | `app/input/inpdsp.h:79` | agree qwen+sonnet; was Is_09: neutral (D10) |
-| 3 | `KeyNameToCodeMap` | `app/input/inpkeys.cpp:5` | agree qwen+sonnet; was NameToKey: what it holds |
-| 3 | `KeyCodeToNameMap` | `app/input/inpkeys.cpp:6` | agree qwen+sonnet; was KeyToName: what it holds |
+| 3 | `KeyNameToCodeMap` | `app/input/inpkeys.cpp:6` | agree qwen+sonnet; was NameToKey: what it holds |
+| 3 | `KeyCodeToNameMap` | `app/input/inpkeys.cpp:7` | agree qwen+sonnet; was KeyToName: what it holds |
 | 3 | `key` | `app/input/input.cpp:178` | agree qwen+sonnet: neutral (D10), as KeyboardHandlerClass::Unknown_0C / was unknown1 |
 | 3 | `NullKeyboardHandlerClass` | `app/input/input.h:43` | agree qwen+sonnet; was InputUnknownAE7160Class: neutral (D10) |
 | 3 | `NullMouseHandlerClass` | `app/input/input.h:71` | agree qwen+sonnet; was InputUnknownAE7134Class: neutral (D10) |
@@ -34076,8 +34076,8 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 3 | `CursorVisible` | `app/input/w32mouse.cpp:18` | agree qwen+sonnet; was Unknown_BDAC2C: neutral (D10) |
 | 3 | `WheelDelta` | `app/input/w32mouse.cpp:19` | agree qwen+sonnet; was Unknown_BDAC30: neutral (D10) |
 | 3 | `On_Move` | `app/input/w32mouse.cpp:22` | agree qwen+sonnet; was Unknown_431470: neutral (D10) |
-| 3 | `MessageHandlerStruct` | `app/input/winmsg.cpp:6` | agree qwen+sonnet: neutral (D10) |
-| 3 | `Message` | `app/input/winmsg.cpp:10` | agree qwen+sonnet: what it holds |
+| 3 | `MessageHandlerStruct` | `app/input/winmsg.cpp:7` | agree qwen+sonnet: neutral (D10) |
+| 3 | `Message` | `app/input/winmsg.cpp:11` | agree qwen+sonnet: what it holds |
 | 3 | `Remove_Message_Handler` | `app/input/winmsg.h:21` | agree qwen+sonnet; was Unknown_42FAC0: as main_client.cpp |
 | 3 | `Shift` | `app/kernel/kernel.h:35` | agree qwen+sonnet: what Process_Key does with it |
 | 3 | `Alt` | `app/kernel/kernel.h:37` | agree qwen+sonnet: the third of stredit.cpp's 0x700 bits |
