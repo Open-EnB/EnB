@@ -7,7 +7,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 
 | Score | Meaning | Names | Of them in the old form |
 |---|---|---|---|
-| 5 | the client names it (a string, RTTI, an assert, `__FILE__`, the thunk order) | 4886 | 206 |
+| 5 | the client names it (a string, RTTI, an assert, `__FILE__`, the thunk order) | 4887 | 206 |
 | 4 | unused | 0 | 0 |
 | 3 | two models agree, and the name follows the conventions | 6027 | 25 |
 | 2 | one namer's description of what it is or does | 13275 | 2932 |
@@ -27317,7 +27317,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `Get_Volatility_Multiplier` | `app/shared/damtype.h:48` | 'volatility_multiplier' (FAIL_IF, line 194) |
 | 2 | `pointer` | `app/shared/data_binder.h:32` | builder: inlined everywhere, no slot |
 | 2 | `pointer` | `app/shared/data_binder.h:32` | builder: parameter of pointer |
-| 2 | `Instance` | `app/shared/data_binder.h:47` | what it does |
+| 2 | `Instance` | `app/shared/data_binder.h:48` | what it does |
 | 2 | `Get_Value_Map` | `app/shared/data_binder.h:72` | what it does |
 | 2 | `Has` | `app/shared/data_binder.h:84` | what it does |
 | 2 | `value_map` | `app/shared/data_binder.h:86` | builder |
@@ -35608,7 +35608,7 @@ The thunk order: retail's decorated name hashes into its slot of LINK's thunk ta
 | thunk A | 156 |
 | thunk B | 2 |
 | thunk C | 21 |
-| thunk confirmed | 2667 |
+| thunk confirmed | 2668 |
 | thunk confirmed agree qwen+sonnet | 1 |
 | thunk confirmed builder | 3 |
 | thunk probable | 1023 |
