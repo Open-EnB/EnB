@@ -803,9 +803,6 @@
   "0x6AC600": [
    "dead-read app/client/tutorial_manager.cpp:134 TutorialManagerClass::TutorialManagerClass"
   ],
-  "0x6B0040": [
-   "dead-read app/client/ui_gm_edit_inv.cpp:227 GMEditInvInterfaceClass::Update_Highlights"
-  ],
   "0x6B58A0": [
    "inline-helper app/client/viewbttn.cpp:17 Is_Cockpit_Moving"
   ],
@@ -1300,7 +1297,7 @@
  },
  "summary": {
   "freesets": {},
-  "functions_held": 399,
+  "functions_held": 398,
   "held_pairs": 126,
   "kinds": {
    "auto-inline": {
@@ -1350,13 +1347,13 @@
    "dead-read": {
     "error": 0,
     "evidenced": 7,
-    "exact": 100,
+    "exact": 99,
     "free": 0,
     "gains": 0,
     "holds": 65,
-    "marked": 83,
+    "marked": 82,
     "measured": 65,
-    "rows": 110
+    "rows": 109
    },
    "dead-store": {
     "error": 0,
@@ -1436,7 +1433,7 @@
     "rows": 3
    }
   },
-  "rows": 423
+  "rows": 422
  },
  "rows": [
   {"address": "0x522860", "comment": "0x522860: the inline budget is the client's with 7 dead Data.Peek() reads and 18 dead (void)(Slot + k) sums in the gap above FAIL_IF (D272; sums grow the function's pool, the reads spend it) and a copy-initialised RefCountPtr<const ClientIt", "exact": true, "file": "app/client/item/client_item_property_builder.cpp", "found": "code: accessor Peek, void cast x25 + comment", "function": "ClientItemPropertyBuilderClass::Build_Attribute_Properties", "hint": "225 blank lines kept for __LINE__ inside the function", "kind": "dead-read", "lines": [87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111], "marked": {"holds": ["0x4D2270", "0x522860"], "kind": "dead-read x7", "lines": [87, 94]}, "measure": {"base_exact": 61, "form": "r0_deadread_522860", "gained": [], "lost": ["0x4D2270", "0x522860"], "lost_ledger": ["0x4D2270", "0x522860"], "mixed": false, "verdict": "holds"}, "size": 17780, "source": "Data.Peek();; Data.Peek();; Data.Peek();; Data.Peek();; Data.Peek();; Data.Peek();; Data.Peek();; (void)(Slot + 100); (+17)", "status": "budget-held, source unproven"},
@@ -1520,7 +1517,6 @@
   {"address": "0x68A450", "exact": true, "file": "app/client/inv_data_peek.cpp", "found": "code: accessor max_size x1", "function": "InvDataPeekClass::Get_Equip_Effect_Info", "kind": "dead-read", "lines": [176], "marked": {"holds": ["0x68A450"], "kind": "dead-read", "lines": [176]}, "size": 376, "source": "std::allocator<char>().max_size();", "status": "unmeasured"},
   {"address": "0x68A8C0", "exact": true, "file": "app/client/inv_data_peek.cpp", "found": "code: accessor max_size x1", "function": "InvDataPeekClass::Get_Builder_Name", "kind": "dead-read", "lines": [266], "marked": {"holds": ["0x68A8C0"], "kind": "dead-read", "lines": [266]}, "size": 376, "source": "std::allocator<char>().max_size();", "status": "unmeasured"},
   {"address": "0x6EEEA0", "exact": true, "file": "app/client/eff_robj.cpp", "found": "code: accessor Get_Translation x1", "function": "RObjEffectClass::RObjEffectClass", "kind": "dead-read", "lines": [44], "marked": {"holds": ["0x6EF4C0"], "kind": "dead-read", "lines": [44]}, "size": 368, "source": "SourceTransform.Get_Translation();", "status": "unmeasured"},
-  {"address": "0x6B06C0", "exact": true, "file": "app/client/ui_gm_edit_inv.cpp", "found": "code: accessor size x1", "function": "GMEditInvInterfaceClass::Update_Highlights", "kind": "dead-read", "lines": [227], "marked": {"holds": ["0x6B0040"], "kind": "dead-read", "lines": [227]}, "size": 352, "source": "Names.size();", "status": "unmeasured"},
   {"address": "0x431E30", "exact": true, "file": "app/audio/unknown_431e30.cpp", "found": "code: accessor Is_Active x1", "function": "Unknown431E30Class::Unknown431E30Class", "kind": "dead-read", "lines": [22], "measure": {"base_exact": 48, "form": "r0_deadread_431E30", "gained": [], "lost": ["0x431E30", "0x4333A0", "0x4333D0", "0x4334D0"], "lost_ledger": ["0x431E30", "0x4333A0", "0x4333D0", "0x4334D0"], "mixed": false, "verdict": "holds"}, "size": 340, "source": "Is_Active();", "status": "budget-held, client-evidenced: client bytes: the client's own inlined Is_Active() (the _Instance test and store at 0x431F61; the same inline in 0x432080 / 0x432610 / 0x4327D0 / 0x4328B0), its result unused (C16, run 2026-12-03-night)"},
   {"address": "0x6D5D40", "exact": true, "file": "app/client/fontsys.cpp", "found": "code: accessor Get_Position x1", "function": "FontSys::Reset_Effects", "kind": "dead-read", "lines": [277], "measure": {"base_exact": 135, "form": "r0_deadread_6D5D40", "gained": [], "lost": ["0x6D5D40"], "lost_ledger": ["0x6D5D40"], "mixed": false, "stale": "measured about 2026-11-19 (carried from the earlier budget-devices.json)", "verdict": "holds"}, "size": 327, "source": "sub->Get_Position();", "status": "budget-held, client-evidenced: client bytes: the client's own call to Get_Position 0x941E60 at 0x6D5D72, its result unused; removing it loses 0x6D5D40 (C26, D14, run 2026-12-03-night)"},
   {"address": "0x7F9700", "comment": "0x7F9700: three dead size() reads (D272, a budget device, no bytes): two after the copy, one after the \"\" return (notes)", "exact": true, "file": "app/client/option.cpp", "found": "code: accessor size x3 + comment", "function": "OptionManagerClass::Get_String", "kind": "dead-read", "lines": [815, 817], "size": 304, "source": "option->Value.size();; option->Value.size();; option->Value.size();", "status": "unmeasured"},

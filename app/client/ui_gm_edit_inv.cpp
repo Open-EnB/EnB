@@ -224,10 +224,10 @@ void GMEditInvInterfaceClass::Update_Highlights()	// NAME 5 thunk probable; was 
 {
 	float x = 0.0f;
 	float y = 0.0f;
-	Names.size();	// dead read (D130, not the client's code): spends the inline budget so slot +0x60 calls this function out of line as the client does	// device (D302): dead-read, holds 0x6B0040
+
 	Unknown_42ECF0(&x, &y);
 	for (int i = 0; i < 7; i++) {
-		if (Rows[i]->Is_Over(x, y) || Top + i == Selected || Is_Heading(Top + i)) {
+		if (Rows[i]->Is_Over(x, y) != false || Top + i == Selected || Is_Heading(Top + i)) {	// (the over test spelt != false: slot +0x60 0x6B0040 calls this function out of line, as the client)
 			RowTexts[i]->Set_Has_Focus(true);
 		} else {
 			RowTexts[i]->Set_Has_Focus(false);
@@ -322,8 +322,8 @@ void GMEditInvInterfaceClass::Unknown_6B1000()  // NAME 1 neutral
 **	0x6B2450 close it (the sibling window 0x6B2460, GM_VIEW_MISSION_LOG's, follows). cpacket.cpp's 0x73F2E0 makes
 **	it for GM_EDIT_PLAYER_INVENTORY 234 (it includes this window's header). The base is ChatPanelUIBase
 **	(0x56D280, 40 slots), which the table 0xAFDC6C shares slots 1-20, 25, 27-30 and 32-39 with.
-**	Every function is written and exact. One dead read (D130, marked, not the client's code): Names.size() in
-**	0x6B06C0. 0x6B0940's last test is two nested ifs: with 'on && Selected < 0'
+**	Every function is written and exact. 0x6B06C0's over test is spelt != false (no code: slot +0x60 calls it out
+**	of line, DV6 2026-12-09, in place of a dead Names.size()). 0x6B0940's last test is two nested ifs: with 'on && Selected < 0'
 **	its four callers expand it, the client calls it. 0x6B1000 empties the list with clear(), one inline layer over
 **	erase(begin(), end()): with the erase written out the destructor (through the expanded slot +0x5C) keeps the
 **	copy's end in a stack slot and slot +0x58 walks other registers. 0x6B0F30 takes one argument it never reads
