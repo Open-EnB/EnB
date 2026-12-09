@@ -4752,7 +4752,7 @@ void SpaceClientClass::Unknown_74E580(const char *text, const char *type, const 
 enum { ACTIONTYPE_MAX = 2 };							// NAME 2 builder: the assert's (Unknown120C's two queues)
 // 0x74E710 (cpacket.cpp: CONFIRMED_ACTION_OFFER 190): type 0 asks in the current view's dialog, type 1 in the
 // chat panel; the id joins its type's offer queue
-void SpaceClientClass::Unknown_74E710(const std::string &message, unsigned int id, int type)
+void SpaceClientClass::Unknown_74E710(const std::string &message, unsigned int id, int type)  // NAME 1 neutral [message 2, id 2, type 2]: the packet's fields
 {
 
 	FAIL_IF(!CurrentView) return;
@@ -4790,7 +4790,7 @@ void SpaceClientClass::Unknown_74E710(const std::string &message, unsigned int i
 	}
 }
 // 0x74EB00 (cpacket.cpp: the confirmed action's timeout 191): the id joins its type's queue, then 0x750210's work
-void SpaceClientClass::Unknown_74EB00(int type, unsigned int id)
+void SpaceClientClass::Unknown_74EB00(int type, unsigned int id)  // NAME 1 neutral [type 2, id 2]: the packet's fields
 {
 
 	G_ASSERT(type < ACTIONTYPE_MAX);
@@ -4988,7 +4988,7 @@ void SpaceClientClass::Unknown_74F5C0()
 			Unknown_750210();
 		} else {
 			dialog->Deactivate();
-			std::deque<unsigned int> &confirmedlist = Unknown11AC[0]; std::deque<unsigned int> &timedlist = Unknown120C[0];	// NAME 1 [timedlist]: 0x74EB00's queue
+			std::deque<unsigned int> &confirmedlist = Unknown11AC[0]; std::deque<unsigned int> &timedlist = Unknown120C[0];	// NAME 1 [timedlist]: 0x74EB00's queue  // NAME 2 builder [confirmedlist]: 0x74E710's queue
 
 
 
@@ -5002,7 +5002,7 @@ void SpaceClientClass::Unknown_74F5C0()
 			if (!confirmedlist.empty()) {
 				int id = confirmedlist.front();
 				confirmedlist.pop_front();
-				std::deque<unsigned int>::iterator it = std::find(timedlist.begin(), timedlist.end(), id);
+				std::deque<unsigned int>::iterator it = std::find(timedlist.begin(), timedlist.end(), id);  // NAME 2 builder [it]: the id's place in the timed queue
 				if (it != timedlist.end()) {
 					timedlist.erase(it);
 				}
@@ -5047,7 +5047,7 @@ void SpaceClientClass::Unknown_74FA30()
 				timedlist.clear();
 				return;
 			}
-			int id = confirmedlist.front(); std::deque<unsigned int>::iterator it = std::find(timedlist.begin(), timedlist.end(), id);
+			int id = confirmedlist.front(); std::deque<unsigned int>::iterator it = std::find(timedlist.begin(), timedlist.end(), id);  // NAME 2 builder [id, it]: the first confirmed id and its place in the timed queue
 			if (it == timedlist.end()) {
 				return;
 			}
@@ -5075,7 +5075,7 @@ void SpaceClientClass::Unknown_74FEC0()
 		return;
 	}
 	if (chat_panel->Is_Message_Button_Showing()) {
-		int id = confirmedlist.front(); std::deque<unsigned int>::iterator it = std::find(timedlist.begin(), timedlist.end(), id);
+		int id = confirmedlist.front(); std::deque<unsigned int>::iterator it = std::find(timedlist.begin(), timedlist.end(), id);  // NAME 2 builder [id, it]: the first confirmed id and its place in the timed queue
 		if (it != timedlist.end()) {
 			timedlist.erase(it);
 			confirmedlist.pop_front();
@@ -5185,7 +5185,7 @@ void SpaceClientClass::Unknown_750800()
 		if (!confirmedlist.empty()) {
 			int id = confirmedlist.front();
 			confirmedlist.pop_front();
-			std::deque<unsigned int>::iterator it = std::find(timedlist.begin(), timedlist.end(), id);
+			std::deque<unsigned int>::iterator it = std::find(timedlist.begin(), timedlist.end(), id);  // NAME 2 builder [it]: the id's place in the timed queue
 			if (it != timedlist.end()) {
 				timedlist.erase(it);
 			}

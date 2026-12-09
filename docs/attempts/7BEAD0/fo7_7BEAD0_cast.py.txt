@@ -1,0 +1,7 @@
+D = '((DynamicMeshClass *)Mesh.Peek())->'
+V = {
+ 'cast_v4': [('\t\t\t\tMesh->Vertex(half, half, 0, 1.0f, 0.0f);', '\t\t\t\t' + D + 'Vertex(half, half, 0, 1.0f, 0.0f);')],
+ 'cast_end': [('\t\t\t\tMesh->End_Tri_Strip();', '\t\t\t\t' + D + 'End_Tri_Strip();')],
+ 'cast_all4': [('\t\t\t\tMesh->Vertex(neg, neg', '\t\t\t\t' + D + 'Vertex(neg, neg'), ('\t\t\t\tMesh->Vertex(half, neg', '\t\t\t\t' + D + 'Vertex(half, neg'), ('\t\t\t\tMesh->Vertex(neg, half', '\t\t\t\t' + D + 'Vertex(neg, half'), ('\t\t\t\tMesh->Vertex(half, half', '\t\t\t\t' + D + 'Vertex(half, half')],
+ 'lastsize_first': [('\t\t\t\tMesh->End_Tri_Strip();\n\t\t\t\tLastSize = size;', '\t\t\t\tLastSize = size;\n\t\t\t\tMesh->End_Tri_Strip();')],
+}
