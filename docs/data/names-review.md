@@ -10,7 +10,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 5 | the client names it (a string, RTTI, an assert, `__FILE__`, the thunk order) | 4833 | 206 |
 | 4 | unused | 0 | 0 |
 | 3 | two models agree, and the name follows the conventions | 6039 | 25 |
-| 2 | one namer's description of what it is or does | 12989 | 2935 |
+| 2 | one namer's description of what it is or does | 13021 | 2935 |
 | 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 16258 | 4287 |
 
 ## For review (score 3 and below)
@@ -27329,30 +27329,62 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `h11` | `app/shared/heightfield.cpp:215` | builder: the height at (i + 1, j + 1) |
 | 2 | `fx` | `app/shared/heightfield.cpp:267` | builder |
 | 2 | `fy` | `app/shared/heightfield.cpp:268` | builder |
-| 2 | `s` | `app/shared/heightfield.cpp:279` | builder |
-| 2 | `a` | `app/shared/heightfield.cpp:284` | builder |
-| 2 | `b` | `app/shared/heightfield.cpp:285` | builder |
-| 2 | `fx` | `app/shared/heightfield.cpp:295` | builder |
-| 2 | `fy` | `app/shared/heightfield.cpp:296` | builder |
-| 2 | `n` | `app/shared/heightfield.cpp:338` | builder |
-| 2 | `x0` | `app/shared/heightfield.cpp:349` | builder |
-| 2 | `y0` | `app/shared/heightfield.cpp:350` | builder |
-| 2 | `x1` | `app/shared/heightfield.cpp:351` | builder |
-| 2 | `y1` | `app/shared/heightfield.cpp:352` | builder |
-| 2 | `x0` | `app/shared/heightfield.cpp:401` | builder |
-| 2 | `y0` | `app/shared/heightfield.cpp:402` | builder |
-| 2 | `x1` | `app/shared/heightfield.cpp:403` | builder |
-| 2 | `y1` | `app/shared/heightfield.cpp:404` | builder |
-| 2 | `i0` | `app/shared/heightfield.cpp:568` | builder |
-| 2 | `i1` | `app/shared/heightfield.cpp:569` | builder |
-| 2 | `j1` | `app/shared/heightfield.cpp:570` | builder |
-| 2 | `j0` | `app/shared/heightfield.cpp:571` | builder |
-| 2 | `x0` | `app/shared/heightfield.cpp:609` | builder |
-| 2 | `y0` | `app/shared/heightfield.cpp:610` | builder |
-| 2 | `x1` | `app/shared/heightfield.cpp:612` | builder |
-| 2 | `y1` | `app/shared/heightfield.cpp:613` | builder |
-| 2 | `fx` | `app/shared/heightfield.cpp:654` | builder |
-| 2 | `fy` | `app/shared/heightfield.cpp:655` | builder |
+| 2 | `tx` | `app/shared/heightfield.cpp:272` | builder |
+| 2 | `ty` | `app/shared/heightfield.cpp:273` | builder |
+| 2 | `h01` | `app/shared/heightfield.cpp:274` | builder |
+| 2 | `p01` | `app/shared/heightfield.cpp:280` | builder |
+| 2 | `p11` | `app/shared/heightfield.cpp:281` | builder |
+| 2 | `p00` | `app/shared/heightfield.cpp:282` | builder |
+| 2 | `edge` | `app/shared/heightfield.cpp:283` | builder |
+| 2 | `diagonal` | `app/shared/heightfield.cpp:284` | builder |
+| 2 | `p10` | `app/shared/heightfield.cpp:288` | builder |
+| 2 | `p11` | `app/shared/heightfield.cpp:289` | builder |
+| 2 | `p00` | `app/shared/heightfield.cpp:290` | builder |
+| 2 | `edge` | `app/shared/heightfield.cpp:291` | builder |
+| 2 | `diagonal` | `app/shared/heightfield.cpp:292` | builder |
+| 2 | `fx` | `app/shared/heightfield.cpp:302` | builder |
+| 2 | `fy` | `app/shared/heightfield.cpp:303` | builder |
+| 2 | `n` | `app/shared/heightfield.cpp:345` | builder |
+| 2 | `x0` | `app/shared/heightfield.cpp:356` | builder |
+| 2 | `y0` | `app/shared/heightfield.cpp:357` | builder |
+| 2 | `x1` | `app/shared/heightfield.cpp:358` | builder |
+| 2 | `y1` | `app/shared/heightfield.cpp:359` | builder |
+| 2 | `x0` | `app/shared/heightfield.cpp:407` | builder |
+| 2 | `y0` | `app/shared/heightfield.cpp:408` | builder |
+| 2 | `x1` | `app/shared/heightfield.cpp:409` | builder |
+| 2 | `y1` | `app/shared/heightfield.cpp:410` | builder |
+| 2 | `limit` | `app/shared/heightfield.cpp:412` | builder |
+| 2 | `range_x` | `app/shared/heightfield.cpp:413` | builder |
+| 2 | `range_y` | `app/shared/heightfield.cpp:414` | builder |
+| 2 | `delta` | `app/shared/heightfield.cpp:415` | builder |
+| 2 | `old_max` | `app/shared/heightfield.cpp:424` | builder |
+| 2 | `old_max` | `app/shared/heightfield.cpp:437` | builder |
+| 2 | `tmin` | `app/shared/heightfield.cpp:442` | builder |
+| 2 | `tmax` | `app/shared/heightfield.cpp:443` | builder |
+| 2 | `end_x` | `app/shared/heightfield.cpp:456` | builder |
+| 2 | `end_y` | `app/shared/heightfield.cpp:457` | builder |
+| 2 | `for` | `app/shared/heightfield.cpp:499` | builder |
+| 2 | `for` | `app/shared/heightfield.cpp:547` | builder |
+| 2 | `for` | `app/shared/heightfield.cpp:548` | builder |
+| 2 | `for` | `app/shared/heightfield.cpp:549` | builder |
+| 2 | `x0` | `app/shared/heightfield.cpp:562` | builder |
+| 2 | `x1` | `app/shared/heightfield.cpp:562` | builder |
+| 2 | `y0` | `app/shared/heightfield.cpp:563` | builder |
+| 2 | `y1` | `app/shared/heightfield.cpp:563` | builder |
+| 2 | `min` | `app/shared/heightfield.cpp:570` | builder |
+| 2 | `max` | `app/shared/heightfield.cpp:571` | builder |
+| 2 | `i0` | `app/shared/heightfield.cpp:574` | builder |
+| 2 | `i1` | `app/shared/heightfield.cpp:575` | builder |
+| 2 | `j1` | `app/shared/heightfield.cpp:576` | builder |
+| 2 | `j0` | `app/shared/heightfield.cpp:577` | builder |
+| 2 | `for` | `app/shared/heightfield.cpp:578` | builder |
+| 2 | `for` | `app/shared/heightfield.cpp:579` | builder |
+| 2 | `x0` | `app/shared/heightfield.cpp:617` | builder |
+| 2 | `y0` | `app/shared/heightfield.cpp:618` | builder |
+| 2 | `x1` | `app/shared/heightfield.cpp:620` | builder |
+| 2 | `y1` | `app/shared/heightfield.cpp:621` | builder |
+| 2 | `fx` | `app/shared/heightfield.cpp:662` | builder |
+| 2 | `fy` | `app/shared/heightfield.cpp:663` | builder |
 | 2 | `heightfield.h` | `app/shared/heightfield.h:27` | describes the class; no assert or __FILE__ names the file |
 | 2 | `Load` | `app/shared/heightfield.h:47` | methods after what they do (the client's 0x4634F0, 0x4637C0, 0x463BF0, 0x463C80-0x463E70, 0x464600) |
 | 2 | `Cast_Ray` | `app/shared/heightfield.h:60` | after LandClass's Cast_Ray / Cast_AABox / Cast_OBBox (0x46C680-0x46C6E0), which forward to them (0x4647C0, 0x465030, 0x4654E0; not rebuilt) |
