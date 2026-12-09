@@ -37,6 +37,7 @@ class GlobalErrorPacketClass;
 
 class InputDispatcherClass;
 class LoginTaskClass;
+class CharacterViewClass;		// charview.h, included at the end
 
 // The character view (charview.cpp: constructor 0x678450, 0x514 bytes), declared only as far as
 // LoginTaskClass uses it.
@@ -77,9 +78,6 @@ class LoginTaskClass;
 
 
 
-// The character view: charview.cpp's CharacterViewClass (charview.h; its +0x1B4 is the mode's screen, an
-// intrface.cpp InterfaceMemberClass)
-#include "..\charview.h"
 
 
 
@@ -172,5 +170,11 @@ public:
 	int Referrer_Result;								// +0x1140 NAME 1: the referrer response's 'Result='
 	char Unknown1144[0x1148 - 0x1144];					// +0x1144
 };
+
+// The character view: charview.cpp's CharacterViewClass (charview.h; its +0x1B4 is the mode's screen, an
+// intrface.cpp InterfaceMemberClass), included after LoginTaskClass (which holds only a pointer to it): its
+// in-class Set_Ship_Desc defines ShipCustomizationDesc's implicit operator= after LoginTaskClass's getters
+// are complete, the wave order of ui_avsel.obj (Get_Selected 0x55D860, Get_Avatar_Descs 0x55D880, then 0x55D8A0)
+#include "..\charview.h"
 
 #endif
