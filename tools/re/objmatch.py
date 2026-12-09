@@ -2327,9 +2327,12 @@ def cr2_tiling(img, results, text, base, claimed, known):
                                              for it in members):
                 continue
             end, got = p + order[i][2][4], []
+            prev = (p, order[i][2][1].sections[order[i][2][2]]['size'])
             for item in members:
                 r, obj, sec, s, length = item
                 a = _after_padding(text, base, end, q)
+                if a is None and USE_IMG2_PAD_SLOT and base <= prev[0] < APP_SLOT_HI:
+                    a = _pad_slot(text, base, end, q, *prev)
                 if a is None or a + length > q or claimed[a] or \
                         not _fullmatch_at(obj, sec, s, length, text, base, a) or \
                         break_tie(obj, sec, s, length, text, base, [a], img, known)[0] != [a]:
@@ -2337,7 +2340,9 @@ def cr2_tiling(img, results, text, base, claimed, known):
                     break
                 got.append((item, a))
                 end = a + length
-            if got and _padding(text, base, end, q) and q - end <= 31:
+                prev = (a, obj.sections[sec]['size'])
+            if got and _padding(text, base, end, q) and (q - end <= 31 or USE_IMG2_PAD_SLOT and q < APP_SLOT_HI
+                                                         and q == prev[0] + _up16(prev[1] + prev[1] // 4)):
                 out += got
     return out
 
@@ -4734,6 +4739,30 @@ def edge_order(img, results, text, base, claimed, known):
     for (r, *_), a in out:
         by_addr[a].add(r['symbol'])
     return [(it, a) for it, a in out if len(by_addr[a]) == 1]
+
+
+# D246 proposal (IMG2, run 2026-12-09-day): USE_IMG2_PAD_SLOT. In the app region (the objects on the command line,
+# below 0x8C1B64) the incremental link gives each contribution a slot of up16(S + S/4), S its COMDAT section's size
+# (binary.md 5.1: 16,610 of 16,610 app functions), so a gap of int3 after a long function can pass _after_padding's
+# 31 bytes. cr2_tiling then also takes the start exactly at the previous function's slot end (only padding before
+# it), and a last gap that is exactly the last member's slot. name.obj's file-static Wildcard's atexit stub `_$E7`
+# (a lone `ret`) at 0x4AD870: Match 0x4AD7D0 (S 0x80) ends at 0x4AD84B, its slot at 0x4AD870 (37 bytes of fill).
+USE_IMG2_PAD_SLOT = True
+APP_SLOT_HI = 0x8C1B64
+
+
+def _up16(n):
+    return (n + 15) & ~15
+
+
+def _pad_slot(text, base, end, limit, start, size):
+    """The previous contribution's slot end, start + up16(size + size / 4), when it lies at or after END below LIMIT,
+    only padding between, and its byte is not padding; else None."""
+    a = start + _up16(size + size // 4)
+    if not end <= a < limit or a - base >= len(text) or text[a - base] in (0xCC, 0x90) or \
+            not _padding(text, base, end, a):
+        return None
+    return a
 
 
 def _after_padding(text, base, end, limit):

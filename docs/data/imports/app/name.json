@@ -24,10 +24,6 @@
  "merged": [],
  "name": "shared/auxdata/name.cpp",
  "shared": [
-  "0x42F250",
-  "0x4AD870"
- ],
- "short_known": [
-  "0x4AD870"
+  "0x42F250"
  ]
 }
