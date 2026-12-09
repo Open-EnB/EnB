@@ -38140,5 +38140,341 @@
   "evidence": "nested in ClientLegoImplClass, just before its map: the client emits vector<RefCountPtr<LegoClass> >'s members (0x72ED10-0x72EF40) between the two maps' (FO2, function order)",
   "replaces": "??_7LegoOrphanDataClass@@6B@",
   "kind": "vtable"
+ },
+ {
+  "address": "0x72A1A0",
+  "symbol": "??1?$hash_map@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@VChildData@ClientLegoImplClass@@U?$hash@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@U?$equal_to@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@VChildData@ClientLegoImplClass@@@2@@std@@QAE@XZ",
+  "kind": "function",
+  "replaces": "??1?$hash_map@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@ULegoChildStruct@ClientLegoImplClass@@U?$hash@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@U?$equal_to@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@ULegoChildStruct@ClientLegoImplClass@@@2@@std@@QAE@XZ",
+  "evidence": "thunk order (2026-12-08): ClientLegoImplClass::ChildData lands in 3 of 3 slots, ChildOrphanData in 5 of 5"
+ },
+ {
+  "address": "0x72A270",
+  "symbol": "??1?$hash_map@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$RefCountPtr@VChildOrphanData@ClientLegoImplClass@@@@U?$hash@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@U?$equal_to@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@V?$RefCountPtr@VChildOrphanData@ClientLegoImplClass@@@@@2@@std@@QAE@XZ",
+  "kind": "function",
+  "replaces": "??1?$hash_map@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$RefCountPtr@VLegoOrphanDataClass@ClientLegoImplClass@@@@U?$hash@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@U?$equal_to@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@V?$RefCountPtr@VLegoOrphanDataClass@ClientLegoImplClass@@@@@2@@std@@QAE@XZ",
+  "evidence": "thunk order (2026-12-08): ClientLegoImplClass::ChildData lands in 3 of 3 slots, ChildOrphanData in 5 of 5"
+ },
+ {
+  "address": "0x72C040",
+  "symbol": "??0ChildData@ClientLegoImplClass@@QAE@XZ",
+  "kind": "function",
+  "replaces": "??0LegoChildStruct@ClientLegoImplClass@@QAE@XZ",
+  "evidence": "thunk order (2026-12-08): ClientLegoImplClass::ChildData lands in 3 of 3 slots, ChildOrphanData in 5 of 5"
+ },
+ {
+  "address": "0x72C060",
+  "symbol": "??1ChildData@ClientLegoImplClass@@QAE@XZ",
+  "kind": "function",
+  "replaces": "??1LegoChildStruct@ClientLegoImplClass@@QAE@XZ",
+  "evidence": "thunk order (2026-12-08): ClientLegoImplClass::ChildData lands in 3 of 3 slots, ChildOrphanData in 5 of 5"
+ },
+ {
+  "address": "0x72C100",
+  "symbol": "??_GChildOrphanData@ClientLegoImplClass@@UAEPAXI@Z",
+  "kind": "function",
+  "replaces": "??_GLegoOrphanDataClass@ClientLegoImplClass@@UAEPAXI@Z",
+  "evidence": "thunk order (2026-12-08): ClientLegoImplClass::ChildData lands in 3 of 3 slots, ChildOrphanData in 5 of 5"
+ },
+ {
+  "address": "0x72C130",
+  "symbol": "??1ChildOrphanData@ClientLegoImplClass@@UAE@XZ",
+  "kind": "function",
+  "replaces": "??1LegoOrphanDataClass@ClientLegoImplClass@@UAE@XZ",
+  "evidence": "thunk order (2026-12-08): ClientLegoImplClass::ChildData lands in 3 of 3 slots, ChildOrphanData in 5 of 5"
+ },
+ {
+  "address": "0x72E280",
+  "symbol": "??A?$hash_map@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$RefCountPtr@VChildOrphanData@ClientLegoImplClass@@@@U?$hash@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@U?$equal_to@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@V?$RefCountPtr@VChildOrphanData@ClientLegoImplClass@@@@@2@@std@@QAEAAV?$RefCountPtr@VChildOrphanData@ClientLegoImplClass@@@@ABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@1@@Z",
+  "kind": "function",
+  "replaces": "??A?$hash_map@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$RefCountPtr@VLegoOrphanDataClass@ClientLegoImplClass@@@@U?$hash@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@U?$equal_to@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@V?$RefCountPtr@VLegoOrphanDataClass@ClientLegoImplClass@@@@@2@@std@@QAEAAV?$RefCountPtr@VLegoOrphanDataClass@ClientLegoImplClass@@@@ABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@1@@Z",
+  "evidence": "thunk order (2026-12-08): ClientLegoImplClass::ChildData lands in 3 of 3 slots, ChildOrphanData in 5 of 5"
+ },
+ {
+  "address": "0x72E430",
+  "symbol": "?Create_NEW@@YA?AV?$RefCountPtr@VChildOrphanData@ClientLegoImplClass@@@@PAVChildOrphanData@ClientLegoImplClass@@@Z",
+  "kind": "function",
+  "replaces": "?Create_NEW@@YA?AV?$RefCountPtr@VLegoOrphanDataClass@ClientLegoImplClass@@@@PAVLegoOrphanDataClass@ClientLegoImplClass@@@Z",
+  "evidence": "thunk order (2026-12-08): ClientLegoImplClass::ChildData lands in 3 of 3 slots, ChildOrphanData in 5 of 5"
+ },
+ {
+  "address": "0x72E460",
+  "symbol": "??4?$RefCountPtr@VChildOrphanData@ClientLegoImplClass@@@@QAEABV0@ABV0@@Z",
+  "kind": "function",
+  "replaces": "??4?$RefCountPtr@VLegoOrphanDataClass@ClientLegoImplClass@@@@QAEABV0@ABV0@@Z",
+  "evidence": "thunk order (2026-12-08): ClientLegoImplClass::ChildData lands in 3 of 3 slots, ChildOrphanData in 5 of 5"
+ },
+ {
+  "address": "0x72E4A0",
+  "symbol": "??1?$RefCountPtr@VChildOrphanData@ClientLegoImplClass@@@@QAE@XZ",
+  "kind": "function",
+  "replaces": "??1?$RefCountPtr@VLegoOrphanDataClass@ClientLegoImplClass@@@@QAE@XZ",
+  "evidence": "thunk order (2026-12-08): ClientLegoImplClass::ChildData lands in 3 of 3 slots, ChildOrphanData in 5 of 5"
+ },
+ {
+  "address": "0x72E740",
+  "symbol": "??1?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@VChildData@ClientLegoImplClass@@@std@@QAE@XZ",
+  "kind": "function",
+  "replaces": "??1?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@ULegoChildStruct@ClientLegoImplClass@@@std@@QAE@XZ",
+  "evidence": "thunk order (2026-12-08): ClientLegoImplClass::ChildData lands in 3 of 3 slots, ChildOrphanData in 5 of 5"
+ },
+ {
+  "address": "0x72E820",
+  "symbol": "??1?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$RefCountPtr@VChildOrphanData@ClientLegoImplClass@@@@@std@@QAE@XZ",
+  "kind": "function",
+  "replaces": "??1?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$RefCountPtr@VLegoOrphanDataClass@ClientLegoImplClass@@@@@std@@QAE@XZ",
+  "evidence": "thunk order (2026-12-08): ClientLegoImplClass::ChildData lands in 3 of 3 slots, ChildOrphanData in 5 of 5"
+ },
+ {
+  "address": "0x72E990",
+  "symbol": "?begin@?$hashtable@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@VChildData@ClientLegoImplClass@@@std@@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@U?$hash@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@U?$select1st@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@VChildData@ClientLegoImplClass@@@std@@@2@U?$equal_to@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@VChildData@ClientLegoImplClass@@@2@@std@@QAE?AU?$__hashtable_iterator@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@VChildData@ClientLegoImplClass@@@std@@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@U?$hash@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@U?$select1st@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@VChildData@ClientLegoImplClass@@@std@@@2@U?$equal_to@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@VChildData@ClientLegoImplClass@@@2@@2@XZ",
+  "kind": "function",
+  "replaces": "?begin@?$hashtable@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@ULegoChildStruct@ClientLegoImplClass@@@std@@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@U?$hash@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@U?$select1st@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@ULegoChildStruct@ClientLegoImplClass@@@std@@@2@U?$equal_to@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@ULegoChildStruct@ClientLegoImplClass@@@2@@std@@QAE?AU?$__hashtable_iterator@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@ULegoChildStruct@ClientLegoImplClass@@@std@@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@U?$hash@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@U?$select1st@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@ULegoChildStruct@ClientLegoImplClass@@@std@@@2@U?$equal_to@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@ULegoChildStruct@ClientLegoImplClass@@@2@@2@XZ",
+  "evidence": "thunk order (2026-12-08): ClientLegoImplClass::ChildData lands in 3 of 3 slots, ChildOrphanData in 5 of 5"
+ },
+ {
+  "address": "0x72EA00",
+  "symbol": "?find@?$hashtable@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@VChildData@ClientLegoImplClass@@@std@@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@U?$hash@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@U?$select1st@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@VChildData@ClientLegoImplClass@@@std@@@2@U?$equal_to@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@VChildData@ClientLegoImplClass@@@2@@std@@QAE?AU?$__hashtable_iterator@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@VChildData@ClientLegoImplClass@@@std@@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@U?$hash@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@U?$select1st@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@VChildData@ClientLegoImplClass@@@std@@@2@U?$equal_to@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@VChildData@ClientLegoImplClass@@@2@@2@ABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@@Z",
+  "kind": "function",
+  "replaces": "?find@?$hashtable@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@ULegoChildStruct@ClientLegoImplClass@@@std@@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@U?$hash@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@U?$select1st@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@ULegoChildStruct@ClientLegoImplClass@@@std@@@2@U?$equal_to@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@ULegoChildStruct@ClientLegoImplClass@@@2@@std@@QAE?AU?$__hashtable_iterator@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@ULegoChildStruct@ClientLegoImplClass@@@std@@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@U?$hash@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@U?$select1st@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@ULegoChildStruct@ClientLegoImplClass@@@std@@@2@U?$equal_to@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@ULegoChildStruct@ClientLegoImplClass@@@2@@2@ABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@@Z",
+  "evidence": "thunk order (2026-12-08): ClientLegoImplClass::ChildData lands in 3 of 3 slots, ChildOrphanData in 5 of 5"
+ },
+ {
+  "address": "0x72EAD0",
+  "symbol": "?find@?$hashtable@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@VChildData@ClientLegoImplClass@@@std@@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@U?$hash@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@U?$select1st@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@VChildData@ClientLegoImplClass@@@std@@@2@U?$equal_to@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@VChildData@ClientLegoImplClass@@@2@@std@@QBE?AU?$__hashtable_const_iterator@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@VChildData@ClientLegoImplClass@@@std@@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@U?$hash@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@U?$select1st@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@VChildData@ClientLegoImplClass@@@std@@@2@U?$equal_to@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@VChildData@ClientLegoImplClass@@@2@@2@ABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@@Z",
+  "kind": "function",
+  "replaces": "?find@?$hashtable@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@ULegoChildStruct@ClientLegoImplClass@@@std@@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@U?$hash@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@U?$select1st@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@ULegoChildStruct@ClientLegoImplClass@@@std@@@2@U?$equal_to@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@ULegoChildStruct@ClientLegoImplClass@@@2@@std@@QBE?AU?$__hashtable_const_iterator@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@ULegoChildStruct@ClientLegoImplClass@@@std@@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@U?$hash@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@U?$select1st@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@ULegoChildStruct@ClientLegoImplClass@@@std@@@2@U?$equal_to@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@ULegoChildStruct@ClientLegoImplClass@@@2@@2@ABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@@Z",
+  "evidence": "thunk order (2026-12-08): ClientLegoImplClass::ChildData lands in 3 of 3 slots, ChildOrphanData in 5 of 5"
+ },
+ {
+  "address": "0x72EBA0",
+  "symbol": "??0?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@VChildData@ClientLegoImplClass@@@std@@QAE@ABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@1@ABVChildData@ClientLegoImplClass@@@Z",
+  "kind": "function",
+  "replaces": "??0?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@ULegoChildStruct@ClientLegoImplClass@@@std@@QAE@ABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@1@ABULegoChildStruct@ClientLegoImplClass@@@Z",
+  "evidence": "thunk order (2026-12-08): ClientLegoImplClass::ChildData lands in 3 of 3 slots, ChildOrphanData in 5 of 5"
+ },
+ {
+  "address": "0x72ECD0",
+  "symbol": "??1?$vector@PAU?$__hashtable_node@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@VChildData@ClientLegoImplClass@@@std@@@std@@V?$_Bucket_allocator@PAU?$__hashtable_node@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@VChildData@ClientLegoImplClass@@@std@@@std@@@2@@std@@QAE@XZ",
+  "kind": "function",
+  "replaces": "??1?$vector@PAU?$__hashtable_node@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@ULegoChildStruct@ClientLegoImplClass@@@std@@@std@@V?$_Bucket_allocator@PAU?$__hashtable_node@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@ULegoChildStruct@ClientLegoImplClass@@@std@@@std@@@2@@std@@QAE@XZ",
+  "evidence": "thunk order (2026-12-08): ClientLegoImplClass::ChildData lands in 3 of 3 slots, ChildOrphanData in 5 of 5"
+ },
+ {
+  "address": "0x72EF90",
+  "symbol": "?begin@?$hashtable@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$RefCountPtr@VChildOrphanData@ClientLegoImplClass@@@@@std@@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@U?$hash@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@U?$select1st@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$RefCountPtr@VChildOrphanData@ClientLegoImplClass@@@@@std@@@2@U?$equal_to@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@V?$RefCountPtr@VChildOrphanData@ClientLegoImplClass@@@@@2@@std@@QAE?AU?$__hashtable_iterator@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$RefCountPtr@VChildOrphanData@ClientLegoImplClass@@@@@std@@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@U?$hash@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@U?$select1st@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$RefCountPtr@VChildOrphanData@ClientLegoImplClass@@@@@std@@@2@U?$equal_to@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@V?$RefCountPtr@VChildOrphanData@ClientLegoImplClass@@@@@2@@2@XZ",
+  "kind": "function",
+  "replaces": "?begin@?$hashtable@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$RefCountPtr@VLegoOrphanDataClass@ClientLegoImplClass@@@@@std@@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@U?$hash@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@U?$select1st@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$RefCountPtr@VLegoOrphanDataClass@ClientLegoImplClass@@@@@std@@@2@U?$equal_to@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@V?$RefCountPtr@VLegoOrphanDataClass@ClientLegoImplClass@@@@@2@@std@@QAE?AU?$__hashtable_iterator@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$RefCountPtr@VLegoOrphanDataClass@ClientLegoImplClass@@@@@std@@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@U?$hash@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@U?$select1st@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$RefCountPtr@VLegoOrphanDataClass@ClientLegoImplClass@@@@@std@@@2@U?$equal_to@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@V?$RefCountPtr@VLegoOrphanDataClass@ClientLegoImplClass@@@@@2@@2@XZ",
+  "evidence": "thunk order (2026-12-08): ClientLegoImplClass::ChildData lands in 3 of 3 slots, ChildOrphanData in 5 of 5"
+ },
+ {
+  "address": "0x72F000",
+  "symbol": "?find@?$hashtable@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$RefCountPtr@VChildOrphanData@ClientLegoImplClass@@@@@std@@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@U?$hash@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@U?$select1st@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$RefCountPtr@VChildOrphanData@ClientLegoImplClass@@@@@std@@@2@U?$equal_to@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@V?$RefCountPtr@VChildOrphanData@ClientLegoImplClass@@@@@2@@std@@QAE?AU?$__hashtable_iterator@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$RefCountPtr@VChildOrphanData@ClientLegoImplClass@@@@@std@@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@U?$hash@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@U?$select1st@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$RefCountPtr@VChildOrphanData@ClientLegoImplClass@@@@@std@@@2@U?$equal_to@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@V?$RefCountPtr@VChildOrphanData@ClientLegoImplClass@@@@@2@@2@ABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@@Z",
+  "kind": "function",
+  "replaces": "?find@?$hashtable@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$RefCountPtr@VLegoOrphanDataClass@ClientLegoImplClass@@@@@std@@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@U?$hash@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@U?$select1st@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$RefCountPtr@VLegoOrphanDataClass@ClientLegoImplClass@@@@@std@@@2@U?$equal_to@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@V?$RefCountPtr@VLegoOrphanDataClass@ClientLegoImplClass@@@@@2@@std@@QAE?AU?$__hashtable_iterator@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$RefCountPtr@VLegoOrphanDataClass@ClientLegoImplClass@@@@@std@@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@U?$hash@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@U?$select1st@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$RefCountPtr@VLegoOrphanDataClass@ClientLegoImplClass@@@@@std@@@2@U?$equal_to@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@V?$RefCountPtr@VLegoOrphanDataClass@ClientLegoImplClass@@@@@2@@2@ABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@@Z",
+  "evidence": "thunk order (2026-12-08): ClientLegoImplClass::ChildData lands in 3 of 3 slots, ChildOrphanData in 5 of 5"
+ },
+ {
+  "address": "0x72F0D0",
+  "symbol": "?find@?$hashtable@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$RefCountPtr@VChildOrphanData@ClientLegoImplClass@@@@@std@@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@U?$hash@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@U?$select1st@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$RefCountPtr@VChildOrphanData@ClientLegoImplClass@@@@@std@@@2@U?$equal_to@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@V?$RefCountPtr@VChildOrphanData@ClientLegoImplClass@@@@@2@@std@@QBE?AU?$__hashtable_const_iterator@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$RefCountPtr@VChildOrphanData@ClientLegoImplClass@@@@@std@@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@U?$hash@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@U?$select1st@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$RefCountPtr@VChildOrphanData@ClientLegoImplClass@@@@@std@@@2@U?$equal_to@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@V?$RefCountPtr@VChildOrphanData@ClientLegoImplClass@@@@@2@@2@ABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@@Z",
+  "kind": "function",
+  "replaces": "?find@?$hashtable@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$RefCountPtr@VLegoOrphanDataClass@ClientLegoImplClass@@@@@std@@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@U?$hash@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@U?$select1st@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$RefCountPtr@VLegoOrphanDataClass@ClientLegoImplClass@@@@@std@@@2@U?$equal_to@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@V?$RefCountPtr@VLegoOrphanDataClass@ClientLegoImplClass@@@@@2@@std@@QBE?AU?$__hashtable_const_iterator@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$RefCountPtr@VLegoOrphanDataClass@ClientLegoImplClass@@@@@std@@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@U?$hash@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@U?$select1st@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$RefCountPtr@VLegoOrphanDataClass@ClientLegoImplClass@@@@@std@@@2@U?$equal_to@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@V?$RefCountPtr@VLegoOrphanDataClass@ClientLegoImplClass@@@@@2@@2@ABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@@Z",
+  "evidence": "thunk order (2026-12-08): ClientLegoImplClass::ChildData lands in 3 of 3 slots, ChildOrphanData in 5 of 5"
+ },
+ {
+  "address": "0x72F1A0",
+  "symbol": "??0?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$RefCountPtr@VChildOrphanData@ClientLegoImplClass@@@@@std@@QAE@ABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@1@ABV?$RefCountPtr@VChildOrphanData@ClientLegoImplClass@@@@@Z",
+  "kind": "function",
+  "replaces": "??0?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$RefCountPtr@VLegoOrphanDataClass@ClientLegoImplClass@@@@@std@@QAE@ABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@1@ABV?$RefCountPtr@VLegoOrphanDataClass@ClientLegoImplClass@@@@@Z",
+  "evidence": "thunk order (2026-12-08): ClientLegoImplClass::ChildData lands in 3 of 3 slots, ChildOrphanData in 5 of 5"
+ },
+ {
+  "address": "0x72F2C0",
+  "symbol": "??1?$vector@PAU?$__hashtable_node@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$RefCountPtr@VChildOrphanData@ClientLegoImplClass@@@@@std@@@std@@V?$_Bucket_allocator@PAU?$__hashtable_node@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$RefCountPtr@VChildOrphanData@ClientLegoImplClass@@@@@std@@@std@@@2@@std@@QAE@XZ",
+  "kind": "function",
+  "replaces": "??1?$vector@PAU?$__hashtable_node@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$RefCountPtr@VLegoOrphanDataClass@ClientLegoImplClass@@@@@std@@@std@@V?$_Bucket_allocator@PAU?$__hashtable_node@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$RefCountPtr@VLegoOrphanDataClass@ClientLegoImplClass@@@@@std@@@std@@@2@@std@@QAE@XZ",
+  "evidence": "thunk order (2026-12-08): ClientLegoImplClass::ChildData lands in 3 of 3 slots, ChildOrphanData in 5 of 5"
+ },
+ {
+  "address": "0x72F5C0",
+  "symbol": "?initialize_buckets@?$hashtable@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@VChildData@ClientLegoImplClass@@@std@@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@U?$hash@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@U?$select1st@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@VChildData@ClientLegoImplClass@@@std@@@2@U?$equal_to@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@VChildData@ClientLegoImplClass@@@2@@std@@AAEXI@Z",
+  "kind": "function",
+  "replaces": "?initialize_buckets@?$hashtable@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@ULegoChildStruct@ClientLegoImplClass@@@std@@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@U?$hash@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@U?$select1st@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@ULegoChildStruct@ClientLegoImplClass@@@std@@@2@U?$equal_to@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@ULegoChildStruct@ClientLegoImplClass@@@2@@std@@AAEXI@Z",
+  "evidence": "thunk order (2026-12-08): ClientLegoImplClass::ChildData lands in 3 of 3 slots, ChildOrphanData in 5 of 5"
+ },
+ {
+  "address": "0x72F900",
+  "symbol": "?size@?$vector@PAU?$__hashtable_node@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@VChildData@ClientLegoImplClass@@@std@@@std@@V?$_Bucket_allocator@PAU?$__hashtable_node@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@VChildData@ClientLegoImplClass@@@std@@@std@@@2@@std@@QBEIXZ",
+  "kind": "function",
+  "replaces": "?size@?$vector@PAU?$__hashtable_node@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@ULegoChildStruct@ClientLegoImplClass@@@std@@@std@@V?$_Bucket_allocator@PAU?$__hashtable_node@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@ULegoChildStruct@ClientLegoImplClass@@@std@@@std@@@2@@std@@QBEIXZ",
+  "evidence": "thunk order (2026-12-08): ClientLegoImplClass::ChildData lands in 3 of 3 slots, ChildOrphanData in 5 of 5"
+ },
+ {
+  "address": "0x72F930",
+  "symbol": "?_Destroy@?$vector@PAU?$__hashtable_node@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@VChildData@ClientLegoImplClass@@@std@@@std@@V?$_Bucket_allocator@PAU?$__hashtable_node@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@VChildData@ClientLegoImplClass@@@std@@@std@@@2@@std@@IAEXPAPAU?$__hashtable_node@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@VChildData@ClientLegoImplClass@@@std@@@2@0@Z",
+  "kind": "function",
+  "replaces": "?_Destroy@?$vector@PAU?$__hashtable_node@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@ULegoChildStruct@ClientLegoImplClass@@@std@@@std@@V?$_Bucket_allocator@PAU?$__hashtable_node@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@ULegoChildStruct@ClientLegoImplClass@@@std@@@std@@@2@@std@@IAEXPAPAU?$__hashtable_node@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@ULegoChildStruct@ClientLegoImplClass@@@std@@@2@0@Z",
+  "evidence": "thunk order (2026-12-08): ClientLegoImplClass::ChildData lands in 3 of 3 slots, ChildOrphanData in 5 of 5"
+ },
+ {
+  "address": "0x72FCC0",
+  "symbol": "?initialize_buckets@?$hashtable@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$RefCountPtr@VChildOrphanData@ClientLegoImplClass@@@@@std@@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@U?$hash@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@U?$select1st@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$RefCountPtr@VChildOrphanData@ClientLegoImplClass@@@@@std@@@2@U?$equal_to@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@V?$RefCountPtr@VChildOrphanData@ClientLegoImplClass@@@@@2@@std@@AAEXI@Z",
+  "kind": "function",
+  "replaces": "?initialize_buckets@?$hashtable@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$RefCountPtr@VLegoOrphanDataClass@ClientLegoImplClass@@@@@std@@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@U?$hash@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@U?$select1st@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$RefCountPtr@VLegoOrphanDataClass@ClientLegoImplClass@@@@@std@@@2@U?$equal_to@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@V?$RefCountPtr@VLegoOrphanDataClass@ClientLegoImplClass@@@@@2@@std@@AAEXI@Z",
+  "evidence": "thunk order (2026-12-08): ClientLegoImplClass::ChildData lands in 3 of 3 slots, ChildOrphanData in 5 of 5"
+ },
+ {
+  "address": "0x730000",
+  "symbol": "?size@?$vector@PAU?$__hashtable_node@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$RefCountPtr@VChildOrphanData@ClientLegoImplClass@@@@@std@@@std@@V?$_Bucket_allocator@PAU?$__hashtable_node@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$RefCountPtr@VChildOrphanData@ClientLegoImplClass@@@@@std@@@std@@@2@@std@@QBEIXZ",
+  "kind": "function",
+  "replaces": "?size@?$vector@PAU?$__hashtable_node@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$RefCountPtr@VLegoOrphanDataClass@ClientLegoImplClass@@@@@std@@@std@@V?$_Bucket_allocator@PAU?$__hashtable_node@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$RefCountPtr@VLegoOrphanDataClass@ClientLegoImplClass@@@@@std@@@std@@@2@@std@@QBEIXZ",
+  "evidence": "thunk order (2026-12-08): ClientLegoImplClass::ChildData lands in 3 of 3 slots, ChildOrphanData in 5 of 5"
+ },
+ {
+  "address": "0x730030",
+  "symbol": "?_Destroy@?$vector@PAU?$__hashtable_node@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$RefCountPtr@VChildOrphanData@ClientLegoImplClass@@@@@std@@@std@@V?$_Bucket_allocator@PAU?$__hashtable_node@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$RefCountPtr@VChildOrphanData@ClientLegoImplClass@@@@@std@@@std@@@2@@std@@IAEXPAPAU?$__hashtable_node@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$RefCountPtr@VChildOrphanData@ClientLegoImplClass@@@@@std@@@2@0@Z",
+  "kind": "function",
+  "replaces": "?_Destroy@?$vector@PAU?$__hashtable_node@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$RefCountPtr@VLegoOrphanDataClass@ClientLegoImplClass@@@@@std@@@std@@V?$_Bucket_allocator@PAU?$__hashtable_node@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$RefCountPtr@VLegoOrphanDataClass@ClientLegoImplClass@@@@@std@@@std@@@2@@std@@IAEXPAPAU?$__hashtable_node@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$RefCountPtr@VLegoOrphanDataClass@ClientLegoImplClass@@@@@std@@@2@0@Z",
+  "evidence": "thunk order (2026-12-08): ClientLegoImplClass::ChildData lands in 3 of 3 slots, ChildOrphanData in 5 of 5"
+ },
+ {
+  "address": "0x730090",
+  "symbol": "?bkt_num_key@?$hashtable@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@VChildData@ClientLegoImplClass@@@std@@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@U?$hash@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@U?$select1st@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@VChildData@ClientLegoImplClass@@@std@@@2@U?$equal_to@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@VChildData@ClientLegoImplClass@@@2@@std@@ABEIABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@I@Z",
+  "kind": "function",
+  "replaces": "?bkt_num_key@?$hashtable@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@ULegoChildStruct@ClientLegoImplClass@@@std@@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@U?$hash@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@U?$select1st@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@ULegoChildStruct@ClientLegoImplClass@@@std@@@2@U?$equal_to@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@ULegoChildStruct@ClientLegoImplClass@@@2@@std@@ABEIABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@I@Z",
+  "evidence": "thunk order (2026-12-08): ClientLegoImplClass::ChildData lands in 3 of 3 slots, ChildOrphanData in 5 of 5"
+ },
+ {
+  "address": "0x7302A0",
+  "symbol": "?bkt_num_key@?$hashtable@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$RefCountPtr@VChildOrphanData@ClientLegoImplClass@@@@@std@@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@U?$hash@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@U?$select1st@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$RefCountPtr@VChildOrphanData@ClientLegoImplClass@@@@@std@@@2@U?$equal_to@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@V?$RefCountPtr@VChildOrphanData@ClientLegoImplClass@@@@@2@@std@@ABEIABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@I@Z",
+  "kind": "function",
+  "replaces": "?bkt_num_key@?$hashtable@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$RefCountPtr@VLegoOrphanDataClass@ClientLegoImplClass@@@@@std@@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@U?$hash@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@U?$select1st@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$RefCountPtr@VLegoOrphanDataClass@ClientLegoImplClass@@@@@std@@@2@U?$equal_to@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@V?$RefCountPtr@VLegoOrphanDataClass@ClientLegoImplClass@@@@@2@@std@@ABEIABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@I@Z",
+  "evidence": "thunk order (2026-12-08): ClientLegoImplClass::ChildData lands in 3 of 3 slots, ChildOrphanData in 5 of 5"
+ },
+ {
+  "address": "0x730B10",
+  "symbol": "?_Ucopy@?$vector@PAU?$__hashtable_node@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@VChildData@ClientLegoImplClass@@@std@@@std@@V?$_Bucket_allocator@PAU?$__hashtable_node@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@VChildData@ClientLegoImplClass@@@std@@@std@@@2@@std@@IAEPAPAU?$__hashtable_node@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@VChildData@ClientLegoImplClass@@@std@@@2@PBQAU32@0PAPAU32@@Z",
+  "kind": "function",
+  "replaces": "?_Ucopy@?$vector@PAU?$__hashtable_node@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@ULegoChildStruct@ClientLegoImplClass@@@std@@@std@@V?$_Bucket_allocator@PAU?$__hashtable_node@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@ULegoChildStruct@ClientLegoImplClass@@@std@@@std@@@2@@std@@IAEPAPAU?$__hashtable_node@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@ULegoChildStruct@ClientLegoImplClass@@@std@@@2@PBQAU32@0PAPAU32@@Z",
+  "evidence": "thunk order (2026-12-08): ClientLegoImplClass::ChildData lands in 3 of 3 slots, ChildOrphanData in 5 of 5"
+ },
+ {
+  "address": "0x730B50",
+  "symbol": "?_Ufill@?$vector@PAU?$__hashtable_node@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@VChildData@ClientLegoImplClass@@@std@@@std@@V?$_Bucket_allocator@PAU?$__hashtable_node@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@VChildData@ClientLegoImplClass@@@std@@@std@@@2@@std@@IAEXPAPAU?$__hashtable_node@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@VChildData@ClientLegoImplClass@@@std@@@2@IABQAU32@@Z",
+  "kind": "function",
+  "replaces": "?_Ufill@?$vector@PAU?$__hashtable_node@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@ULegoChildStruct@ClientLegoImplClass@@@std@@@std@@V?$_Bucket_allocator@PAU?$__hashtable_node@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@ULegoChildStruct@ClientLegoImplClass@@@std@@@std@@@2@@std@@IAEXPAPAU?$__hashtable_node@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@ULegoChildStruct@ClientLegoImplClass@@@std@@@2@IABQAU32@@Z",
+  "evidence": "thunk order (2026-12-08): ClientLegoImplClass::ChildData lands in 3 of 3 slots, ChildOrphanData in 5 of 5"
+ },
+ {
+  "address": "0x730B90",
+  "symbol": "?_Ucopy@?$vector@PAU?$__hashtable_node@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$RefCountPtr@VChildOrphanData@ClientLegoImplClass@@@@@std@@@std@@V?$_Bucket_allocator@PAU?$__hashtable_node@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$RefCountPtr@VChildOrphanData@ClientLegoImplClass@@@@@std@@@std@@@2@@std@@IAEPAPAU?$__hashtable_node@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$RefCountPtr@VChildOrphanData@ClientLegoImplClass@@@@@std@@@2@PBQAU32@0PAPAU32@@Z",
+  "kind": "function",
+  "replaces": "?_Ucopy@?$vector@PAU?$__hashtable_node@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$RefCountPtr@VLegoOrphanDataClass@ClientLegoImplClass@@@@@std@@@std@@V?$_Bucket_allocator@PAU?$__hashtable_node@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$RefCountPtr@VLegoOrphanDataClass@ClientLegoImplClass@@@@@std@@@std@@@2@@std@@IAEPAPAU?$__hashtable_node@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$RefCountPtr@VLegoOrphanDataClass@ClientLegoImplClass@@@@@std@@@2@PBQAU32@0PAPAU32@@Z",
+  "evidence": "thunk order (2026-12-08): ClientLegoImplClass::ChildData lands in 3 of 3 slots, ChildOrphanData in 5 of 5"
+ },
+ {
+  "address": "0x730BD0",
+  "symbol": "?_Ufill@?$vector@PAU?$__hashtable_node@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$RefCountPtr@VChildOrphanData@ClientLegoImplClass@@@@@std@@@std@@V?$_Bucket_allocator@PAU?$__hashtable_node@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$RefCountPtr@VChildOrphanData@ClientLegoImplClass@@@@@std@@@std@@@2@@std@@IAEXPAPAU?$__hashtable_node@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$RefCountPtr@VChildOrphanData@ClientLegoImplClass@@@@@std@@@2@IABQAU32@@Z",
+  "kind": "function",
+  "replaces": "?_Ufill@?$vector@PAU?$__hashtable_node@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$RefCountPtr@VLegoOrphanDataClass@ClientLegoImplClass@@@@@std@@@std@@V?$_Bucket_allocator@PAU?$__hashtable_node@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$RefCountPtr@VLegoOrphanDataClass@ClientLegoImplClass@@@@@std@@@std@@@2@@std@@IAEXPAPAU?$__hashtable_node@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$RefCountPtr@VLegoOrphanDataClass@ClientLegoImplClass@@@@@std@@@2@IABQAU32@@Z",
+  "evidence": "thunk order (2026-12-08): ClientLegoImplClass::ChildData lands in 3 of 3 slots, ChildOrphanData in 5 of 5"
+ },
+ {
+  "address": "0x730C10",
+  "symbol": "?find_or_insert@?$hashtable@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@VChildData@ClientLegoImplClass@@@std@@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@U?$hash@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@U?$select1st@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@VChildData@ClientLegoImplClass@@@std@@@2@U?$equal_to@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@VChildData@ClientLegoImplClass@@@2@@std@@QAEAAU?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@VChildData@ClientLegoImplClass@@@2@ABU32@@Z",
+  "kind": "function",
+  "replaces": "?find_or_insert@?$hashtable@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@ULegoChildStruct@ClientLegoImplClass@@@std@@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@U?$hash@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@U?$select1st@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@ULegoChildStruct@ClientLegoImplClass@@@std@@@2@U?$equal_to@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@ULegoChildStruct@ClientLegoImplClass@@@2@@std@@QAEAAU?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@ULegoChildStruct@ClientLegoImplClass@@@2@ABU32@@Z",
+  "evidence": "thunk order (2026-12-08): ClientLegoImplClass::ChildData lands in 3 of 3 slots, ChildOrphanData in 5 of 5"
+ },
+ {
+  "address": "0x730D40",
+  "symbol": "?erase@?$hashtable@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@VChildData@ClientLegoImplClass@@@std@@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@U?$hash@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@U?$select1st@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@VChildData@ClientLegoImplClass@@@std@@@2@U?$equal_to@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@VChildData@ClientLegoImplClass@@@2@@std@@QAEXABU?$__hashtable_iterator@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@VChildData@ClientLegoImplClass@@@std@@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@U?$hash@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@U?$select1st@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@VChildData@ClientLegoImplClass@@@std@@@2@U?$equal_to@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@VChildData@ClientLegoImplClass@@@2@@2@@Z",
+  "kind": "function",
+  "replaces": "?erase@?$hashtable@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@ULegoChildStruct@ClientLegoImplClass@@@std@@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@U?$hash@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@U?$select1st@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@ULegoChildStruct@ClientLegoImplClass@@@std@@@2@U?$equal_to@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@ULegoChildStruct@ClientLegoImplClass@@@2@@std@@QAEXABU?$__hashtable_iterator@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@ULegoChildStruct@ClientLegoImplClass@@@std@@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@U?$hash@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@U?$select1st@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@ULegoChildStruct@ClientLegoImplClass@@@std@@@2@U?$equal_to@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@ULegoChildStruct@ClientLegoImplClass@@@2@@2@@Z",
+  "evidence": "thunk order (2026-12-08): ClientLegoImplClass::ChildData lands in 3 of 3 slots, ChildOrphanData in 5 of 5"
+ },
+ {
+  "address": "0x730E00",
+  "symbol": "?clear@?$hashtable@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@VChildData@ClientLegoImplClass@@@std@@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@U?$hash@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@U?$select1st@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@VChildData@ClientLegoImplClass@@@std@@@2@U?$equal_to@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@VChildData@ClientLegoImplClass@@@2@@std@@QAEXXZ",
+  "kind": "function",
+  "replaces": "?clear@?$hashtable@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@ULegoChildStruct@ClientLegoImplClass@@@std@@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@U?$hash@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@U?$select1st@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@ULegoChildStruct@ClientLegoImplClass@@@std@@@2@U?$equal_to@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@ULegoChildStruct@ClientLegoImplClass@@@2@@std@@QAEXXZ",
+  "evidence": "thunk order (2026-12-08): ClientLegoImplClass::ChildData lands in 3 of 3 slots, ChildOrphanData in 5 of 5"
+ },
+ {
+  "address": "0x730E80",
+  "symbol": "?find_or_insert@?$hashtable@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$RefCountPtr@VChildOrphanData@ClientLegoImplClass@@@@@std@@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@U?$hash@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@U?$select1st@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$RefCountPtr@VChildOrphanData@ClientLegoImplClass@@@@@std@@@2@U?$equal_to@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@V?$RefCountPtr@VChildOrphanData@ClientLegoImplClass@@@@@2@@std@@QAEAAU?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$RefCountPtr@VChildOrphanData@ClientLegoImplClass@@@@@2@ABU32@@Z",
+  "kind": "function",
+  "replaces": "?find_or_insert@?$hashtable@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$RefCountPtr@VLegoOrphanDataClass@ClientLegoImplClass@@@@@std@@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@U?$hash@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@U?$select1st@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$RefCountPtr@VLegoOrphanDataClass@ClientLegoImplClass@@@@@std@@@2@U?$equal_to@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@V?$RefCountPtr@VLegoOrphanDataClass@ClientLegoImplClass@@@@@2@@std@@QAEAAU?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$RefCountPtr@VLegoOrphanDataClass@ClientLegoImplClass@@@@@2@ABU32@@Z",
+  "evidence": "thunk order (2026-12-08): ClientLegoImplClass::ChildData lands in 3 of 3 slots, ChildOrphanData in 5 of 5"
+ },
+ {
+  "address": "0x730FB0",
+  "symbol": "?erase@?$hashtable@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$RefCountPtr@VChildOrphanData@ClientLegoImplClass@@@@@std@@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@U?$hash@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@U?$select1st@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$RefCountPtr@VChildOrphanData@ClientLegoImplClass@@@@@std@@@2@U?$equal_to@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@V?$RefCountPtr@VChildOrphanData@ClientLegoImplClass@@@@@2@@std@@QAEXABU?$__hashtable_iterator@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$RefCountPtr@VChildOrphanData@ClientLegoImplClass@@@@@std@@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@U?$hash@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@U?$select1st@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$RefCountPtr@VChildOrphanData@ClientLegoImplClass@@@@@std@@@2@U?$equal_to@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@V?$RefCountPtr@VChildOrphanData@ClientLegoImplClass@@@@@2@@2@@Z",
+  "kind": "function",
+  "replaces": "?erase@?$hashtable@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$RefCountPtr@VLegoOrphanDataClass@ClientLegoImplClass@@@@@std@@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@U?$hash@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@U?$select1st@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$RefCountPtr@VLegoOrphanDataClass@ClientLegoImplClass@@@@@std@@@2@U?$equal_to@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@V?$RefCountPtr@VLegoOrphanDataClass@ClientLegoImplClass@@@@@2@@std@@QAEXABU?$__hashtable_iterator@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$RefCountPtr@VLegoOrphanDataClass@ClientLegoImplClass@@@@@std@@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@U?$hash@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@U?$select1st@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$RefCountPtr@VLegoOrphanDataClass@ClientLegoImplClass@@@@@std@@@2@U?$equal_to@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@V?$RefCountPtr@VLegoOrphanDataClass@ClientLegoImplClass@@@@@2@@2@@Z",
+  "evidence": "thunk order (2026-12-08): ClientLegoImplClass::ChildData lands in 3 of 3 slots, ChildOrphanData in 5 of 5"
+ },
+ {
+  "address": "0x7313D0",
+  "symbol": "?_Construct@std@@YAXPAPAU?$__hashtable_node@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@VChildData@ClientLegoImplClass@@@std@@@1@ABQAU21@@Z",
+  "kind": "function",
+  "replaces": "?_Construct@std@@YAXPAPAU?$__hashtable_node@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@ULegoChildStruct@ClientLegoImplClass@@@std@@@1@ABQAU21@@Z",
+  "evidence": "thunk order (2026-12-08): ClientLegoImplClass::ChildData lands in 3 of 3 slots, ChildOrphanData in 5 of 5"
+ },
+ {
+  "address": "0x731400",
+  "symbol": "?_Construct@std@@YAXPAPAU?$__hashtable_node@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$RefCountPtr@VChildOrphanData@ClientLegoImplClass@@@@@std@@@1@ABQAU21@@Z",
+  "kind": "function",
+  "replaces": "?_Construct@std@@YAXPAPAU?$__hashtable_node@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$RefCountPtr@VLegoOrphanDataClass@ClientLegoImplClass@@@@@std@@@1@ABQAU21@@Z",
+  "evidence": "thunk order (2026-12-08): ClientLegoImplClass::ChildData lands in 3 of 3 slots, ChildOrphanData in 5 of 5"
+ },
+ {
+  "address": "0x731510",
+  "symbol": "?delete_node@?$hashtable@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@VChildData@ClientLegoImplClass@@@std@@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@U?$hash@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@U?$select1st@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@VChildData@ClientLegoImplClass@@@std@@@2@U?$equal_to@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@VChildData@ClientLegoImplClass@@@2@@std@@AAEXPAU?$__hashtable_node@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@VChildData@ClientLegoImplClass@@@std@@@2@@Z",
+  "kind": "function",
+  "replaces": "?delete_node@?$hashtable@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@ULegoChildStruct@ClientLegoImplClass@@@std@@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@U?$hash@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@U?$select1st@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@ULegoChildStruct@ClientLegoImplClass@@@std@@@2@U?$equal_to@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@ULegoChildStruct@ClientLegoImplClass@@@2@@std@@AAEXPAU?$__hashtable_node@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@ULegoChildStruct@ClientLegoImplClass@@@std@@@2@@Z",
+  "evidence": "thunk order (2026-12-08): ClientLegoImplClass::ChildData lands in 3 of 3 slots, ChildOrphanData in 5 of 5"
+ },
+ {
+  "address": "0x731540",
+  "symbol": "?delete_node@?$hashtable@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$RefCountPtr@VChildOrphanData@ClientLegoImplClass@@@@@std@@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@U?$hash@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@U?$select1st@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$RefCountPtr@VChildOrphanData@ClientLegoImplClass@@@@@std@@@2@U?$equal_to@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@V?$RefCountPtr@VChildOrphanData@ClientLegoImplClass@@@@@2@@std@@AAEXPAU?$__hashtable_node@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$RefCountPtr@VChildOrphanData@ClientLegoImplClass@@@@@std@@@2@@Z",
+  "kind": "function",
+  "replaces": "?delete_node@?$hashtable@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$RefCountPtr@VLegoOrphanDataClass@ClientLegoImplClass@@@@@std@@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@U?$hash@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@U?$select1st@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$RefCountPtr@VLegoOrphanDataClass@ClientLegoImplClass@@@@@std@@@2@U?$equal_to@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@V?$RefCountPtr@VLegoOrphanDataClass@ClientLegoImplClass@@@@@2@@std@@AAEXPAU?$__hashtable_node@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$RefCountPtr@VLegoOrphanDataClass@ClientLegoImplClass@@@@@std@@@2@@Z",
+  "evidence": "thunk order (2026-12-08): ClientLegoImplClass::ChildData lands in 3 of 3 slots, ChildOrphanData in 5 of 5"
+ },
+ {
+  "address": "0x731570",
+  "symbol": "?resize@?$hashtable@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@VChildData@ClientLegoImplClass@@@std@@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@U?$hash@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@U?$select1st@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@VChildData@ClientLegoImplClass@@@std@@@2@U?$equal_to@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@VChildData@ClientLegoImplClass@@@2@@std@@QAEXI@Z",
+  "kind": "function",
+  "replaces": "?resize@?$hashtable@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@ULegoChildStruct@ClientLegoImplClass@@@std@@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@U?$hash@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@U?$select1st@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@ULegoChildStruct@ClientLegoImplClass@@@std@@@2@U?$equal_to@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@ULegoChildStruct@ClientLegoImplClass@@@2@@std@@QAEXI@Z",
+  "evidence": "thunk order (2026-12-08): ClientLegoImplClass::ChildData lands in 3 of 3 slots, ChildOrphanData in 5 of 5"
+ },
+ {
+  "address": "0x731750",
+  "symbol": "?resize@?$hashtable@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$RefCountPtr@VChildOrphanData@ClientLegoImplClass@@@@@std@@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@U?$hash@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@U?$select1st@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$RefCountPtr@VChildOrphanData@ClientLegoImplClass@@@@@std@@@2@U?$equal_to@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@V?$RefCountPtr@VChildOrphanData@ClientLegoImplClass@@@@@2@@std@@QAEXI@Z",
+  "kind": "function",
+  "replaces": "?resize@?$hashtable@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$RefCountPtr@VLegoOrphanDataClass@ClientLegoImplClass@@@@@std@@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@U?$hash@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@U?$select1st@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$RefCountPtr@VLegoOrphanDataClass@ClientLegoImplClass@@@@@std@@@2@U?$equal_to@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@V?$RefCountPtr@VLegoOrphanDataClass@ClientLegoImplClass@@@@@2@@std@@QAEXI@Z",
+  "evidence": "thunk order (2026-12-08): ClientLegoImplClass::ChildData lands in 3 of 3 slots, ChildOrphanData in 5 of 5"
+ },
+ {
+  "address": "0x731CE0",
+  "symbol": "?_Construct@std@@YAXPAU?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@VChildData@ClientLegoImplClass@@@1@ABU21@@Z",
+  "kind": "function",
+  "replaces": "?_Construct@std@@YAXPAU?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@ULegoChildStruct@ClientLegoImplClass@@@1@ABU21@@Z",
+  "evidence": "thunk order (2026-12-08): ClientLegoImplClass::ChildData lands in 3 of 3 slots, ChildOrphanData in 5 of 5"
+ },
+ {
+  "address": "0x731D80",
+  "symbol": "?_Construct@std@@YAXPAU?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$RefCountPtr@VChildOrphanData@ClientLegoImplClass@@@@@1@ABU21@@Z",
+  "kind": "function",
+  "replaces": "?_Construct@std@@YAXPAU?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$RefCountPtr@VLegoOrphanDataClass@ClientLegoImplClass@@@@@1@ABU21@@Z",
+  "evidence": "thunk order (2026-12-08): ClientLegoImplClass::ChildData lands in 3 of 3 slots, ChildOrphanData in 5 of 5"
+ },
+ {
+  "address": "0xB02FE8",
+  "symbol": "??_7ChildOrphanData@ClientLegoImplClass@@6B@",
+  "kind": "vtable",
+  "replaces": "??_7LegoOrphanDataClass@ClientLegoImplClass@@6B@",
+  "evidence": "thunk order (2026-12-08): ClientLegoImplClass::ChildData lands in 3 of 3 slots, ChildOrphanData in 5 of 5"
  }
 ]
