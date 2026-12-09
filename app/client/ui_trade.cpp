@@ -919,12 +919,12 @@ void TradeInterface::Unknown_653450()
 	ShownSlots.clear();
 	bool by_name = OptionManagerClass::Instance->Get_Bool("Trade_Sort_By_Name");
 	for (int i = 0; i < SlotData->Unknown_6A7990(); i++) {
-		unsigned long slot = SlotData->Unknown_6A7A00(i);	// NAME 2 builder: slot: the slot to place (unsigned long as ShownSlots' elements: an int local adds a conversion temporary to the inserts)
+		int slot = SlotData->Unknown_6A7A00(i);	// NAME 2 builder: slot: the slot to place
 		MoneyType price = peek->Get_Price(slot);	// NAME 2 builder
 		std::string name("");
 		ItemTemplateClass *item = peek->Get_Item(slot, true);	// NAME 2 builder: the slot's item template
 		if (item) name = item->Name;
-		std::vector<unsigned long>::iterator it;	// NAME 2 builder: it: the insertion point
+		std::vector<int>::iterator it;	// NAME 2 builder: it: the insertion point
 		for (it = ShownSlots.begin(); it != ShownSlots.end(); it++) {
 			int other_slot = *it;
 			if (by_name) {

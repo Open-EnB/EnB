@@ -160,7 +160,7 @@ bool InvDataClass::Unknown_18()
 	return(Ammo.Changed() ? true : false);
 }
 
-// (slot / index typed as the vectors' unsigned long: the client passes their own address to push_back; slot < count signed)
+// (the client passes slot's and index's own address to push_back)
 // 0x688B90
 bool InvDataClass::Unknown_20()
 {
@@ -170,9 +170,9 @@ bool InvDataClass::Unknown_20()
 	SlotDataClass::Clear_Data();
 	unsigned int &seen = ItemTypes; seen = 0;
 	bool filtered = (Unknown164.size() != 0);
-	unsigned long index = 0;
+	int index = 0;  // NAME 2 builder
 	int count = Items.SlotCount;
-	for (unsigned long slot = 0; (int)slot < count; slot++) {
+	for (int slot = 0; slot < count; slot++) {  // NAME 2 builder
 		int id = Items.Get_Item_Template_ID(slot);
 		bool show = false;
 		if (id != -2) {
@@ -223,7 +223,7 @@ bool InvDataClass::Unknown_688F70()
 {
 	int count = Items.SlotCount;
 	std::vector<bool> used;
-	for (int slot = 0; slot < count; slot++) {
+	for (int slot = 0; slot < count; slot++) {  // NAME 2 builder
 		used.push_back(Items.Get_Item_Template_ID(slot) != -2);
 	}
 	if (SlotUsed != used) {

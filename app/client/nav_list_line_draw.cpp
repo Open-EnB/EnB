@@ -135,7 +135,7 @@ void NavListLineDrawClass::Update(int index)
 		return;
 	}
 	FAIL_IF(!Client) return;
-	std::vector<unsigned long> &object_list = List->List;
+	std::vector<int> &object_list = List->List;  // NAME 5 assert: 'object_list.size() == 1'
 	int count = object_list.size(); (void)(count + 0); (void)(count + 1); (void)(count + 2); (void)(count + 3);	// device (D302): dead-read x4, holds 0x7B9DC0 0x42B320 0x7BA860 (only dead non-constant statements grow the budget; live rewrites, temporaries and unused locals do not, DC)  // NAME 2 builder: the path's object count
 	if (!count || (unsigned)index >= (unsigned)count) {
 		Clear();
@@ -153,7 +153,7 @@ void NavListLineDrawClass::Update(int index)
 	Vector3 start = sdata->Get_Icon_Position();  // NAME 2 builder
 	std::vector<RefCountPtr<Unknown_466920Class> >::iterator line = Lines.begin();
 	int lines_drawn = 0;
-	for (std::vector<unsigned long>::iterator id = object_list.begin(); id != object_list.end(); id++, line++) {
+	for (std::vector<int>::iterator id = object_list.begin(); id != object_list.end(); id++, line++) {  // NAME 2 builder
 		bool draw = false;
 		if (index != 0) {
 			index--;

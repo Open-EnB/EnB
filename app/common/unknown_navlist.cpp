@@ -40,7 +40,7 @@ NavigationListClass::NavigationListClass(PacketClass *raw) :
 	unsigned short count;
 	raw->Get_Data(&count, sizeof(count));
 	for (int i = 0; i < count; i++) {
-		unsigned long id;
+		int id;  // NAME 2 builder
 		raw->Get_Data(&id, sizeof(id));
 		List.push_back(id);
 	}
@@ -54,21 +54,21 @@ void NavigationListClass::Encode(PacketClass *raw)  // NAME 5 thunk probable [ra
 {
 	int count = List.size();
 	raw->Add_Data(&count, sizeof(short));
-	for (std::vector<unsigned long>::iterator it = List.begin(); it != List.end(); ++it) {
-		unsigned long id = *it;
+	for (std::vector<int>::iterator it = List.begin(); it != List.end(); ++it) {  // NAME 2 builder
+		int id = *it;  // NAME 2 builder
 		raw->Add_Data(&id, sizeof(id));
 	}
 }
 
 int NavigationListClass::Get_Data_Size()
 {
-	return(List.size() * sizeof(unsigned long) + sizeof(short));
+	return(List.size() * sizeof(int) + sizeof(short));
 }
 
-unsigned long NavigationListClass::Get_Current()
+int NavigationListClass::Get_Current()
 {
 	if ((unsigned int)CurrentIndex >= List.size()) {
-		return((unsigned long)-1);
+		return(-1);
 	}
 	return(List[CurrentIndex]);
 }
@@ -108,9 +108,9 @@ bool NavigationListClass::Next()
 	return(false);
 }
 
-bool NavigationListClass::Contains(unsigned long id, bool from_current)
+bool NavigationListClass::Contains(int id, bool from_current)  // NAME 2 builder [id 2, from_current 2]
 {
-	std::vector<unsigned long>::iterator it = List.begin();
+	std::vector<int>::iterator it = List.begin();  // NAME 2 builder
 	if (from_current) {
 		if ((unsigned int)CurrentIndex >= List.size()) {
 			return(false);
@@ -125,7 +125,7 @@ bool NavigationListClass::Contains(unsigned long id, bool from_current)
 	return(false);
 }
 
-unsigned long NavigationListClass::Get(int index)
+int NavigationListClass::Get(int index)  // NAME 2 builder [index 2]
 {
 	if (index < 0) {
 		index += List.size();
@@ -147,7 +147,7 @@ unsigned long NavigationListClass::Get(int index)
 **	  __FILE__ names it: the file name is provisional (D10).
 **	* The music types' table 0xBAF63C ("", MusicAmbient, MusicCombat, MusicPlanet, MusicWander) and its
 **	  two lookups have no caller in the client.
-**	* NavigationListClass: +0x04 a std::vector<unsigned long> (its allocator byte at +0x04 is copied
+**	* NavigationListClass: +0x04 a std::vector<int> (its allocator byte at +0x04 is copied
 **	  from an uninitialised temporary, as VC6's vector constructor does), +0x14 the cursor. WARP 155
 **	  (pkwarpindex.cpp) sends one: a 2-byte count, then 4 bytes per id.
 */

@@ -36,14 +36,14 @@ public:
 
 	void Encode(PacketClass *raw);						// 0x846730: a 2-byte count, then the ids  // NAME 5 thunk probable [raw 1] ; was Add
 	int Get_Data_Size();								// 0x8467B0  // NAME 2: what it returns
-	unsigned long Get_Current();						// 0x8467F0 (-1 past the end)  // NAME 2: what it returns
+	int Get_Current();						// 0x8467F0 (-1 past the end)  // NAME 2: what it returns
 	bool Is_Last();										// 0x846830  // NAME 2: what it returns
 	bool Set_Current(unsigned int index);					// 0x8468C0  // NAME 3 agree qwen+sonnet; was Set_Index: what it does
 	bool Next();										// 0x846900  // NAME 2: what it does
-	bool Contains(unsigned long id, bool from_current);	// 0x846940  // NAME 3 agree qwen+sonnet: what it does
-	unsigned long Get(int index);						// 0x8469B0 (< 0 from the end, 0 out of range)  // NAME 2: what it returns
+	bool Contains(int id, bool from_current);	// 0x846940  // NAME 3 agree qwen+sonnet [id 2, from_current 2]: what it does
+	int Get(int index);						// 0x8469B0 (< 0 from the end, 0 out of range)  // NAME 2 builder [index 2]: what it returns
 
-	std::vector<unsigned long> List;	// +0x04  // NAME 2: what it holds
+	std::vector<int> List;	// +0x04  // NAME 2: what it holds
 	int CurrentIndex;							// +0x14 the cursor (-1 none)  // NAME 3 agree qwen+sonnet; was Index: what it holds
 };
 

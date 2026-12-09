@@ -75,7 +75,7 @@ public:
 	int HighlightedSlot;										// +0x170 (the highlighted proxy, -1)  // NAME 3 agree qwen+sonnet; was Unknown170: neutral (D10)
 	int Unknown174;										// +0x174 (the box shown: 0 none, 2 / 3 a loss warning, 4 the stack)  // NAME 1: neutral (D10)
 	int RebuildFrames;										// +0x178 (frames the shown slots are rebuilt for: 3 on opening)  // NAME 3 agree qwen+sonnet; was Unknown178: neutral (D10)
-	std::vector<unsigned long> ShownSlots;						// +0x17C (the slots shown, in order)  // NAME 3 agree qwen+sonnet; was Unknown17C: neutral (D10)
+	std::vector<int> ShownSlots;						// +0x17C (the slots shown, in order)  // NAME 3 agree qwen+sonnet; was Unknown17C: neutral (D10)
 	int Unknown18C;										// +0x18C
 };
 

@@ -14,7 +14,7 @@ class DependentSelectorClass : public SelectorClass	// NAME 3 agree qwen+sonnet:
 	public:
 		DependentSelectorClass(void);	// NAME 3 agree qwen+sonnet
 		virtual ~DependentSelectorClass(void);
-		virtual void Select(const std::vector<float> &chances, std::vector<unsigned long> &selected);
+		virtual void Select(const std::vector<float> &chances, std::vector<int> &selected);  // NAME 2 builder [chances 5 assert, selected 2]
 		virtual SelectorType Get_Type(void) { return DEPENDENT; }	// NAME 3 agree qwen+sonnet
 };
 
@@ -24,7 +24,7 @@ class IndependentSelectorClass : public SelectorClass	// NAME 3 agree qwen+sonne
 	public:
 		IndependentSelectorClass(void);	// NAME 3 agree qwen+sonnet
 		virtual ~IndependentSelectorClass(void);
-		virtual void Select(const std::vector<float> &chances, std::vector<unsigned long> &selected);
+		virtual void Select(const std::vector<float> &chances, std::vector<int> &selected);  // NAME 2 builder [chances 5 assert, selected 2]
 		virtual SelectorType Get_Type(void) { return INDEPENDENT; }	// NAME 3 agree qwen+sonnet
 };
 
@@ -34,12 +34,12 @@ class CountedSelectorClass : public SelectorClass	// NAME 3 agree qwen+sonnet: (
 	public:
 		CountedSelectorClass(const std::vector<float> &chances);	// NAME 3 agree qwen+sonnet
 		virtual ~CountedSelectorClass(void);
-		virtual void Select(const std::vector<float> &chances, std::vector<unsigned long> &selected);
+		virtual void Select(const std::vector<float> &chances, std::vector<int> &selected);  // NAME 2 builder [chances 5 assert, selected 2]
 		virtual SelectorType Get_Type(void) { return COUNTED; }	// NAME 3 agree qwen+sonnet
 
 	protected:
-		std::vector<unsigned long> TriggerCount;	// +0x04: calls so far in this round
-		std::vector<unsigned long> Countdown;		// +0x14: calls left until the index is picked
+		std::vector<int> TriggerCount;	// +0x04: calls so far in this round  // NAME 5 assert
+		std::vector<int> Countdown;		// +0x14: calls left until the index is picked  // NAME 5 assert
 };
 
 
@@ -169,10 +169,10 @@ DependentSelectorClass::~DependentSelectorClass(void)
 }
 
 // @0x49FD00
-void DependentSelectorClass::Select(const std::vector<float> &chances, std::vector<unsigned long> &selected)
+void DependentSelectorClass::Select(const std::vector<float> &chances, std::vector<int> &selected)  // NAME 2 builder [chances 5 assert, selected 2]
 {
 	float total = 0.0f;
-	for (int i = 0; i < chances.size(); i++) {
+	for (unsigned int i = 0; i < chances.size(); i++) {  // NAME 2 builder
 		total += chances[i];
 	}
 	if (total < 1.0f) {
@@ -237,9 +237,9 @@ IndependentSelectorClass::~IndependentSelectorClass(void)
 
 
 // @0x4A0030
-void IndependentSelectorClass::Select(const std::vector<float> &chances, std::vector<unsigned long> &selected)
+void IndependentSelectorClass::Select(const std::vector<float> &chances, std::vector<int> &selected)  // NAME 2 builder [chances 5 assert, selected 2]
 {
-	for (int i = 0; i < chances.size(); i++) {
+	for (unsigned int i = 0; i < chances.size(); i++) {  // NAME 2 builder
 		G_ASSERT(chances[i] >= 0.0f && chances[i] <= 1.0f);
 		if (Random(0, 100000) * 0.00001f <= chances[i]) {
 			selected.push_back(i);
@@ -290,9 +290,9 @@ CountedSelectorClass::~CountedSelectorClass(void)
 
 
 // @0x4A0700
-void CountedSelectorClass::Select(const std::vector<float> &chances, std::vector<unsigned long> &selected)
+void CountedSelectorClass::Select(const std::vector<float> &chances, std::vector<int> &selected)  // NAME 2 builder [chances 5 assert, selected 2]
 {
-	for (int i = 0; i < chances.size(); i++) {
+	for (unsigned int i = 0; i < chances.size(); i++) {  // NAME 2 builder
 		G_ASSERT(chances[i] >= 1.0f);
 		if (--Countdown[i] == 0) {
 			selected.push_back(i);
@@ -310,7 +310,7 @@ void CountedSelectorClass::Select(const std::vector<float> &chances, std::vector
 //   (0x4A02F0), 'chances[i] >= 1.0f' l.296 (0x4A0700). It opens with the static generator's initialiser 0x49FA80
 //   (Random2Class at 0xBE3538 seeded with time(NULL)); 0x49FA20 / 0x49FA50 before it are the previous object's (the
 //   referral.ini reader's 12-byte element copy and deleting destructor, called only from 0x49F300). It closes with
-//   vector<unsigned long>'s members 0x4A0810-0x4A0C10 (destructor, size, insert(n), erase, _Destroy, _Ucopy, _Ufill,
+//   vector<int>'s members 0x4A0810-0x4A0C10 (destructor, size, insert(n), erase, _Destroy, _Ucopy, _Ufill,
 //   _Construct), shared by later objects. Its literals: 1e-5f / 100000.0f at 0xAEA9E0 between the tables.
 // - The class names are not the client's: only the kind strings 'Independent', 'Dependent', 'Counted' (0x49FAB0) and
 //   the asserts' TriggerCount, Countdown, chances, type are. Nothing in the client calls either Create (no callers,

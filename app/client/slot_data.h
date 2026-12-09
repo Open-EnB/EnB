@@ -58,8 +58,8 @@ public:
 	SpaceClientClass *Client;													// +0x20  // NAME 3 agree qwen+sonnet: Get_Client()
 	AuxDataClass *AuxData;									// +0x24  // NAME 2 builder: Peek_Aux_Data()
 	char Unknown28[8];												// +0x28
-	std::vector<unsigned long> Unknown30;									// +0x30
-	std::vector<unsigned long> Unknown40;									// +0x40
+	std::vector<int> Unknown30;									// +0x30  // NAME 1 neutral: each slot's index among the shown slots, -1 not shown (0x688B90)
+	std::vector<int> Unknown40;									// +0x40  // NAME 1 neutral: the shown slots, in order (0x688B90)
 };
 
 #endif //__SLOT_DATA_H
