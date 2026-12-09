@@ -60,11 +60,11 @@ public:
 
 	// Unbinds and deletes co's data; false when there's none. Inline in 0x79D700 (radar) ...; the binder's Has, Get
 	// and Remove get fresh type objects (the client's one-byte temporaries, Has's in the dead argument's slot)
-	static bool Remove(ClientObjectClass *co);  // NAME 3 agree qwen+sonnet: what it does
+	static bool Remove(ClientObjectClass *co);  // NAME 3 agree qwen+sonnet [co 2 builder]: what it does
 };
 
 template<class T>
-T *ClientObjectDataAccessClass<T>::Get(ClientObjectClass *co, bool create)
+T *ClientObjectDataAccessClass<T>::Get(ClientObjectClass *co, bool create)  // NAME 2 builder [co 2 builder, create 2 builder]: what it does
 {
 	DataBinderClass<const ClientObjectClass *> &binder = DataBinderClass<const ClientObjectClass *>::Instance();  // NAME 2 builder
 	if (binder.Has(co, DataBinderType<T>())) {
@@ -74,17 +74,17 @@ T *ClientObjectDataAccessClass<T>::Get(ClientObjectClass *co, bool create)
 	if (!create) {
 		return(0);
 	}
-	T *data = new T(co);
+	T *data = new T(co);  // NAME 2 builder
 	binder.Bind(co, data);
 	return(data);
 }
 
 template<class T>
-bool ClientObjectDataAccessClass<T>::Remove(ClientObjectClass *co)
+bool ClientObjectDataAccessClass<T>::Remove(ClientObjectClass *co)  // NAME 3 agree qwen+sonnet [co 2 builder]: what it does
 {
 	DataBinderClass<const ClientObjectClass *> &binder = DataBinderClass<const ClientObjectClass *>::Instance();  // NAME 2 builder
 	if (binder.Has(co, DataBinderType<T>())) {
-		T *data = binder.Get(co, DataBinderType<T>());
+		T *data = binder.Get(co, DataBinderType<T>());  // NAME 2 builder
 		binder.Remove(co, DataBinderType<T>());
 		delete data;
 		return(true);
