@@ -412,6 +412,7 @@ def _compile_sources(sources, includes, defines, flags, out, extra_sync, source_
     vm_incs = [(vm_path(rel), rel) for _, rel in incs]
     if source_alias:
         setup, vm_srcs = _alias_setup(vm_srcs, *source_alias)
+        vm_incs = vm_incs + [(f, f) for f in ALIAS_REL_INCLUDES]
     rc, text = _compile(vm_srcs, vm_incs, defines, flags, out, setup)
     if 'C1083' in text and _missing_local_file(text):
         # A file the VM should have is missing (the VM's copy and the sync cache disagree):
@@ -440,20 +441,51 @@ def _alias_setup(srcs, local_dir, alias):
              f'if not exist "{os.path.dirname(link)}" mkdir "{os.path.dirname(link)}"',
              f'if exist "{link}" rmdir "{link}"',   # a worktree's run leaves the junction pointing at it
              f'mklink /J "{link}" "{vm_local_dir}" >nul',
-             f'if not exist {drive}\\{rest}\\ subst {drive.upper()} "{base}"']
+             f'if not exist {drive}\\{rest}\\ subst {drive.upper()} "{base}"',
+             f'cd /d "{alias}\\{ALIAS_PROJECT}"']   # the relative /I folders (ALIAS_REL_INCLUDES) start here
     renamed = []
     # local_dir's name relative to the VM's root, made the way the sources' names are (under_root): a git
     # worktree is ROOT\EnB\.work\wt\X, not ROOT\X (32945ab6e's basename(REPO) left every worktree compile
     # unaliased: __FILE__ the worktree's path, other string literals, other code; R0a, 2026-12-03)
     prefix_rel = os.path.normpath(under_root(local_dir)[1]).replace('/', BS)
+    spelling = source_spellings()
     for vm_f, rel in srcs:
         rel_norm = rel.replace('/', BS)
         if rel_norm == prefix_rel or rel_norm.startswith(prefix_rel + BS):
             r = rel_norm[len(prefix_rel):].strip(BS)
-            renamed.append((alias + (BS + r if r else ''), rel))
+            name = alias + (BS + r if r else '')
+            renamed.append((spelling.get(name.lower(), name), rel))
         else:
             renamed.append((vm_f, rel))
     return setup, renamed
+
+
+_SPELLINGS = None
+# The client project's folder and its relative include folders (D283; IMD 2026-12-09): cl runs in
+# e:\build\beta\G\app\Client and searches "." and ".." after the tree's own /I list, so a header the source
+# names by a path that does not resolve from its own folder takes the client's string: `.\../packets/pk.h`
+# (tsk_login's orphan literal 0xB9BC40, "../packets/pk.h" written in client\tasks) and `..\packets/pk.h`
+# (ui_avatar_cust's 0xB7AA54, "packets/pk.h"). Last on the list, they find nothing the earlier folders find.
+ALIAS_PROJECT = r'app\client'
+ALIAS_REL_INCLUDES = ('.', '..')
+
+
+def source_spellings():
+    """{lower-case alias path: client.exe's spelling} for the .cpp files whose `__FILE__` the client holds
+    (docs/data/source-paths.txt): the source is named to cl with the client's case (`app\\Client\\ui_analyze.cpp`
+    beside `app\\client\\viewbttn.cpp`), so its `__FILE__` and the headers it reaches by a relative name carry it
+    (D283; IMD 2026-12-09). The file system ignores the case, so the alias junction still reaches the file."""
+    global _SPELLINGS
+    if _SPELLINGS is None:
+        _SPELLINGS = {}
+        path = os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))), 'docs', 'data',
+                            'source-paths.txt')   # this tree's list (REPO may name another tree)
+        if os.path.exists(path):
+            for line in open(path, encoding='latin1'):
+                s = line.strip()
+                if s.lower().startswith('e:' + BS) and s.lower().endswith('.cpp') and '/' not in s:
+                    _SPELLINGS.setdefault(s.lower(), s)
+    return _SPELLINGS
 
 
 def reset_sync_cache():

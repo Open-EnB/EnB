@@ -164,7 +164,8 @@ def compile_lines(lib, paths):
     for p, f in zip(paths, srcs):
         gh = ' /Gh' if os.path.relpath(p, REPO).replace(os.sep, '/').lower() in counted else ''
         by_flags.setdefault(I.flags_of(p) + gh, []).append(f)
-    tail = [f'/I "{f}"' for f, _ in incs] + [f'/D "{d}"' for d in defines] + checked_flags()[1]
+    rel = [f'/I "{f}"' for f in vc6.ALIAS_REL_INCLUDES] if app else []   # after _alias_setup's cd (D283)
+    tail = [f'/I "{f}"' for f, _ in incs] + rel + [f'/D "{d}"' for d in defines] + checked_flags()[1]
     return dirs, setup, [([flags] + tail, group) for flags, group in by_flags.items()]
 
 

@@ -38,8 +38,11 @@ class AliasSetup(unittest.TestCase):
         vc6.REPO = tree
         setup, renamed = vc6._alias_setup(srcs(tree, 'app/client/co.cpp', 'app/shared/auxdata/auxdata.cpp'),
                                           tree, ALIAS)
+        # co.cpp takes the client's spelling (source-paths.txt: app\Client\co.cpp); auxdata.cpp has no string
         self.assertEqual([r[0] for r in renamed],
-                         [ALIAS + r'\app\client\co.cpp', ALIAS + r'\app\shared\auxdata\auxdata.cpp'])
+                         [ALIAS + r'\app\Client\co.cpp', ALIAS + r'\app\shared\auxdata\auxdata.cpp'])
+        # cl runs in the client project's folder, for the relative /I folders (D283)
+        self.assertEqual(setup[-1], 'cd /d "%s\\%s"' % (ALIAS, vc6.ALIAS_PROJECT))
         junction = [l for l in setup if l.startswith('mklink /J')]
         self.assertEqual(len(junction), 1)
         self.assertIn('"%s"' % vc6.vm_path(tree).rstrip('.\\/'), junction[0])
