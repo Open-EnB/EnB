@@ -290,7 +290,7 @@ public:
 
 static const char *Unknown_B81880[] = { "Manufacturing Target", "Attempt Succeeded", "N/A", " " };	// NAME 1: neutral (D10)
 // (the set-field find by an AuxDataName: auxdata.h's Find_Valid; BD3, was this file's copy Unknown_Find_Valid)
-template<class C> inline const C *Find_Set_Target_Field(AuxDataClass *root, const AuxDataName &name) { return(Find_Valid<C>(root, name)); }	// one template level over auxdata.h's set find, for 0x5B4B10's ExpectedQuality find alone: the client calls that find (0x4138E0) out of line although the MinimumQuality / MaximumQuality finds right before it are inline, which this file compiles only with the fourth find one level deeper (direct: res 56; one diagnostic read more after it: res 16). What the level is in the client is not attested  // device (D302): inline-helper, holds 0x5B4B10  // NAME 2 builder [root 2, name 2]; was Unknown_Find_Valid over Unknown_Find_Valid_Field (two levels, the name built inside)
+
 // 0x5AFFC0
 void ManufacturingInterface::One_Time()
 {
@@ -1448,7 +1448,7 @@ void ManufacturingInterface::Unknown_5B4850()
 
 
 
-// 0x5B4B10 the five fields on auxdata.h's set find with the literal (the client's three name slots {NegotiatedCost, MinimumQuality} {MaximumQuality} {ExpectedQuality, TechLevelFilterBitfield} are those of five function-level temporaries), the values through Get_Value(); the client calls the first and the fourth find out of line (0x4138E0): the first by its place, the fourth through Find_Set_Target_Field (a marked device). F3 c1-c4
+// 0x5B4B10 the five fields on auxdata.h's set find with the literal (the client's three name slots {NegotiatedCost, MinimumQuality} {MaximumQuality} {ExpectedQuality, TechLevelFilterBitfield} are those of five function-level temporaries), the values through Get_Value(); the client calls the first and the fourth find out of line (0x4138E0): the first by its place, the fourth through AuxDataClass::Find_Valid_Field, the set find one template level up (DV4: was the file-local device Find_Set_Target_Field). F3 c1-c4
 void ManufacturingInterface::Unknown_5B4B10()  // NAME 1 neutral
 {
 	MoneyType cost;	// NAME 2 builder
@@ -1460,7 +1460,7 @@ void ManufacturingInterface::Unknown_5B4B10()  // NAME 1 neutral
 
 	const DeltaTemplate<float> *min = Find_Valid<DeltaTemplate<float> >(TargetAuxData, "MinimumQuality");	// NAME 2 builder
 	const DeltaTemplate<float> *max = Find_Valid<DeltaTemplate<float> >(TargetAuxData, "MaximumQuality");	// NAME 2 builder
-	const DeltaTemplate<float> *expected = Find_Set_Target_Field<DeltaTemplate<float> >(TargetAuxData, "ExpectedQuality");	// NAME 2 builder
+	const DeltaTemplate<float> *expected = TargetAuxData->Find_Valid_Field((const DeltaTemplate<float> *)NULL, "ExpectedQuality");	// NAME 2 builder
 
 
 

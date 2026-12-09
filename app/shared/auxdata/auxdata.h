@@ -6,7 +6,7 @@
 **	The aux-data root AuxDataClass (auxdata.cpp's object 0x4A3B40-0x4A4780; the class's name by the thunk order) and
 **	the aux-data lookup the client inlines in its callers (186 sites, co.cpp's 0x6F58B0, 0x6F5E40,
 **	0x6F5ED0, ...): the root's Lookup finds the named field, the field's per-class global at +0x04
-**	tests its type (the bool field's 0xC416AC) and the assert catches a mismatch. The helper's name is ours (D24). Find_Valid_Or_Default at the end is a marked device (D302), not the client's as far as known.
+**	tests its type (the bool field's 0xC416AC) and the assert catches a mismatch. The helper's name is ours (D24). The root's member templates Find_Field / Find_Valid_Field are the finds one template level up (inline only), as far as known.
 */
 
 
@@ -37,11 +37,11 @@ class AuxDataClass : public DeltaContainer
 public:
 	AuxDataClass(int game_id, const char *name);		// 0x4A3BD0  // NAME 5 thunk A [game_id 2, name 2]
 	virtual ~AuxDataClass() {}							// +0x04 0x4A3D30 (deleting 0x4A3D00): inline, as every root's destructor has it (0x6FBA30 ...); only the deleting destructor and unwind funclets call the copy  // NAME 5 thunk A
-
+	template<class C> const C *Find_Field(const C *, const AuxDataName &name) { return(Find<C>(this, name)); }	// the named field of type C under this root, else NULL: the find one template level up, the type by a NULL tag (VC6 takes no explicit member template arguments, C2275); inline only (ui_missn 0x5C4C90 then calls the find 0x5AA9D0 out of line, as the client)  // NAME 2 builder [name 2]: what it does
 	// 0x4A3D50: an update of what changed since the last (UpdateCollectorClass, encode.cpp), in the
 	// record form or the tree form, whichever is smaller; 0 when there is nothing to send
 	LinearBuffer *Encode(PolicyClass *policy, DeltaChangeTableClass *changes);  // NAME 2 builder [policy 2, changes 2]: describes what it does
-
+	template<class C> const C *Find_Valid_Field(const C *, const AuxDataName &name) { return(Find_Valid<C>(this, name)); }	// the named field when set, else NULL: the set find one template level up, the type by a NULL tag (ui_pda_cargo 0x5D0A50, ui_attrb 0x547FD0, ui_cpit 0x57D6C0 / 0x5806E0, ui_manu 0x5B4B10's ExpectedQuality); inline only  // NAME 2 builder [name 2]: what it does
 	int GameID;						// +0x9C the object's id (ClientObjectClass's constructor passes its id to the factory 0x6F6000, which passes it on)  // NAME 2: what it holds
 };
 
@@ -180,20 +180,5 @@ template<class C> inline const C *Find_Changed(AuxDataClass *root, const AuxData
 // (No bool twin of the changed find here: a function template whose template argument is not in its signature, template<class C> bool f(root, name),
 // gets ONE decorated name from VC6 for all its instantiations, and a file that uses two types runs the last one's body at every site, inline copies
 // included. The removed Unknown_Is_Field_Changed<C> did that in co.cpp: IsInPVP's test cast to DeltaString. The finds are safe: they return C *.)
-
-// The set field under root, else def (NULL by default): the set find one inline level up, the name built by the caller (the literal at the call).
-// Its name is ours: client.exe shows this level only through the inline count (no out-of-line copy, so no thunk slot to test a name on: every caller of the
-// out-of-line Find / Find_Valid / Find_Changed copies is a plain function). At ui_pda_cargo 0x5D0A50 (Money) and ui_attrb 0x547FD0 (XPDebt), two of
-// the three Update_*(bool all) functions, the set find sits one level deeper than the changed find beside it (direct: res 37 / 49; the third, ui_attrb
-// 0x547C20, takes the set find direct), and at ui_cpit 0x57D6C0 the LockSpeed cast lies one level down (direct: res 17) while Get_Lock_States stays
-// out of Process_Input 0x5806E0 only with the level's third parameter (the level without it: 0x5806E0 lost). N38 2026-12-06 measured 30 picker forms
-// (set / changed by a flag, inline or not; none holds the three) and the pass-throughs: this one holds all three, with each Update's early return
-// after its if / else (0x547FD0 now as 0x5D0A50 and 0x547C20). A device (D302) until client evidence names the level: inline-helper, holds 0x5D0A50
-// 0x547FD0 0x57D6C0 0x5806E0; in place of Unknown_Get_Set_Field and 0x57D6C0's dead read.
-template<class C> inline const C *Find_Valid_Or_Default(AuxDataClass *root, const AuxDataName &name, const C *def = NULL)	// device (D302): inline-helper, holds 0x5D0A50 0x547FD0 0x57D6C0 0x5806E0 (N38: one level over the set find with a third parameter; client.exe shows the level only through the count)	// NAME 2 builder [root 2, name 2, def 2]: the set field or the default
-{
-	const C *t = Find_Valid<C>(root, name);	// NAME 1 neutral: a filler name
-	return(t ? t : def);
-}
 
 #endif //__AUXDATA_H
