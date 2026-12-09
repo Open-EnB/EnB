@@ -105,7 +105,7 @@ public:
 	ClientClass();										// 0x726100
 	~ClientClass();										// 0x726C60 (not virtual: ClientTaskClass deletes SpaceClientClass through its own destructor)
 
-	// The six slots every client fills (0x9CCD10 in this vtable); the names are SpaceClientClass's (sclient.h)
+	// The six slots every client fills (_purecall 0x9CCD10 in this vtable: pure); the names are SpaceClientClass's (sclient.h)
 	virtual void Init() = 0;							// +0x00: ClientTaskClass::Init calls it once Kernel is set  // NAME 2: what SpaceClientClass's does
 	virtual void Shutdown() = 0;						// +0x04: ClientTaskClass::Shutdown  // NAME 2: what SpaceClientClass's does
 	virtual void Unknown_08() = 0;						// +0x08

@@ -49,7 +49,7 @@ Constructor **0x726100** (0x7D0 bytes, the one function before client.cpp's firs
 
 | Slot | Address | Size | What (C) |
 |---|---|---|---|
-| +0x00 .. +0x14 | 0x9CCD10 | 3 | `return 0` (the shared default): SClient fills all six (Init, Shutdown, ..., the frame) |
+| +0x00 .. +0x14 | 0x9CCD10 | 3 | `_purecall` (wwlib's Except.cpp, `xor eax, eax; ret`): the six are pure; SClient fills all six (Init, Shutdown, ..., the frame) |
 | +0x18, +0x1C, +0x20 | 0x7268E0, 0x726900, 0x726920 | 3 each | `return 0` |
 | +0x24 | 0x728010 | 0x93 | sets the watched game id (+0x112C) and sends DebugPacketClass(id, 0x21, +0x11) (assert `Connection`, l.330) |
 | +0x28 | 0x726940 | 0x87 | finds the object with id +0x112C in the first table (assert l.165) |
@@ -386,7 +386,7 @@ Alternative: if the goal is to see the login screen drawn (a VIDTEST-style miles
   incremental link kept.
 * **SClient::Process_Packets' caller** (kernel-map.md §5 "not traced"): SClient's frame slot
   +0x14 0x742B60 calls it through its own vtable +0x0C at 0x742F25.
-* **The client base's default slots are 0x9CCD10** (`xor eax, eax; ret`) for +0x00..+0x14:
+* **The client base's slots +0x00..+0x14 are pure** (0x9CCD10 is wwlib's `_purecall`, `xor eax, eax; ret`):
   `client.py refs` on a slot address finds nothing because vtables point at thunks; use the
   thunk-aware refs (`.work/map9/vt.py refs`, worth folding into client.py).
 * **Inline header virtuals land next to their first user**: connect.h's in client.cpp
