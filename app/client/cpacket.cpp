@@ -161,7 +161,7 @@ bool StartPacketClass::Process_Packet(void *instance)
 class SClientUnknown12C4Class : public UnknownSendRootClass  // NAME 1 neutral: D10
 {
 };
-// (0x735ED0 sets the regions through ClientObjectClass::Set_Colorization, inlined: vector operator= 0x73F770 stays out of line as the client)
+inline void Unknown_Set_Colorization(ClientObjectClass *object, const std::vector<ColorizationRegionStruct> &regions) { object->Colorization = regions; }  // NAME 1 [Unknown_Set_Colorization, object, regions]: sets colorization	// device (D302): inline-helper, holds 0x735ED0 0x73F770 (DV2 2026-12-09: the assignment in place inlines vector operator= 0x73F770, which the client calls out of line: 0x735ED0 res 143; one site, so no shape evidence; lever: a real ClientObjectClass setter if the client shows one)
 
 
 
@@ -852,7 +852,7 @@ bool ColorizationPacketClass::Process_Packet(void *instance)
 	SpaceClientClass *sclient = (SpaceClientClass *)instance;
 	ClientObjectClass *object = sclient->Find_Object(GameID);
 	if (object) {
-		object->Set_Colorization(Regions);
+		Unknown_Set_Colorization(object, Regions);
 		RenderObjClass *model = object->Get_Render_Object();
 		if (model) {
 			Unknown_80EFF0(model, Regions, sclient->EnvironmentMapManager);
