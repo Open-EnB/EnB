@@ -1225,7 +1225,7 @@ static void Delete_Label(Unknown_7C3220Class *label)
 	delete label;
 }
 
-static void Delete_Labels(StarmapPIPClass *pip)
+static void Delete_Labels(StarmapPIPClass *pip)	// device (D302): inline-helper, holds 0x7C2850 0x7C2D00 0x42D050 (written out at both sites in 0x7C2850, DV1)	// NAME 2 builder [pip 2]: deletes the view's labels and clears the list
 {
 	for (std::vector<Unknown_7C3220Class *>::iterator it = pip->Labels.begin(); it != pip->Labels.end(); it++) {
 		Delete_Label(*it);

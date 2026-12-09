@@ -485,7 +485,7 @@ bool InventoryInterface::Unknown_98(SlotDataGadget *slot_gadget, KernelEventClas
 		SlotDataGadget *gadget = slot_gadget;	// NAME 5 assert: the FAIL_IF '!gadget->As_SlotDataShortcutGadget()'
 		FAIL_IF(!gadget->As_SlotDataShortcutGadget()) return(false);
 		if (down) {
-			unsigned game_id; int inventory; Client->Send_Packet(&UseInventoryPacketClass(game_id = Client->ShipID, inventory = InvType, slot));	// NAME 2 builder [game_id, inventory]: game_id the ship's game ID (Client->ShipID) the use packet carries, inventory the inventory type (InvType) the use packet carries
+			Client->Send_Packet(&UseInventoryPacketClass(Client->ShipID, InvType, slot));
 		}
 		return(true);
 	}
@@ -756,7 +756,7 @@ bool InventoryInterface::Handle_Drop(SlotDataGadget *slot_gadget)  // NAME 2 bui
 				sclient->Unknown_74D990(CHAT_TYPE_ERROR_CONTEXT, "Cannot perform action while incapacitated.", 0);
 				return(true);
 			}
-			unsigned game_id; sclient->Send_Packet(&UseInventoryPacketClass(game_id = sclient->ShipID, InvType, from_slot));
+			unsigned game_id = sclient->ShipID; sclient->Send_Packet(&UseInventoryPacketClass(game_id, InvType, from_slot));	// NAME 2 builder [game_id]: the ship's game ID the use packet carries
 			return(true);
 		} else if (SlotDrag->Unknown1C == 1 || SlotDrag->Unknown1C == 3) {
 			if (SlotDrag->Unknown20) {
@@ -971,7 +971,7 @@ bool InventoryInterface::Unknown_5A0D00(int slot, SlotDataGadget *inv_gadget)  /
 	bool all = (SlotDrag->Unknown1C == 3 || (SlotDrag->Unknown1C == 2 && SlotDrag->Unknown20));
 	SelectedSlot = -1;
 	Highlight_Selected();
-	int to_inventory; return(InvTransaction->Unknown_690AA0(InvType, slot, num, all, to_inventory = to->InvType, to_slot));
+	return(InvTransaction->Unknown_690AA0(InvType, slot, num, all, to->InvType, to_slot));
 }
 
 // 0x5A0EB0

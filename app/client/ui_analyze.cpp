@@ -397,7 +397,7 @@ void AnalyzeDismantleInterface::Update_Render()
 		Unknown_545610();
 		Show_Failure_Message();
 	} }
-	MeshInterfaceClass::Update_Render();	// (the two dead Peek_Mesh_Object() reads that stood here went when the four ChangeState tests became Is_Valid / Is_Changed: the member calls spend that budget; 1-3 here lose 0x5443F0, KD)
+	MeshInterfaceClass::Update_Render();
 }
 
 // @0x544BB0
@@ -760,8 +760,8 @@ void AnalyzeDismantleInterface::Unknown_5461C0(int level, int a, int b, int c)  
 // (inline: its packet is the slot's first), whose 0x546000 stays out of line there as the client's: no pragma (F4 p7). AnalyzeDismantleInterface is laid out from the constructor. The client calls the finds of
 // 'CurrentItemCategory' / 'PrimaryCategories' out of line (0x546780 / 0x5467F0, Find over aux_roots.h's
 // own types: ui_manu.cpp's 0x5B4680 calls the same copies, so it uses the same types) and inlines the 'FailureMessage'
-// find but not its Cast: the inline budget of the whole file, not reproduced with only these functions (auto_inline(off)
-// around 0x545E40, an explicit instantiation, dead inline calls 1..6: no change; inline_depth(0) around it puts the
-// vector reads out of line too).
+// find but not its Cast: a whole-file inlining decision, not reproduced with only these functions (tried: 0x545E40
+// kept out of line by pragma, an explicit instantiation, one to six more inline calls: no change; an inline depth of 0
+// around it puts the vector reads out of line too).
 // JD (2026-11-15): the destructor clears the three icon columns only when set (`if (Unknown0FC[i]) Unknown0FC[i] =
 // NULL;`: the client's je at +0x6B skips the store), the three strips unconditionally; 0x5437C0 exact.

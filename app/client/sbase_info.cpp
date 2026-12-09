@@ -265,7 +265,7 @@ static inline int Convert_Room_Type(int type)	// NAME 3 agree qwen+sonnet: what 
 }
 
 // LOUNGE_NPC's facility types as StarbaseFacilityClass's (the same numbers)
-static inline int Convert_Facility_Type(int type)	// NAME 3 agree qwen+sonnet: what it does
+static inline int Convert_Facility_Type(int type)	// device (D302): inline-helper, holds 0x6987A0 0x699090 0x47CE60 (written out as a switch at its one site, DV1)	// NAME 3 agree qwen+sonnet [type 2]: what it does
 {
 	switch (type) {
 		case 0:	return(StarbaseFacilityClass::REFINERY);
@@ -282,7 +282,7 @@ static inline int Convert_Facility_Type(int type)	// NAME 3 agree qwen+sonnet: w
 }
 
 // LOUNGE_NPC's booth types as StarbaseNPCClass's (two higher; anything else is no booth)
-static inline int Convert_Booth_Type(int booth)	// NAME 3 agree qwen+sonnet; was Convert_Booth: what it does
+static inline int Convert_Booth_Type(int booth)	// device (D302): inline-helper, holds 0x6987A0 0x699090 0x47CE60 (written out as a switch at its one site: 4 lost, DV1)	// NAME 3 agree qwen+sonnet [booth 2]; was Convert_Booth: what it does
 {
 	switch (booth) {
 		case 0:	return(StarbaseNPCClass::BOOTH_WEAPON);
@@ -298,7 +298,7 @@ static inline int Convert_Booth_Type(int booth)	// NAME 3 agree qwen+sonnet; was
 }
 
 // LOUNGE_NPC's fifth NPC number as StarbaseNPCClass's +0x1C (1..3, anything else 0)
-static inline int Convert_NPC_Type(int value)	// NAME 3 agree qwen+sonnet; was Convert_Unknown1C: neutral (D10)
+static inline int Convert_NPC_Type(int value)	// device (D302): inline-helper, holds 0x6987A0 0x699090 0x699330 (written out as a switch at its one site, DV1)	// NAME 3 agree qwen+sonnet [value 2]; was Convert_Unknown1C: neutral (D10)
 {
 	switch (value) {
 		case 0:	return(0);
@@ -310,8 +310,8 @@ static inline int Convert_NPC_Type(int value)	// NAME 3 agree qwen+sonnet; was C
 }
 
 // LOUNGE_NPC's room flags, the low byte's eight (0x6987A0 sets the ninth itself: with all nine here, or fewer than
-// eight, VC6's inline budget leaves 0x6987A0's nested calls and its table's destructor differently from the client)
-static inline void Set_Room_Flags(StarbaseRoomClass *room, int flags)	// NAME 3 agree qwen+sonnet: what it does
+// eight, VC6's inline budget leaves 0x6987A0's nested calls and its table's destructor differently from the client)	// device (D302): budget-other, holds 0x6987A0 0x47CE60 0x699150 0x6994D0 (all nine flags written out at the site: 5 lost, DV1)
+static inline void Set_Room_Flags(StarbaseRoomClass *room, int flags)	// device (D302): inline-helper, holds 0x6987A0 0x47CE60 0x699150 0x6994D0	// NAME 3 agree qwen+sonnet [room 2, flags 2]: what it does
 {
 	if (flags & 0x001) room->Unknown04 = true;
 	if (flags & 0x002) room->Unknown05 = true;

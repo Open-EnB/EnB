@@ -86,7 +86,7 @@
 
 // The names of the window's texts (0xB81868)
 static const char *Unknown_B81868[] = { "Go_tsm01a", "Cost_tsm01a", "Quality_Range_tsm01a", "Expected_Quality_tsm01a", "Result_tsm01a", "" };	// NAME 1: neutral (D10)
-static inline __int64 Unknown_Filter_Seconds() { return 5; } static __int64 Unknown_BE5C20 = Unknown_Filter_Seconds();	// NAME 1: neutral (D10): the seconds before a filter request is given back (initialised at run time, 0x5AF9D0: a constant initialiser is static data, an inline call gives the $E; the helper is interim)
+static inline __int64 Unknown_Filter_Seconds() { return 5; } static __int64 Unknown_BE5C20 = Unknown_Filter_Seconds();	// device (D302): interim-forwarder, holds 0x5AF9D0 0x5AF980 0x5AF9B0 0x5B5FF0 0x5B6FD0 0x5B71A0 (= 5.0f, (__int64)5.0 and 5i64 fold to static data: the $E and the five initialisers after it move, DV1)	// NAME 1: neutral (D10): the seconds before a filter request is given back (initialised at run time, 0x5AF9D0: a constant initialiser is static data, an inline call gives the $E; the helper is interim)	// NAME 1 neutral [Unknown_Filter_Seconds]: the initialiser's interim forwarder
 static unsigned int MaxFilterRequests = 9;					// NAME 3 agree qwen+sonnet; was Unknown_B8183C: neutral (D10): the filter requests allowed
 static const float Unknown_AF2D18 = 1.0f;				// NAME 1: neutral (D10): what 0x5B3A70 stores (read from .rdata)
 
@@ -402,7 +402,7 @@ void ManufacturingInterface::Change_View(UIViewClass *view, bool arg)  // NAME 1
 void ManufacturingInterface::Activate()
 {
 	SpaceClientClass *sclient = Client->As_Space_Client();
-	int player_id; ((ClientClass *)Client)->Send_Packet(&ManufactureSetModePacketClass(player_id = sclient->PlayerID, 1));	// NAME 3 agree qwen+sonnet: neutral (D10)
+	int player_id = sclient->PlayerID; ((ClientClass *)Client)->Send_Packet(&ManufactureSetModePacketClass(player_id, 1));	// NAME 3 agree qwen+sonnet: neutral (D10)
 	if (State == UI_CLOSED) {
 		InterfaceSortScopeClass scope(this);
 		State = UI_OPEN;
@@ -1292,16 +1292,16 @@ void ManufacturingInterface::Unknown_5B4850()
 	Unknown_5B1AF0(3, true, "");
 }
 
-inline bool ManufacturingInterface::Unknown_All_Levels_Checked()
-{
-	int i;
-	for (i = 1; i < NUM_TECH_LEVEL_FILTER_CHECK_BUTTONS; i++) {
-		if (!TechLevelFilters[i - 1].OnButton->Checked) {
-			break;
-		}
-	}
-	return(i == NUM_TECH_LEVEL_FILTER_CHECK_BUTTONS);
-}
+
+
+
+
+
+
+
+
+
+
 
 
 
@@ -1764,7 +1764,7 @@ void ManufacturingInterface::Set_Tech_Level_Filter(int tech_level, bool on, int 
 			Enable_Filter_Buttons(); } } if (!on) {
 		TechLevelFilters[NUM_TECH_LEVEL_FILTER_CHECK_BUTTONS - 1].OnButton->Set_Checked(false);
 	} else {
-		TechLevelFilters[NUM_TECH_LEVEL_FILTER_CHECK_BUTTONS - 1].OnButton->Set_Checked(Unknown_All_Levels_Checked());
+		int i; for (i = 1; i < NUM_TECH_LEVEL_FILTER_CHECK_BUTTONS; i++) { if (!TechLevelFilters[i - 1].OnButton->Checked) { break; } } TechLevelFilters[NUM_TECH_LEVEL_FILTER_CHECK_BUTTONS - 1].OnButton->Set_Checked(i == NUM_TECH_LEVEL_FILTER_CHECK_BUTTONS);	// NAME 2 builder [i]: the first tech level filter not checked
 	}
 }
 

@@ -119,7 +119,7 @@ static ClassSelectTitleStruct ClassTitles[9] = {	// NAME 3 agree qwen+sonnet; wa
 static unsigned char Unknown_B7DC8C[9] = { 0, 0, 1, 0, 1, 0, 0, 1, 0 };	// the client's bytes: 0x577B80 hides Scout, Seeker, Privateer (0x82F3C0's order)
 static unsigned char Unknown_B7DC98[9] = { 0, 1, 0, 0, 1, 0, 0, 1, 0 };	// the client's bytes: 0x575660's arrows skip the same three (Unknown_B7DB60's order)
 
-#pragma auto_inline(off)	// 0x5746C0 out of line: the client calls it twice from Process_Input 0x575660
+#pragma auto_inline(off)	// 0x5746C0 out of line: the client calls it twice from Process_Input 0x575660	// device (D302): auto-inline, holds 0x575660
 // the backward step through a local (prev): `index--` reuses dec's flags (jns), the client tests (test / jge)
 // @0x5746C0
 int Unknown_5746C0(int index, bool forward)  // NAME 1 [Unknown_5746C0, index, forward]: helper
@@ -137,7 +137,7 @@ int Unknown_5746C0(int index, bool forward)  // NAME 1 [Unknown_5746C0, index, f
 }
 #pragma auto_inline(on)
 // The camera read through CharacterViewClass::Peek_Camera (an inline layer)
-inline void ClassSelectInterface::Unknown_Dialog(const char *name) { CharacterView->Queue_Speech(name); }
+inline void ClassSelectInterface::Unknown_Dialog(const char *name) { CharacterView->Queue_Speech(name); }	// device (D302): inline-helper, holds 0x574710 (Queue_Speech called at the four sites loses it, DV1)
 // The four dialog calls go through the inline Unknown_Dialog (FB7: that layer sends _Grow out of line, _Tidy / _Copy / _Eos inline); the buttons through a GadgetClass *& slot reference (W3b: gives the first dialog string's _Eos the client's form)
 // @0x574710
 ClassSelectInterface::ClassSelectInterface(UIViewClass *view, LayerClass &layer) :	// NAME 5 thunk confirmed [view 2 builder, layer 2 builder]: ctor takes (UIViewClass *, LayerClass &), 3 of 12 slots, chance 3.1e-8
@@ -451,7 +451,7 @@ void ClassSelectInterface::Unknown_575CD0()
 	if (CharacterView->Unknown_67B2B0()) {
 		Flags.Unknown13D = false;
 	}
-	bool active = CharacterView->Unknown34->Active;
+
 	if (CharacterView->Unknown34->Active && !Flags.Unknown13D) {
 		Flags.Unknown13D = true;
 		Enable_Buttons(false);
