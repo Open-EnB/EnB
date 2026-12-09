@@ -468,7 +468,7 @@ StarbaseInterface::~StarbaseInterface()	// NAME 1 neutral
 {
 	int i;	// NAME 1 neutral
 	if (Unknown190) {
-		Client->Remove_Object(Unknown190->Get_Unknown90());
+		Client->Remove_Object(Unknown190->Get_Game_ID());
 		delete Unknown190;
 		Unknown190 = NULL;
 	}
@@ -3821,7 +3821,7 @@ void StarbaseInterface::Unknown_6417D0()
 	FAIL_IF(!effect) return;
 	UnaryEffectClass *source = effect->As_Unary_Effect();
 	if (source) {
-		source->Set_Source_Object_ID(Unknown190->Get_Unknown90());
+		source->Set_Source_Object_ID(Unknown190->Get_Game_ID());
 	}
 	StarbaseViewClass *view = (StarbaseViewClass *)Client->As_Space_Client()->StarbaseView;	// NAME 1 neutral: restates StarbaseViewClass
 	Client->Add_Effect(effect, view->Unknown_5C(), view->Unknown6C.Peek());
@@ -3832,23 +3832,23 @@ void StarbaseInterface::Unknown_6417D0()
 void StarbaseInterface::Unknown_6418F0()
 {
 	if (Unknown190) {
-		Client->Remove_Object(Unknown190->Get_Unknown90());
+		Client->Remove_Object(Unknown190->Get_Game_ID());
 		delete Unknown190;
 		Unknown190 = NULL;
 	}
-	Unknown190 = (UIStarbaseUnknown190Class *)new ClientObjectClass(Client, 0x29, Client->Next_Local_ID());
-	((ClientObjectClass *)Unknown190)->PositionalState = new BonePositionalStateClass(InterfaceMesh->Peek_Object(), ((ClientObjectClass *)Unknown190)->PositionalState, "ship");
-	((ClientObjectClass *)Unknown190)->Set_Render_Object(Unknown184.Peek(), -1, 1.0f);
+	Unknown190 = new ClientObjectClass(Client, 0x29, Client->Next_Local_ID());
+	Unknown190->PositionalState = new BonePositionalStateClass(InterfaceMesh->Peek_Object(), Unknown190->PositionalState, "ship");
+	Unknown190->Set_Render_Object(Unknown184.Peek(), -1, 1.0f);
 	SphereClass sphere = Unknown184->Get_Bounding_Sphere();
-	((ClientObjectClass *)Unknown190)->Set_Radius(sphere.Radius);
-	Client->ClientClass::Add_Object((ClientObjectClass *)Unknown190);
+	Unknown190->Set_Radius(sphere.Radius);
+	Client->ClientClass::Add_Object(Unknown190);
 }
 
 // 0x641AB0
 void StarbaseInterface::Unknown_641AB0()
 {
 	if (Unknown190) {
-		Client->Remove_Object(Unknown190->Get_Unknown90());
+		Client->Remove_Object(Unknown190->Get_Game_ID());
 		delete Unknown190;
 		Unknown190 = NULL;
 	}

@@ -106,16 +106,16 @@ struct UIStarbaseUnknownECStruct	// NAME 1: neutral (D10)
 	float Time;						// +0x04 (0x63E770 adds the frame's seconds; past 10 the entry goes)  // NAME 1: what it holds
 };
 
-// What the starbase interface's +0x190 points to: a ClientObjectClass (0x6418F0 news one of type 0x29 for the ship model; as
-// that type here the destructor's inline budget changes and 0x633B50's list<unsigned> erase comes inline: kept as this view)
-class UIStarbaseUnknown190Class	// NAME 1: neutral (D10)
-{
-public:
-	virtual ~UIStarbaseUnknown190Class();	// +0x00
-	char Unknown04[0x90 - 0x04];	// +0x04
-	int Unknown90;	// +0x90 (0x633B50 hands it to the client's slot +0x44)
-	int Get_Unknown90() { return(Unknown90); }	// inline (0x633B50: read through a getter, its vtable loads take the client's eax / edx; read directly they swap)  // NAME 1: neutral (D10)
-};
+class ClientObjectClass;	// the starbase interface's +0x190 (0x6418F0 news one of type 0x29; its game id through Get_Game_ID())
+
+
+
+
+
+
+
+
+
 
 // ui_starbase.cpp's starbase interface (the starbase view's +0x60), declared as far as the starbase avatar packets call it
 class StarbaseInterface : public MeshInterfaceClass  // NAME 5 thunk confirmed
@@ -153,7 +153,7 @@ public:
 	GadgetClass *Unknown180;	// +0x180 (the destructor's GadgetClass::Destroy)
 	RefCountPtr<RenderObjClass> Unknown184, Unknown188;	// +0x184
 	bool Unknown18C;	// +0x18C (SpaceClientClass 0x74D950 sets the starbase view's +0x174's)
-	UIStarbaseUnknown190Class *Unknown190;	// +0x190 (0x6418F0: a ClientObjectClass of type 0x29 for the ship model +0x184 on the 'ship' bone, its game id the dock effect's source; the destructor deletes it)
+	ClientObjectClass *Unknown190;	// +0x190 (0x6418F0: a ClientObjectClass of type 0x29 for the ship model +0x184 on the 'ship' bone, its game id the dock effect's source; the destructor deletes it)	// NAME 1 neutral: the ship model object (neutral, D10)
 	std::list<RefCountPtr<RenderObjClass> > Unknown194, Unknown1A0;	// +0x194 (made with NULL: list(0), insert 0x644070; destructor 0x643AC0)
 	int Unknown1AC;	// +0x1AC
 	bool Unknown1B0, Unknown1B1, Unknown1B2, Unknown1B3;	// +0x1B0

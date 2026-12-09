@@ -2018,8 +2018,8 @@ Base copy: reconstructed. Headers: 729 from reconstructed.
 | shared/rs_track.cpp | reconstructed | 190 | 0 | - | - | - |  |
 | shared/safe_ptr.cpp | reconstructed | 5 | 0 | - | - | - |  |
 | client/sbase_info.cpp | reconstructed | 66 | 0 | - | - | - |  |
-| client/sbaseview.cpp | reconstructed | 160 | 0 | - | - | - |  |
-| client/sclient.cpp | reconstructed | 618 | 0 | - | - | - |  |
+| client/sbaseview.cpp | reconstructed | 159 | 0 | - | - | - |  |
+| client/sclient.cpp | reconstructed | 619 | 0 | - | - | - |  |
 | client/scriptedmovie.cpp | reconstructed | 176 | 0 | - | - | - |  |
 | client/scriptedmovieline.cpp | reconstructed | 5 | 0 | - | - | - |  |
 | common/sector_types.cpp | reconstructed | 7 | 0 | - | - | - |  |
