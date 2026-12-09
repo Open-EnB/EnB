@@ -10,7 +10,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 5 | the client names it (a string, RTTI, an assert, `__FILE__`, the thunk order) | 4887 | 206 |
 | 4 | unused | 0 | 0 |
 | 3 | two models agree, and the name follows the conventions | 6027 | 25 |
-| 2 | one namer's description of what it is or does | 13275 | 2932 |
+| 2 | one namer's description of what it is or does | 13279 | 2932 |
 | 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 16272 | 4270 |
 
 ## For review (score 3 and below)
@@ -17753,6 +17753,10 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `eff_attach.h` | `app/client/eff_attach.h:15` | d24: header name assumed from the client's eff_attach.cpp |
 | 2 | `Copies` | `app/client/eff_attach.h:36` | what it holds |
 | 2 | `RObj` | `app/client/eff_attach.h:37` | as eff_robj.h's |
+| 2 | `half` | `app/client/eff_line.cpp:277` | builder |
+| 2 | `delta` | `app/client/eff_line.cpp:280` | builder |
+| 2 | `shift` | `app/client/eff_line.cpp:306` | builder |
+| 2 | `o` | `app/client/eff_line.cpp:314` | builder |
 | 2 | `eff_line.h` | `app/client/eff_line.h:15` | d24: header name assumed from the client's eff_line.cpp |
 | 2 | `start` | `app/client/eff_line.h:37` | builder: parameter of Apply_Offsets |
 | 2 | `end` | `app/client/eff_line.h:37` | builder: parameter of Apply_Offsets |
