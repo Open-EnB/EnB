@@ -16,7 +16,7 @@
 #include "..\packets\pkclientchat.h"
 #include "..\packets\pkchatstream.h"
 #include "shared/auxdata/auxdata.h"
-#include "..\shared\auxdata\delta_string.h"
+#include "shared/auxdata/delta_string.h"
 #include "..\shared\g_assert.h"
 #include "ini.h"
 #include "..\shared\auth_product.h"

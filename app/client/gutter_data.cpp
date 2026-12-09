@@ -1,6 +1,6 @@
 // gutter_data.cpp: a client object's gutter icon and its two labels (0x7B4F30-0x7B6AB0); notes at the end
-#include "..\shared\auxdata\aux_decoration.h"	// T<bool>, T<float> numbered before <string>'s guard (CRT entry 639)
-#include "..\shared\auxdata\permstr.h"	// PermStringInit: the client's CRT stretch opens with it
+#include "shared/auxdata/aux_decoration.h"	// T<bool>, T<float> numbered before <string>'s guard (CRT entry 639)
+#include "shared/auxdata/permstr.h"	// PermStringInit: the client's CRT stretch opens with it
 #include <string>
 #include <string.h>
 #include "gutter_data.h"

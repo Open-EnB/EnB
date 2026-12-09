@@ -3,7 +3,7 @@
 #include "co.h"
 #include "client.h"
 #include "rendobj.h"
-#include "..\shared\auxdata\aux_lego.h"	// the lego constructors (0x7299E0 / 0x729A10 number them)
+#include "shared/auxdata/aux_lego.h"	// the lego constructors (0x7299E0 / 0x729A10 number them)
 #include "unknown_7294d0.h"	// LegoModelInfoStruct (8 bytes; constructors 0x729990 / 0x7299B0, destructor 0x729740)
 
 

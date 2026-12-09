@@ -13,11 +13,11 @@
 #include "fontdatabase.h"
 #include "..\shared\g_assert.h"
 #include "..\audio\soundlib.h"
-#include "..\shared\auxdata\auxdata.h"
+#include "shared/auxdata/auxdata.h"
 #include "shared/auxdata/delta_interpolator.h"
 #include <math.h>
 #include "nstrdup.h"
-#include "..\shared\auxdata\permstr.h"	// (its PermStringInitClass static 0xBE5C8C, initialised by 0x5BB6D0)
+#include "shared/auxdata/permstr.h"	// (its PermStringInitClass static 0xBE5C8C, initialised by 0x5BB6D0)
 #include "ui_mfd.h"
 #include "ui_power.h"		// UIPowerClass (+0xC8)
 
@@ -25,7 +25,7 @@
 #include "distance_calc_client.h"	// 0x7E6060 / 0x7E6130
 // 0xAF3630 (57.29577791868204) is wwmath.h's RAD_TO_DEG(x) folded: 180.0 / (double)(float)WWMATH_PI (Set_Turn_To, Set_Dir)
 #include "targeting.h"	// SClient +0x12A4 (the FAIL_IF's '!targeting')
-#include "..\shared\auxdata\delta_numbering.h"	// 0x5BF3A0 numbers the float field's global
+#include "shared/auxdata/delta_numbering.h"	// 0x5BF3A0 numbers the float field's global
 
 
 

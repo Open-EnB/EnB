@@ -11,7 +11,7 @@
 #include "..\..\wwmath\sphere.h"
 #include "..\..\wwmath\matrix3d.h"
 
-#include "..\shared\auxdata\aux_projected_decal.h"	// ProjectedDecalClass alone: the client's proj_decal_manager object has no _PermStringInit / <string> initialiser
+#include "shared/auxdata/aux_projected_decal.h"	// ProjectedDecalClass alone: the client's proj_decal_manager object has no _PermStringInit / <string> initialiser
 
 // @0x763050
 void ProjDecalManagerClass::Load(const char *ini_filename)

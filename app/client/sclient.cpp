@@ -1,4 +1,4 @@
-#include "..\shared\auxdata\permstr.h"	// Earth & Beyond client (reconstruction)
+#include "shared/auxdata/permstr.h"	// Earth & Beyond client (reconstruction)
 /*
 **	Original location: e:\build\beta\G\app\Client\sclient.cpp (client 0x7405E0-0x7429B0, the skeleton); SpaceClientClass (sclient.h). Notes at the end.
 */
@@ -779,7 +779,7 @@ void SpaceClientClass::Unknown_7429B0()
 
 #include "..\shared\observer.h"					// Frame_Toggle
 
-#include "..\shared\auxdata\unknown_root_time.h"	// Get_Milliseconds 0x4A3B40
+#include "shared/auxdata/unknown_root_time.h"	// Get_Milliseconds 0x4A3B40
 
 
 
@@ -787,7 +787,7 @@ void SpaceClientClass::Unknown_7429B0()
 #include "gadget.h"										// 0x65F780: GadgetClass::Process_Input over the view's gadgets, as tsk_login.cpp
 
 #include "..\audio\soundlib.h"
-#include "..\shared\auxdata\delta.h"
+#include "shared/auxdata/delta.h"
 
 // 0x742B60 (in the client's order, after 0x7429B0; no assert line moves)
 int SpaceClientClass::Do_Frame(bool focused)
@@ -4472,7 +4472,7 @@ void Unknown_74CA90(const char *filename)
 		Unknown_BE7D80.push_back(record);
 	}
 }
-#include "..\shared\auxdata\aux_roots_send.h"			// HullPreviewAuxDataClass (0x7518A0)
+#include "shared/auxdata/aux_roots_send.h"			// HullPreviewAuxDataClass (0x7518A0)
 // 0x74D570 (the player is in a group: one of GroupInfo.Members' first five has a name)
 bool SpaceClientClass::Is_In_Group()
 {

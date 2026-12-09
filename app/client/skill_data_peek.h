@@ -15,8 +15,8 @@
 #define __SKILL_DATA_PEEK_H
 
 #include <string>
-#include "..\shared\auxdata\auxdata.h"
-#include "..\shared\auxdata\delta_string.h"
+#include "shared/auxdata/auxdata.h"
+#include "shared/auxdata/delta_string.h"
 #include "shared/duration.h"
 #include "..\shared\g_assert.h"
 

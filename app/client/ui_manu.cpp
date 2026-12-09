@@ -245,7 +245,7 @@ public:
 
 // 0x65EFB0 is GadgetClass::Set_Tooltip (the static above, variadic as gadget.h declares it: the client pops each call's arguments on its own)
 
-#include "..\shared\auxdata\formula_entry.h"	// FormulaEntryClass, UIManuListClass, UIManuComponentsClass, UIManuTechLevelFilterClass (after auxdata.h; it includes aux_manu.h)
+#include "shared/auxdata/formula_entry.h"	// FormulaEntryClass, UIManuListClass, UIManuComponentsClass, UIManuTechLevelFilterClass (after auxdata.h; it includes aux_manu.h)
 
 
 

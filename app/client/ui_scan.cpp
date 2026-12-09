@@ -1,5 +1,5 @@
 // Earth & Beyond client (reconstruction): app\client\ui_scan.cpp, the cockpit's scanner (per the client's asserts)
-#include "..\shared\auxdata\permstr.h"	// PermStringInit: the client's CRT stretch opens with it
+#include "shared/auxdata/permstr.h"	// PermStringInit: the client's CRT stretch opens with it
 #include <string.h>
 #include <string>
 #include "sclient.h"
@@ -535,7 +535,7 @@ void ScannerInterface::Unknown_88(ClientObjectClass *object)
 
 
 #include "shared/auxdata/auxdata.h"
-#include "..\shared\auxdata\aux_faction.h"				// (after auxdata.h, as ui_faction.cpp)
+#include "shared/auxdata/aux_faction.h"				// (after auxdata.h, as ui_faction.cpp)
 #include "cfaction_database.h"
 #include <stdio.h>
 #include "co_player_relationship.h"

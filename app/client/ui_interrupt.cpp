@@ -1,6 +1,6 @@
 // Earth & Beyond client (reconstruction): app\client\ui_interrupt.cpp, the scanner's interrupt progress display.
 // Notes at the end of the file.
-#include "..\shared\auxdata\permstr.h"
+#include "shared/auxdata/permstr.h"
 #include <string>
 #include "ui_interrupt.h"
 #include "ui_scan.h"

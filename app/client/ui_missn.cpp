@@ -16,12 +16,12 @@
 #include "gd_uimesh.h"
 #include "gd_uiback.h"		// UIBackGadget (0x674260)
 #include "assetmgr.h"
-#include "..\shared\auxdata\aux_player.h"	// the player's constructors (0x5C6F10 numbers them; <stdio.h> through aux_roots.h), before ui_missn.h
+#include "shared/auxdata/aux_player.h"	// the player's constructors (0x5C6F10 numbers them; <stdio.h> through aux_roots.h), before ui_missn.h
 #include "ui_missn.h"
-#include "..\shared\auxdata\auxdata.h"
+#include "shared/auxdata/auxdata.h"
 // (the FAIL_IFs' InterfaceMesh is the interface base's +0x84, MeshInterfaceClass::InterfaceMesh: sclient.h)
 
-#include "..\shared\auxdata\aux_roots_types.h"				// DeltaMissionClass (after auxdata.h, as ui_buff.cpp)
+#include "shared/auxdata/aux_roots_types.h"				// DeltaMissionClass (after auxdata.h, as ui_buff.cpp)
 
 
 

@@ -5,7 +5,7 @@
 #include "..\shared\g_assert.h"
 #include "..\shared\money.h"
 #include "inv_trade_render.h"
-#include "..\shared\auxdata\permstr.h"	// (its PermStringInitClass static: 0x68FB10, CRT entry 483)
+#include "shared/auxdata/permstr.h"	// (its PermStringInitClass static: 0x68FB10, CRT entry 483)
 #include "rendobj.h"
 #include "fontmanager.h"
 #include "fontdatabase.h"

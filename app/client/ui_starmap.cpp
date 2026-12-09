@@ -1,6 +1,6 @@
 // Earth & Beyond client (reconstruction): app\client\ui_starmap.cpp, the PDA's star map window. Notes at the end of the file.
 
-#include "..\shared\auxdata\aux_group.h"	// the group constructors (0x7C9650 numbers them); <string.h> through aux_roots.h
+#include "shared/auxdata/aux_group.h"	// the group constructors (0x7C9650 numbers them); <string.h> through aux_roots.h
 #include <string>
 #include "ui_starmap.h"
 #include "sclient.h"
@@ -22,7 +22,7 @@
 #include "..\audio\soundlib.h"
 #include "..\shared\g_assert.h"
 #include "shared/auxdata/auxdata.h"
-#include "..\shared\auxdata\delta_string.h"
+#include "shared/auxdata/delta_string.h"
 #include "..\common\unknown_navlist.h"
 #include "..\..\ww3d2\ww3d.h"
 #include "galaxy_map_pip.h"

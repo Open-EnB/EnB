@@ -1,5 +1,5 @@
 // Earth & Beyond client (reconstruction): app\Client\ui_jobs.cpp. Notes at the end of the file.
-#include "..\shared\auxdata\aux_item.h"	// the item family's constructors (0x5A4A70 numbers them); <stdio.h> through aux_roots.h
+#include "shared/auxdata/aux_item.h"	// the item family's constructors (0x5A4A70 numbers them); <stdio.h> through aux_roots.h
 #include <stdlib.h>
 #include <string.h>
 #include "ui_jobs.h"
@@ -922,7 +922,7 @@ int JobsInterface::Get_Category_Button_ID(int category)
 	return(3);
 }
 
-#include "..\shared\auxdata\permstr.h"	// (its PermStringInitClass static: 0xBE5C14, initialised by 0x5A4B00)
+#include "shared/auxdata/permstr.h"	// (its PermStringInitClass static: 0xBE5C14, initialised by 0x5A4B00)
 
 /*
 ** Reconstruction notes (JB1, 2026-11-09)

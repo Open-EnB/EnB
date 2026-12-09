@@ -1,6 +1,6 @@
 // Earth & Beyond client (reconstruction): app\client\skill_render.cpp, what draws a skill's slot
 // (the client's file per its asserts, 'e:\build\beta\G\app\Client\skill_render.cpp' at 0xB91528). Notes at the end.
-#include "..\shared\auxdata\permstr.h"	// PermStringInit: the client's CRT stretch opens with it
+#include "shared/auxdata/permstr.h"	// PermStringInit: the client's CRT stretch opens with it
 #include <string>
 #include <vector>
 #include "..\shared\g_assert.h"

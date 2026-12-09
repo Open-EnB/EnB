@@ -13,7 +13,7 @@
 #include "shared/auxdata/delta_array.h"
 #include "..\shared\message.h"
 #include "..\shared\g_assert.h"
-#include "..\shared\auxdata\delta_numbering.h"
+#include "shared/auxdata/delta_numbering.h"
 // 0x59BF30
 HullDamageDisplayClass::HullDamageDisplayClass(RenderObjClass *model) :
 	Object(NULL)

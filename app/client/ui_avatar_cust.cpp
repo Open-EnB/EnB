@@ -1,9 +1,9 @@
 // Earth & Beyond client (reconstruction): app\Client\ui_avatar_cust.cpp. Notes at the end of the file.
 #include "sclient.h"
 #include "sbaseview.h"
-#include "..\shared\auxdata\auxdata.h"
+#include "shared/auxdata/auxdata.h"
 #include "shared/auxdata/delta_template.h"
-#include "..\shared\auxdata\delta_money.h"	// Money and its field (auxdata.h does not include it)
+#include "shared/auxdata/delta_money.h"	// Money and its field (auxdata.h does not include it)
 #include "..\packets\pkrecustomize.h"
 #include "..\packets\pkstarbasetow.h"
 #include "ww3d.h"

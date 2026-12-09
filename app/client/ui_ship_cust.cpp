@@ -32,7 +32,7 @@
 #include "local_interface_sort.h"
 #include "..\audio\soundlib.h"
 #include "shared/auxdata/auxdata.h"
-#include "..\shared\auxdata\delta_money.h"	// the money field and delta_template.h (auxdata.h includes neither)
+#include "shared/auxdata/delta_money.h"	// the money field and delta_template.h (auxdata.h includes neither)
 #include "..\shared\auth_product.h"
 
 #include "..\shared\ro_funcs.h"	// Unknown_495FD0, Unknown_496AE0, Unknown_496C00 (ro_funcs.cpp)

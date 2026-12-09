@@ -1,6 +1,6 @@
 // Earth & Beyond client (reconstruction): app\client\ui_faction.cpp, the character info window's faction tab (the client's
 // file per its asserts, 'e:\build\beta\G\app\Client\ui_faction.cpp'). Notes at the end of the file.
-#include "..\shared\auxdata\permstr.h"	// PermStringInit: the client's CRT stretch opens with it
+#include "shared/auxdata/permstr.h"	// PermStringInit: the client's CRT stretch opens with it
 #include <string>
 #include "sclient.h"
 #include "rendobj.h"
@@ -217,8 +217,8 @@ bool FactionInterface::Process_Input(int key)
 }
 
 
-#include "..\shared\auxdata\auxdata.h"
-#include "..\shared\auxdata\aux_player.h"				// (after auxdata.h, as ui_buff.cpp)
+#include "shared/auxdata/auxdata.h"
+#include "shared/auxdata/aux_player.h"				// (after auxdata.h, as ui_buff.cpp)
 
 // A field under root that is set (+0x70), else NULL (auxdata.h's Find_Valid); and one changed since (+0x70 above 1): auxdata.h's Find_Changed
 

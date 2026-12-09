@@ -8,7 +8,7 @@
 #include "gadget.h"
 #include "textgadg.h"
 #include "shared/auxdata/auxdata.h"
-#include "..\shared\auxdata\delta_string.h"
+#include "shared/auxdata/delta_string.h"
 #include "..\shared\unknown_4be9d0.h"
 #include "..\packets\pkpetitionstuck.h"
 #include "..\audio\soundlib.h"

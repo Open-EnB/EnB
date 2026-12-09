@@ -14,8 +14,8 @@
 #include "texture.h"
 #include "wwmath.h"
 #include "..\shared\ro_proxy.h"
-#include "..\shared\auxdata\auxdata.h"
-#include "..\shared\auxdata\lookup.h"
+#include "shared/auxdata/auxdata.h"
+#include "shared/auxdata/lookup.h"
 #include "..\shared\auth_product.h"
 #include "..\shared\ro_funcs.h"	// Unknown_495FD0
 

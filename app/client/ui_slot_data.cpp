@@ -1,6 +1,6 @@
 // Earth & Beyond client (reconstruction): app\client\ui_slot_data.cpp, the slot windows' base (the client's file per its
 // asserts, 'e:\build\beta\G\app\Client\ui_slot_data.cpp' at 0xB8A4F4). Notes at the end of the file.
-#include "..\shared\auxdata\permstr.h"	// PermStringInit: the client's CRT stretch opens with it
+#include "shared/auxdata/permstr.h"	// PermStringInit: the client's CRT stretch opens with it
 #include <stdio.h>
 
 #include "ui_slot_data.h"

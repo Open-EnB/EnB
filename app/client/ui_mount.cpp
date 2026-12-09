@@ -14,7 +14,7 @@
 #include "shared/auxdata/auxdata.h"
 #include "..\shared\message.h"
 #include "..\shared\enbassetmgr.h"
-#include "..\shared\auxdata\delta_numbering.h"
+#include "shared/auxdata/delta_numbering.h"
 #include "..\shared\ro_funcs.h"
 #include "..\common\itemtype.h"	// Get_Mount_Type_Name (0x843440): a mount's type as text
 #include "..\shared\auth_product.h"

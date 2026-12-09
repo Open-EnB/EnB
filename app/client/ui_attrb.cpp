@@ -15,8 +15,8 @@
 #include "..\packets\pkskill.h"
 #include "..\audio\soundlib.h"
 #include "ui_attrb.h"
-#include "..\shared\auxdata\permstr.h"	// (its PermStringInitClass static: 0x5495F0)
-#include "..\shared\auxdata\delta_numbering.h"	// 0x548210 numbers the int field's global
+#include "shared/auxdata/permstr.h"	// (its PermStringInitClass static: 0x5495F0)
+#include "shared/auxdata/delta_numbering.h"	// 0x548210 numbers the int field's global
 
 #include "avatar.h"
 #include "gd_uiback.h"		// UIBackGadget (0x674260)
@@ -24,9 +24,9 @@
 #include "avatar_pip.h"
 #include "co.h"
 #include "..\shared\avatar_desc.h"
-#include "..\shared\auxdata\delta_money.h"	// Money and its field (auxdata.h does not include it)
+#include "shared/auxdata/delta_money.h"	// Money and its field (auxdata.h does not include it)
 #include "shared/auxdata/auxdata.h"
-#include "..\shared\auxdata\delta_string.h"
+#include "shared/auxdata/delta_string.h"
 #include "..\shared\g_assert.h"
 #include "..\common\race.h"		// RaceNames (0xBB06E0)
 #include "ui_experience.h"	// ExperienceBarsClass (+0x8C)

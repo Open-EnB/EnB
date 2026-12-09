@@ -1,6 +1,6 @@
-#include "..\shared\auxdata\permstr.h"	// Earth & Beyond client (reconstruction)
-#include "..\shared\auxdata\aux_manu.h"		// first: the manufacturing lab's and the buff's trees, numbered at start-up (0x6A2C30, 0x6A2CB0, 0x6A2D20)
-#include "..\shared\auxdata\aux_roots_buff.h"
+#include "shared/auxdata/permstr.h"	// Earth & Beyond client (reconstruction)
+#include "shared/auxdata/aux_manu.h"		// first: the manufacturing lab's and the buff's trees, numbered at start-up (0x6A2C30, 0x6A2CB0, 0x6A2D20)
+#include "shared/auxdata/aux_roots_buff.h"
 #include "fastallocator.h"	// the allocator's totals (0x6A1180)
 #include "wwmath.h"
 #include "..\shared\g_assert.h"

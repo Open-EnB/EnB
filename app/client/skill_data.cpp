@@ -2,7 +2,7 @@
 // (the client's file per its asserts, 'e:\build\beta\G\app\Client\skill_data.cpp' at 0xB91300). Notes at the end.
 #include "skill_data.h"
 #include "sclient.h"	// SpaceClientClass (the header above has the views only)
-#include "..\shared\auxdata\aux_skill.h"
+#include "shared/auxdata/aux_skill.h"
 #include "..\shared\auth_product.h"
 #include "skillnam.h"	// SkillNamesDatabase
 // (a line in place of the removed local declaration: the asserts below keep the client's __LINE__ values)

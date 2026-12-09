@@ -10,7 +10,7 @@
 #include "gadget.h"
 #include "gd_scut_proxy.h"
 #include "..\audio\soundlib.h"
-#include "..\shared\auxdata\permstr.h"	// (its PermStringInitClass static 0xBE5E1C, initialised by 0x613680, atexit 0x6136B0)
+#include "shared/auxdata/permstr.h"	// (its PermStringInitClass static 0xBE5E1C, initialised by 0x613680, atexit 0x6136B0)
 #include "..\shared\g_assert.h"
 #include "ini.h"
 #include "co.h"

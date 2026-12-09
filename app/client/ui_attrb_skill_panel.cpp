@@ -15,7 +15,7 @@
 #include "..\packets\pkskill.h"
 #include "..\audio\soundlib.h"
 #include "ui_attrb.h"
-#include "..\shared\auxdata\permstr.h"	// (its PermStringInitClass static: 0x5495F0)
+#include "shared/auxdata/permstr.h"	// (its PermStringInitClass static: 0x5495F0)
 
 #include "avatar.h"
 #include "gd_uiback.h"		// UIBackGadget (0x674260)
@@ -24,8 +24,8 @@
 #include "co.h"
 #include "..\shared\avatar_desc.h"
 #include "..\shared\money.h"
-#include "..\shared\auxdata\auxdata.h"
-#include "..\shared\auxdata\delta_string.h"
+#include "shared/auxdata/auxdata.h"
+#include "shared/auxdata/delta_string.h"
 #include "..\shared\g_assert.h"
 #include "..\common\race.h"		// RaceNames (0xBB06E0)
 #include "..\common\skill_level_availability.h"	// SkillLevelAvailabilityStruct (0x6A5640 returns it; 0x548D60 reads it)

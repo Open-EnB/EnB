@@ -15,7 +15,7 @@
 #include "buff_database.h"
 #include "fontdatabase.h"
 #include "ui_buff.h"
-#include "..\shared\auxdata\permstr.h"	// (its PermStringInitClass static: 0xBE5B64, initialised by 0x561D80)
+#include "shared/auxdata/permstr.h"	// (its PermStringInitClass static: 0xBE5B64, initialised by 0x561D80)
 #include "..\shared\ro_funcs.h"
 #include "gd_buffgadg.h"		// (gd_buffgadg.cpp's gadget and buff values)
 #include "..\shared\auth_product.h"
@@ -178,8 +178,8 @@ void BuffInterface::Remove_Buff(int slot)
 
 #include <string.h>
 #include "shared/auxdata/auxdata.h"
-#include "..\shared\auxdata\delta_string.h"
-#include "..\shared\auxdata\aux_buff.h"				// (after auxdata.h, as ui_cpit.cpp)
+#include "shared/auxdata/delta_string.h"
+#include "shared/auxdata/aux_buff.h"				// (after auxdata.h, as ui_cpit.cpp)
 #include "co.h"
 #include "tooltip.h"
 #include "..\input\input.h"
