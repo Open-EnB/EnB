@@ -1059,8 +1059,7 @@
    "inline-helper app/client/camctrl_pland.cpp:22 Unknown_Rotate"
   ],
   "0x799E40": [
-   "inline-layer app/client/camera_manager.cpp:232 CameraManagerClass::Unknown_799DA0",
-   "inline-layer app/client/sclient.h:211 Get_Tractor_Target_ID"
+   "inline-layer app/client/camera_manager.cpp:232 CameraManagerClass::Unknown_799DA0"
   ],
   "0x79E300": [
    "dead-read app/client/co_data.h:65 Get",
@@ -1391,13 +1390,13 @@
    "direct-read": {
     "error": 0,
     "evidenced": 0,
-    "exact": 0,
+    "exact": 1,
     "free": 0,
     "gains": 0,
     "holds": 0,
     "marked": 0,
     "measured": 0,
-    "rows": 1
+    "rows": 2
    },
    "inline-depth": {
     "error": 0,
@@ -1424,13 +1423,13 @@
    "inline-layer": {
     "error": 0,
     "evidenced": 0,
-    "exact": 19,
+    "exact": 18,
     "free": 0,
     "gains": 0,
     "holds": 0,
-    "marked": 12,
+    "marked": 11,
     "measured": 0,
-    "rows": 28
+    "rows": 27
    },
    "interim-forwarder": {
     "error": 0,
@@ -1788,7 +1787,6 @@
   {"address": null, "exact": false, "file": "app/wwudp/cordcon.cpp", "found": "code: inline in a .cpp, no client address", "function": "CordCon::Cord_Put", "held": ["0x8551F0"], "kind": "inline-helper", "lines": [967], "marked": {"holds": ["0x8551F0"], "kind": "inline-helper", "lines": [967]}, "size": 0, "source": "inline int __stdcall CordCon::Cord_Put(unsigned char *out, unsigned char value)", "status": "unmeasured (not mechanically removable)"},
   {"address": null, "exact": false, "file": "app/wwudp/cordmgr.cpp", "found": "code: inline in a .cpp, no client address", "function": "Cord_Put_Short", "held": ["0x85A220"], "kind": "inline-helper", "lines": [32], "marked": {"holds": ["0x85A220"], "kind": "inline-helper", "lines": [32]}, "size": 0, "source": "static inline void Cord_Put_Short(unsigned char *p, unsigned short value)", "status": "unmeasured (not mechanically removable)"},
   {"address": null, "exact": false, "file": "app/wwudp/cordmgr.cpp", "found": "code: inline in a .cpp, no client address", "function": "Cord_Put_Long", "held": ["0x85A220"], "kind": "inline-helper", "lines": [33], "marked": {"holds": ["0x85A220"], "kind": "inline-helper", "lines": [33]}, "size": 0, "source": "static inline void Cord_Put_Long(unsigned char *p, unsigned long value)", "status": "unmeasured (not mechanically removable)"},
-  {"address": "0x799E40", "exact": true, "file": "app/client/sclient.h", "found": "comment: D302 mark", "function": "Get_Tractor_Target_ID", "held": ["0x799E40"], "kind": "inline-layer", "lines": [211], "marked": {"holds": ["0x799E40"], "kind": "inline-layer", "lines": [211]}, "size": 4170, "source": "+0x13B4; the getter: one inline layer at camera_manager.cpp's 0x799E40 bit 15 lookup (its Get_Avatar / Unknown_24 vtable registers)\t// device (D302): inline-layer, holds 0x799E40 (Client->TractorTargetID read directly loses it; no client na", "status": "unmeasured (not mechanically removable)"},
   {"address": "0x71B1F0", "exact": true, "file": "app/client/control_keys_manager.cpp", "found": "comment: D302 mark", "function": "ControlKeysManager::Load_Key_Definitions", "held": ["0x71B1F0", "0x71DCE0", "0x71BCE0", "0x71F280", "0x71F110", "0x71F180", "0x7207E0", "0x71CD60"], "kind": "inline-layer", "lines": [374], "marked": {"holds": ["0x71B1F0", "0x71BCE0", "0x71CD60", "0x71DCE0", "0x71F110", "0x71F180", "0x71F280", "0x7207E0"], "kind": "inline-layer", "lines": [374]}, "size": 2720, "source": "NAME 2: what it holds; an inline layer over the hash_map (implicit constructor): Load_Key_Definitions calls hash_map() 0x71DCE0 out of line only through one\t// device (D302): inline-layer, holds 0x71B1F0 0x71DCE0 0x71BCE0 0x71F280 0x71F110 ", "status": "unmeasured (not mechanically removable)"},
   {"address": "0x69B5E0", "exact": true, "file": "app/client/sbaseview.cpp", "found": "comment", "function": "StarbaseViewClass::Init", "kind": "inline-layer", "lines": [126], "size": 2235, "source": "(exact: trade / group get Get_Client(), whose inline layer gives the client's push-before-lea order and store", "status": "client-evidenced: accessor: Get_Client() in the client's own assert strings ('!Get_Client()', 'Get_Client()->Get_Mode')"},
   {"address": "0x5A69B0", "exact": true, "file": "app/client/ui_line_display.cpp", "found": "comment", "function": "LineDisplayInterface::Update_Render", "kind": "inline-layer", "lines": [316], "size": 1792, "source": "0x5A69B0: the chat test reads the client through Get_Client() (the inline accessor's budget keeps insert(P, x) 0x5A8DD0 out of line, as the client)", "status": "unmeasured (not mechanically removable)"},
@@ -1816,6 +1814,7 @@
   {"address": null, "exact": false, "file": "app/common/item_info.h", "found": "comment", "function": "Get_Activated_Effects", "held": ["0x527F40"], "kind": "inline-layer", "lines": [122], "size": 0, "source": "NAME 3 agree qwen+sonnet: its member; an inline layer the client spends budget on", "status": "unmeasured (not mechanically removable)"},
   {"address": null, "exact": false, "file": "app/common/item_info.h", "found": "comment", "function": "Get_Equip_Effects", "held": ["0x527F40"], "kind": "inline-layer", "lines": [123], "size": 0, "source": "NAME 2: its member; an inline layer the client spends budget on", "status": "unmeasured (not mechanically removable)"},
   {"address": null, "exact": false, "file": "app/shared/time_string_format.h", "found": "comment: D302 mark", "function": "Start", "held": ["0x4FE890", "0x4FF940"], "kind": "inline-layer", "lines": [26], "marked": {"holds": ["0x4FE890", "0x4FF940"], "kind": "inline-layer", "lines": [26]}, "size": 0, "source": "device (D302): inline-layer, holds 0x4FE890 0x4FF940; Format's state reset: an inline layer of its own (0x4FE890 stores Started as an immediate and calls", "status": "unmeasured (not mechanically removable)"},
+  {"address": "0x799E40", "exact": true, "file": "app/client/sclient.h", "found": "comment", "function": "Get_Tractor_Target_ID", "kind": "direct-read", "lines": [211], "size": 4170, "source": "+0x13B4; the getter: one inline layer at camera_manager.cpp's 0x799E40 bit 15 lookup (its Get_Avatar / Unknown_24 vtable registers)\t// (a one-member accessor, real code: lever 3, D246 2026-12-09, provisional; 0x799E40 needs it: Client->Trac", "status": "unmeasured (not mechanically removable)"},
   {"address": "0x851AE0", "exact": false, "file": "app/wwudp/cordcon.cpp", "found": "comment", "function": "CordCon::handlePacket", "kind": "direct-read", "lines": [968], "size": 6784, "source": "The block's type and fragment-index bytes (handlePacket) are read by memcpy into their locals: the client's inline budget needs both reads to spend as a call does (only then does CordMessage's scalar deleting dtor 0x84F1D0 stay out of line ", "status": "unmeasured (not mechanically removable)"},
   {"address": "0x5790C0", "exact": true, "file": "app/client/ui_combobox.cpp", "found": "comment", "function": "ComboboxInterface::Init", "kind": "class-view", "lines": [205], "size": 3264, "source": "the ArrowButton registration reads the view through Get_View(): its inline expansion spends the budget so Style == \"Combo01\" calls compare(II PBD I) out of line as the client (&Style in ebx, the scale in ebp)", "status": "unmeasured (not mechanically removable)"},
   {"address": null, "exact": false, "file": "app/client/unknown_signalbase.h", "found": "code: matchaudit class-view", "function": "", "kind": "class-view", "lines": [21], "size": 0, "source": "CallbackClass (also app/shared/callback_manager.h)", "status": "unmeasured (not mechanically removable)"},

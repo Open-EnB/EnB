@@ -13,8 +13,8 @@ Rows: 396. Ledger pairs a measured device holds: 126.
 | volatile-read | 2 | 2 | 0 | 0 | 0 | 0 | 0 | 0 | 2 |
 | copy-operator | 31 | 25 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | inline-helper | 164 | 3 | 0 | 0 | 0 | 0 | 0 | 0 | 84 |
-| inline-layer | 28 | 19 | 0 | 0 | 0 | 0 | 0 | 0 | 12 |
-| direct-read | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| inline-layer | 27 | 18 | 0 | 0 | 0 | 0 | 0 | 0 | 11 |
+| direct-read | 2 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | class-view | 5 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | interim-forwarder | 1 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 1 |
 | budget-other | 31 | 22 | 0 | 0 | 0 | 0 | 0 | 0 | 4 |
@@ -358,7 +358,6 @@ Rows: 396. Ledger pairs a measured device holds: 126.
 | inline-helper | app/wwudp/cordcon.cpp | CordCon::Cord_Put | - (not exact) | 0 | 967 | code: inline in a .cpp, no client address | inline-helper holds 0x8551F0 |
 | inline-helper | app/wwudp/cordmgr.cpp | Cord_Put_Short | - (not exact) | 0 | 32 | code: inline in a .cpp, no client address | inline-helper holds 0x85A220 |
 | inline-helper | app/wwudp/cordmgr.cpp | Cord_Put_Long | - (not exact) | 0 | 33 | code: inline in a .cpp, no client address | inline-helper holds 0x85A220 |
-| inline-layer | app/client/sclient.h | Get_Tractor_Target_ID | 0x799E40 | 4170 | 211 | comment: D302 mark | inline-layer holds 0x799E40 |
 | inline-layer | app/client/control_keys_manager.cpp | ControlKeysManager::Load_Key_Definitions | 0x71B1F0 | 2720 | 374 | comment: D302 mark | inline-layer holds 0x71B1F0 0x71BCE0 0x71CD60 0x71DCE0 |
 | inline-layer | app/client/sbaseview.cpp | StarbaseViewClass::Init | 0x69B5E0 | 2235 | 126 | comment | - |
 | inline-layer | app/client/ui_line_display.cpp | LineDisplayInterface::Update_Render | 0x5A69B0 | 1792 | 316 | comment | - |
@@ -386,6 +385,7 @@ Rows: 396. Ledger pairs a measured device holds: 126.
 | inline-layer | app/common/item_info.h | Get_Activated_Effects | - (not exact) | 0 | 122 | comment | - |
 | inline-layer | app/common/item_info.h | Get_Equip_Effects | - (not exact) | 0 | 123 | comment | - |
 | inline-layer | app/shared/time_string_format.h | Start | - (not exact) | 0 | 26 | comment: D302 mark | inline-layer holds 0x4FE890 0x4FF940 |
+| direct-read | app/client/sclient.h | Get_Tractor_Target_ID | 0x799E40 | 4170 | 211 | comment | - |
 | direct-read | app/wwudp/cordcon.cpp | CordCon::handlePacket | 0x851AE0 (not exact) | 6784 | 968 | comment | - |
 | class-view | app/client/ui_combobox.cpp | ComboboxInterface::Init | 0x5790C0 | 3264 | 205 | comment | - |
 | class-view | app/client/unknown_signalbase.h |  | - (not exact) | 0 | 21 | code: matchaudit class-view | - |
@@ -756,7 +756,7 @@ Rows: 396. Ledger pairs a measured device holds: 126.
 | 0x782200 | dead-read app/client/avatar.cpp:1719 AvatarClass::Update_Gesture_State |
 | 0x78E330 | auto-inline app/client/nlp.cpp:18 Unknown_78E190 |
 | 0x794A90 | inline-helper app/client/camctrl_pland.cpp:22 Unknown_Rotate |
-| 0x799E40 | inline-layer app/client/camera_manager.cpp:232 CameraManagerClass::Unknown_799DA0; inline-layer app/client/sclient.h:211 Get_Tractor_Target_ID |
+| 0x799E40 | inline-layer app/client/camera_manager.cpp:232 CameraManagerClass::Unknown_799DA0 |
 | 0x79E300 | dead-read app/client/co_data.h:65 Get; dead-read app/shared/data_binder.h:112 Bind |
 | 0x79E8B0 | dead-read app/client/co_data.h:65 Get; dead-read app/shared/data_binder.h:112 Bind |
 | 0x79EC90 | dead-read app/client/co_data.h:65 Get; dead-read app/shared/data_binder.h:112 Bind |
