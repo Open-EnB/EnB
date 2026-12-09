@@ -9,7 +9,7 @@
 #include "..\..\ww3d2\intersec.h"
 #include "..\shared\enbassetmgr.h"
 
-#include "..\shared\auxdata\aux_roots_types.h"	// WW3DLightAttenuationType, its String_To_Value (0x82F180) / Value_To_String (0x82F1D0)
+// WW3DLightAttenuationType is unknown_82ecb0.h's: the client's unknown_82ecb0 object has no _PermStringInit / <string> initialiser
 
 // 0xBA89C8: attenuation type names for String_To_Value / Value_To_String
 static const char *LightAttenuationTypeNames[] = {	// NAME 3 agree qwen+sonnet; was Unknown_BA89C8: neutral (D10)
