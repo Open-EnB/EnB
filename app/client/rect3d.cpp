@@ -123,7 +123,7 @@ void Rectangle3DClass::Notify_Removed(SceneClass *scene)
 	RenderObjClass::Notify_Removed(scene);
 }
 
-void Rectangle3DClass::Set_Color(const Vector4 &color)
+void Rectangle3DClass::Set_Color(Vector4 &color)
 {
 	Change_Vertex_Color(0, color, 0);
 	Change_Vertex_Color(1, color, 0);

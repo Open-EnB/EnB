@@ -36,7 +36,7 @@ public:
 	virtual void Notify_Added(SceneClass *scene);				// 0x6E29C0: registered for frame updates
 	virtual void Notify_Removed(SceneClass *scene);				// 0x6E29F0
 
-	void Set_Color(const Vector4 &color);						// 0x6E2A20: the four vertices' color  // NAME 3 agree qwen+sonnet: what it does
+	void Set_Color(Vector4 &color);						// 0x6E2A20: the four vertices' color  // NAME 5 thunk probable [color 3 agree]: non-const Vector4 & on order
 	void Set_Rect(const Vector4 &rect);							// 0x6E2A90: the four vertices moved to rect  // NAME 3 agree qwen+sonnet: what it does
 };
 

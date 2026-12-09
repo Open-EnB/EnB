@@ -54,7 +54,7 @@ void Rectangle2DClass::Set_Screen_Position(const Vector2 &position)  // NAME 3 a
 	Set_Transform(Matrix3D(1, 0, 0, x, 0, 1, 0, y, 0, 0, 1, 0));
 }
 
-void Rectangle2DClass::Set_Size(const Vector2 &size)  // NAME 3 agree qwen+sonnet [size 2]
+void Rectangle2DClass::Set_Size(Vector2 &size)  // NAME 3 agree qwen+sonnet [size 2]
 {
 	float w = WWMath::Clamp(size.X) * 2;
 	float h = WWMath::Clamp(size.Y) * 2;
@@ -64,7 +64,7 @@ void Rectangle2DClass::Set_Size(const Vector2 &size)  // NAME 3 agree qwen+sonne
 	Set_Dirty();
 }
 
-void Rectangle2DClass::Set_Color(const Vector4 &color)  // NAME 3 agree qwen+sonnet [color 2]
+void Rectangle2DClass::Set_Color(Vector4 &color)  // NAME 3 agree qwen+sonnet [color 2]
 {
 	Change_Vertex_Color(0, color, 0);
 	Change_Vertex_Color(1, color, 0);

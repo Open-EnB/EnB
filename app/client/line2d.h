@@ -36,7 +36,7 @@ public:
 
 
 	// A line is placed by its two points: its base's position and size setters assert.
-	virtual void Set_Size(const Vector2 &size) { G_ASSERT(0); }							// 0x6DF980 (line 39)
+	virtual void Set_Size(Vector2 &size) { G_ASSERT(0); }							// 0x6DF980 (line 39)  // NAME 2 builder [size 2 builder]
 	virtual void Set_Screen_Position(const Vector2 &position) { G_ASSERT(0); }				// 0x6DF9B0 (line 40)
 };
 
