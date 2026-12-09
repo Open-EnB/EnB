@@ -1,0 +1,2030 @@
+# FB1, run 2026-12-09 (Fable 5.2, high effort): UnknownDistortionClass::Unknown_Render_Distortion 0x9961E0
+# (ww3d2/unknown_distortion.cpp). The lab specs of the round (tools/re/lab.py; FLAGS '/GX- /D USE_WWSHADE'), one
+# section per batch with its hypothesis as written before the run, and the helpers that measured them.
+#
+# KEPT IN THE TREE (346fc635e: the index loop with `int next`, index_count after the three Reset_Active, the
+# Matrix4(view) device removed, the dead indices.Count() still there and marked). Official measure (trybatch.py
+# base --slots): before res 124 regs 65 raw 817 frame 0x1f4/0x208 rows 1565/1561; kept res 2 regs 2 raw 683 frame
+# 0x1f0/0x208 rows 1561/1561.
+#
+# NOT KEPT (the diff at the end of this file, on top of 346fc635e): res 0 regs 0 raw 324 frame 0x208/0x208 rows
+# 1561/1561, every instruction the client's, each of our frame symbols on ONE client slot, 242 of 661 frame
+# references in another slot. That form reaches res 0 / regs 0 ONLY with a SNAPSHOT_SAY after the projection
+# restore: the client has one inline unit without code after the view restore (the last Transpose's Vector4() out
+# of line, ??_H at 0x9979A3), and once the screen-space part is one block the dead indices.Count() no longer holds
+# that unit (batch 27: 1547 instructions for 1561), nor does any spelling before the view restore (batch 25). The
+# SNAPSHOT_SAY's text and place are invented, so it is a new inline-budget spender: the coordinator refused it
+# (D302: no new device of any kind; the function is dead in retail and holds no pair), and the three commits that
+# carried the form (block + clip0 + scale + SNAPSHOT_SAY; uv0 / uv1 /= + pixel1 + corner0 first; the D302 mark) were
+# dropped from wt/FB1. What stays true for a later round: the form below is the client's code if the client's own
+# statement after the view restore is found; without a spender it compiles to 1547 instructions (res about 186).
+#
+# Results by batch (res~ = masked rows of slotdelta.py, 14 of them noise; raw = rows with another frame offset,
+# strict.py; 1547 instructions = the last Transpose's Vector4() inlined, i.e. the inline unit after the view
+# restore lost):
+#  b1  key shifts (64): one code. Not a key % 64 tie.
+#  b2  blocks / declaration order: index_count after the three Reset_Active gives the store order at 0x99729A (-3
+#      rows); declaration order changes nothing.
+#  b3  natural corner order: nothing (masked).
+#  b4  diagnostics (dead reads, not kept): slots are ordered by reference density, the densest nearest esp; an
+#      address-taken local lives for its whole block.
+#  b5  330 index-loop forms: `int next = j * nx + i + 1;` passed to the third and fourth Add makes the loop the
+#      client's (124 -> 6 rows); unsigned short locals are worse; an explicit running row base is not needed.
+#  b6  block x devices: with the loop right the Matrix4(view) device is not needed; a block from `Matrix4
+#      identity(true);` to the projection restore gives the frame 0x208 and the accessors their own slots.
+#  b7  SNAPSHOT_SAY positions: one after the view restore (anywhere) = the dead indices.Count(); before the draw:
+#      nothing.
+#  b8  clamp spellings (a1-a5, n1/n2, f1/f2, o1-o3, m1, e1/e2): nothing.
+#  b9  aggregates: int clip0[2] (= Vector2i) removes the last 2 masked rows (store of cx1 - x0 at 0x9965CB);
+#      Vector2 scale moves many slots onto the client's.
+#  b10 uv0 / uv1 / scale / pairs declared at the top: same code or worse.
+#  b11 larger aggregates (int[4], RECT, sizes): worse.
+#  b13 128 key shifts (i enumerators before copy i): one code.
+#  b14 diagnostics: one more reference to `up` swaps the groups of left / up.
+#  b15 uv0 / uv1 built in place and divided with /=: the client's operands at 0x9965D2-0x996648 (raw 373 -> 343).
+#  b16 x pairs: int pixel1[2] for x1 / y1 with /= : raw 236. su / sv as two floats, cx0 / cy0 as two ints: worse.
+#  b17 natural Get_Translation order (corner0 first): raw 242 but a consistent slot swap (the swapped order
+#      matched six stores only); other spellings of the corner sums change the code.
+#  b18 corner declaration order, value-returning Get_Translation: nothing / other code.
+#  b19 names (swapped, renamed, long): nothing. The ties are not broken by names.
+#  b20 second corner as a copy of the first: other code (the client reads the translation twice).
+#  b21 unused / static locals: nothing.
+#  b22 nested ifs for the early returns: nothing (a plain block around the body loses the unit).
+#  b23 diagnostics: two or more hot volatile locals flip corner0 / corner1: equal-density slots are ordered by an
+#      unstable sort over the slot population.
+#  b24 spellings of left / up / offset / scale / uv0 / uv1 / uv: same code, or 1547 (an inline unit before the
+#      view restore undoes the one SNAPSHOT_SAY).
+#  b25 the same without the SNAPSHOT_SAY: all 1547. No spelling before the view restore replaces it.
+#  b26 chains of named register locals: 1547 / 1549 (they move the inline budget too).
+#  b27 the dead indices.Count() inside the block: 1547. It no longer holds the unit; two SNAPSHOT_SAYs = one.
+#  b28 a unit before the view restore with 2, 3 or 4 SNAPSHOT_SAYs after it: the client's code again, raw 242, in
+#      all 52 forms. The slot assignment does not move with any of them.
+#
+# Left (the client's slots, offsets from the return address; ours in brackets):
+#   corner0 -220 / corner1 -208 [swapped]; left + T(-left - up) + scale + lock x2 + the second temporaries of the
+#   two late Transposes at -440 [left + T + offset + the third temporaries of all seven at -504]; up + pixel1 + uv1
+#   + the first late temporaries at -412 [up with scale / lock at -428, pixel1 / uv1 at -408]; the first three
+#   Vector3 temporaries of the corner sums with the THIRD Transpose temporaries at -520 [with the fourth]; offset
+#   with the fourth at -500 [with the third]. The client may hold x1 / y1, su / sv, cx0 / cy0 as plain scalars
+#   sub-allocated at +0 / +4 of a freed 12-byte slot; in our compile only the 8-byte objects get there.
+
+# ====================================================================================================
+# b0.py
+# ====================================================================================================
+CLASS, FUNC, ADDRESS, LENGTH = 'UnknownDistortionClass', 'Unknown_Render_Distortion', 0x9961E0, 0x1A67
+FILE = 'ww3d2/unknown_distortion.cpp'
+FLAGS = '/GX- /D USE_WWSHADE'
+PRE = '#define protected public\n#define private public\n'
+U = None
+
+# function-scope accessors (BG3 h2)
+OPEN = ("\t{\n\t\tDynamicVBAccessClass vb_access(", "\t//{\n\t\tDynamicVBAccessClass vb_access(")
+CLOSE = ("\t\tDX8Wrapper::Set_Transform(D3DTS_PROJECTION, projection);\n\t}\n",
+         "\t\tDX8Wrapper::Set_Transform(D3DTS_PROJECTION, projection);\n\t//}\n")
+FORMS = {
+    'h2': [OPEN, CLOSE],
+}
+
+# ====================================================================================================
+# b1.py
+# ====================================================================================================
+CLASS, FUNC, ADDRESS, LENGTH = 'UnknownDistortionClass', 'Unknown_Render_Distortion', 0x9961E0, 0x1A67
+FILE = 'ww3d2/unknown_distortion.cpp'
+FLAGS = '/GX- /D USE_WWSHADE'
+PRE = '#define protected public\n#define private public\n'
+
+# Batch 1. HYPOTHESIS: the scalar slot order of the frame (and maybe the index loop's registers) are c2 key % 64
+# ties (workflow.md 3.4, "The pads and the key residue"): the same source at the 64 key shifts gives different
+# frames. Each copy is preceded by an enum of 1 enumerator, so copy i sits (c + 1) * i keys later (c = the keys one
+# copy consumes); with c + 1 odd the 64 copies cover every shift.
+OPEN = ("\t{\n\t\tDynamicVBAccessClass vb_access(", "\t//{\n\t\tDynamicVBAccessClass vb_access(")
+CLOSE = ("\t\tDX8Wrapper::Set_Transform(D3DTS_PROJECTION, projection);\n\t}\n",
+         "\t\tDX8Wrapper::Set_Transform(D3DTS_PROJECTION, projection);\n\t//}\n")
+FORMS = {}
+import sys
+N = 64
+for i in range(N):
+    FORMS['b%02d' % i] = [('@PRE', 'enum { zzb_%d };' % i)]
+for i in range(N):
+    FORMS['h%02d' % i] = [('@PRE', 'enum { zzh_%d };' % i), OPEN, CLOSE]
+
+# ====================================================================================================
+# b2.py
+# ====================================================================================================
+CLASS, FUNC, ADDRESS, LENGTH = 'UnknownDistortionClass', 'Unknown_Render_Distortion', 0x9961E0, 0x1A67
+FILE = 'ww3d2/unknown_distortion.cpp'
+FLAGS = '/GX- /D USE_WWSHADE'
+PRE = '#define protected public\n#define private public\n'
+
+# Batch 2. HYPOTHESIS: the frame's slot order follows the block that holds the accessors (what else lives in it: the
+# loop bodies' locals stop sharing with them) and the declaration order of tie pairs; the store order of r43 is
+# index_count declared after the three Reset_Active calls.
+OPEN = ("\t{\n\t\tDynamicVBAccessClass vb_access(", "\t//{\n\t\tDynamicVBAccessClass vb_access(")
+CLOSE = ("\t\tDX8Wrapper::Set_Transform(D3DTS_PROJECTION, projection);\n\t}\n",
+         "\t\tDX8Wrapper::Set_Transform(D3DTS_PROJECTION, projection);\n\t//}\n")
+
+
+ST = "\tstatic DynamicVectorClass<Vector3> verts;\n\tstatic DynamicVectorClass<Vector2> uvs;\n\tstatic DynamicVectorClass<unsigned short> indices;\n"
+
+
+def blk(anchor, st=False):
+    if st:
+        return [OPEN, (ST, ''), (anchor, ST + '{\n' + anchor)]
+    return [OPEN, (anchor, '{\n' + anchor)]
+
+
+G = {
+    'g0': [],
+    'g1': blk("\tfor (i = 0; i < vertex_count; i++) {\n\t\tVector2 uv = uvs[i];"),
+    'g2': blk("\tint row1 = 1;"),
+    'g3': blk("\tint i, j;"),
+    'g4': blk("\tint vertex_count = nx * ny;"),
+    'g5': blk("\tint nx = sw >> 3;", True),
+    'g6': blk("\tMatrix4 identity(true);", True),
+    'h2': [OPEN, CLOSE],
+}
+CS = ("\tVector3 corner0;\n\tVector3 corner1;", "\tVector3 corner1;\n\tVector3 corner0;")
+WH = ("\tint width, height, bits;", "\tint height, width, bits;")
+IC = [("\tint index_count = (nx - 1) * 6 * (ny - 1);\n", ""),
+      ("\tindices.Reset_Active();\n", "\tindices.Reset_Active();\n\tint index_count = (nx - 1) * 6 * (ny - 1);\n")]
+SC = [("\tfloat su = (float)sw / w;\n\tfloat sv = (float)sh / h;", "\tVector2 scale((float)sw / w, (float)sh / h);"),
+      ("(uv.X - uv0.X) * su)", "(uv.X - uv0.X) * scale.X)"), ("(uv.Y - uv0.Y) * sv)", "(uv.Y - uv0.Y) * scale.Y)")]
+P = {'': [], 'cs': [CS], 'wh': [WH], 'cswh': [CS, WH], 'ic': IC, 'sc': SC}
+FORMS = {}
+for g in G:
+    for p in P:
+        FORMS[g + ('_' + p if p else '')] = G[g] + P[p]
+
+# ====================================================================================================
+# b3.py
+# ====================================================================================================
+CLASS, FUNC, ADDRESS, LENGTH = 'UnknownDistortionClass', 'Unknown_Render_Distortion', 0x9961E0, 0x1A67
+FILE = 'ww3d2/unknown_distortion.cpp'
+FLAGS = '/GX- /D USE_WWSHADE'
+PRE = '#define protected public\n#define private public\n'
+
+# Batch 3. HYPOTHESIS: corner0 / corner1 in natural order (first stored = lower slot, as the client), with
+# batch 2's forms and their frame tables. Batch 2 was: the frame's slot order follows the block that holds the accessors (what else lives in it: the
+# loop bodies' locals stop sharing with them) and the declaration order of tie pairs; the store order of r43 is
+# index_count declared after the three Reset_Active calls.
+OPEN = ("\t{\n\t\tDynamicVBAccessClass vb_access(", "\t//{\n\t\tDynamicVBAccessClass vb_access(")
+CLOSE = ("\t\tDX8Wrapper::Set_Transform(D3DTS_PROJECTION, projection);\n\t}\n",
+         "\t\tDX8Wrapper::Set_Transform(D3DTS_PROJECTION, projection);\n\t//}\n")
+
+
+ST = "\tstatic DynamicVectorClass<Vector3> verts;\n\tstatic DynamicVectorClass<Vector2> uvs;\n\tstatic DynamicVectorClass<unsigned short> indices;\n"
+
+
+def blk(anchor, st=False):
+    if st:
+        return [OPEN, (ST, ''), (anchor, ST + '{\n' + anchor)]
+    return [OPEN, (anchor, '{\n' + anchor)]
+
+
+G = {
+    'g0': [],
+    'g1': blk("\tfor (i = 0; i < vertex_count; i++) {\n\t\tVector2 uv = uvs[i];"),
+    'g2': blk("\tint row1 = 1;"),
+    'g3': blk("\tint i, j;"),
+    'g4': blk("\tint vertex_count = nx * ny;"),
+    'g5': blk("\tint nx = sw >> 3;", True),
+    'g6': blk("\tMatrix4 identity(true);", True),
+    'h2': [OPEN, CLOSE],
+}
+CS = ("\tVector3 corner0;\n\tVector3 corner1;", "\tVector3 corner1;\n\tVector3 corner0;")
+WH = ("\tint width, height, bits;", "\tint height, width, bits;")
+IC = [("\tint index_count = (nx - 1) * 6 * (ny - 1);\n", ""),
+      ("\tindices.Reset_Active();\n", "\tindices.Reset_Active();\n\tint index_count = (nx - 1) * 6 * (ny - 1);\n")]
+SC = [("\tfloat su = (float)sw / w;\n\tfloat sv = (float)sh / h;", "\tVector2 scale((float)sw / w, (float)sh / h);"),
+      ("(uv.X - uv0.X) * su)", "(uv.X - uv0.X) * scale.X)"), ("(uv.Y - uv0.Y) * sv)", "(uv.Y - uv0.Y) * scale.Y)")]
+NAT = ("\tTransform.Get_Translation(&corner1);\n\tTransform.Get_Translation(&corner0);", "\tTransform.Get_Translation(&corner0);\n\tTransform.Get_Translation(&corner1);")
+P = {'': [], 'nat': [NAT], 'ic': IC, 'icnat': IC + [NAT]}
+FORMS = {}
+for g in G:
+    for p in P:
+        FORMS[g + ('_' + p if p else '')] = G[g] + P[p]
+
+# ====================================================================================================
+# b4.py
+# ====================================================================================================
+CLASS, FUNC, ADDRESS, LENGTH = 'UnknownDistortionClass', 'Unknown_Render_Distortion', 0x9961E0, 0x1A67
+FILE = 'ww3d2/unknown_distortion.cpp'
+FLAGS = '/GX- /D USE_WWSHADE'
+PRE = '#define protected public\n#define private public\n'
+
+# Batch 4 (diagnostic, D272: none of these is a candidate form). HYPOTHESIS: the slot order of the address-taken
+# locals is a sort by reference count: one more out-of-line use of a local moves its slot. Batch 2 was: the frame's slot order follows the block that holds the accessors (what else lives in it: the
+# loop bodies' locals stop sharing with them) and the declaration order of tie pairs; the store order of r43 is
+# index_count declared after the three Reset_Active calls.
+OPEN = ("\t{\n\t\tDynamicVBAccessClass vb_access(", "\t//{\n\t\tDynamicVBAccessClass vb_access(")
+CLOSE = ("\t\tDX8Wrapper::Set_Transform(D3DTS_PROJECTION, projection);\n\t}\n",
+         "\t\tDX8Wrapper::Set_Transform(D3DTS_PROJECTION, projection);\n\t//}\n")
+
+
+ST = "\tstatic DynamicVectorClass<Vector3> verts;\n\tstatic DynamicVectorClass<Vector2> uvs;\n\tstatic DynamicVectorClass<unsigned short> indices;\n"
+
+
+def blk(anchor, st=False):
+    if st:
+        return [OPEN, (ST, ''), (anchor, ST + '{\n' + anchor)]
+    return [OPEN, (anchor, '{\n' + anchor)]
+
+
+G = {
+    'g0': [],
+    'g1': blk("\tfor (i = 0; i < vertex_count; i++) {\n\t\tVector2 uv = uvs[i];"),
+    'g2': blk("\tint row1 = 1;"),
+    'g3': blk("\tint i, j;"),
+    'g4': blk("\tint vertex_count = nx * ny;"),
+    'g5': blk("\tint nx = sw >> 3;", True),
+    'g6': blk("\tMatrix4 identity(true);", True),
+    'h2': [OPEN, CLOSE],
+}
+GT = "\tTransform.Get_Translation(&corner1);\n\tTransform.Get_Translation(&corner0);"
+GD = "\tWW3D::Get_Device_Resolution(width, height, bits, windowed);\n"
+P = {
+    'c1x2': [(GT, GT + "\n\tTransform.Get_Translation(&corner1);")],
+    'c0x2': [(GT, GT + "\n\tTransform.Get_Translation(&corner0);")],
+    'gdx2': [(GD, GD + GD)],
+    'descx': [("\tback_buffer->Get_Description(desc);\n", "\tback_buffer->Get_Description(desc);\n\tback_buffer->Get_Description(desc);\n")],
+    's1x': [("\tcamera.Project(screen1, corner1);\n", "\tcamera.Project(screen1, corner1);\n\tcamera.Project(screen1, corner1);\n")],
+    's0x': [("\tcamera.Project(screen0, corner0);\n", "\tcamera.Project(screen0, corner0);\n\tcamera.Project(screen0, corner0);\n")],
+}
+FORMS = {}
+for g in ('g0', 'h2'):
+    for p in P:
+        FORMS[g + '_' + p] = G[g] + P[p]
+
+# ====================================================================================================
+# b5.py
+# ====================================================================================================
+CLASS, FUNC, ADDRESS, LENGTH = 'UnknownDistortionClass', 'Unknown_Render_Distortion', 0x9961E0, 0x1A67
+FILE = 'ww3d2/unknown_distortion.cpp'
+FLAGS = '/GX- /D USE_WWSHADE'
+PRE = '#define protected public\n#define private public\n'
+
+# Batch 5. HYPOTHESIS: the index loop's Adds 3 and 4 take a NAMED unsigned short local (the const reference binds to
+# the variable, no temporary): VC6 then re-materialises its value at each store (client: lea ecx, [ebx + ebp] twice,
+# after the grow check) instead of holding a CSE in a callee-saved register, which leaves ebp to the row base.
+# Adds 1, 2 / 5 and 6 compute before the grow check (temporaries or held locals). Grid: which of the four corner
+# indices are named, their type, their spellings, with and without the explicit running row base.
+OLD = ("\tint row1 = 1;\n\tfor (j = 0; j < ny - 1; j++, row1 += nx) {\n\t\tfor (i = 0; i < nx - 1; i++) {\n"
+       "\t\t\tindices.Add(j * nx + i);\n\t\t\tindices.Add((j + 1) * nx + i);\n\t\t\tindices.Add(row1 + i);\n"
+       "\t\t\tindices.Add(row1 + i);\n\t\t\tindices.Add((j + 1) * nx + i);\n\t\t\tindices.Add((j + 1) * nx + i + 1);\n"
+       "\t\t}\n\t}\n")
+
+
+def loop(decls, adds, run):
+    s = ("\tint row1 = 1;\n\tfor (j = 0; j < ny - 1; j++, row1 += nx) {\n" if run else "\tfor (j = 0; j < ny - 1; j++) {\n")
+    s += "\t\tfor (i = 0; i < nx - 1; i++) {\n"
+    s += ''.join("\t\t\t%s;\n" % d for d in decls)
+    s += ''.join("\t\t\tindices.Add(%s);\n" % a for a in adds)
+    return [(OLD, s + "\t\t}\n\t}\n")]
+
+
+E0 = 'j * nx + i'
+E1 = '(j + 1) * nx + i'
+V2 = {'r': 'row1 + i', 'e': 'j * nx + i + 1', 'p': 'j * nx + (i + 1)', 'a': 'v0 + 1'}
+V3 = {'e': '(j + 1) * nx + i + 1', 'p': '(j + 1) * nx + (i + 1)', 'b': 'v1 + 1', 'c': 'v2 + nx'}
+FORMS = {}
+for ty, tn in (('unsigned short', 'u'), ('int', 'n'), ('WORD', 'w')):
+    for named in ('2', '12', '012', '0123', '23', '123', '02', '03', '13', '1'):
+        for k2, e2 in V2.items():
+            for k3, e3 in V3.items():
+                if k2 == 'a' and '0' not in named:
+                    continue
+                if k3 == 'b' and '1' not in named:
+                    continue
+                if k3 == 'c' and '2' not in named:
+                    continue
+                if '2' not in named and k2 == 'a':
+                    continue
+                ex = [E0, E1, e2, e3]
+                decls = ['%s v%s = %s' % (ty, n, ex[int(n)]) for n in named]
+                use = [('v%d' % n) if str(n) in named else ex[n] for n in range(4)]
+                adds = [use[0], use[1], use[2], use[2], use[1], use[3]]
+                name = '%s%s_%s%s' % (tn, named, k2, k3)
+                FORMS[name] = loop(decls, adds, k2 == 'r')
+
+# ====================================================================================================
+# b6.py
+# ====================================================================================================
+CLASS, FUNC, ADDRESS, LENGTH = 'UnknownDistortionClass', 'Unknown_Render_Distortion', 0x9961E0, 0x1A67
+FILE = 'ww3d2/unknown_distortion.cpp'
+FLAGS = '/GX- /D USE_WWSHADE'
+PRE = '#define protected public\n#define private public\nstatic DynamicVectorClass<unsigned short> zzdead;\n'
+
+# Batch 6. HYPOTHESIS: with batch 5's index loop (int v2 = j * nx + i + 1 for Adds 3 and 4: the loop exact, no
+# explicit row base) and index_count after the resets, the frame is the accessors' block: it opens before the
+# early Transposes (their temporaries stop sharing with the accessors). Crossed with the two devices removed
+# (Matrix4(view), the dead indices.Count()).
+OLD = ("\tint row1 = 1;\n\tfor (j = 0; j < ny - 1; j++, row1 += nx) {\n\t\tfor (i = 0; i < nx - 1; i++) {\n"
+       "\t\t\tindices.Add(j * nx + i);\n\t\t\tindices.Add((j + 1) * nx + i);\n\t\t\tindices.Add(row1 + i);\n"
+       "\t\t\tindices.Add(row1 + i);\n\t\t\tindices.Add((j + 1) * nx + i);\n\t\t\tindices.Add((j + 1) * nx + i + 1);\n"
+       "\t\t}\n\t}\n")
+NEW = ("\tfor (j = 0; j < ny - 1; j++) {\n\t\tfor (i = 0; i < nx - 1; i++) {\n"
+       "\t\t\tint v2 = j * nx + i + 1;\n"
+       "\t\t\tindices.Add(j * nx + i);\n\t\t\tindices.Add((j + 1) * nx + i);\n\t\t\tindices.Add(v2);\n"
+       "\t\t\tindices.Add(v2);\n\t\t\tindices.Add((j + 1) * nx + i);\n\t\t\tindices.Add((j + 1) * nx + i + 1);\n"
+       "\t\t}\n\t}\n")
+NE = [(OLD, NEW)]
+IC = [("\tint index_count = (nx - 1) * 6 * (ny - 1);\n", ""),
+      ("\tindices.Reset_Active();\n", "\tindices.Reset_Active();\n\tint index_count = (nx - 1) * 6 * (ny - 1);\n")]
+OPEN = ("\t{\n\t\tDynamicVBAccessClass vb_access(", "\t//{\n\t\tDynamicVBAccessClass vb_access(")
+CLOSE = ("\t\tDX8Wrapper::Set_Transform(D3DTS_PROJECTION, projection);\n\t}\n",
+         "\t\tDX8Wrapper::Set_Transform(D3DTS_PROJECTION, projection);\n\t//}\n")
+P2 = ("DX8Wrapper::Set_Transform(D3DTS_VIEW, Matrix4(view));", "DX8Wrapper::Set_Transform(D3DTS_VIEW, view);")
+DEAD = ("\tint dead = indices.Count();", "")
+DEADG = ("\tint dead = indices.Count();", "\tint dead = zzdead.Count();")
+
+
+def blk(anchor):
+    return [OPEN, (anchor, '{\n' + anchor)]
+
+
+G = {
+    'g0': [],
+    'g3': blk("\tint i, j;"),
+    'g4': blk("\tstatic DynamicVectorClass<Vector3> verts;"),
+    'g5': blk("\tint nx = sw >> 3;"),
+    'g9': blk("\tDX8Wrapper::Set_Texture(0, texture);"),
+    'g8': blk("\tDX8Wrapper::Set_Transform(D3DTS_WORLD, identity);"),
+    'g7': blk("\tShaderClass shader = ShaderClass::_PresetOpaque2DShader;"),
+    'gt': blk("\tDX8Wrapper::Get_Transform(D3DTS_VIEW, view);"),
+    'g6': blk("\tMatrix4 identity(true);"),
+    'h2': [OPEN, CLOSE],
+}
+INBLK = ('g4', 'g5', 'g9', 'g8', 'g7', 'gt', 'g6')
+FORMS = {}
+for g in G:
+    dd = DEADG if g in INBLK else None
+    FORMS[g + '_kk'] = NE + IC + G[g] + ([dd] if dd else [])
+    FORMS[g + '_kd'] = NE + IC + G[g] + [DEAD]
+    FORMS[g + '_pk'] = NE + IC + G[g] + [P2] + ([dd] if dd else [])
+    FORMS[g + '_pd'] = NE + IC + G[g] + [P2, DEAD]
+FORMS['ne'] = NE
+FORMS['ne_ic'] = NE + IC
+
+# ====================================================================================================
+# b7.py
+# ====================================================================================================
+CLASS, FUNC, ADDRESS, LENGTH = 'UnknownDistortionClass', 'Unknown_Render_Distortion', 0x9961E0, 0x1A67
+FILE = 'ww3d2/unknown_distortion.cpp'
+FLAGS = '/GX- /D USE_WWSHADE'
+PRE = '#define protected public\n#define private public\nstatic DynamicVectorClass<unsigned short> zzdead;\n'
+
+# Batch 7. HYPOTHESIS: the one unit of inline spend after the view restore (the dead indices.Count()) is a
+# SNAPSHOT_SAY (workflow.md 3.9 ww3d2: costs budget, no code), tried at each place around the draw and the releases.
+# Batch 6 was: with batch 5's index loop (int v2 = j * nx + i + 1 for Adds 3 and 4: the loop exact, no
+# explicit row base) and index_count after the resets, the frame is the accessors' block: it opens before the
+# early Transposes (their temporaries stop sharing with the accessors). Crossed with the two devices removed
+# (Matrix4(view), the dead indices.Count()).
+OLD = ("\tint row1 = 1;\n\tfor (j = 0; j < ny - 1; j++, row1 += nx) {\n\t\tfor (i = 0; i < nx - 1; i++) {\n"
+       "\t\t\tindices.Add(j * nx + i);\n\t\t\tindices.Add((j + 1) * nx + i);\n\t\t\tindices.Add(row1 + i);\n"
+       "\t\t\tindices.Add(row1 + i);\n\t\t\tindices.Add((j + 1) * nx + i);\n\t\t\tindices.Add((j + 1) * nx + i + 1);\n"
+       "\t\t}\n\t}\n")
+NEW = ("\tfor (j = 0; j < ny - 1; j++) {\n\t\tfor (i = 0; i < nx - 1; i++) {\n"
+       "\t\t\tint v2 = j * nx + i + 1;\n"
+       "\t\t\tindices.Add(j * nx + i);\n\t\t\tindices.Add((j + 1) * nx + i);\n\t\t\tindices.Add(v2);\n"
+       "\t\t\tindices.Add(v2);\n\t\t\tindices.Add((j + 1) * nx + i);\n\t\t\tindices.Add((j + 1) * nx + i + 1);\n"
+       "\t\t}\n\t}\n")
+NE = [(OLD, NEW)]
+IC = [("\tint index_count = (nx - 1) * 6 * (ny - 1);\n", ""),
+      ("\tindices.Reset_Active();\n", "\tindices.Reset_Active();\n\tint index_count = (nx - 1) * 6 * (ny - 1);\n")]
+OPEN = ("\t{\n\t\tDynamicVBAccessClass vb_access(", "\t//{\n\t\tDynamicVBAccessClass vb_access(")
+CLOSE = ("\t\tDX8Wrapper::Set_Transform(D3DTS_PROJECTION, projection);\n\t}\n",
+         "\t\tDX8Wrapper::Set_Transform(D3DTS_PROJECTION, projection);\n\t//}\n")
+P2 = ("DX8Wrapper::Set_Transform(D3DTS_VIEW, Matrix4(view));", "DX8Wrapper::Set_Transform(D3DTS_VIEW, view);")
+DEAD = ("\tint dead = indices.Count();", "")
+DEADG = ("\tint dead = indices.Count();", "\tint dead = zzdead.Count();")
+
+
+def blk(anchor):
+    return [OPEN, (anchor, '{\n' + anchor)]
+
+
+G = {
+    'g0': [],
+    'g3': blk("\tint i, j;"),
+    'g4': blk("\tstatic DynamicVectorClass<Vector3> verts;"),
+    'g5': blk("\tint nx = sw >> 3;"),
+    'g9': blk("\tDX8Wrapper::Set_Texture(0, texture);"),
+    'g8': blk("\tDX8Wrapper::Set_Transform(D3DTS_WORLD, identity);"),
+    'g7': blk("\tShaderClass shader = ShaderClass::_PresetOpaque2DShader;"),
+    'gt': blk("\tDX8Wrapper::Get_Transform(D3DTS_VIEW, view);"),
+    'g6': blk("\tMatrix4 identity(true);"),
+    'h2': [OPEN, ("\t\tDX8Wrapper::Set_Transform(D3DTS_PROJECTION, projection);\n\t}\n", "\t\tDX8Wrapper::Set_Transform(D3DTS_PROJECTION, projection);\n\t\n")],
+}
+SAY = 'SNAPSHOT_SAY(("distortion\\n"));\n'
+DRAW = "\t\tDX8Wrapper::Draw_Triangles(0, index_count / 3, 0, vertex_count);\n"
+RV = "\t\tDX8Wrapper::Set_Transform(D3DTS_VIEW, view);\n"
+RP = "\t\tDX8Wrapper::Set_Transform(D3DTS_PROJECTION, projection);\n"
+REL = "\tREF_PTR_RELEASE(surface);\n\ttexture->Release_Ref();\n\tback_buffer->Release_Ref();\n\tint dead = indices.Count();"
+REL0 = "\tREF_PTR_RELEASE(surface);\n\ttexture->Release_Ref();\n\tback_buffer->Release_Ref();\n"
+S = {
+    'none': [(REL, REL0)],
+    'sdraw0': [(DRAW, SAY + DRAW), (REL, REL0)],
+    'sdraw': [(DRAW, DRAW + SAY), (REL, REL0)],
+    'sview': [(RV, RV + SAY), (REL, REL0)],
+    'sproj': [(RP, RP + SAY), (REL, REL0)],
+    'srel0': [(REL, SAY + REL0)],
+    'send': [(REL, REL0 + SAY)],
+    'dead': [],
+}
+FORMS = {}
+for g in ('g0', 'g9', 'g6', 'h2'):
+    for k in S:
+        if g in ('g6', 'g9') and k == 'dead':
+            continue
+        if g == 'h2' and k in ('sproj',):
+            continue
+        FORMS[g + '_' + k] = NE + IC + G[g] + [P2] + S[k]
+
+# ====================================================================================================
+# b8.py
+# ====================================================================================================
+CLASS, FUNC, ADDRESS, LENGTH = 'UnknownDistortionClass', 'Unknown_Render_Distortion', 0x9961E0, 0x1A67
+FILE = 'ww3d2/unknown_distortion.cpp'
+FLAGS = '/GX- /D USE_WWSHADE'
+PRE = '#define protected public\n#define private public\nstatic DynamicVectorClass<unsigned short> zzdead;\n'
+
+# Batch 8. HYPOTHESIS: the last 2 masked rows (the int-to-float scratch store of cx1 - x0 emitted right after the
+# fild of cy0 - y0 in the client) and the lower frame slots are the spelling of uv0 / uv1 (constructor then divide,
+# named offsets, named float divisors) or the order of sw / sh / w / h. Base b = g6 + batch 5 loop + IC, no device,
+# SNAPSHOT_SAY at the end. Batch 7 was: the one unit of inline spend after the view restore (the dead indices.Count()) is a
+# SNAPSHOT_SAY (workflow.md 3.9 ww3d2: costs budget, no code), tried at each place around the draw and the releases.
+# Batch 6 was: with batch 5's index loop (int v2 = j * nx + i + 1 for Adds 3 and 4: the loop exact, no
+# explicit row base) and index_count after the resets, the frame is the accessors' block: it opens before the
+# early Transposes (their temporaries stop sharing with the accessors). Crossed with the two devices removed
+# (Matrix4(view), the dead indices.Count()).
+OLD = ("\tint row1 = 1;\n\tfor (j = 0; j < ny - 1; j++, row1 += nx) {\n\t\tfor (i = 0; i < nx - 1; i++) {\n"
+       "\t\t\tindices.Add(j * nx + i);\n\t\t\tindices.Add((j + 1) * nx + i);\n\t\t\tindices.Add(row1 + i);\n"
+       "\t\t\tindices.Add(row1 + i);\n\t\t\tindices.Add((j + 1) * nx + i);\n\t\t\tindices.Add((j + 1) * nx + i + 1);\n"
+       "\t\t}\n\t}\n")
+NEW = ("\tfor (j = 0; j < ny - 1; j++) {\n\t\tfor (i = 0; i < nx - 1; i++) {\n"
+       "\t\t\tint v2 = j * nx + i + 1;\n"
+       "\t\t\tindices.Add(j * nx + i);\n\t\t\tindices.Add((j + 1) * nx + i);\n\t\t\tindices.Add(v2);\n"
+       "\t\t\tindices.Add(v2);\n\t\t\tindices.Add((j + 1) * nx + i);\n\t\t\tindices.Add((j + 1) * nx + i + 1);\n"
+       "\t\t}\n\t}\n")
+NE = [(OLD, NEW)]
+IC = [("\tint index_count = (nx - 1) * 6 * (ny - 1);\n", ""),
+      ("\tindices.Reset_Active();\n", "\tindices.Reset_Active();\n\tint index_count = (nx - 1) * 6 * (ny - 1);\n")]
+OPEN = ("\t{\n\t\tDynamicVBAccessClass vb_access(", "\t//{\n\t\tDynamicVBAccessClass vb_access(")
+CLOSE = ("\t\tDX8Wrapper::Set_Transform(D3DTS_PROJECTION, projection);\n\t}\n",
+         "\t\tDX8Wrapper::Set_Transform(D3DTS_PROJECTION, projection);\n\t//}\n")
+P2 = ("DX8Wrapper::Set_Transform(D3DTS_VIEW, Matrix4(view));", "DX8Wrapper::Set_Transform(D3DTS_VIEW, view);")
+DEAD = ("\tint dead = indices.Count();", "")
+DEADG = ("\tint dead = indices.Count();", "\tint dead = zzdead.Count();")
+
+
+def blk(anchor):
+    return [OPEN, (anchor, '{\n' + anchor)]
+
+
+G = {
+    'g0': [],
+    'g3': blk("\tint i, j;"),
+    'g4': blk("\tstatic DynamicVectorClass<Vector3> verts;"),
+    'g5': blk("\tint nx = sw >> 3;"),
+    'g9': blk("\tDX8Wrapper::Set_Texture(0, texture);"),
+    'g8': blk("\tDX8Wrapper::Set_Transform(D3DTS_WORLD, identity);"),
+    'g7': blk("\tShaderClass shader = ShaderClass::_PresetOpaque2DShader;"),
+    'gt': blk("\tDX8Wrapper::Get_Transform(D3DTS_VIEW, view);"),
+    'g6': blk("\tMatrix4 identity(true);"),
+    'h2': [OPEN, ("\t\tDX8Wrapper::Set_Transform(D3DTS_PROJECTION, projection);\n\t}\n", "\t\tDX8Wrapper::Set_Transform(D3DTS_PROJECTION, projection);\n\t\n")],
+}
+SAY = 'SNAPSHOT_SAY(("distortion\\n"));\n'
+REL = "\tREF_PTR_RELEASE(surface);\n\ttexture->Release_Ref();\n\tback_buffer->Release_Ref();\n\tint dead = indices.Count();"
+REL0 = "\tREF_PTR_RELEASE(surface);\n\ttexture->Release_Ref();\n\tback_buffer->Release_Ref();\n"
+B = NE + IC + G['g6'] + [P2, (REL, REL0 + SAY)]
+CL = ("\tint sw = x1 - x0;\n\tint sh = y1 - y0;\n\tint w = cx1 - cx0;\n\tint h = cy1 - cy0;\n"
+      "\tVector2 uv0 = Vector2(cx0 - x0, cy0 - y0) / (float)sw;\n"
+      "\tVector2 uv1 = Vector2(cx1 - x0, cy1 - y0) / (float)sh;\t// (sic: uv0 is scaled by the width alone, uv1 by the height alone)\n"
+      "\tfloat su = (float)sw / w;\n\tfloat sv = (float)sh / h;\n")
+I4 = "\tint sw = x1 - x0;\n\tint sh = y1 - y0;\n\tint w = cx1 - cx0;\n\tint h = cy1 - cy0;\n"
+SS = "\tfloat su = (float)sw / w;\n\tfloat sv = (float)sh / h;\n"
+C = {
+    'a1': I4 + "\tfloat fw = (float)sw;\n\tfloat fh = (float)sh;\n\tVector2 uv0 = Vector2(cx0 - x0, cy0 - y0) / fw;\n\tVector2 uv1 = Vector2(cx1 - x0, cy1 - y0) / fh;\n\tfloat su = fw / w;\n\tfloat sv = fh / h;\n",
+    'a2': I4 + "\tVector2 uv0(cx0 - x0, cy0 - y0);\n\tVector2 uv1(cx1 - x0, cy1 - y0);\n\tuv0 = uv0 / (float)sw;\n\tuv1 = uv1 / (float)sh;\n" + SS,
+    'a3': I4 + "\tVector2 uv0(cx0 - x0, cy0 - y0);\n\tuv0 = uv0 / (float)sw;\n\tVector2 uv1(cx1 - x0, cy1 - y0);\n\tuv1 = uv1 / (float)sh;\n" + SS,
+    'a4': I4 + "\tVector2 uv0(cx0 - x0, cy0 - y0);\n\tuv0 /= (float)sw;\n\tVector2 uv1(cx1 - x0, cy1 - y0);\n\tuv1 /= (float)sh;\n" + SS,
+    'a5': I4 + "\tVector2 uv0(cx0 - x0, cy0 - y0);\n\tVector2 uv1(cx1 - x0, cy1 - y0);\n\tuv0 /= (float)sw;\n\tuv1 /= (float)sh;\n" + SS,
+    'n1': I4 + "\tint ox0 = cx0 - x0;\n\tint oy0 = cy0 - y0;\n\tint ox1 = cx1 - x0;\n\tint oy1 = cy1 - y0;\n\tVector2 uv0 = Vector2(ox0, oy0) / (float)sw;\n\tVector2 uv1 = Vector2(ox1, oy1) / (float)sh;\n" + SS,
+    'n2': I4 + "\tVector2 uv0 = Vector2(cx0 - x0, cy0 - y0) / (float)sw;\n\tint ox1 = cx1 - x0;\n\tint oy1 = cy1 - y0;\n\tVector2 uv1 = Vector2(ox1, oy1) / (float)sh;\n" + SS,
+    'f1': I4 + "\tVector2 uv0 = Vector2((float)(cx0 - x0), (float)(cy0 - y0)) / (float)sw;\n\tVector2 uv1 = Vector2((float)(cx1 - x0), (float)(cy1 - y0)) / (float)sh;\n" + SS,
+    'f2': I4 + "\tVector2 off0(cx0 - x0, cy0 - y0);\n\tVector2 off1(cx1 - x0, cy1 - y0);\n\tVector2 uv0 = off0 / (float)sw;\n\tVector2 uv1 = off1 / (float)sh;\n" + SS,
+    'o1': "\tint w = cx1 - cx0;\n\tint h = cy1 - cy0;\n\tint sw = x1 - x0;\n\tint sh = y1 - y0;\n" + CL[len(I4):],
+    'o2': "\tint sw = x1 - x0;\n\tint w = cx1 - cx0;\n\tint sh = y1 - y0;\n\tint h = cy1 - cy0;\n" + CL[len(I4):],
+    'o3': "\tint sw = x1 - x0;\n\tint sh = y1 - y0;\n" + CL[len(I4):-len(SS)] + "\tint w = cx1 - cx0;\n\tint h = cy1 - cy0;\n" + SS,
+    'm1': I4 + "\tVector2 uv0 = Vector2(cx0 - x0, cy0 - y0) * (1.0f / sw);\n\tVector2 uv1 = Vector2(cx1 - x0, cy1 - y0) * (1.0f / sh);\n" + SS,
+    'e1': I4 + "\tVector2 uv0, uv1;\n\tuv0.Set(cx0 - x0, cy0 - y0);\n\tuv1.Set(cx1 - x0, cy1 - y0);\n\tuv0 = uv0 / (float)sw;\n\tuv1 = uv1 / (float)sh;\n" + SS,
+    'e2': I4 + "\tVector2 uv0, uv1;\n\tuv0 = Vector2(cx0 - x0, cy0 - y0) / (float)sw;\n\tuv1 = Vector2(cx1 - x0, cy1 - y0) / (float)sh;\n" + SS,
+}
+FORMS = {'b': B}
+for k in C:
+    FORMS[k] = B + [(CL, C[k])]
+
+# ====================================================================================================
+# b9.py
+# ====================================================================================================
+import os, re, itertools
+CLASS, FUNC, ADDRESS, LENGTH = 'UnknownDistortionClass', 'Unknown_Render_Distortion', 0x9961E0, 0x1A67
+FILE = 'ww3d2/unknown_distortion.cpp'
+FLAGS = '/GX- /D USE_WWSHADE'
+PRE = '#define protected public\n#define private public\n#include "vector2i.h"\n'
+
+# Batch 9. HYPOTHESIS: the client's adjacent scalar pairs in one shared slot (x1 / y1 at -412 / -408 inside `up`'s
+# dead 12 bytes, su / sv at -440 / -436 inside `left`'s, cx0 / cy0 at -480 / -476) are 8-byte aggregates in the
+# source (Vector2 scale, Vector2i or int[2] pixel corners): one object joins a dead Vector3's slot where two ints
+# do not. Base: the tree after batch 5 / 6 (loop exact, index_count after the resets, no Matrix4(view)).
+REPO = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+src = open(os.path.join(REPO, FILE), encoding='latin-1').read()
+m = re.search(r'\n(\w[^\n]*\b' + CLASS + '::' + FUNC + r'\(([^\n]*)\)[^\n]*)\n\{\n(.*?)\n\}\n', src, re.S)
+BODY0 = m.group(3)
+
+
+def one(body, a, b):
+    assert body.count(a) == 1, (body.count(a), a[:60])
+    return body.replace(a, b)
+
+
+def g6(b):
+    b = one(b, "\t{\n\t\tDynamicVBAccessClass vb_access(", "\t//{\n\t\tDynamicVBAccessClass vb_access(")
+    b = one(b, "\tMatrix4 identity(true);", "\t{\n\tMatrix4 identity(true);")
+    return say(b)
+
+
+def say(b):
+    k = b.index("\tint dead = indices.Count();")
+    return b[:k] + '\tSNAPSHOT_SAY(("distortion\\n"));'
+
+
+def sc(b):
+    b = one(b, "\tfloat su = (float)sw / w;\n\tfloat sv = (float)sh / h;", "\tVector2 scale((float)sw / w, (float)sh / h);")
+    b = one(b, "(uv.X - uv0.X) * su)", "(uv.X - uv0.X) * scale.X)")
+    return one(b, "(uv.Y - uv0.Y) * sv)", "(uv.Y - uv0.Y) * scale.Y)")
+
+
+def pair(b, x, y, decl, fx, fy):
+    """x / y declared `int x = E;` on their own lines become decl + field assignments"""
+    b, n1 = re.subn(r'\tint %s = ' % x, '\t%s\n\t%s = ' % (decl, fx), b)
+    b, n2 = re.subn(r'\tint %s = ' % y, '\t%s = ' % fy, b)
+    assert n1 == 1 and n2 == 1, (x, y, n1, n2)
+    b = re.sub(r'\b%s\b(?! =)' % x, fx, b)
+    b = re.sub(r'\b%s\b(?! =)' % y, fy, b)
+    return b
+
+
+def p1a(b):
+    return pair(b, 'x1', 'y1', 'int p1[2];', 'p1[0]', 'p1[1]')
+
+
+def p1v(b):
+    return pair(b, 'x1', 'y1', 'Vector2i p1;', 'p1.I', 'p1.J')
+
+
+def c0v(b):
+    return pair(b, 'cx0', 'cy0', 'Vector2i c0;', 'c0.I', 'c0.J')
+
+
+def c0a(b):
+    return pair(b, 'cx0', 'cy0', 'int c0[2];', 'c0[0]', 'c0[1]')
+
+
+def c1v(b):
+    return pair(b, 'cx1', 'cy1', 'Vector2i c1;', 'c1.I', 'c1.J')
+
+
+T = {'g6': g6, 'sc': sc, 'p1a': p1a, 'p1v': p1v, 'c0v': c0v, 'c0a': c0a, 'c1v': c1v}
+FORMS = {}
+for blkf in ('', 'g6'):
+    for s in ('', 'sc'):
+        for p in ('', 'p1a', 'p1v'):
+            for c in ('', 'c0v', 'c0a'):
+                for c1 in ('', 'c1v'):
+                    names = [n for n in (blkf, s, p, c, c1) if n]
+                    if not names:
+                        continue
+                    b = BODY0
+                    for n in names:
+                        b = T[n](b)
+                    FORMS['_'.join(names)] = [(BODY0, b)]
+FORMS['say'] = [(BODY0, say(BODY0))]
+
+# ====================================================================================================
+# b10.py
+# ====================================================================================================
+import os, re, itertools
+CLASS, FUNC, ADDRESS, LENGTH = 'UnknownDistortionClass', 'Unknown_Render_Distortion', 0x9961E0, 0x1A67
+FILE = 'ww3d2/unknown_distortion.cpp'
+FLAGS = '/GX- /D USE_WWSHADE'
+PRE = '#define protected public\n#define private public\n#include "vector2i.h"\n'
+
+# Batch 10. HYPOTHESIS: slot membership ties (up / left / uv1 at 0.75 references a byte) are broken by symbol
+# order: declaring uv0 / uv1 / scale / the pairs at the top of the function (assigned where they were
+# initialised) changes who shares with whom. Bases: B = g6 block + Vector2 scale + int c0[2] + SNAPSHOT_SAY,
+# P = B + int p1[2]. Batch 9 was: the client's adjacent scalar pairs in one shared slot (x1 / y1 at -412 / -408 inside `up`'s
+# dead 12 bytes, su / sv at -440 / -436 inside `left`'s, cx0 / cy0 at -480 / -476) are 8-byte aggregates in the
+# source (Vector2 scale, Vector2i or int[2] pixel corners): one object joins a dead Vector3's slot where two ints
+# do not. Base: the tree after batch 5 / 6 (loop exact, index_count after the resets, no Matrix4(view)).
+REPO = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+src = open(os.path.join(REPO, FILE), encoding='latin-1').read()
+m = re.search(r'\n(\w[^\n]*\b' + CLASS + '::' + FUNC + r'\(([^\n]*)\)[^\n]*)\n\{\n(.*?)\n\}\n', src, re.S)
+BODY0 = m.group(3)
+
+
+def one(body, a, b):
+    assert body.count(a) == 1, (body.count(a), a[:60])
+    return body.replace(a, b)
+
+
+def g6(b):
+    b = one(b, "\t{\n\t\tDynamicVBAccessClass vb_access(", "\t//{\n\t\tDynamicVBAccessClass vb_access(")
+    b = one(b, "\tMatrix4 identity(true);", "\t{\n\tMatrix4 identity(true);")
+    return say(b)
+
+
+def say(b):
+    k = b.index("\tint dead = indices.Count();")
+    return b[:k] + '\tSNAPSHOT_SAY(("distortion\\n"));'
+
+
+def sc(b):
+    b = one(b, "\tfloat su = (float)sw / w;\n\tfloat sv = (float)sh / h;", "\tVector2 scale((float)sw / w, (float)sh / h);")
+    b = one(b, "(uv.X - uv0.X) * su)", "(uv.X - uv0.X) * scale.X)")
+    return one(b, "(uv.Y - uv0.Y) * sv)", "(uv.Y - uv0.Y) * scale.Y)")
+
+
+def pair(b, x, y, decl, fx, fy):
+    """x / y declared `int x = E;` on their own lines become decl + field assignments"""
+    b, n1 = re.subn(r'\tint %s = ' % x, '\t%s\n\t%s = ' % (decl, fx), b)
+    b, n2 = re.subn(r'\tint %s = ' % y, '\t%s = ' % fy, b)
+    assert n1 == 1 and n2 == 1, (x, y, n1, n2)
+    b = re.sub(r'\b%s\b(?! =)' % x, fx, b)
+    b = re.sub(r'\b%s\b(?! =)' % y, fy, b)
+    return b
+
+
+def p1a(b):
+    return pair(b, 'x1', 'y1', 'int p1[2];', 'p1[0]', 'p1[1]')
+
+
+def p1v(b):
+    return pair(b, 'x1', 'y1', 'Vector2i p1;', 'p1.I', 'p1.J')
+
+
+def c0v(b):
+    return pair(b, 'cx0', 'cy0', 'Vector2i c0;', 'c0.I', 'c0.J')
+
+
+def c0a(b):
+    return pair(b, 'cx0', 'cy0', 'int c0[2];', 'c0[0]', 'c0[1]')
+
+
+def c1v(b):
+    return pair(b, 'cx1', 'cy1', 'Vector2i c1;', 'c1.I', 'c1.J')
+
+
+def top(decl):
+    def f(b):
+        return one(b, "\tVector3 corner0;\n", "\t" + decl + "\n\tVector3 corner0;\n")
+    return f
+
+
+def uv1top(b):
+    b = one(b, "\tVector2 uv1 = Vector2(", "\tuv1 = Vector2(")
+    return top('Vector2 uv1;')(b)
+
+
+def uv0top(b):
+    b = one(b, "\tVector2 uv0 = Vector2(", "\tuv0 = Vector2(")
+    return top('Vector2 uv0;')(b)
+
+
+def uvend(b):
+    """uv0 / uv1 declared at the top after everything else (so before corner0 but in order uv0, uv1)"""
+    return uv1top(uv0top(b))
+
+
+def p1top(b):
+    b = one(b, "\tint p1[2];\n", "")
+    return top('int p1[2];')(b)
+
+
+def c0top(b):
+    b = one(b, "\tint c0[2];\n", "")
+    return top('int c0[2];')(b)
+
+
+def sctop(b):
+    b = one(b, "\tVector2 scale((float)sw / w, (float)sh / h);", "\tscale.Set((float)sw / w, (float)sh / h);")
+    return top('Vector2 scale;')(b)
+
+
+def lu(b):
+    """left / up declared at the top, assigned where they were initialised"""
+    b = one(b, "\tVector3 left = -camera", "\tleft = -camera")
+    b = one(b, "\tVector3 up = camera", "\tup = camera")
+    return top('Vector3 left, up;')(b)
+
+
+BASES = {'B': lambda b: c0a(sc(g6(b))), 'P': lambda b: c0a(p1a(sc(g6(b))))}
+V = {'': [], 'uv1top': [uv1top], 'uv0top': [uv0top], 'uvtop': [uvend], 'sctop': [sctop], 'c0top': [c0top], 'lu': [lu],
+     'lu_uvtop': [lu, uvend], 'all': [sctop, c0top, uvend, lu]}
+FORMS = {}
+for bn, bf in BASES.items():
+    for vn, vf in V.items():
+        b = bf(BODY0)
+        for f in vf:
+            b = f(b)
+        FORMS[bn + ('_' + vn if vn else '')] = [(BODY0, b)]
+b = BASES['P'](BODY0)
+FORMS['P_p1top'] = [(BODY0, p1top(b))]
+
+# ====================================================================================================
+# b11.py
+# ====================================================================================================
+import os, re, itertools
+CLASS, FUNC, ADDRESS, LENGTH = 'UnknownDistortionClass', 'Unknown_Render_Distortion', 0x9961E0, 0x1A67
+FILE = 'ww3d2/unknown_distortion.cpp'
+FLAGS = '/GX- /D USE_WWSHADE'
+PRE = '#define protected public\n#define private public\n#include "vector2i.h"\n'
+
+# Batch 11. HYPOTHESIS: the pixel ints are larger aggregates (a RECT or int[4] of the clamped rectangle, of the
+# projected one, of the sizes): an aggregate whose elements stay in registers still gets its whole frame slot
+# (workflow.md 3.1.2), which would give the client's 16 bytes at -480 and move who shares with `up` / `left`.
+# All forms: g6 block + Vector2 scale + SNAPSHOT_SAY. Batch 9 was: the client's adjacent scalar pairs in one shared slot (x1 / y1 at -412 / -408 inside `up`'s
+# dead 12 bytes, su / sv at -440 / -436 inside `left`'s, cx0 / cy0 at -480 / -476) are 8-byte aggregates in the
+# source (Vector2 scale, Vector2i or int[2] pixel corners): one object joins a dead Vector3's slot where two ints
+# do not. Base: the tree after batch 5 / 6 (loop exact, index_count after the resets, no Matrix4(view)).
+REPO = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+src = open(os.path.join(REPO, FILE), encoding='latin-1').read()
+m = re.search(r'\n(\w[^\n]*\b' + CLASS + '::' + FUNC + r'\(([^\n]*)\)[^\n]*)\n\{\n(.*?)\n\}\n', src, re.S)
+BODY0 = m.group(3)
+
+
+def one(body, a, b):
+    assert body.count(a) == 1, (body.count(a), a[:60])
+    return body.replace(a, b)
+
+
+def g6(b):
+    b = one(b, "\t{\n\t\tDynamicVBAccessClass vb_access(", "\t//{\n\t\tDynamicVBAccessClass vb_access(")
+    b = one(b, "\tMatrix4 identity(true);", "\t{\n\tMatrix4 identity(true);")
+    return say(b)
+
+
+def say(b):
+    k = b.index("\tint dead = indices.Count();")
+    return b[:k] + '\tSNAPSHOT_SAY(("distortion\\n"));'
+
+
+def sc(b):
+    b = one(b, "\tfloat su = (float)sw / w;\n\tfloat sv = (float)sh / h;", "\tVector2 scale((float)sw / w, (float)sh / h);")
+    b = one(b, "(uv.X - uv0.X) * su)", "(uv.X - uv0.X) * scale.X)")
+    return one(b, "(uv.Y - uv0.Y) * sv)", "(uv.Y - uv0.Y) * scale.Y)")
+
+
+def pair(b, x, y, decl, fx, fy):
+    """x / y declared `int x = E;` on their own lines become decl + field assignments"""
+    b, n1 = re.subn(r'\tint %s = ' % x, '\t%s\n\t%s = ' % (decl, fx), b)
+    b, n2 = re.subn(r'\tint %s = ' % y, '\t%s = ' % fy, b)
+    assert n1 == 1 and n2 == 1, (x, y, n1, n2)
+    b = re.sub(r'\b%s\b(?! =)' % x, fx, b)
+    b = re.sub(r'\b%s\b(?! =)' % y, fy, b)
+    return b
+
+
+def p1a(b):
+    return pair(b, 'x1', 'y1', 'int p1[2];', 'p1[0]', 'p1[1]')
+
+
+def p1v(b):
+    return pair(b, 'x1', 'y1', 'Vector2i p1;', 'p1.I', 'p1.J')
+
+
+def c0v(b):
+    return pair(b, 'cx0', 'cy0', 'Vector2i c0;', 'c0.I', 'c0.J')
+
+
+def c0a(b):
+    return pair(b, 'cx0', 'cy0', 'int c0[2];', 'c0[0]', 'c0[1]')
+
+
+def c1v(b):
+    return pair(b, 'cx1', 'cy1', 'Vector2i c1;', 'c1.I', 'c1.J')
+
+
+def agg(b, names, decl, fields):
+    first = True
+    for n, f in zip(names, fields):
+        b, k = re.subn(r'\tint %s = ' % n, ('\t%s\n\t%s = ' % (decl, f)) if first else ('\t%s = ' % f), b)
+        assert k == 1, (n, k)
+        first = False
+    for n, f in zip(names, fields):
+        b = re.sub(r'\b%s\b(?! =)' % n, f, b)
+    return b
+
+
+def arr(nm, names):
+    return lambda b: agg(b, names, 'int %s[%d];' % (nm, len(names)), ['%s[%d]' % (nm, i) for i in range(len(names))])
+
+
+def rect(nm, names):
+    return lambda b: agg(b, names, 'RECT %s;' % nm, ['%s.%s' % (nm, f) for f in ('left', 'top', 'right', 'bottom')])
+
+
+C = {'c2': arr('c', ['cx0', 'cy0']), 'c4': arr('c', ['cx0', 'cy0', 'cx1', 'cy1']), 'cr': rect('rc', ['cx0', 'cy0', 'cx1', 'cy1']),
+     'c22': lambda b: arr('c1', ['cx1', 'cy1'])(arr('c', ['cx0', 'cy0'])(b))}
+P = {'': lambda b: b, 'p2': arr('p1', ['x1', 'y1']), 'p4': arr('p', ['x0', 'y0', 'x1', 'y1']), 'pr': rect('rp', ['x0', 'y0', 'x1', 'y1']),
+     'p22': lambda b: arr('p1', ['x1', 'y1'])(arr('p0', ['x0', 'y0'])(b))}
+S = {'': lambda b: b, 's2': arr('s', ['sw', 'sh']), 'w2': arr('wh', ['w', 'h']), 's2w2': lambda b: arr('wh', ['w', 'h'])(arr('s', ['sw', 'sh'])(b)),
+     's4': arr('s', ['sw', 'sh', 'w', 'h'])}
+FORMS = {}
+for cn, cf in C.items():
+    for pn, pf in P.items():
+        for sn, sf in S.items():
+            b = sf(pf(cf(sc(g6(BODY0)))))
+            FORMS['_'.join(x for x in (cn, pn, sn) if x)] = [(BODY0, b)]
+
+# ====================================================================================================
+# b12.py
+# ====================================================================================================
+CLASS, FUNC, ADDRESS, LENGTH = 'UnknownDistortionClass', 'Unknown_Render_Distortion', 0x9961E0, 0x1A67
+FILE = 'ww3d2/unknown_distortion.cpp'
+FLAGS = '/GX- /D USE_WWSHADE'
+PRE = '#define protected public\n#define private public\n'
+# the tree's form alone (check after an edit)
+FORMS = {}
+
+# ====================================================================================================
+# b13.py
+# ====================================================================================================
+CLASS, FUNC, ADDRESS, LENGTH = 'UnknownDistortionClass', 'Unknown_Render_Distortion', 0x9961E0, 0x1A67
+FILE = 'ww3d2/unknown_distortion.cpp'
+FLAGS = '/GX- /D USE_WWSHADE'
+PRE = '#define protected public\n#define private public\n'
+# Batch 13. HYPOTHESIS: with every instruction equal, the remaining slot order (ties of equal reference density:
+# texture / dx / the hoisted nx - 1.0f; uv0; who shares with `up` / `left`) is c2's key % 64 tie-break. Batch 1's
+# sweep put ONE enumerator before each copy, so every copy sat (c + 1) * i keys later: if c + 1 is a multiple of 64
+# all 64 were the same shift. Here copy i is preceded by i enumerators: the shift is i * c + i * (i + 1) / 2,
+# which runs over every residue whatever c is.
+FORMS = {}
+for i in range(1, 129):
+    FORMS['k%03d' % i] = [('@PRE', 'enum { %s };' % ', '.join('zzk%d_%d' % (i, k) for k in range(i)))]
+
+# ====================================================================================================
+# b14.py
+# ====================================================================================================
+CLASS, FUNC, ADDRESS, LENGTH = 'UnknownDistortionClass', 'Unknown_Render_Distortion', 0x9961E0, 0x1A67
+FILE = 'ww3d2/unknown_distortion.cpp'
+FLAGS = '/GX- /D USE_WWSHADE'
+PRE = '#define protected public\n#define private public\n'
+# Batch 14 (diagnostic, D272: no candidate form). HYPOTHESIS: slot membership is decided in order of reference
+# density (references a byte), first fit over the slots made so far: up / left / uv1 tie at 0.75, and one more
+# reference to `up` (or `left`) makes it the earlier one, so uv1 joins its slot as in the client.
+A = "\tcamera.Project(screen0, corner0);\n"
+FORMS = {
+    'up1': [(A, "\tscreen0.Z = up.Z;\n" + A)],
+    'left1': [(A, "\tscreen0.Z = left.Z;\n" + A)],
+    'both1': [(A, "\tscreen0.Z = left.Z;\n\tscreen0.Y = up.Z;\n" + A)],
+    'up2': [(A, "\tscreen0.Z = up.Z;\n\tscreen0.Y = up.Y;\n" + A)],
+    'left2': [(A, "\tscreen0.Z = left.Z;\n\tscreen0.Y = left.Y;\n" + A)],
+    'up2left1': [(A, "\tscreen0.Z = up.Z;\n\tscreen0.Y = up.Y;\n\tscreen0.X = left.X;\n" + A)],
+    'up1left2': [(A, "\tscreen0.Z = left.Z;\n\tscreen0.Y = left.Y;\n\tscreen0.X = up.X;\n" + A)],
+}
+
+# ====================================================================================================
+# b15.py
+# ====================================================================================================
+CLASS, FUNC, ADDRESS, LENGTH = 'UnknownDistortionClass', 'Unknown_Render_Distortion', 0x9961E0, 0x1A67
+FILE = 'ww3d2/unknown_distortion.cpp'
+FLAGS = '/GX- /D USE_WWSHADE'
+PRE = '#define protected public\n#define private public\n'
+# Batch 15. HYPOTHESIS: the masked compare hid a real operand difference at 0x9965D2-0x996605 and 0x996618-0x996648:
+# the client stores the constructor's Y straight into uv0.Y (fstp [esp+0x120]) and scales it in place with ook as
+# the first operand (fld ook / fmul [uv0.Y] / fstp [uv0.Y]); ours keeps a Vector2 temporary (fstp T.Y, fld T.Y /
+# fmul ook). So uv0 / uv1 are constructed first and then scaled in place (uv0 = uv0 / k, or /=), which also frees
+# the temporary that shares `up`'s slot in ours.
+A0 = "\tVector2 uv0 = Vector2(clip0[0] - x0, clip0[1] - y0) / (float)sw;\n"
+A1 = "\tVector2 uv1 = Vector2(cx1 - x0, cy1 - y0) / (float)sh;"
+C0 = "\tVector2 uv0(clip0[0] - x0, clip0[1] - y0);\n"
+C1 = "\tVector2 uv1(cx1 - x0, cy1 - y0);"
+def f(s0, s1, both_first=False):
+    if both_first:
+        return [(A0, ''), (A1, C0 + C1 + "\n\t" + s0 + "\n\t" + s1)]
+    return [(A0, C0 + "\t" + s0 + "\n"), (A1, C1 + "\n\t" + s1)]
+FORMS = {
+    'self': f("uv0 = uv0 / (float)sw;", "uv1 = uv1 / (float)sh;"),
+    'diveq': f("uv0 /= (float)sw;", "uv1 /= (float)sh;"),
+    'muleq': f("uv0 *= 1.0f / (float)sw;", "uv1 *= 1.0f / (float)sh;"),
+    'selfmul': f("uv0 = uv0 * (1.0f / (float)sw);", "uv1 = uv1 * (1.0f / (float)sh);"),
+    'kmul': f("uv0 = (1.0f / (float)sw) * uv0;", "uv1 = (1.0f / (float)sh) * uv1;"),
+    'self_b': f("uv0 = uv0 / (float)sw;", "uv1 = uv1 / (float)sh;", True),
+    'diveq_b': f("uv0 /= (float)sw;", "uv1 /= (float)sh;", True),
+    'ctor': [(A0, "\tVector2 uv0(Vector2(clip0[0] - x0, clip0[1] - y0) / (float)sw);\n"), (A1, "\tVector2 uv1(Vector2(cx1 - x0, cy1 - y0) / (float)sh);")],
+    'asg': [(A0, "\tVector2 uv0;\n\tuv0 = Vector2(clip0[0] - x0, clip0[1] - y0) / (float)sw;\n"), (A1, "\tVector2 uv1;\n\tuv1 = Vector2(cx1 - x0, cy1 - y0) / (float)sh;")],
+    'set': [(A0, "\tVector2 uv0;\n\tuv0.Set(clip0[0] - x0, clip0[1] - y0);\n\tuv0 = uv0 / (float)sw;\n"), (A1, "\tVector2 uv1;\n\tuv1.Set(cx1 - x0, cy1 - y0);\n\tuv1 = uv1 / (float)sh;")],
+    'set_diveq': [(A0, "\tVector2 uv0;\n\tuv0.Set(clip0[0] - x0, clip0[1] - y0);\n\tuv0 /= (float)sw;\n"), (A1, "\tVector2 uv1;\n\tuv1.Set(cx1 - x0, cy1 - y0);\n\tuv1 /= (float)sh;")],
+}
+
+# ====================================================================================================
+# b16.py
+# ====================================================================================================
+import re
+CLASS, FUNC, ADDRESS, LENGTH = 'UnknownDistortionClass', 'Unknown_Render_Distortion', 0x9961E0, 0x1A67
+FILE = 'ww3d2/unknown_distortion.cpp'
+FLAGS = '/GX- /D USE_WWSHADE'
+PRE = '#define protected public\n#define private public\n#include "vector2i.h"\n'
+# Batch 16. HYPOTHESIS: with uv0 / uv1 built in place and divided with /= (batch 15: the client's operands, the
+# Vector2 temporaries gone), the pair choices decide the rest: x1 / y1 sit at +0 / +4 of `up`'s slot under uv1
+# (one 8-byte object?), su / sv at +0 / +4 of `left`'s. Cross: scale Vector2 | two floats; x1 / y1 ints | int[2] |
+# Vector2i; clip0 pair | two ints; uv1 /= | uv1 = Vector2() / k.
+import os
+REPO = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+src = open(os.path.join(REPO, FILE), encoding='latin-1').read()
+m = re.search(r'\n(\w[^\n]*\b' + CLASS + '::' + FUNC + r'\(([^\n]*)\)[^\n]*)\n\{\n(.*?)\n\}\n', src, re.S)
+BODY0 = m.group(3)
+def one(b, a, c):
+    assert b.count(a) == 1, (b.count(a), a)
+    return b.replace(a, c)
+def dv0(b):
+    return one(b, "\tVector2 uv0 = Vector2(clip0[0] - x0, clip0[1] - y0) / (float)sw;\n", "\tVector2 uv0(clip0[0] - x0, clip0[1] - y0);\n\tuv0 /= (float)sw;\n")
+def dv1(b):
+    return one(b, "\tVector2 uv1 = Vector2(cx1 - x0, cy1 - y0) / (float)sh;", "\tVector2 uv1(cx1 - x0, cy1 - y0);\n\tuv1 /= (float)sh;")
+def sf(b):
+    b = one(b, "\tVector2 scale((float)sw / w, (float)sh / h);\n", "\tfloat su = (float)sw / w;\n\tfloat sv = (float)sh / h;\n")
+    return b.replace('scale.X', 'su').replace('scale.Y', 'sv')
+def c0s(b):
+    b = one(b, "\tint clip0[2];\n\tclip0[0] = ", "\tint cx0 = ")
+    b = one(b, "\tclip0[1] = y0 < 0", "\tint cy0 = y0 < 0")
+    return b.replace('clip0[0]', 'cx0').replace('clip0[1]', 'cy0')
+def pair(decl, fx, fy):
+    def f(b):
+        b = one(b, "\tint x1 = (int)ceil(", "\t%s\n\t%s = (int)ceil(" % (decl, fx))
+        b = one(b, "\tint y1 = (int)ceil(", "\t%s = (int)ceil(" % fy)
+        b = re.sub(r'\bx1\b', fx, b)
+        b = re.sub(r'\by1\b', fy, b)
+        return b
+    return f
+ident = lambda b: b
+S = {'': ident, 'sf': sf}
+P = {'': ident, 'p1a': pair('int p1[2];', 'p1[0]', 'p1[1]'), 'p1v': pair('Vector2i p1;', 'p1.I', 'p1.J')}
+C = {'': ident, 'c0s': c0s}
+U = {'d': lambda b: dv1(dv0(b)), 'd0': dv0}
+FORMS = {}
+for un, uf in U.items():
+    for sn, sfn in S.items():
+        for pn, pf in P.items():
+            for cn, cf in C.items():
+                b = pf(sfn(uf(BODY0)))
+                b = cf(b)
+                FORMS['_'.join(x for x in (un, sn, pn, cn) if x)] = [(BODY0, b)]
+
+# ====================================================================================================
+# b17.py
+# ====================================================================================================
+import re
+CLASS, FUNC, ADDRESS, LENGTH = 'UnknownDistortionClass', 'Unknown_Render_Distortion', 0x9961E0, 0x1A67
+FILE = 'ww3d2/unknown_distortion.cpp'
+FLAGS = '/GX- /D USE_WWSHADE'
+PRE = '#define protected public\n#define private public\n#include "vector2i.h"\n'
+# Batch 17. HYPOTHESIS: (a) equal-density slots are ordered by first appearance, so the natural order of the two
+# Get_Translation calls (corner0 first) puts corner0 at the client's -220 now that the rows are compared with
+# their offsets (strict.py); (b) `left` and `up` tie and the tie decides who joins scale / lock and who joins
+# uv1 / p1: one more reference to either (diagnostic, D272) or another spelling of the corner sums breaks it.
+# Base D = uv0 / uv1 built in place and /=, x1 / y1 an int[2]. Batch 16 was: with uv0 / uv1 built in place and divided with /= (batch 15: the client's operands, the
+# Vector2 temporaries gone), the pair choices decide the rest: x1 / y1 sit at +0 / +4 of `up`'s slot under uv1
+# (one 8-byte object?), su / sv at +0 / +4 of `left`'s. Cross: scale Vector2 | two floats; x1 / y1 ints | int[2] |
+# Vector2i; clip0 pair | two ints; uv1 /= | uv1 = Vector2() / k.
+import os
+REPO = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+src = open(os.path.join(REPO, FILE), encoding='latin-1').read()
+m = re.search(r'\n(\w[^\n]*\b' + CLASS + '::' + FUNC + r'\(([^\n]*)\)[^\n]*)\n\{\n(.*?)\n\}\n', src, re.S)
+BODY0 = m.group(3)
+def one(b, a, c):
+    assert b.count(a) == 1, (b.count(a), a)
+    return b.replace(a, c)
+def dv0(b):
+    return one(b, "\tVector2 uv0 = Vector2(clip0[0] - x0, clip0[1] - y0) / (float)sw;\n", "\tVector2 uv0(clip0[0] - x0, clip0[1] - y0);\n\tuv0 /= (float)sw;\n")
+def dv1(b):
+    return one(b, "\tVector2 uv1 = Vector2(cx1 - x0, cy1 - y0) / (float)sh;", "\tVector2 uv1(cx1 - x0, cy1 - y0);\n\tuv1 /= (float)sh;")
+def sf(b):
+    b = one(b, "\tVector2 scale((float)sw / w, (float)sh / h);\n", "\tfloat su = (float)sw / w;\n\tfloat sv = (float)sh / h;\n")
+    return b.replace('scale.X', 'su').replace('scale.Y', 'sv')
+def c0s(b):
+    b = one(b, "\tint clip0[2];\n\tclip0[0] = ", "\tint cx0 = ")
+    b = one(b, "\tclip0[1] = y0 < 0", "\tint cy0 = y0 < 0")
+    return b.replace('clip0[0]', 'cx0').replace('clip0[1]', 'cy0')
+def pair(decl, fx, fy):
+    def f(b):
+        b = one(b, "\tint x1 = (int)ceil(", "\t%s\n\t%s = (int)ceil(" % (decl, fx))
+        b = one(b, "\tint y1 = (int)ceil(", "\t%s = (int)ceil(" % fy)
+        b = re.sub(r'\bx1\b', fx, b)
+        b = re.sub(r'\by1\b', fy, b)
+        return b
+    return f
+P1A = pair('int p1[2];', 'p1[0]', 'p1[1]')
+def nat(b):
+    return one(b, "\tTransform.Get_Translation(&corner1);\n\tTransform.Get_Translation(&corner0);\n", "\tTransform.Get_Translation(&corner0);\n\tTransform.Get_Translation(&corner1);\n")
+D = lambda b: P1A(dv1(dv0(b)))
+N = lambda b: nat(D(b))
+A = "\tcamera.Project(screen0, corner0);\n"
+E0 = "\tcorner0 += left + up;\n"
+E1 = "\tcorner1 += -left - up;\n"
+L = "\tVector3 left = -camera.Get_Transform().Get_X_Vector() * Unknown90;\n"
+def r(a, c):
+    return lambda b: one(b, a, c)
+V = {
+    'N': [],
+    'N_up1': [r(A, "\tscreen0.Z = up.Z;\n" + A)],
+    'N_left1': [r(A, "\tscreen0.Z = left.Z;\n" + A)],
+    'N_uv1x': [r(A, A), r("\tif (w <= 8 || h <= 8) return;\n", "\tscreen0.Z = uv1.X;\n\tif (w <= 8 || h <= 8) return;\n")],
+    'N_scx': [r("\tif (w <= 8 || h <= 8) return;\n", "\tscreen0.Z = scale.X;\n\tif (w <= 8 || h <= 8) return;\n")],
+    'N_e1a': [r(E1, "\tcorner1 -= left + up;\n")],
+    'N_e1b': [r(E1, "\tcorner1 += -(left + up);\n")],
+    'N_e1c': [r(E1, "\tcorner1 = corner1 - left - up;\n")],
+    'N_e1d': [r(E1, "\tcorner1 += -up - left;\n")],
+    'N_e1e': [r(E1, "\tcorner1 -= left;\n\tcorner1 -= up;\n")],
+    'N_e0a': [r(E0, "\tcorner0 += up + left;\n")],
+    'N_e0b': [r(E0, "\tcorner0 = corner0 + left + up;\n")],
+    'N_e0c': [r(E0, "\tcorner0 += left;\n\tcorner0 += up;\n")],
+    'N_la': [r(L, "\tVector3 left = -(camera.Get_Transform().Get_X_Vector() * Unknown90);\n")],
+    'N_lb': [r(L, "\tVector3 left = camera.Get_Transform().Get_X_Vector() * -Unknown90;\n")],
+    'N_lc': [r(L, "\tVector3 left = -Unknown90 * camera.Get_Transform().Get_X_Vector();\n")],
+    'N_ld': [r(L, "\tVector3 left = -camera.Get_Transform().Get_X_Vector();\n\tleft *= Unknown90;\n")],
+}
+FORMS = {'D': [(BODY0, D(BODY0))]}
+for n, fs in V.items():
+    b = N(BODY0)
+    for f in fs:
+        b = f(b)
+    FORMS[n] = [(BODY0, b)]
+
+# ====================================================================================================
+# b18.py
+# ====================================================================================================
+import re
+CLASS, FUNC, ADDRESS, LENGTH = 'UnknownDistortionClass', 'Unknown_Render_Distortion', 0x9961E0, 0x1A67
+FILE = 'ww3d2/unknown_distortion.cpp'
+FLAGS = '/GX- /D USE_WWSHADE'
+PRE = '#define protected public\n#define private public\n#include "vector2i.h"\n'
+# Batch 18. HYPOTHESIS: corner0 / corner1 tie in density and the natural call order left them where they were, so
+# the tie is broken by the symbols' order: the declaration order of the two corners (or the value-returning
+# Get_Translation as initialisers) puts corner0 at the client's -220. Batch 17 was: (a) equal-density slots are ordered by first appearance, so the natural order of the two
+# Get_Translation calls (corner0 first) puts corner0 at the client's -220 now that the rows are compared with
+# their offsets (strict.py); (b) `left` and `up` tie and the tie decides who joins scale / lock and who joins
+# uv1 / p1: one more reference to either (diagnostic, D272) or another spelling of the corner sums breaks it.
+# Base D = uv0 / uv1 built in place and /=, x1 / y1 an int[2]. Batch 16 was: with uv0 / uv1 built in place and divided with /= (batch 15: the client's operands, the
+# Vector2 temporaries gone), the pair choices decide the rest: x1 / y1 sit at +0 / +4 of `up`'s slot under uv1
+# (one 8-byte object?), su / sv at +0 / +4 of `left`'s. Cross: scale Vector2 | two floats; x1 / y1 ints | int[2] |
+# Vector2i; clip0 pair | two ints; uv1 /= | uv1 = Vector2() / k.
+import os
+REPO = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+src = open(os.path.join(REPO, FILE), encoding='latin-1').read()
+m = re.search(r'\n(\w[^\n]*\b' + CLASS + '::' + FUNC + r'\(([^\n]*)\)[^\n]*)\n\{\n(.*?)\n\}\n', src, re.S)
+BODY0 = m.group(3)
+def one(b, a, c):
+    assert b.count(a) == 1, (b.count(a), a)
+    return b.replace(a, c)
+def dv0(b):
+    return one(b, "\tVector2 uv0 = Vector2(clip0[0] - x0, clip0[1] - y0) / (float)sw;\n", "\tVector2 uv0(clip0[0] - x0, clip0[1] - y0);\n\tuv0 /= (float)sw;\n")
+def dv1(b):
+    return one(b, "\tVector2 uv1 = Vector2(cx1 - x0, cy1 - y0) / (float)sh;", "\tVector2 uv1(cx1 - x0, cy1 - y0);\n\tuv1 /= (float)sh;")
+def sf(b):
+    b = one(b, "\tVector2 scale((float)sw / w, (float)sh / h);\n", "\tfloat su = (float)sw / w;\n\tfloat sv = (float)sh / h;\n")
+    return b.replace('scale.X', 'su').replace('scale.Y', 'sv')
+def c0s(b):
+    b = one(b, "\tint clip0[2];\n\tclip0[0] = ", "\tint cx0 = ")
+    b = one(b, "\tclip0[1] = y0 < 0", "\tint cy0 = y0 < 0")
+    return b.replace('clip0[0]', 'cx0').replace('clip0[1]', 'cy0')
+def pair(decl, fx, fy):
+    def f(b):
+        b = one(b, "\tint x1 = (int)ceil(", "\t%s\n\t%s = (int)ceil(" % (decl, fx))
+        b = one(b, "\tint y1 = (int)ceil(", "\t%s = (int)ceil(" % fy)
+        b = re.sub(r'\bx1\b', fx, b)
+        b = re.sub(r'\by1\b', fy, b)
+        return b
+    return f
+P1A = pair('int p1[2];', 'p1[0]', 'p1[1]')
+def nat(b):
+    return one(b, "\tTransform.Get_Translation(&corner1);\n\tTransform.Get_Translation(&corner0);\n", "\tTransform.Get_Translation(&corner0);\n\tTransform.Get_Translation(&corner1);\n")
+D = lambda b: P1A(dv1(dv0(b)))
+N = lambda b: nat(D(b))
+A = "\tcamera.Project(screen0, corner0);\n"
+E0 = "\tcorner0 += left + up;\n"
+E1 = "\tcorner1 += -left - up;\n"
+L = "\tVector3 left = -camera.Get_Transform().Get_X_Vector() * Unknown90;\n"
+def r(a, c):
+    return lambda b: one(b, a, c)
+DC = "\tVector3 corner0;\n\tVector3 corner1;\n"
+V = {
+    'N': [],
+    'N_cd': [r(DC, "\tVector3 corner1;\n\tVector3 corner0;\n")],
+    'N_cd1': [r(DC, "\tVector3 corner0, corner1;\n")],
+    'N_cd2': [r(DC, "\tVector3 corner1, corner0;\n")],
+    'N_ci': [r(DC + "\tTransform.Get_Translation(&corner0);\n\tTransform.Get_Translation(&corner1);\n", "\tVector3 corner0 = Transform.Get_Translation();\n\tVector3 corner1 = Transform.Get_Translation();\n")],
+    'N_ci2': [r(DC + "\tTransform.Get_Translation(&corner0);\n\tTransform.Get_Translation(&corner1);\n", "\tVector3 corner0;\n\tTransform.Get_Translation(&corner0);\n\tVector3 corner1;\n\tTransform.Get_Translation(&corner1);\n")],
+    'N_ci3': [r(DC + "\tTransform.Get_Translation(&corner0);\n\tTransform.Get_Translation(&corner1);\n", "\tVector3 corner0 = Transform.Get_Translation();\n\tVector3 corner1 = corner0;\n")],
+    'N_ci4': [r(DC + "\tTransform.Get_Translation(&corner0);\n\tTransform.Get_Translation(&corner1);\n", "\tVector3 corner0(Transform.Get_Translation());\n\tVector3 corner1(Transform.Get_Translation());\n")],
+}
+FORMS = {'D': [(BODY0, D(BODY0))]}
+for n, fs in V.items():
+    b = N(BODY0)
+    for f in fs:
+        b = f(b)
+    FORMS[n] = [(BODY0, b)]
+FORMS['D_cd'] = [(BODY0, r(DC, "\tVector3 corner1;\n\tVector3 corner0;\n")(D(BODY0)))]
+
+# ====================================================================================================
+# b19.py
+# ====================================================================================================
+import re
+CLASS, FUNC, ADDRESS, LENGTH = 'UnknownDistortionClass', 'Unknown_Render_Distortion', 0x9961E0, 0x1A67
+FILE = 'ww3d2/unknown_distortion.cpp'
+FLAGS = '/GX- /D USE_WWSHADE'
+PRE = '#define protected public\n#define private public\n#include "vector2i.h"\n'
+# Batch 19. HYPOTHESIS: declaration order, first appearance and key shifts leave the twins (corner0 / corner1, left /
+# up) where they are, and in both pairs the client has the roles the other way round: the tie is broken by the
+# symbols' NAMES (c1 hands its locals to c2 in hash-table order). Swapping or renaming the twins moves them.
+# Batch 17 was: (a) equal-density slots are ordered by first appearance, so the natural order of the two
+# Get_Translation calls (corner0 first) puts corner0 at the client's -220 now that the rows are compared with
+# their offsets (strict.py); (b) `left` and `up` tie and the tie decides who joins scale / lock and who joins
+# uv1 / p1: one more reference to either (diagnostic, D272) or another spelling of the corner sums breaks it.
+# Base D = uv0 / uv1 built in place and /=, x1 / y1 an int[2]. Batch 16 was: with uv0 / uv1 built in place and divided with /= (batch 15: the client's operands, the
+# Vector2 temporaries gone), the pair choices decide the rest: x1 / y1 sit at +0 / +4 of `up`'s slot under uv1
+# (one 8-byte object?), su / sv at +0 / +4 of `left`'s. Cross: scale Vector2 | two floats; x1 / y1 ints | int[2] |
+# Vector2i; clip0 pair | two ints; uv1 /= | uv1 = Vector2() / k.
+import os
+REPO = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+src = open(os.path.join(REPO, FILE), encoding='latin-1').read()
+m = re.search(r'\n(\w[^\n]*\b' + CLASS + '::' + FUNC + r'\(([^\n]*)\)[^\n]*)\n\{\n(.*?)\n\}\n', src, re.S)
+BODY0 = m.group(3)
+def one(b, a, c):
+    assert b.count(a) == 1, (b.count(a), a)
+    return b.replace(a, c)
+def dv0(b):
+    return one(b, "\tVector2 uv0 = Vector2(clip0[0] - x0, clip0[1] - y0) / (float)sw;\n", "\tVector2 uv0(clip0[0] - x0, clip0[1] - y0);\n\tuv0 /= (float)sw;\n")
+def dv1(b):
+    return one(b, "\tVector2 uv1 = Vector2(cx1 - x0, cy1 - y0) / (float)sh;", "\tVector2 uv1(cx1 - x0, cy1 - y0);\n\tuv1 /= (float)sh;")
+def sf(b):
+    b = one(b, "\tVector2 scale((float)sw / w, (float)sh / h);\n", "\tfloat su = (float)sw / w;\n\tfloat sv = (float)sh / h;\n")
+    return b.replace('scale.X', 'su').replace('scale.Y', 'sv')
+def c0s(b):
+    b = one(b, "\tint clip0[2];\n\tclip0[0] = ", "\tint cx0 = ")
+    b = one(b, "\tclip0[1] = y0 < 0", "\tint cy0 = y0 < 0")
+    return b.replace('clip0[0]', 'cx0').replace('clip0[1]', 'cy0')
+def pair(decl, fx, fy):
+    def f(b):
+        b = one(b, "\tint x1 = (int)ceil(", "\t%s\n\t%s = (int)ceil(" % (decl, fx))
+        b = one(b, "\tint y1 = (int)ceil(", "\t%s = (int)ceil(" % fy)
+        b = re.sub(r'\bx1\b', fx, b)
+        b = re.sub(r'\by1\b', fy, b)
+        return b
+    return f
+P1A = pair('int p1[2];', 'p1[0]', 'p1[1]')
+def nat(b):
+    return one(b, "\tTransform.Get_Translation(&corner1);\n\tTransform.Get_Translation(&corner0);\n", "\tTransform.Get_Translation(&corner0);\n\tTransform.Get_Translation(&corner1);\n")
+D = lambda b: P1A(dv1(dv0(b)))
+N = lambda b: nat(D(b))
+A = "\tcamera.Project(screen0, corner0);\n"
+E0 = "\tcorner0 += left + up;\n"
+E1 = "\tcorner1 += -left - up;\n"
+L = "\tVector3 left = -camera.Get_Transform().Get_X_Vector() * Unknown90;\n"
+def r(a, c):
+    return lambda b: one(b, a, c)
+def swap(x, y):
+    def f(b):
+        b = re.sub(r'\b%s\b' % x, '@@@', b)
+        b = re.sub(r'\b%s\b' % y, x, b)
+        return b.replace('@@@', y)
+    return f
+def ren(x, y):
+    return lambda b: re.sub(r'\b%s\b' % x, y, b)
+V = {
+    'N': [],
+    'N_cs': [swap('corner0', 'corner1')],
+    'N_lu': [swap('left', 'up')],
+    'N_cs_lu': [swap('corner0', 'corner1'), swap('left', 'up')],
+    'N_ab': [ren('corner0', 'aa'), ren('corner1', 'bb')],
+    'N_ba': [ren('corner0', 'bb'), ren('corner1', 'aa')],
+    'N_xy': [ren('left', 'xx'), ren('up', 'yy')],
+    'N_yx': [ren('left', 'yy'), ren('up', 'xx')],
+    'N_long': [ren('corner0', 'corner_top_left'), ren('corner1', 'corner_bottom_right'), ren('left', 'left_vector'), ren('up', 'up_vector')],
+    'N_s01': [ren('screen0', 'scr_a'), ren('screen1', 'scr_b')],
+}
+FORMS = {'D': [(BODY0, D(BODY0))]}
+for n, fs in V.items():
+    b = N(BODY0)
+    for f in fs:
+        b = f(b)
+    FORMS[n] = [(BODY0, b)]
+
+# ====================================================================================================
+# b20.py
+# ====================================================================================================
+import re
+CLASS, FUNC, ADDRESS, LENGTH = 'UnknownDistortionClass', 'Unknown_Render_Distortion', 0x9961E0, 0x1A67
+FILE = 'ww3d2/unknown_distortion.cpp'
+FLAGS = '/GX- /D USE_WWSHADE'
+PRE = '#define protected public\n#define private public\n#include "vector2i.h"\n'
+# Batch 20. HYPOTHESIS: the twins do not tie in the client: the second corner is a COPY of the first (the copy's
+# three reads of corner0 are forwarded to the registers, so the code is the same as two Get_Translation calls),
+# which gives corner0 more references than corner1 and so the lower slot (-220). Batch 17 was: (a) equal-density slots are ordered by first appearance, so the natural order of the two
+# Get_Translation calls (corner0 first) puts corner0 at the client's -220 now that the rows are compared with
+# their offsets (strict.py); (b) `left` and `up` tie and the tie decides who joins scale / lock and who joins
+# uv1 / p1: one more reference to either (diagnostic, D272) or another spelling of the corner sums breaks it.
+# Base D = uv0 / uv1 built in place and /=, x1 / y1 an int[2]. Batch 16 was: with uv0 / uv1 built in place and divided with /= (batch 15: the client's operands, the
+# Vector2 temporaries gone), the pair choices decide the rest: x1 / y1 sit at +0 / +4 of `up`'s slot under uv1
+# (one 8-byte object?), su / sv at +0 / +4 of `left`'s. Cross: scale Vector2 | two floats; x1 / y1 ints | int[2] |
+# Vector2i; clip0 pair | two ints; uv1 /= | uv1 = Vector2() / k.
+import os
+REPO = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+src = open(os.path.join(REPO, FILE), encoding='latin-1').read()
+m = re.search(r'\n(\w[^\n]*\b' + CLASS + '::' + FUNC + r'\(([^\n]*)\)[^\n]*)\n\{\n(.*?)\n\}\n', src, re.S)
+BODY0 = m.group(3)
+def one(b, a, c):
+    assert b.count(a) == 1, (b.count(a), a)
+    return b.replace(a, c)
+def dv0(b):
+    return one(b, "\tVector2 uv0 = Vector2(clip0[0] - x0, clip0[1] - y0) / (float)sw;\n", "\tVector2 uv0(clip0[0] - x0, clip0[1] - y0);\n\tuv0 /= (float)sw;\n")
+def dv1(b):
+    return one(b, "\tVector2 uv1 = Vector2(cx1 - x0, cy1 - y0) / (float)sh;", "\tVector2 uv1(cx1 - x0, cy1 - y0);\n\tuv1 /= (float)sh;")
+def sf(b):
+    b = one(b, "\tVector2 scale((float)sw / w, (float)sh / h);\n", "\tfloat su = (float)sw / w;\n\tfloat sv = (float)sh / h;\n")
+    return b.replace('scale.X', 'su').replace('scale.Y', 'sv')
+def c0s(b):
+    b = one(b, "\tint clip0[2];\n\tclip0[0] = ", "\tint cx0 = ")
+    b = one(b, "\tclip0[1] = y0 < 0", "\tint cy0 = y0 < 0")
+    return b.replace('clip0[0]', 'cx0').replace('clip0[1]', 'cy0')
+def pair(decl, fx, fy):
+    def f(b):
+        b = one(b, "\tint x1 = (int)ceil(", "\t%s\n\t%s = (int)ceil(" % (decl, fx))
+        b = one(b, "\tint y1 = (int)ceil(", "\t%s = (int)ceil(" % fy)
+        b = re.sub(r'\bx1\b', fx, b)
+        b = re.sub(r'\by1\b', fy, b)
+        return b
+    return f
+P1A = pair('int p1[2];', 'p1[0]', 'p1[1]')
+def nat(b):
+    return one(b, "\tTransform.Get_Translation(&corner1);\n\tTransform.Get_Translation(&corner0);\n", "\tTransform.Get_Translation(&corner0);\n\tTransform.Get_Translation(&corner1);\n")
+D = lambda b: P1A(dv1(dv0(b)))
+N = lambda b: nat(D(b))
+A = "\tcamera.Project(screen0, corner0);\n"
+E0 = "\tcorner0 += left + up;\n"
+E1 = "\tcorner1 += -left - up;\n"
+L = "\tVector3 left = -camera.Get_Transform().Get_X_Vector() * Unknown90;\n"
+def r(a, c):
+    return lambda b: one(b, a, c)
+DC = "\tVector3 corner0;\n\tVector3 corner1;\n"
+G = DC + "\tTransform.Get_Translation(&corner0);\n\tTransform.Get_Translation(&corner1);\n"
+V = {
+    'N': [],
+    'N_cp1': [r(G, "\tVector3 corner0;\n\tTransform.Get_Translation(&corner0);\n\tVector3 corner1 = corner0;\n")],
+    'N_cp2': [r(G, "\tVector3 corner0;\n\tTransform.Get_Translation(&corner0);\n\tVector3 corner1(corner0);\n")],
+    'N_cp3': [r(G, DC + "\tTransform.Get_Translation(&corner0);\n\tcorner1 = corner0;\n")],
+    'N_cp4': [r(G, "\tVector3 corner0;\n\tVector3 corner1;\n\tTransform.Get_Translation(&corner0);\n\tcorner1.Set(corner0.X, corner0.Y, corner0.Z);\n")],
+    'N_cp5': [r(G, "\tVector3 corner1;\n\tTransform.Get_Translation(&corner1);\n\tVector3 corner0 = corner1;\n")],
+    'N_cp6': [r(G, "\tVector3 corner0, corner1;\n\tcorner1 = corner0 = Transform.Get_Translation();\n")],
+    'N_cp7': [r(G, "\tVector3 corner0, corner1;\n\tTransform.Get_Translation(&corner0);\n\tcorner1.Set(corner0);\n")],
+}
+FORMS = {'D': [(BODY0, D(BODY0))]}
+for n, fs in V.items():
+    b = N(BODY0)
+    for f in fs:
+        b = f(b)
+    FORMS[n] = [(BODY0, b)]
+
+# ====================================================================================================
+# b21.py
+# ====================================================================================================
+CLASS, FUNC, ADDRESS, LENGTH = 'UnknownDistortionClass', 'Unknown_Render_Distortion', 0x9961E0, 0x1A67
+FILE = 'ww3d2/unknown_distortion.cpp'
+FLAGS = '/GX- /D USE_WWSHADE'
+PRE = '#define protected public\n#define private public\n'
+# Batch 21 (diagnostic, D272). HYPOTHESIS: every tie of equal density is resolved the other way round in the client
+# (corner0 / corner1, the third / fourth Transpose temporaries, left / up): one unstable sort over the function's
+# locals, so the NUMBER of locals in the list (not their names, order or keys) decides the ties. Extra locals of
+# several kinds, 1 to 6 of each, should flip the twins.
+A = "\tVector3 corner0;\n"
+W = "\tint width, height, bits;\n"
+FORMS = {}
+for k in range(1, 7):
+    FORMS['un%d' % k] = [(A, ''.join("\tint zz%d;\n" % i for i in range(k)) + A)]
+    FORMS['ds%d' % k] = [(A, ''.join("\tint zz%d = 0;\n" % i for i in range(k)) + A)]
+    FORMS['v3%d' % k] = [(A, ''.join("\tVector3 zz%d;\n" % i for i in range(k)) + A)]
+    FORMS['st%d' % k] = [(A, ''.join("\tstatic int zz%d;\n" % i for i in range(k)) + A)]
+
+# ====================================================================================================
+# b22.py
+# ====================================================================================================
+import re
+CLASS, FUNC, ADDRESS, LENGTH = 'UnknownDistortionClass', 'Unknown_Render_Distortion', 0x9961E0, 0x1A67
+FILE = 'ww3d2/unknown_distortion.cpp'
+FLAGS = '/GX- /D USE_WWSHADE'
+PRE = '#define protected public\n#define private public\n#include "vector2i.h"\n'
+# Batch 22. HYPOTHESIS: the ties come out reversed because the locals are block-scope symbols in the client: the
+# early returns are nested ifs (if (Unknown8C) { ... }, if (w > 8 && h > 8) { ... }, if (back_buffer != NULL) { ... })
+# and c1 hands a block's symbols to c2 in another order than the function's. Batch 16 was: with uv0 / uv1 built in place and divided with /= (batch 15: the client's operands, the
+# Vector2 temporaries gone), the pair choices decide the rest: x1 / y1 sit at +0 / +4 of `up`'s slot under uv1
+# (one 8-byte object?), su / sv at +0 / +4 of `left`'s. Cross: scale Vector2 | two floats; x1 / y1 ints | int[2] |
+# Vector2i; clip0 pair | two ints; uv1 /= | uv1 = Vector2() / k.
+import os
+REPO = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+src = open(os.path.join(REPO, FILE), encoding='latin-1').read()
+m = re.search(r'\n(\w[^\n]*\b' + CLASS + '::' + FUNC + r'\(([^\n]*)\)[^\n]*)\n\{\n(.*?)\n\}\n', src, re.S)
+BODY0 = m.group(3)
+def one(b, a, c):
+    assert b.count(a) == 1, (b.count(a), a)
+    return b.replace(a, c)
+G = "\tif (!Unknown8C) return;\n"
+def wrap(opener):
+    def f(b):
+        a = b.index(G) + len(G)
+        return b[:a].replace(G, opener) + b[a:] + "\n\t}"
+    return f
+RET = "\tif (w <= 8 || h <= 8) return;\n"
+def wrap2(b):
+    a = b.index(RET)
+    return b[:a] + "\tif (w > 8 && h > 8) {\n" + b[a + len(RET):] + "\n\t}"
+BB = "\tif (back_buffer == NULL) return;\n"
+def wrap3(b):
+    a = b.index(BB)
+    return b[:a] + "\tif (back_buffer != NULL) {\n" + b[a + len(BB):] + "\n\t}"
+FORMS = {
+    'w_if': [(BODY0, wrap("\tif (Unknown8C) {\n")(BODY0))],
+    'w_blk': [(BODY0, wrap(G + "\t{\n")(BODY0))],
+    'w_wh': [(BODY0, wrap2(BODY0))],
+    'w_bb': [(BODY0, wrap3(BODY0))],
+    'w_wh_bb': [(BODY0, wrap2(wrap3(BODY0)))],
+    'w_if_wh': [(BODY0, wrap("\tif (Unknown8C) {\n")(wrap2(BODY0)))],
+    'w_if_wh_bb': [(BODY0, wrap("\tif (Unknown8C) {\n")(wrap2(wrap3(BODY0))))],
+}
+
+# ====================================================================================================
+# b23.py
+# ====================================================================================================
+CLASS, FUNC, ADDRESS, LENGTH = 'UnknownDistortionClass', 'Unknown_Render_Distortion', 0x9961E0, 0x1A67
+FILE = 'ww3d2/unknown_distortion.cpp'
+FLAGS = '/GX- /D USE_WWSHADE'
+PRE = '#define protected public\n#define private public\n'
+# Batch 23 (diagnostic, D272: no candidate). HYPOTHESIS: the frame is sorted by reference density with an unstable
+# sort, so the order of equal slots depends on how many slots there are: k extra memory-resident locals (volatile
+# ints, one or more references each) flip corner0 / corner1 and the Transpose temporaries' groups for some k.
+A = "\tVector3 corner0;\n"
+B = "\tint width, height, bits;\n"
+FORMS = {}
+for k in range(1, 7):
+    FORMS['v%d' % k] = [(A, ''.join("\tvolatile int zz%d = 0;\n" % i for i in range(k)) + A)]
+    FORMS['m%d' % k] = [(B, ''.join("\tvolatile int zz%d = 0;\n\tzz%d = 1;\n\tzz%d = 2;\n" % (i, i, i) for i in range(k)) + B)]
+    FORMS['h%d' % k] = [(B, ''.join("\tvolatile int zz%d = 0;\n" % i + "\tzz%d = 1;\n" % i * 40 for i in range(k)) + B)]
+
+# ====================================================================================================
+# b24.py
+# ====================================================================================================
+CLASS, FUNC, ADDRESS, LENGTH = 'UnknownDistortionClass', 'Unknown_Render_Distortion', 0x9961E0, 0x1A67
+FILE = 'ww3d2/unknown_distortion.cpp'
+FLAGS = '/GX- /D USE_WWSHADE'
+PRE = '#define protected public\n#define private public\n'
+# Batch 24. HYPOTHESIS: who shares a slot with whom (the client: left + scale + lock, up + pixel1 + uv1, offset with
+# the fourth Transpose temporaries) follows from how the small aggregates are spelled (direct or copy
+# initialisation, Set, a named temporary): code-neutral spellings of left / up / offset / scale / uv0 / uv1 / uv.
+L = "\tVector3 left = -camera.Get_Transform().Get_X_Vector() * Unknown90;\n"
+U = "\tVector3 up = camera.Get_Transform().Get_Y_Vector() * Unknown90;\n"
+L2 = "\tVector3 left(-camera.Get_Transform().Get_X_Vector() * Unknown90);\n"
+U2 = "\tVector3 up(camera.Get_Transform().Get_Y_Vector() * Unknown90);\n"
+O = "\t\t\t\tVector2 offset(uv.X * dx, uv.Y * dy);\n"
+VA = "\t\t\t\tverts.Add(Vector3(screen0.X + offset.X, screen0.Y + offset.Y, screen0.Z));\n"
+S = "\tVector2 scale((float)sw / w, (float)sh / h);\n"
+U0 = "\tVector2 uv0(clip0[0] - x0, clip0[1] - y0);\n"
+U1 = "\tVector2 uv1(cx1 - x0, cy1 - y0);\n"
+UV = "\t\t\t\tVector2 uv(i / (nx - 1.0f), j / (ny - 1.0f));\n"
+UV3 = "\t\t\tVector2 uv = uvs[i];\n"
+FORMS = {
+    'l2': [(L, L2)], 'u2': [(U, U2)], 'l2u2': [(L, L2), (U, U2)],
+    'o1': [(O, "\t\t\t\tVector2 offset = Vector2(uv.X * dx, uv.Y * dy);\n")],
+    'o2': [(O, ""), (VA, "\t\t\t\tverts.Add(Vector3(screen0.X + uv.X * dx, screen0.Y + uv.Y * dy, screen0.Z));\n")],
+    'o3': [(VA, "\t\t\t\tVector3 position(screen0.X + offset.X, screen0.Y + offset.Y, screen0.Z);\n\t\t\t\tverts.Add(position);\n")],
+    'o4': [(O, "\t\t\t\tVector2 offset = uv;\n\t\t\t\toffset.X *= dx;\n\t\t\t\toffset.Y *= dy;\n")],
+    'o5': [(O, "\t\t\t\tfloat ox = uv.X * dx;\n\t\t\t\tfloat oy = uv.Y * dy;\n"), (VA, "\t\t\t\tverts.Add(Vector3(screen0.X + ox, screen0.Y + oy, screen0.Z));\n")],
+    'o6': [(O, "\t\t\t\tVector2 offset;\n\t\t\t\toffset.Set(uv.X * dx, uv.Y * dy);\n")],
+    'o7': [(O, ""), (VA, "\t\t\t\tverts.Add(Vector3(screen0.X + uv.X * dx, screen0.Y + uv.Y * dy, 0.0f));\n")],
+    's1': [(S, "\tVector2 scale;\n\tscale.X = (float)sw / w;\n\tscale.Y = (float)sh / h;\n")],
+    's2': [(S, "\tVector2 scale;\n\tscale.Set((float)sw / w, (float)sh / h);\n")],
+    's3': [(S, "\tVector2 scale = Vector2((float)sw / w, (float)sh / h);\n")],
+    'u0s': [(U0, "\tVector2 uv0;\n\tuv0.Set(clip0[0] - x0, clip0[1] - y0);\n")],
+    'u1s': [(U1, "\tVector2 uv1;\n\tuv1.Set(cx1 - x0, cy1 - y0);\n")],
+    'u0c': [(U0, "\tVector2 uv0 = Vector2(clip0[0] - x0, clip0[1] - y0);\n")],
+    'u1c': [(U1, "\tVector2 uv1 = Vector2(cx1 - x0, cy1 - y0);\n")],
+    'v1': [(UV, "\t\t\t\tVector2 uv;\n\t\t\t\tuv.Set(i / (nx - 1.0f), j / (ny - 1.0f));\n")],
+    'v2': [(UV, "\t\t\t\tVector2 uv = Vector2(i / (nx - 1.0f), j / (ny - 1.0f));\n")],
+    'v3': [(UV3, "\t\t\tVector2 uv(uvs[i]);\n")],
+    'v4': [(UV3, "\t\t\tVector2 uv;\n\t\t\tuv = uvs[i];\n")],
+}
+
+# ====================================================================================================
+# b25.py
+# ====================================================================================================
+CLASS, FUNC, ADDRESS, LENGTH = 'UnknownDistortionClass', 'Unknown_Render_Distortion', 0x9961E0, 0x1A67
+FILE = 'ww3d2/unknown_distortion.cpp'
+FLAGS = '/GX- /D USE_WWSHADE'
+PRE = '#define protected public\n#define private public\n'
+# Batch 25. HYPOTHESIS: the spellings of batch 24 that lost the out-of-line Vector4() (1547 instructions) each add
+# an inline unit (a copy constructor, a Set); the SNAPSHOT_SAY stands for one unit, so one of them WITHOUT the
+# SNAPSHOT_SAY is the client's form (the unit is in the source, not after the view restore). Batch 24 was: who shares a slot with whom (the client: left + scale + lock, up + pixel1 + uv1, offset with
+# the fourth Transpose temporaries) follows from how the small aggregates are spelled (direct or copy
+# initialisation, Set, a named temporary): code-neutral spellings of left / up / offset / scale / uv0 / uv1 / uv.
+L = "\tVector3 left = -camera.Get_Transform().Get_X_Vector() * Unknown90;\n"
+U = "\tVector3 up = camera.Get_Transform().Get_Y_Vector() * Unknown90;\n"
+L2 = "\tVector3 left(-camera.Get_Transform().Get_X_Vector() * Unknown90);\n"
+U2 = "\tVector3 up(camera.Get_Transform().Get_Y_Vector() * Unknown90);\n"
+O = "\t\t\t\tVector2 offset(uv.X * dx, uv.Y * dy);\n"
+VA = "\t\t\t\tverts.Add(Vector3(screen0.X + offset.X, screen0.Y + offset.Y, screen0.Z));\n"
+S = "\tVector2 scale((float)sw / w, (float)sh / h);\n"
+U0 = "\tVector2 uv0(clip0[0] - x0, clip0[1] - y0);\n"
+U1 = "\tVector2 uv1(cx1 - x0, cy1 - y0);\n"
+UV = "\t\t\t\tVector2 uv(i / (nx - 1.0f), j / (ny - 1.0f));\n"
+UV3 = "\t\t\tVector2 uv = uvs[i];\n"
+FORMS = {
+    'l2': [(L, L2)], 'u2': [(U, U2)], 'l2u2': [(L, L2), (U, U2)],
+    'o1': [(O, "\t\t\t\tVector2 offset = Vector2(uv.X * dx, uv.Y * dy);\n")],
+    'o2': [(O, ""), (VA, "\t\t\t\tverts.Add(Vector3(screen0.X + uv.X * dx, screen0.Y + uv.Y * dy, screen0.Z));\n")],
+    'o3': [(VA, "\t\t\t\tVector3 position(screen0.X + offset.X, screen0.Y + offset.Y, screen0.Z);\n\t\t\t\tverts.Add(position);\n")],
+    'o4': [(O, "\t\t\t\tVector2 offset = uv;\n\t\t\t\toffset.X *= dx;\n\t\t\t\toffset.Y *= dy;\n")],
+    'o5': [(O, "\t\t\t\tfloat ox = uv.X * dx;\n\t\t\t\tfloat oy = uv.Y * dy;\n"), (VA, "\t\t\t\tverts.Add(Vector3(screen0.X + ox, screen0.Y + oy, screen0.Z));\n")],
+    'o6': [(O, "\t\t\t\tVector2 offset;\n\t\t\t\toffset.Set(uv.X * dx, uv.Y * dy);\n")],
+    'o7': [(O, ""), (VA, "\t\t\t\tverts.Add(Vector3(screen0.X + uv.X * dx, screen0.Y + uv.Y * dy, 0.0f));\n")],
+    's1': [(S, "\tVector2 scale;\n\tscale.X = (float)sw / w;\n\tscale.Y = (float)sh / h;\n")],
+    's2': [(S, "\tVector2 scale;\n\tscale.Set((float)sw / w, (float)sh / h);\n")],
+    's3': [(S, "\tVector2 scale = Vector2((float)sw / w, (float)sh / h);\n")],
+    'u0s': [(U0, "\tVector2 uv0;\n\tuv0.Set(clip0[0] - x0, clip0[1] - y0);\n")],
+    'u1s': [(U1, "\tVector2 uv1;\n\tuv1.Set(cx1 - x0, cy1 - y0);\n")],
+    'u0c': [(U0, "\tVector2 uv0 = Vector2(clip0[0] - x0, clip0[1] - y0);\n")],
+    'u1c': [(U1, "\tVector2 uv1 = Vector2(cx1 - x0, cy1 - y0);\n")],
+    'v1': [(UV, "\t\t\t\tVector2 uv;\n\t\t\t\tuv.Set(i / (nx - 1.0f), j / (ny - 1.0f));\n")],
+    'v2': [(UV, "\t\t\t\tVector2 uv = Vector2(i / (nx - 1.0f), j / (ny - 1.0f));\n")],
+    'v3': [(UV3, "\t\t\tVector2 uv(uvs[i]);\n")],
+    'v4': [(UV3, "\t\t\tVector2 uv;\n\t\t\tuv = uvs[i];\n")],
+}
+
+SAY = '\t\tSNAPSHOT_SAY(("Distortion - draw\\n"));\n'
+F2 = {'nosay': [(SAY, '')]}
+for n, f in FORMS.items():
+    F2[n + '_ns'] = f + [(SAY, '')]
+for a, b in (('l2', 'v3'), ('u0s', 'u1s'), ('s2', 'v1'), ('l2u2', 'v3'), ('s2', 'u0s'), ('l2', 's2'), ('v1', 'v3'), ('o6', 'v1')):
+    F2[a + '_' + b + '_ns'] = FORMS[a] + FORMS[b] + [(SAY, '')]
+FORMS = F2
+
+# ====================================================================================================
+# b26.py
+# ====================================================================================================
+CLASS, FUNC, ADDRESS, LENGTH = 'UnknownDistortionClass', 'Unknown_Render_Distortion', 0x9961E0, 0x1A67
+FILE = 'ww3d2/unknown_distortion.cpp'
+FLAGS = '/GX- /D USE_WWSHADE'
+PRE = '#define protected public\n#define private public\n'
+# Batch 26 (diagnostic, D272). HYPOTHESIS: the ties (and with them who shares a slot) depend on how many named
+# locals the function has, register-only ones included: k copies of nx / of width in a chain (copy-propagated
+# away, the code unchanged) flip corner0 / corner1 or the temporaries' groups for some k.
+A = "\t\tif (nx < 2) {\n"
+B = "\tVector3 screen0, screen1;\n"
+FORMS = {}
+for k in range(1, 9):
+    chain = "\t\tint zz0 = nx;\n" + ''.join("\t\tint zz%d = zz%d;\n" % (i, i - 1) for i in range(1, k))
+    FORMS['r%d' % k] = [(A, chain + "\t\tif (zz%d < 2) {\n" % (k - 1))]
+    chain = "\tint zz0 = width;\n" + ''.join("\tint zz%d = zz%d;\n" % (i, i - 1) for i in range(1, k))
+    FORMS['e%d' % k] = [(B, chain + B), ("(screen0.X + 1.0f) * width * 0.5f", "(screen0.X + 1.0f) * zz%d * 0.5f" % (k - 1))]
+
+# ====================================================================================================
+# b27.py
+# ====================================================================================================
+CLASS, FUNC, ADDRESS, LENGTH = 'UnknownDistortionClass', 'Unknown_Render_Distortion', 0x9961E0, 0x1A67
+FILE = 'ww3d2/unknown_distortion.cpp'
+FLAGS = '/GX- /D USE_WWSHADE'
+PRE = '#define protected public\n#define private public\n'
+# Batch 27 (check, no new form). HYPOTHESIS: the marked dead read of the earlier rounds (int dead = indices.Count())
+# placed inside the block after the projection restore is the same code as the SNAPSHOT_SAY there, so the tree can
+# keep the EXISTING marked device (D302: no new spender) and the SNAPSHOT_SAY stays a proposal.
+SAY = '\t\tSNAPSHOT_SAY(("Distortion - draw\\n"));\n'
+FORMS = {
+    'dead_in': [(SAY, "\t\tint dead = indices.Count();\n")],
+    'dead_in2': [(SAY, ""), ("\t\tDX8Wrapper::Set_Transform(D3DTS_PROJECTION, projection);\n\t}\n", "\t\tint dead = indices.Count();\n\t\tDX8Wrapper::Set_Transform(D3DTS_PROJECTION, projection);\n\t}\n")],
+    'none': [(SAY, "")],
+    'say2': [(SAY, SAY + SAY)],
+}
+
+# ====================================================================================================
+# b28.py
+# ====================================================================================================
+CLASS, FUNC, ADDRESS, LENGTH = 'UnknownDistortionClass', 'Unknown_Render_Distortion', 0x9961E0, 0x1A67
+FILE = 'ww3d2/unknown_distortion.cpp'
+FLAGS = '/GX- /D USE_WWSHADE'
+PRE = '#define protected public\n#define private public\n'
+# Batch 28. HYPOTHESIS: the spellings of batch 24 that add an inline unit BEFORE the view restore (copy
+# constructors, Set) and lost the out-of-line Vector4() get it back with more units after the restore (2 or 3
+# SNAPSHOT_SAYs standing for them); their temporaries are symbols, so the ties and the slot sharing move.
+# Batch 24 was: who shares a slot with whom (the client: left + scale + lock, up + pixel1 + uv1, offset with
+# the fourth Transpose temporaries) follows from how the small aggregates are spelled (direct or copy
+# initialisation, Set, a named temporary): code-neutral spellings of left / up / offset / scale / uv0 / uv1 / uv.
+L = "\tVector3 left = -camera.Get_Transform().Get_X_Vector() * Unknown90;\n"
+U = "\tVector3 up = camera.Get_Transform().Get_Y_Vector() * Unknown90;\n"
+L2 = "\tVector3 left(-camera.Get_Transform().Get_X_Vector() * Unknown90);\n"
+U2 = "\tVector3 up(camera.Get_Transform().Get_Y_Vector() * Unknown90);\n"
+O = "\t\t\t\tVector2 offset(uv.X * dx, uv.Y * dy);\n"
+VA = "\t\t\t\tverts.Add(Vector3(screen0.X + offset.X, screen0.Y + offset.Y, screen0.Z));\n"
+S = "\tVector2 scale((float)sw / w, (float)sh / h);\n"
+U0 = "\tVector2 uv0(clip0[0] - x0, clip0[1] - y0);\n"
+U1 = "\tVector2 uv1(cx1 - x0, cy1 - y0);\n"
+UV = "\t\t\t\tVector2 uv(i / (nx - 1.0f), j / (ny - 1.0f));\n"
+UV3 = "\t\t\tVector2 uv = uvs[i];\n"
+FORMS = {
+    'l2': [(L, L2)], 'u2': [(U, U2)], 'l2u2': [(L, L2), (U, U2)],
+    'o1': [(O, "\t\t\t\tVector2 offset = Vector2(uv.X * dx, uv.Y * dy);\n")],
+    'o2': [(O, ""), (VA, "\t\t\t\tverts.Add(Vector3(screen0.X + uv.X * dx, screen0.Y + uv.Y * dy, screen0.Z));\n")],
+    'o3': [(VA, "\t\t\t\tVector3 position(screen0.X + offset.X, screen0.Y + offset.Y, screen0.Z);\n\t\t\t\tverts.Add(position);\n")],
+    'o4': [(O, "\t\t\t\tVector2 offset = uv;\n\t\t\t\toffset.X *= dx;\n\t\t\t\toffset.Y *= dy;\n")],
+    'o5': [(O, "\t\t\t\tfloat ox = uv.X * dx;\n\t\t\t\tfloat oy = uv.Y * dy;\n"), (VA, "\t\t\t\tverts.Add(Vector3(screen0.X + ox, screen0.Y + oy, screen0.Z));\n")],
+    'o6': [(O, "\t\t\t\tVector2 offset;\n\t\t\t\toffset.Set(uv.X * dx, uv.Y * dy);\n")],
+    'o7': [(O, ""), (VA, "\t\t\t\tverts.Add(Vector3(screen0.X + uv.X * dx, screen0.Y + uv.Y * dy, 0.0f));\n")],
+    's1': [(S, "\tVector2 scale;\n\tscale.X = (float)sw / w;\n\tscale.Y = (float)sh / h;\n")],
+    's2': [(S, "\tVector2 scale;\n\tscale.Set((float)sw / w, (float)sh / h);\n")],
+    's3': [(S, "\tVector2 scale = Vector2((float)sw / w, (float)sh / h);\n")],
+    'u0s': [(U0, "\tVector2 uv0;\n\tuv0.Set(clip0[0] - x0, clip0[1] - y0);\n")],
+    'u1s': [(U1, "\tVector2 uv1;\n\tuv1.Set(cx1 - x0, cy1 - y0);\n")],
+    'u0c': [(U0, "\tVector2 uv0 = Vector2(clip0[0] - x0, clip0[1] - y0);\n")],
+    'u1c': [(U1, "\tVector2 uv1 = Vector2(cx1 - x0, cy1 - y0);\n")],
+    'v1': [(UV, "\t\t\t\tVector2 uv;\n\t\t\t\tuv.Set(i / (nx - 1.0f), j / (ny - 1.0f));\n")],
+    'v2': [(UV, "\t\t\t\tVector2 uv = Vector2(i / (nx - 1.0f), j / (ny - 1.0f));\n")],
+    'v3': [(UV3, "\t\t\tVector2 uv(uvs[i]);\n")],
+    'v4': [(UV3, "\t\t\tVector2 uv;\n\t\t\tuv = uvs[i];\n")],
+}
+
+SAY = [l for l in open(FILE, encoding='latin-1').read().split('\n') if 'SNAPSHOT_SAY((' in l][0] + '\n'
+PLAIN = '\t\tSNAPSHOT_SAY(("Distortion - draw\\n"));\n'
+F2 = {}
+names = ['l2', 'u2', 'l2u2', 'o3', 'o6', 's1', 's2', 'u0s', 'u1s', 'v1', 'v3', 'v4']
+for n in names:
+    for k in (2, 3, 4):
+        F2['%s_say%d' % (n, k)] = FORMS[n] + [(SAY, PLAIN * k)]
+for a, b in (('l2u2', 'v3'), ('u0s', 'u1s'), ('s2', 'v1'), ('l2', 's2'), ('v1', 'v3')):
+    for k in (2, 3, 4):
+        F2['%s_%s_say%d' % (a, b, k)] = FORMS[a] + FORMS[b] + [(SAY, PLAIN * k)]
+FORMS = F2
+
+# ====================================================================================================
+# strict.py
+# ====================================================================================================
+"""strict.py TAG [-v] FORM...: with equal instruction counts, compare each row's frame offsets with the client's.
+raw = rows whose frame offset differs; incons = rows whose (ours -> client) offset pair is not the majority pair of
+our offset (an operand swap or a different sharing, not a mere slot move)."""
+import re, sys, subprocess, collections, os
+args = sys.argv[1:]
+verbose = '-v' in args
+args = [a for a in args if a != '-v']
+tag = args[0]
+out = subprocess.run([sys.executable, 'tools/re/client.py', 'dis', '0x9961E0'], capture_output=True, text=True).stdout.splitlines()
+cl = [re.sub(r'\s+', ' ', l[10:]).strip() for l in out]
+def norm(s):
+    s = re.sub(r'(dword|byte|word|qword) ptr ', '', s)
+    return s
+def offs(rows):
+    """frame-relative offset per row (None if no esp ref), tracking pushes"""
+    res = []
+    depth = 0
+    for s in rows:
+        m = re.search(r'\[esp(?: \+ (0x[0-9a-f]+|\d+))?\]', s)
+        o = None
+        if m:
+            o = (int(m.group(1), 0) if m.group(1) else 0) - depth
+        res.append(o)
+    return res
+co = offs([norm(c) for c in cl])
+forms = args[1:] or sorted(f[len(tag) + 1:-4] for f in os.listdir('.work/lab') if f.startswith(tag + '.') and f.endswith('.dis'))
+for form in forms:
+    ours = [norm(re.sub(r'^\s*[0-9a-f]+ ', '', l.rstrip('\n'))) for l in open('.work/lab/%s.%s.dis' % (tag, form))]
+    if len(ours) != len(cl):
+        print('%-22s insns %d (client %d)' % (form, len(ours), len(cl)))
+        continue
+    oo = offs(ours)
+    pairs = collections.Counter()
+    for a, b in zip(oo, co):
+        if a is not None and b is not None:
+            pairs[(a, b)] += 1
+    best = {}
+    for (a, b), n in pairs.items():
+        if a not in best or n > pairs[(a, best[a])]:
+            best[a] = b
+    raw = sum(1 for a, b in zip(oo, co) if a != b)
+    inc = [(i, a, b) for i, (a, b) in enumerate(zip(oo, co)) if a is not None and b is not None and best[a] != b]
+    kinds = sum(1 for a, b in zip(oo, co) if (a is None) != (b is None))
+    print('%-22s raw %4d incons %3d kind %d' % (form, raw, len(inc), kinds))
+    if verbose:
+        for i, a, b in inc:
+            print('   %4d %-36s | %s' % (i, ours[i], norm(cl[i])))
+
+# ====================================================================================================
+# slotdelta.py
+# ====================================================================================================
+"""slotdelta.py TAG FORM [FORM...]: align a lab dump (.work/lab/TAG.FORM.dis) with the client's 0x9961E0 and list,
+per client frame slot (normalised to depth 0 where the aligned pair of ours is known), ours' slot delta.
+Prints: matched esp refs, zero-delta refs, and the non-zero deltas grouped by client slot (hex [esp+X] as written)."""
+import os, re, sys, difflib, collections
+HERE = os.path.dirname(os.path.abspath(__file__))
+REPO = os.path.dirname(os.path.dirname(HERE))
+sys.path.insert(0, os.path.join(REPO, 'tools', 're'))
+sys.path.insert(0, os.path.join(REPO, 'tools', 'vc6'))
+import objdiff
+from clientimage import ClientImage
+ADDRESS, L = 0x9961E0, 0x1A67
+ESP = re.compile(r'\[esp \+ (0x[0-9a-f]+|\d+)\]')
+
+
+def mask(t):
+    t = re.sub(r'\s+', ' ', t.strip())
+    t = ESP.sub('[esp+S]', t)
+    if re.match(r'(j\w+|call) (0x[0-9a-f]+|\d+|REL)$', t):
+        return t.split()[0] + ' T'
+    t = re.sub(r'\[(0x[0-9a-f]+|\d+|REL)\]', '[G]', t)
+    t = re.sub(r', (REL|0x[0-9a-f]{5,})$', ', IMM', t)
+    t = re.sub(r'^push (REL|0x[0-9a-f]+|\d+)$', 'push IMM', t)
+    t = re.sub(r'^(sub|add) esp, 0x[0-9a-f]+$', r'\1 esp, F', t)
+    return t
+
+
+def off(t):
+    m = ESP.search(t)
+    return int(m.group(1), 0) if m else None
+
+
+def main():
+    showslots = '-s' in sys.argv
+    if showslots:
+        sys.argv.remove('-s')
+    verbose = '-v' in sys.argv
+    if verbose:
+        sys.argv.remove('-v')
+    tag = sys.argv[1]
+    img = ClientImage()
+    right = [x for x in objdiff.client_lines(img, ADDRESS, L) if x[0] - ADDRESS < L]
+    b = [mask(t) for _, _, t in right]
+    for form in sys.argv[2:]:
+        left = []
+        for line in open(os.path.join(REPO, '.work', 'lab', '%s.%s.dis' % (tag, form))):
+            left.append((int(line[:4], 16), line[5:].rstrip('\n')))
+        a = [mask(t) for _, t in left]
+        pairs = collections.defaultdict(collections.Counter)
+        first = {}
+        n = z = 0
+        sm = difflib.SequenceMatcher(None, a, b, autojunk=False)
+        eq = 0
+        res = 0
+        for op, i1, i2, j1, j2 in sm.get_opcodes():
+            if op != 'equal':
+                res += max(i2 - i1, j2 - j1)
+                if verbose:
+                    print('-- %s %x' % (op, right[min(j1, len(right) - 1)][0]))
+                    for k in range(max(i2 - i1, j2 - j1)):
+                        print('   %-44s | %s' % ((a[i1 + k] if i1 + k < i2 else '')[:44], (b[j1 + k] if j1 + k < j2 else '')[:50]))
+                continue
+            eq += i2 - i1
+            for k in range(i2 - i1):
+                x, y = off(left[i1 + k][1]), off(right[j1 + k][2])
+                if x is None or y is None:
+                    continue
+                n += 1
+                if x == y:
+                    z += 1
+                else:
+                    pairs[y][x - y] += 1
+                    first.setdefault(y, right[j1 + k][0])
+        print('%s: masked-equal rows %d of %d/%d, esp refs %d, same slot %d, other %d' % (form, len(a) - res, len(a), len(b), n, z, n - z))
+        for y in (sorted(pairs, reverse=True) if showslots else []):
+            print('   client 0x%03x (first %06x): %s' % (y, first[y], ', '.join('%+d x%d' % (d, c) for d, c in pairs[y].most_common())))
+
+
+main()
+
+# ====================================================================================================
+# fgrp.py
+# ====================================================================================================
+import re, sys, collections
+tag = sys.argv[1]
+for form in sys.argv[2:]:
+    d = collections.OrderedDict()
+    for l in open('.work/lab/%s.%s.frame' % (tag, form)):
+        o, n = l.split(); o = int(o)
+        if n.startswith('$T'):
+            n = 'T'
+        else:
+            n = re.sub(r'\$\d*$', '', n.lstrip('_'))
+        if n in ('camera',):
+            continue
+        d.setdefault(o, [])
+        if n not in d[o]:
+            d[o].append(n)
+    ks = sorted(d, reverse=True)
+    print('%s: %s' % (form, ' | '.join('%d %s' % (o, '/'.join(x.replace('_access', '').replace('ProjectionMatrix', 'PM').replace('vertex_count', 'vc').replace('index_count', 'ic').replace('back_buffer', 'bb') for x in d[o])) for o in ks if o < -108)))
+
+# ====================================================================================================
+# sbs.py
+# ====================================================================================================
+import re, subprocess, sys
+tag, form, a, b = sys.argv[1], sys.argv[2], int(sys.argv[3]), int(sys.argv[4])
+ours = [l.rstrip('\n') for l in open('.work/lab/%s.%s.dis' % (tag, form))]
+out = subprocess.run([sys.executable, 'tools/re/client.py', 'dis', '0x9961E0'], capture_output=True, text=True).stdout.splitlines()
+cl = [re.sub(r'\s+', ' ', l[10:]).strip() for l in out]
+def conv(s):
+    s = re.sub(r'(dword|byte|word|qword) ptr ', '', s)
+    return re.sub(r'\[esp \+ (0x[0-9a-f]+)\]', lambda m: '[%d]' % (int(m.group(1), 16) - 0x218), s)
+for i in range(a, b):
+    o = conv(re.sub(r'^\s*[0-9a-f]+ ', '', ours[i])); c = conv(cl[i])
+    if '-d' in sys.argv and o == c: continue
+    print('%4d %-30s | %-30s %s' % (i, o[:30], c[:30], '' if o == c else '*'))
+
+# ====================================================================================================
+# run.sh
+# ====================================================================================================
+#!/bin/bash
+# run.sh TAG [TOP]: lab batch .work/fb1/TAG.py with every form dumped, then the slot summary joined to the rows
+cd /c/EnBDevelopment/EnB/.work/wt/FB1 || exit 1
+tag=$1
+names=$(python -c "import runpy,sys; d=runpy.run_path('.work/fb1/$tag.py'); print(','.join(['base']+list(d['FORMS'])))")
+python .work/fb1/lab2.py .work/fb1/$tag.py --chunk 40 --dump "$names" > .work/log/fb1-$tag.log 2>&1
+grep -E ' error |MISSING|lab:' .work/log/fb1-$tag.log | head -8
+tail -2 .work/log/fb1-$tag.log | head -1
+python .work/fb1/slotdelta.py $tag $(echo $names | tr ',' ' ') > .work/log/fb1-$tag.slots 2>&1
+python - "$tag" "${2:-60}" <<'EOF2'
+import re, sys
+tag, top = sys.argv[1], int(sys.argv[2])
+out = []
+for l in open('.work/log/fb1-%s.slots' % tag):
+    m = re.match(r'(\S+): masked-equal rows (\d+) of (\d+)/(\d+), esp refs (\d+), same slot (\d+)', l)
+    if m:
+        out.append((max(int(m.group(3)), int(m.group(4))) - int(m.group(2)), -int(m.group(6)), m.group(1), int(m.group(3))))
+    else:
+        print(l.rstrip()[:200])
+out.sort()
+print('form                    res~ same-slot insns')
+for u, same, n, ins in out[:top]:
+    print('%-22s %5d %5d %5d' % (n, u, -same, ins))
+EOF2
+
+# ====================================================================================================
+# The res 0 form, NOT KEPT (refused: it needs the SNAPSHOT_SAY): diff of ww3d2/unknown_distortion.cpp on top of
+# 346fc635e (the function and the end-of-file block)
+# ====================================================================================================
+diff --git a/ww3d2/unknown_distortion.cpp b/ww3d2/unknown_distortion.cpp
+index 638040084..533e018a1 100644
+--- a/ww3d2/unknown_distortion.cpp
++++ b/ww3d2/unknown_distortion.cpp
+@@ -109,8 +109,8 @@ void UnknownDistortionClass::Unknown_Render_Distortion(CameraClass & camera)
+ 	// The square facing the camera, to whole pixels outwards
+ 	Vector3 corner0;
+ 	Vector3 corner1;
+-	Transform.Get_Translation(&corner1);
+ 	Transform.Get_Translation(&corner0);
++	Transform.Get_Translation(&corner1);
+ 	Vector3 left = -camera.Get_Transform().Get_X_Vector() * Unknown90;
+ 	Vector3 up = camera.Get_Transform().Get_Y_Vector() * Unknown90;
+ 	corner0 += left + up;
+@@ -127,28 +127,31 @@ void UnknownDistortionClass::Unknown_Render_Distortion(CameraClass & camera)
+ 	screen0.X = (float)(x0 * 2) / width - 1.0f;
+ 	screen0.Y = 1.0f - (float)(y0 * 2) / height;
+ 	camera.Project(screen1, corner1);
+-	int x1 = (int)ceil((screen1.X + 1.0f) * width * 0.5f);
+-	int y1 = (int)ceil((1.0f - screen1.Y) * height * 0.5f);
+-	screen1.X = (x1 + 0.5f) * 2.0f / width - 1.0f;
+-	screen1.Y = 1.0f - (y1 + 0.5f) * 2.0f / height;
++	int pixel1[2];
++	pixel1[0] = (int)ceil((screen1.X + 1.0f) * width * 0.5f);
++	pixel1[1] = (int)ceil((1.0f - screen1.Y) * height * 0.5f);
++	screen1.X = (pixel1[0] + 0.5f) * 2.0f / width - 1.0f;
++	screen1.Y = 1.0f - (pixel1[1] + 0.5f) * 2.0f / height;
+ 	screen0.Z = 0.0f;
+ 	screen1.Z = 0.0f;
+ 	float dx = screen1.X - screen0.X;
+ 	float dy = screen1.Y - screen0.Y;
+ 
+ 	// The part of it on screen, and where that lies in the square's texture coordinates
+-	int cx0 = x0 < 0 ? 0 : x0;
+-	int cy0 = y0 < 0 ? 0 : y0;
+-	int cx1 = x1 >= width ? width - 1 : x1;
+-	int cy1 = y1 >= height ? height - 1 : y1;
+-	int sw = x1 - x0;
+-	int sh = y1 - y0;
+-	int w = cx1 - cx0;
+-	int h = cy1 - cy0;
+-	Vector2 uv0 = Vector2(cx0 - x0, cy0 - y0) / (float)sw;
+-	Vector2 uv1 = Vector2(cx1 - x0, cy1 - y0) / (float)sh;	// (sic: uv0 is scaled by the width alone, uv1 by the height alone)
+-	float su = (float)sw / w;
+-	float sv = (float)sh / h;
++	int clip0[2];
++	clip0[0] = x0 < 0 ? 0 : x0;
++	clip0[1] = y0 < 0 ? 0 : y0;
++	int cx1 = pixel1[0] >= width ? width - 1 : pixel1[0];
++	int cy1 = pixel1[1] >= height ? height - 1 : pixel1[1];
++	int sw = pixel1[0] - x0;
++	int sh = pixel1[1] - y0;
++	int w = cx1 - clip0[0];
++	int h = cy1 - clip0[1];
++	Vector2 uv0(clip0[0] - x0, clip0[1] - y0);
++	uv0 /= (float)sw;
++	Vector2 uv1(cx1 - x0, cy1 - y0);
++	uv1 /= (float)sh;	// (sic: uv0 is scaled by the width alone, uv1 by the height alone)
++	Vector2 scale((float)sw / w, (float)sh / h);
+ 
+ 	if (w <= 8 || h <= 8) return;
+ 
+@@ -166,82 +169,82 @@ void UnknownDistortionClass::Unknown_Render_Distortion(CameraClass & camera)
+ 	texture->Set_Min_Filter(TextureClass::FILTER_TYPE_NONE);
+ 	texture->Set_Mag_Filter(TextureClass::FILTER_TYPE_NONE);
+ 	SurfaceClass * surface = texture->Get_Surface_Level();
+-	surface->Copy(0, 0, cx0, cy0, w, h, back_buffer);
++	surface->Copy(0, 0, clip0[0], clip0[1], w, h, back_buffer);
+ 
+ 	// Drawn in screen space
+-	Matrix4 identity(true);
+-	Matrix4 view;
+-	Matrix4 projection;
+-	DX8Wrapper::Get_Transform(D3DTS_VIEW, view);
+-	DX8Wrapper::Get_Transform(D3DTS_PROJECTION, projection);
+-
+-	ShaderClass shader = ShaderClass::_PresetOpaque2DShader;
+-	shader.Set_Depth_Compare(ShaderClass::PASS_ALWAYS);
+-	DX8Wrapper::Set_Shader(shader);
+-	VertexMaterialClass * material = VertexMaterialClass::Get_Preset(VertexMaterialClass::PRELIT_NODIFFUSE);
+-	DX8Wrapper::Set_Material(material);
+-	REF_PTR_RELEASE(material);
+-	DX8Wrapper::Set_Transform(D3DTS_WORLD, identity);
+-	DX8Wrapper::Set_Transform(D3DTS_VIEW, identity);
+-	DX8Wrapper::Set_Transform(D3DTS_PROJECTION, identity);
+-	DX8Wrapper::Set_Texture(0, texture);
+-
+-	// (these early returns leave the view and projection unrestored)
+-	int nx = sw >> 3;
+-	int ny = sh >> 3;
+-	if (nx < 2) {
+-		REF_PTR_RELEASE(surface);
+-		texture->Release_Ref();
+-		back_buffer->Release_Ref();
+-		return;
+-	}
+-	if (ny < 2) {
+-		REF_PTR_RELEASE(surface);
+-		texture->Release_Ref();
+-		back_buffer->Release_Ref();
+-		return;
+-	}
++	{
++		Matrix4 identity(true);
++		Matrix4 view;
++		Matrix4 projection;
++		DX8Wrapper::Get_Transform(D3DTS_VIEW, view);
++		DX8Wrapper::Get_Transform(D3DTS_PROJECTION, projection);
++
++		ShaderClass shader = ShaderClass::_PresetOpaque2DShader;
++		shader.Set_Depth_Compare(ShaderClass::PASS_ALWAYS);
++		DX8Wrapper::Set_Shader(shader);
++		VertexMaterialClass * material = VertexMaterialClass::Get_Preset(VertexMaterialClass::PRELIT_NODIFFUSE);
++		DX8Wrapper::Set_Material(material);
++		REF_PTR_RELEASE(material);
++		DX8Wrapper::Set_Transform(D3DTS_WORLD, identity);
++		DX8Wrapper::Set_Transform(D3DTS_VIEW, identity);
++		DX8Wrapper::Set_Transform(D3DTS_PROJECTION, identity);
++		DX8Wrapper::Set_Texture(0, texture);
++
++		// (these early returns leave the view and projection unrestored)
++		int nx = sw >> 3;
++		int ny = sh >> 3;
++		if (nx < 2) {
++			REF_PTR_RELEASE(surface);
++			texture->Release_Ref();
++			back_buffer->Release_Ref();
++			return;
++		}
++		if (ny < 2) {
++			REF_PTR_RELEASE(surface);
++			texture->Release_Ref();
++			back_buffer->Release_Ref();
++			return;
++		}
+ 
+-	static DynamicVectorClass<Vector3> verts;
+-	static DynamicVectorClass<Vector2> uvs;
+-	static DynamicVectorClass<unsigned short> indices;
+-	int vertex_count = nx * ny;
+-	verts.Reset_Active();
+-	uvs.Reset_Active();
+-	indices.Reset_Active();
+-	int index_count = (nx - 1) * 6 * (ny - 1);
+-
+-	int i, j;
+-	for (j = 0; j < ny; j++) {
+-		for (i = 0; i < nx; i++) {
+-			Vector2 uv(i / (nx - 1.0f), j / (ny - 1.0f));
+-			Vector2 offset(uv.X * dx, uv.Y * dy);
+-			verts.Add(Vector3(screen0.X + offset.X, screen0.Y + offset.Y, screen0.Z));
+-			uvs.Add(uv);
++		static DynamicVectorClass<Vector3> verts;
++		static DynamicVectorClass<Vector2> uvs;
++		static DynamicVectorClass<unsigned short> indices;
++		int vertex_count = nx * ny;
++		verts.Reset_Active();
++		uvs.Reset_Active();
++		indices.Reset_Active();
++		int index_count = (nx - 1) * 6 * (ny - 1);
++
++		int i, j;
++		for (j = 0; j < ny; j++) {
++			for (i = 0; i < nx; i++) {
++				Vector2 uv(i / (nx - 1.0f), j / (ny - 1.0f));
++				Vector2 offset(uv.X * dx, uv.Y * dy);
++				verts.Add(Vector3(screen0.X + offset.X, screen0.Y + offset.Y, screen0.Z));
++				uvs.Add(uv);
++			}
+ 		}
+-	}
+-	for (j = 0; j < ny - 1; j++) {
+-		for (i = 0; i < nx - 1; i++) {
+-			int next = j * nx + i + 1;
+-			indices.Add(j * nx + i);
+-			indices.Add((j + 1) * nx + i);
+-			indices.Add(next);
+-			indices.Add(next);
+-			indices.Add((j + 1) * nx + i);
+-			indices.Add((j + 1) * nx + i + 1);
++		for (j = 0; j < ny - 1; j++) {
++			for (i = 0; i < nx - 1; i++) {
++				int next = j * nx + i + 1;
++				indices.Add(j * nx + i);
++				indices.Add((j + 1) * nx + i);
++				indices.Add(next);
++				indices.Add(next);
++				indices.Add((j + 1) * nx + i);
++				indices.Add((j + 1) * nx + i + 1);
++			}
+ 		}
+-	}
+ 
+-	// Distort, then map from the square to the copied part (outside it: off the texture)
+-	for (i = 0; i < vertex_count; i++) {
+-		Vector2 uv = uvs[i];
+-		Unknown8C->Unknown_Distort(uv, this);
+-		float u = uv.X < uv0.X ? -1.0f : (uv.X > uv1.X ? 2.0f : (uv.X - uv0.X) * su);
+-		float v = uv.Y < uv0.Y ? -1.0f : (uv.Y > uv1.Y ? 2.0f : (uv.Y - uv0.Y) * sv);
+-		uvs[i].Set(u, v);
+-	}
++		// Distort, then map from the square to the copied part (outside it: off the texture)
++		for (i = 0; i < vertex_count; i++) {
++			Vector2 uv = uvs[i];
++			Unknown8C->Unknown_Distort(uv, this);
++			float u = uv.X < uv0.X ? -1.0f : (uv.X > uv1.X ? 2.0f : (uv.X - uv0.X) * scale.X);
++			float v = uv.Y < uv0.Y ? -1.0f : (uv.Y > uv1.Y ? 2.0f : (uv.Y - uv0.Y) * scale.Y);
++			uvs[i].Set(u, v);
++		}
+ 
+-	{
+ 		DynamicVBAccessClass vb_access(BUFFER_TYPE_DYNAMIC_DX8, dynamic_fvf_type, vertex_count);
+ 		{
+ 			DynamicVBAccessClass::WriteLockClass lock(&vb_access);
+@@ -266,11 +269,11 @@ void UnknownDistortionClass::Unknown_Render_Distortion(CameraClass & camera)
+ 		DX8Wrapper::Draw_Triangles(0, index_count / 3, 0, vertex_count);
+ 		DX8Wrapper::Set_Transform(D3DTS_VIEW, view);
+ 		DX8Wrapper::Set_Transform(D3DTS_PROJECTION, projection);
++		SNAPSHOT_SAY(("Distortion - draw\n"));	// device (D302): budget-other x1, holds no pair (0x9961E0 is not exact): stands for the client's one inline unit without code after the view restore (text and place unknown; without it the last Transpose's Vector4() is inlined, 1547 instructions for 1561)
+ 	}
+ 	REF_PTR_RELEASE(surface);
+ 	texture->Release_Ref();
+ 	back_buffer->Release_Ref();
+-	int dead = indices.Count();	// device (D302): dead-read x1, holds no pair (0x9961E0 is not exact); a SNAPSHOT_SAY after the view restore compiles to the same code
+ }
+ 
+ void UnknownDistortionClass::Get_Obj_Space_Bounding_Sphere(SphereClass & sphere) const
+@@ -320,11 +323,20 @@ void UnknownRippleClass::Unknown_Distort(Vector2 & uv, UnknownDistortionClass *
+ // EnB: written from the client (RECONSTRUCTED): E&B's screen-distortion module (D19; client 0x995D20-0x998200, between
+ //       dx8texman.cpp and boxrobj.cpp), written from the client: the per-frame list, the distortion render object and
+ //       the ripple function; names neutral (D10)
+-// EnB: Unknown_Render_Distortion (NOT EXACT 0x9961E0, run 2026-12-09 FB1): the index loop's third and fourth Add take a
+-//       named int (next = j * nx + i + 1: VC6 re-materialises it at each store, lea ecx, [ebx + ebp] twice after the
+-//       grow check, and keeps the row base it strength-reduces in ebp; the loop is the client's instruction for
+-//       instruction), index_count after the three Reset_Active (the client's store order at 0x99729A), corner1's
+-//       translation first, uvs[i].Set and the end's dead indices.Count() (D302 device: one inline unit after the
+-//       view restore keeps its Transpose's Vector4() out of line, 0x9979A3) from the client's bytes; left: the
+-//       frame (0x1f0 vs 0x208: the accessors' block opens before the early Transposes; the scalar slots' sharing)
+-//       and the store of cx1 - x0 to the conversion slot (0x9965CB), see attempts.csv
++// EnB: Unknown_Render_Distortion (NOT EXACT 0x9961E0, run 2026-12-09 FB1: every instruction the client's, 242 of its
++//       661 frame references in another slot): the index loop's third and fourth Add take a named int (next = j *
++//       nx + i + 1: VC6 re-materialises it at each store, lea ecx, [ebx + ebp] twice after the grow check, and
++//       keeps the row base it strength-reduces in ebp); index_count after the three Reset_Active (the client's
++//       store order at 0x99729A); uv0 / uv1 are built in place and divided with /= (the client stores the
++//       constructor's Y straight into uv0.Y at 0x9965D2 and scales it there with the reciprocal as the first
++//       operand, fld [esp+0x5c] / fmul [esp+0x120] at 0x9965FA: no Vector2 temporary); the clamped corner is one
++//       8-byte object (clip0: the pair at [esp+0x38] / [esp+0x3c], cx1 - x0 stored to the conversion slot at
++//       0x9965CB before uv0's divide), so are the far pixel corner (pixel1: [esp+0x7c] / [esp+0x80], under uv1)
++//       and the two scales (scale: [esp+0x60] / [esp+0x64]); the screen-space part is one block from the
++//       matrices to the projection restore (the accessors' slots 0x1ac / 0x1b8 shared with nothing, their
++//       destructors before the releases, frame 0x208); corner0's translation first (the client writes
++//       [esp+0x13c] first and sums and projects it first) and uvs[i].Set. The SNAPSHOT_SAY (marked, D302) stands
++//       for the one inline unit the client has after the view restore (its Transpose's Vector4() out of line,
++//       ??_H at 0x9979A3): its text and its place after the view restore are not known; the dead
++//       indices.Count() of D272, which it replaces, no longer holds the unit in this form. Left: the slots that tie in reference density come out the other way round (corner0 /
++//       corner1, the third / fourth Transpose temporaries and with them left / up / offset: see attempts.csv)
