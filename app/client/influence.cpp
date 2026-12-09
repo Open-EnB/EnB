@@ -297,7 +297,7 @@ NebulaInfluenceClass::NebulaInfluenceClass(ClientClass *client, unsigned id, Ren
 	red = ini.Get_Int("Between", "FogColorR", 0);
 	green = ini.Get_Int("Between", "FogColorG", 0);
 	blue = ini.Get_Int("Between", "FogColorB", 0);
-	BetweenFogColor.X = red * (1.0f / 255.0f); BetweenFogColor.Y = green * (1.0f / 255.0f); BetweenFogColor.Z = blue * (1.0f / 255.0f);
+	BetweenFogColor.Set(red * (1.0f / 255.0f), green * (1.0f / 255.0f), blue * (1.0f / 255.0f));
 	BetweenFogNearRange = ini.Get_Float("Between", "FogNearRange", 0.0f);
 	BetweenFogFarRange = ini.Get_Float("Between", "FogFarRange", 1.0f);
 	MeshClass *mesh = (MeshClass *)SkyBox->Get_Sub_Object(0);
@@ -309,7 +309,7 @@ NebulaInfluenceClass::NebulaInfluenceClass(ClientClass *client, unsigned id, Ren
 		mesh_model->Set_Single_Shader(shader);
 		mesh_model->Release_Ref();
 	}
-	mesh->Release_Ref(); RoomFogColor.Length2(); RoomFogColor.Length2();	// device (D302): dead-read, holds 0x7E9910 (two: three or four keep the base's SphereClass ctor out of line, 0x6FD290's Init call lost; none or one inline the DataNode ctor)
+	mesh->Release_Ref();
 }
 
 
