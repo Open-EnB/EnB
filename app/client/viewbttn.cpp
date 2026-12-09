@@ -408,7 +408,7 @@ UnknownAFE0B8Class *Unknown_6B5FD0()
 
 
 // @0x6B6050
-UIStarbaseGadget6B6050Class::UIStarbaseGadget6B6050Class(int x, int y, int width, int height, StarbaseViewClass *view) :	// NAME 1 neutral: unknown_6b6050.h's class (D10) [x 2, y 2, width 2, height 2, view 2]
+UIStarbaseGadget6B6050Class::UIStarbaseGadget6B6050Class(int x, int y, int width, int height, StarbaseViewClass *view) :	// NAME 1 neutral [x 2, y 2, width 2, height 2, view 2]: unknown_6b6050.h's class (D10)
 	Gadget2DClass(x, y, width, height, 0xFF),
 	View(view)
 {
