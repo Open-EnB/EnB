@@ -2,7 +2,7 @@
 #include "sclient.h"
 #include "sbaseview.h"
 #include "..\shared\auxdata\auxdata.h"
-#include "..\shared\auxdata\delta_template.h"
+#include "shared/auxdata/delta_template.h"
 #include "..\shared\auxdata\delta_money.h"	// Money and its field (auxdata.h does not include it)
 #include "..\packets\pkrecustomize.h"
 #include "..\packets\pkstarbasetow.h"

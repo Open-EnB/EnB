@@ -7,7 +7,7 @@
 #include "co.h"
 #include "..\shared\g_assert.h"
 #include "..\shared\auxdata\auxdata.h"
-#include "..\shared\auxdata\delta_template.h"
+#include "shared/auxdata/delta_template.h"
 #include "..\..\wwlib\ref_ptr.h"
 #include "..\..\ww3d2\rendobj.h"
 #include "..\..\ww3d2\scene.h"

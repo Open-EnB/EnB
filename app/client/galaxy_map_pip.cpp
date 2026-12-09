@@ -8,7 +8,7 @@
 #include "..\shared\auxdata\aux_group.h"
 #include "..\shared\g_assert.h"
 #include "shared/auxdata/auxdata.h"
-#include "..\shared\auxdata\delta_template.h"
+#include "shared/auxdata/delta_template.h"
 #include "..\..\wwlib\ref_ptr.h"
 #include "..\..\wwlib\argv.h"
 #include "..\..\ww3d2\rendobj.h"

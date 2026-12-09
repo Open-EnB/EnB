@@ -19,7 +19,7 @@
 #ifndef __CO_DATA_H  // NAME 2 d24 [co_data.h]: header name assumed from the client's co_data.cpp
 #define __CO_DATA_H
 
-#include "..\shared/data_binder.h"
+#include "shared/data_binder.h"
 
 class ClientObjectClass;
 class ClientClass;
