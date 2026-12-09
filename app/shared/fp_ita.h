@@ -15,8 +15,8 @@
 #ifndef FP_ITA_H  // NAME 2 d24 [fp_ita.h]: the header of fp_ita.cpp
 #define FP_ITA_H
 
-#include "vector3.h"
-#include "matrix3d.h"
+class Vector3;
+class Matrix3D;
 
 class PxWrapper;
 class DynamicObjectClass;

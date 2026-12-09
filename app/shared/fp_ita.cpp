@@ -1,11 +1,11 @@
 // Earth & Beyond client (reconstruction): app\shared\fp_ita.cpp. Notes at the end of the file.
 #include "fp_ita.h"
+#include "vector3.h"
+#include "matrix3d.h"
 #include "wwmath.h"
 #include <math.h>
 #include "..\shared\g_assert.h"
-
 #include "observer.h"
-
 // 0x448C30
 FpItaClass::FpItaClass(float max_turn)
 {
