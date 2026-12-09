@@ -258,7 +258,7 @@ public:
 	bool Add_PIP_Scene(const RefCountPtr<SimpleSceneClass> &scene, const RefCountPtr<CameraClass> &camera, float poly_budget, unsigned int sort_level);	// 0x65B7A0 (+0x1C's Add_PIP_Scene 0x6DA6F0)	// NAME 5 thunk probable [scene 1, camera 1, poly_budget 1, sort_level 1]; was Unknown_65B7A0
 	bool Remove_PIP_Scene(const RefCountPtr<SimpleSceneClass> &scene);	// 0x65B7E0 (+0x1C's Remove_PIP_Scene 0x6DA730)	// NAME 5 thunk probable [scene 1]; was Unknown_65B7E0
 	DialogBoxInterface *Get_Unknown34() { return(Unknown34); }	// inline (GROUP 30 and DIALOG 98 read it into eax first)  // NAME 1: neutral (D10): the member it returns
-	ClientTaskClass *Get_Unknown14() { return(Unknown14); }	// inline (RegistrationInterface's constructor 0x5EF0B0 reads it into eax first)  // NAME 1: neutral (D10): the member it returns
+	ClientTaskClass *Get_Unknown14() { return(Unknown14); }	// inline (RegistrationInterface's constructor 0x5EF0B0 reads it into eax first)  // NAME 1 neutral: returns the placeholder member Unknown14, the view's task
 
 	ClientTaskClass *Unknown14;							// +0x14 (the constructor's task)
 	int Unknown18;										// +0x18 (the constructor's arg: the view's kind, 0..6, that 0x65AB10 sets the cameras by)
