@@ -70,7 +70,7 @@ void DynamicWindowIconClass::Set_Texture(const RefCountPtr<TextureClass> &textur
 
 RefCountPtr<RenderObjClass> DynamicWindowIconClass::Create_Render_Object(const std::string &texture_name, const Vector2 &size)
 {
-	RefCountPtr<TextureClass> texture = Create_NEW(WW3DAssetManager::Get_Instance()->Get_Texture(texture_name.c_str(), MIP_LEVELS_ALL, WW3D_FORMAT_UNKNOWN, true));	// NAME 2 builder: the icon texture
+	RefCountPtr<TextureClass> texture = Create_Get(WW3DAssetManager::Get_Instance()->Get_Texture(texture_name.c_str(), MIP_LEVELS_ALL, WW3D_FORMAT_UNKNOWN, true));	// NAME 2 builder: the icon texture
 	if (!texture) {
 		return NULL;
 	}

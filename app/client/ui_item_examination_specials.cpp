@@ -1,4 +1,5 @@
 #include "ui_item_examination_specials.h"
+#include "item/client_item_property_special.h"
 #include "dynamic_window_text.h"
 #include "gd_dynamicelement.h"
 #include "gadget_collection_interface.h"

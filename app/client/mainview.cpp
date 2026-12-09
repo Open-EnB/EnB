@@ -2,8 +2,10 @@
 
 #include <string>
 #include <vector>
-#include "sclient.h"
 #include "..\shared\g_assert.h"
+#include "bridge_int.h"	// BridgeInterface (SClient +0x128C)
+#include "gutter_radar.h"	// the +0x84 object (0x7B6BD0)
+#include "sclient.h"
 #include "..\shared\land.h"
 #include "..\..\wwlib\ini.h"
 #include "..\..\ww3d2\scene.h"
@@ -37,7 +39,8 @@ bool DopplerEnabled;			// NAME 3 agree qwen+sonnet; was Unknown_C404F8: neutral 
 
 
 #include "ui_scan.h"
-#include "gutter_radar.h"	// the +0x84 object (0x7B6BD0)
+
+
 
 
 
@@ -67,7 +70,8 @@ inline unsigned MainViewOrbitalCallbackClass::Get_Sector() { return(View->Sector
 
 
 #include "..\..\ww3d2\render2d.h"
-#include "bridge_int.h"	// BridgeInterface (SClient +0x128C)
+
+
 
 
 
@@ -77,10 +81,6 @@ inline unsigned MainViewOrbitalCallbackClass::Get_Sector() { return(View->Sector
 // what the base view's +0x1C points to (interface_scene.h's InterfaceSceneClass: 0x50D520 calls its Render_With_PIP_Scenes 0x6DA760 with the base's +0x20 camera)
 #include "uiview.h"
 static const float BridgeNear = 1.0f, BridgeFar = 150.0f;	// NAME 3 agree qwen+sonnet [BridgeNear, BridgeFar 1 neutral]: neutral (D10): the bridge scene's clip planes (0xAECF48 / 0xAECF44)
-
-
-
-
 
 
 

@@ -31,7 +31,7 @@
 #include "..\..\ww3d2\texture.h"
 #include <string>
 #include <vector>
-#include "..\..\common\item_info.h"	// ItemInfoClass, ItemEffectDescriptionClass, ItemEffectClass
+#include "..\inv_data.h"	// InvDataClass (Unknown_688830, Unknown50: 0x522860 routes 0x52AD00's property when 2)
 #include "..\inv_data_peek.h"	// InvDataPeekClass (InvDataClass::Unknown_688830)
 
 class SpaceClientClass;
@@ -55,7 +55,7 @@ struct ItemFlagsStruct  // NAME 1: neutral (D10)
 // The slot's item: client.h's ItemTemplateClass (0x68AAA0 returns 0x8318B0's answer; was the view ItemTemplateClass here)
 class ItemTemplateClass;
 
-#include "..\inv_data.h"	// InvDataClass (Unknown_688830, Unknown50: 0x522860 routes 0x52AD00's property when 2)
+#include "..\..\common\item_info.h"	// ItemInfoClass, ItemEffectDescriptionClass, ItemEffectClass
 
 
 

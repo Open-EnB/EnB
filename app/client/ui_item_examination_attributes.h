@@ -21,9 +21,10 @@
 #include "dynamic_window_vertical.h"
 #include "dynamic_window_horizontal.h"
 #include "dynamic_window_background.h"
-#include "item/client_item_property_attribute.h"
+#include "..\..\wwlib\ref_ptr.h"
 #include <vector>
 
+class ClientItemPropertyAttributeClass;
 class GadgetCollectionInterface;
 class DynamicWindowElementGadgetClass;
 

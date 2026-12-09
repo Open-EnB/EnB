@@ -2,14 +2,14 @@
 // client's file per its asserts, 'e:\build\beta\G\app\Client\ui_attrb_skills.cpp'). Notes at the end of the file.
 #include "..\shared\auxdata\permstr.h"	// PermStringInit: the client's CRT stretch opens with it
 
+#include "..\shared\g_assert.h"
+#include "ui_attrb_skills.h"
 #include "sclient.h"
 #include "rendobj.h"
 #include "..\..\wwlib\ref_ptr.h"
 #include "gadget.h"
 #include "gd_slider.h"
 #include "fontmanager.h"
-#include "..\shared\g_assert.h"
-#include "ui_attrb_skills.h"
 #include "avatar.h"
 
 #include "gd_attrb_skills.h"

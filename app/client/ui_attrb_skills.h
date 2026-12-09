@@ -4,10 +4,11 @@
 #ifndef UI_ATTRB_SKILLS_H  // NAME 1 [ui_attrb_skills.h]: provisional header name for ui_attrb_skills.cpp
 #define UI_ATTRB_SKILLS_H
 #include <vector>
-#include "sclient.h"
 #include "layer.h"
 #include "..\..\wwlib\ref_ptr.h"
 #include "ui_skills.h"
+class SpaceClientClass;
+class InterfaceMemberClass;
 class GadgetSlider;			// gd_slider.h's sliders (+0xD4, +0xD8)
 class RenderObjClass; class AttributesInterface;	// ui_attrb.h's (+0xC0)
 class AttributeSkillsGadget;	// gd_attrb_skills.cpp's gadget (UnknownC4's elements; ui_attrb_skills.cpp declares it as far as it calls it)
