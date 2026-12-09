@@ -10,8 +10,8 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 5 | the client names it (a string, RTTI, an assert, `__FILE__`, the thunk order) | 4887 | 206 |
 | 4 | unused | 0 | 0 |
 | 3 | two models agree, and the name follows the conventions | 6027 | 25 |
-| 2 | one namer's description of what it is or does | 13279 | 2932 |
-| 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 16272 | 4270 |
+| 2 | one namer's description of what it is or does | 13281 | 2932 |
+| 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 16273 | 4270 |
 
 ## For review (score 3 and below)
 
@@ -6627,75 +6627,75 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown10` | `app/client/targeting.h:35` | neutral (D10) |
 | 1 | `IUnknown` | `app/client/tasks/gamedispatch.h:71` | untagged neutral name |
 | 1 | `Unknown_BE8A08` | `app/client/tasks/settings_store.cpp:20` | neutral (D10) |
-| 1 | `result` | `app/client/tasks/settings_store.cpp:54` | neutral (D10) |
-| 1 | `IUnknown` | `app/client/tasks/settings_store.cpp:57` | untagged neutral name |
-| 1 | `Unknown24` | `app/client/tasks/settings_store.cpp:76` | untagged neutral name |
-| 1 | `Unknown34` | `app/client/tasks/settings_store.cpp:77` | untagged neutral name |
-| 1 | `Unknown3C` | `app/client/tasks/settings_store.cpp:79` | untagged neutral name |
-| 1 | `Unknown40` | `app/client/tasks/settings_store.cpp:80` | untagged neutral name |
-| 1 | `Unknown44` | `app/client/tasks/settings_store.cpp:81` | untagged neutral name |
-| 1 | `Unknown48` | `app/client/tasks/settings_store.cpp:82` | untagged neutral name |
-| 1 | `Unknown4C` | `app/client/tasks/settings_store.cpp:83` | untagged neutral name |
-| 1 | `Unknown_7CBC60` | `app/client/tasks/settings_store.cpp:85` | untagged neutral name |
-| 1 | `Unknown_7CA2D0` | `app/client/tasks/settings_store.cpp:99` | untagged neutral name |
-| 1 | `Unknown_7CA570` | `app/client/tasks/settings_store.cpp:111` | untagged neutral name |
-| 1 | `Unknown04` | `app/client/tasks/settings_store.cpp:114` | untagged neutral name |
-| 1 | `Unknown14` | `app/client/tasks/settings_store.cpp:137` | untagged neutral name |
-| 1 | `Unknown_7CAD00` | `app/client/tasks/settings_store.cpp:153` | untagged neutral name |
-| 1 | `Unknown_7CB240` | `app/client/tasks/settings_store.cpp:185` | untagged neutral name |
-| 1 | `Unknown_7CB2E0` | `app/client/tasks/settings_store.cpp:202` | untagged neutral name |
-| 1 | `Unknown_7CB3D0` | `app/client/tasks/settings_store.cpp:211` | untagged neutral name |
-| 1 | `Unknown50` | `app/client/tasks/settings_store.cpp:240` | untagged neutral name |
-| 1 | `Unknown_7CB6F0` | `app/client/tasks/settings_store.cpp:244` | untagged neutral name |
+| 1 | `result` | `app/client/tasks/settings_store.cpp:59` | neutral (D10) |
+| 1 | `IUnknown` | `app/client/tasks/settings_store.cpp:62` | untagged neutral name |
+| 1 | `Unknown24` | `app/client/tasks/settings_store.cpp:81` | untagged neutral name |
+| 1 | `Unknown34` | `app/client/tasks/settings_store.cpp:82` | untagged neutral name |
+| 1 | `Unknown3C` | `app/client/tasks/settings_store.cpp:84` | untagged neutral name |
+| 1 | `Unknown40` | `app/client/tasks/settings_store.cpp:85` | untagged neutral name |
+| 1 | `Unknown44` | `app/client/tasks/settings_store.cpp:86` | untagged neutral name |
+| 1 | `Unknown48` | `app/client/tasks/settings_store.cpp:87` | untagged neutral name |
+| 1 | `Unknown4C` | `app/client/tasks/settings_store.cpp:88` | untagged neutral name |
+| 1 | `Unknown_7CBC60` | `app/client/tasks/settings_store.cpp:90` | untagged neutral name |
+| 1 | `Unknown_7CA2D0` | `app/client/tasks/settings_store.cpp:104` | untagged neutral name |
+| 1 | `Unknown_7CA570` | `app/client/tasks/settings_store.cpp:116` | untagged neutral name |
+| 1 | `Unknown04` | `app/client/tasks/settings_store.cpp:119` | untagged neutral name |
+| 1 | `Unknown14` | `app/client/tasks/settings_store.cpp:142` | untagged neutral name |
+| 1 | `Unknown_7CAD00` | `app/client/tasks/settings_store.cpp:158` | untagged neutral name |
+| 1 | `Unknown_7CB240` | `app/client/tasks/settings_store.cpp:190` | untagged neutral name |
+| 1 | `Unknown_7CB2E0` | `app/client/tasks/settings_store.cpp:207` | untagged neutral name |
+| 1 | `Unknown_7CB3D0` | `app/client/tasks/settings_store.cpp:216` | untagged neutral name |
+| 1 | `Unknown50` | `app/client/tasks/settings_store.cpp:245` | untagged neutral name |
+| 1 | `Unknown_7CB6F0` | `app/client/tasks/settings_store.cpp:249` | untagged neutral name |
 | 1 | `id` | `app/client/tasks/settings_store.h:27` | the fields they set |
 | 1 | `name` | `app/client/tasks/settings_store.h:27` | the fields they set |
 | 1 | `url` | `app/client/tasks/settings_store.h:27` | the fields they set |
 | 1 | `options` | `app/client/tasks/settings_store.h:27` | the fields they set |
 | 1 | `update_ticks` | `app/client/tasks/settings_store.h:27` | the fields they set |
-| 1 | `IUnknown` | `app/client/tasks/settings_store.h:46` | untagged neutral name |
-| 1 | `key` | `app/client/tasks/settings_store.h:67` | neutral: parameter of Set_String |
-| 1 | `value` | `app/client/tasks/settings_store.h:67` | neutral: parameter of Set_String |
-| 1 | `key` | `app/client/tasks/settings_store.h:68` | neutral: parameter of Set_Int |
-| 1 | `value` | `app/client/tasks/settings_store.h:68` | neutral: parameter of Set_Int |
-| 1 | `key` | `app/client/tasks/settings_store.h:69` | neutral: parameter of Set_Int64 |
-| 1 | `value` | `app/client/tasks/settings_store.h:69` | neutral: parameter of Set_Int64 |
-| 1 | `url` | `app/client/tasks/settings_store.h:70` | neutral: parameter of Set_LKey_URL |
-| 1 | `Unknown_7CB6F0` | `app/client/tasks/settings_store.h:71` | neutral: parameter of force |
-| 1 | `which` | `app/client/tasks/settings_store.h:72` | neutral: parameter of Start_Check_Thread |
-| 1 | `id` | `app/client/tasks/settings_store.h:73` | neutral: parameter of Open_Browser |
-| 1 | `object` | `app/client/tasks/settings_store.h:73` | neutral: parameter of Open_Browser |
-| 1 | `url` | `app/client/tasks/settings_store.h:73` | neutral: parameter of Open_Browser |
-| 1 | `Unknown_7CAD00` | `app/client/tasks/settings_store.h:74` | neutral (D10) |
-| 1 | `id` | `app/client/tasks/settings_store.h:74` | neutral (D10) |
-| 1 | `box` | `app/client/tasks/settings_store.h:74` | neutral (D10) |
-| 1 | `url` | `app/client/tasks/settings_store.h:74` | neutral (D10) |
-| 1 | `Unknown_7CA570` | `app/client/tasks/settings_store.h:75` | neutral (D10) |
-| 1 | `id` | `app/client/tasks/settings_store.h:75` | neutral (D10) |
-| 1 | `Unknown_7CB240` | `app/client/tasks/settings_store.h:76` | neutral (D10) |
+| 1 | `IUnknown` | `app/client/tasks/settings_store.h:47` | untagged neutral name |
+| 1 | `key` | `app/client/tasks/settings_store.h:69` | neutral: parameter of Set_String |
+| 1 | `value` | `app/client/tasks/settings_store.h:69` | neutral: parameter of Set_String |
+| 1 | `key` | `app/client/tasks/settings_store.h:70` | neutral: parameter of Set_Int |
+| 1 | `value` | `app/client/tasks/settings_store.h:70` | neutral: parameter of Set_Int |
+| 1 | `key` | `app/client/tasks/settings_store.h:71` | neutral: parameter of Set_Int64 |
+| 1 | `value` | `app/client/tasks/settings_store.h:71` | neutral: parameter of Set_Int64 |
+| 1 | `url` | `app/client/tasks/settings_store.h:72` | neutral: parameter of Set_LKey_URL |
+| 1 | `Unknown_7CB6F0` | `app/client/tasks/settings_store.h:73` | neutral: parameter of force |
+| 1 | `which` | `app/client/tasks/settings_store.h:74` | neutral: parameter of Start_Check_Thread |
+| 1 | `id` | `app/client/tasks/settings_store.h:75` | neutral: parameter of Open_Browser |
+| 1 | `object` | `app/client/tasks/settings_store.h:75` | neutral: parameter of Open_Browser |
+| 1 | `url` | `app/client/tasks/settings_store.h:75` | neutral: parameter of Open_Browser |
+| 1 | `Unknown_7CAD00` | `app/client/tasks/settings_store.h:76` | neutral (D10) |
 | 1 | `id` | `app/client/tasks/settings_store.h:76` | neutral (D10) |
-| 1 | `id` | `app/client/tasks/settings_store.h:77` | neutral: parameter of Navigate_Browser |
-| 1 | `url` | `app/client/tasks/settings_store.h:77` | neutral: parameter of Navigate_Browser |
-| 1 | `Unknown_7CB2E0` | `app/client/tasks/settings_store.h:78` | neutral: parameter of force |
-| 1 | `url` | `app/client/tasks/settings_store.h:78` | neutral: parameter of force |
-| 1 | `Unknown_7CBC60` | `app/client/tasks/settings_store.h:79` | neutral (D10) |
-| 1 | `browser` | `app/client/tasks/settings_store.h:79` | neutral (D10) |
-| 1 | `id` | `app/client/tasks/settings_store.h:80` | neutral: parameter of Get_Browser |
-| 1 | `id` | `app/client/tasks/settings_store.h:81` | neutral: parameter of Set_Browser_URL |
-| 1 | `url` | `app/client/tasks/settings_store.h:81` | neutral: parameter of Set_Browser_URL |
-| 1 | `key` | `app/client/tasks/settings_store.h:83` | neutral: parameter of Get_String |
-| 1 | `Unknown_7CB3D0` | `app/client/tasks/settings_store.h:85` | neutral (D10) |
-| 1 | `Unknown04` | `app/client/tasks/settings_store.h:88` | neutral (D10) |
-| 1 | `Unknown14` | `app/client/tasks/settings_store.h:89` | neutral (D10) |
-| 1 | `Unknown24` | `app/client/tasks/settings_store.h:90` | neutral (D10) |
-| 1 | `Unknown34` | `app/client/tasks/settings_store.h:91` | neutral (D10) |
-| 1 | `Get_Unknown34` | `app/client/tasks/settings_store.h:92` | neutral (D10) |
-| 1 | `Unknown3C` | `app/client/tasks/settings_store.h:94` | neutral (D10) |
-| 1 | `Unknown40` | `app/client/tasks/settings_store.h:95` | neutral (D10) |
-| 1 | `Unknown44` | `app/client/tasks/settings_store.h:96` | neutral (D10) |
-| 1 | `Unknown48` | `app/client/tasks/settings_store.h:97` | neutral (D10) |
-| 1 | `Unknown4C` | `app/client/tasks/settings_store.h:98` | neutral (D10) |
-| 1 | `Unknown50` | `app/client/tasks/settings_store.h:99` | neutral (D10) |
-| 1 | `Unknown_7CA2D0` | `app/client/tasks/settings_store.h:103` | a function-static instance |
+| 1 | `box` | `app/client/tasks/settings_store.h:76` | neutral (D10) |
+| 1 | `url` | `app/client/tasks/settings_store.h:76` | neutral (D10) |
+| 1 | `Unknown_7CA570` | `app/client/tasks/settings_store.h:77` | neutral (D10) |
+| 1 | `id` | `app/client/tasks/settings_store.h:77` | neutral (D10) |
+| 1 | `Unknown_7CB240` | `app/client/tasks/settings_store.h:78` | neutral (D10) |
+| 1 | `id` | `app/client/tasks/settings_store.h:78` | neutral (D10) |
+| 1 | `id` | `app/client/tasks/settings_store.h:79` | neutral: parameter of Navigate_Browser |
+| 1 | `url` | `app/client/tasks/settings_store.h:79` | neutral: parameter of Navigate_Browser |
+| 1 | `Unknown_7CB2E0` | `app/client/tasks/settings_store.h:80` | neutral: parameter of force |
+| 1 | `url` | `app/client/tasks/settings_store.h:80` | neutral: parameter of force |
+| 1 | `Unknown_7CBC60` | `app/client/tasks/settings_store.h:81` | neutral (D10) |
+| 1 | `browser` | `app/client/tasks/settings_store.h:81` | neutral (D10) |
+| 1 | `id` | `app/client/tasks/settings_store.h:82` | neutral: parameter of Get_Browser |
+| 1 | `id` | `app/client/tasks/settings_store.h:83` | neutral: parameter of Set_Browser_URL |
+| 1 | `url` | `app/client/tasks/settings_store.h:83` | neutral: parameter of Set_Browser_URL |
+| 1 | `key` | `app/client/tasks/settings_store.h:85` | neutral: parameter of Get_String |
+| 1 | `Unknown_7CB3D0` | `app/client/tasks/settings_store.h:87` | neutral (D10) |
+| 1 | `Unknown04` | `app/client/tasks/settings_store.h:90` | neutral (D10) |
+| 1 | `Unknown14` | `app/client/tasks/settings_store.h:91` | neutral (D10) |
+| 1 | `Unknown24` | `app/client/tasks/settings_store.h:92` | neutral (D10) |
+| 1 | `Unknown34` | `app/client/tasks/settings_store.h:93` | neutral (D10) |
+| 1 | `Get_Unknown34` | `app/client/tasks/settings_store.h:94` | neutral (D10) |
+| 1 | `Unknown3C` | `app/client/tasks/settings_store.h:96` | neutral (D10) |
+| 1 | `Unknown40` | `app/client/tasks/settings_store.h:97` | neutral (D10) |
+| 1 | `Unknown44` | `app/client/tasks/settings_store.h:98` | neutral (D10) |
+| 1 | `Unknown48` | `app/client/tasks/settings_store.h:99` | neutral (D10) |
+| 1 | `Unknown4C` | `app/client/tasks/settings_store.h:100` | neutral (D10) |
+| 1 | `Unknown50` | `app/client/tasks/settings_store.h:101` | neutral (D10) |
+| 1 | `Unknown_7CA2D0` | `app/client/tasks/settings_store.h:105` | a function-static instance |
 | 1 | `Unknown_7CA2D0` | `app/client/tasks/tsk_game.cpp:78` | untagged neutral name |
 | 1 | `Unknown_82E1D0` | `app/client/tasks/tsk_game.cpp:124` | untagged neutral name |
 | 1 | `Unknown_5FADE0` | `app/client/tasks/tsk_game.cpp:129` | untagged neutral name |
@@ -15785,8 +15785,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `RenderStateTrackerClass::Unknown_1D4` | `app/shared/rs_track.cpp:1140` | neutral: the header's |
 | 1 | `Unknown_462530` | `app/shared/rs_track.cpp:1280` | untagged neutral name |
 | 1 | `Unknown45DC80Class` | `app/shared/rs_track.cpp:1287` | untagged neutral name |
-| 1 | `Unknown462690Class` | `app/shared/rs_track.cpp:1306` | neutral (D10) |
-| 1 | `Unknown462690Class` | `app/shared/rs_track.cpp:1309` | neutral: the class is a placeholder |
+| 1 | `Unknown462690Class` | `app/shared/rs_track.cpp:1317` | untagged neutral name |
 | 1 | `ini` | `app/shared/rs_track.h:29` | neutral |
 | 1 | `section` | `app/shared/rs_track.h:29` | neutral |
 | 1 | `factory` | `app/shared/rs_track.h:29` | neutral |
@@ -15960,6 +15959,8 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `a` | `app/shared/rs_track.h:299` | neutral: parameter of Unknown_462530 |
 | 1 | `UnknownC8` | `app/shared/rs_track.h:314` | neutral (D10) |
 | 1 | `Unknown45DC80Class` | `app/shared/rs_track.h:315` | untagged neutral name |
+| 1 | `Unknown462690Class` | `app/shared/rs_track.h:327` | neutral (D10) |
+| 1 | `Unknown462690Class` | `app/shared/rs_track.h:330` | neutral: the class is a placeholder |
 | 1 | `hsv_shift` | `app/shared/segline_create.h:21` | neutral: parameter of Load_From_INI |
 | 1 | `Unknown_BE56D8` | `app/shared/shipcust_desc.cpp:15` | 0xBE56D8, each race's two default settings (filled at run time) |
 | 1 | `Unknown_B75D28` | `app/shared/shipcust_desc.cpp:17` | 0xB75D28, the hull style per race and profession |
@@ -20878,10 +20879,12 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `BSTR_UserFree` | `app/client/tasks/gamedispatch.h:153` | gen: MIDL-generated |
 | 2 | `settings_store.h` | `app/client/tasks/settings_store.h:7` | builder: header guard for settings_store.cpp |
 | 2 | `_Module` | `app/client/tasks/settings_store.h:13` | builder: ATL module instance |
-| 2 | `GameDispatchBaseClass` | `app/client/tasks/settings_store.h:38` | builder: base owning Dispatch/TypeInfo (vtable 0xB07368; was Unknown_7C9CD0Class) |
-| 2 | `GameDispatchBaseClass` | `app/client/tasks/settings_store.h:43` | builder: constructor |
-| 2 | `GameDispatchBaseClass` | `app/client/tasks/settings_store.h:44` | builder: destructor |
-| 2 | `BEGIN_COM_MAP` | `app/client/tasks/settings_store.h:54` | builder: ATL COM map |
+| 2 | `BrowserInfoStruct` | `app/client/tasks/settings_store.h:28` | builder: destructor |
+| 2 | `GameDispatchBaseClass` | `app/client/tasks/settings_store.h:39` | builder: base owning Dispatch/TypeInfo (vtable 0xB07368; was Unknown_7C9CD0Class) |
+| 2 | `GameDispatchBaseClass` | `app/client/tasks/settings_store.h:44` | builder: constructor |
+| 2 | `GameDispatchBaseClass` | `app/client/tasks/settings_store.h:45` | builder: destructor |
+| 2 | `GameDispatchClass` | `app/client/tasks/settings_store.h:55` | builder: constructor |
+| 2 | `BEGIN_COM_MAP` | `app/client/tasks/settings_store.h:56` | builder: ATL COM map |
 | 2 | `ClientTaskClass::Init` | `app/client/tasks/tsk_game.cpp:56` | builder |
 | 2 | `kernel` | `app/client/tasks/tsk_game.cpp:56` | builder: parameter of ClientTaskClass::Init |
 | 2 | `ticket` | `app/client/tasks/tsk_game.cpp:56` | builder: parameter of ClientTaskClass::Init |
@@ -28440,7 +28443,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `state` | `app/shared/rs_track.cpp:1140` | builder: parameter of RenderStateTrackerClass::Unknown_1D4 |
 | 2 | `message` | `app/shared/rs_track.cpp:1140` | builder: parameter of RenderStateTrackerClass::Unknown_1D4 |
 | 2 | `sound` | `app/shared/rs_track.cpp:1140` | builder: parameter of RenderStateTrackerClass::Unknown_1D4 |
-| 2 | `owner` | `app/shared/rs_track.cpp:1309` | builder: parameter of Unknown462690Class |
 | 2 | `RenderStateListClass` | `app/shared/rs_track.h:26` | the member RenderStateList of rs_track.cpp's assert |
 | 2 | `scale` | `app/shared/rs_track.h:33` | builder: parameter of Unknown_04 |
 | 2 | `hsv` | `app/shared/rs_track.h:33` | builder: parameter of Unknown_04 |
@@ -28583,6 +28585,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `def` | `app/shared/rs_track.h:298` | builder: parameter of Create_Projection_Source |
 | 2 | `manager` | `app/shared/rs_track.h:298` | builder: parameter of Create_Projection_Source |
 | 2 | `Remove_Culling_Object` | `app/shared/rs_track.h:303` | builder |
+| 2 | `owner` | `app/shared/rs_track.h:330` | builder: parameter of Unknown462690Class |
 | 2 | `SafePtrBase::Set` | `app/shared/safe_ptr.cpp:26` | builder |
 | 2 | `target` | `app/shared/safe_ptr.cpp:26` | builder: parameter of SafePtrBase::Set |
 | 2 | `m_prev` | `app/shared/safe_ptr.h:26` | builder |
@@ -31861,35 +31864,35 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 3 | `Exit_Url_Buffer` | `app/client/tasks/settings_store.cpp:19` | agree qwen+sonnet; was Unknown_BE8900: neutral (D10) |
 | 3 | `BrowserInfoStruct` | `app/client/tasks/settings_store.h:24` | agree qwen+sonnet; was Unknown_7C9F00Struct: neutral (D10) |
 | 3 | `BrowserInfoStruct` | `app/client/tasks/settings_store.h:26` | agree qwen+sonnet: constructor |
-| 3 | `Id` | `app/client/tasks/settings_store.h:29` | agree qwen+sonnet: what it is |
-| 3 | `Name` | `app/client/tasks/settings_store.h:30` | agree qwen+sonnet: what it is |
-| 3 | `UpdateTicks` | `app/client/tasks/settings_store.h:31` | agree qwen+sonnet: the argument it is passed as |
-| 3 | `Options` | `app/client/tasks/settings_store.h:32` | agree qwen+sonnet: the argument it is passed as |
-| 3 | `Url` | `app/client/tasks/settings_store.h:33` | agree qwen+sonnet: what it holds |
-| 3 | `Dispatch` | `app/client/tasks/settings_store.h:46` | agree qwen+sonnet: what it holds |
-| 3 | `TypeInfo` | `app/client/tasks/settings_store.h:47` | agree qwen+sonnet: what it holds |
-| 3 | `ATL_NO_VTABLE` | `app/client/tasks/settings_store.h:50` | agree qwen+sonnet; was Unknown_7CD500Class: neutral (D10) |
-| 3 | `SettingsStoreClass` | `app/client/tasks/settings_store.h:62` | agree qwen+sonnet; was Unknown_7CA2D0Class: the settings store 0x7CA2D0 returns; table 0xB0734C, 0x70 bytes |
-| 3 | `SettingsStoreClass` | `app/client/tasks/settings_store.h:65` | agree qwen+sonnet: constructor |
-| 3 | `SettingsStoreClass` | `app/client/tasks/settings_store.h:66` | agree qwen+sonnet: destructor |
-| 3 | `Set_String` | `app/client/tasks/settings_store.h:67` | agree qwen+sonnet: what it does |
-| 3 | `Set_Int` | `app/client/tasks/settings_store.h:68` | agree qwen+sonnet: what it does |
-| 3 | `Set_Int64` | `app/client/tasks/settings_store.h:69` | agree qwen+sonnet: what it does |
-| 3 | `Set_LKey_URL` | `app/client/tasks/settings_store.h:70` | agree qwen+sonnet; was Unknown_7CB610 |
-| 3 | `force` | `app/client/tasks/settings_store.h:71` | agree qwen+sonnet: lets the +0x38 / +0x3C deadlines start it (the game task's 1) |
-| 3 | `Start_Check_Thread` | `app/client/tasks/settings_store.h:72` | agree qwen+sonnet; was Unknown_7CB8A0: neutral (D10) |
-| 3 | `Open_Browser` | `app/client/tasks/settings_store.h:73` | agree qwen+sonnet; was Unknown_7CA5C0: neutral (D10) |
-| 3 | `Navigate_Browser` | `app/client/tasks/settings_store.h:77` | agree qwen+sonnet; was Unknown_7CB290: neutral (D10) |
-| 3 | `force` | `app/client/tasks/settings_store.h:78` | agree qwen+sonnet: neutral (D10) |
-| 3 | `Get_Browser` | `app/client/tasks/settings_store.h:80` | agree qwen+sonnet; was Unknown_7CC1B0: neutral (D10) |
-| 3 | `Set_Browser_URL` | `app/client/tasks/settings_store.h:81` | agree qwen+sonnet; was Unknown_7CC630: neutral (D10) |
-| 3 | `Get_Settings_Query` | `app/client/tasks/settings_store.h:82` | agree qwen+sonnet; was Unknown_7CC890: neutral (D10) |
-| 3 | `Get_String` | `app/client/tasks/settings_store.h:83` | agree qwen+sonnet: what it returns |
-| 3 | `Check_Thread_Proc` | `app/client/tasks/settings_store.h:84` | agree qwen+sonnet; was Unknown_7CB8F0: CreateThread's parameter |
-| 3 | `store` | `app/client/tasks/settings_store.h:84` | agree: parameter of Check_Thread_Proc |
-| 3 | `Get_Dispatch_Text` | `app/client/tasks/settings_store.h:86` | agree qwen+sonnet; was Unknown_7CB4E0: neutral (D10) |
-| 3 | `NextLKeyCheckTime` | `app/client/tasks/settings_store.h:93` | agree qwen+sonnet; was Unknown38 |
-| 3 | `Settings` | `app/client/tasks/settings_store.h:100` | agree qwen+sonnet; was Unknown60: neutral (D10) |
+| 3 | `Id` | `app/client/tasks/settings_store.h:30` | agree qwen+sonnet: what it is |
+| 3 | `Name` | `app/client/tasks/settings_store.h:31` | agree qwen+sonnet: what it is |
+| 3 | `UpdateTicks` | `app/client/tasks/settings_store.h:32` | agree qwen+sonnet: the argument it is passed as |
+| 3 | `Options` | `app/client/tasks/settings_store.h:33` | agree qwen+sonnet: the argument it is passed as |
+| 3 | `Url` | `app/client/tasks/settings_store.h:34` | agree qwen+sonnet: what it holds |
+| 3 | `Dispatch` | `app/client/tasks/settings_store.h:47` | agree qwen+sonnet: what it holds |
+| 3 | `TypeInfo` | `app/client/tasks/settings_store.h:48` | agree qwen+sonnet: what it holds |
+| 3 | `ATL_NO_VTABLE` | `app/client/tasks/settings_store.h:51` | agree qwen+sonnet; was Unknown_7CD500Class: neutral (D10) |
+| 3 | `SettingsStoreClass` | `app/client/tasks/settings_store.h:64` | agree qwen+sonnet; was Unknown_7CA2D0Class: the settings store 0x7CA2D0 returns; table 0xB0734C, 0x70 bytes |
+| 3 | `SettingsStoreClass` | `app/client/tasks/settings_store.h:67` | agree qwen+sonnet: constructor |
+| 3 | `SettingsStoreClass` | `app/client/tasks/settings_store.h:68` | agree qwen+sonnet: destructor |
+| 3 | `Set_String` | `app/client/tasks/settings_store.h:69` | agree qwen+sonnet: what it does |
+| 3 | `Set_Int` | `app/client/tasks/settings_store.h:70` | agree qwen+sonnet: what it does |
+| 3 | `Set_Int64` | `app/client/tasks/settings_store.h:71` | agree qwen+sonnet: what it does |
+| 3 | `Set_LKey_URL` | `app/client/tasks/settings_store.h:72` | agree qwen+sonnet; was Unknown_7CB610 |
+| 3 | `force` | `app/client/tasks/settings_store.h:73` | agree qwen+sonnet: lets the +0x38 / +0x3C deadlines start it (the game task's 1) |
+| 3 | `Start_Check_Thread` | `app/client/tasks/settings_store.h:74` | agree qwen+sonnet; was Unknown_7CB8A0: neutral (D10) |
+| 3 | `Open_Browser` | `app/client/tasks/settings_store.h:75` | agree qwen+sonnet; was Unknown_7CA5C0: neutral (D10) |
+| 3 | `Navigate_Browser` | `app/client/tasks/settings_store.h:79` | agree qwen+sonnet; was Unknown_7CB290: neutral (D10) |
+| 3 | `force` | `app/client/tasks/settings_store.h:80` | agree qwen+sonnet: neutral (D10) |
+| 3 | `Get_Browser` | `app/client/tasks/settings_store.h:82` | agree qwen+sonnet; was Unknown_7CC1B0: neutral (D10) |
+| 3 | `Set_Browser_URL` | `app/client/tasks/settings_store.h:83` | agree qwen+sonnet; was Unknown_7CC630: neutral (D10) |
+| 3 | `Get_Settings_Query` | `app/client/tasks/settings_store.h:84` | agree qwen+sonnet; was Unknown_7CC890: neutral (D10) |
+| 3 | `Get_String` | `app/client/tasks/settings_store.h:85` | agree qwen+sonnet: what it returns |
+| 3 | `Check_Thread_Proc` | `app/client/tasks/settings_store.h:86` | agree qwen+sonnet; was Unknown_7CB8F0: CreateThread's parameter |
+| 3 | `store` | `app/client/tasks/settings_store.h:86` | agree: parameter of Check_Thread_Proc |
+| 3 | `Get_Dispatch_Text` | `app/client/tasks/settings_store.h:88` | agree qwen+sonnet; was Unknown_7CB4E0: neutral (D10) |
+| 3 | `NextLKeyCheckTime` | `app/client/tasks/settings_store.h:95` | agree qwen+sonnet; was Unknown38 |
+| 3 | `Settings` | `app/client/tasks/settings_store.h:102` | agree qwen+sonnet; was Unknown60: neutral (D10) |
 | 3 | `MODE_LEAVING` | `app/client/tasks/tsk_game.h:36` | agree qwen+sonnet: Run waits for the UDP manager or 5 s, then a LoginTaskClass |
 | 3 | `Join` | `app/client/tasks/tsk_game.h:51` | agree qwen+sonnet: what it does |
 | 3 | `Wait_For_Redirect` | `app/client/tasks/tsk_game.h:53` | agree qwen+sonnet: what it does |
@@ -35349,8 +35352,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 3 | `sound` | `app/shared/rs_sound.h:27` | agree: parameter of name |
 | 3 | `SoundName` | `app/shared/rs_sound.h:31` | agree qwen+sonnet: rs.ini's SOUND |
 | 3 | `Sound` | `app/shared/rs_sound.h:32` | agree qwen+sonnet: Play_3D_Sound's |
-| 3 | `Owner` | `app/shared/rs_track.cpp:1310` | agree qwen+sonnet: neutral (D10) |
-| 3 | `Flags` | `app/shared/rs_track.cpp:1311` | agree qwen+sonnet; was Unknown2C: neutral (D10) |
 | 3 | `filename` | `app/shared/rs_track.h:35` | agree qwen+sonnet: neutral |
 | 3 | `Get_Init_String` | `app/shared/rs_track.h:47` | agree qwen+sonnet; was Unknown_45A6F0 |
 | 3 | `Create_Effect_Pass_State` | `app/shared/rs_track.h:68` | agree qwen+sonnet; was Unknown_45B550: the key |
@@ -35385,6 +35386,8 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 3 | `TransformDirty` | `app/shared/rs_track.h:317` | agree qwen+sonnet; was UnknownD4: neutral (D10) |
 | 3 | `ObjSpaceBoundingSphere` | `app/shared/rs_track.h:318` | agree qwen+sonnet; was UnknownD8: neutral (D10) |
 | 3 | `ObjSpaceBoundingBox` | `app/shared/rs_track.h:319` | agree qwen+sonnet; was UnknownE8: neutral (D10) |
+| 3 | `Owner` | `app/shared/rs_track.h:331` | agree qwen+sonnet: neutral (D10) |
+| 3 | `Flags` | `app/shared/rs_track.h:332` | agree qwen+sonnet; was Unknown2C: neutral (D10) |
 | 3 | `Set` | `app/shared/safe_ptr.h:21` | agree qwen+sonnet: 0x4F5ED0 unlinks the old target, links the new one |
 | 3 | `m_next` | `app/shared/safe_ptr.h:25` | agree qwen+sonnet: beside the client's m_prev |
 | 3 | `SafePtrTargetClass` | `app/shared/safe_ptr.h:34` | agree qwen+sonnet: vtable 0xAEC890, the head of the pointers' list at +4 |
