@@ -7,7 +7,7 @@ comment. The function is the next signature after a comment at column 0, otherwi
 above the line (best effort: check the line). Regenerate with `python tools/re/notexact.py`;
 edit the comments in the code, not this file.
 
-148 entries in 87 files.
+147 entries in 86 files.
 
 | File:line | Function | Form | Comment |
 |---|---|---|---|
@@ -124,7 +124,6 @@ edit the comments in the code, not this file.
 | `app/shared/landdmap.cpp:437` | `DisplacementMapLandClass::Unknown_468240` | marker | NOT EXACT 0x468240: inline budget (the client inlines the unary operator- at all four sites, ours sends its ctor 0x468730 out; attempts.py show 0x468240) |
 | `app/shared/landdmap.cpp:496` | `DisplacementMapLandClass::Build_Cells` | marker | NOT EXACT 0x468920: frame (0x8C, the client 0x90: the client keeps X on the FPU and Y in a spare slot for the upper point instead of reloading them, and holds the cell counter in memory; masked residue 138 -> 38 rows, 18 with registers masked). The corner indices are 16-bit products (imul bx, di); the position is copied as a POD (integer moves) and the corner picked through an if-chain on k (an in... |
 | `app/shared/landdmap.cpp:593` | `DisplacementMapLandClass::Unknown_468D50` | mention | NOT EXACT (0x468240, Matrox only, never run): the draw's helpers 0x468240, 0x468920 (0x468D50 and the draw 0x466F60 are exact). |
-| `app/shared/orbitalmanager.cpp:164` | `OrbitalObjectClass::Update` | marker | NOT EXACT 0x4F2CB0: masked residue 4 rows (frame symbol for symbol the client's): the cross product's fmul operands load x before z (client: z first) |
 | `app/shared/proj_man.cpp:627` | `ProjectionManagerClass::Generate_Static_Shadow` | marker | NOT EXACT: 0x493620, 1 register row in the inlined Get_Static_Shadow_Texture_Manager (mov eax,esi / test eax,eax). DEAD in retail: nothing that runs in client.exe calls or references it (callcount run 2026-12-05); retail's /incremental link kept it, our client's link drops it. |
 | `app/shared/split_string.cpp:28` | `SplitStringClass::Split_String` | marker | NOT EXACT 0x4F9D90: inline-budget (residue 104, was 201): the head has the client's registers (buf esi, this ebx: skip declared after the cursor test) and frame 0x40 (the block round the add-line code); left: the client zeroes skip between the cursor compare and its jne, stores the too-wide branch's first strlen(buf) in a slot (a named length flips out back into a register here), builds the fill c... |
 | `app/shared/spln_db.cpp:95` | `SplineDatabaseClass::Save` | marker | NOT EXACT: inline-budget (Save_Chunks inlined as the client, but GenericList::First_Valid called out of line in its entries loop) @0x484D00 DEAD in retail: nothing that runs in client.exe calls or references it (callcount run 2026-12-05); retail's /incremental link kept it, our client's link drops it. |

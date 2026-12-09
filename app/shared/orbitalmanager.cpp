@@ -161,7 +161,7 @@ OrbitalObjectClass *OrbitalObjectClass::Create(INIClass &ini, const char *sectio
 }
 
 
-// NOT EXACT 0x4F2CB0: masked residue 4 rows (frame symbol for symbol the client's): the cross product's fmul operands load x before z (client: z first)
+// 0x4F2CB0
 void OrbitalObjectClass::Update(CameraClass *camera, float time)
 {
 	WWPROFILE("OrbitalObject::Update");
@@ -174,12 +174,12 @@ void OrbitalObjectClass::Update(CameraClass *camera, float time)
 	Vector3 *pdir = &Direction; Matrix3D::Rotate_Vector(rot, down, pdir); Vector3 &dir = *pdir;
 	Vector3 pos = Distance * dir + camera->Get_Transform().Get_Translation();
 	Vector3 x = -dir;
-	Vector4 row0 = rot[0], row1 = rot[1], row2 = rot[2];	// NAME 2 builder [row0, row1, row2]: copies of rot's rows (each X then heads its own symbol)
-	Vector3 z(row0.X, row1.X, row2.X);	// NAME 2 builder: the transform's Z axis, rot's X column
+	Vector3 z;	// NAME 2 builder: the transform's Z axis, rot's X axis
+	Matrix3D::Rotate_Vector(rot, Vector3(1, 0, 0), &z);
 	Vector3 y;
 	Vector3::Cross_Product(z, x, &y);
 	Matrix3D tm;
-	tm.Set(x.X, y.X, z.X, pos.X, x.Y, y.Y, z.Y, pos.Y, x.Z, y.Z, z.Z, pos.Z);
+	tm.Set(x, y, z, pos);
 	Object->Set_Transform(tm);
 	if (EmitsLight) {
 		Angle = WWMATH_PI / 2 - (float)acos(dir.Z);
