@@ -41,7 +41,7 @@ public:
 	virtual void Remove_All(bool recursive) = 0;										// +0x04 (0x516CF0)  // NAME 5 thunk probable [recursive 1]; was Remove_All_Children
 	virtual bool Remove(const RefCountPtr<DynamicWindowElement> &child) = 0;		// +0x08 (0x516D70: FAIL_IF '!child')  // NAME 5 thunk probable [child 2] ; was Remove_Child
 };
-
+inline unsigned int Or_Flags(unsigned int &dest, unsigned int bits) { dest |= bits; return(dest); }	// the four elements' Set_Flags / Set_Alignment share it (one shape in four units, DV5)  // NAME 2 builder [dest 2, bits 2]: ORs bits in, returns the result
 // A piece of a window (abstract: 22 slots; the render-object elements add +0x58 / +0x5C)
 class DynamicWindowElement : public RefCountClass  // NAME 5 thunk confirmed
 {
