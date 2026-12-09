@@ -465,8 +465,6 @@ void TCPMgr::pumpConnections(void)
   int         retval;
 
   // Outgoing connections
-  // NOT EXACT (0x8BE270): the client keeps retval (edi) live and tests it after the doh branch's
-  // createSocket; ours jumps past the test (VC6 knows it is SOCKET_ERROR there)
   for (i=0; i<ConnectArray_.length(); i++)
   {
     ConnectArray_.getPointer(&connPtr,i);
@@ -474,6 +472,7 @@ void TCPMgr::pumpConnections(void)
     if ((connPtr->state == CLOSED) || (connPtr->state == CONNECTING))
     {
       struct sockaddr_in addr;
+      retval=SOCKET_ERROR;
       addr.sin_family=AF_INET;
       addr.sin_port=htons(connPtr->remotePort);
       addr.sin_addr.s_addr=htonl(connPtr->remoteIp);
@@ -497,7 +496,6 @@ void TCPMgr::pumpConnections(void)
         }
         else if (FD_ISSET(connPtr->fd,&writeSet))
           connPtr->state=CONNECTED;
-        continue;
       }
       else if ((retval=::connect(connPtr->fd, (struct sockaddr *)&addr, sizeof(addr)))==SOCKET_ERROR)
       {
@@ -585,7 +583,9 @@ void TCPMgr::pumpConnections(void)
 // EnB: TCPMgr::getConnection (line 436 at the freeze): E&B getConnection 0x8BDF80: no Sleep(100); state -1 gives *conn
 //       = 0
 // EnB: TCPMgr::pumpConnections (line 468 at the freeze): E&B pumpConnections 0x8BE270: select (write / except sets,
-//       zero timeout) for a pending connect, state -1 on except, CONNREFUSED / TIMEDOUT / CONNRESET
+//       zero timeout) for a pending connect, state -1 on except, CONNREFUSED / TIMEDOUT / CONNRESET, retval =
+//       SOCKET_ERROR before the state check with no continue after the CONNECTING branch (keeps retval defined at
+//       if (retval == 0) and prevents VC6 from threading the doh branch past the test)
 // EnB: Line 22 (a blank line at the freeze): #include <string>: the client's object ends with <string>'s guarded
 //       std::ctype<unsigned short>::id initialiser 0x8BE770 (CRT entry 936, `mov cl, [0xC416FC]`, atexit 0x42B320),
 //       after TCPMgr's members 0x8BCA50-0x8BDF80; E&B's file included it, through which header is not known

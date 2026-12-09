@@ -5100,6 +5100,9 @@
 "__errno": [
 "0xA29324"
 ],
+"_accept@12": [
+"0x8C1BC4"
+],
 "_atexit": [
 "0xA25F00"
 ],
@@ -5108,6 +5111,9 @@
 ],
 "_closesocket@4": [
 "0x8C1BAC"
+],
+"_connect@12": [
+"0x8C1BEE"
 ],
 "_fprintf": [
 "0xA284C7"
