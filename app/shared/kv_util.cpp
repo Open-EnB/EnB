@@ -39,7 +39,7 @@ inline static void Replace_Char(char *string, char from, char to)	// NAME 3 agre
 
 
 
-inline const char *Make_Section(const char *base, const char *append, char *section)  // NAME 2: describes what it does
+inline static const char *Make_Section(const char *base, const char *append, char *section)  // NAME 2: describes what it does
 {
 	static char SectionBuffer[0x200];  // NAME 2: holds the converted section
 	G_ASSERT(base);
