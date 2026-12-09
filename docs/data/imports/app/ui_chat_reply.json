@@ -1,7 +1,7 @@
 {
  "ambiguous": [],
  "copy": "reconstructed",
- "description": "The chat panel's reply list (0x56E170-0x56F417): UIChatReplyListClass, the symbol chat menu of 'fc_symbolchat.ini' (SYMBOL_CHAT_WINDOW / _SECTION / _OPTION, table 0xAF024C) with a row per name; no __FILE__, so the file name is provisional (NAME 1); bounded by ChatPanelUIBase 0x56E160 and ChatWindowInterface 0x56F420, the guarded ctype initialiser 0x56F3D0 ends it",
+ "description": "The chat panel's reply list (0x56E170-0x56F417): ChatReplyInterface, the symbol chat menu of 'fc_symbolchat.ini' (SYMBOL_CHAT_WINDOW / _SECTION / _OPTION, table 0xAF024C) with a row per name; no __FILE__; bounded by ChatPanelUIBase 0x56E160 and ChatWindowInterface 0x56F420, the guarded ctype initialiser 0x56F3D0 ends it. Named after its thunk-order class ChatReplyInterface by convention (D289; was unknown_56e170; between ui_chat_panel_base and ui_chat_window in retail's object order)",
  "expected": {},
  "in_tree": [
   "0x42A6C0",
@@ -61,7 +61,7 @@
   "0x56F410"
  ],
  "merged": [],
- "name": "client/unknown_56e170.cpp",
+ "name": "client/ui_chat_reply.cpp",
  "shared": [
   "0x42A6C0",
   "0x42A820",

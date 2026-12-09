@@ -1,7 +1,7 @@
-// Earth & Beyond client (reconstruction): app\client\unknown_56e170.cpp, the chat panel's reply list (0x56E170-0x56F40F).
+// Earth & Beyond client (reconstruction): app\client\ui_chat_reply.cpp, the chat panel's reply list (0x56E170-0x56F40F).
 // Notes at the end.
 
-#include "unknown_56e170.h"
+#include "ui_chat_reply.h"
 #include "gadget.h"
 #include "gd_dynamicwindow.h"
 #include "dynamic_window_class.h"
@@ -178,8 +178,8 @@ int ChatReplyInterface::Get_Selected_Index()
 /*
 **	Notes (O12, 2026-11-12)
 **
-**	The object: no __FILE__, assert or string names it, so the file name is provisional (NAME 1, the first
-**	address). Its range 0x56E170-0x56F417: after ui_chat_panel_base.cpp's ChatPanelUIBase (its deleting
+**	The object: no __FILE__, assert or string names it, so the file name is by convention (D289:
+**	ChatReplyInterface, between ui_chat_panel_base and ui_chat_window). Its range 0x56E170-0x56F417: after ui_chat_panel_base.cpp's ChatPanelUIBase (its deleting
 **	destructors 0x56E150 / 0x56E160) and before ChatWindowInterface's constructor 0x56F420 ('fc_chat.ini'); it
 **	ends with the guarded std::ctype<unsigned short>::id initialiser 0x56F3D0 and the table thunks 0x56F400 /
 **	0x56F410. Compiler output in the range: the deleting destructor 0x56E570, RefCountPtr's Create_NEW / release

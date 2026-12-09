@@ -19,7 +19,7 @@ class FriendsInterface;		// ui_friends.h's (+0xDC)
 class GuildInterface;			// ui_guild.cpp's (+0xE0)
 class RadioListInterface;		// ui_radio_list.h's (+0xE4)
 class RadioAdminInterface;		// ui_radio_admin.h's (+0xE8)
-class ChatReplyInterface;		// unknown_56e170.h's (+0x1E8)
+class ChatReplyInterface;		// ui_chat_reply.h's (+0x1E8)
 #include "ui_combobox.h"	// ComboboxInterface: the panel's combos (Combo[]; was UIChatComboClass, P-TG4-1)
 
 

@@ -1,8 +1,8 @@
-// Earth & Beyond client (reconstruction): app\client\unknown_56e170.h, the chat panel's reply list (the symbol chat
-// menu of 'fc_symbolchat.ini', a row a name). The file name is provisional (NAME 1): no __FILE__, assert or string
+// Earth & Beyond client (reconstruction): app\client\ui_chat_reply.h, the chat panel's reply list (the symbol chat
+// menu of 'fc_symbolchat.ini', a row a name). The file name is by convention (D289): no __FILE__, assert or string
 // names the object 0x56E170-0x56F40F. Laid out from the constructor 0x56E2A0 and the destructor 0x56E5A0.
-#ifndef UNKNOWN_56E170_H  // NAME 1 [unknown_56e170.h]: provisional header name (the object's first address)
-#define UNKNOWN_56E170_H
+#ifndef UI_CHAT_REPLY_H  // NAME 2 builder [ui_chat_reply.h]; was unknown_56e170.h: by convention from its class ChatReplyInterface (thunk order) and its place in retail's object order (between ui_chat_panel_base and ui_chat_window)
+#define UI_CHAT_REPLY_H
 
 #include <list>
 #include <string>

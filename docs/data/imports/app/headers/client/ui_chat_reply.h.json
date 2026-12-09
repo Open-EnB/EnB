@@ -1,0 +1,4 @@
+{
+ "copy": "reconstructed",
+ "description": "ChatReplyInterface and its row struct, laid out from the constructor 0x56E2A0 and the destructor 0x56E5A0 (header name after ui_chat_reply.cpp, D289)"
+}

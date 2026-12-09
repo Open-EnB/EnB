@@ -67,7 +67,7 @@
 
 
 
-#include "unknown_56e170.h"	// ChatReplyInterface: the reply list at the panel's +0x1E8 (0x56E2A0, 0x56EED0, 0x56EFB0)
+#include "ui_chat_reply.h"	// ChatReplyInterface: the reply list at the panel's +0x1E8 (0x56E2A0, 0x56EED0, 0x56EFB0)
 
 
 
