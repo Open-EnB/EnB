@@ -37,7 +37,7 @@ public:
 	bool HideObject;										// +0x1C (passed to the object's 0x6F3BF0 while active)	// NAME 3 agree qwen+sonnet; was Unknown1C
 	int ObjectID;										// +0x20 (-1: none)  // NAME 1: neutral
 	AccelClass Unknown24;								// +0x24 (0x79BFC0: steered toward the object's 0x6F3ED0 angle / 4)
-	bool Unknown34;										// +0x34 (set while active, slots +0x04 / +0x0C; sclient.cpp 0x744C10 reads it)
+	bool Unknown34;	bool Get_Unknown34() { return(Unknown34); }	// +0x34 (set while active, slots +0x04 / +0x0C; sclient.cpp 0x744C10 reads it through its accessor, inlined with the module kept in ecx)  // NAME 1 neutral: the field's accessor
 };
 
 #endif // CAMMOD_CHASE_H

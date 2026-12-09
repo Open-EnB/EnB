@@ -1014,9 +1014,6 @@
    "inline-helper app/client/sclient.cpp:1078 Unknown_Module",
    "inline-helper app/client/sclient.cpp:1078 Unknown_Register_Key"
   ],
-  "0x744C10": [
-   "inline-helper app/client/sclient.cpp:2061 Unknown_Chase_Flag"
-  ],
   "0x74C8D0": [
    "dead-read app/client/sclient.cpp:4319 SpaceClientClass::Unknown_74C8D0"
   ],
@@ -1328,7 +1325,7 @@
  },
  "summary": {
   "freesets": {},
-  "functions_held": 411,
+  "functions_held": 410,
   "held_pairs": 126,
   "kinds": {
    "auto-inline": {
@@ -1426,9 +1423,9 @@
     "free": 0,
     "gains": 0,
     "holds": 0,
-    "marked": 86,
+    "marked": 85,
     "measured": 0,
-    "rows": 166
+    "rows": 165
    },
    "inline-layer": {
     "error": 0,
@@ -1464,7 +1461,7 @@
     "rows": 2
    }
   },
-  "rows": 398
+  "rows": 397
  },
  "rows": [
   {"address": "0x522860", "comment": "0x522860: the inline budget is the client's with 7 dead Data.Peek() reads and 18 dead (void)(Slot + k) sums in the gap above FAIL_IF (D272; sums grow the function's pool, the reads spend it) and a copy-initialised RefCountPtr<const ClientIt", "exact": true, "file": "app/client/item/client_item_property_builder.cpp", "found": "code: accessor Peek, void cast x25 + comment", "function": "ClientItemPropertyBuilderClass::Build_Attribute_Properties", "hint": "225 blank lines kept for __LINE__ inside the function", "kind": "dead-read", "lines": [87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111], "marked": {"holds": ["0x4D2270", "0x522860"], "kind": "dead-read x7", "lines": [87, 94]}, "measure": {"base_exact": 61, "form": "r0_deadread_522860", "gained": [], "lost": ["0x4D2270", "0x522860"], "lost_ledger": ["0x4D2270", "0x522860"], "mixed": false, "verdict": "holds"}, "size": 17780, "source": "Data.Peek();; Data.Peek();; Data.Peek();; Data.Peek();; Data.Peek();; Data.Peek();; Data.Peek();; (void)(Slot + 100); (+17)", "status": "budget-held, source unproven"},
@@ -1687,7 +1684,6 @@
   {"address": null, "exact": false, "file": "app/client/sbaseview.cpp", "found": "code: inline in a .cpp, no client address", "function": "StarbaseViewClass::Fast_Allocation_Count", "held": ["0x6A1180"], "kind": "inline-helper", "lines": [1385], "size": 0, "source": "inline unsigned StarbaseViewClass::Fast_Allocation_Count(FastAllocatorGeneral *allocator)", "status": "client-evidenced: out of line: the same bucket sum's own copy 0x53F250 (FastAllocatorGeneral::Get_Fast_Allocation_Count, frameint.cpp), inlined in 0x6A1180 (exact)"},
   {"address": null, "exact": false, "file": "app/client/sclient.cpp", "found": "code: static in a .cpp, no client address", "function": "Unknown_Module", "held": ["0x7436A0"], "kind": "inline-helper", "lines": [1078], "marked": {"holds": ["0x7436A0"], "kind": "inline-helper x2", "lines": [1078]}, "size": 0, "source": "static std::string &Unknown_Module()", "status": "unmeasured (not mechanically removable)"},
   {"address": null, "exact": false, "file": "app/client/sclient.cpp", "found": "code: static in a .cpp, no client address", "function": "Unknown_Register_Key", "held": ["0x7436A0"], "kind": "inline-helper", "lines": [1078], "marked": {"holds": ["0x7436A0"], "kind": "inline-helper x2", "lines": [1078]}, "size": 0, "source": "static void Unknown_Register_Key(const std::string &module, const char *name, int id)", "status": "unmeasured (not mechanically removable)"},
-  {"address": null, "exact": false, "file": "app/client/sclient.cpp", "found": "code: inline in a .cpp, no client address", "function": "Unknown_Chase_Flag", "held": ["0x744C10"], "kind": "inline-helper", "lines": [2061], "marked": {"holds": ["0x744C10"], "kind": "inline-helper", "lines": [2061]}, "size": 0, "source": "static inline bool Unknown_Chase_Flag(ChaseCameraModuleClass *chase)", "status": "unmeasured (not mechanically removable)"},
   {"address": null, "exact": false, "file": "app/client/shiputils.cpp", "found": "code: inline in a .cpp, no client address", "function": "Remove_Damage_Objects", "held": ["0x810CF0", "0x8117D0"], "kind": "inline-helper", "lines": [580], "size": 0, "source": "static inline void Remove_Damage_Objects(RenderObjClass *robj, int bone)", "status": "client-evidenced: shape at 4 sites: inlined twice in 0x810CF0 and twice in 0x8117D0 (both exact)"},
   {"address": null, "exact": false, "file": "app/client/skillnam.cpp", "found": "code: inline in a .cpp, no client address", "function": "SkillNameClass::Set_Description", "held": ["0x817070"], "kind": "inline-helper", "lines": [94], "size": 0, "source": "inline void SkillNameClass::Set_Description(unsigned int level, const char *text)", "status": "client-evidenced: accessor: 'level > MAX_SKILL_LEVEL+1' in the loader 0x817070 (0x8175F3)"},
   {"address": null, "exact": false, "file": "app/client/skillnam.cpp", "found": "code: inline in a .cpp, no client address", "function": "SkillNameClass::Set_Max", "held": ["0x817070"], "kind": "inline-helper", "lines": [104], "size": 0, "source": "inline void SkillNameClass::Set_Max(int char_tmpl, int max)", "status": "client-evidenced: accessor: '(unsigned) char_tmpl >= NUM_CHAR_TEMPLATES' beside 'max < 0' in 0x817070"},

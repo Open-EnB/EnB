@@ -2058,7 +2058,7 @@ ClientObjectClass *SpaceClientClass::Remove_Object(unsigned id)	// NAME 2 builde
 
 
 
-static inline bool Unknown_Chase_Flag(ChaseCameraModuleClass *chase) { return(chase->Unknown34); }	// device (D302): inline-helper, holds 0x744C10	// (inlined: 0x744C10 reads the flag with the chase module kept in ecx, the main view moved from edx)  // NAME 1 neutral [chase 2]: (D10)
+// (0x744C10 reads the chase flag through ChaseCameraModuleClass::Get_Unknown34, inlined: the chase module kept in ecx, the main view moved from edx)
 
 // 0x744C10
 void SpaceClientClass::Unknown_744C10()	// NAME 1 neutral: a placeholder kept (sclient.h's; moved to the client's order only)
@@ -2067,7 +2067,7 @@ void SpaceClientClass::Unknown_744C10()	// NAME 1 neutral: a placeholder kept (s
 	SimpleSceneClass *scene = NULL;	// NAME 2 builder
 	FAIL_IF(!CameraManager) return;
 	FAIL_IF(!CameraManager->Get_Player_Chase_Camera_Module()) return;
-	if (CurrentView == MainView && CurrentCameraMode == 0 && Unknown28 && Unknown_Chase_Flag(CameraManager->Get_Player_Chase_Camera_Module())) {
+	if (CurrentView == MainView && CurrentCameraMode == 0 && Unknown28 && CameraManager->Get_Player_Chase_Camera_Module()->Get_Unknown34()) {
 		scene = MainView->Unknown_78();
 	}
 	Bridge->Set_Scene(Create_Peek((RefCountClass *)scene));
