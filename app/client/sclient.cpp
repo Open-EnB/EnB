@@ -1150,8 +1150,8 @@ bool SpaceClientClass::Unknown_7436A0(KernelEventClass event)
 			case 6:
 				if (!Is_In_Space()) {
 					if (CurrentCameraMode == 0) {
-						Unknown28 = !Unknown28;
-						if (*(volatile unsigned *)&CurrentCameraMode == 0 && *(volatile bool *)&Unknown28) {	// device (D302): volatile-read x2, holds 0x7436A0 (provisional register pin, workflow.md 3.1.2)
+						bool &bridge = Unknown28; bridge = !bridge;	// NAME 2 builder [bridge 2]: the bridge flag toggled through a reference: VC6 rereads CurrentCameraMode and Unknown28 at the test as the client (DV7 2026-12-09; was two volatile casts, D302)
+						if (CurrentCameraMode == 0 && Unknown28) {
 							Unknown_74D990(CHAT_TYPE_DEBUG, "Camera set to 1st person mode with bridge.", 0);
 						} else {
 							Unknown_74D990(CHAT_TYPE_DEBUG, "Camera set to 1st person mode without bridge.", 0);

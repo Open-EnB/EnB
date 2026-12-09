@@ -1012,8 +1012,7 @@
   ],
   "0x7436A0": [
    "inline-helper app/client/sclient.cpp:1078 Unknown_Module",
-   "inline-helper app/client/sclient.cpp:1078 Unknown_Register_Key",
-   "volatile-read app/client/sclient.cpp:1154 SpaceClientClass::Unknown_7436A0"
+   "inline-helper app/client/sclient.cpp:1078 Unknown_Register_Key"
   ],
   "0x744C10": [
    "inline-helper app/client/sclient.cpp:2061 Unknown_Chase_Flag"
@@ -1456,16 +1455,16 @@
    "volatile-read": {
     "error": 0,
     "evidenced": 0,
-    "exact": 3,
+    "exact": 2,
     "free": 0,
     "gains": 0,
     "holds": 0,
-    "marked": 3,
+    "marked": 2,
     "measured": 0,
-    "rows": 3
+    "rows": 2
    }
   },
-  "rows": 399
+  "rows": 398
  },
  "rows": [
   {"address": "0x522860", "comment": "0x522860: the inline budget is the client's with 7 dead Data.Peek() reads and 18 dead (void)(Slot + k) sums in the gap above FAIL_IF (D272; sums grow the function's pool, the reads spend it) and a copy-initialised RefCountPtr<const ClientIt", "exact": true, "file": "app/client/item/client_item_property_builder.cpp", "found": "code: accessor Peek, void cast x25 + comment", "function": "ClientItemPropertyBuilderClass::Build_Attribute_Properties", "hint": "225 blank lines kept for __LINE__ inside the function", "kind": "dead-read", "lines": [87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111], "marked": {"holds": ["0x4D2270", "0x522860"], "kind": "dead-read x7", "lines": [87, 94]}, "measure": {"base_exact": 61, "form": "r0_deadread_522860", "gained": [], "lost": ["0x4D2270", "0x522860"], "lost_ledger": ["0x4D2270", "0x522860"], "mixed": false, "verdict": "holds"}, "size": 17780, "source": "Data.Peek();; Data.Peek();; Data.Peek();; Data.Peek();; Data.Peek();; Data.Peek();; Data.Peek();; (void)(Slot + 100); (+17)", "status": "budget-held, source unproven"},
@@ -1601,7 +1600,6 @@
   {"address": "0x744240", "exact": true, "file": "app/client/sclient.cpp", "found": "code: pragma", "function": "SpaceClientClass::Unknown_744240", "held": ["0x742B60"], "kind": "auto-inline", "lines": [1179, 1183], "marked": {"holds": ["0x742B60"], "kind": "auto-inline", "lines": [1179]}, "size": 3, "source": "#pragma auto_inline(off) .. (on) around SpaceClientClass::Unknown_744240", "status": "unmeasured"},
   {"address": "0x6D1010", "exact": true, "file": "app/client/fontmanager.cpp", "found": "code: pragma", "function": "FontGroup::Set_Style_Color", "held": ["0x6D1010"], "kind": "inline-depth", "lines": [193, 200], "marked": {"holds": ["0x6D1010"], "kind": "inline-depth", "lines": [193]}, "size": 118, "source": "#pragma inline_depth(0) .. () around FontGroup::Set_Style_Color", "status": "unmeasured"},
   {"address": "0x75AB10", "exact": true, "file": "app/client/sound_manager.cpp", "found": "code: pragma", "function": "SoundManagerClass::SoundManagerClass", "held": ["0x75AB10", "0x75AB50", "0x75B4B0"], "kind": "inline-depth", "lines": [23, 31], "size": 44, "source": "#pragma inline_depth(0) .. () around SoundManagerClass::SoundManagerClass", "status": "unmeasured"},
-  {"address": "0x7436A0", "exact": true, "file": "app/client/sclient.cpp", "found": "code: site-local volatile cast x2", "function": "SpaceClientClass::Unknown_7436A0", "kind": "volatile-read", "lines": [1154], "marked": {"holds": ["0x7436A0"], "kind": "volatile-read x2", "lines": [1154]}, "size": 2276, "source": "*(volatile unsigned *)&CurrentCameraMode == 0 && *(volatile boo; *(volatile bool *)&Unknown28) { // device (D302): volatile-", "status": "unmeasured"},
   {"address": "0x5C25C0", "exact": true, "file": "app/client/ui_mfdm.cpp", "found": "code: site-local volatile cast x1", "function": "UIMFDPIPItemClass::Unknown_08", "kind": "volatile-read", "lines": [192], "marked": {"holds": ["0x5C25C0"], "kind": "volatile-read", "lines": [192]}, "size": 612, "source": "*(MainViewClass * volatile *)&((Owner->Client)->As_Space_Client())->Ma", "status": "unmeasured"},
   {"address": "0x6661F0", "exact": true, "file": "app/client/gd_buffgadg.cpp", "found": "code: site-local volatile cast x1", "function": "BuffGadgetClass::Update_Info", "kind": "volatile-read", "lines": [235], "marked": {"holds": ["0x6661F0"], "kind": "volatile-read", "lines": [235]}, "size": 460, "source": "*(volatile bool *)&was_permanent) && info.RemovalTime.Time", "status": "unmeasured"},
   {"address": "0x6D0A70", "exact": true, "file": "app/client/fontmanager.cpp", "found": "comment", "function": "FontGroup::Unknown_6D0A70", "kind": "copy-operator", "lines": [172], "size": 1024, "source": "0x6D0A70 (exact with StringInfo's implicit operator= over its TPoint2D<float> points: the written-out one spent the budget the key's std::string(\"\") needs, F1B)", "status": "client-evidenced: the client's own out-of-line operator= at 0x6D0A70 (exact)"},
