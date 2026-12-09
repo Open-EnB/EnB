@@ -23,7 +23,7 @@ static PermStringEntryClass **s_Table;		// 0xBE3B30 (the asserts' name)
 static int s_Table_Size;							// 0xBE3B34 the first prime from 1500 (1511)  // NAME 3 agree qwen+sonnet; was s_Size: after the asserts' s_Table
 static int s_Init_Count;							// 0xBE3B38 the PermStringInit objects alive  // NAME 3 agree qwen+sonnet; was s_Count: after the asserts' s_Table
 
-static bool Is_Prime(int number)  // device (D302): inline-helper, holds 0x4ADC50 0x4ADD40 (written out with a flag local 0x4AE1E0 stays exact but the unit's two $E initialisers are lost in the verify; with a break and test 0x4AE1E0 residue 2; DV5)  // NAME 3 agree qwen+sonnet: describes what it does
+static bool Is_Prime(int number)  // device (D302): inline-helper, holds 0x4ADC50 0x4ADD40 (written out with a flag local 0x4AE1E0 stays exact but the unit's two $E initialisers are lost in the verify; with a break and test 0x4AE1E0 residue 2; DV5)  // NAME 3 agree qwen+sonnet [number 2]: describes what it does
 {
 	for (int i = 2; i < number; i++) {
 		if (number % i == 0) {

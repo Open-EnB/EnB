@@ -99,7 +99,7 @@ void MarkSentVisitorClass::Visit(DeltaContainer *delta)
 	Visit_Children(delta);
 }
 
-inline ChangeEntryClass *DeltaChangeTableClass::Set_Entry_Sent(int id, unsigned int stamp)	// device (D302): inline-helper, holds 0x4AB780 (written out in the visitor: 0x4AB780 lost; DV5)
+inline ChangeEntryClass *DeltaChangeTableClass::Set_Entry_Sent(int id, unsigned int stamp)	// device (D302): inline-helper, holds 0x4AB780 (written out in the visitor: 0x4AB780 lost; DV5)	// NAME 2 builder [id 2, stamp 2]: what it does
 {
 	ChangeEntryClass *entry = &Entries[id];
 	entry->Changed = 0;

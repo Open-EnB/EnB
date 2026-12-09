@@ -32,7 +32,7 @@ static ValidityRequirementNameStruct ValidityRequirementNames[3] = {	// NAME 3 a
 };
 
 // The bits' or (an inline layer the client spends budget on, as game_action_validity.cpp's)
-inline ValidityRequirementBitFlag &operator|=(ValidityRequirementBitFlag &value, unsigned int bits)	// device (D302): inline-helper, holds 0x4F58A0 0x4F5AA0 (written out as casts: residue 8 in 0x4F58A0; the same operator as manufacturing_defs.cpp's; DV5)
+inline ValidityRequirementBitFlag &operator|=(ValidityRequirementBitFlag &value, unsigned int bits)	// device (D302): inline-helper, holds 0x4F58A0 0x4F5AA0 (written out as casts: residue 8 in 0x4F58A0; the same operator as manufacturing_defs.cpp's; DV5)	// NAME 2 builder: what it does
 {
 	value = (ValidityRequirementBitFlag)(value | bits);
 	return(value);

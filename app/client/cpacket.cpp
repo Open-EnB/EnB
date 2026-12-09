@@ -369,7 +369,7 @@ bool ConstantPositionalUpdatePacketClass::Process_Packet(void *instance)
 
 
 
-static inline void Lag_Add(float &avg, int &count, int &window, float delta) { count++; avg = avg - avg / window + delta; }	// device (D302): inline-helper, holds 0x733DC0 0x734130 (written out: residue 12 / 17; DV5)	// NAME 1: neutral (D10); the references keep VC6 from reusing +0x10CC's conversion and the count, as the client
+static inline void Lag_Add(float &avg, int &count, int &window, float delta) { count++; avg = avg - avg / window + delta; }	// device (D302): inline-helper, holds 0x733DC0 0x734130 (written out: residue 12 / 17; DV5)	// NAME 1 neutral [avg 2, count 2, window 2, delta 2]: neutral (D10); the references keep VC6 from reusing +0x10CC's conversion and the count, as the client
 
 // 0x733DC0
 bool SimplePositionalUpdatePacketClass::Process_Packet(void *instance)

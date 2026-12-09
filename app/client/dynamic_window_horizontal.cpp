@@ -79,7 +79,7 @@ void HorizontalDynamicWindow::Set_Min_Size(const Vector2 &min_size)
 	MinSize = min_size;
 	Invalidate();
 }
-static inline unsigned int Or_Flags(unsigned int &dst, unsigned int bits) { dst |= bits; return(dst); }	// device (D302): inline-helper, holds 0x518B80 0x518BE0 (written out as (Flags |= bits): both lost, as in its three sibling files; DV5)	// NAME 2: what it does (D185 variant: the returned copy keeps the client's second register)
+static inline unsigned int Or_Flags(unsigned int &dst, unsigned int bits) { dst |= bits; return(dst); }	// device (D302): inline-helper, holds 0x518B80 0x518BE0 (written out as (Flags |= bits): both lost, as in its three sibling files; DV5)	// NAME 2 builder [dst 2, bits 2]: what it does (D185 variant: the returned copy keeps the client's second register)
 void HorizontalDynamicWindow::Set_Flags(unsigned int flags)
 {
 	unsigned int old_flags = Flags;

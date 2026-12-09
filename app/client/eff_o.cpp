@@ -48,7 +48,7 @@ static char *Effect_Class_Names[] = {"RObjLookAtEffect", "RObjEffect", "WarpEffe
 #include "eff_line.h"
 #include "..\shared\ro_funcs.h"
 #include "..\main\unknown_4441e0.h"
-static inline int Unknown_Time(const ClientClass *client) { return(client->CurrentTime); }	// device (D302): inline-helper, holds 0x6E6AD0 0x6E7080 (written out: residue 20 / 23; DV5)	// NAME 1 [Unknown_Time]: neutral (D10): the client clock as the link calls read it (evaluated before the other arguments)
+static inline int Unknown_Time(const ClientClass *client) { return(client->CurrentTime); }	// device (D302): inline-helper, holds 0x6E6AD0 0x6E7080 (written out: residue 20 / 23; DV5)	// NAME 1 neutral [Unknown_Time 1, client 2]: neutral (D10): the client clock as the link calls read it (evaluated before the other arguments)
 
 // 0x6E6710
 EffectClass::EffectClass(ClientClass *client, int id, unsigned start_time, unsigned duration, unsigned cycle_time) :

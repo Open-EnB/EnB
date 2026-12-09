@@ -84,7 +84,7 @@ RefCountPtr<UIMFDExtendedContextClass> UIMFDExtendedContextHarvestableClass::Cre
 	return(UIMFDExtendedContextWatchClass<UIMFDExtendedContextHarvestableClass>::Create(harvestable_aux_data, self, co, owner));
 }
 
-static inline void Unknown_Clear(std::list<int> &v) { v.clear(); }	// device (D302): inline-helper, holds 0x5BFB00 0x5C0D10 (written out as Slots.clear(): residue 49 in 0x5BFB00; DV5)
+static inline void Unknown_Clear(std::list<int> &v) { v.clear(); }	// device (D302): inline-helper, holds 0x5BFB00 0x5C0D10 (written out as Slots.clear(): residue 49 in 0x5BFB00; DV5)	// NAME 2 builder: what it does
 // (the constructor reads the object's client through the inline ClientObjectClass::Get_Client)
 // 0x5BFB00
 UIMFDExtendedContextHarvestableClass::UIMFDExtendedContextHarvestableClass(ClientObjectClass *co, MFDInterface *owner) :

@@ -30,7 +30,7 @@ void DynamicWindowRenderObjectClass::Set_Min_Size(const Vector2 &min_size)
 	Invalidate();
 }
 
-static inline unsigned int Or_Flags(unsigned int &dest, unsigned int bits) {	// device (D302): inline-helper, holds 0x51CA80 0x51CAE0 (written out as (Flags |= bits): residue 9 / 15; DV5)
+static inline unsigned int Or_Flags(unsigned int &dest, unsigned int bits) {	// device (D302): inline-helper, holds 0x51CA80 0x51CAE0 (written out as (Flags |= bits): residue 9 / 15; DV5)	// NAME 2 builder [dest 2, bits 2]: what it does
 	dest |= bits;
 	return dest; }
 void DynamicWindowRenderObjectClass::Set_Flags(unsigned int flags) {

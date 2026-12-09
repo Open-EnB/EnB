@@ -95,7 +95,7 @@ static size_t Find_Unescaped_Dollar(const std::string &str, size_t pos)	// NAME 
 		index = str.find('$', index + 1);
 	}
 	return index;
-} static inline std::string::iterator Erase_Char(std::string &s, std::string::iterator it) { return(s.erase(it)); }	// device (D302): inline-helper, holds 0x4FD3B0 0x42D050 0x4E2A00 (written out: residue 13; DV5)	// NAME 2 [Erase_Char]: describes what it does (not in the client: a one-line layer, D272)
+} static inline std::string::iterator Erase_Char(std::string &s, std::string::iterator it) { return(s.erase(it)); }	// device (D302): inline-helper, holds 0x4FD3B0 0x42D050 0x4E2A00 (written out: residue 13; DV5)	// NAME 2 builder [Erase_Char 2, s 2, it 2]: describes what it does (not in the client: a one-line layer, D272)
 // 0x4FD3B0: erase(iterator) 0x4E2A00 out of line through Erase_Char, the original's final _Tidy out of line by the two dead size() reads after the return (D272)
 bool Substitute_Symbols(std::string &str, const SymbolTableClass &symbols)
 {
