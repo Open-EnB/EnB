@@ -454,7 +454,7 @@ def _alias_setup(srcs, local_dir, alias):
         if rel_norm == prefix_rel or rel_norm.startswith(prefix_rel + BS):
             r = rel_norm[len(prefix_rel):].strip(BS)
             name = alias + (BS + r if r else '')
-            renamed.append((spelling.get(name.lower(), name), rel))
+            renamed.append((spelled(name, spelling), rel))
         else:
             renamed.append((vm_f, rel))
     return setup, renamed
@@ -486,6 +486,20 @@ def source_spellings():
                 if s.lower().startswith('e:' + BS) and s.lower().endswith('.cpp') and '/' not in s:
                     _SPELLINGS.setdefault(s.lower(), s)
     return _SPELLINGS
+
+
+def spelled(name, spelling):
+    """NAME (an alias path) as the client spells it: its own string, else its folder's where every string the
+    client holds from that folder spells the folder alike (app\\Client\\item: 13 strings, and the header literal
+    `Client\\item\\../../packets/pk.h` 0xB77DF4 of an item object with no string of its own), else as it is."""
+    if name.lower() in spelling:
+        return spelling[name.lower()]
+    folder, base = name.rsplit(BS, 1)
+    spells = {k.rsplit(BS, 1)[0].lower(): set() for k in spelling}
+    for k, v in spelling.items():
+        spells[k.rsplit(BS, 1)[0]].add(v.rsplit(BS, 1)[0])
+    one = spells.get(folder.lower(), set())
+    return (next(iter(one)) + BS + base) if len(one) == 1 else name
 
 
 def reset_sync_cache():
