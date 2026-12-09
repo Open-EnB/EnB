@@ -61,17 +61,6 @@ Wstring::~Wstring()
   clear();
 }
 
-bool Wstring::operator<(IN Wstring &other) RO
-{
-	if (str == NULL && other.str == NULL)
-		return false;
-
-	if (str == NULL)
-		return true;
-
-	return ( strcmp(str, other.str) < 0 );
-}
-
 bit8 Wstring::operator==(IN char *other) RO
 {
   if ((str==NULL)&&(other==NULL))
@@ -343,31 +332,6 @@ bit8 Wstring::insert(char k, uint32 pos)
 }
 
 
-// Joe Howes (05/19/2000):  This function inserts commas to nicely format a 
-// large number (i.e.  1234567890 -> 1,234,567,890).  It doesn't really care
-// if the string is really a number or not.
-bit8 Wstring::beautifyNumber()
-{
-	int len = length();
-	int accum = 3 - (len % 3);
-	int numcommas = 0;
-
-
-        if( accum == 3 )  accum = -1;
-        for(int i = 0; i < len; i++)
-        {
-		if( accum == 3 )
-		{
-			insert(',', i + numcommas);
-			numcommas++;
-		}
-		accum = ( accum == 3 || accum == -1 ) ? 1 : accum + 1;
-        }	
-
-	return(TRUE);
-}
-
-
 // This function replaces any occurences of the string pointed to by
 // `replaceThis' with the string pointed to by `withThis'.  If an error
 // occurs, FALSE is returned.  Otherwise, TRUE is returned.
@@ -467,29 +431,6 @@ char Wstring::set(uint32 size, IN char *string)
  str[size]=0;
 
  return(TRUE);
-}
-
-
-// Added by Joe Howes.  Takes a printf formatted string and a set of args.
-// The expanded string must not exceed 1k or twice the length of the format
-// string, whichever is larger.  It would probably be better to traverse
-// the format string and properly calculate, the length so this will
-// work in all cases, but this should be good enough for 99% of Wstring usage.
-char Wstring::setFormatted(IN char *msg, ...)
-{
-	if( msg == NULL || strlen(msg) <= 0 )  return FALSE;
-
-	char*  string;
-        va_list args;
-	int len = (strlen(msg) < 1024) ? 1024 : (strlen(msg)*2);
-
-	string = new char[len];
-        va_start(args, msg);
-        vsprintf(string, msg, args);
-        va_end(args);
-	set(string);
-	delete[] string;
-	return(TRUE);
 }
 
 
@@ -648,3 +589,8 @@ void Wstring::strgrow(int length)
 // EnB: Wstring::toLower (line 500 at the freeze): E&B's toLower 0x8B79E0 and toUpper 0x8B7A50 count with a signed
 //       index (`test edi, edi; jle`, `cmp esi, edi; jl`), matchbot's with uint32 (`jbe` / `jb`)
 // EnB: Wstring::toUpper (line 515 at the freeze): as toLower: toUpper 0x8B7A50 counts with a signed index
+// EnB: Wstring::operator< (line 64 at the freeze), beautifyNumber (Joe Howes 05/19/2000, line 346) and setFormatted
+//       (Joe Howes, line 473) dropped: not in the client, whose wstring.obj has no room for them (~Wstring 0x8B5EC0 is
+//       followed directly by operator== 0x8B5EF0, insert(char, pos) 0x8B7200 by replace 0x8B7230, set(count, s) by
+//       toLower 0x8B79E0); nothing calls them; their declarations stay in wstring.h (as light.cpp's EnB block);
+//       the exact build's .text 656 bytes shorter (IM1)
