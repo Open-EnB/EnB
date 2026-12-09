@@ -120,12 +120,12 @@ public:
 	virtual int Get_Type();	// +0x2C 0x8AD200  // NAME 2: what it returns (the opcode Build sends), as MessageLinePacketClass's
 
 	int Get_Size(unsigned int flags);	// 0x8AD220 (the payload's bytes for these flags)  // NAME 2: what it returns
-	unsigned int Get_Flags();	// 0x8AD300 (the bit of each field that differs from its default)  // NAME 3 agree qwen+sonnet: what it returns
+	private: unsigned int Get_Flags() const; public:	// 0x8AD300 (the bit of each field that differs from its default)  // NAME 5 thunk probable: what it returns, private const on order
 	bool Has_Current_Speed() const;	// 0x8AD690 (flag 0; inlined in Get_Flags)  // NAME 3 agree qwen+sonnet: what it tests
 	bool Has_Set_Speed() const;	// 0x8AD6C0 (flag 1)  // NAME 5 thunk probable: what it tests
 	bool Has_Acceleration() const;	// 0x8AD6F0 (flag 2)  // NAME 3 agree qwen+sonnet: what it tests
 	bool Has_Rot_Y() const;	// 0x8AD730 (flag 3)	// NAME 5 thunk probable; was Has_RotY: what it tests
-	bool Has_Desired_Y();	// 0x8AD760 (flag 4: not the default, +-pi by RotY's sign)  // NAME 5 thunk probable
+	bool Has_Desired_Y() const;	// 0x8AD760 (flag 4: not the default, +-pi by RotY's sign)  // NAME 5 thunk probable
 	bool Has_Rot_Z() const;	// 0x8AD7E0 (flag 5)	// NAME 5 thunk probable; was Has_RotZ: what it tests
 	bool Has_Desired_Z() const;	// 0x8AD810 (flag 6: not the default, +-1000 by RotZ's sign)	// NAME 5 thunk probable; was Has_DesiredZ: what it tests
 	bool Has_Imparted_Motion() const;	// 0x8AD890 (flag 7: ImpartedVelocity, -Spin, -Roll, -Pitch)	// NAME 5 thunk probable; was Has_Imparted: what it tests

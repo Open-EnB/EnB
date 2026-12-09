@@ -32,11 +32,11 @@ public:
 	virtual void Clear_Flags(unsigned int flags);	// NAME 3 agree qwen+sonnet [flags]
 	virtual void Set_Alignment(unsigned int flags);	// NAME 3 agree qwen+sonnet [flags]
 	virtual void Invalidate();
-	virtual bool Is_Modified();  // NAME 5 thunk probable; was Is_Dirty
+	virtual bool Is_Modified() const;  // NAME 5 thunk probable; was Is_Dirty
 	virtual Vector2 Get_Min_Size() const;  // NAME 5 thunk confirmed
 	virtual bool Has_Flags(unsigned int flags);	// NAME 3 agree qwen+sonnet [flags]
 	virtual void Layout(const Vector2 &position, const Vector2 &size);						// (FAIL_IF 'excess_size.X < 0')
-	virtual Vector2 Get_Current_Size();  // NAME 5 thunk probable; was Get_Size
+	virtual Vector2 Get_Current_Size() const;  // NAME 5 thunk probable; was Get_Size
 	virtual void Get_Bounding_Box(AABoxClass &box);  // NAME 5 thunk probable [box 2] ; was Get_Bounds
 	virtual void Set_Parent(DynamicWindowContainerClass *parent);
 	virtual void Clear_Parent();

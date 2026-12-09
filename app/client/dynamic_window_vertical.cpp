@@ -118,7 +118,7 @@ void VerticalDynamicWindow::Invalidate()
 	}
 }
 
-bool VerticalDynamicWindow::Is_Modified()
+bool VerticalDynamicWindow::Is_Modified() const
 {
 	return Dirty;
 }
@@ -192,7 +192,7 @@ void VerticalDynamicWindow::Layout(const Vector2 &position, const Vector2 &size)
 	}
 }
 
-Vector2 VerticalDynamicWindow::Get_Current_Size()
+Vector2 VerticalDynamicWindow::Get_Current_Size() const
 {
 	return Size;
 }

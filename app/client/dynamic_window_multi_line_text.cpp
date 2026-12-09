@@ -126,7 +126,7 @@ void DynamicWindowMultiLineTextClass::Invalidate()
 	}
 }
 
-bool DynamicWindowMultiLineTextClass::Is_Modified()  // NAME 2 builder
+bool DynamicWindowMultiLineTextClass::Is_Modified() const  // NAME 2 builder
 {
 	return Dirty;
 }
@@ -163,7 +163,7 @@ void DynamicWindowMultiLineTextClass::Layout(const Vector2 &position, const Vect
 	Position_Lines();
 }
 
-Vector2 DynamicWindowMultiLineTextClass::Get_Current_Size()  // NAME 2 builder
+Vector2 DynamicWindowMultiLineTextClass::Get_Current_Size() const  // NAME 2 builder
 {
 	return Size;
 }

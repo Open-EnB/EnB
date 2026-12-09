@@ -118,7 +118,7 @@ void HorizontalDynamicWindow::Invalidate()
 	}
 }
 
-bool HorizontalDynamicWindow::Is_Modified()
+bool HorizontalDynamicWindow::Is_Modified() const
 {
 	return Dirty;
 }
@@ -192,7 +192,7 @@ void HorizontalDynamicWindow::Layout(const Vector2 &position, const Vector2 &siz
 	}
 }
 
-Vector2 HorizontalDynamicWindow::Get_Current_Size()
+Vector2 HorizontalDynamicWindow::Get_Current_Size() const
 {
 	return Size;
 }

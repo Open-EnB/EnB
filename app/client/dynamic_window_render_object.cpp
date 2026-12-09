@@ -69,7 +69,7 @@ void DynamicWindowRenderObjectClass::Invalidate()
 	}
 }
 
-bool DynamicWindowRenderObjectClass::Is_Modified()
+bool DynamicWindowRenderObjectClass::Is_Modified() const
 {
 	return Dirty;
 }
@@ -94,7 +94,7 @@ void DynamicWindowRenderObjectClass::Layout(const Vector2 &position, const Vecto
 	Dirty = false;
 }
 
-Vector2 DynamicWindowRenderObjectClass::Get_Current_Size()
+Vector2 DynamicWindowRenderObjectClass::Get_Current_Size() const
 {
 	return Size;
 }

@@ -115,9 +115,9 @@ LookupTableSetClass::~LookupTableSetClass()
 }
 
 
-float LookupTableSetClass::Lookup(const std::string &name, float index)
+float LookupTableSetClass::Lookup(const std::string &name, float index) const
 {
-	std::hash_map<std::string, RefCountPtr<LookupTableClass> >::iterator find = Tables.find(name.c_str());
+	std::hash_map<std::string, RefCountPtr<LookupTableClass> >::const_iterator find = Tables.find(name.c_str());
 	FAIL_IF(find == Tables.end()) return 0;
 	return (*find).second->Lookup(index);
 }
