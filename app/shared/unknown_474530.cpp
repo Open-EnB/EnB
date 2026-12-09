@@ -179,7 +179,8 @@ LandPatchRecordClass::~LandPatchRecordClass(void)
 // corner a Vector3 copied into the list (the macro); the sea index count from Count() / 2 and the vertex buffer written
 // through its FVF offsets (0x252, the corner copied, the normal (0, 0, 1), the grid uv a Vector2 local scaled with *=
 // and the two detail scales by Vector2's operator *); both records passes read PatchRecords[i] at each use (the
-// client reloads +0x18C; with the dead reads below, LND 2026-11-20: 257 -> 223; YSpacing a local, its fstp st(0): 221; B10: the level loop a do-while, the client's mov / inc / cmp 4 / jne tail, with the patch site's corner in x / y / z locals and 7 reads: 139; AG6 2026-12-09: scale locals sz/sy/sx before tm and named Matrix3D id(true) before projectors: 141 -> 116 masked, 115 -> 93 reg, r0/r6 0). Left:
+// client reloads +0x18C; with the dead reads below, LND 2026-11-20: 257 -> 223; YSpacing a local, its fstp st(0): 221; B10: the level loop a do-while, the client's mov / inc / cmp 4 / jne tail, with the patch site's corner in x / y / z locals and 7 reads: 139; SZ1 2026-12-09: one q_ for the nine sea quads: 115; AG6 / MG1 2026-12-09: the scale locals vertical_scale / y_spacing / x_spacing loaded in the client's order before tm: 97, 10432 bytes
+// (a named Matrix3D id(true) before the projectors: 141, +32 bytes, and DX8Wrapper::Set_Shader 0x47F4E0 no longer out of line). Left:
 // Pass 1 Set_Shader inline (r81), identity transform copy scheduling (r70), patch sea site (r14), and records passes ebp = 3 (r82/r84)
 void LandClass::Render(RenderInfoClass &rinfo)
 {
@@ -203,11 +204,11 @@ void LandClass::Render(RenderInfoClass &rinfo)
 				continue;
 			}
 			if (!companion) {
-				float sz = Field->Get_VScale();	// NAME 2 builder
-				float sy = Field->Get_YSpacing();	// NAME 2 builder
-				float sx = Field->Get_Spacing();	// NAME 2 builder
-				Matrix3D tm(Vector3(sx, 0.0f, 0.0f), Vector3(0.0f, sy, 0.0f),	// NAME 2 builder
-					Vector3(0.0f, 0.0f, sz), Vector3(p->X, p->Y, p->Z));
+				float vertical_scale = Field->Get_VScale();	// NAME 2 builder
+				float y_spacing = Field->Get_YSpacing();	// NAME 2 builder
+				float x_spacing = Field->Get_Spacing();	// NAME 2 builder
+				Matrix3D tm(Vector3(x_spacing, 0.0f, 0.0f), Vector3(0.0f, y_spacing, 0.0f),	// NAME 2 builder
+					Vector3(0.0f, 0.0f, vertical_scale), Vector3(p->X, p->Y, p->Z));
 				DX8Wrapper::Set_Transform(D3DTS_WORLD, tm);
 				Set_Strip_Buffer(p->Level);
 				p->Draw_Base();
@@ -286,8 +287,7 @@ void LandClass::Render(RenderInfoClass &rinfo)
 
 	// the projectors on the land (+0x1218): their boxes' triangles drawn with their material passes
 	static std::vector<Vector3> projected;
-	Matrix3D id(true);	// NAME 2 builder
-	DX8Wrapper::Set_Transform(D3DTS_WORLD, id);
+	DX8Wrapper::Set_Transform(D3DTS_WORLD, Matrix3D(true));
 	for (std::vector< RefCountPtr<TexProjectClass> >::iterator it = Projectors.begin(); it != Projectors.end(); it++) {
 		TexProjectClass *projector = (*it).Peek();
 		projected.clear();
