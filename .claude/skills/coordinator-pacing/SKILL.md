@@ -192,6 +192,14 @@ Landing and bring-over (the lander does the landing; these are what you see arou
 - **A batch can lose a function no builder lost alone** (one new declaration in a widely included header flips
   it): the landing's verify is the check that matters. D202: bring-over refuses an address lost outright; D66
   moves and shared holders land, printed, and still need the maintainer's `/accept-d66`.
+- **A checker leases its VM from the pool** like a builder (`pool.py lease`, release after): one that takes the shared
+  default VM without a lease runs on a builder's leased VM (vm_lock serialises it; the builder's measurement stalls).
+  Check at the drain that no VM was used outside its lease.
+- **Run tools from a builder's own worktree, never the main tree:** a `budgetdev.py scan` / `measure` from the main tree
+  writes `docs/data/budget-devices.*` and dirties it, and the next landing refuses at the fast-forward. Discard the
+  generated files (`git checkout --`), tell the builder, regenerate at the drain.
+- **A landing refused at preflight for a conflict in `budgetdev.py`'s EVIDENCE table** (a branch's rows against landed
+  rows): send it back to rebase `--onto` the head and keep both sides' rows; the lander does not resolve it.
 - **D240 losses are the coordinator's call, not the user's:** when a builder reports a client-evidenced form with
   losses it could not regain (its D240 rows: address, file, form, evidence), check that the evidence is client.exe's
   own (a string, RTTI, a symbol, bytes; not EA's later code), then commit one `accepted-corrections.json` entry per
