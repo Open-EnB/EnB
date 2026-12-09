@@ -1,0 +1,12 @@
+HYPOTHESIS = ("FNB H3: ours' ebp = 0 constant register (client and VIDTEST.EXE 0x410B90: ebp = 3, zeros as immediates) "
+              "comes from the 7 dead Projectors.size() reads (D302 device), not from the records code")
+FILE = 'app/shared/unknown_474530.cpp'
+SYMBOL = 'LandClass::Render'
+ADDRESS = 0x474B30
+R = 'Projectors.size(); '
+OLD = '\t' + R * 7 + 'if (DecorationsEnabled) {'
+FORMS = {
+    'noreads': [(OLD, '\tif (DecorationsEnabled) {')],
+}
+for n in (1, 3, 5):
+    FORMS['reads%d' % n] = [(OLD, '\t' + R * n + 'if (DecorationsEnabled) {')]

@@ -1,0 +1,16 @@
+HYPOTHESIS = ("FNB H2: the client's frame keeps the patch transform's Transpose() temporary and the sea's Matrix4(true) "
+              "in their own slots at the top of the frame (ours shares them at -468): a scope / object difference "
+              "in the source (named identity, the patch transform's block)")
+FILE = 'app/shared/unknown_474530.cpp'
+SYMBOL = 'LandClass::Render'
+ADDRESS = 0x474B30
+SEA = '\t\tDX8Wrapper::Set_Transform(D3DTS_WORLD, Matrix4(true));\n'
+FORMS = {
+    'sea_named': [(SEA, '\t\tMatrix4 identity(true); DX8Wrapper::Set_Transform(D3DTS_WORLD, identity);\n')],
+    'tm_unbraced': [('\t\t\tif (!companion) {\n\t\t\t\tfloat vertical_scale',
+                     '\t\t\tif (!companion) { {\n\t\t\t\tfloat vertical_scale'),
+                    ('\t\t\t\t\tp->Draw();\n\t\t\t\t}\n\t\t\t}\n',
+                     '\t\t\t\t\tp->Draw();\n\t\t\t\t}\n\t\t\t} }\n')],
+    'tm_m4': [('\t\t\t\tDX8Wrapper::Set_Transform(D3DTS_WORLD, tm);\n',
+               '\t\t\t\tDX8Wrapper::Set_Transform(D3DTS_WORLD, Matrix4(tm));\n')],
+}

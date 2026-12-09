@@ -1,0 +1,13 @@
+HYPOTHESIS = ("FNB H6 (diagnostic only, D302: not for landing): the spend the 7 dead size() reads stand for, measured with "
+              "dead reads that bring no 0 constant into the IL (begin(), a float accessor, Peek()): if one gives ebp = 3 and "
+              "pass 1's Set_Shader out of line, the missing real code is an inline of that size without a 0 constant")
+FILE = 'app/shared/unknown_474530.cpp'
+SYMBOL = 'LandClass::Render'
+ADDRESS = 0x474B30
+R = 'Projectors.size(); '
+OLD = '\t' + R * 7 + 'if (DecorationsEnabled) {'
+FORMS = {}
+for n in (4, 7, 10, 14):
+    FORMS['begin%d' % n] = [(OLD, '\t' + 'Projectors.begin(); ' * n + 'if (DecorationsEnabled) {')]
+    FORMS['spacing%d' % n] = [(OLD, '\t' + 'Field->Get_Spacing(); ' * n + 'if (DecorationsEnabled) {')]
+    FORMS['peek%d' % n] = [(OLD, '\t' + 'TreeTexture.Peek(); ' * n + 'if (DecorationsEnabled) {')]
