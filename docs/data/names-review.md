@@ -9,9 +9,9 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 |---|---|---|---|
 | 5 | the client names it (a string, RTTI, an assert, `__FILE__`, the thunk order) | 4853 | 206 |
 | 4 | unused | 0 | 0 |
-| 3 | two models agree, and the name follows the conventions | 6035 | 25 |
-| 2 | one namer's description of what it is or does | 13239 | 2936 |
-| 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 16275 | 4297 |
+| 3 | two models agree, and the name follows the conventions | 6033 | 25 |
+| 2 | one namer's description of what it is or does | 13238 | 2937 |
+| 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 16275 | 4298 |
 
 ## For review (score 3 and below)
 
@@ -6874,8 +6874,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_50` | `app/client/tooltip.cpp:133` | untagged neutral name |
 | 1 | `Unknown_6AB850` | `app/client/tooltip.cpp:179` | untagged neutral name |
 | 1 | `Unknown_6AB890` | `app/client/tooltip.cpp:188` | untagged neutral name |
-| 1 | `Unknown_Remove_Callback` | `app/client/tooltip.cpp:215` | neutral: parameter of Unknown_Remove_Callback |
-| 1 | `callback` | `app/client/tooltip.cpp:215` | neutral: parameter of Unknown_Remove_Callback |
 | 1 | `Unknown_20` | `app/client/tooltip.cpp:222` | untagged neutral name |
 | 1 | `LoginUnknown18Class` | `app/client/tooltip.cpp:237` | untagged neutral name |
 | 1 | `Unknown_44` | `app/client/tooltip.cpp:237` | untagged neutral name |
@@ -12854,9 +12852,11 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Map` | `app/client/unknown_signalbase.h:122` | what it holds |
 | 1 | `unknown_signalbase.h` | `app/client/unknown_signalbase.h:126` | neutral (D10) |
 | 1 | `Unknown_4F7F60` | `app/client/unknown_signalbase.h:126` | untagged neutral name |
-| 1 | `Map` | `app/client/unknown_signalbase.h:175` | what it holds |
-| 1 | `unknown_signalbase.h` | `app/client/unknown_signalbase.h:178` | neutral (D10) |
-| 1 | `Unknown_4F7EF0` | `app/client/unknown_signalbase.h:178` | untagged neutral name |
+| 1 | `function` | `app/client/unknown_signalbase.h:169` | what it is; a named callback: tooltip.cpp's Set_Current_Gadget 0x6AB930 calls its constructor 0x6AC050 out of line and passes it by lea |
+| 1 | `callback` | `app/client/unknown_signalbase.h:169` | neutral: parameter of function |
+| 1 | `Map` | `app/client/unknown_signalbase.h:176` | what it holds |
+| 1 | `unknown_signalbase.h` | `app/client/unknown_signalbase.h:179` | neutral (D10) |
+| 1 | `Unknown_4F7EF0` | `app/client/unknown_signalbase.h:179` | untagged neutral name |
 | 1 | `Unknown38` | `app/client/user_click_indicator.cpp:61` | untagged neutral name |
 | 1 | `Unknown_496AE0` | `app/client/user_click_indicator.cpp:69` | untagged neutral name |
 | 1 | `Unknown_65B610` | `app/client/user_click_indicator.cpp:112` | untagged neutral name |
@@ -20945,11 +20945,10 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `Set_Time` | `app/client/time_mgr.h:27` | describes what it does |
 | 2 | `In_Date_Range` | `app/client/time_mgr.h:28` | describes what it does |
 | 2 | `Time` | `app/client/time_mgr.h:32` | 0x8191E0's gmtime |
-| 2 | `map` | `app/client/tooltip.cpp:215` | builder: parameter of Unknown_Remove_Callback |
-| 2 | `view` | `app/client/tooltip.cpp:215` | builder: parameter of Unknown_Remove_Callback |
-| 2 | `Remove_Destroy_Callback` | `app/client/tooltip.cpp:215` | builder: parameter of Unknown_Remove_Callback |
-| 2 | `gadget` | `app/client/tooltip.cpp:215` | builder: parameter of Unknown_Remove_Callback |
-| 2 | `view` | `app/client/tooltip.cpp:215` | builder: parameter of Unknown_Remove_Callback |
+| 2 | `Remove_Destroy_Callback` | `app/client/tooltip.cpp:215` | one inline layer over the template Remove (its named callback): the client calls the callback's constructor 0x6AC050 out of line and passes its address by lea |
+| 2 | `Remove_Destroy_Callback` | `app/client/tooltip.cpp:215` | builder: parameter of Remove_Destroy_Callback |
+| 2 | `gadget` | `app/client/tooltip.cpp:215` | builder: parameter of Remove_Destroy_Callback |
+| 2 | `view` | `app/client/tooltip.cpp:215` | builder: parameter of Remove_Destroy_Callback |
 | 2 | `client` | `app/client/tooltip.cpp:224` | builder |
 | 2 | `mouse` | `app/client/tooltip.cpp:237` | builder: the view's mouse (slot +0x44 returns the client's Mouse) |
 | 2 | `split` | `app/client/tooltip.cpp:313` | builder |
@@ -31924,8 +31923,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 3 | `Dirty` | `app/client/time_mgr.h:33` | agree qwen+sonnet: Result is out of date |
 | 3 | `IsHalloween` | `app/client/time_mgr.h:34` | agree qwen+sonnet; was Result: 0x819280's cached answer |
 | 3 | `gadget` | `app/client/tooltip.cpp:98` | agree qwen+sonnet |
-| 3 | `Unknown_Remove_Callback` | `app/client/tooltip.cpp:215` | agree qwen+sonnet; was Unknown_Remove_Destroy: neutral (D10); two inline layers and a named callback: the client calls the callback's constructor 0x6AC050 out of line and passes its address by lea |
-| 3 | `gadget` | `app/client/tooltip.cpp:215` | agree: parameter of Unknown_Remove_Callback |
 | 3 | `name` | `app/client/tooltip.cpp:225` | agree qwen+sonnet: the gadget's packet name |
 | 3 | `font` | `app/client/tooltip.cpp:312` | agree qwen+sonnet: alias of the first line's font for the splitter |
 | 3 | `gadget` | `app/client/tooltip.cpp:315` | agree qwen+sonnet: selected current gadget, read in the chosen branch |
