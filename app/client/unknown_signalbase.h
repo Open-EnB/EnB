@@ -166,7 +166,7 @@ public:
 	template <class SENDER, class OBJECT, class EVENT>
 	void Remove(SENDER *sender, OBJECT *object, void (OBJECT::*function)(EVENT *, SENDER *), const EVENT &event)
 	{
-		SignalBaseClass::MemberCallback<SENDER, OBJECT, void (OBJECT::*)(EVENT *, SENDER *), EVENT> callback(object, function);	// a named callback: tooltip.cpp's Set_Current_Gadget 0x6AB930 calls its constructor 0x6AC050 out of line and passes it by lea
+		SignalBaseClass::MemberCallback<SENDER, OBJECT, void (OBJECT::*)(EVENT *, SENDER *), EVENT> callback(object, function);	// NAME 1 [callback 1]: what it is; a named callback: tooltip.cpp's Set_Current_Gadget 0x6AB930 calls its constructor 0x6AC050 out of line and passes it by lea
 		Remove(sender, callback);
 	}
 
