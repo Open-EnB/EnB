@@ -10,8 +10,8 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 5 | the client names it (a string, RTTI, an assert, `__FILE__`, the thunk order) | 4890 | 205 |
 | 4 | unused | 0 | 0 |
 | 3 | two models agree, and the name follows the conventions | 6026 | 25 |
-| 2 | one namer's description of what it is or does | 13303 | 2932 |
-| 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 16279 | 4269 |
+| 2 | one namer's description of what it is or does | 13315 | 2932 |
+| 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 16278 | 4267 |
 
 ## For review (score 3 and below)
 
@@ -15283,9 +15283,8 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_467E00` | `app/shared/landdmap.cpp:353` | untagged neutral name |
 | 1 | `Unknown_467E20` | `app/shared/landdmap.cpp:357` | untagged neutral name |
 | 1 | `Unknown_468760` | `app/shared/landdmap.cpp:461` | untagged neutral name |
-| 1 | `Set_Pair` | `app/shared/landdmap.cpp:489` | unknown; the client inlines it into 0x468920: a corner and the point one unit above it |
-| 1 | `LandUnknown466BE0CellStruct` | `app/shared/landdmap.cpp:504` | untagged neutral name |
-| 1 | `Unknown_468BE0` | `app/shared/landdmap.cpp:528` | untagged neutral name |
+| 1 | `LandUnknown466BE0CellStruct` | `app/shared/landdmap.cpp:495` | untagged neutral name |
+| 1 | `DisplacementMapLandClass::Unknown_468BE0` | `app/shared/landdmap.cpp:525` | neutral: unknown |
 | 1 | `Unknown_466E70` | `app/shared/landdmap.h:14` | unknown; news the global object (0x90 bytes, 0xBDC0D8) Unknown_466F10 deletes; called by Load_Assets only |
 | 1 | `Unknown_466F10` | `app/shared/landdmap.h:15` | untagged neutral name |
 | 1 | `LandUnknown466BE0CellStruct` | `app/shared/landdmap.h:16` | unknown; a cell of the base mesh: its bounds (0x468BE0) and its four corner vertices (0x468920) |
@@ -15299,7 +15298,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_467E40` | `app/shared/landdmap.h:43` | unknown; the vertex shader (+0x2C) |
 | 1 | `Unknown_468240` | `app/shared/landdmap.h:47` | unknown; the planes (+0x40) from scale * view * proj |
 | 1 | `Unknown_468760` | `app/shared/landdmap.h:48` | unknown; 0 outside a plane, 1 crossing, 2 inside |
-| 1 | `Unknown_468BE0` | `app/shared/landdmap.h:51` | unknown; the box around eight points |
+| 1 | `Unknown_468BE0` | `app/shared/landdmap.h:51` | neutral: unknown; the box around eight points |
 | 1 | `Unknown_468D50` | `app/shared/landdmap.h:52` | unknown; marks the vertices of the cells inside the planes |
 | 1 | `Unknown0C` | `app/shared/landdmap.h:56` | +0x0C, 1 after the ctor |
 | 1 | `Unknown11` | `app/shared/landdmap.h:58` | +0x11, the land uses the object (cleared when not Enabled) |
@@ -27880,7 +27879,17 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `NormalTable` | `app/shared/land.h:300` | what Prepare_Lighting 0x46C730 makes of the lighting record |
 | 2 | `LandLightingStruct` | `app/shared/land_lighting.h:24` | VIDTEST's name for the 0x30-byte lighting record its Update_Lighting 0x4250B0 hands the land (esp+0x74) |
 | 2 | `registry` | `app/shared/landdmap.cpp:423` | builder |
-| 2 | `y` | `app/shared/landdmap.cpp:492` | builder |
+| 2 | `verts` | `app/shared/landdmap.cpp:506` | builder |
+| 2 | `points` | `app/shared/landdmap.cpp:510` | builder |
+| 2 | `p` | `app/shared/landdmap.cpp:512` | builder |
+| 2 | `box` | `app/shared/landdmap.cpp:525` | builder: parameter of DisplacementMapLandClass::Unknown_468BE0 |
+| 2 | `points` | `app/shared/landdmap.cpp:525` | builder: parameter of DisplacementMapLandClass::Unknown_468BE0 |
+| 2 | `minx` | `app/shared/landdmap.cpp:527` | builder |
+| 2 | `maxx` | `app/shared/landdmap.cpp:528` | builder |
+| 2 | `miny` | `app/shared/landdmap.cpp:529` | builder |
+| 2 | `maxy` | `app/shared/landdmap.cpp:530` | builder |
+| 2 | `minz` | `app/shared/landdmap.cpp:531` | builder |
+| 2 | `maxz` | `app/shared/landdmap.cpp:532` | builder |
 | 2 | `field` | `app/shared/landdmap.h:29` | builder: parameter of detail_v |
 | 2 | `detail_u` | `app/shared/landdmap.h:29` | builder: parameter of detail_v |
 | 2 | `detail_v` | `app/shared/landdmap.h:29` | builder: parameter of detail_v |
@@ -27888,6 +27897,8 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `Release_Height_Texture` | `app/shared/landdmap.h:36` | (0x467780; inlined in the dtor) |
 | 2 | `Read_Registry` | `app/shared/landdmap.h:37` | reads the DMap key's four values (0x468120) |
 | 2 | `Check_Hardware` | `app/shared/landdmap.h:46` | keeps Enabled only on a Matrox (0x102B) with pixel shader 1.3 (0x4680D0; inlined in the ctor) |
+| 2 | `box` | `app/shared/landdmap.h:51` | builder: parameter of Unknown_468BE0 |
+| 2 | `points` | `app/shared/landdmap.h:51` | builder: parameter of Unknown_468BE0 |
 | 2 | `filename` | `app/shared/lookup_table.cpp:35` | builder: parameter of LookupTableClass::Initialize |
 | 2 | `~LookupTableClass` | `app/shared/lookup_table.cpp:68` | dtor order |
 | 2 | `name` | `app/shared/lookup_table.cpp:72` | builder: parameter of LookupTableClass::Lookup |
