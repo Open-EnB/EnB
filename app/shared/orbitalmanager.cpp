@@ -40,7 +40,7 @@ public:
 	OrbitalObjectClass();  // NAME 2 builder: 0x4F28A0
 	~OrbitalObjectClass();  // NAME 2 builder: 0x4F2930
 	static OrbitalObjectClass *Create(INIClass &ini, const char *section, ClientClass *client);	// 0x4F2960  // NAME 1 [Create, ini, section, client]: neutral
-	void Update(CameraClass *camera, float time);		// 0x4F2CB0  // NAME 1 neutral [camera 1, time 1]: what OrbitalManagerClass::Update passes
+	void Update(CameraClass *camera, float time);		// 0x4F2CB0  // NAME 5 string [camera 2, time 2]: WWPROFILE 'OrbitalObject::Update'; time is in hours (times OrbitsPerHour)
 
 	RenderObjClass *Object;								// +0x00  // NAME 3 agree qwen+sonnet: the client's assert 'orb->Object'
 	float StartAngle;									// +0x04  // NAME 3 agree qwen+sonnet: the INI key
