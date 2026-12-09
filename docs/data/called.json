@@ -684,6 +684,9 @@
 "?Collide@CollisionMath@@SA_NABVLineSegClass@@ABVSphereClass@@PAUCastResultStruct@@@Z": [
 "0x8C9370"
 ],
+"?Collide@CollisionMath@@SA_NABVOBBoxClass@@ABVVector3@@ABVTriClass@@1PAUCastResultStruct@@@Z": [
+"0x8CCBE0"
+],
 "?Compute_Ortho_Projection@TexProjectClass@@QAE_NPAVRenderObjClass@@ABVVector3@@MM@Z": [
 "0x93DB90"
 ],

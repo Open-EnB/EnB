@@ -261,29 +261,36 @@ void HeightMapClass::Get_Downhill_Direction(Vector3 *direction, const Vector2 &p
 	*direction = d;
 }
 
-// NOT EXACT 0x464290: shape (0x464290: 17 masked rows, frame 0x40 as the client's with the diagonal built in its own vector s; left: the client spills h01 and stores b.Y after s, and builds the else branch's diagonal in memory too; attempts.csv)
+// @0x464290 (VIDTEST 0x4030F0 calls World_To_Grid and Get_Height out of line, in this order)
 void HeightMapClass::Get_Normal(Vector3 *normal, const Vector2 &pos)
 {
-	float fx = pos.X / Spacing.X + HalfSize;  // NAME 2 builder
-	float fy = pos.Y / Spacing.Y + HalfSize;  // NAME 2 builder
+	float fx;	// NAME 2 builder
+	float fy;	// NAME 2 builder
+	World_To_Grid(pos, &fx, &fy);
 	int i = (int)floor(fx);
 	int j = (int)floor(fy);
+	float tx = fx - i;	// NAME 2 builder
+	float ty = fy - j;	// NAME 2 builder
+	float h01 = Get_Height(i, j + 1);	// NAME 2 builder
 	float h10 = Get_Height(i + 1, j);
 	float h00 = Get_Height(i, j);
 	float h11 = Get_Height(i + 1, j + 1);
 	Vector3 n;
-	if (fx - i < fy - j) {
-		float h01 = Get_Height(i, j + 1);
-		Vector3 b;
-		b = Vector3(0.0f, Spacing.Y, h01 - h00);
-		Vector3 s(Spacing.X, Spacing.Y, h11 - h00);  // NAME 2 builder
-		Vector3 a(s.X, s.Y, s.Z);
-		Vector3::Cross_Product(a, b, &n);
+	if (tx < ty) {
+		Vector3 p01(0.0f, Spacing.Y, h01);	// NAME 2 builder
+		Vector3 p11(Spacing.X, Spacing.Y, h11);	// NAME 2 builder
+		Vector3 p00(0.0f, 0.0f, h00);	// NAME 2 builder
+		Vector3 edge = p01 - p00;	// NAME 2 builder
+		Vector3 diagonal = p11 - p00;	// NAME 2 builder
+		Vector3::Cross_Product(diagonal, edge, &n);
 		n.Normalize();
 	} else {
-		Vector3 a(Spacing.X, 0.0f, h10 - h00);  // NAME 2 builder
-		Vector3 b(Spacing.X, Spacing.Y, h11 - h00);  // NAME 2 builder
-		Vector3::Cross_Product(a, b, &n);
+		Vector3 p10(Spacing.X, 0.0f, h10);	// NAME 2 builder
+		Vector3 p11(Spacing.X, Spacing.Y, h11);	// NAME 2 builder
+		Vector3 p00(0.0f, 0.0f, h00);	// NAME 2 builder
+		Vector3 edge = p10 - p00;	// NAME 2 builder
+		Vector3 diagonal = p11 - p00;	// NAME 2 builder
+		Vector3::Cross_Product(edge, diagonal, &n);
 		n.Normalize();
 	}
 	*normal = n;
@@ -387,7 +394,7 @@ bool HeightMapClass::Cast_AABox(AABoxCollisionTestClass &boxtest)
 	return hit;
 }
 
-// NOT EXACT 0x4647C0: frame (0xAC, the client 0xB0: it keeps tmax_y and the Min on the x87 (ours in memory); 66 masked rows; attempts.csv 0x4647C0)
+// NOT EXACT 0x4647C0: stack slots only (every instruction and the frame 0xB0 are the client's; 112 rows with another [ebp - n]). VIDTEST 0x403560 calls World_To_Grid for both points; that form, inlined, loses the (double)x0 the client shares between ceil and floor; the divisions keep it (attempts.csv 0x4647C0)
 bool HeightMapClass::Cast_Ray(RayCollisionTestClass &raytest)
 {
 	bool hit = false;
@@ -396,48 +403,44 @@ bool HeightMapClass::Cast_Ray(RayCollisionTestClass &raytest)
 	if (start.Z < Get_Height(start)) {
 		raytest.Result->StartBad = true;
 	} else {
-
 		float half = (float)HalfSize;
 		float x0 = start.X / Spacing.X + half;  // NAME 2 builder
 		float y0 = start.Y / Spacing.Y + half;  // NAME 2 builder
 		float x1 = end.X / Spacing.X + half;  // NAME 2 builder
 		float y1 = end.Y / Spacing.Y + half;  // NAME 2 builder
 		if (!Wrapping) {
-			float limit = (float)(Size - 1);
-			float dx = x1 - x0;
-			float tmin_x = 0.0f;
-			float tmax_x = 1.0f;
-			float tmin_y = 0.0f;
-			float tmax_y = 1.0f;
-			float dy = y1 - y0;
-			if (dx == 0.0f) {
+			float limit = (float)(Size - 1);	// NAME 2 builder
+			Vector2 range_x(0.0f, 1.0f);	// NAME 2 builder
+			Vector2 range_y(0.0f, 1.0f);	// NAME 2 builder
+			Vector2 delta(x1 - x0, y1 - y0);	// NAME 2 builder
+			if (delta.X == 0.0f) {
 				if (x0 < 0.0f || x0 > limit) {
 					return false;
 				}
 			} else {
-				tmin_x = -x0 / dx;
-				tmax_x = (limit - x0) / dx;
-				if (tmin_x > tmax_x) {
-					float swap = tmin_x;
-					tmin_x = tmax_x;
-					tmax_x = swap;
+				range_x.X = -x0 / delta.X;
+				range_x.Y = (limit - x0) / delta.X;
+				if (range_x.X > range_x.Y) {
+					float old_max = range_x.Y;	// NAME 2 builder
+					range_x.Y = range_x.X;
+					range_x.X = old_max;
 				}
 			}
-			if (dy == 0.0f) {
+			if (delta.Y == 0.0f) {
 				if (y0 < 0.0f || y0 > limit) {
 					return false;
 				}
 			} else {
-				tmin_y = -y0 / dy;
-				tmax_y = (limit - y0) / dy;
-				if (tmin_y > tmax_y) {
-					float swap = tmin_y;
-					tmin_y = tmax_y;
-					tmax_y = swap;
+				range_y.X = -y0 / delta.Y;
+				range_y.Y = (limit - y0) / delta.Y;
+				if (range_y.X > range_y.Y) {
+					float old_max = range_y.Y;	// NAME 2 builder
+					range_y.Y = range_y.X;
+					range_y.X = old_max;
 				}
 			}
-			float tmin = WWMath::Max(tmin_x, tmin_y);
-			float tmax = WWMath::Min(tmax_x, tmax_y);
+			float tmin = WWMath::Max(range_x.X, range_y.X);	// NAME 2 builder
+			float tmax = WWMath::Min(range_x.Y, range_y.Y);	// NAME 2 builder
 			if (tmin > 1.0f) {
 				return false;
 			}
@@ -450,50 +453,50 @@ bool HeightMapClass::Cast_Ray(RayCollisionTestClass &raytest)
 			if (tmax > 1.0f) {
 				tmax = 1.0f;
 			}
-			x1 = tmax * dx + x0;
-			y1 = tmax * dy + y0;
-			x0 = tmin * dx + x0;
-			y0 = tmin * dy + y0;
+			float end_x = tmax * delta.X + x0;	// NAME 2 builder
+			float end_y = tmax * delta.Y + y0;	// NAME 2 builder
+			x0 = tmin * delta.X + x0;
+			y0 = tmin * delta.Y + y0;
+			x1 = end_x;
+			y1 = end_y;
 		}
 		float dist_x;
 		float dist_y;
 		int step_x;
 		int step_y;
 		if (x0 < x1) {
-			dist_x = x1 - x0;
 			step_x = 1;
+			dist_x = x1 - x0;
 		} else {
-			dist_x = x0 - x1;
 			step_x = -1;
+			dist_x = x0 - x1;
 		}
 		if (y0 < y1) {
-			dist_y = y1 - y0;
 			step_y = 1;
+			dist_y = y1 - y0;
 		} else {
-			dist_y = y0 - y1;
 			step_y = -1;
+			dist_y = y0 - y1;
 		}
 		float err_x;
 		if (x0 < x1) {
-			err_x = WWMath::Ceil(x0) - x0;
+			err_x = dist_y * (WWMath::Ceil(x0) - x0);
 		} else {
-			err_x = x0 - WWMath::Floor(x0);
+			err_x = dist_y * (x0 - WWMath::Floor(x0));
 		}
-		err_x *= dist_y;
 		float err_y;
 		if (y0 < y1) {
-			err_y = WWMath::Ceil(y0) - y0;
+			err_y = dist_x * (WWMath::Ceil(y0) - y0);
 		} else {
-			err_y = y0 - WWMath::Floor(y0);
+			err_y = dist_x * (y0 - WWMath::Floor(y0));
 		}
-		err_y *= dist_x;
 		int i = WWMath::Float_To_Long(floor(x0));
 		int j = WWMath::Float_To_Long(floor(y0));
 		int count = WWMath::Float_To_Long(ceil(dist_y) + ceil(dist_x));
 		if (count == 0) {
 			count = 1;
 		}
-		for (; count > 0; count--) {
+		for (int remaining = count; remaining > 0; remaining--) {	// NAME 2 builder
 			Vector3 verts[4];
 			Vector3 normal;
 			TriClass tri;
@@ -534,16 +537,16 @@ bool HeightMapClass::Cast_Ray(RayCollisionTestClass &raytest)
 	}
 	return hit;
 }
-// NOT EXACT 0x4654E0: frame (0x168, the client 0x164: a 4-byte local too many; 12 masked rows; attempts.csv 0x4654E0)
+
+// @0x4654E0 (VIDTEST 0x4042E0 calls World_To_Grid and Get_Height out of line; x0 to y1 hold the world bounds, then the grid ones)
 bool HeightMapClass::Cast_OBBox(OBBoxCollisionTestClass &boxtest)
 {
 	bool hit = false;
 	Vector3 corners[16];
 	int n = 0;
-	int i, j, k;
-	for (i = -1; i <= 1; i += 2) {
-		for (j = -1; j <= 1; j += 2) {
-			for (k = -1; k <= 1; k += 2) {
+	for (int i = -1; i <= 1; i += 2) {	// NAME 2 builder
+		for (int j = -1; j <= 1; j += 2) {	// NAME 2 builder
+			for (int k = -1; k <= 1; k += 2) {	// NAME 2 builder
 				float params[3];
 				params[0] = (float)i;
 				params[1] = (float)j;
@@ -556,35 +559,40 @@ bool HeightMapClass::Cast_OBBox(OBBoxCollisionTestClass &boxtest)
 	for (i = 0; i < 8; i++) {
 		corners[i + 8] = corners[i] + boxtest.Move;
 	}
-	Vector3 min = corners[0];
-	Vector3 max = corners[0];
+	float x0 = corners[0].X, x1 = x0;	// NAME 2 builder [x0, x1]
+	float y0 = corners[0].Y, y1 = y0;	// NAME 2 builder [y0, y1]
 	for (i = 1; i < 16; i++) {
-		min.X = WWMath::Min(min.X, corners[i].X);
-		max.X = WWMath::Max(max.X, corners[i].X);
-		min.Y = WWMath::Min(min.Y, corners[i].Y);
-		max.Y = WWMath::Max(max.Y, corners[i].Y);
+		x0 = WWMath::Min(x0, corners[i].X);
+		x1 = WWMath::Max(x1, corners[i].X);
+		y0 = WWMath::Min(y0, corners[i].Y);
+		y1 = WWMath::Max(y1, corners[i].Y);
 	}
-	float half = (float)HalfSize;
-	int i0 = (int)(min.X / Spacing.X + half - 1.0f);  // NAME 2 builder
-	int i1 = (int)(max.X / Spacing.X + half + 1.0f);  // NAME 2 builder
-	int j1 = (int)(max.Y / Spacing.Y + half + 1.0f);  // NAME 2 builder
-	int j0 = (int)(min.Y / Spacing.Y + half - 1.0f);  // NAME 2 builder
-	for (j = j0; j <= j1; j++) {
-		for (i = i0; i <= i1; i++) {
+	Vector3 min(x0, y0, 0.0f);	// NAME 2 builder
+	Vector3 max(x1, y1, 0.0f);	// NAME 2 builder
+	World_To_Grid((const Vector2 &)min, &x0, &y0);
+	World_To_Grid((const Vector2 &)max, &x1, &y1);
+	int i0 = (int)(x0 - 1.0f);	// NAME 2 builder
+	int i1 = (int)(x1 + 1.0f);	// NAME 2 builder
+	int j1 = (int)(y1 + 1.0f);	// NAME 2 builder
+	int j0 = (int)(y0 - 1.0f);	// NAME 2 builder
+	for (int cell_j = j0; cell_j <= j1; cell_j++) {	// NAME 2 builder
+		for (int cell_i = i0; cell_i <= i1; cell_i++) {	// NAME 2 builder
 			Vector3 verts[4];
 			Vector3 normal;
 			TriClass tri;
 			tri.N = &normal;
-			Get_Vertex(i, j, &verts[0]);
+			verts[0].X = (float)(int)(cell_i - HalfSize) * Spacing.X;
+			verts[0].Y = (float)(int)(cell_j - HalfSize) * Spacing.Y;
+			verts[0].Z = Get_Height(cell_i, cell_j);
 			verts[1].X = verts[0].X + Spacing.X;
 			verts[1].Y = verts[0].Y;
-			verts[1].Z = Get_Height(i + 1, j);
+			verts[1].Z = Get_Height(cell_i + 1, cell_j);
 			verts[2].X = verts[0].X + Spacing.X;
 			verts[2].Y = verts[0].Y + Spacing.Y;
-			verts[2].Z = Get_Height(i + 1, j + 1);
+			verts[2].Z = Get_Height(cell_i + 1, cell_j + 1);
 			verts[3].X = verts[0].X;
 			verts[3].Y = verts[0].Y + Spacing.Y;
-			verts[3].Z = Get_Height(i, j + 1);
+			verts[3].Z = Get_Height(cell_i, cell_j + 1);
 			tri.V[0] = &verts[0];
 			tri.V[1] = &verts[2];
 			tri.V[2] = &verts[3];
@@ -679,7 +687,7 @@ void HeightMapClass::Sample(Vector3 *out, float u, float v) const
 **	the constructor 0x4634A0, Load 0x4634F0, the destructor 0x463790, the PGM reader 0x4637C0, Sample
 **	0x463BF0, Get_Height 0x463C80 / 0x463CD0, Set_Height 0x463D20 / 0x463D90, World_To_Grid 0x463E00,
 **	Get_Vertex 0x463E70, Get_Downhill_Direction 0x463F00, Get_Normal 0x464290, Get_Height(position) 0x464600,
-**	Cast_AABox 0x465030 (exact), Cast_OBBox 0x4654E0 and Cast_Ray 0x4647C0 (not exact: frame): two triangles
+**	Cast_AABox 0x465030, Cast_OBBox 0x4654E0 and Cast_Ray 0x4647C0 (not exact: stack slots): two triangles
 **	per cell over the sweep's bounds (LandClass's Cast_* forward to them through 0x46C680-0x46C6E0). Get_Triangles 0x465D30 (for
 **	the land's render) with vector<Vector3>::insert 0x4663E0. Cast_Ray clips the ray to the grid unless it wraps, then
 **	walks the cells it crosses (a 2D DDA) until a triangle is hit. The functions after the notes'
