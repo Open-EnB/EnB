@@ -1,0 +1,24 @@
+HYPOTHESIS = 'projscen 0x495990: real statement shapes (Westwood while loops, no receiver local, frustum local) in place of the dead dynamic_receivers.Is_Empty() (D302)'
+FILE = 'app/shared/projscen.cpp'
+SYMBOL = 'ProjectionSceneClass::Apply_Projectors'
+ADDRESS = 0x495990
+
+DEAD = '\tdynamic_receivers.Is_Empty();\t// device (D302): dead-read, holds 0x495990 0x494E10 0x494E50 (the client calls this list\'s constructor out of line)\n'
+NODEAD = (DEAD, '\n')
+
+FOR_D = ('\t\tfor (ProjectorReceiverCullClass * obj = DynamicCullingSystem->Get_First_Collected_Object();\n\t\t\tobj != NULL;\n\t\t\tobj = DynamicCullingSystem->Get_Next_Collected_Object(obj)) {\n\t\t\tProjectionTargetClass * receiver = obj->Receiver;\n\t\t\tif (receiver != NULL) {\n\t\t\t\tdynamic_receivers.Add(receiver);\n\t\t\t}\n\t\t}\n')
+WHILE_D = ('\t\tProjectorReceiverCullClass * obj = DynamicCullingSystem->Get_First_Collected_Object();\n\t\twhile (obj != NULL) {\n\t\t\tProjectionTargetClass * receiver = obj->Receiver;\n\t\t\tif (receiver != NULL) {\n\t\t\t\tdynamic_receivers.Add(receiver);\n\t\t\t}\n\t\t\tobj = DynamicCullingSystem->Get_Next_Collected_Object(obj);\n\t\t}\n')
+NOLOC_D = ('\t\tfor (ProjectorReceiverCullClass * obj = DynamicCullingSystem->Get_First_Collected_Object();\n\t\t\tobj != NULL;\n\t\t\tobj = DynamicCullingSystem->Get_Next_Collected_Object(obj)) {\n\t\t\t\n\t\t\tif (obj->Receiver != NULL) {\n\t\t\t\tdynamic_receivers.Add(obj->Receiver);\n\t\t\t}\n\t\t}\n')
+FOR_S = FOR_D.replace('Dynamic', 'Static').replace('dynamic_', 'static_')
+WHILE_S = WHILE_D.replace('Dynamic', 'Static').replace('dynamic_', 'static_')
+NOLOC_S = NOLOC_D.replace('Dynamic', 'Static').replace('dynamic_', 'static_')
+
+FORMS = {
+    'nodead': [NODEAD],
+    'while_d': [NODEAD, (FOR_D, WHILE_D)],
+    'while_both': [NODEAD, (FOR_D, WHILE_D), (FOR_S, WHILE_S)],
+    'noloc_d': [NODEAD, (FOR_D, NOLOC_D)],
+    'noloc_both': [NODEAD, (FOR_D, NOLOC_D), (FOR_S, NOLOC_S)],
+    'while_noloc_s': [NODEAD, (FOR_D, WHILE_D), (FOR_S, NOLOC_S)],
+    'dead_ctl': [],
+}
