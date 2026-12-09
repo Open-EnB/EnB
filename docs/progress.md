@@ -837,7 +837,7 @@ unknown_46c730, rs_list), ui_starbase, camctrl_tractor / entersector, cameraeffe
    * starmap_data.cpp's three direct `ObjectsChanged = true` stores: check whether client.h's `Set_Objects_Changed` holds there.
 
 9. **Tools.** Candidates for GitHub issues:
-   * **symbols.json rows to refresh (symbols_named.json):** the `__construct` node and pair addresses (symbols.json still names `_Construct`, e.g. 0x4EB460, 0x4DA010), `Ref_Cast<FontSys>` at 0x589CA0 (was Unknown_589CA0), `Add_Pointer` at 0x4B2BB0 0x4B2CF0 0x4B2E80 and `Create_NEW<LookupTableClass>` at 0x4EE9F0. Regenerate budget-devices (removed devices are still listed). A check that flags a symbols_named.json row a rename leaves stale.
+   * **symbols.json rows to refresh (symbols_named.json):** the `__construct` node and pair addresses (symbols.json still names `_Construct`, e.g. 0x4EB460, 0x4DA010), `Ref_Cast<FontSys>` at 0x589CA0 (was Unknown_589CA0), `Add_Pointer` at 0x4B2BB0 0x4B2CF0 0x4B2E80 and `Create_NEW<LookupTableClass>` at 0x4EE9F0. A check that flags a symbols_named.json row a rename leaves stale.
    * **pool.py:** `release VM --agent X` frees every lease of X: with VM names given, free only those. `lease` takes about 37 s per VM when it has to start one: make it faster.
    * **agy_report.py** (untracked, `.work/coord/`) prints non-ASCII report text to a cp1252 console and crashes: write UTF-8.
    * **thunk-names.tsv / thunk-name-hits.tsv:** 0x6F5BF0 still reads `Is_In_Space` (the source has `Is_Planet_Unit`), and the slots of `.work/run-2026-12-03-eve/F5/guesses6.tsv` (the hsv retype) may be missing: correct the state (loop.py / export.py), never the files.
