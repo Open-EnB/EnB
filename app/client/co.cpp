@@ -2645,7 +2645,7 @@ void ClientObjectClass::Unknown_7009A0(bool on, bool force)
 
 
 
-template DeltaStatsContainer *safe_cast<DeltaStatsContainer>(DeltaItem *);	// the CurrentStats find's Cast 0x7099F0: the client calls it out of line (0x6FC0F3 in 0x6FBEF0, whose copy here inlines it: parked, inline budget)
+
 /*
 **	Reconstruction notes (T11, 2026-10-27)
 **
