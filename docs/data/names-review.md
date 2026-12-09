@@ -10,8 +10,8 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 5 | the client names it (a string, RTTI, an assert, `__FILE__`, the thunk order) | 4852 | 206 |
 | 4 | unused | 0 | 0 |
 | 3 | two models agree, and the name follows the conventions | 6043 | 25 |
-| 2 | one namer's description of what it is or does | 13107 | 2936 |
-| 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 16254 | 4286 |
+| 2 | one namer's description of what it is or does | 13118 | 2935 |
+| 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 16246 | 4280 |
 
 ## For review (score 3 and below)
 
@@ -4666,10 +4666,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `id` | `app/client/sbaseview.h:104` | neutral |
 | 1 | `ID` | `app/client/sbaseview.h:105` | what it holds |
 | 1 | `Time` | `app/client/sbaseview.h:106` | what it holds |
-| 1 | `UIStarbaseUnknown190Class` | `app/client/sbaseview.h:111` | neutral (D10) |
-| 1 | `Unknown04` | `app/client/sbaseview.h:115` | untagged neutral name |
-| 1 | `Unknown90` | `app/client/sbaseview.h:116` | untagged neutral name |
-| 1 | `Get_Unknown90` | `app/client/sbaseview.h:117` | neutral (D10) |
 | 1 | `view` | `app/client/sbaseview.h:124` | what 0x69D030 passes |
 | 1 | `layer` | `app/client/sbaseview.h:124` | what 0x69D030 passes |
 | 1 | `index` | `app/client/sbaseview.h:124` | what 0x69D030 passes |
@@ -4689,7 +4685,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `arg` | `app/client/sbaseview.h:132` | neutral: parameter of Change_View |
 | 1 | `Unknown_88` | `app/client/sbaseview.h:133` | untagged neutral name |
 | 1 | `Unknown_8C` | `app/client/sbaseview.h:134` | untagged neutral name |
-| 1 | `Unknown_Model` | `app/client/sbaseview.h:137` | neutral (D10) |
+| 1 | `Unknown_Model` | `app/client/sbaseview.h:137` | neutral: the interface mesh's render object (D10) |
 | 1 | `UnknownB0` | `app/client/sbaseview.h:139` | untagged neutral name |
 | 1 | `UnknownB8` | `app/client/sbaseview.h:141` | untagged neutral name |
 | 1 | `UnknownC0Struct` | `app/client/sbaseview.h:143` | neutral (D10) |
@@ -4707,7 +4703,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown184` | `app/client/sbaseview.h:154` | untagged neutral name |
 | 1 | `Unknown188` | `app/client/sbaseview.h:154` | untagged neutral name |
 | 1 | `Unknown18C` | `app/client/sbaseview.h:155` | untagged neutral name |
-| 1 | `Unknown190` | `app/client/sbaseview.h:156` | untagged neutral name |
+| 1 | `Unknown190` | `app/client/sbaseview.h:156` | neutral: the ship model object (neutral, D10) |
 | 1 | `Unknown194` | `app/client/sbaseview.h:157` | untagged neutral name |
 | 1 | `Unknown1A0` | `app/client/sbaseview.h:157` | untagged neutral name |
 | 1 | `Unknown1AC` | `app/client/sbaseview.h:158` | untagged neutral name |
@@ -4746,7 +4742,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_6437A0` | `app/client/sbaseview.h:169` | untagged neutral name |
 | 1 | `state` | `app/client/sbaseview.h:170` | neutral |
 | 1 | `Unknown_640110` | `app/client/sbaseview.h:170` | untagged neutral name |
-| 1 | `Unknown_Kind` | `app/client/sbaseview.h:171` | neutral (D10): the third light key as 0x640810 inlines it (inline in ui_starbase.cpp, its D302 mark is there; 0x640D80 has its own setne form; it reads the room, sbase_info.h's) |
+| 1 | `Unknown_Kind` | `app/client/sbaseview.h:171` | neutral: the third light key as 0x640810 inlines it (inline in ui_starbase.cpp, its D302 mark is there; 0x640D80 has its own setne form; it reads the room, sbase_info.h's) |
 | 1 | `Unknown_640810` | `app/client/sbaseview.h:172` | untagged neutral name |
 | 1 | `Unknown_640CC0` | `app/client/sbaseview.h:173` | untagged neutral name |
 | 1 | `a` | `app/client/sbaseview.h:174` | neutral |
@@ -7696,7 +7692,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_67B270` | `app/client/ui_class.cpp:330` | untagged neutral name |
 | 1 | `Unknown2C_06` | `app/client/ui_class.cpp:442` | untagged neutral name |
 | 1 | `Unknown_67B2B0` | `app/client/ui_class.cpp:451` | untagged neutral name |
-| 1 | `Unknown34` | `app/client/ui_class.cpp:454` | untagged neutral name |
+| 1 | `Unknown34` | `app/client/ui_class.cpp:455` | untagged neutral name |
 | 1 | `Unknown_8C` | `app/client/ui_class.cpp:492` | untagged neutral name |
 | 1 | `Unknown_5761D0` | `app/client/ui_class.cpp:498` | untagged neutral name |
 | 1 | `Unknown_576270` | `app/client/ui_class.cpp:512` | untagged neutral name |
@@ -8790,8 +8786,8 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown0D8` | `app/client/ui_login.h:61` | neutral |
 | 1 | `Unknown0D9` | `app/client/ui_login.h:62` | neutral |
 | 1 | `Unknown_B81868` | `app/client/ui_manu.cpp:88` | neutral (D10) |
-| 1 | `Unknown_Filter_Seconds` | `app/client/ui_manu.cpp:89` | neutral (D10): the seconds before a filter request is given back (initialised at run time, 0x5AF9D0: a constant initialiser is static data, an inline call gives the $E; the helper is interim) |
-| 1 | `Unknown_BE5C20` | `app/client/ui_manu.cpp:89` | untagged neutral name |
+| 1 | `Unknown_BE5C20` | `app/client/ui_manu.cpp:89` | neutral: the seconds before a filter request is given back (initialised at run time, 0x5AF9D0: a constant initialiser is static data, an inline call gives the $E; the helper is interim) |
+| 1 | `Unknown_Filter_Seconds` | `app/client/ui_manu.cpp:89` | neutral: the initialiser's interim forwarder |
 | 1 | `Unknown_AF2D18` | `app/client/ui_manu.cpp:91` | neutral (D10): what 0x5B3A70 stores (read from .rdata) |
 | 1 | `Unknown0BA4` | `app/client/ui_manu.cpp:103` | untagged neutral name |
 | 1 | `Unknown0BA8` | `app/client/ui_manu.cpp:104` | untagged neutral name |
@@ -8868,7 +8864,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `a` | `app/client/ui_manu.cpp:1130` | neutral: existing primary-category scan index |
 | 1 | `b` | `app/client/ui_manu.cpp:1156` | neutral: existing category scan index |
 | 1 | `c` | `app/client/ui_manu.cpp:1180` | neutral: existing subcategory scan index |
-| 1 | `Unknown_All_Levels_Checked` | `app/client/ui_manu.cpp:1295` | untagged neutral name |
 | 1 | `ManufacturingInterface::Unknown_5B4B10` | `app/client/ui_manu.cpp:1452` | neutral |
 | 1 | `unknown_item` | `app/client/ui_manu.cpp:1516` | untagged neutral name |
 | 1 | `validity` | `app/client/ui_manu.cpp:1534` | neutral: parameter of Get_Validity_Message |
@@ -8939,7 +8934,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `id` | `app/client/ui_manu.h:123` | neutral: parameter of Create_Tech_Level_Button |
 | 1 | `tech_level` | `app/client/ui_manu.h:123` | neutral: parameter of Create_Tech_Level_Button |
 | 1 | `plain` | `app/client/ui_manu.h:123` | neutral: parameter of Create_Tech_Level_Button |
-| 1 | `Unknown_All_Levels_Checked` | `app/client/ui_manu.h:124` | neutral (D10) |
 | 1 | `on` | `app/client/ui_manu.h:125` | neutral: parameter of Set_Tech_Level_Filter |
 | 1 | `on` | `app/client/ui_manu.h:126` | neutral: parameter of source |
 | 1 | `Unknown_5B6A80` | `app/client/ui_manu.h:126` | untagged neutral name |
@@ -11359,7 +11353,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_Model` | `app/client/ui_starbase.cpp:460` | untagged neutral name |
 | 1 | `StarbaseInterface::~StarbaseInterface` | `app/client/ui_starbase.cpp:467` | neutral |
 | 1 | `i` | `app/client/ui_starbase.cpp:469` | neutral |
-| 1 | `Get_Unknown90` | `app/client/ui_starbase.cpp:471` | untagged neutral name |
 | 1 | `Unknown_5B9930` | `app/client/ui_starbase.cpp:478` | untagged neutral name |
 | 1 | `UnknownC0` | `app/client/ui_starbase.cpp:483` | untagged neutral name |
 | 1 | `it` | `app/client/ui_starbase.cpp:507` | neutral |
@@ -11543,7 +11536,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_6E9490` | `app/client/ui_starbase.cpp:3820` | untagged neutral name |
 | 1 | `view` | `app/client/ui_starbase.cpp:3826` | neutral: restates StarbaseViewClass |
 | 1 | `Unknown_5C` | `app/client/ui_starbase.cpp:3827` | untagged neutral name |
-| 1 | `UIStarbaseUnknown190Class` | `app/client/ui_starbase.cpp:3839` | untagged neutral name |
 | 1 | `Unknown_641AB0` | `app/client/ui_starbase.cpp:3848` | untagged neutral name |
 | 1 | `Unknown_641B70` | `app/client/ui_starbase.cpp:3874` | untagged neutral name |
 | 1 | `StarbaseInterface::Unknown_641EB0` | `app/client/ui_starbase.cpp:3910` | neutral |
@@ -18461,6 +18453,10 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `line` | `app/client/galaxy_map_render.cpp:1707` | builder: the gate's line render object |
 | 2 | `color` | `app/client/galaxy_map_render.cpp:1731` | builder |
 | 2 | `color` | `app/client/galaxy_map_render.cpp:1731` | builder: parameter of color |
+| 2 | `p` | `app/client/galaxy_map_render.cpp:1841` | builder: parameter of Distance_To_Line |
+| 2 | `a` | `app/client/galaxy_map_render.cpp:1841` | builder: parameter of Distance_To_Line |
+| 2 | `b` | `app/client/galaxy_map_render.cpp:1841` | builder: parameter of Distance_To_Line |
+| 2 | `side` | `app/client/galaxy_map_render.cpp:1841` | builder: parameter of Distance_To_Line |
 | 2 | `dummy` | `app/client/galaxy_map_render.cpp:1843` | builder: *side's stand-in when the caller passes none |
 | 2 | `ab` | `app/client/galaxy_map_render.cpp:1845` | builder |
 | 2 | `len` | `app/client/galaxy_map_render.cpp:1845` | builder |
@@ -19929,6 +19925,11 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `rect` | `app/client/rect3d.h:29` | what it does with them |
 | 2 | `Class_ID` | `app/client/rect3d.h:35` | E&B's class id |
 | 2 | `RegistrationCallbackClass` | `app/client/registration_callback.h:13` | builder: the class's destructor (0x5F00A0 / 0x5F0120) |
+| 2 | `type` | `app/client/sbase_info.cpp:268` | builder: parameter of Convert_Facility_Type |
+| 2 | `booth` | `app/client/sbase_info.cpp:285` | builder: parameter of Convert_Booth_Type |
+| 2 | `value` | `app/client/sbase_info.cpp:301` | builder: parameter of Convert_NPC_Type |
+| 2 | `room` | `app/client/sbase_info.cpp:314` | builder: parameter of Set_Room_Flags |
+| 2 | `flags` | `app/client/sbase_info.cpp:314` | builder: parameter of Set_Room_Flags |
 | 2 | `sbase_info.h` | `app/client/sbase_info.h:20` | d24: header name assumed from the client's sbase_info.cpp |
 | 2 | `ANALYZE` | `app/client/sbase_info.h:39` | the icon model's name |
 | 2 | `MANUFACTURE` | `app/client/sbase_info.h:40` | the icon model's name |
@@ -19979,7 +19980,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `Activate` | `app/client/sbaseview.h:130` | builder: parameter of Deactivate |
 | 2 | `manager` | `app/client/sbaseview.h:131` | builder: parameter of Process_Input |
 | 2 | `manager` | `app/client/sbaseview.h:131` | builder: parameter of Process_Input |
-| 2 | `Get_Info` | `app/client/sbaseview.h:136` | what it returns |
+| 2 | `Get_Info` | `app/client/sbaseview.h:136` | builder: what it returns |
 | 2 | `Room` | `app/client/sbaseview.h:138` | what the handler compares with the packet's Room |
 | 2 | `RoomInfo` | `app/client/sbaseview.h:140` | what it holds |
 | 2 | `ExtraBones` | `app/client/sbaseview.h:142` | builder: 0x634140's G_ASSERT 'ExtraBones' (l.862) |
@@ -20677,6 +20678,8 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `option` | `app/client/starmap_pip.cpp:80` | builder |
 | 2 | `option` | `app/client/starmap_pip.cpp:148` | builder |
 | 2 | `StarmapPIPClass::Activate` | `app/client/starmap_pip.cpp:407` | builder |
+| 2 | `Delete_Labels` | `app/client/starmap_pip.cpp:1228` | builder: deletes the view's labels and clears the list |
+| 2 | `pip` | `app/client/starmap_pip.cpp:1228` | builder: parameter of Delete_Labels |
 | 2 | `aux` | `app/client/starmap_pip.cpp:1273` | builder: parameter of Get_Group_Info |
 | 2 | `aux` | `app/client/starmap_pip.cpp:1278` | builder: the space client's AuxData, the player root |
 | 2 | `group` | `app/client/starmap_pip.cpp:1280` | builder |
@@ -21795,8 +21798,6 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `item` | `app/client/ui_inv.cpp:336` | builder: the slot's item template |
 | 2 | `bit` | `app/client/ui_inv.cpp:338` | builder: the item type's bit |
 | 2 | `button` | `app/client/ui_inv.cpp:474` | builder: a right-button event (any RIGHT* flag) |
-| 2 | `game_id` | `app/client/ui_inv.cpp:488` | builder: game_id the ship's game ID (Client->ShipID) the use packet carries, inventory the inventory type (InvType) the use packet carries |
-| 2 | `inventory` | `app/client/ui_inv.cpp:488` | builder: game_id the ship's game ID (Client->ShipID) the use packet carries, inventory the inventory type (InvType) the use packet carries |
 | 2 | `item` | `app/client/ui_inv.cpp:548` | builder: the slot's item template |
 | 2 | `item` | `app/client/ui_inv.cpp:577` | builder: the slot's item template |
 | 2 | `result` | `app/client/ui_inv.cpp:580` | builder: the transaction started |
@@ -21804,6 +21805,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `slot_gadget` | `app/client/ui_inv.cpp:741` | builder: parameter of InventoryInterface::Handle_Drop |
 | 2 | `handled` | `app/client/ui_inv.cpp:746` | what it holds |
 | 2 | `gadget` | `app/client/ui_inv.cpp:752` | builder: as 0x59FE30's 'gadget' (its FAIL_IF) |
+| 2 | `game_id` | `app/client/ui_inv.cpp:759` | builder: the ship's game ID the use packet carries |
 | 2 | `item` | `app/client/ui_inv.cpp:783` | builder: the slot's item template |
 | 2 | `item` | `app/client/ui_inv.cpp:795` | builder: the slot's item template |
 | 2 | `target` | `app/client/ui_inv.cpp:832` | builder |
@@ -22059,6 +22061,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `bits` | `app/client/ui_manu.cpp:1653` | builder |
 | 2 | `i` | `app/client/ui_manu.cpp:1653` | builder |
 | 2 | `button` | `app/client/ui_manu.cpp:1727` | builder |
+| 2 | `i` | `app/client/ui_manu.cpp:1767` | builder: the first tech level filter not checked |
 | 2 | `USER_INPUT` | `app/client/ui_manu.h:64` | builder: the asserts' |
 | 2 | `UI_CLOSED` | `app/client/ui_manu.h:70` | builder: the assert's |
 | 2 | `view` | `app/client/ui_manu.h:80` | builder: parameter of ManufacturingInterface |
