@@ -252,6 +252,15 @@ inline DurationClass Millisecond(int ms) { return(DurationClass((__int64)ms)); }
 **	With them DurationClass needs no operator= of its own: the implicit one calls the template's
 **	inline, which keeps the interpolator's Set 0x4A6590 (both halves stored before the vtable load)
 **	and gives aux_roots 0x6FB1E0 back (DU, run 2026-11-15).
+**	Both are the client's copy shape, not budget spenders (D302; DU1, run 2026-12-09, full verifies against the
+**	implicit ones): the user-written copies are scalar __int64 copies through the reference, the implicit ones
+**	struct copies. Without operator= 24 functions are lost outright, each where the client copies member-wise:
+**	DeltaInterpolator::Update 0x4A6380 loads EndTime's two halves into edx:ecx before the change test (the implicit
+**	copy is propagated to the compare's memory operands); the static formatters 0x4FF390.. store RemainingTime from
+**	the zero register esi (the implicit copy materialises its own xor eax / xor ecx temporary); SetClientTime
+**	0x737960 rereads +0x10C4 after storing it through the reference (the implicit copy keeps ebx). Without the copy
+**	constructor 10 are lost (time_string_format, ui_scan): the static formatters store the limits as immediates,
+**	the implicit copy builds them in registers first.
 **
 **	DurationClass::operator+ (0x514B00, out of line in MainViewClass::Update, its only copy) and operator+= are seen
 **	by every file (H2, run 2026-12-06: the __DURATION_SUM guard that kept them to mainview.cpp and ui_scan.cpp for
