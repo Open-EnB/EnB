@@ -32,14 +32,14 @@ EDITS = {
          '  ' + TAG + "SGI's std-allocator node allocator (3.2's _M_node_allocator): the client's hash_map takes "
          "allocator<T> as its Alloc (thunk names), __STL_DEFAULT_ALLOCATOR under __STL_USE_STD_ALLOCATORS; behind the "
          "functors, which the client's code addresses at +0..+2 (before them 43 of 908 functions of 11 hash units are lost) */\n"
-         '  Alloc _M_node_allocator;\n'),
+         '  Alloc _M_node_allocator;  // NAME 3: SGI 3.2\'s member\n'),
         ('  typedef simple_alloc<node, Alloc> node_allocator;\n',
          '  ' + TAG + "no simple_alloc: the nodes come from _M_node_allocator */\n"),
         ('  node* new_node(const value_type& obj)\n  {\n    node* n = node_allocator::allocate();\n    n->next = 0;\n    __STL_TRY {\n      construct(&n->val, obj);\n      return n;\n    }\n    __STL_UNWIND(node_allocator::deallocate(n));\n  }\n  \n  void delete_node(node* n)\n  {\n    destroy(&n->val);\n    node_allocator::deallocate(n);\n  }',
          '  ' + TAG + "SGI 3.2's std-allocator _M_get_node / _M_put_node; VC6's allocator has no rebind, so a node is "
          "allocated as bytes (_Charalloc: the client's push sizeof(node); call new) */\n"
-         '  node* _M_get_node() { return (node*) _M_node_allocator._Charalloc(sizeof (node)); }\n'
-         '  void _M_put_node(node* __p) { _M_node_allocator.deallocate(__p, 1); }\n\n'
+         '  node* _M_get_node() { return (node*) _M_node_allocator._Charalloc(sizeof (node)); }  // NAME 3: SGI 3.2\'s\n'
+         '  void _M_put_node(node* __p) { _M_node_allocator.deallocate(__p, 1); }  // NAME 3: SGI 3.2\'s\n\n'
          '  node* new_node(const value_type& obj)\n  {\n    node* n = _M_get_node();\n    n->next = 0;\n    __STL_TRY {\n      __construct(&n->val, obj);\n      return n;\n    }\n    __STL_UNWIND(_M_put_node(n));\n  }\n  \n  ' + TAG + "SGI's destroy() behind one member layer: called straight from delete_node it inlines "
          "more and loses 70 functions; with the destructor call in the member itself ten units emit the pair's ??_G "
          "before the __construct instances, the client behind them (0x4DA7A0, 0x4418B0, 0x731F20) */\n"
