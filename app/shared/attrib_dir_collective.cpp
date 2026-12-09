@@ -376,9 +376,9 @@ void AttribDirCollective::Detach_Owned_Mods(AttributeDirectory *dir)
 	Detach_Owner_Mods(dir, dir->Get_All_Mods(), this, false);
 }
 
-AttribDirCollective::MemberStruct::MemberStruct()
-{
-}
+// MemberStruct's constructor is the implicit one: the client's thunk table has no ??0MemberStruct and its run
+// goes from Detach_Owned_Mods 0x4DCCD0 straight to MemberCallbackClass's 0x4DCD10; Add_Member 0x4DC720 calls the
+// hash_map constructor 0x4DD240 itself (the lines stay: the FAIL_IFs below report __LINE__)
 
 AttribDirCollective::MemberCallbackClass::MemberCallbackClass(AttribDirCollective &parent, AttributeDirectory *member) : Parent(parent), Member(member)
 {
