@@ -7,7 +7,7 @@ comment. The function is the next signature after a comment at column 0, otherwi
 above the line (best effort: check the line). Regenerate with `python tools/re/notexact.py`;
 edit the comments in the code, not this file.
 
-120 entries in 72 files.
+118 entries in 71 files.
 
 | File:line | Function | Form | Comment |
 |---|---|---|---|
@@ -51,8 +51,6 @@ edit the comments in the code, not this file.
 | `app/client/ship_pip.cpp:459` | `ShipPIPClass::Action` | marker | NOT EXACT: res 16 (raw 16); both Translates are the client's (the first through the three-float overload, as 0x80CE10); remaining: eax vs ecx at 4 Unknown_80E7D0() sites @0x80D5E0 |
 | `app/client/skill_data_peek.cpp:149` | `SkillDataPeekClass::Get_Affiliations` | marker | NOT EXACT: 0x6A57B5 has mov byte ptr [ebx + ecx], 0 where this has [ecx + ebx] (register-only, three forms of the return) 0x6A5730 |
 | `app/client/starmap_pip.cpp:278` | `StarmapPIPClass::Unknown_7C0440` | marker | NOT EXACT: order-only (residue 2): the else block's Unknown60 = 0 store sits after the saved fs load in the client; a named layer (the client re-takes its address) and Position through a reference (X read through the address) @0x7C0440 |
-| `app/client/tasks/tsk_login.cpp:644` | `LoginTaskClass::Go_Next_Step` | marker | NOT EXACT: register-only (the client keeps 1 in ebx from before the jump table for every flag store and step 1, as Go_Back_Step; step 1 stored before the flag and step 5 without the step check as in the client; attempts.py show 0x769500) 0x769500 |
-| `app/client/tasks/tsk_login.cpp:711` | `LoginTaskClass::Go_Back_Step` | marker | NOT EXACT: register-only (0.46; the client keeps 1 in ebx for the flag and step 1; the cases' order and step 1's stores are the client's block layout; attempts.py show 0x769680) |
 | `app/client/ui_avatar_dialog.cpp:140` | `AvatarDialogInterface::Activate` | marker | NOT EXACT: register (the client keeps this in edi and the button pointer / the space client in esi, ours the other way round; tried: an early return, a 5-based loop, a button pointer, the space client declared first) 0x552980 |
 | `app/client/ui_avsel.cpp:1038` | `AvatarSelectionInterface::Update_Character_Info` | marker | NOT EXACT: register (0.78; the profession index: the client adds race * 2 to the profession, then race) 0x55F140 |
 | `app/client/ui_avsel.cpp:1295` | `AvatarSelectionInterface::Show_Referral_Button` | mention | NOT EXACT (0x55F140, register, 0.78). The class is declared in ui_avsel.h (a provisional name: with it in this file the functions before line 769 do not fit above it), the other types only as far as these functions use them; the character view, its avatars and the env maps are charview.h's, avatar.h's and env_map_manager.h's (S1, run 2026-11-14). |
