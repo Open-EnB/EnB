@@ -1,0 +1,19 @@
+HYPOTHESIS = ("RG1 v3 (0x5A0D00): a8deaacd7 removed the dead store to_inventory in Unknown_690AA0's arguments; "
+              "the named read-local shape (0x59FE30's kept form) for to->InvType and its neighbours.")
+FILE = 'app/client/ui_inv.cpp'
+SYMBOL = 'InventoryInterface::Unknown_5A0D00'
+ADDRESS = 0x5A0D00
+RET = '\treturn(InvTransaction->Unknown_690AA0(InvType, slot, num, all, to->InvType, to_slot));\n'
+def s(t):
+    return [(RET, t)]
+FORMS = {
+    'diag_dead': s('\tint to_inventory; return(InvTransaction->Unknown_690AA0(InvType, slot, num, all, to_inventory = to->InvType, to_slot));\n'),
+    'to_i': s('\tint to_inventory = to->InvType; return(InvTransaction->Unknown_690AA0(InvType, slot, num, all, to_inventory, to_slot));\n'),
+    'to_i_line': s('\tint to_inventory = to->InvType;\n\treturn(InvTransaction->Unknown_690AA0(InvType, slot, num, all, to_inventory, to_slot));\n'),
+    'from_to': s('\tint inventory = InvType; int to_inventory = to->InvType; return(InvTransaction->Unknown_690AA0(inventory, slot, num, all, to_inventory, to_slot));\n'),
+    'from_only': s('\tint inventory = InvType; return(InvTransaction->Unknown_690AA0(inventory, slot, num, all, to->InvType, to_slot));\n'),
+    'to_early': [(RET, '\treturn(InvTransaction->Unknown_690AA0(InvType, slot, num, all, to_inventory, to_slot));\n'),
+                 ('\tint to_slot = inv_gadget->Get_Slot();\n', '\tint to_inventory = to->InvType;\n\tint to_slot = inv_gadget->Get_Slot();\n')],
+    'to_late': [(RET, '\treturn(InvTransaction->Unknown_690AA0(InvType, slot, num, all, to_inventory, to_slot));\n'),
+                ('\tint to_slot = inv_gadget->Get_Slot();\n', '\tint to_slot = inv_gadget->Get_Slot();\n\tint to_inventory = to->InvType;\n')],
+}

@@ -971,7 +971,7 @@ bool InventoryInterface::Unknown_5A0D00(int slot, SlotDataGadget *inv_gadget)  /
 	bool all = (SlotDrag->Unknown1C == 3 || (SlotDrag->Unknown1C == 2 && SlotDrag->Unknown20));
 	SelectedSlot = -1;
 	Highlight_Selected();
-	return(InvTransaction->Unknown_690AA0(InvType, slot, num, all, to->InvType, to_slot));
+	int to_inventory = to->InvType; return(InvTransaction->Unknown_690AA0(InvType, slot, num, all, to_inventory, to_slot));	// NAME 2 builder [to_inventory]: the inventory type of the inventory the item goes to
 }
 
 // 0x5A0EB0
