@@ -1166,7 +1166,7 @@ void StarbaseShipCustomizeInterface::Unknown_61BCE0(short group)
 	}
 }
 
-// NOT EXACT: inline budget (residue 1386 since its five dead reads went (D302): the lookups' inline cuts; with them 0.97, residue 41: case 0's second lookup inline in the client (ours calls operator[]), case 1's first pair constructor out of line there; register ties)
+// NOT EXACT: inline budget (residue 1386 -> 13 masked / 15 raw, score 0.99, zero dead reads, D302: Unknown_61E880, WWMath::Clamp_Int, FontSys::Is_Shown, Get_Interface_Mesh; 161/164 regions exact, only case 3 #3 pair ctor out of line; attempts.csv 0x61BD80)
 // @0x61BD80
 void StarbaseShipCustomizeInterface::Unknown_61BD80(int page)
 {
@@ -1198,7 +1198,7 @@ void StarbaseShipCustomizeInterface::Unknown_61BD80(int page)
 	}
 
 
-	InterfaceMesh->Load_Model(Unknown_B894A0[page][0], true);
+	Unknown_61E880(Unknown_B894A0[page][0]);
 	RenderObjClass *model = InterfaceMesh->Peek_Object();
 	Unknown_BE67BC->Load(Unknown_B894A0[page][1]);
 	TheFontManager->Add(model);
@@ -1289,16 +1289,16 @@ void StarbaseShipCustomizeInterface::Unknown_61BD80(int page)
 			Unknown_61DAB0();
 			Activate();
 			Unknown_61BAC0(2);
-			{
-				int last = DecalLibrary->TextureArray.size() - 8;
-				int first = Unknown318;
-				if (first < 0) {
-					first = 0;
-				} else if (first > last) {
-					first = last;
-				}
-				Unknown314 = first;
-			}
+			Unknown314 = WWMath::Clamp_Int(Unknown318, 0, DecalLibrary->TextureArray.size() - 8);
+
+
+
+
+
+
+
+
+
 			Unknown_61DBF0();
 			Update_Button_States();
 			break;
@@ -1323,12 +1323,12 @@ void StarbaseShipCustomizeInterface::Unknown_61BD80(int page)
 			NameGadget = new FontSysEditGadget(this, 0x19, "NAME_buy_ship04", InterfaceMesh->Peek_Object(), TEXT_GADGET_FLAGS | Unknown_B08CB8, 0);
 			NameGadget->Unknown78 = 10.0f;
 			NameGadget->Unknown_28(Layer);
-			Unknown64.Unknown_6870E0(NameGadget, 0x35, Get_View(), 1, 0);
+			Unknown64.Unknown_6870E0(NameGadget, 0x35, View, 1, 0);
 			Activate();
 			Unknown_61BAC0(3);
 			if (strlen(Desc.Ship_Name) != 0) {
-				FontSys *style = TheFontManager->Get_Style("NAME_buy_ship04", InterfaceMesh->Peek_Object());
-				if (style != NULL && style->SoundEnabled) {
+				FontSys *style = TheFontManager->Get_Style("NAME_buy_ship04", Get_Interface_Mesh()->Peek_Object());
+				if (style != NULL && style->Is_Shown()) {
 					style->Set_Hidden(1);
 				}
 				NameGadget->Set_String(Desc.Ship_Name, 0);
