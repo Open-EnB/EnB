@@ -1,0 +1,16 @@
+{
+ "version": 1,
+ "symbols": [
+  {"object": "gd_slider.obj", "name": "Unknown_B8D430", "address": "0xB8D430", "size": 4, "evidence": "app/client/gd_slider.cpp: int definition, value 500; retail reference at named address"},
+  {"object": "gd_slider.obj", "name": "Unknown_B8D434", "address": "0xB8D434", "size": 4, "evidence": "app/client/gd_slider.cpp: int definition, value 100; retail reference at named address"},
+  {"object": "gd_slider.obj", "name": "MinimumThumbLength", "address": "0xB8D438", "size": 4, "evidence": "app/client/gd_slider.cpp: int definition, value 16; retail address documented beside declaration"},
+  {"object": "gd_slider.obj", "name": "Unknown_B8D43C", "address": "0xB8D43C", "size": 4, "evidence": "app/client/gd_slider.cpp: int definition, value 2; retail reference at named address"},
+  {"object": "gd_slider.obj", "name": "Unknown_B8D440", "address": "0xB8D440", "size": 4, "evidence": "app/client/gd_slider.cpp: int definition, value 2; retail fisub reads the named address"},
+  {"object": "gd_slider.obj", "name": "Unknown_B8D444", "address": "0xB8D444", "size": 4, "evidence": "app/client/gd_slider.cpp: int definition, value 1000; retail reference at named address"},
+  {"object": "gd_slider.obj", "name": "Unknown_B8D448", "address": "0xB8D448", "size": 4, "evidence": "app/client/gd_slider.cpp: int definition, value 32; include three trailing zero bytes trimmed by heuristic"},
+  {"object": "starmap_data.obj", "name": "Unknown_B9F38C", "address": "0xB9F38C", "size": 4, "evidence": "app/client/starmap_data.cpp: int definition, value 2; retail mesh-size reference"},
+  {"object": "starmap_data.obj", "name": "Unknown_B9F390", "address": "0xB9F390", "size": 4, "evidence": "app/client/starmap_data.cpp: int definition, value 4; include three trailing zero bytes trimmed by heuristic"},
+  {"object": "bandwidthaccounting.obj", "name": "WINDOW", "size": 20, "evidence": "app/wwudp/bandwidthaccounting.cpp: char array Bandwidth Accounting, including NUL; placement independently inferred by datacmp"},
+  {"object": "bandwidthaccounting.obj", "name": "WINDOW_IP", "size": 27, "evidence": "app/wwudp/bandwidthaccounting.cpp: char array Bandwidth Accounting Per IP, including NUL; placement independently inferred by datacmp"}
+ ]
+}

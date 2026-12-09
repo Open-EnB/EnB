@@ -126,8 +126,8 @@ int BandwidthAccountingClass::SortCountdown = 15;
 int BandwidthAccountingClass::LastInIndex = -1;	// NAME 3 agree qwen+sonnet
 int BandwidthAccountingClass::LastOutIndex = -1;	// NAME 3 agree qwen+sonnet
 
-static const char WINDOW[] = "Bandwidth Accounting";
-static const char WINDOW_IP[] = "Bandwidth Accounting Per IP";
+static char WINDOW[] = "Bandwidth Accounting";
+static char WINDOW_IP[] = "Bandwidth Accounting Per IP";
 
 // 0x84C760: counts from now on and runs as a background task.
 BandwidthAccountingClass::BandwidthAccountingClass()
