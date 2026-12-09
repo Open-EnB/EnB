@@ -96,11 +96,11 @@ bool AuxDataName::Match(const AuxDataName &that) const  // NAME 5 thunk probable
 	return true;
 }
 
-
-
-
-
-
+inline const PermString &AuxDataName::Wildcard()
+{
+	static PermString wildcard("*");  // NAME 1 neutral
+	return wildcard;
+}
 
 
 

@@ -45,11 +45,7 @@ public:
 	private: void Split() const; public:														// 0x4AD890  // NAME 5 thunk confirmed
 
 	// the part that matches any part (0xBE3B24, made on first use)
-	static const PermString &Wildcard()  // NAME 2: after the asserts' Is_Wildcard
-	{
-		static PermString wildcard("*");
-		return wildcard;
-	}
+	static inline const PermString &Wildcard();  // NAME 2: after the asserts' Is_Wildcard
 
 	PermString Name;										// +0x00  // NAME 2: describes what it does
 	mutable PermString Parts[MAX_NAME_LENGTH];	// +0x04 the parts between the dots (Split)  // NAME 3 agree qwen+sonnet: describes what it does

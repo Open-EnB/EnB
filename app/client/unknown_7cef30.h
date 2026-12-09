@@ -95,7 +95,7 @@ struct RegistrationUnknown3C4Struct  // NAME 1 [RegistrationUnknown3C4Struct]: n
 // A 'bundle' (0x38 bytes; constructor 0x7D4370, read by 0x7D0350)
 struct SubsBundleStruct  // NAME 1 [SubsBundleStruct]: the reply's 'bundle' elements
 {
-	SubsBundleStruct() : BundleId(""), BundleDescription(""), BundleName(""), BundleType(0), BundleStatus(0) {}
+	inline SubsBundleStruct();	// NAME 1 neutral
 	~SubsBundleStruct();	// 0x60A3E0 (a COMDAT another object contributed; defined inline between 0x7D3960 and 0x7D3CC0: see the .cpp)
 	std::string BundleId;			// +0x00 'bundle-id'
 	std::string BundleDescription;	// +0x10 'bundle-description'
@@ -122,6 +122,8 @@ struct SubsPricingOptionStruct  // NAME 1 [SubsPricingOptionStruct]: the reply's
 	std::string ExpirationDate;		// +0x70 'pricing-option-expiration-date'
 	int RecurringCycles;			// +0x80 'pricing-option-recurring-cycles'
 };
+
+inline SubsBundleStruct::SubsBundleStruct() : BundleId(""), BundleDescription(""), BundleName(""), BundleType(0), BundleStatus(0) {}
 
 // A 'game-feature' (0x4C bytes; destructor 0x60B040, read by 0x7D0610)
 struct SubsGameFeatureStruct  // NAME 1 [SubsGameFeatureStruct]: the reply's 'game-feature' elements

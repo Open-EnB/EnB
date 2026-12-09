@@ -58,11 +58,11 @@ GalaxyMapPIPClass::GalaxyMapPIPClass(SpaceClientClass *client) :
 	}
 }
 
-// @0x53F4F0
-void GalaxyMapPIPClass::Unknown_20(bool modified)
-{
-	Unknown_5404E0(false);
-}
+// @0x53F4F0 moved in-class in galaxy_map_pip.h (lines kept for asserts)
+
+
+
+
 
 // @0x53F540
 GalaxyMapPIPClass::~GalaxyMapPIPClass()

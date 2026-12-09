@@ -79,31 +79,31 @@ EffectClass::EffectClass(ClientClass *client, int id, unsigned start_time, unsig
 	Flag.State = 0;
 }
 
-// 0x6E6850
-void EffectClass::Unknown_04(int)
-{
-}
+// 0x6E6850, 0x6E6870, 0x6E68A0, 0x6E68C0, 0x6E68E0 moved in-class in eff_o.h (lines kept for asserts)
 
-// 0x6E6870
-Vector3 EffectClass::Unknown_08(const Vector3 &)
-{
-	return(Vector3(0, 0, 0));
-}
 
-// 0x6E68A0
-void EffectClass::Unknown_18()
-{
-}
 
-// 0x6E68C0
-void EffectClass::Unknown_1C()
-{
-}
 
-// 0x6E68E0
-void EffectClass::Unknown_20()
-{
-}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 // 0x6E6930
 EffectClass::~EffectClass()
