@@ -7,7 +7,7 @@ comment. The function is the next signature after a comment at column 0, otherwi
 above the line (best effort: check the line). Regenerate with `python tools/re/notexact.py`;
 edit the comments in the code, not this file.
 
-141 entries in 84 files.
+140 entries in 83 files.
 
 | File:line | Function | Form | Comment |
 |---|---|---|---|
@@ -60,7 +60,6 @@ edit the comments in the code, not this file.
 | `app/client/sclient.cpp:5297` | `SpaceClientClass::Unknown_750F70` | marker | NOT EXACT: branch (masked residue 0, was 36): every exit an early return gives the client's code but one jump: VC6 joins the starbase call's exit to the object-NULL return block, the client to the end (0x751092 -> 0x7510E5); if / else forms join the end but lose the client's zero register in edi (35 rows); attempts.py show 0x750F70 0x750F70 (cpacket.cpp: CLIENT_CHAT_EVENT 165, the sender and 2..15... |
 | `app/client/ship_pip.cpp:459` | `ShipPIPClass::Action` | marker | NOT EXACT: res 16 (raw 16); both Translates are the client's (the first through the three-float overload, as 0x80CE10); remaining: eax vs ecx at 4 Unknown_80E7D0() sites @0x80D5E0 |
 | `app/client/ship_stats_display.cpp:149` | `ShipStatsDisplayClass::Unknown_6A34E0` | marker | NOT EXACT: shape, mostly registers (explain.py: 23 masked rows, 6 with registers masked; behaviour the client's, FN 2026-12-04); the arrow's texture pick takes eax / ecx the other way round 0x6A34E0 |
-| `app/client/shortcut_range_gauge.cpp:67` | `ShortcutRangeGauge::Update` | marker | NOT EXACT: order-only (explain.py: the same 224 instructions; the product's two factors commute, behaviour the client's, FN 2026-12-04); the turn's product takes 1 - distance / range before the frame time (6 rows) 0x6A4020 |
 | `app/client/skill_data_peek.cpp:149` | `SkillDataPeekClass::Get_Affiliations` | marker | NOT EXACT: 0x6A57B5 has mov byte ptr [ebx + ecx], 0 where this has [ecx + ebx] (register-only, three forms of the return) 0x6A5730 |
 | `app/client/starmap_pip.cpp:278` | `StarmapPIPClass::Unknown_7C0440` | marker | NOT EXACT: order-only (residue 2): the else block's Unknown60 = 0 store sits after the saved fs load in the client; a named layer (the client re-takes its address) and Position through a reference (X read through the address) @0x7C0440 |
 | `app/client/tasks/tsk_login.cpp:644` | `LoginTaskClass::Go_Next_Step` | marker | NOT EXACT: register-only (the client keeps 1 in ebx from before the jump table for every flag store and step 1, as Go_Back_Step; step 1 stored before the flag and step 5 without the step check as in the client; attempts.py show 0x769500) 0x769500 |

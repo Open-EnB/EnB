@@ -10,7 +10,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 5 | the client names it (a string, RTTI, an assert, `__FILE__`, the thunk order) | 4850 | 206 |
 | 4 | unused | 0 | 0 |
 | 3 | two models agree, and the name follows the conventions | 6043 | 25 |
-| 2 | one namer's description of what it is or does | 13100 | 2936 |
+| 2 | one namer's description of what it is or does | 13102 | 2936 |
 | 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 16253 | 4284 |
 
 ## For review (score 3 and below)
@@ -6077,7 +6077,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Unknown_496AE0` | `app/client/shortcut_range_gauge.cpp:49` | untagged neutral name |
 | 1 | `Unknown4A13F0Class` | `app/client/shortcut_range_gauge.cpp:54` | untagged neutral name |
 | 1 | `Unknown_6A43D0` | `app/client/shortcut_range_gauge.cpp:92` | untagged neutral name |
-| 1 | `Unknown_4A1550` | `app/client/shortcut_range_gauge.cpp:105` | untagged neutral name |
+| 1 | `Unknown_4A1550` | `app/client/shortcut_range_gauge.cpp:107` | untagged neutral name |
 | 1 | `shortcut_range_gauge.h` | `app/client/shortcut_range_gauge.h:5` | provisional header name for shortcut_range_gauge.cpp |
 | 1 | `Unknown4A13F0Class` | `app/client/shortcut_range_gauge.h:12` | untagged neutral name |
 | 1 | `distance` | `app/client/shortcut_range_gauge.h:22` | neutral: parameter of Update |
@@ -20492,6 +20492,8 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `Update_Blood_Particles` | `app/client/shiputils.h:42` | what it does |
 | 2 | `container` | `app/client/shortcut_range_gauge.cpp:50` | builder |
 | 2 | `bone` | `app/client/shortcut_range_gauge.cpp:52` | builder |
+| 2 | `step` | `app/client/shortcut_range_gauge.cpp:98` | builder: the turn per frame |
+| 2 | `closeness` | `app/client/shortcut_range_gauge.cpp:99` | builder: the division guard of eff_line.cpp / eff_o.cpp; range > 0 already holds here (provisional, D246: the client's product order shows a test VC6 drops late) |
 | 2 | `robj` | `app/client/shortcut_range_gauge.h:20` | builder: parameter of ShortcutRangeGauge |
 | 2 | `SkillAbilityFieldNames` | `app/client/skill_ability_data_peek.cpp:7` | describes what it does |
 | 2 | `lookup` | `app/client/skill_ability_data_peek.cpp:38` | builder |
