@@ -233,6 +233,6 @@ class Sound3DClass : public AudibleSoundClass
 //       +0x16C (fld at 0x9F8BC5)
 // EnB: class Sound3DClass: m_Unknown164, m_Unknown168 and m_Unknown16C are m_MinDopplerPitch, m_MaxDopplerPitch and
 //       m_DopplerTweak (our names, after the 'DopplerTweak' value the app stores): the app's SoundDefinition sets them
-//       (appudio\soundlib.cpp) through the public inline setters Set_Min_Doppler_Pitch, Set_Max_Doppler_Pitch and
+//       (app/audio/soundlib.cpp) through the public inline setters Set_Min_Doppler_Pitch, Set_Max_Doppler_Pitch and
 //       Set_Doppler_Tweak (the client copies the values through the FPU, as an inlined float argument; no
 //       out-of-line copy in the client)
