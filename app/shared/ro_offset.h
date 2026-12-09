@@ -48,8 +48,8 @@ public:
 	// 0x47F960, 0x47F9B0: on the client's lines 49 and 50
 	virtual int Add_Sub_Object(RenderObjClass *subobj) { G_ASSERT(Proxied); return(Proxied->Add_Sub_Object(subobj)); }
 	virtual int Remove_Sub_Object(RenderObjClass *robj) { G_ASSERT(Proxied); return(Proxied->Remove_Sub_Object(robj)); }
-	virtual int Class_ID(void) const { return(0x10003); }	// 0x47FA00  // NAME 2 builder: the RenderObjClass virtual it overrides
-	virtual const char *Get_Name(void) const { return("OffsetRenderObjClass"); }	// 0x47FA20  // NAME 2 builder: the RenderObjClass virtual it overrides
+	virtual int Class_ID(void) const { return(0x10003); }	// 0x47FA00  // NAME 5 thunk confirmed
+	virtual const char *Get_Name(void) const { return("OffsetRenderObjClass"); }	// 0x47FA20  // NAME 5 thunk confirmed
 	// 0x47FA40: on the client's line 54
 	virtual RenderObjClass *Clone(void) const { G_ASSERT(false); return(NULL); }
 };

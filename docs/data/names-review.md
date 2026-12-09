@@ -7,11 +7,11 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 
 | Score | Meaning | Names | Of them in the old form |
 |---|---|---|---|
-| 5 | the client names it (a string, RTTI, an assert, `__FILE__`, the thunk order) | 4850 | 206 |
+| 5 | the client names it (a string, RTTI, an assert, `__FILE__`, the thunk order) | 4852 | 206 |
 | 4 | unused | 0 | 0 |
 | 3 | two models agree, and the name follows the conventions | 6043 | 25 |
-| 2 | one namer's description of what it is or does | 13102 | 2936 |
-| 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 16253 | 4284 |
+| 2 | one namer's description of what it is or does | 13107 | 2936 |
+| 1 | does not describe: a placeholder, a filler name (untagged declarations score 1 too: declcensus.py) | 16254 | 4286 |
 
 ## For review (score 3 and below)
 
@@ -15958,15 +15958,16 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 1 | `Evaluate` | `app/shared/spline.h:38` | what they do (spline.inl, assert line 33) |
 | 1 | `Get_Value` | `app/shared/spline.h:38` | what they do (spline.inl, assert line 33) |
 | 1 | `Find_Index` | `app/shared/spline.h:38` | what they do (spline.inl, assert line 33) |
+| 1 | `Evaluate` | `app/shared/spline.h:39` | the position, 0..1 |
 | 1 | `Read` | `app/shared/spline.h:42` | what they do (0x483A20 has no caller: Load 0x4838B0 and Create 0x483BB0 inline it; Create has none) |
 | 1 | `Create` | `app/shared/spline.h:42` | what they do (0x483A20 has no caller: Load 0x4838B0 and Create 0x483BB0 inline it; Create has none) |
 | 1 | `Data` | `app/shared/spline.h:52` | members after their offsets (Resize 0x483820, Get_Value 0x481960); +0x00 the vtable 0xAE9FAC |
 | 1 | `SplineFloatArrayOffsetClass` | `app/shared/spline.h:60` | a float array read at t plus a phase (0x483CF0 adds the float at +0x10 to t; the class is ours, no caller, no vtable) |
 | 1 | `SplineColorArrayClass` | `app/shared/spline.h:170` | three float arrays (red, green, blue) and a count (0x3C bytes: +0x04, +0x14, +0x24, +0x34, +0x38) |
+| 1 | `Evaluate` | `app/shared/spline.h:188` | the position, 0..1 |
 | 1 | `Red` | `app/shared/spline.h:191` | members after their offsets (0x485790, 0x480B10); +0x00 the vtable 0xAE9FB8 |
 | 1 | `t` | `app/shared/spline.inl:24` | neutral: parameter of LerpClass::Find_Index |
 | 1 | `t` | `app/shared/spline.inl:37` | neutral: parameter of LerpClass::Get_Value |
-| 1 | `t` | `app/shared/spline.inl:43` | neutral: parameter of LerpClass::Evaluate |
 | 1 | `Set_Escaped_New_Lines` | `app/shared/split_string.h:33` | the member it sets |
 | 1 | `on` | `app/shared/split_string.h:33` | the member it sets |
 | 1 | `Set_Trim_Last` | `app/shared/split_string.h:34` | the member it sets |
@@ -28032,10 +28033,10 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `Update` | `app/shared/px_callback.h:27` | builder: the profile string |
 | 2 | `mask` | `app/shared/px_callback.h:28` | what it does |
 | 2 | `test` | `app/shared/px_callback.h:28` | what it does |
-| 2 | `list` | `app/shared/px_callback_accurate.cpp:260` | builder: parameter of PxAccurateBoxCallback::Insert |
-| 2 | `list` | `app/shared/px_callback_accurate.cpp:266` | builder: parameter of PxAccurateBoxCallback::Remove |
-| 2 | `list` | `app/shared/px_callback_accurate.cpp:344` | builder: parameter of PxAccurateSphereCallback::Insert |
-| 2 | `list` | `app/shared/px_callback_accurate.cpp:351` | builder: parameter of PxAccurateSphereCallback::Remove |
+| 2 | `list` | `app/shared/px_callback_accurate.cpp:246` | builder: parameter of PxAccurateBoxCallback::Insert |
+| 2 | `list` | `app/shared/px_callback_accurate.cpp:252` | builder: parameter of PxAccurateBoxCallback::Remove |
+| 2 | `list` | `app/shared/px_callback_accurate.cpp:330` | builder: parameter of PxAccurateSphereCallback::Insert |
+| 2 | `list` | `app/shared/px_callback_accurate.cpp:337` | builder: parameter of PxAccurateSphereCallback::Remove |
 | 2 | `PxAccurateActiveStruct` | `app/shared/px_callback_accurate.h:39` | Active's element (8 bytes; the FAIL_IF 'it->Object != object') |
 | 2 | `object` | `app/shared/px_callback_accurate.h:56` | what it stores |
 | 2 | `callback` | `app/shared/px_callback_accurate.h:56` | what it stores |
@@ -28048,6 +28049,10 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `object` | `app/shared/px_callback_accurate.h:87` | what it stores |
 | 2 | `callback` | `app/shared/px_callback_accurate.h:87` | what it stores |
 | 2 | `src` | `app/shared/px_callback_accurate.h:88` | the copy's |
+| 2 | `On_Enter` | `app/shared/px_callback_accurate.h:90` | builder: the PxBox virtual it overrides |
+| 2 | `box` | `app/shared/px_callback_accurate.h:90` | builder: parameter of On_Enter |
+| 2 | `On_Exit` | `app/shared/px_callback_accurate.h:91` | builder: the PxBox virtual it overrides |
+| 2 | `box` | `app/shared/px_callback_accurate.h:91` | builder: parameter of On_Exit |
 | 2 | `Callback` | `app/shared/px_callback_accurate.h:93` | its owner |
 | 2 | `object` | `app/shared/px_callback_accurate.h:103` | builder: parameter of PxAccurateBoxCallback |
 | 2 | `callback` | `app/shared/px_callback_accurate.h:103` | builder: parameter of PxAccurateBoxCallback |
@@ -28485,6 +28490,7 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `LerpClass` | `app/shared/spline.h:32` | builder: 0x4837B0 (spline.cpp: Size = size, Last = size - 1, new float[size]) |
 | 2 | `size` | `app/shared/spline.h:32` | builder: parameter of LerpClass |
 | 2 | `Resize` | `app/shared/spline.h:34` | after what it does (0x483820: deletes the values, news size of them set to value) |
+| 2 | `t` | `app/shared/spline.h:39` | builder: parameter of Evaluate |
 | 2 | `Create` | `app/shared/spline.h:44` | builder: 0x483BB0 (spline.cpp: NULL when '%sC' is not above 0) |
 | 2 | `ini` | `app/shared/spline.h:44` | builder: parameter of Create |
 | 2 | `section` | `app/shared/spline.h:44` | builder: parameter of Create |
@@ -28496,11 +28502,11 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 2 | `Save` | `app/shared/spline.h:182` | what they do (unknown_480b10.cpp 0x480B10 news one) |
 | 2 | `Evaluate` | `app/shared/spline.h:182` | what they do (unknown_480b10.cpp 0x480B10 news one) |
 | 2 | `Get_Value` | `app/shared/spline.h:182` | what they do (unknown_480b10.cpp 0x480B10 news one) |
+| 2 | `t` | `app/shared/spline.h:188` | builder: parameter of Evaluate |
 | 2 | `Green` | `app/shared/spline.h:193` | builder |
 | 2 | `Blue` | `app/shared/spline.h:194` | builder |
 | 2 | `LerpClass::Find_Index` | `app/shared/spline.inl:24` | builder |
 | 2 | `LerpClass::Get_Value` | `app/shared/spline.inl:37` | builder |
-| 2 | `LerpClass::Evaluate` | `app/shared/spline.inl:43` | builder |
 | 2 | `size` | `app/shared/split_string.cpp:42` | builder: the buffer's size, the text and its terminator |
 | 2 | `skip` | `app/shared/split_string.cpp:54` | builder: the characters of the line break to skip |
 | 2 | `char_width` | `app/shared/split_string.cpp:56` | builder |
@@ -35047,10 +35053,10 @@ Regenerate with `python tools/re/names.py`; edit the tags in the code, not this 
 | 3 | `Clone` | `app/shared/px_callback.h:24` | agree qwen+sonnet: what the copy uses it for |
 | 3 | `Insert` | `app/shared/px_callback.h:25` | agree qwen+sonnet; was Attach: inserts its box in the list |
 | 3 | `Remove` | `app/shared/px_callback.h:26` | agree qwen+sonnet; was Detach: removes it |
-| 3 | `PxAccurateBoxCallback::Insert` | `app/shared/px_callback_accurate.cpp:260` | agree qwen+sonnet |
-| 3 | `PxAccurateBoxCallback::Remove` | `app/shared/px_callback_accurate.cpp:266` | agree qwen+sonnet |
-| 3 | `PxAccurateSphereCallback::Insert` | `app/shared/px_callback_accurate.cpp:344` | agree qwen+sonnet |
-| 3 | `PxAccurateSphereCallback::Remove` | `app/shared/px_callback_accurate.cpp:351` | agree qwen+sonnet |
+| 3 | `PxAccurateBoxCallback::Insert` | `app/shared/px_callback_accurate.cpp:246` | agree qwen+sonnet |
+| 3 | `PxAccurateBoxCallback::Remove` | `app/shared/px_callback_accurate.cpp:252` | agree qwen+sonnet |
+| 3 | `PxAccurateSphereCallback::Insert` | `app/shared/px_callback_accurate.cpp:330` | agree qwen+sonnet |
+| 3 | `PxAccurateSphereCallback::Remove` | `app/shared/px_callback_accurate.cpp:337` | agree qwen+sonnet |
 | 3 | `Inside` | `app/shared/px_callback_accurate.h:36` | agree qwen+sonnet; was Flag: as above |
 | 3 | `Inside` | `app/shared/px_callback_accurate.h:42` | agree qwen+sonnet: what it holds |
 | 3 | `PxAccurateBoxCallback` | `app/shared/px_callback_accurate.h:100` | agree qwen+sonnet: the accurate callback with a box |
@@ -35432,7 +35438,7 @@ The thunk order: retail's decorated name hashes into its slot of LINK's thunk ta
 | thunk A | 156 |
 | thunk B | 2 |
 | thunk C | 21 |
-| thunk confirmed | 2658 |
+| thunk confirmed | 2660 |
 | thunk confirmed agree qwen+sonnet | 1 |
 | thunk confirmed builder | 3 |
 | thunk probable | 1000 |
