@@ -212,7 +212,7 @@ void ToolTipClass::On_Destroy_Gadget(DestroyGadgetEvent *event, GadgetClass *gad
 	}
 	Set_Current_Gadget(NULL);
 }
-static inline void Unknown_Remove_Callback(SignalMap &map, GadgetClass *gadget, ToolTipClass *view) { SignalBaseClass::MemberCallback<GadgetClass, ToolTipClass, void (ToolTipClass::*)(DestroyGadgetEvent *, GadgetClass *), DestroyGadgetEvent> callback(view, &ToolTipClass::On_Destroy_Gadget); map.Remove(gadget, callback); } static inline void Remove_Destroy_Callback(GadgetClass *gadget, ToolTipClass *view) { Unknown_Remove_Callback(GadgetClass::Get_Signal_Map(), gadget, view); }	// device (D302): inline-helper x2, holds 0x6AB930 0x6AC050	// NAME 3 agree qwen+sonnet [Unknown_Remove_Callback 1 neutral, callback 1 neutral, gadget 3 agree, map 2, view 2, Remove_Destroy_Callback 2, gadget 2, view 2]; was Unknown_Remove_Destroy: neutral (D10); two inline layers and a named callback: the client calls the callback's constructor 0x6AC050 out of line and passes its address by lea
+static inline void Remove_Destroy_Callback(GadgetClass *gadget, ToolTipClass *view) { GadgetClass::Get_Signal_Map().Remove(gadget, view, &ToolTipClass::On_Destroy_Gadget, DestroyGadgetEvent()); }	// device (D302): inline-helper, holds 0x6AB930 0x6AC050	// NAME 2 [Remove_Destroy_Callback 2, gadget 2, view 2]: one inline layer over the template Remove (its named callback): the client calls the callback's constructor 0x6AC050 out of line and passes its address by lea
 
 
 void ToolTipClass::Set_Current_Gadget(GadgetClass *gadget)
